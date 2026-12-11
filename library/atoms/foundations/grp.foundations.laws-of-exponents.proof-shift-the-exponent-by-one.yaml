@@ -1,0 +1,57 @@
+id: grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the laws of exponents.**
+
+  *Idea.* First show that multiplying on the right by $a$ or by $a^{-1}$ moves the exponent up or down by one, whatever its sign. Then every law follows by induction, upwards from $0$ and downwards from $0$, with no case split on signs.
+
+  *Step 1: for every integer $n$, $a^n a = a^{n+1}$ and $a^n a^{-1} = a^{n-1}$.* For $n \ge 0$, $a^n a = a^{n+1}$ is the definition. For $n \le -1$ write $n = -k$ with $k \ge 1$. By the definition of powers of $a^{-1}$, $(a^{-1})^k = (a^{-1})^{k-1} a^{-1}$, so
+
+  $$a^n a = (a^{-1})^{k-1} a^{-1} a = (a^{-1})^{k-1} = a^{-(k-1)} = a^{n+1},$$
+
+  where $(a^{-1})^{k-1} = a^{-(k-1)}$ is the definition when $k - 1 \ge 1$, and both sides are $e$ when $k = 1$. For the second identity: if $n \ge 1$ then $a^n a^{-1} = a^{n-1} a a^{-1} = a^{n-1}$. If $n \le 0$, write $n = -k$ with $k \ge 0$; then $a^n = (a^{-1})^k$ (for $k = 0$ both sides are $e$), so $a^n a^{-1} = (a^{-1})^k a^{-1} = (a^{-1})^{k+1} = a^{-(k+1)} = a^{n-1}$.
+
+  *Step 2: $a^m a^n = a^{m+n}$.* Fix $m$. For $n = 0$ both sides are $a^m$. If the law holds for $n$, then by Step 1 (used twice) and associativity
+
+  $$a^m a^{n+1} = a^m (a^n a) = (a^m a^n) a = a^{m+n} a = a^{m+n+1},$$
+
+  $$a^m a^{n-1} = a^m (a^n a^{-1}) = (a^m a^n) a^{-1} = a^{m+n} a^{-1} = a^{m+n-1}.$$
+
+  So the law passes from $n$ to $n + 1$ and to $n - 1$; starting from $n = 0$ it holds for every integer $n$.
+
+  *Step 3: $(a^n)^{-1} = a^{-n}$.* By Step 2, $a^{-n} a^n = a^0 = e$, so $a^{-n}$ is a left inverse of $a^n$, hence its inverse by [[grp.foundations.identity-and-inverse-unique]].
+
+  *Step 4: $(a^m)^n = a^{mn}$.* Fix $m$. For $n = 0$ both sides are $e$. If it holds for some $n \ge 0$, then $(a^m)^{n+1} = (a^m)^n a^m = a^{mn} a^m = a^{mn + m}$ by Step 2. So it holds for all $n \ge 0$. For $n = -k$ with $k \ge 1$, Step 3 applied to the element $a^m$, then the case $k \ge 0$, then Step 3 again, give $(a^m)^{-k} = ((a^m)^k)^{-1} = (a^{mk})^{-1} = a^{-mk}$.
+
+  *Step 5: if $ab = ba$ then $(ab)^n = a^n b^n$.* First, $a$ commutes with every $b^k$, $k \ge 0$: true for $k = 0$, and if $ab^k = b^k a$ then $ab^{k+1} = ab^k b = b^k ab = b^k ba = b^{k+1}a$. Now induct on $n \ge 0$: $(ab)^0 = e = a^0 b^0$, and if $(ab)^n = a^n b^n$ then $(ab)^{n+1} = a^n b^n ab = a^n a b^n b = a^{n+1} b^{n+1}$. For negative exponents, note that $a^{-1}$ and $b^{-1}$ commute, because $a^{-1}b^{-1} = (ba)^{-1} = (ab)^{-1} = b^{-1}a^{-1}$ by [[grp.foundations.inverse-of-product]]. Applying the case just proved to the commuting pair $a^{-1}, b^{-1}$, for $k \ge 1$,
+
+  $$a^{-k} b^{-k} = (a^{-1})^k (b^{-1})^k = (a^{-1} b^{-1})^k = ((ab)^{-1})^k = (ab)^{-k}. \qquad \blacksquare$$
+
+
+  A proof by cases on the signs of $m$ and $n$ is also common: for $m \ge k \ge 0$ one writes $a^m a^{-k} = a^{m-k} a^k (a^{-1})^k$ and cancels the $k$ pairs $a a^{-1}$ in the middle. It is the same idea, cancelling one $a$ against one $a^{-1}$ at a time, organised as a count instead of an induction, and it needs four cases where the proof above needs none.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 255
+  last: 286
+cited_uses:
+- atom: grp.foundations.identity-and-inverse-unique
+  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
+    and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
+    for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
+    and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
+    for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+legacy_target: grp.foundations.laws-of-exponents
+references:
+- grp.foundations.identity-and-inverse-unique
+- grp.foundations.inverse-of-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the
+    recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative
+    exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  packaging:
+  - Induction on $n$ in both directions from $0$, after a lemma for one step.

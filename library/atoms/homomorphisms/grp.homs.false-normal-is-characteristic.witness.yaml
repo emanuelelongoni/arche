@@ -1,0 +1,15 @@
+id: grp.homs.false-normal-is-characteristic.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, c \rbrace$, abelian, so all its subgroups are normal. The permutation exchanging $a$ and $b$ and fixing $c$ is an automorphism ([[grp.homs.aut-of-v4]]); it carries $\lbrace e, a \rbrace$ to $\lbrace e, b \rbrace$. This is the smallest witness: a group of order at most $3$ has prime order or order $1$, so its only subgroups are $\lbrace e \rbrace$ and itself; and in the other group of order $4$, $C_4$, every subgroup is the only one of its order, hence characteristic.
+
+  *Where the argument fails.* Normality controls only the inner automorphisms, and $V_4$ has none other than the identity, while it has six automorphisms. A subgroup is characteristic when the whole of $\operatorname{Aut}(G)$ fixes it, and in abelian groups $\operatorname{Aut}(G)$ is invisible to conjugation.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 450
+  last: 458
+refutes: grp.homs.false-normal-is-characteristic
+references:
+- grp.homs.aut-of-v4

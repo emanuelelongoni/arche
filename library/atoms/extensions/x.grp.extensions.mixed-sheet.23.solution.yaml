@@ -1,0 +1,92 @@
+id: x.grp.extensions.mixed-sheet.23.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) Write "yes" when $N_G(P) = C_G(P)$.
+
+  | group | prime $2$ | prime $3$ |
+  |---|---|---|
+  | $A_4$ | no | yes, complement $V_4$ |
+  | $D_6$ | yes, complement $\langle r^2 \rangle$ | no |
+  | $\mathrm{Dic}_3$ | yes, complement $\langle a \rangle$ | no |
+
+  - $A_4$: the Sylow $2$-subgroup $V_4$ is normal and equal to its centraliser, since a $3$-cycle does not commute with $(1\,2)(3\,4)$; so $N = A_4 \ne C = V_4$. There are four Sylow $3$-subgroups, so each has a normaliser of order $3$, itself, and it is abelian: yes. The complement is the set $V_4$ of elements of order prime to $3$.
+  - $D_6$: the Sylow $2$-subgroup $\lbrace e, r^3, s, r^3 s \rbrace$ is its own normaliser and is abelian (Exercise 7): yes, with complement $\langle r^2 \rangle$. The Sylow $3$-subgroup $\langle r^2 \rangle$ is normal, and $s$ does not commute with $r^2$: no.
+  - $\mathrm{Dic}_3$: the Sylow $2$-subgroup $\langle u \rangle$ is cyclic and not normal, since $a u a^{-1} = a\,(u a^{-1} u^{-1})\,u = a^2 u \notin \langle u \rangle$; its normaliser has index $3$ and is $\langle u \rangle$: yes, with complement $\langle a \rangle$. The Sylow $3$-subgroup $\langle a \rangle$ is normal and $u$ does not commute with $a$: no.
+
+  (b) $F_{20}$, of order $2^2 \cdot 5$: the Sylow $2$-subgroup $\langle b \rangle$ is cyclic and not normal (Exercise 3), so it is its own normaliser: yes, with complement $\langle a \rangle$. The Sylow $5$-subgroup $\langle a \rangle$ is normal and not central: no. $D_9$, of order $3^2 \cdot 2$: a Sylow $2$-subgroup has order $2$, and a subgroup of order $2$ has no automorphism but the identity, so its normaliser centralises it: yes, with complement the rotations. The Sylow $3$-subgroup of rotations is normal and not central: no.
+
+  *Conjecture.* In a group of order $p^2 q$, a Sylow subgroup for the smaller of the two primes is central in its normaliser, except in $A_4$.
+
+  (c) **Claim.** Let $|G| = p^2 q$, let $\ell$ be the smaller of $p$ and $q$ and $m$ the larger, and let $R$ be a Sylow $\ell$-subgroup. Then $N_G(R) = C_G(R)$, unless $G \cong A_4$.
+
+  *Proof.* $R$ has order $\ell$ or $\ell^2$, so it is abelian ([[grp.pgroups.order-p-squared]]), and $R \le C_G(R)$. Conjugation embeds $N_G(R)/C_G(R)$ in $\operatorname{Aut}(R)$ ([[grp.homs.n-over-c]]). The order of $N_G(R)/C_G(R)$ divides $[G : R]$, which is $m$ or $m^2$. So if $N_G(R) \ne C_G(R)$, the prime $m$ divides $|\operatorname{Aut}(R)|$. The possibilities are:
+
+  - $R$ cyclic of order $\ell$: $|\operatorname{Aut}(R)| = \ell - 1$;
+  - $R$ cyclic of order $\ell^2$: $|\operatorname{Aut}(R)| = \ell(\ell - 1)$ ([[grp.homs.aut-of-cyclic]]);
+  - $R \cong C_\ell \times C_\ell$: $|\operatorname{Aut}(R)| = |GL_2(\mathbb{F}_\ell)| = \ell(\ell - 1)^2(\ell + 1)$ ([[grp.zoo.elementary-abelian-automorphisms]], [[grp.linear.order-of-gl]]).
+
+  A prime $m > \ell$ does not divide $\ell$ or $\ell - 1$. So $m$ divides $\ell + 1$, and as $m > \ell$ this means $m = \ell + 1$: two consecutive primes, $\ell = 2$ and $m = 3$, with $R \cong C_2 \times C_2$ and $|G| = 12$. In every other case $N_G(R) = C_G(R)$.
+
+  *The exception.* Let $|G| = 12$, $R \cong C_2 \times C_2$ and $N_G(R) \ne C_G(R)$. Then $[N_G(R) : C_G(R)] = 3$, since it divides $[G : R] = 3$; so $N_G(R) = G$ and $R$ is normal. If a Sylow $3$-subgroup $S$ were normal too, then for $x \in R$, $y \in S$ the commutator $[x, y]$ would lie in $R \cap S = \lbrace e \rbrace$, so $S \le C_G(R)$ and $C_G(R) = G$, which is excluded. So the number of Sylow $3$-subgroups is not $1$; it divides $4$ and is congruent to $1$ modulo $3$, so it is $4$. Each has a normaliser of order $3$, itself. $G$ acts by conjugation on the four Sylow $3$-subgroups; the kernel of the action lies in all four normalisers, hence in the intersection of four different subgroups of order $3$, which is trivial. So $G$ is isomorphic to a subgroup of order $12$ of $S_4$. A subgroup of index $2$ of $S_4$ contains every $3$-cycle ([[grp.cosets.index-two-contains-squares]], item 2), the $3$-cycles generate $A_4$, and the orders agree; so $G \cong A_4$. Conversely $A_4$ is an exception, by (a). $\blacksquare$
+
+  (d) Suppose $G$ has order $p^2 q$ and is not isomorphic to $A_4$. By (c) and Burnside's theorem ([[grp.extensions.burnside-normal-complement]]), $G$ has a normal $\ell$-complement $K$. Its order is $|G|/|R|$, a power of the larger prime $m$, so $K$ is a Sylow $m$-subgroup: *the Sylow subgroup for the larger prime is normal*, and $G = K \rtimes R$. In $A_4$ it is the Sylow subgroup for the smaller prime that is normal. In every case $G$ has a normal Sylow subgroup, and $G$ is solvable, as an extension of a group of prime-power order by another ([[grp.solvable.closure-properties]]).
+
+  Counting Sylow subgroups gives the same conclusion ([[grp.sylow.order-p2q]]): if $p > q$ then $n_p = 1$, and if $p < q$ then $n_q = 1$ unless $(p, q) = (2, 3)$. The route here does not count elements. It is the argument of [[grp.extensions.simple-group-order-restriction]], run on a group that need not be simple: there, too, $N_G(R)/C_G(R)$ sits inside $\operatorname{Aut}(R)$, and the only way for a larger prime to divide the order of that group, when $|R| \le \ell^2$, is $\ell = 2$, $m = 3$ with $R$ a four-group, which is where the $12$ in that theorem comes from.
+
+  *What else a reader might find.* For the larger prime the answer goes both ways: in $C_{12}$ both Sylow subgroups are central in their normalisers, and in $D_6$ only the one for $2$ is. In $A_4$ the Sylow subgroup for the larger prime is central in its normaliser. So in every group of order $p^2 q$ at least one Sylow subgroup is central in its normaliser; the script checks this on $37$ groups of ten orders. For order $p^3 q$ the same proof breaks, because $\operatorname{Aut}(R)$ can then have order divisible by larger primes in more ways: $S_4$, of order $2^3 \cdot 3$, has no normal Sylow subgroup at all.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 851
+  last: 901
+solves: x.grp.extensions.mixed-sheet.23
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (c): the order of $\operatorname{Aut}(R)$ has almost no room for the larger prime. [[tech.let-the-group-act]]
+    to recognise $A_4$. [[tech.trap-a-commutator-in-two-normal-subgroups]] in the exception.'
+- atom: tech.let-the-group-act
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (c): the order of $\operatorname{Aut}(R)$ has almost no room for the larger prime. [[tech.let-the-group-act]]
+    to recognise $A_4$. [[tech.trap-a-commutator-in-two-normal-subgroups]] in the exception.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (c): the order of $\operatorname{Aut}(R)$ has almost no room for the larger prime. [[tech.let-the-group-act]]
+    to recognise $A_4$. [[tech.trap-a-commutator-in-two-normal-subgroups]] in the exception.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (c): the order of $\operatorname{Aut}(R)$ has almost no room for the larger prime. [[tech.let-the-group-act]]
+    to recognise $A_4$. [[tech.trap-a-commutator-in-two-normal-subgroups]] in the exception.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (c): the order of $\operatorname{Aut}(R)$ has almost no room for the larger prime. [[tech.let-the-group-act]]
+    to recognise $A_4$. [[tech.trap-a-commutator-in-two-normal-subgroups]] in the exception.'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.extensions.burnside-normal-complement
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.extensions.false-smallest-prime-abelian-sylow
+- grp.extensions.simple-group-order-restriction
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.linear.order-of-gl
+- grp.pgroups.order-p-squared
+- grp.solvable.closure-properties
+- grp.sylow.order-p2q
+- grp.zoo.elementary-abelian-automorphisms
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.let-the-group-act
+- tech.tabulate-and-guess
+- tech.trap-a-commutator-in-two-normal-subgroups
+- tech.use-the-smallest-prime-divisor
+- x.grp.extensions.mixed-sheet.15
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (c): the order of $\operatorname{Aut}(R)$ has almost no room for the larger prime. [[tech.let-the-group-act]]
+    to recognise $A_4$. [[tech.trap-a-commutator-in-two-normal-subgroups]] in the exception.'
+  related_uses:
+  - '[[grp.extensions.cyclic-sylow-smallest-prime]], the case where $R$ is cyclic; [[grp.extensions.false-smallest-prime-abelian-sylow]],
+    which is the exception $A_4$; [[grp.sylow.order-p2q]]; [[x.grp.extensions.mixed-sheet.15]], which
+    gets solvability for the same orders, and more, from the theorem on simple groups.'

@@ -1,0 +1,31 @@
+id: x.grp.foundations.generators-and-totient.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) False, smallest witness $n = 3$. (b) True. (c) False, smallest witness $n = 6$. (d) True.
+
+  (a) $\varphi(1) = 1$ divides $1$ and $\varphi(2) = 1$ divides $2$, but $\varphi(3) = 2$ does not divide $3$.
+
+  (b) Let $a \mid b$ with $a, b \ge 1$, and for each prime $p$ dividing $b$ let $p^{j_p}$ and $p^{k_p}$ be the exact powers of $p$ dividing $a$ and $b$; then $0 \le j_p \le k_p$, and no other prime divides $a$. By part 1 of [[grp.foundations.totient-multiplicative]] (the prime powers are pairwise coprime) and $\varphi(1) = 1$, $\varphi(a) = \prod_p \varphi(p^{j_p})$ and $\varphi(b) = \prod_p \varphi(p^{k_p})$. For each $p$, $\varphi(p^{j_p})$ divides $\varphi(p^{k_p})$: if $j_p = 0$ it is $1$, and if $j_p \ge 1$ then $p^{j_p - 1}(p - 1)$ divides $p^{k_p - 1}(p - 1)$ by part 2. A product of divisors divides the product, so $\varphi(a) \mid \varphi(b)$.
+
+  (c) $\varphi(n) \ge n/2$ holds for $n = 1, 2, 3, 4, 5$ (values $1, 1, 2, 2, 4$), and fails at $n = 6$: $\varphi(6) = 2 < 3$.
+
+  (d) $n^2$ and $n$ have the same prime divisors, so part 3 of [[grp.foundations.totient-multiplicative]] gives $\varphi(n^2) = n^2 \prod_{p \mid n}(1 - 1/p) = n \cdot n \prod_{p \mid n}(1 - 1/p) = n\varphi(n)$. For $n = 1$ both sides are $1$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 590
+  last: 616
+solves: x.grp.foundations.generators-and-totient.07
+techniques: []
+references:
+- grp.foundations.false-prime-power-formula-for-any-base
+- grp.foundations.totient-multiplicative
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. Each part is settled by the product formula or by small values.
+  related_uses:
+  - '[[grp.foundations.false-prime-power-formula-for-any-base]], which proves $\varphi(n^k) = n^{k-1}\varphi(n)$;
+    Exercise 15. Read through the unit groups, (b) says that $(\mathbb{Z}/a)^\times$ has order dividing
+    that of $(\mathbb{Z}/b)^\times$; reduction mod $a$ maps the second onto the first ([[grp.zoo.units-mod-n]]).'

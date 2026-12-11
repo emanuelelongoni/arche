@@ -1,0 +1,20 @@
+id: grp.foundations.cyclic-classification
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (classification of cyclic groups).** Let $G = \langle g \rangle$ be cyclic.
+
+  1. If $g$ has infinite order, the *exponent map* $\varepsilon : \mathbb{Z} \to G$, $\varepsilon(k) = g^k$, is an isomorphism from $(\mathbb{Z}, +)$ to $G$.
+  2. If $g$ has finite order $n$, the map $\varepsilon_n : \mathbb{Z}/n \to G$, $\varepsilon_n([k]) = g^k$, is well defined (its value does not depend on the integer $k$ chosen to name the class $[k]$) and is an isomorphism from $(\mathbb{Z}/n, +)$ to $G$.
+  3. Consequently every infinite cyclic group is isomorphic to $\mathbb{Z}$, every cyclic group of order $n$ is isomorphic to $\mathbb{Z}/n$, and two cyclic groups are isomorphic if and only if they have the same order. Explicitly, if $G = \langle g \rangle$ and $H = \langle h \rangle$ with $|g| = |h|$ (equal and finite, or both infinite), then
+  $$g^k \longmapsto h^k \qquad (k \in \mathbb{Z})$$
+  is a well-defined isomorphism from $G$ to $H$, and it is the only isomorphism from $G$ to $H$ that sends $g$ to $h$.
+
+  The hypothesis that $G$ is cyclic cannot be dropped from the last sentence of part 3: groups of the same order need not be isomorphic ([[grp.foundations.false-same-order-isomorphic]]).
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 191
+  last: 201
+references:
+- grp.foundations.false-same-order-isomorphic

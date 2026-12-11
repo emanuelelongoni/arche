@@ -1,0 +1,15 @@
+id: grp.cosets.false-index-of-intersection-divides-product.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The same two subgroups of $S_3$: $[S_3 : H \cap K] = 6$ and $[S_3:H][S_3:K] = 9$. No abelian group is a witness, by [[grp.cosets.index-of-intersection-divides]].
+
+  *Where the argument fails.* The proof of [[grp.cosets.index-of-intersection-divides]] turns $[H : H \cap K]$, the number of cosets of $K$ inside $HK$, into the index $[HK : K]$ of a subgroup, and divides $[G:K]$ by it. Here $HK$ is a set of $4$ elements made of $2$ cosets of $K$, and $2$ does not divide $[S_3 : K] = 3$. Exercise 7 is this argument, with the wrong step to be found.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 351
+  last: 359
+refutes: grp.cosets.false-index-of-intersection-divides-product
+references:
+- grp.cosets.index-of-intersection-divides

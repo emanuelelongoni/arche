@@ -1,0 +1,31 @@
+id: x.tech.lift-from-a-quotient.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup with a cyclic quotient looks like an invitation to the move. But the conclusion is about elements commuting, not about a subgroup, and the hypothesis that does the work, that $N$ is central, cannot be seen above $N$. Compare $C_6$ and $S_3$, each with its subgroup $N$ of order $3$: in both, the subgroups above $N$ are $N$ and the whole group, and the quotient is cyclic of order $2$; one group is abelian and the other is not, and only in $C_6$ is $N$ central. What helps is to read the cyclic quotient as an equation up to $N$: every element is a power of one element, times an element of $N$.
+
+  Let $G/N = \langle gN \rangle$. Every $x \in G$ has $xN = g^i N$ for some integer $i$, so $x = g^i n$ with $n \in N$. Let $x = g^i n$ and $y = g^j m$ with $n, m \in N$. Since $n$ and $m$ are central,
+
+  $$xy = g^i n g^j m = g^i g^j n m = g^{i+j} nm, \qquad yx = g^j m g^i n = g^{j+i} mn ,$$
+
+  and $nm = mn$ because $n$ is central. So $xy = yx$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 362
+  last: 381
+solves: x.tech.lift-from-a-quotient.08
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.cyclic-over-central
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.order-p-squared
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - '[[grp.cosets.cyclic-over-central]], which is this statement; [[grp.cosets.quotient-by-centre-cyclic]],
+    the case $N = Z(G)$; [[grp.pgroups.order-p-squared]].'

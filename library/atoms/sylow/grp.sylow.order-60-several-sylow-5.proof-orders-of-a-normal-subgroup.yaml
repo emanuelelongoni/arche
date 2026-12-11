@@ -1,0 +1,93 @@
+id: grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on several Sylow $5$-subgroups: the possible orders of a normal subgroup.**
+
+  *Idea.* A proper normal subgroup whose order is divisible by $5$ contains all the Sylow $5$-subgroups, hence $24$ elements of order $5$, so it has order $30$, which has only one subgroup of order $5$. A proper normal subgroup of order prime to $5$ either has order $12$, and then contains a normal subgroup of order $3$ or $4$ that is characteristic in it and so normal in $G$, or has order $2$, $3$, $4$ or $6$, and then the quotient has a normal subgroup of order $5$ whose preimage is a proper normal subgroup of the first kind.
+
+  Since $60 = 5 \cdot 12$, $n_5$ divides $12$ and is $1$ modulo $5$; of the divisors $1, 2, 3, 4, 6, 12$ only $1$ and $6$ qualify. By hypothesis $n_5 \ne 1$, so $n_5 = 6$. Two different subgroups of order $5$ meet in $\lbrace e \rbrace$, so the six Sylow $5$-subgroups hold $6 \cdot 4 = 24$ elements of order $5$ ([[grp.sylow.elements-of-order-p]]).
+
+  Suppose, for a contradiction, that $N$ is a normal subgroup of $G$ with $N \ne \lbrace e \rbrace$ and $N \ne G$.
+
+  *Step 1: $5$ does not divide $|N|$.* Suppose it does. By Cauchy's theorem ([[grp.actions.cauchy]]) $N$ has a subgroup $Q$ of order $5$, which is a Sylow $5$-subgroup of $G$. Every Sylow $5$-subgroup of $G$ is $gQg^{-1}$ for some $g \in G$ ([[grp.sylow.conjugacy]]), and $gQg^{-1} \le gNg^{-1} = N$. So $N$ contains all six Sylow $5$-subgroups, hence the $24$ elements of order $5$ and $e$, and $|N| \ge 25$. Now $|N|$ is a multiple of $5$ dividing $60$, at least $25$ and less than $60$; the only such number is $30$. But a group of order $30$ has exactly one subgroup of order $5$ ([[grp.sylow.order-30]]), and $N$ has six. This contradiction proves Step 1.
+
+  *Step 2: no normal subgroup of order $12$.* By Lagrange's theorem and Step 1, $|N| \in \lbrace 2, 3, 4, 6, 12 \rbrace$. Suppose $|N| = 12$. By part 1 of [[grp.sylow.order-12]], $N$ has a normal Sylow $2$-subgroup or a normal Sylow $3$-subgroup; call it $M$, so $|M| = 4$ or $3$. Being normal in $N$, $M$ is the only subgroup of $N$ of its order ([[grp.sylow.normal-iff-unique]]). An automorphism of $N$ carries $M$ to a subgroup of $N$ of the same order, so to $M$: $M$ is characteristic in $N$. Since $N$ is normal in $G$, $M$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]), and $M \ne \lbrace e \rbrace, G$. So if $G$ has a normal subgroup of order $12$, it also has one of order $3$ or $4$. It remains to rule out $|N| \in \lbrace 2, 3, 4, 6 \rbrace$.
+
+  *Step 3: no normal subgroup of order $2$, $3$, $4$ or $6$.* Suppose $|N| \in \lbrace 2, 3, 4, 6 \rbrace$. The quotient $\bar G = G/N$ has order $30$, $20$, $15$ or $10$. In each case $\bar G$ has exactly one subgroup $\bar L$ of order $5$, which is therefore normal in $\bar G$: for order $30$ by [[grp.sylow.order-30]]; for order $15$ by part 1 of [[grp.sylow.order-pq-structure]]; for orders $20$ and $10$ because $n_5(\bar G)$ divides $4$, respectively $2$, and is $1$ modulo $5$, so it is $1$. Let $L$ be the set of $g \in G$ whose coset $gN$ lies in $\bar L$. By the correspondence theorem ([[grp.homs.correspondence]]) $L$ is a subgroup of $G$ containing $N$, normal because $\bar L$ is normal in $\bar G$, and $|L| = 5\,|N| \in \lbrace 10, 15, 20, 30 \rbrace$. So $L$ is a normal subgroup of $G$, neither $\lbrace e \rbrace$ nor $G$, whose order is divisible by $5$, which Step 1 has ruled out.
+
+  So no such $N$ exists, and $G$ is simple. $\blacksquare$
+
+
+  The step that most needs the number $60$ is Step 1: the $25$ elements forced into $N$ leave only one possible order, and it is an order with a forced normal Sylow $5$-subgroup. The false statement on several Sylow $5$-subgroups below shows the theorem failing in order $55$, and there Step 3 is the step that breaks.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 204
+  last: 225
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.order-12
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.order-30
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.order-pq-structure
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+legacy_target: grp.sylow.order-60-several-sylow-5
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-12
+- grp.sylow.order-30
+- grp.sylow.order-pq-structure
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
+  packaging:
+  - Contradiction, with a case split on whether $5$ divides $|N|$; Steps 2 and 3 reduce the second case
+    to the first, Step 2 by passing to a smaller normal subgroup and Step 3 by lifting from a quotient.

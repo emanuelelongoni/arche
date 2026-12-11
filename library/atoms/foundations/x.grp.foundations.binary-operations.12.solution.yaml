@@ -1,0 +1,29 @@
+id: x.grp.foundations.binary-operations.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer to (a).** Let $M$ be the monoid of real $2 \times 2$ matrices under multiplication, with neutral element $I$, and let $N$ be the set of matrices whose only possibly non-zero entry is the top left one. Write $D(x)$ for the matrix in $N$ with top left entry $x$. Then $D(x) D(y) = D(xy)$, so $N$ is closed under multiplication, and $D(1) D(x) = D(x) = D(x) D(1)$, so $D(1)$ is neutral in $N$. But $D(1) \ne I$. A smaller witness: $M = (\mathbb{Z}, \cdot)$ and $N = \lbrace 0 \rbrace$, whose neutral element is $0$.
+
+  (b) $f$ lies in $N$ and is neutral there, so $f f = f$ (take the element $f$ itself in the equation $f b = b$). If $f$ has a left or a right inverse in $M$, then Exercise 6 applied in $M$ gives $f = e$. $\blacksquare$
+
+  In both witnesses of (a), $f$ is not invertible in $M$: $D(1)$ has determinant $0$, and $0$ has no inverse in $(\mathbb{Z}, \cdot)$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 775
+  last: 793
+solves: x.grp.foundations.binary-operations.12
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.evaluate-a-product-two-ways]] in (b), through Exercise 6.'
+references:
+- grp.foundations.false-closed-subset-keeps-the-neutral-element
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.evaluate-a-product-two-ways]] in (b), through Exercise 6.'
+  related_uses:
+  - In a group every element is invertible, so by (b) a subgroup always has the same identity as the group,
+    even if the definition of a subgroup did not ask for it (lesson 5, `grp.foundations.subgroup-shares-identity-and-inverses`).
+    The false statement [[grp.foundations.false-closed-subset-keeps-the-neutral-element]] is the case
+    where the closed subset has no neutral element at all.

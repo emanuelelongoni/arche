@@ -1,0 +1,47 @@
+id: grp.cosets.central-quotient-not-prime.proof-prime-order-is-cyclic
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on the index of the centre: a quotient of prime order is cyclic.**
+
+  *Idea.* A quotient of prime order is cyclic, and a cyclic quotient by the centre is trivial. A non-cyclic group of order $4$ is a four-group. In order $pq$ the only divisors are $1$, $p$, $q$ and $pq$.
+
+  *Part 1.* Suppose $[G : Z(G)] = p$ with $p$ prime. Then $G/Z(G)$ has order $p$ (part 3 of [[grp.cosets.quotient-group]]), so it is cyclic ([[grp.cosets.prime-order-cyclic]]). By [[grp.cosets.quotient-by-centre-cyclic]], $G/Z(G)$ is then trivial, of order $1$, not $p$. This contradiction shows that the index is not a prime.
+
+  *Part 2.* Suppose $G$ is not abelian and $[G : Z(G)]$ is finite. The index is not $1$, since $Z(G) \ne G$ (part 3 of [[grp.cosets.centre]]), and it is not $2$ or $3$, by part 1. So it is at least $4$. If it equals $4$, then $G/Z(G)$ is a group of order $4$ that is not cyclic, by [[grp.cosets.quotient-by-centre-cyclic]]. Its elements other than the identity have orders dividing $4$ ([[grp.cosets.lagrange]]) and not equal to $4$, so they have order $2$, and $G/Z(G)$ is a four-group.
+
+  *Part 3.* Let $|G| = pq$ with $G$ not abelian. By Lagrange's theorem $|Z(G)|$ is $1$, $p$, $q$ or $pq$. It is not $pq$, since $G$ is not abelian. If it were $p$, the index $[G : Z(G)] = q$ would be prime, which part 1 forbids; likewise it is not $q$. So $|Z(G)| = 1$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 252
+  last: 265
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.prime-order-cyclic
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.central-quotient-not-prime
+references:
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.prime-order-cyclic
+- grp.cosets.quotient-by-centre-cyclic
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Part 1 by contradiction; parts 2 and 3 by elimination of cases.

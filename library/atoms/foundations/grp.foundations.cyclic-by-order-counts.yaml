@@ -1,0 +1,15 @@
+id: grp.foundations.cyclic-by-order-counts
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Lemma (the squeeze on the counts of orders).** Let $G$ be a finite group of order $n$. Suppose that $N_d(G) \le \varphi(d)$ for every positive divisor $d$ of $n$. Then $N_d(G) = \varphi(d)$ for every positive divisor $d$ of $n$. In particular $G$ has $\varphi(n) \ge 1$ elements of order $n$, so $G$ is cyclic.
+
+  Finiteness is used twice: for $n$ to be a number, and for every element order to divide it. The lemma has no version for infinite groups ([[grp.foundations.false-counting-criterion-infinite]]). The termwise proof uses the bound at every divisor $d$ that occurs as an element order. Bounds at the prime divisors alone are insufficient in general ([[grp.foundations.false-prime-exponents-suffice]]).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 148
+  last: 152
+references:
+- grp.foundations.false-counting-criterion-infinite
+- grp.foundations.false-prime-exponents-suffice

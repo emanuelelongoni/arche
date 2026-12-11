@@ -1,0 +1,44 @@
+id: x.grp.series.krull-remak-schmidt.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $n$ be the chief length of $G$, the common length of all chief series of $G$ ([[grp.series.chief-jordan-holder]]).
+
+  **(a)** Put $N_i = H_1 H_2 \cdots H_i$ for $0 \le i \le r$, with $N_0 = 1$. Each $N_i$ is normal in $G$, as a product of normal subgroups, and
+
+  $$1 = N_0 < N_1 < \cdots < N_r = G .$$
+
+  The inclusions are strict: $N_{i-1} \cap H_i = 1$ ([[grp.products.internal-product-of-many]], condition (iii)) and $H_i \ne 1$, so $H_i$ is not contained in $N_{i-1}$. This is a normal series of $G$ without repeated terms, of length $r$. By part 2 of [[grp.series.chief-jordan-holder]], every normal series without repeated terms has length at most $n$. So $r \le n$.
+
+  **(b)** By the same part 2, the series above can be refined to a chief series, and a proper refinement is longer. So $r = n$ if and only if the series $N_0 < \cdots < N_r$ is itself a chief series, that is, if and only if for each $i$ there is no normal subgroup $M$ of $G$ with $N_{i-1} < M < N_i$.
+
+  Fix $i$. Since $N_i = N_{i-1} \times H_i$, the subgroups $M$ of $G$ with $N_{i-1} \le M \le N_i$ are the subgroups $N_{i-1} (M \cap H_i)$ ([[grp.cosets.dedekind-law]]), and $M \mapsto M \cap H_i$ is a bijection from them to the subgroups of $H_i$, with inverse $U \mapsto N_{i-1} U$. If $M$ is normal in $G$ then $M \cap H_i$ is normal in $G$, hence in $H_i$. If $U$ is normal in $H_i$ then $U$ is normal in $G$, because $H_i$ is a direct factor of $G$ ([[grp.products.direct-factor-quotient]], part 2), and so $N_{i-1} U$ is normal in $G$. Hence there is a normal subgroup of $G$ strictly between $N_{i-1}$ and $N_i$ if and only if $H_i$ has a normal subgroup other than $1$ and $H_i$, that is, if and only if $H_i$ is not simple.
+
+  So $r = n$ exactly when every $H_i$ is simple.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 927
+  last: 955
+solves: x.grp.series.krull-remak-schmidt.10
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]]: the subgroups between $N_{i-1}$ and $N_{i-1} \times
+    H_i$ are read off inside $H_i$.'
+references:
+- grp.cosets.dedekind-law
+- grp.products.direct-factor-quotient
+- grp.products.internal-product-of-many
+- grp.series.chief-jordan-holder
+- grp.series.chief-series
+- grp.series.completely-reducible-groups
+- grp.series.composition-factors-of-products
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]]: the subgroups between $N_{i-1}$ and $N_{i-1} \times H_i$ are
+    read off inside $H_i$.'
+  related_uses:
+  - '[[grp.series.chief-series]]; [[grp.series.completely-reducible-groups]], the groups of part (b);
+    [[grp.series.composition-factors-of-products]], where a series is built through the factors of a product
+    in the same way.'

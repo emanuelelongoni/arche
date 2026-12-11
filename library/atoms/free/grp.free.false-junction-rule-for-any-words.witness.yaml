@@ -1,0 +1,14 @@
+id: grp.free.false-junction-rule-for-any-words.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $u = a\, a^{-1}$ and $v = b$. Here $u$ does not end with $b^{-1}$, so $c = \epsilon$ and the recipe returns $u v = a\, a^{-1} b$, which is not reduced; $\rho(uv) = b$.
+
+  *Where the argument fails.* At the step "two neighbours both in $u'$ are neighbours in $u$, so not an inverse pair", which needs $u$ to be reduced. Reducing $u$ and $v$ first and then applying the recipe does give $\rho(uv)$, because $\rho(uv) = \rho(\rho(u)\rho(v))$ (Exercise 11).
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 500
+  last: 508
+refutes: grp.free.false-junction-rule-for-any-words
+references: []

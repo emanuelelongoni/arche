@@ -1,0 +1,35 @@
+id: x.grp.products.direct-product.01.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $6$, $36$, $2$. (b) $12$, $2$. (c) $12$, $2$. (d) $36$, $12$, $12$.
+
+  In $\mathbb{Z}/n$ the element $k$ has order $n / \gcd(n, k)$ ([[grp.foundations.order-of-power]]), and a permutation has order the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). Then [[grp.products.order-in-product]] gives the order of a pair as the least common multiple of the two orders.
+
+  (a) $8$ has order $12/4 = 3$ and $3$ has order $18/3 = 6$, so $(8, 3)$ has order $\operatorname{lcm}(3, 6) = 6$. $3$ has order $12/3 = 4$ and $4$ has order $18/2 = 9$, so $(3, 4)$ has order $36$. $6$ has order $2$ and $9$ has order $2$, so $(6, 9)$ has order $2$.
+
+  (b) $(1\,2\,3)$ has order $3$ and $1$ has order $4$ in $\mathbb{Z}/4$, giving $12$. $(1\,2)$ has order $2$ and $2$ has order $2$, giving $2$.
+
+  (c) $(1\,2\,3\,4)$ has order $4$ and $(1\,2\,3)$ order $3$, giving $12$. $(1\,2)(3\,4)$ and $(1\,2)$ both have order $2$, giving $2$.
+
+  (d) In $\mathbb{Z}/12 \times \mathbb{Z}/18$ every element has order $\operatorname{lcm}(i, j)$ with $i$ dividing $12$ and $j$ dividing $18$, which divides $\operatorname{lcm}(12, 18) = 36$; and $(3, 4)$ has order $36$. In $S_3 \times \mathbb{Z}/4$ the orders in $S_3$ are $1, 2, 3$ and in $\mathbb{Z}/4$ they are $1, 2, 4$; the largest least common multiple is $\operatorname{lcm}(3, 4) = 12$. In $S_4 \times S_3$ the orders in $S_4$ are $1, 2, 3, 4$ and in $S_3$ they are $1, 2, 3$; the largest least common multiple is $\operatorname{lcm}(4, 3) = 12$, attained in (c).
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 564
+  last: 592
+solves: x.grp.products.direct-product.01
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.foundations.order-of-power
+- grp.permutations.order-from-cycle-type
+- grp.products.crt
+- grp.products.order-in-product
+annotations:
+  technique_note:
+  - None from the registry. The solution computes the order of each entry from a known formula and applies
+    [[grp.products.order-in-product]].
+  related_uses:
+  - The order of an element of $\mathbb{Z}/m \times \mathbb{Z}/n$ is the basis of [[grp.products.crt]];
+    the largest order of an element of a finite abelian group is its exponent ([[grp.abelian.exponent]]).

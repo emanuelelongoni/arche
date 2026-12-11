@@ -1,0 +1,34 @@
+id: x.grp.solvable.derived-subgroup.08.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *$N$ is central.* Let $n \in N$ and $g \in G$. The commutator $[n, g] = n \cdot (gn^{-1}g^{-1})$ lies in $N$, because $gn^{-1}g^{-1} \in N$ by normality and $N$ is closed under products. It also lies in $G'$, being a commutator. So $[n,g] \in N \cap G' = \lbrace e \rbrace$, and $n$ commutes with $g$. Hence $N \le Z(G)$; in particular $Z(G)/N$ makes sense.
+
+  *$Z(G)/N \le Z(G/N)$.* If $z \in Z(G)$, then for every $g$, $(zN)(gN) = zgN = gzN = (gN)(zN)$.
+
+  *$Z(G/N) \le Z(G)/N$.* Let $gN$ be central in $G/N$. For every $x \in G$, $[g,x]N = [gN, xN] = N$, so $[g, x] \in N$. Also $[g, x] \in G'$. So $[g,x] = e$, and $g$ commutes with every $x$: $g \in Z(G)$, and $gN \in Z(G)/N$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 545
+  last: 562
+solves: x.grp.solvable.derived-subgroup.08
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.work-in-a-quotient]].'
+references:
+- grp.products.internal-direct-product
+- grp.solvable.normal-subgroup-without-commutators-central
+- tech.trap-a-commutator-in-two-normal-subgroups
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - The first part is [[grp.solvable.normal-subgroup-without-commutators-central]] in the commutator lesson,
+    with $G'$ in place of the set of commutators. Trapping a commutator in an intersection of two normal
+    subgroups is also how [[grp.products.internal-direct-product]] shows that the two factors commute.
+    The condition $N \cap G' = \lbrace e \rbrace$ fails for $N = Z(G)$ in Exercise 1, where $Z(D_4) =
+    D_4'$; there $Z(D_4/Z(D_4))$ is all of the Klein four-group $D_4/Z(D_4)$, larger than $Z(D_4)/Z(D_4)$.

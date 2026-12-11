@@ -1,0 +1,48 @@
+id: x.grp.cosets.poincare.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *At most $n$ different subgroups are intersected.* If $g' = gh$ with $h \in H$, then $g'Hg'^{-1} = g(hHh^{-1})g^{-1} = gHg^{-1}$, because $hHh^{-1} = H$ for $h$ in the subgroup $H$. So $gHg^{-1}$ depends only on the left coset $gH$, and there are at most $n$ different subgroups $gHg^{-1}$; call them $H_1, \dots, H_r$ with $r \le n$. One of them is $H$ itself ($g = e$), so $N \subseteq H$.
+
+  *Each has index $n$.* A conjugate of a subgroup is a subgroup of the same index ([[grp.cosets.conjugate-subgroup]]).
+
+  *The index of $N$.* $N = H_1 \cap \dots \cap H_r$ is a subgroup, and by [[grp.cosets.poincare-several-subgroups]], $[G:N] \le n^r \le n^n$.
+
+  *$N$ is normal.* Let $x \in G$. Conjugation by $x$ is a bijection of $G$ ([[grp.cosets.conjugation-preserves-structure]]), so it carries the intersection of a family of subsets to the intersection of their images. The image of $gHg^{-1}$ is $xgHg^{-1}x^{-1} = (xg)H(xg)^{-1}$. As $g$ runs over $G$, so does $xg$, so the family of images is the family of all conjugates of $H$ again, and $xNx^{-1} = N$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 754
+  last: 773
+solves: x.grp.cosets.poincare.14
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
+    the bound.'
+- atom: tech.check-well-definedness
+  citation: '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
+    the bound.'
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
+    the bound.'
+references:
+- grp.actions.n-factorial
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.core
+- grp.cosets.poincare-several-subgroups
+- tech.bound-the-index-of-an-intersection
+- tech.check-well-definedness
+- tech.combine-all-conjugates
+annotations:
+  technique_note:
+  - '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
+    the bound.'
+  related_uses:
+  - $N$ is the core of $H$ ([[grp.cosets.core]]); [[grp.actions.n-factorial]] improves the bound to $n!$
+    by letting $G$ act on the cosets of $H$; Exercise 16 uses the same pattern of a finite family closed
+    under conjugation.

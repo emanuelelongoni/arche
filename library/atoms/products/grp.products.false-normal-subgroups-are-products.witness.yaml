@@ -1,0 +1,15 @@
+id: grp.products.false-normal-subgroups-are-products.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  The subgroup $E$ of pairs of equal sign in $S_3 \times S_3$, of [[grp.products.eg-equal-sign-pairs]]: it is normal, of order $18$, and both its projections are $S_3$, so it is not a product. A smaller, abelian witness is the diagonal of $C_2 \times C_2$, normal because the group is abelian.
+
+  *Where the argument fails.* Normality makes $A$, $A_0$, $B$ and $B_0$ normal in the factors, but it does not make the Goursat quotient trivial. What it does force: for $g \in G$ and $a \in A$, choose $(a, b) \in L$; the commutator of $(g, e)$ with $(a, b)$ is $(g a g^{-1} a^{-1}, e)$, which lies in $L \cap (G \times 1)$, so $g a g^{-1} a^{-1} \in A_0$. So $A/A_0$ lies in the centre of $G/A_0$, and in particular the Goursat quotient of a normal subgroup is abelian. In $E$ it is the group of order $2$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 472
+  last: 480
+refutes: grp.products.false-normal-subgroups-are-products
+references:
+- grp.products.eg-equal-sign-pairs

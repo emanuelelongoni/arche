@@ -1,0 +1,41 @@
+id: grp.homs.butterfly-body-meets-wings.proof-dedekind
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the lemma: Dedekind's law.**
+
+  *Idea.* The intersection $C \cap A_0(A \cap B_0)$ is of the form "a product, intersected with a subgroup that contains one factor", which Dedekind's law computes.
+
+  *Part 1.* Since $e \in A \cap B_0 \le C$, the product $(A \cap B_0)C$ equals $C$: it contains $eC = C$, and it lies in $C$ because $C$ is a subgroup. So
+
+  $$L_0 C = A_0 (A \cap B_0) C = A_0 C = L .$$
+
+  Since $L_0 \trianglelefteq L$ (by [[grp.homs.butterfly-normality]], part 3) and $C \le L$, the normal subgroup $L_0$ of $L$ permutes with the subgroup $C$ of $L$ ([[grp.cosets.permutable-subgroups]]): $C L_0 = L_0 C$. So $L = CL_0 = L_0C$. Every element of $L$ is then $xn$ with $x \in C$ and $n \in L_0$, and its coset $xnL_0$ is $xL_0$. The statement for $R$ is the same statement for the mirror configuration.
+
+  *Part 2.* Dedekind's law ([[grp.cosets.dedekind-law]]) says: if $H, M, J$ are subgroups with $H \le J$, then $H(M \cap J) = HM \cap J$. Apply it with $H = A \cap B_0$, $M = A_0$ and $J = C$; the hypothesis $H \le J$ holds because $B_0 \le B$. It gives
+
+  $$(A \cap B_0)(A_0 \cap C) = (A \cap B_0)A_0 \cap C .$$
+
+  On the left, $A_0 \cap C = A_0 \cap B$ because $A_0 \le A$, so the left side is $(A \cap B_0)(A_0 \cap B) = K$ by [[grp.homs.butterfly-normality]], part 2. On the right, $A_0 \trianglelefteq A$ and $A \cap B_0 \le A$, so the two permute ([[grp.cosets.permutable-subgroups]]) and $(A \cap B_0)A_0 = A_0(A \cap B_0) = L_0$. So $K = L_0 \cap C$. The mirror configuration has the same $C$ and the same $K$ (by part 2 of the normality theorem) and has $R_0$ in place of $L_0$, so $K = R_0 \cap C$ as well. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 271
+  last: 290
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
+- atom: grp.homs.butterfly-normality
+  citation: '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
+legacy_target: grp.homs.butterfly-body-meets-wings
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.permutable-subgroups
+- grp.homs.butterfly-normality
+annotations:
+  uses_note:
+  - '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
+  packaging:
+  - Direct; the right wing by symmetry.

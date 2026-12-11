@@ -1,0 +1,33 @@
+id: x.tech.do-linear-algebra-over-fp.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The lines that do the work make an elementary abelian quotient and compare dimensions; the order follows what each line refers to.
+
+  **Answer.** E, C, H, A, G, D. Lines B and F do not belong.
+
+  This is the only order, because each line needs the one before it. C uses the $\varphi$, $N_m$ and $N_n$ introduced in E. H speaks of the target of the isomorphism made in C. A bounds the dimension of the vector space found in H. G says "also" and "so exactly", so it follows A. D says "in the same way", which repeats A and G for $F_m$, and it uses the isomorphism of C. In C, normality is what makes the quotients groups. In H, the group is abelian because $(xy)^2 = e$, $x^2 = e$ and $y^2 = e$ give $xy = y^{-1}x^{-1} = yx$. In D, an isomorphism of groups between spaces over $\mathbb{F}_2$ is linear, because the only scalars are $0$ and $1$.
+
+  Line B assumes what is to be proved: that every free basis of $F_n$ has $n$ elements is the statement that the rank is well defined. Line F is false reasoning: $F_1 = \mathbb{Z}$ and $F_2$ are both countably infinite.
+
+  Two limits of the exercise. Lines A and G are logically independent, and only their wording ("also", "so exactly") puts G after A. And the proof is the one in [[tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group]] with $p = 2$, so a reader who has that instance in mind can follow it; what the exercise then tests is whether the reader recognises the argument in shuffled form and can say why B and F do not belong.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 497
+  last: 527
+solves: x.tech.do-linear-algebra-over-fp.13
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.free.false-same-cardinality-same-rank
+- tech.abelianise.eg-rank-of-a-free-group
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group]]; [[tech.abelianise.eg-rank-of-a-free-group]];
+    [[grp.free.false-same-cardinality-same-rank]], which is line F.'

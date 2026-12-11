@@ -1,0 +1,18 @@
+id: grp.solvable.false-minimal-normal-subgroup-is-abelian.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $S_5$ and $N = A_5$. The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ (a normal subgroup $N$ meets $A_5$ in a normal subgroup of the simple group $A_5$ ([[grp.permutations.an-simple]]); if $N \cap A_5 = A_5$ then $N$ is $A_5$ or $S_5$; if $N \cap A_5 = 1$ then $|N| \le 2$, and a normal subgroup of order $2$ would be central, while $Z(S_5) = 1$). So $A_5$ is a minimal normal subgroup, and it is not abelian. The group $A_5$ itself, with $N = A_5$, is a witness of order $60$, and that is the least order: a non-abelian minimal normal subgroup is a product of non-abelian simple groups ([[grp.series.minimal-normal-subgroup]]), and a non-abelian simple group has order at least $60$ ([[grp.solvable.smallest-nonsolvable-group]]).
+
+  *Where the argument fails.* Proof A of the anchor needs $N' \ne N$, which comes from the solvability of $N$. Here $A_5' = A_5$ ([[grp.solvable.an-perfect]]), so the characteristic subgroup $N'$ is all of $N$ and minimality says nothing.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 388
+  last: 396
+refutes: grp.solvable.false-minimal-normal-subgroup-is-abelian
+references:
+- grp.permutations.an-simple
+- grp.series.minimal-normal-subgroup
+- grp.solvable.an-perfect
+- grp.solvable.smallest-nonsolvable-group

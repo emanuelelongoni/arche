@@ -1,0 +1,59 @@
+id: x.grp.products.semidirect-families.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  One line of development.
+
+  (a) *$D_4$*, ten subgroups: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$; the four subgroups $\langle r^i s \rangle$ of order $2$, $i = 0, 1, 2, 3$; the two subgroups $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ of order $4$; and $D_4$. Normal: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$: six.
+
+  *$D_5$*, eight subgroups: $\lbrace e \rbrace$, $\langle r \rangle$, the five $\langle r^i s \rangle$, and $D_5$. Normal: $\lbrace e \rbrace$, $\langle r \rangle$, $D_5$: three.
+
+  *$D_6$*, sixteen subgroups: $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$; the six $\langle r^i s \rangle$; the three subgroups $\langle r^3, r^i s \rangle$, $i = 0, 1, 2$, of order $4$; the two subgroups $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ of order $6$; and $D_6$. Normal: the four subgroups of $\langle r \rangle$, the two of order $6$, and $D_6$: seven.
+
+  (b) The counts $10, 8, 16$ are $3 + 7$, $2 + 6$, $4 + 12$: the number of divisors of $n$ plus the sum of the divisors of $n$. *Conjecture:* $D_n$ has $\tau(n) + \sigma(n)$ subgroups, where $\tau(n)$ is the number of positive divisors of $n$ and $\sigma(n)$ is their sum; and it has $\tau(n) + 1$ normal subgroups when $n$ is odd and $\tau(n) + 3$ when $n$ is even.
+
+  (c) Let $H \le D_n$. The intersection $H \cap \langle r \rangle$ is a subgroup of the cyclic group $\langle r \rangle$ of order $n$, so it is $\langle r^d \rangle$ for exactly one positive divisor $d$ of $n$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  *Subgroups inside $\langle r \rangle$.* These are the $\langle r^d \rangle$, one for each divisor $d$: there are $\tau(n)$.
+
+  *Subgroups not inside $\langle r \rangle$.* Suppose $H$ contains some $r^i s$. If $r^j s$ is another element of $H$ outside $\langle r \rangle$, then $(r^j s)(r^i s) = r^{j - i}$ lies in $H \cap \langle r \rangle = \langle r^d \rangle$, so $j \equiv i \pmod d$. Hence
+
+  $$H = \langle r^d \rangle \cup \langle r^d \rangle\, r^i s = \lbrace r^{kd} \rbrace \cup \lbrace r^{i + kd} s \rbrace ,$$
+
+  and $H$ determines $d$ and the residue of $i$ modulo $d$. Conversely, for each divisor $d$ and each $i$ with $0 \le i < d$ this set is closed under the product rule: $r^{kd} \cdot r^{i + ld} s = r^{i + (k + l)d} s$, $\ r^{i + kd} s \cdot r^{ld} = r^{i + (k - l)d} s$, and $r^{i + kd} s \cdot r^{i + ld} s = r^{(k - l)d}$. A non-empty finite subset closed under products is a subgroup. So the subgroups not inside $\langle r \rangle$ correspond to the pairs $(d, i)$ with $d \mid n$ and $0 \le i < d$: there are $\sum_{d \mid n} d = \sigma(n)$. The subgroup for $(d, i)$ is $\langle r^d, r^i s \rangle$, of order $2n/d$; it is a dihedral group $D_{n/d}$ (with the conventions for $D_1$, $D_2$), as in Exercise 3(c).
+
+  Total: $\tau(n) + \sigma(n)$.
+
+  *Normal subgroups.* Each $\langle r^d \rangle$ is normal: conjugation by $r$ fixes $r^d$ and conjugation by $s$ sends it to $r^{-d}$, and $r$, $s$ generate $D_n$. Let $H = \langle r^d, r^i s \rangle$. Since $r\,(r^i s)\,r^{-1} = r^{i+2} s$ (Exercise 1), normality requires $r^{i+2}s \in H$, that is, $d \mid 2$. If $d = 1$ then $H = D_n$. If $d = 2$, which needs $n$ even, $H$ is one of the two subgroups $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ of index $2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). So there are $\tau(n) + 1$ normal subgroups for $n$ odd and $\tau(n) + 3$ for $n$ even. This agrees with (a): $3 + 3 = 6$, $2 + 1 = 3$, $4 + 3 = 7$.
+
+  *What else a reader might find.* For $n$ a prime $p$ the count is $2 + (p + 1) = p + 3$. The subgroups $\langle r^d, r^i s \rangle$ with fixed $d$ form one conjugacy class when $d$ is odd and two when $d$ is even, by the formula $r^k (r^i s) r^{-k} = r^{i + 2k} s$. And $D_n$ has a subgroup of every order dividing $2n$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 802
+  last: 841
+solves: x.grp.products.semidirect-families.05
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b). For (c), none from the registry: a subgroup
+    is described by its intersection with $\langle r \rangle$ and one element outside it.'
+references:
+- grp.cosets.index-two-normal
+- grp.foundations.subgroups-of-cyclic
+- grp.products.false-subgroups-of-semidirect-split
+- grp.products.semidirect-intermediate-subgroups
+- grp.zoo.dn-subgroup-count
+- grp.zoo.dn-subgroups
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for (a) and (b). For (c), none from the registry: a subgroup is described
+    by its intersection with $\langle r \rangle$ and one element outside it.'
+  related_uses:
+  - '[[grp.zoo.dn-subgroups]] and [[grp.zoo.dn-subgroup-count]] give the same classification on the data
+    sheet of $D_n$. Describing the subgroups of $N \rtimes H$ that contain $N$ is [[grp.products.semidirect-intermediate-subgroups]];
+    the subgroups here need not contain $N$. Each is still a subgroup of $N$ extended by a subgroup of
+    order at most $2$, but that second subgroup need not lie in the chosen complement $\langle s \rangle$:
+    $\langle rs \rangle$ meets both $\langle r \rangle$ and $\langle s \rangle$ only in $e$. That a subgroup
+    $K$ of $N \rtimes H$ need not be $(K \cap N) \rtimes (K \cap H)$ is [[grp.products.false-subgroups-of-semidirect-split]],
+    whose witness is this one for $n = 3$.'

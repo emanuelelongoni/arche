@@ -1,0 +1,16 @@
+id: grp.pgroups.false-order-statistics-determine-p-cubed.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $H_3$ and $C_3^3$: each has one element of order $1$ and $26$ of order $3$, but one is abelian and the other is not. Likewise $C_9 \rtimes C_3$ and $C_9 \times C_3$, with $8$ elements of order $3$ and $18$ of order $9$ each. The same holds for every odd $p$ ([[grp.pgroups.order-p-cubed-invariants]]).
+
+  *Where the argument fails.* Counting elements by order sees each cyclic subgroup on its own and nothing of how elements multiply with each other. For odd $p$ the $p$-th power map of a non-abelian group of order $p^3$ is a homomorphism, exactly as in an abelian group, so the counts of solutions of $g^p = e$ come out the same as in the abelian group of the same exponent. At order $p^4$ and beyond the same failure persists; at order $16$, $M_{16}$ and $C_8 \times C_2$ are a pair ([[grp.pgroups.false-modular-distinguished-by-order-statistics]]).
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 497
+  last: 505
+refutes: grp.pgroups.false-order-statistics-determine-p-cubed
+references:
+- grp.pgroups.false-modular-distinguished-by-order-statistics
+- grp.pgroups.order-p-cubed-invariants

@@ -1,0 +1,29 @@
+id: grp.zoo.f20-not-dicyclic.proof-count-involutions
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: count the elements of order $2$.**
+
+  *Idea.* An isomorphism carries elements of order $2$ to elements of order $2$; count them.
+
+  $F_{20}$ has five, the maps $x \mapsto -x + k$ ([[grp.zoo.f20-data-sheet]]). In $\mathrm{Dic}_5$, with $\gamma$ and $\beta$ as in [[grp.zoo.f20-not-dicyclic]], take $\gamma^i \beta^j$. If $j = 0$ its order is $1$ or $5$. If $j = 2$: $\beta^2$ is central (Proof A) of order $2$, and $\gamma^i$ commutes with it, so $\gamma^i \beta^2$ has order $2$ when $i = 0$ and order $10$ otherwise. If $j$ is odd: $(\gamma^i \beta^j)^2 = \gamma^i (\beta^j \gamma^i \beta^{-j}) \beta^{2j} = \gamma^i \gamma^{-i} \beta^{2j} = \beta^{2j} = \beta^2 \ne e$, since $2j \equiv 2$ modulo $4$; so $\gamma^i \beta^j$ has order $4$. So $\beta^2$ is the only element of order $2$, and the groups are not isomorphic. $\blacksquare$
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 369
+  last: 380
+cited_uses:
+- atom: grp.zoo.dicn-small-and-odd-cases
+  citation: '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
+- atom: grp.zoo.f20-data-sheet
+  citation: '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
+legacy_target: grp.zoo.f20-not-dicyclic
+references:
+- grp.zoo.dicn-small-and-odd-cases
+- grp.zoo.f20-data-sheet
+- grp.zoo.f20-not-dicyclic
+annotations:
+  uses_note:
+  - '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
+  packaging:
+  - Contradiction, by an invariant.

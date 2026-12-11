@@ -1,0 +1,49 @@
+id: grp.free.paths-in-the-tree.proof-backtracking-is-an-inverse-pair
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on paths in the tree.**
+
+  *Idea.* A walk backtracks exactly where the word it reads has an inverse pair, and the end of a walk is the product of what it reads; so the walks without backtracking are the reduced words, and a reduced word is determined by the element it represents.
+
+  *Statement 1.* The map $r \mapsto hr$ has inverse $r \mapsto h^{-1} r$. It carries the edge from $r$ to $ry$ to a pair $hr$, $hry$, which is the edge from $hr$ reading $y$. The rules $e r = r$ and $(h h') r = h (h' r)$ hold in $F$, so this is an action.
+
+  *Statement 2.* By the description of the edges, $r_i = r_{i-1} y_i$ for each $i$, so $r_k = r_0 y_1 \cdots y_k$. The walk backtracks at step $i$ when $r_{i-1} y_i y_{i+1} = r_{i-1}$, that is when $y_i y_{i+1} = e$ in $F$, that is when $y_{i+1} = y_i^{-1}$. So it does not backtrack exactly when no two neighbouring letters of $y_1 \cdots y_k$ form an inverse pair.
+
+  *Statement 3.* First, the product in $F$ of the letters of any word $v = y_1 \cdots y_k$ is $\rho(v)$. By induction on $k$: the product of $\rho(y_1 \cdots y_{k-1})$ and $y_k$ is $\rho(\rho(y_1 \cdots y_{k-1})\, y_k)$ by the definition of the product in $F$, and the word $\rho(y_1 \cdots y_{k-1})\, y_k$ is obtained from $y_1 \cdots y_k$ by removal steps, so the two have the same reduced form ([[grp.free.reduced-words]]).
+
+  Let $w$ be the reduced word $r^{-1} s$. The walk from $r$ reading $w$ ends at $r w = s$ by statement 2, and it does not backtrack. If another walk from $r$ to $s$ does not backtrack, it reads a reduced word $w'$ whose product is $r^{-1} s$; a reduced word is the product of its letters, so $w' = w$ as words, and a walk is fixed by its start and the word it reads. Any walk from $r$ to $s$ reads a word $v$ whose product $\rho(v)$ is $r^{-1} s = w$; and $\ell(v) \ge \ell(\rho(v))$ by statement 2 of [[grp.free.reduction-order]]. So no walk from $r$ to $s$ is shorter than $\ell(w)$, and $\operatorname{dist}(r, s) = \ell(r^{-1} s)$. Then $\operatorname{dist}(hr, hs) = \ell(r^{-1} h^{-1} h s) = \operatorname{dist}(r, s)$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 340
+  last: 355
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]],
+    [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]],
+    [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]],
+    [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].'
+- atom: grp.free.reduction-order
+  citation: '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]],
+    [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].'
+- atom: grp.free.tree-of-reduced-words
+  citation: '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]],
+    [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].'
+legacy_target: grp.free.paths-in-the-tree
+references:
+- grp.actions.action
+- grp.free.reduced-words
+- grp.free.reduced-words-form-a-group
+- grp.free.reduction-order
+- grp.free.tree-of-reduced-words
+annotations:
+  uses_note:
+  - '[[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.actions.action]].'
+  packaging:
+  - Direct.

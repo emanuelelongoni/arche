@@ -1,0 +1,34 @@
+id: x.grp.zoo.symmetric-group-s4.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Count the elements of order $2$. In $S_4$ there are $9$ (Exercise 2). In $SL_2(\mathbb{F}_3)$, let $A^2 = I$. By the Cayley–Hamilton theorem, $A^2 - \mathrm{tr}(A) A + \det(A) I = 0$, and $\det A = 1$, so $I - \mathrm{tr}(A) A + I = 0$, that is, $\mathrm{tr}(A) A = 2I$. As $2I \ne 0$ in $\mathbb{F}_3$, $\mathrm{tr}(A) \ne 0$, and $A = (2 / \mathrm{tr}(A)) I$ is a scalar matrix $\lambda I$. Its determinant is $\lambda^2 = 1$, so $\lambda = \pm 1$. So the only element of order $2$ is $-I$.
+
+  An isomorphism maps elements of order $2$ bijectively to elements of order $2$, and $9 \ne 1$. So $SL_2(\mathbb{F}_3) \not\cong S_4$. $\blacksquare$
+
+  The two groups have the same order and the same number of elements of order $3$, eight. Another invariant also tells them apart: $SL_2(\mathbb{F}_3)$ has centre $\lbrace \pm I \rbrace$, while $Z(S_4)$ is trivial.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 746
+  last: 763
+solves: x.grp.zoo.symmetric-group-s4.13
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of involutions; [[tech.count-elements-by-order]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of involutions; [[tech.count-elements-by-order]].'
+references:
+- grp.zoo.d4
+- grp.zoo.dic3
+- grp.zoo.q8
+- grp.zoo.s3
+- grp.zoo.sl2-f3
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the number of involutions; [[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.zoo.sl2-f3]]; [[grp.zoo.q8]] against [[grp.zoo.d4]], told apart the same way; [[grp.zoo.dic3]]
+    against $S_3 \times C_2$ ([[grp.zoo.s3]]).'

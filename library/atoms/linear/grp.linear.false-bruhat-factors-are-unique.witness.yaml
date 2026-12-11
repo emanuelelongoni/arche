@@ -1,0 +1,15 @@
+id: grp.linear.false-bruhat-factors-are-unique.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  In $GL_2(\mathbb{F}_3)$, with $w = P_{s_1}$: $\mathrm{diag}(1, 2)\,w = w\,\mathrm{diag}(2, 1)$, so $w = \mathrm{diag}(1,2)\,w\,\mathrm{diag}(2,1)^{-1}$ is a second expression for $w = I\,w\,I$. And for $w = e$ every $g \in B$ is $b\,I\,(b^{-1}g)$ for each of the $|B|$ choices of $b$.
+
+  *The step that fails.* If $b\,P_w\,b' = g$ and $c \in B \cap P_wBP_w^{-1}$, then $(bc)\,P_w\,(P_w^{-1}c^{-1}P_w\,b')$ is another expression, and $B \cap P_wBP_w^{-1}$ always contains $T$. Only $w$ is determined. The factors become unique when the left one is restricted to $U_w$ ([[grp.linear.bruhat-normal-form]]); the number of expressions $b\,P_w\,b'$ of a given $g$ is $|B \cap P_wBP_w^{-1}|$, which over $\mathbb{F}_q$ is $(q-1)^n q^{N_0 - \ell(w)}$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 765
+  last: 773
+refutes: grp.linear.false-bruhat-factors-are-unique
+references:
+- grp.linear.bruhat-normal-form

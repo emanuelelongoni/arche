@@ -1,0 +1,27 @@
+id: x.grp.linear.exceptional-isomorphisms.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $E_{12}(1)$ is $z \mapsto z + 1$: it fixes $\infty$ and exchanges $0$ and $1$, so it is $(0\ 1)$. $E_{21}(1)$ is $z \mapsto z/(z + 1)$: $\infty \mapsto 1$, $0 \mapsto 0$, $1 \mapsto 1/0 = \infty$, so it is $(\infty\ 1)$. The product is the matrix with rows $(2, 1), (1, 1) = (0, 1), (1, 1)$, the map $z \mapsto 1/(z + 1)$: $\infty \mapsto 0$, $0 \mapsto 1$, $1 \mapsto \infty$, the $3$-cycle $(\infty\ 0\ 1)$. This agrees with composing the permutations, right factor first: $(0\ 1)(\infty\ 1) = (\infty\ 0\ 1)$.
+
+  (b) A Möbius map fixing $\infty$ is $z \mapsto az + b$. For $(0\ 1)$: $0 \mapsto 1$ gives $b = 1$, and $1 \mapsto 0$ gives $a = -1$. So the map is $z \mapsto 1 - z$; it sends $2 \mapsto -1 = 2$, as it should.
+
+  For $(\infty\ 0\ 1\ 2)$, write $g(z) = (az + b)/(cz + d)$. From $g(\infty) = a/c = 0$, $a = 0$. From $g(2) = \infty$, $2c + d = 0$, so $d = c$. From $g(0) = b/d = 1$, $b = c$. So $g(z) = 1/(z + 1)$, and $g(1) = 1/2 = 2$. Its matrix, with rows $(0, 1), (1, 1)$, has determinant $-1$, not a square, in agreement with a $4$-cycle being odd.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 780
+  last: 798
+solves: x.grp.linear.exceptional-isomorphisms.01
+techniques: []
+references:
+- grp.linear.eg-generators-for-q-2-3-4
+- grp.linear.eg-lines-over-f2-and-f3
+- grp.linear.pgl2-sharply-three-transitive
+annotations:
+  technique_note:
+  - None from the registry. The solution evaluates Möbius maps and solves for coefficients from three
+    values.
+  related_uses:
+  - '[[grp.linear.eg-generators-for-q-2-3-4]]; [[grp.linear.pgl2-sharply-three-transitive]], which says
+    three values always determine the map; [[grp.linear.eg-lines-over-f2-and-f3]].'

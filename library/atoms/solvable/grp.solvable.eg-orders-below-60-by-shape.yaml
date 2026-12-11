@@ -1,0 +1,28 @@
+id: grp.solvable.eg-orders-below-60-by-shape
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: the orders below 60, sorted by the rule that settles them.**
+
+  Sort the integers $1, \dots, 59$ by the shape of their factorisation into primes ($p, q, r$ distinct).
+
+  - $1$: the trivial group.
+  - $p^n$ with $n \ge 1$ (25 orders): $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59$. Settled by [[grp.solvable.p-groups-solvable]].
+  - $pq$ (17 orders): $6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58$.
+  - $p^2q$ (8 orders): $12, 18, 20, 28, 44, 45, 50, 52$.
+  - $pqr$ (2 orders): $30, 42$.
+  - None of these shapes (6 orders): $24 = 2^3 \cdot 3$, $36 = 2^2 \cdot 3^2$, $40 = 2^3 \cdot 5$, $48 = 2^4 \cdot 3$, $54 = 2 \cdot 3^3$, $56 = 2^3 \cdot 7$.
+
+  The shapes $pq$, $p^2q$ and $pqr$ are settled by [[grp.solvable.orders-pq-p2q-pqr-solvable]]. The six left over need more. Each of them has exactly two prime divisors, so Burnside's theorem ([[grp.solvable.burnside-paqb]]) covers all six; without it, the theorem on orders below $60$ settles them through the Sylow cluster, and Exercises 6 and 7 settle them directly by Sylow arguments. The only orders below $60$ with three distinct prime divisors are $30$ and $42$, both square-free. The next order with three prime divisors is $60 = 2^2 \cdot 3 \cdot 5$, the order of $A_5$; it is the first order not of the form $p^aq^b$ or $pqr$, and the first at which a non-solvable group appears.
+
+  The same table, sorted instead by the argument that excludes a simple group of each order, is [[grp.sylow.eg-table-below-60]].
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 380
+  last: 395
+references:
+- grp.solvable.burnside-paqb
+- grp.solvable.orders-pq-p2q-pqr-solvable
+- grp.solvable.p-groups-solvable
+- grp.sylow.eg-table-below-60

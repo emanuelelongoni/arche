@@ -1,0 +1,26 @@
+id: grp.homs.correspondence
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the correspondence theorem).** Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection.
+
+  1. *Bijection.* The rule $H \mapsto H/N$ is a bijection from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$. Its inverse sends a subgroup $\mathcal{S}$ of $G/N$ to $\pi^{-1}(\mathcal{S})$, which is the union of the cosets that are elements of $\mathcal{S}$. So every subgroup of $G/N$ equals $H/N$ for exactly one subgroup $H$ of $G$ that contains $N$.
+  2. *Order.* For $H, K \in \operatorname{Sub}(G;N)$: $\ H \le K$ if and only if $H/N \le K/N$, and $H$ is a proper subgroup of $K$ if and only if $H/N$ is a proper subgroup of $K/N$. So $H \mapsto H/N$ is a lattice isomorphism.
+  3. *Meets and joins.* For every non-empty family $(H_i)_{i \in I}$ in $\operatorname{Sub}(G;N)$,
+  $$\Big(\bigcap_i H_i\Big)\Big/N = \bigcap_i \,(H_i/N), \qquad \Big\langle \bigcup_i H_i \Big\rangle\Big/N = \Big\langle \bigcup_i \,(H_i/N) \Big\rangle .$$
+  4. *Index.* For $N \le H \le K \le G$, the rule $kH \mapsto (kN)(H/N)$ is a well-defined bijection from the left cosets of $H$ in $K$ to the left cosets of $H/N$ in $K/N$. So $[K : H] = [K/N : H/N]$, as cardinals, for every group $G$. If $G$ is finite, $|H/N| = |H|/|N|$ and
+  $$[K:H] = \frac{|K|}{|H|} = \frac{|K|/|N|}{|H|/|N|} = [K/N : H/N] .$$
+  5. *Normality and quotients.* For $N \le H \le K \le G$: $\ H \trianglelefteq K$ if and only if $H/N \trianglelefteq K/N$, and then
+  $$K/H \cong (K/N)/(H/N), \qquad kH \mapsto (kN)(H/N) .$$
+  In particular ($K = G$), $H \trianglelefteq G$ if and only if $H/N \trianglelefteq G/N$, so $H \mapsto H/N$ is also a bijection from the normal subgroups of $G$ containing $N$ to the normal subgroups of $G/N$.
+
+  *Where the hypotheses are used.* Normality of $N$ in $G$ is what makes $G/N$ a group. Containment of $N$ guarantees injectivity and equality of indices: without it, injectivity can fail and the indices can differ ([[grp.homs.false-correspondence-all-subgroups]], [[grp.homs.false-index-below-n]]). Part 5 is relative to $K$: from $H/N \trianglelefteq K/N$ one obtains $H \trianglelefteq K$, not $H \trianglelefteq G$ ([[grp.homs.false-normal-upstairs-from-relative]]).
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 213
+  last: 227
+references:
+- grp.homs.false-correspondence-all-subgroups
+- grp.homs.false-index-below-n
+- grp.homs.false-normal-upstairs-from-relative

@@ -1,0 +1,31 @@
+id: x.grp.order.chains-and-antichains.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *If.* Let $G$ be cyclic of order $p^k$. Its subgroups are one of each order $p^i$, $0 \le i \le k$, and the subgroup of order $p^i$ lies in the one of order $p^j$ exactly when $p^i \mid p^j$, that is $i \le j$ ([[grp.foundations.subgroups-of-cyclic]]). Any two are comparable.
+
+  *Only if.* Suppose the subgroups of $G$ form a chain. $G$ is finite, so it has finitely many cyclic subgroups; choose $g$ with $\langle g \rangle$ of greatest order. For any $x \in G$, the subgroups $\langle x \rangle$ and $\langle g \rangle$ are comparable. If $\langle g \rangle \subsetneq \langle x \rangle$, then $\langle x \rangle$ would be a cyclic subgroup of greater order, against the choice of $g$. So $\langle x \rangle \subseteq \langle g \rangle$, and $x \in \langle g \rangle$. So $G = \langle g \rangle$ is cyclic, of order $n$ say. If two distinct primes $p$ and $q$ divided $n$, $G$ would have subgroups of orders $p$ and $q$, and neither contains the other since $p \nmid q$ and $q \nmid p$. So $n$ has at most one prime factor: $n = p^k$ (with $n = 1$ allowed, $k = 0$).
+
+  *Finiteness.* The Prüfer $2$-group is infinite and not cyclic, and its subgroups form a chain (the pair). The proof breaks at the choice of $g$: there is no cyclic subgroup of greatest order. ($\mathbb{Z}$ is not a witness: $2\mathbb{Z}$ and $3\mathbb{Z}$ are incomparable.)
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 793
+  last: 810
+solves: x.grp.order.chains-and-antichains.14
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: a cyclic subgroup of greatest order is chosen and shown
+    to be everything.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.subgroups-form-a-chain
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: a cyclic subgroup of greatest order is chosen and shown to be
+    everything.'
+  related_uses:
+  - '[[grp.order.subgroups-form-a-chain]], which completes the infinite case with the Prüfer groups; Exercise
+    10; [[grp.pgroups.unique-subgroup-of-order-p]].'

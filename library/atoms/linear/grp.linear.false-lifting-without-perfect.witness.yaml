@@ -1,0 +1,15 @@
+id: grp.linear.false-lifting-without-perfect.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $G = GL_2(\mathbb{F}_4)$, of order $180$, with $Z$ its centre, of order $3$. $G/Z = PGL_2(\mathbb{F}_4)$ is simple, by statement 4 of [[grp.linear.normal-subgroups-of-sl-and-gl]] (every element of $\mathbb{F}_4^\ast$ is a square). But $N = SL_2(\mathbb{F}_4)$, of order $60$, is a normal subgroup that is neither inside $Z$ nor equal to $G$. Here $NZ = G$ and $N \cap Z = \lbrace I \rbrace$, so $G$ is the direct product of $N$ and $Z$. A witness without matrices: $A_5 \times C_2$ with $Z = \lbrace e \rbrace \times C_2$ and $N = A_5 \times \lbrace e \rbrace$.
+
+  *The step that fails.* From $G = NZ$ one gets $G' = N' \le N$, correctly. The conclusion $N = G$ needs $G = G'$, and $GL_2(\mathbb{F}_4)' = SL_2(\mathbb{F}_4) \ne GL_2(\mathbb{F}_4)$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 618
+  last: 626
+refutes: grp.linear.false-lifting-without-perfect
+references:
+- grp.linear.normal-subgroups-of-sl-and-gl

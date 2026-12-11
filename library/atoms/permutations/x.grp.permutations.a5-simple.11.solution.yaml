@@ -1,0 +1,35 @@
+id: x.grp.permutations.a5-simple.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** One choice: $a = (1\,2)(3\,4)$ and $b = (1\,3\,5)$, with $ab = (1\,4\,3\,5\,2)$.
+
+  *The example.* Apply $b$ first, then $a$: $1 \mapsto 3 \mapsto 4$; $4 \mapsto 4 \mapsto 3$; $3 \mapsto 5 \mapsto 5$; $5 \mapsto 1 \mapsto 2$; $2 \mapsto 2 \mapsto 1$. So $ab = (1\,4\,3\,5\,2)$, a five-cycle.
+
+  *Any such pair generates.* Let $K = \langle a, b \rangle$. It contains $a$, $b$ and $ab$, of orders $2$, $3$ and $5$. The order of an element divides the order of a subgroup containing it ([[grp.cosets.lagrange]]), so $2$, $3$ and $5$ all divide $|K|$, and therefore $30$ divides $|K|$. Also $|K|$ divides $60$. So $|K|$ is $30$ or $60$. A subgroup of order $30$ would have index $2$ and be normal ([[grp.cosets.index-two-normal]]), which [[grp.permutations.a5-simple]] forbids. So $|K| = 60$ and $K = A_5$.
+
+  The condition on $ab$ matters. The elements $(1\,2)(3\,4)$ and $(1\,2\,3)$ have orders $2$ and $3$, and they generate the twelve even permutations fixing $5$; their product $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$ has order $3$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 758
+  last: 777
+solves: x.grp.permutations.a5-simple.11
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.free.presentation
+- grp.linear.finite-subgroups-of-so3
+- grp.permutations.a5-simple
+- grp.zoo.a5
+annotations:
+  technique_note:
+  - None from the registry. Lagrange's theorem is applied to three elements at once, and one remaining
+    order is excluded by the theorem of the lesson.
+  related_uses:
+  - 'Three elements of orders $2, 3, 5$ with $a \cdot b = ab$ are the generators of the rotation group
+    of the icosahedron: a half turn about an edge, a third of a turn about a face and a fifth of a turn
+    about a vertex ([[grp.linear.finite-subgroups-of-so3]]). The group defined abstractly by the relations
+    $a^2 = b^3 = (ab)^5 = e$ is a group of order $60$ isomorphic to $A_5$; presentations are the subject
+    of [[grp.free.presentation]]. The data sheet of the group is [[grp.zoo.a5]].'

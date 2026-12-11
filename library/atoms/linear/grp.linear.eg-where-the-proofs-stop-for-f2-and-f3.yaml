@@ -1,0 +1,32 @@
+id: grp.linear.eg-where-the-proofs-stop-for-f2-and-f3
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (where each proof stops for $\mathbb{F}_2$ and $\mathbb{F}_3$).** The same table for the two exceptional groups, acting on $P^1(\mathbb{F}_2)$ and $P^1(\mathbb{F}_3)$:
+
+  | hypothesis of the criterion | $SL_2(\mathbb{F}_2)$, order $6$ | $SL_2(\mathbb{F}_3)$, order $24$ |
+  |---|---|---|
+  | primitive action | yes: $2$-transitive on $3$ points | yes: $2$-transitive on $4$ points |
+  | kernel | trivial | $\lbrace I, -I \rbrace$ |
+  | (i) $Q$ normal in the stabiliser | yes: $Q$ is the stabiliser, of order $2$ | yes: order $3$ in a stabiliser of order $6$ |
+  | (ii) $Q$ abelian | yes | yes |
+  | (iii) the conjugates of $Q$ generate $S$ | yes: $3$ conjugates, $3$ transvections | yes: $4$ conjugates, $8$ transvections |
+  | $S$ perfect | **no**: $S'$ has order $3$ | **no**: $S'$ has order $8$ |
+
+  So nothing about the action fails, and nothing about $Q$ fails: statement 1 of [[grp.linear.psl-simple]] is true here too. Statement 2 of the theorem is also true, and it can be seen in the lists of normal subgroups. $SL_2(\mathbb{F}_2)$ has normal subgroups of orders $1, 3, 6$: the first lies in the kernel and the other two contain $S'$. $SL_2(\mathbb{F}_3)$ has normal subgroups of orders $1, 2, 8, 24$: the first two lie in the kernel and the other two contain $S'$ ([[grp.linear.eg-sl2-f3-on-four-points]]).
+
+  The one failure is perfectness, and inside the proof of [[grp.linear.sl-perfect]] it is one line: for $n = 2$ the proof writes $E_{12}(c)$ as $[\mathrm{diag}(a, a^{-1}), E_{12}(b)] = E_{12}((a^2 - 1)b)$ and needs an $a \in F^\ast$ with $a^2 \ne 1$. The equation $a^2 = 1$ has the solutions $1$ and $-1$ and no others, so such an $a$ exists exactly when $F^\ast$ has an element other than $\pm 1$, that is, when $F$ has more than three elements. (For $n \ge 3$ the proof uses $[E_{ij}(a), E_{jk}(1)] = E_{ik}(a)$ instead, which needs a third index and nothing about the field.)
+
+  Where the other two proofs stop:
+
+  - *Proof B.* With $a^2 = 1$ for every $a$, the matrix $u_a$ of Step 2 has diagonal $(1, 1)$ and upper right entry $tc(1 - a^2) = 0$: it is the identity. The detour of Case II needs $a$ with $a^2 = -1$; in $\mathbb{F}_3$ the squares are $0$ and $1$, and $-1 = 2$ is not among them; in $\mathbb{F}_2$, $-1 = 1$.
+  - *Proof C.* The class sizes of $PSL_2(\mathbb{F}_3)$ are $1, 3, 4, 4$, and $1 + 3 = 4$ divides $12$. The class sizes of $PSL_2(\mathbb{F}_2) \cong S_3$ are $1, 2, 3$, and $1 + 2 = 3$ divides $6$. The arithmetic test does not exclude these unions, and each of them is in fact a normal subgroup.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 510
+  last: 530
+references:
+- grp.linear.eg-sl2-f3-on-four-points
+- grp.linear.psl-simple
+- grp.linear.sl-perfect

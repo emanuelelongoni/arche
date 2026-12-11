@@ -1,0 +1,16 @@
+id: grp.solvable.false-infinite-group-has-solvable-radical.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  Let $D$ be the group of sequences $(x_1, x_2, \dots)$ with $x_n \in P_n$, the groups of the previous false statement, and only finitely many $x_n \ne e$. For each $m$, the sequences that are $e$ beyond coordinate $m$ form a normal subgroup $D_m \cong P_1 \times \dots \times P_m$, which is solvable by the product theorem and contains a copy of $P_m$, so has derived length at least $m$ by part 1 of the closure theorem. A largest solvable normal subgroup $R$ would contain every $D_m$, so $\operatorname{dl}(R) \ge m$ for every $m$, which is impossible for a solvable group. So $D$ has no largest solvable normal subgroup.
+
+  *Where the argument fails.* The proof chooses a solvable normal subgroup of largest order. In $D$ there are infinitely many, $D_1 < D_2 < \dots$, with no largest; their union is $D$ itself, which is not solvable by the previous false statement.
+
+  Dropping the other hypotheses of the closure theorem: without the normality of $N$ in part 3 there is no quotient $G/N$, and the nearest statement, that a group with a solvable subgroup of small index is solvable, is true for index at most $4$ and false for index $5$ (Exercise 10). Dropping finiteness from part (b) of the section criterion: an infinite solvable group, such as $\mathbb{Z}$, has no composition series at all (Exercise 7).
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 388
+  last: 398
+refutes: grp.solvable.false-infinite-group-has-solvable-radical
+references: []

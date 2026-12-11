@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-frattini-free-is-product-of-simples
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "a finite group with trivial Frattini subgroup is a direct product of simple groups."**
+
+  *Why it is tempting.* The converse is true: a finite simple group has trivial Frattini subgroup, and so has a direct product of such groups, by [[grp.nilpotent.frattini-of-product]]. And the statement itself is true for abelian groups. In a finite abelian group $G$ with $\Phi(G)$ trivial, every maximal subgroup $M$ is normal and $G/M$, having no subgroups other than itself and the trivial one, has prime order; the homomorphism from $G$ to the product of the groups $G/M$ is injective because its kernel is $\Phi(G)$; so every element has order a product of distinct primes. A finite abelian group is the direct product of its $p$-primary parts ([[grp.abelian.primary-decomposition]]); here each part is an abelian group in which every element other than the identity has order $p$, so it is a vector space over $\mathbb{F}_p$ and, by a choice of basis, a direct product of groups of order $p$ ([[grp.pgroups.elementary-abelian]]).
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 505
+  last: 513
+references:
+- grp.abelian.primary-decomposition
+- grp.nilpotent.frattini-of-product
+- grp.pgroups.elementary-abelian

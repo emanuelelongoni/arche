@@ -1,0 +1,19 @@
+id: grp.free.spanning-tree
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Definition and lemma (spanning trees).** Let $\Delta$ be a connected $X$-graph with base vertex $v_0$. A *spanning tree* of $\Delta$ is a set $Y$ of edges such that for every vertex $v$ there is exactly one reduced walk from $v_0$ to $v$ all of whose steps use edges of $Y$. This walk is the *tree walk* to $v$, and its label is written $t_v$; so $t_{v_0} = \epsilon$.
+
+  1. $\Delta$ has a spanning tree, and one in which every tree walk is a shortest walk from $v_0$ to its end. (If $V$ is infinite the proof makes one choice for each vertex.)
+  2. Let $Y$ be a spanning tree and $e \in Y$. Then $e$ is not a loop, and exactly one of the following holds: the tree walk to $\omega(e)$ is the tree walk to $\alpha(e)$ followed by the step $(e, 1)$; or the tree walk to $\alpha(e)$ is the tree walk to $\omega(e)$ followed by the step $(e, -1)$. Sending each vertex $v \ne v_0$ to the edge of the last step of its tree walk is a bijection from $V \setminus \lbrace v_0 \rbrace$ to $Y$. So if $\Delta$ has $k$ vertices, every spanning tree has $k - 1$ edges.
+  3. Let $\Delta$ be folded. Then the labels $t_v$ are reduced words, different vertices have different labels, and the set $T_Y = \lbrace t_v : v \in V \rbrace$ is closed under prefixes.
+  4. For the coset graph $\Gamma_H$ of a subgroup $H \le F(X)$: if $Y$ is a spanning tree, $T_Y$ is a Schreier transversal of $H$ ([[grp.free.schreier-transversal]]), with $t_v$ the representative of the coset $v$; and every Schreier transversal of $H$ is $T_Y$ for exactly one spanning tree $Y$.
+
+  The definition speaks only of $Y$ and of the vertices: if $\Delta$ is a subgraph of $\Delta'$ with the same vertices, a spanning tree of $\Delta$ is a spanning tree of $\Delta'$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 215
+  last: 224
+references:
+- grp.free.schreier-transversal

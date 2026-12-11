@@ -1,0 +1,42 @@
+id: x.grp.zoo.cyclic-groups-and-integers.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $n = 15$, and it is the smallest.
+
+  By [[grp.zoo.cn-automorphisms]], $\operatorname{Aut}(\mathbb{Z}/n)$ is isomorphic to the group $U_n$ of units modulo $n$. A cyclic group has at most one element of order $2$, since its elements of order $2$ are the generators of its unique subgroup of order $2$, and there are $\varphi(2) = 1$ of those ([[grp.zoo.cn-generators]], part 3, together with [[grp.foundations.cyclic-classification]]).
+
+  *$n = 15$.* $U_{15} = \lbrace 1, 2, 4, 7, 8, 11, 13, 14 \rbrace$. Three of these square to $1$ modulo $15$: $4^2 = 16$, $11^2 = 121 = 8 \cdot 15 + 1$, $14^2 = 196 = 13 \cdot 15 + 1$. So $U_{15}$ has three elements of order $2$ and is not cyclic.
+
+  *Smaller odd $n$.* For $n = 1$ the group is trivial. For $n = 3, 5, 7, 9, 11, 13$ the group $U_n$ has order $\varphi(n) = 2, 4, 6, 6, 10, 12$, and it has an element of that order: $2$ modulo $3$, $5$, $9$, $11$ and $13$, and $3$ modulo $7$. For example, modulo $13$ the powers of $2$ are $2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1$, twelve different values. So each of these groups is cyclic.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 607
+  last: 626
+solves: x.grp.zoo.cyclic-groups-and-integers.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$,
+    and $U_{15}$ has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing
+    order.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$,
+    and $U_{15}$ has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing
+    order.'
+references:
+- grp.foundations.cyclic-classification
+- grp.zoo.cn-automorphisms
+- grp.zoo.cn-generators
+- grp.zoo.false-aut-of-cyclic-is-cyclic
+- grp.zoo.units-mod-n
+- tech.count-elements-by-order
+- tech.search-the-small-groups-first
+- x.grp.zoo.cyclic-groups-and-integers.13
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$, and $U_{15}$
+    has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing order.'
+  related_uses:
+  - The same count of elements of order $2$ shows that $U_8$ and $U_{12}$ are not cyclic ([[grp.zoo.false-aut-of-cyclic-is-cyclic]]);
+    the full answer is in [[grp.zoo.units-mod-n]] and in Exercise [[x.grp.zoo.cyclic-groups-and-integers.13]].

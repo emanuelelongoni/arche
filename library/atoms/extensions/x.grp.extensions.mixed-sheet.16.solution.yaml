@@ -1,0 +1,56 @@
+id: x.grp.extensions.mixed-sheet.16.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) Apply [[grp.extensions.transfer-into-central-subgroup]], part 2, to $H = Z(G)$: the transfer $G \to Z(G)$ is $g \mapsto g^n$, so $P_n$ is a homomorphism with image in $Z(G)$. Its image is abelian, so its kernel contains $G'$ ([[grp.solvable.abelian-quotient-criterion]]).
+
+  (b) In $Q_8$ the centre $\lbrace 1, -1 \rbrace$ has index $4$, and $g^4 = 1$ for every $g$. The image of $P_4$ is trivial and the centre is not.
+
+  (c) Let $g, h \in G$. The quotient $G/Z(G)$ is abelian, so $G' \le Z(G)$ and the commutator $[h, g]$ is central; in particular it commutes with $g$ and with $h$. By [[grp.solvable.power-of-product-with-central-commutator]],
+
+  $$(gh)^p = g^p\, h^p\, [h, g]^{p(p-1)/2} .$$
+
+  By [[grp.solvable.central-commutator-powers]], $[h, g]^p = [h^p, g]$. Every element of $C_p \times C_p$ has order dividing $p$, so $h^p \in Z(G)$ and $[h^p, g] = e$. So $[h, g]^p = e$. As $p$ is odd, $(p - 1)/2$ is an integer and $p$ divides $p(p-1)/2$; so $[h, g]^{p(p-1)/2} = e$ and $(gh)^p = g^p h^p$.
+
+  (d) In $D_4 = \langle r, s \rangle$, of order $8$, the centre is $\lbrace e, r^2 \rbrace$ and the quotient by it has order $4$ and is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]), so it is $C_2 \times C_2$. But $(rs)^2 = e$ while $r^2 s^2 = r^2 \ne e$. For $p = 2$ the exponent $p(p-1)/2 = 1$ is not a multiple of $p$, and the formula of (c) reads $(gh)^2 = g^2 h^2 [h, g]$.
+
+  *Remark.* In (c) the index of the centre is $n = p^2$, and (a) gives only that $P_{p^2}$ is a homomorphism. That homomorphism is $P_p \circ P_p$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 611
+  last: 643
+solves: x.grp.extensions.mixed-sheet.16
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.use-the-transfer]] in (a); [[tech.compute-with-central-commutators]] in (c) and (d);
+    [[tech.search-the-small-groups-first]] in (b) and (d).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.use-the-transfer]] in (a); [[tech.compute-with-central-commutators]] in (c) and (d);
+    [[tech.search-the-small-groups-first]] in (b) and (d).'
+- atom: tech.use-the-transfer
+  citation: '[[tech.use-the-transfer]] in (a); [[tech.compute-with-central-commutators]] in (c) and (d);
+    [[tech.search-the-small-groups-first]] in (b) and (d).'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.derived-exponent-divides-index
+- grp.extensions.false-squares-of-lifts-additive
+- grp.extensions.transfer-into-central-subgroup
+- grp.linear.heisenberg-over-prime-fields
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators
+- tech.search-the-small-groups-first
+- tech.use-the-transfer
+- x.grp.extensions.mixed-sheet.08
+annotations:
+  technique_note:
+  - '[[tech.use-the-transfer]] in (a); [[tech.compute-with-central-commutators]] in (c) and (d); [[tech.search-the-small-groups-first]]
+    in (b) and (d).'
+  related_uses:
+  - '[[grp.extensions.derived-exponent-divides-index]], which is the second half of (a); [[x.grp.extensions.mixed-sheet.08]];
+    [[grp.extensions.false-squares-of-lifts-additive]], the case $p = 2$ seen through lifts; [[grp.linear.heisenberg-over-prime-fields]],
+    a group of order $p^3$ to which (c) applies.'

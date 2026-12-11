@@ -1,0 +1,39 @@
+id: grp.zoo.dn-axis-convention.proof-solve-for-fixed-vertices
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that any reflection will do.**
+
+  *Idea.* On the labels a reflection is $x \mapsto -x - k$. Its fixed vertices and exchanged edges are the solutions of two congruences. The second statement is the characterisation theorem applied inside $D_n$.
+
+  *1.* The vertex $x$ is fixed when $-x - k = x$, that is $2x = -k$ in $\mathbb{Z}/n$. The edge joining $x$ and $x + 1$ has its ends exchanged when $-x - k = x + 1$, that is $2x = -k - 1$ (then $x + 1 \mapsto -x - 1 - k = x$ also). If $n$ is odd, $2$ is invertible modulo $n$ and each congruence has exactly one solution. Let $x_0$ be the fixed vertex. Then $2\left(x_0 + \tfrac{n-1}{2}\right) = -k + n - 1 = -k - 1$ in $\mathbb{Z}/n$, so the exchanged edge is the one joining $x_0 + \tfrac{n-1}{2}$ and $x_0 + \tfrac{n+1}{2}$: the two vertices $\tfrac{n-1}{2}$ steps from $x_0$ one way and the other, which is the edge opposite $x_0$. If $n$ is even, $2x = c$ has no solution for odd $c$ and exactly two, differing by $n/2$, for even $c$. So for even $k$ there are two fixed vertices $x$ and $x + n/2$ and no exchanged edge, and for odd $k$ no fixed vertex and two exchanged edges, starting at $x$ and at $x + n/2$. Half of the values $k = 0, \dots, n-1$ are even. By part 5 of [[grp.zoo.dn-normal-form]], $\tau$ is the reflection of the plane in a line through $0$, its axis, and fixes exactly the points of that line. It fixes each vertex it fixes; and it fixes the midpoint of an edge whose ends it exchanges, because by (F1) it is affine and so sends the midpoint of the segment from $v_x$ to $v_{x+1}$ to the midpoint of the segment from $v_{x+1}$ to $v_x$. So the axis passes through those points.
+
+  *2.* $\tau$ has order $2$ by [[grp.zoo.dn-normal-form]], and by the multiplication rule
+
+  $$\tau\rho\tau = \sigma\rho^{k+1}\sigma\rho^k = \rho^{-k-1}\rho^k = \rho^{-1}.$$
+
+  Let $G = \langle \rho, \tau \rangle \le D_n$. With $r = \rho$ and $s = \tau$ the hypotheses of [[grp.zoo.dn-presentation-rotation-reflection]] hold, and so does condition (iii): $\rho$ has order $n$ and $\tau \notin \langle \rho \rangle$. So $|G| = 2n$, hence $G = D_n$, and the homomorphism $\varphi \colon D_n \to D_n$ with $\varphi(\rho) = \rho$, $\varphi(\sigma) = \tau$ is an isomorphism; it sends $\sigma\rho^j$ to $\tau\rho^j$. $\blacksquare$
+
+  *Remark.* Let $\theta$ be the rotation about the centre through half a step, $\pi/n$ clockwise, so that $\theta^2 = \rho$. For $\tau = \sigma\rho$ the automorphism above is the map $g \mapsto \theta^{-1} g \theta$, that is, conjugation by $\theta^{-1}$ (with conjugation by $h$ meaning $g \mapsto h g h^{-1}$, as in Exercises 4 and 16). Indeed every rotation $\lambda$ about $0$ satisfies $\sigma\lambda\sigma = \lambda^{-1}$ (multiply out $S$, a rotation matrix and $S$); for $\lambda = \theta$ this gives $\theta^{-1}\sigma = \sigma\theta$ and $\theta^{-1}\sigma\theta = \sigma\theta^2 = \sigma\rho$; and $\theta$ commutes with $\rho$, so $\theta^{-1}\sigma\rho^j\theta = \sigma\rho\,\rho^j = \tau\rho^j$. Conjugation by $\theta$ itself sends $\sigma$ to $\theta\sigma\theta^{-1} = \theta^2\sigma = \rho\sigma = \sigma\rho^{-1}$, the automorphism for $\tau = \sigma\rho^{-1}$. The half step is not a symmetry of $P_n$. It carries the polygon to the polygon with vertices at the midpoints of the arcs, and so carries an axis through a vertex to an axis through such a midpoint. Whether a symmetry of $P_n$ itself can do this is a question about conjugacy inside $D_n$, which the next lesson of the cluster settles.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 440
+  last: 457
+cited_uses:
+- atom: grp.zoo.dn-normal-form
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
+- atom: grp.zoo.dn-vertex-labelling
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
+legacy_target: grp.zoo.dn-axis-convention
+references:
+- grp.zoo.dn-normal-form
+- grp.zoo.dn-presentation-rotation-reflection
+- grp.zoo.dn-vertex-labelling
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
+  packaging:
+  - Direct.

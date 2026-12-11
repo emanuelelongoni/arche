@@ -1,0 +1,29 @@
+id: grp.series.central-automorphism
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Definition and theorem (central endomorphisms and central automorphisms).** Let $G$ be a group. An endomorphism $f$ of $G$ is *central* if $x^{-1} f(x) \in Z(G)$ for every $x \in G$. A *central automorphism* is an automorphism that is central. The set of central automorphisms of $G$ is written $\operatorname{Aut}_c(G)$.
+
+  1. *Central endomorphisms are the maps $\mathrm{id} + z$.* For every homomorphism $z : G \to Z(G)$ the map $\mathrm{id} + z : x \mapsto x\, z(x)$ is a central endomorphism of $G$. Every central endomorphism $f$ is of this form for exactly one $z$, namely $z(x) = x^{-1} f(x)$. Every central endomorphism is a normal endomorphism ([[grp.series.normal-endomorphism]]).
+  2. *Three descriptions of a central automorphism.* For an automorphism $\alpha$ of $G$ the following are equivalent:
+     - (a) $\alpha$ is central;
+     - (b) $\alpha$ commutes with every inner automorphism of $G$, that is, $\alpha$ is a normal endomorphism;
+     - (c) $\alpha(x) Z(G) = x Z(G)$ for every $x \in G$: $\alpha$ maps every coset of the centre to itself.
+  3. *They form a group.* $\operatorname{Aut}_c(G)$ is the centraliser of $\operatorname{Inn}(G)$ in $\operatorname{Aut}(G)$; it is a normal subgroup of $\operatorname{Aut}(G)$.
+  4. *Which $\mathrm{id} + z$ are automorphisms.* The kernel of $\mathrm{id} + z$ is $\lbrace c \in Z(G) : z(c) = c^{-1} \rbrace$. So $\mathrm{id} + z$ is injective if and only if $z(c) \ne c^{-1}$ for every $c \in Z(G)$ other than $e$. If $G$ satisfies Max-n and Min-n, in particular if $G$ is finite, then $\mathrm{id} + z$ is an automorphism if and only if it is injective.
+  5. *When there are none.* If $Z(G) = 1$, or if $G$ has no abelian quotient other than the trivial one (that is, $G$ equals its derived subgroup; [[grp.solvable.derived-subgroup]]), then the only homomorphism $G \to Z(G)$ is the trivial one, and the only central endomorphism of $G$ is the identity.
+
+  The correspondence in part 1 is between homomorphisms and central *endomorphisms*. A central endomorphism need not be an automorphism ([[grp.series.false-every-central-endomorphism-is-an-automorphism]]), and the composite of $\mathrm{id} + z$ and $\mathrm{id} + w$ is $\mathrm{id} + z + w + z \circ w$, which is $\mathrm{id} + (z + w)$ only when $z \circ w$ is trivial. So $\operatorname{Aut}_c(G)$ is in general neither in bijection with $\operatorname{Hom}(G, Z(G))$ nor isomorphic to it; Exercise 16 gives a case in which it is both. In an abelian group every automorphism is central. The equivalence of (a), (b) and (c) was Exercise 4 of the previous lesson ([[x.grp.series.fitting-lemma.04]]); for a direct product the automorphisms of [[grp.products.central-automorphisms-of-product]] are central automorphisms.
+
+  Without a chain condition the last sentence of part 4 fails: on $\mathbb{Z}$, with $z$ the identity, $\mathrm{id} + z$ is $x \mapsto 2x$, which is injective and not surjective.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 226
+  last: 241
+references:
+- grp.products.central-automorphisms-of-product
+- grp.series.false-every-central-endomorphism-is-an-automorphism
+- grp.series.normal-endomorphism
+- grp.solvable.derived-subgroup
+- x.grp.series.fitting-lemma.04

@@ -1,0 +1,42 @@
+id: x.grp.classification.orders-up-to-7.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $C_4$. (b) $C_6$. (c) $V_4$. (d) $C_6$. (e) $V_4$. (f) $S_3$.
+
+  (a) The units are $1, 2, 3, 4$. The powers of $2$ are $2, 4, 3, 1$, so $2$ has order $4$ and the group is cyclic of order $4$.
+
+  (b) The units are $1, \dots, 6$. The powers of $3$ are $3, 2, 6, 4, 5, 1$, so $3$ has order $6$ and the group is $C_6$.
+
+  (c) The units are $1, 3, 5, 7$, and $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ are all $1$ modulo $8$. So every element squares to $1$; a group of order $4$ with no element of order $4$ is $V_4$ by [[grp.classification.order-4]].
+
+  (d) The units are $1, 2, 4, 5, 7, 8$. The powers of $2$ are $2, 4, 8, 7, 5, 1$, so $2$ has order $6$ and the group is $C_6$.
+
+  (e) The units are $1, 5, 7, 11$, and $25$, $49$, $121$ are all $1$ modulo $12$. As in (c) the group is $V_4$.
+
+  (f) Count the matrices column by column. The first column can be any of the $3$ non-zero vectors in a plane over the field with two elements. The second column must lie outside the line spanned by the first, which has $2$ points, so it has $4 - 2 = 2$ choices. So there are $3 \times 2 = 6$ invertible matrices. They do not all commute: with $A$ having rows $(1, 1)$, $(0, 1)$ and $B$ having rows $(1, 0)$, $(1, 1)$, the product $AB$ has rows $(0, 1)$, $(1, 1)$ and $BA$ has rows $(1, 1)$, $(1, 0)$. A non-abelian group of order $6$ is $S_3$ by [[grp.classification.order-6]].
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 395
+  last: 422
+solves: x.grp.classification.orders-up-to-7.01
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]] in (f). The other parts compute the order of one element,
+    or note that every square is the identity, and then read the answer off the list.'
+references:
+- grp.classification.order-4
+- grp.classification.order-6
+- grp.linear.exceptional-isomorphisms
+- grp.linear.order-of-gl
+- grp.zoo.units-mod-n
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]] in (f). The other parts compute the order of one element, or
+    note that every square is the identity, and then read the answer off the list.'
+  related_uses:
+  - The count in (f) is the case $n = 2$, $q = 2$ of [[grp.linear.order-of-gl]]; the structure of the
+    unit groups in general is [[grp.zoo.units-mod-n]]. The isomorphism of (f) with $S_3$ comes from the
+    action of the matrices on the three non-zero vectors, and is one of [[grp.linear.exceptional-isomorphisms]].

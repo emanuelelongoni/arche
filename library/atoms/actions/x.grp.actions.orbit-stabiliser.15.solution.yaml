@@ -1,0 +1,27 @@
+id: x.grp.actions.orbit-stabiliser.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $y = g \cdot x$. By [[grp.actions.stabilisers-conjugate]], $G_y = g G_x g^{-1}$. Since $G$ is abelian, $g k g^{-1} = k$ for every $k$, so $g G_x g^{-1} = G_x$.
+
+  (b) Fix $x \in X$. The action is transitive, so every point of $X$ is in the orbit of $x$, and by (a) every point has stabiliser $G_x$. So each element of $G_x$ fixes every point of $X$, and by hypothesis $G_x = \lbrace e \rbrace$. Hence the stabiliser of every point is trivial: only the identity fixes any point. If $G$ is finite, [[grp.actions.orbit-stabiliser-finite-count]] gives $|X| = |G \cdot x| = |G| / |G_x| = |G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 634
+  last: 652
+solves: x.grp.actions.orbit-stabiliser.15
+techniques: []
+references:
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.permutations.cayley
+annotations:
+  technique_note:
+  - None from the registry. The action is given in the statement, and the solution applies [[grp.actions.stabilisers-conjugate]]
+    and [[grp.actions.orbit-stabiliser]] to it.
+  related_uses:
+  - An action that is transitive with trivial stabilisers is called regular; the action of any group on
+    itself by left multiplication is regular, which is [[grp.permutations.cayley]]. Part (b) says that
+    a transitive abelian permutation group is regular.

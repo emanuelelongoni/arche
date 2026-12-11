@@ -1,0 +1,54 @@
+id: grp.solvable.derived-series-functorial.proof-image-of-a-commutator
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the functoriality theorem: a homomorphism carries commutators to commutators.**
+
+  *Idea.* $f([a,b]) = [f(a), f(b)]$, so a homomorphism carries the generators of $G'$ onto the generators of $f(G)'$; repeat $i$ times.
+
+  *Part 0.* Induct on $j$. For $j = 0$ both sides are $G^{(i)}$. If $\big(G^{(i)}\big)^{(j)} = G^{(i+j)}$, then taking derived subgroups of both sides gives $\big(G^{(i)}\big)^{(j+1)} = \big(G^{(i+j)}\big)' = G^{(i+j+1)}$, by the definition of the derived series applied once to the group $G^{(i)}$ and once to $G$.
+
+  *Part 1 for $i = 1$.* Let $f \colon G \to K$ be a homomorphism and $a, b \in G$. Since $f$ preserves products and inverses ([[grp.homs.homomorphism]]),
+
+  $$f([a,b]) = f(a) f(b) f(a)^{-1} f(b)^{-1} = [f(a), f(b)].$$
+
+  Every pair of elements of $f(G)$ has the form $f(a), f(b)$, so $f$ maps the set $C$ of commutators of $G$ onto the set of commutators of $f(G)$. Now $G' = \langle C \rangle$, and every element of $\langle C \rangle$ is a product of elements of $C$ and their inverses ([[grp.foundations.generated-subgroup]]). Its image is the same product of elements of $f(C)$ and their inverses, so $f(\langle C \rangle) \le \langle f(C) \rangle$. Conversely $f(\langle C \rangle)$ is a subgroup, being the image of a subgroup under a homomorphism, and it contains $f(C)$, so it contains $\langle f(C) \rangle$. Hence $f(G') = \langle f(C) \rangle = f(G)'$.
+
+  *Part 1 in general.* Induct on $i$; the case $i = 0$ reads $f(G) = f(G)$. Suppose $f\big(G^{(i)}\big) = f(G)^{(i)}$. Apply the case $i = 1$ to the restriction of $f$ to the group $G^{(i)}$, which is a homomorphism:
+
+  $$f\big(G^{(i+1)}\big) = f\big((G^{(i)})'\big) = \big(f(G^{(i)})\big)' = \big(f(G)^{(i)}\big)' = f(G)^{(i+1)}.$$
+
+  For $N \trianglelefteq G$, apply this to the projection $\pi \colon G \to G/N$, $g \mapsto gN$, which is onto: $(G/N)^{(i)} = \pi\big(G^{(i)}\big) = \lbrace gN : g \in G^{(i)} \rbrace = G^{(i)}N/N$.
+
+  *Part 2.* If $H \le G$, every commutator of two elements of $H$ is a commutator of two elements of $G$, so the generators of $H'$ lie in $G'$ and $H' \le G'$. Induct on $i$: if $H^{(i)} \le G^{(i)}$, apply what was just shown to the subgroup $H^{(i)}$ of the group $G^{(i)}$ to get $H^{(i+1)} \le G^{(i+1)}$.
+
+  *Part 3.* Let $\alpha$ be an endomorphism of $G$. By Part 1, $\alpha\big(G^{(i)}\big) = \alpha(G)^{(i)}$, and by Part 2 applied to the subgroup $\alpha(G)$ of $G$, $\alpha(G)^{(i)} \le G^{(i)}$. If $\alpha$ is an automorphism then $\alpha(G) = G$, so $\alpha\big(G^{(i)}\big) = G^{(i)}$. Thus $G^{(i)}$ is characteristic, and taking $\alpha$ to be conjugation by $g$ shows $g G^{(i)} g^{-1} = G^{(i)}$ for all $g \in G$: $G^{(i)}$ is normal ([[grp.homs.characteristic-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 186
+  last: 211
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.solvable.commutator]], [[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]],
+    [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.solvable.derived-series-functorial
+references:
+- grp.foundations.generated-subgroup
+- grp.homs.characteristic-subgroup
+- grp.homs.homomorphism
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Direct for $i = 1$; induction on $i$ (and on $j$ for Part 0).

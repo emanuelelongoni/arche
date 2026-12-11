@@ -1,0 +1,41 @@
+id: x.grp.foundations.cyclic-groups.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) **True.** The rotations form a cyclic group of order $12$ ([[grp.foundations.eg-standard-cyclic-groups]]). The powers of $2$ modulo $13$ are $2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1$, all twelve units, so $(\mathbb{Z}/13)^\times = \langle 2 \rangle$ is cyclic of order $12$. Cyclic groups of the same order are isomorphic.
+
+  (b) **True.** Suppose $G \ne \lbrace e \rbrace$ and take $g \ne e$; then $G = \langle g \rangle$. If $g$ had infinite order, $g^2 \ne e$, and $g^2$ would generate $G$, so $g$ would be a power of $g^2$, which part 3 of [[grp.foundations.order-of-power-infinite]] forbids. So $|g| = n$ is finite and $|G| = n \ge 2$. If $n = dm$ for integers $d, m$ with $1 < d < n$, then $g^d \ne e$ (as $d < n$) and $|g^d| = n/d < n$ by [[grp.foundations.order-of-power]], so $g^d$ does not generate (the generators of a group of order $n$ are its elements of order $n$, [[grp.foundations.order-of-cyclic-group]], part 2), a contradiction. Hence $n$ is prime.
+
+  (c) **True.** Part 4 of [[grp.foundations.isomorphism-preserves-order]].
+
+  (d) **False.** The identity map of $\mathbb{Z}/3$ and the map $x \mapsto -x$ (which swaps $[1]$ and $[2]$) are two different isomorphisms from $\mathbb{Z}/3$ to itself; the second respects addition because $-(x + y) = (-x) + (-y)$. By part 3 of [[grp.foundations.cyclic-classification]], an isomorphism from $\langle g \rangle$ to $H$ is fixed by the image of $g$, which must be a generator of $H$ by (c), and each generator gives one. So there are exactly as many isomorphisms as $H$ has generators, and only one when $H$ has order $1$ or $2$.
+
+  (e) **True.** $A$ has order $4$ ([[grp.foundations.eg-quarter-turn-and-shear]]), so $\langle A \rangle$ is cyclic of order $4$, and $(\mathbb{Z}/5)^\times = \langle 2 \rangle$ is cyclic of order $4$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 674
+  last: 701
+solves: x.grp.foundations.cyclic-groups.08
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witness in (d), the first cyclic group with
+    two generators.'
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.eg-quarter-turn-and-shear
+- grp.foundations.eg-standard-cyclic-groups
+- grp.foundations.false-cyclic-unique-generator
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.no-proper-subgroups
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.order-of-power-infinite
+- grp.homs.aut-of-cyclic
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witness in (d), the first cyclic group with two generators.'
+  related_uses:
+  - '[[grp.foundations.false-cyclic-unique-generator]]; [[grp.homs.aut-of-cyclic]], which counts the isomorphisms
+    of $\mathbb{Z}/n$ to itself; [[grp.foundations.no-proper-subgroups]], which says more than (b).'

@@ -1,0 +1,24 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) **True.** The set contains $0 = 0/1$ and is closed under negation. Let $a/b$ and $c/d$ be reduced with $b, d$ squarefree, and $l = \operatorname{lcm}(b, d)$. Each prime divides $l$ at most once, because it divides each of $b, d$ at most once; so $l$ is squarefree. The sum is an integer over $l$, so its reduced denominator divides $l$ and is squarefree. Sums can cancel and still stay inside: $1/2 + 1/2 = 1$ and $1/6 + 1/10 = 8/30 = 4/15$. This set is $S_{1,M}$ with every $m_p = 1$.
+
+  (b) **False.** $1/2 + 1/3 = 5/6$, and $6$ is not a power of a prime.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 578
+  last: 593
+solves: x.grp.zoo.rationals-and-pruefer-groups.03
+techniques: []
+references:
+- grp.zoo.pair-dyadic-rationals-and-two-power-roots
+annotations:
+  technique_note:
+  - None from the registry. Part (a) is the subgroup test; part (b) is a witness.
+  related_uses:
+  - 'The set in (b) is the union of the subgroups $\mathbb{Z}[1/p]$ over all primes $p$, no one of which
+    contains another, and (b) shows that this union is not a subgroup. A union of a chain of subgroups,
+    by contrast, is always a subgroup, as in [[grp.zoo.pair-dyadic-rationals-and-two-power-roots]]: any
+    two of its elements lie in one member of the chain.'

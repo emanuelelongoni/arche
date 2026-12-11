@@ -1,0 +1,50 @@
+id: grp.free.infinite-dihedral-presentation.proof-alternating-words-and-reflections
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the presentations of the infinite dihedral group: alternating words and reflections.**
+
+  *Idea.* With only $s^2 = t^2 = e$, all that can be done to a word is to delete a repeated letter, which leaves the alternating words. The maps $x \mapsto -x$ and $x \mapsto 1 - x$ of $\mathbb{Z}$ send different alternating words to different maps, because their product is a translation by $1$.
+
+  *$D_\infty$ is a group, and its members are different.* Composing, for integers $m, n$ and every $x$:
+
+  $$\tau_m\tau_n = \tau_{m+n}, \qquad \tau_m\rho_n = \rho_{m+n}, \qquad \rho_n\tau_m = \rho_{n-m}, \qquad \rho_m\rho_n = \tau_{m-n};$$
+
+  for instance $\rho_n\tau_m(x) = n - (x + m) = \rho_{n-m}(x)$ and $\rho_m\rho_n(x) = m - (n - x) = \tau_{m-n}(x)$. So the set is closed under composition; it contains the identity $\tau_0$; and $\tau_n^{-1} = \tau_{-n}$, $\rho_n^{-1} = \rho_n$. It is a subgroup of the group of bijections of $\mathbb{Z}$. The values at $0$ and $1$ tell its members apart: $\tau_n(0) = n = \rho_n(0)$, while $\tau_n(1) = n + 1 \ne n - 1 = \rho_n(1)$.
+
+  *Statement 1.* Let $G = \langle s, t \mid s^2, t^2 \rangle$. Replace $s^{-1}$ by $s$ and $t^{-1}$ by $t$, and delete factors $ss$ and $tt$ until none is left; each deletion shortens the word, so this stops, at an alternating word. So the alternating words are a set of normal forms ([[grp.free.eg-two-reflections-of-the-line]] does the same). They are: the empty word, and for $k \ge 0$ the words $(st)^k s$ and $(ts)^k t$, and for $k \ge 1$ the words $(st)^k$ and $(ts)^k$.
+
+  For the model, $\rho_0^2 = \rho_1^2 = \tau_0$ by the composition rule, so the relators hold for $s \mapsto \rho_0$, $t \mapsto \rho_1$. Also $\rho_0\rho_1 = \tau_{-1}$ and $\rho_1\rho_0 = \tau_1$. So the values of the alternating words are
+
+  $$(st)^k \mapsto \tau_{-k}, \qquad (ts)^k \mapsto \tau_k, \qquad (st)^k s \mapsto \tau_{-k}\rho_0 = \rho_{-k}, \qquad (ts)^k t \mapsto \tau_k\rho_1 = \rho_{k+1} .$$
+
+  The first two families give the $\tau_m$ with $m \ne 0$, each once, and the empty word gives $\tau_0$; the last two give $\rho_c$ for $c \le 0$ and for $c \ge 1$, each once. So the values are pairwise different and are all of $D_\infty$; in particular $\rho_0, \rho_1$ generate $D_\infty$. By [[grp.free.presentation-recognition]], statement 2, $G \cong D_\infty$ and each element of $G$ is the value of exactly one alternating word. The element $st$ maps to $\tau_{-1}$, of infinite order, so it has infinite order.
+
+  *Statement 2.* Let $G = \langle r, s \mid s^2, srsr \rangle$. Then $s^{-1} = s$. From $srsr = e$: $sr = r^{-1}s^{-1} = r^{-1}s$, and $rsr = s^{-1} = s$, whence $s r^{-1} = r s$. So $s$ passes any power of $r$, inverting it: $s r^k = r^{-k} s$ for every integer $k$. Take a word, replace $s^{-1}$ by $s$, and move each letter $s$ to the right end by these rules, starting with the rightmost; then cancel $r$ against $r^{-1}$ and delete $ss$. The result is $r^k s^j$ with $k \in \mathbb{Z}$ and $j \in \lbrace 0, 1 \rbrace$: these words are normal forms. For the model, $r \mapsto \tau_1$, $s \mapsto \rho_0$: $\rho_0^2 = \tau_0$, and $\rho_0\tau_1 = \rho_{-1}$, so $\rho_0\tau_1\rho_0\tau_1 = \rho_{-1}^2 = \tau_0$. The relators hold. The value of $r^k$ is $\tau_k$ and the value of $r^k s$ is $\tau_k\rho_0 = \rho_k$: all different, and all of $D_\infty$. By recognition, statement 2, $G \cong D_\infty$ with unique normal forms $r^k s^j$. The element $r$ maps to $\tau_1$, of infinite order, and $r^k s$ maps to $\rho_k$, of order $2$. $\blacksquare$
+
+
+  **A second route to statement 2.** Given statement 1, statement 2 needs no model: the rules $r \mapsto st$, $s \mapsto s$ and $s \mapsto s$, $t \mapsto sr$ define homomorphisms between the two presented groups that undo each other, as in Proof B of [[grp.free.dihedral-presentation]] with the relator $r^n$ deleted (the comparison paragraph there carries this out). That route shows the two presentations give the same group without listing the elements of either.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 543
+  last: 568
+cited_uses:
+- atom: grp.free.eg-two-reflections-of-the-line
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
+- atom: grp.free.normal-form-set
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
+- atom: grp.free.presentation-recognition
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
+legacy_target: grp.free.infinite-dihedral-presentation
+references:
+- grp.free.dihedral-presentation
+- grp.free.eg-two-reflections-of-the-line
+- grp.free.normal-form-set
+- grp.free.presentation-recognition
+annotations:
+  uses_note:
+  - '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
+  packaging:
+  - 'Direct, twice: normal forms, and a model in which they have different values. No count is possible,
+    so statement 2 of the recognition theorem is used, not statement 1.'

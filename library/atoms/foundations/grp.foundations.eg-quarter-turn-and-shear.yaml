@@ -1,0 +1,24 @@
+id: grp.foundations.eg-quarter-turn-and-shear
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a rotation of finite order and a shear of infinite order).** In $GL_2(\mathbb{R})$ let
+
+  $$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} .$$
+
+  *The rotation.* As computed in the pair above, $A, A^2, A^3$ are not $I$ and $A^4 = I$, so $|A| = 4$. Every integer $m$ is $4q + r$ with $0 \le r \le 3$, and $A^m = (A^4)^q A^r = A^r$. So the powers of $A$ are exactly $I, A, A^2, A^3$, four different matrices, as [[grp.foundations.distinct-powers]] says.
+
+  *The shear.* We show $B^m = \begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix}$ for every integer $m$. For $m = 0$ it is $I$. If it holds for some $m \ge 0$, then
+
+  $$B^{m+1} = B^m B = \begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & m + 1 \\ 0 & 1 \end{pmatrix} ,$$
+
+  so it holds for all $m \ge 0$. The product of $\begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & -m \\ 0 & 1 \end{pmatrix}$ in either order is $I$, so $B^{-m} = (B^m)^{-1} = \begin{pmatrix} 1 & -m \\ 0 & 1 \end{pmatrix}$, which is the formula for $-m$. Hence $B^m \ne I$ for $m \ne 0$: $B$ has infinite order, and its powers are pairwise different.
+
+  So $GL_2(\mathbb{R})$ has elements of finite order other than $I$ and elements of infinite order; it is neither a torsion group nor torsion-free.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 309
+  last: 323
+references:
+- grp.foundations.distinct-powers

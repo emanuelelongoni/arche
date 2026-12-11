@@ -1,0 +1,63 @@
+id: grp.classification.eg-table-up-to-15
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (one table for all 28 groups).** The table gives, for each group of order at most $15$, its order statistics, the order of its centre and its class equation. For an abelian group of order $n$ the centre is the whole group and the class equation is $n = 1 + 1 + \cdots + 1$; the column says "abelian".
+
+  | Order | Group | Order statistics | $\lvert Z \rvert$ | Class equation |
+  |---|---|---|---|---|
+  | $1$ | trivial | (none) | $1$ | $1$ |
+  | $p$ | $C_p$, $p = 2, 3, 5, 7, 11, 13$ | $p{:}(p-1)$ | $p$ | abelian |
+  | $4$ | $C_4$ | $2{:}1,\ 4{:}2$ | $4$ | abelian |
+  | $4$ | $V_4$ | $2{:}3$ | $4$ | abelian |
+  | $6$ | $C_6$ | $2{:}1,\ 3{:}2,\ 6{:}2$ | $6$ | abelian |
+  | $6$ | $S_3$ | $2{:}3,\ 3{:}2$ | $1$ | $1 + 2 + 3$ |
+  | $8$ | $C_8$ | $2{:}1,\ 4{:}2,\ 8{:}4$ | $8$ | abelian |
+  | $8$ | $C_4 \times C_2$ | $2{:}3,\ 4{:}4$ | $8$ | abelian |
+  | $8$ | $C_2^3$ | $2{:}7$ | $8$ | abelian |
+  | $8$ | $D_4$ | $2{:}5,\ 4{:}2$ | $2$ | $1 + 1 + 2 + 2 + 2$ |
+  | $8$ | $Q_8$ | $2{:}1,\ 4{:}6$ | $2$ | $1 + 1 + 2 + 2 + 2$ |
+  | $9$ | $C_9$ | $3{:}2,\ 9{:}6$ | $9$ | abelian |
+  | $9$ | $C_3 \times C_3$ | $3{:}8$ | $9$ | abelian |
+  | $10$ | $C_{10}$ | $2{:}1,\ 5{:}4,\ 10{:}4$ | $10$ | abelian |
+  | $10$ | $D_5$ | $2{:}5,\ 5{:}4$ | $1$ | $1 + 2 + 2 + 5$ |
+  | $12$ | $C_{12}$ | $2{:}1,\ 3{:}2,\ 4{:}2,\ 6{:}2,\ 12{:}4$ | $12$ | abelian |
+  | $12$ | $C_6 \times C_2$ | $2{:}3,\ 3{:}2,\ 6{:}6$ | $12$ | abelian |
+  | $12$ | $A_4$ | $2{:}3,\ 3{:}8$ | $1$ | $1 + 3 + 4 + 4$ |
+  | $12$ | $D_6$ | $2{:}7,\ 3{:}2,\ 6{:}2$ | $2$ | $1 + 1 + 2 + 2 + 3 + 3$ |
+  | $12$ | $\mathrm{Dic}_3$ | $2{:}1,\ 3{:}2,\ 4{:}6,\ 6{:}2$ | $2$ | $1 + 1 + 2 + 2 + 3 + 3$ |
+  | $14$ | $C_{14}$ | $2{:}1,\ 7{:}6,\ 14{:}6$ | $14$ | abelian |
+  | $14$ | $D_7$ | $2{:}7,\ 7{:}6$ | $1$ | $1 + 2 + 2 + 2 + 7$ |
+  | $15$ | $C_{15}$ | $3{:}2,\ 5{:}4,\ 15{:}8$ | $15$ | abelian |
+
+  *How each row is computed.*
+
+  - *Cyclic groups.* $C_n$ has one subgroup of each order $d$ dividing $n$, and that subgroup is cyclic, so $C_n$ has exactly $\varphi(d)$ elements of order $d$, where $\varphi$ is Euler's function ([[grp.foundations.subgroups-of-cyclic]]). For example $C_{12}$ has $\varphi(2), \varphi(3), \varphi(4), \varphi(6), \varphi(12) = 1, 2, 2, 2, 4$.
+  - *Direct products.* The order of $(g, h)$ is the least common multiple of the orders of $g$ and $h$ ([[grp.products.direct-product]]). In $C_6 \times C_2$, written additively as $\mathbb{Z}/6 \times \mathbb{Z}/2$: the elements of order $2$ are $(3, 0)$, $(0, 1)$, $(3, 1)$; those of order $3$ are $(2, 0)$, $(4, 0)$; the remaining six have order $6$. $C_4 \times C_2$, $C_2^3$, $V_4$ and $C_3 \times C_3$ are done the same way.
+  - *Dihedral groups.* The rotations $r^k$ form a copy of $C_n$. Each of the $n$ reflections $r^k s$ has order $2$, because $(r^k s)^2 = r^k (s r^k s^{-1}) s^2 = r^k r^{-k} = e$. So $D_n$ has the order statistics of $C_n$ with $n$ more elements of order $2$.
+  - *$Q_8$ and $\mathrm{Dic}_3$.* Write $m = 2$ for $Q_8$ and $m = 3$ for $\mathrm{Dic}_3$, so that $a$ has order $2m$ and $b^2 = a^m$. The powers of $a$ form a copy of $C_{2m}$. Each of the $2m$ elements $a^i b$ has $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^m = a^m$, which has order $2$, so $a^i b$ has order $4$.
+  - *$A_4$.* Its elements are $e$, three double transpositions of order $2$ and eight $3$-cycles ([[grp.zoo.a4]]).
+
+  *How the class equations are computed.* For $D_n$: conjugation by a rotation fixes each rotation, and conjugation by a reflection sends $r^k$ to $r^{-k}$; so the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$. For the reflections, $r (r^k s) r^{-1} = r^{k+2} s$ and $s (r^k s) s^{-1} = r^{-k} s$, with exponents read modulo $n$. Conjugating by $r$ again and again shows that $r^k s$ is conjugate to $r^j s$ whenever $j \equiv k + 2t \pmod n$ for some integer $t$; conjugating by $s$ replaces $k$ by $-k$. When $n$ is odd every residue $j$ has the form $k + 2t$ modulo $n$ (take $t$ with $2t \equiv j - k$, possible since $2$ is invertible modulo $n$), so all $n$ reflections are conjugate. When $n$ is even, the parity of an exponent does not depend on the representative chosen modulo $n$, and both moves keep it ($k + 2$ and $-k$ have the parity of $k$); every conjugation in $D_n$ is a composite of conjugations by $r$ and by $s$, since $r$ and $s$ generate, so $r^k s$ is conjugate to the $r^j s$ with $j - k$ even and to no other reflection. Hence for $n$ odd the classes are $\lbrace e \rbrace$, $(n-1)/2$ pairs of rotations, and all $n$ reflections; for $n$ even they are $\lbrace e \rbrace$, $\lbrace r^{n/2} \rbrace$, $(n-2)/2$ pairs of rotations, and two classes of $n/2$ reflections. The same computation, with $a$ in place of $r$ and $b$ in place of $s$, gives the classes of $Q_8$ and $\mathrm{Dic}_3$: $\lbrace e \rbrace$, $\lbrace a^m \rbrace$, the pairs $\lbrace a^i, a^{-i} \rbrace$, and the elements $a^i b$ split by the parity of $i$ into two classes of $m$. For $A_4$ see [[grp.zoo.a4]]. The order of the centre is the number of classes of size $1$ ([[grp.actions.class-equation]]).
+
+  *Presentations.* Each non-abelian group of the list has a presentation on two generators, and coset enumeration by the check script confirms the order of each:
+
+  $$\begin{aligned}
+  D_n &= \langle r, s \mid r^n = s^2 = e,\ s r s^{-1} = r^{-1} \rangle \quad (n = 3, 4, 5, 6, 7), \\
+  Q_8 &= \langle a, b \mid a^4 = e,\ b^2 = a^2,\ b a b^{-1} = a^{-1} \rangle , \\
+  \mathrm{Dic}_3 &= \langle a, b \mid a^6 = e,\ b^2 = a^3,\ b a b^{-1} = a^{-1} \rangle , \\
+  A_4 &= \langle x, y \mid x^2 = y^3 = (xy)^3 = e \rangle .
+  \end{aligned}$$
+
+  The last is proved by hand in [[grp.classification.eg-recognise-from-presentation]].
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 279
+  last: 328
+references:
+- grp.actions.class-equation
+- grp.classification.eg-recognise-from-presentation
+- grp.foundations.subgroups-of-cyclic
+- grp.products.direct-product
+- grp.zoo.a4

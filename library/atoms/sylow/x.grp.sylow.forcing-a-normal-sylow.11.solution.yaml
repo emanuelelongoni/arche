@@ -1,0 +1,32 @@
+id: x.grp.sylow.forcing-a-normal-sylow.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $9$ or $27$. The core has order $27$ in $C_{108}$, and order $9$ in $C_3 \times C_3 \times A_4$.
+
+  $108 = 2^2 \cdot 3^3$, so $|S| = 27$ and $[G : S] = 4$. The quotient of $G$ by the core $K$ embeds in $S_4$ ([[grp.actions.n-factorial]]), so $|G/K|$ divides $\gcd(108, 24) = 12$. Hence $|K| \ge 9$. As $K \le S$, $|K|$ divides $27$, so $|K| \in \lbrace 9, 27 \rbrace$. (This is [[grp.sylow.normal-core-of-a-sylow]] with $a = 3$ and $e = 1$, since the largest power of $3$ dividing $4! = 24$ is $3$.)
+
+  Both happen. In the abelian group $C_{108}$ every subgroup is normal, so $K = S$, of order $27$. In $C_3 \times C_3 \times A_4$ the Sylow $3$-subgroups are $C_3 \times C_3 \times T$ with $T$ one of the four subgroups of order $3$ of $A_4$, and their intersection, the core, is $C_3 \times C_3 \times \lbrace e \rbrace$, of order $9$. In particular every group of order $108$ has a normal subgroup of order $9$ or $27$, although $108$ is forced at no prime (Exercise 1).
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 557
+  last: 574
+solves: x.grp.sylow.forcing-a-normal-sylow.11
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'
+references:
+- grp.actions.n-factorial
+- grp.sylow.no-simple-below-60
+- grp.sylow.normal-core-of-a-sylow
+- grp.sylow.simple-of-order-60
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'
+  related_uses:
+  - Exercise 9; [[grp.sylow.no-simple-below-60]]; [[grp.sylow.simple-of-order-60]].

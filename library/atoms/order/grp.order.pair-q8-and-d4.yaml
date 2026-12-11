@@ -1,0 +1,39 @@
+id: grp.order.pair-q8-and-d4
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **The same three-letter identity in two groups of order 8.**
+
+  *Case 1: $Q_8$.* $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$. Its six subgroups are $\lbrace 1 \rbrace$, $Z = \lbrace \pm 1 \rbrace$, $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$ ([[grp.zoo.q8]]), and every one of them is normal ([[grp.zoo.q8-hamiltonian]]). So for any two subgroups $H$, $K$ the product $HK$ is a subgroup and is their join ([[grp.order.join-of-subgroups]], statement 4). Take $H = Z$, $L = \langle i \rangle$, so that $H \le L$, and $K = \langle j \rangle$. Then
+
+  $$H \vee (K \cap L) = Z \vee Z = Z, \qquad (H \vee K) \cap L = \langle j \rangle \cap \langle i \rangle = Z .$$
+
+  Take instead $H = \langle i \rangle \le L = Q_8$ and $K = \langle j \rangle$: then $K \cap L = \langle j \rangle$, and both $H \vee (K \cap L)$ and $(H \vee K) \cap L$ are $\langle i \rangle \langle j \rangle$, which has $4 \cdot 4 / 2 = 8$ elements, so is $Q_8$. Whatever triple $H \le L$, $K$ is chosen in $\operatorname{Sub}(Q_8)$, the two sides agree; statement 3 of [[grp.order.modular-lattice]] below says why.
+
+  *Case 2: $D_4$.* Take $H = \langle s \rangle$, $L = K_1 = \lbrace e, r^2, s, r^2 s \rbrace$, so that $H \le L$, and $K = \langle rs \rangle = \lbrace e, rs \rbrace$. Since $rs \notin K_1$, $K \cap L = \lbrace e \rbrace$ and $H \vee (K \cap L) = H$, with $2$ elements. A subgroup containing $s$ and $rs$ contains $(rs)s = r$, so $H \vee K = D_4$ and $(H \vee K) \cap L = L$, with $4$ elements. The two sides differ.
+
+  Now replace the joins by set products. $HK = \lbrace e, rs, s, s \cdot rs \rbrace$, and $s \cdot rs = srs = r^{-1} = r^3$, so $HK = \lbrace e, s, rs, r^3 \rbrace$. It has $4$ elements and is not a subgroup, since $r^3 \cdot r^3 = r^2 \notin HK$. Then $HK \cap L = \lbrace e, s \rbrace = H$, and $H(K \cap L) = H$ as well.
+
+  **Prompt.** In which case does $H \vee (K \cap L) = (H \vee K) \cap L$ hold for the triple shown? In Case 2, what happens to the identity when each join is replaced by a product of sets? What is it about joins in $Q_8$ that is missing in $D_4$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The identity for joins holds in Case 1 and fails in Case 2. The identity for products, $H(K \cap L) = HK \cap L$, holds in both: in Case 2 both sides are $H$. That is Dedekind's law ([[grp.cosets.dedekind-law]]), true for any subgroups with $H \le L$.
+
+  The difference is in how joins are made. In $Q_8$ every subgroup is normal, so every join is a product set and Dedekind's law for products is at once the identity for joins. In $D_4$ the join $\langle s \rangle \vee \langle rs \rangle = D_4$ is twice as large as the product $\langle s \rangle \langle rs \rangle$, because $\langle s \rangle$ and $\langle rs \rangle$ do not permute: $\langle rs \rangle \langle s \rangle = \lbrace e, s, rs, r \rbrace \ne HK$. The elements $r^2$ and $r^2 s$ of $L$ lie in the join and not in the product, and they are exactly what separates the two sides.
+
+  A lattice in which the identity for joins holds whenever $H \le L$ is called *modular*. $\operatorname{Sub}(Q_8)$ is one and $\operatorname{Sub}(D_4)$ is not, and the five subgroups $\lbrace e \rbrace$, $\langle s \rangle$, $K_1$, $\langle rs \rangle$, $D_4$ form the shape that the pentagon criterion below finds in every non-modular lattice.
+
+  </details>
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 190
+  last: 215
+references:
+- grp.cosets.dedekind-law
+- grp.order.join-of-subgroups
+- grp.order.modular-lattice
+- grp.zoo.q8
+- grp.zoo.q8-hamiltonian

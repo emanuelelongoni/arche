@@ -1,0 +1,22 @@
+id: grp.sylow.binomial-congruence.proof-freshman-power.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: '**Comparing the two proofs of the congruence.** They have different ideas. Proof A is a count of
+  orbits and needs a group with a known subgroup structure; Proof B is arithmetic in a ring of characteristic
+  $p$. Proof B is shorter and gives only the case $k = n$: for $k < n$ the coefficient of $x^{p^k}$ in
+  $(1 + x^{p^k})^{p^{n-k} m}$ is $p^{n-k} m \equiv 0$, which says only that $p$ divides $\binom{p^n m}{p^k}$.
+  Proof A gives the congruence modulo the higher power $p^{n-k+1}$ for every $k$, and with it the exact
+  power of $p$, which is what the subgroups of order $p^k$ need below. A third proof, by cancelling the
+  factors of $\binom{p^n m}{p^n}$ in pairs with the same power of $p$, is Exercise 17. The congruence
+  for $k = n$ is also the result of applying $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$ ([[grp.actions.lucas-congruence]])
+  $n$ times.'
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 222
+  last: 245
+source_proof_group:
+- grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
+- grp.sylow.binomial-congruence.proof-freshman-power
+references:
+- grp.actions.lucas-congruence

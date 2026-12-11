@@ -1,0 +1,47 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.**
+
+  - $22$: $C_{22}$ and $D_{11}$.
+  - $26$: $C_{26}$ and $D_{13}$.
+  - $33$: $C_{33}$ only.
+  - $35$: $C_{35}$ only.
+  - $39$: $C_{39}$ and $C_{13} \rtimes C_3$.
+  - $55$: $C_{55}$ and $C_{11} \rtimes C_5$.
+  - $57$: $C_{57}$ and $C_{19} \rtimes C_3$.
+
+  There is a non-abelian group for $n = 22, 26, 39, 55, 57$.
+
+  Each $n$ is $pq$ with primes $p < q$: $22 = 2 \cdot 11$, $26 = 2 \cdot 13$, $33 = 3 \cdot 11$, $35 = 5 \cdot 7$, $39 = 3 \cdot 13$, $55 = 5 \cdot 11$, $57 = 3 \cdot 19$. Let $|G| = pq$. The number of subgroups of order $q$ divides $p$ and is $1$ modulo $q$; as $1 < p < q$, it is $1$, so a subgroup $\langle a \rangle$ of order $q$ is normal. Take $b$ of order $p$. Its twist satisfies $t^p \equiv 1 \pmod q$ ([[grp.classification.twist-congruence]]).
+
+  - If $p$ does not divide $q - 1$, then $t \equiv 1$ and $G$ is cyclic. This is the case for $33$ ($3 \nmid 10$) and $35$ ($5 \nmid 6$).
+  - If $p$ divides $q - 1$, then $t \equiv 1$ gives $C_{pq}$, and every $t \not\equiv 1$ gives one and the same group ([[grp.classification.twist-up-to-generator-change]]), which exists and is not abelian ([[grp.classification.eg-affine-model]]). This is the case for $22$ ($2 \mid 10$), $26$ ($2 \mid 12$), $39$ ($3 \mid 12$), $55$ ($5 \mid 10$) and $57$ ($3 \mid 18$). For $p = 2$ the non-abelian group is dihedral ([[grp.classification.order-2p]]).
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 417
+  last: 445
+solves: x.grp.classification.orders-2p-pq-and-p-squared.01
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]].'
+references:
+- grp.classification.eg-affine-model
+- grp.classification.order-2p
+- grp.classification.order-30
+- grp.classification.order-4p
+- grp.classification.twist-congruence
+- grp.classification.twist-up-to-generator-change
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]].'
+  related_uses:
+  - The same two moves begin [[grp.classification.order-30]] and [[grp.classification.order-4p]]; the
+    general statement is [[grp.sylow.order-pq]].

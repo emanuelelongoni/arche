@@ -1,0 +1,25 @@
+id: grp.foundations.chain-of-subgroups-cyclic.proof-largest-proper-subgroup.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Both make an extremal choice, but of different things. Proof A looks
+  from below: among the cyclic subgroups it takes the largest, and shows that it contains every element.
+  Proof B looks from above: among the proper subgroups it takes the largest, and then [[grp.foundations.unique-maximal-subgroup]]
+  shows that any element outside it generates the group. Proof B uses more (the theorem on maximal subgroups,
+  whose own proof needs every proper subgroup to lie in a maximal one), but it shows that only the top
+  of the chain matters: a finite group with a unique maximal subgroup is already cyclic, and is of prime-power
+  order ([[lesson.grp.foundations.subgroup-lattice]] proves this in an exercise), with no assumption on
+  the rest of the lattice. Proof A generalises to finitely generated groups (Exercise 16). Finiteness
+  is used in Proof A to choose a cyclic subgroup of largest order, and in Proof B to choose a largest
+  proper subgroup and to apply the theorem on maximal subgroups. Without it the conclusion fails ([[grp.foundations.false-chain-of-subgroups-implies-cyclic]]).'
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 374
+  last: 385
+source_proof_group:
+- grp.foundations.chain-of-subgroups-cyclic.proof-maximal-cyclic-subgroup
+- grp.foundations.chain-of-subgroups-cyclic.proof-largest-proper-subgroup
+references:
+- grp.foundations.false-chain-of-subgroups-implies-cyclic
+- grp.foundations.unique-maximal-subgroup
+- lesson.grp.foundations.subgroup-lattice

@@ -1,0 +1,25 @@
+id: grp.linear.eg-class-sizes-of-small-psl2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (class sizes of $PSL_2(\mathbb{F}_q)$ for $q \le 9$).** The check script lists the conjugacy classes of $PSL_2(\mathbb{F}_q)$, as a group of permutations of the $q + 1$ points of the line, for $q = 3, 4, 5, 7, 8, 9$:
+
+  | $q$ | order | class sizes | sums of classes, with $1$, that divide the order |
+  |---|---|---|---|
+  | $3$ | $12$ | $1, 3, 4, 4$ | $1, 4, 12$ |
+  | $4$ | $60$ | $1, 15, 20, 12, 12$ | $1, 60$ |
+  | $5$ | $60$ | $1, 15, 20, 12, 12$ | $1, 60$ |
+  | $7$ | $168$ | $1, 21, 56, 42, 24, 24$ | $1, 168$ |
+  | $8$ | $504$ | $1, 63, 56, 56, 56, 56, 72, 72, 72$ | $1, 504$ |
+  | $9$ | $360$ | $1, 45, 40, 40, 90, 72, 72$ | $1, 360$ |
+
+  For $q = 5$ the classes are found by hand in Proof C, and for $q = 7$ in [[grp.zoo.psl2-f7-classes-and-simplicity]]. For $q = 4, 8, 9$ the list here is the script's; the lesson on conjugacy in $GL_2(\mathbb{F}_q)$ derives such lists in general ([[grp.linear.conjugacy-classes-of-gl2]]). In every row but the first, the last column confirms the simplicity that [[grp.linear.psl-simple]] proves. The rows for $q = 4$ and $q = 5$ have the same class sizes, but the classes sit differently on the points: in $PSL_2(\mathbb{F}_4)$, on $5$ points, the $15$ elements of order $2$ fix one point each and the elements of order $5$ fix none; in $PSL_2(\mathbb{F}_5)$, on $6$ points, the elements of order $2$ fix two points and the elements of order $5$ fix one. That the two groups are nevertheless isomorphic is a theorem of the next lesson.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 531
+  last: 544
+references:
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.psl-simple
+- grp.zoo.psl2-f7-classes-and-simplicity

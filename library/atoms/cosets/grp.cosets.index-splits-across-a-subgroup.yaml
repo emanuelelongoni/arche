@@ -1,0 +1,19 @@
+id: grp.cosets.index-splits-across-a-subgroup
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the index of $H$ in $L$ measured across $K$).** Let $H \le L$ and $K$ be subgroups, and suppose $[L : H \cap K]$ is finite. For a subset $X$ of $G$ that is a union of left cosets of $K$, write $\lvert X/K \rvert$ for the number of left cosets of $K$ contained in $X$. Then
+
+  $$[L:H] \cdot \lvert HK/K \rvert = \lvert LK/K \rvert \cdot [L \cap K : H \cap K] .$$
+
+  If $L$ and $K$ are finite (then so is $H$, as $H \le L$) this reads
+
+  $$[L:H] = \frac{\lvert LK \rvert}{\lvert HK \rvert}\, [L \cap K : H \cap K] .$$
+
+  So the index of $H$ in $L$ splits into two parts: what $L$ adds to the product with $K$, and what $L$ adds to the intersection with $K$. When $[L : H \cap K]$ is finite, the cancellation theorem is the case where both parts are $1$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 142
+  last: 152
+references: []

@@ -1,0 +1,61 @@
+id: grp.free.free-action-implies-free.proof-tile-the-tree-by-translates
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A that a group acting freely on a tree is free: the translates of $D$ tile the tree.**
+
+  *Idea.* The translates $g \cdot D$ are disjoint subtrees that cover $\Gamma$, one for each element of $G$, and two of them are joined by at most one edge. A reduced word $s_1 s_2 \cdots s_n$ in the neighbour elements describes a route through the tiles $D$, $s_1 D$, $s_1 s_2 D, \dots$ that never returns at once to the tile it has just left. Such a route can be drawn as a walk in $\Gamma$ that does not backtrack, and in a tree such a walk does not come back to its start; so the word is not the identity.
+
+  Write $gv$ for $g \cdot v$ and $gD$ for $g \cdot D$.
+
+  *Statement 1.* $gD$ is a subtree, because $g$ carries walks in $D$ to walks in $gD$. Every vertex $v$ lies in the orbit of some $d \in D$, so $v = gd \in gD$ for some $g$. Suppose $gD$ and $hD$ have a common vertex, $gd = hd'$ with $d, d' \in D$. Then $d$ and $d'$ lie in the same orbit, so $d = d'$, since $D$ has one vertex in each orbit. Then $h^{-1}g$ fixes the vertex $d$, so $h^{-1}g = e$ by condition 1 of freeness. Hence different elements give disjoint translates, and each vertex lies in exactly one translate. For a vertex $v$ write $\pi(v)$ for the element of $G$ with $v \in \pi(v) D$. Then $\pi(hv) = h\pi(v)$ for $h \in G$, since $v \in \pi(v)D$ gives $hv \in h\pi(v)D$.
+
+  *Statement 2.* Let $g \in S$. The subtrees $D$ and $gD$ are disjoint, as $g \ne e$, so by statement 4 of [[grp.free.walks-in-a-tree]] at most one edge joins them; and one does, by the definition of $S$. Call it $\lbrace p, q \rbrace$, with $p \in D$ and $q \in gD$. Then $g^{-1}$ carries it to the edge $\lbrace g^{-1}p, g^{-1}q \rbrace$ with $g^{-1}q \in D$ and $g^{-1}p \in g^{-1}D$; and $g^{-1} \ne e$. So $g^{-1} \in S$. Suppose $g^{-1} = g$. Then $g$ carries $\lbrace p, q \rbrace$ to the edge $\lbrace gp, gq \rbrace$ with $gp \in gD$ and $gq \in g^2 D = D$. This is an edge joining $D$ to $gD$, so it is the edge $\lbrace p, q \rbrace$; comparing the ends in $D$ and in $gD$ gives $gq = p$ and $gp = q$. So $g$ maps an edge to itself. By condition 2 of freeness $g = e$, which contradicts $g \in S$. So $g^{-1} \ne g$.
+
+  *An edge moves to the same tile or to a neighbouring one.* Let $\lbrace u, v \rbrace$ be an edge with $\pi(u) \ne \pi(v)$, and put $g = \pi(u)$. Then $\lbrace g^{-1}u, g^{-1}v \rbrace$ is an edge with $g^{-1}u \in D$ and $g^{-1}v \in g^{-1}\pi(v) D$, and $g^{-1}\pi(v) \ne e$. So $\pi(u)^{-1}\pi(v) \in S$.
+
+  *$S$ generates $G$.* Fix $d \in D$ and let $g \in G$. Take a walk $v_0 = d, v_1, \dots, v_n = gd$, and put $g_i = \pi(v_i)$, so that $g_0 = e$ and $g_n = g$. For each $i$ either $g_i = g_{i-1}$ or $g_{i-1}^{-1} g_i \in S$, by the last paragraph. Since $g = (g_0^{-1}g_1)(g_1^{-1}g_2) \cdots (g_{n-1}^{-1}g_n)$, the element $g$ is a product of elements of $S$. As $S = A \cup A^{-1}$, the set $A$ generates $G$.
+
+  *No relation.* Treat the elements of $A$ as symbols. Because $A$ contains exactly one element of each pair $\lbrace g, g^{-1} \rbrace$ and $g \ne g^{-1}$ for $g \in S$, a reduced word in these symbols is a sequence $s_1, s_2, \dots, s_n$ of elements of $S$ with $s_{i+1} \ne s_i^{-1}$ for $1 \le i < n$, and its value is the product $s_1 s_2 \cdots s_n$ in $G$. Let such a sequence be given with $n \ge 1$, put $g_0 = e$ and $g_i = s_1 \cdots s_i$, and suppose that $g_n = e$. For each $i$ let $\lbrace p_i, q_i \rbrace$ be the translate by $g_{i-1}$ of the edge joining $D$ to $s_i D$, so that
+
+  $$p_i \in g_{i-1} D, \qquad q_i \in g_{i-1} s_i D = g_i D .$$
+
+  Build a walk as follows. Start at $p_1 \in D$ and step to $q_1$. For $i = 1, \dots, n - 1$ in turn: follow the geodesic from $q_i$ to $p_{i+1}$, which lies in the subtree $g_i D$ by statement 3 of [[grp.free.walks-in-a-tree]], and step to $q_{i+1}$. This reaches $q_n \in g_n D = D$. Finally follow the geodesic from $q_n$ to $p_1$, which lies in $D$. The result is a closed walk of length at least $n \ge 1$. It does not backtrack:
+
+  - inside a geodesic there is no backtracking;
+  - at $q_i$ the walk arrives from $p_i \in g_{i-1}D$. It leaves either to a vertex of $g_i D$, which is not $p_i$ because $g_{i-1}D$ and $g_i D$ are disjoint ($s_i \ne e$); or, if $q_i = p_{i+1}$ and $i < n$, to $q_{i+1} \in g_{i+1}D$, which is not $p_i$ because $g_{i+1} \ne g_{i-1}$, that is, because $s_i s_{i+1} \ne e$. (If $i = n$ and $q_n = p_1$, the walk ends at $q_n$ and there is nothing to check.)
+  - at $p_{i+1}$, when $q_i \ne p_{i+1}$, the walk arrives from a vertex of $g_i D$ and leaves to $q_{i+1} \notin g_i D$.
+
+  A closed walk of length at least $1$ that does not backtrack contradicts statement 1 of [[grp.free.walks-in-a-tree]]. So $g_n \ne e$: no non-empty reduced word in $A$ has value $e$.
+
+  *Statement 3.* $A$ generates $G$ and no non-empty reduced word in $A$ has value $e$, so $A$ is a free basis of $G$ by the basis criterion [[grp.free.basis-criterion]]. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 285
+  last: 317
+cited_uses:
+- atom: grp.actions.orbit
+  citation: '[[grp.free.walks-in-a-tree]]; [[grp.free.orbit-subtree]] (for the existence of $D$); [[grp.free.basis-criterion]];
+    [[grp.actions.orbit]].'
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.walks-in-a-tree]]; [[grp.free.orbit-subtree]] (for the existence of $D$); [[grp.free.basis-criterion]];
+    [[grp.actions.orbit]].'
+- atom: grp.free.orbit-subtree
+  citation: '[[grp.free.walks-in-a-tree]]; [[grp.free.orbit-subtree]] (for the existence of $D$); [[grp.free.basis-criterion]];
+    [[grp.actions.orbit]].'
+- atom: grp.free.walks-in-a-tree
+  citation: '[[grp.free.walks-in-a-tree]]; [[grp.free.orbit-subtree]] (for the existence of $D$); [[grp.free.basis-criterion]];
+    [[grp.actions.orbit]].'
+legacy_target: grp.free.free-action-implies-free
+references:
+- grp.actions.orbit
+- grp.free.basis-criterion
+- grp.free.orbit-subtree
+- grp.free.walks-in-a-tree
+annotations:
+  uses_note:
+  - '[[grp.free.walks-in-a-tree]]; [[grp.free.orbit-subtree]] (for the existence of $D$); [[grp.free.basis-criterion]];
+    [[grp.actions.orbit]].'
+  packaging:
+  - Direct for statements 1 and 2 and for generation; contradiction for the absence of relations.

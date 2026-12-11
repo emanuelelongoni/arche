@@ -1,0 +1,31 @@
+id: grp.cosets.index-two-parity.proof-multiply-in-the-quotient
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Second proof of part 2: multiply in a group of order 2.**
+
+  *Idea.* Since $H$ is normal, its two cosets form a group of order $2$, and in a group of order $2$ a product is the identity exactly when its two factors are equal.
+
+  By [[grp.cosets.index-two-normal]], $H$ is normal, so its cosets form a group $G/H$ under $(aH)(bH) = abH$, with identity $H$ ([[grp.cosets.quotient-group]], from a later lesson). It has two elements, $H$ and $C = G \setminus H$. In a group with two elements $E$ (the identity) and $C$, $CC = E$: if $CC$ were $C$, cancelling $C$ would give $C = E$. So the multiplication table is $EE = E$, $EC = CE = C$, $CC = E$. Now $ab \in H$ if and only if $abH = H$, that is, $(aH)(bH) = E$, and by the table this happens exactly when $aH = bH$: both factors inside or both outside. $\blacksquare$
+
+
+  The first proof is self-contained and works element by element; the second is shorter but rests on normality and on the quotient construction, and it explains why the table of the pair is the table of $\lbrace 1, -1 \rbrace$: it is the table of the only group of order $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 271
+  last: 282
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.cosets.index-two-parity
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,32 @@
+id: x.grp.series.indecomposable-groups.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  By strong induction on $|G|$. Let $G \ne 1$ be finite and suppose the statement holds for all non-trivial groups of smaller order.
+
+  If $G$ is indecomposable, the list consisting of $G$ alone is a Remak decomposition.
+
+  Otherwise $G = H \times K$ with $H \ne 1$ and $K \ne 1$. Then $|G| = |H||K|$ with both factors greater than $1$, so $|H| < |G|$ and $|K| < |G|$. By the induction hypothesis $H$ is the internal direct product of indecomposable subgroups $H_1, \dots, H_a$ and $K$ of indecomposable subgroups $K_1, \dots, K_b$. By part 2 of [[grp.series.direct-factors-compose]], $G$ is the internal direct product of $H_1, \dots, H_a, K_1, \dots, K_b$.
+
+  The same argument gives a bound: the number of factors is at most the number of prime factors of $|G|$ counted with multiplicity, since each factor has order at least $2$ and the orders multiply to $|G|$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 982
+  last: 1001
+solves: x.grp.series.indecomposable-groups.13
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]].'
+references:
+- grp.abelian.finite-structure
+- grp.series.composition-series-exists
+- grp.series.direct-decomposition-exists
+- grp.series.direct-factors-compose
+- tech.induct-on-the-order
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]].'
+  related_uses:
+  - Proofs A and B of [[grp.series.direct-decomposition-exists]], where a chain condition replaces the
+    order; [[grp.series.composition-series-exists]], proved by the same induction; [[grp.abelian.finite-structure]].

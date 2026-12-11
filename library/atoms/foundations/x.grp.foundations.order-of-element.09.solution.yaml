@@ -1,0 +1,30 @@
+id: x.grp.foundations.order-of-element.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** C, B, D, A, E. Lines F and G do not belong.
+
+  C introduces $S$. B shows that inversion maps $S$ to $S$, and D, which refers to the two solutions of line B, shows that it fixes only $e$. A needs both: inversion pairs off the solutions other than $e$ (two sets $\lbrace x, x^{-1} \rbrace$ meet only if they are equal, since the set is determined by any one of its elements). E adds back $e$.
+
+  Line F is false: $S$ need not be a subgroup, and in $S_4$ the solutions of $x^3 = e$ are the identity and the eight $3$-cycles, $9$ elements, and $9$ does not divide $24$. Line G is false: $e$ is in $S$ and has order $1$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 599
+  last: 624
+solves: x.grp.foundations.order-of-element.09
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.actions.cauchy
+- grp.foundations.even-order-has-involution
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - Proof A of [[grp.foundations.even-order-has-involution]] is the same pairing for $x^2 = e$, where
+    inversion has more fixed points. Exercise 12 pairs elements of a given order the same way. For a prime
+    $p$, the number of solutions of $x^p = e$ in a finite group whose order $p$ divides is a multiple
+    of $p$ (the proof of [[grp.actions.cauchy]]).

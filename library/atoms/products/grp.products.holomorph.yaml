@@ -1,0 +1,24 @@
+id: grp.products.holomorph
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (holomorph).** Let $G$ be a group. The *holomorph* of $G$ is the semidirect product
+
+  $$\operatorname{Hol}(G) = G \rtimes_{\mathrm{id}} \operatorname{Aut}(G)$$
+
+  of [[grp.products.semidirect-product]], formed with the identity homomorphism $\operatorname{Aut}(G) \to \operatorname{Aut}(G)$: the group $\operatorname{Aut}(G)$ acts on $G$ as it does by definition. Its elements are the pairs $(g, a)$ with $g \in G$ and $a \in \operatorname{Aut}(G)$, and
+
+  $$(g, a)(h, b) = \bigl(g\, a(h),\ ab\bigr), \qquad (g, a)^{-1} = \bigl(a^{-1}(g^{-1}),\ a^{-1}\bigr), \qquad \text{identity } (e, \mathrm{id}) ,$$
+
+  by [[grp.products.semidirect-product-is-a-group]]. If $G$ is finite, $|\operatorname{Hol}(G)| = |G| \cdot |\operatorname{Aut}(G)|$. By [[grp.products.semidirect-structure]], $\widehat{G} = \lbrace (g, \mathrm{id}) : g \in G \rbrace$ is a normal subgroup isomorphic to $G$, $\widehat{A} = \lbrace (e, a) : a \in \operatorname{Aut}(G) \rbrace$ is a subgroup isomorphic to $\operatorname{Aut}(G)$ which is a complement of $\widehat{G}$, and $\operatorname{Hol}(G)/\widehat{G} \cong \operatorname{Aut}(G)$.
+
+  For a subgroup $B \le \operatorname{Aut}(G)$, the pairs $(g, a)$ with $a \in B$ form the subgroup $G \rtimes B$ of $\operatorname{Hol}(G)$, a *relative holomorph*. Every semidirect product $G \rtimes_\varphi H$ with $\varphi$ injective is isomorphic to one of these, with $B = \varphi(H)$, through $(g, h) \mapsto (g, \varphi_h)$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 212
+  last: 224
+references:
+- grp.products.semidirect-product
+- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-structure

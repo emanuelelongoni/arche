@@ -1,0 +1,31 @@
+id: x.grp.series.schreier-refinement.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) If $A_k = 1$, then $G = A_0 > \cdots > A_k = 1$ is a subnormal series without repetition of length $k$; otherwise appending $1$ gives one of length $k + 1$. Either way, by [[grp.series.refine-to-composition-series]], its length is at most $n$, so $k \le n$. An infinite sequence $G = A_0 > A_1 > \cdots$ with each term normal in the one before would begin with such a chain with $k = n + 1$, which is impossible.
+
+  (b) First, if $T \le S$ are both subnormal in $G$, then $T$ is subnormal in $S$. Take a chain $T = T_d \trianglelefteq T_{d-1} \trianglelefteq \cdots \trianglelefteq T_0 = G$ and intersect each term with $S$. If $T_{c+1} \trianglelefteq T_c$ then $T_{c+1} \cap S \trianglelefteq T_c \cap S$, since conjugating by an element of $T_c \cap S$ preserves both $T_{c+1}$ and $S$. The chain becomes $T = T \cap S \trianglelefteq T_{d-1} \cap S \trianglelefteq \cdots \trianglelefteq G \cap S = S$, using $T \le S$.
+
+  Now let $S_0 > S_1 > \cdots > S_k$ be distinct members of the family, in decreasing order. Join a chain from $S_0$ up to $G$, a chain from $S_1$ up to $S_0$, and so on, down to a chain from $S_k$ up to $S_{k-1}$, and finish with $S_k \ge 1$. The result is a subnormal series of $G$ in which every $S_t$ is a term. Deleting repeated terms keeps a subnormal series, without repetition, in which the $k + 1$ distinct subgroups $S_0, \dots, S_k$ are still terms; so its length is at least $k$. By [[grp.series.refine-to-composition-series]] it is at most $n$. So $k \le n$, and the family has at most $n + 1$ members.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 651
+  last: 671
+solves: x.grp.series.schreier-refinement.08
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]]: in (b) the chain from $T$ to $G$ is intersected with
+    $S$.'
+references:
+- grp.series.chain-conditions
+- grp.series.refine-to-composition-series
+- grp.series.subnormal-closure-properties
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]]: in (b) the chain from $T$ to $G$ is intersected with $S$.'
+  related_uses:
+  - '[[grp.series.chain-conditions]], where a group with a composition series is shown to satisfy both
+    chain conditions on subnormal subgroups, and the converse is studied; [[grp.series.subnormal-closure-properties]]
+    for the step "subnormal in $G$ and contained in $S$ implies subnormal in $S$".'

@@ -1,0 +1,27 @@
+id: x.grp.pgroups.normal-meets-centre.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (1). Conjugation by $g$ sends $H$ into $H$ only if $g H g^{-1} \subseteq H$; for an arbitrary subgroup this fails, so the rule does not define an action on the set $H$. Every later step is correct once there is an action. The claim is false: in $D_4$, the subgroup $\langle s \rangle$ meets the centre $\langle r^2 \rangle$ only in $e$, and $r s r^{-1} = r^2 s \notin \langle s \rangle$ shows exactly where (1) breaks.
+
+  With "$H$ normal" added to the hypotheses, the argument is the fixed-point form of Proof A of [[grp.pgroups.normal-meets-centre]].
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 607
+  last: 628
+solves: x.grp.pgroups.normal-meets-centre.09
+techniques: []
+references:
+- grp.pgroups.false-every-subgroup-meets-centre
+- grp.pgroups.normal-meets-centre
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated warrant, and the one that uses an unstated
+    hypothesis is found.
+  related_uses:
+  - '[[grp.pgroups.false-every-subgroup-meets-centre]] is this claim with its witness. The same unstated
+    use of normality, letting $G$ act by conjugation on something that is only a subgroup, is the flaw
+    to look for whenever an argument uses [[tech.act-by-conjugation-on-subgroups]] or acts on a subgroup''s
+    elements.'

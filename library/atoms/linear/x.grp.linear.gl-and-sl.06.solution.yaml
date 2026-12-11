@@ -1,0 +1,30 @@
+id: x.grp.linear.gl-and-sl.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $T_n(F)$. (b) The invertible matrices whose only non-zero entries lie in the top left $2 \times 2$ block and in position $(3,3)$; as a group it is isomorphic to $GL_2(\mathbb{R}) \times \mathbb{R}^\ast$.
+
+  Let $A = (a_{ij})$. Multiplying by a diagonal matrix on the right scales columns, and on the left scales rows: $(A\Delta)_{ij} = a_{ij}d_j$ and $(\Delta A)_{ij} = d_ia_{ij}$. So $A\Delta = \Delta A$ exactly when
+
+  $$a_{ij}(d_j - d_i) = 0 \quad \text{for all } i, j .$$
+
+  (a) If the $d_i$ are distinct, then $d_j - d_i \ne 0$ for $i \ne j$, so $a_{ij} = 0$ for $i \ne j$: $A$ is diagonal. Conversely diagonal matrices commute with each other. So the centraliser is the set of invertible diagonal matrices, $T_n(F)$.
+
+  (b) Here $d_1 = d_2 = 1$ and $d_3 = 2$. The condition forces $a_{ij} = 0$ exactly when one of $i, j$ is $3$ and the other is not: $a_{13} = a_{23} = a_{31} = a_{32} = 0$. The other entries are free, subject to invertibility. Such a matrix has determinant $\det(A') \cdot a_{33}$, with $A'$ the top left block, so it is invertible exactly when $A' \in GL_2(\mathbb{R})$ and $a_{33} \ne 0$; multiplying two of them multiplies the blocks separately. So the centraliser is isomorphic to $GL_2(\mathbb{R}) \times GL_1(\mathbb{R}) = GL_2(\mathbb{R}) \times \mathbb{R}^\ast$. Over $\mathbb{F}_3$ the same matrix has a centraliser of order $|GL_2(\mathbb{F}_3)| \cdot 2 = 96$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 542
+  last: 564
+solves: x.grp.linear.gl-and-sl.06
+techniques: []
+references:
+- grp.linear.centre-of-gl
+annotations:
+  technique_note:
+  - None from the registry. The centraliser is computed entry by entry from the definition.
+  related_uses:
+  - 'The same computation with $E_{ij}(1)$ in place of $\Delta$ is the first proof of [[grp.linear.centre-of-gl]]:
+    a matrix commuting with every elementary transvection is scalar. In the language of linear algebra,
+    (a) says that a matrix commuting with a diagonal matrix with distinct eigenvalues preserves each of
+    its eigenlines, and (b) that it preserves each eigenspace.'

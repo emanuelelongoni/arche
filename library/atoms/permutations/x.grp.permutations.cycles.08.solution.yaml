@@ -1,0 +1,32 @@
+id: x.grp.permutations.cycles.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $x = (1\,2\,4\,3\,5)$. (b) $x = (1\,5\,2\,4\,3)$. (c) $x = (1\,4)(2\,5)$. Each equation has exactly one solution.
+
+  In a group each equation has exactly one solution, found by multiplying by inverses on the correct side ([[grp.foundations.group]]): (a) $x = \tau\sigma^{-1}$; (b) $x = \sigma^{-1}\tau$; (c) $x = \sigma^{-1}\rho\tau^{-1}$. The inverses are $\sigma^{-1} = (1\,3\,2)(4\,5)$ and $\tau^{-1} = (1\,4)(2\,3\,5)$.
+
+  (a) $\tau\sigma^{-1}$, from the right: $1 \mapsto 3 \mapsto 2$; $2 \mapsto 1 \mapsto 4$; $4 \mapsto 5 \mapsto 3$; $3 \mapsto 2 \mapsto 5$; $5 \mapsto 4 \mapsto 1$. So $(1\,2\,4\,3\,5)$.
+
+  (b) $\sigma^{-1}\tau$: $1 \mapsto 4 \mapsto 5$; $5 \mapsto 3 \mapsto 2$; $2 \mapsto 5 \mapsto 4$; $4 \mapsto 1 \mapsto 3$; $3 \mapsto 2 \mapsto 1$. So $(1\,5\,2\,4\,3)$, which differs from (a): left and right division differ in a non-abelian group.
+
+  (c) $\sigma^{-1}\rho\tau^{-1}$: $1 \mapsto 4 \mapsto 5 \mapsto 4$; $4 \mapsto 1 \mapsto 2 \mapsto 1$; $2 \mapsto 3 \mapsto 4 \mapsto 5$; $5 \mapsto 2 \mapsto 3 \mapsto 2$; $3 \mapsto 5 \mapsto 1 \mapsto 3$. So $(1\,4)(2\,5)$, with $3$ fixed.
+
+  *Check of (c).* $\sigma x \tau$ at $1$: $\tau$ sends $1 \mapsto 4$, $x$ sends $4 \mapsto 1$, $\sigma$ sends $1 \mapsto 2$; so $1 \mapsto 2 = \rho(1)$. The other four points check in the same way.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 655
+  last: 680
+solves: x.grp.permutations.cycles.08
+techniques: []
+references:
+- grp.foundations.group
+- grp.permutations.cayley
+annotations:
+  technique_note:
+  - None from the registry. Each equation is solved by multiplying by inverses, and the products are evaluated
+    point by point.
+  related_uses:
+  - The fact that $x \mapsto x\sigma$ and $x \mapsto \sigma x$ are bijections of a group is what makes
+    left and right multiplication permutations of it, the starting point of [[grp.permutations.cayley]].

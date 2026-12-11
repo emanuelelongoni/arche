@@ -1,0 +1,28 @@
+id: x.grp.cosets.normal-subgroups.19.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  $N$ is a union of conjugacy classes of $G$ ([[grp.cosets.normal-union-of-classes]]), one of which is $\lbrace e \rbrace$. Let $x \in N$ with $x \ne e$. The class of $x$ does not contain $e$ (a conjugate of $x$ is $e$ only if $x$ is), so it lies inside $N$ minus $e$, and has at most $p - 1$ elements. The size of a conjugacy class of a finite group divides the order of the group ([[x.grp.cosets.conjugation.15]]). A divisor of $|G|$ other than $1$ has a prime factor, which divides $|G|$ and so is at least $p$; such a divisor is at least $p$. Since $p - 1 < p$, the class of $x$ has exactly one element, and by [[grp.cosets.class-of-central-element]] $x$ commutes with every element of $G$. $\blacksquare$
+
+  The hypothesis on $p$ is needed: in $S_3$ the normal subgroup $A_3$ has prime order $3$, but $3$ is not the smallest prime dividing $6$, and $(1\,2\,3)$ does not commute with $(1\,2)$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 827
+  last: 842
+solves: x.grp.cosets.normal-subgroups.19
+techniques:
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.class-of-central-element
+- grp.cosets.normal-union-of-classes
+- tech.use-the-smallest-prime-divisor
+- x.grp.cosets.conjugation.15
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]].'
+  related_uses:
+  - The case $p = 2$ is Exercise 3(d). The same choice of the smallest prime shows that a subgroup whose
+    index is the smallest prime dividing $|G|$ is normal ([[grp.actions.smallest-prime-index]]).

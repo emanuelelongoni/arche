@@ -1,0 +1,26 @@
+id: x.grp.order.zorn-equivalents.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Two elements of $K$ lie in members of $\mathcal{C}$, but possibly in *different* members, and then nothing makes them comparable. Witness: $P = \lbrace b, p, q \rbrace$ with $b < p$, $b < q$ and $p, q$ incomparable, and $C_0 = \lbrace b \rbrace$. The chains containing $C_0$ are $\lbrace b \rbrace$, $\lbrace b, p \rbrace$ and $\lbrace b, q \rbrace$; their union is $P$, which is not a chain. Here there are two maximal chains containing $C_0$, so no argument that produces "the" maximal chain could work.
+
+  The other steps are correct, and (5) would be correct if (4) were. The step works for a *chain* of chains, as in Proof A of [[grp.order.hausdorff-maximality]], because then the two chains are comparable under inclusion and both elements lie in the larger one.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 815
+  last: 838
+solves: x.grp.order.zorn-equivalents.10
+techniques: []
+references:
+- grp.order.hausdorff-maximality
+- grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+- grp.order.union-of-chain-of-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found with a three-element poset.
+  related_uses:
+  - '[[grp.order.union-of-chain-of-subgroups]], where a union of subgroups is a subgroup for a chain and
+    not for an arbitrary family; the first paragraph of [[grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains]].'

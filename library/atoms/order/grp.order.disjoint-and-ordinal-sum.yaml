@@ -1,0 +1,16 @@
+id: grp.order.disjoint-and-ordinal-sum
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (disjoint sum and ordinal sum).** Let $P$ and $Q$ be posets with no element in common, with orders $\le_P$ and $\le_Q$.
+
+  - The *disjoint sum* $P \sqcup Q$ is the set $P \cup Q$ with $x \le y$ when $x, y \in P$ and $x \le_P y$, or $x, y \in Q$ and $x \le_Q y$. Every element of $P$ is incomparable with every element of $Q$.
+  - The *ordinal sum* $P \oplus Q$ is the set $P \cup Q$ with $x \le y$ when $x, y \in P$ and $x \le_P y$, or $x, y \in Q$ and $x \le_Q y$, or $x \in P$ and $y \in Q$. Every element of $P$ lies below every element of $Q$.
+
+  Both are partial orders, and both induce the given orders on $P$ and on $Q$; Exercise 18 proves this and computes their heights and widths. Sums of more than two posets, even infinitely many, are defined in the same way. For example, the subgroups of the Prüfer $2$-group form $\mathbb{N} \oplus \lbrace P \rbrace$, by the pair.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 148
+  last: 155
+references: []

@@ -1,0 +1,33 @@
+id: x.grp.linear.gl-and-sl.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True: $(\mathcal{D}_n, +) \cong (\mathbb{R}^n, +)$. (b) False: inverses fail. (c) True: the group is $T_n(\mathbb{R}) \cong ((\mathbb{R}^\ast)^n, \cdot)$, with multiplication entry by entry.
+
+  (a) The sum of two diagonal matrices is diagonal, the entries being added place by place; the zero matrix is diagonal; the negative of a diagonal matrix is diagonal; and addition of matrices is associative. Reading off the diagonal, $\mathrm{diag}(d_1, \dots, d_n) \mapsto (d_1, \dots, d_n)$, is a bijection to $\mathbb{R}^n$ that turns addition into addition, so $(\mathcal{D}_n, +) \cong (\mathbb{R}^n, +)$.
+
+  (b) The product of two diagonal matrices is diagonal, $\mathrm{diag}(d_i)\,\mathrm{diag}(d'_i) = \mathrm{diag}(d_id'_i)$, and $I$ is diagonal, so closure, associativity and the identity hold. Inverses fail: the zero matrix, and more generally any diagonal matrix with a zero entry, has determinant $0$ and so no inverse. So $\mathcal{D}_n$ under multiplication is a commutative monoid but not a group.
+
+  (c) A diagonal matrix is invertible exactly when all its diagonal entries are non-zero, and then its inverse is $\mathrm{diag}(d_1^{-1}, \dots, d_n^{-1})$, again diagonal. So the invertible members are $T_n(\mathbb{R})$, a group by [[grp.linear.triangular-and-diagonal-groups]]. The product rule $\mathrm{diag}(d_i)\,\mathrm{diag}(d'_i) = \mathrm{diag}(d_id'_i)$ shows that $\mathrm{diag}(d_1, \dots, d_n) \mapsto (d_1, \dots, d_n)$ is an isomorphism $T_n(\mathbb{R}) \cong (\mathbb{R}^\ast)^n$, a direct product of abelian groups, so $T_n(\mathbb{R})$ is abelian.
+
+  The same set of matrices, minus the singular ones, changed from an additive group isomorphic to $\mathbb{R}^n$ to a multiplicative group isomorphic to $(\mathbb{R}^\ast)^n$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 416
+  last: 443
+solves: x.grp.linear.gl-and-sl.01
+techniques: []
+references:
+- grp.linear.bruhat
+- grp.linear.triangular-and-diagonal-groups
+- grp.linear.unitriangular-normal-in-triangular
+annotations:
+  technique_note:
+  - None from the registry. Each part checks the group axioms directly, and the isomorphisms are read
+    off the entries.
+  related_uses:
+  - Exercise 2 asks the first two questions for lower triangular matrices, and then compares their invertible
+    members with $B_n(\mathbb{R})$. The group $T_n(F)$ reappears in [[grp.linear.unitriangular-normal-in-triangular]]
+    as a complement of $U_n(F)$ in $B_n(F)$, mapped isomorphically onto the quotient $B_n(F)/U_n(F)$ by
+    the quotient map, and as the complement of $U_n(F)$ in the Borel subgroup of [[grp.linear.bruhat]].

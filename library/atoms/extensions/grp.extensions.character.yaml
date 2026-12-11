@@ -1,0 +1,42 @@
+id: grp.extensions.character
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition and proposition (character, class function, inner product).** Let $(V, \rho)$ be a representation of $G$. The *character* of $V$ is the function
+
+  $$\chi_V : G \to \mathbb{C}, \qquad \chi_V(g) = \operatorname{tr} \rho(g) .$$
+
+  By (T2) it does not depend on a choice of basis of $V$. Its *degree* is $\chi_V(e)$. A function $G \to \mathbb{C}$ is called a *character* of $G$ if it is the character of some representation, and an *irreducible character* if it is the character of an irreducible representation. The *trivial character* $1_G$ is the character of the trivial representation on $\mathbb{C}$; it takes the value $1$ everywhere.
+
+  A *class function* on $G$ is a function $a : G \to \mathbb{C}$ that is constant on each conjugacy class: $a(hgh^{-1}) = a(g)$ for all $g, h \in G$. The class functions form a vector space under addition and scaling of values; its dimension is the number of conjugacy classes of $G$, because the functions that are $1$ on one class and $0$ elsewhere form a basis. For functions $a, b : G \to \mathbb{C}$ put
+
+  $$\langle a, b \rangle = \frac{1}{|G|} \sum_{g \in G} a(g)\, \overline{b(g)} .$$
+
+  This *inner product* is linear in $a$, conjugate-linear in $b$, satisfies $\langle b, a \rangle = \overline{\langle a, b \rangle}$, and $\langle a, a \rangle = \tfrac{1}{|G|}\sum_g |a(g)|^2$ is a real number that is positive unless $a = 0$. If $a$ and $b$ are class functions and $g_1, \dots, g_k$ are representatives of the conjugacy classes $C_1, \dots, C_k$ of $G$, then, collecting equal terms,
+
+  $$\langle a, b \rangle = \frac{1}{|G|} \sum_{j=1}^{k} |C_j|\, a(g_j)\, \overline{b(g_j)} .$$
+
+  The size $|C_j|$ is the index of the centraliser of $g_j$ ([[grp.actions.class-equation]]). The weights $|C_j|$ cannot be left out (Exercise 10).
+
+  Characters have these properties.
+
+  1. $\chi_V(e) = \dim V$. So the degree of a character is the dimension of the representation, a non-negative integer, and it is $0$ only for $V = 0$.
+  2. $\chi_V$ is a class function.
+  3. Isomorphic representations have the same character.
+  4. If $V = U_1 \oplus \dots \oplus U_k$ with every $U_i$ an invariant subspace, then $\chi_V = \chi_{U_1} + \dots + \chi_{U_k}$. The same holds for the direct sum of representations that are not given inside one space.
+  5. If $\dim V = 1$, then $\rho(g)$ is multiplication by the number $\chi_V(g)$, so $\chi_V$ is a homomorphism $G \to \mathbb{C}^\times$.
+
+  *Two uses of the word.* In [[grp.abelian.character]] a character of a group is a homomorphism to $\mathbb{C}^\times$. By property 5 and [[grp.extensions.linear-characters]], those are exactly the characters of degree $1$ in the present sense; they are called *linear characters* here. A character of degree greater than $1$ is not a homomorphism: its value at $e$ is not $1$.
+
+  *The character table.* Choose one irreducible representation from each isomorphism class; there are finitely many classes, at most as many as $G$ has conjugacy classes ([[grp.extensions.character-determines-representation]], part 4). Their characters $\chi_1, \dots, \chi_r$ are *the irreducible characters* of $G$. The *character table* of $G$ is the array with one row for each $\chi_i$, one column for each conjugacy class $C_j$, and entry $\chi_i(g_j)$. The tables in the pair are the character tables of $C_3$ and $S_3$; that no row is missing from them follows from part 4 of [[grp.extensions.permutation-character]], since the squares of the degrees already add up to the order of the group.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 205
+  last: 233
+references:
+- grp.abelian.character
+- grp.actions.class-equation
+- grp.extensions.character-determines-representation
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character

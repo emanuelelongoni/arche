@@ -1,0 +1,53 @@
+id: grp.abelian.number-of-abelian-groups.proof-choose-a-type-for-each-prime
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the count: choose a type for each prime.**
+
+  *Idea.* An abelian group of order $n$ is determined by its elementary divisors, and those amount to one partition of $a_i$ for each prime $p_i$; every choice of partitions occurs.
+
+  Let $G$ be abelian of order $n$. Its elementary divisors multiply to $n$ ([[grp.abelian.finite-structure]]). By unique factorisation of integers, the ones that are powers of $p_i$ multiply to $p_i^{a_i}$, so their exponents, in decreasing order, form a partition $\lambda^{(i)}$ of $a_i$; and there are no others, since a prime power dividing $n$ is a power of some $p_i$. Write $\tau(G) = (\lambda^{(1)}, \dots, \lambda^{(k)})$. This defines a map $\tau$ from isomorphism classes of abelian groups of order $n$ to $k$-tuples of partitions, the $i$-th of $a_i$. The three claims of a classification ([[tech.separate-existence-completeness-distinctness]]):
+
+  - *$\tau$ is well defined and injective.* Two finite abelian groups are isomorphic if and only if they have the same elementary divisors ([[grp.abelian.isomorphism-criterion]], (a) and (b)). The forward direction makes $\tau$ well defined on classes; the backward direction makes it injective.
+  - *$\tau$ is surjective.* Given partitions $\lambda^{(i)} = (\lambda_{i,1}, \dots, \lambda_{i,m_i})$ of $a_i$, the external product $H = \prod_{i} \prod_{j} C_{p_i^{\lambda_{i,j}}}$ ([[grp.products.direct-product]]) is abelian of order $\prod_i p_i^{a_i} = n$, and its coordinate subgroups form a primary cyclic decomposition with exactly the orders $p_i^{\lambda_{i,j}}$. So $\tau(H) = (\lambda^{(1)}, \dots, \lambda^{(k)})$.
+
+  So $N(n)$ is the number of $k$-tuples of partitions. The $i$-th entry can be chosen in $P(a_i)$ ways, whatever the other entries are, so $N(n) = P(a_1) \cdots P(a_k)$ ([[tech.count-by-successive-choices]]).
+
+  *Divisor chains.* By [[grp.abelian.invariant-factors]], each abelian group of order $n$ has a divisor chain with product $n$ (parts 1 and 4), isomorphic groups have the same chain and different chains give non-isomorphic groups (part 2), and every divisor chain $d_1 \mid \cdots \mid d_r$ with product $n$ is the chain of $C_{d_1} \times \cdots \times C_{d_r}$. So $N(n)$ is also the number of such chains.
+
+  *The special cases.* For $n = p^a$ the product has one factor, $P(a)$, which does not depend on $p$. If $m$ and $n$ are coprime, the prime factorisation of $mn$ is the union of those of $m$ and $n$, with no prime in both, so the product for $mn$ is the product for $m$ times the product for $n$. $\blacksquare$
+
+
+  No second proof by a different idea is offered. Counting divisor chains directly, by choosing for each prime $p$ the exponents $v_p(d_r) \ge v_p(d_{r-1}) \ge \cdots$, is the same bijection read through part 3 of the invariant factor theorem.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 242
+  last: 262
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.isomorphism-criterion]], [[grp.products.direct-product]],
+    and for chains [[grp.abelian.invariant-factors]].'
+- atom: grp.abelian.invariant-factors
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.isomorphism-criterion]], [[grp.products.direct-product]],
+    and for chains [[grp.abelian.invariant-factors]].'
+- atom: grp.abelian.isomorphism-criterion
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.isomorphism-criterion]], [[grp.products.direct-product]],
+    and for chains [[grp.abelian.invariant-factors]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.isomorphism-criterion]], [[grp.products.direct-product]],
+    and for chains [[grp.abelian.invariant-factors]].'
+legacy_target: grp.abelian.number-of-abelian-groups
+references:
+- grp.abelian.finite-structure
+- grp.abelian.invariant-factors
+- grp.abelian.isomorphism-criterion
+- grp.products.direct-product
+- tech.count-by-successive-choices
+- tech.separate-existence-completeness-distinctness
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]], [[grp.abelian.isomorphism-criterion]], [[grp.products.direct-product]],
+    and for chains [[grp.abelian.invariant-factors]].'
+  packaging:
+  - 'Direct: a bijection, then a count.'

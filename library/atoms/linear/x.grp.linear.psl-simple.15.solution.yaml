@@ -1,0 +1,35 @@
+id: x.grp.linear.psl-simple.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  For $(n, F)$ not exceptional, $SL_n(F)$ is perfect ([[grp.linear.sl-perfect]]), its centre is $\lbrace aI : a^n = 1 \rbrace$ ([[grp.linear.centre-of-gl]]), and the quotient by the centre is $PSL_n(F)$, which is simple ([[grp.linear.psl-simple]]). So it is enough to choose $n$ and $F$ with exactly $m$ solutions of $a^n = 1$ in $F$.
+
+  (a) Over $\mathbb{F}_q$ the number of solutions is $\gcd(n, q - 1)$.
+
+  - $m = 2$: $SL_2(\mathbb{F}_5)$, of order $120$; $\gcd(2, 4) = 2$.
+  - $m = 3$: $SL_3(\mathbb{F}_4)$, of order $60480$; $\gcd(3, 3) = 3$.
+  - $m = 4$: $SL_4(\mathbb{F}_5)$, of order $29\,016\,000\,000$; $\gcd(4, 4) = 4$.
+
+  Other answers: $SL_2(\mathbb{F}_q)$ for any odd $q \ge 5$; $SL_3(\mathbb{F}_7)$; $SL_4(\mathbb{F}_9)$, where $\gcd(4, 8) = 4$.
+
+  (b) $SL_5(\mathbb{C})$: the equation $a^5 = 1$ has five solutions in $\mathbb{C}$, and the group is infinite.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 996
+  last: 1020
+solves: x.grp.linear.psl-simple.15
+techniques: []
+references:
+- grp.linear.centre-of-gl
+- grp.linear.eg-centres-of-small-special-linear-groups
+- grp.linear.false-centre-of-sl-has-order-n
+- grp.linear.psl-simple
+- grp.linear.sl-perfect
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the centre and the quotient off three theorems and solves
+    $\gcd(n, q - 1) = m$.
+  related_uses:
+  - '[[grp.linear.eg-centres-of-small-special-linear-groups]]; [[grp.linear.false-centre-of-sl-has-order-n]];
+    Exercise 18 shows that in such a group every normal subgroup other than the group itself is central.'

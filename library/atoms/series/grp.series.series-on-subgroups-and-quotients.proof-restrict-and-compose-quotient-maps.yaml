@@ -1,0 +1,43 @@
+id: grp.series.series-on-subgroups-and-quotients.proof-restrict-and-compose-quotient-maps
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the theorem on induced series: one homomorphism for each step.**
+
+  *Idea.* Each new factor is the image of a homomorphism defined on an old term. Kernels are normal, so most of the normality comes from kernels (one conjugation is still needed to make the quotients that serve as targets), and the first isomorphism theorem gives the factor. The argument works for the image of the series under any homomorphism, of which $G \to G/N$ is one case.
+
+  *1.* Fix $i < n$ and let $q_i : G_i \to G_i / G_{i+1}$ be the quotient map, $g \mapsto g G_{i+1}$. Its restriction to $H \cap G_i$ is a homomorphism. An element $x$ of $H \cap G_i$ is in its kernel exactly when $x G_{i+1} = G_{i+1}$, that is $x \in G_{i+1}$, that is $x \in H \cap G_{i+1}$. A kernel is a normal subgroup, so $H \cap G_{i+1} \trianglelefteq H \cap G_i$, and by [[grp.homs.first-isomorphism]] $(H \cap G_i)/(H \cap G_{i+1})$ is isomorphic to the image $q_i(H \cap G_i)$, which is a subgroup of $G_i / G_{i+1}$. To name it, note that an element $g$ of $G_i$ has $q_i(g) \in q_i(H \cap G_i)$ exactly when $g G_{i+1} = x G_{i+1}$ for some $x \in H \cap G_i$, that is $g \in x G_{i+1}$ for some such $x$, that is $g \in (H \cap G_i) G_{i+1}$. So $(H \cap G_i) G_{i+1} = q_i^{-1}(q_i(H \cap G_i))$ is the preimage of a subgroup under a homomorphism, hence a subgroup of $G_i$ containing $G_{i+1} = q_i^{-1}(1)$, and the image $q_i(H \cap G_i)$, the set of cosets $x G_{i+1}$ with $x \in H \cap G_i$, is $(H \cap G_i) G_{i+1} / G_{i+1}$.
+
+  *2.* Let $\varphi : G \to K$ be any homomorphism and put $P_i = \varphi(G_i)$. Each $P_i$ is a subgroup of $K$, $P_{i+1} \le P_i$, $P_0 = \varphi(G)$ and $P_n = 1$. For $g \in G_i$ and $h \in G_{i+1}$, $\varphi(g) \varphi(h) \varphi(g)^{-1} = \varphi(g h g^{-1})$ lies in $P_{i+1}$ because $g h g^{-1} \in G_{i+1}$; so $P_{i+1} \trianglelefteq P_i$. The map $\psi_i : G_i \to P_i / P_{i+1}$, $g \mapsto \varphi(g) P_{i+1}$, is a homomorphism (the restriction of $\varphi$ to $G_i$ followed by a quotient map), it is surjective because $\varphi$ maps $G_i$ onto $P_i$, and $G_{i+1}$ lies in its kernel. By [[grp.homs.quotient-universal-property]], $\psi_i$ induces a homomorphism $\bar\psi_i : G_i / G_{i+1} \to P_i / P_{i+1}$, $g G_{i+1} \mapsto \psi_i(g)$, onto $P_i / P_{i+1}$, so by the first isomorphism theorem $P_i / P_{i+1}$ is isomorphic to a quotient of $G_i / G_{i+1}$ by a normal subgroup.
+
+  Now take $\varphi = \pi : G \to G/N$, so that $P_i = \pi(G_i)$ is the set of cosets $gN$ with $g \in G_i$. First, $G_i N = \pi^{-1}(P_i)$: an element $x$ of $G$ has $\pi(x) \in P_i$ exactly when $xN = gN$ for some $g \in G_i$, that is $x \in gN$ for some $g \in G_i$, that is $x \in G_i N$. So $G_i N$ is the preimage of a subgroup under a homomorphism, hence a subgroup of $G$, and it contains $N = \pi^{-1}(1)$. Since $\pi$ is surjective, $\pi(\pi^{-1}(P_i)) = P_i$, so $P_i$ is the set of cosets $xN$ with $x \in G_i N$, which is $G_i N / N$. The induced chain $(G_i N / N)$ is therefore a subnormal series of $G/N$ with $n$ steps. Three identifications of its factor remain, each one application of [[grp.homs.first-isomorphism]].
+
+  - *The factor is $G_i N / G_{i+1} N$.* The map $\chi_i : G_i N \to P_i / P_{i+1}$, $x \mapsto \pi(x) P_{i+1}$, is a homomorphism, and it is surjective because $\pi$ maps $G_i N = \pi^{-1}(P_i)$ onto $P_i$. An element $x$ of $G_i N$ lies in its kernel exactly when $\pi(x) \in P_{i+1}$, that is $x \in \pi^{-1}(P_{i+1}) = G_{i+1} N$. So the kernel is $G_i N \cap G_{i+1} N = G_{i+1} N$, which is therefore normal in $G_i N$, and $P_i / P_{i+1} \cong G_i N / G_{i+1} N$.
+  - *It is $G_i / L_i$, with $L_i = G_{i+1}(G_i \cap N)$.* The same computation for $\psi_i$, which is $\chi_i$ restricted to $G_i$, shows that its kernel is $G_i \cap \pi^{-1}(P_{i+1}) = G_i \cap G_{i+1} N$. Dedekind's law ([[grp.cosets.dedekind-law]]), applied with $G_{i+1} \le G_i$, gives $G_i \cap G_{i+1} N = G_{i+1}(G_i \cap N) = L_i$. As $\psi_i$ is surjective, $G_i / L_i \cong P_i / P_{i+1}$.
+  - *It is $(G_i / G_{i+1}) / (L_i / G_{i+1})$.* The map $\bar\psi_i$ sends $g G_{i+1}$ to the identity exactly when $\psi_i(g)$ is the identity, that is $g \in L_i$; so its kernel is the set of cosets $g G_{i+1}$ with $g \in L_i$, which is $L_i / G_{i+1}$ (note $G_{i+1} \le L_i$). As $\bar\psi_i$ is surjective, $(G_i / G_{i+1}) / (L_i / G_{i+1}) \cong P_i / P_{i+1}$.
+
+  All three are isomorphic to $P_i / P_{i+1}$, the $i$-th factor, and so to each other; this is statement 2.
+
+  *3.* If $G_i \trianglelefteq G$, then $H \cap G_i$ is the kernel of the homomorphism $H \to G / G_i$, $h \mapsto h G_i$, so it is normal in $H$. If $\varphi$ is surjective, then for $g \in G$ we get $\varphi(g) P_i \varphi(g)^{-1} = \varphi(g G_i g^{-1}) = P_i$, and every element of $K$ is some $\varphi(g)$; so $P_i \trianglelefteq K$. $\blacksquare$
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 269
+  last: 292
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
+legacy_target: grp.series.series-on-subgroups-and-quotients
+references:
+- grp.cosets.dedekind-law
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
+  packaging:
+  - Direct.

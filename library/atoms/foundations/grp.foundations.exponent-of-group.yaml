@@ -1,0 +1,17 @@
+id: grp.foundations.exponent-of-group
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (the exponent of a group).** Let $G$ be a group. If there is an integer $n \ge 1$ with $x^n = e$ for every $x \in G$, then $G$ has *finite exponent*, and the least such $n$ is the *exponent* of $G$, written $\exp(G)$. If there is no such $n$, then $G$ has *infinite exponent*.
+
+  The word is the one used for a single element in [[grp.foundations.order-of-element]], where an exponent of $g$ is any integer $k$ with $g^k = e$: the exponent of $G$ is the least positive integer that is an exponent of every element of $G$ at once. The trivial group has exponent $1$ and is the only group that does. The same definition, with the same convention for infinite exponent, is [[grp.abelian.exponent-of-a-group]]. A group of finite exponent is a torsion group; the converse is false ([[grp.foundations.false-torsion-group-finite-exponent]]). A group of finite exponent need not be finite ([[grp.foundations.eg-zero-one-sequences]], of exponent $2$).
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 205
+  last: 209
+references:
+- grp.abelian.exponent-of-a-group
+- grp.foundations.eg-zero-one-sequences
+- grp.foundations.false-torsion-group-finite-exponent
+- grp.foundations.order-of-element

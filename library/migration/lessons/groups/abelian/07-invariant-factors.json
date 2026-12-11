@@ -1,0 +1,202 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.abelian.invariant-factors",
+    "title": "Invariant factors, and counting the abelian groups of a given order",
+    "cluster": "grp.abelian",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.crt",
+        "reason": "Proof A of the invariant factor theorem merges cyclic factors of pairwise coprime orders into one cyclic factor, and its uniqueness half splits a cyclic group into cyclic factors of prime power order; the opening pair, the examples and Exercises 2, 4, 5, 7 and 9 merge and split factors in the same way."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Every decomposition in the lesson is an internal direct product of cyclic subgroups, used in the form that each element is in exactly one way a product of one element from each; Proof B of the invariant factor theorem proves such a uniqueness of expression, and Proof A regroups the factors of one such product into blocks."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The proof of the count of abelian groups builds a group with given elementary divisors as an external product of cyclic groups, and Proof B of the theorem on squarefree orders and the repair in the solution of Exercise 6 compute powers in C_p x C_{n/p} coordinatewise."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "Two cyclic groups of the same finite order are isomorphic; used whenever a group is said to be isomorphic to C_d because it is cyclic of order d, in particular in Proof B of the theorem on the least number of generators and in Proof A of the theorem on squarefree orders."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The proof of the converse of Lagrange's theorem from cyclic factors takes the subgroup of each order dividing the order of a cyclic group, and the uniqueness half of Proof A takes the subgroups of prime power order of a cyclic group."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "The proofs use that g^m = e exactly when the order of g divides m, in particular in the lemma on lifting cosets and in the proof of the exponent theorem from invariant factors."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Proof B of the theorem on squarefree orders multiplies commuting elements of pairwise coprime prime orders and uses that the order of the product is the product of the orders."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof B of the invariant factor theorem passes to the quotient group G/<u> and the lemma on lifting cosets is about orders in that quotient."
+      },
+      {
+        "id": "grp.foundations.units-mod-n",
+        "reason": "The example of the groups of units of order 16 and Exercise 7 use the group (Z/n)^x of residues prime to n under multiplication."
+      },
+      {
+        "id": "grp.zoo.units-mod-n",
+        "reason": "The example of the groups of units of order 16 uses the formula for the order of (Z/n)^x, and Exercise 7 splits (Z/mn)^x as (Z/m)^x x (Z/n)^x for coprime m and n. Outside this cluster's dependencies; an example and an exercise only, never a default proof."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "S_3 is the witness for the false statement that every group of squarefree order is cyclic. Outside this cluster's dependencies; a witness only."
+      }
+    ],
+    "techniques": [
+      "tech.argue-one-prime-at-a-time",
+      "tech.split-off-an-element-of-maximal-order",
+      "tech.induct-on-the-order",
+      "tech.study-the-nth-power-map",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.count-by-successive-choices",
+      "tech.distinguish-by-an-invariant",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.abelian.invariant-factors",
+        "rel": "uses",
+        "to": "grp.abelian.finite-structure",
+        "reason": "Proof A forms the invariant factors by multiplying the largest elementary divisor for each prime, then the next largest, and so on, and takes their uniqueness from the uniqueness of the elementary divisors."
+      },
+      {
+        "from": "grp.abelian.invariant-factors",
+        "rel": "uses",
+        "to": "grp.abelian.exponent",
+        "reason": "Proof B starts from an element whose order is the exponent, whose existence is the exponent theorem, and splits off the cyclic subgroup it generates."
+      },
+      {
+        "from": "grp.abelian.lift-cosets-mod-exponent-element",
+        "rel": "generalises",
+        "to": "grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order",
+        "reason": "In a finite abelian p-group the largest element order is the exponent, so part 2 of the lemma on roots (a coset of order p^k of the subgroup generated by an element of largest order contains an element of order p^k) is the case of a p-group of the lemma on lifting cosets."
+      },
+      {
+        "from": "grp.abelian.invariant-factors",
+        "rel": "specialises",
+        "to": "grp.abelian.finitely-generated-structure",
+        "reason": "A finite abelian group is finitely generated with no free part, and the invariant factor form of the structure theorem for finitely generated abelian groups is then this theorem."
+      },
+      {
+        "from": "grp.abelian.smith-normal-form",
+        "rel": "illuminates",
+        "to": "grp.abelian.invariant-factors",
+        "reason": "The diagonal entries d_1 | d_2 | ... of the Smith normal form of a relation matrix are the invariant factors of the group it presents, so the divisibility chain appears there by row and column operations instead of by splitting off cyclic factors."
+      },
+      {
+        "from": "grp.abelian.number-of-abelian-groups",
+        "rel": "uses",
+        "to": "grp.abelian.isomorphism-criterion",
+        "reason": "The count matches isomorphism classes with tuples of partitions, one for each prime, and the criterion says that a class is determined by its elementary divisors."
+      },
+      {
+        "from": "grp.abelian.generators-and-invariant-factors",
+        "rel": "uses",
+        "to": "grp.abelian.subgroups-of-n-generated",
+        "reason": "Proof B bounds d(G) from below by d(G[p]), using that a subgroup of an n-generated abelian group is n-generated."
+      },
+      {
+        "from": "grp.abelian.all-abelian-groups-of-order-n-cyclic",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.false-squarefree-order-cyclic-nonabelian",
+        "reason": "For abelian groups, squarefree order forces a cyclic group; S_3, of squarefree order 6, shows that this fails once commutativity is dropped."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/invariant_factors.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 13,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (1 error, 1 gap, 1 unclear, 9 nits; 11 fixed, 1 rejected); round 2 the units changed in round 1, which include every unit with an error or gap (1 nit, fixed)"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 70,
+      "last": 82,
+      "text": "# Invariant factors, and counting the abelian groups of a given order\n\nThroughout, groups are written multiplicatively with identity $e$, and $G$ is a finite abelian group. For a positive integer $n$,\n\n$$G[n] = \\lbrace g \\in G : g^n = e \\rbrace, \\qquad G^n = \\lbrace g^n : g \\in G \\rbrace ,$$\n\nthe kernel and the image of the $n$-th power map ([[grp.abelian.power-and-torsion-subgroups]]). For a prime $p$, $G_p$ is the $p$-primary component ([[grp.abelian.primary-component]]). The elementary divisors of $G$ and the type of a $p$-group are as in [[grp.abelian.elementary-divisors]]: by [[grp.abelian.finite-structure]], $G$ is the internal direct product of cyclic subgroups of prime power order, and the list of their orders depends only on $G$. The exponent $\\exp(G)$ is the least positive $m$ with $g^m = e$ for all $g \\in G$ ([[grp.abelian.exponent-of-a-group]]), and $d(G)$ is the least number of elements that generate $G$ ([[grp.abelian.minimal-number-of-generators]]). For a positive integer $m$ and a prime $p$, $v_p(m)$ is the exponent of $p$ in $m$, so that $m = \\prod_p p^{v_p(m)}$.\n\nThe lessons on $p$-groups and on uniqueness describe a finite abelian group by a list of prime powers. This lesson rewrites that list in a second form, with fewer factors, in which the exponent and the number of generators can be read off; and it counts the groups of a given order.\n\n## Two cases first"
+    },
+    {
+      "first": 111,
+      "last": 112,
+      "text": "## Statements"
+    },
+    {
+      "first": 160,
+      "last": 161,
+      "text": "## Proofs"
+    },
+    {
+      "first": 359,
+      "last": 360,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 453,
+      "last": 454,
+      "text": "## Exercises"
+    },
+    {
+      "first": 860,
+      "last": 933,
+      "text": "## Techniques in this lesson\n\n**[[tech.argue-one-prime-at-a-time]]: split into primary components, work in each, and reassemble.** Proof A of [[grp.abelian.invariant-factors]] reassembles the components in a new way, taking one factor from each prime into each invariant factor. Used also in [[grp.abelian.eg-order-72]], [[grp.abelian.eg-order-540]], and Exercises 2, 4, 7, 9, 12, 13 and 14. Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.finite-structure.proof-prime-by-prime]]; [[x.grp.abelian.p-groups.14]], which splits off an element of order the exponent prime by prime.\n\n**[[tech.split-off-an-element-of-maximal-order]]: split off the cyclic subgroup generated by an element of largest order, and induct.** In a $p$-group the largest order is the exponent; Proof B of [[grp.abelian.invariant-factors]] uses an element whose order is the exponent in any finite abelian group, and the lemma [[grp.abelian.lift-cosets-mod-exponent-element]] is what makes the lifting step work there. Exercise 3 asks for the computation inside the lemma and is not tagged, since its solution splits nothing off. Where else: [[grp.abelian.p-group-product-of-cyclics]]; [[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient]].\n\n**[[tech.induct-on-the-order]]: strong induction on $|G|$, through a smaller quotient or subgroup.** Both halves of Proof B of [[grp.abelian.invariant-factors]]: existence through $G / \\langle u \\rangle$, uniqueness through $G^{d_1}$. Where else: [[grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back]]; [[grp.abelian.cauchy-abelian.proof-induct-through-a-quotient]].\n\n**[[tech.study-the-nth-power-map]] (proposed): look at $G[n]$ and $G^n$.** Proof B of [[grp.abelian.invariant-factors]] reads $r$ and $d_1$ off the sizes $|G[n]|$ and inducts on $G^{d_1}$; Proof B of [[grp.abelian.generators-and-invariant-factors]] finds $C_p^r$ as $G[p]$; [[grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors]] counts $G[d_1]$. Where else: [[grp.abelian.type-of-p-group-unique.proof-count-killed-elements]]; [[grp.abelian.coprime-splitting.proof-count-kernel-and-image]].\n\n**[[tech.separate-existence-completeness-distinctness]]: a classification is three claims.** The proof of [[grp.abelian.number-of-abelian-groups]], and Exercises 1, 5 and 12. Where else: [[grp.abelian.finite-structure]], whose two halves are completeness and distinctness of the list of products of cyclic groups of prime power order; [[grp.abelian.order-p-squared]].\n\n**[[tech.count-by-successive-choices]]: choose one piece at a time and multiply.** The count $N(n) = \\prod P(a_i)$ chooses one type for each prime. Used also in Exercises 5, 11, 13, 15 and 17. Where else: the count of decompositions in Exercise 15 of [[lesson.grp.abelian.finite-structure]]; [[grp.abelian.pair-order-8-and-order-72]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves and find a difference.** [[grp.abelian.eg-order-540]] and [[grp.abelian.false-order-exponent-and-rank-determine]] use $|G[3]|$ and $|G[4]|$; Exercises 1 and 4 use counts and the exponent. Where else: [[grp.abelian.isomorphism-criterion]], which says the counts $|G[n]|$ are complete for finite abelian groups; [[grp.abelian.false-order-statistics-determine-nonabelian]], where they are not.\n\n**[[tech.tabulate-and-guess]]: compute a run of small cases, tabulate, conjecture.** Exercise 16. Where else: Exercise 13 of [[lesson.grp.abelian.generators]]; Exercise 14 of [[lesson.grp.abelian.converse-of-lagrange]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and see whether the conclusion survives.** [[grp.abelian.false-squarefree-order-cyclic-nonabelian]] drops commutativity from [[grp.abelian.all-abelian-groups-of-order-n-cyclic]]; [[grp.abelian.false-different-lists-different-groups]] drops the divisibility condition from part 2 of [[grp.abelian.invariant-factors]]; the remark after [[grp.abelian.lift-cosets-mod-exponent-element]] drops the condition on the order of $u$. Where else: [[grp.abelian.false-converse-of-lagrange-nonabelian]].\n\nExercises 3, 6, 8 and 10 use none of these techniques; each says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What the lesson uses.** Proof A of the invariant factor theorem uses the structure theorem ([[grp.abelian.finite-structure]]) and the Chinese remainder theorem ([[grp.products.crt]]); the invariant factors are a regrouping of the elementary divisors. Proof B uses only the exponent theorem ([[grp.abelian.exponent]], by the proofs of [[lesson.grp.abelian.exponent]], which use neither the primary decomposition nor the lesson on $p$-groups), the lemma on lifting cosets, and the sizes of $G[n]$ and $G^n$ in a product of cyclic groups ([[grp.abelian.size-of-killed-subgroup]]). The count uses the isomorphism criterion ([[grp.abelian.isomorphism-criterion]]); the theorem on generators uses the theorem on subgroups of $n$-generated groups in its Proof B ([[grp.abelian.subgroups-of-n-generated]]).\n- **What it proves again.** Three earlier results get a further proof here: the exponent theorem for finite groups ([[grp.abelian.exponent.proof-from-invariant-factors]]), the converse of Lagrange's theorem ([[grp.abelian.converse-of-lagrange.proof-from-cyclic-factors]]) and the cyclicity of finite multiplicative groups of fields ([[grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors]]). The first must take the invariant factors from Proof A, since Proof B uses the exponent theorem. Proof B of the invariant factor theorem, followed by splitting each $C_{d_i}$, is also a proof of the existence half of the structure theorem that does not pass through $p$-groups.\n- **What it generalises.** The lemma on lifting cosets generalises part 2 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] from $p$-groups, where the largest order is the exponent, to all finite abelian groups.\n- **What generalises it.** The structure theorem for finitely generated abelian groups ([[grp.abelian.finitely-generated-structure]]) has an invariant factor form whose torsion part is this one, and the Smith normal form ([[grp.abelian.smith-normal-form]]) produces the chain $d_1 \\mid d_2 \\mid \\cdots$ from a matrix of relations by row and column operations, a third route to existence. No connection was looked for outside group theory, except that the count of abelian groups of order $p^a$ is the partition function of combinatorics.\n- **What it is easily confused with.** A list of orders determines the group only in one of the two normal forms ([[grp.abelian.false-different-lists-different-groups]]); the number of invariant factors is the number of generators, not the number of primes ([[grp.abelian.false-number-of-factors-is-number-of-primes]]); the number of groups is not the number of factorisations of $n$ ([[grp.abelian.false-count-is-factorisations]]); order, exponent and number of generators together still do not determine the group ([[grp.abelian.false-order-exponent-and-rank-determine]]); and squarefree order forces a cyclic group only for abelian groups ([[grp.abelian.false-squarefree-order-cyclic-nonabelian]]).\n\n## Check record\n\n**Attack.** Every unit was examined by a second agent, given only the text, which re-derived the proofs and solutions and tried to break them. So every unit is marked `attacked`; none is disputed.\n\n**Attack, round 1 (5 December 2026).** The attacker read the whole lesson, re-derived every proof and solution, and recomputed the concrete claims by script; all matched except the answer of objection 1. It raised twelve objections: 1 error, 1 gap, 1 unclear, 9 nits. Eleven were fixed and one was rejected with a reason; none is open.\n\n1. `x.grp.abelian.invariant-factors.05`, error. The question asks which groups have an element of order $4$ and can be generated by two elements, and the answer named only $C_3 \\times C_{180}$; but $C_{540}$ has an element of order $4$ and is generated by one element, hence by two, and the lesson reads \"generated by two elements\" as $d(G) \\le 2$ elsewhere (Exercises 8 and 13(d)). Answer: fixed. The answer now names both $C_{540}$ and $C_3 \\times C_{180}$, and the last paragraph says that two generators suffice exactly when $d(G) \\le 2$; the script now asserts the list $(540), (3, 180)$ and the values $1, 2, 3$ of $d(G)$ in the three rows with $2$-part $C_4$.\n2. `grp.abelian.exponent.proof-from-invariant-factors`, gap. The proof concluded that $d_r$ is the largest element order and that every element order divides it, but never stated $\\exp(G) = d_r$, which the theorem's third form (an element of order $\\exp(G)$) needs. Answer: fixed. The proof now shows that $d_r$ is the least positive $m$ with $g^m = e$ for all $g$ (every such $m$ is a multiple of $|z_r| = d_r$), so $\\exp(G) = d_r = m(G)$, and checks all three forms of [[grp.abelian.exponent]]; the trivial case now says $\\exp(G) = m(G) = 1$. The script asserts $\\exp(G) = d_r = m(G)$ on its instances.\n3. `grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u`, nit. \"$|b|$ divides $E$\" was taken from the exponent theorem, but it follows from the definition of the exponent and the order of an element, which gives the lemma a lighter dependency. Answer: fixed. The step now reads $b^E = e$ off the definition ([[grp.abelian.exponent-of-a-group]]); the *Uses* line drops [[grp.abelian.exponent]] and says that the hypothesis supplies $u$; the *Idea* no longer argues from \"no larger order\".\n4. `grp.abelian.generators-and-invariant-factors`, nit. Part 2 said \"$c_p \\le r$, with equality exactly when $p$ divides $d_1$\", which has no meaning for the trivial group, which has no $d_1$. Answer: fixed. The equality clause is now stated for $r \\ge 1$, with the trivial group ($c_p = 0 = r$) said separately.\n5. `grp.abelian.converse-of-lagrange.proof-from-cyclic-factors`, nit. The induction that splits $d$ started at $k = 1$, so the trivial group ($k = 0$) was not covered. Answer: fixed. The splitting is now stated as a lemma about integers, with the base case $k = 0$ (empty product, $d = 1$, the empty list) and the step for $k \\ge 1$; the script asserts the case $k = 0$.\n6. `grp.abelian.invariant-factors.proof-split-off-the-exponent`, nit. The heading says it proves parts 1, 2 and 4, but $d_1 \\cdots d_r = |G|$ was never stated. Answer: fixed. The existence half now says that the product of the orders is $|G|$, because an internal direct product is in bijection with the external product of its factors, and that by uniqueness the chain built is the chain of $G$.\n7. `grp.abelian.false-squarefree-order-cyclic-nonabelian`, nit. The products $(1\\,2)(1\\,3) = (1\\,3\\,2)$ and the others depend on the order of composition, which was not given. Answer: fixed. The unit now says that permutations compose right to left, $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$, as in the format. Under that convention the three products are $(1\\,3\\,2)$, $(1\\,2\\,3)$ and $(2\\,3)$, as stated; the script composes in the same order and asserts all three.\n8. `x.grp.abelian.invariant-factors.06` (*Where else*), unclear. The solution called the mistake \"the opposite of\" [[grp.abelian.false-different-lists-different-groups]], but it is an instance of it. Answer: fixed. The note now says it is an instance: for $m > 1$ prime to $p$, step (4) says that the different lists $(p^2, m)$ and $(p^2 m)$ give non-isomorphic groups.\n9. `x.grp.abelian.invariant-factors.11` (*Where else*), nit. It said that $N(n)$ is tabulated for $n \\le 100$ in Exercise 16, but the table there stops at $32$ and the rest is a summary. Answer: fixed. It now says tabulated for $n \\le 32$ and summarised up to $100$.\n10. `x.grp.abelian.invariant-factors.08` (*Where else*), nit. It cited [[grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion]] for $d(G) \\ge \\log_p |G[p]|$ at every prime, but that proof treats only the primes dividing $d_1$; the other primes need $c_p \\le r$ from part 2 of the theorem. Answer: fixed. The bound is now cited to part 2 of [[grp.abelian.generators-and-invariant-factors]], with the proof through the $p$-torsion named as proving it for the primes dividing $d_1$, where the bound is an equality.\n11. `grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group`, nit. \"Certainly $c_p \\le r$\" gave no reason. Answer: fixed. It now says that $c_p$ counts some of the $r$ indices $1, \\dots, r$.\n12. `x.grp.abelian.invariant-factors.16`, nit (borderline). Part (a) tells the reader to tabulate and to conjecture, which may name the move the solution tags. Answer: rejected. The unit has `form=explore`, and section 5 of the format defines that form as exactly this task: find a pattern, state a conjecture, test it, prove or refute it. The statement describes the task the form prescribes and does not name a technique; [[x.grp.abelian.generators.13]], also an attacked `explore` exercise, is worded the same way.\n\n**Attack, round 2 (5 December 2026).** A fresh attacker, given only the lesson, examined in full the units changed in round 1, which include every unit that had an error or a gap, together with the first bullet of the Connections section and the paragraph on dependencies below. It re-derived each proof and solution, recomputed the concrete claims by brute force (the six groups of order $540$ with their generator counts, the permutation products composed right to left, the integer lemma for every chain of length at most $3$ with entries up to $12$, the lifting lemma on every coset of every element of largest order for seven chains), confirmed that each round 1 answer resolves its objection without a new error, and judged the rejection of objection 12 reasonable. It raised one objection.\n\n13. `grp.abelian.exponent.proof-from-invariant-factors`, nit. The notation $m(G)$ was used in the trivial case before it was defined later in the same proof. Answer: fixed. The proof now defines $m(G)$, the largest order of an element of $G$, before the trivial case.\n\n**Dependencies checked by the fixer.** The attacker could not check, from this file alone, whether the three later proofs of earlier statements are circular, and whether the claims about other lessons are right. The fixer read the cited units and their *Uses* lines in [[lesson.grp.abelian.exponent]], [[lesson.grp.abelian.generators]], [[lesson.grp.abelian.converse-of-lagrange]], [[lesson.grp.abelian.primary-decomposition]], [[lesson.grp.abelian.p-groups]] and [[lesson.grp.abelian.finite-structure]]. None of the routes is circular, so no objection was added; the proofs now say why, in a sentence each.\n\n- [[grp.abelian.exponent.proof-from-invariant-factors]] uses the existence half of Proof A, which uses [[grp.abelian.finite-structure]]. Its proof uses the primary decomposition (all three proofs take the sizes of the components from Lagrange's theorem and the covering argument $(\\ast)$ in [[grp.abelian.primary-component.proof-union-and-surjection]]), [[grp.abelian.p-group-product-of-cyclics]] (whose proofs reach \"every order divides the largest\" in a $p$-group through $(\\star)$, that is, through Lagrange's theorem; the lesson on $p$-groups cites [[grp.abelian.exponent]] only in Exercises 14 and 16 and in the preamble's remark, all about groups that are not $p$-groups), the uniqueness of the primary decomposition and [[grp.abelian.type-of-p-group-unique]], which rests on [[grp.abelian.size-of-killed-subgroup]]. No proof on this route cites [[grp.abelian.exponent]]. Proof B could not be used, and the proof says so.\n- [[grp.abelian.converse-of-lagrange.proof-from-cyclic-factors]]: the route through [[grp.abelian.finite-structure]] uses neither the converse of Lagrange's theorem nor Cauchy's theorem for abelian groups, since the lesson on primary decomposition offers [[grp.abelian.cauchy-abelian]] only as an optional second source of $(\\ast)$, and even that would not be circular, because both proofs of Cauchy's theorem use Lagrange's theorem, quotients, the first isomorphism theorem and orders of powers, and not the converse. The route through Proof B uses the exponent theorem, whose two proofs use [[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]], the order of a power and the order of a product of commuting elements of coprime orders, none of which uses either theorem.\n- [[grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors]]: neither proof of the invariant factor theorem, nor anything it rests on, uses [[grp.abelian.finite-subgroup-of-field-cyclic]]; the lesson on $p$-groups lists it under `assumes` for its Exercise 17 only.\n- The comparison after Proof B says that its existence half avoids the primary decomposition and the lesson on $p$-groups. That holds because both proofs of [[grp.abelian.exponent]] avoid them (their *Uses* lines are listed in the item on the converse of Lagrange's theorem above); the comparison, Proof B's *Uses* line and the Connections section now say that the exponent theorem is taken from those proofs, not from the third proof here, which rests on Proof A.\n- Citations to other lessons, each read: [[grp.abelian.eg-three-products-of-order-5400]] (Exercise 2) exists in the lesson on uniqueness and starts by splitting each factor into prime powers, as claimed; Exercise 13 of [[lesson.grp.abelian.generators]] proves that $d(C_m \\times C_n) = 2$ exactly when $\\gcd(m, n) > 1$, by mapping onto $C_p \\times C_p$, as Exercises 9 and 16 say, and tabulates first; Exercise 3(a) of [[lesson.grp.abelian.primary-decomposition]] shows that an abelian group of order $2m$ with $m$ odd has exactly one element of order $2$, and its *Where else* names [[grp.abelian.product-of-all-elements]], as Exercise 12 says; [[x.grp.abelian.p-groups.14]] splits off an element of largest order in any finite abelian group one prime at a time, through the primary decomposition and the exponent theorem, as the comparison and the techniques section say; part 2 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] says that a coset of order $p^k$ of the subgroup generated by an element of largest order contains an element of order $p^k$, which is the lemma on lifting cosets for a $p$-group, as the front matter says.\n\n**Changed in round 1, for the second attack.** `grp.abelian.generators-and-invariant-factors`, `grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u`, `grp.abelian.invariant-factors.proof-split-off-the-exponent` (with the comparison after it), `grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group`, `grp.abelian.exponent.proof-from-invariant-factors`, `grp.abelian.converse-of-lagrange.proof-from-cyclic-factors`, `grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors`, `grp.abelian.false-squarefree-order-cyclic-nonabelian`, `x.grp.abelian.invariant-factors.05`, `x.grp.abelian.invariant-factors.06`, `x.grp.abelian.invariant-factors.08`, `x.grp.abelian.invariant-factors.11`; and the first bullet of the Connections section.\n\n**Script.** `checks/invariant_factors.py` asserts, with the unit id beside each assertion, every concrete claim of the units marked `script`:\n\n- the pair: the three groups of order $8$ and their counts of solutions of $x^2 = e$; the six classes of order $72$; the isomorphisms $C_2 \\times C_4 \\times C_3 \\times C_9 \\cong C_6 \\times C_{36} \\cong C_{12} \\times C_{18}$, each by an explicit isomorphism that the script verifies; the largest element order $36$;\n- the whole table of [[grp.abelian.eg-order-72]], each row by a verified isomorphism, with the exponents, the counts of solutions and the least numbers of generators found by search; for [[grp.abelian.eg-order-16]], the list of $n$ with $\\varphi(n) = 16$ (among the divisors of $2^5 \\cdot 3 \\cdot 5 \\cdot 17$, and by search up to $20000$), the values of $\\varphi$ used, the solutions of $x^2 \\equiv 1$ for each $n$, the order of $3$ modulo $32$, and each unit group's class by a verified isomorphism; for [[grp.abelian.eg-order-540]], the three conversions, $G_1 \\cong G_2$ and $G_3 \\cong C_2 \\times C_{270}$ by verified isomorphisms, and the counts $9$ and $3$;\n- the witnesses of the five false statements, including that $128$ is the least order at which two different divisor chains share their product, last term and length (all $n < 400$ searched), that neither group of order $128$ is generated by two elements, and that $6$ is the least $n$ at which the number of factorisations differs from $N(n)$;\n- the answers to Exercises 1, 2, 4, 5, 6, 7, 11 and 16 (every number stated in the solution of Exercise 16), with the corrected answer to the last question of Exercise 5 (round 1, objection 1).\n\nThe script also checks instances of units not marked `script`, which does not earn the mark: the passage between prime power lists and divisor chains for every $n < 400$, and the reading of $r$ and $d_1$ in Proof B on all chains with product $64$, $72$ or $240$ ([[grp.abelian.invariant-factors]]); the lemma on lifting cosets on every coset for chains with product $48$ or $72$, and the witness in its remark; the formula of [[grp.abelian.number-of-abelian-groups]] against a direct enumeration of divisor chains for every $n < 1200$ and of lists of prime powers for every $n < 400$, with the values $P(0), \\dots, P(8)$ and multiplicativity on coprime pairs; the squarefree criterion for $n < 2000$; the theorem on generators on eleven small chains, the trivial chain among them; the splitting of every divisor in the proof of the converse of Lagrange's theorem for every chain with product $36$, $48$ or $216$, and its instance $C_6 \\times C_{36}$, $d = 24$, and the case $k = 0$; the two other later proofs on small chains (for the exponent theorem, $\\exp(G) = d_r = m(G)$); Exercise 8's instance; Exercise 9 for $m, n \\le 12$; Exercise 12 for odd $m < 200$ and the instance of order $90$; the instances of Exercise 13 (part (a) for six pairs of primes, part (c) for four primes, parts (b) and (d) completely); Exercise 14(b), and part (a) on every subgroup of four groups; Exercise 15 for $n < 3000$; Exercise 17's formula against a direct count for $n < 400$, and both instances.\n\nTheorems, proofs and exercises whose content is a general argument carry `attacked` only. Exercises 3 and 10 make no concrete claim, and Exercise 8's only concrete claim is the instance listed; they carry `attacked` only as well."
+    }
+  ],
+  "units": [
+    "grp.abelian.pair-order-8-and-order-72",
+    "grp.abelian.invariant-factors",
+    "grp.abelian.lift-cosets-mod-exponent-element",
+    "grp.abelian.number-of-abelian-groups",
+    "grp.abelian.all-abelian-groups-of-order-n-cyclic",
+    "grp.abelian.generators-and-invariant-factors",
+    "grp.abelian.invariant-factors.proof-collect-prime-powers",
+    "grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u",
+    "grp.abelian.invariant-factors.proof-split-off-the-exponent",
+    "grp.abelian.number-of-abelian-groups.proof-choose-a-type-for-each-prime",
+    "grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-from-the-count",
+    "grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order",
+    "grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group",
+    "grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion",
+    "grp.abelian.exponent.proof-from-invariant-factors",
+    "grp.abelian.converse-of-lagrange.proof-from-cyclic-factors",
+    "grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors",
+    "grp.abelian.eg-order-72",
+    "grp.abelian.eg-order-16",
+    "grp.abelian.eg-order-540",
+    "grp.abelian.false-different-lists-different-groups",
+    "grp.abelian.false-number-of-factors-is-number-of-primes",
+    "grp.abelian.false-count-is-factorisations",
+    "grp.abelian.false-squarefree-order-cyclic-nonabelian",
+    "grp.abelian.false-order-exponent-and-rank-determine",
+    "x.grp.abelian.invariant-factors.01",
+    "x.grp.abelian.invariant-factors.02",
+    "x.grp.abelian.invariant-factors.03",
+    "x.grp.abelian.invariant-factors.04",
+    "x.grp.abelian.invariant-factors.05",
+    "x.grp.abelian.invariant-factors.06",
+    "x.grp.abelian.invariant-factors.07",
+    "x.grp.abelian.invariant-factors.08",
+    "x.grp.abelian.invariant-factors.09",
+    "x.grp.abelian.invariant-factors.10",
+    "x.grp.abelian.invariant-factors.11",
+    "x.grp.abelian.invariant-factors.12",
+    "x.grp.abelian.invariant-factors.13",
+    "x.grp.abelian.invariant-factors.14",
+    "x.grp.abelian.invariant-factors.15",
+    "x.grp.abelian.invariant-factors.16",
+    "x.grp.abelian.invariant-factors.17"
+  ]
+}

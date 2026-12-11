@@ -1,0 +1,24 @@
+id: grp.free.centralisers-cyclic
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (centralisers are cyclic).** Let $g \in F$ with $g \ne e$, and let $r$ be its root. Then the centraliser of $g$ ([[grp.cosets.centraliser]]) is
+
+  $$C_F(g) = \langle r \rangle = \lbrace r^i : i \in \mathbb{Z} \rbrace,$$
+
+  an infinite cyclic group. Consequently:
+
+  1. two elements $u, v$ of $F$ other than $e$ commute if and only if the root of $u$ is the root of $v$ or its inverse;
+  2. commuting is an equivalence relation on the set of elements of $F$ other than $e$.
+
+  ### The tree of reduced words, for the second proofs
+
+  Let $T$ be the tree of reduced words ([[grp.free.tree-of-reduced-words]]). Its vertices are the reduced words, that is, the elements of $F$. By statement 2 of that theorem, the neighbour of a vertex $r$ along the edge that reads the letter $y$ is $\rho(ry)$, which is the product $ry$ in $F$. Every edge at $r$ is of this kind: the edge to $ry$ when $ry$ is reduced reads $y$ from $r$, and the edge to $r'$ when $r = r' y'$ reads $y'^{-1}$ from $r$. The neighbours $ry$ for different letters $y$ are different, since $ry = ry'$ in $F$ gives $y = y'$. A *walk* $r_0, r_1, \dots, r_k$ in $T$ therefore *reads* a word $y_1 \cdots y_k$, with $r_i = r_{i-1} y_i$ in $F$. It *backtracks* at step $i$ ($0 < i < k$) if $r_{i+1} = r_{i-1}$. The *distance* $\operatorname{dist}(r, s)$ is the least number of steps of a walk from $r$ to $s$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 176
+  last: 189
+references:
+- grp.cosets.centraliser
+- grp.free.tree-of-reduced-words

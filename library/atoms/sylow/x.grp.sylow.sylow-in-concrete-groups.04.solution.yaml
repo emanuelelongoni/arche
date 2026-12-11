@@ -1,0 +1,30 @@
+id: x.grp.sylow.sylow-in-concrete-groups.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $168$; $8$; $21$; $8$.
+
+  The columns of an invertible matrix form a basis: $7$ choices for the first, $8 - 2 = 6$ for the second, $8 - 4 = 4$ for the third, so $|GL_3(\mathbb{F}_2)| = 168 = 8 \cdot 21$. The unitriangular group $U$ has $2^3 = 8$ elements, so it is a Sylow $2$-subgroup. By [[grp.sylow.sylow-of-gl]], $N(U) = B$; over $\mathbb{F}_2$ every non-zero diagonal entry is $1$, so $B = U$ and $U$ is its own normaliser. Then $n_2 = 168 / 8 = 21$. As flags: there are $7$ lines in $\mathbb{F}_2^3$, and the planes containing a given line correspond to the $3$ lines of the quotient plane, so there are $7 \cdot 3 = 21$ complete flags, matching $1 \cdot (1 + 2)(1 + 2 + 4) = 21$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 498
+  last: 513
+solves: x.grp.sylow.sylow-in-concrete-groups.04
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.stabilise-a-flag]], [[tech.count-by-successive-choices]].'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]], [[tech.count-by-successive-choices]].'
+references:
+- grp.sylow.eg-gl3-f2
+- grp.sylow.sylow-of-gl
+- tech.count-by-successive-choices
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]], [[tech.count-by-successive-choices]].'
+  related_uses:
+  - The group $GL_3(\mathbb{F}_2)$ is studied as a simple group of order $168$ in [[grp.sylow.eg-gl3-f2]];
+    over $\mathbb{F}_2$ the Sylow $2$-subgroups of every $GL_n$ are self-normalising, which is Exercise
+    19.

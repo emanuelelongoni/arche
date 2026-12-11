@@ -1,0 +1,47 @@
+id: x.grp.products.semidirect-families.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) A fixed point is a solution $x$ of $(I - R_\theta)\,x = b$. The determinant of $I - R_\theta$ is
+
+  $$(1 - \cos\theta)^2 + \sin^2\theta = 2 - 2\cos\theta ,$$
+
+  which is not $0$ because $\cos\theta \ne 1$ when $\theta$ is not a multiple of $2\pi$. So $I - R_\theta$ is invertible and there is exactly one solution, $c = (I - R_\theta)^{-1} b$.
+
+  (b) For every $x$,
+
+  $$t_c\bigl(R_\theta(t_c^{-1}(x))\bigr) = R_\theta(x - c) + c = R_\theta\, x + (I - R_\theta)\,c = R_\theta\, x + b = f(x) .$$
+
+  (c) By (b), $f(x) = R_\theta x + b$ and $g(x) = R_\varphi x + b'$ for some $b, b'$. The linear part is a homomorphism $E(2) \to O(2)$ ([[grp.products.euclidean-group]]), so $f \circ g$ has linear part $R_\theta R_\varphi = R_{\theta + \varphi}$.
+
+  If $\theta + \varphi$ is not a multiple of $2\pi$, then by (a) and (b) $f \circ g$ is the rotation through $\theta + \varphi$ about its one fixed point.
+
+  If $\theta + \varphi$ is a multiple of $2\pi$, the linear part of $f \circ g$ is $I$, so $f \circ g$ is in the kernel of the linear part, which is the group of translations: $f \circ g = t_v$ for some $v$. Suppose $v = 0$. Then $g = f^{-1}$, and since $f$ fixes $c$, so does $g$. But by (a) the only fixed point of $g$ is $c'$, and $c' \ne c$. So $v \ne 0$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1111
+  last: 1142
+solves: x.grp.products.semidirect-families.16
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: None from the registry for (a) and (b). In (c) the question is pushed through the homomorphism
+    to $O(2)$, where it is the addition of angles; this is the move of [[tech.work-in-a-quotient]], with
+    the translations as the part made invisible.
+references:
+- grp.linear.eg-rotation-about-another-point
+- grp.products.affine-group-classes
+- grp.products.euclidean-group
+- grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point
+- grp.zoo.euclidean-plane-classification
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - None from the registry for (a) and (b). In (c) the question is pushed through the homomorphism to
+    $O(2)$, where it is the addition of angles; this is the move of [[tech.work-in-a-quotient]], with
+    the translations as the part made invisible.
+  related_uses:
+  - '(b) is [[grp.linear.eg-rotation-about-another-point]]. The classification of all plane isometries
+    by linear part and fixed points is [[grp.zoo.euclidean-plane-classification]]. The witness to [[grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point]]
+    is what happens when the linear part is a reflection: then $I - A$ is not invertible. Part 1 of [[grp.products.affine-group-classes]]
+    is statement (a) in dimension one over any field.'

@@ -1,0 +1,16 @@
+id: tech.ask-for-the-converse.false-aut-abelian-means-cyclic
+kind: refuted-claim
+cluster: techniques
+status: draft
+body: |-
+  **False: "a group whose automorphism group is abelian is cyclic."**
+
+  *The claim.* If $\operatorname{Aut}(G)$ is abelian, then $G$ is cyclic.
+
+  *Why it is tempting.* It is the converse of a theorem: if $G$ is cyclic then $\operatorname{Aut}(G)$ is abelian, since $\operatorname{Aut}(\mathbb{Z}/n) \cong (\mathbb{Z}/n)^\times$ ([[grp.homs.aut-of-cyclic]]) and $\operatorname{Aut}(\mathbb{Z})$ has two elements. And the search supports it all the way: every non-cyclic group of order at most $15$ has a non-abelian automorphism group. For instance $\operatorname{Aut}(V_4)$ has order $6$ and is isomorphic to $S_3$, $\operatorname{Aut}(S_3)$ and $\operatorname{Aut}(C_2 \times C_4)$ and $\operatorname{Aut}(D_4)$ have orders $6$, $8$ and $8$, $\operatorname{Aut}(Q_8)$ has order $24$, $\operatorname{Aut}(C_2^3)$ has order $168$ and $\operatorname{Aut}(C_3 \times C_3)$ has order $48$, all non-abelian.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 194
+  last: 206
+references:
+- grp.homs.aut-of-cyclic

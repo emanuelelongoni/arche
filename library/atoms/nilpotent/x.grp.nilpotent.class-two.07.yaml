@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.class-two.07
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  **Exercise 7.** Let $G$ have class at most $2$, let $x, y, z \in G$ and $n \ge 1$, and put $N = n(n-1)/2$. The lines below, put in the right order, prove that
+
+  $$(xyz)^n = x^n y^n z^n\, [y, x]^N [z, x]^N [z, y]^N .$$
+
+  Two lines do not belong. Give the order, and name the two lines.
+
+  > **A.** In the same way, a letter $z$ in block $i$ is exchanged with exactly $n - i$ letters $x$ and $n - i$ letters $y$, contributing $[z, x]$ and $[z, y]$ that many times each.
+  > **B.** Each replacement moves one letter past all the letters to its right at once.
+  > **C.** Write $(xyz)^n$ as the word $w = xyz\,xyz \cdots xyz$, made of $n$ blocks $xyz$.
+  > **D.** Make such replacements, always moving an $x$ to the left of a $y$ or a $z$, or a $y$ to the left of a $z$, until the word reads $x^n y^n z^n$; the value is then $x^n y^n z^n P$, where $P$ is the product of the collected factors. Each replacement puts one out-of-order pair of letters in order and changes the order of no other pair, so each pair of letters that starts out of order is exchanged exactly once.
+  > **E.** Summing over $i$ from $1$ to $n$ gives $P = [y, x]^N [z, x]^N [z, y]^N$, since $(n - 1) + (n - 2) + \dots + 0 = N$.
+  > **F.** For letters $u, v$ among $x, y, z$, an adjacent pair $vu$ in $w$ may be replaced by $uv$ at the cost of one factor $[v, u]$, since $vu = uv[v, u]$; as $[v, u]$ is central, the factor can be collected at the right-hand end.
+  > **G.** Each replacement of $vu$ by $uv$ shortens the word by one letter.
+  > **H.** To find $P$, look at a letter $y$ in block $i$: the letters $x$ to its right at the start are those of blocks $i + 1, \dots, n$, so it is exchanged with exactly $n - i$ letters $x$, each time contributing $[y, x]$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 587
+  last: 615
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

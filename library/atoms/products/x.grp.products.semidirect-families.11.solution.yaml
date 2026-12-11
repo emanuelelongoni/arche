@@ -1,0 +1,43 @@
+id: x.grp.products.semidirect-families.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) We need $a \in F^\times$ and $b \in F$ with $ax + b = u$ and $ay + b = v$. Subtracting, $a(x - y) = u - v$. Since $x \ne y$, this holds exactly when $a = (u - v)/(x - y)$, and this $a$ is not zero because $u \ne v$. Then $b = u - ax$ is forced, and with these values both equations hold: the first by the choice of $b$, the second because $ay + b = u - a(x - y) = u - (u - v) = v$. So there is exactly one such $f$.
+
+  (b) Let $G = \operatorname{Aff}(\mathbb{F}_q)$ act on the set $\Omega$ of ordered pairs $(x, y)$ of different elements of $\mathbb{F}_q$, by $f \cdot (x, y) = (f(x), f(y))$; the image is again a pair of different elements because $f$ is injective. The set $\Omega$ has $q(q - 1)$ elements.
+
+  *The action is transitive.* Given $(x, y) \in \Omega$, the translation $t_{-x}$ carries it to $(0, y - x)$ with $y - x \ne 0$, and the multiplication by $(y - x)^{-1}$ carries that to $(0, 1)$. So every pair is in the orbit of $(0, 1)$.
+
+  *Count.* By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]), the stabiliser of a pair has order $|G| / |\Omega| = q(q-1)/q(q-1) = 1$. The set of elements carrying $(x, y)$ to $(u, v)$ is not empty, by transitivity, and it is a coset of the stabiliser of $(x, y)$ ([[grp.actions.transporter-is-coset]]); so it has exactly one element.
+
+  An action in which exactly one group element carries any ordered pair of different points to any other is called *sharply $2$-transitive*. Statement (a), with $u = x$ and $v = y$, says that only the identity fixes two different points; that is part 1 of [[grp.products.affine-group-classes]] seen from the other side.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 977
+  last: 1001
+solves: x.grp.products.semidirect-families.11
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: 'For (a), none from the registry: two linear equations are solved. For (b), [[tech.build-a-set-to-act-on]]:
+    the set of ordered pairs is built so that its stabilisers answer the question, and the orbit–stabiliser
+    theorem gives their order from the known order of the group.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.transporter-is-coset
+- grp.linear.affine-group-of-the-line
+- grp.linear.affine-two-transitive
+- grp.permutations.k-transitive
+- grp.permutations.order-of-k-transitive-group
+- grp.products.affine-group-classes
+- tech.build-a-set-to-act-on
+annotations:
+  technique_note:
+  - 'For (a), none from the registry: two linear equations are solved. For (b), [[tech.build-a-set-to-act-on]]:
+    the set of ordered pairs is built so that its stabilisers answer the question, and the orbit–stabiliser
+    theorem gives their order from the known order of the group.'
+  related_uses:
+  - Statement (a) is part of the planned unit [[grp.linear.affine-group-of-the-line]]. [[grp.linear.affine-two-transitive]]
+    treats the affine groups in every dimension, where the action is $2$-transitive but no longer sharply
+    so. Multiply transitive actions are defined in [[grp.permutations.k-transitive]], and the order of
+    a sharply $k$-transitive group is counted in [[grp.permutations.order-of-k-transitive-group]].

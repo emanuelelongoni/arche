@@ -1,0 +1,15 @@
+id: grp.permutations.false-order-four-times-odd.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $A_4$ has order $12 = 4 \cdot 3$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  *Where the argument fails.* The proof needs an element $g$ whose order is the full power of $2$ in $|G|$, here $4$, so that $\lambda(g)$ consists of an odd number of cycles of even length. The elements of $A_4$ have orders $1$, $2$ and $3$. An element of order $2$ gives $12/2 = 6$ transpositions, which is even, and an element of order $3$ gives four $3$-cycles, also even. So $\lambda(A_4)$ lies inside the even permutations of $A_4$, the composite with the sign is trivial, and no subgroup of index $2$ is produced.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 470
+  last: 478
+refutes: grp.permutations.false-order-four-times-odd
+references:
+- grp.permutations.a4-no-subgroup-of-order-6

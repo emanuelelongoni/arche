@@ -1,0 +1,24 @@
+id: x.grp.homs.aut-of-cyclic.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $2 \cdot 3^{e-1}$: $2$ is a primitive root modulo every power of $3$.
+
+  Modulo $3$, $2 \not\equiv 1$ and $2^2 = 4 \equiv 1$, so $2$ has order $2 = 3 - 1$ and is a primitive root modulo $3$. And $2^{3-1} = 4 \not\equiv 1 \pmod 9$. By part 3 of [[grp.homs.units-mod-odd-prime-power]], $2$ is a primitive root modulo $3^e$ for every $e$, so its order is $\varphi(3^e) = 2 \cdot 3^{e-1}$. Modulo $9$ its powers are $2, 4, 8, 7, 5, 1$, all six units.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 599
+  last: 614
+solves: x.grp.homs.aut-of-cyclic.06
+techniques: []
+references:
+- grp.homs.false-primitive-root-lifts
+- grp.homs.units-mod-odd-prime-power
+annotations:
+  technique_note:
+  - None from the registry. The solution checks the two conditions of the lifting criterion.
+  related_uses:
+  - The same check, with $10$ in place of $2$ and $7$ in place of $3$, shows that $1/7^e$ has a decimal
+    period of length $6 \cdot 7^{e-1}$; [[grp.homs.false-primitive-root-lifts]] shows what happens when
+    the second condition fails.

@@ -1,0 +1,29 @@
+id: tech.squeeze-a-sum
+kind: technique
+cluster: techniques
+status: draft
+body: When two finite sums have the same total and each term of the first is at most the corresponding
+  term of the second, conclude that the sums agree term by term; so a bound on every class of a partition,
+  with the right total, is an equality for every class.
+source:
+  path: lessons/groups/foundations/proposals.yaml
+details:
+  id: tech.squeeze-a-sum
+  name: Squeeze a sum term by term
+  move: When two finite sums have the same total and each term of the first is at most the corresponding
+    term of the second, conclude that the sums agree term by term; so a bound on every class of a partition,
+    with the right total, is an equality for every class.
+  instances:
+  - grp.foundations.cyclic-by-order-counts.proof-compare-termwise-with-the-totient-sum
+  - grp.foundations.cyclic-by-counting.proof-squeeze-against-the-totient-sum
+  - grp.foundations.cyclic-iff-unique-subgroups.proof-count-elements-by-cyclic-subgroup
+  - x.grp.foundations.cyclic-by-counting.05
+  near:
+  - tech.count-elements-by-order
+  - tech.compare-sizes-to-force-equality
+  - tech.count-elements-until-no-room
+  note: The blueprint of grp.foundations names this technique for lesson cyclic-by-counting; it is not
+    in the registry. All the instances share one lemma (grp.foundations.cyclic-by-order-counts), so the
+    move has been confirmed in one independent place only; it does not yet earn a unit by the rule of
+    three.
+references: []

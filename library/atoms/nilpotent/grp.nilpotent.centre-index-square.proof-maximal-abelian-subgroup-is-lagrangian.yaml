@@ -1,0 +1,38 @@
+id: grp.nilpotent.centre-index-square.proof-maximal-abelian-subgroup-is-lagrangian
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of part 2: a maximal abelian subgroup is its own orthogonal.**
+
+  *Idea.* For a maximal abelian subgroup $M$, the subgroup $L = M/Z$ of $A = G/Z$ equals its own orthogonal. Duality for finite abelian groups makes $[A : L^\perp] = \lvert L \rvert$, so $[A : L] = \lvert L \rvert$.
+
+  *$M$ contains $Z$, and $M$ is its own centraliser.* $MZ$ is abelian, because $Z$ is central; by maximality $MZ = M$. If $g$ commutes with every element of $M$, then $\langle M, g \rangle$ is abelian, so $g \in M$ by maximality. So $C_G(M) = M$.
+
+  Let $N = \lvert G' \rvert$ and let $\beta$ be the commutator pairing on $A = G/Z$, with values in the cyclic group $G'$ of order $N$ ([[grp.nilpotent.class-two-commutator-pairing]]). By its part 5 the exponent of $A$ equals that of $G'$, which divides $N$; so every subgroup and every quotient of $A$ has exponent dividing $N$.
+
+  *A count of homomorphisms.* For a finite abelian group $X$ whose exponent divides $N$, the number of homomorphisms $X \to G'$ is $\lvert X \rvert$. Indeed, $G'$ is isomorphic to the group of complex $N$-th roots of unity; a homomorphism from $X$ to the circle takes values in that group, because $x^N = e$ for every $x$; so the homomorphisms $X \to G'$ correspond to the characters of $X$, and there are $\lvert X \rvert$ of them ([[grp.abelian.dual-group]]).
+
+  *Three maps.* Let $\psi \colon A \to \mathrm{Hom}(A, G')$ send $y$ to $\beta(\cdot, y)$. It is a homomorphism by multiplicativity in the second variable, and injective because $\beta$ is non-degenerate; both sides have $\lvert A \rvert$ elements, so $\psi$ is bijective. Let $\rho \colon \mathrm{Hom}(A, G') \to \mathrm{Hom}(L, G')$ be restriction to $L = M/Z$. Its kernel consists of the homomorphisms vanishing on $L$, which correspond to the homomorphisms $A/L \to G'$; there are $\lvert A/L \rvert$ of them. So the image of $\rho$ has $\lvert A \rvert / \lvert A/L \rvert = \lvert L \rvert$ elements, which is all of $\mathrm{Hom}(L, G')$: $\rho$ is surjective. Finally $\varphi = \rho \circ \psi$ sends $y$ to $\beta(\cdot, y)$ restricted to $L$; its kernel is $L^\perp$.
+
+  *Conclusion.* $L^\perp = \lbrace gZ : [m, g] = e \text{ for all } m \in M \rbrace = C_G(M)/Z = M/Z = L$. As $\varphi$ is surjective, $[A : L^\perp] = \lvert \mathrm{Hom}(L, G') \rvert = \lvert L \rvert$, so $[A : L] = \lvert L \rvert$ and
+
+  $$[G : Z] = \lvert A \rvert = \lvert L \rvert^2 = [M : Z]^2 . \qquad \blacksquare$$
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 319
+  last: 340
+cited_uses:
+- atom: grp.abelian.dual-group
+  citation: '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.dual-group]].'
+- atom: grp.nilpotent.class-two-commutator-pairing
+  citation: '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.dual-group]].'
+legacy_target: grp.nilpotent.centre-index-square
+references:
+- grp.abelian.dual-group
+- grp.nilpotent.class-two-commutator-pairing
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.dual-group]].'
+  packaging:
+  - 'Direct: a maximal object, then a count that forces a map to be surjective.'

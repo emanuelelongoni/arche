@@ -1,0 +1,43 @@
+id: grp.pgroups.centre-nontrivial.proof-class-equation
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the centre theorem: reduce the class equation modulo $p$.**
+
+  *Idea.* Every class of more than one element has size a positive power of $p$, so modulo $p$ only the central elements are counted.
+
+  Let $|G| = p^n$ with $n \ge 1$; this is possible because $G$ is a non-trivial finite $p$-group ([[grp.pgroups.p-group-iff-prime-power-order]]). The classes partition $G$. The class of $x$ has $[G : C_G(x)]$ elements by [[grp.actions.orbit-stabiliser-index]] applied to conjugation, and this number divides $p^n$ by Lagrange's theorem, so it is $p^k$ for some $k \ge 0$. It equals $1$ exactly when $g x g^{-1} = x$ for every $g$, that is, when $x \in Z(G)$. So the central elements are the classes of size $1$, and every other class has size $p^k$ with $k \ge 1$. Adding up the class sizes ([[grp.actions.class-equation]]):
+
+  $$p^n = |Z(G)| + \sum_i p^{k_i}, \qquad k_i \ge 1 \text{ for every } i .$$
+
+  Here $p$ divides $p^n$ (since $n \ge 1$) and every $p^{k_i}$, so it divides $|Z(G)| = p^n - \sum_i p^{k_i}$. Since $e \in Z(G)$, the number $|Z(G)|$ is positive, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements, of which at least $p - 1$ are not $e$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 186
+  last: 199
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.actions.class-equation]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]],
+    [[grp.actions.class-equation]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.actions.class-equation]].'
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.actions.class-equation]].'
+legacy_target: grp.pgroups.centre-nontrivial
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.pgroups.p-group-iff-prime-power-order
+annotations:
+  uses_note:
+  - '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]],
+    [[grp.actions.class-equation]].'
+  packaging:
+  - 'Direct: a count reduced modulo $p$.'

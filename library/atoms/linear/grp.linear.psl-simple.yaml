@@ -1,0 +1,20 @@
+id: grp.linear.psl-simple
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (simplicity of $PSL_n(F)$).** Let $n \ge 2$, let $F$ be any field, and write $S = SL_n(F)$ and $Z = Z(S) = \lbrace aI : a^n = 1 \rbrace$.
+
+  1. $S$ acts primitively on the set $P^{n-1}(F)$ of points, with kernel $Z$. Let $Q$ be the group of matrices $\begin{pmatrix} 1 & u \\ 0 & I \end{pmatrix}$, $u$ a row of length $n - 1$ ([[grp.linear.point-stabiliser-structure]]). Then $Q$ is an abelian normal subgroup of the stabiliser of $\langle e_1 \rangle$ in $S$, and the conjugates $gQg^{-1}$, $g \in S$, generate $S$.
+  2. Every normal subgroup of $S$ is contained in $Z$ or contains the derived subgroup $S'$.
+  3. If $(n, F)$ is not exceptional, that is, unless $n = 2$ and $F$ has $2$ or $3$ elements, then $PSL_n(F) = S/Z$ is a simple group.
+  4. $PSL_2(\mathbb{F}_2)$, of order $6$, and $PSL_2(\mathbb{F}_3)$, of order $12$, are not simple: they have normal subgroups of orders $3$ and $4$.
+
+  Statements 1 and 2 hold for every $n \ge 2$ and every field, the exceptional cases included. Statement 3 needs one more fact, that $S$ is perfect, and this is true exactly when $(n, F)$ is not exceptional ([[grp.linear.sl-perfect]]). The hypothesis $n \ge 2$ ensures that the projective action can be primitive and that $PSL_n(F)$ is nontrivial. For $n=1$, the normal-subgroup inclusion in statement 2 still holds for the trivial group.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 237
+  last: 246
+references:
+- grp.linear.point-stabiliser-structure
+- grp.linear.sl-perfect

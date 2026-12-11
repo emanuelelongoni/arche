@@ -1,0 +1,15 @@
+id: grp.linear.false-unipotent-is-a-transvection.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The $3 \times 3$ matrix $J = I + e_{12} + e_{23}$ over $\mathbb{F}_2$, with rows $(1, 1, 0)$, $(0, 1, 1)$, $(0, 0, 1)$. Here $N = J - I = e_{12} + e_{23}$ has $N^2 = e_{13}$ and $N^3 = 0$, so $J$ is unipotent; but $N^2 \ne 0$, so $J$ is not a transvection, and $J \ne I$. Its fixed vectors satisfy $v_2 = v_3 = 0$: they form a line, not a hyperplane. Over $\mathbb{F}_2$, $J^2 = I + e_{13} \ne I$ and $J^4 = I$, so $J$ has order $4$, while transvections there have order $2$.
+
+  *Where the argument fails.* Unipotence says that $N = g - I$ is nilpotent, so $N^n = 0$; a transvection needs $N^2 = 0$ and rank $1$, which for $n \ge 3$ is much more. The definition has to be read through the characteristic polynomial, not through the eigenvalues that lie in $F$: over $\mathbb{F}_2$ the matrix $g$ with rows $(1, 0, 0)$, $(0, 0, 1)$, $(0, 1, 1)$ fixes $e_1$, so $1$ is an eigenvalue, and $\det g = 1$, so $0$ is not, and $1$ is its only eigenvalue in $\mathbb{F}_2$. But $g$ is not unipotent: its lower right block is the matrix $r$ of [[grp.linear.false-sl2-always-perfect]], with characteristic polynomial $x^2 + x + 1$, so $g$ has characteristic polynomial $(x - 1)(x^2 + x + 1)$; the block of $g - I$ has rows $(1, 1)$, $(1, 0)$ and determinant $1$, so it is invertible and no power of $g - I$ is $0$. And $g$ has order $3$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 431
+  last: 441
+refutes: grp.linear.false-unipotent-is-a-transvection
+references:
+- grp.linear.false-sl2-always-perfect

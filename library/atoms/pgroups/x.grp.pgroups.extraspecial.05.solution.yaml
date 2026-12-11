@@ -1,0 +1,47 @@
+id: x.grp.pgroups.extraspecial.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) A non-trivial normal subgroup of a finite $p$-group meets the centre in more than the identity ([[grp.pgroups.normal-meets-centre]]). So $N \cap Z \ne \lbrace e \rbrace$; as $Z$ has prime order, $N \cap Z = Z$.
+
+  (b) Let $Z \le S \le G$, $s \in S$ and $g \in G$. Then $g s g^{-1} = [g, s]\, s$ and $[g, s] \in G' = Z \le S$. So $g s g^{-1} \in S$.
+
+  (c) By (a) and (b) the normal subgroups are $\lbrace e \rbrace$ and the subgroups containing $Z$. The latter correspond to the subgroups of $G/Z$ ([[grp.homs.correspondence]]), which are the subspaces of the vector space $G/Z \cong \mathbb{F}_p^{2n}$ ([[grp.pgroups.elementary-abelian]], part 2). For $N \ne \lbrace e \rbrace$ normal, $N \ge Z$, and $G/N$ is a quotient of the elementary abelian group $G/Z$.
+
+  For order $32$ this gives $1 + 67 = 68$ normal subgroups (Exercise 13 counts the subspaces).
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 722
+  last: 747
+solves: x.grp.pgroups.extraspecial.05
+techniques:
+- atom: tech.find-a-central-element-in-a-normal-subgroup
+  citation: '[[tech.find-a-central-element-in-a-normal-subgroup]] for (a); [[tech.translate-into-commutator-language]]
+    for (b): $S$ is normal exactly when $[G, S] \le S$, and here $[G, S] \le G''$; [[tech.lift-from-a-quotient]]
+    for (c).'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.find-a-central-element-in-a-normal-subgroup]] for (a); [[tech.translate-into-commutator-language]]
+    for (b): $S$ is normal exactly when $[G, S] \le S$, and here $[G, S] \le G''$; [[tech.lift-from-a-quotient]]
+    for (c).'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.find-a-central-element-in-a-normal-subgroup]] for (a); [[tech.translate-into-commutator-language]]
+    for (b): $S$ is normal exactly when $[G, S] \le S$, and here $[G, S] \le G''$; [[tech.lift-from-a-quotient]]
+    for (c).'
+references:
+- grp.homs.correspondence
+- grp.pgroups.elementary-abelian
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-central
+- tech.find-a-central-element-in-a-normal-subgroup
+- tech.lift-from-a-quotient
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.find-a-central-element-in-a-normal-subgroup]] for (a); [[tech.translate-into-commutator-language]]
+    for (b): $S$ is normal exactly when $[G, S] \le S$, and here $[G, S] \le G''$; [[tech.lift-from-a-quotient]]
+    for (c).'
+  related_uses:
+  - '[[grp.pgroups.normal-of-order-p-central]]; [[grp.pgroups.non-abelian-order-p-cubed-shape]], part
+    3, where the maximal subgroups all contain the centre.'

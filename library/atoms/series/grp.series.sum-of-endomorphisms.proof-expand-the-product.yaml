@@ -1,0 +1,41 @@
+id: grp.series.sum-of-endomorphisms.proof-expand-the-product
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on sums.**
+
+  *Idea.* Write out $s(xy)$ and $s(x)s(y)$. They differ by the order of two middle factors, $f(y)$ and $g(x)$.
+
+  *Part 1.* For $x, y \in G$, since $f$ and $g$ are homomorphisms,
+
+  $$s(xy) = f(x)\, f(y)\, g(x)\, g(y), \qquad s(x)\, s(y) = f(x)\, g(x)\, f(y)\, g(y) .$$
+
+  Cancelling $f(x)$ on the left and $g(y)$ on the right, $s(xy) = s(x)s(y)$ if and only if $f(y)\, g(x) = g(x)\, f(y)$. So $s$ is a homomorphism if and only if this holds for all $x, y \in G$, which says that every element of $\operatorname{im} f$ commutes with every element of $\operatorname{im} g$. The condition is symmetric in $f$ and $g$, so $g + f$ is then defined too, and $(g + f)(x) = g(x) f(x) = f(x) g(x) = (f + g)(x)$.
+
+  *Part 2.* For $a, x \in G$, using that $f$ and $g$ are normal,
+
+  $$(f + g)(a x a^{-1}) = a f(x) a^{-1} \cdot a g(x) a^{-1} = a\, f(x) g(x)\, a^{-1} = a\, (f+g)(x)\, a^{-1} .$$
+
+  *Part 3.* The images of $h \circ f$ and $h \circ g$ are $h(\operatorname{im} f)$ and $h(\operatorname{im} g)$; if $u \in \operatorname{im} f$ and $v \in \operatorname{im} g$ then $uv = vu$, so $h(u)h(v) = h(v)h(u)$. So $h \circ f + h \circ g$ is defined, and for $x \in G$
+
+  $$\big(h \circ (f + g)\big)(x) = h\big(f(x) g(x)\big) = h(f(x))\, h(g(x)) = (h \circ f + h \circ g)(x) .$$
+
+  The images of $f \circ h$ and $g \circ h$ are contained in $\operatorname{im} f$ and $\operatorname{im} g$, so $f \circ h + g \circ h$ is defined, and $\big((f+g) \circ h\big)(x) = f(h(x))\, g(h(x)) = (f \circ h + g \circ h)(x)$. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 359
+  last: 382
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]].'
+legacy_target: grp.series.sum-of-endomorphisms
+references:
+- grp.homs.homomorphism
+- tech.evaluate-a-product-two-ways
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: [[tech.evaluate-a-product-two-ways]]. The first equation of part 3 uses that $h$ is a homomorphism;
+    the second does not use anything about $h$ beyond its being a map into $G$ composed on the right.'

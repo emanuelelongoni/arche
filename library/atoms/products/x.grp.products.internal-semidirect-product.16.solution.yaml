@@ -1,0 +1,27 @@
+id: x.grp.products.internal-semidirect-product.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** E, C, B, D, A, F. Lines G and H do not belong.
+
+  E comes first, because it introduces $N$ and $H$, which every other line uses. B ("So") records what C shows, so C comes directly before B. D uses line B, so it comes after B; it ends by saying what remains, and A ("For this") begins on that, so A comes directly after D. F ("Hence") continues with the element $g$ that A introduces, so F comes directly after A. These constraints leave exactly one order: E, C, B, D, A, F.
+
+  Line G is false: the trivial endomorphism is idempotent and not injective unless $G$ is trivial. Line H is false for the same map; $r$ fixes the elements of its image, not of $G$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 916
+  last: 942
+solves: x.grp.products.internal-semidirect-product.16
+techniques: []
+references:
+- grp.products.retraction-gives-direct-factor
+- grp.products.semidirect-by-retraction
+annotations:
+  technique_note:
+  - None from the registry. The proof splits $g$ as a kernel element times an image element, which is
+    the proof of [[grp.products.semidirect-by-retraction]].
+  related_uses:
+  - The same splitting $v = (v - p(v)) + p(v)$ for an idempotent linear map $p$ writes a vector space
+    as the direct sum of the kernel and the image of $p$; [[grp.products.retraction-gives-direct-factor]]
+    uses a retraction onto the normal factor instead.

@@ -1,0 +1,36 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $28$ subgroups of order $3$, each with normaliser of order $6$; $8$ subgroups of order $7$, each with normaliser of order $21$. The normaliser of $\langle t \rangle$ is $\langle t, m \rangle$, the $21$ elements $\pm \begin{pmatrix} \lambda & \beta \\ 0 & \lambda^{-1} \end{pmatrix}$.
+
+  By [[grp.zoo.psl2-f7-classes-and-simplicity]] there are $56$ elements of order $3$ and $48$ of order $7$. A subgroup of order $3$ holds two elements of order $3$ and one of order $7$ holds six, and distinct subgroups of prime order meet only in $e$: $56/2 = 28$ and $48/6 = 8$. These are Sylow subgroups ($3$ and $7$ divide $168$ once), so each family is a single conjugacy class ([[grp.sylow.conjugacy]]), and the normaliser of each has index equal to the number of conjugates: $168/28 = 6$ and $168/8 = 21$.
+
+  The upper triangular classes $\pm \begin{pmatrix} \lambda & \beta \\ 0 & \lambda^{-1} \end{pmatrix}$ number $6 \cdot 7 / 2 = 21$. Conjugating $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ by such a matrix gives $\begin{pmatrix} 1 & \lambda^2 \\ 0 & 1 \end{pmatrix}$, a power of the first, so these $21$ elements normalise $\langle t \rangle$, and as the normaliser has $21$ elements they are all of it. By the presentation, $t^i m^j$ for $0 \le i < 7$, $0 \le j < 3$ are $21$ distinct elements of this set, so it is $\langle t, m \rangle$.
+
+  **Marking.** The four numbers are fixed. For the normaliser of $\langle t \rangle$, any description that determines the same $21$ elements is accepted, such as the set of classes above or $\langle t, m \rangle$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 950
+  last: 969
+solves: x.grp.zoo.matrix-groups-over-small-fields.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.sylow.conjugacy
+- grp.zoo.a5-subgroups
+- grp.zoo.c7-c3
+- grp.zoo.psl2-f7-classes-and-simplicity
+- tech.compare-sizes-to-force-equality
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The normaliser of order $21$ is the group of maps $z \mapsto \lambda^2 z + \beta\lambda$ of $\mathbb{F}_7$,
+    a copy of $C_7 \rtimes C_3$ ([[grp.zoo.c7-c3]]); the same count of Sylow subgroups from element orders
+    appears in [[grp.zoo.a5-subgroups]].

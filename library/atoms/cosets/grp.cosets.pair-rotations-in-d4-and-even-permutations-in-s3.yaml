@@ -1,0 +1,48 @@
+id: grp.cosets.pair-rotations-in-d4-and-even-permutations-in-s3
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **Two subgroups that take up half of their group.**
+
+  *Case 1: the rotations of a square.* Label the corners of a square $1, 2, 3, 4$ anticlockwise. Let $r = (1\,2\,3\,4)$ be the quarter turn and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are
+
+  $$e,\quad r,\quad r^2 = (1\,3)(2\,4),\quad r^3 = (1\,4\,3\,2),\quad s = (2\,4),\quad rs = (1\,2)(3\,4),\quad r^2 s = (1\,3),\quad r^3 s = (1\,4)(2\,3).$$
+
+  Let $R = \lbrace e, r, r^2, r^3 \rbrace$, the rotations, and let $F = \lbrace s, rs, r^2 s, r^3 s \rbrace$, the reflections. Since $s r^k = r^{-k} s$, the left coset $sR = \lbrace s, sr, sr^2, sr^3 \rbrace$ is $\lbrace s, r^3 s, r^2 s, rs \rbrace = F$, and the right coset $Rs$ is $F$ as well. So on each side the cosets of $R$ are $R$ and $F$. Now sort products by where their factors lie: a rotation times a rotation is a rotation; a rotation times a reflection, in either order, is a reflection; and a reflection times a reflection is a rotation, for instance
+
+  $$s \cdot rs = (2\,4)(1\,2)(3\,4) = (1\,4\,3\,2) = r^3 .$$
+
+  Finally, square every element: the squares of $r$ and $r^3$ are $r^2$ and $(r^3)^2 = r^6 = r^2$, while $e$, $r^2$ and all four reflections square to $e$. Every square is a rotation.
+
+  *Case 2: the even permutations of three objects.* In $S_3$ let $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and let $T = \lbrace (1\,2), (1\,3), (2\,3) \rbrace$, the transpositions. Then
+
+  $$(1\,2)(1\,2\,3) = (2\,3), \qquad (1\,2)(1\,3\,2) = (1\,3),$$
+
+  so $(1\,2) A_3 = T$, and in the same way $A_3 (1\,2) = T$. On each side the cosets of $A_3$ are $A_3$ and $T$. Products sort as before: two even permutations give an even one, an even and an odd one give an odd one, and two transpositions give an even one, for instance $(1\,2)(1\,3) = (1\,3\,2)$. The squares are $e$, $(1\,2\,3)^2 = (1\,3\,2)$ and $(1\,3\,2)^2 = (1\,2\,3)$, and each transposition squares to $e$: every square lies in $A_3$.
+
+  **Prompt.** In each case the subgroup has exactly half the elements of the group. Compare the left cosets with the right cosets. Make a two-by-two table recording, for a product $ab$, whether it lies in the subgroup according as $a$ and $b$ do. Which familiar multiplication table has the same shape? What does the table say about squares?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases there are exactly two cosets on each side, the subgroup itself and everything else, so every left coset is a right coset and the subgroup is normal (condition 4 of [[grp.cosets.normal-subgroup]]).
+
+  The table is the same in both cases:
+
+  | $a$ | $b$ | $ab$ |
+  |---|---|---|
+  | inside | inside | inside |
+  | inside | outside | outside |
+  | outside | inside | outside |
+  | outside | outside | inside |
+
+  It is the multiplication table of the numbers $1$ and $-1$, with "inside" read as $1$ and "outside" as $-1$. In particular $gg$ has two factors on the same side, so every square lies in the subgroup. All of this holds for every subgroup of index $2$, in any group, finite or not; the lesson proves it and then uses it.
+
+  </details>
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 100
+  last: 138
+references:
+- grp.cosets.normal-subgroup

@@ -1,0 +1,27 @@
+id: grp.sylow.order-pq-presentation
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the presented groups).** Let $p < q$ be primes. For an integer $t$ let
+
+  $$G_t = \langle a, b \mid a^q = e,\ b^p = e,\ b a b^{-1} = a^t \rangle$$
+
+  be the group with generators $a, b$ and these three relations ([[grp.free.presentation]]). $G_t$ depends only on the class of $t$ modulo $q$.
+
+  1. *Normal form.* For every integer $t$, every element of $G_t$ equals $a^i b^j$ for some $0 \le i < q$ and $0 \le j < p$. So $|G_t| \le pq$.
+  2. *Order.* If $t^p \equiv 1 \pmod q$, then $|G_t| = pq$: the $pq$ elements $a^i b^j$ of part 1 are distinct, $a$ has order $q$ and $b$ has order $p$. The group $G_1$ is cyclic. If $t^p \equiv 1$ and $t \not\equiv 1 \pmod q$, then $G_t$ is not abelian.
+  3. *Sameness.* If $s$ and $t$ both have order $p$ modulo $q$, then $G_s \cong G_t$. Explicitly, if $s \equiv t^k \pmod q$ with $1 \le k \le p - 1$, there is an isomorphism $G_s \to G_t$ sending the first generator of $G_s$ to $a$ and the second to $b^k$.
+  4. *Completeness.* If $G$ is a non-abelian group of order $pq$, then $p$ divides $q - 1$ and $G \cong G_t$ for every $t$ of order $p$ modulo $q$. Explicitly, if $a$ generates the subgroup of order $q$ of $G$, $b \in G$ has order $p$ and $b a b^{-1} = a^s$, then sending the generators of $G_s$ to $a$ and $b$ gives an isomorphism $G_s \to G$.
+
+  Where the hypotheses are used. Part 1 needs nothing about $t$. Part 2 is the only place where $t^p \equiv 1$ is used; without it the group has order $p$ ([[grp.sylow.false-presentation-with-any-t]]). Part 3 uses that $q$ is prime, through the lemma [[grp.sylow.roots-of-one-mod-q]]; with a composite modulus it fails ([[grp.sylow.false-same-group-for-composite-modulus]]). It uses that $p$ is prime only to make "order $p$" the same as "$t \not\equiv 1$ and $t^p \equiv 1$". (Step 4 of Proof A, as written, cites the primality of $p$ twice more: through the lemma, to write $s$ as a power of $t$, and to invert $k$ modulo $p$. Under the hypothesis "order $p$" neither is needed, for the reason the next sentence gives for a composite exponent: $t$ generates the group of $p$-th roots of one, and $t^k$ has order $p$ only when $k$ is coprime to $p$.) With a composite exponent $n$ in place of $p$ and $q$ still prime, part 3 survives if it is read with "order $n$": the residues of order $n$ are the generators of the cyclic group of $n$-th roots of one modulo $q$, so any two are $t$ and $t^k$ with $k$ coprime to $n$, and Step 4 of Proof A goes through. What fails is the version with the weaker hypothesis "$t \not\equiv 1$ and $t^n \equiv 1$" ([[grp.sylow.false-same-group-for-composite-exponent]]). By the lemma [[grp.sylow.roots-of-one-mod-q]], an integer of order $p$ modulo $q$ exists exactly when $p$ divides $q - 1$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 177
+  last: 190
+references:
+- grp.free.presentation
+- grp.sylow.false-presentation-with-any-t
+- grp.sylow.false-same-group-for-composite-exponent
+- grp.sylow.false-same-group-for-composite-modulus
+- grp.sylow.roots-of-one-mod-q

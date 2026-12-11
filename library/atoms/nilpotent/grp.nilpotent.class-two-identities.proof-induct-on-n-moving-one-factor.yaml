@@ -1,0 +1,41 @@
+id: grp.nilpotent.class-two-identities.proof-induct-on-n-moving-one-factor
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the identities: induct on $n$, moving one factor at a time.**
+
+  *Idea.* Rule (C4) with a central commutator gives multiplicativity; then $yx = xy[y, x]$ lets one pass $y^n$ across one $x$ at the cost $[y, x]^n$, and induction adds these costs up.
+
+  *1.* By (C4), $[xy, z] = [x, z]^y [y, z]$. The element $[x, z]$ lies in $G' \le Z(G)$, so conjugating it by $y$ leaves it unchanged, and $[xy, z] = [x, z][y, z]$. Likewise $[x, yz] = [x, z][x, y]^z = [x, z][x, y] = [x, y][x, z]$, where the last step holds because both factors are central.
+
+  *2.* For $n \ge 0$, by induction on $n$: $[x^0, y] = [e, y] = e = [x, y]^0$, and $[x^{n+1}, y] = [x^n x, y] = [x^n, y][x, y] = [x, y]^{n+1}$ by part 1 and the induction hypothesis. For the negative exponents, part 1 gives $[x^{-1}, y][x, y] = [x^{-1} x, y] = e$, so $[x^{-1}, y] = [x, y]^{-1}$, and then $[x^{-m}, y] = [(x^{-1})^m, y] = [x^{-1}, y]^m = [x, y]^{-m}$ for $m \ge 1$. The second variable follows by (C1): $[x, y^n] = [y^n, x]^{-1} = ([y, x]^n)^{-1} = ([x, y]^{-1})^{-n} = [x, y]^n$.
+
+  *3.* Put $c = [y, x]$, a central element. By (C2), $hg = gh[h, g]$ for all $g, h$; with $h = y^n$ and $g = x$, and part 2,
+
+  $$y^n x = x y^n [y^n, x] = x y^n c^n .$$
+
+  For $n \ge 0$, induct on $n$. The case $n = 0$ reads $e = e$. If $(xy)^n = x^n y^n c^{n(n-1)/2}$, then
+
+  $$(xy)^{n+1} = x^n y^n c^{n(n-1)/2} x y = x^n (y^n x) y\, c^{n(n-1)/2} = x^{n+1} y^{n+1} c^{n + n(n-1)/2},$$
+
+  using that $c$ is central twice, and $n + n(n-1)/2 = (n+1)n/2$. For $n = -m$ with $m \ge 1$, invert the case $m$:
+
+  $$(xy)^{-m} = \bigl(x^m y^m c^{m(m-1)/2}\bigr)^{-1} = c^{-m(m-1)/2}\, y^{-m} x^{-m} .$$
+
+  By (C2) and part 2 used twice, $y^{-m} x^{-m} = x^{-m} y^{-m} [y^{-m}, x^{-m}] = x^{-m} y^{-m} c^{m^2}$. So $(xy)^{-m} = x^{-m} y^{-m} c^{m^2 - m(m-1)/2} = x^{-m} y^{-m} c^{m(m+1)/2}$, and $m(m+1)/2 = n(n-1)/2$ for $n = -m$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 193
+  last: 218
+cited_uses:
+- atom: grp.solvable.commutator
+  citation: (C1), (C2), (C4) of [[grp.solvable.commutator]]; the hypothesis $G' \le Z(G)$.
+legacy_target: grp.nilpotent.class-two-identities
+references:
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - (C1), (C2), (C4) of [[grp.solvable.commutator]]; the hypothesis $G' \le Z(G)$.
+  packaging:
+  - Direct for part 1; induction on $n$ for $n \ge 0$ in parts 2 and 3, then inversion for $n < 0$.

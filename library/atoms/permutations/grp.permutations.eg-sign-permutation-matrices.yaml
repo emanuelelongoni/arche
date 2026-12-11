@@ -1,0 +1,14 @@
+id: grp.permutations.eg-sign-permutation-matrices
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example, with a caution (the determinant of a permutation matrix).** For $\sigma \in S_n$ let $P_\sigma$ be the $n \times n$ matrix whose $j$-th column is the standard basis vector $e_{\sigma(j)}$, so that $P_\sigma e_j = e_{\sigma(j)}$. Then $P_\sigma P_\tau e_j = P_\sigma e_{\tau(j)} = e_{\sigma(\tau(j))} = P_{\sigma\tau} e_j$ for every $j$, so $P_\sigma P_\tau = P_{\sigma\tau}$ and $\sigma \mapsto P_\sigma$ is a homomorphism to the invertible matrices. For a transposition $\tau$, $P_\tau$ is the identity matrix with two columns exchanged, so $\det P_\tau = -1$. Since the determinant is multiplicative, $\sigma \mapsto \det P_\sigma$ is a homomorphism to $\lbrace 1, -1 \rbrace$ that is $-1$ on transpositions, and by the lemma [[grp.permutations.parity-reduces-to-the-identity]] it is $\operatorname{sgn}$.
+
+  *The caution.* This is a proof of the parity theorem only if the determinant, its multiplicativity and its change of sign under an exchange of columns were established without the sign. If $\det$ is defined by the Leibniz formula $\det M = \sum_{\pi \in S_n} \operatorname{sgn}(\pi)\, M_{\pi(1),1} \cdots M_{\pi(n),n}$, the sign is part of the definition, and the proofs of those two properties use that $\operatorname{sgn}$ is well defined and multiplicative: the argument is circular. It becomes a proof when the determinant is built another way, for example defined by expansion along the first column, one size at a time, and shown to be multilinear and alternating and multiplicative from that definition.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 474
+  last: 478
+references:
+- grp.permutations.parity-reduces-to-the-identity

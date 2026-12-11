@@ -1,0 +1,24 @@
+id: x.grp.permutations.alternating-group.09
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 9.** Find the wrong step in the following argument, and decide whether its conclusion is true.
+
+  *Claim.* Any two $3$-cycles of $S_4$ are conjugate by an element of $A_4$.
+
+  1. Let $x = (a\,b\,c)$ and $y = (a'\,b'\,c')$ be $3$-cycles in $S_4$.
+  2. Choose $\sigma \in S_4$ with $\sigma(a) = a'$, $\sigma(b) = b'$ and $\sigma(c) = c'$.
+  3. Then $\sigma x \sigma^{-1} = (\sigma(a)\,\sigma(b)\,\sigma(c)) = y$.
+  4. If $\sigma$ is even, we are done.
+  5. If $\sigma$ is odd, choose two points $d, e$ of $\lbrace 1, 2, 3, 4 \rbrace$ different from $a, b, c$, and put $g = \sigma(d\,e)$.
+  6. Then $g$ is even, and since $(d\,e)$ commutes with $x$, $g x g^{-1} = \sigma x \sigma^{-1} = y$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 722
+  last: 750
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

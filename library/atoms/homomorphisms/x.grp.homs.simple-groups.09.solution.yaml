@@ -1,0 +1,42 @@
+id: x.grp.homs.simple-groups.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 4 is wrong: a proper subgroup need not lie in any maximal subgroup. It does when $G$ is finitely generated ([[grp.order.maximal-subgroup-exists]]), which is why part 3 of [[grp.homs.unique-maximal-subgroup]] assumes it.
+
+  *A witness.* $G = \mathbb{Q} \times C_2$, written additively with $C_2 = \lbrace 0, 1 \rbrace$.
+
+  *$\mathbb{Q} \times \lbrace 0 \rbrace$ is the only maximal subgroup.* It has index $2$, its two cosets being itself and the set of pairs $(x, 1)$, so it is maximal ([[grp.cosets.prime-index-maximal]]). Let $M$ be any maximal subgroup. As $G$ is abelian, $M$ is normal, and by the correspondence theorem ([[grp.homs.correspondence]], parts 1 and 2) the subgroups of $G/M$ are $M/M$ and $G/M$ only, and these differ. So $G/M$ is cyclic of prime order $p$ ([[grp.homs.simple-abelian]], part 1). The image of $\mathbb{Q} \times \lbrace 0 \rbrace$ in $G/M$ is divisible, by the argument of Exercise 8 applied to the projection restricted to $\mathbb{Q} \times \lbrace 0 \rbrace$: each $(x, 0) + M$ equals $p\big((\tfrac{x}{p}, 0) + M\big) = 0$. So $\mathbb{Q} \times \lbrace 0 \rbrace \le M$. A subgroup containing a subgroup of index $2$ is that subgroup or the whole group, by part 4 of the correspondence theorem; $M \ne G$, so $M = \mathbb{Q} \times \lbrace 0 \rbrace$.
+
+  *$G$ is not cyclic.* $(1, 0)$ has infinite order, so a cyclic $G$ would be infinite cyclic, hence isomorphic to $\mathbb{Z}$, which has no element of order $2$; but $(0, 1)$ has order $2$.
+
+  *Where step 4 fails.* Take $g = (0, 1)$, outside $M$. The subgroup $\langle g \rangle = \lbrace 0 \rbrace \times C_2$ is proper and lies in no maximal subgroup, since the only one is $M$ and $g \notin M$.
+
+  Parts 1 and 2 of the theorem still hold for this $G$: $M$ is normal and $G/M$ has order $2$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 716
+  last: 746
+solves: x.grp.homs.simple-groups.09
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the argument is sound for finite groups, and $\mathbb{Q}$,
+    which has no maximal subgroups of its own, supplies the counterexample.'
+references:
+- grp.cosets.prime-index-maximal
+- grp.homs.correspondence
+- grp.homs.false-every-group-has-maximal-normal
+- grp.homs.simple-abelian
+- grp.homs.unique-maximal-subgroup
+- grp.order.false-one-maximal-subgroup-infinite
+- grp.order.false-proper-subgroup-in-maximal
+- grp.order.maximal-subgroup-exists
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the argument is sound for finite groups, and $\mathbb{Q}$,
+    which has no maximal subgroups of its own, supplies the counterexample.'
+  related_uses:
+  - '[[grp.order.false-proper-subgroup-in-maximal]] proves the same facts about $\mathbb{Q} \times C_2$
+    by another route; [[grp.order.false-one-maximal-subgroup-infinite]]; [[grp.homs.false-every-group-has-maximal-normal]].'

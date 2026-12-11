@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.normaliser-condition.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) False.
+
+  (a) In $D_4$: $\langle s \rangle \trianglelefteq \langle s, r^2 \rangle$ (index $2$) and $\langle s, r^2 \rangle \trianglelefteq D_4$ (index $2$), but $s^r = r^2 s \notin \langle s \rangle$. $D_4$ is nilpotent.
+
+  (b) In $S_3$, $H = \langle (1\,2) \rangle$ has index $3$, and $x = (1\,3)$ has $x^3 = x \notin H$.
+
+  (c) This is [[grp.nilpotent.powers-land-in-subgroups-of-finite-index]] with $n = 4$: every subgroup of a nilpotent group is subnormal, and along a subnormal chain the indices multiply to $4$.
+
+  (d) The subgroups of index $4$ in $A_4$ have order $3$; take $H = \langle (1\,2\,3) \rangle$ and $x = (1\,2\,4)$, of order $3$: $x^4 = x \notin H$. $A_4$ is not nilpotent, and $H$ is not subnormal (Exercise 1).
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 560
+  last: 586
+solves: x.grp.nilpotent.normaliser-condition.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.nilpotent.false-solvable-implies-nilpotent
+- grp.nilpotent.powers-land-in-subgroups-of-finite-index
+- grp.series.subnormal-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - That normality is not transitive is the starting point of [[grp.series.subnormal-subgroup]]. The groups
+    $D_4$ and $S_3$ are the first witnesses for many statements of this cluster, for instance [[grp.nilpotent.false-solvable-implies-nilpotent]].

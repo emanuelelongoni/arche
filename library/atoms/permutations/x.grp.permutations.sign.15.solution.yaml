@@ -1,0 +1,26 @@
+id: x.grp.permutations.sign.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 3. The variable in the $i$-th place is $x_k$ with $k = \tau(i)$, and step 2 replaces it by $x_{\sigma(k)} = x_{\sigma(\tau(i))}$. Step 3 applied $\sigma$ to the place $i$ instead of to the index $k$ of the variable. Corrected, step 4 reads $\sigma \cdot g = f(x_{\sigma(\tau(1))}, \dots, x_{\sigma(\tau(n))}) = (\sigma\tau) \cdot f$, as in Proof D. In the example, $\sigma \cdot (\tau \cdot f) = (\sigma\tau) \cdot f \ne (\tau\sigma) \cdot f$.
+
+  *The example.* $\tau = (2\,3)$ puts $x_3$ for $x_2$ and $x_2$ for $x_3$: $\tau \cdot f = x_1 + 2x_3 + 3x_2$. Then $\sigma = (1\,2)$ puts $x_2$ for $x_1$ and $x_1$ for $x_2$: $\sigma \cdot (\tau \cdot f) = x_2 + 2x_3 + 3x_1$. Reading from the right, $\sigma\tau = (1\,2)(2\,3)$ sends $1 \mapsto 2$, $2 \mapsto 3$, $3 \mapsto 1$, so $\sigma\tau = (1\,2\,3)$ and $(\sigma\tau) \cdot f = f(x_2, x_3, x_1) = x_2 + 2x_3 + 3x_1$, which agrees. And $\tau\sigma = (2\,3)(1\,2) = (1\,3\,2)$ sends $1 \mapsto 3$, $2 \mapsto 1$, $3 \mapsto 2$, so $(\tau\sigma) \cdot f = f(x_3, x_1, x_2) = x_3 + 2x_1 + 3x_2$, which does not.
+
+  *Why the test needs such an $f$.* With $f = \Delta$ the error is invisible: $(\sigma\tau) \cdot \Delta$ and $(\tau\sigma) \cdot \Delta$ are both $\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)\Delta$, because the values of the sign commute. A polynomial whose coefficients tell the variables apart is needed to see which order is right.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 888
+  last: 910
+solves: x.grp.permutations.sign.15
+techniques: []
+references:
+- grp.actions.action
+annotations:
+  technique_note:
+  - None from the registry. The wrong step is found by tracking one variable through two substitutions,
+    and confirmed on an instance.
+  related_uses:
+  - The same care decides whether a rule is a left or a right action in [[grp.actions.action]]; the rule
+    $(\sigma \cdot f)(x_1, \dots, x_n) = f(x_{\sigma^{-1}(1)}, \dots, x_{\sigma^{-1}(n)})$, by contrast,
+    satisfies $\sigma \cdot (\tau \cdot f) = (\tau\sigma) \cdot f$ and is a right action.

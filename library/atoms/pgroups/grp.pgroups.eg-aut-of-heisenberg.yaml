@@ -1,0 +1,30 @@
+id: grp.pgroups.eg-aut-of-heisenberg
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the Heisenberg group $H_p$ for odd $p$: every generating pair is as good as any other).** Let $p$ be odd and $G = H_p$, with $X, Y$ and $Z = [X, Y]$ as in [[grp.pgroups.order-p-cubed-models]]. Here $n = 3$; $G$ has exponent $p$ ([[grp.pgroups.order-p-cubed]]); and $Z(G) = G' = \Phi(G) = \langle Z \rangle$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so $d = 2$.
+
+  Let $(x, y)$ be any generating pair of $G$, and $z = [x, y]$. Then $z \ne e$, since otherwise $x$ and $y$ would commute and generate an abelian group; $z \in G' = Z(G)$ commutes with $x$ and $y$; and $x^p = y^p = z^p = e$ because the exponent is $p$. By [[grp.pgroups.heisenberg-recognition]], applied to the group $G$ itself with these $x, y$, there is an isomorphism $G \to H_p$ with $x \mapsto X$ and $y \mapsto Y$. Its inverse is an automorphism of $G$ with $X \mapsto x$ and $Y \mapsto y$.
+
+  So $\operatorname{Aut}(G)$ carries the generating pair $(X, Y)$ to every generating pair: the action on generating pairs is transitive, and by part 3 of [[grp.pgroups.order-of-aut-divides]]
+
+  $$\lvert \operatorname{Aut}(H_p) \rvert = p^{2(3-2)} \cdot \lvert GL_2(\mathbb{F}_p) \rvert = p^2 (p^2 - 1)(p^2 - p) = p^3 (p-1)^2 (p+1) .$$
+
+  The homomorphism $\rho$ is onto $\operatorname{Aut}(V) \cong GL_2(\mathbb{F}_p)$: an invertible linear map $\ell$ of $V$ carries the basis $(\pi(X), \pi(Y))$ to a basis; lift that basis to a pair $(x, y)$, which generates by [[grp.pgroups.burnside-basis]]; the automorphism with $X \mapsto x$, $Y \mapsto y$ induces a linear map that agrees with $\ell$ on a basis, so it induces $\ell$. Hence $\lvert K \rvert = p^2$. And $\operatorname{Inn}(G) \le K$ has order $[G : Z(G)] = p^2$. So
+
+  $$K = \operatorname{Inn}(H_p) \cong C_p \times C_p, \qquad \operatorname{Aut}(H_p)/\operatorname{Inn}(H_p) \cong GL_2(\mathbb{F}_p) .$$
+
+  For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432$; the script confirms this by listing the automorphisms. For $p = 2$ the argument breaks at "the exponent is $p$": $H_2 \cong D_4$ ([[grp.pgroups.eg-recipes-coincide-at-p-equals-2]]) has elements of order $4$, the pair $(r, s)$ cannot be carried to the pair $(s, r)$, the image of $\rho$ has order $2$ and not $6$, and $\lvert \operatorname{Aut}(D_4) \rvert = 8$, a third of the bound $24$. For the other non-abelian group of order $p^3$ with $p$ odd the image of $\rho$ is also small (Exercise 16).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 542
+  last: 556
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.eg-recipes-coincide-at-p-equals-2
+- grp.pgroups.heisenberg-recognition
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-of-aut-divides
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-cubed-models

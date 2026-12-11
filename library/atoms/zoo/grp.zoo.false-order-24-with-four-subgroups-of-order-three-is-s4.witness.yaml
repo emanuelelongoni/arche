@@ -1,0 +1,16 @@
+id: grp.zoo.false-order-24-with-four-subgroups-of-order-three-is-s4.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_3)$ has order $24$ and exactly four subgroups of order $3$ ([[grp.zoo.sl2-f3-data-sheet]]), and it is not $S_4$ ([[grp.zoo.sl2-f3-not-s4]]).
+
+  *Where the argument fails.* At faithfulness. The kernel of the action by conjugation on the four subgroups of order $3$ is the intersection of their normalisers. In $SL_2(\mathbb{F}_3)$ the normaliser of $\langle u \rangle$ is $\lbrace \pm I, \pm u, \pm u^{-1} \rbrace$, of order $6$ (it has index $4$, the number of conjugates), and the intersection of the four normalisers is $\lbrace \pm I \rbrace$. So the kernel has order $2$ and the image is $A_4$. For $S_4$ the normalisers of the four subgroups of order $3$ are the four copies of $S_3$ fixing a point, and their intersection, which fixes every point, is trivial.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 598
+  last: 606
+refutes: grp.zoo.false-order-24-with-four-subgroups-of-order-three-is-s4
+references:
+- grp.zoo.sl2-f3-data-sheet
+- grp.zoo.sl2-f3-not-s4

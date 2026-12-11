@@ -1,0 +1,35 @@
+id: x.grp.linear.unitriangular-and-heisenberg.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) Of the $64$ elements: $1$ of order $1$, $7$ of order $2$, $40$ of order $4$ and $16$ of order $8$. (b) Of the $64$ elements: $1$ of order $1$, $27$ of order $2$ and $36$ of order $4$.
+
+  (a) $U_3(\mathbb{Z}/4) = H(\mathbb{Z}/4)$, and the power formula of [[grp.linear.heisenberg-over-prime-fields]] holds over any commutative ring. For $g = (a, b, c)$:
+
+  $$g^2 = (2a,\ 2b,\ 2c + ab), \qquad g^4 = (0,\ 0,\ 4c + 6ab) = (0, 0, 2ab), \qquad g^8 = (0,\ 0,\ 8c + 28ab) = (0, 0, 0) .$$
+
+  So every order divides $8$. The order is $8$ exactly when $g^4 \ne e$, that is $2ab \not\equiv 0 \pmod 4$, that is $a$ and $b$ both odd: $2 \cdot 2 \cdot 4 = 16$ elements. The order divides $2$ exactly when $2a = 2b = 0$ and $2c + ab = 0$: then $a, b \in \lbrace 0, 2 \rbrace$, so $ab \equiv 0 \pmod 4$ and $2c = 0$, so $c \in \lbrace 0, 2 \rbrace$; that is $8$ elements, the identity and $7$ of order $2$. The remaining $64 - 16 - 8 = 40$ have order $4$.
+
+  (b) By [[grp.linear.orders-of-unipotent-matrices]], $g = I + N \in U_4(\mathbb{F}_2)$ has order dividing $4$, and order at most $2$ exactly when $N^2 = 0$. Write $n_{ij}$ for the entries of $N$. Then $N^2$ has entries $n_{12}n_{23}$ in place $(1, 3)$, $n_{23}n_{34}$ in place $(2, 4)$ and $n_{12}n_{24} + n_{13}n_{34}$ in place $(1, 4)$, and zeros elsewhere. The entry $n_{14}$ is free (two choices). If $n_{23} = 1$, then $n_{12} = n_{34} = 0$, the third condition holds, and $n_{13}, n_{24}$ are free: $4$ choices. If $n_{23} = 0$, the condition is $n_{12}n_{24} = n_{13}n_{34}$: each product is $0$ for $3$ of the $4$ choices of its two entries and $1$ for one, so there are $3 \cdot 3 + 1 \cdot 1 = 10$ choices. In all, $2 \cdot (4 + 10) = 28$ matrices with $N^2 = 0$: the identity and $27$ elements of order $2$. The other $36$ have order $4$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 647
+  last: 671
+solves: x.grp.linear.unitriangular-and-heisenberg.02
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.linear.heisenberg-over-prime-fields
+- grp.linear.orders-of-unipotent-matrices
+- grp.linear.transvection
+- grp.zoo.units-mod-n
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - The same expansion gives the orders of transvections ([[grp.linear.transvection]]) and of the units
+    $1 + p\,k$ modulo $p^2$ ([[grp.zoo.units-mod-n]]). Exercise 12 counts the elements of order $p$ in
+    $U_3(\mathbb{F}_p)$ and $U_4(\mathbb{F}_p)$ for $p = 2, 3, 5$, and in general when $n \le p$.

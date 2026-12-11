@@ -1,0 +1,54 @@
+id: grp.products.pair-affine-maps-of-z5-and-of-the-four-group
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Translations together with automorphisms, twice.**
+
+  *Case 1: the group $\mathbb{Z}/5$.* The translations of $\mathbb{Z}/5$ are the five maps $t_b : x \mapsto x + b$. Its automorphisms are the four maps $m_a : x \mapsto ax$ with $a = 1, 2, 3, 4$ ([[grp.homs.aut-of-cyclic]]). Composing a translation with an automorphism gives the twenty maps
+
+  $$f_{a,b} = t_b\, m_a : x \mapsto ax + b ,$$
+
+  which were met in the last lesson ([[grp.products.pair-pentagon-and-affine-maps-of-z5]]). They are closed under composition, since $f_{a,b}\, f_{c,d} = f_{ac,\ ad + b}$. Conjugating a translation by an automorphism gives a translation: $m_a\, t_b\, m_a^{-1}$ sends $x$ to $a(a^{-1}x + b) = x + ab$, so
+
+  $$m_a\, t_b\, m_a^{-1} = t_{ab} = t_{m_a(b)} .$$
+
+  A map $f_{a,b}$ fixes the point $0$ exactly when $b = 0$, that is, when it is an automorphism. There are $5! = 120$ permutations of $\mathbb{Z}/5$, so most permutations are not of this form.
+
+  *Case 2: the four-group.* Let $V = \lbrace (0,0), (1,0), (0,1), (1,1) \rbrace$ with addition of coordinates modulo $2$; it is a copy of $V_4$. The translations are the four maps $t_w : v \mapsto v + w$. An automorphism of $V$ fixes $(0,0)$ and permutes the three other vectors. Conversely every permutation of the three non-zero vectors, extended by $(0,0) \mapsto (0,0)$, is an automorphism: the sum of two different non-zero vectors is the third one, the sum of a vector with itself is $(0,0)$, and a permutation of the three respects both rules. So $V$ has six automorphisms. Each is $v \mapsto Mv$ for one of the six invertible $2 \times 2$ matrices $M$ over $\mathbb{F}_2$, whose columns are the images of $(1,0)$ and $(0,1)$. Composing gives the maps
+
+  $$f_{M,w} = t_w\, M : v \mapsto Mv + w ,$$
+
+  one for each of the $6 \cdot 4 = 24$ pairs $(M, w)$. Different pairs give different maps, since $w$ is the image of $(0,0)$ and then $M$ is $v \mapsto f_{M,w}(v) - w$. They compose by $f_{M,w}\, f_{M',w'} = f_{MM',\ Mw' + w}$, and $M\, t_w\, M^{-1} = t_{Mw}$, since $M(M^{-1}v + w) = v + Mw$. For example, with $M = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ and $w = (1,0)$:
+
+  $$(0,0) \mapsto (1,0), \qquad (1,0) \mapsto (0,1) + (1,0) = (1,1), \qquad (1,1) \mapsto (1,0) + (1,0) = (0,0), \qquad (0,1) \mapsto (1,1) + (1,0) = (0,1) ,$$
+
+  a $3$-cycle on the points of $V$ that fixes $(0,1)$. A set of four points has only $4! = 24$ permutations. So here every permutation of $V$ is a translation after an automorphism.
+
+  **Prompt.** In each case: by what rule do two of the maps compose, when each is recorded as a pair (translation part, automorphism part)? Which of the maps fix the zero element? What does conjugation by an automorphism do to a translation? Which features of $\mathbb{Z}/5$ and of $V$ were used, and what differs between the two cases?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Record $t_b\, a$ as the pair $(b, a)$, with $b$ in the group and $a$ an automorphism of it. In both cases
+
+  $$(b, a)(b', a') = \bigl(b + a(b'),\ a a'\bigr) :$$
+
+  the second translation part is twisted by the first automorphism before it is added. This is the multiplication of a semidirect product ([[grp.products.semidirect-product]]) in which the acting group is the *whole* automorphism group, acting on the group in the way automorphisms do. In both cases the translations form a normal subgroup, because an automorphism $a$ conjugates the translation by $b$ into the translation by $a(b)$; the maps that fix the zero element are exactly the automorphisms; and the two subgroups meet only in the identity map.
+
+  Nothing was used about $\mathbb{Z}/5$ or $V$ except that they are groups and that their automorphisms are known. So the same construction can be made for any group $G$: it is the holomorph, [[grp.products.holomorph]], and [[grp.products.holomorph-as-normaliser]] shows that it always consists of the permutations of $G$ that conjugate translations into translations.
+
+  What differs is how much of the symmetric group is obtained: $20$ of the $120$ permutations of $\mathbb{Z}/5$, but all $24$ permutations of $V$. The second happens only for four groups ([[grp.products.eg-holomorph-is-everything]]).
+
+  </details>
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 170
+  last: 209
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.eg-holomorph-is-everything
+- grp.products.holomorph
+- grp.products.holomorph-as-normaliser
+- grp.products.pair-pentagon-and-affine-maps-of-z5
+- grp.products.semidirect-product

@@ -1,0 +1,34 @@
+id: grp.abelian.exponent.proof-assemble-from-lcm.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** Both rest on the same fact, that commuting elements of coprime orders
+  multiply their orders, and both apply it to powers of the given elements cut down to coprime pieces.
+  They package it differently, one extremal and one constructive. Proof A chooses an element of largest
+  order and shows that it cannot be beaten; it never builds the element of order $\exp(G)$ except as that
+  maximiser, and it needs only the one prime at which things go wrong. Proof B builds the element, handling
+  all primes at once: at each step the lemma names it, as $a^{m/m''} b^{n/n''}$ with $a = c_i$, $b$ an
+  element of order $n_{i+1}$, $m = \ell_i$, $n = n_{i+1}$ and $m''$, $n''$ as in the lemma, and the lemma
+  does this for two commuting elements in any group. The exponent theorem applied to $\langle a, b \rangle$,
+  by either proof, only shows that such an element exists. Here $\langle a, b \rangle$ is abelian, its
+  elements are the products $a^i b^j$, and its exponent is $\operatorname{lcm}(m, n)$: each $a^i b^j$
+  has $\operatorname{lcm}(m, n)$-th power $a^{i \operatorname{lcm}(m, n)} b^{j \operatorname{lcm}(m, n)}
+  = e$, and $m$ and $n$ are element orders, so by statement 1 of [[grp.abelian.maximal-order-and-exponent]]
+  the exponent divides $\operatorname{lcm}(m, n)$ and is a multiple of $m$ and of $n$, hence equals $\operatorname{lcm}(m,
+  n)$. Proof A generalises in a different direction: it shows that in any group of finite exponent, an
+  element of largest order commuting with every other element has order the exponent. A third proof, for
+  finite $G$, from the structure theorem in invariant-factor form, is given in the lesson on invariant
+  factors ([[grp.abelian.invariant-factors]]): if $G \cong C_{d_1} \times \dots \times C_{d_r}$ with each
+  $d_i$ dividing the next, the exponent is $d_r$, and a generator of the last factor has that order. That
+  proof is shorter, but it uses a much deeper theorem to prove a shallow one, and as it stands it does
+  not cover infinite $G$ of finite exponent, such as $C_3 \times C_2^{\mathbb{N}}$.'
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 190
+  last: 201
+source_proof_group:
+- grp.abelian.exponent.proof-larger-element
+- grp.abelian.exponent.proof-assemble-from-lcm
+references:
+- grp.abelian.invariant-factors
+- grp.abelian.maximal-order-and-exponent

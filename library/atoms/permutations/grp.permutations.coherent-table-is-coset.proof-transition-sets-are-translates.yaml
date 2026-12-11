@@ -1,0 +1,45 @@
+id: grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on coherent tables: transition sets are translates of the set of rows.**
+
+  *Idea.* Write $R$ for the rows and $B=Rr_1^{-1}$. Each row is $br_1$ for some $b\in B$, so its transition set is $Bb^{-1}$. Coherence says $Bb^{-1}=B$ for every $b\in B$. This gives closure under quotients, the subgroup test.
+
+  Let $R = \lbrace r_1, \dots, r_n \rbrace$. By definition $A_i = \lbrace r_j r_i^{-1} : 1 \le j \le n \rbrace = R\, r_i^{-1}$.
+
+  *(a) implies (b).* Let $A$ be the common transition set. It contains $\pi_{11} = r_1 r_1^{-1}$, the identity. Let $a, b \in A$. Since $b \in A = A_1$, $b = r_l r_1^{-1}$ for some $l$. Since $a \in A = A_l$, $a = r_j r_l^{-1}$ for some $j$. Then $ab = r_j r_l^{-1} r_l r_1^{-1} = r_j r_1^{-1} \in A_1 = A$. A non-empty finite subset of a group closed under products is a subgroup ([[grp.foundations.subgroup]]), so $A_1$ is a subgroup.
+
+  *(b) implies (d).* Suppose $A_i = H$ is a subgroup. Then $R = A_i r_i = H r_i$. As $r_1 \in R$, $r_1 = h_1 r_i$ for some $h_1 \in H$, so $H r_1 = H h_1 r_i = H r_i = R$, using $H h_1 = H$.
+
+  *(d) implies (c) and (a).* Suppose $R = H r_1$ with $H$ a subgroup. Each row is $r_i = h_i r_1$ with $h_i \in H$, so $A_i = R\, r_i^{-1} = H r_1 r_1^{-1} h_i^{-1} = H h_i^{-1} = H$. So every transition set equals $H$: each is a subgroup, and they are all equal.
+
+  *(c) implies (b)* is immediate. So (a), (b), (c) and (d) are equivalent, and when they hold every $A_i$ equals $H$.
+
+  *The count.* The map $h \mapsto h r_1$ from $H$ to $R$ is onto by (d) and injective because $r_1$ is a bijection and can be cancelled. So $n = |H|$, and $|H|$ divides $|\mathrm{Sym}(X)| = k!$ by Lagrange's theorem ([[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]]).
+
+  *The converse.* Given $H$ and $r$, the arrangements $h r$ ($h \in H$) are distinct, as just shown, and they satisfy (d) with $r_1 = r$ (take $r$ as the first row; $e \in H$). So they form a coherent table with transition set $H$.
+
+  *The coset.* With $r_0$ fixed, $r \mapsto r r_0^{-1}$ is a bijection from arrangements to $\mathrm{Sym}(X)$, and it sends $H r_1$ to $H (r_1 r_0^{-1})$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 343
+  last: 367
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
+- atom: grp.permutations.order-of-sn
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
+legacy_target: grp.permutations.coherent-table-is-coset
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroup
+- grp.permutations.order-of-sn
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
+  packaging:
+  - A cycle of implications.

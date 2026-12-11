@@ -1,0 +1,23 @@
+id: grp.order.eg-same-cyclic-subgroup-in-c12
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (generating the same cyclic subgroup).** On a group, call $x$ and $y$ related when $\langle x \rangle = \langle y \rangle$. This is the kernel of the map $x \mapsto \langle x \rangle$ from the group to its set of subgroups, so it is an equivalence relation by [[grp.order.kernel-of-a-map]]. In $C_{12} = \langle g \rangle$ the classes are
+
+  $$\lbrace e \rbrace,\quad \lbrace g^6 \rbrace,\quad \lbrace g^4, g^8 \rbrace,\quad \lbrace g^3, g^9 \rbrace,\quad \lbrace g^2, g^{10} \rbrace,\quad \lbrace g, g^5, g^7, g^{11} \rbrace .$$
+
+  The class of $x$ is the set of generators of $\langle x \rangle$, so there is one class for each subgroup, that is for each divisor $d$ of $12$, and it has $\varphi(d)$ elements ([[grp.foundations.generators-of-cyclic]]). Counting by classes ([[grp.order.counting-by-classes]]) gives
+
+  $$12 = \varphi(1) + \varphi(2) + \varphi(3) + \varphi(4) + \varphi(6) + \varphi(12) = 1 + 1 + 2 + 2 + 2 + 4 ,$$
+
+  the case $n = 12$ of [[grp.foundations.totient-sum]].
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 324
+  last: 334
+references:
+- grp.foundations.generators-of-cyclic
+- grp.foundations.totient-sum
+- grp.order.counting-by-classes
+- grp.order.kernel-of-a-map

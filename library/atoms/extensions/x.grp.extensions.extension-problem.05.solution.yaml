@@ -1,0 +1,33 @@
+id: x.grp.extensions.extension-problem.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** False.
+
+  Let $N = V_4 = \lbrace e, a, b, c \rbrace$, $Q = C_2 = \lbrace e, q \rbrace$, $G = G' = D_4 = \langle r, s \rangle$ with $s r s^{-1} = r^{-1}$, and $K = \lbrace e, r^2, s, r^2 s \rbrace$, of index $2$ and so normal. Let $\pi = \pi'$ be the surjection $D_4 \to C_2$ with kernel $K$. Let $\iota$ send $a, b, c$ to $r^2, s, r^2 s$, and let $\iota'$ send $a, b, c$ to $s, r^2, r^2 s$. Both are isomorphisms onto $K$, and $\theta = \mathrm{id}$ carries $K$ onto $K$.
+
+  The element $r$ lifts $q$. It fixes $r^2$ and swaps $s$ and $r s r^{-1} = r^2 s$. Read through $\iota$, $q$ fixes $a$ and swaps $b$ and $c$. Read through $\iota'$, $q$ fixes $b$ and swaps $a$ and $c$. The two actions are different automorphisms of $V_4$.
+
+  What is true is part 3 of [[grp.extensions.twisted-classes]]: $E'$ is the twist of $E$ by the automorphism $\alpha$ of $V_4$ that swaps $a$ and $b$, and the actions are conjugate by $\alpha$. So the action is an invariant of the extension up to equivalence, but only its conjugacy class under $\operatorname{Aut}(N)$ (and $\operatorname{Aut}(Q)$) is an invariant of the middle group with its normal subgroup.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 508
+  last: 527
+solves: x.grp.extensions.extension-problem.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have
+    automorphisms that move the action, so $N = V_4$ and $G = D_4$ are the first place to look.'
+references:
+- grp.extensions.false-h2-ignores-the-action
+- grp.extensions.twisted-classes
+- grp.products.semidirect-isomorphism-criterion
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have automorphisms
+    that move the action, so $N = V_4$ and $G = D_4$ are the first place to look.'
+  related_uses:
+  - Conjugate homomorphisms into $\operatorname{Aut}(N)$ give isomorphic semidirect products in [[grp.products.semidirect-isomorphism-criterion]];
+    [[grp.extensions.false-h2-ignores-the-action]] shows that the action changes the classification.

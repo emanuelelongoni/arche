@@ -1,0 +1,42 @@
+id: x.grp.extensions.all-sylow-cyclic.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Every group of square-free order is a Z-group ([[grp.extensions.cyclic-numbers]], part 1), so by [[grp.extensions.z-group-isomorphism]] the groups correspond to the triples $(m, n, H)$: $mn = N$, $H$ a cyclic subgroup of $(\mathbb{Z}/m)^\times$ of order dividing $n$, non-trivial modulo every prime of $m$. Write $[x \mid y]$ for $1$ if $x$ divides $y$ and $0$ otherwise. Since $N$ is square-free and $\gcd(m, n) = 1$, $H$ is a product of subgroups $H_t$ of prime orders $t$ dividing $n$, and a prime $t$ can act as a non-identity map modulo a prime $u$ of $m$ only if $t$ divides $u - 1$, so $t < u$.
+
+  (a) $m = 1$: the cyclic group. $m = p$: $H$ would need an element of order $q$ modulo $p$, but $q > p - 1$. $m = q$, $n = p$: $H$ is the subgroup of order $p$ of the cyclic group $(\mathbb{Z}/q)^\times$, which exists exactly when $p \mid q - 1$. $m = pq$: $n = 1$ and $H$ is trivial, which is not allowed. So there are $1 + [p \mid q - 1]$ groups.
+
+  (b) Go through the possible $m$. $m = 1$: one group. $m = q$, $n = ps$: only $p$ can act on $q$, and $H$ is the subgroup of order $p$: $[p \mid q - 1]$. $m = s$, $n = pq$: $H$ is a non-trivial subgroup of the cyclic group $(\mathbb{Z}/s)^\times$ of order $p$, $q$ or $pq$: $[p \mid s - 1] + [q \mid s - 1] + [p \mid s - 1][q \mid s - 1]$. $m = qs$, $n = p$: $H$ has order $p$ in $(\mathbb{Z}/q)^\times \times (\mathbb{Z}/s)^\times$, non-trivial in both factors; this needs $p \mid q - 1$ and $p \mid s - 1$, and then the subgroups of order $p$ of $C_p \times C_p$ are $p + 1$ in number, of which $2$ are trivial in one factor: $(p - 1)[p \mid q - 1][p \mid s - 1]$. Any $m$ divisible by $p$ is impossible, since no prime of $n$ is less than $p$. Total:
+
+  $$1 + [p \mid q-1] + [p \mid s-1] + [q \mid s-1] + [p \mid s-1][q \mid s-1] + (p-1)[p \mid q-1][p \mid s-1] .$$
+
+  For $30 = 2 \cdot 3 \cdot 5$: $1 + 1 + 1 + 0 + 0 + 1 = 4$. For $42 = 2 \cdot 3 \cdot 7$: $1 + 1 + 1 + 1 + 1 + 1 = 6$. Both agree with Exercise 3.
+
+  (c) $3 \cdot 7 \cdot 13 = 273$: $3 \mid 6$, $3 \mid 12$, $7 \nmid 12$, so $1 + 1 + 1 + 0 + 0 + 2 = 5$. $2 \cdot 7 \cdot 13 = 182$: $2 \mid 6$, $2 \mid 12$, $7 \nmid 12$, so $1 + 1 + 1 + 0 + 0 + 1 = 4$. The script compares the formula with a direct count of triples for every product of three primes up to $4000$.
+
+  *Extending.* The same bookkeeping works for any square-free $N$: for each prime $t$ of $n$, the possible $H_t$ are the subgroups of order $t$ of $C_t^{c}$, where $c$ is the number of primes $u$ of $m$ with $t \mid u - 1$; there are $(t^c - 1)/(t - 1)$ of them, plus the trivial choice; and the choices must together be non-trivial at every prime of $m$. Organising the sum by the set of primes that act as non-identity maps rather than by $m$ gives a closed formula, usually credited to Hölder; a reader might find it and check it against the table.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 741
+  last: 770
+solves: x.grp.extensions.all-sylow-cyclic.15
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-semidirect-product]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-semidirect-product]].'
+references:
+- grp.classification.order-30
+- grp.extensions.cyclic-numbers
+- grp.extensions.z-group-isomorphism
+- grp.sylow.order-pq
+- grp.sylow.order-pqr
+- tech.build-a-semidirect-product
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.build-a-semidirect-product]].'
+  related_uses:
+  - The case of two primes is [[grp.sylow.order-pq]]; the normal subgroups forced in order $pqr$ are [[grp.sylow.order-pqr]];
+    the order-$30$ case is [[grp.classification.order-30]].

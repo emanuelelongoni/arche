@@ -1,0 +1,58 @@
+id: x.grp.free.rank.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Let $\sigma \colon F_n \to \mathbb{F}_2^n$ be the homomorphism with $\sigma(x_i) = e_i$, the $i$-th standard column vector; it sends $w$ to the column of its exponent sums modulo $2$, and it is onto. For a matrix $M$ write $L_M$ for the linear map $v \mapsto Mv$. The homomorphisms $\sigma \circ \theta$ and $L_{M(\theta)} \circ \sigma$ from $F_n$ to $\mathbb{F}_2^n$ agree on each $x_j$: both give column $j$ of $M(\theta)$. So they are equal ([[grp.foundations.check-on-generators]]). Hence
+
+  $$L_{M(\theta \circ \psi)} \circ \sigma = \sigma \circ \theta \circ \psi = L_{M(\theta)} \circ \sigma \circ \psi = L_{M(\theta)} \circ L_{M(\psi)} \circ \sigma ,$$
+
+  and since $\sigma$ is onto, $L_{M(\theta \circ \psi)} = L_{M(\theta)} L_{M(\psi)}$, that is $M(\theta \circ \psi) = M(\theta) M(\psi)$. Column $j$ of $M(\mathrm{id})$ is $\sigma(x_j) = e_j$. If $\theta$ is an automorphism, $M(\theta) M(\theta^{-1}) = M(\mathrm{id}) = M(\theta^{-1}) M(\theta)$, so $M(\theta)$ is invertible.
+
+  (b) Let $\alpha'$ send $a \mapsto a b^{-1}$, $b \mapsto b$. Then $\alpha(\alpha'(a)) = \alpha(a) \alpha(b)^{-1} = a b b^{-1} = a$ and $\alpha'(\alpha(a)) = a b^{-1} b = a$, and both composites fix $b$; so both are the identity and $\alpha$ is an automorphism. $\beta \circ \beta$ fixes $a$ and $b$, so $\beta$ is its own inverse. $\gamma$ is conjugation by $a$, since $a a a^{-1} = a$ and $a b a^{-1} = \gamma(b)$, and conjugation is an automorphism. Reading off exponent sums modulo $2$ of the images of $a$ and $b$ as the two columns:
+
+  $$M(\alpha) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \qquad M(\beta) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad M(\gamma) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .$$
+
+  (c) By (a), a product of matrices of automorphisms is the matrix of the composite automorphism: $M(\theta) M(\psi) = M(\theta \circ \psi)$. So each of the following six matrices is $M(\theta)$ for an automorphism $\theta$ built from $\mathrm{id}$, $\alpha$ and $\beta$:
+
+  $$M(\mathrm{id}) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad M(\alpha) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \quad M(\beta) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},$$
+
+  $$M(\alpha) M(\beta) = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}, \quad \bigl(M(\alpha) M(\beta)\bigr)^2 = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \quad M(\beta) M(\alpha) M(\beta) = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} .$$
+
+  They are six different matrices, and $GL_2(\mathbb{F}_2)$ has order $(4 - 1)(4 - 2) = 6$ ([[grp.linear.order-of-gl]]), so they are all of it.
+
+  (d) $a^2 b^2$ has both exponent sums even, so if $\theta(a) = a^2 b^2$ the first column of $M(\theta)$ would be zero and $M(\theta)$ would not be invertible; by (a), $\theta$ is not an automorphism. Now suppose $a^2 b^2$ belonged to a free basis $B$. By [[grp.free.rank]], $B$ has two elements, say $u = a^2 b^2$ and $w \ne u$. Let $\theta$ send $a \mapsto u$, $b \mapsto w$, and, using that $F(a, b)$ is free on $B$, let $\psi$ be the endomorphism with $\psi(u) = a$, $\psi(w) = b$. Then $\psi \circ \theta$ fixes $a$ and $b$, and $\theta \circ \psi$ fixes $u$ and $w$, which generate; so both are identities and $\theta$ is an automorphism sending $a$ to $a^2 b^2$, which was ruled out.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 729
+  last: 765
+solves: x.grp.free.rank.14
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.do-linear-algebra-over-fp]]: automorphisms are studied through their action on the
+    vector space $\mathbb{F}_2^n$ of exponent sums modulo $2$, where invertibility of a matrix is an obstruction.
+    [[tech.check-on-generators]]: the equalities of homomorphisms in (a), (b) and (d) are checked on generators.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: automorphisms are studied through their action on the
+    vector space $\mathbb{F}_2^n$ of exponent sums modulo $2$, where invertibility of a matrix is an obstruction.
+    [[tech.check-on-generators]]: the equalities of homomorphisms in (a), (b) and (d) are checked on generators.'
+references:
+- grp.foundations.check-on-generators
+- grp.free.automorphisms-onto-gln-z
+- grp.free.rank
+- grp.linear.order-of-gl
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.zoo.v4-automorphisms
+- tech.check-on-generators
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: automorphisms are studied through their action on the vector
+    space $\mathbb{F}_2^n$ of exponent sums modulo $2$, where invertibility of a matrix is an obstruction.
+    [[tech.check-on-generators]]: the equalities of homomorphisms in (a), (b) and (d) are checked on generators.'
+  related_uses:
+  - Over $\mathbb{Z}$ instead of $\mathbb{F}_2$ the same construction gives a homomorphism onto $GL_n(\mathbb{Z})$
+    ([[grp.free.automorphisms-onto-gln-z]]). The space $\mathbb{F}_2^n$ here is the quotient $F_n/\mathrm{Sq}$
+    of Proof B of [[grp.free.rank]], and automorphisms of a $p$-group act on its Frattini quotient in
+    the same way ([[grp.pgroups.aut-acts-on-frattini-quotient]]). That $GL_2(\mathbb{F}_2)$ is a copy
+    of $S_3$ is [[grp.zoo.v4-automorphisms]].

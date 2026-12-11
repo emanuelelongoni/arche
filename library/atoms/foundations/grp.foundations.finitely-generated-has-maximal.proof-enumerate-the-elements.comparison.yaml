@@ -1,0 +1,20 @@
+id: grp.foundations.finitely-generated-has-maximal.proof-enumerate-the-elements.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Both rest on the same step: finitely many generators lying in the
+  union of a chain lie in one member of it. They differ in how the maximal subgroup is reached. Proof
+  A takes it from Zorn''s lemma, which is equivalent to the axiom of choice and gives no way to find $M$.
+  Proof B builds $M$ by a recursion that makes no choices once the list is fixed, so for a group whose
+  elements can be listed explicitly it says what $M$ is; it needs the group to be countable, which finite
+  generation supplies. Proof A generalises further: the same argument gives, in any group and for any
+  $g \ne e$, a subgroup that is maximal among those not containing $g$, with no countability at all ([[tech.take-a-maximal-object-by-zorn]]).'
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 385
+  last: 404
+source_proof_group:
+- grp.foundations.finitely-generated-has-maximal.proof-union-of-chain-stays-proper
+- grp.foundations.finitely-generated-has-maximal.proof-enumerate-the-elements
+references:
+- tech.take-a-maximal-object-by-zorn

@@ -1,0 +1,41 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $C_{20}$. (b) $D_{10}$. (c) $\mathrm{Dic}_5$.
+
+  *(a)* The units modulo $25$ are the residues not divisible by $5$, so there are $25 - 5 = 20$ of them. The order of $2$ divides $20$. Now $2^4 = 16 \not\equiv 1$ and $2^{10} = 1024 = 41 \cdot 25 - 1 \equiv -1 \pmod{25}$, so the order of $2$ divides neither $4$ nor $10$; the only divisor of $20$ that divides neither is $20$. So $2$ has order $20$, it generates the group, and the group is $C_{20}$.
+
+  *(b)* The element $g$ is a product of disjoint cycles of lengths $5$ and $2$, so it has order $10$; $h$ has order $2$. Conjugating a permutation by $h$ relabels its entries by $h$, so $h g h^{-1} = (0\,4\,3\,2\,1)(5\,6) = g^{-1}$. Hence $\langle g \rangle$ is normalised by $g$ and $h$, so it is normal in $G = \langle g, h \rangle$, and $G = \langle g \rangle \langle h \rangle$. Moreover $h \notin \langle g \rangle$: the powers $g^k$ with $k$ odd move $5$, which $h$ fixes, and those with $k$ even are powers of $(0\,1\,2\,3\,4)$, which either fix every point or fix none of $0, \dots, 4$, while $h$ fixes $0$ and moves $1$. So $|G| = 10 \cdot 2 = 20$, and $G$ has an element of order $10$ and an involution inverting it, so $G \cong D_{10}$ ([[grp.classification.dihedral-from-inverting-involution]]).
+
+  *(c)* Conjugating a cycle by $h$ relabels its entries by $h$, so $h g h^{-1} = (h(0)\,h(1)\,h(2)\,h(3)\,h(4)) = (0\,4\,3\,2\,1) = g^{-1}$. The element $h$ has order $4$ (the least common multiple of $2$, $2$, $4$), and $h^2 = (5\,7)(6\,8)$ commutes with $g$, their supports being disjoint; it also commutes with $h$. So $h^2$ is a central element other than $e$, and the group is not $F_{20}$. It contains $h$ of order $4$, so it is not $D_{10}$ or $C_{10} \times C_2$, and it is not abelian since $h g h^{-1} \ne g$, so it is not $C_{20}$. The group has order $20$: $\langle g \rangle$ is normalised by $g$ and $h$, so it is normal in $G = \langle g, h \rangle$, and $G = \langle g \rangle \langle h \rangle$, where $\langle g \rangle \cap \langle h \rangle = \lbrace e \rbrace$ because the powers $h, h^2, h^3$ move the point $5$ and no power of $g$ does. So $G$ has $5 \cdot 4 = 20$ elements, and the only group left is $\mathrm{Dic}_5$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 654
+  last: 677
+solves: x.grp.classification.orders-4p-and-p-squared-q.05
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]] in (b) and (c); [[tech.recognise-a-dihedral-group]] in
+    (b); [[tech.eliminate-from-a-complete-list]] in (c).'
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.conjugate-by-relabelling]] in (b) and (c); [[tech.recognise-a-dihedral-group]] in
+    (b); [[tech.eliminate-from-a-complete-list]] in (c).'
+- atom: tech.recognise-a-dihedral-group
+  citation: '[[tech.conjugate-by-relabelling]] in (b) and (c); [[tech.recognise-a-dihedral-group]] in
+    (b); [[tech.eliminate-from-a-complete-list]] in (c).'
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.eg-recognise-from-order-statistics
+- tech.conjugate-by-relabelling
+- tech.eliminate-from-a-complete-list
+- tech.recognise-a-dihedral-group
+- x.grp.classification.order-8.01
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]] in (b) and (c); [[tech.recognise-a-dihedral-group]] in (b); [[tech.eliminate-from-a-complete-list]]
+    in (c).'
+  related_uses:
+  - Groups met as permutations or as units are named from a complete list in [[grp.classification.eg-recognise-from-order-statistics]]
+    and the mixed sheet at the end of this cluster; a group of units modulo $n$ is named in [[x.grp.classification.order-8.01]].

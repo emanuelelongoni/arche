@@ -1,0 +1,21 @@
+id: tech.check-on-generators.eg-homomorphisms-of-sn-to-a-sign
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The sign is the only non-trivial homomorphism to $\lbrace 1, -1 \rbrace$.** *Serves* [[grp.permutations.sign-is-unique]].
+
+  Let $n \ge 2$ and let $f \colon S_n \to \lbrace 1, -1 \rbrace$ be a homomorphism, the target a group under multiplication. Any two transpositions are conjugate in $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]), and $f(g \tau g^{-1}) = f(g) f(\tau) f(g)^{-1} = f(\tau)$ because the target is abelian. So $f$ takes one value $\varepsilon$ on all transpositions.
+
+  If $\varepsilon = -1$, then $f$ agrees with the sign homomorphism on every transposition ([[grp.permutations.sign-of-a-cycle]]). The set $E$ of permutations $g$ with $f(g) = \operatorname{sgn}(g)$ is a subgroup: if $f(g) = \operatorname{sgn}(g)$ and $f(h) = \operatorname{sgn}(h)$ then $f(g h^{-1}) = f(g) f(h)^{-1} = \operatorname{sgn}(g) \operatorname{sgn}(h)^{-1} = \operatorname{sgn}(g h^{-1})$. It contains every transposition, and the transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]). So $E = S_n$ and $f = \operatorname{sgn}$. If $\varepsilon = 1$, the same argument with the trivial homomorphism in place of the sign shows that $f$ is trivial. So $S_n$ has exactly two homomorphisms to $\lbrace 1, -1 \rbrace$.
+
+  Here the property is "$f$ and $\operatorname{sgn}$ agree at $g$", and the subgroup is the set where two homomorphisms agree.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 155
+  last: 163
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.generators-of-sn
+- grp.permutations.sign-is-unique
+- grp.permutations.sign-of-a-cycle

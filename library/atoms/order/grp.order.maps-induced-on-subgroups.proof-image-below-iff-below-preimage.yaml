@@ -1,0 +1,70 @@
+id: grp.order.maps-induced-on-subgroups.proof-image-below-iff-below-preimage
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on induced maps.**
+
+  *Idea.* $f(A)$ lies in $B$ iff every element of $A$ lands in $B$ iff $A$ lies in $f^{-1}(B)$. Monotonicity of both maps is read off from this one equivalence.
+
+  *Statement 1.* $f(A) \le B$ says that $f(a) \in B$ for every $a \in A$. By the definition of preimage, $f(a) \in B$ says $a \in f^{-1}(B)$. So $f(A) \le B$ says that every $a \in A$ lies in $f^{-1}(B)$, which is $A \le f^{-1}(B)$. This is the equivalence of [[grp.order.image-and-preimage]] for subsets, restricted to subgroups.
+
+  *Statement 2.* Taking $B = f(A)$ in statement 1, the true inclusion $f(A) \le f(A)$ gives $A \le f^{-1}(f(A))$. Taking $A = f^{-1}(B)$, the true inclusion $f^{-1}(B) \le f^{-1}(B)$ gives $f(f^{-1}(B)) \le B$. Now let $A \le A'$. Then $A \le A' \le f^{-1}(f(A'))$, and statement 1 turns $A \le f^{-1}(f(A'))$ into $f(A) \le f(A')$. Let $B \le B'$. Then $f(f^{-1}(B)) \le B \le B'$, and statement 1 turns $f(f^{-1}(B)) \le B'$ into $f^{-1}(B) \le f^{-1}(B')$.
+
+  *Statement 3.* Let $f$ be an isomorphism; its inverse map $g$ is a homomorphism ([[grp.homs.inverse-of-isomorphism]]). For $B \le H$, $f^{-1}(B) = g(B)$: $x \in f^{-1}(B)$ iff $f(x) \in B$ iff $x = g(f(x)) \in g(B)$, using for the last step that $f(x) = y \in B$ gives $x = g(y)$ and conversely $x = g(y)$ with $y \in B$ gives $f(x) = y$. So $f^\ast = g_\ast$. For $A \le G$, $g_\ast(f_\ast(A)) = g(f(A)) = A$, and likewise $f_\ast(g_\ast(B)) = B$. So $f_\ast$ and $f^\ast$ are mutually inverse, and both are order-preserving by statement 2. By (c) of [[grp.order.order-isomorphism]], $f_\ast$ is an order isomorphism.
+
+  *Statement 4.* $(\alpha \beta)_\ast(K) = \alpha(\beta(K)) = \alpha_\ast(\beta_\ast(K))$, and $(\mathrm{id}_G)_\ast(K) = K$. Each $\alpha_\ast$ is an automorphism of $\operatorname{Sub}(G)$ by statement 3. Conjugation $c_g \colon x \mapsto g x g^{-1}$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]), and $(c_g)_\ast(K) = g K g^{-1}$. $\blacksquare$
+
+
+  Statement 1 makes the pair $(f_\ast, f^\ast)$ a Galois connection in its order-preserving form ([[grp.order.galois-connection]]). The general theory of such pairs ([[grp.order.galois-closure]]) shows that $f_\ast$ preserves every supremum that exists and $f^\ast$ every infimum; Exercise 15 proves the case of two subgroups directly.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 376
+  last: 393
+cited_uses:
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+- atom: grp.homs.kernel-image-subgroups
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+- atom: grp.order.image-and-preimage
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+- atom: grp.order.order-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+legacy_target: grp.order.maps-induced-on-subgroups
+references:
+- grp.homs.conjugation-automorphism
+- grp.homs.homomorphism
+- grp.homs.inverse-of-isomorphism
+- grp.homs.kernel-image-subgroups
+- grp.homs.preimage-of-subgroup
+- grp.order.galois-closure
+- grp.order.galois-connection
+- grp.order.image-and-preimage
+- grp.order.order-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
+    [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
+    [[grp.order.order-isomorphism]].'
+  packaging:
+  - Direct; monotonicity is deduced from statement 1, not checked element by element.

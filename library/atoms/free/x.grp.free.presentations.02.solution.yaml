@@ -1,0 +1,27 @@
+id: x.grp.free.presentations.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **One answer.**
+
+  $$(s t^{-1})^3 = \big(s\,(t^2)^{-1} s^{-1}\big)\;\big(sts\,(t^2)^{-1} (sts)^{-1}\big)\;\big(ststs\,(t^2)^{-1} (ststs)^{-1}\big)\;(st)^3 .$$
+
+  *How it is found.* Replace each $t^{-1}$ by $t^{-2}\, t$ and move the factor $t^{-2}$ to the front as a conjugate, using $p\, t^{-2} q = (p\, t^{-2} p^{-1})\, p\, q$. The first $t^{-1}$ stands after the prefix $s$: $s t^{-1} X = (s t^{-2} s^{-1})\, s t X$ with $X = s t^{-1} s t^{-1}$. In $s t X = s t s t^{-1} s t^{-1}$, the next $t^{-1}$ stands after $sts$, giving the conjugate $sts\, t^{-2} (sts)^{-1}$ and the word $ststs\, t^{-1}$. The last $t^{-1}$ stands after $ststs$, giving $ststs\, t^{-2} (ststs)^{-1}$ and the word $ststst = (st)^3$, a relator. Deleting inverse pairs in the displayed product returns $(s t^{-1})^3$. Other correct answers exist; any is checked by free reduction.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 486
+  last: 503
+solves: x.grp.free.presentations.02
+techniques: []
+references:
+- grp.free.consequence-of-relations
+- grp.free.coset-enumeration
+- grp.free.eg-certifying-consequences
+annotations:
+  technique_note:
+  - 'None from the registry. The certificate is built by the method of Proof A of [[grp.free.consequence-of-relations]]:
+    each insertion of a relator after a prefix is a conjugate by that prefix.'
+  related_uses:
+  - '[[grp.free.eg-certifying-consequences]], the same method on another word; [[grp.free.coset-enumeration]],
+    which decides such questions for finite presentations without finding a certificate.'

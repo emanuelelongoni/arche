@@ -1,0 +1,48 @@
+id: x.grp.extensions.schur-centre-finite-index.16.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) The computation for $d = 4$ works for every $d \ge 2$. The commutator of $(v, w)$ and $(v', w')$ is $(0, \sum_{i<j} (v_i v'_j + v_j v'_i) e_{ij})$; taking $v' = e_k$ for two different values of $k$ shows that $(v, w)$ is central only if $v = 0$, and the elements $(0, w)$ are central. So $Z(G_d) = \lbrace 0 \rbrace \times W_d$ and $n = 2^d$. The commutators $[(e_i, 0), (e_j, 0)] = (0, e_{ij})$ span $W_d$ and $G_d / (\lbrace 0 \rbrace \times W_d) \cong \mathbb{F}_2^d$ is abelian, so $G_d' = \lbrace 0 \rbrace \times W_d$, of order $2^{d(d-1)/2}$.
+
+  So $|G_d'| = 2^{d(d-1)/2} = n^{(d-1)/2}$, while $n = 2^d$: for $d = 2, 3, 4, 5$ the pairs $(n, |G_d'|)$ are $(4, 2)$, $(8, 8)$, $(16, 64)$, $(32, 1024)$. Since $\log_2 |G_d'| = \tfrac{1}{2} \log_2 n \, (\log_2 n - 1)$, $|G_d'|$ grows faster than every power of $n$.
+
+  (b) A commutator is $(0, w)$ where $M_w = v^{\mathsf T} v' + v'^{\mathsf T} v$ in the notation of the false statement, that is, $w$ is the "wedge" of $v$ and $v'$. If $v, v'$ are linearly dependent this is $0$. If they are independent, it depends only on the plane $P$ they span: the other bases of $P$ are $(v', v)$, $(v, v + v')$, $(v + v', v)$, $(v', v + v')$, $(v + v', v')$, and each gives the same $w$ (for example $v^{\mathsf T}(v + v') + (v + v')^{\mathsf T} v = v^{\mathsf T} v' + v'^{\mathsf T} v$, since $2 v^{\mathsf T} v = 0$). And different planes give different $w$, because the plane is recovered from $M_w$ as its row space, which has dimension $2$. So the number of commutators is $1$ plus the number of planes in $\mathbb{F}_2^d$, which is $(2^d - 1)(2^d - 2)/6$:
+
+  | $d$ | $2$ | $3$ | $4$ | $5$ |
+  |---|---|---|---|---|
+  | commutators | $2$ | $8$ | $36$ | $156$ |
+  | $\lvert G_d' \rvert$ | $2$ | $8$ | $64$ | $1024$ |
+
+  For $d = 2, 3$ every element of $G_d'$ is a commutator; for $d \ge 4$ not, because $e_{12} + e_{34}$ has a matrix of rank $4$, while every commutator has rank at most $2$.
+
+  (c) No bound of the form $|G'| \le n^c$ with a fixed $c$ holds for all groups with $[G : Z(G)] = n$: a bound valid for all groups must be at least $2^{d(d-1)/2}$ when $n = 2^d$. Both proofs give bounds of the order of $n^{n^3}$, far larger. What the best bound is, and whether $G_d$ has the largest derived subgroup among groups with $G/Z(G) \cong \mathbb{F}_2^d$, are natural next questions that this lesson does not settle.
+
+  A reader might also notice that $G_d$ is a central extension of $W_d$ by $\mathbb{F}_2^d$ whose commutator pairing ([[grp.extensions.commutator-pairing]]) is the map $(v, v') \mapsto v \wedge v'$ to the exterior square, and that (b) counts the decomposable elements of that square.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 658
+  last: 690
+solves: x.grp.extensions.schur-centre-finite-index.16
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.do-linear-algebra-over-fp]] (rank of $M_w$, counting planes); [[tech.ask-what-the-proof-used]]
+    (part (c) asks what the bounds of the proofs can and cannot give).'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] (rank of $M_w$, counting planes); [[tech.ask-what-the-proof-used]]
+    (part (c) asks what the bounds of the proofs can and cannot give).'
+references:
+- grp.extensions.commutator-pairing
+- grp.extensions.false-commutators-fill-the-derived-subgroup
+- grp.linear.order-of-gl
+- grp.solvable.false-derived-subgroup-is-set-of-commutators
+- tech.ask-what-the-proof-used
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] (rank of $M_w$, counting planes); [[tech.ask-what-the-proof-used]]
+    (part (c) asks what the bounds of the proofs can and cannot give).'
+  related_uses:
+  - The rank argument is the one in [[grp.extensions.false-commutators-fill-the-derived-subgroup]]; the
+    count of planes is the count of subspaces in [[grp.linear.order-of-gl]]. Groups where $G'$ is not
+    the set of commutators are also discussed in [[grp.solvable.false-derived-subgroup-is-set-of-commutators]].

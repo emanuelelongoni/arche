@@ -1,0 +1,64 @@
+id: x.grp.sylow.forcing-a-normal-sylow.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $n_p \in \lbrace 1, 4p + 1 \rbrace$ when $p$ is odd; $n_2 \in \lbrace 1, 3, 9 \rbrace$ when $p = 2$. (b) All three. (c) Both. (d) Only $1$.
+
+  (a) The index is $4p + 1$, which is prime to $p$. Both $1$ and $4p + 1$ are $1$ modulo $p$. Suppose $4p + 1 = de$ with $1 < d < 4p + 1$ and $d \equiv 1 \pmod p$. Then $e > 1$, and $e \equiv de = 4p + 1 \equiv 1 \pmod p$, so both $d$ and $e$ are at least $p + 1$, and $(p+1)^2 \le 4p + 1$, which says $p^2 \le 2p$, that is $p \le 2$. So for odd $p$ the only values are $1$ and $4p + 1$. For $p = 2$, $4p + 1 = 9 = 3 \cdot 3$, and $1, 3, 9$ are all odd.
+
+  (b) In $C_{18}$, $n_2 = 1$. In $S_3 \times C_3$ the elements of order $2$ are $(t, e)$ with $t$ one of the three transpositions, and each Sylow $2$-subgroup has order $2$, so $n_2 = 3$. In $D_9$, of order $18$, the nine reflections each generate a Sylow $2$-subgroup, so $n_2 = 9$.
+
+  (c) $39 = 3 \cdot 13$ and $4 \cdot 3 + 1 = 13$. In $C_{39}$, $n_3 = 1$. In the group of maps $x \mapsto ax + b$ modulo $13$ with $a \in \lbrace 1, 3, 9 \rbrace$ (note $3^3 = 27 \equiv 1 \pmod{13}$), the stabiliser of each of the $13$ points is a subgroup of order $3$, and they are distinct, because a map $x \mapsto ax + b$ with $a \ne 1$ fixes exactly one point; so $n_3 = 13$.
+
+  (d) $105 = 3 \cdot 5 \cdot 7$, with $n_5 \in \lbrace 1, 21 \rbrace$ and $n_7 \in \lbrace 1, 15 \rbrace$. Distinct subgroups of prime order meet in $\lbrace e \rbrace$, so if both were large there would be $21 \cdot 4 = 84$ elements of order $5$ and $15 \cdot 6 = 90$ of order $7$, $174$ in all, more than $105$. So one of $P_5$, $P_7$ is normal; call it $N$ and the other $R$. Then $NR$ is a subgroup of order $35$. It has index $3$, the smallest prime dividing $105$, so it is normal ([[grp.actions.smallest-prime-index]]). Order $35$ is forced at $5$ and at $7$, so $NR$ is cyclic, as in the order $85$ example, and has exactly one subgroup of order $5$. Every Sylow $5$-subgroup of $G$ is a conjugate of $P_5 \le NR$ and so lies in $NR$. Hence $n_5 = 1$ in every group of order $105$: the value $21$ is allowed and never happens.
+
+  (e) The three cases, side by side:
+
+  - $p = 2$, order $18$: allowed $1, 3, 9$; all happen.
+  - $p = 3$, order $39$: allowed $1, 13$; both happen.
+  - $p = 5$, order $105$: allowed $1, 21$; only $1$ happens.
+
+  When $4p + 1$ is a prime $q$, the value $q$ always happens at order $pq$: $p$ divides $q - 1 = 4p$, so there is a non-abelian group of order $pq$ ([[grp.sylow.order-pq]]), in which $n_p = q$. When $4p + 1$ is not prime, as for $p = 5$ ($21 = 3 \cdot 7$), the value may fail to happen. A general answer for every $p$ and every $k$ would need the structure of the groups of order $p^k(4p+1)$, which the counting theorem does not supply; this lesson does not settle it, and the check script checks only the cases above.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 616
+  last: 655
+solves: x.grp.sylow.forcing-a-normal-sylow.14
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.sylow.false-every-allowed-count-occurs
+- grp.sylow.false-unforced-means-not-normal
+- grp.sylow.order-pq
+- grp.sylow.order-pqr
+- tech.count-elements-until-no-room
+- tech.multiply-by-a-normal-subgroup
+- tech.narrow-the-sylow-count
+- tech.realise-inside-a-concrete-group
+- tech.tabulate-and-guess
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],
+    [[tech.multiply-by-a-normal-subgroup]], [[tech.use-the-smallest-prime-divisor]], [[tech.tabulate-and-guess]].'
+  related_uses:
+  - '[[grp.sylow.false-every-allowed-count-occurs]]; [[grp.sylow.false-unforced-means-not-normal]]; [[grp.sylow.order-pqr]].'

@@ -1,0 +1,290 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.extensions.all-sylow-cyclic",
+    "title": "Groups all of whose Sylow subgroups are cyclic",
+    "cluster": "grp.extensions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.extensions.burnside-normal-complement",
+        "reason": "The proof of the theorem on a cyclic Sylow subgroup and the derived subgroup uses it in the case N_G(P) = C_G(P), to get a normal p-complement K with G' ≤ K; Proof A of the main theorem reaches it through that theorem."
+      },
+      {
+        "id": "grp.extensions.cyclic-sylow-smallest-prime",
+        "reason": "The proof that a Z-group is solvable, and the solution of Exercise 9, take a normal p-complement for the smallest prime p dividing the order."
+      },
+      {
+        "id": "grp.extensions.normal-p-complement",
+        "reason": "The proof that a Z-group is solvable and the solution of Exercise 9 use that a normal p-complement K satisfies G/K ≅ P and has order prime to p."
+      },
+      {
+        "id": "grp.extensions.schur-zassenhaus-abelian-kernel",
+        "reason": "Step 4 of both proofs of the main theorem splits G over the cyclic normal Hall subgroup G'; the proof of the corollary in the converse and the solution of Exercise 16 use that complements exist and are conjugate, and are exactly the subgroups of the right order."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The lemma on coprime automorphisms identifies Aut(C_{p^e}) with the units modulo p^e; Step 2 of the main theorem uses that the automorphism group of a cyclic group is abelian; Step 4 writes conjugation on a cyclic normal subgroup as a power map x -> x^r with r a unit."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "The proof of the theorem on a cyclic Sylow subgroup and the derived subgroup embeds N_G(P)/C_G(P) in Aut(P)."
+      },
+      {
+        "id": "grp.homs.characteristic-in-normal",
+        "reason": "Subgroups of the cyclic normal subgroup G' are characteristic in it and so normal in G (Step 5 of the main theorem, Proof B, Exercises 5, 9 and 10)."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The definition of a Z-group remarks that one cyclic Sylow p-subgroup for each p suffices; the proof of the converse uses the same fact."
+      },
+      {
+        "id": "grp.sylow.sylow-of-subgroup",
+        "reason": "The proof that subgroups of Z-groups are Z-groups puts a Sylow subgroup of H inside one of G."
+      },
+      {
+        "id": "grp.sylow.sylow-of-quotient",
+        "reason": "The proof that quotients of Z-groups are Z-groups, and Proof B of the main theorem, take Sylow subgroups of a quotient as images of Sylow subgroups of G."
+      },
+      {
+        "id": "grp.sylow.sylow-of-normal-subgroup",
+        "reason": "Step 3 of Proof A uses that P cap G' is a Sylow p-subgroup of G'."
+      },
+      {
+        "id": "grp.sylow.p-core",
+        "reason": "Proof B of the main theorem uses that a normal p-subgroup lies in every Sylow p-subgroup."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "Exercises 5 and 9 pass between \"normal\" and \"the only Sylow p-subgroup\"."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "The convention [x, y] = x y x^{-1} y^{-1}, used in every computation of a derived subgroup here."
+      },
+      {
+        "id": "grp.solvable.abelian-quotient-criterion",
+        "reason": "G/N is abelian exactly when G' ≤ N; used in the theorem on a cyclic Sylow subgroup, in Steps 2 and 5 of the main theorem and in the converse."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup-functorial",
+        "reason": "Proof B of the main theorem identifies the derived subgroup of a quotient with the image of G'."
+      },
+      {
+        "id": "grp.solvable.solvable-group",
+        "reason": "Step 2 of the main theorem uses that a non-trivial solvable group is not equal to its derived subgroup."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "The proof that a Z-group is solvable assembles G from a solvable normal subgroup and an abelian quotient."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Step 2 of the main theorem concludes that G' is abelian, since G'' is central in G' with cyclic quotient."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "Step 1 of the main theorem shows that an abelian group with cyclic Sylow subgroups is cyclic."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "A cyclic group has exactly one subgroup of each order dividing its order, and its subgroups are cyclic; used throughout."
+      },
+      {
+        "id": "grp.free.metacyclic-by-generators",
+        "reason": "The group G(m, n, r) of the definition exists, has order mn and normal forms a^i b^j, and is the only group of order mn generated by elements with these relations; used in the converse and the isomorphism theorem."
+      },
+      {
+        "id": "grp.sylow.affine-group-of-order-pq",
+        "reason": "The proof of the theorem on cyclic orders takes a non-abelian group of order pq when p divides q - 1."
+      },
+      {
+        "id": "grp.pgroups.cyclic-iff-one-maximal",
+        "reason": "The false statement on cyclic G' and G/G' uses that a p-group with cyclic abelianisation is cyclic, for its least order."
+      },
+      {
+        "id": "grp.solvable.order-below-60-solvable",
+        "reason": "The false statement on abelian Sylow subgroups uses it for its least order."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "Two false statements, on cyclic G' and G/G' and on the in-or-out theorem without cyclic P, check the five groups of order 12 for their least orders."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The example of small Z-groups and the false statement on m and n recognise G(m, 4, -1) as the dicyclic group of order 4m."
+      },
+      {
+        "id": "grp.zoo.f20",
+        "reason": "The pair and the false statement on m and n use the Frobenius group of order 20."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 4 and the false statement on abelian subgroups use Q_8 and its single element of order 2."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "The solution of Exercise 7 uses that a group of order pq with p not dividing q - 1 is cyclic."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "The solution of Exercise 14 takes an element of order p in the centre of a p-group."
+      },
+      {
+        "id": "grp.pgroups.unique-subgroup-of-order-p",
+        "reason": "The solution of Exercise 14 uses that a p-group with one subgroup of order p, p odd, is cyclic."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The solution of Exercise 10 finds the order of a product of two subgroups."
+      },
+      {
+        "id": "grp.solvable.supersolvable-group",
+        "reason": "Exercise 10(b) asks for a normal series with cyclic factors."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.fixed-point-free-action-makes-commutators",
+      "tech.compare-sizes-to-force-equality",
+      "tech.induct-on-the-order",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.follow-a-sylow-into-subgroup-or-quotient",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.work-in-a-quotient",
+      "tech.lift-from-a-quotient",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.define-on-generators-and-check-relations",
+      "tech.distinguish-by-an-invariant",
+      "tech.build-a-semidirect-product",
+      "tech.recognise-a-product-from-inside",
+      "tech.translate-into-commutator-language",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.extensions.cyclic-sylow-in-or-out-of-derived",
+        "rel": "uses",
+        "to": "grp.extensions.burnside-normal-complement",
+        "reason": "In the case N_G(P) = C_G(P) the Sylow subgroup is central in its normaliser, Burnside's theorem gives a normal p-complement K, and G' ≤ K forces P cap G' = 1."
+      },
+      {
+        "from": "grp.extensions.z-group-is-solvable",
+        "rel": "uses",
+        "to": "grp.extensions.cyclic-sylow-smallest-prime",
+        "reason": "The induction peels off the Sylow subgroup for the smallest prime through its normal complement."
+      },
+      {
+        "from": "grp.extensions.all-sylow-cyclic",
+        "rel": "uses",
+        "to": "grp.extensions.schur-zassenhaus-abelian-kernel",
+        "reason": "Once G' is cyclic of order prime to its index, Schur–Zassenhaus gives the cyclic complement <b>."
+      },
+      {
+        "from": "grp.extensions.cyclic-sylow-in-or-out-of-derived",
+        "rel": "illuminates",
+        "to": "grp.extensions.focal-subgroup",
+        "reason": "The focal subgroup theorem says P cap G' is generated by the quotients x^{-1}y of G-conjugate elements of P; for cyclic P the theorem here says this subgroup is all of P or trivial, according as some element of N_G(P) moves some element of P by conjugation or none does."
+      },
+      {
+        "from": "grp.extensions.all-sylow-cyclic",
+        "rel": "generalises",
+        "to": "grp.sylow.order-pq",
+        "reason": "A group of order pq is a Z-group, and the classification of the groups of order pq is the case m n = pq of the main theorem and the isomorphism theorem (Exercise 15)."
+      },
+      {
+        "from": "grp.extensions.cyclic-numbers",
+        "rel": "equivalent-to",
+        "to": "grp.classification.cyclic-orders",
+        "reason": "The same statement; there it is planned with a proof by minimal counterexample, here it is read off the main theorem."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/all_sylow_cyclic.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 9,
+        "open": 0,
+        "note": "one round: round 1 read the whole lesson"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 105,
+      "last": 113,
+      "text": "# Groups all of whose Sylow subgroups are cyclic\n\nThroughout, $G$ is a finite group with identity $e$, and $p$ is a prime. Commutators follow [[grp.solvable.commutator]]: $[x, y] = x y x^{-1} y^{-1}$, and $G'$ is the subgroup generated by all commutators. For an integer $r$ prime to $m$, the order of $r$ modulo $m$ is the least $k \\ge 1$ with $r^k \\equiv 1 \\pmod m$.\n\nThis lesson finds every finite group in which each Sylow subgroup is cyclic. The answer is short: such a group is built from two cyclic groups of coprime orders, one acting on the other without fixed points, and three integers $m, n, r$ describe it. The route goes through Burnside's normal $p$-complement theorem of [[lesson.grp.extensions.burnside-normal-complement]] and Schur–Zassenhaus for an abelian kernel from [[lesson.grp.extensions.derivations-and-schur-zassenhaus]].\n\n## Two cases first"
+    },
+    {
+      "first": 132,
+      "last": 133,
+      "text": "## Statements"
+    },
+    {
+      "first": 199,
+      "last": 200,
+      "text": "## Proofs"
+    },
+    {
+      "first": 343,
+      "last": 344,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 435,
+      "last": 436,
+      "text": "## Exercises"
+    },
+    {
+      "first": 793,
+      "last": 859,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: let the normaliser act on a subgroup and land in its automorphism group.** Used in the proof of [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (an element of $N_G(P)$ outside $C_G(P)$ acts on $P$ by an automorphism of order prime to $p$), in Step 2 of the main theorem and Exercise 13 ($G \\to \\operatorname{Aut}(G'')$ has abelian image), and in the \"only if\" half of [[grp.extensions.z-group-isomorphism]]. Where else: [[grp.extensions.burnside-normal-complement]]; [[grp.homs.n-over-c]]; [[grp.sylow.order-pq-relation]].\n\n**[[tech.fixed-point-free-action-makes-commutators]]: if an automorphism $\\sigma$ of a finite abelian group fixes only $e$, then $x \\mapsto \\sigma(x) x^{-1}$ is a bijection, so every element is a commutator with an element inducing $\\sigma$.** Part 3 of the lemma [[grp.extensions.coprime-automorphism-of-cyclic-p-group]] is the move for a cyclic $p$-group. It is used in Case $N_G(P) \\ne C_G(P)$ of the proof of [[grp.extensions.cyclic-sylow-in-or-out-of-derived]], where every element of $P$ becomes a commutator $[y, x]$, and in (v) of Proof B of the structure theorem, where $\\bar G' = D$ would be all of $S$. Where else: [[grp.homs.fixed-point-free-automorphism]], where the same bijection is $x \\mapsto x^{-1} f(x)$ in any finite group.\n\n**[[tech.compare-sizes-to-force-equality]]: an injective map of a finite set to itself is onto.** Used in Part 3 of the lemma [[grp.extensions.coprime-automorphism-of-cyclic-p-group]]: $x \\mapsto \\sigma(x) x^{-1}$ has trivial kernel, so it is onto, which is the step the previous technique rests on. Where else: [[grp.homs.fixed-point-free-automorphism]], where a fixed-point-free automorphism makes $x \\mapsto x^{-1} f(x)$ a bijection; [[grp.extensions.order-kills-cohomology]].\n\n**[[tech.induct-on-the-order]] and [[tech.use-the-smallest-prime-divisor]]: peel off the smallest prime.** Used in the proof of [[grp.extensions.z-group-is-solvable]] and in Exercise 9: the normal complement for the smallest prime is a smaller Z-group. [[tech.induct-on-the-order]] alone is used in Step 2 of the main theorem and in Exercise 13. Where else: [[grp.extensions.simple-group-order-restriction]]; [[grp.solvable.supersolvable-sylow-tower]].\n\n**[[tech.follow-a-sylow-into-subgroup-or-quotient]]: Sylow subgroups of subgroups and quotients come from those of $G$.** Used in Parts 1 and 2 of [[grp.extensions.z-group-is-solvable]], in Step 3 of Proof A ($P \\cap G'$ is a Sylow subgroup of $G'$) and in Proof B. Where else: [[grp.sylow.sylow-of-normal-subgroup]]; [[grp.sylow.frattini-argument]].\n\n**[[tech.rule-out-cyclic-central-quotient]]: central-by-cyclic is abelian.** Used in Step 2 of the main theorem and in line E of Exercise 13. Where else: [[grp.extensions.central-extensions-of-cyclic]]; [[grp.cosets.quotient-by-centre-cyclic]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup defined without choices inside a normal subgroup is normal.** Used throughout for subgroups of the cyclic normal subgroup $G'$ (Step 5, Proof B, Exercise 5(a)) and for the Sylow subgroup of the complement in Exercise 9. Where else: [[grp.sylow.normal-sylow-of-normal-subgroup]]; [[grp.extensions.normal-p-complement]].\n\n**[[tech.work-in-a-quotient]]: factor out what is in the way.** Used in Proof B, which factors out the part of $G'$ of order prime to $p$. Where else: [[grp.extensions.central-extensions-of-cyclic]]; [[grp.sylow.sylow-of-quotient]].\n\n**[[tech.lift-from-a-quotient]]: subgroups of $G/N$ are subgroups of $G$ containing $N$.** Used in Exercise 10(b), which lifts a chain from $G/G'$, and in Exercise 16, where $AK$ and $AB_2$ are the same preimage. Where else: [[grp.sylow.sylow-of-quotient]]; [[grp.classification.twice-odd-index-two]].\n\n**[[tech.take-an-outside-element-and-find-its-relations]]: with $\\langle a \\rangle$ normal, take $b$ outside and do arithmetic on $r$.** Used in Steps 4 and 5 of the main theorem and in Exercises 8 and 11. Where else: [[grp.sylow.order-pq-relation]]; [[grp.free.metacyclic-by-generators]].\n\n**[[tech.define-on-generators-and-check-relations]] and [[tech.distinguish-by-an-invariant]]: the two halves of an isomorphism question.** Used in [[grp.extensions.z-group-isomorphism]]: an isomorphism is built by sending $a, b$ to $a, b^k$ and checking the relations; non-isomorphism is shown by the invariant $\\langle r \\rangle$, and in [[grp.extensions.false-m-and-n-determine-the-group]] by the order of the centre. Where else: [[grp.sylow.order-pq-presentation]]; [[grp.zoo.f20-not-dicyclic]].\n\n**[[tech.build-a-semidirect-product]], [[tech.recognise-a-product-from-inside]] and [[tech.tabulate-and-guess]].** Used in Exercises 3 and 15: each admissible action of $C_n$ on $C_m$ gives a group, some of them are recognised as direct products from a central power of $b$ (Exercise 3), and the counts are tabulated and turned into a formula (Exercise 15). Where else: [[grp.sylow.affine-group-of-order-pq]]; [[grp.classification.order-30]].\n\n**[[tech.translate-into-commutator-language]].** Used in Exercise 6: a normal subgroup $P$ with $P \\cap G' = \\lbrace e \\rbrace$ has $[G, P] \\le P \\cap G'$, so it is central. Where else: [[grp.products.internal-direct-product]]; [[grp.extensions.commutator-pairing]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercise 7 and in the least orders of the false statements, which run through the small orders with a non-cyclic Sylow subgroup. Where else: [[grp.extensions.false-abelian-sylow-suffices]]; [[grp.extensions.false-smallest-prime-abelian-sylow]].\n\n[[tech.use-the-transfer]] is not used directly: the transfer enters only through the cited theorems of [[lesson.grp.extensions.burnside-normal-complement]]. Exercises 1, 2, 4, 12 and 14 use no registered technique, and each says what it does instead.\n\n## Connections\n\n- **What the lesson uses.** Burnside's normal $p$-complement theorem ([[grp.extensions.burnside-normal-complement]]) and its corollary for the smallest prime ([[grp.extensions.cyclic-sylow-smallest-prime]]), and through them the transfer of [[lesson.grp.extensions.transfer]]; Schur–Zassenhaus for an abelian kernel ([[grp.extensions.schur-zassenhaus-abelian-kernel]]) to split $G$ over $G'$; the automorphism group of a cyclic group ([[grp.homs.aut-of-cyclic]]); the metacyclic groups $G(m, n, r)$ of [[grp.free.metacyclic-by-generators]].\n- **What it generalises.** The classification of groups of order $pq$ ([[grp.sylow.order-pq]]) is the case of two primes: every such group is a Z-group, $m$ is $1$ or $q$, and the isomorphism theorem leaves one non-abelian group when $p \\mid q - 1$. More generally every group of square-free order is a Z-group, so the lesson classifies all groups of square-free order (Exercise 15).\n- **What it is the same as.** [[grp.extensions.cyclic-numbers]] is the statement of [[grp.classification.cyclic-orders]], which that cluster plans to prove by a minimal counterexample.\n- **What it illuminates.** The in-or-out theorem is the cyclic case of the focal subgroup theorem ([[grp.extensions.focal-subgroup]]): $P \\cap G'$ is generated by the $x^{-1} y$ with $x, y \\in P$ conjugate in $G$, and for cyclic $P$ this is all of $P$ or nothing. Z-groups are supersolvable (Exercise 10), and are among the metacyclic groups of [[grp.free.metacyclic-by-generators]].\n- **What it is easily confused with.** Cyclic $G'$ and $G/G'$ without coprimality ([[grp.extensions.false-cyclic-derived-and-quotient-suffice]]); abelian Sylow subgroups ([[grp.extensions.false-abelian-sylows-mean-solvable]], $A_5$); all abelian subgroups cyclic ([[grp.extensions.false-every-abelian-subgroup-cyclic-suffices]], $Q_8$); metacyclic, which allows $Q_8$ and $V_4$ (Exercise 4). And $m$ and $n$ do not determine the group ([[grp.extensions.false-m-and-n-determine-the-group]]).\n- **Outside group theory.** No connection outside group theory was looked for.\n\n## Check record\n\nWritten on 5 December 2026, and attacked once on the same day (round 1 below, which read the whole lesson). Every unit is marked `attacked`; the units whose every concrete claim the script asserts are also marked `script`.\n\n**Script.** `checks/all_sylow_cyclic.py` builds every group as a multiplication table: $G(m, n, r)$ from the formula of the definition, the other groups as permutation groups, direct products or groups of affine maps. It asserts every concrete claim of the units marked `script`: the pair ($S_3$ and $F_{20}$: Sylow subgroups, $G'$, $G/G'$, the action of $b$ and $b^2$, normalisers and centralisers); the example on $S_4$ and $A_4$; the table of non-abelian Z-groups of order at most $30$ (all fifteen, their $m$, $n$, order of $r$, centre orders, the identification of the dihedral, dicyclic and product groups, and that $C_{24}$ and $G(3, 8, 2)$ are the only classes of order $24$); the witnesses and least-order checks of the six false statements (for orders $4$, $8$, $9$ and $12$ by computation; the orders $16$ and the completeness of the lists of groups of orders $8$ and $12$ rest on the cited theorems); and the answers to Exercises 1 (with the Sylow $2$-subgroups of the five groups that are not Z-groups and the commutators in $D_5$ and the dicyclic group), 2, 3 (the least $r$ of every class, literally), 4, 5, 7 and 11. The lists for orders $30$ and $42$ in Exercise 3 are checked as the classes of triples and by explicit isomorphisms with the named products.\n\nIt also asserts instances only, which do not earn the mark `script`: the lemma on coprime automorphisms for $p \\le 7$ and $p^e \\le 7^4$; the structure theorem, the in-or-out theorem and the converse on all $102$ isomorphism classes $(m, n, \\langle r \\rangle)$ with $mn \\le 60$, one triple from each (there are $115$ admissible triples), and on twelve Z-groups built otherwise; the isomorphism theorem by brute-force isomorphism tests on all pairs of admissible triples with $mn \\le 60$ that share $m$ and $n$ ($149$ tests: $34$ pairs of distinct triples and each of the $115$ triples with itself); Exercises 6, 8 and 9 on the same $102$ classes; Exercises 10(a) and 16 on the $68$ classes with $mn \\le 42$; Exercise 12 for $N \\le 3000$; and the formula of Exercise 15 for $pq$ with $p, q < 60$ and for all $667$ products $pqs$ of three distinct primes up to $4000$.\n\n### Attack round 1 (5 December 2026)\n\nThe attacker read the whole lesson: the front matter, the pair, the definition, the lemma, the six theorems and all their proofs (both proofs of the structure theorem and the comparison), the two examples, the six false statements, Exercises 1 to 16, the Techniques, the Connections and this record. It re-derived every proof and recomputed every concrete claim in its own scripts (every $G(m, n, r)$ of order at most $42$ by multiplication table, separated by an invariant; the table of order at most $30$; Exercises 2, 3 and 15; the least witnesses of the false statements; the criterion $\\gcd(N, \\varphi(N)) = 1$ for $N < 500$). It found no false statement, failing proof or wrong count, and raised nine objections: two *unclear* and seven *nits*. Eight were accepted and fixed; one (8) was rejected as mistaken. None is open.\n\n1. [[grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient]] (the comparison of the two proofs), nit: Proof B's computation of the derived subgroup was said to be \"used again in Exercise 8\", which computes no derived subgroup. *Fixed:* the paragraph now names the places that compute $G'$ this way: Step 5 of Proof A, the proof of the converse, and [[grp.extensions.false-converse-without-fixed-point-condition]].\n2. [[x.grp.extensions.all-sylow-cyclic.13]] (Where else), nit: the move \"$G/C_G(N)$ embeds in the abelian group $\\operatorname{Aut}(N)$, so $G'$ centralises $N$\" was said to begin the proof of the in-or-out theorem, which does not use it. *Fixed:* it now says that a related move, embedding $N_G(P)/C_G(P)$ in $\\operatorname{Aut}(P)$, bounds the order of an automorphism there.\n3. [[grp.extensions.eg-small-z-groups]], nit: for $N = 24$ the alternative \"non-cyclic Sylow $3$-subgroup\" is vacuous, and the deduction needs the structure theorem as well as the isomorphism theorem. *Fixed:* the sentence now cites both theorems and says only \"non-cyclic Sylow $2$-subgroup\", with the reason that a Sylow $3$-subgroup has order $3$. The script now asserts that order $24$ has exactly two classes.\n4. Front matter, nit: the reason for `grp.classification.order-12` said three false statements use the groups of order $12$; two do. *Fixed:* \"Two\", with the two named.\n5. Check record, nit: \"all 102 triples with $mn \\le 60$\" counted classes, not triples ($115$ admissible triples, $102$ classes). *Fixed:* the record and the script's output now say \"isomorphism classes, one triple from each\" wherever the script iterates over classes, and give the number of pairs for the isomorphism test, which does iterate over all admissible triples.\n6. [[x.grp.extensions.all-sylow-cyclic.01]] (solution) and [[grp.extensions.false-in-or-out-without-cyclic]], unclear: $r$, the exponent of the lesson, was also used for a rotation of $D_6$ and of $D_4$. *Fixed:* the rotations are now $\\rho$, introduced in each unit with the reflection $s$.\n7. [[x.grp.extensions.all-sylow-cyclic.05]] (a) and (b), [[x.grp.extensions.all-sylow-cyclic.06]] and [[x.grp.extensions.all-sylow-cyclic.09]], unclear: \"the Sylow $p$-subgroup is normal\" presupposes there is only one. *Fixed:* the statements now say \"a Sylow $p$-subgroup of $G$ is normal\" (Exercise 5) or \"$G$ has a normal Sylow $q$-subgroup\" (Exercises 6 and 9), and the solutions of 5(b) and 9 are worded to match. The verdicts are unchanged.\n8. [[x.grp.extensions.all-sylow-cyclic.16]] (solution), nit: \"$K = x B_2 x^{-1}$ for some $x \\in A$\" was said to need a line if part 2 of [[grp.extensions.schur-zassenhaus-abelian-kernel]] gives conjugacy only by an element of $L$. *Rejected:* part 2 of that theorem states that any two complements are conjugate by an element of the kernel, here $A$, so $x \\in A$ is what it gives. A parenthesis now says so.\n9. [[x.grp.extensions.all-sylow-cyclic.13]] (solution), nit: \"Line X is false\" is loose, since its inference is valid and only its premise, that $G'$ is central, is false. *Fixed:* the solution now says that line X rests on that false premise.\n\nWhile answering the round, the fixer also found that the script checked the formula of Exercise 15 only for products $pqs$ with all three primes below $60$, so \"every product of three primes up to $4000$\" was not true of it (for instance $2 \\cdot 3 \\cdot 61 = 366$ was missed). The script now runs over all $667$ such products. The technique [[tech.fixed-point-free-action-makes-commutators]], now proposed by the cluster, is named where the lesson makes that move: Part 3 of the lemma, Case $N_G(P) \\ne C_G(P)$ of the proof of the in-or-out theorem, and (v) of Proof B, and it has its own paragraph under Techniques.\n\nChanged after round 1: [[grp.extensions.coprime-automorphism-of-cyclic-p-group.proof-kernel-of-reduction-is-a-p-group]] (one sentence naming the technique, end of Part 3); [[grp.extensions.cyclic-sylow-in-or-out-of-derived.proof-coprime-automorphisms-of-a-cyclic-p-group]] (the same, at the end of Case $N \\ne C$); [[grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient]] ((v) and the comparison paragraph); [[grp.extensions.eg-small-z-groups]]; [[grp.extensions.false-in-or-out-without-cyclic]]; Exercises 1, 5, 6, 9, 13 and 16 ([[x.grp.extensions.all-sylow-cyclic.01]], [[x.grp.extensions.all-sylow-cyclic.05]], [[x.grp.extensions.all-sylow-cyclic.06]], [[x.grp.extensions.all-sylow-cyclic.09]], [[x.grp.extensions.all-sylow-cyclic.13]], [[x.grp.extensions.all-sylow-cyclic.16]]); the front matter (one reason, the technique list, the attack record); the Techniques section (a new paragraph and the one on comparing sizes); and this record."
+    }
+  ],
+  "units": [
+    "grp.extensions.pair-s3-and-f20",
+    "grp.extensions.metacyclic-group",
+    "grp.extensions.coprime-automorphism-of-cyclic-p-group",
+    "grp.extensions.z-group-is-solvable",
+    "grp.extensions.cyclic-sylow-in-or-out-of-derived",
+    "grp.extensions.all-sylow-cyclic",
+    "grp.extensions.z-group-converse",
+    "grp.extensions.z-group-isomorphism",
+    "grp.extensions.cyclic-numbers",
+    "grp.extensions.coprime-automorphism-of-cyclic-p-group.proof-kernel-of-reduction-is-a-p-group",
+    "grp.extensions.z-group-is-solvable.proof-normal-complement-for-the-smallest-prime",
+    "grp.extensions.cyclic-sylow-in-or-out-of-derived.proof-coprime-automorphisms-of-a-cyclic-p-group",
+    "grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived",
+    "grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient",
+    "grp.extensions.z-group-converse.proof-compute-the-derived-subgroup",
+    "grp.extensions.z-group-isomorphism.proof-change-the-generator-of-the-complement",
+    "grp.extensions.cyclic-numbers.proof-read-off-the-structure-theorem",
+    "grp.extensions.eg-in-or-out-in-s4-and-a4",
+    "grp.extensions.eg-small-z-groups",
+    "grp.extensions.false-cyclic-derived-and-quotient-suffice",
+    "grp.extensions.false-abelian-sylows-mean-solvable",
+    "grp.extensions.false-m-and-n-determine-the-group",
+    "grp.extensions.false-in-or-out-without-cyclic",
+    "grp.extensions.false-every-abelian-subgroup-cyclic-suffices",
+    "grp.extensions.false-converse-without-fixed-point-condition",
+    "x.grp.extensions.all-sylow-cyclic.01",
+    "x.grp.extensions.all-sylow-cyclic.02",
+    "x.grp.extensions.all-sylow-cyclic.03",
+    "x.grp.extensions.all-sylow-cyclic.04",
+    "x.grp.extensions.all-sylow-cyclic.05",
+    "x.grp.extensions.all-sylow-cyclic.06",
+    "x.grp.extensions.all-sylow-cyclic.07",
+    "x.grp.extensions.all-sylow-cyclic.08",
+    "x.grp.extensions.all-sylow-cyclic.09",
+    "x.grp.extensions.all-sylow-cyclic.10",
+    "x.grp.extensions.all-sylow-cyclic.11",
+    "x.grp.extensions.all-sylow-cyclic.12",
+    "x.grp.extensions.all-sylow-cyclic.13",
+    "x.grp.extensions.all-sylow-cyclic.14",
+    "x.grp.extensions.all-sylow-cyclic.15",
+    "x.grp.extensions.all-sylow-cyclic.16"
+  ]
+}

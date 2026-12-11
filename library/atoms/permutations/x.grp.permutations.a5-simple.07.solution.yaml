@@ -1,0 +1,33 @@
+id: x.grp.permutations.a5-simple.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Suppose $K \le A_5$ had order $30$. Its index is $60 / 30 = 2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). So $K$ would be a normal subgroup of $A_5$ other than $\lbrace e \rbrace$ and $A_5$, contradicting [[grp.permutations.a5-simple]]. $\blacksquare$
+
+  (b) Let $f : A_5 \to H$ be a homomorphism and let $K$ be its kernel. $K$ is a normal subgroup of $A_5$ ([[grp.homs.kernel-normal]]), so $K = \lbrace e \rbrace$ or $K = A_5$. If $K = \lbrace e \rbrace$, then $f$ is injective ([[grp.homs.injective-iff-trivial-kernel]]), so the $60$ elements of $A_5$ have $60$ different images in $H$; that is impossible, because $H$ has fewer than $60$ elements. So $K = A_5$: every element is sent to the identity. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 665
+  last: 681
+solves: x.grp.permutations.a5-simple.07
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]] for (b). Part (a) applies the theorem directly.'
+references:
+- grp.cosets.index-two-normal
+- grp.homs.homs-from-simple
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.kernel-normal
+- grp.permutations.a5-simple
+- grp.permutations.an-has-no-subgroup-of-index-two
+- grp.permutations.small-index-in-an
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]] for (b). Part (a) applies the theorem directly.'
+  related_uses:
+  - Part (a) is a case of [[grp.permutations.an-has-no-subgroup-of-index-two]], proved there without simplicity.
+    Part (b), applied to the homomorphism that a subgroup of index $m$ gives into $S_m$, is how [[grp.permutations.small-index-in-an]]
+    shows that $A_5$ has no subgroup of index $2$, $3$ or $4$. The general statement about simple groups
+    is [[grp.homs.homs-from-simple]].

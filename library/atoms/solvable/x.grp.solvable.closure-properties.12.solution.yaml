@@ -1,0 +1,34 @@
+id: x.grp.solvable.closure-properties.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *Only if.* Let $G$ be solvable and $N \ne G$ normal. Then $Q = G/N$ is solvable (part 2 of [[grp.solvable.closure-properties]]) and not trivial. Let $d = \operatorname{dl}(Q) \ge 1$. The term $A = Q^{(d-1)}$ is not trivial, by the choice of $d$, and abelian, because $A' = Q^{(d)} = 1$. And $A$ is normal in $Q$, because conjugation by any element $g$ of $Q$ carries commutators to commutators, $g[x,y]g^{-1} = [gxg^{-1}, gyg^{-1}]$, and so, by induction on $i$, carries each term $Q^{(i)}$ of the derived series to itself.
+
+  *If.* By strong induction on $|G|$. If $G$ is trivial it is solvable. Otherwise, take $N = 1$: the hypothesis gives a non-trivial abelian normal subgroup $A$ of $G$. The quotient $G/A$ is smaller than $G$ and satisfies the hypothesis: by the correspondence theorem a normal subgroup of $G/A$ other than $G/A$ itself has the form $M/A$ with $A \le M \trianglelefteq G$ and $M \ne G$, and $(G/A)/(M/A) \cong G/M$ by the third isomorphism theorem ([[grp.homs.third-isomorphism]]), which has a non-trivial abelian normal subgroup; an isomorphism carries it to one of $(G/A)/(M/A)$. By induction $G/A$ is solvable, and $A$ is abelian, so $G$ is solvable by part 3 of [[grp.solvable.closure-properties]]. $\blacksquare$
+
+  The condition on all quotients is needed, not only on $G$ itself: $C_2 \times A_5$ has the non-trivial abelian normal subgroup $C_2 \times 1$ and is not solvable; its quotient $A_5$ has no non-trivial abelian normal subgroup.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 645
+  last: 662
+solves: x.grp.solvable.closure-properties.12
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.induct-on-the-order]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.homs.third-isomorphism
+- grp.solvable.closure-properties
+- grp.solvable.hall-existence
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.induct-on-the-order
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - Taking a minimal normal subgroup in place of $A$ gives the setting of [[grp.solvable.minimal-normal-elementary-abelian]];
+    inducting on the order through a normal subgroup and its quotient is also how [[grp.solvable.hall-existence]]
+    is proved.

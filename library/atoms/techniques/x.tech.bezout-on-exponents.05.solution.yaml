@@ -1,0 +1,39 @@
+id: x.tech.bezout-on-exponents.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A homomorphism out of a cyclic group is fixed by the image of a generator, so the first count is a count of candidates. In the second, $12$ and $35$ are coprime, which is a cue for a coprimality argument; but what is to be shown is that a subgroup (the image) is $\lbrace 0 \rbrace$, and orders of subgroups settle that in one line.
+
+  **Answer.** $6$ and $1$.
+
+  (a) A homomorphism $f$ is fixed by $x = f(1)$, and $12x = f(12 \cdot 1) = f(0) = 0$ in $\mathbb{Z}/18$. Conversely, if $12x \equiv 0 \pmod{18}$ then $k \mapsto kx$ is a well-defined homomorphism $\mathbb{Z}/12 \to \mathbb{Z}/18$ ([[grp.homs.homs-from-cyclic]]). Now $18 \mid 12x$ exactly when $3 \mid 2x$, that is, when $3 \mid x$: the six classes $0, 3, 6, 9, 12, 15$.
+
+  (b) The image of a homomorphism $\mathbb{Z}/12 \to \mathbb{Z}/35$ is isomorphic to a quotient of $\mathbb{Z}/12$ ([[grp.homs.first-isomorphism]]), so its order divides $12$; it is a subgroup of $\mathbb{Z}/35$, so its order divides $35$ ([[grp.cosets.lagrange]]). It divides $\gcd(12, 35) = 1$, so only the zero map exists. The move of this lesson also works, element by element ($35 y = 12 y = 0$ and $1 = 3 \cdot 12 - 35$ give $y = 0$), but it is the longer road.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 331
+  last: 350
+solves: x.tech.bezout-on-exponents.05
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]]
+    in (b).'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]]
+    in (b).'
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.homs-between-cyclic
+- grp.homs.homs-from-cyclic
+- grp.products.coprime-normal-subgroups
+- grp.sylow.order-pq
+- tech.pin-down-a-map-by-generator-images
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (b).'
+  related_uses:
+  - '[[grp.homs.homs-between-cyclic]] gives $\gcd(m, n)$ homomorphisms $\mathbb{Z}/m \to \mathbb{Z}/n$
+    in general; [[grp.products.coprime-normal-subgroups]] and [[grp.sylow.order-pq]] use the same squeeze.'

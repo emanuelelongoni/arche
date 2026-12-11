@@ -1,0 +1,26 @@
+id: grp.products.holomorph-of-cyclic
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the holomorph of a cyclic group).** Let $n \ge 1$.
+
+  1. Inside $\mathrm{Sym}(\mathbb{Z}/n)$, the holomorph of $\mathbb{Z}/n$ is the group of maps
+
+  $$f_{a,b} : x \mapsto ax + b, \qquad a \in (\mathbb{Z}/n)^\times,\ b \in \mathbb{Z}/n ,$$
+
+  with $f_{a,b}\, f_{c,d} = f_{ac,\ ad + b}$. The isomorphism $\Theta$ sends the pair $(b, m_a)$, where $m_a$ is multiplication by $a$, to $f_{a,b}$. So $|\operatorname{Hol}(C_n)| = n\,\varphi(n)$, where $\varphi(n)$ is the number of units modulo $n$.
+
+  2. If $n = p$ is prime, $\operatorname{Hol}(C_p)$ is the affine group $\operatorname{Aff}(\mathbb{F}_p)$ of [[grp.products.affine-group]], of order $p(p-1)$.
+
+  3. Let $c = (1\ 2\ \dots\ n) \in S_n$. Label the point $i$ by the residue of $i$ modulo $n$. Then the normaliser of $\langle c \rangle$ in $S_n$ is the group of the maps $x \mapsto ax + b$ on the labels. It has order $n\,\varphi(n)$, and it is isomorphic to $\operatorname{Hol}(C_n)$.
+
+  For composite $n$ the ring $\mathbb{Z}/n$ is not a field, and the statements about fixed points and conjugacy classes of $\operatorname{Aff}(F)$ in [[grp.products.affine-group-classes]] do not carry over ([[grp.products.false-affine-fixed-point-over-rings]]).
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 276
+  last: 290
+references:
+- grp.products.affine-group
+- grp.products.affine-group-classes
+- grp.products.false-affine-fixed-point-over-rings

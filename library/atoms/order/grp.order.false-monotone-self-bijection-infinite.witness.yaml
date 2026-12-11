@@ -1,0 +1,16 @@
+id: grp.order.false-monotone-self-bijection-infinite.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Order $\mathbb{Z}$ by: $m \preccurlyeq n$ iff $m = n$ or $0 \le m \le n$. So the non-negative integers form a chain in their usual order, and each negative integer is comparable only with itself. This is a partial order: reflexive by the first clause; antisymmetric, because $0 \le m \le n$ and $0 \le n \le m$ give $m = n$; transitive, because if both relations are strict then $0 \le m \le n \le k$, and otherwise one of them is an equality. Let $f(n) = n + 1$, a bijection of $\mathbb{Z}$. It preserves the order: if $m \preccurlyeq n$ with $m \ne n$, then $0 \le m \le n$, so $0 \le m + 1 \le n + 1$ and $m + 1 \preccurlyeq n + 1$. Its inverse does not: $0 \preccurlyeq 1$, but $f^{-1}(0) = -1$ and $f^{-1}(1) = 0$, and $-1 \not\preccurlyeq 0$ because $-1$ is negative.
+
+  *Where the argument fails.* Proof A of [[grp.order.finite-monotone-bijection]] needs $f$ to have finite order, and here $f^k(0) = k \ne 0$ for every $k \ge 1$. Proof B needs the map $(x, y) \mapsto (f(x), f(y))$ on comparable pairs to be onto, and here it misses $(0, 1)$, whose only preimage pair $(-1, 0)$ is not comparable. This is [[tech.drop-a-hypothesis]] applied to finiteness.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 445
+  last: 453
+refutes: grp.order.false-monotone-self-bijection-infinite
+references:
+- grp.order.finite-monotone-bijection
+- tech.drop-a-hypothesis

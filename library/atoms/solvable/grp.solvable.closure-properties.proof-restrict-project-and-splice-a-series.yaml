@@ -1,0 +1,61 @@
+id: grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the closure theorem: intersect, project and splice an abelian series.**
+
+  *Idea.* Work with any abelian series, not the derived series. Intersecting its terms with a subgroup gives factors that are subgroups of the old factors; taking images gives factors that are quotients of the old factors; and a series of $G/N$, lifted to $G$, followed by a series of $N$, is a series of $G$. These are the operations of the two cases at the start of the lesson.
+
+  *Part 1.* Let $G = G_0 \ge G_1 \ge \dots \ge G_n = 1$ be an abelian series and let $H \le G$. Put $H_i = H \cap G_i$. Then $H_0 = H$, $H_n = 1$, and $H_{i+1} = H_i \cap G_{i+1}$ because $G_{i+1} \le G_i$. Since $G_{i+1} \trianglelefteq G_i$ and $H_i \le G_i$, the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applied inside $G_i$ says that $H_i \cap G_{i+1}$ is normal in $H_i$ and that
+
+  $$H_i / H_{i+1} = H_i/(H_i \cap G_{i+1}) \ \cong\ H_i G_{i+1}/G_{i+1} \ \le\ G_i/G_{i+1} .$$
+
+  A subgroup of an abelian group is abelian, so $H = H_0 \ge H_1 \ge \dots \ge H_n = 1$ is an abelian series of $H$ of length $n$.
+
+  *Part 2.* Let $f : G \to K$ be a homomorphism and put $L_i = f(G_i)$. Then $L_0 = f(G)$ and $L_n = 1$. The subgroup $L_{i+1}$ is normal in $L_i$: an element of $L_i$ is $f(g)$ with $g \in G_i$, an element of $L_{i+1}$ is $f(x)$ with $x \in G_{i+1}$, and $f(g)f(x)f(g)^{-1} = f(gxg^{-1})$ with $gxg^{-1} \in G_{i+1}$ because $G_{i+1} \trianglelefteq G_i$. The map $G_i \to L_i/L_{i+1}$, $g \mapsto f(g)L_{i+1}$, is a homomorphism onto $L_i/L_{i+1}$ whose kernel contains $G_{i+1}$, so it induces a homomorphism from $G_i/G_{i+1}$ onto $L_i/L_{i+1}$ ([[grp.homs.quotient-universal-property]]). The image of an abelian group under a homomorphism is abelian, so $f(G) = L_0 \ge L_1 \ge \dots \ge L_n = 1$ is an abelian series of $f(G)$ of length $n$.
+
+  *Part 3.* Let $G/N = Q_0 \ge Q_1 \ge \dots \ge Q_m = 1$ and $N = N_0 \ge N_1 \ge \dots \ge N_k = 1$ be abelian series. By the correspondence theorem ([[grp.homs.correspondence]]) each $Q_j$ is $G_j/N$ for exactly one subgroup $G_j$ with $N \le G_j \le G$; here $G_0 = G$ and $G_m = N$, since $Q_m$ is the trivial subgroup $N/N$. Applied to the group $G_j$ and its normal subgroup $N$, the correspondence theorem also says that $G_{j+1}/N \trianglelefteq G_j/N$ holds exactly when $G_{j+1} \trianglelefteq G_j$, so each $G_{j+1}$ is normal in $G_j$. By the third isomorphism theorem ([[grp.homs.third-isomorphism]]),
+
+  $$G_j/G_{j+1} \ \cong\ (G_j/N)/(G_{j+1}/N) = Q_j/Q_{j+1},$$
+
+  which is abelian. So
+
+  $$G = G_0 \ \ge\ G_1 \ \ge\ \dots \ \ge\ G_m = N = N_0 \ \ge\ N_1 \ \ge\ \dots \ \ge\ N_k = 1$$
+
+  is an abelian series of $G$ of length $m + k$.
+
+  *Derived lengths.* Take the old series to be derived series, of lengths $\operatorname{dl}(G)$ in parts 1 and 2 and $\operatorname{dl}(G/N)$ and $\operatorname{dl}(N)$ in part 3. The new series have lengths $\operatorname{dl}(G)$, $\operatorname{dl}(G)$ and $\operatorname{dl}(G/N) + \operatorname{dl}(N)$, and by (F2) of the introduction a group with an abelian series of length $n$ has derived length at most $n$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 198
+  last: 231
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+legacy_target: grp.solvable.closure-properties
+references:
+- grp.homs.correspondence
+- grp.homs.quotient-universal-property
+- grp.homs.second-isomorphism
+- grp.homs.third-isomorphism
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+  packaging:
+  - 'Direct: an explicit series is built in each part.'

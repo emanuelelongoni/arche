@@ -1,0 +1,32 @@
+id: x.grp.foundations.generated-subgroup.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Write $u = (a, b)$, $v = (c, d)$ and $\Delta = ad - bc$. The group is abelian, so $\langle u, v \rangle = \lbrace mu + nv : m, n \in \mathbb{Z} \rbrace$ ([[grp.foundations.generated-by-commuting]]), and $\langle u, v \rangle = \mathbb{Z}^2$ if and only if it contains $(1, 0)$ and $(0, 1)$, since these generate $\mathbb{Z}^2$ (every pair $(x, y)$ is $x(1,0) + y(0,1)$; then apply part 1 of [[grp.foundations.check-on-generators]]).
+
+  *If $\Delta = \pm 1$.* Take $m = d/\Delta$ and $n = -b/\Delta$, integers because $\Delta = \pm 1$. Then $mu + nv = \big( (ad - bc)/\Delta,\ (db - bd)/\Delta \big) = (1, 0)$. Take $m = -c/\Delta$ and $n = a/\Delta$. Then $mu + nv = \big( (-ca + ac)/\Delta,\ (-cb + ad)/\Delta \big) = (0, 1)$. So $u, v$ generate $\mathbb{Z}^2$.
+
+  *If $u, v$ generate.* Then $(1, 0) = m_1 u + n_1 v$ and $(0, 1) = m_2 u + n_2 v$ for some integers. In terms of matrices,
+
+  $$\begin{pmatrix} m_1 & n_1 \\ m_2 & n_2 \end{pmatrix} \begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} ,$$
+
+  since the rows of the product are $m_1 u + n_1 v$ and $m_2 u + n_2 v$. The determinant of a product is the product of the determinants, so $(m_1 n_2 - n_1 m_2)\,\Delta = 1$. Both factors are integers, so $\Delta = \pm 1$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 831
+  last: 852
+solves: x.grp.foundations.generated-subgroup.15
+techniques: []
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.generated-by-commuting
+- grp.free.automorphisms-onto-gln-z
+- grp.free.false-index-formula-for-free-abelian-groups
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces generation to producing two known generators and then
+    uses the multiplicativity of the determinant.
+  related_uses:
+  - Exercise 20, where the same matrices act by row operations; [[grp.free.automorphisms-onto-gln-z]];
+    the bases of a free abelian group in [[grp.free.false-index-formula-for-free-abelian-groups]].

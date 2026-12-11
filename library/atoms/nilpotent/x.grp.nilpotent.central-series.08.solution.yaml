@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.central-series.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Induct on $i$. For $i = 1$, $H \le G$. If $\gamma_i(H) \le \gamma_i(G)$ then, by (C5) with $\gamma_i(H) \le \gamma_i(G)$ in the first argument and $H \le G$ in the second, $\gamma_{i+1}(H) = [\gamma_i(H), H] \le [\gamma_i(G), G] = \gamma_{i+1}(G)$.
+
+  (b) Induct on $i$. For $i = 0$ both sides are trivial. Suppose $Z_i(G) \cap H \le Z_i(H)$, and let $x \in Z_{i+1}(G) \cap H$ and $h \in H$. Then $[x, h] \in Z_i(G)$ by the element criterion in $G$, and $[x, h] \in H$ because $x, h \in H$. So $[x, h] \in Z_i(G) \cap H \le Z_i(H)$. This holds for every $h \in H$, so $x \in Z_{i+1}(H)$ by the element criterion in $H$.
+
+  (c) $G = D_4$, $H = \langle r \rangle$: $Z(G) \cap H = \langle r^2 \rangle$, while $H$ is abelian, so $Z(H) = H$.
+
+  (d) By (b) with $i = c$, $H = Z_c(G) \cap H \le Z_c(H)$. Alternatively, by statement 2 of [[grp.nilpotent.central-series]], $\gamma_{c+1}(G) = 1$, so $\gamma_{c+1}(H) = 1$ by (a), and $Z_c(H) = H$ by the same statement. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 612
+  last: 636
+solves: x.grp.nilpotent.central-series.08
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]].'
+references:
+- grp.nilpotent.central-series
+- grp.nilpotent.closure-properties
+- grp.solvable.closure-properties
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]].'
+  related_uses:
+  - Part (d) is the subgroup half of [[grp.nilpotent.closure-properties]]. Restricting a series to a subgroup
+    is also how [[grp.solvable.closure-properties]] passes solvability to subgroups.

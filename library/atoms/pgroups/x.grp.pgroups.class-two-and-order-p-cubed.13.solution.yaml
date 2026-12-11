@@ -1,0 +1,30 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** For odd $p$: exactly when $n \equiv 0$ or $1 \pmod p$. For $p = 2$: exactly when $n \equiv 0$ or $1 \pmod 4$.
+
+  By part 4 of [[grp.pgroups.class-two-identities]], $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$ for every integer $n$. So $x \mapsto x^n$ is a homomorphism exactly when $[y, x]^{n(n-1)/2} = e$ for all $x, y$. The commutators lie in $G' = Z(G)$, of order $p$, and some commutator is not $e$, so this holds exactly when $p$ divides $n(n-1)/2$.
+
+  For odd $p$, $2$ is invertible modulo $p$, so $p \mid n(n-1)/2$ exactly when $p \mid n(n-1)$, that is when $p \mid n$ or $p \mid n - 1$. For $p = 2$, $n(n-1)/2$ is even exactly when $4 \mid n(n-1)$; one of $n$, $n - 1$ is odd, so this means $4 \mid n$ or $4 \mid n - 1$.
+
+  For $D_4$, of exponent $4$: $n = 0$ and $n = 1$ give the trivial and the identity map, and $n = 2, 3$ fail; for instance $(s \cdot sr)^3 = r^3$ while $s^3 (sr)^3 = s \cdot sr = r$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 717
+  last: 736
+solves: x.grp.pgroups.class-two-and-order-p-cubed.13
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.p-th-power-map-class-two
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - Exercise 5 is the case $n = p$; [[grp.pgroups.p-th-power-map-class-two]]; for groups of class two
+    in general the same computation gives an endomorphism whenever the exponent of $G'$ divides $n(n-1)/2$.

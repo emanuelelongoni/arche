@@ -1,0 +1,20 @@
+id: grp.linear.normal-subgroups-of-sl-and-gl
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (normal subgroups of $SL_n(F)$, $GL_n(F)$ and $PGL_n(F)$).** Let $n \ge 2$ and suppose $(n, F)$ is not exceptional.
+
+  1. A normal subgroup of $SL_n(F)$ is either contained in the centre $Z(SL_n(F))$ or equal to $SL_n(F)$.
+  2. A normal subgroup of $GL_n(F)$ is either contained in the centre $Z(GL_n(F))$ or contains $SL_n(F)$.
+  3. Conversely, every subgroup of $Z(GL_n(F))$ is normal in $GL_n(F)$, and the subgroups of $GL_n(F)$ that contain $SL_n(F)$ are exactly the groups $\lbrace g : \det g \in D \rbrace$ for $D$ a subgroup of $F^\ast$; all of them are normal, and different $D$ give different subgroups. No subgroup is of both kinds.
+  4. A normal subgroup of $PGL_n(F)$ is either trivial or contains $\pi(SL_n(F))$. So $PGL_n(F)$ is simple exactly when every element of $F^\ast$ is an $n$-th power.
+  5. Over $\mathbb{F}_q$, writing $\tau(m)$ for the number of positive divisors of $m$: $SL_n(\mathbb{F}_q)$ has exactly $\tau(\gcd(n, q - 1)) + 1$ normal subgroups, $GL_n(\mathbb{F}_q)$ has exactly $2\tau(q - 1)$, and $PGL_n(\mathbb{F}_q)$ has exactly $\tau(\gcd(n, q-1)) + 1$. In particular $SL_n(\mathbb{F}_q)$ is simple exactly when $\gcd(n, q - 1) = 1$, and so is $PGL_n(\mathbb{F}_q)$.
+
+  In the exceptional cases statements 1, 2 and 4 are false ([[grp.linear.false-normal-subgroups-of-gl-in-exceptional-case]]); statement 3 holds for every $n \ge 2$ and every $F$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 247
+  last: 257
+references:
+- grp.linear.false-normal-subgroups-of-gl-in-exceptional-case

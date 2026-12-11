@@ -1,0 +1,15 @@
+id: grp.nilpotent.eg-central-automorphisms-of-small-groups
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (central automorphisms of small groups).**
+
+  - *$D_4$ and $Q_8$.* In each, $G/Z(G)$ has order $4$, hence is abelian, so $G' \le Z(G)$, and $G'$ is not trivial because $G$ is not abelian; with $|Z(G)| = 2$ this gives $G' = Z(G)$ and $G/G' \cong V_4$. So $\mathrm{Hom}(G/G', Z(G)) = \mathrm{Hom}(V_4, C_2)$ has $4$ elements. For each such $f$ and the central involution $z$ (which is $r^2$ in $D_4$ and $-1 = i^2$ in $Q_8$), $f(z) = f(r)^2 = e$ or $f(z) = f(i)^2 = e$, which is not $z^{-1} = z$; so all $4$ give automorphisms and $\lvert \mathrm{Aut}_c(G) \rvert = 4$. The inner automorphisms are central here, since $x^{-1} c_g(x) = x^{-1} g x g^{-1} = [x, g^{-1}] \in G' \le Z(G)$, and $|\mathrm{Inn}(G)| = |G/Z(G)| = 4$. So $\mathrm{Aut}_c(G) = \mathrm{Inn}(G)$.
+  - *Abelian groups.* If $G$ is abelian then $Z(G) = G$ and every automorphism is central. For $G = C_p \times C_p$ that is all of $GL_2(\mathbb{F}_p)$, of order $(p^2 - 1)(p^2 - p)$: $6$ for $p = 2$ and $48$ for $p = 3$. The map $a \mapsto f_a$, here $a \mapsto a - 1$ in additive notation, is injective but far from onto: $\mathrm{Hom}(G, G)$ has $p^4$ elements, $16$ and $81$, and $f$ lies in the image exactly when $1 + f$ is invertible.
+  - *Groups with trivial centre.* If $Z(G) = 1$ the only central automorphism is the identity. For $S_3$ the six automorphisms are inner and only $c_e$ commutes with all of them.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 419
+  last: 425
+references: []

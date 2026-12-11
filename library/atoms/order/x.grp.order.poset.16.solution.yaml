@@ -1,0 +1,30 @@
+id: x.grp.order.poset.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $n + 1$ and $2^n$. (b) $10$.
+
+  (a) In a chain $x_1 < x_2 < \cdots < x_n$, a down-set containing $x_k$ contains $x_1, \dots, x_k$, so a down-set is $\lbrace x_1, \dots, x_k \rbrace$ for some $k$ from $0$ to $n$; these are $n + 1$ different down-sets. In an antichain no element is below another, so every subset is a down-set: $2^n$.
+
+  (b) A non-empty down-set $D$ of a finite poset is the union of the principal down-sets of its maximal elements, which form an antichain (Exercise 4(a)), and every antichain arises from exactly one down-set in this way, as its set of maximal elements. (Every element of $D$ lies below a maximal element of $D$ by [[grp.order.finite-poset-has-maximal]].) So the down-sets correspond to the antichains, the empty down-set to the empty antichain. The antichains of the divisors of $12$ are: the empty set; the six single elements; the incomparable pairs $\lbrace 2, 3 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 4, 6 \rbrace$; and no triple, since each of the three pairs inside a triple would have to be in this list, and no three elements have that. That is $1 + 6 + 3 = 10$.
+
+  (c) If $d \mid x \mid n$ then $x/d$ is a positive integer dividing $n/d$. If $e \mid n/d$ then $de \mid n$ and $d \mid de$, so $de \in [d, n]$ and $de/d = e$; and $x/d = y/d$ forces $x = y$. So the map is a bijection. For $x, y \in [d, n]$, $y = xk$ if and only if $y/d = (x/d) k$, so $x \mid y$ if and only if $x/d \mid y/d$. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 876
+  last: 897
+solves: x.grp.order.poset.16
+techniques: []
+references:
+- grp.homs.correspondence
+- grp.order.down-set-embedding
+- grp.order.finite-poset-has-maximal
+annotations:
+  technique_note:
+  - None from the registry. Part (b) turns down-sets into antichains and lists the antichains; (c) checks
+    a bijection and the order in both directions.
+  related_uses:
+  - 'For subgroups, (c) is the correspondence theorem for cyclic groups: the subgroups of $C_n$ containing
+    the subgroup of order $d$ match the subgroups of a cyclic group of order $n/d$ ([[grp.homs.correspondence]]).
+    Principal down-sets give [[grp.order.down-set-embedding]].'

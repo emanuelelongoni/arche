@@ -1,0 +1,17 @@
+id: grp.series.false-grid-refinements-have-no-repetitions.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  In $\mathbb{Z}/6$ take $\mathcal{H} : \mathbb{Z}/6 > \langle 3 \rangle > 0$ and $\mathcal{K} : \mathbb{Z}/6 > \langle 2 \rangle > 0$, where $\langle 3 \rangle = \lbrace 0, 3 \rbrace$ and $\langle 2 \rangle = \lbrace 0, 2, 4 \rbrace$. Then $H_{0,0} = \mathbb{Z}/6$ and $H_{0,1} = \langle 3 \rangle + (\mathbb{Z}/6 \cap \langle 2 \rangle) = \langle 3 \rangle + \langle 2 \rangle = \mathbb{Z}/6$, a repetition. In full, $\mathcal{H}^\ast$ is $\mathbb{Z}/6 \ge \mathbb{Z}/6 \ge \langle 3 \rangle \ge 0 \ge 0$ and $\mathcal{K}^\ast$ is $\mathbb{Z}/6 \ge \mathbb{Z}/6 \ge \langle 2 \rangle \ge 0 \ge 0$.
+
+  The least order of a witness is $4$. In a group of order $2$ or $3$ the only series without repetition is $G > 1$, and its grid against itself is itself. In $C_4$ and in $V_4$, every pair of series without repetition of length $2$ gives repeated terms on both sides; for instance in $V_4$ the series through $\langle a \rangle$ and through $\langle b \rangle$ give $V_4 \ge V_4 \ge \langle a \rangle \ge 1 \ge 1$.
+
+  *Where the argument fails.* The grid refinements have length $mn$, but in a finite group the orders of the factors multiply to $|G|$ ([[grp.series.order-from-factors]]), so there are at most as many non-trivial factors as prime factors of $|G|$, counted with multiplicity. Here $mn = 4$ and $|G| = 6$ has two prime factors, so at least two factors must be trivial. Part 2 of the theorem deletes them.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 423
+  last: 433
+refutes: grp.series.false-grid-refinements-have-no-repetitions
+references:
+- grp.series.order-from-factors

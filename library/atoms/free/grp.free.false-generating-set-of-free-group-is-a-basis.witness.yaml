@@ -1,0 +1,17 @@
+id: grp.free.false-generating-set-of-free-group-is-a-basis.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $G = F(a) \cong \mathbb{Z}$ and the set $\lbrace a^2, a^3 \rbrace$. It generates $G$, since $a = a^3 (a^2)^{-1}$; and it is a minimal generating set, since $\langle a^2 \rangle$ and $\langle a^3 \rangle$ do not contain $a$. But with symbols $s$, $t$ for $a^2$, $a^3$, the word $s^3 t^{-2}$ is reduced and non-empty, and its value is $a^6 a^{-6} = e$.
+
+  *Where it fails.* In the basis criterion [[grp.free.basis-criterion]], generation gives that $\mathrm{ev} \colon F(s, t) \to F(a)$ is onto, but nothing makes it injective. A free group on a set of two elements is not even isomorphic to one on a single element ([[grp.free.rank]]), so no generating set of $F(a)$ with two elements can be a basis. For a free group of finite rank $n$, a generating set with exactly $n$ elements is a basis ([[grp.free.hopfian]]); the statement fails as soon as the set has the wrong size.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 437
+  last: 445
+refutes: grp.free.false-generating-set-of-free-group-is-a-basis
+references:
+- grp.free.basis-criterion
+- grp.free.hopfian
+- grp.free.rank

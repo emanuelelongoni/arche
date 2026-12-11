@@ -1,0 +1,37 @@
+id: grp.nilpotent.stability-group-coprime.proof-induct-on-the-length-and-take-powers
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the coprime theorem: the powers of $a$ move $x$ along a cyclic progression.**
+
+  *Idea.* If $a$ fixes $G_{i+1}$ elementwise and $x \in G_i$, then $a(x) = xz$ with $z \in G_{i+1}$ fixed by $a$, so $a^k(x) = x z^k$. Taking $k = m$ gives $z^m = e$, and the hypothesis on orders forces $z = e$.
+
+  *Part 1.* We show that $a$ fixes every element of $G_i$, by induction on $n - i$. For $i = n$ there is nothing to show. Let $i < n$, suppose $a$ fixes $G_{i+1}$ elementwise, and let $x \in G_i$. Put $z = x^{-1} a(x)$; it lies in $G_{i+1}$, so $a(z) = z$. By induction on $k \ge 1$,
+
+  $$a^k(x) = x z^k :$$
+
+  for $k = 1$ this is the definition of $z$, and $a^{k+1}(x) = a(x z^k) = a(x)\, a(z)^k = x z \cdot z^k$. With $k = m$, $x = a^m(x) = x z^m$, so $z^m = e$. The order of $z$ divides $m$, so by hypothesis $z = e$, and $a(x) = x$. At $i = 0$, $a$ fixes every element of $G$.
+
+  *Part 2.* Let $G$ be finite. Then $\mathrm{Aut}(G)$ is finite, so every element of $\mathrm{St}(\mathcal{G})$ has finite order. Let $b \in \mathrm{St}(\mathcal{G})$ have order $m'$ and let $q$ be a prime dividing $m'$. Suppose $q$ does not divide $|G|$. Then $a = b^{m'/q}$ lies in $\mathrm{St}(\mathcal{G})$, a group by [[grp.nilpotent.stability-group]], and has order $q$. An element of $G$ whose order divides $q$ has order $1$ or $q$, and order $q$ is impossible because the order of an element divides $|G|$ ([[grp.cosets.lagrange]]). So by part 1, $a$ is the identity, against its order being $q$. Hence $q$ divides $|G|$. If a prime $q$ divides $|\mathrm{St}(\mathcal{G})|$, then $\mathrm{St}(\mathcal{G})$ has an element of order $q$ ([[grp.actions.cauchy]]), and so $q$ divides $|G|$. Finally, if $a$ has order $m$ prime to $|G|$, an element of $G$ of order dividing $m$ has order dividing both $m$ and $|G|$, so order $1$, and part 1 applies. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 318
+  last: 333
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+- atom: grp.nilpotent.stability-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+legacy_target: grp.nilpotent.stability-group-coprime
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.nilpotent.stability-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+  packaging:
+  - Induction from the bottom of the chain upwards, with an inner induction on $k$; part 2 by contradiction.

@@ -1,0 +1,25 @@
+id: x.grp.homs.kernels-and-projections.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** F, A, B, C, D, E. Lines G and H do not belong.
+
+  F must come before A, because A uses the inclusion of $\ker f$ in $f^{-1}(L)$ that F proves; and A must come right after F, since "in particular" draws on the line before it. B opens with "Next", so it follows that pair. B introduces $x$ and $y$, which C uses, and D refers back to "the same $x$" after C. E draws the conclusion from the three conditions of the subgroup test (identity, products, inverses), so it comes last. Line G assumes that $f$ is surjective, which is not given and not needed. Line H assumes that $L$ is normal, which is not given; it belongs to the proof that the preimage of a normal subgroup is normal.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 468
+  last: 492
+solves: x.grp.homs.kernels-and-projections.05
+techniques: []
+references:
+- grp.homs.homomorphism
+- grp.homs.image-of-normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each line applies the definition of a preimage and one closure property of
+    $L$.
+  related_uses:
+  - The same pattern of pulling each closure property back through $f$ shows that the kernel is a subgroup
+    (the case $L = \lbrace e \rbrace$, [[grp.homs.homomorphism]]), and, with images in place of preimages,
+    that $f(A)$ is a subgroup ([[grp.homs.image-of-normal-subgroup]]).

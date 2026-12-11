@@ -1,0 +1,21 @@
+id: tech.use-the-smallest-prime-divisor.eg-all-sylow-cyclic-solvable
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Groups whose Sylow subgroups are all cyclic are solvable.** *Serves* [[grp.extensions.all-sylow-cyclic]] and [[grp.extensions.z-group-is-solvable]].
+
+  *Claim.* If every Sylow subgroup of $G$ is cyclic, $G$ is solvable. In particular every group of squarefree order is solvable, since its Sylow subgroups have prime order.
+
+  The statement mentions no smallest prime, and the move is what starts the induction ([[tech.induct-on-the-order]]). If $|G| = 1$ there is nothing to prove. Otherwise let $p$ be the smallest prime dividing $|G|$ and $P$ a Sylow $p$-subgroup. By the previous instance $G$ has a normal $p$-complement $K$, with $G/K \cong P$ cyclic. The Sylow subgroups of $K$ have the same orders as Sylow subgroups of $G$ for the primes dividing $|K|$, and each lies in a Sylow subgroup of $G$ of that order, so it is one; so they are cyclic. By induction $K$ is solvable, and an extension of a solvable group by a cyclic one is solvable ([[grp.solvable.closure-properties]]).
+
+  Running the induction down gives more: $G = K_0 \trianglerighteq K_1 \trianglerighteq K_2 \trianglerighteq \cdots$ where, if $p_1 < p_2 < \cdots$ are the primes dividing $|G|$, $K_i$ is a normal $p_i$-complement in $K_{i-1}$, whose order is the part of $|G|$ made of $p_{i+1}, p_{i+2}, \dots$, and $K_{i-1}/K_i$ is a $p_i$-group. Each $K_i$ is normal in $G$, not only in $K_{i-1}$. First, it is the only subgroup of $K_{i-1}$ of its order: a subgroup $L'$ of $K_{i-1}$ with $|L'| = |K_i|$ maps into $K_{i-1}/K_i$ with image of order dividing $|L'|$, which is prime to $p_i$, and dividing a power of $p_i$; so the image is trivial, $L' \le K_i$, and $L' = K_i$. Second, suppose $K_{i-1} \trianglelefteq G$, which holds for $i = 1$. Conjugation by $g \in G$ carries $K_{i-1}$ to itself and $K_i$ to a subgroup of $K_{i-1}$ of the same order, which is $K_i$. By induction on $i$, every $K_i$ is normal in $G$. For $|G| = 1155 = 3 \cdot 5 \cdot 7 \cdot 11$ the chain has normal subgroups of orders $385$, $77$ and $11$; in $F_{21} \times F_{55}$, where $F_{55} = \mathbb{Z}/11 \rtimes_3 \mathbb{Z}/5$, they are $C_7 \times F_{55}$, $C_7 \times C_{11}$ and $C_{11}$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 175
+  last: 183
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.z-group-is-solvable
+- grp.solvable.closure-properties
+- tech.induct-on-the-order

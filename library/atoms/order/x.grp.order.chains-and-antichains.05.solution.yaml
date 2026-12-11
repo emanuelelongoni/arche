@@ -1,0 +1,26 @@
+id: x.grp.order.chains-and-antichains.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Yes for five elements; no for four, witnessed by two disjoint chains of two elements each.
+
+  Let $P$ have five elements, and suppose it has no chain of three elements. Then every chain has at most two elements, so $P$ has height $h \le 1$. By [[grp.order.height-and-levels]], $P$ is the union of the $h + 1 \le 2$ levels $L_0, \dots, L_h$, each an antichain. Five elements in at most two sets: one set has at least three elements, since two sets of at most two would hold at most four. That set is an antichain, and any three of its elements form an antichain of three. This is the consequence of the theorem with $r = s = 2$: $5 > 2 \cdot 2$.
+
+  For four elements: let $P = \lbrace x, y, u, v \rbrace$ with $x < y$ and $u < v$ and no other relations between distinct elements, the disjoint sum of two chains of two elements ([[grp.order.disjoint-and-ordinal-sum]]). A chain lies in $\lbrace x, y \rbrace$ or in $\lbrace u, v \rbrace$, since elements of different pieces are incomparable, so it has at most two elements. An antichain contains at most one of $x, y$ and at most one of $u, v$, so it has at most two. The script also checks the five-element claim directly on all $4231$ partial orders on five labelled points.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 578
+  last: 595
+solves: x.grp.order.chains-and-antichains.05
+techniques: []
+references:
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.eg-levels-of-a-p-group
+- grp.order.height-and-levels
+annotations:
+  technique_note:
+  - None from the registry. The solution grades the poset by height and then counts elements per level;
+    the grading is the move of [[grp.order.height-and-levels]].
+  related_uses:
+  - Exercise 13, which proves the general bound $rs$ and its sharpness; the levels of a $p$-group in [[grp.order.eg-levels-of-a-p-group]].

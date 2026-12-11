@@ -1,0 +1,35 @@
+id: grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A that a subgroup of smallest prime index is normal: squeeze the index of the core.**
+
+  *Idea.* The number $[H : N]$ divides $(p-1)!$, whose prime factors are all smaller than $p$, and it divides $|G|$, whose prime factors are all at least $p$. A number with both properties is $1$.
+
+  Let $N = \operatorname{core}_G(H)$ and $m = [H : N]$. By part 3 of [[grp.actions.n-factorial]] with $n = p$, the number $m$ divides $(p-1)!$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|H| = m\,|N|$ and $|H|$ divides $|G|$, so $m$ divides $|G|$.
+
+  Suppose $m > 1$, and let $q$ be a prime dividing $m$. Then $q$ divides $(p-1)! = 1 \cdot 2 \cdots (p-1)$. A prime that divides a product divides one of the factors, so $q$ divides some integer $j$ with $1 \le j \le p-1$, and therefore $q \le j < p$. But $q$ also divides $|G|$, and $p$ is the smallest prime dividing $|G|$, so $q \ge p$. The two inequalities contradict each other. So $m = 1$, that is, $H = N$. By part 1 of [[grp.actions.n-factorial]], $N$ is normal in $G$. $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 228
+  last: 239
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
+- atom: grp.cosets.lagrange
+  citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
+legacy_target: grp.actions.smallest-prime-index
+references:
+- grp.actions.n-factorial
+- grp.cosets.lagrange
+- tech.show-normal-as-a-kernel
+- tech.squeeze-by-coprime-divisibility
+- tech.use-the-smallest-prime-divisor
+annotations:
+  uses_note:
+  - Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
+  packaging:
+  - Direct, with a contradiction inside to show $m = 1$. The techniques are [[tech.squeeze-by-coprime-divisibility]]
+    (the number $m$ divides two numbers with no common prime factor), [[tech.use-the-smallest-prime-divisor]]
+    and [[tech.show-normal-as-a-kernel]] ($H$ is shown to equal the kernel of the action).

@@ -1,0 +1,23 @@
+id: x.grp.linear.plane-isometries.07
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 7.** The lines below, put in the right order, prove that every isometry $f$ of the plane is $t_a s$ for exactly one vector $a$ and one $s \in O_2$. One line does not belong to the proof. Give the order and name the line that does not belong.
+
+  - **A.** That isometry $s$ fixes $0$, since $s(0) = t_{-a}(f(0)) = f(0) - a = 0$; so $s \in O_2$.
+  - **B.** For uniqueness, suppose also $f = t_b r$ with $r \in O_2$. Evaluating $t_a s = t_b r$ at $0$ gives $a = b$, since $s(0) = r(0) = 0$.
+  - **C.** Let $a = f(0)$ and define $s = t_{-a} f$.
+  - **D.** Since $f$ is linear, $f(0) = 0$, so $a = 0$.
+  - **E.** The translation $t_{-a}$ preserves distance, since $(x - a) - (y - a) = x - y$; so $s$, the composite of $t_{-a}$ and the isometry $f$, is an isometry.
+  - **F.** With $a = b$, applying $t_{-a}$ on the left to both sides of $t_a s = t_a r$ gives $s = r$.
+  - **G.** From $s \in O_2$: $t_a s = t_a t_{-a} f = f$, since $t_a t_{-a}$ is the identity; so $f = t_a s$ with $s \in O_2$, which proves existence.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 592
+  last: 615
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

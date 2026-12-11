@@ -1,0 +1,15 @@
+id: grp.order.false-commuting-is-transitive.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $S_3$: $(1\,2)$ commutes with $e$ and $e$ commutes with $(1\,3)$, but $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$. No smaller group will do, since every group of order less than $6$ is abelian ([[grp.classification.order-up-to-7]]).
+
+  *Where the argument fails.* Transitivity, at the identity: $e$ commutes with every element, so if the relation were transitive, any $x$ and $y$ would commute, through $x \sim e \sim y$. So the relation is transitive exactly when the group is abelian.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 388
+  last: 396
+refutes: grp.order.false-commuting-is-transitive
+references:
+- grp.classification.order-up-to-7

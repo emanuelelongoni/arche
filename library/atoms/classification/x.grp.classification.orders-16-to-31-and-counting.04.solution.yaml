@@ -1,0 +1,29 @@
+id: x.grp.classification.orders-16-to-31-and-counting.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) $561 = 3 \cdot 11 \cdot 17$, so $\varphi(561) = 2 \cdot 10 \cdot 16 = 320 = 2^6 \cdot 5$, which shares no prime with $561$. By [[grp.classification.cyclic-orders]] every group of order $561$ is cyclic. In the form of condition 3: $561$ is squarefree, and none of $3, 11, 17$ divides $2$, $10$ or $16$.
+
+  (b) $2015 = 5 \cdot 13 \cdot 31$ and $5 \mid 30 = 31 - 1$. Build a witness. Modulo $31$, $2^5 = 32 \equiv 1$ and $2 \not\equiv 1$, so $2$ has order $5$. The rule $b^j \mapsto (a^i \mapsto a^{i 2^j})$ is then a homomorphism from $C_5 = \langle b \rangle$ to $\mathrm{Aut}(C_{31})$, and the semidirect product $C_{31} \rtimes C_5$ ([[grp.products.semidirect-product]]) has order $155$, with $b a b^{-1} = a^2 \ne a$, so it is not abelian. Then $(C_{31} \rtimes C_5) \times C_{13}$ has order $2015$ and is not abelian, so not cyclic.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 563
+  last: 583
+solves: x.grp.classification.orders-16-to-31-and-counting.04
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]].'
+references:
+- grp.classification.cyclic-orders
+- grp.classification.eg-affine-model
+- grp.products.semidirect-product
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]].'
+  related_uses:
+  - The construction in (b) is the general step from 1 to 2 of [[grp.classification.cyclic-orders]], in
+    Exercise 13. Groups of order $pq$ are built the same way in [[grp.classification.eg-affine-model]].

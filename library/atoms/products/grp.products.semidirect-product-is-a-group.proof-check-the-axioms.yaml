@@ -1,0 +1,49 @@
+id: grp.products.semidirect-product-is-a-group.proof-check-the-axioms
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A that $N \rtimes_\varphi H$ is a group: check the axioms.**
+
+  *Idea.* Associativity needs two facts: each $\varphi_h$ respects products in $N$, and $\varphi$ turns products in $H$ into composites. The identity and the inverse are found by solving equations coordinate by coordinate.
+
+  *Closure.* The product of two pairs is a pair $(n, h)$ with $n \in N$ and $h \in H$, since $\varphi_{h_1}(n_2) \in N$.
+
+  *Associativity.* Let $x = (n_1, h_1)$, $y = (n_2, h_2)$ and $z = (n_3, h_3)$. Applying the definition of the product twice,
+
+  $$(xy)z = \bigl(n_1 \varphi_{h_1}(n_2),\ h_1 h_2\bigr)(n_3, h_3) = \bigl(n_1\, \varphi_{h_1}(n_2)\, \varphi_{h_1 h_2}(n_3),\ (h_1 h_2) h_3\bigr) ,$$
+
+  $$x(yz) = (n_1, h_1)\bigl(n_2 \varphi_{h_2}(n_3),\ h_2 h_3\bigr) = \bigl(n_1\, \varphi_{h_1}\bigl(n_2\, \varphi_{h_2}(n_3)\bigr),\ h_1 (h_2 h_3)\bigr) .$$
+
+  Because $\varphi_{h_1}$ is a homomorphism of $N$, $\varphi_{h_1}(n_2 \varphi_{h_2}(n_3)) = \varphi_{h_1}(n_2)\, \varphi_{h_1}(\varphi_{h_2}(n_3))$. Because $\varphi$ is a homomorphism from $H$ to $\operatorname{Aut}(N)$, whose operation is composition, $\varphi_{h_1}(\varphi_{h_2}(n_3)) = \varphi_{h_1 h_2}(n_3)$. So the first coordinates of $(xy)z$ and $x(yz)$ are both $n_1\, \varphi_{h_1}(n_2)\, \varphi_{h_1 h_2}(n_3)$, a product of three elements of $N$, which does not depend on the bracketing because $N$ is associative. The second coordinates agree because $H$ is associative.
+
+  *Identity.* A homomorphism sends the identity to the identity, so $\varphi_e = \mathrm{id}_N$, the identity of $\operatorname{Aut}(N)$, and $\varphi_h(e) = e$ for every $h$, since $\varphi_h$ is a homomorphism of $N$. Hence $(e, e)(n, h) = (e\, \varphi_e(n),\ h) = (n, h)$ and $(n, h)(e, e) = (n\, \varphi_h(e),\ h) = (n, h)$.
+
+  *Inverses.* Look for $(m, k)$ with $(n, h)(m, k) = (e, e)$, that is, $n\, \varphi_h(m) = e$ and $hk = e$. The second forces $k = h^{-1}$. The first says $\varphi_h(m) = n^{-1}$; the automorphism $\varphi_h$ has inverse $\varphi_{h^{-1}}$, because $\varphi_h \circ \varphi_{h^{-1}} = \varphi_e = \mathrm{id}_N$ and likewise in the other order, so $m = \varphi_{h^{-1}}(n^{-1})$. This pair is also a left inverse:
+
+  $$\bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr)(n, h) = \bigl(\varphi_{h^{-1}}(n^{-1})\, \varphi_{h^{-1}}(n),\ h^{-1} h\bigr) = \bigl(\varphi_{h^{-1}}(n^{-1} n),\ e\bigr) = (e, e) ,$$
+
+  using once more that $\varphi_{h^{-1}}$ is a homomorphism.
+
+  *Order.* The underlying set is $N \times H$, which has $|N|\,|H|$ elements when both are finite. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 256
+  last: 283
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
+legacy_target: grp.products.semidirect-product-is-a-group
+references:
+- grp.homs.automorphism-group
+- grp.homs.homomorphism
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
+  packaging:
+  - 'Direct: each axiom is checked.'

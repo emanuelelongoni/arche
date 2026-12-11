@@ -1,0 +1,45 @@
+id: x.grp.solvable.orders-and-symmetric-groups.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) A proper subgroup of $A_5$ has order dividing $60$ and less than $60$, so it is solvable by [[grp.solvable.order-below-60-solvable]].
+
+  (b) $A_5$ is a proper subgroup of $S_5$ and is not solvable.
+
+  (c) Let $H \le S_5$ with $|H| > 24$. Its index $k = 120/|H|$ is less than $5$, so $k \le 4$. Let $S_5$ act on the $k$ left cosets of $H$. This gives a homomorphism $S_5 \to S_k$ whose kernel $K$ is the core of $H$, the largest normal subgroup of $S_5$ inside $H$ ([[grp.actions.coset-action]]). Since $|S_5| = 120 > 24 \ge k!$, the map is not injective, so $K \ne 1$. The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]), so $K \supseteq A_5$, and $H \supseteq K \supseteq A_5$. Consequently every solvable subgroup of $S_5$ has order at most $24$, and $S_4$ (a point stabiliser) attains $24$. A computer count of all $156$ subgroups of $S_5$ confirms that the subgroups of order more than $24$ are $A_5$ and $S_5$.
+
+  (d) The permutations of $\lbrace 1, \dots, 6 \rbrace$ that map $\lbrace 1, 2, 3, 4 \rbrace$ to itself form a subgroup $S_4 \times S_2$ of order $48$. It is a direct product of two solvable groups, so it is solvable ([[grp.solvable.products-of-solvable-groups]]).
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 711
+  last: 737
+solves: x.grp.solvable.orders-and-symmetric-groups.12
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]]
+    in (c).'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]]
+    in (c).'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]]
+    in (c).'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.permutations.normal-subgroups-of-sn
+- grp.solvable.order-below-60-solvable
+- grp.solvable.products-of-solvable-groups
+- grp.zoo.a5-missing-subgroup-orders
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]]
+    in (c).'
+  related_uses:
+  - '[[grp.actions.n-factorial]]; [[grp.zoo.a5-missing-subgroup-orders]]; Exercise 16.'

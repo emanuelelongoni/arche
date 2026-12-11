@@ -1,0 +1,41 @@
+id: grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on cyclic groups built from symbols: transport the residues onto the symbols.**
+
+  *Idea.* The symbols are the residues modulo $n$ (or the integers) with new names. Carrying the group across the renaming gives exactly the stated rule, and the renaming is then an isomorphism, which takes multiples of $[1]$ to powers of $a^1$.
+
+  *Parts 1 and 2.* Define $f : \mathbb{Z}/n \to C_n$ by $f([k]) = a^{k \bmod n}$. This does not depend on the integer $k$ chosen to name the class: $[k] = [k']$ means $n \mid k - k'$, and then $k$ and $k'$ have the same remainder. Each class contains exactly one of $0, \dots, n - 1$ ([[grp.foundations.eg-residues-under-addition]]), so $f$ is a bijection, with $f^{-1}(a^i) = [i]$. By [[grp.foundations.transport-of-structure]], the operation
+
+  $$a^i \ast a^j = f\big(f^{-1}(a^i) + f^{-1}(a^j)\big) = f([i] + [j]) = f([i + j]) = a^{(i + j) \bmod n}$$
+
+  makes $C_n$ a group, with identity $f([0]) = a^0$ and with the inverse of $a^i$ equal to $f(-[i]) = f([n - i]) = a^{(n - i) \bmod n}$. This operation is the rule of part 1, so part 1 holds. By part 2 of the same theorem, $f$ is an isomorphism from $(\mathbb{Z}/n, +)$ to $C_n$. In $\mathbb{Z}/n$, written additively, the $k$-th multiple of $[1]$ is $[k]$ for every integer $k$ (for $k \ge 0$ by induction, $[k] + [1] = [k + 1]$; for $k < 0$ because $-[{-k}] = [k]$). By part 1 of [[grp.foundations.isomorphism-preserves-order]], applied to $f$ with additive notation in its domain, the $k$-th power of $f([1]) = a^{1 \bmod n}$, which is the element written $a^1$ in part 2 ($a^1$ for $n \ge 2$, $a^0$ for $n = 1$), is $f([k]) = a^{k \bmod n}$. That is part 2; the rest of part 2 follows as in Proof A.
+
+  *Parts 3 and 4.* The same argument with $f : \mathbb{Z} \to C_\infty$, $f(k) = a^k$, a bijection by the definition of $C_\infty$: the transported operation is $a^i \ast a^j = f(i + j) = a^{i+j}$, the identity is $f(0) = a^0$, the inverse of $a^i$ is $f(-i) = a^{-i}$, and the $k$-th power of $a^1 = f(1)$ is $f(k) = a^k$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 316
+  last: 333
+cited_uses:
+- atom: grp.foundations.eg-residues-under-addition
+  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
+    [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
+- atom: grp.foundations.isomorphism-preserves-order
+  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
+    [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
+- atom: grp.foundations.transport-of-structure
+  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
+    [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
+legacy_target: grp.foundations.cyclic-group-on-symbols
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.transport-of-structure
+annotations:
+  uses_note:
+  - '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]], [[grp.foundations.isomorphism-preserves-order]]
+    (part 1, whose proof does not use this theorem).'
+  packaging:
+  - Direct.

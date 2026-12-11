@@ -1,0 +1,20 @@
+id: tech.define-on-generators-and-check-relations.eg-the-action-behind-a-semidirect-product
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The action behind a semidirect product.** *Serves* [[grp.products.semidirect-product]] and [[grp.free.metacyclic-by-generators]].
+
+  To form $N \rtimes H$ one needs a homomorphism $H \to \operatorname{Aut}(N)$, and the definition of the semidirect product does not say where to find one. When $H$ is cyclic the move finds them all. Let $m \ge 2$ and $n \ge 1$, let $t$ be an integer coprime to $m$, and write $C_n = \langle b \mid b^n \rangle$. *There is a homomorphism $C_n \to \operatorname{Aut}(\mathbb{Z}/m)$ with $b \mapsto \mu_t$ if and only if $t^n \equiv 1 \pmod m$.*
+
+  The one relator $b^n$ becomes $\mu_t^n$, which is the map $x \mapsto t^n x$. It is the identity exactly when it fixes $1$, that is, when $t^n \equiv 1 \pmod m$.
+
+  This is where the condition $t^n \equiv 1 \pmod m$ in [[grp.free.metacyclic-by-generators]] comes from: it is the relation check for the acting group. Three cases in which it holds: $(m, n, t) = (7, 3, 2)$, since $2^3 = 8 \equiv 1 \pmod 7$, giving the group of order $21$ of Problem 2; $(5, 4, 2)$, since $2^4 = 16 \equiv 1 \pmod 5$, giving a non-abelian group of order $20$; and $(m, 2, -1)$ for any $m \ge 3$, since $(-1)^2 = 1$, giving $\mathbb{Z}/m \rtimes C_2$ with $C_2$ acting by inversion, which is $D_m$ ([[grp.products.dihedral-as-semidirect]]). One in which it fails: $(7, 3, 3)$, since $3^3 = 27 \equiv 6 \pmod 7$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 151
+  last: 159
+references:
+- grp.free.metacyclic-by-generators
+- grp.products.dihedral-as-semidirect
+- grp.products.semidirect-product

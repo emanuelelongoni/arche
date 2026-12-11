@@ -1,0 +1,18 @@
+id: grp.foundations.eg-symmetric-difference
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (symmetric difference).** Let $S$ be a set and $\mathcal{P}(S)$ the set of all its subsets. The *symmetric difference* of $A, B \subseteq S$ is the set of points that lie in exactly one of them:
+
+  $$A \triangle B = (A \setminus B) \cup (B \setminus A) .$$
+
+  (2) It is a subset of $S$, so $\triangle$ is a binary operation on $\mathcal{P}(S)$. (3) A point lies in $A \triangle B$ when it lies in an odd number (one) of $A, B$. So it lies in $(A \triangle B) \triangle C$ when it lies in exactly one of $A \triangle B$ and $C$, that is, when the number of the sets $A, B, C$ containing it is odd; the same description holds for $A \triangle (B \triangle C)$. So $\triangle$ is associative. (4) The empty set is neutral: $\varnothing \triangle A = A = A \triangle \varnothing$. (5) Every element is its own inverse: $A \triangle A = \varnothing$. And $A \triangle B = B \triangle A$. So $(\mathcal{P}(S), \triangle)$ is an abelian group. If $S$ has $k$ elements the group has order $2^k$; if $S$ is infinite, it is an infinite group in which every element is its own inverse.
+
+  The parity argument for (3) is a transport in disguise. Send a subset $A$ to its indicator function $S \to \mathbb{Z}/2$, which takes the value $[1]$ on $A$ and $[0]$ off it. This is a bijection from $\mathcal{P}(S)$ onto the functions from $S$ to $\mathbb{Z}/2$, and it sends $A \triangle B$ to the pointwise sum of the indicators. Pointwise addition makes those functions a group, because each value is added in the group $\mathbb{Z}/2$, so [[grp.foundations.transport-of-structure]] gives every axiom at once.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 341
+  last: 349
+references:
+- grp.foundations.transport-of-structure

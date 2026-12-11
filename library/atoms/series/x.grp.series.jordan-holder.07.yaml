@@ -1,0 +1,26 @@
+id: x.grp.series.jordan-holder.07
+kind: problem
+cluster: series
+status: draft
+body: |-
+  **Exercise 7.** Put eight of the following lines in order to prove the Jordan–Hölder theorem for every group with a composition series. Two lines do not belong.
+
+  (a) Equivalence of series is transitive, so $S$ is equivalent to $T$.
+  (b) Otherwise put $M = G_1$, $N = H_1$ and $D = M \cap N$. Then $G/M \cong N/D$, $G/N \cong M/D$, and $D$ is a maximal normal subgroup of $M$ and of $N$.
+  (c) Since $G$ is finite, the induction hypothesis applies to every proper subgroup of $G$.
+  (d) Let $S : G = G_0 > \cdots > G_n = 1$ and $T : G = H_0 > \cdots > H_m = 1$ be composition series, and suppose that for every $k < n$, in every group with a composition series of length $k$, all composition series are equivalent to it. If $n = 0$, then $G = 1$, whose only composition series is $1$, so $T = S$; so let $n \ge 1$.
+  (e) So $S$ is equivalent to $S' : G > M > D > D_1 > \cdots > 1$. Also $N$ has the composition series $N > D > D_1 > \cdots > 1$, of length $n - 1$, so by the hypothesis the series $N = H_1 > \cdots > H_m$ is equivalent to it, and $T$ is equivalent to $T' : G > N > D > D_1 > \cdots > 1$.
+  (f) $D$ is normal in $M$, and $M$ has a composition series, so $D$ has a composition series $D > D_1 > \cdots > D_k = 1$.
+  (g) $D$ is a maximal normal subgroup of $G$, so $G/D$ is simple.
+  (h) If $G_1 = H_1$, the hypothesis applied to $G_1$ and its series $G_1 > \cdots > G_n$, of length $n - 1$, makes the rest of $T$ equivalent to the rest of $S$; add the common top factor.
+  (i) $S'$ and $T'$ are equivalent: exchange their first two factors and keep the rest in place.
+  (j) In $M$, the series $M > G_2 > \cdots > 1$, of length $n - 1$, and $M > D > D_1 > \cdots > 1$ are composition series, so by the hypothesis they are equivalent, and $k + 1 = n - 1$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 647
+  last: 673
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

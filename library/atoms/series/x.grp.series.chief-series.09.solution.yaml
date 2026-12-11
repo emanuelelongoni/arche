@@ -1,0 +1,48 @@
+id: x.grp.series.chief-series.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Put $D = K(H \cap N)$. It is a product of two normal subgroups of $G$, so $D \trianglelefteq G$, and $K \le D \le H$. As $H/K$ is a chief factor, $D = H$ or $D = K$.
+
+  If $D = H$: $H = K(H \cap N) \subseteq KN$, so $HN \subseteq KN$; and $KN \subseteq HN$ since $K \le H$. So $HN = KN$.
+
+  If $D = K$: $H \cap N \le K$, so $H \cap N \le K \cap N$; and $K \cap N \le H \cap N$. So $H \cap N = K \cap N$.
+
+  Both cannot hold. Dedekind's law ([[grp.cosets.dedekind-law]]), for the subgroups $K \le H$ and $N$, gives $K(N \cap H) = KN \cap H$. If $HN = KN$ and $H \cap N = K \cap N$, then
+
+  $$H = HN \cap H = KN \cap H = K(N \cap H) = K (K \cap N) = K ,$$
+
+  contradicting $K < H$.
+
+  (b) Suppose $H \cap N = K \cap N$. The subgroups $HN$ and $KN$ are normal in $G$. Consider $\varphi : H \to HN/KN$, $h \mapsto h\,KN$. It is a homomorphism. It is surjective: for $h \in H$ and $n \in N$, $hn\,KN = h\,KN$ because $n \in KN$. Its kernel is $H \cap KN = K(H \cap N)$ by Dedekind's law, and $K(H \cap N) = K(K \cap N) = K$. So $\varphi$ induces an isomorphism $\bar\varphi : H/K \to HN/KN$, $hK \mapsto h\,KN$ ([[grp.homs.first-isomorphism]]); in particular $KN \ne HN$. It commutes with conjugation: $\bar\varphi(g \cdot hK) = (g h g^{-1})KN = g \cdot \bar\varphi(hK)$. So $HN/KN \cong_G H/K$.
+
+  It remains to see that no normal subgroup of $G$ lies strictly between $KN$ and $HN$. Let $X \trianglelefteq G$ with $KN \le X \le HN$. As $N \le X$, Dedekind's law gives $X = X \cap NH = N(X \cap H)$. Now $X \cap H$ is a normal subgroup of $G$ with $K \le X \cap H \le H$, so it is $K$ or $H$, and $X$ is $NK$ or $NH$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 747
+  last: 777
+solves: x.grp.series.chief-series.09
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], three times; [[tech.slide-across-the-diamond]] for the
+    isomorphism $H/(H \cap KN) \cong HN/KN$.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.apply-dedekind-modular-law]], three times; [[tech.slide-across-the-diamond]] for the
+    isomorphism $H/(H \cap KN) \cong HN/KN$.'
+references:
+- grp.cosets.dedekind-law
+- grp.homs.first-isomorphism
+- grp.series.butterfly-grid
+- grp.series.chief-jordan-holder
+- tech.apply-dedekind-modular-law
+- tech.slide-across-the-diamond
+- x.grp.series.minimal-normal-subgroups.04
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], three times; [[tech.slide-across-the-diamond]] for the isomorphism
+    $H/(H \cap KN) \cong HN/KN$.'
+  related_uses:
+  - '[[x.grp.series.minimal-normal-subgroups.04]] is the case $K = 1$; Step 3 of Proof C of [[grp.series.chief-jordan-holder]];
+    [[grp.series.butterfly-grid]]. In the first case of (a) one says that $N$ *covers* $H/K$, and in the
+    second that it *avoids* it.'

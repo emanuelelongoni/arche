@@ -1,0 +1,37 @@
+id: grp.free.free-group-unique.proof-two-extensions-compose-to-the-identity
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that a free group is determined by its set.**
+
+  *Idea.* Each free group maps to the other compatibly with the maps from $X$. The composite of the two maps and the identity are two homomorphisms extending the same map from $X$, so by uniqueness they are equal.
+
+  *Statement 1, injectivity.* Let $x \ne x'$ in $X$. Let $\varphi \colon X \to \mathbb{Z}$ send $x$ to $1$ and every other symbol to $0$. By the existence half there is a homomorphism $f \colon F \to \mathbb{Z}$ with $f \circ i = \varphi$, so $f(i(x)) = 1 \ne 0 = f(i(x'))$, and $i(x) \ne i(x')$.
+
+  *Statement 1, generation.* Let $H = \langle i(X) \rangle \le F$, and let $j \colon H \to F$ be the inclusion. By the existence half applied to the group $H$ and the map $x \mapsto i(x)$, there is a homomorphism $h \colon F \to H$ with $h(i(x)) = i(x)$ for all $x$. Then $j \circ h \colon F \to F$ is a homomorphism with $(j \circ h) \circ i = i$. The identity of $F$ is another. By the uniqueness half applied to the group $F$ and the map $i$, $j \circ h = \mathrm{id}_F$. So every element $p$ of $F$ equals $j(h(p)) \in H$, and $H = F$.
+
+  *Statement 2.* By the existence half for $(F, i)$ applied to $i' \colon X \to F'$ there is a homomorphism $\theta \colon F \to F'$ with $\theta \circ i = i'$; by the uniqueness half it is the only one. Likewise there is a homomorphism $\theta' \colon F' \to F$ with $\theta' \circ i' = i$. Then $\theta' \circ \theta \colon F \to F$ is a homomorphism with $(\theta' \circ \theta) \circ i = \theta' \circ i' = i$, and so is $\mathrm{id}_F$; by the uniqueness half for $(F, i)$ applied to the map $i$, $\theta' \circ \theta = \mathrm{id}_F$. Exchanging the roles, $\theta \circ \theta' = \mathrm{id}_{F'}$. So $\theta$ is an isomorphism with inverse $\theta'$.
+
+  *Statement 3.* The hypothesis says that $G$ with the inclusion of $X$ is free on $X$. So is $F(X)$ with its map $i$, by [[grp.free.universal-property]]. By statement 2 the homomorphism $F(X) \to G$ that sends each $x$ to $x$ is an isomorphism. For the remark after the theorem: if $X$ generates $G$, two homomorphisms $G \to H$ that agree on $X$ are equal ([[grp.foundations.check-on-generators]]), so "at least one" extension is "exactly one". $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 256
+  last: 271
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.free-group]], [[grp.free.universal-property]] (for statement 3 only), [[grp.foundations.check-on-generators]].'
+- atom: grp.free.free-group
+  citation: '[[grp.free.free-group]], [[grp.free.universal-property]] (for statement 3 only), [[grp.foundations.check-on-generators]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.free.free-group]], [[grp.free.universal-property]] (for statement 3 only), [[grp.foundations.check-on-generators]].'
+legacy_target: grp.free.free-group-unique
+references:
+- grp.foundations.check-on-generators
+- grp.free.free-group
+- grp.free.universal-property
+annotations:
+  uses_note:
+  - '[[grp.free.free-group]], [[grp.free.universal-property]] (for statement 3 only), [[grp.foundations.check-on-generators]].'
+  packaging:
+  - Direct; each identity is proved by showing that two homomorphisms extend the same map.

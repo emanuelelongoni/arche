@@ -1,0 +1,36 @@
+id: x.grp.free.tietze.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** D, B, F, A. Lines C and E do not belong.
+
+  This is the proof of [[grp.free.tietze]] carried out for the given isomorphism $\theta$: $\theta^{-1}(\bar b) = \bar a^3$ and $\theta^{-1}(\bar c) = \bar a^4$ (because $(bc)^3 = b^3c^3 = b$ and $(bc)^4 = b^4c^4 = c$ in the second group), so $u_b = a^3$, $u_c = a^4$, and $v_a = bc$.
+
+  - *D* is two moves (T3): $b$, $c$ are new and $a^3$, $a^4$ are words in $a$. The presentation is $\langle a, b, c \mid a^6,\ b^{-1}a^3,\ c^{-1}a^4 \rangle$, in which $b = a^3$ and $c = a^4$.
+  - *B* is four moves (T1). The words are consequences: $b^2 = a^6 = e$; $c^3 = a^{12} = e$; $b$ and $c$ commute, being powers of $a$; $bc = a^7 = a$.
+  - *F* is three moves (T2). The relators that remain throughout are $b^2$, $c^3$, $bcb^{-1}c^{-1}$ and $a^{-1}bc$, and each removed relator is a consequence of these four alone: $a = bc$ with $b$, $c$ commuting gives $a^6 = b^6c^6 = e$, $a^3 = b^3c^3 = b$, $a^4 = b^4c^4 = c$.
+  - *A* is a move (T4): now $a$ occurs only in $a^{-1}bc$, and $bc$ does not involve $a$. The result is $\langle b, c \mid b^2,\ c^3,\ bcb^{-1}c^{-1} \rangle$.
+
+  The order is forced. B needs the generators $b$, $c$, so it follows D. F cannot precede B: without the relators of B, the relator $a^6$ is not a consequence of $b^{-1}a^3$ and $c^{-1}a^4$ (send $a \mapsto 1$, $b \mapsto 3$, $c \mapsto 4$ in $\mathbb{Z}$: these two relators get the value $0$ and $a^6$ the value $6$). A cannot precede F, since before F the generator $a$ occurs in other relators.
+
+  *C does not belong*: $a^6$ is not of the form $a^{-1}w$ with $w$ a word not involving $a$, so this is no move (T4); carried out at the start it would turn $C_6$ into the presentation with no generators. *E does not belong*: at each stage with both symbols present, the group is cyclic of order $6$ with generator $\bar a$ and $\bar b = \bar a^3 \ne \bar a$, so $a^{-1}b$ is never a consequence.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 837
+  last: 868
+solves: x.grp.free.tietze.10
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]].'
+references:
+- grp.free.eg-c2-times-c3-to-c6
+- grp.free.tietze
+- tech.change-the-presentation
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]].'
+  related_uses:
+  - '[[grp.free.eg-c2-times-c3-to-c6]] goes the other way by a shorter, hand-made route; the proof of
+    [[grp.free.tietze]] always produces the pattern "add generators, add relators, remove relators, remove
+    generators".'

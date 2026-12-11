@@ -1,0 +1,51 @@
+id: x.grp.homs.simple-groups.17.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *Step 1: the maximal subgroups of $A$ are exactly its subgroups of prime index.* Let $M$ be maximal. It is normal, since $A$ is abelian, and by the correspondence theorem ([[grp.homs.correspondence]], parts 1 and 2) the only subgroups of $A/M$ are $M/M$ and $A/M$, which differ. So $A/M$ is cyclic of prime order ([[grp.homs.simple-abelian]], part 1), and $[A : M]$ is prime. Conversely a subgroup of prime index is maximal ([[grp.cosets.prime-index-maximal]]).
+
+  *Step 2: a subgroup $M$ has index $p$ if and only if $pA \le M$ and $M/pA$ has index $p$ in $A/pA$.* If $[A : M] = p$, then $A/M$ has order $p$, so $p(a + M) = 0$, that is $pa \in M$, for every $a$; so $pA \le M$. Note that $pA$ is a subgroup, the image of the homomorphism $a \mapsto pa$. For subgroups $M$ containing $pA$, part 4 of the correspondence theorem gives $[A : M] = [A/pA : M/pA]$.
+
+  *Step 3: subgroups of index $p$ in $V = A/pA$.* Every element of $V$ satisfies $pv = 0$, so $V$ is a vector space over $\mathbb{F}_p$, with $(k + p\mathbb{Z}) v = kv$; its subgroups are its subspaces, because a subgroup is closed under integer multiples. A subgroup of index $p$ is a subspace $W$ with $V/W$ of dimension $1$. If $V = 0$ there is none. If $V$ has dimension $1$, the only one is $0$. If $V$ has dimension at least $2$, choose a basis ([[grp.order.basis-exists]]) and two different members $b_1$, $b_2$ of it; for $i = 1, 2$ let $\varphi_i : V \to \mathbb{F}_p$ send a vector to its coefficient at $b_i$. Each $\varphi_i$ is linear and onto, so its kernel $W_i$ has index $p$ (first isomorphism theorem), and $W_1 \ne W_2$ since $b_2 \in W_1$ and $b_2 \notin W_2$. So $V$ has at least two.
+
+  *Step 4: conclusion.* By Steps 1 and 2, the maximal subgroups of $A$ are the preimages of the subgroups of index $p$ of $A/pA$, for all primes $p$; preimages for different primes are different, because their indices differ. By Step 3, the number is exactly one if and only if exactly one prime $p$ has $A/pA \ne 0$, that is $pA \ne A$, and for that $p$ the space $A/pA$ has dimension $1$, that is exactly $p$ elements.
+
+  *The three groups.*
+
+  - $\mathbb{Q} \times C_4$: for odd $p$, $pA = A$, since $\mathbb{Q}$ is divisible and multiplication by an odd number is a bijection of $C_4$. For $p = 2$, $2A = \mathbb{Q} \times \lbrace 0, 2 \rbrace$, of index $2$. So exactly one maximal subgroup, $\mathbb{Q} \times \lbrace 0, 2 \rbrace$; and the group is not cyclic, by the argument of Exercise 9.
+  - $\mathbb{Z}$: $p\mathbb{Z} \ne \mathbb{Z}$ for every prime, so infinitely many maximal subgroups.
+  - $C_2 \times C_2$: $2A = 0$ and $A/2A$ has $4$ elements, so not exactly one; indeed it has three.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 918
+  last: 943
+solves: x.grp.homs.simple-groups.17
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient $A/pA$ is a vector space over $\mathbb{F}_p$,
+    and the subgroups of index $p$ are its hyperplanes. [[tech.lift-from-a-quotient]]: the maximal subgroups
+    of $A$ are found in $A/pA$ and pulled back.'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient $A/pA$ is a vector space over $\mathbb{F}_p$,
+    and the subgroups of index $p$ are its hyperplanes. [[tech.lift-from-a-quotient]]: the maximal subgroups
+    of $A$ are found in $A/pA$ and pulled back.'
+references:
+- grp.cosets.prime-index-maximal
+- grp.homs.correspondence
+- grp.homs.simple-abelian
+- grp.homs.unique-maximal-subgroup
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.order.basis-exists
+- grp.pgroups.burnside-basis
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: the quotient $A/pA$ is a vector space over $\mathbb{F}_p$, and
+    the subgroups of index $p$ are its hyperplanes. [[tech.lift-from-a-quotient]]: the maximal subgroups
+    of $A$ are found in $A/pA$ and pulled back.'
+  related_uses:
+  - '[[grp.order.abelian-maximal-subgroup-criterion]]; the Burnside basis theorem, which does the same
+    with $G/\Phi(G)$ for a $p$-group ([[grp.pgroups.burnside-basis]]); [[grp.homs.unique-maximal-subgroup]],
+    whose part 3 is the finitely generated case of this criterion when $A$ is abelian.'

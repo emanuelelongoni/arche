@@ -1,0 +1,58 @@
+id: grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups and quotients: kernels for subgroups, images for quotients.**
+
+  *Idea.* For a subgroup, compare kernels of power maps: $H[p^k] / H[p^{k-1}]$ sits inside $G[p^k] / G[p^{k-1}]$. For a quotient, compare images: $G^{p^{k-1}} / G^{p^k}$ maps onto the corresponding group for $G/H$. A short lemma turns the resulting inequalities of counts into the termwise comparison, and an explicit construction gives the converse.
+
+  *Step 1: two formulas for $r_{p,k}$.* For a finite abelian group $X$ and $k \ge 1$, [[grp.abelian.finite-structure]] gives $r_{p,k}(X) = \log_p (|X[p^k]| / |X[p^{k-1}]|)$. Since $|X^n| = |X| / |X[n]|$ for every $n$ ([[grp.abelian.power-and-torsion-subgroups]]), also
+
+  $$r_{p,k}(X) = \log_p \frac{|X^{p^{k-1}}|}{|X^{p^k}|} .$$
+
+  *Step 2: subgroups.* Let $H \le G$ and $k \ge 1$. The quotient map $G[p^k] \to G[p^k] / G[p^{k-1}]$, restricted to the subgroup $H[p^k]$ of $G[p^k]$, has kernel $H[p^k] \cap G[p^{k-1}]$, the set of elements of $H$ whose $p^{k-1}$-th power is $e$, which is $H[p^{k-1}]$. By [[grp.homs.first-isomorphism]], $H[p^k] / H[p^{k-1}]$ is isomorphic to a subgroup of $G[p^k] / G[p^{k-1}]$, so its order is at most the order of that group. By Step 1, $r_{p,k}(H) \le r_{p,k}(G)$.
+
+  *Step 3: quotients.* Let $Q = G/H$ and let $\pi : G \to Q$ be the quotient map. For $n \ge 1$, $\pi(g^n) = \pi(g)^n$ and $\pi$ is onto, so $\pi(G^n) = Q^n$. Hence the composite of $\pi$, restricted to $G^{p^{k-1}}$, with the quotient map $Q^{p^{k-1}} \to Q^{p^{k-1}} / Q^{p^k}$ is onto, and it sends $G^{p^k}$ into $Q^{p^k}$, that is to the identity. By [[grp.homs.first-isomorphism]], $Q^{p^{k-1}} / Q^{p^k}$ is isomorphic to $G^{p^{k-1}} / L$, where the kernel $L$ contains $G^{p^k}$. So $|Q^{p^{k-1}}| / |Q^{p^k}| = |G^{p^{k-1}}| / |L| \le |G^{p^{k-1}}| / |G^{p^k}|$, and by Step 1, $r_{p,k}(Q) \le r_{p,k}(G)$.
+
+  *Step 4: from counts to termwise comparison.* Lemma: let $\lambda_1 \ge \cdots \ge \lambda_m \ge 1$ and $\mu_1 \ge \cdots \ge \mu_l \ge 1$ be integers with $\#\lbrace i : \mu_i \ge k \rbrace \le \#\lbrace i : \lambda_i \ge k \rbrace$ for every $k \ge 1$. Then $l \le m$ and $\mu_i \le \lambda_i$ for every $i \le l$. Indeed, $k = 1$ gives $l \le m$. Suppose $\mu_i > \lambda_i$ for some $i \le l$, and put $k = \mu_i$. Then $\mu_1, \dots, \mu_i$ are all at least $k$, so $\#\lbrace j : \mu_j \ge k \rbrace \ge i$; and $\lambda_j \le \lambda_i < k$ for every $j \ge i$, so $\#\lbrace j : \lambda_j \ge k \rbrace \le i - 1$. That contradicts the hypothesis. Conversely, if $l \le m$ and $\mu_i \le \lambda_i$ for every $i \le l$, then every $i$ with $\mu_i \ge k$ also has $\lambda_i \ge k$, so the counts compare. Apply the lemma with the $\lambda_i$ of $G$ and the $\mu_i$ of $H$, or of $G/H$: the counts are $r_{p,k}(G)$ and $r_{p,k}(H)$, or $r_{p,k}(G/H)$, so Steps 2 and 3 prove part 1.
+
+  *Step 5: the converse, by construction.* Fix a primary cyclic decomposition of $G$, and for each prime $p$ number its factors of $p$-power order $Z_{p,1}, \dots, Z_{p,m_p}$, with $Z_{p,i} = \langle z_{p,i} \rangle$ of order $p^{\lambda_{p,i}}$ and $\lambda_{p,1} \ge \lambda_{p,2} \ge \cdots$. Let the $p$-power elementary divisors of $K$ be $p^{\mu_{p,1}} \ge \cdots \ge p^{\mu_{p,l_p}}$; by hypothesis $l_p \le m_p$ and $\mu_{p,i} \le \lambda_{p,i}$. Put $\mu_{p,i} = 0$ for $l_p < i \le m_p$.
+
+  For a subgroup, let $Y_{p,i} = \langle z_{p,i}^{c} \rangle$ with $c = p^{\lambda_{p,i} - \mu_{p,i}}$. By [[grp.foundations.order-of-power]] it has order $p^{\lambda_{p,i}} / c = p^{\mu_{p,i}}$, and it lies in $Z_{p,i}$. Let $S$ be the set of products of one element from each $Y_{p,i}$. Since $G$ is abelian and each $Y_{p,i}$ is a subgroup, $S$ is a subgroup: the product of two such products, and the inverse of one, is again a product of one element from each $Y_{p,i}$. Since the $Z_{p,i}$ are the factors of an internal direct product and $Y_{p,i} \le Z_{p,i}$, each element of $S$ is such a product in exactly one way. So $S$ is the internal direct product of the $Y_{p,i}$. Its non-trivial factors are cyclic of orders $p^{\mu_{p,i}}$ for $i \le l_p$, which are the elementary divisors of $K$. By [[grp.abelian.isomorphism-criterion]], $S \cong K$.
+
+  For a quotient, let $N_{p,i} = \langle z_{p,i}^{d} \rangle$ with $d = p^{\mu_{p,i}}$, and let $N$ be the internal direct product of the $N_{p,i}$, formed in the same way. Define $f$ from $G$ to the external product of the groups $Z_{p,i} / N_{p,i}$ by sending an element to the cosets of its components. Components multiply when elements do, so $f$ is a homomorphism; it is onto, because every family of components occurs; and its kernel is the set of elements all of whose components lie in the $N_{p,i}$, which is $N$. By [[grp.homs.first-isomorphism]], $G/N$ is isomorphic to the product of the $Z_{p,i} / N_{p,i}$ ([[tech.identify-a-quotient-by-a-surjection]]). Each $Z_{p,i} / N_{p,i}$ is cyclic, generated by the coset of $z_{p,i}$, of order $|Z_{p,i}| / |N_{p,i}| = p^{\lambda_{p,i}} / p^{\lambda_{p,i} - \mu_{p,i}} = p^{\mu_{p,i}}$. So $G/N$ is isomorphic to a product of cyclic groups whose non-trivial orders are the elementary divisors of $K$, and by [[grp.abelian.isomorphism-criterion]], $G/N \cong K$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 287
+  last: 310
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.abelian.isomorphism-criterion
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
+legacy_target: grp.abelian.subgroup-and-quotient-types
+references:
+- grp.abelian.finite-structure
+- grp.abelian.isomorphism-criterion
+- grp.abelian.power-and-torsion-subgroups
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
+  packaging:
+  - Direct; the lemma in Step 4 by contradiction; part 2 by construction.

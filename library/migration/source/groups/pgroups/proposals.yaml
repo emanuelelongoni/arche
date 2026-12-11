@@ -1,0 +1,87 @@
+# Proposals from the grp.pgroups cluster to the orchestrating session.
+techniques:
+  - id: tech.class-equation
+    name: Read the class equation modulo a number, or bound it
+    move: "Write |G| as |Z(G)| plus the sizes of the non-central conjugacy classes, each the index of a centraliser; then use what is known of those indices (a prime dividing all of them, a congruence they all satisfy, a lower bound) to learn about Z(G) or about the number of classes."
+    instances: [grp.pgroups.centre-nontrivial.proof-class-equation, grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample, grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1, x.grp.pgroups.centre.02, x.grp.pgroups.centre.10, x.grp.pgroups.centre.14, x.grp.pgroups.centre.17]
+    near: [tech.act-by-conjugation-on-elements, tech.orbit-sizes-divide-the-order, tech.count-fixed-points-mod-p]
+    from: lesson.grp.pgroups.centre
+  - id: tech.squeeze-a-centraliser
+    name: Squeeze a centraliser between the centre and the group
+    move: "For x outside the centre, Z(G) < C_G(x) < G with both inclusions strict (x is in the first gap, an element not commuting with x in the second), so in a finite group |Z(G)| properly divides |C_G(x)|, which properly divides |G|; when the orders leave no room, no such x exists, and when they leave one place, |C_G(x)| is pinned down."
+    instances: [grp.pgroups.centraliser-sandwich.proof-one-element-in-one-out, grp.pgroups.order-p-squared.proof-centraliser-too-big, grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element, x.grp.pgroups.order-p-squared.11, x.grp.pgroups.order-p-squared.17]
+    near: [tech.rule-out-cyclic-central-quotient, tech.act-by-conjugation-on-elements, tech.compare-sizes-to-force-equality]
+    from: lesson.grp.pgroups.order-p-squared
+  - id: tech.find-a-central-element-in-a-normal-subgroup
+    name: Find a central element inside a normal subgroup
+    move: "In a finite p-group, apply 'normal subgroups meet the centre' to a non-trivial normal subgroup of G, or of a quotient G/A, to get an element of order p inside it that is central (or central modulo A); then divide by the subgroup it generates, or adjoin it to A."
+    instances: [grp.pgroups.minimal-normal-order-p.proof-central-subgroups-of-order-p, grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset, grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient, x.grp.pgroups.normal-meets-centre.14, grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n]
+    near: [tech.induct-through-the-centre, tech.interpret-the-fixed-points, tech.take-a-self-centralising-normal-subgroup]
+    from: lesson.grp.pgroups.normal-meets-centre
+  - id: tech.adjoin-elements-and-count-the-growth
+    name: Adjoin generators one at a time and count the growth
+    move: "Build a generating set by adding, one at a time, an element outside the subgroup generated so far; by Lagrange each addition multiplies the order by at least the smallest prime dividing |G|, so the number of additions is bounded, and starting from a large subgroup saves generators."
+    instances: [grp.pgroups.quotients-of-every-order.proof-adjoin-outside-elements, x.grp.pgroups.subgroups-of-every-order.15]
+    near: [tech.do-linear-algebra-over-fp, tech.discard-non-generators, tech.count-by-successive-choices]
+    from: lesson.grp.pgroups.subgroups-of-every-order
+    note: "Two instances so far, both in this lesson, so it does not yet meet the three-instance rule; recorded so that later lessons can add instances or the orchestrator can decline it."
+  - id: tech.turn-the-commutator-into-a-form
+    name: Turn the commutator into a bilinear form
+    move: "When G' lies in Z(G), read [x, y] as an alternating bilinear form on G/Z(G) (with values in F_p when G' has order p): commuting becomes orthogonality, centralisers become orthogonal complements, abelian subgroups become isotropic subspaces, and dimension counts for forms give orders of centralisers and of abelian subgroups."
+    instances: [grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre, grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre, x.grp.pgroups.extraspecial.10, x.grp.pgroups.extraspecial.13, x.grp.pgroups.extraspecial.14, x.grp.pgroups.class-two-and-order-p-cubed.16]
+    near: [tech.do-linear-algebra-over-fp, tech.compute-with-central-commutators, tech.translate-into-commutator-language]
+    from: lesson.grp.pgroups.extraspecial
+    note: "The blueprint of grp.nilpotent names tech.bilinear-commutator and tech.symplectic-form-on-a-quotient for the same move; one registry entry could serve both clusters."
+  - id: tech.act-freely-and-divide
+    name: Act with trivial stabilisers and divide
+    move: "To prove that the order of a finite group A divides a number N, let A permute a set of N elements so that only the identity fixes a point; every orbit then has |A| elements, so |A| divides N, and N/|A| is the number of orbits."
+    instances: [grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples, grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples, x.grp.pgroups.automorphisms.02, x.grp.pgroups.automorphisms.11, grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis]
+    near: [tech.partition-and-compare-sizes, tech.orbit-sizes-divide-the-order, tech.compute-order-by-orbit-and-stabiliser, tech.pin-down-a-map-by-generator-images]
+    from: lesson.grp.pgroups.automorphisms
+    note: "Lagrange's theorem (a subgroup acting on the group by translation) and the count of ordered bases for |GL_n| are the same move; the registry's tech.partition-and-compare-sizes is close but does not name the free action."
+  - id: tech.shear-by-a-central-homomorphism
+    name: Shear by a homomorphism into a central subgroup
+    move: "Build an automorphism g -> g f(g) from a homomorphism f of G into a central subgroup N that f kills; conversely, measure an automorphism that moves every g inside its coset gN, N central, by the homomorphism g -> g^-1 b(g). Composition of such automorphisms is multiplication of the homomorphisms."
+    instances: [grp.pgroups.central-shear-automorphisms.proof-powers-add-the-displacement, grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain, grp.pgroups.automorphism-of-order-p.proof-shear-along-a-maximal-subgroup, x.grp.pgroups.automorphisms.10, x.grp.pgroups.automorphisms.12, grp.nilpotent.stability-group-of-two-steps.proof-record-the-displacement]
+    near: [tech.compute-with-central-commutators, tech.act-on-normal-subgroup-by-automorphisms, tech.choose-a-section-and-measure-its-failure]
+    from: lesson.grp.pgroups.automorphisms
+    note: "The cluster grp.nilpotent uses the same displacement for stability groups of two steps and for central automorphisms; one registry entry could serve both."
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests:
+  - what: "The blueprint id grp.pgroups.normalisers-grow.proof-fixed-cosets is already used by a cross-cluster proof in lessons/groups/actions/08-fixed-point-congruence.md. Lesson 05 of grp.pgroups cites it and writes its own proof as grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets. Please update the blueprint entry, or keep both."
+    from: lesson.grp.pgroups.normalisers-grow
+  - what: "The blueprint of grp.pgroups names tech.quotient-by-a-central-subgroup, which is not in the registry (lesson 05 uses tech.induct-through-the-centre), and spells tech.restrict-the-action-to-a-subgroup as tech.restrict-an-action-to-a-subgroup."
+    from: lesson.grp.pgroups.normalisers-grow
+  - what: "The blueprint of grp.pgroups names tech.linearise-over-f-p, which is not in the registry; lesson 06 uses tech.do-linear-algebra-over-fp."
+    from: lesson.grp.pgroups.elementary-abelian
+  - what: "The blueprint of grp.pgroups names tech.frattini-quotient and tech.pull-back-along-a-quotient, which are not in the registry; lesson 07 uses tech.do-linear-algebra-over-fp with tech.discard-non-generators, and tech.lift-from-a-quotient. A technique 'pass to the Frattini quotient and do linear algebra there' may deserve its own id once later lessons add instances."
+    from: lesson.grp.pgroups.frattini-and-burnside-basis
+  - what: "The blueprint of grp.pgroups (lesson frattini-and-burnside-basis) assumes grp.nilpotent.frattini-subgroup for the definition of the Frattini subgroup, but in the nilpotent blueprint that id is the non-generator theorem; lesson 07 cites grp.nilpotent.frattini-subgroup-definition for the definition."
+    from: lesson.grp.pgroups.frattini-and-burnside-basis
+  - what: "The blueprint of grp.pgroups names tech.move-central-commutators and tech.quotient-by-a-central-subgroup, not in the registry; lesson 09 uses tech.compute-with-central-commutators and tech.rule-out-cyclic-central-quotient."
+    from: lesson.grp.pgroups.class-two-and-order-p-cubed
+  - what: "The blueprint's witness for grp.pgroups.false-commutator-multiplicative (S_3, x a 3-cycle, y = z a transposition) refutes the identity only in the convention [x,y] = x^-1 y^-1 x y; in the library's convention the two sides agree. Lesson 09 uses the witness x = y = s, z = r in D_8 ([xy,z] = e, [x,z][y,z] = r^4), which refutes the identity in both conventions. The nilpotent cluster's plan uses the other convention; the clusters may want one convention."
+    from: lesson.grp.pgroups.class-two-and-order-p-cubed
+  - what: "The blueprint of grp.pgroups names tech.adjust-the-generator, tech.separate-by-an-invariant and tech.recognise-a-semidirect-product, not in the registry; lesson 10 uses tech.change-the-presentation with tech.take-an-outside-element-and-find-its-relations, tech.distinguish-by-an-invariant and tech.recognise-a-product-from-inside."
+    from: lesson.grp.pgroups.order-p-cubed
+  - what: "The blueprint of grp.pgroups names tech.adjust-the-generator, tech.n-over-c, tech.count-involutions and tech.separate-by-an-invariant, not in the registry; lesson 11 uses tech.change-the-presentation, tech.act-on-normal-subgroup-by-automorphisms, tech.count-elements-by-order and tech.distinguish-by-an-invariant. The blueprint states grp.pgroups.units-mod-prime-power for Z/p^n; lesson 11 states it for Z/p^m, because the classification of groups of order p^n applies it with m = n - 1."
+    from: lesson.grp.pgroups.cyclic-maximal-subgroup
+  - what: "Lesson 11 adds the theorem grp.pgroups.cyclic-index-p-normal-form (data (r, s), normal form, uniqueness, existence, power formula, centre and derived subgroup of a group of order p^n with a cyclic subgroup of index p), on which the two definitions and every proof of the lesson rest; a second proof of the classification for odd p, grp.pgroups.cyclic-maximal-subgroup.proof-kernel-of-the-p-th-power-map; a second proof grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one and grp.pgroups.modular-group-properties.proof-sum-a-geometric-series; and the false statements grp.pgroups.false-cyclic-index-p-always-splits and grp.pgroups.false-index-two-cyclic-outside-2-groups. Please add them to the blueprint, or decline them."
+    from: lesson.grp.pgroups.cyclic-maximal-subgroup
+  - what: "The blueprint of grp.pgroups names tech.n-over-c, tech.quotient-by-a-central-subgroup, tech.characteristic-in-normal and tech.linearise-over-f-p for the lesson unique-subgroup-of-order-p; none is in the registry. Lesson 12 uses tech.act-on-normal-subgroup-by-automorphisms, tech.induct-through-the-centre and tech.pass-through-a-characteristic-subgroup, and does no linear algebra over F_p."
+    from: lesson.grp.pgroups.unique-subgroup-of-order-p
+  - what: "The blueprint statement grp.pgroups.every-abelian-subgroup-cyclic is false for the trivial group; lesson 12 states it for G other than {e} and adds a fourth condition (every subgroup of order p^2 is cyclic). The blueprint statement grp.pgroups.generalised-quaternion-properties gives the central quotient as dihedral of order 2^(n-1); for n = 3 it is V_4, which fits only if V_4 counts as dihedral. Please correct the first entry and consider rewording the second."
+    from: lesson.grp.pgroups.unique-subgroup-of-order-p
+  - what: "Lesson 12 adds the lemma grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup with its proof (the blueprint had it as an exercise theme), the proofs grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k and grp.pgroups.generalised-quaternion-properties.proof-intersect-with-the-cyclic-subgroup, the example grp.pgroups.eg-order-27-subgroups-of-order-3 and the pair grp.pgroups.pair-order-8-one-or-several-subgroups-of-order-2. Please add them to the blueprint, or decline them. The statement grp.pgroups.abelian-unique-subgroup-of-order-p duplicates grp.abelian.unique-subgroup-of-order-p-cyclic; the two clusters may want one id."
+    from: lesson.grp.pgroups.unique-subgroup-of-order-p
+  - what: "The blueprint of grp.pgroups names tech.linearise-over-f-p, tech.move-central-commutators and tech.count-involutions for the lesson extraspecial; none is in the registry. Lesson 13 uses tech.do-linear-algebra-over-fp, tech.compute-with-central-commutators and tech.count-elements-by-order, and proposes tech.turn-the-commutator-into-a-form."
+    from: lesson.grp.pgroups.extraspecial
+  - what: "Lesson 13 adds the theorems grp.pgroups.central-product-of-extraspecial-groups, grp.pgroups.extraspecial-normal-form (the data of a symplectic family determine the group; needed for 'at most two' in the classification) and grp.pgroups.extraspecial-power-form (x -> x^p on G/Z; the count of its zeros), and defines the central product for any pair of isomorphic central subgroups, since the blueprint's example C_4 o D_4 does not glue whole centres. It overlaps the planned lesson central-products of grp.products (grp.products.central-product, central-product-recognition, d4-d4-is-q8-q8, central-product-of-order-p-cubed): the statements proved here could be cited there instead of proved again. The blueprint header of grp.pgroups writes [x, y] = x^-1 y^-1 x y; lessons 09, 10 and 13 use x y x^-1 y^-1."
+    from: lesson.grp.pgroups.extraspecial
+  - what: "The blueprint of grp.pgroups names tech.frattini-quotient, tech.count-generating-tuples and tech.characteristic-in-normal for the lesson automorphisms; none is in the registry. Lesson 14 uses tech.do-linear-algebra-over-fp and tech.pin-down-a-map-by-generator-images for the first two, proposes tech.act-freely-and-divide and tech.shear-by-a-central-homomorphism, and does not make the move of the third."
+    from: lesson.grp.pgroups.automorphisms
+  - what: "Lesson 14 restates, under the ids the blueprint gives it (grp.pgroups.aut-acts-on-frattini-quotient, grp.pgroups.order-of-aut-divides, grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient), the three parts of grp.nilpotent.action-on-frattini-quotient, which lesson 08 of grp.nilpotent already proves. The orchestrator may want one cluster to own the statement. Lesson 14 also adds grp.pgroups.central-shear-automorphisms, which the blueprint does not list, and corrects the blueprint's idea for proof-stabiliser-of-a-chain, which presupposes that the kernel acts as the identity on chain factors below Phi(G)."
+    from: lesson.grp.pgroups.automorphisms
+notes: []

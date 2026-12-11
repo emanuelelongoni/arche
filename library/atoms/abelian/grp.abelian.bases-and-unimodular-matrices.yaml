@@ -1,0 +1,16 @@
+id: grp.abelian.bases-and-unimodular-matrices
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (bases of $\mathbb{Z}^n$ and determinants).** Let $v_1, \dots, v_m \in \mathbb{Z}^n$ and let $M$ be the $n \times m$ integer matrix whose $j$-th column is $v_j$. Then $v_1, \dots, v_m$ is a basis of $\mathbb{Z}^n$ if and only if $m = n$ and $\det M = \pm 1$.
+
+  More generally, let $F$ be free abelian with basis $b_1, \dots, b_n$, let $M = (M_{ij})$ be an $n \times n$ integer matrix, and put $w_j = \sum_i M_{ij} b_i$ for $j = 1, \dots, n$. Then $w_1, \dots, w_n$ is a basis of $F$ if and only if $\det M = \pm 1$. So the matrices that turn one basis of $F$ into another are exactly the $n \times n$ integer matrices with determinant $\pm 1$.
+
+  The second paragraph is the first carried across the isomorphism $\theta : \mathbb{Z}^n \to F$ of [[grp.abelian.free-abelian-universal-property]], which sends the $j$-th column of $M$ to $w_j$ and sends bases to bases. The determinant condition cannot be weakened to $\det M \ne 0$: that is the condition for independence alone, and $(2, 0), (0, 1)$ in the opening pair has determinant $2$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 167
+  last: 173
+references:
+- grp.abelian.free-abelian-universal-property

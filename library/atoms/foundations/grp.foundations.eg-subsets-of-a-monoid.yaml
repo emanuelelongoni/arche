@@ -1,0 +1,21 @@
+id: grp.foundations.eg-subsets-of-a-monoid
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the subsets of a monoid).** Let $M$ be a monoid with neutral element $e$, and let $\mathcal{P}(M)$ be the set of all its subsets. For subsets $A$ and $B$ put
+
+  $$AB = \lbrace ab : a \in A,\ b \in B \rbrace .$$
+
+  This is a binary operation on $\mathcal{P}(M)$.
+
+  - *Associative.* The elements of $(AB)C$ are the elements $xc$ with $x \in AB$ and $c \in C$, that is, the elements $(ab)c$ with $a \in A$, $b \in B$, $c \in C$. The elements of $A(BC)$ are the elements $a(bc)$ with the same ranges. Since $(ab)c = a(bc)$, the two sets are equal.
+  - *Neutral element* $\lbrace e \rbrace$: $\lbrace e \rbrace A = \lbrace ea : a \in A \rbrace = A$, and likewise $A \lbrace e \rbrace = A$.
+  - *The empty set is absorbing:* $\emptyset A = A \emptyset = \emptyset$, because there are no pairs to multiply.
+
+  So $\mathcal{P}(M)$ is a monoid. Its invertible elements are exactly the one-element sets $\lbrace u \rbrace$ with $u$ invertible in $M$ (Exercise 14). In particular $\emptyset$ is never invertible, since $\emptyset B = \emptyset \ne \lbrace e \rbrace$ for every $B$; so $\mathcal{P}(M)$ is not a group, even when $M$ is one.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 351
+  last: 363
+references: []

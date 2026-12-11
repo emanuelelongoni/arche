@@ -1,0 +1,62 @@
+id: grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the characterisation of cosets.**
+
+  *Idea.* Translate $S$ by $s^{-1}$ for one of its own elements $s$, so that it contains $e$; the condition $a b^{-1} c \in S$ then says exactly that the translate is a subgroup.
+
+  *1.* If $g \in H$ then $gH = H$ by rule 5 of [[grp.cosets.set-product-laws]], which is a subgroup. Conversely, if $gH$ is a subgroup it contains $e$. An element of a coset represents it ([[grp.cosets.coset-equality]]), so $gH = eH = H$, and then $g = ge \in gH = H$.
+
+  *2, (i) implies (iii).* Let $S = gK$ with $K \le G$, and let $a = g k_1$, $b = g k_2$, $c = g k_3$ with $k_i \in K$. Then, using $(g k_2)^{-1} = k_2^{-1} g^{-1}$ ([[grp.foundations.inverse-of-product]]),
+
+  $$a b^{-1} c = g k_1 k_2^{-1} g^{-1} g k_3 = g (k_1 k_2^{-1} k_3) \in gK = S ,$$
+
+  since $k_1 k_2^{-1} k_3 \in K$ because $K$ is a subgroup.
+
+  *2, (ii) implies (iii).* This is the mirror image. Let $S = Kg$ with $K \le G$, and let $a = k_1 g$, $b = k_2 g$, $c = k_3 g$ with $k_i \in K$. Then $b^{-1} = g^{-1} k_2^{-1}$, and
+
+  $$a b^{-1} c = k_1 g g^{-1} k_2^{-1} k_3 g = (k_1 k_2^{-1} k_3) g \in Kg = S .$$
+
+  *2, (iii) implies (i) and (ii).* Suppose $S$ is non-empty and $a b^{-1} c \in S$ for all $a, b, c \in S$. Fix $s \in S$ and put $K = s^{-1} S$. Then $e = s^{-1} s \in K$. Two elements of $K$ are $x = s^{-1} a$ and $y = s^{-1} b$ with $a, b \in S$, and
+
+  $$x y^{-1} = s^{-1} a b^{-1} s ;$$
+
+  the hypothesis with $c = s$ gives $a b^{-1} s \in S$, so $x y^{-1} \in s^{-1} S = K$. By the one-step subgroup test ([[grp.foundations.subgroup]]), $K$ is a subgroup, and $sK = s s^{-1} S = S$ by rules 1, 2 and 4. For the right coset put $L = S s^{-1}$. Then $e = s s^{-1} \in L$, and for $x = a s^{-1}$ and $y = b s^{-1}$ in $L$,
+
+  $$x y^{-1} = a s^{-1} s b^{-1} = a b^{-1} = (a b^{-1} s) s^{-1} \in S s^{-1} = L .$$
+
+  So $L$ is a subgroup, $Ls = S$, and $L = s (s^{-1} S) s^{-1}$ by rule 1.
+
+  The three implications together give the equivalence of (i), (ii) and (iii). In particular a left coset of a subgroup satisfies (iii) and so is a right coset of the subgroup $S s^{-1}$, and a right coset of a subgroup satisfies (iii) and so is a left coset of the subgroup $s^{-1} S$.
+
+  *2, the subgroup is unique and does not depend on $s$.* Suppose also $S = gK'$ with $K' \le G$. Then $s \in gK'$, so $gK' = sK'$, because an element of a coset represents it ([[grp.cosets.coset-equality]]). So $sK' = S = sK$, and multiplying on the left by $s^{-1}$ gives $K' = K = s^{-1} S$ (rule 4). In particular, taking $K'$ to be $t^{-1} S$ for another element $t \in S$ shows $t^{-1} S = s^{-1} S$, so the subgroup does not depend on which $s$ was fixed. The mirror-image argument shows that $L = S s^{-1}$ is the only subgroup of which $S$ is a right coset, so it too does not depend on $s$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 319
+  last: 352
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
+    [[grp.foundations.inverse-of-product]].'
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
+    [[grp.foundations.inverse-of-product]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
+    [[grp.foundations.inverse-of-product]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
+    [[grp.foundations.inverse-of-product]].'
+legacy_target: grp.cosets.cosets-characterised
+references:
+- grp.cosets.coset-equality
+- grp.cosets.set-product-laws
+- grp.foundations.inverse-of-product
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].'
+  packaging:
+  - Direct; part 2 by a cycle of implications, (i) and (ii) each imply (iii), and (iii) implies both.

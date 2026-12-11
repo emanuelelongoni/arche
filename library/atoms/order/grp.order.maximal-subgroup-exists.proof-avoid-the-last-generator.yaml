@@ -1,0 +1,37 @@
+id: grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B (avoid the last generator).**
+
+  *Idea.* Add the generators to $H$ one at a time and stop just before the subgroup becomes $G$: this gives a proper subgroup $H'$ and one element $x$ with $G = \langle H' \cup \lbrace x \rbrace \rangle$. A subgroup containing $H'$ and maximal with respect to avoiding $x$ is then a maximal subgroup, because anything larger contains $H'$ and $x$. Avoiding one element is tested element by element, so it passes to unions of chains with no use of finiteness.
+
+  For $0 \le j \le n$ let $H_j = \langle H \cup \lbrace x_1, \dots, x_j \rbrace \rangle$, so that $H_0 = H$ and $H_n = G$. Let $k$ be the least index with $H_k = G$; then $k \ge 1$, because $H_0 = H \ne G$. Put $H' = H_{k-1}$, a proper subgroup containing $H$ by the choice of $k$, and $x = x_k$. Then $\langle H' \cup \lbrace x \rbrace \rangle = H_k = G$, since a subgroup contains $H'$ and $x$ exactly when it contains $H$ and $x_1, \dots, x_k$. And $x \notin H'$, for otherwise $H' = \langle H' \cup \lbrace x \rbrace \rangle = G$.
+
+  Let $\mathcal{F}$ be the set of subgroups of $G$ that contain $H'$ and do not contain $x$. It is non-empty, since $H' \in \mathcal{F}$. It is closed under unions of chains: if $\mathcal{C}$ is a chain in $\mathcal{F}$ and $U = \bigcup \mathcal{C}$, then $U$ is a subgroup ([[grp.order.union-of-chain-of-subgroups]]), it contains $H'$, and $x \notin U$, because an element lies in $U$ only if it lies in some member, and no member contains $x$. By [[grp.order.zorn-for-set-families]] there is $M \in \mathcal{F}$ maximal in $\mathcal{F}$.
+
+  $M$ is a maximal subgroup containing $H$. It contains $H' \supseteq H$, and it is proper because $x \notin M$. Let $L$ be a subgroup with $M \subsetneq L$. Then $L$ contains $H'$, and $L \notin \mathcal{F}$ by the maximality of $M$, so $x \in L$. So $L$ contains $H'$ and $x$, hence $L \supseteq \langle H' \cup \lbrace x \rbrace \rangle = G$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 253
+  last: 267
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.union-of-chain-of-subgroups
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.order.maximal-subgroup-exists
+references:
+- grp.foundations.generated-subgroup
+- grp.order.union-of-chain-of-subgroups
+- grp.order.zorn-for-set-families
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct. The least index $k$ is an extremal choice among finitely many; Zorn's lemma is applied to
+    the subgroups avoiding one element ([[tech.take-a-maximal-object-by-zorn]]).

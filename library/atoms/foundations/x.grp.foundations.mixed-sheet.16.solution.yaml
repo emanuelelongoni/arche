@@ -1,0 +1,41 @@
+id: x.grp.foundations.mixed-sheet.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) Orders $1, 2, 3, 4$: $1$, $9$, $8$ and $6$ elements; $1$, $9$, $4$ and $3$ cyclic subgroups. (b) For $d = 1, 2, 3, 4, 6, 8, 12, 24$: $1, 10, 9, 16, 18, 16, 24, 24$. (c) $m = 12$; not cyclic; not abelian.
+
+  (a) A rotation through $360^\circ/k$ about a line, or through a multiple $j \cdot 360^\circ/k$ with $\gcd(j, k) = 1$, has order $k$. So the rotations through $90^\circ$ and $270^\circ$ have order $4$: $3 \cdot 2 = 6$ elements. Those through $180^\circ$ have order $2$: $3$ about face lines and $6$ about edge lines, $9$ in all. Those through $120^\circ$ and $240^\circ$ have order $3$: $4 \cdot 2 = 8$. With the identity, $1 + 9 + 8 + 6 = 24$. The number of cyclic subgroups of order $d$ is the number of elements of order $d$ divided by $\varphi(d)$ ([[grp.foundations.elements-of-order-d-multiple-of-phi]]): $9/1$, $8/2$, $6/2$. These are the $9$ half-turns, the $4$ vertex lines and the $3$ face lines.
+
+  (b) $x^d = e$ exactly when $|x|$ divides $d$. Add the counts of (a) over the orders dividing $d$: for $d = 2$, $1 + 9$; for $d = 3$, $1 + 8$; for $d = 4$ and $d = 8$, $1 + 9 + 6$; for $d = 6$, $1 + 9 + 8$; for $d = 12$ and $d = 24$, everything.
+
+  (c) $m$ is the least common multiple of the orders, $\operatorname{lcm}(2, 3, 4) = 12$ ([[grp.foundations.exponent-and-element-orders]]). $R$ has no element of order $24$, so it is not cyclic; another reason is that $x^2 = e$ has $10 > 2$ solutions, while a cyclic group has at most $d$ solutions of $x^d = e$ ([[grp.foundations.roots-of-identity-among-powers]]). $R$ is not abelian: an abelian group containing elements of orders $4$ and $3$ contains their product, of order $12$ ([[grp.foundations.commuting-coprime-orders]]), and $R$ has no element of order $12$.
+
+  Two checks against the theorems of the cluster: every order divides $24$ ([[grp.foundations.order-divides-group-order]]), and the number of elements of order $2$ is odd ([[grp.foundations.even-order-has-involution]]). The divisors $6$, $8$, $12$ and $24$ of the group order are not orders of elements.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 812
+  last: 837
+solves: x.grp.foundations.mixed-sheet.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.eg-q8-and-a4-by-cyclic-subgroups
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.even-order-has-involution
+- grp.foundations.exponent-and-element-orders
+- grp.foundations.order-divides-group-order
+- grp.foundations.roots-of-identity-among-powers
+- grp.zoo.s4
+- tech.count-elements-by-order
+- x.grp.foundations.generators-and-totient.11
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.eg-q8-and-a4-by-cyclic-subgroups]]; [[x.grp.foundations.generators-and-totient.11]];
+    [[grp.actions.orbit-stabiliser]], which proves that there are $24$ rotations; the group is a copy
+    of $S_4$ ([[grp.zoo.s4]]).'

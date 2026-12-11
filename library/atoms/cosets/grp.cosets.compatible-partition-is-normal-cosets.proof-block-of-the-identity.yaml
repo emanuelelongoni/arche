@@ -1,0 +1,55 @@
+id: grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on compatible partitions: look at the block of $e$.**
+
+  *Idea.* Compatibility lets us multiply a relation $x \sim y$ on either side by any element (since that element is related to itself). Multiplying $a \sim b$ on the left by $a^{-1}$ turns it into $e \sim a^{-1}b$, so the whole partition is determined by the block of $e$; and multiplying $n \sim e$ by $g$ and $g^{-1}$ shows that block is normal.
+
+  *Part 1.* Let $N \trianglelefteq G$ and let $a \sim a'$, $b \sim b'$ mean $aN = a'N$ and $bN = b'N$. By [[grp.cosets.coset-multiplication-well-defined]], $abN = a'b'N$, so $ab \sim a'b'$. The rule on blocks is $(aN)(bN) = abN$, the operation of [[grp.cosets.quotient-group]].
+
+  *Part 2.* Suppose the partition is compatible. Since every element lies in its own block, $c \sim c$ for every $c$, so compatibility gives, for all $x, y, c \in G$:
+
+  $$x \sim y \ \Longrightarrow \ cx \sim cy \ \text{ and } \ xc \sim yc . \qquad (\ast)$$
+
+  Let $N$ be the block of $e$, so that $x \in N$ exactly when $x \sim e$.
+
+  *$N$ is a subgroup.* $e \in N$. If $x, y \in N$, then $x \sim e$ and $y \sim e$ give $xy \sim ee = e$ by compatibility, so $xy \in N$. If $x \in N$, then multiplying $x \sim e$ on the left by $x^{-1}$, by $(\ast)$, gives $e \sim x^{-1}$, so $x^{-1} \in N$.
+
+  *$N$ is normal.* If $x \in N$ and $g \in G$, then $x \sim e$ gives $gx \sim g$ and then $g x g^{-1} \sim g g^{-1} = e$, by $(\ast)$ twice. So $g x g^{-1} \in N$, which is condition 2 of [[grp.cosets.normal-subgroup]].
+
+  *The blocks are the cosets of $N$.* For $a, b \in G$: if $a \sim b$ then, multiplying on the left by $a^{-1}$, $e \sim a^{-1}b$; if $e \sim a^{-1}b$ then, multiplying on the left by $a$, $a \sim b$. So $a \sim b$ exactly when $a^{-1} b \in N$, which by [[grp.cosets.coset-equality]] is exactly when $b \in aN$. The block of $a$ is therefore $aN$. Since $N$ is normal, $aN = Na$ (condition 3). $\blacksquare$
+
+
+  The proof uses inverses in three places: to show $x^{-1} \in N$, to conjugate by $g$ (multiplying on the right by $g^{-1}$), and to pass from $a \sim b$ to $e \sim a^{-1}b$. In a monoid none of these steps is available, and the theorem fails there ([[grp.cosets.false-compatible-partition-in-a-monoid]]). No second proof with a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 310
+  last: 333
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-multiplication-well-defined]] (part 1), [[grp.cosets.quotient-group]]
+    (part 1), [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.coset-multiplication-well-defined
+  citation: '[[grp.cosets.coset-multiplication-well-defined]] (part 1), [[grp.cosets.quotient-group]]
+    (part 1), [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset-multiplication-well-defined]] (part 1), [[grp.cosets.quotient-group]]
+    (part 1), [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.coset-multiplication-well-defined]] (part 1), [[grp.cosets.quotient-group]]
+    (part 1), [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.compatible-partition-is-normal-cosets
+references:
+- grp.cosets.coset-equality
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.false-compatible-partition-in-a-monoid
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-multiplication-well-defined]] (part 1), [[grp.cosets.quotient-group]] (part 1),
+    [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - Direct.

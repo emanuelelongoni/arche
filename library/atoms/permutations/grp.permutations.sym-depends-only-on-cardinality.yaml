@@ -1,0 +1,16 @@
+id: grp.permutations.sym-depends-only-on-cardinality
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (only the size of the set matters).** Let $f : X \to Y$ be a bijection between sets. Then
+
+  $$\Phi_f : \operatorname{Sym}(X) \to \operatorname{Sym}(Y), \qquad \Phi_f(\sigma) = f \sigma f^{-1},$$
+
+  is an isomorphism of groups. It renames the points: $\Phi_f(\sigma)$ sends $f(x)$ to $f(\sigma(x))$ for every $x \in X$. In particular, if $X$ has $n \ge 1$ elements then $\operatorname{Sym}(X)$ is isomorphic to $S_n$, and so has $n!$ elements. (For $X = \emptyset$ there is no $S_0$ in this lesson; $\operatorname{Sym}(\emptyset)$ has exactly one element, the empty map, as remarked at the end of [[grp.permutations.symmetric-group.proof-check-the-axioms]], which agrees with $0! = 1$.)
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 114
+  last: 120
+references:
+- grp.permutations.symmetric-group.proof-check-the-axioms

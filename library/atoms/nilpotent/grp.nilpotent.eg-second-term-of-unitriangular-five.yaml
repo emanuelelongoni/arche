@@ -1,0 +1,20 @@
+id: grp.nilpotent.eg-second-term-of-unitriangular-five
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example ($[\gamma_2, \gamma_2]$ in the unitriangular group of degree $5$).** Let $F$ be a field and $U$ the group of $5 \times 5$ upper unitriangular matrices over $F$. By [[grp.nilpotent.unitriangular-nilpotent]], $U$ has class $4$ and $\gamma_k$ is the set of $1 + \alpha$ with $\alpha$ of depth at least $k$, in the language of the pair; in particular $\gamma_4 = \lbrace 1 + t e_{15} : t \in F \rbrace$.
+
+  By [[grp.nilpotent.commutators-of-series-terms]], $U'' = [\gamma_2, \gamma_2] \le \gamma_4$. Every element of $\gamma_4$ is a commutator of two elements of $\gamma_2$: for $t \in F$ put $a = 1 + t e_{13}$ and $b = 1 + e_{35}$; then $ab = 1 + t e_{13} + e_{35} + t e_{15}$ and $ba = 1 + t e_{13} + e_{35}$, so
+
+  $$[1 + t e_{13},\ 1 + e_{35}] = (ba)^{-1}(ab) = 1 + (ba)^{-1}\, t e_{15} = 1 + t e_{15} .$$
+
+  So $U'' = \gamma_4$, which is not trivial, and $U''' = [\gamma_4, \gamma_4] = 1$ because $\gamma_4$ is abelian. The derived series is $U > \gamma_2 > \gamma_4 > 1$: derived length $3$, which is the bound $\lfloor \log_2 4 \rfloor + 1$ of [[grp.nilpotent.derived-length-bound]]. Over $\mathbb{F}_2$ the orders are $2^{10}, 2^6, 2, 1$. Compare $D_{16}$, also of class $4$, where $\gamma_2$ is cyclic and the derived length is $2$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 497
+  last: 505
+references:
+- grp.nilpotent.commutators-of-series-terms
+- grp.nilpotent.derived-length-bound
+- grp.nilpotent.unitriangular-nilpotent

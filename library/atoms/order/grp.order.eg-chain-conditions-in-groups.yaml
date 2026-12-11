@@ -1,0 +1,17 @@
+id: grp.order.eg-chain-conditions-in-groups
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the chain conditions on subgroups).**
+
+  - $\mathbb{Z}$ has the ascending and not the descending chain condition, and the Prüfer $2$-group the reverse, as the pair shows.
+  - $\mathbb{Q}$ has neither. Going up, $\tfrac{1}{n!}\mathbb{Z} \subsetneq \tfrac{1}{(n+1)!}\mathbb{Z}$ for $n \ge 1$, since $\tfrac{1}{n!} = (n+1) \cdot \tfrac{1}{(n+1)!}$ and $\tfrac{1}{(n+1)!}$ is not an integer multiple of $\tfrac{1}{n!}$. Going down, $\mathbb{Z} \supsetneq 2\mathbb{Z} \supsetneq 4\mathbb{Z} \supsetneq \cdots$.
+  - A finite group has both: the terms of a strictly monotone sequence of subgroups are distinct, and there are finitely many subgroups.
+  - A group with the descending chain condition on subgroups has no element of infinite order (Exercise 15), so $\mathbb{Z}$, $\mathbb{Z}^n$ for $n \ge 1$, and $\mathbb{Q}$ fail it ($\mathbb{Z}^0$ is the trivial group, which has it). $\mathbb{Z}^n$ has the ascending condition, because all its subgroups are finitely generated ([[grp.abelian.subgroups-of-free-abelian]]) and a group whose subgroups are all finitely generated has the ascending condition (Exercise 9).
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 394
+  last: 401
+references:
+- grp.abelian.subgroups-of-free-abelian

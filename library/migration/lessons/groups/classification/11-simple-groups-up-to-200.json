@@ -1,0 +1,289 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.classification.simple-groups-up-to-200",
+    "title": "The simple groups of order at most 200",
+    "cluster": "grp.classification",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The whole lesson is about this definition; an abelian simple group has prime order, which is used to know that a simple group of composite order is not abelian."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The opening paragraph uses that a group of composite order has a subgroup of prime order, so an abelian simple group has prime order; Exercise 9 (Case 1) takes a subgroup of order 5 of N; Exercise 1 uses the same remark for abelian groups of the six orders."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "The proof of the main theorem quotes it for every order below 60 instead of redoing those orders; the false statement on the filters cites it for order 56 through the Sylow cluster's example; Exercise 5 uses it."
+      },
+      {
+        "id": "grp.sylow.simple-of-order-60",
+        "reason": "The main theorem quotes from it that a simple group of order 60 is isomorphic to A_5."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Every list of possible numbers of Sylow subgroups (the values allowed for n_p) comes from it, in the definition of the four tests and in every proof and solution that counts Sylow subgroups."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Part 5 of the theorem on filters uses that conjugation is transitive on the Sylow p-subgroups; so do the pair (order 72), Exercise 7 (every Sylow 2-subgroup of A_5 is conjugate to the one fixing 5, and some element moves a Sylow 5-subgroup of A_5), Exercise 9 (Case 1, the six Sylow 5-subgroups are conjugate and so all lie in N), Exercise 10 (the action on the eight Sylow 7-subgroups is transitive, and the Sylow 3-subgroups of N_G(P) are conjugate in N_G(P)) and Exercise 12 (order 240, the subgroups of order 3 are conjugate)."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "Part 3 of the theorem on filters, the pair (order 84) and every solution that ends with a single Sylow subgroup use that it is normal."
+      },
+      {
+        "id": "grp.sylow.containment",
+        "reason": "The example of order 144 uses that a 3-subgroup of N_G(Q) lies in its only Sylow 3-subgroup Q."
+      },
+      {
+        "id": "grp.sylow.arithmetic-condition",
+        "reason": "Test T3 is the condition of being forced at a prime, as defined there; Exercise 1 asks for it."
+      },
+      {
+        "id": "grp.sylow.elements-of-order-p",
+        "reason": "Two distinct subgroups of prime order meet only in e; every count of elements of order 5, 7, 11 or 3 (orders 105, 132, 168 and 180, Exercises 2, 6, 7, 8, 9 and 12) uses it."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Part 1 of the theorem on filters removes prime-power orders by it."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "A Sylow 3-subgroup of order 9 is abelian, so it normalises each of its subgroups; used at orders 144, 180 and 252."
+      },
+      {
+        "id": "grp.classification.twice-odd-index-two",
+        "reason": "Part 2 of the theorem on filters removes the orders 2m with m odd by it; Exercise 9 uses its part 2 (in a group of order 30 the subgroup of order 15 is the set of elements of odd order)."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Part 4 of the theorem on filters, both proofs on order 120 and Exercise 5 let a group act on the left cosets of a subgroup."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "Part 4 of the theorem on filters is its case of a simple group, sharpened to A_k."
+      },
+      {
+        "id": "grp.actions.transitive-is-coset-action",
+        "reason": "The remark after the proof of the theorem on filters uses it to say that the action on the Sylow p-subgroups is the action on the cosets of a normaliser, so that part 5 and the argument of the pair are one idea."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Part 5 of the theorem on filters reads n_p as the index of a normaliser; the example of order 144 uses the sizes of orbits of P on the Sylow 3-subgroups; Exercise 10 uses the stabilisers in N_G(P)."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Exercise 10 uses that a group of order 3 acting on 8 points fixes a number of them congruent to 8 modulo 3."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Part 4 of the theorem on filters composes with the sign to land in A_k; Proof B on order 120 uses that a 5-cycle is even; Exercise 4 that a 4-cycle is odd."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "A_k is the kernel of the sign and has order k!/2; used in part 4 of the theorem on filters and in both proofs on order 120."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The order of a subgroup of A_k divides k!/2; both proofs on order 120 compute the index 360/120 = 3 of G' in A_6; the order of N_G(D) is a multiple of 9 at orders 144, 180 and 252."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "At order 180 with six Sylow 5-subgroups the image has index 2 in A_6 and so is normal there; Exercise 7 uses it to place a copy of A_5 inside A_6."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "At orders 144, 180 and 252 the set PQ of two Sylow 3-subgroups meeting in a subgroup of order 3 has 27 elements."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "In part 4 of the theorem on filters the kernel of a homomorphism onto a subgroup of a group of order 2 has index 1 or 2; Exercise 7 identifies the image of A_5 x C_3 acting on its Sylow 5-subgroups with the quotient by the kernel."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Exercises 8 and 9 pass normality from a normal subgroup to the only subgroup of a given order inside it."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercises 8 and 9 take the preimage of a normal subgroup of a quotient."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Exercise 11 bounds N(P)/C(P) for a subgroup P of order 3 by Aut(C_3), of order 2."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "Existence of a simple group of order 60 in the main theorem; Exercise 7 uses it for the kernel of A_5 acting on its Sylow 5-subgroups."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "Proof A on order 120 and the case of six Sylow 5-subgroups at order 180 use that A_6 is simple."
+      },
+      {
+        "id": "grp.zoo.psl2-f7",
+        "reason": "Existence of a simple group of order 168, its Sylow numbers 8, 28, 21 and its orders of elements; its simplicity is quoted from grp.linear.psl-simple (statement only, since the linear cluster is not a dependency of this one) and checked for this one group by the script."
+      },
+      {
+        "id": "grp.zoo.a5",
+        "reason": "The orders of the elements of A_5 (Exercise 4) and its Sylow numbers 5, 10, 6 (Exercise 7)."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "S_4 x C_3 is the model of order 72 in the pair."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "D_28, of order 56, is the witness in Exercise 2."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "Groups of order 15, 21 and 35 that the solutions meet are as it says (cyclic for 15 and 35; a group of order 21 has one subgroup of order 7)."
+      },
+      {
+        "id": "grp.classification.order-30",
+        "reason": "Exercise 9 uses that a group of order 30 has a normal cyclic subgroup of order 15."
+      },
+      {
+        "id": "grp.classification.order-12-normal-sylow",
+        "reason": "Exercise 9 uses that a group of order 12 has a normal Sylow subgroup, the only one of its order; the witness of the false statement that unforced orders carry simple groups cites it for the fact that no group of order 12 is simple."
+      },
+      {
+        "id": "grp.sylow.eg-order-56-both-ways",
+        "reason": "The false statement on the filters cites it for the fact that no group of order 56 is simple."
+      }
+    ],
+    "techniques": [
+      "tech.sieve-the-orders",
+      "tech.narrow-the-sylow-count",
+      "tech.count-elements-until-no-room",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.normalise-a-sylow-intersection",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.act-on-cosets",
+      "tech.list-the-possible-kernels",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.count-two-ways",
+      "tech.count-fixed-points-mod-p",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.lift-from-a-quotient",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.realise-inside-a-concrete-group",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.sylow.simple-embeds-in-alternating",
+        "rel": "specialises",
+        "to": "grp.classification.simple-order-filters",
+        "reason": "It is parts 4 and 5 of the theorem on filters, stated in the Sylow cluster for its own use below order 60."
+      },
+      {
+        "from": "grp.classification.simple-up-to-200",
+        "rel": "uses",
+        "to": "grp.sylow.no-simple-below-60",
+        "reason": "The proof quotes every order below 60 from it and treats only the orders from 60 to 200."
+      },
+      {
+        "from": "grp.classification.eg-order-144",
+        "rel": "same-idea-as",
+        "to": "grp.sylow.sylow-intersection-normaliser",
+        "reason": "Both take two Sylow p-subgroups meeting in a subgroup D of index p in each, put both inside N_G(D), and use that N_G(D) is then large."
+      },
+      {
+        "from": "grp.classification.simple-order-filters",
+        "rel": "uses",
+        "to": "grp.classification.twice-odd-index-two",
+        "reason": "Part 2 of the theorem on filters is the theorem on order twice an odd number, read as a statement about simple groups."
+      },
+      {
+        "from": "grp.classification.no-simple-of-order-120.proof-index-three-in-a6",
+        "rel": "uses",
+        "to": "grp.permutations.an-simple",
+        "reason": "The proof ends by finding a normal subgroup of A_6 other than e and A_6, which the simplicity of A_6 forbids."
+      },
+      {
+        "from": "grp.classification.false-filters-suffice",
+        "rel": "contrasts-with",
+        "to": "grp.sylow.no-room-for-a-second-sylow",
+        "reason": "The four tests look at one prime at a time and pass order 56; the count of elements plays two primes against each other and removes it."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/simple_up_to_200.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 28,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson, 20 objections (1 error, 1 gap, 3 unclear, 15 nits); round 2 the 17 units changed in round 1 or with an error or gap objection, plus the front matter, opening paragraph and check record, 8 nits; all 28 resolved; the changes of round 2 were not attacked again"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 127,
+      "last": 133,
+      "text": "# The simple groups of order at most 200\n\nAll groups in this lesson are finite. A group is *simple* when it is not $\\lbrace e \\rbrace$ and its only normal subgroups are $\\lbrace e \\rbrace$ and itself ([[grp.homs.simple-group]]). An abelian simple group has prime order, since in an abelian group every subgroup is normal and a group of composite order $n$ has a subgroup of order a prime $p \\mid n$ with $p < n$ ([[grp.actions.cauchy]]); and the cyclic groups $C_p$ are simple by Lagrange's theorem. So the question is about non-abelian simple groups. For a prime $p$ dividing $|G|$, $n_p$ or $n_p(G)$ is the number of Sylow $p$-subgroups of $G$ and $\\mathrm{Syl}_p(G)$ is the set of them. If $|G| = n = p^a m$ with $p \\nmid m$, the Sylow theorems ([[grp.sylow.counting]]) say that $n_p$ divides $m$ and $n_p \\equiv 1 \\pmod p$; a divisor $d$ of $m$ with $d \\equiv 1 \\pmod p$ is called a value *allowed for $n_p$*. The earlier lessons of this cluster built groups; this one shows that groups of most orders cannot be simple, and finds the orders up to $200$ that can.\n\n## Two cases first"
+    },
+    {
+      "first": 152,
+      "last": 153,
+      "text": "## Statements"
+    },
+    {
+      "first": 190,
+      "last": 191,
+      "text": "## Proofs"
+    },
+    {
+      "first": 276,
+      "last": 277,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 358,
+      "last": 359,
+      "text": "## Exercises"
+    },
+    {
+      "first": 646,
+      "last": 739,
+      "text": "## Techniques in this lesson\n\n**[[tech.sieve-the-orders]]: run the cheap general tests over every order, and treat by hand only what survives.** Used in [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]], produced by the table [[grp.classification.eg-sieve-table]], and in Exercise 12. Where else: [[grp.sylow.no-simple-below-60]] and [[grp.sylow.eg-table-below-60]], for the orders below $60$. This technique is proposed, not yet in the registry.\n\n**[[tech.narrow-the-sylow-count]]: list the divisors of the index that are 1 modulo p.** Used in the pair, in test T3, at every order treated by hand (105, 120, 132, 144, 168, 180) and in Exercises 1, 6, 8, 9 and 12. Where else: [[grp.sylow.forced-means-normal]]; [[grp.classification.order-30]].\n\n**[[tech.count-elements-until-no-room]]: count the elements that many Sylow subgroups must hold.** Used at orders $105$ and $132$ in the proof of the main theorem, in the case $n_5 = 36$ at order $180$, and in Exercises 2, 3, 6, 8 and 12. Where else: [[grp.sylow.order-p2q.proof-count-elements]]; [[grp.classification.order-12-normal-sylow]].\n\n**[[tech.compare-the-order-with-n-factorial]]: a homomorphism to a symmetric group that is too small has a kernel.** Used in the pair (order $72$), in parts 4 and 5 of the theorem on filters (as test T4), in Proof A on order $120$ (applied to $A_6$), at orders $144$ and $180$ (index of $N_G(D)$) and in Exercise 4(c). Where else: [[grp.sylow.sylow-count-factorial]]; [[grp.actions.n-factorial]].\n\n**[[tech.normalise-a-sylow-intersection]]: take two Sylow subgroups that meet, and look at the normaliser of the intersection.** Used in [[grp.classification.eg-order-144]], in the proof for order $180$ and at order $252$ in Exercise 12. Where else: [[grp.sylow.sylow-intersection-normaliser]]; [[grp.sylow.simple-of-order-60]], where one proof finds a subgroup of index $5$ in this way.\n\n**[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates is the index of the normaliser.** Used in the pair, in part 5 of the theorem on filters, and in Exercises 10 and 11. Where else: [[grp.sylow.counting]]; [[grp.actions.orbit-stabiliser]].\n\n**[[tech.act-on-cosets]]: act on the cosets of a subgroup to get a homomorphism to $S_k$.** Used in part 4 of the theorem on filters, in both proofs on order $120$ (with $A_6$ acting on the cosets of $G'$), and in Exercise 5. Where else: [[grp.actions.n-factorial]]; [[grp.classification.twist-up-to-generator-change.proof-act-on-cosets-of-b]].\n\n**[[tech.list-the-possible-kernels]]: a homomorphism out of a simple group is injective or trivial.** Used in part 4 of the theorem on filters, in Proof A on order $120$ (for $A_6$), and in Exercises 7 and 10. Where else: [[grp.permutations.an-simple]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of orbit sizes, each dividing the order.** Used in the first step of [[grp.classification.eg-order-144]], where sixteen Sylow $3$-subgroups would be $1$ plus orbits of size $9$. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.sylow.counting]].\n\n**[[tech.count-two-ways]]: count one set of pairs in two ways.** Used in Exercise 10 (pairs of a subgroup of order $3$ and a Sylow $7$-subgroup it normalises) and in Exercise 12 at order $240$. Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]].\n\n**[[tech.count-fixed-points-mod-p]]: a $p$-group fixes as many points as the whole set has, modulo $p$.** Used in Step 3 of Exercise 10. Where else: [[grp.sylow.counting]]; [[grp.pgroups.centre-nontrivial]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup defined without choices inside a normal subgroup is normal.** Used in Exercises 8 and 9. Where else: [[grp.classification.order-30]]; [[grp.sylow.order-pqr]].\n\n**[[tech.lift-from-a-quotient]]: find a subgroup of $G/N$ and take its preimage.** Used in Exercises 8 and 9. Where else: [[grp.sylow.normal-sylow-index]]; [[grp.homs.correspondence]].\n\n**[[tech.identify-by-a-faithful-action-and-order]]: embed in $S_n$ or $A_n$ and compare orders.** Used in Exercise 5 to name a simple group with a subgroup of index $5$ as $A_5$. Where else: [[grp.sylow.simple-of-order-60]]; [[grp.classification.s4-index-two-is-a4]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a group by affine maps of a field.** Used in Exercise 11. Where else: [[grp.sylow.affine-group-of-order-pq]]; [[grp.classification.eg-affine-model]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on the small standard groups.** Used in Exercise 4(a), where $C_5$ refutes it, and in [[grp.classification.false-simple-order-not-prime-power]]. Where else: [[grp.zoo.counterexamples]].\n\nExercise 4(b) uses none of these: it reads off the cycle types of $A_5$. Proof B on order $120$ turns on a move not in the registry, that an element whose order has only prime factors larger than $k$ fixes each of $k$ points it permutes; it is used only there and in the remark on index $2$ at order $180$, so it is not proposed as a technique.\n\n## Connections\n\n- **What the lesson uses.** The Sylow theorems for every count ([[grp.sylow.counting]], [[grp.sylow.conjugacy]]); the action on cosets and its kernel ([[grp.actions.n-factorial]]), sharpened by the sign to land in $A_k$; the non-trivial centre of a $p$-group ([[grp.pgroups.centre-nontrivial]]); the theorem on order twice an odd number from this cluster ([[grp.classification.twice-odd-index-two]]); and, for orders $120$ and $180$, the simplicity of $A_6$ ([[grp.permutations.an-simple]]), which Proof B on order $120$ avoids.\n- **What it extends.** The Sylow cluster proves that there is no non-abelian simple group of order below $60$ ([[grp.sylow.no-simple-below-60]]) and that a simple group of order $60$ is $A_5$ ([[grp.sylow.simple-of-order-60]]); this lesson carries the search to $200$. Parts 4 and 5 of the theorem on filters are the statement the Sylow cluster plans as [[grp.sylow.simple-embeds-in-alternating]], and the example of order $144$ is the move it plans as [[grp.sylow.sylow-intersection-normaliser]].\n- **What it points to.** The group of order $168$ is studied in the linear cluster as $\\mathrm{PSL}_2(\\mathbb{F}_7)$ ([[grp.linear.psl-simple]], [[grp.linear.exceptional-isomorphisms]]) and in the Sylow cluster ([[grp.sylow.simple-168-first-facts]], [[grp.sylow.eg-gl3-f2]]). Dropping the bound $200$, the next order of a non-abelian simple group is $360$, that of $A_6$.\n- **What it is easily confused with.** Allowed Sylow numbers do not make a simple group ([[grp.classification.false-unforced-means-simple]]); nor does passing every test ([[grp.classification.false-filters-suffice]]); nor do the Sylow numbers at two primes decide simplicity (Exercise 11). Sylow subgroups of composite order may share elements, which a count must not ignore (Exercise 2). The tests look at one prime at a time; the count of elements, as in [[grp.sylow.no-room-for-a-second-sylow]], plays two primes against each other, and that is what removes orders $56$, $105$ and $132$.\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent examined the whole lesson: the front matter, the opening paragraph, the pair, the definition of the four tests, the five theorems and their five proofs with the comparison of the proofs on order $120$, the three examples, the four false statements, Exercises 1 to 12, and the sections on techniques, connections and this record. It recomputed the whole sieve up to $200$ (the $139$ orders, the $49$, $71$ and $11$ orders removed first by T2, T3 and T4, the eight survivors and every row of values left), the survivors $240$ and $252$ from $201$ to $260$ with their values, the order $12$ as the smallest unforced order that is not a prime power, $\\mathrm{PSL}_2(\\mathbb{F}_7)$ from its three generators (order $168$, element orders, $n_7 = 8$, $n_3 = 28$, $n_2 = 21$, simplicity, and the $28$ subgroups of order $3$ each normalising two Sylow $7$-subgroups), $D_{28}$, $A_5$, $A_5 \\times C_3$, $S_4 \\times C_3$, the elements of odd order of $A_6$, and the groups $F$, $F \\times C_3$ and $\\Gamma$ of Exercise 11; it re-derived every proof and solution and checked the forms of the exercises, and found every concrete claim right and no proof that fails. It raised 20 objections: 1 error, 1 gap, 3 unclear points and 15 nits. Each was checked before it was answered, by re-deriving the mathematics and, where a number or a group was in question, by the script or by sympy (the survivors from $261$ to $360$, the Sylow $2$-subgroups of $A_5$, the action of $\\mathrm{SL}_2(\\mathbb{F}_7)$ on the projective line). Nineteen were accepted and resolved by a change; objection 20 asked for none. None is open, and no unit is disputed. Every unit is now marked `attacked`. The changes made in this round, including the reworded statement of Exercise 12 and the new sentences in the example on order $168$ and in Exercise 7, were not attacked again; the script was rerun on them and asserts their new concrete claims.\n\n1. [[grp.classification.pair-order-84-and-order-72]], *error.* The answer to the prompt said that a simple group of order $n$ must have $n_p > 1$ for every prime $p$ dividing $n$, which is false for $C_p$. *Fixed:* it now says \"a non-abelian simple group\", and adds in a parenthesis that both conditions fail for $C_p$.\n2. [[x.grp.classification.simple-groups-up-to-200.07]], *gap.* The solution showed that the $15$ products of two disjoint transpositions lie in five subgroups of order $4$, then concluded $n_2(A_5) = 5$ without showing that every subgroup of order $4$ is one of the five. *Fixed:* the solution now names the five subgroups $V_1, \\dots, V_5$, shows they are different, and uses that every Sylow $2$-subgroup is conjugate to $V_5$ ([[grp.sylow.conjugacy]]) and that $g V_5 g^{-1} = V_{g(5)}$. The reason for [[grp.sylow.conjugacy]] in `assumes` names Exercise 7. The script asserts that the Sylow $2$-subgroups of $A_5$ are exactly the five $V_i$.\n3. [[grp.classification.simple-order-filters]], paragraph after the statement, *unclear.* It said the hypothesis \"non-abelian\" is used in parts 1, 2 and 4, omitting part 3 (whose proof uses part 1) and part 5 (which rests on parts 3 and 4), and said only parts 1 and 2 fail without it, while $C_5$ breaks parts 3 and 5 and $C_2$ with $H = \\lbrace e \\rbrace$ breaks part 4. *Fixed:* the paragraph now says where each part uses the hypothesis and gives a witness for the failure of every part: $C_5$ for parts 1, 3 and 5, and $C_2$ for parts 2 and 4 ($A_2$ has one element). The script asserts these instances.\n4. [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]], *Uses*, *nit.* The proof quotes [[grp.linear.psl-simple]] and uses the Sylow congruences at orders $105$ and $132$, but *Uses* listed neither. *Fixed:* *Uses* now lists [[grp.sylow.counting]] and [[grp.linear.psl-simple]] (quoted), beside [[grp.zoo.psl2-f7]], which the proof uses for the order of the group.\n5. [[grp.classification.no-simple-of-order-120.proof-too-many-five-cycles]], *Uses*, *nit.* It lacked [[grp.sylow.counting]] (the values of $n_5$, taken from Proof A) and a citation for the order $360$ of $A_6$. *Fixed:* *Uses* now lists [[grp.sylow.counting]] and [[grp.permutations.alternating-group]]; Proof A, which also uses $|A_6| = 360$, now lists [[grp.permutations.alternating-group]] too.\n6. [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]], case $n_5 = 6$, *nit.* The parenthesis said that a subgroup of index $2$ contains the square of every element, hence every element of odd order, without a reason. *Fixed:* it now gives both reasons: $(gH)^2 = H$ in the quotient of order $2$, and an element $g$ of odd order $2j + 1$ is $(g^{j+1})^2$.\n7. Opening paragraph (not a unit), *nit.* \"An abelian simple group has prime order\" was argued only for finite groups, and the lesson never said its groups are finite. *Fixed:* the paragraph now opens by saying that all groups in the lesson are finite.\n8. [[grp.classification.eg-order-168-sylow-numbers]], *nit.* It identified $\\mathrm{PSL}_2(\\mathbb{F}_7)$ with the permutation group generated by $x \\mapsto x + 1$, $x \\mapsto 2x$ and $x \\mapsto -1/x$ without a reason. *Fixed:* the example now lets $\\mathrm{SL}_2(\\mathbb{F}_7)$ act on the projective line by $x \\mapsto (ax + b)/(cx + d)$, shows that the kernel is $\\lbrace I, -I \\rbrace$ (a matrix fixing $\\infty$, $0$ and $1$ is scalar), names matrices of determinant $1$ giving the three maps, and says the script finds that they generate all $168$ permutations of the image. The script asserts the kernel, the three matrices, and that the image of $\\mathrm{SL}_2(\\mathbb{F}_7)$ is exactly the group generated, of order $168$.\n9. [[x.grp.classification.simple-groups-up-to-200.03]], closing remark, *nit.* \"The count needs the value of $n_2$ as well\" overstated: it needs only $n_2 > 1$. *Fixed:* the remark now says that the count needs $n_2 > 1$, which part 3 of the theorem on filters gives, and that the congruence needs nothing about $n_2$.\n10. [[x.grp.classification.simple-groups-up-to-200.02]], *Where else*, *unclear.* It described the case $n_5 = 36$ at order $180$ as one where the Sylow $3$-subgroups \"are not assumed to meet only in $e$\", while that proof assumes it for a contradiction. *Fixed:* it now says that there the count is used to show that two Sylow $3$-subgroups must meet in more than $e$.\n11. [[x.grp.classification.simple-groups-up-to-200.08]], last paragraph, *nit.* \"Two groups of order $105$ show it\" is wrong for a universal statement, and $C_7 \\rtimes C_3$ left the action unnamed. *Fixed:* the paragraph now says \"For example\", names the action of $C_3$ (the maps $x \\mapsto 2^j x$ on the translations of $\\mathbb{F}_7$, the model the script builds) and says that both groups have a normal Sylow $7$-subgroup, as they must.\n12. [[x.grp.classification.simple-groups-up-to-200.12]], *What else*, *nit.* \"Running the tests further, $360$ passes\" hid that $264$, $280$, $288$, $315$, $336$ and $351$ pass first, and that $280$, the order of Exercise 6, is a survivor removed by a count. Recomputed: the orders from $261$ to $360$ that pass are exactly these and $360$. *Fixed:* the paragraph lists them, points to Exercise 6 for $280$, and keeps $A_6$ for $360$. The script asserts the list.\n13. [[x.grp.classification.simple-groups-up-to-200.12]], order $240$, *nit.* \"The cyclic subgroups of order $15$ are exactly the sixteen normalisers\" used without saying it that different Sylow $5$-subgroups have different normalisers. *Fixed:* the solution now says that each normaliser is cyclic of order $15$ with one subgroup of order $5$, the $P$ it normalises, so the sixteen are different; it also says why the sixteen cyclic groups give $16 \\cdot 8$ elements of order $15$ (eight generators each, none shared).\n14. [[x.grp.classification.simple-groups-up-to-200.12]], statement, *nit.* \"Run the four tests\" named the move [[tech.sieve-the-orders]] in the statement. *Fixed:* the statement now asks whether there is a non-abelian simple group of an order from $201$ to $260$, and in part (a) for the orders that resist quick arguments, with the arguments used. The solution of (a) now starts by saying how the move could be chosen, then runs the four tests, and says what a reader who used fewer tests, or a count of elements of prime order, would find; the script asserts that arithmetic. The form, level and id are unchanged.\n15. Notation, *nit.* $\\varphi$ was the coset homomorphism in part 4 of the proof of the theorem on filters and Euler's function in Exercise 12, and $\\phi$ was the Frobenius map in Exercise 11. *Fixed:* the coset homomorphism is now $\\rho$, the Frobenius map is $\\sigma$, and Exercise 12 counts the eight generators of a cyclic group of order $15$ in words.\n16. Remark after [[grp.classification.simple-order-filters.proof-from-earlier-results]], *nit.* It cited [[grp.actions.transitive-is-coset-action]] as a warrant, but the id was not in `assumes`. *Fixed:* it is added to `assumes`, with the remark named as its use.\n17. Front matter, `assumes` entry [[grp.classification.order-12-normal-sylow]], *nit.* Its reason named only Exercise 9, but [[grp.classification.false-unforced-means-simple]] also cites it. *Fixed:* the reason now names both.\n18. This record, *nit.* It said the script asserts \"$n_7 = 1$ in $C_7 \\times A_4$\" for the pair, a group the text never mentions. *Fixed:* that assertion is removed from the script and from this record.\n19. [[grp.classification.false-unforced-means-simple]] and [[x.grp.classification.simple-groups-up-to-200.01]], *unclear.* Both carried `script` while each had a sentence arguing a general claim by its own reasoning: the false statement about every group of order $12$ with three Sylow $2$-subgroups, and Exercise 1 that no group of the listed orders is simple. *Fixed* by turning both sentences into citations, so that `script` stays true under the rule below: the false statement now cites part 5 of [[grp.classification.simple-order-filters]] (test T4) and the arithmetic $3!/2 = 3$, which the script asserts; Exercise 1 now cites [[grp.sylow.normal-iff-unique]] and part 3 of the same theorem.\n20. Whole lesson, *nit (observation).* The route (a sieve; order $120$ by a subgroup of index $3$ in $A_6$; orders $144$ and $180$ by the normaliser of a Sylow $3$-intersection) is the standard one, but the wording is not a close paraphrase of any source, and no banned word occurs. *Not changed:* the attacker asked for no fix; the new text of this round was written in the same way, and none of the words that section 9 of the format bans occurs in it.\n\n**Attack, round 2 (2026-12-05).** A second agent examined the units changed in round 1 and those with an error or gap objection in round 1: the pair [[grp.classification.pair-order-84-and-order-72]]; the theorem [[grp.classification.simple-order-filters]] and its proof [[grp.classification.simple-order-filters.proof-from-earlier-results]] with the remark after it; both proofs on order $120$ ([[grp.classification.no-simple-of-order-120.proof-index-three-in-a6]], [[grp.classification.no-simple-of-order-120.proof-too-many-five-cycles]]) with their comparison; [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]]; [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]]; [[grp.classification.eg-order-168-sylow-numbers]]; [[grp.classification.false-unforced-means-simple]]; Exercises 1, 2, 3, 7, 8, 10, 11 and 12; and the front matter, the opening paragraph and this record. That is seventeen units. It recomputed with sympy the whole sieve to $200$, the survivors from $201$ to $360$, the forced primes of Exercise 1, the order $12$, $D_{28}$, $S_4 \\times C_3$, $A_5 \\times C_3$, the Sylow $2$-subgroups of $A_5$, the elements of odd order and of order $5$ in $A_6$, $\\mathrm{SL}_2(\\mathbb{F}_7)$ on the projective line and the facts about $\\mathrm{PSL}_2(\\mathbb{F}_7)$ used in Exercise 10, the groups $F$, $F \\times C_3$ and $\\Gamma$ of Exercise 11, and the $46$ primes up to $200$; it re-derived every proof and solution in scope and found every concrete claim right, no proof that fails, and every round-1 fix present as recorded. So the changes of round 1 have now been attacked. It raised 8 objections, all nits. Each was checked against the text before it was answered, and all eight were accepted and resolved by a change. None is open and no unit is disputed. The changes of this round were not attacked again; the script was rerun on them and asserts their new concrete claims.\n\n1. [[grp.classification.pair-order-84-and-order-72]], answer to the prompt, *nit.* The reason given for $n_p > 1$, that a single Sylow subgroup is normal, did not say why that subgroup is proper; it is $G$ itself when $G$ is a $p$-group. *Fixed:* the answer now says that the single Sylow subgroup is not $\\lbrace e \\rbrace$, since $p$ divides $|G|$, and is not $G$ unless $G$ is a $p$-group, which a non-abelian simple group is not (part 1 of the theorem on filters).\n2. [[x.grp.classification.simple-groups-up-to-200.01]], closing sentence, *nit.* Part 3 of the theorem on filters is about non-abelian simple groups, so it did not cover abelian groups of the six orders. *Fixed:* the sentence now concludes that no non-abelian group of these orders is simple, and adds that no abelian one is either, since an abelian simple group has prime order (the opening paragraph, from [[grp.actions.cauchy]]) and none of the six orders is prime. The script now asserts that none of the six is prime, so the unit keeps `script`; the reason for [[grp.actions.cauchy]] in `assumes` names Exercise 1.\n3. [[grp.classification.false-unforced-means-simple]], minimality, *nit.* \"Every $n < 12$ is a prime power or is forced at some prime\" fails at $n = 1$, which is neither, and for which the false statement's hypothesis holds vacuously while the group of order $1$ is not simple. *Fixed:* the claim is now that $12$ is the smallest witness with $n > 1$, and that every $n$ with $1 < n < 12$ is a prime power or is forced at some prime; a parenthesis sets the degenerate case $n = 1$ aside and says why it would otherwise count. The script now asserts that sentence as written, for each $n$ from $2$ to $11$.\n4. [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]] (case $n_5 = 36$), [[x.grp.classification.simple-groups-up-to-200.03]] (step 1) and [[x.grp.classification.simple-groups-up-to-200.12]] (order $252$), *nit.* \"If any two distinct Sylow $3$-subgroups met only in $e$\" can be read as \"if some two met only in $e$\", while each argument needs \"every two\". *Fixed:* all three now say \"every two\". The one other \"any two\" in the lesson, in Exercise 2 on $D_{28}$, states a fact about every pair and is left as it is.\n5. [[grp.classification.no-simple-of-order-120.proof-index-three-in-a6]], *Uses*, *nit.* The index $[A_6 : G'] = 360/120 = 3$ is Lagrange's theorem, which *Uses* did not list; Proof B takes the same step. *Fixed:* [[grp.cosets.lagrange]] is now in the *Uses* of both proofs on order $120$, and its reason in `assumes` names them.\n6. Front matter, `assumes` reason for [[grp.sylow.conjugacy]], *nit.* It described Exercise 10's use as \"all subgroups of order $3$ are conjugate\", while Exercise 10 uses conjugacy for the transitive action on the eight Sylow $7$-subgroups and for the Sylow $3$-subgroups of $N_G(P)$ being conjugate inside $N_G(P)$; and it omitted Exercise 9, whose Case 1 uses that the six Sylow $5$-subgroups are conjugate. Checked against the solutions: correct, and Exercise 7 also uses conjugacy for the Sylow $5$-subgroups of $A_5$ in part (b). *Fixed:* the reason now names these uses exactly, Exercise 9 among them.\n7. [[grp.classification.eg-order-168-sylow-numbers]] and the `assumes` reason for [[grp.sylow.elements-of-order-p]], *nit.* The example counted $8 \\cdot 6 = 48$ elements of order $7$ without a citation, and the reason did not name order $168$ or Exercise 9, which counts $24$ elements of order $5$. *Fixed:* the example now cites [[grp.sylow.elements-of-order-p]], and the reason names orders $105$, $132$, $168$ and $180$ and Exercises 2, 6, 7, 8, 9 and 12 (Exercise 7 counts the subgroups of orders $5$ and $3$ of $A_5$ from their elements).\n8. [[x.grp.classification.simple-groups-up-to-200.07]], closing remark, *nit.* It said the image of the action on the six Sylow $5$-subgroups \"is $A_5$\", while it is a subgroup isomorphic to $A_5$ (acting transitively on six points, not the stabiliser of a point), and it did not say why the image lies in $A_6$ and not only in $S_6$. *Fixed:* the remark now says that the image is isomorphic to $G$ modulo the kernel $\\lbrace e \\rbrace \\times C_3$, so to $A_5$ ([[grp.homs.first-isomorphism]]); that it lies in $A_6$ because its intersection with $A_6$ has index $1$ or $2$ in it and a subgroup of index $2$ would be normal ([[grp.cosets.index-two-normal]]), which the simplicity of $A_5$ forbids; and that it has order $60$ and index $6$ in $A_6$. The script now asserts that the $60$ elements of the factor $A_5$ act injectively and give the whole image, besides the $60$ even permutations it already asserted. The reasons for both cited ids in `assumes` name Exercise 7.\n\nThe attacker also asked that the note in `checks.attack`, which said the changes of round 1 had not been attacked again, be brought up to date; it now records both rounds.\n\n**The rule for `script`.** A unit keeps `script` only when the script asserts every concrete claim it makes about named finite groups or particular integers; general facts it merely cites do not take the mark away. A unit whose own statement is general (about every group of an order, or every order), or which proves a general claim by an argument of its own, does not carry `script`, even where the script checks instances of it. By this rule the theorems, their proofs, the pair (its claims are about every group of order $84$ or $72$), the examples of orders $144$ and $168$, the false statement on the prime $5$, and Exercises 2, 3, 4, 5, 6, 8, 9, 10 and 12 carry `attacked` without `script`. Exercise 4 lacks `script` because part (c) is a general claim about every simple group of order $168$.\n\n**Units marked `script`.** [[grp.classification.eg-sieve-table]], [[grp.classification.false-unforced-means-simple]], [[grp.classification.false-filters-suffice]], [[grp.classification.false-simple-order-not-prime-power]], and Exercises 1, 7 and 11. The minimality claims in the two false statements on orders $12$ and $56$ are about integers (no smaller order has the property), which the script checks over every smaller integer; the statement that no group of order $12$ or $56$ is simple is cited from other units, and the reason why three Sylow $2$-subgroups do not fit at order $12$ is cited from part 5 of the theorem on filters, with the arithmetic $3!/2 = 3$ asserted. In Exercise 1 the closing sentence, that no group of the listed orders is simple, cites part 3 of the theorem on filters and the fact that an abelian simple group has prime order; the one concrete claim it adds, that none of the six orders is prime, is asserted. [[grp.classification.false-simple-order-divisible-by-5]] lacks `script`: its claim that $168$ is the smallest witness rests on the main theorem, which is general; the script still checks the simplicity of $\\mathrm{PSL}_2(\\mathbb{F}_7)$ and which survivors of the sieve are not multiples of $5$.\n\n**What the script asserts.** `checks/simple_up_to_200.py` asserts:\n\n- the four tests over every order up to $200$: the $139$ composite orders that are not prime powers, the $49$, $71$ and $11$ orders removed first by T2, T3 and T4, the eight survivors, the values left at each prime for the survivors from $60$ on, and the Sylow numbers $5$, $10$, $6$ of $A_5$ (the sieve table);\n- that $12$ is the smallest order, not a prime power, at which no prime is forced, and that every $n$ with $1 < n < 12$ is a prime power or is forced at some prime; that $56$ is the only order below $60$ that passes the sieve, with $8!/2 = 20160$ and $7!/2 = 2520$ both multiples of $56$; that $C_5$ and $C_2$ are simple; that $\\mathrm{PSL}_2(\\mathbb{F}_7)$, built on the projective line, has order $168$ and is simple; that $3!/2 = 3$ is not a multiple of $12$; that $132$, $144$, $168$ are the survivors from $60$ to $200$ not divisible by $5$ (the four false statements);\n- the answers of Exercise 1, every list of allowed values in its solution, and that none of its six orders is prime; the counts $24$, $20$, $15$ of five-cycles, three-cycles and products of two disjoint transpositions in $A_5$, its Sylow numbers $6$, $10$, $5$, that its Sylow $2$-subgroups are exactly the five subgroups $V_i$, the Sylow numbers $5$, $10$, $6$ of $A_5 \\times C_3$, the kernel of order $3$, and the image: $60$ even permutations, of index $6$ in $A_6$, all given already by the factor $A_5$ acting injectively, so isomorphic to $A_5$ (Exercise 7); for $F$, $F \\times C_3$ and $\\Gamma$, their orders, $n_7(F) = n_7(F \\times C_3) = n_7(\\Gamma) = 8$, $n_3(F \\times C_3) = 1$, $n_3(\\Gamma) = 28$, $n_2(\\Gamma) = 1$, the normal subgroup of order $8$ in each, the centraliser of order $6$ of $\\sigma$, and that neither is simple (Exercise 11).\n\nIt also asserts instances only, which do not earn the mark: for the pair, the arithmetic, the four Sylow $3$-subgroups of $S_4 \\times C_3$ and the kernel of order $3$; the values $k!/2$ used in the theorem on filters, and its witnesses without the hypothesis \"non-abelian\" ($C_5$ has one Sylow $5$-subgroup, $1!/2$ is not an integer, $A_2$ has one element); the counts at orders $105$ and $132$; the simplicity of $A_5$; for order $120$, that $|A_6| = 360$, that $A_6$ has $144$ elements of order $5$ and is simple, and that $S_3$ has no element of order $5$; for orders $144$ and $180$, the arithmetic of the arguments and the $225$ elements of odd order of $A_6$; for order $168$, the allowed values, the realisation of $\\mathrm{PSL}_2(\\mathbb{F}_7)$ (the $336$ matrices of $\\mathrm{SL}_2(\\mathbb{F}_7)$ act on the projective line with kernel $\\lbrace I, -I \\rbrace$, the three generators come from the matrices named, of determinant $1$, and the image is exactly the group they generate, of order $168$) and, in $\\mathrm{PSL}_2(\\mathbb{F}_7)$, $n_7 = 8$, $n_3 = 28$, $n_2 = 21$, the numbers of elements of each order, normalisers of order $21$, and that each subgroup of order $3$ normalises exactly two Sylow $7$-subgroups (Exercise 10); for Exercise 2, that the seven Sylow $2$-subgroups of $D_{28}$ meet pairwise in the rotations of order dividing $4$; the arithmetic of Exercises 3, 5, 6, 9 and 12, including that $240$ and $252$ are the only orders from $201$ to $260$ that pass the sieve, that $264$, $280$, $288$, $315$, $336$, $351$ and $360$ are those from $261$ to $360$, the eight generators of a cyclic group of order $15$, and the bare counts $144 < 240$ and $36 \\ge 12$ at $252$; the element orders of $A_5$ and the values $k!/2$ against $168$ in Exercise 4; and $n_7 = 1$ in $C_{105}$ and in $C_5 \\times (C_7 \\rtimes C_3)$ in Exercise 8."
+    }
+  ],
+  "units": [
+    "grp.classification.pair-order-84-and-order-72",
+    "grp.classification.order-sieve",
+    "grp.classification.simple-order-filters",
+    "grp.classification.no-simple-of-order-120",
+    "grp.classification.no-simple-of-order-180",
+    "grp.classification.simple-up-to-200",
+    "grp.classification.simple-order-filters.proof-from-earlier-results",
+    "grp.classification.no-simple-of-order-120.proof-index-three-in-a6",
+    "grp.classification.no-simple-of-order-120.proof-too-many-five-cycles",
+    "grp.classification.no-simple-of-order-180.proof-sylow-3-intersection",
+    "grp.classification.simple-up-to-200.proof-sieve-then-hand-cases",
+    "grp.classification.eg-sieve-table",
+    "grp.classification.eg-order-144",
+    "grp.classification.eg-order-168-sylow-numbers",
+    "grp.classification.false-unforced-means-simple",
+    "grp.classification.false-filters-suffice",
+    "grp.classification.false-simple-order-divisible-by-5",
+    "grp.classification.false-simple-order-not-prime-power",
+    "x.grp.classification.simple-groups-up-to-200.01",
+    "x.grp.classification.simple-groups-up-to-200.02",
+    "x.grp.classification.simple-groups-up-to-200.03",
+    "x.grp.classification.simple-groups-up-to-200.04",
+    "x.grp.classification.simple-groups-up-to-200.05",
+    "x.grp.classification.simple-groups-up-to-200.06",
+    "x.grp.classification.simple-groups-up-to-200.07",
+    "x.grp.classification.simple-groups-up-to-200.08",
+    "x.grp.classification.simple-groups-up-to-200.09",
+    "x.grp.classification.simple-groups-up-to-200.10",
+    "x.grp.classification.simple-groups-up-to-200.11",
+    "x.grp.classification.simple-groups-up-to-200.12"
+  ]
+}

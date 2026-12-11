@@ -1,0 +1,30 @@
+id: tech.shear-by-a-central-homomorphism
+kind: technique
+cluster: techniques
+status: draft
+body: Build an automorphism g -> g f(g) from a homomorphism f of G into a central subgroup N that f kills;
+  conversely, measure an automorphism that moves every g inside its coset gN, N central, by the homomorphism
+  g -> g^-1 b(g). Composition of such automorphisms is multiplication of the homomorphisms.
+source:
+  path: lessons/groups/pgroups/proposals.yaml
+details:
+  id: tech.shear-by-a-central-homomorphism
+  name: Shear by a homomorphism into a central subgroup
+  move: Build an automorphism g -> g f(g) from a homomorphism f of G into a central subgroup N that f
+    kills; conversely, measure an automorphism that moves every g inside its coset gN, N central, by the
+    homomorphism g -> g^-1 b(g). Composition of such automorphisms is multiplication of the homomorphisms.
+  instances:
+  - grp.pgroups.central-shear-automorphisms.proof-powers-add-the-displacement
+  - grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain
+  - grp.pgroups.automorphism-of-order-p.proof-shear-along-a-maximal-subgroup
+  - x.grp.pgroups.automorphisms.10
+  - x.grp.pgroups.automorphisms.12
+  - grp.nilpotent.stability-group-of-two-steps.proof-record-the-displacement
+  near:
+  - tech.compute-with-central-commutators
+  - tech.act-on-normal-subgroup-by-automorphisms
+  - tech.choose-a-section-and-measure-its-failure
+  from: lesson.grp.pgroups.automorphisms
+  note: The cluster grp.nilpotent uses the same displacement for stability groups of two steps and for
+    central automorphisms; one registry entry could serve both.
+references: []

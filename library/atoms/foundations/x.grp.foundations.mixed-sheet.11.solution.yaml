@@ -1,0 +1,34 @@
+id: x.grp.foundations.mixed-sheet.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. The claim is true.
+
+  *Why step 3 is wrong.* The set $C = \langle a \rangle \cap \langle b \rangle$ is a subgroup of $\langle a \rangle$ and of $\langle b \rangle$, both cyclic, so its order divides $4$ and $6$, hence divides $2$ (part 3 of [[grp.foundations.order-of-commuting-product]]). That allows $|C| = 2$, and it happens: in $\mathbb{Z}/12$ take $a = 3$ and $b = 2$, of orders $4$ and $6$; then $2a = 6 = 3b$ is a multiple of both and is not $0$. Step 3 would be right if the orders were coprime ([[grp.foundations.commuting-coprime-orders]]). The other steps are correct as inferences: step 4 does follow from steps 2 and 3.
+
+  *The claim is true all the same.* By step 1, $|ab|$ divides $12$. Now $(ab)^4 = a^4 b^4 = b^4 \ne e$, because $6$ does not divide $4$; and $(ab)^6 = a^6 b^6 = a^6 = a^2 \ne e$, because $4$ does not divide $6$. Every divisor of $12$ other than $12$ itself divides $4$ or divides $6$ (they are $1, 2, 3, 4, 6$). If $|ab|$ were one of them, then $(ab)^4 = e$ or $(ab)^6 = e$. So $|ab| = 12$. In the witness above, $3 + 2 = 5$ has order $12$ although $\langle 3 \rangle \cap \langle 2 \rangle \ne \lbrace 0 \rbrace$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 665
+  last: 688
+solves: x.grp.foundations.mixed-sheet.11
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups
+    to meet only in $e$.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.eg-element-of-order-12-from-orders-4-and-6
+- grp.foundations.false-order-lcm-forces-trivial-intersection
+- grp.foundations.order-of-commuting-product
+- tech.compute-order-as-lcm
+- x.grp.foundations.coprime-orders.20
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet
+    only in $e$.'
+  related_uses:
+  - '[[grp.foundations.false-order-lcm-forces-trivial-intersection]]; [[grp.foundations.eg-element-of-order-12-from-orders-4-and-6]];
+    [[x.grp.foundations.coprime-orders.20]], which says for which pairs of orders $ab$ always has order
+    the least common multiple.'

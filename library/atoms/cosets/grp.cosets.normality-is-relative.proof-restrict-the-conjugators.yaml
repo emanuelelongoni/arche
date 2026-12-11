@@ -1,0 +1,30 @@
+id: grp.cosets.normality-is-relative.proof-restrict-the-conjugators
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that normality restricts to intermediate subgroups.**
+
+  *Idea.* "For every $g \in G$" includes every $g \in H$.
+
+  *Part 1.* $N$ is a subgroup of $H$. For every $g \in G$, $g N g^{-1} = N$ (condition 1 of [[grp.cosets.normal-subgroup]]); in particular for every $g \in H$. That is condition 1 for $N$ inside the group $H$.
+
+  *Part 2.* It is the contrapositive of part 1, with $K$ in place of $N$: if $K$ were normal in $G$, then, as $K \le H \le G$, it would be normal in $H$.
+
+  *Part 3* is the false statement [[grp.cosets.false-normality-transitive]], with its witness. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 360
+  last: 373
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.normality-is-relative
+references:
+- grp.cosets.false-normality-transitive
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct; part 2 by contraposition.

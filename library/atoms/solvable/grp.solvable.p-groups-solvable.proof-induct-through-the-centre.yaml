@@ -1,0 +1,45 @@
+id: grp.solvable.p-groups-solvable.proof-induct-through-the-centre
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A for $p$-groups: induct through the centre.**
+
+  *Idea.* The centre of a non-trivial $p$-group is a non-trivial abelian normal subgroup. Divide by it, apply induction to the smaller quotient, and assemble.
+
+  *Proof.* By strong induction on $n$, where $|G| = p^n$. If $n = 0$ then $G = 1$, which is solvable. Let $n \ge 1$ and suppose every group of order $p^m$ with $m < n$ is solvable. The centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]), so $|G/Z(G)| = p^m$ with $m < n$, and $G/Z(G)$ is solvable by the induction hypothesis. The centre is abelian, hence solvable, and it is normal in $G$ because $gzg^{-1} = z$ for every $z \in Z(G)$. So $G$ is solvable by part 3 of [[grp.solvable.closure-properties]].
+
+  For the more precise statement: an abelian series of a finite group refines to one whose factors have prime order (Proof B of [[grp.solvable.solvable-equivalent-definitions]]), and here every factor has order a power of $p$, so each factor of the refined series has order $p$; its length is then $n$, because the orders of the factors multiply to $p^n$. Finally, any composition factor $H/K$ of $G$, from any composition series, is a simple group whose order divides $p^n$ by Lagrange's theorem; its centre is a non-trivial normal subgroup ([[grp.pgroups.centre-nontrivial]]), so it is the whole factor, which is therefore abelian, and an abelian simple group has prime order, here $p$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 203
+  last: 214
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
+    [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
+    [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
+    [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.solvable-equivalent-definitions
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
+    [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
+    [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].'
+legacy_target: grp.solvable.p-groups-solvable
+references:
+- grp.cosets.lagrange
+- grp.pgroups.centre-nontrivial
+- grp.solvable.closure-properties
+- grp.solvable.solvable-equivalent-definitions
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
+    [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].'
+  packaging:
+  - Strong induction on $n$.

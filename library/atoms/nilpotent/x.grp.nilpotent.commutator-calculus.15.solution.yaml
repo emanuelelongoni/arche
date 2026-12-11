@@ -1,0 +1,46 @@
+id: x.grp.nilpotent.commutator-calculus.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $[x^n, y] = [x, y]^n$. (b) False. (c) $f(n) = n(n-1)/2$: when $\gamma_4 = 1$,
+
+  $$[x^n, y] = [x, y]^n\,[x, y, x]^{n(n-1)/2}, \qquad [x, y^n] = [x, y]^n\,[x, y, y]^{n(n-1)/2} .$$
+
+  *What is accepted.* In (a) the formula; in (b) the verdict, the witness below being the reason and not marked; in (c) any expression equal to $n(n-1)/2$ for every $n \ge 1$, such as $\binom{n}{2}$, and the formula for $[x, y^n]$ with its two factors in either order (they commute, the second being central). The function $f$ is determined: in the group of $4 \times 4$ upper unitriangular integer matrices, $x = 1 + e_{12} + e_{34}$ and $y = 1 + e_{23}$ give $[x, y] = 1 + e_{13} + e_{14} - e_{24}$ and $[x, y, x] = 1 + 2e_{14}$, of infinite order, so the formula fixes the integer $f(n)$.
+
+  Write $c = [x, y]$.
+
+  (a) Here $c$ and all commutators are central. By (C2), $[x^{n+1}, y] = [x^n \cdot x, y] = [x^n, y]^x\,[x, y] = [x^n, y]\,c$, since the central element $[x^n, y]$ is not changed by conjugation. Induction on $n$ from $[x^1, y] = c$ gives $[x^n, y] = c^n$.
+
+  (b) In $D_8 = \langle r, s \rangle$, of class $3$, take $x = s$, $y = r$, $n = 2$. Then $[x^2, y] = [e, r] = e$, but $[s, r] = [r, s]^{-1} = r^2$ and $[s, r]^2 = r^4 \ne e$.
+
+  (c) Now $\gamma_4 = 1$, so $d = [c, x] = [x, y, x]$ lies in $\gamma_3$ and is central. By (C4), $c^x = c\,d$. Claim: $[x^n, y] = c^n d^{f(n)}$ with $f(1) = 0$ and $f(n+1) = f(n) + n$. For $n = 1$ this is $[x, y] = c$. If it holds for $n$ then by (C2)
+
+  $$[x^{n+1}, y] = [x^n, y]^x\,[x, y] = \bigl(c^n d^{f(n)}\bigr)^x c = (c\,d)^n\, d^{f(n)}\, c = c^{n+1} d^{\,n + f(n)},$$
+
+  using that $d$ is central, so that $(cd)^n = c^n d^n$ and the powers of $d$ can be collected. The recurrence gives $f(n) = 0 + 1 + \dots + (n-1) = n(n-1)/2$.
+
+  For the second variable put $d' = [c, y] = [x, y, y]$, central, so $c^y = c\,d'$. By (C3), $[x, y^{n+1}] = [x, y^n \cdot y] = [x, y]\,[x, y^n]^y = c\,\bigl(c^n d'^{\,f(n)}\bigr)^y = c\,(c\,d')^n d'^{\,f(n)} = c^{n+1} d'^{\,n + f(n)}$, the same recurrence.
+
+  *Check on (b).* With $x = s$, $y = r$: $c = r^2$, $d = [r^2, s] = r^{-4} = r^4$, and $c^2 d^{1} = r^4 \cdot r^4 = e = [s^2, r]$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 987
+  last: 1026
+solves: x.grp.nilpotent.commutator-calculus.15
+techniques:
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]], with an induction on $n$.'
+references:
+- grp.pgroups.order-p-cubed
+- tech.compute-with-central-commutators
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]], with an induction on $n$.'
+  related_uses:
+  - 'Part (a) is the first formula of [[tech.compute-with-central-commutators]], used for the groups of
+    order $p^3$ ([[grp.pgroups.order-p-cubed]]). The exponent $n(n-1)/2$ is the same binomial coefficient
+    that appears in $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$ for a group of class $2$, and for the same reason:
+    each of the $n$ copies of $x$ has to be moved past the copies before it.'

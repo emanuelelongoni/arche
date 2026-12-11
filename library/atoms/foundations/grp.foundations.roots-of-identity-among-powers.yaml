@@ -1,0 +1,18 @@
+id: grp.foundations.roots-of-identity-among-powers
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the solutions of $x^m = e$ among the powers of $g$).** Let $g \in G$ have finite order $n$, let $m$ be an integer and let $d = \gcd(m, n)$. Among the $n$ powers of $g$ exactly $d$ satisfy $x^m = e$, namely
+
+  $$e, \; g^{n/d}, \; g^{2n/d}, \; \dots, \; g^{(d-1)n/d} ,$$
+
+  which are the powers of $g^{n/d}$, an element of order $d$. They are also exactly the powers $x$ of $g$ with $x^d = e$.
+
+  Two cases: if $\gcd(m, n) = 1$, the only power of $g$ with $x^m = e$ is $e$; if $m$ is a positive divisor of $n$, exactly $m$ powers of $g$ satisfy $x^m = e$. For $m = 0$ the formula gives $d = n$: every power satisfies $x^0 = e$. The theorem counts solutions among the powers of one element only; in the whole group the count can be different ([[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]]).
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 150
+  last: 158
+references:
+- grp.foundations.false-solutions-of-x-to-the-m-count-gcd

@@ -1,0 +1,15 @@
+id: grp.foundations.false-kth-power-trivial-means-order-k.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In the residues modulo $12$ under addition, $12 \cdot 6 \equiv 0$ but $6$ has order $2$. In any group, $e^k = e$ for every $k$ while $|e| = 1$.
+
+  *Where the argument fails.* The order is the *least* positive exponent. An exponent $k$ tells only that $|g|$ is finite and divides $k$, by the criterion of [[grp.foundations.order-of-element]]. To conclude $|g| = k$ one must also know $g^{k/p} \ne e$ for each prime $p$ dividing $k$, since every proper divisor of $k$ divides one of the numbers $k/p$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 362
+  last: 370
+refutes: grp.foundations.false-kth-power-trivial-means-order-k
+references:
+- grp.foundations.order-of-element

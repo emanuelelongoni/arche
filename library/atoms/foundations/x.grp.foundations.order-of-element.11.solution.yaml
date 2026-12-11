@@ -1,0 +1,29 @@
+id: x.grp.foundations.order-of-element.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $x \in G$. By [[grp.foundations.order-of-conjugate]], $|x t x^{-1}| = |t| = 2$, so $x t x^{-1}$ is an involution. The only involution is $t$, so $x t x^{-1} = t$, and multiplying on the right by $x$ gives $xt = tx$. So $t$ lies in the centre of $G$ ([[grp.cosets.centre]]). $\blacksquare$
+
+  The same argument shows more: if $G$ has exactly one element of some order $d$, that element commutes with everything. Examples of a unique involution: $-1$ in the non-zero reals under multiplication, $-1$ in the quaternion group [[grp.zoo.q8]], and the residue $n/2$ modulo an even $n$ under addition.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 655
+  last: 670
+solves: x.grp.foundations.order-of-element.11
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.cosets.centre
+- grp.foundations.order-of-conjugate
+- grp.sylow.normal-iff-unique
+- grp.zoo.q8
+- tech.show-normal-by-uniqueness
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same move shows that a subgroup which is the only one of its order is normal ([[tech.show-normal-by-uniqueness]],
+    [[grp.sylow.normal-iff-unique]]).

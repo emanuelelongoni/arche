@@ -1,0 +1,64 @@
+id: grp.extensions.cyclic-sylow-smallest-prime.proof-sign-of-the-regular-representation
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B, for $p = 2$: the sign of the regular representation.**
+
+  *Idea.* Let a generator $x$ of a cyclic Sylow $2$-subgroup act on $G$ by left multiplication. It moves the points in cycles of even length $2^a$, and there is an odd number of them, so it is an odd permutation. The sign then gives a normal subgroup of index $2$, and induction on $a$ gives the normal $2$-complement $K$. Finally, the commutator of an element of $N_G(P)$ with an element of $P$ lies in both $P$ and $K$, so it is trivial, which gives $N_G(P) = C_G(P)$. No transfer is used.
+
+  We prove by induction on $a \ge 0$: *if the Sylow $2$-subgroups of $G$ are cyclic of order $2^a$, then the elements of odd order of $G$ form a normal subgroup of index $2^a$.* By the proposition in the definition, this subgroup is the normal $2$-complement. (For $p = 2$ the smallest-prime hypothesis holds whenever $|G|$ is even.)
+
+  *Start.* If $a = 0$, $|G|$ is odd, every element has odd order, and the set is $G$, of index $1$.
+
+  *Step.* Let $a \ge 1$, $|G| = 2^a m$ with $m$ odd, and $P = \langle x \rangle$ a Sylow $2$-subgroup, so $x$ has order $2^a$. Let $\lambda \colon G \to \mathrm{Sym}(G)$, $\lambda_g(h) = gh$, be the left regular representation, an injective homomorphism ([[grp.permutations.cayley]]).
+
+  The cycle of $\lambda_x$ through a point $h$ is $\lbrace x^k h : k \in \mathbb{Z} \rbrace = Ph$, a right coset of $P$, and $x^k h = h$ exactly when $x^k = e$; so this cycle has length $2^a$. The right cosets of $P$ partition $G$ into $m$ sets. So $\lambda_x$ is a product of $m$ disjoint cycles, each of even length $2^a$. A cycle of length $\ell$ is a product of $\ell - 1$ transpositions, so a cycle of even length is odd, and the sign of $\lambda_x$ is $(-1)^m = -1$ ([[grp.permutations.sign]]).
+
+  So $\varepsilon = \mathrm{sign} \circ \lambda \colon G \to \lbrace 1, -1 \rbrace$ is a homomorphism onto a group of order $2$, and $G_1 = \ker \varepsilon$ is normal of index $2$, with $|G_1| = 2^{a-1} m$.
+
+  *The Sylow $2$-subgroups of $G_1$.* $P \cap G_1$ is a Sylow $2$-subgroup of $G_1$ ([[grp.sylow.sylow-of-normal-subgroup]]), so it has order $2^{a-1}$; it is a subgroup of the cyclic group $P$, so it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). Every Sylow $2$-subgroup of $G_1$ is conjugate to it in $G_1$ ([[grp.sylow.conjugacy]]), hence also cyclic of order $2^{a-1}$.
+
+  *Induction.* By the induction hypothesis, the elements of odd order of $G_1$ form a normal subgroup $K$ of $G_1$ of index $2^{a-1}$, so $|K| = m$. Every element $g$ of odd order of $G$ lies in $G_1$: $\varepsilon(g)$ has order dividing the odd number $|g|$ and dividing $2$, so $\varepsilon(g) = 1$. So $K$ is the set of all elements of odd order of $G$. Conjugation by any element of $G$ preserves orders, so it maps this set onto itself; $K$ is therefore a normal subgroup of $G$, of index $2^a m / m = 2^a$. This ends the induction, and gives the second conclusion of the theorem for $p = 2$.
+
+  *$N_G(P) = C_G(P)$.* Let $K$ be the normal $2$-complement just found and $P$ a Sylow $2$-subgroup. By part 1 of the proposition in [[grp.extensions.normal-p-complement]], $K \cap P = \lbrace e \rbrace$ and $G/K \cong P$, which is cyclic and so abelian. Let $u \in N_G(P)$, $x \in P$, and $c = u x u^{-1} x^{-1}$. First, $c \in P$, because $u x u^{-1} \in P$ as $u$ normalises $P$. Second, $c \in K$, because its image $(uK)(xK)(uK)^{-1}(xK)^{-1}$ in the abelian group $G/K$ is $K$. So $c \in K \cap P = \lbrace e \rbrace$, that is, $u$ commutes with $x$. Hence $N_G(P) \le C_G(P)$, and $C_G(P) \le N_G(P)$ always holds. This is the first conclusion of the theorem, for $p = 2$. $\blacksquare$
+
+  So Proof B proves the whole theorem for $p = 2$; for odd $p$ the theorem is proved only by Proof A.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 320
+  last: 348
+cited_uses:
+- atom: grp.extensions.normal-p-complement
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+- atom: grp.sylow.sylow-of-normal-subgroup
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+legacy_target: grp.extensions.cyclic-sylow-smallest-prime
+references:
+- grp.extensions.normal-p-complement
+- grp.foundations.subgroups-of-cyclic
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.sylow.conjugacy
+- grp.sylow.sylow-of-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  packaging:
+  - Induction on $a$, the exponent of $2$ in $|G|$, for the complement; then a direct argument for $N_G(P)
+    = C_G(P)$.

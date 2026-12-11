@@ -1,0 +1,48 @@
+id: grp.abelian.subgroups-of-prufer.proof-largest-order-present
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the theorem on the Prüfer group.**
+
+  *Idea.* Everything follows from one computation, $P[p^n] = L_n$: an element is determined, up to the layer it generates, by its order. A subgroup is then known from the orders of its elements.
+
+  *Part 1.* For an integer $m$, $m \cdot \overline{1/p^n} = 0$ exactly when $m/p^n$ is an integer, that is, when $p^n$ divides $m$. So $\overline{1/p^n}$ has order $p^n$ and $L_n$ is cyclic of order $p^n$. Every element of $L_n$ is killed by $p^n$, so $L_n \subseteq P[p^n]$. Conversely let $x = \overline{a/p^k} \in P$ with $p^n x = 0$. If $k \le n$ then $x = \overline{a p^{n-k}/p^n} \in L_n$. If $k > n$, then $p^n a/p^k = a/p^{k-n}$ is an integer, so $a = p^{k-n} a'$ and $x = \overline{a'/p^n} \in L_n$. So $P[p^n] = L_n$. The orders $p^n$ are distinct, and $P[p^n] \subseteq P[p^{n+1}]$, so $L_0 < L_1 < \cdots$. Every element $\overline{a/p^n}$ of $P$ lies in $L_n$; so the union of the layers is $P$, every element has order a power of $p$, and $P$, which contains subgroups of every order $p^n$, is infinite.
+
+  *Part 2.* $pP = P$, because $\overline{a/p^n} = p \cdot \overline{a/p^{n+1}}$. $P$ is $p$-primary by part 1, so it is divisible by part 4 of [[grp.abelian.divisible-closure]]. Now let $x \in P$ and $n \ge 1$, and write $n = p^v n'$ with $p \nmid n'$. Choose $y_0$ with $n y_0 = x$. Then $ny = x$ exactly when $n(y - y_0) = 0$, so the solutions are the elements $y_0 + z$ with $z \in P[n]$, and their number is $|P[n]|$. We show $P[n] = P[p^v]$. If $p^v z = 0$ then $nz = n'(p^v z) = 0$. Conversely let $nz = 0$, and let $p^m$ be the order of $z$. Then $p^m$ divides $n = p^v n'$ ([[grp.foundations.order-of-element]]), and $p \nmid n'$, so $m \le v$ and $p^v z = 0$. By part 1, $|P[p^v]| = |L_v| = p^v$.
+
+  *Part 3.* Let $H$ be a subgroup of $P$. An element of $H$ of order $p^m$ lies in $P[p^m] = L_m$, which is cyclic of order $p^m$; an element of order $p^m$ in a cyclic group of order $p^m$ generates it; so $L_m \subseteq H$. *Case 1: the orders of the elements of $H$ are unbounded.* Then $L_m \subseteq H$ for arbitrarily large $m$, and since the layers increase with union $P$, $H = P$. *Case 2: there is a largest order $p^n$ among the elements of $H$.* Then $L_n \subseteq H$, and every element of $H$ has order dividing $p^n$, so $H \subseteq P[p^n] = L_n$. So $H = L_n$.
+
+  The consequences. A proper subgroup is some $L_n$, finite and cyclic. For $n \ge 1$ the layer $L_n$ is finite and not $0$, so it is not divisible, by part 5 of [[grp.abelian.divisible-closure]]; that leaves $0 = L_0$ and $P$ as the divisible subgroups. Every non-zero subgroup is $P$ or $L_n$ with $n \ge 1$, and so contains $L_1 \ne 0$; two non-zero subgroups therefore never meet in $0$, and $P$ is not their internal direct sum.
+
+  *Part 4.* The map $x \mapsto p^n x$ from $P$ to $P$ is a homomorphism, surjective because $P$ is divisible, with kernel $P[p^n] = L_n$. By the first isomorphism theorem, $P / L_n \cong P$. $\blacksquare$
+
+
+  A proof of part 3 by a different idea, pulling a subgroup of $P$ back to a subgroup of $\mathbb{Q}$ that contains $\mathbb{Z}$, is [[grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals]]. The proof above has the idea of [[grp.zoo.pruefer-group-subgroups.proof-largest-order-present]]; it is repeated so that this cluster does not rest on a cluster it does not depend on.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 323
+  last: 342
+cited_uses:
+- atom: grp.abelian.divisible-closure
+  citation: '[[grp.abelian.divisible-closure]] (parts 4 and 5), [[grp.foundations.order-of-element]],
+    [[grp.homs.first-isomorphism]]. Not Zorn''s lemma, nor any form of choice.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.abelian.divisible-closure]] (parts 4 and 5), [[grp.foundations.order-of-element]],
+    [[grp.homs.first-isomorphism]]. Not Zorn''s lemma, nor any form of choice.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.divisible-closure]] (parts 4 and 5), [[grp.foundations.order-of-element]],
+    [[grp.homs.first-isomorphism]]. Not Zorn''s lemma, nor any form of choice.'
+legacy_target: grp.abelian.subgroups-of-prufer
+references:
+- grp.abelian.divisible-closure
+- grp.foundations.order-of-element
+- grp.homs.first-isomorphism
+- grp.zoo.pruefer-group-subgroups.proof-largest-order-present
+- grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals
+annotations:
+  uses_note:
+  - '[[grp.abelian.divisible-closure]] (parts 4 and 5), [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]].
+    Not Zorn''s lemma, nor any form of choice.'
+  packaging:
+  - Direct; part 3 by two cases.

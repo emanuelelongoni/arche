@@ -1,0 +1,40 @@
+id: x.grp.cosets.index-two.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) *The map lands in $S \setminus H$.* For $x \in S \cap H$, $s_0 x \in S$ because $S$ is closed under products, and $s_0 x \notin H$ by part 2 of [[grp.cosets.index-two-parity]], since $s_0 \notin H$ and $x \in H$.
+  *Injective.* If $s_0 x = s_0 x'$ then $x = x'$ on multiplying by $s_0^{-1}$.
+  *Surjective.* Let $y \in S \setminus H$ and put $x = s_0^{-1} y$. Then $x \in S$, and $x \in H$ by the parity rule, since $s_0^{-1} \notin H$ (part 1) and $y \notin H$. And $s_0 x = y$.
+
+  So $|S \setminus H| = |S \cap H|$. Since $S$ is the disjoint union of $S \cap H$ and $S \setminus H$, $|S| = 2\,|S \cap H|$.
+
+  (b) $A_n$ has index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]). If a subgroup $S$ contains an odd permutation, then $S \not\subseteq A_n$, and by (a) exactly half of $S$ is even; then the other half is odd and $|S|$ is even. So a subgroup of odd order contains no odd permutation. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 704
+  last: 726
+solves: x.grp.cosets.index-two.11
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even
+    half onto the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to
+    have the same size.'
+- atom: tech.translate-by-an-element
+  citation: '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even
+    half onto the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to
+    have the same size.'
+references:
+- grp.cosets.cosets-same-size
+- grp.cosets.index-two-parity
+- grp.permutations.alternating-group
+- tech.partition-and-compare-sizes
+- tech.translate-by-an-element
+annotations:
+  technique_note:
+  - '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even half onto
+    the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to have the
+    same size.'
+  related_uses:
+  - The same translation proves that all cosets of a subgroup have the same size ([[grp.cosets.cosets-same-size]]),
+    and the count of even and odd permutations in $S_n$ is the case $S = S_n$.

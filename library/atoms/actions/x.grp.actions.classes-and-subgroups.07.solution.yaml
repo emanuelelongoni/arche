@@ -1,0 +1,26 @@
+id: x.grp.actions.classes-and-subgroups.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** C, A, B, E, D, F. Lines G and H do not belong.
+
+  C defines $K$ and says why it is a subgroup; A records where it sits and the multiplicativity of the index ([[grp.cosets.index-multiplicative]]); B uses that $p$ is prime and that $c$ lies in $K$ but not in $H$; E draws the conclusion $G = HC$ and writes a general element accordingly; D computes the conjugate, using that $d$ commutes with $x$; F concludes.
+
+  Line G is false in general: $ch$ commutes with $x$ only when $h$ does. In $S_4$ with $H = A_4$ and $x = (1\,2)(3\,4)$, the element $c = (1\,2)$ commutes with $x$ but $c \cdot (1\,2\,3) = (2\,3)$ does not. Line H is false and unused: $C_G(x)$ has nothing to do with $p$; in the same example $C_{S_4}(x)$ has order $8$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 689
+  last: 715
+solves: x.grp.actions.classes-and-subgroups.07
+techniques: []
+references:
+- grp.actions.transitive-subgroup-factorisation
+- grp.cosets.index-multiplicative
+- grp.sylow.frattini-argument
+annotations:
+  technique_note:
+  - None from the registry. The exercise orders Proof A of the prime-index theorem.
+  related_uses:
+  - The same factorisation $G = H\,G_x$ is the criterion of [[grp.actions.transitive-subgroup-factorisation]],
+    and for Sylow subgroups it is the Frattini argument ([[grp.sylow.frattini-argument]]).

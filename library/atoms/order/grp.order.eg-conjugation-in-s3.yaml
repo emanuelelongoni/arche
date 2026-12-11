@@ -1,0 +1,16 @@
+id: grp.order.eg-conjugation-in-s3
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (conjugation moves subgroups around).** Let $\sigma = (1\,2\,3) \in S_3$. Conjugation by $\sigma$ sends a transposition $(i\,j)$ to $(\sigma(i)\,\sigma(j))$, so
+
+  $$\langle (1\,2) \rangle \mapsto \langle (2\,3) \rangle \mapsto \langle (1\,3) \rangle \mapsto \langle (1\,2) \rangle ,$$
+
+  and it fixes $\lbrace e \rbrace$, $A_3$ and $S_3$. By statement 4 of [[grp.order.maps-induced-on-subgroups]] this is an automorphism of $\operatorname{Sub}(S_3)$; it cycles the three subgroups of order $2$. Conjugation by $(1\,2)$ fixes $\langle (1\,2) \rangle$ and exchanges the other two. The six conjugations give all six permutations of the three subgroups of order $2$, and none of them moves $A_3$, which is normal. Exercise 14 compares these with all the automorphisms of $\operatorname{Sub}(S_3)$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 413
+  last: 419
+references:
+- grp.order.maps-induced-on-subgroups

@@ -1,0 +1,33 @@
+id: x.grp.cosets.centre-and-centralisers.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) $\langle x \rangle = \langle x^{-1} \rangle$, and $C_G(S) = C_G(\langle S \rangle)$ by part 2 of [[grp.cosets.centraliser]]. So both centralisers equal $C_G(\langle x \rangle)$.
+
+  (b) If $gx = xg$ then $g x^2 = x g x = x^2 g$.
+
+  (c) In $D_4$ take $x = r$: $C_{D_4}(r) = \lbrace e, r, r^2, r^3 \rbrace$, while $r^2$ is central, so $C_{D_4}(r^2) = D_4$.
+
+  (d) Let $x$ have order $n$, odd. Then $n + 1$ is even and $x = x^{n+1} = (x^2)^{(n+1)/2}$. So $x \in \langle x^2 \rangle$, and an element commuting with $x^2$ commutes with every power of $x^2$, since $C_G(g)$ is a subgroup; in particular with $x$. So $C_G(x^2) \subseteq C_G(x)$, and (b) gives the other inclusion.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 663
+  last: 689
+solves: x.grp.cosets.centre-and-centralisers.08
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], in (d).'
+references:
+- grp.cosets.centraliser
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], in (d).'
+  related_uses:
+  - Exercise 9 is the general form of (b) and (d). Writing $x$ as a power of $x^k$ is the same move as
+    in [[grp.foundations.order-of-power]], where it shows that $x^k$ generates $\langle x \rangle$ when
+    $k$ is coprime to the order.

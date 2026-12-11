@@ -1,0 +1,15 @@
+id: grp.homs.false-extension-determined-by-ends.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $C_4 = \langle c \rangle$ and $V_4 = \lbrace e, a, b, ab \rbrace$ are both extensions of $C_2$ by $C_2$: in $C_4$ the subgroup $\langle c^2 \rangle$ has order $2$ and quotient of order $2$; in $V_4$ the subgroup $\langle a \rangle$ does. They are not isomorphic, since $c$ has order $4$ and every element of $V_4$ has order at most $2$. The same happens with $C_6$ and $S_3$, both extensions of $C_3$ by $C_2$; they are not isomorphic because one is abelian and the other is not.
+
+  *Where the argument fails.* $N$ and $Q$ say what the cosets are and how they multiply as cosets, but not which element of $N$ the product of two chosen coset representatives lands in. In $C_4$ the representative $c$ of the non-trivial coset has square $c^2 \ne e$; in $V_4$ the representative $b$ has square $e$. Recording these products is the method of [[grp.extensions.factor-set]].
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 470
+  last: 478
+refutes: grp.homs.false-extension-determined-by-ends
+references:
+- grp.extensions.factor-set

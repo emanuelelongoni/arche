@@ -1,0 +1,27 @@
+id: grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs for the units mod $p$.** Both rest on the root bound and neither names
+  a generator. Proof A applies the bound to $X^d - 1$ for every $d$ and never mentions that $U$ is abelian;
+  all the group theory is in the counting criterion, and behind it the totient identity. Proof B applies
+  the bound once, to $X^m - 1$, and uses that $U$ is abelian at one step, the lcm construction; it uses
+  nothing about $\varphi$. Proof B proves a statement of its own: a finite abelian group whose order is
+  at most its largest element order is cyclic; this is how the exponent of an abelian group is used in
+  [[grp.abelian.exponent]] and in Proof A of [[grp.abelian.finite-subgroup-of-field-cyclic]]. Proof A
+  proves a different one: commutativity is not needed as a hypothesis when solutions are few. Proof B
+  fails for groups that are not abelian at its first step, since the largest order need not be a multiple
+  of the others ([[grp.foundations.false-element-of-order-exponent]]); Proof A fails for them only if
+  the root bound does. In both, replacing "class mod $p$" by "element of a field $F$" and $U$ by a finite
+  subgroup of the non-zero elements of $F$ changes nothing.'
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 349
+  last: 364
+source_proof_group:
+- grp.foundations.primitive-root-mod-p.proof-root-bound-then-count
+- grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order
+references:
+- grp.abelian.exponent
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.false-element-of-order-exponent

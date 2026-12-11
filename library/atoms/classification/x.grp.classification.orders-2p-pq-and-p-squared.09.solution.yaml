@@ -1,0 +1,37 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** C, D, A, E, F, B. Lines X and Y do not belong.
+
+  C introduces $a$ and $b$ (Cauchy's theorem). D needs $a$ and gives normality. A needs normality for $t$ to exist and uses the twist congruence ([[grp.classification.twist-congruence]], part 2). E needs $t$, and uses Lagrange's theorem in the group of units, of order $6$. F needs $t \equiv 1$. B reads off the conclusion from F.
+
+  X is false: $7 \not\equiv 1 \pmod 5$, so the number of subgroups of order $5$, which divides $7$, is $1$, and $\langle b \rangle$ is normal too. Y is false: from $t^2 \equiv 1$ modulo a prime one may conclude $t \equiv \pm 1$, but not from $t^5 \equiv 1$; and $t = -1$ is not even a solution, since $(-1)^5 = -1$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 607
+  last: 633
+solves: x.grp.classification.orders-2p-pq-and-p-squared.09
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]],
+    [[tech.compute-order-as-lcm]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]],
+    [[tech.compute-order-as-lcm]].'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]],
+    [[tech.compute-order-as-lcm]].'
+references:
+- grp.classification.twist-congruence
+- grp.sylow.order-pq
+- tech.compute-order-as-lcm
+- tech.narrow-the-sylow-count
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]], [[tech.compute-order-as-lcm]].'
+  related_uses:
+  - The same lines, with other primes, prove that the groups of orders $15$, $33$, $51$, $65$ and $77$
+    are cyclic (Exercise 13); line D is the first line of [[grp.sylow.order-pq]].

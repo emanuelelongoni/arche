@@ -1,0 +1,41 @@
+id: x.grp.series.groups-with-operators.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) If $xN = yN$ then $x^{-1}y \in N \le \ker f$, so $f(x)^{-1} f(y) = f(x^{-1}y) = e$ and $f(x) = f(y)$: $\bar f$ is well defined. It is a homomorphism: $\bar f(xN \cdot yN) = \bar f(xyN) = f(xy) = f(x)f(y)$. It commutes with the operators, using the operators on $G/N$ from part 2 of [[grp.series.operator-isomorphism-theorems]]:
+
+  $$\bar f\big(w(xN)\big) = \bar f\big(w(x)N\big) = f(w(x)) = w(f(x)) = w\big(\bar f(xN)\big) .$$
+
+  Every element of $G/N$ is some $xN$, so the condition $\bar f(xN) = f(x)$ leaves no choice.
+
+  (b) Let $S$ be $W$-simple and $f : S \to H$ a $W$-homomorphism. Its kernel is a normal $W$-subgroup of $S$ (part 1 of the operator isomorphism theorems), so it is $1$ or $S$. If it is $1$, $f$ is injective; if it is $S$, $f$ sends everything to $e$.
+
+  (c) $\ker f$ is a normal $W$-subgroup (part 1), so (a) with $N = \ker f$ gives a $W$-homomorphism $\bar f : G/\ker f \to H$, $x \ker f \mapsto f(x)$. Its image is $f(G)$, a $W$-subgroup of $H$. It is injective: $\bar f(x \ker f) = e$ means $f(x) = e$, that is $x \in \ker f$, so $x \ker f$ is the identity of $G/\ker f$. So $\bar f$ is a bijective $W$-homomorphism onto $f(G)$, that is a $W$-isomorphism; its inverse is a $W$-homomorphism by [[grp.series.operator-group]].
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 510
+  last: 535
+solves: x.grp.series.groups-with-operators.03
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]] (parts (a) and (c)); [[tech.list-the-possible-kernels]]
+    (part (b)).'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.factor-through-the-quotient]] (parts (a) and (c)); [[tech.list-the-possible-kernels]]
+    (part (b)).'
+references:
+- grp.homs.quotient-universal-property
+- grp.homs.simple-group
+- grp.series.operator-group
+- grp.series.operator-isomorphism-theorems
+- tech.factor-through-the-quotient
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]] (parts (a) and (c)); [[tech.list-the-possible-kernels]] (part
+    (b)).'
+  related_uses:
+  - 'Without operators: [[grp.homs.quotient-universal-property]]; a homomorphism out of a simple group
+    is injective or trivial ([[grp.homs.simple-group]]). Part (b), for modules over a group algebra, is
+    half of Schur''s lemma.'

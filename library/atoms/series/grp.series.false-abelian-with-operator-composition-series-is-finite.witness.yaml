@@ -1,0 +1,15 @@
+id: grp.series.false-abelian-with-operator-composition-series-is-finite.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $(\mathbb{Q}, +)$ with $W = \mathbb{Q}$, the rational $c$ acting as $x \mapsto cx$: a one-dimensional vector space over $\mathbb{Q}$. A $W$-subgroup containing some $q \ne 0$ contains $c q$ for every $c \in \mathbb{Q}$, which is all of $\mathbb{Q}$. So $\mathbb{Q}$ is $W$-simple and $\mathbb{Q} > 0$ is a $W$-composition series of length $1$. As a group without operators, $\mathbb{Q}$ has no composition series at all: it is abelian and infinite, and an abelian group with a composition series is finite ([[grp.series.abelian-composition-series]]).
+
+  *Where the argument fails.* The proof that a simple abelian group has prime order picks an element $x \ne e$ and uses that $\langle x \rangle$ is a normal subgroup. With operators, $\langle x \rangle$ need not be a $W$-subgroup: here $\langle 1 \rangle = \mathbb{Z}$ is not mapped into itself by $x \mapsto \tfrac{1}{2} x$. The smallest $W$-subgroup containing $x$ is all of $\mathbb{Q}$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 435
+  last: 443
+refutes: grp.series.false-abelian-with-operator-composition-series-is-finite
+references:
+- grp.series.abelian-composition-series

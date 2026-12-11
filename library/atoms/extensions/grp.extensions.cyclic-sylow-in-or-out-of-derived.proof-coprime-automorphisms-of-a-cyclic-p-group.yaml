@@ -1,0 +1,46 @@
+id: grp.extensions.cyclic-sylow-in-or-out-of-derived.proof-coprime-automorphisms-of-a-cyclic-p-group
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that a cyclic Sylow subgroup lies in $G'$ or misses it.**
+
+  *Idea.* Write $N = N_G(P)$ and $C = C_G(P)$. If $N = C$, Burnside's theorem gives a normal complement with abelian quotient, which holds all of $G'$. If $N \ne C$, an element of $N$ outside $C$ acts on $P$ by an automorphism of order prime to $p$, and the lemma writes every element of $P$ as a commutator.
+
+  If $P = \lbrace e \rbrace$ both conclusions hold. Let $P \ne \lbrace e \rbrace$. Since $P$ is abelian, $P \le C \le N$.
+
+  *Case $N = C$.* Then every element of $N_G(P)$ commutes with every element of $P$, and $P \le N_G(P)$, so $P \le Z(N_G(P))$. By Burnside's theorem [[grp.extensions.burnside-normal-complement]], $G$ has a normal $p$-complement $K$, and $G/K \cong P$ is abelian. By [[grp.solvable.abelian-quotient-criterion]], $G' \le K$. The order of $K$ is prime to $p$, so $P \cap K = \lbrace e \rbrace$ by Lagrange's theorem, and hence $P \cap G' = \lbrace e \rbrace$.
+
+  *Case $N \ne C$.* By [[grp.homs.n-over-c]], conjugation gives a homomorphism $\gamma \colon N \to \operatorname{Aut}(P)$ with kernel $C$. Since $P \le C$, the order $[N : C]$ divides $[N : P]$, and $p$ does not divide $[N : P]$ because $P$, a Sylow $p$-subgroup of $G$, is also one of $N$. Choose $y \in N$ with $y \notin C$ and put $\sigma = \gamma(y)$, so $\sigma(x) = y x y^{-1}$ for $x \in P$. The order of $\sigma$ equals the order of $yC$ in $N/C$, which divides $[N:C]$ and so is prime to $p$; and $\sigma \ne \mathrm{id}$ because $y \notin C$. By Part 3 of the lemma [[grp.extensions.coprime-automorphism-of-cyclic-p-group]], every $u \in P$ equals $\sigma(x) x^{-1} = y x y^{-1} x^{-1} = [y, x]$ for some $x \in P$. So every element of $P$ is a commutator, and $P \le G'$: an element acting on $P$ without fixed points other than $e$ makes every element of $P$ a commutator ([[tech.fixed-point-free-action-makes-commutators]]).
+
+  The two cases cover everything. When $P \ne \lbrace e \rbrace$, the conclusions $P \le G'$ and $P \cap G' = \lbrace e \rbrace$ cannot both hold, so $P \cap G' = \lbrace e \rbrace$ happens exactly in the case $N = C$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 233
+  last: 248
+cited_uses:
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.extensions.burnside-normal-complement]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.n-over-c]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
+- atom: grp.extensions.coprime-automorphism-of-cyclic-p-group
+  citation: '[[grp.extensions.burnside-normal-complement]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.n-over-c]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.extensions.burnside-normal-complement]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.n-over-c]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.extensions.burnside-normal-complement]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.n-over-c]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
+legacy_target: grp.extensions.cyclic-sylow-in-or-out-of-derived
+references:
+- grp.extensions.burnside-normal-complement
+- grp.extensions.coprime-automorphism-of-cyclic-p-group
+- grp.homs.n-over-c
+- grp.solvable.abelian-quotient-criterion
+- tech.fixed-point-free-action-makes-commutators
+annotations:
+  uses_note:
+  - '[[grp.extensions.burnside-normal-complement]], [[grp.solvable.abelian-quotient-criterion]], [[grp.homs.n-over-c]],
+    [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
+  packaging:
+  - Two cases.

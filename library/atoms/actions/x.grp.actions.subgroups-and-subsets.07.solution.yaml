@@ -1,0 +1,44 @@
+id: x.grp.actions.subgroups-and-subsets.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) By [[grp.actions.number-of-conjugates]], $[G : N_G(H)] = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and $H \le N_G(H)$.
+
+  (b) Let $X$ be the set of the $n$ conjugates of $H$. It is an orbit of the action of $G$ on its subgroups by conjugation, so $G$ acts on $X$ by $a \cdot L = aLa^{-1}$. Number the elements of $X$ as $1, \dots, n$; the second form of an action ([[grp.actions.action]]) gives a homomorphism $\rho : G \to S_n$. Its kernel is the set of $a$ with $aLa^{-1} = L$ for every $L \in X$, that is
+
+  $$\ker \rho = \bigcap_{g \in G} N_G(gHg^{-1}) = \bigcap_{g \in G} g N g^{-1},$$
+
+  using $N_G(gHg^{-1}) = gNg^{-1}$ from part 4 of [[grp.actions.conjugation-on-subgroups]]. The kernel of an action of $G$ on a set of $n$ points has index dividing $n!$ ([[grp.actions.quotient-acts-faithfully]]: $G/\ker\rho$ is isomorphic to the image of $\rho$, a subgroup of $S_n$, whose order divides $n!$ by Lagrange's theorem). So $[G : \ker\rho]$ divides $n!$.
+
+  (c) The kernel $\bigcap_g gNg^{-1}$ is normal, being a kernel. It lies in $N$, and $N \ne G$ because $H$ has $n \ge 2$ conjugates. A simple group has no normal subgroups other than $\lbrace e \rbrace$ and $G$, so the kernel is trivial and $|G| = [G : \lbrace e \rbrace]$ divides $n!$ by (b). In $A_5$, a subgroup of order $5$ has $6$ conjugates (Exercise 4), and $60$ divides $6! = 720$. With $n = 2$, (a) already gives more, with no finiteness: no simple group, finite or infinite, has a subgroup with exactly two conjugates. For by (a) such a group would have a normal subgroup $M$ of index $2$. $M \ne G$, so simplicity makes $M = \lbrace e \rbrace$ and $|G| = 2$; but then $G$ is abelian and every subgroup has one conjugate.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 564
+  last: 589
+solves: x.grp.actions.subgroups-and-subsets.07
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.combine-all-conjugates]].'
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.combine-all-conjugates]].'
+references:
+- grp.actions.action
+- grp.actions.conjugation-on-subgroups
+- grp.actions.n-factorial
+- grp.actions.number-of-conjugates
+- grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly
+- grp.actions.quotient-acts-faithfully
+- grp.cosets.core
+- grp.cosets.index-two-normal
+- grp.sylow.no-simple-below-60
+- tech.act-by-conjugation-on-subgroups
+- tech.combine-all-conjugates
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], [[tech.combine-all-conjugates]].'
+  related_uses:
+  - The action on the conjugates of $H$ is the action on the left cosets of $N_G(H)$, by [[grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly]],
+    so (b) is [[grp.actions.n-factorial]] for the subgroup $N_G(H)$ of index $n$; the kernel is the core
+    of $N_G(H)$ ([[grp.cosets.core]]). With $H$ a Sylow subgroup, (c) is the usual way to rule out simple
+    groups of a given order ([[grp.sylow.no-simple-below-60]]).

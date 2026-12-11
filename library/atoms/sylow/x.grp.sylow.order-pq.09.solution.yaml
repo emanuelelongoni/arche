@@ -1,0 +1,32 @@
+id: x.grp.sylow.order-pq.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** B, G, E, A, F, D. Lines C and H do not belong.
+
+  B comes first, because it introduces $s$. G uses "this $s$" and gives the rule for one conjugation. E applies "the rule of the previous line" repeatedly, so it follows G. A takes $j = p$ in the formula of E. F interprets the equation that A produced. D starts from the congruence of F and finishes.
+
+  Line C is false under the hypotheses: in a non-abelian group of order $pq$ a subgroup of order $p$ is not normal, since $n_p = q$ ([[grp.sylow.order-pq-structure]], part 3). Line H starts from a true congruence and draws a conclusion that does not follow: from $s^{q-1} \equiv 1$ and $s$ of order $p$ one gets only that $p$ divides $q - 1$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 771
+  last: 797
+solves: x.grp.sylow.order-pq.09
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]].'
+references:
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.pgroups.order-p-cubed
+- grp.sylow.order-pq-relation
+- grp.sylow.order-pq-structure
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]].'
+  related_uses:
+  - This is the proof of [[grp.sylow.order-pq-relation]]. The same move, a normal cyclic subgroup, an
+    element outside it, and arithmetic on the exponent, starts the classifications in [[grp.classification.order-8]]
+    and [[grp.pgroups.order-p-cubed]], and gives the dihedral relation in [[grp.classification.order-2p]].

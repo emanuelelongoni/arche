@@ -1,0 +1,33 @@
+id: grp.products.product-universal-property.proof-uniqueness-by-two-maps
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of part (b) of the universal property: two maps whose composites must be identities.**
+
+  *Idea.* $P$ and $G \times H$ both have the property, so each receives a homomorphism from the other that respects the maps to $G$ and $H$. The two composites respect these maps too, and so does the identity; the uniqueness clause then forces each composite to be an identity.
+
+  By part (a), with $K = P$, $\alpha = q_1$ and $\beta = q_2$, the map $\theta(x) = (q_1(x), q_2(x))$ is a homomorphism, and it is the only homomorphism $P \to G \times H$ with $p_1 \circ \theta = q_1$ and $p_2 \circ \theta = q_2$.
+
+  Apply the property of $P$ with $K = G \times H$, $\alpha = p_1$ and $\beta = p_2$: there is a homomorphism $\psi : G \times H \to P$ with $q_1 \circ \psi = p_1$ and $q_2 \circ \psi = p_2$.
+
+  *The composite $\theta \circ \psi$ is the identity of $G \times H$.* It is a homomorphism $G \times H \to G \times H$ with $p_1 \circ \theta \circ \psi = q_1 \circ \psi = p_1$ and likewise $p_2 \circ \theta \circ \psi = p_2$. The identity map of $G \times H$ is also a homomorphism with these two properties. By the uniqueness in part (a), with $K = G \times H$, $\alpha = p_1$ and $\beta = p_2$, the two are equal.
+
+  *The composite $\psi \circ \theta$ is the identity of $P$.* It is a homomorphism $P \to P$ with $q_1 \circ \psi \circ \theta = p_1 \circ \theta = q_1$ and likewise $q_2 \circ \psi \circ \theta = q_2$. The identity map of $P$ has the same two properties. By the uniqueness in the property of $P$, with $K = P$, $\alpha = q_1$ and $\beta = q_2$, the two are equal.
+
+  So $\theta$ has the two-sided inverse $\psi$ and is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 312
+  last: 331
+cited_uses:
+- atom: grp.products.product-universal-property
+  citation: Part (a) of [[grp.products.product-universal-property]].
+legacy_target: grp.products.product-universal-property
+references:
+- grp.products.product-universal-property
+annotations:
+  uses_note:
+  - Part (a) of [[grp.products.product-universal-property]].
+  packaging:
+  - Direct.

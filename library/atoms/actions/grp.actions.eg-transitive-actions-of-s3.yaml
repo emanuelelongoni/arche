@@ -1,0 +1,23 @@
+id: grp.actions.eg-transitive-actions-of-s3
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (every transitive action of $S_3$).** The subgroups of $S_3$ are $\lbrace e \rbrace$, the three subgroups of order $2$ (one for each transposition), $A_3 = \langle (1\,2\,3) \rangle$ and $S_3$. The three subgroups of order $2$ are conjugate, since conjugating a transposition gives a transposition; each of the other three subgroups is alone in its class. So there are four conjugacy classes of subgroups, and by [[grp.actions.coset-actions-isomorphic-iff-conjugate]] exactly four transitive actions of $S_3$ up to isomorphism:
+
+  | Subgroup $L$ | Points of $S_3/L$ | Kernel | The action, recognised |
+  |---|---|---|---|
+  | $S_3$ | $1$ | $S_3$ | the trivial action on one point |
+  | $A_3$ | $2$ | $A_3$ | even permutations fix both cosets, odd ones swap them: the sign |
+  | $\langle (1\,2) \rangle$ | $3$ | $\lbrace e \rbrace$ | the action on $\lbrace 1, 2, 3 \rbrace$ (Case 1 of the pair) |
+  | $\lbrace e \rbrace$ | $6$ | $\lbrace e \rbrace$ | $S_3$ acting on itself by left multiplication |
+
+  The kernels come from part 5 of [[grp.actions.coset-action]]: $A_3$ and $S_3$ are normal, so each is its own core, and the conjugates of $\langle (1\,2) \rangle$ meet in $\lbrace e \rbrace$. So any action of $S_3$ on any set, transitive or not, is made of these four pieces ([[grp.actions.decomposition-into-orbits]]); in particular $S_3$ has no transitive action on $4$ or $5$ points, and only one, up to isomorphism, on $3$ points.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 480
+  last: 491
+references:
+- grp.actions.coset-action
+- grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.actions.decomposition-into-orbits

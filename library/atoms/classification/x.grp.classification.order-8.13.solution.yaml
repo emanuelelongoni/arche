@@ -1,0 +1,53 @@
+id: x.grp.classification.order-8.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *One line of development.* Let $|G| = 8$ and $Z = Z(G)$.
+
+  *First fork: $|Z|$.* It divides $8$. It is not $1$, because a group of order $2^3$ has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]); it is not $4$, because then $G/Z$ would be cyclic of order $2$ and $G$ abelian, so $Z = G$ ([[grp.cosets.quotient-by-centre-cyclic]]). That leaves $|Z| = 8$ (the abelian groups) and $|Z| = 2$ (the non-abelian ones), and two dead ends.
+
+  *Branch $|Z| = 8$.* The centre says nothing more, and a second parameter is needed: the largest order of an element ($8$, $4$, $2$), or the number of involutions ($1$, $3$, $7$). Either one splits the branch into $C_8$, $C_4 \times C_2$, $C_2^3$, but the reason must be supplied separately (the structure theorem, or the branches $m = 8$, $m = 2$ and $m = 4$, $t = 1$ of Proof A).
+
+  *Branch $|Z| = 2$.* Here Proof B of the theorem on non-abelian groups takes over: the second parameter is the number of non-trivial cosets of $Z$ whose elements square to the involution $z$. It is odd, so $1$ or $3$, and it gives $D_4$ or $Q_8$.
+
+  *Comparison with the tree of Proof A.*
+
+  | | Tree by largest order | Tree by centre |
+  |---|---|---|
+  | first fork | $m \in \lbrace 8, 4, 2 \rbrace$ | order of the centre $8$ or $2$ |
+  | dead ends at the first fork | $m = 1$ | centre of order $1$ or $4$ |
+  | first fork separates | $C_8$, $C_2^3$, and the three with $m = 4$ | the three abelian groups from the two others |
+  | second fork | the twist $t \in \lbrace 1, 3 \rbrace$, under $m = 4$ | a second invariant for the abelian branch; the count $1$ or $3$ for the other |
+  | third fork | the common square $e$ or $a^2$, under $t = 3$ | none |
+
+  So the leaves merge differently. The largest-order tree puts $C_8$ and $C_2^3$ on their own branches at once and gathers $C_4 \times C_2$, $D_4$ and $Q_8$ under $m = 4$; the centre tree gathers the three abelian groups and separates abelian from non-abelian first. The fork $t = 1$ or $t = 3$ of the first tree is the same as the fork "centre of order $8$ or $2$" restricted to $m = 4$. The fork into $D_4$ and $Q_8$ is the same in both, seen as the square of an outside element in one and as a count of cosets in the other: in $D_4$ the one coset that squares to $z$ is $\lbrace r, r^3 \rbrace$, inside $\langle a \rangle$, and the outside elements square to $e$.
+
+  *What else a reader might find.* The centre tree carries over to order $p^3$ for odd $p$ ([[grp.pgroups.order-p-cubed]]): the first fork again leaves an abelian branch and a branch with centre of order $p$ and $G/Z \cong C_p \times C_p$. There the $p$-th power map plays the part of squaring, and the non-abelian branch again ends in two groups. The largest-order tree does not carry over so directly. At $p = 2$ every non-abelian group of order $8$ has an element of order $4 = p^2$ (a group of exponent $2$ is abelian), which is what puts both non-abelian groups in the branch $m = 4$, beside an abelian one. For odd $p$ that fails: the $3 \times 3$ upper unitriangular matrices over the integers modulo $p$ form a non-abelian group of order $p^3$ and exponent $p$, so a non-abelian group can land in the branch where the largest order is $p$, which at $p = 2$ held only the abelian group $C_2^3$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 691
+  last: 724
+solves: x.grp.classification.order-8.13
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]] for the dead end at a centre of order 4; [[tech.split-cases-by-largest-element-order]]
+    for the comparison.'
+- atom: tech.split-cases-by-largest-element-order
+  citation: '[[tech.rule-out-cyclic-central-quotient]] for the dead end at a centre of order 4; [[tech.split-cases-by-largest-element-order]]
+    for the comparison.'
+references:
+- grp.classification.order-12
+- grp.classification.order-up-to-7
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-cubed
+- tech.rule-out-cyclic-central-quotient
+- tech.split-cases-by-largest-element-order
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]] for the dead end at a centre of order 4; [[tech.split-cases-by-largest-element-order]]
+    for the comparison.'
+  related_uses:
+  - The centre as the first parameter is the route of [[grp.pgroups.order-p-cubed]]; the largest order
+    as the first parameter is the route of [[grp.classification.order-up-to-7]] and of [[grp.classification.order-12]].

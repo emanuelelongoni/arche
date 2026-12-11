@@ -1,0 +1,66 @@
+id: x.grp.abelian.mixed-sheet.19.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  One line of development. Groups are written additively.
+
+  *Finite groups: yes.* If $G$ is isomorphic to a subgroup of $H$ then $|G| \le |H|$, and likewise $|H| \le |G|$. So $|G| = |H|$, and an injective homomorphism $G \to H$ between finite sets of the same size is a bijection. This uses nothing about abelian groups.
+
+  *A first test among infinite groups.* $\mathbb{Z}$ and $2\mathbb{Z}$ embed in one another and are isomorphic. $\mathbb{Z}$ and $\mathbb{Z}^2$: $\mathbb{Z}$ embeds in $\mathbb{Z}^2$, and $\mathbb{Z}^2$ does not embed in $\mathbb{Z}$, since every subgroup of $\mathbb{Z}$ is cyclic. $\mathbb{Z}$ and $\mathbb{Z} \times C_2$: the second does not embed in the first, which has no element of order $2$. So the two invariants of a finitely generated group, the rank and the torsion subgroup, both seem to be controlled by embeddings.
+
+  *Conjecture.* Finitely generated abelian groups that embed in one another are isomorphic.
+
+  *Proof.* Let $\iota : G \to H$ and $\kappa : H \to G$ be injective homomorphisms. Write $G = T(G) \oplus F$ and $H = T(H) \oplus F'$ with $F$ free of rank $s$ and $F'$ free of rank $s'$, and $T(G)$, $T(H)$ finite ([[grp.abelian.finitely-generated-structure]]).
+
+  Torsion: $\iota$ maps $T(G)$ into $T(H)$ and $\kappa$ maps $T(H)$ into $T(G)$ ([[grp.abelian.torsion-subgroup]], part 4), injectively. By the finite case, $\iota$ restricts to an isomorphism $T(G) \cong T(H)$.
+
+  Rank: the composite $F \to H \to H/T(H)$ of $\iota$ with the quotient map is injective, because an element of $F$ in its kernel is mapped by $\iota$ to a torsion element, so it is itself a torsion element of $F$, hence $0$. So $F$ is isomorphic to a subgroup of $H/T(H) \cong \mathbb{Z}^{s'}$, and a subgroup of a free abelian group of rank $s'$ is free of rank at most $s'$ ([[grp.abelian.subgroups-of-free-abelian]], [[grp.abelian.rank-well-defined]]). So $s \le s'$, and by symmetry $s' \le s$.
+
+  Hence $G \cong T(G) \times \mathbb{Z}^s \cong T(H) \times \mathbb{Z}^{s'} \cong H$. $\blacksquare$
+
+  *In general: no.* The proof used that the torsion subgroups are finite, so look for a witness among infinite torsion groups. Let $G$ be the direct sum of countably many copies of $C_4$, that is, the group of sequences $(x_1, x_2, \dots)$ with $x_n \in \mathbb{Z}/4$ and only finitely many non-zero terms; and let $H = C_2 \oplus G$.
+
+  - $G$ embeds in $H$, as $0 \oplus G$.
+  - $H$ embeds in $G$: send $(c, x_1, x_2, \dots)$, with $c \in \mathbb{Z}/2$, to $(2c, x_1, x_2, \dots)$, where $2c \in \mathbb{Z}/4$ is $0$ or $2$. This is an injective homomorphism from $H$ to the group of sequences with one more term at the front, which is isomorphic to $G$ by renumbering the terms.
+  - $G \not\cong H$. In $G$, every element $x$ with $2x = 0$ is twice some element: each term $x_n$ is $0$ or $2$, so $x = 2y$ with $y_n = x_n / 2$. In $H$, the element $(1, 0, 0, \dots)$ is killed by $2$ and is not twice anything, since $2(c, y) = (0, 2y)$. The property "every element killed by $2$ is twice an element" is preserved by isomorphisms.
+
+  So the answer is yes for finite and for finitely generated abelian groups, and no in general.
+
+  *What else a reader might find.* (i) The same two groups are also quotients of one another: $H \to G$ by forgetting $c$, and $G \cong C_4 \oplus G \to C_2 \oplus G$ by reducing the first term modulo $2$. (ii) A witness must be infinite and not finitely generated; the one above is a direct sum of cyclic groups, so even that class is not safe. (iii) There are torsion-free witnesses too. Let $D$ be the direct sum of countably many copies of $\mathbb{Q}$. Then $D$ embeds in $\mathbb{Z} \oplus D$ as $0 \oplus D$, and $\mathbb{Z} \oplus D$ embeds in $\mathbb{Q} \oplus D$, which is isomorphic to $D$ by renumbering the terms. But $D$ is divisible and $\mathbb{Z} \oplus D$ is not: $(1, 0)$ is not twice any element. Among subgroups of $\mathbb{Q}$ the obvious candidates fail to embed in one another, for instance $\mathbb{Z}$ and $\mathbb{Z}[1/2]$, since every subgroup of $\mathbb{Z}$ is cyclic; that case is not settled here. (iv) The invariant used, whether $G[2] \le 2G$, compares the two subgroups attached to the map $x \mapsto 2x$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 754
+  last: 791
+solves: x.grp.abelian.mixed-sheet.19
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]]
+    for the invariant; [[tech.compare-sizes-to-force-equality]] in the finite case.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]]
+    for the invariant; [[tech.compare-sizes-to-force-equality]] in the finite case.'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]]
+    for the invariant; [[tech.compare-sizes-to-force-equality]] in the finite case.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]]
+    for the invariant; [[tech.compare-sizes-to-force-equality]] in the finite case.'
+references:
+- grp.abelian.false-killed-subgroups-determine-infinite
+- grp.abelian.finitely-generated-structure
+- grp.abelian.rank-well-defined
+- grp.abelian.subgroups-of-free-abelian
+- grp.abelian.torsion-subgroup
+- tech.compare-sizes-to-force-equality
+- tech.distinguish-by-an-invariant
+- tech.study-the-nth-power-map
+- tech.test-against-infinite-groups
+- x.grp.abelian.finite-structure.11
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]; [[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]]
+    for the invariant; [[tech.compare-sizes-to-force-equality]] in the finite case.'
+  related_uses:
+  - '[[x.grp.abelian.finite-structure.11]], where cancellation holds for finite groups and fails for a
+    sum of infinitely many copies of $\mathbb{Z}$; [[grp.abelian.false-killed-subgroups-determine-infinite]].'

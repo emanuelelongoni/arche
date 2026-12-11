@@ -1,0 +1,15 @@
+id: grp.actions.false-stabiliser-of-a-subset-has-its-size.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $C_3 = \lbrace e, g, g^2 \rbrace$ and $S = \lbrace e, g \rbrace$. If $xS = S$ with $x \ne e$, then $x = xe$ is $e$ or $g$, so $x = g$; but $gS = \lbrace g, g^2 \rbrace \ne S$. So the stabiliser is trivial, with $1$ element, not $2$.
+
+  *Where the argument fails.* [[grp.actions.stabiliser-of-subset-under-translation]] gives only that $|K|$ divides $|S|$: $S$ is a union of right cosets of $K$, and there may be several of them. Equality holds exactly when $S$ is a single right coset (Exercise 9); here $S$ has $2$ elements in a group of order $3$, so it is not a coset of anything.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 403
+  last: 411
+refutes: grp.actions.false-stabiliser-of-a-subset-has-its-size
+references:
+- grp.actions.stabiliser-of-subset-under-translation

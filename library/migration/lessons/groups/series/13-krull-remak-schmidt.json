@@ -1,0 +1,344 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.krull-remak-schmidt",
+    "title": "The Krull–Remak–Schmidt theorem",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.indecomposable-group",
+        "reason": "The theorem compares Remak decompositions, which are lists of indecomposable normal subgroups; the exchange step uses that an indecomposable group has no direct factor other than 1 and itself."
+      },
+      {
+        "id": "grp.series.direct-decomposition-exists",
+        "reason": "The proof of cancellation and several exercises start from a Remak decomposition, which exists under Max-n or Min-n."
+      },
+      {
+        "id": "grp.series.direct-factors-compose",
+        "reason": "The induction in the exchange theorem replaces one member of a decomposition and needs that a decomposition of G = H x K is assembled from decompositions of H and of K."
+      },
+      {
+        "id": "grp.series.direct-factors-and-idempotents",
+        "reason": "The projections belonging to a direct decomposition are normal idempotent endomorphisms; every proof that uses a projection quotes this."
+      },
+      {
+        "id": "grp.series.normal-endomorphism",
+        "reason": "The maps f_j of the exchange theorem are normal endomorphisms of an indecomposable factor, and a central endomorphism is shown to be normal."
+      },
+      {
+        "id": "grp.series.normal-endomorphism-properties",
+        "reason": "The exchange theorem uses that a composite of normal endomorphisms is normal and that a normal endomorphism maps normal subgroups to normal subgroups."
+      },
+      {
+        "id": "grp.series.fitting-lemma",
+        "reason": "Part 4 of the theorem on central automorphisms uses it to show that an injective normal endomorphism of a group with Max-n and Min-n is surjective."
+      },
+      {
+        "id": "grp.series.indecomposable-normal-endomorphisms",
+        "reason": "The lemma on sums of several endomorphisms uses the dichotomy - a normal endomorphism of an indecomposable group with both chain conditions is nilpotent or an automorphism."
+      },
+      {
+        "id": "grp.series.sum-of-endomorphisms",
+        "reason": "The projections of a decomposition add up to the identity; the lemma on several summands and the automorphism of the theorem on central automorphisms are sums in the sense of this theorem."
+      },
+      {
+        "id": "grp.series.sum-of-nilpotent-normal-endomorphisms",
+        "reason": "The lemma on several summands applies it to two summands at a time; this is the one place where the main theorem rests on the previous lesson's hardest result."
+      },
+      {
+        "id": "grp.series.indecomposable-cyclic-groups",
+        "reason": "Proof A of the theorem for finite abelian groups uses that a cyclic group of prime power order is indecomposable; Exercise 12 uses that a cyclic group has one Remak decomposition."
+      },
+      {
+        "id": "grp.series.chain-conditions",
+        "reason": "Every main theorem assumes Max-n and Min-n."
+      },
+      {
+        "id": "grp.series.chain-conditions-closure",
+        "reason": "The proof of cancellation uses that a product of two groups with Max-n and Min-n has both, and that a quotient of a group with both has both."
+      },
+      {
+        "id": "grp.series.decomposition-of-dihedral-groups",
+        "reason": "The example on D_6 and Exercises 2 and 7 use its two decompositions and the isomorphism of D_6 with S_3 x C_2."
+      },
+      {
+        "id": "grp.series.chief-jordan-holder",
+        "reason": "Exercise 10 bounds the number of indecomposable factors by the chief length, using that a normal series is no longer than a chief series."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "A decomposition into several factors is recognised by its one-sided criterion, and every element is a product of components in exactly one way."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The exchange theorem and Proof B of the uniqueness theorem end by recognising a direct product from two normal subgroups with product G and intersection 1."
+      },
+      {
+        "id": "grp.products.direct-factor-quotient",
+        "reason": "A normal subgroup of a direct factor is normal in the whole group, so a direct factor of a group with Max-n and Min-n has both; and G/H is isomorphic to K when G = H x K (Exercise 6)."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The examples and Exercises 2, 11 and 19 compute the centre of a product as the product of the centres."
+      },
+      {
+        "id": "grp.products.cancellation",
+        "reason": "Proof B of cancellation is the proof by counting homomorphisms given there for finite groups; this lesson cites it and does not repeat it."
+      },
+      {
+        "id": "grp.products.hom-counts-determine-group",
+        "reason": "Proof B of cancellation and Exercise 8 rest on it."
+      },
+      {
+        "id": "grp.products.homs-out-of-product",
+        "reason": "Exercises 5 and 8 count homomorphisms out of a product into an abelian group as pairs."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "Exercises 7, 12 and 17 split a cyclic group of composite order into cyclic groups of prime power order."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "A central automorphism moves each element by an element of the centre."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "Proof B of the uniqueness theorem and Exercise 13 cut a factorisation G = KM down to a subgroup containing K."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Projections, their restrictions and the maps z from G to its centre are homomorphisms."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "A central automorphism is one that commutes with every inner automorphism; Exercise 4 uses that the inner automorphisms form a normal subgroup of Aut(G)."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The number of Remak decompositions of a finite group is counted as an orbit of the group of central automorphisms."
+      },
+      {
+        "id": "grp.abelian.size-of-killed-subgroup",
+        "reason": "Proof B of the theorem for finite abelian groups quotes its formula for the number of solutions of x^(p^k) = e in a product of cyclic groups."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "Exercise 12 uses the existence of a decomposition of a finite abelian group into cyclic groups of prime power order."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "A homomorphism into the centre has abelian image and so kills the derived subgroup; the examples and Exercises 5, 16 and 19 use this."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The centre and the derived subgroup of D_4 are used in the examples, in a false statement and in Exercise 5."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The centre and the element orders of Q_8 are used in the examples and in Exercises 5, 7 and 8."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The pair and three false statements use the three subgroups of order 2 of V_4."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The example of a centreless group without Min-n is a product of two infinite dihedral groups."
+      },
+      {
+        "id": "grp.series.indecomposability-criteria",
+        "reason": "The infinite dihedral group is shown to be indecomposable by its part 1 - any two non-trivial normal subgroups meet non-trivially."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "The example A_5 x A_5 uses that A_5 is simple, hence indecomposable and without abelian quotients."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Part 5 of the theorem on central automorphisms identifies the image of a homomorphism to the centre with a quotient of G."
+      },
+      {
+        "id": "grp.nilpotent.upper-central-series",
+        "reason": "Exercise 4 identifies the inner automorphisms that are central with the second term of the upper central series."
+      }
+    ],
+    "techniques": [
+      "tech.exchange-one-factor-at-a-time",
+      "tech.sum-to-the-identity-forces-an-automorphism",
+      "tech.homomorphisms-to-the-centre",
+      "tech.project-onto-a-factor",
+      "tech.recognise-a-product-from-inside",
+      "tech.apply-dedekind-modular-law",
+      "tech.compute-order-by-orbit-and-stabiliser",
+      "tech.abelianise",
+      "tech.do-linear-algebra-over-fp",
+      "tech.distinguish-by-an-invariant",
+      "tech.count-elements-by-order",
+      "tech.strengthen-the-statement-to-induct",
+      "tech.ask-what-the-proof-used",
+      "tech.drop-a-hypothesis",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.tabulate-and-guess",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.work-in-a-quotient",
+      "tech.argue-one-prime-at-a-time"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.krull-remak-schmidt",
+        "rel": "uses",
+        "to": "grp.series.sum-of-nilpotent-normal-endomorphisms",
+        "reason": "The projections of one decomposition, restricted to an indecomposable factor of the other and projected back, are normal endomorphisms whose sum is the identity; that theorem, with the dichotomy, makes one of them an automorphism."
+      },
+      {
+        "from": "grp.series.krull-remak-schmidt",
+        "rel": "uses",
+        "to": "grp.series.direct-decomposition-exists",
+        "reason": "The existence theorem provides the decompositions that this theorem compares; existence needs one chain condition and uniqueness is proved here with both."
+      },
+      {
+        "from": "grp.series.krull-remak-schmidt",
+        "rel": "generalises",
+        "to": "grp.abelian.finite-structure",
+        "reason": "The uniqueness of the orders in a decomposition of a finite abelian group into cyclic groups of prime power order is the theorem for a finite abelian group, whose indecomposable direct factors are those cyclic groups."
+      },
+      {
+        "from": "grp.series.krull-remak-schmidt",
+        "rel": "same-idea-as",
+        "to": "grp.series.jordan-holder",
+        "reason": "Both say that two ways of breaking a group into pieces that cannot be broken further give the same pieces up to isomorphism and order; here the pieces are direct factors and the proof replaces one factor at a time, there the pieces are factors of a series and the proof replaces one term at a time."
+      },
+      {
+        "from": "grp.series.cancellation-and-roots",
+        "rel": "generalises",
+        "to": "grp.products.cancellation",
+        "reason": "Cancellation and roots for finite groups are the case of finite groups, which satisfy Max-n and Min-n; the proof here by comparing Remak decompositions works for all groups with both chain conditions."
+      },
+      {
+        "from": "grp.series.central-automorphism",
+        "rel": "generalises",
+        "to": "grp.products.central-automorphisms-of-product",
+        "reason": "The automorphism (g, h) -> (g f(h), h) of G x H given by a homomorphism f from H to Z(G) is the central automorphism id + z with z(g, h) = (f(h), e)."
+      },
+      {
+        "from": "grp.series.unique-decomposition-without-central-automorphisms",
+        "rel": "specialises",
+        "to": "grp.series.remak-decompositions-and-central-automorphisms",
+        "reason": "Two Remak decompositions differ by a central automorphism, and when the only homomorphism from G to its centre is the trivial one the only central automorphism is the identity."
+      },
+      {
+        "from": "grp.products.aut-of-power",
+        "rel": "uses",
+        "to": "grp.series.unique-decomposition-without-central-automorphisms",
+        "reason": "Part 3 of that theorem, on the automorphisms of a direct power of a centreless indecomposable finite group, is deduced from the uniqueness of the factors as subgroups."
+      },
+      {
+        "from": "grp.series.false-semidirect-decompositions-are-unique",
+        "rel": "contrasts-with",
+        "to": "grp.series.krull-remak-schmidt",
+        "reason": "For decompositions as a semidirect product the normal factor is not determined up to isomorphism, as D_4 shows with C_4 and V_4."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/krull_remak_schmidt.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 4,
+        "open": 0,
+        "note": "Mathematical review with SageMath."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 127,
+      "last": 135,
+      "text": "# The Krull–Remak–Schmidt theorem\n\nA group with a chain condition on normal subgroups is a direct product of finitely many indecomposable groups ([[grp.series.direct-decomposition-exists]]). This lesson asks how many such decompositions there are and what they have in common. The answer, for a group with both chain conditions: the factors are determined up to isomorphism and order, any factor of one decomposition can be put in the place of a suitable factor of another, and two decompositions differ by an automorphism that moves every element by an element of the centre.\n\nThroughout, Max-n and Min-n are the ascending and descending chain conditions on normal subgroups ([[grp.series.chain-conditions]]); every finite group satisfies both. A *Remak decomposition* of a group $G \\ne 1$ is a finite list of indecomposable normal subgroups of which $G$ is the internal direct product ([[grp.series.indecomposable-group]]). When two Remak decompositions are compared \"as sets of subgroups\", the order of the list is ignored.\n\n## Two cases first"
+    },
+    {
+      "first": 162,
+      "last": 169,
+      "text": "## Statements\n\n**Projections.** Let a group $G$ be the internal direct product of normal subgroups $A_1, \\dots, A_r$ ($r \\ge 1$), so that every $x \\in G$ is $x = a_1 a_2 \\cdots a_r$ with uniquely determined $a_i \\in A_i$, the *components* of $x$ ([[grp.products.internal-product-of-many]]). The *projection onto $A_i$ belonging to the decomposition* is the map $\\varepsilon_i : G \\to G$, $x \\mapsto a_i$. Since $G = A_i \\times B_i$, where $B_i$ is the product of the $A_k$ with $k \\ne i$, the map $\\varepsilon_i$ is the projection $ab \\mapsto a$ of that decomposition into two factors. So by part 1 of [[grp.series.direct-factors-and-idempotents]] it is a normal idempotent endomorphism of $G$ with image $A_i$ and kernel $B_i$. It depends on $A_i$ and its complement $B_i$. Refining the decomposition of $B_i$ does not change $\\varepsilon_i$. For every $x \\in G$\n\n$$x = \\varepsilon_1(x)\\, \\varepsilon_2(x) \\cdots \\varepsilon_r(x) ,$$\n\nand $\\varepsilon_i(a) = a$ for $a \\in A_i$, while $\\varepsilon_i(a) = e$ for $a \\in A_k$ with $k \\ne i$."
+    },
+    {
+      "first": 290,
+      "last": 291,
+      "text": "## Proofs"
+    },
+    {
+      "first": 536,
+      "last": 537,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 698,
+      "last": 699,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1198,
+      "last": 1271,
+      "text": "## Techniques in this lesson\n\n**[[tech.exchange-one-factor-at-a-time]] (proposed): to compare two decompositions, replace the members of one by members of the other, one at a time, keeping a decomposition at every step.** Part 2 of [[grp.series.exchange-property]] is this move, and the main theorem is read off at the end of it. The move needs a lemma that says a replacement is always possible; here that is part 1 of the same theorem. Where else: the proof that two bases of a vector space have the same number of elements replaces the vectors of one basis by vectors of the other in the same way; [[grp.series.jordan-holder]], whose proofs compare two composition series by changing one term at a time; [[grp.series.dimension-from-jordan-holder]].\n\n**[[tech.sum-to-the-identity-forces-an-automorphism]] (proposed): when normal endomorphisms of an indecomposable group with both chain conditions add up to the identity, one of them is an automorphism.** Part 1 (b) of [[grp.series.exchange-property]], through [[grp.series.sum-of-several-normal-endomorphisms]]. The cue is a decomposition of the identity into pieces, such as the projections of a direct decomposition, restricted to something indecomposable. Where else: [[grp.series.sum-of-nilpotent-normal-endomorphisms]] is the theorem behind it; [[x.grp.series.fitting-lemma.13]] is the variant with one summand known to be an automorphism; [[grp.series.eg-exchange-in-c2-times-c4]] shows the move at work with one nilpotent and one bijective summand.\n\n**[[tech.homomorphisms-to-the-centre]] (proposed): describe the automorphisms that move each element by a central element as $x \\mapsto x\\,z(x)$, and count or exclude them by counting the homomorphisms $z : G \\to Z(G)$.** [[grp.series.central-automorphism]]; Proof A of [[grp.series.unique-decomposition-without-central-automorphisms]]; the examples on $D_6$ and on small groups; Exercises 2, 5, 11, 14, 16 and 19. Where else: [[grp.products.central-automorphisms-of-product]]; [[grp.series.eg-central-homomorphism-added-to-the-identity]]; [[grp.products.complements-and-crossed-homomorphisms]], where the complements of an abelian normal subgroup are described by maps into it in the same way.\n\n**[[tech.project-onto-a-factor]]: study a subgroup or a map through its components in a direct decomposition.** The maps $f_j = \\pi \\circ p_j$ of the exchange theorem are components of components; Step 2 of Proof B of the uniqueness theorem shows that the components of an element of $K$ lie in $K$; Exercise 11 examines $z$ through $\\pi_j \\circ z$. Where else: [[grp.products.goursat]]; [[grp.series.false-normal-subgroup-of-a-product-is-a-product]].\n\n**[[tech.recognise-a-product-from-inside]]: two normal subgroups with product the whole group and intersection $1$.** Steps 2 to 6 of the proof of part 1 (c) of the exchange property, Step 3 of Proof B of the uniqueness theorem, Exercises 12 and 15. Where else: [[grp.products.internal-direct-product]]; [[grp.series.fitting-lemma]].\n\n**[[tech.apply-dedekind-modular-law]]: cut a factorisation $G = KM$ down to a subgroup containing $K$.** The last step of Proof B of the uniqueness theorem ($H_i = K(H_i \\cap M)$); Exercises 10 and 13. Where else: [[grp.cosets.dedekind-law]]; [[grp.series.chain-conditions-closure]].\n\n**[[tech.compute-order-by-orbit-and-stabiliser]]: count a set as one orbit.** Part 3 of [[grp.series.remak-decompositions-and-central-automorphisms]] counts the Remak decompositions as an orbit of $\\operatorname{Aut}_c(G)$; the example on three abelian groups and Exercise 19 use it. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.products.aut-of-elementary-abelian]].\n\n**[[tech.abelianise]] and [[tech.do-linear-algebra-over-fp]].** A homomorphism into the centre factors through the quotient by the derived subgroup (Exercises 2, 5, 16), and when that quotient and the centre are elementary abelian the homomorphisms are matrices (Exercise 19). Where else: [[grp.solvable.derived-subgroup]]; [[grp.products.endomorphisms-as-matrices]].\n\n**[[tech.distinguish-by-an-invariant]] and [[tech.count-elements-by-order]].** Proof B of the theorem on products of cyclic groups counts the solutions of $x^{p^k} = e$; Exercises 7 and 8 count elements of order $2$ and homomorphisms from small groups. The cluster on products proposes a technique of its own for counting homomorphisms from test groups, used in [[grp.products.cancellation.proof-divide-the-hom-counts]]. Where else: [[grp.abelian.type-of-p-group-unique]]; [[grp.products.hom-counts-determine-group]].\n\n**[[tech.strengthen-the-statement-to-induct]].** The statement $P(i)$ in part 2 of the exchange property carries the whole intermediate decomposition, and not only the isomorphisms $H_k \\cong K_k$, because the next step needs a decomposition to project along. Where else: [[grp.series.schreier-refinement]]; [[grp.series.direct-decomposition-exists]].\n\n**[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]] and [[tech.test-against-infinite-groups]].** The list of hypotheses under part 1 of the exchange property; Exercise 13; the false statements, with witnesses $V_4$, $C_2 \\times C_4$, $C_2$, $D_4$ and, for the chain conditions, a direct sum of copies of $\\mathbb{Z}$ and the infinite dihedral group. Where else: [[grp.zoo.counterexamples]]; [[grp.series.false-fitting-without-chain-conditions]].\n\n**[[tech.tabulate-and-guess]]** (Exercise 12), **[[tech.identify-a-quotient-by-a-surjection]]** (Exercise 6), **[[tech.work-in-a-quotient]]** (Exercise 4), **[[tech.argue-one-prime-at-a-time]]** (Exercise 17) and **[[tech.transport-structure-along-an-isomorphism]]** (part 2 of the theorem on central automorphisms and decompositions; Exercise 9 (f)) are each used as named in the solutions. Where else: [[grp.abelian.primary-decomposition]]; [[grp.homs.first-isomorphism]]; [[grp.products.aut-of-power]].\n\nExercises 1, 3 and 18 use no registry technique.\n\n## Connections\n\n- **What the lesson uses.** Everything rests on the previous lesson. The exchange step restricts the projections of one decomposition to an indecomposable factor of the other and projects back; the resulting normal endomorphisms add up to the identity, and [[grp.series.sum-of-nilpotent-normal-endomorphisms]] with the dichotomy of [[grp.series.indecomposable-normal-endomorphisms]] makes one of them an automorphism. Those two theorems rest on Fitting's lemma ([[grp.series.fitting-lemma]]). The decompositions themselves come from [[grp.series.direct-decomposition-exists]], and projections are the normal idempotent endomorphisms of [[grp.series.direct-factors-and-idempotents]].\n- **The same shape as Jordan–Hölder.** [[grp.series.jordan-holder]] says that the simple factors of a composition series are determined up to isomorphism and order; this lesson says the same for the indecomposable factors of a direct decomposition. Both are proved by changing one piece at a time. The two lists of pieces are different in general: $C_4$ has one indecomposable factor and two composition factors. They coincide exactly for direct products of simple groups ([[grp.series.completely-reducible-groups]]; Exercise 10).\n- **Abelian groups.** For a finite abelian group the theorem is the uniqueness of the orders in a decomposition into cyclic groups of prime power order ([[grp.abelian.finite-structure]], part 2), which the cluster on abelian groups proves by counting ([[grp.abelian.type-of-p-group-unique]]). That a finite abelian group has many such decompositions as subgroups is [[grp.abelian.false-cyclic-decomposition-unique-as-subgroups]]; Exercise 12 shows that only cyclic groups have one.\n- **Cancellation.** [[grp.series.cancellation-and-roots]] extends [[grp.products.cancellation]] from finite groups to groups with both chain conditions. The cluster on products gives the proof by counting homomorphisms and quotes this lesson for its second proof; the witness for infinite groups is shared ([[grp.products.false-cancellation-for-infinite-groups]]).\n- **Automorphisms.** The central automorphisms of [[grp.series.central-automorphism]] are the normal automorphisms of the previous lesson, and for a product they include the automorphisms of [[grp.products.central-automorphisms-of-product]]. The uniqueness of the factors as subgroups, when there is no central automorphism, is what [[grp.products.aut-of-power]] uses to find the automorphisms of a direct power of a centreless indecomposable group. That a complete normal subgroup is a direct factor with only one complement ([[grp.series.complete-normal-subgroup-is-a-direct-factor]]) is a relative of part 1 of the uniqueness theorem: both recover a factor as a centraliser.\n- **Easily confused.** Unique up to isomorphism is not unique as subgroups. A factor isomorphic to $H$ is not always exchangeable for $H$. A central endomorphism is not always an automorphism, and $\\operatorname{Aut}_c(G)$ is not $\\operatorname{Hom}(G, Z(G))$ in general. The theorem is about direct decompositions; for semidirect decompositions it is false.\n- **Looked for and not found.** A proof of the main theorem with a second idea, valid for all groups with both chain conditions. A witness in which exactly one chain condition fails and the conclusion of the main theorem fails. A use of the operator form: the theorem holds for groups with operators with the same proof, which gives for instance the uniqueness of the decomposition of a finite-dimensional space with a linear map into indecomposable invariant subspaces, but this lesson does not state or prove it.\n\n## Check record\n\nWritten 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the exchange and uniqueness arguments. SageMath/GAP independently enumerates finite Remak decompositions and central automorphisms in `lessons/audit/cas/sage/krull_remak_schmidt.py`, including the decomposition of $A_5 \\times A_5$. Corrected the dependence of projections on complements, the scope of the non-trivial-group statements, and two overstatements about uniqueness and non-cyclic factors.\n\n**Script.** `checks/krull_remak_schmidt.py` is plain Python with its own permutation arithmetic. It finds all normal subgroups of a finite group as joins of normal closures of elements, all Remak decompositions by splitting recursively into complementary normal subgroups, and all homomorphisms by trying every assignment of images to a generating set. It asserts:\n\n- for the pair: the three decompositions of $V_4$; the orders of the ten normal subgroups of $S_3 \\times S_3$, that only one pair of them is complementary, and that the centre is trivial;\n- for the examples with `check=script`: every element, component and map named in the exchange in $C_2 \\times C_4$; the lists of decompositions of $V_4$, $C_2 \\times C_4$, $C_6 \\times C_2$ with the orders of the automorphism groups and stabilisers; the two decompositions of $D_6$, the automorphism $\\theta$ and the count of homomorphisms to the centre; every row of the table of central automorphisms, and that in $D_4$ and $Q_8$ the central automorphisms are the inner ones; that $S_3 \\times C_2 \\cong D_6$ while $C_6 \\times C_2 \\not\\cong D_6$; in $D_4 \\times C_2$, the seven subgroups of index $2$, the two admissible central elements, the four subgroups $N$ and the eight decompositions, each with a factor isomorphic to $D_4$;\n- for the false statements with `check=script`: the witnesses in $V_4$, $C_2 \\times C_4$ and $D_4$, and that in the groups $C_2$, $C_3$, $C_4$, $V_4$, $C_5$, $C_6$, $S_3$, $C_7$ any two Remak decompositions share a subgroup;\n- for Exercises 1, 2, 5, 7, 8, 13, 14 and 17: the answers and witnesses given.\n\n**Tested on instances, and not marked `script`.** The script runs through $24$ finite groups of orders up to $72$ ($V_4$, $C_2 \\times C_4$, $C_6 \\times C_2$, $D_6$, $S_3 \\times C_2$, $S_3 \\times C_2 \\times C_2$, $S_3 \\times S_3$, $D_4$, $Q_8$, $D_4 \\times C_2$, $Q_8 \\times C_2$, $C_2^3$, $C_3 \\times C_3$, $S_3 \\times C_3$, $A_4 \\times C_2$, $C_4 \\times C_4$, $C_2 \\times C_2 \\times C_4$, $S_3$, $C_{12}$, $C_6$, $C_4$, $C_2$, $C_{30}$, $S_3 \\times A_4$) and, for every ordered pair of Remak decompositions of each ($3594$ pairs in all), runs the exchange of the lesson and tests:\n\n- part 1 (a) of [[grp.series.exchange-property]]: the maps $f_j$ are normal endomorphisms of $H$ whose product is the identity; part (b): at least one is bijective; part (c), for *every* $j$ with $f_j$ bijective: $p_j$ maps $H$ bijectively onto $K_j$, $\\pi$ maps $K_j$ onto $H$, $G = K_j \\times L$, and $K_j$ has not been used before; part 2: the numbering exists;\n- [[grp.series.krull-remak-schmidt]]: equal numbers of factors, and equal orders and element-order statistics of paired factors;\n- [[grp.series.remak-decompositions-and-central-automorphisms]]: $\\theta$ is a bijective homomorphism, moves every element by a central element and carries $H_i$ to $K_i$; the central automorphisms act transitively on the decompositions; the orbit count of part 3;\n- Exercise 11: the criterion, in each of the $24$ groups;\n- [[grp.series.central-automorphism]], parts 1, 2 and 4, in twelve groups; Exercise 4 in six groups; Exercise 9 (d) in five; Exercise 12 (a) for $p = 2, 3, 5$ and the value $28$ for $C_2^3$; Exercise 16 for $D_4$ and $Q_8$; Exercise 19 for seven pairs $(a, b)$; the counting formula of Proof B for abelian groups on eight lists of orders, and the remark on $C_4 \\times C_4$ and $C_2 \\times Q_8$.\n\nNothing about an infinite group is tested: the examples on $D_\\infty \\times D_\\infty$ and on the direct sum of copies of $\\mathbb{Z}$, and the remark on $\\mathbb{Z}$ under the theorem on central automorphisms, are argued in the text only. The original Python script does not test $A_5 \\times A_5$; the SageMath script does.\n\n**Departures from the plan.**\n\n- The plan's exercise theme \"two Remak decompositions always share a factor as a subgroup (false: $V_4$ with three)\" has a wrong witness: any two of the three decompositions of $V_4$ share a subgroup. The statement is false, with witness $C_2 \\times C_4$; it is the unit [[grp.series.false-two-decompositions-share-a-factor]] and Exercise 9 (b).\n- The plan's gist of [[grp.series.central-automorphism]] can be read as a correspondence between central automorphisms and homomorphisms $G \\to Z(G)$. The correspondence is with central *endomorphisms*; part 4 says which of them are automorphisms, and [[grp.series.false-every-central-endomorphism-is-an-automorphism]] is added.\n- The plan's idea for the exchange property ends at the statement that $K_j$ meets $H_2 \\times \\cdots \\times H_r$ only in the identity. That is half of what is needed; Step 6 of the proof also shows $G = K_j L$, from the surjectivity of $\\pi$ on $K_j$.\n- [[grp.series.exchange-property]] is stated in two parts: the exchange of one factor, with the hypotheses of each clause separated, and the plan's statement on the numbering. Its proof carries the plan's proof id. The proof of the main theorem, under the plan's id, is then a short deduction.\n- The lemma [[grp.series.sum-of-several-normal-endomorphisms]] is added, because the previous lesson proves the theorem on sums for two summands only and the exchange needs $s$ of them.\n- [[grp.series.unique-decomposition-without-central-automorphisms]] has a part 1 that the plan does not have: for a group with trivial centre no chain condition is needed. A second proof with its own idea (centralisers) is added, with the example $D_\\infty \\times D_\\infty$.\n- [[grp.series.remak-decompositions-and-central-automorphisms]] has two added parts: transitivity of the action and the orbit count for finite groups.\n- [[grp.series.cancellation-and-roots]]: the plan's proof by counting homomorphisms is the proof given in the cluster on products for finite groups; it is cited and outlined, not written out again. Proof B of the theorem for finite abelian groups likewise quotes the formula of [[grp.abelian.size-of-killed-subgroup]].\n- The plan's non-example \"the direct sum of infinitely many copies of $\\mathbb{Z}$\" is not a unit of its own; it is the witness of [[grp.series.false-cancellation-in-all-groups]].\n- Units added beyond those named: the examples on the exchange in $C_2 \\times C_4$, on $D_4 \\times C_2$ and on $D_\\infty \\times D_\\infty$; the false statements [[grp.series.false-any-isomorphic-factor-can-be-exchanged]], [[grp.series.false-two-decompositions-share-a-factor]] and [[grp.series.false-every-central-endomorphism-is-an-automorphism]].\n- Exercise themes of the plan that are theorems or proofs of the lesson are not set again: \"an automorphism is central iff it commutes with every inner automorphism\" (part 2 of the theorem on central automorphisms; Exercise 4 asks which inner automorphisms are central), \"prove the theorem for two factors in full\" (the proof; Exercises 3, 13 and 15 work on its steps), \"uniqueness as subgroups for trivial centre\" (Proof B; Exercise 9 (f) and Exercise 11 extend it), \"$G \\times G \\cong H \\times H$ in two ways\" (the two proofs of cancellation; Exercise 9 (c)), \"deduce the uniqueness part of the classification of finite abelian groups\" (the last theorem; Exercise 17 applies it). Exercises 11, 16, 18 and 19 are not in the plan.\n- Of the plan's six technique ids none is in the registry. Three are proposed in `proposals.yaml` (`tech.exchange-one-factor-at-a-time`, `tech.sum-to-the-identity-forces-an-automorphism`, `tech.homomorphisms-to-the-centre`). For \"count homomorphisms\" and \"count solutions of a power equation\" registry techniques are used, and the technique that the cluster on products proposes for counting homomorphisms is mentioned in words."
+    }
+  ],
+  "units": [
+    "grp.series.pair-decompositions-of-v4-and-of-s3-times-s3",
+    "grp.series.sum-of-several-normal-endomorphisms",
+    "grp.series.exchange-property",
+    "grp.series.krull-remak-schmidt",
+    "grp.series.central-automorphism",
+    "grp.series.remak-decompositions-and-central-automorphisms",
+    "grp.series.unique-decomposition-without-central-automorphisms",
+    "grp.series.cancellation-and-roots",
+    "grp.series.krull-remak-schmidt-for-finite-abelian-groups",
+    "grp.series.sum-of-several-normal-endomorphisms.proof-add-one-summand-at-a-time",
+    "grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism",
+    "grp.series.krull-remak-schmidt.proof-exchange-one-factor-at-a-time",
+    "grp.series.central-automorphism.proof-apply-the-automorphism-to-a-conjugate",
+    "grp.series.remak-decompositions-and-central-automorphisms.proof-assemble-the-exchange-isomorphisms",
+    "grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre",
+    "grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors",
+    "grp.series.cancellation-and-roots.proof-compare-remak-decompositions",
+    "grp.series.cancellation-and-roots.proof-count-homomorphisms",
+    "grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-specialise-the-general-theorem",
+    "grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-count-elements-killed-by-prime-powers",
+    "grp.series.eg-exchange-in-c2-times-c4",
+    "grp.series.eg-remak-decompositions-of-three-abelian-groups",
+    "grp.series.eg-two-decompositions-of-d6",
+    "grp.series.eg-central-automorphisms-of-small-groups",
+    "grp.series.eg-decompositions-unique-as-subgroups",
+    "grp.series.eg-centreless-group-without-chain-conditions",
+    "grp.series.eg-cancellation-used",
+    "grp.series.eg-cancellation-identifies-a-complement",
+    "grp.series.false-factors-are-unique-as-subgroups",
+    "grp.series.false-direct-factor-is-a-product-of-given-factors",
+    "grp.series.false-two-decompositions-share-a-factor",
+    "grp.series.false-any-isomorphic-factor-can-be-exchanged",
+    "grp.series.false-every-central-endomorphism-is-an-automorphism",
+    "grp.series.false-cancellation-in-all-groups",
+    "grp.series.false-semidirect-decompositions-are-unique",
+    "x.grp.series.krull-remak-schmidt.01",
+    "x.grp.series.krull-remak-schmidt.02",
+    "x.grp.series.krull-remak-schmidt.03",
+    "x.grp.series.krull-remak-schmidt.04",
+    "x.grp.series.krull-remak-schmidt.05",
+    "x.grp.series.krull-remak-schmidt.06",
+    "x.grp.series.krull-remak-schmidt.07",
+    "x.grp.series.krull-remak-schmidt.08",
+    "x.grp.series.krull-remak-schmidt.09",
+    "x.grp.series.krull-remak-schmidt.10",
+    "x.grp.series.krull-remak-schmidt.11",
+    "x.grp.series.krull-remak-schmidt.12",
+    "x.grp.series.krull-remak-schmidt.13",
+    "x.grp.series.krull-remak-schmidt.14",
+    "x.grp.series.krull-remak-schmidt.15",
+    "x.grp.series.krull-remak-schmidt.16",
+    "x.grp.series.krull-remak-schmidt.17",
+    "x.grp.series.krull-remak-schmidt.18",
+    "x.grp.series.krull-remak-schmidt.19"
+  ]
+}

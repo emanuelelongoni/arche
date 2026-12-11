@@ -1,0 +1,27 @@
+id: grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** Proof A takes as input the full list of normal subgroups of $S_n$,
+  a theorem whose own proof needs the simplicity of $A_n$ and more. Proof B needs only that simplicity
+  and that the centre is trivial. Its case analysis uses that $M$ is maximal only to exclude $M = 1$ and
+  $M = S_n$, so applied to any normal subgroup $K \ne 1$ it re-derives that list: $K \cap A_n$ is $A_n$
+  or $1$; in the first case $K$ is $A_n$ or $S_n$; in the second $|K| \le 2$, so $|K| = 2$ and $K$ is
+  central, which is impossible. So for $n \ge 5$ the normal subgroups of $S_n$ are $1$, $A_n$ and $S_n$,
+  and Proof B makes Proof A''s input unnecessary. The same argument, with the last step of the second
+  case replaced as follows, shows: *if a finite group $G$ has a simple normal subgroup $N$ of prime index
+  $p$ and trivial centre, then $G > N > 1$ is its only composition series.* (In the second case $M$ embeds
+  in $G/N$, so it has order $p$ and is cyclic; it commutes with $N$ because $M$ and $N$ are normal and
+  meet only in the identity; and $G = NM$, since $|NM| = |N|\,|M| = |G|$, so $M$ is central. The step
+  "$g t g^{-1}$ lies in $M$ and is not $e$, so it is $t$" used $|M| = 2$ and is replaced by this.) The
+  hypothesis on the centre is needed: $A_5 \times C_2$ has the simple normal subgroup $A_5 \times 1$ of
+  index $2$ and two composition series ([[grp.series.eg-three-groups-with-factors-c2-and-a5]]).'
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 277
+  last: 294
+source_proof_group:
+- grp.series.composition-factors-of-symmetric-groups.proof-normal-subgroups-of-sn
+- grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre
+references:
+- grp.series.eg-three-groups-with-factors-c2-and-a5

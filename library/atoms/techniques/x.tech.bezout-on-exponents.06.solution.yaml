@@ -1,0 +1,32 @@
+id: x.tech.bezout-on-exponents.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The units modulo $37$ form a group of order $36$, so $36$ kills every unit. Nothing is to be undone in (a): an order is wanted, and it is a divisor of $36$, to be found by testing divisors. In (b) the exponent $3$ divides $36$, so the move cannot start; the question is whether $2$ is a cube at all, and (a) answers it.
+
+  **Answer.** (a) $36$. (b) No.
+
+  (a) The order of $2$ divides $36$ ([[grp.foundations.order-divides-group-order]]). A divisor of $36$ other than $36$ divides $12$ or $18$, so if the order were less than $36$, then $2^{12}$ or $2^{18}$ would be $1$ ([[grp.foundations.order-of-element]]). Compute: $2^5 = 32 \equiv -5$, $2^{10} \equiv 25$, $2^8 = 256 \equiv -3$, so $2^{12} = 2^{10} \cdot 4 \equiv 100 \equiv 26$ and $2^{18} = 2^{10} \cdot 2^8 \equiv -75 \equiv -1 \pmod{37}$. Neither is $1$, so the order of $2$ is $36$.
+
+  (b) If $x^3 \equiv 2$ then $x$ is a unit, since $2$ is, and $2^{12} \equiv x^{36} \equiv 1$ ([[grp.foundations.order-divides-group-order]]). But $2^{12} \equiv 26$ by (a); equivalently, $36$ does not divide $12$. So $2$ is not a cube modulo $37$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 351
+  last: 370
+solves: x.tech.bezout-on-exponents.06
+techniques: []
+references:
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-element
+- grp.foundations.primitive-root-mod-p
+annotations:
+  technique_note:
+  - None from the registry in either part. (a) applies [[grp.foundations.order-of-element]], that the
+    powers of $2$ equal to $1$ are those with exponent a multiple of the order, and tests the two largest
+    proper divisors of $36$. (b) applies the fact that the order of the group kills every element, to
+    the cube root that would exist.
+  related_uses:
+  - 'Problem 1 is the case where the exponent is coprime to the order of the group and the move applies;
+    [[grp.foundations.primitive-root-mod-p]] explains (b): the units modulo $37$ form a cyclic group,
+    whose cubes are the elements killed by $12$.'

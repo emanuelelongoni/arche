@@ -1,0 +1,36 @@
+id: grp.products.semidirect-finite-criterion.proof-injective-multiplication-map
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B: a map between two sets of the same size.**
+
+  *Idea.* The multiplication map $N \times H \to G$ of sets is injective exactly when (a) holds and surjective exactly when (b) holds; (c) says that its source and target have the same size.
+
+  Let $m : N \times H \to G$ be the map of sets $m(n, h) = nh$. Its image is $NH$, so $m$ is surjective exactly when (b) holds. It is injective exactly when $NH$ has unique representation, which holds exactly when (a) holds ([[grp.products.unique-representation-iff-trivial-intersection]]). Condition (c) says $|N \times H| = |G|$.
+
+  - If (a) and (c) hold, $m$ is an injective map between finite sets of the same size, so it is surjective, which is (b).
+  - If (b) and (c) hold, $m$ is a surjective map between finite sets of the same size, so it is injective, which is (a).
+  - If (a) and (b) hold, $m$ is a bijection, so $|N|\,|H| = |G|$, which is (c).
+
+  The coprime case is as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 363
+  last: 380
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], and for the coprime case
+    [[grp.cosets.lagrange]].'
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], and for the coprime case
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.products.semidirect-finite-criterion
+references:
+- grp.cosets.lagrange
+- grp.products.unique-representation-iff-trivial-intersection
+annotations:
+  uses_note:
+  - '[[grp.products.unique-representation-iff-trivial-intersection]], and for the coprime case [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; three cases.

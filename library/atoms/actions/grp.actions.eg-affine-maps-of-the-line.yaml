@@ -1,0 +1,22 @@
+id: grp.actions.eg-affine-maps-of-the-line
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (an infinite group: the affine maps of the line).** Let $G$ be the group, under composition, of the maps $f_{a,c}(x) = ax + c$ of the real line, with $a \ne 0$ and $c$ real; write $t_b = f_{1,b}$ for the translation by $b$. The inverse of $f_{a,c}$ is $x \mapsto (x - c)/a$.
+
+  *A class.* For $b$ real,
+
+  $$f_{a,c}\, t_b\, f_{a,c}^{-1}(x) = a \left( \frac{x - c}{a} + b \right) + c = x + ab ,$$
+
+  so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all translations $t_b$ with $b \ne 0$: every non-zero $b$ is $a \cdot 1$ for $a = b$.
+
+  *Its centraliser.* $f_{a,c}$ commutes with $t_1$ exactly when $t_a = t_1$, that is $a = 1$. So $C_G(t_1)$ is the subgroup $T$ of translations. Two maps $f_{a,c}$ and $f_{a',c'}$ lie in the same left coset of $T$ exactly when $f_{a,c}^{-1} f_{a',c'} \in T$; that composite is $x \mapsto (a'x + c' - c)/a$, which is a translation exactly when $a' = a$. So the left cosets of $T$ correspond to the non-zero reals $a$, and [[grp.actions.class-size-is-centraliser-index]] matches the class $\lbrace t_b : b \ne 0 \rbrace$ with them by $f_{a,c} T \mapsto t_a$. Both are infinite.
+
+  *Its centre.* An element commuting with $t_1$ is a translation $t_c$, and $f_{2,0} t_c f_{2,0}^{-1} = t_{2c}$, so $t_c$ commutes with $f_{2,0}$ only when $c = 0$. So $Z(G) = \lbrace e \rbrace$. The class equation does not apply, because $G$ is infinite; the class-size theorem still does.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 378
+  last: 390
+references:
+- grp.actions.class-size-is-centraliser-index

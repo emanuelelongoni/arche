@@ -1,0 +1,21 @@
+id: grp.cosets.false-pairwise-products-give-three-subgroup-divisibility.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  Let $G = S_3 \times S_3$, the pairs $(\sigma, \tau)$ of elements of $S_3$ multiplied entry by entry ([[grp.products.direct-product]]), of order $36$. Let
+
+  $$A = S_3 \times \lbrace e, (1\,2) \rbrace, \qquad B = \lbrace (\sigma, \sigma) : \sigma \in S_3 \rbrace, \qquad C = \lbrace e, (1\,3) \rbrace \times S_3 ,$$
+
+  of orders $12$, $6$, $12$ and indices $3$, $6$, $3$. Then $A \cap B = \lbrace (e, e), ((1\,2), (1\,2)) \rbrace$, $B \cap C = \lbrace (e, e), ((1\,3), (1\,3)) \rbrace$ and $A \cap C = \lbrace e, (1\,3) \rbrace \times \lbrace e, (1\,2) \rbrace$, of order $4$. By the product formula ([[grp.cosets.product-formula]]) the three product sets have $12 \cdot 6 / 2 = 36$, $6 \cdot 12 / 2 = 36$ and $12 \cdot 12 / 4 = 36$ elements, so $AB = BC = CA = G$, and each is a subgroup. But $((1\,2), (1\,2)) \notin C$, because its first entry is not in $\lbrace e, (1\,3) \rbrace$; so $A \cap B \cap C$ is trivial, of index $36$, and $36$ does not divide $3 \cdot 6 \cdot 3 = 54$.
+
+  *Where the argument fails.* The three-subgroup argument (Exercise 12) applies the two-subgroup theorem to $A$ and $B$, and then to $A \cap B$ and $C$. The second step needs $(A \cap B)C$ to be a subgroup, and nothing about the three pairwise products controls it. Here $(A \cap B)C$ has $2 \cdot 12 / 1 = 24$ elements, and $24$ does not divide $36$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) it is not a subgroup.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 387
+  last: 399
+refutes: grp.cosets.false-pairwise-products-give-three-subgroup-divisibility
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.products.direct-product

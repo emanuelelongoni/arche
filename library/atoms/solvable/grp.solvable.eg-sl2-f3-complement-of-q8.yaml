@@ -1,0 +1,22 @@
+id: grp.solvable.eg-sl2-f3-complement-of-q8
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: a non-abelian normal Hall subgroup, $Q_8$ in $SL_2(\mathbb{F}_3)$.** Let $G = SL_2(\mathbb{F}_3)$, the $2 \times 2$ matrices of determinant $1$ over the field of three elements, a group of order $24$ ([[grp.zoo.sl2-f3]]). Put
+
+  $$i = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\qquad j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},\qquad u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}.$$
+
+  Then $i^2 = j^2 = -I$ and $ij = -ji$, and $\langle i, j \rangle = \lbrace \pm I, \pm i, \pm j, \pm k \rbrace$ with $k = ij$ is a quaternion group $Q$ of order $8$. It consists of $\pm I$ and the six matrices of trace $0$ in $G$. It is the only subgroup of $G$ of order $8$, so it is a normal Sylow $2$-subgroup, and $\gcd(8, 3) = 1$: $Q$ is a **non-abelian** normal Hall subgroup. Its complements are the subgroups of order $3$. The matrix $u$ has order $3$, since $u^3 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} = I$; $G$ has eight elements of order $3$, so four subgroups of order $3$, and these are its Sylow $3$-subgroups, all conjugate ([[grp.sylow.conjugacy]]). So $Q$ has exactly four complements, one conjugacy class.
+
+  *The proof of existence, run on this example.* $N = Q$ is a $2$-group, so $p = 2$ and $P = Q$, which is normal in $G$: Case 2 of the proof. Its centre is $Z = \lbrace \pm I \rbrace$, which is also the centre of $G$. The quotient $G/Z$ has order $12$ (it is isomorphic to $A_4$, [[grp.zoo.eg-a4-as-psl2-f3]]), and $Q/Z$ is a Klein four-group, a normal Hall subgroup of it, since every element of $Q$ squares into $Z$. A complement of $Q/Z$ in $G/Z$ is the image of $\langle u \rangle$; its preimage is $K = \langle u \rangle Z$, of order $6$, and cyclic, since $-u$ has order $6$ ($-I$ is central of order $2$ and $u$ has order $3$). In $K$, the abelian normal subgroup $Z$ of order $2$ and index $3$ has a complement, and since a cyclic group has only one subgroup of order $3$, it is $H = \langle u \rangle$. So the proof returns $H = \langle u \rangle$.
+
+  *How $H$ acts on $Q$.* Conjugation by $u$ permutes the three pairs $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ cyclically, so the only elements of $Q$ commuting with $u$ are $\pm I$: $C_Q(H) = Z$. This agrees with the count of Exercise 6, $[Q : C_Q(H)] = 8/2 = 4$ complements. The complements are not normal, so $G$ is a semidirect product $Q \rtimes C_3$ that is not direct.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 456
+  last: 466
+references:
+- grp.sylow.conjugacy
+- grp.zoo.eg-a4-as-psl2-f3
+- grp.zoo.sl2-f3

@@ -1,0 +1,19 @@
+id: grp.foundations.false-element-of-group-order.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $S_3$ has order $6$, and its elements have orders $1, 2, 2, 2, 3, 3$ (the identity, three transpositions, two $3$-cycles): no element of order $6$. The smallest witness to both statements is the group of order $4$ in which every element squares to $e$ ([[grp.zoo.v4]]), treated in [[grp.foundations.false-order-divisible-by-four-gives-order-four]]; the quaternion group [[grp.zoo.q8]] of order $8$ has elements of orders $1, 2, 4$ only. Every group of order $1$, $2$ or $3$ satisfies both: in a group of prime order $p$, an element other than $e$ has order dividing $p$ and different from $1$, so of order $p$.
+
+  *Where the argument fails.* The theorem is one direction only: it restricts the orders that occur, it does not produce elements. A group of order $n$ with an element of order $n$ consists of the powers of that element (a cyclic group, [[lesson.grp.foundations.cyclic-groups]]), and most groups are not of that kind. What is true for prime divisors is Cauchy's theorem ([[grp.actions.cauchy]]).
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 407
+  last: 415
+refutes: grp.foundations.false-element-of-group-order
+references:
+- grp.actions.cauchy
+- grp.foundations.false-order-divisible-by-four-gives-order-four
+- grp.zoo.q8
+- grp.zoo.v4
+- lesson.grp.foundations.cyclic-groups

@@ -1,0 +1,45 @@
+id: grp.order.sublattice-and-homomorphism.proof-order-is-encoded-by-meet
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the statements on sublattices and homomorphisms.**
+
+  *Idea.* $x \le y$ is the equation $x \wedge y = x$, so a map that preserves meets preserves this equation; and an order isomorphism preserves meets because meets are defined from the order.
+
+  *Statement 1.* Let $x, y \in K$. The infimum $x \wedge y$ in $L$ lies in $K$, because $K$ is a sublattice. An infimum in $L$ that lies in a subset $K$ is also the infimum in $K$ with the induced order: it is a lower bound of $x$ and $y$ in $K$, and every lower bound in $K$ is a lower bound in $L$, so lies below it ([[grp.order.false-supremum-independent-of-ambient]], whose last paragraph gives this for suprema; the dual argument gives it for infima). The same holds for joins. So every two elements of $K$ have a meet and a join in $K$, and these are the meet and join of $L$.
+
+  *Statement 2.* Let $f$ preserve meets and let $x \le y$. By [[grp.order.lattice]], $x = x \wedge y$, so $f(x) = f(x \wedge y) = f(x) \wedge f(y)$, which says $f(x) \le f(y)$. For a map preserving joins use $x \le y \iff x \vee y = y$ in the same way.
+
+  *Statement 3.* Let $f$ be a lattice isomorphism with inverse $g$, and let $u, v \in M$. Then $f(g(u) \wedge g(v)) = f(g(u)) \wedge f(g(v)) = u \wedge v$. Applying $g$ to both sides gives $g(u) \wedge g(v) = g(u \wedge v)$. The same for joins.
+
+  *Statement 4.* Let $f$ be a lattice isomorphism. By statement 2, $f$ is order-preserving; by statement 3, $g = f^{-1}$ is a lattice homomorphism, so by statement 2 again $g$ is order-preserving. By criterion (c) of [[grp.order.order-isomorphism]], $f$ is an order isomorphism. Conversely, let $f$ be an order isomorphism. By statement 1 of [[grp.order.isomorphism-invariants]], $f$ carries the infimum of $\lbrace x, y \rbrace$ to the infimum of $\lbrace f(x), f(y) \rbrace$, that is, $f(x \wedge y) = f(x) \wedge f(y)$; and the same for suprema. So $f$ is a lattice homomorphism, and it is bijective. $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 264
+  last: 279
+cited_uses:
+- atom: grp.order.false-supremum-independent-of-ambient
+  citation: '[[grp.order.lattice]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.order-isomorphism]],
+    [[grp.order.isomorphism-invariants]].'
+- atom: grp.order.isomorphism-invariants
+  citation: '[[grp.order.lattice]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.order-isomorphism]],
+    [[grp.order.isomorphism-invariants]].'
+- atom: grp.order.lattice
+  citation: '[[grp.order.lattice]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.order-isomorphism]],
+    [[grp.order.isomorphism-invariants]].'
+- atom: grp.order.order-isomorphism
+  citation: '[[grp.order.lattice]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.order-isomorphism]],
+    [[grp.order.isomorphism-invariants]].'
+legacy_target: grp.order.sublattice-and-homomorphism
+references:
+- grp.order.false-supremum-independent-of-ambient
+- grp.order.isomorphism-invariants
+- grp.order.lattice
+- grp.order.order-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.order.lattice]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.order-isomorphism]],
+    [[grp.order.isomorphism-invariants]].'
+  packaging:
+  - Direct.

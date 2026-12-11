@@ -1,0 +1,26 @@
+id: grp.extensions.two-cocycle
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition and proposition (cocycles, coboundaries and $H^2$).** A *$Q$-module* is an abelian group $A$ together with an action of $Q$ on $A$ by automorphisms: $e \cdot a = a$, $(xy) \cdot a = x \cdot (y \cdot a)$ and $x \cdot (a + b) = x \cdot a + x \cdot b$ for $x, y \in Q$ and $a, b \in A$. Equivalently, a homomorphism $Q \to \operatorname{Aut}(A)$. The *trivial* action has $x \cdot a = a$ for all $x$ and $a$.
+
+  For a $Q$-module $A$:
+
+  1. A *normalised $1$-cochain* is a function $c \colon Q \to A$ with $c(e) = 0$. They form an abelian group $C^1(Q, A)$ under pointwise addition.
+  2. A *normalised $2$-cocycle* is a function $f \colon Q \times Q \to A$ with $f(e, y) = f(x, e) = 0$ for all $x, y$, satisfying the *cocycle identity*
+
+     $$x \cdot f(y, z) + f(x, yz) = f(x, y) + f(xy, z) \qquad \text{for all } x, y, z \in Q .$$
+
+     They form a subgroup $Z^2(Q, A)$ of the group of all functions $Q \times Q \to A$ under pointwise addition.
+  3. For $c \in C^1(Q, A)$, its *coboundary* is $(dc)(x, y) = c(x) + x \cdot c(y) - c(xy)$. Then $dc \in Z^2(Q, A)$, and $d \colon C^1(Q, A) \to Z^2(Q, A)$ is a homomorphism. Its image $B^2(Q, A)$ is the group of *normalised $2$-coboundaries*.
+  4. The *second cohomology group* is the quotient $H^2(Q, A) = Z^2(Q, A) / B^2(Q, A)$. Two cocycles in the same coset are *cohomologous*; the coset of $f$ is its *class* $[f]$.
+  5. *Normalised and unnormalised.* Many books define $H^2(Q, A)$ with all functions $Q \times Q \to A$ that satisfy the cocycle identity, modulo the coboundaries $dc$ of all functions $c \colon Q \to A$. That gives the same group: every such cocycle is cohomologous, in that sense, to a normalised one, and a normalised cocycle is the coboundary of some function exactly when it is the coboundary of a normalised one. So sending the class of a normalised cocycle to its class among all cocycles is an isomorphism. This lesson uses only normalised cocycles and cochains.
+
+  Everything depends on the action, and the notation hides it: the same groups $Q$ and $A$ with two different actions can have different $H^2$ ([[grp.extensions.false-h2-ignores-the-action]]).
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 125
+  last: 141
+references:
+- grp.extensions.false-h2-ignores-the-action

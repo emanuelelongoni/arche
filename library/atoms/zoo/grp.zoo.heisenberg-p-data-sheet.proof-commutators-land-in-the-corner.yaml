@@ -1,0 +1,41 @@
+id: grp.zoo.heisenberg-p-data-sheet.proof-commutators-land-in-the-corner
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the data sheet of $H_p$.**
+
+  *Idea.* By (H1), $xy$ and $yx$ agree except in the corner, and they differ there by $ab' - a'b$. That difference is the commutator, and corner matrices commute with everything.
+
+  Let $x = U(a, b, c)$ and $y = U(a', b', c')$.
+
+  *Part 1.* By (H1), $xy = U(a + a', b + b', c + c' + ab')$ and $yx = U(a + a', b + b', c + c' + a'b)$. Also by (H1), $U(0, 0, z)\, U(\alpha, \beta, \gamma) = U(\alpha, \beta, \gamma + z) = U(\alpha, \beta, \gamma)\, U(0, 0, z)$, because both cross terms are products with a zero entry. So the corner matrices commute with everything, and $U(0, 0, z) U(0, 0, z') = U(0, 0, z + z')$. Hence $xy = U(0, 0, ab' - a'b)\, yx$, and $[x, y] = xy(yx)^{-1} = U(0, 0, ab' - a'b)$.
+
+  *Part 2.* The corner matrices are central by part 1. Conversely, if $x$ is central then $ab' - a'b = 0$ for all $a', b'$; with $(a', b') = (1, 0)$ this gives $b = 0$, and with $(a', b') = (0, 1)$ it gives $a = 0$. So $Z(H_p) = Z_0$, and $z \mapsto U(0, 0, z)$ is an isomorphism from $\mathbb{Z}/p$ onto it.
+
+  *Part 3.* Every commutator lies in $Z_0$, so $H_p' \le Z_0$; and $[U(1, 0, 0), U(0, 1, 0)] = U(0, 0, 1)$ generates $Z_0$. So $H_p' = Z_0$.
+
+  *Part 4.* By (H1), $\pi : U(a, b, c) \mapsto (a, b)$ is a homomorphism onto the additive group $\mathbb{F}_p^2$, with kernel $Z_0$. By [[grp.homs.first-isomorphism]], $H_p / Z_0 \cong \mathbb{F}_p^2 \cong C_p \times C_p$.
+
+  *Part 5.* For $g \in H_p$, $g x g^{-1} = [g, x]\, x$. If $x \notin Z_0$ then $(a, b) \ne (0, 0)$, and as $g = U(a_g, b_g, c_g)$ varies, $[g, x] = U(0, 0, a_g b - a b_g)$, where $a_g b - a b_g$ takes every value in $\mathbb{F}_p$: if $b \ne 0$ take $b_g = 0$ and $a_g$ arbitrary, and if $a \ne 0$ take $a_g = 0$ and $b_g$ arbitrary. So the class of $x$ is $Z_0 x = x Z_0$, of size $p$. The $p^3 - p$ non-central elements fall into $(p^3 - p)/p = p^2 - 1$ classes, and with the $p$ central classes there are $p^2 + p - 1$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 381
+  last: 400
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.heisenberg-p-data-sheet
+references:
+- grp.homs.first-isomorphism
+- grp.solvable.commutator
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

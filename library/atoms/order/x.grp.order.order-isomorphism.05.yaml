@@ -1,0 +1,23 @@
+id: x.grp.order.order-isomorphism.05
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 5.** The following argument claims that every order-preserving bijection $f$ from a poset $P$ onto itself is an automorphism. Exactly one step is wrong. Which, and why?
+
+  > Let $R$ be the set of pairs $(x, y) \in P \times P$ with $x \le y$.
+  > (1) If $(x, y) \in R$ then $(f(x), f(y)) \in R$, because $f$ is order-preserving; so $F(x, y) = (f(x), f(y))$ defines a map $F \colon R \to R$.
+  > (2) $F$ is injective: $F(x, y) = F(x', y')$ gives $f(x) = f(x')$ and $f(y) = f(y')$, so $x = x'$ and $y = y'$, because $f$ is injective.
+  > (3) An injective map from a set to itself is surjective, so $F$ is a bijection of $R$.
+  > (4) Let $x, y \in P$ with $f(x) \le f(y)$. Then $(f(x), f(y)) \in R$, so by (3) it equals $F(x', y')$ for some $(x', y') \in R$.
+  > (5) Then $f(x') = f(x)$ and $f(y') = f(y)$, so $x' = x$ and $y' = y$, and $x \le y$ because $(x', y') \in R$.
+  > So $f$ reflects the order, and it is an automorphism.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 604
+  last: 627
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,20 @@
+id: grp.cosets.coset-space
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (the sets of cosets).** For $H \le G$:
+
+  - $G/H$ is the set of left cosets of $H$ in $G$, and $H\backslash G$ is the set of right cosets. These are sets whose elements are subsets of $G$. (When $H$ is normal, $G/H$ is also made into a group, in [[grp.cosets.quotient-group]]; here it is only a set.)
+  - The number of left cosets, $|G/H|$, is the *index* $[G:H]$ of $H$ in $G$; it may be infinite. It is studied in [[grp.cosets.index]]. By [[grp.cosets.left-right-bijection]] below, $|G/H| = |H\backslash G|$, so counting right cosets gives the same number. When $G$ is finite, $[G:H] = |G|/|H|$; that is Lagrange's theorem ([[grp.cosets.lagrange]]).
+  - For a non-empty subset $X$ of $G$, $X/H = \lbrace xH : x \in X \rbrace$ is the set of left cosets of $H$ that meet $X$, and $|X/H|$ is their number. If $X$ is a union of left cosets of $H$ (equivalently, $XH = X$), then $X/H$ is exactly the set of left cosets contained in $X$, and $X$ is the disjoint union of them. The typical case is a product set $X = KH$ for another subgroup $K$, which is a union of left cosets of $H$ whether or not it is a subgroup ([[grp.cosets.product-formula]]).
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 139
+  last: 145
+references:
+- grp.cosets.index
+- grp.cosets.lagrange
+- grp.cosets.left-right-bijection
+- grp.cosets.product-formula
+- grp.cosets.quotient-group

@@ -1,0 +1,52 @@
+id: x.grp.homs.simple-groups.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *The trivial group lies in $\mathfrak{X}$.* If $A \in \mathfrak{X}$ then $A/A \in \mathfrak{X}$ by (ii), and every trivial group is isomorphic to $A/A$, so lies in $\mathfrak{X}$ by (i). So $\lbrace e \rbrace$ is a normal $\mathfrak{X}$-subgroup of $G$. (Without the assumption that $\mathfrak{X}$ is not empty, (a) fails: an empty class satisfies (i) to (iii).)
+
+  (a) *The product of two normal $\mathfrak{X}$-subgroups is one.* If $N_1$ and $N_2$ are normal $\mathfrak{X}$-subgroups, then $N_1 N_2 \in \mathfrak{X}$ by [[grp.homs.extension-closed-class]] with $H = N_1$ and $N = N_2$, and $N_1 N_2$ is normal, as in part 1 of the proof of [[grp.homs.two-maximal-normal]]. As $G$ is finite it has finitely many normal $\mathfrak{X}$-subgroups, $N_1, \dots, N_r$, with $r \ge 1$. By induction on $r$, $O = N_1 N_2 \cdots N_r$ is a normal $\mathfrak{X}$-subgroup, and it contains each $N_i$.
+
+  (b) Let $f$ be an automorphism. $f(O)$ is a normal subgroup: an element of $G$ has the form $f(y)$, and $f(y) f(O) f(y)^{-1} = f(y O y^{-1}) = f(O)$. It lies in $\mathfrak{X}$ by (i), being isomorphic to $O$. By (a), $f(O) \le O$, and $|f(O)| = |O|$, so $f(O) = O$.
+
+  (c) Let $\mathcal{K}$ be a normal $\mathfrak{X}$-subgroup of $G/O$. By the correspondence theorem ([[grp.homs.correspondence]], parts 1 and 5), $\mathcal{K} = K/O$ for a normal subgroup $K$ of $G$ containing $O$. Then $O \trianglelefteq K$, $O \in \mathfrak{X}$ and $K/O \in \mathfrak{X}$, so $K \in \mathfrak{X}$ by (iii). So $K$ is a normal $\mathfrak{X}$-subgroup of $G$, hence $K \le O$ by (a), so $K = O$ and $\mathcal{K}$ is trivial.
+
+  (d) The normal subgroups of order a power of $2$ are found from the lists of normal subgroups.
+
+  - $S_3$: normal subgroups of orders $1, 3, 6$; only $\lbrace e \rbrace$ has order a power of $2$, so $O = \lbrace e \rbrace$.
+  - $S_4$: normal subgroups $\lbrace e \rbrace$, $V_4$, $A_4$, $S_4$ of orders $1, 4, 12, 24$; so $O = V_4$.
+  - $D_4$: it has order $8$, so $O = D_4$.
+  - $A_5$: simple, so $O = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 855
+  last: 886
+solves: x.grp.homs.simple-groups.15
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.define-the-smallest-such-object]], in its "largest inside" form: $O$ is the largest
+    normal $\mathfrak{X}$-subgroup, which exists because the normal $\mathfrak{X}$-subgroups are closed
+    under products. [[tech.assemble-from-normal-subgroup-and-quotient]] in (c).'
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]], in its "largest inside" form: $O$ is the largest
+    normal $\mathfrak{X}$-subgroup, which exists because the normal $\mathfrak{X}$-subgroups are closed
+    under products. [[tech.assemble-from-normal-subgroup-and-quotient]] in (c).'
+references:
+- grp.homs.correspondence
+- grp.homs.extension-closed-class
+- grp.homs.two-maximal-normal
+- grp.nilpotent.fitting-subgroup
+- grp.solvable.solvable-radical
+- grp.sylow.p-core
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.define-the-smallest-such-object
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]], in its "largest inside" form: $O$ is the largest normal
+    $\mathfrak{X}$-subgroup, which exists because the normal $\mathfrak{X}$-subgroups are closed under
+    products. [[tech.assemble-from-normal-subgroup-and-quotient]] in (c).'
+  related_uses:
+  - With $\mathfrak{X}$ the finite $p$-groups, $O$ is the largest normal $p$-subgroup, the intersection
+    of the Sylow $p$-subgroups ([[grp.sylow.p-core]]); with $\mathfrak{X}$ the solvable groups it is the
+    solvable radical ([[grp.solvable.solvable-radical]]); the Fitting subgroup is built in the same way
+    from nilpotent normal subgroups, although the nilpotent groups are not closed under extensions ([[grp.nilpotent.fitting-subgroup]]).

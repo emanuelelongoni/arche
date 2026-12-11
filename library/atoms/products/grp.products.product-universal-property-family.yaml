@@ -1,0 +1,19 @@
+id: grp.products.product-universal-property-family
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (universal property of the product of a family).** For every group $K$ and every family of homomorphisms $\alpha_i : K \to G_i$ ($i \in I$) there is exactly one homomorphism $\varphi : K \to \prod_{i \in I} G_i$ with $p_i \circ \varphi = \alpha_i$ for every $i$, namely
+
+  $$\varphi(k) = (\alpha_i(k))_{i \in I} .$$
+
+  So $\varphi \mapsto (p_i \circ \varphi)_{i \in I}$ is a bijection from the set of homomorphisms $K \to \prod_i G_i$ onto the set of families of homomorphisms $K \to G_i$. The image of $\varphi$ lies in $\bigoplus_i G_i$ exactly when, for each $k \in K$, $\alpha_i(k) = e$ for all but finitely many $i$.
+
+  Part (b) of [[grp.products.product-universal-property]] and its proof carry over with a family of maps $q_i$ in place of two: every step there is an application of existence or uniqueness, and the property just stated supplies each one. So the product with its projections is determined by this property up to exactly one isomorphism compatible with the projections. The direct sum with the restricted projections does not have the property once infinitely many $G_i$ are non-trivial: for $K = \prod_i G_i$ and $\alpha_i = p_i$, a map $\psi : K \to \bigoplus_i G_i$ with $p_i \circ \psi = p_i$ for all $i$ would have $\psi(f)(i) = f(i)$ for all $i$, so $\psi(f) = f$, which fails for every $f$ of infinite support; and such $f$ exist by part 3 of [[grp.products.direct-sum]], whose proof uses the axiom of choice to pick a non-identity element in each of infinitely many $G_i$.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 171
+  last: 179
+references:
+- grp.products.direct-sum
+- grp.products.product-universal-property

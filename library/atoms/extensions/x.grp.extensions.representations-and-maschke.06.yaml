@@ -1,0 +1,27 @@
+id: x.grp.extensions.representations-and-maschke.06
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  **Exercise 6.** Let $G$ be a finite group, $F$ a field in which $|G|$ is invertible, $(V, \rho)$ a representation of $G$ over $F$, and
+
+  $$P = \frac{1}{|G|} \sum_{g \in G} \rho(g) .$$
+
+  The lines below, put in the right order, prove that $P$ maps $V$ onto the space $V^G$ of fixed vectors and that $P(Pv) = Pv$ for every $v$. Two lines do not belong to the proof. Give the order and name the two lines.
+
+  - **A.** In the other direction, let $v \in V^G$. Every term $\rho(g)v$ of the sum equals $v$, so $Pv = \tfrac{1}{|G|} \cdot |G|\, v = v$.
+  - **B.** Let $h \in G$. Since $\rho$ is a homomorphism, $\rho(h)P = \tfrac{1}{|G|} \sum_{g \in G} \rho(hg)$.
+  - **C.** Since $G$ is abelian, $\rho(h)\rho(g) = \rho(g)\rho(h)$ for all $g$.
+  - **D.** By the last two lines the image of $P$ is exactly $V^G$, and $P$ fixes every vector of its image; in particular $P(Pv) = Pv$ for every $v \in V$.
+  - **E.** As $g$ runs through $G$, so does $hg$, each element once. So that sum equals $\sum_{k \in G} \rho(k)$, and $\rho(h)P = P$.
+  - **F.** Since $V$ is irreducible, $V^G$ is $0$ or $V$.
+  - **G.** Applying this equation to a vector: $\rho(h)(Pv) = Pv$ for all $h \in G$ and $v \in V$. So $P$ maps $V$ into $V^G$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 601
+  last: 630
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

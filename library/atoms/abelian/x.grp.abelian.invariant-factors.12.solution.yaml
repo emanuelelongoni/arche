@@ -1,0 +1,35 @@
+id: x.grp.abelian.invariant-factors.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) The elementary divisors of $G \times C_2$ are those of $G$ together with one more $2$: the product of primary cyclic decompositions of $G$ and of $C_2$ is one of $G \times C_2$. So isomorphic groups $G$ give isomorphic $G \times C_2$, and if $G \times C_2 \cong G' \times C_2$, then removing one $2$ from equal lists of elementary divisors leaves equal lists, so $G \cong G'$ ([[grp.abelian.isomorphism-criterion]]). Every abelian group $H$ of order $2m$ is reached: its elementary divisors that are powers of $2$ multiply to $2$, the full power of $2$ in $2m$, so there is exactly one, equal to $2$. The other elementary divisors are odd and multiply to $m$; let $G$ be the product of cyclic groups of those orders. Then $G \times C_2$ has the same elementary divisors as $H$, so $G \times C_2 \cong H$. $\blacksquare$
+
+  (b) $d_1, \dots, d_{r-1}, 2 d_r$. Since $|G| = m$ is odd, every $d_i$ is odd. Adding the elementary divisor $2$ to those of $G$ gives one $2$-power, and by part 3 of [[grp.abelian.invariant-factors]] it goes into the largest invariant factor; the number $r = \max_p m_p$ is unchanged, because $m_2 = 1 \le r$. The list is still a divisor chain, since $d_{r-1} \mid d_r \mid 2 d_r$. (If $r = 0$, that is $m = 1$, the answer is the single factor $2$.)
+
+  So $N(2m) = N(m)$; for instance there are $N(90) = N(45) = 2$ abelian groups of order $90$, namely $C_{90}$ and $C_3 \times C_{30}$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 702
+  last: 722
+solves: x.grp.abelian.invariant-factors.12
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.separate-existence-completeness-distinctness]].'
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.separate-existence-completeness-distinctness]].'
+references:
+- grp.abelian.invariant-factors
+- grp.abelian.isomorphism-criterion
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.product-of-all-elements
+- lesson.grp.abelian.primary-decomposition
+- tech.argue-one-prime-at-a-time
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.separate-existence-completeness-distinctness]].'
+  related_uses:
+  - That an abelian group of order $2m$ with $m$ odd has exactly one element of order $2$ is Exercise
+    3(a) of [[lesson.grp.abelian.primary-decomposition]], used for [[grp.abelian.product-of-all-elements]].
+    The general rule $N(mn) = N(m) N(n)$ for coprime $m$, $n$ is part of [[grp.abelian.number-of-abelian-groups]].

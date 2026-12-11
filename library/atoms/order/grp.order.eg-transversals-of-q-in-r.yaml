@@ -1,0 +1,18 @@
+id: grp.order.eg-transversals-of-q-in-r
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (transversals of $\mathbb{Q}$ and of $\mathbb{Z}$ in $\mathbb{R}$).**
+
+  - *A transversal of $\mathbb{Z}$ that is an interval.* The interval $[0, 1)$ meets each coset $x + \mathbb{Z}$ exactly once, at $x - \lfloor x \rfloor$; it is given by a rule.
+  - *A Vitali set.* By the axiom of choice in the form (d) of [[grp.order.choice-formulations]], the relation "$x - y \in \mathbb{Q}$" on $\mathbb{R}$ has a transversal. It can be taken inside $[0, 1)$: apply (d) to the same relation on $[0, 1)$, whose classes are the sets $(x + \mathbb{Q}) \cap [0, 1)$, each non-empty because it contains $x - \lfloor x \rfloor$.
+  - *A transversal that is a subgroup.* View $\mathbb{R}$ as a vector space over $\mathbb{Q}$. The set $\lbrace 1 \rbrace$ is independent, so by the axiom of choice, through [[grp.order.basis-exists]], it extends to a basis $B$. Let $W$ be the set of $\mathbb{Q}$-linear combinations of $B \setminus \lbrace 1 \rbrace$; it is a subgroup of $(\mathbb{R}, +)$. Every real $r$ is $q \cdot 1 + w$ for exactly one $q \in \mathbb{Q}$ and $w \in W$, by uniqueness of coordinates in a basis. So the coset $r + \mathbb{Q}$ meets $W$ exactly once, at $w = r - q$, and $\mathbb{R}$ is the direct sum of its subgroups $\mathbb{Q}$ and $W$.
+  - *No transversal of $\mathbb{Q}$ is an interval* of positive length, since every coset of $\mathbb{Q}$ is dense (the pair) and so meets such an interval in infinitely many points.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 492
+  last: 499
+references:
+- grp.order.basis-exists
+- grp.order.choice-formulations

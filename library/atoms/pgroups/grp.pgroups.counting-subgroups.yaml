@@ -1,0 +1,16 @@
+id: grp.pgroups.counting-subgroups
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (subgroups of a $p$-group, counted modulo $p$).** Let $G$ be a group of order $p^n$. For every $k$ with $0 \le k \le n$,
+
+  $$s_k(G) \equiv 1 \pmod p .$$
+
+  In particular $s_k(G) \ge 1$: $G$ has a subgroup of every order dividing $|G|$. That $|G|$ is a power of $p$ is used in both proofs: in Proof A to make the maximal subgroups those of index $p$ and to read them in the vector space $G/\Phi(G)$, in Proof B to make every orbit of conjugation other than a fixed point have size divisible by $p$ and, through the theorem on normal subgroups, to give $G$ a non-trivial centre that every non-trivial normal subgroup meets. Neither use can be dropped from its proof, although for $S_3$ the conclusion survives. In $S_3$, of order $6$, the maximal subgroups are the subgroup of order $3$, of index $2$, and the three subgroups of order $2$, of index $3$, so they are not the subgroups of one index and $S_3/\Phi(S_3) = S_3$ is not a vector space: the count of maximal subgroups on which Proof A rests has no analogue. Conjugation moves the three subgroups of order $2$ in one orbit of size $3$, not divisible by $2$, and none of them is normal: the step of Proof B from all subgroups of order $2$ to the normal ones fails ([[grp.pgroups.eg-orders-that-are-not-prime-powers]]). Still $S_3$ has $3$ subgroups of order $2$, an odd number, as the theorem on solutions of $x^p = e$ below predicts for every finite group; what fails is the proofs, not that conclusion.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 140
+  last: 146
+references:
+- grp.pgroups.eg-orders-that-are-not-prime-powers

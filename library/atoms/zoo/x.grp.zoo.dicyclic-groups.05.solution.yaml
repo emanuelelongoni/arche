@@ -1,0 +1,28 @@
+id: x.grp.zoo.dicyclic-groups.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** False: it fails for $n = 1$ and holds for every $n \ge 2$.
+
+  For $n = 1$ the relation reads $bab^{-1} = a^{-1} = a$, so $a$ and $b$ commute, $K$ is abelian (it is $C_2 \times C_4$) and its centre is all of $K$, of order $8$.
+
+  For $n \ge 2$: since $\langle a \rangle$ is normalised by $a$ and $b$ it is normal, so $\langle a \rangle\langle b \rangle$ is a subgroup; it has $2n \cdot 4$ elements because the intersection is $\lbrace e \rbrace$, so every element of $K$ is $a^ib^j$ for exactly one pair $0 \le i < 2n$, $0 \le j < 4$. An element is central exactly when it commutes with $a$ and with $b$. From $ba^k = a^{-k}b$: $(a^ib^j)a = a^{i + (-1)^j}b^j$ and $a(a^ib^j) = a^{i+1}b^j$, which agree exactly when $(-1)^j \equiv 1$ modulo $2n$; as $2n \ge 4$, that means $j$ is even. And $b(a^ib^j) = a^{-i}b^{j+1}$, $(a^ib^j)b = a^ib^{j+1}$, which agree exactly when $a^{2i} = e$, that is, $i \in \lbrace 0, n \rbrace$. So the centre is $\lbrace e, a^n, b^2, a^nb^2 \rbrace$. The step that breaks for $n = 1$ is "$(-1)^j \equiv 1$ modulo $2n$ means $j$ is even".
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 571
+  last: 588
+solves: x.grp.zoo.dicyclic-groups.05
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]].'
+references:
+- grp.zoo.dn
+- grp.zoo.heisenberg-p
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]].'
+  related_uses:
+  - The centre of a dihedral group is found by the same two tests, and there too the smallest cases behave
+    differently ([[grp.zoo.dn]]); the test on generators also gives the centre of the groups in [[grp.zoo.heisenberg-p]].

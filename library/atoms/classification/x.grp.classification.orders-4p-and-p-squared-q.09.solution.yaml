@@ -1,0 +1,32 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  For primes $p < q$, a group of order $pq$ is cyclic when $p$ does not divide $q - 1$; when $p \mid q - 1$ there is also a non-abelian group ([[grp.sylow.order-pq]]). Here $p = 2$ and $q = 7$, and $2$ divides $7 - 1 = 6$, so $H$ may be the non-abelian group $D_7$. The congruence the step tests, $2 \not\equiv 1 \pmod 7$, is the wrong one: it shows that the number of subgroups of order $7$ of $H$, which divides $2$, is $1$, which says nothing about whether $H$ is cyclic.
+
+  A witness is $G = D_{14}$, with $r$ of order $14$ and $P = \langle r^2 \rangle$. The quotient $G/P$ has order $4$ and three elements of order $2$, the images of $r$, $s$ and $rs$; their preimages are $\langle r \rangle \cong C_{14}$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. In $\langle r^2, s \rangle$, of order $14$, the reflection $s$ inverts $r^2$, of order $7$, so it is $D_7$ ([[grp.classification.dihedral-from-inverting-involution]]), and not cyclic. So a choice made in step (2) can give an $H$ that step (3) wrongly calls cyclic.
+
+  Steps (1) and (2) are sound, and (4) is sound given (3). The conclusion is true for another reason ([[grp.classification.eg-order-28]]): an involution of a Sylow $2$-subgroup commutes with an element $a$ of order $7$, because a generator of order $4$ can act on $\langle a \rangle$ only by $\pm 1$, so its square fixes $a$, and $V_4$ acts through a homomorphism to $\lbrace \pm 1 \rbrace$ with a non-trivial kernel. Then $a$ times that involution has order $14$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 741
+  last: 765
+solves: x.grp.classification.orders-4p-and-p-squared-q.09
+techniques: []
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.eg-order-28
+- grp.classification.false-order-20-element-of-order-10
+- grp.classification.twist-congruence
+- grp.sylow.order-pq
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the groups of order $28$; the flaw tests the condition
+    for the wrong prime.
+  related_uses:
+  - The same aim at order $20$, where the conclusion is false, is [[grp.classification.false-order-20-element-of-order-10]];
+    the condition $p \mid q - 1$ for a non-abelian group of order $pq$ is [[grp.classification.twist-congruence]],
+    part 4.

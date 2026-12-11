@@ -1,0 +1,19 @@
+id: grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Comparing the three proofs.** Proof A works for every $n$ and every field at once, and it is short because four earlier theorems carry it. It never exhibits a transvection inside a given normal subgroup $N$: it shows $S = NQ$, so that $S/N$ is abelian, and perfectness finishes. Its exceptions appear as the failure of one named hypothesis. Proof B is for $n = 2$ only and is a computation with $2 \times 2$ matrices; it uses no action beyond "a non-scalar matrix moves a point", and it does produce transvections in $N$, by an explicit recipe (Exercise 7 runs it). It does not quote the perfectness of $SL_2(F)$, but its Step 3 is the same commutator identity that proves perfectness, and it stops for the same fields. Proof C uses nothing about transvections; it needs the complete list of classes, which is feasible for one small group at a time and gives no theorem about all fields. In exchange it shows the simplicity as a fact of arithmetic, and it is the proof that also works for groups with no geometry in sight ([[grp.zoo.a5-normal-subgroups]]). Proofs A and B share their last step (transvections generate) and differ in how a normal subgroup is brought to the transvections; Proof C is a different idea altogether.
+
+  For $n = 2$ there is a fourth route, a variant of Proof A: the stabiliser of a point of the line in $SL_2(F)$ is a group of upper triangular matrices, which is solvable, so statement 3 of [[grp.linear.iwasawa-with-solvable-subgroup]] applies to the perfect group $SL_2(F)$ without any mention of transvections generating. It does not generalise: for $n \ge 3$ the stabiliser of a point has $GL_{n-1}(F)$ as a quotient, which is usually not solvable.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 386
+  last: 416
+source_proof_group:
+- grp.linear.psl-simple.proof-iwasawa-on-projective-space
+- grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection
+- grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union
+references:
+- grp.linear.iwasawa-with-solvable-subgroup
+- grp.zoo.a5-normal-subgroups

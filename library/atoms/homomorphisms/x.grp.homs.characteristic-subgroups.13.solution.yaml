@@ -1,0 +1,39 @@
+id: x.grp.homs.characteristic-subgroups.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Let $\pi \colon G \to G/H$ be the projection and $f \in \operatorname{Aut}(G)$. The composite $\pi f$ is a homomorphism, onto because $f$ and $\pi$ are. Its kernel is $\lbrace g : f(g) \in H \rbrace = f^{-1}(H) = H$, using $f^{-1}(H) = H$ (form (b) of [[grp.homs.characteristic-equivalent-forms]] for $f^{-1}$). Since $H$ lies in the kernel, $\pi f$ factors through $G/H$ ([[grp.homs.quotient-universal-property]]): there is a homomorphism $\bar f \colon G/H \to G/H$ with $\bar f(gH) = f(g) H$. It is onto because $\pi f$ is, and injective because the kernel of $\pi f$ is exactly $H$ ([[grp.homs.first-isomorphism]]). So $\bar f \in \operatorname{Aut}(G/H)$. For $f, f' \in \operatorname{Aut}(G)$, $\overline{f f'}(gH) = f(f'(g)) H = \bar f(f'(g) H) = \bar f(\bar{f'}(gH))$, so $\overline{f f'} = \bar f \, \bar{f'}$.
+
+  (b) Let $f \in \operatorname{Aut}(G)$ and $k \in K$. By (a), $\bar f$ is an automorphism of $G/H$, and $K/H$ is characteristic there, so $\bar f(kH) = f(k) H$ lies in $K/H$: $f(k) H = k' H$ for some $k' \in K$, so $f(k) \in k' H \subseteq K$, since $H \subseteq K$. Hence $f(K) \subseteq K$. The subgroups of $G/H$ are exactly the $K/H$ with $H \le K \le G$ ([[grp.homs.correspondence]]), so (b) covers every characteristic subgroup of $G/H$.
+
+  (c) Let $G = V_4 = \lbrace e, a, b, c \rbrace$ and $H = K = \lbrace e, a \rbrace$, normal in $G$. Then $K/H$ is the trivial subgroup of $G/H$, which is characteristic. But $K$ is not characteristic in $V_4$ ([[grp.homs.false-normal-is-characteristic]]). The proof breaks in (a): the automorphism exchanging $a$ and $b$ does not carry $H$ to itself, so it induces no map on $G/H$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 815
+  last: 836
+solves: x.grp.homs.characteristic-subgroups.13
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]], [[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.factor-through-the-quotient]], [[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.factor-through-the-quotient]], [[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+references:
+- grp.homs.characteristic-equivalent-forms
+- grp.homs.correspondence
+- grp.homs.false-normal-is-characteristic
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.nilpotent.series-terms-characteristic
+- grp.series.characteristic-series
+- tech.factor-through-the-quotient
+- tech.lift-from-a-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]], [[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - The terms of the upper central series are characteristic by (b) applied repeatedly ([[grp.nilpotent.series-terms-characteristic]]);
+    [[grp.series.characteristic-series]]; [[grp.homs.correspondence]].

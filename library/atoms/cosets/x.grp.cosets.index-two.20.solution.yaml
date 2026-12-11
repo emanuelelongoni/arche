@@ -1,0 +1,47 @@
+id: x.grp.cosets.index-two.20.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $Q$ contains every square, so it is normal by Exercise 10(a). For $x \in G$, $(xQ)^2 = x^2 Q = Q$ ([[grp.cosets.quotient-group]]). In a group $V$ in which every element squares to the identity, every element is its own inverse, so for $u, v \in V$, $uv = (uv)^{-1} = v^{-1} u^{-1} = vu$: $V$ is abelian.
+
+  (b) $V = G/Q$ is a finite abelian group in which every element squares to the identity, so it is a vector space over the field $\mathbb{F}_2$ with two elements, with the group operation as addition ([[grp.pgroups.elementary-abelian]]); let $k$ be its dimension. Then $|V| = 2^k$, and $[G : Q] = |V| = 2^k$.
+
+  Every subgroup $H$ of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), hence $Q$. By [[grp.homs.correspondence]], $H \mapsto H/Q$ is a bijection from the subgroups of $G$ containing $Q$ to the subgroups of $V$, and it keeps the index. So the subgroups of index $2$ of $G$ correspond to the subgroups of index $2$ of $V$. A subgroup of $V$ is closed under multiplication by the scalars $0$ and $1$, so it is a subspace, and a subspace has index $2$ exactly when it has dimension $k - 1$. Each such subspace $W$ is the kernel of exactly one non-zero linear map $f : V \to \mathbb{F}_2$, namely the map with $f = 0$ on $W$ and $f = 1$ off $W$ (it is linear because it is the parity map of $W$, part 4 of [[grp.cosets.index-two-parity]], written additively); conversely the kernel of a non-zero linear map to $\mathbb{F}_2$ has dimension $k - 1$. The non-zero linear maps $V \to \mathbb{F}_2$ are determined by their values on a basis, which can be any of the $2^k - 1$ non-zero choices. So there are $2^k - 1$ subgroups of index $2$.
+
+  (c) $2^k - 1 = 0$ exactly when $k = 0$, that is, when $Q = G$. $\blacksquare$
+
+  The finiteness of $G$ is used only to make $V$ finite. For an infinite group the subgroups of index $2$ still correspond to the subspaces of codimension $1$ of $V$, but there may be infinitely many, as for $\mathbb{Q}^\times$ (Exercise 7).
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 934
+  last: 959
+solves: x.grp.cosets.index-two.20
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector
+    space over $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]:
+    the subgroups of index $2$ are found in $G/Q$ and pulled back.'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector
+    space over $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]:
+    the subgroups of index $2$ are found in $G/Q$ and pulled back.'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-parity
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-subgroup-count
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+- x.grp.cosets.index.17
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector space over
+    $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]: the subgroups
+    of index $2$ are found in $G/Q$ and pulled back.'
+  related_uses:
+  - The same linear algebra counts the subgroups of index $2$ of $\mathbb{Z}^n$ in [[x.grp.cosets.index.17]],
+    and the subgroups of each index in an elementary abelian $p$-group ([[grp.pgroups.elementary-abelian-subgroup-count]]).
+    Exercise 18 found the pattern.

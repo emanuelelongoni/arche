@@ -1,0 +1,16 @@
+id: grp.free.false-isomorphic-presentations-have-equal-normal-closures.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\langle a, b \mid a \rangle$ and $\langle a, b \mid b \rangle$ are both infinite cyclic ([[grp.free.eg-normal-closure-of-a-in-f2]], and the same with the letters exchanged). But $a$ lies in $\langle\!\langle a \rangle\!\rangle$ and not in $\langle\!\langle b \rangle\!\rangle = \ker \sigma_a$, since $\sigma_a(a) = 1$.
+
+  *Where the argument fails.* The isomorphism need not send $\bar a$ to $\bar a$ and $\bar b$ to $\bar b$; here it sends $\bar b$ to $\bar a$. What is true: $\langle\!\langle R \rangle\!\rangle = \langle\!\langle S \rangle\!\rangle$ exactly when the rule $\bar x \mapsto \bar x$ extends to an isomorphism $\langle X \mid R \rangle \to \langle X \mid S \rangle$. Telling whether two presentations give isomorphic groups by any isomorphism is the subject of [[grp.free.tietze]].
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 451
+  last: 459
+refutes: grp.free.false-isomorphic-presentations-have-equal-normal-closures
+references:
+- grp.free.eg-normal-closure-of-a-in-f2
+- grp.free.tietze

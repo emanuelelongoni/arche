@@ -1,0 +1,51 @@
+id: x.grp.pgroups.extraspecial.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  By parts 2 and 3 of [[grp.pgroups.extraspecial-classes]], the maximal abelian subgroups are the preimages in $G$ of the isotropic subspaces of dimension $n$ of $V = G/Z$: a maximal abelian subgroup contains $Z$ and has order $p^{n+1}$, so it is such a preimage; and the preimage of an isotropic subspace of dimension $n$ is abelian of order $p^{n+1}$, the largest order an abelian subgroup can have, so it is maximal.
+
+  *Order $p^3$ ($n = 1$).* Every line $\langle v \rangle$ of $V = \mathbb{F}_p^2$ is isotropic, because $f(av, bv) = ab\, f(v, v) = 0$. A plane over $\mathbb{F}_p$ has $(p^2 - 1)/(p - 1) = p + 1$ lines. Answer: $p + 1$.
+
+  *Order $p^5$ ($n = 2$).* We count the isotropic planes $W$ of $V = \mathbb{F}_p^4$ by counting the pairs $(L, W)$ with $L$ a line, $W$ an isotropic plane and $L \subset W$, in two ways.
+
+  First fix $L = \langle v \rangle$. An isotropic plane containing $L$ lies in $L^\perp$. Conversely a plane $W = L + \langle w \rangle$ with $w \in L^\perp$ is isotropic, since $f(v, v) = f(w, w) = 0 = f(v, w)$. By part 2 of the theorem $\dim L^\perp = 4 - 1 = 3$, and $L \subset L^\perp$. The planes between $L$ and $L^\perp$ correspond to the lines of the $2$-dimensional space $L^\perp / L$, so there are $p + 1$ of them. There are $(p^4 - 1)/(p - 1) = (p + 1)(p^2 + 1)$ lines $L$ in $V$ ([[grp.pgroups.elementary-abelian-subgroup-count]]). So the number of pairs is $(p + 1)(p^2 + 1) \cdot (p + 1)$.
+
+  Now fix $W$: it contains $p + 1$ lines. So the number of pairs is (number of isotropic planes) $\cdot\, (p + 1)$. Hence there are
+
+  $$(p + 1)(p^2 + 1)$$
+
+  isotropic planes, and that many maximal abelian subgroups: $15$ for $p = 2$ and $40$ for $p = 3$. The count used only the form $f$, which is the same for the two groups of each order (both have symplectic bases); so the answer does not depend on the group.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 869
+  last: 894
+solves: x.grp.pgroups.extraspecial.10
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]]; [[tech.turn-the-commutator-into-a-form]] (maximal abelian subgroups
+    become isotropic planes, a proposal of this cluster); [[tech.do-linear-algebra-over-fp]]; [[tech.lift-from-a-quotient]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.count-two-ways]]; [[tech.turn-the-commutator-into-a-form]] (maximal abelian subgroups
+    become isotropic planes, a proposal of this cluster); [[tech.do-linear-algebra-over-fp]]; [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.count-two-ways]]; [[tech.turn-the-commutator-into-a-form]] (maximal abelian subgroups
+    become isotropic planes, a proposal of this cluster); [[tech.do-linear-algebra-over-fp]]; [[tech.lift-from-a-quotient]].'
+- atom: tech.turn-the-commutator-into-a-form
+  citation: '[[tech.count-two-ways]]; [[tech.turn-the-commutator-into-a-form]] (maximal abelian subgroups
+    become isotropic planes, a proposal of this cluster); [[tech.do-linear-algebra-over-fp]]; [[tech.lift-from-a-quotient]].'
+references:
+- grp.linear.counting-subspaces
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.extraspecial-classes
+- tech.count-two-ways
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+- tech.turn-the-commutator-into-a-form
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]]; [[tech.turn-the-commutator-into-a-form]] (maximal abelian subgroups become
+    isotropic planes, a proposal of this cluster); [[tech.do-linear-algebra-over-fp]]; [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian-subgroup-count]], where subspaces are counted by counting pairs
+    of another kind; [[grp.linear.counting-subspaces]].'

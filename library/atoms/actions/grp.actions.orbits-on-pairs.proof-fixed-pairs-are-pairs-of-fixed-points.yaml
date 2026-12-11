@@ -1,0 +1,41 @@
+id: grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on pairs.**
+
+  *Idea.* An element fixes a pair exactly when it fixes both entries, so it fixes $|\mathrm{Fix}(g)|^2$ pairs. And every orbit on pairs meets the pairs with first entry $x$ in one orbit of $G_x$.
+
+  *Part 1.* $g \cdot (x, y) = (x, y)$ exactly when $g \cdot x = x$ and $g \cdot y = y$. So the pairs fixed by $g$ are $\mathrm{Fix}(g) \times \mathrm{Fix}(g)$, of size $|\mathrm{Fix}(g)|^2$. Apply [[grp.actions.orbit-counting]] to the finite set $X \times X$.
+
+  *Part 2.* Let $G$ be transitive and fix $x \in X$. Send each orbit $Q$ of $G_x$ on $X$ to the orbit of $G$ on $X \times X$ that contains the pairs $(x, y)$ with $y \in Q$.
+
+  - *Well defined.* If $y, y' \in Q$ then $y' = k \cdot y$ for some $k \in G_x$, and $k \cdot (x, y) = (x, y')$; so all the pairs $(x, y)$ with $y \in Q$ lie in one orbit of $G$.
+  - *Injective.* If $(x, y)$ and $(x, y')$ lie in one orbit of $G$, say $(x, y') = g \cdot (x, y)$, then $g \cdot x = x$, so $g \in G_x$, and $y' = g \cdot y$ lies in the orbit of $y$ under $G_x$.
+  - *Surjective.* Let $(u, v)$ be any pair. By transitivity $u = g \cdot x$ for some $g$, and then $(u, v) = g \cdot (x, g^{-1} \cdot v)$; so the orbit of $(u, v)$ contains a pair with first entry $x$.
+
+  So the two sets of orbits are in bijection.
+
+  *Part 3.* Let $G$ be transitive and $|X| \ge 2$. The diagonal $\lbrace (y, y) : y \in X \rbrace$ is carried to itself, and it is one orbit, since $(y, y) = g \cdot (x, x)$ whenever $y = g \cdot x$. Its complement, the set of pairs of distinct points, is carried to itself as well, because $g \cdot y = g \cdot y'$ forces $y = y'$; it is not empty, because $|X| \ge 2$; so it is a union of at least one orbit. Hence there are at least $2$ orbits on pairs, and exactly $2$ when the pairs of distinct points form one orbit. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 273
+  last: 292
+cited_uses:
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
+- atom: grp.actions.transitive-action
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
+legacy_target: grp.actions.orbits-on-pairs
+references:
+- grp.actions.orbit-counting
+- grp.actions.stabiliser
+- grp.actions.transitive-action
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
+  packaging:
+  - Direct; part 2 is an explicit bijection between two sets of orbits.

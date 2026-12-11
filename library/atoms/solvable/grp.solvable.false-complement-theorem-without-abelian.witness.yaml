@@ -1,0 +1,14 @@
+id: grp.solvable.false-complement-theorem-without-abelian.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = S_5$, $N = A_5$ (a minimal normal subgroup, by the false statement above), and $M = S_4 = \lbrace g : g(5) = 5 \rbrace$, maximal of index $5$. $M \not\supseteq N$, and $MN = S_5$, but $M \cap N = A_4$, of order $12$, and $[G:M] = 5 \ne 60 = |N|$.
+
+  *Where the argument fails.* At "$N$ normalises $M \cap N$". With $N$ abelian, conjugation by an element of $N$ fixes $M \cap N$ pointwise. Here $M \cap N = A_4$ is not normal in $A_5$, which is simple: conjugation by $(1\,2\,3\,4\,5) \in N$ carries $A_4$, the stabiliser of $5$ in $A_5$, to the stabiliser of $1$. So $M \cap N$ is not normal in $G$, and minimality cannot be applied.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 423
+  last: 431
+refutes: grp.solvable.false-complement-theorem-without-abelian
+references: []

@@ -1,0 +1,18 @@
+id: grp.extensions.h1-of-cyclic
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem ($H^1$ of a finite cyclic group).** Let $Q = \langle t \rangle$ be cyclic of finite order $n$ and $A$ a $Q$-module. As in [[grp.extensions.h2-of-cyclic]], let $N(a) = a + t \cdot a + \cdots + t^{n-1} \cdot a$, and write $(1 - t)A = \lbrace a - t \cdot a : a \in A \rbrace$. Both $N$ and $a \mapsto a - t \cdot a$ are homomorphisms $A \to A$.
+
+  1. Every derivation $d$ satisfies $d(t^k) = d(t) + t \cdot d(t) + \cdots + t^{k-1} \cdot d(t)$ for every $k \ge 0$, and $N(d(t)) = 0$.
+  2. The map $d \mapsto d(t)$ is an isomorphism from $Z^1(Q, A)$ onto $\ker N$, and it carries $B^1(Q, A)$ onto $(1 - t)A$. In particular $(1 - t)A \le \ker N$.
+  3. Hence $H^1(Q, A) \cong \ker N / (1 - t)A$.
+
+  For the trivial action, $N(a) = na$ and $(1 - t)A = 0$, so $H^1(C_n, A) \cong \lbrace a \in A : na = 0 \rbrace$.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 187
+  last: 195
+references:
+- grp.extensions.h2-of-cyclic

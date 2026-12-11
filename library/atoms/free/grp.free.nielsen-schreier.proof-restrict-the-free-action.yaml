@@ -1,0 +1,31 @@
+id: grp.free.nielsen-schreier.proof-restrict-the-free-action
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the Nielsen–Schreier theorem: restrict the free action.**
+
+  *Idea.* A free group acts freely on a tree, so each of its subgroups does, and a group that acts freely on a tree is free.
+
+  Let $G$ be free on $B$ and $H \le G$. By the basis criterion ([[grp.free.basis-criterion]], 1 implies 2) there is an isomorphism $\theta \colon F(B) \to G$. Put $H' = \theta^{-1}(H) \le F(B)$. By statement 3 of [[grp.free.free-group-acts-freely-on-its-tree]], $H'$ acts freely on the tree of reduced words in $B$. By [[grp.free.free-action-implies-free]], $H'$ has a free basis $A'$. Then $\theta$ restricts to an isomorphism $H' \to H$, and $A = \theta(A')$ is a free basis of $H$: it generates $H$, and a non-empty reduced word in $A$ with value $e$ in $H$ would be the image of the same word in $A'$, whose value would then be $e$ as $\theta$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 442
+  last: 452
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
+- atom: grp.free.free-action-implies-free
+  citation: '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  citation: '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
+legacy_target: grp.free.nielsen-schreier
+references:
+- grp.free.basis-criterion
+- grp.free.free-action-implies-free
+- grp.free.free-group-acts-freely-on-its-tree
+annotations:
+  uses_note:
+  - '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
+  packaging:
+  - Direct.

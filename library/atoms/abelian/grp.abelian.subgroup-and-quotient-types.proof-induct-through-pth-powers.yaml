@@ -1,0 +1,75 @@
+id: grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of part 1 of the theorem on subgroups and quotients: take $p$-th powers and induct.**
+
+  *Idea.* At the first level the claim is that $G[p]$ is at least as large for $G$ as for $H$ and for $G/H$. Passing to $p$-th powers lowers every level by one, and $H^p \le G^p$ while $(G/H)^p$ is a quotient of $G^p$; so induct on $|G|$.
+
+  Fix the prime $p$. Two facts about a finite abelian group $X$, both from a primary cyclic decomposition $X = Z_1 \times \cdots \times Z_s$ and [[grp.abelian.size-of-killed-subgroup]]:
+
+  - (i) $r_{p,1}(X) = \log_p |X[p]|$, since $|X[p]| = \prod_i \gcd(p, |Z_i|)$ and each factor of $p$-power order contributes $p$, each other factor $1$.
+  - (ii) $r_{p,k}(X^p) = r_{p,k+1}(X)$ for $k \ge 1$. Indeed $X^p$ is the internal direct product of the $Z_i^p$. A factor of order $p^f$ becomes cyclic of order $p^{f-1}$ ([[grp.foundations.order-of-power]]), and a factor of order a power of another prime $q$ is unchanged, because $\gcd(p, |Z_i|) = 1$ gives $|Z_i^p| = |Z_i|$. Leaving out the trivial factors gives a primary cyclic decomposition of $X^p$ in which the factors of order divisible by $p^k$ come from the factors of $X$ of order divisible by $p^{k+1}$.
+
+  We prove, by strong induction on $|G|$, that $r_{p,k}(H) \le r_{p,k}(G)$ and $r_{p,k}(G/H) \le r_{p,k}(G)$ for every subgroup $H$ of $G$ and every $k \ge 1$ ([[tech.induct-on-the-order]]). Write $Q = G/H$ and $\pi : G \to Q$ for the quotient map.
+
+  *If $p$ does not divide $|G|$.* Then $p$ divides neither $|H|$ nor $|Q|$, which divide $|G|$ by [[grp.cosets.lagrange]]. A finite abelian group $X$ with $r_{p,1}(X) \ge 1$ has an elementary divisor divisible by $p$, so $p$ divides $|X|$. So all the counts are $0$.
+
+  *If $p$ divides $|G|$.* Some elementary divisor of $G$ is divisible by $p$, so $|G[p]| \ge p$ by (i), and $|G^p| = |G| / |G[p]| < |G|$ by [[grp.abelian.power-and-torsion-subgroups]].
+
+  For $k = 1$: $H[p] \le G[p]$, so $r_{p,1}(H) \le r_{p,1}(G)$ by (i). For $Q$: $|Q[p]| = |Q| / |Q^p|$ by [[grp.abelian.power-and-torsion-subgroups]]; the composite of $\pi$ with the quotient map $Q \to Q / Q^p$ is onto and kills $G^p$, because $\pi(G^p) = Q^p$; so by [[grp.homs.first-isomorphism]], $|Q| / |Q^p| \le |G| / |G^p| = |G[p]|$. By (i), $r_{p,1}(Q) \le r_{p,1}(G)$.
+
+  For $k \ge 2$: $H^p$ is a subgroup of $G^p$, and $\pi$ restricted to $G^p$ maps onto $Q^p$ with kernel $G^p \cap H$, so $Q^p \cong G^p / (G^p \cap H)$ by [[grp.homs.first-isomorphism]]. Since $|G^p| < |G|$, the induction hypothesis gives $r_{p,k-1}(H^p) \le r_{p,k-1}(G^p)$ and $r_{p,k-1}(Q^p) \le r_{p,k-1}(G^p)$. By (ii) these say $r_{p,k}(H) \le r_{p,k}(G)$ and $r_{p,k}(Q) \le r_{p,k}(G)$.
+
+  The lemma of Step 4 of Proof A turns these inequalities into part 1. Part 2 is proved by the construction of Step 5 of Proof A; the two proofs differ only in part 1. $\blacksquare$
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 311
+  last: 337
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+- atom: grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+legacy_target: grp.abelian.subgroup-and-quotient-types
+references:
+- grp.abelian.finite-structure
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- tech.induct-on-the-order
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
+    and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].'
+  packaging:
+  - Strong induction on $|G|$, for one prime at a time.

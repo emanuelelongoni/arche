@@ -1,0 +1,40 @@
+id: x.grp.extensions.mixed-sheet.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $G = GL_2(\mathbb{F}_2)$, of order $6$, acting on $V = \mathbb{F}_2^2$ by matrix multiplication, over $F = \mathbb{F}_2$.
+
+  The group $GL_2(\mathbb{F}_2)$ has $(4 - 1)(4 - 2) = 6$ elements ([[grp.linear.order-of-gl]]), and the characteristic $2$ divides $6$. The inclusion $G \to GL(V)$ is a representation, of dimension $2$.
+
+  *It is irreducible.* A subspace other than $0$ and $V$ has dimension $1$, and over $\mathbb{F}_2$ a line is $\lbrace 0, v \rbrace$ for a non-zero vector $v$. Such a line is invariant exactly when $gv = v$ for every $g \in G$, since $gv \ne 0$. The three non-zero vectors are $(1, 0)$, $(0, 1)$ and $(1, 1)$, as columns. Now
+
+  $$\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x + y \\ y \end{pmatrix}, \qquad \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} y \\ x \end{pmatrix} .$$
+
+  The first matrix fixes a non-zero vector only when $y = 0$, that is only $(1, 0)$; the second does not fix $(1, 0)$. So no non-zero vector is fixed by all of $G$, there is no invariant line, and $V$ is irreducible.
+
+  *What this does and does not contradict.* Maschke's theorem ([[grp.extensions.maschke]]) needs the characteristic not to divide $|G|$, and without that hypothesis some representation of $G$ has an invariant subspace with no invariant complement ([[grp.extensions.false-maschke-in-any-characteristic]]). That does not say that every representation in such a characteristic is reducible: this one has no invariant subspace to complement. The group $G$ permutes the three non-zero vectors of $V$, and only the identity matrix fixes all three, so $G \cong S_3$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 478
+  last: 501
+solves: x.grp.extensions.mixed-sheet.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the smallest non-abelian group, in the smallest characteristic
+    dividing its order, in the smallest dimension above $1$.'
+references:
+- grp.extensions.eg-regular-representation-of-c3-over-three-fields
+- grp.extensions.eg-standard-representation-of-s3
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.maschke
+- grp.linear.order-of-gl
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the smallest non-abelian group, in the smallest characteristic
+    dividing its order, in the smallest dimension above $1$.'
+  related_uses:
+  - '[[grp.extensions.eg-standard-representation-of-s3]], the same group on a plane in characteristic
+    $0$; [[grp.extensions.eg-regular-representation-of-c3-over-three-fields]], where the characteristic
+    decides how a representation breaks up.'

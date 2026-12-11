@@ -1,0 +1,29 @@
+id: x.grp.foundations.exponents.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  It is enough to prove the statement about a single pair; the equivalence of (i), (ii) and (iii) follows by applying it to every pair.
+
+  *The equation in (ii).* By the reversal rule ([[grp.foundations.inverse-of-product]]), $(ab)^{-1} = b^{-1}a^{-1}$, so the equation in (ii) holds exactly when $b^{-1}a^{-1} = a^{-1}b^{-1}$. Two elements are equal exactly when their inverses are equal, because $(x^{-1})^{-1} = x$. The inverse of $b^{-1}a^{-1}$ is $ab$ and the inverse of $a^{-1}b^{-1}$ is $ba$, by the reversal rule again. So the equation holds exactly when $ab = ba$.
+
+  *The equation in (iii).* This is [[grp.foundations.square-law-abelian]]: $abab = aabb$ holds exactly when $ba = ab$, by cancelling $a$ on the left and $b$ on the right.
+
+  Another way to say (ii): the map $x \mapsto x^{-1}$ always reverses products, and it respects them exactly when the group is abelian. In the same way (iii) says that the map $x \mapsto x^2$ respects products.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 735
+  last: 760
+solves: x.grp.foundations.exponents.11
+techniques: []
+references:
+- grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map
+- grp.foundations.false-inverse-of-product-keeps-the-order
+- grp.foundations.inverse-of-product
+- grp.foundations.square-law-abelian
+annotations:
+  technique_note:
+  - None from the registry. Each equivalence applies one rule, the reversal rule or cancellation, in both
+    directions.
+  related_uses:
+  - '[[grp.foundations.false-inverse-of-product-keeps-the-order]]; [[grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map]].'

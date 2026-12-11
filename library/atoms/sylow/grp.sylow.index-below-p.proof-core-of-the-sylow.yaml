@@ -1,0 +1,28 @@
+id: grp.sylow.index-below-p.proof-core-of-the-sylow
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B that an index below $p$ forces normality: the core of $S$ is all of $S$.**
+
+  *Idea.* Let $G$ permute the $m$ cosets of a Sylow subgroup. The image lies in $S_m$, whose order $m!$ has no factor $p$ when $m < p$, so the whole $p$-part of $G$ is in the kernel.
+
+  Let $S \in \mathrm{Syl}_p(G)$. The largest power of $p$ dividing $m! = 1 \cdot 2 \cdots m$ is $p^0 = 1$, because every factor is smaller than the prime $p$ and a prime dividing a product divides one of its factors. So $e = 0$ in [[grp.sylow.normal-core-of-a-sylow]], which gives a normal subgroup $K \le S$ with $|K| \ge p^a = |S|$. Hence $K = S$ and $S$ is normal. Uniqueness follows from [[grp.sylow.normal-iff-unique]]. $\blacksquare$
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 181
+  last: 190
+cited_uses:
+- atom: grp.sylow.normal-core-of-a-sylow
+  citation: '[[grp.sylow.normal-core-of-a-sylow]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.normal-core-of-a-sylow]], [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.index-below-p
+references:
+- grp.sylow.normal-core-of-a-sylow
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.normal-core-of-a-sylow]], [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - Direct.

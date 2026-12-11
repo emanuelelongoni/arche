@@ -1,0 +1,28 @@
+id: x.grp.series.jordan-holder.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $S$: $C_2, C_3, C_5$; $T$: $C_3, C_5, C_2$; one bijection, $\sigma = (2, 0, 1)$. (b) $S$: $C_2, C_2, C_3$; $T$: $C_2, C_3, C_2$; two bijections, $\sigma = (0, 2, 1)$ and $\sigma = (2, 0, 1)$.
+
+  (a) The orders of the terms of $S$ are $30, 15, 5, 1$, so its factors have orders $2, 3, 5$; those of $T$ are $30, 10, 2, 1$, giving $3, 5, 2$. Each factor is cyclic, as a quotient of a cyclic group, so determined by its order. The factor $C_2$ at position $0$ of $S$ must go to position $2$ of $T$, $C_3$ to position $0$, $C_5$ to position $1$. The factors of $S$ are pairwise non-isomorphic, so this is the only bijection.
+
+  (b) $\langle r^2, s \rangle$ has order $6$ and index $2$, $\langle r^2 \rangle$ has order $3$ and index $2$ in it, so $S$ has factors of orders $2, 2, 3$. $\langle r \rangle$ has order $6$, $\langle r^3 \rangle$ order $2$, so $T$ has factors of orders $2, 3, 2$. Groups of order $2$ and $3$ are cyclic. The factor $C_3$ at position $2$ of $S$ must go to position $1$ of $T$; the two copies of $C_2$ at positions $0$ and $1$ of $S$ go to positions $0$ and $2$ of $T$ in either order. Two bijections.
+
+  Proof B finds one of them by its diamond: $M = \langle r^2, s \rangle$ and $N = \langle r \rangle$ meet in $D = \langle r^2 \rangle$, so $D_6/M \cong N/D$ and $D_6/N \cong M/D$. In $M$, the series through $D$ is the rest of $S$ itself; in $N$, the series $N > D > 1$ and $N > \langle r^3 \rangle > 1$ swap their two factors.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 559
+  last: 581
+solves: x.grp.series.jordan-holder.03
+techniques: []
+references:
+- grp.series.composition-series-of-cyclic-groups
+annotations:
+  technique_note:
+  - None from the registry. The solution reads factors off the orders of the terms and matches isomorphic
+    factors.
+  related_uses:
+  - 'The count of bijections is a product of factorials, one for each isomorphism type: $1!\,1!\,1!$ in
+    (a) and $2!\,1!$ in (b). The pair compares all the series of $C_{12}$ in the same way; [[grp.series.composition-series-of-cyclic-groups]]
+    counts the series of $C_n$.'

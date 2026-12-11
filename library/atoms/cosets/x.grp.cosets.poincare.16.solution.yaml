@@ -1,0 +1,58 @@
+id: x.grp.cosets.poincare.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $H$ be a subgroup of index $n$. Choose a numbering $c_1, \dots, c_n$ of its left cosets with $c_1 = H$. For $x \in G$ let $\rho_H(x)$ be the permutation of $1, \dots, n$ with $\rho_H(x)(i) = j$ when $x c_i = c_j$. Left multiplication by $x$ carries left cosets of $H$ to left cosets ($x(yH) = (xy)H$) and is undone by $x^{-1}$, so $\rho_H(x)$ is indeed a permutation ([[grp.actions.coset-action]]). It respects products, with permutations composed right to left: if $y c_i = c_k$ and $x c_k = c_j$ then $(xy) c_i = x(y c_i) = c_j$, so $\rho_H(xy) = \rho_H(x)\rho_H(y)$. So $\rho_H$ is a homomorphism from $G$ to $S_n$.
+
+  Two facts about $\rho_H$:
+
+  - $H = \lbrace x \in G : \rho_H(x)(1) = 1 \rbrace$, because $xH = H$ if and only if $x \in H$ ([[grp.cosets.coset-equality]]).
+  - $\rho_H$ is fixed by the $r$ permutations $\rho_H(g_1), \dots, \rho_H(g_r)$. Every element of $G$ is a product of the $g_i$ and their inverses, and a homomorphism sends such a product to the corresponding product of the images and their inverses.
+
+  Now send $H$ to the $r$-tuple $(\rho_H(g_1), \dots, \rho_H(g_r))$ of elements of $S_n$, with one numbering chosen for each $H$. If two subgroups $H$ and $H'$ of index $n$ give the same tuple, then $\rho_H = \rho_{H'}$ by the second fact, and $H = H'$ by the first. So this rule is injective, and there are at most $|S_n|^r = (n!)^r$ subgroups of index $n$.
+
+  (b) By (a) there are finitely many subgroups of each index $k \le n$, so finitely many of index at most $n$; each has finite index, so their intersection $M_n$ has finite index, at most the product of their indices, by [[grp.cosets.poincare-several-subgroups]]. For $x \in G$, conjugation by $x$ carries a subgroup of index $k$ to a subgroup of index $k$ ([[grp.cosets.conjugate-subgroup]]), and is a bijection on subgroups (its inverse is conjugation by $x^{-1}$); so it permutes the finitely many subgroups of index at most $n$, and, being a bijection of $G$, carries their intersection to itself: $x M_n x^{-1} = M_n$. $\blacksquare$
+
+  The hypothesis that $G$ is finitely generated is needed. The group of all sequences of elements of $\mathbb{Z}/2$, added entry by entry, has infinitely many subgroups of index $2$, for instance the sequences whose $i$-th entry is $0$, one for each $i$; so (a) fails. The intersection of those subgroups is the trivial subgroup, since a sequence in all of them has every entry $0$; so $M_2$ is trivial, of infinite index in an infinite group, and (b) fails as well.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 796
+  last: 823
+solves: x.grp.cosets.poincare.16
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], to turn a subgroup of index $n$ into a homomorphism to $S_n$; [[tech.pin-down-a-map-by-generator-images]],
+    to bound the number of such homomorphisms; [[tech.bound-the-index-of-an-intersection]], in (b); [[tech.combine-all-conjugates]],
+    in (b), where the family is closed under conjugation.'
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.act-on-cosets]], to turn a subgroup of index $n$ into a homomorphism to $S_n$; [[tech.pin-down-a-map-by-generator-images]],
+    to bound the number of such homomorphisms; [[tech.bound-the-index-of-an-intersection]], in (b); [[tech.combine-all-conjugates]],
+    in (b), where the family is closed under conjugation.'
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.act-on-cosets]], to turn a subgroup of index $n$ into a homomorphism to $S_n$; [[tech.pin-down-a-map-by-generator-images]],
+    to bound the number of such homomorphisms; [[tech.bound-the-index-of-an-intersection]], in (b); [[tech.combine-all-conjugates]],
+    in (b), where the family is closed under conjugation.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.act-on-cosets]], to turn a subgroup of index $n$ into a homomorphism to $S_n$; [[tech.pin-down-a-map-by-generator-images]],
+    to bound the number of such homomorphisms; [[tech.bound-the-index-of-an-intersection]], in (b); [[tech.combine-all-conjugates]],
+    in (b), where the family is closed under conjugation.'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.cosets.conjugate-subgroup
+- grp.cosets.coset-equality
+- grp.cosets.poincare-several-subgroups
+- grp.free.schreier-lemma
+- tech.act-on-cosets
+- tech.bound-the-index-of-an-intersection
+- tech.combine-all-conjugates
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], to turn a subgroup of index $n$ into a homomorphism to $S_n$; [[tech.pin-down-a-map-by-generator-images]],
+    to bound the number of such homomorphisms; [[tech.bound-the-index-of-an-intersection]], in (b); [[tech.combine-all-conjugates]],
+    in (b), where the family is closed under conjugation.'
+  related_uses:
+  - '[[grp.actions.n-factorial]] uses the same homomorphism to embed $G/\mathrm{core}(H)$ in $S_n$; [[grp.free.schreier-lemma]]
+    works with a finitely generated group and a subgroup of finite index; Exercise 14.'

@@ -1,0 +1,45 @@
+id: grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the theorem on simple solvable groups: the derived subgroup is normal.**
+
+  *Idea.* $G'$ is a normal subgroup, so in a simple group it is $1$ or $G$; if it is $G$ the derived series never moves.
+
+  Let $G$ be simple. By Part 3 of [[grp.solvable.derived-series-functorial]] (for $i = 1$), $G'$ is normal in $G$, so $G' = 1$ or $G' = G$.
+
+  If $G' = G$, then by induction $G^{(i)} = G$ for every $i$, and $G \ne 1$ because simple groups are non-trivial, so $G$ is not solvable. If $G$ is non-abelian, some $a, b \in G$ have $ab \ne ba$, that is $[a,b] \ne e$; so $G' \ne 1$, hence $G' = G$: $G$ is perfect and not solvable. This proves the second sentence of the theorem.
+
+  Now let $G$ be simple and solvable. By the last paragraph $G$ is abelian. Choose $g \ne e$ in $G$. Every subgroup of an abelian group is normal, so the subgroup $\langle g \rangle \ne 1$ equals $G$, and $G$ is cyclic. If $G$ were infinite, $\langle g^2 \rangle$ would be a subgroup other than $1$ and $G$ (it does not contain $g$, since $g = g^{2k}$ would give $g^{2k-1} = e$ with $2k - 1 \ne 0$). If $G$ had finite composite order $m = rs$ with $1 < r < m$, it would have a subgroup of order $r$ ([[grp.foundations.subgroups-of-cyclic]]). Either would be a normal subgroup other than $1$ and $G$. So $G$ is cyclic of prime order.
+
+  Conversely, a group of prime order is cyclic, hence abelian, hence solvable ($G' = 1$), and it is simple by Lagrange's theorem. $\blacksquare$
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 276
+  last: 291
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.solvable.solvable-simple-is-prime-order
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.simple-group
+- grp.solvable.derived-series-functorial
+annotations:
+  uses_note:
+  - '[[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, by cases on $G'$.

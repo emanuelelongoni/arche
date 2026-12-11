@@ -1,0 +1,31 @@
+id: x.tech.count-fixed-points-mod-p.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The statement resembles Exercise 9, but $N$ is normal, so there is a quotient group $G/N$, and the conclusion is about $N$ itself rather than a conjugate. A quotient whose order is prime to $p$ leaves no room for an image of a $p$-group.
+
+  Let $Q \le G$ with $|Q| = p^a$, and let $\pi \colon G \to G/N$ be the quotient map. The image $\pi(Q) = QN/N$ is a subgroup of $G/N$, so its order divides $[G : N]$ ([[grp.cosets.lagrange]]). It is also the image of $Q$ under a homomorphism, so its order divides $|Q| = p^a$ ([[grp.homs.first-isomorphism]]). A number dividing both $p^a$ and a number prime to $p$ is $1$. So $\pi(Q)$ is the identity subgroup of $G/N$, that is, $Q \le N$.
+
+  The move of this lesson would also work, letting $Q$ act on the cosets of $N$ as in Exercise 9; normality then turns $g^{-1} Q g \le N$ into $Q \le N$. The quotient argument needs no action.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 425
+  last: 442
+solves: x.tech.count-fixed-points-mod-p.10
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient
+- grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - '[[grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient]], which follows an element into
+    $G/N$ and compares orders there; [[grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism]],
+    which bounds the order of $NT/N$ by that of $T$.'

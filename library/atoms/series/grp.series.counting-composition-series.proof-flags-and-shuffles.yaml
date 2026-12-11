@@ -1,0 +1,35 @@
+id: grp.series.counting-composition-series.proof-flags-and-shuffles
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of parts 2 and 3: count all the series at once.**
+
+  *Idea.* Describe the set of all composition series in one stroke: for $C_p^n$ as a single orbit of the linear group, for $A \times B$ as shuffles of a series of $A$ with a series of $B$.
+
+  *Part 2.* As in Proof A, a composition series of $V = \mathbb{F}_p^n$ is a complete flag $0 = V_n < V_{n-1} < \cdots < V_0 = V$ with $\dim V_i = n - i$. The group $GL_n(\mathbb{F}_p)$ acts on complete flags by applying a matrix to every subspace. The action is transitive: for a flag, choose $v_1$ spanning $V_{n-1}$, then $v_2$ so that $v_1, v_2$ span $V_{n-2}$, and so on; the matrix with columns $v_1, \dots, v_n$ carries the standard flag, whose $i$-dimensional term is spanned by the first $i$ standard basis vectors $e_1, \dots, e_i$, to the given one. A matrix $g$ fixes the standard flag exactly when $g e_j$ lies in the span of $e_1, \dots, e_j$ for every $j$, that is, when $g$ is upper triangular. An invertible upper triangular matrix has $p - 1$ choices for each diagonal entry and $p$ for each of the $n(n-1)/2$ entries above the diagonal. By [[grp.actions.orbit-stabiliser-finite-count]] and [[grp.linear.order-of-gl]], the number of complete flags is
+
+  $$\frac{|GL_n(\mathbb{F}_p)|}{(p-1)^n\, p^{n(n-1)/2}} = \frac{p^{n(n-1)/2} \prod_{i=1}^{n} (p^i - 1)}{(p-1)^n\, p^{n(n-1)/2}} = \prod_{i=1}^{n} \frac{p^i - 1}{p - 1} .$$
+
+  *Part 3.* Let $A \times B = G_0 > G_1 > \cdots > G_L = 1$ be a composition series, $L = l(A) + l(B)$. By [[grp.order.product-of-coprime-lattices]], $G_i = A_i \times B_i$ with $A_i \le A$, $B_i \le B$, and $A_{i+1} \trianglelefteq A_i$, $B_{i+1} \trianglelefteq B_i$ because $G_{i+1} \trianglelefteq G_i$. The factor $G_i / G_{i+1} \cong A_i / A_{i+1} \times B_i / B_{i+1}$ is simple, so exactly one of the two is trivial and the other simple. Call step $i$ an $A$-step if $A_{i+1} \ne A_i$. Deleting repetitions from $A_0 \ge A_1 \ge \cdots \ge A_L$ gives a composition series of $A$, which must have $l(A)$ steps, and likewise for $B$. So a composition series of $A \times B$ determines three things: a composition series of $A$, one of $B$, and the set of $l(A)$ positions, among the $L$ steps, at which $A$ moves. Conversely, any such triple gives a composition series: interleave the two series in the order the set prescribes, and take products. These maps are inverse, so $c(A \times B) = \binom{L}{l(A)} c(A) c(B)$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 349
+  last: 364
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
+- atom: grp.order.product-of-coprime-lattices
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
+legacy_target: grp.series.counting-composition-series
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.order-of-gl
+- grp.order.product-of-coprime-lattices
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
+  packaging:
+  - 'Direct: one orbit count and one explicit bijection.'

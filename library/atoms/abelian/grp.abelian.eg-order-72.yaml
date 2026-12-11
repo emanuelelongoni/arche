@@ -1,0 +1,30 @@
+id: grp.abelian.eg-order-72
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the six abelian groups of order $72$).** By [[grp.abelian.number-of-abelian-groups]], $N(72) = N(2^3 \cdot 3^2) = P(3) P(2) = 3 \cdot 2 = 6$. Each row below is one class: the elementary divisors, the invariant factors by part 3 of [[grp.abelian.invariant-factors]], the exponent $d_r$, the least number of generators $d(G) = r$ ([[grp.abelian.generators-and-invariant-factors]]), and the numbers of solutions of $x^2 = e$ and of $x^3 = e$, computed by [[grp.abelian.size-of-killed-subgroup]] as products of $\gcd(2, d_i)$ and of $\gcd(3, d_i)$.
+
+  | Elementary divisors | Invariant factors | Exponent | $d(G)$ | Solutions of $x^2 = e$ | Solutions of $x^3 = e$ |
+  |---|---|---|---|---|---|
+  | $8, 9$ | $72$ | $72$ | $1$ | $2$ | $3$ |
+  | $8, 3, 3$ | $3, 24$ | $24$ | $2$ | $2$ | $9$ |
+  | $4, 2, 9$ | $2, 36$ | $36$ | $2$ | $4$ | $3$ |
+  | $4, 2, 3, 3$ | $6, 12$ | $12$ | $2$ | $4$ | $9$ |
+  | $2, 2, 2, 9$ | $2, 2, 18$ | $18$ | $3$ | $8$ | $3$ |
+  | $2, 2, 2, 3, 3$ | $2, 6, 6$ | $6$ | $3$ | $8$ | $9$ |
+
+  Two rows worked out. For $4, 2, 3, 3$: the largest $2$-power and the largest $3$-power give $d_2 = 4 \cdot 3 = 12$, the next ones $d_1 = 2 \cdot 3 = 6$. For $2, 2, 2, 9$: there are three $2$-powers and one $3$-power, so $r = 3$; $d_3 = 2 \cdot 9 = 18$, $d_2 = 2$, $d_1 = 2$. Read back: $2, 2, 18$ has elementary divisors $2$, $2$ and $2 \cdot 9 \to 2, 9$.
+
+  The pairs in the last two columns are all different, so these two counts alone tell the six apart. The reason: the partitions $3$, $2 + 1$, $1 + 1 + 1$ of $3$ have different numbers of parts, and so do the partitions $2$, $1 + 1$ of $2$, and the number of parts of the type of $G_p$ is $\log_p |G[p]|$ ([[grp.abelian.type-of-p-group-unique]]). For larger orders such as $16$, the count of solutions of $x^p = e$ is not enough ([[grp.abelian.isomorphism-criterion]] needs the counts for higher powers too). Only the first group is cyclic, only the last two need three generators, and the exponents are the six divisors $6, 12, 18, 24, 36, 72$ of $72$ that are divisible by $6$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 361
+  last: 376
+references:
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.invariant-factors
+- grp.abelian.isomorphism-criterion
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.type-of-p-group-unique

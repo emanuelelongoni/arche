@@ -1,0 +1,14 @@
+id: grp.foundations.false-totient-multiplicative-always.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $m = n = 2$: $\varphi(4) = 2$, but $\varphi(2)\varphi(2) = 1$. This is the smallest witness: a common prime factor needs $m, n \ge 2$, and then $mn \ge 4$. Another: $\varphi(36) = 12$, but $\varphi(6)\varphi(6) = 4$.
+
+  *Where the argument fails.* In Proof A, the map $x \mapsto (x \bmod 2,\ x \bmod 2)$ from $\lbrace 0, 1, 2, 3 \rbrace$ is not injective ($0$ and $2$ both go to $(0, 0)$): from "$m$ and $n$ divide $x - y$" only $\operatorname{lcm}(m, n) \mid x - y$ follows, and $\operatorname{lcm}(m, n) = mn$ needs $\gcd(m, n) = 1$. In Proof B, the prime $2$ divides both $m$ and $n$, so the factor $1 - \frac{1}{2}$ occurs once in $\varphi(mn)$ and twice in $\varphi(m)\varphi(n)$. In fact the equation never holds when $\gcd(m, n) > 1$ (Exercise 15).
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 392
+  last: 400
+refutes: grp.foundations.false-totient-multiplicative-always
+references: []

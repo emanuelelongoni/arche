@@ -1,0 +1,38 @@
+id: x.grp.permutations.order-and-cycle-type.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) True. (f) False. (g) True.
+
+  (a) By [[grp.foundations.order-of-element]], $|\sigma|$ divides $12$ and $18$, hence divides $\gcd(12, 18) = 6$, so $\sigma^6 = e$.
+
+  (b) The cycle lengths have lcm $10$, so each divides $10$ and is $1$, $2$, $5$ or $10$; $10 > 7$ is impossible. The lcm needs a factor $5$, so some cycle has length $5$, and a factor $2$, so some cycle has length $2$. These use $7$ points, all there are, so the type is $2^1 5^1$.
+
+  (c) A $5$-cycle $\sigma$ in $S_6$ has order $5$, so $\sigma^5 = e$, of type $1^6$, while $\sigma$ has type $1^1 5^1$.
+
+  (d) Each cycle length $k$ of $\sigma \in S_6$ is at most $6$, so $\gcd(k, 7) = 1$, and by part 3 of [[grp.permutations.power-of-a-cycle]] each $k$-cycle of $\sigma$ stays a single $k$-cycle in $\sigma^7$.
+
+  (e) The lengths have lcm $4$, so each divides $4$. If none were $4$, all would be $1$ or $2$ and the lcm would be at most $2$.
+
+  (f) $(1\,2\,3)(4\,5)$ has order $6$ and no cycle of length $6$.
+
+  (g) Let the cycle lengths of $\sigma$ be $k_1, \dots, k_r$, fixed points included, so $|\sigma| = \operatorname{lcm}(k_1, \dots, k_r)$. By part 3 of [[grp.permutations.power-of-a-cycle]], $\sigma^m$ has $\sum_i \gcd(k_i, m)$ cycles, which is at least $r$, with equality exactly when $\gcd(k_i, m) = 1$ for every $i$. If $\gcd(k_i, m) = 1$ for every $i$, each $k_i$ is kept as it is and the types agree. If the types agree, the numbers of cycles agree, so every $\gcd(k_i, m) = 1$. Finally, $\gcd(k_i, m) = 1$ for every $i$ exactly when no prime divides both $m$ and some $k_i$, that is, when no prime divides both $m$ and $\operatorname{lcm}(k_1, \dots, k_r)$, which is $\gcd(m, |\sigma|) = 1$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 487
+  last: 522
+solves: x.grp.permutations.order-and-cycle-type.05
+techniques: []
+references:
+- grp.foundations.order-of-element
+- grp.permutations.conjugate-to-coprime-powers
+- grp.permutations.power-of-a-cycle
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the order theorem or part 3 of the theorem on powers to
+    the cycle type.
+  related_uses:
+  - Part (g) is the reason why $\sigma$ and $\sigma^m$ with $m$ coprime to the order are conjugate in
+    $S_n$, [[grp.permutations.conjugate-to-coprime-powers]]; part (a) is the general fact that the exponents
+    $m$ with $g^m = e$ are the multiples of the order ([[grp.foundations.order-of-element]]).

@@ -1,0 +1,23 @@
+id: grp.free.schreier-index-formula
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the Schreier index formula).** Let $F$ be a free group of rank $n$, and let $H$ be a subgroup of finite index $k$.
+
+  1. If $n$ is finite, $H$ is free of rank $k(n - 1) + 1$. Equivalently,
+
+  $$\operatorname{rank}(H) - 1 = [F : H] \,\bigl(\operatorname{rank}(F) - 1\bigr) .$$
+
+  2. If $n$ is infinite, $H$ is free of rank $n$.
+  3. In either case, if $F = F(X)$ and $T$ is a Schreier transversal of $H$, then exactly $k - 1$ of the pairs $(t, x)$ with $t \in T$ and $x \in X$ satisfy $tx \in T$ (the product being taken in $F$), one for each member of $T$ other than $\epsilon$; the other pairs give the free basis $\lbrace t\,x\,\overline{tx}^{\,-1} \rbrace$ of $H$.
+
+  Both hypotheses are needed. For each finite $n \ge 2$, a subgroup of infinite index can have any finite rank or countably infinite rank ([[grp.free.conjugates-free-of-infinite-rank]], [[grp.free.false-finitely-generated-subgroups-have-finite-index]]). For groups that are not free the formula fails ([[grp.free.false-index-formula-for-free-abelian-groups]]). The cases $k = 1$ (rank $n$), $n = 0$ (then $k = 1$ and the rank is $0$) and $n = 1$ (the subgroup of index $k$ in $\mathbb{Z}$ is infinite cyclic, of rank $1$) agree with the formula.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 239
+  last: 250
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.false-finitely-generated-subgroups-have-finite-index
+- grp.free.false-index-formula-for-free-abelian-groups

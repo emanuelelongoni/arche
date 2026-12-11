@@ -1,0 +1,49 @@
+id: x.grp.linear.unitriangular-and-heisenberg.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *Data.* By [[grp.linear.orders-of-unipotent-matrices]], $g = I + N$ has order dividing $p$ exactly when $N^p = 0$. For $n \le p$ this holds for every $g$, by part 2 of that theorem; in the table that covers every entry except $U_3(\mathbb{F}_2)$, $U_4(\mathbb{F}_2)$ and $U_4(\mathbb{F}_3)$, which are found below. The counts of elements of order $p$, with the order of the group:
+
+  | | $p = 2$ | $p = 3$ | $p = 5$ |
+  |---|---|---|---|
+  | $U_3(\mathbb{F}_p)$, order $p^3$ | $5$ of $8$ | $26$ of $27$ | $124$ of $125$ |
+  | $U_4(\mathbb{F}_p)$, order $p^6$ | $27$ of $64$ | $512$ of $729$ | $15624$ of $15625$ |
+
+  The entries for $U_3(\mathbb{F}_2)$ and $U_4(\mathbb{F}_2)$ are found in the pair at the start of the lesson and in Exercise 2. For $U_4(\mathbb{F}_3)$: $N^3$ is a product of three matrices in $\mathcal{N}_1$, so it is zero outside place $(1, 4)$, where its entry is $n_{12}n_{23}n_{34}$. So $N^3 \ne 0$ exactly when all three superdiagonal entries are non-zero: $2^3 \cdot 3^3 = 216$ matrices, of order $9$. The other $729 - 216 = 513$ satisfy $g^3 = I$, and $512$ of them have order $3$.
+
+  *Conjecture 1.* If $n \le p$, all $p^{n(n-1)/2} - 1$ non-identity elements have order $p$. This is part 2 of [[grp.linear.orders-of-unipotent-matrices]].
+
+  *Conjecture 2.* For $n = p + 1$ the elements of order $p^2$ are those with every superdiagonal entry non-zero, so there are $(p - 1)^p\, p^{(p+1)p/2 - p}$ of them. *Proof.* $N^p$ is a product of $p = n - 1$ matrices in $\mathcal{N}_1$, so it lies in $\mathcal{N}_{n-1}$ and is zero outside place $(1, n)$. Its entry there is a sum over chains $1 = l_0 < l_1 < \cdots < l_p = n$ of products of entries of $N$; with $p$ steps from $1$ to $p + 1$, every step is $1$, so the entry is $n_{12} n_{23} \cdots n_{p,p+1}$. It is non-zero exactly when all superdiagonal entries are; the other $(p+1)p/2 - p$ entries are free. For $p = 2$ this gives $2$, the elements of order $4$ in $U_3(\mathbb{F}_2)$ ($8$ elements less the $6$ with $g^2 = I$, as found in the pair), and for $p = 3$ it gives $216$, as found for $U_4(\mathbb{F}_3)$ under the table.
+
+  *Conjecture 3.* The number of $g$ with $g^p = I$ (the identity included) is divisible by $p$: $6$, $27$, $125$, $28$, $513$, $15625$. *Proof.* Let $X$ be the set of such $g$ in $U = U_n(\mathbb{F}_p)$, $n \ge 2$. If $g^p = I$ then $(hgh^{-1})^p = hg^ph^{-1} = I$, so $U$ acts on $X$ by conjugation. $U$ has order $p^{n(n-1)/2}$, a power of $p$, so by the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) $|X|$ is congruent modulo $p$ to the number of elements of $X$ fixed by every conjugation, that is, to the number of elements of $X$ that commute with all of $U$, the central elements of $U$ in $X$. The centre is $\lbrace I + a\, e_{1n} \rbrace$ ([[grp.linear.unitriangular-group]]), and each of its $p$ elements satisfies $(I + a\, e_{1n})^p = I + pa\, e_{1n} = I$, since $e_{1n}^2 = 0$. So $|X| \equiv p \equiv 0 \pmod p$.
+
+  *What else a reader might find.* Conjecture 3 is a case of a theorem of Frobenius: in a finite group $G$, the number of solutions of $g^m = e$ is divisible by $\gcd(m, |G|)$. The proportion of elements of order $p^2$ in $U_{p+1}(\mathbb{F}_p)$ is $((p-1)/p)^p$, which tends to $1/e$ as $p$ grows. And $513 = 27 \cdot 19$ is divisible by $27$, not only by $3$, which the argument above does not explain.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 895
+  last: 923
+solves: x.grp.linear.unitriangular-and-heisenberg.12
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-elements]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-elements]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.actions.cauchy
+- grp.actions.class-equation
+- grp.actions.fixed-point-congruence
+- grp.linear.orders-of-unipotent-matrices
+- grp.linear.unitriangular-group
+- grp.pgroups.centre-nontrivial
+- tech.act-by-conjugation-on-elements
+- tech.count-fixed-points-mod-p
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - Counting a set closed under conjugation modulo $p$ by its central elements is how [[grp.actions.class-equation]]
+    gives [[grp.pgroups.centre-nontrivial]], and how [[grp.actions.cauchy]] is proved.

@@ -1,0 +1,29 @@
+id: x.grp.cosets.quotient-by-centre.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Only $n = 4$.
+
+  *From the classes.* $D_n$ has $(n+3)/2$ classes for $n$ odd and $(n+6)/2$ for $n$ even ([[x.grp.cosets.centre-and-centralisers.16]]). The fraction of commuting pairs is $k|G|/|G|^2 = k/(2n)$. For $n$ odd, $(n+3)/(4n) = 5/8$ gives $8n + 24 = 20n$, $n = 2$, which is not odd. For $n$ even, $(n+6)/(4n) = 5/8$ gives $8n + 48 = 20n$, $n = 4$.
+
+  *From the centre.* By [[grp.cosets.commuting-probability]] the fraction is $5/8$ exactly when $[D_n : Z(D_n)] = 4$. The centre has order $1$ for $n$ odd and $2$ for $n$ even ([[grp.cosets.eg-centre-of-dn]]), so the index is $2n$ or $n$. $2n = 4$ has no solution with $n \ge 3$, and $n = 4$ is even.
+
+  The two answers agree. The script checks $3 \le n \le 30$; these are instances.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 684
+  last: 703
+solves: x.grp.cosets.quotient-by-centre.13
+techniques: []
+references:
+- grp.cosets.commuting-probability
+- grp.cosets.eg-centre-of-dn
+- grp.cosets.eg-commuting-fractions
+- x.grp.cosets.centre-and-centralisers.16
+annotations:
+  technique_note:
+  - None from the registry. The solution substitutes known class counts and centre orders into the theorem.
+  related_uses:
+  - '[[grp.cosets.eg-commuting-fractions]]; Exercise 18 asks the same question over all groups of a given
+    order.'

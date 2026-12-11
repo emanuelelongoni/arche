@@ -1,0 +1,49 @@
+id: grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on isomorphic coset spaces: stabilisers are invariants.**
+
+  *Idea.* An isomorphism keeps stabilisers, and the stabilisers in $G/K$ are the conjugates of $K$; conversely, a conjugating element gives the isomorphism.
+
+  *Part 1, only if.* Let $f \colon G/H \to G/K$ be an isomorphism and write $f(H) = aK$. By part 5 of [[grp.actions.stabilisers-under-equivariant-maps]], the stabiliser of the point $H$ equals the stabiliser of the point $aK$. By part 4 of [[grp.actions.coset-action]], these are $H$ and $aKa^{-1}$. So $H = aKa^{-1}$, that is $K = a^{-1}Ha$.
+
+  *Part 1, if.* Let $K = a^{-1}Ha$ and put $f(gH) = gaK$. If $gH = g'H$ then $g'^{-1}g \in H$, so $(g'a)^{-1}(ga) = a^{-1}(g'^{-1}g)a \in a^{-1}Ha = K$, and $gaK = g'aK$: $f$ is well defined. It is equivariant: $f(k \cdot gH) = kgaK = k \cdot f(gH)$. Since $H = aKa^{-1} = (a^{-1})^{-1}K(a^{-1})$, the same argument with $a^{-1}$ in place of $a$ and the roles of $H$ and $K$ exchanged shows that $f'(gK) = ga^{-1}H$ is well defined. Then $f'(f(gH)) = gaa^{-1}H = gH$ and $f(f'(gK)) = ga^{-1}aK = gK$, so $f$ is a bijection.
+
+  *Part 2.* Let $X$ and $Y$ be transitive with points $x$ and $y$. By [[grp.actions.transitive-is-coset-action]], $X \cong G/G_x$ and $Y \cong G/G_y$. Isomorphism is an equivalence relation (part 1 of [[grp.actions.stabilisers-under-equivariant-maps]]), so $X \cong Y$ exactly when $G/G_x \cong G/G_y$, which by part 1 holds exactly when $G_x$ and $G_y$ are conjugate. The stabilisers of the other points of $X$ are the conjugates of $G_x$ ([[grp.actions.stabilisers-conjugate]]), and conjugacy of subgroups is an equivalence relation, so then every stabiliser of $X$ is conjugate to every stabiliser of $Y$.
+
+  *Part 3.* Send the conjugacy class of $H$ to the isomorphism class of $G/H$. By the "if" half of part 1 this does not depend on the subgroup chosen in the class; by the "only if" half it is injective; by [[grp.actions.transitive-is-coset-action]] every transitive action is isomorphic to some $G/H$, so it is surjective. The set $G/H$ has $[G:H]$ points, and conjugate subgroups have the same index (the isomorphism $gH \mapsto gaK$ of part 1 is a bijection between the two coset sets), so the actions on $n$ points correspond to the classes of subgroups of index $n$; no finiteness of $G$ is needed. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 354
+  last: 369
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  citation: '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
+- atom: grp.actions.transitive-is-coset-action
+  citation: '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
+legacy_target: grp.actions.coset-actions-isomorphic-iff-conjugate
+references:
+- grp.actions.coset-action
+- grp.actions.stabilisers-conjugate
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.actions.transitive-is-coset-action
+- grp.cosets.coset
+annotations:
+  uses_note:
+  - '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
+  packaging:
+  - Direct; part 1 is two implications.

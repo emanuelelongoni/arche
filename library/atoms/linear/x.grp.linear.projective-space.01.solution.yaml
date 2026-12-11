@@ -1,0 +1,38 @@
+id: x.grp.linear.projective-space.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $21$ points, $21$ lines, $5$ points on a line, $5$ lines through a point. (b) $40$ points, $130$ lines, $40$ planes, $13$ lines through a point. (c) $520$. (d) $315$.
+
+  All counts come from statement 4 of [[grp.linear.projective-space-action]].
+
+  (a) $n = 3$, $q = 4$: $(4^3 - 1)/(4 - 1) = 21$ points, and as many hyperplanes, which here are the lines. A line has $q + 1 = 5$ points and a point lies on $(4^2 - 1)/(4 - 1) = 5$ lines.
+
+  (b) $n = 4$, $q = 3$: $(81 - 1)/2 = 40$ points and $40$ hyperplanes, which are the planes. Lines: $\binom{4}{2}_3 = \frac{(81 - 1)(27 - 1)}{(9 - 1)(3 - 1)} = \frac{80 \cdot 26}{16} = 130$. Lines through a point: $(27 - 1)/2 = 13$.
+
+  (c) Each of the $40$ points lies on $13$ lines: $40 \cdot 13 = 520$. Counting by lines instead, each of the $130$ lines has $4$ points: $130 \cdot 4 = 520$.
+
+  (d) $P^3(\mathbb{F}_2)$ has $15$ points; each lies on $(8 - 1)/1 = 7$ lines; each line $W$ lies in $3$ planes, one for each point of the two-dimensional space $\mathbb{F}_2^4/W$. So there are $15 \cdot 7 \cdot 3 = 315$ triples.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 507
+  last: 535
+solves: x.grp.linear.projective-space.01
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]] in (c) and (d); (c) is also an instance of [[tech.count-two-ways]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-by-successive-choices]] in (c) and (d); (c) is also an instance of [[tech.count-two-ways]].'
+references:
+- grp.linear.counting-subspaces
+- grp.linear.flag-action
+- grp.linear.projective-space-action
+- tech.count-by-successive-choices
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]] in (c) and (d); (c) is also an instance of [[tech.count-two-ways]].'
+  related_uses:
+  - The triples in (d) are the complete flags of $\mathbb{F}_2^4$, and $315 = |GL_4(\mathbb{F}_2)|/|B_4(\mathbb{F}_2)|
+    = 20160/64$ ([[grp.linear.flag-action]]); subspaces are counted in [[grp.linear.counting-subspaces]].

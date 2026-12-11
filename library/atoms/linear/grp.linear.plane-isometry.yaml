@@ -1,0 +1,21 @@
+id: grp.linear.plane-isometry
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition (isometry of the plane; the sets $E_2$, $O_2$, $SO_2$, $\mathrm{Trans}_2$).** An *isometry* of the plane, or rigid motion, is a map $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ with
+
+  $$d(f(x), f(y)) = d(x, y) \qquad \text{for all } x, y \in \mathbb{R}^2 .$$
+
+  Every isometry is injective: if $f(x) = f(y)$ then $d(x, y) = d(f(x), f(y)) = 0$, so $x = y$. The identity map is an isometry, and the composite of two isometries is an isometry, since $d(f(g(x)), f(g(y))) = d(g(x), g(y)) = d(x, y)$. Every translation $t_a$ is an isometry, because $(x + a) - (y + a) = x - y$.
+
+  Write $E_2$ for the set of all isometries of the plane, $O_2$ for the set of isometries $f$ with $f(0) = 0$, $\mathrm{Trans}_2 = \lbrace t_a : a \in \mathbb{R}^2 \rbrace$ for the set of translations, and $SO_2 = \lbrace \mathrm{Rot}(\theta) : \theta \in \mathbb{R} \rbrace$ for the set of rotations about $0$. The sets $\mathrm{Trans}_2$ and $O_2$ have only the identity in common, because $t_a(0) = a$, which is $0$ only for $a = 0$.
+
+  At this stage $E_2$ is only a set of maps that contains the identity and is closed under composition. An isometry is not yet known to be surjective, so it is not yet known to have an inverse map, let alone one in $E_2$. (For maps of other spaces, preserving distance does not force surjectivity: $n \mapsto n + 1$ preserves the distance $|m - n|$ on the set of natural numbers and misses $0$.) That $E_2$ is a group, with $\mathrm{Trans}_2$ and $O_2$ as subgroups, is part of [[grp.linear.euclidean-group-decomposition]]. That $SO_2 \subseteq O_2$ is part of [[grp.linear.o2-rotations-and-reflections]].
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 110
+  last: 120
+references:
+- grp.linear.euclidean-group-decomposition
+- grp.linear.o2-rotations-and-reflections

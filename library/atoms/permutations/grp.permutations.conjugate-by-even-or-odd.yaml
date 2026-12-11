@@ -1,0 +1,17 @@
+id: grp.permutations.conjugate-by-even-or-odd
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (conjugate by an even or an odd permutation; classes of $S_n$ inside $A_n$).** Let $n \ge 1$ and $x, y \in S_n$.
+
+  - $y$ is *conjugate to $x$ by an even permutation* if $y = g x g^{-1}$ for some even $g$, and *by an odd permutation* if $y = g x g^{-1}$ for some odd $g$. Being conjugate by an even permutation is the same as being conjugate by an element of $A_n$.
+  - For $x \in A_n$, the *$A_n$-class* of $x$ is its conjugacy class in the group $A_n$, the set $\lbrace g x g^{-1} : g \in A_n \rbrace$, and the *$S_n$-class* of $x$ is its conjugacy class in $S_n$.
+  - $x$ *commutes with an odd permutation* if $t x = x t$ for some odd $t \in S_n$; that is, $C_{S_n}(x) \not\le A_n$.
+  - Let $K$ be a conjugacy class of $S_n$. Its elements all have the same sign, because $\operatorname{sgn}(g x g^{-1}) = \operatorname{sgn}(g)\operatorname{sgn}(x)\operatorname{sgn}(g)^{-1} = \operatorname{sgn}(x)$ ([[grp.permutations.sign]]). So either $K \subseteq A_n$ or $K$ contains no even permutation; $K \subseteq A_n$ as soon as $K$ contains one even permutation. If $K \subseteq A_n$, the $A_n$-class of each $x \in K$ lies inside $K$, since an element of $A_n$ is an element of $S_n$; so $K$ is a disjoint union of $A_n$-classes. $K$ *splits in $A_n$* if it is the union of more than one $A_n$-class.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 136
+  last: 143
+references:
+- grp.permutations.sign

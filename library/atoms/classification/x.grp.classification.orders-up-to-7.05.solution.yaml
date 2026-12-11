@@ -1,0 +1,40 @@
+id: x.grp.classification.orders-up-to-7.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) We show more: a non-abelian group has at least five elements. Suppose $x, y \in G$ do not commute. Then the five elements $e, x, y, xy, yx$ are distinct.
+
+  - $x \ne e$ and $y \ne e$, since $e$ commutes with everything; and $x \ne y$, since an element commutes with itself.
+  - $xy \ne yx$ by assumption.
+  - $xy \ne e$, since otherwise $y = x^{-1}$, which commutes with $x$. Likewise $yx \ne e$.
+  - $xy \ne x$, since otherwise $y = e$; and $xy \ne y$, since otherwise $x = e$. Likewise $yx \ne x$ and $yx \ne y$.
+
+  So a group of order $4$ cannot contain two non-commuting elements. $\blacksquare$
+
+  Since a group of order $5$ is cyclic, this also shows that a non-abelian group has at least six elements.
+
+  (b) Let $|G| = 4$; by (a) it is abelian. If it has an element of order $4$, it is cyclic, so $G \cong C_4$. Otherwise every element other than $e$ has order $2$ (orders divide $4$). Choose distinct $x, y \ne e$ and let $H = \langle x \rangle = \lbrace e, x \rbrace$ and $K = \langle y \rangle = \lbrace e, y \rbrace$. Both are normal, since $G$ is abelian. $H \cap K = \lbrace e \rbrace$ since $x \ne y$. And $HK$ contains $e, x, y, xy$, which are four distinct elements ($xy$ is not $e$, $x$ or $y$, for the reasons in (a)), so $HK = G$. Hence $G$ is the internal direct product of $H$ and $K$ ([[grp.products.internal-direct-product]]), and $G \cong C_2 \times C_2 = V_4$. The two groups are different because $C_4$ has an element of order $4$ and $V_4$ does not. $\blacksquare$
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 496
+  last: 520
+solves: x.grp.classification.orders-up-to-7.05
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]] in (b). Part (a) uses none from the registry: it
+    counts the elements that two non-commuting elements force to exist.'
+references:
+- grp.classification.order-12
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]] in (b). Part (a) uses none from the registry: it counts
+    the elements that two non-commuting elements force to exist.'
+  related_uses:
+  - Part (a) is the case $p = 2$ of [[grp.pgroups.order-p-squared]], proved there through the centre.
+    Recognising a direct product from two normal subgroups is the step that identifies $C_3 \times C_2
+    \times C_2$ among the groups of order $12$ ([[grp.classification.order-12]]) and splits off factors
+    in [[grp.products.internal-direct-product]].

@@ -1,0 +1,32 @@
+id: grp.permutations.cycle-as-transpositions.proof-follow-each-point
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that a cycle is a product of transpositions: follow each point.**
+
+  *Idea.* Two permutations are equal when they agree at every point, and in a product of transpositions a point can be followed through the factors from right to left.
+
+  *The first formula.* Let $\pi = (a_1\,a_k)(a_1\,a_{k-1})\cdots(a_1\,a_2)$; the factor $(a_1\,a_2)$ acts first. A point outside $\lbrace a_1, \dots, a_k \rbrace$ is fixed by every factor, so by $\pi$, as by the cycle. Take $a_i$ with $2 \le i \le k-1$. The factors to the right of $(a_1\,a_i)$ fix $a_i$, the factor $(a_1\,a_i)$ sends it to $a_1$, the next factor, $(a_1\,a_{i+1})$, sends $a_1$ to $a_{i+1}$, and the factors further left fix $a_{i+1}$. So $\pi(a_i) = a_{i+1}$. The point $a_k$ is fixed by every factor except the last one applied, $(a_1\,a_k)$, so $\pi(a_k) = a_1$. Finally $a_1$ is sent to $a_2$ by $(a_1\,a_2)$, and $a_2$ is fixed by all the other factors, so $\pi(a_1) = a_2$. Thus $\pi$ agrees with $(a_1\,a_2\,\cdots\,a_k)$ at every point.
+
+  *The second formula.* Let $\pi' = (a_1\,a_2)(a_2\,a_3)\cdots(a_{k-1}\,a_k)$; the factor $(a_{k-1}\,a_k)$ acts first. For $1 \le i \le k-1$, the factors to the right of $(a_i\,a_{i+1})$ do not involve $a_i$, that factor sends $a_i$ to $a_{i+1}$, and the factors to its left do not involve $a_{i+1}$; so $\pi'(a_i) = a_{i+1}$. The point $a_k$ is moved by $(a_{k-1}\,a_k)$ to $a_{k-1}$, then by $(a_{k-2}\,a_{k-1})$ to $a_{k-2}$, and so on down to $a_1$; so $\pi'(a_k) = a_1$. Other points are fixed by every factor.
+
+  *The consequence.* Let $n \ge 1$ and $\sigma \in S_n$. If $\sigma = e$, then $\sigma$ is the empty product, of $0$ transpositions, and $0 = n - n = n - c(e)$; when $n \ge 2$ it is also $(1\,2)(1\,2)$. Otherwise write $\sigma$ as the product of its disjoint cycles of length at least $2$ ([[grp.permutations.cycle-decomposition]]), with lengths $k_1, \dots, k_r$, and replace each cycle by $k_j - 1$ transpositions as above. Every point of $\lbrace 1, \dots, n \rbrace$ lies in exactly one cycle of $\sigma$, fixed points included, so the lengths of all $c(\sigma)$ cycles add up to $n$, and $\sum_j (k_j - 1)$, a sum to which each fixed point would contribute $1 - 1 = 0$, equals $n - c(\sigma)$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 170
+  last: 183
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.cycle-decomposition]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.cycle-decomposition]].'
+legacy_target: grp.permutations.cycle-as-transpositions
+references:
+- grp.permutations.cycle
+- grp.permutations.cycle-decomposition
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle]], [[grp.permutations.cycle-decomposition]].'
+  packaging:
+  - 'Direct: a check at every point.'

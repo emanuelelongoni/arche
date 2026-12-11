@@ -1,0 +1,19 @@
+id: grp.zoo.eg-quotient-by-the-half-turn
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (the quotient by the half turn, coset by coset).** Let $N = \langle r^2 \rangle = \lbrace e, r^2 \rbrace$.
+
+  *$N$ is normal.* It is enough to check that conjugating $r^2$ by each generator gives an element of $N$, because conjugation by a product is a composite of conjugations and conjugation by $g^{-1}$ undoes conjugation by $g$. Conjugating by $r$: $r r^2 r^{-1} = r^2$. Conjugating by $s$: $s r^2 s^{-1} = (s r s^{-1})^2 = r^{-2} = r^2$. So $g r^2 g^{-1} = r^2$ for all $g$, and $N$ is normal (indeed central).
+
+  *The cosets.* $N = \lbrace e, r^2 \rbrace$, $sN = \lbrace s, s r^2 \rbrace$, $rN = \lbrace r, r^3 \rbrace$, $srN = \lbrace sr, s r^3 \rbrace$. These are four disjoint sets of two elements covering the eight elements of $D_4$ (in the notation of the table, $s r^2 = r^2 s$, $sr = r^3 s$ and $s r^3 = rs$).
+
+  *The quotient.* Multiply cosets by representatives: $(sN)^2 = s^2 N = N$, $(rN)^2 = r^2 N = N$, $(srN)^2 = (sr)^2 N = N$ because $sr$ is a reflection. So every element of $D_4 / N$ other than the identity $N$ has order $2$. A group of order $4$ with this property is the Klein four-group $V_4$ ([[grp.zoo.v4]]). Its multiplication table is that of $V_4$: for instance $(sN)(rN) = srN$, and $(rN)(sN) = rsN = s r^3 N = srN$ too, because $r^3 = r \cdot r^2$ and $r^2 \in N$ is central. In $D_4$ the elements $s$ and $r$ do not commute; in the quotient their images do. This is part 1 of [[grp.zoo.d4-quotient-by-centre]], computed by hand.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 420
+  last: 428
+references:
+- grp.zoo.d4-quotient-by-centre
+- grp.zoo.v4

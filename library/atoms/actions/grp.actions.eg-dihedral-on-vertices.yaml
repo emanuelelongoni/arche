@@ -1,0 +1,16 @@
+id: grp.actions.eg-dihedral-on-vertices
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (a dihedral group on the vertices of a polygon).** Let $n \ge 3$ and label the vertices of a regular $n$-gon $1, 2, \dots, n$ anticlockwise. Each of the $2n$ symmetries in $D_n$ permutes the vertices, and composing symmetries composes the permutations, so this is an action of $D_n$ on the set of $n$ vertices. Let $r$ be the rotation through $2\pi/n$ anticlockwise and $s$ the reflection in the line through vertex $1$ and the centre. Reading vertex labels modulo $n$ (in the range $1$ to $n$), $r^a$ sends vertex $i$ to $i + a$, and $r^a s$ sends vertex $i$ to $2 - i + a$.
+
+  *Faithful.* The $2n$ elements $r^a$ and $r^a s$, for $0 \le a < n$, give $2n$ different permutations. Two rotations $r^a, r^b$ with $a \ne b$ send vertex $1$ to different places, and so do $r^a s$ and $r^b s$. A rotation $r^a$ and a reflection $r^b s$ that agree at vertex $1$ have $b = a$, and then they send vertex $2$ to $2 + a$ and to $a$, which differ because $n \ge 3$. So the permutation representation $D_n \to S_n$ is injective, and by [[grp.actions.quotient-acts-faithfully]] $2n$ divides $n!$. For $n = 3$ the image has $6 = 3!$ elements, so $D_3$ acts as all of $S_3$. For $n \ge 4$, $2n < n!$, and the image is a proper subgroup of $S_n$.
+
+  *Fixed points.* A rotation $r^a$ with $0 < a < n$ moves every vertex. The reflection $r^a s$ fixes vertex $i$ exactly when $2 - i + a \equiv i$, that is $2i \equiv a + 2 \pmod n$. If $n$ is odd, $2$ is invertible modulo $n$ and there is exactly one solution: every reflection fixes exactly one vertex. If $n$ is even, there are two solutions when $a$ is even and none when $a$ is odd: half the reflections fix two opposite vertices and half fix none (they pass through midpoints of sides). Since $r$ moves every vertex, no vertex is fixed by all of $D_n$. So in this faithful action many elements other than $e$ fix a vertex.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 251
+  last: 257
+references:
+- grp.actions.quotient-acts-faithfully

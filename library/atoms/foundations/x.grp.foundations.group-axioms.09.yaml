@@ -1,0 +1,25 @@
+id: x.grp.foundations.group-axioms.09
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 9.** The following proof has exactly one wrong step. Find it, and show that the claim is false.
+
+  > *Claim.* For every $n \ge 2$ the non-zero classes $[1], [2], \dots, [n-1]$ of $\mathbb{Z}/n$ form a group under multiplication.
+  >
+  > (1) Multiplication of classes is associative and commutative, and $[1]$ is neutral for it, because these laws hold in the integers and pass to classes.
+  > (2) The class $[1]$ is non-zero, since $n \ge 2$.
+  > (3) If $[a]$ and $[b]$ are non-zero then so is $[a][b]$: if $n$ divided $ab$, it would divide $a$ or $b$.
+  > (4) So multiplication is a binary operation on the set $N$ of non-zero classes, and by (1) and (2) it is associative with neutral element $[1] \in N$.
+  > (5) Fix $[a] \in N$. The map $N \to N$, $[x] \mapsto [a][x]$, is defined by (3). It is injective: if $[ax] = [ay]$ then $[a][x - y] = [0]$, and since $[a] \ne [0]$, step (3) gives $[x - y] = [0]$, that is $[x] = [y]$.
+  > (6) An injective map from the finite set $N$ to itself is onto, so $[a][x] = [1]$ for some $[x] \in N$, and $[x][a] = [1]$ by commutativity.
+  > (7) So every element of $N$ has an inverse in $N$, and $N$ is a group.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 640
+  last: 665
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

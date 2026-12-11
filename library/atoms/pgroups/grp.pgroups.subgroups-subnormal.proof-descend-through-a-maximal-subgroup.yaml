@@ -1,0 +1,25 @@
+id: grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the theorem on chains: come down through a maximal subgroup.**
+
+  *Idea.* $H$ lies in a maximal subgroup $M$, which is normal of index $p$. Find the chain from $H$ to $M$ inside the smaller group $M$, and add $G$ on top.
+
+  We use strong induction on $n$, for all subgroups at once. If $H = G$ there is nothing to do. Otherwise, by part 1 of [[grp.pgroups.maximal-subgroups]], $H$ lies in a maximal subgroup $M$ of $G$, and by parts 2 and 3, $M$ is normal in $G$ of order $p^{n-1}$. The group $M$ is a $p$-group of smaller order containing $H$, so the induction hypothesis gives a chain $H = H_0 < H_1 < \cdots < H_{n-1-k} = M$ with $|H_i| = p^{k+i}$ and each term normal in the next. Put $H_{n-k} = G$; then $H_{n-k-1} = M$ is normal in $G$ with index $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 304
+  last: 315
+cited_uses:
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]].'
+legacy_target: grp.pgroups.subgroups-subnormal
+references:
+- grp.pgroups.maximal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]].'
+  packaging:
+  - Strong induction on $n$, building the chain from the top.

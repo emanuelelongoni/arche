@@ -1,0 +1,26 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $34$ subgroups. Seven of order $4$, one of them cyclic. Only the cyclic one, $\langle r^3 \rangle$, is normal. $9$ normal subgroups in all.
+
+  The divisors of $12$ are $1, 2, 3, 4, 6, 12$, so $\tau(12) = 6$ and $\sigma(12) = 28$, and there are $6 + 28 = 34$ subgroups by [[grp.zoo.dn-subgroup-count]]. A subgroup inside the rotations has order $12/d$, which is $4$ for $d = 3$: the cyclic group $\langle r^3 \rangle = \lbrace e, r^3, r^6, r^9 \rbrace$. A subgroup $H_{d,k}$ with reflections has order $24/d$, which is $4$ for $d = 6$: the six groups $\lbrace e, r^6, s r^k, s r^{k+6} \rbrace$ for $0 \le k < 6$, each with three elements of order $2$, so not cyclic. That is seven. By [[grp.zoo.dn-normal-subgroups]], $H_{d,k}$ is normal only for $d \le 2$, so none of the six is normal, while every subgroup of the rotations is. Normal subgroups: $\tau(12) + 3 = 9$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 513
+  last: 528
+solves: x.grp.zoo.dihedral-subgroups-and-centre.04
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.subgroup-lattice
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.dn-subgroup-count
+- grp.zoo.eg-subgroups-of-d4
+annotations:
+  technique_note:
+  - None from the registry. The answers are read off the subgroup theorem and the theorem on normal subgroups.
+  related_uses:
+  - '[[grp.zoo.eg-subgroups-of-d4]]; the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]);
+    [[grp.order.subgroup-lattice]].'

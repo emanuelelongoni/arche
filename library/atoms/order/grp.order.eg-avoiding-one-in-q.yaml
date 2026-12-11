@@ -1,0 +1,21 @@
+id: grp.order.eg-avoiding-one-in-q
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (a subgroup of $\mathbb{Q}$ maximal with respect to avoiding $1$).** Let $p$ be a prime and
+
+  $$A = \lbrace \tfrac{a}{b} : a, b \in \mathbb{Z},\ b \ge 1,\ p \mid a,\ p \nmid b \rbrace .$$
+
+  (If $q = a/b$ with $p \mid a$ and $p \nmid b$, then in lowest terms the numerator is still divisible by $p$ and the denominator is not, because cancelling divides by a common factor of $a$ and $b$, which is prime to $p$.) $A$ is a subgroup: $\tfrac{a}{b} - \tfrac{c}{d} = \tfrac{ad - cb}{bd}$, with $p \mid ad - cb$ and $p \nmid bd$. It does not contain $1$: $1 = a/b$ forces $a = b$, and $p$ cannot both divide and not divide it.
+
+  $A$ is maximal with respect to avoiding $1$. Let $K$ be a subgroup with $A \subsetneq K$ and $h \in K \setminus A$; write $h = a/b$ in lowest terms with $b \ge 1$, and $b = p^k b'$ with $p \nmid b'$. Then $h_1 = p^k h = a/b'$ lies in $K$, and $p \nmid a$: if $k \ge 1$ because $a/b$ is in lowest terms and $p \mid b$, and if $k = 0$ because $h \notin A$. As $p \nmid a$, there is an integer $u$ with $ua \equiv b' \pmod p$. Then $1 - u h_1 = \tfrac{b' - ua}{b'} \in A \subseteq K$, and $u h_1 \in K$, so $1 \in K$.
+
+  So $\mathbb{Q}$ has subgroups maximal with respect to avoiding $1$, although it has no maximal subgroup ([[grp.order.eg-groups-without-maximal-subgroups]]); [[grp.order.inductive-properties-of-subgroups]] (c) promised them, with no hypothesis on the group. $A$ is not a maximal subgroup: $A \subsetneq \mathbb{Z}_{(p)} \subsetneq \mathbb{Q}$, where $\mathbb{Z}_{(p)}$ is the subgroup of fractions whose lowest-terms denominator is prime to $p$; $1$ lies in the middle one and not in $A$, and $\tfrac{1}{p}$ lies in $\mathbb{Q}$ and not in $\mathbb{Z}_{(p)}$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 403
+  last: 413
+references:
+- grp.order.eg-groups-without-maximal-subgroups
+- grp.order.inductive-properties-of-subgroups

@@ -1,0 +1,32 @@
+id: x.grp.classification.orders-16-to-31-and-counting.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  Let $r$ be a prime dividing $n$ and $\varphi(n) = \prod_p p^{a_p - 1}(p - 1)$. Then $r$ divides one of the factors, so one of two cases holds.
+
+  *Case 1: $r$ divides some $p^{a_p - 1}$ with $a_p \ge 2$.* Then $p^2 \mid n$. Let $G = C_p \times C_{n/p}$, of order $n$ ([[grp.products.direct-product]]). Since $p \mid n/p$, every element $g$ of $G$ satisfies $g^{n/p} = e$: the first coordinate has order dividing $p$, which divides $n/p$, and the second has order dividing $n/p$. So no element has order $n$, and $G$ is not cyclic.
+
+  *Case 2: $r$ divides $p - 1$ for some prime $p \mid n$.* The units modulo $p$ form an abelian group of order $p - 1$, which $r$ divides, so it has an element $u$ of order $r$ by Cauchy's theorem ([[grp.actions.cauchy]]). The rule $b^j \mapsto (a^i \mapsto a^{i u^j})$ is a homomorphism from $C_r = \langle b \rangle$ to $\mathrm{Aut}(C_p)$, since $u^r \equiv 1$; let $S = C_p \rtimes C_r$ be the semidirect product ([[grp.products.semidirect-product]]). Then $b a b^{-1} = a^u \ne a$, so $S$ is not abelian, and it has order $pr$. Since $r \mid p - 1$, the primes $r$ and $p$ are different, and both divide $n$, so $pr \mid n$. Then $S \times C_{n/(pr)}$ has order $n$ and is not abelian, so it is not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 762
+  last: 779
+solves: x.grp.classification.orders-16-to-31-and-counting.13
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]].'
+references:
+- grp.actions.cauchy
+- grp.classification.cyclic-orders
+- grp.classification.eg-affine-model
+- grp.products.direct-product
+- grp.products.semidirect-product
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]].'
+  related_uses:
+  - This is the step from 1 to 2 of [[grp.classification.cyclic-orders]]. Case 2 at $n = pr$ is the construction
+    of the non-abelian group of order $pq$ in [[grp.classification.eg-affine-model]], and Exercise 4(b)
+    is an instance.

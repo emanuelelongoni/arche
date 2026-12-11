@@ -1,0 +1,51 @@
+id: grp.permutations.generators-of-sn.proof-split-each-cycle
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of parts (i) to (iii): split each cycle, then trade transpositions for others by conjugation.**
+
+  *Idea.* Every permutation is a product of cycles and every cycle is a product of transpositions. A smaller set then generates as soon as every transposition can be built from it, and conjugation builds new transpositions out of old ones.
+
+  *Part (i).* By [[grp.permutations.cycle-as-transpositions]], every element of $S_n$ is a product of transpositions, so it lies in the subgroup they generate ([[grp.foundations.generated-subgroup]]).
+
+  *Part (ii).* Let $H = \langle (1\,2), (1\,3), \dots, (1\,n) \rangle$. Take a transposition $(a\,b)$. If $1 \in \lbrace a, b \rbrace$ it is one of the generators. Otherwise $a$, $b$ and $1$ are distinct. Let $g = (1\,a)$. Since $g$ is its own inverse, [[grp.permutations.conjugation-relabels]] gives
+
+  $$(1\,a)(1\,b)(1\,a) = g\,(1\,b)\,g^{-1} = \big(g(1)\;\ g(b)\big) = (a\,b),$$
+
+  because $g$ sends $1$ to $a$ and fixes $b$. This is a product of elements of $H$, so $(a\,b) \in H$. Thus $H$ contains every transposition, and by part (i), $H = S_n$.
+
+  *Part (iii).* Let $K = \langle s_1, \dots, s_{n-1} \rangle$. We show $(1\,k) \in K$ for $2 \le k \le n$ by induction on $k$. For $k = 2$, $(1\,2) = s_1$. If $(1\,k) \in K$ and $k \le n - 1$, then $s_k = (k\;\,k{+}1)$ fixes $1$, because $k \ge 2$, and sends $k$ to $k+1$, so relabelling gives
+
+  $$s_k\,(1\,k)\,s_k = (1\;\,k{+}1),$$
+
+  a product of elements of $K$. So $K$ contains the whole set (ii), hence the subgroup it generates, which is $S_n$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 198
+  last: 219
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
+    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
+    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.permutations.cycle-as-transpositions
+  citation: '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
+    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
+    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.permutations.generators-of-sn
+references:
+- grp.foundations.generated-subgroup
+- grp.permutations.conjugation-relabels
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.cycle-decomposition
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
+    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct for (i) and (ii); induction on $k$ for (iii). Each part reaches the set before it.

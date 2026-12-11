@@ -1,0 +1,58 @@
+id: x.grp.foundations.group-axioms.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $1$, $2$, $3$ and $16$.
+
+  Three facts hold in every group, by multiplying on the left or on the right by an inverse and regrouping: if $xy = xz$ or $yx = zx$ then $y = z$; hence $xy = x$ forces $y = e$, and $xy = y$ forces $x = e$; and $xy = e$ forces $y = x^{-1}$, so each element has only one inverse. (Lesson 3 proves these as `grp.foundations.cancellation` and `grp.foundations.identity-and-inverse-unique`.) Since the identity of a group is unique, count the operations for each choice of identity and add.
+
+  *$n = 1$.* The only operation makes the set the trivial group: $1$.
+
+  *$n = 2$.* Fix the identity $e$ ($2$ ways) and call the other element $x$. Every product involving $e$ is forced. If $xx = x$ then $x = e$, which is false, so $xx = e$. One table for each choice, and it is a group, the table of $\mathbb{Z}/2$ after renaming. Total $2$.
+
+  *$n = 3$.* Fix the identity $e$ ($3$ ways); call the others $x, y$. $xx \ne x$. If $xx = e$, then $xy$ is not $e$ (that would make $y = x^{-1} = x$), not $x$ (that would make $y = e$) and not $y$ (that would make $x = e$), which is impossible. So $xx = y$, and by the same argument with $x$ and $y$ exchanged, $yy = x$. Then $xy$ is neither $x$ nor $y$, so $xy = e$, and likewise $yx = e$. One table for each choice of $e$; it is the table of $\mathbb{Z}/3$ under $e, x, y \mapsto [0], [1], [2]$, so it is a group by [[grp.foundations.transport-of-structure]]. Total $3$.
+
+  *$n = 4$.* Fix the identity $e$ ($4$ ways); the other three elements are not $e$.
+
+  Case 1: $uu = e$ for every element $u$. For two different non-identity elements $u, v$, the product $uv$ is not $e$ (that would make $v = u^{-1} = u$), not $u$ and not $v$; so it is the third non-identity element. Every entry is forced: one table. It is a group: rename $e$ and the other three elements as $\varnothing$, $\lbrace 1 \rbrace$, $\lbrace 2 \rbrace$, $\lbrace 1, 2 \rbrace$ in the subsets of a two-element set under symmetric difference ([[grp.foundations.eg-symmetric-difference]]), where every element is its own inverse and the symmetric difference of two different non-empty subsets is the third.
+
+  Case 2: some element $u$ has $uu \ne e$. Then $uu \ne u$, so $v = uu$ is a third element; call the fourth $w$. Now $uv$ is not $u$ and not $v$. If $uv = e$, then $v = u^{-1}$; then $uw$ is not $e$ (as $w \ne u^{-1}$), not $u$, not $w$, so $uw = v = uu$, and cancelling $u$ gives $w = u$, which is false. So $uv = w$. Then $uw$ is not $u$, not $w$, and not $v$ (since $uw = uu$ would give $w = u$), so $uw = e$. Writing $u^0 = e$, $u^1 = u$, $u^2 = v$, $u^3 = w$, this says $u^4 = e$, and every element is a power of $u$. By the laws of powers in a monoid (`grp.foundations.powers-in-a-monoid`), $u^i u^j = u^{i + j}$ with the exponent read mod $4$, so the whole table is that of $\mathbb{Z}/4$ under $u^i \mapsto [i]$, and it is a group by transport. In this table exactly one non-identity element squares to $e$, namely $v$ (since $vv = u^4 = e$, $uu = v$ and $ww = u^6 = u^2 = v$), and the table is determined by which element $v$ is: $vv = e$; the other two each square to $v$ and multiply to $e$; and $v$ times either of them is the other. Each of the $3$ choices of $v$ occurs (rename $\mathbb{Z}/4$ with $[2] \mapsto v$), and different choices give different tables. So Case 2 gives $3$ tables.
+
+  Total for each identity: $1 + 3 = 4$, so $4 \cdot 4 = 16$ in all.
+
+  *Predicting the answers.* Given one group operation on the set, every bijection of the set to itself carries it to a group operation, by transport; there are $n!$ bijections, and two of them give the same operation exactly when they differ by a bijection that preserves the operation, an automorphism ([[grp.homs.automorphism-group]]). So each kind of group contributes $n!$ divided by its number of automorphisms. Check: $n = 3$: $3!/2 = 3$; $n = 4$: $\mathbb{Z}/4$ contributes $24/2 = 12$ (the three non-identity elements found above give $4 \cdot 3 = 12$ tables) and the four-element group of Case 1 contributes $24/6 = 4$; $12 + 4 = 16$. For $n = 5$ every group is cyclic with $4$ automorphisms, which predicts $5!/4 = 30$; a computer count agrees.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 862
+  last: 893
+solves: x.grp.foundations.group-axioms.16
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]]
+    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from
+    addition mod $4$.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]]
+    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from
+    addition mod $4$.'
+references:
+- grp.actions.orbit-stabiliser
+- grp.classification.order-up-to-7
+- grp.foundations.eg-symmetric-difference
+- grp.foundations.transport-of-structure
+- grp.homs.automorphism-group
+- grp.zoo.cn
+- grp.zoo.v4
+- tech.look-at-the-smallest-case
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]]
+    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from
+    addition mod $4$.'
+  related_uses:
+  - 'The two tables of order $4$ are [[grp.zoo.v4]] and [[grp.zoo.cn]] with $n = 4$; that there are no
+    others is part of [[grp.classification.order-up-to-7]]. The count of structures as $n!$ over the number
+    of automorphisms is an orbit count: the symmetric group of the set acts on the group operations, and
+    [[grp.actions.orbit-stabiliser]] gives the size of each orbit.'

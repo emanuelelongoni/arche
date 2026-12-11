@@ -1,0 +1,18 @@
+id: grp.homs.order-iso-preserves-bounds
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (order isomorphisms carry meets and joins to meets and joins).** Let $P$ and $Q$ be partially ordered sets and $f : P \to Q$ an order isomorphism. Let $S \subseteq P$ and $u \in P$. Then $u$ is the supremum of $S$ in $P$ if and only if $f(u)$ is the supremum of $f(S)$ in $Q$, and the same holds for infima ([[grp.order.supremum]]).
+
+  Consequently, if $N \trianglelefteq G$ and $f : \operatorname{Sub}(G;N) \to \operatorname{Sub}(G')$ is a lattice isomorphism, then for every non-empty family $(H_i)_{i \in I}$ in $\operatorname{Sub}(G;N)$
+
+  $$f\Big(\bigcap_i H_i\Big) = \bigcap_i f(H_i), \qquad f\Big(\Big\langle \bigcup_i H_i \Big\rangle\Big) = \Big\langle \bigcup_i f(H_i) \Big\rangle ,$$
+
+  and $f(N) = \lbrace e' \rbrace$, $f(G) = G'$, where $e'$ is the identity of $G'$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 204
+  last: 212
+references:
+- grp.order.supremum

@@ -1,0 +1,22 @@
+id: grp.extensions.central-extension
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition (central extension).** An extension $E = (G, \iota, \pi)$ of $A$ by $Q$ is *central* if $\iota(A) \le Z(G)$.
+
+  1. In a central extension $A$ is abelian, since $\iota(A) \cong A$ is a subgroup of the abelian group $Z(G)$, and the action of $E$ on $A$ ([[grp.extensions.outer-action]], item 4) is trivial: $g\, \iota(a)\, g^{-1} = \iota(a)$ for all $g \in G$ and $a \in A$. Conversely, an extension with abelian kernel whose action is trivial is central, because then $g\, \iota(a)\, g^{-1} = \iota(\pi(g) \cdot a) = \iota(a)$ for every $g$. Equivalent extensions have the same action, so an extension equivalent to a central one is central.
+  2. So the central extensions of an abelian group $A$ by $Q$ are the extensions of $A$ by $Q$ whose action is trivial, and [[grp.extensions.factor-set]] gives a bijection from their equivalence classes onto $H^2(Q, A)$ for the trivial action ([[grp.extensions.two-cocycle]]). For the trivial action the formulas read
+
+     $$f(y, z) + f(x, yz) = f(x, y) + f(xy, z), \qquad (dc)(x, y) = c(x) + c(y) - c(xy), \qquad (a, x)(b, y) = \big(a + b + f(x, y),\ xy\big) .$$
+
+     In this lesson $H^2(Q, A)$ always means $H^2$ for the trivial action.
+  3. If $K \le Z(G)$, the inclusion of $K$ and the quotient map $G \to G/K$ make $G$ a central extension of $K$ by $G/K$. In particular every group is a central extension of $Z(G)$ by $G/Z(G)$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 128
+  last: 138
+references:
+- grp.extensions.factor-set
+- grp.extensions.outer-action
+- grp.extensions.two-cocycle

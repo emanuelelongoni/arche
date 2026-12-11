@@ -1,0 +1,49 @@
+id: x.grp.series.krull-remak-schmidt.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Write $\pi_i$ for the projection onto $H_i$. The centre of $G$ is $Z(G) = Z(H_1) \times \cdots \times Z(H_r)$ ([[grp.products.centre-of-product]]); in particular $Z(H_j) \le Z(G)$, and $\pi_j$ maps $Z(G)$ into $Z(H_j)$.
+
+  **(ii) implies (i).** Let $K_1, \dots, K_s$ be a Remak decomposition. By [[grp.series.remak-decompositions-and-central-automorphisms]], $s = r$ and, after renumbering, there is a central automorphism $\theta$ with $\theta(H_i) = K_i$ for all $i$. Write $\theta = \mathrm{id} + z$ with $z : G \to Z(G)$ a homomorphism ([[grp.series.central-automorphism]], part 1). Fix $i$. For $j \ne i$ the map $h \mapsto \pi_j(z(h))$ is a homomorphism $H_i \to Z(H_j)$, so it is trivial by (ii). Hence for $h \in H_i$ the central element $z(h)$ has component $e$ in every $H_j$ with $j \ne i$, that is, $z(h) \in H_i$. So $\theta(h) = h\, z(h) \in H_i$, and $K_i = \theta(H_i) \le H_i$.
+
+  This holds for every $i$. Now let $h \in H_i$ and write $h = k_1 \cdots k_r$ with $k_l \in K_l \le H_l$. This is also the expression of $h$ by components in $H_1 \times \cdots \times H_r$, and those components are $e$ except in place $i$. So $h = k_i \in K_i$. Hence $K_i = H_i$ for all $i$.
+
+  **(i) implies (ii), by contraposition.** Let $w : H_i \to Z(H_j)$ be a non-trivial homomorphism with $i \ne j$, and put $z = w \circ \pi_i : G \to Z(H_j) \le Z(G)$. Let $\theta = \mathrm{id} + z$, a central endomorphism of $G$. Since $z(G) \le H_j \le \ker \pi_i$, we have $z \circ z$ trivial. Let $\theta'(x) = x\, z(x)^{-1}$; it is the central endomorphism $\mathrm{id} + z'$ with $z'(x) = z(x)^{-1}$, a homomorphism because $Z(G)$ is abelian. Then
+
+  $$\theta(\theta'(x)) = x\, z(x)^{-1}\; z\big(x\, z(x)^{-1}\big) = x\, z(x)^{-1}\, z(x)\, z(z(x))^{-1} = x ,$$
+
+  and in the same way $\theta'(\theta(x)) = x$. So $\theta$ is an automorphism. By part 2 of [[grp.series.remak-decompositions-and-central-automorphisms]], $\theta(H_1), \dots, \theta(H_r)$ is a Remak decomposition. For $l \ne i$, $z$ is trivial on $H_l$ and $\theta(H_l) = H_l$. But $\theta(H_i) \ne H_i$: choose $h \in H_i$ with $w(h) \ne e$; then $\theta(h) = h\, w(h)$, and if this were in $H_i$ then $w(h) \in H_i \cap H_j = 1$. And $\theta(H_i) \ne H_l = \theta(H_l)$ for $l \ne i$ because $\theta$ is injective. So $\theta(H_i)$ is a member of the new decomposition that is not a member of the old one, and the two decompositions are different sets.
+
+  **Without chain conditions.** The second implication used none: the automorphism $\theta$ was written down with its inverse. The first used the theorem that two decompositions differ by a central automorphism, which is proved under both chain conditions.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 956
+  last: 986
+solves: x.grp.series.krull-remak-schmidt.11
+techniques:
+- atom: tech.homomorphisms-to-the-centre
+  citation: '[[tech.homomorphisms-to-the-centre]]: a central automorphism is studied through its homomorphism
+    $z$, and a new one is built from a homomorphism of one factor into the centre of another. [[tech.project-onto-a-factor]]:
+    $z$ is examined through its components $\pi_j \circ z$.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.homomorphisms-to-the-centre]]: a central automorphism is studied through its homomorphism
+    $z$, and a new one is built from a homomorphism of one factor into the centre of another. [[tech.project-onto-a-factor]]:
+    $z$ is examined through its components $\pi_j \circ z$.'
+references:
+- grp.products.central-automorphisms-of-product
+- grp.products.centre-of-product
+- grp.products.false-automorphisms-preserve-factors
+- grp.series.central-automorphism
+- grp.series.remak-decompositions-and-central-automorphisms
+- tech.homomorphisms-to-the-centre
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.homomorphisms-to-the-centre]]: a central automorphism is studied through its homomorphism
+    $z$, and a new one is built from a homomorphism of one factor into the centre of another. [[tech.project-onto-a-factor]]:
+    $z$ is examined through its components $\pi_j \circ z$.'
+  related_uses:
+  - '[[grp.products.central-automorphisms-of-product]] is the construction of the second half for two
+    factors; [[grp.products.false-automorphisms-preserve-factors]]; Exercise 12 applies the criterion
+    to abelian groups.'

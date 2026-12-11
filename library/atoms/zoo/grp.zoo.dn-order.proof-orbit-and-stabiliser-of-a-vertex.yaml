@@ -1,0 +1,42 @@
+id: grp.zoo.dn-order.proof-orbit-and-stabiliser-of-a-vertex
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of $|D_n| = 2n$: the orbit and the stabiliser of one vertex.**
+
+  *Idea.* The group moves vertex $0$ to all $n$ vertices, and only two symmetries leave vertex $0$ in place. This is [[tech.compute-order-by-orbit-and-stabiliser]].
+
+  $D_n$ acts on $V_n$. It is finite: by (F2) a symmetry is determined by the permutation it induces on $V_n$, and there are $n!$ permutations.
+
+  *Orbit.* $\rho^k(v_0) = v_k$, so the orbit of $v_0$ is all of $V_n$ and has $n$ points.
+
+  *Stabiliser.* Let $g$ be a symmetry with $g(v_0) = v_0$. By the paragraph on distances in Proof A, the vertices at distance $\delta$ from $v_0$ are exactly $v_1$ and $v_{-1}$, and these are two different points because $n \ge 3$. Since $g$ preserves distance, permutes the vertices and fixes $v_0$, it maps the set $\lbrace v_1, v_{-1} \rbrace$ to itself. If $g$ fixes both, it fixes the three points $v_0, v_1, v_{-1}$, which lie on a circle and so not on a line, and $g = e$ by (F2). If $g$ exchanges them, then $\sigma g$ fixes all three, because $\sigma$ fixes $v_0$ and exchanges $v_1$ and $v_{-1}$; so $\sigma g = e$ and $g = \sigma^{-1} = \sigma$. The stabiliser of $v_0$ is $\lbrace e, \sigma \rbrace$, and $\sigma \ne e$ because $\sigma$ moves $v_1$. It has order $2$.
+
+  By [[grp.actions.orbit-stabiliser-finite-count]], $|D_n| = n \cdot 2$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 286
+  last: 303
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]]; (F2); the definition [[grp.zoo.dn]]; the paragraph
+    on distances of [[grp.zoo.dn-order.proof-adjacent-vertices]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.actions.orbit-stabiliser]]; (F2); the definition [[grp.zoo.dn]]; the paragraph on distances
+    of [[grp.zoo.dn-order.proof-adjacent-vertices]].'
+- atom: grp.zoo.dn-order.proof-adjacent-vertices
+  citation: '[[grp.actions.orbit-stabiliser]]; (F2); the definition [[grp.zoo.dn]]; the paragraph on distances
+    of [[grp.zoo.dn-order.proof-adjacent-vertices]].'
+legacy_target: grp.zoo.dn-order
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.zoo.dn
+- grp.zoo.dn-order.proof-adjacent-vertices
+- tech.compute-order-by-orbit-and-stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]]; (F2); the definition [[grp.zoo.dn]]; the paragraph
+    on distances of [[grp.zoo.dn-order.proof-adjacent-vertices]].'
+  packaging:
+  - Direct.

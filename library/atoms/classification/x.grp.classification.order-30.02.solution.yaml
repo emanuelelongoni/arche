@@ -1,0 +1,41 @@
+id: x.grp.classification.order-30.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) $C_5 \times C_{10}$ has order $50$. For every element $(x, y)$, $(x, y)^{10} = (x^{10}, y^{10}) = (e, e)$, since the orders of $x$ and $y$ divide $5$ and $10$; so no element has order $25$. Its subgroup of index $2$, the set of elements of odd order, is $C_5 \times C_5$, which is not cyclic.
+
+  (b) In $D_{15}$, with rotation $r$ of order $15$ and reflection $s$, the elements of order $5$ are the rotations $r^{3i}$ with $i \not\equiv 0 \pmod 5$, and the involutions are the $15$ reflections $r^j s$. Conjugation by a reflection inverts every rotation: $(r^j s)\, r^k\, (r^j s)^{-1} = r^j r^{-k} r^{-j} = r^{-k}$. Since $r^{3i}$ has odd order, $r^{-3i} \ne r^{3i}$. So no involution of $D_{15}$ commutes with an element of order $5$. ($C_3 \times D_5$ is a second witness; in $C_{30}$ and $C_5 \times S_3$ the statement holds.)
+
+  A second route reads the answer from the table in [[grp.classification.eg-four-groups-of-order-30]]. In any group, an involution $b$ commutes with an element $x$ of order $5$ exactly when the group has an element of order $10$. If they commute, $bx$ has order $2 \cdot 5 = 10$, the two factors commuting and having coprime orders ([[grp.foundations.commuting-coprime-orders]]). Conversely, if $y$ has order $10$, then $y^5$ is an involution and $y^2$ has order $5$, and both are powers of $y$, so they commute. The table lists no element of order $10$ in $D_{15}$ or in $C_3 \times D_5$, and $4$ and $12$ of them in $C_{30}$ and $C_5 \times S_3$.
+
+  (c) By [[grp.classification.twice-odd-index-two]] a group of order $70 = 2 \cdot 35$ has a subgroup $K$ of order $35$, and $K$ is the set of elements of odd order; an element of order $35$ has odd order, so it lies in $K$. A group of order $35$ is cyclic ([[grp.sylow.order-pq]]: $5$ does not divide $7 - 1$). A cyclic group of order $35$ has exactly $\varphi(35) = \varphi(5)\,\varphi(7) = 4 \cdot 6 = 24$ elements of order $35$, the powers $a^i$ with $i$ coprime to $35$.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 405
+  last: 430
+solves: x.grp.classification.order-30.02
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.count-elements-by-order]], [[tech.compute-order-as-lcm]] (the second route of (b)).'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.compute-order-as-lcm]] (the second route of (b)).'
+references:
+- grp.classification.eg-four-groups-of-order-30
+- grp.classification.eg-table-up-to-15
+- grp.classification.twice-odd-index-two
+- grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.totient-sum
+- grp.sylow.order-pq
+- tech.compute-order-as-lcm
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.compute-order-as-lcm]] (the second route of (b)).'
+  related_uses:
+  - The same count of generators gives the rows of [[grp.classification.eg-table-up-to-15]]; it is the
+    start of [[grp.foundations.totient-sum]]. The order of a product of commuting elements of coprime
+    orders is also found in the models of [[grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model]].

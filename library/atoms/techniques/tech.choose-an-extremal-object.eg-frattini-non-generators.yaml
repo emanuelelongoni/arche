@@ -1,0 +1,19 @@
+id: tech.choose-an-extremal-object.eg-frattini-non-generators
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Non-generators.** *Serves* [[grp.nilpotent.frattini-subgroup]].
+
+  *Claim.* Let $G$ be a finite group and $\Phi(G)$ the intersection of its maximal subgroups ($\Phi(G) = G$ if there are none; [[grp.nilpotent.frattini-subgroup-definition]]). If $X \subseteq G$ and $x \in \Phi(G)$ and $\langle X, x \rangle = G$, then $\langle X \rangle = G$.
+
+  The statement mentions maximal subgroups only inside the definition of $\Phi(G)$. What it asks about is a set $X$, and the extremal object the proof needs, a maximal subgroup above $\langle X \rangle$, is named nowhere in it. Suppose $\langle X \rangle \ne G$. By the first step of Problem 2, the proper subgroups containing $\langle X \rangle$ have a member $M$ of largest order, and it is a maximal subgroup. As $x \in \Phi(G)$, also $x \in M$. So $\langle X, x \rangle \le M \ne G$, a contradiction. The move is used here only to obtain $M$, and its improvement step is that of Problem 2. The rest is a direct contradiction with the hypothesis: $x \in \Phi(G) \le M$ puts $\langle X, x \rangle$ inside $M \ne G$.
+
+  The converse holds too: if $x \notin M$ for some maximal subgroup $M$, then $\langle M, x \rangle = G$ while $\langle M \rangle = M \ne G$, so $x$ is not a non-generator. *In $D_4$.* The maximal subgroups are the three subgroups of order $4$: $\langle r \rangle$, $\lbrace e, s, r^2, r^2 s \rbrace$ and $\lbrace e, rs, r^2, r^3 s \rbrace$. They meet in $\Phi(D_4) = \langle r^2 \rangle$. So $\langle s, rs, r^2 \rangle = D_4$ allows $r^2$ to be dropped, and indeed $\langle s, rs \rangle$ contains $rs \cdot s = r$ and is $D_4$.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 170
+  last: 178
+references:
+- grp.nilpotent.frattini-subgroup
+- grp.nilpotent.frattini-subgroup-definition

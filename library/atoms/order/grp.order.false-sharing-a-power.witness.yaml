@@ -1,0 +1,17 @@
+id: grp.order.false-sharing-a-power.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $C_6 = \langle g \rangle$ with $x = g^3$ of order $2$, $y = g$ of order $6$ and $z = g^2$ of order $3$. Then $\langle x \rangle \cap \langle y \rangle = \langle g^3 \rangle$ and $\langle y \rangle \cap \langle z \rangle = \langle g^2 \rangle$ are not trivial, but $\langle x \rangle \cap \langle z \rangle = \lbrace e \rbrace$, since the two have orders $2$ and $3$.
+
+  *No smaller group works.* Suppose $x \sim y$ and $y \sim z$. If $|y|$ is a power of a prime $p$, the subgroups of $\langle y \rangle$ form a chain ([[grp.foundations.chain-of-subgroups-cyclic]]), so the two non-trivial subgroups $\langle x \rangle \cap \langle y \rangle$ and $\langle y \rangle \cap \langle z \rangle$ both contain the smallest non-trivial subgroup of $\langle y \rangle$, and so $\langle x \rangle \cap \langle z \rangle$ is not trivial. So a witness needs an element $y$ whose order has two different prime factors, hence $|y| \ge 6$ and the group has order at least $6$.
+
+  *Where the argument fails.* Transitivity: $x$ and $z$ each share a non-trivial part with $y$, but different parts, the subgroups of orders $2$ and $3$ of $\langle y \rangle$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 406
+  last: 416
+refutes: grp.order.false-sharing-a-power
+references:
+- grp.foundations.chain-of-subgroups-cyclic

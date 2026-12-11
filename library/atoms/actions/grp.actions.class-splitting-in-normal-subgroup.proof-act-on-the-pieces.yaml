@@ -1,0 +1,67 @@
+id: grp.actions.class-splitting-in-normal-subgroup.proof-act-on-the-pieces
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the general splitting theorem: let $G$ act on the pieces.**
+
+  *Idea.* Conjugating by an element of $G$ carries classes of $N$ to classes of $N$, because $N$ is normal. So $G$ permutes the pieces into which $\mathrm{cl}_G(x)$ breaks, transitively, and orbit–stabiliser counts them.
+
+  *Item 1.* For $g \in G$, $gxg^{-1} \in N$ because $N$ is normal, so $\mathrm{cl}_G(x) \subseteq N$. If $y \in \mathrm{cl}_G(x)$ and $n \in N$, then $n y n^{-1}$ is conjugate to $x$ in $G$, so it lies in $\mathrm{cl}_G(x)$. So the class $\mathrm{cl}_N(y)$ of each $y \in \mathrm{cl}_G(x)$ lies inside $\mathrm{cl}_G(x)$, and $\mathrm{cl}_G(x)$ is the union of these classes of $N$.
+
+  *Item 2.* Let $g \in G$ and $y = gxg^{-1}$. For $n \in N$,
+
+  $$g (n x n^{-1}) g^{-1} = (g n g^{-1})\, y\, (g n g^{-1})^{-1} .$$
+
+  As $n$ runs over $N$, the element $g n g^{-1}$ runs over $g N g^{-1} = N$, since $N$ is normal ([[grp.cosets.normal-subgroup]]). So $g\, \mathrm{cl}_N(x)\, g^{-1} = \mathrm{cl}_N(y)$, and the same holds with any element of $\mathrm{cl}_G(x)$ in place of $x$. Hence $g \cdot K = gKg^{-1}$ sends $\Pi$ to $\Pi$; $e \cdot K = K$ and $(gh) \cdot K = g \cdot (h \cdot K)$, so this is an action. It is transitive: every $K \in \Pi$ is $\mathrm{cl}_N(y)$ for some $y = gxg^{-1}$, and then $K = g \cdot \mathrm{cl}_N(x)$. The map $z \mapsto g z g^{-1}$ is a bijection of $G$ onto itself, so it carries $K$ bijectively onto $g \cdot K$; hence all members of $\Pi$ have the same size.
+
+  *Item 3.* Because $N$ is normal, the product of $N$ with any subgroup is a subgroup ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]), so $N\, C_G(x)$ is a subgroup. For $g \in G$:
+
+  $$g \cdot \mathrm{cl}_N(x) = \mathrm{cl}_N(x) \iff gxg^{-1} \in \mathrm{cl}_N(x) \iff gxg^{-1} = n x n^{-1} \text{ for some } n \in N \iff n^{-1} g \in C_G(x) \text{ for some } n \in N \iff g \in N\, C_G(x) .$$
+
+  The first equivalence holds because $g \cdot \mathrm{cl}_N(x) = \mathrm{cl}_N(gxg^{-1})$ by item 2, and two classes of $N$ are equal exactly when they share an element. The third holds because $gxg^{-1} = nxn^{-1}$ is the same as $(n^{-1}g)\, x\, (n^{-1}g)^{-1} = x$. So the stabiliser of $\mathrm{cl}_N(x)$ is $N\, C_G(x)$, and by [[grp.actions.orbit-stabiliser-index]] the orbit $\Pi$ has $[G : N\, C_G(x)]$ elements. If $[G:N]$ is finite, then from $N \le N\, C_G(x) \le G$ we get $[G:N] = [G : N\, C_G(x)]\,[N\, C_G(x) : N]$ ([[grp.cosets.index-multiplicative]]), so $|\Pi|$ divides $[G:N]$.
+
+  *Item 4.* $\mathrm{cl}_G(x)$ is the disjoint union of the $|\Pi|$ members of $\Pi$, each of size $|\mathrm{cl}_N(x)|$ by item 2. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 216
+  last: 239
+cited_uses:
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.actions.class-splitting-in-normal-subgroup
+references:
+- grp.actions.conjugacy-class
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.cosets.normal-subgroup
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-is-subgroup
+- tech.act-by-conjugation-on-elements
+- tech.frattini-argument
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct. Item 1 lets only $N$ act by conjugation on the class $\mathrm{cl}_G(x)$, an orbit of $G$ acting
+    on its elements, and finds that its orbits there are classes of $N$ ([[tech.act-by-conjugation-on-elements]],
+    [[tech.restrict-the-action-to-a-subgroup]]). The third equivalence of item 3 corrects $g$ by an element
+    of $N$ so that it fixes $x$, which is the move of [[tech.frattini-argument]].

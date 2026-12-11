@@ -1,0 +1,49 @@
+id: grp.sylow.order-12.proof-act-on-four-sylows
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on order $12$: act on the four Sylow $3$-subgroups.**
+
+  *Idea.* Four Sylow $3$-subgroups are as many as the index allows, so each is its own normaliser; the action on them is then faithful, and a subgroup of order $12$ of $S_4$ is $A_4$.
+
+  *Part 2.* Suppose $n_3 \ne 1$. Since $n_3$ divides $4$ and is $1$ modulo $3$, $n_3 = 4$. Let $P$ be a Sylow $3$-subgroup; $[G : P] = 4 = n_3$, so $N_G(P) = P$ by [[grp.sylow.self-normalising-sylow]], and the same holds for every Sylow $3$-subgroup. Number the four Sylow $3$-subgroups $P_1, \dots, P_4$. Conjugation permutes them, which gives a homomorphism $\psi : G \to S_4$ whose kernel is $N_G(P_1) \cap \dots \cap N_G(P_4)$ ([[grp.sylow.sylow-count-factorial]]), that is $P_1 \cap \dots \cap P_4$. Two different subgroups of order $3$ meet in $\lbrace e \rbrace$ ([[grp.sylow.elements-of-order-p]], part 1), so the kernel is $\lbrace e \rbrace$ and $\psi$ is injective. Its image is a subgroup of $S_4$ of order $12$, that is of index $2$, and the only subgroup of index $2$ in $S_4$ is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]). So $\psi$ is an isomorphism from $G$ onto $A_4$.
+
+  *Part 1.* If $n_3 = 1$ there is nothing to prove. Otherwise $G \cong A_4$ by Part 2. In $A_4$ the identity and the three double transpositions form a subgroup $V$ of order $4$ which contains every element of $A_4$ of cycle type $2 + 2$, so it is normal, because conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). So $n_2(A_4) = 1$ and $n_2(G) = 1$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 368
+  last: 379
+cited_uses:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.unique-subgroup-of-index-two
+  citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.sylow.self-normalising-sylow
+  citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.sylow.sylow-count-factorial
+  citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+legacy_target: grp.sylow.order-12
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.unique-subgroup-of-index-two
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.self-normalising-sylow
+- grp.sylow.sylow-count-factorial
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+  packaging:
+  - 'Direct: a faithful action and a comparison of orders.'

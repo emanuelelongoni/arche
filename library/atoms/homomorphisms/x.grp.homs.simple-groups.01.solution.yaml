@@ -1,0 +1,35 @@
+id: x.grp.homs.simple-groups.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) False. (e) Only (a), which becomes true.
+
+  (a) The definition requires $G \ne \lbrace e \rbrace$.
+
+  (b) Let $|G| = p$, a prime. Then $G$ is not trivial, and by Lagrange's theorem a subgroup of $G$ has $1$ or $p$ elements ([[grp.cosets.prime-order-cyclic]]), so the only subgroups at all, normal or not, are $\lbrace e \rbrace$ and $G$.
+
+  (c) $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ has index $2$ in $S_3$, so it is normal ([[grp.cosets.index-two-normal]]), and it is neither $\lbrace e \rbrace$ nor $S_3$.
+
+  (d) $2\mathbb{Z}$ is a subgroup of an abelian group, so it is normal; it contains $2 \ne 0$ and does not contain $1$.
+
+  (e) Without "is not trivial", the trivial group qualifies, because its only normal subgroup is $\lbrace e \rbrace$, which is both "the trivial subgroup" and "the group itself". The answers to (b), (c) and (d) do not depend on that clause, since those groups are not trivial. The reasons Archē keeps the clause are given with [[grp.homs.simple-group]].
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 526
+  last: 555
+solves: x.grp.homs.simple-groups.01
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.prime-order-cyclic
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-group
+- grp.series.composition-series
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off the definition, using Lagrange's theorem in (b) and the
+    normality of a subgroup of index $2$ in (c).
+  related_uses:
+  - The convention matters in [[grp.homs.maximal-normal-subgroup]] and in the definition of a composition
+    series ([[grp.series.composition-series]]); the same convention keeps $1$ out of the primes.

@@ -1,0 +1,38 @@
+id: x.grp.products.semidirect-families.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  An internal direct product $S_n = N \times K$ requires $N \cap K = \lbrace e \rbrace$ ([[grp.products.internal-direct-product]]). We show that any two normal subgroups of $S_n$ other than $\lbrace e \rbrace$ have more than the identity in common, by listing the normal subgroups.
+
+  - $n = 2$: $S_2$ has order $2$; its only subgroups are $\lbrace e \rbrace$ and $S_2$, so there is no candidate.
+  - $n = 3$: a normal subgroup of order $2$ would be central (its one element other than $e$ is fixed by every conjugation), and $Z(S_3)$ is trivial ([[grp.permutations.centre-of-sn]]). The only subgroup of order $3$ is $A_3$. So the normal subgroups are $\lbrace e \rbrace$, $A_3$, $S_3$.
+  - $n = 4$: the normal subgroups are $\lbrace e \rbrace$, $V$, $A_4$, $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]).
+  - $n \ge 5$: the normal subgroups are $\lbrace e \rbrace$, $A_n$, $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]).
+
+  In every case the normal subgroups form a chain $\lbrace e \rbrace < \dots < S_n$: of any two, one contains the other. So if $N$ and $K$ are normal and neither is $\lbrace e \rbrace$, then $N \cap K$ is the smaller of the two, which is not $\lbrace e \rbrace$. Hence $S_n$ is not their internal direct product.
+
+  Consequently $S_n$ is not isomorphic to a direct product $G_1 \times G_2$ of two groups with more than one element each: such an isomorphism would carry $G_1 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times G_2$ to normal subgroups $N$, $K$ of $S_n$ as above ([[grp.products.factors-in-product]]). This includes the statement that $S_n \not\cong A_n \times C_2$ for $n \ge 3$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1056
+  last: 1078
+solves: x.grp.products.semidirect-families.14
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.permutations.centre-of-sn
+- grp.permutations.normal-subgroups-of-s4
+- grp.permutations.normal-subgroups-of-sn
+- grp.products.factors-in-product
+- grp.products.internal-direct-product
+- grp.products.q8-is-no-product
+- grp.products.sn-indecomposable
+annotations:
+  technique_note:
+  - None from the registry. The list of normal subgroups is consulted and found to be a chain.
+  related_uses:
+  - This is [[grp.products.sn-indecomposable]], which the mixed sheet of this cluster returns to. Cyclic
+    groups of prime power order also have their normal subgroups in a chain ([[grp.foundations.subgroups-of-cyclic]]).
+    In $Q_8$, all non-trivial normal subgroups contain the centre, which is enough to rule out a direct
+    product ([[grp.products.q8-is-no-product]]).

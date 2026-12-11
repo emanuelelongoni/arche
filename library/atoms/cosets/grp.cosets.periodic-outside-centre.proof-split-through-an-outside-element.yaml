@@ -1,0 +1,40 @@
+id: grp.cosets.periodic-outside-centre.proof-split-through-an-outside-element
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on orders outside the centre.**
+
+  *Idea.* A central element $z$ is the product of the two outside elements $zy$ and $y^{-1}$, and because $z$ is central these two commute; the order of a product of commuting elements of finite order is finite.
+
+  Write $Z = Z(G)$. If $zy$ were in $Z$, then $y = z^{-1}(zy)$ would be a product of two elements of the subgroup $Z$, so $y \in Z$, which is false. So $zy \notin Z$, and $y^{-1} \notin Z$ because $Z$ contains the inverse of each of its elements. The product $(zy)y^{-1}$ is $z$. The other product is $y^{-1}(zy) = y^{-1} y z = z$, using that $z$ commutes with $y$. So $zy$ and $y^{-1}$ commute.
+
+  *Part 1.* Let $l = \operatorname{lcm}(a, b)$. The element $y^{-1}$ has the same order $b$ as $y$. Since $zy$ and $y^{-1}$ commute, $z^l = ((zy)y^{-1})^l = (zy)^l (y^{-1})^l$ ([[grp.foundations.laws-of-exponents]]). Both factors are $e$, because $a$ and $b$ divide $l$. So $z^l = e$, and the order of $z$ divides $l$ ([[grp.foundations.order-of-element]]).
+
+  *Part 2.* Elements outside $Z$ have finite order by hypothesis. Let $z \in Z$. Since $Z \ne G$ there is some $y \notin Z$. Then $zy$ and $y$ lie outside $Z$, so they have finite orders, and by part 1 so does $z$.
+
+  *Part 3.* With $y$ as in part 2, $zy$ and $y^{-1}$ lie outside $Z$, so $(zy)^n = (y^{-1})^n = e$, and $z^n = (zy)^n (y^{-1})^n = e$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 300
+  last: 315
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.cosets.periodic-outside-centre
+references:
+- grp.cosets.centre
+- grp.cosets.false-periodic-outside-a-proper-subgroup
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct. The move (write an element of a proper subgroup as a product of two elements outside it) has
+    no entry in the technique registry yet; [[grp.cosets.false-periodic-outside-a-proper-subgroup]] shows
+    why the commuting of the two factors is the heart of it.

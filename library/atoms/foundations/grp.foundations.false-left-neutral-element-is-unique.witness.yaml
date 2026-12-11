@@ -1,0 +1,15 @@
+id: grp.foundations.false-left-neutral-element-is-unique.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  On any set $A$ with at least two elements let $a \ast b = b$. This operation is associative: $(a \ast b) \ast c = c$ and $a \ast (b \ast c) = b \ast c = c$. Every element $l$ is left neutral, since $l \ast b = b$. No element is right neutral: for $a \ne r$, $a \ast r = r \ne a$. Square-then-multiply on $\mathbb{Z}$ ([[grp.foundations.eg-square-then-multiply]]) is a non-associative witness with exactly two left neutral elements.
+
+  *Where the argument fails.* The proof of the proposition evaluates $l \ast r$ using that $l$ is neutral on the left and $r$ on the right. For two left neutral elements $l$ and $l'$ the product $l \ast l'$ equals $l'$, because $l$ is left neutral, but nothing evaluates it as $l$: that would need $l'$ to be neutral on the right. What survives is a consequence of the proposition: an operation with two different left neutral elements has no right neutral element at all.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 404
+  last: 412
+refutes: grp.foundations.false-left-neutral-element-is-unique
+references:
+- grp.foundations.eg-square-then-multiply

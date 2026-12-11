@@ -1,0 +1,22 @@
+id: x.grp.order.closure-operator.10
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 10.** Let $(f, g)$ be a Galois connection between posets $P$ and $Q$, and assume it is known that $f$ reverses order. Put in order the lines that prove $f(g(f(x))) = f(x)$ for $x \in P$. Two lines do not belong.
+
+  - A. The defining equivalence with $y = f(x)$, applied to $f(x) \le f(x)$, gives $x \le g(f(x))$.
+  - B. The same argument for the element $f(x)$ of $Q$, with the roles of $P$ and $Q$ exchanged, gives $f(x) \le f(g(f(x)))$.
+  - C. Applying the order-reversing map $f$ to the inequality $x \le g(f(x))$ gives $f(g(f(x))) \le f(x)$.
+  - D. By antisymmetry in $Q$, $f(g(f(x))) = f(x)$.
+  - E. Since $g \circ f$ is idempotent, $f \circ g \circ f = f$.
+  - F. Since $f$ is injective, $g(f(x)) = x$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 798
+  last: 820
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,32 @@
+id: x.grp.free.cyclic-reduction.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) False.
+
+  (a) $a$ and $b a b^{-1}$: [[grp.free.false-conjugates-have-equal-length]].
+
+  (b) The word is cyclically reduced (first letter $a$, last $b^{-1}$). A repeated block of length $4$ would be $t^2$ with $\ell(t) = 2$ or $t^4$ with $\ell(t) = 1$; the first would need the word to equal $abab$ and the second $a^4$. So it is its own primitive root, and by statement 2 of [[grp.free.roots-in-free-groups]] it is not a proper power.
+
+  (c) $vu = u^{-1} (uv)\, u$.
+
+  (d) $u = a^2$ and $v = a^3$ commute; neither is a power of the other, since $a^2 = (a^3)^i$ would give $2 = 3i$ (compare exponent sums) and $a^3 = (a^2)^i$ would give $3 = 2i$. What is true is [[grp.free.commuting-elements]]: both are powers of a third element.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 605
+  last: 631
+solves: x.grp.free.cyclic-reduction.04
+techniques: []
+references:
+- grp.free.commuting-elements
+- grp.free.false-conjugates-have-equal-length
+- grp.free.false-cyclically-reduced-conjugates-are-equal
+- grp.free.roots-in-free-groups
+annotations:
+  technique_note:
+  - None from the registry. Each part is settled by a witness or by one line of computation.
+  related_uses:
+  - Part (c) holds in every group and is used in [[grp.free.false-cyclically-reduced-conjugates-are-equal]];
+    part (b) is the first case of a theorem of Schützenberger that the commutator of two elements of a
+    free group that do not commute is never a proper power, which is not proved in this library.

@@ -1,0 +1,25 @@
+id: grp.zoo.index-two-subgroup-contains-squares.proof-two-cosets-only
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that a subgroup of index 2 contains every square.**
+
+  *Idea.* There are only two cosets, $H$ and its complement; if $g$ and $g^2$ were both outside $H$ they would be in the same coset, and cancelling $g$ would put $e$ outside $H$.
+
+  Let $g \in G$. If $g \in H$ then $g^2 \in H$, as $H$ is a subgroup. Suppose $g \notin H$. The left cosets of $H$ partition $G$ and there are two of them ([[grp.cosets.coset]]); they are $H$ and $gH$, so $gH$ is the complement of $H$. If $g^2 \notin H$, then $g^2 \in gH$, say $g^2 = gh$ with $h \in H$; cancelling $g$ on the left gives $g = h \in H$, a contradiction. So $g^2 \in H$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 274
+  last: 283
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]].'
+legacy_target: grp.zoo.index-two-subgroup-contains-squares
+references:
+- grp.cosets.coset
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]].'
+  packaging:
+  - Cases; the second case by contradiction.

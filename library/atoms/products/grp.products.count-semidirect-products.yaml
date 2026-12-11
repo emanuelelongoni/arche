@@ -1,0 +1,20 @@
+id: grp.products.count-semidirect-products
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (counting the semidirect products of $N$ by $H$).** Let $N$ and $H$ be groups. Consider the groups $N \rtimes_\varphi H$ for all $\varphi \in \operatorname{Hom}(H, \operatorname{Aut}(N))$, and the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on this set of homomorphisms from [[grp.products.equivalent-actions]].
+
+  1. Sending the orbit of $\varphi$ to the isomorphism class of $N \rtimes_\varphi H$ is a well-defined surjection from the set of orbits onto the set of isomorphism classes of these groups. So the number of isomorphism classes is at most the number of orbits.
+  2. If $N$ and $H$ are finite of coprime orders and $|H|$ is a prime power (or, more generally, the complements of $\widehat{N}$ are conjugate in each product), this surjection is a bijection: the number of isomorphism classes equals the number of orbits.
+  3. If $H$ is finite cyclic of order $m$, then $\varphi \mapsto \varphi(H)$ induces a bijection from the set of orbits to the set of conjugacy classes of cyclic subgroups of $\operatorname{Aut}(N)$ whose order divides $m$.
+
+  In part 1 the inequality can be strict ([[grp.products.false-isomorphic-forces-equivalent-actions]]: two orbits, one group). The count is of groups of the form $N \rtimes H$ for this $N$ and this $H$; a group may also be a semidirect product of other pairs, as $D_4$ is both $C_4 \rtimes C_2$ and $V_4 \rtimes C_2$ ([[grp.products.eg-d4-from-two-normal-factors]]).
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 248
+  last: 256
+references:
+- grp.products.eg-d4-from-two-normal-factors
+- grp.products.equivalent-actions
+- grp.products.false-isomorphic-forces-equivalent-actions

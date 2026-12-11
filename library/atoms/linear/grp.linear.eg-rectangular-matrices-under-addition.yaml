@@ -1,0 +1,13 @@
+id: grp.linear.eg-rectangular-matrices-under-addition
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (rectangular matrices under addition).** Let $M_{n \times m}(\mathbb{R})$ be the set of real matrices with $n$ rows and $m$ columns. Under entrywise addition it is a group: the sum of two such matrices is one, addition is associative, the zero matrix is the identity and $-A$ is the inverse of $A$. It is abelian, because addition of real numbers is commutative. Listing the entries row by row is a bijection to $\mathbb{R}^{nm}$ that turns addition of matrices into addition of vectors, so $M_{n \times m}(\mathbb{R}) \cong (\mathbb{R}^{nm}, +)$.
+
+  This group and $GL_n(\mathbb{R})$ are different groups on different sets. When $n \ne m$ two matrices in $M_{n \times m}(\mathbb{R})$ cannot even be multiplied. When $n = m$ the set $GL_n(\mathbb{R})$ sits inside $M_n(\mathbb{R})$, but it is not a subgroup of $(M_n(\mathbb{R}), +)$: it does not contain the zero matrix, the identity for addition, and it is not closed under addition, since $I + (-I) = 0$. The two operations on $M_n(\mathbb{R})$ have different identities ($0$ and $I$) and nothing to do with each other as groups.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 329
+  last: 333
+references: []

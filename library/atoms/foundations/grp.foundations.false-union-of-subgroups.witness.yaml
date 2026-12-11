@@ -1,0 +1,20 @@
+id: grp.foundations.false-union-of-subgroups.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $V_4 = \lbrace e, a, b, c \rbrace$ ([[grp.zoo.v4]]), the subgroups $\lbrace e, a \rbrace$ and $\lbrace e, b \rbrace$ have union $\lbrace e, a, b \rbrace$, which does not contain $ab = c$. In $S_3$, $\lbrace e, (1\,2) \rbrace \cup \lbrace e, (1\,3) \rbrace$ misses $(1\,2)(1\,3) = (1\,3\,2)$.
+
+  *$V_4$ is a smallest witness.* By [[grp.foundations.union-of-two-subgroups]], a witness needs two subgroups neither of which contains the other. In a group of order $1$ there is one subgroup. In a group $G$ of prime order $p$, every element $g \ne e$ has order dividing $p$ ([[grp.foundations.order-divides-group-order]]) and different from $1$, so $|g| = p$ and the $p$ powers of $g$ are all of $G$ ([[grp.foundations.distinct-powers]]); so every subgroup other than $\lbrace e \rbrace$ is $G$. So no group of order at most $3$ is a witness, and $V_4$, of order $4$, is one. The cyclic group of order $4$ is not: its subgroups $\lbrace e \rbrace \subset \lbrace e, a^2 \rbrace \subset \langle a \rangle$ form a chain.
+
+  *Where the argument fails.* For a chain, two elements of the union lie in one member. Here $a$ and $b$ lie in no common member, and their product escapes both.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 500
+  last: 510
+refutes: grp.foundations.false-union-of-subgroups
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.order-divides-group-order
+- grp.foundations.union-of-two-subgroups
+- grp.zoo.v4

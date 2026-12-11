@@ -1,0 +1,34 @@
+id: x.grp.solvable.closure-properties.13.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $|P_n| = 2^{2^n - 1}$. As in the false statement, $P_{n+1}$ has the normal subgroup $B = P_n P_n^\ast \cong P_n \times P_n$ of index $2$, so $|P_{n+1}| = 2 |P_n|^2$. If $|P_n| = 2^{2^n - 1}$ then $|P_{n+1}| = 2 \cdot 2^{2^{n+1} - 2} = 2^{2^{n+1} - 1}$, and $|P_1| = 2 = 2^{2^1 - 1}$. The first values are $2, 8, 128, 32768$.
+
+  (b) $\operatorname{dl}(P_n) = n$. The false statement proves $\operatorname{dl}(P_n) \ge n$. For the upper bound, $\operatorname{dl}(B) = \operatorname{dl}(P_n)$ by Proof A of [[grp.solvable.products-of-solvable-groups]], and $P_{n+1}/B$ has order $2$, so part 3 of [[grp.solvable.closure-properties]] gives $\operatorname{dl}(P_{n+1}) \le \operatorname{dl}(P_n) + 1$. By induction from $\operatorname{dl}(P_1) = 1$, $\operatorname{dl}(P_n) \le n$.
+
+  (c) The power of $2$ in $m!$ is $\lfloor m/2 \rfloor + \lfloor m/4 \rfloor + \dots$, since that sum counts each factor $2$ of each of $1, \dots, m$ once. For $m = 2^n$ it is $2^{n-1} + 2^{n-2} + \dots + 1 = 2^n - 1$. So $|P_n|$ is the largest power of $2$ dividing $|S_{2^n}|$, and $P_n$ is a Sylow $2$-subgroup of $S_{2^n}$ ([[grp.sylow.sylow-of-sn]]). Conclusion: a Sylow $2$-subgroup of $S_{2^n}$ has derived length exactly $n$, so the Sylow $2$-subgroups of symmetric groups have unbounded derived length, while each is solvable. (Every finite $p$-group is solvable, the planned `grp.solvable.p-groups-solvable`; this family shows there is no bound on the derived length.)
+
+  (d) Let $Q_1 = \langle (1\,2\,\cdots\,p) \rangle$ and build $Q_{n+1}$ from $p$ copies of $Q_n$ on $p$ blocks of $p^n$ points, together with a permutation $t$ of order $p$ moving each block to the next. The base $B \cong Q_n^p$ is normal of index $p$, so $|Q_{n+1}| = p |Q_n|^p$ and $|Q_n| = p^{(p^n - 1)/(p-1)}$, the largest power of $p$ dividing $(p^n)!$. For $a \in Q_n$ on the first block, $[a, t] = a \cdot t a^{-1} t^{-1}$, and $t a^{-1} t^{-1}$ lives on the second block, so the projection to the first block carries $Q_{n+1}'$ onto $Q_n$; the argument of (b) goes through unchanged and $\operatorname{dl}(Q_n) = n$. For $p = 3$, $n = 2$: order $81$ and derived length $2$.
+
+  *What else a reader might find.* $P_2 \cong D_4$, and $P_3$ is the group of symmetries of a binary tree with $8$ leaves; in general $P_n$ is the automorphism group of the complete binary tree of depth $n$, which explains the recursive construction.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 663
+  last: 689
+solves: x.grp.solvable.closure-properties.13
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.products.wreath-product
+- grp.solvable.closure-properties
+- grp.solvable.products-of-solvable-groups
+- grp.sylow.sylow-of-sn
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - The recursive construction is the wreath product ([[grp.products.wreath-product]]); the count of the
+    power of a prime in $m!$ is the one behind [[grp.sylow.sylow-of-sn]].

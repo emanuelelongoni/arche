@@ -1,0 +1,29 @@
+id: grp.series.chief-series
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (chief series, chief factors, $G$-isomorphism).**
+
+  - A *chief series* of $G$ is a normal series $G = G_0 > G_1 > \cdots > G_n = 1$ without repeated terms that has no proper refinement that is a normal series ([[grp.series.refinement]]). Its factors $G_i / G_{i+1}$ are the *chief factors of the series*, and $n$ is its length. The trivial group has exactly one chief series, of length $0$.
+  - A *chief factor* of $G$ is a pair of normal subgroups $K < H$ of $G$ such that no normal subgroup $X$ of $G$ satisfies $K < X < H$. It is written $H/K$, and the quotient group $H/K$ is meant when a chief factor is treated as a group. This agrees with part 2 of [[grp.series.special-cases-of-operators]].
+  - Let $K \le H$ be normal subgroups of $G$. Then $G$ *acts on $H/K$ by conjugation*: for $g \in G$ and $h \in H$,
+
+  $$g \cdot (hK) = (g h g^{-1}) K .$$
+
+    This is well defined, because $g (hk) g^{-1} = (g h g^{-1})(g k g^{-1})$ and $g k g^{-1} \in K$ for $k \in K$; and for each $g$ the map $hK \mapsto g \cdot (hK)$ is an automorphism of the group $H/K$, with inverse given by $g^{-1}$.
+  - Let $K \le H$ and $K' \le H'$ be normal subgroups of $G$. A *$G$-isomorphism* from $H/K$ to $H'/K'$ is an isomorphism of groups $\varphi : H/K \to H'/K'$ with $\varphi(g \cdot x) = g \cdot \varphi(x)$ for all $g \in G$ and $x \in H/K$. If one exists we write $H/K \cong_G H'/K'$. This is a $W$-isomorphism in the sense of [[grp.series.operator-group]] for $W = G$ acting by conjugation, so $\cong_G$ is an equivalence relation: inverses and composites of $G$-isomorphisms are $G$-isomorphisms.
+  - Two normal series of $G$ of the same length $n$ are *$G$-equivalent* if there is a bijection $\sigma$ of $\lbrace 0, \dots, n - 1 \rbrace$ with $G_i / G_{i+1} \cong_G H_{\sigma(i)} / H_{\sigma(i)+1}$ for every $i$.
+  - If $G$ has a chief series, its *chief length* is the length of any chief series of $G$; by [[grp.series.chief-jordan-holder]] all have the same length.
+
+  Three things in the definition are easy to lose. The subgroups that may be inserted must be normal in $G$, not only in the term above. A chief factor is a pair $K < H$, and remembers the action of $G$; two chief factors can be isomorphic as groups without being $G$-isomorphic ([[grp.series.false-isomorphic-chief-factors-are-g-isomorphic]]). And the minimal normal subgroups of $G$ are exactly the chief factors $N/1$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 194
+  last: 209
+references:
+- grp.series.chief-jordan-holder
+- grp.series.false-isomorphic-chief-factors-are-g-isomorphic
+- grp.series.operator-group
+- grp.series.refinement
+- grp.series.special-cases-of-operators

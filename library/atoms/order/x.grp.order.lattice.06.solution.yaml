@@ -1,0 +1,38 @@
+id: x.grp.order.lattice.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) In $V_4$: $x = \langle a \rangle$, $y = \langle b \rangle$, $z = \langle ab \rangle$, for both. In $S_3$: $x = T_{12}$, $y = T_{13}$, $z = T_{23}$, for both. (b) See below. (c) $x = \langle s \rangle$, $y = \langle rs \rangle$, $z = \langle s, r^2 \rangle$.
+
+  (a) Any two of the three subgroups of order $2$ of $V_4$ meet in $\lbrace e \rbrace$ and generate $V_4$. So with $x = \langle a \rangle$, $y = \langle b \rangle$, $z = \langle ab \rangle$:
+
+  $$(x \wedge y) \vee (x \wedge z) = \lbrace e \rbrace \vee \lbrace e \rbrace = \lbrace e \rbrace , \qquad x \wedge (y \vee z) = x \wedge V_4 = x ,$$
+
+  $$x \vee (y \wedge z) = x \vee \lbrace e \rbrace = x , \qquad (x \vee y) \wedge (x \vee z) = V_4 \wedge V_4 = V_4 .$$
+
+  In $S_3$ any two of $T_{12}, T_{13}, T_{23}$ meet in $\lbrace e \rbrace$ and generate $S_3$, by the pair, and the same four computations hold with $V_4$ replaced by $S_3$. In each case the left side lies below the right side, as [[grp.order.lattice-inequalities]] requires, and here strictly below.
+
+  (b) Let $x \le z$. If $x = z$, then $x \vee (y \wedge x) = x$ and $(x \vee y) \wedge x = x$, by absorption. If $x$ is the least element $\lbrace e \rbrace$, both sides are $y \wedge z$. If $z$ is the greatest element $G$, both sides are $x \vee y$. The remaining case is $\lbrace e \rbrace < x < z < G$, a chain of four distinct subgroups. In $V_4$ and $S_3$ there is none: every subgroup other than $\lbrace e \rbrace$ and $G$ has prime order, so it contains no subgroup other than $\lbrace e \rbrace$ and itself (Lagrange's theorem), and two such subgroups cannot satisfy $x < z$. So the two sides are always equal.
+
+  (c) $y \wedge z = \langle rs \rangle \cap \lbrace e, r^2, s, r^2 s \rbrace = \lbrace e \rbrace$, so the left side is $x \vee \lbrace e \rbrace = \langle s \rangle$. And $x \vee y = D_4$ by Exercise 1(a), so the right side is $D_4 \wedge z = z$, which has four elements.
+
+  The case analysis in (b) proves more: the modular law holds in every lattice with a least and a greatest element and no chain of four elements; the first lattice where it can fail has a chain $0 < x < z < 1$ and a fifth element $y$, as in (c).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 646
+  last: 677
+solves: x.grp.order.lattice.06
+techniques: []
+references:
+- grp.order.false-abelian-subgroup-lattice-distributive
+- grp.order.false-subgroup-lattice-modular
+- grp.order.lattice-inequalities
+- grp.order.modular-lattice
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (c) compute meets and joins; part (b) is a case split on where
+    $x$ and $z$ sit.
+  related_uses:
+  - '[[grp.order.false-subgroup-lattice-modular]] is the triple of (c); [[grp.order.false-abelian-subgroup-lattice-distributive]]
+    is the triple of (a) in $V_4$; [[grp.order.modular-lattice]].'

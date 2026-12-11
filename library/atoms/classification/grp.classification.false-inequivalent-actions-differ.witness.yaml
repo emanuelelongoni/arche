@@ -1,0 +1,16 @@
+id: grp.classification.false-inequivalent-actions-differ.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $N = D_4$, with rotation $r$ and reflection $s$, and $H = \langle h \rangle \cong C_2$. Let $\varphi$ be trivial and let $\psi(h)$ be conjugation by $s$, $n \mapsto s n s^{-1}$, which is an automorphism of order $2$ (it sends $r$ to $r^{-1}$). They are not equivalent: $\mathrm{Aut}(C_2)$ is trivial, so $(\ast)$ would say $\psi(h) = \alpha \circ \mathrm{id} \circ \alpha^{-1} = \mathrm{id}$, which is false. Yet the map $f(n, h^j) = (n s^j, h^j)$ is an isomorphism from $N \rtimes_\psi H$ to $N \times H$: with $j, k \in \lbrace 0, 1 \rbrace$,
+  $$f\big((n, h^j)(n', h^k)\big) = f\big(n s^j n' s^{-j},\ h^{j+k}\big) = \big(n s^j n' s^{k},\ h^{j+k}\big) = f(n, h^j)\, f(n', h^k),$$
+  using $s^{-j} s^{j+k} = s^k$, and $f$ is a bijection with inverse $(m, h^j) \mapsto (m s^{-j}, h^j)$. Both groups are $D_4 \times C_2$.
+
+  *Where the argument fails.* The proof needs the image of $\lbrace (e, h^j) \rbrace$ to be conjugate to the complement $\lbrace (e, h^j) \rbrace$ of the other group. Here $|N| = 8$ and $|H| = 2$ are powers of the same prime, the complement is not a Sylow subgroup, and Sylow's theorem gives nothing: $f$ sends the complement to $\lbrace (e, e), (s, h) \rbrace$, which is not conjugate in $D_4 \times C_2$ to $\lbrace (e, e), (e, h) \rbrace$, as $(e, h)$ is central and $(s, h)$ is not.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 540
+  last: 550
+refutes: grp.classification.false-inequivalent-actions-differ
+references: []

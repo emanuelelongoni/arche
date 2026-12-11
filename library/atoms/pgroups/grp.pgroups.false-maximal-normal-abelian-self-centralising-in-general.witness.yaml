@@ -1,0 +1,15 @@
+id: grp.pgroups.false-maximal-normal-abelian-self-centralising-in-general.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $G = SL_2(\mathbb{F}_3)$, of order $24$ ([[grp.zoo.sl2-f3]]). Its normal subgroups are $1$, the centre $Z = \lbrace \pm I \rbrace$, a normal subgroup isomorphic to $Q_8$, and $G$. The only abelian ones are $1$ and $Z$, so $Z$ is the only maximal normal abelian subgroup. Its centraliser is all of $G$.
+
+  *Where the argument fails.* In the proof of statement 1, $C_G(Z)/Z = G/Z$ is a non-trivial normal subgroup of $G/Z$, but $G/Z$ (which is isomorphic to $A_4$) has trivial centre. So there is no central element $xZ$ to adjoin, and the main theorem, applied to the quotient, is exactly the step that is missing.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 407
+  last: 415
+refutes: grp.pgroups.false-maximal-normal-abelian-self-centralising-in-general
+references:
+- grp.zoo.sl2-f3

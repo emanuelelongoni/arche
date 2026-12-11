@@ -1,0 +1,49 @@
+id: x.grp.abelian.primary-decomposition.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $p_1, \dots, p_m$ be the primes dividing $|G|$.
+
+  *Each $G_p$ is normal.* Conjugation preserves the order of an element, so $g G_p g^{-1} \subseteq G_p$ for every $g \in G$.
+
+  *Elements of different $G_p$ commute.* Let $p \ne r$, $x \in G_p$ and $y \in G_r$. An element of $G_p \cap G_r$ has order a power of $p$ and a power of $r$, so it is $e$. The commutator $x y x^{-1} y^{-1}$ equals $(x y x^{-1}) y^{-1}$, a product of two elements of the normal subgroup $G_r$, and equals $x (y x^{-1} y^{-1})$, a product of two elements of the normal subgroup $G_p$. So it lies in $G_p \cap G_r = \lbrace e \rbrace$, and $xy = yx$.
+
+  *The multiplication map is a homomorphism.* Let $\mu : G_{p_1} \times \cdots \times G_{p_m} \to G$, $(g_1, \dots, g_m) \mapsto g_1 \cdots g_m$. Since elements of different factors commute, $(g_1 \cdots g_m)(h_1 \cdots h_m) = (g_1 h_1) \cdots (g_m h_m)$, so $\mu$ is a homomorphism.
+
+  *$\mu$ is injective.* If $g_1 \cdots g_m = e$ with $g_i \in G_{p_i}$, the $g_i$ commute and have pairwise coprime orders, so the order of their product is $|g_1| \cdots |g_m|$ ([[grp.foundations.commuting-coprime-orders]], applied $m - 1$ times). That order is $1$, so every $g_i = e$.
+
+  *$\mu$ is onto.* Let $g \in G$, of order $k = r_1^{f_1} \cdots r_s^{f_s}$. The cyclic group $\langle g \rangle$ is abelian and every element of it has order dividing $k$, so the computation of [[grp.abelian.primary-decomposition.proof-bezout-idempotents]] (part 4) applies inside it: with $k_j = k / r_j^{f_j}$ and $\sum_j d_j k_j = 1$, $g = g^{d_1 k_1} \cdots g^{d_s k_s}$ with $g^{d_j k_j}$ of $r_j$-power order. Each $r_j$ divides $k$, which divides $|G|$, so each $r_j$ is some $p_i$ and $g^{d_j k_j} \in G_{p_i}$. Reordering commuting factors, $g$ is in the image of $\mu$.
+
+  So $\mu$ is an isomorphism. $\blacksquare$
+
+  The hypothesis is needed: in $S_3$ the elements of $2$-power order do not form a subgroup ([[grp.abelian.false-primary-parts-nonabelian]]), and $S_3$ is not such a product. Groups satisfying the hypothesis are exactly the finite nilpotent groups, and each $G_p$ is then the unique Sylow $p$-subgroup.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 743
+  last: 770
+solves: x.grp.abelian.primary-decomposition.15
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.compute-order-as-lcm]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.bezout-on-exponents]], [[tech.compute-order-as-lcm]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.bezout-on-exponents]], [[tech.compute-order-as-lcm]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.abelian.false-primary-parts-nonabelian
+- grp.abelian.primary-decomposition.proof-bezout-idempotents
+- grp.foundations.commuting-coprime-orders
+- grp.nilpotent.finite-characterisation
+- grp.products.internal-direct-product
+- grp.sylow.normal-iff-unique
+- tech.bezout-on-exponents
+- tech.compute-order-as-lcm
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.compute-order-as-lcm]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The characterisation of finite nilpotent groups is [[grp.nilpotent.finite-characterisation]], and
+    a Sylow subgroup that is normal is unique by [[grp.sylow.normal-iff-unique]]. That two normal subgroups
+    meeting only in $e$ commute elementwise is also the key step of [[grp.products.internal-direct-product]].

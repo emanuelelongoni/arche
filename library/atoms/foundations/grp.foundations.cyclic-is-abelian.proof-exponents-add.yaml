@@ -1,0 +1,30 @@
+id: grp.foundations.cyclic-is-abelian.proof-exponents-add
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A that cyclic groups are abelian: exponents add.**
+
+  *Idea.* Two powers of $g$ multiply by adding exponents, and addition of integers is commutative.
+
+  Let $G = \langle g \rangle$ and $x, y \in G$. Then $x = g^i$ and $y = g^j$ for some integers $i, j$ ([[grp.foundations.generated-subgroup]], part 4). By [[grp.foundations.laws-of-exponents]],
+
+  $$xy = g^i g^j = g^{i + j} = g^{j + i} = g^j g^i = yx . \qquad \blacksquare$$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 266
+  last: 277
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.cyclic-is-abelian
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct.

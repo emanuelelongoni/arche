@@ -1,0 +1,34 @@
+id: x.grp.order.closure-operator.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) False.
+
+  (a) [[grp.order.false-composite-of-closures]].
+
+  (b) Let $d(A) = c_1(A) \cap c_2(A)$. (C1): $A$ lies in both. (C2): both $c_i$ preserve inclusion, so their intersection does. (C3): $d(A) \subseteq c_1(A)$, so $c_1(d(A)) \subseteq c_1(c_1(A)) = c_1(A)$, and likewise for $c_2$; so $d(d(A)) \subseteq d(A)$, and the reverse is (C1). Its closed sets are the sets $C_1 \cap C_2$ with $C_i$ closed for $c_i$: if $A = C_1 \cap C_2$ then $c_i(A) \subseteq C_i$, so $d(A) \subseteq A$.
+
+  (c) On $X = \lbrace 1, 2, 3, 4 \rbrace$ let $c_1$ have closed sets $\varnothing$, $\lbrace 1, 2 \rbrace$, $X$ and $c_2$ have closed sets $\varnothing$, $\lbrace 2, 3 \rbrace$, $X$; both families are intersection-closed. With $d(A) = c_1(A) \cup c_2(A)$: $d(\lbrace 2 \rbrace) = \lbrace 1, 2 \rbrace \cup \lbrace 2, 3 \rbrace = \lbrace 1, 2, 3 \rbrace$, and $d(\lbrace 1, 2, 3 \rbrace) = X \cup X = X$. So $d$ is not idempotent.
+
+  (d) On $X = \lbrace 1 \rbrace$ the constant map $d(A) = \varnothing$ preserves inclusion and is idempotent, but $d(X) \not\supseteq X$. More interesting witnesses are interior operators, such as the core ([[grp.order.eg-core-as-interior]]).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 938
+  last: 961
+solves: x.grp.order.closure-operator.16
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]] in (d): (C1) is the axiom dropped, and an interior operator keeps
+    the other two.'
+references:
+- grp.order.eg-core-as-interior
+- grp.order.false-composite-of-closures
+- grp.order.false-fixed-point-without-hypotheses
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]] in (d): (C1) is the axiom dropped, and an interior operator keeps the
+    other two.'
+  related_uses:
+  - '[[grp.order.false-fixed-point-without-hypotheses]]; [[grp.order.false-composite-of-closures]].'

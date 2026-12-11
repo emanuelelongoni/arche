@@ -1,0 +1,33 @@
+id: grp.homs.determined-on-generators.proof-equaliser-subgroup
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on generators: the agreement set is a subgroup.**
+
+  *Idea.* The set where two homomorphisms agree is closed under the group operations, so it is a subgroup; a subgroup containing $S$ contains $\langle S \rangle$.
+
+  *Part 1.* Both $f$ and $g$ send $e$ to $e$, so $e \in E$. Let $x, y \in E$. Then $f(xy) = f(x) f(y) = g(x) g(y) = g(xy)$, using the product rule for $f$, then $x, y \in E$, then the product rule for $g$; so $xy \in E$. Also $f(x^{-1}) = f(x)^{-1} = g(x)^{-1} = g(x^{-1})$, since homomorphisms send inverses to inverses; so $x^{-1} \in E$. By the subgroup test ([[grp.foundations.subgroup]]) $E$ is a subgroup of $G$.
+
+  *Part 2.* By hypothesis $S \subseteq E$, and $E$ is a subgroup by part 1. The subgroup $\langle S \rangle$ is the smallest subgroup of $G$ containing $S$ ([[grp.foundations.generated-subgroup]]), so $\langle S \rangle \subseteq E$: $f$ and $g$ agree on $\langle S \rangle$. If $\langle S \rangle = G$, they agree everywhere, so $f = g$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 155
+  last: 166
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.homs.determined-on-generators
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.subgroup
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct.

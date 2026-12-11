@@ -1,0 +1,29 @@
+id: x.grp.zoo.symmetric-group-s4.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** *(b)* $G_4 \cap V = \lbrace e \rbrace$, because each of $(1\,4)(2\,3)$, $(2\,4)(1\,3)$, $(3\,4)(1\,2)$ moves the point $4$ (indeed every point), so none of them lies in $G_4$.
+
+  Without *(b)* step *(c)* has no value for $|G_4 \cap V|$ and step *(d)* has no reason for the kernel to be trivial. (Step *(c)* is not needed for the conclusion in *(e)*, which uses only *(d)* and the two orders; it shows in addition that $G_4$ is a complement to $V$.)
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 541
+  last: 562
+solves: x.grp.zoo.symmetric-group-s4.04
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup, a subgroup meeting it only in
+    $e$, and the product of the orders.'
+references:
+- grp.products.internal-semidirect-product
+- grp.zoo.f20
+- grp.zoo.s4-quotient-by-v4
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup, a subgroup meeting it only in $e$, and
+    the product of the orders.'
+  related_uses:
+  - Proof B of [[grp.zoo.s4-quotient-by-v4]]; [[grp.products.internal-semidirect-product]]; the affine
+    group of $\mathbb{F}_p$ as translations extended by a point stabiliser ([[grp.zoo.f20]]).

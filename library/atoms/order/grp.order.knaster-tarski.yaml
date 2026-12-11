@@ -1,0 +1,21 @@
+id: grp.order.knaster-tarski
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (Knaster–Tarski fixed-point theorem).** Let $L$ be a complete lattice and $f \colon L \to L$ an order-preserving map. Write
+
+  $$\mathrm{Pre}(f) = \lbrace x \in L : f(x) \le x \rbrace , \qquad \mathrm{Post}(f) = \lbrace x \in L : x \le f(x) \rbrace , \qquad \mathrm{Fix}(f) = \lbrace x \in L : f(x) = x \rbrace .$$
+
+  1. $m = \bigwedge \mathrm{Pre}(f)$ is a fixed point of $f$, and it lies below every fixed point: it is the least fixed point.
+  2. $M = \bigvee \mathrm{Post}(f)$ is a fixed point of $f$, and it lies above every fixed point: it is the greatest fixed point.
+  3. $\mathrm{Fix}(f)$, with the order induced from $L$, is a complete lattice.
+
+  $\mathrm{Fix}(f)$ need not be a sublattice of $L$ ([[grp.order.false-fixed-points-form-sublattice]]). Neither hypothesis can be dropped ([[grp.order.false-fixed-point-without-hypotheses]]).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 205
+  last: 215
+references:
+- grp.order.false-fixed-point-without-hypotheses
+- grp.order.false-fixed-points-form-sublattice

@@ -1,0 +1,49 @@
+id: grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B: let the quotient act, and check everything by hand.**
+
+  *Idea.* Elements in one coset of $K$ act in the same way, so a coset can act; dividing by $K$ removes exactly the elements that do nothing, so the quotient acts faithfully.
+
+  *The rule is well defined.* A coset can be named as $gK$ in many ways. Suppose $gK = hK$. Then $h = gk$ for some $k \in K$, and for every $x \in X$, $h \cdot x = (gk) \cdot x = g \cdot (k \cdot x) = g \cdot x$ by (A2) and because $k$ fixes $x$. So $(gK) \cdot x = g \cdot x$ does not depend on the element chosen to name the coset.
+
+  *The laws.* The identity of $G/K$ is $eK = K$, and $(eK) \cdot x = e \cdot x = x$ by (A1). The product in $G/K$ is $(gK)(hK) = ghK$ ([[grp.cosets.quotient-group]]; this is where the normality of $K$ is used), so $((gK)(hK)) \cdot x = (gh) \cdot x = g \cdot (h \cdot x) = (gK) \cdot ((hK) \cdot x)$ by (A2) for $G$.
+
+  *Faithful.* Suppose $gK$ fixes every point: $g \cdot x = (gK) \cdot x = x$ for every $x \in X$. Then $g \in K$, so $gK = K$, the identity of $G/K$. So the kernel of the action of $G/K$ is trivial, and its permutation representation $\bar\rho \colon G/K \to \mathrm{Sym}(X)$, which sends $gK$ to $\rho(g)$, is injective ([[grp.actions.permutation-representation]]).
+
+  *Divisibility.* If $X$ has $n$ elements, $\bar\rho$ is a bijection from $G/K$ onto its image, a subgroup of $\mathrm{Sym}(X)$, which has $n!$ elements. So $[G:K]$ is finite and divides $n!$ by [[grp.cosets.lagrange]]. Part 3 follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 231
+  last: 248
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]],
+    [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].'
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]],
+    [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].'
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]],
+    [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]],
+    [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]],
+    [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.quotient-acts-faithfully
+references:
+- grp.actions.action
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.permutation-representation
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]],
+    [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

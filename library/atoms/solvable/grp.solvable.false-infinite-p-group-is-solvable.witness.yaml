@@ -1,0 +1,15 @@
+id: grp.solvable.false-infinite-p-group-is-solvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  The last lesson built finite $2$-groups $P_1, P_2, \dots$ with $\operatorname{dl}(P_n) \ge n$ ([[grp.solvable.false-infinite-product-of-solvable-is-solvable]]). Let $P$ be the group of sequences $(x_1, x_2, \dots)$ with $x_n \in P_n$ and only finitely many $x_n \ne e$, multiplied coordinatewise. An element of $P$ has finitely many non-identity coordinates, each of order a power of $2$, so its order is the largest of those orders, a power of $2$. That lesson showed that $P$ is not solvable: its projection onto $P_n$ is onto, so $P^{(k)}$ maps onto $P_n^{(k)}$, which is not trivial when $n > k$.
+
+  *Where the argument fails.* Proof A for $p$-groups inducts on the order $p^n$, and Proof B builds its chain in $n$ steps; both need $|P|$ finite, and $P$ is infinite. Each finite subgroup of $P$ is a finite $2$-group and is solvable, but their derived lengths have no bound.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 450
+  last: 458
+refutes: grp.solvable.false-infinite-p-group-is-solvable
+references:
+- grp.solvable.false-infinite-product-of-solvable-is-solvable

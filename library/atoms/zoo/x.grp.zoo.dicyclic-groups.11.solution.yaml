@@ -1,0 +1,38 @@
+id: x.grp.zoo.dicyclic-groups.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $\mathrm{Dic}_5$. (b) None exists.
+
+  (a) $\mathrm{Dic}_5$ has order $20$, is not abelian because $5 \ge 2$, and its only element of order $2$ is $a^5$ ([[grp.zoo.dicn-element-orders]]).
+
+  (b) Let $G$ have order $18$ and exactly one element $z$ of order $2$. For $g \in G$ the conjugate $gzg^{-1}$ has order $2$, so it is $z$; hence $z$ is central. By [[grp.sylow.existence]] $G$ has a subgroup $P$ of order $9$. A group of order $9 = 3^2$ is abelian ([[grp.pgroups.order-p-squared]]). The order of $P \cap \langle z \rangle$ divides $9$ and $2$, so it is $1$, and $P\langle z \rangle$ has $9 \cdot 2 = 18$ elements ([[grp.cosets.product-formula]]), so $G = P\langle z \rangle$. Any two elements $pz^\epsilon$ and $qz^\delta$ of $G$ (with $p, q \in P$) commute, because $p$ and $q$ commute and $z$ commutes with everything. So $G$ is abelian.
+
+  The same argument shows more. Let $G$ have order $2m$ with $m$ odd and exactly one element $z$ of order $2$, and suppose $G$ has a subgroup $M$ of order $m$ (such a subgroup always exists for these orders, a fact proved elsewhere and not used in (b)). Then, as above, $z$ is central, $M \cap \langle z \rangle = \lbrace e \rbrace$ and $G = M \times \langle z \rangle$. So a non-abelian example of order $2m$ with $m$ odd needs a non-abelian group of odd order $m$; the smallest such $m$ is $21$, and $C_2 \times (C_7 \rtimes C_3)$ of order $42$ ([[grp.zoo.c7-c3]]) is an example.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 704
+  last: 723
+solves: x.grp.zoo.dicyclic-groups.11
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads
+    off a theorem of this lesson.'
+references:
+- grp.classification.order-2p
+- grp.cosets.product-formula
+- grp.pgroups.order-p-squared
+- grp.sylow.existence
+- grp.zoo.c7-c3
+- grp.zoo.dicn-element-orders
+- tech.recognise-a-product-from-inside
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads off a
+    theorem of this lesson.'
+  related_uses:
+  - 'An element that is the only one of its kind is fixed by every conjugation: this is [[tech.show-normal-by-uniqueness]]
+    applied to an element instead of a subgroup. The product decomposition is the one used for groups
+    of order $2p$ in [[grp.classification.order-2p]].'

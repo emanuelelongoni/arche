@@ -1,0 +1,29 @@
+id: x.grp.pgroups.centre.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Use the element-wise definition [[grp.pgroups.p-group]] throughout, so that nothing depends on finiteness.
+
+  (a) $f(G)$ must be a $p$-group; $H$ need not be. Let $y \in f(G)$, say $y = f(g)$, and let $|g| = p^k$. Then $y^{p^k} = f(g^{p^k}) = f(e) = e$, so $|y|$ is finite and divides $p^k$, hence is a power of $p$. For $H$: the inclusion of $C_2 = \lbrace e, (1\,2) \rbrace$ in $S_3$ is a homomorphism from a $2$-group to a group that is not a $2$-group (it contains $(1\,2\,3)$, of order $3$). So $H$ is a $p$-group when $f$ is surjective, and in general only its subgroup $f(G)$ is.
+
+  (b) If $G$ is a $p$-group, then so is its subgroup $\ker f$, since the order of an element does not depend on the group it is viewed in. Conversely, suppose $\ker f$ is a $p$-group, and let $g \in G$. The element $f(g)$ of $H$ has order $p^k$ for some $k \ge 0$, so $f(g^{p^k}) = f(g)^{p^k} = e$, and $g^{p^k} \in \ker f$. So $g^{p^k}$ has order $p^j$ for some $j \ge 0$, and $g^{p^{k+j}} = (g^{p^k})^{p^j} = e$. So $|g|$ is finite and divides $p^{k+j}$, hence is a power of $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 439
+  last: 459
+solves: x.grp.pgroups.centre.04
+techniques: []
+references:
+- grp.pgroups.p-group
+- grp.solvable.closure-properties
+- x.grp.pgroups.centre.05
+- x.grp.pgroups.centre.08
+annotations:
+  technique_note:
+  - None from the registry. Each part follows an element through the homomorphism and uses that $g^m =
+    e$ forces $|g|$ to divide $m$.
+  related_uses:
+  - Part (b) with $f$ the quotient map is [[x.grp.pgroups.centre.05]]. Part (a) is used in [[x.grp.pgroups.centre.08]],
+    where a $p$-group acting on a vector space acts also on a quotient space. The same two facts, for
+    solvable groups in place of $p$-groups, are [[grp.solvable.closure-properties]].

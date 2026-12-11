@@ -1,0 +1,37 @@
+id: x.grp.free.free-group.03.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  A homomorphism $F(x_1, \dots, x_n) \to G$ is the same as a choice of $n$ images, so there are $\lvert G \rvert^n$, and it is onto exactly when the images generate $G$.
+
+  (a) $2^3 = 8$ homomorphisms. A subset of $C_2$ generates it unless all its elements are $0$, so $8 - 1 = 7$ are onto.
+
+  (b) $3^2 = 9$. Any element other than $e$ generates $C_3$, so all pairs except $(e, e)$ generate: $8$ are onto.
+
+  (c) $4^2 = 16$. The group $V_4$ has three elements other than $e$, each of order $2$, and the product of two different ones is the third ([[grp.zoo.v4]]). So a pair of two different elements other than $e$ generates a subgroup containing $e$, both of them and their product, which is all of $V_4$. A pair containing $e$, or a repeated element $g$, generates $\lbrace e, g \rbrace$, which has at most $2$ elements. So the generating pairs are the $3 \times 2 = 6$ ordered pairs of different non-identity elements: $6$ are onto.
+
+  (d) $6^3 = 216$. A triple fails to generate exactly when it lies in a proper subgroup. The proper subgroups of $S_3$ are the trivial subgroup, three subgroups of order $2$ and one of order $3$ ([[grp.zoo.s3-subgroup-lattice]]), and any two of them meet only in $e$. Count the non-generating triples by the subgroup they lie in: $(e, e, e)$; then $3^3 - 1 = 26$ others in the subgroup of order $3$; then $2^3 - 1 = 7$ others in each subgroup of order $2$. That is $1 + 26 + 21 = 48$, so $216 - 48 = 168$ are onto.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 537
+  last: 557
+solves: x.grp.free.free-group.03
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]]: every choice of images extends, so counting homomorphisms
+    is counting tuples.'
+references:
+- grp.free.eg-homs-from-f2-counted
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.homs-from-a-free-group
+- grp.zoo.s3-subgroup-lattice
+- grp.zoo.v4
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]]: every choice of images extends, so counting homomorphisms is counting
+    tuples.'
+  related_uses:
+  - '[[grp.free.homs-from-a-free-group]]; [[grp.free.finitely-many-subgroups-of-index-n]], which counts
+    homomorphisms to $S_n$; [[grp.free.eg-homs-from-f2-counted]].'

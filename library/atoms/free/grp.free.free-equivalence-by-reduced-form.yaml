@@ -1,0 +1,17 @@
+id: grp.free.free-equivalence-by-reduced-form
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (free equivalence is decided by the reduced form).**
+
+  1. If $w \sim \mu$ and $\mu$ is reduced, then $\mu \le w$: the word $w$ can be carried to $\mu$ by removal steps alone, with no insertions.
+  2. $u \sim v$ if and only if $\rho(u) = \rho(v)$. So whether two words are freely equivalent can be decided by reducing both.
+  3. Each class $E$ of free equivalence contains exactly one reduced word $\mu_E$, namely $\rho(w)$ for any $w \in E$. It is the least element of $E$ for $\le$ (that is, $\mu_E \le w$ for every $w \in E$), and it is the unique shortest word in $E$. Every $w \in E$ reaches $\mu_E$ by deleting inverse pairs in any order until none is left.
+
+  So the reduced words form a set of representatives for free equivalence, one in each class.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 151
+  last: 159
+references: []

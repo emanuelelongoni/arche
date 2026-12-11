@@ -1,0 +1,44 @@
+id: x.grp.foundations.exponents.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) $(ab)^0 = e = a^0 b^0$ and $(ab)^1 = ab = a^1 b^1$. If $m, n \in L(G)$, then for all $a, b$, by the laws of exponents, the law at $m$, and the law at $n$ applied to the pair $a^m, b^m$,
+
+  $$(ab)^{mn} = \big((ab)^m\big)^n = (a^m b^m)^n = (a^m)^n (b^m)^n = a^{mn} b^{mn} .$$
+
+  If $n \in L(G)$, then by [[grp.foundations.shifted-power-law]], $(ba)^{n-1} = a^{n-1} b^{n-1}$ for all $a, b$. Taking inverses of both sides, by the laws of exponents and the reversal rule ([[grp.foundations.inverse-of-product]]): $(ba)^{1-n} = b^{1-n} a^{1-n}$ for all $a, b$. As $(a, b)$ runs over all pairs, so does $(b, a)$; so $(xy)^{1-n} = x^{1-n} y^{1-n}$ for all $x, y$, and $1 - n \in L(G)$.
+
+  (b) If $2 \in L(G)$ then $G$ is abelian by [[grp.foundations.square-law-abelian]]. If $-1 \in L(G)$ then $1 - (-1) = 2 \in L(G)$ by (a). If $L(G)$ contains three consecutive integers then $G$ is abelian by [[grp.foundations.three-consecutive-powers]].
+
+  (c) $L(S_3)$ is the set of $n$ with $n \equiv 0$ or $1 \pmod 6$: [[grp.foundations.eg-power-laws-in-s3]]. For $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]): every element has order $1$, $2$ or $4$, so $x^4 = e$ for every $x$, and $x^n$ depends only on the remainder of $n$ on division by $4$. So $L(G)$ is a union of classes modulo $4$. It contains the classes of $0$ and $1$ by (a). It does not contain the class of $2$, since $2 \notin L(G)$ by (b). It does not contain the class of $3$, since that is the class of $-1$, and $-1 \notin L(G)$ by (b). So $L(D_4) = L(Q_8)$ is the set of $n$ with $n \equiv 0$ or $1 \pmod 4$.
+
+  (d) In all three cases $L(G)$ is the set of $n \equiv 0$ or $1$ modulo $m$, where $m$ is $6$, $4$, $4$. The natural conjecture: *if $G$ is not abelian and $m$ is the least positive integer with $x^m = e$ for all $x$, then $L(G) = \lbrace n : n \equiv 0 \text{ or } 1 \pmod m \rbrace$.* One inclusion always holds: if $n \equiv 0$ then both sides of the law are $e$, and if $n \equiv 1$ both sides are $ab$. The other inclusion fails. Let $G$ be the direct product of $Q_8$ and a cyclic group $C_3$ of order $3$ ([[grp.products.direct-product]]), with componentwise multiplication. Then $x^{12} = e$ for every $x$, and an element whose first component has order $4$ and second has order $3$ has order $12$, so $m = 12$. But $4 \in L(G)$: in the first component every fourth power is $e$, and the second component is abelian, so both sides of the law agree in each component. And $4 \not\equiv 0, 1 \pmod{12}$.
+
+  A reader may go further. In this group $L(G)$ is the set of $n$ with $n \equiv 0$ or $1 \pmod 4$, decided by the non-abelian factor alone, since the law always holds in an abelian factor. Likewise the direct product of the Heisenberg group over $\mathbb{F}_3$ ([[grp.foundations.false-cube-law-abelian]]) with $C_2$ has $m = 6$, and $3 \in L(G)$: cubing sends a pair $(h, c)$ to $(I, c)$, and that respects products. A better conjecture would speak of the part of the group that does not commute, not of $m$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 855
+  last: 885
+solves: x.grp.foundations.exponents.16
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: three small groups are worked out, a pattern is stated, and
+    it is tested on a fourth group.'
+references:
+- grp.foundations.eg-power-laws-in-s3
+- grp.foundations.false-cube-law-abelian
+- grp.foundations.inverse-of-product
+- grp.foundations.shifted-power-law
+- grp.foundations.square-law-abelian
+- grp.foundations.three-consecutive-powers
+- grp.products.direct-product
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: three small groups are worked out, a pattern is stated, and it is tested
+    on a fourth group.'
+  related_uses:
+  - '[[grp.foundations.eg-power-laws-in-s3]]; [[grp.foundations.three-consecutive-powers]].'

@@ -1,0 +1,34 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Suppose $P$ is the only subgroup of order $p$. A subgroup $H \ne \lbrace e \rbrace$ is a non-trivial $p$-group, so it contains a subgroup of order $p$ ([[grp.actions.cauchy]]), which is $P$. So any two subgroups other than $\lbrace e \rbrace$ both contain $P$, and their intersection contains $P$.
+
+  Conversely, suppose any two subgroups other than $\lbrace e \rbrace$ have an intersection other than $\lbrace e \rbrace$. $G$ has a subgroup of order $p$ by Cauchy's theorem. If $P_1 \ne P_2$ were two of them, $P_1 \cap P_2$ would be a subgroup of $P_1$ other than $P_1$, so of order $1$, as $p$ is prime; this contradicts the hypothesis. So there is exactly one.
+
+  (b) If $H$ and $K$ were both different from $\lbrace e \rbrace$, then by (a) $H \cap K \ne \lbrace e \rbrace$. So one of them is trivial (and the other is $G$).
+
+  In particular no proper non-trivial normal subgroup of a cyclic $p$-group or of $Q_{2^n}$ has a complement, and such a group is not a semidirect product, or a direct product, of two proper subgroups.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 707
+  last: 729
+solves: x.grp.pgroups.unique-subgroup-of-order-p.10
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]] in (b): every non-trivial subgroup already
+    contains the elements of order $p$, so no subgroup can miss another.'
+references:
+- grp.actions.cauchy
+- grp.pgroups.false-cyclic-index-p-always-splits
+- grp.pgroups.false-q8-is-split
+- tech.rule-out-a-complement-by-element-orders
+- x.grp.pgroups.cyclic-maximal-subgroup.07
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]] in (b): every non-trivial subgroup already contains
+    the elements of order $p$, so no subgroup can miss another.'
+  related_uses:
+  - '[[x.grp.pgroups.cyclic-maximal-subgroup.07]], which counts the complements of $\langle x \rangle$
+    in the four families and finds none in $Q_{2^n}$; [[grp.pgroups.false-q8-is-split]]; [[grp.pgroups.false-cyclic-index-p-always-splits]].'

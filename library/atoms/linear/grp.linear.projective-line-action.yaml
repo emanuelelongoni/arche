@@ -1,0 +1,19 @@
+id: grp.linear.projective-line-action
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition and proposition (the projective line and Möbius maps).** The *projective line* $P^1(F)$ is the set of one-dimensional subspaces of $F^2$, called *points*; $\langle v \rangle$ is the point spanned by a non-zero vector $v$ ([[grp.linear.kernel-on-lines]]).
+
+  1. *Coordinates.* Each point is $\langle (z, 1) \rangle$ for exactly one $z \in F$, or is $\langle (1, 0) \rangle$. Write $z$ for $\langle (z, 1) \rangle$ and $\infty$ for $\langle (1, 0) \rangle = \langle e_1 \rangle$, so that $P^1(F) = F \cup \lbrace \infty \rbrace$. Over $\mathbb{F}_q$ it has $q + 1$ points.
+  2. *The action.* For $g$ with rows $(a, b)$ and $(c, d)$ in $GL_2(F)$, the action $g \cdot \langle v \rangle = \langle g v \rangle$ of [[grp.linear.kernel-on-lines]] reads, in coordinates,
+
+  $$g \cdot z = \begin{cases} \dfrac{az + b}{cz + d} & \text{if } z \in F \text{ and } cz + d \ne 0, \\ \infty & \text{if } z \in F \text{ and } cz + d = 0, \end{cases} \qquad g \cdot \infty = \begin{cases} a/c & \text{if } c \ne 0, \\ \infty & \text{if } c = 0. \end{cases}$$
+
+  3. *Faithfulness.* The kernel of this action is $Z$, so $PGL_2(F)$ acts faithfully on $P^1(F)$ by $gZ \cdot z = g \cdot z$. The elements of $PGL_2(F)$, viewed as permutations of $P^1(F)$, are called *Möbius maps*; the element $\pi(g)$ is written $z \mapsto (az + b)/(cz + d)$. Two matrices give the same Möbius map exactly when one is a non-zero scalar multiple of the other, and the product of two matrices gives the composite of their Möbius maps, the right factor acting first.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 130
+  last: 139
+references:
+- grp.linear.kernel-on-lines

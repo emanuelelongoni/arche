@@ -1,0 +1,45 @@
+id: grp.nilpotent.commutator-of-normal-products.proof-expand-the-commutator
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the theorem on normal subgroups: expand the commutator.**
+
+  *Idea.* Rule (C2) writes $[hk, l]$ as a conjugate of $[h, l]$ times $[k, l]$, and normality absorbs the conjugation.
+
+  *Part 1.* Let $g \in G$. By (C5), $[h, k]^g = [h^g, k^g]$, and $h^g \in H$, $k^g \in K$ because $H$ and $K$ are normal. So conjugation by $g$ maps the generating set of $[H, K]$ into itself, and, as in part 2 of [[grp.nilpotent.commutator-subgroup-basics]], $[H, K]^g = [H, K]$. Next, $[h, k] = (k^{-1})^h\, k$ lies in $K$ because $K$ is normal, and $[h, k] = h^{-1}\, h^k$ lies in $H$ because $H$ is normal. So every generator lies in $H \cap K$.
+
+  *Part 2.* Put $M = [H, L]\,[K, L]$. Both factors are normal in $G$ by part 1, so $M$ is a normal subgroup of $G$, and it is the smallest subgroup containing both factors. Since $H \le HK$ and $K \le HK$, both $[H, L]$ and $[K, L]$ lie in $[HK, L]$, so $M \le [HK, L]$. For the other inclusion take a generator $[hk, l]$ of $[HK, L]$, with $h \in H$, $k \in K$, $l \in L$. By (C2),
+
+  $$[hk, l] = [h, l]^k\,[k, l] .$$
+
+  The first factor lies in $[H, L]$, because that subgroup is normal, and the second in $[K, L]$. So every generator of $[HK, L]$ lies in $M$, and $[HK, L] \le M$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 261
+  last: 276
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]].'
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]].'
+legacy_target: grp.nilpotent.commutator-of-normal-products
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.product-is-subgroup
+- grp.nilpotent.commutator-subgroup-basics
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]].'
+  packaging:
+  - Direct; two inclusions.

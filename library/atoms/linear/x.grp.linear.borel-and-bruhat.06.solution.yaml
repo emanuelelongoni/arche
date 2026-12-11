@@ -1,0 +1,28 @@
+id: x.grp.linear.borel-and-bruhat.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a) True.** $B = UT$ ([[grp.linear.borel-subgroup]]), and $TP_w = P_w(P_w^{-1}TP_w) = P_wT$ by statement 2 of [[grp.linear.permutation-matrices-and-inversions]]. So $BP_wB = U\,T\,P_w\,B = U\,P_w\,T\,B = U\,P_w\,B$.
+
+  **(b) False.** For $n = 3$ and $w = 231$, $w^{-1} = 312 \ne w$, and different permutations give disjoint cells ([[grp.linear.bruhat]]). The statement holds exactly when $w^2 = e$.
+
+  **(c) True.** A subgroup contains $I$, and $I \in B = C(e)$. The cells are pairwise disjoint, so a cell containing $I$ is $C(e)$, and then $w = e$ because different permutations give different cells.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 945
+  last: 968
+solves: x.grp.linear.borel-and-bruhat.06
+techniques: []
+references:
+- grp.cosets.coset
+- grp.linear.borel-subgroup
+- grp.linear.bruhat
+- grp.linear.bruhat-normal-form
+- grp.linear.permutation-matrices-and-inversions
+annotations:
+  technique_note:
+  - None from the registry. Each part applies a statement of the lesson directly.
+  related_uses:
+  - 'For (c), compare: a coset $gH$ is a subgroup only if it is $H$ ([[grp.cosets.coset]]). For (a), the
+    stronger statement with $U_w$ in place of $U$ and unique factors is [[grp.linear.bruhat-normal-form]].'

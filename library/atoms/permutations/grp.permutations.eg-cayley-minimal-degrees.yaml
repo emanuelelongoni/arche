@@ -1,0 +1,19 @@
+id: grp.permutations.eg-cayley-minimal-degrees
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (minimal degrees of $D_4$ and $Q_8$).** Both groups have order $8$, so Cayley's theorem puts both in $S_8$.
+
+  *$D_4$ has minimal degree $4$.* The symmetries of a square permute its four corners and are determined by what they do to the corners: with corners labelled $1, 2, 3, 4$ in order round the square, $D_4 \cong \langle (1\,2\,3\,4), (2\,4) \rangle \le S_4$, a group of order $8$. And $D_4$ is not isomorphic to a subgroup of $S_3$, since $8$ does not divide $6$ ([[grp.cosets.lagrange]]).
+
+  *$Q_8$ has minimal degree $8$.* Suppose $H \le S_n$ is isomorphic to $Q_8$, and let $z \in H$ correspond to $-1$. Every subgroup of $Q_8$ other than the trivial one contains $-1$: each element other than $\pm 1$ has order $4$ and square $-1$. For each point $x$, the stabiliser $H_x$ of $x$ in $H$ has index equal to the size of the orbit of $x$ ([[grp.actions.orbit-stabiliser-index]]). If every orbit had fewer than $8$ points, every $H_x$ would be non-trivial and so would contain $z$; then $z$ would fix every point, and $z = e$, which is false. So some orbit has $8$ points and $n \ge 8$. The script confirms that $S_7$ contains no two elements of order $4$ with the relations of $i$ and $j$.
+
+  So two groups of the same order can have different minimal degrees, and Cayley's bound is attained by $Q_8$ although $Q_8$ is not cyclic.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 427
+  last: 435
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange

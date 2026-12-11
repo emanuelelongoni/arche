@@ -1,0 +1,29 @@
+id: grp.series.composition-factors-of-products.proof-series-through-a-direct-factor
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the theorem on direct products: additivity at the normal subgroup $G \times 1$.**
+
+  *Idea.* $G \times 1$ is normal in $G \times H$ with quotient $H$; apply additivity.
+
+  If $G \times H$ has a composition series, apply [[grp.series.length-additive]] to the normal subgroup $G \times 1 \cong G$, whose quotient is isomorphic to $H$ by the map $(g, h)(G \times 1) \mapsto h$: both have composition series and $m_S(G \times H) = m_S(G) + m_S(H)$. If $G$ and $H$ have composition series, so does $G \times H$, by splicing a composition series of $(G \times H)/(G \times 1) \cong H$ above one of $G \times 1 \cong G$ ([[grp.series.splicing-series]]). $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 392
+  last: 401
+cited_uses:
+- atom: grp.series.length-additive
+  citation: '[[grp.series.length-additive]], [[grp.series.splicing-series]].'
+- atom: grp.series.splicing-series
+  citation: '[[grp.series.length-additive]], [[grp.series.splicing-series]].'
+legacy_target: grp.series.composition-factors-of-products
+references:
+- grp.series.length-additive
+- grp.series.splicing-series
+annotations:
+  uses_note:
+  - '[[grp.series.length-additive]], [[grp.series.splicing-series]].'
+  packaging:
+  - Direct. Proof A writes down the spliced series that Proof B only asserts to exist; the two are one
+    idea.

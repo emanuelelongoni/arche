@@ -1,0 +1,29 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** One exists: the set $S$ of rationals with squarefree reduced denominator, $S = S_{1,M}$ with every $m_p = 1$. More generally any $S_{z,M}$ with $M$ admissible for $z$, every $m_p$ finite and infinitely many $m_p \ge 1$ is an answer.
+
+  $S$ is a subgroup by Part 2 of [[grp.zoo.q-subgroup-classification]]. It is not cyclic: it contains $1/p$ for every prime $p$, and a finitely generated subgroup contains $1/p$ for only finitely many $p$ ([[grp.zoo.q-not-finitely-generated]]). Let $x = a/d \in S$ be reduced with $a \ne 0$, let $p$ be a prime and $k = v_p(a) + 2$. In $x/p^k = a/(d p^k)$ the factor $p^{v_p(a)}$ cancels and no more powers of $p$ do, so the reduced denominator is divisible by $p^2$ and $x/p^k \notin S$.
+
+  Without the requirement that $S$ be not cyclic the question would be easy: $\mathbb{Z}$, and every cyclic subgroup of $\mathbb{Q}$, has the property, since its exponent sequence has every $m_p$ finite (Exercise 5). The subgroups without the property are those with some $m_p = \infty$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 706
+  last: 723
+solves: x.grp.zoo.rationals-and-pruefer-groups.09
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.zoo.counterexamples
+- grp.zoo.q-not-finitely-generated
+- grp.zoo.q-subgroup-classification
+annotations:
+  technique_note:
+  - None from the registry. The example is chosen from the classification by prescribing the exponent
+    sequence.
+  related_uses:
+  - Prescribing invariants to meet a specification is how the witnesses in [[grp.zoo.counterexamples]]
+    are found; a group in which no non-zero element is divisible by all powers of a prime contrasts with
+    [[grp.abelian.divisible-group]].

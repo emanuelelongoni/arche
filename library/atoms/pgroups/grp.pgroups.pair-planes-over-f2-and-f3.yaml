@@ -1,0 +1,35 @@
+id: grp.pgroups.pair-planes-over-f2-and-f3
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **$V_4$ and $C_3 \times C_3$, drawn as planes.**
+
+  *Case 1: $V_4 = C_2 \times C_2$.* Write it as $\mathbb{F}_2^2$: the four pairs $(a, b)$ with $a, b \in \lbrace 0, 1 \rbrace$, added modulo $2$. Each non-zero vector $v$ has order $2$, and $\langle v \rangle = \lbrace 0, v \rbrace$ is the line through $v$. There are three non-zero vectors, $(1,0)$, $(0,1)$, $(1,1)$, so three subgroups of order $2$, and they are the three lines through $0$ in this plane.
+
+  An automorphism $\alpha$ of $V_4$ is fixed by $u = \alpha(1,0)$ and $w = \alpha(0,1)$, because $\alpha(a, b) = a u + b w$. For $\alpha$ to be injective, $u$ and $w$ must be non-zero and different: if $u = w$ then $\alpha(1,1) = u + u = 0$. Conversely, for any two different non-zero $u, w$ the rule $(a, b) \mapsto a u + b w$ is a homomorphism, and it sends $(1,0), (0,1), (1,1)$ to $u, w, u + w$, which are the three non-zero vectors, so it is a bijection. That gives $3 \cdot 2 = 6$ automorphisms. Writing $u$ and $w$ as the columns of a matrix, they are the six invertible $2 \times 2$ matrices over $\mathbb{F}_2$. For example the matrix with columns $(1,0)$ and $(1,1)$ fixes $(1,0)$ and swaps $(0,1)$ with $(1,1)$. The six automorphisms permute the three lines in all six possible ways.
+
+  *Case 2: $C_3 \times C_3$.* Write it as $\mathbb{F}_3^2$, pairs of residues modulo $3$. Each non-zero vector $v$ has order $3$, and $\langle v \rangle = \lbrace 0, v, 2v \rbrace$ is the line through $v$. Each line holds two non-zero vectors, and there are $8$ non-zero vectors, so there are $4$ lines and $4$ subgroups of order $3$:
+
+  $$\langle (1,0) \rangle, \quad \langle (0,1) \rangle, \quad \langle (1,1) \rangle, \quad \langle (1,2) \rangle .$$
+
+  An automorphism is again $(a, b) \mapsto a u + b w$ with $u = \alpha(1,0)$ and $w = \alpha(0,1)$, and any choice of $u, w$ gives a homomorphism. It is injective exactly when $w$ is not on the line through $u$ (and $u \ne 0$): if $a u + b w = 0$ with $(a, b) \ne (0,0)$, then $b \ne 0$ (as $u \ne 0$ has order $3$) and $w = -b^{-1} a u$ lies on the line of $u$. So $u$ is any of $8$ non-zero vectors and $w$ any of the $9 - 3 = 6$ vectors off its line: $48$ automorphisms, the invertible $2 \times 2$ matrices over $\mathbb{F}_3$. They permute the four lines. A matrix that fixes every line sends $(1,0) \mapsto a(1,0)$, $(0,1) \mapsto b(0,1)$ and $(1,1) \mapsto c(1,1)$, and $(1,1) = (1,0) + (0,1)$ forces $a = b = c$; so only $I$ and $2I$ fix every line. By the first isomorphism theorem the image in the group of permutations of the four lines has $48/2 = 24$ elements: every permutation of the lines comes from an automorphism.
+
+  **Prompt.** What do the two cases share? What would the same pictures say about $C_p \times C_p$ for any prime $p$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both, the group is a plane over $\mathbb{F}_p$; its subgroups of order $p$ are the lines through $0$; and its automorphisms are the invertible $2 \times 2$ matrices over $\mathbb{F}_p$, acting on the lines. The counts follow the same pattern: there are $p^2 - 1$ non-zero vectors and $p - 1$ on each line, so $(p^2 - 1)/(p - 1) = p + 1$ lines; and $(p^2 - 1)(p^2 - p)$ automorphisms, giving $6$ for $p = 2$ and $48$ for $p = 3$.
+
+  The point of the lesson is that this is not a coincidence of small cases. An elementary abelian $p$-group *is* a vector space over $\mathbb{F}_p$, in exactly one way ([[grp.pgroups.elementary-abelian]]), and questions about its subgroups, homomorphisms and automorphisms are questions of linear algebra: [[grp.pgroups.elementary-abelian-subgroup-count]], [[grp.pgroups.elementary-abelian-automorphisms]].
+
+  </details>
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 116
+  last: 139
+references:
+- grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.elementary-abelian-subgroup-count

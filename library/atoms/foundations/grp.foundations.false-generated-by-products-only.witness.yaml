@@ -1,0 +1,17 @@
+id: grp.foundations.false-generated-by-products-only.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $S = \lbrace 1 \rbrace$ in $(\mathbb{Z}, +)$. The products (here sums) of elements of $S$ are $1, 1 + 1, 1 + 1 + 1, \dots$, the positive integers, which do not include $0$ or $-1$; but $\langle 1 \rangle = \mathbb{Z}$.
+
+  *Where the argument fails.* The set of products is closed under the operation but not under inverses, so it is not a subgroup ([[grp.foundations.false-closed-subset-is-subgroup]]); Step 1 of [[grp.foundations.generated-subgroup.proof-words-form-the-smallest-subgroup]] needs the inverse letters. When every element of $S$ has finite order the statement is true, with $n \ge 0$ allowed: if $x$ has order $m$ then $x^{-1} = x^{m-1}$, a product of $m - 1$ copies of $x$ (the empty product $e$ if $m = 1$), so every inverse letter can be replaced by positive letters. In particular it is true in every finite group ([[grp.foundations.finite-group-is-torsion]]), which is why the pair did not show the need for inverses.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 411
+  last: 419
+refutes: grp.foundations.false-generated-by-products-only
+references:
+- grp.foundations.false-closed-subset-is-subgroup
+- grp.foundations.finite-group-is-torsion
+- grp.foundations.generated-subgroup.proof-words-form-the-smallest-subgroup

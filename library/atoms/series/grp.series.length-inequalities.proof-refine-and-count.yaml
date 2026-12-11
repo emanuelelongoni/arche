@@ -1,0 +1,81 @@
+id: grp.series.length-inequalities.proof-refine-and-count
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A (refine and count).**
+
+  *Idea.* Each of the four kinds of chain can be refined to a chain of the next kind, and refining cannot shorten a chain.
+
+  *Part 1.* Each $H_{i+1}$ is subnormal in $G$ and contained in $H_i$, so it is subnormal in $H_i$ (part 2 of [[grp.series.subnormal-closure-properties]]): there are subgroups $H_i = L_0 \trianglerighteq L_1 \trianglerighteq \cdots \trianglerighteq L_d = H_{i+1}$, which we take without repetition. Inserting them for every $i$ gives a subnormal series of $G$ without repeated terms, of length at least $m$, that contains every $H_i$. It refines to a composition series (part 1 of [[grp.series.refine-to-composition-series]]), whose length is $l(G)$. So $m \le l(G)$. If $m = l(G)$, neither step added a term: each $H_{i+1}$ is normal in $H_i$, and the chain is a subnormal series equal to its refinement, a composition series. Conversely a composition series has length $l(G)$.
+
+  *Part 2.* $|G|$ is the product of the orders of its composition factors ([[grp.series.order-from-factors]]), and each of these $l(G)$ orders is at least $2$. Equality holds exactly when each is $2$. If so, $|G| = 2^{l(G)}$ is a power of $2$. Conversely, if $|G|$ is a power of $2$, each composition factor is a simple group whose order is a power of $2$; such a group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]), which is a normal subgroup, so the group is abelian, and a simple abelian group has prime order. So each factor has order $2$.
+
+  *Part 3.* Write the factors of a chief series as products of $k_0, \dots, k_{n-1}$ simple groups, where $n = \operatorname{cl}(G)$. Then $l(G) = k_0 + \cdots + k_{n-1} \ge n$ (part 3 of [[grp.series.chief-factor-structure]]), with equality exactly when every $k_i = 1$, that is, when every factor of that chief series is simple. Every chief factor of $G$ is isomorphic to a factor of any given chief series (part 2 of [[grp.series.chief-jordan-holder]]), so this is the same as every chief factor being simple.
+
+  *Part 4.* For $G = 1$ all three numbers are $0$. Let $G \ne 1$ and let $G = G_1 \times \cdots \times G_r$ be a direct decomposition with $r = r(G)$ members, none of them trivial. Put $P_i = G_{i+1} \cdots G_r$ for $0 \le i \le r$, so $P_0 = G$ and $P_r = 1$. Then $G = P_0 > P_1 > \cdots > P_r = 1$ is a normal series without repeated terms, so $r \le \operatorname{cl}(G)$ (part 2 of [[grp.series.chief-jordan-holder]]).
+
+  Suppose $r = \operatorname{cl}(G)$. The series refines to a chief series of the same length, so it is a chief series, and its last non-trivial term $G_r$ is a minimal normal subgroup of $G$. A normal subgroup of $G_r$ is normal in $G$ (part 3 of [[grp.series.direct-factors-and-normality]]), so it is $1$ or $G_r$: $G_r$ is simple. The members of the decomposition can be numbered in any order, so every $G_i$ is simple.
+
+  Suppose $G$ is a direct product of $k$ simple groups. Then $k \le r(G)$ by the definition of $r(G)$, and $l(G) = k$ ([[grp.series.composition-factors-of-products]]). So $k \le r(G) \le \operatorname{cl}(G) \le l(G) = k$, and $r(G) = l(G)$.
+
+  Finally, if $r(G) = l(G)$ then $r(G) = \operatorname{cl}(G)$, by $r(G) \le \operatorname{cl}(G) \le l(G)$. This closes the circle.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 256
+  last: 278
+cited_uses:
+- atom: grp.series.chief-factor-structure
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+- atom: grp.series.chief-jordan-holder
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+- atom: grp.series.composition-factors-of-products
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+- atom: grp.series.refine-to-composition-series
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+- atom: grp.series.subnormal-closure-properties
+  citation: '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]];
+    [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
+    theorem is not used.'
+legacy_target: grp.series.length-inequalities
+references:
+- grp.pgroups.centre-nontrivial
+- grp.series.chief-factor-structure
+- grp.series.chief-jordan-holder
+- grp.series.composition-factors-of-products
+- grp.series.direct-factors-and-normality
+- grp.series.order-from-factors
+- grp.series.refine-to-composition-series
+- grp.series.subnormal-closure-properties
+annotations:
+  uses_note:
+  - '[[grp.series.subnormal-closure-properties]]; [[grp.series.refine-to-composition-series]]; [[grp.series.order-from-factors]];
+    [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt theorem is not used.'
+  packaging:
+  - A direct decomposition gives a normal series; a normal series refines to a chief series; a chief series
+    refines to a composition series; and a composition series has factors of order at least $2$. Each
+    inequality is one refinement, and each case of equality says that the refinement added nothing.

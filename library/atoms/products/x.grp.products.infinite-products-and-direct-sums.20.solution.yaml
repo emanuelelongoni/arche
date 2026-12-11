@@ -1,0 +1,59 @@
+id: x.grp.products.infinite-products-and-direct-sums.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** False.
+
+  Count homomorphisms to $C_2 = \lbrace 0, 1 \rbrace$. An isomorphism $\theta : X \to Y$ gives a bijection $\psi \mapsto \psi \circ \theta$ from the homomorphisms $Y \to C_2$ to those $X \to C_2$, so the two sets of homomorphisms would have the same size.
+
+  *Homomorphisms $S_n \to C_2$, $n \ge 2$.* All transpositions of $S_n$ are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]), and $C_2$ is abelian, so a homomorphism $\psi : S_n \to C_2$ takes the same value $v$ on all of them. The transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]), so $\psi$ is determined by $v$. Both values occur: $v = 0$ gives the trivial map and $v = 1$ the sign. So there are exactly $2$.
+
+  *For the direct sum.* $C_2$ is abelian, so the images of any homomorphisms $S_n \to C_2$ commute. By [[grp.products.homs-from-sum-commuting-images]] (part 1 restricts a homomorphism to the factors, part 2 builds one from any family, and both are unique), the homomorphisms $\bigoplus_{n \ge 2} S_n \to C_2$ correspond one to one with the families $(\psi_n)_{n \ge 2}$ of homomorphisms $\psi_n : S_n \to C_2$. There are $2$ choices for each of countably many $n$, so the set of homomorphisms is in bijection with $\prod_{n \ge 2} C_2$, which is uncountable ([[grp.products.cardinality-of-products]]).
+
+  *For $\operatorname{FSym}(\mathbb{N})$.* Every finitary permutation lies in some $S_m$, so it is a product of transpositions, and any two transpositions $(a\,b)$ and $(c\,d)$ of $\mathbb{N}$ are conjugate inside some $S_m$ containing all four points. So again a homomorphism to $C_2$ is determined by its common value on transpositions, and there are at most $2$.
+
+  At most $2$ is not uncountably many, so the groups are not isomorphic.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 947
+  last: 970
+solves: x.grp.products.infinite-products-and-direct-sums.20
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms to $C_2$. [[tech.abelianise]]:
+    the question is pushed into the abelian group $C_2$. [[tech.pin-down-a-map-by-generator-images]]:
+    a homomorphism from $S_n$ or from $\operatorname{FSym}(\mathbb{N})$ is determined by its value on
+    the generating transpositions.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms to $C_2$. [[tech.abelianise]]:
+    the question is pushed into the abelian group $C_2$. [[tech.pin-down-a-map-by-generator-images]]:
+    a homomorphism from $S_n$ or from $\operatorname{FSym}(\mathbb{N})$ is determined by its value on
+    the generating transpositions.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms to $C_2$. [[tech.abelianise]]:
+    the question is pushed into the abelian group $C_2$. [[tech.pin-down-a-map-by-generator-images]]:
+    a homomorphism from $S_n$ or from $\operatorname{FSym}(\mathbb{N})$ is determined by its value on
+    the generating transpositions.'
+references:
+- grp.free.false-finitely-many-subgroups-of-index-two
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.generators-of-sn
+- grp.permutations.sign
+- grp.products.cardinality-of-products
+- grp.products.eg-finitary-permutations
+- grp.products.homs-from-sum-commuting-images
+- tech.abelianise
+- tech.distinguish-by-an-invariant
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms to $C_2$. [[tech.abelianise]]:
+    the question is pushed into the abelian group $C_2$. [[tech.pin-down-a-map-by-generator-images]]:
+    a homomorphism from $S_n$ or from $\operatorname{FSym}(\mathbb{N})$ is determined by its value on
+    the generating transpositions.'
+  related_uses:
+  - '[[grp.products.eg-finitary-permutations]] shows that $\operatorname{FSym}(\mathbb{N})$ is not the
+    internal direct sum of its subgroups $S_n$; homomorphisms to $C_2$ count the subgroups of index $2$,
+    the invariant used in [[grp.free.false-finitely-many-subgroups-of-index-two]]; the sign homomorphism
+    is [[grp.permutations.sign]].'

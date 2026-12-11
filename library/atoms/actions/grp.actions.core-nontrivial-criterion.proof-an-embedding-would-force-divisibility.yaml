@@ -1,0 +1,35 @@
+id: grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on when the core cannot be trivial.**
+
+  *Idea.* If the core were trivial, $G$ itself would be the group $G/N$ that the $n!$ theorem places inside $S_n$.
+
+  By part 1 of [[grp.actions.n-factorial]], $N$ is a normal subgroup of $G$ and $N \le H$. Since $H \ne G$, also $N \ne G$. Suppose $N = \lbrace e \rbrace$. The map $g \mapsto g\lbrace e \rbrace$ is an isomorphism from $G$ to $G/\lbrace e \rbrace = G/N$, and by part 2 the group $G/N$ is isomorphic to a subgroup of $S_n$. So $G$ is isomorphic to a subgroup of $S_n$, against the hypothesis. Hence $N \ne \lbrace e \rbrace$.
+
+  For the two cases: a group isomorphic to a subgroup of $S_n$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $n!$. So an infinite group, and a finite group whose order does not divide $n!$, are not isomorphic to a subgroup of $S_n$. A finite group of order greater than $n!$ is a case of a finite group whose order does not divide $n!$, because a positive divisor of $n!$ is at most $n!$.
+
+  Last, a simple group has no normal subgroups other than $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]), and $N$ is a normal subgroup that is neither. So $G$ is not simple. $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 214
+  last: 227
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+- atom: grp.cosets.lagrange
+  citation: Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+- atom: grp.homs.simple-group
+  citation: Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+legacy_target: grp.actions.core-nontrivial-criterion
+references:
+- grp.actions.n-factorial
+- grp.cosets.lagrange
+- grp.homs.simple-group
+annotations:
+  uses_note:
+  - Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+  packaging:
+  - Contradiction, for the claim $N \ne \lbrace e \rbrace$; the rest is direct.

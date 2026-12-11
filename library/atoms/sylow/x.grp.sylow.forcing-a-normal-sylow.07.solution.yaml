@@ -1,0 +1,37 @@
+id: x.grp.sylow.forcing-a-normal-sylow.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  By the order $75$ example [[grp.sylow.eg-order-75]], the Sylow $5$-subgroup $P$ is normal, and by hypothesis $P \cong C_{25}$. Let $G$ act on $P$ by conjugation; since $P$ is normal, each conjugation restricts to an automorphism of $P$, and this gives a homomorphism $c : G \to \mathrm{Aut}(P)$ whose kernel is $C_G(P)$ ([[grp.homs.n-over-c]]).
+
+  - $|\mathrm{Aut}(P)|$ is the number of units modulo $25$, which is $20$ ([[grp.homs.aut-of-cyclic]]).
+  - $P$ is abelian, so $P \le C_G(P)$, and $|G / C_G(P)|$ divides $[G : P] = 3$.
+
+  So $|c(G)|$ divides both $20$ and $3$, hence is $1$: $C_G(P) = G$, and $P$ lies in the centre $Z(G)$. Then $G/Z(G)$ is a quotient of $G/P$, which has order $3$ and is cyclic; so $G/Z(G)$ is cyclic and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). An abelian group with a cyclic subgroup $P$ of order $25$ and a subgroup $T$ of order $3$ (by [[grp.actions.cauchy]]) is their internal direct product, since both are normal, they meet in $\lbrace e \rbrace$ and $|PT| = 75$; so $G \cong C_{25} \times C_3$, which is cyclic by [[grp.products.crt]].
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 474
+  last: 492
+solves: x.grp.sylow.forcing-a-normal-sylow.07
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.burnside-normal-complement
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.products.crt
+- grp.sylow.eg-order-75
+- grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - Exercise 13; [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]]; [[grp.extensions.burnside-normal-complement]].

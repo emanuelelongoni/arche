@@ -1,0 +1,45 @@
+id: x.grp.homs.butterfly.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $C = B$, $K = \lbrace e, s \rbrace$, $L = D_6$, $L_0 = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$, $R = B$, $R_0 = \lbrace e, s \rbrace$; the isomorphism sends $K$ to $L_0$ and $r^3 K$ to $r^3 L_0 = rL_0$. (b) $C = B$, $K = \lbrace e, r^3 \rbrace$, $L = D_6$, $L_0 = \langle r \rangle$, $R = B$, $R_0 = \lbrace e, r^3 \rbrace$; the isomorphism sends $sK$ to $sL_0$, the set of the six reflections.
+
+  *Hypotheses.* $sr^2s^{-1} = r^{-2} = r^4$, and $r$ commutes with $r^2$, so conjugation by $r$ and by $s$ maps $A_0$ onto itself. The elements that do so form a subgroup, the normaliser of $A_0$ ([[grp.cosets.normaliser]]), which therefore contains $\langle r, s \rangle = D_6$; so $A_0 \trianglelefteq D_6$. $B$ is a subgroup: $r^3$ is central, because $sr^3s^{-1} = r^{-3} = r^3$; so $(r^3s)^2 = r^3 r^3 s s = e$ and the products of $r^3$, $s$ and $r^3s$ stay in $B$. $B$ is abelian of order $4$, so each of its subgroups is normal in it.
+
+  (a) $C = D_6 \cap B = B$. $A_0 \cap B = \lbrace e \rbrace$, since $r^2, r^4 \notin B$. $A \cap B_0 = \lbrace e, s \rbrace$, so $K = \lbrace e, s \rbrace$. $L = A_0 B$ has $3 \cdot 4 / 1 = 12$ elements, so $L = D_6$. $L_0 = A_0 \lbrace e, s \rbrace = \lbrace e, r^2, r^4, s, r^2s, r^4s \rbrace$. $R = \lbrace e, s \rbrace B = B$ and $R_0 = \lbrace e, s \rbrace \lbrace e \rbrace = \lbrace e, s \rbrace$. The body $C/K$ has the cosets $K$ and $r^3K = \lbrace r^3, r^3s \rbrace$. Its image is $r^3L_0$, which equals $rL_0$ because $r^3 = r \cdot r^2$ with $r^2 \in L_0$; it is the coset of $L_0$ other than $L_0$, since $r^3 \notin L_0$.
+
+  (b) Now $A \cap B_0 = \lbrace e, r^3 \rbrace$, so $K = \lbrace e, r^3 \rbrace$; $L = D_6$ as before; $L_0 = A_0 \lbrace e, r^3 \rbrace = \lbrace e, r, r^2, r^3, r^4, r^5 \rbrace = \langle r \rangle$, because $r^2 r^3 = r^5$, $r^4 r^3 = r$, and so on; $R = B$ and $R_0 = \lbrace e, r^3 \rbrace$. The coset $sK = \lbrace s, r^3s \rbrace$ goes to $sL_0$, the six reflections.
+
+  In both parts the three quotients have order $2$, and the right wing coincides with the body because $B_0 \le C$ and $A_0 \cap B = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 488
+  last: 512
+solves: x.grp.homs.butterfly.03
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]], [[tech.multiply-by-a-normal-subgroup]]. Normality of $A_0$
+    is checked on the generators $r$ and $s$, which lie in the normaliser of $A_0$, a subgroup; the orders
+    of $L$ and $L_0$ are read off as $|A_0||Y|/|A_0 \cap Y|$ for the subgroups $Y$ that normalise $A_0$;
+    the other subgroups are computed from their definitions.'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.check-on-generators]], [[tech.multiply-by-a-normal-subgroup]]. Normality of $A_0$
+    is checked on the generators $r$ and $s$, which lie in the normaliser of $A_0$, a subgroup; the orders
+    of $L$ and $L_0$ are read off as $|A_0||Y|/|A_0 \cap Y|$ for the subgroups $Y$ that normalise $A_0$;
+    the other subgroups are computed from their definitions.'
+references:
+- grp.cosets.normaliser
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.dn-subgroups
+- tech.check-on-generators
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]], [[tech.multiply-by-a-normal-subgroup]]. Normality of $A_0$ is checked
+    on the generators $r$ and $s$, which lie in the normaliser of $A_0$, a subgroup; the orders of $L$
+    and $L_0$ are read off as $|A_0||Y|/|A_0 \cap Y|$ for the subgroups $Y$ that normalise $A_0$; the
+    other subgroups are computed from their definitions.'
+  related_uses:
+  - The normal subgroups of $D_n$ used here are listed in [[grp.zoo.dn-normal-subgroups]]; the subgroup
+    $L_0$ of (a) is one of the two dihedral subgroups of order $6$ in $D_6$ ([[grp.zoo.dn-subgroups]]).

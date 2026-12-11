@@ -1,0 +1,39 @@
+id: x.grp.zoo.dihedral-group-of-order-8.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** None exists.
+
+  Every group of order at most $7$ is abelian except $S_3$, of order $6$ ([[grp.classification.order-up-to-7]]). In an abelian group every subgroup is normal, so $K$ would be normal in $G$. So $G \cong S_3$. The normal subgroups of $S_3$ are $\lbrace e \rbrace$, $A_3$ and $S_3$ ([[grp.zoo.s3]]); $H$ is one of these.
+
+  - $H = \lbrace e \rbrace$: then $K = \lbrace e \rbrace$, normal in $G$.
+  - $H = A_3$, of order $3$: its subgroups are $\lbrace e \rbrace$ and $A_3$ (Lagrange's theorem), both normal in $S_3$.
+  - $H = S_3$: then $K$ is normal in $H = G$ by hypothesis.
+
+  In every case $K$ is normal in $G$. The smallest witness has order $8$: $\langle s \rangle \trianglelefteq K_1 \trianglelefteq D_4$ ([[grp.zoo.d4-normality-not-transitive]]).
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 755
+  last: 776
+solves: x.grp.zoo.dihedral-group-of-order-8.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian
+    ones are dismissed at once.'
+references:
+- grp.classification.order-up-to-7
+- grp.nilpotent.nilpotent-group
+- grp.zoo.d4-normality-not-transitive
+- grp.zoo.q8
+- grp.zoo.s3
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian ones
+    are dismissed at once.'
+  related_uses:
+  - 'The same search shows that $D_4$ and $Q_8$ are the smallest groups with many other properties: the
+    smallest non-abelian groups with an automorphism that is not inner, and the smallest non-abelian nilpotent
+    groups ([[grp.nilpotent.nilpotent-group]]); compare the search that finds $Q_8$ as the smallest non-abelian
+    group with every subgroup normal ([[grp.zoo.q8]]).'

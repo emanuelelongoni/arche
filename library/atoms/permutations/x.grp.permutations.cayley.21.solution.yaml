@@ -1,0 +1,22 @@
+id: x.grp.permutations.cayley.21.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  By Cayley's theorem each group of order $n$ is isomorphic to a subgroup of $S_n$ with $n$ elements. Isomorphic groups may give different subgroups, but each isomorphism class contains at least one subgroup of $S_n$ of order $n$, and different classes contain different subgroups. So the number of classes is at most the number of $n$-element subsets of $S_n$, which is $\binom{n!}{n}$.
+
+  Another bound: a group of order $n$ is isomorphic to one on the set $\lbrace 1, \dots, n \rbrace$, which is fixed by its multiplication table, an $n \times n$ array with entries in $\lbrace 1, \dots, n \rbrace$. So there are at most $n^{n^2}$ classes. For $n = 3$ the two bounds are $\binom{6}{3} = 20$ and $3^9 = 19683$; the true number is $1$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 949
+  last: 964
+solves: x.grp.permutations.cayley.21
+techniques: []
+references:
+- grp.classification.order-up-to-15
+- grp.permutations.minimal-degree
+annotations:
+  technique_note:
+  - None from the registry. The proof is a pigeonhole count over a finite set that Cayley's theorem provides.
+  related_uses:
+  - '[[grp.classification.order-up-to-15]], where the numbers are found exactly for small $n$; [[grp.permutations.minimal-degree]].'

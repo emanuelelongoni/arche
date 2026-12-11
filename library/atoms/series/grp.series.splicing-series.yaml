@@ -1,0 +1,21 @@
+id: grp.series.splicing-series
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (splicing a series of a quotient onto a series of a normal subgroup).** Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the quotient map.
+
+  1. Let $G/N = Q_0 \ge Q_1 \ge \cdots \ge Q_m = 1$ be a subnormal series of $G/N$ and $N = N_0 \ge N_1 \ge \cdots \ge N_k = 1$ a subnormal series of $N$. Put $M_i = \pi^{-1}(Q_i)$, the set of $g \in G$ with $gN \in Q_i$. Then
+
+  $$G = M_0 \ \ge\ M_1 \ \ge\ \cdots\ \ge\ M_m = N = N_0 \ \ge\ N_1 \ \ge\ \cdots\ \ge\ N_k = 1$$
+
+  is a subnormal series of $G$ of length $m + k$, with $M_i / M_{i+1} \cong Q_i / Q_{i+1}$ for $i < m$. So its factors are those of the series of $G/N$ followed by those of the series of $N$. It is called the series *spliced* from the two.
+
+  2. Every subnormal series $G = G_0 \ge \cdots \ge G_l = 1$ of $G$ that has $N$ as a term arises in this way. More exactly, for each position $m$ with $G_m = N$, the pair $Q_i = G_i / N$ for $i \le m$ and $N_j = G_{m+j}$ for $j \le l - m$ splices to it, and it is the only pair whose series of $G/N$ has length $m$ that does. If $N$ is a term at more than one position, each position gives its own pair: in $\mathbb{Z}/4 \ge \langle 2 \rangle \ge \langle 2 \rangle \ge 0$ with $N = \langle 2 \rangle$, the position $m = 1$ gives the series $(\mathbb{Z}/4)/N \ge 1$ of $G/N$ with $N \ge N \ge 0$, and $m = 2$ gives $(\mathbb{Z}/4)/N \ge N/N \ge 1$ with $N \ge 0$, and both splice to the same series.
+
+  3. The spliced series is a normal series of $G$ if and only if the series of $G/N$ is a normal series of $G/N$ and every $N_j$ is normal in $G$, not only in $N$.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 179
+  last: 191
+references: []

@@ -1,0 +1,51 @@
+id: grp.products.sn-as-semidirect.proof-act-on-the-three-pairings
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 3: let $S_4$ act on the three pairings.**
+
+  *Idea.* There are three ways to split four points into two pairs, and $S_4$ permutes them. The kernel of this action is $V$, and the permutations fixing the point $4$ act on the three pairings exactly as they act on $1, 2, 3$.
+
+  A *pairing* is a splitting of the set with elements $1, 2, 3, 4$ into two subsets of two elements. There are three, one for each partner of $4$:
+
+  $$\Pi_1 = 14 \mid 23, \qquad \Pi_2 = 24 \mid 13, \qquad \Pi_3 = 34 \mid 12 .$$
+
+  A permutation $\sigma$ carries the pairing $ab \mid cd$ to the pairing $\sigma(a)\sigma(b) \mid \sigma(c)\sigma(d)$. The identity carries each pairing to itself, and applying $\tau$ and then $\sigma$ is applying $\sigma\tau$; so this is an action of $S_4$ on the set of three pairings, and it gives a homomorphism $\theta$ from $S_4$ to the group of permutations of that set, a group with $6$ elements ([[grp.actions.permutation-representation]]).
+
+  *On $P$.* Let $\sigma \in P$. The pairing $\sigma \cdot \Pi_j$ pairs $\sigma(4) = 4$ with $\sigma(j)$, so $\sigma \cdot \Pi_j = \Pi_{\sigma(j)}$. So $\sigma$ permutes the pairings as it permutes their indices $1, 2, 3$. Different elements of $P$ permute $1, 2, 3$ differently, and every permutation of $1, 2, 3$ comes from an element of $P$. Hence $\theta$ restricted to $P$ is a bijection from $P$ onto the group of all permutations of the three pairings. In particular $\theta$ is surjective, and $P \cap \ker\theta = \lbrace e \rbrace$.
+
+  *The kernel.* By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $|\ker\theta| = 24/6 = 4$. The permutation $(a\,b)(c\,d)$ carries $ab \mid cd$ to itself; it carries $ac \mid bd$ to $bd \mid ac$, the same pairing; and it carries $ad \mid bc$ to $bc \mid ad$, the same pairing. So the three permutations of cycle type $2 + 2$ lie in the kernel, and with $e$ they are four elements. Hence $\ker\theta = V$. This shows that $V$ is a subgroup and that it is normal ([[grp.homs.kernel-normal]]), and that $S_4 / V$ is isomorphic to the group of permutations of three objects, $S_3$.
+
+  *The decomposition.* $V \cap P = \ker\theta \cap P = \lbrace e \rbrace$. For $g \in S_4$ choose $\sigma \in P$ with $\theta(\sigma) = \theta(g)$; then $g\sigma^{-1} \in \ker\theta = V$, so $g \in VP$. Hence $S_4 = V \rtimes P$.
+
+  *For $A_4$.* The elements of $V$ are even, so $V \le A_4$. If $g \in A_4$ and $g = v\sigma$ with $v \in V$, $\sigma \in P$, then $\sigma = v^{-1} g$ is even; the even elements of $P$ are $e$, $(1\,2\,3)$ and $(1\,3\,2)$. So $A_4 = V \langle (1\,2\,3) \rangle$ with $V \cap \langle (1\,2\,3) \rangle = \lbrace e \rbrace$, which gives $A_4 = V \rtimes \langle (1\,2\,3) \rangle$. The restriction of $\theta$ to $A_4$ has kernel $V$ and image $\theta(\langle (1\,2\,3) \rangle)$, of order $3$; so $A_4 / V \cong C_3$. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 472
+  last: 495
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]].'
+legacy_target: grp.products.sn-as-semidirect
+references:
+- grp.actions.action
+- grp.actions.permutation-representation
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]].'
+  packaging:
+  - Direct.

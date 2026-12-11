@@ -1,0 +1,48 @@
+id: x.grp.extensions.schur-centre-finite-index.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  *$Z(G)$ has finite index.* Let $g_1, \dots, g_k$ generate $G$. Letting $G$ act on itself by conjugation, the class of $g_i$ is the orbit of $g_i$ and $C_G(g_i)$ is its stabiliser, so $[G : C_G(g_i)]$ is the size of the class ([[grp.actions.orbit-stabiliser-index]]), finite by hypothesis. An element commuting with each $g_i$ commutes with all of $G$, because the centraliser of an element is a subgroup; so $Z(G) = \bigcap_i C_G(g_i)$, which has finite index by [[grp.cosets.poincare]].
+
+  *$G'$ is finite.* By Schur's theorem.
+
+  *The elements of finite order.* $G/G'$ is abelian and finitely generated, so its elements of finite order form a finite subgroup $\bar T$ ([[grp.abelian.finitely-generated-structure]]). Let $T$ be the preimage of $\bar T$ in $G$, a normal subgroup (the preimage of a subgroup of an abelian quotient is normal, since it contains $G'$) with $|T| = |\bar T| \cdot |G'|$, finite. If $g$ has finite order then so does $g G'$, so $g \in T$. Conversely, if $g \in T$ then $(gG')^r = G'$ for some $r \ge 1$, so $g^r \in G'$, which is finite, and $g^r$ and hence $g$ has finite order. So $T$ is exactly the set of elements of finite order.
+
+  Without finite generation the first and third conclusions can fail while the second holds: the witness of [[grp.extensions.false-converse-of-schur]] has every class of size at most $2$ and $G' = \lbrace e, z \rbrace$ finite, but its centre has infinite index, and it is an infinite group in which every element has finite order, since $(a, b, c)^2 = (0, 0, a \cdot b)$ and so $(a, b, c)^4 = e$. All three fail in the restricted direct product of countably many copies of $S_3$ (sequences of elements of $S_3$ with only finitely many entries different from $e$, multiplied entrywise). A class there is the set of sequences obtained by conjugating each non-identity entry within $S_3$, so it has at most $3^r$ elements if $r$ entries differ from $e$, and is finite. The centre is trivial, since a central sequence has every entry in $Z(S_3) = \lbrace e \rbrace$, so it has infinite index. $G'$ contains, for every $i$, the sequence with $(1\,2\,3)$ in place $i$ and $e$ elsewhere, so it is infinite. Every element has order dividing $6$, so the elements of finite order are the whole infinite group.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 638
+  last: 657
+solves: x.grp.extensions.schur-centre-finite-index.15
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]]; [[tech.bound-the-index-of-an-intersection]] (through
+    [[grp.cosets.poincare]]); [[tech.check-on-generators]] (an element commuting with the generators is
+    central).'
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.act-by-conjugation-on-elements]]; [[tech.bound-the-index-of-an-intersection]] (through
+    [[grp.cosets.poincare]]); [[tech.check-on-generators]] (an element commuting with the generators is
+    central).'
+- atom: tech.check-on-generators
+  citation: '[[tech.act-by-conjugation-on-elements]]; [[tech.bound-the-index-of-an-intersection]] (through
+    [[grp.cosets.poincare]]); [[tech.check-on-generators]] (an element commuting with the generators is
+    central).'
+references:
+- grp.abelian.finitely-generated-structure
+- grp.abelian.torsion-subgroup
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.poincare
+- grp.extensions.false-converse-of-schur
+- grp.extensions.finite-derived-finitely-generated
+- tech.act-by-conjugation-on-elements
+- tech.bound-the-index-of-an-intersection
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]]; [[tech.bound-the-index-of-an-intersection]] (through [[grp.cosets.poincare]]);
+    [[tech.check-on-generators]] (an element commuting with the generators is central).'
+  related_uses:
+  - The same argument is the proof of [[grp.extensions.finite-derived-finitely-generated]]. Groups in
+    which every conjugacy class is finite are called FC-groups. Reading torsion off a finitely generated
+    abelian quotient is also how [[grp.abelian.torsion-subgroup]] is used.

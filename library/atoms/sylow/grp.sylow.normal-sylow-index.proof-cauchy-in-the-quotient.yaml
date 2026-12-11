@@ -1,0 +1,34 @@
+id: grp.sylow.normal-sylow-index.proof-cauchy-in-the-quotient
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the index theorem: pull a subgroup of order $p$ back from $G/N$.**
+
+  *Idea.* If $p$ divided $|G/N|$, the quotient would have a subgroup of order $p$, and its preimage in $G$ would be a $p$-subgroup strictly larger than $N$.
+
+  Suppose, for a contradiction, that $p$ divides $[G : N]$. Since $N$ is normal, $G/N$ is a group ([[grp.cosets.quotient-group]]) of order $[G:N]$. By Cauchy's theorem ([[grp.actions.cauchy]]) it has an element of order $p$, and that element generates a subgroup $\bar{H}$ of $G/N$ of order $p$. By the correspondence theorem ([[grp.homs.correspondence]]), $\bar{H} = H/N$ for a subgroup $H$ of $G$ with $N \le H$. By Lagrange's theorem applied to $N \le H$, $|H| = |N| \cdot |H/N| = p\,|N|$, a power of $p$. So $H$ is a $p$-subgroup of $G$ properly containing $N$, against the maximality of $N$. Hence $p$ does not divide $[G:N]$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 272
+  last: 281
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.normal-sylow-index
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Contradiction.

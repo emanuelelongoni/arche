@@ -1,0 +1,34 @@
+id: x.grp.actions.classes-and-subgroups.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $1, 15, 20, 12, 12$, so $60 = 1 + 12 + 12 + 15 + 20$. (b) No.
+
+  (a) $A_5$ is normal of index $2$ in $S_5$, so [[grp.actions.class-in-normal-subgroup-of-prime-index]] applies to each class with $p = 2$. The odd permutation $(1\,2)$ commutes with $(1\,2)(3\,4)$, and the odd permutation $(4\,5)$ commutes with $(1\,2\,3)$ (disjoint cycles commute), so those two classes stay whole, of sizes $15$ and $20$. The centraliser of $\sigma$ in $S_5$ has $120/24 = 5$ elements and contains the $5$ powers of $\sigma$, so it is $\langle \sigma \rangle$, which consists of even permutations. So nothing outside $A_5$ commutes with $\sigma$, and its class splits into two classes of $A_5$ with $24/2 = 12$ elements each.
+
+  (b) By the relabelling rule ([[grp.permutations.conjugacy-is-cycle-type]]), $\tau = (2\,3\,5\,4)$ conjugates $\sigma$ to $(1\,3\,5\,2\,4) = \sigma^2$: it sends $1, 2, 3, 4, 5$ to $1, 3, 5, 2, 4$. The elements of $S_5$ conjugating $\sigma$ to $\sigma^2$ form the coset $\tau\, C_{S_5}(\sigma) = \tau \langle \sigma \rangle$, because $g\sigma g^{-1} = \tau\sigma\tau^{-1}$ exactly when $\tau^{-1} g$ commutes with $\sigma$. Since $\tau$ is a $4$-cycle, it is odd, and $\sigma$ is even, every element of $\tau\langle\sigma\rangle$ is odd. So no element of $A_5$ conjugates $\sigma$ to $\sigma^2$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 626
+  last: 646
+solves: x.grp.actions.classes-and-subgroups.04
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]]: in (b), the set of elements carrying $\sigma$ to $\sigma^2$ under
+    conjugation is a coset of the centraliser, so one conjugating element decides the parity of all of
+    them.'
+references:
+- grp.actions.class-in-normal-subgroup-of-prime-index
+- grp.permutations.a5-simple
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugacy-is-cycle-type
+- tech.fibres-are-cosets
+- x.grp.actions.class-equation.12
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]]: in (b), the set of elements carrying $\sigma$ to $\sigma^2$ under conjugation
+    is a coset of the centraliser, so one conjugating element decides the parity of all of them.'
+  related_uses:
+  - The general rule for $A_n$ is [[grp.permutations.class-splitting-in-an]]; the class equation of $A_5$
+    by centralisers is [[x.grp.actions.class-equation.12]], and it leads to [[grp.permutations.a5-simple]].

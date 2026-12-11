@@ -1,0 +1,30 @@
+id: grp.cosets.index-of-intersection-equality.proof-tower
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the equality criterion: compare the second factor of the tower.**
+
+  *Idea.* In Proof A of Poincaré's inequality the only loss is in the second factor, and that factor is compared with $[G:K]$ by a theorem that also says when the two are equal.
+
+  By the tower law ([[grp.cosets.index-multiplicative]]), $[G : H \cap K] = [G:H]\,[H : H \cap K]$, all three numbers being finite by [[grp.cosets.index-of-intersection]]. Since $[G:H]$ is a positive whole number, $[G:H]\,[H : H \cap K] = [G:H]\,[G:K]$ holds if and only if $[H : H \cap K] = [G:K]$, and by statement 2 of [[grp.cosets.index-of-intersection]] that holds if and only if $HK = G$.
+
+  For the second equivalence: the set of inverses of the elements of $HK$ is $KH$, because $(hk)^{-1} = k^{-1} h^{-1}$ and $h, k$ range over the subgroups $H, K$ exactly when $h^{-1}, k^{-1}$ do. The set of inverses of the elements of $G$ is $G$. So $HK = G$ if and only if $KH = G$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 227
+  last: 238
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
+- atom: grp.cosets.index-of-intersection
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
+legacy_target: grp.cosets.index-of-intersection-equality
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.index-of-intersection
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
+  packaging:
+  - Direct; a chain of equivalences.

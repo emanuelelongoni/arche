@@ -1,0 +1,23 @@
+id: x.grp.sylow.no-simple-below-60.07
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 7.** The following argument claims that no group of order $60$ is simple. Since $A_5$ is a simple group of order $60$, some step is wrong. Find the first wrong step and say why it is wrong.
+
+  > Suppose $G$ is simple of order $60 = 2^2 \cdot 3 \cdot 5$.
+  > (1) $n_3 \in \lbrace 1, 4, 10 \rbrace$. Simplicity excludes $1$, and $4$ is excluded because $60 \nmid 4!$. So $n_3 = 10$, and a Sylow $3$-subgroup has a normaliser of order $6$.
+  > (2) $n_2 \in \lbrace 1, 3, 5, 15 \rbrace$. Simplicity excludes $1$, and $3$ is excluded because $60 \nmid 3!$. So $n_2 \in \lbrace 5, 15 \rbrace$.
+  > (3) Neither $5$ nor $15$ is $1$ modulo $4$. So there are Sylow $2$-subgroups $P \ne Q$ whose intersection $D$ has order $2$.
+  > (4) $D$ has index $2$ in $P$ and in $Q$, so $M = N_G(D)$ contains both, and $n_2(M) \ge 3$. So $|M| = 4t$ where $t$ divides $15$ and is a multiple of $n_2(M)$; $t \in \lbrace 3, 5, 15 \rbrace$.
+  > (5) If $t = 15$ then $D$ is normal in $G$. If $t = 5$ then $M$ has index $3$, and $G$ maps to $S_3$ with a kernel other than $\lbrace e \rbrace$ and $G$. So $t = 3$: $|M| = 12$ and $n_2(M) = 3$.
+  > (6) A group of order $12$ with three Sylow $2$-subgroups has a normal Sylow $3$-subgroup, so the Sylow $3$-subgroup $R$ of $M$ is normal in $M$. Then $M \le N_G(R)$, so $12$ divides $|N_G(R)| = 6$, which is absurd.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 630
+  last: 655
+task:
+  level: 3
+  marking: rule
+  form: find-flaw
+references: []

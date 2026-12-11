@@ -1,0 +1,19 @@
+id: grp.extensions.false-central-by-finite-is-finite-times-abelian.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  The group $H_2$ of Case 2: the integer Heisenberg group with the third coordinate modulo $2$. Its centre, the triples with $a$ and $b$ even, has index $4$, and it is not abelian since $[x, y] = z \ne e$.
+
+  Suppose $H_2 \cong F \times A$ with $F$ finite and $A$ abelian. Every element of $F \times \lbrace e \rbrace$ has finite order, so the isomorphism carries $F$ into the set of elements of finite order of $H_2$. By the power formula, $(a, b, c)^k = (ka, kb, \dots)$ for $k \ge 1$, which is $e$ only if $a = b = 0$; so the elements of finite order are $e$ and $z$. So $|F| \le 2$, $F$ is abelian, and $F \times A$ is abelian, while $H_2$ is not. This contradiction shows no such decomposition exists.
+
+  *Where the argument fails.* $G'$ and $G/G'$ are the right sizes, but the extension of $G' = \lbrace e, z \rbrace$ by $G/G' \cong \mathbb{Z}^2$ (via $(a, b, c) \mapsto (a, b)$) does not split: any two lifts $(1, 0, c)$ and $(0, 1, c')$ of the generators of $\mathbb{Z}^2$ have commutator $z \ne e$, so no homomorphic section exists, as its image would be abelian. A central extension that splits is a direct product ([[grp.extensions.split-central-is-direct]]), so the failure is exactly the failure to split. Contrast an infinite cyclic quotient, which always splits ([[grp.extensions.free-quotient-splits]]); $\mathbb{Z}^2$ is free abelian but not free, as in [[grp.extensions.false-free-abelian-quotient-splits]].
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 316
+  last: 326
+refutes: grp.extensions.false-central-by-finite-is-finite-times-abelian
+references:
+- grp.extensions.false-free-abelian-quotient-splits
+- grp.extensions.free-quotient-splits
+- grp.extensions.split-central-is-direct

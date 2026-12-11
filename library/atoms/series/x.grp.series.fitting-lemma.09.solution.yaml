@@ -1,0 +1,29 @@
+id: x.grp.series.fitting-lemma.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $G = C_8 = \langle g \rangle$ with $f(x) = x^2$; the order $8$ is least.
+
+  For this $f$: $\ker f = \lbrace e, g^4 \rbrace$, $\ker f^2 = \lbrace x : x^4 = e \rbrace = \langle g^2 \rangle$ of order $4$, and $\ker f^3 = \lbrace x : x^8 = e \rbrace = C_8$.
+
+  Lower bound. Let $f$ be an endomorphism of a finite group $G$ with $\ker f \ne \ker f^2 \ne \ker f^3$. Also $\ker f \ne 1$: otherwise $f$ is injective, so are its powers, and all the kernels are $1$. So
+
+  $$1 < \ker f < \ker f^2 < \ker f^3 \le G$$
+
+  is a chain of subgroups with three strict inclusions. By Lagrange's theorem the order of each subgroup in a strict inclusion is a proper divisor of the order of the next, so each order is at least twice the one before, and $|G| \ge 2 \cdot 2 \cdot 2 = 8$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 844
+  last: 869
+solves: x.grp.series.fitting-lemma.09
+techniques: []
+references:
+- grp.series.eg-power-maps-on-cyclic-groups
+- grp.series.length-inequalities
+annotations:
+  technique_note:
+  - None from the registry. The bound is Lagrange's theorem applied along a chain of subgroups.
+  related_uses:
+  - '[[grp.series.eg-power-maps-on-cyclic-groups]], the row $(8, 2)$; [[grp.series.length-inequalities]],
+    where the same doubling bounds the length of a chain of subgroups by $\log_2 |G|$.'

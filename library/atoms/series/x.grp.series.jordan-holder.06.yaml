@@ -1,0 +1,22 @@
+id: x.grp.series.jordan-holder.06
+kind: problem
+cluster: series
+status: draft
+body: |-
+  **Exercise 6.** The following argument claims that any two composition series $G = G_0 > \cdots > G_n = 1$ and $G = H_0 > \cdots > H_m = 1$ of a group $G$ have $m = n$ and $G_i / G_{i+1} \cong H_i / H_{i+1}$ for every $i$: the factors agree position by position. Exactly one step is wrong. Which, and why?
+
+  1. Induct on $n$, assuming the claim for every group with a composition series of length less than $n$. If $n = 0$, then $G = 1$ and $m = 0$; if $n = 1$, $G$ is simple and both series are $G > 1$.
+  2. Let $M = G_1$ and $N = H_1$. If $M = N$, the induction hypothesis in $M$, which has the composition series $G_1 > \cdots > G_n$ of length $n - 1$, gives $m = n$ and $G_i/G_{i+1} \cong H_i/H_{i+1}$ for $i \ge 1$, and the top factors are both $G/M$.
+  3. If $M \ne N$, put $D = M \cap N$. By the diamond lemma, $G/M \cong N/D$, $G/N \cong M/D$, and $D$ is a maximal normal subgroup of $M$ and of $N$.
+  4. $D$ has a composition series $D = D_0 > \cdots > D_k = 1$. By the induction hypothesis in $M$, applied to $M > G_2 > \cdots$ (length $n - 1$) and $M > D > D_1 > \cdots$, we get $k = n - 2$, $M/G_2 \cong M/D$ and $G_{i+1}/G_{i+2} \cong D_{i-1}/D_i$ for $i \ge 1$. Then $N > D > D_1 > \cdots$ has length $n - 1$, and the induction hypothesis in $N$ gives $m = n$, $N/H_2 \cong N/D$ and $H_{i+1}/H_{i+2} \cong D_{i-1}/D_i$ for $i \ge 1$.
+  5. Hence $G_i / G_{i+1} \cong H_i / H_{i+1}$ for every $i \ge 2$.
+  6. At positions $0$ and $1$: the series $G > M > D > \cdots$ and $G > N > D > \cdots$ have top factors $G/M$ and $G/N$, and $G/M \cong N/D$; so $G_0/G_1 \cong H_0/H_1$, and in the same way $G_1/G_2 \cong H_1/H_2$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 626
+  last: 646
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

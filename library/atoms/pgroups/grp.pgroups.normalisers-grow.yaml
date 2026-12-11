@@ -1,0 +1,15 @@
+id: grp.pgroups.normalisers-grow
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (normalisers grow).** Let $G$ be a finite $p$-group and $H$ a subgroup with $H \ne G$. Then $H$ is a proper subgroup of $N_G(H)$, so $[N_G(H) : H]$ is a power of $p$ greater than $1$.
+
+  Consequently, starting from any subgroup $H \ne G$ and taking normalisers repeatedly, $H \le N_G(H) \le N_G(N_G(H)) \le \cdots$, each inclusion is strict until $G$ is reached, and $G$ is reached after finitely many strict steps. Both hypotheses are needed: that $G$ is a $p$-group ([[grp.pgroups.false-normalisers-grow-in-general]]) and that $G$ is finite ([[grp.pgroups.false-normalisers-grow-in-infinite-p-groups]]).
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 184
+  last: 188
+references:
+- grp.pgroups.false-normalisers-grow-in-general
+- grp.pgroups.false-normalisers-grow-in-infinite-p-groups

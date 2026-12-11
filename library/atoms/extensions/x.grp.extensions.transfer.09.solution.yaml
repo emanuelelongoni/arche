@@ -1,0 +1,30 @@
+id: x.grp.extensions.transfer.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** B, F, D, G, A, E. Lines C and H do not belong.
+
+  B introduces the second transversal and its numbering. F defines $k_i$, which needs that numbering. D uses $t'_i = t_i k_i$ from F, and the step $t_{g(i)} = t'_{g(i)} k_{g(i)}^{-1}$ from the same line. G reads the factor off D. A needs the $\tilde h_i$ of G. E finishes A.
+
+  Line C is false: $H$ need not be normal, and even when it is, conjugating $h_i$ by $k_i$ and by $k_{g(i)}^{-1}$ need not give $h_i$ back. Line H draws a false conclusion from it: the product in $H$ can change, as [[grp.extensions.false-transfer-without-abelianising]] shows.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 477
+  last: 503
+solves: x.grp.extensions.transfer.09
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.extensions.commutator-pairing
+- grp.extensions.factor-set
+- grp.extensions.false-transfer-without-abelianising
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same pattern (change the representatives, compute the change, see it cancel in an abelian group)
+    shows that the class of a factor set does not depend on the section, [[grp.extensions.factor-set]],
+    and that the commutator of two lifts in a central extension does not depend on the lifts, [[grp.extensions.commutator-pairing]].

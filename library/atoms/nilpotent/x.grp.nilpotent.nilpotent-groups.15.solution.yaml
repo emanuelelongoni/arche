@@ -1,0 +1,44 @@
+id: x.grp.nilpotent.nilpotent-groups.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  By strong induction on $n = |G|$. If $n = 1$ there is nothing to prove. Let $n > 1$. By [[grp.nilpotent.normal-meets-centre]], $Z(G) \ne \lbrace e \rbrace$, so $G/Z(G)$ has order less than $n$. It is nilpotent by [[grp.nilpotent.closure-properties]], and its order divides $n$, so it is square-free. By the induction hypothesis $G/Z(G)$ is cyclic, so $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+
+  Now write $n = p_1 p_2 \cdots p_t$ with distinct primes $p_j$. By Cauchy's theorem ([[grp.actions.cauchy]]) there is an element $x_j$ of order $p_j$ for each $j$. The $x_j$ commute, since $G$ is abelian, and their orders are pairwise coprime. By [[grp.foundations.commuting-coprime-orders]], $x_1 x_2$ has order $p_1 p_2$; this is coprime to $p_3$, so $x_1 x_2 x_3$ has order $p_1 p_2 p_3$; continuing, $x_1 \cdots x_t$ has order $n$. So $G$ is cyclic. $\blacksquare$
+
+
+  *Both hypotheses are needed.* $S_3$ has square-free order $6$ and is not cyclic: it is not nilpotent. $V_4$ is abelian, so nilpotent, and is not cyclic: $4$ is not square-free.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 836
+  last: 855
+solves: x.grp.nilpotent.nilpotent-groups.15
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.pass-to-quotient-by-centre]], [[tech.induct-on-the-order]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.pass-to-quotient-by-centre
+  citation: '[[tech.pass-to-quotient-by-centre]], [[tech.induct-on-the-order]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.pass-to-quotient-by-centre]], [[tech.induct-on-the-order]], [[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.quotient-by-centre-cyclic
+- grp.foundations.commuting-coprime-orders
+- grp.nilpotent.closure-properties
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.normal-meets-centre
+- grp.nilpotent.p-groups-nilpotent
+- grp.products.crt
+- tech.induct-on-the-order
+- tech.pass-to-quotient-by-centre
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  packaging:
+  - Strong induction on the order.
+  technique_note:
+  - '[[tech.pass-to-quotient-by-centre]], [[tech.induct-on-the-order]], [[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - 'Passing to $G/Z(G)$ and inducting is the first proof of [[grp.nilpotent.p-groups-nilpotent]]. With
+    [[grp.nilpotent.direct-product-of-sylows]] the exercise becomes immediate: a finite nilpotent group
+    of square-free order is a product of groups of prime order, which is cyclic by [[grp.products.crt]].'

@@ -1,0 +1,20 @@
+id: grp.order.conjugates-form-antichain
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (a conjugate inside a subgroup).** Let $G$ be a group, $H \le G$ and $g \in G$ with $gHg^{-1} \subseteq H$. If
+
+  - (a) $H$ is finite, or
+  - (b) $H$ has finite index in $G$, or
+  - (c) $g$ has finite order,
+
+  then $gHg^{-1} = H$. Consequently, if $H$ is finite or of finite index, then the distinct conjugates of $H$ are pairwise incomparable: the set of conjugates of $H$ is an antichain in the poset of subgroups of $G$. The same holds for every subgroup $H$ when every element of $G$ has finite order.
+
+  The three hypotheses cannot all be dropped: [[grp.order.false-conjugate-inside-is-equal]] gives $H$ infinite, of infinite index, and $g$ of infinite order, with $gHg^{-1} \subsetneq H$, so it fails all three. Dropping only one of them leaves the other two, and the theorem with those two is still true, since it is weaker.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 187
+  last: 197
+references:
+- grp.order.false-conjugate-inside-is-equal

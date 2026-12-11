@@ -1,0 +1,40 @@
+id: x.grp.pgroups.automorphisms.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $\lvert G \rvert = p^n$ with $n \ge 3$ and $d = d(G)$; $d \ge 1$ since $G$ is not trivial.
+
+  *Case 1: $G$ is cyclic.* Then $\lvert \operatorname{Aut}(G) \rvert = p^{n-1}(p - 1)$ ([[grp.homs.aut-of-cyclic]]) and $n - 1 \ge 2$.
+
+  *Case 2: $G$ is elementary abelian.* Then $d = n \ge 3$ and $\lvert \operatorname{Aut}(G) \rvert = \prod_{i=0}^{n-1}(p^n - p^i)$ ([[grp.pgroups.elementary-abelian-automorphisms]]); the factors with $i = 1$ and $i = 2$ contribute $p \cdot p^2$.
+
+  *Case 3: neither.* Then $d \ge 2$, because $d = 1$ means cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]), and $\Phi(G)$ is not trivial, because $G$ is not elementary abelian. By part 4 of [[grp.pgroups.central-shear-automorphisms]], the subgroup $K$ of $\operatorname{Aut}(G)$ has order at least $p^d \ge p^2$; it is a $p$-group, so $p^2$ divides $\lvert K \rvert$, which divides $\lvert \operatorname{Aut}(G) \rvert$.
+
+  *Order $p^2$.* The groups are $C_{p^2}$ and $C_p \times C_p$ ([[grp.pgroups.order-p-squared]]). $\lvert \operatorname{Aut}(C_{p^2}) \rvert = p(p-1)$, and $p$ does not divide $p - 1$. $\lvert \operatorname{Aut}(C_p \times C_p) \rvert = (p^2 - 1)(p^2 - p) = p(p-1)^2(p+1)$, and $p$ divides neither $p - 1$ nor $p + 1$. So in both cases $p$ divides the order of the automorphism group exactly once.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 872
+  last: 893
+solves: x.grp.pgroups.automorphisms.10
+techniques:
+- atom: tech.shear-by-a-central-homomorphism
+  citation: '[[tech.shear-by-a-central-homomorphism]] (Case 3 rests on the $p^d$ shears); the split into
+    cases is by the two ways the shears can be too few.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.automorphism-of-order-p
+- grp.pgroups.central-shear-automorphisms
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.order-p-squared
+- tech.shear-by-a-central-homomorphism
+annotations:
+  technique_note:
+  - '[[tech.shear-by-a-central-homomorphism]] (Case 3 rests on the $p^d$ shears); the split into cases
+    is by the two ways the shears can be too few.'
+  related_uses:
+  - Part 2 of [[grp.pgroups.automorphism-of-order-p]] gets $p^2$ from inner automorphisms when $G$ is
+    not abelian; the argument here does not need to know whether $G$ is abelian. The shears reappear as
+    the kernel $L$ in Proof B of [[grp.pgroups.aut-acts-on-frattini-quotient]].

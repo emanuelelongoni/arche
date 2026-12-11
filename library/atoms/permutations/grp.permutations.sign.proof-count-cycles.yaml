@@ -1,0 +1,37 @@
+id: grp.permutations.sign.proof-count-cycles
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the parity theorem: follow the number of cycles.**
+
+  *Idea.* Each transposition changes the number of cycles by exactly one, so it flips the parity of $n - c$. Starting from $e$, where $n - c = 0$, the parity of $n - c(\sigma)$ therefore records the parity of the number of factors in any factorisation of $\sigma$.
+
+  This proves part 2. Let $\sigma = \tau_1 \tau_2 \cdots \tau_m$ with every $\tau_j$ a transposition. Put $\pi_0 = e$ and $\pi_j = \pi_{j-1}\tau_j$ for $1 \le j \le m$, so that $\pi_m = \sigma$. By [[grp.permutations.transposition-merges-or-splits]], multiplying on the right by a transposition changes the number of cycles by exactly one: $c(\pi_j) = c(\pi_{j-1}) \pm 1$. Hence
+
+  $$(-1)^{n - c(\pi_j)} = -\,(-1)^{n - c(\pi_{j-1})} \qquad (1 \le j \le m).$$
+
+  Since $c(\pi_0) = c(e) = n$, induction on $j$ gives $(-1)^{n - c(\pi_j)} = (-1)^j$, and for $j = m$
+
+  $$(-1)^m = (-1)^{\,n - c(\sigma)} .$$
+
+  The right-hand side depends only on $\sigma$. So two factorisations of $\sigma$, of lengths $m$ and $m'$, have $(-1)^m = (-1)^{m'}$, which is part 2. The lemma [[grp.permutations.parity-reduces-to-the-identity]] gives parts 1 and 3 and the sign, and the display shows $\operatorname{sgn}(\sigma) = (-1)^{n - c(\sigma)}$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 236
+  last: 253
+cited_uses:
+- atom: grp.permutations.parity-reduces-to-the-identity
+  citation: '[[grp.permutations.transposition-merges-or-splits]], [[grp.permutations.parity-reduces-to-the-identity]].'
+- atom: grp.permutations.transposition-merges-or-splits
+  citation: '[[grp.permutations.transposition-merges-or-splits]], [[grp.permutations.parity-reduces-to-the-identity]].'
+legacy_target: grp.permutations.sign
+references:
+- grp.permutations.parity-reduces-to-the-identity
+- grp.permutations.transposition-merges-or-splits
+annotations:
+  uses_note:
+  - '[[grp.permutations.transposition-merges-or-splits]], [[grp.permutations.parity-reduces-to-the-identity]].'
+  packaging:
+  - 'Direct: a quantity with two values that every factor flips, followed by induction on the number of
+    factors.'

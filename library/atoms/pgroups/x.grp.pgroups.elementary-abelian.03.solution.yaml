@@ -1,0 +1,28 @@
+id: x.grp.pgroups.elementary-abelian.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.**
+
+  - $C_8 \times C_2 \times C_2$: $\Omega_1 = \lbrace (a, b, c) : a \in \lbrace 0, 4 \rbrace \rbrace$, order $8$; $2A = \lbrace (a, 0, 0) : a \in \lbrace 0, 2, 4, 6 \rbrace \rbrace$, order $4$; $|A/2A| = 32/4 = 8$.
+  - $C_4 \times C_4$: $\Omega_1 = 2A = \lbrace (a, b) : a, b \in \lbrace 0, 2 \rbrace \rbrace$, order $4$; $|A/2A| = 16/4 = 4$.
+  - $C_9 \times C_9 \times C_3$: $\Omega_1 = \lbrace (a, b, c) : a, b \in \lbrace 0, 3, 6 \rbrace \rbrace$, order $27$; $3A = \lbrace (a, b, 0) : a, b \in \lbrace 0, 3, 6 \rbrace \rbrace$, order $9$; $|A/3A| = 243/9 = 27$.
+
+  Both subgroups are computed coordinate by coordinate. In $C_m$ with $m = p^a$, $px = 0$ exactly when $x$ is a multiple of $p^{a-1}$, and the multiples $px$ are the multiples of $p$, a subgroup of order $p^{a-1}$; in $C_p$, every $x$ satisfies $px = 0$ and $pC_p = 0$. Multiplying the orders gives the list. In each case $|\Omega_1(A)| = p^d$ with $d$ the number of cyclic factors ($3$, $2$, $3$), as part 4 of [[grp.pgroups.omega-and-p-th-powers]] says. In $C_4 \times C_4$ the two subgroups coincide.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 616
+  last: 635
+solves: x.grp.pgroups.elementary-abelian.03
+techniques: []
+references:
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.omega-and-p-th-powers
+- grp.pgroups.rank-of-p-group
+annotations:
+  technique_note:
+  - None from the registry. The solution computes coordinate by coordinate.
+  related_uses:
+  - For a finite abelian $p$-group, $A/pA$ is the Frattini quotient ([[grp.pgroups.frattini-of-p-group]]),
+    and its dimension $d$ is the least number of generators ([[grp.pgroups.rank-of-p-group]]).

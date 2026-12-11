@@ -1,0 +1,70 @@
+id: grp.nilpotent.frattini-of-normal-subgroup.proof-dedekind-law-in-the-normal-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on normal subgroups.**
+
+  *Idea.* If $K$ escaped from a maximal subgroup $M$ of $G$, then $G = KM$. Intersecting this factorisation with $H$ gives $H = K(H \cap M)$, a supplement of $K$ inside $H$. But $K$ lies in $\Phi(H)$, which has no proper supplement in $H$, so $H \cap M = H$, and that puts $K$ back inside $M$.
+
+  *Part 1.* Let $K$ be normal in $G$ with $K \le \Phi(H)$, where $H \le G$. Suppose that $K \not\le \Phi(G)$. Then $\Phi(G) \ne G$, and some maximal subgroup $M$ of $G$ does not contain $K$. By the second fact of the preamble, $G = KM$.
+
+  Now $K \le \Phi(H) \le H$. Dedekind's law ([[grp.cosets.dedekind-law]]) says that for subgroups $A, B, L$ with $A \le L$ one has $A(B \cap L) = AB \cap L$. With $A = K$, $B = M$ and $L = H$:
+
+  $$K (M \cap H) = KM \cap H = G \cap H = H .$$
+
+  Since $K \le \Phi(H)$, this gives $H = K(M \cap H) \subseteq \Phi(H)(M \cap H) \subseteq H$, so $H = \Phi(H)(H \cap M)$. The group $H$ is finite, so part 1 of [[grp.nilpotent.frattini-supplement]], applied to the group $H$ and its subgroup $H \cap M$, gives $H \cap M = H$. That is, $H \le M$. Then $K \le H \le M$, which contradicts the choice of $M$. So $K \le \Phi(G)$.
+
+  *Part 2.* Let $N$ be normal in $G$. By [[grp.nilpotent.frattini-subgroup-definition]], $\Phi(N)$ is a characteristic subgroup of $N$, and a characteristic subgroup of a normal subgroup of $G$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]). So part 1 applies with $K = \Phi(N)$ and $H = N$, and gives $\Phi(N) \le \Phi(G)$. $\blacksquare$
+
+
+  Normality is used twice, and both uses are needed. $K$ must be normal in $G$ for $KM$ to be a subgroup; and in part 2, $N$ must be normal in $G$ for $\Phi(N)$ to be normal in $G$. Only one proof is given: the writer knows no proof of this theorem that avoids intersecting $G = KM$ with $H$.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 326
+  last: 345
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: grp.homs.characteristic-in-normal
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: grp.nilpotent.frattini-subgroup-definition
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: grp.nilpotent.frattini-supplement
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+legacy_target: grp.nilpotent.frattini-of-normal-subgroup
+references:
+- grp.cosets.dedekind-law
+- grp.homs.characteristic-in-normal
+- grp.nilpotent.frattini-subgroup-definition
+- grp.nilpotent.frattini-supplement
+- tech.apply-dedekind-modular-law
+- tech.pass-through-a-characteristic-subgroup
+- tech.supplement-a-maximal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
+    [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+  packaging:
+  - Part 1 by contradiction; part 2 direct from part 1.

@@ -1,0 +1,31 @@
+id: x.grp.order.equivalence-and-partition.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *If.* Suppose $g = h \circ f$ with $h$ a bijection. Then $g(x) = g(x')$ means $h(f(x)) = h(f(x'))$, which holds exactly when $f(x) = f(x')$, because $h$ is injective. So the kernels agree.
+
+  *Only if.* Suppose $f(x) = f(x')$ exactly when $g(x) = g(x')$. Define $h : Y \to Z$ as follows: for $b \in Y$ choose $x$ with $f(x) = b$, which exists because $f$ is surjective, and put $h(b) = g(x)$. *Well defined:* if also $f(x') = b$, then $f(x) = f(x')$, so $g(x) = g(x')$; the value does not depend on the choice of $x$. *$g = h \circ f$:* for any $x$, $x$ itself is a valid choice for $b = f(x)$, so $h(f(x)) = g(x)$. *Injective:* if $h(f(x)) = h(f(x'))$ then $g(x) = g(x')$, so $f(x) = f(x')$. *Surjective:* every $c \in Z$ is $g(x) = h(f(x))$ for some $x$, because $g$ is surjective. $\blacksquare$
+
+  So an equivalence relation on $X$ determines a surjection out of $X$ up to a bijection of the target, which completes the picture of [[grp.order.equivalence-and-partition.proof-fibres-of-a-surjection]].
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 666
+  last: 683
+solves: x.grp.order.equivalence-and-partition.10
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.homs.first-isomorphism
+- grp.order.equivalence-and-partition.proof-fibres-of-a-surjection
+- grp.order.well-defined-map
+- tech.check-well-definedness
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - Two surjective homomorphisms out of $G$ with the same kernel have isomorphic targets, which is the
+    form of [[grp.homs.first-isomorphism]] used to identify quotients ([[tech.identify-a-quotient-by-a-surjection]]).
+    The criterion for a map to pass to classes is [[grp.order.well-defined-map]].

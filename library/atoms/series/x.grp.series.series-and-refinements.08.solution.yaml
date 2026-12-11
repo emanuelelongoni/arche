@@ -1,0 +1,25 @@
+id: x.grp.series.series-and-refinements.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** *The kernel of $\rho$ is $H \cap G_{i+1}$.* For $x \in H \cap G_i$, we have $\rho(x) = G_{i+1}$, the identity of $G_i / G_{i+1}$, exactly when $x G_{i+1} = G_{i+1}$, that is $x \in G_{i+1}$; and an element of $H \cap G_i$ lies in $G_{i+1}$ exactly when it lies in $H \cap G_{i+1}$.
+
+  The next line uses that a kernel is a normal subgroup ([[grp.homs.first-isomorphism]]), and that the image of a homomorphism is a subgroup of its target.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 649
+  last: 668
+solves: x.grp.series.series-and-refinements.08
+techniques: []
+references:
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- grp.series.series-on-subgroups-and-quotients.proof-restrict-and-compose-quotient-maps
+annotations:
+  technique_note:
+  - None from the registry. The step computes a kernel from the definition of the quotient map.
+  related_uses:
+  - This is part 1 of [[grp.series.series-on-subgroups-and-quotients.proof-restrict-and-compose-quotient-maps]].
+    Finding a normal subgroup as the kernel of a restricted quotient map is also the proof of the second
+    isomorphism theorem, [[grp.homs.second-isomorphism]].

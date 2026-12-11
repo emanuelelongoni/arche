@@ -1,0 +1,34 @@
+id: x.grp.abelian.invariant-factors.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Five classes: $C_{16}$; $C_2 \times C_8$; $C_4 \times C_4$; $C_2 \times C_2 \times C_4$; $C_2 \times C_2 \times C_2 \times C_2$, each already in invariant factor form.
+
+  *Completeness.* By [[grp.abelian.finite-structure]], an abelian group of order $16 = 2^4$ is a product of cyclic groups of orders $2^{e_1}, \dots, 2^{e_m}$ with $e_1 \ge \cdots \ge e_m \ge 1$ and $e_1 + \cdots + e_m = 4$. The partitions of $4$ are $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$, which give the five groups. For a $p$-group the invariant factors are the elementary divisors in increasing order, since each invariant factor takes one power of the only prime.
+
+  *Distinctness.* Different partitions are different elementary divisors, so the groups are pairwise non-isomorphic by [[grp.abelian.isomorphism-criterion]]. To see it by counting: the numbers of solutions of $x^2 = e$ are $2, 4, 4, 8, 16$ ([[grp.abelian.size-of-killed-subgroup]]); the two groups with $4$ are told apart by the exponent, $8$ for $C_2 \times C_8$ and $4$ for $C_4 \times C_4$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 455
+  last: 472
+solves: x.grp.abelian.invariant-factors.01
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.separate-existence-completeness-distinctness]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.separate-existence-completeness-distinctness]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.eg-order-16
+- grp.abelian.finite-structure
+- grp.abelian.isomorphism-criterion
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.size-of-killed-subgroup
+- tech.distinguish-by-an-invariant
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.separate-existence-completeness-distinctness]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same three claims make up the proof of [[grp.abelian.number-of-abelian-groups]]; the count is
+    $N(16) = P(4) = 5$. Which three of the five classes are groups of units modulo some $n$ is [[grp.abelian.eg-order-16]].

@@ -1,0 +1,27 @@
+id: x.grp.foundations.order-of-element.04.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (2). The claim is false.
+
+  $N$ objects placed in a set of $N$ elements need not have a repetition: they may fill the set exactly once each. The pigeonhole principle needs at least $N + 1$ objects. With $g^0 = e$ added to the list there are $N + 1$ powers, and the argument then works, but it gives $1 \le i - j \le N$, which is [[grp.foundations.finite-group-is-torsion]].
+
+  *Witness that the claim is false.* In the residues modulo $N$ under addition, with $N \ge 2$, the multiples $1, 2, \dots, N$ of the residue $1$ are all different, and the least $k \ge 1$ with $k \cdot 1 \equiv 0$ is $k = N$. For $N = 1$ the claim asks for a $k$ with $1 \le k \le 0$, and there is none. Steps (3), (4) and (5) are correct deductions from (2).
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 479
+  last: 502
+solves: x.grp.foundations.order-of-element.04
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: '[[tech.pigeonhole-on-powers]].'
+references:
+- grp.foundations.finite-group-is-torsion
+- tech.pigeonhole-on-powers
+annotations:
+  technique_note:
+  - '[[tech.pigeonhole-on-powers]].'
+  related_uses:
+  - The same pigeonhole on powers proves that a finite cancellative monoid is a group (`grp.foundations.finite-cancellative-monoid`,
+    lesson 3) and the finite subgroup test (`grp.foundations.finite-subgroup-test`, lesson 5).

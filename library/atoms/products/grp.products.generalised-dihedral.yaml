@@ -1,0 +1,23 @@
+id: grp.products.generalised-dihedral
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Definition and theorem (generalised dihedral groups).** Let $A$ be an abelian group. Inversion $\iota : a \mapsto a^{-1}$ is an automorphism of $A$ with $\iota \circ \iota = \mathrm{id}$ ([[grp.homs.inversion-automorphism]]), so there is a homomorphism from $C_2 = \lbrace e, s \rbrace$ to $\operatorname{Aut}(A)$ sending $s$ to $\iota$. The *generalised dihedral group* of $A$ is
+
+  $$\operatorname{Dih}(A) = A \rtimes_\iota C_2 ,$$
+
+  with product $(a, e)(b, h) = (ab, h)$ and $(a, s)(b, h) = (a b^{-1}, sh)$. Identify $a \in A$ with $(a, e)$, so that $A$ is a normal subgroup of index $2$. Write $A[2] = \lbrace a \in A : a^2 = e \rbrace$ and $A^2 = \lbrace a^2 : a \in A \rbrace$; both are subgroups, because $A$ is abelian.
+
+  1. Every element $(a, s)$ outside $A$ has order $2$, and it conjugates each $b \in A$ to $b^{-1}$.
+  2. $\operatorname{Dih}(A)$ is abelian if and only if $a^2 = e$ for every $a \in A$. In that case the action is trivial and $\operatorname{Dih}(A) = A \times C_2$.
+  3. If some $a \in A$ has $a^2 \ne e$, the centre of $\operatorname{Dih}(A)$ is $A[2]$.
+  4. The conjugacy class of $(a, s)$ is $\lbrace (ab, s) : b \in A^2 \rbrace$. So the elements outside $A$ form $[A : A^2]$ conjugacy classes, each of size $|A^2|$.
+
+  By the theorem above, $\operatorname{Dih}(C_n) \cong D_n$ for every $n \ge 1$ and $\operatorname{Dih}(\mathbb{Z}) \cong D_\infty$. The hypothesis that $A$ is abelian is needed for the definition: for a non-abelian group, inversion is not an automorphism.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 250
+  last: 263
+references:
+- grp.homs.inversion-automorphism

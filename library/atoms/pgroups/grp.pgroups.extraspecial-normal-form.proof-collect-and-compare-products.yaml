@@ -1,0 +1,44 @@
+id: grp.pgroups.extraspecial-normal-form.proof-collect-and-compare-products
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the normal form theorem.**
+
+  *Idea.* The relations of a symplectic family, with its data, are enough to rewrite any product of two words $w(a, b, c)$ as a word of the same shape. Two groups in which the same rewriting rules hold, and in which the words with reduced exponents are distinct, have the same multiplication table.
+
+  *Part 1.* By part 2 of [[grp.pgroups.extraspecial-central-product-decomposition]], $\bar x_1, \bar y_1, \dots, \bar x_n, \bar y_n$ is a basis of $V = G/Z$. The image of $x_1^{a_1} y_1^{b_1} \cdots x_n^{a_n} y_n^{b_n}$ in $V$ is $\sum_i (a_i \bar x_i + b_i \bar y_i)$. Every vector of $V$ has exactly one such expression with $0 \le a_i, b_i < p$; so every coset of $Z$ contains exactly one product $x_1^{a_1} \cdots y_n^{b_n}$ with exponents in that range, and its $p$ elements are that product times $z^c$ for $0 \le c < p$.
+
+  *Part 2.* For $j \ne i$, both $x_j$ and $y_j$ commute with $x_i$ and $y_i$, and $z$ is central. So in the product $w(a, b, c)\,w(a', b', c')$ the block $x_i^{a'_i} y_i^{b'_i}$ of the second word can be moved to the left past all blocks of the first word with index greater than $i$, and
+
+  $$w(a, b, c)\, w(a', b', c') = \prod_{i=1}^n \bigl( x_i^{a_i}\, y_i^{b_i}\, x_i^{a'_i}\, y_i^{b'_i} \bigr) \cdot z^{c + c'} .$$
+
+  Inside one block, $y_i^{b_i} x_i^{a'_i} = [y_i^{b_i}, x_i^{a'_i}]\, x_i^{a'_i} y_i^{b_i}$, and by parts 1 and 3 of [[grp.pgroups.class-two-identities]], $[y_i^{b_i}, x_i^{a'_i}] = [y_i, x_i]^{b_i a'_i} = z^{-b_i a'_i}$. As $z$ is central, the block equals $x_i^{a_i + a'_i} y_i^{b_i + b'_i} z^{-b_i a'_i}$, which gives the product formula. For the reductions: $x_i^{a_i + p} = x_i^{a_i} z^{\varepsilon_i}$ and $z$ is central, so raising $a_i$ by $p$ multiplies $w$ by $z^{\varepsilon_i}$, which is undone by lowering $c$ by $\varepsilon_i$; the same for $b_i$ with $\delta_i$; and $z^p = e$.
+
+  *Part 3.* By part 1 for $G$ and for $G^\ast$, there is a bijection $\varphi : G \to G^\ast$ with $\varphi(w(a, b, c)) = w^\ast(a, b, c)$ for all exponents with $0 \le a_i, b_i, c < p$, where $w^\ast$ is the word in the starred family. We claim the same equation holds for all integer exponents. Given integers, write $a_i = a_i^\circ + p k_i$ and $b_i = b_i^\circ + p l_i$ with $0 \le a_i^\circ, b_i^\circ < p$, and let $c^\circ$ be the residue of $c + \sum_i (k_i \varepsilon_i + l_i \delta_i)$ modulo $p$. By the reductions of part 2, $w(a, b, c) = w(a^\circ, b^\circ, c^\circ)$ in $G$; and since the starred family has the same data, the same reductions give $w^\ast(a, b, c) = w^\ast(a^\circ, b^\circ, c^\circ)$ in $G^\ast$. So $\varphi(w(a, b, c)) = \varphi(w(a^\circ, b^\circ, c^\circ)) = w^\ast(a^\circ, b^\circ, c^\circ) = w^\ast(a, b, c)$. Now the product formula of part 2, which holds in both groups with the same right-hand side, gives
+
+  $$\varphi\bigl(w(a, b, c)\, w(a', b', c')\bigr) = w^\ast\Bigl(a + a', b + b', c + c' - \sum b_i a'_i\Bigr) = \varphi(w(a, b, c))\,\varphi(w(a', b', c')) .$$
+
+  So $\varphi$ is a bijective homomorphism, and it sends $x_i$, $y_i$, $z$ to $x_i^\ast$, $y_i^\ast$, $z^\ast$. $\blacksquare$
+
+
+  For $n = 1$ this is the argument of [[grp.pgroups.heisenberg-recognition]], with the extra exponents $\varepsilon, \delta$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 392
+  last: 415
+cited_uses:
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.class-two-identities]].'
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.class-two-identities]].'
+legacy_target: grp.pgroups.extraspecial-normal-form
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.extraspecial-central-product-decomposition
+- grp.pgroups.heisenberg-recognition
+annotations:
+  uses_note:
+  - '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.class-two-identities]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,34 @@
+id: x.grp.cosets.index-two.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $V$; half. (b) all of it; inside. (c) $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$; half. (d) $\lbrace e, (1\,3)(2\,4) \rbrace$; half. (e) all of it; inside. (f) $\lbrace e, (1\,2)(3\,4) \rbrace$; half.
+
+  A $3$-cycle and a product of two disjoint transpositions are even; a transposition and a $4$-cycle are odd ([[grp.permutations.sign]]).
+
+  (a) $D$ consists of $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$, $(1\,3)$, $(2\,4)$, $(1\,2)(3\,4)$, $(1\,4)(2\,3)$, the symmetries of a square with corners $1, 2, 3, 4$ in order. The even ones are $e$ and the three products of two transpositions: $V$, four of the eight.
+  (b) $(1\,2\,3)$ and $(1\,3\,2)$ are even, so the subgroup lies in $A_4$.
+  (c) The permutations fixing $4$ are those of $S_3$ on $1, 2, 3$: three transpositions (odd) and $e$ with the two $3$-cycles (even).
+  (d) The powers of $(1\,2\,3\,4)$ are $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$; two are even.
+  (e) All four are even.
+  (f) The subgroup is $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$; the even ones are $e$ and $(1\,2)(3\,4)$.
+
+  In every case the answer is "inside" or "exactly half", as [[grp.cosets.index-two-meets-subgroup]] requires.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 471
+  last: 497
+solves: x.grp.cosets.index-two.01
+techniques: []
+references:
+- grp.cosets.index-two-meets-subgroup
+- grp.permutations.alternating-group
+- grp.permutations.sign
+annotations:
+  technique_note:
+  - None from the registry. Each intersection is read off from the sign of each element.
+  related_uses:
+  - Exercise 11 proves the dichotomy again by a bijection, and deduces that a subgroup of $S_n$ of odd
+    order lies in $A_n$; [[grp.permutations.alternating-group]] is the source of the subgroup $A_n$ of
+    index $2$.

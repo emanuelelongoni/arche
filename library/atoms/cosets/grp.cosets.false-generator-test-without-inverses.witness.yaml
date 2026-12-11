@@ -1,0 +1,17 @@
+id: grp.cosets.false-generator-test-without-inverses.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  Let $a$ be $q \mapsto 2q$ and $b$ be $q \mapsto q + 1$, maps of $\mathbb{Q}$, and let $G = \langle a, b \rangle$ (a subgroup of the group of maps $q \mapsto \alpha q + \beta$, not the whole of it). Let $N = \langle b \rangle$, $S = \lbrace b \rbrace$ and $T = \lbrace a, b \rbrace$. Then $a b a^{-1}$ is $q \mapsto q + 2$, which is $b^2 \in N$, and $b b b^{-1} = b \in N$. But $a^{-1} b a$ is $q \mapsto q + \tfrac12$, which is not in $N$, since every element of $N$ moves each point by an integer. So $N$ is not normal in $G$. None of the hypotheses of part 2 holds: $N$ is infinite, since $b^m$ is $q \mapsto q + m$; its index is infinite, since the elements $a^m$ ($m \in \mathbb{Z}$) lie in different cosets, $a^{-m} a^{m'}$ being $q \mapsto 2^{m' - m} q$, which is not a translation when $m' \ne m$; and $a^{-1}$ is not a product of elements of $T$, since a product of copies of $a$ and $b$ has the form $q \mapsto 2^m q + \beta$ with $m \ge 0$, while $a^{-1}$ is $q \mapsto \tfrac12 q$.
+
+  The generators of $N$ may even have finite order. Among the permutations of $\mathbb{Z}$, let $\sigma$ be $n \mapsto n + 1$, let $S$ be the set of transpositions $(i\ \ i{+}1)$ for $i \ge 0$, each of order $2$, let $N = \langle S \rangle$, and let $G = \langle T \rangle$ with $T = S \cup \lbrace \sigma \rbrace$. Each element of $N$ fixes every negative integer, since each element of $S$ does and the permutations fixing every negative integer form a subgroup. For $i \ge 0$, the permutation $\sigma (i\ \ i{+}1) \sigma^{-1}$ sends $i + 1 = \sigma(i)$ to $\sigma(i+1) = i + 2$, sends $i + 2$ to $\sigma(i) = i + 1$, and fixes every other point $n$, since then $\sigma^{-1}(n) = n - 1$ is neither $i$ nor $i + 1$; so $\sigma (i\ \ i{+}1) \sigma^{-1} = (i{+}1\ \ i{+}2) \in S \subseteq N$; and for $t \in S$ the conjugate $t s t^{-1}$ is a product of elements of $N$. So the hypotheses hold. But $\sigma^{-1} (0\ \ 1) \sigma = (-1\ \ 0)$: it sends $-1$ to $\sigma^{-1}((0\ \ 1)(0)) = \sigma^{-1}(1) = 0$ and $0$ to $\sigma^{-1}((0\ \ 1)(1)) = \sigma^{-1}(0) = -1$, and fixes every other $n$, since then $\sigma(n) = n + 1$ is neither $0$ nor $1$. It moves $-1$, so it is not in $N$, and $N$ is not normal in $G$. Again none of the hypotheses of part 2 holds: $N$ contains the infinitely many elements of $S$; its index is infinite, since $\sigma^m$ moves every integer when $m \ne 0$, so is not in $N$, and the powers of $\sigma$ lie in different cosets; and $\sigma^{-1}$ is not a product of elements of $T$, since each element of $T$ maps the non-negative integers into themselves, so every product of them does, while $\sigma^{-1}$ sends $0$ to $-1$. So the orders of the generators of $N$ do not help. What lets the conditions on $t^{-1} s t$ be dropped is a hypothesis on $T$, on $N$ or on the index, such as those of part 2.
+
+  *Where the argument fails.* Proof A of [[grp.cosets.normality-on-generators]] shows that the set $M'$ of $g$ with $g N g^{-1} \subseteq N$ contains $T$ and is closed under products. It is not closed under inverses: in the first witness $a \in M'$ and $a^{-1} \notin M'$. So $M'$ contains every product of elements of $T$, but not every element of $\langle T \rangle$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 418
+  last: 428
+refutes: grp.cosets.false-generator-test-without-inverses
+references:
+- grp.cosets.normality-on-generators

@@ -1,0 +1,32 @@
+id: grp.series.refinement-of-normal-series.proof-butterfly-with-normal-terms
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on normal series: the grid with normal terms.**
+
+  *Idea.* Every term of the grid is made from the $H_i$ and $K_j$ by intersections and products, and both operations keep normal subgroups normal.
+
+  Suppose every $H_i$ and every $K_j$ is normal in $G$. An intersection of two normal subgroups is normal, so $H_i \cap K_j \trianglelefteq G$. For normal subgroups $P$ and $Q$ of $G$ the product $PQ$ is a subgroup, because $PQ = QP$ ([[grp.cosets.product-is-subgroup]]), and it is normal, because $g PQ g^{-1} = (g P g^{-1})(g Q g^{-1}) = PQ$ for $g \in G$. Hence $H_{i,j} = H_{i+1}(H_i \cap K_j) \trianglelefteq G$, and likewise $K_{j,i} \trianglelefteq G$. So $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ are normal series. By Proof A of [[grp.series.schreier-refinement]] they are equivalent refinements of $\mathcal{H}$ and $\mathcal{K}$ through the matching $\sigma$, and by part 3 of [[grp.series.butterfly-grid]] each matched pair of factors is perspective to one common quotient $X_{i,j}/Y_{i,j}$, so the pair is projective. Deleting repeated terms removes terms and keeps the others, so the reduced series are still normal series. $\blacksquare$
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 302
+  last: 311
+cited_uses:
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
+- atom: grp.series.butterfly-grid
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
+- atom: grp.series.schreier-refinement.proof-butterfly-grid
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
+legacy_target: grp.series.refinement-of-normal-series
+references:
+- grp.cosets.product-is-subgroup
+- grp.series.butterfly-grid
+- grp.series.schreier-refinement
+- grp.series.schreier-refinement.proof-butterfly-grid
+annotations:
+  uses_note:
+  - '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
+  packaging:
+  - Direct.

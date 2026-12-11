@@ -1,0 +1,18 @@
+id: grp.abelian.false-cyclic-decomposition-unique-as-subgroups.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $|x| = 4$ and $|y| = 2$; its elementary divisors $4$ and $2$ are different. Its cyclic subgroups of order $4$ are $\langle x \rangle = \lbrace e, x, x^2, x^3 \rbrace$ and $\langle xy \rangle = \lbrace e, xy, x^2, x^3 y \rbrace$, and its subgroups of order $2$ not contained in them are $\langle y \rangle$ and $\langle x^2 y \rangle$. Each of the four pairs $\lbrace \langle x \rangle, \langle y \rangle \rbrace$, $\lbrace \langle x \rangle, \langle x^2 y \rangle \rbrace$, $\lbrace \langle xy \rangle, \langle y \rangle \rbrace$, $\lbrace \langle xy \rangle, \langle x^2 y \rangle \rbrace$ meets only in $e$ and has $4 \cdot 2 = 8$ products, so each is a decomposition. Not even the factor of largest order is determined. A count by computer of the decompositions into two cyclic factors gives: $C_8 \times C_2$, $4$; $C_8 \times C_4$, $16$; $C_9 \times C_3$, $9$; and for comparison $C_4 \times C_4$, $12$; $C_3 \times C_3$, $6$; and $C_2 \times C_2 \times C_2$ has $28$ decompositions into three. Exercise 15 finds the general count.
+
+  *Where the argument fails.* "Pinned down by its order" assumes that $G$ has only one cyclic subgroup of each order. That holds inside a cyclic group ([[grp.foundations.subgroups-of-cyclic]]), and it is why the decomposition is unique when every $G_p$ is cyclic (the cyclic case in [[grp.abelian.primary-decomposition-unique]]). Here $G_2 = G$ is not cyclic, and it has two cyclic subgroups of order $4$.
+
+  *What is determined.* Every subgroup defined from $G$ alone, without choices. In $C_4 \times C_2$, $G^2 = \langle x^2 \rangle$ and $G[2] = \lbrace e, x^2, y, x^2 y \rbrace$. So whichever decomposition is taken, its factor of order $4$ meets $G[2]$ in exactly $G^2 = \langle x^2 \rangle$: the factors move, the subgroups $G[2^k]$ and $G^{2^k}$ do not.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 358
+  last: 368
+refutes: grp.abelian.false-cyclic-decomposition-unique-as-subgroups
+references:
+- grp.abelian.primary-decomposition-unique
+- grp.foundations.subgroups-of-cyclic

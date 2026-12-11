@@ -1,0 +1,47 @@
+id: grp.permutations.orders-in-a-quotient.proof-the-order-of-the-image-divides-both
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the lemma on orders: look at the coset $xN$ in $G/N$.**
+
+  *Idea.* The order of the coset $xN$, as an element of the quotient group, divides the order of $x$ and also divides the order of the quotient group. Two coprime numbers have only $1$ as a common divisor.
+
+  Since $N$ is normal, the cosets of $N$ form the quotient group $G/N$, which has $d = [G:N]$ elements ([[grp.cosets.quotient-group]]). Let $t$ be the order of the element $xN$ of $G/N$.
+
+  - $t$ divides $k$. Indeed $(xN)^k = x^k N = eN = N$, the identity of $G/N$, and an element raised to a power is the identity only if its order divides that power ([[grp.foundations.order-of-element]]; this is part 2 of [[grp.cosets.order-in-quotient]]).
+  - $t$ divides $d$, because the order of an element of a finite group divides the order of the group ([[grp.cosets.lagrange]]; this is part 3 of [[grp.cosets.order-in-quotient]]).
+
+  So $t$ is a common divisor of $k$ and $d$. Since $\gcd(k, d) = 1$, $t = 1$. That means $xN$ is the identity of $G/N$, that is $xN = N$, that is $x \in N$.
+
+  *The consequences.* Let $p$ be a prime not dividing $d$. If the order of $x$ is a power $p^a$ of $p$, then $\gcd(p^a, d) = 1$, because the only prime dividing $p^a$ is $p$. So $x \in N$ by what has been proved. Now let $G$ be finite and let $P$ be a subgroup of $G$ of order $p^b$. The order of each element of $P$ divides $p^b$ ([[grp.cosets.lagrange]]), so it is a power of $p$, and the element lies in $N$; hence $P \subseteq N$. Finally write $|G| = p^c m$ with $p$ not dividing $m$. From $|G| = |N| \cdot d$ ([[grp.cosets.lagrange]]) and the fact that $p$ does not divide $d$, the whole of $p^c$ divides $|N|$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 202
+  last: 218
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.cosets.order-in-quotient
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-element]].'
+legacy_target: grp.permutations.orders-in-a-quotient
+references:
+- grp.cosets.lagrange
+- grp.cosets.order-in-quotient
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- tech.squeeze-by-coprime-divisibility
+- tech.work-in-a-quotient
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct. The move is [[tech.work-in-a-quotient]] followed by [[tech.squeeze-by-coprime-divisibility]].

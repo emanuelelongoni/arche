@@ -1,0 +1,34 @@
+id: x.grp.permutations.cycles.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) Rotations: $e$, $(1\,2\,3)$, $(1\,3\,2)$; reflections: $(2\,3)$, $(1\,3)$, $(1\,2)$. Every element of $S_3$ arises, each from exactly one symmetry. (b) $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$, $(2\,4)$, $(1\,3)$, $(1\,2)(3\,4)$, $(1\,4)(2\,3)$; index $3$; for example $(1\,2)$.
+
+  (a) The triangle has six symmetries: three rotations, by $0$, a third and two thirds of a turn, and three reflections, each in the line through one corner and the midpoint of the opposite side. A symmetry of the plane is determined by where it sends the three corners, since an isometry fixing three points not on a line is the identity. So distinct symmetries give distinct permutations, and six distinct permutations in $S_3$, which has $3! = 6$ elements, are all of $S_3$. The rotations give $e$, $(1\,2\,3)$, $(1\,3\,2)$, and the reflections give the three transpositions, the reflection through corner $i$ fixing $i$ and swapping the other two.
+
+  (b) Let $E$ be the set of the four pairs of neighbouring corners, $\lbrace 1, 2 \rbrace, \lbrace 2, 3 \rbrace, \lbrace 3, 4 \rbrace, \lbrace 4, 1 \rbrace$. A symmetry carries sides to sides, so the permutation it gives permutes the set $E$: it sends each pair in $E$ to a pair in $E$, possibly a different one. The quarter turn gives $r = (1\,2\,3\,4)$, and its powers give $r^2 = (1\,3)(2\,4)$ and $r^3 = (1\,4\,3\,2)$. The reflection in the diagonal through $1$ and $3$ gives $s = (2\,4)$; then $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$ and $r^3 s = (1\,4)(2\,3)$. These eight are distinct, and a square has eight symmetries ([[grp.zoo.d4]]), so the list is complete.
+
+  *They form a subgroup.* Let $P$ be the set of permutations $p$ of the corners that send every pair in $E$ to a pair in $E$. It contains $e$ and is closed under products. It is closed under inverses: $p \in P$ sends distinct pairs to distinct pairs, being injective, so it permutes the four-element set $E$; hence every pair in $E$ is the image of a pair in $E$, and $p^{-1}$ sends it back to a pair in $E$. By the subgroup test ([[grp.foundations.subgroup]]), $P \le S_4$. It has at most $8$ elements: $p(1)$ can be any of $4$ corners; $p(2)$ must be a neighbour of $p(1)$, $2$ choices; $p(4)$ must be the other neighbour of $p(1)$; and $p(3)$ is the corner left. The eight permutations listed lie in $P$, so they are all of $P$, and they form a subgroup. By Lagrange's theorem ([[grp.cosets.lagrange]]) its index is $24/8 = 3$. The transposition $(1\,2)$ sends the neighbouring corners $2$ and $3$ to $1$ and $3$, which are opposite, so it is not in $P$ and does not come from a symmetry.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 870
+  last: 891
+solves: x.grp.permutations.cycles.16
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroup
+- grp.permutations.cayley
+- grp.zoo.d4
+- grp.zoo.s3
+- grp.zoo.s4
+annotations:
+  technique_note:
+  - None from the registry. Each symmetry is written as a permutation of the corners, and counting finishes
+    both parts.
+  related_uses:
+  - Part (a) is the isomorphism of [[grp.zoo.s3]] with the dihedral group of order $6$. The subgroup of
+    (b) is one of three subgroups of order $8$ in $S_4$, one for each way of pairing four points as the
+    diagonals of a square ([[grp.zoo.s4]]). Writing a group of symmetries as permutations of a finite
+    set is the idea of [[grp.permutations.cayley]].

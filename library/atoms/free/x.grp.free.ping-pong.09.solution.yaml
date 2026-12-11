@@ -1,0 +1,28 @@
+id: x.grp.free.ping-pong.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** C, F, B, G, A, E. Lines D and H do not belong.
+
+  C fixes the word and its blocks. F chooses the set $W$, which B, G and A use. B starts the induction at the right-hand end of the word and G continues it to the left, ending with "the value of $w$ maps $W$ into the set of the first block". A produces the point $q$ and E concludes; E refers to $q$, so it follows A, and A uses the disjointness of $W$ from the set of the first block, which is why F asked for a symbol different from the first as well as from the last.
+
+  D is not wrong, but it is not needed: with three sets there is always a third symbol to choose in F, whatever the two ends of the word are. It is the step that a proof with only two sets cannot avoid. H is wrong: the last block maps the *other* sets into its own set, and the hypothesis says nothing about what it does to its own set. The inclusion claimed in H can fail: in $F(x, y, z)$ acting on its reduced words by left multiplication, with the three sets of words beginning with $x^{\pm 1}$, with $y^{\pm 1}$ and with $z^{\pm 1}$, the one-letter word $w = y$ maps $y^{-1} z$, a point of the set of its last block, to $z$, which is outside the set of its first block.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 951
+  last: 977
+solves: x.grp.free.ping-pong.09
+techniques:
+- atom: tech.play-ping-pong
+  citation: '[[tech.play-ping-pong]].'
+references:
+- grp.free.ping-pong
+- grp.free.ping-pong-for-free-products
+- tech.play-ping-pong
+annotations:
+  technique_note:
+  - '[[tech.play-ping-pong]].'
+  related_uses:
+  - Steps 1 and 2 of the proof of [[grp.free.ping-pong]] for a family of three; statement 3 of [[grp.free.ping-pong-for-free-products]],
+    where three groups of order $2$ are allowed because no conjugation is needed.

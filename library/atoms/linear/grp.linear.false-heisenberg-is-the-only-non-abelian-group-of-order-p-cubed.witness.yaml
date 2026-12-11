@@ -1,0 +1,16 @@
+id: grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  For $p$ odd, let $M$ be the set of maps $\mathbb{Z}/p^2 \to \mathbb{Z}/p^2$ of the form $x \mapsto ux + t$ with $u \equiv 1 \pmod p$. Composing two of them gives $x \mapsto uu'x + (ut' + t)$, and $uu' \equiv 1 \pmod p$, so $M$ is closed under composition; it is a group of order $p \cdot p^2 = p^3$ (there are $p$ choices of $u$ and $p^2$ of $t$, and each such map has an inverse of the same form). It is not abelian: $x \mapsto (1 + p)x$ followed by $x \mapsto x + 1$ is $x \mapsto (1+p)x + 1$, while the other order gives $x \mapsto (1 + p)x + (1 + p)$. And $x \mapsto x + 1$ has order $p^2$. Since every element of $H(\mathbb{F}_p)$ other than $e$ has order $p$, $M \not\cong H(\mathbb{F}_p)$. ($M$ is the semidirect product $C_{p^2} \rtimes C_p$.) For $p = 2$ the witness is $Q_8$, by [[grp.linear.false-heisenberg-over-f2-is-q8]].
+
+  *Where the argument fails.* The centre and the central quotient do not determine the group; the exponent does separate the two non-abelian groups of order $p^3$ for odd $p$ ([[grp.pgroups.order-p-cubed]]).
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 583
+  last: 591
+refutes: grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed
+references:
+- grp.linear.false-heisenberg-over-f2-is-q8
+- grp.pgroups.order-p-cubed

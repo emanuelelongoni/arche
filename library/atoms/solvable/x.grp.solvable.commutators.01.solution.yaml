@@ -1,0 +1,29 @@
+id: x.grp.solvable.commutators.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $[\sigma, \tau] = [\tau, \sigma] = (1\,4)(2\,3)$.
+
+  Write $[\sigma,\tau] = (\sigma \tau \sigma^{-1})\,\tau^{-1}$. The conjugate $\sigma\tau\sigma^{-1}$ is obtained by applying $\sigma$ to each entry of $\tau$: $(\sigma(2)\,\sigma(3)\,\sigma(4)) = (3\,1\,4) = (1\,4\,3)$. And $\tau^{-1} = (2\,4\,3)$. Compose right to left: $1 \mapsto 1 \mapsto 4$; $4 \mapsto 3 \mapsto 1$; $2 \mapsto 4 \mapsto 3$; $3 \mapsto 2 \mapsto 2$. So $[\sigma, \tau] = (1\,4)(2\,3)$.
+
+  By the inverse rule, $[\tau,\sigma] = [\sigma,\tau]^{-1}$, and $(1\,4)(2\,3)$ is its own inverse.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 389
+  last: 406
+solves: x.grp.solvable.commutators.01
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.solvable.sn-not-solvable
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - Conjugating by relabelling is how [[grp.permutations.conjugacy-is-cycle-type]] is proved, and it is
+    how the identity $(a\,b\,c) = [(a\,b\,d), (a\,c\,e)]$ for five distinct points is checked in `lesson.grp.solvable.orders-and-symmetric-groups`,
+    on the way to [[grp.solvable.sn-not-solvable]].

@@ -1,0 +1,31 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  A central element can be moved to any place in a product, but it does not go away: $[y, x]$ is $e$ only when $x$ and $y$ commute. For $x = s$ and $y = rs$, $[y, x] = [rs, s] = rs \cdot s \cdot rs \cdot s = r \cdot r = r^2$, and indeed $(xy)^2 = (s r s)^2 = (r^{-1})^2 = r^2 \ne e$. Steps (1), (2), (3) and (6) are correct: (3) is part 4 of [[grp.pgroups.class-two-identities]] with $m = 2$.
+
+  The conclusion was bound to fail: $S = \lbrace e, r^2, s, rs, r^2 s, r^3 s \rbrace$ has six elements, and six does not divide eight.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 617
+  last: 641
+solves: x.grp.pgroups.class-two-and-order-p-cubed.09
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.false-elements-of-order-p-form-subgroup
+- grp.pgroups.omega-and-p-th-powers
+- grp.pgroups.p-th-power-map-class-two
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.pgroups.false-elements-of-order-p-form-subgroup]]; for abelian groups the set is a subgroup,
+    $\Omega_1$ of [[grp.pgroups.omega-and-p-th-powers]], and for odd $p$ in class two it is again a subgroup
+    ([[grp.pgroups.p-th-power-map-class-two]]).'

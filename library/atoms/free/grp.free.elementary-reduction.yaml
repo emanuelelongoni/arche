@@ -1,0 +1,18 @@
+id: grp.free.elementary-reduction
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (inverse pairs, removal steps, reduced words, reductions).** Let $u, v \in W(X)$.
+
+  - An *inverse pair* is a word $y\, y^{-1}$ with $y \in X^{\pm}$; that is, $x\, x^{-1}$ or $x^{-1} x$ for some $x \in X$.
+  - A word is *reduced* if no inverse pair is a subword of it: no two neighbouring letters are formal inverses of each other. The empty word and every word of length $1$ are reduced.
+  - A *removal step* (or *elementary reduction*) deletes one inverse pair from a word: it replaces $p\, y\, y^{-1} q$ by $pq$, for words $p, q$ and a letter $y$. We write $p\, y\, y^{-1} q \to pq$. A removal step is fixed by the place of the deleted pair; two different places may give the same word, as in $a\, a^{-1} a \to a$.
+  - A *removal sequence of length $n \ge 0$* from $u$ to $v$ is a list of words $u = w_0, w_1, \dots, w_n = v$ with $w_{i-1} \to w_i$ for each $i$, together with the place of each deletion. If one exists, $v$ is a *reduction* of $u$, or $u$ *reduces to* $v$, written $v \le u$. A word reduces to itself by the sequence of length $0$.
+
+  So a word is reduced exactly when no removal step can be applied to it.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 121
+  last: 130
+references: []

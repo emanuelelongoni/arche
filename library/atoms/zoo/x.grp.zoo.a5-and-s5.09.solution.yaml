@@ -1,0 +1,27 @@
+id: x.grp.zoo.a5-and-s5.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: '**The missing step.** A permutation mapping $\lbrace a, b \rbrace$ and $\lbrace p, q, r \rbrace$
+  to themselves is a product of a permutation of $\lbrace a, b \rbrace$ ($2$ choices) and one of $\lbrace
+  p, q, r \rbrace$ ($6$ choices): there are $12$ such permutations. Multiplying by $(a\,b)$ maps this
+  set of $12$ to itself and changes the sign, so it is a bijection between its even and its odd elements;
+  so exactly $6$ are even. $H$ consists of even permutations of this kind, so it has at most $6$ elements.'
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 762
+  last: 777
+solves: x.grp.zoo.a5-and-s5.09
+techniques: []
+references:
+- grp.permutations.subgroup-half-even
+- grp.zoo.a5-subgroups
+- grp.zoo.s4-subgroups-of-order-6
+annotations:
+  technique_note:
+  - None from the registry. The step counts the even permutations in a set closed under multiplication
+    by an odd element.
+  related_uses:
+  - The proof of [[grp.zoo.a5-subgroups]], order $12$; [[grp.permutations.subgroup-half-even]], which
+    says the same of any subgroup of $S_n$ not inside $A_n$; Proof B of [[grp.zoo.s4-subgroups-of-order-6]],
+    which also forces a fixed point from orbit sizes.

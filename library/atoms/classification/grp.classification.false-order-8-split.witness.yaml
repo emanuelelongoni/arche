@@ -1,0 +1,15 @@
+id: grp.classification.false-order-8-split.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $Q_8$. A complement of order $2$ would be $\lbrace 1, x \rbrace$ with $x$ an involution, and $Q_8$ has only one involution, $-1$. Every subgroup of order $4$ of $Q_8$ is $\langle i \rangle$, $\langle j \rangle$ or $\langle k \rangle$, and each contains $-1 = i^2 = j^2 = k^2$. So no subgroup of order $2$ meets a subgroup of order $4$ only in $1$, and $Q_8$ is not such a semidirect product ([[grp.products.internal-semidirect-product]]).
+
+  *Where the argument fails.* A complement to $\langle a \rangle$ needs an involution outside $\langle a \rangle$. In the branch $w = a^2$ of Proof A every element outside $\langle a \rangle$ has square $a^2$, so none is an involution: the extension does not split. Exercise 8 shows that no choice of a normal subgroup and a complement works for $Q_8$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 365
+  last: 373
+refutes: grp.classification.false-order-8-split
+references:
+- grp.products.internal-semidirect-product

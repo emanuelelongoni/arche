@@ -1,0 +1,38 @@
+id: x.grp.pgroups.extraspecial.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  On one plane with data $(\varepsilon, \delta)$, part 2 of [[grp.pgroups.extraspecial-power-form]] gives $q(a \bar x + b \bar y) = a\varepsilon + b\delta + ab$ for $a, b \in \lbrace 0, 1 \rbrace$: the four values are $0$, $\varepsilon$, $\delta$, $\varepsilon + \delta + 1$. Vectors in different planes pair to $0$ under $f$, so $q$ of a sum is the sum of the values on the two planes.
+
+  - $D_4 \circ D_4$: data $(1, 0), (1, 0)$, so $q = a_1 + a_1 b_1 + a_2 + a_2 b_2$.
+  - $D_4 \circ Q_8$: data $(1, 0), (1, 1)$, so $q = a_1 + a_1 b_1 + a_2 + b_2 + a_2 b_2$.
+
+  On a plane of type $D_4$, $a + ab$ is $0$ at $(0,0), (0,1), (1,1)$ and $1$ at $(1, 0)$: three zeros, one $1$. On a plane of type $Q_8$, $a + b + ab$ is $0$ only at $(0, 0)$: one zero, three $1$s. A vector of $V$ is a zero of $q$ when its two parts have the same value. So the numbers of zeros are
+
+  $$3 \cdot 3 + 1 \cdot 1 = 10 \quad (D_4 \circ D_4), \qquad 3 \cdot 1 + 1 \cdot 3 = 6 \quad (D_4 \circ Q_8) .$$
+
+  Each zero of $q$ is the coset of two elements with $x^2 = e$, so there are $20$ and $12$ such elements, and $19$ and $11$ elements of order $2$. These agree with $4^2 \pm 2^2 - 1$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 683
+  last: 705
+solves: x.grp.pgroups.extraspecial.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]; [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.count-elements-by-order]]; [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.extraspecial-power-form
+- grp.pgroups.pair-gluing-two-groups-of-order-8
+- grp.pgroups.two-groups-of-maximal-class-data
+- grp.products.d4-d4-is-q8-q8
+- tech.count-elements-by-order
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]; [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.pgroups.pair-gluing-two-groups-of-order-8]], the same count done with pairs; [[grp.pgroups.two-groups-of-maximal-class-data]];
+    [[grp.products.d4-d4-is-q8-q8]].'

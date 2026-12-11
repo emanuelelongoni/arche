@@ -1,0 +1,41 @@
+id: x.grp.pgroups.normalisers-grow.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *A formula.* For a divisor $d$ of $n$, the subgroup $\langle s, r^d \rangle$ consists of the $n/d$ rotations $r^{di}$ and the $n/d$ reflections $r^{di} s$; it has order $2n/d$ and contains $s$. Conjugating by $r^j$ fixes the rotations and sends $r^{di} s$ to $r^{di + 2j} s$, so $r^j$ normalises $\langle s, r^d \rangle$ exactly when $d$ divides $2j$; and $r^j s$ does exactly when $r^j$ does, since $s$ is in the subgroup. Hence
+
+  $$N(\langle s, r^d \rangle) = \begin{cases} \langle s, r^{d/2} \rangle & \text{if } d \text{ is even,} \\ \langle s, r^d \rangle & \text{if } d \text{ is odd,} \end{cases}$$
+
+  because for $d$ even, $d \mid 2j$ means $(d/2) \mid j$, and for $d$ odd it means $d \mid j$. The chain starts at $\langle s \rangle = \langle s, r^n \rangle$.
+
+  (a) $D_4$: $d = 4, 2, 1$, two steps (the pair). $D_8$: $d = 8, 4, 2, 1$, three steps. $D_{16}$: four steps (Exercise 6). Guess: in $D_{2^m}$, of order $2^{m+1}$, the chain has $m$ strict steps, one fewer than $\log_2$ of the order, and it reaches the whole group. Proof: from the formula, $d$ runs through $2^m, 2^{m-1}, \dots, 1$, and $\langle s, r \rangle = D_{2^m}$.
+
+  (b) $D_3$: $d = 3$ is odd, so $\langle s \rangle$ is its own normaliser (zero steps). $D_6$: $d = 6, 3$, one step, ending at $\langle s, r^3 \rangle$ of order $4$. $D_{12}$: $d = 12, 6, 3$, two steps, ending at $\langle s, r^3 \rangle$ of order $8$. $D_{10}$: $d = 10, 5$, one step, ending at $\langle s, r^5 \rangle$ of order $4$.
+
+  *Conjecture and proof.* Write $n = 2^a m$ with $m$ odd. The formula halves $d$ while it is even, so the chain has exactly $a$ strict steps and stops at $\langle s, r^m \rangle$, of order $2n/m = 2^{a+1}$, the largest power of $2$ dividing $2n$. So the chain stops at a Sylow $2$-subgroup of $D_n$, and it reaches $D_n$ exactly when $n$ is a power of $2$, which is exactly when $D_n$ is a $2$-group.
+
+  (c) In $D_{2^m}$ with $m \ge 1$, the rotation $z = r^{2^{m-1}}$ of order $2$ is central (it equals its own inverse, and $s z s^{-1} = z^{-1} = z$), so $\langle z \rangle$ is normal and its chain has one step, straight to $D_{2^m}$.
+
+  *What else a reader might find.* The end of the chain in (b) is a Sylow $2$-subgroup $P = \langle s, r^m \rangle$, and $N(P) = P$ by the formula, since $m$ is odd. The general fact that the normaliser of a Sylow subgroup is its own normaliser, $N(N(P)) = N(P)$ ([[grp.sylow.normaliser-self-normalising]]), does not give $N(P) = P$; what it gives is that a normaliser chain that reaches a Sylow subgroup $P$ stops at $N(P)$ at the latest. The length of the chain, $a$, does not depend on $m$: the odd part of $n$ only stops the climb.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 842
+  last: 873
+solves: x.grp.pgroups.normalisers-grow.16
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.finite-characterisation
+- grp.sylow.normaliser-self-normalising
+- tech.tabulate-and-guess
+- x.grp.pgroups.subgroups-of-every-order.13
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The nilpotent dihedral groups are exactly those of order a power of $2$ ([[grp.nilpotent.dihedral-nilpotent]]);
+    in the others the climb stops early, as [[grp.nilpotent.finite-characterisation]] predicts. A table
+    of small cases leading to a conjecture is also how [[x.grp.pgroups.subgroups-of-every-order.13]] begins.

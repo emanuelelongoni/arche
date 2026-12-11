@@ -1,0 +1,39 @@
+id: x.grp.pgroups.elementary-abelian.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) In Proof B of [[grp.pgroups.elementary-abelian-subgroup-count]] the number of subgroups of order $p^k$ is
+
+  $$\frac{|GL_n(\mathbb{F}_p)|}{|GL_k(\mathbb{F}_p)| \, |GL_{n-k}(\mathbb{F}_p)| \, p^{k(n-k)}} ,$$
+
+  which does not change when $k$ and $n - k$ are exchanged.
+
+  (b) For a subspace $W$ of $\mathbb{F}_p^n$ let $W^\perp = \lbrace v : v \cdot w = 0 \text{ for all } w \in W \rbrace$, where $v \cdot w = \sum v_i w_i$. It is a subspace. If $w_1, \dots, w_k$ is a basis of $W$, then $W^\perp$ is the kernel of the linear map $v \mapsto (v \cdot w_1, \dots, v \cdot w_k)$ from $\mathbb{F}_p^n$ to $\mathbb{F}_p^k$. That map is given by the $k \times n$ matrix with rows $w_1, \dots, w_k$; its rank is the row rank $k$, so the map is onto, and by the first isomorphism theorem $|W^\perp| = p^n / p^k$: $W^\perp$ has dimension $n - k$. Every $w \in W$ is orthogonal to every vector of $W^\perp$, so $W \subseteq (W^\perp)^\perp$, and both have dimension $n - (n - k) = k$, so they are equal. Hence $W \mapsto W^\perp$ is its own inverse, a bijection from subspaces of dimension $k$ to subspaces of dimension $n - k$; and $W \subseteq V$ implies $V^\perp \subseteq W^\perp$.
+
+  The space $W^\perp$ need not be a complement of $W$: in $\mathbb{F}_2^2$ the line $\lbrace (0,0), (1,1) \rbrace$ is its own $W^\perp$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 714
+  last: 735
+solves: x.grp.pgroups.elementary-abelian.07
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.dualise-the-statement]]: subgroups of order $p^k$ are matched with quotients of order
+    $p^k$, that is, subgroups of index $p^k$. [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]]: subgroups of order $p^k$ are matched with quotients of order
+    $p^k$, that is, subgroups of index $p^k$. [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.linear.points-and-hyperplanes
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.maximal-subgroup-count
+- tech.do-linear-algebra-over-fp
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]]: subgroups of order $p^k$ are matched with quotients of order $p^k$,
+    that is, subgroups of index $p^k$. [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The hyperplanes of $G/\Phi(G)$ are counted the same way in [[grp.pgroups.maximal-subgroup-count]];
+    points and hyperplanes are exchanged in [[grp.linear.points-and-hyperplanes]].

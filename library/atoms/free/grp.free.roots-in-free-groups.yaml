@@ -1,0 +1,17 @@
+id: grp.free.roots-in-free-groups
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (roots).** An element $g$ of a group is a *proper power* if $g = h^k$ for some element $h$ and some $k \ge 2$. (So $e = e^2$ is a proper power.)
+
+  1. Every $g \in F$ with $g \ne e$ can be written as $g = r^k$ with $k \ge 1$ and $r$ not a proper power, and the pair $(r, k)$ is unique. We call $r$ the *root* of $g$ and $k$ its *exponent*.
+  2. If $g \ne e$, $g = u c u^{-1}$ with $c$ the cyclic reduction of $g$, and $z$ is the primitive root of the word $c$ ([[grp.free.rotations-of-a-word]]), with $c = z^m$ as words, then the root of $g$ is $u z u^{-1}$ and its exponent is $m$. Hence $g \ne e$ is a proper power if and only if its cyclic reduction is a repeated block $t^m$, $m \ge 2$, as a word.
+  3. Let $g \ne e$ have root $r$ and exponent $k$, and let $n \ge 1$. Then $g = h^n$ for some $h \in F$ if and only if $n$ divides $k$, and then $h = r^{k/n}$ is the only such $h$.
+  4. If $u, v \in F$ and $u^n = v^n$ for some integer $n \ne 0$, then $u = v$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 168
+  last: 175
+references:
+- grp.free.rotations-of-a-word

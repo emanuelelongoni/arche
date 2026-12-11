@@ -1,0 +1,18 @@
+id: grp.linear.false-transitive-on-pairs-of-vectors.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $F = \mathbb{F}_3$, $n = 2$: no $g$ carries $(e_1, 2e_1)$ to $(e_1, e_2)$, because $g(2e_1) = 2\,g e_1$, so the image of the pair $(e_1, 2e_1)$ is always a pair $(w, 2w)$, and $e_2 \ne 2e_1$. The pairs fall into two orbits: the dependent pairs $(v, 2v)$ and the independent pairs.
+
+  *Over $\mathbb{F}_2$ the statement is true.* Two distinct non-zero vectors $v, w$ of $\mathbb{F}_2^n$ are independent: a relation $av + bw = 0$ with $a, b$ not both $0$ is $v = 0$, $w = 0$ or $v + w = 0$, that is $v = w$. So by statement 2 of [[grp.linear.regular-action-on-bases]], $GL_n(\mathbb{F}_2)$ is transitive on such pairs (when $n \ge 2$). It fails for triples when $n \ge 3$: $(e_1, e_2, e_1 + e_2)$ is dependent and $(e_1, e_2, e_3)$ is not. For $n = 2$ it holds even for triples: the only triples of distinct non-zero vectors are the six orderings of $v_1, v_2, v_3$, and $GL_2(\mathbb{F}_2)$ realises all six permutations of them ([[grp.linear.eg-gl2-f2-is-s3]]).
+
+  *Where the argument fails.* A linear map preserves every linear relation, so an orbit on $k$-tuples never mixes tuples satisfying different relations. Transitivity holds on independent tuples, and "distinct and non-zero" means independent only for pairs over $\mathbb{F}_2$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 405
+  last: 415
+refutes: grp.linear.false-transitive-on-pairs-of-vectors
+references:
+- grp.linear.eg-gl2-f2-is-s3
+- grp.linear.regular-action-on-bases

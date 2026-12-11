@@ -1,0 +1,27 @@
+id: x.grp.classification.what-classifying-means.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step (5) is wrong. The conclusion is true.
+
+  Steps (1) to (4) are correct computations. Step (5) asserts that four invariants together form a complete invariant, and they do not. Witness: $C_9$ and $C_3 \times C_3$ both have order $9$, are abelian (so their centres are the whole group, of order $9$) and have no elements of order $2$ (an element of order $2$ would generate a subgroup of order $2$, and $2$ does not divide $9$). They are not isomorphic, since $C_9$ has an element of order $9$ and in $C_3 \times C_3$ every element $x$ satisfies $x^3 = e$.
+
+  Agreement of invariants never proves isomorphism without a theorem saying that those invariants are complete on a family containing both groups. The conclusion here is true, but it needs a proof of the other kind: an isomorphism, as in Exercise 5.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 490
+  last: 513
+solves: x.grp.classification.what-classifying-means.08
+techniques: []
+references:
+- grp.classification.false-agreeing-invariants-isomorphic
+- grp.classification.false-involutions-complete-on-order-8
+- grp.classification.order-8
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what it claims; step (5) is refuted by a witness.
+  related_uses:
+  - The same mistake is the subject of [[grp.classification.false-agreeing-invariants-isomorphic]] and
+    [[grp.classification.false-involutions-complete-on-order-8]]. The cure, proving existence, completeness
+    and distinctness separately, is the shape of [[grp.classification.order-8]].

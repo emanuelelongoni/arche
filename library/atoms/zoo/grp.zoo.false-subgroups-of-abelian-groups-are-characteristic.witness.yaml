@@ -1,0 +1,16 @@
+id: grp.zoo.false-subgroups-of-abelian-groups-are-characteristic.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  In $V_4$ the automorphism $\alpha$ swapping $a$ and $b$ and fixing $ab$ ([[grp.zoo.v4-automorphisms]]) sends $\langle a \rangle$ to $\langle b \rangle$. So $\langle a \rangle$ is normal but not characteristic ([[grp.homs.characteristic-subgroup]]). The same holds for $\langle b \rangle$ (moved by $\alpha$) and for $\langle ab \rangle$ (moved by the automorphism swapping $a$ and $ab$ and fixing $b$); the only characteristic subgroups of $V_4$ are $\lbrace e \rbrace$ and $V_4$.
+
+  *Where the argument fails.* In an abelian group the inner automorphisms are all the identity, so normality asks nothing; being characteristic asks for invariance under all automorphisms, and an abelian group can have many. The finite cyclic case works only because a subgroup there is determined by its order and automorphisms preserve order; $V_4$ has three subgroups of order $2$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 468
+  last: 476
+refutes: grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
+references:
+- grp.homs.characteristic-subgroup
+- grp.zoo.v4-automorphisms

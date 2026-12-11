@@ -1,0 +1,29 @@
+id: grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the corollary: divide by the diagonal matrix.**
+
+  *Idea.* $A$ and $\mathrm{diag}(1, \dots, 1, \det A)$ have the same determinant, so their quotient lies in $SL_n(F)$.
+
+  Let $A \in GL_n(F)$ and $\Delta = \mathrm{diag}(1, \dots, 1, \det A)$, which is invertible because $\det A \ne 0$. By multiplicativity of the determinant, $\det(A \Delta^{-1}) = \det A / \det A = 1$, so $A \Delta^{-1} \in SL_n(F)$, and by [[grp.linear.transvections-generate]], part 1, it is a product $X$ of elementary transvections. Then $A = X \Delta$. Every element of $GL_n(F)$ is therefore a product of elementary transvections and one matrix $\mathrm{diag}(1, \dots, 1, d)$, so these generate $GL_n(F)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 295
+  last: 304
+cited_uses:
+- atom: grp.linear.transvections-generate
+  citation: '[[grp.linear.transvections-generate]]; multiplicativity of the determinant.'
+legacy_target: grp.linear.row-reduction-in-gl
+references:
+- grp.linear.elementary-matrix-relations
+- grp.linear.transvections-generate
+annotations:
+  uses_note:
+  - '[[grp.linear.transvections-generate]]; multiplicativity of the determinant.'
+  packaging:
+  - Direct. Proof A of [[grp.linear.transvections-generate]] gives the same factorisation by another route
+    ($A = P^{-1} \Delta Q^{-1}$, and $\Delta Q^{-1} \Delta^{-1}$ is again a product of elementary transvections
+    by part 4 of [[grp.linear.elementary-matrix-relations]]); that is not a new idea, so it is not written
+    out as a second proof.

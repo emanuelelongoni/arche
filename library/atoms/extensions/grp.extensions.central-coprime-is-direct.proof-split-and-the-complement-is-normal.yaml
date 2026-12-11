@@ -1,0 +1,63 @@
+id: grp.extensions.central-coprime-is-direct.proof-split-and-the-complement-is-normal
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the theorem on central extensions: split, and the complement is normal.**
+
+  *Idea.* The Schur–Zassenhaus theorem gives a complement, centrality makes every conjugate of it equal to it, and a normal complement is a direct factor.
+
+  The subgroup $\iota(A)$ lies in $Z(G)$, so it is abelian and normal, of order $|A|$ and index $|Q|$, which are coprime. By [[grp.extensions.schur-zassenhaus-abelian-kernel]] it has a complement $K$. For $g \in G$ write $g = \iota(a)\, k$ with $a \in A$, $k \in K$; then $g K g^{-1} = \iota(a)\, k K k^{-1}\, \iota(a)^{-1} = \iota(a)\, K\, \iota(a)^{-1} = K$, since $\iota(a)$ is central. So $K$ is normal, and by [[grp.extensions.retraction-gives-direct-product]], (c) ⇒ (b), the extension is equivalent to the direct-product extension, so $G \cong A \times Q$; a normal complement of $\iota(A)$ makes $G$ the internal direct product of $\iota(A)$ and $K$.
+
+  *Uniqueness.* The action of a central extension is trivial ([[grp.extensions.central-extension]], item 1), so by item 4 of [[grp.extensions.derivation]] the derivations are the homomorphisms $Q \to A$. A homomorphism $\varphi : Q \to A$ has $\varphi(x)^{|Q|} = \varphi(x^{|Q|}) = e$ in multiplicative notation, so the order of $\varphi(x)$ divides $|Q|$ and $|A|$ ([[grp.cosets.lagrange]]) and is $1$. So $Z^1 = 0$, and by item 2 of [[grp.extensions.complements-and-h1]] there is exactly one complement.
+
+  *The complement as a set.* Every $k \in K$ has $k^{|Q|} = e$, since $|K| = |Q|$. Conversely, if $g = \iota(a)\, k$ with $g^{|Q|} = e$, then $\iota(a)$ and $k$ commute, so $e = g^{|Q|} = \iota(a)^{|Q|} k^{|Q|} = \iota(|Q| a)$, and $a = 0$ because multiplication by $|Q|$ is one to one on $A$ (item 4 of [[grp.extensions.order-kills-cohomology]]). So $K = \lbrace g : g^{|Q|} = e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 384
+  last: 397
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.central-extension
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.complements-and-h1
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.derivation
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.order-kills-cohomology
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.retraction-gives-direct-product
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  citation: '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+legacy_target: grp.extensions.central-coprime-is-direct
+references:
+- grp.cosets.lagrange
+- grp.extensions.central-extension
+- grp.extensions.complements-and-h1
+- grp.extensions.derivation
+- grp.extensions.order-kills-cohomology
+- grp.extensions.retraction-gives-direct-product
+- grp.extensions.schur-zassenhaus-abelian-kernel
+annotations:
+  uses_note:
+  - '[[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.central-extension]], [[grp.extensions.derivation]], [[grp.extensions.complements-and-h1]],
+    [[grp.extensions.order-kills-cohomology]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

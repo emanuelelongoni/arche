@@ -1,0 +1,36 @@
+id: grp.abelian.maximal-order-and-exponent.proof-orders-divide
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the proposition.**
+
+  *Idea.* An element $g$ satisfies $g^n = e$ exactly when $|g|$ divides $n$. So "$g^n = e$ for every $g$" says that $n$ is a common multiple of all the element orders, and everything follows from what common multiples are.
+
+  By [[grp.foundations.order-of-element]], for an element $g$ of finite order and an integer $n$, $g^n = e$ if and only if $|g|$ divides $n$; and if $g$ has infinite order then $g^n = e$ only for $n = 0$.
+
+  *Statement 1.* Let $E = \exp(G)$. Every $g$ satisfies $g^E = e$, so every $g$ has finite order dividing $E$. The orders that occur are therefore among the finitely many divisors of $E$; let $L$ be their least common multiple. For an integer $n$, $g^n = e$ for all $g$ if and only if every element order divides $n$, if and only if $L$ divides $n$, by the definition of a least common multiple. The least positive such $n$ is $L$, so $E = L$, and the condition reads "$E$ divides $n$".
+
+  *Statement 2.* If $G$ has finite exponent $E$, every element order divides $E$, so it is finite and at most $E$. If every element has finite order and the orders are bounded, the set of orders is a non-empty (it contains $|e| = 1$) bounded set of positive integers, so it has a largest member and $m(G)$ is defined. If $m(G)$ is defined, every element order is one of $1, 2, \dots, m(G)$, so it divides $M = \operatorname{lcm}(1, 2, \dots, m(G))$, and $g^M = e$ for every $g$: $G$ has finite exponent. When these hold, $m(G)$ is the order of some element, so it divides $\exp(G)$ by statement 1; and $M$ is a positive integer with $g^M = e$ for all $g$, so $\exp(G)$ divides $M$ by statement 1.
+
+  *Statement 3.* For $g$ in a finite group $G$, the subgroup $\langle g \rangle$ has $|g|$ elements, so $|g|$ divides $|G|$ by [[grp.cosets.lagrange]]. Hence $g^{|G|} = e$ for every $g$, so $G$ has finite exponent and $\exp(G)$ divides $|G|$ by statement 1.
+
+  *Statement 4.* If $m(G) = \exp(G)$, then every element order divides $\exp(G) = m(G)$ by statement 1. If every element order divides $m(G)$, then $g^{m(G)} = e$ for every $g$, so $\exp(G)$ divides $m(G)$ by statement 1, and with statement 2 we get $m(G) = \exp(G)$; an element of order $m(G)$ then has order $\exp(G)$. Finally, if some element has order $\exp(G)$, then $m(G) \ge \exp(G)$; as $m(G)$ divides $\exp(G)$, the two are equal. $\blacksquare$
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 144
+  last: 161
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.maximal-order-and-exponent
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, statement by statement; statements 2 and 4 are proved as cycles of implications.

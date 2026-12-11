@@ -1,0 +1,33 @@
+id: x.tech.count-fixed-points-mod-p.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A containment of a conjugate is wanted, which is what a fixed coset gives; a $p$-group is at hand ($P$), and a set of size prime to $p$ is at hand ($G/H$).
+
+  Let $P$ act on the left cosets of $H$ by $x \cdot gH = xgH$. There are $[G : H]$ cosets, a number not divisible by $p$, and $P$ is a $p$-group, so the number of fixed cosets is not divisible by $p$ and is therefore not $0$. Let $gH$ be fixed. Then $xgH = gH$ for every $x \in P$, so $g^{-1} x g \in H$ for every $x \in P$, that is, $g^{-1} P g \le H$.
+
+  The subgroup $g^{-1} P g$ has order $|P|$, the largest power of $p$ dividing $|G|$. Since $|H| = |G| / [G : H]$ and $p \nmid [G : H]$, that same power of $p$ is the largest dividing $|H|$. So $g^{-1} P g$ is a Sylow $p$-subgroup of $H$.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 407
+  last: 424
+solves: x.tech.count-fixed-points-mod-p.09
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.sylow.containment.proof-fixed-coset
+- grp.sylow.sylow-of-subgroup
+- tech.count-fixed-points-mod-p
+- tech.count-fixed-points-mod-p.eg-fixed-coset-of-a-sylow
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - '[[tech.count-fixed-points-mod-p.eg-fixed-coset-of-a-sylow]] uses the same argument, with the cosets
+    those of a Sylow subgroup and any $p$-subgroup acting on them; [[grp.sylow.containment.proof-fixed-coset]];
+    [[grp.sylow.sylow-of-subgroup]].'

@@ -1,0 +1,49 @@
+id: grp.zoo.s3-classes-and-centre.proof-centralisers-of-the-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of parts 1 and 2: centralisers of the two generators.**
+
+  *Idea.* Let $S_3$ act on itself by conjugation. The stabiliser of $x$ is its centraliser, the size of the class of $x$ is the index of that centraliser, and the centre is the intersection of the centralisers of a generating set.
+
+  *Centraliser of $a$.* The powers of $a$ commute with $a$. An element $a^i b$ does not: $(a^i b) a = a^i (b a) = a^i a^{-1} b = a^{i-1} b$, while $a (a^i b) = a^{i+1} b$, and $a^{i-1} \ne a^{i+1}$ because $a^2 \ne e$. So $C_{S_3}(a) = \langle a \rangle$, of order $3$.
+
+  *Centraliser of $b$.* $e$ and $b$ commute with $b$. For $i \in \lbrace 1, 2 \rbrace$, $b a^i b^{-1} = (b a b^{-1})^i = a^{-i} \ne a^i$, because $a^{2i} \ne e$ (as $3$ does not divide $2i$); so $a^i$ does not commute with $b$. And $a^i b$ commutes with $b$ only if $a^i = (a^i b) b^{-1}$ does, which happens only for $i = 0$. So $C_{S_3}(b) = \lbrace e, b \rbrace$, of order $2$.
+
+  *Classes.* The class of $x$ is the orbit of $x$ under conjugation, and its size is $[S_3 : C_{S_3}(x)]$ by the orbit–stabiliser theorem. So the class of $a$ has $6/3 = 2$ elements, which are $a$ and $b a b^{-1} = a^{-1} = a^2$. The class of $b$ has $6/2 = 3$ elements, and the relations give them. Inverting $b a b^{-1} = a^{-1}$ gives $b a^{-1} b^{-1} = a$, so $b a^{-1} = a b$, and
+
+  $$a b a^{-1} = a (b a^{-1}) = a \cdot a b = a^2 b, \qquad a^2 b a^{-2} = a^2 b a = a^2 (b a) = a^2 \cdot a^2 b = a b,$$
+
+  using $a^{-2} = a$ and $b a = a^2 b$. So the class of $b$ is $\lbrace b, ab, a^2 b \rbrace$, which by the data sheet [[grp.zoo.s3]] is the set of the three transpositions $(1\,2), (1\,3), (2\,3)$. With $\lbrace e \rbrace$ these classes cover all six elements.
+
+  *Centre.* An element commuting with $a$ and with $b$ commutes with every product of them, so $Z(S_3) = C_{S_3}(a) \cap C_{S_3}(b) = \langle a \rangle \cap \lbrace e, b \rbrace = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 305
+  last: 326
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.actions.orbit-stabiliser]] and [[grp.actions.class-equation]] (the size of a class
+    is the index of a centraliser); the relations $a^3 = e$ and $b a b^{-1} = a^{-1}$ and the normal form
+    $a^i b^j$ from [[grp.zoo.s3]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.orbit-stabiliser]] and [[grp.actions.class-equation]] (the size of a class
+    is the index of a centraliser); the relations $a^3 = e$ and $b a b^{-1} = a^{-1}$ and the normal form
+    $a^i b^j$ from [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.actions.orbit-stabiliser]] and [[grp.actions.class-equation]] (the size of a class
+    is the index of a centraliser); the relations $a^3 = e$ and $b a b^{-1} = a^{-1}$ and the normal form
+    $a^i b^j$ from [[grp.zoo.s3]].'
+legacy_target: grp.zoo.s3-classes-and-centre
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser
+- grp.zoo.s3
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser]] and [[grp.actions.class-equation]] (the size of a class is the index
+    of a centraliser); the relations $a^3 = e$ and $b a b^{-1} = a^{-1}$ and the normal form $a^i b^j$
+    from [[grp.zoo.s3]].'
+  packaging:
+  - Direct.

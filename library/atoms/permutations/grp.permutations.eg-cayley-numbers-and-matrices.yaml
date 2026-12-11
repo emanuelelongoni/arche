@@ -1,0 +1,15 @@
+id: grp.permutations.eg-cayley-numbers-and-matrices
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (representing numbers and matrices by what they do).** The idea of the regular representation is older than group theory: replace an object by the map it induces.
+
+  - *Non-zero reals.* For $r \ne 0$ let $\mu_r : \mathbb{R} \to \mathbb{R}$, $\mu_r(x) = rx$. It is a bijection with inverse $\mu_{1/r}$; $\mu_{rs} = \mu_r \mu_s$ since $(rs)x = r(sx)$; and $r = \mu_r(1)$, so $r \mapsto \mu_r$ is a faithful permutation representation of the multiplicative group $\mathbb{R}^\times$ on the set $\mathbb{R}$. For $r = 0$ the map $x \mapsto 0x$ is not a bijection, which is why only the non-zero reals form a group here. The additive group of $\mathbb{R}$ is represented in the same way by the translations $x \mapsto x + r$.
+  - *Matrices.* An $n \times n$ matrix $A$ over a field $F$ is represented by the linear map $v \mapsto Av$ of $F^n$; $A$ is recovered from the images of the standard basis vectors, which are its columns. Restricted to invertible matrices this is a faithful representation of $GL_n(F)$ on the set $F^n$, by permutations that happen to be linear.
+  - *The group itself.* Cayley's theorem is the case where the object is an element $g$ of a group and the map is $x \mapsto gx$ on the group; $g = \lambda(g)(e)$ is the analogue of $r = \mu_r(1)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 410
+  last: 416
+references: []

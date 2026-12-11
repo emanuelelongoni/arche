@@ -1,0 +1,39 @@
+id: grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on the number of classes.**
+
+  *Idea.* Every power of $p$ is $1$ modulo $p - 1$, so the class equation read modulo $p - 1$ counts the classes. For the bound, count at most $|Z(G)|$ classes of size $1$ and give every other class at least $p$ elements.
+
+  *Statement 1.* Since $p \equiv 1 \pmod{p - 1}$, every power $p^k$ is $\equiv 1 \pmod{p - 1}$. By [[grp.pgroups.class-sizes-powers-of-p]] every class has size a power of $p$, so adding up the $k(G)$ class sizes gives $p^n \equiv k(G) \pmod{p-1}$. And $p^n \equiv 1$. So $k(G) \equiv 1 \pmod{p - 1}$.
+
+  *Statement 2.* Let $G$ be non-abelian and write $z = |Z(G)|$. There is a non-central class, whose size $p^k$ satisfies $1 \le k \le n - 2$ by [[grp.pgroups.class-sizes-powers-of-p]]; so $n \ge 3$. There are exactly $z$ classes of size $1$, and the remaining $p^n - z$ elements lie in classes of size at least $p$, so there are at most $(p^n - z)/p$ of those. Hence
+
+  $$k(G) \le z + \frac{p^n - z}{p} = p^{n-1} + z\left(1 - \frac{1}{p}\right).$$
+
+  The right side increases with $z$, and $z \le p^{n-2}$ by [[grp.pgroups.centre-index-at-least-p-squared]]. Putting $z = p^{n-2}$ gives $p^{n-1} + p^{n-2} - p^{n-3}$.
+
+  *Equality.* If $k(G)$ equals the bound, both inequalities used are equalities, so $z = p^{n-2}$, that is $[G : Z(G)] = p^2$. Conversely, suppose $[G : Z(G)] = p^2$. For $x \notin Z(G)$, Proof B of the index theorem gives $Z(G) \subsetneq C_G(x) \subsetneq G$ with orders powers of $p$, so $|C_G(x)| = p^{n-1}$ and the class of $x$ has exactly $p$ elements. Then $k(G) = p^{n-2} + (p^n - p^{n-2})/p$, which is the bound. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 258
+  last: 275
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  citation: '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
+- atom: grp.pgroups.class-sizes-powers-of-p
+  citation: '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
+legacy_target: grp.pgroups.class-number-congruence
+references:
+- grp.actions.class-equation
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.class-sizes-powers-of-p
+annotations:
+  uses_note:
+  - '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
+  packaging:
+  - 'Direct: the class equation read modulo $p - 1$, then a bound.'

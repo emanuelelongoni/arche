@@ -1,0 +1,36 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  *(a)* The number of subgroups of order $7$ divides $4$ and is $1$ modulo $7$, so it is $1$, and a Sylow subgroup that is the only one of its order is normal.
+
+  *(b)* In $D_{14}$, a subgroup of order $4$ is $\lbrace e, r^7, s, r^7 s \rbrace$, and conjugating $s$ by $r$ gives $r s r^{-1} = r \cdot r s = r^2 s$, which is not in it. The subgroups of order $4$ are conjugate, so if one is not normal, none is. ($\mathrm{Dic}_7$ is a second witness: $x y x^{-1} = x^2 y \notin \langle y \rangle$.)
+
+  *(c)* The number of subgroups of order $5$ divides $4$ and is $1$ modulo $5$, so it is $1$, and that subgroup $P$ is normal. The quotient $G/P$ has order $4$, so it has an element of order $2$ (Cauchy's theorem), and the subgroup it generates, of order $2$, is the image of a subgroup $H$ of $G$ with $P \le H$ and $|H| = 2 \cdot 5 = 10$ ([[grp.homs.correspondence]]). A subgroup of index $2$ is normal.
+
+  *(d)* A subgroup of order $9$ exists by Sylow's theorem and has index $2$, so it is normal.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 571
+  last: 597
+solves: x.grp.classification.orders-4p-and-p-squared-q.02
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.narrow-the-sylow-count]] in (a); [[tech.lift-from-a-quotient]] in (c).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] in (a); [[tech.lift-from-a-quotient]] in (c).'
+references:
+- grp.classification.order-30
+- grp.homs.correspondence
+- grp.sylow.order-pq
+- tech.lift-from-a-quotient
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] in (a); [[tech.lift-from-a-quotient]] in (c).'
+  related_uses:
+  - Lifting subgroups from $G/P$ also counts the subgroups of index $2$ in Exercise 14; counting Sylow
+    subgroups to force normality starts [[grp.sylow.order-pq]] and [[grp.classification.order-30]].

@@ -1,0 +1,37 @@
+id: grp.abelian.embeds-in-divisible.proof-present-inside-a-rational-vector-space
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the embedding theorem: generators and relations inside a rational vector space.**
+
+  *Idea.* Write $G$ as a quotient $F/R$ of a group $F$ of integer coordinate vectors. Enlarge $F$ to the group $V$ of rational coordinate vectors, which is divisible, and keep $R$: then $F/R$ sits inside $V/R$, and a quotient of a divisible group is divisible.
+
+  Let $V = \mathbb{Q}^{(G)}$ be the group of functions $c : G \to \mathbb{Q}$ that are non-zero at only finitely many elements of $G$, added pointwise, and let $F = \mathbb{Z}^{(G)}$ be its subgroup of functions with integer values. The group $V$ is divisible: for $c \in V$ and $n \ge 1$, the function $y \mapsto c(y)/n$ lies in $V$ and $n$ times it is $c$. Define
+
+  $$\pi : F \to G , \qquad \pi(c) = \sum_{y \in G} c(y)\, y ,$$
+
+  a finite sum in $G$ of integer multiples of elements of $G$. It is a homomorphism, because $(c(y) + c'(y))y = c(y)y + c'(y)y$ and $G$ is abelian, so the terms of a finite sum may be reordered. It is surjective: the function with value $1$ at $y$ and $0$ elsewhere is sent to $y$. Let $R = \ker \pi$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G \cong F/R$.
+
+  Now $R \le F \le V$. The cosets $c + R$ with $c \in F$ form a subgroup of $V/R$, and this subgroup is $F/R$ itself: the same cosets with the same addition. And $V/R$ is divisible, by part 1 of [[grp.abelian.divisible-closure]]. So $G$ is isomorphic to the subgroup $F/R$ of the divisible group $V/R$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 437
+  last: 452
+cited_uses:
+- atom: grp.abelian.divisible-closure
+  citation: '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s
+    lemma, nor any form of choice: every object is given by a formula.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s
+    lemma, nor any form of choice: every object is given by a formula.'
+references:
+- grp.abelian.divisible-closure
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s lemma, nor
+    any form of choice: every object is given by a formula.'
+  packaging:
+  - 'Direct: a construction.'
+proves: grp.abelian.embeds-in-divisible

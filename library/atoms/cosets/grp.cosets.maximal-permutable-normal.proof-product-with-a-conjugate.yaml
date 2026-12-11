@@ -1,0 +1,53 @@
+id: grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that a maximal subgroup permuting with its conjugates is normal.**
+
+  *Idea.* $M \cdot g M g^{-1}$ is a subgroup containing $M$, so by maximality it is $M$ or $G$. If it is $M$, then $g M g^{-1} \subseteq M$. If it is $G$, write $g$ as a product of an element of $g M g^{-1}$ and an element of $M$; the conjugate $g M g^{-1}$ then turns out to be a conjugate of $M$ by an element of $g M g^{-1}$ itself, which forces it to equal $M$ and the product to be $M$, not $G$.
+
+  Let $g \in G$ and put $M' = g M g^{-1}$, a subgroup of $G$ ([[grp.cosets.conjugate-subgroup]]). By hypothesis $M M' = M' M$, so $P = M M'$ is a subgroup ([[grp.cosets.product-is-subgroup]]), and it contains $M = Me$. Since $M$ is maximal, $P = M$ or $P = G$.
+
+  *Suppose $P = G$.* Then $M' M = M M' = G$, so $g = x m$ for some $x \in M'$ and $m \in M$. Since $m \in M$, $m M m^{-1} = M$, and so, by part 7 of [[grp.cosets.conjugation-preserves-structure]],
+
+  $$M' = g M g^{-1} = x (m M m^{-1}) x^{-1} = x M x^{-1} .$$
+
+  Conjugating both sides by $x^{-1}$ gives $x^{-1} M' x = M$. But $x \in M'$ and $M'$ is a subgroup, so $x^{-1} M' x = M'$. Hence $M' = M$, and then $G = P = M M = M$, which contradicts $M \ne G$. So this case does not occur.
+
+  *So $P = M$.* Then $M' \subseteq P = M$, that is, $g M g^{-1} \subseteq M$.
+
+  This holds for every $g \in G$, so $M \trianglelefteq G$ by condition 2 of [[grp.cosets.normal-subgroup]]. $\blacksquare$
+
+
+  **Where finiteness would have crept in.** In the case $P = M$ the proof concludes only $g M g^{-1} \subseteq M$ for one $g$, and in an infinite group an inclusion of a conjugate need not be an equality ([[grp.cosets.false-one-sided-containment]]). The proof does not need equality: condition 2 asks for the inclusion for every $g$, and every $g$ was allowed. (For a maximal $M$ the inclusion is in fact an equality: $g M g^{-1} \subsetneq M$ would give $M \subsetneq g^{-1} M g$, so $g^{-1} M g = G$ by maximality, and then $M = G$.) The argument in the case $P = G$ uses no maximality at all: for any proper subgroup $H$ and any $g$, $G \ne H \cdot g H g^{-1}$ (Exercise 15).
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 324
+  last: 345
+cited_uses:
+- atom: grp.cosets.conjugate-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.maximal-permutable-normal
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.false-one-sided-containment
+- grp.cosets.normal-subgroup
+- grp.cosets.product-is-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Case split on the two subgroups allowed by maximality; the second case is refuted by contradiction.

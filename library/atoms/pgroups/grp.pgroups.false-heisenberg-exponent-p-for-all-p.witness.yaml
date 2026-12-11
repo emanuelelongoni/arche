@@ -1,0 +1,15 @@
+id: grp.pgroups.false-heisenberg-exponent-p-for-all-p.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $p = 2$: the element $(1, 1, 0)$ satisfies $(1, 1, 0)^2 = (0, 0, 1) \ne I$, so it has order $4$, and $H_2 \cong D_4$ has exponent $4$.
+
+  *Where the argument fails.* The term $\binom{p}{2} N^2$ vanishes only when $p$ divides $\binom{p}{2} = p(p-1)/2$, which needs $(p-1)/2$ to be a whole number. At $p = 2$, $\binom{2}{2} = 1$ and $N^2$ survives whenever $ab \ne 0$. For larger matrices the same failure comes back for every $p$: the $n \times n$ unitriangular group has exponent larger than $p$ as soon as $n > p$ ([[grp.linear.false-unitriangular-has-exponent-p]]).
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 488
+  last: 496
+refutes: grp.pgroups.false-heisenberg-exponent-p-for-all-p
+references:
+- grp.linear.false-unitriangular-has-exponent-p

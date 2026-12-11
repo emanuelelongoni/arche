@@ -1,0 +1,39 @@
+id: grp.free.word-monoid.proof-compare-letters
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the proposition on the monoid of words.**
+
+  *Idea.* A word is a list, and each claim is a statement about which letter sits in which place.
+
+  *1.* For words $u, v, w$ of lengths $l, m, n$, both $(uv)w$ and $u(vw)$ are the word of length $l + m + n$ whose first $l$ letters are those of $u$, next $m$ those of $v$ and last $n$ those of $w$, in order. So they are equal. Concatenating with $\epsilon$ adds no letters, so $\epsilon u = u = u \epsilon$. The length of $uv$ is $\ell(u) + \ell(v)$ by the definition of concatenation.
+
+  *2.* Let $a \ne b$ be letters. The word $ab$ has first letter $a$ and $ba$ has first letter $b$, so $ab \ne ba$.
+
+  *3.* If $uv = \epsilon$, then $\ell(u) + \ell(v) = 0$, so $\ell(u) = \ell(v) = 0$ and $u = v = \epsilon$. So a word $u$ with a right inverse is $\epsilon$; and $\epsilon$ is its own inverse.
+
+  *4.* If $uv = uv'$, the two words have the same length, so $\ell(v) = \ell(v')$, and for each $i$ the letter in place $\ell(u) + i$ is the $i$-th letter of $v$ on one side and of $v'$ on the other. So $v = v'$. The other cancellation is the same with the places counted from the right-hand end.
+
+  *5.* If $u = y_1 \cdots y_m$ and $v = z_1 \cdots z_n$, then $(uv)^{-1} = z_n^{-1} \cdots z_1^{-1} y_m^{-1} \cdots y_1^{-1} = v^{-1} u^{-1}$. And $(w^{-1})^{-1}$ reverses the order of the letters twice and replaces each letter $y$ by $(y^{-1})^{-1} = y$, so it is $w$. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 191
+  last: 208
+cited_uses:
+- atom: grp.foundations.invertible-element
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
+- atom: grp.foundations.monoid
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
+- atom: grp.free.words-over-an-alphabet
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
+legacy_target: grp.free.word-monoid
+references:
+- grp.foundations.invertible-element
+- grp.foundations.monoid
+- grp.free.words-over-an-alphabet
+annotations:
+  uses_note:
+  - '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
+  packaging:
+  - Direct, part by part.

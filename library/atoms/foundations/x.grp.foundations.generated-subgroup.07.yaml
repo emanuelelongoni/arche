@@ -1,0 +1,24 @@
+id: x.grp.foundations.generated-subgroup.07
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 7.** The lines below, put in order, prove that the intersection of all subgroups containing $S$ equals the set of values of words in $S$. One line does not belong. Give an order and name the line that does not belong.
+
+  - **A.** So $W \subseteq H$ for every subgroup $H$ containing $S$, and hence $W \subseteq I$.
+  - **B.** Let $I$ be the intersection of all subgroups of $G$ that contain $S$, and $W$ the set of values of words in $S$.
+  - **C.** The value of a concatenation of two words is the product of their values, and the inverse of the value of a word is the value of the reversed word with every sign changed; so $W$ is closed under products and inverses.
+  - **D.** Since $S$ is finite, $W$ is finite, and a non-empty finite subset closed under products is a subgroup.
+  - **E.** Hence $W$ is a subgroup of $G$ containing $S$. It is one of the subgroups whose intersection is $I$, so $I \subseteq W$.
+  - **F.** Therefore $I = W$.
+  - **G.** $W$ contains $e$, the value of the empty word, and each $x \in S$, the value of a word with one letter.
+  - **H.** Let $H$ be a subgroup containing $S$. By induction on length, the value of every word lies in $H$: the empty word has value $e \in H$, and if the value $w$ of a word lies in $H$ then so does $w x^{\pm 1}$ for $x \in S$, since $x^{\pm 1} \in H$ and $H$ is closed under products.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 661
+  last: 685
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

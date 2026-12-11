@@ -1,0 +1,35 @@
+id: x.grp.classification.orders-16-to-31-and-counting.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** They have $9$, $1$ and $7$ elements of order $2$.
+
+  *$S_4$.* The elements of order $2$ are the $6$ transpositions and the $3$ products of two disjoint transpositions: $9$.
+
+  *$SL_2(\mathbb{F}_3)$.* Let $A \in SL_2(\mathbb{F}_3)$ with $A^2 = I$. Then $A$ satisfies $x^2 - 1 = (x - 1)(x + 1)$, a product of two different linear factors over $\mathbb{F}_3$, so $A$ is diagonalisable with eigenvalues in $\lbrace 1, -1 \rbrace$; their product is $\det A = 1$, so both are $1$ or both are $-1$, and $A = I$ or $A = -I$. So $-I$ is the only element of order $2$: $1$.
+
+  *$C_2 \times A_4$.* Write $C_2 = \lbrace e, c \rbrace$. An element $(u, v)$ has order $2$ when the least common multiple of the orders of $u$ and $v$ is $2$. In $A_4$ the elements of order dividing $2$ are $e$ and the three products of two disjoint transpositions. So the elements of order $2$ are $(e, v)$ and $(c, v)$ with $v$ one of those three, and $(c, e)$: $3 + 3 + 1 = 7$.
+
+  The number of elements of order $2$ is preserved by isomorphisms ([[grp.classification.standard-invariants]]), so the three groups are pairwise non-isomorphic.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 516
+  last: 537
+solves: x.grp.classification.orders-16-to-31-and-counting.02
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-8
+- grp.classification.standard-invariants
+- grp.zoo.s4
+- grp.zoo.sl2-f3
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same count separates $D_4$ from $Q_8$ in [[grp.classification.order-8]]. $S_4$ and $SL_2(\mathbb{F}_3)$
+    are also told apart by their centres (orders $1$ and $2$) and $C_2 \times A_4$ from $SL_2(\mathbb{F}_3)$
+    by the absence of elements of order $4$; the data sheets are [[grp.zoo.s4]] and [[grp.zoo.sl2-f3]].

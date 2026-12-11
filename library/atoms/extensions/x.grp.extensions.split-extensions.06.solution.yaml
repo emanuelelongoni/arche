@@ -1,0 +1,36 @@
+id: x.grp.extensions.split-extensions.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $G = SL_2(\mathbb{F}_3)$, the $2 \times 2$ matrices of determinant $1$ over the field with three elements, and $N = \lbrace I, -I \rbrace$.
+
+  *Order.* $GL_2(\mathbb{F}_3)$ has order $(9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]), and the determinant maps it onto $\mathbb{F}_3^\ast$, of order $2$, with kernel $SL_2(\mathbb{F}_3)$. So $|G| = 24$. $N$ is central, hence normal.
+
+  *Only one element of order $2$.* Let $A \in G$ with $A^2 = I$. Then $(A - I)(A + I) = 0$. If $A \ne \pm I$, neither factor is $0$, so both are singular non-zero matrices: $A$ has an eigenvector with eigenvalue $1$ and one with eigenvalue $-1$, which are independent, so in that basis $A$ is diagonal with entries $1, -1$, and $\det A = -1 \ne 1$. So the only elements with $A^2 = I$ are $\pm I$, and $-I$ is the only element of order $2$.
+
+  *The quotient is $A_4$.* $G$ permutes the four lines through $0$ in $\mathbb{F}_3^2$ (each line is $\lbrace 0, v, -v \rbrace$ for a non-zero $v$, and $9 - 1 = 8$ non-zero vectors give $4$ lines). A matrix fixing every line has every non-zero vector as an eigenvector, so it is a scalar $\lambda I$; with $\lambda^2 = \det = 1$ this means $\lambda = \pm 1$. So the kernel of $G \to S_4$ is $N$, and $G/N$ is isomorphic to a subgroup of $S_4$ of order $12$. Call that subgroup $H$. It has index $2$ in $S_4$, so it is normal, and the quotient $S_4/H$ has order $2$; so for every $g \in S_4$ the coset $g^2 H = (gH)^2$ is the identity coset $H$, that is, $H$ contains the square of every element of $S_4$. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, so the subgroup contains the eight $3$-cycles. Every product of two disjoint transpositions is the square of a $4$-cycle, for example $(1\,3)(2\,4) = (1\,2\,3\,4)^2$, so the subgroup contains those three as well. With $e$ these are the twelve elements of $A_4$, so the subgroup contains $A_4$; having order $12$, it is $A_4$.
+
+  *No complement.* A complement $K$ would be isomorphic to $G/N \cong A_4$ ([[grp.extensions.split-iff-complement]]), and $A_4$ contains $(1\,2)(3\,4)$, of order $2$. So $K$ would contain an element of order $2$; the only one is $-I \in N$, which contradicts $N \cap K = \lbrace I \rbrace$.
+
+  The split extension with the same kernel and quotient is $C_2 \times A_4$: it is $C_2 \rtimes_\varphi A_4$ for some $\varphi : A_4 \to \mathrm{Aut}(C_2)$, and $\mathrm{Aut}(C_2)$ is trivial, so $\varphi$ is trivial. Writing $C_2 = \lbrace e, c \rbrace$, it has seven elements of order $2$, namely $(c, e)$ and, for each of the three involutions $v$ of $A_4$, the elements $(e, v)$ and $(c, v)$.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 436
+  last: 459
+solves: x.grp.extensions.split-extensions.06
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.extensions.central-extension
+- grp.extensions.split-iff-complement
+- grp.linear.order-of-gl
+- grp.zoo.sl2-f3
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - The same unique involution makes $Q_8$ non-split over its centre (Exercise 3), and $Q_8$ is the Sylow
+    $2$-subgroup of [[grp.zoo.sl2-f3]]. Central extensions with a unique involution reappear in [[grp.extensions.central-extension]].

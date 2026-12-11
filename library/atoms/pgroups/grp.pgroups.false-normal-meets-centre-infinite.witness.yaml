@@ -1,0 +1,15 @@
+id: grp.pgroups.false-normal-meets-centre-infinite.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  The group of [[grp.pgroups.false-infinite-p-group-has-centre]]. Let $A$ be an infinite elementary abelian $p$-group, written additively (for instance the direct sum of countably many copies of $C_p$), and let $B$ be the group of functions $f : A \to \mathbb{Z}/p$ that are zero outside a finite set, under pointwise addition. $A$ acts on $B$ by translation, $(a \cdot f)(x) = f(x - a)$, and $W$ is the semidirect product of $B$ by $A$: pairs $(f, a)$ with $(f, a)(f', a') = (f + a \cdot f', a + a')$. Every element of $W$ has order dividing $p^2$: $(f, a)^p = (f + a \cdot f + \dots + ((p-1)a) \cdot f,\ pa) = (f', 0)$ for some $f' \in B$, and $(f', 0)^p = (p f', 0) = (0, 0)$. The base group $B$ is normal, as the kernel of $(f, a) \mapsto a$. But $Z(W) = 1$. If $(f, a)$ is central, comparing $(f, a)(\delta, 0)$ with $(\delta, 0)(f, a)$, where $\delta$ is the function that is $1$ at $0$ and $0$ elsewhere, gives $a \cdot \delta = \delta$, so $a = 0$. Then comparing $(f, 0)(0, b)$ with $(0, b)(f, 0)$ gives $b \cdot f = f$ for every $b \in A$, so $f$ is constant on the infinite set $A$; as it is zero outside a finite set, $f = 0$. So $B \cap Z(W) = 1$.
+
+  *Where the argument fails.* In Proof A, the class of $(\delta, 0)$ contains all the translates $(b \cdot \delta, 0)$, one for each $b \in A$: it is infinite, and no count is possible. In Proof B, the first step, a central element of order $p$, already fails. In a finite wreath product of the same kind, with $A$ finite, the constant functions are finitely supported, they are central, and they lie in $B$; the check script confirms this for $A = C_2 \times C_2$ and $A = C_3$, which shows that it is the finiteness of $A$ that the witness exploits.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 416
+  last: 424
+refutes: grp.pgroups.false-normal-meets-centre-infinite
+references:
+- grp.pgroups.false-infinite-p-group-has-centre

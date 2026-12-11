@@ -1,0 +1,30 @@
+id: x.grp.zoo.dihedral-group-of-order-8.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Four: for each reflection $b$, the automorphism $r \mapsto r$, $s \mapsto b$. Two are inner: the identity and $r \mapsto r$, $s \mapsto r^2 s$ (conjugation by $r$).
+
+  An automorphism is determined by the images of the generators $r$ and $s$. If $r \mapsto r$, the image of $s$ is an element of order $2$ outside $\langle r \rangle$ (since $s \notin \langle r \rangle$ and the automorphism maps $\langle r \rangle$ onto itself), so one of the four reflections. Each choice $b$ gives an automorphism by [[grp.zoo.d4-recognition]] with $a = r$: $b \notin \langle r \rangle$, $b^2 = e$ and $brb^{-1} = r^{-1}$. These are $\alpha^k$, $k = 0, 1, 2, 3$, with $\alpha^k(s) = r^k s$.
+
+  An inner automorphism $x \mapsto gxg^{-1}$ fixes $r$ exactly when $g$ commutes with $r$, that is $g \in C(r) = \langle r \rangle$ ([[grp.zoo.d4-elements-and-classes]]). Conjugation by $r^k$ sends $s$ to $r^k s r^{-k} = r^{2k} s$, which is $s$ for $k$ even and $r^2 s$ for $k$ odd. So the inner ones are $\alpha^0$ and $\alpha^2$; $\alpha$ and $\alpha^3$, sending $s$ to the diagonal reflections $rs$ and $r^3 s$, are outer.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 651
+  last: 668
+solves: x.grp.zoo.dihedral-group-of-order-8.08
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.d4-recognition
+- grp.zoo.q8
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - The automorphisms of cyclic groups are counted the same way ([[grp.homs.aut-of-cyclic]]), and those
+    of $Q_8$ ([[grp.zoo.q8]]).

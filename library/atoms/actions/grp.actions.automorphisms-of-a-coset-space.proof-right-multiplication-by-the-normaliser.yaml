@@ -1,0 +1,55 @@
+id: grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms of a coset space.**
+
+  *Idea.* An automorphism is an equivariant map $gH \mapsto gbH$; it is a bijection exactly when $bH$ has the same stabiliser as $H$, which means that $b$ normalises $H$. Multiplying on the right reverses products, so $n$ acts through $n^{-1}$.
+
+  *Well defined and equivariant.* Let $n \in N_G(H)$. Then $(n^{-1})^{-1}H(n^{-1}) = nHn^{-1} = H$, so the coset $n^{-1}H$ is fixed by $H$ (part 3 of [[grp.actions.maps-between-coset-spaces]], with $K = H$ and $a = n^{-1}$), and $\alpha_n(gH) = gn^{-1}H$ is a well-defined equivariant map $G/H \to G/H$.
+
+  *A homomorphism into the bijections.* For $n, m \in N_G(H)$, $\alpha_n(\alpha_m(gH)) = \alpha_n(gm^{-1}H) = gm^{-1}n^{-1}H = g(nm)^{-1}H = \alpha_{nm}(gH)$, and $\alpha_e$ is the identity. So $\alpha_n \circ \alpha_{n^{-1}} = \alpha_e = \alpha_{n^{-1}} \circ \alpha_n$: each $\alpha_n$ is a bijection, hence an automorphism, and $n \mapsto \alpha_n$ is a homomorphism $N_G(H) \to \mathrm{Aut}_G(G/H)$.
+
+  *Kernel.* If $\alpha_n$ is the identity then $n^{-1}H = \alpha_n(H) = H$, so $n^{-1} \in H$ and $n \in H$. Conversely if $n \in H$ then $gn^{-1}H = gH$ for every $g$. So the kernel is $H$.
+
+  *Surjective.* Let $\alpha$ be an automorphism and $\alpha(H) = bH$. By parts 2 and 3 of [[grp.actions.maps-between-coset-spaces]], $\alpha(gH) = gbH$. Since $\alpha$ is injective, the stabiliser of $H$ equals the stabiliser of $bH$ (part 2 of [[grp.actions.stabilisers-under-equivariant-maps]]), that is $H = bHb^{-1}$ ([[grp.actions.coset-action]], part 4). So $b \in N_G(H)$, then $b^{-1} \in N_G(H)$, and $\alpha = \alpha_{b^{-1}}$.
+
+  By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $N_G(H)/H \cong \mathrm{Aut}_G(G/H)$. If $[N_G(H):H]$ is finite this is the number of automorphisms. Finally, $\beta_n(gH) = gnH$ is $\alpha_{n^{-1}}$, so it is an automorphism, but $\beta_n(\beta_m(gH)) = gmnH = \beta_{mn}(gH)$: the order of the product is reversed. $\blacksquare$
+
+
+  *Equivariant maps against automorphisms.* By part 3 of [[grp.actions.maps-between-coset-spaces]] with $K = H$, the equivariant maps $G/H \to G/H$ correspond to the cosets $bH$ fixed by $H$, that is to the $b$ with $b^{-1}Hb \le H$, by $gH \mapsto gbH$. The automorphisms are those with $b^{-1}Hb = H$, that is $b \in N_G(H)$. When $H$ is finite, or of finite index in $G$, the inclusion $b^{-1}Hb \le H$ already forces equality, because $b^{-1}Hb$ has the same order and the same index as $H$; then every equivariant map $G/H \to G/H$ is an automorphism, and the count $[N_G(H):H]$ is the number of cosets fixed by $H$, as in [[grp.actions.cosets-fixed-by-a-subgroup]]. In general the inclusion can be strict. Let $G$ be the group of maps $x \mapsto 2^k x + c$ of $\mathbb{Z}[1/2]$ to itself, with $k \in \mathbb{Z}$ and $c \in \mathbb{Z}[1/2]$; let $H$ be the translations $t_n(x) = x + n$ with $n \in \mathbb{Z}$, and $b(x) = x/2$. Then $b^{-1}t_n b = t_{2n}$, so $b^{-1}Hb$ is the group of translations by even integers, a proper subgroup of $H$. So the coset $bH$ is fixed by $H$ but $b \notin N_G(H)$, and the equivariant map $gH \mapsto gbH$ is not injective: it sends $t_{1/2}H \ne H$ and $H$ to the same coset, because $b^{-1}t_{1/2}b = t_1 \in H$. The proof above does not compare sizes: it gets $bHb^{-1} = H$ from the injectivity of $\alpha$, so it needs no finiteness.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 398
+  last: 417
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
+- atom: grp.actions.maps-between-coset-spaces
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
+- atom: grp.cosets.normaliser
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.actions.automorphisms-of-a-coset-space
+references:
+- grp.actions.coset-action
+- grp.actions.cosets-fixed-by-a-subgroup
+- grp.actions.maps-between-coset-spaces
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.cosets.normaliser
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
+    [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,45 @@
+id: grp.permutations.conjugators-of-one-parity.proof-cosets-of-the-centraliser
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on the parities of conjugators.**
+
+  *Idea.* The permutations carrying $x$ to $y$ form one coset of the centraliser of $x$, so their signs are all equal or are half and half, according as the centraliser has no odd element or has one.
+
+  *Part 1.* $e$ is even and $x = e x e^{-1}$. If $y = g x g^{-1}$ with $g$ even, then $x = g^{-1} y g$ with $g^{-1}$ even, since $\operatorname{sgn}(g^{-1}) = \operatorname{sgn}(g)^{-1} = 1$. If moreover $z = h y h^{-1}$ with $h$ even, then $z = (hg) x (hg)^{-1}$ and $hg$ is even. So the relation is reflexive, symmetric and transitive. For $x \in A_n$ its class is $\lbrace g x g^{-1} : g \in A_n \rbrace$, the $A_n$-class of $x$.
+
+  *Part 2.* $z = h (g x g^{-1}) h^{-1} = (hg) x (hg)^{-1}$, using $(hg)^{-1} = g^{-1} h^{-1}$, and $\operatorname{sgn}(hg) = \operatorname{sgn}(h)\operatorname{sgn}(g)$ because $\operatorname{sgn}$ is a homomorphism ([[grp.permutations.sign]]). The three cases are the products $(-1)(-1) = 1$, $(1)(-1) = -1$ and $(-1)(1) = -1$. If $y = g x g^{-1}$ with $g$ odd, then $x = g^{-1} y (g^{-1})^{-1}$ and $g^{-1}$ is odd.
+
+  *Part 3.* Write $C = C_{S_n}(x)$. By part 3 of [[grp.permutations.conjugacy-is-cycle-type]], the set of permutations carrying $x$ to $y$ is the coset $\sigma C$. If $c \in C$ is odd, then $\sigma$ and $\sigma c$ both lie in $\sigma C$ and $\operatorname{sgn}(\sigma c) = -\operatorname{sgn}(\sigma)$, so one of them is even and the other odd. If every element of $C$ is even, then $\operatorname{sgn}(\sigma c) = \operatorname{sgn}(\sigma)$ for every $c \in C$.
+
+  *Part 4.* Take $y = x$ and $\sigma = e$ in part 3: the permutations carrying $x$ to itself are the elements of $C$, and one of them is odd exactly when $x$ commutes with an odd permutation. In $S_3$, $(2\,3)$ carries $(1\,2\,3)$ to $(1\,3\,2)$ by [[grp.permutations.conjugation-relabels]], and $(2\,3)$ is its own inverse, so it carries $(1\,3\,2)$ back. The centraliser of $(1\,2\,3)$ in $S_3$ is $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ by [[grp.permutations.centraliser-of-n-cycle]], and all three are even, so no odd permutation carries $(1\,2\,3)$ to itself. That one example shows the relation is not reflexive, and, since $(1\,2\,3) \to (1\,3\,2) \to (1\,2\,3)$ by odd permutations, not transitive. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 205
+  last: 220
+cited_uses:
+- atom: grp.permutations.centraliser-of-n-cycle
+  citation: '[[grp.permutations.sign]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.centraliser-of-n-cycle]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.sign]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.centraliser-of-n-cycle]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.sign]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.centraliser-of-n-cycle]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.centraliser-of-n-cycle]].'
+legacy_target: grp.permutations.conjugators-of-one-parity
+references:
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.conjugation-relabels
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.centraliser-of-n-cycle]].'
+  packaging:
+  - Direct.

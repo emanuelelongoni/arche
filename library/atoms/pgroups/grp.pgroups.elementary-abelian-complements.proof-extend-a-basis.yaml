@@ -1,0 +1,41 @@
+id: grp.pgroups.elementary-abelian-complements.proof-extend-a-basis
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on complements: extend a basis.**
+
+  *Idea.* Extend a basis of $W$ to a basis of $E$; the added vectors span a complement. For part 2, an automorphism can carry a non-zero vector of $W$ to a vector outside $W$.
+
+  *Part 1.* By [[grp.pgroups.elementary-abelian-classification]] we may take $E = \mathbb{F}_p^n$, and $W$ is a subspace, of dimension $k$ say. Extend a basis $w_1, \dots, w_k$ of $W$ to a basis $w_1, \dots, w_k, u_{k+1}, \dots, u_n$ of $E$, as in part 3 of the proof of [[grp.pgroups.elementary-abelian-automorphisms]], and let $U$ be the span of the $u_j$. Then $W + U$ contains a basis, so it is $E$. If $x \in W \cap U$, then $x = \sum a_i w_i = \sum b_j u_j$, so $\sum a_i w_i - \sum b_j u_j = 0$, and independence makes every coefficient $0$; so $x = 0$. As $E$ is abelian, $W$ and $U$ are normal, and $E$ is their internal direct product ([[grp.products.internal-direct-product]]).
+
+  *Part 2.* Let $W \ne \lbrace 0 \rbrace$ and $W \ne E$. Choose $w \in W$ with $w \ne 0$ and $v \in E$ with $v \notin W$. By part 3 of [[grp.pgroups.elementary-abelian-automorphisms]] some automorphism $\alpha$ has $\alpha(w) = v$. Then $v \in \alpha(W)$ and $v \notin W$, so $\alpha(W) \ne W$, and $W$ is not characteristic ([[grp.homs.characteristic-subgroup]]). The subgroups $\lbrace 0 \rbrace$ and $E$ are characteristic in every group. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 370
+  last: 381
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  citation: '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.pgroups.elementary-abelian-classification
+  citation: '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.pgroups.elementary-abelian-complements
+references:
+- grp.homs.characteristic-subgroup
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.elementary-abelian-classification
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Direct.

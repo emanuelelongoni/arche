@@ -1,0 +1,23 @@
+id: grp.series.indecomposability-criteria
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (three sufficient conditions for being indecomposable).** Let $G \ne 1$ be a group.
+
+  1. If any two normal subgroups of $G$ other than $1$ have an element other than $e$ in common, then $G$ is indecomposable.
+  2. In particular, if $G$ has a normal subgroup $M \ne 1$ that is contained in every normal subgroup of $G$ other than $1$, then $G$ is indecomposable.
+  3. If $G$ is finite and has exactly one maximal normal subgroup ([[grp.homs.maximal-normal-subgroup]]), then $G$ is indecomposable.
+
+  In part 2, $M$ is then the only minimal normal subgroup of $G$. For a finite group the hypothesis of part 2 says exactly that $G$ has only one minimal normal subgroup, because every normal subgroup other than $1$ of a finite group contains a minimal normal subgroup ([[grp.series.minimal-normal-subgroup-exists]], part 1).
+
+  None of the three conditions is necessary ([[grp.series.false-indecomposable-means-normal-subgroups-meet]]), and part 3 fails for infinite groups ([[grp.series.false-one-maximal-normal-subgroup-means-indecomposable]]). The proof of part 3 shows more than is stated: a finite group with exactly one maximal normal subgroup is not even the product $HK$ of two normal subgroups both different from the whole group.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 248
+  last: 258
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.series.false-indecomposable-means-normal-subgroups-meet
+- grp.series.false-one-maximal-normal-subgroup-means-indecomposable
+- grp.series.minimal-normal-subgroup-exists

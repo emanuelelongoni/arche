@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.nilpotent-groups.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) Class $1$. (b) Class $2$. (c) Class $2$. (d) Not nilpotent. (e) Class $3$. (f) Not nilpotent.
+
+  (a) The group is abelian and not trivial, so its class is $1$.
+
+  (b), (c), (e) By [[grp.nilpotent.closure-properties]], part 3, the class of a finite direct product is the largest class of a factor. $D_4$ and $Q_8$ have class $2$ and $D_8$ has class $3$ ([[grp.nilpotent.eg-groups-of-order-8-and-16]]); $C_2$ and $C_3$ have class $1$. So the classes are $2$, $2$ and $3$.
+
+  (d) In $D_6 = \langle r, s \rangle$, with $r$ of order $6$, the subgroup $\langle r^2, s \rangle$ has the six elements $r^{2a} s^b$; it is not abelian, because $s r^2 s = r^{-2} \ne r^2$. A non-abelian group of order $6$ is isomorphic to $S_3$ ([[grp.classification.order-up-to-7]]), which is not nilpotent. A subgroup of a nilpotent group is nilpotent, so $D_6$ is not.
+
+  (f) The subgroup $\lbrace e \rbrace \times S_3$ is a copy of $S_3$, so the same argument applies.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 464
+  last: 487
+solves: x.grp.nilpotent.nilpotent-groups.01
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.nilpotent.closure-properties
+- grp.nilpotent.eg-groups-of-order-8-and-16
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the closure theorem to a factor or to a subgroup that can
+    be seen at once.
+  related_uses:
+  - The same decisions, made by a centre and a quotient instead of a subgroup, are Exercise 6; the case
+    of $C_3 \times S_3$ returns in Exercise 16.

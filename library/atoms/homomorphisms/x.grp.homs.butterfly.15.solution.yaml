@@ -1,0 +1,53 @@
+id: x.grp.homs.butterfly.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) The order of the body is $\gcd\big(\operatorname{lcm}(a', b), \operatorname{lcm}(a, b')\big) / \operatorname{lcm}(a, b)$ ([[grp.homs.eg-butterfly-gcd-lcm]]), and by the lemma the wings have the same order. The five cases give $2$, $4$, $9$, $3$ and $2$.
+
+  | $(a, a', b, b')$ | $\operatorname{lcm}(a,b)$ | $\gcd(\operatorname{lcm}(a',b), \operatorname{lcm}(a,b'))$ | order |
+  |---|---|---|---|
+  | $(2, 8, 3, 12)$ | $6$ | $\gcd(24, 12) = 12$ | $2$ |
+  | $(1, 8, 2, 16)$ | $2$ | $\gcd(8, 16) = 8$ | $4$ |
+  | $(1, 9, 1, 27)$ | $1$ | $\gcd(9, 27) = 9$ | $9$ |
+  | $(2, 36, 3, 54)$ | $6$ | $\gcd(36, 54) = 18$ | $3$ |
+  | $(3, 36, 10, 40)$ | $30$ | $\gcd(180, 120) = 60$ | $2$ |
+
+  (b) Look at one prime at a time, and write $\alpha = v_p(a) \le \alpha' = v_p(a')$ and $\beta = v_p(b) \le \beta' = v_p(b')$. In the second row, for $p = 2$: $[\alpha, \alpha'] = [0, 3]$ and $[\beta, \beta'] = [1, 4]$, and the order is $2^2$. In the fourth row: for $p = 2$, $[1, 2]$ and $[0, 1]$, contributing $2^0$; for $p = 3$, $[0, 2]$ and $[1, 3]$, contributing $3^1$. The exponent is the length of the overlap of the two intervals:
+
+  $$v_p(\text{order of the wings}) = \max\big(0,\ \min(\alpha', \beta') - \max(\alpha, \beta)\big).$$
+
+  (c) Valuations turn lcm into max and gcd into min, so $v_p$ of the order of the body is
+
+  $$\min\big(\max(\alpha', \beta),\ \max(\alpha, \beta')\big) - \max(\alpha, \beta).$$
+
+  *If the intervals overlap*, that is $\max(\alpha, \beta) \le \min(\alpha', \beta')$: then $\beta \le \alpha'$, so $\max(\alpha', \beta) = \alpha'$, and $\alpha \le \beta'$, so $\max(\alpha, \beta') = \beta'$. The expression is $\min(\alpha', \beta') - \max(\alpha, \beta)$.
+  *If not*, say $\alpha' < \beta$ (the case $\beta' < \alpha$ is the same with the letters exchanged): then $\max(\alpha', \beta) = \beta$ and $\max(\alpha, \beta') = \beta' \ge \beta$, so the minimum is $\beta$; and $\max(\alpha, \beta) = \beta$ because $\alpha \le \alpha' < \beta$. The expression is $0$, which is $\max(0, \min(\alpha', \beta') - \max(\alpha, \beta))$ since $\min(\alpha', \beta') \le \alpha' < \beta$.
+  In both cases the rule holds, and the order of the wings is the product of these prime powers. $\blacksquare$
+
+  (d) The wings are trivial exactly when, for every prime $p$, the intervals $[v_p(a), v_p(a')]$ and $[v_p(b), v_p(b')]$ meet in at most one point.
+
+  This picture explains Schreier's theorem in $\mathbb{Z}$: a chain of subgroups $a_0\mathbb{Z} \supseteq a_1\mathbb{Z} \supseteq \cdots$ cuts each exponent line into intervals, and the factors of a common refinement are the overlaps of intervals from the two chains, which do not depend on which chain is cut first. A reader might also notice that the wing $L/L_0$ is cyclic, as is every quotient of subgroups of $\mathbb{Z}$, so the order determines it up to isomorphism.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 775
+  last: 817
+solves: x.grp.homs.butterfly.15
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]. A table of small cases, read one prime at a time, suggested
+    the rule before it was proved.'
+references:
+- grp.abelian.primary-decomposition
+- grp.homs.eg-butterfly-gcd-lcm
+- grp.products.crt
+- grp.series.schreier-refinement
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]. A table of small cases, read one prime at a time, suggested the rule
+    before it was proved.'
+  related_uses:
+  - Splitting a question about $\mathbb{Z}$ or a finite abelian group into one question for each prime
+    is also how [[grp.abelian.primary-decomposition]] and [[grp.products.crt]] are proved; refinements
+    of chains are [[grp.series.schreier-refinement]].

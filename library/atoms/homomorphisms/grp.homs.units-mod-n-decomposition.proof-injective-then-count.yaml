@@ -1,0 +1,41 @@
+id: grp.homs.units-mod-n-decomposition.proof-injective-then-count
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the decomposition: injective, then count residues.**
+
+  *Idea.* Reduction modulo each $m_i$ respects multiplication, so $\rho$ is a homomorphism into the product. Pairwise coprimality makes it injective. For surjectivity, look at all $n$ residues, not only units: there the map is injective between sets of the same size.
+
+  Two arithmetic facts are used. (i) *If pairwise coprime positive integers $m_1, \dots, m_r$ all divide an integer $x$, then their product divides $x$.* By induction on $r$: for $r = 1$ there is nothing to prove. For $r > 1$, $M = m_1 \cdots m_{r-1}$ divides $x$ by induction, so $x = My$. A prime dividing both $M$ and $m_r$ would divide some $m_i$ with $i < r$ and $m_r$, which are coprime; so $\gcd(M, m_r) = 1$. As $m_r$ divides $My$ and is coprime to $M$, it divides $y$ (Euclid's lemma), so $M m_r = m_1 \cdots m_r$ divides $x$. (ii) *An integer $u$ is coprime to $n$ if and only if it is coprime to every $m_i$*, because a prime divides $n$ exactly when it divides some $m_i$.
+
+  *$\rho$ is well defined and lands in the product of the unit groups.* If $u \equiv u' \pmod n$ then $u \equiv u' \pmod{m_i}$, since $m_i$ divides $n$. If $\gcd(u, n) = 1$ then $\gcd(u, m_i) = 1$ for each $i$, by (ii).
+
+  *$\rho$ is a homomorphism.* Each component $[u]_n \mapsto [u]_{m_i}$ respects products, because $uv$ reduces to the product of the reductions; a map into a direct product whose components are homomorphisms is a homomorphism ([[grp.products.direct-product]]).
+
+  *$\rho$ is injective.* If $\rho([u]_n)$ is the identity, then $u \equiv 1 \pmod{m_i}$ for every $i$, so every $m_i$ divides $u - 1$, and by (i) $n$ divides $u - 1$. So the kernel is trivial.
+
+  *$\rho$ is surjective.* Consider the same rule on all residues, $\sigma \colon \mathbb{Z}/n \to \mathbb{Z}/m_1 \times \dots \times \mathbb{Z}/m_r$, $\sigma([x]_n) = ([x]_{m_1}, \dots, [x]_{m_r})$. If $\sigma([x]_n) = \sigma([y]_n)$ then every $m_i$ divides $x - y$, so $n$ divides $x - y$ by (i): $\sigma$ is injective. Both sides have $n = m_1 \cdots m_r$ elements, so $\sigma$ is a bijection. Now let $([u_1], \dots, [u_r])$ have each $u_i$ coprime to $m_i$. Choose $x$ with $\sigma([x]_n) = ([u_1], \dots, [u_r])$. Then $x \equiv u_i \pmod{m_i}$, so $\gcd(x, m_i) = \gcd(u_i, m_i) = 1$ for each $i$, and $x$ is coprime to $n$ by (ii). So $[x]_n$ is a unit and $\rho([x]_n) = ([u_1], \dots, [u_r])$.
+
+  So $\rho$ is an isomorphism, and comparing orders gives $\varphi(n) = \varphi(m_1) \cdots \varphi(m_r)$. For the last sentence, powers of distinct primes are pairwise coprime. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 228
+  last: 247
+cited_uses:
+- atom: grp.foundations.units-mod-n-form-a-group
+  citation: '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
+legacy_target: grp.homs.units-mod-n-decomposition
+references:
+- grp.foundations.units-mod-n-form-a-group
+- grp.homs.injective-iff-trivial-kernel
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
+  packaging:
+  - Direct; fact (i) by induction on $r$; surjectivity by comparing sizes.

@@ -1,0 +1,76 @@
+id: grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the sign on a finite set: number the set.**
+
+  *Idea.* A numbering $\beta$ of $X$ turns permutations of $X$ into permutations of $\lbrace 1, \dots, N \rbrace$, transpositions into transpositions and cycles into cycles of the same length, and respects products. So everything known for $S_N$ carries over, and the result cannot depend on $\beta$ because no step of the definition mentions $\beta$.
+
+  Fix a bijection $\beta : X \to \lbrace 1, \dots, N \rbrace$ and put $\Phi(\pi) = \beta\pi\beta^{-1}$. By [[grp.permutations.sym-depends-only-on-cardinality]], $\Phi : \operatorname{Sym}(X) \to S_N$ is an isomorphism; its inverse is $\rho \mapsto \beta^{-1}\rho\beta$.
+
+  *Cycles go to cycles.* Let $(x_1\,\cdots\,x_k)$ be a cycle of $X$, with $k \ge 2$. For each $i$, $\Phi\big((x_1\,\cdots\,x_k)\big)$ sends $\beta(x_i)$ to $\beta(x_{i+1})$ (indices modulo $k$), because $\beta^{-1}$ takes $\beta(x_i)$ back to $x_i$; a point not of the form $\beta(x_i)$ is $\beta(y)$ for a $y$ outside the cycle, and goes to $\beta(y)$. So $\Phi\big((x_1\,\cdots\,x_k)\big) = (\beta(x_1)\,\cdots\,\beta(x_k))$. With $k = 2$: $\Phi$ sends each transposition of $X$ to a transposition of $\lbrace 1, \dots, N \rbrace$, and $\Phi^{-1}$ does the reverse, by the same computation with $\beta^{-1}$.
+
+  *Part 1.* If $\pi = t_1 \cdots t_m$ with each $t_j$ a transposition of $X$, then $\Phi(\pi) = \Phi(t_1) \cdots \Phi(t_m)$, a product of $m$ transpositions in $S_N$. So two factorisations of $\pi$, of lengths $m$ and $m'$, give two factorisations of $\Phi(\pi)$ of the same lengths, and part 2 of [[grp.permutations.sign]] gives $m \equiv m' \pmod 2$. For $N \ge 2$, $\Phi(\pi)$ is a product of transpositions ([[grp.permutations.cycle-as-transpositions]]), and applying $\Phi^{-1}$ factor by factor writes $\pi$ as a product of as many transpositions of $X$.
+
+  *Part 2.* By the computation in part 1, $\operatorname{sgn}(\Phi(\pi)) = (-1)^m = \operatorname{sgn}_X(\pi)$. The bijection $\beta$ was arbitrary, and $\operatorname{sgn}_X$ was defined without it, so this holds for every $\beta$.
+
+  *Part 3.* $\operatorname{sgn}_X = \operatorname{sgn} \circ \Phi$ by part 2, a composite of two homomorphisms. A transposition of $X$ is a product of one transposition, so its sign is $-1$.
+
+  *Part 4.* The cycles of a permutation of a finite set, fixed points included, are its orbits ([[grp.permutations.orbits-of-a-permutation]], part 3, and [[grp.permutations.cycle-decomposition]], part 3), so $c(\pi)$ is the number of orbits of $\pi$ on $X$ and the lengths of its cycles are the sizes of those orbits. Since $\Phi$ is a homomorphism, $\Phi(\pi)^j = \Phi(\pi^j) = \beta\pi^j\beta^{-1}$ for every integer $j$, so
+
+  $$\Phi(\pi)^j\big(\beta(x)\big) = \beta\big(\pi^j(x)\big) \qquad (x \in X,\ j \in \mathbb{Z}) .$$
+
+  Hence $\beta$ maps the orbit $\lbrace \pi^j(x) : j \in \mathbb{Z} \rbrace$ of $x$ under $\pi$ onto the orbit of $\beta(x)$ under $\Phi(\pi)$, and, being injective, it keeps its size. Every point of $\lbrace 1, \dots, N \rbrace$ is $\beta(x)$ for some $x$, so every orbit of $\Phi(\pi)$ is the image of an orbit of $\pi$, and different orbits of $\pi$, being disjoint, have disjoint images. So $\beta$ matches the orbits of $\pi$ one to one with those of $\Phi(\pi)$, sizes kept, fixed points included: $\Phi(\pi)$ has $c(\pi)$ cycles with the same lengths as those of $\pi$. By [[grp.permutations.sign-formulas]] in $S_N$, $\operatorname{sgn}_X(\pi) = \operatorname{sgn}(\Phi(\pi)) = (-1)^{N - c(\pi)}$, and $\Phi(\pi)$, hence $\pi$, is odd exactly when it has an odd number of cycles of even length. $\blacksquare$
+
+
+  That $\operatorname{sgn}(\beta\pi\beta^{-1})$ does not depend on $\beta$ can also be seen directly, without part 1: two numberings $\beta, \beta'$ give $\beta'\pi\beta'^{-1} = \kappa\,(\beta\pi\beta^{-1})\,\kappa^{-1}$ with $\kappa = \beta'\beta^{-1} \in S_N$, and conjugate permutations have the same sign (Exercise 3(e)). So $\operatorname{sgn}(\beta\pi\beta^{-1})$ could even serve as the definition of $\operatorname{sgn}_X(\pi)$. That is the same idea in another packaging: a change of numbering is a conjugation.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 370
+  last: 395
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.cycle-as-transpositions
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.orbits-of-a-permutation
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.sign-formulas
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+legacy_target: grp.permutations.sign-on-a-finite-set
+references:
+- grp.homs.homomorphism
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.cycle-decomposition
+- grp.permutations.orbits-of-a-permutation
+- grp.permutations.sign
+- grp.permutations.sign-formulas
+- grp.permutations.sym-depends-only-on-cardinality
+annotations:
+  uses_note:
+  - '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
+    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
+    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: transport of structure along a bijection.'

@@ -1,0 +1,21 @@
+id: grp.products.retraction-gives-direct-factor
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (retractions and direct factors).** Let $N \trianglelefteq G$. The following are equivalent.
+
+  - (a) $N$ is a direct factor of $G$ ([[grp.products.direct-factor]]).
+  - (b) There is a retraction $r : G \to N$.
+  - (c) $N$ has a complement that is normal in $G$.
+
+  More precisely, $r \mapsto \ker r$ is a bijection from the retractions of $G$ onto $N$ to the normal complements of $N$; its inverse sends $K$ to the map $nk \mapsto n$ ($n \in N$, $k \in K$).
+
+  The hypothesis $N \trianglelefteq G$ is used: without it a retraction exists for some subgroups that are not direct factors ([[grp.products.false-retraction-without-normality]]).
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 212
+  last: 222
+references:
+- grp.products.direct-factor
+- grp.products.false-retraction-without-normality

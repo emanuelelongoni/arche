@@ -1,0 +1,33 @@
+id: grp.zoo.v4-subgroup-lattice.proof-sort-by-order
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the subgroup lattice: sort the subgroups by their order.**
+
+  *Idea.* Lagrange's theorem allows only orders $1$, $2$ and $4$, and each order leaves no choice.
+
+  Let $H \le V_4$. By [[grp.cosets.lagrange]], $|H|$ is $1$, $2$ or $4$. If $|H| = 1$ then $H = \lbrace e \rbrace$; if $|H| = 4$ then $H = V_4$. If $|H| = 2$ then $H = \lbrace e, x \rbrace$ for some $x \ne e$, and $x \in \lbrace a, b, ab \rbrace$. Conversely each $\lbrace e, x \rbrace$ with $x \in \lbrace a, b, ab \rbrace$ is a subgroup, being closed under products because $x^2 = e$, and it is $\langle x \rangle$. So the five listed sets are exactly the subgroups.
+
+  Every subgroup of an abelian group is normal, because $g h g^{-1} = h g g^{-1} = h$. Two different subgroups of order $2$ meet in a subgroup of order dividing $2$ that is not of order $2$, so in $\lbrace e \rbrace$; the subgroup they generate contains two different non-identity elements and so is $V_4$ by item 5 of [[grp.zoo.v4]]. Each element of $V_4$ is $e$ or lies in one of $\langle a \rangle, \langle b \rangle, \langle ab \rangle$, so $V_4$ is their union. The quotient by a subgroup of order $2$ has order $4/2 = 2$ and is therefore cyclic. Finally the Hasse diagram: $\lbrace e \rbrace$ lies in every subgroup, each subgroup of order $2$ lies in $V_4$, no subgroup of order $2$ lies in another, and nothing lies strictly between subgroups whose orders are $1$ and $2$, or $2$ and $4$, because no subgroup has an order strictly between. The one comparable pair not joined by a line is $\lbrace e \rbrace < V_4$, and it is not a covering relation, since $\langle a \rangle$ lies strictly between. $\blacksquare$
+
+
+  Exercise 3 asks for a proof of the same list that does not use Lagrange's theorem; it is a second idea (closure forces the whole group) rather than a second packaging.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 275
+  last: 288
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
+legacy_target: grp.zoo.v4-subgroup-lattice
+references:
+- grp.cosets.lagrange
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
+  packaging:
+  - Direct; case analysis on the order.

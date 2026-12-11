@@ -1,0 +1,32 @@
+id: x.grp.cosets.normal-calculus.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *Existence.* $G = NM$ says every $g$ is some $nm$.
+
+  *Uniqueness.* If $nm = n'm'$ with $n, n' \in N$ and $m, m' \in M$, then by [[grp.cosets.product-fibres]] there is $x \in N \cap M$ with $n' = nx$ and $m' = x^{-1} m$. Here $x = e$, so $n' = n$ and $m' = m$. (Directly: $n^{-1} n' = m m'^{-1}$ lies in $N \cap M = \lbrace e \rbrace$.)
+
+  *Products.* By [[grp.cosets.disjoint-normals-commute]], $m n' = n' m$. So $(nm)(n'm') = n (m n') m' = n (n' m) m' = (nn')(mm')$. $\blacksquare$
+
+  So the map $(n, m) \mapsto nm$ from the pairs in $N \times M$, multiplied entry by entry, to $G$ is a bijection that preserves products: $G$ is the internal direct product of $N$ and $M$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 686
+  last: 705
+solves: x.grp.cosets.normal-calculus.08
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.cosets.product-fibres
+- grp.cosets.transversal-product
+- grp.products.internal-direct-product
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - This is one direction of [[grp.products.internal-direct-product]]; the uniqueness step is [[grp.cosets.transversal-product]]
+    in another form.

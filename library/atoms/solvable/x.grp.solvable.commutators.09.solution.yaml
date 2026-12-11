@@ -1,0 +1,40 @@
+id: x.grp.solvable.commutators.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Where not to look.* In a symmetric group every permutation is conjugate to its inverse, because both have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), and $[b,a] = [a,b]^{-1}$; so no witness lies in any $S_n$, nor in $D_n$ or $Q_8$, where every element is likewise conjugate to its inverse. A witness needs a commutator not conjugate to its inverse.
+
+  *Witness.* Let $G$ be the group of maps $\mathbb{F}_7 \to \mathbb{F}_7$ of the form $z \mapsto uz + v$ with $u \in \lbrace 1, 2, 4 \rbrace$ and $v \in \mathbb{F}_7$, under composition. Since $\lbrace 1, 2, 4 \rbrace$ is closed under multiplication modulo $7$, composites and inverses of such maps are again such maps, so $G$ is a group, of order $21$ ([[grp.zoo.c7-c3]]). Let $t(z) = z + 1$ and $\mu(z) = 2z$. Then $\mu t \mu^{-1}(z) = 2(z/2 + 1) = z + 2$, so $\mu t \mu^{-1} = t^2$ and
+
+  $$ [\mu, t] = (\mu t \mu^{-1})\, t^{-1} = t^2 t^{-1} = t, \qquad [t, \mu] = t^{-1} . $$
+
+  A conjugate of $t$ by $g(z) = uz + v$ is $g t g^{-1}(z) = u\big((z - v)/u + 1\big) + v = z + u$, a translation by $u \in \lbrace 1, 2, 4 \rbrace$. But $t^{-1}$ is the translation by $-1 = 6$. So $[t, \mu]$ is not conjugate to $[\mu, t]$.
+
+  *What is true.* $[a,b]$ is always conjugate to $[a^{-1}, b^{-1}]$: conjugating by $(ab)^{-1}$ gives $(ab)^{-1}\,aba^{-1}b^{-1}\,(ab) = a^{-1} b^{-1} a b = [a^{-1}, b^{-1}]$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 556
+  last: 579
+solves: x.grp.solvable.commutators.09
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.search-the-small-groups-first]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.c7-c3
+- grp.zoo.f20
+- tech.realise-inside-a-concrete-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The group of order $21$ realised by affine maps reappears in `lesson.grp.solvable.supersolvable-groups`;
+    affine maps of $\mathbb{F}_5$ give [[grp.zoo.f20]]. In $A_4$ the class of $(1\,2\,3)$ is separate
+    from that of its inverse $(1\,3\,2)$, so there too an element is not conjugate to its inverse ([[grp.permutations.class-splitting-in-an]]).

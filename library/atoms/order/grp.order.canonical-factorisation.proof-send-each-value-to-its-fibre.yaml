@@ -1,0 +1,35 @@
+id: grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the canonical factorisation: define the inverse first.**
+
+  *Idea.* The map from the image to the fibres, $y \mapsto f^{-1}(y)$, is defined on elements of $Y$, not on classes, so it needs no check of well-definedness. Show it is a bijection; its inverse is $\beta$.
+
+  Define $\gamma : f(X) \to X/{\equiv_f}$ by $\gamma(y) = f^{-1}(y)$. For $y = f(x)$ the set $f^{-1}(y)$ is the class of $x$ under $\equiv_f$, so $\gamma$ does land in the quotient set; and $\gamma$ is a map with no condition to check, because its input $y$ is a single element. It is surjective: the class of $x$ is $\gamma(f(x))$. It is injective: if $f^{-1}(y) = f^{-1}(y')$ with $y = f(x)$, then $x$ lies in $f^{-1}(y')$, so $y' = f(x) = y$. So $\gamma$ is a bijection, and its inverse $\beta = \gamma^{-1}$ sends the class of $x$ to $f(x)$, because $\gamma(f(x))$ is the class of $x$. The equation $f = \iota \circ \beta \circ \pi$ and the count follow as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 217
+  last: 228
+cited_uses:
+- atom: grp.order.counting-by-classes
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided
+    inverse), [[grp.order.counting-by-classes]].'
+- atom: grp.order.kernel-of-a-map
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided
+    inverse), [[grp.order.counting-by-classes]].'
+- atom: grp.order.one-sided-inverses
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided
+    inverse), [[grp.order.counting-by-classes]].'
+legacy_target: grp.order.canonical-factorisation
+references:
+- grp.order.counting-by-classes
+- grp.order.kernel-of-a-map
+- grp.order.one-sided-inverses
+annotations:
+  uses_note:
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided inverse),
+    [[grp.order.counting-by-classes]].'
+  packaging:
+  - 'Direct: an explicit bijection in the direction that needs no check.'

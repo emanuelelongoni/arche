@@ -1,0 +1,48 @@
+id: x.grp.actions.n-factorial.17.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) *$n = 3$.* A subgroup of index $3$ has order $2$, so it is $\lbrace e, \tau \rbrace$ with $\tau$ of order $2$. The elements of order $2$ in $S_3$ are the transpositions, and $\lbrace e, (a\,b) \rbrace$ is the stabiliser of the third point. Yes.
+
+  *$n = 4$.* Let $H$ have order $6$. It has an element $c$ of order $3$ ([[grp.actions.cauchy]]), which in $S_4$ is a $3$-cycle fixing one point $d$. The subgroup $C = \langle c \rangle$ has index $2$ in $H$, so it is normal in $H$ ([[grp.cosets.index-two-normal]]). For $h \in H$, the conjugate $hch^{-1}$ lies in $C$ and fixes the point $h(d)$, since $hch^{-1}(h(d)) = h(c(d)) = h(d)$. The two $3$-cycles in $C$, $c$ and $c^{-1}$, fix only $d$; so $h(d) = d$. Hence $H \le (S_4)_d$, and both have $6$ elements, so $H = (S_4)_d$. Yes.
+
+  (b) By part 1 of [[grp.actions.n-factorial]] the action on the cosets of $H$ is a homomorphism $\varphi$ from $S_n$ to the permutations of the $n$ cosets, with kernel the core, here trivial. Number the cosets $1, \dots, n$ with $H$ itself numbered $1$, and let $\alpha \colon S_n \to S_n$ be $\varphi$ followed by this numbering. Then $\alpha$ is an injective homomorphism from the finite group $S_n$ to itself, so it is a bijection, an automorphism. An element $g$ satisfies $\alpha(g)(1) = 1$ exactly when $gH = H$, that is, when $g \in H$. If $\alpha(g) = \sigma g \sigma^{-1}$ for all $g$, then $g \in H$ exactly when $\sigma g \sigma^{-1}(1) = 1$, that is, when $g(\sigma^{-1}(1)) = \sigma^{-1}(1)$; so $H = (S_n)_j$ with $j = \sigma^{-1}(1)$.
+
+  (c) For $n = 3$ and $n = 4$, (a) shows $H$ is a point stabiliser, whose core is trivial ([[grp.actions.eg-bounds-and-hypotheses]]). For $n \ge 5$ the normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). The core is a normal subgroup inside $H$, which has $(n-1)!$ elements, fewer than $n!/2 = |A_n|$ when $n \ge 3$. So the core is $\lbrace e \rbrace$.
+
+  (d) By (b) and (c), the answer is yes whenever every automorphism of $S_n$ is a conjugation. *Conjecture:* the answer is yes for every $n \ge 3$ except $n = 6$. The automorphisms of $S_n$ are all conjugations for $n \ne 6$ ([[grp.permutations.aut-of-sn]]), which proves the "yes" half. For $n = 6$ the answer is no. Take the six points of the projective line over the field of five elements, that is, the residues modulo $5$ together with a point $\infty$, and the maps $x \mapsto (ax + b)/(cx + d)$ with $ad - bc \not\equiv 0$ modulo $5$. They give $120$ different permutations of the six points, closed under composition (the script lists them), so a subgroup of $S_6$ of index $6$. Every point can be sent to every other, so this subgroup fixes no point and is not a stabiliser. By (b), it comes from an automorphism of $S_6$ that is not a conjugation.
+
+  A reader might go on to the same question for $A_n$, or to the question of how the automorphism of $S_6$ found here permutes the conjugacy classes of $S_6$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 824
+  last: 852
+solves: x.grp.actions.n-factorial.17
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]] and [[tech.list-the-possible-kernels]] in (b) and (c); [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.act-on-cosets]] and [[tech.list-the-possible-kernels]] in (b) and (c); [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]] and [[tech.list-the-possible-kernels]] in (b) and (c); [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+references:
+- grp.actions.cauchy
+- grp.actions.eg-bounds-and-hypotheses
+- grp.actions.n-factorial
+- grp.cosets.index-two-normal
+- grp.permutations.aut-of-sn
+- grp.permutations.normal-subgroups-of-sn
+- tech.act-on-cosets
+- tech.compare-sizes-to-force-equality
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]] and [[tech.list-the-possible-kernels]] in (b) and (c); [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+  related_uses:
+  - The automorphism found in (b) is the one at the heart of [[grp.permutations.aut-of-sn]]. Exercise
+    12 classifies the subgroups of index less than $n$; this exercise looks at index exactly $n$.

@@ -1,0 +1,44 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $M \ne G$, so $G \ne 1$ and $G$ has a minimal normal subgroup $N$, elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]). $N \not\le M$, since $N$ is a non-trivial normal subgroup of $G$. By [[grp.solvable.maximal-subgroup-complements-minimal-normal]], $G = MN$ and $M \cap N = 1$.
+
+  (b) Let $C = C_G(N)$. It is normal in $G$: $gCg^{-1}$ is the centraliser of $gNg^{-1} = N$. Since $N$ is abelian, $N \le C$. Dedekind's law ([[grp.cosets.dedekind-law]]) with $N \le C$ and $G = NM$ gives
+
+  $$C = C \cap NM = N(C \cap M).$$
+
+  The subgroup $C \cap M$ is normalised by $M$, because $M$ normalises $C$ (which is normal) and $M$. It is normalised by $N$, because each $x \in C \cap M$ commutes with every $n \in N$, so $nxn^{-1} = x$. So it is normalised by $NM = G$: it is a normal subgroup of $G$ inside $M$, hence trivial by hypothesis. So $C = N \cdot 1 = N$.
+
+  (c) Let $N_2$ be a minimal normal subgroup with $N_2 \ne N$. Then $N \cap N_2$ is a normal subgroup of $G$ inside $N$; if it were $N$, then $N \le N_2$ and minimality of $N_2$ would give $N = N_2$. So $N \cap N_2 = 1$. For $x \in N$ and $y \in N_2$, $[x,y] = (xyx^{-1})y^{-1} \in N_2$ and $[x,y] = x(yx^{-1}y^{-1}) \in N$, so $[x,y] \in N \cap N_2 = 1$: $x$ and $y$ commute. So $N_2 \le C_G(N) = N$, and $N_2$, a non-trivial normal subgroup inside $N$, equals $N$. This contradicts $N_2 \ne N$.
+
+  *In $S_4$.* The point stabiliser $S_3$ has core $1$: its conjugates are the four point stabilisers, and only $e$ fixes every point. Then $N = V_4$, $S_3 \cap V_4 = 1$ and $S_3 V_4 = S_4$ (the pair at the start of this lesson), $C_{S_4}(V_4) = V_4$ and $V_4$ is the only minimal normal subgroup ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]). The same holds for the affine group of order $42$ with $M = G_0$ and $N = T$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 651
+  last: 680
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.09
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.cosets.dedekind-law
+- grp.nilpotent.fitting-subgroup
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.apply-dedekind-modular-law
+- tech.supplement-a-maximal-subgroup
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - '[[grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core]]; Exercise 15; [[grp.nilpotent.fitting-subgroup]],
+    which in a finite solvable group contains its own centraliser.'

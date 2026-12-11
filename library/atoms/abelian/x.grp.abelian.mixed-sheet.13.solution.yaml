@@ -1,0 +1,60 @@
+id: x.grp.abelian.mixed-sheet.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True. (e) False.
+
+  Write $U = \mathbb{Q}/\mathbb{Z}$. For each $n \ge 1$ the subgroup $U[n]$ of elements killed by $n$ is $\langle \overline{1/n} \rangle$, of order $n$ (Exercise 3).
+
+  (a) Let $f : U \to U$ be an injective homomorphism. If $nx = 0$ then $n f(x) = 0$, so $f$ maps $U[n]$ into $U[n]$; an injective map from a set of $n$ elements to itself is onto, so $f(U[n]) = U[n]$. Every element of $U$ lies in some $U[n]$. So $f$ is onto, and its image is not a proper subgroup.
+
+  (b) The map $x \mapsto 2x$ from $U$ to $U$ is a homomorphism, onto because $\bar r = 2 \cdot \overline{r/2}$, with kernel $U[2] = \lbrace \bar 0, \overline{1/2} \rbrace \ne 0$. So $U / U[2] \cong U$ ([[grp.homs.first-isomorphism]]).
+
+  (c) If $H$ had index $2$ in $\mathbb{Q}$, then $2x \in H$ for every $x \in \mathbb{Q}$, since $\mathbb{Q}/H$ has order $2$. But every rational is $2x$ for some $x$. So $H = \mathbb{Q}$, of index $1$.
+
+  (d) Let $n = |A/\mathbb{Z}|$. By Lagrange's theorem $na \in \mathbb{Z}$ for every $a \in A$, so $A \le \langle 1/n \rangle$, and a subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]). In fact $A = \langle 1/n \rangle$, since $\langle 1/n \rangle / \mathbb{Z}$ also has $n$ elements.
+
+  (e) $U$ has one element of order $2$, and $U \oplus U$ has three: $(\overline{1/2}, 0)$, $(0, \overline{1/2})$ and $(\overline{1/2}, \overline{1/2})$.
+
+  *Remark.* Parts (a) and (b) are the reverse of what happens in $\mathbb{Z}$, which is isomorphic to its proper subgroup $2\mathbb{Z}$ and to none of its quotients by a non-zero subgroup, these being finite. Part (e) contrasts with the group of integer sequences with finitely many non-zero terms, which is isomorphic to its own square ([[x.grp.abelian.finite-structure.11]], part (c)).
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 567
+  last: 600
+solves: x.grp.abelian.mixed-sheet.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] in (a), on each $U[n]$; [[tech.study-the-nth-power-map]]
+    in (b) and (c); [[tech.distinguish-by-an-invariant]] in (e); [[tech.test-against-infinite-groups]]
+    throughout.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.compare-sizes-to-force-equality]] in (a), on each $U[n]$; [[tech.study-the-nth-power-map]]
+    in (b) and (c); [[tech.distinguish-by-an-invariant]] in (e); [[tech.test-against-infinite-groups]]
+    throughout.'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.compare-sizes-to-force-equality]] in (a), on each $U[n]$; [[tech.study-the-nth-power-map]]
+    in (b) and (c); [[tech.distinguish-by-an-invariant]] in (e); [[tech.test-against-infinite-groups]]
+    throughout.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.compare-sizes-to-force-equality]] in (a), on each $U[n]$; [[tech.study-the-nth-power-map]]
+    in (b) and (c); [[tech.distinguish-by-an-invariant]] in (e); [[tech.test-against-infinite-groups]]
+    throughout.'
+references:
+- grp.abelian.subgroups-of-prufer
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.first-isomorphism
+- tech.compare-sizes-to-force-equality
+- tech.distinguish-by-an-invariant
+- tech.study-the-nth-power-map
+- tech.test-against-infinite-groups
+- x.grp.abelian.divisible.10
+- x.grp.abelian.finite-structure.11
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] in (a), on each $U[n]$; [[tech.study-the-nth-power-map]]
+    in (b) and (c); [[tech.distinguish-by-an-invariant]] in (e); [[tech.test-against-infinite-groups]]
+    throughout.'
+  related_uses:
+  - Part 4 of [[grp.abelian.subgroups-of-prufer]] is (b) for one prime; [[x.grp.abelian.divisible.10]]
+    is the general form of (c).

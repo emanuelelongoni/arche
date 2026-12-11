@@ -1,0 +1,35 @@
+id: grp.actions.pair-a4-in-s4-and-v4-in-a4
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Two normal subgroups of prime index, and what happens to a class of the big group inside each.**
+
+  *Case 1: $A_4$ inside $S_4$, index $2$.* By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the classes of $S_4$ that lie in $A_4$ are $\lbrace e \rbrace$, the three double transpositions and the eight $3$-cycles. Now allow only even permutations to conjugate. Conjugating by $\sigma$ relabels: $\sigma (a\,b)(c\,d) \sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$. So $(1\,2\,3)$ carries $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, and $(1\,3\,2)$ carries it to $(3\,1)(2\,4)$: the three double transpositions are still one class of $A_4$. For the $3$-cycle $y = (1\,2\,3)$, conjugating by the four elements $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ of $A_4$ gives
+
+  $$\mathrm{cl}_{A_4}(y) \supseteq \lbrace (1\,2\,3),\ (2\,1\,4),\ (3\,4\,1),\ (4\,3\,2) \rbrace = \lbrace (1\,2\,3),\ (1\,4\,2),\ (1\,3\,4),\ (2\,4\,3) \rbrace .$$
+
+  The centraliser of $y$ in $S_4$ has $24/8 = 3$ elements, so it is $\lbrace e, y, y^{-1} \rbrace$, all even; hence $C_{A_4}(y)$ also has $3$ elements and $\mathrm{cl}_{A_4}(y)$ has $12/3 = 4$, exactly the four listed. The other four $3$-cycles, their inverses, form a second class of $A_4$. So the eight $3$-cycles split into two classes of four, while the double transpositions stay together. For $x = (1\,2)(3\,4)$ the centraliser in $S_4$ has $24/3 = 8$ elements and contains the odd permutation $(1\,2)$.
+
+  *Case 2: $V_4$ inside $A_4$, index $3$.* Let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a normal subgroup of $A_4$ of index $3$. By Case 1 the class of $x = (1\,2)(3\,4)$ in $A_4$ is the three double transpositions. But $V_4$ is abelian, so each of its classes has one element: the class of $A_4$ splits into three classes of $V_4$. The centraliser of $x$ in $A_4$ has $12/3 = 4$ elements and contains the abelian group $V_4$, so it is $V_4$: no element of $A_4$ outside $V_4$ commutes with $x$.
+
+  **Prompt.** In each case there is a group $G$, a normal subgroup $H$ of prime index $p$, and a class of $G$ inside $H$. For each of the three classes met above ($x$ in Case 1, $y$ in Case 1, $x$ in Case 2), record into how many classes of $H$ it breaks, and whether some element of $G$ outside $H$ commutes with its elements. What pattern do you see? Which numbers of pieces never occur?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  | Class | $p$ | Pieces in $H$ | Something outside $H$ commutes? |
+  |---|---|---|---|
+  | double transpositions in $S_4$, $H = A_4$ | $2$ | $1$ | yes, $(1\,2)$ |
+  | $3$-cycles in $S_4$, $H = A_4$ | $2$ | $2$ | no |
+  | double transpositions in $A_4$, $H = V_4$ | $3$ | $3$ | no |
+
+  A class either stays whole or breaks into exactly $p$ pieces of equal size, and which happens is decided by one question: does some element outside $H$ commute with $x$? If $c \notin H$ commutes with $x$, then conjugating $x$ by $hd$, with $h \in H$ and $d$ commuting with $x$, gives the same as conjugating by $h$. The products $hd$ form a subgroup strictly larger than $H$, because it contains $c$, and $H$ has prime index, so they are all of $G$; so $H$ can do everything $G$ can. If nothing outside $H$ commutes with $x$, the centraliser is the same in $G$ and in $H$, so the class in $G$ is $p$ times as large as the class in $H$.
+
+  </details>
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 130
+  last: 155
+references:
+- grp.permutations.conjugacy-is-cycle-type

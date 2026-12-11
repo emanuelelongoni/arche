@@ -1,0 +1,66 @@
+id: grp.free.free-subgroup-of-so3.proof-reduce-mod-3
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on two rotations: reduce modulo 3.**
+
+  *Idea.* After clearing the denominator $3$ and the factor $\sqrt2$, the four rotations $\alpha^{\pm 1}, \beta^{\pm 1}$ become integer matrices, and a word of length $k$ equal to the identity would make their product $3^k I$, which is $0$ modulo $3$. Modulo $3$ each of the four matrices is a column times a row, so a product of them is a product of numbers times one column times one row; the numbers are non-zero exactly when no letter is followed by its inverse.
+
+  *The matrices lie in $SO(3)$.* The columns of $\alpha$ are orthogonal unit vectors, since $\tfrac19 + \tfrac89 = 1$ and $\tfrac13 \cdot (-\tfrac{2\sqrt2}{3}) + \tfrac{2\sqrt2}{3} \cdot \tfrac13 = 0$; and $\det \alpha = \tfrac19 + \tfrac89 = 1$. The same for $\beta$. Their inverses are their transposes.
+
+  *Integer matrices.* For $\epsilon \in \lbrace 1, -1 \rbrace$ put
+
+  $$M(\alpha^\epsilon) = \begin{pmatrix} 1 & -4\epsilon & 0 \\ 2\epsilon & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}, \qquad M(\beta^\epsilon) = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 1 & -2\epsilon \\ 0 & 4\epsilon & 1 \end{pmatrix}, \qquad D = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \sqrt2 & 0 \\ 0 & 0 & 1 \end{pmatrix} .$$
+
+  Conjugating by $D$ multiplies the entry in row $i$, column $j$ by $d_i / d_j$: the entry $-4\epsilon$ in place $(1, 2)$ becomes $-4\epsilon/\sqrt2 = -2\sqrt2\, \epsilon$ and the entry $2\epsilon$ in place $(2, 1)$ becomes $2\sqrt2\, \epsilon$; likewise $-2\epsilon$ in place $(2, 3)$ becomes $-2\sqrt2\,\epsilon$ and $4\epsilon$ in place $(3, 2)$ becomes $2 \sqrt2\, \epsilon$. Comparing with $\alpha$, $\beta$ and their transposes:
+
+  $$\gamma = \tfrac13\, D\, M(\gamma)\, D^{-1} \qquad \text{for each of the four letters } \gamma \in \lbrace \alpha, \alpha^{-1}, \beta, \beta^{-1} \rbrace .$$
+
+  So for a word $\gamma_1 \gamma_2 \cdots \gamma_k$ in these four letters,
+
+  $$\gamma_1 \gamma_2 \cdots \gamma_k = 3^{-k}\, D\, M(\gamma_1) M(\gamma_2) \cdots M(\gamma_k)\, D^{-1} .$$
+
+  If the left-hand side is $I$, then $M(\gamma_1) \cdots M(\gamma_k) = 3^k I$, and for $k \ge 1$ every entry of this product is divisible by $3$.
+
+  *Modulo $3$.* Define integer columns
+
+  $$c(\alpha^\epsilon) = \begin{pmatrix} 1 \\ -\epsilon \\ 0 \end{pmatrix}, \qquad c(\beta^\epsilon) = \begin{pmatrix} 0 \\ 1 \\ \epsilon \end{pmatrix} .$$
+
+  Then $M(\gamma) \equiv c(\gamma)\, c(\gamma)^{\mathsf T} \pmod 3$ for each letter, entry by entry: $c(\alpha^\epsilon) c(\alpha^\epsilon)^{\mathsf T}$ has rows $(1, -\epsilon, 0)$, $(-\epsilon, 1, 0)$, $(0, 0, 0)$, and $M(\alpha^\epsilon)$ has rows $(1, -4\epsilon, 0) \equiv (1, -\epsilon, 0)$, $(2\epsilon, 1, 0) \equiv (-\epsilon, 1, 0)$, $(0, 0, 3) \equiv (0, 0, 0)$; and $c(\beta^\epsilon) c(\beta^\epsilon)^{\mathsf T}$ has rows $(0,0,0)$, $(0, 1, \epsilon)$, $(0, \epsilon, 1)$, while $M(\beta^\epsilon)$ has rows $(3, 0, 0)$, $(0, 1, -2\epsilon) \equiv (0, 1, \epsilon)$, $(0, 4\epsilon, 1) \equiv (0, \epsilon, 1)$.
+
+  The products $c(\gamma)^{\mathsf T} c(\gamma')$ of a row and a column are integers:
+
+  $$c(\alpha^\epsilon)^{\mathsf T} c(\alpha^{\epsilon'}) = 1 + \epsilon\epsilon', \qquad c(\beta^\epsilon)^{\mathsf T} c(\beta^{\epsilon'}) = 1 + \epsilon\epsilon', \qquad c(\alpha^\epsilon)^{\mathsf T} c(\beta^{\epsilon'}) = c(\beta^{\epsilon'})^{\mathsf T} c(\alpha^\epsilon) = -\epsilon .$$
+
+  The first two are $2$ if $\epsilon' = \epsilon$ and $0$ if $\epsilon' = -\epsilon$; the third is $\pm 1$. So $c(\gamma)^{\mathsf T} c(\gamma')$ is divisible by $3$ exactly when $\gamma' = \gamma^{-1}$.
+
+  *A reduced word is not the identity.* Let $\gamma_1 \cdots \gamma_k$ be a non-empty reduced word, so $\gamma_{i+1} \ne \gamma_i^{-1}$, and write $c_i = c(\gamma_i)$. Modulo $3$, grouping each inner row with the column after it,
+
+  $$M(\gamma_1) \cdots M(\gamma_k) \equiv (c_1 c_1^{\mathsf T})(c_2 c_2^{\mathsf T}) \cdots (c_k c_k^{\mathsf T}) = \Big( \prod_{i=1}^{k-1} c_i^{\mathsf T} c_{i+1} \Big)\ c_1 c_k^{\mathsf T} .$$
+
+  Each factor $c_i^{\mathsf T} c_{i+1}$ is not divisible by $3$, so their product is not (3 is prime). The matrix $c_1 c_k^{\mathsf T}$ has an entry equal to $1$: each column $c(\gamma)$ has a coordinate equal to $1$, and the entry of $c_1 c_k^{\mathsf T}$ in the row of that coordinate of $c_1$ and the column of that coordinate of $c_k$ is $1 \cdot 1$. So the product $M(\gamma_1) \cdots M(\gamma_k)$ has an entry that is not divisible by $3$. It is therefore not $3^k I$, and $\gamma_1 \cdots \gamma_k \ne I$.
+
+  So no non-empty reduced word in $\alpha, \beta$ has value $I$; by [[grp.free.basis-criterion]], $\alpha \ne \beta$ and they are a free basis of $\langle \alpha, \beta \rangle$. $\blacksquare$
+
+
+  This proof is not a ping-pong argument in the sense of the lemma: no two sets are exchanged. It is nevertheless the same kind of bookkeeping. The first column of $M(\gamma_1) \cdots M(\gamma_k)$ is $3^k$ times the image of the vector $(1, 0, 0)$, with its middle coordinate divided by $\sqrt2$; modulo $3$ it is a non-zero multiple of $c_1$ when $\gamma_k = \alpha^{\pm 1}$, so its middle coordinate is not divisible by $3$, and it is $0$ when $\gamma_k = \beta^{\pm1}$, because $\beta$ fixes $(1, 0, 0)$. The vector remembers the last letter applied, as a point in a ping-pong game remembers the last player. No second proof is given.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 567
+  last: 612
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.basis-criterion]], [[grp.linear.orthogonal-group]].'
+- atom: grp.linear.orthogonal-group
+  citation: '[[grp.free.basis-criterion]], [[grp.linear.orthogonal-group]].'
+legacy_target: grp.free.free-subgroup-of-so3
+references:
+- grp.free.basis-criterion
+- grp.linear.orthogonal-group
+- tech.reduce-mod-p
+annotations:
+  uses_note:
+  - '[[grp.free.basis-criterion]], [[grp.linear.orthogonal-group]].'
+  packaging:
+  - Direct ([[tech.reduce-mod-p]]).

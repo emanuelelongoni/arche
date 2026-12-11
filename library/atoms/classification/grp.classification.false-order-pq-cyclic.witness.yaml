@@ -1,0 +1,15 @@
+id: grp.classification.false-order-pq-cyclic.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $S_3$, of order $6 = 2 \cdot 3$, is not cyclic.
+
+  *Where the argument fails.* At the product, as in the previous false statement: the two elements need not commute. In Proof A for order 6 the commuting case $t = 1$ is exactly the case that is ruled out, and the case $t = 2$ is the one that survives. Which primes allow a non-commuting case is the subject of [[grp.sylow.order-pq]]: it happens when $p$ divides $q - 1$, as $2$ divides $3 - 1$.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 372
+  last: 380
+refutes: grp.classification.false-order-pq-cyclic
+references:
+- grp.sylow.order-pq

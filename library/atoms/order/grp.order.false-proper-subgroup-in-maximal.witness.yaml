@@ -1,0 +1,17 @@
+id: grp.order.false-proper-subgroup-in-maximal.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $G = \mathbb{Q} \times C_2$, with $C_2 = \lbrace 0, 1 \rbrace$ written additively. By [[grp.order.abelian-maximal-subgroup-criterion]], a maximal subgroup $M$ has prime index $p$ and contains $pG$. For an odd prime $p$, $pG = G$: $(q, c) = p(\tfrac{q}{p}, c)$, since $pc = c$ in $C_2$ when $p$ is odd. So $p = 2$. Now $2G = \mathbb{Q} \times \lbrace 0 \rbrace$, which has index $2$ (its cosets are itself and the set of $(q, 1)$), so it is maximal by statement 1 of the criterion; and a subgroup of index $2$ containing it equals it, by [[grp.cosets.index-multiplicative]]. So $\mathbb{Q} \times \lbrace 0 \rbrace$ is the only maximal subgroup of $G$, and the proper subgroup $\lbrace 0 \rbrace \times C_2$ does not lie in it. [[grp.order.false-unique-maximal-is-greatest]] proves the same facts about this group by another route.
+
+  *Where the argument fails.* Above $\lbrace 0 \rbrace \times C_2$ the subgroups are the $A \times C_2$ with $A$ a subgroup of $\mathbb{Q}$: a subgroup $L$ containing $(0, 1)$ contains $(a, 0)$ and $(a, 1)$ whenever it contains either. So the proper subgroups above $\lbrace 0 \rbrace \times C_2$ form a copy of the poset of proper subgroups of $\mathbb{Q}$, in which the chain $\tfrac{1}{n!}\mathbb{Z} \times C_2$ has no proper upper bound. A maximal subgroup elsewhere in the group does not help a chain that climbs in a different direction.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 465
+  last: 473
+refutes: grp.order.false-proper-subgroup-in-maximal
+references:
+- grp.cosets.index-multiplicative
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.order.false-unique-maximal-is-greatest

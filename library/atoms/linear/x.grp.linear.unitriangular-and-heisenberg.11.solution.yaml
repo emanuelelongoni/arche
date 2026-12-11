@@ -1,0 +1,50 @@
+id: x.grp.linear.unitriangular-and-heisenberg.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  Let $x = (1, 0, 0)$, $y = (0, 1, 0)$, $z = (0, 0, 1) = [x, y]$. By the product rule, $x^a = (a, 0, 0)$, $y^b = (0, b, 0)$, $z^c = (0, 0, c)$, and $(a, b, c) = x^a y^b z^{c - ab}$; so $x$ and $y$ generate $H$.
+
+  (a) An automorphism carries elements that commute with everything to elements that commute with everything, so $\varphi(Z) = Z$, and $\bar\varphi(gZ) = \varphi(g)Z$ is a well-defined automorphism of $H/Z$, with inverse $\overline{\varphi^{-1}}$. By [[grp.linear.heisenberg-group]], $(a, b, c)Z \mapsto (a, b)$ identifies $H/Z$ with $(\mathbb{F}_p^2, +)$. An additive bijection $f$ of $\mathbb{F}_p^2$ is linear over $\mathbb{F}_p$: every scalar is $k \cdot 1$ for an integer $k \ge 0$, and $f(kv) = f(v + \cdots + v) = kf(v)$. So $\bar\varphi \in GL_2(\mathbb{F}_p)$, and $\overline{\varphi\psi} = \bar\varphi\bar\psi$ because both send $gZ$ to $\varphi(\psi(g))Z$.
+
+  (b) For $h \in H$, conjugation by $h$ sends $g$ to $hgh^{-1} = [h, g]\, g \in Zg = gZ$, so every inner automorphism is in the kernel. By [[grp.homs.inner-automorphisms]] the inner automorphisms form a group isomorphic to $H/Z$, of order $p^2$. Conversely, an automorphism $\varphi$ in the kernel has $\varphi(x) \in xZ$ and $\varphi(y) \in yZ$, so there are at most $p \cdot p$ choices for the pair $(\varphi(x), \varphi(y))$; and $\varphi$ is determined by this pair, since $x$ and $y$ generate $H$. So the kernel has at most $p^2$ elements, and it is the group of inner automorphisms.
+
+  (c) Let $p$ be odd, so $2$ is invertible in $\mathbb{F}_p$. Give each element new coordinates $(v, s)$ with $v = (a, b)$ and $s = c - \tfrac{1}{2}ab$. By the product rule the new coordinates of $(a, b, c)(a', b', c')$ are $v + v'$ and
+
+  $$c + c' + ab' - \tfrac{1}{2}(a + a')(b + b') = s + s' + \tfrac{1}{2}(ab' - a'b) = s + s' + \tfrac{1}{2}\det(v, v') .$$
+
+  For $M \in GL_2(\mathbb{F}_p)$ define $\varphi_M(v, s) = (Mv,\ (\det M)\, s)$. Since $\det(Mv, Mv') = \det M \cdot \det(v, v')$ (the matrix with columns $Mv, Mv'$ is $M$ times the matrix with columns $v, v'$), both $\varphi_M$ of a product and the product of the $\varphi_M$'s have coordinates $M(v + v')$ and $\det M\,(s + s' + \tfrac{1}{2}\det(v, v'))$. So $\varphi_M$ is a homomorphism; it is a bijection with inverse $\varphi_{M^{-1}}$; and $\bar\varphi_M = M$. So the homomorphism of (a) is onto. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) its image is isomorphic to $\mathrm{Aut}(H)$ modulo its kernel, and by Lagrange's theorem ([[grp.cosets.lagrange]]) the order of $\mathrm{Aut}(H)$ is the order of the kernel times the order of the image:
+
+  $$|\mathrm{Aut}(H(\mathbb{F}_p))| = p^2 \cdot |GL_2(\mathbb{F}_p)| = p^2 (p^2 - 1)(p^2 - p) = p^3 (p - 1)^2 (p + 1) .$$
+
+  For $p = 3$ this is $432$.
+
+  (d) Let $p = 2$. The elements of order $4$ are $(1, 1, 0)$ and $(1, 1, 1)$ ([[grp.linear.heisenberg-over-prime-fields]]), both with image $(1, 1)$ in $\mathbb{F}_2^2$. An automorphism permutes the elements of order $4$, so $\bar\varphi$ fixes $(1, 1)$. The matrix with rows $(1, 1)$, $(0, 1)$ sends $(1, 1)$ to $(0, 1)$, so it is not in the image. The elements of $GL_2(\mathbb{F}_2)$ fixing $(1, 1)$ are the identity and the swap of coordinates, and the swap is reached: $\psi(a, b, c) = (b, a, c + ab)$ is a homomorphism, since the third coordinates of $\psi(gh)$ and $\psi(g)\psi(h)$ differ by $2ab' = 0$, and it is a bijection inducing the swap. So the image has order $2$, and, as in (c), $|\mathrm{Aut}(H(\mathbb{F}_2))|$ is the order $4$ of the kernel times the order $2$ of the image: $4 \cdot 2 = 8$. The construction of (c) breaks down because it divides by $2$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 860
+  last: 894
+solves: x.grp.linear.unitriangular-and-heisenberg.11
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.check-on-generators]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.check-on-generators]].'
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.heisenberg-group
+- grp.linear.heisenberg-over-prime-fields
+- tech.check-on-generators
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.check-on-generators]].'
+  related_uses:
+  - Automorphisms of a group act on its quotient by the centre, here a vector space; the same reduction
+    to linear algebra gives $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$ in [[grp.linear.aut-of-elementary-abelian]].
+    For $p$ odd, the coordinates $(v, s)$ make the product depend on $\det$ alone, which is why $SL_2(\mathbb{F}_p)$
+    acts on $H(\mathbb{F}_p)$ fixing the centre pointwise; for $p = 2$ these coordinates do not exist,
+    and by (d) only a subgroup of order $2$ of $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$ is induced.

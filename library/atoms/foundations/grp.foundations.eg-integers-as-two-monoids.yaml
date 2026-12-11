@@ -1,0 +1,14 @@
+id: grp.foundations.eg-integers-as-two-monoids
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the integers, twice).** Addition on $\mathbb{Z}$ is associative and commutative, and $0$ is neutral: $(\mathbb{Z}, +)$ is a commutative monoid. Multiplication on $\mathbb{Z}$ is associative and commutative, and $1$ is neutral: $(\mathbb{Z}, \cdot)$ is a commutative monoid too. The carrier is the same; the operations, the neutral elements and the invertible elements differ. Under addition every integer $a$ is invertible, with inverse $-a$. Under multiplication only $1$ and $-1$ are: if $ab = 1$ with $a, b$ integers, then $\lvert a \rvert \lvert b \rvert = 1$ with both factors positive integers, so $\lvert a \rvert = 1$. So $(\mathbb{Z}, +)$ is a group and $(\mathbb{Z}, \cdot)$ is not ([[grp.foundations.group]]).
+
+  Two relatives. The set $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ under addition is a monoid in which $0$ is the only invertible element, since $a + b = 0$ with $a, b \ge 0$ forces $a = 0$. The positive integers under addition are a semigroup with no neutral element: $1 + e = 1$ would force $e = 0$, which is not a positive integer.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 313
+  last: 317
+references:
+- grp.foundations.group

@@ -1,0 +1,30 @@
+id: x.grp.extensions.factor-sets.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** False. What is true is $f(x, x^{-1}) = x \cdot f(x^{-1}, x)$.
+
+  *The true identity.* The cocycle identity at $(x, x^{-1}, x)$ reads $x \cdot f(x^{-1}, x) + f(x, e) = f(x, x^{-1}) + f(e, x)$, and the normalisation removes the second and fourth terms. So the statement holds whenever the action is trivial, and whenever $x^2 = e$.
+
+  *Witness.* $Q = C_3 = \langle t \rangle$ acting on $A = \mathbb{Z}/7$ by $t \cdot a = 2a$ (an automorphism with $2^3 = 8 \equiv 1$, so an action). Let $c(e) = 0$, $c(t) = 1$, $c(t^2) = 0$, and $f = dc$, a normalised cocycle by [[grp.extensions.two-cocycle]]. Then
+
+  $$f(t, t^2) = c(t) + t \cdot c(t^2) - c(e) = 1, \qquad f(t^2, t) = c(t^2) + t^2 \cdot c(t) - c(e) = 4 .$$
+
+  As the true identity predicts, $t \cdot 4 = 8 = 1$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 661
+  last: 682
+solves: x.grp.extensions.factor-sets.11
+techniques: []
+references:
+- grp.extensions.group-from-cocycle
+- grp.extensions.two-cocycle
+annotations:
+  technique_note:
+  - None from the registry. The true identity is the cocycle identity at one triple, and the witness is
+    a coboundary written down from its definition.
+  related_uses:
+  - The identity is what makes the inverse formula in [[grp.extensions.group-from-cocycle]] a two-sided
+    inverse.

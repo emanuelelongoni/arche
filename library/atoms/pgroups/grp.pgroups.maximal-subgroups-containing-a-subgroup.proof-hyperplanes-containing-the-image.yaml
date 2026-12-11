@@ -1,0 +1,69 @@
+id: grp.pgroups.maximal-subgroups-containing-a-subgroup.proof-hyperplanes-containing-the-image
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the lemma: hyperplanes containing the image of $H$.**
+
+  *Idea.* The maximal subgroups of $G$ are the preimages of the hyperplanes (subspaces of codimension $1$) of the vector space $V = G/\Phi$, and $M$ contains $H$ exactly when its hyperplane contains the image of $H$. The hyperplanes containing a subspace $W$ are the hyperplanes of $V/W$.
+
+  *Setting up.* Every maximal subgroup is normal ([[grp.pgroups.maximal-subgroups]], part 3), and an intersection of normal subgroups is normal, so $\Phi$ is normal in $G$. Hence $H\Phi$ is a subgroup and $W = H\Phi/\Phi$ is a subgroup of $V = G/\Phi$, of order $p^w$ by [[grp.cosets.lagrange]]. By the Burnside basis theorem ([[grp.pgroups.burnside-basis]]), $V$ is elementary abelian of order $p^d$.
+
+  *Step 1: $w < d$.* If $w = d$ then $W = V$, so the image of $H$ in $V$ generates $V$. By the Burnside basis theorem a subset of $G$ whose image generates $G/\Phi$ generates $G$, so $H$ generates $G$; $H$ is a subgroup, so $H = G$. That contradicts $H \ne G$.
+
+  *Step 2: from $G$ to $V$.* By the definition of $\Phi$ every maximal subgroup contains $\Phi$. By the correspondence theorem ([[grp.homs.correspondence]]), $M \mapsto M/\Phi$ is a bijection from the subgroups of $G$ containing $\Phi$ to the subgroups of $V$; it preserves inclusion, and $[G : M] = [V : M/\Phi]$ because $|M/\Phi| = |M|/|\Phi|$. The maximal subgroups of $G$ are exactly its subgroups of index $p$ ([[grp.pgroups.maximal-subgroups]], part 2), and they all contain $\Phi$, so they correspond to the subgroups of index $p$ of $V$. For such an $M$: if $H \le M$ then $H\Phi \le M$, because $M$ contains $H$ and $\Phi$ and is closed under products; conversely $H \le H\Phi$. So $H \le M$ exactly when $H\Phi \le M$, and by the correspondence exactly when $W \le M/\Phi$. Hence the maximal subgroups containing $H$ correspond to the subgroups of index $p$ of $V$ that contain $W$.
+
+  *Step 3: counting in $V$.* $V$ is abelian, so $W$ is normal in $V$, and by the correspondence theorem again $U \mapsto U/W$ is a bijection from the subgroups of $V$ containing $W$ to the subgroups of $V/W$, preserving the index. The group $V/W$ is abelian and $(vW)^p = v^p W = W$ for every $v$, so it is elementary abelian of order $p^e$ with $e = d - w \ge 1$, by Step 1. By [[grp.pgroups.elementary-abelian-classification]] it is isomorphic to $C_p^e$, and by [[grp.pgroups.elementary-abelian-subgroup-count]] its number of subgroups of order $p^{e-1}$, which are those of index $p$, is
+
+  $$\binom{e}{e-1}_p = \prod_{i=0}^{e-2} \frac{p^{e-i} - 1}{p^{e-1-i} - 1} = \frac{p^e - 1}{p - 1} ,$$
+
+  because the product telescopes (each numerator after the first cancels the denominator before it). This is $1 + p + \cdots + p^{e-1}$, which is congruent to $1$ modulo $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 193
+  last: 212
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.frattini-subgroup
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian-classification
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.maximal-subgroups-containing-a-subgroup
+references:
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- grp.nilpotent.frattini-subgroup
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.maximal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: two correspondences, then a count of hyperplanes.'

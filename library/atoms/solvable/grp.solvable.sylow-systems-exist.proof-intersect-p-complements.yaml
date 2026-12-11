@@ -1,0 +1,92 @@
+id: grp.solvable.sylow-systems-exist.proof-intersect-p-complements
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on Sylow systems: intersect $p$-complements, multiply Sylow subgroups, and induct through a minimal normal subgroup.**
+
+  *Idea.* Intersecting $p$-complements produces Hall subgroups, by the previous theorem; the Sylow subgroups so produced permute because each product of two of them fills a Hall subgroup of the right order. For conjugacy, induct through a minimal normal $p$-subgroup $N$: all members of a complement family except the $p$-complement contain $N$ and are settled in the quotient, and the $p$-complement is moved into place by an element of $N$, which fixes all the others.
+
+  *Proof.* Let $n = |G|$ and $P$ the set of primes dividing $n$.
+
+  *A lemma on permuting subgroups.* Let $A_1, \dots, A_k$ be subgroups of $G$ that permute pairwise. Then the product set $A_1A_2 \cdots A_k$ does not depend on the order of the factors, it is a subgroup, and if the orders $|A_i|$ are pairwise coprime it has order $|A_1| \cdots |A_k|$. Indeed, products of subsets are associative, and exchanging two neighbouring factors $A_iA_j$ does not change the product set because $A_iA_j = A_jA_i$; every rearrangement is a succession of such exchanges. For the rest, induct on $k$; the case $k = 1$ is clear. The set $B = A_1 \cdots A_{k-1}$ is a subgroup by induction, and $BA_k = A_1 \cdots A_{k-1}A_k = A_kA_1 \cdots A_{k-1} = A_kB$, so $BA_k$ is a subgroup ([[grp.cosets.product-is-subgroup]]). If the orders are pairwise coprime, then $|B| = |A_1| \cdots |A_{k-1}|$ by induction, $B \cap A_k = 1$ since its order divides the coprime numbers $|B|$ and $|A_k|$, and $|BA_k| = |B||A_k|$ by the product formula ([[grp.cosets.product-formula]]).
+
+  *(a), from complements to Sylow systems.* Let $(H_p)$ be a complement family. For $\pi \subseteq P$ write $D_\pi = \bigcap_{p \in P \setminus \pi} H_p$; by [[grp.solvable.hall-subgroups-from-p-complements]] it is a Hall $\pi$-subgroup, of order $n_\pi$. In particular $S_q = D_{\lbrace q \rbrace}$ has order $n_q$ and is a Sylow $q$-subgroup. If $q \in \pi$, then $P \setminus \pi \subseteq P \setminus \lbrace q \rbrace$, so $S_q$, the intersection over the larger set, lies in $D_\pi$. For distinct $q, q' \in P$, the product $S_qS_{q'}$ lies in the subgroup $D_{\lbrace q, q' \rbrace}$, and has $|S_q||S_{q'}| = n_qn_{q'}$ elements because $S_q \cap S_{q'} = 1$ (coprime orders); that is the order of $D_{\lbrace q, q' \rbrace}$. So $S_qS_{q'} = D_{\lbrace q, q' \rbrace}$ is a subgroup, and therefore $S_qS_{q'} = S_{q'}S_q$ ([[grp.cosets.product-is-subgroup]]). So $(S_q)$ is a Sylow system. For $\pi \subseteq P$, the lemma shows that the product of the $S_q$ with $q \in \pi$, in any order, is a subgroup of order $\prod_{q \in \pi} n_q = n_\pi$; it lies in $D_\pi$, which has the same order, so it equals $D_\pi$.
+
+  *(a), from Sylow systems to complements.* Let $(S_q)$ be a Sylow system. By the lemma, $H_p = \prod_{q \in P \setminus \lbrace p \rbrace} S_q$ is a subgroup of order $n/n_p$, a $p$-complement ([[grp.solvable.p-complement]]). So $(H_p)$ is a complement family.
+
+  *(a), the constructions are inverse.* Start from a Sylow system $(S_q)$, form $(H_p)$, and then $S'_q = \bigcap_{p \ne q} H_p$. For every $p \ne q$, $S_q$ is one of the factors of $H_p$ (the others contribute $e$), so $S_q \le S'_q$; both are Sylow $q$-subgroups, so $S_q = S'_q$. Start instead from a complement family $(H_p)$, form $(S_q)$, and then $H'_p = \prod_{q \ne p} S_q$. By the first part with $\pi = P \setminus \lbrace p \rbrace$, $H'_p = D_{P \setminus \lbrace p \rbrace} = H_p$. Finally, for $g \in G$, $g \big( \bigcap_{p \ne q} H_p \big) g^{-1} = \bigcap_{p \ne q} gH_pg^{-1}$ and $g \big(\prod S_q\big) g^{-1} = \prod gS_qg^{-1}$, so both constructions commute with conjugation.
+
+  *(b).* If $G$ is solvable, it has a Hall $p'$-subgroup, that is a $p$-complement, for every $p \in P$ ([[grp.solvable.hall-existence]]), so it has a complement family, and by (a) a Sylow system.
+
+  *(c).* Because the bijection of (a) commutes with conjugation, it is enough to show that any two complement families of a finite solvable group are conjugate. We prove a slightly more flexible statement, by strong induction on $|X|$: *for every finite solvable group $X$, every finite set $P$ of primes that contains all prime divisors of $|X|$, and any two families $(H_q)_{q \in P}$ and $(K_q)_{q \in P}$ in which $H_q$ and $K_q$ are $q$-complements of $X$, there is $x \in X$ with $xH_qx^{-1} = K_q$ for every $q \in P$.* (For $q \in P$ not dividing $|X|$, $H_q = K_q = X$.) The extra primes are allowed so that the families can be passed to a quotient without re-indexing.
+
+  If $|X| = 1$, every member is $1$ and $x = e$ works. Let $|X| > 1$ and suppose the statement for smaller solvable groups. Choose a minimal normal subgroup $N$ of $X$, elementary abelian of order $p^m$, $m \ge 1$ ([[grp.solvable.minimal-normal-elementary-abelian]]); then $p \in P$. For each $q \in P$, $H_qN/N$ is a $q$-complement of $X/N$ ([[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]]; directly: $|H_qN/N| = |H_q|/|H_q \cap N|$ divides $|H_q|$, so is prime to $q$, and $[X/N : H_qN/N] = [X : H_qN]$ divides $[X : H_q]$, a power of $q$), and likewise $K_qN/N$. By the induction hypothesis applied to $X/N$ there is $g \in X$ with $(gN)(H_qN/N)(gN)^{-1} = K_qN/N$, that is $gH_qg^{-1}N = K_qN$, for every $q \in P$. Replacing each $H_q$ by $gH_qg^{-1}$, we may assume $H_qN = K_qN$ for every $q \in P$.
+
+  For $q \ne p$: $|H_q| = |X|/|X|_q$ has the same $p$-part as $|X|$, so a Sylow $p$-subgroup of $H_q$ is a Sylow $p$-subgroup of $X$; the normal $p$-subgroup $N$ lies in every Sylow $p$-subgroup of $X$ ([[grp.sylow.p-core]]), so $N \le H_q$. Likewise $N \le K_q$. Hence $H_q = H_qN = K_qN = K_q$.
+
+  For $q = p$: put $L = H_pN = K_pN$. $H_p \cap N = 1$ (coprime orders), so $|L| = |H_p||N|$ and $[L : N] = |H_p|$, which is prime to $p$. So $N$ is an abelian normal Hall subgroup of $L$, and $H_p$ and $K_p$ are complements of $N$ in $L$ ($K_p \cap N = 1$ and $K_pN = L$ in the same way). By the abelian case of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-abelian-case]]) there is $y \in L$ with $yH_py^{-1} = K_p$. Write $y = uh$ with $u \in N$ and $h \in H_p$ (possible since $L = NH_p$); then $K_p = uhH_ph^{-1}u^{-1} = uH_pu^{-1}$. For $q \ne p$, $u \in N \le H_q$, so $uH_qu^{-1} = H_q = K_q$.
+
+  So conjugation by $u$ carries $(H_q)$ to $(K_q)$, and conjugation by $ug$ carries the original family to $(K_q)$. This completes the induction, and with it (c). $\blacksquare$
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 294
+  last: 323
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.hall-existence
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.hall-subgroups-from-p-complements
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.p-core
+  citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+legacy_target: grp.solvable.sylow-systems-exist
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.solvable.hall-existence
+- grp.solvable.hall-subgroups-from-p-complements
+- grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.p-complement
+- grp.solvable.schur-zassenhaus-abelian-case
+- grp.sylow.p-core
+annotations:
+  uses_note:
+  - '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+  packaging:
+  - Parts (a) and (b) are direct. Part (c) is a strong induction on the order, on a statement about families
+    indexed by a fixed set of primes; it conjugates all members of a family at once, which Hall's theorem,
+    applied to each member separately, does not give.

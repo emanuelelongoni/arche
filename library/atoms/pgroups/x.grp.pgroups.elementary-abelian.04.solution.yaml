@@ -1,0 +1,26 @@
+id: x.grp.pgroups.elementary-abelian.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) Q, U, S, P; R and T do not belong. (b) U.
+
+  (a) Q introduces $x$ and $y$; U uses them, and needs $(xy)^2 = e$ from Q; S uses U three times, for $xy$, then for $x$ and $y$, with the rule for the inverse of a product; P concludes. Line R assumes $G$ is finite of order a power of $2$, which is not given (and would only give one central element); line T derives nothing new.
+
+  (b) Line U. Line Q still holds with $3$ in place of $2$. In U, if $g^3 = e$, then $g^{-1} = g^2$, which need not be $g$. The later lines S and P, which rest on U, fail as well, and no rearrangement saves the argument: the Heisenberg group of order $27$ satisfies $g^3 = e$ and is not abelian ([[grp.pgroups.false-exponent-p-abelian]]).
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 636
+  last: 662
+solves: x.grp.pgroups.elementary-abelian.04
+techniques: []
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.false-exponent-p-abelian
+- grp.zoo.elementary-abelian
+annotations:
+  technique_note:
+  - None from the registry. The proof unwinds the definition of the inverse.
+  related_uses:
+  - The statement is [[grp.foundations.exponent-two-abelian]]; it makes the word "abelian" redundant in
+    the definition of an elementary abelian $2$-group ([[grp.zoo.elementary-abelian]]).

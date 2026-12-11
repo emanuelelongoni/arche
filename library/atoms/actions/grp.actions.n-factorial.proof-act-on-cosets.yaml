@@ -1,0 +1,59 @@
+id: grp.actions.n-factorial.proof-act-on-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the $n!$ theorem.**
+
+  *Idea.* The action of $G$ on the cosets of $H$ is a homomorphism from $G$ to a symmetric group, and its kernel is the core. The first isomorphism theorem places $G/N$ inside the symmetric group, and Lagrange's theorem in $S_n$ gives the divisibility.
+
+  *Part 1.* Write $X = G/H$. By [[grp.actions.coset-action]], the rule $g \cdot aH = gaH$ is an action of $G$ on $X$; it is transitive; the stabiliser of the coset $aH$ is $aHa^{-1}$ (because $gaH = aH$ exactly when $a^{-1}ga \in H$); and so the set of elements that fix every coset is $\bigcap_{a \in G} aHa^{-1} = N$. In its second form ([[grp.actions.action]]) the action is the homomorphism
+
+  $$\varphi \colon G \to \mathrm{Sym}(X), \qquad \varphi(g)(aH) = gaH ,$$
+
+  and the kernel of $\varphi$ is the set of elements fixing every coset, which is $N$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $N$ is normal in $G$. It is contained in $H$ because $H = eHe^{-1}$ is one of the conjugates that are intersected. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/N$ is isomorphic to the image $\varphi(G)$, a subgroup of $\mathrm{Sym}(X)$. The image is transitive on $X$: given cosets $aH$ and $bH$, the permutation $\varphi(ba^{-1})$ carries $aH$ to $bH$.
+
+  *Part 2.* Now $X$ has $n$ elements. Choose a bijection $\beta$ from $X$ to the set with elements $1, \dots, n$. The map $\sigma \mapsto \beta \sigma \beta^{-1}$ is an isomorphism from $\mathrm{Sym}(X)$ to $S_n$: it is a homomorphism because $\beta \sigma \tau \beta^{-1} = (\beta \sigma \beta^{-1})(\beta \tau \beta^{-1})$, and $\tau \mapsto \beta^{-1} \tau \beta$ is its inverse. So $G/N$ is isomorphic to a subgroup $P$ of $S_n$. Then $[G : N] = |G/N| = |P|$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) applied to $P \le S_n$ it divides $|S_n| = n!$. Since $N \le H \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]):
+
+  $$[G : N] = [G : H]\,[H : N] = n\,[H : N] ,$$
+
+  so $n$ divides $[G : N]$.
+
+  *Part 3.* By part 2 there is an integer $k$ with $n! = [G : N] \cdot k = n\,[H : N]\,k$. Dividing by $n$ gives $(n-1)! = [H : N] \cdot k$. $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 180
+  last: 201
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.actions.n-factorial
+references:
+- grp.actions.action
+- grp.actions.coset-action
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct.

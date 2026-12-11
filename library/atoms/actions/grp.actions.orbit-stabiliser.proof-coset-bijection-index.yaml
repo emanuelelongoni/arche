@@ -1,0 +1,20 @@
+id: grp.actions.orbit-stabiliser.proof-coset-bijection-index
+kind: proof
+cluster: actions
+status: draft
+body: The coset bijection identifies the cardinality of the orbit with the number of left cosets of the
+  stabiliser, which is its index.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 178
+  last: 199
+proves: grp.actions.orbit-stabiliser-index
+requires:
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Supplies the bijection.
+- atom: grp.cosets.index
+  capability: read
+  reason: Defines the cardinal on the right.
+scope_review: reconciled
+references: []

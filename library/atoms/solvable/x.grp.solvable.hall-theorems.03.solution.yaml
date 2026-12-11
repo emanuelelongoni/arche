@@ -1,0 +1,50 @@
+id: x.grp.solvable.hall-theorems.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) True. (e) False. (f) False.
+
+  (a) $G = S_3$, $H = \langle (1\,2) \rangle$, $K = \langle (1\,3) \rangle$, $\pi = \lbrace 2 \rbrace$: $H \cap K = 1$, while $K$ is its own Hall $\lbrace 2 \rbrace$-subgroup ([[grp.solvable.false-intersection-with-subgroup-is-hall]]).
+
+  (b) $|H|$ is a $\pi$-number, and $[G:H] = [G:K][K:H]$ ([[grp.cosets.index-multiplicative]]), so $[K:H]$ divides the $\pi'$-number $[G:H]$ and is a $\pi'$-number.
+
+  (c) $H$ is a Hall $(\pi \cap \sigma)$-subgroup of $G$. Its order divides $|K|$, a $\sigma$-number, and is a $\pi$-number, so it is a $(\pi \cap \sigma)$-number. And $[G:H] = [G:K][K:H]$; a prime of $\pi \cap \sigma$ divides neither $[G:K]$ (a $\sigma'$-number) nor $[K:H]$ (a $\pi'$-number), so $[G:H]$ is a $(\pi \cap \sigma)'$-number.
+
+  (d) $K$ is solvable ([[grp.solvable.closure-properties]]), so it has a Hall $\pi$-subgroup $H_K$ ([[grp.solvable.hall-existence]]). $H_K$ is a $\pi$-subgroup of $G$, so it lies in some conjugate $gHg^{-1}$ ([[grp.solvable.hall-containment]]). Then $H_K \le gHg^{-1} \cap K$, a $\pi$-subgroup of $K$, of order at most $|K|_\pi = |H_K|$; so $gHg^{-1} \cap K = H_K$.
+
+  (e) In $S_4$, the subgroups $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $\langle (1\,2), (3\,4) \rangle = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ both have order $4$. $V_4$ is normal, so its only conjugate is itself, and the other is a different subgroup. The statement is true for subgroups whose order is coprime to their index: those are Hall subgroups.
+
+  (f) $D_{15}$ has Hall subgroups of orders $6$, $10$ and $15$ (the pair), none of which is trivial, a Sylow subgroup or the whole group.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 520
+  last: 552
+solves: x.grp.solvable.hall-theorems.03
+techniques:
+- atom: tech.carry-over-by-analogy
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (e); [[tech.carry-over-by-analogy]]
+    for (d), which is the statement for Sylow subgroups that some conjugate of $P$ meets a subgroup in
+    one of its Sylow subgroups, carried over to Hall subgroups.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (e); [[tech.carry-over-by-analogy]]
+    for (d), which is the statement for Sylow subgroups that some conjugate of $P$ meets a subgroup in
+    one of its Sylow subgroups, carried over to Hall subgroups.'
+references:
+- grp.cosets.index-multiplicative
+- grp.solvable.closure-properties
+- grp.solvable.false-intersection-with-subgroup-is-hall
+- grp.solvable.hall-containment
+- grp.solvable.hall-existence
+- grp.sylow.false-intersection-with-subgroup-is-sylow
+- grp.sylow.sylow-of-subgroup
+- tech.carry-over-by-analogy
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (e); [[tech.carry-over-by-analogy]]
+    for (d), which is the statement for Sylow subgroups that some conjugate of $P$ meets a subgroup in
+    one of its Sylow subgroups, carried over to Hall subgroups.'
+  related_uses:
+  - '[[grp.sylow.false-intersection-with-subgroup-is-sylow]]; [[grp.sylow.sylow-of-subgroup]]; [[tech.follow-a-sylow-into-subgroup-or-quotient]].'

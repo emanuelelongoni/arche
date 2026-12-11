@@ -1,0 +1,17 @@
+id: grp.solvable.perfect-group
+kind: definition
+cluster: solvable
+status: draft
+body: |-
+  **Definition (perfect group).** A group $G$ is *perfect* if $G' = G$. By [[grp.solvable.abelian-quotient-criterion]], statement 2, this holds exactly when the only normal subgroup $N$ with $G/N$ abelian is $G$ itself, that is, when the only abelian quotient of $G$ is the trivial group. By [[grp.solvable.abelianisation-universal-property]] it holds exactly when every homomorphism from $G$ to an abelian group is trivial.
+
+  The trivial group is perfect. A non-abelian simple group $G$ is perfect: $G'$ is normal, and $G' \ne \lbrace e \rbrace$ because $G$ is not abelian, so $G' = G$. For instance $A_5$ is perfect ([[grp.permutations.a5-simple]]); Exercise 10 proves that $A_n$ is perfect for $n \ge 5$ without using simplicity. A non-trivial abelian group is not perfect, and neither is $S_n$ for $n \ge 2$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]).
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 175
+  last: 179
+references:
+- grp.permutations.a5-simple
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups

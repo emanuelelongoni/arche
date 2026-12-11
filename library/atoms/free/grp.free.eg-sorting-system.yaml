@@ -1,0 +1,17 @@
+id: grp.free.eg-sorting-system
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (a second system with unique irreducible forms: sorting).** On words in $a$ and $b$ take the single rule $b\, a \to a\, b$. Each step moves an $a$ one place to the left past a $b$.
+
+  - *It terminates.* Count the pairs of places $i < j$ with a $b$ in place $i$ and an $a$ in place $j$. A step swaps the letters in two neighbouring places from $b\, a$ to $a\, b$; this removes exactly the pair formed by those two places and changes no other pair's status. So the count drops by $1$ at each step, and a chain from a word with count $N$ has at most $N$ steps.
+  - *It is locally confluent.* Two occurrences of $b\, a$ cannot share a place: that would need a place holding both $a$ (as the end of the first) and $b$ (as the start of the second). So two different steps on one word act on disjoint places, and each can still be made after the other, with the same result.
+
+  By the confluence lemma ([[grp.free.confluence-lemma]]), every word has exactly one irreducible form. The irreducible words are those with no $b$ before an $a$ in neighbouring places, which means every $a$ comes before every $b$: they are $a^m b^n$. So the irreducible form of a word with $m$ letters $a$ and $n$ letters $b$ is $a^m b^n$. Here there are no inverses and no group: the lemma is about rewriting alone.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 438
+  last: 445
+references:
+- grp.free.confluence-lemma

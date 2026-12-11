@@ -1,0 +1,16 @@
+id: grp.pgroups.false-unique-subgroups-of-prime-order-cyclic.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  The dicyclic group of order $12$ ([[grp.zoo.dicn]]): $G = \langle a \rangle \rtimes \langle b \rangle$ with $a$ of order $3$, $b$ of order $4$ and $b a b^{-1} = a^{-1}$. Its elements are the $a^i b^j$. For $j$ odd, $(a^i b^j)^2 = a^i a^{-i} b^{2j} = b^2$, so these six elements have order $4$. The element $b^2$ commutes with $a$, so $(a^i b^2)^2 = a^{2i}$ and $a^i b^2$ has order $2$ for $i = 0$ and order $6$ for $i = 1, 2$. So $G$ has one involution, $b^2$; two elements of order $3$, $a$ and $a^2$; six of order $4$; and two of order $6$. It has exactly one subgroup of order $2$ and exactly one of order $3$; its Sylow subgroups are cyclic, of orders $4$ and $3$; and it is not abelian. It is not a $p$-group, so the main theorem says nothing about it.
+
+  *Where the argument fails.* At "the group is the direct product of its cyclic Sylow subgroups". The first half of the argument is right: every Sylow subgroup is cyclic or generalised quaternion. But the Sylow subgroups need not be normal, and they need not commute with each other: here $\langle b \rangle$ is one of three Sylow $2$-subgroups, and $b$ inverts $a$. The main theorem controls each Sylow subgroup and not the way they are put together; that is the subject of [[grp.extensions.all-sylow-cyclic]].
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 475
+  last: 483
+refutes: grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.zoo.dicn

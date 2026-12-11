@@ -1,0 +1,16 @@
+id: grp.abelian.eg-infinite-exponent-no-largest-order
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (two infinite abelian groups: one with no largest order, one with).** In this example $\mathbb{Q}/\mathbb{Z}$ is written additively.
+
+  *$\mathbb{Q}/\mathbb{Z}$.* The elements are the rationals modulo the integers. If $a/b$ is in lowest terms with $b \ge 1$, then $k \cdot (a/b)$ is an integer exactly when $b$ divides $ka$, that is when $b$ divides $k$, since $\gcd(a, b) = 1$. So the class of $a/b$ has order $b$. Every element has finite order, and every positive integer $n$ occurs as an order (the class of $1/n$). So the orders are unbounded, $m(\mathbb{Q}/\mathbb{Z})$ is not defined, and the exponent is infinite by [[grp.abelian.maximal-order-and-exponent]]. The exponent theorem says nothing here, because its hypothesis of finite exponent fails, and its conclusion has no meaning: there is no largest order for the others to divide.
+
+  *An infinite group of finite exponent.* Let $G = C_3 \times C_2^{\mathbb{N}}$, the set of pairs $(x, s)$ with $x \in C_3 = \langle h \rangle$ and $s$ an infinite sequence of elements of $C_2 = \langle g \rangle$, multiplied componentwise. Every element satisfies $(x, s)^6 = e$, so $G$ has finite exponent, and it is $6$ because the element $(h, (g, g, g, \dots))$ has order $\operatorname{lcm}(3, 2) = 6$. The theorem applies to $G$ although $G$ is infinite.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 245
+  last: 251
+references:
+- grp.abelian.maximal-order-and-exponent

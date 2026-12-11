@@ -1,0 +1,16 @@
+id: grp.classification.eg-order-10
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (order 10).** Let $|G| = 10$. As in Proof A of [[grp.classification.order-2p]], $G$ has $a$ of order $5$, with $\langle a \rangle$ normal, and $b$ of order $2$, whose twist satisfies $t^2 \equiv 1 \pmod 5$. The squares of $1, 2, 3, 4$ modulo $5$ are $1, 4, 4, 1$, so $t \equiv 1$ or $t \equiv 4 \equiv -1$. The twist $1$ gives $C_{10}$ and the twist $4$ gives $D_5$.
+
+  A model of $D_5$: label the corners of a regular pentagon $0, \dots, 4$ in order round it. The rotation by a fifth of a turn is $a = (0\,1\,2\,3\,4)$, and the reflection through corner $0$ is $b = (1\,4)(2\,3)$, the map $x \mapsto -x$ modulo $5$. Relabelling the cycle of $a$ by $b$ gives $b a b^{-1} = (0\,4\,3\,2\,1) = a^{-1} = a^4$.
+
+  The two groups are told apart by their elements of each order: $C_{10}$ has one element of order $1$, one of order $2$, four of order $5$ and four of order $10$; $D_5$ has one of order $1$, five of order $2$ (the reflections) and four of order $5$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 319
+  last: 325
+references:
+- grp.classification.order-2p

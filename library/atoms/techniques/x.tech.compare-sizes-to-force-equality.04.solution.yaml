@@ -1,0 +1,27 @@
+id: x.tech.compare-sizes-to-force-equality.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An isomorphism is wanted, but the groups are infinite and have no size to compare. A quotient is to be identified, so the route is a surjective homomorphism with the right kernel.
+
+  The absolute value $x \mapsto |x|$ is a homomorphism $\mathbb{R}^\times \to \mathbb{R}_{>0}$, since $|xy| = |x||y|$. It is surjective, because a positive $y$ is its own absolute value. Its kernel is the set of $x$ with $|x| = 1$, which is $\lbrace 1, -1 \rbrace$. By [[grp.homs.first-isomorphism]], $\mathbb{R}^\times / \lbrace 1, -1 \rbrace \cong \mathbb{R}_{>0}$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 288
+  last: 303
+solves: x.tech.compare-sizes-to-force-equality.04
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.eg-quotients-by-surjections
+- grp.homs.first-isomorphism
+- tech.compare-sizes-to-force-equality.eg-kernel-of-the-action-on-pairings
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - '[[grp.homs.eg-quotients-by-surjections]]; [[tech.compare-sizes-to-force-equality.eg-kernel-of-the-action-on-pairings]],
+    where the quotient was finite and the move found the kernel.'

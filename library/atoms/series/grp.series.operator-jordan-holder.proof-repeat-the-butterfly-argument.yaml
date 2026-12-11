@@ -1,0 +1,81 @@
+id: grp.series.operator-jordan-holder.proof-repeat-the-butterfly-argument
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the operator Jordan–Hölder theorem: rerun the refinement grid with $W$-subgroups.**
+
+  *Idea.* Read the proofs of lessons 03, 04 and 05 and mark every subgroup they form and every isomorphism they use. Each subgroup is a product of intersections of terms of the given series, so it is a $W$-subgroup; each isomorphism is a second isomorphism map, so it is a $W$-isomorphism. Nothing else in those proofs needs changing.
+
+  *Part 1.* This is the proof of [[grp.series.composition-iff-unrefinable.proof-insert-a-normal-subgroup-of-a-factor]] with the correspondence theorem replaced by part 6 of [[grp.series.operator-isomorphism-theorems]]. Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a $W$-series without repeated terms. Fix $i$. Part 6, applied to the $W$-group $G_i$ and its normal $W$-subgroup $G_{i+1}$, says that $K \mapsto K/G_{i+1}$ is a bijection from the $W$-subgroups $K$ with $G_{i+1} \le K \le G_i$ to the $W$-subgroups of $G_i/G_{i+1}$, preserving inclusion, with $K \trianglelefteq G_i$ exactly when $K/G_{i+1} \trianglelefteq G_i/G_{i+1}$. $(\ast)$
+
+  If the series is not a $W$-composition series, some factor $G_i/G_{i+1}$ is not $W$-simple. It is not trivial, because $G_i \ne G_{i+1}$, so it has a normal $W$-subgroup other than $1$ and itself. By $(\ast)$ that subgroup is $K/G_{i+1}$ with $K$ a normal $W$-subgroup of $G_i$ and $G_{i+1} < K < G_i$. Also $G_{i+1} \trianglelefteq K$, since conjugation by an element of $K \le G_i$ carries $G_{i+1}$ to itself. Inserting $K$ gives a proper $W$-refinement.
+
+  Conversely, suppose there is a proper $W$-refinement with a new term. As in the cited proof, some stretch of it from $G_i$ to $G_{i+1}$ reads $G_i = K_0 \ge K_1 \ge \cdots \ge K_r = G_{i+1}$ with each $K_{j+1} \trianglelefteq K_j$ and some $K_j$ new; the first $K_t$ different from $G_i$ satisfies $K_t \trianglelefteq K_{t-1} = G_i$ and $G_{i+1} < K_t < G_i$ (if $K_t$ were $G_{i+1}$, no term of the stretch would be new). $K_t$ is a $W$-subgroup, because the refinement is a $W$-series. By $(\ast)$, $K_t/G_{i+1}$ is a normal $W$-subgroup of $G_i/G_{i+1}$ other than $1$ and the whole factor, so the factor is not $W$-simple.
+
+  *Part 2.* Let $\mathcal{H} : G = H_0 \ge \cdots \ge H_m = 1$ and $\mathcal{K} : G = K_0 \ge \cdots \ge K_n = 1$ be $W$-series with $m, n \ge 1$. Form the grid of [[grp.series.butterfly-grid]]:
+
+  $$H_{i,j} = H_{i+1}(H_i \cap K_j), \quad K_{j,i} = K_{j+1}(K_j \cap H_i), \quad X_{i,j} = H_i \cap K_j, \quad Y_{i,j} = (H_{i+1} \cap K_j)(H_i \cap K_{j+1}) .$$
+
+  By the grid theorem each of these is a subgroup; each is a product of intersections of $W$-subgroups, so by part 1 of [[grp.series.operator-isomorphism-theorems]] each is a $W$-subgroup. So the refinements $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ of the grid theorem are $W$-refinements of $\mathcal{H}$ and $\mathcal{K}$, both of length $mn$. Step 4 of [[grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell]] shows $X_{i,j} \le H_{i,j} = H_{i,j+1} X_{i,j}$ and $H_{i,j+1} \cap X_{i,j} = Y_{i,j}$. Since $H_{i,j+1} \trianglelefteq H_{i,j}$, the subgroup $X_{i,j}$ normalises $H_{i,j+1}$, and part 4 of the operator isomorphism theorems gives
+
+  $$\frac{X_{i,j}}{Y_{i,j}} \ \cong_W\ \frac{H_{i,j}}{H_{i,j+1}}, \qquad \text{and in the same way} \qquad \frac{X_{i,j}}{Y_{i,j}} \ \cong_W\ \frac{K_{j,i}}{K_{j,i+1}} .$$
+
+  So the bijection $\sigma(in + j) = jm + i$ of [[grp.series.schreier-refinement.proof-butterfly-grid]] matches each factor of $\mathcal{H}^\ast$ with a $W$-isomorphic factor of $\mathcal{K}^\ast$, and the two refinements are $W$-equivalent. For the second sentence, delete repeated terms as in that proof. Deleting a term equal to the one before it leaves a $W$-series, since the remaining terms are still $W$-subgroups, and removes one trivial factor without changing the others ([[grp.series.equivalence-ignores-trivial-factors]], part 1). A $W$-isomorphism between two groups makes both trivial or neither, so $\sigma$ matches non-trivial factors with non-trivial factors, and its restriction to them shows that the two reduced series are $W$-equivalent. They still refine $\mathcal{H}$ and $\mathcal{K}$, for the reason given in the cited proof.
+
+  *Part 3.* This is [[grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series]] with $W$ added. If $G = 1$ its only $W$-composition series is the series of length $0$. Otherwise let $S$ and $T$ be $W$-composition series, each of length at least $1$. By part 2 they have $W$-equivalent $W$-refinements $S^\ast$ and $T^\ast$. By part 1, $S$ has no proper $W$-refinement, so every term of $S^\ast$ is a term of $S$, and, as in the cited proof, the non-trivial factors of $S^\ast$ are exactly the factors of $S$, each once. Likewise for $T$. The bijection between the factors of $S^\ast$ and $T^\ast$ matches non-trivial factors with non-trivial ones, so its restriction matches the factors of $S$ with $W$-isomorphic factors of $T$. In particular $S$ and $T$ have the same length.
+
+  *Part 4.* Let $S$ be a $W$-composition series of length $n$ and $T$ any $W$-series. If $G = 1$, every factor of $T$ is trivial and $n = 0$. Otherwise $S$ and $T$ have length at least $1$, and part 2 gives $W$-equivalent $W$-refinements $S^\ast$ and $T^\ast$. As in part 3, $S^\ast$ has exactly $n$ non-trivial factors, so $T^\ast$ has exactly $n$. Each non-trivial factor of $T$, say $T_j \ne T_{j+1}$, gives at least one non-trivial factor of $T^\ast$ in the stretch of $T^\ast$ from $T_j$ down to $T_{j+1}$, and different $j$ give different stretches. So $T$ has at most $n$ non-trivial factors. $\blacksquare$
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 248
+  last: 275
+cited_uses:
+- atom: grp.series.butterfly-grid
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+- atom: grp.series.composition-iff-unrefinable
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+- atom: grp.series.equivalence-ignores-trivial-factors
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+- atom: grp.series.jordan-holder
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+- atom: grp.series.operator-isomorphism-theorems
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+- atom: grp.series.schreier-refinement
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
+    [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
+    [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
+legacy_target: grp.series.operator-jordan-holder
+references:
+- grp.series.butterfly-grid
+- grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell
+- grp.series.composition-iff-unrefinable
+- grp.series.composition-iff-unrefinable.proof-insert-a-normal-subgroup-of-a-factor
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.jordan-holder
+- grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series
+- grp.series.operator-isomorphism-theorems
+- grp.series.refinement
+- grp.series.schreier-refinement
+- grp.series.schreier-refinement.proof-butterfly-grid
+annotations:
+  uses_note:
+  - '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]], [[grp.series.schreier-refinement]],
+    [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]], [[grp.series.equivalence-ignores-trivial-factors]],
+    [[grp.series.refinement]].'
+  packaging:
+  - Direct, by rereading earlier proofs; no induction.

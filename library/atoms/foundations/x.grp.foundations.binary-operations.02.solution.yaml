@@ -1,0 +1,47 @@
+id: x.grp.foundations.binary-operations.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.**
+
+  | Subset | $+$ | negation | $\cdot$ | $0$ | $1$ |
+  |---|---|---|---|---|---|
+  | (a) powers of $2$ | no | no | yes | no | yes |
+  | (b) one more than a multiple of $3$ | no | no | yes | no | yes |
+  | (c) irrationals | no | yes | no | no | no |
+  | (d) the interval $(0, 1)$ | no | no | yes | no | no |
+  | (e) $\lbrace -1, 0, 1 \rbrace$ | no | yes | yes | yes | yes |
+  | (f) integers plus integer multiples of $\sqrt 2$ | yes | yes | yes | yes | yes |
+
+  (a) $1 + 2 = 3$ is not a power of $2$, since $2^1 < 3 < 2^2$ and $k \mapsto 2^k$ is increasing. Every $2^k$ is positive, so $-1$ and $0$ are missing. $2^k 2^l = 2^{k+l}$ and $1 = 2^0$.
+
+  (b) The set is $\lbrace \dots, -5, -2, 1, 4, 7, \dots \rbrace$. $1 + 1 = 2$ is not in it, and neither is $-1$, since $-1 - 1 = -2$ is not divisible by $3$; $0$ is not in it either. For products, $(3x + 1)(3y + 1) = 3(3xy + x + y) + 1$.
+
+  (c) $\sqrt 2 + (-\sqrt 2) = 0$ and $\sqrt 2 \cdot \sqrt 2 = 2$ are rational (that $\sqrt 2$ is irrational is taken as known). If $x$ is irrational, so is $-x$: otherwise $x = -(-x)$ would be rational. $0$ and $1$ are rational.
+
+  (d) $\tfrac12 + \tfrac12 = 1 \notin (0, 1)$, and $-\tfrac12 \notin (0, 1)$. If $0 < x, y < 1$ then $0 < xy < y < 1$.
+
+  (e) $1 + 1 = 2$ is missing. Negatives and products of $-1, 0, 1$ are again among $-1, 0, 1$.
+
+  (f) Sums and negatives are of the same form, $0 = 0 + 0\sqrt 2$ and $1 = 1 + 0 \sqrt 2$, and
+
+  $$(x + y\sqrt 2)(u + v \sqrt 2) = (xu + 2yv) + (xv + yu)\sqrt 2 .$$
+
+  So (f) is closed under every operation listed: it is a closed subset of $(\mathbb{R}, +, -, \cdot, 0, 1)$ and inherits every law of $\mathbb{R}$ that is an equation, such as the distributive law.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 488
+  last: 533
+solves: x.grp.foundations.binary-operations.02
+techniques: []
+references:
+- grp.foundations.subgroup
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. Each condition is checked from the definition, with a witness for each failure.
+  related_uses:
+  - The subset test for subgroups ([[grp.foundations.subgroup]]) asks for exactly these checks with one
+    operation and its inverse. Part (b) is the set of residues congruent to $1$ modulo $3$, and closure
+    under multiplication of a class of residues reappears in the units modulo $n$ ([[grp.zoo.units-mod-n]]).

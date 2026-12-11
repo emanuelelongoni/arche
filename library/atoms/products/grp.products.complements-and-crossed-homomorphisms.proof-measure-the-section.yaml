@@ -1,0 +1,34 @@
+id: grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of parts 1 and 2: compare every section with the one given by $H$.**
+
+  *Idea.* Identify $G/N$ with $H$. Every section is then $h \mapsto d(h)h$ for a map $d : H \to N$, and the failure of this section to be a homomorphism, measured by $\sigma(h)\sigma(k)\sigma(hk)^{-1}$, is exactly the failure of $d$ to be crossed.
+
+  The map $\iota : H \to G/N$, $h \mapsto hN$, is an isomorphism ([[grp.products.split-iff-section]], part 1). By the same theorem, the complements of $N$ are the images of the homomorphic sections $s$ of $\pi$, and $s \mapsto s \circ \iota$ is a bijection from sections of $\pi$ to maps $\sigma : H \to G$ with $\sigma(h) \in hN = Nh$ for every $h$; $s$ is a homomorphism exactly when $\sigma$ is, and they have the same image. Every such $\sigma$ is $\sigma(h) = d(h)h$ for exactly one map $d : H \to N$, namely $d(h) = \sigma(h)h^{-1}$, and the image of $\sigma$ is $H_d$.
+
+  Measure the failure of $\sigma$ to be a homomorphism by $f(h, k) = \sigma(h)\sigma(k)\sigma(hk)^{-1}$:
+
+  $$f(h, k) = d(h)\, h\, d(k)\, k\, (hk)^{-1} d(hk)^{-1} = d(h)\, \varphi_h\bigl(d(k)\bigr)\, d(hk)^{-1} .$$
+
+  So $\sigma$ is a homomorphism, that is $f(h, k) = e$ for all $h, k$, exactly when $d$ is a crossed homomorphism. Hence the complements of $N$ are the sets $H_d$ with $d$ crossed, each arising from exactly one $d$ because different maps $d$ give different sections. If $H_d$ is a subgroup then, meeting each coset once, it is a complement, so it is the image of a homomorphic section, which is $\sigma$ itself; so $d$ is crossed. This gives parts 1 and 2. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 315
+  last: 332
+cited_uses:
+- atom: grp.products.crossed-homomorphism
+  citation: '[[grp.products.split-iff-section]], [[grp.products.crossed-homomorphism]].'
+- atom: grp.products.split-iff-section
+  citation: '[[grp.products.split-iff-section]], [[grp.products.crossed-homomorphism]].'
+legacy_target: grp.products.complements-and-crossed-homomorphisms
+references:
+- grp.products.crossed-homomorphism
+- grp.products.split-iff-section
+annotations:
+  uses_note:
+  - '[[grp.products.split-iff-section]], [[grp.products.crossed-homomorphism]].'
+  packaging:
+  - 'Direct: a dictionary between sections and maps into $N$, and one computation.'

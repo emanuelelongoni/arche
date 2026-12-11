@@ -1,0 +1,62 @@
+id: grp.series.indecomposable-cyclic-groups.proof-two-subgroups-always-meet
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on cyclic groups, $\mathbb{Z}$, $\mathbb{Q}$ and the Prüfer groups.**
+
+  *Idea.* In each indecomposable case, any two subgroups other than the trivial one have a common element other than the identity, so part 1 of [[grp.series.indecomposability-criteria]] applies (all subgroups are normal, the groups being abelian). In the other case the coprime splitting of a cyclic group is a decomposition.
+
+  *Part 1, prime powers.* Let $G = \langle g \rangle$ have order $p^k$ with $p$ prime and $k \ge 1$. By [[grp.foundations.subgroups-of-cyclic]], part 2, $G$ has exactly one subgroup $P$ of order $p$. A subgroup $H \ne 1$ of $G$ is cyclic of order $p^j$ with $j \ge 1$, so it has a subgroup of order $p$, which is a subgroup of $G$ of order $p$ and so is $P$. Hence every subgroup other than $1$ contains $P$, and $G$ is indecomposable by part 2 of the criteria.
+
+  *Part 1, other orders.* Let $n \ge 2$ not be a prime power. Then $n = ab$ with $a, b > 1$ coprime (take $a$ to be the largest power of one prime dividing $n$). By [[grp.products.cyclic-coprime-splitting]], $\langle g \rangle = \langle g^b \rangle \times \langle g^a \rangle$ with factors of orders $a$ and $b$. So $C_n$ is decomposable.
+
+  *Part 2.* By [[grp.products.cyclic-coprime-splitting]], $C_n$ is the internal direct product of its subgroups of orders $p_i^{a_i}$, each of which is cyclic of prime power order and so indecomposable by part 1: this is a Remak decomposition. Conversely let $C_n = G_1 \times \cdots \times G_r$ be any Remak decomposition. Each $G_j$ is cyclic, being a subgroup of a cyclic group, and indecomposable, so its order is a power $q^b$ of a prime with $b \ge 1$, by part 1. Two different factors $G_j$ cannot have orders that are powers of the same prime $q$: each would contain the only subgroup of order $q$ of $C_n$, while different factors of an internal direct product meet only in $e$. The orders of the factors multiply to $n$. So there is exactly one factor for each prime $p_i$, its order is $p_i^{a_i}$, and it is the only subgroup of $C_n$ of that order.
+
+  *Part 3.* $\mathbb{Z}$: by [[grp.zoo.z-subgroups]] two subgroups other than $0$ are $m\mathbb{Z}$ and $n\mathbb{Z}$ with $m, n \ge 1$, and both contain $mn \ne 0$.
+
+  $\mathbb{Q}$: let $H$ and $K$ be subgroups other than $0$, and pick $a/b \in H$ and $c/d \in K$ with $a, b, c, d$ non-zero integers. Then
+
+  $$ac = (bc) \cdot \frac{a}{b} \in H \qquad \text{and} \qquad ac = (ad) \cdot \frac{c}{d} \in K,$$
+
+  because a subgroup contains every integer multiple of each of its elements. So $ac$ is a non-zero element of $H \cap K$.
+
+  $\mathbb{Z}(p^\infty)$: by [[grp.abelian.subgroups-of-prufer]], part 3, its subgroups are the layers $L_0 < L_1 < L_2 < \cdots$ and the whole group, and all of these except $L_0 = 0$ contain $L_1 \ne 0$.
+
+  In all three, part 1 of [[grp.series.indecomposability-criteria]] applies. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 397
+  last: 422
+cited_uses:
+- atom: grp.abelian.subgroups-of-prufer
+  citation: '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
+    [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
+    [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
+- atom: grp.products.cyclic-coprime-splitting
+  citation: '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
+    [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
+- atom: grp.series.indecomposability-criteria
+  citation: '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
+    [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
+- atom: grp.zoo.z-subgroups
+  citation: '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
+    [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
+legacy_target: grp.series.indecomposable-cyclic-groups
+references:
+- grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands
+- grp.abelian.subgroups-of-prufer
+- grp.foundations.subgroups-of-cyclic
+- grp.products.cyclic-coprime-splitting
+- grp.series.indecomposability-criteria
+- grp.zoo.z-subgroups
+annotations:
+  uses_note:
+  - '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
+    [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
+  packaging:
+  - Direct. The mathematics offers one idea here. Part 3 for $\mathbb{Q}$ is also the first step of [[grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands]],
+    and part 3 of [[grp.abelian.subgroups-of-prufer]] already states that a Prüfer group is not a direct
+    sum of two non-zero subgroups.

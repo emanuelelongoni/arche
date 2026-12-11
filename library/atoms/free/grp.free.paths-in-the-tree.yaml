@@ -1,0 +1,16 @@
+id: grp.free.paths-in-the-tree
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (paths in the tree of reduced words).**
+
+  1. For $h \in F$, the map $r \mapsto hr$ is a bijection of the vertices of $T$ that carries the edge from $r$ reading $y$ to the edge from $hr$ reading $y$. So it is an automorphism of $T$ that preserves the letters read, and $h \cdot r = hr$ is an action of $F$ on the vertices of $T$ ([[grp.actions.action]]).
+  2. A walk from $r_0$ reading $y_1 \cdots y_k$ ends at the product $r_0 y_1 \cdots y_k$ in $F$. It does not backtrack if and only if the word $y_1 \cdots y_k$ is reduced.
+  3. For vertices $r$ and $s$ there is exactly one walk from $r$ to $s$ that does not backtrack. It reads the reduced word $r^{-1} s$, and $\operatorname{dist}(r, s) = \ell(r^{-1} s)$. In particular $\operatorname{dist}(hr, hs) = \operatorname{dist}(r, s)$ for all $h \in F$, and a walk that does not backtrack has as many steps as the distance between its ends.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 190
+  last: 196
+references:
+- grp.actions.action

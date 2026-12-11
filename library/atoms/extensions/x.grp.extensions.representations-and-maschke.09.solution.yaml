@@ -1,0 +1,45 @@
+id: x.grp.extensions.representations-and-maschke.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $S_3$: $2$. $A_4$: $3$. $Q_8$: $4$. $D_4$: $4$.
+
+  By [[grp.extensions.eg-one-dimensional-representations]], the one-dimensional representations of $G$ over $\mathbb{C}$ up to isomorphism are the homomorphisms $G \to \mathbb{C}^\times$. The group $\mathbb{C}^\times$ is abelian, so these correspond one to one to the homomorphisms $G/G' \to \mathbb{C}^\times$, where $G'$ is the derived subgroup ([[grp.solvable.abelianisation-universal-property]]). And $G/G'$ is a finite abelian group, so it has exactly $|G/G'|$ homomorphisms to $\mathbb{C}^\times$ ([[grp.abelian.dual-group]]). So the answer is $[G : G']$ in each case.
+
+  - $S_3' = A_3$, of index $2$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]). The two representations are the trivial one and the sign.
+  - $A_4' = V$, the Klein four-group, of index $3$ ([[grp.zoo.a4-derived-subgroup-and-quotient]]).
+  - $Q_8' = \lbrace \pm 1 \rbrace$, of index $4$ ([[grp.solvable.eg-derived-subgroup-of-q8]]).
+  - $D_4' = \langle r^2 \rangle$, of index $4$ ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]).
+
+  None of the four groups is abelian, so by part 2 of [[grp.extensions.irreducibles-of-abelian-groups]] each also has an irreducible complex representation of dimension greater than $1$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 693
+  last: 715
+solves: x.grp.extensions.representations-and-maschke.09
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.pass-to-the-character-group]].'
+- atom: tech.pass-to-the-character-group
+  citation: '[[tech.abelianise]], [[tech.pass-to-the-character-group]].'
+references:
+- grp.abelian.dual-group
+- grp.extensions.eg-one-dimensional-representations
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.linear-characters
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups
+- grp.solvable.eg-derived-subgroup-of-q8
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- grp.zoo.a4-derived-subgroup-and-quotient
+- tech.abelianise
+- tech.pass-to-the-character-group
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.pass-to-the-character-group]].'
+  related_uses:
+  - '[[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]], the same count with other targets;
+    [[grp.extensions.linear-characters]] in the next lesson, where these representations are called linear
+    characters and their number $[G : G'']$ enters the count of all irreducible representations.'

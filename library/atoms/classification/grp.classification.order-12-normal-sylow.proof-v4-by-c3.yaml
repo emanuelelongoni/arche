@@ -1,0 +1,69 @@
+id: grp.classification.order-12-normal-sylow.proof-v4-by-c3
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of the theorem on the normal Sylow subgroup: build $G$ from $V$ and an element of order 3.**
+
+  *Idea.* Steps 1 and 2 of Proof A stand. In the case $n_3 = 4$ they give a normal subgroup $V$ of order $4$. An element of order $3$ then acts on $V$ by an automorphism of order $3$, and only one group of order $4$ has such an automorphism, in essentially one way.
+
+  Suppose $n_3 = 4$, and let $V$ be the normal subgroup of order $4$ found in Step 2 of Proof A; it contains no element of order $3$. Let $a \in G$ have order $3$ and put $H = \langle a \rangle$. Then $V \cap H = \lbrace e \rbrace$, so $VH$ has $4 \times 3 = 12$ elements ([[grp.cosets.product-formula]]) and $VH = G$.
+
+  *The action is not trivial.* Since $V$ is normal, $\kappa(v) = a v a^{-1}$ defines an automorphism $\kappa$ of $V$, and $\kappa^3$ is conjugation by $a^3 = e$, the identity map. Suppose $\kappa$ were the identity map. Then every $v \in V$ commutes with $a$, so $vHv^{-1} = H$; and $H$ is carried to itself by its own elements. So every element of $G = VH$ would carry $H$ to itself, $H$ would be normal, and $n_3$ would be $1$ ([[grp.sylow.normal-iff-unique]]). So $\kappa$ is not the identity, and $\kappa$ has order $3$.
+
+  *$V$ is not cyclic.* A group of order $4$ is isomorphic to $C_4$ or to $V_4$ ([[grp.classification.order-up-to-7]]). If $V = \langle v \rangle$ were cyclic of order $4$, an automorphism of $V$ would send $v$ to an element of order $4$, that is, to $v$ or $v^3$, and would be determined by that image. So $V$ would have at most two automorphisms, and none of order $3$. Hence $V \cong V_4$: write $V = \lbrace e, u_1, u_2, u_3 \rbrace$, where each $u_i$ has order $2$ and the product of two different $u_i$ is the third ([[grp.zoo.v4]]).
+
+  *The action is a circle.* The automorphism $\kappa$ permutes $u_1, u_2, u_3$. A permutation of three things whose cube is the identity and which is not the identity moves them in a circle. Renumbering, $a u_1 a^{-1} = u_2$, $a u_2 a^{-1} = u_3$ and $a u_3 a^{-1} = u_1$.
+
+  *The same data in $A_4$.* In $A_4$ let $V' = \lbrace e, u_1', u_2', u_3' \rbrace$ with $u_1' = (1\,2)(3\,4)$, $u_2' = (1\,4)(2\,3)$, $u_3' = (1\,3)(2\,4)$, and let $a' = (1\,2\,3)$ and $H' = \langle a' \rangle$. The opening pair showed that $V'$ is a normal subgroup of $A_4$ and that $a' u_1' a'^{-1} = u_2'$, $a' u_2' a'^{-1} = u_3'$, $a' u_3' a'^{-1} = u_1'$. Also $V' \cap H' = \lbrace e \rbrace$ and $V'H'$ has $12$ elements, so $V'H' = A_4$.
+
+  Let $\varphi : V \to V'$ send $e$ to $e$ and $u_i$ to $u_i'$. It is an isomorphism, because in both groups each non-identity element squares to $e$ and the product of two different non-identity elements is the third. Let $\psi : H \to H'$ send $a^i$ to $a'^i$. Condition $(\dagger)$ for $h = a$ reads $\varphi(a u_i a^{-1}) = a' u_i' a'^{-1}$ for $i = 1, 2, 3$, and both sides are $u_{i+1}'$ (with $u_4' = u_1'$). Since $a$ generates $H$, the lemma [[grp.classification.split-data-determine-group]] gives $G \cong A_4$. The remaining claims of case 2 were proved in Step 2 of Proof A and just above. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 333
+  last: 359
+cited_uses:
+- atom: grp.classification.order-up-to-7
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: grp.classification.split-data-determine-group
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: grp.cosets.product-formula
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: grp.zoo.v4
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+    [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
+    Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+legacy_target: grp.classification.order-12-normal-sylow
+references:
+- grp.classification.order-up-to-7
+- grp.classification.split-data-determine-group
+- grp.cosets.product-formula
+- grp.sylow.normal-iff-unique
+- grp.zoo.v4
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.recognise-a-product-from-inside
+annotations:
+  uses_note:
+  - 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]], [[grp.classification.order-up-to-7]],
+    [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  packaging:
+  - Direct; one step by contradiction (the action is not trivial).

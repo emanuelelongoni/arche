@@ -1,0 +1,31 @@
+id: x.grp.actions.fixed-point-congruence.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $P$ act on $X = \mathbb{F}_p^n$ by $A \cdot v = Av$; this is an action because $Iv = v$ and $(AB)v = A(Bv)$. Then $|X| = p^n$ with $n \ge 1$, so by [[grp.actions.fixed-point-congruence]] the number of vectors fixed by all of $P$ is a multiple of $p$. The zero vector is fixed, so there are at least $p \ge 2$ fixed vectors, and one of them is not $0$.
+
+  (b) The fixed vectors are the common solutions of $(A - I)v = 0$ for $A \in P$, an intersection of kernels of linear maps, so they form a subspace $W$. A subspace of dimension $d$ over $\mathbb{F}_p$ has $p^d$ elements, one for each choice of $d$ coordinates in a basis. (These two facts are linear algebra, used here without an id in this library.) By (a), $d \ge 1$, and $p^d$ is indeed a multiple of $p$.
+
+  (c) In $GL_2(\mathbb{F}_3)$ let $P = \lbrace I, -I \rbrace$, of order $2$. A vector with $-v = v$ satisfies $2v = 0$, so $v = 0$ because $2$ is invertible modulo $3$. Only $0$ is fixed. The set has $9$ elements, odd, and the group has order $2$, which is not a power of $3$; with $p = 2$ the congruence would demand an odd number of fixed vectors, and $1$ is odd, so no contradiction arises. This is [[grp.actions.false-fixed-vector-over-any-field]] in dimension $2$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 480
+  last: 501
+solves: x.grp.actions.fixed-point-congruence.07
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.false-fixed-vector-over-any-field
+- grp.actions.fixed-point-congruence
+- grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+- grp.sylow.sylow-of-gl
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - Exercise 16 continues this to put every element of $P$ in triangular form; the group of upper unitriangular
+    matrices is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_p)$ ([[grp.sylow.sylow-of-gl]]); [[grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation]]
+    makes the same move with $e$ in place of $0$.

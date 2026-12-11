@@ -1,0 +1,20 @@
+id: grp.series.chain-conditions-closure
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (subgroups, quotients and extensions).** Let $G$ be a group and $N \trianglelefteq G$.
+
+  1. *All subgroups.* If $G$ satisfies Max, then so do every subgroup of $G$ and the quotient $G/N$. If $N$ and $G/N$ satisfy Max, then so does $G$. The same three statements hold for Min.
+  2. *Normal subgroups.* If $G$ satisfies Max-n, then so does $G/N$. If the normal subgroups of $G$ that are contained in $N$ satisfy the ascending chain condition and $G/N$ satisfies Max-n, then $G$ satisfies Max-n; in particular this holds when $N$ and $G/N$ satisfy Max-n. The same statements hold for Min-n, with the descending chain condition.
+  3. *Subnormal subgroups.* If $G$ satisfies Max-sn, then so do every subnormal subgroup of $G$ and the quotient $G/N$. If $N$ and $G/N$ satisfy Max-sn, then so does $G$. The same three statements hold for Min-sn.
+  4. *What fails.* None of Max-n, Min-n, Max-sn, Min-sn passes to arbitrary subgroups, and Max-n and Min-n do not pass to normal subgroups.
+
+  Part 4 is proved by witnesses: [[grp.series.eg-chain-conditions-in-the-finitary-alternating-group]] for arbitrary subgroups, [[grp.series.false-max-n-passes-to-normal-subgroups]] for Max-n and a normal subgroup, and Exercise 16 for Min-n and a normal subgroup. The second sentence of part 2 asks less of $N$ than Max-n: only the normal subgroups of $G$ inside $N$ matter. The witness for part 4 shows that the difference is real, and it is that weaker hypothesis which proves that the witness itself satisfies Max-n.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 205
+  last: 214
+references:
+- grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+- grp.series.false-max-n-passes-to-normal-subgroups

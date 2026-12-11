@@ -1,0 +1,31 @@
+id: x.grp.homs.homomorphisms.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) If $f(a) = e$ then $g(f(a)) = g(e) = e$, by [[grp.homs.hom-preserves-structure]]. So $\ker f \subseteq \ker(g \circ f)$. In general $\ker(g \circ f) = \lbrace a : f(a) \in \ker g \rbrace$. If $g$ is injective then $\ker g = \lbrace e \rbrace$ by [[grp.homs.injective-iff-trivial-kernel]], and this set is $\ker f$.
+
+  (b) $g(f(a)) \in \operatorname{im} g$ for every $a$, which is the inclusion. If $f$ is surjective then every $h \in H$ is some $f(a)$, so every $g(h)$ is $(g \circ f)(a)$, which is the equality.
+
+  (c) If $g \circ f$ is injective then by (a) and [[grp.homs.injective-iff-trivial-kernel]], $\ker f \subseteq \ker(g \circ f) = \lbrace e \rbrace$, so $f$ is injective. If $g \circ f$ is surjective then $K = \operatorname{im}(g \circ f) \subseteq \operatorname{im} g$ by (b), so $g$ is surjective. (Both also hold for maps of sets, by the same reasoning about elements.)
+
+  (d) Let $f$ be the inclusion of $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in $S_3$ and $g$ the sign $S_3 \to \lbrace 1, -1 \rbrace$. Neither is trivial: $f$ sends $(1\,2\,3)$ to itself, and $g$ sends $(1\,2)$ to $-1$. Every element of $A_3$ is a $3$-cycle or $e$, and these are even, so $g \circ f$ sends everything to $1$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 597
+  last: 621
+solves: x.grp.homs.homomorphisms.10
+techniques: []
+references:
+- grp.homs.first-isomorphism
+- grp.homs.hom-preserves-structure
+- grp.homs.injective-iff-trivial-kernel
+- grp.permutations.sign
+annotations:
+  technique_note:
+  - None from the registry. Each part chases one element through the two maps.
+  related_uses:
+  - Part (d) is the first example of a sequence of homomorphisms in which the image of one is the kernel
+    of the next; exact sequences are taken up in the lesson on simple groups of this cluster, and the
+    sign itself in [[grp.permutations.sign]]. Part (c) is used when a map is shown to be an isomorphism
+    by composing it with its candidate inverse ([[grp.homs.first-isomorphism]]).

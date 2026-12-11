@@ -1,0 +1,37 @@
+id: x.grp.sylow.normalisers-and-inheritance.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Since $P \le N_G(P) \le H$, the subgroup $P$ has the full $p$-power order in $|H|$, so $P \in \operatorname{Syl}_p(H)$. Its normaliser in $H$ is $N_H(P) = H \cap N_G(P) = N_G(P)$. Apply the counting theorem ([[grp.sylow.counting]]) in $G$ and in $H$:
+
+  $$n_p(G) = [G : N_G(P)], \qquad n_p(H) = [H : N_H(P)] = [H : N_G(P)] .$$
+
+  By multiplicativity of the index, $[G : N_G(P)] = [G : H] \, [H : N_G(P)]$, that is,
+
+  $$n_p(G) = [G : H] \cdot n_p(H) .$$
+
+  Both $n_p(G)$ and $n_p(H)$ are $1$ modulo $p$. Reducing modulo $p$: $1 \equiv [G : H] \cdot 1$, so $[G : H] \equiv 1 \pmod p$.
+
+  For example, in $A_5$ with $p = 2$, $N(P)$ is a copy of $A_4$ (see [[grp.sylow.eg-self-normalising-or-not]]), and $[A_5 : A_4] = 5 \equiv 1 \pmod 2$; with $p = 5$, $N(P)$ has order $10$ and index $6 \equiv 1 \pmod 5$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 843
+  last: 866
+solves: x.grp.sylow.normalisers-and-inheritance.14
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.sylow.counting
+- grp.sylow.eg-self-normalising-or-not
+- grp.sylow.normaliser-self-normalising
+- tech.act-by-conjugation-on-subgroups
+- x.grp.sylow.normalisers-and-inheritance.07
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - Counting Sylow subgroups as the index of a normaliser is [[grp.sylow.counting]]; the subgroups $H$
+    here are the ones that [[grp.sylow.normaliser-self-normalising]] shows to be self-normalising, and
+    [[x.grp.sylow.normalisers-and-inheritance.07]] uses the same subgroups.

@@ -1,0 +1,37 @@
+id: grp.zoo.q8-subgroup-lattice.proof-list-by-order
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the subgroup list.**
+
+  *Idea.* Sort the possible subgroups by order. There is only one element of order $2$, so there is no room for a subgroup of order $4$ that is not cyclic.
+
+  By Lagrange's theorem ([[grp.cosets.lagrange]]) a subgroup $H$ of $Q_8$ has order $1$, $2$, $4$ or $8$. By item 2 of [[grp.zoo.q8-generators]], $-I$ is the only element of order $2$.
+
+  - *Order $1$ or $8$:* $\lbrace I \rbrace$ and $Q_8$.
+  - *Order $2$:* a group of order $2$ is $\lbrace I, t \rbrace$ with $t$ of order $2$, so $t = -I$.
+  - *Order $4$:* a group of order $4$ is cyclic or has three elements of order $2$ ([[grp.zoo.v4]]). The second is impossible here. So $H = \langle x \rangle$ with $x$ of order $4$, that is $x \in \lbrace \pm A, \pm B, \pm C \rbrace$. Since $\langle -X \rangle = \langle X^{-1} \rangle = \langle X \rangle$, there are three such subgroups, and $\langle X \rangle = \lbrace I, X, X^2, X^3 \rbrace = \lbrace I, X, -I, -X \rbrace$.
+
+  That is six subgroups. Every $x \ne I$ in $Q_8$ has $x = -I$ or $x^2 = -I$, so a subgroup containing some $x \ne I$ contains $-I$. Two distinct subgroups of order $4$ meet in a subgroup containing $-I$ that is not of order $4$, which is $\lbrace \pm I \rbrace$; they generate a subgroup strictly containing one of order $4$, which is $Q_8$ by Lagrange's theorem. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 253
+  last: 268
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
+legacy_target: grp.zoo.q8-subgroup-lattice
+references:
+- grp.cosets.lagrange
+- grp.zoo.q8-generators
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
+  packaging:
+  - 'Direct: a case split on the order.'

@@ -1,0 +1,43 @@
+id: x.grp.actions.n-factorial.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $N$ be the core of $H$. It is a normal subgroup of $G$ contained in $H$ ([[grp.actions.n-factorial]], part 1), and $H \ne G$ because its index is $p > 1$. As $G$ is simple, $N = \lbrace e \rbrace$. So $|G| = [G : N]$, and by part 2 of the theorem $|G|$ divides $p!$.
+
+  *$p^2$ does not divide $|G|$.* Write $p! = p \cdot (p-1)!$. The prime $p$ divides none of $1, 2, \dots, p-1$, so it does not divide their product $(p-1)!$. Hence $p^2$ does not divide $p!$, nor its divisor $|G|$.
+
+  *$p$ is the largest prime dividing $|G|$.* First, $p$ does divide $|G|$, since $|G| = [G : H]\,|H| = p\,|H|$. Next, let $q$ be any prime dividing $|G|$. Then $q$ divides $p! = 1 \cdot 2 \cdots p$, so $q$ divides one of the factors, and $q \le p$. $\blacksquare$
+
+  The statement includes the groups $C_p$, with $H$ trivial. For $A_5$, which has a subgroup of index $5$ (the even permutations fixing one point), it says that $5$ is the largest prime dividing $60$ and that $25$ does not divide $60$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 518
+  last: 537
+solves: x.grp.actions.n-factorial.05
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup
+    of a simple group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup
+    of a simple group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup
+    of a simple group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.n-factorial
+- grp.actions.simple-group-embeds-in-an
+- grp.sylow.no-simple-below-60
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple
+    group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - 'The same three steps prove [[grp.actions.simple-group-embeds-in-an]], which sharpens "divides $p!$"
+    to "divides $p!/2$" when $|G| > 2$. Read backwards, the exercise limits where to look for subgroups:
+    a simple group of order $168 = 2^3 \cdot 3 \cdot 7$ has no subgroup of index $2$ or $3$, and this
+    kind of restriction is used throughout [[grp.sylow.no-simple-below-60]].'

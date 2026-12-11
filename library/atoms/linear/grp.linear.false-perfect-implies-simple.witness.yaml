@@ -1,0 +1,15 @@
+id: grp.linear.false-perfect-implies-simple.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_5)$, of order $120$. It is perfect ([[grp.linear.sl-perfect]]) and has the normal subgroup $\lbrace I, -I \rbrace$. No witness is smaller: a perfect group that is neither trivial nor simple has order at least $120$ (Exercise 10). A second witness, without matrices, is $A_5 \times A_5$.
+
+  *The step that fails.* Perfectness says that $G$ has no normal subgroup $N \ne G$ with $G/N$ abelian. A normal subgroup with a quotient that is not abelian, such as the centre of $SL_2(\mathbb{F}_5)$ with quotient $PSL_2(\mathbb{F}_5)$, is not excluded.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 600
+  last: 608
+refutes: grp.linear.false-perfect-implies-simple
+references:
+- grp.linear.sl-perfect

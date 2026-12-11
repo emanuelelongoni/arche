@@ -1,0 +1,21 @@
+id: grp.order.inductive-properties-of-subgroups
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (properties that pass to unions of chains).** Let $G$ be a group and $\Phi$ a property of subgroups of $G$ that passes to unions of chains. Then every subgroup of $G$ with $\Phi$ lies in a subgroup maximal with respect to $\Phi$.
+
+  Each of the following properties passes to unions of chains, so the conclusion holds for it:
+
+  - (a) being abelian;
+  - (b) being a $p$-subgroup, for a prime $p$: every element has order a power of $p$;
+  - (c) not containing a given element $x$;
+  - (d) meeting a given subgroup $K$ only in $\lbrace e \rbrace$.
+
+  So every abelian subgroup lies in a maximal abelian subgroup, every $p$-subgroup in a maximal $p$-subgroup, every subgroup not containing $x$ in a subgroup maximal with respect to avoiding $x$, and every subgroup meeting $K$ only in $\lbrace e \rbrace$ in one maximal with that property. Being proper, cyclic, finite or finitely generated does not pass to unions of chains ([[grp.order.eg-families-not-closed-under-chain-unions]], Exercise 13).
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 193
+  last: 204
+references:
+- grp.order.eg-families-not-closed-under-chain-unions

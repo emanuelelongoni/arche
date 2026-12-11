@@ -1,0 +1,29 @@
+id: x.grp.extensions.split-extensions.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** C, G, A, E, D. Lines B and F do not belong.
+
+  C sets the scene. G is labelled "First" and proves the intersection is trivial. A begins "Next, it remains", so it follows G, and it states the equation $N(K \cap H) = NK \cap H$. E evaluates the right-hand side of that equation, and D concludes, referring back to G as "the trivial intersection found first".
+
+  Line B is false in general: a complement need not be normal (in $S_3$ the complement $\langle (1\,2) \rangle$ of $A_3$ is not), and the proof does not need it. Line F is false too: $H \cap K$ is a complement of $N$ in $H$, so it is isomorphic to $H/N$, not to $G/N$; and a subgroup of a group isomorphic to $G/N$ need not be isomorphic to $G/N$.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 485
+  last: 510
+solves: x.grp.extensions.split-extensions.08
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]].'
+references:
+- grp.cosets.dedekind-law
+- grp.products.complements-in-intermediate-and-quotient
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]].'
+  related_uses:
+  - The statement is half of [[grp.products.complements-in-intermediate-and-quotient]]; Dedekind's law
+    itself is [[grp.cosets.dedekind-law]], and Exercise 5(a) uses it to pass a complement to a quotient.
+    Exercise 5(d) shows that $N \le H$ cannot be dropped.

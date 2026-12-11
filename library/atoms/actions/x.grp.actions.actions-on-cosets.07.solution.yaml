@@ -1,0 +1,31 @@
+id: x.grp.actions.actions-on-cosets.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Orbits $\lbrace H \rbrace$ and $\lbrace (1\,3)H, (2\,3)H \rbrace$. Double cosets $H = \lbrace e, (1\,2) \rbrace$, of size $2$, and $H(1\,3)H = \lbrace (1\,3), (1\,2\,3), (2\,3), (1\,3\,2) \rbrace$, of size $4$. The divisibility is false: $4$ does not divide $6$.
+
+  *Orbits.* Label the cosets as in Case 1 of the pair, by the image of $3$: $H \leftrightarrow 3$, $(1\,3)H \leftrightarrow 1$, $(2\,3)H \leftrightarrow 2$. The element $(1\,2)$ acts on labels as $(1\,2)$ acts on points: it fixes $3$ and swaps $1$ and $2$. So $H$ has the two orbits listed.
+
+  *Double cosets.* By [[grp.actions.orbits-on-cosets-are-double-cosets]], the double cosets are the unions of the orbits: $HeH = H$ and $H(1\,3)H = (1\,3)H \cup (2\,3)H$. As a check of the size formula: $(1\,3)H(1\,3)^{-1} = \langle (2\,3) \rangle$ meets $H$ in $\lbrace e \rbrace$, so $|H(1\,3)H| = 2 \cdot 2 / 1 = 4$.
+
+  *Divisibility.* A double coset $HgK$ is a union of left cosets of $K$ and of right cosets of $H$, so its size is a multiple of $|K|$ and of $|H|$; but it need not divide $|G|$, as $4$ and $6$ show. The double cosets partition $G$ into pieces of unequal sizes, here $6 = 2 + 4$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 732
+  last: 751
+solves: x.grp.actions.actions-on-cosets.07
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.actions.orbits-on-cosets-are-double-cosets
+- grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+- grp.cosets.double-coset-size
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - The orbits of $H$ on its own cosets are the main tool of [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]].
+    The size formula is [[grp.cosets.double-coset-size]].

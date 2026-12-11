@@ -1,0 +1,47 @@
+id: x.grp.sylow.conjugacy-and-counting.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Write $|G| = p^n m$ with $p \nmid m$, so $|P| = p^n$ by [[grp.sylow.maximal-has-full-order]].
+
+  (a) Fix $x \in X$. The action of $G$ is transitive, so by [[grp.actions.orbit-stabiliser-finite-count]] $|G| = |X| \cdot |G_x| = p^k\,|G_x|$, hence $|G_x| = p^{n-k} m$; in particular $k \le n$. The stabiliser of $x$ in $P$ is $P \cap G_x$. It is a subgroup of $P$, so its order is a power of $p$; it is a subgroup of $G_x$, so its order divides $p^{n-k} m$. As $p \nmid m$, its order is at most $p^{n-k}$. By [[grp.actions.orbit-stabiliser-finite-count]] for the action of $P$,
+
+  $$|P \cdot x| = \frac{|P|}{|P \cap G_x|} \ge \frac{p^n}{p^{n-k}} = p^k = |X| .$$
+
+  The orbit $P \cdot x$ is a subset of $X$ with at least $|X|$ elements, so $P \cdot x = X$.
+
+  (b) $P$ is a group of order a power of $p$ acting on the finite set $X$, so the number of points fixed by $P$ is congruent to $|X|$ modulo $p$ ([[grp.actions.fixed-point-congruence]]), hence not $0$. Let $y$ be a fixed point; then $P \le G_y$. For any $x \in X$ choose $g$ with $x = g \cdot y$; then $G_x = gG_yg^{-1}$ ([[grp.actions.stabilisers-conjugate]]) contains $gPg^{-1}$, a Sylow $p$-subgroup of $G$ by (F2). $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 907
+  last: 931
+solves: x.grp.sylow.conjugacy-and-counting.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in
+    (a); [[tech.count-fixed-points-mod-p]] in (b).'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in
+    (a); [[tech.count-fixed-points-mod-p]] in (b).'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in
+    (a); [[tech.count-fixed-points-mod-p]] in (b).'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.sylow.containment
+- grp.sylow.maximal-has-full-order
+- grp.sylow.sylow-of-sn
+- tech.compare-sizes-to-force-equality
+- tech.count-fixed-points-mod-p
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in (a); [[tech.count-fixed-points-mod-p]]
+    in (b).'
+  related_uses:
+  - Part (a) for $G = S_{p^k}$ acting on $p^k$ points says that a Sylow $p$-subgroup of that symmetric
+    group is transitive, as the explicit description in [[grp.sylow.sylow-of-sn]] shows. Part (b) for
+    $X$ the set of cosets of a subgroup of index prime to $p$ is Proof B of [[grp.sylow.containment]].

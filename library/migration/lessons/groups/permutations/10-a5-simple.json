@@ -1,0 +1,313 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.permutations.a5-simple",
+    "title": "A_5 is simple",
+    "cluster": "grp.permutations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The main theorem says that A_5 satisfies this definition; every proof ends by comparing a normal subgroup with the trivial subgroup and with A_5."
+      },
+      {
+        "id": "grp.permutations.classes-of-a5",
+        "reason": "The class sizes 1, 15, 20, 12, 12 of A_5 are the input to Proof A, to the pair and to the table of sums; Exercise 18 uses that the 5-cycles form two classes. Proofs B and C do not use this theorem."
+      },
+      {
+        "id": "grp.permutations.eg-class-splitting-a4",
+        "reason": "The class sizes 1, 3, 4, 4 of A_4, with a 3-cycle and its inverse in different classes, are used in the pair, in the example on where the proofs stop for A_4, and in Exercises 3 and 6."
+      },
+      {
+        "id": "grp.permutations.normal-iff-union-of-classes",
+        "reason": "Proof A starts from the fact that a normal subgroup is a union of conjugacy classes; so do the false statement on S_5 and Exercises 2, 5 and 17."
+      },
+      {
+        "id": "grp.permutations.an-generated-by-3-cycles",
+        "reason": "The proof that a normal subgroup containing a 3-cycle is everything ends with the fact that the 3-cycles generate A_n."
+      },
+      {
+        "id": "grp.permutations.three-cycles-conjugate-in-an",
+        "reason": "The same proof uses that for n at least 5 any two 3-cycles are conjugate by an even permutation."
+      },
+      {
+        "id": "grp.permutations.smaller-generating-sets-of-an",
+        "reason": "Exercise 10 uses that the 3-cycles (1 2 3), (1 2 4), (1 2 5) generate A_5."
+      },
+      {
+        "id": "grp.permutations.conjugation-relabels",
+        "reason": "Every conjugate in the lesson is computed by applying the conjugator to the entries of each cycle; Proof B, the census of Klein four-groups and Exercises 1, 6, 10, 12 and 16 depend on it."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The classes of S_5 are its seven cycle types; used in the example on S_5, the false statement on S_5 and Exercise 2."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The census reads the order of each element of A_5 from its cycle type."
+      },
+      {
+        "id": "grp.permutations.eg-alternating-a5-by-type",
+        "reason": "The counts 1, 15, 20, 24 of the elements of A_5 by cycle type are used in the census and in Proof C."
+      },
+      {
+        "id": "grp.permutations.sign-of-a-cycle",
+        "reason": "Which cycle types are even (so which elements lie in A_5, and that every 3-cycle is even) is read from the sign of a cycle."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "A_5 is the group of even permutations of five points, of order 60 and index 2 in S_5."
+      },
+      {
+        "id": "grp.permutations.klein-four-in-s4",
+        "reason": "The census uses that the identity and the three double transpositions on four points form a subgroup."
+      },
+      {
+        "id": "grp.permutations.centraliser-of-n-cycle",
+        "reason": "Exercise 12 uses that only the powers of a 5-cycle commute with it in S_5."
+      },
+      {
+        "id": "grp.permutations.centre-of-sn",
+        "reason": "Exercise 15 uses that the centre of S_5 is trivial, and Exercise 13 that the centre of S_4 is."
+      },
+      {
+        "id": "grp.permutations.subgroup-half-even",
+        "reason": "Exercise 15 uses that a subgroup of S_5 lies in A_5 or has exactly half of its elements even."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The order of a subgroup divides 60; used in all three proofs of the main theorem and in most solutions."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The definition of a normal subgroup, in the form \"g x g^-1 lies in N for all g in G and x in N\", is used in Proofs B and C and throughout the exercises."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The first proof of the lemma on orders works in the quotient group G/N, whose order is the index of N."
+      },
+      {
+        "id": "grp.cosets.order-in-quotient",
+        "reason": "The first proof of the lemma uses that the order of the coset xN divides the order of x and divides the index of N."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The second proof of the lemma uses that HN is a subgroup when HN = NH, in particular when N is normal."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The second proof of the lemma uses |HN| = |H||N| / |H cap N|."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The second proof of the lemma uses [G:N] = [G:HN][HN:N]."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "The census uses that every non-identity element of a group of prime order generates it."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "Exercises 8 and 9 use that the centre is a normal subgroup and that a group equal to its centre is abelian; Proof C and Exercises 13 and 15 exclude a normal subgroup of order 2 because its non-identity element would be central."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "A subgroup of order 30 in A_5 would have index 2 and so be normal; used in the false statement on order 30 and in Exercises 7, 11, 12 and 16."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Exercise 12 finds the normalisers in A_5 of subgroups of orders 3, 4 and 5."
+      },
+      {
+        "id": "grp.cosets.conjugation-preserves-structure",
+        "reason": "Conjugation preserves orders and products; used for the conjugates of commutators in Exercises 9 and 18."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Orders of elements are used throughout; the lemma is a statement about the order of an element."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The census and Exercise 12 use that a group all of whose non-identity elements have order 2 is abelian."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Exercise 8 uses that in a cyclic group of order n = ab generated by x the power x^a has order b."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-s4",
+        "reason": "Exercise 13 compares what the counting leaves with the known normal subgroups of S_4 and of A_4; the false statement on S_5 recalls that the same arithmetic had to be followed by a subgroup test for S_4."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Exercises 3 and 7 use that the kernel of a homomorphism is a normal subgroup."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "Exercises 3 and 7 use that a homomorphism with trivial kernel is injective."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Part (d) of Exercise 3 uses the direct product of A_5 with itself; nothing on the default route depends on it."
+      }
+    ],
+    "techniques": [
+      "tech.build-normal-subgroups-from-classes",
+      "tech.commutate-to-shrink-support",
+      "tech.catch-one-generator-and-conjugate",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.work-in-a-quotient",
+      "tech.catch-elements-of-coprime-order",
+      "tech.count-elements-by-order",
+      "tech.conjugate-by-relabelling",
+      "tech.list-the-possible-kernels",
+      "tech.combine-all-conjugates",
+      "tech.reach-a-known-generating-set",
+      "tech.intersect-two-normal-subgroups",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.ask-what-the-proof-used"
+    ],
+    "connections": [
+      {
+        "from": "grp.permutations.a5-simple",
+        "rel": "uses",
+        "to": "grp.homs.simple-group",
+        "reason": "The statement is that the only normal subgroups of A_5 are the trivial subgroup and A_5, and that A_5 is not trivial."
+      },
+      {
+        "from": "grp.permutations.a5-simple",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.a4-not-simple",
+        "reason": "For A_4 the class sizes 1 and 3 add up to 4, a divisor of 12, and those two classes form the normal subgroup V; for A_5 no sum of class sizes containing the 1 is a divisor of 60 other than 1 and 60."
+      },
+      {
+        "from": "grp.permutations.an-simple",
+        "rel": "generalises",
+        "to": "grp.permutations.a5-simple",
+        "reason": "A_n is simple for every n at least 5; the case n = 5 proved here is the base of the proofs by induction."
+      },
+      {
+        "from": "grp.permutations.a5-simple",
+        "rel": "illuminates",
+        "to": "grp.sylow.simple-of-order-60",
+        "reason": "Proof C uses only the numbers of elements of orders 2, 3 and 5 and the trivial centre, which is the kind of information the Sylow theorems give about an unknown group of order 60."
+      },
+      {
+        "from": "grp.permutations.a5-simple",
+        "rel": "illuminates",
+        "to": "grp.sylow.no-simple-below-60",
+        "reason": "A_5 is a simple group of order 60 that is not abelian, so 60 is attained as the order of such a group; that no smaller order is attained is the other statement."
+      },
+      {
+        "from": "grp.permutations.a5-simple",
+        "rel": "same-idea-as",
+        "to": "grp.linear.psl-simple",
+        "reason": "Proof B and the standard proof for the projective special linear groups have the same two steps, a commutator that turns an arbitrary non-identity element of a normal subgroup into an element of one generating conjugacy class (a 3-cycle, a transvection), and then the whole class by normality."
+      },
+      {
+        "from": "grp.permutations.orders-in-a-quotient",
+        "rel": "uses",
+        "to": "grp.cosets.order-in-quotient",
+        "reason": "The order of the coset xN divides the order of x and the index of N, which are coprime."
+      },
+      {
+        "from": "grp.permutations.orders-in-a-quotient",
+        "rel": "illuminates",
+        "to": "grp.sylow.normal-iff-unique",
+        "reason": "A normal Sylow p-subgroup has index prime to p, so by the lemma it contains every element of p-power order and hence every Sylow p-subgroup."
+      },
+      {
+        "from": "grp.permutations.normal-subgroup-containing-a-3-cycle",
+        "rel": "uses",
+        "to": "grp.permutations.three-cycles-conjugate-in-an",
+        "reason": "One 3-cycle in a normal subgroup of A_n gives all of them because any two are conjugate by an even permutation when n is at least 5."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/a5_simple.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 3,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 121,
+      "last": 127,
+      "text": "# $A_5$ is simple\n\nThroughout, $A_5$ is the group of the $60$ even permutations of the points $1, 2, 3, 4, 5$ ([[grp.permutations.alternating-group]]), and $e$ is the identity. Permutations compose from right to left. A *double transposition* is a product of two disjoint transpositions, such as $(1\\,2)(3\\,4)$. The elements of $A_5$ are the identity, the $15$ double transpositions, the $20$ three-cycles and the $24$ five-cycles ([[grp.permutations.eg-alternating-a5-by-type]]). A group is *simple* if it is not trivial and its only normal subgroups are $\\lbrace e \\rbrace$ and itself ([[grp.homs.simple-group]]).\n\n## Two cases first"
+    },
+    {
+      "first": 160,
+      "last": 161,
+      "text": "## Statements"
+    },
+    {
+      "first": 186,
+      "last": 187,
+      "text": "## Proofs"
+    },
+    {
+      "first": 348,
+      "last": 349,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 489,
+      "last": 490,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1055,
+      "last": 1120,
+      "text": "## Techniques in this lesson\n\n**[[tech.build-normal-subgroups-from-classes]]: list the class sizes; a normal subgroup is a union of classes containing $\\lbrace e \\rbrace$, of a size dividing the order.** Used in the pair, in Proof A of the theorem and its table, in the false statement about $S_5$, and in Exercises 2, 5 and 17. Where else: the normal subgroups of $S_4$ and of $A_4$ ([[grp.permutations.normal-subgroups-of-s4]]); one proof that $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]); the data sheets [[grp.zoo.s4]] and [[grp.zoo.a4]]. The arithmetic gives candidates only, and each must be tested for being a subgroup.\n\n**[[tech.commutate-to-shrink-support]]: from $x \\ne e$ in a normal subgroup form $g x g^{-1} x^{-1}$, with $g$ chosen so that most of $x$ cancels.** Used in Proof B, in the two examples that produce a $3$-cycle, and in Exercises 4 and 17. Where else: [[grp.permutations.commutator-shrinks-support]] and all three proofs of [[grp.permutations.an-simple]]; with matrices, [[grp.linear.psl-simple]].\n\n**[[tech.catch-one-generator-and-conjugate]]: a normal subgroup that contains one element of a conjugacy class that generates the group is the whole group.** Used in the lemma on $3$-cycles, at the end of Proof B and in the example on $S_5$. Where else: [[grp.permutations.an-simple]], [[grp.permutations.normal-subgroups-of-sn]], and with transvections [[grp.linear.psl-simple]] and [[grp.linear.iwasawa]].\n\n**[[tech.squeeze-by-coprime-divisibility]] and [[tech.work-in-a-quotient]]: a number that divides two coprime numbers is $1$; pass to $G/N$ to find such a number.** Used in the two proofs of the lemma on orders: the order of $xN$, or the index $[\\langle x \\rangle N : N]$, divides the order of $x$ and the index of $N$. Where else for the squeeze: [[grp.products.crt]], [[grp.sylow.order-pq]], [[grp.foundations.commuting-coprime-orders]]. Where else for the quotient: [[grp.cosets.quotient-by-centre-cyclic]], [[grp.pgroups.order-p-squared]].\n\n**[[tech.catch-elements-of-coprime-order]] (proposed in this cluster's `proposals.yaml`): a normal subgroup whose index is not divisible by $p$ contains every element of $p$-power order; count those elements to bound the subgroup from below.** This is the lemma [[grp.permutations.orders-in-a-quotient]] used as a habit. Used in Proof C and in Exercises 13, 14, 17 and 19. Where else: [[grp.sylow.normal-iff-unique]]; [[grp.homs.normal-hall-characteristic]]; the proof by squares of [[grp.permutations.a4-no-subgroup-of-order-6]] is the case of index $2$.\n\n**[[tech.count-elements-by-order]]: sort the elements of a finite group by their order.** Used in the census, where the elements of order $p$ are shared out among the subgroups of order $p$, and to supply the numbers for Proof C and Exercise 13. Where else: [[grp.foundations.cyclic-by-counting]], [[grp.abelian.finite-structure]], and the element counts of [[grp.sylow.no-simple-below-60]].\n\n**[[tech.conjugate-by-relabelling]]: conjugate a permutation by applying the conjugator to its entries.** Used in every computation of the lesson; tagged in Exercises 1, 10, 12 and 16. Where else: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.class-splitting-in-an]], [[grp.permutations.aut-of-sn]].\n\n**[[tech.list-the-possible-kernels]]: the kernel of a homomorphism out of a simple group is trivial or everything.** Used in Exercises 3(b) and 7(b). Where else: [[grp.homs.simple-group]], [[grp.permutations.small-index-in-an]], [[grp.sylow.simple-of-order-60]].\n\n**[[tech.combine-all-conjugates]]: the subgroup generated by a set closed under conjugation is normal.** Used in Exercise 9. Where else: [[grp.cosets.normal-closure]], [[grp.cosets.core]], [[grp.series.minimal-normal-subgroup]].\n\n**[[tech.reach-a-known-generating-set]]: show that a set generates by building from it a set already known to generate.** Used in Exercise 10. Where else: [[grp.permutations.generators-of-sn]], [[grp.permutations.an-generated-by-3-cycles]].\n\n**[[tech.intersect-two-normal-subgroups]] (proposed in this cluster's `proposals.yaml`): intersect with a normal subgroup and count.** Used in Exercise 15. Where else: [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.a4-no-subgroup-of-order-6]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across conjugation instead of proving it again.** Used in Exercise 18, where one commutator of each cycle type gives all of them. Where else: [[grp.permutations.sym-depends-only-on-cardinality]], [[grp.cosets.conjugate-subgroup]].\n\n**[[tech.ask-what-the-proof-used]]: reread a proof and mark where each hypothesis is used.** Used in the comparison of the two proofs of the lemma (normality is used only to make $\\langle x \\rangle N$ a subgroup), in the example on where the proofs stop for $A_4$, and in Exercise 17. Where else: [[grp.actions.orbit-stabiliser]], [[grp.linear.iwasawa]].\n\nExercises 6, 8 and 11 use none of these techniques, and Exercise 16 uses only relabelling beyond its own idea; each says so in its solution.\n\n## Connections\n\n- **What the theorem uses.** The definition of a simple group ([[grp.homs.simple-group]]) and, according to the proof: the class sizes of $A_5$ ([[grp.permutations.classes-of-a5]]) with [[grp.permutations.normal-iff-union-of-classes]]; or conjugation by relabelling with the facts that the $3$-cycles of $A_5$ are conjugate and generate ([[grp.permutations.three-cycles-conjugate-in-an]], [[grp.permutations.an-generated-by-3-cycles]]); or the numbers of elements of each order with the lemma on orders, which rests on [[grp.cosets.order-in-quotient]].\n- **What it contrasts with.** $A_4$ is not simple ([[grp.permutations.a4-not-simple]]): its classes of sizes $1$ and $3$ form the normal subgroup $V$. The example on where the proofs stop for $A_4$ locates the difference in each proof. $S_5$ is not simple either, and its normal subgroups are $\\lbrace e \\rbrace$, $A_5$, $S_5$.\n- **What generalises it.** $A_n$ is simple for every $n \\ge 5$ ([[grp.permutations.an-simple]]); the case $n = 5$ proved here is the base of the proofs by induction, and Proof B is the model for the direct proofs. The lemma [[grp.permutations.normal-subgroup-containing-a-3-cycle]] is stated here for all $n \\ge 5$ so that it can be used there.\n- **What it illuminates.** Proof C shows that the counts of elements of orders $2$, $3$, $5$ and the trivial centre already force simplicity, which is the kind of information Sylow's theorems give about an unknown group of order $60$; that every simple group of order $60$ is isomorphic to $A_5$ is [[grp.sylow.simple-of-order-60]]. $A_5$ shows that $60$ is the order of a simple group that is not abelian; that no smaller order is, is [[grp.sylow.no-simple-below-60]]. The lemma on orders, applied to a normal Sylow $p$-subgroup, shows that it contains every element of $p$-power order ([[grp.sylow.normal-iff-unique]]).\n- **What it is the same idea as.** Proof B has the two steps of the standard proof that the projective special linear groups are simple ([[grp.linear.psl-simple]]): shrink an arbitrary element of a normal subgroup to an element of one generating class, then take the whole class.\n- **What uses it.** The normal subgroups of $S_5$ (Exercise 15) and of $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]); the absence of subgroups of small index ([[grp.permutations.small-index-in-an]]); the fact that $S_5$ is not solvable ([[grp.solvable.sn-not-solvable]]). The census is used again in [[grp.permutations.subgroups-of-a5]] and in a fourth proof of simplicity, [[grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive]].\n- **What it is easily confused with.** A simple group may have many subgroups; simplicity restricts normal subgroups only. The lemma on orders has its condition on the index of $N$, not on the order of $N$, and needs $N$ normal. Arithmetic of class sizes proves simplicity only when it leaves no candidate. Each of these is a false statement above with a witness.\n\nNo connection was looked for outside group theory. The description of $A_5$ as the rotation group of the icosahedron is mentioned in Exercise 11 and belongs to [[grp.linear.finite-subgroups-of-so3]]; this lesson does not use it.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review re-derived the three simplicity arguments and checked the census, normaliser arguments and exercise solutions. [SageMath checks](../../audit/cas/sage/permutations-10.py) recompute class and subgroup sizes, permutations and normalisers, and enumerate all commutators in $A_5$.\n\n- Counting the five-cycles as a single block requires an argument. The comparison now points to the proof that a normal subgroup meeting either class meets both.\n- The constructive proof uses a three-cycle directly when the chosen element already has order three. The two-factor commutator construction applies to the other cycle types.\n- Exercise 13 now identifies the particular quotient bound whose survivors it asks for. The stated element orders and general group theory also exclude a normal subgroup of order two, since its central involution would give an element of order six.\n\n**Script.** `checks/a5_simple.py` is plain Python and builds $S_5$, $A_5$, $S_4$, $A_4$, $A_6$ and $A_7$ as sets of tuples. For the units marked `script` it asserts every concrete claim:\n\n- the pair: the classes of $A_4$ and of $A_5$, the totals, which totals divide the order, and that $V$ is a subgroup made of two classes;\n- the theorem: by listing all $59$ subgroups of $A_5$ and testing each for normality, that the only normal ones have orders $1$ and $60$;\n- Proof A and the table of sums: all sixteen rows, the twelve totals, the divisors of $60$, and that a five-cycle and its square lie in different classes;\n- Proof B: both products, for all $120$ labellings $a, b, c, d, f$ of the five points;\n- Proof C: the three cases for each divisor $m$ of $60$, the centre of $A_5$, and the conjugator $(b\\,u\\,v)$ for each element other than $e$;\n- the census and its example: the numbers of elements of each order, the $6$, $10$ and $5$ subgroups, the five groups $V_i$ as written, the six generators of the subgroups of order $5$, pairwise trivial intersections, and that commuting double transpositions fix the same point;\n- the examples: each product and conjugate; for $A_4$ the counting and the fact that conjugates of a double transposition stay in $V$; for $S_5$ the squares of the odd elements and, by testing every union of classes, the normal subgroups;\n- the false statements: the seven subgroups of the given orders with the generators given; the list of orders of subgroups of $A_5$; the Klein four-group; the witness in $S_3$; the five candidate unions in $S_5$ and the two products that leave them;\n- Exercises 1, 2, 3, 6, 9, 10, 11, 12, 13, 15, 16 and 18: the stated answers (for Exercise 3(d), that $A_5 \\times \\lbrace e \\rbrace$ is closed under conjugation by a generating pair of each factor), and for Exercise 16 each product in Step 2 for all labellings, the group $L$, and that every subgroup of order $12$ fixes a point.\n\n**Instances only, which do not earn the mark `script`.** The lemma on orders is asserted for every normal subgroup of $S_3$, $S_4$, $A_4$ and $A_5$; the lemma on $3$-cycles for $n = 3, 4, 5$; Exercise 14(c) for $S_3$, $S_4$ and $A_4$. For Exercise 17 the script asserts the class sizes of $A_6$ and $A_7$, the sums, the numbers of elements of each order in $A_6$, the list of orders that the counting leaves, every list of sums written in the solution, and the commutators for the two new cycle types; these computations check instances of the argument. For Exercise 7 it asserts only that $A_5$ has no subgroup of order $30$, and for Exercise 19 only the arithmetic. Exercises 4, 5 and 8 have no concrete claims beyond those of the proofs.\n\n**Not checked by the script.** Every proof as an argument; in particular the general statements [[grp.permutations.orders-in-a-quotient]] and [[grp.permutations.normal-subgroup-containing-a-3-cycle]], the reasoning of Exercise 16 (the script confirms its conclusion and each computation, not the logic), the remark in Exercise 18 attributed to Ore, and the remarks under \"Where else\"."
+    }
+  ],
+  "units": [
+    "grp.permutations.pair-a5-class-sums-in-a4-and-a5",
+    "grp.permutations.a5-simple",
+    "grp.permutations.normal-subgroup-containing-a-3-cycle",
+    "grp.permutations.orders-in-a-quotient",
+    "grp.permutations.a5-census",
+    "grp.permutations.normal-subgroup-containing-a-3-cycle.proof-conjugate-then-generate",
+    "grp.permutations.orders-in-a-quotient.proof-the-order-of-the-image-divides-both",
+    "grp.permutations.orders-in-a-quotient.proof-count-the-cosets-inside-the-product",
+    "grp.permutations.a5-census.proof-count-by-cycle-type-and-share-out",
+    "grp.permutations.a5-simple.proof-add-up-class-sizes",
+    "grp.permutations.a5-simple.proof-force-a-3-cycle",
+    "grp.permutations.a5-simple.proof-orders-in-the-quotient",
+    "grp.permutations.eg-a5-table-of-class-sums",
+    "grp.permutations.eg-a5-three-cycle-from-a-double-transposition",
+    "grp.permutations.eg-a5-three-cycle-from-a-5-cycle",
+    "grp.permutations.eg-a5-census-of-subgroups",
+    "grp.permutations.eg-a5-where-the-proofs-stop-for-a4",
+    "grp.permutations.eg-a5-s5-is-not-simple",
+    "grp.permutations.false-simple-means-no-proper-subgroups",
+    "grp.permutations.false-a5-has-a-subgroup-of-order-30",
+    "grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p",
+    "grp.permutations.false-coprime-order-lies-in-any-subgroup",
+    "grp.permutations.false-class-arithmetic-proves-s5",
+    "x.grp.permutations.a5-simple.01",
+    "x.grp.permutations.a5-simple.02",
+    "x.grp.permutations.a5-simple.03",
+    "x.grp.permutations.a5-simple.04",
+    "x.grp.permutations.a5-simple.05",
+    "x.grp.permutations.a5-simple.06",
+    "x.grp.permutations.a5-simple.07",
+    "x.grp.permutations.a5-simple.08",
+    "x.grp.permutations.a5-simple.09",
+    "x.grp.permutations.a5-simple.10",
+    "x.grp.permutations.a5-simple.11",
+    "x.grp.permutations.a5-simple.12",
+    "x.grp.permutations.a5-simple.13",
+    "x.grp.permutations.a5-simple.14",
+    "x.grp.permutations.a5-simple.15",
+    "x.grp.permutations.a5-simple.16",
+    "x.grp.permutations.a5-simple.17",
+    "x.grp.permutations.a5-simple.18",
+    "x.grp.permutations.a5-simple.19"
+  ]
+}

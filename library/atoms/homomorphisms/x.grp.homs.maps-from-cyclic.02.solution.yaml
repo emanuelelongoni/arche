@@ -1,0 +1,35 @@
+id: x.grp.homs.maps-from-cyclic.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *A homomorphism.* For integers $m, n$, $b^{m+n} = b^m b^n$ by the laws of exponents ([[grp.foundations.laws-of-exponents]]). So $\beta(n) = b^n$ satisfies $\beta(m + n) = \beta(m)\beta(n)$, and $\beta(1) = b$.
+
+  *The only one.* Let $\varphi \colon \mathbb{Z} \to G$ be a homomorphism with $\varphi(1) = b$. Then $\varphi(0) = e$, since $\varphi(0) = \varphi(0 + 0) = \varphi(0)\varphi(0)$ and cancellation gives $\varphi(0) = e$. By induction on $n \ge 0$, $\varphi(n + 1) = \varphi(n)\varphi(1) = b^n b = b^{n+1}$. For $n > 0$, $\varphi(-n)\varphi(n) = \varphi(0) = e$, so $\varphi(-n) = (b^n)^{-1} = b^{-n}$. So $\varphi(n) = b^n$ for all $n$.
+
+  *All of them.* A homomorphism $\varphi$ is the one attached to $b = \varphi(1)$, by the previous paragraph, and to no other $b$, since different $b$ give different values at $1$.
+
+  *An infinite cyclic group.* If $a$ has infinite order, the powers $a^n$ are distinct ([[grp.foundations.distinct-powers]]), so $n \mapsto a^n$ is a bijection from $\mathbb{Z}$ onto $\langle a \rangle$, and it is a homomorphism by the first paragraph; call it $\alpha$. Its inverse $\alpha^{-1}$ is also a homomorphism: if $x = a^m$ and $y = a^n$ then $xy = a^{m+n}$, so $\alpha^{-1}(xy) = m + n$. The homomorphisms $\langle a \rangle \to G$ are then exactly the composites $\varphi \circ \alpha^{-1}$ with $\varphi \colon \mathbb{Z} \to G$, and so, for each $b \in G$, there is exactly one sending $a$ to $b$, namely $a^n \mapsto b^n$; and every homomorphism $\langle a \rangle \to G$ is of this form for exactly one $b$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 381
+  last: 400
+solves: x.grp.homs.maps-from-cyclic.02
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.distinct-powers
+- grp.foundations.laws-of-exponents
+- grp.free.free-group
+- grp.homs.homs-from-cyclic
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.homs.homs-from-cyclic]], part 1; the universal property of the free group ([[grp.free.free-group]]),
+    of which $\mathbb{Z}$ is the case of one generator; [[grp.foundations.cyclic-classification]], where
+    $n \mapsto a^n$ is the map that identifies a cyclic group with $\mathbb{Z}$ or with a quotient of
+    it.'

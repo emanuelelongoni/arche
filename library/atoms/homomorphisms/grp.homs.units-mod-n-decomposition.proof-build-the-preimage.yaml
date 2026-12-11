@@ -1,0 +1,31 @@
+id: grp.homs.units-mod-n-decomposition.proof-build-the-preimage
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of surjectivity: write down the preimage.**
+
+  *Idea.* Build, for each $i$, an integer that is $1$ modulo $m_i$ and $0$ modulo every other $m_j$; then any list of residues is a combination of these.
+
+  Well-definedness, the homomorphism property and injectivity are as in Proof A. Let $M_i = n / m_i$, the product of the $m_j$ with $j \ne i$. A prime dividing $M_i$ divides some $m_j$ with $j \ne i$, and $m_j$ is coprime to $m_i$; so $\gcd(M_i, m_i) = 1$. By Bezout choose integers $t_i, s_i$ with $t_i M_i + s_i m_i = 1$, and put $E_i = t_i M_i$. Then $E_i \equiv 1 \pmod{m_i}$, and $E_i \equiv 0 \pmod{m_j}$ for $j \ne i$, because $m_j$ divides $M_i$. Given units $[u_1], \dots, [u_r]$, put
+
+  $$x = u_1 E_1 + u_2 E_2 + \dots + u_r E_r .$$
+
+  Modulo $m_j$ every term with $i \ne j$ vanishes and $u_j E_j \equiv u_j$, so $x \equiv u_j \pmod{m_j}$ for each $j$. As in Proof A, $x$ is then coprime to $n$ and $\rho([x]_n) = ([u_1], \dots, [u_r])$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 248
+  last: 263
+cited_uses:
+- atom: grp.homs.units-mod-n-decomposition.proof-injective-then-count
+  citation: Facts (i) and (ii) of [[grp.homs.units-mod-n-decomposition.proof-injective-then-count]], Bezout's
+    identity.
+legacy_target: grp.homs.units-mod-n-decomposition
+references:
+- grp.homs.units-mod-n-decomposition.proof-injective-then-count
+annotations:
+  uses_note:
+  - Facts (i) and (ii) of [[grp.homs.units-mod-n-decomposition.proof-injective-then-count]], Bezout's
+    identity.
+  packaging:
+  - 'Direct: an explicit preimage.'

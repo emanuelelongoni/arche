@@ -1,0 +1,27 @@
+id: grp.linear.eg-heisenberg-over-f2-is-d4
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($H(\mathbb{F}_2) = U_3(\mathbb{F}_2)$ as the symmetries of a square).** A matrix of $U_3(\mathbb{F}_2)$ carries a column with last entry $1$ to another such column, so $H(\mathbb{F}_2)$ permutes the four vectors $(x, y, 1)$ with $x, y \in \mathbb{F}_2$. Write the point $(x, y, 1)$ as $xy$. Multiplying out,
+
+  $$(a, b, c) \cdot (x, y, 1) = (x + ay + c,\ y + b,\ 1) .$$
+
+  This action is faithful: if $(a, b, c)$ fixes all four points then $y + b = y$ gives $b = 0$, the point $00$ gives $c = 0$, and the point $01$ gives $a = 0$. The element $r = (1, 1, 0)$ sends $(x, y) \mapsto (x + y, y + 1)$, which is the $4$-cycle
+
+  $$00 \to 01 \to 10 \to 11 \to 00 .$$
+
+  Draw a square with corners $00, 01, 10, 11$ in this cyclic order. Each of the eight elements carries two adjacent corners to two adjacent corners. For $r$ this holds because it moves each corner one step along the cycle. The element $s = (1, 0, 0)$ sends $(x, y) \mapsto (x + y, y)$: it fixes $00$ and $10$ and swaps $01 \leftrightarrow 11$, and the four sides $\lbrace 00, 01 \rbrace$, $\lbrace 01, 10 \rbrace$, $\lbrace 10, 11 \rbrace$, $\lbrace 11, 00 \rbrace$ go to $\lbrace 00, 11 \rbrace$, $\lbrace 11, 10 \rbrace$, $\lbrace 10, 01 \rbrace$, $\lbrace 01, 00 \rbrace$, which are sides again. Every element is a product of $r$ and $s$ (Proof A of [[grp.linear.heisenberg-over-prime-fields]]), and a product of maps that keep adjacent corners adjacent does the same. So each element is a symmetry of the square, and since there are eight symmetries of a square and the action is faithful, $H(\mathbb{F}_2)$ is the whole symmetry group of the square, which is $D_4$. Which matrix is which symmetry:
+
+  - *Rotations*, the powers of $r$: $(0, 0, 0)$; $r = (1, 1, 0)$ and $r^3 = (1, 1, 1)$, the two quarter turns, the elements of order $4$; $r^2 = (0, 0, 1)$, the half turn, which sends $(x, y) \mapsto (x + 1, y)$ and so swaps the opposite corners $00 \leftrightarrow 10$ and $01 \leftrightarrow 11$. The half turn is the only non-identity central element: $Z(H(\mathbb{F}_2)) = \lbrace (0, 0, c) \rbrace$.
+  - *Reflections in diagonals*: $(1, 0, 0)$, which fixes $00$ and $10$ and swaps $01 \leftrightarrow 11$; and $(1, 0, 1)$, which fixes $01$ and $11$ and swaps $00 \leftrightarrow 10$.
+  - *Reflections in lines through midpoints of sides*: $(0, 1, 0)$, which swaps $00 \leftrightarrow 01$ and $10 \leftrightarrow 11$; and $(0, 1, 1)$, which swaps $00 \leftrightarrow 11$ and $01 \leftrightarrow 10$. Neither fixes a corner.
+
+  The five elements of order $2$ of [[grp.linear.heisenberg-over-prime-fields]] are the half turn and the four reflections. The four points are the affine plane over $\mathbb{F}_2$, and $H(\mathbb{F}_2)$ acts on it by affine maps; for the affine group itself see [[grp.linear.affine-group]].
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 525
+  last: 541
+references:
+- grp.linear.affine-group
+- grp.linear.heisenberg-over-prime-fields

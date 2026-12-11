@@ -1,0 +1,30 @@
+id: x.grp.homs.maps-from-cyclic.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $L = 2\mathbb{Z}$, $K = \mathbb{Z}/2$, $\theta(2k) = k + 2\mathbb{Z}$. (b) $G = C_4 = \langle c \rangle$, $L = \lbrace e, c^2 \rbrace$, $K = C_2 = \lbrace e, t \rbrace$, $\theta(c^2) = t$.
+
+  (a) $\theta$ is a homomorphism: $\theta(2k + 2l) = (k + l) + 2\mathbb{Z} = \theta(2k) + \theta(2l)$. A homomorphism $F \colon \mathbb{Z} \to \mathbb{Z}/2$ has $F(2) = F(1) + F(1)$, which is $0$ in $\mathbb{Z}/2$ whichever of the two values $F(1)$ takes. But $\theta(2) = 1 + 2\mathbb{Z} \ne 0$. So no $F$ extends $\theta$.
+
+  (b) $\theta$ is a homomorphism: it is the unique bijection between two groups of order $2$ sending identity to identity, and $\theta(c^2 c^2) = \theta(e) = e = t^2$. A homomorphism $F \colon C_4 \to C_2$ has $F(c^2) = F(c)^2 = e$, since both elements of $C_2$ square to $e$. But $\theta(c^2) = t$. So no $F$ extends $\theta$.
+
+  In both, the generator of $L$ is a square (or a double) of an element of $G$, and its image under $\theta$ is not a square (or double) in $K$; a homomorphism keeps squares squares.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 494
+  last: 513
+solves: x.grp.homs.maps-from-cyclic.07
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.homs.false-hom-extends-from-subgroup
+- tech.extend-a-homomorphism-one-element-at-a-time
+annotations:
+  technique_note:
+  - None from the registry. The solution finds an equation that the generator of $L$ satisfies in $G$
+    (it is a double, or a square) and that its prescribed image fails in $K$, and uses that a homomorphism
+    keeps such equations.
+  related_uses:
+  - '[[grp.homs.false-hom-extends-from-subgroup]]; [[tech.extend-a-homomorphism-one-element-at-a-time]],
+    where extension does succeed because the target is divisible; [[grp.abelian.divisible-group]].'

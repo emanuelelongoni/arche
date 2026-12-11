@@ -1,0 +1,294 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.cosets.normal-subgroups",
+    "title": "Normal subgroups and their equivalent descriptions",
+    "cluster": "grp.cosets",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "The solution of Exercise 17 checks that a kernel is a subgroup; the false statement on the test without inverses and Exercise 14 check that the permutations of Z fixing every negative integer form a subgroup."
+      },
+      {
+        "id": "grp.foundations.generated-subgroup",
+        "reason": "The test on generators is stated for N = ⟨S⟩ and G = ⟨T⟩; Proof A (finite-order case) and Proof B write elements of a generated subgroup as products of generators and their inverses."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solutions of Exercises 13(a) and 18 use that the subgroups of the rotation group ⟨r⟩ of D_n are the subgroups ⟨r^d⟩."
+      },
+      {
+        "id": "grp.foundations.general-linear-group",
+        "reason": "The examples of SL_n and of the upper triangular matrices, and Exercise 9, work in GL_n over a field."
+      },
+      {
+        "id": "grp.cosets.set-product",
+        "reason": "Condition 7 of the definition, the pair, the example in S_3 and Exercise 16 multiply cosets as subsets."
+      },
+      {
+        "id": "grp.cosets.set-product-laws",
+        "reason": "The steps 1 ⇒ 3 and 3 ⇒ 7 of the proof of the equivalences, and line B of Exercise 5, regroup set products and use HH = H."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The step 4 ⇒ 3 of the proof of the equivalences, and Exercise 11(a), use that two right cosets with a common element are equal."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "The step 4 ⇒ 3 and Exercise 5 decide Hk = Hg by whether g lies in Hk; Exercise 17(b) rewrites gxN = xN as x^{-1} g x ∈ N."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Part 3 of the theorem on classes says that the order of a normal subgroup of a finite group divides the order of the group; the solutions of Exercises 12 and 20 use Lagrange's theorem in a subgroup."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Proof A of the test on generators, in the case where N has finite index, and the solution of Exercise 20 use the tower law."
+      },
+      {
+        "id": "grp.cosets.prime-index-maximal",
+        "reason": "The solution of Exercise 18 uses that a subgroup of index 2 in D_n is maximal."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The solutions of Exercises 12, 16 and 20 count a product set HK as |H||K|/|H ∩ K|."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The solution of Exercise 20 uses that NK is a subgroup when NK = KN."
+      },
+      {
+        "id": "grp.cosets.conjugate",
+        "reason": "Condition 5 of the definition, the theorem on classes, the example of S_4 and the witness in D_6 are about conjugacy classes."
+      },
+      {
+        "id": "grp.cosets.conjugate-subset",
+        "reason": "The conjugate g S g^{-1} of a subset is used throughout, starting with condition 1 of the definition."
+      },
+      {
+        "id": "grp.cosets.conjugation-preserves-structure",
+        "reason": "The proofs and Exercises 4 and 10 use that x ↦ g x g^{-1} preserves products, inverses, powers and orders, and that conjugating by g and then by h is conjugating by hg."
+      },
+      {
+        "id": "grp.cosets.conjugate-of-coset",
+        "reason": "The answer to the pair writes the left coset rH as the right coset (r H r^{-1}) r."
+      },
+      {
+        "id": "grp.cosets.conjugate-subgroup",
+        "reason": "The theorem on subgroups without rivals, Proof A of the test on generators (finite N or finite index), the remark after the proof of the equivalences and Exercise 14(b) use that g H g^{-1} is a subgroup of the same order and index as H."
+      },
+      {
+        "id": "grp.cosets.conjugation-respects-meets-and-joins",
+        "reason": "Proof A of the test on generators and the solution of Exercise 10 use g⟨S⟩g^{-1} = ⟨g S g^{-1}⟩."
+      },
+      {
+        "id": "grp.cosets.class-of-central-element",
+        "reason": "The proof that subgroups of central elements are normal, and the solution of Exercise 19, use that an element is alone in its class exactly when it is central."
+      },
+      {
+        "id": "grp.cosets.eg-classes-of-small-groups",
+        "reason": "The solutions of Exercises 1 and 2 and the false statement on Q_8 read off the conjugacy classes of S_3, D_4 and Q_8 from this example."
+      },
+      {
+        "id": "grp.cosets.eg-classes-of-dn",
+        "reason": "The solution of Exercise 18 and the witness in D_6 use the rules for conjugating rotations and reflections of D_n."
+      },
+      {
+        "id": "grp.cosets.eg-conjugate-subgroups-s3-d4",
+        "reason": "The example of a point stabiliser in S_4 that is not normal uses that conjugation by σ carries the stabiliser of i to the stabiliser of σ(i)."
+      },
+      {
+        "id": "grp.cosets.eg-affine-group-of-q",
+        "reason": "The example of the translations, the false statements on one-sided containment and on the test without inverses, and Exercise 15 use the maps q ↦ 2q and q ↦ q + 1 of this example."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "The claim that no group of order less than 6 witnesses the false statement on non-normal subgroups uses that groups of prime order are cyclic."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The minimality claims of the false statements on non-normal subgroups and on Q_8 use the list of groups of order at most 7."
+      },
+      {
+        "id": "x.grp.cosets.conjugation.15",
+        "reason": "The solution of Exercise 19 uses that the size of a conjugacy class of a finite group divides the order of the group."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "The solution of Exercise 17(b) uses that an action of G on a set is a homomorphism from G to the permutations of that set."
+      },
+      {
+        "id": "grp.actions.kernel-of-action",
+        "reason": "The solution of Exercise 17(b) identifies the elements fixing every coset with the kernel of the action."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The examples of V_4 and of the normal subgroups of S_4, and Exercise 6, use that the conjugacy classes of S_4 are its cycle types."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "The example of A_n in S_n uses that the sign is multiplicative."
+      },
+      {
+        "id": "grp.permutations.classes-of-a5",
+        "reason": "Exercise 8 takes the class sizes 1, 15, 20, 12, 12 of A_5 from this theorem, and its solution adds them up."
+      }
+    ],
+    "techniques": [
+      "tech.check-on-generators",
+      "tech.show-normal-by-uniqueness",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.turn-coset-equality-into-membership",
+      "tech.compare-sizes-to-force-equality",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.act-on-cosets",
+      "tech.show-normal-as-a-kernel",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.normal-subgroup",
+        "rel": "uses",
+        "to": "grp.cosets.conjugate-subgroup",
+        "reason": "A subgroup is normal when it equals every one of its conjugates; the proof that one-sided containment for all g suffices conjugates the inclusion for g^{-1} by g."
+      },
+      {
+        "from": "grp.cosets.normality-on-generators",
+        "rel": "uses",
+        "to": "grp.cosets.conjugation-respects-meets-and-joins",
+        "reason": "Proof A turns the condition on the generators of N into an inclusion of subgroups by g⟨S⟩g^{-1} = ⟨g S g^{-1}⟩."
+      },
+      {
+        "from": "grp.cosets.coset-multiplication-well-defined",
+        "rel": "uses",
+        "to": "grp.cosets.move-past-normal",
+        "reason": "Changing the representatives of two cosets of N changes their product only by an element of N, because an element of N can be moved past b at the cost of conjugating it by b^{-1}; the proof of condition 7 here makes the same step."
+      },
+      {
+        "from": "grp.cosets.false-one-sided-containment",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.false-conjugate-into-is-equal",
+        "reason": "Both rest on the same witness, the translations by integers conjugated by q ↦ 2q; here the point is that the inclusion for one g does not give normality, while the inclusion for every g does."
+      },
+      {
+        "from": "grp.cosets.unique-subgroup-of-its-order-normal",
+        "rel": "generalises",
+        "to": "grp.sylow.normal-iff-unique",
+        "reason": "A Sylow p-subgroup that is the only one is the only subgroup of its order, hence normal; the converse in that statement needs Sylow's conjugacy theorem."
+      },
+      {
+        "from": "grp.cosets.false-all-subgroups-normal-implies-abelian",
+        "rel": "same-idea-as",
+        "to": "grp.zoo.false-all-subgroups-normal-implies-abelian",
+        "reason": "The same false statement with the same witness, Q_8, recorded in the catalogue of standard groups."
+      },
+      {
+        "from": "grp.cosets.normal-union-of-classes",
+        "rel": "uses",
+        "to": "grp.cosets.conjugate",
+        "reason": "A normal subgroup contains the whole conjugacy class of each of its elements, so its order is a sum of class sizes."
+      },
+      {
+        "from": "grp.homs.kernel-normal",
+        "rel": "uses",
+        "to": "grp.cosets.normal-subgroup",
+        "reason": "The kernel of a homomorphism satisfies condition 2 of the definition, since φ(g k g^{-1}) = φ(g)φ(g)^{-1} = e; Exercise 17 shows this and the converse."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/normal_subgroups.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (10 objections: 1 gap, 3 unclear, 6 nit); round 2 the 11 changed units and the assumes (11 objections: 4 unclear, 7 nit); all 21 fixed; no error of mathematics found in either round; nothing disputed"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 109,
+      "last": 115,
+      "text": "# Normal subgroups and their equivalent descriptions\n\nThroughout, $G$ is a group with identity $e$. For $g \\in G$ and a subset $S$ of $G$, the conjugate of $S$ by $g$ is $g S g^{-1} = \\lbrace g s g^{-1} : s \\in S \\rbrace$ ([[grp.cosets.conjugate-subset]]), and **$g$ normalises $H$** means $g H g^{-1} = H$. Products of subsets are set products: $AB = \\lbrace ab : a \\in A,\\ b \\in B \\rbrace$ ([[grp.cosets.set-product]]). Permutations compose right to left, $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$, and $D_n$ is the group of symmetries of a regular $n$-gon, of order $2n$, with a rotation $r$ of order $n$ and a reflection $s$ such that $s r s^{-1} = r^{-1}$. An element is **central** if it commutes with every element of $G$. Conjugation by $g$ preserves inclusions: if $A \\subseteq B$ then $g A g^{-1} \\subseteq g B g^{-1}$, since each $g a g^{-1}$ with $a \\in A$ has $a \\in B$.\n\n## Two cases first"
+    },
+    {
+      "first": 149,
+      "last": 150,
+      "text": "## Statements"
+    },
+    {
+      "first": 208,
+      "last": 209,
+      "text": "## Proofs"
+    },
+    {
+      "first": 340,
+      "last": 341,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 438,
+      "last": 439,
+      "text": "## Exercises"
+    },
+    {
+      "first": 891,
+      "last": 969,
+      "text": "## Techniques in this lesson\n\n**[[tech.check-on-generators]]: test a property on generators, after showing that the elements with the property form a subgroup.** Used in Proof A and Proof B of [[grp.cosets.normality-on-generators]], in [[grp.cosets.eg-normal-subgroups]] for the rotations of $D_n$, and in Exercises 6, 13 and 15. The lesson's point about it is where the inverses of the generators of $G$ are needed: the one-sided set is closed under products only. Where else: commuting with an element and agreeing under two homomorphisms are tested in the same way ([[grp.cosets.centraliser]], [[grp.homs.determined-on-generators]]).\n\n**[[tech.show-normal-by-uniqueness]]: a subgroup that is the only one of its kind is normal.** Used in [[grp.cosets.unique-subgroup-of-its-order-normal]] and in Exercise 12; Exercise 20 proves the uniqueness that this move needs. Where else: [[grp.sylow.normal-iff-unique]]; [[grp.cosets.subgroup-of-normal-cyclic]].\n\n**[[tech.build-normal-subgroups-from-classes]]: list class sizes and look for sums that divide the order.** Used in [[grp.cosets.eg-normal-subgroups-of-s4]] and in Exercises 1, 2, 6, 7, 8 and 18. Where else: [[grp.permutations.a5-simple]]; [[grp.zoo.a4-normal-subgroups]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: conjugation preserves every property defined from the operation.** Used in [[grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order]] (order, index and isomorphism type of $g H g^{-1}$) and in Exercise 10 (orders and squares). Where else: [[grp.cosets.conjugate-subgroup]]; [[grp.cosets.class-of-central-element]].\n\n**[[tech.turn-coset-equality-into-membership]]: decide $Hk = Hg$ by asking whether $g \\in Hk$.** Used in the step $4 \\Rightarrow 3$ of [[grp.cosets.normal-subgroup.proof-cycle-of-implications]], and in Exercises 5 and 11. Where else: [[grp.cosets.coset-equality]]; [[grp.cosets.coset-multiplication-well-defined]].\n\n**[[tech.compare-sizes-to-force-equality]]: an inclusion between finite sets of equal size is an equality.** Used in part 2 of Proof A of the test on generators (the case of finite $N$), in the remark on $2 \\Rightarrow 1$, and in Exercise 14(b). Where else: [[grp.cosets.false-conjugate-into-is-equal]]; [[grp.cosets.factorisation-criterion]].\n\n**[[tech.test-against-infinite-groups]]: check whether a statement proved by counting survives in an infinite group.** Used in [[grp.cosets.false-one-sided-containment]], [[grp.cosets.false-generator-test-without-inverses]] and Exercises 14 and 15. Where else: [[grp.cosets.eg-affine-group-of-q]]; [[grp.cosets.false-infinite-intersection-finite-index]].\n\n**[[tech.search-the-small-groups-first]]: try $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$ in turn.** Used in Exercises 3 and 21 and in the smallest-witness claims of the false statements. Where else: [[grp.zoo.smallest-hamiltonian-group]]; [[grp.cosets.false-converse-of-lagrange]].\n\n**[[tech.show-normal-as-a-kernel]]: exhibit a homomorphism with the subgroup as kernel.** Used in Exercise 9(d) and Exercise 17. Where else: [[grp.homs.kernel-normal]]; [[grp.actions.kernel-of-action]].\n\n**[[tech.act-on-cosets]]: let $G$ act on the left cosets of a subgroup.** Used in Exercise 17(b) and (c). Where else: [[grp.actions.n-factorial]]; [[grp.cosets.core]].\n\n**[[tech.use-the-smallest-prime-divisor]]: no prime factor of $|G|$ is smaller than $p$, so no divisor of $|G|$ other than $1$ is smaller than $p$.** Used in Exercise 19, to force a class of size less than $p$ to have size $1$. Where else: [[grp.actions.smallest-prime-index]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: form $HN$ with $N$ normal, which is a subgroup of order $|H||N|/|H \\cap N|$.** Used in Exercise 20, where $NK$ is built from a rival $K$. Where else: [[grp.cosets.subgroup-times-normal]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used in Exercise 20, where $[NK : N]$ divides both $|N|$ and $[G:N]$. Where else: [[grp.cosets.coprime-indices]].\n\n**[[tech.tabulate-and-guess]]: compute small cases, tabulate, and guess.** Used in Exercise 18, on the normal subgroups of $D_n$ for $n = 3, 4, 5, 6$. Where else: [[x.grp.cosets.conjugation.02]], on the number of classes of $D_n$.\n\nExercises 4 and 16 use no registered technique; each says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What the lesson uses.** Conjugation of elements and of subgroups ([[grp.cosets.conjugate]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-subgroup]]), set products and cosets ([[grp.cosets.set-product-laws]], [[grp.cosets.coset]]), and, for the test on generators, that conjugation carries $\\langle S \\rangle$ to $\\langle g S g^{-1} \\rangle$ ([[grp.cosets.conjugation-respects-meets-and-joins]]).\n- **What uses it.** Everything that follows in the cluster: the calculus of normal subgroups ([[grp.cosets.normal-intersection-and-product]], [[grp.cosets.subgroup-times-normal]]), subgroups of index $2$ ([[grp.cosets.index-two-normal]]), the quotient group, whose multiplication is condition 7 and whose well-definedness is [[grp.cosets.move-past-normal]] ([[grp.cosets.coset-multiplication-well-defined]], [[grp.cosets.quotient-group]]), the centre ([[grp.cosets.centre]]), and the normaliser and core, which measure how far a subgroup is from being normal ([[grp.cosets.normaliser]], [[grp.cosets.core]]). Outside the cluster: kernels ([[grp.homs.kernel-normal]]), simplicity ([[grp.permutations.a5-simple]]) and the Sylow theorems ([[grp.sylow.normal-iff-unique]]).\n- **What it generalises.** The theorem on a subgroup without rivals contains the statement that a unique Sylow subgroup is normal. Proof A of the test on generators is one instance of a general pattern, recorded as the technique of checking on generators.\n- **What it is easily confused with.** Normal does not mean that elements commute ([[grp.cosets.false-normal-means-elementwise-commuting]]); all subgroups normal does not mean abelian ([[grp.cosets.false-all-subgroups-normal-implies-abelian]]); inclusion for one conjugate is not normalising ([[grp.cosets.false-one-sided-containment]]); the test on generators needs inverses in infinite groups ([[grp.cosets.false-generator-test-without-inverses]]); a union of classes of a possible size need not be a subgroup ([[grp.cosets.false-union-of-classes-is-normal-subgroup]]). The false statement on one-sided containment repeats, with the same witness, the one of lesson 7 ([[grp.cosets.false-conjugate-into-is-equal]]); here its role is to show that condition 2 must quantify over all of $G$.\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions and tried to break them; it also recomputed every concrete claim (the pair in $D_4$ and its coset table, the products in $S_3$, Exercises 6, 10(c) and 21(b), the class sums for $S_4$, $A_4$ and $A_5$, the matrices of Exercise 9, the affine conjugations, the count of normal subgroups of $D_n$ for $3 \\le n \\le 10$, and every witness and minimality claim) and found no error. It examined every unit, so every unit is now marked `attacked`. It raised ten objections (1 gap, 3 unclear, 6 nit). The writer re-derived each one; all ten were accepted and fixed, none is open, and no unit is disputed.\n\n1. [[grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup]], unclear. Part 2 spoke of \"the first two cases\" and \"the third\", counting the proof's bullets (finite $N$, finite index, finite order), while the statement lists the cases in another order (finite order, finite $N$, finite index). *Fixed:* the bullets now follow the order of the statement, and the sentence names the cases: when $N$ is finite or of finite index, by showing $t N t^{-1} = N$; when every element of $T$ has finite order, by a variant.\n2. Same unit, nit. The finite-index bullet divided by $[G:N]$ in $[G:N] = [G:N]\\,[N : t N t^{-1}]$ without saying that $[N : t N t^{-1}]$ is finite. *Fixed:* added that $[G : t N t^{-1}]$ is finite, so part 1 of [[grp.cosets.index-multiplicative]] (the index of a tower is finite exactly when both factors are) makes $[N : t N t^{-1}]$ finite.\n3. [[grp.cosets.false-union-of-classes-is-normal-subgroup]], gap. The class of $s$ in $D_6$ was justified by conjugation by rotations and by $s$ only, not by the other reflections $r^j s$. *Fixed:* the witness now says that every element is $r^j$ or $r^j s$ and computes $(r^j s) s (r^j s)^{-1} = r^j s r^{-j} = r^{2j} s$. The script asserts both conjugations for $0 \\le j \\le 5$.\n4. [[grp.cosets.false-generator-test-without-inverses]], nit. The second witness relied on the relabelling rule of [[grp.cosets.pair-square-reflection-and-relabelled-cycle]], not in `assumes` and met only for finite symmetric groups, applied to permutations of $\\mathbb{Z}$. *Fixed:* the citation is removed and the conjugate is checked point by point: $\\sigma (i\\ \\ i{+}1) \\sigma^{-1}$ sends $i + 1$ to $i + 2$, $i + 2$ to $i + 1$, and fixes every other point. The script now checks this pointwise on a window for $0 \\le i \\le 5$, without the relabelling rule.\n5. [[grp.cosets.pair-rotations-and-a-reflection-in-d4]], nit. Case 1 showed $s R s^{-1} = R$ and $r R r^{-1} = R$ and took the other conjugators for granted; and \"a product of two reflections is a rotation\" showed only $(sR)(sR) \\subseteq R$. *Fixed:* added that every element of $D_4$ is a product of copies of $r$ and $s$, and conjugating by a product is conjugating by its factors in turn; and that $(sR)(sR)$ contains $s \\cdot s r^i = r^i$ for each $i$. The script asserts both.\n6. [[grp.cosets.normality-on-generators.proof-induct-on-word-length]], nit. Step 2 had \"$e N e = N$\". *Fixed:* \"$e N e^{-1} = N$\".\n7. [[x.grp.cosets.normal-subgroups.15]], unclear. The repair \"replace step (3) by: $t^{-1} = t^{k-1}$ lies in $M'$\" did not make step (4)'s \"so $M'$ is a subgroup\" follow, since only inverses of elements of $T$ were shown to lie in $M'$. *Fixed:* the solution now replaces steps (3) and (4): $M'$ contains $T$ and every $t^{-1}$ (as $t^{k-1}$, or $e$ when $k = 1$), is closed under products, and every element of $\\langle T \\rangle$ is a product of these, so $M' = G$.\n8. [[x.grp.cosets.normal-subgroups.08]], unclear. Where else said the count \"fails for $S_4$ and $A_4$ only because there the sums happen to hit divisors\", but those sums are the orders of real normal subgroups. *Fixed:* it now says the count does not prove simplicity there, and rightly: for $S_4$ the sums other than $1$ and $24$ that divide $24$ are $4$ and $12$, the orders of $V_4$ and $A_4$; for $A_4$ (class sizes $1, 3, 4, 4$, sums $1, 4, 5, 8, 9, 12$) the only one is $4$, the order of $V_4$. The suggested wording, which named $A_4$ as a normal subgroup for both groups, was adjusted for $A_4$. The script asserts both lists.\n9. [[x.grp.cosets.normal-subgroups.10]], nit. Where else ended by saying that the subgroup generated by the squares is normal, which part (b) already proves. *Fixed:* the clause is gone; the sentence now gives the reason for the commutator subgroup (a conjugate of a commutator is a commutator) and points to (b) for the squares.\n10. [[grp.cosets.abelian-all-normal]], [[x.grp.cosets.normal-subgroups.03]] (d) and [[grp.cosets.false-one-sided-containment]], nit. Three ids were cited but not in `assumes`. *Fixed:* [[grp.cosets.centre]] belongs to a later lesson of this cluster and nothing here depends on it, so both citations of it are now pointers (\"see …, later in this cluster\"); the witness of the false statement is restated in full, so [[grp.cosets.false-conjugate-into-is-equal]] is now cited as \"the same witness as in …\"; and [[grp.permutations.classes-of-a5]], whose class sizes Exercise 8 uses, is added to `assumes` with a reason. All three ids resolve in the blueprint or in a written lesson.\n\n*Changed in substance:* [[grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup]] (part 2: order of the cases and the finiteness of $[N : t N t^{-1}]$), [[grp.cosets.false-union-of-classes-is-normal-subgroup]], [[grp.cosets.false-generator-test-without-inverses]] (the second witness), [[grp.cosets.pair-rotations-and-a-reflection-in-d4]] (Case 1), [[x.grp.cosets.normal-subgroups.15]] (the repair for finite order), [[x.grp.cosets.normal-subgroups.08]] (Where else). *Changed in wording only:* [[grp.cosets.normality-on-generators.proof-induct-on-word-length]], [[x.grp.cosets.normal-subgroups.10]] (Where else), [[grp.cosets.abelian-all-normal]], [[x.grp.cosets.normal-subgroups.03]], [[grp.cosets.false-one-sided-containment]], and the front matter (`assumes`). No unit was added and no id changed.\n\n**Attack, round 2 (5 December 2026).** A second agent read the eleven units changed in round 1 and the front matter's `assumes`, re-derived Proof A and Proof B, and recomputed every concrete claim in those units with its own scripts (the pair and its coset table, the class of $s$ in $D_6$, the affine conjugations in exact arithmetic, the shift on $\\mathbb{Z}$ point by point, Exercises 3, 8 and 10(c)). It found no error of mathematics, confirmed that round-1 fixes 1–3 and 6–10 resolve their objections and that fixes 4 and 5 do so in part, and raised eleven objections (4 unclear, 7 nit). The writer re-derived each one; all eleven were accepted and fixed, none is open, and no unit is disputed. Check attributes are unchanged: every unit was already `attacked`, and the units marked `script` still have every concrete claim asserted.\n\n11. [[x.grp.cosets.normal-subgroups.03]], unclear. \"Where else\" said the smallest witnesses come from the list of small groups, but the witness for (c) was $D_4$, of order $8$, while $A_3 \\trianglelefteq S_3$ already serves. *Fixed:* (c) now uses $A_3 \\trianglelefteq S_3$, with the computation of (a), and says $S_3$ is the smallest possible since groups of order less than $6$ are abelian; the rotations of $D_n$ are kept as a second witness.\n12. Same unit, nit. The cycle forms of $rs$ and $sr$ in (c) depended on the labelling of the pair, which the exercise did not mention. *Fixed:* the $D_n$ witness is now argued abstractly: $sr = r^{-1} s \\ne rs$ because $r^2 \\ne e$. The script asserts this for $3 \\le n \\le 8$, and that $A_3$ is abelian and normal in $S_3$.\n13. [[grp.cosets.normality-on-generators]], unclear. \"Without one of the three hypotheses of part 2, the condition on $t^{-1} s t$ cannot be dropped\" read as saying the condition is needed whenever any one hypothesis is missing, which is false, and the condition can sometimes be dropped when none holds (Exercise 13(b)). *Fixed:* \"When none of the three hypotheses of part 2 holds, the condition on $t^{-1} s t$ cannot in general be dropped.\"\n14. [[grp.cosets.false-generator-test-without-inverses]], unclear. \"Only the three hypotheses of part 2 matter\" suggested that they are the only way to drop the conditions on $t^{-1} s t$; the finite-order case of Proof A uses only that each $t^{-1}$ is a product of elements of $T$, which also covers $T = T^{-1}$. *Fixed:* the first hypothesis of part 2 is restated in the weaker form \"each $t^{-1}$ with $t \\in T$ is a product of elements of $T$; for instance, every element of $T$ has finite order (in particular, $G$ is finite), or $T$ is closed under inverses\", and the first bullet of part 2 of Proof A is rewritten to prove it (the argument is unchanged: $M'$ contains $T$ and is closed under products, so it contains every $t^{-1}$; for $t$ of order $k$, $t^{-1} = t^{k-1}$ when $k \\ge 2$ and $t^{-1} = t$ when $k = 1$). The false statement now ends \"What lets the conditions on $t^{-1} s t$ be dropped is a hypothesis on $T$, on $N$ or on the index, such as those of part 2\", and both its witnesses now show that none of the three hypotheses holds (in particular that $a^{-1}$, respectively $\\sigma^{-1}$, is not a product of elements of $T$). The other units citing part 2 were re-read: [[grp.cosets.eg-normal-subgroups]] and Exercises 6 and 13(a) cite it for a finite group and read correctly unchanged; Exercise 13(b), which said none of the hypotheses holds, now says that the finiteness hypotheses and the finite-order instance fail but $T = T^{-1}$ is the other instance; Exercise 15's list of cases and its repair follow the new form.\n15. [[grp.cosets.false-generator-test-without-inverses]], nit. The decisive conjugate $\\sigma^{-1} (0\\ \\ 1) \\sigma = (-1\\ \\ 0)$ was only asserted. *Fixed:* it is now computed point by point: $-1 \\mapsto 0$, $0 \\mapsto -1$, and every other $n$ fixed since $\\sigma(n)$ is neither $0$ nor $1$. The script already checked this on a window.\n16. [[x.grp.cosets.normal-subgroups.15]], unclear. The solution called steps (1), (2), (4) and (5) \"correct as stated\", but the conclusion of (4), that $M'$ is a subgroup, is false in the witness; only its inference is valid, so a student naming (4) for its false conclusion had a case under rule marking. *Fixed:* the prompt now says \"Exactly one step contains an invalid inference\", and the solution says that (1) and (2) are true, (4) and (5) follow correctly from what precedes them though the conclusion of (4) is false in the witness ($a \\in M'$, $a^{-1} \\notin M'$), and the only invalid inference is in (3).\n17. [[x.grp.cosets.normal-subgroups.10]], nit. In (c), \"every such product arises\" was supported by two of the three products of two disjoint transpositions. *Fixed:* all three are given, adding $(1\\,4)(2\\,3) = (1\\,2\\,4\\,3)^2$; the script asserts it.\n18. [[grp.cosets.pair-rotations-and-a-reflection-in-d4]], nit. Case 1 omitted the product $(sR)R$ and gave no reason for $R(sR) = sR$. *Fixed:* \"$R(sR) = (Rs)R = (sR)R = s(RR) = sR$, using $Rs = sR$\", which gives both; and $sR = \\lbrace s, sr, sr^2, sr^3 \\rbrace$ is shown equal to $\\lbrace s, rs, r^2 s, r^3 s \\rbrace$ by $s r^i = r^{-i} s$. The script asserts both.\n19. [[grp.cosets.normality-on-generators.proof-induct-on-word-length]], nit. Step 1 did not allow the empty word ($n = e$, or $S$ empty), and Step 2 used part 7 of [[grp.cosets.conjugation-preserves-structure]] without citing it. *Fixed:* Step 1 now has $m \\ge 0$ with the empty product $e$ (and notes $e \\in N$); Step 2 cites part 7 for $g N g^{-1} = u_1 (g' N g'^{-1}) u_1^{-1}$.\n20. Same unit, paragraph \"Comparing the two proofs\", nit. \"Part 2 is exactly a list of reasons why it is closed under inverses after all\" overstated: the list is not exhaustive, and for finite $N$ or finite index Proof A shows $T \\subseteq M$ rather than that $M'$ is closed under inverses. *Fixed:* \"part 2 lists hypotheses under which the missing inverses are recovered after all\".\n21. [[grp.cosets.false-generator-test-without-inverses]] and [[x.grp.cosets.normal-subgroups.15]], nit. The letter $t$ was both the bound variable of the test and the specific map $q \\mapsto q + 1$, giving \"$T = \\lbrace a, t \\rbrace$\" and \"$t t t^{-1} = t$\". *Fixed:* the translation is now $b$ in both units: $T = \\lbrace a, b \\rbrace$, $a b a^{-1} = b^2$, $a^{-1} b a : q \\mapsto q + \\tfrac12$.\n\nOn `assumes`, the attacker found no missing id for the units in scope, and could not check from its scope the use of [[grp.cosets.eg-conjugate-subgroups-s3-d4]] for the stabiliser rule in $S_4$. That use is in [[grp.cosets.eg-not-normal]], which round 1 read; the `assumes` reason states it, and the rule itself (conjugation by $\\sigma$ carries the stabiliser of $i$ to that of $\\sigma(i)$) is the same in any symmetric group. Nothing was changed.\n\n*Changed in substance:* [[grp.cosets.normality-on-generators]] (first hypothesis of part 2 restated in a weaker form; last sentence), [[grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup]] (part 2, first bullet), [[grp.cosets.false-generator-test-without-inverses]] (renamed $b$; $\\sigma^{-1}(0\\ \\ 1)\\sigma$ computed; both witnesses shown to meet none of the hypotheses; last sentence), [[x.grp.cosets.normal-subgroups.03]] (part (c)), [[x.grp.cosets.normal-subgroups.13]] (solution of (b)), [[x.grp.cosets.normal-subgroups.15]] (prompt and solution), [[grp.cosets.pair-rotations-and-a-reflection-in-d4]] (Case 1 products), [[x.grp.cosets.normal-subgroups.10]] (the third square in (c)). *Changed in wording only:* [[grp.cosets.normality-on-generators.proof-induct-on-word-length]] (Step 1, Step 2 and the comparison paragraph). No unit was added and no id changed. This was the last round.\n\n**Script.** `checks/normal_subgroups.py` asserts every concrete claim of the units marked `script`: the products, cosets and conjugates of the pair; the three non-normal subgroups of [[grp.cosets.eg-not-normal]]; the class sizes, the list of sums, the uniqueness of the decompositions $4 = 1 + 3$ and $12 = 1 + 3 + 8$, and the four normal subgroups among the thirty subgroups of $S_4$ in [[grp.cosets.eg-normal-subgroups-of-s4]]; the products in [[grp.cosets.eg-product-of-cosets-in-s3]]; the witnesses of all six false statements, including that the cyclic groups of order at most $5$ and $V_4$ are abelian, the six subgroups of $Q_8$, the affine maps by exact arithmetic, and the shift and transpositions of $\\mathbb{Z}$ on a window of points, the conjugates $\\sigma (i\\ \\ i{+}1) \\sigma^{-1}$ point by point; since round 1 also every conjugate of $R$ in the pair and the conjugates of $s$ by rotations and by reflections in $D_6$; since round 2 also $s r^i = r^{-i} s$ and $(sR)R = sR$ in the pair, $A_3$ abelian and normal in $S_3$ and $sr = r^{-1} s \\ne rs$ in $D_n$ for $3 \\le n \\le 8$ (Exercise 3(c)), and $(1\\,2\\,4\\,3)^2 = (1\\,4)(2\\,3)$ (Exercise 10(c)); and, as instances only, that the products of $a$ and $b$ of length at most $8$ have the form $q \\mapsto 2^m q + \\beta$ with $m \\ge 0$, and that the words of length at most $4$ in $\\sigma$ and the first transpositions keep the non-negative integers non-negative on a window; and the answers to Exercises 1, 2, 3, 6, 7, 8 (with the sums that divide the order for $S_4$ and $A_4$), 10, 15, 16 and 21. It also checks, as instances only, which do not earn the mark `script`: that the seven conditions of [[grp.cosets.normal-subgroup]] agree on every subgroup of $S_3$, $D_4$, $S_4$ and $Q_8$; [[grp.cosets.move-past-normal]] in $S_4$; [[grp.cosets.abelian-all-normal]] and [[grp.cosets.normal-union-of-classes]] in $S_4$, $D_4$ and $Q_8$; the five families of [[grp.cosets.eg-normal-subgroups]] for small cases; the witnesses of Exercise 9 for $n = 2$ and $n = 3$; the counts of Exercise 18 for $3 \\le n \\le 12$; and Exercise 20 for $V_4$ in $A_4$.\n\n**Independent mathematics review, 10 December 2026.** Re-derived the normality equivalences, both tests on generators, and the argument counting conjugacy classes in a normal subgroup. SageMath independently reproduced the subgroup classifications and generator tests through $S_4$ and checked the affine one-sided containment calculation. The lesson's computation script passed."
+    }
+  ],
+  "units": [
+    "grp.cosets.pair-rotations-and-a-reflection-in-d4",
+    "grp.cosets.normal-subgroup",
+    "grp.cosets.move-past-normal",
+    "grp.cosets.abelian-all-normal",
+    "grp.cosets.normality-on-generators",
+    "grp.cosets.unique-subgroup-of-its-order-normal",
+    "grp.cosets.normal-union-of-classes",
+    "grp.cosets.normal-subgroup.proof-cycle-of-implications",
+    "grp.cosets.move-past-normal.proof-solve-for-the-new-element",
+    "grp.cosets.abelian-all-normal.proof-conjugation-is-trivial",
+    "grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup",
+    "grp.cosets.normality-on-generators.proof-induct-on-word-length",
+    "grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order",
+    "grp.cosets.normal-union-of-classes.proof-unwind-the-definition",
+    "grp.cosets.eg-normal-subgroups",
+    "grp.cosets.eg-not-normal",
+    "grp.cosets.eg-normal-subgroups-of-s4",
+    "grp.cosets.eg-product-of-cosets-in-s3",
+    "grp.cosets.false-every-subgroup-normal",
+    "grp.cosets.false-normal-means-elementwise-commuting",
+    "grp.cosets.false-all-subgroups-normal-implies-abelian",
+    "grp.cosets.false-one-sided-containment",
+    "grp.cosets.false-generator-test-without-inverses",
+    "grp.cosets.false-union-of-classes-is-normal-subgroup",
+    "x.grp.cosets.normal-subgroups.01",
+    "x.grp.cosets.normal-subgroups.02",
+    "x.grp.cosets.normal-subgroups.03",
+    "x.grp.cosets.normal-subgroups.04",
+    "x.grp.cosets.normal-subgroups.05",
+    "x.grp.cosets.normal-subgroups.06",
+    "x.grp.cosets.normal-subgroups.07",
+    "x.grp.cosets.normal-subgroups.08",
+    "x.grp.cosets.normal-subgroups.09",
+    "x.grp.cosets.normal-subgroups.10",
+    "x.grp.cosets.normal-subgroups.11",
+    "x.grp.cosets.normal-subgroups.12",
+    "x.grp.cosets.normal-subgroups.13",
+    "x.grp.cosets.normal-subgroups.14",
+    "x.grp.cosets.normal-subgroups.15",
+    "x.grp.cosets.normal-subgroups.16",
+    "x.grp.cosets.normal-subgroups.17",
+    "x.grp.cosets.normal-subgroups.18",
+    "x.grp.cosets.normal-subgroups.19",
+    "x.grp.cosets.normal-subgroups.20",
+    "x.grp.cosets.normal-subgroups.21"
+  ]
+}

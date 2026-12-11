@@ -1,0 +1,37 @@
+id: grp.foundations.q-no-maximal-subgroup.proof-divide-the-missing-element
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A that $\mathbb{Q}$ has no maximal subgroup: divide the missing element.**
+
+  *Idea.* If $M$ were maximal and $x \notin M$, every rational would be $m + kx$. Writing $x/2$ in this form shows that some non-zero multiple of $x$ lies in $M$; writing $x/d$ in this form, for the least such multiple $d$, puts $x$ itself in $M$.
+
+  Suppose $M$ is a maximal subgroup of $\mathbb{Q}$ and choose $x \in \mathbb{Q}$ with $x \notin M$.
+
+  *Every rational is $m + kx$.* The set $M + \mathbb{Z}x = \lbrace m + kx : m \in M,\ k \in \mathbb{Z} \rbrace$ contains $0$ and is closed under differences, so it is a subgroup ([[grp.foundations.subgroup-tests]]); it contains $M$ and $x$. It strictly contains $M$, since $x \notin M$. Because $M$ is maximal, $M + \mathbb{Z}x = \mathbb{Q}$.
+
+  *Some non-zero multiple of $x$ is in $M$.* Let $D = \lbrace n \in \mathbb{Z} : nx \in M \rbrace$. It contains $0$, and if $n, n' \in D$ then $(n - n')x = nx - n'x \in M$; so $D$ is a subgroup of $\mathbb{Z}$, and $D = d\mathbb{Z}$ for one $d \ge 0$ ([[grp.foundations.subgroups-of-z]]). Write $x/2 = m + kx$ with $m \in M$, $k \in \mathbb{Z}$. Then $(1 - 2k)x = 2m = m + m \in M$, so $1 - 2k \in D$. As $1 - 2k$ is odd, it is not $0$, so $d \ne 0$. And $d \ne 1$, because $1 \cdot x \notin M$. So $d \ge 2$.
+
+  *$x$ is in $M$.* Write $x/d = m' + k'x$ with $m' \in M$, $k' \in \mathbb{Z}$. Multiplying by $d$, $x = dm' + k'(dx)$. Here $dm' \in M$, being a sum of $d$ copies of $m'$, and $dx \in M$ because $d \in D$, so $k'(dx) \in M$. Hence $x \in M$, a contradiction. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 405
+  last: 420
+cited_uses:
+- atom: grp.foundations.maximal-subgroup
+  citation: '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.maximal-subgroup]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.maximal-subgroup]].'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.maximal-subgroup]].'
+references:
+- grp.foundations.maximal-subgroup
+- grp.foundations.subgroup-tests
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.maximal-subgroup]].'
+  packaging:
+  - Contradiction.
+proves: grp.foundations.q-no-maximal-subgroup

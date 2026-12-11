@@ -1,0 +1,35 @@
+id: x.grp.order.well-defined-map.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) For example $G = \mathbb{Z}$, $N = 4\mathbb{Z}$ and $[x]_4 \mapsto [x^2]_4$. (b) For example $G = S_3$, $H = \lbrace e \rbrace$ and $K = A_3$.
+
+  (a) If $x' = x + 4a$ then $x'^2 = x^2 + 8ax + 16a^2$, so the rule is well defined. It is not a homomorphism of additive groups: $[1]_4 + [1]_4 = [2]_4$ goes to $[4]_4 = [0]_4$, while $[1^2]_4 + [1^2]_4 = [2]_4$.
+
+  (b) With $H = \lbrace e \rbrace$ every rule on the cosets of $H$ is well defined, since each coset has one element. The rule $g \mapsto gA_3$ sends the six elements of $S_3$ to the two cosets of $A_3$, so it is not injective.
+
+  In general (Exercise 7(c)) the rule is well defined exactly when $H \subseteq K$. It is injective exactly when $gK = g'K$ implies $gH = g'H$, that is when $g^{-1}g' \in K$ implies $g^{-1}g' \in H$; taking $g = e$, exactly when $K \subseteq H$. With $H \subseteq K$, that is $H = K$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 739
+  last: 759
+solves: x.grp.order.well-defined-map.12
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.index-multiplicative
+- grp.order.false-well-defined-so-injective
+- tech.check-well-definedness
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - 'The map $G/H \to G/K$ for $H \subseteq K$ has fibres of size $[K : H]$, which is [[grp.cosets.index-multiplicative]]
+    seen as a canonical factorisation. Part (a) is a well-defined map that fails to be a homomorphism,
+    a companion to [[grp.order.false-well-defined-so-injective]], where well-definedness was mistaken
+    for injectivity.'

@@ -1,0 +1,39 @@
+id: x.grp.zoo.symmetric-group-s4.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  *(a)* An action of $S_n$ on a set $X$ with $m < n$ elements is a homomorphism $S_n \to \mathrm{Sym}(X) \cong S_m$. Its kernel $K$ is normal in $S_n$, so for $n \ge 5$ it is $1$, $A_n$ or $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]). If $K = 1$, $S_n$ would embed in $S_m$, but $n! > m!$. So $K \supseteq A_n$, and the image, isomorphic to $S_n / K$, has order $1$ or $2$. Both occur: the trivial action, and the action on the two cosets of $A_n$, in which even permutations fix both cosets and odd ones swap them.
+
+  *(b)* The step that fails for $n = 4$ is the list of normal subgroups: $S_4$ has the extra normal subgroup $V$, and $S_4 / V \cong S_3$ acts faithfully on three objects ([[grp.zoo.s4-quotient-by-v4]]). For $n = 3$ the normal subgroups are $1$, $A_3$, $S_3$ ([[grp.zoo.s3]]), and the argument of (a) goes through unchanged; for $n \le 2$ a set with fewer than $n$ elements has at most one element, so every action on it is trivial. So $n = 4$ is the only exception. One way to say it: $S_4$ is the only symmetric group with a surjection onto a smaller non-abelian symmetric group.
+
+  *(c)* Both kernels are trivial. Each kernel is normal in $S_6$, so it is $1$, $A_6$ or $S_6$. The $3$-cycle $(1\,2\,3) \in A_6$ moves the splitting $12/34/56$ to $23/14/56$, and moves the splitting $124/356$ to $234/156$, so the kernel is not $A_6$ or $S_6$. So $S_6$ acts faithfully on $15$ and on $10$ objects.
+
+  *What else a reader might find.* The splittings of $\lbrace 1, \dots, 2k \rbrace$ into pairs number $(2k-1)(2k-3)\cdots 3 \cdot 1$; for $2k = 4$ that is $3 < 4$, and this is the coincidence behind $V$. Splittings of four points into two pairs are the same as the three pairs of opposite edges of a tetrahedron, or the three coordinate axes of the cube in [[grp.zoo.pair-diagonals-and-pairings]]: under the isomorphism of [[grp.zoo.s4-cube]], $V$ is the group of half turns about those axes. For $S_6$, a further surprise is an action on $6$ objects that is not the natural one; it comes from the outer automorphism ([[grp.permutations.aut-of-sn]]).
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 778
+  last: 801
+solves: x.grp.zoo.symmetric-group-s4.15
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'
+references:
+- grp.actions.n-factorial
+- grp.permutations.aut-of-sn
+- grp.permutations.normal-subgroups-of-sn
+- grp.zoo.a5
+- grp.zoo.pair-diagonals-and-pairings
+- grp.zoo.s3
+- grp.zoo.s4-cube
+- grp.zoo.s4-quotient-by-v4
+- tech.build-a-set-to-act-on
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'
+  related_uses:
+  - '[[grp.zoo.s4-quotient-by-v4]]; [[grp.actions.n-factorial]]; [[grp.zoo.a5]], whose action on five
+    inscribed cubes is faithful for the same reason.'

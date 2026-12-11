@@ -1,0 +1,46 @@
+id: grp.order.chain-length-bound.proof-indices-multiply
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on chains of subgroups in a finite group.**
+
+  *Idea.* Along a chain the order of the group is the product of the indices of the steps, each index at least $2$, so each step uses up at least one prime factor of $n$.
+
+  Let $H_0 < H_1 < \cdots < H_m$ be subgroups of $G$. For each $i$, $H_i$ is a subgroup of the finite group $H_{i+1}$, so $|H_{i+1}| = [H_{i+1} : H_i]\,|H_i|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), and $[H_{i+1} : H_i] \ge 2$ because $H_i \ne H_{i+1}$. Multiplying (this is [[grp.cosets.index-multiplicative]] applied along the chain),
+
+  $$|H_m| = |H_0| \prod_{i=0}^{m-1} [H_{i+1} : H_i] .$$
+
+  Taking $\Omega$ of both sides, and using that $\Omega$ turns products into sums,
+
+  $$\Omega(|H_m|) = \Omega(|H_0|) + \sum_{i=0}^{m-1} \Omega\big([H_{i+1} : H_i]\big) \ge 0 + m ,$$
+
+  since each index is at least $2$ and so has at least one prime factor. Finally $|H_m|$ divides $n$ by Lagrange's theorem, so $\Omega(|H_m|) \le \Omega(n)$. So $m \le \Omega(n)$.
+
+  Equality holds exactly when every inequality used is an equality: $\Omega(|H_0|) = 0$, so $H_0 = \lbrace e \rbrace$; every index has exactly one prime factor, so it is prime; and $\Omega(|H_m|) = \Omega(n)$, so $|H_m| = n$ and $H_m = G$.
+
+  *Groups of prime power order.* Let $n = p^k$. By [[grp.pgroups.subgroups-of-every-order]] $G$ has a subgroup $H_{k-1}$ of order $p^{k-1}$. Applying the same theorem to the group $H_{k-1}$ gives $H_{k-2} \le H_{k-1}$ of order $p^{k-2}$, and so on down to $H_0 = \lbrace e \rbrace$. Then $\lbrace e \rbrace = H_0 < H_1 < \cdots < H_k = G$, with $|H_i| = p^i$, has length $k = \Omega(p^k)$. $\blacksquare$
+
+
+  No second proof is offered. An induction on $|G|$ (remove the top of the chain, apply the bound in $H_{m-1}$, whose order is at most $n/2$) is the same idea, one index at a time.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 261
+  last: 284
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.pgroups.subgroups-of-every-order]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.pgroups.subgroups-of-every-order]].'
+- atom: grp.pgroups.subgroups-of-every-order
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.pgroups.subgroups-of-every-order]].'
+legacy_target: grp.order.chain-length-bound
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.pgroups.subgroups-of-every-order
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.pgroups.subgroups-of-every-order]].'
+  packaging:
+  - Direct; the construction for $p$-groups is a descent of $k$ steps.

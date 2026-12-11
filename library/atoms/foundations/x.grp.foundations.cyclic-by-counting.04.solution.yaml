@@ -1,0 +1,42 @@
+id: x.grp.foundations.cyclic-by-counting.04.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a)
+
+  | $p$ | $3$ | $5$ | $7$ | $11$ | $13$ | $17$ | $19$ | $23$ | $29$ | $31$ |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | order of $2$ | $2$ | $4$ | $3$ | $10$ | $12$ | $8$ | $18$ | $11$ | $28$ | $5$ |
+
+  So $2$ is a primitive root for $p = 3, 5, 11, 13, 19, 29$. (b) For example $8$ mod $19$, $8$ mod $13$ and $27$ mod $31$. (c) Exactly $\varphi(d)$; one of them is $g^{(p-1)/d}$ for a primitive root $g$.
+
+  (a) The order divides $p - 1$, so only divisors of $p - 1$ need to be tried. $2^3 = 8 \equiv 1 \pmod 7$. $2^4 = 16 \equiv -1 \pmod{17}$, so $2^8 \equiv 1$ and the order is $8$. $2^{11} = 2048 = 23 \cdot 89 + 1$, so the order mod $23$ divides the prime $11$ and is not $1$. $2^5 = 32 \equiv 1 \pmod{31}$. For $p = 11, 13, 19, 29$ the test of part 3 of [[grp.foundations.primitive-root-mod-p]] shows order $p - 1$ ([[grp.foundations.eg-generators-mod-small-primes]] and Exercise 2); for $p = 3$ and $p = 5$ the powers $2, 1$ and $2, 4, 3, 1$ do.
+
+  (b) and (c). By the theorem the group is cyclic of order $p - 1$; let $g$ be a primitive root. By [[grp.foundations.order-of-power]], $|g^{(p-1)/d}| = (p - 1)/\gcd(p - 1, (p-1)/d) = d$. By [[grp.foundations.elements-of-order-d-in-cyclic]] there are exactly $\varphi(d)$ elements of order $d$, the generators of $\langle g^{(p-1)/d} \rangle$. With $g = 2$ mod $19$: $2^{18/6} = 8$. With $g = 2$ mod $13$: $2^{12/4} = 8$. With $g = 3$ mod $31$: $3^{30/10} = 27$. The other correct answers are $12$ mod $19$; $5$ mod $13$; and $27^3, 27^7, 27^9$ mod $31$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 542
+  last: 567
+solves: x.grp.foundations.cyclic-by-counting.04
+techniques:
+- atom: tech.exponent-map
+  citation: '[[tech.exponent-map]]: an element of each order is found as a power of a generator, by arithmetic
+    on the exponent.'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.foundations.eg-generators-mod-small-primes
+- grp.foundations.eg-powers-of-an-element-of-order-100
+- grp.foundations.eg-subgroup-of-order-4-mod-13
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.order-of-power
+- grp.foundations.primitive-root-mod-p
+- tech.exponent-map
+annotations:
+  technique_note:
+  - '[[tech.exponent-map]]: an element of each order is found as a power of a generator, by arithmetic
+    on the exponent.'
+  related_uses:
+  - '[[grp.foundations.eg-subgroup-of-order-4-mod-13]]; [[grp.foundations.eg-powers-of-an-element-of-order-100]];
+    [[grp.abelian.converse-of-lagrange]], where an abelian group is shown to have a subgroup of every
+    order dividing its order.'

@@ -1,0 +1,32 @@
+id: x.grp.free.rank.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  For a subset $Z$ of $X$, let $F_Z$ be the set of reduced words all of whose letters are symbols of $Z$ or their inverses. It is a subgroup of $F(X)$: it contains the empty word; the formal inverse of a word uses the same symbols; and the product of two reduced words is obtained from their concatenation by deleting inverse pairs ([[grp.free.reduced-words-form-a-group]]), so its letters are among theirs.
+
+  Let $S$ generate $F(X)$, and let $Z$ be the set of symbols that occur in at least one element of $S$. Then $S \subseteq F_Z$, so $F(X) = \langle S \rangle \subseteq F_Z$. For a symbol $x \notin Z$, the one-letter word $x$ is not in $F_Z$. So $Z = X$.
+
+  Each element of $S$ is a word of finite length, so involves finitely many symbols, and $X = Z$ is the union over $s \in S$ of these finite sets. If $S$ were finite, $X$ would be finite. So $S$ is infinite, and a union of $\lvert S \rvert$ finite sets has cardinality at most $\lvert S \rvert$ (conventions), so $\lvert X \rvert \le \lvert S \rvert$. In particular no finite set generates $F(X)$. $\blacksquare$
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 656
+  last: 673
+solves: x.grp.free.rank.11
+techniques: []
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.false-countable-implies-fg
+- grp.free.free-group-needs-rank-generators
+- grp.free.reduced-words-form-a-group
+annotations:
+  technique_note:
+  - None from the registry. The proof records which symbols the generators involve and shows that a generating
+    set must involve every symbol.
+  related_uses:
+  - A countable group need not be finitely generated ([[grp.free.false-countable-implies-fg]]), and $F(X)$
+    for countably infinite $X$ is another witness. For finite $X$ the bound of this exercise is [[grp.free.free-group-needs-rank-generators]],
+    whose proof needs a different idea, since every generating set of $F_n$ involves all $n$ symbols but
+    the number of symbols involved does not bound the number of generators from below. That $F(X)$ embeds
+    in $F(a, b)$ for countable $X$ is [[grp.free.conjugates-free-of-infinite-rank]], so a finitely generated
+    group can have subgroups that are not.

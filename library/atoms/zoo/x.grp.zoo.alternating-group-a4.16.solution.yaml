@@ -1,0 +1,38 @@
+id: x.grp.zoo.alternating-group-a4.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  *Small cases.* $A_1$ and $A_2$ are trivial and $A_3$ has order 3, odd; none has a subgroup of index 2. $A_4$ has none, by [[grp.zoo.a4-subgroup-lattice]]. For $A_5$, of order 60, a subgroup of index 2 would be normal and $A_5$ is simple ([[grp.permutations.a5-simple]]).
+
+  *Conjecture.* No $A_n$ has a subgroup of index 2.
+
+  *Proof.* For $n \le 2$, $A_n$ is trivial. Let $n \ge 3$ and suppose $H \le A_n$ has index 2. Then $H$ contains every square of an element of $A_n$ ([[grp.zoo.index-two-subgroup-contains-squares]]). Every 3-cycle $t$ is even and $t = (t^2)^2$, with $t^2$ even, so $t \in H$. The 3-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]), so $H = A_n$, which does not have index 2. $\blacksquare$
+
+  *$S_n$.* For $n \ge 2$, $A_n$ has index 2 in $S_n$. If $H$ is any subgroup of index 2 in $S_n$, it contains every square, in particular every 3-cycle (for $n \ge 3$), so $H \supseteq A_n$, and the two have the same order, so $H = A_n$. For $n = 2$, $S_2$ has order 2 and its only subgroup of index 2 is the trivial one, which is $A_2$. So $S_n$ has exactly one subgroup of index 2 for every $n \ge 2$, and none for $n = 1$.
+
+  *What else a reader might find.* In the language of homomorphisms: $A_n$ has no surjection onto $C_2$, so every homomorphism from $A_n$ to an abelian group of order a power of 2 is trivial; and the sign is the only surjection from $S_n$ onto $C_2$. For $n \ge 5$ more is true: $A_n$ is simple and equal to its own derived subgroup, so it has no non-trivial abelian quotient at all, whereas $A_4$ has the quotient $C_3$.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 854
+  last: 875
+solves: x.grp.zoo.alternating-group-a4.16
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.reach-a-known-generating-set]]: the subgroup is shown to contain a set already known
+    to generate, the 3-cycles.'
+references:
+- grp.permutations.a5-simple
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.an-simple
+- grp.zoo.a4-subgroup-lattice
+- grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+- grp.zoo.index-two-subgroup-contains-squares
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.reach-a-known-generating-set]]: the subgroup is shown to contain a set already known to generate,
+    the 3-cycles.'
+  related_uses:
+  - The squares argument also shows that $A_4$ is the only subgroup of order 12 in $S_4$ ([[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]),
+    and the 3-cycles generating $A_n$ are reached in the proof that $A_n$ is simple ([[grp.permutations.an-simple]]).

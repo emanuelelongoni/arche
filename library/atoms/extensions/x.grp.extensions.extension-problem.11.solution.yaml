@@ -1,0 +1,41 @@
+id: x.grp.extensions.extension-problem.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Take composition series $\lbrace e \rbrace = N_0 \trianglelefteq N_1 \trianglelefteq \cdots \trianglelefteq N_r = N$ and $\lbrace e \rbrace = Q_0 \trianglelefteq Q_1 \trianglelefteq \cdots \trianglelefteq Q_s = Q$; finite groups have them ([[grp.series.composition-series]]).
+
+  *The bottom part.* $\iota$ is an isomorphism from $N$ onto $K = \iota(N)$, so $\lbrace e \rbrace = \iota(N_0) \trianglelefteq \cdots \trianglelefteq \iota(N_r) = K$ is a composition series of $K$, with $\iota(N_j)/\iota(N_{j-1}) \cong N_j / N_{j-1}$.
+
+  *The top part.* Let $M_k = \pi^{-1}(Q_k)$. Then $M_0 = \ker \pi = K$ and $M_s = G$. For $m \in M_k$ and $x \in M_{k-1}$, $\pi(m x m^{-1}) = \pi(m)\, \pi(x)\, \pi(m)^{-1} \in Q_{k-1}$, since $Q_{k-1}$ is normal in $Q_k$; so $M_{k-1} \trianglelefteq M_k$. The map $M_k \to Q_k / Q_{k-1}$, $m \mapsto \pi(m) Q_{k-1}$, is a homomorphism, surjective because $\pi$ maps $M_k$ onto $Q_k$ (every element of $Q_k$ is $\pi$ of something, which then lies in $M_k$), and its kernel is $\pi^{-1}(Q_{k-1}) = M_{k-1}$. By [[grp.homs.first-isomorphism]], $M_k / M_{k-1} \cong Q_k / Q_{k-1}$, which is simple. This is the correspondence of subgroups of $Q$ with subgroups of $G$ containing $K$ ([[grp.homs.correspondence]]), checked by hand.
+
+  *Together.* $\lbrace e \rbrace = \iota(N_0) \trianglelefteq \cdots \trianglelefteq \iota(N_r) = M_0 \trianglelefteq M_1 \trianglelefteq \cdots \trianglelefteq M_s = G$ is a chain of subgroups, each normal in the next, with simple factors: it is a composition series of $G$, and its factors are those of $N$ followed by those of $Q$. By [[grp.series.jordan-holder]] every composition series of $G$ has the same factors with multiplicity. $\blacksquare$
+
+  In particular the composition length of $G$ is the sum of those of $N$ and $Q$, and $G$ is solvable exactly when $N$ and $Q$ are, since a finite group is solvable exactly when its composition factors have prime order ([[grp.solvable.solvable-equivalent-definitions]]).
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 638
+  last: 659
+solves: x.grp.extensions.extension-problem.11
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.lift-from-a-quotient]] (the series of $Q$ pulled back to $G$) and [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]] (the series of $Q$ pulled back to $G$) and [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.series.composition-series
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.series.jordan-holder
+- grp.solvable.closure-properties
+- grp.solvable.solvable-equivalent-definitions
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]] (the series of $Q$ pulled back to $G$) and [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[grp.solvable.closure-properties]]; [[grp.series.composition-series-through-a-normal-subgroup]];
+    the order formula $|G| = |N|\,|Q|$ is the shadow of this statement in which each factor is replaced
+    by its order.'

@@ -1,0 +1,29 @@
+id: x.grp.actions.fixed-point-congruence.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** For both groups the orbit sizes are $1, 1, 2, 4, 4, 4$, and the fixed colourings are all white and all black. $16 - 2 = 14$ is even.
+
+  *Under $C_4$.* Sort by the number of black corners. None or four: one colouring each, fixed. One black corner: the quarter turn moves it round all four corners, an orbit of $4$. Three black corners (one white): likewise an orbit of $4$. Two black corners: there are $\binom{4}{2} = 6$ colourings; the four with two adjacent black corners form one orbit under the quarter turn, and the two with opposite black corners form an orbit of $2$, since $r$ swaps them and $r^2$ fixes each. So $16 = 1 + 1 + 4 + 4 + 4 + 2$.
+
+  *Under $D_4$.* Every orbit of $D_4$ is a union of orbits of $C_4$ and is made of colourings with the same number of black corners. The two classes with two black corners stay apart, because a symmetry of the square carries adjacent corners to adjacent corners. So the orbits are the same six sets.
+
+  In both cases $16 \equiv 2 \pmod 2$, as [[grp.actions.fixed-point-congruence]] requires for groups of order $4$ and $8$. The single element $r^2$ fixes the $4$ colourings in which opposite corners match, and the reflection in a diagonal fixes the $8$ colourings in which the two corners off that diagonal match; both numbers are even too.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 396
+  last: 415
+solves: x.grp.actions.fixed-point-congruence.03
+techniques: []
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-counting
+- grp.actions.pair-triangle-colourings-and-square-conjugation
+annotations:
+  technique_note:
+  - None from the registry. The orbits are found by listing, and the congruence is then checked against
+    them.
+  related_uses:
+  - '[[grp.actions.orbit-counting]] counts these orbits ($6$ of them) from the fixed colourings of each
+    element; [[grp.actions.pair-triangle-colourings-and-square-conjugation]].'

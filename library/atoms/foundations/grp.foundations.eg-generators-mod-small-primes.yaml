@@ -1,0 +1,23 @@
+id: grp.foundations.eg-generators-mod-small-primes
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (primitive roots mod $7, 11, 13, 17, 19, 23$).** For each prime the least primitive root is found by trying $g = 2, 3, \dots$ with part 3 of [[grp.foundations.primitive-root-mod-p]]: compute $g^{(p-1)/q}$ for the primes $q$ dividing $p - 1$. Once one primitive root $g$ is known, the others are the powers $g^k$ with $\gcd(k, p - 1) = 1$ ([[grp.foundations.generators-of-cyclic]]).
+
+  - $p = 7$, $p - 1 = 2 \cdot 3$: test $g^3$ and $g^2$. $2^3 = 8 \equiv 1$, so $2$ fails. $3^3 = 27 \equiv 6$ and $3^2 \equiv 2$: $3$ is a primitive root. All of them: $3, 5$ ($\varphi(6) = 2$).
+  - $p = 11$, $p - 1 = 2 \cdot 5$: test $g^5$ and $g^2$. $2^5 = 32 \equiv 10$ and $2^2 = 4$: $2$ is a primitive root. All: $2, 6, 7, 8$ ($\varphi(10) = 4$).
+  - $p = 13$, $p - 1 = 2^2 \cdot 3$: test $g^6$ and $g^4$. $2^6 = 64 \equiv 12$ and $2^4 = 16 \equiv 3$: $2$ is a primitive root. All: $2, 6, 7, 11$ ($\varphi(12) = 4$).
+  - $p = 17$, $p - 1 = 2^4$: test $g^8$ only. $2^8 = 256 \equiv 1$, so $2$ fails. $3^8 \equiv 16$: $3$ is a primitive root. All: $3, 5, 6, 7, 10, 11, 12, 14$ ($\varphi(16) = 8$).
+  - $p = 19$, $p - 1 = 2 \cdot 3^2$: test $g^9$ and $g^6$. $2^9 = 512 \equiv 18$ and $2^6 = 64 \equiv 7$: $2$ is a primitive root. All: $2, 3, 10, 13, 14, 15$ ($\varphi(18) = 6$), as in [[grp.foundations.eg-units-mod-19-by-order]].
+  - $p = 23$, $p - 1 = 2 \cdot 11$: test $g^{11}$ and $g^2$. $2^{11} = 2048 \equiv 1$, and also $3^{11} \equiv 1$ and $4^{11} \equiv 1$, so $2, 3, 4$ fail. $5^{11} \equiv 22$ and $5^2 \equiv 2$: $5$ is a primitive root. All: $5, 7, 10, 11, 14, 15, 17, 19, 20, 21$ ($\varphi(22) = 10$).
+
+  The least primitive roots $3, 2, 2, 3, 2, 5$ follow no visible rule, in line with the remark that the theorem gives no formula. For $p = 17$ the test has a single condition, $g^8 \ne 1$, and half of the units pass it.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 389
+  last: 400
+references:
+- grp.foundations.eg-units-mod-19-by-order
+- grp.foundations.generators-of-cyclic
+- grp.foundations.primitive-root-mod-p

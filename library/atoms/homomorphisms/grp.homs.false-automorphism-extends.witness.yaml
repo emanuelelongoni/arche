@@ -1,0 +1,16 @@
+id: grp.homs.false-automorphism-extends.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  In $D_4$ let $W = \lbrace e, r^2, s, r^2 s \rbrace$, a copy of $V_4$. By [[grp.homs.aut-of-v4]] the map exchanging $r^2$ and $s$ and fixing $r^2 s$ is an automorphism of $W$. No automorphism $f$ of $D_4$ extends it, because $r^2$ is central in $D_4$ and $s$ is not, and $f(Z(D_4)) = Z(D_4)$ ([[grp.homs.automorphisms-permute-classes]], part 1); so $f(r^2) = r^2$ for every automorphism $f$ of $D_4$.
+
+  *Where the argument fails.* An automorphism of $D_4$ must preserve properties defined using all of $D_4$, such as being central, and these can single out elements that look alike inside $W$. For a direct factor, $G = W \times K$, the map $(w, k) \mapsto (\alpha(w), k)$ does extend $\alpha$; $W$ here is not a direct factor of $D_4$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 508
+  last: 516
+refutes: grp.homs.false-automorphism-extends
+references:
+- grp.homs.aut-of-v4
+- grp.homs.automorphisms-permute-classes

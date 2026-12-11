@@ -1,0 +1,38 @@
+id: x.grp.foundations.first-consequences.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) *For $n \ge 0$, by induction.* For $n = 0$ both sides are $e$, since $aea^{-1} = aa^{-1} = e$. If $(aba^{-1})^n = ab^na^{-1}$, then
+
+  $$(aba^{-1})^{n+1} = (aba^{-1})^n (aba^{-1}) = ab^n a^{-1} a b a^{-1} = ab^n b a^{-1} = ab^{n+1}a^{-1},$$
+
+  using the definition of powers, the induction hypothesis, $a^{-1}a = e$, and $b^nb = b^{n+1}$.
+
+  *For $n = -k$ with $k \ge 1$.* By statement 2 of [[grp.foundations.laws-of-exponents]] applied to the element $aba^{-1}$, then the case just proved, then the reversal rule for three factors ([[grp.foundations.inverse-of-product]]) together with $(a^{-1})^{-1} = a$ and $(b^k)^{-1} = b^{-k}$:
+
+  $$(aba^{-1})^{-k} = \bigl((aba^{-1})^k\bigr)^{-1} = (ab^ka^{-1})^{-1} = (a^{-1})^{-1}(b^k)^{-1}a^{-1} = ab^{-k}a^{-1}.$$
+
+  (b) By (a) and statement 3 of [[grp.foundations.laws-of-exponents]], $ab^na^{-1} = (aba^{-1})^n = (b^k)^n = b^{kn}$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 656
+  last: 683
+solves: x.grp.foundations.first-consequences.05
+techniques: []
+references:
+- grp.foundations.eg-relation-forces-a-fifth-power
+- grp.foundations.inverse-of-product
+- grp.foundations.laws-of-exponents
+- grp.homs.inner-automorphisms
+- grp.products.semidirect-product
+annotations:
+  technique_note:
+  - None from the registry. Part (a) is an induction on $n$ upwards from $0$, with the negative case reduced
+    to it by the rule for inverses; part (b) substitutes.
+  related_uses:
+  - Part (a) says that $x \mapsto axa^{-1}$ respects powers; it respects all products, which is the statement
+    that conjugation is an automorphism ([[grp.homs.inner-automorphisms]]). It gives at once that $b$
+    and $aba^{-1}$ have the same order, part of `grp.foundations.order-of-conjugate` in the next lesson.
+    Part (b) is the computation behind [[grp.foundations.eg-relation-forces-a-fifth-power]] and Exercise
+    12, and it is used to multiply in semidirect products ([[grp.products.semidirect-product]]).

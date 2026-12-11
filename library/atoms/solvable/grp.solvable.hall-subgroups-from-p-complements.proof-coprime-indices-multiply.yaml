@@ -1,0 +1,34 @@
+id: grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on $p$-complements: coprime indices multiply.**
+
+  *Idea.* The indices of the $H_p$ are powers of distinct primes, hence pairwise coprime, and when two subgroups have coprime indices the index of their intersection is the product. So the intersection over a set $S$ of primes cuts out exactly the $S$-part of $|G|$.
+
+  *Proof.* By the order criterion ([[grp.solvable.p-complement]]), $|H_p| = n/n_p$, so $[G : H_p] = n_p$. Write $D_S = \bigcap_{p \in S} H_p$, with $D_\emptyset = G$. We prove $[G : D_S] = \prod_{p \in S} n_p$ by induction on the number of elements of $S$. For $S = \emptyset$ both sides are $1$. Otherwise write $S = S' \cup \lbrace q \rbrace$ with $q \notin S'$, so that $D_S = D_{S'} \cap H_q$. By the induction hypothesis $[G : D_{S'}] = \prod_{p \in S'} n_p$, a number not divisible by $q$, and $[G : H_q] = n_q$ is a power of $q$; the two indices are coprime. By the theorem on coprime indices ([[grp.cosets.coprime-indices]]), $[G : D_{S'} \cap H_q] = [G:D_{S'}] \cdot [G:H_q] = \prod_{p \in S} n_p$.
+
+  Now let $\pi$ be a set of primes and $S = P \setminus \pi$. Then $[G : D_S] = \prod_{p \in P \setminus \pi} n_p = n_{\pi'}$, so $|D_S| = n / n_{\pi'} = n_\pi$, and $D_S$ is a Hall $\pi$-subgroup by the order criterion. $\blacksquare$
+
+
+  The theorem on coprime indices is itself short: $[G : X \cap Y]$ is divisible by $[G:X]$ and by $[G:Y]$ (index is multiplicative along $X \cap Y \le X \le G$), hence by their product when they are coprime; and it is at most $[G:X][G:Y]$, since $g(X \cap Y) \mapsto (gX, gY)$ is a well-defined injective map from the cosets of $X \cap Y$ to pairs of cosets ([[grp.cosets.poincare]]). Exercise 5 asks for this step.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 280
+  last: 293
+cited_uses:
+- atom: grp.cosets.coprime-indices
+  citation: '[[grp.solvable.p-complement]], [[grp.cosets.coprime-indices]].'
+- atom: grp.solvable.p-complement
+  citation: '[[grp.solvable.p-complement]], [[grp.cosets.coprime-indices]].'
+legacy_target: grp.solvable.hall-subgroups-from-p-complements
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.poincare
+- grp.solvable.p-complement
+annotations:
+  uses_note:
+  - '[[grp.solvable.p-complement]], [[grp.cosets.coprime-indices]].'
+  packaging:
+  - Induction on the number of subgroups intersected.

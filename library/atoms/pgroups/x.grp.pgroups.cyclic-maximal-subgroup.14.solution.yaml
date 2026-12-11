@@ -1,0 +1,39 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $A = \langle x \rangle$ have order $N = p^{n-1}$. If $n = 1$ then $G$ has order $p$ and is $C_p$. Let $n \ge 2$ and choose $y \in G \setminus A$. The quotient $G/A$ has order $p$, so $y^p \in A$: $y^p = x^s$ for some integer $s$.
+
+  *If $p \nmid s$.* Then $x^s$ generates $A$ and has order $p^{n-1}$ ([[grp.foundations.order-of-power]]). Since $y \ne e$ lies in a $p$-group, the order of $y$ is $p$ times the order of $y^p$, that is $p^n$. So $G = \langle y \rangle \cong C_{p^n}$.
+
+  *If $p \mid s$.* Write $s = pt$ and put $y' = x^{-t} y$. Because $G$ is abelian, $y'^p = x^{-tp} y^p = x^{-s} x^s = e$. And $y' \notin A$, since $y \notin A$. So $y'$ has order $p$, $\langle y' \rangle \cap A = \lbrace e \rbrace$, and $A \langle y' \rangle$ has order $p^n$, so it is $G$. In an abelian group both subgroups are normal, so $G = A \times \langle y' \rangle \cong C_{p^{n-1}} \times C_p$ ([[grp.products.internal-direct-product]]). $\blacksquare$
+
+  In the language of the lesson, the data is $(1, s)$, $\sigma = p$, and replacing $y$ by $x^c y$ changes $s$ to $s + cp$: the residue of $s$ modulo $p$ cannot be changed, and it decides between the two groups. For $n \ge 2$ the two groups are different, since only the first has an element of order $p^n$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 939
+  last: 958
+solves: x.grp.pgroups.cyclic-maximal-subgroup.14
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]]: the generator $y$ is replaced by $x^{-t} y$ so that the
+    relation $y^p = x^s$ becomes $y''^p = e$. [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.change-the-presentation]]: the generator $y$ is replaced by $x^{-t} y$ so that the
+    relation $y^p = x^s$ becomes $y''^p = e$. [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.abelian.finite-structure
+- grp.foundations.order-of-power
+- grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order
+- grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
+- grp.products.internal-direct-product
+- tech.change-the-presentation
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]]: the generator $y$ is replaced by $x^{-t} y$ so that the relation
+    $y^p = x^s$ becomes $y''^p = e$. [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order]]; [[grp.abelian.finite-structure]],
+    of which this is a special case; Step 2 of [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]].'

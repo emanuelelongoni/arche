@@ -1,0 +1,61 @@
+id: grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the commutator pairing: change lifts by central elements.**
+
+  *Idea.* Two lifts of one element differ by a central element, which drops out of any commutator. Bilinearity is the product rule for commutators, with the conjugation removed because the commutators are central.
+
+  *Item 1.* Let $g, h \in G$. Since $\pi$ is a homomorphism, $\pi([g, h]) = [\pi(g), \pi(h)]$ (item 6 of [[grp.solvable.commutator-identities]]), and this is $e$ because $Q$ is abelian. So $[g, h] \in \ker \pi = \iota(A)$. Any other lifts of $\pi(g)$ and $\pi(h)$ are $g\, \iota(a)$ and $h\, \iota(b)$ with $a, b \in A$, since two elements with the same image differ by an element of the kernel. Then
+
+  $$[g\,\iota(a),\, h\,\iota(b)] = g\, \iota(a)\, h\, \iota(b)\, \iota(a)^{-1} g^{-1}\, \iota(b)^{-1} h^{-1} = g\, h\, g^{-1} h^{-1} = [g, h],$$
+
+  because $\iota(a)$ and $\iota(b)$ are central, so each can be moved next to its inverse and cancelled. Since $\iota$ is injective, $c_E$ is well defined.
+
+  *Item 2.* Let $x, x', y \in Q$ with lifts $g, g', h$. Then $gg'$ is a lift of $xx'$. The product rule (item 3 of [[grp.solvable.commutator-identities]]) gives
+
+  $$[g g', h] = \big(g\, [g', h]\, g^{-1}\big)\, [g, h] = [g', h]\, [g, h],$$
+
+  because $[g', h]$ lies in $\iota(A)$, which is central. So $\iota(c_E(xx', y)) = \iota(c_E(x', y))\, \iota(c_E(x, y)) = \iota(c_E(x, y) + c_E(x', y))$, and $c_E(xx', y) = c_E(x, y) + c_E(x', y)$ as $\iota$ is an injective homomorphism. The second product rule, $[g, hh'] = [g, h]\, (h\, [g, h']\, h^{-1})$, gives linearity in the second variable in the same way.
+
+  *Item 3.* $c_E(x, x) = 0$ because $[g, g] = e$. And $[h, g] = [g, h]^{-1}$ (item 1 of [[grp.solvable.commutator-identities]]), so $c_E(y, x) = -c_E(x, y)$.
+
+  *Item 4.* By definition of the factor set, $s(x)\, s(y) = \iota(f_s(x, y))\, s(xy)$ and $s(y)\, s(x) = \iota(f_s(y, x))\, s(yx) = \iota(f_s(y, x))\, s(xy)$, using $yx = xy$. So
+
+  $$[s(x), s(y)] = s(x)\, s(y)\, \big(s(y)\, s(x)\big)^{-1} = \iota(f_s(x, y))\, s(xy)\, s(xy)^{-1}\, \iota(f_s(y, x))^{-1} = \iota\big(f_s(x, y) - f_s(y, x)\big),$$
+
+  and $s(x), s(y)$ are lifts of $x, y$.
+
+  *Item 5.* Let $\theta$ be a morphism from $E$ to an extension $E' = (G', \iota', \pi')$. For lifts $g, h$ of $x, y$ in $G$, the elements $\theta(g), \theta(h)$ are lifts of $x, y$ in $G'$, since $\pi' \circ \theta = \pi$. As $\theta$ is a homomorphism with $\theta \circ \iota = \iota'$,
+
+  $$\iota'\big(c_{E'}(x, y)\big) = [\theta(g), \theta(h)] = \theta([g, h]) = \theta\big(\iota(c_E(x, y))\big) = \iota'\big(c_E(x, y)\big),$$
+
+  so $c_{E'} = c_E$. Now let $f$ be any normalised $2$-cocycle. By [[grp.extensions.group-from-cocycle]], the group $G_f$ is an extension of $A$ by $Q$ with the trivial action, hence central, and $x \mapsto (0, x)$ is a normalised section with factor set $f$. By item 4 for $G_f$, its pairing is $f - f^\tau$, which by items 2 and 3 is alternating and bilinear. If $f' = f + dc$ is cohomologous to $f$, then $dc(x, y) = c(x) + c(y) - c(xy)$ is symmetric in $x$ and $y$ because $xy = yx$, so $f' - f'^\tau = f - f^\tau$. So $[f] \mapsto f - f^\tau$ is well defined on $H^2(Q, A)$, and it is a homomorphism because $f \mapsto f - f^\tau$ is additive. By item 4 it sends the class $[f_s]$ of $E$ to $c_E$.
+
+  *Item 6.* If $G$ is abelian, every commutator is $e$ and $c_E = 0$. If $c_E = 0$, every commutator $[g, h]$ is $\iota(0) = e$, so $G$ is abelian. By item 4, $c_E = 0$ holds exactly when $f_s$ is symmetric, for any one normalised section $s$; so "for some" and "for every" are both equivalent to $c_E = 0$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 258
+  last: 293
+cited_uses:
+- atom: grp.extensions.factor-set
+  citation: '[[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]] (the definition of
+    $f_s$), [[grp.extensions.group-from-cocycle]].'
+- atom: grp.extensions.group-from-cocycle
+  citation: '[[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]] (the definition of
+    $f_s$), [[grp.extensions.group-from-cocycle]].'
+- atom: grp.solvable.commutator-identities
+  citation: '[[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]] (the definition of
+    $f_s$), [[grp.extensions.group-from-cocycle]].'
+legacy_target: grp.extensions.commutator-pairing
+references:
+- grp.extensions.factor-set
+- grp.extensions.group-from-cocycle
+- grp.solvable.commutator-identities
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]] (the definition of $f_s$),
+    [[grp.extensions.group-from-cocycle]].'
+  packaging:
+  - Direct.

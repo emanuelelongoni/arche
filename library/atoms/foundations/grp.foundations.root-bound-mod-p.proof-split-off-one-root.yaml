@@ -1,0 +1,45 @@
+id: grp.foundations.root-bound-mod-p.proof-split-off-one-root
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the root bound: split off one root and induct on the degree.**
+
+  *Idea.* If $c$ is a root, then $f(X) - f(c)$ is $(X - c)$ times a polynomial of degree one less. Any other root makes this product zero mod $p$ without making the factor $x - c$ zero, so it must be a root of the second factor; and there are at most $d - 1$ of those.
+
+  Induction on $d$. For $d = 0$, $f = c_0$ is a constant not divisible by $p$, so $f(x) = c_0 \not\equiv 0$ for every $x$: no roots, and $0 \le 0$.
+
+  Let $d \ge 1$ and suppose the statement holds for polynomials of degree $d - 1$ whose leading coefficient is not divisible by $p$. If $f$ has no root mod $p$, there is nothing to prove. Otherwise let $c$ be an integer with $f(c) \equiv 0 \pmod p$. For every $k \ge 1$ and all integers $x$,
+
+  $$x^k - c^k = (x - c)\left( x^{k-1} + x^{k-2} c + \dots + x c^{k-2} + c^{k-1} \right) ,$$
+
+  as one sees by multiplying out: the sum telescopes. Multiplying by $c_k$ and adding over $k = 1, \dots, d$ gives, for all integers $x$,
+
+  $$f(x) - f(c) = (x - c)\, q(x), \qquad q(X) = \sum_{k=1}^{d} c_k \left( X^{k-1} + X^{k-2} c + \dots + c^{k-1} \right) .$$
+
+  The polynomial $q$ has integer coefficients and degree $d - 1$, and its coefficient of $X^{d-1}$ is $c_d$, which comes from the term $k = d$ only; it is not divisible by $p$. By the induction hypothesis at most $d - 1$ classes $x$ satisfy $q(x) \equiv 0$.
+
+  Now let $x$ be any integer with $f(x) \equiv 0 \pmod p$. Then $(x - c)\, q(x) = f(x) - f(c) \equiv 0$, so $p$ divides the product $(x - c)\, q(x)$ of two integers. By Euclid's lemma for the prime $p$, $p$ divides $x - c$ or $p$ divides $q(x)$. So the class of $x$ is the class of $c$, or one of the at most $d - 1$ classes of roots of $q$. Hence $f$ has at most $1 + (d - 1) = d$ roots mod $p$.
+
+  For the last sentence of the theorem: $X^d - 1$ has leading coefficient $1$, not divisible by $p$. $\blacksquare$
+
+
+  The identity $f(x) - f(c) = (x - c)\, q(x)$ holds for integers and uses commutativity when the powers of $x$ and $c$ are collected; the step "a product that is zero has a zero factor" uses that $p$ is prime. These are the two places at which the false neighbours below break the argument.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 292
+  last: 317
+cited_uses:
+- atom: grp.foundations.eg-residues-under-addition
+  citation: Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's
+    lemma for a prime.
+legacy_target: grp.foundations.root-bound-mod-p
+references:
+- grp.foundations.eg-residues-under-addition
+- tech.polynomial-root-bound
+annotations:
+  uses_note:
+  - Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's lemma
+    for a prime.
+  packaging:
+  - Induction on the degree. The technique that the rest of the lesson builds on it is [[tech.polynomial-root-bound]].

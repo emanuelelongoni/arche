@@ -1,0 +1,41 @@
+id: x.grp.permutations.a5-simple.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Write $m = |N|$ and $d = 60 / m$ for the index. By [[grp.permutations.orders-in-a-quotient]], if a prime $p$ does not divide $d$, then $N$ contains every element of order $p$.
+
+  (a) If $5$ does not divide $d$, then $N$ contains $e$ and the $24$ elements of order $5$, so $m \ge 25$; the divisors of $60$ that are at least $25$ are $30$ and $60$. If $5$ divides $d$, then $m = 60 / d$ divides $60 / 5 = 12$. $\blacksquare$
+
+  (b) By (a) there are two cases.
+
+  *$m = 30$.* Then $d = 2$, which $3$ does not divide, so $N$ contains the $20$ elements of order $3$ as well as the $24$ of order $5$ and $e$: $m \ge 45$. That contradicts $m = 30$.
+
+  *$m$ divides $12$.* If $3$ divides $m$, then $3$ does not divide $d$, because $3$ divides $60 = m d$ only once. Then $N$ contains the $20$ elements of order $3$, and $m \ge 21 > 12$, a contradiction. So $3$ does not divide $m$, and a divisor of $12$ not divisible by $3$ is $1$, $2$ or $4$.
+
+  So $m \in \lbrace 1, 2, 4, 60 \rbrace$. $\blacksquare$
+
+  (c) By (b), it is enough to exclude $m = 4$ and $m = 2$. If $m = 4$, then $d = 15$ is odd, so $N$ contains the $15$ elements of order $2$, and $m \ge 16$: a contradiction. If $m = 2$, write $N = \lbrace e, z \rbrace$; for each $g \in G$ the conjugate $g z g^{-1}$ lies in $N$ and is not $e$, so it equals $z$, and $z \ne e$ commutes with every element of $G$, against the hypothesis. So $m$ is $1$ or $60$, and $G$, which is not trivial, is simple. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 1025
+  last: 1054
+solves: x.grp.permutations.a5-simple.19
+techniques:
+- atom: tech.catch-elements-of-coprime-order
+  citation: '[[tech.catch-elements-of-coprime-order]], with the counts given in the statement.'
+references:
+- grp.permutations.a5-simple.proof-orders-in-the-quotient
+- grp.permutations.orders-in-a-quotient
+- grp.sylow.order-pqr
+- grp.sylow.simple-of-order-60
+- tech.catch-elements-of-coprime-order
+annotations:
+  technique_note:
+  - '[[tech.catch-elements-of-coprime-order]], with the counts given in the statement.'
+  related_uses:
+  - This is [[grp.permutations.a5-simple.proof-orders-in-the-quotient]] with $A_5$ replaced by the numbers
+    it supplied. In [[grp.sylow.simple-of-order-60]] the count of $24$ elements of order $5$ comes from
+    Sylow's theorems (six subgroups of order $5$), and the conclusion is that such a group is isomorphic
+    to $A_5$. Counting elements of prime order until a normal subgroup has no room is the standard first
+    attack on a group of given order ([[grp.sylow.order-pqr]]).

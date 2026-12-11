@@ -1,0 +1,47 @@
+id: grp.abelian.embeds-in-divisible.proof-separate-points-by-maps-to-q-mod-z
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the embedding theorem: enough homomorphisms to $\mathbb{Q}/\mathbb{Z}$.**
+
+  *Idea.* For each non-zero $x$ there is a homomorphism $G \to \mathbb{Q}/\mathbb{Z}$ that does not kill $x$: build it on $\langle x \rangle$ and extend. All these homomorphisms together form one injective homomorphism into a product of copies of $\mathbb{Q}/\mathbb{Z}$.
+
+  *Step 1.* Let $x \in G$, $x \ne 0$. If $x$ has infinite order, each element of $\langle x \rangle$ is $mx$ for exactly one integer $m$, and $f(mx) = \overline{m/2}$ defines a homomorphism $f : \langle x \rangle \to \mathbb{Q}/\mathbb{Z}$ with $f(x) = \overline{1/2} \ne 0$. If $x$ has finite order $n \ge 2$, put $f(mx) = \overline{m/n}$; this is well defined, because $mx = m'x$ means that $n$ divides $m - m'$, and then $m/n - m'/n$ is an integer; it is a homomorphism, and $f(x) = \overline{1/n} \ne 0$ because $n \ge 2$. The group $\mathbb{Q}/\mathbb{Z}$ is divisible ([[grp.abelian.divisible-closure]]), so by [[grp.abelian.homomorphisms-into-divisible-extend]] $f$ extends to a homomorphism $\chi : G \to \mathbb{Q}/\mathbb{Z}$, and $\chi(x) = f(x) \ne 0$.
+
+  *Step 2.* Let $X = G \setminus \lbrace 0 \rbrace$, and for each $x \in X$ choose a homomorphism $\chi_x : G \to \mathbb{Q}/\mathbb{Z}$ with $\chi_x(x) \ne 0$, as Step 1 allows. Let $E = \prod_{x \in X} \mathbb{Q}/\mathbb{Z}$, which is divisible by part 2 of [[grp.abelian.divisible-closure]]. Define $\Phi : G \to E$ by $\Phi(g) = (\chi_x(g))_{x \in X}$. It is a homomorphism, because each coordinate is. If $g \ne 0$, the coordinate of $\Phi(g)$ at $x = g$ is $\chi_g(g) \ne 0$, so $\Phi(g) \ne 0$. So $\Phi$ is injective, and $G \cong \Phi(G) \le E$. (If $G = 0$, then $E$ is the empty product, the zero group.) $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 453
+  last: 470
+cited_uses:
+- atom: grp.abelian.divisible-closure
+  citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
+    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
+    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+- atom: grp.order.axiom-of-choice
+  citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
+    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+- atom: grp.order.zorn
+  citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
+    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.homomorphisms-into-divisible-extend
+- grp.order.axiom-of-choice
+- grp.order.zorn
+- tech.map-into-a-product-by-components
+annotations:
+  uses_note:
+  - '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
+    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+  packaging:
+  - Direct. The technique of Step 2 is [[tech.map-into-a-product-by-components]].
+proves: grp.abelian.embeds-in-divisible

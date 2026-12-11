@@ -1,0 +1,37 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.19.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  By Fermat's theorem $r^p \equiv r \pmod p$ ([[grp.cosets.fermat-euler]]), so $r \equiv r^p \equiv 1 \pmod p$. If $r = 1$ there is nothing to prove. Otherwise write $r = 1 + p^j u$ with $j \ge 1$ and $p \nmid u$. By the binomial theorem
+
+  $$r^p = 1 + p^{j+1} u + \sum_{i=2}^{p-1} \binom{p}{i} p^{ij} u^i + p^{pj} u^p .$$
+
+  For $2 \le i \le p - 1$ the binomial coefficient is divisible by $p$, so the term is divisible by $p^{1 + 2j}$, and $1 + 2j \ge j + 2$ because $j \ge 1$. The last term is divisible by $p^{pj}$, and $pj \ge 3j \ge j + 2$ because $p \ge 3$ and $j \ge 1$. So
+
+  $$r^p \equiv 1 + p^{j+1} u \pmod{p^{j+2}} ,$$
+
+  and since $p \nmid u$, $r^p - 1$ is divisible by $p^{j+1}$ and not by $p^{j+2}$. As $p^m$ divides $r^p - 1$, $m \le j + 1$, that is $j \ge m - 1$, and $r = 1 + p^j u \equiv 1 \pmod{p^{m-1}}$. $\blacksquare$
+
+  *For $p = 2$.* The initial step still gives $r \equiv 1 \pmod 2$. The failure is in the binomial expansion: for $r = 1 + 2^j u$ the expansion is $r^2 = 1 + 2^{j+1} u + 2^{2j} u^2$, and when $j = 1$ the last term is not divisible by $2^{j+2} = 8$: it is as large as the middle term. For example $r = 3 = 1 + 2$ has $r^2 = 9 = 1 + 8$, divisible by $2^3$, not just by $2^2$. Indeed $r = -1$ satisfies $r^2 \equiv 1$ modulo every $2^m$ and is not $\equiv 1 \pmod{2^{m-1}}$ for $m \ge 3$. For $j \ge 2$ the argument does work for $p = 2$: if $r \equiv 1 \pmod 4$ and $r^2 \equiv 1 \pmod{2^m}$, then $r \equiv 1 \pmod{2^{m-1}}$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 1075
+  last: 1098
+solves: x.grp.pgroups.cyclic-maximal-subgroup.19
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.cosets.fermat-euler
+- grp.extensions.coprime-automorphism-of-cyclic-p-group
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - '[[grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one]], the companion argument for
+    $p = 2$; Proofs A and B of [[grp.pgroups.non-abelian-order-p-cubed-odd]], where the case $m = 2$ is
+    done with Fermat''s theorem alone; [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'

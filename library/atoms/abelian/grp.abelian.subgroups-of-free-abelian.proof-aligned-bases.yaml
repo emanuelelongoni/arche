@@ -1,0 +1,34 @@
+id: grp.abelian.subgroups-of-free-abelian.proof-aligned-bases
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **A second proof that subgroups of a free abelian group of rank $n$ are free of rank at most $n$ (the theorem of lesson 09): align a basis.**
+
+  *Idea.* An aligned basis exhibits a basis of the subgroup consisting of multiples of $k \le n$ basis vectors of the whole group.
+
+  Let $F$ be free abelian of rank $n$ and $H \le F$. By [[grp.abelian.aligned-bases]], proved by Proof B, there are a basis $f_1, \dots, f_n$ of $F$, an integer $k \le n$ and positive integers $d_1, \dots, d_k$ with $d_1 f_1, \dots, d_k f_k$ a basis of $H$. So $H$ is free abelian with a basis of $k \le n$ elements, and its rank is $k$ by [[grp.abelian.rank-well-defined]]. $\blacksquare$
+
+  *Why this is not circular.* Proof B of aligned bases uses the lemma on kernels of homomorphisms onto $\mathbb{Z}$, the universal property of a basis and the description of the subgroups of $\mathbb{Z}$. It does not cite the theorem being proved here, or the theorem of lesson 02 on subgroups of $n$-generated groups, and it never assumes that $H$ is finitely generated or free: $H$ enters only through images $g(H) \subseteq \mathbb{Z}$ and through $H \cap \ker f$, a subgroup of a group with an explicit basis of $n - 1$ elements, which the induction hypothesis handles. The rank theorem used in the last line ([[grp.abelian.rank-well-defined]]) is proved in lesson 09 by counting $F/2F$ or by linear algebra over $\mathbb{Q}$, and neither proof uses a theorem on subgroups of free or of $n$-generated abelian groups. Nor does part 3 of [[grp.abelian.product-of-cyclics-covers]], used in the next proof: lesson 02 proves it by reordering factors. Proof A of aligned bases could not be used here, because it writes $H$ as $R(A)$, which needs $H$ finitely generated in advance.
+
+
+  Lesson 09 proves this theorem by projecting onto the last coordinate and splitting off the image, one coordinate at a time. The proof here chooses, among all homomorphisms to $\mathbb{Z}$, the best one to split off, and so obtains more: a basis of $H$ made of multiples of part of a basis of $F$, which a coordinate projection does not give.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 546
+  last: 559
+cited_uses:
+- atom: grp.abelian.aligned-bases
+  citation: '[[grp.abelian.aligned-bases]] (Proof B only), [[grp.abelian.rank-well-defined]].'
+- atom: grp.abelian.rank-well-defined
+  citation: '[[grp.abelian.aligned-bases]] (Proof B only), [[grp.abelian.rank-well-defined]].'
+legacy_target: grp.abelian.subgroups-of-free-abelian
+references:
+- grp.abelian.aligned-bases
+- grp.abelian.product-of-cyclics-covers
+- grp.abelian.rank-well-defined
+annotations:
+  uses_note:
+  - '[[grp.abelian.aligned-bases]] (Proof B only), [[grp.abelian.rank-well-defined]].'
+  packaging:
+  - Direct.

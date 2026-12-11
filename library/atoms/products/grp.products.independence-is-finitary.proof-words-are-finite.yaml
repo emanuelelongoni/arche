@@ -1,0 +1,32 @@
+id: grp.products.independence-is-finitary.proof-words-are-finite
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that independence is decided by finite subfamilies.**
+
+  *Idea.* An element of a join is a finite word, so it already lies in the join of finitely many members.
+
+  Suppose the family is independent, and let $F$ be finite and $j \notin F$. Then $\langle H_i : i \in F \rangle \subseteq \langle H_i : i \neq j \rangle$, because the second subgroup contains every $H_i$ with $i \in F$. So $H_j \cap \langle H_i : i \in F \rangle \subseteq H_j \cap \langle H_i : i \neq j \rangle = \lbrace e \rbrace$.
+
+  Conversely, suppose the finite condition holds and let $x \in H_j \cap \langle H_i : i \neq j \rangle$. By [[grp.foundations.generated-subgroup]], $x$ is a finite product $y_1 y_2 \cdots y_r$ in which each $y_s$ or its inverse lies in some $H_{i_s}$ with $i_s \neq j$; since each $H_{i_s}$ is a subgroup, $y_s$ itself lies in $H_{i_s}$. Let $F = \lbrace i_1, \dots, i_r \rbrace$, a finite set not containing $j$. Then $x \in \langle H_i : i \in F \rangle$, so $x \in H_j \cap \langle H_i : i \in F \rangle = \lbrace e \rbrace$.
+
+  For the last sentence: the subfamily indexed by a finite set $F'$ is independent exactly when $H_j \cap \langle H_i : i \in F' \setminus \lbrace j \rbrace \rangle = \lbrace e \rbrace$ for every $j \in F'$. Taking $F' = F \cup \lbrace j \rbrace$ turns this into the finite condition, and every pair ($F$ finite, $j \notin F$) arises so. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 321
+  last: 334
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.products.independent-family]].'
+- atom: grp.products.independent-family
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.products.independent-family]].'
+legacy_target: grp.products.independence-is-finitary
+references:
+- grp.foundations.generated-subgroup
+- grp.products.independent-family
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.products.independent-family]].'
+  packaging:
+  - Direct, both directions.

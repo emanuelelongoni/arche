@@ -1,0 +1,19 @@
+id: grp.classification.order-statistics
+kind: definition
+cluster: classification
+status: draft
+body: |-
+  **Definition (order statistics).** Let $G$ be a finite group. Its *order statistics* are the values of the function that sends each positive integer $d$ to the number of elements of $G$ of order exactly $d$. We write them as a list of pairs $d{:}c$, meaning $c$ elements of order $d$, leaving out the identity and every $d$ with $c = 0$. For example $D_4$ has order statistics $2{:}5,\ 4{:}2$.
+
+  For each $d \ge 1$ write $s_d(G)$ for the number of solutions of $x^d = e$ in $G$. Since $x^d = e$ exactly when the order of $x$ divides $d$ ([[grp.foundations.order-of-element]]), $s_d(G)$ is the sum, over the divisors $k$ of $d$, of the number of elements of order $k$; the divisor $k = 1$ contributes the identity, which the written list leaves out. For example $s_2(D_4) = 1 + 5 = 6$. So the numbers $s_d(G)$ are determined by the order statistics; conversely the order statistics are recovered from the $s_d(G)$ by Möbius inversion, which this lesson does not need.
+
+  The number of groups of order $n$, counted up to isomorphism, is written $\operatorname{gnu}(n)$. So $\operatorname{gnu}(4) = 2$ and $\operatorname{gnu}(8) = 5$.
+
+  The order statistics are an isomorphism invariant ([[grp.classification.standard-invariants]]).
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 144
+  last: 152
+references:
+- grp.classification.standard-invariants
+- grp.foundations.order-of-element

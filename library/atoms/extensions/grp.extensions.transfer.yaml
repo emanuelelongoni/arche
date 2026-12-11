@@ -1,0 +1,22 @@
+id: grp.extensions.transfer
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the transfer).** Let $H$ be a subgroup of finite index $n$ in $G$, and let $t_1, \dots, t_n$ be a left transversal of $H$. For $g \in G$ and each $i$ there is exactly one index $g(i)$ with $g t_i \in t_{g(i)} H$; put
+
+  $$h_i = t_{g(i)}^{-1}\, g\, t_i \in H, \qquad \text{so that} \qquad g\, t_i = t_{g(i)}\, h_i .$$
+
+  1. For each $g$, the rule $i \mapsto g(i)$ is a permutation of $\lbrace 1, \dots, n \rbrace$, and $(gg')(i) = g(g'(i))$ for all $g, g' \in G$.
+  2. The coset
+  $$V(g) = h_1 h_2 \cdots h_n\, H' \in H/H'$$
+  depends only on $g$: not on the choice of transversal, nor on the order in which its members are numbered.
+  3. The map $V \colon G \to H/H'$ is a homomorphism. It is called the *transfer* from $G$ to $H/H'$.
+
+  The hypothesis that the index is finite is what makes the product finite. The passage to $H/H'$ cannot be dropped: [[grp.extensions.false-transfer-without-abelianising]].
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 126
+  last: 138
+references:
+- grp.extensions.false-transfer-without-abelianising

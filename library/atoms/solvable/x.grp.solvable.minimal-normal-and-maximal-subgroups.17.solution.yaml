@@ -1,0 +1,37 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.17.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $P$ acts on the set $N$ by conjugation, $y \mapsto gyg^{-1}$ for $g \in P$, since $N$ is normal. Let $F = \lbrace y \in N : gyg^{-1} = y \text{ for all } g \in P \rbrace$, the set of fixed points. $P$ is a $p$-group, so every orbit that is not a single point has size divisible by $p$, and $|F| \equiv |N| \equiv 0 \pmod p$ ([[grp.actions.fixed-point-congruence]]). As $e \in F$, $|F| \ge p$, so $F \ne 1$. $F$ is a subgroup of $N$ (if $y, z$ are fixed by conjugation by $g$, so are $yz$ and $y^{-1}$). $F$ is normal in $G$: for $h \in G$, $y \in F$ and $g \in P$, write $g = h g' h^{-1}$ with $g' = h^{-1} g h \in P$ ($P$ is normal); then $g (hyh^{-1}) g^{-1} = h g' y g'^{-1} h^{-1} = hyh^{-1}$. So $hFh^{-1} \subseteq F$. By the minimality of $N$, $F = N$: every element of $P$ commutes with every element of $N$.
+
+  (b) Let $G$ be a finite $p$-group and $N$ a minimal normal subgroup. $G$ is solvable ([[grp.solvable.p-groups-solvable]]), so $N$ is elementary abelian, and it is a $p$-group. Apply (a) with $P = G$: $G$ centralises $N$, so $N \le Z(G)$. Then every subgroup of $N$ is normal in $G$ (conjugation fixes it pointwise), so $N$ has no subgroups other than $1$ and $N$, and $|N| = p$.
+
+  (c) Suppose $[G : C_G(N)]$ is a power of $p$. The argument of (a) applies with the $p$-group $\bar G = G/C_G(N)$ acting on $N$ by $gC_G(N) \cdot y = gyg^{-1}$ (well defined, since each element of $C_G(N)$ acts as the identity): the fixed points form a non-trivial subgroup of $N$, normal in $G$ (now every element of $G$ fixes it pointwise), so it is $N$. So every element of $G$ acts on $N$ as the identity, $N \le Z(G)$, every subgroup of $N$ is normal in $G$, and $|N| = p$, contradicting $|N| \ge p^2$.
+
+  *Example.* In $A_4$, $N = V_4$ has order $4$ and $[A_4 : C_{A_4}(V_4)] = [A_4 : V_4] = 3$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 863
+  last: 886
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.17
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.fixed-vector
+- grp.pgroups.normal-meets-centre
+- grp.solvable.false-minimal-normal-subgroup-is-cyclic
+- grp.solvable.p-groups-solvable
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - '[[grp.actions.fixed-vector]]; [[grp.pgroups.normal-meets-centre]], the same fixed-point count applied
+    to conjugation on a normal subgroup of a $p$-group; [[grp.solvable.false-minimal-normal-subgroup-is-cyclic]],
+    whose smallest-witness argument this exercise sharpens.'

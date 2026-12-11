@@ -1,0 +1,33 @@
+id: x.grp.abelian.converse-of-lagrange.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) and (d): $15$ divides $30$ and $8$ divides $16$, so these follow from [[grp.abelian.converse-of-lagrange]].
+
+  (b) By [[grp.abelian.cauchy-abelian]] there are elements $x$ of order $3$ and $y$ of order $5$. They commute. If $(xy)^k = e$ then $x^k = y^{-k}$ lies in $\langle x \rangle \cap \langle y \rangle$, whose order divides both $3$ and $5$, so $x^k = y^k = e$, and $3$ and $5$ both divide $k$. Conversely $(xy)^{15} = x^{15} y^{15} = e$. So $xy$ has order $15$.
+
+  (c) In $C_2 \times C_2 \times C_2 \times C_2$ every element satisfies $x^2 = e$, so no element has order $8$. ($C_4 \times C_4$ is another witness: every element satisfies $x^4 = e$.)
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 362
+  last: 386
+solves: x.grp.abelian.converse-of-lagrange.03
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]] in (b).'
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.converse-of-lagrange
+- grp.abelian.exponent
+- grp.foundations.commuting-coprime-orders
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]] in (b).'
+  related_uses:
+  - '[[grp.foundations.commuting-coprime-orders]] is the general form of (b); [[grp.abelian.exponent]]
+    finds an element whose order is the least common multiple of all element orders, which in (c) is $2$
+    or $4$, short of $8$.'

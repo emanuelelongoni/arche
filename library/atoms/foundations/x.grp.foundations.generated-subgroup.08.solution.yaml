@@ -1,0 +1,25 @@
+id: x.grp.foundations.generated-subgroup.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $g^{-1} (gt) g^{-1} = g^{-1} (tg) g^{-1}$.
+
+  It is obtained by multiplying both sides of $gt = tg$ by $g^{-1}$ on the left and on the right; equal elements stay equal when multiplied by the same element on the same side. The left side is $(g^{-1} g) t g^{-1} = t g^{-1}$ and the right side is $g^{-1} t (g g^{-1}) = g^{-1} t$, by associativity and $g^{-1} g = g g^{-1} = e$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 686
+  last: 703
+solves: x.grp.foundations.generated-subgroup.08
+techniques: []
+references:
+- grp.cosets.centraliser
+- grp.cosets.normal-subgroup
+- grp.foundations.check-on-generators
+annotations:
+  technique_note:
+  - None from the registry. The step multiplies an equation by an inverse on both sides.
+  related_uses:
+  - The same step in Proof A of [[grp.foundations.check-on-generators]]; the set $C$ is the centraliser
+    of $T$ ([[grp.cosets.centraliser]]); the same manipulation shows that a conjugate of a subgroup is
+    a subgroup in [[grp.cosets.normal-subgroup]].

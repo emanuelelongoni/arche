@@ -1,0 +1,26 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) If $\Phi(G) = \lbrace e \rbrace$ then $G \cong G/\Phi(G)$, which is elementary abelian by part 2 of [[grp.pgroups.frattini-of-p-group]]. Conversely, if $G$ is elementary abelian, then the normal subgroup $N = \lbrace e \rbrace$ has $G/N \cong G$ elementary abelian, so $\Phi(G) \le \lbrace e \rbrace$ by part 3.
+
+  (b) Every $p$-th power is $e$, so $G^p = \lbrace e \rbrace$ and $\Phi(G) = G^p G' = G'$ by part 1.
+
+  (c) $G' = \lbrace e \rbrace$, so $\Phi(G) = G^p$. In an abelian group $(xy)^p = x^p y^p$ and $(x^p)^{-1} = (x^{-1})^p$, so the set of $p$-th powers contains $e$ and is closed under products and inverses; it is therefore the subgroup it generates. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 675
+  last: 692
+solves: x.grp.pgroups.frattini-and-burnside-basis.09
+techniques: []
+references:
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.omega-and-p-th-powers
+- grp.zoo.heisenberg-p
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off one part of the theorem on $\Phi(G)$.
+  related_uses:
+  - Part (c) is the subgroup $A^p$ of [[grp.pgroups.omega-and-p-th-powers]]; part (b) applies to the Heisenberg
+    groups for odd $p$ ([[grp.zoo.heisenberg-p]]) and gives $\Phi = G'$ for every group of exponent $p$.

@@ -1,0 +1,18 @@
+id: grp.foundations.commuting-powers
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (powers of commuting elements commute).** Let $a, b \in G$ with $ab = ba$. Then for all integers $m$ and $n$:
+
+  1. $a^m b^n = b^n a^m$;
+  2. $(ab)^n = a^n b^n$.
+
+  Statement 2 is statement 4 of [[grp.foundations.laws-of-exponents]], repeated so that what is known about a commuting pair stands in one place. Statement 1 for all $m$ and $n$ contains $ab = ba$ as its case $m = n = 1$, so its converse is true. The converse for one fixed exponent $m$, with $n = 1$, is true for $m = 1$ and $m = -1$ and false in general, for instance for $m = 0$ and for $m = 2$: [[grp.foundations.false-commuting-powers-give-commuting]].
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 158
+  last: 165
+references:
+- grp.foundations.false-commuting-powers-give-commuting
+- grp.foundations.laws-of-exponents

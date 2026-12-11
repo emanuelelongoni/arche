@@ -1,0 +1,30 @@
+id: grp.linear.eg-four-subgroups-above-b-in-gl3
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the four subgroups of $GL_3(F)$ containing $B$).** For $n = 3$ the subsets $J$ of $\lbrace 1, 2 \rbrace$ give, by [[grp.linear.parabolic-subgroups]]:
+
+  $$B = \begin{pmatrix} \ast & \ast & \ast \\ 0 & \ast & \ast \\ 0 & 0 & \ast \end{pmatrix}, \quad P_{\lbrace 1 \rbrace} = \begin{pmatrix} \ast & \ast & \ast \\ \ast & \ast & \ast \\ 0 & 0 & \ast \end{pmatrix}, \quad P_{\lbrace 2 \rbrace} = \begin{pmatrix} \ast & \ast & \ast \\ 0 & \ast & \ast \\ 0 & \ast & \ast \end{pmatrix}, \quad GL_3(F).$$
+
+  $P_{\lbrace 1 \rbrace}$ is the stabiliser of the plane $V_2$ (it need not fix $V_1$, and it contains $P_{s_1}$); it is $B \cup C(213)$. $P_{\lbrace 2 \rbrace}$ is the stabiliser of the line $V_1 = \langle e_1 \rangle$, the group of [[grp.linear.point-stabiliser-structure]]; it is $B \cup C(132)$. The two meet in $B$ and together generate $GL_3(F)$, because the only $J$ containing both $1$ and $2$ is $\lbrace 1, 2 \rbrace$. Over $\mathbb{F}_q$ the four orders are
+
+  $$|B| = (q-1)^3 q^3, \qquad |P_{\lbrace 1 \rbrace}| = |P_{\lbrace 2 \rbrace}| = (1 + q)\,|B|, \qquad |GL_3(\mathbb{F}_q)| = (1 + q)(1 + q + q^2)\,|B|,$$
+
+  that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. For $q = 2$ the two middle groups are the two kinds of subgroup $S_4$ of [[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]. They have the same order for every $q$ but are never conjugate in $GL_3(F)$ (Exercise 21).
+
+  **Dropping hypotheses.**
+
+  - *$F$ a field.* Over the ring $\mathbb{Z}$ the decomposition fails already for $2 \times 2$ matrices. The invertible upper triangular integer matrices have diagonal entries $\pm 1$, so the lower left entry of $b\,w\,b'$ is $\pm 1$ (it is the product $z x'$ computed in the pair above). The matrix $\begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix}$ has determinant $1$ and lower left entry $2$: it is neither upper triangular nor of the form $b\,w\,b'$. The step of the algorithm that fails is the division by the pivot.
+  - *$|F| \ge 3$ in the normaliser of $T$:* see [[grp.linear.false-normaliser-of-torus-over-f2]].
+  - *$F$ finite in the counts.* Statements about orders need $\mathbb{F}_q$; everything else in the lesson (the decomposition, the normal form, the multiplication rule, the normalisers, the $2^{n-1}$ subgroups) holds over every field, with the same proofs.
+  - *Adjacent transpositions in the multiplication rule.* For a transposition that is not adjacent the rule fails: see Exercise 19, where $B \cup C(w)$ is a subgroup only for $w = e$ and $w = s_i$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 702
+  last: 719
+references:
+- grp.linear.eg-two-classes-of-s4-in-gl3-f2
+- grp.linear.false-normaliser-of-torus-over-f2
+- grp.linear.parabolic-subgroups
+- grp.linear.point-stabiliser-structure

@@ -1,0 +1,25 @@
+id: x.grp.nilpotent.commutator-calculus.06
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  **Exercise 6.** The lines below, put in the right order, prove the Hall–Witt identity. Two lines do not belong to the proof. Give the order and name the two lines.
+
+  - **A.** Applying the substitution once more gives $[z, x^{-1}, y]^x = w^{-1} u$, because it turns $v$ into $w$ and $w$ into $u$.
+  - **B.** So $[x, y^{-1}, z] = y x^{-1} y^{-1} x \cdot z^{-1} \cdot x^{-1} y x y^{-1} \cdot z$, by the definition of a commutator applied to $[x, y^{-1}]$ and $z$.
+  - **C.** Since $u$, $v$ and $w$ commute with one another, the three factors may be multiplied in any order.
+  - **D.** Put $u = x z x^{-1} y x$, $v = y x y^{-1} z y$ and $w = z y z^{-1} x z$. The expression just found for $[x, y^{-1}, z]^y$ is $u^{-1} v$.
+  - **E.** First, $[x, y^{-1}] = x^{-1} y x y^{-1}$, and its inverse is $y x^{-1} y^{-1} x$.
+  - **F.** Therefore the product of the three factors is $u^{-1} v \cdot v^{-1} w \cdot w^{-1} u = e$.
+  - **G.** Since $[x, y^{-1}] = [x, y]^{-1}$, the inverse on $y$ may be moved outside the bracket.
+  - **H.** The equation $[x, y^{-1}, z]^y = u^{-1} v$ holds for all $x, y, z$, so it holds after the substitution $x \to y \to z \to x$, which turns $u$ into $v$ and $v$ into $w$: $[y, z^{-1}, x]^z = v^{-1} w$.
+  - **I.** Multiplying that expression for $[x, y^{-1}, z]$ by $y^{-1}$ on the left and by $y$ on the right gives $[x, y^{-1}, z]^y = x^{-1} y^{-1} x z^{-1} x^{-1} \cdot y x y^{-1} z y$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 733
+  last: 760
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

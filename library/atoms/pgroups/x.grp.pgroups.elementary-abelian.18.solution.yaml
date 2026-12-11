@@ -1,0 +1,32 @@
+id: x.grp.pgroups.elementary-abelian.18.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) True.
+
+  (a) Part 3 of [[grp.pgroups.hamming-code]].
+
+  (b) $1100000$ is decoded to $1110000$, not $0000000$ ([[grp.pgroups.false-hamming-corrects-two-errors]]).
+
+  (c) A non-zero error pattern $\varepsilon$ of weight $1$ or $2$ is not a codeword, since $d(H_3) = 3$; the syndrome of $c + \varepsilon$ is $s(\varepsilon) \ne 0$.
+
+  (d) Changing positions $1, 2, 3$ of $0000000$ gives the codeword $1110000$, with syndrome $0$.
+
+  (e) The map $c \mapsto (c, c_1 + \cdots + c_7)$ is a homomorphism, so its image is a linear code with $16$ words, and by [[grp.pgroups.linear-code-distance-is-weight]] its minimum distance is its least non-zero weight. The weights of $H_3$ are $0, 3, 4, 7$ (Exercise 16); the eighth letter makes odd weights even, giving $0, 4, 4, 8$. So the minimum distance is $4$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 942
+  last: 971
+solves: x.grp.pgroups.elementary-abelian.18
+techniques: []
+references:
+- grp.pgroups.false-hamming-corrects-two-errors
+- grp.pgroups.hamming-code
+- grp.pgroups.linear-code-distance-is-weight
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the theorem on Hamming codes or the list of weights.
+  related_uses:
+  - A code with minimum distance $4$ corrects one error and detects two; the extended code of (e) is the
+    next object in the theory of codes. The balls argument for (b) is the one in [[grp.pgroups.false-hamming-corrects-two-errors]].

@@ -1,0 +1,52 @@
+id: grp.nilpotent.commutators-of-series-terms.proof-commutator-map-constant-on-classes
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B that $[\gamma_i, \gamma_j] \le \gamma_{i+j}$: a homomorphism that is constant on conjugacy classes.**
+
+  *Idea.* Fix $b \in \gamma_j$. Modulo $\gamma_{i+j+1}$ the map $a \mapsto [a, b]$ on $\gamma_i$ is a homomorphism into an abelian group, and it takes the same value on $a$ and on every conjugate $a^g$. Such a map sends $a^{-1} a^g = [a, g]$ to the identity, and the elements $[a, g]$ generate $\gamma_{i+1}$.
+
+  The statement to prove by induction on $i$ is: for every $j \ge 1$, $[\gamma_i, \gamma_j] \le \gamma_{i+j}$.
+
+  *The case $i = 1$.* $[G, \gamma_j] = [\gamma_j, G] = \gamma_{j+1}$.
+
+  *The step.* Assume the statement for $i$ and every $j$. Fix $j$ and $b \in \gamma_j$, and write $Q = \gamma_{i+j}/\gamma_{i+j+1}$, an abelian group whose elements are central in $G/\gamma_{i+j+1}$. Define
+
+  $$\varphi \colon \gamma_i \to Q, \qquad \varphi(a) = [a, b]\,\gamma_{i+j+1} .$$
+
+  The values lie in $Q$ by the induction hypothesis for $(i, j)$.
+
+  *$\varphi$ is a homomorphism.* For $a, a' \in \gamma_i$, rules (C2) and (C4) give $[a a', b] = [a, b]^{a'}[a', b] = [a, b]\,[[a, b], a']\,[a', b]$, and $[[a, b], a'] \in [\gamma_{i+j}, G] = \gamma_{i+j+1}$. So $\varphi(a a') = \varphi(a)\varphi(a')$.
+
+  *$\varphi$ is constant on conjugacy classes of $G$.* Let $a \in \gamma_i$ and $g \in G$; then $a^g \in \gamma_i$. By (C5), $[a^g, b] = [a, b^{g^{-1}}]^g$. By (C4), $b^{g^{-1}} = b\,t$ with $t = [b, g^{-1}] \in \gamma_{j+1}$, and by (C3)
+
+  $$[a, b\,t] = [a, t]\,[a, b]^{t} .$$
+
+  Here $[a, t] \in [\gamma_i, \gamma_{j+1}] \le \gamma_{i+j+1}$ by the induction hypothesis for $(i, j+1)$. Also $[a, b]^t = [a, b]\,[[a, b], t]$ and $[a, b]^g = [a, b]\,[[a, b], g]$, where $[[a, b], t]$ and $[[a, b], g]$ lie in $[\gamma_{i+j}, G] = \gamma_{i+j+1}$. Since $\gamma_{i+j+1}$ is normal, it follows that $[a^g, b]$ and $[a, b]$ lie in the same coset of $\gamma_{i+j+1}$: $\varphi(a^g) = \varphi(a)$.
+
+  *Conclusion.* For $a \in \gamma_i$ and $g \in G$ we have $[a, g] = a^{-1} a^g$ by (C4), so $\varphi([a, g]) = \varphi(a)^{-1}\varphi(a^g)$ is the identity of $Q$. The kernel of $\varphi$ is a subgroup of $\gamma_i$ that contains all the elements $[a, g]$, and these generate $\gamma_{i+1}$; so $\gamma_{i+1}$ lies in the kernel. That is, $[c, b] \in \gamma_{i+j+1}$ for every $c \in \gamma_{i+1}$, and, $b \in \gamma_j$ being arbitrary, every generator of $[\gamma_{i+1}, \gamma_j]$ lies in $\gamma_{i+j+1}$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 381
+  last: 410
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.nilpotent.commutators-of-series-terms
+references:
+- grp.foundations.generated-subgroup
+- grp.nilpotent.lower-central-series
+- grp.solvable.commutator
+- tech.check-on-generators
+- tech.commutator-map-is-a-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - 'Induction on $i$, with the statement quantified over all $j$ so that the step may use the index $j
+    + 1$. Technique: [[tech.commutator-map-is-a-homomorphism]], [[tech.check-on-generators]].'

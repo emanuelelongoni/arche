@@ -1,0 +1,32 @@
+id: x.grp.actions.actions-on-cosets.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (2): $(ay)^{-1}(ax) = y^{-1}a^{-1}ax = y^{-1}x$, which lies in $H$.
+
+  Its reason: the inverse of a product is the product of the inverses in the reverse order, $(ay)^{-1} = y^{-1}a^{-1}$, and then $a^{-1}a = e$. Step (3) then follows from the criterion that $uH = vH$ exactly when $v^{-1}u \in H$ ([[grp.cosets.coset]]), with $u = ax$ and $v = ay$. Step (1) is the same criterion with $u = x$, $v = y$.
+
+  The point of (2) is that left multiplication by $a$ does not change the element $y^{-1}x$ that tests whether two cosets are equal. Right multiplication would change it: $(yg)^{-1}(xg) = g^{-1}(y^{-1}x)g$, a conjugate, which is why multiplying left cosets on the right is not well defined unless $H$ is normal.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 636
+  last: 660
+solves: x.grp.actions.actions-on-cosets.03
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case
+- grp.cosets.coset
+- grp.cosets.quotient-group
+- tech.check-well-definedness
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The same check for right cosets is part 1 of [[grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case]];
+    for the product of cosets of a normal subgroup it is [[grp.cosets.quotient-group]].

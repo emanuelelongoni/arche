@@ -1,0 +1,41 @@
+id: grp.sylow.order-pq-relation.proof-conjugate-p-times
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the proposition on the relation.**
+
+  *Idea.* $Q$ is normal, so conjugation by $b$ sends $a$ to a power of $a$; conjugating $p$ times is conjugating by $b^p = e$ ([[tech.take-an-outside-element-and-find-its-relations]]).
+
+  *Part 1.* By [[grp.sylow.order-pq-structure]], $Q$ is normal, so $b a b^{-1} \in Q$, and $Q$ consists of the $q$ distinct elements $a^0, a^1, \dots, a^{q-1}$. Since $a \ne e$, also $b a b^{-1} \ne e$. So $b a b^{-1} = a^s$ for exactly one $s$ with $1 \le s \le q - 1$.
+
+  *Part 2.* Conjugation by $b$ is a homomorphism, so $b a^i b^{-1} = (b a b^{-1})^i = a^{si}$ for every integer $i$. This is the case $j = 1$; the case $j = 0$ says $a^i = a^i$. If the formula holds for $j$, then
+
+  $$b^{j+1} a^i b^{-(j+1)} = b \bigl( b^j a^i b^{-j} \bigr) b^{-1} = b\, a^{i s^j}\, b^{-1} = a^{s \cdot i s^j} = a^{i s^{j+1}},$$
+
+  so it holds for $j + 1$, and by induction for all $j \ge 0$.
+
+  *Part 3.* Take $i = 1$ and $j = p$ in part 2. Since $b^p = e$, the left side is $a$, so $a = a^{s^p}$, that is, $a^{s^p - 1} = e$. As $a$ has order $q$, this says $q$ divides $s^p - 1$ ([[grp.foundations.order-of-element]]).
+
+  *Part 4.* If $s = 1$, then $ba = ab$; since $G = \langle a, b \rangle$ by part 2 of [[grp.sylow.order-pq-structure]] (applied to $P = \langle b \rangle$), $G$ is abelian. If $G$ is abelian, then $b a b^{-1} = a = a^1$, so $s = 1$ by the uniqueness in part 1. By part 3 the order of $s$ modulo $q$ divides the prime $p$, so it is $1$ or $p$; it is $1$ exactly when $s = 1$, since $1 \le s \le q - 1$.
+
+  *Part 5.* Let $k \ge 1$ with $p \nmid k$. The order of $b^k$ divides $p$ and is not $1$, since $b^k \ne e$; so $b^k$ has order $p$ and the proposition applies to it. By part 2 with $j = k \ge 0$, $b^k a b^{-k} = a^{s^k}$, so the integer of part 1 for $b^k$ is the residue of $s^k$ between $1$ and $q - 1$, which is the first claim. For the second sentence, $b^k = b^{k'}$ whenever $k \equiv k' \pmod p$, and each class modulo $p$ other than $0$ has a member $k \ge 1$. For the last sentence, let $a^r$ be another generator of $Q$, so $q \nmid r$. By part 2, $b\, a^r\, b^{-1} = a^{sr} = (a^r)^s$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 259
+  last: 280
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].'
+- atom: grp.sylow.order-pq-structure
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.sylow.order-pq-relation
+references:
+- grp.foundations.order-of-element
+- grp.sylow.order-pq-structure
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct; part 2 by induction on $j$.

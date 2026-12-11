@@ -1,0 +1,29 @@
+id: x.grp.solvable.orders-and-symmetric-groups.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $A_5 \times C_2$.
+
+  It has order $60 \cdot 2 = 120$. It is not solvable, because its subgroup $A_5 \times 1$ is isomorphic to $A_5$, which is not solvable, and subgroups of solvable groups are solvable.
+
+  It is not isomorphic to $S_5$. The centre of a direct product is the product of the centres, so $Z(A_5 \times C_2) = Z(A_5) \times C_2$, which has order $2$ because $Z(A_5) = 1$ ($A_5$ is simple and not abelian, so its centre, a normal subgroup, is not $A_5$ and is trivial). The centre of $S_5$ is trivial. An isomorphism carries centre to centre, so the groups are not isomorphic.
+
+  A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13). Its centre also has order $2$, but it differs from $A_5 \times C_2$: it has exactly one element of order $2$, namely $-I$, while $A_5 \times C_2$ has $31$ (fifteen of the form $(t, 0)$, fifteen $(t, 1)$, and $(e, 1)$, where $t$ runs over the involutions of $A_5$). Whether there are others is not settled here.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 669
+  last: 688
+solves: x.grp.solvable.orders-and-symmetric-groups.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (the centre, and the number of involutions).'
+references:
+- grp.sylow.false-six-sylow-5-in-order-120
+- grp.zoo.sl2-f3-not-s4
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (the centre, and the number of involutions).'
+  related_uses:
+  - '[[grp.zoo.sl2-f3-not-s4]], where $SL_2(\mathbb{F}_3)$ and $S_4$ are told apart the same way; [[grp.sylow.false-six-sylow-5-in-order-120]].'

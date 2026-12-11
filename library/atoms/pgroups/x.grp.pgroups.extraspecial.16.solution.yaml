@@ -1,0 +1,30 @@
+id: x.grp.pgroups.extraspecial.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) *Step 3.* "Since $f$ is non-degenerate, $\det A \ne 0$. If $m$ were odd, step 2 would read $\det A = -\det A$, so $2 \det A = 0$; as $p$ is odd, $2$ is invertible in $\mathbb{F}_p$ and $\det A = 0$, a contradiction."
+
+  Non-degeneracy gives $\det A \ne 0$: if $A c = 0$ for a non-zero column $c$, the vector $v = \sum c_j w_j$ has $f(w_i, v) = 0$ for all $i$, so $f(u, v) = 0$ for all $u$, and then $f(v, u) = -f(u, v) = 0$ for all $u$, so $v = 0$ by non-degeneracy, which is impossible for $c \ne 0$. Oddness of $p$ is used to divide by $2$.
+
+  (b) For $p = 2$, $-1 = 1$, so the condition $f(u, v) = -f(v, u)$ only says that $f$ is symmetric, and step 2 reads $\det A = \det A$. On the $1$-dimensional space $\mathbb{F}_2$ the form $f(a, b) = ab$ is symmetric and non-degenerate. It is not alternating: $f(1, 1) = 1$. The commutator form has $f(v, v) = 0$ because $[x, x] = e$, and Proof A of the theorem on the form uses exactly this (to see that $u, v$ are independent and that $P \cap P^\perp = 0$). For odd $p$ the two conditions are equivalent: $f(v, v) = -f(v, v)$ gives $2 f(v, v) = 0$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 1048
+  last: 1074
+solves: x.grp.pgroups.extraspecial.16
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: 'None from the registry: a determinant identity from linear algebra. The habit of asking where
+    each hypothesis was used is [[tech.ask-what-the-proof-used]].'
+references:
+- grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
+- tech.ask-what-the-proof-used
+- x.grp.pgroups.class-two-and-order-p-cubed.16
+annotations:
+  technique_note:
+  - 'None from the registry: a determinant identity from linear algebra. The habit of asking where each
+    hypothesis was used is [[tech.ask-what-the-proof-used]].'
+  related_uses:
+  - '[[grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre]],
+    which works for every $p$; [[x.grp.pgroups.class-two-and-order-p-cubed.16]].'

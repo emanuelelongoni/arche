@@ -1,0 +1,34 @@
+id: grp.homs.determined-on-generators.proof-evaluate-words
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the theorem on generators: evaluate a word.**
+
+  *Idea.* Every element of $\langle S \rangle$ is a product of elements of $S$ and their inverses, and a homomorphism's value on such a product is computed from its values on $S$.
+
+  *Part 2.* Let $x \in \langle S \rangle$. Then $x = s_1^{\varepsilon_1} s_2^{\varepsilon_2} \cdots s_r^{\varepsilon_r}$ for some $r \ge 0$, elements $s_i \in S$ and signs $\varepsilon_i \in \lbrace 1, -1 \rbrace$, the empty product ($r = 0$) being $e$ ([[grp.foundations.generated-subgroup]]). We show by induction on $r$ that $f(x) = f(s_1)^{\varepsilon_1} \cdots f(s_r)^{\varepsilon_r}$. For $r = 0$ both sides are $e$. For $r \ge 1$ write $x = y\, s_r^{\varepsilon_r}$ with $y$ a word of length $r - 1$; then $f(x) = f(y) f(s_r^{\varepsilon_r}) = f(y) f(s_r)^{\varepsilon_r}$, by the product rule and because $f$ sends inverses to inverses, and the induction hypothesis gives $f(y)$. The same formula holds for $g$. The right-hand sides are equal, since $f(s_i) = g(s_i)$ for each $i$. So $f(x) = g(x)$.
+
+  *Part 1.* Take $S = E$ itself: part 2 shows that $f$ and $g$ agree on $\langle E \rangle$, so $\langle E \rangle \subseteq E$; since always $E \subseteq \langle E \rangle$, the set $E$ equals the subgroup $\langle E \rangle$. $\blacksquare$
+
+
+  *The two proofs compared.* Proof A never writes down an element of $\langle S \rangle$: it uses only that $\langle S \rangle$ is the smallest subgroup containing $S$, and it works for any property that is kept under products and inverses (being fixed by an automorphism, commuting with an element, lying in a normal subgroup). Proof B uses the description of $\langle S \rangle$ by words, and in exchange it gives a formula for $f(x)$. That formula is also the start of the question of existence: to define a homomorphism by choosing images of generators, one must know that two words for the same element give the same product of images. For a cyclic group this question is answered by the next theorem; for groups given by generators and relations it is answered by [[grp.free.von-dyck]].
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 167
+  last: 180
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.homs.determined-on-generators
+references:
+- grp.foundations.generated-subgroup
+- grp.free.von-dyck
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Induction on the length of a word.

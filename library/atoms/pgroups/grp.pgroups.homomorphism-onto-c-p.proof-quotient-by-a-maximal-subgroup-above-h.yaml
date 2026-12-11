@@ -1,0 +1,32 @@
+id: grp.pgroups.homomorphism-onto-c-p.proof-quotient-by-a-maximal-subgroup-above-h
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on homomorphisms onto $C_p$.**
+
+  *Idea.* A maximal subgroup above $H$ is normal of index $p$; the quotient map onto it is the homomorphism.
+
+  *Part 1.* Let $H \ne G$. By part 1 of [[grp.pgroups.maximal-subgroups]], $H \le M$ for some maximal subgroup $M$, and by part 3, $M$ is normal of index $p$.
+
+  *Part 2.* Let $G \ne \lbrace e \rbrace$ and $H \ne G$; if no $H$ is given, take $H = \lbrace e \rbrace$, which is not $G$. With $M$ as in part 1, $G/M$ is cyclic of order $p$, so there is an isomorphism $\theta$ from $G/M$ onto $C_p$. The composite of the quotient map $G \to G/M$ with $\theta$ is a surjective homomorphism with kernel $M$, which contains $H$. $\blacksquare$
+
+  For the last sentence of the statement: the kernel $K$ of a surjection $G \to C_p$ is normal with $G/K$ of order $p$ ([[grp.homs.first-isomorphism]]), so it has index $p$; and subgroups of index $p$ are exactly the maximal subgroups, all normal, by [[grp.pgroups.maximal-subgroups]].
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 316
+  last: 329
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.pgroups.homomorphism-onto-c-p
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.maximal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

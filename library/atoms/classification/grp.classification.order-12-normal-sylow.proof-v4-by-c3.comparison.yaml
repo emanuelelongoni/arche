@@ -1,0 +1,20 @@
+id: grp.classification.order-12-normal-sylow.proof-v4-by-c3.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Comparing the two proofs.** They share the count of Steps 1 and 2 and differ in how they reach $A_4$.
+
+  - Proof A finds four things for $G$ to permute and names the image by its order. It never looks inside $V$: that $V$ is not cyclic comes out at the end, as a fact about $A_4$. It needs the conjugacy of Sylow subgroups and the lemma on $S_4$. The same move, a faithful action on a small set followed by a count, identifies a simple group of order $60$ with $A_5$ ([[grp.sylow.simple-of-order-60]]).
+  - Proof B works from the inside and shows why the answer is what it is: $C_4$ has no automorphism of order $3$, and $V_4$ has, up to renaming its elements, only one. It needs no action on a set of four and no fact about $S_4$. It is the method of the rest of this lesson with the two primes exchanged, and it is the one that carries over to other orders of the form $p^2 q$.
+
+  The two proofs give different descriptions of the isomorphism. Proof A sends $g$ to the permutation it induces on the four subgroups of order $3$. Proof B sends $u_i a^j$ to $u_i' a'^j$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 333
+  last: 359
+source_proof_group:
+- grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups
+- grp.classification.order-12-normal-sylow.proof-v4-by-c3
+references:
+- grp.sylow.simple-of-order-60

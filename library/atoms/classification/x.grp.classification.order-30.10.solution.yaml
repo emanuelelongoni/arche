@@ -1,0 +1,29 @@
+id: x.grp.classification.order-30.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step 5: *apply $\varphi$ to the relation $b a b^{-1} = a^t$. Since $\varphi$ is a homomorphism, $\varphi(b)\, \varphi(a)\, \varphi(b)^{-1} = \varphi(a)^t$, that is $\varphi(b)\, a'^u\, \varphi(b)^{-1} = a'^{ut}$ by step 2. By step 4 the left side is also $a'^{ut'}$, so $a'^{ut} = a'^{ut'}$.*
+
+  The relation that defines the twist of $b$ is made of the group operation alone, so $\varphi$ carries it to a relation in $G'$ between $\varphi(b)$ and $\varphi(a)$; steps 2 and 4 say what the two sides of that relation are in terms of $a'$, and step 6 compares exponents.
+
+  This proof and the one in the Proofs section use different things. That proof computes an invariant of each group, the order of the centre, and compares; it needs the formula $m_1 = \gcd(t - 1, m)$ and the arithmetic of part 2. This proof shows directly that the twist is an invariant, using only that the cyclic half is defined without choices (step 1) and that all elements outside it have the same twist (step 4); it would apply to any family where the half is the set of elements of odd order and its automorphisms commute.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 616
+  last: 642
+solves: x.grp.classification.order-30.10
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.classification.order-p-squared-q-scheme
+- grp.classification.twice-odd-index-two
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - That the elements of odd order form a subgroup defined without choices is part 2 of [[grp.classification.twice-odd-index-two]];
+    the same argument with a normal subgroup of order $p$ in place of the cyclic half is the "only if"
+    half of [[grp.classification.order-p-squared-q-scheme]].

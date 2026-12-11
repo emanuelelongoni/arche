@@ -1,0 +1,47 @@
+id: x.grp.classification.orders-16-to-31-and-counting.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.**
+
+  | $n$ | $\operatorname{gnu}(n)$ | Reason |
+  |---|---|---|
+  | $33 = 3 \cdot 11$ | $1$ | $3 \nmid 10$: [[grp.classification.cyclic-orders]] |
+  | $34 = 2 \cdot 17$ | $2$ | [[grp.classification.order-2p]] |
+  | $35 = 5 \cdot 7$ | $1$ | $5 \nmid 6$ and $7 \nmid 4$: [[grp.classification.cyclic-orders]] |
+  | $38 = 2 \cdot 19$ | $2$ | [[grp.classification.order-2p]] |
+  | $39 = 3 \cdot 13$ | $2$ | $3 \mid 12$: [[grp.sylow.order-pq]] |
+  | $44 = 4 \cdot 11$ | $4$ | $11 \equiv 3 \pmod 4$: [[grp.classification.order-4p]] |
+  | $46 = 2 \cdot 23$ | $2$ | [[grp.classification.order-2p]] |
+  | $50 = 2 \cdot 5^2$ | $5$ | [[grp.classification.order-p-squared-q-scheme]], as below |
+  | $51 = 3 \cdot 17$ | $1$ | $3 \nmid 16$: [[grp.classification.cyclic-orders]] |
+  | $52 = 4 \cdot 13$ | $5$ | $13 \equiv 1 \pmod 4$: [[grp.classification.order-4p]] |
+
+  *Order 50.* Here $p = 5$, $q = 2$. Run 1 of the scheme takes $N$ of order $25$ and $H = C_2$, and lists the elements of order at most $2$ in $\mathrm{Aut}(N)$ up to conjugacy. For $N = C_{25}$, $\mathrm{Aut}(N) \cong (\mathbb{Z}/25)^\times$ is cyclic of order $20$, with one element of order $2$, $x \mapsto x^{-1}$: two classes, giving $C_{50}$ and $D_{25}$. For $N = C_5 \times C_5$, $\mathrm{Aut}(N) = GL_2(\mathbb{F}_5)$; a matrix $A$ with $A^2 = I$ is diagonalisable with eigenvalues $\pm 1$ (as $x^2 - 1$ has two different roots in $\mathbb{F}_5$), so up to conjugacy it is $I$, $-I$ or the diagonal matrix with entries $1, -1$: three classes, giving $C_5 \times C_5 \times C_2$, $\mathrm{Dih}(C_5 \times C_5)$ and $C_5 \times D_5$. Run 2 takes $N = C_2$, whose automorphism group is trivial, and gives only the two abelian groups again. So $\operatorname{gnu}(50) = 2 + 3 = 5$.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 780
+  last: 808
+solves: x.grp.classification.orders-16-to-31-and-counting.14
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]].'
+references:
+- grp.classification.cyclic-orders
+- grp.classification.eg-table-16-to-31
+- grp.classification.order-2p
+- grp.classification.order-4p
+- grp.classification.order-p-squared-q-scheme
+- grp.sylow.order-pq
+- lesson.grp.classification.orders-4p-and-p-squared-q
+- tech.classify-actions-up-to-equivalence
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]].'
+  related_uses:
+  - The orders of this exercise continue [[grp.classification.eg-table-16-to-31]]; the scheme for $p^2
+    q$ was run at orders $18$, $45$ and $75$ in [[lesson.grp.classification.orders-4p-and-p-squared-q]].

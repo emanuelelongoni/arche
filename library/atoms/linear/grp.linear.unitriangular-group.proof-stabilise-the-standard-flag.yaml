@@ -1,0 +1,77 @@
+id: grp.linear.unitriangular-group.proof-stabilise-the-standard-flag
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the theorem on $U_n(F)$: matrices that act as the identity on the factors of a flag.**
+
+  *Idea.* Do not multiply elements of $U_n(F)$ together at all. Record only how each one moves the subspaces $V_m$, let the vectors themselves become group elements (translations) in a larger group, and use the three subgroups lemma to trade a commutator of two matrices for commutators of a matrix with a translation, which are easy.
+
+  *The flag description of the levels.* Column $j$ of $g - I$ is $(g - I)e_j$. It lies in $V_{j-k}$ exactly when the entries of column $j$ in rows $i > j - k$ vanish, that is, when $(g - I)_{ij} = 0$ for $j - i < k$. So
+
+  $$g \in U_{n,k} \iff (g - I) V_j \subseteq V_{j-k} \text{ for every } j . \qquad (\dagger)$$
+
+  *The larger group.* Let $G$ be the set of $(n+1) \times (n+1)$ matrices in block form
+
+  $$\begin{pmatrix} g & v \\ 0 & 1 \end{pmatrix}, \qquad g \in U_n(F),\ v \in F^n .$$
+
+  This is $U_{n+1}(F)$, so it is a group; the block product is $\begin{pmatrix} g & v \\ 0 & 1 \end{pmatrix} \begin{pmatrix} h & w \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} gh & gw + v \\ 0 & 1 \end{pmatrix}$. Write $a_g$ for the element with $v = 0$ and $t_v$ for the element with $g = I$ (a *translation*: on vectors $\binom{w}{1}$ it acts as $w \mapsto w + v$). For $k \ge 1$ and an integer $m \le n$ put
+
+  $$A_k = \lbrace a_g : g \in U_{n,k} \rbrace, \qquad T_m = \lbrace t_v : v \in V_m \rbrace .$$
+
+  By the block product, $g \mapsto a_g$ is an injective homomorphism, so $A_k$ is a subgroup isomorphic to $U_{n,k}$; and $t_v t_w = t_{v+w}$, so $T_m$ is a subgroup isomorphic to $(V_m, +)$, with $T_m = \lbrace I \rbrace$ for $m \le 0$.
+
+  *Two computations.* From the block product, $a_g^{-1} = a_{g^{-1}}$, $t_v^{-1} = t_{-v}$, and
+
+  $$[t_v, a_g] = t_v\, a_g\, t_{-v}\, a_{g^{-1}} = t_{(I - g)v}, \qquad \begin{pmatrix} h & w \\ 0 & 1 \end{pmatrix} t_v \begin{pmatrix} h & w \\ 0 & 1 \end{pmatrix}^{-1} = t_{hv} .$$
+
+  Every $h \in U_n(F)$ carries $V_m$ to itself, so the second computation shows that each $T_m$ is a normal subgroup of $G$. The first, with $(\dagger)$, shows that $[t_v, a_g] \in T_{m-k}$ when $v \in V_m$ and $g \in U_{n,k}$; so $[T_m, A_k] = [A_k, T_m] \le T_{m-k}$.
+
+  *The three subgroups lemma.* Restated from [[grp.nilpotent.three-subgroups-lemma]]: if $H$, $K$, $L$ are subgroups of a group $G$ and $N$ is a normal subgroup of $G$ with $[[H, K], L] \le N$ and $[[K, L], H] \le N$, then $[[L, H], K] \le N$. The normality of $N$ is needed.
+
+  Fix $i, j \ge 1$ and $m \le n$, and apply it with $H = A_j$, $K = T_m$, $L = A_i$ and $N = T_{m-i-j}$, which is normal in $G$. The two hypotheses hold:
+
+  $$[[A_j, T_m], A_i] \le [T_{m-j}, A_i] \le T_{m-j-i}, \qquad [[T_m, A_i], A_j] \le [T_{m-i}, A_j] \le T_{m-i-j} .$$
+
+  So $[[A_i, A_j], T_m] \le T_{m-i-j}$. Now let $c \in [A_i, A_j]$. It lies in $A_1$, a subgroup, so $c = a_h$ for some $h \in U_n(F)$, and for $v \in V_m$ we have $[a_h, t_v] = [t_v, a_h]^{-1} = t_{(h - I)v}$, which lies in $T_{m-i-j}$. So $(h - I)V_m \subseteq V_{m-i-j}$ for every $m \le n$, and $h \in U_{n,i+j}$ by $(\dagger)$. Since $g \mapsto a_g$ is an isomorphism onto $A_1$ carrying $U_{n,k}$ to $A_k$, this proves
+
+  $$[U_{n,i}, U_{n,j}] \le U_{n,i+j} .$$
+
+  *Consequences.* By induction on $k$, $\gamma_k(U) \le U_{n,k}$: it holds for $k = 1$, and $\gamma_{k+1}(U) = [\gamma_k(U), U] \le [U_{n,k}, U_{n,1}] \le U_{n,k+1}$. So $\gamma_n(U) = \lbrace I \rbrace$ and the class is at most $n - 1$. Also $U_{n,n-k} \le Z_k(U)$ for $0 \le k \le n - 1$, by induction on $k$: for $k = 0$ both are $\lbrace I \rbrace$, and if $U_{n,n-k} \le Z_k(U)$ with $k \le n - 2$, then for $x \in U_{n,n-k-1}$ and $g \in U$ the inclusion just proved gives $[x, g] \in [U_{n,n-k-1}, U_{n,1}] \le U_{n,n-k} \le Z_k(U)$, so $x \in Z_{k+1}(U)$ by the element criterion. For the class to be exactly $n - 1$ when $n \ge 2$, one non-trivial element of $\gamma_{n-1}(U)$ is enough (for $n = 1$ the group is trivial and the class is $0$). Define $c_{n-1}, c_{n-2}, \dots, c_1$ by
+
+  $$c_{n-1} = E_{n-1,n}(1), \qquad c_s = [E_{s,s+1}(1),\ c_{s+1}] \quad (1 \le s \le n - 2) .$$
+
+  By descending induction on $s$, $c_s = E_{sn}(1)$ and $c_s \in \gamma_{n-s}(U)$. For $s = n - 1$ both hold, since $\gamma_1(U) = U$. If they hold for $s + 1 \le n - 1$, then $c_s = [E_{s,s+1}(1), E_{s+1,n}(1)] = E_{sn}(1)$ by the relation $[E_{st}(1), E_{tr}(1)] = E_{sr}(1)$ of [[grp.linear.elementary-matrix-relations]], whose indices $s, s + 1, n$ are distinct; and $c_s \in [U, \gamma_{n-s-1}(U)] = [\gamma_{n-s-1}(U), U] = \gamma_{n-s}(U)$. So $E_{1n}(1) = c_1 \in \gamma_{n-1}(U)$. For $n = 2$ the relation is not used at all: $c_1 = E_{12}(1) \in U = \gamma_1(U)$. The reverse inclusions $U_{n,i+j} \le [U_{n,i}, U_{n,j}]$, $U_{n,k} \le \gamma_k(U)$ and $Z_k(U) \le U_{n,n-k}$ are not reached this way; they are Steps 2, 3 and 5 of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 333
+  last: 378
+cited_uses:
+- atom: grp.linear.elementary-matrix-relations
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
+    [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
+    [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
+    [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
+- atom: grp.nilpotent.three-subgroups-lemma
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
+    [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
+    [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
+legacy_target: grp.linear.unitriangular-group
+references:
+- grp.linear.elementary-matrix-relations
+- grp.linear.triangular-and-diagonal-groups
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.three-subgroups-lemma
+- grp.nilpotent.upper-central-series
+annotations:
+  uses_note:
+  - '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
+    [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
+  packaging:
+  - 'Direct: the three subgroups lemma applied in the larger group $U_{n+1}(F)$, then inductions on $k$.'

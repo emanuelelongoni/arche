@@ -1,0 +1,29 @@
+id: x.grp.actions.transitive-and-regular.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** C, G, D, E, A, H. Lines B and F do not belong.
+
+  C introduces $g$, $h$ and $x$ and the equation $g \cdot x = h \cdot x$ for the first direction. G starts from "that equation" and reaches $h^{-1} g \in G_x$, which is where D starts. D ends the first direction. E opens the converse and introduces $g \in G_x$, which A uses; A shows the stabiliser is trivial, and H concludes.
+
+  Line F is true, by transitivity, but nothing uses the element $k$ it introduces. Line B does not belong for two reasons: a count of elements needs $G$ finite, which is not assumed, and no line of the proof uses the orbit map.
+
+  The transitivity of the action is used only in H: the equivalence of "free" with "distinct elements send each point to distinct points" holds for every action, which is part 1 of [[grp.actions.regular-criteria]].
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 547
+  last: 575
+solves: x.grp.actions.transitive-and-regular.06
+techniques: []
+references:
+- grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.regular-criteria
+- grp.actions.transporter-is-coset
+annotations:
+  technique_note:
+  - None from the registry. The proof acts by an inverse to move from an equation between two images to
+    a statement about a stabiliser.
+  related_uses:
+  - The same equivalence, $g \cdot x = h \cdot x$ if and only if $h^{-1} g \in G_x$, is [[grp.actions.transporter-is-coset]]
+    and the heart of [[grp.actions.orbit-stabiliser.proof-coset-bijection]].

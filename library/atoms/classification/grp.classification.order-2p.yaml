@@ -1,0 +1,17 @@
+id: grp.classification.order-2p
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (groups of order $2p$).** Let $p$ be an odd prime. Every group of order $2p$ is isomorphic to the cyclic group $C_{2p}$ or to the dihedral group $D_p$, and $C_{2p}$ is not isomorphic to $D_p$.
+
+  **How the statements combine for order $pq$.** Let $p < q$ and let $G$ have order $pq$. The number of subgroups of order $q$ divides $p$ and is congruent to $1$ modulo $q$ ([[grp.sylow.counting]]); since $1 < p < q$ it is $1$, so a subgroup $\langle a \rangle$ of order $q$ (one exists by [[grp.actions.cauchy]]) is normal. Take $b$ of order $p$. By the twist congruence its twist satisfies $t^p \equiv 1 \pmod q$. If $p$ does not divide $q - 1$, then $t \equiv 1$ and $G$ is cyclic. If $p$ divides $q - 1$, then either $t \equiv 1$ and $G$ is cyclic, or $t \not\equiv 1$ and, by the change-of-generator theorem, $G$ is the one non-abelian group of order $pq$, built in [[grp.classification.eg-affine-model]]. This is the classification of groups of order $pq$ ([[grp.sylow.order-pq]]), read through the twist; the examples below run it for orders $15$ and $21$, and the theorem on order $2p$ is its case $p = 2$, proved twice below without the Sylow theorems.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 173
+  last: 177
+references:
+- grp.actions.cauchy
+- grp.classification.eg-affine-model
+- grp.sylow.counting
+- grp.sylow.order-pq

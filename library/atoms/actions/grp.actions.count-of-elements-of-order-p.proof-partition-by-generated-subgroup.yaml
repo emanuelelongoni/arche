@@ -1,0 +1,35 @@
+id: grp.actions.count-of-elements-of-order-p.proof-partition-by-generated-subgroup
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the lemma on blocks of $p - 1$.**
+
+  *Idea.* Sort the elements of order $p$ by the subgroup each one generates; every pile has $p - 1$ elements.
+
+  Let $P$ be a subgroup of order $p$ and $y \in P$ with $y \ne e$. The order of $y$ divides $|P| = p$ by Lagrange's theorem and is not $1$, so $|y| = p$; then $\langle y \rangle$ is a subgroup of $P$ with $p$ elements, so $\langle y \rangle = P$. Hence $P$ consists of $e$ and $p - 1$ elements of order $p$, each of which generates $P$.
+
+  Let $x$ have order $p$. Then $\langle x \rangle$ is a subgroup of order $p$ containing $x$. If $P$ is any subgroup of order $p$ containing $x$, then $x$ generates $P$ by the previous paragraph, so $P = \langle x \rangle$. So $x$ lies in exactly one subgroup of order $p$. If two different subgroups of order $p$ shared an element other than $e$, that element would have order $p$ and lie in both; so they meet only in $e$.
+
+  The map $x \mapsto \langle x \rangle$ from the elements of order $p$ to the subgroups of order $p$ is therefore surjective, and the set of elements sent to a given $P$ is $P \setminus \lbrace e \rbrace$, of size $p - 1$. Counting the elements of order $p$ by their image gives the formula. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 300
+  last: 313
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.actions.count-of-elements-of-order-p
+references:
+- grp.cosets.lagrange
+- grp.foundations.generated-subgroup
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - 'Direct: a count sorted into equal piles.'

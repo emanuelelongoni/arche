@@ -1,0 +1,36 @@
+id: grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A takes the correspondence theorem whole and applies a general
+  fact about order isomorphisms; it shows that nothing beyond the order is involved. Proof B uses only
+  that $\pi$ is a surjective homomorphism and that $N$ lies in the subgroups considered, and it shows
+  what holds for any homomorphism $f \colon G \to G''$. The preimage map $B \mapsto f^{-1}(B)$ preserves
+  every meet, whatever $f$ is, by the argument for meets above. When $f$ is onto it preserves the joins
+  of non-empty families, by the argument for joins above with $f$ in place of $\pi$ and $\ker f$ in place
+  of $N$ (the empty join is not preserved unless $f$ is injective, since $f^{-1}(\lbrace e \rbrace) =
+  \ker f$). When $f$ is not onto, joins can fail: for the inclusion $f \colon A_3 \to S_3$, $f^{-1}(T_{12}
+  \vee T_{13}) = f^{-1}(S_3) = A_3$, while $f^{-1}(T_{12}) \vee f^{-1}(T_{13}) = \lbrace e \rbrace \vee
+  \lbrace e \rbrace = \lbrace e \rbrace$. The image map $H \mapsto f(H)$ preserves every join, since $f(\langle
+  S \rangle) = \langle f(S) \rangle$. It preserves the meet of a non-empty family of subgroups $H_i$ that
+  all contain $\ker f$. The inclusion $f(\bigcap_i H_i) \subseteq \bigcap_i f(H_i)$ holds because $f_\ast$
+  is order-preserving. Conversely, let $y \in \bigcap_i f(H_i)$; fix an index $j$ and $x_j \in H_j$ with
+  $f(x_j) = y$. For each $i$ some $x_i \in H_i$ has $f(x_i) = y$, so $x_i^{-1} x_j \in \ker f$ and $x_j
+  \in x_i \ker f \subseteq H_i$. So $x_j \in \bigcap_i H_i$ and $y = f(x_j)$. And it is injective on the
+  subgroups that contain $\ker f$, because $f^{-1}(f(H)) = H \ker f$, which is $H$ when $\ker f \le H$.
+  On subgroups that do not contain the kernel both can fail: for the quotient map of $V_4 = \lbrace e,
+  a, b, ab \rbrace$ by $\langle ab \rangle$, the subgroups $\langle a \rangle$ and $\langle b \rangle$
+  have the same image, all of the quotient, so the meet of their images is the whole quotient while the
+  image of their meet is trivial ([[grp.order.false-multiplying-by-n-is-homomorphism]]). That is why the
+  correspondence is with the interval above $N$ and not with all of $\operatorname{Sub}(G)$. The habit
+  of solving a problem in $G/N$ and lifting the answer to $[N, G]$ is [[tech.lift-from-a-quotient]].'
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 370
+  last: 387
+source_proof_group:
+- grp.order.correspondence-lattice-isomorphism.proof-an-order-isomorphism-keeps-all-bounds
+- grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly
+references:
+- grp.order.false-multiplying-by-n-is-homomorphism
+- tech.lift-from-a-quotient

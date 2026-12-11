@@ -1,0 +1,25 @@
+id: grp.homs.eg-define-on-the-group-not-the-cosets
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the method: define the map on the group, not on the cosets).** To prove that a quotient $G/N$ is isomorphic to a group $Q$ that has been guessed:
+
+  1. write down a map $f : G \to Q$ on elements of $G$, and check that it is a homomorphism;
+  2. check that $f$ is surjective onto $Q$; if $f$ was first written with a larger target, find its image and take $Q$ to be the image;
+  3. compute $\ker f$ and check that it is $N$;
+  4. quote [[grp.homs.first-isomorphism]]: $G/N \cong Q$, by $aN \mapsto f(a)$.
+
+  Nothing is ever defined on a coset, so there is no well-definedness to check, and the normality of $N$ is a by-product of step 3. This is [[tech.identify-a-quotient-by-a-surjection]].
+
+  *An instance.* Let $G = \mathbb{Z} \times \mathbb{Z}$ under addition and $N = \langle (1, 1) \rangle = \lbrace (k, k) : k \in \mathbb{Z} \rbrace$. Two pairs differ by an element of $N$ exactly when they have the same difference of coordinates, which suggests $Q = \mathbb{Z}$ and $f(x, y) = x - y$. Step 1: $f\big((x, y) + (x', y')\big) = (x + x') - (y + y') = f(x, y) + f(x', y')$. Step 2: $f(x, 0) = x$. Step 3: $f(x, y) = 0$ exactly when $x = y$, that is when $(x, y) \in N$. Step 4: $(\mathbb{Z} \times \mathbb{Z})/\langle (1, 1) \rangle \cong \mathbb{Z}$.
+
+  The first proof of [[grp.homs.quotient-of-product]] and every row of the table above follow the same four steps; in rows two to five the stated target is larger than the image, and step 2 takes $Q$ to be the image. Exercise 18 finds $(\mathbb{Z} \times \mathbb{Z})/\langle (a, b) \rangle$ for every pair $(a, b)$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 448
+  last: 461
+references:
+- grp.homs.first-isomorphism
+- grp.homs.quotient-of-product
+- tech.identify-a-quotient-by-a-surjection

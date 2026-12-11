@@ -1,0 +1,17 @@
+id: grp.free.finitely-presented-on-any-generators
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a finitely presented group needs only finitely many of any relators).** Let $X$ be a finite set and $R$ a set of words in $X$, finite or infinite, and suppose that the group $G = \langle X \mid R \rangle$ is finitely presented, that is, isomorphic to $\langle Y \mid S \rangle$ for some finite $Y$ and $S$. Then there is a finite subset $R_0 \subseteq R$ of which every word in $R$ is a consequence. So $\langle\!\langle R_0 \rangle\!\rangle = \langle\!\langle R \rangle\!\rangle$ and $\langle X \mid R_0 \rangle = \langle X \mid R \rangle$.
+
+  So being finitely presented does not depend on the finite generating set chosen: if one finite presentation exists, then on any finite set of generators finitely many of the relations among them already imply all the others. The theorem is also how one shows that a group is *not* finitely presented: exhibit generators $X$, finite in number, and relators $r_1, r_2, \dots$ presenting it, such that for every $n$ some $r_m$ is not a consequence of $r_1, \dots, r_n$. (No such example is proved in this lesson; the lamplighter group of [[grp.free.eg-stated-without-proof]] is one.)
+
+  *The hypothesis that $X$ is finite is needed.* $\langle x_1, x_2, \dots \mid x_1, x_2, \dots \rangle$ is the trivial group, which is finitely presented. But for a finite set $R_0$ of these relators, some $x_m$ is not in $R_0$, and sending $x_m \mapsto 1$ and every other generator to $0$ gives a homomorphism $\langle X \mid R_0 \rangle \to \mathbb{Z}$ ([[grp.free.von-dyck]]) under which $\bar x_m \mapsto 1$; so $x_m$ is not a consequence of $R_0$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 195
+  last: 201
+references:
+- grp.free.eg-stated-without-proof
+- grp.free.von-dyck

@@ -1,0 +1,35 @@
+id: grp.linear.fano-plane.proof-count-ordered-triangles
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B: count ordered triangles.**
+
+  *Idea.* A collineation that fixes three non-collinear points fixes all seven, so a collineation is determined by the images of three non-collinear points. That leaves room for at most $7 \cdot 6 \cdot 4 = 168$ collineations, and the matrices already supply $168$.
+
+  *Inverses.* Let $\sigma$ be a collineation. It sends different lines to different lines, because it is injective on points. So it permutes the finite set of seven lines, every line is $\sigma(\ell)$ for some line $\ell$, and $\sigma^{-1}$ carries lines to lines. Hence if $\sigma(a), \sigma(b), \sigma(c)$ lie on a line $m$, then $a, b, c$ lie on the line $\sigma^{-1}(m)$: a collineation carries non-collinear triples to non-collinear triples. Composites and inverses of collineations are collineations, so they form a group.
+
+  *Three fixed points force seven.* Let $\rho$ be a collineation fixing three non-collinear points $a, b, c$. The line through $a$ and $b$ is $\lbrace a, b, a + b \rbrace$; its image is a line containing $a$ and $b$, so it is the same line, and $\rho$ fixes its third point $a + b$. In the same way $\rho$ fixes $a + c$ and $b + c$. Finally $a \ne b + c$ because the triple is not collinear, and the third point of the line through $a$ and $b + c$ is $a + b + c$; so $\rho$ fixes it. Since $a, b, c$ are independent, the seven vectors $a, b, c, a + b, a + c, b + c, a + b + c$ are all the non-zero vectors. So $\rho$ is the identity.
+
+  *The count.* Send a collineation $\sigma$ to the triple $(\sigma(e_1), \sigma(e_2), \sigma(e_3))$, which is non-collinear. If $\sigma$ and $\tau$ have the same triple, then $\tau^{-1}\sigma$ is a collineation fixing $e_1, e_2, e_3$, so $\sigma = \tau$. So the number of collineations is at most the number of non-collinear ordered triples, which is $7 \cdot 6 \cdot 4 = 168$ (statement 3 of [[grp.linear.collinear-triples]] with $N = 7$, $q = 2$; or directly: $7$ choices, then $6$, then the $4$ points off the line through the first two). The $168$ matrices of $GL_3(\mathbb{F}_2)$ give $168$ different collineations ([[grp.linear.order-of-gl]]). So there are exactly $168$ collineations and all come from matrices. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 387
+  last: 402
+cited_uses:
+- atom: grp.linear.collinear-triples
+  citation: '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
+legacy_target: grp.linear.fano-plane
+references:
+- grp.linear.collinear-triples
+- grp.linear.order-of-gl
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
+  packaging:
+  - Direct; an upper bound met by a lower bound.

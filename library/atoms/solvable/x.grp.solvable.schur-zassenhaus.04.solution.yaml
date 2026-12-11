@@ -1,0 +1,37 @@
+id: x.grp.solvable.schur-zassenhaus.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) $1$; (b) $1$; (c) $7$; (d) $7$; (e) $7$; (f) $7$.
+
+  In each group $P$ is the unique, hence normal, Sylow $7$-subgroup (the number of Sylow $7$-subgroups divides $6$ and is $1$ modulo $7$). It is abelian, of order coprime to its index $6$, so its complements exist and are all conjugate. By Exercise 6 their number is $[P : C_P(H)]$ for any complement $H$, where $C_P(H)$ is the set of elements of $P$ fixed under conjugation by every element of $H$.
+
+  Each element $h$ of $H$ acts on $P = \mathbb{Z}/7$ (written additively) as multiplication by some $k \in \mathbb{F}_7^\times$ ([[grp.homs.aut-of-cyclic]]). If $k \ne 1$, the fixed points satisfy $(k - 1)y = 0$, so $y = 0$, since $k - 1$ is invertible modulo $7$. So $C_P(H) = P$ if $H$ centralises $P$, and $C_P(H) = 1$ otherwise.
+
+  - In (a) and (b), $P$ is a direct factor, so it is central and every complement centralises it: $1$ complement.
+  - In (c), $H = C_3 \times C_2$ with the $C_2$ of $D_7$ inverting $P$; in (d), $H = C_2 \times C_3$ with $C_3$ multiplying by $2$; in (e), $D_{21} = \langle \rho, \sigma \rangle$ with $\rho$ of order $21$ and $\sigma$ inverting $\rho$, so $P = \langle \rho^3 \rangle$ and the complement $\langle \rho^7, \sigma \rangle$ contains $\sigma$, which inverts $P$; in (f), the stabiliser of $0$ contains $x \mapsto 3x$. In each case some element of $H$ acts as a non-identity automorphism: $7$ complements.
+
+  In (f) the seven complements are the seven point stabilisers.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 591
+  last: 615
+solves: x.grp.solvable.schur-zassenhaus.04
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.solvable.eg-groups-of-order-42-are-semidirect
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - '[[grp.solvable.eg-groups-of-order-42-are-semidirect]]; [[grp.sylow.order-pq]], where the action of
+    one Sylow subgroup on the other decides the group.'

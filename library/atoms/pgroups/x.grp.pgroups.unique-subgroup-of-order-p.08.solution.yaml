@@ -1,0 +1,33 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  Step 4 is true when $E$ is abelian, and false for both non-abelian groups of order $8$. If $E \cong D_4$, the solutions of $g^2 = e$ are $e$, the rotation of order $2$ and the four reflections: six elements, and six does not divide eight, so they are not a subgroup. If $E \cong Q_8$, the solutions are $\pm 1$: a subgroup, but of order $2$. Both cases happen. For $G = D_8$ and $w = x^4$, the quotient $G/Z_0 \cong D_4$ has the normal Klein subgroup $\langle x^2, y \rangle / Z_0$, and $E = \langle x^2, y \rangle \cong D_4$. For $G = Q_8$, $G/Z_0 \cong V_4$ and $E = Q_8$.
+
+  The other steps are correct as steps: 1 uses the centre of a $2$-group; 2 is the abelian case; 3 is the induction hypothesis and the correspondence theorem; 5 and 6 would follow from 4. For an odd prime $p$ the corresponding step 4, about the solutions of $g^p = e$ in a group of order $p^3$, is true ([[grp.pgroups.omega-of-order-p-cubed]]), and the proof is then the proof of [[grp.pgroups.odd-non-cyclic-has-normal-rank-two]].
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 654
+  last: 678
+solves: x.grp.pgroups.unique-subgroup-of-order-p.08
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], misapplied: the set defined without choices
+    is not a subgroup, or is too small.'
+references:
+- grp.pgroups.false-elements-of-order-p-form-subgroup
+- grp.pgroups.false-non-cyclic-has-normal-klein
+- grp.pgroups.false-p-th-power-map-homomorphism
+- grp.pgroups.odd-non-cyclic-has-normal-rank-two
+- grp.pgroups.omega-of-order-p-cubed
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]], misapplied: the set defined without choices is not
+    a subgroup, or is too small.'
+  related_uses:
+  - '[[grp.pgroups.false-elements-of-order-p-form-subgroup]]; [[grp.pgroups.false-p-th-power-map-homomorphism]],
+    the reason the solutions of $g^2 = e$ are not a subgroup; [[grp.pgroups.false-non-cyclic-has-normal-klein]].'

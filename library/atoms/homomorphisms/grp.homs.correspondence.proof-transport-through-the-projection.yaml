@@ -1,0 +1,97 @@
+id: grp.homs.correspondence.proof-transport-through-the-projection
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the correspondence theorem: transport along $\pi$.**
+
+  *Idea.* Apply the general facts about images and preimages along the surjection $\pi$, and the general fact about order isomorphisms; compute only the indices by hand.
+
+  *Part 1.* The projection $\pi$ is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]), and $\pi(H) = H/N$. By [[grp.homs.correspondence-for-surjections]] (Proof A), $H \mapsto H/N$ is a bijection from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ with inverse $\mathcal{S} \mapsto \pi^{-1}(\mathcal{S})$. An element $x \in G$ lies in $\pi^{-1}(\mathcal{S})$ exactly when $xN \in \mathcal{S}$. Since $x \in xN$ and the cosets of $N$ partition $G$, that says $x$ lies in some coset belonging to $\mathcal{S}$. So $\pi^{-1}(\mathcal{S})$ is the union of the cosets in $\mathcal{S}$.
+
+  *Part 2.* By the same theorem, $H \le K \iff H/N \le K/N$. Since the map is a bijection, $H \ne K \iff H/N \ne K/N$. Combining the two gives the clause on proper subgroups.
+
+  *Part 3.* By parts 1 and 2, $H \mapsto H/N$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$. By [[grp.homs.order-iso-preserves-bounds]] it carries intersections and joins of non-empty families to intersections and joins.
+
+  *Part 4.* Let $N \le H \le K \le G$. For $k, k' \in K$,
+
+  $$kH = k'H \iff k^{-1}k' \in H \iff (k^{-1}k')N \in H/N \iff (kN)^{-1}(k'N) \in H/N \iff (kN)(H/N) = (k'N)(H/N) .$$
+
+  The first and last equivalences are the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]]), applied in $K$ and in $K/N$. The second holds because $H = \pi^{-1}(H/N)$ by part 1. The third is the product rule in $G/N$. Reading the chain from left to right shows that the rule $kH \mapsto (kN)(H/N)$ does not depend on the representative $k$; reading it from right to left shows that the rule is injective. It is surjective because every element of $K/N$ is $kN$ for some $k \in K$. So the left cosets of $H$ in $K$ and of $H/N$ in $K/N$ are equinumerous, which is $[K:H] = [K/N : H/N]$. If $G$ is finite, $|H/N| = [H:N] = |H|/|N|$ by [[grp.cosets.quotient-group]] and [[grp.cosets.lagrange]], and the displayed formula follows.
+
+  *Part 5.* Let $N \le H \le K \le G$. Since $N \trianglelefteq G$ and $N \le K$, also $N \trianglelefteq K$ ([[grp.cosets.normality-is-relative]]), so the projection $\kappa : K \to K/N$, $\kappa(k) = kN$, is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]] for the group $K$), and $\kappa(H) = H/N$. If $H \trianglelefteq K$, then $H/N = \kappa(H)$ is normal in $K/N$, as the image of a normal subgroup under a surjective homomorphism ([[grp.homs.image-of-normal-subgroup]], part 3). Conversely, if $H/N \trianglelefteq K/N$, then $\kappa^{-1}(H/N)$ is normal in $K$ ([[grp.homs.preimage-of-subgroup]], part 2), and $\kappa^{-1}(H/N) = H$ by part 1 applied to the group $K$. The isomorphism $K/H \cong (K/N)/(H/N)$ is the relative form of the third isomorphism theorem ([[grp.homs.third-isomorphism]], part 4, with $L = K$ and $H$ in the place of its $K$), whose proofs below do not use this theorem. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 316
+  last: 337
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.cosets.normality-is-relative
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.correspondence-for-surjections
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.order-iso-preserves-bounds
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by
+    Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+legacy_target: grp.homs.correspondence
+references:
+- grp.cosets.coset-equality
+- grp.cosets.lagrange
+- grp.cosets.normality-is-relative
+- grp.cosets.quotient-group
+- grp.homs.canonical-projection
+- grp.homs.correspondence-for-surjections
+- grp.homs.image-of-normal-subgroup
+- grp.homs.order-iso-preserves-bounds
+- grp.homs.preimage-of-subgroup
+- grp.homs.third-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.canonical-projection]], [[grp.homs.correspondence-for-surjections]] (part 1, by Proof
+    A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
+  packaging:
+  - Direct, clause by clause.

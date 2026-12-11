@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-prime-index-maximal-subgroups.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $S_3$. Its maximal subgroups are $\langle (1\,2\,3) \rangle$, of index $2$, and the three subgroups of order $2$, of index $3$. All indices are prime, and only the first subgroup is normal.
+
+  *Where the argument fails.* A subgroup of prime index $p$ is normal when $p$ is the smallest prime dividing $|G|$, but not in general: index $3$ in a group of order $6$ gives the action on three cosets, which can be all of $S_3$. Condition (d) asks for normality, and prime index does not supply it. (Finite groups all of whose maximal subgroups have prime index are exactly the supersolvable groups, a theorem of Huppert not proved in this library; see [[grp.solvable.supersolvable-group]].)
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 440
+  last: 448
+refutes: grp.nilpotent.false-prime-index-maximal-subgroups
+references:
+- grp.solvable.supersolvable-group

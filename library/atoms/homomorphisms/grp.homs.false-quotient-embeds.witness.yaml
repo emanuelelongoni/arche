@@ -1,0 +1,20 @@
+id: grp.homs.false-quotient-embeds.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ ([[grp.zoo.q8]]) and $N = Z(Q_8) = \lbrace 1, -1 \rbrace$. The quotient has four elements, and the square of each is the identity coset, because $i^2 = j^2 = k^2 = -1 \in N$. So $Q_8/N \cong V_4$. But $Q_8$ has exactly one element of order $2$, namely $-1$, while $V_4$ has three; so no subgroup of $Q_8$ is isomorphic to $V_4$ ([[tech.distinguish-by-an-invariant]]). No group of order less than $8$ is a witness, and among the five groups of order $8$ only $Q_8$ is: the check script compares the quotients and the subgroups of every group in the lists of [[grp.classification.order-up-to-7]] and [[grp.classification.order-8]] ([[tech.search-the-small-groups-first]]). An infinite witness: $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none, since $2x = 0$ forces $x = 0$.
+
+  *Where the argument fails.* At "they multiply like the cosets do". If $a$ and $b$ are the chosen elements of two cosets, $ab$ lies in the coset $abN$, but it need not be the element chosen from that coset: it is the chosen element times some element of $N$. In $Q_8$, whichever elements are chosen from the cosets of $i$ and of $1$, the square of the first is $-1$, which is not the element chosen from $N$ unless that is $-1$, and then the square of the element chosen from $N$ is $1$, which is not $-1$. A set of coset representatives that is closed under multiplication is a subgroup meeting every coset once, a *complement* of $N$; the theorem says nothing about its existence ([[grp.products.complement]]).
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 498
+  last: 506
+refutes: grp.homs.false-quotient-embeds
+references:
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.products.complement
+- grp.zoo.q8
+- tech.distinguish-by-an-invariant
+- tech.search-the-small-groups-first

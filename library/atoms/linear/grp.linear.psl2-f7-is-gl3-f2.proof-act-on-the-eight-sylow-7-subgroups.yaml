@@ -1,0 +1,88 @@
+id: grp.linear.psl2-f7-is-gl3-f2.proof-act-on-the-eight-sylow-7-subgroups
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A that $PSL_2(\mathbb{F}_7) \cong GL_3(\mathbb{F}_2)$: the eight subgroups of order $7$ of $GL_3(\mathbb{F}_2)$.**
+
+  *Idea.* $P^1(\mathbb{F}_7)$ has eight points and $GL_3(\mathbb{F}_2)$ has eight Sylow $7$-subgroups. Label the subgroups by the points so that the normaliser of one of them acts as the maps $z \mapsto az + b$ do, and check one more element ([[tech.label-by-the-projective-line]]). Here nothing has to be computed with matrices beyond six relations.
+
+  Write $L = GL_3(\mathbb{F}_2)$. It has $(8 - 1)(8 - 2)(8 - 4) = 168$ elements and is simple ([[grp.linear.psl-simple]], statement 3, with $n = 3$; $L = PSL_3(\mathbb{F}_2)$).
+
+  *The relations.* The matrices $T$, $M$, $W$ satisfy
+
+  $$T^7 = I, \quad M^3 = I, \quad M T M^{-1} = T^2, \quad W^2 = I, \quad (WM)^2 = I, \quad (TW)^3 = I .$$
+
+  Each is verified by hand, column by column, in [[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]]. Only these relations are taken from there, not the isomorphism proved there. Three consequences will be used:
+
+  - (a) $M T^z M^{-1} = T^{2z}$ for every integer $z$, and so $M^j T^z M^{-j} = T^{2^j z}$ for $j \ge 0$. Replacing $z$ by $2^{-j}z$, with $2^{-j}$ the inverse of $2^j$ in $\mathbb{F}_7$ (exponents of $T$ count modulo $7$), also $M^{-j} T^{z} M^{j} = T^{2^{-j} z}$.
+  - (b) $M W = W M^{-1}$: from $WMWM = I$, $MWM = W^{-1} = W$. Hence $M^j W = W M^{-j}$, $\ W M^{-j} = M^j W$ and $M^j W M^j = W$ for every integer $j$.
+  - (c) $W T W T W = T^{-1}$: from $TWTWTW = I$. Taking inverses, $W T^{-1} W T^{-1} W = T$. So $W T^{\varepsilon} W T^{\varepsilon} W = T^{-\varepsilon}$ for $\varepsilon = \pm 1$.
+
+  *The eight subgroups.* Let $P_\infty = \langle T \rangle$, of order $7$, and $N = \langle T, M \rangle$. By the third relation $M$ normalises $P_\infty$, so $N = \lbrace T^a M^b \rbrace$ has order $21$. In a simple group of order $168$ there are exactly eight Sylow $7$-subgroups and the normaliser of each has order $21$ ([[grp.sylow.simple-168-first-facts]], statement 2); so $N$ is the normaliser of $P_\infty$. Since $W$ has order $2$, it is not in $N$. Define
+
+  $$P_0 = W P_\infty W^{-1}, \qquad P_z = T^z P_0 T^{-z} \quad (z \in \mathbb{F}_7);$$
+
+  this depends only on $z$ modulo $7$ because $T^7 = I$.
+
+  *Claim.* For $g = T, M, W$ and every $\zeta \in P^1(\mathbb{F}_7)$, $\ g P_\zeta g^{-1} = P_{\mu_g(\zeta)}$, where $\mu_T(z) = z + 1$, $\mu_M(z) = 2z$, $\mu_W(z) = -1/z$.
+
+  For $T$: $T P_\infty T^{-1} = P_\infty$ and $T P_z T^{-1} = P_{z+1}$ by definition.
+
+  For $M$: $M P_\infty M^{-1} = P_\infty$. By (b), $M P_0 M^{-1} = (MW) P_\infty (MW)^{-1} = W (M^{-1} P_\infty M) W^{-1} = W P_\infty W^{-1} = P_0$. Then by (a), $M P_z M^{-1} = (M T^z M^{-1})(M P_0 M^{-1})(M T^{-z} M^{-1}) = T^{2z} P_0 T^{-2z} = P_{2z}$.
+
+  For $W$: $W P_\infty W^{-1} = P_0$ and, as $W^2 = I$, $W P_0 W^{-1} = P_\infty$. Let $z \ne 0$ in $\mathbb{F}_7$. Then
+
+  $$W P_z W^{-1} = (W T^z W)\, P_\infty\, (W T^z W)^{-1}, \qquad P_{-1/z} = (T^{-1/z} W)\, P_\infty\, (T^{-1/z} W)^{-1},$$
+
+  where exponents of $T$ are read modulo $7$. Two conjugates $A P_\infty A^{-1}$ and $B P_\infty B^{-1}$ are equal exactly when $B^{-1} A$ normalises $P_\infty$. So the claim for $W$ and $z$ says that
+
+  $$Y_z = (T^{-1/z} W)^{-1} (W T^z W) = W\, T^{1/z}\, W\, T^{z}\, W \quad \text{lies in } N.$$
+
+  The six non-zero elements of $\mathbb{F}_7$ are $\pm 1, \pm 2, \pm 4$, so $z = \varepsilon 2^j$ with $\varepsilon = \pm 1$ and $j \in \lbrace 0, 1, 2 \rbrace$, and $1/z = \varepsilon 2^{-j}$. By (a), $T^z = M^j T^\varepsilon M^{-j}$ and $T^{1/z} = M^{-j} T^{\varepsilon} M^{j}$. Then, using (b) three times and (c) once,
+
+  $$Y_z = (W M^{-j})\, T^\varepsilon\, (M^j W M^j)\, T^\varepsilon\, (M^{-j} W) = M^j\, (W T^\varepsilon W T^\varepsilon W)\, M^{j} = M^j\, T^{-\varepsilon}\, M^j ,$$
+
+  which lies in $N$. This proves the claim.
+
+  *$T$, $M$, $W$ generate $L$.* The subgroup $K = \langle T, M, W \rangle$ contains $N$ properly, so its order is $21m$ with $m > 1$ dividing $8$, and its index is $4$, $2$ or $1$. A simple group of order $168$ has no subgroup of index $2$, $3$, $4$, $5$ or $6$ ([[grp.sylow.simple-168-first-facts]], statement 1). So $K = L$.
+
+  *The isomorphism.* By the claim the set $\mathcal{P} = \lbrace P_\zeta \rbrace$ is closed under conjugation by $T$, $M$, $W$, hence by $L$. It contains $P_\infty$, so it contains every conjugate of $P_\infty$, that is, every Sylow $7$-subgroup ([[grp.sylow.conjugacy]]); there are eight of these. So $\zeta \mapsto P_\zeta$ is a map from the eight points of $P^1(\mathbb{F}_7)$ onto a set of eight subgroups, hence a bijection. Through it, conjugation gives a homomorphism $\varphi$ from $L$ to the group of permutations of $P^1(\mathbb{F}_7)$, with
+
+  $$\varphi(T) = (z \mapsto z + 1), \qquad \varphi(M) = (z \mapsto 2z), \qquad \varphi(W) = (z \mapsto -1/z).$$
+
+  These three Möbius maps have determinants $1$, $2 = 3^2$ and $1$, squares in $\mathbb{F}_7$, so they lie in $PSL_2(\mathbb{F}_7)$; as $T, M, W$ generate $L$, $\varphi(L) \le PSL_2(\mathbb{F}_7)$. $L$ is simple and $\varphi(T) \ne e$, so $\varphi$ is injective. Both groups have $168$ elements. So $\varphi$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 407
+  last: 460
+cited_uses:
+- atom: grp.linear.psl-simple
+  citation: '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
+    [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
+- atom: grp.linear.psl2-two-transitive
+  citation: '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
+    [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
+    [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
+- atom: grp.sylow.simple-168-first-facts
+  citation: '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
+    [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
+- atom: grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
+  citation: '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
+    [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
+legacy_target: grp.linear.psl2-f7-is-gl3-f2
+references:
+- grp.linear.psl-simple
+- grp.linear.psl2-two-transitive
+- grp.sylow.conjugacy
+- grp.sylow.simple-168-first-facts
+- grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
+- tech.label-by-the-projective-line
+annotations:
+  uses_note:
+  - '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
+    [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,16 @@
+id: grp.zoo.false-unique-subgroup-of-order-p-means-cyclic.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $p = 2$ and $Q_8$: its only subgroup of order $2$ is $\lbrace \pm I \rbrace$ ([[grp.zoo.q8-subgroup-lattice]]), and it is not cyclic, since its elements have order at most $4$ ([[grp.zoo.q8-generators]]).
+
+  *Where the argument fails.* For odd $p$ the proof finds, in a non-cyclic $p$-group, a subgroup $C_p \times C_p$, which has $p + 1$ subgroups of order $p$. For $p = 2$ that step fails, and $Q_8$ is where it first fails: a non-cyclic group of order $8$ with no subgroup $C_2 \times C_2$. For $p = 2$ the correct statement allows the generalised quaternion groups besides the cyclic ones.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 434
+  last: 442
+refutes: grp.zoo.false-unique-subgroup-of-order-p-means-cyclic
+references:
+- grp.zoo.q8-generators
+- grp.zoo.q8-subgroup-lattice

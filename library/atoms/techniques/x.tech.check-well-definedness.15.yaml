@@ -1,0 +1,23 @@
+id: x.tech.check-well-definedness.15
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 15.** Let $A$ be a subgroup of the centre of a group $G$, and $Q = G/A$. A *section* $s$ picks one element $s(x)$ in each coset $x \in Q$, with $s(A) = e$, and its *factor set* is $f(x, y) = s(x)\, s(y)\, s(xy)^{-1}$, which lies in $A$ because $s(x)\, s(y)$ and $s(xy)$ both lie in the coset $xy$. Let $s'$ be a second section, with factor set $f'$. Does the factor set depend on the section? The lines below, put in the right order and with the lines that do not belong removed, answer the question for every $G$ and $A$. Give the order and name the lines that do not belong. Then say what the answer is for $Q_8$ over its centre $\lbrace 1, -1 \rbrace$, and for the additive group $\mathbb{Z}/4$ over $\lbrace 0, 2 \rbrace$.
+
+  - **A.** For each $x \in Q$, $s(x)$ and $s'(x)$ lie in the same coset $x$ of $A$, so $s'(x) = s(x)\, c(x)$ for an element $c(x)$ of $A$, with $c(A) = e$.
+  - **B.** Then $f'(x, y) = s(x)\, c(x)\, s(y)\, c(y)\, c(xy)^{-1}\, s(xy)^{-1}$.
+  - **C.** The elements $c(x)$, $c(y)$ and $c(xy)^{-1}$ lie in $A$, which is central, so they can be moved to the end: $f'(x, y) = s(x)\, s(y)\, s(xy)^{-1}\; c(x)\, c(y)\, c(xy)^{-1}$.
+  - **D.** So $f'(x, y) = f(x, y)\; c(x)\, c(y)\, c(xy)^{-1}$ for all $x, y \in Q$, and $f' = f$ exactly when $c \colon Q \to A$ is a homomorphism.
+  - **E.** Since $s(x)$ and $s'(x)$ name the same coset $x$, the two sections define the same map on $Q$, and so $f' = f$.
+  - **F.** Because $A$ is abelian, $c(xy) = c(x)\, c(y)$ for all $x, y \in Q$, so the extra factor in D is $e$.
+  - **G.** Conversely, every function $c \colon Q \to A$ with $c(A) = e$ arises as in line A from some second section: $x \mapsto s(x)\, c(x)$ is a section, because $c(x) \in A$ keeps $s(x)\, c(x)$ in the coset $x$. So all sections have the same factor set exactly when every such function $c$ is a homomorphism.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 584
+  last: 615
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

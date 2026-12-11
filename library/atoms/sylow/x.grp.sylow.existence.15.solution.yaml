@@ -1,0 +1,49 @@
+id: x.grp.sylow.existence.15.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Let $T$ act on the set $X$ of left cosets of $P$ by $t \cdot xP = txP$. Then $|X| = m$. Since $|T|$ is a power of $p$, the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) says that the number of cosets fixed by every element of $T$ is congruent to $|X| = m$ modulo $p$, and $p \nmid m$, so at least one coset $gP$ is fixed. For $t \in T$,
+
+  $$t g P = g P \iff g^{-1} t g \in P \iff t \in g P g^{-1} .$$
+
+  So $T \le gPg^{-1}$.
+
+  If $|T| = p^n$, then $T$ and $gPg^{-1}$ are subgroups of the same finite order and one contains the other, so $T = gPg^{-1}$.
+
+  The same conclusion is the last sentence of [[grp.sylow.sylow-descends-to-subgroup]], taken with $H = T$: there the orbit of size prime to $p$ is a single coset because $T$ is a $p$-group.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 766
+  last: 787
+solves: x.grp.sylow.existence.15
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.act-on-cosets]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-on-cosets]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-on-cosets]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]],
+    [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.containment.proof-fixed-coset
+- grp.sylow.sylow-descends-to-subgroup
+- tech.act-on-cosets
+- tech.compare-sizes-to-force-equality
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+- x.grp.sylow.conjugacy-and-counting.14
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - This is Proof B of conjugacy, [[grp.sylow.conjugacy.proof-fixed-coset]], and of containment, [[grp.sylow.containment.proof-fixed-coset]];
+    part (a) of [[x.grp.sylow.conjugacy-and-counting.14]] lets a $p$-subgroup act on its own cosets in
+    the same way.

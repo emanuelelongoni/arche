@@ -1,0 +1,43 @@
+id: grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the theorem on well-definedness: through compatible partitions.**
+
+  *Idea.* Well-definedness says that the partition of $G$ into left cosets of $H$ is compatible with multiplication. The theorem on compatible partitions then says the block of $e$, which is $H$, is normal.
+
+  The left cosets of $H$ partition $G$ ([[grp.cosets.coset]]), and $a \sim a'$ means $aH = a'H$. So the displayed condition in the theorem is word for word the condition that this partition is compatible with multiplication ([[grp.cosets.compatible-partition]]). If the condition holds, part 2 of [[grp.cosets.compatible-partition-is-normal-cosets]] says that the block containing $e$ is a normal subgroup; that block is $eH = H$. For the other direction, part 1 of that theorem cannot be quoted, since its proof uses Proof A; instead use condition 7 of [[grp.cosets.normal-subgroup]]. If $H$ is normal, the set product $(aH)(bH)$ is the coset $abH$. If $aH = a'H$ and $bH = b'H$, then $a'b'$ lies in the set product $(a'H)(b'H) = (aH)(bH) = abH$, so $a'b'H = abH$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 258
+  last: 269
+cited_uses:
+- atom: grp.cosets.compatible-partition
+  citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
+    (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
+- atom: grp.cosets.compatible-partition-is-normal-cosets
+  citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
+    (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
+    (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
+    (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
+- atom: grp.cosets.set-product
+  citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
+    (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
+legacy_target: grp.cosets.coset-multiplication-well-defined
+references:
+- grp.cosets.compatible-partition
+- grp.cosets.compatible-partition-is-normal-cosets
+- grp.cosets.coset
+- grp.cosets.normal-subgroup
+- grp.cosets.set-product
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
+    (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
+  packaging:
+  - Direct, as a special case of a more general theorem.

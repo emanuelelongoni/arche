@@ -1,0 +1,18 @@
+id: grp.linear.false-psl-always-simple.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $PSL_2(\mathbb{F}_2) \cong S_3$ has the normal subgroup $A_3$, and $PSL_2(\mathbb{F}_3) \cong A_4$ has the normal subgroup $V_4$ ([[grp.linear.exceptional-cases-solvable]]; the second is the witness of [[grp.zoo.false-psl2-always-simple]]). In matrices: the image of the trace-$0$ matrices of $SL_2(\mathbb{F}_3)$, with the identity, is a normal subgroup of order $4$ in a group of order $12$.
+
+  *The step that fails.* The last one: "$S$ is perfect". Statements 1 and 2 of [[grp.linear.psl-simple]] hold, and they give only that a normal subgroup lies in $Z$ or contains $S'$; here $S'$ has index $2$ or $3$ in $S$ ([[grp.linear.eg-where-the-proofs-stop-for-f2-and-f3]]).
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 569
+  last: 577
+refutes: grp.linear.false-psl-always-simple
+references:
+- grp.linear.eg-where-the-proofs-stop-for-f2-and-f3
+- grp.linear.exceptional-cases-solvable
+- grp.linear.psl-simple
+- grp.zoo.false-psl2-always-simple

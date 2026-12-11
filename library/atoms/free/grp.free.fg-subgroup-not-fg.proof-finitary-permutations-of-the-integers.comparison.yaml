@@ -1,0 +1,26 @@
+id: grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the two proofs.** The two witnesses share a shape. In each, $G$ has two generators,
+  $N$ is normal with $G/N \cong \mathbb{Z}$, and $N$ is the union of a strictly increasing sequence of
+  subgroups: the translations by multiples of $1/2^J$, $J = 0, 1, 2, \dots$, in Proof A, and the permutations
+  supported in $\lbrace -m, \dots, m \rbrace$, $m = 1, 2, \dots$, in Proof B. Any finite subset of $N$
+  lies in one member of the sequence, and that is exactly the obstruction that [[grp.free.fg-chain-criterion]]
+  makes into an equivalence. The obstructions are of different kinds, though. In Proof A it is arithmetic:
+  $N$ is abelian and has no elements of finite order other than $e$, and what grows without bound is a
+  denominator. In Proof B it is a matter of support: every finitely generated subgroup of $N$ is finite,
+  and what grows is the set of points moved. Proof A shows more about where such subgroups live, since
+  its $G$ is a group of $2 \times 2$ matrices: $u \mapsto 2^k u + r$ corresponds to the matrix with rows
+  $(2^k, r)$ and $(0, 1)$, and composition corresponds to matrix multiplication. Proof B shows that even
+  a subgroup in which every finitely generated subgroup is finite can fail to be finitely generated. Neither
+  generalises the other; they are two ideas.'
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 233
+  last: 252
+source_proof_group:
+- grp.free.fg-subgroup-not-fg.proof-dyadic-translations
+- grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
+references:
+- grp.free.fg-chain-criterion

@@ -1,0 +1,69 @@
+id: grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the closure theorem: the intersection with $N$ and the image in $G/N$ determine a subgroup among those comparable with it.**
+
+  *Idea.* Split a subgroup $H$ of $G$ into the part inside $N$, which is $H \cap N$, and the part visible in $G/N$, which is $HN/N$. Two subgroups, one inside the other, with the same two parts are equal. So a chain in $G$ has stopped once the chain of its intersections and the chain of its images have both stopped.
+
+  *Step 0: the two parts determine the subgroup.* Let $N \trianglelefteq G$ and let $H \le K$ be subgroups of $G$ with $H \cap N = K \cap N$ and $HN = KN$. Then $H = K$. This is [[grp.cosets.dedekind-cancellation]]; the argument is short. Since $e \in N$, $K \subseteq KN$, so $K = K \cap KN = K \cap HN$. Since $H \le K$, Dedekind's law ([[grp.cosets.dedekind-law]]) gives $K \cap HN = H(K \cap N)$. By hypothesis $K \cap N = H \cap N \le H$, so $H(K \cap N) = H(H \cap N) = H$. Together, $K = H$. The hypothesis $H \le K$ cannot be dropped (Exercise 7).
+
+  *Step 1: subgroups and quotients, for Max and Min.* A subgroup of a subgroup $H$ of $G$ is a subgroup of $G$, so an ascending or descending sequence of subgroups of $H$ is one of $G$, and is eventually constant if $G$ satisfies Max or Min respectively. For the quotient, let $\mathcal{S}_1 \le \mathcal{S}_2 \le \cdots$ be subgroups of $G/N$. By the correspondence theorem ([[grp.homs.correspondence]], parts 1 and 2), $\mathcal{S}_i = H_i/N$ for a unique subgroup $H_i$ of $G$ containing $N$, and $H_i \le H_{i+1}$. If $G$ satisfies Max, then $H_i = H_n$ for all $i \ge n$, so $\mathcal{S}_i = \mathcal{S}_n$ for all $i \ge n$. The same argument with every inclusion reversed proves the statement for Min.
+
+  *Step 2: extensions, for Max and Min.* Let $N$ and $G/N$ satisfy Max, and let $H_1 \le H_2 \le \cdots$ be subgroups of $G$. Then $H_1 \cap N \le H_2 \cap N \le \cdots$ is an ascending sequence of subgroups of $N$, so there is $n_1$ with $H_i \cap N = H_{n_1} \cap N$ for $i \ge n_1$. Each $H_i N$ is a subgroup of $G$, because $N$ is normal ([[grp.cosets.product-is-subgroup]]), and it contains $N$; so $H_1 N / N \le H_2 N / N \le \cdots$ is an ascending sequence of subgroups of $G/N$, and there is $n_2$ with $H_i N / N = H_{n_2} N / N$ for $i \ge n_2$. By the correspondence theorem, $H_i N = H_{n_2} N$ for $i \ge n_2$. Let $n$ be the larger of $n_1$ and $n_2$, and let $i \ge n$. Then $H_n \le H_i$, $H_n \cap N = H_i \cap N$ and $H_n N = H_i N$, so $H_n = H_i$ by Step 0. So $G$ satisfies Max.
+
+  For Min, let $H_1 \ge H_2 \ge \cdots$. The sequences $H_i \cap N$ and $H_i N/N$ descend, so they are constant from some $n_1$ and $n_2$ on. For $i \ge n = \max(n_1, n_2)$, apply Step 0 to $H_i \le H_n$: again $H_i = H_n$.
+
+  *Step 3: normal subgroups (part 2).* By part 5 of the correspondence theorem, the normal subgroups of $G/N$ are the $K/N$ with $K \trianglelefteq G$ and $N \le K$, and inclusions correspond. So an ascending sequence of normal subgroups of $G/N$ comes from an ascending sequence of normal subgroups of $G$, as in Step 1, and Max-n passes from $G$ to $G/N$; likewise Min-n.
+
+  For extensions, let $H_1 \le H_2 \le \cdots$ be normal subgroups of $G$. Each $H_i \cap N$ is a normal subgroup of $G$ contained in $N$, and each $H_i N$ is a normal subgroup of $G$ ([[grp.cosets.normal-intersection-and-product]]), so each $H_i N / N$ is a normal subgroup of $G/N$. Now Step 2 applies word for word, using the ascending chain condition on the normal subgroups of $G$ inside $N$ for the first sequence and Max-n of $G/N$ for the second. If $N$ itself satisfies Max-n, the first hypothesis holds: a normal subgroup of $G$ contained in $N$ is a normal subgroup of $N$, so a sequence of such subgroups is a sequence of normal subgroups of $N$. The descending case is the same with inclusions reversed.
+
+  *Step 4: subnormal subgroups (part 3).* Let $G$ satisfy Max-sn and let $S$ be a subnormal subgroup of $G$. A subnormal subgroup of $S$ is subnormal in $G$, by transitivity (part 1 of [[grp.series.subnormal-closure-properties]]). So a sequence of subnormal subgroups of $S$ is a sequence of subnormal subgroups of $G$, and $S$ satisfies Max-sn.
+
+  For the quotient, let $\pi : G \to G/N$ be the projection. If $\mathcal{S}$ is a subnormal subgroup of $G/N$, then $\pi^{-1}(\mathcal{S})$ is a subnormal subgroup of $G$ (part 5 of the same theorem), it contains $N$, and $\pi^{-1}(\mathcal{S})/N = \mathcal{S}$. So an ascending sequence of subnormal subgroups of $G/N$ comes from an ascending sequence of subnormal subgroups of $G$, and is eventually constant.
+
+  For extensions, let $N$ and $G/N$ satisfy Max-sn and let $H_1 \le H_2 \le \cdots$ be subnormal subgroups of $G$. Then $H_i \cap N$ is subnormal in $N$ (part 2 of the same theorem, with the subgroup $N$), and $H_i N / N = \pi(H_i)$ is subnormal in $G/N$ (part 4, as $\pi$ is surjective). Step 2 applies again. The three statements for Min-sn are proved in the same way.
+
+  *Step 5: part 4.* The witnesses are named under the statement. $\blacksquare$
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 268
+  last: 295
+cited_uses:
+- atom: grp.cosets.dedekind-cancellation
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+- atom: grp.series.subnormal-closure-properties
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+legacy_target: grp.series.chain-conditions-closure
+references:
+- grp.cosets.dedekind-cancellation
+- grp.cosets.dedekind-law
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.series.subnormal-closure-properties
+- tech.apply-dedekind-modular-law
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.intersection-and-image-determine-the-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]], [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
+  packaging:
+  - Direct. Step 0 is the move [[tech.intersection-and-image-determine-the-subgroup]], and its one line
+    is [[tech.apply-dedekind-modular-law]]; the whole is [[tech.assemble-from-normal-subgroup-and-quotient]].

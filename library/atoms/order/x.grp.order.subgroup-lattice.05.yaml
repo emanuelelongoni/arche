@@ -1,0 +1,23 @@
+id: x.grp.order.subgroup-lattice.05
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 5.** Here is a proof of a false claim. Exactly one step is wrong. Which one, and why?
+
+  *Claim.* Let $N$ be a normal subgroup of $G$ and $\pi \colon G \to G/N$ the quotient map. Then $H \mapsto HN/N$ is a bijection from $\operatorname{Sub}(G)$ onto $\operatorname{Sub}(G/N)$.
+
+  1. For $H \le G$, $HN$ is a subgroup of $G$ containing $N$, since $N$ is normal.
+  2. So $HN/N = \pi(HN)$ is a subgroup of $G/N$, and the map is defined.
+  3. It is onto: for $B \le G/N$, the subgroup $H = \pi^{-1}(B)$ contains $N$, so $HN = H$ and $HN/N = \pi(H) = B$.
+  4. If $HN/N = KN/N$, then $HN = KN$, by the correspondence theorem, since both contain $N$.
+  5. From $HN = KN$, cancelling $N$ gives $H = K$, so the map is injective.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 700
+  last: 725
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

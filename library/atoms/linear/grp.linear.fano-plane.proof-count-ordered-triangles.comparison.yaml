@@ -1,0 +1,25 @@
+id: grp.linear.fano-plane.proof-count-ordered-triangles.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** The ideas differ. Proof A shows why a collineation is a matrix: the
+  lines are the addition table of $\mathbb{F}_2^3$ in disguise. It needs no count and works unchanged
+  for the points and lines of $P^{n-1}(\mathbb{F}_2)$ for every $n \ge 3$; it also shows that $GL_3(\mathbb{F}_2)$
+  is the automorphism group of the group $C_2^3$ seen through its subgroups of order $4$ ([[grp.linear.aut-of-elementary-abelian]]).
+  It does not generalise to other fields as it stands: over $\mathbb{F}_4$ there are collineations that
+  are additive and not linear (Exercise 15). Proof B uses the order of the group, and shows what Proof
+  A hides: a collineation is pinned down by a triangle, which is the statement that the stabiliser of
+  a frame is trivial ([[grp.linear.projective-frames]]; over $\mathbb{F}_2$ three non-collinear points
+  determine the fourth point of a frame). Proof B is the pattern used to recognise groups acting on small
+  configurations, as in [[grp.linear.psl2-f7-is-gl3-f2]].'
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 387
+  last: 402
+source_proof_group:
+- grp.linear.fano-plane.proof-a-collineation-is-additive
+- grp.linear.fano-plane.proof-count-ordered-triangles
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.projective-frames
+- grp.linear.psl2-f7-is-gl3-f2

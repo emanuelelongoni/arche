@@ -1,0 +1,44 @@
+id: grp.series.chief-series-exists.proof-minimal-normal-subgroup-and-induction
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of existence (part 2): a minimal normal subgroup at the bottom, and induction.**
+
+  *Idea.* Put a minimal normal subgroup $N$ of $G$ under the last non-trivial term, refine the image of the series in the smaller group $G/N$ by induction, and pull back.
+
+  We prove part 2 by strong induction on $|G|$; parts 1 and 3 are as in Proof A (part 3 uses only part 2). If $|G| = 1$ the only series without repeated terms has length $0$ and is a chief series. Let $|G| > 1$ and let $G = G_0 > G_1 > \cdots > G_n = 1$ be a normal series without repeated terms, so $n \ge 1$ and $G_{n-1} \ne 1$. By part 1 of [[grp.series.minimal-normal-subgroup-exists]] there is a minimal normal subgroup $N$ of $G$ with $N \le G_{n-1}$. Then
+
+  $$G/N = G_0/N > G_1/N > \cdots > G_{n-1}/N \ge N/N = 1$$
+
+  is a normal series of $G/N$ ([[grp.homs.correspondence]]); the last two terms are equal exactly when $G_{n-1} = N$, and in that case delete the last one. The result is a normal series of $G/N$ without repeated terms. As $|G/N| < |G|$, the induction hypothesis gives a chief series of $G/N$ refining it. By the correspondence theorem its terms are $X_j / N$ for normal subgroups $G = X_0 > X_1 > \cdots > X_k = N$ of $G$, every $G_i$ with $i \le n - 1$ is among the $X_j$, and no normal subgroup of $G$ lies strictly between $X_{j+1}$ and $X_j$, because none of $G/N$ lies strictly between $X_{j+1}/N$ and $X_j/N$. Finally no normal subgroup of $G$ lies strictly between $1$ and $N$, by minimality of $N$. So
+
+  $$G = X_0 > X_1 > \cdots > X_k = N > 1$$
+
+  satisfies (ii) of [[grp.series.chief-iff-minimal-normal-factors]] and is a chief series; it contains every $G_i$, so it refines the given series. $\blacksquare$
+
+
+  **The two proofs of existence compared.** Proof A works from the given series and never looks inside the group: it needs only a bound on the length of normal series without repeated terms, so it works word for word in any group where such a bound is known, and with the chief length as the bound it gives part 2 of the chief Jordan–Hölder theorem. Proof B builds the series from the bottom, one minimal normal subgroup at a time, and shows what a chief series *is*: a tower of minimal normal subgroups of successive quotients. It needs induction on the order, so it is tied to finite groups, but it is the form in which chief series are used, for instance when a property is proved for $G/N$ first and then for $G$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 307
+  last: 326
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
+- atom: grp.series.minimal-normal-subgroup-exists
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
+legacy_target: grp.series.chief-series-exists
+references:
+- grp.homs.correspondence
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.minimal-normal-subgroup-exists
+- tech.induct-on-the-order
+- tech.take-a-minimal-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
+  packaging:
+  - Strong induction on the order of $G$ ([[tech.induct-on-the-order]], through [[tech.take-a-minimal-normal-subgroup]]).

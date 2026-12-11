@@ -1,0 +1,36 @@
+id: x.grp.linear.psl-simple.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  Since $G$ is not trivial and not simple, it has a normal subgroup $M$ with $\lbrace e \rbrace \ne M \ne G$. Among the normal subgroups $N$ of $G$ with $M \le N \ne G$ choose one of largest order; there are finitely many, and $M$ is one. No normal subgroup lies strictly between $N$ and $G$, so $G/N$ is simple ([[grp.homs.maximal-normal-subgroup]]).
+
+  $G/N$ is perfect: every element of $G$ is a product of commutators, and the image of a commutator in $G/N$ is a commutator. A perfect group that is abelian is trivial, and $G/N$ is not trivial; so $G/N$ is a simple group that is not abelian. Such a group is not solvable ([[grp.solvable.solvable-simple-is-prime-order]]), and every group of order less than $60$ is solvable ([[grp.solvable.order-below-60-solvable]]). Hence $|G/N| \ge 60$.
+
+  Also $|N| \ge |M| \ge 2$. So $|G| = |N| \cdot |G/N| \ge 2 \cdot 60 = 120$.
+
+  $SL_2(\mathbb{F}_5)$ has order $120$, is perfect ([[grp.linear.sl-perfect]]), is not trivial, and is not simple because its centre has order $2$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 867
+  last: 885
+solves: x.grp.linear.psl-simple.10
+techniques:
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.take-a-maximal-normal-subgroup]].'
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.linear.false-perfect-implies-simple
+- grp.linear.sl-perfect
+- grp.series.composition-series-exists
+- grp.solvable.order-below-60-solvable
+- grp.solvable.solvable-orders-reduce-to-simple
+- grp.solvable.solvable-simple-is-prime-order
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-normal-subgroup]].'
+  related_uses:
+  - '[[grp.linear.false-perfect-implies-simple]]; [[grp.series.composition-series-exists]] iterates the
+    same choice; [[grp.solvable.solvable-orders-reduce-to-simple]] passes to a simple quotient in the
+    same way.'

@@ -1,0 +1,21 @@
+id: grp.foundations.eg-q8-and-a4-by-cyclic-subgroups
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (elements of each order in $Q_8$ and $A_4$, by cyclic subgroups).** Neither group is cyclic, so [[grp.foundations.elements-of-order-d-in-cyclic]] does not apply, but [[grp.foundations.elements-of-order-d-multiple-of-phi]] does.
+
+  *$Q_8$* ([[grp.zoo.q8]]) has elements $\pm 1, \pm i, \pm j, \pm k$ with $i^2 = j^2 = k^2 = -1$, and $-1$ commuting with everything and squaring to $1$. The element $1$ has order $1$ and $-1$ has order $2$. Each of the other six squares to $-1 \ne 1$ and has fourth power $1$, so it has order $4$. The cyclic subgroups of order $4$ are $\langle i \rangle = \lbrace 1, i, -1, -i \rbrace$, $\langle j \rangle$ and $\langle k \rangle$, three of them, each with $\varphi(4) = 2$ generators ($i$ and $-i = i^3$, and so on): $6 = 2 \cdot 3$. There is one cyclic subgroup of order $2$, $\lbrace 1, -1 \rbrace$: $1 = \varphi(2) \cdot 1$.
+
+  *$A_4$* ([[grp.zoo.a4]]), the even permutations of four points, has the identity, the three products of two disjoint transpositions, of order $2$, and the eight $3$-cycles, of order $3$. A $3$-cycle $c$ moves three points and fixes the fourth, and $\langle c \rangle = \lbrace e, c, c^2 \rbrace$ with $c^2 = c^{-1}$ the other $3$-cycle on the same three points. So the cyclic subgroups of order $3$ correspond to the four choices of the fixed point: four subgroups, each with $\varphi(3) = 2$ generators, and $8 = 2 \cdot 4$. The three elements of order $2$ give three subgroups of order $2$: $3 = 1 \cdot 3$.
+
+  In both groups the number of elements of order $d$ is a multiple of $\varphi(d)$, and in neither is it $\varphi(d)$ for every $d$ dividing the order.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 372
+  last: 380
+references:
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.zoo.a4
+- grp.zoo.q8

@@ -1,0 +1,23 @@
+id: x.grp.permutations.cycles.11
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 11.** The following argument claims to show that any two cycles $c$ and $d$ in $S_n$ commute. Exactly one step is wrong. Which, and why? (Step (6) only repeats steps (3)–(5) with the names exchanged; it stands or falls with them and is not counted as a separate step.)
+
+  > (1) Every point $x$ falls under at least one of three cases: $x$ is moved by $c$, $x$ is moved by $d$, or $x$ is moved by neither.
+  > (2) If $x$ is moved by neither, then $cd(x) = x = dc(x)$.
+  > (3) If $x$ is moved by $d$, then $d(x)$ is also moved by $d$: otherwise $d(d(x)) = d(x)$, and injectivity of $d$ would give $d(x) = x$.
+  > (4) In this case $c$ fixes $x$ and $c$ fixes $d(x)$, since both points fall under the case "moved by $d$".
+  > (5) So $cd(x) = c(d(x)) = d(x)$ and $dc(x) = d(c(x)) = d(x)$.
+  > (6) If $x$ is moved by $c$: the hypotheses treat $c$ and $d$ alike, so steps (3)–(5) with the names $c$ and $d$ exchanged give $cd(x) = c(x) = dc(x)$.
+  > Hence $cd = dc$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 742
+  last: 767
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

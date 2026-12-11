@@ -1,0 +1,20 @@
+id: grp.permutations.cycle-decomposition.proof-induction-on-support.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Comparing the two proofs.** Proof A starts from a structure attached to $\sigma$, the partition of $X$ into orbits of the subgroup $\langle\sigma\rangle$, and reads off all the cycles at once. Proof B is an algorithm: find one cycle, remove it, repeat; it is what one does with pencil and paper. They differ in what they need and what they extend to.
+
+  - Proof A uses the proposition on orbits, which holds for any set; only the step "finitely many orbits, each finite" uses finiteness. On an infinite set the same picture survives: the orbits still partition the set, the finite ones are still cycles, and the infinite ones are copies of $n \mapsto n + 1$ on $\mathbb{Z}$ ([[grp.permutations.false-infinite-decomposition]]). It is the case of a cyclic group of the partition of a set into orbits ([[grp.actions.orbits-partition]]).
+  - Proof B uses finiteness in two places: the points $a, \sigma(a), \sigma^2(a), \dots$ lie in a finite set, so two coincide; and the strong induction on the number of moved points needs that number to be finite. For a permutation of finite support of any set, the second is the hypothesis, and $\rho = c^{-1}\sigma$ again has finite support, since $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$. For the first, replace "the finite set $X$" by "the finite set $\operatorname{supp}(\sigma)$", which contains these points because $\sigma$ maps its support to itself (the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]). With that change the proof gives the decomposition for such permutations (Exercise 18). It needs the statement strengthened (the support of each factor is an orbit of $\sigma$, so lies inside the support of $\sigma$) for the induction to close.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 310
+  last: 346
+source_proof_group:
+- grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup
+- grp.permutations.cycle-decomposition.proof-induction-on-support
+references:
+- grp.actions.orbits-partition
+- grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+- grp.permutations.false-infinite-decomposition

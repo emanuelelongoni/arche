@@ -1,0 +1,24 @@
+id: x.grp.products.crt.11
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 11.** Let $m, n \ge 1$, $g = \gcd(m, n)$, $l = \operatorname{lcm}(m, n)$, and let $a, b$ be integers. The claim is: *the system $x \equiv a \pmod m$, $x \equiv b \pmod n$ has a solution if and only if $a \equiv b \pmod g$, and then its solutions form exactly one residue class modulo $l$.* The lines below, put in order, prove it: first the "only if" direction, then the "if" direction, then the description of the solutions. Two lines do not belong. Give the order of the lines that do, and name the two that do not.
+
+  - (A) Suppose first that $x_0$ is a solution. Since $g$ divides $m$ and $n$, $x_0 \equiv a \pmod g$ and $x_0 \equiv b \pmod g$, so $a \equiv b \pmod g$.
+  - (B) Conversely, suppose $a \equiv b \pmod g$, say $a - b = tg$ with $t$ an integer, and choose integers $u, v$ with $um + vn = g$.
+  - (C) Put $x_0 = a - tum$. Then $x_0 \equiv a \pmod m$, and $x_0 = a - t(g - vn) = b + tvn$, so $x_0 \equiv b \pmod n$.
+  - (D) Now let $x_0$ be any one solution. An integer $x$ is a solution exactly when both $m$ and $n$ divide $x - x_0$.
+  - (E) So, by the line before, $x$ is a solution exactly when $x - x_0$ lies in $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$.
+  - (F) Hence the solutions are exactly the integers congruent to $x_0$ modulo $l$.
+  - (X) So, by the line before, $x$ is a solution exactly when $x - x_0$ lies in $m\mathbb{Z} \cap n\mathbb{Z} = mn\mathbb{Z}$.
+  - (Y) Since $\gcd(m, n) = 1$, choose integers $u, v$ with $um + vn = 1$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 758
+  last: 784
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

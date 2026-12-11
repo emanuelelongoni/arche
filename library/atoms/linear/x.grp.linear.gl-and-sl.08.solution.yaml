@@ -1,0 +1,39 @@
+id: x.grp.linear.gl-and-sl.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  First, the rule is an action. An invertible $g$ is injective, so $\dim gW_k = \dim W_k = k$, and $W_k \subset W_{k+1}$ gives $gW_k \subset gW_{k+1}$: the image of a complete flag is a complete flag. Also $I \cdot (W_k) = (W_k)$ and $(gh) \cdot (W_k) = g \cdot (h \cdot (W_k))$ since $(gh)W_k = g(hW_k)$.
+
+  (a) $g$ stabilises the standard flag exactly when $gV_k = V_k$ for $k = 1, \dots, n-1$. Since $g$ is injective, $gV_k \subseteq V_k$ already gives $gV_k = V_k$ by dimension; and $gV_n \subseteq V_n = F^n$ always holds. So $g$ is in the stabiliser exactly when $gV_k \subseteq V_k$ for every $k$, which by the flag description of [[grp.linear.triangular-and-diagonal-groups]] says that $g$ is upper triangular. So the stabiliser is $B_n(F)$.
+
+  (b) Let $V'_k = \langle e_n, \dots, e_{n+1-k} \rangle$. The same argument shows that $g$ stabilises the opposite flag exactly when $ge_j \in \langle e_j, \dots, e_n \rangle$ for every $j$, that is, when column $j$ of $g$ has zeros above row $j$: $g$ is lower triangular. So the stabiliser is $B_n^-(F)$.
+
+  Let $w_0$ be the permutation matrix with $w_0 e_j = e_{n+1-j}$. Then $w_0 V_k = \langle e_n, \dots, e_{n+1-k} \rangle = V'_k$, so $w_0$ carries the standard flag to the opposite one. Stabilisers of points in one orbit are conjugate, $G_{g \cdot x} = g G_x g^{-1}$ ([[grp.actions.stabilisers-conjugate]]), so
+
+  $$B_n^-(F) = w_0\, B_n(F)\, w_0^{-1}. \qquad \blacksquare$$
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 587
+  last: 611
+solves: x.grp.linear.gl-and-sl.08
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.bruhat
+- grp.linear.triangular-and-diagonal-groups
+- grp.sylow.sylow-of-gl
+- tech.stabilise-a-flag
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The action on complete flags is transitive, which together with (a) counts the complete flags of $\mathbb{F}_q^n$
+    in `grp.linear.order-of-triangular-groups-and-flags`; its orbits under $B_n(F)$ give [[grp.linear.bruhat]].
+    A Sylow $p$-subgroup of $GL_n(\mathbb{F}_p)$ is the group of matrices that act as the identity on
+    the successive quotients of a complete flag ([[grp.sylow.sylow-of-gl]]).

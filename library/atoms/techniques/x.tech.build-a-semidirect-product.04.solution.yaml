@@ -1,0 +1,28 @@
+id: x.tech.build-a-semidirect-product.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Every" asks about all groups of a kind, and the move only produces groups; it cannot show that a given group is a product. Two non-abelian groups of order $8$ come to mind, $D_4 = \langle r \rangle \rtimes \langle s \rangle$ and $Q_8$. For $Q_8$, look at what a complement would need.
+
+  **Answer.** False; $Q_8$ is not.
+
+  In $Q_8$ the only element of order $2$ is $-1$, because each of $\pm i, \pm j, \pm k$ has square $-1$. Every subgroup $K \ne \lbrace 1 \rbrace$ of $Q_8$ contains $-1$: it contains some $g \ne 1$, and either $g = -1$ or $g^2 = -1$. An internal semidirect product of proper subgroups $N$ and $H$ needs $|N||H| = 8$ with $N \cap H = \lbrace 1 \rbrace$, so both are non-trivial, and then both contain $-1$. So no such pair exists.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 341
+  last: 358
+solves: x.tech.build-a-semidirect-product.04
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.pgroups.false-q8-is-split
+- grp.products.q8-is-no-product
+- tech.build-a-semidirect-product.false-every-extension-splits
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - '[[grp.pgroups.false-q8-is-split]]; [[grp.products.q8-is-no-product]]; [[tech.build-a-semidirect-product.false-every-extension-splits]].'

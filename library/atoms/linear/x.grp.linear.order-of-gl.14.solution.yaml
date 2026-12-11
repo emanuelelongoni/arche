@@ -1,0 +1,37 @@
+id: x.grp.linear.order-of-gl.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $n = 3$, with $C = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$. (b) $n = 4$, with $D = \begin{pmatrix} 0 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 1 \end{pmatrix}$.
+
+  *No smaller $n$.* An element of order $m$ generates a subgroup of order $m$, so $m$ divides the order of the group by Lagrange's theorem. The orders of $GL_1(\mathbb{F}_2)$, $GL_2(\mathbb{F}_2)$ and $GL_3(\mathbb{F}_2)$ are $1$, $6$ and $168 = 2^3 \cdot 3 \cdot 7$. So $7$ first divides the order at $n = 3$, and $5$ does not divide any of them; $|GL_4(\mathbb{F}_2)| = 20160 = 2^6 \cdot 3^2 \cdot 5 \cdot 7$ is the first that $5$ divides, and by Cauchy's theorem $GL_4(\mathbb{F}_2)$ has an element of order $5$. Here are explicit elements.
+
+  (a) $C e_1 = e_2$, $C e_2 = e_3$ and $C e_3 = e_1 + e_2$. So $C^3 e_1 = e_1 + e_2 = (I + C) e_1$. The matrix $C^3 + C + I$ commutes with $C$ and kills $e_1$, so it also kills $C e_1 = e_2$ and $C^2 e_1 = e_3$; hence $C^3 = C + I$ (over $\mathbb{F}_2$, $-1 = 1$). Then $C^6 = (C + I)^2 = C^2 + I$ and $C^7 = C^3 + C = (C + I) + C = I$. As $C \ne I$ and $7$ is prime, $C$ has order $7$. In fact $C$ is the matrix of multiplication by $t$ on $\mathbb{F}_8 = \mathbb{F}_2[t]/(t^3 + t + 1)$ in the basis $1, t, t^2$, and $t^7 = 1$ because $\mathbb{F}_8^\ast$ has order $7$.
+
+  (b) $D e_1 = e_2$, $D e_2 = e_3$, $D e_3 = e_4$ and $D e_4 = e_1 + e_2 + e_3 + e_4$. So $(D^4 + D^3 + D^2 + D + I) e_1 = (e_1 + e_2 + e_3 + e_4) + e_4 + e_3 + e_2 + e_1 = 0$, and as before $D^4 + D^3 + D^2 + D + I = 0$, since it commutes with $D$ and kills $e_1, D e_1, D^2 e_1, D^3 e_1$. Multiplying by $D - I$ gives $D^5 - I = 0$. As $D \ne I$ and $5$ is prime, $D$ has order $5$.
+
+  *Marking.* The elements $C$ and $D$ are not the only answers: any element of order $7$ of $GL_3(\mathbb{F}_2)$, or of order $5$ of $GL_4(\mathbb{F}_2)$, is correct, together with the smallest $n$, and the marking checks the order.
+
+  The permutation matrix of a $5$-cycle has order $5$ in $GL_5(\mathbb{F}_2)$ and that of a $7$-cycle has order $7$ in $GL_7(\mathbb{F}_2)$ ([[x.grp.linear.gl-and-sl.10]]); linear algebra over $\mathbb{F}_2$ does better than permutations.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 767
+  last: 791
+solves: x.grp.linear.order-of-gl.14
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.actions.cauchy
+- grp.linear.element-orders-in-gl2
+- grp.linear.singer-cycle
+- tech.realise-inside-a-concrete-group
+- x.grp.linear.gl-and-sl.10
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The matrix $C$ is a *Singer cycle*, the subject of [[grp.linear.singer-cycle]]; the possible element
+    orders in $GL_2(\mathbb{F}_q)$ are listed in [[grp.linear.element-orders-in-gl2]]. Ruling out an element
+    order by Lagrange's theorem and producing it by Cauchy's theorem is the pattern of [[grp.actions.cauchy]].

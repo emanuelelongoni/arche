@@ -1,0 +1,49 @@
+id: grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof D of the Jordan–Hölder theorem: cut one series by the first term of the other below $G$.**
+
+  *Idea.* Intersect the terms of $S$ with the first term of $T$ below $G$, $N = H_1$, and multiply them by $N$. Each factor of $S$ survives on exactly one side: inside $N$ or in $G/N$. Since $G/N$ is simple, exactly one factor of $S$ goes to the quotient side and it is isomorphic to $G/N$; the others make a composition series of $N$, and induction compares it with the rest of $T$.
+
+  We prove $P(n)$ of Proof B by strong induction on $n$; the base $n = 0$ is as there. Let $n \ge 1$, assume $P(k)$ for $k < n$, and let $S$ be $G = G_0 > \cdots > G_n = 1$ and $T$ be $G = H_0 > H_1 > \cdots > H_m = 1$, composition series of $G$; $m \ge 1$ as $G \ne 1$. Put $N = H_1$, a normal subgroup of $G$ with $G/N$ simple.
+
+  For each $i$ put $A_i = N \cap G_i$ and $B_i = G_i N$. By [[x.grp.series.composition-series.13]], each index $i \in \lbrace 0, \dots, n-1 \rbrace$ falls in exactly one of two cases: in the first, $A_i \ne A_{i+1}$ and $A_i / A_{i+1} \cong G_i / G_{i+1}$, while $B_i = B_{i+1}$; in the second, $B_i \ne B_{i+1}$ and $B_i / B_{i+1} \cong G_i / G_{i+1}$, while $A_i = A_{i+1}$. Deleting repeated terms from $N = A_0 \ge \cdots \ge A_n = 1$ gives a composition series $S_N$ of $N$ whose factors are the $G_i / G_{i+1}$ for $i$ in the first case; deleting repeated terms from $G/N = B_0/N \ge \cdots \ge B_n/N = 1$ gives a composition series of $G/N$ whose factors are the $G_i / G_{i+1}$ for $i$ in the second case.
+
+  $G/N$ is simple, and a simple group $Q$ has exactly one composition series, $Q > 1$: the term after $Q$ is a normal subgroup $K \ne Q$ with $Q/K$ simple, so $K = 1$. So exactly one index $i_0$ is in the second case, and $G_{i_0} / G_{i_0+1} \cong G/N$. The other $n - 1$ indices are in the first case, so $S_N$ has length $n - 1$.
+
+  By $P(n-1)$ applied to $N$ and $S_N$, the composition series $N = H_1 > \cdots > H_m = 1$ of $N$ is equivalent to $S_N$; so $m - 1 = n - 1$, and there is a bijection from the indices $i \ne i_0$ to $\lbrace 1, \dots, m-1 \rbrace$ matching $G_i / G_{i+1}$ with an isomorphic factor $H_j / H_{j+1}$. Extend it by $i_0 \mapsto 0$, which matches $G_{i_0} / G_{i_0+1} \cong G/N = H_0 / H_1$. This is a bijection of $\lbrace 0, \dots, n-1 \rbrace$ showing that $S$ and $T$ are equivalent. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 326
+  last: 347
+cited_uses:
+- atom: grp.series.equivalence-ignores-trivial-factors
+  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
+    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
+    proof does not need the name "maximal normal subgroup".'
+- atom: grp.series.refinement
+  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
+    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
+    proof does not need the name "maximal normal subgroup".'
+- atom: x.grp.series.composition-series.13
+  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
+    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
+    proof does not need the name "maximal normal subgroup".'
+legacy_target: grp.series.jordan-holder
+references:
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.refinement
+- x.grp.series.composition-series.13
+annotations:
+  uses_note:
+  - '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
+    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
+    proof does not need the name "maximal normal subgroup".'
+  packaging:
+  - Strong induction on the length of $S$, as in Proof B.

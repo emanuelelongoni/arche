@@ -1,0 +1,32 @@
+id: x.grp.homs.butterfly.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Take $A = G$, $A_0 = N$, $B = H$ and $B_0 = \lbrace e \rbrace$. The hypotheses hold: $N \trianglelefteq G$, and the trivial subgroup is normal in $H$. Then:
+
+  - $C = G \cap H = H$;
+  - $A_0 \cap B = N \cap H$ and $A \cap B_0 = G \cap \lbrace e \rbrace = \lbrace e \rbrace$, so $K = (N \cap H)\lbrace e \rbrace = H \cap N$;
+  - $L = A_0 C = NH$ and $L_0 = A_0(A \cap B_0) = N\lbrace e \rbrace = N$;
+  - $R = B_0 C = H$ and $R_0 = B_0(A_0 \cap B) = H \cap N$.
+
+  The lemma says $NH/N \cong H/(H \cap N) \cong H/(H \cap N)$. Since $N \trianglelefteq G$, $NH = HN$ ([[grp.cosets.permutable-subgroups]]), so the first isomorphism reads $HN/N \cong H/(H \cap N)$, given by $h(H \cap N) \mapsto hN$ for $h \in H$ (statement 1 of [[grp.homs.butterfly]]). This is the second isomorphism theorem. The right wing and the body coincide here, so the lemma's second isomorphism is the identity. $\blacksquare$
+
+  So the butterfly lemma contains the second isomorphism theorem, and Proof A of the lemma uses it; the two are equally strong, the lemma being the theorem applied twice to well-chosen subgroups.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 670
+  last: 692
+solves: x.grp.homs.butterfly.11
+techniques: []
+references:
+- grp.cosets.permutable-subgroups
+- grp.homs.butterfly
+- grp.series.butterfly-grid
+annotations:
+  technique_note:
+  - None from the registry. The solution specialises a theorem by choosing its data, and reads off the
+    six subgroups from their definitions.
+  related_uses:
+  - 'Other choices give other known results: Exercise 13 gives the matching of factors of two series of
+    length $2$, and [[grp.series.butterfly-grid]] uses one choice for each pair of steps of two series.'

@@ -1,0 +1,34 @@
+id: grp.foundations.eg-circle-operation
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the circle operation).** Let $X$ be the set of real numbers other than $-1$, with
+
+  $$x \ast y = x + y + xy .$$
+
+  It is an abelian group with identity $0$, and the inverse of $x$ is $-x/(1 + x)$. Here are two verifications.
+
+  *First verification: step by step.* The key identity is
+
+  $$(x \ast y) + 1 = (x + 1)(y + 1). \qquad (\ast\ast)$$
+
+  (2) If $x, y \ne -1$ then both factors on the right are non-zero, so $x \ast y + 1 \ne 0$, that is $x \ast y \ne -1$: the operation is a binary operation on $X$. It is commutative, $x \ast y = y \ast x$, since the formula is symmetric in $x$ and $y$. (3) Expanding,
+
+  $$(x \ast y) \ast z = (x + y + xy) + z + (x + y + xy)z = x + y + z + xy + xz + yz + xyz ,$$
+
+  which is unchanged by any rearrangement of $x, y, z$; the same expansion of $x \ast (y \ast z)$, which is $(y \ast z) \ast x$ by commutativity, gives the same expression. So $\ast$ is associative. (4) $0 \ast x = 0 + x + 0 = x$, and $x \ast 0 = x$ likewise. (5) Solve $x \ast y = 0$: $y(1 + x) = -x$, so $y = -x/(1+x)$, which is defined because $x \ne -1$. It lies in $X$: $-x/(1+x) = -1$ would mean $-x = -1 - x$, which is false. And $y \ast x = x \ast y = 0$ by commutativity.
+
+  *Second verification: by transport.* Let $f : \mathbb{R}^\times \to X$ be $f(t) = t - 1$. It is a bijection, with inverse $x \mapsto x + 1$ (which is non-zero exactly because $x \ne -1$). For non-zero $s, t$,
+
+  $$f(s) \ast f(t) = (s - 1) + (t - 1) + (s - 1)(t - 1) = st - 1 = f(st) .$$
+
+  So $\ast$ is the operation that [[grp.foundations.transport-of-structure]] carries across $f$ from multiplication on $\mathbb{R}^\times$ (statement 4 of that theorem: it is the only operation with this property). Hence $(X, \ast)$ is a group, abelian because $\mathbb{R}^\times$ is, with identity $f(1) = 0$; the inverse of $x = f(t)$ is $f(1/t) = \frac{1}{x+1} - 1 = \frac{-x}{x+1}$, as before.
+
+  The identity $(\ast\ast)$, which made the first verification work, is the transport in disguise: it says that adding $1$ turns $\ast$ into multiplication. The first verification shows each axiom by hand; the second explains why they hold and finds the identity and the inverses without solving an equation. Exercise 14 does the same for $x + y + cxy$ with any real $c \ne 0$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 316
+  last: 340
+references:
+- grp.foundations.transport-of-structure

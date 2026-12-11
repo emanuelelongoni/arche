@@ -1,0 +1,45 @@
+id: x.grp.foundations.first-consequences.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) Let $x, y \in G$. Apply the hypothesis to $a = y^{-1}$ and $b = x^{-1}$: $(y^{-1}x^{-1})^{-1} = (y^{-1})^{-1}(x^{-1})^{-1} = yx$. By [[grp.foundations.inverse-of-product]] the left side is $(x^{-1})^{-1}(y^{-1})^{-1} = xy$. So $xy = yx$.
+
+  (b) $abab = aabb$ for all $a, b$. Cancel $a$ on the left and $b$ on the right ([[grp.foundations.cancellation]]): $ba = ab$.
+
+  (c) Let $G$ be the set of $3 \times 3$ matrices
+
+  $$\begin{pmatrix} 1 & u & w \\ 0 & 1 & v \\ 0 & 0 & 1 \end{pmatrix}$$
+
+  with $u, v, w$ in the field $\mathbb{F}_3$ of residues modulo $3$. These $27$ matrices form a group under matrix multiplication ([[grp.zoo.heisenberg-p]] for $p = 3$): the product of two of them has the same shape, with top-right entry $w + w' + uv'$, and each has determinant $1$ and an inverse of the same shape.
+
+  *Every element cubes to $I$.* Write such a matrix as $I + N$, where $N$ is the strictly upper triangular part. Then $N^2$ has only its top-right entry possibly non-zero, and $N^3 = 0$. Since $I$ commutes with $N$, the binomial expansion holds: $(I + N)^3 = I + 3N + 3N^2 + N^3 = I$, because $3 = 0$ in $\mathbb{F}_3$ and $N^3 = 0$. So $(ab)^3 = I = I \cdot I = a^3b^3$ for all $a, b \in G$.
+
+  *$G$ is not abelian.* Let $X$ have $u = 1, v = w = 0$ and $Y$ have $v = 1, u = w = 0$. Then $XY$ has $u = v = w = 1$, and $YX$ has $u = v = 1, w = 0$. So $XY \ne YX$.
+
+  Why (b) and (c) differ: the proof of (b) cancels $abab = aabb$ down to $ba = ab$. The same attempt for cubes starts from $ababab = aaabbb$, and cancelling $a$ on the left and $b$ on the right leaves only $baba = aabb$, that is $(ba)^2 = a^2b^2$, which is not a commutation.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 684
+  last: 719
+solves: x.grp.foundations.first-consequences.06
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]] in (c), to show that every element has cube
+    $I$.'
+references:
+- grp.foundations.cancellation
+- grp.foundations.exponent-two-abelian
+- grp.foundations.inverse-of-product
+- grp.zoo.heisenberg-p
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]] in (c), to show that every element has cube $I$.'
+  related_uses:
+  - Part (a) and the rule $(ab)^{-1} = b^{-1}a^{-1}$ give [[grp.foundations.exponent-two-abelian]] in
+    one line. Groups in which $x \mapsto x^n$ respects products for some $n$ are studied in the commutator
+    calculus of the nilpotent-groups cluster; the Heisenberg group returns as the standard example of
+    a group of order $p^3$ ([[grp.zoo.heisenberg-p]]).

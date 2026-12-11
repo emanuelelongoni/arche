@@ -1,0 +1,36 @@
+id: x.grp.homs.characteristic-subgroups.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** The subgroups are $\lbrace e \rbrace$; $\langle a \rangle$, $\langle b^2 \rangle$, $\langle ab^2 \rangle$ of order $2$; $\langle b \rangle$, $\langle ab \rangle$ and $\Omega = \lbrace e, a, b^2, ab^2 \rbrace$ of order $4$; and $G$. The characteristic ones are $\lbrace e \rbrace$, $\langle b^2 \rangle$, $\Omega$ and $G$, and these four are fully invariant.
+
+  *The list.* The elements of order $2$ are $a$, $b^2$, $ab^2$ (Exercise 1), giving three subgroups of order $2$. The elements of order $4$ are $b, b^3, ab, ab^3$, giving two cyclic subgroups of order $4$, $\langle b \rangle = \lbrace e, b, b^2, b^3 \rbrace$ and $\langle ab \rangle = \lbrace e, ab, b^2, ab^3 \rbrace$. A non-cyclic subgroup of order $4$ consists of $e$ and three elements of order $2$, and there are exactly three, giving $\Omega$. With $\lbrace e \rbrace$ and $G$ that is eight.
+
+  *Four are fully invariant.* $\langle b^2 \rangle = \lbrace x^2 : x \in G \rbrace$, since $(a^i b^j)^2 = b^{2j}$; so it is $G^2$ and fully invariant ([[grp.homs.power-subgroup-fully-invariant]]). $\Omega = \lbrace x : x^2 = e \rbrace$ is fully invariant by part 3 of [[grp.homs.centre-characteristic]] and the remark after Proof A. $\lbrace e \rbrace$ and $G$ are fully invariant in any group. Fully invariant subgroups are characteristic.
+
+  *The other four move.* A homomorphism out of $G$ may be given by images $\alpha$ of $a$ and $\beta$ of $b$ that commute and satisfy $\alpha^2 = \beta^4 = e$. The rule $a \mapsto a$, $b \mapsto ab$ gives an endomorphism whose image contains $a$ and $ab$, hence $b$, so it is onto and therefore bijective: an automorphism. It carries $\langle b \rangle$ to $\langle ab \rangle$, and $\langle ab \rangle$ to $\langle a \cdot ab \rangle = \langle b \rangle$. The rule $a \mapsto ab^2$, $b \mapsto b$ is an automorphism in the same way (its image contains $b$ and $ab^2$, hence $a$), and carries $\langle a \rangle$ to $\langle ab^2 \rangle$, and $\langle ab^2 \rangle$ to $\langle ab^2 \cdot b^2 \rangle = \langle a \rangle$. So none of these four subgroups is characteristic.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 612
+  last: 631
+solves: x.grp.homs.characteristic-subgroups.04
+techniques:
+- atom: tech.describe-by-an-invariant-property
+  citation: '[[tech.describe-by-an-invariant-property]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.describe-by-an-invariant-property]], [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.abelian.elementary-divisors
+- grp.homs.centre-characteristic
+- grp.homs.eg-six-small-groups
+- grp.homs.power-subgroup-fully-invariant
+- tech.describe-by-an-invariant-property
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.describe-by-an-invariant-property]], [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.homs.eg-six-small-groups]]; Exercise 16, where the second automorphism is generalised to any
+    finite abelian group that is not cyclic; [[grp.abelian.elementary-divisors]], where $\lvert G^2 \rvert$
+    and $\lvert \Omega \rvert$ distinguish abelian groups of the same order.'

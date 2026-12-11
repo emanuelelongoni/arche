@@ -1,0 +1,57 @@
+id: grp.zoo.dn-automorphisms.proof-images-of-the-two-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the automorphism theorem: where can $r$ and $s$ go?**
+
+  *Idea.* An automorphism is fixed by the images of $r$ and $s$. The image of $r$ must have order $n$, which for $n \ge 3$ only rotations of the form $r^a$ with $a$ a unit can have, and the image of $s$ must be a reflection. Every such pair of images works, by the characterisation (N5).
+
+  Let $n \ge 3$.
+
+  *At most $n\varphi(n)$ automorphisms.* Let $\psi$ be an automorphism. It preserves orders of elements, so $\psi(r)$ has order $n$. Reflections have order $2 < n$, so $\psi(r)$ is a rotation $r^a$, and its order $n / \gcd(a, n)$ ([[grp.foundations.order-of-power]]) equals $n$ exactly when $\gcd(a, n) = 1$. Then $\psi(\langle r \rangle) = \langle r^a \rangle = \langle r \rangle$. Since $s \notin \langle r \rangle$ and $\psi$ is injective, $\psi(s) \notin \langle r \rangle$, so $\psi(s)$ is a reflection $s r^b$. A homomorphism is determined by its values on a generating set, so $\psi$ is determined by the pair $(a \bmod n, b \bmod n)$, with $a$ a unit: at most $\varphi(n) \cdot n$ automorphisms ([[tech.pin-down-a-map-by-generator-images]]).
+
+  *Each candidate is an automorphism.* Fix a unit $a$ and any $b$, and put $x = r^a$, $y = s r^b$. Then $x^n = e$, $y^2 = e$, and by (N3)
+
+  $$y x y^{-1} = (s r^b) r^a (s r^b) = (s r^{a+b})(s r^b) = r^{b - a - b} = r^{-a} = x^{-1}.$$
+
+  The subgroup $\langle x, y \rangle$ contains $\langle r^a \rangle = \langle r \rangle$ and $s = y r^{-b}$, so it is $D_n$, of order $2n$. By (N5) with $G = D_n$ and $m = n$ there is an isomorphism $\alpha_{a,b} \colon D_n \to D_n$ with $r \mapsto r^a$ and $s \mapsto s r^b$: an automorphism ([[tech.define-on-generators-and-check-relations]]). It sends $r^k \mapsto r^{ak}$ and $s r^k \mapsto s r^b r^{ak} = s r^{b + ak}$. Different pairs $(a, b)$ modulo $n$ give different images of $r$ or of $s$, so the $n\varphi(n)$ automorphisms are distinct.
+
+  *The composition law.* $(\alpha_{a,b} \circ \alpha_{a',b'})(r) = \alpha_{a,b}(r^{a'}) = r^{aa'}$ and $(\alpha_{a,b} \circ \alpha_{a',b'})(s) = \alpha_{a,b}(s r^{b'}) = s r^{b} r^{ab'} = s r^{b + ab'}$. Both sides are automorphisms agreeing on $r$ and $s$, so $\alpha_{a,b} \circ \alpha_{a',b'} = \alpha_{aa',\, b + ab'}$. For the affine maps $f_{a,b}(x) = ax + b$ of $\mathbb{Z}/n$ with $a$ a unit, $f_{a,b}(f_{a',b'}(x)) = aa'x + ab' + b = f_{aa',\, b + ab'}(x)$. So $\alpha_{a,b} \mapsto f_{a,b}$ is a bijection that respects composition: an isomorphism from $\mathrm{Aut}(D_n)$ to the group of affine maps of $\mathbb{Z}/n$. That group is the semidirect product of the translations $x \mapsto x + b$, a copy of $C_n$, by the maps $x \mapsto ax$, a copy of $\mathrm{Aut}(C_n)$ acting on $C_n$ in the natural way: the holomorph of $C_n$ ([[grp.products.holomorph]]). $\blacksquare$
+
+
+  Where $n \ge 3$ was used: to rule out reflections as images of $r$. For $n = 2$ the elements $r$, $s$, $sr$ all have order $2$, and any of them can be sent to any other (see [[grp.zoo.false-n-two-follows-the-pattern]]).
+
+  No second proof unit is given, because the one other idea found works only for odd $n$. The idea is to conjugate inside the group of all affine maps of $\mathbb{Z}/n$, in which the maps $x \mapsto \pm x + b$ form a normal subgroup isomorphic to $D_n$. This gives a homomorphism from the affine group to $\mathrm{Aut}(D_n)$. But for even $n$ the translation $x \mapsto x + n/2$ is the central element $r^{n/2}$, so conjugation by it is the identity automorphism of $D_n$; that homomorphism is then not injective, and the isomorphism has to be found as above. For odd $n$ the idea does work. Conjugating by $g(x) = ax + c$ sends the rotation $x \mapsto x + 1$ to $x \mapsto x + a$ and the reflection $x \mapsto -x$ to $x \mapsto -x + 2c$, so conjugation by $g$ is the identity of $D_n$ only if $a = 1$ and $2c = 0$, that is $c = 0$ when $n$ is odd. The homomorphism is then injective, its image has $n\varphi(n)$ elements, and with the upper bound $n\varphi(n)$ from the first step of the proof above this gives a second proof of the theorem for odd $n$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 361
+  last: 384
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.homs.automorphism-group]],
+    [[grp.products.holomorph]].
+- atom: grp.homs.automorphism-group
+  citation: (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.homs.automorphism-group]],
+    [[grp.products.holomorph]].
+- atom: grp.products.holomorph
+  citation: (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.homs.automorphism-group]],
+    [[grp.products.holomorph]].
+- atom: grp.zoo.dn
+  citation: (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.homs.automorphism-group]],
+    [[grp.products.holomorph]].
+legacy_target: grp.zoo.dn-automorphisms
+references:
+- grp.foundations.order-of-power
+- grp.homs.automorphism-group
+- grp.products.holomorph
+- grp.zoo.dn
+- grp.zoo.false-n-two-follows-the-pattern
+- tech.define-on-generators-and-check-relations
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  uses_note:
+  - (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.homs.automorphism-group]],
+    [[grp.products.holomorph]].
+  packaging:
+  - 'Direct: an upper bound by candidates, then every candidate realised.'

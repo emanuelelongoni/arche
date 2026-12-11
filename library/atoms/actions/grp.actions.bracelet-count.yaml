@@ -1,0 +1,15 @@
+id: grp.actions.bracelet-count
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (bracelets).** Let $n \ge 3$, and let the dihedral group $D_n$ of order $2n$ act on the beads, the rotations $r^j$ sending bead $i$ to $i + j$ and the reflections $s_a$ sending bead $i$ to $a - i$, modulo $n$. The number of colourings in $k$ colours up to rotation and reflection is
+
+  $$B(n, k) = \begin{cases} \dfrac{1}{2} N(n, k) + \dfrac{1}{2} k^{(n+1)/2} & n \text{ odd}, \\[2ex] \dfrac{1}{2} N(n, k) + \dfrac{1}{4} \left( k^{n/2} + k^{n/2 + 1} \right) & n \text{ even}. \end{cases}$$
+
+  The condition $n \ge 3$ makes the $2n$ maps $r^j$ and $s_a$ different permutations of the beads, so that $D_n$ acts faithfully. For $n = 1$ and $n = 2$ every $s_a$ is a rotation, since $-i \equiv i$ modulo $1$ and modulo $2$, so the bracelets are just the necklaces; the formula still gives that number: $\frac12 k + \frac12 k = k = N(1, k)$, and $\frac12 N(2, k) + \frac14(k + k^2) = N(2, k)$ because $N(2, k) = \frac12(k^2 + k)$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 146
+  last: 152
+references: []

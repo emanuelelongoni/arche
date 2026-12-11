@@ -1,0 +1,17 @@
+id: grp.pgroups.elementary-abelian-complements
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (complements, and no characteristic subgroups).** Let $E$ be a finite elementary abelian $p$-group and $W$ a subgroup.
+
+  1. $W$ has a **complement**: a subgroup $U$ with $W \cap U = \lbrace 0 \rbrace$ and $W + U = E$. Then $E$ is the internal direct product of $W$ and $U$, so $E \cong W \times U$, and every subgroup of $E$ is a direct factor.
+  2. If $W \ne \lbrace 0 \rbrace$ and $W \ne E$, some automorphism of $E$ moves $W$. So the only characteristic subgroups of $E$ are $\lbrace 0 \rbrace$ and $E$.
+
+  Both parts fail for abelian $p$-groups that are not elementary abelian: in $C_4 \times C_2$ one subgroup of order $2$ has no complement and is characteristic ([[grp.pgroups.eg-c4-times-c2-not-elementary]]). A complement is not unique: Exercise 8 counts them.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 170
+  last: 177
+references:
+- grp.pgroups.eg-c4-times-c2-not-elementary

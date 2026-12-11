@@ -1,0 +1,31 @@
+id: x.grp.actions.cauchy.17.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Apply [[grp.actions.order-pq-normal-subgroup]] with the primes $2 < p$: $G$ has exactly one subgroup of order $p$. By [[grp.actions.count-of-elements-of-order-p]] it contains all the elements of order $p$, and there are $p - 1$ of them.
+
+  (b) The orders of elements divide $2p$, so they are $1$, $2$, $p$ or $2p$. One element has order $1$ and $p - 1$ have order $p$, which leaves $2p - 1 - (p - 1) = p$ elements of order $2$ or $2p$. If one of them has order $2p$, it generates $G$, which is then cyclic. Otherwise all $p$ have order $2$. $\blacksquare$
+
+  In the cyclic case there is exactly one element of order $2$. In both cases the number of elements of order $2$, $1$ or $p$, is odd, as statement 2 of [[grp.actions.solutions-of-x-to-the-p]] requires.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 835
+  last: 855
+solves: x.grp.actions.cauchy.17
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.actions.count-of-elements-of-order-p
+- grp.actions.order-pq-normal-subgroup
+- grp.actions.solutions-of-x-to-the-p
+- grp.classification.order-2p
+- grp.sylow.order-pq
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Continuing from (b), the non-cyclic group is dihedral ([[grp.classification.order-2p]]); the same
+    counting of elements by order is the first step of [[grp.sylow.order-pq]].

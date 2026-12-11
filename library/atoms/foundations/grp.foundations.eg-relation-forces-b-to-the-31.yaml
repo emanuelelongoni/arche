@@ -1,0 +1,21 @@
+id: grp.foundations.eg-relation-forces-b-to-the-31
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a relation forces $b^{31} = e$).** Let $a, b \in G$ with $a b a^{-1} = b^2$ and $a^5 = e$. Then $b^{31} = e$.
+
+  Conjugation by $a$ squares $b$; conjugating five times raises $b$ to the power $2^5 = 32$, and conjugating five times by $a$ is conjugating by $a^5 = e$. In detail, we show $a^j b a^{-j} = b^{2^j}$ for every $j \ge 0$ by induction on $j$. For $j = 0$ both sides are $b$. If it holds for $j$, then
+
+  $$a^{j+1} b a^{-(j+1)} = a \big(a^j b a^{-j}\big) a^{-1} = a\, b^{2^j} a^{-1} = (a b a^{-1})^{2^j} = (b^2)^{2^j} = b^{2^{j+1}} ,$$
+
+  using the laws of exponents, the induction hypothesis, statement 1 of [[grp.foundations.order-of-conjugate]], the relation, and the laws of exponents. With $j = 5$: $b = a^5 b a^{-5} = b^{32}$, and multiplying by $b^{-1}$ gives $b^{31} = e$. So the order of $b$ divides $31$ ([[grp.foundations.order-of-element]]), and as $31$ is prime, $b = e$ or $b$ has order $31$.
+
+  Both happen. $b = e$ and $a = e$ satisfy the relations. For the other, let $a$ and $b$ be the permutations $a(x) = 2x$ and $b(x) = x + 1$ of the residues modulo $31$. Since $2 \cdot 16 = 32 \equiv 1$, $a$ is a bijection with inverse $a^{-1}(x) = 16x$. Then $a b a^{-1}(x) = 2(16x + 1) = 32x + 2 = x + 2 = b^2(x)$, and $a^5(x) = 32x = x$. And $b^k(x) = x + k$, which is the identity exactly when $31$ divides $k$, so $b$ has order $31$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 375
+  last: 385
+references:
+- grp.foundations.order-of-conjugate
+- grp.foundations.order-of-element

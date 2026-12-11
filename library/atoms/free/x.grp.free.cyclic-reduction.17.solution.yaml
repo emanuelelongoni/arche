@@ -1,0 +1,41 @@
+id: x.grp.free.cyclic-reduction.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $g \ne e$, with cyclic reduction $c \ne \epsilon$.
+
+  (a) By [[grp.free.free-groups-torsion-free]] the cyclic reduction of $g^k$ is $c^k$, of length $|k|\, \ell(c)$. If $g$ and $g^k$ are conjugate, by statement 2 of [[grp.free.conjugacy-in-free-groups]] $c^k$ is a rotation of $c$, so $|k|\, \ell(c) = \ell(c)$, which is impossible for $|k| \ge 2$ and $\ell(c) \ge 1$. So $g = e$.
+
+  (b) The cyclic reduction of $g^{-1}$ is $c^{-1}$ (the case $n = -1$ of [[grp.free.free-groups-torsion-free]]). If $g$ is conjugate to $g^{-1}$, then $c^{-1}$ is a rotation of $c$: $c = pq$ and $c^{-1} = qp$ as words. Also $c^{-1} = q^{-1} p^{-1}$ ([[grp.free.word-monoid]], statement 5). Comparing the first $\ell(q)$ letters of $qp = q^{-1} p^{-1}$ gives $q = q^{-1}$, and then $p = p^{-1}$. Now let $w = y_1 \cdots y_l$ be a reduced word with $w^{-1} = w$, that is $y_i = y_{l+1-i}^{-1}$ for each $i$. If $l = 2s$ is even and positive, $i = s$ gives $y_s = y_{s+1}^{-1}$, an inverse pair in $w$; if $l = 2s + 1$ is odd, $i = s + 1$ gives $y_{s+1} = y_{s+1}^{-1}$, but no letter is its own formal inverse. So $w = \epsilon$. Since $p$ and $q$ are blocks of the reduced word $c$, they are reduced, so $p = q = \epsilon$ and $c = \epsilon$, a contradiction. So $g = e$.
+
+  (c) $h f h^{-1}(x) = 2\big((x/2) + 1\big) = x + 2$, so $h f h^{-1} = f^2$, and $f$ is not the identity. By (a), $G$ is not isomorphic to a subgroup of a free group; in particular it is not free. This is a second proof of [[grp.free.false-torsion-free-two-generator-is-free]]. $\blacksquare$
+
+  In the Klein bottle group of [[grp.free.eg-z2-and-klein-bottle-group]], $\beta \alpha \beta^{-1} = \alpha^{-1}$, so part (b) also shows that group is not a subgroup of a free group.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 887
+  last: 910
+solves: x.grp.free.cyclic-reduction.17
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (c): being conjugate to one''s own square is preserved
+    by injective homomorphisms, happens in $G$, and never happens in a free group except for $e$.'
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.eg-z2-and-klein-bottle-group
+- grp.free.false-torsion-free-two-generator-is-free
+- grp.free.fg-subgroup-not-fg
+- grp.free.free-groups-torsion-free
+- grp.free.presentation
+- grp.free.torsion-in-free-products
+- grp.free.word-monoid
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (c): being conjugate to one''s own square is preserved by
+    injective homomorphisms, happens in $G$, and never happens in a free group except for $e$.'
+  related_uses:
+  - The relation $h f h^{-1} = f^2$ defines a Baumslag–Solitar group, presented in [[grp.free.presentation]];
+    the group $G$ is studied in [[grp.free.fg-subgroup-not-fg]]; in [[grp.free.torsion-in-free-products]]
+    lengths of cyclic reductions are compared in the same way.

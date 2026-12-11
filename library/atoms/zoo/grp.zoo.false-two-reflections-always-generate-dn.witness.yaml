@@ -1,0 +1,15 @@
+id: grp.zoo.false-two-reflections-always-generate-dn.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  In $D_4$, the reflections $\sigma$ and $\sigma\rho^2$ (the two reflections of a square in its diagonals). Their product is $\rho^2$, of order $2$, and they generate $\lbrace e, \rho^2, \sigma, \sigma\rho^2 \rbrace$, of order $4$.
+
+  *Where the argument fails.* The product of $\sigma\rho^i$ and $\sigma\rho^j$ is $\rho^{j-i}$, and the two reflections generate only $\langle \rho^{j-i} \rangle$ together with one coset of it. That is everything only when $\rho^{j-i}$ generates the rotations, which needs $\gcd(j - i, n) = 1$ ([[grp.zoo.dn-minimal-generating-sets]]).
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 513
+  last: 521
+refutes: grp.zoo.false-two-reflections-always-generate-dn
+references:
+- grp.zoo.dn-minimal-generating-sets

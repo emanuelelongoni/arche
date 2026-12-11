@@ -1,0 +1,45 @@
+id: x.grp.classification.orders-up-to-7.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $4$. (b) $6$. (c) $80$.
+
+  *An action on tables.* Let $P$ be the group of permutations of $\Omega$ that fix $e$; it has $(n-1)!$ elements. A permutation $\pi \in P$ turns a table $T$ into the table $\pi \cdot T$ in which $\pi(x)\pi(y)$ is defined to be $\pi(xy)$; this is a group table with identity $\pi(e) = e$, and it is an action of $P$ on the set of group tables. Two tables lie in one orbit exactly when the groups they define are isomorphic: an isomorphism between two groups on $\Omega$ with identity $e$ is a permutation of $\Omega$ fixing $e$ that carries one table to the other. The stabiliser of $T$ is the set of $\pi$ with $\pi(xy) = \pi(x)\pi(y)$ for all $x, y$, that is, the automorphism group of the group $T$ defines. By [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $T$ has $(n-1)! / |\mathrm{Aut}(G_T)|$ tables, where $G_T$ is the group of $T$. Summing over the isomorphism classes of groups of order $n$:
+
+  $$\#\text{tables} = \sum_{G} \frac{(n-1)!}{|\mathrm{Aut}(G)|} .$$
+
+  *The automorphism groups needed.* An automorphism of a cyclic group $\langle g \rangle$ of order $n$ is fixed by the image of $g$, which must be another generator, and every generator will do; so $|\mathrm{Aut}(C_n)|$ is the number of generators: $2$ for $C_4$, $4$ for $C_5$, $2$ for $C_6$. Every permutation of the three involutions of $V_4$ is an automorphism, because the only rule in $V_4$ is that the product of two distinct involutions is the third, and a permutation keeps that rule; so $|\mathrm{Aut}(V_4)| = 6$. An automorphism of $S_3$ is fixed by the images of $(1\,2\,3)$ and $(1\,2)$, which generate it; they must go to an element of order $3$ ($2$ choices) and an involution ($3$ choices), so there are at most $6$ automorphisms. Conjugation by each of the $6$ elements is an automorphism, and two of them, by $g$ and $h$, agree only when $g^{-1} h$ commutes with everything, which in $S_3$ (whose centre is trivial) means $g = h$. So $|\mathrm{Aut}(S_3)| = 6$.
+
+  *The counts.* (a) The groups are $C_4$ and $V_4$: $3!/2 + 3!/6 = 3 + 1 = 4$. (b) The only group is $C_5$: $4!/4 = 6$. (c) The groups are $C_6$ and $S_3$: $5!/2 + 5!/6 = 60 + 20 = 80$.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 731
+  last: 752
+solves: x.grp.classification.orders-up-to-7.14
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]] (the relabellings act on tables, orbits are isomorphism classes
+    and stabilisers are automorphism groups); [[tech.pin-down-a-map-by-generator-images]] for the bound
+    on automorphisms of $S_3$.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.let-the-group-act]] (the relabellings act on tables, orbits are isomorphism classes
+    and stabilisers are automorphism groups); [[tech.pin-down-a-map-by-generator-images]] for the bound
+    on automorphisms of $S_3$.'
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbit-stabiliser-finite-count
+- grp.homs.aut-of-cyclic
+- grp.permutations.aut-of-sn
+- tech.let-the-group-act
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]] (the relabellings act on tables, orbits are isomorphism classes and stabilisers
+    are automorphism groups); [[tech.pin-down-a-map-by-generator-images]] for the bound on automorphisms
+    of $S_3$.'
+  related_uses:
+  - Counting labelled structures as a sum of $(\text{size of the relabelling group}) / (\text{automorphisms})$
+    is the orbit count behind [[grp.actions.orbit-counting]]; the automorphism groups used are [[grp.homs.aut-of-cyclic]]
+    and [[grp.permutations.aut-of-sn]] (for $n = 3$). Without fixing $e$ the same count gives $4!/2 +
+    4!/6 = 16$ tables on four symbols.

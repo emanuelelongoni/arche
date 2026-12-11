@@ -1,0 +1,25 @@
+id: grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of cancellation, for finite $L$ and $K$: count.**
+
+  *Idea.* The product formula computes $\lvert L \rvert$ from $\lvert LK \rvert$, $\lvert K \rvert$ and $\lvert L \cap K \rvert$, and the hypotheses say that these agree with the numbers for $H$.
+
+  Suppose $L$ and $K$ are finite; then so is $H$. By the product formula ([[grp.cosets.product-formula]]), $\lvert L \rvert = \lvert LK \rvert \cdot \lvert L \cap K \rvert / \lvert K \rvert$ and $\lvert H \rvert = \lvert HK \rvert \cdot \lvert H \cap K \rvert / \lvert K \rvert$. The hypotheses $LK = HK$ and $L \cap K = H \cap K$ make the right sides equal, so $\lvert H \rvert = \lvert L \rvert$. A subset of a finite set with as many elements as the set is the whole set; since $H \subseteq L$, $H = L$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 209
+  last: 220
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]].'
+legacy_target: grp.cosets.dedekind-cancellation
+references:
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]].'
+  packaging:
+  - 'Direct: a count, then an inclusion between sets of the same size.'

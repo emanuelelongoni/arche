@@ -1,0 +1,36 @@
+id: grp.linear.eg-glide-reflection
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (glide reflections).** A *glide reflection* is the reflection $\rho$ in a line $\ell$ followed by the translation $t_w$ by a non-zero vector $w$ parallel to $\ell$. The line $\ell$ is its *axis* and $w$ its *slide*.
+
+  *In the form $t_a s$.* Let $\ell$ have the direction $u_\varphi = (\cos\varphi, \sin\varphi)$, and put $v_\varphi = (-\sin\varphi, \cos\varphi)$. All points of $\ell$ have the same $v_\varphi$-component $\beta$, so $\ell$ is the line through $c = \beta v_\varphi$ in the direction $u_\varphi$. By [[grp.linear.eg-reflection-in-a-line-off-the-origin]], $\rho = t_c\, \mathrm{Ref}(\varphi)\, t_{-c} = t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$. Write $w = \lambda u_\varphi$ with $\lambda \ne 0$. Then
+
+  $$g = t_w\, \rho = t_{\lambda u_\varphi}\, t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi) = t_{\lambda u_\varphi + 2\beta v_\varphi}\, \mathrm{Ref}(\varphi) .$$
+
+  Conversely, for $\lambda \ne 0$ and any real $\mu$, the isometry $t_{\lambda u_\varphi + \mu v_\varphi}\, \mathrm{Ref}(\varphi)$ is the glide reflection with axis the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$ and slide $\lambda u_\varphi$: take $\beta = \mu/2$ above. For $\varphi = 0$, $\lambda = 1$ and $\mu = 0$ it is $(x_1, x_2) \mapsto (x_1 + 1, -x_2)$, the glide along the $x_1$-axis.
+
+  *The order does not matter.* By the conjugation formula of [[grp.linear.translations-normal-in-euclidean-group]] in the form $s\, t_a = t_{s(a)}\, s$, and since $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$,
+
+  $$\rho\, t_w = t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi)\, t_{\lambda u_\varphi} = t_{2\beta v_\varphi}\, t_{\lambda u_\varphi}\, \mathrm{Ref}(\varphi) = g .$$
+
+  So $g = t_w \rho = \rho\, t_w$: sliding first and reflecting after gives the same map.
+
+  *No fixed point; the axis slides along itself.* Write $x = \xi u_\varphi + \eta v_\varphi$. Since $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$ and negates $v_\varphi$, $g(x) = (\xi + \lambda) u_\varphi + (2\beta - \eta) v_\varphi$, so
+
+  $$g(x) - x = \lambda u_\varphi + 2(\beta - \eta) v_\varphi ,$$
+
+  which is never $0$, because its $u_\varphi$-component is $\lambda \ne 0$. For a point of $\ell$, $\eta = \beta$ and $g(x) = x + w$: $g$ carries $\ell$ onto itself and moves each of its points by $w$.
+
+  *Its square is a translation.* Since $\rho$ and $t_w$ commute and $\rho^2$ is the identity, $g^2 = t_w\, \rho\, t_w\, \rho = t_w\, t_w\, \rho\, \rho = t_{2w}$. So $g$ has infinite order: if $g^n$ were the identity for some $n \ge 1$, so would be $g^{2n} = (g^2)^n = t_{2nw}$, but $2nw \ne 0$.
+
+  *It is a new kind of motion.* It is not a translation, because its linear part is $\mathrm{Ref}(\varphi)$, not the identity, and the decomposition is unique. It is not a rotation about any point, nor a reflection in any line, because those have fixed points (the centre, the mirror) and $g$ has none. The list of all kinds, translations, rotations, reflections and glide reflections, is [[grp.zoo.euclidean-plane]]; Exercise 14 finds the fixed points of every $t_a s$, which is the main step towards it.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 380
+  last: 404
+references:
+- grp.linear.eg-reflection-in-a-line-off-the-origin
+- grp.linear.translations-normal-in-euclidean-group
+- grp.zoo.euclidean-plane

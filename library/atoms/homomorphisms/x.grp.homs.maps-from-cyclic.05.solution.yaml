@@ -1,0 +1,30 @@
+id: x.grp.homs.maps-from-cyclic.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  Step (2) defines $\varphi$ on an element by choosing an exponent for it, and an element of $C_n$ has many exponents: $a^k = a^{k+n}$. The rule gives a map only if $h^k = h^{k+n}$ for all $k$, that is only if $h^n = e$, and nothing in the argument checks this. Steps (3) to (6) are correct calculations about a map that may not exist.
+
+  *Instance.* $n = 2$, $H = C_3 = \langle c \rangle$, $h = c$. The element $e = a^0 = a^2$ would be sent to $c^0 = e$ and to $c^2 \ne e$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 445
+  last: 469
+solves: x.grp.homs.maps-from-cyclic.05
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.foundations.integers-mod-n
+- grp.homs.false-generator-image-arbitrary
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - '[[grp.homs.false-generator-image-arbitrary]]; [[grp.homs.quotient-universal-property]], where the
+    consistency check becomes "the subgroup lies in the kernel"; the definition of the operations on residues
+    ([[grp.foundations.integers-mod-n]]).'

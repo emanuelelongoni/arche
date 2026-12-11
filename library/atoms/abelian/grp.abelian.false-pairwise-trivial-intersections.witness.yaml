@@ -1,0 +1,15 @@
+id: grp.abelian.false-pairwise-trivial-intersections.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $A = C_2 \times C_2 = \lbrace e, x, y, xy \rbrace$, with $H_1 = \langle x \rangle$, $H_2 = \langle y \rangle$, $H_3 = \langle xy \rangle$. Any two meet only in $e$ and $H_1 H_2 = A$ already. But $x \cdot y \cdot xy = e$ with no factor equal to $e$, so the product map from $H_1 \times H_2 \times H_3$, which has $8$ elements, onto $A$, which has $4$, is not injective.
+
+  *Where the argument fails.* Injectivity needs each $H_j$ to meet the product of all the others only in $e$; meeting each of the others separately only in $e$ is not enough. In the primary decomposition this holds because the product of the $A_{p_i}$ with $i \ne j$ consists of elements of order prime to $p_j$; the uniqueness step of Proof A of the primary decomposition (the paragraph "The pieces are unique" of [[grp.abelian.primary-decomposition.proof-bezout-idempotents]]) raises everything to the power $q_j$ for exactly this reason. Exercise 5 asks for that argument.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 380
+  last: 388
+refutes: grp.abelian.false-pairwise-trivial-intersections
+references:
+- grp.abelian.primary-decomposition.proof-bezout-idempotents

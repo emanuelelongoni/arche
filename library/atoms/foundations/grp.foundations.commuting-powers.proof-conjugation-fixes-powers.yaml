@@ -1,0 +1,32 @@
+id: grp.foundations.commuting-powers.proof-conjugation-fixes-powers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on commuting powers: conjugation by $a$ fixes $b$, so it fixes $b^n$.**
+
+  *Idea.* The equation $ab = ba$ says that conjugating $b$ by $a$ leaves it unchanged. Conjugation carries powers to powers, so it leaves every power of $b$ unchanged too.
+
+  Multiplying $ab = ba$ on the right by $a^{-1}$ gives $a b a^{-1} = b$, and multiplying that on the right by $a$ gives back $ab = ba$; so the two equations are equivalent. By statement 1 of [[grp.foundations.order-of-conjugate]], with $x = a$ and $g = b$, for every integer $n$
+
+  $$a b^n a^{-1} = (a b a^{-1})^n = b^n ,$$
+
+  and multiplying on the right by $a$ gives $a b^n = b^n a$. Put $c = b^n$. Then $ca = ac$, which is equivalent to $c a c^{-1} = a$, and the same statement with $x = c$ and $g = a$ gives $c a^m c^{-1} = (c a c^{-1})^m = a^m$ for every integer $m$. Multiplying on the right by $c$: $b^n a^m = a^m b^n$. Statement 2 is cited as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 222
+  last: 237
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.order-of-conjugate
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.commuting-powers
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-conjugate
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct; the induction is inside the cited statement.

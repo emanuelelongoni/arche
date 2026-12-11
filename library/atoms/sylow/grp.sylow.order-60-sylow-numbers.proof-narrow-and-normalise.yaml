@@ -1,0 +1,38 @@
+id: grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on the Sylow numbers: narrow the counts, then normalise an intersection.**
+
+  *Idea.* The arithmetic and the bound on the index leave only $n_2 \in \lbrace 5, 15 \rbrace$. If $n_2 = 15$, a subgroup of order $12$ appears that has two Sylow $2$-subgroups; the theorem on order $12$ then gives it a normal subgroup of order $3$, so it lies in a normaliser of order $6$.
+
+  Part 1 is Step 0 of Proof A of [[grp.sylow.simple-of-order-60]], and Step 1 of that proof gives $n_5 = 6$, $n_3 = 10$ and $n_2 \in \lbrace 5, 15 \rbrace$. Suppose $n_2 = 15$. Step 2 of the same proof gives two different Sylow $2$-subgroups $S, S'$ and a subgroup $M = N_G(S \cap S')$ of order $12$ containing both. They have order $4$, so they are Sylow $2$-subgroups of $M$, and $n_2(M) \ge 2$. By part 1 of [[grp.sylow.order-12]], $n_3(M) = 1$: $M$ has a normal subgroup $T$ of order $3$. So $M \le N_G(T)$. But $T$ is a Sylow $3$-subgroup of $G$ and $n_3 = 10$, so $|N_G(T)| = 60/10 = 6 < 12$. This contradiction shows $n_2 = 5$.
+
+  Part 3 follows from $n_p = [G : N_G(S)]$: the normalisers have orders $60/6 = 10$, $60/10 = 6$ and $60/5 = 12$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 280
+  last: 291
+cited_uses:
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
+    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+- atom: grp.sylow.order-12
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
+    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+- atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
+    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+legacy_target: grp.sylow.order-60-sylow-numbers
+references:
+- grp.sylow.counting
+- grp.sylow.order-12
+- grp.sylow.simple-of-order-60
+- grp.sylow.simple-of-order-60.proof-index-five-subgroup
+annotations:
+  uses_note:
+  - '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  packaging:
+  - Contradiction for $n_2 = 15$; the rest direct.

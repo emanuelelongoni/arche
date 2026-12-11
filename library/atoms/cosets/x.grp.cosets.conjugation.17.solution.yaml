@@ -1,0 +1,41 @@
+id: x.grp.cosets.conjugation.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answers.** (a) Yes, by $P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. (b) Yes, by $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. (c) No. (d) No. (e) $1, 3, 2$.
+
+  (a) Exercise 1(e) computed $P A P^{-1}$ for exactly this $P$ and $A$. That a conjugating matrix exists could have been foreseen: $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ has the two distinct eigenvalues $1$ and $2$, with eigenvectors $(1, 0)$ and $(1, 1)$, so in the basis of these eigenvectors it becomes the diagonal matrix $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$: with $P$ the matrix whose columns are the two eigenvectors, which is the $P$ above, $P^{-1} \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} P = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ ([[grp.cosets.eg-similar-matrices]]).
+
+  (b) $P^{-1} = P$, and $X \mapsto P X P$ reverses the order of the rows and of the columns of $X$: $P \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$.
+
+  (c) The identity matrix $I$ commutes with every matrix, so its class is $\lbrace I \rbrace$ ([[grp.cosets.class-of-central-element]]), and the other matrix is not $I$.
+
+  (d) $\det(P A P^{-1}) = \det A$ for every invertible $P$ ([[grp.cosets.eg-similar-matrices]]), and the determinants are $2$ and $3$.
+
+  (e) The six elements are $I$; three of order $2$, namely $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$; and two of order $3$, namely $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$. Conjugate elements have the same order, so classes do not mix these three sets. $\lbrace I \rbrace$ is a class. The three elements of order $2$ form one class: (b) works over $\mathbb{F}_2$ too, and $Q = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, which is its own inverse modulo $2$, conjugates $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ to $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$. The two elements of order $3$ form one class: $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ conjugates $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ to $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$. The sizes match those of $S_3$ ([[grp.cosets.eg-classes-of-small-groups]]).
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 862
+  last: 892
+solves: x.grp.cosets.conjugation.17
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]], in (a) (two distinct eigenvalues, so the matrix
+    is diagonalisable and conjugate to the diagonal matrix of its eigenvalues) and in (d) (the determinant).'
+references:
+- grp.cosets.class-of-central-element
+- grp.cosets.eg-classes-of-small-groups
+- grp.cosets.eg-similar-matrices
+- grp.linear.order-of-gl
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.gl2-f3
+- tech.classify-matrices-by-canonical-form
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]], in (a) (two distinct eigenvalues, so the matrix is
+    diagonalisable and conjugate to the diagonal matrix of its eigenvalues) and in (d) (the determinant).'
+  related_uses:
+  - '[[grp.zoo.gl2-f3]] for the classes of the next case; [[grp.linear.order-of-gl]] for the order of
+    $GL_n(\mathbb{F}_q)$; [[grp.permutations.conjugacy-is-cycle-type]], where the cycle type plays the
+    part of the canonical form.'

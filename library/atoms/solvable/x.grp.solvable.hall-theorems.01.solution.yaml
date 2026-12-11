@@ -1,0 +1,27 @@
+id: x.grp.solvable.hall-theorems.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Only $\pi \cap \lbrace 2, 3 \rbrace$ matters. For $\emptyset$: the trivial subgroup (one). For $\lbrace 2 \rbrace$: the three Sylow $2$-subgroups, of order $8$. For $\lbrace 3 \rbrace$: the four subgroups of order $3$. For $\lbrace 2, 3 \rbrace$: $S_4$ (one). No subgroup of order $4$, $6$ or $12$ is a Hall subgroup.
+
+  $|S_4| = 24 = 2^3 \cdot 3$. By the order criterion ([[grp.solvable.p-complement]]) a Hall $\pi$-subgroup has order $24_\pi$, which is $1$, $8$, $3$ or $24$ according as $\pi \cap \lbrace 2, 3 \rbrace$ is $\emptyset$, $\lbrace 2 \rbrace$, $\lbrace 3 \rbrace$ or $\lbrace 2, 3 \rbrace$. So the Hall subgroups are $1$, the Sylow subgroups and $S_4$. There are three Sylow $2$-subgroups, each a copy of $D_4$ ([[grp.zoo.s4-sylow-subgroups]]), and four Sylow $3$-subgroups (the eight $3$-cycles fall into four pairs $\lbrace x, x^{-1} \rbrace$); each family is one conjugacy class, by Sylow's theorem. A subgroup of order $4$, $6$ or $12$ has index $6$, $4$ or $2$, and in each case order and index share the prime $2$.
+
+  The same reasoning applies to any finite group whose order has only two prime divisors $p$ and $q$: the possible $\pi$-parts of $p^aq^b$ are $1$, $p^a$, $q^b$ and $p^aq^b$, so its Hall subgroups are $1$, its Sylow subgroups and the group. Hall subgroups that are neither appear only when the order has at least three prime divisors, as in the pair of this lesson.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 469
+  last: 486
+solves: x.grp.solvable.hall-theorems.01
+techniques: []
+references:
+- grp.solvable.p-complement
+- grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
+- grp.zoo.s4-subgroups
+- grp.zoo.s4-sylow-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the Hall subgroups off the prime factorisation of the order
+    and the known Sylow subgroups of $S_4$.
+  related_uses:
+  - '[[grp.zoo.s4-subgroups]]; [[grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5]].'

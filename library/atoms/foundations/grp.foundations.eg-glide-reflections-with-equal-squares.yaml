@@ -1,0 +1,30 @@
+id: grp.foundations.eg-glide-reflections-with-equal-squares
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (two glide reflections with the same square, in a torsion-free group).** In an abelian torsion-free group an element has at most one square root: $x^2 = y^2$ gives $(xy^{-1})^2 = e$, so $xy^{-1} = e$ (Exercise 17). Without commutativity this fails.
+
+  For integers $k, l$ let $f_{k,l}$ be the map of the plane $\mathbb{R}^2$ to itself
+
+  $$f_{k,l}(x, y) = \left( x + k, \ (-1)^k y + l \right) .$$
+
+  For even $k$ it is a translation; for odd $k$ it reflects in a horizontal line and then shifts along that line, a *glide reflection* ([[grp.zoo.euclidean-plane]]). Different pairs give different maps, since $f_{k,l}(0, 0) = (k, l)$. Composition gives
+
+  $$f_{k,l}\left( f_{k',l'}(x, y) \right) = \left( x + k' + k, \ (-1)^k \left( (-1)^{k'} y + l' \right) + l \right), \qquad \text{so} \qquad f_{k,l} \circ f_{k',l'} = f_{k + k',\ (-1)^k l' + l} .$$
+
+  So the set $K$ of all $f_{k,l}$ is closed under composition; it contains the identity $f_{0,0}$; and $f_{k,l}$ has the inverse $f_{-k,\, -(-1)^k l}$ in $K$, since $f_{k,l} \circ f_{-k,\, -(-1)^k l} = f_{0,\ -l + l} = f_{0,0}$ and $f_{-k,\, -(-1)^k l} \circ f_{k,l} = f_{0,\ (-1)^{k} l - (-1)^k l} = f_{0,0}$. Composition of maps is associative, so $K$ is a group.
+
+  *$K$ is torsion-free.* The first entry of the index adds under composition, so $(f_{k,l})^n = f_{nk,\, \ast}$ for $n \ge 1$; if $k \ne 0$ this is not the identity. If $k = 0$, then $f_{0,l}$ is the translation $(x, y) \mapsto (x, y + l)$ and $(f_{0,l})^n = f_{0, nl}$, which is the identity only if $l = 0$. So the identity is the only element of finite order.
+
+  *Two elements with the same square.* Let $\alpha = f_{1,0}$ and $\beta = f_{1,1}$, that is, $\alpha(x, y) = (x + 1, -y)$ and $\beta(x, y) = (x + 1, 1 - y)$. They are different, and
+
+  $$\alpha^2 = f_{2,\ -0 + 0} = f_{2,0}, \qquad \beta^2 = f_{2,\ -1 + 1} = f_{2,0} :$$
+
+  both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commute: $\alpha\beta = f_{2,-1}$ and $\beta\alpha = f_{2,1}$. And $\alpha\beta^{-1} = f_{1,0} \circ f_{-1,1} = f_{0,-1}$ is a translation, of infinite order, although $\alpha^2 = \beta^2$: the step "$x^2 = y^2$ gives $(xy^{-1})^2 = e$" needs $xy = yx$. (The whole group of isometries of the plane is not torsion-free, since it contains reflections; the example needs the subgroup $K$.)
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 493
+  last: 513
+references:
+- grp.zoo.euclidean-plane

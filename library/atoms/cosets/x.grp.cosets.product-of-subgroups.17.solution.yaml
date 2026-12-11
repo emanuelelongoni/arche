@@ -1,0 +1,35 @@
+id: x.grp.cosets.product-of-subgroups.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  By the tower law ([[grp.cosets.index-multiplicative]]) for $H \cap K \le H \le G$,
+
+  $$[G : H \cap K] = [G : H] \cdot [H : H \cap K] = m \cdot [H : H \cap K] ,$$
+
+  so $m$ divides $[G : H \cap K]$. In the same way, using $H \cap K \le K \le G$, $n$ divides it. Since $m$ and $n$ are coprime, $mn$ divides $[G : H \cap K]$; in particular $[G : H \cap K] \ge mn$.
+
+  For the bound the other way, $|HK| \le |G|$, and by [[grp.cosets.product-formula]]
+
+  $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} = \frac{(|G|/m)(|G|/n)}{|G| / [G : H \cap K]} = |G| \cdot \frac{[G : H \cap K]}{mn} .$$
+
+  So $[G : H \cap K] \le mn$. With the first bound, $[G : H \cap K] = mn$, and then $|HK| = |G|$, so $HK = G$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 764
+  last: 787
+solves: x.grp.cosets.product-of-subgroups.17
+techniques: []
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.index-multiplicative
+- grp.cosets.poincare
+- grp.cosets.product-formula
+annotations:
+  technique_note:
+  - None from the registry. A divisibility bound from below and a size bound from above force the index.
+  related_uses:
+  - 'The statement holds in every group whose indices $m$ and $n$ are finite ([[grp.cosets.coprime-indices]]),
+    with a proof that injects the cosets of $H \cap K$ into pairs of cosets ([[grp.cosets.poincare]]).
+    In $S_4$, a subgroup of order $8$ (index $3$) and $A_4$ (index $2$) are an instance: they meet in
+    $V_4$, of index $6$, as in Exercise 12.'

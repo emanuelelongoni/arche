@@ -1,0 +1,19 @@
+id: grp.pgroups.eg-maximal-normal-abelian-subgroups-of-d4
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the maximal normal abelian subgroups of $D_4$, and how $D_4$ acts on each).** In $D_4$ (notation of the pair), the normal subgroups are $1$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle s, r^2 \rangle$, $\langle rs, r^2 \rangle$ and $D_4$. All except $D_4$ are abelian, and the three of order $4$ are not contained in any normal abelian subgroup other than themselves. So $D_4$ has three maximal normal abelian subgroups: the cyclic group $\langle r \rangle \cong C_4$ and the two Klein groups $\langle s, r^2 \rangle$ and $\langle rs, r^2 \rangle$. Each is its own centraliser, as the theorem says: no reflection commutes with $r$, and no element outside $\langle s, r^2 \rangle$ commutes with $s$ (the centraliser of $s$ is $\lbrace e, r^2, s, r^2 s \rbrace$).
+
+  So $D_4 / A$, of order $2$, embeds in $\mathrm{Aut}(A)$ in each case.
+
+  - On $\langle r \rangle$: the non-trivial coset acts by $s r s^{-1} = r^{-1}$, inversion. $\mathrm{Aut}(C_4)$ has order $2$, so the embedding is an isomorphism.
+  - On $\langle s, r^2 \rangle$: $r$ fixes $r^2$ and swaps $s$ and $r^2 s$, since $r s r^{-1} = r^2 s$. $\mathrm{Aut}(V_4)$ has order $6$ (it permutes the three non-identity elements in every possible way), and the image is one of its three subgroups of order $2$.
+  - On $\langle rs, r^2 \rangle$: $r$ fixes $r^2$ and swaps $rs$ and $r^3 s$.
+
+  So the maximal normal abelian subgroups of a $p$-group need not be unique, and need not be isomorphic to one another.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 337
+  last: 347
+references: []

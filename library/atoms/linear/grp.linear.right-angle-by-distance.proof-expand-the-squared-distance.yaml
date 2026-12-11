@@ -1,0 +1,34 @@
+id: grp.linear.right-angle-by-distance.proof-expand-the-squared-distance
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the lemma on right angles.**
+
+  *Idea.* The squared distance is a dot product, and expanding it leaves the dot product of $x$ and $y$ as the only term that is not a length.
+
+  By the definition of the distance and the bilinearity and symmetry of the dot product,
+
+  $$d(x, y)^2 = (x - y) \cdot (x - y) = x \cdot x - 2\, x \cdot y + y \cdot y = |x|^2 + |y|^2 - 2\, x \cdot y .$$
+
+  If $|a| = |b| = 1$ this reads $d(a, b)^2 = 2 - 2\, a \cdot b$. A distance is not negative, so $d(a, b) = \sqrt{2}$ holds exactly when $d(a, b)^2 = 2$, that is exactly when $a \cdot b = 0$.
+
+  For the consequence, let $s(0) = 0$ and let $a, b$ be perpendicular unit vectors. Then $|s(a)| = d(s(a), s(0)) = d(a, 0) = 1$, and likewise $|s(b)| = 1$. And $d(s(a), s(b)) = d(a, b) = \sqrt{2}$ by the first part, so $s(a) \cdot s(b) = 0$ by the first part again. $\blacksquare$
+
+
+  The identity is the law of cosines for the triangle with corners $0$, $x$, $y$, and the special case is Pythagoras's theorem and its converse. No proof with a different idea is offered: any proof must link distance to the dot product, and this is that link.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 170
+  last: 187
+cited_uses:
+- atom: grp.linear.plane-isometry
+  citation: '[[grp.linear.plane-isometry]].'
+legacy_target: grp.linear.right-angle-by-distance
+references:
+- grp.linear.plane-isometry
+annotations:
+  uses_note:
+  - '[[grp.linear.plane-isometry]].'
+  packaging:
+  - Direct.

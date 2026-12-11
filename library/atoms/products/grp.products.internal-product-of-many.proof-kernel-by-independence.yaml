@@ -1,0 +1,34 @@
+id: grp.products.internal-product-of-many.proof-kernel-by-independence
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of (i) ⇒ (ii): the multiplication map, all at once.**
+
+  *Idea.* Independence makes the $H_i$ commute in pairs, so $\mu$ is a homomorphism, and it says exactly that the kernel of $\mu$ is trivial.
+
+  Assume (i). For $i \ne j$, $H_i \cap H_j \subseteq H_i \cap \widehat{H}_i = \lbrace e \rbrace$, and both are normal, so $H_i$ and $H_j$ commute elementwise by [[grp.products.normal-trivial-intersection-commute]].
+
+  *$\mu$ is a homomorphism.* In $\mu(h_1, \dots, h_n)\,\mu(h'_1, \dots, h'_n) = h_1 \cdots h_n h'_1 \cdots h'_n$, move $h'_1$ leftwards past $h_n, \dots, h_2$, which it commutes with, to stand next to $h_1$; then move $h'_2$ past $h_n, \dots, h_3$; and so on. The result is $(h_1 h'_1)(h_2 h'_2) \cdots (h_n h'_n) = \mu(h_1 h'_1, \dots, h_n h'_n)$.
+
+  *Kernel.* Suppose $h_1 \cdots h_n = e$. Delete the factors equal to $e$; the rest is a product of non-identity elements from distinct members of the family, and it equals $e$. By [[grp.products.independent-products-nontrivial]] no such product with at least one factor equals $e$, so there are no factors left: every $h_i = e$.
+
+  *Image.* The image of $\mu$ is a subgroup containing every $H_i$, so it contains the subgroup they generate, which is $G$. So $\mu$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 342
+  last: 359
+cited_uses:
+- atom: grp.products.independent-products-nontrivial
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]].'
+legacy_target: grp.products.internal-product-of-many
+references:
+- grp.products.independent-products-nontrivial
+- grp.products.normal-trivial-intersection-commute
+annotations:
+  uses_note:
+  - '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]].'
+  packaging:
+  - Direct.

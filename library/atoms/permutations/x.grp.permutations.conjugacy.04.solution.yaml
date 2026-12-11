@@ -1,0 +1,42 @@
+id: x.grp.permutations.conjugacy.04.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Seven classes:
+
+  | cycle type | representative | order | centraliser | class size |
+  |---|---|---|---|---|
+  | $1, 1, 1, 1, 1$ | $e$ | $1$ | $120$ | $1$ |
+  | $2, 1, 1, 1$ | $(1\,2)$ | $2$ | $2 \cdot 3! = 12$ | $10$ |
+  | $2, 2, 1$ | $(1\,2)(3\,4)$ | $2$ | $2^2 \cdot 2! \cdot 1 = 8$ | $15$ |
+  | $3, 1, 1$ | $(1\,2\,3)$ | $3$ | $3 \cdot 2! = 6$ | $20$ |
+  | $3, 2$ | $(1\,2\,3)(4\,5)$ | $6$ | $3 \cdot 2 = 6$ | $20$ |
+  | $4, 1$ | $(1\,2\,3\,4)$ | $4$ | $4 \cdot 1 = 4$ | $30$ |
+  | $5$ | $(1\,2\,3\,4\,5)$ | $5$ | $5$ | $24$ |
+
+  By [[grp.permutations.number-of-classes-of-sn]] there is one class for each of the $7$ partitions of $5$. The centraliser orders come from [[grp.permutations.centraliser-of-permutation]], the class sizes are $120$ divided by them ([[grp.cosets.class-size-is-index]]), and the orders are least common multiples of the cycle lengths ([[grp.permutations.order-from-cycle-type]]). The sum is $1 + 10 + 15 + 20 + 20 + 30 + 24 = 120$.
+
+  Two pairs of classes share a size ($20$ and $20$) or an order ($2$ and $2$) without being equal, as [[grp.permutations.false-same-order-conjugate]] warns.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 546
+  last: 573
+solves: x.grp.permutations.conjugacy.04
+techniques: []
+references:
+- grp.cosets.class-size-is-index
+- grp.permutations.a5-simple
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.classes-of-a5
+- grp.permutations.false-same-order-conjugate
+- grp.permutations.normal-iff-union-of-classes
+- grp.permutations.number-of-classes-of-sn
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The table applies the conjugacy criterion and the centraliser formula to each
+    partition in turn.
+  related_uses:
+  - Which of these classes lie in $A_5$, and which split there, is [[grp.permutations.classes-of-a5]];
+    the sizes are the input to [[grp.permutations.a5-simple]] through [[grp.permutations.normal-iff-union-of-classes]].

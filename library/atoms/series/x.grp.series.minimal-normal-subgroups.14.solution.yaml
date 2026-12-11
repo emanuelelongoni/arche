@@ -1,0 +1,61 @@
+id: x.grp.series.minimal-normal-subgroups.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) By part 4 of [[grp.series.normal-subgroups-of-products-of-simple-groups]], $\alpha$ permutes the subgroups $S_1, \dots, S_k$, which are different from one another; so there is a unique permutation $\pi_\alpha$ with $\alpha(S_i) = S_{\pi_\alpha(i)}$. For two automorphisms, $(\alpha \beta)(S_i) = \alpha(S_{\pi_\beta(i)}) = S_{\pi_\alpha(\pi_\beta(i))}$, so $\pi_{\alpha\beta} = \pi_\alpha \pi_\beta$: a homomorphism.
+
+  For surjectivity let $\sigma \in \operatorname{Sym}(k)$ and define $P_\sigma : G \to G$ by moving the $i$-th coordinate to position $\sigma(i)$: the $j$-th coordinate of $P_\sigma(x)$ is $x_{\sigma^{-1}(j)}$. Since products in $G$ are taken coordinate by coordinate, $P_\sigma$ is a homomorphism; it is a bijection with inverse $P_{\sigma^{-1}}$. An element of $S_i$ has its only non-trivial coordinate in position $i$, and $P_\sigma$ moves it to position $\sigma(i)$; so $P_\sigma(S_i) = S_{\sigma(i)}$ and $\pi_{P_\sigma} = \sigma$. Also $P_\sigma P_\tau = P_{\sigma\tau}$, since moving coordinate $i$ to position $\tau(i)$ and then to position $\sigma(\tau(i))$ is moving it to position $(\sigma\tau)(i)$.
+
+  (b) Let $\iota_i : S \to S_i$ put $s$ in position $i$ and $e$ elsewhere; it is an isomorphism. Let $\alpha$ be in the kernel, so $\alpha(S_i) = S_i$ for every $i$. Then $\alpha$ restricts to an injective homomorphism from $S_i$ onto $S_i$, and $\alpha_i = \iota_i^{-1} \circ \alpha \circ \iota_i$ is an automorphism of $S$. Every $x \in G$ is the product $\iota_1(x_1) \cdots \iota_k(x_k)$, so
+
+  $$\alpha(x) = \alpha(\iota_1(x_1)) \cdots \alpha(\iota_k(x_k)) = \iota_1(\alpha_1(x_1)) \cdots \iota_k(\alpha_k(x_k)) = (\alpha_1(x_1), \dots, \alpha_k(x_k)) .$$
+
+  Conversely, for any $\alpha_1, \dots, \alpha_k \in \operatorname{Aut}(S)$ the map $(x_i) \mapsto (\alpha_i(x_i))$ is an automorphism of $G$, with inverse $(x_i) \mapsto (\alpha_i^{-1}(x_i))$, and it maps each $S_i$ to itself. Composing two such maps composes the $\alpha_i$ coordinate by coordinate, and different tuples $(\alpha_1, \dots, \alpha_k)$ give different maps. So the kernel is isomorphic to $\operatorname{Aut}(S)^k$.
+
+  (c) By the first isomorphism theorem, $\operatorname{Aut}(G)$ has the normal subgroup $B \cong \operatorname{Aut}(S)^k$ of (b) with quotient isomorphic to $\operatorname{Sym}(k)$; if $\operatorname{Aut}(S)$ is finite, $|\operatorname{Aut}(G)| = |\operatorname{Aut}(S)|^k \cdot k!$. For $S = A_5$, $|\operatorname{Aut}(A_5)| = |S_5| = 120$ ([[grp.zoo.a5-automorphisms]]), so
+
+  $$|\operatorname{Aut}(A_5 \times A_5)| = 120^2 \cdot 2 = 28800 .$$
+
+  The set $\Pi = \lbrace P_\sigma : \sigma \in \operatorname{Sym}(k) \rbrace$ is a subgroup of $\operatorname{Aut}(G)$ isomorphic to $\operatorname{Sym}(k)$, by $P_\sigma P_\tau = P_{\sigma\tau}$ and $\pi_{P_\sigma} = \sigma$. It meets $B$ only in the identity, because $\pi_{P_\sigma} = \sigma$ is the identity permutation only for $\sigma = e$; and $\operatorname{Aut}(G) = B\,\Pi$, because for any $\alpha$ the automorphism $\alpha P_{\pi_\alpha}^{-1}$ lies in the kernel $B$. So $\operatorname{Aut}(G)$ is the semidirect product of $B = \operatorname{Aut}(S)^k$ by $\Pi \cong \operatorname{Sym}(k)$. The action is by permuting the coordinates: $P_\sigma \circ (\alpha_1, \dots, \alpha_k) \circ P_\sigma^{-1}$ applies $\alpha_i$ in position $\sigma(i)$. (Check: $P_\sigma^{-1}$ brings the entry in position $\sigma(i)$ to position $i$, where $\alpha_i$ is applied, and $P_\sigma$ takes it back.) This semidirect product is the wreath product of $\operatorname{Aut}(S)$ by $\operatorname{Sym}(k)$ ([[grp.products.wreath-product]]).
+
+  For $S = C_2$ and $k = 2$ the first step fails: $C_2 \times C_2$ has three minimal normal subgroups, and an automorphism need not permute the two coordinate subgroups among themselves. Indeed $\operatorname{Aut}(C_2 \times C_2) \cong GL_2(\mathbb{F}_2)$ has order $6$, while the formula would give $1^2 \cdot 2 = 2$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 920
+  last: 953
+solves: x.grp.series.minimal-normal-subgroups.14
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.let-the-group-act]] (the automorphism group acts on the set of minimal normal subgroups,
+    and the kernel of the action is computed); [[tech.split-with-a-section]] (the subgroup $\Pi$ is a
+    section of $\alpha \mapsto \pi_\alpha$); [[tech.build-a-semidirect-product]].'
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]] (the automorphism group acts on the set of minimal normal subgroups,
+    and the kernel of the action is computed); [[tech.split-with-a-section]] (the subgroup $\Pi$ is a
+    section of $\alpha \mapsto \pi_\alpha$); [[tech.build-a-semidirect-product]].'
+- atom: tech.split-with-a-section
+  citation: '[[tech.let-the-group-act]] (the automorphism group acts on the set of minimal normal subgroups,
+    and the kernel of the action is computed); [[tech.split-with-a-section]] (the subgroup $\Pi$ is a
+    section of $\alpha \mapsto \pi_\alpha$); [[tech.build-a-semidirect-product]].'
+references:
+- grp.products.aut-of-elementary-abelian
+- grp.products.aut-of-product-factorwise
+- grp.products.centraliser-as-wreath
+- grp.products.false-aut-of-product
+- grp.products.wreath-product
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.zoo.a5-automorphisms
+- tech.build-a-semidirect-product
+- tech.let-the-group-act
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]] (the automorphism group acts on the set of minimal normal subgroups, and
+    the kernel of the action is computed); [[tech.split-with-a-section]] (the subgroup $\Pi$ is a section
+    of $\alpha \mapsto \pi_\alpha$); [[tech.build-a-semidirect-product]].'
+  related_uses:
+  - '[[grp.products.aut-of-product-factorwise]] and [[grp.products.false-aut-of-product]], on when automorphisms
+    of a product act factor by factor; [[grp.products.aut-of-elementary-abelian]] for the abelian case,
+    where the answer is a general linear group; [[grp.products.centraliser-as-wreath]], another wreath
+    product arising from permuting equal blocks.'

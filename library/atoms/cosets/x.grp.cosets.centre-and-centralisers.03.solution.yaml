@@ -1,0 +1,34 @@
+id: x.grp.cosets.centre-and-centralisers.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $Z(\mathrm{UT}_3(F)) = \lbrace M(0, b, 0) : b \in F \rbrace$. For $F$ with $p$ elements, $|\mathrm{UT}_3(F)| = p^3$ and $|Z(\mathrm{UT}_3(F))| = p$.
+
+  Multiplying out,
+
+  $$M(a, b, c)\, M(a', b', c') = M(a + a',\ b + b' + a c',\ c + c') .$$
+
+  So $M(a, b, c)$ and $M(a', b', c')$ commute exactly when $b + b' + ac' = b' + b + a'c$, that is when $ac' = a'c$. An element $M(a, b, c)$ is central when this holds for all $a', c'$. Taking $a' = 1$, $c' = 0$ gives $0 = c$; taking $a' = 0$, $c' = 1$ gives $a = 0$. Conversely, if $a = c = 0$ the condition reads $0 = 0$. So the centre is the set of $M(0, b, 0)$, one for each $b \in F$. For $F$ with $p$ elements there are $p^3$ choices of $(a, b, c)$ and $p$ choices of $b$.
+
+  The group is not abelian: $M(1, 0, 0)$ and $M(0, 0, 1)$ do not commute, since $1 \cdot 1 \ne 0 \cdot 0$. The script checks the product formula and the centre for $p = 2, 3, 5$, which are instances only.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 536
+  last: 561
+solves: x.grp.cosets.centre-and-centralisers.03
+techniques: []
+references:
+- grp.cosets.false-abelian-central-quotient
+- grp.linear.heisenberg-group
+- grp.linear.unitriangular-group
+annotations:
+  technique_note:
+  - None from the registry. The solution writes the commuting condition in coordinates and specialises
+    it to two chosen elements.
+  related_uses:
+  - This is the unitriangular group [[grp.linear.unitriangular-group]]; for $F$ with $p$ elements it is
+    [[grp.linear.heisenberg-group]], a non-abelian group of order $p^3$ to which Exercise 22 applies.
+    The map $M(a, b, c) \mapsto (a, c)$ is a homomorphism onto $F \times F$ with kernel $Z(\mathrm{UT}_3(F))$,
+    so here $\mathrm{UT}_3(F)/Z(\mathrm{UT}_3(F))$ is abelian although $\mathrm{UT}_3(F)$ is not, as in
+    [[grp.cosets.false-abelian-central-quotient]].

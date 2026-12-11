@@ -1,0 +1,59 @@
+id: grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of unique factorisation from the Jordan–Hölder theorem.**
+
+  *Idea.* A factorisation of $n$ into primes is the list of factors of a composition series of $C_n$, and the theorem says that list is unique.
+
+  *Existence.* $C_n$ is finite, so it has a composition series ([[grp.series.composition-series-exists]]). Each factor is simple and abelian, so has prime order ([[grp.homs.simple-abelian]]), and the product of the orders of the factors is $n$ ([[grp.series.order-from-factors]]). So $n$ is a product of primes.
+
+  *Uniqueness.* Let $n = p_1 \cdots p_k = q_1 \cdots q_l$ with all $p_i$ and $q_j$ prime. For each divisor $d$ of $n$, $C_n$ has exactly one subgroup $U_d$ of order $d$, namely the set of solutions of $x^d = e$ ([[grp.foundations.subgroups-of-cyclic]]); so $U_c \le U_d$ whenever $c$ divides $d$, since $x^c = e$ implies $x^d = e$. Put $d_i = n / (q_1 \cdots q_i)$ for $0 \le i \le l$. Then $d_0 = n$, $d_l = 1$, and $d_{i+1}$ divides $d_i$, so
+
+  $$C_n = U_{d_0} \ge U_{d_1} \ge \cdots \ge U_{d_l} = 1$$
+
+  is a chain of subgroups, each normal in the one before because $C_n$ is abelian. By Lagrange's theorem the factor $U_{d_i} / U_{d_{i+1}}$ has order $d_i / d_{i+1} = q_{i+1}$, a prime, so it is cyclic of order $q_{i+1}$ and simple. So this is a composition series of $C_n$ with factors $C_{q_1}, \dots, C_{q_l}$, and in the same way $(p_1, \dots, p_k)$ gives one with factors $C_{p_1}, \dots, C_{p_k}$. (This is part 1 of [[grp.series.composition-series-of-cyclic-groups]], written out so that no count of prime factors is presupposed.) By [[grp.series.jordan-holder]], $k = l$ and there is a bijection $\sigma$ with $C_{p_i} \cong C_{q_{\sigma(i)}}$. Isomorphic groups have the same order, so $p_i = q_{\sigma(i)}$ for every $i$. $\blacksquare$
+
+
+  *Is this circular?* The Jordan–Hölder theorem uses no arithmetic. Of the facts used above, the one about subgroups of $C_n$ is the only one with arithmetic content; the proofs planned for it ([[grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent]], [[grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions]]) use division with remainder and the count of solutions of $x^d = e$, not unique factorisation. This lesson has not checked the written proofs of the units it cites for that point. Specialised to $C_n$, the diamond lemma contains a form of Euclid's lemma: if distinct primes $p$ and $q$ divide $n$, the maximal normal subgroups $U_{n/p}$ and $U_{n/q}$ meet in a subgroup $D$ with $U_{n/p} / D \cong C_n / U_{n/q} \cong C_q$, so $|D| = n/(pq)$ by Lagrange's theorem, and $pq$ divides $n$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 402
+  last: 419
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.series.composition-series-exists
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.series.jordan-holder
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+legacy_target: grp.series.arithmetic-from-jordan-holder
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
+- grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
+- grp.homs.simple-abelian
+- grp.series.composition-series-exists
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.jordan-holder
+- grp.series.order-from-factors
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,21 @@
+id: grp.free.false-ping-pong-checked-on-generators-only.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Let $PSL_2(\mathbb{Z})$ act on the irrational numbers ([[grp.free.mobius-action-on-irrationals]]), with $A$ the negative and $B$ the positive ones, and take
+
+  $$a = \overline{U} \colon z \mapsto -\frac{1}{z+1}, \qquad b = \overline{S} \colon z \mapsto -\frac1z .$$
+
+  Then $a$ and $a^{-1} = \overline{U}^2$ send $B$ into $A$, and $b = b^{-1}$ sends $A$ into $B$, as computed in Proof A of [[grp.free.psl2z-is-free-product]]. But $a^3 = e$ and $b^2 = e$: the words $x^3$ and $y^2$ are non-empty and reduced. So $a, b$ are not a free basis of anything.
+
+  *The step that fails.* Followed letter by letter, the word $a\,a$ applies $a$ to a point of $A$, about which the hypothesis says nothing: $a \cdot A$ need not lie in $A$. The proof treats a block $a^n$ as a single move and needs $a^n \cdot B \subseteq A$ for each $n \ne 0$. Here $a^3 \cdot B = B$ is not inside $A$. Two ways to keep a letter-by-letter argument are honest: [[grp.free.ping-pong-on-generators]], whose hypothesis on a single generator is stronger (everything outside one set goes into another) and implies the inclusions for all powers; and the lemma for free products, which is what the witness does satisfy, with the conclusion $C_3 \ast C_2$ in place of a free group.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 739
+  last: 751
+refutes: grp.free.false-ping-pong-checked-on-generators-only
+references:
+- grp.free.mobius-action-on-irrationals
+- grp.free.ping-pong-on-generators
+- grp.free.psl2z-is-free-product

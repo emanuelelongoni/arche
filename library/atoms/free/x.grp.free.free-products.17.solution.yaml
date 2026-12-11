@@ -1,0 +1,52 @@
+id: x.grp.free.free-products.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Preliminaries.* By [[grp.free.infinite-dihedral-as-free-product]], statement 2: $r$ has infinite order; $\langle r \rangle$ is the set of elements of even length and has index $2$; $s r s^{-1} = r^{-1}$. So every element of $P$ is $r^k$ or $r^k s$ for exactly one $k \in \mathbb{Z}$ (the coset $\langle r \rangle s$ consists of the elements of odd length), and $s r^k = r^{-k} s$ for all $k$. Every $r^k s$ has odd length, hence order $2$.
+
+  (a) Let $H_n = \lbrace r^{nq} : q \in \mathbb{Z} \rbrace \cup \lbrace r^{nq} s : q \in \mathbb{Z} \rbrace$. It is closed under products, by the rule $s r^{nq} = r^{-nq} s$: for instance $(r^{na} s)(r^{nb} s) = r^{n(a - b)}$ and $(r^{na} s)\, r^{nb} = r^{n(a-b)} s$. It contains inverses: $(r^{nq})^{-1} = r^{-nq}$ and $(r^{nq} s)^{-1} = r^{nq} s$. So it is a subgroup, and $H_n = \langle r^n, s \rangle$.
+
+  *Index.* Every element $r^k s^\epsilon$ of $P$, with $k = j + nq$ and $0 \le j < n$, equals $r^j \cdot r^{nq} s^\epsilon \in r^j H_n$. And $r^j H_n = r^{j'} H_n$ exactly when $r^{j - j'} \in H_n$; the elements of $H_n$ of even length are the $r^{nq}$, and $r$ has infinite order, so this happens exactly when $n$ divides $j - j'$. So $H_n$ has exactly the $n$ cosets $r^j H_n$, $0 \le j < n$.
+
+  *Isomorphism.* Put $u = s$ and $v = r^n s$; both have order $2$, and $v u = r^n$, $u v = s r^n s = r^{-n}$. The homomorphisms $\lbrace e, s \rbrace \to H_n$, $s \mapsto u$ and $\lbrace e, t \rbrace \to H_n$, $t \mapsto v$ induce $f \colon P \to H_n$. It is onto, since $u$ and $vu = r^n$ generate $H_n$. A non-empty alternating word of even length is $(st)^k$ or $(ts)^k$ with $k \ge 1$, with image $(uv)^k = r^{-nk}$ or $(vu)^k = r^{nk}$, not $e$ because $r$ has infinite order and $nk \ne 0$. An alternating word of odd length goes to a product of an odd number of elements, each of odd length in $P$; its length is odd (lengths add modulo $2$, because length modulo $2$ is the homomorphism $\varepsilon$ of the proof of that theorem), so it is not $e$. So $f$ has trivial kernel and is an isomorphism $P \to H_n$.
+
+  (b) *$N$ contains a non-trivial power of $r$.* If $N$ contains some $r^k$ with $k \ne 0$, there is nothing to do. Otherwise $N$ contains some $z = r^k s$. Since $N$ is normal it contains $r z r^{-1} = r^{k+1} s\, r^{-1} = r^{k+2} s$, and then also $(r^{k+2} s)(r^k s) = r^{k+2} r^{-k} s s = r^2$. So in every case $r^m \in N$ for some $m \ge 1$.
+
+  *The quotient by $\langle r^m \rangle$.* The subgroup $\langle r^m \rangle$ is normal in $P$: $r$ commutes with it and $s r^m s^{-1} = r^{-m}$. It has index $m$ in $\langle r \rangle$, which has index $2$ in $P$, so $|P / \langle r^m \rangle| = 2m$. The images $\bar r, \bar s$ generate $P/\langle r^m \rangle$ and satisfy $\bar r^m = e$, $\bar s^2 = e$ and $\bar s \bar r \bar s \bar r = e$. By von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism from $\langle r, s \mid r^m, s^2, srsr \rangle$ onto $P/\langle r^m \rangle$. The presented group is $D_m$, of order $2m$ ([[grp.free.dihedral-presentation]], statement 1), and a map from a set of $2m$ elements onto a set of $2m$ elements is a bijection. So $P/\langle r^m \rangle \cong D_m$.
+
+  *Conclusion.* Since $\langle r^m \rangle \le N$, the third isomorphism theorem ([[grp.homs.third-isomorphism]]) gives $P/N \cong (P/\langle r^m \rangle) / (N/\langle r^m \rangle)$, a quotient of $D_m$. It is finite, of order at most $2m$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 964
+  last: 989
+solves: x.grp.free.free-products.17
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.rewrite-to-a-normal-form]] (the forms $r^k s^\epsilon$); [[tech.define-on-generators-and-check-relations]]
+    for the map from $D_m$; the recognition of $H_n$ as a free product checks statement 5 of the normal
+    form theorem directly.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]] (the forms $r^k s^\epsilon$); [[tech.define-on-generators-and-check-relations]]
+    for the map from $D_m$; the recognition of $H_n$ as a free product checks statement 5 of the normal
+    form theorem directly.'
+references:
+- grp.free.dihedral-presentation
+- grp.free.infinite-dihedral-as-free-product
+- grp.free.schreier-index-formula
+- grp.free.von-dyck
+- grp.homs.third-isomorphism
+- grp.zoo.dn-two-involutions
+- tech.define-on-generators-and-check-relations
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]] (the forms $r^k s^\epsilon$); [[tech.define-on-generators-and-check-relations]]
+    for the map from $D_m$; the recognition of $H_n$ as a free product checks statement 5 of the normal
+    form theorem directly.'
+  related_uses:
+  - A free group of rank $2$ has subgroups of finite index that are free of *larger* rank ([[grp.free.schreier-index-formula]]),
+    so it is not isomorphic to its proper subgroups of finite index; $\mathbb{Z}$ and $C_2 \ast C_2$ are.
+    That every proper quotient is finite also holds for $\mathbb{Z}$ and fails for $F_2$, which has $\mathbb{Z}$
+    as a quotient. The description of $D_m$ as the group generated by two involutions with product of
+    order $m$ is [[grp.zoo.dn-two-involutions]].

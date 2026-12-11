@@ -1,0 +1,18 @@
+id: grp.homs.eg-standard-maps
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (standard homomorphisms of infinite groups).**
+
+  - $\exp \colon (\mathbb{R}, +) \to (\mathbb{R}_{>0}, \times)$, since $e^{s + t} = e^s e^t$. It is an isomorphism, with inverse $\log$.
+  - The absolute value $(\mathbb{C}^\times, \times) \to (\mathbb{R}_{>0}, \times)$, $z \mapsto |z|$, since $|zw| = |z||w|$. Its kernel is the unit circle $\lbrace z : |z| = 1 \rbrace$ ([[grp.zoo.circle]]). It is surjective, since a positive real $r$ is its own absolute value. So it is an epimorphism and not a monomorphism.
+  - The determinant $\mathrm{GL}_2(\mathbb{R}) \to \mathbb{R}^\times$ of the opening pair. It is surjective, since $\det A_d = d$, and its kernel is $\mathrm{SL}_2(\mathbb{R})$.
+  - Doubling, $n \mapsto 2n$, on $(\mathbb{Z}, +)$: an endomorphism that is injective (its kernel is $\lbrace 0 \rbrace$) and not surjective ($1$ is not even).
+  - The trace, $\operatorname{tr}(A + B) = \operatorname{tr} A + \operatorname{tr} B$, is a homomorphism from the $2 \times 2$ real matrices under addition to $(\mathbb{R}, +)$. It is not a homomorphism from $\mathrm{GL}_2(\mathbb{R})$ under multiplication to $\mathbb{R}^\times$: it can take the value $0$, which is not in $\mathbb{R}^\times$, and $\operatorname{tr}(I \cdot I) = 2$ while $\operatorname{tr}(I)\operatorname{tr}(I) = 4$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 302
+  last: 310
+references:
+- grp.zoo.circle

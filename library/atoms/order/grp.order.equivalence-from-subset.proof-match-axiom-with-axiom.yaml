@@ -1,0 +1,48 @@
+id: grp.order.equivalence-from-subset.proof-match-axiom-with-axiom
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on relations defined by a subset.**
+
+  *Idea.* The relation does not change under left multiplication: $x \sim_H y$ exactly when $gx \sim_H gy$, because $(gx)^{-1}(gy) = x^{-1} y$. So each property can be tested at pairs that start at $e$, where "$e \sim_H h$" says "$h \in H$"; each property of the relation then reads as one property of $H$.
+
+  *1.* If $\sim_H$ is reflexive then $e \sim_H e$, that is $e^{-1} e = e \in H$. Conversely, if $e \in H$ then $x^{-1} x = e \in H$ for every $x$, so $x \sim_H x$.
+
+  *2.* Suppose $\sim_H$ is symmetric and let $h \in H$. Then $e \sim_H h$, since $e^{-1} h = h$; symmetry gives $h \sim_H e$, that is $h^{-1} e = h^{-1} \in H$. Conversely, suppose $H$ is closed under inverses and $x \sim_H y$. Then $y^{-1} x = (x^{-1} y)^{-1}$ by [[grp.foundations.inverse-of-product]], and this lies in $H$, so $y \sim_H x$.
+
+  *3.* Suppose $\sim_H$ is transitive and let $h, k \in H$. Then $e \sim_H h$ (as $e^{-1} h = h$) and $h \sim_H hk$ (as $h^{-1} hk = k$), so transitivity gives $e \sim_H hk$, that is $hk \in H$. Conversely, suppose $H$ is closed under products, $x \sim_H y$ and $y \sim_H z$. Then $x^{-1} z = (x^{-1} y)(y^{-1} z)$ is a product of two elements of $H$, so it lies in $H$ and $x \sim_H z$.
+
+  *The consequences.* By 1 to 3, $\sim_H$ is an equivalence relation exactly when $H$ contains $e$ and is closed under inverses and products. If so, $H$ is non-empty and the subgroup test ([[grp.foundations.subgroup]]) makes it a subgroup; conversely a subgroup contains $e$ ([[grp.foundations.subgroup-identity]]) and is closed under inverses and products. When $H$ is a subgroup, the class of $x$ is $\lbrace y : x^{-1} y \in H \rbrace$. Writing $h = x^{-1} y$, the condition says $y = xh$ with $h \in H$, so the class is $xH$. The class of $e$ is $eH = H$. $\blacksquare$
+
+
+  Note what is used where: reflexivity needs only $e \in H$, symmetry only inverses, transitivity only products. The left-multiplication idea needs only the group axioms of $G$, not anything of $H$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 286
+  last: 303
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
+    [[grp.foundations.subgroup-identity]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
+    [[grp.foundations.subgroup-identity]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
+    [[grp.foundations.subgroup-identity]].'
+- atom: grp.foundations.subgroup-identity
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
+    [[grp.foundations.subgroup-identity]].'
+legacy_target: grp.order.equivalence-from-subset
+references:
+- grp.foundations.group
+- grp.foundations.inverse-of-product
+- grp.foundations.subgroup
+- grp.foundations.subgroup-identity
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
+    [[grp.foundations.subgroup-identity]].'
+  packaging:
+  - Direct; three equivalences, each proved in both directions.

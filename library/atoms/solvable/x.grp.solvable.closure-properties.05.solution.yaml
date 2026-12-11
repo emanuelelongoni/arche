@@ -1,0 +1,37 @@
+id: x.grp.solvable.closure-properties.05.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) $R(S_5) = 1$ and $S_5^{(\infty)} = A_5$. (b) $R(S_4 \times A_5) = S_4 \times 1$ and $(S_4 \times A_5)^{(\infty)} = 1 \times A_5$.
+
+  (a) The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]). $A_5$ is simple and not abelian ([[grp.permutations.a5-simple]]), so neither $A_5$ nor $S_5$ is solvable, by [[grp.solvable.nonsolvable-section-criterion]]. So the only solvable normal subgroup is $1$. For the residual: $S_5' \le A_5$ by (F1), and $S_5'$ is a normal subgroup of $S_5$ that is not trivial ($S_5$ is not abelian), so $S_5' = A_5$; then $A_5' $ is a normal subgroup of the simple group $A_5$ and not trivial, so $A_5' = A_5$. The derived series is $S_5 > A_5 = A_5 = \dots$, and $S_5^{(\infty)} = A_5$.
+
+  (b) Let $G = S_4 \times A_5$. *Radical.* $S_4 \times 1$ is normal (it is the kernel of the projection onto $A_5$) and solvable ([[grp.solvable.eg-s4-from-v4-and-s3]]). Let $S$ be any solvable normal subgroup. Its image under the projection onto $A_5$ is a normal subgroup of $A_5$ (the projection is onto) and solvable (part 2 of [[grp.solvable.closure-properties]]), so it is $1$, and $S \le S_4 \times 1$. So $R(G) = S_4 \times 1$. *Residual.* The identity $P^{(i)} = G_1^{(i)} \times \dots \times G_n^{(i)}$ in Proof A of [[grp.solvable.products-of-solvable-groups]] uses no solvability, so it applies to $S_4 \times A_5$: $G^{(i)} = S_4^{(i)} \times A_5^{(i)} = S_4^{(i)} \times A_5$, since $A_5' = A_5$ by (a). The derived series of $S_4$ reaches $1$ at $i = 3$, so $G^{(i)} = 1 \times A_5$ for all $i \ge 3$.
+
+  In both groups the radical and the residual have trivial intersection, and in (b) their product is the whole group. In (a) it is not: $R \cdot G^{(\infty)} = A_5 \ne S_5$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 498
+  last: 517
+solves: x.grp.solvable.closure-properties.05
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.permutations.a5-simple
+- grp.permutations.an-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.products.goursat
+- grp.solvable.closure-properties
+- grp.solvable.eg-s4-from-v4-and-s3
+- grp.solvable.nonsolvable-section-criterion
+- grp.solvable.products-of-solvable-groups
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - The radical of $S_n$ for $n \ge 5$ is trivial and its residual is $A_n$, for the same reasons, using
+    [[grp.permutations.normal-subgroups-of-sn]] and [[grp.permutations.an-simple]]. Projecting a normal
+    subgroup of a direct product onto a factor is also the first step of [[grp.products.goursat]].

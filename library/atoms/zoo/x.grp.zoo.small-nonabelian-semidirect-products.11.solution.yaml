@@ -1,0 +1,41 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  *$\langle a \rangle$ is normal and meets $\langle b \rangle$ only in $e$.* From $bab^{-1} = a^4$ we get $b a^k b^{-1} = a^{4k} \in \langle a \rangle$, and $b^{-1} = b^2$ also conjugates $\langle a \rangle$ into itself. The set of elements $g$ with $g \langle a \rangle g^{-1} = \langle a \rangle$ is a subgroup (the normaliser) containing $a$ and $b$, so it is all of $G$, and $\langle a \rangle$ is normal. The order of $b$ is $3$, since $b^3 = e$ and $b \ne e$. The subgroup $\langle a \rangle \cap \langle b \rangle$ has order dividing $7$ and $3$, so it is $\lbrace e \rbrace$.
+
+  *Order.* Since $\langle a \rangle$ is normal, $\langle a \rangle \langle b \rangle$ is a subgroup; it contains $a$ and $b$, so it is $G$. By the product formula ([[grp.cosets.product-formula]]), $|G| = 7 \cdot 3 / 1 = 21$.
+
+  *A better generator.* Put $b' = b^2$, which also generates $\langle b \rangle$. Then $b' a b'^{-1} = b (bab^{-1}) b^{-1} = b a^4 b^{-1} = (bab^{-1})^4 = a^{16} = a^2$.
+
+  *Normal form and isomorphism.* The $21$ words $a^i b'^j$ ($0 \le i \le 6$, $0 \le j \le 2$) make up $\langle a \rangle \langle b \rangle = G$, which has $21$ elements, so they are all different. From $b' a b'^{-1} = a^2$, as in Exercise 1, $b'^j a^k = a^{2^j k} b'^j$, so
+
+  $$(a^i b'^j)(a^k b'^l) = a^{i + 2^j k}\, b'^{j + l},$$
+
+  with exponents of $a$ read modulo $7$ and of $b'$ modulo $3$. In $C_7 \rtimes C_3$ the generators $a$ and $b$ of [[grp.zoo.c7-c3]] satisfy the same rule, because there $bab^{-1} = a^2$ too. So the map sending $a^i b'^j$ in $G$ to $a^i b^j$ in $C_7 \rtimes C_3$ is a bijection that preserves products: an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 737
+  last: 760
+solves: x.grp.zoo.small-nonabelian-semidirect-products.11
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.cosets.product-formula
+- grp.products.nonabelian-group-of-order-pq
+- grp.products.unique-nontrivial-action-of-prime
+- grp.zoo.c7-c3
+- grp.zoo.dicn-uniqueness
+- tech.realise-inside-a-concrete-group
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - Replacing a generator of the acting group by a power is how all non-trivial actions of $C_p$ on $C_q$
+    are shown to give one group ([[grp.products.nonabelian-group-of-order-pq]], [[grp.products.unique-nontrivial-action-of-prime]]).
+    The same normal-form argument proves [[grp.zoo.dicn-uniqueness]].

@@ -1,0 +1,52 @@
+id: x.grp.foundations.subgroups.18.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The counts for $n = 1, \dots, 12$ are $1, 2, 2, 3, 2, 4, 2, 4, 3, 4, 2, 6$: the number of positive divisors of $n$ in each case. *Conjecture:* for each positive divisor $d$ of $n$, $\mathbb{Z}/n$ has exactly one subgroup with $n/d$ elements, the residues of the multiples of $d$, and no other subgroups.
+
+  *Proof.* Let $H \le \mathbb{Z}/n$ and let $\tilde H$ be the set of integers whose residues lie in $H$. It contains $0$, and the difference of two of its members has as residue the difference of their residues, which is in $H$; so $\tilde H \le \mathbb{Z}$, and by [[grp.foundations.subgroups-of-z]], $\tilde H = d\mathbb{Z}$ with $d \ge 0$. It contains $n$, whose residue is $0 \in H$, so $d \ne 0$ and $d$ divides $n$ (Exercise 4). So $H$ is the set of residues of multiples of $d$, which has $n/d$ elements. Conversely, for $d$ dividing $n$, those residues form a subgroup, and different divisors give different sets, of different sizes.
+
+  (b) Let $G$ be infinite. If some $g \in G$ has infinite order, the subgroups $\langle g^m \rangle$, $m \ge 1$, are pairwise different: for $1 \le m < m'$, $g^m \in \langle g^{m'} \rangle$ would give $g^m = g^{m' k}$ for some $k$, hence $m = m'k$ because the powers of $g$ are pairwise different, which is impossible for $0 < m < m'$. If every element has finite order, each $\langle g \rangle$ is finite and $G$ is the union of them all; finitely many finite sets cannot cover an infinite set, so there are infinitely many different subgroups $\langle g \rangle$.
+
+  (c) Let $G \ne \lbrace e \rbrace$ with $G \ne \langle g \rangle$ for every $g$. For $g \ne e$, $\langle g \rangle$ is a subgroup other than $\lbrace e \rbrace$ and $G$, and contains $g$. There is at least one such $g$, and $e$ lies in all of them. So $G$ is the union of its subgroups other than $\lbrace e \rbrace$ and $G$.
+
+  (d) and (e). A group with finitely many subgroups is finite, by (b). The trivial group has one subgroup. Let $G \ne \lbrace e \rbrace$ have exactly $s$ subgroups, so $s - 2$ besides $\lbrace e \rbrace$ and $G$.
+
+  *If $G = \langle g \rangle$,* with $|g| = n$, then $G$ behaves like $\mathbb{Z}/n$: the subgroups of $\langle g \rangle$ are one for each divisor of $n$ ([[grp.foundations.subgroups-of-cyclic]]; it is (a) in multiplicative notation). If $n = p_1^{a_1} \cdots p_r^{a_r}$ with distinct primes $p_i$, the number of divisors is $(a_1 + 1) \cdots (a_r + 1)$. This is $2$ exactly for $n = p$; $3$ exactly for $n = p^2$; $4$ exactly for $n = p^3$ and for $n = pq$ with $p \ne q$; $5$ exactly for $n = p^4$.
+
+  *If $G$ is not the set of powers of any element,* then by (c) it is the union of its $s - 2$ subgroups other than $\lbrace e \rbrace$ and $G$, all proper. A union of no subgroups is empty, a single proper subgroup is not $G$, and two proper subgroups never cover a group ([[grp.foundations.union-of-two-subgroups]]). So $s - 2 \ge 3$, that is $s \ge 5$.
+
+  So for $s = 2, 3, 4$ the answer is: $s = 2$, the groups $\langle g \rangle$ with $|g|$ prime; $s = 3$, those with $|g| = p^2$; $s = 4$, those with $|g| = p^3$ or $|g| = pq$ for distinct primes $p, q$.
+
+  For $s = 5$: the groups $\langle g \rangle$ with $|g| = p^4$, and $V_4$, which has exactly five subgroups ([[grp.foundations.eg-subgroups-of-small-groups]]) and is not the set of powers of one element, since each element squares to $e$. There are no others. Let $G$ have five subgroups and not be the set of powers of one element. By (c), $G = H \cup K \cup L$, where $H, K, L$ are its three subgroups other than $\lbrace e \rbrace$ and $G$. By Exercise 15, $H \cap K = K \cap L = L \cap H = D$, and each of $H$, $K$, $L$ has exactly two left cosets. Now $D$ is a subgroup different from $G$ and from $H$, since $D = H$ would give $H \subseteq K$ and then $G = K \cup L$; likewise $D \ne K, L$. So $D = \lbrace e \rbrace$. The map $h \mapsto hK$ from $H$ to the left cosets of $K$ is injective: $h_1 K = h_2 K$ gives $h_2^{-1} h_1 \in K \cap H = \lbrace e \rbrace$. So $|H| \le 2$, and $H \ne \lbrace e \rbrace$, so $|H| = 2$. The two left cosets of $H$ partition $G$ and each has $|H|$ elements ([[grp.cosets.coset]]), so $|G| = 4$. Every element other than $e$ then has order $2$, as its order divides $4$ and is not $4$. So $G = \lbrace e, a, b, c \rbrace$ with $a^2 = b^2 = c^2 = e$, and $ab$, which is not $e$, $a$ or $b$ (by cancellation), is $c$; in the same way every product of two of $a, b, c$ is the third. So $G$ is $V_4$. $\blacksquare$
+
+  A reader might go on to six subgroups. The cyclic answers are $\langle g \rangle$ with $|g| = p^5$ or $|g| = p^2 q$; among the others are $S_3$ ([[grp.foundations.eg-subgroups-of-small-groups]]), $Q_8$ (Exercise 2) and the pairs of residues modulo $3$ under componentwise addition, whose subgroups other than the two extremes are four of order $3$. A complete list is a longer task.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 1034
+  last: 1071
+solves: x.grp.foundations.subgroups.18
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a); the rest combines (c) with the theorem on unions of two
+    subgroups and with Exercise 15.'
+references:
+- grp.cosets.coset
+- grp.foundations.eg-subgroups-of-small-groups
+- grp.foundations.no-proper-subgroups
+- grp.foundations.subgroup-lattice-of-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-z
+- grp.foundations.union-of-two-subgroups
+- grp.foundations.unique-maximal-subgroup
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a); the rest combines (c) with the theorem on unions of two subgroups
+    and with Exercise 15.'
+  related_uses:
+  - The count of divisors returns in [[grp.foundations.subgroup-lattice-of-cyclic]], and the groups with
+    no subgroups but the two obvious ones are [[grp.foundations.no-proper-subgroups]]. That a group in
+    which every element lies in a proper subgroup is a union of proper subgroups is also the start of
+    [[grp.foundations.unique-maximal-subgroup]].

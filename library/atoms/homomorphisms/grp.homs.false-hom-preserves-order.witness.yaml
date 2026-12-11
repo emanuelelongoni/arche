@@ -1,0 +1,15 @@
+id: grp.homs.false-hom-preserves-order.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Reduction $\mathbb{Z}/4 \to \mathbb{Z}/2$, $x \mapsto x \bmod 2$, which is a homomorphism because addition modulo $4$ followed by reduction modulo $2$ is addition modulo $2$. The element $1$ has order $4$ in $\mathbb{Z}/4$, and its image $1$ has order $2$ in $\mathbb{Z}/2$. An infinite witness: reduction $\mathbb{Z} \to \mathbb{Z}/2$ sends $1$, of infinite order, to an element of order $2$.
+
+  *Where the argument fails.* Part 1 of [[grp.homs.order-of-image-element]] gives only that the order of $f(a)$ divides the order of $a$. To get equality, Proof A needs $f(a)^k = e \Rightarrow a^k = e$, that is, no power of $a$ other than $e$ lies in the kernel: $\langle a \rangle \cap \ker f = \lbrace e \rbrace$. Injectivity gives this for every $a$. In the witness it fails for $a = 1$: $f(1)^2 = 0$ while $1 + 1 = 2 \ne 0$, because $2$ lies in the kernel $\lbrace 0, 2 \rbrace$. A map that is not injective can still keep the order of a particular element: the projection $\mathbb{Z}/2 \times \mathbb{Z}/2 \to \mathbb{Z}/2$, $(u, v) \mapsto u$, has kernel $\lbrace (0, 0), (0, 1) \rbrace$ and sends $(1, 0)$, of order $2$, to $1$, of order $2$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 341
+  last: 349
+refutes: grp.homs.false-hom-preserves-order
+references:
+- grp.homs.order-of-image-element

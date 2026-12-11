@@ -1,0 +1,17 @@
+id: grp.order.well-defined-map
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (maps on classes).** Let $f : X \to Y$ be a map and $\pi : X \to X/{\sim}$ the projection.
+
+  1. There is a map $\bar f : X/{\sim} \to Y$ with $\bar f([x]) = f(x)$ for every $x \in X$, that is with $\bar f \circ \pi = f$, if and only if $f$ is *constant on classes*: $x \sim y$ implies $f(x) = f(y)$.
+  2. When $\bar f$ exists it is unique, and its image is the image $f(X)$ of $f$. In particular $\bar f$ is surjective exactly when $f$ is.
+  3. $\bar f$ is injective if and only if, conversely, $f(x) = f(y)$ implies $x \sim y$; that is, if and only if $\sim$ is exactly the kernel of $f$.
+
+  When statement 1 applies one says that the rule $[x] \mapsto f(x)$ is *well defined*, and that $f$ *induces* or *factors through* $\bar f$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 109
+  last: 117
+references: []

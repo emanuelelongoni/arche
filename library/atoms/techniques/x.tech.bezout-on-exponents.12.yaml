@@ -1,0 +1,24 @@
+id: x.tech.bezout-on-exponents.12
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 12.** Find the wrong step in the following argument, say why it is wrong, and give a counterexample to the claim.
+
+  *Claim.* Let $g$ be an element of finite order $n$ in a group $G$, and let $k$ be an integer coprime to $n$. Then exactly one $x \in G$ satisfies $x^k = g$.
+
+  1. Since $\gcd(k, n) = 1$ there are integers $a$, $b$ with $ak + bn = 1$.
+  2. Put $x = g^a$. Then $x^k = g^{ak} = g^{1 - bn} = g \, (g^n)^{-b} = g$, so a $k$-th root exists.
+  3. Let $y \in G$ with $y^k = g$.
+  4. Then $y^{kn} = (y^k)^n = g^n = e$.
+  5. Hence $y^n = e$.
+  6. So $y = y^{ak + bn} = (y^k)^a (y^n)^b = g^a = x$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 479
+  last: 509
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

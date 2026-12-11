@@ -1,0 +1,29 @@
+id: grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of existence: descend through maximal normal subgroups.**
+
+  *Idea.* Take a maximal normal subgroup $M$ of $G$; the top factor $G/M$ is then simple. Find a composition series of the smaller group $M$ in the same way.
+
+  Strong induction on $|G|$. If $|G| = 1$, the series $G$ of length $0$ is a composition series. Let $|G| > 1$ and suppose every group of smaller order has a composition series. By [[grp.series.maximal-normal-subgroup]], $G$ has a maximal normal subgroup $M$, and $G/M$ is simple. Since $M \ne G$ and $G$ is finite, $|M| < |G|$, so $M$ has a composition series $M = M_0 > M_1 > \cdots > M_k = 1$. Then
+
+  $$G > M = M_0 > M_1 > \cdots > M_k = 1$$
+
+  is a subnormal series of $G$: $M \trianglelefteq G$, and $M_{j+1} \trianglelefteq M_j$ for each $j$. Its factors are $G/M$, which is simple, and the factors $M_j / M_{j+1}$, which are simple. So it is a composition series of $G$. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 253
+  last: 266
+cited_uses:
+- atom: grp.series.maximal-normal-subgroup
+  citation: '[[grp.series.maximal-normal-subgroup]].'
+references:
+- grp.series.maximal-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.maximal-normal-subgroup]].'
+  packaging:
+  - Strong induction on the order of the group.
+proves: grp.series.composition-series-exists

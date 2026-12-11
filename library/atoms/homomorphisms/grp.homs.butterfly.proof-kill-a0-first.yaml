@@ -1,0 +1,69 @@
+id: grp.homs.butterfly.proof-kill-a0-first
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the butterfly lemma: divide by $A_0$ first.**
+
+  *Idea.* In $A/A_0$ the subgroup $A_0$ has collapsed, so the left wing becomes a quotient $P/P_0$ of images of $C$ and $A \cap B_0$. The body $C$ maps onto $P$, and the preimage of $P_0$ in $C$ is $K$. So both the wing and the body are copies of $P/P_0$.
+
+  Use the notation of Proof B of the normality theorem: $\pi : A \to A/A_0$ is the projection, $P = \pi(C)$ and $P_0 = \pi(A \cap B_0)$, and $\sigma : C \to P$ and $\rho : L \to P$ are the restrictions of $\pi$ to $C$ and to $L = A_0 C$, both taken with codomain $P$ (for $\rho$ this is allowed because $\pi(A_0 C) = \pi(C)$, as *The wing* shows). Only part 1 of the normality theorem is taken as known: $A \cap B_0 \trianglelefteq C$. Everything else the proof needs about the six subgroups is obtained on the way.
+
+  *The wing.* $L = A_0 C$ is the preimage of the subgroup $P = \pi(C)$ under $\pi$ ([[grp.homs.image-preimage-formulas]], part 1, which gives the product of $C$ with the kernel $A_0$ in either order), hence a subgroup of $A$ containing $A_0$ ([[grp.homs.preimage-of-subgroup]]); and $\rho$ maps $L$ onto $\pi(A_0 C) = \pi(C) = P$, with kernel $L \cap A_0 = A_0$. Likewise $L_0 = A_0(A \cap B_0) = \pi^{-1}(P_0)$ is a subgroup with $A_0 \le L_0 \le L$, and $\rho(L_0) = \pi(A \cap B_0) = P_0$. Since $A \cap B_0 \trianglelefteq C$, its image $P_0$ is normal in $\sigma(C) = P$ ([[grp.homs.image-of-normal-subgroup]], part 2). The correspondence along the surjection $\rho : L \to P$ ([[grp.homs.correspondence-for-surjections]], part 2), applied to $A_0 \le L_0 \le L$, now says: $L_0 \trianglelefteq L$, because $\rho(L_0) = P_0 \trianglelefteq P$, and
+
+  $$L/L_0 \cong P/P_0, \qquad \ell L_0 \mapsto \rho(\ell) P_0 .$$
+
+  *The body.* The map $\sigma : C \to P$ is a surjective homomorphism with kernel $A_0 \cap B$. The preimage of $P_0$ under it is $\sigma^{-1}(\sigma(A \cap B_0)) = (A \cap B_0)(A_0 \cap B) = (A_0 \cap B)(A \cap B_0) = K$ by [[grp.homs.image-preimage-formulas]], part 1, which gives the product with the kernel in either order; so no appeal to part 2 of the normality theorem is needed for the two orders to agree. As the preimage of a subgroup, $K$ is a subgroup of $C$ containing $\ker \sigma$ ([[grp.homs.preimage-of-subgroup]], part 1). Its image is $\sigma(\sigma^{-1}(P_0)) = P_0 \cap \operatorname{im}\sigma = P_0$ ([[grp.homs.image-preimage-formulas]], part 2). The correspondence along $\sigma$, applied to $\ker\sigma \le K \le C$, gives: $K \trianglelefteq C$ because $P_0 \trianglelefteq P$, and
+
+  $$C/K \cong P/P_0, \qquad xK \mapsto \sigma(x) P_0 .$$
+
+  *Together.* For $x \in C$, the first isomorphism sends $xK$ to $\sigma(x)P_0 = \rho(x)P_0$, and the inverse of the wing isomorphism sends this to $xL_0$. The composite $C/K \to L/L_0$, $xK \mapsto xL_0$, is an isomorphism ([[grp.homs.isomorphism-equivalence]]), which is statement 1; for $a \in A_0$, $\rho(ax) = \rho(x)$, so the inverse sends $axL_0$ to $xK$. The same argument in $B/B_0$, for the mirror configuration, gives statement 2, and statement 3 follows by composing as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 317
+  last: 336
+cited_uses:
+- atom: grp.homs.butterfly-normality
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.correspondence-for-surjections
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.image-preimage-formulas
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.isomorphism-equivalence
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+legacy_target: grp.homs.butterfly
+references:
+- grp.homs.butterfly-normality
+- grp.homs.canonical-projection
+- grp.homs.correspondence-for-surjections
+- grp.homs.image-of-normal-subgroup
+- grp.homs.image-preimage-formulas
+- grp.homs.isomorphism-equivalence
+- grp.homs.preimage-of-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
+    [[grp.homs.isomorphism-equivalence]].'
+  packaging:
+  - 'Direct: transport to a quotient and back.'

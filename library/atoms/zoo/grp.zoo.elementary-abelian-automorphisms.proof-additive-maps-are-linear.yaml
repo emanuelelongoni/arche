@@ -1,0 +1,34 @@
+id: grp.zoo.elementary-abelian-automorphisms.proof-additive-maps-are-linear
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that $\operatorname{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$.**
+
+  *Idea.* A map that respects addition respects repeated addition, which is all that scalar multiplication over $\mathbb{F}_p$ is.
+
+  Let $E = \mathbb{F}_p^n$ and let $f : E \to E$ be an automorphism of the group. Then $f(0) = 0$. For an integer $m \ge 0$, $f(m \cdot v) = m \cdot f(v)$, by induction on $m$: for $m = 0$ both sides are $0$, and $f((m+1) \cdot v) = f(m \cdot v + v) = f(m \cdot v) + f(v) = m \cdot f(v) + f(v) = (m + 1) \cdot f(v)$. Every scalar is the class of such an $m$, so $f$ is linear; it is bijective, so it is an invertible linear map. Conversely an invertible linear map is a bijection that respects addition, that is an automorphism. So $\operatorname{Aut}(E)$ is the group of invertible linear maps of $E$, under composition, and writing maps as matrices in the standard basis identifies it with $GL_n(\mathbb{F}_p)$.
+
+  For the order: a matrix is invertible exactly when its columns $c_1, \dots, c_n$ form an ordered basis of $E$, and by the first count in [[grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases]] with $k = n$ there are $\prod_{i=0}^{n-1} (p^n - p^i)$ of them; this agrees with [[grp.linear.order-of-gl]]. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 369
+  last: 380
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
+- atom: grp.zoo.elementary-abelian
+  citation: '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
+legacy_target: grp.zoo.elementary-abelian-automorphisms
+references:
+- grp.homs.automorphism-group
+- grp.linear.order-of-gl
+- grp.zoo.elementary-abelian
+- grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
+  packaging:
+  - Direct; induction on $m$ inside.

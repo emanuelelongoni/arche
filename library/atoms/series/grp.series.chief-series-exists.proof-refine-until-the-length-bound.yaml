@@ -1,0 +1,34 @@
+id: grp.series.chief-series-exists.proof-refine-until-the-length-bound
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of existence: refine until the length bound stops you.**
+
+  *Idea.* Each strict step of a series at least doubles the order, so a series without repeated terms cannot be long. A normal refinement of greatest length cannot be refined further.
+
+  *Part 1.* Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a normal series without repeated terms. Each index $[G_i : G_{i+1}]$ is at least $2$, and $|G|$ is the product of these $n$ indices (part 2 of [[grp.series.order-from-factors]]). So $|G| \ge 2^n$, that is, $n \le \log_2 |G|$.
+
+  *Part 2.* Let $\mathcal{S}$ be a normal series of $G$ without repeated terms. Consider all normal series of $G$ without repeated terms that refine $\mathcal{S}$. There is at least one, $\mathcal{S}$ itself, and by part 1 their lengths are bounded; choose one, $\mathcal{T}$, of greatest length. Suppose $\mathcal{T}$ had a proper refinement $\mathcal{T}'$ that is a normal series. Delete from $\mathcal{T}'$ every term equal to the term before it. The result $\mathcal{T}''$ is a normal series without repeated terms; every term of $\mathcal{T}$ is still a term of it, so it refines $\mathcal{T}$ and hence $\mathcal{S}$; and it has a term that is not a term of $\mathcal{T}$, so it is longer than $\mathcal{T}$. That contradicts the choice of $\mathcal{T}$. So $\mathcal{T}$ has no proper refinement that is a normal series: it is a chief series refining $\mathcal{S}$. For the last sentence, apply this to the series $G > 1$ if $G \ne 1$, and to the series of length $0$ if $G = 1$.
+
+  *Part 3.* Let $N \trianglelefteq G$. Delete the repeated terms from $G \ge N \ge 1$ and refine the result to a chief series by part 2; $N$ is a term of it. Let $H/K$ be a chief factor. Delete the repeated terms from $G \ge H > K \ge 1$ and refine to a chief series. Its terms are normal in $G$, and none lies strictly between $K$ and $H$; so $H$ and $K$ are consecutive terms and $H/K$ is a factor of it. $\blacksquare$
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 293
+  last: 306
+cited_uses:
+- atom: grp.series.order-from-factors
+  citation: '[[grp.series.order-from-factors]], [[grp.series.refinement]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.order-from-factors]], [[grp.series.refinement]].'
+legacy_target: grp.series.chief-series-exists
+references:
+- grp.series.order-from-factors
+- grp.series.refinement
+- tech.choose-an-extremal-object
+annotations:
+  uses_note:
+  - '[[grp.series.order-from-factors]], [[grp.series.refinement]].'
+  packaging:
+  - Direct for part 1; part 2 chooses an extremal object ([[tech.choose-an-extremal-object]]) and argues
+    by contradiction.

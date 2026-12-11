@@ -1,0 +1,67 @@
+id: grp.foundations.subgroup-lattice-of-cyclic.proof-containment-is-divisibility
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on the lattice: replace each exponent by its gcd with $n$.**
+
+  *Idea.* $g^a$ and $g^{\gcd(n, a)}$ generate the same subgroup, so it is enough to compare subgroups $\langle g^c \rangle$ with $c \mid n$. For those, containment is divisibility of exponents. Orders and the two indexings follow, and meets and joins are carried over from the divisors of $n$.
+
+  *Part 1.* Let $a' = \gcd(n, a)$ and $b' = \gcd(n, b)$, both positive divisors of $n$. By part 1 of [[grp.foundations.powers-of-a-power]], $\langle g^a \rangle = \langle g^{a'} \rangle$ and $\langle g^b \rangle = \langle g^{b'} \rangle$. So it is enough to show, for positive divisors $a', b'$ of $n$, that $\langle g^{a'} \rangle \subseteq \langle g^{b'} \rangle$ exactly when $b' \mid a'$.
+
+  If $a' = b't$, then $g^{a'} = (g^{b'})^t \in \langle g^{b'} \rangle$, and a subgroup containing $g^{a'}$ contains all its powers ([[grp.foundations.powers-form-a-subgroup]]), so $\langle g^{a'} \rangle \subseteq \langle g^{b'} \rangle$. Conversely, if $\langle g^{a'} \rangle \subseteq \langle g^{b'} \rangle$, then $g^{a'} = (g^{b'})^t = g^{b't}$ for some integer $t$, so $n$ divides $a' - b't$ ([[grp.foundations.distinct-powers]]), say $a' = b't + ns$. Since $b' \mid n$, $b'$ divides the right-hand side, so $b' \mid a'$.
+
+  *Part 2.* By [[grp.foundations.subgroups-of-cyclic]], $A = \langle g^{a'} \rangle$ and $B = \langle g^{b'} \rangle$ for positive divisors $a', b'$ of $n$, with $|A| = n/a'$ and $|B| = n/b'$. If $a' = b't$, then $n/b' = (n/a')\, t$, so $|A| \mid |B|$. Conversely, if $n/b' = (n/a')\, t$, multiplying both sides by $a'b'/n$ gives $a' = b't$. So $b' \mid a'$ exactly when $|A| \mid |B|$, and part 1 finishes.
+
+  *Part 3.* By [[grp.foundations.subgroups-of-cyclic]], $d \mapsto G_d$ is a bijection from $D(n)$ onto $\operatorname{Sub}(G)$, and by part 2, $d \mid d'$ exactly when $G_d \subseteq G_{d'}$. That is an order isomorphism ([[grp.foundations.order-isomorphism]]). For $c \in D(n)$, $\langle g^c \rangle$ has order $n/c$, so it is $G_{n/c}$; the map $c \mapsto n/c$ is a bijection of $D(n)$ onto itself that reverses divisibility ($c \mid c'$ exactly when $n/c' \mid n/c$, as in part 2). Composing, $c \mapsto \langle g^c \rangle$ is an order isomorphism onto $\operatorname{Sub}(G)$ with inclusion reversed.
+
+  *Part 4.* In $D(n)$ the meet of $d$ and $d'$ is $\gcd(d, d')$ and the join is $\operatorname{lcm}(d, d')$. Indeed $\gcd(d, d')$ divides $n$ and is a common divisor of $d$ and $d'$ that every common divisor divides; and $\operatorname{lcm}(d, d')$ divides $n$, because $n$ is a common multiple and every common multiple is a multiple of the lcm, and it divides every common multiple (part 4 of [[grp.foundations.lattice-of-z]]). In $\operatorname{Sub}(G)$ under inclusion the meet is $\cap$ and the join is $\vee$. An order isomorphism carries meets to meets and joins to joins ([[grp.foundations.order-isomorphism-preserves-bounds]]). Applied to $d \mapsto G_d$, this gives $G_d \cap G_{d'} = G_{\gcd(d, d')}$ and $G_d \vee G_{d'} = G_{\operatorname{lcm}(d, d')}$, which are the formulas for orders. Applied to $c \mapsto \langle g^c \rangle$, where inclusion is reversed so that meet and join exchange places, it gives $\langle g^{\gcd(a, b)} \rangle = \langle g^a \rangle \vee \langle g^b \rangle$ and $\langle g^{\operatorname{lcm}(a, b)} \rangle = \langle g^a \rangle \cap \langle g^b \rangle$ for $a, b \in D(n)$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 254
+  last: 271
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+- atom: grp.foundations.order-isomorphism
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+- atom: grp.foundations.order-isomorphism-preserves-bounds
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+- atom: grp.foundations.powers-form-a-subgroup
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+- atom: grp.foundations.powers-of-a-power
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+legacy_target: grp.foundations.subgroup-lattice-of-cyclic
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.lattice-of-z
+- grp.foundations.order-isomorphism
+- grp.foundations.order-isomorphism-preserves-bounds
+- grp.foundations.powers-form-a-subgroup
+- grp.foundations.powers-of-a-power
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  uses_note:
+  - '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
+    [[grp.foundations.lattice-of-z]].'
+  packaging:
+  - Direct.

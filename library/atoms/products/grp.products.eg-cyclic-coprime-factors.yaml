@@ -1,0 +1,20 @@
+id: grp.products.eg-cyclic-coprime-factors
+kind: example
+cluster: products
+status: draft
+body: '**Example (cyclic groups of order $mn$ with $m, n$ coprime).** Let $C_{mn} = \langle c \rangle$
+  with $\gcd(m, n) = 1$. The subgroups $H = \langle c^n \rangle$ and $K = \langle c^m \rangle$ have orders
+  $m$ and $n$. They are normal because $C_{mn}$ is abelian. Their orders are coprime and multiply to $mn$,
+  so by [[grp.products.coprime-normal-subgroups]] $C_{mn}$ is their internal direct product, and $C_{mn}
+  \cong C_m \times C_n$. For instance $C_6 = \langle c^3 \rangle \times \langle c^2 \rangle$ (orders $2$
+  and $3$), and $C_{12} = \langle c^4 \rangle \times \langle c^3 \rangle$ (orders $3$ and $4$). In the
+  additive group $\mathbb{Z}/12$ the second reads $\mathbb{Z}/12 = \langle 4 \rangle \oplus \langle 3
+  \rangle$: every residue is $4a + 3b$ for exactly one $a \in \lbrace 0, 1, 2 \rbrace$ and $b \in \lbrace
+  0, 1, 2, 3 \rbrace$. This is the Chinese remainder theorem seen from inside ([[grp.products.crt]]).'
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 394
+  last: 396
+references:
+- grp.products.coprime-normal-subgroups
+- grp.products.crt

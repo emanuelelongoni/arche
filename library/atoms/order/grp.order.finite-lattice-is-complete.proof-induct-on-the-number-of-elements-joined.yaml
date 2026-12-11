@@ -1,0 +1,29 @@
+id: grp.order.finite-lattice-is-complete.proof-induct-on-the-number-of-elements-joined
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof that finite lattices are complete.**
+
+  *Idea.* The infimum of $n + 1$ elements is the meet of the infimum of the first $n$ with the last. That reaches every non-empty finite subset; the empty subset is handled by the greatest element.
+
+  *Statement 1.* Induction on $n \ge 1$. For $n = 1$, $x_1$ is the infimum of $\lbrace x_1 \rbrace$: it is a lower bound, and every lower bound lies below $x_1$. Suppose $m = \bigwedge \lbrace x_1, \dots, x_n \rbrace$ exists, and let $m' = m \wedge x_{n+1}$, which exists by hypothesis. Then $m' \le m \le x_i$ for $i \le n$ and $m' \le x_{n+1}$, so $m'$ is a lower bound of $\lbrace x_1, \dots, x_{n+1} \rbrace$. If $t$ is a lower bound of this set, then $t$ is a lower bound of the first $n$, so $t \le m$; and $t \le x_{n+1}$; so $t \le m \wedge x_{n+1} = m'$. So $m'$ is the infimum. The statement for suprema is the dual.
+
+  *Statement 2.* Let $P$ be finite with greatest element $1$, and let every two elements have an infimum. Every non-empty subset of $P$ is finite, so it has an infimum by statement 1. The empty subset has infimum $1$: every element is a lower bound of $\varnothing$, and $1$ is the greatest element. So every subset has an infimum, and statement 1 of [[grp.order.complete-lattice]] makes $P$ a complete lattice. The second sentence is the dual.
+
+  *Statement 3.* Let $L$ be a non-empty finite lattice. By statement 1 for suprema, $L$ itself has a supremum $\bigvee L$. It is an upper bound of $L$ and an element of $L$, so it is the greatest element of $L$. Now statement 2 applies. $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 294
+  last: 307
+cited_uses:
+- atom: grp.order.complete-lattice
+  citation: '[[grp.order.complete-lattice]].'
+legacy_target: grp.order.finite-lattice-is-complete
+references:
+- grp.order.complete-lattice
+annotations:
+  uses_note:
+  - '[[grp.order.complete-lattice]].'
+  packaging:
+  - Induction on the number of elements of the subset.

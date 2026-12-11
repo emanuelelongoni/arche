@@ -1,0 +1,33 @@
+id: x.tech.bezout-on-exponents.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A complement compatible with a group action is wanted, so the natural move is to average a projection over the group, which means dividing by $3$. Over $\mathbb{Q}$ division by $3$ is available in the field itself; no element is raised to a power, and no order of an element or a group must be coprime to anything. Over $\mathbb{F}_3$ division by $3$ is impossible, and the question is whether something else replaces it.
+
+  **Answer.** (a) $W = \lbrace x : x_1 + x_2 + x_3 = 0 \rbrace$. (b) No.
+
+  (a) Let $s(x) = x_1 + x_2 + x_3$ and $\pi(x) = \frac{1}{3}(x + t \cdot x + t^2 \cdot x) = \frac{s(x)}{3}(1, 1, 1)$. It is linear, it commutes with $t$ (applying $t$ permutes the three terms), it maps $F^3$ onto $L$ and it is the identity on $L$. Its kernel $W$, the vectors with $s(x) = 0$, is invariant because $\pi$ commutes with $t$, and $x = \pi(x) + (x - \pi(x))$ with $x - \pi(x) \in W$ shows $F^3 = L \oplus W$, since $L \cap W = 0$ ($s(c, c, c) = 3c$).
+
+  (b) Over $\mathbb{F}_3$ let $D$ be the map $x \mapsto t \cdot x - x$. Then $D^2 x = t^2 \cdot x - 2 t \cdot x + x = t^2 \cdot x + t \cdot x + x = s(x)(1, 1, 1)$, since $-2 = 1$ in $\mathbb{F}_3$. Suppose $U$ is an invariant plane with $U \cap L = 0$. For $u \in U$, $D^2 u \in U \cap L = 0$, so $s(u) = 0$; so $U$ lies in the plane $s = 0$ and equals it. But that plane contains $(1, 1, 1)$, since $1 + 1 + 1 = 0$ in $\mathbb{F}_3$; so $U \cap L \ne 0$, a contradiction. A complement would be a plane, so none exists.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 437
+  last: 456
+solves: x.tech.bezout-on-exponents.10
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]] in (a). In (b) none from the registry: no averaging is done;
+    it computes $D^2$ for $D = t - 1$ and uses that $D^2$ maps every vector into $L$.'
+references:
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.maschke
+- grp.extensions.maschke-converse
+- tech.average-over-the-group
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]] in (a). In (b) none from the registry: no averaging is done; it computes
+    $D^2$ for $D = t - 1$ and uses that $D^2$ maps every vector into $L$.'
+  related_uses:
+  - '[[grp.extensions.maschke]] is the general theorem; [[grp.extensions.maschke-converse]] and [[grp.extensions.false-maschke-in-any-characteristic]]
+    are (b) in general and in the smallest case.'

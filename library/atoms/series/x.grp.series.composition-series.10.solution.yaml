@@ -1,0 +1,32 @@
+id: x.grp.series.composition-series.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $N \ne G$ because $[G:N] = p > 1$. Let $K$ be a normal subgroup with $N \le K \le G$. Then $[G:N] = [G:K]\,[K:N]$ ([[grp.cosets.index-multiplicative]]), so $[G:K]$ divides $p$ and is $1$ or $p$. If it is $1$ then $K = G$; if it is $p$ then $[K:N] = 1$ and $K = N$. So no normal subgroup lies strictly between $N$ and $G$.
+
+  (b) Let $A$ be finite abelian. Every subgroup is normal, so by [[grp.homs.maximal-normal-subgroup]] a subgroup $M$ is maximal normal exactly when $A/M$ is simple. $A/M$ is abelian, so by [[grp.homs.simple-abelian]] it is simple exactly when $|A/M| = [A:M]$ is prime.
+
+  (c) $G = A_5 \times C_2$ and $M = 1 \times C_2$. $M$ is normal and $G/M \cong A_5$, which is simple ([[grp.permutations.an-simple]]), so $M$ is maximal normal, of index $60$. (So is $1$ in $A_5$, of index $60$.) $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 680
+  last: 699
+solves: x.grp.series.composition-series.10
+techniques: []
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.prime-index-maximal
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian
+- grp.permutations.an-simple
+- grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. (a) compares indices; (b) and (c) apply the criterion "maximal normal exactly
+    when the quotient is simple".
+  related_uses:
+  - A subgroup of prime index is a maximal subgroup whether or not it is normal ([[grp.cosets.prime-index-maximal]]);
+    maximal normal subgroups of index not prime are exactly those whose quotient is a non-abelian simple
+    group, which is why [[grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup]] needs order
+    $60$.

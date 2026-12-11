@@ -1,0 +1,30 @@
+id: x.grp.classification.orders-16-to-31-and-counting.15.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) *Associativity.* The first coordinates add. For the second, bracketing on the left gives $w + w' + w'' + \beta(v, v') + \beta(v + v', v'')$, and on the right $w + w' + w'' + \beta(v', v'') + \beta(v, v' + v'')$. Expanding by bilinearity, both are $w + w' + w'' + \beta(v, v') + \beta(v, v'') + \beta(v', v'')$. *Identity:* $(0, 0)$, since $\beta(0, v) = \beta(v, 0) = 0$. *Inverses:* $(v, w)(v, w + \beta(v, v)) = (2v, 2w + 2\beta(v, v)) = (0, 0)$, and likewise in the other order. So $G(\beta)$ is a group with $2^r 2^s$ elements. *Centre:* $(0, w)(v, w') = (v, w + w')$ and $(v, w')(0, w) = (v, w' + w)$. *Orders:* $(v, w)^2 = (0, \beta(v, v))$, which is central of order dividing $2$, so $(v, w)^4 = (0, 0)$.
+
+  (b) *Order 8.* With $\beta = 0$ the group is $C_2^3$. With $r = 2$, $s = 1$ and $v = (v_1, v_2)$: $\beta(v, v') = v_1 v'_1$ gives $C_4 \times C_2$; $\beta(v, v') = v_1 v'_2$ gives $D_4$ (the elements $(e_1, 0)$ and $(e_2, 0)$ are involutions and their product $(e_1 + e_2, 1)$ squares to $(0, 1)$, so it has order $4$); $\beta(v, v') = v_1 v'_1 + v_1 v'_2 + v_2 v'_2$ gives $Q_8$ (the three elements $(v, 0)$ with $v \ne 0$ all square to $(0, 1)$, so $(0, 1)$ is the only involution, and a non-cyclic group of order $8$ with one involution is $Q_8$). $C_8$ never arises, by (a). So exactly four of the five groups of order $8$ arise. *Order 16.* By (a), no group with an element of order $8$ arises. The script runs through all $\beta$ with $r + s = 4$ and finds that the other eight groups of order $16$, those of exponent dividing $4$, all arise.
+
+  (c) A bilinear $\beta$ is fixed by the $r^2$ values $\beta(e_i, e_j) \in W$, each chosen freely, so there are $2^{r^2 s}$ of them. With $k = r + s$ fixed, $r^2 s$ is largest near $r = 2k/3$, $s = k/3$, where it is about $4k^3/27$. Many maps give the same group: changing bases of $V$ and of $W$, or adding to $\beta$ a map of the form $q(v + v') - q(v) - q(v')$ for a quadratic map $q : V \to W$ (which corresponds to the relabelling $(v, w) \mapsto (v, w + q(v))$), does not change the group. Restrict to maps with $\beta(e_i,e_j)=0$ for $i>j$. There are $2^{sr(r+1)/2}$ such maps. In each group mark the $r$ elements $(e_i,0)$ and the $s$ elements $(0,f_j)$ for the standard basis $f_j$ of $W$. Their squares determine the diagonal coefficients of $\beta$ and their commutators determine the strictly upper triangular coefficients, expressed in the marked $W$ basis. Thus an ordered tuple of these $k$ images under an isomorphism into a fixed group determines the map. There are at most $(2^k)^k=2^{k^2}$ possible tuples in a group of order $2^k$, so at least $2^{sr(r+1)/2-k^2}$ isomorphism types occur. Taking $r$ to be the nearest integer to $2k/3$ and $s=k-r$ gives a lower bound $2^{(2/27)k^3-O(k^2)}$. By contrast, the number of abelian groups of order $2^k$ is $1, 2, 3, 5, 7$ for $k = 1, \dots, 5$, while $\operatorname{gnu}(2^k)$ is $1, 2, 5, 14, 51$. The family $G(\beta)$ shows where the extra groups come from: a central subgroup $W$ with quotient $V$ elementary abelian, glued by a bilinear map, and the number of gluings grows like $2^{c k^3}$ while the abelian groups grow more slowly than any $c^k$ with $c>1$.
+
+  *What else a reader might find.* For an odd prime $p$ the same construction over $\mathbb{F}_p$ gives a group for every bilinear $\beta$, and by induction $(v, w)^k = (kv,\ kw + \tbinom{k}{2} \beta(v, v))$, so every element has order dividing $p$, as $p$ divides $\binom{p}{2}$: the exponent is $p$ when $r+s>0$, and $1$ when $r+s=0$. $H_3$ is the case $p = 3$, $r = 2$, $s = 1$, $\beta(v, v') = v_1 v'_2$. Over $\mathbb{F}_2$ the binomial coefficient $\binom{2}{2} = 1$ is not even, which is why exponent $4$ appears in (a).
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 809
+  last: 834
+solves: x.grp.classification.orders-16-to-31-and-counting.15
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.classification.eg-why-powers-of-two
+- grp.classification.order-27
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The product rule of $H_3$ in [[grp.classification.order-27]] is of this shape, and so is the normal
+    form in Proof A of that theorem. The growth rate is discussed in [[grp.classification.eg-why-powers-of-two]].

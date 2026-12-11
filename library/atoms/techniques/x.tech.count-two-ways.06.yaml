@@ -1,0 +1,23 @@
+id: x.tech.count-two-ways.06
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 6.** The following proof, that a group $G$ of order $12$ whose Sylow $3$-subgroups are not normal has a normal Sylow $2$-subgroup, has one step missing. Supply it.
+
+  1. By [[grp.sylow.counting]], $n_3 \equiv 1 \pmod 3$ and $n_3$ divides $4$, so $n_3$ is $1$ or $4$. A Sylow $3$-subgroup is normal exactly when $n_3 = 1$ ([[grp.sylow.normal-iff-unique]]), so here $n_3 = 4$.
+  2. (Missing.) $G$ has exactly $8$ elements of order $3$.
+  3. A Sylow $2$-subgroup $P$ has $4$ elements, and their orders divide $4$, so none of them has order $3$.
+  4. So $P$ lies inside the set of the $12 - 8 = 4$ elements of $G$ whose order is not $3$. Both have $4$ elements, so $P$ is that set.
+  5. Every Sylow $2$-subgroup is therefore the same set: $n_2 = 1$, and the Sylow $2$-subgroup is normal.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 341
+  last: 364
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references:
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique

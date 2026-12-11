@@ -1,0 +1,40 @@
+id: x.grp.actions.n-factorial.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $H$ have index $3$, and suppose $H$ is not normal. By [[grp.actions.index-three]], $G$ has a normal subgroup $K$ of index $2$. The quotient $G/K$ has two elements, so the square of each of its elements is the identity ([[grp.cosets.lagrange]] in $G/K$): $x^2K = (xK)^2 = K$, that is, $x^2 \in K$ for every $x \in G$. Every element of $G$ is such a square, so $G \subseteq K$, against $[G : K] = 2$. So $H$ is normal.
+
+  If $|G|$ is odd and $g \in G$, the order $m$ of $g$ divides $|G|$ and so is odd; then $x = g^{(m+1)/2}$ satisfies $x^2 = g^{m+1} = g$.
+
+  (b) False. $A_5$ has no subgroup of index $2$, $3$ or $4$ (Exercise 12(a)). The even permutations fixing $5$ form a subgroup $H$ of order $12$ and index $5$, and it is not normal: $(1\,2\,5) \in A_5$, and conjugating $(1\,2\,3) \in H$ by it gives $(2\,5\,3)$, which moves $5$.
+
+  Part (a) rests on [[grp.actions.index-three]], which used a property of $S_3$: the only possible image other than one of order $3$ is $S_3$ itself, and $S_3$ has a subgroup of index $2$. For index $5$ the image can be $A_5$, which has no subgroup of index $2$ to pull back.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 767
+  last: 789
+solves: x.grp.actions.n-factorial.15
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group
+    $G/K$ of order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group
+    $G/K$ of order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
+references:
+- grp.actions.false-index-three-is-normal-in-an-infinite-group
+- grp.actions.index-three
+- grp.actions.smallest-prime-index
+- grp.cosets.lagrange
+- tech.act-on-cosets
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group $G/K$
+    of order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
+  related_uses:
+  - By its last part, (a) contains the case $p = 3$ of [[grp.actions.smallest-prime-index]], and it extends
+    that case to infinite groups in which every element is a square. The false statement [[grp.actions.false-index-three-is-normal-in-an-infinite-group]]
+    shows that the hypothesis of (a) cannot be dropped, and Exercise 16 shows that it cannot be replaced
+    by "no element of order $2$".

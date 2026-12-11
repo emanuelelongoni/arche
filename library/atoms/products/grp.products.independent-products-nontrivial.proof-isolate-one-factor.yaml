@@ -1,0 +1,25 @@
+id: grp.products.independent-products-nontrivial.proof-isolate-one-factor
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that non-trivial pieces never cancel.**
+
+  *Idea.* If the product were $e$, the first factor would equal the inverse of the rest, which lies in the join of the other members.
+
+  Suppose $h_1 h_2 \cdots h_m = e$. If $m = 1$ this says $h_1 = e$, which is excluded. If $m \ge 2$, then $h_1 = (h_2 \cdots h_m)^{-1}$. Each $h_t$ with $t \ge 2$ lies in $H_{i_t}$ with $i_t \ne i_1$, so it lies in the join $\widehat{H}_{i_1}$ of the members other than $H_{i_1}$; that join is a subgroup, so it contains $h_2 \cdots h_m$ and its inverse. Hence $h_1 \in H_{i_1} \cap \widehat{H}_{i_1}$, which is $\lbrace e \rbrace$ by independence. This contradicts $h_1 \ne e$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 314
+  last: 323
+cited_uses:
+- atom: grp.products.independent-family
+  citation: '[[grp.products.independent-family]].'
+legacy_target: grp.products.independent-products-nontrivial
+references:
+- grp.products.independent-family
+annotations:
+  uses_note:
+  - '[[grp.products.independent-family]].'
+  packaging:
+  - Contradiction.

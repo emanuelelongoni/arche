@@ -1,0 +1,57 @@
+id: x.grp.pgroups.extraspecial.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $z$ generate $Z$, let $V = G/Z$, and let $f$ and $q$ be the commutator form and the $p$-th power map.
+
+  (a) Since $p$ is odd, $x \mapsto x^p$ is a homomorphism $G \to Z$ ([[grp.pgroups.p-th-power-map-class-two]]). It is not trivial, as the exponent is $p^2$, and $Z$ has order $p$; so it is onto and its kernel $K$ has index $p$. $Z \le K$ because $z^p = e$. In $V$, $K/Z = \ker q$, a hyperplane.
+
+  Since $v \mapsto f(v, \cdot)$ is a bijection from $V$ onto the linear maps $V \to \mathbb{F}_p$ (injective by non-degeneracy, and the two spaces have the same dimension), there is exactly one $\omega \in V$ with $q(v) = f(\omega, v)$ for all $v$. It is not $0$, as $q \ne 0$. So $\ker q = \omega^\perp$, and $\omega \in \omega^\perp$ because $f(\omega, \omega) = 0$.
+
+  An element $k \in K$ is central in $K$ exactly when $\bar k$ is orthogonal to $K/Z = \omega^\perp$, that is, $\bar k \in (\omega^\perp)^\perp$. This subspace contains $\omega$ and has dimension $2n - (2n - 1) = 1$ (part 2 of [[grp.pgroups.extraspecial-classes]]), so it is $\langle \omega \rangle$, which lies in $K/Z$. Hence $Z(K)$ is the preimage of $\langle \omega \rangle$: it has order $p^2$, it is abelian, and it lies in $K$, so all its elements have $p$-th power $e$. So $Z(K)$ is elementary abelian of order $p^2$. Choose $w \in K$ with $\bar w = \omega$; then $w$ has order $p$ and $Z(K) = Z \times \langle w \rangle$.
+
+  (b) For $n = 1$, $K$ has order $p^2$ and $K = Z(K) \cong C_p \times C_p$.
+
+  Let $n \ge 2$. Choose a subspace $U$ of $\omega^\perp$ with $\omega^\perp = \langle \omega \rangle \oplus U$, so $\dim U = 2n - 2$, and let $E$ be the preimage of $U$ in $G$; then $Z \le E \le K$ and $|E| = p^{2n-1}$. If $w^k \in E$, then $k\omega \in U \cap \langle \omega \rangle = 0$, so $p \mid k$ and $w^k = e$: $E \cap \langle w \rangle = \lbrace e \rbrace$. So $E\langle w \rangle$ has order $p^{2n} = |K|$ and is $K$; and $w$ is central in $K$. So $K = E \times \langle w \rangle$ ([[grp.products.internal-direct-product]]).
+
+  $E$ is extraspecial. The centre of a direct product is the product of the centres, so $|Z(K)| = |Z(E)| \cdot p$ and $|Z(E)| = p$; as $Z \le E$ is central, $Z(E) = Z$. $E$ has order $p^{2n-1} \ge p^3 > p$, so it is not abelian, and $\lbrace e \rbrace \ne E' \le G' = Z$ gives $E' = Z$. All $p$-th powers in $E \le K$ are trivial, so $\Phi(E) = E^p E' = Z$. So $E$ is extraspecial of order $p^{1 + 2(n-1)}$, and it has exponent $p$.
+
+  (c) For $n = 1$: take $y = w \in K \setminus Z$ and any $x \notin K$; they do not commute (otherwise $G = \langle x, y \rangle Z$ would be abelian), and after replacing $y$ by a power, $[x, y] = z$; $x$ has order $p^2$ and $y$ has order $p$.
+
+  For $n \ge 2$: let $x_2, y_2, \dots, x_n, y_n$ be a symplectic family of $E$ for $z$; all have order $p$. Their images span $U$, and $f$ is non-degenerate on $U$ (it is the form of the extraspecial group $E$). The subspace $U^\perp$ has dimension $2$, contains $\omega$ (as $U \subseteq \omega^\perp$), and meets $U$ in $0$; so $V = U \oplus U^\perp$ and $f$ is non-degenerate on the plane $U^\perp$. Choose $\eta \in U^\perp$ with $f(\eta, \omega) = 1$, and $x_1 \in G$ with $\bar x_1 = \eta$; put $y_1 = w$. Then $[x_1, y_1] = z$, both commute with $x_2, \dots, y_n$ (as $\eta, \omega \in U^\perp$), so $x_1, y_1, \dots, x_n, y_n$ is a symplectic family of $G$. Finally $q(\eta) = f(\omega, \eta) = -1 \ne 0$, so $x_1$ has order $p^2$, and $y_1 = w$ and all the others have order $p$. (Replacing $x_1$ by $x_1^{-1}$ and $y_1$ by $y_1^{-1}$ gives the data $(1, 0), (0, 0), \dots, (0, 0)$ of the proof of the classification.)
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 988
+  last: 1023
+solves: x.grp.pgroups.extraspecial.14
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.turn-the-commutator-into-a-form]] and [[tech.do-linear-algebra-over-fp]]: the homomorphism
+    $x \mapsto x^p$ is a linear functional, it is represented by a vector through the form, and the centre
+    of $K$ is an orthogonal complement; [[tech.compute-with-central-commutators]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.turn-the-commutator-into-a-form]] and [[tech.do-linear-algebra-over-fp]]: the homomorphism
+    $x \mapsto x^p$ is a linear functional, it is represented by a vector through the form, and the centre
+    of $K$ is an orthogonal complement; [[tech.compute-with-central-commutators]].'
+- atom: tech.turn-the-commutator-into-a-form
+  citation: '[[tech.turn-the-commutator-into-a-form]] and [[tech.do-linear-algebra-over-fp]]: the homomorphism
+    $x \mapsto x^p$ is a linear functional, it is represented by a vector through the form, and the centre
+    of $K$ is an orthogonal complement; [[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.extraspecial-classes
+- grp.pgroups.modular-group-properties
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.p-th-power-map-class-two
+- grp.products.internal-direct-product
+- tech.compute-with-central-commutators
+- tech.do-linear-algebra-over-fp
+- tech.turn-the-commutator-into-a-form
+annotations:
+  technique_note:
+  - '[[tech.turn-the-commutator-into-a-form]] and [[tech.do-linear-algebra-over-fp]]: the homomorphism
+    $x \mapsto x^p$ is a linear functional, it is represented by a vector through the form, and the centre
+    of $K$ is an orthogonal complement; [[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.pgroups.omega-of-order-p-cubed]], the case $n = 1$; [[grp.pgroups.modular-group-properties]],
+    where the elements with $x^p = e$ of another family of groups form $C_p \times C_p$.'

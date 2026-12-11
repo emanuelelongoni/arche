@@ -1,0 +1,15 @@
+id: grp.actions.false-any-sum-of-divisors-is-a-class-equation.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $4 = 1 + 1 + 2$. A group of order $4$ with this class equation would have a centre of $2$ elements (the classes of size $1$), so a quotient $G/Z(G)$ of order $2$, which is cyclic; then $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]) and all its classes would have one element. Likewise $6 = 1 + 1 + 2 + 2$ fails: the centre would have index $3$, and a group of order $3$ is cyclic.
+
+  *Where the argument fails.* A class equation carries more structure than divisibility. The number of $1$s is $|Z(G)|$, which is a subgroup of every centraliser, so it divides every $|C_G(x)|$; every class size divides $[G : Z(G)]$; and $[G:Z(G)]$ is never prime.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 522
+  last: 530
+refutes: grp.actions.false-any-sum-of-divisors-is-a-class-equation
+references:
+- grp.cosets.quotient-by-centre-cyclic

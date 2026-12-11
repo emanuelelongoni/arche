@@ -1,0 +1,39 @@
+id: x.grp.linear.gl-and-sl.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) The map $A \mapsto |\det A|$ from $GL_n(\mathbb{R})$ to the group of positive reals under multiplication is a homomorphism, since $|\det(AB)| = |\det A|\,|\det B|$. Its kernel is the set of matrices with $|\det A| = 1$, that is $\det A = \pm 1$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]).
+
+  (b) The map sending $A$ to the sign of $\det A$, in the group $\lbrace 1, -1 \rbrace$, is a homomorphism because the sign of a product of non-zero reals is the product of the signs. It is surjective, since $\mathrm{diag}(-1, 1, \dots, 1)$ has determinant $-1$, and its kernel is the set of matrices with positive determinant. So that set is a normal subgroup, and by the first isomorphism theorem its index is $2$.
+
+  (c) Let $h = \mathrm{diag}(1/2, 2) \in SL_2(\mathbb{R})$. By the conjugation formula of [[grp.linear.unitriangular-normal-in-triangular]] with $a = 1/2$, $d = 2$, $x = 1$,
+
+  $$h\, E_{12}(1)\, h^{-1} = E_{12}\!\left(\tfrac{1/2}{2}\right) = \begin{pmatrix} 1 & 1/4 \\ 0 & 1 \end{pmatrix},$$
+
+  which is not an integer matrix. So a conjugate of an element of $SL_2(\mathbb{Z})$ by an element of $SL_2(\mathbb{R})$ leaves $SL_2(\mathbb{Z})$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 514
+  last: 541
+solves: x.grp.linear.gl-and-sl.05
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]].'
+references:
+- grp.homs.kernel-normal
+- grp.linear.false-triangular-normal-in-gl
+- grp.linear.sl-normal-in-gl
+- grp.linear.unitriangular-normal-in-triangular
+- grp.permutations.alternating-group
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - The same move proves [[grp.linear.sl-normal-in-gl]] and, with the sign of a permutation in place of
+    the determinant, that $A_n$ is normal in $S_n$ ([[grp.permutations.alternating-group]]). Part (c),
+    like [[grp.linear.false-triangular-normal-in-gl]], refutes normality with a single conjugate that
+    leaves the subgroup.

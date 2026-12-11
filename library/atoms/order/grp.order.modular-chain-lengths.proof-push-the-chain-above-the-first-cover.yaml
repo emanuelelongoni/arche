@@ -1,0 +1,34 @@
+id: grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statements 1 and 2: push any chain above the first cover.**
+
+  *Idea.* Join every element of a chain with the first step $x_1$ of a maximal chain. The chain lands in $[x_1, b]$, where induction applies, and by cancellation at most one step of it collapses.
+
+  For $n \ge 0$ let $Q(n)$ be: for all $a \le b$, if there is a maximal chain from $a$ to $b$ of length $n$, then every finite chain in $[a, b]$ has at most $n + 1$ elements. $Q(0)$ holds since then $[a, b] = \lbrace a \rbrace$.
+
+  Let $n \ge 1$, assume $Q(n - 1)$, let $a = x_0 \lessdot x_1 \lessdot \cdots \lessdot x_n = b$, and let $c_0 < c_1 < \cdots < c_k$ be a chain in $[a, b]$. Each $c_j \vee x_1$ lies in $[x_1, b]$, and $c_0 \vee x_1 \le c_1 \vee x_1 \le \cdots \le c_k \vee x_1$.
+
+  Suppose $c_{i - 1} \vee x_1 = c_i \vee x_1$ for some $i$. Since $c_{i - 1} < c_i$, the cancellation of the pentagon criterion ([[grp.order.pentagon-criterion]], statement 2) says that $c_{i - 1} \wedge x_1 \ne c_i \wedge x_1$. Both lie in $[a, x_1] = \lbrace a, x_1 \rbrace$, as $a \le c_j$ and $a \le x_1$, and the first lies below the second; so $c_{i - 1} \wedge x_1 = a$ and $c_i \wedge x_1 = x_1$, that is, $x_1 \not\le c_{i - 1}$ and $x_1 \le c_i$. If this happened for two indices $i < j$, then $x_1 \le c_i \le c_{j - 1}$, against $x_1 \not\le c_{j - 1}$. So at most one of the $k$ steps collapses, and the elements $c_j \vee x_1$ take at least $k$ distinct values. These form a chain in $[x_1, b]$, and $x_1 \lessdot \cdots \lessdot x_n$ is a maximal chain from $x_1$ to $b$ of length $n - 1$, so by $Q(n - 1)$ there are at most $n$ of them: $k \le n$, and the chain $c_0 < \cdots < c_k$ has at most $n + 1$ elements.
+
+  So every finite chain in $[a, b]$ has at most $n + 1$ elements, and therefore every chain does, since a chain with more than $n + 1$ elements contains a finite chain with $n + 2$. This is statement 2's first sentence. Now let $C$ be a chain in $[a, b]$ maximal among chains in $[a, b]$. It is finite, so by the preliminary facts of Proof A it is a maximal chain from $a$ to $b$, of some length $m \le n$. Applying $Q(m)$ to $C$, the chain $x_0 < \cdots < x_n$ has at most $m + 1$ elements, so $n \le m$. Hence $m = n$, which is the rest of statement 2. Statement 1 follows: two finite maximal chains from $a$ to $b$ both have the length of the first. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 459
+  last: 474
+cited_uses:
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].'
+- atom: grp.order.pentagon-criterion
+  citation: '[[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.modular-chain-lengths
+references:
+- grp.order.chains-and-antichains
+- grp.order.pentagon-criterion
+annotations:
+  uses_note:
+  - '[[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].'
+  packaging:
+  - Induction on $n$; the conclusion about maximal chains by applying the bound in both directions.

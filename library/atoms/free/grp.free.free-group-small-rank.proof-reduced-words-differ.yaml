@@ -1,0 +1,41 @@
+id: grp.free.free-group-small-rank.proof-reduced-words-differ
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on few symbols: compare reduced words.**
+
+  *Idea.* Two elements of $F(X)$ are equal exactly when their reduced words are the same word, so it is enough to write the reduced words down and compare their letters, or their lengths.
+
+  *Statement 1.* With no symbols there are no letters, and the only word is $\epsilon$.
+
+  *Statement 2.* A reduced word in the one symbol $x$ cannot have $x$ next to $x^{-1}$, so all its letters are equal: it is $x^n$ for some $n \ge 0$ or $x^{-n}$ for some $n > 0$. These words are all different. The product $x^m \ast x^n$ is $x^{m + n}$: if $m$ and $n$ have the same sign (or one is $0$), the concatenation is already reduced; if not, deleting the $\min(\lvert m \rvert, \lvert n \rvert)$ inverse pairs at the junction leaves $x^{m + n}$. So $n \mapsto x^n$ is a bijective homomorphism $\mathbb{Z} \to F(x)$.
+
+  *Statement 3.* A power $x^n$ commutes with $x$. Conversely let $w \ne \epsilon$ be a reduced word with $w \ast x = x \ast w$, and let $n = \ell(w)$. By statement 2 of [[grp.free.reduced-words-form-a-group]], $x \ast w$ is the word $xw$ of length $n + 1$ if $w$ does not begin with $x^{-1}$. If $w = x^{-1} w'$, then $xw = x\, x^{-1} w'$, and deleting the inverse pair at the front leaves $w'$, which is reduced because it is a final segment of the reduced word $w$; so $x \ast w = \rho(xw) = w'$, the word $w$ with its first letter deleted, of length $n - 1$. Likewise $w \ast x$ has length $n + 1$ or $n - 1$ according as $w$ does not or does end with $x^{-1}$. Equal elements are equal words, so have equal lengths. Three cases.
+
+  - *$w$ neither begins nor ends with $x^{-1}$.* Then $xw = wx$ as words. Reading them letter by letter, with $w = w_1 \cdots w_n$: the first letters give $x = w_1$, and the $(k + 1)$-th letters give $w_k = w_{k+1}$ for $1 \le k < n$. So every letter of $w$ is $x$, and $w = x^n$.
+  - *$w$ both begins and ends with $x^{-1}$.* Then $w^{-1}$ begins and ends with $x$, so neither with $x^{-1}$, and $w^{-1}$ commutes with $x$ (invert both sides of $wx = xw$ to get $x^{-1} w^{-1} = w^{-1} x^{-1}$, then multiply by $x$ on the left and on the right). By the first case $w^{-1} = x^m$, so $w = x^{-m}$.
+  - *$w$ does exactly one of the two.* Then one of $x \ast w$ and $w \ast x$ has length $n + 1$ and the other $n - 1$, which is impossible.
+
+  *Statement 4.* Let $x \ne y$ in $X$. The words $xy$ and $yx$ are reduced and different, and by statement 2 of [[grp.free.reduced-words-form-a-group]] they are the products $x \ast y$ and $y \ast x$; so $F(X)$ is not abelian. If $w$ is in the centre ([[grp.cosets.centre]]), it commutes with $x$ and with $y$, so by statement 3 $w = x^m = y^n$ for some integers $m$, $n$. If $w \ne \epsilon$ then $m \ne 0$ and $n \ne 0$, and the reduced words $x^m$ and $y^n$ differ in their first letter. So $w = \epsilon$. $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 322
+  last: 341
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$
+    are reduced words, compared letter by letter.'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$
+    are reduced words, compared letter by letter.'
+legacy_target: grp.free.free-group-small-rank
+references:
+- grp.cosets.centre
+- grp.free.reduced-words-form-a-group
+annotations:
+  uses_note:
+  - '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$ are reduced
+    words, compared letter by letter.'
+  packaging:
+  - Direct, with a case split on the first and last letters in statement 3.

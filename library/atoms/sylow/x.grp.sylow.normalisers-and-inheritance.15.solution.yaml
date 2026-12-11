@@ -1,0 +1,43 @@
+id: x.grp.sylow.normalisers-and-inheritance.15.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  *The image of $N_G(P)$ normalises $PN/N$.* If $g \in N_G(P)$, then $g PN g^{-1} = (gPg^{-1})(gNg^{-1}) = PN$, so $gN$ normalises $PN/N$. Every element of $N$ maps to the identity of $G/N$. So every coset $gN$ with $g \in N_G(P) N$ normalises $PN/N$. ($N_G(P) N$ is a subgroup because $N$ is normal.)
+
+  *Nothing else does.* Let $gN$ normalise $PN/N$. Then $(gPNg^{-1})/N = PN/N$, and since subgroups of $G/N$ correspond to subgroups of $G$ containing $N$ ([[grp.homs.correspondence]]), $g PN g^{-1} = PN$: $g \in N_G(PN)$. Now $PN$ is normal in $L = N_G(PN)$, and $P$ is a Sylow $p$-subgroup of $PN$, since it has the full $p$-power order of $|G|$ and so of $|PN|$. The Frattini argument ([[grp.sylow.frattini-argument]]) in $L$ gives $L = PN \, N_L(P)$. Since $N_L(P) \le N_G(P)$ and $P \le N_G(P)$,
+
+  $$L = PN \, N_L(P) = N P \, N_L(P) \subseteq N \, N_G(P) .$$
+
+  So $g \in N \, N_G(P) = N_G(P) N$, and $gN$ lies in its image.
+
+  *The count.* By the counting theorem in $G/N$, with the Sylow subgroup $PN/N$ from [[grp.sylow.sylow-of-quotient]] (a),
+
+  $$n_p(G/N) = [G/N : N_G(P)N/N] = [G : N_G(P) N] .$$
+
+  The step from the first index to the second is the correspondence, which preserves indices.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 867
+  last: 896
+solves: x.grp.sylow.normalisers-and-inheritance.15
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.frattini-argument]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.sylow.frattini-argument
+- grp.sylow.normaliser-self-normalising
+- grp.sylow.sylow-of-quotient
+- tech.frattini-argument
+- tech.lift-from-a-quotient
+- x.grp.sylow.normalisers-and-inheritance.08
+- x.grp.sylow.normalisers-and-inheritance.19
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The formula gives [[x.grp.sylow.normalisers-and-inheritance.08]] and [[x.grp.sylow.normalisers-and-inheritance.19]];
+    the Frattini argument inside the normaliser of a normal subgroup is also Proof B of [[grp.sylow.normaliser-self-normalising]].

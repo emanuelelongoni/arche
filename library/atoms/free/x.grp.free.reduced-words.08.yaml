@@ -1,0 +1,23 @@
+id: x.grp.free.reduced-words.08
+kind: problem
+cluster: free
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims to prove that a word cannot reduce to two different reduced words. Exactly one step is wrong. Which, and why?
+
+  1. We use induction on $\ell(w)$. Let $\mu_1 \le w$ and $\mu_2 \le w$ be reduced.
+  2. If $w$ is reduced, then $\mu_1 = w = \mu_2$.
+  3. Otherwise the two removal sequences have first steps $w \to w_1$ and $w \to w_2$, deleting inverse pairs $P_1$ and $P_2$ of $w$, with $\mu_1 \le w_1$ and $\mu_2 \le w_2$.
+  4. If $P_1$ and $P_2$ are in the same places, then $w_1 = w_2$, and the induction hypothesis for $w_1$ gives $\mu_1 = \mu_2$.
+  5. Otherwise the pair $P_1$ is still a subword of $w_2$, in the places it had in $w$ less any shift caused by deleting $P_2$, and likewise $P_2$ is still a subword of $w_1$.
+  6. Deleting $P_1$ from $w_2$ and $P_2$ from $w_1$ gives the same word $w_{12}$: $w$ with the letters of both pairs deleted.
+  7. Let $t$ be a reduced word below $w_{12}$. Then $t \le w_1$ and $\mu_1 \le w_1$, so $t = \mu_1$ by the induction hypothesis; likewise $t = \mu_2$. So $\mu_1 = \mu_2$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 689
+  last: 712
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

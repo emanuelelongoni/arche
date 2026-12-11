@@ -1,0 +1,29 @@
+id: x.grp.zoo.cyclic-groups-and-integers.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** False.
+
+  Suppose $(a, b)$ generated $\mathbb{Z} \times \mathbb{Z}$. Then $(1, 0) = k(a, b)$ and $(0, 1) = l(a, b)$ for some integers $k, l$. From the first, $ka = 1$ and $kb = 0$; since $k \ne 0$ (as $ka = 1$), $b = 0$. Then the second gives $lb = 1$ with $b = 0$, which is impossible. So no element generates.
+
+  So $\mathbb{Z} \times \mathbb{Z}$ is not cyclic. In particular it is an infinite abelian group that is not isomorphic to $\mathbb{Z}$, since by [[grp.foundations.cyclic-classification]] the infinite cyclic groups are exactly the groups isomorphic to $\mathbb{Z}$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 812
+  last: 829
+solves: x.grp.zoo.cyclic-groups-and-integers.14
+techniques: []
+references:
+- grp.abelian.rank-well-defined
+- grp.foundations.cyclic-classification
+- grp.zoo.cn-quotients
+annotations:
+  technique_note:
+  - None from the registry. The solution writes two elements as multiples of a supposed generator and
+    compares coordinates.
+  related_uses:
+  - 'That $\mathbb{Z}^r \cong \mathbb{Z}^s$ only when $r = s$ is [[grp.abelian.rank-well-defined]]; a
+    quotient argument does the same: $(\mathbb{Z} \times \mathbb{Z})/(2\mathbb{Z} \times 2\mathbb{Z})$
+    is $\mathbb{Z}/2 \times \mathbb{Z}/2$, not cyclic, while every quotient of a cyclic group is cyclic
+    ([[grp.zoo.cn-quotients]]).'

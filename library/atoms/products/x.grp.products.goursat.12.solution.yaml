@@ -1,0 +1,43 @@
+id: x.grp.products.goursat.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $S_3 \times S_3$ has $10$ normal subgroups: the nine products $M \times N$ with $M, N \in \lbrace 1, A_3, S_3 \rbrace$, and the subgroup $E$ of pairs of equal sign, of order $18$. $A_5 \times A_5$ has $4$: $1$, $A_5 \times 1$, $1 \times A_5$ and $A_5 \times A_5$.
+
+  *$S_3 \times S_3$.* Let $L$ be normal, with quintuple $(A, A_0, B, B_0, \theta)$ ([[grp.products.goursat]]). $A = p_1(L)$ is normal in $S_3$, as the image of a normal subgroup under a surjective homomorphism ([[grp.homs.image-of-normal-subgroup]]); and $A_0$ is normal in $S_3$, since $(g, e)(x, e)(g, e)^{-1} = (g x g^{-1}, e) \in L$ for $x \in A_0$. So $A$, $A_0$ and likewise $B$, $B_0$ lie in $\lbrace 1, A_3, S_3 \rbrace$ ([[grp.zoo.s3]]). The possible quotients $A/A_0$ are trivial, $S_3/A_3$ of order $2$, $A_3/1 \cong C_3$ and $S_3/1$.
+
+  - Trivial quotient: $L = A \times B$ with $A, B \in \lbrace 1, A_3, S_3 \rbrace$, nine subgroups, all normal as products of normal subgroups.
+  - Quotient $C_3$ or $S_3$: then $A_0 = B_0 = 1$, so $L$ meets both factors only in the identity, and by part 1 of the proposition on normal subgroups that meet both factors only in the identity (in Statements) $L \le Z(S_3 \times S_3) = 1$, which contradicts $|L| = |A| > 1$. No subgroups.
+  - Quotient of order $2$: $A = B = S_3$, $A_0 = B_0 = A_3$, and $\theta$ is the only isomorphism between groups of order $2$. This is $E$, which is normal as the kernel of $(g, h) \mapsto \operatorname{sgn}(g)\operatorname{sgn}(h)$ ([[grp.permutations.sign]]).
+
+  *$A_5 \times A_5$.* $A_5$ is simple and non-abelian ([[grp.permutations.a5-simple]]), so part 2 of the proposition on normal subgroups that meet both factors only in the identity gives the four subgroups.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 769
+  last: 790
+solves: x.grp.products.goursat.12
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]; [[tech.trap-a-commutator-in-two-normal-subgroups]], through
+    the proposition.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.project-onto-a-factor]]; [[tech.trap-a-commutator-in-two-normal-subgroups]], through
+    the proposition.'
+references:
+- grp.homs.image-of-normal-subgroup
+- grp.permutations.a5-simple
+- grp.permutations.sign
+- grp.products.aut-of-power
+- grp.products.false-normal-subgroups-are-products
+- grp.products.goursat
+- grp.series.minimal-normal-subgroup
+- grp.zoo.s3
+- tech.project-onto-a-factor
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]; [[tech.trap-a-commutator-in-two-normal-subgroups]], through the proposition.'
+  related_uses:
+  - '[[grp.products.false-normal-subgroups-are-products]]; [[grp.series.minimal-normal-subgroup]], where
+    the minimal normal subgroups of a product of simple groups are found the same way; [[grp.products.aut-of-power]].'

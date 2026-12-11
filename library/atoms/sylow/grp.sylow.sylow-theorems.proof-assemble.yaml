@@ -1,0 +1,64 @@
+id: grp.sylow.sylow-theorems.proof-assemble
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the collected statement.**
+
+  *Idea.* Each part has been proved above; this unit only says where.
+
+  Throughout, conjugacy, containment, the counting theorem and the full order are taken with their Proofs A, none of which uses the existence theorem of the previous lesson; their Proofs B of conjugacy and of the full order do use it, and are not needed here.
+
+  *Part 1.* By (F1) there is a Sylow $p$-subgroup, and by Proof A of [[grp.sylow.maximal-has-full-order]] it has order $p^n$. That is the fourth proof of existence, [[grp.sylow.existence.proof-maximal-subgroup-index]], and it does not use the existence theorem of the previous lesson. A subgroup of order $p^n$ is a Sylow $p$-subgroup by (F3), and a Sylow $p$-subgroup has order $p^n$ by [[grp.sylow.maximal-has-full-order]].
+
+  *Part 2.* Conjugacy is [[grp.sylow.conjugacy]]. A conjugate of a Sylow $p$-subgroup is one by (F2), so $\operatorname{Syl}_p(G)$ is exactly one orbit of $G$ under conjugation, one conjugacy class of subgroups. Containment is (F1) and [[grp.sylow.containment]].
+
+  *Part 3* is [[grp.sylow.counting]].
+
+  *Part 4* is [[grp.sylow.normal-iff-unique]].
+
+  If $n = 0$ all four parts hold with $\operatorname{Syl}_p(G) = \lbrace \lbrace e \rbrace \rbrace$: the only $p$-subgroup is trivial, it is normal, $n_p = 1$, and $1$ divides $m$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 410
+  last: 429
+cited_uses:
+- atom: grp.sylow.conjugacy
+  citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+- atom: grp.sylow.containment
+  citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+- atom: grp.sylow.counting
+  citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+- atom: grp.sylow.existence.proof-maximal-subgroup-index
+  citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+- atom: grp.sylow.maximal-has-full-order
+  citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+- atom: grp.sylow.normal-iff-unique
+  citation: (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+legacy_target: grp.sylow.sylow-theorems
+references:
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.counting
+- grp.sylow.existence.proof-maximal-subgroup-index
+- grp.sylow.maximal-has-full-order
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+    Not the existence theorem of the previous lesson.
+  packaging:
+  - Direct; an assembly.

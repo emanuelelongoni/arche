@@ -1,0 +1,14 @@
+id: grp.order.false-order-of-a-coset.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $G = H = C_2$: the single coset $H$ contains the identity, of order $1$, and the other element, of order $2$. A witness in which the coset is a proper one: in $\mathbb{Z}/4$, the coset $\lbrace 0, 2 \rbrace$ of the subgroup $\lbrace 0, 2 \rbrace$ contains elements of orders $1$ and $2$.
+
+  *Where the argument fails.* Nothing makes $|g| = |gh|$ for $h \in H$. For normal $H$, what is defined is the least $k \ge 1$ with $g^k \in H$, which is the order of $gH$ in $G/H$ (see the example on orders in quotients). For $H$ not normal even this depends on the representative: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ gives $k = 2$ for $(1\,3)$, since $(1\,3)^2 = e$, and $k = 3$ for $(1\,2\,3)$, since $(1\,2\,3)$ and $(1\,2\,3)^2 = (1\,3\,2)$ lie outside $H$ and $(1\,2\,3)^3 = e$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 405
+  last: 413
+refutes: grp.order.false-order-of-a-coset
+references: []

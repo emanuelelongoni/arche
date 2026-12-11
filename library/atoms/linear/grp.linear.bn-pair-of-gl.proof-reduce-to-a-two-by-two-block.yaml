@@ -1,0 +1,75 @@
+id: grp.linear.bn-pair-of-gl.proof-reduce-to-a-two-by-two-block
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the multiplication rule.**
+
+  *Idea.* Split $B$ as $B'X$, where $X$ is the one-parameter group of the matrices $E_{i\,i+1}(c)$ and $B'$ is the part of $B$ that $P_s$ normalises. Then $P_sBP_w = B'\,P_s X P_w$, and everything comes down to where $P_s E_{i\,i+1}(c) P_w$ lies. Either $P_w$ carries $E_{i\,i+1}(c)$ into $B$ on its right, or not; in the second case the $2 \times 2$ decomposition of $\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$ takes over.
+
+  Write $s = s_i$, $X = \lbrace E_{i\,i+1}(c) : c \in F \rbrace$ and $B' = B \cap P_sBP_s^{-1}$. Note $P_s^{-1} = P_s$.
+
+  *Step 1: $B = B'X$ and $P_sB'P_s = B'$.* By statement 1 of [[grp.linear.bruhat-cell-size]] with $w = s$, the only place $(k, l)$, $k < l$, with $s(k) > s(l)$ is $(i, i+1)$, so $B' = \lbrace b \in B : b_{i\,i+1} = 0 \rbrace$. For $b \in B$ put $c = b_{i\,i+1}/b_{i+1\,i+1}$. Then $E_{i\,i+1}(-c)\,b$ is in $B$, and its entry in place $(i, i+1)$ is $b_{i\,i+1} - c\,b_{i+1\,i+1} = 0$; so $b \in X B'$. Thus $B = XB'$, and taking inverses of both sides, $B = B'X$, since $B$, $B'$ and $X$ are subgroups. Conjugation by $P_s$ exchanges $B$ and $P_sBP_s$, because $P_s^2 = I$; so it carries their intersection $B'$ to itself.
+
+  Consequently
+
+  $$P_s B P_w = P_s B' X P_w = B'\,P_s X P_w. \qquad (\ddagger)$$
+
+  *Step 2: statement 1.* Suppose $w^{-1}(i) < w^{-1}(i+1)$. By statement 2 of [[grp.linear.permutation-matrices-and-inversions]] for the permutation $w^{-1}$, $P_w^{-1} E_{i\,i+1}(c) P_w = E_{w^{-1}(i)\,w^{-1}(i+1)}(c)$, which is upper triangular. So $P_s E_{i\,i+1}(c) P_w = P_sP_w\,(P_w^{-1} E_{i\,i+1}(c) P_w) \in P_{sw}B$. By $(\ddagger)$, $P_sBP_w \subseteq B'P_{sw}B \subseteq BP_{sw}B$. Therefore $C(s)C(w) = B\,P_sBP_w\,B \subseteq C(sw)$; the left side is a non-empty union of double cosets, so it equals $C(sw)$. The equivalence with $\ell(sw) = \ell(w) + 1$ is statement 4 of the lemma.
+
+  *Step 3: a $2 \times 2$ identity.* For $c \ne 0$,
+
+  $$\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix} = \begin{pmatrix} 1 & c^{-1} \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} c & 1 \\ 0 & -c^{-1} \end{pmatrix},$$
+
+  as one checks by multiplying out: the product of the last two factors is $\begin{pmatrix} 0 & -c^{-1} \\ c & 1 \end{pmatrix}$, and adding $c^{-1}$ times its second row to its first gives the left side. (It is the case $\alpha = 1$, $\beta = 0$, $\gamma = c$, $\delta = 1$ of statement 3 of [[grp.linear.bruhat-gl2]].) Placing these $2 \times 2$ matrices in rows and columns $i, i+1$ of an $n \times n$ identity matrix gives
+
+  $$P_s E_{i\,i+1}(c) P_s = E_{i+1\,i}(c) = E_{i\,i+1}(c^{-1})\,P_s\,d_c,$$
+
+  where the first equality is statement 2 of the lemma and $d_c \in B$ is the identity matrix with the block $\begin{pmatrix} c & 1 \\ 0 & -c^{-1} \end{pmatrix}$ in rows and columns $i, i+1$.
+
+  *Step 4: statement 2.* Suppose $w^{-1}(i) > w^{-1}(i+1)$, and put $v = sw$, so that $w = sv$ and $P_w = P_sP_v$. Then $v^{-1} = w^{-1}s$, so $v^{-1}(i) = w^{-1}(i+1) < w^{-1}(i) = v^{-1}(i+1)$, and Step 2 applies to $v$: $P_sBP_v \subseteq BP_{sv}B = C(w)$. Now let $c \in F$. Then
+
+  $$P_s E_{i\,i+1}(c) P_w = \big(P_s E_{i\,i+1}(c) P_s\big) P_v = E_{i+1\,i}(c)\,P_v.$$
+
+  If $c = 0$ this is $P_v = P_{sw} \in C(sw)$. If $c \ne 0$, by Step 3 it is $E_{i\,i+1}(c^{-1})\,(P_s\,d_c\,P_v)$, which lies in $B \cdot P_sBP_v \subseteq B\,C(w) = C(w)$. So $P_sXP_w \subseteq C(sw) \cup C(w)$, and by $(\ddagger)$, $P_sBP_w \subseteq B'\,(C(sw) \cup C(w)) = C(sw) \cup C(w)$. The two elements named in the statement are the cases $c = 0$ and $c = 1$. Finally $C(s)C(w) = B\,P_sBP_w\,B$ is a union of double cosets, contained in $C(sw) \cup C(w)$ and meeting both; so it is $C(sw) \cup C(w)$.
+
+  *Step 5: statement 3.* For $w = s$ we have $s^{-1}(i) = i + 1 > i = s^{-1}(i+1)$, so statement 2 gives $C(s)C(s) = C(e) \cup C(s) = B \cup C(s)$. The set $H = B \cup C(s)$ contains $I$; it is closed under products, since $BB = B$, $B\,C(s) = C(s)B = C(s)$ and $C(s)C(s) = H$; and it is closed under inverses, since $(BP_sB)^{-1} = BP_s^{-1}B = BP_sB$. So $H$ is a subgroup.
+
+  *Step 6: statement 4.* By [[grp.linear.bruhat]] every element of $GL_n(F)$ is $b\,P_w\,b'$, a product of elements of $B$ and of $N$. $B \cap N = T$ and $T \trianglelefteq N$ are statements 2 and 1 of [[grp.linear.monomial-group]], which also gives $N/T \cong W \cong S_n$, the coset $TP_w$ corresponding to $w$. The adjacent transpositions generate $S_n$: by statements 4 and 5 of the lemma, every $w \ne e$ has an $i$ with $\ell(s_iw) = \ell(w) - 1$, so by induction on $\ell(w)$ every $w$ is a product of $\ell(w)$ adjacent transpositions (this is part of [[grp.permutations.generators-of-sn]]). Finally $P_sE_{i\,i+1}(1)P_s = E_{i+1\,i}(1)$ is not upper triangular, so $P_sBP_s \ne B$. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 551
+  last: 588
+cited_uses:
+- atom: grp.linear.bruhat
+  citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+- atom: grp.linear.bruhat-cell-size
+  citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+- atom: grp.linear.bruhat-gl2
+  citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+- atom: grp.linear.monomial-group
+  citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+- atom: grp.linear.permutation-matrices-and-inversions
+  citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+- atom: grp.permutations.generators-of-sn
+  citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+legacy_target: grp.linear.bn-pair-of-gl
+references:
+- grp.linear.bruhat
+- grp.linear.bruhat-cell-size
+- grp.linear.bruhat-gl2
+- grp.linear.monomial-group
+- grp.linear.permutation-matrices-and-inversions
+- grp.permutations.generators-of-sn
+annotations:
+  uses_note:
+  - '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
+  packaging:
+  - Direct; statement 2 is reduced to statement 1 for the shorter permutation $sw$.

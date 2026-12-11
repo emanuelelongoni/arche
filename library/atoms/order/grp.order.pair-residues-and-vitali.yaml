@@ -1,0 +1,28 @@
+id: grp.order.pair-residues-and-vitali
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **Choosing one element from each coset.**
+
+  *Case 1: the cosets of $3\mathbb{Z}$ in $\mathbb{Z}$.* There are three cosets, $3\mathbb{Z}$, $1 + 3\mathbb{Z}$ and $2 + 3\mathbb{Z}$, and they partition $\mathbb{Z}$ ([[grp.cosets.coset]]). Each contains non-negative integers, and every non-empty set of non-negative integers has a least element. The least non-negative elements of the three cosets are $0$, $1$ and $2$. So the rule "take the least non-negative element" picks one element from each coset, and the set $\lbrace 0, 1, 2 \rbrace$ meets each coset exactly once: it is a transversal ([[grp.order.transversal]]). The same rule works for $n\mathbb{Z}$ with any $n \ge 1$, and gives $\lbrace 0, 1, \dots, n - 1 \rbrace$.
+
+  *Case 2: the cosets of $\mathbb{Q}$ in $\mathbb{R}$.* The additive group $\mathbb{Q}$ is a subgroup of $\mathbb{R}$, and its cosets $x + \mathbb{Q}$ partition $\mathbb{R}$. There are infinitely many: $\sqrt{2} + \mathbb{Q}$ and $\sqrt{3} + \mathbb{Q}$ are different, since $\sqrt{3} - \sqrt{2}$ is irrational (if it were a rational $r$, squaring $\sqrt{3} = \sqrt{2} + r$ would give $1 = r^2 + 2r\sqrt{2}$, so $r \ne 0$ and $\sqrt{2} = (1 - r^2)/(2r)$ would be rational). Every coset is dense: between any two reals $u < v$ there is a rational $q$ with $u - x < q < v - x$, and then $x + q$ lies in the coset and between $u$ and $v$. So no coset has a least element or a least positive element, and only the coset $\mathbb{Q}$ itself has a least non-negative element, namely $0$: for every other coset the rule of Case 1 has nothing to grip. A set meeting each coset of $\mathbb{Q}$ exactly once is called a *Vitali set*.
+
+  **Prompt.** In both cases a transversal is wanted. In Case 1 a rule produces one. In Case 2, try to write one down. What does a transversal amount to in each case, and what did Case 1 have that Case 2 lacks?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases a transversal is the same thing as a choice of one element from each coset, that is, a choice function for the family of cosets ([[grp.order.transversal]] identifies a transversal with a right inverse of the projection onto the cosets). In Case 1 the choices come with a rule: $\mathbb{N}$ is well-ordered, so "the least non-negative element" is defined for every coset at once. In Case 2 nobody has found a rule, and none can be found: it is a theorem of set theory, quoted here and not proved, that if ZF is consistent then ZF does not prove that the cosets of $\mathbb{Q}$ in $\mathbb{R}$ have a transversal (this follows from work of Solovay and of Shelah on models in which every set of reals is well behaved).
+
+  The axiom of choice is the statement that a choice function exists for every family of non-empty sets, whether or not a rule for it can be given. With it, Case 2 has transversals. This lesson finds what else that axiom is equivalent to, and why one of those equivalents, Zorn's lemma, holds when it does.
+
+  </details>
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 98
+  last: 115
+references:
+- grp.cosets.coset
+- grp.order.transversal

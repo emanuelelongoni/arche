@@ -1,0 +1,45 @@
+id: grp.products.semidirect-isomorphism-criterion.proof-check-the-explicit-map
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the criterion: check the explicit map.**
+
+  *Idea.* Apply $(\alpha, \beta)$ to a product. The only place where the two multiplications differ is the twist, and relation $(\mathrm{E})$, in the form $\alpha \circ \varphi_h = \psi_{\beta(h)} \circ \alpha$, is exactly what moves $\alpha$ past the twist.
+
+  *Part 1.* Let $(n_1, h_1), (n_2, h_2) \in N \rtimes_\varphi H$. Their product is $(n_1 \varphi_{h_1}(n_2), h_1 h_2)$, and
+
+  $$\theta\bigl(n_1 \varphi_{h_1}(n_2),\ h_1 h_2\bigr) = \bigl(\alpha(n_1)\, \alpha(\varphi_{h_1}(n_2)),\ \beta(h_1)\beta(h_2)\bigr) ,$$
+
+  because $\alpha$ and $\beta$ are homomorphisms. By $(\mathrm{E})$ applied to $h_1$ and evaluated at $n_2$, $\alpha(\varphi_{h_1}(n_2)) = \psi_{\beta(h_1)}(\alpha(n_2))$. So the right side is
+
+  $$\bigl(\alpha(n_1)\, \psi_{\beta(h_1)}(\alpha(n_2)),\ \beta(h_1)\beta(h_2)\bigr) = \bigl(\alpha(n_1), \beta(h_1)\bigr)\bigl(\alpha(n_2), \beta(h_2)\bigr) ,$$
+
+  the product of $\theta(n_1, h_1)$ and $\theta(n_2, h_2)$ in $N \rtimes_\psi H$. So $\theta$ is a homomorphism. It is a bijection of the set $N \times H$ because $\alpha$ and $\beta$ are bijections; its inverse is $(n, h) \mapsto (\alpha^{-1}(n), \beta^{-1}(h))$. Hence $\theta$ is an isomorphism. It sends $(n, e)$ to $(\alpha(n), e)$ and $(e, h)$ to $(e, \beta(h))$, so it maps $\widehat{N}$ onto $\widehat{N}$ and $\widehat{H}$ onto $\widehat{H}$.
+
+  *Part 2.* Let $\theta$ be an isomorphism with $\theta(\widehat{N}) = \widehat{N}$ and $\theta(\widehat{H}) = \widehat{H}$. For $n \in N$ the element $\theta(n, e)$ lies in $\widehat{N}$, so it is $(\alpha(n), e)$ for exactly one $\alpha(n) \in N$; this defines a map $\alpha : N \to N$. It is the composite of $n \mapsto (n, e)$, of $\theta$ restricted to $\widehat{N}$, and of $(n, e) \mapsto n$, three isomorphisms (parts 1 of [[grp.products.semidirect-structure]] for the first and third), so $\alpha \in \operatorname{Aut}(N)$. In the same way $\theta(e, h) = (e, \beta(h))$ defines $\beta \in \operatorname{Aut}(H)$. Since $(n, h) = (n, e)(e, h)$ in both products (part 3 of the same theorem),
+
+  $$\theta(n, h) = \theta(n, e)\, \theta(e, h) = (\alpha(n), e)(e, \beta(h)) = (\alpha(n), \beta(h)) .$$
+
+  The maps $\alpha$ and $\beta$ are determined by $\theta$, so they are unique. For $(\mathrm{E})$, apply $\theta$ to the identity $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$ of part 5 of [[grp.products.semidirect-structure]], which holds in $N \rtimes_\varphi H$. The left side becomes $(e, \beta(h))(\alpha(n), e)(e, \beta(h))^{-1}$, which by the same part 5 in $N \rtimes_\psi H$ is $(\psi_{\beta(h)}(\alpha(n)), e)$. The right side becomes $(\alpha(\varphi_h(n)), e)$. So $\psi_{\beta(h)}(\alpha(n)) = \alpha(\varphi_h(n))$ for all $n$ and $h$, which is $(\mathrm{E})$. $\blacksquare$
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 259
+  last: 283
+cited_uses:
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]] (the product rule), [[grp.products.semidirect-structure]]
+    (parts 1, 2, 3 and 5).'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.semidirect-product]] (the product rule), [[grp.products.semidirect-structure]]
+    (parts 1, 2, 3 and 5).'
+legacy_target: grp.products.semidirect-isomorphism-criterion
+references:
+- grp.products.semidirect-product
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]] (the product rule), [[grp.products.semidirect-structure]] (parts
+    1, 2, 3 and 5).'
+  packaging:
+  - Direct, in both parts.

@@ -1,0 +1,21 @@
+id: tech.check-well-definedness.eg-coset-product
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Multiplying cosets of a normal subgroup.** *Serves* [[grp.cosets.coset-multiplication-well-defined]] and [[grp.cosets.quotient-group]].
+
+  Let $N$ be a normal subgroup of $G$. The rule $(aN)(bN) = abN$ chooses a name for each factor. Change both: $a' = an$ and $b' = bm$ with $n, m \in N$. Then
+
+  $$a'b' = a n b m = ab\,(b^{-1} n b)\, m,$$
+
+  and $b^{-1} n b \in N$ because $N$ is normal, so $a'b' \in abN$ and $a'b'N = abN$. The product of cosets is well defined, and the group axioms for $G/N$ then come from those of $G$.
+
+  The check is not only enough but forced. Suppose $H \le G$ and the rule $(aH)(bH) = abH$ is well defined. The elements $e$ and $h \in H$ both name the coset $H$; multiplying each by the name $g$ of a coset $gH$ gives $gH$ and $hgH$, which must be equal. So $hg \in gH$, that is, $g^{-1} h g \in H$, for all $g \in G$ and $h \in H$: $H$ is normal. Normality is exactly what the check uses.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 132
+  last: 142
+references:
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.quotient-group

@@ -1,0 +1,20 @@
+id: grp.classification.false-statistics-and-class-equation-complete.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  Order $16$. Let $M = \langle a, b \mid a^4 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$; since $(-1)^4 \equiv 1 \pmod 4$, this is a group of order $16$ whose elements are $a^i b^j$ with $0 \le i, j < 4$ ([[grp.free.metacyclic-by-generators]]). It is written $C_4 \rtimes C_4$. Compare it with $C_2 \times Q_8$.
+
+  - *Order statistics.* In $M$, $b a^i b^{-1} = a^{-i}$, so $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = b^2$, and likewise $(a^i b^3)^2 = b^6 = b^2$; these eight elements have order $4$. Also $b^2$ commutes with $a$ (conjugating twice inverts twice), so $(a^i b^2)^2 = a^{2i}$, and the powers $a^i$ have $(a^i)^2 = a^{2i}$. That leaves $a^2$, $b^2$, $a^2 b^2$ of order $2$ and $a, a^3, a b^2, a^3 b^2$ of order $4$. So $M$ has order statistics $2{:}3,\ 4{:}12$. In $C_2 \times Q_8$ an element $(c, q)$ has order $2$ exactly when $q = a^2$ or ($q = e$ and $c \ne e$): three elements; the other twelve have order $4$. The order statistics agree.
+  - *Class equation.* In $M$, $a^i b^j$ commutes with $a$ exactly when $j$ is even, and with $b$ exactly when $i$ is even; so the centre is $\lbrace a^i b^j : i, j \text{ even} \rbrace$, of order $4$. The centre of $C_2 \times Q_8$ is $C_2 \times \lbrace e, a^2 \rbrace$, also of order $4$. In either group, for $x$ outside the centre the centraliser $C(x)$ contains the centre and $x$, so its order is more than $4$, divides $16$, and is less than $16$ because $x$ is not central; it is $8$, and the class of $x$ has $16/8 = 2$ elements ([[grp.actions.class-equation]]). So both groups have class equation $1 + 1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 2$.
+  - *Not isomorphic.* In $C_2 \times Q_8$ every square is $(e, e)$ or $(e, a^2)$: two squares. In $M$ the elements $e$, $a^2$, $b^2$ are three different squares. The number of squares is an isomorphism invariant, so $M \not\cong C_2 \times Q_8$.
+
+  *Where the argument fails.* Two invariants that each separate some pairs need not together separate all pairs. Neither records which element a given element squares to.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 373
+  last: 385
+refutes: grp.classification.false-statistics-and-class-equation-complete
+references:
+- grp.actions.class-equation
+- grp.free.metacyclic-by-generators

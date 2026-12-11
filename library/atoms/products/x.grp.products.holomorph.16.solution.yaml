@@ -1,0 +1,33 @@
+id: x.grp.products.holomorph.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** C, F, E, B, A. Lines D and G do not belong.
+
+  C names two elements of $C$ with the same value at $x_0$ and forms $\pi$. F records the two properties of $\pi$ that are needed. E takes an arbitrary point and uses transitivity to reach it from $x_0$. B computes $\pi(y)$, using $t$ from E and both properties from F. A concludes.
+
+  Line D is meaningless: $\pi$ is a permutation of the set $X$, which has no multiplication, so "$\pi(t)$" and "homomorphism" make no sense here. Line G assumes that $T$ is abelian, which is not given, and it is not needed: $\pi$ commutes with $T$ because $\pi \in C$, which is line F.
+
+  The statement proved is the lemma in Proof B of [[grp.products.centraliser-of-regular-representation]]. For finite $X$ it gives $|C| \le |X|$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 1122
+  last: 1149
+solves: x.grp.products.holomorph.16
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]], in the form: a property that holds at one point of an orbit is
+    carried to every point by the group.'
+references:
+- grp.actions.abelian-faithful-transitive-is-regular
+- grp.actions.stabilisers-conjugate
+- grp.products.centraliser-of-regular-representation
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]], in the form: a property that holds at one point of an orbit is carried
+    to every point by the group.'
+  related_uses:
+  - The same transport along an orbit shows that stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]])
+    and that a faithful transitive abelian group is regular ([[grp.actions.abelian-faithful-transitive-is-regular]]).

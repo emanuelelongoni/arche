@@ -1,0 +1,29 @@
+id: x.grp.order.zorn-equivalents.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Let $P$ be a poset and $C_0$ a chain. Let $\mathcal{F}$ be the set of subsets $S \subseteq P$ such that any two elements of $S \cup C_0$ are comparable.
+
+  *$\mathcal{F}$ has finite character.* If $S \in \mathcal{F}$ and $F \subseteq S$, then $F \cup C_0 \subseteq S \cup C_0$, so $F \in \mathcal{F}$. Conversely suppose every finite subset of $S$ is in $\mathcal{F}$, and let $x, y \in S \cup C_0$. If both lie in $C_0$ they are comparable, $C_0$ being a chain. Otherwise let $F$ be the set of those of $x, y$ that lie in $S$, a finite subset of $S$; then $x, y \in F \cup C_0$, and $F \in \mathcal{F}$, so $x$ and $y$ are comparable. So $S \in \mathcal{F}$.
+
+  The set of chains containing $C_0$ is not itself of finite character, because its members have finite subsets (the empty set, for one) that do not contain $C_0$.
+
+  *The maximal member.* $C_0 \in \mathcal{F}$, so $\mathcal{F}$ is non-empty, and by Tukey's lemma ([[grp.order.tukey-finite-character]]) there is a maximal $K \in \mathcal{F}$ with $C_0 \subseteq K$. Then $K \cup C_0 = K$, so any two elements of $K$ are comparable, and $K$ is non-empty: $K$ is a chain containing $C_0$. If $L$ is a chain with $K \subseteq L$, then $L \cup C_0 = L$ is pairwise comparable, so $L \in \mathcal{F}$, and $L = K$ by maximality. So $K$ is a maximal chain containing $C_0$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 859
+  last: 878
+solves: x.grp.order.zorn-equivalents.12
+techniques: []
+references:
+- grp.order.eg-finite-character-families
+- grp.order.tukey-finite-character
+annotations:
+  technique_note:
+  - None from the registry. The solution checks that a set of subsets has finite character and applies
+    Tukey's lemma; the move "check finite character" is not yet in the registry (see Techniques in this
+    lesson).
+  related_uses:
+  - '[[grp.order.eg-finite-character-families]] (pairwise comparable sets); the proof of [[grp.order.tukey-finite-character]];
+    Exercise 13.'

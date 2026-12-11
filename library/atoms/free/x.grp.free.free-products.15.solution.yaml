@@ -1,0 +1,30 @@
+id: x.grp.free.free-products.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** E, A, F, D, I, G, B. Lines C and H do not belong.
+
+  E constructs $\theta$ and must come first, since A refers to "the same reasoning" and to exchanging the two free products. F needs both $\theta$ and $\theta'$. D refers to "the composite of the previous line", so it follows F directly, and I, which speaks of "these two properties" and concludes $\theta' \circ \theta = \mathrm{id}_P$, follows D. G says "in the same way" and gives the other composite, and B draws the conclusion from both.
+
+  Line C is not valid: a homomorphism that is injective on a generating set need not be injective (the map $C_2 \ast C_2 \to V_4$ is injective on each factor and on their union), and the proof does not need the injectivity of $j_G$ and $j_H$ at all. Line H is not valid either: nothing has shown that $\theta$ is onto or that $P$ and $P'$ have the same number of elements, and for infinite sets a surjection between sets of the same size need not be a bijection.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 918
+  last: 945
+solves: x.grp.free.free-products.15
+techniques:
+- atom: tech.universal-property-uniqueness
+  citation: '[[tech.universal-property-uniqueness]].'
+references:
+- grp.free.free-group-unique
+- grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity
+- grp.products.product-universal-property
+- tech.universal-property-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.universal-property-uniqueness]].'
+  related_uses:
+  - This is [[grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity]] for two factors.
+    The same seven lines, with a map of sets in place of the pair of homomorphisms, prove [[grp.free.free-group-unique]];
+    with the arrows reversed they prove that a direct product is determined by its projections ([[grp.products.product-universal-property]]).

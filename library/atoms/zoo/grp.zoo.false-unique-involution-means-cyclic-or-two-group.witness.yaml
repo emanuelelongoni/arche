@@ -1,0 +1,18 @@
+id: grp.zoo.false-unique-involution-means-cyclic-or-two-group.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $\mathrm{Dic}_3$ has order $12$, is not abelian, and has exactly one element of order $2$. So does every $\mathrm{Dic}_n$ with $n \ge 2$ not a power of $2$: it is not abelian and has one element of order $2$ ([[grp.zoo.dicn-element-orders]]), and its order $4n$ is not a power of $2$. (When $n$ is a power of $2$, $\mathrm{Dic}_n$ is a $2$-group and is not a witness.)
+
+  *Where the argument fails.* The theorem is about $2$-groups. For a general finite group $G$, exactly one element $z$ of order $2$ does not force $G$ to be a $2$-group or cyclic. It does force two things. First, $z$ is central, because each conjugate $gzg^{-1}$ has order $2$ and so equals $z$. Second, a Sylow $2$-subgroup $P$ of $G$ ([[grp.sylow.existence]]) has exactly one element of order $2$ (it has at least one when $G$ has even order, by [[grp.actions.cauchy]], and $z$ is the only candidate), so $P$ is cyclic or generalised quaternion by [[grp.pgroups.unique-subgroup-of-order-p]]. In $\mathrm{Dic}_3$, $P = \langle b \rangle$ is cyclic of order $4$; in $\mathrm{Dic}_6$, $P = \langle a^3, b \rangle$ is $Q_8$ (Exercise 10). The rest of the group is restricted too: when $P$ has order $2$ and $G$ has a subgroup $M$ of index $2$, Exercise 11 shows that $G = M \times P$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 478
+  last: 486
+refutes: grp.zoo.false-unique-involution-means-cyclic-or-two-group
+references:
+- grp.actions.cauchy
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.sylow.existence
+- grp.zoo.dicn-element-orders

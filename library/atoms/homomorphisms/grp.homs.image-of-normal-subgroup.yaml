@@ -1,0 +1,19 @@
+id: grp.homs.image-of-normal-subgroup
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (images of subgroups and of normal subgroups).** Let $f : G \to H$ be a homomorphism.
+
+  1. If $A \le G$ then $f(A) \le H$.
+  2. If $N \trianglelefteq G$ then $f(N) \trianglelefteq \operatorname{im} f$.
+  3. So if $f$ is surjective and $N \trianglelefteq G$, then $f(N) \trianglelefteq H$.
+
+  Part 1 was met with the definition of a homomorphism ([[grp.homs.homomorphism]]); it is proved again below because part 2 rests on it. Part 3 needs surjectivity: see [[grp.homs.false-image-of-normal-is-normal]].
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 147
+  last: 155
+references:
+- grp.homs.false-image-of-normal-is-normal
+- grp.homs.homomorphism

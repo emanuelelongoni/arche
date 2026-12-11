@@ -1,0 +1,42 @@
+id: x.grp.free.free-products.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Homomorphisms out of $\mathbb{Z}$.* For $k \in K$ the map $n \mapsto k^n$ is a homomorphism $\mathbb{Z} \to K$, by the law of exponents $k^{m+n} = k^m k^n$, and it is the only homomorphism sending $1$ to $k$, because $1$ generates $\mathbb{Z}$ ([[grp.foundations.check-on-generators]]).
+
+  *Existence.* Let $f_1, f_2 \colon \mathbb{Z} \to K$ be the homomorphisms with $f_1(1) = k_1$, $f_2(1) = k_2$. By the universal property of the free product there is a homomorphism $f \colon P \to K$ with $f \circ \iota_1 = f_1$ and $f \circ \iota_2 = f_2$. Then $f(x) = f(\iota_1(1)) = k_1$ and $f(y) = k_2$.
+
+  *Uniqueness.* Let $f' \colon P \to K$ be a homomorphism with $f'(x) = k_1$, $f'(y) = k_2$. Then $f' \circ \iota_1$ is a homomorphism $\mathbb{Z} \to K$ sending $1$ to $k_1$, so $f' \circ \iota_1 = f_1$; likewise $f' \circ \iota_2 = f_2$. By the uniqueness half of the universal property of the free product, $f' = f$.
+
+  *What it says.* The map from the two-element set $\lbrace x, y \rbrace$ to $P$ has the property that every map from $\lbrace x, y \rbrace$ to a group extends to exactly one homomorphism out of $P$. (The elements $x = [x]$ and $y = [y]$ of $P$ are different, being different reduced sequences.) That is the definition of a group that is free on $\lbrace x, y \rbrace$ ([[grp.free.free-group]]). By [[grp.free.free-group-unique]], $P \cong F(x, y)$ by an isomorphism fixing $x$ and $y$: $\mathbb{Z} \ast \mathbb{Z}$ is a free group of rank $2$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 832
+  last: 851
+solves: x.grp.free.free-products.12
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.universal-property-uniqueness]]; [[tech.extend-from-a-free-basis]] for the homomorphisms
+    out of $\mathbb{Z}$.'
+- atom: tech.universal-property-uniqueness
+  citation: '[[tech.universal-property-uniqueness]]; [[tech.extend-from-a-free-basis]] for the homomorphisms
+    out of $\mathbb{Z}$.'
+references:
+- grp.foundations.check-on-generators
+- grp.free.basis-criterion
+- grp.free.eg-free-groups-as-free-products
+- grp.free.free-group
+- grp.free.free-group-unique
+- grp.free.free-product-presentation
+- tech.extend-from-a-free-basis
+- tech.universal-property-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.universal-property-uniqueness]]; [[tech.extend-from-a-free-basis]] for the homomorphisms out
+    of $\mathbb{Z}$.'
+  related_uses:
+  - 'The presentation theorem gives the same conclusion through presentations ([[grp.free.free-product-presentation]],
+    consequence (a)), and [[grp.free.eg-free-groups-as-free-products]] shows it on normal forms. A third
+    route would be the criterion [[grp.free.basis-criterion]]: $x$ and $y$ generate $P$, and no non-empty
+    reduced word in them has value $e$.'

@@ -1,0 +1,87 @@
+id: grp.classification.order-p-squared-q-scheme.proof-conjugate-the-complement
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the scheme: split the group, then conjugate the complement into place.**
+
+  *Idea.* A normal Sylow subgroup and a Sylow subgroup for the other prime split the group as a semidirect product. An isomorphism between two such products must carry the normal factor to the normal factor, and after a conjugation also the complement to the complement; reading off what it does on each factor gives $\alpha$ and $\beta$.
+
+  *Part 1.* By [[grp.sylow.order-p2q]], $G$ has a normal Sylow subgroup $N$; let $H$ be a Sylow subgroup for the other prime ([[grp.sylow.existence]]). The orders of $N$ and $H$ are coprime, and an element of $N \cap H$ has order dividing both ([[grp.cosets.lagrange]]), so $N \cap H = \lbrace e \rbrace$. By the product formula ([[grp.cosets.product-formula]]) the set $NH$ has $|N||H| = p^2 q$ elements, so $NH = G$. A normal subgroup and a subgroup meeting it only in $e$ whose product is $G$ make $G$ the internal semidirect product, isomorphic to $N \rtimes_\varphi H$ with $\varphi(h)$ conjugation by $h$ on $N$ ([[grp.products.internal-semidirect-product]]).
+
+  *Part 2, "if".* If $(\ast)$ holds, then $(n, h) \mapsto (\alpha(n), \beta(h))$ is an isomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$ ([[grp.products.semidirect-isomorphism-criterion]]).
+
+  *Part 2, "only if".* Write $G_\varphi = N \rtimes_\varphi H$ and $G_\psi = N \rtimes_\psi H$. In each, $\bar N = \lbrace (n, e) \rbrace$ is a normal subgroup isomorphic to $N$ and $\bar H = \lbrace (e, h) \rbrace$ a subgroup isomorphic to $H$, and $(e, h)(n, e)(e, h)^{-1} = (\varphi(h)(n), e)$ in $G_\varphi$, with $\psi$ in place of $\varphi$ in $G_\psi$. As $|N|$ and $|H|$ are powers of different primes, $\bar N$ and $\bar H$ are Sylow subgroups. Let $f : G_\varphi \to G_\psi$ be an isomorphism. Then $f(\bar N)$ is a Sylow subgroup of $G_\psi$ for the prime of $|N|$; since $\bar N$ is normal in $G_\psi$ it is the only one ([[grp.sylow.normal-iff-unique]]), so $f(\bar N) = \bar N$. Likewise $f(\bar H)$ is a Sylow subgroup of $G_\psi$ for the other prime, so $g f(\bar H) g^{-1} = \bar H$ for some $g \in G_\psi$ ([[grp.sylow.conjugacy]]). Let $f'(x) = g f(x) g^{-1}$. Then $f'$ is an isomorphism, $f'(\bar N) = g \bar N g^{-1} = \bar N$ and $f'(\bar H) = \bar H$. So there are bijections $\alpha$ of $N$ and $\beta$ of $H$ with $f'(n, e) = (\alpha(n), e)$ and $f'(e, h) = (e, \beta(h))$, and they are automorphisms because $f'$ is a homomorphism. Apply $f'$ to $(e, h)(n, e)(e, h)^{-1} = (\varphi(h)(n), e)$:
+
+  $$(\alpha(\varphi(h)(n)), e) = (e, \beta(h))\,(\alpha(n), e)\,(e, \beta(h))^{-1} = (\psi(\beta(h))(\alpha(n)), e) .$$
+
+  So $\alpha \circ \varphi(h) = \psi(\beta(h)) \circ \alpha$ for every $h$, which is $(\ast)$.
+
+  *Part 3.* Every group of order $p^2 q$ appears. By part 1 it is $N \rtimes_\varphi H$ with $N$ a normal Sylow subgroup, so with $N$ and $H$ as in run 1 or as in run 2 ([[grp.pgroups.order-p-squared]] gives the two groups of order $p^2$). The representative chosen in the class of $\varphi$ gives an isomorphic group, by the "if" half of part 2.
+
+  No group appears twice, except as stated. Within one run, two groups built on different groups of order $p^2$ have non-isomorphic Sylow $p$-subgroups, and all Sylow $p$-subgroups of one group are conjugate, hence isomorphic, so the groups differ; two groups built on the same $N$ and $H$ from inequivalent homomorphisms differ by the "only if" half of part 2. Across the runs: suppose a group $G$ of run 1, with non-trivial $\varphi$, were isomorphic to a group of run 2. Then $G$ would have a normal Sylow $q$-subgroup as well as its normal Sylow $p$-subgroup $N$. A normal Sylow subgroup is the only one for its prime, so it would be $H$; then $N$ and $H$ are normal and meet in $e$, so they commute elementwise, and $\varphi$ would be trivial, a contradiction. The same argument with the runs exchanged shows that a group of run 2 with a non-trivial homomorphism is not in run 1. The trivial homomorphisms give direct products, and $N \times C_q \cong C_q \times H$ exactly when $N \cong H$: these are the two abelian groups, each found once in each run. $\blacksquare$
+
+
+  The scheme has one proof here. Its content is the "only if" half of part 2, and that half has one natural idea: an isomorphism must respect the normal factor, and conjugacy of complements fixes the other factor. A second route, through cohomology, proves without Sylow's theorems that two complements of an abelian normal subgroup of coprime order are conjugate, the statement on conjugacy that goes with [[grp.solvable.schur-zassenhaus]]; it is out of reach at this point. Complements are not conjugate in general: [[grp.classification.false-inequivalent-actions-differ]] shows two complements of $D_4$ in $D_4 \times C_2$ that are not.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 250
+  last: 273
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.products.semidirect-isomorphism-criterion
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+- atom: grp.sylow.order-p2q
+  citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+legacy_target: grp.classification.order-p-squared-q-scheme
+references:
+- grp.classification.false-inequivalent-actions-differ
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.pgroups.order-p-squared
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-isomorphism-criterion
+- grp.solvable.schur-zassenhaus
+- grp.sylow.conjugacy
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-p2q
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
+  packaging:
+  - Direct; the "only if" half by an explicit modification of the given isomorphism, the last paragraph
+    by contradiction.

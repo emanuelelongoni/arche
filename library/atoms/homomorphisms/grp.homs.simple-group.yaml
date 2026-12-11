@@ -1,0 +1,20 @@
+id: grp.homs.simple-group
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (simple group).** A group $G$ is *simple* if $G$ is not trivial and its only normal subgroups are $\lbrace e \rbrace$ and $G$. In the language of cosets: $G \ne \lbrace e \rbrace$, and the only subgroups $N$ of $G$ with $aN = Na$ for every $a \in G$ are $\lbrace e \rbrace$ and $G$.
+
+  *The convention on the trivial group.* Some texts define a simple group as one whose only normal subgroups are $\lbrace e \rbrace$ and itself, without asking for $G$ to be non-trivial. Under that wording the trivial group is simple, because its only normal subgroup is $\lbrace e \rbrace$, which is also the whole group. Archē excludes it, for three reasons, in the way that $1$ is not counted as a prime.
+
+  1. With the exclusion, a normal subgroup $M$ is maximal among the proper normal subgroups exactly when $G/M$ is simple ([[grp.homs.maximal-normal-subgroup]]). If the trivial group were simple, $M = G$ would satisfy the second condition and not the first.
+  2. A finite group is cut into simple pieces by a composition series, and the pieces are determined by the group ([[grp.series.jordan-holder]]). If trivial pieces were allowed, any number of them could be inserted, and neither the length nor the list of pieces would be determined.
+  3. The abelian simple groups are exactly the cyclic groups of prime order ([[grp.homs.simple-abelian]]), with no exception to state.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 172
+  last: 180
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian
+- grp.series.jordan-holder

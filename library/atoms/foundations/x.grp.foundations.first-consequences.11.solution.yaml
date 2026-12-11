@@ -1,0 +1,36 @@
+id: x.grp.foundations.first-consequences.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Let $a \in S$. The map $x \mapsto ax$ from $S$ to $S$ is injective, by left cancellation, and $S$ is finite, so it is onto: $aS = S$. Likewise $x \mapsto xa$ is injective by right cancellation, hence onto: $Sa = S$. This holds for every $a$, so by [[grp.foundations.division-characterisation]] $S$ is a group.
+
+  Both cancellation laws were needed: with left cancellation only, the semigroup $x \ast y = y$ on two elements has $aS = S$ for all $a$ and is not a group ([[grp.foundations.false-one-sided-cancellation-suffices]]).
+
+  (b) Composition of maps is associative, so $P$ is a finite non-empty semigroup. Both cancellation laws hold in it: if $f \circ g = f \circ h$, apply the inverse map $f^{-1}$ of the bijection $f$ (which exists as a map of $X$, though it is not yet known to lie in $P$) on the left to get $g = h$; if $g \circ f = h \circ f$, compose with $f^{-1}$ on the right. By (a), $P$ is a group under composition, with some identity element $u \in P$.
+
+  *$u$ is the identity map.* $u \circ u = u$, and composing on the left with the inverse map $u^{-1}$ gives $u = \mathrm{id}_X$.
+
+  *Inverses.* For $f \in P$, let $g \in P$ be its inverse in the group $P$. Then $f \circ g = \mathrm{id}_X$, and composing with $f^{-1}$ on the left gives $g = f^{-1}$. So $f^{-1} \in P$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 847
+  last: 870
+solves: x.grp.foundations.first-consequences.11
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: an injective translation of a finite set is onto.'
+references:
+- grp.foundations.division-characterisation
+- grp.foundations.false-one-sided-cancellation-suffices
+- grp.foundations.finite-cancellative-monoid
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: an injective translation of a finite set is onto.'
+  related_uses:
+  - 'Part (b) is the observation behind the historical remark under [[grp.foundations.finite-cancellative-monoid]]:
+    a finite set of permutations closed under composition is already a group. In the subgroup lesson it
+    becomes the finite subgroup test (`grp.foundations.finite-subgroup-test`): a finite non-empty subset
+    of a group closed under products is a subgroup. Exercise 14 gives a second proof of (a), through an
+    element equal to its own square.'

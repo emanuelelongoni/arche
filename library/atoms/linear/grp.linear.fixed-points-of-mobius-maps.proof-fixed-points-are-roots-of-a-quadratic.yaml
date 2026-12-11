@@ -1,0 +1,29 @@
+id: grp.linear.fixed-points-of-mobius-maps.proof-fixed-points-are-roots-of-a-quadratic
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statements 2 and 4: fixed points are roots of a quadratic.**
+
+  *Idea.* $z = (az + b)/(cz + d)$ clears to a quadratic equation in $z$; when its leading coefficient vanishes it becomes linear and $\infty$ is fixed instead.
+
+  *The equation.* Let $z \in F$. If $cz + d \ne 0$, then $g \cdot z = z$ exactly when $az + b = z(cz + d)$, that is, when $p(z) = cz^2 + (d - a)z - b = 0$. If $cz + d = 0$ then $g \cdot z = \infty \ne z$, and also $p(z) = z(cz + d) - (az + b) = -(az + b) \ne 0$, since $(az + b, cz + d) = A(z, 1)$ is not zero. So in every case $z \in F$ is fixed exactly when $p(z) = 0$. And $\infty$ is fixed exactly when $c = 0$, from the formula for $g \cdot \infty$.
+
+  *Statement 2.* If $c \ne 0$, $\infty$ is not fixed and $p$ has degree $2$, so at most two points are fixed. If $c = 0$, $\infty$ is fixed and $p(z) = (d - a)z - b$. When $d \ne a$ this has exactly one root, so two points are fixed. When $d = a$ and $b \ne 0$ it has none, so one point is fixed. When $d = a$ and $b = 0$ the matrix is $aI$ and $g = 1$.
+
+  *Statement 4.* Let $2 \ne 0$ in $F$ and $g \ne 1$. If $c \ne 0$, $\infty$ is not fixed and the fixed points are the roots of $p$, whose discriminant is $(d - a)^2 + 4bc = (a + d)^2 - 4(ad - bc) = \Delta$; so two, one or none according as $\Delta$ is a non-zero square, zero, or not a square. If $c = 0$ then $\Delta = (d - a)^2$, a square: it is non-zero when $d \ne a$, and then two points are fixed, and zero when $d = a$, and then one is fixed, by the case analysis above. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 331
+  last: 346
+cited_uses:
+- atom: grp.linear.projective-line-action
+  citation: '[[grp.linear.projective-line-action]].'
+legacy_target: grp.linear.fixed-points-of-mobius-maps
+references:
+- grp.linear.projective-line-action
+annotations:
+  uses_note:
+  - '[[grp.linear.projective-line-action]].'
+  packaging:
+  - Direct; cases on $c$.

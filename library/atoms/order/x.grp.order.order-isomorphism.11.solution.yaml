@@ -1,0 +1,61 @@
+id: x.grp.order.order-isomorphism.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** The smallest order is $16$; one pair is $C_8 \times C_2$ and the modular group $M_{16} = \langle a, b \mid a^8 = b^2 = e,\ b a b^{-1} = a^5 \rangle$.
+
+  *No order below $16$.* Groups of order $1$ to $15$ are known ([[grp.classification.order-up-to-15]]); the orders with more than one group are $4, 6, 8, 9, 10, 12, 14$. Count the subgroups in each:
+
+  - order $4$: $C_4$ has $3$, $V_4$ has $5$;
+  - order $6$: $C_6$ has $4$, $S_3$ has $6$;
+  - order $8$: $4, 8, 16, 10, 6$ (Exercise 10);
+  - order $9$: $C_9$ has $3$; $C_3 \times C_3$ has $6$ (trivial, four of order $3$, whole);
+  - order $10$: $C_{10}$ has $4$; $D_5$ has $8$ (trivial, five reflections, the rotations, whole);
+  - order $12$: $C_{12}$ has $6$; $C_6 \times C_2$ has $10$ (trivial; three of order $2$; one of order $3$; one of order $4$; three of order $6$; whole); $D_6$ has $16$ (trivial; seven of order $2$; one of order $3$; three of order $4$; three of order $6$; whole); $A_4$ has $10$ (trivial; three of order $2$; four of order $3$; $V_4$; whole); the dicyclic group of order $12$ has $8$ (trivial; one of order $2$; one of order $3$; three of order $4$; one of order $6$; whole);
+  - order $14$: $C_{14}$ has $4$; $D_7$ has $10$.
+
+  At each order the numbers differ, except $C_6 \times C_2$ and $A_4$ at order $12$. These two have $4$ and $7$ atoms (subgroups of prime order), so their posets differ too (statement 6 of [[grp.order.isomorphism-invariants]]).
+
+  *The two groups of order $16$.* Both are $\lbrace a^k b^\epsilon : 0 \le k < 8,\ \epsilon \in \lbrace 0, 1 \rbrace \rbrace$, with $a^8 = b^2 = e$; in $C_8 \times C_2$, $b a = a b$, and in $M_{16}$, $b a = a^5 b$, so $b a^k = a^{5k} b$ (the group is the semidirect product of $\langle a \rangle$ by $\langle b \rangle$ acting as $a \mapsto a^5$, an automorphism of order $2$ of $C_8$ since $5^2 \equiv 1 \pmod 8$). $C_8 \times C_2$ is abelian and $M_{16}$ is not, since $ba \ne ab$ there ($a^5 \ne a$); so they are not isomorphic. In both groups,
+
+  $$(a^k b)^2 = a^{2k} \text{ in } C_8 \times C_2, \qquad (a^k b)^2 = a^k a^{5k} = a^{6k} \text{ in } M_{16} .$$
+
+  In both, $a^k b$ has order $2$ if $4 \mid k$, order $4$ if $k \equiv 2 \pmod 4$, and order $8$ if $k$ is odd, since $a^{2k}$ and $a^{6k}$ are both trivial iff $4 \mid k$ and both have order $4$ iff $k$ is odd. So in both the elements of order $2$ are $a^4, b, a^4 b$, the elements of order $4$ are $a^2, a^6, a^2 b, a^6 b$, and the other eight non-identity elements have order $8$. Now list the subgroups of either group, writing $V = \lbrace e, a^4, b, a^4 b \rbrace$ and $W = \lbrace e, a^2, a^4, a^6, b, a^2 b, a^4 b, a^6 b \rbrace$; both are subgroups, since $a^2$ and $b$ commute in both groups ($b a^2 b^{-1} = a^{10} = a^2$ in $M_{16}$).
+
+  - order $2$: $\langle a^4 \rangle$, $\langle b \rangle$, $\langle a^4 b \rangle$;
+  - order $4$: the cyclic ones $\langle a^2 \rangle$ and $\langle a^2 b \rangle$ (each contains two of the four elements of order $4$), and $V$, the only subgroup of order $4$ with no element of order $4$;
+  - order $8$: the cyclic ones $\langle a \rangle$ and $\langle ab \rangle$ (each contains four of the eight elements of order $8$: $\langle ab \rangle$ consists of $e, a^2, a^4, a^6$ and the $a^k b$ with $k$ odd), and $W$, the only subgroup of order $8$ with no element of order $8$, since $W$ is exactly the set of elements of order at most $4$;
+  - the trivial subgroup and the whole group.
+
+  That is $11$ subgroups in each. The covers are the same in both: each subgroup of order $2$ covers $\lbrace e \rbrace$; $\langle a^4 \rangle$ is covered by $\langle a^2 \rangle$, $\langle a^2 b \rangle$ and $V$, and $\langle b \rangle$, $\langle a^4 b \rangle$ only by $V$; $\langle a^2 \rangle$ is covered by $\langle a \rangle$, $\langle ab \rangle$ and $W$, and $\langle a^2 b \rangle$ and $V$ only by $W$; the three subgroups of order $8$ are covered by the whole group. (Each inclusion is read off the lists; for instance $\langle a^2 b \rangle \not\le \langle ab \rangle$ because $a^2 b$ is not of the form $a^k b$ with $k$ odd.) So matching each subgroup of $C_8 \times C_2$ with the subgroup of $M_{16}$ given by the same generators is a bijection carrying covers to covers both ways, and since the covers of a finite poset determine its order ([[grp.order.covering-and-hasse]]), it is an order isomorphism.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 750
+  last: 788
+solves: x.grp.order.order-isomorphism.11
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.search-the-small-groups-first]], [[tech.distinguish-by-an-invariant]], [[tech.read-the-hasse-diagram]].'
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.search-the-small-groups-first]], [[tech.distinguish-by-an-invariant]], [[tech.read-the-hasse-diagram]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.distinguish-by-an-invariant]], [[tech.read-the-hasse-diagram]].'
+references:
+- grp.classification.order-up-to-15
+- grp.order.covering-and-hasse
+- grp.order.isomorphism-invariants
+- grp.pgroups.modular-group
+- grp.zoo.counterexamples
+- lesson.grp.order.sets-families-multisets
+- tech.distinguish-by-an-invariant
+- tech.read-the-hasse-diagram
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.distinguish-by-an-invariant]], [[tech.read-the-hasse-diagram]].'
+  related_uses:
+  - 'The pair is one instance of a family: for every prime $p$ and $n \ge 3$ ($n \ge 4$ when $p = 2$),
+    the modular group of order $p^n$ ([[grp.pgroups.modular-group]]) has the subgroup poset of $C_{p^{n-1}}
+    \times C_p$. Exercise 20 of [[lesson.grp.order.sets-families-multisets]] shows that the same two groups
+    also have the same numbers of elements of each order. The catalogue of smallest witnesses is [[grp.zoo.counterexamples]].'

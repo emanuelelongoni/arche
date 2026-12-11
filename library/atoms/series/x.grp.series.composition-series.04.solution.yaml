@@ -1,0 +1,37 @@
+id: x.grp.series.composition-series.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $|G| = 12$; for example $C_{12}$, $A_4$, $D_6$. (b) $|G| = 120$; for example $S_5$ and $A_5 \times C_2$. (c) No.
+
+  *Marking.* The orders and the answer to (c) are fixed. The examples in (a) and (b) are not: a reader must check that the groups given are pairwise non-isomorphic and that each has a composition series with the stated factors. So this exercise is marked by a reader.
+
+  $G$ is not given as finite, but its composition factors are. Let $G = G_0 > G_1 > \cdots > G_n = 1$ be the series. If $G_{i+1}$ is finite, then $G_i$ is the union of $|G_i / G_{i+1}|$ cosets of $G_{i+1}$, disjoint and each of $|G_{i+1}|$ elements, so $G_i$ is finite and $|G_i| = |G_i / G_{i+1}|\,|G_{i+1}|$. Going up from $G_n = 1$, $G$ is finite and $|G|$ is the product of the orders of the factors. This is the argument of Part 1 of the proof for abelian groups, and the proof of [[grp.series.order-from-factors]].
+
+  (a) $2 \cdot 2 \cdot 3 = 12$. $C_{12}$ has factors $C_2, C_2, C_3$ ([[grp.series.eg-cyclic-groups]]); $A_4$ has $C_3, C_2, C_2$ ([[grp.series.eg-s3-a4-s4]]); $D_6$ has $C_2, C_3, C_2$ (Exercise 3(b)). They are pairwise non-isomorphic: $C_{12}$ is abelian and the others are not, and $D_6$ has an element of order $6$ while $A_4$ has none.
+
+  (b) $2 \cdot 60 = 120$. $S_5 > A_5 > 1$ ([[grp.series.eg-s5]]) and $A_5 \times C_2 > A_5 \times 1 > 1$, whose factors are $C_2$ and $A_5$. They are not isomorphic: $A_5 \times C_2$ has a central element of order $2$, and $S_5$ has trivial centre ([[grp.permutations.centre-of-sn]]).
+
+  (c) $2 \cdot 3 \cdot 3 = 18 \ne 24$.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 533
+  last: 558
+solves: x.grp.series.composition-series.04
+techniques: []
+references:
+- grp.permutations.centre-of-sn
+- grp.series.eg-cyclic-groups
+- grp.series.eg-s3-a4-s4
+- grp.series.eg-s5
+- grp.series.false-factors-determine-the-group
+- grp.series.groups-with-given-small-factors
+- grp.series.order-from-factors
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the order formula and looks up examples already computed.
+  related_uses:
+  - The groups of order $12$ are exactly the groups with composition factors $C_2, C_2, C_3$, a remark
+    taken up in [[grp.series.groups-with-given-small-factors]]; that the factors do not determine the
+    group is [[grp.series.false-factors-determine-the-group]].

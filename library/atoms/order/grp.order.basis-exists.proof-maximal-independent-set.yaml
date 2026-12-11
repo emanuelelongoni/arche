@@ -1,0 +1,37 @@
+id: grp.order.basis-exists.proof-maximal-independent-set
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A (a maximal independent set).**
+
+  *Idea.* Independence is tested on finitely many vectors at a time, so it passes to unions of chains, and Zorn's lemma gives a maximal independent set between $I$ and $S$. It spans, because a vector of $S$ outside its span could be adjoined.
+
+  *A step used below.* If $J$ is linearly independent and $v \notin \operatorname{span}(J)$, then $J \cup \lbrace v \rbrace$ is linearly independent. Indeed $v \notin J$, since $J \subseteq \operatorname{span}(J)$. A linear relation among distinct elements of $J \cup \lbrace v \rbrace$ can be written $c v + c_1 v_1 + \cdots + c_n v_n = 0$ with $v_1, \dots, v_n$ distinct elements of $J$ (put $c = 0$ if $v$ does not occur). If $c \ne 0$, then $v = -c^{-1}(c_1 v_1 + \cdots + c_n v_n) \in \operatorname{span}(J)$, which is false; so $c = 0$, and then $c_1 = \cdots = c_n = 0$ because $J$ is independent. Here the field is used: $c^{-1}$ exists.
+
+  Let $\mathcal{F}$ be the set of linearly independent sets $J$ with $I \subseteq J \subseteq S$, a family of subsets of $V$, non-empty because $I \in \mathcal{F}$. It is closed under unions of chains. Let $\mathcal{C}$ be a chain in $\mathcal{F}$ and $U = \bigcup \mathcal{C}$; then $I \subseteq U \subseteq S$. Let $u_1, \dots, u_n$ be distinct elements of $U$ with $c_1 u_1 + \cdots + c_n u_n = 0$, and $n \ge 1$. Each $u_i$ lies in a member $J_i$ of $\mathcal{C}$; the greatest $J$ of $J_1, \dots, J_n$ ([[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]]) contains all the $u_i$, and $J$ is independent, so every $c_i = 0$. So $U$ is independent and $U \in \mathcal{F}$.
+
+  By [[grp.order.zorn-for-set-families]], $\mathcal{F}$ has a maximal member $B$. Let $s \in S$. If $s \notin \operatorname{span}(B)$, then $B \cup \lbrace s \rbrace$ is independent by the step above, lies between $I$ and $S$, and strictly contains $B$; this contradicts the maximality of $B$. So $S \subseteq \operatorname{span}(B)$. Since $\operatorname{span}(B)$ is a subspace containing $S$, it contains $\operatorname{span}(S) = V$. So $B$ is a basis, and $I \subseteq B \subseteq S$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 326
+  last: 340
+cited_uses:
+- atom: grp.order.finite-poset-has-maximal
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+- atom: grp.order.maximal-and-greatest
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+legacy_target: grp.order.basis-exists
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- grp.order.zorn-for-set-families
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+  packaging:
+  - 'Direct, with a contradiction for spanning. Techniques: [[tech.take-a-maximal-object-by-zorn]], [[tech.finitely-many-elements-lie-in-one-member]].'

@@ -1,0 +1,18 @@
+id: grp.free.eg-certifying-consequences
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (certifying, and refuting, a consequence).** In $\langle s, t \mid s^2, t^2, (st)^3 \rangle$, is $w = t s t\, s^{-1} t^{-1} s^{-1}$ a consequence? Its value in $S_3$ (with $s, t \mapsto (1\,2), (2\,3)$) is $e$, and by the pair that settles it. A certificate in the sense of [[grp.free.consequence-of-relations]], statement 2, can be built mechanically. Each inverse letter $y^{-1}$ is $y^{-2}\, y$, and a factor $y^{-2}$ standing after a prefix $p$ is moved to the front as a conjugate: $p\, y^{-2} q = (p\, y^{-2} p^{-1})\, p\, q$. With $A = tst$:
+
+  $$w = \big(A\, (s^2)^{-1} A^{-1}\big)\;\big(As\, (t^2)^{-1} (As)^{-1}\big)\;\big(Ast\, (s^2)^{-1} (Ast)^{-1}\big)\;\big(t\,(st)^3\,t^{-1}\big)$$
+
+  holds in $F(s, t)$: after the three steps the remaining word is $A s t s = tststs = (ts)^3$, which is the last conjugate. Anyone can check the display by deleting inverse pairs.
+
+  To refute a consequence, find something that every move preserves and that $\epsilon$ and $w$ do not share. The image in $S_3$ is one such thing. A cheaper one: each relator here has even length ($2$, $2$, $6$), as does each inverse pair, so a move changes the length by an even number. A word of odd length, such as $ststs$, is therefore not a consequence; its value is the transposition $(2\,3)$. This parity is the sign of a permutation seen through the presentation.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 380
+  last: 388
+references:
+- grp.free.consequence-of-relations

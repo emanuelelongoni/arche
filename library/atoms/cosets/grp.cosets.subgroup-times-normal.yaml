@@ -1,0 +1,23 @@
+id: grp.cosets.subgroup-times-normal
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (a subgroup times a normal subgroup).** Let $H \le G$ and $N \trianglelefteq G$.
+
+  1. $hN = Nh$ for every $h \in H$, and $HN = NH$; so $HN$ is a subgroup of $G$, the join of $H$ and $N$.
+  2. $N \trianglelefteq HN$.
+  3. $H \cap N \trianglelefteq H$.
+  4. If $H$ is normal as well, then $HN \trianglelefteq G$ (part 2 of [[grp.cosets.normal-intersection-and-product]]).
+
+  Only one of the two factors needs to be normal for $HN$ to be a subgroup; if both are normal, $HN$ is normal; and $HN$ can be normal with neither factor normal ([[grp.cosets.false-normal-product-has-normal-factor]]). $H$ need not be normal in $HN$ ([[grp.cosets.eg-hn-in-s4]]), and $H \cap N$ need not be normal in $G$ ([[grp.cosets.false-intersection-with-normal-is-normal]]). No finiteness is assumed. When $H$ and $N$ are finite, $|HN| = |H||N| / |H \cap N|$ by [[grp.cosets.product-formula]].
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 184
+  last: 193
+references:
+- grp.cosets.eg-hn-in-s4
+- grp.cosets.false-intersection-with-normal-is-normal
+- grp.cosets.false-normal-product-has-normal-factor
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.product-formula

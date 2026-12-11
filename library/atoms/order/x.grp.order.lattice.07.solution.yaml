@@ -1,0 +1,32 @@
+id: x.grp.order.lattice.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines G and H do not belong.
+
+  Each line uses the one before: B needs the set $U$ named in A; C uses B's conclusion that $x$ is a lower bound of $U$; D collects C over all $x$; E needs D's $s \in U$; F names what E found.
+
+  G is false: $S$ need not lie in $U$. An element of $S$ is an upper bound of $S$ only if it is the greatest element of $S$; in $D(12)$ with $S = \lbrace 2, 3 \rbrace$, $U = \lbrace 6, 12 \rbrace$. H is false: an infimum lies below the elements of the set, not above; in the same example $s = 6$ does not lie above $12$. The proof needs no separate case for an empty $U$, because $U$ is never empty: by hypothesis $\varnothing$ has an infimum, which is the greatest element of $P$ ([[grp.order.eg-empty-join]]), and the greatest element is an upper bound of every subset $S$, so it lies in $U$.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 678
+  last: 704
+solves: x.grp.order.lattice.07
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]]: the supremum is defined as the smallest upper bound,
+    and it exists because the upper bounds have an infimum.'
+references:
+- grp.foundations.generated-subgroup
+- grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds
+- grp.order.eg-empty-join
+- grp.order.intersection-structure
+- tech.define-the-smallest-such-object
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]]: the supremum is defined as the smallest upper bound, and
+    it exists because the upper bounds have an infimum.'
+  related_uses:
+  - '[[grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds]] is this proof; [[grp.foundations.generated-subgroup]],
+    where the generated subgroup is the intersection of all subgroups containing the set; [[grp.order.intersection-structure]].'

@@ -1,0 +1,49 @@
+id: grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the diamond lemma: the product is too large to be proper.**
+
+  *Idea.* $MN$ is a normal subgroup that contains $M$ and is not $M$, so it is $G$; then the second isomorphism theorem reads off the opposite sides of the diamond.
+
+  *1.* $M$ and $N$ are normal, so $MN$ is a normal subgroup of $G$ and $D = M \cap N$ is normal in $G$ ([[grp.cosets.normal-intersection-and-product]]). Suppose $N \le M$. Then $N \le M < G$ with $N$ a maximal normal subgroup and $M$ normal, so $M = N$, which is excluded. So $N \not\le M$, and $M < MN \trianglelefteq G$. Since $M$ is a maximal normal subgroup, $MN = G$.
+
+  *2.* By the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applied to the subgroup $N$ and the normal subgroup $M$,
+
+  $$G/M = MN/M \cong N/(N \cap M) = N/D .$$
+
+  Exchanging the roles of $M$ and $N$ gives $G/N \cong M/D$.
+
+  *3.* $D$ is normal in $G$, so in $M$. By 2, $M/D \cong G/N$, which is simple because $N$ is a maximal normal subgroup ([[grp.homs.maximal-normal-subgroup]]). So $D$ is a maximal normal subgroup of $M$, by the same equivalence. Likewise for $N$.
+
+  *4.* The map $\varphi : G \to G/M \times G/N$, $g \mapsto (gM, gN)$, is a homomorphism with kernel $M \cap N = D$. It is onto: given $(xM, yN)$, write $x^{-1} y = mn$ with $m \in M$ and $n \in N$, using $G = MN$ from 1. Put $g = xm = y n^{-1}$. Then $gM = xM$ and $gN = yN$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/D \cong G/M \times G/N$. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 232
+  last: 251
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]],
+    and for 4 [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]],
+    and for 4 [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]],
+    and for 4 [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]],
+    and for 4 [[grp.homs.first-isomorphism]].'
+legacy_target: grp.series.two-maximal-normal-subgroups
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.first-isomorphism
+- grp.homs.maximal-normal-subgroup
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]],
+    and for 4 [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

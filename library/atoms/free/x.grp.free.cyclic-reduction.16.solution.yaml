@@ -1,0 +1,38 @@
+id: x.grp.free.cyclic-reduction.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Comparing lengths in $xz = zy$ gives $\ell(x) = \ell(y)$. We argue by induction on $\ell(z)$.
+
+  *If $\ell(z) \le \ell(x)$.* The first $\ell(z)$ letters of $xz$ are the first $\ell(z)$ letters of $x$, and the first $\ell(z)$ letters of $zy$ are $z$. So $x = z q$ for some word $q$. Then $z q z = x z = z y$, and cancelling $z$ on the left ([[grp.free.word-monoid]], statement 4) gives $y = q z$. Take $p = z$ and $k = 0$.
+
+  *If $\ell(z) > \ell(x)$.* The first $\ell(x)$ letters of $zy$ are the first $\ell(x)$ letters of $z$, and those of $xz$ are $x$; so $z = x z_1$ for a word $z_1$, shorter than $z$ because $x$ is non-empty. Then $x\, x z_1 = x z_1\, y$, and cancelling $x$ on the left gives $x z_1 = z_1 y$. By induction $x = pq$, $y = qp$ and $z_1 = (pq)^k p$, so $z = x z_1 = (pq)^{k+1} p$. $\blacksquare$
+
+  Since $x = pq$ and $y = qp$, $y$ is the rotation of $x$ by $\ell(p)$ places.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 867
+  last: 886
+solves: x.grp.free.cyclic-reduction.16
+techniques:
+- atom: tech.induct-on-word-length
+  citation: '[[tech.induct-on-word-length]]: induction on the length of $z$, removing one copy of $x$
+    from its front at each step.'
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
+- grp.free.rotations-of-a-word
+- grp.free.word-monoid
+- tech.induct-on-word-length
+annotations:
+  technique_note:
+  - '[[tech.induct-on-word-length]]: induction on the length of $z$, removing one copy of $x$ from its
+    front at each step.'
+  related_uses:
+  - This is the version of statement 1 of [[grp.free.conjugacy-in-free-groups]] for the monoid of words,
+    where nothing cancels, and the condition $g = d^k p$ there corresponds to $z = (pq)^k p$ here; the
+    case $x = y$ is about two words $x$ and $z$ that commute, and gives $x = pq = qp$ and $z = x^k p$;
+    statement 3 of [[grp.free.rotations-of-a-word]], applied to $p$ and $q$, then gives a common word
+    of which $x$ and $z$ are powers; [[grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator]] removes
+    letters from a conjugator in the same way.

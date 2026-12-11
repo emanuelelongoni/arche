@@ -1,0 +1,29 @@
+id: grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** They differ in idea. Proof A is an algorithm on entries: it never
+  looks at vectors or subspaces, it uses division only by an entry already known to be non-zero, and it
+  proves more than generation, namely the normal form $PAQ = \mathrm{diag}(1, \dots, 1, \det A)$, which
+  is the whole of [[grp.linear.row-reduction-in-gl]]. It is the proof that adapts to the integers ([[grp.linear.sl2-over-the-integers]]),
+  where the corner entry is reduced by repeated division with remainder instead of one division. Proof
+  B is geometric: it uses that the group generated is transitive on non-zero vectors and that the stabiliser
+  of a vector, modulo the transvections with that direction, is the same kind of group one dimension down.
+  It proves generation by all transvections, and needs a conjugation (Step 4) to reach the elementary
+  ones. Proof B is the one that generalises to groups that preserve a form, such as symplectic groups:
+  there most $E_{ij}(c)$ do not preserve the form, so row reduction by them leaves the group, but there
+  are still transvections that preserve the form, and the same induction on a stabiliser works. Both are
+  the move "multiply an arbitrary element by generators until it is the identity" ([[tech.reduce-to-the-identity-by-generators]]);
+  the sorting proof of [[grp.permutations.generators-of-sn]] is Proof A''s counterpart for $S_n$.'
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 263
+  last: 294
+source_proof_group:
+- grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
+- grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension
+references:
+- grp.linear.row-reduction-in-gl
+- grp.linear.sl2-over-the-integers
+- grp.permutations.generators-of-sn
+- tech.reduce-to-the-identity-by-generators

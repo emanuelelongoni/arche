@@ -1,0 +1,22 @@
+id: grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Both prove first that $ab = e$ and then that $e$ is a right identity,
+  and the second step is the same computation. The first step uses different ideas. Both proofs use the
+  left-inverse hypothesis twice: once to get $b$ with $ba = e$, and once more. The difference is the element
+  to which the second use is applied. Proof A applies it to $b$, bringing in a left inverse $c$ of $b$,
+  and evaluates $(cb)(ab)$. Proof B applies it to $ab$, inside a lemma that is worth knowing on its own:
+  in a semigroup with left identity and left inverses, $e$ is the only element equal to its own square.
+  The lemma fails in a monoid in general (in the integers under multiplication $0 \cdot 0 = 0$), and seeing
+  where it fails shows what the left inverses are for. Exercise 3 asks for the missing step of the mirror
+  image of the lemma, and Exercise 14 shows that every finite non-empty semigroup has an element equal
+  to its own square, which gives a second route to Exercise 11.'
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 325
+  last: 350
+source_proof_group:
+- grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
+- grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity
+references: []

@@ -1,0 +1,28 @@
+id: tech.track-a-parity-invariant
+kind: technique
+cluster: techniques
+status: draft
+body: Attach to each element a quantity with two values (the parity of the number of inversions, of n
+  minus the number of cycles, of the word length) and show that multiplying by any generator flips it;
+  this gives a homomorphism onto a group of order 2.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.track-a-parity-invariant
+  name: Track a parity that every generator flips
+  move: Attach to each element a quantity with two values (the parity of the number of inversions, of
+    n minus the number of cycles, of the word length) and show that multiplying by any generator flips
+    it; this gives a homomorphism onto a group of order 2.
+  cue: A claim that something cannot be done in an odd number of steps, or that the parity of a decomposition
+    does not depend on the decomposition.
+  instances:
+  - grp.permutations.sign
+  - grp.permutations.alternating-group
+  - grp.permutations.cayley
+  - grp.zoo.dn
+  - grp.zoo.euclidean-plane
+  near:
+  - tech.abelianise
+  - tech.check-well-definedness
+  - tech.induct-on-word-length
+references: []

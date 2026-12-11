@@ -1,0 +1,17 @@
+id: grp.free.axis-of-a-cyclically-reduced-word
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (the axis of a cyclically reduced word).** Let $c = y_1 \cdots y_n$ be a cyclically reduced word with $n \ge 1$. For an integer $i$ write $i = kn + j$ with $0 \le j < n$, and let $a_i = c^k\, y_1 \cdots y_j$ (a product in $F$). The *axis* of $c$ is $\mathcal{A}(c) = \lbrace a_i : i \in \mathbb{Z} \rbrace$.
+
+  1. $a_0 = e$, $a_{i+1} = a_i\, y_{j+1}$ for $i = kn + j$, and $c\, a_i = a_{i+n}$. The $a_i$ are all different and $\operatorname{dist}(a_i, a_{i'}) = |i - i'|$: the axis is a line in $T$, along which one reads $c$ over and over.
+  2. For every $r \in F$,
+     $$\operatorname{dist}(r, cr) = \ell(r^{-1} c r) = n + 2 \operatorname{dist}(r, \mathcal{A}(c)), \qquad \operatorname{dist}(r, \mathcal{A}(c)) = \min_i \operatorname{dist}(r, a_i).$$
+     So $c$ moves every vertex a distance at least $n$, and the vertices it moves exactly $n$ are those of $\mathcal{A}(c)$.
+  3. The set $S(c) = \lbrace h \in F : h \mathcal{A}(c) = \mathcal{A}(c) \rbrace$ is a subgroup of $F$ containing $c$. For each $h \in S(c)$ there is an integer $\tau(h)$ with $h a_i = a_{i + \tau(h)}$ for all $i$, and $\tau \colon S(c) \to \mathbb{Z}$ is an injective homomorphism. So $S(c)$ is infinite cyclic.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 197
+  last: 205
+references: []

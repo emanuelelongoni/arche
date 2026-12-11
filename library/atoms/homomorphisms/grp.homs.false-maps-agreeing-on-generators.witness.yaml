@@ -1,0 +1,15 @@
+id: grp.homs.false-maps-agreeing-on-generators.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $G = H = C_3 = \langle a \rangle$. Let $f$ be the identity map and let $t$ be the map with $t(e) = e$, $t(a) = a$ and $t(a^2) = e$. Both send $e$ to $e$ and agree on the generator $a$, but $f(a^2) = a^2 \ne e = t(a^2)$. The map $t$ is not a homomorphism: $t(a \cdot a) = e$ while $t(a)\,t(a) = a^2$.
+
+  *Where the argument fails.* In Proof A of [[grp.homs.determined-on-generators]], at the step showing that the agreement set is closed under products, which uses $t(xy) = t(x)t(y)$. Here the agreement set is $\lbrace e, a \rbrace$, which is not a subgroup.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 350
+  last: 358
+refutes: grp.homs.false-maps-agreeing-on-generators
+references:
+- grp.homs.determined-on-generators

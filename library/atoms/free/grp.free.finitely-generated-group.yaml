@@ -1,0 +1,16 @@
+id: grp.free.finitely-generated-group
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (finitely generated group; the number $d(G)$).** A group $G$ is *finitely generated* if $G = \langle S \rangle$ for some finite subset $S$ of $G$. For a finitely generated group, $d(G)$ is the least number of elements of a generating set. So $d(G) = 0$ exactly when $G$ is trivial (the empty set generates $\lbrace e \rbrace$), and $d(G) \le 1$ exactly when $G$ is cyclic.
+
+  A finitely generated group may have subgroups that are not finitely generated ([[grp.free.fg-subgroup-not-fg]]), and $d$ does not grow with the group: a subgroup can need more generators than the group ([[grp.free.false-generator-number-monotone]]). This library keeps the word *rank* for free groups ([[grp.free.rank]]).
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 130
+  last: 134
+references:
+- grp.free.false-generator-number-monotone
+- grp.free.fg-subgroup-not-fg
+- grp.free.rank

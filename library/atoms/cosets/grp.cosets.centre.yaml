@@ -1,0 +1,20 @@
+id: grp.cosets.centre
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition and proposition (the centre).** The *centre* of $G$ is the set of central elements:
+
+  $$Z(G) = \lbrace z \in G : zg = gz \text{ for all } g \in G \rbrace = C_G(G) = \bigcap_{x \in G} C_G(x) .$$
+
+  It is the union of the conjugacy classes of $G$ that have one element ([[grp.cosets.class-of-central-element]]). The group $G$ is *centreless*, or has *trivial centre*, if $Z(G) = \lbrace e \rbrace$. Then:
+
+  1. $Z(G)$ is a subgroup of $G$, and it is abelian.
+  2. $Z(G)$ is normal in $G$, and so is every subgroup of $Z(G)$.
+  3. $Z(G) = G$ if and only if $G$ is abelian.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 162
+  last: 172
+references:
+- grp.cosets.class-of-central-element

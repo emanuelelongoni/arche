@@ -1,0 +1,33 @@
+id: x.grp.series.series-and-refinements.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) By [[grp.series.order-from-factors]], $|G|$ is the product of the orders of the $k$ non-trivial factors. Each of these orders is at least $2$, so the product is at least $2^k$. It equals $2^k$ exactly when no order exceeds $2$, that is when every non-trivial factor has order $2$.
+
+  (b) Let $\mathcal{S}$ be a subnormal series of $G$ without repetition, and let $R$ be the set of its subnormal refinements without repetition. It is not empty, since $\mathcal{S}$ is one. A series without repetition with $t$ terms has $t - 1$ non-trivial factors, so by (a) $2^{t-1} \le |G|$, and the number of terms of a member of $R$ is bounded. Choose $\mathcal{R} \in R$ with the largest number of terms.
+
+  Suppose $\mathcal{R}$ had a proper subnormal refinement $\mathcal{R}'$. Deleting the repeated terms of $\mathcal{R}'$ keeps it subnormal (see [[grp.series.poly-x]]) and gives a series without repetition whose terms include every term of $\mathcal{R}$, hence of $\mathcal{S}$, in the same order, and at least one subgroup that is not a term of $\mathcal{R}$. So it is a refinement of $\mathcal{S}$ without repetition, it lies in $R$, and it has more terms than $\mathcal{R}$, against the choice of $\mathcal{R}$. So $\mathcal{R}$ has no proper subnormal refinement.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 628
+  last: 648
+solves: x.grp.series.series-and-refinements.07
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]].'
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.composition-series-exists
+- grp.series.false-every-series-has-an-unrefinable-refinement
+- grp.series.order-from-factors
+- grp.series.poly-x
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]].'
+  related_uses:
+  - 'Part (b) fails for $\mathbb{Z}$: [[grp.series.false-every-series-has-an-unrefinable-refinement]].
+    A series without repetition with no proper subnormal refinement is a composition series ([[grp.series.composition-iff-unrefinable]]),
+    so (b) proves again that every finite group has one ([[grp.series.composition-series-exists]]), and
+    more: every subnormal series of a finite group refines to one.'

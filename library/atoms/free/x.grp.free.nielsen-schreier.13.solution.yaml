@@ -1,0 +1,28 @@
+id: x.grp.free.nielsen-schreier.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  The additive group $\mathbb{Q}$ is one. Every finitely generated subgroup of $\mathbb{Q}$ is cyclic ([[grp.free.q-not-finitely-generated]], statement 1), and it has no element of finite order other than $0$, so it is trivial or infinite cyclic, hence free of rank $0$ or $1$ ([[grp.free.free-group-small-rank]]).
+
+  $\mathbb{Q}$ is not free. It is abelian, so if it were free its rank would be at most $1$ ([[grp.free.free-group-small-rank]], statement 4), and it would be trivial or infinite cyclic, hence finitely generated. But $\mathbb{Q}$ is not finitely generated (statement 2 of the same theorem on $\mathbb{Q}$).
+
+  So the theorem of this lesson has no converse of the form "a group whose small subgroups are free is free".
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 918
+  last: 935
+solves: x.grp.free.nielsen-schreier.13
+techniques: []
+references:
+- grp.free.abelian-subgroups-cyclic
+- grp.free.false-countable-implies-fg
+- grp.free.free-group-small-rank
+- grp.free.q-not-finitely-generated
+annotations:
+  technique_note:
+  - None from the registry. The solution recalls a group whose finitely generated subgroups are all cyclic
+    and compares it with the short list of abelian free groups.
+  related_uses:
+  - '[[grp.free.abelian-subgroups-cyclic]], statement 1, which says that inside a free group the abelian
+    subgroups look like the finitely generated subgroups of $\mathbb{Q}$; [[grp.free.false-countable-implies-fg]].'

@@ -1,0 +1,33 @@
+id: x.grp.extensions.split-extensions.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  *If $N$ has a complement $K$, then $N \not\le \Phi(P)$.* By the product formula $|K| = |P| / p$, so $K$ has index $p$. It is a maximal subgroup: if $K < L \le P$, then $p = [P : K] = [P : L]\,[L : K]$ with $[L : K] > 1$, so $[L : K] = p$ and $L = P$. Since $N \cap K = \lbrace e \rbrace$ and $N \ne \lbrace e \rbrace$, $N \not\le K$. So $N$ is not contained in this maximal subgroup, hence not in $\Phi(P)$. (When $P = N$, the complement is $\lbrace e \rbrace$, which is the maximal subgroup of a group of order $p$.)
+
+  *If $N \not\le \Phi(P)$, then $N$ has a complement.* There is a maximal subgroup $M$ with $N \not\le M$. Every maximal subgroup of a finite $p$-group is normal of index $p$ ([[grp.pgroups.maximal-subgroups]]). $N \cap M$ is a proper subgroup of $N$, which has prime order $p$, so $N \cap M = \lbrace e \rbrace$. $NM$ is a subgroup, because $M$ is normal, and it strictly contains $M$, because $N \not\le M$; by maximality $NM = P$. So $M$ is a complement of $N$, and a normal one. $\blacksquare$
+
+  In the second half the complement found is normal, so by [[grp.extensions.retraction-gives-direct-product]] $N$ is then a direct factor of $P$. For example in $D_4$, $\Phi(D_4) = \langle r^2 \rangle$, the centre, which has no complement (Exercise 3); in $C_4 \times C_2$ the subgroup $\langle (0, 1) \rangle$ is not in $\Phi = \langle (2, 0) \rangle$ and is a direct factor.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 533
+  last: 550
+solves: x.grp.extensions.split-extensions.10
+techniques:
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]].'
+references:
+- grp.extensions.retraction-gives-direct-product
+- grp.nilpotent.frattini-nilpotent
+- grp.nilpotent.frattini-subgroup
+- grp.nilpotent.frattini-subgroup-definition
+- grp.permutations.primitive-group
+- grp.pgroups.maximal-subgroups
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]].'
+  related_uses:
+  - The same move, a normal subgroup outside a maximal subgroup filling the group, appears in [[grp.nilpotent.frattini-nilpotent]]
+    and [[grp.permutations.primitive-group]]. The definition of $\Phi$ used here is [[grp.nilpotent.frattini-subgroup-definition]];
+    that $\Phi$ is the set of non-generators is [[grp.nilpotent.frattini-subgroup]].

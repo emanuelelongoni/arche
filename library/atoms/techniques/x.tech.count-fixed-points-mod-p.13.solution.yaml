@@ -1,0 +1,32 @@
+id: x.tech.count-fixed-points-mod-p.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A question about normal Sylow subgroups of a group of a given order: the Sylow counts narrow the possibilities, and when a Sylow subgroup has prime order its elements can be counted. Fixed points play no part beyond what is already in Sylow's theorems.
+
+  By [[grp.sylow.counting]], $n_3$ divides $4$ and is $1$ modulo $3$, so $n_3 \in \lbrace 1, 4 \rbrace$. If $n_3 = 1$, the Sylow $3$-subgroup is normal ([[grp.sylow.normal-iff-unique]]). Suppose $n_3 = 4$. The four Sylow $3$-subgroups have order $3$, so two different ones meet only in $e$ (their intersection is a proper subgroup of a group of prime order). Each holds $2$ elements of order $3$, so $G$ has $4 \cdot 2 = 8$ elements of order $3$. That leaves $12 - 8 = 4$ elements whose order is not $3$. A Sylow $2$-subgroup has $4$ elements, none of order $3$, so it consists of exactly those $4$ elements. Hence there is only one Sylow $2$-subgroup, and it is normal.
+
+  $A_4$ shows that the second case occurs: it has four Sylow $3$-subgroups and the normal Sylow $2$-subgroup $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 488
+  last: 505
+solves: x.tech.count-fixed-points-mod-p.13
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+references:
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-12
+- grp.sylow.order-p2q
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - '[[grp.sylow.order-12]]; [[grp.sylow.order-p2q]].'

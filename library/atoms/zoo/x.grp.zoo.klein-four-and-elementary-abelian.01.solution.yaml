@@ -1,0 +1,34 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $V_4$: (c), (f). $C_4$: (a), (b), (d), (e).
+
+  By [[grp.zoo.v4-characterisation]], a group of order $4$ is $C_4$ if it has an element of order $4$ and $V_4$ if it has none; so it is enough to look for an element of order $4$, or to check that every element squares to the identity.
+
+  (a) The units modulo $5$ are $1, 2, 3, 4$, and $2^2 = 4 \ne 1$, so $2$ has order $4$: $C_4$.
+  (b) The units modulo $10$ are $1, 3, 7, 9$, and $3^2 = 9 \ne 1$, so $3$ has order $4$: $C_4$.
+  (c) The units modulo $12$ are $1, 5, 7, 11$, and $25$, $49$, $121$ each leave remainder $1$ on division by $12$: $V_4$.
+  (d) $i^2 = -1 \ne 1$, so $i$ has order $4$: $C_4$.
+  (e) The quarter turn has order $4$: $C_4$.
+  (f) Each reflection, done twice, is the identity, and so is the half turn: $V_4$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 499
+  last: 523
+solves: x.grp.zoo.klein-four-and-elementary-abelian.01
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-8
+- grp.zoo.q8
+- grp.zoo.v4-characterisation
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The number of elements of each order separates the groups of order $8$ in [[grp.classification.order-8]];
+    it separates $Q_8$ from $D_4$ in [[grp.zoo.q8]].

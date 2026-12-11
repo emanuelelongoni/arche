@@ -1,0 +1,31 @@
+id: grp.actions.orbits-partition.proof-check-equivalence
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that the orbits partition $X$.**
+
+  *Idea.* Each of the three properties of an equivalence relation comes from one feature of a group: the identity, inverses, products.
+
+  *Reflexive.* For $x \in X$ we have $x = e \cdot x$ by the first axiom of an action, so $x \sim x$.
+
+  *Symmetric.* Suppose $x \sim y$, say $y = g \cdot x$. Then $g^{-1} \cdot y = g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, using the second axiom and then the first. So $y \sim x$.
+
+  *Transitive.* Suppose $x \sim y$ and $y \sim z$, say $y = g \cdot x$ and $z = h \cdot y$. Then $z = h \cdot (g \cdot x) = (hg) \cdot x$ by the second axiom, so $x \sim z$.
+
+  The class of $x$ is the set of all $y$ with $x \sim y$, which is $\lbrace g \cdot x : g \in G \rbrace = G \cdot x$. The classes of an equivalence relation partition the set it is defined on, so the orbits partition $X$. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 132
+  last: 147
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]].'
+legacy_target: grp.actions.orbits-partition
+references:
+- grp.actions.action
+annotations:
+  uses_note:
+  - '[[grp.actions.action]].'
+  packaging:
+  - Direct.

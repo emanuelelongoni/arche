@@ -1,0 +1,24 @@
+id: x.grp.linear.order-of-gl.11
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 11.** The lines below, put in the right order, prove that $|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1} (q^n - q^i)$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+  A. That span has dimension $i$, so it contains exactly $q^i$ vectors.
+  B. Any non-zero vector other than $v_1, \dots, v_i$ may be taken as $v_{i+1}$, so there are $q^n - 1 - i$ choices.
+  C. A matrix is invertible exactly when its columns form a basis of $\mathbb{F}_q^n$, so $|GL_n(\mathbb{F}_q)|$ is the number of ordered bases $(v_1, \dots, v_n)$, where $v_j$ is column $j$.
+  D. Removing those $q^i$ vectors from the $q^n$ vectors of $\mathbb{F}_q^n$ leaves $q^n - q^i$ choices for $v_{i+1}$, whatever $v_1, \dots, v_i$ were.
+  E. Count these ordered bases by choosing $v_1, \dots, v_n$ one at a time: let $0 \le i < n$, and suppose $v_1, \dots, v_i$ have been chosen, linearly independent.
+  F. The determinant is a homomorphism onto $\mathbb{F}_q^\ast$, so each non-zero value of the determinant is taken by the same number of matrices.
+  G. An $n$-tuple of linearly independent vectors in $\mathbb{F}_q^n$ is a basis, so multiplying these numbers of choices for $i = 0, \dots, n-1$ counts the ordered bases: $\prod_{i=0}^{n-1} (q^n - q^i)$.
+  H. The vectors $v_1, \dots, v_i, v$ are linearly independent exactly when $v$ is not in the span of $v_1, \dots, v_i$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 689
+  last: 715
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

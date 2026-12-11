@@ -1,0 +1,23 @@
+id: x.grp.sylow.existence.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: '**Answer.** Compare the coefficients of $x^{p^n}$ on the two sides of (3). On the left it is $\binom{p^n
+  m}{p^n}$, reduced modulo $p$, by the binomial theorem. On the right, $(1 + x^{p^n})^m = \sum_{j=0}^{m}
+  \binom{m}{j} x^{p^n j}$, and the exponent $p^n j$ equals $p^n$ only for $j = 1$, so the coefficient
+  is $\binom{m}{1} = m$. Equal polynomials have equal coefficients.'
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 521
+  last: 541
+solves: x.grp.sylow.existence.05
+techniques: []
+references:
+- grp.actions.lucas-congruence
+- grp.sylow.binomial-congruence.proof-freshman-power
+annotations:
+  technique_note:
+  - None from the registry. The step compares one coefficient of two equal polynomials.
+  related_uses:
+  - This is the last step of [[grp.sylow.binomial-congruence.proof-freshman-power]]; the same comparison,
+    with $(1 + x)^{pa} = (1 + x^p)^a$, proves [[grp.actions.lucas-congruence]].

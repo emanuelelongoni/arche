@@ -1,0 +1,36 @@
+id: x.grp.products.internal-semidirect-product.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (b) $(1\,2\,3\,4) = (1\,2)(3\,4) \cdot (1\,3)(2\,4) \cdot (1\,2\,3) \cdot (1\,2)$ and $(1\,3) = e \cdot e \cdot (1\,2\,3) \cdot (1\,2)$. (c) No.
+
+  (a) $W \trianglelefteq V$ because $V$ is abelian, and $V = W \rtimes H_2$ since $H_2 \not\le W$ and $2 \cdot 2 = 4$. $V \trianglelefteq A_4$ and $A_4 = V \rtimes H_3$ by [[grp.products.eg-s4-over-klein]]. $A_4 \trianglelefteq S_4$ and $S_4 = A_4 \rtimes H_4$ by [[grp.products.eg-sn-by-a-transposition]]. So by [[grp.products.semidirect-iterated]] every element is $h_1 h_2 h_3 h_4$ in exactly one way, and $24 = 2 \cdot 2 \cdot 3 \cdot 2$.
+
+  (b) Peel the factors off from the right. $(1\,2\,3\,4)$ is odd, so $h_4 = (1\,2)$, and $(1\,2\,3\,4)(1\,2) = (1\,3\,4)$. Next $h_3 = c^k$ with $(1\,3\,4) c^{-k} \in V$, $c = (1\,2\,3)$: for $k = 1$, $(1\,3\,4)(1\,3\,2) = (1\,4)(2\,3) \in V$, so $h_3 = (1\,2\,3)$. Next $(1\,4)(2\,3) = h_1 h_2$: since $(1\,4)(2\,3) \notin W$, $h_2 = (1\,3)(2\,4)$ and $h_1 = (1\,4)(2\,3)(1\,3)(2\,4) = (1\,2)(3\,4)$. For $(1\,3)$: it is odd, so $h_4 = (1\,2)$, and $(1\,3)(1\,2) = (1\,2\,3)$, so $h_3 = (1\,2\,3)$ and $h_1 = h_2 = e$.
+
+  (c) Conjugating $(1\,2)(3\,4)$ by $(1\,3)$ relabels it to $(3\,2)(1\,4) = (1\,4)(2\,3) \notin W$. So the chain is not a chain of normal subgroups of $S_4$; the theorem needs each term to be normal only in the next. As an iterated product, $S_4 \cong \bigl((C_2 \times C_2) \rtimes C_3\bigr) \rtimes C_2$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 965
+  last: 988
+solves: x.grp.products.internal-semidirect-product.18
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.rewrite-to-a-normal-form]] in (b); [[tech.conjugate-by-relabelling]] in (c).'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]] in (b); [[tech.conjugate-by-relabelling]] in (c).'
+references:
+- grp.products.eg-s4-over-klein
+- grp.products.eg-sn-by-a-transposition
+- grp.products.semidirect-iterated
+- grp.products.wreath-product
+- grp.series.subnormal-subgroup
+- tech.conjugate-by-relabelling
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]] in (b); [[tech.conjugate-by-relabelling]] in (c).'
+  related_uses:
+  - The same peeling from the right finds the coordinates of an element of a wreath product ([[grp.products.wreath-product]]);
+    chains with each term normal in the next are the subnormal series of [[grp.series.subnormal-subgroup]].

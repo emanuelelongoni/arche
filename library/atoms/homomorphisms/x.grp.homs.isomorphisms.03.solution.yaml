@@ -1,0 +1,23 @@
+id: x.grp.homs.isomorphisms.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Since $f$ is a homomorphism, $f\big(g(x)\, g(y)\big) = f(g(x))\, f(g(y)) = xy$, and also $f\big(g(xy)\big) = xy$. So $g(x) g(y)$ and $g(xy)$ have the same image under $f$, and since $f$ is injective, $g(x)\, g(y) = g(xy)$.
+
+  The step uses both halves of "isomorphism": that $f$ preserves products (to compute $f(g(x) g(y))$) and that $f$ is injective (to cancel $f$). It does not use that $f$ is surjective, except to have $g$ defined on all of $H$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 499
+  last: 520
+solves: x.grp.homs.isomorphisms.03
+techniques: []
+references:
+- grp.homs.false-monotone-bijection-inverse-monotone
+- grp.homs.inverse-of-isomorphism
+annotations:
+  technique_note:
+  - None from the registry. The step compares two elements by their images under an injective map.
+  related_uses:
+  - The same comparison proves part 1 of [[grp.homs.inverse-of-isomorphism]]. Its failure for ordered
+    sets is [[grp.homs.false-monotone-bijection-inverse-monotone]].

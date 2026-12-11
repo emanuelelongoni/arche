@@ -1,0 +1,38 @@
+id: x.grp.linear.order-of-gl.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $x \mapsto Ax$ with $A = \mathrm{diag}(1, 2)$. (b) None exists. (c) $x \mapsto Ax$ with $A = \begin{pmatrix} 0 & 2 \\ 1 & 0 \end{pmatrix}$.
+
+  Write $G$ as $\mathbb{F}_3^2$; its automorphisms are the maps $x \mapsto Ax$ with $A \in GL_2(\mathbb{F}_3)$ ([[grp.linear.aut-of-elementary-abelian]]), and $A$ fixes $x$ exactly when $(A - I)x = 0$.
+
+  (a) $A = \mathrm{diag}(1, 2)$ has $A^2 = I \ne A$, so order $2$. $(A - I)x = (0, x_2)$, which is zero exactly when $x_2 = 0$: the three elements $(0, 0), (1, 0), (2, 0)$.
+
+  (b) Suppose $A^3 = I$. In characteristic $3$, $(A - I)^3 = A^3 - 3A^2 + 3A - I = A^3 - I = 0$, by the binomial theorem, since $A$ and $I$ commute. If $A - I$ were invertible, its cube would be invertible, not $0$. So $A - I$ is singular, and some $x \ne 0$ has $Ax = x$. Then $A$ fixes $0, x, 2x$: every automorphism of order $3$ fixes at least three elements, and none fixes only the identity.
+
+  (c) $A^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = -I$, so $A^4 = I$ and $A^2 \ne I$: order $4$. $\det(A - I) = \det \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix} = 1 - 2 = -1 \ne 0$, so $A - I$ is invertible and only $x = 0$ is fixed.
+
+  *Marking.* The answers to (a) and (c) are not unique, and the marking checks the stated property, not the matrix. In (a) any automorphism of order $2$ with exactly three fixed elements is correct: there are $12$, the involutions of $GL_2(\mathbb{F}_3)$ other than $-I$ (Exercise 17), each of which fixes the three vectors of its line $E_+$. In (c) any $A$ of order $4$ with $A - I$ invertible is correct.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 661
+  last: 688
+solves: x.grp.linear.order-of-gl.10
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.p-subgroups-fix-a-vector
+- grp.products.semidirect-product
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The argument of (b) shows that every element of order $p$ in $GL_n(\mathbb{F}_p)$ fixes a non-zero
+    vector, the first case of [[grp.linear.p-subgroups-fix-a-vector]]. The automorphism in (c) generates
+    a group $C_4$ acting on $C_3^2$ with no non-trivial fixed points, from which a semidirect product
+    $C_3^2 \rtimes C_4$ of order $36$ is built ([[grp.products.semidirect-product]]). The number of automorphisms
+    of order $2$ is found in Exercise 17.

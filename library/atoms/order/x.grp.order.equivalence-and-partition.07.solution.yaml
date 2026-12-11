@@ -1,0 +1,39 @@
+id: x.grp.order.equivalence-and-partition.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $1, 2, 5, 15, 52$. (b) The partitions $\lbrace 1, 2 \rbrace \lbrace 3, 4 \rbrace$, $\lbrace 1, 3 \rbrace \lbrace 2, 4 \rbrace$, $\lbrace 1, 4 \rbrace \lbrace 2, 3 \rbrace$: three. (c) $15$. (d) $\dfrac{n!}{k_1! \cdots k_m! \cdot c_1! \, c_2! \cdots}$, where $c_j$ is the number of the $k_i$ equal to $j$.
+
+  By [[grp.order.equivalence-and-partition]] we may count partitions instead of relations.
+
+  (a) Let $B_n$ be the number of partitions of an $n$-element set, with $B_0 = 1$ (the empty partition). A partition of a set with $n + 1$ elements is given by choosing the other members of the block of the last element, $j$ of the remaining $n$ (in $\binom{n}{j}$ ways), and a partition of the $n - j$ elements left. So $B_{n+1} = \sum_{j=0}^{n} \binom{n}{j} B_{n-j}$. This gives $B_1 = 1$, $B_2 = 1 + 1 = 2$, $B_3 = 2 + 2 + 1 = 5$, $B_4 = 5 + 3 \cdot 2 + 3 \cdot 1 + 1 = 15$ and $B_5 = 15 + 4 \cdot 5 + 6 \cdot 2 + 4 \cdot 1 + 1 = 52$.
+
+  (b) The partner of $1$ can be $2$, $3$ or $4$, and the other two elements form the second block.
+
+  (c) The partner of the smallest element: $5$ choices. The partner of the smallest element left: $3$ choices. The last two form a block. $5 \cdot 3 \cdot 1 = 15$.
+
+  (d) Write the $n$ elements in a row ($n!$ ways) and cut the row into consecutive pieces of sizes $k_1, \dots, k_m$ in that order. Every partition with the prescribed sizes arises, and it arises once for each way of reordering the elements inside each block ($k_1! \cdots k_m!$) and of permuting among themselves the blocks of equal size ($c_1! c_2! \cdots$). Dividing gives the formula. For (b): $4!/(2!\,2!\,2!) = 3$; for (c): $6!/(2!\,2!\,2!\,3!) = 15$.
+
+  The three partitions in (b) match the three products of two disjoint transpositions in $S_4$: the pairing $\lbrace a, b \rbrace \lbrace c, d \rbrace$ goes with $(a\,b)(c\,d)$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 591
+  last: 621
+solves: x.grp.order.equivalence-and-partition.07
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.order.eg-cycles-as-classes
+- grp.order.eg-partitions-of-a-three-set
+- grp.order.equivalence-and-partition
+- grp.permutations.conjugacy-is-cycle-type
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - Counting the elements of $S_n$ with a given cycle type uses the same division by symmetries, since
+    the cycles of a permutation partition the points ([[grp.order.eg-cycles-as-classes]], [[grp.permutations.conjugacy-is-cycle-type]]).
+    The numbers $B_n$ also count the orbit partitions in [[grp.order.eg-partitions-of-a-three-set]].

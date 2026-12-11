@@ -1,0 +1,23 @@
+id: x.grp.solvable.derived-subgroup.06
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 6.** The following argument claims that the set of commutators of any group is a subgroup. Exactly one step is wrong. Which, and why?
+
+  > Let $C$ be the set of all commutators $[a,b]$ with $a, b \in G$.
+  > (1) $e = [e, e]$, so $e \in C$.
+  > (2) $[a,b]^{-1} = (aba^{-1}b^{-1})^{-1} = bab^{-1}a^{-1} = [b,a]$, so $C$ is closed under inverses.
+  > (3) For a product, $[a,b][c,d] = aba^{-1}b^{-1}cdc^{-1}d^{-1}$.
+  > (4) Rearranging the eight factors, this equals $ac \cdot bd \cdot c^{-1}a^{-1} \cdot d^{-1}b^{-1}$.
+  > (5) Since $(ac)^{-1} = c^{-1}a^{-1}$ and $(bd)^{-1} = d^{-1}b^{-1}$, this is $(ac)(bd)(ac)^{-1}(bd)^{-1} = [ac, bd]$.
+  > (6) So $C$ contains $e$ and is closed under inverses and products, and by the subgroup test it is a subgroup.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 497
+  last: 520
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

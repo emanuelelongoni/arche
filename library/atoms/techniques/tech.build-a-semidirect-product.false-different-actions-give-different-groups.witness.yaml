@@ -1,0 +1,16 @@
+id: tech.build-a-semidirect-product.false-different-actions-give-different-groups.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $N = V_4$, $H = C_2$. $\operatorname{Aut}(V_4)$, which permutes the three non-zero vectors as $S_3$ does, has three elements of order $2$; each swaps two non-zero vectors and fixes the third. So there are three different non-trivial homomorphisms $C_2 \to \operatorname{Aut}(V_4)$. Each product is non-abelian of order $8$. In each, if $\sigma$ is the swap used and $u$ the vector it fixes, the involutions are the three $(v, e)$ with $v \ne 0$, and the $(v, b)$ with $(v, b)^2 = (v + \sigma v, e) = e$, that is $\sigma v = v$, that is $v \in \lbrace 0, u \rbrace$: five in all. A non-abelian group of order $8$ with five involutions is $D_4$ ([[grp.classification.order-8]]), so all three products are $D_4$. This is the smallest witness: below order $8$ the only case with $\operatorname{Aut}(N)$ and $H$ both non-trivial is $\mathbb{Z}/3 \rtimes C_2$, with one non-trivial action, and at order $8$ the case $N = C_4$ also has only one. A witness with a cyclic $N$ is $\mathbb{Z}/7 \rtimes C_3$, with $b$ acting as $\mu_2$ or as $\mu_4$.
+
+  *The step that breaks.* An isomorphism between the two products need not be the identity on the set $N \times H$. If $\beta \in \operatorname{Aut}(N)$ and $a \in \operatorname{Aut}(H)$ satisfy $f'(a(h)) = \beta f(h) \beta^{-1}$ for all $h$, then $(n, h) \mapsto (\beta(n), a(h))$ is an isomorphism ([[grp.products.semidirect-isomorphism-criterion]]). In the witness the three swaps are conjugate in $\operatorname{Aut}(V_4)$, so $\beta$ can be chosen with $a$ the identity; for $\mathbb{Z}/7 \rtimes C_3$, $\mu_4 = \mu_2^2$, so $a(b) = b^2$ works with $\beta$ the identity.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 235
+  last: 245
+refutes: tech.build-a-semidirect-product.false-different-actions-give-different-groups
+references:
+- grp.classification.order-8
+- grp.products.semidirect-isomorphism-criterion

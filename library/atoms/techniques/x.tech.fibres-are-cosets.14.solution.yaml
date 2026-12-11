@@ -1,0 +1,38 @@
+id: x.tech.fibres-are-cosets.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* To show that another subgroup $K$ of the same order lies in $N$, look at its image in $G/N$ and show that the image is the identity alone. The size of that image is found from the fibres of the quotient map restricted to $K$, and then a divisibility argument squeezes it to $1$.
+
+  Let $K \le G$ with $|K| = |N|$, and let $\pi \colon G \to G/N$ be the quotient map, a homomorphism with kernel $N$. Its restriction to $K$ is a homomorphism with kernel $K \cap N$. By the move, each non-empty fibre of $\pi$ on $K$ is a coset of $K \cap N$ in $K$, so
+
+  $$|K| = |K \cap N| \cdot |\pi(K)|,$$
+
+  and $|\pi(K)|$ divides $|K| = |N|$. Also $\pi(K)$ is a subgroup of $G/N$, so $|\pi(K)|$ divides $|G/N| = [G : N]$ ([[grp.cosets.lagrange]]). As $|N|$ and $[G : N]$ are coprime, $|\pi(K)| = 1$. So $\pi(k) = N$ for every $k \in K$, that is, $K \subseteq N$, and since the two have the same order, $K = N$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 502
+  last: 521
+solves: x.tech.fibres-are-cosets.14
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]] for the size of $\pi(K)$; [[tech.squeeze-by-coprime-divisibility]]
+    to make it $1$.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.fibres-are-cosets]] for the size of $\pi(K)$; [[tech.squeeze-by-coprime-divisibility]]
+    to make it $1$.'
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-coprime-index-unique
+- grp.homs.second-isomorphism
+- grp.sylow.normal-iff-unique
+- tech.fibres-are-cosets
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]] for the size of $\pi(K)$; [[tech.squeeze-by-coprime-divisibility]] to
+    make it $1$.'
+  related_uses:
+  - '[[grp.cosets.normal-coprime-index-unique]]; [[grp.homs.second-isomorphism]], where the same count
+    becomes an isomorphism $KN/N \cong K/(K \cap N)$; [[grp.sylow.normal-iff-unique]].'

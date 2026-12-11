@@ -1,0 +1,36 @@
+id: x.grp.products.complements-and-splitting.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** All three are false.
+
+  (a) *Witness:* $G = D_4$, $N = \lbrace e, r^2, s, r^2 s \rbrace$ and $M = \langle r^2 \rangle$. Both are normal ($N$ has index $2$, $M$ is the centre). $N$ is complemented in $D_4$ by $\langle rs \rangle$, since $rs \notin N$ and $|N| \cdot 2 = 8$. $M$ is complemented in $N$ by $\langle s \rangle$. But $M$ has no complement in $D_4$: it would have order $4$, and every subgroup of order $4$ contains $r^2$ ([[grp.products.false-complement-passes-to-smaller-normal]]). The natural candidate, the product of $\langle s \rangle$ and $\langle rs \rangle$, is $\lbrace e, s, rs, s \cdot rs \rbrace = \lbrace e, s, rs, r^3 \rbrace$ (using $s r s = r^{-1}$), which is not a subgroup since $(r^3)^2 = r^2$ is missing.
+
+  (b) *Witness:* $G = C_4 \times C_2$, written additively, $N = \lbrace 0 \rbrace \times C_2$ and $K = \lbrace (0,0), (2,0), (0,1), (2,1) \rbrace$. Then $N$ is complemented by $C_4 \times \lbrace 0 \rbrace$. A complement of $K$ has order $2$, but the three elements of order $2$, namely $(2, 0)$, $(0, 1)$, $(2, 1)$, all lie in $K$. With the conditions $N \ne \lbrace e \rbrace$ and $K \ne G$ no group of order below $8$ is a witness; the script checks the groups of order at most $7$. Without the condition on $N$, $C_4$ with $N = \lbrace e \rbrace$ is a witness.
+
+  (c) *Witness:* let $G = \mathbb{Z}/3 \rtimes_\varphi \mathbb{Z}$ with $\varphi_k(x) = (-1)^k x$ ([[grp.products.semidirect-product]]), so $(x, k)(y, l) = (x + (-1)^k y,\ k + l)$, and $N = \mathbb{Z}/3 \times \lbrace 0 \rbrace$. The projection to the second coordinate is a surjective homomorphism onto $\mathbb{Z}$ with kernel $N$, so $G/N \cong \mathbb{Z}$. But $(1, 0)(0, 1) = (1, 1)$ and $(0, 1)(1, 0) = (2, 1)$, so $G$ is not abelian, while $N \times \mathbb{Z}$ is. What is true is $G \cong N \rtimes \mathbb{Z}$ ([[grp.products.infinite-cyclic-quotient-splits]]): the quotient decides that the extension splits, not that it is direct.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 696
+  last: 719
+solves: x.grp.products.complements-and-splitting.08
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.search-the-small-groups-first]], [[tech.rule-out-a-complement-by-element-orders]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.products.false-complement-passes-to-smaller-normal
+- grp.products.infinite-cyclic-quotient-splits
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-iterated
+- grp.products.semidirect-product
+- tech.rule-out-a-complement-by-element-orders
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - Part (a) is the reason complements in a chain of normal subgroups cannot simply be multiplied; when
+    they can, the result is [[grp.products.semidirect-iterated]]. Part (c) contrasts with [[grp.products.semidirect-direct-iff-trivial-action]].

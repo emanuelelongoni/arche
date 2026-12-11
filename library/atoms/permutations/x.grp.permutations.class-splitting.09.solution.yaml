@@ -1,0 +1,29 @@
+id: x.grp.permutations.class-splitting.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 2 is wrong. The description of the centraliser as the products of powers of the cycles needs the cycle lengths, fixed points included, to be pairwise distinct ([[grp.permutations.centraliser-distinct-cycle-lengths]]); oddness is not enough. Here the length $1$ occurs twice, and the transposition $(4\,5)$ commutes with $x$ without being a product of powers of $(1\,2\,3)$, $(4)$ and $(5)$. The claim is false: the $3$-cycles form one class of $A_5$, of twenty ([[grp.permutations.classes-of-a5]]).
+
+  Step 1 is true. Steps 3, 4 and 5 are valid inferences from what comes before them: step 3 from step 2 and [[grp.permutations.sign-of-a-cycle]], step 4 from step 3 by [[grp.permutations.splitting-by-centraliser]], step 5 from step 4 and the count of $3$-cycles. So step 2 is the only invalid step: the only one that does not follow from what comes before it. The conclusions of steps 3, 4 and 5 are false as well, but each follows validly from step 2. Once step 2 is corrected, the centraliser of $x$ in $S_5$ has order $3 \cdot 1^2 \cdot 2! = 6$ and contains $(4\,5)$, so the conclusion of step 3 is false, and so is the claim.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 643
+  last: 664
+solves: x.grp.permutations.class-splitting.09
+techniques: []
+references:
+- grp.permutations.centraliser-distinct-cycle-lengths
+- grp.permutations.classes-of-a5
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.false-splits-iff-all-cycles-odd
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.splitting-by-centraliser
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by checking the hypothesis of the centraliser formula against
+    the cycle type with its fixed points.
+  related_uses:
+  - 'The same trap is [[grp.permutations.false-splits-iff-all-cycles-odd]]; in $S_4$ the conclusion of
+    step 2 is correct, but for a different reason: the lengths $3$ and $1$ of $(1\,2\,3)$ are distinct,
+    not merely odd. With that reason in step 2, the argument gives [[grp.permutations.eg-class-splitting-a4]].'

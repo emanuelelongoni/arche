@@ -1,0 +1,45 @@
+id: x.grp.cosets.index-two.21.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) *Proof A.* The first claim that fails is "there are two of them": $K$ has three left cosets, $K$, $(1\,3)K = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $(2\,3)K = \lbrace (2\,3), (1\,3\,2) \rbrace$. With it fails the conclusion that the other left coset is $G \setminus K$: $gK$ is only half of the complement, and $Kg = \lbrace (1\,3), (1\,3\,2) \rbrace$ is a different half.
+  *Proof B.* The first step that fails is the claim imported from Proof A, $gK = G \setminus K$: here $gK = \lbrace (1\,3), (1\,2\,3) \rbrace$ is only half of the complement. The consequence drawn from it next fails with it: with $h = (1\,2)$, $g h g^{-1} = (2\,3)$ lies outside $K$ but in $(2\,3)K$, not in $gK$.
+  *Proof C.* The first sentence fails: $K$ does not have the two left cosets $K$ and $G \setminus K$, but three. Replace $X$ by the set of the three left cosets; the action on it is still defined and its kernel is still normal. The step that then fails is "a permutation of a two-point set that fixes one point must fix the other too"; its analogue for three points, that a permutation fixing one point fixes the other two, is false: $(1\,2)$ fixes the coset $K$ and swaps the other two, since $(1\,2)(1\,3)K = (1\,3\,2)K = (2\,3)K$. So $K$ is not the kernel.
+
+  (b) Exactly for $n = 1$ and $n = 2$. For $n = 1$ the subgroup is $G$, and $n = 2$ is the theorem. For $n \ge 3$, the stabiliser $S$ of $n$ in $S_n$ has $(n-1)!$ elements, so index $n$, and it is not normal: conjugating by the transposition $(1\,n)$ carries it to the stabiliser of $1$, which is a different subgroup because $(2\,n)$ fixes $1$ and moves $n$.
+
+  (c) Proof C. The action on the $p$ cosets gives a homomorphism from $G$ to $S_p$ whose kernel $N$ is normal and lies in $K$. The step "a permutation of a two-point set that fixes one point must fix the other too" has to be replaced by a count: two elements $g, g'$ act in the same way exactly when $g^{-1} g' \in N$, so $[G:N]$ is the number of permutations in the image of $G$, a subgroup of $S_p$; hence $[G:N] = p\,[K:N]$ divides $p!$ by Lagrange's theorem, and $[K:N]$ divides $(p-1)!$ as well as $|G|$; every prime factor of $(p-1)!$ is smaller than $p$, so none divides $|G|$, and $[K:N] = 1$. That argument is the proof of [[grp.actions.smallest-prime-index]]. Proofs A and B rely on the complement being one coset, which happens only for index $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 960
+  last: 981
+solves: x.grp.cosets.index-two.21
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof
+    is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+    in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof
+    is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+    in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof
+    is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+    in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
+references:
+- grp.actions.false-normal-only-if-smallest-prime
+- grp.actions.smallest-prime-index
+- grp.cosets.false-index-three-normal
+- tech.act-on-cosets
+- tech.drop-a-hypothesis
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is
+    rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+    in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
+  related_uses:
+  - '[[grp.cosets.false-index-three-normal]] and Exercise 9 use the same witness; [[grp.actions.false-normal-only-if-smallest-prime]]
+    shows that the smallest-prime condition is not necessary for normality.'

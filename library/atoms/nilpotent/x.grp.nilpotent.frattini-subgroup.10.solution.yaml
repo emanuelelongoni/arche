@@ -1,0 +1,35 @@
+id: x.grp.nilpotent.frattini-subgroup.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $5, 3, 7, 1, 8, 4$. Lines $2$ and $6$ do not belong.
+
+  Line 5 opens the argument by contradiction and introduces $M$. Line 3 needs $M$ and that $K \not\le M$. Line 7 needs $G = KM$ from line 3; it is Dedekind's law, $K(M \cap U) = KM \cap U$ for $K \le U$ ([[grp.cosets.dedekind-law]]). Line 1 enlarges $K$ to $\Phi(U)$ in the equation of line 7. Line 8 applies part 1 of [[grp.nilpotent.frattini-supplement]] to the finite group $U$ and the equation of line 1. Line 4 uses $U \cap M = U$ from line 8. Each line uses the conclusion of the one before, so no other order works.
+
+  Line 2 is false in general: $U \cap M$ need not be a maximal subgroup of $U$ (Exercise 11 gives a witness). Line 6 assumes that $M$ is normal, which is not known, and its conclusion is not used.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 720
+  last: 746
+solves: x.grp.nilpotent.frattini-subgroup.10
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]].'
+references:
+- grp.cosets.dedekind-law
+- grp.nilpotent.abelian-normal-complemented
+- grp.nilpotent.frattini-of-normal-subgroup
+- grp.nilpotent.frattini-supplement
+- tech.apply-dedekind-modular-law
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]].'
+  related_uses:
+  - This is the proof of [[grp.nilpotent.frattini-of-normal-subgroup]]. The same pair of moves, $G = KM$
+    followed by an intersection with a subgroup containing $K$, is used in Exercise 12. The statement
+    proved by these lines is applied, with $U$ a supplement of smallest order, in the proof that an abelian
+    normal subgroup $A$ with $A \cap \Phi(G)$ trivial has a complement ([[grp.nilpotent.abelian-normal-complemented]]).

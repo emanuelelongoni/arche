@@ -1,0 +1,15 @@
+id: grp.linear.false-unitriangular-has-exponent-p.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $U_3(\mathbb{F}_2)$ contains $(1, 1, 0)$, of order $4$ (the pair at the start of the lesson). In general, for every $n > p$ the Jordan block $J_n$ has order the least power of $p$ that is at least $n$, which is at least $p^2$ ([[grp.linear.orders-of-unipotent-matrices]]); for instance $J_4$ over $\mathbb{F}_3$ has order $9$.
+
+  *Where the argument fails.* $(I + N)^p = I + N^p$ is correct, but $N^p = 0$ needs $p \ge n$: a strictly upper triangular $n \times n$ matrix can have $N^{n-1} \ne 0$. Exercise 8 is this argument, written out.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 574
+  last: 582
+refutes: grp.linear.false-unitriangular-has-exponent-p
+references:
+- grp.linear.orders-of-unipotent-matrices

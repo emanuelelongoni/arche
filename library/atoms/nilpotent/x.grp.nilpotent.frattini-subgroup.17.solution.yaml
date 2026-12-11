@@ -1,0 +1,36 @@
+id: x.grp.nilpotent.frattini-subgroup.17.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  The set of subgroups $L$ of $G$ with $G = NL$ is not empty, since it contains $G$. Choose a member $H$ of the smallest order. We show that $N \cap H \le \Phi(H)$.
+
+  Suppose not. Then $\Phi(H) \ne H$, and some maximal subgroup $K$ of $H$ does not contain $N \cap H$. The subgroup $N \cap H$ is normal in $H$, because $N$ is normal in $G$. So $(N \cap H)K$ is a subgroup of $H$ that contains $K$ and is not $K$; as $K$ is maximal in $H$, $(N \cap H)K = H$. Therefore
+
+  $$G = NH = N (N \cap H) K = NK ,$$
+
+  because $N(N \cap H) = N$. So $K$ is a subgroup with $G = NK$ and $|K| < |H|$, which contradicts the choice of $H$. $\blacksquare$
+
+  *Remark.* For $N = \Phi(G)$ the only supplement is $G$, and the statement says nothing new. At the other extreme, a complement $H$ of $N$ satisfies the statement with $N \cap H$ trivial. The exercise says that a supplement can always be chosen so that its overlap with $N$ is made of non-generators of the supplement.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 924
+  last: 945
+solves: x.grp.nilpotent.frattini-subgroup.17
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]].'
+references:
+- grp.nilpotent.abelian-normal-complemented
+- tech.choose-an-extremal-object
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]].'
+  related_uses:
+  - A supplement of smallest order is the starting point of the proof that an abelian normal subgroup
+    $A$ with $A \cap \Phi(G)$ trivial has a complement ([[grp.nilpotent.abelian-normal-complemented]]).
+    Choosing a subgroup of smallest order with a property, then showing that a smaller one would exist,
+    is also how Exercise 12 could be started.

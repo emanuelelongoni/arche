@@ -1,0 +1,16 @@
+id: grp.cosets.false-infinite-intersection-finite-index.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $\mathbb{Z}$, every $n\mathbb{Z}$ with $n \ge 1$ has finite index $n$, and the only integer divisible by every $n \ge 1$ is $0$ (a non-zero $x$ is not divisible by $|x| + 1$). So the intersection is $\lbrace 0 \rbrace$, of infinite index.
+
+  *Where the argument fails.* The induction at the end of Proof A of [[grp.cosets.poincare]] (and Proof B of [[grp.cosets.poincare-several-subgroups]]) reaches every finite number of subgroups and no further. In the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]] the target becomes a product of infinitely many sets of cosets, infinitely many of which have more than one element; that product is an infinite set, so the injection into it bounds nothing.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 360
+  last: 368
+refutes: grp.cosets.false-infinite-intersection-finite-index
+references:
+- grp.cosets.poincare
+- grp.cosets.poincare-several-subgroups

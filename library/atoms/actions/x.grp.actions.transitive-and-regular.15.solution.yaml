@@ -1,0 +1,45 @@
+id: x.grp.actions.transitive-and-regular.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) If $y \ne z$ then $g \cdot y \ne g \cdot z$, since acting by $g^{-1}$ on an equation $g \cdot y = g \cdot z$ gives $y = z$. So $g \cdot (y, z) \in X^{(2)}$. The two axioms hold in each coordinate.
+
+  (b) *First, $G_x$ acts on $X \setminus \lbrace x \rbrace$.* If $g \in G_x$ and $y \ne x$ then $g \cdot y \ne g \cdot x = x$, by the step in (a).
+
+  *Only if.* Suppose $G$ is transitive on $X^{(2)}$. Let $y, z \in X$. Choose $y' \ne y$ and $z' \ne z$, possible since $|X| \ge 2$. Some $g$ carries $(y, y')$ to $(z, z')$, so $g \cdot y = z$: $G$ is transitive on $X$. Now let $x \in X$ and $y, z \in X \setminus \lbrace x \rbrace$. Some $g$ carries $(x, y)$ to $(x, z)$; then $g \in G_x$ and $g \cdot y = z$. So $G_x$ is transitive on $X \setminus \lbrace x \rbrace$, for every $x$.
+
+  *If.* Suppose $G$ is transitive on $X$ and $G_x$ is transitive on $X \setminus \lbrace x \rbrace$ for a point $x$. Let $(y_1, z_1)$ and $(y_2, z_2)$ be in $X^{(2)}$. By transitivity on $X$ choose $a, b \in G$ with $a \cdot y_1 = x$ and $b \cdot y_2 = x$. By (a), $a \cdot z_1 \ne x$ and $b \cdot z_2 \ne x$, so there is $c \in G_x$ with $c \cdot (a \cdot z_1) = b \cdot z_2$. Put $g = b^{-1} c a$. Then
+
+  $$g \cdot y_1 = b^{-1} \cdot (c \cdot x) = b^{-1} \cdot x = y_2 , \qquad g \cdot z_1 = b^{-1} \cdot (c \cdot (a \cdot z_1)) = b^{-1} \cdot (b \cdot z_2) = z_2 ,$$
+
+  using $c \in G_x$ and $b^{-1} \cdot x = y_2$. So $G$ is transitive on $X^{(2)}$.
+
+  (c) $X^{(2)}$ has $|X|(|X| - 1)$ elements, and it is a single orbit, so its size divides $|G|$ by [[grp.actions.transitive-orbit-stabiliser]].
+
+  (d) *$S_4$.* Transitive on four points, and the stabiliser of $4$ is the group of all permutations of $1, 2, 3$, transitive on them; so $S_4$ is transitive on the $12$ ordered pairs. The stabiliser of the pair $(3, 4)$ is $\lbrace e, (1\,2) \rbrace$, so the action on pairs is not regular.
+
+  *$A_4$.* Transitive on four points, since $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ carry $1$ to $2$, $3$ and $4$. The stabiliser of $4$ in $A_4$ contains $(1\,2\,3)$ and so is transitive on $1, 2, 3$. So $A_4$ is transitive on the $12$ ordered pairs. Since $|A_4| = 12$, the action on pairs is regular by part 3 of [[grp.actions.regular-criteria]].
+
+  *$D_4$.* $12$ does not divide $8$, so by (c) $D_4$ is not transitive on ordered pairs of corners. Concretely, $G_1 = \lbrace e, s \rbrace$ has orbits $\lbrace 3 \rbrace$ and $\lbrace 2, 4 \rbrace$ on the other corners: a symmetry fixing a corner cannot send an adjacent corner to the opposite one.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 774
+  last: 810
+solves: x.grp.actions.transitive-and-regular.15
+techniques: []
+references:
+- grp.actions.regular-criteria
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-orbit-stabiliser
+- grp.linear.iwasawa
+- x.grp.actions.orbit-stabiliser.01
+annotations:
+  technique_note:
+  - None from the registry. Part (b) builds the required element as a product $b^{-1} c a$ that moves
+    the first pair to a standard position, adjusts it there, and moves it back.
+  related_uses:
+  - An action transitive on ordered pairs of distinct points is called *doubly transitive*; such actions
+    are primitive, and they are the setting of [[grp.linear.iwasawa]]. Counting the ordered pairs as an
+    orbit is the first step of [[x.grp.actions.orbit-stabiliser.01]]. Moving to a standard position and
+    back is also how [[grp.actions.stabilisers-conjugate]] is proved.

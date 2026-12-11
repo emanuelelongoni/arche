@@ -1,0 +1,17 @@
+id: tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $D_4 = \langle r, s \rangle$. The subgroups $\langle r \rangle$, $\lbrace e, s, r^2, r^2 s \rbrace$ and $\lbrace e, rs, r^2, r^3 s \rbrace$ each have index $2$, so they are normal ([[grp.cosets.index-two-normal]]), and each is abelian, of order $4$. They are the maximal abelian normal subgroups. The join of the first two contains $r$ and $s$, so it is $D_4$, which is not abelian. So no abelian normal subgroup contains them both. $Q_8$ is a witness of the same order, with $\langle i \rangle$ and $\langle j \rangle$. No group of order less than $8$ is a witness: by [[grp.classification.order-up-to-7]] such a group is abelian, and then it is its own largest abelian normal subgroup, or it is $S_3$, where the abelian normal subgroups are $\lbrace e \rbrace$ and $A_3$.
+
+  *The step that breaks.* The family is not closed under joins. For two abelian normal subgroups $A$ and $B$, the product $AB$ is a normal subgroup, but an element of $A$ need not commute with an element of $B$. The product of two normal $p$-subgroups is a $p$-group by a count, and the product of two nilpotent normal subgroups is nilpotent by Fitting's theorem; nothing of the kind holds for "abelian" ([[grp.order.false-join-of-normal-abelian]]).
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 193
+  last: 203
+refutes: tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.index-two-normal
+- grp.order.false-join-of-normal-abelian

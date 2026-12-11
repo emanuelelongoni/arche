@@ -1,0 +1,44 @@
+id: grp.extensions.prime-power-class
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Burnside: a class of prime-power size). Stated, not proved.** Let $G$ be a finite group that has a conjugacy class $C$ with $|C| = p^k$ for a prime $p$ and an integer $k \ge 1$. Then $G$ is not simple ([[grp.homs.simple-group]]).
+
+  The exponent $k \ge 1$ is needed: every group has the class $\lbrace e \rbrace$ of size $1 = p^0$. A group of prime order is simple and all its classes have size $1$.
+
+  *What a proof needs.* The known proof uses characters and four facts from algebraic number theory, **none of which is proved in this library**. An *algebraic integer* is a complex number that is a root of a polynomial with integer coefficients and leading coefficient $1$.
+
+  - (Q1) Sums and products of algebraic integers are algebraic integers. Every root of unity is one, being a root of $x^n - 1$.
+  - (Q2) A rational number that is an algebraic integer is an integer.
+  - (Q3) If $\chi$ is an irreducible character of $G$ and $g \in G$ has conjugacy class $C$, then $|C|\,\chi(g)/\chi(e)$ is an algebraic integer.
+  - (Q4) If a complex number $\alpha$ is the average of finitely many roots of unity and is an algebraic integer, then $\alpha = 0$ or $|\alpha| = 1$. (The proof of this multiplies $\alpha$ by its conjugates over $\mathbb{Q}$, each of which is again such an average, and applies (Q2) to the product.)
+
+  From this lesson the proof needs three things, all proved here: a character value $\chi(g)$ is a sum of $\chi(e)$ roots of unity, so $\chi(g)/\chi(e)$ is an average of roots of unity and $\chi(g)$ is an algebraic integer by (Q1) ([[grp.extensions.character-values]], part 1); $|\chi(g)| = \chi(e)$ only when $g$ acts as a scalar (the same unit, part 3); and $\sum_i \chi_i(e)\chi_i(g) = 0$ for $g \ne e$ ([[grp.extensions.permutation-character]], part 4).
+
+  *Outline of the deduction from (Q1) to (Q4).* This is an outline resting on the four quoted facts; it is not counted as a proof. Suppose $G$ is simple and $g \in C$ with $|C| = p^k$, $k \ge 1$. Then $g \ne e$, and $G$ is not abelian, since in an abelian group every class has one element. The centre $Z(G)$ is a normal subgroup other than $G$, so $Z(G) = 1$.
+
+  *Step 1.* Let $\chi$ be an irreducible character other than $1_G$, afforded by $\rho$. The kernel of $\rho$ is a normal subgroup ([[grp.homs.kernel-normal]]) and is not $G$: an irreducible representation on which every element acts as the identity is one-dimensional, because every subspace is then invariant, and it is trivial, with character $1_G$. So $\ker\rho = 1$. If $\rho(g)$ were a scalar it would commute with every $\rho(h)$; as $\rho$ is injective, $g$ would commute with every $h$, so $g \in Z(G) = 1$, which is false. So $\rho(g)$ is not a scalar, and $|\chi(g)| < \chi(e)$ by part 3 of [[grp.extensions.character-values]].
+
+  *Step 2.* Suppose in addition that $p$ does not divide $\chi(e)$. Then $|C| = p^k$ and $\chi(e)$ are coprime, so $u|C| + v\chi(e) = 1$ for some integers $u, v$, and
+
+  $$\frac{\chi(g)}{\chi(e)} = u \cdot \frac{|C|\,\chi(g)}{\chi(e)} + v\,\chi(g)$$
+
+  is an algebraic integer by (Q3) and (Q1). It is an average of $\chi(e)$ roots of unity. By (Q4) it is $0$ or has absolute value $1$; Step 1 excludes the second. So $\chi(g) = 0$ for every irreducible character $\chi \ne 1_G$ whose degree is not divisible by $p$.
+
+  *Step 3.* In the relation $\sum_i \chi_i(e)\chi_i(g) = 0$ the trivial character contributes $1$ and, by Step 2, the characters of degree prime to $p$ other than $1_G$ contribute $0$. So
+
+  $$-\frac{1}{p} = \sum_{p \,\mid\, \chi_i(e)} \frac{\chi_i(e)}{p}\, \chi_i(g) ,$$
+
+  which is an algebraic integer by (Q1), and a rational number that is not an integer. This contradicts (Q2). So $G$ is not simple.
+
+  *What the script checks.* Only instances: that $A_5$, which is simple, has no class of prime-power size greater than $1$ (its class sizes are $1, 12, 12, 15, 20$), and that on every table in this lesson a value $\chi(g)$ with $|C|$ prime to $\chi(e)$ is $0$ or has absolute value $\chi(e)$, as Step 2 says without the hypothesis of simplicity.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 332
+  last: 363
+references:
+- grp.extensions.character-values
+- grp.extensions.permutation-character
+- grp.homs.kernel-normal
+- grp.homs.simple-group

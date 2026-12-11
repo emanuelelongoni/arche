@@ -1,0 +1,15 @@
+id: grp.cosets.false-periodic-outside-a-proper-subgroup.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The infinite dihedral group ([[grp.zoo.infinite-dihedral]]), realised as the maps of the integers $t \mapsto t + b$ (translations) and $t \mapsto -t + b$ (reflections), for $b \in \mathbb{Z}$, under composition. The translations form a subgroup $H$ of index $2$. Every element outside $H$ is a reflection $\rho_b : t \mapsto -t + b$, and $\rho_b(\rho_b(t)) = -(-t + b) + b = t$, so it has order $2$. But the translation $\tau : t \mapsto t + 1$ has infinite order, since its $k$-th power is $t \mapsto t + k$. No finite group is a witness, since in a finite group every element has finite order.
+
+  *Where the argument fails.* $\tau = \rho_1 \rho_0$, since $\rho_1(\rho_0(t)) = -(-t) + 1 = t + 1$: a product of two elements of order $2$. These two factors do not commute ($\rho_0 \rho_1$ is $t \mapsto t - 1$), so nothing bounds the order of their product. In the proof for the centre, the two factors $zy$ and $y^{-1}$ commute *because $z$ is central*; that is the step that fails here.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 396
+  last: 404
+refutes: grp.cosets.false-periodic-outside-a-proper-subgroup
+references:
+- grp.zoo.infinite-dihedral

@@ -1,0 +1,57 @@
+id: grp.sylow.frattini-argument.proof-conjugate-back-inside
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the Frattini argument (conjugate back inside $N$).**
+
+  *Idea.* Conjugating $P$ by $g \in G$ lands in $N$, on another Sylow subgroup of $N$; the Sylow subgroups of $N$ are conjugate inside $N$, so an element $x$ of $N$ does the same job as $g$, and $x^{-1} g$ normalises $P$.
+
+  *A conjugate of $P$ is a Sylow subgroup of $N$.* Let $g \in G$. Because $N$ is normal, the map $c_g \colon N \to N$, $y \mapsto g y g^{-1}$, is well defined; it is a bijective homomorphism (its inverse is $c_{g^{-1}}$), so an automorphism of $N$. By [[grp.sylow.first-facts]] (b), applied to the group $N$, the image $c_g(P) = gPg^{-1}$ is a Sylow $p$-subgroup of $N$. The same holds for every $R \in \operatorname{Syl}_p(N)$ in place of $P$.
+
+  *(a).* By the conjugacy theorem applied to the group $N$ ([[grp.sylow.conjugacy]]), the two Sylow $p$-subgroups $P$ and $gPg^{-1}$ of $N$ are conjugate in $N$: there is $x \in N$ with $gPg^{-1} = xPx^{-1}$. Put $y = x^{-1} g$. Then
+
+  $$y P y^{-1} = x^{-1} (g P g^{-1}) x = x^{-1} (x P x^{-1}) x = P ,$$
+
+  so $y \in N_G(P)$, and $g = x y \in N \, N_G(P)$. Since $g$ was arbitrary, $G \subseteq N \, N_G(P) \subseteq G$, so $G = N \, N_G(P)$. Taking inverses of all elements, $G = G^{-1} = N_G(P)^{-1} N^{-1} = N_G(P) \, N$.
+
+  *(b).* By the first step, $g \cdot R = gRg^{-1}$ sends $\operatorname{Syl}_p(N)$ to itself; $e \cdot R = R$ and $(gh) \cdot R = g \cdot (h \cdot R)$, so this is an action. The elements of $N$ alone already carry $P$ to every Sylow $p$-subgroup of $N$, by the conjugacy theorem in $N$, so the action is transitive. The stabiliser of $P$ is $\lbrace g : gPg^{-1} = P \rbrace = N_G(P)$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $n_p(N) = |\operatorname{Syl}_p(N)| = [G : N_G(P)]$.
+
+  *(c).* By (a) and the product formula ([[grp.cosets.product-formula]]), $|G| = |N| \, |N_G(P)| / |N \cap N_G(P)|$. Divide by $|N|$ and use Lagrange's theorem: $[G : N] = |N_G(P)| / |N_N(P)| = [N_G(P) : N_N(P)]$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 242
+  last: 262
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.frattini-argument
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.product-formula
+- grp.sylow.conjugacy
+- grp.sylow.first-facts
+annotations:
+  uses_note:
+  - '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: an arbitrary element of $G$ is written as a product.'

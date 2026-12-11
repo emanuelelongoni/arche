@@ -1,0 +1,15 @@
+id: grp.cosets.false-product-formula-for-subsets.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In the cyclic group $C_3 = \lbrace e, a, a^2 \rbrace$ let $S = T = \lbrace e, a \rbrace$. Then $ST = \lbrace e, a, a^2 \rbrace$ has $3$ elements and $S \cap T = S$ has $2$, so $|ST| \cdot |S \cap T| = 6$, but $|S| \cdot |T| = 4$.
+
+  *Where the argument fails.* At the lemma [[grp.cosets.product-fibres]], which uses that $h^{-1} h'$ lies in $H$ and $k k'^{-1}$ lies in $K$. For subsets the number of ways to write an element is not constant: $e = e \cdot e$ in one way, $a = e \cdot a = a \cdot e$ in two, and $a^2 = a \cdot a$ in one.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 396
+  last: 406
+refutes: grp.cosets.false-product-formula-for-subsets
+references:
+- grp.cosets.product-fibres

@@ -1,0 +1,37 @@
+id: x.grp.pgroups.counting-subgroups.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) *Witness.* $D_4$ with $k = 3$: its only subgroup of order $8$ is $D_4$, which is not abelian, so it has $0$ abelian subgroups of order $8$. For $k \le 2$ the statement is true, because every group of order $p$ or $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), so the abelian subgroups of order $p^k$ are all the subgroups of order $p^k$. A witness with $k < n$ exists too. Let $G$ be the group of order $32$ obtained from $D_4 \times D_4$ by dividing by the central subgroup $\lbrace (e, e), (r^2, r^2) \rbrace$, and let $z$ be the image of $(r^2, e)$, which is also the image of $(e, r^2)$. Then $G$ has $0$ abelian subgroups of order $16$.
+
+  *Reason.* Write $[x, y] = x y x^{-1} y^{-1}$ and $Z = \lbrace e, z \rbrace$. Every commutator of $D_4$ lies in $\lbrace e, r^2 \rbrace$, so every commutator of $G$ lies in $Z$, which is central. In fact $Z(G) = Z$: if the image of $(a, b)$ is central, then for every $c \in D_4$ the commutator $([a, c], e)$ of $(a, b)$ with $(c, e)$ lies in $\lbrace (e, e), (r^2, r^2) \rbrace$, so $[a, c] = e$; thus $a$, and in the same way $b$, lies in $Z(D_4) = \lbrace e, r^2 \rbrace$, and the image of $(a, b)$ lies in $Z$. Since commutators are central, expanding gives $[x, y y'] = [x, y][x, y']$ and $[x x', y] = [x, y][x', y]$ for all $x, x', y, y'$; with $x x' = e$ the second gives $[x^{-1}, y] = [x, y]^{-1}$. Now let $A \le G$ be abelian of order $16$. If $z \notin A$, then $AZ$ is an abelian subgroup of order $32$, so it is $G$; but $G$ is not abelian, since in $D_4$ the commutator $[r, s] = r s r^{-1} s^{-1} = r \cdot r = r^2$ (because $s r^{-1} s^{-1} = r$), so the images of $(r, e)$ and $(s, e)$ have commutator the image of $(r^2, e)$, which is $z \ne e$. So $Z \le A$. For $x \in A$ outside $Z$, the map $y \mapsto [x, y]$ is a homomorphism from $G$ onto $Z$ (onto, because $x$ is not central), so its kernel has index $2$; the kernel contains $A$, which has index $2$, so it is $A$. A homomorphism onto a group of order $2$ is determined by its kernel, so all $x \in A$ outside $Z$ give the same map. Then for two such elements $x, x'$ and every $y$, $[x'^{-1} x, y] = [x', y]^{-1} [x, y] = e$, so $x'^{-1} x \in Z(G) = Z$. So the $14$ elements of $A$ outside $Z$ all lie in the coset $x' Z$, which has $2$ elements: a contradiction. (The group $G$ is extraspecial, and [[grp.pgroups.extraspecial-classes]] gives the general bound on its abelian subgroups.)
+
+  No witness of order $16$ with $k < n$ exists: for $k \le 2$ by the argument above, and for $k = 3$ because a computer search over the fourteen groups of order $16$ finds that each has an odd number of abelian subgroups of order $8$.
+
+  (b) *Proof.* Let $G$ have order $p^n$ with exactly one subgroup $M$ of index $p$. Then $n \ge 1$ and, since the maximal subgroups are the subgroups of index $p$ ([[grp.pgroups.maximal-subgroups]]), $M$ is the only maximal subgroup. Take $g \in G$ with $g \notin M$. If $\langle g \rangle \ne G$, then $\langle g \rangle$ lies in some maximal subgroup ([[grp.pgroups.maximal-subgroups]], part 1), which can only be $M$; but $g \notin M$. So $\langle g \rangle = G$ and $G$ is cyclic. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 601
+  last: 625
+solves: x.grp.pgroups.counting-subgroups.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.extraspecial-classes
+- grp.pgroups.false-subgroups-of-given-type-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.order-p-squared
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'Part (b) is one of the equivalences of [[grp.pgroups.cyclic-iff-one-maximal]]. Part (a) fails for
+    the same reason as [[grp.pgroups.false-subgroups-of-given-type-count]]: being abelian is preserved
+    by conjugation, so the count reduces to the normal abelian subgroups, and nothing makes their number
+    $1$ modulo $p$.'

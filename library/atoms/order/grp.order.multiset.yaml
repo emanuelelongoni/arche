@@ -1,0 +1,19 @@
+id: grp.order.multiset
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (multiset).** A *multiset* on a set $X$ is a map $m \colon X \to \mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, its *multiplicity function*; $m(x)$ is the number of times $x$ occurs. Its *support* is the set of $x$ with $m(x) > 0$. If the support is finite, the multiset is *finite* and its *size* is $\sum_{x \in X} m(x)$.
+
+  Equivalent formulation: a multiset on $X$ is a set of pairs $(s, m_s)$ with $s \in X$, in which the first entries are distinct and each $m_s$ is a positive whole number, the multiplicity of $s$. The pairs are the points of the graph of $m$ over its support. Either way, two multisets are equal exactly when they have the same support and the same multiplicity at each point of it: $\lbrace\!\lbrace 2, 2, 3 \rbrace\!\rbrace$ and $\lbrace\!\lbrace 2, 3 \rbrace\!\rbrace$ are different multisets with the same support.
+
+  Notation. $\lbrace\!\lbrace a_1, \dots, a_n \rbrace\!\rbrace$ is the multiset of an $n$-tuple $a = (a_1, \dots, a_n)$ of elements of $X$, with multiplicity function
+
+  $$\mu_a(x) = \bigl|\lbrace i \in [n] : a_i = x \rbrace\bigr| .$$
+
+  It is a finite multiset of size $n$. Here $\mu_a$ is taken on the ambient set $X$; on any set $V$ with the values of $a$ in $V \subseteq X$ it has the same support and the same multiplicities, and is $0$ on $X \setminus V$, so two such multiplicity functions agree on $X$ exactly when they agree on $V$. For multisets $m, m'$ on $X$: the *sum* $m + m'$ adds multiplicities, the *union* $m \vee m'$ takes the larger, $x \mapsto \max(m(x), m'(x))$, and the *intersection* $m \wedge m'$ takes the smaller. A set $A \subseteq X$ is the multiset with multiplicity $1$ on $A$ and $0$ elsewhere.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 133
+  last: 143
+references: []

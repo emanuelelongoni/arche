@@ -1,0 +1,24 @@
+id: x.grp.foundations.group-axioms.10
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 10.** Let $G$ be a group, $X$ a set, $f : G \to X$ a bijection, and $x \ast y = f\big(f^{-1}(x)\, f^{-1}(y)\big)$. The lines below, in the right order, prove that $\ast$ is associative. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** The two elements $(ab)c$ and $a(bc)$ of $G$ found in the last two lines are equal, because $G$ is associative.
+  - **B.** Let $x, y, z \in X$, and put $a = f^{-1}(x)$, $b = f^{-1}(y)$, $c = f^{-1}(z)$.
+  - **C.** By the definition of $\ast$, $x \ast y = f(ab)$, so $f^{-1}(x \ast y) = ab$.
+  - **D.** Using the line before, $(x \ast y) \ast z = f\big(f^{-1}(x \ast y)\, c\big) = f\big((ab)c\big)$.
+  - **E.** In the same way as in the two lines before, $f^{-1}(y \ast z) = bc$ and $x \ast (y \ast z) = f\big(a(bc)\big)$.
+  - **F.** Applying $f$ to the equation $(ab)c = a(bc)$ gives $(x \ast y) \ast z = x \ast (y \ast z)$.
+  - **G.** Since $\ast$ is commutative, $(x \ast y) \ast z = z \ast (x \ast y)$.
+  - **H.** Since $X$ is finite, it is enough to check the law on triples of distinct elements.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 666
+  last: 692
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

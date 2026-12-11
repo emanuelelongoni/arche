@@ -1,0 +1,35 @@
+id: x.grp.actions.colourings.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $Y$ be the set of $\binom{n}{m}$ colourings with exactly $m$ black beads. A rotation carries a colouring with $m$ black beads to another, so $C_n$ acts on $Y$, and by [[grp.actions.orbit-counting]] the number of orbits is $\frac1n \sum_j |\mathrm{Fix}_Y(r^j)|$.
+
+  Let $r^j$ have order $d$. By the computation in Proof A of [[grp.actions.necklace-count]], it has $n/d$ cycles, each of length $d$. A colouring fixed by $r^j$ is constant on each cycle (part 1 of [[grp.actions.colouring-count]]), so its black beads are the union of some of the cycles, and their number is a multiple of $d$. If $d$ does not divide $m$, then $r^j$ fixes no colouring in $Y$. If $d$ divides $m$, the fixed colourings in $Y$ are given by choosing $m/d$ of the $n/d$ cycles to be black: $\binom{n/d}{m/d}$ of them. Since $d$ divides $n$ always, $d$ divides $m$ exactly when $d$ divides $\gcd(n, m)$. There are $\varphi(d)$ rotations of order $d$ ([[grp.foundations.elements-of-order-d-in-cyclic]]), and grouping the sum by $d$ gives the formula. $\blacksquare$
+
+  *Check.* $n = 6$, $m = 3$: $\gcd = 3$, divisors $1, 3$: $\frac16\big(\binom63 + 2\binom21\big) = \frac{20 + 4}{6} = 4$, as in [[grp.actions.eg-six-bead-inventory]].
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 705
+  last: 726
+solves: x.grp.actions.colourings.12
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the
+    group.'
+references:
+- grp.actions.colouring-count
+- grp.actions.eg-six-bead-inventory
+- grp.actions.necklace-count
+- grp.actions.necklace-count.proof-cycles-of-a-rotation
+- grp.actions.orbit-counting
+- grp.actions.polya-enumeration
+- grp.foundations.elements-of-order-d-in-cyclic
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the group.'
+  related_uses:
+  - Exercise 2(b), the same restriction for a dihedral group; [[grp.actions.polya-enumeration]], which
+    collects all these numbers into one polynomial; the count of colourings fixed by a rotation is the
+    core of [[grp.actions.necklace-count.proof-cycles-of-a-rotation]].

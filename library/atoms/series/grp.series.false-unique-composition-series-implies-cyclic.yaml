@@ -1,0 +1,14 @@
+id: grp.series.false-unique-composition-series-implies-cyclic
+kind: refuted-claim
+cluster: series
+status: draft
+body: |-
+  **False: "a finite group with only one composition series is cyclic."**
+
+  *Why it is tempting.* For abelian groups it is true, and the first examples are $C_{p^a}$. Indeed, if an abelian group $G$ has one composition series then, by (c) of [[grp.series.unique-composition-series]], its subgroups, which are all normal and so subnormal, form a chain; take $g$ of largest order; for every $h$ the subgroups $\langle g \rangle$ and $\langle h \rangle$ are comparable, and $\langle g \rangle < \langle h \rangle$ would make $h$ of larger order, so $h \in \langle g \rangle$ and $G = \langle g \rangle$. A cyclic group of order divisible by two primes $p \ne q$ has subgroups of orders $p$ and $q$, neither inside the other, so $G \cong C_{p^a}$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 453
+  last: 461
+references:
+- grp.series.unique-composition-series

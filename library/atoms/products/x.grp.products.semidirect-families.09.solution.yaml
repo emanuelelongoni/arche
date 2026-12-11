@@ -1,0 +1,40 @@
+id: x.grp.products.semidirect-families.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $G = \operatorname{Aff}(\mathbb{F}_p)$ and $H$ its subgroup of maps $x \mapsto \pm x + b$, a copy of $D_p$. (b) The maps $x \mapsto ax + b$ of $\mathbb{F}_7$ with $a \in \lbrace 1, 2, 4 \rbrace$. (c) $D_9$ and $\operatorname{Dih}(C_3 \times C_3)$. (d) None exists.
+
+  (a) $G = \operatorname{Aff}(\mathbb{F}_p)$ has order $p(p-1)$. Let $H$ be the set of $f_{a,b}$ with $a = \pm 1$. It is the preimage of the subgroup $\lbrace 1, -1 \rbrace$ of $\mathbb{F}_p^\times$ under the multiplier homomorphism, so it is a subgroup, with $2p$ elements, since $1 \ne -1$ when $p$ is odd. It is not abelian: $f_{-1,0} \circ t_1 = f_{-1,-1}$ and $t_1 \circ f_{-1,0} = f_{-1,1}$, and $-1 \ne 1$. Then $G$ is not abelian either. (For $p = 3$, $H = G$.) In fact $H = T \rtimes \lbrace f_{1,0}, f_{-1,0} \rbrace$ with $f_{-1,0}$ acting on $T \cong C_p$ by $t_b \mapsto t_{-b}$, so $H \cong \operatorname{Dih}(C_p) \cong D_p$. This is why the affine group of $\mathbb{F}_p$ contains a dihedral group of order $2p$: the multiplier $-1$ is always available, and it acts on the translations by inversion.
+
+  (b) In $\mathbb{F}_7^\times$ the element $2$ has order $3$, so $\lbrace 1, 2, 4 \rbrace$ is a subgroup. Its preimage under the multiplier homomorphism of $\operatorname{Aff}(\mathbb{F}_7)$ is a subgroup with $3 \cdot 7 = 21$ elements. It is not abelian: $f_{2,0} \circ t_1 \circ f_{2,0}^{-1} = t_2 \ne t_1$.
+
+  (c) By Exercise 8, $D_9$ and $\operatorname{Dih}(C_3 \times C_3)$ have order $18$, are not abelian (their centres are trivial), have nine elements of order $2$ each, and are not isomorphic.
+
+  (d) If $F$ has more than two elements, choose $a \in F$ with $a \ne 0, 1$. Then $f_{a,0} \circ t_1 = f_{a,a}$ and $t_1 \circ f_{a,0} = f_{a,1}$ are different. So $\operatorname{Aff}(F)$ is abelian only for $F = \mathbb{F}_2$.
+
+  *A remark on (a) and (b).* The subgroups of $\operatorname{Aff}(F)$ that contain $T$ are the preimages of the subgroups of $F^\times$ ([[grp.homs.correspondence]]). For $F = \mathbb{F}_7$, where $F^\times$ is cyclic of order $6$, they have orders $7$, $14$, $21$ and $42$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 922
+  last: 950
+solves: x.grp.products.semidirect-families.09
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]], carried out inside one group: [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.build-a-semidirect-product]], carried out inside one group: [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.classification.order-2p
+- grp.homs.correspondence
+- grp.products.nonabelian-group-of-order-pq
+- grp.products.order-pq-inside-affine-group
+- tech.build-a-semidirect-product
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]], carried out inside one group: [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The non-abelian group of order $pq$ is found in the same way inside the affine group of $\mathbb{F}_q$
+    ([[grp.products.order-pq-inside-affine-group]], [[grp.products.nonabelian-group-of-order-pq]]). The
+    groups of order $2p$ are classified in [[grp.classification.order-2p]].

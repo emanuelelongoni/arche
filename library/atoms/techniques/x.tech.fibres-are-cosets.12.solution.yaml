@@ -1,0 +1,33 @@
+id: x.tech.fibres-are-cosets.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two maps out of groups are in play: $A \mapsto Av$, the orbit map of the action on vectors, and the determinant. The matrices with $Av = v$ form the stabiliser of $v$; the matrices asked for are a fibre of the determinant on that stabiliser. Both sizes come from the move.
+
+  **Answer.** $5$.
+
+  *The stabiliser.* $GL_2(\mathbb{F}_5)$ acts on the $24$ non-zero vectors of $\mathbb{F}_5^2$, and transitively: every non-zero vector $w$ is the first column of an invertible matrix $M_w$ (complete $w$ to a basis), so $M_w M_v^{-1}$ carries $v$ to $w$. By the move every non-empty fibre of $A \mapsto Av$ has the size of the stabiliser $S$ of $v$, so $|S| = 480/24 = 20$, using $|GL_2(\mathbb{F}_5)| = 480$ ([[grp.linear.order-of-gl]]).
+
+  *The determinant on the stabiliser.* The determinant restricted to $S$ is a homomorphism $S \to \mathbb{F}_5^\times$. It is onto: for $d \in \mathbb{F}_5^\times$ the matrix with rows $(1, 0)$ and $(1 - d, d)$ sends $v$ to $(1, 1 - d + d) = v$ and has determinant $d$. By the move its four fibres are cosets of its kernel $S \cap SL_2(\mathbb{F}_5)$, so each has $20/4 = 5$ elements.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 464
+  last: 483
+solves: x.tech.fibres-are-cosets.12
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]], twice: once for the orbit map and once for the determinant on
+    the stabiliser.'
+references:
+- grp.linear.order-of-gl
+- grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors
+- grp.linear.order-of-sl
+- grp.linear.regular-action-on-bases
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]], twice: once for the orbit map and once for the determinant on the stabiliser.'
+  related_uses:
+  - '[[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]]; [[grp.linear.order-of-sl]];
+    [[grp.linear.regular-action-on-bases]].'

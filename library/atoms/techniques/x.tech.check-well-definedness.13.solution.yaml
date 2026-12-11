@@ -1,0 +1,33 @@
+id: x.tech.check-well-definedness.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The acting element is a coset and the rule uses a representative $g$ of it; the first thing to settle is whether another representative acts in the same way.
+
+  **(a)** *Well defined.* Another name of $gA$ is $gb$ with $b \in A$. Then $(gb) a (gb)^{-1} = g\,(b a b^{-1})\,g^{-1} = g a g^{-1}$, because $a$ and $b$ lie in the abelian group $A$ and so commute.
+
+  *An action.* The identity coset $A$ has the name $e$ and acts by $a \mapsto a$. For cosets $gA$ and $kA$, $(gA) \cdot ((kA) \cdot a) = g k a k^{-1} g^{-1} = (gk) a (gk)^{-1} = (gkA) \cdot a$, and $gkA = (gA)(kA)$.
+
+  *By automorphisms.* The map $a \mapsto g a g^{-1}$ sends $A$ into $A$ because $A$ is normal, it respects products, $g a a' g^{-1} = (g a g^{-1})(g a' g^{-1})$, and it has the inverse $a \mapsto g^{-1} a g$.
+
+  **(b)** Let $G = N = S_3$. Then $G/N$ has one element, the coset $N$, so an action would have to fix every point. But the name $(1\,2)$ of that coset sends $(1\,2\,3)$ to $(1\,2)(1\,2\,3)(1\,2) = (1\,3\,2) \ne (1\,2\,3)$. A non-abelian group has at least $6$ elements, so this witness is the smallest possible.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 530
+  last: 555
+solves: x.tech.check-well-definedness.13
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.extensions.extension
+- grp.homs.n-over-c
+- grp.products.semidirect-product
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - '[[grp.extensions.extension]], where the quotient of an extension acts in this way on an abelian kernel;
+    [[grp.homs.n-over-c]]; [[grp.products.semidirect-product]].'

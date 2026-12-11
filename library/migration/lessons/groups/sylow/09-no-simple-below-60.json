@@ -1,0 +1,322 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.sylow.no-simple-below-60",
+    "title": "No non-abelian simple group of order less than 60",
+    "cluster": "grp.sylow",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "Every statement of the lesson is about simple groups; the definition (a non-trivial group whose only normal subgroups are the trivial subgroup and itself) is used in every proof."
+      },
+      {
+        "id": "grp.sylow.sylow-theorems",
+        "reason": "Every proof and solution takes from the collected Sylow theorems that the Sylow p-subgroups are the subgroups of order the full power of p, that they exist and are conjugate, and that n_p divides the index and is 1 modulo p."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "The lemma on the normaliser of a Sylow intersection counts the Sylow subgroups inside the normaliser; the lemma on one normaliser inside another uses n_q = [G:N_G(Q)]; and every solution that lists the allowed values of n_p uses the counting theorem."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Part 2 of the theorem that a simple group acts by even permutations, and the opening pair, use that conjugation is transitive on the Sylow subgroups, so that the action is not trivial."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "Turns n_p = 1 into a normal Sylow subgroup in Proofs A and B of the main theorem and in the solutions of Exercises 1, 8, 12 and 17."
+      },
+      {
+        "id": "grp.sylow.forced-means-normal",
+        "reason": "Step (b) of Proof A of the main theorem, the order 40 in Proof B, and the solution of Exercise 17 exclude every order that is forced at some prime."
+      },
+      {
+        "id": "grp.sylow.eg-unforced-orders",
+        "reason": "Step (b) of Proof A takes from it that the orders below 60 forced at no prime and not prime powers are 12, 24, 30, 36, 48 and 56; the table checks the same list again."
+      },
+      {
+        "id": "grp.sylow.sylow-count-factorial",
+        "reason": "Part 2 of Proof A that a simple group acts by even permutations, steps (c) and (d) of Proof A of the main theorem, the opening pair, the order 324 example and the solutions of Exercises 1 and 8 use the map to S_k given by k > 1 Sylow subgroups and the factorial bound on its image."
+      },
+      {
+        "id": "grp.sylow.normal-core-of-a-sylow",
+        "reason": "Proof B of the prime-power test reads that test off the theorem on the core of a Sylow subgroup."
+      },
+      {
+        "id": "grp.sylow.counting-mod-higher-power",
+        "reason": "Part 3 of the lemma on the normaliser of a Sylow intersection uses its part 2 with j = 2."
+      },
+      {
+        "id": "grp.sylow.elements-of-order-p",
+        "reason": "The order 3393 example and the solutions of Exercises 8 and 11 count n_p (p - 1) elements of order p when p divides the order once, and use that subgroups of prime order meet trivially."
+      },
+      {
+        "id": "grp.sylow.order-pq-structure",
+        "reason": "Proof B of the main theorem disposes of the orders pq by its normal Sylow subgroup for the larger prime."
+      },
+      {
+        "id": "grp.sylow.order-p2q",
+        "reason": "Proof B of the main theorem disposes of the orders p^2 q."
+      },
+      {
+        "id": "grp.sylow.order-pqr",
+        "reason": "Proof B of the main theorem disposes of the orders 30 and 42, and the solution of Exercise 17 of the order 105."
+      },
+      {
+        "id": "grp.sylow.order-30",
+        "reason": "Step (e) of Proof A of the main theorem, and the false statement on passing every factorial test, which takes from it that no group of order 30 is simple."
+      },
+      {
+        "id": "grp.sylow.order-12",
+        "reason": "The false statement that a group which is not simple has a normal Sylow subgroup uses part 1 of it to show that order 24 is the least order of a non-trivial witness, and the solution of Exercise 7 uses part 1 of it for step (6)."
+      },
+      {
+        "id": "grp.sylow.mersenne-order",
+        "reason": "Step (f) of Proof A and the order 56 in Proof B of the main theorem, the false statement on passing every factorial test and the Connections, which take from it that no group of order 56 is simple, and the solution of Exercise 17."
+      },
+      {
+        "id": "grp.sylow.index-below-p",
+        "reason": "The family of orders p^a m with m < p in Proof B of the main theorem."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Step (a) of Proof A of the main theorem, and the prime-power family of Proof B, show that a group of order p^a with a at least 2 is not simple."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Proof A of the theorem on order twice an odd number takes an element of order 2; step (a) of Proof A of the main theorem takes a subgroup of order p; the false statement on \"non-abelian\" uses it to show that an abelian simple group has prime order."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "Part 1 of Proof A that a simple group acts by even permutations starts from the homomorphism to S_n given by the action on n cosets, with kernel the core, and adds simplicity to it."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Part 1 of the theorem that a simple group acts by even permutations, Proof A of the prime-power test and the solutions of Exercises 3, 6, 13 and 18 let G act on the left cosets of a subgroup, with kernel the core."
+      },
+      {
+        "id": "grp.actions.smallest-prime-index",
+        "reason": "Part 1 of the lemma on the normaliser of a Sylow intersection uses that a subgroup of index p in a p-group is normal."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Proof A of the theorem on order twice an odd number and both proofs that a simple group acts by even permutations use that the sign is a homomorphism and that a product of k transpositions has sign (-1)^k."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The theorem that a simple group acts by even permutations concludes that the image lies in A_n, of order n!/2."
+      },
+      {
+        "id": "grp.permutations.cayley",
+        "reason": "Proof A of the theorem on order twice an odd number and the solution of Exercise 15 let G act on itself by left multiplication."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "The solutions of Exercises 11 and 13 use that A_6 is simple."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "The main theorem is sharp because A_5 is simple; the find-the-flaw Exercise 7 and Exercises 17 and 18 use it."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Every proof that produces a normal subgroup as the kernel of an action or of the sign."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Turns an injective action into an isomorphism onto a subgroup of S_n or A_n, and the kernel of the sign into a subgroup of index 1 or 2."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Used throughout for orders of subgroups, images and quotients."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Part 2 of the lemma on the normaliser of a Sylow intersection and the proof of the lemma on one normaliser inside another split an index through an intermediate subgroup."
+      },
+      {
+        "id": "grp.sylow.eg-sylow-subgroups-of-s4",
+        "reason": "The opening pair and the false statements on non-simple groups and on Sylow intersections use its three Sylow 2-subgroups of S_4 and their common intersection V."
+      },
+      {
+        "id": "grp.sylow.prime-power-subgroups",
+        "reason": "The comparison after the proofs of the prime-power test notes that Proof A works with any subgroup of order p^k, which exists by it."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The solution of Exercise 11 uses that a subgroup of index 2 in A_6 would be normal."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The witness of the false statement that every group of even order has a subgroup of index 2."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "The false statement on even orders uses that a group of order 2, 4 or 8 has a subgroup of index 2, to show that A_4 is the smallest witness."
+      },
+      {
+        "id": "grp.linear.psl-simple",
+        "reason": "Exercises 4 and 17 quote that GL_3(F_2), which equals PSL_3(F_2), is simple; nothing in the lesson proves it."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "Proof B that a simple group acts by even permutations uses that G' is the smallest normal subgroup with abelian quotient."
+      },
+      {
+        "id": "grp.extensions.burnside-normal-complement",
+        "reason": "Proof B of the theorem on order twice an odd number quotes Burnside's normal complement theorem, from a later cluster; Proof A does not use it."
+      }
+    ],
+    "techniques": [
+      "tech.compare-the-order-with-n-factorial",
+      "tech.narrow-the-sylow-count",
+      "tech.count-elements-until-no-room",
+      "tech.normalise-a-sylow-intersection",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.act-on-cosets",
+      "tech.track-a-parity-invariant",
+      "tech.act-on-itself-by-translation",
+      "tech.list-the-possible-kernels",
+      "tech.show-normal-as-a-kernel",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.abelianise",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.search-the-small-groups-first",
+      "tech.ask-for-the-converse",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis",
+      "tech.count-two-ways"
+    ],
+    "connections": [
+      {
+        "from": "grp.sylow.prime-power-factorial-test",
+        "rel": "specialises",
+        "to": "grp.sylow.normal-core-of-a-sylow",
+        "reason": "Since p does not divide m, the power of p dividing m! equals the power dividing (m - 1)!, so the test is the last sentence of the theorem on the core of a Sylow subgroup, written with (m - 1)!."
+      },
+      {
+        "from": "grp.sylow.simple-embeds-in-alternating",
+        "rel": "uses",
+        "to": "grp.actions.n-factorial",
+        "reason": "Its part 1 starts from the embedding of G modulo the core of H in S_n and adds two facts about a simple group, that the core is trivial and that the image consists of even permutations."
+      },
+      {
+        "from": "grp.sylow.twice-odd-order",
+        "rel": "same-idea-as",
+        "to": "grp.sylow.order-30.proof-index-two-subgroup",
+        "reason": "That proof is Proof A of the theorem on order twice an odd number, carried out for k = 15."
+      },
+      {
+        "from": "grp.sylow.sylow-intersection-normaliser",
+        "rel": "uses",
+        "to": "grp.sylow.counting-mod-higher-power",
+        "reason": "Part 3 of the lemma, the existence of two Sylow subgroups meeting in index p, is the contrapositive of part 2 of that theorem with j = 2."
+      },
+      {
+        "from": "grp.sylow.normaliser-inside-normaliser",
+        "rel": "same-idea-as",
+        "to": "grp.sylow.false-every-allowed-count-occurs",
+        "reason": "The proof there that n_5 is not 6 in order 30 enlarges the normaliser of a Sylow 5-subgroup by a subgroup of order 15 in which it is the only Sylow 5-subgroup; the lemma here enlarges the normaliser of a Sylow q-subgroup by the normaliser of a Sylow p-subgroup in which it is the only one."
+      },
+      {
+        "from": "grp.sylow.no-simple-below-60",
+        "rel": "specialises",
+        "to": "grp.classification.simple-up-to-200",
+        "reason": "That statement lists the orders 60 and 168 for non-abelian simple groups up to 200; the part of it below 60, that no order occurs, is what this lesson proves."
+      },
+      {
+        "from": "grp.sylow.false-not-simple-means-normal-sylow",
+        "rel": "contrasts-with",
+        "to": "grp.sylow.forced-means-normal",
+        "reason": "Arithmetic on the order produces a normal Sylow subgroup, but a group can fail to be simple with no normal Sylow subgroup at all, as S_4 does; the kernel of an action is then the normal subgroup."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/no_simple_below_60.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 23,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 16 changed or error and gap units, the front matter, Techniques, Connections and the Check record; the small edits after round 2 have not been re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 121,
+      "last": 129,
+      "text": "# No non-abelian simple group of order less than 60\n\nThroughout, $G$ is a finite group. A group is *simple* when it is not trivial and its only normal subgroups are $\\lbrace e \\rbrace$ and itself ([[grp.homs.simple-group]]). For a prime $p$ write $|G| = p^a m$ with $p \\nmid m$, $\\mathrm{Syl}_p(G)$ for the set of Sylow $p$-subgroups and $n_p = n_p(G)$ for their number. From the Sylow theorems ([[grp.sylow.sylow-theorems]]) we use that the Sylow $p$-subgroups are the subgroups of order $p^a$, that they are all conjugate, that $n_p = [G : N_G(P)]$ for any one of them, $P$, and that $n_p$ divides $m$ and is $1$ modulo $p$. The values that pass these two conditions are the *allowed* values of $n_p$.\n\nA group of prime order is simple and abelian. The question of this lesson is whether any other group of order below $60$ is simple, and the answer is no. The bound is sharp, since $A_5$ has order $60$ and is simple ([[grp.permutations.a5-simple]]). The previous two lessons produced normal Sylow subgroups from the order ([[lesson.grp.sylow.forcing-a-normal-sylow]]) and from counts of elements ([[lesson.grp.sylow.counting-elements]]). This lesson adds three moves for the orders where both are silent: let the group act and compare its order with that of the image, using that a simple group acts faithfully and by even permutations; when two Sylow subgroups overlap, take the normaliser of the overlap; and when the normaliser of one Sylow subgroup has a unique Sylow subgroup for another prime, put the first normaliser inside the second.\n\n## Two cases first"
+    },
+    {
+      "first": 156,
+      "last": 157,
+      "text": "## Statements"
+    },
+    {
+      "first": 195,
+      "last": 196,
+      "text": "## Proofs"
+    },
+    {
+      "first": 368,
+      "last": 369,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 509,
+      "last": 510,
+      "text": "## Exercises"
+    },
+    {
+      "first": 897,
+      "last": 1011,
+      "text": "## Techniques in this lesson\n\n**[[tech.compare-the-order-with-n-factorial]]: from $k > 1$ Sylow subgroups, or a subgroup of index $k > 1$, get a map to $S_k$ (to $A_k$ for a simple group), and compare orders.** Used in the opening pair, in the theorem that a simple group acts by even permutations, in Proof A of the prime-power test, in steps (c) and (d) of Proof A of the main theorem, in the examples of orders $324$ and $3393$, and in Exercises 1, 4, 7, 8, 9, 10, 11, 13, 16, 17. Where else: [[grp.sylow.sylow-count-factorial]]; [[grp.actions.n-factorial]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.narrow-the-sylow-count]]: list the divisors of the index that are $1$ modulo $p$.** The first step of nearly every argument: the opening pair, both proofs of the main theorem, the three examples, and Exercises 1, 4, 5, 7, 8, 9, 10, 11, 12. Where else: [[grp.sylow.forced-means-normal]]; [[grp.sylow.counting]].\n\n**[[tech.count-elements-until-no-room]].** Used for $30$ and $56$ in both proofs of the main theorem (through the theorems cited), for $3393$ in the examples, and in Exercises 8, 11 and 17. Where else: [[grp.sylow.order-p2q]]; [[grp.sylow.order-pqr]].\n\n**[[tech.normalise-a-sylow-intersection]]: take two Sylow subgroups meeting in index $p$ and study the normaliser of the overlap.** The lemma on the normaliser of a Sylow intersection is this move; used at $24$, $36$ and $48$ in Proof B of the main theorem and in Exercises 5, 7, 10, 11 and 17. The false statement on $S_5$ shows where it stops. Where else: [[x.grp.sylow.conjugacy-and-counting.16]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.act-by-conjugation-on-subgroups]].** Conjugation on the Sylow subgroups in the opening pair, in part 2 of the theorem on even permutations, and in Exercise 1. Where else: [[grp.sylow.counting]]; [[grp.sylow.order-12]].\n\n**[[tech.act-on-cosets]].** Part 1 of the theorem on even permutations, Proof A of the prime-power test, and Exercises 3, 6, 13 and 18. Where else: [[grp.actions.coset-action]]; [[grp.sylow.normal-core-of-a-sylow]].\n\n**[[tech.act-on-itself-by-translation]] and [[tech.track-a-parity-invariant]].** Together in Proof A of the theorem on order twice an odd number, the false statement on even orders, and Exercise 15; the parity alone in Proof A of the theorem on even permutations. Where else: [[grp.permutations.cayley]]; [[grp.sylow.order-30]].\n\n**[[tech.list-the-possible-kernels]]: a homomorphism out of a simple group is injective or trivial.** Used in both proofs of the theorem on even permutations, in Proof A of the prime-power test, and in Exercises 6, 11 and 13. Where else: [[grp.permutations.an-simple]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.show-normal-as-a-kernel]].** The normal subgroups found by factorials are kernels: the opening pair and steps (c), (d) of Proof A. Where else: [[grp.homs.kernel-normal]]; [[grp.sylow.normal-subgroup-toolkit]].\n\n**[[tech.use-the-smallest-prime-divisor]].** Part 1 of the lemma on a Sylow intersection: a subgroup of index $p$ in a $p$-group is normal. Where else: [[grp.actions.smallest-prime-index]]; [[grp.sylow.order-p-times-q-power]].\n\n**[[tech.abelianise]].** Proof B of the theorem on even permutations: a non-abelian simple group equals its derived subgroup, so the sign of any action is trivial. Where else: [[grp.solvable.derived-subgroup]]; [[grp.permutations.alternating-group]].\n\n**[[tech.identify-by-a-faithful-action-and-order]].** Exercise 18(b). Where else: [[grp.sylow.order-12]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.search-the-small-groups-first]].** Exercise 3, and the smallest witnesses of the false statements. Where else: [[grp.zoo.counterexamples]]; [[grp.zoo.s4]].\n\n**[[tech.drop-a-hypothesis]].** The false statements on $m > 1$, on \"non-abelian\", and on $k$ odd each remove one hypothesis of a theorem and give the witness. Where else: [[grp.sylow.false-prime-factors-below-p]]; [[grp.sylow.false-larger-prime-to-a-power]].\n\n**[[tech.count-two-ways]].** Exercise 16(a): the power of $p$ in $N!$ counts the pairs $(i, j)$ with $p^i \\mid j$, first by $j$ and then by $i$. Where else: [[grp.sylow.sylow-of-sn]]; [[grp.actions.orbit-stabiliser]].\n\n**[[tech.ask-for-the-converse]].** Exercise 14(b). Where else: [[grp.sylow.false-factorial-converse]]; [[grp.sylow.false-converse-of-higher-power-congruence]].\n\n**[[tech.tabulate-and-guess]].** Exercise 17, and the table below $60$. Where else: [[grp.sylow.eg-unforced-orders]]; [[grp.classification.order-up-to-15]].\n\n**A move not yet in the registry: put one Sylow normaliser inside another.** When $n_p$ is known, $N_G(P)$ has known order $|G|/n_p$; if the arithmetic inside $N_G(P)$ forces it to have a unique Sylow $q$-subgroup $Q$ of full order, then $N_G(P) \\le N_G(Q)$ and $n_q$ divides $n_p$. The lemma [[grp.sylow.normaliser-inside-normaliser]] states it. It is used for order $4095$ in the examples, in Exercise 12 (order $315$) and in step (6) of Exercise 7, and in disguise in [[grp.sylow.false-every-allowed-count-occurs]]. It is near [[tech.narrow-the-sylow-count]], which it applies inside a subgroup, and near [[tech.normalise-a-sylow-intersection]], which also enlarges a normaliser to force a contradiction. It is not yet in the registry, and its addition has been requested of the orchestrating session.\n\n## Connections\n\n- **What the lesson uses.** The Sylow theorems in collected form ([[grp.sylow.sylow-theorems]]) and the congruence modulo a higher power ([[grp.sylow.counting-mod-higher-power]]); the arithmetic test and the factorial tests of [[lesson.grp.sylow.forcing-a-normal-sylow]] ([[grp.sylow.forced-means-normal]], [[grp.sylow.sylow-count-factorial]], [[grp.sylow.normal-core-of-a-sylow]]); the theorems on orders $pq$, $p^2 q$, $pqr$, $30$, $12$ and $2^k(2^k - 1)$ from the two lessons before; from other clusters, the centre of a $p$-group ([[grp.pgroups.centre-nontrivial]]), the sign and Cayley's theorem ([[grp.permutations.sign]], [[grp.permutations.cayley]]), and in some exercises the simplicity of $A_5$ and $A_6$ ([[grp.permutations.an-simple]]).\n- **What it specialises and restates.** The prime-power test is the last sentence of [[grp.sylow.normal-core-of-a-sylow]] written with $(m-1)!$. The theorem that a simple group acts by even permutations refines [[grp.actions.n-factorial]] for simple groups. The theorem on order twice an odd number is the general form of Proof B of [[grp.sylow.order-30]], and Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]) generalises it in another direction. The lemma on a Sylow intersection is [[x.grp.sylow.conjugacy-and-counting.16]] made into a statement with a count.\n- **What uses it.** The identification of a simple group of order $60$ with $A_5$ ([[grp.sylow.simple-of-order-60]]) starts from the fact that no smaller order is possible and finds a subgroup of index $5$ as in Exercise 18; the facts about a simple group of order $168$ ([[grp.sylow.simple-168-first-facts]]) start from Exercise 4. The main theorem is the part below $60$ of [[grp.classification.simple-up-to-200]].\n- **What it is easily confused with.** Not being simple and having a normal Sylow subgroup are different ([[grp.sylow.false-not-simple-means-normal-sylow]]); the overlap of two Sylow subgroups is not in general normal ([[grp.sylow.false-sylow-intersection-is-normal]]); and passing every factorial test proves nothing ([[grp.sylow.false-every-test-passed-means-simple]]). An order that passes every factorial test need not be the order of a simple group: $30$, $56$ and $90$ are not. Of these, $30$ and $90$ fall to the theorem on order twice an odd number, while $56$ is forced at no prime, is not twice an odd number and passes every factorial test; it falls to [[grp.sylow.mersenne-order]], whose proof counts elements.\n- **Looked for and not found.** No connection was found between the parity argument and the intersection argument; they settle different orders below $60$ for different reasons.\n\n## Check record\n\n**Written.** The lesson was written and its concrete claims scripted on 5 December 2026, before any attack.\n\n**Script.** `checks/no_simple_below_60.py` builds every group it uses from an explicit multiplication (permutations as tuples composed right to left, cyclic and semidirect products of cyclic groups by pairs, $\\mathrm{GL}_3(\\mathbb{F}_2)$ as $3 \\times 3$ matrices), and finds Sylow subgroups by growing a maximal $p$-subgroup, checking its order and taking its conjugates. It asserts:\n\n- for the opening pair, in $S_4$ and $A_4 \\times C_3$: the Sylow numbers, the subgroups $D_a$, $D_b$, $D_c$, $V$ and $P_i$, their pairwise intersections, that each is its own normaliser, the kernel of the action on the Sylow subgroups, and the order and parity of its image;\n- for the table below $60$: that each row printed in the lesson is the row computed, and for every $n$ from $2$ to $59$ the arithmetic on which the argument named in each column rests (for a $p$-group or a family, only the shape of the order; for \"intersection\", the allowed values and the congruence modulo $p^2$; for \"counting\", the allowed values and the element counts), but not that the argument then succeeds; that the unforced orders below $60$ are $12, 24, 30, 36, 48, 56$; and that the orders in no family of Proof B are $24, 36, 40, 48, 56$;\n- every number in the example of orders $324$, $3393$ and $4095$: factorisations, allowed values, the element counts and their sums, the factorial divisibilities, that the prime-power test is silent where the text says so, and the orders $273$ and $39$ of the two normalisers;\n- the witnesses of the false statements: the Sylow numbers and normal subgroups of $S_4$ and the list of unforced orders below $24$; for $p = 2, 3, 5, 7$, that $m = 1$ and $p \\nmid 0!$; the regular actions of $C_p$ for every prime $p \\le 13$ (for $p = 2$ the generator acts as a transposition; for odd $p$ every translation is even and every element other than $e$ generates $C_p$); that $A_4$ has no subgroup of order $6$ and that its translations are even; that $n_2(S_5) = 15$, that two of its Sylow $2$-subgroups meet in $V$, that the normaliser of $V$ has order $24$ and is exactly the stabiliser of $5$, and the numbers $[M : P] = 3 = p + 1$, $m = 15$ and index $5$; the orders below $100$ passing every factorial test; and that $30$ and $90$ are twice an odd number and $56$ is not;\n- the answers and concrete claims of Exercises 1 to 5 and 7 to 18, including the Sylow numbers $8$, $28$, $21$ of $\\mathrm{GL}_3(\\mathbb{F}_2)$, that $A_5$ has five Sylow $2$-subgroups meeting pairwise in $\\lbrace e \\rbrace$, the least witness $72$ of Exercise 14(b) and statement (a) for every $n < 3000$, the odd translations of Exercise 15 in four groups, the valuations of Exercise 16 and that $p \\nmid (m-1)!$ for $m < 60$ and primes $m < p < 200$, and the survivors of Exercise 17;\n- for Exercise 2, that in the three groups $D_{45}$, $C_{90}$ and $D_5 \\times C_9$ of order $90$ the even translations are exactly the $45$ elements of odd order;\n- as instances only, that $A_5$ acts by even permutations on its Sylow subgroups, and that in the three groups $D_{15}$, $D_5 \\times C_3$ and $S_3 \\times C_5$ of order $30$ the even translations are exactly the elements of odd order.\n\n**What the marks mean.** Every unit is marked `attacked`: the round 1 attacker read the whole lesson and re-derived every proof and solution. The pair, the two examples, the six false statements and Exercises 1, 3, 4, 5, 7 and 14 are also marked `script`: every concrete claim in them (an order, a count, a list of allowed values, a divisibility, a parity, a list of orders) is asserted. Besides these numbers, those units state conclusions that the script does not assert, because they rest on a proof in the unit or on a quoted theorem:\n\n- the pair: that no group of order $24$ with $n_2 = 3$, or of order $36$ with $n_3 = 4$, is simple (the argument in the unit);\n- the table: that the argument named in each row excludes the order; for a $p$-group, a family, \"intersection\" and \"counting\" the script checks only the arithmetic listed above, and that the argument then succeeds rests on the theorems cited in Proofs A and B ([[grp.pgroups.centre-nontrivial]], the family theorems, [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.order-30]], [[grp.sylow.mersenne-order]]);\n- the example of orders $324$, $3393$ and $4095$: that no group of these orders is simple (the arguments in the unit, with [[grp.sylow.sylow-count-factorial]], [[grp.sylow.elements-of-order-p]] and [[grp.sylow.normaliser-inside-normaliser]]);\n- the first false statement: that $S_4$ is a non-trivial witness of least order (part 1 of [[grp.sylow.order-12]]);\n- the false statement on $m > 1$: that $C_p$ is simple (Lagrange's theorem);\n- the false statement on \"non-abelian\": that $C_2$ is the only witness (the argument in the unit, from Cauchy's theorem and the parity of a $p$-cycle; the script checks $p \\le 13$ only);\n- the false statement on even orders: that $A_4$ is the least witness (subgroups of index $2$ in groups of order $2$, $4$, $8$, from [[grp.pgroups.maximal-subgroups]]);\n- the false statement on passing every factorial test: that no group of order $30$, $56$ or $90$ is simple ([[grp.sylow.order-30]], [[grp.sylow.mersenne-order]], [[grp.sylow.twice-odd-order]]);\n- Exercise 4: that $\\mathrm{GL}_3(\\mathbb{F}_2)$ is simple (quoted from [[grp.linear.psl-simple]]);\n- Exercise 7: that the repaired argument proves $n_2 = 5$ in a simple group of order $60$ (the argument in the solution);\n- Exercise 14: statement (a) for all $n$, which the solution proves; the script checks it only for $n < 3000$, and the solution says so.\n\nThe theorems and proofs are not marked `script`, since checking instances does not earn the mark; nor are Exercises 2, 6, 8 to 13 and 15 to 18, whose content is a proof or an exploration, although the script asserts their numbers.\n\n**What nothing checks.** The proofs themselves, read as arguments; the statements quoted from other clusters (Burnside's normal complement theorem in Proof B of the theorem on order twice an odd number, the simplicity of $A_6$ and of $\\mathrm{GL}_3(\\mathbb{F}_2)$, the classification of simple groups up to order $200$); and the claim in Exercise 17 that a hand search would find the same survivors.\n\n**Round 1 (5 December 2026).** One attacking agent, given only the lesson file, read the whole lesson unit by unit, with the front matter and this record. It re-derived every proof and solution by hand and recomputed with its own Python and sympy scripts: the allowed values, forced primes, families and table rows for every order from $2$ to $59$; the unforced orders; the orders below $200$ passing every factorial test; Exercises 14 and 17; every number at $72$, $90$, $112$, $120$, $132$, $144$, $168$, $180$, $315$, $324$, $3393$ and $4095$; and, in permutation groups, $S_4$, $A_4 \\times C_3$, $S_5$, $A_5$, $\\mathrm{GL}_3(\\mathbb{F}_2)$ and the translations of $A_4$. It found every row of the table, every theorem, proof and exercise answer correct. It raised 17 objections: **error 4, gap 1, unclear 4, nit 8**, all in remarks, wording and this record. Each was checked again before it was answered.\n\n1. *Error, [[grp.sylow.false-sylow-intersection-is-normal]].* \"Where the argument fails\" said that $[M : P] = 3$ in $S_5$ satisfies the bound $[M : P] \\ge p + 1$ \"with room to spare\"; it attains it exactly. Accepted and fixed: the text now says that $3$ attains the bound but is a proper divisor of $m = 15$, so $M$ has index $5$. The script asserts these numbers.\n2. *Error, [[grp.sylow.false-every-test-passed-means-simple]].* \"The factorial tests are the strongest tests in this lesson that use the order alone\" is false: the theorem on order twice an odd number also uses the order alone and excludes $30$ and $90$. Accepted and fixed: the factorial tests are now described as tests on the order alone that can be tried at every prime, with a note that the twice-odd theorem excludes $30$ and $90$ but not $56$; the unit now cites the theorems that exclude $56$ and $90$. The script asserts that $30$ and $90$ are twice an odd number and $56$ is not.\n3. *Error, this record.* \"Two claims inside units marked `script` rest on theorems\" understated the number, and Exercise 14 was marked `script` although (a) was checked only for $n < 3000$. Accepted and fixed: \"What the marks mean\" now lists every such conclusion; Exercise 14 now says that the script checks (a) only for $n < 3000$ and that the solution proves it for all $n$; the false statement on \"non-abelian\" now proves that $C_2$ is the only witness, and the script checks the parity of the translations of $C_p$ for every odd prime $p \\le 13$.\n4. *Error, this record and [[x.grp.sylow.no-simple-below-60.02]].* The record spoke of three groups of order $30$, Exercise 2 of three groups of order $90$, and the attacker took one of them to be false. Rejected: the script checks both, the groups of order $90$ under the id of Exercise 2 and the groups of order $30$ as instances of the theorem. The record now names both sets of groups, so that the two descriptions cannot be read as one; Exercise 2 is unchanged.\n5. *Gap, [[x.grp.sylow.no-simple-below-60.16]].* The closing sentence claimed finiteness for each fixed $m$, but (b) bounds $k$ only for each fixed $p$. Accepted and fixed: the solution now adds that for a prime $p > m$ the bound is less than $1$, so every $k \\ge 1$ is excluded, and only the finitely many primes $p < m$ remain. The script asserts $p \\nmid (m-1)!$ for $m < 60$ and primes $m < p < 200$.\n6. *Unclear, Connections.* \"An order at which no test applies\" fitted $56$ but not $30$ and $90$, which the twice-odd theorem excludes. Accepted and fixed: the sentence now speaks of an order that passes every factorial test, and says which theorem excludes each of $30$, $56$, $90$.\n7. *Unclear, [[grp.sylow.no-simple-below-60.proof-by-families]] (the comparison of the two proofs).* Proof A was called \"an algorithm on the order: four tests, each mechanical\", needing \"no theorem about families\", although steps (e) and (f) quote theorems. Accepted and fixed: the comparison now says three mechanical tests and two quoted theorems, at $30$ and $56$, and no theorem about the families $pq$, $p^2 q$, $pqr$.\n8. *Unclear, [[x.grp.sylow.no-simple-below-60.11]].* \"If any two ... met in $\\lbrace e \\rbrace$\" could be read as \"some two\". Accepted and fixed: \"If every two\".\n9. *Unclear, [[grp.sylow.eg-table-below-60]].* \"$30$ and $56$ need a count of elements\" ignored the parity argument at $30$. Accepted and fixed.\n10. *Nit, [[grp.sylow.simple-embeds-in-alternating.proof-perfect-group]] (the comparison; the attacker placed it under the theorem).* \"Proof B uses simplicity once\" forgot faithfulness. Accepted and fixed: both proofs use simplicity for faithfulness, and they differ in how they treat the sign.\n11. *Nit, [[grp.sylow.prime-power-factorial-test]].* The remark said Proof A \"never mentions the core\", though it does, and that the theorem on the core gives a normal subgroup \"of known size\", though it gives a lower bound. Accepted and fixed: \"uses no property of the core beyond its being the kernel of an action\", and \"of order at least $p^{k-e}$\".\n12. *Nit, [[grp.sylow.false-not-simple-means-normal-sylow]].* The trivial group is not simple and no prime divides its order, so it is a witness of order $1$. Accepted and fixed: $S_4$ is now called a witness of least order among non-trivial groups, and the trivial group is mentioned.\n13. *Nit, [[grp.sylow.eg-orders-324-3393-4095]].* \"Each excluded by a different argument\", although $3393$ also falls to a factorial. Accepted and fixed: the title now says each is settled first by a different argument, and a sentence says that $324$ and $3393$ both fall to a factorial.\n14. *Nit, Uses lines.* Proof A of the main theorem omitted [[grp.sylow.normal-iff-unique]]; Proof B omitted it and Cauchy's theorem; [[grp.actions.n-factorial]] appeared in a connection but in no proof or `assumes`. Accepted and fixed: both Uses lines now include [[grp.sylow.sylow-theorems]] and [[grp.sylow.normal-iff-unique]], Proof B's also [[grp.actions.cauchy]]; Part 1 of Proof A that a simple group acts by even permutations now cites [[grp.actions.n-factorial]], which is added to its Uses and to `assumes`.\n15. *Nit, techniques.* [[tech.count-two-ways]] was tagged in Exercise 16 but listed nowhere else. Accepted and fixed: added to the front matter and to the techniques section.\n16. *Nit, `assumes`.* The reason for [[grp.sylow.order-12]] omitted step (6) of Exercise 7. Accepted and fixed.\n17. *Nit, [[x.grp.sylow.no-simple-below-60.05]].* The reason given for \"$16$ is the largest power of $2$ dividing $|M|$\" gave only \"at most $16$\". Accepted and fixed: $P \\le M$ gives that $16$ divides $|M|$.\n\nAnswered: 16 accepted and fixed, 1 rejected (objection 4, with the record clarified); none open.\n\n**Changed after round 1.** These units changed text after the round 1 attack and have not yet been re-examined by an attacker: grp.sylow.prime-power-factorial-test, grp.sylow.simple-embeds-in-alternating.proof-sign-of-the-action, grp.sylow.simple-embeds-in-alternating.proof-perfect-group, grp.sylow.no-simple-below-60.proof-order-by-order, grp.sylow.no-simple-below-60.proof-by-families, grp.sylow.eg-table-below-60, grp.sylow.eg-orders-324-3393-4095, grp.sylow.false-not-simple-means-normal-sylow, grp.sylow.false-abelian-simple-in-alternating, grp.sylow.false-sylow-intersection-is-normal, grp.sylow.false-every-test-passed-means-simple, x.grp.sylow.no-simple-below-60.05, x.grp.sylow.no-simple-below-60.11, x.grp.sylow.no-simple-below-60.14 and x.grp.sylow.no-simple-below-60.16; outside the units, the front matter, the techniques section, the Connections and this record also changed. The second round, below, examined these units and the units of the error and gap objections (which include [[x.grp.sylow.no-simple-below-60.02]]).\n\n**Round 2 (5 December 2026).** A fresh attacking agent, given only the lesson file, examined the sixteen units that changed after round 1 or carried an error or gap objection (the fifteen listed above and [[x.grp.sylow.no-simple-below-60.02]]), with the front matter, the techniques section, the Connections and this record. It re-derived every proof and solution in them by hand and recomputed with its own sympy scripts: the allowed values, largest forced prime, first family and Proof A argument for every $n$ from $2$ to $59$ (all $58$ rows agree with the table); the unforced orders and the orders in no family; the orders below $200$ that pass every factorial test; Exercises 14 and 17; every number at $324$, $3393$ and $4095$ and the allowed values at $90$ and $180$; the valuations of Exercise 16(c) and $p \\nmid (m-1)!$ for $m < 60$ and primes $m < p < 200$; $S_5$, $A_4 \\times C_3$, the parity of a $p$-cycle for $p \\le 13$, and the even translations of $D_{45}$. It found that all five error and gap objections of round 1 are resolved, and no mathematical error in any unit it examined and none introduced by the fixes. It raised 6 objections: **error 0, gap 0, unclear 2, nit 4**. Each was checked again before it was answered.\n\n1. *Unclear, this record (the \"Script\" list).* The list did not match what the round 1 answers and the units say the script asserts: it named only \"the regular actions of $C_2$ and $C_3$\" although the unit on \"non-abelian\" and answer 3 speak of every odd prime $p \\le 13$, and it omitted that $30$ and $90$ are twice an odd number and $56$ is not, that $p \\nmid (m-1)!$ for $m < 60$ and primes $m < p < 200$, and the numbers $n_2(S_5) = 15$, $[M : P] = 3$, $m = 15$ and the normaliser of $V$ being the stabiliser of $5$. Accepted and fixed: the script already asserts all of these (the regular actions of $C_p$ for $p = 2, 3, 5, 7, 11, 13$), and the \"Script\" list now says so.\n2. *Unclear, this record (\"What the marks mean\") and [[grp.sylow.eg-table-below-60]].* The table is marked `script`, but for \"counting\", \"intersection\", \"$p$-group\" and the families the script can check only the arithmetic, not that the argument succeeds; the record said it asserts \"that the argument named in each column applies\". Accepted and fixed: the table unit and the \"Script\" list now say exactly what arithmetic is asserted for each kind of row and that the success of the argument is not asserted, and \"What the marks mean\" has a bullet for the table naming the theorems it rests on.\n3. *Nit, [[x.grp.sylow.no-simple-below-60.11]].* Elements other than $e$ were said to have order \"$1$, $3$ or $9$\". Accepted and fixed: \"of order $3$ or $9$\".\n4. *Nit, `assumes`.* Four reasons omitted uses added after round 1: Cauchy's theorem in the false statement on \"non-abelian\"; [[grp.sylow.mersenne-order]] in the false statement on passing every factorial test and in the Connections; [[grp.sylow.order-30]] in that false statement; [[grp.sylow.sylow-count-factorial]] in Part 2 of Proof A that a simple group acts by even permutations. Accepted and fixed: the four reasons now name these uses.\n5. *Nit, techniques section.* [[tech.act-by-conjugation-on-subgroups]] was said to be used in Exercise 4, whose solution neither tags it nor acts on anything. Accepted and fixed: Exercise 4 is dropped from that line.\n6. *Nit, [[grp.sylow.no-simple-below-60.proof-by-families]].* The last column of the table was said to give the first family of every order, but for primes and for $24, 36, 40, 48, 56$ it gives something else. Accepted and fixed: it now gives, for each order in some family, the first family to which it belongs.\n\nAnswered: 6 accepted and fixed, none rejected; none open. Over both rounds: 23 objections (error 4, gap 1, unclear 6, nit 12), 22 accepted and fixed, 1 rejected, none open.\n\n**Changed after round 2.** These units changed text in reply to round 2: grp.sylow.no-simple-below-60.proof-by-families, grp.sylow.eg-table-below-60 and x.grp.sylow.no-simple-below-60.11; outside the units, the `assumes` reasons and `checks.attack` in the front matter, the techniques section, and this record (the \"Script\" list, \"What the marks mean\", the end of round 1 and this paragraph). The edits are small and the check script is unchanged. There is no third round: these changes have not been re-examined by an attacker."
+    }
+  ],
+  "units": [
+    "grp.sylow.pair-order-24-and-order-36",
+    "grp.sylow.simple-embeds-in-alternating",
+    "grp.sylow.prime-power-factorial-test",
+    "grp.sylow.twice-odd-order",
+    "grp.sylow.sylow-intersection-normaliser",
+    "grp.sylow.normaliser-inside-normaliser",
+    "grp.sylow.no-simple-below-60",
+    "grp.sylow.simple-embeds-in-alternating.proof-sign-of-the-action",
+    "grp.sylow.simple-embeds-in-alternating.proof-perfect-group",
+    "grp.sylow.prime-power-factorial-test.proof-act-on-cosets",
+    "grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow",
+    "grp.sylow.twice-odd-order.proof-parity-of-translations",
+    "grp.sylow.twice-odd-order.proof-normal-complement",
+    "grp.sylow.sylow-intersection-normaliser.proof-count-inside-the-normaliser",
+    "grp.sylow.normaliser-inside-normaliser.proof-unique-sylow-is-normalised",
+    "grp.sylow.no-simple-below-60.proof-order-by-order",
+    "grp.sylow.no-simple-below-60.proof-by-families",
+    "grp.sylow.eg-table-below-60",
+    "grp.sylow.eg-orders-324-3393-4095",
+    "grp.sylow.false-not-simple-means-normal-sylow",
+    "grp.sylow.false-factorial-test-without-m-above-one",
+    "grp.sylow.false-abelian-simple-in-alternating",
+    "grp.sylow.false-even-order-index-two",
+    "grp.sylow.false-sylow-intersection-is-normal",
+    "grp.sylow.false-every-test-passed-means-simple",
+    "x.grp.sylow.no-simple-below-60.01",
+    "x.grp.sylow.no-simple-below-60.02",
+    "x.grp.sylow.no-simple-below-60.03",
+    "x.grp.sylow.no-simple-below-60.04",
+    "x.grp.sylow.no-simple-below-60.05",
+    "x.grp.sylow.no-simple-below-60.06",
+    "x.grp.sylow.no-simple-below-60.07",
+    "x.grp.sylow.no-simple-below-60.08",
+    "x.grp.sylow.no-simple-below-60.09",
+    "x.grp.sylow.no-simple-below-60.10",
+    "x.grp.sylow.no-simple-below-60.11",
+    "x.grp.sylow.no-simple-below-60.12",
+    "x.grp.sylow.no-simple-below-60.13",
+    "x.grp.sylow.no-simple-below-60.14",
+    "x.grp.sylow.no-simple-below-60.15",
+    "x.grp.sylow.no-simple-below-60.16",
+    "x.grp.sylow.no-simple-below-60.17",
+    "x.grp.sylow.no-simple-below-60.18"
+  ]
+}

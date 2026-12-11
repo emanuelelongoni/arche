@@ -1,0 +1,39 @@
+id: x.tech.define-the-smallest-such-object.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument tries to describe a smallest object from the inside by a set that is too small: the set of commutators rather than the subgroup they generate. The step to doubt is the one that claims a closure property.
+
+  **Answer.** Step 4. The identity $[a,b][c,d] = [ac, bd]$ is false. Take $G = S_3$, $a = (1\,2)$, $b = e$, $c = e$, $d = (1\,3)$. Then $[a,b] = [a,e] = e$ and $[c,d] = [e,d] = e$, so the left side is $e$; the right side is $[(1\,2), (1\,3)]$, and $(1\,2)(1\,3) = (1\,3\,2)$, so $[(1\,2),(1\,3)] = (1\,2)(1\,3)(1\,2)(1\,3) = (1\,3\,2)^2 = (1\,2\,3) \ne e$.
+
+  Steps 1, 2 and 3 are correct; step 5 is correct once $C$ is replaced by a normal subgroup containing $C$.
+
+  *The repair.* Replace $C$ by $\langle C \rangle$, the smallest subgroup containing $C$. By step 3, conjugation by $g$ maps $C$ into $C$, so it maps $\langle C \rangle$ into $\langle C \rangle$: the image is a subgroup containing $C$. So $\langle C \rangle$ is normal, step 5 applies to it, and Problem 2 shows that it is the smallest normal subgroup with abelian quotient. In general $\langle C \rangle$ is larger than $C$, so step 4 cannot be repaired by a better identity ([[grp.solvable.false-derived-subgroup-is-set-of-commutators]]); in $S_3$ itself the two coincide, so the error there is in the step and not in the conclusion.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 424
+  last: 449
+solves: x.tech.define-the-smallest-such-object.10
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer:
+    the image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle
+    C \rangle$. That a smallest normal subgroup with abelian quotient exists was settled in Problem 2
+    and is only used here.'
+references:
+- grp.cosets.false-normal-closure-is-union-of-conjugates
+- grp.foundations.false-join-is-product-set
+- grp.solvable.derived-subgroup
+- grp.solvable.false-derived-subgroup-is-set-of-commutators
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer: the
+    image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle
+    C \rangle$. That a smallest normal subgroup with abelian quotient exists was settled in Problem 2
+    and is only used here.'
+  related_uses:
+  - '[[grp.solvable.derived-subgroup]]; [[grp.cosets.false-normal-closure-is-union-of-conjugates]], the
+    same mistake for normal closures; [[grp.foundations.false-join-is-product-set]], the same mistake
+    for joins.'

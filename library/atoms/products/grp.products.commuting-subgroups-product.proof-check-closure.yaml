@@ -1,0 +1,28 @@
+id: grp.products.commuting-subgroups-product.proof-check-closure
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that commuting subgroups multiply to their join.**
+
+  *Idea.* Commuting lets the factors of a product of two products be sorted, so $HK$ is closed under products and inverses.
+
+  The set $HK$ contains $e = ee$. Let $h, h' \in H$ and $k, k' \in K$. Since $k$ and $h'$ commute, $(hk)(h'k') = h(kh')k' = h(h'k)k' = (hh')(kk')$, which lies in $HK$. Since $k^{-1}$ and $h^{-1}$ commute, $(hk)^{-1} = k^{-1} h^{-1} = h^{-1} k^{-1}$, which lies in $HK$. So $HK$ is a subgroup. It contains $H$ (take $k = e$) and $K$ (take $h = e$), so it contains the join $\langle H \cup K \rangle$. Conversely, every subgroup containing $H$ and $K$ contains every product $hk$, so $HK \subseteq \langle H \cup K \rangle$. Hence $HK = \langle H \cup K \rangle$. If $H$ and $K$ generate $G$, the join is $G$, so $G = HK$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 222
+  last: 231
+cited_uses:
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
+legacy_target: grp.products.commuting-subgroups-product
+references:
+- grp.foundations.join-of-subgroups
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,22 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.08
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims that there are at least three groups of order $21$. Exactly one step is wrong. Which, and why?
+
+  > (1) A group of order $21$ has exactly one subgroup of order $7$; let $a$ generate it, so that $\langle a \rangle$ is normal. The group also has an element $b$ of order $3$.
+  > (2) Then $b a b^{-1} = a^t$ with $t^3 \equiv 1 \pmod 7$, so $t \in \lbrace 1, 2, 4 \rbrace$.
+  > (3) For each such $t$ there is a group $G_t$ of order $21$ with elements $a$ of order $7$ and $b$ of order $3$ and $b a b^{-1} = a^t$: for $t = 1$ the cyclic group, for $t = 2$ and $t = 4$ the maps $x \mapsto ux + c$ of $\mathbb{Z}/7$ with $u$ a power of $t$, with $a : x \mapsto x + 1$ and $b : x \mapsto tx$.
+  > (4) Suppose $f : G_2 \to G_4$ is an isomorphism. Then $f(a)$ has order $7$, $f(b)$ has order $3$, and applying $f$ to $b a b^{-1} = a^2$ gives $f(b) f(a) f(b)^{-1} = f(a)^2$.
+  > (5) $f(a)$ lies in the only subgroup of order $7$ of $G_4$, so $f(a) = a^i$ with $7 \nmid i$. Then $(f(b) a f(b)^{-1})^i = f(b) a^i f(b)^{-1} = a^{2i}$, and so $f(b)$ has twist $2$ on $a$.
+  > (6) But in $G_4$ every element of order $3$ has twist $4$ on $a$, as $b$ does. So no isomorphism $f$ exists. $G_1$ is abelian and the other two are not, so $G_1$, $G_2$, $G_4$ are three different groups.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 582
+  last: 606
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

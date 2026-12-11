@@ -1,0 +1,19 @@
+id: grp.order.false-countable-chains-suffice.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  This quotes the theory of ordinals. Let $\omega_1$ be the set of countable ordinals, well-ordered as in (O1) of Proof B of [[grp.order.bourbaki-witt]], and let $f(\alpha) = \alpha + 1$. Then $f$ is inflationary ($\alpha < \alpha + 1$) and $\alpha + 1$ is again countable, so $f$ maps $\omega_1$ to itself and fixes nothing. Every countable chain $C$ of $\omega_1$ has a supremum in $\omega_1$: its supremum among all ordinals is the union of its members (a further fact of the theory of ordinals, quoted), and that union is countable because it is a countable union of countable sets. That last step is where the assumed countable axiom of choice is used (to choose an enumeration of each member of $C$, which is possible as $C$ is countable); it is the only use of choice in the witness. So the poset $\omega_1$ and the map $f$ satisfy the weakened hypothesis and have no fixed point, which refutes the statement under its assumption.
+
+  *Where the tempting argument fails.* Run Proof A with (T3) asked only for countable chains. The least such tower started at $a = 0$ is all of $\omega_1$: by induction along the ordinals, each countable ordinal is $0$, or a successor $f(\beta)$ of a smaller one, or a limit $\lambda$, which is the supremum of the set of ordinals below it, a countable chain. So the tower is an uncountable chain, and Step 4 needs its supremum, which does not exist in $\omega_1$. The climb of Proof B must pass every countable limit stage and still does not stop.
+
+  *Without countable choice.* The witness cannot be used in ZF alone: it is known, and quoted, that it is consistent with ZF that $\omega_1$ is the supremum of a countable set of countable ordinals, and then $\omega_1$ fails the weakened hypothesis. Whether ZF alone refutes the statement without its assumption is not settled in this lesson, which makes no claim either way.
+
+  *Remark: finite chains do not suffice, in ZF.* Asking only that every *finite* chain have a supremum is weaker still, and that version of the theorem is false with no choice at all. In $\mathbb{N}$ with $f(n) = n + 1$, every finite chain has a supremum (its greatest element), $f$ is inflationary, and nothing is fixed. This $\mathbb{N}$ does not satisfy the hypothesis of the false statement above, since the countable chain $\mathbb{N}$ has no supremum; it is a witness only for the finite version, and for the plain fact that the hypothesis on chains cannot be dropped.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 519
+  last: 531
+refutes: grp.order.false-countable-chains-suffice
+references:
+- grp.order.bourbaki-witt

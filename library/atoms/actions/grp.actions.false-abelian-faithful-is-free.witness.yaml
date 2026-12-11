@@ -1,0 +1,16 @@
+id: grp.actions.false-abelian-faithful-is-free.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $C_2 = \lbrace e, t \rbrace$ acting on the set with elements $1, 2, 3$, with $t = (1\,2)$. The action is faithful, since $t$ moves $1$, and the group is abelian, but $t$ fixes $3$, so $G_3 = C_2$.
+
+  *Where the argument fails.* Proof B writes the point $y$ as $h \cdot x$, which needs $y$ to be in the orbit of $x$. Here $t$ fixes $3$, and $1$ is not of the form $h \cdot 3$.
+
+  *Faithfulness dropped.* $C_2$ acting on a set with one point is transitive, and the group is abelian, but the stabiliser of the point is $C_2$. Proof A fails at the last step: the kernel equals the stabiliser, but nothing makes it trivial.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 372
+  last: 382
+refutes: grp.actions.false-abelian-faithful-is-free
+references: []

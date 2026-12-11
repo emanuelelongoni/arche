@@ -1,0 +1,49 @@
+id: grp.nilpotent.stability-group-of-two-steps.proof-record-the-displacement
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the two-step theorem: record how far each element is moved.**
+
+  *Idea.* An automorphism $a$ in $A$ is determined by the displacement $a(g) g^{-1}$ of each element. The displacement depends only on the coset $gN$, is central in $N$, and composing two automorphisms multiplies their displacements.
+
+  *$Z(N)$ and the action.* $Z(N)$ is characteristic in $N$ and $N$ is normal in $G$, so $Z(N)$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]), and $g \cdot z = g z g^{-1}$ is an action of $G$ on $Z(N)$ by automorphisms. Elements of $N$ act as the identity on $Z(N)$, so the action passes to $G/N$: if $gN = hN$ then $h = gm$ with $m \in N$ and $h z h^{-1} = g (m z m^{-1}) g^{-1} = g z g^{-1}$.
+
+  *$\mathrm{Cr}(G/N, Z(N))$ is an abelian group.* The constant map $e$ is a crossed homomorphism. If $d, d'$ are crossed homomorphisms, then, because $Z(N)$ is abelian and $z \mapsto x \cdot z$ is a homomorphism,
+
+  $$(dd')(xy) = d(x)\,\bigl(x \cdot d(y)\bigr)\, d'(x)\, \bigl(x \cdot d'(y)\bigr) = (dd')(x) \cdot \bigl(x \cdot (dd')(y)\bigr),$$
+
+  and the same computation with inverses shows that $x \mapsto d(x)^{-1}$ is a crossed homomorphism. Pointwise multiplication is commutative because $Z(N)$ is abelian.
+
+  *Part 1.* Let $a \in A$ and $g \in G$. *Well defined:* for $m \in N$, $a(gm)(gm)^{-1} = a(g)\, m\, m^{-1} g^{-1} = a(g) g^{-1}$, since $a(m) = m$. *In $N$:* $a(g) \in gN = Ng$, so $a(g) g^{-1} \in N$. *Central in $N$:* for $m \in N$, the element $g m g^{-1}$ lies in $N$ and is fixed by $a$, so $g m g^{-1} = a(g m g^{-1}) = a(g)\, m\, a(g)^{-1}$. Hence $g^{-1} a(g)$ commutes with $m$, and so does its conjugate $a(g) g^{-1} = g\bigl(g^{-1}a(g)\bigr)g^{-1}$, because $g m' g^{-1}$ runs over $N$ as $m'$ does. So $d_a(gN) \in N \cap C_G(N) = Z(N)$. *Crossed:* for $g, h \in G$,
+
+  $$d_a(ghN) = a(g)\, a(h)\, h^{-1} g^{-1} = a(g) g^{-1} \cdot g \bigl(a(h) h^{-1}\bigr) g^{-1} = d_a(gN) \cdot \bigl(gN \cdot d_a(hN)\bigr) .$$
+
+  *Part 2.* *A homomorphism:* for $a, b \in A$ and $g \in G$,
+
+  $$d_{ab}(gN) = a\bigl(b(g)\bigr)\, g^{-1} = a\bigl(b(g)\bigr)\, b(g)^{-1} \cdot b(g)\, g^{-1} = d_a\bigl(b(g) N\bigr)\, d_b(gN) = d_a(gN)\, d_b(gN),$$
+
+  because $b(g) N = gN$. *Injective:* $a(g) = d_a(gN)\, g$, so $d_a$ determines $a$. *Surjective:* let $d$ be a crossed homomorphism and put $a_d(g) = d(gN)\, g$. It is a homomorphism: $a_d(g) a_d(h) = d(gN)\, g\, d(hN)\, g^{-1} \cdot g h = d(ghN)\, gh = a_d(gh)$. From $d(N) = d(N \cdot N) = d(N) \cdot \bigl(N \cdot d(N)\bigr) = d(N)^2$ we get $d(N) = e$, so $a_d$ fixes $N$ elementwise; and $a_d(g) \in Z(N) g \subseteq gN$. It is injective: if $d(gN) g = e$ then $g = d(gN)^{-1} \in N$, so $gN = N$, $d(gN) = e$ and $g = e$. It is surjective: for $y \in G$, the element $g = d(yN)^{-1} y$ lies in $Ny = yN$, so $a_d(g) = d(yN)\, d(yN)^{-1} y = y$. So $a_d \in A$, and $d_{a_d} = d$ by construction. Hence $a \mapsto d_a$ is an isomorphism, and $A$ is abelian because $\mathrm{Cr}(G/N, Z(N))$ is.
+
+  *Part 3.* If $N \le Z(G)$ then $N$ is abelian, $Z(N) = N$, and $g z g^{-1} = z$, so the identity of a crossed homomorphism reads $d(xy) = d(x) d(y)$. $\blacksquare$
+
+
+  The theorem identifies the group in the case $n = 2$ of the nilpotence theorem, so it is a third proof of that case. No proof of the identification by a different idea is given here.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 288
+  last: 317
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.nilpotent.stability-group]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.nilpotent.stability-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.nilpotent.stability-group-of-two-steps
+references:
+- grp.homs.characteristic-subgroup
+- grp.nilpotent.stability-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.stability-group]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - 'Direct: an explicit isomorphism and its inverse.'

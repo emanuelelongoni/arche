@@ -1,0 +1,27 @@
+id: x.grp.cosets.normal-calculus.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** A, B, C, D; the order A, C, B, D is equally correct. Lines E and F do not belong.
+
+  A introduces $c$; B and C each place $c$ in one of the two subgroups and do not depend on each other; D combines them. Line F confuses an equality of sets with an equality of elements: $NM = MN$ only says $nm = m'n'$ for *some* $m' \in M$, $n' \in N$ ([[grp.cosets.false-permuting-means-commuting]]). Line E is false: in the abelian group $G = V_4$, the subgroups $N = \langle (1\,2)(3\,4) \rangle$ and $M = \langle (1\,3)(2\,4) \rangle$ are normal and meet only in the identity, and $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ generate $V_4$, which is not cyclic.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 725
+  last: 747
+solves: x.grp.cosets.normal-calculus.10
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both
+- grp.cosets.false-permuting-means-commuting
+- grp.solvable.commutator
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - '[[grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both]]; [[grp.solvable.commutator]],
+    where the element $c$ is the commutator.'

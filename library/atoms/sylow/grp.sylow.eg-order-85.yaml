@@ -1,0 +1,20 @@
+id: grp.sylow.eg-order-85
+kind: example
+cluster: sylow
+status: draft
+body: '**Example (order $85$: only the cyclic group).** Let $|G| = 85 = 5 \cdot 17$. Then $n_{17}$ divides
+  $5$ and is $1$ modulo $17$, so $n_{17} = 1$; and $n_5$ divides $17$ and is $1$ modulo $5$, and $17 \equiv
+  2 \pmod 5$, so $n_5 = 1$. The order is forced at both primes. Let $P_5$ and $P_{17}$ be the Sylow subgroups;
+  both are normal, their intersection is trivial because its order divides $5$ and $17$, and $|P_5 P_{17}|
+  = 85$ by the product formula. So $G$ is the internal direct product $P_5 \times P_{17} \cong C_5 \times
+  C_{17}$ ([[grp.products.internal-direct-product]]), which is cyclic by [[grp.products.crt]]. Every group
+  of order $85$ is cyclic. The general statement, for orders $pq$ with $p \nmid q - 1$, is [[grp.sylow.order-pq]];
+  here $5 \nmid 16$.'
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 272
+  last: 274
+references:
+- grp.products.crt
+- grp.products.internal-direct-product
+- grp.sylow.order-pq

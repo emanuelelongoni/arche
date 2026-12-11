@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.normaliser-condition.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Take $H = 1$: then $H G' = G' = G$, so $1 = G$ by [[grp.nilpotent.no-proper-supplement-of-derived]]. (Directly: $\gamma_2 = \gamma_1$ forces $\gamma_i = G$ for every $i$, and $\gamma_{c+1} = 1$.)
+
+  (b) If $G/G' = \langle x G' \rangle$ then $x$ generates $G$, by [[grp.nilpotent.generators-modulo-derived]]. In $S_3$, $S_3' = A_3$ and $S_3/A_3$ has order $2$, so it is cyclic; but $S_3$ is not abelian, so not cyclic.
+
+  (c) If $X$ generates $G$ its image generates $G/N$. Conversely, suppose the image of $X$ generates $G/N$. The map $G/N \to G/G'$, $gN \mapsto gG'$, is a surjective homomorphism because $N \le G'$, so the image of $X$ in $G/G'$ generates $G/G'$. By [[grp.nilpotent.generators-modulo-derived]], $X$ generates $G$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 678
+  last: 699
+solves: x.grp.nilpotent.normaliser-condition.08
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]].'
+references:
+- grp.nilpotent.cyclic-abelianisation
+- grp.nilpotent.false-perfect-has-trivial-centre
+- grp.nilpotent.generators-modulo-derived
+- grp.nilpotent.no-proper-supplement-of-derived
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]].'
+  related_uses:
+  - Part (b) is [[grp.nilpotent.cyclic-abelianisation]]. Part (a) says that a non-trivial perfect group
+    is never nilpotent, although it can have a non-trivial centre ([[grp.nilpotent.false-perfect-has-trivial-centre]]).

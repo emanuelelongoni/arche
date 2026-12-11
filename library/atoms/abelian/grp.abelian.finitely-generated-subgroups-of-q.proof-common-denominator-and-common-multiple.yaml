@@ -1,0 +1,49 @@
+id: grp.abelian.finitely-generated-subgroups-of-q.proof-common-denominator-and-common-multiple
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the theorem on subgroups of $\mathbb{Q}$.**
+
+  *Idea.* Over a common denominator, finitely many rationals are integer multiples of one fraction, and the integers involved generate a cyclic group. Two non-zero rationals always have a common non-zero multiple.
+
+  *Part 1.* Finitely many rationals can be written over one denominator $b \ge 1$ (the product of their denominators will do). So let $x_i = a_i/b$. The map $\mu : \mathbb{Z} \to \mathbb{Q}$, $\mu(n) = n/b$, is a homomorphism, and $\langle x_1, \dots, x_k \rangle$ is the image under $\mu$ of the subgroup $\langle a_1, \dots, a_k \rangle$ of $\mathbb{Z}$. That subgroup is $g\mathbb{Z}$ with $g = \gcd(a_1, \dots, a_k)$: every $a_i$ is a multiple of $g$, and $g$ is an integer combination of the $a_i$ (Bezout's identity; for $g = 0$ all $a_i$ are $0$). So $\langle x_1, \dots, x_k \rangle = \mu(g\mathbb{Z}) = \langle g/b \rangle$.
+
+  *Part 2.* Let $H$ and $K$ be subgroups of $\mathbb{Q}$ other than $0$, and take $a/b \in H$ and $c/d \in K$, both non-zero, with integers $a, c \ne 0$ and $b, d \ge 1$. Then
+
+  $$ac = bc \cdot \frac{a}{b} \in H \qquad \text{and} \qquad ac = ad \cdot \frac{c}{d} \in K ,$$
+
+  and $ac \ne 0$. So $H \cap K \ne 0$. If $S \ne 0$ is a subgroup of $\mathbb{Q}$, any two subgroups of $S$ other than $0$ are such $H$ and $K$, so $S$ is indecomposable by the sufficient condition in [[grp.abelian.indecomposable-group]].
+
+  *Part 3.* A cyclic group is finitely generated, and a finitely generated subgroup of $\mathbb{Q}$ is cyclic by part 1. A cyclic group is a direct sum of cyclic groups, with one summand. It remains to show that a subgroup $S$ of $\mathbb{Q}$ that is a direct sum of cyclic groups is cyclic. Let $X$ be a cyclic basis of $S$. If $X$ had two distinct elements $x$ and $x'$, then $\langle x \rangle$ and $\langle x' \rangle$ would be subgroups other than $0$ with $\langle x \rangle \cap \langle x' \rangle = 0$: an element of both is $nx = n'x'$, and $nx - n'x' = 0$ forces $nx = 0$. That contradicts part 2. So $X$ has at most one element, and $S = 0$ or $S = \langle x \rangle$.
+
+  *Part 4.* Suppose $S = \langle x \rangle$ with $x \ne 0$ and $pS = S$. Then $x = py$ for some $y \in S$, and $y = kx$ for some integer $k$, so $x = pkx$, that is, $(1 - pk)x = 0$. A product of two non-zero rationals is not $0$, so $pk = 1$, which is impossible for integers with $p \ge 2$. Now $2\mathbb{Q} = \mathbb{Q}$, since $x = 2 \cdot (x/2)$. For $m \ge 2$ let $p$ be a prime dividing $m$; for $x = a/m^k$ in $\mathbb{Z}[1/m]$,
+
+  $$\frac{x}{p} = \frac{a \cdot (m/p)}{m^{k+1}} \in \mathbb{Z}[1/m] ,$$
+
+  so $x \in p\mathbb{Z}[1/m]$, and $p\mathbb{Z}[1/m] = \mathbb{Z}[1/m]$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 257
+  last: 280
+cited_uses:
+- atom: grp.abelian.indecomposable-group
+  citation: Bezout's identity for finitely many integers; [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.indecomposable-group]].
+    Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
+- atom: grp.abelian.sum-of-cyclic-groups
+  citation: Bezout's identity for finitely many integers; [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.indecomposable-group]].
+    Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic
+  citation: Bezout's identity for finitely many integers; [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.indecomposable-group]].
+    Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
+legacy_target: grp.abelian.finitely-generated-subgroups-of-q
+references:
+- grp.abelian.indecomposable-group
+- grp.abelian.sum-of-cyclic-groups
+- grp.zoo.q-finitely-generated-subgroups-cyclic
+annotations:
+  uses_note:
+  - Bezout's identity for finitely many integers; [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.indecomposable-group]].
+    Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
+  packaging:
+  - Direct in parts 1 and 2; contradiction in parts 3 and 4.

@@ -1,0 +1,34 @@
+id: x.grp.cosets.index-two.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** For $n$ odd: only $\langle r \rangle$. For $n$ even: exactly three, $\langle r \rangle$, $\langle r^2, s \rangle = \lbrace r^{2j},\ r^{2j} s \rbrace$ and $\langle r^2, rs \rangle = \lbrace r^{2j},\ r^{2j+1} s \rbrace$, where $j$ runs over the integers.
+
+  Let $H$ have index $2$, so $|H| = n$. By [[grp.cosets.index-two-contains-squares]], $r^2 \in H$, so $\langle r^2 \rangle \subseteq H$.
+
+  *$n$ odd.* Then $r = r^{n+1} = (r^2)^{(n+1)/2} \in \langle r^2 \rangle$, so $\langle r \rangle \subseteq H$. Both have $n$ elements, so $H = \langle r \rangle$.
+
+  *$n$ even.* Then $\langle r^2 \rangle = \lbrace r^{2j} \rbrace$ has $n/2$ elements, and by Lagrange's theorem in $H$ ([[grp.cosets.lagrange]]) $[H : \langle r^2 \rangle] = |H| / |\langle r^2 \rangle| = n / (n/2) = 2$. So $H$ is $\langle r^2 \rangle$ together with exactly one other left coset of $\langle r^2 \rangle$ (for $h \in H$ the whole coset $h \langle r^2 \rangle$ lies in $H$). Using $s r^{k} = r^{-k} s$, the four left cosets of $\langle r^2 \rangle$ in $D_n$ are the even rotations $\lbrace r^{2j} \rbrace$, the odd rotations $r \langle r^2 \rangle = \lbrace r^{2j+1} \rbrace$, the "even" reflections $s \langle r^2 \rangle = \lbrace r^{2j} s \rbrace$ and the "odd" reflections $rs \langle r^2 \rangle = \lbrace r^{2j+1} s \rbrace$. Here "even" and "odd" make sense because $n$ is even, so the parity of an exponent of $r$ does not change modulo $n$. So $H$ is one of the three sets in the answer. Each is a subgroup: writing an element as $r^k s^f$ with $f \in \lbrace 0, 1 \rbrace$, the product $(r^a s^f)(r^b s^g)$ equals $r^{a \pm b} s^{f+g}$, and $a \pm b$ has the parity of $a + b$; so "$k$ even" is preserved by products, and so is "$k + f$ even" (where $f + g$ is reduced modulo $2$, which does not change the parity of $k + f$). A finite subset containing $e$ and closed under products is a subgroup. Each has $n$ elements, so each has index $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 568
+  last: 587
+solves: x.grp.cosets.index-two.05
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: for $n$ odd only the inclusion $\langle r \rangle
+    \subseteq H$ is proved, and equal sizes give equality.'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.lagrange
+- grp.cosets.two-subgroups-of-index-two
+- grp.zoo.dn
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: for $n$ odd only the inclusion $\langle r \rangle \subseteq
+    H$ is proved, and equal sizes give equality.'
+  related_uses:
+  - Exercise 6(b) and Exercise 12(b) make the same move; the three subgroups for even $n$ are an instance
+    of [[grp.cosets.two-subgroups-of-index-two]]. The data sheet is [[grp.zoo.dn]].

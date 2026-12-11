@@ -1,0 +1,16 @@
+id: grp.series.refinement
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (refinement; equivalent series).** Let $G = G_0 \ge \cdots \ge G_m = 1$ and $G = H_0 \ge \cdots \ge H_n = 1$ be series of $G$.
+
+  - The second is a *refinement* of the first if the first is a subsequence of the second, term by term and with multiplicity: there are indices $0 = j_0 < j_1 < \cdots < j_m = n$ with $G_i = H_{j_i}$ for every $i$. The indices are strictly increasing, so each term of the first series, repeated terms included, is matched to its own place in the second, and $m \le n$. In other words, the second is obtained by inserting finitely many further subgroups between consecutive terms, and deleting none. An inserted subgroup may equal a term already there: such repeated terms are needed for the refinement theorem of [[grp.series.schreier-refinement]], where two refinements must be brought to the same length. A refinement of a subnormal series is called subnormal only if it is itself a subnormal series, that is, each inserted term is normal in the term above it and contains the term below as a normal subgroup.
+  - A refinement is *proper* if some term of the refinement is not a term of the original series. Inserting a copy of a term that is already there gives a refinement that is not proper.
+  - Two subnormal series are *equivalent* if they have the same length $n$ and there is a bijection $\sigma$ of $\lbrace 0, \dots, n-1 \rbrace$ with $G_i / G_{i+1} \cong H_{\sigma(i)} / H_{\sigma(i)+1}$ for every $i$. So the two lists of factors agree up to order and isomorphism, counted with multiplicity.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 122
+  last: 128
+references:
+- grp.series.schreier-refinement

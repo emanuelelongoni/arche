@@ -1,0 +1,23 @@
+id: grp.abelian.baer-specker
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (Baer-Specker: the group of all integer sequences is not free).** Let $\Pi = \mathbb{Z}^{\mathbb{N}}$ be the group of all sequences $x = (x_1, x_2, x_3, \dots)$ of integers, added term by term. Let $e_n$ be the sequence with $n$-th term $1$ and all other terms $0$, and $\Sigma$ the subgroup of sequences with only finitely many non-zero terms. Let $S$ be the set of $x \in \Pi$ such that for every $k \ge 0$ the power $2^k$ divides $x_n$ for all but finitely many $n$.
+
+  1. $\Sigma$ is free abelian with basis $\lbrace e_n : n \ge 1 \rbrace$, and it is countable. $\Pi$ is not countable.
+  2. $S$ is a subgroup of $\Pi$ containing $\Sigma$; it is not countable, $S = \Sigma + 2S$, and $S/2S$ is countable. Consequently $S$ is not free abelian.
+  3. $\Pi$ is not free abelian. Hence $\Pi$ is not a direct sum of cyclic groups.
+
+  *What is proved and what is not.* Parts 1 and 2 are proved in full, from the four facts (C1) to (C4) about countable sets. For part 3 two proofs are given. Proof A deduces it from part 2 and from the theorem that every subgroup of a free abelian group is free abelian; for groups with an infinite basis that theorem is only stated in this library (fact (ii) in [[grp.abelian.rank-of-free-abelian]]), so Proof A is a proof of part 3 only for a reader who accepts that fact. Proof B does not use it and is complete, again given (C1) to (C4).
+
+  *Stated, not proved.* Every countable subgroup of $\Pi$ is free abelian (a theorem of Specker). So $\Pi$ is torsion-free, every countable subgroup of it is free, and it is not free: the same pattern as $\mathbb{Q}$, where every finitely generated subgroup is cyclic and the group is not. Nothing in this lesson uses this.
+
+  *Stated, not proved: two positive theorems.* An abelian group $A$ with $nA = 0$ for some $n \ge 1$ is a direct sum of cyclic groups (Prüfer and Baer); for $n$ a prime this is [[grp.order.eg-elementary-abelian-is-a-sum]], which is proved in this library with Zorn's lemma. Every subgroup of a direct sum of cyclic groups is a direct sum of cyclic groups (Kulikov); for free abelian groups this is fact (ii) again. Nothing in this lesson uses either.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 190
+  last: 202
+references:
+- grp.abelian.rank-of-free-abelian
+- grp.order.eg-elementary-abelian-is-a-sum

@@ -1,0 +1,35 @@
+id: x.grp.actions.cauchy.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $|X| = 8$; $2$ fixed pairs; $5$ orbits. (b) $|X| = 81$; $3$ fixed triples; $29$ orbits.
+
+  (a) A pair with product $1$ is $(x, x^{-1})$, so $|X| = |Q_8| = 8$. It is fixed when $x = x^{-1}$, that is $x^2 = 1$. The squares of $\pm i$, $\pm j$, $\pm k$ are all $-1$, for instance $(-i)^2 = i^2 = -1$; so only $x = \pm 1$ qualify, and $2$ pairs are fixed. The group has order $2$, so every other orbit has size $2$ ([[grp.actions.fixed-point-congruence]]): the $6$ other pairs form $3$ orbits, such as $\lbrace (i, -i), (-i, i) \rbrace$, using $i \cdot (-i) = -i^2 = 1$. In all $2 + 3 = 5$ orbits.
+
+  (b) $|X| = 9^2 = 81$. A fixed triple is $(a, a, a)$ with $a^3 = e$. In $C_9$, $(g^k)^3 = g^{3k} = e$ exactly when $9$ divides $3k$, that is $k \in \lbrace 0, 3, 6 \rbrace$; so $3$ triples are fixed. The other $78$ triples lie in orbits of size $3$, so there are $26$ of those, and $3 + 26 = 29$ orbits in all.
+
+  In both cases the number of fixed points is congruent to $|X|$ modulo $p$: $2 \equiv 8 \pmod 2$ and $3 \equiv 81 \pmod 3$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 472
+  last: 494
+solves: x.grp.actions.cauchy.01
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed
+    points and the fact that every other orbit has size $p$.'
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-counting
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed points
+    and the fact that every other orbit has size $p$.'
+  related_uses:
+  - '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]; the same count of necklaces by rotation
+    proves $a^p \equiv a \pmod p$ in [[x.grp.actions.fixed-point-congruence.06]]; [[grp.actions.orbit-counting]]
+    counts the orbits of any finite group exactly.'

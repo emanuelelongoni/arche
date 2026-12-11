@@ -1,0 +1,28 @@
+id: x.grp.classification.order-8.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) Let $|G| = 8$. By [[grp.classification.order-8]], $G$ is isomorphic to one of the five groups, and an isomorphism preserves the number of involutions. The five have $1, 3, 7, 5, 1$ involutions (in the order $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$), so a group with at least five is isomorphic to $C_2^3$ (seven) or to $D_4$ (five). A group with exactly five involutions is therefore isomorphic to $D_4$; and a group isomorphic to $D_4$ has exactly five. So a group of order 8 with more than five involutions has seven, and is isomorphic to $C_2^3$, which is abelian. $\blacksquare$
+
+  (b) Of the five, only $C_4 \times C_2$ has three involutions, and it is abelian. So $G \cong C_4 \times C_2$ is abelian. $\blacksquare$
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 454
+  last: 469
+solves: x.grp.classification.order-8.03
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]].'
+references:
+- grp.classification.false-involutions-complete-on-order-8
+- grp.classification.false-unique-involution-cyclic
+- grp.classification.order-8
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]].'
+  related_uses:
+  - The same elimination with exactly one involution leaves $C_8$ and $Q_8$, which is why the false statement
+    [[grp.classification.false-unique-involution-cyclic]] fails; [[grp.classification.false-involutions-complete-on-order-8]]
+    shows that the number of involutions alone does not separate $C_8$ from $Q_8$.

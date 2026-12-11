@@ -1,0 +1,33 @@
+id: x.grp.cosets.normal-subgroups.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Let $N \trianglelefteq A_5$. By [[grp.cosets.normal-union-of-classes]], $|N|$ is $1$ plus a sum of some of $15, 20, 12, 12$, and $|N|$ divides $60$. The sixteen choices give the sums
+
+  $$1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60$$
+
+  (some sums arise twice, because two classes have $12$ elements). The divisors of $60$ are $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. The only numbers on both lists are $1$ and $60$. So $|N| = 1$, and $N = \lbrace e \rbrace$, or $|N| = 60$, and $N = A_5$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 587
+  last: 604
+solves: x.grp.cosets.normal-subgroups.08
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.cosets.eg-normal-subgroups-of-s4
+- grp.cosets.normal-union-of-classes
+- grp.permutations.a5-simple
+- grp.permutations.an-simple
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - 'This is one proof that $A_5$ is simple, [[grp.permutations.a5-simple]]; that unit and [[grp.permutations.an-simple]]
+    also give proofs that do not count. For $S_4$ and $A_4$ the same count does not prove simplicity,
+    and rightly so: the sums that divide the order other than $1$ and the order itself are $4$ and $12$
+    for $S_4$, the orders of the normal subgroups $V_4$ and $A_4$ ([[grp.cosets.eg-normal-subgroups-of-s4]]),
+    and $4$ alone for $A_4$, the order of its normal subgroup $V_4$ (Exercise 7).'

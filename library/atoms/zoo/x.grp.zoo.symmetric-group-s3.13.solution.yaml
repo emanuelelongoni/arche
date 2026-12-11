@@ -1,0 +1,36 @@
+id: x.grp.zoo.symmetric-group-s3.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $10$. (b) $2$.
+
+  Sort homomorphisms $f$ by kernel. The kernel is a normal subgroup of $S_3$: $1$, $A_3$ or $S_3$ ([[grp.zoo.s3-subgroup-lattice]]).
+
+  (a) *Kernel $1$:* $f$ is injective, so its image has order $6$ and $f$ is an automorphism; there are $6$ ([[grp.zoo.s3-automorphisms]]). *Kernel $A_3$:* the image has order $2$, so it is one of the three subgroups $\langle t \rangle$ of order $2$, and $f$ sends the even permutations to $e$ and the odd ones to $t$. Each of the $3$ choices gives a homomorphism, the sign map followed by the isomorphism $\lbrace \pm 1 \rbrace \to \langle t \rangle$ ([[grp.zoo.eg-sign-and-the-quotient]]). *Kernel $S_3$:* the trivial homomorphism, $1$. Total $6 + 3 + 1 = 10$.
+
+  (b) $C_6$ is cyclic, so it has exactly one subgroup of each order dividing $6$ ([[grp.zoo.cn]]). Kernel $1$ would make $S_3$ isomorphic to $C_6$, impossible as $S_3$ is not abelian. Kernel $A_3$: the image is the unique subgroup of order $2$, and $f$ is determined: $1$ homomorphism. Kernel $S_3$: $1$. Total $2$.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 756
+  last: 775
+solves: x.grp.zoo.symmetric-group-s3.13
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]]: the homomorphisms are sorted by which normal subgroup
+    is the kernel.'
+references:
+- grp.zoo.a4
+- grp.zoo.cn
+- grp.zoo.eg-sign-and-the-quotient
+- grp.zoo.s3-automorphisms
+- grp.zoo.s3-subgroup-lattice
+- grp.zoo.s4
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]]: the homomorphisms are sorted by which normal subgroup is the
+    kernel.'
+  related_uses:
+  - Exercise 6(c) above; homomorphisms out of $A_4$ and $S_4$ ([[grp.zoo.a4]], [[grp.zoo.s4]]), where
+    the kernels are again few.

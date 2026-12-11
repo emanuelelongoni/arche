@@ -1,0 +1,28 @@
+id: grp.extensions.retraction-gives-direct-product.proof-map-into-the-product.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: '**Comparing the two proofs.** Both need the same small fact for (c) implies (a): two normal subgroups
+  with trivial intersection commute. They differ in how the direct product appears. Proof A finds the
+  complement first, as the kernel of $r$, and gets the direct product by quoting [[grp.extensions.split-iff-complement]]
+  with a trivial action; it shows where the complement comes from and why it is unique given $r$. Proof
+  B writes down the isomorphism $g \mapsto (r(g), \pi(g))$ at once and never mentions a complement until
+  it needs one; it shows that the equivalence is built from the two maps the problem supplies. Proof B
+  generalises better: whenever two homomorphisms out of $G$ have kernels that meet only in $e$, the same
+  map into the product is injective, and a count or a direct argument then gives surjectivity; [[grp.products.crt]]
+  is proved in this way. Proof A''s route, find a complement first and then quote [[grp.extensions.split-iff-complement]],
+  is the one that survives when only a homomorphic section is given: the image of the section is a complement,
+  by the last part of [[grp.extensions.split-iff-complement]], and quoting that theorem gives a semidirect
+  product whose action need no longer be trivial. Proof B has nothing to start from, since without a retraction
+  there is no first component. For the bijection between retractions and normal complements, and for the
+  splitting, Proof B uses Proof A''s argument; what is its own is the equivalence $g \mapsto (r(g), \pi(g))$.'
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 207
+  last: 226
+source_proof_group:
+- grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction
+- grp.extensions.retraction-gives-direct-product.proof-map-into-the-product
+references:
+- grp.extensions.split-iff-complement
+- grp.products.crt

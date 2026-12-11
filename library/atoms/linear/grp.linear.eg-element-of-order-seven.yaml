@@ -1,0 +1,17 @@
+id: grp.linear.eg-element-of-order-seven
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (an element of order $7$ moves the seven points in one cycle).** Let $C \in GL_3(\mathbb{F}_2)$ be the matrix with $Ce_1 = e_2$, $Ce_2 = e_3$, $Ce_3 = e_1 + e_2$, that is, with rows $(0, 0, 1)$, $(1, 0, 1)$, $(0, 1, 0)$. Following $100$:
+
+  $$100 \mapsto 010 \mapsto 001 \mapsto 110 \mapsto 011 \mapsto 111 \mapsto 101 \mapsto 100 .$$
+
+  So $C$ has order $7$ and permutes the seven points of the Fano plane in a single cycle. Every element $g$ of order $7$ does: its cycles on the seven points have length $1$ or $7$, and if $g$ fixed a point it would lie in the stabiliser of that point, a group of order $24$, which has no element of order $7$ ([[grp.cosets.lagrange]]). The matrix $C$ is multiplication by $t$ on $\mathbb{F}_8 = \mathbb{F}_2[t]/(t^3 + t + 1)$ in the basis $1, t, t^2$; elements of this kind are studied in [[grp.linear.singer-cycle]].
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 437
+  last: 443
+references:
+- grp.cosets.lagrange
+- grp.linear.singer-cycle

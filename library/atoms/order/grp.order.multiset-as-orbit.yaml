@@ -1,0 +1,21 @@
+id: grp.order.multiset-as-orbit
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (multisets are tuples up to reordering).** Let $X$ be a set and $n \ge 0$. The group $S_n$ acts on $X^n$ by moving entries between positions:
+
+  $$\sigma \cdot (a_1, \dots, a_n) = (a_{\sigma^{-1}(1)}, \dots, a_{\sigma^{-1}(n)}) ,$$
+
+  so that the entry in position $i$ moves to position $\sigma(i)$.
+
+  1. Two $n$-tuples $a, b \in X^n$ lie in the same orbit if and only if $\mu_a = \mu_b$.
+  2. So $a \mapsto \mu_a$ induces a bijection from the set of orbits of $S_n$ on $X^n$ to the set of multisets on $X$ of size $n$.
+  3. If $X$ has $k \ge 1$ elements, the number of multisets on $X$ of size $n$ is $\binom{n + k - 1}{n}$.
+
+  The rule is a left action: $(\sigma \cdot (\rho \cdot a))_i = (\rho \cdot a)_{\sigma^{-1}(i)} = a_{\rho^{-1}\sigma^{-1}(i)} = ((\sigma\rho) \cdot a)_i$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 144
+  last: 156
+references: []

@@ -1,0 +1,22 @@
+id: grp.cosets.commutator-powers
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Lemma (commutators and their powers).** For $x, y \in G$ write
+
+  $$[x, y] = x y x^{-1} y^{-1},$$
+
+  the *commutator* of $x$ and $y$. This is the convention of this cluster; some books write $x^{-1} y^{-1} x y$ instead, and [[grp.solvable.commutator]] develops the identities further. Then:
+
+  1. $[x, y] = e$ if and only if $xy = yx$; and $[x, y]^{-1} = [y, x]$.
+  2. $x y x^{-1} = [x, y]\, y$.
+  3. Let $c = [x, y]$. If $c$ commutes with $y$, then $[x, y^k] = c^k$ for every integer $k$. If $c$ commutes with $x$, then $[x^k, y] = c^k$ for every integer $k$.
+
+  The hypotheses of part 3 matter. In $S_3$ with $x = (1\,2)$ and $y = (1\,2\,3)$, the commutator is $c = (1\,2\,3) = y$, which commutes with $y$, and indeed $[x, y^2] = (1\,3\,2) = c^2$. But $c$ does not commute with $x$, and $[x^2, y] = [e, y] = e \ne c^2$.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 171
+  last: 183
+references:
+- grp.solvable.commutator

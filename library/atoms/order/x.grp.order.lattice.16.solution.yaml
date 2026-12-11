@@ -1,0 +1,48 @@
+id: x.grp.order.lattice.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $1, 1, 1, 2, 5$. For $n \ge 2$ these are the numbers of posets with $n - 2$ elements; for $n = 6$ that would predict $16$, and the true number is $15$. (b) The chains with $1$ to $5$ elements and the four-element square. (c) Also the five-element lattice with three atoms, $\operatorname{Sub}(V_4)$; three of the five-element lattices are left.
+
+  (a) A non-empty finite lattice has a least element $0$ and a greatest element $1$ ([[grp.order.finite-lattice-is-complete]]), distinct when $n \ge 2$. Let $Q$ be the set of the other $n - 2$ elements, with the induced order. So $L$ is $Q$ with a new bottom and a new top. For $n = 1, 2, 3$ there is only one possibility, a chain. For $n = 4$, $Q$ has two elements, comparable (a chain of four) or not (the *square*: $0 < a, b < 1$). For $n = 5$, $Q$ is one of the five posets with three elements, and each gives a lattice:
+
+  - $Q$ a chain: the chain of five.
+  - $Q$ an antichain: $M_3$, with three atoms, each covered by $1$.
+  - $Q = \lbrace a < b \rbrace$ with $c$ incomparable to both: the *pentagon* $N_5$, $0 < a < b < 1$ and $0 < c < 1$.
+  - $Q$ with one element below two incomparable ones: a square with an extra element at the bottom.
+  - $Q$ with two incomparable elements below a third: a square with an extra element at the top.
+
+  In each case one checks that two elements of $Q$ have a least upper bound in $Q \cup \lbrace 1 \rbrace$ and a greatest lower bound in $Q \cup \lbrace 0 \rbrace$; with three elements in $Q$ two incomparable elements have at most one common upper bound in $Q$, and at most one common lower bound, and when there is none, $1$ or $0$ serves. So there are $5$. They are pairwise non-isomorphic: an isomorphism of lattices sends $0$ to $0$ and $1$ to $1$, so it restricts to an isomorphism of the posets $Q$, and the five $Q$ are pairwise non-isomorphic. The pattern "posets with $n - 2$ elements" fails at $n = 6$: the four-element poset with $a, b$ both below $c$ and $d$ gives no lattice, since $a$ and $b$ have two minimal upper bounds ([[grp.order.false-bounded-pairs-have-suprema]]); the other $15$ posets with four elements do give lattices.
+
+  (b) $D(m) \cong \operatorname{Sub}(C_m)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). If $m = p_1^{a_1} \cdots p_k^{a_k}$, then $D(m)$ has $(a_1 + 1) \cdots (a_k + 1)$ elements. At most $5$ elements leaves: $m = 1$; $m = p^a$ with $a \le 4$, a chain of $a + 1$; $m = pq$ with $p \ne q$, the square $\lbrace 1, p, q, pq \rbrace$. The five-element lattices other than the chain are not divisor lattices.
+
+  (c) $\operatorname{Sub}(V_4)$ is $M_3$. That leaves $N_5$ and the two squares with an extra element. A reader may go on to show that none of these three is the subgroup lattice of any group, by finding all groups with exactly five subgroups; this is [[grp.order.false-every-lattice-is-a-subgroup-lattice]].
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 906
+  last: 933
+solves: x.grp.order.lattice.16
+techniques:
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested
+    at $n = 6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested
+    at $n = 6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
+references:
+- grp.order.false-bounded-pairs-have-suprema
+- grp.order.false-every-lattice-is-a-subgroup-lattice
+- grp.order.finite-lattice-is-complete
+- grp.order.pentagon-criterion
+- grp.order.subgroups-of-cyclic-as-divisors
+- tech.read-the-hasse-diagram
+- tech.tabulate-and-guess
+- x.grp.order.poset.10
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested at $n
+    = 6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
+  related_uses:
+  - '[[x.grp.order.poset.10]], which classifies the posets with four elements; [[grp.order.false-every-lattice-is-a-subgroup-lattice]];
+    [[grp.order.pentagon-criterion]], where $N_5$ and $M_3$ return.'

@@ -1,0 +1,33 @@
+id: grp.products.cancellation.proof-unique-indecomposable-factors.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Proof A uses only the universal property of the product and a count
+  by kernels; it never looks inside the groups. The same counting argument works for finite algebraic
+  structures of other kinds, provided there is always at least one homomorphism into the structure being
+  cancelled, so that its count can be divided out: for instance finite rings without identity, where the
+  zero map is a homomorphism, with kernels replaced by ideals. It does not work as it stands for rings
+  with identity and homomorphisms keeping it, since then there may be no homomorphism at all (none from
+  $\mathbb{Z}/2$ to $\mathbb{Z}/3$), and an equation $x \cdot 0 = y \cdot 0$ cannot be divided. So Proof
+  A is the one that generalises across kinds of structure, within that limit. Proof B rests on the Krull–Remak–Schmidt
+  theorem, which is much harder, and it gives much more: the factors themselves, not only the conclusion.
+  The two reach different infinite groups. Proof B extends to groups, all four of them possibly infinite,
+  with the ascending and descending chain conditions on normal subgroups: the Krull–Remak–Schmidt theorem
+  holds for them, and so does cancellation, which is [[grp.series.cancellation-and-roots]] of a later
+  cluster and is not used by any argument here; this allows infinite $A$ and $B$. Proof A needs $A$ and
+  $B$ finite and the counts $\hom(L, G)$ finite; it covers some infinite $G$, such as $\mathbb{Z}$, which
+  fails the descending chain condition (as $\mathbb{Z} \supset 2\mathbb{Z} \supset 4\mathbb{Z} \supset
+  \cdots$ shows) and so is out of Proof B''s reach, but no case in which $A$ or $B$ is infinite. Neither
+  applies to the groups of [[grp.products.false-cancellation-for-infinite-groups]], and the failures are
+  of different kinds: there the counts cannot be divided or do not determine the group, and the groups
+  have no finite decomposition to compare.'
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 488
+  last: 503
+source_proof_group:
+- grp.products.cancellation.proof-divide-the-hom-counts
+- grp.products.cancellation.proof-unique-indecomposable-factors
+references:
+- grp.products.false-cancellation-for-infinite-groups
+- grp.series.cancellation-and-roots

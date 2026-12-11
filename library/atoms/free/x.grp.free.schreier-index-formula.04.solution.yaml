@@ -1,0 +1,38 @@
+id: x.grp.free.schreier-index-formula.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Only if.* Let $H \le F_n$ have finite index $k \ge 1$ and $H \cong F_m$. By [[grp.free.schreier-index-formula]] $H$ is free of rank $k(n-1) + 1$, and isomorphic free groups have the same rank ([[grp.free.rank]]). So $m = k(n-1) + 1$.
+
+  *If.* Let $m = k(n-1) + 1$ with $k \ge 1$. Let $F_n$ be free on $x_1, \dots, x_n$ and let $f \colon F_n \to C_k$ send $x_1$ to a generator and the other $x_i$ to the identity ([[grp.free.homs-from-a-free-group]]). It is surjective, so its kernel has index $k$ ([[grp.homs.first-isomorphism]]) and is free of rank $k(n-1) + 1 = m$; a free group of rank $m$ is isomorphic to $F_m$.
+
+  *The divisibility condition is weaker.* "$n - 1$ divides $m - 1$" means $m - 1 = k(n-1)$ for some integer $k$, which may be $0$ or negative. For $k = 0$ it allows $m = 1$, for every $n$; but an infinite cyclic subgroup of $F_n$, $n \ge 2$, has infinite index, since a subgroup of finite index has rank at least $n \ge 2$. For $n = 2$ it also allows $m = 0$ ($k = -1$); the trivial subgroup has infinite index in the infinite group $F_2$. The two conditions agree once $m \ge 2$ is added.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 924
+  last: 941
+solves: x.grp.free.schreier-index-formula.04
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.show-normal-as-a-kernel]] in the form "a subgroup of index $k$ as the kernel of a
+    map onto $C_k$"; [[tech.distinguish-by-an-invariant]], the rank.'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]] in the form "a subgroup of index $k$ as the kernel of a
+    map onto $C_k$"; [[tech.distinguish-by-an-invariant]], the rank.'
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.homs-from-a-free-group
+- grp.free.maps-between-free-groups
+- grp.free.rank
+- grp.free.schreier-index-formula
+- grp.homs.first-isomorphism
+- tech.distinguish-by-an-invariant
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]] in the form "a subgroup of index $k$ as the kernel of a map onto
+    $C_k$"; [[tech.distinguish-by-an-invariant]], the rank.'
+  related_uses:
+  - '[[grp.free.maps-between-free-groups]], where $F_m$ is embedded in $F_n$ for $m \le n$ with no control
+    of the index; [[grp.free.conjugates-free-of-infinite-rank]] for every rank at infinite index.'

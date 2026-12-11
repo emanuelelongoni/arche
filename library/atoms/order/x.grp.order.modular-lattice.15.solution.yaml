@@ -1,0 +1,37 @@
+id: x.grp.order.modular-lattice.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) The trivial subgroup, any three of the four subgroups of order $3$, and the whole group: $M_3$. (b) $\lbrace e \rbrace$, $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, $S_3$: $M_3$. (c) All five partitions: $M_3$. (d) The finest partition $0$, $a = \lbrace 1, 2 \rbrace \lbrace 3 \rbrace \lbrace 4 \rbrace$, $c = \lbrace 1, 2 \rbrace \lbrace 3, 4 \rbrace$, $b = \lbrace 1, 3 \rbrace \lbrace 2, 4 \rbrace$ and the coarsest partition $1$: $N_5$.
+
+  (a) $C_3 \times C_3$ has $8$ elements of order $3$, each subgroup of order $3$ holds two of them, so there are $4$ such subgroups. Two distinct ones meet in the trivial subgroup, since their intersection has order dividing the prime $3$ and is not the whole of either, and their product has $9$ elements. Any three of them, with the trivial subgroup and the whole group, form $M_3$.
+
+  (b) Any two of the three subgroups of order $2$ meet in $\lbrace e \rbrace$ and generate $S_3$ ([[grp.order.pair-gcd-lcm-and-subgroups-of-s3]]).
+
+  (c) The three middle partitions of [[grp.order.eg-partitions-of-a-three-set]] are pairwise incomparable. Two of them, say $\lbrace 1, 2 \rbrace \lbrace 3 \rbrace$ and $\lbrace 1, 3 \rbrace \lbrace 2 \rbrace$, have block intersections $\lbrace 1 \rbrace, \lbrace 2 \rbrace, \lbrace 3 \rbrace$, so they meet in the finest partition; the generated relation puts $1$ with $2$ and $1$ with $3$, so they join to the coarsest.
+
+  (d) First, why the descriptions are meet and join. A partition refines both $P$ and $Q$ exactly when each of its blocks lies in a block of $P$ and in one of $Q$, so in their intersection; and the partition into those intersections refines both. By statement 4 of [[grp.order.equivalence-and-partition]] refinement is inclusion of equivalence relations, so the partitions coarser than $P$ and $Q$ are the equivalence relations containing both, and the least of these is the one they generate ([[grp.order.generated-equivalence]]).
+
+  Now $a$ refines $c$. The blocks of $b$ meet those of $a$ and of $c$ in single points ($\lbrace 1, 3 \rbrace \cap \lbrace 1, 2 \rbrace = \lbrace 1 \rbrace$, and so on), so $a \wedge b = c \wedge b = 0$. Joining $a$ with $b$ puts $1$ with $2$, $1$ with $3$ and $2$ with $4$, so all four points together: $a \vee b = 1$, and $c \vee b = 1$ as $c$ is coarser than $a$. Also $b$ is incomparable with $a$ and $c$. So $\lbrace 0, a, c, b, 1 \rbrace$ is a sublattice ordered like $N_5$, and the lattice of partitions of a four-element set is not modular. (It also contains copies of $M_3$, for instance the three partitions with one block of two points among $1, 2, 3$ and the point $4$ alone, between $0$ and $\lbrace 1, 2, 3 \rbrace \lbrace 4 \rbrace$.)
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1122
+  last: 1145
+solves: x.grp.order.modular-lattice.15
+techniques: []
+references:
+- grp.order.eg-diamonds-among-normal-subgroups
+- grp.order.eg-partitions-of-a-three-set
+- grp.order.eg-pentagon-and-diamond
+- grp.order.equivalence-and-partition
+- grp.order.false-every-lattice-is-a-subgroup-lattice
+- grp.order.generated-equivalence
+- grp.order.pair-gcd-lcm-and-subgroups-of-s3
+annotations:
+  technique_note:
+  - None from the registry. Each part exhibits five elements and checks their meets and joins; the move
+    of looking for one of the two forbidden lattices is described under "Techniques in this lesson".
+  related_uses:
+  - '[[grp.order.eg-pentagon-and-diamond]]; [[grp.order.false-every-lattice-is-a-subgroup-lattice]], where
+    $N_5$ and $M_3$ are tested as subgroup lattices; [[grp.order.eg-diamonds-among-normal-subgroups]].'

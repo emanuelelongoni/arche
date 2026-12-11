@@ -1,0 +1,50 @@
+id: grp.zoo.a5-automorphisms.proof-act-on-the-point-stabilisers
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms: follow the point stabilisers.**
+
+  *Idea.* An automorphism of $A_5$ permutes the subgroups of order $12$, and these are the five point stabilisers. So it gives a permutation $\pi$ of the five points, and the automorphism must be conjugation by $\pi$.
+
+  Write $H_i = (A_5)_i$ for the stabiliser of the point $i$ in $A_5$. For $s \in S_5$ and every $i$,
+
+  $$s H_i s^{-1} = H_{s(i)} , \qquad (\ast)$$
+
+  because $s (S_5)_i s^{-1} = (S_5)_{s(i)}$ ([[grp.actions.stabilisers-conjugate]]) and conjugation by $s$ carries $A_5$ to itself. The five subgroups $H_i$ are different: $i$ is the only point fixed by every element of $H_i$, since $H_i$ contains a $3$-cycle moving any given point other than $i$.
+
+  *$s \mapsto c_s$ is a homomorphism into $\mathrm{Aut}(A_5)$.* $c_s$ is the restriction to the normal subgroup $A_5$ of the automorphism $g \mapsto s g s^{-1}$ of $S_5$ ([[grp.homs.conjugation-automorphism]]), so it is an automorphism of $A_5$, and $c_{st} = c_s c_t$.
+
+  *It is injective.* If $c_s$ is the identity, then $s H_i s^{-1} = H_i$ for every $i$, so $H_{s(i)} = H_i$ by $(\ast)$, so $s(i) = i$ for every $i$, and $s = e$.
+
+  *It is surjective.* Let $\alpha$ be an automorphism of $A_5$. It carries subgroups of order $12$ to subgroups of order $12$, and these are exactly $H_1, \dots, H_5$ ([[grp.zoo.a5-subgroups]]). So there is a permutation $\pi$ of the points with $\alpha(H_i) = H_{\pi(i)}$ for each $i$. Let $g \in A_5$. Apply $\alpha$ to $(\ast)$ with $s = g$:
+
+  $$\alpha(g)\, H_{\pi(i)}\, \alpha(g)^{-1} = \alpha(g H_i g^{-1}) = \alpha(H_{g(i)}) = H_{\pi(g(i))} .$$
+
+  By $(\ast)$ with $s = \alpha(g)$, the left side is $H_{\alpha(g)(\pi(i))}$. The $H_j$ are different, so $\alpha(g)(\pi(i)) = \pi(g(i))$ for every $i$; that is, $\alpha(g)\pi = \pi g$, or $\alpha(g) = \pi g \pi^{-1} = c_\pi(g)$. So $\alpha = c_\pi$.
+
+  *The inner automorphisms.* They are the $c_s$ with $s \in A_5$, the image of a subgroup of index $2$. If conjugation by $(1\,2)$ were inner, $c_{(1\,2)} = c_h$ for some $h \in A_5$, and injectivity would give $(1\,2) = h$, which is odd. $\blacksquare$
+
+
+  One proof only is given. The same argument with the five Sylow $2$-subgroups $V_i$ (the four-groups, also attached to the points) in place of the $H_i$ works as well; with the six subgroups of order $5$ it gives a map from $\mathrm{Aut}(A_5)$ to $S_6$ instead, which, through $\mathrm{Aut}(A_5) \cong S_5$, is the action of $S_5$ on its six subgroups of order $5$ explored in Exercise 16 (they are also the six subgroups of order $5$ of $A_5$, since every $5$-cycle is even).
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 477
+  last: 504
+cited_uses:
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
+- atom: grp.zoo.a5-subgroups
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
+legacy_target: grp.zoo.a5-automorphisms
+references:
+- grp.actions.stabilisers-conjugate
+- grp.homs.conjugation-automorphism
+- grp.zoo.a5-subgroups
+annotations:
+  uses_note:
+  - '[[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].'
+  packaging:
+  - 'Direct: the automorphism is identified by its action on a family of subgroups that it must permute.'

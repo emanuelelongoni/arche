@@ -1,0 +1,33 @@
+id: x.grp.classification.orders-16-to-31-and-counting.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $C_2 \times Q_8$ and $C_4 \rtimes C_4 = \langle a, b \mid a^4 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$. Each has $3$ elements of order $2$, $12$ of order $4$, and a centre of order $4$. The set of squares $\lbrace g^2 : g \in G \rbrace$ has $2$ elements in the first and $3$ in the second.
+
+  *$C_2 \times Q_8$.* With $C_2 = \lbrace e, c \rbrace$ and $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, an element $(u, q)$ has $(u, q)^2 = (e, q^2)$ with $q^2 \in \lbrace 1, -1 \rbrace$. So the squares are $(e, 1)$ and $(e, -1)$, two of them. The elements of order $2$ are $(c, 1)$, $(e, -1)$, $(c, -1)$; the other twelve, those with $q \ne \pm 1$, have order $4$. The centre is $C_2 \times \lbrace \pm 1 \rbrace$, of order $4$, since $Z(Q_8) = \lbrace \pm 1 \rbrace$.
+
+  *$C_4 \rtimes C_4$.* Every element is $a^i b^j$ with $0 \le i, j < 4$ ([[grp.classification.twist-determines-the-group]]), and $b^j a^i b^{-j} = a^{(-1)^j i}$. So $(a^i b^j)^2 = a^{i + (-1)^j i} b^{2j}$, which is $a^{2i} b^{2j}$ for $j$ even and $b^{2j} = b^2$ for $j$ odd. The squares are therefore $e, a^2, b^2$: three. An element has order $2$ exactly when it is not $e$ and its square is $e$: for $j$ odd the square $b^2 \ne e$, and for $j \in \lbrace 0, 2 \rbrace$ the square is $a^{2i}$, which is $e$ for $i$ even; so the elements of order $2$ are $a^2, b^2, a^2 b^2$, and the other twelve elements other than $e$ have order $4$, since every square has order at most $2$. The centre: $a^2$ and $b^2$ commute with $a$ and $b$ (as $b a^2 b^{-1} = a^{-2} = a^2$), and $a$ does not commute with $b$; the elements $a^i b^j$ with $i$ odd do not commute with $b$, and those with $j$ odd do not commute with $a$ (as $b^j a b^{-j} = a^{-1}$). So $Z = \lbrace e, a^2, b^2, a^2 b^2 \rbrace$, of order $4$.
+
+  The number of squares is an isomorphism invariant, so the groups are not isomorphic. Another pair works too: $(C_4 \times C_2) \rtimes C_2$ and $C_4 \circ D_4$ from [[grp.classification.eg-order-16-families]] both have $7$ elements of order $2$, $8$ of order $4$ and a centre of order $4$, but the centre of the second is cyclic (it contains $iI$, of order $4$) and that of the first is not.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 584
+  last: 603
+solves: x.grp.classification.orders-16-to-31-and-counting.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.eg-order-16-families
+- grp.classification.false-order-statistics-complete
+- grp.classification.order-statistics-complete-up-to-15
+- grp.classification.twist-determines-the-group
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.classification.false-order-statistics-complete]] has the pair $C_4 \times C_4$ and $C_2 \times
+    Q_8$, told apart by being abelian; here that is not available, since both groups are non-abelian with
+    centres of the same order. The number of squares also separates groups in [[grp.classification.order-statistics-complete-up-to-15]].'

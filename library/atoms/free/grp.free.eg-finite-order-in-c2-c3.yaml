@@ -1,0 +1,29 @@
+id: grp.free.eg-finite-order-in-c2-c3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the elements of finite order in $C_2 \ast C_3$).** By [[grp.free.torsion-in-free-products]], an element of finite order other than $e$ is a conjugate of $a$ (order $2$) or of $b$ or $b^2$ (order $3$), and every other element except $e$ has infinite order. With two factors, a reduced sequence of even length $\ge 2$ is cyclically reduced, so it has infinite order. A reduced sequence of odd length $\ge 3$ has both ends in the same factor and is not cyclically reduced. In length $3$:
+
+  | Sequence | Conjugate by the first term | Order |
+  |---|---|---|
+  | $[a, b, a]$, $[a, b^2, a]$ | ends cancel; $[b]$, $[b^2]$ remain | $3$ |
+  | $[b, a, b^2]$, $[b^2, a, b]$ | ends cancel; $[a]$ remains | $2$ |
+  | $[b, a, b]$, $[b^2, a, b^2]$ | ends combine; $[a, b^2]$, $[a, b]$ remain | infinite |
+
+  For instance $b^{-1} \cdot [b, a, b] \cdot b = [a, b \cdot b] = [a, b^2]$, cyclically reduced of length $2$. Counting all reduced sequences by length (the script does this up to length $8$):
+
+  | Length | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+  |---|---|---|---|---|---|---|---|---|
+  | Sequences | 1 | 3 | 4 | 6 | 8 | 12 | 16 | 24 |
+  | of order $2$ | 0 | 1 | 0 | 2 | 0 | 2 | 0 | 4 |
+  | of order $3$ | 0 | 2 | 0 | 2 | 0 | 4 | 0 | 4 |
+  | of infinite order | 0 | 0 | 4 | 2 | 8 | 6 | 16 | 16 |
+
+  There are infinitely many elements of order $2$ and of order $3$, none of any other finite order except $e$, and no element of order $6$, although $C_2 \times C_3$ has one.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 489
+  last: 508
+references:
+- grp.free.torsion-in-free-products

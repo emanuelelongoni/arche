@@ -1,0 +1,55 @@
+id: grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on conjugation of subgroups.**
+
+  *Idea.* Conjugation by a fixed element is an automorphism of $G$, so it carries subgroups to subgroups of the same order. Once that is known, the rest is the general theory of an action read off for this one.
+
+  *Part 1.* Fix $a \in G$ and let $c_a : G \to G$ be $c_a(x) = axa^{-1}$. It is a homomorphism, because $c_a(x)c_a(y) = axa^{-1}aya^{-1} = axya^{-1} = c_a(xy)$, and it is a bijection, because $c_{a^{-1}}$ undoes it: $a^{-1}(axa^{-1})a = x$ and $a(a^{-1}ya)a^{-1} = y$. Now $aHa^{-1} = c_a(H)$. It contains $e = c_a(e)$; it is closed under products, since $c_a(h)c_a(h') = c_a(hh')$ with $hh' \in H$; and it is closed under inverses, since $c_a(h)^{-1} = c_a(h^{-1})$ with $h^{-1} \in H$. By the subgroup test ([[grp.foundations.subgroup]]) it is a subgroup. The restriction of $c_a$ to $H$ is a homomorphism onto $aHa^{-1}$, and it is injective because $c_a$ is, so it is an isomorphism and $|aHa^{-1}| = |H|$.
+
+  *Part 2.* By part 1 the rule sends subgroups to subgroups. The first axiom: $eHe^{-1} = H$. The second: for $a, b \in G$ and $h \in H$, $(ab)h(ab)^{-1} = a(bhb^{-1})a^{-1}$; as $h$ runs over $H$, the left side runs over $(ab)H(ab)^{-1}$ and the right side over $a(bHb^{-1})a^{-1}$, so the two sets are equal. So the rule is an action ([[grp.actions.action]]). By part 1 it keeps the order of a subgroup, so it carries the set of subgroups of a given order to itself, and the action restricts to that set.
+
+  *Part 3.* The orbit of $H$ is $\lbrace a \cdot H : a \in G \rbrace = \lbrace aHa^{-1} : a \in G \rbrace$ by the definition of an orbit ([[grp.actions.orbit]]). The stabiliser is $\lbrace a : aHa^{-1} = H \rbrace$, which is $N_G(H)$ by definition. For $h \in H$, the set $hHh^{-1}$ lies in $H$ because $H$ is closed under products and inverses; and every $x \in H$ lies in $hHh^{-1}$, since $x = h(h^{-1}xh)h^{-1}$ with $h^{-1}xh \in H$. So $hHh^{-1} = H$, that is $h \in N_G(H)$, and $H \le N_G(H)$.
+
+  *Part 4.* Apply [[grp.actions.stabilisers-conjugate]] to this action, with the point $H$ and the element $a$: the stabiliser of $a \cdot H = aHa^{-1}$ is $a\, G_H\, a^{-1}$, and $G_H = N_G(H)$ by part 3.
+
+  *Part 5.* $H$ is a fixed point when its stabiliser is all of $G$, that is when $aHa^{-1} = H$ for every $a \in G$. That is one of the equivalent descriptions of a normal subgroup ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 207
+  last: 224
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.orbit
+  citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normaliser
+  citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.actions.conjugation-on-subgroups
+references:
+- grp.actions.action
+- grp.actions.orbit
+- grp.actions.stabilisers-conjugate
+- grp.cosets.normal-subgroup
+- grp.cosets.normaliser
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

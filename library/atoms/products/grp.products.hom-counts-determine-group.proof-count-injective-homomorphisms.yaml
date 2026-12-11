@@ -1,0 +1,40 @@
+id: grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that homomorphism counts determine a finite group.**
+
+  *Idea.* Sort the homomorphisms from $L$ by their kernels. Those with kernel $N$ are the injective homomorphisms from $L/N$, so the total count is the injective count for $L$ plus injective counts for smaller groups. By induction on $|L|$, $G$ and $H$ then receive equally many *injective* homomorphisms from every $L$. Taking $L = G$ and $L = H$ gives injections both ways.
+
+  *Step 1: sorting by kernel.* Let $L$ and $T$ be finite groups. Every homomorphism $\varphi : L \to T$ has a kernel, which is a normal subgroup of $L$ ([[grp.homs.kernel-normal]]). Fix $N \trianglelefteq L$ and let $\pi : L \to L/N$ be the quotient map. If $\varphi$ has kernel exactly $N$, then $\bar\varphi(xN) = \varphi(x)$ is a well-defined injective homomorphism $L/N \to T$ with $\varphi = \bar\varphi \circ \pi$ ([[grp.homs.first-isomorphism]]). Conversely, if $\psi : L/N \to T$ is an injective homomorphism, then $\psi \circ \pi$ has kernel exactly $N$, and $\overline{\psi \circ \pi} = \psi$. So the homomorphisms with kernel $N$ are in bijection with the injective homomorphisms $L/N \to T$, and summing over all normal subgroups,
+
+  $$\hom(L, T) = \sum_{N \trianglelefteq L} \operatorname{inj}(L/N, T) . \qquad (\ast)$$
+
+  *Step 2: equal injective counts.* We prove, by strong induction on $m$, that $\operatorname{inj}(L, G) = \operatorname{inj}(L, H)$ for every group $L$ of order $m$ with $m \le \max(|G|, |H|)$. Let $L$ have order $m$ and suppose the claim for all smaller orders. In $(\ast)$ the term for $N = \lbrace e \rbrace$ is $\operatorname{inj}(L/\lbrace e \rbrace, T) = \operatorname{inj}(L, T)$, since $x \mapsto x\lbrace e \rbrace$ is an isomorphism $L \to L/\lbrace e \rbrace$. So
+
+  $$\operatorname{inj}(L, T) = \hom(L, T) - \sum_{N \trianglelefteq L,\ N \ne \lbrace e \rbrace} \operatorname{inj}(L/N, T) .$$
+
+  Put $T = G$ and then $T = H$. The first terms agree by hypothesis. In the sum, each $L/N$ has order $|L|/|N| < m$, so $\operatorname{inj}(L/N, G) = \operatorname{inj}(L/N, H)$ by the induction hypothesis. So $\operatorname{inj}(L, G) = \operatorname{inj}(L, H)$. When $m = 1$ the sum is empty and nothing is assumed.
+
+  *Step 3: injections both ways.* Take $L = G$: $\operatorname{inj}(G, H) = \operatorname{inj}(G, G) \ge 1$, because the identity map is injective. So there is an injective homomorphism $G \to H$, and $|G| \le |H|$. Taking $L = H$ gives $|H| \le |G|$. So $|G| = |H|$, and an injective homomorphism $G \to H$ is a bijection between finite sets of the same size, hence an isomorphism.
+
+  Steps 2 and 3 used $\hom(L, G) = \hom(L, H)$ only for groups $L$ of order at most $\max(|G|, |H|)$. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 446
+  last: 467
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.hom-counts-determine-group
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Strong induction on $|L|$, then a comparison of sizes.

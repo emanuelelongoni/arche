@@ -1,0 +1,42 @@
+id: x.tech.distinguish-by-an-invariant.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The groups look different, so one might hope to separate them. Run a cheap invariant as a test. The rotations of a cube about an axis through the centres of opposite faces give $3$ half turns and $6$ quarter turns; about an axis through the midpoints of opposite edges, $6$ half turns; about a long diagonal, $8$ rotations of order $3$. So $R$ has $9$ involutions, $8$ elements of order $3$ and $6$ of order $4$, exactly as $S_4$ has. When the invariants agree, stop computing them and look for a map, here through something that $R$ permutes and that has four members.
+
+  **Answer.** Yes.
+
+  Place the cube with corners $(\pm 1, \pm 1, \pm 1)$. Its four long diagonals are the lines through the origin and $v_1 = (1, 1, 1)$, $v_2 = (1, 1, -1)$, $v_3 = (1, -1, 1)$, $v_4 = (1, -1, -1)$. A rotation of the cube permutes the corners and so permutes the four diagonals, and doing two rotations in turn permutes them by the composite; this is an action, so it gives a homomorphism $\pi \colon R \to S_4$ ([[grp.actions.action]]).
+
+  *$\pi$ is injective.* Let $g \in R$ carry each diagonal to itself, so that $g v_m = \varepsilon_m v_m$ with $\varepsilon_m = \pm 1$ for each $m$. Now $v_4 = v_2 + v_3 - v_1$, and $g$ is linear, so
+
+  $$\varepsilon_4 v_4 = g v_4 = \varepsilon_2 v_2 + \varepsilon_3 v_3 - \varepsilon_1 v_1 .$$
+
+  The vectors $v_1, v_2, v_3$ are linearly independent, so comparing coefficients with $\varepsilon_4 v_4 = \varepsilon_4 v_2 + \varepsilon_4 v_3 - \varepsilon_4 v_1$ gives $\varepsilon_1 = \varepsilon_2 = \varepsilon_3 = \varepsilon_4 =: \varepsilon$. So $g$ is $\varepsilon$ times the identity on a basis, and $g = \varepsilon I$. A rotation has determinant $1$ and $\det(\varepsilon I) = \varepsilon^3 = \varepsilon$, so $\varepsilon = 1$ and $g = I$. The kernel is trivial.
+
+  *$\pi$ is onto.* It is injective from a set of $24$ elements to a set of $24$ elements.
+
+  So $\pi$ is an isomorphism $R \cong S_4$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 504
+  last: 531
+solves: x.tech.distinguish-by-an-invariant.10
+techniques:
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.identify-by-a-faithful-action-and-order]]. The present move was used only as a test,
+    and its failure to separate the groups was the signal to build an isomorphism.'
+references:
+- grp.actions.action
+- grp.linear.exceptional-isomorphisms
+- grp.linear.finite-subgroups-of-so3
+- grp.zoo.s4-cube
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.identify-by-a-faithful-action-and-order]]. The present move was used only as a test, and its
+    failure to separate the groups was the signal to build an isomorphism.'
+  related_uses:
+  - '[[grp.zoo.s4-cube]]; [[grp.linear.finite-subgroups-of-so3]]; [[grp.linear.exceptional-isomorphisms]],
+    a family of isomorphisms between groups that look unrelated.'

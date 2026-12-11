@@ -1,0 +1,71 @@
+id: x.grp.pgroups.automorphisms.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Throughout, $Z = Z(G) = G' = \Phi(G)$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so commutators are central, and $[b, a] = b a b^{-1} a^{-1} = a^p$. Since $a^p \ne e$ lies in $G' = Z$, $Z = \langle a^p \rangle$. Two facts for such a group: for each $w$, $g \mapsto [w, g]$ is a homomorphism $G \to Z$, and so is $w \mapsto [w, g]$ for each $g$ (part 2 of [[grp.pgroups.class-two-identities]]); and, $p$ being odd, $g \mapsto g^p$ is a homomorphism $G \to Z$ (part 2 of [[grp.pgroups.p-th-power-map-class-two]]).
+
+  (a) *$b \in B$.* The maps $g \mapsto [b, g]$ and $g \mapsto g^p$ are homomorphisms $G \to Z$. They agree on $a$, since $[b, a] = a^p$, and on $b$, since $[b, b] = e = b^p$. Two homomorphisms that agree on generators are equal. So $[b, g] = g^p$ for all $g$.
+
+  *$B = bZ$.* If $w \in B$, then for all $g$: $[b^{-1}w, g] = [b, g]^{-1}[w, g] = g^{-p} g^p = e$, using that $w \mapsto [w, g]$ is a homomorphism. So $b^{-1}w$ commutes with every $g$, that is, $w \in bZ$. Conversely for $c \in Z$, $[bc, g] = [b, g][c, g] = [b, g] = g^p$.
+
+  *Invariance.* Let $\alpha \in \operatorname{Aut}(G)$ and $w \in B$. For every $g$, $[\alpha(w), \alpha(g)] = \alpha([w, g]) = \alpha(g^p) = \alpha(g)^p$. As $g$ runs over $G$ so does $\alpha(g)$; so $\alpha(w) \in B$. Thus $\alpha(B) \subseteq B$, and they are equal, being finite sets of the same size.
+
+  (b) By (a), $\alpha(b) \in bZ = b\Phi(G)$: the induced map $\bar\alpha$ fixes the vector $\bar b = b\Phi(G)$, which is not zero because $b \notin Z$. Let $\bar a = a\Phi(G)$; then $(\bar a, \bar b)$ is a basis of $V$, since $a$ and $b$ generate $G$ and $d(G) = 2$. An invertible linear map that fixes $\bar b$ is determined by the image of $\bar a$, which can be any of the $p^2 - p$ vectors outside the line through $\bar b$. So the image of $\rho$ lies in a group of order $p(p-1)$, and $\lvert K \rvert$ divides $p^{2(3-2)} = p^2$ by [[grp.pgroups.aut-acts-on-frattini-quotient]]. Hence $\lvert \operatorname{Aut}(G) \rvert = \lvert K \rvert \cdot \lvert \rho(\operatorname{Aut}(G)) \rvert$ divides $p^2 \cdot p(p-1)$.
+
+  (c) *Automorphisms with $b \mapsto b$.* Let $m$ be an integer not divisible by $p$ and $l$ any integer, and put $a' = a^m b^l$. Since the $p$-th power map is a homomorphism, $a'^p = a^{mp} b^{lp} = a^{mp}$, which is not $e$; it lies in $Z$, of order $p$; so $a'$ has order $p^2$. Next $b a' b^{-1} = (b a b^{-1})^m b^l = a^{m(1+p)} b^l$, and $a'^{1+p} = a' \cdot a'^p = a^m b^l a^{mp} = a^{m + mp} b^l$, because $a^{mp}$ is central. So $b a' b^{-1} = a'^{1+p}$. By [[grp.pgroups.c-p-squared-by-c-p-recognition]], applied to the pair $(a', b)$ and to the pair $(a, b)$, there are isomorphisms from $G$ to the model group $C_{p^2} \rtimes C_p$ sending $a' \mapsto (1, 0)$, $b \mapsto (0, 1)$ and $a \mapsto (1, 0)$, $b \mapsto (0, 1)$. The second followed by the inverse of the first is an automorphism $\alpha_{m,l}$ of $G$ with $a \mapsto a^m b^l$ and $b \mapsto b$.
+
+  *The image of $\rho$.* $\bar\alpha_{m,l}$ sends $\bar a \mapsto m\bar a + l\bar b$ and $\bar b \mapsto \bar b$. As $m$ runs over the non-zero residues modulo $p$ and $l$ over all residues, these are $p(p-1)$ different linear maps. So the image of $\rho$ has order at least $p(p-1)$, and by (b) exactly $p(p-1)$.
+
+  *The kernel.* $\operatorname{Inn}(G) \le K$, and $\lvert \operatorname{Inn}(G) \rvert = [G : Z] = p^2$, while $\lvert K \rvert$ divides $p^2$. So $K = \operatorname{Inn}(G)$, and $\lvert \operatorname{Aut}(G) \rvert = p^2 \cdot p(p-1) = p^3(p-1)$.
+
+  For $p = 3$ this is $54$; the script confirms it by listing the automorphisms, and confirms $500$ for $p = 5$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 1028
+  last: 1061
+solves: x.grp.pgroups.automorphisms.16
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] (two homomorphisms agreeing on $a$ and $b$), [[tech.do-linear-algebra-over-fp]],
+    [[tech.compare-sizes-to-force-equality]]. The decisive step, finding a subset of $G$ defined without
+    choices that every automorphism must preserve, is the move that [[tech.describe-by-an-invariant-property]]
+    names in the proposals of the cluster on homomorphisms.'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.check-on-generators]] (two homomorphisms agreeing on $a$ and $b$), [[tech.do-linear-algebra-over-fp]],
+    [[tech.compare-sizes-to-force-equality]]. The decisive step, finding a subset of $G$ defined without
+    choices that every automorphism must preserve, is the move that [[tech.describe-by-an-invariant-property]]
+    names in the proposals of the cluster on homomorphisms.'
+- atom: tech.describe-by-an-invariant-property
+  citation: '[[tech.check-on-generators]] (two homomorphisms agreeing on $a$ and $b$), [[tech.do-linear-algebra-over-fp]],
+    [[tech.compare-sizes-to-force-equality]]. The decisive step, finding a subset of $G$ defined without
+    choices that every automorphism must preserve, is the move that [[tech.describe-by-an-invariant-property]]
+    names in the proposals of the cluster on homomorphisms.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.check-on-generators]] (two homomorphisms agreeing on $a$ and $b$), [[tech.do-linear-algebra-over-fp]],
+    [[tech.compare-sizes-to-force-equality]]. The decisive step, finding a subset of $G$ defined without
+    choices that every automorphism must preserve, is the move that [[tech.describe-by-an-invariant-property]]
+    names in the proposals of the cluster on homomorphisms.'
+references:
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.c-p-squared-by-c-p-recognition
+- grp.pgroups.class-two-identities
+- grp.pgroups.eg-aut-of-heisenberg
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.p-th-power-map-class-two
+- tech.check-on-generators
+- tech.compare-sizes-to-force-equality
+- tech.describe-by-an-invariant-property
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] (two homomorphisms agreeing on $a$ and $b$), [[tech.do-linear-algebra-over-fp]],
+    [[tech.compare-sizes-to-force-equality]]. The decisive step, finding a subset of $G$ defined without
+    choices that every automorphism must preserve, is the move that [[tech.describe-by-an-invariant-property]]
+    names in the proposals of the cluster on homomorphisms.'
+  related_uses:
+  - For the other non-abelian group of order $p^3$, $H_p$, no vector of $V$ is fixed and $\rho$ is onto
+    ([[grp.pgroups.eg-aut-of-heisenberg]]). The subgroup of elements with $g^p = e$ ([[grp.pgroups.omega-of-order-p-cubed]])
+    is another characteristic subgroup of this $G$; its image in $V$ is the line through $\bar b$, which
+    is therefore invariant, but that alone gives only the weaker bound $p^3(p-1)^2$.

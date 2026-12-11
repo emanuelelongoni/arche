@@ -1,0 +1,44 @@
+id: x.grp.actions.transitive-and-regular.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) The action of $N$ is regular, so by [[grp.actions.regular-criteria]] (part 2) the map $n \mapsto n \cdot x$ is a bijection from $N$ to $X$. Let $g \in G$. The point $g \cdot x$ is $n \cdot x$ for exactly one $n \in N$. Put $h = n^{-1} g$; then $h \cdot x = n^{-1} \cdot (g \cdot x) = n^{-1} \cdot (n \cdot x) = x$, so $h \in G_x$ and $g = nh$. If also $g = n' h'$ with $n' \in N$ and $h' \in G_x$, then $n' \cdot x = n' \cdot (h' \cdot x) = g \cdot x = n \cdot x$, so $n' = n$ by injectivity, and then $h' = h$. Normality was not used: (a) holds for any subgroup acting regularly. The uniqueness is the statement $N \cap G_x = \lbrace e \rbrace$: the stabiliser of $x$ in $N$ is $N \cap G_x$, and it is trivial because $N$ acts regularly.
+
+  (b) Since $N$ is normal, $h n h^{-1} \in N$. Since $h^{-1} \in G_x$, $(h n h^{-1}) \cdot x = h \cdot (n \cdot (h^{-1} \cdot x)) = h \cdot (n \cdot x)$. Writing $\omega(n) = n \cdot x$, this says $\omega(h n h^{-1}) = h \cdot \omega(n)$.
+
+  (c) *$N$ is normal and regular.* $N$ consists of $e$ and all three products of two disjoint transpositions in $S_4$, a full conjugacy class with $e$ added ([[grp.permutations.conjugacy-is-cycle-type]]), so it is normal. Its elements carry $4$ to $4, 3, 2, 1$ respectively, so it is transitive, and $|N| = 4$ is the number of points, so it is regular by part 3 of [[grp.actions.regular-criteria]].
+
+  *The correspondence.* $n \mapsto n(4)$ sends $e \mapsto 4$, $(1\,4)(2\,3) \mapsto 1$, $(1\,3)(2\,4) \mapsto 2$, $(1\,2)(3\,4) \mapsto 3$. The stabiliser of $4$ is the group $S_3$ of all permutations of $1, 2, 3$. By (a), each of the $24$ elements of $S_4$ is $nh$ for exactly one $n \in N$ and $h \in S_3$, and $4 \times 6 = 24$.
+
+  *The action by conjugation.* By (b), conjugation by $h \in S_3$ permutes the three non-identity elements of $N$ exactly as $h$ permutes their labels $1, 2, 3$. For instance $h = (1\,2)$ conjugates $(1\,4)(2\,3)$, the element labelled $1$, to $(h(1)\ h(4))(h(2)\ h(3)) = (2\,4)(1\,3)$, the element labelled $2$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 811
+  last: 836
+solves: x.grp.actions.transitive-and-regular.16
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.actions.regular-criteria
+- grp.actions.transitive-is-coset-action
+- grp.permutations.conjugacy-is-cycle-type
+- grp.products.holomorph
+- grp.products.internal-semidirect-product
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - 'Parts (a) and (b) say that $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]);
+    for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through
+    a transitive subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]].
+    If the action of $G$ is faithful, part (b) identifies $G$ with a subgroup of the holomorph of $N$
+    ([[grp.products.holomorph]]), through $nh \mapsto (n, \text{conjugation by } h)$. Faithfulness enters
+    at one step: if $h \in G_x$ commutes with every element of $N$, then by (b) $h \cdot (n \cdot x) =
+    n \cdot x$ for every $n$, so $h$ fixes every point and lies in the kernel; faithfulness gives $h =
+    e$, so $G_x$ embeds in the automorphism group of $N$. In general it does so only for the image of
+    $G$ in the group of permutations of $X$. Without faithfulness the identification of $G$ itself fails:
+    $G = C_2 \times C_2$ acting on two points through its first factor, with $N = C_2 \times \lbrace e
+    \rbrace$, satisfies the hypotheses, but $G$ has order $4$ and the holomorph of $C_2$ has order $2$.'

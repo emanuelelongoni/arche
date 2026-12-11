@@ -1,0 +1,34 @@
+id: x.grp.extensions.schur-centre-finite-index.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **False.** A witness is $G = SL_2(\mathbb{F}_3)$, with $n = 12$ and $|G'| = 8$.
+
+  *The centre.* By [[grp.zoo.sl2-f3]] (the action on the four lines of $\mathbb{F}_3^2$), $G$ has order $24$ and there is a surjective homomorphism $\rho \colon G \to A_4$ with kernel $\lbrace \pm I \rbrace$. A surjective homomorphism carries central elements to central elements, and $Z(A_4)$ is trivial, so $Z(G) \le \ker \rho = \lbrace \pm I \rbrace$; scalar matrices are central, so $Z(G) = \lbrace \pm I \rbrace$ and $n = 24/2 = 12$.
+
+  *The derived subgroup.* $\rho$ carries $G'$ onto $A_4' = V_4$, since the image of every commutator is a commutator and every commutator of $A_4$ is the image of one of $G$. So $G' \lbrace \pm I \rbrace = \rho^{-1}(V_4)$, of order $8$. Moreover $-I \in G'$: with
+
+  $$a = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad b = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},$$
+
+  both of determinant $1$ over $\mathbb{F}_3$, one finds $ab = a^{-1} b^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}$, so $[a, b] = (ab)^2 = 2I = -I$. Hence $G' = G' \lbrace \pm I \rbrace$ has order $8$, and $8$ does not divide $12$.
+
+  So the exponent of $G'$ divides $n$ (here it is $4$), but the order need not.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 416
+  last: 439
+solves: x.grp.extensions.schur-centre-finite-index.05
+techniques: []
+references:
+- grp.extensions.eg-exponent-in-small-groups
+- grp.zoo.sl2-f3
+- lesson.grp.extensions.central-extensions
+annotations:
+  technique_note:
+  - None from the registry. The witness is found among small finite groups, and its derived subgroup is
+    pulled back through the quotient by the centre.
+  related_uses:
+  - The same pull-back of a derived subgroup through a central quotient is used in [[grp.extensions.eg-exponent-in-small-groups]];
+    $SL_2(\mathbb{F}_3)$ as a non-split central extension of $C_2$ by $A_4$ is in [[lesson.grp.extensions.central-extensions]].
+    Exercise 16 shows $|G'|$ can even exceed $n$.

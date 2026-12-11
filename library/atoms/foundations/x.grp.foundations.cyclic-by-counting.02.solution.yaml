@@ -1,0 +1,37 @@
+id: x.grp.foundations.cyclic-by-counting.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) The least primitive roots are $2, 3, 2, 6$, and the numbers of primitive roots are $\varphi(28) = 12$, $\varphi(30) = 8$, $\varphi(36) = 12$, $\varphi(40) = 16$. (b) $3, 11, 12, 13, 17, 21, 22, 24$.
+
+  (a) By part 3 of [[grp.foundations.primitive-root-mod-p]], $g$ is a primitive root exactly when $g^{(p-1)/q} \not\equiv 1$ for each prime $q$ dividing $p - 1$.
+
+  - $p = 29$, $p - 1 = 2^2 \cdot 7$: test $g^{14}$ and $g^{4}$. $2^{14} \equiv 28$ and $2^4 = 16$, so $2$ is a primitive root.
+  - $p = 31$, $p - 1 = 2 \cdot 3 \cdot 5$: test $g^{15}$, $g^{10}$, $g^{6}$. $2^5 = 32 \equiv 1$, so $2^{10} \equiv 1$ and $2$ fails. $3^{15} \equiv 30$, $3^{10} \equiv 25$, $3^{6} \equiv 16$: $3$ is a primitive root.
+  - $p = 37$, $p - 1 = 2^2 \cdot 3^2$: test $g^{18}$ and $g^{12}$. $2^{18} \equiv 36$ and $2^{12} \equiv 26$: $2$ is a primitive root.
+  - $p = 41$, $p - 1 = 2^3 \cdot 5$: test $g^{20}$ and $g^{8}$. The orders of $2, 3, 4, 5$ are $20, 8, 10, 20$, so each fails one of the two tests. $6^{20} \equiv 40$ and $6^{8} \equiv 10$: $6$ is a primitive root.
+
+  The number of primitive roots is $\varphi(p - 1)$ by part 2 of the theorem.
+
+  (b) The primitive roots are $3^k$ with $1 \le k \le 29$ and $\gcd(k, 30) = 1$ ([[grp.foundations.generators-of-cyclic]]), that is $k = 1, 7, 11, 13, 17, 19, 23, 29$, which give $3, 17, 13, 24, 22, 12, 11, 21$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 483
+  last: 508
+solves: x.grp.foundations.cyclic-by-counting.02
+techniques: []
+references:
+- grp.abelian.eg-units-mod-11
+- grp.foundations.eg-generators-mod-small-primes
+- grp.foundations.eg-units-mod-19-by-order
+- grp.foundations.generator-test
+- grp.foundations.generators-of-cyclic
+- grp.foundations.primitive-root-mod-p
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the test of [[grp.foundations.generator-test]] to successive
+    candidates and then the list of generators of a cyclic group.
+  related_uses:
+  - '[[grp.foundations.eg-generators-mod-small-primes]]; [[grp.foundations.eg-units-mod-19-by-order]];
+    [[grp.abelian.eg-units-mod-11]].'

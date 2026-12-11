@@ -1,0 +1,38 @@
+id: x.grp.nilpotent.stability-groups.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) Order $2$, $C_2$. (b) Order $2$, $C_2$. (c) Order $4$, $V_4$. (d) Order $8$, $D_4$. (e) Order $4$, $V_4$.
+
+  (a) $\mathrm{Aut}(C_4) = \lbrace \mathrm{id}, -1 \rbrace$. Both fix $2$ and induce the identity on the quotient of order $2$, so both stabilise.
+
+  (b) Write $u = (1, 0)$, $v = (0, 1)$. A stabilising automorphism fixes $u$, and $v$ must go into $v + \langle u \rangle = \lbrace v, u + v \rbrace$; both choices give automorphisms. Order $2$.
+
+  (c) $\Omega = \lbrace 0, 2x, y, 2x + y \rbrace$ with $x = (1, 0)$, $y = (0, 1)$. A stabilising automorphism fixes $y$ and $2x$, and sends $x$ into $x + \Omega = \lbrace x, 3x, x + y, 3x + y \rbrace$; each of the four choices, with $y \mapsto y$, is an automorphism, since the image of $x$ has order $4$ and $y$ is not in the subgroup it generates. Every element of the group has order $1$ or $2$ (for instance $x \mapsto 3x + y$ applied twice gives $x \mapsto 3(3x + y) + y = x$), so it is $V_4$. By [[grp.nilpotent.stability-group-of-two-steps]] it is $\mathrm{Hom}(G/\Omega, \Omega) \cong \mathrm{Hom}(C_2, C_2 \times C_2)$, which agrees.
+
+  (d) Every automorphism of $D_4$ maps $\langle r \rangle$ (the only cyclic subgroup of order $4$) and $Z(D_4)$ onto themselves, and the three factors $D_4/\langle r \rangle$, $\langle r \rangle / Z$, $Z$ have order $2$, so every automorphism induces the identity on each. So the stability group is $\mathrm{Aut}(D_4)$, which has order $8$: $r$ can go to $r$ or $r^3$, and $s$ to any of the four reflections. It is not abelian: $\varphi$ with $r \mapsto r^{-1}$, $s \mapsto s$ and $\psi$ with $r \mapsto r$, $s \mapsto rs$ give $\varphi\psi(s) = r^{-1} s$ and $\psi\varphi(s) = rs$. A non-abelian group of order $8$ is $D_4$ or $Q_8$ ([[grp.classification.order-8]]), and $Q_8$ has only one element of order $2$. Here $\varphi$ and $r \mapsto r$, $s \mapsto r^2 s$ are two different elements of order $2$, so the group is $D_4$. Its class is $2$, the bound $n - 1$ for three steps.
+
+  (e) $Z(Q_8)$ is central, so the group is $\mathrm{Hom}(Q_8/Z, Z) = \mathrm{Hom}(V_4, C_2)$, of order $4$ and exponent $2$: $V_4$. It is $\mathrm{Inn}(Q_8)$ ([[grp.nilpotent.eg-central-automorphisms-of-small-groups]]).
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 497
+  last: 526
+solves: x.grp.nilpotent.stability-groups.01
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.classification.order-8
+- grp.homs.aut-of-cyclic
+- grp.nilpotent.eg-central-automorphisms-of-small-groups
+- grp.nilpotent.stability-group-of-two-steps
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - The same listing of images of generators finds $\mathrm{Aut}(C_n)$ in [[grp.homs.aut-of-cyclic]] and
+    the automorphisms of $D_4$ and $Q_8$ in [[grp.zoo.d4]] and [[grp.zoo.q8]].

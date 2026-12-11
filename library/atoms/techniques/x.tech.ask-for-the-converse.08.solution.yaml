@@ -1,0 +1,39 @@
+id: x.tech.ask-for-the-converse.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An isomorphism preserves the order of every element, so isomorphic groups have the same number of elements of each order. The question asks for the converse, so search; and since the converse fails for some classes and not others, ask afterwards for an extra hypothesis.
+
+  **Answer.** $C_4 \times C_4$ and $C_2 \times Q_8$, of order $16$. No pair of finite abelian groups.
+
+  *Search.* No pair of groups of order at most $15$ will do: [[grp.classification.order-statistics-complete-up-to-15]] shows that their numbers of elements of each order separate them. At order $16$: in $C_4 \times C_4$ the elements with $x^2 = e$ are the four pairs with both coordinates in $\lbrace 0, 2 \rbrace$, so there are $1$ element of order $1$, $3$ of order $2$ and $12$ of order $4$. In $C_2 \times Q_8$ the element $(c, q)$ has order the least common multiple of the orders of $c$ and $q$: it is $1$ for $(0, 1)$, $2$ for $(1, 1)$, $(0, -1)$, $(1, -1)$, and $4$ for the $2 \times 6 = 12$ elements with $q \notin \lbrace \pm 1 \rbrace$. The counts agree. The groups are not isomorphic, because one is abelian and the other is not.
+
+  *Abelian groups.* A finite abelian group is the product of its $p$-parts, and each $p$-part is $C_{p^{a_1}} \times \cdots \times C_{p^{a_r}}$ for a unique list $a_1 \ge \cdots \ge a_r \ge 1$ ([[grp.abelian.finite-structure]]). The number of elements whose order divides $p^j$ is read off from the numbers of elements of each order; in the product it is $p^{s_j}$ with $s_j = \sum_i \min(a_i, j)$, since in $C_{p^a}$ there are $p^{\min(a, j)}$ such elements. Now $s_j - s_{j-1}$ is the number of $i$ with $a_i \ge j$, and these numbers for $j = 1, 2, \dots$ determine the list $a_1, \dots, a_r$. So two finite abelian groups with the same numbers of elements of each order have the same lists for each prime, and are isomorphic. The extra hypothesis "both abelian" repairs the converse.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 384
+  last: 403
+solves: x.tech.ask-for-the-converse.08
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], and [[tech.distinguish-by-an-invariant]] to show that the
+    two groups found are not isomorphic.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.ask-for-the-converse]], and [[tech.distinguish-by-an-invariant]] to show that the
+    two groups found are not isomorphic.'
+references:
+- grp.abelian.false-order-statistics-determine-nonabelian
+- grp.abelian.finite-structure
+- grp.classification.false-order-statistics-complete
+- grp.classification.order-statistics
+- grp.classification.order-statistics-complete-up-to-15
+- tech.ask-for-the-converse
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], and [[tech.distinguish-by-an-invariant]] to show that the two groups
+    found are not isomorphic.'
+  related_uses:
+  - '[[grp.classification.false-order-statistics-complete]]; [[grp.abelian.false-order-statistics-determine-nonabelian]];
+    [[grp.classification.order-statistics]].'

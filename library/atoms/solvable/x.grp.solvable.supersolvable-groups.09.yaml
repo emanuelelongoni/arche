@@ -1,0 +1,24 @@
+id: x.grp.solvable.supersolvable-groups.09
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 9.** Let $M$ be a maximal subgroup of a finite supersolvable group $G$. The lines below, put in the right order, prove that $[G:M]$ is a prime. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** In the quotient just obtained, the denominator satisfies $G_i \le M \cap G_{i-1} < G_{i-1}$, and $[G_{i-1} : G_i]$ is a prime $p$, so by Lagrange's theorem $M \cap G_{i-1} = G_i$.
+  - **B.** Since $M$ is maximal, it is normal in $G$, so $G/M$ has no subgroups other than itself and the trivial one.
+  - **C.** Let $G = G_0 > G_1 > \dots > G_n = 1$ be a normal series of $G$ all of whose factors have prime order.
+  - **D.** Because $G_{i-1}$, the term found in the previous line, is normal in $G$ and not contained in $M$, the product $MG_{i-1}$ is a subgroup properly containing $M$; so $MG_{i-1} = G$.
+  - **E.** Hence $[G:M] = [G_{i-1} : G_i] = p$.
+  - **F.** By the product formula and the equation $G = MG_{i-1}$, $[G:M] = |G_{i-1}| / |M \cap G_{i-1}|$.
+  - **G.** Since $G_0 = G \not\le M$ and $G_n = 1 \le M$, there is a least $i \ge 1$ with $G_i \le M$, and then $G_{i-1} \not\le M$.
+  - **H.** $M$ contains $G_1$, because $G_1$ has prime index.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 718
+  last: 742
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

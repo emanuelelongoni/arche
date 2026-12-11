@@ -1,0 +1,33 @@
+id: grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on infinite cyclic quotients: define the section on a generator.**
+
+  *Idea.* A homomorphism out of an infinite cyclic group may send the generator anywhere, so any preimage of a generator defines a homomorphic section.
+
+  The element $xN$ generates $G/N$ and has infinite order. By [[grp.homs.homs-from-cyclic]] there is exactly one homomorphism $s : G/N \to G$ with $s(xN) = x$, namely $s(x^k N) = x^k$. The composite $\pi \circ s$ is a homomorphism $G/N \to G/N$ with $\pi(s(xN)) = xN$, so it agrees with the identity on the generator $xN$, and two homomorphisms out of a cyclic group that agree on a generator are equal. So $s$ is a homomorphic section, and its image is $\lbrace x^k : k \in \mathbb{Z} \rbrace = \langle x \rangle$. By [[grp.products.split-iff-section]], $\langle x \rangle$ is a complement of $N$, and $s$ is an isomorphism from $G/N$ onto it, so $\langle x \rangle$ is infinite cyclic. Then $G = N \rtimes \langle x \rangle$ by [[grp.products.internal-semidirect-product]].
+
+  If $K$ is any complement, $\pi|_K : K \to G/N$ is an isomorphism by [[grp.products.split-iff-section]], so $K$ is infinite cyclic, $K = \langle y \rangle$, and $\pi(y) = yN$ generates $G/N$. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 361
+  last: 372
+cited_uses:
+- atom: grp.homs.homs-from-cyclic
+  citation: '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.split-iff-section
+  citation: '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
+legacy_target: grp.products.infinite-cyclic-quotient-splits
+references:
+- grp.homs.homs-from-cyclic
+- grp.products.internal-semidirect-product
+- grp.products.split-iff-section
+annotations:
+  uses_note:
+  - '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
+  packaging:
+  - Direct.

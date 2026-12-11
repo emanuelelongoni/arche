@@ -1,0 +1,35 @@
+id: grp.solvable.minimal-normal-elementary-abelian.proof-product-of-simple-groups
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the anchor: a minimal normal subgroup is a product of simple groups.**
+
+  *Idea.* A minimal normal subgroup of a finite group is a direct product of copies of one simple group. In a solvable group that simple group is solvable, so it has prime order.
+
+  *Proof.* By [[grp.series.minimal-normal-subgroup]], $N$ is isomorphic to a direct product $S \times S \times \dots \times S$ of $k \ge 1$ copies of a simple group $S$. The first factor $S \times 1 \times \dots \times 1$ corresponds to a subgroup of $N$, hence of $G$, so $S$ is solvable ([[grp.solvable.closure-properties]]). A simple solvable group is cyclic of prime order ([[grp.solvable.solvable-simple-is-prime-order]]); so $S \cong C_p$ for a prime $p$, and $N \cong C_p \times \dots \times C_p$. This group is abelian, and each of its elements $(x_1, \dots, x_k)$ satisfies $(x_1, \dots, x_k)^p = (x_1^p, \dots, x_k^p) = e$. Its order is $p^k$. $\blacksquare$
+
+
+  *Comparing the two proofs.* Proof A uses two light facts: a characteristic subgroup of a normal subgroup is normal, and the theorem on abelian minimal normal subgroups. Proof B rests on the structure theorem for minimal normal subgroups, a deeper result whose proof needs a careful argument with conjugates of a simple subgroup, and it gives more: in any finite group a minimal normal subgroup is either elementary abelian or a product of non-abelian simple groups ([[grp.series.abelian-or-centreless-minimal-normal]]), and solvability only rules out the second case. Proof A shows something Proof B hides: $G$ itself need not be solvable or finite; what is used is that $N$ is finite and solvable. Proof A is also the one that adapts to other settings, since it needs only one characteristic subgroup that solvability forces to be proper; Proof B needs the full structure theorem.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 223
+  last: 234
+cited_uses:
+- atom: grp.series.minimal-normal-subgroup
+  citation: '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  citation: '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
+legacy_target: grp.solvable.minimal-normal-elementary-abelian
+references:
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.minimal-normal-subgroup
+- grp.solvable.closure-properties
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  uses_note:
+  - '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
+  packaging:
+  - Direct, from a structure theorem.

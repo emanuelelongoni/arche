@@ -1,0 +1,20 @@
+id: grp.foundations.isomorphism-preserves-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (isomorphisms keep orders, commutativity and being cyclic).** Let $f : G \to H$ be an isomorphism.
+
+  1. $f(e_G) = e_H$, $f(x^{-1}) = f(x)^{-1}$, and $f(x^k) = f(x)^k$ for every $x \in G$ and every integer $k$.
+  2. $|f(x)| = |x|$ for every $x \in G$, finite or infinite. So for each $d$ (a positive integer, or "infinite") $G$ and $H$ have the same number of elements of order $d$.
+  3. $G$ is abelian if and only if $H$ is.
+  4. $f(\langle x \rangle) = \langle f(x) \rangle$ for every $x \in G$. So $G$ is cyclic if and only if $H$ is, and an element $g$ generates $G$ if and only if $f(g)$ generates $H$.
+
+  Parts 1 and 4 need only that $f$ respects products; part 4's last sentence and parts 2 and 3 need the bijection as well ([[grp.foundations.false-product-respecting-map-keeps-orders]]). The converse of part 2 is false: a bijection that keeps every order need not respect products ([[grp.foundations.false-order-preserving-bijection-is-isomorphism]]).
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 148
+  last: 157
+references:
+- grp.foundations.false-order-preserving-bijection-is-isomorphism
+- grp.foundations.false-product-respecting-map-keeps-orders

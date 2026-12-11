@@ -1,0 +1,25 @@
+id: x.grp.linear.order-of-gl.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (2). A matrix has determinant zero exactly when its rows are linearly dependent, and two rows can be dependent without either being zero.
+
+  *Witness.* $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ has determinant $0$ and no zero row. For $q = 2$ the argument gives $(4 - 1)^2 = 9$, but $GL_2(\mathbb{F}_2)$ has $6$ elements.
+
+  *The correct count of singular matrices.* The rows $(x, y)$ are dependent when one is zero or each is a multiple of the other. By [[grp.linear.order-of-gl]] there are $q^4 - (q^2 - 1)(q^2 - q) = q^3 + q^2 - q$ singular matrices; for $q = 2$ that is $10$, while step (3) counted only $7$. The argument missed $(q^2 - 1)(q - 1)$ singular matrices, those whose two rows are non-zero multiples of one non-zero row: $q^2 - 1$ choices for the first row and $q - 1$ for the non-zero factor. Steps (1) and (3) are correct, and (4) is a correct deduction from (1), (2) and (3); its conclusion is false only because (2) is.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 536
+  last: 558
+solves: x.grp.linear.order-of-gl.05
+techniques: []
+references:
+- grp.linear.false-all-matrices-form-a-group
+- grp.linear.order-of-gl
+annotations:
+  technique_note:
+  - None from the registry. A single witness refutes step (2).
+  related_uses:
+  - The rank of a matrix, and so the count of singular matrices, is treated in Exercise 6. "Non-zero"
+    against "invertible" is also the trap in [[grp.linear.false-all-matrices-form-a-group]].

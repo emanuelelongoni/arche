@@ -1,0 +1,15 @@
+id: grp.free.rotations-of-a-word
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (periods of a word).** Let $c = y_1 \cdots y_N$ be a non-empty word over any alphabet, and define its rotations $\mathrm{rot}_k(c)$ as above.
+
+  1. $\mathrm{rot}_0(c) = c$ and $\mathrm{rot}_j(\mathrm{rot}_k(c)) = \mathrm{rot}_{j+k}(c)$. The set $P(c) = \lbrace k \in \mathbb{Z} : \mathrm{rot}_k(c) = c \rbrace$ is a subgroup of $\mathbb{Z}$ containing $N$, so $P(c) = d\mathbb{Z}$ for some $d \ge 1$ dividing $N$. Then $c = z^{N/d}$ as words, where $z$ is the prefix of $c$ of length $d$, and $c$ has exactly $d$ different rotations.
+  2. For a word $t$ and $m \ge 1$: $c = t^m$ as words if and only if $t = z^i$ for some $i \ge 1$ with $im = N/d$. So $z$ is the shortest word of which $c$ is a power, and $z$ is not $t^m$ for any word $t$ and $m \ge 2$. We call $z$ the *primitive root of the word* $c$.
+  3. If $w$ and $w'$ are words with $w w' = w' w$ as words, then $w = t^i$ and $w' = t^j$ as words for some word $t$ and some $i, j \ge 0$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 139
+  last: 145
+references: []

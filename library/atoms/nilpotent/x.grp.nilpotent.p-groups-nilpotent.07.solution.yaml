@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.p-groups-nilpotent.07.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E. Lines F and G do not belong.
+
+  A sets up a strong induction on $n$; no separate base case is needed, because for $n = 1$ line B gives $k = 1 = n$ and line C finishes. B introduces $k$, which C and D split on. D opens with "Otherwise", which refers to the case $k = n$ of C, so D comes directly after C; the order A, B, D, E, C is not accepted, because there "Otherwise" would follow B, which states no case. E uses the bound of D, so it comes last. The answer is therefore unique. Line F is true when $k < n$ but useless, since $Z(G)$ is abelian; it is the wrong quotient-or-subgroup choice of Exercise 6. Line G assumes that $G$ is nilpotent, which is what is being proved, and nothing uses it.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 665
+  last: 688
+solves: x.grp.nilpotent.p-groups-nilpotent.07
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.pass-to-quotient-by-centre]], within [[tech.induct-on-the-order]].'
+- atom: tech.pass-to-quotient-by-centre
+  citation: '[[tech.pass-to-quotient-by-centre]], within [[tech.induct-on-the-order]].'
+references:
+- grp.nilpotent.maximal-class-series.proof-count-both-series-then-induct
+- grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre
+- grp.pgroups.subgroups-of-every-order
+- tech.induct-on-the-order
+- tech.pass-to-quotient-by-centre
+annotations:
+  technique_note:
+  - '[[tech.pass-to-quotient-by-centre]], within [[tech.induct-on-the-order]].'
+  related_uses:
+  - '[[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]], which this is; [[grp.nilpotent.maximal-class-series.proof-count-both-series-then-induct]]
+    (Statement 4); [[grp.pgroups.subgroups-of-every-order]].'

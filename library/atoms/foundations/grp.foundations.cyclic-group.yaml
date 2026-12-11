@@ -1,0 +1,16 @@
+id: grp.foundations.cyclic-group
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (cyclic group).** A group $G$ is *cyclic* if $G = \langle g \rangle$ for some $g \in G$, that is ([[grp.foundations.generated-subgroup]], part 4), if every element of $G$ is a power $g^k$ of one element $g$, $k \in \mathbb{Z}$. Such a $g$ is a *generator* of $G$. In additive notation $G$ is cyclic if every element is a multiple $kg$ of one element. Equivalently, $G$ is cyclic when it has a generating set with at most one element ([[grp.foundations.generating-set]]); the trivial group $\lbrace e \rbrace = \langle e \rangle$ is cyclic.
+
+  A cyclic group of order $n$ is written $C_n$, and an infinite cyclic group $C_\infty$. The classification below shows that any two cyclic groups of the same order are isomorphic, which is why these names do not depend on the group chosen; [[grp.foundations.cyclic-group-on-symbols]] builds one of each from symbols.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 158
+  last: 162
+references:
+- grp.foundations.cyclic-group-on-symbols
+- grp.foundations.generated-subgroup
+- grp.foundations.generating-set

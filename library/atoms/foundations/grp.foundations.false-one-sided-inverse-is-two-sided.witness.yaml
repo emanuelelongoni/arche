@@ -1,0 +1,16 @@
+id: grp.foundations.false-one-sided-inverse-is-two-sided.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  Let $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ and work in the monoid $\mathrm{Map}(\mathbb{N})$ under composition. Let $s(n) = n + 1$, and let $t(n) = n - 1$ for $n \ge 1$ and $t(0) = 0$. Then $t(s(n)) = t(n + 1) = n$ for every $n$, so $t \circ s = \mathrm{id}$ and $t$ is a left inverse of $s$. But $s(t(0)) = s(0) = 1 \ne 0$, so $s \circ t \ne \mathrm{id}$. In fact $s$ has no right inverse: $s \circ u = \mathrm{id}$ would give $s(u(0)) = 0$, while $0$ is not of the form $n + 1$ with $n \in \mathbb{N}$. So $s$ is not invertible. Left inverses of $s$ are not unique either: setting $t(0) = 5$ and keeping $t(n) = n - 1$ for $n \ge 1$ gives another one, since the value at $0$ is never used in $t \circ s$.
+
+  *Where the argument fails.* Statement 1 of [[grp.foundations.inverse-in-a-monoid-unique]] needs a right inverse to compare the left inverse with, and here there is none. Both equations in the definition of an inverse ([[grp.foundations.invertible-element]]) are needed.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 422
+  last: 430
+refutes: grp.foundations.false-one-sided-inverse-is-two-sided
+references:
+- grp.foundations.inverse-in-a-monoid-unique
+- grp.foundations.invertible-element

@@ -1,0 +1,34 @@
+id: x.grp.series.krull-remak-schmidt.17.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $C_4 \times C_6 \cong C_2 \times C_{12}$; the other two are isomorphic neither to these nor to each other.
+
+  Split each cyclic factor into cyclic groups of prime power order ([[grp.products.crt]]): $C_6 \cong C_2 \times C_3$, $C_{12} \cong C_4 \times C_3$, $C_{24} \cong C_8 \times C_3$. The four groups are then products of cyclic groups of orders
+
+  $$4, 2, 3; \qquad 2, 4, 3; \qquad 8, 3; \qquad 2, 2, 2, 3 .$$
+
+  By [[grp.series.krull-remak-schmidt-for-finite-abelian-groups]] two such products are isomorphic exactly when the lists agree after rearrangement. The first two lists agree; the three lists $\lbrace 4, 2, 3 \rbrace$, $\lbrace 8, 3 \rbrace$, $\lbrace 2, 2, 2, 3 \rbrace$ are different.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1124
+  last: 1147
+solves: x.grp.series.krull-remak-schmidt.17
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]]: each cyclic factor is split into its parts of prime power
+    order before the lists are compared.'
+references:
+- grp.abelian.elementary-divisors
+- grp.abelian.isomorphism-criterion
+- grp.products.crt
+- grp.products.cyclic-coprime-splitting
+- grp.series.krull-remak-schmidt-for-finite-abelian-groups
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]]: each cyclic factor is split into its parts of prime power order
+    before the lists are compared.'
+  related_uses:
+  - '[[grp.abelian.elementary-divisors]]; [[grp.abelian.isomorphism-criterion]]; [[grp.products.cyclic-coprime-splitting]].'

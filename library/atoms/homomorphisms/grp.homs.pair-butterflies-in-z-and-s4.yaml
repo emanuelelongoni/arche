@@ -1,0 +1,47 @@
+id: grp.homs.pair-butterflies-in-z-and-s4
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Two pairs of nested subgroups, and three quotients built from them.**
+
+  *Case 1: in the integers.* In $\mathbb{Z}$ every subgroup is $m\mathbb{Z}$ for some $m \ge 0$, and $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]). Every subgroup is normal, because $\mathbb{Z}$ is abelian. Take the two nested pairs
+
+  $$A = 2\mathbb{Z} \supseteq A_0 = 8\mathbb{Z}, \qquad B = 3\mathbb{Z} \supseteq B_0 = 12\mathbb{Z} .$$
+
+  Then $A \cap B = 6\mathbb{Z}$, $A_0 \cap B = 24\mathbb{Z}$ and $A \cap B_0 = 12\mathbb{Z}$. Build three quotients.
+
+  - On the left, add $A_0$ to $A \cap B$ and to $A \cap B_0$: $\ 8\mathbb{Z} + 6\mathbb{Z} = 2\mathbb{Z}$ and $8\mathbb{Z} + 12\mathbb{Z} = 4\mathbb{Z}$. The quotient $2\mathbb{Z}/4\mathbb{Z}$ has order $2$.
+  - On the right, add $B_0$ to $A \cap B$ and to $A_0 \cap B$: $\ 12\mathbb{Z} + 6\mathbb{Z} = 6\mathbb{Z}$ and $12\mathbb{Z} + 24\mathbb{Z} = 12\mathbb{Z}$. The quotient $6\mathbb{Z}/12\mathbb{Z}$ has order $2$.
+  - In the middle, add the two cross intersections: $\ 24\mathbb{Z} + 12\mathbb{Z} = 12\mathbb{Z}$, inside $A \cap B = 6\mathbb{Z}$. The quotient $6\mathbb{Z}/12\mathbb{Z}$ has order $2$.
+
+  The quotients $A/A_0 = 2\mathbb{Z}/8\mathbb{Z}$ and $B/B_0 = 3\mathbb{Z}/12\mathbb{Z}$ both have order $4$; the three new quotients are smaller pieces of them.
+
+  *Case 2: in $S_4$.* Let $A$ be the eight symmetries of a square with corners $1, 2, 3, 4$ in order,
+
+  $$A = \lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2),\ (1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3) \rbrace ,$$
+
+  and $A_0 = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which has index $2$ in $A$ and so is normal in $A$ ([[grp.cosets.index-two-normal]]). Let $B$ be the six permutations fixing $4$, and $B_0 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, of index $2$ in $B$ and so normal in $B$. The elements of $A$ that fix $4$ are $e$ and $(1\,3)$, so $A \cap B = \lbrace e, (1\,3) \rbrace$. No element of $V_4$ other than $e$ fixes $4$, so $A_0 \cap B = \lbrace e \rbrace$; and $A \cap B_0 = \lbrace e \rbrace$, because $A \cap B_0$ is a subgroup of $A$ and of $B_0$, so its order divides both $8$ and $3$ ([[grp.cosets.lagrange]]).
+
+  - On the left: $A_0(A \cap B) = V_4 \cup V_4 (1\,3)$, which has $8$ elements and so is $A$, and $A_0(A \cap B_0) = V_4$. The quotient $A/V_4$ has order $2$.
+  - On the right: $B_0(A \cap B) = B_0 \cup B_0(1\,3)$, which has $6$ elements and so is $B$, and $B_0(A_0 \cap B) = B_0$. The quotient $B/B_0$ has order $2$.
+  - In the middle: $(A_0 \cap B)(A \cap B_0) = \lbrace e \rbrace$, inside $A \cap B = \lbrace e, (1\,3) \rbrace$. The quotient has order $2$.
+
+  **Prompt.** In each case three quotient groups were built: one on the left from $A_0$ and pieces of $A \cap B$, one on the right from $B_0$ and pieces of $A \cap B$, and one in the middle from $A \cap B$ alone. Compare them. In Case 2, which element of $A \cap B$ lies in the coset other than the identity on the left, and which on the right? Is there such an element in Case 1?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the three quotients have order $2$, so they are isomorphic. More than that, one group feeds all three: $A \cap B$. In Case 2 the element $(1\,3)$ of $A \cap B$ lies outside $V_4$ and outside $B_0$, so it represents the coset other than the identity in $A/V_4$, in $B/B_0$ and in $(A \cap B)/\lbrace e \rbrace$. In Case 1 the element $6$ of $A \cap B$ does the same: $6 \notin 4\mathbb{Z}$, $6 \notin 12\mathbb{Z}$, so $6$ represents the non-zero coset in $2\mathbb{Z}/4\mathbb{Z}$, in $6\mathbb{Z}/12\mathbb{Z}$ on the right, and in the middle quotient.
+
+  So sending an element of $A \cap B$ to its coset on the left, or to its coset on the right, reaches every coset; and the elements of $A \cap B$ that land in the identity coset are the same on both sides, namely the middle subgroup $(A_0 \cap B)(A \cap B_0)$. Both maps therefore induce isomorphisms from the middle quotient, and the left and right quotients are isomorphic to it and to each other. That is the butterfly lemma.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 118
+  last: 153
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.lattice-of-z

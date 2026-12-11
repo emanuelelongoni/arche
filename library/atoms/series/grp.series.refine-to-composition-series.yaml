@@ -1,0 +1,17 @@
+id: grp.series.refine-to-composition-series
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (refining to a composition series).** Let $G$ be a group, finite or not, with a composition series of length $n$.
+
+  1. Every subnormal series of $G$ without repeated terms has length at most $n$, and has a refinement that is a composition series.
+  2. Every subnormal subgroup of $G$ has a composition series, and so does $G/N$ for every normal subgroup $N$ of $G$.
+
+  The hypothesis "without repeated terms" in part 1 is needed for the bound: $C_2 \ge C_2 \ge 1$ has length $2$, and $C_2 > 1$ is a composition series of length $1$. The hypothesis that $G$ has a composition series cannot be dropped either: $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots > 2^k \mathbb{Z} > 0$ is a series without repetition of length $k + 1$ for every $k$. Part 2 says nothing about subgroups that are not subnormal, and for those it is false ([[grp.series.false-subgroups-inherit-composition-series]]).
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 196
+  last: 203
+references:
+- grp.series.false-subgroups-inherit-composition-series

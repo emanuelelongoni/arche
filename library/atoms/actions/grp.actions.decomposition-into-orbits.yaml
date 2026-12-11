@@ -1,0 +1,16 @@
+id: grp.actions.decomposition-into-orbits
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (every action is a disjoint union of coset spaces).** Let $G$ act on $X$ and let $R$ be a set of orbit representatives.
+
+  1. $X \cong \bigsqcup_{x \in R} G/G_x$, by the map sending $(x, gG_x)$ to $g \cdot x$.
+  2. Call two orbits of the same *type* if their point stabilisers are conjugate; by [[grp.actions.coset-actions-isomorphic-iff-conjugate]] this says that the two orbits are isomorphic actions. Two actions $X$ and $Y$ of $G$ are isomorphic if and only if there is a bijection from the set of orbits of $X$ to the set of orbits of $Y$ that matches each orbit with one of the same type.
+  3. In particular, if $X$ and $Y$ have finitely many orbits, $X \cong Y$ exactly when, for each conjugacy class of subgroups $[L]$, $X$ and $Y$ have the same number of orbits of type $G/L$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 223
+  last: 229
+references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate

@@ -1,0 +1,21 @@
+id: grp.free.kernel-to-z2-infinite-rank
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the kernel of $F(a, b) \to \mathbb{Z} \times \mathbb{Z}$).** Let $\sigma \colon F(a, b) \to \mathbb{Z} \times \mathbb{Z}$ be the homomorphism with $\sigma(a) = (1, 0)$ and $\sigma(b) = (0, 1)$, so that $\sigma(w)$ is the pair of exponent sums of $a$ and of $b$ in $w$, and let $K = \ker \sigma$.
+
+  1. The words $a^m b^n$ with $m, n \in \mathbb{Z}$ are a Schreier transversal of $K$.
+  2. The elements
+
+  $$c_{m,n} = a^m\, b^n\, a\, b^{-n}\, a^{-(m+1)}, \qquad m \in \mathbb{Z},\ n \in \mathbb{Z} \setminus \lbrace 0 \rbrace ,$$
+
+  are pairwise different and are a free basis of $K$.
+  3. So $K$ is free of countably infinite rank, and it is not finitely generated.
+
+  $K$ is the derived subgroup of $F(a, b)$ (Exercise 11). Its coset graph is the square grid: the vertices are the points of $\mathbb{Z} \times \mathbb{Z}$, with an edge labelled $a$ from $(m, n)$ to $(m + 1, n)$ and an edge labelled $b$ from $(m, n)$ to $(m, n + 1)$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 290
+  last: 302
+references: []

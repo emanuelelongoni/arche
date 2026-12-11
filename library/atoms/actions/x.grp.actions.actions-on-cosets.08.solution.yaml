@@ -1,0 +1,31 @@
+id: x.grp.actions.actions-on-cosets.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F, G, H, or the two blocks the other way round: E, F, G, H, A, B, C, D. Both are accepted. Lines X and Y do not belong.
+
+  A to D prove "only if": B is part 5 of [[grp.actions.stabilisers-under-equivariant-maps]], C is part 4 of [[grp.actions.coset-action]]. E to H prove "if": F is the well-definedness check, G the equivariance, H the inverse. Inside each block the order is forced: A introduces $f$ and $a$, C refers to the two stabilisers named in B, and D uses C; E defines $f$, G uses that $f$ is well defined (F), and H uses that $f$ is equivariant (G). The two halves of an "if and only if" are independent, and each block opens by naming its half and introducing its own $f$ and $a$, with no word such as "conversely" that refers back to the other block; so either may come first.
+
+  Line X is beside the point, and both of its steps fail. For infinite groups the first fails: equal index does not give equal order. Even for finite groups the second fails: equal order does not give isomorphic subgroups; in $D_4$, $\langle r \rangle$ is cyclic of order $4$ while $\lbrace e, r^2, s, r^2 s \rbrace$, also of order $4$, has no element of order $4$. And isomorphic subgroups need not give isomorphic actions ([[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]). Line Y is false: an isomorphism can send $H$ to any coset $aK$ with the right stabiliser. In $D_4$, the automorphism of the corner action sending each corner to the opposite one (Exercise 10(d)) sends the coset $\langle s \rangle$ to $r^2\langle s \rangle$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 752
+  last: 780
+solves: x.grp.actions.actions-on-cosets.08
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]] (line F).'
+references:
+- grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser
+- grp.actions.coset-action
+- grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
+- grp.actions.false-isomorphic-stabilisers-isomorphic-actions
+- grp.actions.stabilisers-under-equivariant-maps
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]] (line F).'
+  related_uses:
+  - This is [[grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]]. The same
+    comparison of stabilisers proves that an automorphism of $G/H$ comes from the normaliser, in [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]].

@@ -1,0 +1,35 @@
+id: x.tech.check-on-generators.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The question is an identity between named elements with an exponent to find, not a statement that every element of some subgroup has a property. The move cannot produce a number; the commutator has to be moved through the product by hand.
+
+  **Answer.** $k = -3$.
+
+  From $c = a b a^{-1} b^{-1}$ we get $ab = c\, ba$, so $ba = c^{-1} ab$. Since $c$ commutes with $a$ and with $b$, it can be moved freely in any product of $a$'s and $b$'s.
+
+  - $(ab)^2 = a (ba) b = a c^{-1} a b b = c^{-1} a^2 b^2$.
+  - $b^2 a = b (ba) = b c^{-1} a b = c^{-1} (ba) b = c^{-1} c^{-1} a b b = c^{-2} a b^2$.
+  - $(ab)^3 = (ab)^2 (ab) = c^{-1} a^2 (b^2 a) b = c^{-1} a^2 c^{-2} a b^2 b = c^{-3} a^3 b^3 = a^3 b^3 c^{-3}$.
+
+  In the group of upper unitriangular $3 \times 3$ integer matrices, with $a$ and $b$ the elementary matrices with a $1$ just above the diagonal in the first and second rows, $c$ has a $1$ in the corner, and $(ab)^3$ has corner entry $6$ while $a^3 b^3$ has corner entry $9$: they differ by $c^{-3}$. There $c^k$ has corner entry $k$, so $a^3 b^3 c^k$ has corner entry $9 + k$, and the identity holds only for $k = -3$. So $-3$ is the only integer that works in every group. (In a particular group there may be others: if $c$ has finite order $m$, any $k \equiv -3 \pmod m$ works.)
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 488
+  last: 511
+solves: x.tech.check-on-generators.10
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.solvable.power-of-product-with-central-commutator
+- grp.zoo.heisenberg-p-exponent
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.solvable.power-of-product-with-central-commutator]] gives the general formula $(ab)^n = a^n
+    b^n [b, a]^{n(n-1)/2}$, and $[b, a] = c^{-1}$; [[grp.zoo.heisenberg-p-exponent]] uses it to find the
+    orders of elements.'

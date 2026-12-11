@@ -1,0 +1,34 @@
+id: grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the decomposition: one cycle on each orbit.**
+
+  *Idea.* The orbits of $\sigma$ partition $X$, and on each orbit $\sigma$ is a cycle. Multiplying those cycles gives back $\sigma$. Conversely any disjoint factorisation has to consist of those cycles, because $\sigma$ itself decides its orbits.
+
+  Let $O_1, \dots, O_r$ be the orbits of $\sigma$ with at least two points; there are finitely many since $X$ is finite. For each $j$ let $c_j$ be the permutation that agrees with $\sigma$ on $O_j$ and fixes every point outside $O_j$. By Part 3 of [[grp.permutations.orbits-of-a-permutation]], $c_j$ is a cycle of length $|O_j| \ge 2$ with support $O_j$.
+
+  *The $c_j$ are pairwise disjoint.* Their supports are distinct orbits, and distinct orbits are disjoint by Part 1 of the same proposition.
+
+  *Their product is $\sigma$.* Let $y \in X$. If $\sigma(y) = y$, the orbit of $y$ is $\lbrace y \rbrace$ (Part 3), so $y$ lies in none of the $O_j$, every $c_j$ fixes $y$, and $c_1 \cdots c_r(y) = y = \sigma(y)$. Otherwise $y$ lies in exactly one $O_j$. Apply the product to $y$ from the right. The factors $c_{j+1}, \dots, c_r$ fix $y$, since $y$ is outside their supports. Then $c_j$ sends $y$ to $\sigma(y)$, which lies in $O_j$ because $\sigma$ maps $O_j$ to itself. Then $c_{j-1}, \dots, c_1$ fix $\sigma(y)$, since it is outside their supports. So $c_1 \cdots c_r(y) = \sigma(y)$. The two sides agree at every point.
+
+  *Uniqueness, and Part 3 of the theorem.* Let $\sigma = d_1 \cdots d_s$ with the $d_i$ pairwise disjoint cycles of length at least $2$. Fix $i$, and let $D$ be the support of $d_i$. For $z \in D$, the same evaluation from the right gives $\sigma(z) = d_i(z)$: the factors to the right of $d_i$ fix $z$, $d_i$ sends $z$ to $d_i(z) \in D$, and the factors to the left fix $d_i(z)$. So $\sigma$ agrees with $d_i$ on $D$, and since $d_i$ maps $D$ to itself, $\sigma^k(z) = d_i^k(z)$ for every $k \ge 0$. As $d_i$ is a cycle with support $D$, the points $d_i^k(z)$ for $k \ge 0$ are all of $D$. So $D$ is the set of points $\sigma^k(z)$ with $k \ge 0$, which is the orbit of $z$ by Part 2 of the proposition. Hence $D$ is one of the orbits $O_j$, and $d_i$, which agrees with $\sigma$ on $O_j$ and fixes everything else, is $c_j$. Distinct $d_i$ have disjoint supports, so they give distinct orbits. Every $O_j$ arises: a point $y \in O_j$ is moved by $\sigma$, so it is moved by some $d_i$ (if every $d_i$ fixed $y$, so would the product), and then the support of $d_i$ is the orbit of $y$, which is $O_j$. So $d_1, \dots, d_s$ are $c_1, \dots, c_r$ in some order, and $s = r$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 294
+  last: 309
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].'
+- atom: grp.permutations.orbits-of-a-permutation
+  citation: '[[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].'
+legacy_target: grp.permutations.cycle-decomposition
+references:
+- grp.permutations.cycle
+- grp.permutations.orbits-of-a-permutation
+annotations:
+  uses_note:
+  - '[[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].'
+  packaging:
+  - Direct, with an explicit construction; uniqueness by identifying each factor.

@@ -1,0 +1,15 @@
+id: grp.series.false-sum-of-endomorphisms-is-an-endomorphism.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = S_3$ and $f = g = \mathrm{id}$: the map is $x \mapsto x^2$. With $a = (1\,2)$ and $b = (2\,3)$ we get $a^2 = b^2 = e$, while $ab$ has order $3$ and $(ab)^2 \ne e$. So $(ab)^2 \ne a^2 b^2$. Order $6$ is the least possible, because in an abelian group every such map is an endomorphism.
+
+  *Where the argument fails.* In $s(x)s(y) = f(x)\,g(x)\,f(y)\,g(y)$ the two middle factors must be exchanged to reach $s(xy)$, and $g(x)$ need not commute with $f(y)$. The criterion is part 1 of [[grp.series.sum-of-endomorphisms]].
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 592
+  last: 600
+refutes: grp.series.false-sum-of-endomorphisms-is-an-endomorphism
+references:
+- grp.series.sum-of-endomorphisms

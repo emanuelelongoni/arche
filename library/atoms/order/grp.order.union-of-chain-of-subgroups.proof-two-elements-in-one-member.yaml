@@ -1,0 +1,37 @@
+id: grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on unions of chains of subgroups.**
+
+  *Idea.* Two elements of the union lie in two members, and so both lie in one member, a subgroup; everything the subgroup test needs happens there.
+
+  *Statement 1.* $\mathcal{C}$ is non-empty, and each member contains $e$, so $e \in U$. Let $x, y \in U$, say $x \in A$ and $y \in B$ with $A, B \in \mathcal{C}$. By directedness there is $D \in \mathcal{C}$ with $A \cup B \subseteq D$. Then $x, y \in D$, and $D$ is a subgroup, so $xy^{-1} \in D \subseteq U$. By the subgroup test ([[grp.foundations.subgroup]]), $U$ is a subgroup.
+
+  *Statement 2.* Let $x \in U$ and $g \in G$, with $x \in A \in \mathcal{C}$. Since $A$ is normal, $gxg^{-1} \in A \subseteq U$ ([[grp.cosets.normal-subgroup]]).
+
+  *Statement 3.* Let $x, y \in U$. As in statement 1 both lie in one member $D$, which is abelian, so $xy = yx$.
+
+  *Statement 4.* Each $x \in U$ lies in some member, where its order is a power of $p$; the order of $x$ does not depend on the subgroup in which it is computed. $\blacksquare$
+
+
+  The proof shows which properties pass to a directed union: those whose failure would be seen by one element or by two (closure under products and inverses, normality, commuting, the order of an element). A property whose failure needs infinitely many elements to see, such as "finite" or "proper", need not pass. Finitely many elements of $U$ always lie in one member, by directedness applied repeatedly. So if $U$ is finitely generated, its generators lie in one member $D$, which then contains $U$ and so equals $U$. The union of an infinite strictly ascending sequence of subgroups is therefore never finitely generated: it would equal some term, and the next term is strictly larger.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 243
+  last: 260
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.order.union-of-chain-of-subgroups
+references:
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

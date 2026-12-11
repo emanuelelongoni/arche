@@ -1,0 +1,33 @@
+id: x.grp.pgroups.elementary-abelian.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  If $G = \lbrace e \rbrace$ it is elementary abelian of rank $0$. Otherwise, automorphisms preserve orders of elements, so all elements other than $e$ have the same order $m > 1$. Let $q$ be a prime dividing $m$ and $x \ne e$; then $x^{m/q}$ has order $q$, so $m = q$. Every element other than $e$ has order $q$. If a prime $\ell$ divided $|G|$, Cauchy's theorem ([[grp.actions.cauchy]]) would give an element of order $\ell$, so $\ell = q$: $G$ is a $q$-group. Its centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]), so it contains some $z \ne e$. The centre is characteristic: an automorphism maps an element commuting with everything to an element commuting with everything. For any $g \ne e$ choose an automorphism $\alpha$ with $\alpha(z) = g$; then $g \in \alpha(Z(G)) = Z(G)$. So $Z(G) = G$, $G$ is abelian, and every element satisfies $x^q = e$.
+
+  Conversely, by part 3 of [[grp.pgroups.elementary-abelian-automorphisms]], $\operatorname{Aut}(C_p^n)$ acts transitively on the non-zero elements.
+
+  The hypothesis is about automorphisms, not conjugation: in a non-abelian group, conjugation alone never moves a non-identity central element. Small examples without the property: $C_4$ (the elements $1$ and $2$ have different orders), $C_4 \times C_2$, $Q_8$ and $D_4$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 835
+  last: 852
+solves: x.grp.pgroups.elementary-abelian.13
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: $\operatorname{Aut}(G)$ acts on $G$, and the hypothesis says
+    it has one orbit on the non-identity elements; a characteristic subgroup is a union of orbits.'
+references:
+- grp.actions.cauchy
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.false-characteristic-line
+- tech.induct-through-the-centre
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: $\operatorname{Aut}(G)$ acts on $G$, and the hypothesis says it has one
+    orbit on the non-identity elements; a characteristic subgroup is a union of orbits.'
+  related_uses:
+  - 'The centre of a $p$-group as the start of an argument: [[grp.pgroups.centre-nontrivial]], [[tech.induct-through-the-centre]].
+    Characteristic subgroups as unions of orbits of $\operatorname{Aut}(G)$: [[grp.pgroups.false-characteristic-line]].'

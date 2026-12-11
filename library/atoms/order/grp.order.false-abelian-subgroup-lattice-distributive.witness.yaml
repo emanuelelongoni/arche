@@ -1,0 +1,17 @@
+id: grp.order.false-abelian-subgroup-lattice-distributive.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$: $\operatorname{Sub}(V_4)$ is $M_3$ ([[grp.order.eg-diamonds-among-normal-subgroups]]), and $\langle a \rangle \cap (\langle b \rangle \vee \langle ab \rangle) = \langle a \rangle$ while $(\langle a \rangle \cap \langle b \rangle) \vee (\langle a \rangle \cap \langle ab \rangle) = \lbrace e \rbrace$. It is the smallest witness: groups of order $1$, $2$, $3$ have a chain of subgroups, and a group of order $4$ is $C_4$, whose subgroups form a chain, or $V_4$ ([[grp.classification.order-up-to-7]]).
+
+  *Where the argument fails.* Products turn Dedekind's law into the modular law, which needs $H \le L$. The distributive law has no such comparability, and the set identity $H(K \cap L) = HK \cap HL$ behind it is false even for products ([[grp.cosets.false-distributive-law-for-products]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 742
+  last: 750
+refutes: grp.order.false-abelian-subgroup-lattice-distributive
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.false-distributive-law-for-products
+- grp.order.eg-diamonds-among-normal-subgroups

@@ -1,0 +1,191 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.subnormal-series",
+    "title": "Subnormal subgroups and series",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Every definition here is a chain in which each term is normal in the one before; the proofs use that a normal subgroup is carried to itself by conjugation by each element of the larger group."
+      },
+      {
+        "id": "grp.cosets.normal-closure",
+        "reason": "The normal closure series is defined by taking normal closures, and both of its proofs use that the normal closure of H in K is the smallest normal subgroup of K containing H."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof A of the coprime-index theorem works in the quotient L/H by a normal subgroup H of L."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Both proofs of the coprime-index theorem compare orders of subgroups and quotients by Lagrange's theorem."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Proof A of the coprime-index theorem uses that [L:H] divides [G:H] when H <= L <= G."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B of the coprime-index theorem uses |MN| = |M||N|/|M cap N| to show that a product of two normal subgroups whose orders involve only the primes of a set pi is again such a subgroup."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The closure theorem is stated for images under surjective homomorphisms and for preimages under homomorphisms."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof A of the coprime-index theorem identifies the image KH/H of a subgroup K with K/(K cap H) to bound its order."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 8(a) identifies the preimage of HN/N under the quotient map G -> G/N with HN, as the subgroup of G containing N that corresponds to HN/N."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Both proofs of the coprime-index theorem use that a characteristic subgroup of a normal subgroup is normal."
+      }
+    ],
+    "techniques": [
+      "tech.restrict-and-project-a-series",
+      "tech.combine-all-conjugates",
+      "tech.define-the-smallest-such-object",
+      "tech.induct-along-a-series",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.show-normal-by-uniqueness",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.lift-from-a-quotient",
+      "tech.climb-by-normalisers",
+      "tech.follow-a-sylow-into-subgroup-or-quotient",
+      "tech.tabulate-and-guess",
+      "tech.test-against-infinite-groups",
+      "tech.argue-one-prime-at-a-time"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.subnormal-subgroup",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.normal-subgroup",
+        "reason": "Normality is not transitive (in D_4 a reflection subgroup is normal in a Klein four-subgroup that is normal in D_4, and is not normal in D_4); subnormality is transitive by its definition, and is the least relation containing normality that is."
+      },
+      {
+        "from": "grp.series.normal-closure-series",
+        "rel": "uses",
+        "to": "grp.cosets.normal-closure",
+        "reason": "Each term of the series is the normal closure of H in the term before, and both proofs use that it is the smallest normal subgroup containing H."
+      },
+      {
+        "from": "grp.series.subnormal-coprime-index-normal",
+        "rel": "uses",
+        "to": "grp.homs.characteristic-subgroup",
+        "reason": "Both proofs climb the chain from H to G by passing normality through a characteristic subgroup of a normal subgroup."
+      },
+      {
+        "from": "grp.series.subnormal-closure-properties",
+        "rel": "same-idea-as",
+        "to": "grp.solvable.closure-properties",
+        "reason": "Both intersect a series with a subgroup, or push it through a surjective homomorphism, term by term, and check that each new term is normal in the one before."
+      },
+      {
+        "from": "grp.series.composition-series",
+        "rel": "uses",
+        "to": "grp.series.subnormal-subgroup",
+        "reason": "A composition series is a subnormal series whose factors are simple, so every term of it is a subnormal subgroup."
+      },
+      {
+        "from": "grp.series.schreier-refinement",
+        "rel": "uses",
+        "to": "grp.series.refinement",
+        "reason": "The Schreier refinement theorem is a statement about refinements and equivalence of series, both defined here."
+      },
+      {
+        "from": "grp.series.subnormal-subgroup",
+        "rel": "illuminates",
+        "to": "grp.nilpotent.finite-characterisation",
+        "reason": "Exercise 15 shows that a finite group has every subgroup subnormal if and only if it is the direct product of its Sylow subgroups, which is one of the descriptions of a finite nilpotent group."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/subnormal_series.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 15,
+        "open": 0,
+        "note": "Two attacks by fresh agents of the session's model, given only the lesson and its script. First: 0 errors, 1 gap, 4 unclear, 5 nits, all fixed. Second (changed units and Connections): 0 errors, 0 gaps, 1 unclear, 4 nits, all fixed; Exercise 10, the comparison after Proof B and Connections changed again in this last round."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 61,
+      "last": 67,
+      "text": "# Subnormal subgroups and series\n\nThroughout, $G$ is a group with identity $e$. A subgroup $H$ of a subgroup $K$ is normal in $K$, written $H \\trianglelefteq K$, when $kHk^{-1} = H$ for every $k \\in K$ ([[grp.cosets.normal-subgroup]]). Normality is not transitive: $H \\trianglelefteq K$ and $K \\trianglelefteq G$ do not give $H \\trianglelefteq G$, and the first case of the pair below shows this in a group of order $8$. A subgroup that can be reached from $G$ by a finite chain of normal steps is called subnormal. This relation is transitive by its definition, and this lesson studies it: how to test for it, what it survives, and when it forces normality. Chains of normal steps that run all the way down to the trivial subgroup are the series on which the rest of the cluster is built.\n\n## Two cases first"
+    },
+    {
+      "first": 98,
+      "last": 99,
+      "text": "## Statements"
+    },
+    {
+      "first": 161,
+      "last": 162,
+      "text": "## Proofs"
+    },
+    {
+      "first": 261,
+      "last": 262,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 334,
+      "last": 335,
+      "text": "## Exercises"
+    },
+    {
+      "first": 699,
+      "last": 786,
+      "text": "## Techniques in this lesson\n\n**[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup, or push it into a quotient.** Used in [[grp.series.subnormal-closure-properties.proof-intersect-and-project]] (intersecting a chain with $K$, intersecting two chains, pushing a chain through a surjection, pulling one back), in Exercise 3 (the step of that proof) and in Exercise 8(a) (pushing a chain into $G/N$). Where else: [[grp.solvable.closure-properties]]; [[grp.series.composition-series]]; [[grp.series.schreier-refinement]].\n\n**[[tech.combine-all-conjugates]]: generate a normal subgroup from all conjugates.** The normal closure is the subgroup generated by all conjugates; the theorem [[grp.series.normal-closure-series]] iterates it, and Proof B uses the description by generators for its monotonicity lemma. Used in Exercises 1, 5, 12 and 13, each of which computes normal closures from conjugates. Where else: [[grp.cosets.core]]; [[grp.series.minimal-normal-subgroup]]; [[grp.free.presentation]].\n\n**[[tech.define-the-smallest-such-object]]: define the smallest (or largest) object of a kind.** The normal closure series is built from smallest normal subgroups containing $H$, and both proofs of [[grp.series.normal-closure-series]] turn on that minimality. [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]] defines the largest normal $\\pi$-subgroup by multiplying all normal $\\pi$-subgroups. Where else: [[grp.cosets.core]]; [[grp.solvable.derived-subgroup]]; [[grp.nilpotent.fitting-subgroup]].\n\n**[[tech.induct-along-a-series]]: induct on the length of a chain, one step at a time.** Both proofs of [[grp.series.subnormal-coprime-index-normal]] induct along a chain (Proof A on the length of a chain, Proof B on the defect) and handle the top or bottom step of a chain. Where else: [[grp.series.jordan-holder]]; [[grp.solvable.solvable-group]]; [[grp.nilpotent.normaliser-condition]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a characteristic subgroup of a normal subgroup is normal.** Both proofs of [[grp.series.subnormal-coprime-index-normal]] use it at every step of the chain ($H$ itself in Proof A, $O_\\pi$ in Proof B); Exercise 9 puts the steps of Proof A in order. Exercise 2 is the failed version of the move, with \"normal\" where \"characteristic\" is needed. Where else: [[grp.homs.characteristic-subgroup]]; [[grp.sylow.order-pqr]]; [[grp.series.minimal-normal-subgroup]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Proof A of the coprime-index theorem squeezes the order of $KH/H$ between $|H|$ and $[G:H]$; Exercise 9 is that squeeze put in order; Exercise 15 squeezes the order of an intersection of subgroups of coprime orders. Where else: [[grp.sylow.order-pq]]; [[grp.products.crt]]; [[grp.products.internal-direct-product]].\n\n**[[tech.show-normal-by-uniqueness]]: the only subgroup with an invariant property is characteristic.** Proof A of the coprime-index theorem and Exercise 9 show $H$ is the only subgroup of its order in the next term up; Exercise 11(c) shows a subnormal Sylow subgroup is the only Sylow subgroup. Where else: [[grp.sylow.normal-iff-unique]]; [[grp.sylow.order-pq]]; [[grp.foundations.subgroups-of-cyclic]].\n\n**[[tech.search-the-small-groups-first]]: test on the standard small groups.** Exercise 4 (the least order at which normality fails to be transitive) and Exercise 8(b) (a product of two subnormal subgroups that is not a subgroup, found in $D_4$). The witnesses to the false statements were found the same way. Where else: [[grp.zoo.counterexamples]]; [[grp.zoo.d4]]; [[grp.permutations.a4-no-subgroup-of-order-6]].\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used for the three false statements that drop surjectivity, subnormality and coprimality from the theorems of this lesson. Where else: [[grp.actions.smallest-prime-index]]; [[grp.abelian.converse-of-lagrange]].\n\n**[[tech.lift-from-a-quotient]]: solve in $G/N$ and take the preimage.** Exercise 8(a). Where else: [[grp.homs.correspondence]]; [[grp.sylow.existence]].\n\n**[[tech.climb-by-normalisers]]: climb from $H$ to $G$ through successive normalisers.** Exercise 10; Exercise 15 uses its result. Where else: [[grp.nilpotent.normaliser-condition]]; [[grp.pgroups.normalisers-grow]].\n\n**[[tech.follow-a-sylow-into-subgroup-or-quotient]]: a Sylow subgroup meets a normal subgroup in a Sylow subgroup.** Exercise 11, applied once for each step of a chain. Where else: [[grp.sylow.frattini-argument]]; [[grp.solvable.hall-existence]].\n\n**[[tech.tabulate-and-guess]]: compute small cases, then conjecture.** Exercise 12. Where else: [[grp.foundations.totient-sum]].\n\n**[[tech.test-against-infinite-groups]]: try the statement in an infinite group.** Exercise 13, in the infinite dihedral group. Where else: [[grp.zoo.q-and-q-mod-z]]; [[grp.series.chain-conditions]].\n\n**[[tech.argue-one-prime-at-a-time]]: split into $p$-parts and reassemble.** Exercise 15, (iii) implies (i). Where else: [[grp.abelian.primary-decomposition]]; [[grp.nilpotent.finite-characterisation]].\n\nExercises 2, 6, 7 and 14 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What this lesson uses.** Normal subgroups and normal closures ([[grp.cosets.normal-subgroup]], [[grp.cosets.normal-closure]]), images and preimages under homomorphisms ([[grp.homs.homomorphism]]), and for the coprime-index theorem quotient groups ([[grp.cosets.quotient-group]]), Lagrange's theorem ([[grp.cosets.lagrange]]), the multiplicativity of the index ([[grp.cosets.index-multiplicative]]), the product formula ([[grp.cosets.product-formula]]), the second isomorphism theorem ([[grp.homs.second-isomorphism]]) and characteristic subgroups ([[grp.homs.characteristic-subgroup]]). Exercise 8(a) uses the correspondence between subgroups of $G/N$ and subgroups of $G$ containing $N$ ([[grp.homs.correspondence]]); Exercises 10, 11 and 15 use that normalisers grow in $p$-groups and the Sylow theorems, cited where they are used.\n- **What it contrasts with.** Normality is not transitive (the pair, and Exercise 2); subnormality is. A subnormal subgroup of a finite group is normal as soon as its order is coprime to its index, or its index is prime (Exercise 6), but not when its index is only a prime power.\n- **What uses it.** Every later lesson of the cluster: a composition series ([[grp.series.composition-series]]) is a subnormal series with simple factors, and a chief series ([[grp.series.chief-series]]) is a normal series without repetition that has no proper refinement (in the sense defined here) which is again a normal series. Refinement and equivalence, defined here, are the language of [[grp.series.schreier-refinement]] and [[grp.series.jordan-holder]]. The chain conditions on subnormal subgroups appear in [[grp.series.chain-conditions]].\n- **What it illuminates.** In a finite nilpotent group every subgroup is subnormal, and conversely (Exercise 15); this is one of the descriptions collected in [[grp.nilpotent.finite-characterisation]], and the climb by normalisers of Exercise 10 is [[grp.nilpotent.normaliser-condition]].\n- **The same idea.** The proof of the closure theorem intersects a chain with a subgroup and pushes it through a surjection term by term, as [[grp.solvable.closure-properties]] does with the derived series.\n- **Intersections.** The intersection of two subnormal subgroups is subnormal in any group, and so is the intersection of finitely many (part 3 of the closure theorem, proved above). An intersection of infinitely many subnormal subgroups need not be subnormal; Exercise 13 gives a witness in the infinite dihedral group and proves that none exists in a finite group.\n- **Joins: stated, not proved.** The subgroup generated by two subnormal subgroups is subnormal in every finite group, a theorem of Wielandt that is deeper and is not proved in this cluster; in infinite groups it can fail.\n\n## Check record\n\n### First attack\n\n**Attack.** On 4 December 2026 one attacker, a fresh agent given only this file and its script, re-derived every proof and solution, recomputed the counts (thirty subgroups of $S_4$, ten of $A_4$, sixteen of $D_6$ with exactly the seven normal ones subnormal) and ran the script. It raised 10 objections: 0 errors, 1 gap, 4 unclear, 5 nits. It found every statement, proof and stated answer correct. All 10 objections were accepted. None is open and no unit is disputed.\n\n**The objections, and what was done about each.**\n\n1. Connections section, unclear. \"Stated, not proved\" listed the intersection of two subnormal subgroups and the failure for infinitely many, both of which the lesson proves (part 3 of the closure theorem; Exercise 13). Fixed: those two facts now sit in their own bullet, with where they are proved, and only Wielandt's theorem on joins, and its failure in infinite groups, remains under \"Stated, not proved\".\n2. [[grp.series.refinement]], unclear. The indices $j_0 \\le j_1 \\le \\cdots$ let a \"refinement\" drop a repeated term, against \"inserting further subgroups\" and against counting factors with multiplicity. Fixed: the indices are now strictly increasing, so the original series is a subsequence of the refinement term by term with multiplicity; the definition says that an inserted term may equal one already there, and why the refinement theorem needs this.\n3. [[x.grp.series.subnormal-series.05]], gap. (a) applied Exercise 1 to all three double-transposition subgroups and all four subgroups of order $3$, though it treats one of each; (b) did not show the order-$2$ subgroups are not normal in $A_4$, nor that its list of subgroups of $A_4$ is complete; (c) did not state the defects. Fixed: (a) now passes from Exercise 1 to the conjugates by cycle type and part 4 of the closure theorem; (b) lists the ten subgroups of $A_4$ with a reason for each order, shows the order-$2$ subgroups are not normal, and moves the order-$3$ case to all four subgroups by conjugation in $S_4$; (c) states the defects and cites the subgroup list. The script now asserts the subgroup counts by order for $S_4$, $A_4$ and $D_6$, the two conjugacy classes of subgroups used in (a), the non-normality and defects in (b), and the defects in (c).\n4. [[x.grp.series.subnormal-series.10]], unclear. \"Is the bound attained?\" was ambiguous: for $m = 0$ and $n \\ge 2$ it never is, and the solution treated only $m = 1$. Fixed: the question is split into (b), showing the bound fails for $m = 0$, and (c), asking for $p = 2$ and each $n \\ge 2$ for a subgroup of order $2$ of defect $n - 1$. The solution answers both and adds that the bound is attained for $m = n - 1$, $m = n$, and, for $p = 2$, every $m \\ge 1$, with a proof. The script asserts these for $D_{2^k}$ with $k \\le 5$, and the bound itself for every subgroup of $D_4$, $D_8$, $D_{16}$ and $Q_8$; the unit is now marked `script`.\n5. [[grp.series.normal-closure-series.proof-induct-on-defect]], unclear. Filed as a proof of the theorem, it proves only the forward half of statement 4. Fixed: the heading and an opening sentence now say exactly what it proves and what it leaves to Proof A, and the comparison paragraph says the same.\n6. [[x.grp.series.subnormal-series.13]], nit. \"Show that no finite group has such a chain\" told the reader the witness must be infinite. Fixed: that sentence is now part (b), \"Can $G$ in (a) be finite? Prove your answer.\"\n7. [[x.grp.series.subnormal-series.15]], nit. Step 1 asserted that the order of $h_l$ divides $n$ without a warrant. Fixed: the solution now derives $h_l^n = e$ from $h^n = h_1^n \\cdots h_k^n = e$ and the uniqueness of the decomposition in an internal direct product.\n8. [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]], nit. The comparison said Exercise 11 reaches \"a subnormal $p$-subgroup lies in the largest normal $p$-subgroup\", but Exercise 11(b) gives containment in every Sylow $p$-subgroup. Fixed: the paragraph now proves that the intersection of the Sylow $p$-subgroups is $O_p(G)$, which closes the gap.\n9. [[grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order]], nit. \"Induction on the defect\" did not fit a step that produces a chain of length $d - 1$, which need not be a shortest one. Fixed: the induction is now on the length of a chain, stated as such, as in Exercise 9.\n10. [[x.grp.series.subnormal-series.08]], nit. Marked `script`, but nothing checked (a). Answered and strengthened: the one concrete claim of the unit is the witness in (b), which the script asserts; (a) and (c) are general statements. The script now also asserts instances of (a) (for every subnormal $H$ and normal $N$ in six groups, $HN$ is subnormal with defect at most that of $H$), alongside its instances of (c). The mark `script` is kept on the strength of (b).\n\n**Changed after the attack.** The text of these units changed: [[grp.series.refinement]], [[grp.series.normal-closure-series.proof-induct-on-defect]], [[grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order]], [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]], and Exercises 5, 10, 13 and 15; so did the Connections section, one sentence of \"Techniques in this lesson\" (on the induction in the coprime-index proofs), and the script's checks of Exercises 5, 8 and 10. The second attack, below, examined this changed text.\n\n### Second attack\n\n**Attack.** On 4 December 2026 a second attacker, a fresh agent of the session's own model given only this file and its script, examined every unit changed after the first attack and the Connections section, and confirmed that each of the ten fixes above resolves its objection. It found [[grp.series.refinement]], [[grp.series.normal-closure-series.proof-induct-on-defect]], both proofs of the coprime-index theorem and Exercises 5, 8, 10, 13 and 15 sound apart from the points below. It raised 5 new objections: 0 errors, 0 gaps, 1 unclear, 4 nits. All 5 were accepted and fixed. None is open and no unit is disputed.\n\n**The objections, and what was done about each.**\n\n1. Connections section, unclear (close to an error). \"A chief series is a normal series that cannot be refined by normal subgroups of $G$\" is false under this lesson's definition of refinement, which lets an inserted term repeat an existing one, so every series has a refinement; and a chief series must also be without repetition (else $G \\ge G \\ge 1$ would qualify for simple $G$). Fixed: it now reads \"a normal series without repetition that has no proper refinement (in the sense defined here) which is again a normal series\", using the definition of a proper refinement in [[grp.series.refinement]].\n2. [[x.grp.series.subnormal-series.10]], nit. Part (c), and the proof in \"What else is true\", relied on the lemma of Exercise 12, which comes later and at a higher level; not circular, but out of order. Fixed: (c) now states and proves the lemma (the conjugates of $s$ in $\\langle r^a, s \\rangle$ are the $r^{2aj}s$, which generate $\\langle r^{2a}, s \\rangle$) and derives the normal closure series of $\\langle s \\rangle$ in $D_{2^k}$ from it, noting that this is the case $n = 2^k$ of Exercise 12; \"What else is true\" now cites the lemma in (c). The script's checks of (c) are unchanged and still cover every concrete claim.\n3. Connections section, nit. The bullet headed \"Intersections and joins\" spoke only of intersections. Fixed: it is now headed \"Intersections\", and the bullet on Wielandt's theorem is headed \"Joins: stated, not proved\".\n4. Connections section, nit. \"What this lesson uses\" omitted quotient groups, the multiplicativity of the index and the product formula, all used in the coprime-index proofs, and Exercise 8(a) cited [[grp.homs.correspondence]], which was neither in that list nor in `assumes`. Fixed: the list now names all of these, with the correspondence for Exercise 8(a) and the $p$-group and Sylow results for Exercises 10, 11 and 15; [[grp.homs.correspondence]] is added to `assumes` with its reason.\n5. [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]], nit. That the intersection of the Sylow $p$-subgroups is normal needs only that a conjugate of a Sylow $p$-subgroup is again one; the conjugacy theorem is needed only to put $O_p(G)$ inside every Sylow $p$-subgroup. Fixed: the comparison now gives the order argument for normality and cites [[grp.sylow.conjugacy]] only for the other direction.\n\n**Changed after the second attack.** The text of [[x.grp.series.subnormal-series.10]] (part (c) and \"What else is true\"), of the comparison paragraph after [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]], of the Connections section and of `assumes` changed. This was the last round of attack: these changes have not been examined by a further attacker.\n\n**Script.** `checks/subnormal_series.py` builds the groups $S_3$, $S_4$, $A_4$, $S_5$, $A_5$, $D_n$ for $n \\le 32$, $Q_8$ and $D_4 \\times C_3$ by hand and asserts:\n\n- the pair: the normal closures in $D_4$ and $S_3$, the chain $\\langle s \\rangle \\trianglelefteq V \\trianglelefteq D_4$ and that $\\langle s \\rangle$ is not normal in $D_4$;\n- the examples: the series of $S_4$ and its factors, the equivalent and non-equivalent series of $C_6$, $V_4$ and $D_4$, the ten subgroups of $D_4$ with six normal and four of defect $2$, and the Sylow $2$-subgroup of $D_6$ that is not subnormal;\n- the witnesses to the five false statements, including the defect of $\\langle s \\rangle$ in $D_4$, $D_8$ and $D_{16}$ ($2$, $3$, $4$);\n- the answers to Exercises 1, 2 (the witness), 4, 5 (with the subgroup counts by order of $S_4$, $A_4$ and $D_6$), 8(b), 10(b) and 10(c) (for $D_{2^k}$, $k \\le 5$, including the defects of $\\langle r^{2^j}, s \\rangle$), 12 (for every $n \\le 32$) and 14 (the normal closures of all cyclic subgroups of $S_5$ and $A_5$).\n\nIt also asserts instances of the three theorems, which do not earn the mark `script`: for every subgroup of $S_3$, $S_4$, $A_4$, $D_4$, $D_6$, $D_8$, $D_{16}$ and $Q_8$, the defect read from the normal closure series equals the least length of a chain found by search over all subgroups; intersections of subnormal subgroups in six of these groups are subnormal within the stated defect bounds; every subnormal subgroup of coprime order and index in them is normal; Exercise 8(a), that $HN$ is subnormal with defect at most that of $H$, and the inequality $[G:H] \\ge 2^d$ of Exercise 8(c); the bound of Exercise 10(a) for every subgroup of $D_4$, $D_8$, $D_{16}$ and $Q_8$; and, for Exercise 15, that every subgroup of $D_4 \\times C_3$ is subnormal and is the product of its $2$-part and its $3$-part."
+    }
+  ],
+  "units": [
+    "grp.series.pair-reflection-in-d4-and-transposition-in-s3",
+    "grp.series.subnormal-subgroup",
+    "grp.series.refinement",
+    "grp.series.subnormal-closure-properties",
+    "grp.series.normal-closure-series",
+    "grp.series.subnormal-coprime-index-normal",
+    "grp.series.subnormal-closure-properties.proof-intersect-and-project",
+    "grp.series.normal-closure-series.proof-descend-at-least-as-fast",
+    "grp.series.normal-closure-series.proof-induct-on-defect",
+    "grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order",
+    "grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup",
+    "grp.series.eg-series-of-s4",
+    "grp.series.eg-equivalent-series",
+    "grp.series.eg-subnormal-subgroups-of-d4",
+    "grp.series.eg-subnormal-sylow",
+    "grp.series.false-every-subgroup-subnormal",
+    "grp.series.false-subnormal-defect-at-most-two",
+    "grp.series.false-image-of-subnormal-is-subnormal",
+    "grp.series.false-coprime-normal-without-subnormal",
+    "grp.series.false-subnormal-prime-power-index-normal",
+    "x.grp.series.subnormal-series.01",
+    "x.grp.series.subnormal-series.02",
+    "x.grp.series.subnormal-series.03",
+    "x.grp.series.subnormal-series.04",
+    "x.grp.series.subnormal-series.05",
+    "x.grp.series.subnormal-series.06",
+    "x.grp.series.subnormal-series.07",
+    "x.grp.series.subnormal-series.08",
+    "x.grp.series.subnormal-series.09",
+    "x.grp.series.subnormal-series.10",
+    "x.grp.series.subnormal-series.11",
+    "x.grp.series.subnormal-series.12",
+    "x.grp.series.subnormal-series.13",
+    "x.grp.series.subnormal-series.14",
+    "x.grp.series.subnormal-series.15"
+  ]
+}

@@ -1,0 +1,14 @@
+id: tech.count-fixed-points-mod-p.false-only-itself-is-fixed.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = D_4$, $p = 2$, $Q = \langle s \rangle$. Its conjugates are $\langle s \rangle$ and $\langle r^2 s \rangle$, since $r s r^{-1} = r^2 s$; there are $2$ of them, and $2 \not\equiv 1 \pmod 2$. No group of order less than $8$ gives a witness: those groups are abelian, where every subgroup is its only conjugate, except $S_3$, whose subgroups of order $2$ are Sylow subgroups (three conjugates) and whose subgroup of order $3$ is normal.
+
+  *The step that breaks.* The congruence itself holds: $Q$ acting on the two conjugates fixes both, because $r^2$ is central and so $s$ commutes with $r^2 s$; and $2 \equiv 2$. What fails is the identification of the fixed points. In Problem 2 a fixed $Q'$ forced $Q Q'$ to be a $p$-subgroup containing $Q'$, and maximality of the order of $Q'$ gave $Q Q' = Q'$. Here $Q Q' = \lbrace e, s, r^2 s, r^2 \rbrace$ has order $4$, and nothing forbids it. The count was right; the list of fixed points was wrong.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 203
+  last: 211
+refutes: tech.count-fixed-points-mod-p.false-only-itself-is-fixed
+references: []

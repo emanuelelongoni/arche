@@ -1,0 +1,15 @@
+id: grp.actions.false-conjugate-in-group-conjugate-in-subgroup.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $G = S_3$ and $H = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, normal of index $2$. The $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$ are conjugate in $S_3$, by $(1\,2)$, but $A_3$ is abelian, so its classes have one element each.
+
+  *Where the argument fails.* Conjugation by $g = hc$ with $c \in C_G(x)$ can be replaced by conjugation by $h$, but only when the coset of $g$ contains an element of $C_G(x)$. Here $C_{S_3}((1\,2\,3)) = A_3$ meets no coset but $A_3$ itself, which is case (b) of [[grp.actions.class-in-normal-subgroup-of-prime-index]].
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 482
+  last: 490
+refutes: grp.actions.false-conjugate-in-group-conjugate-in-subgroup
+references:
+- grp.actions.class-in-normal-subgroup-of-prime-index

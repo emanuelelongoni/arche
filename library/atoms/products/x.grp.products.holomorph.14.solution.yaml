@@ -1,0 +1,49 @@
+id: x.grp.products.holomorph.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $G = C_2^3$, of order $8$; $\operatorname{Hol}(G) = AGL_3(\mathbb{F}_2)$ has order $1344$.
+
+  $\operatorname{Hol}(G)$ has the normal subgroup $\widehat{G} \cong G$ with quotient isomorphic to $\operatorname{Aut}(G)$, and it contains a copy $\widehat{A}$ of $\operatorname{Aut}(G)$. Subgroups and quotients of solvable groups are solvable, and a group with a solvable normal subgroup and solvable quotient is solvable ([[grp.solvable.closure-properties]]). So $\operatorname{Hol}(G)$ is solvable if and only if both $G$ and $\operatorname{Aut}(G)$ are.
+
+  *Orders up to $7$.* The groups are the cyclic groups $C_1, \dots, C_7$, the four-group $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]). All are solvable: they are abelian, or $S_3$, which has the abelian normal subgroup $A_3$ with abelian quotient. Their automorphism groups are solvable too: $\operatorname{Aut}(C_n)$ is abelian ([[grp.homs.aut-of-cyclic]]), and $\operatorname{Aut}(V_4) \cong S_3 \cong \operatorname{Aut}(S_3)$ ([[grp.homs.aut-of-v4]], [[grp.homs.aut-of-s3]]). So every group of order at most $7$ has a solvable holomorph.
+
+  *Order $8$.* $\operatorname{Aut}(C_2^3) \cong GL_3(\mathbb{F}_2)$ ([[grp.products.aut-of-elementary-abelian]]), of order $7 \cdot 6 \cdot 4 = 168$. This group is simple and not abelian ([[grp.zoo.psl2-f7-classes-and-simplicity]], with the identification [[grp.linear.psl2-f7-is-gl3-f2]]), so it is not solvable. Hence $\operatorname{Hol}(C_2^3)$, which contains a copy of it, is not solvable.
+
+  $C_2^3$ is the only group of order $8$ with this property: the automorphism groups of $C_8$, $C_4 \times C_2$, $D_4$ and $Q_8$ are $V_4$, $D_4$, $D_4$ and $S_4$ ([[grp.products.eg-aut-of-c4-times-c2]], [[grp.zoo.d4-automorphisms]], [[grp.zoo.q8-automorphisms]]), all solvable.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 1078
+  last: 1099
+solves: x.grp.products.holomorph.14
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.search-the-small-groups-first]]; the reduction to $G$ and $\operatorname{Aut}(G)$
+    is [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]; the reduction to $G$ and $\operatorname{Aut}(G)$
+    is [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.classification.order-up-to-7
+- grp.homs.aut-of-cyclic
+- grp.homs.aut-of-s3
+- grp.homs.aut-of-v4
+- grp.linear.psl2-f7-is-gl3-f2
+- grp.products.aut-of-elementary-abelian
+- grp.products.eg-aut-of-c4-times-c2
+- grp.solvable.closure-properties
+- grp.solvable.sn-not-solvable
+- grp.sylow.no-simple-below-60
+- grp.zoo.d4-automorphisms
+- grp.zoo.psl2-f7-classes-and-simplicity
+- grp.zoo.q8-automorphisms
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]; the reduction to $G$ and $\operatorname{Aut}(G)$ is [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The smallest non-solvable group, $A_5$ of order $60$, is found by the same kind of search in [[grp.sylow.no-simple-below-60]];
+    the symmetric groups $S_n$ with $n \ge 5$ fail to be solvable for the same reason, a non-abelian simple
+    subgroup ([[grp.solvable.sn-not-solvable]]).

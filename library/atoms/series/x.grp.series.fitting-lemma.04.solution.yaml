@@ -1,0 +1,36 @@
+id: x.grp.series.fitting-lemma.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (i) implies (ii): $\alpha$ is surjective, so this is the last sentence of part 3 of [[grp.series.normal-endomorphism-properties]].
+
+  (ii) implies (i): by part 3 of the same theorem, $\alpha$ is normal as soon as $g^{-1}\alpha(g)$ commutes with every element of $\operatorname{im} \alpha$, and a central element commutes with everything.
+
+  (ii) and (iii) say the same: $g^{-1}\alpha(g) \in Z(G)$ if and only if $\alpha(g) \in g Z(G)$, if and only if the cosets $\alpha(g) Z(G)$ and $g Z(G)$ are equal.
+
+  Now assume (ii) and put $z(g) = g^{-1}\alpha(g)$. For $g, h \in G$,
+
+  $$z(gh) = h^{-1} g^{-1} \alpha(g)\, \alpha(h) = h^{-1}\, z(g)\, \alpha(h) = z(g)\, h^{-1} \alpha(h) = z(g)\, z(h) ,$$
+
+  where the third step moves the central element $z(g)$ past $h^{-1}$. So $z$ is a homomorphism into $Z(G)$, and $\alpha(g) = g\, z(g) = (\mathrm{id} + z)(g)$; the sum is defined because the image of $z$ is central.
+
+  A remark on (i). By form (a) of the definition, (i) says that $\alpha$ commutes with every inner automorphism of $G$. So the normal automorphisms of $G$ are the elements of $\operatorname{Aut}(G)$ that centralise the subgroup $\operatorname{Inn}(G)$. They are called central automorphisms ([[grp.series.central-automorphism]]).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 703
+  last: 734
+solves: x.grp.series.fitting-lemma.04
+techniques: []
+references:
+- grp.homs.inner-automorphisms
+- grp.series.central-automorphism
+- grp.series.eg-central-homomorphism-added-to-the-identity
+- grp.series.normal-endomorphism-properties
+annotations:
+  technique_note:
+  - None from the registry. The equivalences apply part 3 of the theorem on properties, and the last part
+    is a direct computation using that $z(g)$ is central.
+  related_uses:
+  - '[[grp.series.eg-central-homomorphism-added-to-the-identity]] is the converse construction; [[grp.series.central-automorphism]];
+    [[grp.homs.inner-automorphisms]].'

@@ -1,0 +1,18 @@
+id: grp.homs.complement-copies-quotient
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Corollary (a subgroup that meets $K$ only in $e$ is a copy of its image).** Let $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$.
+
+  1. Every element of $HK$ can be written as $hk$ with $h \in H$ and $k \in K$ in exactly one way.
+  2. Each coset of $K$ contained in $HK$ contains exactly one element of $H$, and the map $\psi : HK/K \to H$ sending each such coset to its element of $H$ (on representatives, $\psi(hkK) = h$) is an isomorphism. So $HK/K \cong H$.
+  3. If moreover $HK = G$, then $G/K \cong H$.
+
+  The hypothesis $H \cap K = \lbrace e \rbrace$ cannot be dropped: [[grp.homs.false-hn-over-n-is-h]].
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 161
+  last: 169
+references:
+- grp.homs.false-hn-over-n-is-h

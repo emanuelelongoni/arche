@@ -1,0 +1,20 @@
+id: grp.foundations.subgroup-lattice-of-cyclic
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the lattice of subgroups of a finite cyclic group).** Let $G = \langle g \rangle$ with $g$ of finite order $n$. For $d \in D(n)$ write $G_d$ for the subgroup of order $d$.
+
+  1. For all integers $a, b$: $\langle g^a \rangle \subseteq \langle g^b \rangle$ if and only if $\gcd(n, b)$ divides $\gcd(n, a)$.
+  2. For subgroups $A, B$ of $G$: $A \subseteq B$ if and only if $|A|$ divides $|B|$.
+  3. *Indexing by order.* $d \mapsto G_d$ is an order isomorphism from $D(n)$ onto $\operatorname{Sub}(G)$ ordered by inclusion. *Indexing by exponent.* $c \mapsto \langle g^c \rangle$ is an order isomorphism from $D(n)$ onto $\operatorname{Sub}(G)$ ordered by reverse inclusion; it is $c \mapsto G_{n/c}$. So the subgroup lattice of $G$ has the shape of the divisors of $n$.
+  4. For subgroups $A, B$: $|A \cap B| = \gcd(|A|, |B|)$ and $|A \vee B| = \operatorname{lcm}(|A|, |B|)$. In exponents: for $a, b \in D(n)$,
+  $$\langle g^a \rangle \cap \langle g^b \rangle = \langle g^{\operatorname{lcm}(a, b)} \rangle, \qquad \langle g^a \rangle \vee \langle g^b \rangle = \langle g^{\gcd(a, b)} \rangle .$$
+  For arbitrary integers $a, b$ first replace them by $\gcd(n, a)$ and $\gcd(n, b)$, as part 1 allows.
+
+  The two indexings run in opposite directions, and confusing them is the commonest slip: a larger exponent gives a smaller subgroup, a larger order a larger one.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 151
+  last: 162
+references: []

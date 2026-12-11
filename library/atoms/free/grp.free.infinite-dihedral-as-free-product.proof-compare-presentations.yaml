@@ -1,0 +1,49 @@
+id: grp.free.infinite-dihedral-as-free-product.proof-compare-presentations
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on $C_2 \ast C_2$: compare presentations.**
+
+  *Idea.* $C_2$ is $\langle s \mid s^2 \rangle$. Putting two presentations side by side presents the free product, and $\langle s, t \mid s^2, t^2 \rangle$ is already known to be $D_\infty$.
+
+  *Statement 1.* By [[grp.free.cyclic-and-abelian-presentations]], statement 1, $\langle s \mid s^2 \rangle \cong C_2$ by $\bar s \mapsto s$, and the same for $t$. By [[grp.free.free-product-presentation]] and the remark on isomorphic factors in its proof, $Q = \langle s, t \mid s^2, t^2 \rangle$ with the homomorphisms $C_2 \to Q$, $s \mapsto \bar s$ and $t \mapsto \bar t$, is a free product of the two copies of $C_2$. By [[grp.free.infinite-dihedral-presentation]], statement 1, there is an isomorphism $\psi \colon Q \to D_\infty$ with $\bar s \mapsto \rho_0$, $\bar t \mapsto \rho_1$. Composing the canonical maps of $Q$ with $\psi$ shows that $D_\infty$ with $s \mapsto \rho_0$, $t \mapsto \rho_1$ is a free product of the two copies of $C_2$ (it has the universal property because $Q$ does and $\psi$ is an isomorphism). By statement 5 of [[grp.free.free-product-normal-form]], the induced homomorphism $P \to D_\infty$ is bijective.
+
+  *Statement 2.* The only non-identity letters are $s$ (of the first factor) and $t$ (of the second), so a reduced sequence is a word in $s$ and $t$ in which neighbours differ. By statement 4 of [[grp.free.torsion-in-free-products]], $st$ has infinite order. The homomorphisms $C_2 \to C_2$ that are the identity on each copy (sending $s$ and $t$ to the generator) induce a homomorphism $\varepsilon \colon P \to C_2$, which sends a reduced sequence to the generator raised to its length; so $\ker \varepsilon$ is the set of elements of even length, a normal subgroup, of index $2$ because $\varepsilon$ is onto ([[grp.homs.first-isomorphism]]). An alternating word of even length $2k \ge 2$ is $(st)^k$ if it begins with $s$ and $(ts)^k$ if it begins with $t$, and $ts = t^{-1} s^{-1} = (st)^{-1}$. So $\ker \varepsilon = \langle st \rangle$. Also $s \cdot (st) \cdot s^{-1} = s\,s\,t\,s = ts = (st)^{-1}$. An alternating word of odd length $2k + 1$ reads the same backwards (its first and last letters are equal, and so on inwards), so it is $v\, x\, v^{-1}$ with $x$ its middle letter and $v$ its first $k$ letters, because the formal inverse of $v$ is $v$ reversed. It is a conjugate of $x$, so it has order $2$. An element of even length is a power of $st$, of infinite order or equal to $e$. So the elements of order $2$ are exactly those of odd length. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 411
+  last: 422
+cited_uses:
+- atom: grp.free.cyclic-and-abelian-presentations
+  citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+- atom: grp.free.free-product-presentation
+  citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+- atom: grp.free.infinite-dihedral-presentation
+  citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+- atom: grp.free.torsion-in-free-products
+  citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.free.infinite-dihedral-as-free-product
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.free-product-normal-form
+- grp.free.free-product-presentation
+- grp.free.infinite-dihedral-presentation
+- grp.free.torsion-in-free-products
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
+    [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - 'Direct: three known isomorphisms composed.'

@@ -1,0 +1,20 @@
+id: grp.homs.isomorphism-invariants
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (what an isomorphism preserves).** Let $f \colon G \to H$ be an isomorphism.
+
+  1. $G$ and $H$ have the same number of elements.
+  2. For every $a \in G$, the elements $a$ and $f(a)$ have the same order: both infinite, or both finite and equal. So for each $n \ge 1$, $f$ maps the set of elements of order $n$ in $G$ bijectively onto the set of elements of order $n$ in $H$.
+  3. $G$ is abelian if and only if $H$ is; $G$ is cyclic if and only if $H$ is, and if $G = \langle a \rangle$ then $H = \langle f(a) \rangle$.
+  4. $f(Z(G)) = Z(H)$.
+  5. For every subgroup $L \le G$, the image $f(L)$ is a subgroup of $H$ with the same number of elements, $[H : f(L)] = [G : L]$, and $f(L)$ is normal in $H$ if and only if $L$ is normal in $G$. The rule $L \mapsto f(L)$ is a bijection from the subgroups of $G$ to the subgroups of $H$; so $G$ and $H$ have the same number of subgroups of each order.
+  6. $f$ maps the set of squares $\lbrace g^2 : g \in G \rbrace$ onto the set of squares $\lbrace h^2 : h \in H \rbrace$.
+
+  Each of these is used in the same way: to show that two groups are *not* isomorphic, find one of these features on which they differ.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 158
+  last: 169
+references: []

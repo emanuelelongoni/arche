@@ -1,0 +1,34 @@
+id: x.grp.foundations.subgroup-lattice.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Each member of the chain misses some element, but different members may miss different elements, and the union can miss nothing. In $(\mathbb{Q}, +)$ let $Q_n = \lbrace k / n! : k \in \mathbb{Z} \rbrace$. Each $Q_n$ is a proper subgroup ($1/(n+1)! \notin Q_n$, since $1/(n+1)! = k/n!$ would give $k = 1/(n+1)$), and $Q_n \subseteq Q_{n+1}$ because $k/n! = k(n+1)/(n+1)!$. The union is $\mathbb{Q}$, since $a/b = a (b!/b) / b!$ for $b \ge 1$. So the union of this chain of members of $\mathcal{P}$ is not in $\mathcal{P}$. The conclusion fails for $\mathbb{Q}$, which has no maximal subgroup ([[grp.foundations.q-no-maximal-subgroup]]). Steps (1), (2), (3), (5) and (6) are correct: (3) is [[grp.foundations.union-of-chain]], and (5) and (6) are a correct use of Zorn's lemma once (4) holds.
+
+  When $G$ is finitely generated, step (4) can be repaired: if $U = G$, the finitely many generators lie in one member of the chain, which is then $G$. That is Proof A of [[grp.foundations.finitely-generated-has-maximal]].
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 803
+  last: 827
+solves: x.grp.foundations.subgroup-lattice.10
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.foundations.false-every-group-has-maximal-subgroup
+- grp.foundations.finitely-generated-has-maximal
+- grp.foundations.q-no-maximal-subgroup
+- grp.foundations.union-of-chain
+- grp.nilpotent.frattini-subgroup
+- tech.take-a-maximal-object-by-zorn
+- tech.test-against-infinite-groups
+- x.grp.foundations.subgroups.17
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - '[[grp.foundations.false-every-group-has-maximal-subgroup]]; the chain $Q_n$ is [[x.grp.foundations.subgroups.17]];
+    the same check on unions of chains is the heart of every use of [[tech.take-a-maximal-object-by-zorn]],
+    for instance [[grp.nilpotent.frattini-subgroup]].'

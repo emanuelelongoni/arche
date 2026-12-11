@@ -1,0 +1,32 @@
+id: grp.cosets.dedekind-law.proof-chase-an-element
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of Dedekind's law: follow one element.**
+
+  *Idea.* If $x = hk$ lies in $L$, then $k = h^{-1}x$ lies in $L$ as well, because $h$ does.
+
+  *The inclusion $H(K \cap L) \subseteq HK \cap L$.* Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x \in HK$ because $k \in K$. Also $h \in L$, because $H \le L$, and $k \in L$; since $L$ is closed under products ([[grp.foundations.subgroup]]), $x \in L$.
+
+  *The inclusion $HK \cap L \subseteq H(K \cap L)$.* Let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$. Then $k = h^{-1}x$. Here $h^{-1} \in L$, because $h \in H \subseteq L$ and $L$ is closed under inverses, and $x \in L$; so $k \in L$, because $L$ is closed under products. Hence $k \in K \cap L$ and $x = hk \in H(K \cap L)$.
+
+  *The second equality.* Take inverses of all elements in the first. The inverse of a product set is the product of the inverses in the opposite order, $(ST)^{-1} = T^{-1}S^{-1}$ ([[grp.cosets.product-set]]); inversion is a bijection of $G$, so it carries an intersection of two sets to the intersection of their images; and a subgroup is its own inverse. So the inverse of $H(K \cap L)$ is $(K \cap L)H$ and the inverse of $HK \cap L$ is $KH \cap L$, and these are equal because the sets they invert are equal. $\blacksquare$
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 155
+  last: 168
+cited_uses:
+- atom: grp.cosets.product-set
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
+legacy_target: grp.cosets.dedekind-law
+references:
+- grp.cosets.product-set
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
+  packaging:
+  - 'Direct: two inclusions, then a symmetry.'

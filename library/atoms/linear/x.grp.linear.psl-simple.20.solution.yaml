@@ -1,0 +1,53 @@
+id: x.grp.linear.psl-simple.20.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  One line of development.
+
+  (a) A faithful action on $m$ points is an injective homomorphism $\varphi : G \to S_m$. The subgroup $\varphi(G) \cap A_m$ has index $1$ or $2$ in $\varphi(G)$. A subgroup of index $2$ is normal, and it would be neither trivial (as $|G| > 2$) nor everything, which a simple group does not allow. So $\varphi(G) \le A_m$, and
+
+  $$|G| \ \text{divides}\ \frac{m!}{2}.$$
+
+  Conversely, if $H$ is a subgroup of $G$ of index $m > 1$, then $G$ acts on the $m$ cosets of $H$, and the kernel of that action is a normal subgroup contained in $H$ ([[grp.actions.coset-action]]), hence trivial: the action is faithful. And a faithful action of $G \ne \lbrace e \rbrace$ on $m$ points has an orbit with more than one point, whose point stabilisers have index at most $m$. So the least number of points of a faithful action is the least index of a subgroup other than $G$.
+
+  (b) The orders are $60, 168, 360, 660$.
+
+  - $q = 5$: $4!/2 = 12$ and $5!/2 = 60$. So $m \ge 5$, against $q + 1 = 6$.
+  - $q = 7$: $168 = 2^3 \cdot 3 \cdot 7$ needs $7$ to divide $m!$, so $m \ge 7$; and $7!/2 = 2520 = 15 \cdot 168$. So $m \ge 7$, against $8$.
+  - $q = 9$: $5!/2 = 60$ and $6!/2 = 360$. So $m \ge 6$, against $10$.
+  - $q = 11$: $660 = 2^2 \cdot 3 \cdot 5 \cdot 11$ needs $m \ge 11$; and $660$ divides $11!/2$. So $m \ge 11$, against $12$.
+
+  (c) The four subgroups have indices $60/12 = 5$, $168/24 = 7$, $360/60 = 6$ and $660/60 = 11$. By (a) each gives a faithful action on that many points, so the bounds of (b) are attained: the least numbers of points are $5, 7, 6, 11$, each smaller than $q + 1$. (The orders of the four subgroups are asserted by the check script, which generates them; they are not derived by hand here.)
+
+  *A conjecture and tests.* A first guess is that the divisibility bound of (a) is always attained. For $q = 4$: order $60$, bound $5 = q + 1$, attained by the action on the line. For $q = 8$: order $504 = 2^3 \cdot 3^2 \cdot 7$, and $7!/2 = 2520 = 5 \cdot 504$, so the bound is $m \ge 7$, while the line has $9$ points. For $q = 13$: order $1092 = 2^2 \cdot 3 \cdot 7 \cdot 13$, so the bound is $m \ge 13$, while the line has $14$ points. Whether $PSL_2(\mathbb{F}_8)$ has a subgroup of index $7$ or $8$, or $PSL_2(\mathbb{F}_{13})$ one of index $13$, is not decided by divisibility, and this lesson does not decide it. The known answer, which goes back to Galois for prime $q$ and is quoted here without proof, is that the first guess is wrong: for $q = 4, 8$ and for every $q \ge 13$ the group $PSL_2(\mathbb{F}_q)$ has no subgroup other than itself of index less than $q + 1$, so among the prime powers $q \ge 4$, where the group is simple, $q = 5, 7, 9, 11$ are the only cases in which the line can be beaten. See [the minimum-degree theorem for $PSL_2(q)$](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E0BE686A1205700E61E40EA12EC652DF/S0017089599000567a.pdf#page=5).
+
+  *What else a reader might find.* The subgroup of order $12$ for $q = 5$ gives a homomorphism $PSL_2(\mathbb{F}_5) \to A_5$ that is injective between groups of order $60$: so $PSL_2(\mathbb{F}_5) \cong A_5$. In the same way $q = 9$ gives $PSL_2(\mathbb{F}_9) \cong A_6$, and $q = 7$ gives an embedding of $PSL_2(\mathbb{F}_7)$ in $A_7$. These are the starting points of the next lesson. For $SL_2(\mathbb{F}_q)$ in place of $PSL_2(\mathbb{F}_q)$ the question changes: an action of $SL_2(\mathbb{F}_q)$, $q$ odd, on the cosets of a subgroup containing $-I$ is never faithful.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 1143
+  last: 1190
+solves: x.grp.linear.psl-simple.20
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.compare-the-order-with-n-factorial]]; [[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]]; [[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.compare-the-order-with-n-factorial]]; [[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.coset-action
+- grp.actions.simple-group-embeds-in-an
+- grp.linear.psl2-f5-is-a5
+- grp.linear.psl2-f7-is-gl3-f2
+- grp.linear.psl2-f9-is-a6
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]]; [[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - '[[grp.actions.simple-group-embeds-in-an]]; [[grp.linear.psl2-f5-is-a5]] and [[grp.linear.psl2-f9-is-a6]]
+    use the subgroups of index $5$ and $6$; [[grp.linear.psl2-f7-is-gl3-f2]] explains the index $7$ by
+    the seven points of the Fano plane.'

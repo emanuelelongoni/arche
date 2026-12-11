@@ -1,0 +1,26 @@
+id: grp.order.knaster-tarski.proof-iterate-from-the-bottom.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A defines the least fixed point in one step, as the infimum
+  of a set, and needs nothing but completeness and monotonicity; it also gives statement 3. It does not
+  say how to find the fixed point. Proof B finds it by computation, the way one finds the subgroup generated
+  by a set by multiplying generators until nothing new appears, but it needs finiteness or a continuity
+  condition, and the first example above shows that without them the supremum of the $f^n(0)$ can lie
+  strictly below the least fixed point and fail to be fixed. Proof A is the one that generalises: its
+  move, taking the infimum of everything that satisfies a condition preserved by infima, is the move that
+  defines generated subgroups ([[grp.foundations.generated-subgroup]]) and the closure of a set in [[grp.order.intersection-structure]].
+  Proof B is the idea behind [[grp.order.bourbaki-witt]], where an iteration continued through limits
+  is the whole argument. The two have different ideas: A works from above, with the pre-fixed points;
+  B from below, with the iterates.'
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 328
+  last: 351
+source_proof_group:
+- grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+- grp.order.knaster-tarski.proof-iterate-from-the-bottom
+references:
+- grp.foundations.generated-subgroup
+- grp.order.bourbaki-witt
+- grp.order.intersection-structure

@@ -1,0 +1,36 @@
+id: grp.sylow.self-normalising-sylow.proof-count-the-conjugates
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the criterion for a self-normalising Sylow subgroup (count the conjugates).**
+
+  *Idea.* The index of $S$ factors as the number of its conjugates times the index of $S$ in its normaliser; the second factor is $1$ exactly when the first is as large as possible.
+
+  *Proof.* By part 3 of the counting theorem ([[grp.sylow.counting]]),
+
+  $$[G : S] = n_p(G) \cdot [N_G(S) : S], \qquad [G : S] = m .$$
+
+  Since $S \le N_G(S)$, the factor $[N_G(S) : S]$ is a positive integer, equal to $1$ exactly when $N_G(S) = S$. So $N_G(S) = S$ if and only if $n_p(G) = [G : S] = m$. The number $m$ and the number $n_p(G)$ do not depend on which Sylow $p$-subgroup $S$ is, so the condition holds for one Sylow $p$-subgroup exactly when it holds for every one.
+
+
+
+  There is one idea here and no second proof is offered. A conjugation argument also shows that $N_G(gSg^{-1}) = g N_G(S) g^{-1}$, so that one Sylow subgroup is self-normalising exactly when its conjugates are; with the conjugacy theorem that is a second route to the last sentence.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 308
+  last: 324
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.sylow.counting]] (part 3), [[grp.cosets.index-multiplicative]] (through part 3).'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]] (part 3), [[grp.cosets.index-multiplicative]] (through part 3).'
+legacy_target: grp.sylow.self-normalising-sylow
+references:
+- grp.cosets.index-multiplicative
+- grp.sylow.counting
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]] (part 3), [[grp.cosets.index-multiplicative]] (through part 3).'
+  packaging:
+  - Direct; a chain of equivalences.

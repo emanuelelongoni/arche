@@ -1,0 +1,55 @@
+id: grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the conjugacy criterion.**
+
+  *Idea.* Conjugating keeps the shape (part 3 of the relabelling theorem). Conversely, two permutations of the same shape differ only in the names of their points, and the renaming can be read off by writing one under the other.
+
+  *Conjugate implies same type.* If $\rho = \sigma\tau\sigma^{-1}$, then $\rho$ has the cycle type of $\tau$ by part 3 of [[grp.permutations.conjugation-relabels]].
+
+  *Same type implies conjugate, with the conjugator of part 2.* Suppose $\tau$ and $\rho$ have the same cycle type. Write all cycles of $\tau$, fixed points as cycles of length $1$, one after another, and call the entries in the order written $a_1, a_2, \dots, a_n$. Every point appears exactly once. Since $\rho$ has the same number of cycles of each length, its cycles, fixed points included, can be written in an order in which the $j$-th cycle of $\rho$ has the same length as the $j$-th cycle of $\tau$; call the entries $b_1, \dots, b_n$ in the order written. Again every point appears exactly once:
+
+  $$\begin{aligned} \tau &= (a_1\,\dots\,a_{k_1})(a_{k_1+1}\,\dots\,a_{k_1+k_2})\cdots \\ \rho &= (b_1\,\dots\,b_{k_1})(b_{k_1+1}\,\dots\,b_{k_1+k_2})\cdots \end{aligned}$$
+
+  So the rule $\sigma(a_i) = b_i$ for $i = 1, \dots, n$ defines a permutation $\sigma$. By [[grp.permutations.conjugation-relabels]], $\sigma\tau\sigma^{-1}$ is obtained from the upper line by replacing each $a_i$ by $\sigma(a_i) = b_i$, which gives the lower line. Cycles of length $1$ are the identity in either line, so the equality holds whether or not they are written. Hence $\sigma\tau\sigma^{-1} = \rho$.
+
+  *All conjugators (part 3).* Let $\sigma' \in S_n$. Then
+
+  $$\sigma'\tau\sigma'^{-1} = \sigma\tau\sigma^{-1} \iff \sigma^{-1}\sigma'\,\tau = \tau\,\sigma^{-1}\sigma' \iff \sigma^{-1}\sigma' \in C_{S_n}(\tau) \iff \sigma' \in \sigma\, C_{S_n}(\tau),$$
+
+  where the first step multiplies on the left by $\sigma^{-1}$ and on the right by $\sigma'$ (and back), and the last holds because $\sigma^{-1}\sigma' = c$ is the same as $\sigma' = \sigma c$. $\blacksquare$
+
+
+  Different alignments give different conjugators: rotating the entries of one cycle of $\rho$, or exchanging two cycles of $\rho$ of equal length, changes $\sigma$. Part 3 says that these changes run through one coset of the centraliser, which is how [[grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments]] counts it.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 204
+  last: 227
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-type]],
+    [[grp.cosets.centraliser]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-type]],
+    [[grp.cosets.centraliser]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-type]],
+    [[grp.cosets.centraliser]].'
+- atom: grp.permutations.cycle-type
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-type]],
+    [[grp.cosets.centraliser]].'
+legacy_target: grp.permutations.conjugacy-is-cycle-type
+references:
+- grp.cosets.centraliser
+- grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments
+- grp.permutations.conjugation-relabels
+- grp.permutations.cycle-decomposition
+- grp.permutations.cycle-type
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-type]],
+    [[grp.cosets.centraliser]].'
+  packaging:
+  - Direct, in each direction; the converse is a construction.

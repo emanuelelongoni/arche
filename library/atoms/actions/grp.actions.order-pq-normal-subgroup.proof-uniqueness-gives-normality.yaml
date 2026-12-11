@@ -1,0 +1,38 @@
+id: grp.actions.order-pq-normal-subgroup.proof-uniqueness-gives-normality
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the theorem on groups of order $pq$: uniqueness first, normality from it.**
+
+  *Idea.* Prove uniqueness first, by counting; then every conjugate of the subgroup is a subgroup of the same order, so it is the subgroup itself.
+
+  Cauchy's theorem gives a subgroup $Q$ of order $q$, and the uniqueness paragraph of Proof A shows that $Q$ is the only subgroup of order $q$; that paragraph does not use normality. For $g \in G$, the conjugate $g Q g^{-1}$ is a subgroup, and $x \mapsto g x g^{-1}$ is a bijection from $Q$ to it, so it has order $q$. By uniqueness $g Q g^{-1} = Q$ for every $g \in G$, so $Q$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+
+
+  Proof B does not use [[grp.actions.smallest-prime-index]], and it shows more: a subgroup that is the only one of its order is carried to itself by every automorphism, not only by conjugations. Proof A shows normality without uniqueness, and so would apply to any subgroup of index $p$, unique or not.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 354
+  last: 365
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.actions.order-pq-normal-subgroup
+references:
+- grp.actions.cauchy
+- grp.actions.smallest-prime-index
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, after the contradiction for uniqueness.

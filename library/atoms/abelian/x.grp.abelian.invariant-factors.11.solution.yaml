@@ -1,0 +1,35 @@
+id: x.grp.abelian.invariant-factors.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Exactly the $n = p^2 q^2 m$ with $p$, $q$ distinct primes and $m$ squarefree and prime to $pq$. The least is $n = 36$, and its four groups have invariant factors $36$; $2, 18$; $3, 12$; $6, 6$.
+
+  Write $n = p_1^{a_1} \cdots p_k^{a_k}$. By [[grp.abelian.number-of-abelian-groups]], $N(n) = P(a_1) \cdots P(a_k)$.
+
+  *No single partition number is $4$.* $P(1) = 1$, $P(2) = 2$, $P(3) = 3$, $P(4) = 5$, and $P$ never decreases: adding a part $1$ turns the partitions of $a$ into distinct partitions of $a + 1$, so $P(a + 1) \ge P(a)$. So $P(a) = 4$ for no $a$.
+
+  *So $4 = 2 \cdot 2$.* The factors $P(a_i)$ are positive integers with product $4$, none equal to $4$, so exactly two of them are $2$ and the rest are $1$. $P(a) = 2$ exactly when $a = 2$, and $P(a) = 1$ exactly when $a \le 1$. So $n = p^2 q^2 m$ for distinct primes $p$, $q$ and a squarefree $m$ prime to both.
+
+  *Minimality.* Such an $n$ is at least $p^2 q^2 \ge 2^2 \cdot 3^2 = 36$, and $36 = 2^2 \cdot 3^2$ has this form.
+
+  *The classes.* The $2$-part is $C_4$ or $C_2 \times C_2$, the $3$-part $C_9$ or $C_3 \times C_3$. Collecting: $C_4 \times C_9 \cong C_{36}$; $C_2 \times C_2 \times C_9 \cong C_2 \times C_{18}$; $C_4 \times C_3 \times C_3 \cong C_3 \times C_{12}$; $C_2 \times C_2 \times C_3 \times C_3 \cong C_6 \times C_6$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 678
+  last: 701
+solves: x.grp.abelian.invariant-factors.11
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.abelian.all-abelian-groups-of-order-n-cyclic
+- grp.abelian.number-of-abelian-groups
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The values of $N(n)$ for $n \le 32$ are tabulated in Exercise 16, and summarised there up to $100$;
+    the answer to this exercise reappears there as the least $n$ with $N(n) = 4$. The same reduction to
+    partition numbers decides [[grp.abelian.all-abelian-groups-of-order-n-cyclic]].

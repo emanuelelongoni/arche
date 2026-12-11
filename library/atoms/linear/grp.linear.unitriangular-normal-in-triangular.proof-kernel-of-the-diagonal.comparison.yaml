@@ -1,0 +1,30 @@
+id: grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** They rest on different ideas. Proof A looks at what a unitriangular
+  matrix does to the standard flag and checks that conjugation by a flag-preserving matrix keeps that
+  behaviour; Proof B finds a homomorphism to an abelian group whose kernel is $U_n(F)$ and never looks
+  at a conjugate. Proof A, in the case $n = 2$, shows what Proof B hides: how $B_2(F)$ acts on $U_2(F)$,
+  by multiplication of $x$ by $a/d$, which is the data needed to rebuild $B_2(F)$ as a semidirect product.
+  For general $n$ that data is the action of $T_n(F)$ on $U_n(F)$, which neither proof writes down: for
+  $t = \mathrm{diag}(t_1, \dots, t_n)$, multiplying by $t$ on the left scales row $i$ by $t_i$ and multiplying
+  by $t^{-1}$ on the right scales column $j$ by $t_j^{-1}$, so $(tut^{-1})_{ij} = t_i u_{ij} t_j^{-1}$.
+  Proof B shows what Proof A hides: the quotient $(F^\ast)^n$ and the complement $T_n(F)$. Each generalises
+  in its own direction. Proof B works for any subgroup that is a kernel, and over any commutative ring
+  in place of $F$. Proof A works for the stabiliser of any flag and the matrices that act as the identity
+  on its successive quotients, flags with fewer subspaces included. Proof B generalises there too, with
+  the diagonal blocks in place of the diagonal entries: reading off the diagonal blocks is a homomorphism
+  from the stabiliser of the flag to a product of general linear groups, with kernel the matrices that
+  act as the identity on the successive quotients. The target is then not abelian, which Proof B never
+  needed for normality, though it is needed to call the quotient abelian. Proof B, read for the determinant
+  in place of $\delta$, is the proof that $SL_n(F)$ is normal: the two theorems of this lesson are the
+  same idea.'
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 309
+  last: 326
+source_proof_group:
+- grp.linear.unitriangular-normal-in-triangular.proof-conjugation-formula
+- grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal
+references: []

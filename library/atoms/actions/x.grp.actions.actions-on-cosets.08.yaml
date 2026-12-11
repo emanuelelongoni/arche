@@ -1,0 +1,26 @@
+id: x.grp.actions.actions-on-cosets.08
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  **Exercise 8.** Put lines from the list in order to prove: *$G/H \cong G/K$ if and only if $H$ and $K$ are conjugate.* Two of the lines do not belong.
+
+  - **A.** For the "only if" half, let $f \colon G/H \to G/K$ be an isomorphism of actions, and write $f(H) = aK$.
+  - **B.** An isomorphism of actions does not change stabilisers, so the stabiliser of $H$ in $G/H$ equals the stabiliser of $aK$ in $G/K$.
+  - **C.** These two stabilisers are $H$ and $aKa^{-1}$, since the stabiliser of a coset $bL$ in $G/L$ is $bLb^{-1}$.
+  - **D.** So $H = aKa^{-1}$, and $H$ and $K$ are conjugate.
+  - **E.** For the "if" half, suppose $H = aKa^{-1}$, and define $f(gH) = gaK$.
+  - **F.** If $gH = g'H$ then $g'^{-1}g \in H = aKa^{-1}$, so $(g'a)^{-1}(ga) = a^{-1}g'^{-1}ga \in K$ and $gaK = g'aK$: $f$ is well defined.
+  - **G.** As $f$ is well defined, $f(x \cdot gH) = xgaK = x \cdot f(gH)$: $f$ is equivariant.
+  - **H.** The same argument with $a^{-1}$ in place of $a$, using $K = a^{-1}Ha$, gives a well-defined map $gK \mapsto ga^{-1}H$ inverse to $f$; so the equivariant map $f$ is an isomorphism.
+  - **X.** Since $G/H$ and $G/K$ have the same number of points, $H$ and $K$ have the same order, so they are isomorphic.
+  - **Y.** Since $f$ is a bijection of coset spaces, it sends the coset $H$ to the coset $K$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 752
+  last: 780
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

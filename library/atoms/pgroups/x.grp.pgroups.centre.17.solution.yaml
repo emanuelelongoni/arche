@@ -1,0 +1,45 @@
+id: x.grp.pgroups.centre.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (b) Count the set of commuting pairs by its first entry: for each $x$ there are $|C_G(x)|$ elements $y$ commuting with $x$. So the number of pairs is $\sum_{x \in G} |C_G(x)|$. By [[grp.actions.orbit-stabiliser-finite-count]], $|C_G(x)| = |G| / |\mathrm{cl}(x)|$, where $\mathrm{cl}(x)$ is the class of $x$. Summing over the elements of one class gives $|\mathrm{cl}(x)| \cdot |G| / |\mathrm{cl}(x)| = |G|$, so the total is $k(G) \cdot |G|$ and
+
+  $$\mathrm{cp}(G) = \frac{k(G)}{|G|} .$$
+
+  (a) Using the class numbers found earlier: $D_4$ and $Q_8$ have $5$ classes, so $5/8$; $D_8$ has $7$, so $7/16$; $C_2 \times D_4$ has $10$, so $10/16 = 5/8$; $H_3$ has $11$, so $11/27$; $S_3$ has $3$, so $1/2$.
+
+  (c) *Guess.* In the table, the values for $p = 2$ never exceed $5/8$, and the groups attaining it ($D_4$, $Q_8$, $C_2 \times D_4$) are those with $[G : Z(G)] = 4$; $D_8$, with $[G : Z(G)] = 8$, falls short. For $p = 3$, $H_3$ gives $11/27$. Guess: the maximum is $(p^2 + p - 1)/p^3$, attained exactly when $[G : Z(G)] = p^2$. For $p = 2$ this is $5/8$ and for $p = 3$ it is $11/27$.
+
+  *Proof.* Let $G$ be non-abelian of order $p^n$. By [[grp.pgroups.class-number-congruence]], $k(G) \le p^{n-1} + p^{n-2} - p^{n-3}$, with equality exactly when $[G : Z(G)] = p^2$. Dividing by $p^n$ gives $\mathrm{cp}(G) \le 1/p + 1/p^2 - 1/p^3 = (p^2 + p - 1)/p^3$, with the same case of equality. The value is attained for every $p$, by $H_p$.
+
+  (d) $5/8$. Let $G$ be finite and non-abelian, and $z = |Z(G)|$. The index $[G : Z(G)]$ is not $1$ and is not a prime (Proof A of [[grp.pgroups.centre-index-at-least-p-squared]]), so it is at least $4$ and $z \le |G|/4$. Every non-central class has at least $2$ elements. So $k(G) \le z + (|G| - z)/2 = |G|/2 + z/2 \le |G|/2 + |G|/8$, and $\mathrm{cp}(G) \le 5/8$, attained by $D_4$.
+
+  *What else a reader might find.* For $p$ odd the bound $(p^2 + p - 1)/p^3$ is much smaller than $5/8$. The proof of (d) adapts to every non-abelian group of odd order: there every non-central class has at least $3$ elements, being an odd divisor of $|G|$ greater than $1$, and $[G : Z(G)]$ is an odd number that is neither $1$ nor a prime, so at least $9$; that gives $\mathrm{cp}(G) \le 1/3 + (2/3)(1/9) = 11/27$. So a non-abelian group with $\mathrm{cp}(G) > 11/27$ has even order. The proof of (d) shows that equality $\mathrm{cp}(G) = 5/8$ needs $[G : Z(G)] = 4$, so $G/Z(G)$ is $V_4$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 729
+  last: 759
+solves: x.grp.pgroups.centre.17
+techniques:
+- atom: tech.class-equation
+  citation: '[[tech.count-two-ways]], [[tech.tabulate-and-guess]], [[tech.class-equation]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]], [[tech.tabulate-and-guess]], [[tech.class-equation]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.count-two-ways]], [[tech.tabulate-and-guess]], [[tech.class-equation]].'
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbit-stabiliser-finite-count
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.class-number-congruence
+- tech.class-equation
+- tech.count-two-ways
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]], [[tech.tabulate-and-guess]], [[tech.class-equation]].'
+  related_uses:
+  - 'Counting commuting pairs is the case of [[grp.actions.orbit-counting]] for the action by conjugation:
+    the number of orbits is the average number of fixed points. Bounding a class number by giving every
+    non-central class its least possible size is the proof of [[grp.pgroups.class-number-congruence]].'

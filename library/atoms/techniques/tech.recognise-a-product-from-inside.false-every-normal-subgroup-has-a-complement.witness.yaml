@@ -1,0 +1,22 @@
+id: tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  The smallest is $G = C_4 = \langle c \rangle$ with $N = \langle c^2 \rangle$. A complement would have order $2$, but the only element of order $2$ in $C_4$ is $c^2$, so the only subgroup of order $2$ is $N$ itself. No group of smaller order is a witness: in a group of order at most $3$ the only subgroups are $\lbrace e \rbrace$ and $G$, and each is a complement of the other.
+
+  A sharper witness is $Q_8$. Every subgroup of $Q_8$ is normal, there are subgroups of each order $1, 2, 4, 8$, and still no proper non-trivial subgroup has a complement: every subgroup other than $\lbrace 1 \rbrace$ contains $-1$, because it contains some $x \ne 1$, and either $x = -1$ or $x$ is one of $\pm i, \pm j, \pm k$, whose square is $-1$. For $N = \langle i \rangle$ a subgroup of the complementary order $2$ exists, namely $\lbrace \pm 1 \rbrace$, and it lies inside $N$.
+
+  *The weaker reading.* Neither witness is isomorphic to any semidirect product of $N$ by $G/N$. For $C_4$: the only automorphism of $C_2$ is the identity, so the only semidirect product $C_2 \rtimes C_2$ is $C_2 \times C_2$, in which every element has order at most $2$, while $C_4$ has an element of order $4$. For $Q_8$ and $N = \langle i \rangle$ (and likewise $\langle j \rangle$, $\langle k \rangle$): $G/N$ has order $2$, and $\operatorname{Aut}(C_4)$ consists of the identity and inversion ([[grp.homs.aut-of-cyclic]]), so $C_4 \rtimes C_2$ is $C_4 \times C_2$, which is abelian, or $D_4$, which has five elements of order $2$; $Q_8$ is not abelian and has only one element of order $2$. For $N = \langle -1 \rangle$: $G/N$ has order $4$ and the square of every element of $Q_8$ lies in $N$, so $G/N \cong V_4$; as $\operatorname{Aut}(C_2)$ is trivial, $C_2 \rtimes V_4 = C_2 \times V_4$, which is abelian.
+
+  *The step that breaks.* The move needs a *subgroup* $H$ that maps isomorphically onto $G/N$. The quotient is a group of cosets, and nothing guarantees a subgroup that meets each coset once. In $C_4$, both elements of the non-trivial coset $c N = \lbrace c, c^3 \rbrace$ have order $4$, so any subgroup containing one of them contains $N$. What survives: if $|N|$ and $|G/N|$ are coprime, a complement does exist ([[grp.solvable.schur-zassenhaus]]); this is why the instances of order $pq$ and $12$ never met the difficulty. When the orders are not coprime, whether a complement exists is the question of whether the extension splits ([[grp.products.complement]], [[grp.products.false-cyclic-quotient-splits]]).
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 230
+  last: 244
+refutes: tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.complement
+- grp.products.false-cyclic-quotient-splits
+- grp.solvable.schur-zassenhaus

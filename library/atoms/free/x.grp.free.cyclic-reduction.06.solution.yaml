@@ -1,0 +1,36 @@
+id: x.grp.free.cyclic-reduction.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $x = a b^2$. (b) None. (c) $x = b a^2 b^{-1}$. (d) $x = e$.
+
+  (a) $a b b a b b$ is cyclically reduced and equals $(abb)^2$ as a word, with $abb$ primitive; so its root is $a b^2$ with exponent $2$. By statement 3 of [[grp.free.roots-in-free-groups]] the only solution is $(ab^2)^{2/2} = a b^2$.
+
+  (b) By Exercise 4(b) the element is its own root, with exponent $1$, and $2 \nmid 1$.
+
+  (c) The conjugating part is $b$ and the cyclic reduction $a^8$, so the root is $b a b^{-1}$ with exponent $8$; the only solution is $(b a b^{-1})^2 = b a^2 b^{-1}$.
+
+  (d) By [[grp.free.centralisers-cyclic]], the first equation says $x \in C_F(b^2) = \langle b \rangle$ and the second $x \in C_F(ab) = \langle ab \rangle$. If $b^i = (ab)^j$, apply the homomorphism $F(a, b) \to \mathbb{Z}$ that counts the exponent sum of $a$ ([[grp.free.universal-property]]): $0 = j$. Then $b^i = e$ and $i = 0$. So $x = e$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 656
+  last: 679
+solves: x.grp.free.cyclic-reduction.06
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]] in (d), where an equation between powers is pushed into $\mathbb{Z}$.'
+references:
+- grp.free.centralisers-cyclic
+- grp.free.eg-solving-equations
+- grp.free.homs-out-of-a-presentation
+- grp.free.roots-in-free-groups
+- grp.free.universal-property
+- tech.abelianise
+- x.grp.free.free-group.17
+annotations:
+  technique_note:
+  - '[[tech.abelianise]] in (d), where an equation between powers is pushed into $\mathbb{Z}$.'
+  related_uses:
+  - '[[grp.free.eg-solving-equations]]; exponent sums separate elements in [[grp.free.homs-out-of-a-presentation]]
+    and in [[x.grp.free.free-group.17]].'

@@ -1,0 +1,55 @@
+id: x.grp.order.subgroup-lattice.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) F. (b) F. (c) F. (d) T. (e) T. (f) T. (g) F. (h) T. (i) F.
+
+  (a) $T_{12}$ and $T_{13}$ in $S_3$ are abelian and generate $S_3$.
+
+  (b) $\langle a \rangle$ and $\langle b \rangle$ in $V_4$ are cyclic and generate $V_4$, which is not.
+
+  (c) In the infinite dihedral group, two reflections $s$ and $t$ with $st$ of infinite order generate finite subgroups $\langle s \rangle$ and $\langle t \rangle$ whose join is infinite ([[grp.order.false-finitely-generated-subgroups-lattice]], [[grp.zoo.infinite-dihedral]]).
+
+  (d) By [[grp.order.normal-subgroup-lattice]].
+
+  (e) $H \vee K = HK$ is normal, and finite: it has at most $|H||K|$ elements.
+
+  (f) $H \le H \vee K$, so $[G : H \vee K] \le [G : H]$: each coset of $H \vee K$ is a union of cosets of $H$.
+
+  (g) False for every prime $p$. For $p = 2$: $T_{12}$ and $T_{13}$ have order $2$ and generate $S_3$, of order $6$. For any $p$, work in $S_{p+1}$, whose order $(p+1)!$ is divisible by $p$ but not by $p^2$: among $1, 2, \dots, p + 1$ the only multiple of $p$ is $p$, since $2p > p + 1$. Let $H = \langle (1\,2\,\cdots\,p) \rangle$ and $K = \langle (2\,3\,\cdots\,p{+}1) \rangle$, both of order $p$. They are different, since every element of $H$ fixes $p + 1$ and the generator of $K$ does not. So $H \vee K$ contains $H$ and is larger, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order is a multiple of $p$ greater than $p$ that divides $(p+1)!$. A power of $p$ greater than $p$ is a multiple of $p^2$, which does not divide $(p+1)!$; so $|H \vee K|$ is not a power of $p$. (For $p = 2$ this is the pair $\langle (1\,2) \rangle$, $\langle (2\,3) \rangle$ in $S_3$.)
+
+  (h) $Z(G)$ is a subgroup containing $H$ and $K$, so it contains their join.
+
+  (i) In $D_4$, $\langle r \rangle$ and $K_1$ are abelian and normal, and their join is $D_4$ ([[grp.order.false-join-of-normal-abelian]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 763
+  last: 796
+solves: x.grp.order.subgroup-lattice.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a), (b), (i) and the case $p = 2$ of (g); [[tech.test-against-infinite-groups]]
+    for (c), where every finite group gives no witness.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.search-the-small-groups-first]] for (a), (b), (i) and the case $p = 2$ of (g); [[tech.test-against-infinite-groups]]
+    for (c), where every finite group gives no witness.'
+references:
+- grp.cosets.lagrange
+- grp.order.false-finitely-generated-subgroups-lattice
+- grp.order.false-join-of-normal-abelian
+- grp.order.finite-index-sublattice
+- grp.order.normal-subgroup-lattice
+- grp.zoo.infinite-dihedral
+- tech.search-the-small-groups-first
+- tech.test-against-infinite-groups
+- x.grp.order.chains-and-antichains.07
+- x.grp.order.subgroup-lattice.02
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a), (b), (i) and the case $p = 2$ of (g); [[tech.test-against-infinite-groups]]
+    for (c), where every finite group gives no witness.'
+  related_uses:
+  - '[[x.grp.order.subgroup-lattice.02]]; [[grp.order.finite-index-sublattice]], where meets of subgroups
+    of finite index are treated; [[x.grp.order.chains-and-antichains.07]], the same questions for unions
+    of chains.'

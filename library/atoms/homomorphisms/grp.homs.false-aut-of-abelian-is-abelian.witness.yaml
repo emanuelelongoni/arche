@@ -1,0 +1,15 @@
+id: grp.homs.false-aut-of-abelian-is-abelian.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $V_4$. Let $f$ swap $a, b$ and fix $c$, and let $g$ swap $a, c$ and fix $b$; both are automorphisms by [[grp.homs.aut-of-v4]]. Then $fg(a) = f(c) = c$ but $gf(a) = g(b) = b$. So $fg \ne gf$; indeed $\operatorname{Aut}(V_4) \cong S_3$.
+
+  *Where the argument fails.* The argument for $C_n$ used that every automorphism is a power map $x \mapsto x^k$, and that needs a single generator. $V_4$ has none. On $V_4$ the power maps are only $\mathrm{id}$ (for odd $k$) and the map $x \mapsto e$ (for even $k$), since $x^2 = e$ for every $x$; the other five automorphisms are not power maps, and nothing makes them commute. A second confusion is also behind the statement: the automorphisms of $G$ are composed as maps, not multiplied as elements of $G$. Commutativity of $G$ says $f(x)g(x) = g(x)f(x)$, which is a different statement from $f(g(x)) = g(f(x))$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 490
+  last: 498
+refutes: grp.homs.false-aut-of-abelian-is-abelian
+references:
+- grp.homs.aut-of-v4

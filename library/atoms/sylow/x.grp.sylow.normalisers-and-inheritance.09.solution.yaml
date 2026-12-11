@@ -1,0 +1,30 @@
+id: x.grp.sylow.normalisers-and-inheritance.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $G = S_3$ and $H = P = \langle (1\,2) \rangle$, with $p = 2$. Another: $G = S_4$, $H$ the permutations fixing $4$, and $P = \langle (1\,2\,3) \rangle$ with $p = 3$.
+
+  In the first, $P$ is the Sylow $2$-subgroup of the $2$-group $H = P$ and is normal in $H$; but $(1\,3)(1\,2)(1\,3)^{-1} = (3\,2)$, so $P$ is not normal in $S_3$. In the second, $P$ has index $2$ in $H$, so it is normal in $H$ ([[grp.cosets.index-two-normal]]), and it is the Sylow $3$-subgroup of $H$ (which has order $6$); but $(3\,4)(1\,2\,3)(3\,4)^{-1} = (1\,2\,4)$, so $P$ is not normal in $S_4$.
+
+  In both, $H$ is not normal in $G$; so [[grp.sylow.normal-sylow-of-normal-subgroup]] does not apply, and these show that its hypothesis that $N$ is normal cannot be dropped.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 743
+  last: 760
+solves: x.grp.sylow.normalisers-and-inheritance.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.index-two-normal
+- grp.sylow.false-frattini-without-normality
+- grp.sylow.false-normal-in-normal-is-normal
+- grp.sylow.normal-sylow-of-normal-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Dropping the other hypothesis, that the subgroup is a Sylow subgroup, is [[grp.sylow.false-normal-in-normal-is-normal]];
+    dropping hypotheses in turn is the theme of [[grp.sylow.false-frattini-without-normality]].

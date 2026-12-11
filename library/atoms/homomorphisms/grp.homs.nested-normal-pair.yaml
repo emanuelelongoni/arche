@@ -1,0 +1,17 @@
+id: grp.homs.nested-normal-pair
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (a nested pair of normal subgroups).** A *nested pair of normal subgroups* of $G$ is a chain
+
+  $$N \le M \le G \qquad \text{with } N \trianglelefteq G \text{ and } M \trianglelefteq G .$$
+
+  Then also $N \trianglelefteq M$ ([[grp.cosets.normality-is-relative]]), so the three quotients $G/N$, $G/M$ and $M/N$ are all groups. The definition asks for both subgroups to be normal in $G$, and not merely for $N \trianglelefteq M \trianglelefteq G$, because normality is not transitive ([[grp.cosets.false-normality-transitive]]): with only $N \trianglelefteq M$, the cosets of $N$ in $G$ need not form a group. This is the setting of the third isomorphism theorem.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 180
+  last: 186
+references:
+- grp.cosets.false-normality-transitive
+- grp.cosets.normality-is-relative

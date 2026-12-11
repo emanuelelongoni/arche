@@ -1,0 +1,15 @@
+id: grp.foundations.unique-maximal-subgroup
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (a finite group with one maximal subgroup).** Let $G$ be a finite group with exactly one maximal subgroup $M$. Then every element of $G$ outside $M$ generates $G$; in particular $G = \langle g \rangle$ for some $g \in G$.
+
+  The proof uses finiteness only to know that every proper subgroup lies in a maximal subgroup, so by [[grp.foundations.finitely-generated-has-maximal]] the same holds for finitely generated groups. Without some such hypothesis it fails ([[grp.foundations.false-unique-maximal-subgroup-without-finiteness]]). Exercise 18 shows that the order of $G$ is a power of a prime.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 264
+  last: 268
+references:
+- grp.foundations.false-unique-maximal-subgroup-without-finiteness
+- grp.foundations.finitely-generated-has-maximal

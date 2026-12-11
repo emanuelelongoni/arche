@@ -1,0 +1,35 @@
+id: x.grp.homs.homomorphisms.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** B, E, G, A, C. Lines D and F do not belong.
+
+  B proves the first direction and begins with "Suppose first". E opens the converse and introduces $a$ and $b$. G computes $f(a^{-1} b)$ from $f(a) = f(b)$, A reads the result as membership of the kernel and uses the hypothesis on the kernel, and C finishes. Line D assumes surjectivity, which is neither given nor needed. Line F does not belong because neither direction of the proof needs anything about commuting: no line leads to it and no line uses it. (In the converse branch its conclusion would even hold, since $a = b$ follows; but it is not a step towards that.) Its own inference is also unsound in general: the sign gives $\operatorname{sgn}(1\,2)\operatorname{sgn}(1\,3) = \operatorname{sgn}(1\,3)\operatorname{sgn}(1\,2)$, yet $(1\,2)(1\,3) = (1\,3\,2) \ne (1\,2\,3) = (1\,3)(1\,2)$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 480
+  last: 503
+solves: x.grp.homs.homomorphisms.05
+techniques:
+- atom: tech.measure-the-failure-with-a-subgroup
+  citation: '[[tech.turn-coset-equality-into-membership]], in lines G and A: the equality $f(a) = f(b)$
+    becomes the membership $a^{-1} b \in \ker f$. [[tech.measure-the-failure-with-a-subgroup]]: the kernel
+    is the subgroup that records the failure of injectivity.'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]], in lines G and A: the equality $f(a) = f(b)$
+    becomes the membership $a^{-1} b \in \ker f$. [[tech.measure-the-failure-with-a-subgroup]]: the kernel
+    is the subgroup that records the failure of injectivity.'
+references:
+- grp.cosets.coset
+- grp.homs.first-isomorphism
+- tech.measure-the-failure-with-a-subgroup
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]], in lines G and A: the equality $f(a) = f(b)$ becomes
+    the membership $a^{-1} b \in \ker f$. [[tech.measure-the-failure-with-a-subgroup]]: the kernel is
+    the subgroup that records the failure of injectivity.'
+  related_uses:
+  - The same proof, with the kernel replaced by any subgroup $N$, gives the criterion $aN = bN \iff a^{-1}
+    b \in N$ of [[grp.cosets.coset]]. The kernel as the measure of non-injectivity is used again in [[grp.homs.first-isomorphism]].

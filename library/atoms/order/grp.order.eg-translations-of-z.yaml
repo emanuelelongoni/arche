@@ -1,0 +1,20 @@
+id: grp.order.eg-translations-of-z
+kind: example
+cluster: order
+status: draft
+body: '**Example (the automorphisms of the integers are the translations).** Let $f$ be an automorphism
+  of $(\mathbb{Z}, \le)$. In $\mathbb{Z}$ the only element covering $m$ is $m + 1$, so by statement 3
+  of [[grp.order.isomorphism-invariants]], $f(m + 1)$ covers $f(m)$, that is $f(m + 1) = f(m) + 1$, for
+  every $m$. Put $c = f(0)$. Induction upwards from $0$ gives $f(m) = m + c$ for $m \ge 0$, and induction
+  downwards, using $f(m) = f(m + 1) - 1$, gives it for $m < 0$. Conversely every translation $m \mapsto
+  m + c$ is an automorphism, with inverse $m \mapsto m - c$. Translation by $c$ followed by translation
+  by $c''$ is translation by $c + c''$, so $c \mapsto (m \mapsto m + c)$ is an isomorphism of groups from
+  $(\mathbb{Z}, +)$ onto $\operatorname{Aut}(\mathbb{Z}, \le)$. Here an order-preserving bijection of
+  $\mathbb{Z}$ is automatically an automorphism, because $\mathbb{Z}$ is a chain; see the false statement
+  that follows.'
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 433
+  last: 435
+references:
+- grp.order.isomorphism-invariants

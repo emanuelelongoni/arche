@@ -1,0 +1,63 @@
+id: grp.linear.psl-inside-pgl.proof-determinant-modulo-nth-powers
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on $PSL_n$ inside $PGL_n$: the determinant modulo $n$-th powers.**
+
+  *Idea.* The determinant of a scalar matrix $aI$ is $a^n$, so the determinant is well defined on $PGL_n(F)$ once values are taken modulo $n$-th powers; the kernel of that map is the image of $SL_n(F)$.
+
+  *Statement 1.* The restriction of $\pi$ to $SL_n(F)$ is the composite of the inclusion of $SL_n(F)$ in $GL_n(F)$ and the quotient map, so it is a homomorphism. Its kernel is $SL_n(F) \cap Z$, which is $Z(SL_n(F))$ by statement 2 of [[grp.linear.centre-of-gl]]. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) its image is isomorphic to $SL_n(F)/Z(SL_n(F)) = PSL_n(F)$, by $s\,Z(SL_n(F)) \mapsto sZ$. The image consists of the cosets $sZ$ with $s \in SL_n(F)$, which is $SL_n(F)Z/Z$.
+
+  *When the identification is an equality.* Since $Z(SL_n(F)) \subseteq Z$, the coset $s\,Z(SL_n(F))$ is contained in $sZ$. If $Z(SL_n(F)) = Z$ the two cosets are equal for every $s$, so $PSL_n(F)$ and $\pi(SL_n(F))$ are the same set of cosets. If not, there is $a \in F^\ast$ with $a^n \ne 1$; then every coset $gZ$ of $Z$ contains $g$ and $g \cdot aI$, whose determinants $\det g$ and $a^n \det g$ differ, so $gZ$ is not contained in $SL_n(F)$, while every coset of $Z(SL_n(F))$ is. So no element of $PSL_n(F)$ is an element of $PGL_n(F)$. By statement 2 of [[grp.linear.centre-of-gl]], $Z(SL_n(F)) = Z$ says that every $a \in F^\ast$ has $a^n = 1$; over $\mathbb{F}_q$ there are $\gcd(n, q - 1)$ such $a$ (statement 3), and $\gcd(n, q - 1) = q - 1$ exactly when $q - 1$ divides $n$.
+
+  *Statement 2.* Let $\delta : GL_n(F) \to F^\ast/(F^\ast)^n$ send $g$ to the coset $\det(g)\,(F^\ast)^n$. It is a homomorphism, being the determinant (a homomorphism) followed by the quotient map of the abelian group $F^\ast$. It is surjective, because the determinant is surjective onto $F^\ast$ ([[grp.linear.sl-normal-in-gl]]). Its kernel contains $Z$, since $\det(aI) = a^n \in (F^\ast)^n$. So $\delta$ induces a homomorphism
+
+  $$\bar\delta : PGL_n(F) \to F^\ast/(F^\ast)^n, \qquad \bar\delta(gZ) = \det(g)\,(F^\ast)^n ,$$
+
+  by the universal property of the quotient ([[grp.homs.quotient-universal-property]]); directly, if $gZ = g'Z$ then $g' = ag$ with $a \in F^\ast$ and $\det g' = a^n \det g$, which lies in the same coset of $(F^\ast)^n$. The map $\bar\delta$ is surjective because $\delta$ is.
+
+  Its kernel is $\pi(SL_n(F))$. If $s \in SL_n(F)$ then $\bar\delta(sZ) = 1 \cdot (F^\ast)^n$, the identity. Conversely, if $\bar\delta(gZ)$ is the identity then $\det g = c^n$ for some $c \in F^\ast$; put $s = c^{-1} g$. Then $\det s = c^{-n} \det g = 1$, so $s \in SL_n(F)$, and $gZ = (cI)sZ = sZ$ because $cI \in Z$. So $gZ \in \pi(SL_n(F))$.
+
+  A kernel is normal ([[grp.homs.kernel-normal]]), so $\pi(SL_n(F)) \trianglelefteq PGL_n(F)$, and the first isomorphism theorem gives $PGL_n(F)/\pi(SL_n(F)) \cong F^\ast/(F^\ast)^n$.
+
+  *Statement 3.* The quotient is trivial exactly when $(F^\ast)^n = F^\ast$.
+
+  *Statement 4.* The map $a \mapsto a^n$ is a homomorphism from the abelian group $\mathbb{F}_q^\ast$ to itself, with image $(\mathbb{F}_q^\ast)^n$ and kernel the group $\mu$ of $n$-th roots of $1$, which has $d$ elements by Proof A of [[grp.linear.centre-of-gl]]. By the first isomorphism theorem $|(\mathbb{F}_q^\ast)^n| = (q-1)/d$, so the quotient $\mathbb{F}_q^\ast/(\mathbb{F}_q^\ast)^n$ has order $d$. As a check, the orders in [[grp.linear.projective-groups]] give the same index: $|PGL_n(\mathbb{F}_q)| / |PSL_n(\mathbb{F}_q)| = |SL_n(\mathbb{F}_q)| \big/ \bigl(|SL_n(\mathbb{F}_q)|/d\bigr) = d$. $\blacksquare$
+
+
+  No proof by a different idea is given here. A route through the second and third isomorphism theorems (first $SL_n(F)Z/Z \cong SL_n(F)/(SL_n(F) \cap Z)$, then $GL_n(F)/SL_n(F)Z$ via the determinant) reaches the same statements with the same map, so by the standard of this library it is the same idea in other packaging.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 234
+  last: 261
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.linear.sl-normal-in-gl
+  citation: '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.quotient-universal-property]].'
+legacy_target: grp.linear.psl-inside-pgl
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.homs.quotient-universal-property
+- grp.linear.centre-of-gl
+- grp.linear.projective-groups
+- grp.linear.sl-normal-in-gl
+annotations:
+  uses_note:
+  - '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]],
+    [[grp.homs.quotient-universal-property]].'
+  packaging:
+  - 'Direct: a homomorphism is built and its kernel computed.'

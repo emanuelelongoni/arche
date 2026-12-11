@@ -1,0 +1,15 @@
+id: grp.permutations.false-conjugacy-class-size-ignores-repeats.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)$ in $S_4$ has cycle lengths $2, 1, 1$, so the formula gives $24/2 = 12$. But the conjugates are the six transpositions.
+
+  *Where the argument fails.* With a repeated length the group $W$ of [[grp.permutations.centraliser-of-permutation]] is not trivial: here it swaps the two fixed points $3$ and $4$, and the centraliser has order $2 \cdot 1^2 \cdot 2! = 4$, not $2$. The factors $m_i!$ in the general formula are exactly what the false statement forgets.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 459
+  last: 467
+refutes: grp.permutations.false-conjugacy-class-size-ignores-repeats
+references:
+- grp.permutations.centraliser-of-permutation

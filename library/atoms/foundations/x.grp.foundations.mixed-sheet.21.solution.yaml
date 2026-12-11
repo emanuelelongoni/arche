@@ -1,0 +1,62 @@
+id: x.grp.foundations.mixed-sheet.21.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $12$ or $24$. (b) If $|G| = 12$: orders $1, 2, 3, 4, 6, 12$ occur $1, 1, 2, 2, 2, 4$ times. If $|G| = 24$: they occur $1, 3, 2, 4, 6, 8$ times.
+
+  (a) Since $a$ and $b$ commute, $G = \lbrace a^i b^j : 0 \le i \le 3,\ 0 \le j \le 5 \rbrace$ ([[grp.foundations.generated-by-commuting]]; exponents can be reduced mod $4$ and mod $6$). Let $C = \langle a \rangle \cap \langle b \rangle$. It is a subgroup of the cyclic groups $\langle a \rangle$ and $\langle b \rangle$, so $|C|$ divides $4$ and $6$ ([[grp.foundations.subgroups-of-cyclic]]): $|C|$ is $1$ or $2$.
+
+  Count how often an element is named. $a^i b^j = a^{i'} b^{j'}$ exactly when $a^{i - i'} = b^{j' - j}$; call this common value $c$, an element of $C$. Conversely, given $(i, j)$ and $c \in C$, there is exactly one $i'$ mod $4$ with $a^{i - i'} = c$ and exactly one $j'$ mod $6$ with $b^{j' - j} = c$. So each element of $G$ is $a^i b^j$ for exactly $|C|$ of the $24$ pairs $(i, j)$, and
+
+  $$|G| = \frac{24}{|C|} \in \lbrace 24, 12 \rbrace .$$
+
+  Both occur. In $\mathbb{Z}/4 \times \mathbb{Z}/6$ (pairs, with addition in each coordinate) take $a = (1, 0)$ and $b = (0, 1)$: they generate all $24$ pairs. In $\mathbb{Z}/12$ take $a = 3$ and $b = 2$: they generate $3 - 2 = 1$, so all $12$ residues.
+
+  (b) *$|G| = 12$.* $G$ is abelian with commuting elements of orders $4$ and $6$, so it has an element of order $12$ ([[grp.foundations.element-of-lcm-order]]); having $12$ elements, it is cyclic. A cyclic group of order $12$ has $\varphi(d)$ elements of each order $d$ dividing $12$: $1, 1, 2, 2, 2, 4$.
+
+  *$|G| = 24$.* Now $C = \lbrace e \rbrace$, and each element is $a^i b^j$ for exactly one pair. For such an element, $\langle a^i \rangle \cap \langle b^j \rangle \subseteq C$ is trivial, so $|a^i b^j| = \operatorname{lcm}(|a^i|, |b^j|)$ (part 4 of [[grp.foundations.order-of-commuting-product]]). Among the $a^i$: one of order $1$, one of order $2$, two of order $4$. Among the $b^j$: one of order $1$, one of order $2$, two of order $3$, two of order $6$. Sorting the $4 \cdot 6$ pairs by the least common multiple:
+
+  - order $1$: $(1, 1)$, one element;
+  - order $2$: $(1, 2)$, $(2, 1)$, $(2, 2)$, three elements;
+  - order $3$: $(1, 3)$, two elements;
+  - order $4$: $(4, 1)$, $(4, 2)$, $2 + 2 = 4$ elements;
+  - order $6$: $(1, 6)$, $(2, 3)$, $(2, 6)$, $2 + 2 + 2 = 6$ elements;
+  - order $12$: $(4, 3)$, $(4, 6)$, $4 + 4 = 8$ elements.
+
+  Here $(m, n)$ stands for "$|a^i| = m$ and $|b^j| = n$". The total is $1 + 3 + 2 + 4 + 6 + 8 = 24$.
+
+  (c) For order $12$ both groups are cyclic of order $12$, and cyclic groups of equal order are isomorphic ([[grp.foundations.cyclic-classification]]). For order $24$ let $G = \langle a, b \rangle$ and $G' = \langle a', b' \rangle$ and put $f(a^i b^j) = a'^i b'^j$. Each element of $G$, and of $G'$, has exactly one name with $0 \le i \le 3$, $0 \le j \le 5$, so $f$ is a well-defined bijection. Both groups are abelian, so $(a^i b^j)(a^k b^l) = a^{i+k} b^{j+l}$ with exponents reduced mod $4$ and mod $6$ in both, and $f$ respects products.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 968
+  last: 1008
+solves: x.grp.foundations.mixed-sheet.21
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.rewrite-to-a-normal-form]], to list the group as $a^i b^j$ and count how many names
+    an element has; [[tech.compute-order-as-lcm]] and [[tech.count-elements-by-order]] in (b).'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.rewrite-to-a-normal-form]], to list the group as $a^i b^j$ and count how many names
+    an element has; [[tech.compute-order-as-lcm]] and [[tech.count-elements-by-order]] in (b).'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], to list the group as $a^i b^j$ and count how many names
+    an element has; [[tech.compute-order-as-lcm]] and [[tech.count-elements-by-order]] in (b).'
+references:
+- grp.cosets.product-formula
+- grp.foundations.cyclic-classification
+- grp.foundations.element-of-lcm-order
+- grp.foundations.generated-by-commuting
+- grp.foundations.order-of-commuting-product
+- grp.foundations.subgroups-of-cyclic
+- tech.compute-order-as-lcm
+- tech.count-elements-by-order
+- tech.rewrite-to-a-normal-form
+- x.grp.foundations.coprime-orders.14
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], to list the group as $a^i b^j$ and count how many names an element
+    has; [[tech.compute-order-as-lcm]] and [[tech.count-elements-by-order]] in (b).'
+  related_uses:
+  - '[[x.grp.foundations.coprime-orders.14]]; [[grp.foundations.order-of-commuting-product]]; [[grp.cosets.product-formula]],
+    the general count $|HK| = |H||K|/|H \cap K|$ that part (a) proves for two cyclic subgroups.'

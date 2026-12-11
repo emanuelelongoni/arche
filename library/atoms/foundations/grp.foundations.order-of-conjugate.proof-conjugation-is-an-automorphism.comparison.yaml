@@ -1,0 +1,21 @@
+id: grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** At the level of computation they are the same: the induction $f(y^{k+1})
+  = f(y^k) f(y)$ of Proof B, with $f$ equal to conjugation, is the induction of Proof A. So by the standard
+  of this library they are one idea in two packagings. Proof B is the one that generalises: it shows at
+  once that every isomorphism keeps orders, which is how orders are used to tell groups apart. Proof A
+  gives more about conjugation itself: the formula $(xgx^{-1})^k = x g^k x^{-1}$ for every integer $k$,
+  which [[grp.foundations.eg-conjugation-relation-and-a-congruence]] needs. Exercise 5 proves $|ab| =
+  |ba|$ by regrouping the product $abab \cdots ab$; that is the same inner cancellation as Proof A, done
+  in one step for the one conjugate $a^{-1}(ab)a$, without induction on $k$.'
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 256
+  last: 273
+source_proof_group:
+- grp.foundations.order-of-conjugate.proof-conjugate-the-powers
+- grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism
+references:
+- grp.foundations.eg-conjugation-relation-and-a-congruence

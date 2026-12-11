@@ -1,0 +1,41 @@
+id: x.grp.abelian.divisible.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $\mathbb{Z}[1/6]$, the rationals whose denominator is a product of a power of $2$ and a power of $3$. (b) $\mathbb{Z}(2^\infty)^3$. (c) None. (d) None.
+
+  (a) $A = \mathbb{Z}[1/6] = \lbrace a/6^n \rbrace$ is a subgroup of $\mathbb{Q}$. Halves and thirds stay in it: $a/6^n = 2 \cdot (3a/6^{n+1}) = 3 \cdot (2a/6^{n+1})$. But $1 \notin 5A$: the only rational $y$ with $5y = 1$ is $\tfrac15$, and $\tfrac15 = a/6^n$ would give $6^n = 5a$. A finite example also exists: $C_5$, in which multiplication by $2$ and by $3$ are bijections.
+
+  (b) In $G = \mathbb{Z}(2^\infty)^3$ the elements killed by $2$ are the triples with entries in $\lbrace 0, \overline{1/2} \rbrace$: there are $8$, and the $7$ non-zero ones have order $2$. Every element has order a power of $2$, so none has order $3$. $G$ is divisible by part 2 of [[grp.abelian.divisible-closure]].
+
+  (c) In any abelian group $G$, the set $G[2]$ is a vector space over $\mathbb{F}_2$. If it is finite it has a finite basis, of $r$ elements say, and then $2^r$ elements, of which $2^r - 1$ have order $2$. The numbers $2^r - 1$ are $0, 1, 3, 7, 15, \dots$, and $5$ is not among them. If $G[2]$ is infinite there are infinitely many elements of order $2$. Divisibility plays no part.
+
+  (d) Let $x \ne 0$ in such a group. Then $x = 3y$ for some $y$, and $y \ne 0$, so $y$ has order $3$ and $x = 3y = 0$. Contradiction.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 818
+  last: 844
+solves: x.grp.abelian.divisible.06
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] in (c); [[tech.test-against-infinite-groups]] in (a) and
+    (b), where the examples are sought among subgroups of $\mathbb{Q}$ and Prüfer groups.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.do-linear-algebra-over-fp]] in (c); [[tech.test-against-infinite-groups]] in (a) and
+    (b), where the examples are sought among subgroups of $\mathbb{Q}$ and Prüfer groups.'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.eg-infinite-exponent-no-largest-order
+- grp.pgroups.elementary-abelian
+- grp.zoo.q-subgroup-classification
+- tech.do-linear-algebra-over-fp
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] in (c); [[tech.test-against-infinite-groups]] in (a) and (b),
+    where the examples are sought among subgroups of $\mathbb{Q}$ and Prüfer groups.'
+  related_uses:
+  - The subgroup $\mathbb{Z}[1/6]$ is one of the subgroups of $\mathbb{Q}$ classified in [[grp.zoo.q-subgroup-classification]];
+    the count in (c) is [[grp.pgroups.elementary-abelian]]; (d) is the reason a non-zero divisible torsion
+    group has elements of unbounded order, compare [[grp.abelian.eg-infinite-exponent-no-largest-order]].

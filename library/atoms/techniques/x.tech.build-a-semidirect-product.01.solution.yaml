@@ -1,0 +1,40 @@
+id: x.tech.build-a-semidirect-product.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Is there" is half of the question: for each $q$ where the answer is yes, a group has to be produced, and for each $q$ where it is no, a reason that applies to every group of order $3q$ is needed. The two halves need different tools.
+
+  **Answer.** $q = 2, 7, 13, 19, 31, 37, 43$.
+
+  *$q = 2$.* Order $6$: $\mathbb{Z}/3 \rtimes C_2$ with inversion is $S_3$, which is not abelian.
+
+  *$q = 3$.* Order $9$: every group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]).
+
+  *$q > 3$ with $3 \mid q - 1$.* $\operatorname{Aut}(\mathbb{Z}/q)$ has order $q - 1$, divisible by $3$, so it has an element $\mu_t$ of order $3$ ([[grp.actions.cauchy]]), and $\mathbb{Z}/q \rtimes C_3$ with $b$ acting as $\mu_t$ is non-abelian of order $3q$. Explicit choices: $t = 2$ for $q = 7$; $t = 3$ for $q = 13$; $t = 7$ for $q = 19$ ($343 = 18 \cdot 19 + 1$); $t = 5$ for $q = 31$ ($125 = 4 \cdot 31 + 1$); $t = 10$ for $q = 37$ ($1000 = 27 \cdot 37 + 1$); $t = 6$ for $q = 43$ ($216 = 5 \cdot 43 + 1$).
+
+  *$q > 3$ with $3 \nmid q - 1$*, that is $q = 5, 11, 17, 23, 29, 41, 47$. Every group of order $3q$ is cyclic by [[grp.sylow.order-pq]], since $3 < q$ and $3$ does not divide $q - 1$. The move alone could only say that no semidirect product $\mathbb{Z}/q \rtimes C_3$ or $\mathbb{Z}/3 \rtimes C_q$ is non-abelian.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 269
+  last: 292
+solves: x.tech.build-a-semidirect-product.01
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]] for the existence half. The non-existence half applies
+    [[grp.sylow.order-pq]] and [[grp.pgroups.order-p-squared]] directly.'
+references:
+- grp.actions.cauchy
+- grp.classification.eg-order-21
+- grp.pgroups.order-p-squared
+- grp.products.nonabelian-group-of-order-pq
+- grp.sylow.order-pq
+- grp.sylow.roots-of-one-mod-q
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]] for the existence half. The non-existence half applies [[grp.sylow.order-pq]]
+    and [[grp.pgroups.order-p-squared]] directly.'
+  related_uses:
+  - '[[grp.products.nonabelian-group-of-order-pq]]; [[grp.sylow.roots-of-one-mod-q]], which finds the
+    elements of order $p$ modulo $q$; [[grp.classification.eg-order-21]].'

@@ -1,0 +1,22 @@
+id: grp.linear.false-sl2-always-perfect
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "$SL_2(F)$ is perfect for every field $F$."**
+
+  *Why it is tempting.* For $n \ge 3$ the proof of [[grp.linear.sl-perfect]] works over every field, and for $n = 2$ the identity $[\mathrm{diag}(a, a^{-1}), E_{12}(x)] = E_{12}((a^2 - 1)x)$ looks as though it always produces every $E_{12}(c)$.
+
+  *Witness 1: $SL_2(\mathbb{F}_2)$, of order $6$.* Let $x = E_{12}(1)$, $y = E_{21}(1)$ and $r = xy$, with rows $(0, 1)$ and $(1, 1)$ (since $2 = 0$). Then $r^2$ has rows $(1, 1)$ and $(1, 0)$ and $r^3 = I$, so $R = \lbrace I, r, r^2 \rbrace$ is a subgroup of order $3$, of index $2$, hence normal ([[grp.cosets.index-two-normal]]), with quotient of order $2$, which is abelian. So $SL_2(\mathbb{F}_2)' \le R$. Since $x = x^{-1}$ and $y = y^{-1}$, $[x, y] = xyxy = r^2$, which generates $R$; so $SL_2(\mathbb{F}_2)' = R$, of index $2$.
+
+  *Witness 2: $SL_2(\mathbb{F}_3)$, of order $24$.* Write bold letters for the three matrices, so that $i$ and $j$ stay free for indices. Let $\mathbf{i}$ have rows $(0, -1)$, $(1, 0)$ and $\mathbf{j}$ rows $(1, 1)$, $(1, -1)$, both of determinant $1$. Multiplying out, $\mathbf{i}^2 = \mathbf{j}^2 = -I$ and $\mathbf{j}\mathbf{i} = -\mathbf{i}\mathbf{j}$, where $\mathbf{k} = \mathbf{i}\mathbf{j}$ has rows $(-1, 1)$, $(1, 1)$. Let $Q = \lbrace \pm I, \pm \mathbf{i}, \pm \mathbf{j}, \pm \mathbf{k} \rbrace$. Every element of $Q$ is $\pm \mathbf{i}^{\alpha} \mathbf{j}^{\beta}$ with $\alpha, \beta \in \lbrace 0, 1 \rbrace$, and using $\mathbf{j}\mathbf{i} = -\mathbf{i}\mathbf{j}$, $\mathbf{i}^2 = \mathbf{j}^2 = -I$, a product of two such elements is again of that form; so $Q$ is a subgroup of order $8$. It is normal: by Cayley–Hamilton, $g \in SL_2(\mathbb{F}_3)$ satisfies $g^2 = (\operatorname{tr} g) g - I$, so $g^2 = -I$ exactly when $\operatorname{tr} g = 0$; there are exactly six matrices of determinant $1$ and trace $0$ over $\mathbb{F}_3$ (rows $(a, b)$, $(c, -a)$ with $bc = -1 - a^2$: two with $a = 0$, two with $a = 1$, two with $a = -1$), and $\pm \mathbf{i}, \pm \mathbf{j}, \pm \mathbf{k}$ are six of them. So $Q$ consists of $\pm I$ and the elements of trace $0$, a description that conjugation preserves, as $-I$ is central and conjugate matrices have the same trace. $SL_2(\mathbb{F}_3)/Q$ has order $3$, so it is cyclic, hence abelian, and $SL_2(\mathbb{F}_3)' \le Q$. Conversely, $[E_{12}(1), E_{21}(1)]$ has rows $(0, -1)$ and $(1, 0)$, which is $\mathbf{i}$; and $E_{12}(1)\, \mathbf{i}\, E_{12}(1)^{-1} = \mathbf{j}$. So $SL_2(\mathbb{F}_3)'$, being normal, contains $\mathbf{i}$, $\mathbf{j}$ and the group $Q$ they generate. Hence $SL_2(\mathbb{F}_3)' = Q$, of index $3$. This $Q$ is the quaternion group, and the structure of $SL_2(\mathbb{F}_3)$ is taken further in [[grp.linear.sl2-f3-structure]].
+
+  *Where the argument fails.* The step "choose $a \in F^\ast$ with $a^2 \ne 1$" has no witness: in $\mathbb{F}_2$ and $\mathbb{F}_3$ every non-zero $a$ has $a^2 = 1$, so the commutator $[\mathrm{diag}(a, a^{-1}), E_{12}(x)]$ is always $I$. With $n = 2$ there is no third index for the other identity.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 402
+  last: 412
+references:
+- grp.cosets.index-two-normal
+- grp.linear.sl-perfect
+- grp.linear.sl2-f3-structure

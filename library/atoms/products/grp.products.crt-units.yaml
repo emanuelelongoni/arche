@@ -1,0 +1,18 @@
+id: grp.products.crt-units
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem 8 (unit groups).** Let $m, n \ge 1$ be coprime, and write $U(k)$ for the group of units modulo $k$ under multiplication ([[grp.foundations.units-mod-n]]). Then $x \mapsto (x \bmod m,\ x \bmod n)$ is an isomorphism
+
+  $$U(mn) \cong U(m) \times U(n) .$$
+
+  Consequently $\varphi(mn) = \varphi(m)\varphi(n)$, where $\varphi(k) = |U(k)|$ ([[grp.foundations.totient-multiplicative]]); and since $\operatorname{Aut}(C_k) \cong U(k)$ ([[grp.homs.aut-of-cyclic]]), $\operatorname{Aut}(C_{mn}) \cong \operatorname{Aut}(C_m) \times \operatorname{Aut}(C_n)$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 192
+  last: 198
+references:
+- grp.foundations.totient-multiplicative
+- grp.foundations.units-mod-n
+- grp.homs.aut-of-cyclic

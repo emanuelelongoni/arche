@@ -1,0 +1,14 @@
+id: grp.series.false-count-multiplies-over-direct-products.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $A = B = C_2$: the formula gives $\binom{2}{1} \cdot 1 \cdot 1 = 2$, and $V_4 = C_2 \times C_2$ has three composition series. Order $4$ is the least possible: if $A$ or $B$ is trivial the formula holds, and the least order of a product of two non-trivial groups whose orders are not coprime is $2 \cdot 2$. Larger witnesses: $S_3 \times C_2 \cong D_6$, where the formula gives $3$ and the true number is $4$; and $S_3 \times S_3$, where the formula gives $\binom{4}{2} = 6$ and the true number is $14$.
+
+  *Where the argument fails.* The interleavings are composition series, but they need not be all of them, because a subgroup of $A \times B$ need not be a product $H \times K$. In $V_4$ the third series passes through the diagonal $\lbrace (0, 0), (1, 1) \rbrace$. In $S_3 \times S_3$ the maximal normal subgroups are $A_3 \times S_3$ and $S_3 \times A_3$, which the interleavings use, and the subgroup of pairs $(\sigma, \tau)$ of equal sign, which they miss; the three carry $5$, $5$ and $4$ composition series.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 471
+  last: 479
+refutes: grp.series.false-count-multiplies-over-direct-products
+references: []

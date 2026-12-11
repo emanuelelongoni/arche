@@ -1,0 +1,19 @@
+id: grp.free.words-over-an-alphabet
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (words over an alphabet; length, subwords, prefixes).** Let $A$ be a set, called the *alphabet*; its members are *letters*. A *word* over $A$ is a finite sequence $(a_1, \dots, a_n)$ of letters, $n \ge 0$, written $a_1 a_2 \cdots a_n$. Two words are equal when they have the same number of letters and the same letter in each place. The number $n$ is the *length* $\ell(w)$ of $w$. The *empty word*, with no letters, is written $\epsilon$; $\ell(\epsilon) = 0$. The set of all words over $A$ is written $A^\ast$.
+
+  - The *concatenation* of $u = a_1 \cdots a_m$ and $v = b_1 \cdots b_n$ is $uv = a_1 \cdots a_m b_1 \cdots b_n$.
+  - A word $v$ is a *subword* (or *factor*) of $w$ if $w = pvq$ for some words $p$ and $q$; so a subword is a block of consecutive letters of $w$. It is *proper* if $v \ne w$. The empty word is a subword of every word.
+  - $v$ is a *prefix* of $w$ if $w = vq$ for some word $q$, and a *suffix* if $w = pv$ for some word $p$.
+  - For a letter $y$ and $n \ge 0$, $y^n$ is the word $y\, y \cdots y$ with $n$ letters; $y^0 = \epsilon$.
+
+  In this lesson the alphabet is almost always $X^{\pm}$, and the set of all words over it is written $W(X) = (X^{\pm})^\ast$. These are the words of [[grp.free.word]]. For $x \in X$ and $n \ge 1$, $x^{-n}$ is the word $(x^{-1})^n$. The *formal inverse* of $w = y_1 \cdots y_n \in W(X)$ is $w^{-1} = y_n^{-1} \cdots y_1^{-1}$, with $\epsilon^{-1} = \epsilon$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 102
+  last: 111
+references:
+- grp.free.word

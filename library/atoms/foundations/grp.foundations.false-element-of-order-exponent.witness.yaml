@@ -1,0 +1,22 @@
+id: grp.foundations.false-element-of-order-exponent.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $S_3$ has elements of orders $1, 2, 3$ only, so its exponent is $\operatorname{lcm}(1, 2, 3) = 6$, and it has no element of order $6$ ([[grp.foundations.eg-exponents-of-small-groups]]).
+
+  *No smaller witness exists.* A witness cannot be abelian (Exercise 12), and every group of order at most $5$ is abelian. The group of order $1$ is trivial. For orders $2, 3, 5$: an element $g \ne e$ has order dividing the order of the group ([[grp.foundations.order-divides-group-order]]), which is a prime, so $g$ has that order and generates the group ([[grp.foundations.order-of-cyclic-group]]); cyclic groups are abelian ([[grp.foundations.cyclic-is-abelian]]). For order $4$: element orders divide $4$; if some element has order $4$ the group is cyclic, and otherwise $x^2 = e$ for all $x$ and the group is abelian by [[grp.foundations.exponent-two-abelian]].
+
+  *Where the argument fails.* For commuting elements of orders $2$ and $3$ the product has order $6$ ([[grp.foundations.commuting-coprime-orders]]); in $S_3$ no element of order $2$ commutes with an element of order $3$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 570
+  last: 580
+refutes: grp.foundations.false-element-of-order-exponent
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.cyclic-is-abelian
+- grp.foundations.eg-exponents-of-small-groups
+- grp.foundations.exponent-two-abelian
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group

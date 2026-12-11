@@ -1,0 +1,17 @@
+id: grp.foundations.finite-cancellative-monoid
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (a finite monoid with cancellation is a group).** Let $M$ be a finite monoid with identity $e$ in which left cancellation ($ax = ay$ implies $x = y$) and right cancellation ($xa = ya$ implies $x = y$) hold. Then $M$ is a group. Both proofs below use only left cancellation, so the theorem holds with left cancellation alone (and, by the mirror-image argument, with right cancellation alone).
+
+  Finiteness cannot be dropped ([[grp.foundations.false-cancellative-monoid-is-a-group]]). The identity can be dropped only if both cancellation laws are kept: a finite non-empty semigroup with both cancellation laws is a group (Exercise 11). In the version with one-sided cancellation it cannot be dropped ([[grp.foundations.false-one-sided-cancellation-suffices]]).
+
+  *A historical remark.* The groups of permutations studied by Galois and his successors were finite collections of permutations closed under composition, and closure was the property that defined them. For bijections cancellation holds automatically, so this theorem, in the form of Exercise 11(b), is the reason that for such collections the identity and the inverses did not have to be asked for. For infinite groups they must be required, and the axioms as stated now require them.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 168
+  last: 174
+references:
+- grp.foundations.false-cancellative-monoid-is-a-group
+- grp.foundations.false-one-sided-cancellation-suffices

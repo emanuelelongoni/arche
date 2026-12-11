@@ -1,0 +1,31 @@
+id: grp.products.product-commutative-associative.proof-by-universal-property.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Proof A checks each map by hand and needs nothing but the definition.
+  Proof B checks no multiplication at all: it verifies a property of maps and lets the uniqueness argument
+  produce the isomorphism. As written, Proof B covers parts 1 and 4 only. Associativity can be reached
+  the same way in three steps, sketched here. First, the three-factor version of part (a) is part (a)
+  of [[x.grp.products.direct-product.10]], and the three-factor version of part (b) has the same proof
+  as part (b). Second, $(G \times H) \times K$, with the maps $p_1 \circ q$, $p_2 \circ q$ and $r$ (where
+  $q$ and $r$ are its two projections), has the three-factor property. Given homomorphisms $\alpha, \beta,
+  \gamma$ from a group $L$ to $G$, $H$, $K$, part (a) for $G \times H$ gives exactly one homomorphism
+  $\chi : L \to G \times H$ with components $\alpha$ and $\beta$, and part (a) for $(G \times H) \times
+  K$ then gives exactly one homomorphism $\psi : L \to (G \times H) \times K$ with $q \circ \psi = \chi$
+  and $r \circ \psi = \gamma$. Conversely, any $\psi$ with $p_1 \circ q \circ \psi = \alpha$, $p_2 \circ
+  q \circ \psi = \beta$ and $r \circ \psi = \gamma$ has $q \circ \psi = \chi$ by the first uniqueness,
+  and is then this $\psi$ by the second. Third, the same holds for $G \times (H \times K)$, and the three-factor
+  part (b) gives the isomorphism between them. Part (b) of [[x.grp.products.direct-product.10]] does not
+  take this route: it writes the maps down and checks by hand that they are inverse, which is Proof A''s
+  method. Proof B is the one that carries over to other constructions defined by a universal property,
+  such as the direct sum of abelian groups ([[grp.products.coproduct-of-abelian-groups]]).'
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 421
+  last: 434
+source_proof_group:
+- grp.products.product-commutative-associative.proof-swap-coordinates
+- grp.products.product-commutative-associative.proof-by-universal-property
+references:
+- grp.products.coproduct-of-abelian-groups
+- x.grp.products.direct-product.10

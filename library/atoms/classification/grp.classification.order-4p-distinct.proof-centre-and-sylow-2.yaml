@@ -1,0 +1,63 @@
+id: grp.classification.order-4p-distinct.proof-centre-and-sylow-2
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the table of invariants.**
+
+  *Idea.* Compute the order of every element of each group from its normal form, read the involutions, the elements of order $2p$ and the Sylow $2$-subgroup off the result, and find the centres from the twist.
+
+  A Sylow $2$-subgroup has order $4$, so it is $C_4$ if the group has an element of order $4$ and $V_4$ if not; all Sylow $2$-subgroups of one group are conjugate ([[grp.sylow.conjugacy]]), so this does not depend on the choice.
+
+  *$C_{4p}$ and $C_{2p} \times C_2$.* Both are abelian, so the centre is everything. Write them as $C_p \times C_4$ and $C_p \times V_4$ ([[grp.products.crt]]); an element $(u, v)$ has order the least common multiple of the orders of $u$ and $v$. In $C_p \times C_4$: the involution is $(e, v)$ with $v$ of order $2$, the elements of order $4$ are $(e, v)$ with $v$ of order $4$, and the elements of order $2p$ are $(u, v)$ with $u \ne e$ and $v$ of order $2$, $p - 1$ of them. In $C_p \times V_4$: no element has order $4$; the involutions are the $3$ elements $(e, v)$ with $v \ne e$; the elements of order $2p$ are $(u, v)$ with $u \ne e \ne v$, $3(p - 1)$ of them.
+
+  *$D_{2p}$.* The rotations $r^k$ have orders dividing $2p$; exactly $p - 1$ have order $2p$, the $r^k$ with $k$ odd and not divisible by $p$, and one, $r^p$, has order $2$. The $2p$ reflections $r^k s$ are involutions. So there are $2p + 1$ involutions, $p - 1$ elements of order $2p$, and, since $4 \nmid 2p$, no element of order $4$. A rotation $r^k$ is central exactly when $s r^k s^{-1} = r^{-k}$ equals $r^k$, that is when $2k \equiv 0 \pmod{2p}$, so $k \in \lbrace 0, p \rbrace$; no reflection is central, as $s r s^{-1} = r^{-1} \ne r$. The centre is $\lbrace e, r^p \rbrace$.
+
+  *$\mathrm{Dic}_p$.* The powers of $x$ behave as the rotations above: one involution $x^p$, $p - 1$ elements of order $2p$. For an element outside, $(x^k y)^2 = x^k (y x^k y^{-1}) y^2 = x^k x^{-k} x^p = x^p \ne e$, so it has order $4$. So there is exactly one involution, $2p$ elements of order $4$, and the centre is $\lbrace e, x^p \rbrace$ by the computation made for $D_{2p}$ (an outside element inverts $x$, so it is not central, and $x^k$ is central exactly when $x^{-k} = x^k$).
+
+  *$F_{4p}$.* With $a$, $b$ and $i$ as in [[grp.classification.f4p]], part 2 of [[grp.classification.twist-determines-the-group]] gives $(a^k b^j)^n = a^{k(1 + i^j + i^{2j} + \dots + i^{(n-1)j})} b^{nj}$. Take $k \ne 0$ or $j \ne 0$.
+
+  - $j = 0$: the element $a^k$ has order $p$.
+  - $j = 2$: $(a^k b^2)^2 = a^{k(1 + i^2)} b^4 = a^0 = e$, since $i^2 \equiv -1$. So the $p$ elements $a^k b^2$ are involutions.
+  - $j$ odd: $(a^k b^j)^2 = a^{k(1 + i^j)} b^{2j}$ and $b^{2j} = b^2 \ne e$, so the order is not $1$ or $2$. The fourth power is $a^{k s}$ with $s = 1 + u + u^2 + u^3$, $u = i^j$; then $(u - 1) s = u^4 - 1 \equiv 0$, and $u - 1$ is invertible modulo $p$ because $u \ne 1$, so $s \equiv 0$ and the order is $4$. There are $2p$ such elements.
+
+  So the element orders are $1$, $p$, $2$, $4$ only: $p$ involutions and no element of order $2p$. If $a^k b^j$ is central, it commutes with $a$, so $b^j a b^{-j} = a^{i^j} = a$, which forces $j = 0$; then $a^k$ commutes with $b$, so $a^{ik} = a^k$, $(i - 1) k \equiv 0$, and $k \equiv 0$. The centre is $\lbrace e \rbrace$.
+
+  *Non-isomorphism.* An isomorphism preserves being abelian, the order of the centre and the isomorphism type of the Sylow $2$-subgroups. The two abelian groups differ in the Sylow $2$-subgroup. Among the others, $F_{4p}$ alone has centre of order $1$, and $D_{2p}$ and $\mathrm{Dic}_p$ differ in the Sylow $2$-subgroup. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 365
+  last: 390
+cited_uses:
+- atom: grp.classification.f4p
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+- atom: grp.products.crt
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+- atom: grp.zoo.dicn
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+legacy_target: grp.classification.order-4p-distinct
+references:
+- grp.classification.f4p
+- grp.classification.twist-determines-the-group
+- grp.products.crt
+- grp.sylow.conjugacy
+- grp.zoo.dicn
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
+    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  packaging:
+  - Direct computation, then comparison of invariants.

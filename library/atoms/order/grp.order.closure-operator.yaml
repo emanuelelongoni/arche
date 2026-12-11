@@ -1,0 +1,26 @@
+id: grp.order.closure-operator
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (closure operators).** Let $P$ be a poset. A *closure operator* on $P$ is a map $c \colon P \to P$ such that for all $x, y \in P$:
+
+  - (C1) $x \le c(x)$;
+  - (C2) if $x \le y$ then $c(x) \le c(y)$;
+  - (C3) $c(c(x)) = c(x)$.
+
+  An element $x$ is *closed* if $c(x) = x$. An *interior operator* on $P$ is a closure operator on the dual poset $P^{\mathrm{op}}$ ([[grp.order.poset]]): $i(x) \le x$, $i$ is order-preserving, and $i(i(x)) = i(x)$. A closure operator *on the set $X$* is a closure operator on $\mathcal{P}(X)$.
+
+  1. Let $c$ be a closure operator on $X$ and $\mathcal{F}_c$ the set of its closed sets. Then $\mathcal{F}_c$ is intersection-closed, and for every $A \subseteq X$
+  $$c(A) = \bigcap \lbrace C \in \mathcal{F}_c : A \subseteq C \rbrace ,$$
+  so $c(A)$ is the least closed set containing $A$.
+  2. Let $\mathcal{F}$ be an intersection-closed family on $X$, and put $c_{\mathcal{F}}(A) = \bigcap \lbrace C \in \mathcal{F} : A \subseteq C \rbrace$. Then $c_{\mathcal{F}}$ is a closure operator on $X$, and its closed sets are exactly the members of $\mathcal{F}$.
+  3. The maps $c \mapsto \mathcal{F}_c$ and $\mathcal{F} \mapsto c_{\mathcal{F}}$ are mutually inverse bijections between the closure operators on $X$ and the intersection-closed families on $X$.
+  4. In the complete lattice $\mathcal{F}_c$ the join of a subfamily $\mathcal{G}$ is $c\bigl(\bigcup \mathcal{G}\bigr)$.
+  5. The same holds with $\mathcal{P}(X)$ replaced by any complete lattice $L$: closure operators on $L$ correspond to the subsets $M \subseteq L$ that contain the infimum of each of their subsets (the empty subset included, whose infimum is the greatest element of $L$), by $c \mapsto \lbrace x : c(x) = x \rbrace$ and $M \mapsto \bigl(x \mapsto \bigwedge \lbrace m \in M : x \le m \rbrace\bigr)$. Dually, interior operators on $L$ correspond to the subsets containing the supremum of each of their subsets.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 179
+  last: 195
+references:
+- grp.order.poset

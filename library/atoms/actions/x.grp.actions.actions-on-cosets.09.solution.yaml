@@ -1,0 +1,34 @@
+id: x.grp.actions.actions-on-cosets.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) The actions on the four corners and on the four sides of the square, that is on $D_4/\langle s \rangle$ and $D_4/\langle rs \rangle$. (b) The action on $D_4/\langle r^2 \rangle$. (c) $Q_8$.
+
+  (a) Both are faithful and transitive (Exercise 4). They are not isomorphic: the reflection $s = (2\,4)$ fixes the corners $1$ and $3$, but it fixes no side, since it sends the side $\lbrace 1, 2 \rbrace$ to $\lbrace 1, 4 \rbrace$ and $\lbrace 2, 3 \rbrace$ to $\lbrace 4, 3 \rbrace$; isomorphic actions give each element the same number of fixed points ([[grp.actions.stabilisers-under-equivariant-maps]], part 5). Equivalently, $\langle s \rangle$ and $\langle rs \rangle$ are not conjugate.
+
+  (b) $\langle r^2 \rangle$ has index $4$ and is normal, so the action on its four cosets is transitive with kernel $\langle r^2 \rangle$ (Case 2 of the pair).
+
+  (c) In $Q_8$ every subgroup is normal, so the action on $Q_8/L$ has kernel $L$, and it is faithful only for $L = \lbrace 1 \rbrace$ (Exercise 1). Every transitive action is isomorphic to some $Q_8/L$ ([[grp.actions.transitive-is-coset-action]]), so the only faithful one is the action on $Q_8$ itself. Any abelian group has the same property, which is why the question asks for a non-abelian one; $Q_8$ is the smallest, since the non-abelian groups of order $6$ and $8$ other than $Q_8$, namely $S_3$ and $D_4$, have faithful actions on $3$ and $4$ points.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 781
+  last: 804
+solves: x.grp.actions.actions-on-cosets.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.abelian-faithful-transitive-is-regular
+- grp.actions.false-isomorphic-stabilisers-isomorphic-actions
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.actions.transitive-is-coset-action
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Part (a) is a second instance of two transitive actions of one group, on the same number of points,
+    with isomorphic stabilisers, that are not isomorphic; the first is $V_4/\langle a \rangle$ against
+    $V_4/\langle b \rangle$ in [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]. For abelian
+    groups, (c) is [[grp.actions.abelian-faithful-transitive-is-regular]].

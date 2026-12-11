@@ -1,0 +1,24 @@
+id: x.grp.extensions.burnside-normal-complement.02
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  **Exercise 2.** Let $G$ be a finite group with a normal $p$-complement $K$ and an abelian Sylow $p$-subgroup $P$. The following lines, in the right order, prove that $P$ lies in the centre of $N_G(P)$. Two of the lines do not belong. Give the order of the others.
+
+  - (a) Since $K$ is normal, $x k^{-1} x^{-1} \in K$, so $c = k \cdot (x k^{-1} x^{-1}) \in K$.
+  - (b) Since $P$ is abelian, $u$ commutes with every element of $P$, so $c = e$.
+  - (c) Let $u \in N_G(P)$ and $x \in P$, and put $c = u x u^{-1} x^{-1}$.
+  - (d) Also $u x u^{-1} \in P$, because $u$ normalises $P$, so $c = (u x u^{-1})\, x^{-1} \in P$; hence $c \in K \cap P$.
+  - (e) Since $G = KP$, write $u = k w$ with $k \in K$ and $w \in P$.
+  - (f) Since $|K|$ is prime to $p$, every element of $K$ has order prime to $p$, so $c = e$.
+  - (g) As $K \cap P = \lbrace e \rbrace$, $c = e$, so $u$ commutes with $x$; as $u$ and $x$ were arbitrary, $P \le Z(N_G(P))$.
+  - (h) As $P$ is abelian, $w x w^{-1} = x$, so $c = k w x w^{-1} k^{-1} x^{-1} = k x k^{-1} x^{-1}$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 472
+  last: 500
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

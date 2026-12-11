@@ -1,0 +1,16 @@
+id: grp.order.eg-correspondence-in-d4
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the correspondence theorem as an order isomorphism).** Let $D_4 = \langle r, s \rangle$ with $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$, and $Z = Z(D_4) = \lbrace e, r^2 \rbrace$. The subgroups of $D_4$ containing $Z$ are five:
+
+  $$Z,\quad \langle r \rangle,\quad \lbrace e, r^2, s, r^2 s \rbrace,\quad \lbrace e, r^2, rs, r^3 s \rbrace,\quad D_4 .$$
+
+  The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity element of order $2$ ($r^2$, $s^2$ and $(rs)^2$ lie in $Z$), so it is a four-group, with five subgroups: the trivial one, $\lbrace Z, rZ \rbrace$, $\lbrace Z, sZ \rbrace$, $\lbrace Z, rsZ \rbrace$ and the whole quotient. The map $H \mapsto H/Z$ matches the five subgroups above with these five, in the order listed, and keeps inclusion both ways: it is an order isomorphism from the interval $[Z, D_4]$ of $\operatorname{Sub}(D_4)$ onto $\operatorname{Sub}(D_4/Z)$, as [[grp.homs.correspondence]] says it must be. Both are a least element, a greatest element and three pairwise incomparable elements between.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 420
+  last: 426
+references:
+- grp.homs.correspondence

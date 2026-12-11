@@ -1,0 +1,32 @@
+id: grp.homs.eg-simple-groups-and-non-examples
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (simple groups, and groups that are not simple).**
+
+  *Simple.* The cyclic groups $C_p$ of prime order ([[grp.homs.simple-abelian]]). The alternating group $A_5$, of order $60$ ([[grp.permutations.a5-simple]]), and every $A_n$ with $n \ge 5$ ([[grp.permutations.an-simple]]). The projective special linear groups $\operatorname{PSL}_n(F)$ over a field $F$ for $n \ge 2$ ($\operatorname{PSL}_1(F)$ is trivial), apart from $\operatorname{PSL}_2(\mathbb{F}_2)$ and $\operatorname{PSL}_2(\mathbb{F}_3)$ ([[grp.linear.psl-simple]]); among them the group of order $168$ ([[grp.zoo.psl2-f7]]). No non-abelian group of order less than $60$ is simple ([[grp.sylow.no-simple-below-60]]). This lesson proves none of the non-abelian cases. Of them, its proofs and solutions use only the simplicity of $A_5$; the others are cited, not used, except that the remarks on $S_n$ for $n \ge 5$ closing the solutions of Exercises 10 and 16 rest on the list of normal subgroups of $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]), which in turn rests on the simplicity of $A_n$.
+
+  *Not simple.*
+
+  - $S_n$ for $n \ge 3$: the alternating group $A_n$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and it has $n!/2 \ge 3$ elements, so it is neither trivial nor $S_n$. ($S_2 \cong C_2$ is simple.)
+  - $D_n$ for $n \ge 2$: the rotations form a subgroup of index $2$ with $n \ge 2$ elements. ($D_1 \cong C_2$ is simple.)
+  - $Q_8$: its centre $\lbrace 1, -1 \rbrace$ is normal, of order $2$.
+  - $A_4$: the subgroup $V_4$ is normal, of order $4$.
+  - $\mathbb{Z}$: the subgroup $2\mathbb{Z}$ is normal, being a subgroup of an abelian group, and it is neither $\lbrace 0 \rbrace$ nor $\mathbb{Z}$.
+  - $\mathbb{Q}$: the subgroup $\mathbb{Z}$ is normal, not trivial, and not all of $\mathbb{Q}$, since $\tfrac{1}{2} \notin \mathbb{Z}$.
+
+  The script checks the finite claims for $S_3, S_4, S_5, S_6$, for $D_n$ with $2 \le n \le 8$, for $Q_8$ and for $A_4$; the claims about all $n$ are not checked by it.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 411
+  last: 426
+references:
+- grp.cosets.index-two-normal
+- grp.homs.simple-abelian
+- grp.linear.psl-simple
+- grp.permutations.a5-simple
+- grp.permutations.an-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.sylow.no-simple-below-60
+- grp.zoo.psl2-f7

@@ -1,0 +1,25 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.09
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 9.** Let $G$ be a $p$-group with exactly one subgroup of order $p$. The lines below, in the right order, prove that $G$ is cyclic or generalised quaternion. Two lines do not belong. Put the others in order.
+
+  - **A.** If $G \ne A$, the image of $G$ in the group of units is a non-trivial $p$-group, so it has a subgroup of order $p$; let $B$ be the preimage of that subgroup in $G$. Then $[B : A] = p$ and $B$ is not abelian.
+  - **B.** So $[G : A] = 2$, $G = B$, and $G$ is generalised quaternion.
+  - **C.** The centre of $G$ is cyclic, so it is equal to $A$.
+  - **D.** Let $A$ be a maximal normal abelian subgroup of $G$. It is its own centraliser, and it has exactly one subgroup of order $p$, so it is cyclic: $A = \langle x \rangle$. If $G=A$, then $G$ is cyclic and we are done.
+  - **E.** An element $g$ acting by $x \mapsto x^{1 + \lvert A \rvert / 2}$ has $g^2 = x^{2t}$ for an integer $t$, and for a suitable $c$ the element $x^c g$ is an involution outside $A$. This is impossible.
+  - **F.** $B$ has a cyclic subgroup of index $p$ and exactly one subgroup of order $p$, and it is not cyclic; so $p = 2$ and $B$ is generalised quaternion.
+  - **G.** The group of units modulo $\lvert A \rvert$ is cyclic and $G/A$ is a $p$-group, so $G/A$ is cyclic.
+  - **H.** If $[G : A] \ge 4$, the image of $G$ in the group of units contains the residue $1 + \lvert A \rvert / 2$.
+  - **I.** Conjugation, $g x g^{-1} = x^{\rho(g)}$, gives a homomorphism $\rho$ from $G$ to the group of units modulo $\lvert A \rvert$, with kernel $A$.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 679
+  last: 706
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,58 @@
+id: x.grp.linear.gl-and-sl.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) *$U_2(\mathbb{F}_p)$.* Its elements are $E_{12}(x)$, and $E_{12}(x)E_{12}(y) = E_{12}(x + y)$ (multiply out). So $E_{12}(x)^k = E_{12}(kx)$, which is $I$ exactly when $kx = 0$ in $\mathbb{F}_p$. Every non-identity element has order $p$.
+
+  *$U_3(\mathbb{F}_p)$.* Write $u = I + N$ with $N = \begin{pmatrix} 0 & a & c \\ 0 & 0 & b \\ 0 & 0 & 0 \end{pmatrix}$. Then $N^2 = \begin{pmatrix} 0 & 0 & ab \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ and $N^3 = 0$. Since $I$ and $N$ commute, the binomial theorem applies:
+
+  $$(I + N)^k = I + kN + \binom{k}{2} N^2 .$$
+
+  For $p$ odd and $k = p$, both $p$ and $\binom{p}{2} = p(p-1)/2$ are divisible by $p$, so $u^p = I$, and every non-identity element has order $p$. For $p = 2$: $u^2 = I + 2N + N^2 = I + N^2$, which is $I$ exactly when $ab = 0$. So the elements with $a = b = 1$ have order $4$ (as $u^4 = (I + N^2)^2 = I + 2N^2 = I$) and the other non-identity elements have order $2$: in $U_3(\mathbb{F}_2)$, five elements of order $2$ and two of order $4$.
+
+  (b) *Data.* A computer search (the check script) gives these largest orders:
+
+  | | $n = 2$ | $n = 3$ | $n = 4$ | $n = 5$ |
+  |---|---|---|---|---|
+  | $p = 2$ | $2$ | $4$ | $4$ | $8$ |
+  | $p = 3$ | $3$ | $3$ | $9$ | |
+  | $p = 5$ | $5$ | $5$ | | |
+
+  *Conjecture.* The largest order of an element of $U_n(\mathbb{F}_p)$ is the least power $p^k$ with $p^k \ge n$; every element has order dividing it.
+
+  *Proof.* Let $u = I + N \in U_n(\mathbb{F}_p)$. The matrix $N = u - I$ carries $V_j$ into $V_{j-1}$ for each $j$ ([[grp.linear.triangular-and-diagonal-groups]]), so $N^m$ carries $V_j$ into $V_{j-m}$ (read as $0$ when $j \le m$), and $N^n = 0$.
+
+  *Step 1: $(I + N)^{p^j} = I + N^{p^j}$.* For $j = 1$: by the binomial theorem $(I + N)^p = \sum_i \binom{p}{i} N^i$, and $\binom{p}{i}$ is divisible by $p$ for $0 < i < p$, because $p$ divides $p!$ but not $i!\,(p-i)!$. In characteristic $p$ those terms vanish, leaving $I + N^p$. For larger $j$ apply the case $j = 1$ to $I + N^{p^{j-1}}$.
+
+  *Step 2: every element has order dividing $p^k$.* If $p^k \ge n$ then $N^{p^k} = 0$, so $u^{p^k} = I$, and the order of $u$ divides $p^k$ ([[grp.foundations.order-of-element]]).
+
+  *Step 3: some element has order exactly $p^k$.* If $n = 1$ then $U_1(\mathbb{F}_p) = \lbrace I \rbrace$, the least power is $p^0 = 1$, and $I$ has order $1$. So let $n \ge 2$; then $p^0 = 1 < n$, so $k \ge 1$. Take $N_0 = e_{12} + e_{23} + \cdots + e_{n-1,n}$, which sends $e_{j} \mapsto e_{j-1}$ and $e_1 \mapsto 0$. Then $N_0^m e_{m+1} = e_1 \ne 0$ for $m < n$, so $N_0^m \ne 0$ for $m < n$. Let $u_0 = I + N_0$. By minimality of $k$, $p^{k-1} < n$, so $u_0^{p^{k-1}} = I + N_0^{p^{k-1}} \ne I$. The order of $u_0$ divides $p^k$ by Step 2, so it is a power of $p$; it does not divide $p^{k-1}$; so it is $p^k$. $\blacksquare$
+
+  *What else a reader might find.* Every element of $U_n(\mathbb{F}_p)$ has order a power of $p$, so $U_n(\mathbb{F}_p)$ is a $p$-group, and over $\mathbb{Q}$ or $\mathbb{R}$ no non-identity unitriangular matrix has finite order. For if $(I + N)^k = I$ with $k \ge 1$, the same expansion gives $0 = (I + N)^k - I = N\bigl(kI + \tbinom{k}{2}N + \cdots + N^{k-1}\bigr)$; the second factor is $kI$ plus a nilpotent matrix that commutes with it, so it is invertible when $k \ne 0$ in the field (its only eigenvalue is $k$), which holds in characteristic $0$; so $N = 0$. In $U_3(\mathbb{F}_2)$ the counts of five elements of order $2$ and two of order $4$ identify it as $D_4$, which is part of `grp.linear.heisenberg-structure`.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 768
+  last: 810
+solves: x.grp.linear.gl-and-sl.15
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.look-at-the-smallest-case]], [[tech.tabulate-and-guess]], [[tech.expand-one-plus-nilpotent-binomially]].'
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]], [[tech.tabulate-and-guess]], [[tech.expand-one-plus-nilpotent-binomially]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.look-at-the-smallest-case]], [[tech.tabulate-and-guess]], [[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.foundations.order-of-element
+- grp.linear.triangular-and-diagonal-groups
+- grp.sylow.sylow-of-gl
+- tech.expand-one-plus-nilpotent-binomially
+- tech.look-at-the-smallest-case
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]], [[tech.tabulate-and-guess]], [[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - The binomial expansion of $(I + N)^p$ gives the exponent of the Heisenberg group in `grp.linear.heisenberg-structure`
+    and the order of a transvection in `grp.linear.transvection`. That $U_n(\mathbb{F}_p)$ is a Sylow
+    $p$-subgroup of $GL_n(\mathbb{F}_p)$ is [[grp.sylow.sylow-of-gl]].

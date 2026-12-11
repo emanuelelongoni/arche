@@ -1,0 +1,19 @@
+id: grp.products.crt-congruences.proof-euler-idempotents.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Proof A reduces to two moduli and inherits whichever proof of Theorem
+  1 is used; it shows that nothing new happens with more moduli. Proof B never mentions two moduli. Its
+  numbers $y_i$ are idempotents: $y_i \equiv 1$ modulo $m_i$ and $\equiv 0$ modulo the rest, exactly like
+  $\varepsilon_1, \varepsilon_2$ in Proof C of Theorem 1, but found by Euler''s theorem in place of Bezout''s
+  identity. Bezout needs an inverse found by Euclid''s algorithm for each modulus; Euler needs no inverse,
+  only $\varphi(m_i)$, which in general means factorising $m_i$, and it pays with large exponents. Proof
+  B also shows how the solution depends on the right-hand sides: linearly, $x = \sum a_i y_i$.'
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 280
+  last: 297
+source_proof_group:
+- grp.products.crt-congruences.proof-induction-on-moduli
+- grp.products.crt-congruences.proof-euler-idempotents
+references: []

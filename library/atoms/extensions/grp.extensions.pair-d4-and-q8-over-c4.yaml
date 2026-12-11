@@ -1,0 +1,27 @@
+id: grp.extensions.pair-d4-and-q8-over-c4
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Two groups of order 8 over a cyclic subgroup of order 4.**
+
+  *Case 1: $D_4$ and its rotations.* The symmetries of a square form $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$, where $r$ is a quarter turn, $s$ is a reflection and $s r s^{-1} = r^{-1}$. Let $N = \langle r \rangle$, of order $4$ and index $2$, hence normal. The quotient $D_4 / N$ has order $2$. Conjugation by any element outside $N$ inverts $N$: $s r s^{-1} = r^{-1}$, and $(r^i s) r (r^i s)^{-1} = r^i (s r s^{-1}) r^{-i} = r^{-1}$. The reflection $s$ has order $2$, so $\langle s \rangle = \lbrace e, s \rbrace$ is a subgroup. It meets $N$ only in $e$, and $N \langle s \rangle$ contains all eight elements $r^i$ and $r^i s$. So the quotient, a group of order $2$, has a copy inside $D_4$ that sits beside $N$.
+
+  *Case 2: $Q_8$ and the subgroup $\langle i \rangle$.* The quaternion group is $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, and $-1$ central. Let $N = \langle i \rangle = \lbrace 1, i, -1, -i \rbrace$, of order $4$ and index $2$, hence normal. Again the quotient has order $2$, and again conjugation by an element outside $N$ inverts $N$: $j i j^{-1} = j i (-j) = -j(ij) = -jk = -i$, and the same holds for $-j$, $k$ and $-k$, since each of them is $j$ times an element of $N$, which commutes with $i$. But the four elements outside $N$, namely $\pm j$ and $\pm k$, all have order $4$, since each squares to $-1$. A subgroup $K$ with $K \cap N = \lbrace 1 \rbrace$ and $NK = Q_8$ would have order $8 \cdot 1 / 4 = 2$, by the product formula ([[grp.cosets.product-formula]]), so it would consist of $1$ and an element of order $2$ outside $N$. There is none.
+
+  **Prompt.** In both cases there is a cyclic normal subgroup of order $4$, the quotient has order $2$, and the quotient acts on the subgroup in the same way, by inversion. What can be done in Case 1 that cannot be done in Case 2? Phrase it in terms of the quotient map.
+
+  <details>
+  <summary>What the two cases share, and where they part</summary>
+
+  They share the kernel ($C_4$), the quotient ($C_2$) and the action of the quotient on the kernel (inversion). They differ in whether the generator of the quotient can be *lifted* to an element of the same order. Let $\pi$ be the quotient map and $x$ the non-identity element of the quotient. In $D_4$ the lift $s$ of $x$ has order $2$, so the rule $e \mapsto e$, $x \mapsto s$ is a homomorphism from the quotient back into $D_4$ whose composite with $\pi$ is the identity; its image $\lbrace e, s \rbrace$ is a subgroup meeting $N$ only in $e$. In $Q_8$ every lift of $x$ has order $4$: its square is $-1$, which lies in $N$. No homomorphism from the quotient back to $Q_8$ composes with $\pi$ to give the identity, and no subgroup sits beside $N$.
+
+  So the kernel, the quotient and the action do not decide whether the quotient can be copied back into the group. This lesson names that property (*split*) and shows that three ways of saying it are the same: a lift that is a homomorphism, a subgroup beside $N$, and a description of $G$ as a semidirect product.
+
+  </details>
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 102
+  last: 119
+references:
+- grp.cosets.product-formula

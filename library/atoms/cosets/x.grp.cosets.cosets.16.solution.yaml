@@ -1,0 +1,39 @@
+id: x.grp.cosets.cosets.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) In any group $(y^{-1})^n = (y^n)^{-1}$, since $y^n (y^{-1})^n = e$ by cancelling the factors $y y^{-1}$ from the middle outwards. Since $A$ is abelian, also $(xy)^n = x^n y^n$ for all $x, y \in A$ ([[grp.foundations.commuting-powers]]). So $e \in A[n]$, and if $x, y \in A[n]$ then $(x y^{-1})^n = x^n (y^n)^{-1} = e$. By the one-step test, $A[n]$ is a subgroup. Now suppose some $x_0$ satisfies $x_0^n = c$. For any $x \in A$,
+
+  $$x^n = c \iff x^n = x_0^n \iff (x_0^{-1} x)^n = e \iff x_0^{-1} x \in A[n] \iff x \in x_0 A[n],$$
+
+  where the second step uses $(x_0^{-1} x)^n = x_0^{-n} x^n$, and the last is [[grp.cosets.coset-equality]]. So the solutions form the coset $x_0 A[n]$. Put another way: $x \mapsto x^n$ is a homomorphism from $A$ to itself, $A[n]$ is its kernel, and the solutions of $x^n = c$ are the elements with image $c$.
+
+  (b) In additive notation, $A[4] = \lbrace x : 4x \equiv 0 \pmod{12} \rbrace = \lbrace 0, 3, 6, 9 \rbrace$, and $x_0 = 1$ is a solution of $4x \equiv 4$. So the solutions are $1 + \lbrace 0, 3, 6, 9 \rbrace = \lbrace 1, 4, 7, 10 \rbrace$; checking, $4 \cdot 4 = 16 \equiv 4$, $4 \cdot 7 = 28 \equiv 4$ and $4 \cdot 10 = 40 \equiv 4$.
+
+  (c) The solutions of $x^2 = e$ in $S_3$ are $X = \lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$. Suppose $X = gK$ for a subgroup $K$. Since $e \in X$ and an element of a coset represents it, $X = eK = K$, so $X$ would be a subgroup. Likewise, if $X = Kg$ for a subgroup $K$, then $e \in X$ gives $X = Ke = K$, and again $X$ would be a subgroup. But $(1\,2)(1\,3) = (1\,3\,2) \notin X$, so $X$ is not a subgroup. So $X$ is neither a left nor a right coset of any subgroup.
+
+  In (a), the step that fails here without commutativity is the proof that $A[n]$ is a subgroup: in $S_3$, with $x = (1\,2)$ and $y = (1\,3)$, both of square $e$, the element $x y^{-1} = (1\,3\,2)$ has square $(1\,2\,3) \ne e$, so $(x y^{-1})^2 \ne x^2 (y^2)^{-1}$. The chain of equivalences in (a) still holds for this instance, because $c = e$ allows $x_0 = e$, and then the step $(x_0^{-1} x)^2 = x_0^{-2} x^2$ reads $x^2 = x^2$. So the solution set is the set $X$ playing the role of $A[2]$, and it fails to be a coset only because it is not a subgroup. In other non-abelian instances, with $x_0 \ne e$, the step $(x_0^{-1} x)^n = x_0^{-n} x^n$ can fail as well: in $S_3$, with $x_0 = (1\,3\,2)$ and $x = (1\,2)$, we have $x_0^{-1} x = (1\,2\,3)(1\,2) = (1\,3)$, so $(x_0^{-1} x)^2 = e$, while $x_0^{-2} x^2 = (1\,3\,2)$.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 848
+  last: 875
+solves: x.grp.cosets.cosets.16
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]]: the solution set of $x^n = c$ is a fibre of the homomorphism
+    $x \mapsto x^n$, so it is a coset of the kernel $A[n]$.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.eg-matrices-of-fixed-determinant
+- grp.foundations.commuting-powers
+- grp.homs.first-isomorphism
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]]: the solution set of $x^n = c$ is a fibre of the homomorphism $x \mapsto
+    x^n$, so it is a coset of the kernel $A[n]$.'
+  related_uses:
+  - '[[grp.cosets.eg-matrices-of-fixed-determinant]] is a fibre of the determinant; the solutions of a
+    system of linear equations form a translate of the solutions of the homogeneous system; the general
+    statement is part of [[grp.homs.first-isomorphism]].'

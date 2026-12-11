@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.p-groups-nilpotent.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Write $\mathfrak{n}_k$ for the matrices vanishing on the first $k - 1$ superdiagonals, as in the first proof of the theorem, so $U^{(k)} = 1 + \mathfrak{n}_k$, and recall that $U$ has class $c = n - 1$ and $\gamma_j = U^{(j)}$.
+
+  *$U^{(n-k)} \le Z_k$.* By [[grp.nilpotent.central-series]], $\gamma_{c+1-k} \le Z_k$, and $\gamma_{c+1-k} = \gamma_{n-k} = U^{(n-k)}$.
+
+  *$Z_k \le U^{(n-k)}$, by induction on $k$.* For $k = 0$ both are $1$. Suppose $Z_k = U^{(n-k)}$ with $k + 1 \le n - 1$, and let $x = 1 + a \in Z_{k+1}$. Suppose, for a contradiction, that $x \notin U^{(n-k-1)}$. Then $a$ has a non-zero entry on some superdiagonal $m$ with $m < n - k - 1$; take $m$ least, and an entry $a_{i, i+m} \neq 0$. Then $a \in \mathfrak{n}_m$.
+
+  Choose $g = 1 + b$ as follows. If $i + m < n$, let $b = e_{i+m, i+m+1}$. Then $(ab)_{i, i+m+1} = a_{i, i+m} \neq 0$, while $(ba)_{i, \cdot} = 0$ because row $i$ of $b$ is zero. If $i + m = n$, then $i \ge 2$ (as $m \le n - 2$); let $b = e_{i-1, i}$. Then $(ba)_{i-1, i+m} = a_{i, i+m} \neq 0$, while $ab$ is zero outside column $i$, and $i + m \neq i$. In both cases $ab - ba$ has a non-zero entry on superdiagonal $m + 1$.
+
+  Now $[x, g] = 1 + (gx)^{-1}(xg - gx) = 1 + (gx)^{-1}(ab - ba)$. Write $(gx)^{-1} = 1 + d$ with $d \in \mathfrak{n}_1$. Since $ab - ba \in \mathfrak{n}_{m+1}$, the product $d(ab - ba)$ lies in $\mathfrak{n}_{m+2}$, so on superdiagonal $m + 1$ the matrix $[x, g] - 1$ agrees with $ab - ba$ and has a non-zero entry. As $m + 1 < n - k$, $[x, g] \notin U^{(n-k)} = Z_k$. But $x \in Z_{k+1}$ means $[x, g] \in Z_k$ for every $g$: a contradiction. So $Z_{k+1} \le U^{(n-k-1)}$. $\blacksquare$
+
+  So the upper series is the lower series read backwards: $Z_k = \gamma_{n-k}$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 853
+  last: 876
+solves: x.grp.nilpotent.p-groups-nilpotent.15
+techniques:
+- atom: tech.filter-by-superdiagonals
+  citation: '[[tech.filter-by-superdiagonals]].'
+references:
+- grp.nilpotent.central-series
+- grp.nilpotent.false-upper-equals-lower
+- grp.nilpotent.maximal-class-series
+- grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal
+- tech.filter-by-superdiagonals
+annotations:
+  technique_note:
+  - '[[tech.filter-by-superdiagonals]].'
+  related_uses:
+  - '[[grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal]]; [[grp.nilpotent.maximal-class-series]],
+    the other family in this lesson where the two series coincide; [[grp.nilpotent.false-upper-equals-lower]],
+    where they do not.'

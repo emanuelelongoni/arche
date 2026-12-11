@@ -1,0 +1,32 @@
+id: x.tech.count-two-ways.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A double coset is the image of the map $(k, k') \mapsto k g k'$ on $K \times K$, a set of $36$ pairs. Its size is $36$ divided by the size of a fibre, if the fibres all have one size; the false statement on double cosets above warns that the fibre is not $K \cap K$.
+
+  **Answer.** Two double cosets, of sizes $6$ and $18$.
+
+  Fix $g$, and suppose $k_1 g k_1' = k g k'$. Put $x = k^{-1} k_1$. Then $x = g\, k' k_1'^{-1}\, g^{-1}$, so $x$ lies in $K \cap gKg^{-1}$, and $(k_1, k_1') = (kx,\ g^{-1} x^{-1} g\, k')$. Conversely, for each $x \in K \cap gKg^{-1}$ this pair lies in $K \times K$ and gives the same product, and different $x$ give different pairs. So every element of $KgK$ is hit by exactly $|K \cap gKg^{-1}|$ pairs, and
+
+  $$|KgK| = \frac{36}{|K \cap gKg^{-1}|}.$$
+
+  If $g \in K$ then $KgK = K$, with $6$ elements. If $g \notin K$, let $j = g(4) \ne 4$. The subgroup $gKg^{-1}$ is the set of permutations fixing $j$, so $K \cap gKg^{-1}$ is the set of permutations fixing both $4$ and $j$, which has $2$ elements. So $|KgK| = 18$. The double cosets partition $S_4$, and $6 + 18 = 24$, so there is exactly one double coset of each size.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 411
+  last: 432
+solves: x.tech.count-two-ways.09
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.cosets.double-coset-counting
+- grp.cosets.double-coset-size
+- tech.count-two-ways
+- tech.count-two-ways.false-double-coset-size
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - '[[grp.cosets.double-coset-size]]; [[grp.cosets.double-coset-counting]]; [[tech.count-two-ways.false-double-coset-size]].'

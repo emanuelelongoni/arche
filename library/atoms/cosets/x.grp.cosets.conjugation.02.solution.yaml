@@ -1,0 +1,34 @@
+id: x.grp.cosets.conjugation.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answers.** $D_5$: $\lbrace e \rbrace$, $\lbrace r, r^4 \rbrace$, $\lbrace r^2, r^3 \rbrace$, $\lbrace s, rs, r^2 s, r^3 s, r^4 s \rbrace$; sizes $1, 2, 2, 5$. $D_6$: $\lbrace e \rbrace$, $\lbrace r^3 \rbrace$, $\lbrace r, r^5 \rbrace$, $\lbrace r^2, r^4 \rbrace$, $\lbrace s, r^2 s, r^4 s \rbrace$, $\lbrace rs, r^3 s, r^5 s \rbrace$; sizes $1, 1, 2, 2, 3, 3$. In general $(n+3)/2$ classes for $n$ odd and $(n+6)/2$ for $n$ even.
+
+  Use the three rules of [[grp.cosets.eg-classes-of-dn]].
+
+  *Rotations.* $\operatorname{Cl}(r^k) = \lbrace r^k, r^{-k} \rbrace$. This has one element when $r^k = r^{-k}$, that is $r^{2k} = e$, that is $n$ divides $2k$: for $0 \le k < n$ this means $k = 0$, or $k = n/2$ when $n$ is even. The other $n - 1$ or $n - 2$ non-trivial rotations fall into pairs $\lbrace r^k, r^{n-k} \rbrace$.
+
+  *Reflections.* Every element of $D_n$ is $r^j$ or $r^j s$, and conjugating by $r^j s$ is conjugating by $s$ and then by $r^j$ (part 6 of [[grp.cosets.conjugation-preserves-structure]]). So the class of $r^k s$ is the set of $r^{k + 2j} s$ and $r^{-k + 2j} s$ for all integers $j$, exponents taken modulo $n$. If $n$ is odd, $2$ is invertible modulo $n$, so $k + 2j$ takes every value modulo $n$ and all $n$ reflections form one class. If $n$ is even, $k + 2j$ and $-k + 2j$ have the same parity as $k$, and $k + 2j$ takes every value of that parity; so the reflections split into two classes of $n/2$, those $r^i s$ with $i$ even and those with $i$ odd.
+
+  *Counting.* For $n$ odd: $1 + (n-1)/2 + 1 = (n+3)/2$. For $n$ even: $1 + 1 + (n-2)/2 + 2 = (n+6)/2$. For $n = 5$ this gives $4$ classes and for $n = 6$ it gives $6$, matching the lists.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 506
+  last: 527
+solves: x.grp.cosets.conjugation.02
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.eg-classes-of-dn
+- grp.cosets.eg-classes-of-small-groups
+- grp.zoo.dn
+- grp.zoo.infinite-dihedral
+annotations:
+  technique_note:
+  - None from the registry. The solution combines three conjugation rules derived from one relation and
+    sorts the exponents modulo $n$.
+  related_uses:
+  - The two reflection classes for even $n$ are the two kinds of axis seen in $D_4$ ([[grp.cosets.eg-classes-of-small-groups]]).
+    The classes of $D_n$ are listed in [[grp.zoo.dn]]; the same computation for the infinite dihedral
+    group is in [[grp.zoo.infinite-dihedral]].

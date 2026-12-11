@@ -1,0 +1,16 @@
+id: grp.foundations.false-counting-criterion-infinite.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The group $\mathbb{Q}/\mathbb{Z}$ of rational numbers mod $1$ under addition ([[grp.zoo.q-and-q-mod-z]], [[grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1]]). Written additively the equation is $d x = 0$, which says that $d x$ is an integer; its solutions are the classes of $0, \tfrac{1}{d}, \dots, \tfrac{d-1}{d}$, exactly $d$ of them. The group is not cyclic: every element has finite order, so a generator would have finite order and the group would be finite, and it is infinite. A second witness is $\mathbb{Q}$ under addition, where $d x = 0$ has the one solution $0$; it is not cyclic because $\tfrac{a}{2b}$ is not an integer multiple of $\tfrac{a}{b}$ for $a \ne 0$.
+
+  *Where the argument fails.* In the squeeze lemma, at its first line: the elements are sorted by the divisors of $n = |G|$, and the sum is compared with $n$. An infinite group has no $n$. In $\mathbb{Q}/\mathbb{Z}$ everything else is as in a cyclic group: there are exactly $\varphi(d)$ elements of order $d$ for every $d \ge 1$ (the classes of the fractions with denominator $d$ in lowest terms), and exactly one subgroup of order $d$. What is missing is a largest $d$. Proof B fails at the same place: there is no $n/p$. What survives is the statement for finite subgroups: the hypothesis passes to subgroups, so every finite subgroup of such a group is cyclic (Exercise 14).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 443
+  last: 451
+refutes: grp.foundations.false-counting-criterion-infinite
+references:
+- grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1
+- grp.zoo.q-and-q-mod-z

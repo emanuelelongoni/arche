@@ -1,0 +1,63 @@
+id: grp.foundations.cyclic-classification.proof-exponent-map
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the classification: the exponent map is a bijection that adds exponents.**
+
+  *Idea.* $k \mapsto g^k$ turns addition into multiplication by the laws of exponents, is onto because $G$ consists of powers of $g$, and sends $k$ and $l$ to the same element exactly when the order of $g$ divides $k - l$, by [[grp.foundations.distinct-powers]].
+
+  *Part 1.* For integers $j, k$, $\varepsilon(j + k) = g^{j + k} = g^j g^k = \varepsilon(j) \varepsilon(k)$ by [[grp.foundations.laws-of-exponents]]. Every element of $G = \langle g \rangle$ is a power $g^k = \varepsilon(k)$ ([[grp.foundations.generated-subgroup]], part 4), so $\varepsilon$ is onto. Since $g$ has infinite order its powers are pairwise different ([[grp.foundations.distinct-powers]], part 2), so $\varepsilon$ is injective. Hence $\varepsilon$ is an isomorphism.
+
+  *Part 2.* *Well defined.* If $[j] = [k]$ then $n \mid j - k$, and so $g^j = g^k$ by part 1 of [[grp.foundations.distinct-powers]]. *Injective.* If $g^j = g^k$ then $n \mid j - k$ by the same part, so $[j] = [k]$. *Onto.* As in part 1. *Respects the operations.* $\varepsilon_n([j] + [k]) = \varepsilon_n([j + k]) = g^{j + k} = g^j g^k = \varepsilon_n([j])\, \varepsilon_n([k])$. Hence $\varepsilon_n$ is an isomorphism.
+
+  *Part 3.* By parts 1 and 2 every cyclic group is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/n$, according to the order of its generator, which is the order of the group ([[grp.foundations.order-of-cyclic-group]], part 1). An isomorphism is a bijection, so isomorphic groups have the same order; conversely, let $G = \langle g \rangle$ and $H = \langle h \rangle$ with $|g| = |h|$. In the finite case, with exponent maps $\varepsilon_n^G : \mathbb{Z}/n \to G$ and $\varepsilon_n^H : \mathbb{Z}/n \to H$, the map $\varepsilon_n^H \circ (\varepsilon_n^G)^{-1}$ is an isomorphism from $G$ to $H$ ([[grp.foundations.isomorphism-is-an-equivalence]]), and it sends $g^k$ to $[k]$ and then to $h^k$. In the infinite case use $\varepsilon^H \circ (\varepsilon^G)^{-1}$ in the same way. Finally, if $f : G \to H$ is any isomorphism with $f(g) = h$, then $f(g^k) = f(g)^k = h^k$ by part 1 of [[grp.foundations.isomorphism-preserves-order]], so $f$ is the map just constructed. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 334
+  last: 347
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+- atom: grp.foundations.eg-residues-under-addition
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+- atom: grp.foundations.isomorphism-is-an-equivalence
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+- atom: grp.foundations.isomorphism-preserves-order
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+legacy_target: grp.foundations.cyclic-classification
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.generated-subgroup
+- grp.foundations.isomorphism-is-an-equivalence
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-cyclic-group
+annotations:
+  uses_note:
+  - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.isomorphism-preserves-order]].'
+  packaging:
+  - Direct; the infinite and finite cases are treated separately.

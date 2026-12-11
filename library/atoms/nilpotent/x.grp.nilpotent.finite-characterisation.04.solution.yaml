@@ -1,0 +1,35 @@
+id: x.grp.nilpotent.finite-characterisation.04.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) By [[grp.nilpotent.coprime-orders-commute]], $xy = yx$. For commuting elements $(xy)^j = x^j y^j$. If $(xy)^j = e$ then $x^j = y^{-j}$ lies in $\langle x \rangle \cap \langle y \rangle$, whose order divides $m$ and $n$ and so is $1$; hence $x^j = e = y^j$, and $m$ and $n$ both divide $j$, so $mn$ divides $j$. Conversely $(xy)^{mn} = e$. So $|xy| = mn$; this is [[grp.foundations.commuting-coprime-orders]].
+
+  (b) In $S_3$, $x = (1\,2)$ and $y = (1\,2\,3)$ have orders $2$ and $3$, and $xy = (2\,3)$ has order $2$, not $6$.
+
+  (c) $xy$ has order $mn$ by (a). Since $x$ and $y$ commute, $\langle x, y \rangle = \lbrace x^i y^j \rbrace$ has at most $mn$ elements, and it contains $\langle xy \rangle$, which has $mn$. So $\langle x, y \rangle = \langle xy \rangle$ is cyclic.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 551
+  last: 576
+solves: x.grp.nilpotent.finite-characterisation.04
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]], [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.compute-order-as-lcm]], [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.false-coprime-orders-without-commuting
+- grp.foundations.order-of-commuting-product
+- grp.nilpotent.coprime-orders-commute
+- tech.compute-order-as-lcm
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - The order of a product of commuting elements is the subject of [[grp.foundations.order-of-commuting-product]];
+    that coprime orders without commuting give nothing is [[grp.foundations.false-coprime-orders-without-commuting]].

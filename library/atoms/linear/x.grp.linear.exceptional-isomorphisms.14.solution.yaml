@@ -1,0 +1,46 @@
+id: x.grp.linear.exceptional-isomorphisms.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $c$ be a $3$-cycle. It fixes the coset $gH$ exactly when $g^{-1} c g \in H$. But $g^{-1} c g$ is a $3$-cycle, which fixes three points, and an element of $H$ other than the identity fixes at most two ([[grp.linear.fixed-points-of-mobius-maps]]). So $c$ fixes no coset, and $\alpha(c)$ is a permutation of six things of order $3$ with no fixed point: two disjoint $3$-cycles.
+
+  (b) $\alpha$ is a bijection from $S_6$ to itself that preserves orders. By the theorem it maps the set $\mathcal{T}$ of transpositions into the set $\mathcal{T}_3$ of products of three disjoint transpositions. $|\mathcal{T}| = \binom{6}{2} = 15$ and $|\mathcal{T}_3| = 5 \cdot 3 \cdot 1 = 15$ (the partner of the point $1$, then the partner of the smallest remaining point). An injective map between sets of the same finite size is onto, so $\alpha(\mathcal{T}) = \mathcal{T}_3$.
+
+  Next, $\alpha(A_6)$ is a subgroup of index $2$ of $S_6$, hence equal to $A_6$ ([[grp.permutations.unique-subgroup-of-index-two]]); so $\alpha$ maps odd permutations to odd permutations. The odd elements of order $2$ are exactly those of $\mathcal{T}$ and $\mathcal{T}_3$ (the remaining elements of order $2$ are products of two disjoint transpositions, which are even). So $\alpha$ permutes the $30$ elements of $\mathcal{T} \cup \mathcal{T}_3$, and since it maps $\mathcal{T}$ onto $\mathcal{T}_3$, it maps $\mathcal{T}_3$ onto $\mathcal{T}$.
+
+  (c) $gH' = g'H'$ exactly when $g^{-1}g'$ fixes $6$, that is, when $g(6) = g'(6)$. So $gH' \mapsto g(6)$ is a bijection from the cosets to $\lbrace 1, \dots, 6 \rbrace$; number the coset $gH'$ by $g(6)$. An element $k$ sends the coset $gH'$, numbered $g(6)$, to $kgH'$, numbered $k(g(6))$. So $k$ acts on the numbers as $k$ itself: the automorphism is the identity.
+
+  The difference: the cosets of a subgroup that is the stabiliser of a point are the points again. $H$ fixes no point, since it is transitive, so its cosets are six new things, and the way $S_6$ permutes them cannot be the way it permutes the points.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 1107
+  last: 1133
+solves: x.grp.linear.exceptional-isomorphisms.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b);
+    in (c) the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b);
+    in (c) the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b);
+    in (c) the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+references:
+- grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.linear.fixed-points-of-mobius-maps
+- grp.permutations.involution-class-sizes
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.unique-subgroup-of-index-two
+- tech.compare-sizes-to-force-equality
+- tech.fibres-are-cosets
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c)
+    the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.permutations.outer-automorphism-of-s6]] and [[grp.permutations.involution-class-sizes]], which
+    shows that $n = 6$ is the only case in which transpositions have as many elements as another class
+    of elements of order $2$; [[grp.actions.orbit-stabiliser.proof-coset-bijection]] for (c).'

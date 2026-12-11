@@ -1,0 +1,308 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.foundations.subgroups",
+    "title": "Subgroups and the subgroup tests",
+    "cluster": "grp.foundations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.group",
+        "reason": "The definition of a subgroup asks that a subset be a group under the restricted product, and formulation (b) of the definition of a group, with its three operations, is the form the subgroup tests check."
+      },
+      {
+        "id": "grp.foundations.closed-subset",
+        "reason": "The proof of the subgroup tests uses that an equation holding for all elements of G, here associativity, holds for the elements of a subset closed under the product."
+      },
+      {
+        "id": "grp.foundations.identity-and-inverse-unique",
+        "reason": "The proof that a subgroup has the identity and the inverses of G uses that an element of a group has only one inverse; the proof of the subgroup tests uses it to get (b^-1)^-1 = b."
+      },
+      {
+        "id": "grp.foundations.cancellation",
+        "reason": "The proof that a subgroup has the identity of G cancels f from ff = fe; both proofs of the finite subgroup test cancel (a^i = a^j gives a^(j-i) = e, and ax = ay gives x = y); the proof that the union of two subgroups is a subgroup only when one contains the other, and the solutions of Exercises 10, 12, 13, 15 and 18, cancel a factor."
+      },
+      {
+        "id": "grp.foundations.inverse-of-product",
+        "reason": "The solutions of Exercises 11(b) and 13(a) use (xy)^-1 = y^-1 x^-1."
+      },
+      {
+        "id": "grp.foundations.translations-are-bijections",
+        "reason": "Proof B of the finite subgroup test uses that x -> ax is injective on G, and restricts it to the finite subset."
+      },
+      {
+        "id": "grp.foundations.integer-powers",
+        "reason": "The set of powers of an element, and the proofs of the theorem on it and of Proof A of the finite subgroup test, use a^k for every integer k."
+      },
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "The proof that the powers of an element form a subgroup uses a^j a^k = a^(j+k) and (a^k)^-1 = a^-k; Proof A of the finite subgroup test uses a a^(n-1) = a^n; Exercises 6, 7 and 13 compute with powers."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Proof A of the finite subgroup test uses the order of an element and that a^n = e for a of order n; so does Exercise 7; the remark after Exercise 13 speaks of the order of a conjugate."
+      },
+      {
+        "id": "grp.foundations.distinct-powers",
+        "reason": "Statement 3 of the theorem on the powers of an element counts them; the false statement on unions of subgroups uses that an element of order n has n different powers; the false statement on closed subsets and Exercise 18(b) use that the powers of an element of infinite order are pairwise different."
+      },
+      {
+        "id": "grp.foundations.order-divides-group-order",
+        "reason": "The false statement on unions of two subgroups (minimality of its witness) and Exercise 11(c) use that the order of an element of a finite group divides the order of the group, to see that a group of prime order is the set of powers of each of its elements other than e; Exercises 11(c) and 18(e) use it in a group of order 4."
+      },
+      {
+        "id": "grp.foundations.powers-of-a-power",
+        "reason": "The example on the powers of a sixth root of unity quotes its prediction that the powers of g^2 are those of g when g has odd order; Exercise 7 reproves the case it needs, that g is a power of g^k when k is coprime to the order of g."
+      },
+      {
+        "id": "grp.foundations.order-of-conjugate",
+        "reason": "Exercise 13 uses its statement 1, (x g x^-1)^k = x g^k x^-1 for every integer k."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "Exercise 11(c) uses that a group in which every square is e is abelian, for the groups of order 4 that are not cyclic."
+      },
+      {
+        "id": "grp.foundations.square-law-abelian",
+        "reason": "The false statement on squares says where the abelian argument fails, using that (gh)^2 = g^2 h^2 holds exactly when g and h commute."
+      },
+      {
+        "id": "grp.foundations.units-of-a-monoid",
+        "reason": "The false statement that a group inside a monoid shares its identity says that the groups inside a monoid that do share its identity are exactly the subgroups of its group of units."
+      },
+      {
+        "id": "grp.foundations.eg-residues-under-addition",
+        "reason": "The residues modulo n under addition are used in the examples, in the false statement on a group inside a group, and in Exercises 2, 3 and 18."
+      },
+      {
+        "id": "grp.foundations.eg-invertible-matrices",
+        "reason": "The examples, and Exercises 1 and 6, work inside the group of invertible matrices GL_n."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 18 uses that a cyclic group of order n has exactly one subgroup of each order dividing n, and no other subgroups."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The solutions of Exercises 15 and 18 use left cosets gA, and that of Exercise 14(d) right cosets Hg, with the facts that two cosets of one subgroup are equal or disjoint and that left cosets have as many elements as the subgroup."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "Exercise 15 concludes that a subgroup has index 2, that is, exactly two left cosets."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Only as a pointer or a second route, never needed. The false statement on squares remarks that 9 does not divide 12; the solution of Exercise 10 and the Where else of Exercise 11 give it as a second route; the solution of Exercise 9 names it to reject line B; the comparison of the two proofs of the finite subgroup test points to it."
+      },
+      {
+        "id": "grp.classification.order-up-to-15",
+        "reason": "The false statement on squares uses the list of the groups of order less than 12 to say that no smaller group is a witness."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The examples list the subgroups of S_3; Exercises 1, 6, 11 and 12 and the remark in the false statement on squares compute with permutations of three points, composed right to left."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "Witness to the false statements on unions of two and of three subgroups; Exercises 15 and 18."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The pair, the example of a finite group of matrices, the false statement on squares and Exercises 2 and 15 use the eight symmetries of a square."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The example of a finite group of matrices realises Q_8 in GL_2(C); Exercises 2 and 15 use its subgroups."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "Witness to the false statement that the squares form a subgroup."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Second witness to the false statement that the squares form a subgroup."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example of a finite group of matrices and the false statement on squares (D_5) use the dihedral groups."
+      },
+      {
+        "id": "grp.zoo.circle",
+        "reason": "The roots of unity in the examples, in the chain of 2-power roots of unity and in Exercise 19."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "Exercise 19 works in the rationals modulo 1, and Exercise 17 and the false statement on subgroups of Q in the rationals."
+      },
+      {
+        "id": "grp.zoo.euclidean-plane",
+        "reason": "The example of a finite group of matrices places the symmetries of a regular polygon inside the isometries of the plane."
+      },
+      {
+        "id": "grp.zoo.cn",
+        "reason": "Exercises 7 and 18 use cyclic groups of small order."
+      }
+    ],
+    "techniques": [
+      "tech.pigeonhole-on-powers",
+      "tech.compare-sizes-to-force-equality",
+      "tech.take-least-exponent-and-divide",
+      "tech.bezout-on-exponents",
+      "tech.define-the-smallest-such-object",
+      "tech.realise-inside-a-concrete-group",
+      "tech.check-well-definedness",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.look-at-the-smallest-case",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.foundations.finite-subgroup-test",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.finite-cancellative-monoid",
+        "reason": "Proof B of the finite subgroup test is the argument of Proof A of the theorem on finite cancellative monoids (an injective translation of a finite set is onto) run inside a finite subset of a group; Proof A here repeats the repetition of powers of Proof B there."
+      },
+      {
+        "from": "grp.foundations.subgroups-of-z.proof-least-positive-element",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.order-of-element.proof-divide-by-the-least-exponent",
+        "reason": "The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them divides by the least positive one, exactly as Proof A divides each member of H by its least positive member."
+      },
+      {
+        "from": "grp.foundations.subgroups-of-cyclic",
+        "rel": "generalises",
+        "to": "grp.foundations.subgroups-of-z",
+        "reason": "Z is the infinite cyclic group generated by 1, and its subgroups nZ are the sets of powers of the powers of the generator."
+      },
+      {
+        "from": "grp.foundations.generated-subgroup",
+        "rel": "uses",
+        "to": "grp.foundations.intersection-of-subgroups",
+        "reason": "The subgroup generated by a set S is the intersection of all subgroups that contain S, which is a subgroup by the theorem on intersections."
+      },
+      {
+        "from": "grp.foundations.powers-form-a-subgroup",
+        "rel": "specialises",
+        "to": "grp.foundations.generated-subgroup",
+        "reason": "Statement 2 of the theorem shows that the set of powers of a is the smallest subgroup containing a, which is the subgroup generated by the one-element set with element a."
+      },
+      {
+        "from": "grp.foundations.finitely-generated-has-maximal",
+        "rel": "uses",
+        "to": "grp.foundations.union-of-chain",
+        "reason": "The proof applies Zorn's lemma to the proper subgroups containing a given one; that the union of a chain of them is a subgroup is the theorem here."
+      },
+      {
+        "from": "grp.foundations.false-group-needs-ambient-identity",
+        "rel": "contrasts-with",
+        "to": "grp.foundations.subgroup-identity",
+        "reason": "Inside a group, a subset that is a group under the restricted product has the identity of the group; inside a monoid it need not, because the proof cancels in the ambient structure."
+      },
+      {
+        "from": "grp.foundations.union-of-two-subgroups",
+        "rel": "contrasts-with",
+        "to": "grp.foundations.intersection-of-subgroups",
+        "reason": "Every intersection of subgroups is a subgroup, but a union of two is one only when the two are nested."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/subgroups.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson, front matter included; round 2 the 8 units changed after round 1, the opening paragraph of Examples and false neighbours and the Connections section"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 113,
+      "last": 121,
+      "text": "# Subgroups and the subgroup tests\n\nThroughout, $G$ is a group with identity $e$, written multiplicatively. Powers $a^k$ are defined for every integer $k$ ([[grp.foundations.integer-powers]]), and the laws of exponents ([[grp.foundations.laws-of-exponents]]) are used without comment. Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. For a subset $H$ of a group written multiplicatively, $H^{-1}$ means $\\lbrace h^{-1} : h \\in H \\rbrace$ and $gH$ means $\\lbrace gh : h \\in H \\rbrace$.\n\nA group often sits inside a larger one: the even integers inside the integers, the rotations of a square inside all its symmetries, the matrices of determinant $1$ inside the invertible matrices. This lesson says what that means, gives the tests that decide it in a few lines, and shows what survives the two ways of combining subgroups, intersection and union.\n\n## Two cases first"
+    },
+    {
+      "first": 155,
+      "last": 156,
+      "text": "## Statements"
+    },
+    {
+      "first": 234,
+      "last": 235,
+      "text": "## Proofs"
+    },
+    {
+      "first": 402,
+      "last": 405,
+      "text": "## Examples and false neighbours\n\nAll but the last of the false statements at the end of this section are the main theorems with one hypothesis dropped, or with the surrounding structure changed. Dropping $H \\ne \\emptyset$ from the tests: Exercise 8. Dropping finiteness from the finite subgroup test: [[grp.foundations.false-closed-subset-is-subgroup]]. Dropping \"the operation of $G$\" from the definition: [[grp.foundations.false-group-inside-is-subgroup]]. Dropping \"$G$ is a group\" from the lemma on the identity: [[grp.foundations.false-group-needs-ambient-identity]]. Dropping the chain condition: [[grp.foundations.false-union-of-subgroups]]. Replacing two subgroups by three: [[grp.foundations.false-never-union-of-three]]. Replacing $\\mathbb{Z}$ by $\\mathbb{Q}$: [[grp.foundations.false-subgroups-of-q-are-multiples]]. An intersection of arbitrary subsets need not be a subgroup, since a family with one member is its own intersection. The same argument shows that an intersection of subsets closed under the product is again closed under the product. The last false statement, on squares, is a natural set that looks like a subgroup."
+    },
+    {
+      "first": 546,
+      "last": 547,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1099,
+      "last": 1167,
+      "text": "## Techniques in this lesson\n\n**[[tech.pigeonhole-on-powers]]: list the powers in a finite set.** Used in Proof A of [[grp.foundations.finite-subgroup-test]], where two powers of $a$ in the finite set $H$ coincide and give $a^{j-i} = e$. Where else: [[grp.foundations.finite-group-is-torsion.proof-two-powers-coincide]], [[grp.foundations.finite-cancellative-monoid.proof-powers-repeat]].\n\n**[[tech.compare-sizes-to-force-equality]]: on a finite set, injective gives surjective.** Used in Proof B of [[grp.foundations.finite-subgroup-test]] and in Exercise 9, which puts that proof in order. Where else: [[grp.foundations.translations-are-bijections.proof-injective-and-count]], [[grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto]], [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]].\n\n**[[tech.take-least-exponent-and-divide]]: take the least positive element and divide by it.** Used in Proof A of [[grp.foundations.subgroups-of-z]]; Exercises 5 and 18(a) rely on it through that theorem. Where else: [[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]], [[grp.foundations.subgroups-of-cyclic]].\n\n**[[tech.bezout-on-exponents]]: write $1$ as a combination of two exponents.** Used in Exercise 7, where $a = (a^j)^u (a^k)^v$ puts $a$ into $H$. Where else: [[grp.foundations.powers-of-a-power.proof-bezout]], [[grp.foundations.units-mod-n-form-a-group.proof-bezout]].\n\n**[[tech.define-the-smallest-such-object]]: the smallest subgroup containing given data.** Used in the consequence of [[grp.foundations.intersection-of-subgroups]], which exists because intersections of subgroups are subgroups, and in statement 2 of [[grp.foundations.powers-form-a-subgroup]], which describes the smallest subgroup containing $a$ from the inside. Where else: [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-closure]].\n\n**[[tech.realise-inside-a-concrete-group]]: sit inside a known group.** Used in [[grp.foundations.eg-rotation-scaling-matrices]] and [[grp.foundations.eg-finite-groups-of-matrices]], where a set of matrices is shown to be a group by the subgroup tests alone, with associativity and the rest borrowed from $GL_2$. Where else: [[grp.zoo.q8]], [[grp.zoo.dn]].\n\n**[[tech.check-well-definedness]]: two choices give the same answer.** Used in Exercise 16, where the product on a union of groups is defined through a chosen member. Where else: [[grp.cosets.coset-multiplication-well-defined]], [[grp.actions.orbit-stabiliser.proof-coset-bijection]].\n\n**[[tech.test-against-infinite-groups]]: does a counting argument survive without finiteness?** Used in [[grp.foundations.false-closed-subset-is-subgroup]], in [[grp.foundations.false-subgroups-of-q-are-multiples]] and in Exercise 19. Where else: [[grp.foundations.false-torsion-group-is-finite]], [[grp.foundations.eg-chain-of-roots-of-unity]].\n\n**[[tech.search-the-small-groups-first]]: try $V_4$, $S_3$, $D_4$, $Q_8$, $A_4$ in turn.** Used for the witnesses of [[grp.foundations.false-union-of-subgroups]], [[grp.foundations.false-never-union-of-three]] and [[grp.foundations.false-squares-form-subgroup]], and in Exercise 11. Where else: [[grp.cosets.false-converse-of-lagrange]], [[grp.foundations.false-order-of-product-divides-lcm]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in the paragraph before the false statements, which drops each hypothesis of the main theorems in turn, and in Exercises 7(b) and 8. Where else: [[grp.foundations.false-power-of-size-is-neutral-in-a-monoid]], [[grp.foundations.false-cube-law-abelian]].\n\n**[[tech.look-at-the-smallest-case]]: work out the smallest sizes in full.** Used in Exercise 12, where sets of sizes $1$, $2$ and $3$ are taken in turn. Where else: [[grp.foundations.eg-tables-of-order-at-most-four]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: conjugation carries structure.** Used in Exercise 13, where conjugation by $g$ carries $H$ to a subgroup and $\\langle a \\rangle$ to $\\langle g a g^{-1} \\rangle$. Where else: [[grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism]], [[grp.cosets.conjugate-subgroup]].\n\n**[[tech.tabulate-and-guess]]: tabulate, then conjecture.** Used in Exercise 18(a), on the number of subgroups of $\\mathbb{Z}/n$. Where else: [[grp.foundations.subgroup-lattice-of-cyclic]].\n\nTwo moves of this lesson are not in the registry. *Pick one element outside each of two subgroups and multiply* is the proof of [[grp.foundations.union-of-two-subgroups]] and the solutions of Exercises 14 and 15. *Sit inside a known group and check only the tests* is close to [[tech.realise-inside-a-concrete-group]] and is tagged as that.\n\n## Connections\n\n- **What this lesson uses.** The definition of a group in its formulation with three operations ([[grp.foundations.group]]); that equations holding for all elements pass to closed subsets ([[grp.foundations.closed-subset]]); cancellation and the uniqueness of inverses ([[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]]); the laws of exponents and the count of the powers of an element ([[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]]).\n- **Same idea, earlier.** Proof B of the finite subgroup test is the argument by which a finite cancellative monoid is a group, and Proof A repeats that argument's other proof ([[grp.foundations.finite-cancellative-monoid]]). Proof A of the theorem on the subgroups of $\\mathbb{Z}$ is the division by the least exponent that proves that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]]).\n- **What uses it.** Nearly everything later. Within this cluster: the subgroup generated by a set is the intersection of the subgroups containing it ([[grp.foundations.generated-subgroup]], using [[grp.foundations.intersection-of-subgroups]]); the set of powers of $a$ is the case of a single element ([[grp.foundations.powers-form-a-subgroup]]); the existence of maximal subgroups in non-trivial finitely generated groups (every proper subgroup lies in one) goes through unions of non-empty chains ([[grp.foundations.finitely-generated-has-maximal]], using [[grp.foundations.union-of-chain]]); and the subgroups of every cyclic group generalise those of $\\mathbb{Z}$ ([[grp.foundations.subgroups-of-cyclic]]). Outside it: stabilisers ([[grp.actions.stabiliser]]), centralisers ([[grp.cosets.centraliser]]) and kernels are shown to be subgroups by the tests.\n- **Easily confused with.** A non-empty subset closed under the operation, which is a subgroup in a finite group and not in general ([[grp.foundations.false-closed-subset-is-subgroup]]); a group inside a group under another operation ([[grp.foundations.false-group-inside-is-subgroup]]); a group inside a monoid with a different identity ([[grp.foundations.false-group-needs-ambient-identity]], which contrasts with [[grp.foundations.subgroup-identity]]). Unions and intersections behave differently: every intersection of subgroups is a subgroup, a union of two only when they are nested ([[grp.foundations.union-of-two-subgroups]]), and a union of a non-empty chain always.\n- **Searched for and not found.** No connection was found between the finite subgroup test and the theorem on unions of three subgroups beyond their shared use of small examples.\n\n## Check record\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments and checked finite subgroup lists and matrix examples in SageMath. The intersection is taken inside the given group $G$, so the empty family has intersection $G$ and the theorem needs no non-emptiness assumption.\n\n**State.** Written on 5 December 2026 and attacked twice, both times on 5 December 2026, each time by a second agent given only the lesson file. *Round 1* read the whole lesson, front matter included. It re-derived the proofs of the lemma on the identity and inverses, the subgroup tests, both proofs of the finite subgroup test (with its general form for subsets whose elements all have finite order), the theorem on powers, the theorems on intersections, on unions of two subgroups with its consequence and on unions of chains, and both proofs of the theorem on the subgroups of $\\mathbb{Z}$; and it re-derived the solutions of all nineteen exercises, including the minimality arguments in Exercises 11(c) and 12, the coset bookkeeping in Exercises 14(d) and 15, well-definedness and uniqueness in Exercise 16, and the groups with two to five subgroups in Exercise 18. It recomputed in Python the permutations of the square, the subgroup lists of $\\mathbb{Z}/6$, $V_4$ and $S_3$ by brute force, the products in $S_3$ and $A_4$ quoted in the lesson, the table of $2, 4, 6, 8$ modulo $10$, the subgroup counts of $\\mathbb{Z}/n$ for $n \\le 12$, the six subgroups of the pairs of residues modulo $3$, the products in $Q_8$, the relation $SR = R^{-1}S$ and the squares of the dicyclic group, and checked by hand the formulas for $M(a, b)$, $A_s A_t$, the dyadic fractions, the inverse upper triangular matrix and Exercise 17(b); all agreed. It found every witness to have the stated properties, and confirmed that Proof B of the theorem on $\\mathbb{Z}$ is not circular and that the order of lines in Exercise 9 is the only valid one. It raised nine objections: three errors (a wrong permutation product in the false statement on squares, a false closing sentence in the example on small groups, and a remark in the finite subgroup test false for the empty set), two unclear passages and four nits. All nine were resolved by a fix to the text. *Round 2* examined only what the round-1 fixes had changed: the eight units [[grp.foundations.pair-evens-and-rotations]], [[grp.foundations.finite-subgroup-test]] (statement and remark, with its Proofs A and B for context, including the case $n = 1$ and the general form), [[grp.foundations.subgroups-of-z.proof-gcd-of-the-members]] (the whole proof and the comparison of the two proofs), [[grp.foundations.eg-subgroups-of-small-groups]], [[grp.foundations.false-squares-form-subgroup]], and Exercises 3, 8 and 11; the opening paragraph of \"Examples and false neighbours\" and the Connections section; and the Check record and `check` attributes as far as they concern these items. It re-derived each of these proofs and solutions by hand and recomputed in Python the eight symmetries of the square and the products $s \\cdot r^2 s = r^2$ and $s \\cdot rs = r^3$, the products in $S_3$ and $A_4$ quoted, the dicyclic group of order $12$ from its rules with its squares, and by testing every subset the subgroup counts of $S_3$, $\\mathbb{Z}/6$, $\\mathbb{Z}/3$, $\\mathbb{Z}/5$ and $\\mathbb{Z}/7$; all agreed. It found the round-1 fixes in the text and resolving their objections, except one left partial (its objection 4), and it did not read the script. It raised six objections: one gap (the pair did not say whether closure follows from the other two properties), one unclear passage and four nits. All six were resolved by a fix to the text. In all, fifteen objections over two rounds; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. There will be no third attack, so the changes made after round 2 have not been re-attacked: [[grp.foundations.pair-evens-and-rotations]] (the answer, a new sentence on closure with the witness $\\lbrace e, s, rs, r^2 s, r^3 s \\rbrace$, which the script asserts) and Exercise 8 (the answer, on which steps prove which implication, and the Where else); and, outside the units, the opening sentence of \"Examples and false neighbours\", the bullets \"What uses it\" and \"Easily confused with\" under Connections, and this Check record.\n\n**What the script asserts.** `checks/subgroups.py` asserts the concrete claims of the units marked `script`: the pair (the eight symmetries of the square as permutations of the corners, the products of rotations and of reflections, that the reflections with $e$ contain the inverses of their elements and not $s \\cdot rs = r^3$, and an instance of the integer claims on a window); the lists of all subgroups of $\\mathbb{Z}/6$, $V_4$ and $S_3$, found by testing every subset, and their counts against the numbers of elements; the powers of a sixth root of unity, recorded by exponents modulo $6$ and checked symbolically for $\\omega^3 = -1$ and $\\omega^6 = 1$; the eight matrices of $D_4$ (closed, orthogonal, permuting the four corners) and the eight matrices of $Q_8$ with their products and orders; the product, inverse and determinant formulas for the matrices $M(a, b)$, symbolically with sympy; the table of $2, 4, 6, 8$ modulo $10$ with the group axioms checked in full, and the formulas for the matrices $A_t$; the witnesses of the false statements on unions of two and of three subgroups (in $V_4$, $S_3$, $Q_8$ and $D_4$, and that the subgroups of the cyclic groups of orders $1$ to $4$ form chains); for the false statement on squares, the squares of $A_4$ and the products quoted, the dicyclic group of order $12$ built from the rules $a^6 = e$, $x^2 = a^3$, $x a x^{-1} = a^{-1}$ with the group axioms checked in full, its squares, and the squares of $S_3$, $D_4$, $Q_8$ and $D_5$; and the answers to Exercises 2, 3 (with $\\mathbb{Z}/5$ and $\\mathbb{Z}/7$ as further instances of (e)), 5, 6(c) and 6(d), 7(b), 10, 11, 12, 14, 15, 17 and 18 (for Exercise 18, the subgroup counts of $\\mathbb{Z}/n$ for $n \\le 12$, their description by divisors, and the counts for $V_4$, $S_3$, $Q_8$ and the pairs of residues modulo $3$).\n\n**What it does not assert.** No general statement or proof is checked by the script: not the subgroup tests, the finite subgroup test, the theorems on intersections, unions and chains, the subgroups of $\\mathbb{Z}$, or the powers of an element. Several marked units contain general arguments besides their concrete claims (the minimality arguments in the false statement on unions of two subgroups and in Exercises 11 and 12, the proofs in Exercises 6, 14, 15 and 18); these are not checked by machine. For some claims the script checks instances only: the integer claims of the pair and of Exercise 5 on a window of integers; Exercise 7(a) for the subgroups of $\\mathbb{Z}/n$ with $n \\le 12$; Exercise 10 for the subgroups of five small groups; the general part of Exercise 14 for six small groups; Exercise 11(c) only in the sense that the cyclic groups of order at most $5$ and $V_4$ are abelian. The claim in the false statement on squares that no group of order less than $12$ is a witness rests on the list of groups of order less than $12$, which the script does not derive. Units not marked `script` (the definition, all theorems and proofs, the examples on numbers and matrices and on the chain of roots of unity, the false statements on closed subsets, on a group inside a group and on subgroups of $\\mathbb{Q}$, and Exercises 1, 4, 8, 9, 13, 16 and 19) have no script check at all.\n\n**Objections from the first attack.**\n\n1. `grp.foundations.false-squares-form-subgroup`, error. \"Where the argument fails\" wrote $(1\\,2\\,3)^2 (1\\,4\\,2)^2 = (1\\,2\\,3)(1\\,2\\,4)$, but $(1\\,2\\,3)^2 = (1\\,3\\,2)$, so the left side is $(1\\,3\\,2)(1\\,2\\,4)$, which is not $(1\\,3)(2\\,4)$. Fixed: the sentence now reads $(1\\,3\\,2)^2 (1\\,4\\,2)^2 = (1\\,2\\,3)(1\\,2\\,4) = (1\\,3)(2\\,4)$, and adds that $(1\\,3\\,2)(1\\,4\\,2) = (1\\,4)(2\\,3)$, whose square is $e$; the script already asserted both products.\n2. `grp.foundations.eg-subgroups-of-small-groups`, error. The closing sentence said that in all three groups the number of subgroups differs from the number of elements, but $S_3$ has six of each. Fixed: the sentence now gives the two counts for $\\mathbb{Z}/6$ and $V_4$ and says that in $S_3$ both are $6$; the script now asserts the three comparisons.\n3. `grp.foundations.finite-subgroup-test`, error. The remark that a closed subset that is not a subgroup must be infinite and contain an element of infinite order is false for the empty set. Fixed: the remark now speaks of a non-empty closed subset, says which hypothesis of each form cannot be dropped, and adds that non-emptiness cannot be dropped either, the empty set being closed and not a subgroup. The same omission in the bullet \"Easily confused with\" under Connections was fixed too (\"a non-empty subset closed under the operation\").\n4. `x.grp.foundations.subgroups.08`, unclear. The Where else said that the convention that an empty intersection is $G$ keeps [[grp.foundations.intersection-of-subgroups]] from the problem, but that theorem assumes a non-empty family and its proof says so. Fixed: the Where else now says that the theorem avoids the problem by asking for a non-empty family, and that with the convention it would hold for the empty family too.\n5. `lesson.grp.foundations.subgroups` (the opening paragraph of \"Examples and false neighbours\", not a unit), nit. It said that the theorem on intersections has no hypothesis to drop except that the members are subgroups, forgetting that the family is assumed non-empty. Fixed: the paragraph now names both hypotheses, says that without non-emptiness the intersection is undefined as a subset of $G$ (or, by the convention, $G$, and the theorem holds), and that dropping the other gives nothing, since a family with one member is its own intersection.\n6. `x.grp.foundations.subgroups.03`, nit. The solution of (e) said that every group of prime order is a witness, but a group of order $2$ does not have more than two elements. Fixed: \"every group of odd prime order\", with the reason order $2$ is excluded; the script now also checks $\\mathbb{Z}/5$ and $\\mathbb{Z}/7$.\n7. `x.grp.foundations.subgroups.11`, unclear. Part (c) was conditional on the solver's example in (a) having six elements, so asked nothing of a solver with a larger example, and gave away the minimum. Fixed: (c) now asks to show that in every group with fewer than six elements $HK$ is a subgroup for all subgroups $H, K$, and to deduce that an example in (a) has at least six elements; the solution is reordered to match.\n8. `grp.foundations.subgroups-of-z.proof-gcd-of-the-members`, nit. The comparison of the two proofs spoke of members of a subgroup of $\\mathbb{Q}$ \"whose greatest common divisor divides all the others\", which has no clear meaning for rationals. Fixed: \"nor a member of which all the others are integer multiples\".\n9. `grp.foundations.pair-evens-and-rotations`, nit. The answer said that in a finite group closure under the operation alone is enough, but the empty set is closed. Fixed: \"enough for a non-empty subset\".\n\n**Objections from the second attack.**\n\n1. `grp.foundations.pair-evens-and-rotations`, gap. The prompt asks whether any one of the three properties follows from the other two, but the answer never said whether closure under the operation follows from containing the identity and closure under inverses; none of the four subsets settles it. Fixed: the answer now gives $\\lbrace e, s, rs, r^2 s, r^3 s \\rbrace$, which contains $e$ and the inverses of its elements but not $s \\cdot rs = r^3$, and concludes that only the identity follows from the other two, for a non-empty subset; the script asserts the witness.\n2. `x.grp.foundations.subgroups.08`, nit. The solution said that steps 2 to 5 are the proof of \"4 implies 2\", but step 5, from $e$, products and inverses to a subgroup, is \"2 implies 1\". Fixed: steps 2 to 4 are the proof of \"4 implies 2\", and step 5 is \"2 implies 1\".\n3. `x.grp.foundations.subgroups.08`, unclear. The Where else said that the theorem on intersections avoids \"the same problem\" by asking for a non-empty family, but the problems differ: here the empty set satisfies the hypothesis and falsifies the conclusion, while there the empty family makes the intersection undefined, and with the convention the theorem holds. Fixed: the theorem on intersections now asks for a non-empty family \"for a different reason\", namely that the intersection of an empty family is not defined as a subset of $G$, with the convention noted in brackets.\n4. `lesson.grp.foundations.subgroups` (the Connections section, bullet \"Easily confused with\", not a unit), nit. \"A union of a chain always\" is a subgroup is false for the empty chain, whose union is empty; round 1 fixed the same omission earlier in the bullet but not this one. Fixed: \"a union of a non-empty chain always\", and \"every intersection of a non-empty family of subgroups\", to match the theorems.\n5. `lesson.grp.foundations.subgroups` (the Connections section, bullet \"What uses it\", not a unit), nit. \"The existence of maximal subgroups in finitely generated groups\" fails for the trivial group, which has no proper subgroup. Fixed: \"in non-trivial finitely generated groups (every proper subgroup lies in one) goes through unions of non-empty chains\".\n6. `lesson.grp.foundations.subgroups` (the opening paragraph of \"Examples and false neighbours\", not a unit), nit. The first sentence said that the false statements are all the main theorems with a hypothesis dropped or the structure changed, and the last sentence said that the one on squares is not. Fixed: the paragraph now begins \"All but the last of the false statements\"."
+    }
+  ],
+  "units": [
+    "grp.foundations.pair-evens-and-rotations",
+    "grp.foundations.subgroup",
+    "grp.foundations.subgroup-identity",
+    "grp.foundations.subgroup-tests",
+    "grp.foundations.finite-subgroup-test",
+    "grp.foundations.powers-form-a-subgroup",
+    "grp.foundations.intersection-of-subgroups",
+    "grp.foundations.union-of-two-subgroups",
+    "grp.foundations.subgroups-of-z",
+    "grp.foundations.union-of-chain",
+    "grp.foundations.subgroup-identity.proof-idempotent-is-identity",
+    "grp.foundations.subgroup-tests.proof-tests-are-equivalent",
+    "grp.foundations.finite-subgroup-test.proof-inverse-is-a-power",
+    "grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset",
+    "grp.foundations.powers-form-a-subgroup.proof-exponent-laws",
+    "grp.foundations.intersection-of-subgroups.proof-test-in-each-member",
+    "grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference",
+    "grp.foundations.subgroups-of-z.proof-least-positive-element",
+    "grp.foundations.subgroups-of-z.proof-gcd-of-the-members",
+    "grp.foundations.union-of-chain.proof-two-elements-in-one-member",
+    "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+    "grp.foundations.eg-subgroups-of-small-groups",
+    "grp.foundations.eg-powers-of-a-sixth-root-of-unity",
+    "grp.foundations.eg-finite-groups-of-matrices",
+    "grp.foundations.eg-rotation-scaling-matrices",
+    "grp.foundations.eg-chain-of-roots-of-unity",
+    "grp.foundations.false-closed-subset-is-subgroup",
+    "grp.foundations.false-group-inside-is-subgroup",
+    "grp.foundations.false-group-needs-ambient-identity",
+    "grp.foundations.false-union-of-subgroups",
+    "grp.foundations.false-never-union-of-three",
+    "grp.foundations.false-subgroups-of-q-are-multiples",
+    "grp.foundations.false-squares-form-subgroup",
+    "x.grp.foundations.subgroups.01",
+    "x.grp.foundations.subgroups.02",
+    "x.grp.foundations.subgroups.03",
+    "x.grp.foundations.subgroups.04",
+    "x.grp.foundations.subgroups.05",
+    "x.grp.foundations.subgroups.06",
+    "x.grp.foundations.subgroups.07",
+    "x.grp.foundations.subgroups.08",
+    "x.grp.foundations.subgroups.09",
+    "x.grp.foundations.subgroups.10",
+    "x.grp.foundations.subgroups.11",
+    "x.grp.foundations.subgroups.12",
+    "x.grp.foundations.subgroups.13",
+    "x.grp.foundations.subgroups.14",
+    "x.grp.foundations.subgroups.15",
+    "x.grp.foundations.subgroups.16",
+    "x.grp.foundations.subgroups.17",
+    "x.grp.foundations.subgroups.18",
+    "x.grp.foundations.subgroups.19"
+  ]
+}

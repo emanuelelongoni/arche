@@ -1,0 +1,16 @@
+id: grp.abelian.false-p-group-product-of-cyclics-infinite.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The Prüfer group $P$ of [[grp.abelian.false-unique-subgroup-of-order-p-infinite]]: the complex numbers $z$ with $z^{p^k} = 1$ for some $k \ge 0$, under multiplication. Every element of $P$ is a $p$-th power: $e^{2\pi i a / p^k} = \big(e^{2\pi i a / p^{k+1}}\big)^p$, and $e^{2\pi i a / p^{k+1}}$ lies in $P$. Suppose $P$ were the internal direct sum of cyclic subgroups $\langle c_j \rangle$, with no $c_j = 1$; there is at least one, as $P$ is not trivial. Let $|c_1| = p^k$ with $k \ge 1$, and write $c_1 = z^p$ with $z \in P$. Writing $z$ as a product of powers of finitely many $c_j$ and comparing the factors in $\langle c_1 \rangle$, which is allowed by uniqueness in the direct sum, gives $c_1 = c_1^{p t}$ for some integer $t$; so $c_1^{pt - 1} = 1$ and $p^k$ divides $pt - 1$, which is impossible because $p$ does not divide $pt - 1$.
+
+  *Where the argument fails.* The strategy needs an element of largest order to split off, and $P$ has none. Worse, no non-trivial cyclic subgroup of $P$ is a direct factor: every non-trivial subgroup of $P$ contains an element of order $p$, hence the one subgroup of order $p$, so two non-trivial subgroups never meet only in $1$, and a finite cyclic subgroup is never all of $P$. For infinite abelian groups whose element orders are *bounded*, the conclusion does hold (a theorem of Prüfer and Baer); this cluster does not prove it. [[grp.abelian.false-every-abelian-group-sum-of-cyclics]] treats groups such as $\mathbb{Q}$, which have elements of infinite order.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 484
+  last: 492
+refutes: grp.abelian.false-p-group-product-of-cyclics-infinite
+references:
+- grp.abelian.false-every-abelian-group-sum-of-cyclics
+- grp.abelian.false-unique-subgroup-of-order-p-infinite

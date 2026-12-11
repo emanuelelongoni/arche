@@ -1,0 +1,28 @@
+id: grp.series.unique-composition-series.proof-first-step-is-forced
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of (a) $\Leftrightarrow$ (b): the first step is forced.**
+
+  *Idea.* By the recursion, $c(G)$ is a sum of positive numbers, one for each maximal normal subgroup; it is $1$ only if the sum has one term and that term is $1$.
+
+  If $G = 1$, both (a) and (b) hold. Let $G \ne 1$. By part 1 of [[grp.series.counting-composition-series]], $c(G) = \sum_M c(M)$ over the maximal normal subgroups $M$ of $G$. There is at least one $M$ ([[grp.series.maximal-normal-subgroup]]), and $c(M) \ge 1$ for each, since every finite group has a composition series. So $c(G) = 1$ exactly when there is one $M$ and $c(M) = 1$. That is (a) $\Leftrightarrow$ (b). Applying (b) to $M$, then to its unique maximal normal subgroup, and so on, gives the unwound form: the descent is forced at every step, and the forced descent is the composition series. Each of its terms other than $1$ therefore has exactly one maximal normal subgroup, the next term. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 365
+  last: 374
+cited_uses:
+- atom: grp.series.counting-composition-series
+  citation: '[[grp.series.counting-composition-series]], [[grp.series.maximal-normal-subgroup]].'
+- atom: grp.series.maximal-normal-subgroup
+  citation: '[[grp.series.counting-composition-series]], [[grp.series.maximal-normal-subgroup]].'
+legacy_target: grp.series.unique-composition-series
+references:
+- grp.series.counting-composition-series
+- grp.series.maximal-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.counting-composition-series]], [[grp.series.maximal-normal-subgroup]].'
+  packaging:
+  - Direct; the unwinding is an induction on the order.

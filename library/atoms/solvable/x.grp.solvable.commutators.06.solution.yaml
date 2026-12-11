@@ -1,0 +1,36 @@
+id: x.grp.solvable.commutators.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  In commutator notation the claim is $c^k = [x, y^k] = [x^k, y]$. We prove both for every $k \ge 1$, by induction on $k$. For $k = 1$ both are the definition of $c$.
+
+  Suppose $[x, y^k] = c^k$. The second product rule ([[grp.solvable.commutator-identities]]), written with fresh letters as $[a, uv] = [a,u]\,(u [a,v] u^{-1})$ and taken with $a = x$, $u = y^k$ and $v = y$, gives
+  $$ [x, y^{k+1}] = [x, y^k\, y] = [x, y^k]\,(y^k [x,y] y^{-k}) = c^k\,(y^k c\, y^{-k}) = c^{k+1}, $$
+  because $c$ commutes with $y$ and so with $y^k$.
+
+  Suppose $[x^k, y] = c^k$. The first product rule, written as $[uv, w] = (u [v,w] u^{-1})\,[u,w]$ and taken with $u = x$, $v = x^k$ and $w = y$, gives
+  $$ [x^{k+1}, y] = [x\, x^k, y] = (x [x^k, y] x^{-1})\,[x,y] = (x c^k x^{-1})\, c = c^{k+1}, $$
+  because $c$ commutes with $x$, and so does $c^k$.
+
+  So both hold for every $k \ge 1$, in particular for $k \ge 2$; written out, they are the displayed equalities. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 488
+  last: 513
+solves: x.grp.solvable.commutators.06
+techniques:
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]].'
+references:
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-identities
+- lesson.grp.solvable.derived-subgroup
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]].'
+  related_uses:
+  - This is the case of [[grp.solvable.central-commutator-powers]] with one exponent equal to $1$; Proof
+    A of that theorem reaches it by conjugation instead. Expanding commutators of products to reach generators
+    is also how derived subgroups are computed in [[lesson.grp.solvable.derived-subgroup]].

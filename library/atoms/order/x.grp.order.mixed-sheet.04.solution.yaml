@@ -1,0 +1,35 @@
+id: x.grp.order.mixed-sheet.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $m \in \operatorname{Max}(A)$. By $A \sqsubseteq B$ there is $b \in B$ with $m \le b$, and by $B \sqsubseteq A$ there is $a \in A$ with $b \le a$. Then $m \le a$ with $a \in A$, and $m$ is maximal in $A$, so $m = a$; then $m \le b \le m$ gives $b = m$, so $m \in B$. If some $b' \in B$ had $m < b'$, then $b' \le a'$ for some $a' \in A$, and $m < a'$, against the maximality of $m$ in $A$. So $m \in \operatorname{Max}(B)$. By symmetry $\operatorname{Max}(B) \subseteq \operatorname{Max}(A)$.
+
+  (b) It remains to show that in a finite poset $A \approx \operatorname{Max}(A)$; then $\operatorname{Max}(A) = \operatorname{Max}(B)$ gives $A \approx \operatorname{Max}(A) = \operatorname{Max}(B) \approx B$, and $\approx$ is transitive (Exercise 2(a)). $\operatorname{Max}(A) \subseteq A$, so $\operatorname{Max}(A) \sqsubseteq A$. And $A$, with the induced order, is a finite poset, so each $a \in A$ lies below a maximal element of $A$ ([[grp.order.finite-poset-has-maximal]]); that is $A \sqsubseteq \operatorname{Max}(A)$.
+
+  (c) In $\mathbb{N}$ with its usual order, $\operatorname{Max}(\mathbb{N}) = \varnothing = \operatorname{Max}(\varnothing)$, but $\mathbb{N} \not\sqsubseteq \varnothing$. Among subgroups: let $G = \mathbb{Q} \times C_2$, $A$ the set of proper subgroups and $B = \lbrace \mathbb{Q} \times \lbrace 0 \rbrace \rbrace$. The maximal elements of $A$ are the maximal subgroups of $G$, and there is exactly one, $\mathbb{Q} \times \lbrace 0 \rbrace$ ([[grp.order.false-proper-subgroup-in-maximal]]); so $\operatorname{Max}(A) = \operatorname{Max}(B)$. But $\lbrace 0 \rbrace \times C_2 \in A$ lies in no member of $B$, so $A \not\sqsubseteq B$.
+
+  (d) The proper subgroups form a finite poset whose maximal elements are, by definition, the maximal subgroups; by (b) the two families satisfy $\approx$, and the maximal subgroups are $\operatorname{Max}$ of the proper subgroups. Every $p$-subgroup lies in a Sylow $p$-subgroup ([[grp.sylow.containment]]), and Sylow $p$-subgroups are $p$-subgroups; so the two families dominate each other. By (a) they have the same maximal elements. The Sylow $p$-subgroups all have the same order, so none lies strictly inside another, and $\operatorname{Max}$ of the Sylow family is itself; so the Sylow $p$-subgroups are exactly the maximal $p$-subgroups, $\operatorname{Max}$ of the family of all $p$-subgroups. In $S_4$ with $p = 2$ the script lists the $2$-subgroups, of orders $1, 2, 4, 8$, and checks that their maximal elements are the three subgroups of order $8$.
+
+  The statement "every proper subgroup lies in a maximal one" is the relation $\mathcal{A} \sqsubseteq \operatorname{Max}(\mathcal{A})$ for the family $\mathcal{A}$ of proper subgroups; (c) is the failure of that relation in $\mathbb{Q} \times C_2$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 432
+  last: 458
+solves: x.grp.order.mixed-sheet.04
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] in (c): the converse rests on the finite climb, so
+    a witness is sought in $\mathbb{Q} \times C_2$, where the climb fails.'
+references:
+- grp.order.false-proper-subgroup-in-maximal
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-subgroup-exists
+- grp.sylow.containment
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] in (c): the converse rests on the finite climb, so a witness
+    is sought in $\mathbb{Q} \times C_2$, where the climb fails.'
+  related_uses:
+  - '[[grp.order.false-proper-subgroup-in-maximal]]; [[grp.order.maximal-subgroup-exists]]; [[grp.sylow.containment]].'

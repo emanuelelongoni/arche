@@ -1,0 +1,42 @@
+id: x.grp.series.series-and-refinements.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Induction on $n$. For $n = 0$ the series $G = 1$ of length $0$ will do.
+
+  Let $n \ge 1$. The centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]). Take $z \ne e$ in $Z(G)$; its order is $p^a$ with $a \ge 1$, by Lagrange's theorem, and $z' = z^{p^{a-1}}$ has order $p$. Put $Z = \langle z' \rangle$. It has order $p$, and it is normal in $G$ because $z'$ commutes with every element, so $g Z g^{-1} = Z$.
+
+  The quotient $G/Z$ has order $p^{n-1}$. By the induction hypothesis it has a series $G/Z = Q_0 \ge \cdots \ge Q_{n-1} = 1$ with every $Q_i$ normal in $G/Z$ and every factor of order $p$. Splice it with the series $Z \ge 1$ of $Z$ ([[grp.series.splicing-series]]): the result is
+
+  $$G = M_0 \ \ge\ M_1 \ \ge\ \cdots\ \ge\ M_{n-1} = Z \ \ge\ 1, \qquad M_i = \pi^{-1}(Q_i),$$
+
+  with $\pi : G \to G/Z$ the quotient map. Its factors are $M_i / M_{i+1} \cong Q_i / Q_{i+1}$, of order $p$, and $Z / 1$, of order $p$; so there are $n$ factors, each of order $p$. By part 3 of the splicing theorem, the series is normal in $G$: the series of $G/Z$ is normal, and the one term taken from $Z$ other than $1$ is $Z$ itself, which is normal in $G$.
+
+  By the order formula the term $G_{n-k}$ has order $p^k$, which gives a normal subgroup of each order $p^k$.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 776
+  last: 799
+solves: x.grp.series.series-and-refinements.13
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: '[[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.pgroups.central-chain
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.subgroups-of-every-order
+- grp.series.false-normal-series-class-closed-under-extensions
+- grp.series.splicing-series
+- tech.induct-through-the-centre
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The statement, with the stronger conclusion that each factor $G_i/G_{i+1}$ is central in $G/G_{i+1}$,
+    is [[grp.pgroups.central-chain]], and its corollary is [[grp.pgroups.subgroups-of-every-order]]. The
+    splice works because the subgroup taken from below was central, hence normal in $G$; without that,
+    [[grp.series.false-normal-series-class-closed-under-extensions]] shows what goes wrong.

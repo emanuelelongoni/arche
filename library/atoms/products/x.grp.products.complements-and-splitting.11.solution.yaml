@@ -1,0 +1,41 @@
+id: x.grp.products.complements-and-splitting.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* Let $G$ be the group of integer matrices
+
+  $$M(a, b, c) = \begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{Z},$$
+
+  under multiplication. Multiplying out gives $M(a, b, c)\, M(a', b', c') = M(a + a',\ b + b',\ c + c' + a b')$. So $\theta : M(a, b, c) \mapsto (a, b)$ is a surjective homomorphism onto $\mathbb{Z} \times \mathbb{Z}$, and its kernel $N = \lbrace M(0, 0, c) \rbrace$ is normal with $G/N \cong \mathbb{Z} \times \mathbb{Z}$.
+
+  Suppose $K$ were a complement. Then $K \cong G/N$ is abelian ([[grp.products.complements-are-isomorphic]]). $K$ contains an element of each coset of $N$, so it contains some $x = M(1, 0, c)$ and some $y = M(0, 1, c')$. But
+
+  $$xy = M(1, 1, c + c' + 1), \qquad yx = M(1, 1, c + c'),$$
+
+  so $xy \ne yx$, a contradiction.
+
+  *Why the argument for $\mathbb{Z}$ does not carry over.* To split $G \to \mathbb{Z} \times \mathbb{Z}$ one would send the two basis elements $(1, 0)$ and $(0, 1)$ to preimages $x$ and $y$; this defines a homomorphism only if $x$ and $y$ commute. Changing $x$ or $y$ by an element of $N$ does not change the commutator $x y x^{-1} y^{-1} = M(0, 0, 1)$, since $N$ is central here, so no choice of preimages succeeds. For a free group of rank $2$ in place of $\mathbb{Z} \times \mathbb{Z}$ there is no relation to satisfy, and every extension splits ([[grp.extensions.free-quotient-splits]]).
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 759
+  last: 786
+solves: x.grp.products.complements-and-splitting.11
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]].'
+references:
+- grp.extensions.commutator-pairing
+- grp.extensions.free-quotient-splits
+- grp.products.complements-are-isomorphic
+- grp.zoo.heisenberg-p
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]].'
+  related_uses:
+  - The commutator of lifts that cannot be removed is the commutator pairing of a central extension, [[grp.extensions.commutator-pairing]];
+    the same group with entries in $\mathbb{F}_p$ is the Heisenberg group [[grp.zoo.heisenberg-p]], where
+    the same computation shows that the centre has no complement.

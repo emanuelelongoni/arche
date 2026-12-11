@@ -1,0 +1,29 @@
+id: x.grp.pgroups.counting-subgroups.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Since $N$ is normal, $G/N$ is a group, of order $p^{n-j}$. By the correspondence theorem ([[grp.homs.correspondence]]), $K \mapsto K/N$ is a bijection from the subgroups of $G$ containing $N$ to the subgroups of $G/N$, with $|K/N| = |K|/p^j$. So the subgroups of order $p^k$ containing $N$ correspond to the subgroups of $G/N$ of order $p^{k-j}$, and $0 \le k - j \le n - j$. By [[grp.pgroups.counting-subgroups]] applied to $G/N$, their number is $1$ modulo $p$. $\blacksquare$
+
+  *Where normality is used.* Only to form the group $G/N$. For a subgroup $H$ that is not normal, the cosets of $H$ do not form a group, and the subgroups containing $H$ need not lie inside $N_G(H)$, so there is no quotient to pass to. The proof of [[grp.pgroups.counting-subgroups-containing]] avoids quotients by $H$ altogether: it counts pairs $(K, M)$ with $M$ maximal, and it divides only by the Frattini subgroup, which is normal whatever $H$ is. In the language of that proof, $H$ is seen through its image in $G/\Phi(G)$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 663
+  last: 678
+solves: x.grp.pgroups.counting-subgroups.13
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
+- grp.pgroups.counting-subgroups
+- grp.pgroups.counting-subgroups-containing
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The same passage to $G/N$ is the step of [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]],
+    with $N$ central of order $p$, and of [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]].

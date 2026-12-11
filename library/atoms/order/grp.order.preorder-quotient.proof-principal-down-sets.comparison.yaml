@@ -1,0 +1,22 @@
+id: grp.order.preorder-quotient.proof-principal-down-sets.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A checks three axioms on the quotient and so stays inside the
+  quotient; it uses only the two axioms of a preorder, and only transitivity for the independence of representatives,
+  and it shows where the representatives might have mattered. Proof B never checks antisymmetry at all:
+  it maps $X$ into a power set, where antisymmetry is double inclusion of sets, and reads the equivalence
+  relation off as a kernel. Proof B shows something Proof A hides: every preorder, and in particular every
+  partial order, is inclusion between subsets in disguise, which is [[grp.order.down-set-embedding]].
+  Proof A generalises in a different direction: any relation on $X$ that is unchanged when an element
+  is replaced by an equivalent one descends to the classes, which is the move of [[tech.check-well-definedness]].'
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 325
+  last: 344
+source_proof_group:
+- grp.order.preorder-quotient.proof-descend-to-classes
+- grp.order.preorder-quotient.proof-principal-down-sets
+references:
+- grp.order.down-set-embedding
+- tech.check-well-definedness

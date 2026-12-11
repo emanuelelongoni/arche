@@ -1,0 +1,17 @@
+id: grp.order.eg-basis-of-r-over-q
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (a basis of $\mathbb{R}$ over $\mathbb{Q}$).** $\mathbb{R}$ is a vector space over $\mathbb{Q}$. The set $\lbrace 1, \sqrt{2} \rbrace$ is linearly independent over $\mathbb{Q}$: if $a + b\sqrt{2} = 0$ with $a, b \in \mathbb{Q}$ and $b \ne 0$, then $\sqrt{2} = -a/b$ would be rational. By [[grp.order.basis-exists]] it extends to a basis $B$ of $\mathbb{R}$ over $\mathbb{Q}$. For $x \in \mathbb{R}$ let $c_b(x)$ be the coefficient of $b$ in the unique expression of $x$ as a finite $\mathbb{Q}$-combination of elements of $B$; each $c_b$ is $\mathbb{Q}$-linear, by uniqueness.
+
+  - *A homomorphism $\mathbb{R} \to \mathbb{Q}$ that is the identity on $\mathbb{Q}$.* Let $\lambda = c_1$. It is additive, and for $q \in \mathbb{Q}$, $q = q \cdot 1$ is the expression of $q$, so $\lambda(q) = q$. Its kernel $\ker \lambda$ is a complement of $\mathbb{Q}$ in $\mathbb{R}$: every $x$ is $\lambda(x) + (x - \lambda(x))$ with $x - \lambda(x) \in \ker \lambda$, and $\mathbb{Q} \cap \ker \lambda = 0$.
+  - *An automorphism of $(\mathbb{R}, +)$ that is not continuous.* Let $\sigma$ be the $\mathbb{Q}$-linear map that exchanges the basis elements $1$ and $\sqrt{2}$ and fixes every other element of $B$. It is its own inverse, so it is a bijective homomorphism. If $\sigma$ were continuous: $\sigma(q) = q\sigma(1)$ for rational $q$ by $\mathbb{Q}$-linearity, every real is a limit of rationals, and so $\sigma(x) = x\sigma(1) = x\sqrt{2}$ for every real $x$; then $\sigma(\sqrt{2}) = 2$, while $\sigma(\sqrt{2}) = 1$. So $\sigma$ is not continuous.
+
+  With one further consequence of the axiom of choice that this cluster does not prove, that an infinite set $B$ and the set $B \times \lbrace 0, 1 \rbrace$ have the same size, a basis of $\mathbb{R}$ over $\mathbb{Q}$ and one of $\mathbb{R} \times \mathbb{R}$ (or of $\mathbb{C}$) are in bijection, so the groups $(\mathbb{R}, +)$, $(\mathbb{R} \times \mathbb{R}, +)$ and $(\mathbb{C}, +)$ are isomorphic. That step is quoted, not proved here.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 438
+  last: 445
+references:
+- grp.order.basis-exists

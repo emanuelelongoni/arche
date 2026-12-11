@@ -1,0 +1,16 @@
+id: grp.linear.false-pgl3-three-transitive.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $PGL_3(\mathbb{F}_2)$ has order $168$, and $P^2(\mathbb{F}_2)$ has $7 \cdot 6 \cdot 5 = 210$ ordered triples of distinct points; one orbit would need at least $210$ elements. Concretely, nothing carries $(100, 010, 110)$ to $(100, 010, 001)$ ([[grp.linear.eg-collinear-points-stay-collinear]]). This is the smallest witness, and by [[grp.linear.collinear-triples]] the statement fails for every $n \ge 3$ and every field.
+
+  *Where the argument fails.* At "extend three points to a basis": three distinct points are spanned by three vectors that are pairwise independent, and they need not be independent as a triple. Exercise 11 asks for this step in a written-out argument.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 460
+  last: 468
+refutes: grp.linear.false-pgl3-three-transitive
+references:
+- grp.linear.collinear-triples
+- grp.linear.eg-collinear-points-stay-collinear

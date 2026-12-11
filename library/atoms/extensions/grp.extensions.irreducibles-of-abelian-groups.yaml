@@ -1,0 +1,17 @@
+id: grp.extensions.irreducibles-of-abelian-groups
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (abelian groups are the groups whose irreducible complex representations are lines).** Let $G$ be a finite group.
+
+  1. If $G$ is abelian, then every irreducible representation of $G$ over $\mathbb{C}$ has dimension $1$.
+  2. If every irreducible representation of $G$ over $\mathbb{C}$ has dimension $1$, then $G$ is abelian.
+
+  An irreducible representation of a finite group is finite-dimensional, whatever the field: for a non-zero vector $v$ the span of the finitely many vectors $\rho(g)v$ is a non-zero invariant subspace, so it is the whole space, which therefore has dimension at most $|G|$. Part 1 and both of its proofs hold, with the same words, for every finite-dimensional irreducible representation of any abelian group over any algebraically closed field. Over $\mathbb{R}$ part 1 fails ([[grp.extensions.false-schur-scalar-over-any-field]]). The proof of part 2 uses that $G$ is finite, for the regular representation and for Maschke's theorem.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 187
+  last: 194
+references:
+- grp.extensions.false-schur-scalar-over-any-field

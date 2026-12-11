@@ -1,0 +1,27 @@
+id: x.grp.permutations.order-and-cycle-type.06.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $m = 6$: $n = 5$, $(1\,2\,3)(4\,5)$. $m = 10$: $n = 7$, $(1\,2\,3\,4\,5)(6\,7)$. $m = 12$: $n = 7$, $(1\,2\,3\,4)(5\,6\,7)$. $m = 15$: $n = 8$, $(1\,2\,3\,4\,5)(6\,7\,8)$. $m = 30$: $n = 10$, $(1\,2\,3\,4\,5)(6\,7\,8)(9\,10)$. $m = 9$: $n = 9$, a $9$-cycle.
+
+  In each case write $m = q_1 q_2 \cdots q_s$ with the $q_j$ powers of distinct primes: $6 = 2 \cdot 3$, $10 = 2 \cdot 5$, $12 = 4 \cdot 3$, $15 = 3 \cdot 5$, $30 = 2 \cdot 3 \cdot 5$, $9 = 9$. The claim is that the smallest $n$ is $q_1 + \dots + q_s$. The listed elements show that this $n$ is enough, since their cycle lengths are the $q_j$ and their lcm is $m$ by [[grp.permutations.order-from-cycle-type]].
+
+  *No smaller $n$.* Let $\sigma \in S_n$ have order $m$, with cycle lengths $\ell_1, \dots, \ell_r$, so $\operatorname{lcm}(\ell_1, \dots, \ell_r) = m$. For each $j$, write $q_j = p^a$. The power of $p$ in an lcm is the largest power of $p$ dividing one of the numbers, and the power of $p$ in $m$ is $p^a$, so $p^a$ divides some $\ell_i$; choose one such $i$ for each $j$. For a fixed $i$, the $q_j$ assigned to $\ell_i$ are coprime, so their product divides $\ell_i$, and a product of numbers that are each at least $2$ is at least their sum (for two numbers $ab - a - b = (a-1)(b-1) - 1 \ge 0$, and induction on the number of factors). So $\ell_i$ is at least the sum of the $q_j$ assigned to it, and adding over $i$, $n \ge \ell_1 + \dots + \ell_r \ge q_1 + \dots + q_s$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 523
+  last: 540
+solves: x.grp.permutations.order-and-cycle-type.06
+techniques: []
+references:
+- grp.permutations.landau-function
+- grp.permutations.minimal-degree
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The solution splits $m$ into prime powers and compares a product with a sum;
+    this move is not yet a registered technique.
+  related_uses:
+  - The same comparison of a product with a sum is the first step in computing Landau's function ([[grp.permutations.landau-function]],
+    Exercise 7), and the smallest $n$ with $C_m$ inside $S_n$ is the case of cyclic groups of [[grp.permutations.minimal-degree]].

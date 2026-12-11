@@ -1,0 +1,40 @@
+id: x.tech.pass-through-a-characteristic-subgroup.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup is in hand and smaller normal subgroups are wanted: the cue for the move. So for each part the question is whether $D_4$ has a subgroup of the kind asked for that is described without choices. $D_4$ has one cyclic subgroup of order $4$ and two Klein four-subgroups, and two subgroups that look alike are exactly what an automorphism, or a conjugation in a larger group, can exchange.
+
+  **Answer.** (a) True. (b) False.
+
+  Inside $N \cong D_4$ the elements of order $4$ are $r$ and $r^3$; every reflection $r^k s$ has order $2$, and $r^2$ has order $2$.
+
+  (a) So $\langle r \rangle$ is the only cyclic subgroup of $N$ of order $4$, and an automorphism of $N$ maps it to a cyclic subgroup of order $4$, so to itself. It is characteristic in $N$, and normal in $G$.
+
+  (b) Let $G = D_8$, the dihedral group of order $16$, with rotation $\rho$ of order $8$ and reflection $\sigma$, and let $N = \langle \rho^2, \sigma \rangle = \lbrace \rho^{2k}, \rho^{2k} \sigma \rbrace$. It has $8$ elements and index $2$, so it is normal, and it is a copy of $D_4$ with $\rho^2$ for $r$ and $\sigma$ for $s$.
+
+  *$D_8$ has no normal subgroup isomorphic to $V_4$.* The elements of order $2$ in $D_8$ are $\rho^4$ and the reflections $\rho^a \sigma$. Two reflections commute exactly when $\rho^a \sigma \rho^b \sigma = \rho^{a-b}$ equals $\rho^b \sigma \rho^a \sigma = \rho^{b-a}$, that is, when $a - b \equiv 0$ or $4$ modulo $8$; and then their product is $e$ or $\rho^4$. So every Klein four-subgroup of $D_8$ is $\lbrace e, \rho^4, \rho^a \sigma, \rho^{a+4} \sigma \rbrace$ for some $a$. Conjugation by $\rho$ sends $\rho^a \sigma$ to $\rho^{a+2} \sigma$, which is not in that subgroup because $a + 2$ is not congruent to $a$ or $a + 4$ modulo $8$. So none of them is normal.
+
+  The move does not apply because the two Klein four-subgroups of $N$, $\lbrace e, \rho^4, \sigma, \rho^4 \sigma \rbrace$ and $\lbrace e, \rho^4, \rho^2 \sigma, \rho^6 \sigma \rbrace$, are exchanged by $c_\rho$, an automorphism of $N$ that is not a conjugation of $N$. Neither is characteristic in $N$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 418
+  last: 447
+solves: x.tech.pass-through-a-characteristic-subgroup.09
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] in (a). In (b), none from the registry: the
+    witness is found by asking what could exchange the two Klein four-subgroups of $D_4$, and the answer
+    is a larger dihedral group.'
+references:
+- grp.homs.false-normal-is-characteristic
+- grp.zoo.d4
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] in (a). In (b), none from the registry: the witness
+    is found by asking what could exchange the two Klein four-subgroups of $D_4$, and the answer is a
+    larger dihedral group.'
+  related_uses:
+  - '[[grp.zoo.d4]], with its subgroups and automorphisms; Problem 2, where the centre of $D_4$ or of
+    $Q_8$ is passed through in the same way; [[grp.homs.false-normal-is-characteristic]].'

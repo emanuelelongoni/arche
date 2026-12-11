@@ -1,0 +1,37 @@
+id: grp.homs.normal-hall-characteristic.proof-order-in-the-quotient
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on coprime order and index: squeeze the order of a coset.**
+
+  *Idea.* If $g^m = e$, the coset $gH$ has order dividing $m$ in $G/H$, and also dividing $\lvert G/H \rvert$, which is coprime to $m$; so $gH$ is trivial.
+
+  Write $n = [G : H]$, so $\gcd(m, n) = 1$, and $G/H$ is a group of order $n$ because $H$ is normal ([[grp.cosets.quotient-group]]).
+
+  *1.* If $h \in H$ then $h^m = e$, because the order of $h$ divides $\lvert H \rvert = m$ ([[grp.cosets.lagrange]]). Conversely let $g \in G$ with $g^m = e$. In $G/H$, $(gH)^m = g^m H = H$, so the order of $gH$ divides $m$. By Lagrange's theorem in $G/H$ it also divides $n$. Since $\gcd(m, n) = 1$, the order of $gH$ is $1$: $gH = H$, so $g \in H$.
+
+  *2.* Let $K \le G$ with $\lvert K \rvert$ dividing $m$. Every $k \in K$ has order dividing $\lvert K \rvert$, hence dividing $m$, so $k^m = e$ and $k \in H$ by part 1. So $K \subseteq H$. If moreover $\lvert K \rvert = m$, then $K$ is a subset of $H$ with as many elements as $H$, so $K = H$.
+
+  *3.* Let $f \in \operatorname{Aut}(G)$. Then $f(H)$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]]) of order $m$, since $f$ is injective. By part 2, $f(H) = H$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 337
+  last: 352
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
+- atom: grp.homs.kernel-image-subgroups
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
+legacy_target: grp.homs.normal-hall-characteristic
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.kernel-image-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
+  packaging:
+  - Direct.

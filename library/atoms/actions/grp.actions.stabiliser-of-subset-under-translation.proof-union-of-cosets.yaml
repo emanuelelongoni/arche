@@ -1,0 +1,37 @@
+id: grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on translation: $S$ is a union of right cosets.**
+
+  *Idea.* If $K$ carries $S$ to itself, then $K$ carries each element $s$ of $S$ into $S$; so with each $s$, the whole right coset $Ks$ lies in $S$.
+
+  $K$ is the stabiliser of the point $S$ for the action of left translation on $\mathcal{P}(G)$ ([[grp.actions.action-on-subsets]]), so it is a subgroup ([[grp.actions.stabiliser]]).
+
+  *Part 1.* Let $s \in S$ and $k \in K$. Then $ks \in kS = S$. So $Ks \subseteq S$. Since $s = es \in Ks$, the set $S$ is the union of the right cosets $Ks$ for $s \in S$.
+
+  *Part 2.* Let $s \in S$ and $k \in K$. By part 1, $t = ks$ lies in $S$, and $k = ts^{-1} \in Ss^{-1}$. So $K \subseteq Ss^{-1}$. The map $t \mapsto ts^{-1}$ is injective, so $|Ss^{-1}| = |S|$, which is finite; hence $K$ is finite and $|K| \le |S|$.
+
+  *Part 3.* Two right cosets of $K$ are equal or disjoint, and each has $|K|$ elements, because $k \mapsto ks$ is a bijection from $K$ to $Ks$ ([[grp.cosets.coset]]). By part 1, $S$ is the disjoint union of the distinct right cosets of $K$ that it contains; if there are $m$ of them, $|S| = m\,|K|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 285
+  last: 300
+cited_uses:
+- atom: grp.actions.action-on-subsets
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+legacy_target: grp.actions.stabiliser-of-subset-under-translation
+references:
+- grp.actions.action-on-subsets
+- grp.actions.stabiliser
+- grp.cosets.coset
+annotations:
+  uses_note:
+  - '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+  packaging:
+  - 'Direct: a partition into equal pieces.'

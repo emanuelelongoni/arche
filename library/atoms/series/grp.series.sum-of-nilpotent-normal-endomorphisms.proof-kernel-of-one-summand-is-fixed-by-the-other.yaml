@@ -1,0 +1,38 @@
+id: grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the theorem on sums of nilpotents: the kernel of $b$ is fixed by $a$.**
+
+  *Idea.* If $a + b = \mathrm{id}$, an element killed by $b$ is fixed by $a$. A nilpotent map fixes only $e$. So $b$ is injective, and then it cannot be nilpotent.
+
+  Suppose, for a contradiction, that $h = f + g$ is an automorphism, and define $a$ and $b$ as in the set-up of Proof A. As shown there, $a$ and $b$ are nilpotent normal endomorphisms and $x = a(x)\, b(x)$ for all $x \in G$.
+
+  Let $x \in \ker b$. Then $x = a(x)\, b(x) = a(x)$. Applying $a$ repeatedly, $x = a(x) = a^2(x) = \cdots = a^r(x) = e$, where $a^r = 0$. So $\ker b = 1$ and $b$ is injective. But $b$ is nilpotent and $G \ne 1$, so $b$ is not injective (remark 4 of [[grp.series.normal-endomorphism]]). This is a contradiction. So $h$ is not an automorphism, and by [[grp.series.indecomposable-normal-endomorphisms]] it is nilpotent. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 417
+  last: 430
+cited_uses:
+- atom: grp.series.indecomposable-normal-endomorphisms
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
+    [[grp.series.normal-endomorphism-properties]], part 1.'
+- atom: grp.series.normal-endomorphism-properties
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
+    [[grp.series.normal-endomorphism-properties]], part 1.'
+- atom: grp.series.sum-of-endomorphisms
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
+    [[grp.series.normal-endomorphism-properties]], part 1.'
+legacy_target: grp.series.sum-of-nilpotent-normal-endomorphisms
+references:
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.normal-endomorphism
+- grp.series.normal-endomorphism-properties
+- grp.series.sum-of-endomorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
+  packaging:
+  - Contradiction.

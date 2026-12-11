@@ -1,0 +1,30 @@
+id: grp.actions.prime-power-order-by-elements.proof-lagrange-one-way-cauchy-the-other
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the corollary on $p$-groups.**
+
+  *Idea.* Lagrange's theorem gives one direction and Cauchy's theorem the other.
+
+  *Only if.* Let $|G| = p^n$. The order of each element divides $p^n$ by Lagrange's theorem, and the divisors of $p^n$ are $1, p, \dots, p^n$.
+
+  *If.* Suppose every element has order a power of $p$, and let $q$ be any prime dividing $|G|$. By [[grp.actions.cauchy]], $G$ has an element of order $q$. That order is a power of $p$ and a prime, so it is $p$, and $q = p$. So $p$ is the only prime that can divide $|G|$, and $|G|$ is a power of $p$ (it is $1 = p^0$ if no prime divides it). $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 330
+  last: 341
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+legacy_target: grp.actions.prime-power-order-by-elements
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+  packaging:
+  - Two directions, each direct.

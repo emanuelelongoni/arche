@@ -1,0 +1,31 @@
+id: grp.linear.flag-action.proof-choose-the-subspaces-one-at-a-time
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 3: choose the subspaces one at a time.**
+
+  *Idea.* Build a flag from the bottom. Once $W_{k-1}$ is chosen, count the subspaces $W_k$ of the next dimension that contain it, and multiply.
+
+  Fix a subspace $W_{k-1}$ of $\mathbb{F}_q^n$ of dimension $k - 1$, where $1 \le k \le n$. Every subspace $W_k \supset W_{k-1}$ of dimension $k$ is $W_{k-1} + \langle v \rangle$ for a vector $v \notin W_{k-1}$, and conversely each of the $q^n - q^{k-1}$ vectors $v \notin W_{k-1}$ gives such a subspace. A given $W_k$ arises from exactly the vectors of $W_k$ outside $W_{k-1}$, of which there are $q^k - q^{k-1}$. So the number of choices for $W_k$ is
+
+  $$\frac{q^n - q^{k-1}}{q^k - q^{k-1}} = \frac{q^{n-k+1} - 1}{q - 1} = [n - k + 1]_q,$$
+
+  whatever $W_{k-1}$ was. Choosing $W_1, W_2, \dots, W_{n-1}$ in turn, the number of complete flags is $[n]_q [n-1]_q \cdots [2]_q$, which is $\prod_{i=1}^n [i]_q$ because $[1]_q = 1$. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 359
+  last: 374
+cited_uses:
+- atom: grp.linear.counting-subspaces
+  citation: Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$;
+    compare [[grp.linear.counting-subspaces]].
+legacy_target: grp.linear.flag-action
+references:
+- grp.linear.counting-subspaces
+annotations:
+  uses_note:
+  - Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$; compare
+    [[grp.linear.counting-subspaces]].
+  packaging:
+  - Direct count by successive choices.

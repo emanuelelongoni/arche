@@ -1,0 +1,15 @@
+id: grp.solvable.p-complement
+kind: definition
+cluster: solvable
+status: draft
+body: |-
+  **Definition ($p$-complements; Hall subgroups by their order).** Let $G$ be a finite group of order $n$ and $p$ a prime. A **$p$-complement** of $G$ is a Hall $p'$-subgroup: a subgroup $H$ with $p \nmid |H|$ and $[G:H]$ a power of $p$.
+
+  *Order criterion.* For any set of primes $\pi$, a subgroup $H$ of $G$ is a Hall $\pi$-subgroup if and only if $|H| = n_\pi$. Indeed $n = |H| \cdot [G:H]$. If $|H|$ is a $\pi$-number and $[G:H]$ a $\pi'$-number, then by unique factorisation every prime power $p^{a_p}$ exactly dividing $n$ with $p \in \pi$ divides $|H|$, and none with $p \notin \pi$ does, so $|H| = n_\pi$. Conversely, if $|H| = n_\pi$, then $|H|$ is a $\pi$-number and $[G:H] = n_{\pi'}$ is a $\pi'$-number.
+
+  So a $p$-complement is a subgroup of order $n / n_p$, whose index is the order of a Sylow $p$-subgroup. A Hall $\lbrace p \rbrace$-subgroup is a Sylow $p$-subgroup; the trivial subgroup is the Hall $\pi$-subgroup when no prime of $\pi$ divides $n$, and $G$ is its own Hall $\pi$-subgroup when every prime dividing $n$ lies in $\pi$. In particular, if $p$ does not divide $n$, the only $p$-complement of $G$ is $G$. Since all primes outside the prime divisors of $n$ play no part, $\pi$ may always be replaced by its intersection with the set of primes dividing $n$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 134
+  last: 140
+references: []

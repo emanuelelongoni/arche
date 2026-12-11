@@ -1,0 +1,41 @@
+id: x.grp.order.well-defined-map.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False. (e) True.
+
+  Throughout, suppose $(a, b) \sim (c, d)$, that is $ad = bc$.
+
+  (a) $1/2 = 2/4$, but $1 \ne 2$.
+
+  (b) A fraction $a/b$ is non-zero exactly when $a \ne 0$, so $b/a$ is a fraction. The equation $ad = bc$ is the equation $bc = ad$ read backwards, and that says $(b, a) \sim (d, c)$.
+
+  (c) $(a + b)d = ad + bd = bc + bd = b(c + d)$, so $(a + b, b) \sim (c + d, d)$.
+
+  (d) $1/2 = 2/4$, but $1^2/2 = 1/2$ and $2^2/4 = 1$, and $1/2 \ne 1$.
+
+  (e) $a^2 d^2 = (ad)^2 = (bc)^2 = b^2 c^2$, so $(a^2, b^2) \sim (c^2, d^2)$.
+
+  So the rule in (c), adding $1$, and the rule in (e), squaring, respect the relation, while (a) and (d) read off something from the name that the relation does not see.
+
+  **Marking.** The true/false verdicts are fixed. For a "false", any two names of one fraction with different images are accepted.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 459
+  last: 494
+solves: x.grp.order.well-defined-map.02
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.order.eg-fractions-sum
+- grp.order.well-defined-operation
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - Fractions are the quotient set by which the rational numbers are built from the integers; the same
+    check makes addition and multiplication of fractions well defined, as in [[grp.order.well-defined-operation]].
+    The non-example [[grp.order.eg-fractions-sum]] is part (a) in another form.

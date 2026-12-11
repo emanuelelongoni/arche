@@ -1,0 +1,17 @@
+id: grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Comparing the two proofs of part 1.** Both rest on one fact of linear algebra, that a linear map of a non-zero finite-dimensional complex space has an eigenvalue, and both use that an eigenspace of a map commuting with the action is carried to itself. They differ in which subspace they test against irreducibility and so in what they give beyond the theorem.
+
+  - Proof A tests an eigenspace of $\rho(g)$ against the irreducibility of $V$ (inside Schur's lemma) and concludes that $\rho(g)$ is a scalar. That conclusion is about single elements: in an irreducible complex representation of any finite group, every element of the centre acts as a scalar. Exercise 11 turns this into a statement about groups.
+  - Proof B never uses irreducibility until its last line. Before that it shows that every non-zero finite-dimensional complex representation of an abelian group, reducible or not, contains an invariant line. It needs no finiteness of the group and no Maschke. Exercises 13 and 16 use this for the restriction to an abelian subgroup of a non-abelian group, where the restricted representation need not be irreducible. Exercise 4 uses it for an abelian image.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 349
+  last: 365
+source_proof_group:
+- grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars
+- grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector
+references: []

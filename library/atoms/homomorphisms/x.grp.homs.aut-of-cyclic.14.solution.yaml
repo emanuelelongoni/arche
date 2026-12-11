@@ -1,0 +1,35 @@
+id: x.grp.homs.aut-of-cyclic.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** False. The smallest witness is $C_8$.
+
+  *Orders $2$, $4$, $6$ are all realised.* The abelian groups of these orders are $C_2$; $C_4$ and $V_4$; and $C_6$ ([[grp.abelian.finite-structure]]; a group of order $6$ that is abelian is $C_2 \times C_3 \cong C_6$ by [[grp.products.crt]]). By [[grp.homs.aut-of-cyclic]] and the table [[grp.homs.eg-units-table]]: $\operatorname{Aut}(C_3) \cong C_2$, $\operatorname{Aut}(C_5) \cong C_4$, $\operatorname{Aut}(C_8) \cong V_4$, $\operatorname{Aut}(C_7) \cong C_6$.
+
+  *$C_8$ is not realised.* If $\operatorname{Aut}(C_n) \cong C_8$ then $\varphi(n) = 8$. Write $n = \prod p^{a_p}$. Each factor $p^{a_p - 1}(p - 1)$ of $\varphi(n)$ divides $8$, so $p \in \lbrace 2, 3, 5 \rbrace$ with $a_3, a_5 \le 1$, and checking the four choices of $a_3, a_5$ gives $n \in \lbrace 15, 16, 20, 24, 30 \rbrace$. None of these is in the list of [[grp.homs.cyclic-unit-groups]]: $15$ and $30$ have two odd prime factors, $16 = 2^4$, $20 = 4 \cdot 5$ and $24 = 8 \cdot 3$. So none of the five has a cyclic automorphism group, and $C_8$ is not $\operatorname{Aut}(C_n)$ for any $n$.
+
+  Among groups of odd order the statement would fail already for $C_3$, since $\varphi(n)$ is $1$ for $n \le 2$ and even for $n \ge 3$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 767
+  last: 786
+solves: x.grp.homs.aut-of-cyclic.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.finite-structure
+- grp.homs.aut-of-cyclic
+- grp.homs.cyclic-unit-groups
+- grp.homs.eg-units-table
+- grp.homs.false-same-aut-same-group
+- grp.products.crt
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Which groups occur as automorphism groups at all is a harder question; [[grp.homs.false-same-aut-same-group]]
+    shows that the automorphism group forgets most of a group. The search for $\varphi(n) = 8$ is the
+    one in Exercise 8.

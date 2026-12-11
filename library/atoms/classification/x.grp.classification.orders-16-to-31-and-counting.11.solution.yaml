@@ -1,0 +1,33 @@
+id: x.grp.classification.orders-16-to-31-and-counting.11.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  By [[grp.classification.gnu-doubling]], the groups $G \times C_2$, for $G$ running over the $\operatorname{gnu}(n)$ groups of order $n$, are pairwise non-isomorphic groups of order $2n$. Each has a non-trivial centre: if $C_2 = \lbrace e, c \rbrace$, the element $(e, c)$ commutes with everything.
+
+  The dihedral group $D_n = \langle r, s \rangle$, with $r$ of order $n$, $s$ of order $2$ and $s r s^{-1} = r^{-1}$, has order $2n$ and trivial centre when $n$ is odd and at least $3$ ([[grp.zoo.dn]]). A rotation $r^i$ with $0 < i < n$ satisfies $s r^i s^{-1} = r^{-i}$, and $r^{-i} = r^i$ would need $n \mid 2i$, impossible for odd $n$ and $0 < i < n$. A reflection $r^i s$ satisfies $r (r^i s) r^{-1} = r^{i + 1} (s r^{-1} s^{-1}) s = r^{i+1} r s = r^{i + 2} s$, which is not $r^i s$ because $r^2 \ne e$ when $n \ge 3$. So no element other than $e$ is central.
+
+  Hence $D_n$ is not isomorphic to any $G \times C_2$, and it is a group of order $2n$ beyond the $\operatorname{gnu}(n)$ products: $\operatorname{gnu}(2n) \ge \operatorname{gnu}(n) + 1$. $\blacksquare$
+
+  For $n = 1$ it fails: $\operatorname{gnu}(2) = 1 = \operatorname{gnu}(1)$, and $D_1$ is $C_2$.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 717
+  last: 736
+solves: x.grp.classification.orders-16-to-31-and-counting.11
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.eg-s3-times-c2-is-d6
+- grp.classification.gnu-doubling
+- grp.classification.order-30
+- grp.zoo.dn
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same comparison of centres shows $D_{15} \not\cong C_2 \times G$ in [[grp.classification.order-30]].
+    For even $n$ the dihedral group can be a product, $D_6 \cong S_3 \times C_2$ ([[grp.classification.eg-s3-times-c2-is-d6]]),
+    and another group must be found.

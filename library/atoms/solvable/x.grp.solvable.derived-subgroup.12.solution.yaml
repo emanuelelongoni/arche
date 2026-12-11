@@ -1,0 +1,44 @@
+id: x.grp.solvable.derived-subgroup.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $G' = SL_2(\mathbb{F}_3)$, the matrices of determinant $1$, of order $24$; and $G^{\mathrm{ab}}$ is cyclic of order $2$.
+
+  *$G' \le SL_2(\mathbb{F}_3)$.* The determinant is a homomorphism from $G$ to the multiplicative group $\mathbb{F}_3^{\times} = \lbrace 1, 2 \rbrace$, which is abelian, and its kernel is $SL_2(\mathbb{F}_3)$. So by [[grp.solvable.abelianisation-universal-property]] every commutator has determinant $1$.
+
+  *$SL_2(\mathbb{F}_3) \le G'$.* Let
+
+  $$t = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad u = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \qquad d = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} .$$
+
+  Conjugating by $d$ multiplies the entry above the diagonal by $-1$ and the entry below it by $-1$, so $dtd^{-1} = t^{-1}$ and $dud^{-1} = u^{-1}$. Hence $[d, t] = (dtd^{-1})\,t^{-1} = t^{-2} = t$, because $t^3$ is the identity matrix over $\mathbb{F}_3$; likewise $[d, u] = u^{-2} = u$. So $t, u \in G'$. Over $\mathbb{F}_3$ the elementary transvections are $t$, $t^{-1} = t^2$, $u$ and $u^{-1} = u^2$, and they generate $SL_2(\mathbb{F}_3)$ ([[grp.linear.transvections-generate]]). So $SL_2(\mathbb{F}_3) \le G'$.
+
+  *Orders.* $|GL_2(\mathbb{F}_3)| = (9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]). The determinant is onto $\lbrace 1, 2 \rbrace$, since $\det d = 2$, so its kernel has index $2$ and order $24$. Then $G^{\mathrm{ab}} = G / SL_2(\mathbb{F}_3)$ has order $2$, and it is isomorphic to $\mathbb{F}_3^{\times}$ through the determinant.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 630
+  last: 653
+solves: x.grp.solvable.derived-subgroup.12
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]] (the determinant), [[tech.write-generators-as-commutators]].'
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.abelianise]] (the determinant), [[tech.write-generators-as-commutators]].'
+references:
+- grp.linear.order-of-gl
+- grp.linear.transvections-generate
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.derived-series
+- grp.zoo.sl2-f3
+- tech.abelianise
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.abelianise]] (the determinant), [[tech.write-generators-as-commutators]].'
+  related_uses:
+  - The same argument with $d = \operatorname{diag}(a, 1)$ gives $[d, t_b] = t_{(a-1)b}$ for the transvection
+    $t_b$ with entry $b$ above the diagonal, so $GL_n(F)' = SL_n(F)$ whenever $F$ has an element $a \ne
+    0, 1$, and also when $n \ge 3$. It fails for $GL_2(\mathbb{F}_2)$, which is isomorphic to $S_3$ and
+    has derived subgroup of order $3$, while $SL_2(\mathbb{F}_2)$ is the whole group. The derived series
+    of $GL_2(\mathbb{F}_3)$ continues in [[grp.solvable.derived-series]], and $SL_2(\mathbb{F}_3)$ itself
+    is [[grp.zoo.sl2-f3]].

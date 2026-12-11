@@ -1,0 +1,36 @@
+id: grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the theorem on abelian groups: count the solutions of $a^{p^k} = e$.**
+
+  *Idea.* If $a^p = e$ has only $p$ solutions, then $a^{p^k} = e$ has at most $p^k$ solutions for every $k$. So fewer than $p^n$ elements have order less than $p^n$, and some element has order $p^n$.
+
+  Let $A$ be abelian of order $p^n$, $n \ge 1$, with exactly one subgroup $P$ of order $p$. For $k \ge 0$ put
+
+  $$K_k = \lbrace a \in A : a^{p^k} = e \rbrace .$$
+
+  It is the kernel of the homomorphism $a \mapsto a^{p^k}$ of the abelian group $A$, so it is a subgroup, and $K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots$. Here $K_0 = \lbrace e \rbrace$, and $K_1 = P$ by the argument of the second paragraph of Proof A; so $\lvert K_1 \rvert = p$.
+
+  *Claim: $\lvert K_k \rvert \le p^k$ for every $k \ge 0$.* This holds for $k = 0$. Suppose it holds for $k$. The map $\psi \colon K_{k+1} \to K_1$, $\psi(a) = a^{p^k}$, takes its values in $K_1$, because $(a^{p^k})^p = a^{p^{k+1}} = e$, and it is a homomorphism because $A$ is abelian. Its kernel is the set of $a \in K_{k+1}$ with $a^{p^k} = e$, that is $K_k$. So $\lvert K_{k+1} \rvert = \lvert K_k \rvert \cdot \lvert \psi(K_{k+1}) \rvert \le p^k \cdot p$ ([[grp.homs.first-isomorphism]]).
+
+  Now $\lvert K_{n-1} \rvert \le p^{n-1} < p^n = \lvert A \rvert$, so there is $a \in A$ with $a^{p^{n-1}} \ne e$. The order of $a$ divides $p^n$ ([[grp.cosets.lagrange]]) and does not divide $p^{n-1}$, so it is $p^n$, and $A = \langle a \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 232
+  last: 251
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.abelian-unique-subgroup-of-order-p
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; the claim by induction on $k$.

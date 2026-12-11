@@ -1,0 +1,35 @@
+id: x.grp.order.zorn.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 5 is wrong.
+
+  Each member contains some element other than $e$, but different members may contain different ones, and no single one need survive in all of them. In $\mathbb{Z}$ the subgroups $2^k\mathbb{Z}$, $k \ge 0$, form a chain of non-trivial subgroups whose intersection is $\lbrace 0 \rbrace$: a non-zero integer is divisible by only finitely many powers of $2$. In fact the claim is false: $\mathbb{Z}$ has no minimal non-trivial subgroup, since every non-trivial subgroup $n\mathbb{Z}$, $n \ge 1$, strictly contains $2n\mathbb{Z}$.
+
+  The other steps are right. Steps 1 and 2 set up a non-empty poset; step 4 holds because an intersection of subgroups passes the subgroup test; step 6 is correct for the reversed order; step 7 would follow if step 5 were true. The claim does hold for groups with a non-identity element of finite order: if $g$ has order $n > 1$ and $q$ is a prime dividing $n$, then $\langle g^{n/q} \rangle$ has prime order $q$ and so has no non-trivial proper subgroup.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 593
+  last: 622
+solves: x.grp.order.zorn.03
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite
+    group to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite
+    group to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
+references:
+- grp.order.false-acc-implies-dcc
+- grp.order.false-minimal-generating-set
+- grp.order.false-union-of-chain-of-proper
+- tech.dualise-the-statement
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite group
+    to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
+  related_uses:
+  - '[[grp.order.false-minimal-generating-set]], the same failure for generating sets; [[grp.order.false-union-of-chain-of-proper]];
+    [[grp.order.false-acc-implies-dcc]].'

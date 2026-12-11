@@ -1,0 +1,17 @@
+id: grp.products.eg-aut-of-c4-times-c2
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example ($\operatorname{Aut}(C_4 \times C_2)$ has order $8$ and is $D_4$).** Write $C_4 \times C_2$ additively as $\mathbb{Z}/4 \oplus \mathbb{Z}/2$. By [[grp.products.endomorphisms-as-matrices]] an endomorphism is an array
+
+  $$\begin{pmatrix} u & \beta \\ \gamma & \delta \end{pmatrix}, \qquad u \in \operatorname{Hom}(C_4, C_4),\ \beta \in \operatorname{Hom}(C_2, C_4),\ \gamma \in \operatorname{Hom}(C_4, C_2),\ \delta \in \operatorname{Hom}(C_2, C_2) .$$
+
+  Here $u$ is multiplication by some $u \in \mathbb{Z}/4$; $\beta$ sends $1$ to $0$ or $2$; $\gamma$ is zero or reduction modulo $2$; $\delta$ is zero or the identity. So there are $4 \cdot 2 \cdot 2 \cdot 2 = 32$ endomorphisms. With $a = (1, 0)$ and $b = (0, 1)$, the endomorphism sends $a$ to $(u, \gamma(1))$ and $b$ to $(\beta(1), \delta(1))$. It is an automorphism exactly when $u$ is a unit, $1$ or $3$, and $\delta$ is the identity; the other two entries are free. (This is found in Exercise 4 by counting images of generators.) So $|\operatorname{Aut}(C_4 \times C_2)| = 2 \cdot 2 \cdot 2 = 8$. Write $(u, \beta(1), \gamma(1))$ for the automorphism with these entries, and $\delta = \mathrm{id}$; it sends $(s, t)$ to $(us + \beta(1) t,\ \gamma(1) s + t)$, with $\gamma(1) s$ read modulo $2$. The group is non-abelian: Exercise 4 exhibits two automorphisms $\psi = (1, 2, 0)$ and $\mu = (1, 0, 1)$ with $\psi \mu \ne \mu \psi$. It has five elements of order $2$, namely $(1, 0, 1)$, $(1, 2, 0)$, $(3, 0, 0)$, $(3, 0, 1)$ and $(3, 2, 0)$; for the identification below it is enough that $\psi$ and $\chi = (3, 0, 0)$ are two different ones, each of which applied twice gives the identity (Exercise 4). Of the two non-abelian groups of order $8$, $D_4$ and $Q_8$ ([[grp.classification.order-8]]), only $D_4$ has more than one element of order $2$. So $\operatorname{Aut}(C_4 \times C_2) \cong D_4$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 509
+  last: 515
+references:
+- grp.classification.order-8
+- grp.products.endomorphisms-as-matrices

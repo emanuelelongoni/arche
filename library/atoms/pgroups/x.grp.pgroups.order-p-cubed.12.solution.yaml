@@ -1,0 +1,30 @@
+id: x.grp.pgroups.order-p-cubed.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Order $27$: $H_3$ and $C_3^3$ (each with $26$ elements of order $3$), or $C_9 \rtimes C_3$ and $C_9 \times C_3$ (each with $8$ of order $3$ and $18$ of order $9$). Each pair consists of an abelian and a non-abelian group, so the two are not isomorphic ([[grp.pgroups.eg-groups-of-order-27]]).
+
+  *Nothing smaller.* The odd prime powers below $27$ are $3, 5, 7, 11, 13, 17, 19, 23$ and $9, 25$. A group of prime order $p$ is cyclic, so there is only one up to isomorphism. A group of order $p^2$ is $C_{p^2}$, with $p - 1$ elements of order $p$, or $C_p \times C_p$, with $p^2 - 1$ ([[grp.pgroups.order-p-squared-classification]]); these numbers differ. So no two non-isomorphic groups of these orders have the same counts.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 783
+  last: 798
+solves: x.grp.pgroups.order-p-cubed.12
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: commutativity separates groups that the element counts
+    do not.'
+references:
+- grp.pgroups.eg-groups-of-order-27
+- grp.pgroups.false-modular-distinguished-by-order-statistics
+- grp.pgroups.false-order-statistics-determine-p-cubed
+- grp.pgroups.order-16-invariants
+- grp.pgroups.order-p-squared-classification
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: commutativity separates groups that the element counts do not.'
+  related_uses:
+  - '[[grp.pgroups.false-order-statistics-determine-p-cubed]]; [[grp.pgroups.false-modular-distinguished-by-order-statistics]],
+    the smallest such pair of $2$-groups, at order $16$; [[grp.pgroups.order-16-invariants]].'

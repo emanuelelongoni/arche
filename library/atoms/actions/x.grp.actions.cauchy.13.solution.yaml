@@ -1,0 +1,26 @@
+id: x.grp.actions.cauchy.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  *Divides.* Each element's order divides $|G|$ (Lagrange's theorem), so $|G|$ is a common multiple of the orders, and the least common multiple divides every common multiple.
+
+  *Same primes.* A prime dividing the exponent divides $|G|$, since the exponent divides $|G|$. Conversely, if a prime $p$ divides $|G|$, Cauchy's theorem gives an element of order $p$, and $p$ divides the least common multiple of the orders. $\blacksquare$
+
+  *Example.* $V_4$ has order $4$ and exponent $2$. A less degenerate one: $A_4$ has order $12$, and its elements have orders $1$, $2$ and $3$, so its exponent is $6$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 757
+  last: 774
+solves: x.grp.actions.cauchy.13
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.actions.prime-power-order-by-elements
+annotations:
+  technique_note:
+  - None from the registry. Lagrange's theorem gives one direction and Cauchy's theorem the other.
+  related_uses:
+  - For a finite abelian group the exponent is the largest order of an element ([[grp.abelian.exponent]]),
+    and the group is cyclic exactly when its exponent equals its order. The corollary [[grp.actions.prime-power-order-by-elements]]
+    is the case where the exponent is a power of $p$.

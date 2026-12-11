@@ -1,0 +1,28 @@
+id: grp.solvable.eg-derived-series-of-gl2-f3
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (the derived series of $GL_2(\mathbb{F}_3)$).** The derived series of $G = GL_2(\mathbb{F}_3)$ is
+
+  $$GL_2(\mathbb{F}_3) \;>\; SL_2(\mathbb{F}_3) \;>\; Q \;>\; \lbrace \pm I \rbrace \;>\; 1, \qquad \text{of orders } 48,\ 24,\ 8,\ 2,\ 1,$$
+
+  where $Q$ is a copy of the quaternion group $Q_8$ described below. So $GL_2(\mathbb{F}_3)$ is solvable of derived length $4$.
+
+  *The group $Q$.* For $A \in SL_2(\mathbb{F}_3)$ with trace $\tau$, the Cayley–Hamilton theorem gives $A^2 = \tau A - I$. If $\tau = 0$ then $A^2 = -I$, so $A$ has order $4$. The matrices of trace $0$ and determinant $1$ are $\begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ with $bc = -1 - a^2$: for $a = 0$, $bc = 2$, two choices of $(b, c)$; for $a = \pm 1$, $bc = 1$, two choices each. So there are $6$ of them. Let $Q$ be the set of these six together with $\pm I$. It is closed under conjugation by elements of $GL_2(\mathbb{F}_3)$, because conjugation keeps the trace and the determinant. With $i = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and $j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, both of trace $0$, one has $i^2 = j^2 = (ij)^2 = -I$ and $ji = -ij$, and $Q = \lbrace \pm I, \pm i, \pm j, \pm ij \rbrace$; these are the relations of the quaternion group, so $Q$ is a subgroup isomorphic to $Q_8$, with one element of order $2$ and six of order $4$. So $Q$ is a normal subgroup of $G$ of order $8$. (The script checks each of these products.)
+
+  *The orders.* An invertible matrix over $\mathbb{F}_3$ has as first row any of the $9 - 1 = 8$ non-zero vectors, and as second row any of the $9 - 3 = 6$ vectors that are not multiples of the first, so $|G| = 48$. The determinant is a homomorphism from $G$ onto $\mathbb{F}_3^\times = \lbrace 1, -1 \rbrace$ (it takes the value $d$ on $\mathrm{diag}(d, 1)$), with kernel $SL_2(\mathbb{F}_3)$, so $|SL_2(\mathbb{F}_3)| = 48/2 = 24$.
+
+  *$G' = SL_2(\mathbb{F}_3)$.* As $\mathbb{F}_3^\times$ is abelian and the determinant has kernel $SL_2(\mathbb{F}_3)$, $G' \le SL_2(\mathbb{F}_3)$, a group of order $24$. With $h = \mathrm{diag}(-1, 1)$ and $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ the triangular example gives $[h, u] = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix} = u$, of order $3$. And $G' \ge SL_2(\mathbb{F}_3)' = Q$ by the next paragraph and Part 2 of [[grp.solvable.derived-series-functorial]]. So $|G'|$ is divisible by $3$ and by $8$ (Lagrange), and $G' \le SL_2(\mathbb{F}_3)$ forces $G' = SL_2(\mathbb{F}_3)$.
+
+  *$SL_2(\mathbb{F}_3)' = Q$.* The quotient $SL_2(\mathbb{F}_3)/Q$ has order $3$, so it is abelian, and $SL_2(\mathbb{F}_3)' \le Q$. The commutator $[u, i]$ has trace $0$ (the script computes it), so $SL_2(\mathbb{F}_3)'$ contains an element of order $4$. It is normal in $SL_2(\mathbb{F}_3)$, and the six elements of order $4$ form one conjugacy class of $SL_2(\mathbb{F}_3)$ (checked by the script), so it contains all six, and with them $\pm I$. So $SL_2(\mathbb{F}_3)' = Q$.
+
+  *$Q' = \lbrace \pm I \rbrace$ and the end.* $[i, j] = -I$, so $Q' \ne 1$; and $Q/\lbrace \pm I \rbrace$ has order $4$, so it is abelian ([[grp.pgroups.order-p-squared]]) and $Q' \le \lbrace \pm I \rbrace$. Finally $\lbrace \pm I \rbrace$ is abelian. This agrees with [[grp.solvable.eg-derived-subgroup-of-q8]].
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 349
+  last: 365
+references:
+- grp.pgroups.order-p-squared
+- grp.solvable.derived-series-functorial
+- grp.solvable.eg-derived-subgroup-of-q8

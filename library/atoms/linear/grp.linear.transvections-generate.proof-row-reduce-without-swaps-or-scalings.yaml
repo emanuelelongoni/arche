@@ -1,0 +1,55 @@
+id: grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A that transvections generate: row reduction without swaps or scalings.**
+
+  *Idea.* Row reduction usually swaps rows and divides a row by its pivot. Neither is needed: adding a suitable multiple of a lower row to the top row turns the corner entry into $1$, after which additions clear the first row and column, and induction on $n$ finishes. The determinant never changes, so what is left at the end is $\mathrm{diag}(1, \dots, 1, \det A)$.
+
+  We prove by induction on $n \ge 1$: for every $A \in GL_n(F)$ there are products $P$ and $Q$ of elementary transvections (the empty product being $I$) with $PAQ = \mathrm{diag}(1, \dots, 1, \det A)$. Every elementary transvection has determinant $1$, being triangular with diagonal entries $1$, so each step below keeps the determinant of the current matrix equal to $\det A$.
+
+  For $n = 1$ take $P = Q = I$: $A$ is the $1 \times 1$ matrix $(\det A)$.
+
+  Let $n \ge 2$ and $A = (a_{kl}) \in GL_n(F)$. Its first column is not zero, because $A$ is invertible.
+
+  *Step 1: put a non-zero entry below the corner.* If $a_{k1} = 0$ for every $k \ge 2$, then $a_{11} \ne 0$; replace $A$ by $E_{21}(1)A$, which adds row $1$ to row $2$ and so has $a_{11}$ in position $(2, 1)$. Now some $k \ge 2$ has $a_{k1} \ne 0$.
+
+  *Step 2: make the corner $1$.* If $a_{11} \ne 1$, replace $A$ by $E_{1k}(c)A$ with $c = (1 - a_{11})/a_{k1}$, for the $k$ of Step 1. This adds $c$ times row $k$ to row $1$, and the new corner entry is $a_{11} + c a_{k1} = 1$.
+
+  *Step 3: clear the first column.* For each $k \ge 2$ replace $A$ by $E_{k1}(-a_{k1})A$, which subtracts $a_{k1}$ times row $1$ from row $k$ and makes the entry $(k, 1)$ zero. These steps change only row $k$, so they do not disturb one another or row $1$. Now the first column is $e_1$.
+
+  *Step 4: clear the first row.* For each $l \ge 2$ replace $A$ by $A E_{1l}(-a_{1l})$, which subtracts $a_{1l}$ times column $1$ from column $l$. Column $1$ is $e_1$, so this changes only the entry $(1, l)$, which becomes $0$.
+
+  The matrix is now block diagonal, with $1$ in the corner and an $(n - 1) \times (n - 1)$ block $A_1$, and $\det A_1 = \det A$ by expanding along the first column. By induction there are products $P_1$ and $Q_1$ of $(n-1) \times (n-1)$ elementary transvections with $P_1 A_1 Q_1 = \mathrm{diag}(1, \dots, 1, \det A)$. Put each factor $E_{ij}(c)$ of $P_1$ and $Q_1$ into the lower right block of an $n \times n$ identity matrix; the result is $E_{i+1, j+1}(c)$, an elementary transvection, and block multiplication shows that the products $\tilde P_1$, $\tilde Q_1$ of these satisfy $\tilde P_1\, \mathrm{diag}(1, A_1)\, \tilde Q_1 = \mathrm{diag}(1, \dots, 1, \det A)$. Collecting the left factors of Steps 1 to 3 and $\tilde P_1$ into $P$, and the right factors of Step 4 and $\tilde Q_1$ into $Q$, gives $PAQ = \mathrm{diag}(1, \dots, 1, \det A)$.
+
+  If $\det A = 1$ this says $PAQ = I$, so $A = P^{-1} Q^{-1}$. The inverse of a product of elementary transvections is a product of elementary transvections, since $E_{ij}(c)^{-1} = E_{ij}(-c)$ ([[grp.linear.elementary-matrix-relations]], part 1). So every element of $SL_n(F)$ is a product of elementary transvections, and these lie in $SL_n(F)$: part 1 holds. Part 2 follows, because each $E_{ij}(c)$ with $c \ne 0$ is a transvection, $E_{ij}(0) = I$, and every transvection lies in $SL_n(F)$ ([[grp.linear.transvection-properties]], part 3). $\blacksquare$
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 237
+  last: 262
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
+    (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
+    matrix.'
+- atom: grp.linear.elementary-matrix-relations
+  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
+    (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
+    matrix.'
+- atom: grp.linear.transvection-properties
+  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
+    (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
+    matrix.'
+legacy_target: grp.linear.transvections-generate
+references:
+- grp.foundations.generated-subgroup
+- grp.linear.elementary-matrix-relations
+- grp.linear.transvection-properties
+annotations:
+  uses_note:
+  - '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part
+    3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
+    matrix.'
+  packaging:
+  - Induction on $n$; inside each step a direct construction.

@@ -1,0 +1,16 @@
+id: grp.nilpotent.central-series-definition
+kind: definition
+cluster: nilpotent
+status: draft
+body: |-
+  **Definition and proposition (central series).** A *central series* of $G$ of length $n \ge 0$ is a chain of subgroups
+
+  $$1 = G_0 \le G_1 \le \cdots \le G_n = G \qquad \text{with} \qquad [G_{i+1}, G] \le G_i \ \text{ for } 0 \le i < n .$$
+
+  Repeated terms are allowed. In a central series every $G_i$ is normal in $G$, and the condition $[G_{i+1}, G] \le G_i$ is equivalent to $G_{i+1}/G_i \le Z(G/G_i)$. So a central series is the same thing as a chain of normal subgroups from $1$ to $G$ in which each factor $G_{i+1}/G_i$ lies in the centre of $G/G_i$. In particular every factor of a central series is abelian; the converse fails ([[grp.nilpotent.eg-abelian-factors-not-central]]).
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 103
+  last: 109
+references:
+- grp.nilpotent.eg-abelian-factors-not-central

@@ -1,0 +1,35 @@
+id: grp.linear.cross-ratio.proof-normalise-three-of-the-four-points
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on the cross-ratio.**
+
+  *Idea.* The cross-ratio is where the fourth point lands once the first three are put at $\infty, 0, 1$; since that placing is unique, the landing place is all that distinguishes one quadruple from another.
+
+  Write $Q = (z_1, z_2, z_3, z_4)$ and let $n_Q$ be the element sending $(z_1, z_2, z_3)$ to $(\infty, 0, 1)$, so $\operatorname{cr}(Q) = n_Q \cdot z_4$.
+
+  *Statement 1.* Let $h \in PGL_2(F)$. The element $n_Q h^{-1}$ sends $(h \cdot z_1, h \cdot z_2, h \cdot z_3)$ to $(\infty, 0, 1)$, so by uniqueness it is $n_{h \cdot Q}$. Hence $\operatorname{cr}(h \cdot Q) = n_Q h^{-1} \cdot (h \cdot z_4) = n_Q \cdot z_4 = \operatorname{cr}(Q)$.
+
+  *Statement 2.* If $Q' = h \cdot Q$ then $\operatorname{cr}(Q') = \operatorname{cr}(Q)$ by statement 1. Conversely, if both equal $\lambda$ then $n_Q \cdot Q = (\infty, 0, 1, \lambda) = n_{Q'} \cdot Q'$, so $n_{Q'}^{-1} n_Q$ carries $Q$ to $Q'$. An element carrying $Q$ to $Q'$ carries $(z_1, z_2, z_3)$ to the first three points of $Q'$, so there is only one ([[grp.linear.pgl2-sharply-three-transitive]]).
+
+  *Statement 3.* The identity sends $(\infty, 0, 1)$ to $(\infty, 0, 1)$, so $\operatorname{cr}(\infty, 0, 1, \lambda) = \lambda$.
+
+  *Statement 4.* By statements 2 and 3 the rule $Q \mapsto \operatorname{cr}(Q)$ induces a bijection from the set of orbits to $F \setminus \lbrace 0, 1 \rbrace$ (the set of quadruples is not empty when $|F| \ge 3$). Over $\mathbb{F}_q$ this set has $q - 2$ elements, so there is one orbit exactly when $q = 3$.
+
+  *The formula.* It is the formula of [[grp.linear.pgl2-sharply-three-transitive]] for $n_Q$, evaluated at $z_4$. When $z_4 = \infty$ it gives $n_Q \cdot \infty = (z_3 - z_1)/(z_3 - z_2)$, which is the general formula with the two factors containing $z_4$ deleted. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 297
+  last: 316
+cited_uses:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.linear.pgl2-sharply-three-transitive]].'
+legacy_target: grp.linear.cross-ratio
+references:
+- grp.linear.pgl2-sharply-three-transitive
+annotations:
+  uses_note:
+  - '[[grp.linear.pgl2-sharply-three-transitive]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,48 @@
+id: x.tech.abelianise.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Try the abelianisation first. The exponent-sum vectors are $(3, 0)$, $(0, 3)$ and $(3, 3)$, which span $3\mathbb{Z} \times 3\mathbb{Z}$, so $G^{\mathrm{ab}} \cong C_3 \times C_3$. It is finite, so no abelian image of $G$ is infinite, and the abelianisation cannot show that $G$ is infinite. A concrete group in which the images can be seen to generate something infinite is needed. The relators say: three elements of order $3$, $a$, $b$ and $ab$; rotations through a third of a turn about three points of the plane behave like that.
+
+  Let $\omega = e^{2\pi i/3}$, so that $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$, and consider the bijections of the complex plane
+
+  $$A(z) = \omega z, \qquad B(z) = \omega z + 1 - \omega ,$$
+
+  the rotations through a third of a turn about $0$ and about $1$. A map $z \mapsto u z + c$ with $u^3 = 1$ and $u \ne 1$ has cube $z \mapsto u^3 z + (u^2 + u + 1) c = z$, because $u^2 + u + 1 = 0$ for $u = \omega$ and for $u = \omega^2$. Now $A$ and $B$ are of this form with $u = \omega$, and
+
+  $$AB(z) = \omega(\omega z + 1 - \omega) = \omega^2 z + \omega - \omega^2$$
+
+  is of this form with $u = \omega^2$. So $A^3$, $B^3$ and $(AB)^3$ are the identity, and by [[grp.free.von-dyck]] there is a homomorphism $\varphi$ from $G$ to the group of bijections of $\mathbb{C}$ with $\varphi(a) = A$ and $\varphi(b) = B$.
+
+  $B^{-1} = B^2$ is $z \mapsto \omega^2 z + 1 - \omega^2$ (it is the rotation about $1$ the other way), and
+
+  $$A B^{-1}(z) = \omega(\omega^2 z + 1 - \omega^2) = z + \omega - 1 .$$
+
+  This is the translation by $\omega - 1 \ne 0$. Its $k$-th power is the translation by $k(\omega - 1)$, which is not the identity for $k \ge 1$. So $a b^{-1}$ has infinite order in $G$, and $G$ is infinite.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 484
+  last: 513
+solves: x.tech.abelianise.12
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]]
+    for the homomorphism into the model.'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]]
+    for the homomorphism into the model.'
+references:
+- grp.free.polyhedral-presentations
+- grp.free.von-dyck
+- tech.abelianise.eg-trefoil-group-is-infinite
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]] for the
+    homomorphism into the model.'
+  related_uses:
+  - '[[grp.free.polyhedral-presentations]], where the case $\langle a, b \mid a^2, b^3, (ab)^6 \rangle$
+    is handled by a model of the same kind; [[tech.abelianise.eg-trefoil-group-is-infinite]], where the
+    abelianisation was enough; Exercise 15.'

@@ -1,0 +1,49 @@
+id: x.grp.actions.colourings.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $34$. (b) $2$ and $4$.
+
+  (a) The isomorphism classes are the orbits of $S_5$ on the $2^{10}$ sets of edges, that is, on the $2$-colourings of the $10$ edges. A permutation fixes $2^{c}$ graphs, where $c$ is its number of cycles on the edges ([[grp.actions.colouring-count]]). Conjugate permutations have the same cycle type on the edges, and so the same number $c$, by the remark in [[grp.actions.cycle-index]]; equivalently, they fix equally many graphs, by [[grp.actions.fixed-points-constant-on-classes]]. The classes of $S_5$ are the cycle types. Write $ab$ for the edge with ends $a, b$.
+
+  | Cycle type | Example | Elements | Cycles on the $10$ edges | $c$ |
+  |---|---|---|---|---|
+  | identity | $e$ | $1$ | all fixed | $10$ |
+  | $2$ | $(1\,2)$ | $10$ | fixed: $12, 34, 35, 45$; pairs: $13\,23$, $14\,24$, $15\,25$ | $7$ |
+  | $2, 2$ | $(1\,2)(3\,4)$ | $15$ | fixed: $12, 34$; pairs: $13\,24$, $14\,23$, $15\,25$, $35\,45$ | $6$ |
+  | $3$ | $(1\,2\,3)$ | $20$ | $12\,23\,13$; $14\,24\,34$; $15\,25\,35$; $45$ fixed | $4$ |
+  | $3, 2$ | $(1\,2\,3)(4\,5)$ | $20$ | $45$ fixed; $12\,23\,13$; one $6$-cycle on the edges from $\lbrace 1,2,3 \rbrace$ to $\lbrace 4,5 \rbrace$ | $3$ |
+  | $4$ | $(1\,2\,3\,4)$ | $30$ | $12\,23\,34\,14$; $13\,24$; $15\,25\,35\,45$ | $3$ |
+  | $5$ | $(1\,2\,3\,4\,5)$ | $24$ | two $5$-cycles | $2$ |
+
+  The class sizes add up to $120$. The number of orbits is
+
+  $$\frac{1}{120}\big(2^{10} + 10 \cdot 2^7 + 15 \cdot 2^6 + 20 \cdot 2^4 + 20 \cdot 2^3 + 30 \cdot 2^3 + 24 \cdot 2^2\big) = \frac{4080}{120} = 34 .$$
+
+  (b) By listing. Two edges either share a vertex (a path with two edges) or not (two disjoint edges): $2$ graphs. Three edges either form a triangle, or a path with three edges, or three edges at one vertex (a star), or a path with two edges together with a disjoint edge: $4$ graphs. In each case the graphs listed are pairwise non-isomorphic, since they differ in the number of vertices of degree $0$, $1$, $2$ or $3$, and every graph with that many edges is one of them, by looking at whether some vertex meets two of the edges. The full count by number of edges $0, \dots, 10$ is $1, 1, 2, 4, 6, 6, 6, 4, 2, 1, 1$, the coefficients of the inventory of [[grp.actions.polya-enumeration]] with $a_i = b^i + w^i$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 670
+  last: 704
+solves: x.grp.actions.colourings.11
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.sum-over-classes]], [[tech.count-orbits-by-averaging]].'
+- atom: tech.sum-over-classes
+  citation: '[[tech.sum-over-classes]], [[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.colouring-count
+- grp.actions.cycle-index
+- grp.actions.eg-graphs-on-four-vertices
+- grp.actions.fixed-points-constant-on-classes
+- grp.actions.polya-enumeration
+- tech.count-orbits-by-averaging
+- tech.sum-over-classes
+- x.grp.actions.orbit-counting.10
+annotations:
+  technique_note:
+  - '[[tech.sum-over-classes]], [[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.eg-graphs-on-four-vertices]], the same count on four vertices; [[x.grp.actions.orbit-counting.10]],
+    which sums over the classes of $S_5$ acting on the ten edges themselves.'

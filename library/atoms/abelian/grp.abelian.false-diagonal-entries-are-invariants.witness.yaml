@@ -1,0 +1,15 @@
+id: grp.abelian.false-diagonal-entries-are-invariants.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The diagonal matrices with entries $2, 3$ and $1, 6$ are equivalent: add row 2 to row 1, subtract column 1 from column 2, exchange the columns, subtract $2$ times column 1 from column 2, subtract $3$ times row 1 from row 2, and multiply row 2 by $-1$. Both describe the same group, $C_2 \times C_3 \cong C_6$. Likewise the entries $4, 6$ and $2, 12$ ([[grp.abelian.eg-diagonal-four-six]]). The invariant factors of $C_6$ are the single number $6$, and those of $C_4 \times C_6$ are $2, 12$.
+
+  *Where the argument fails.* Uniqueness is proved only for diagonals that form a divisor chain. In part 2 of Proof A of uniqueness, the gcd of the $k \times k$ minors of a diagonal matrix is $d_1 \cdots d_k$ only because each $d_t$ divides the later ones; for the entries $2, 3$ the gcd of the $1 \times 1$ minors is $1$, not $2$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 649
+  last: 657
+refutes: grp.abelian.false-diagonal-entries-are-invariants
+references:
+- grp.abelian.eg-diagonal-four-six

@@ -1,0 +1,47 @@
+id: grp.pgroups.two-groups-of-maximal-class-data.proof-square-the-outside-elements
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the data of the four families.**
+
+  *Idea.* By the power formula $(x^c y)^2 = x^{c(1 + r) + s}$, so everything is read off from $1 + r$, $r - 1$ and $s$ modulo $2^{n-1}$.
+
+  Let $N = 2^{n-1}$ and let $(r, s)$ be the data of $(x, y)$. By part 2 of [[grp.pgroups.cyclic-index-p-normal-form]] the elements outside $\langle x \rangle$ are the $x^c y$, $0 \le c < N$, and by part 5 (with $p = 2$, so $\sigma = 1 + r$)
+
+  $$(x^c y)^2 = x^{c(1 + r) + s} .$$
+
+  *Squares.* Dihedral: $1 + r = 0$ and $s = 0$, so the square is $e$. Quaternion: $1 + r = 0$ and $s = 2^{n-2}$, so the square is $z$. Semidihedral: $1 + r = 2^{n-2}$ and $s = 0$, so the square is $x^{c 2^{n-2}} = z^c$, which is $e$ for even $c$ and $z$ for odd $c$. Modular: $1 + r = 2 + 2^{n-2} = 2(1 + 2^{n-3})$ and $s = 0$, so the square is $x^{2c(1 + 2^{n-3})}$.
+
+  *Orders.* An element $g \ne e$ with $g^2 = e$ has order $2$, and one with $g^2 = z$ has order $4$; this gives the first three columns. In $M_{2^n}$, the number $1 + 2^{n-3}$ is odd because $n \ge 4$, so $x^{2c(1 + 2^{n-3})}$ has the same order as $x^{2c}$ ([[grp.foundations.order-of-power]]). If $x^c$ has order $2^k$ with $k \ge 1$, then $x^{2c}$ has order $2^{k-1}$, so $x^c y$, which is not $e$, has order $2 \cdot 2^{k-1} = 2^k$. If $x^c = e$, the element is $y$, of order $2$.
+
+  *Involutions.* The cyclic group $\langle x \rangle$ of order $N$ has exactly one involution, $z$ ([[grp.foundations.subgroups-of-cyclic]]). Outside it the involutions are: all $2^{n-1}$ elements in the dihedral group; none in the quaternion group; the $2^{n-2}$ elements $x^c y$ with $c$ even in the semidihedral group; and in the modular group those $x^c y$ with $x^c$ of order $1$ or $2$, that is $y$ and $zy$. Adding $z$ gives $2^{n-1} + 1$, $1$, $2^{n-2} + 1$ and $3$.
+
+  *Centre and derived subgroup.* In each family $r \not\equiv 1 \pmod N$ (for the semidihedral group, $-1 + 2^{n-2} \equiv 1$ would mean $2^{n-2} \equiv 2 \pmod{2^{n-1}}$, which is false for $n \ge 4$). By part 6 of [[grp.pgroups.cyclic-index-p-normal-form]], $Z(G) = \lbrace x^a : a(r-1) \equiv 0 \pmod N \rbrace$ and $G' = \langle x^{r-1} \rangle$. Dihedral and quaternion: $r - 1 = -2$, so $a$ must be divisible by $2^{n-2}$, $Z(G) = \lbrace e, z \rbrace$, and $G' = \langle x^{-2} \rangle = \langle x^2 \rangle$. Semidihedral: $r - 1 = -2 + 2^{n-2} = -2(1 - 2^{n-3})$, and $1 - 2^{n-3}$ is odd, so the condition on $a$ is the same and $x^{r-1}$ generates the same subgroup as $x^2$: again $Z(G) = \lbrace e, z \rbrace$ and $G' = \langle x^2 \rangle$. Modular: $r - 1 = 2^{n-2}$, so $a$ must be even, $Z(G) = \langle x^2 \rangle$, and $G' = \langle x^{2^{n-2}} \rangle = \lbrace e, z \rbrace$.
+
+  *The case $n = 3$.* For $D_4$ and $Q_8$, $N = 4$, $r = -1$ and $s$ is $0$ or $2$; the same computations give squares $e$ and $z = x^2$, involution counts $4 + 1$ and $0 + 1$, centre $\lbrace e, x^2 \rbrace$ and derived subgroup $\langle x^2 \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 364
+  last: 385
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.pgroups.two-groups-of-maximal-class-data
+references:
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.cyclic-index-p-normal-form
+annotations:
+  uses_note:
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct, one family at a time.

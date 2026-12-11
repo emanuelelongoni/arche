@@ -1,0 +1,22 @@
+id: grp.pgroups.class-two-identities
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (identities when commutators are central).** Let $G$ be a group with $G' \le Z(G)$, that is, every commutator of $G$ is central. Then for all $x, y, z \in G$ and every integer $m$:
+
+  1. $[y, x] = [x, y]^{-1}$, and $xy = [x, y]\, yx = yx\, [x, y]$.
+  2. $[xy, z] = [x, z]\,[y, z]$ and $[x, yz] = [x, y]\,[x, z]$.
+  3. $[x^m, y] = [x, y]^m = [x, y^m]$.
+  4. $(xy)^m = x^m\, y^m\, [y, x]^{m(m-1)/2}$.
+
+  Part 1 holds in every group, except the last equality. Parts 3 and 4 need only that $[x, y]$ commutes with $x$ and $y$ ([[grp.solvable.central-commutator-powers]], [[grp.solvable.power-of-product-with-central-commutator]]). Part 2 cannot hold without $G' \le Z(G)$. In every group $[xy, z] = x\,[y, z]\,x^{-1}\,[x, z]$ (part 3 of [[grp.solvable.commutator-identities]]). If the first rule of part 2 holds for all $x, y, z$, then $x\,[y, z]\,x^{-1} = [x, z]\,[y, z]\,[x, z]^{-1}$, so $[x, z]^{-1} x$ commutes with $[y, z]$. Now $[x, z]^{-1} x = [z, x]\, x = z x z^{-1}$, and $z x z^{-1}$ runs over all of $G$ as $x$ does; so every commutator $[y, z]$ is central. The rule fails in $D_8$ ([[grp.pgroups.false-commutator-multiplicative]]).
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 139
+  last: 148
+references:
+- grp.pgroups.false-commutator-multiplicative
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-identities
+- grp.solvable.power-of-product-with-central-commutator

@@ -1,0 +1,20 @@
+id: grp.foundations.lattice-of-z
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the lattice of subgroups of the integers).** For non-negative integers $m, n$ let $\gcd(m, n)$ be their greatest common divisor when they are not both $0$, and $\gcd(0, 0) = 0$; let $\operatorname{lcm}(m, n)$ be their least positive common multiple when both are positive, and $0$ when one of them is $0$. In $(\mathbb{Z}, +)$:
+
+  1. $m\mathbb{Z} \subseteq n\mathbb{Z}$ if and only if $n$ divides $m$;
+  2. $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n)\,\mathbb{Z}$;
+  3. $m\mathbb{Z} \vee n\mathbb{Z} = m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\,\mathbb{Z}$, where $m\mathbb{Z} + n\mathbb{Z} = \lbrace am + bn : a, b \in \mathbb{Z} \rbrace$;
+  4. consequently $\gcd(m, n) = am + bn$ for some integers $a, b$; every common divisor of $m$ and $n$ divides $\gcd(m, n)$; and every common multiple of $m$ and $n$ is a multiple of $\operatorname{lcm}(m, n)$;
+  5. the map $n \mapsto n\mathbb{Z}$ is an order isomorphism from the non-negative integers ordered by divisibility onto $\operatorname{Sub}(\mathbb{Z})$ ordered by reverse inclusion ($A \le B$ when $A \supseteq B$).
+
+  Since every subgroup of $\mathbb{Z}$ is $n\mathbb{Z}$ for some $n \ge 0$ ([[grp.foundations.subgroups-of-z]]), parts 1 to 3 describe the whole lattice.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 234
+  last: 244
+references:
+- grp.foundations.subgroups-of-z

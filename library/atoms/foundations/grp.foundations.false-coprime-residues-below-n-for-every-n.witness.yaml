@@ -1,0 +1,15 @@
+id: grp.foundations.false-coprime-residues-below-n-for-every-n.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $n = 1$. No integer $a$ satisfies $1 \le a < 1$, so the set is empty, and the empty set is not a group. Yet $\mathbb{Z}/1$ has one class, $[0] = [1]$, which is invertible, so the unit group of $\mathbb{Z}/1$ is the trivial group, of order $1 = \varphi(1)$.
+
+  *Where it fails.* The representative of the class $[1]$ in the range $0, \dots, n-1$ is $1$ when $n \ge 2$ but $0$ when $n = 1$, and $0$ is excluded by the condition $1 \le a$. The theorem [[grp.foundations.units-mod-n-form-a-group]] is stated with classes, and counts $\varphi(n)$ over $1 \le a \le n$, so that it holds for every $n \ge 1$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 384
+  last: 392
+refutes: grp.foundations.false-coprime-residues-below-n-for-every-n
+references:
+- grp.foundations.units-mod-n-form-a-group

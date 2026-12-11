@@ -1,0 +1,27 @@
+id: x.grp.products.semidirect-families.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  For $m = 2$, $r^m = r^2 = r^{2 \cdot 1}$ is one of the elements $r^{2k}$ of $N$. So $Z \subseteq N$ and $N \cap Z = Z$, which has two elements. For $m = 3$ the step is right: $r^3$ is an odd power of $r$, the parity of an exponent is well defined modulo $6$, and the powers of $r$ in $N$ are the even ones. In general step 4 holds exactly when $m$ is odd.
+
+  The other steps are correct for $m = 2$. Step 1: the four elements are closed under products. Step 2: $C_2 \rtimes_{-1} C_2$ is $C_2 \times C_2$, and $N$ is a Klein four-group. Step 3: $r^2$ is central in $D_4$. Step 5 is a correct deduction from the steps before it; its conclusion is false only because step 4 is.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1032
+  last: 1055
+solves: x.grp.products.semidirect-families.13
+techniques: []
+references:
+- grp.products.false-centre-has-complement
+- grp.products.false-d2n-is-dn-times-c2
+- grp.products.pair-c4-and-s3-over-c2
+annotations:
+  technique_note:
+  - None from the registry. The proof is read line by line against the smallest case.
+  related_uses:
+  - '[[grp.products.false-d2n-is-dn-times-c2]] states the false generalisation, and Exercise 6(b) the
+    true one. A central subgroup of order $2$ that lies inside every candidate complement also prevents
+    $Q_8$ and $C_4$ from splitting ([[grp.products.false-centre-has-complement]], [[grp.products.pair-c4-and-s3-over-c2]]).'

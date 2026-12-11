@@ -1,0 +1,35 @@
+id: x.grp.classification.what-classifying-means.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $C_4 \times C_4$: one element of order $1$, three of order $2$, twelve of order $4$. $C_2 \times C_8$: one of order $1$, three of order $2$, four of order $4$, eight of order $8$. $C_{16}$: one of order $1$, one of order $2$, two of order $4$, four of order $8$, eight of order $16$. No two are isomorphic.
+
+  Write each group additively. In a cyclic group $\mathbb{Z}/m$, the elements of order $d$, for $d$ dividing $m$, are the generators of its unique subgroup of order $d$, and there are $\varphi(d)$ of them, where $\varphi$ is Euler's function ([[grp.foundations.subgroups-of-cyclic]]). That gives the row for $C_{16}$: $\varphi(1), \varphi(2), \varphi(4), \varphi(8), \varphi(16) = 1, 1, 2, 4, 8$.
+
+  In a direct product, $(a, b)$ has order the least common multiple of the orders of $a$ and $b$. In $C_4 \times C_4$, $2(a, b) = 0$ exactly when $2a = 0$ and $2b = 0$, which leaves $2 \times 2 = 4$ elements of order at most $2$; so three have order $2$, and the remaining twelve have order $4$, since every element satisfies $4(a, b) = 0$. In $C_2 \times C_8$, the elements killed by $2$ are the $2 \times 2 = 4$ pairs with $b \in \lbrace 0, 4 \rbrace$, those killed by $4$ are the $2 \times 4 = 8$ pairs with $b$ even, and all $16$ are killed by $8$; so the counts of orders $1, 2, 4, 8$ are $1$, $4 - 1 = 3$, $8 - 4 = 4$ and $16 - 8 = 8$.
+
+  The three rows differ (only $C_{16}$ has an element of order $16$, and only $C_2 \times C_8$ has elements of order $8$ but none of order $16$), so by [[grp.classification.standard-invariants]] no two of the groups are isomorphic.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 320
+  last: 339
+solves: x.grp.classification.what-classifying-means.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-8
+- grp.classification.standard-invariants
+- grp.foundations.subgroups-of-cyclic
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same count, made for every product of cyclic groups of prime power order, shows that the order
+    statistics are complete on finite abelian groups (Exercise 13). The groups of order $8$ are told apart
+    the same way in [[grp.classification.order-8]].

@@ -1,0 +1,40 @@
+id: x.grp.series.fitting-lemma.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $n = 2$; $\operatorname{im} B^2$ is spanned by $v = (-1, 1, 1)$, on which $B$ is multiplication by $2$; $\ker B^2$ is the plane $x + y + z = 0$, with basis $w = (1, -1, 0)$, $u = (1, 0, -1)$, on which $B$ sends $w \mapsto u \mapsto 0$.
+
+  *$n = 0$ fails:* the third row of $B$ is minus the first, so $B$ is not invertible and $\ker B \ne 0 = \ker B^0$.
+
+  *$n = 1$ fails.* The first two rows are independent, so $B$ has rank $2$ and a kernel of dimension $1$. Solving $-x - 2y - z = 0$, $2x + 2y + 2z = 0$ gives $y = 0$, $z = -x$: $\ker B$ is spanned by $u = (1, 0, -1)$. The image is spanned by the columns $(-1, 2, 1)$ and $(-2, 2, 2)$, and $u = (-1, 2, 1) - (-2, 2, 2)$ lies in it. So $\ker B \le \operatorname{im} B$ and the two do not meet only in $0$; by part 4 (b) of [[grp.series.endomorphism-chains-stabilise]] the kernels have not stopped.
+
+  *$n = 2$ works.* Multiplying out,
+
+  $$B^2 = \begin{pmatrix} -4 & -4 & -4 \\ 4 & 4 & 4 \\ 4 & 4 & 4 \end{pmatrix} .$$
+
+  Its rank is $1$; its image is spanned by $v = (-1, 1, 1)$ and its kernel is the plane $x + y + z = 0$. The vector $v$ has coordinate sum $1$, so it is not in the plane: $\operatorname{im} B^2 \cap \ker B^2 = 0$, and the dimensions $1 + 2$ add up to $3$. So $\mathbb{Q}^3 = \operatorname{im} B^2 \oplus \ker B^2$.
+
+  *The action.* $Bv = (1 - 2 - 1,\ -2 + 2 + 2,\ -1 + 2 + 1) = (-2, 2, 2) = 2v$. $Bw = (-1 + 2,\ 2 - 2,\ 1 - 2) = (1, 0, -1) = u$ and $Bu = 0$. In the basis $v, u, w$ the matrix of $B$ is
+
+  $$\begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} ,$$
+
+  which is the matrix $T$ of the pair. Since $B^3 = 2B^2$, nothing changes after the second step.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 921
+  last: 954
+solves: x.grp.series.fitting-lemma.12
+techniques: []
+references:
+- grp.series.dimension-from-jordan-holder
+- grp.series.eg-fitting-decomposition-of-two-matrices
+- grp.series.endomorphism-chains-stabilise
+- grp.series.pair-a-matrix-and-squaring-on-c12
+annotations:
+  technique_note:
+  - None from the registry. The solution computes ranks, kernels and images of $B$ and $B^2$.
+  related_uses:
+  - '[[grp.series.pair-a-matrix-and-squaring-on-c12]]; [[grp.series.eg-fitting-decomposition-of-two-matrices]];
+    [[grp.series.dimension-from-jordan-holder]], another place where a fact of linear algebra is a fact
+    about groups with operators.'

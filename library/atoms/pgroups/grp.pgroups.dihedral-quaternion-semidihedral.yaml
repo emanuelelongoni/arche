@@ -1,0 +1,22 @@
+id: grp.pgroups.dihedral-quaternion-semidihedral
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (dihedral, generalised quaternion and semidihedral $2$-groups).** Let $p = 2$, so $N = 2^{n-1}$. Each of the following pairs is admissible, and each group is the group of order $2^n$ with a pair $(x, y)$ with the data shown; it exists and is unique up to isomorphism by [[grp.pgroups.cyclic-index-p-normal-form]].
+
+  - *Dihedral*, $n \ge 3$: $D_{2^{n-1}}$ has data $(-1, 0)$, that is $y x y^{-1} = x^{-1}$ and $y^2 = e$. It is the group of symmetries of a regular polygon with $2^{n-1}$ sides, with $x$ a rotation through $1/2^{n-1}$ of a turn and $y$ a reflection ([[grp.zoo.dn]]).
+  - *Generalised quaternion*, $n \ge 3$: $Q_{2^n}$ has data $(-1,\ 2^{n-2})$, that is $y x y^{-1} = x^{-1}$ and $y^2 = x^{2^{n-2}}$. The data is admissible because $2^{n-2} \cdot (-2) \equiv 0 \pmod{2^{n-1}}$. A model: with $\zeta = e^{2 \pi i / 2^{n-1}}$, the complex matrices $X = \begin{pmatrix} \zeta & 0 \\ 0 & \zeta^{-1} \end{pmatrix}$ and $Y = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ generate a group of order $2^n$ in which $(X, Y)$ is a pair with this data, by the computation made for $n = 4$ in [[grp.pgroups.pair-d8-and-q16]]: $X$ has order $2^{n-1}$, $Y X Y^{-1} = X^{-1}$ and $Y^2 = -I = X^{2^{n-2}}$. For $n = 3$ this is $Q_8$ ([[grp.zoo.q8]]), and $Q_{2^n}$ is the dicyclic group of order $2^n$ ([[grp.zoo.dicn]]).
+  - *Semidihedral*, $n \ge 4$: $SD_{2^n}$ has data $(-1 + 2^{n-2},\ 0)$, that is $y x y^{-1} = x^{-1 + 2^{n-2}}$ and $y^2 = e$. The data is admissible because $(-1 + 2^{n-2})^2 = 1 - 2^{n-1} + 2^{2n-4} \equiv 1 \pmod{2^{n-1}}$. As $y^2 = e$, $SD_{2^n} = \langle x \rangle \rtimes \langle y \rangle \cong C_{2^{n-1}} \rtimes C_2$.
+
+  The element $z = x^{2^{n-2}}$, the only involution of $\langle x \rangle$, appears in all of them; in $Q_{2^n}$ it is $y^2$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 217
+  last: 225
+references:
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.pair-d8-and-q16
+- grp.zoo.dicn
+- grp.zoo.dn
+- grp.zoo.q8

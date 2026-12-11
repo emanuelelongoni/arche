@@ -1,0 +1,47 @@
+id: grp.products.internal-direct-product.proof-multiplication-map
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the recognition theorem: the multiplication map.**
+
+  *Idea.* Because $H$ and $K$ commute elementwise, $(h, k) \mapsto hk$ is a homomorphism; its kernel is a copy of $H \cap K$ and its image is $HK$.
+
+  *Part 1.* By the lemma [[grp.products.normal-trivial-intersection-commute]], every element of $H$ commutes with every element of $K$.
+
+  *$\mu$ is a homomorphism.* For $(h, k), (h', k') \in H \times K$, the product in $H \times K$ is $(hh', kk')$, so $\mu$ of it is $hh'kk'$. On the other side, $\mu(h, k)\mu(h', k') = hkh'k'$. These agree because $kh' = h'k$.
+
+  *Its kernel.* $\mu(h, k) = e$ means $hk = e$, that is $h = k^{-1}$. Then $h$ lies in $H$ and, being the inverse of an element of $K$, in $K$. So the kernel is $\lbrace (x, x^{-1}) : x \in H \cap K \rbrace$, which here is $\lbrace (e, e) \rbrace$, and $\mu$ is injective.
+
+  *Its image* is the set of products $hk$, which is $HK = G$. So $\mu$ is surjective, hence an isomorphism.
+
+  *Part 2.* By [[grp.products.factors-in-product]], in $A \times B$ the subgroups $A \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times B$ are normal, their product set is $A \times B$ (since $(a, b) = (a, e)(e, b)$), and they meet in $\lbrace (e, e) \rbrace$. An isomorphism $\theta$ carries normal subgroups to normal subgroups (if $N \trianglelefteq A \times B$ then $g\, \theta(N)\, g^{-1} = \theta(x N x^{-1}) = \theta(N)$ for $g = \theta(x)$), carries the product set of two subsets to the product set of their images, and carries intersections to intersections because it is a bijection. So $H = \theta(A \times \lbrace e \rbrace)$ and $K = \theta(\lbrace e \rbrace \times B)$ are normal in $G$, $HK = \theta(A \times B) = G$, and $H \cap K = \theta(\lbrace (e, e) \rbrace) = \lbrace e \rbrace$. Finally $a \mapsto \theta(a, e)$ is an isomorphism $A \to H$, and $b \mapsto \theta(e, b)$ one $B \to K$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 260
+  last: 277
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]], [[grp.products.factors-in-product]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]], [[grp.products.factors-in-product]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]], [[grp.products.factors-in-product]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]], [[grp.products.factors-in-product]],
+    [[grp.homs.homomorphism]].'
+legacy_target: grp.products.internal-direct-product
+references:
+- grp.homs.homomorphism
+- grp.products.direct-product
+- grp.products.factors-in-product
+- grp.products.normal-trivial-intersection-commute
+annotations:
+  uses_note:
+  - '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]], [[grp.products.factors-in-product]],
+    [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: an explicit map, checked to be a homomorphism, injective and surjective.'

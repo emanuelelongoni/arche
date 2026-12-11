@@ -1,0 +1,27 @@
+id: x.grp.cosets.quotient-group.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (D).
+
+  Elements of a group need not commute, so $hb$ need not equal $bh$. The statement being proved is false ([[grp.cosets.false-quotient-by-any-subgroup]]), so some step had to fail, and (D) is the only one that is not a definition, a criterion or a subgroup property. What is true, when $H$ is normal, is $hb = b(b^{-1}hb)$ with $b^{-1}hb \in H$ ([[grp.cosets.move-past-normal]]); with that in place of (D), the argument becomes Proof A of [[grp.cosets.coset-multiplication-well-defined]]. In the witness $S_3$, $H = \lbrace e, (1\,2) \rbrace$, take $h = (1\,2)$ and $b = (1\,3)$: $hb = (1\,3\,2)$ and $bh = (1\,2\,3)$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 619
+  last: 641
+solves: x.grp.cosets.quotient-group.06
+techniques: []
+references:
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.false-quotient-by-any-subgroup
+- grp.cosets.move-past-normal
+- grp.foundations.false-torsion-elements-form-subgroup
+- grp.homs.false-product-of-subgroups-is-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution locates the step that uses a commutation not given by the hypotheses,
+    and repairs it with normality.
+  related_uses:
+  - The same hidden commutation is the error in arguments that $HK$ is always a subgroup ([[grp.homs.false-product-of-subgroups-is-subgroup]])
+    and that the elements of finite order always form a subgroup ([[grp.foundations.false-torsion-elements-form-subgroup]]).

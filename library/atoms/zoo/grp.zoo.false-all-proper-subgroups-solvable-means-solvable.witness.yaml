@@ -1,0 +1,17 @@
+id: grp.zoo.false-all-proper-subgroups-solvable-means-solvable.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $A_5$. Its maximal subgroups are copies of $A_4$, $D_5$ and $S_3$ ([[grp.zoo.a5-subgroups]]), all solvable ($A_4 > V > \lbrace e \rbrace$, $D_5 > C_5 > \lbrace e \rbrace$, $S_3 > A_3 > \lbrace e \rbrace$, each with abelian factors), so every proper subgroup is solvable. But $A_5$ is not ([[grp.zoo.eg-s5-series]]).
+
+  *Where the argument fails.* Induction on the order needs a proper non-trivial normal subgroup $N$ to split $G$ into $N$ and $G/N$. A simple group has none, and its proper subgroups, however well behaved, do not assemble into the whole group. A non-solvable group all of whose proper subgroups are solvable is called minimal simple when it is simple; $A_5$ is the smallest, since no non-abelian simple group has order below $60$ ([[grp.sylow.no-simple-below-60]]).
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 563
+  last: 571
+refutes: grp.zoo.false-all-proper-subgroups-solvable-means-solvable
+references:
+- grp.sylow.no-simple-below-60
+- grp.zoo.a5-subgroups
+- grp.zoo.eg-s5-series

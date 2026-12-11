@@ -1,0 +1,33 @@
+id: grp.classification.gnu-doubling.proof-count-homomorphisms
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B: count homomorphisms.**
+
+  *Idea.* A finite group is determined by how many homomorphisms there are into it from every finite group, and a direct factor multiplies those numbers by a fixed non-zero amount.
+
+  For finite groups $X$ and $A$ write $\hom(X, A)$ for the number of homomorphisms $X \to A$ and $\operatorname{inj}(X, A)$ for the number of injective ones.
+
+  *Products.* A homomorphism into $A \times C$ is the same as a pair of homomorphisms, one into $A$ and one into $C$, so $\hom(X, A \times C) = \hom(X, A) \hom(X, C)$.
+
+  *Kernels.* Every homomorphism $f : X \to A$ has a kernel $K \trianglelefteq X$ and factors as $X \to X/K \to A$ with the second map injective; conversely each normal $K$ and each injective $X/K \to A$ give one $f$. So $\hom(X, A) = \sum_{K \trianglelefteq X} \operatorname{inj}(X/K, A)$.
+
+  *From hom to inj.* Suppose $\hom(Y, A) = \hom(Y, B)$ for every finite group $Y$. Then $\operatorname{inj}(X, A) = \operatorname{inj}(X, B)$ for every finite $X$, by strong induction on $|X|$: the term $K = \lbrace e \rbrace$ of the sum is $\operatorname{inj}(X, A)$, and every other term is $\operatorname{inj}(X/K, A)$ with $|X/K| < |X|$, equal to $\operatorname{inj}(X/K, B)$ by induction; subtracting from the equal totals gives $\operatorname{inj}(X, A) = \operatorname{inj}(X, B)$.
+
+  *Cancel.* Now let $G \times C_m \cong H \times C_m$. For every finite $Y$, $\hom(Y, G) \hom(Y, C_m) = \hom(Y, H) \hom(Y, C_m)$, and $\hom(Y, C_m) \ge 1$ (the trivial homomorphism), so $\hom(Y, G) = \hom(Y, H)$. Hence $\operatorname{inj}(G, H) = \operatorname{inj}(G, G) \ge 1$: there is an injective homomorphism $G \to H$. As $|G| m = |H| m$, the groups have the same order, so it is an isomorphism. The count of classes follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 336
+  last: 355
+cited_uses:
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]].'
+legacy_target: grp.classification.gnu-doubling
+references:
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]].'
+  packaging:
+  - Direct, with a strong induction on $|X|$ inside.

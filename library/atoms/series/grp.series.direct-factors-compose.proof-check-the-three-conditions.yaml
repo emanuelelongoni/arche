@@ -1,0 +1,39 @@
+id: grp.series.direct-factors-compose.proof-check-the-three-conditions
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the lemma on factors of factors.**
+
+  *Idea.* Normality passes from a direct factor to its normal subgroups; after that each claim is the definition of an internal direct product, checked.
+
+  *Part 1.* $A$ and $B$ are normal subgroups of $H$, and $H$ is a direct factor of $G$, so $A$ and $B$ are normal in $G$ ([[grp.products.direct-factor-quotient]], part 2). The product of the two normal subgroups $B$ and $K$ of $G$ is a normal subgroup of $G$. Next, $A(BK) = (AB)K = HK = G$. Finally let $x \in A \cap BK$, say $x = bk$ with $b \in B$, $k \in K$. Then $k = b^{-1}x$ lies in $H$, because $b$ and $x$ do; so $k \in H \cap K = 1$, and $x = b \in A \cap B = 1$. So $A \cap BK = 1$, and $G = A \times BK$.
+
+  *Part 2.* By [[grp.products.internal-product-of-many]], part 1, it is enough to check condition (iii) there for the list $H_1, \dots, H_a, K_1, \dots, K_b$: each is normal in $G$, their product is $G$, and each meets the product of those before it only in $e$.
+
+  Each $H_i$ is normal in $H$ and each $K_j$ is normal in $K$, so all are normal in $G$, as in part 1. Their product is $(H_1 \cdots H_a)(K_1 \cdots K_b) = HK = G$. For $2 \le i \le a$, $(H_1 \cdots H_{i-1}) \cap H_i = 1$ by (iii) for $H$. For $K_1$: $(H_1 \cdots H_a) \cap K_1 \le H \cap K = 1$. For $2 \le j \le b$, let $x \in (H K_1 \cdots K_{j-1}) \cap K_j$, say $x = h y$ with $h \in H$ and $y \in K_1 \cdots K_{j-1}$. Then $h = x y^{-1} \in H \cap K = 1$, so $x = y \in (K_1 \cdots K_{j-1}) \cap K_j = 1$, by (iii) for $K$. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 309
+  last: 322
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.products.direct-factor-quotient]]; [[grp.products.internal-product-of-many]]; [[grp.cosets.normal-intersection-and-product]]
+    for the product of two normal subgroups.'
+- atom: grp.products.direct-factor-quotient
+  citation: '[[grp.products.direct-factor-quotient]]; [[grp.products.internal-product-of-many]]; [[grp.cosets.normal-intersection-and-product]]
+    for the product of two normal subgroups.'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.products.direct-factor-quotient]]; [[grp.products.internal-product-of-many]]; [[grp.cosets.normal-intersection-and-product]]
+    for the product of two normal subgroups.'
+legacy_target: grp.series.direct-factors-compose
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.products.direct-factor-quotient
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.products.direct-factor-quotient]]; [[grp.products.internal-product-of-many]]; [[grp.cosets.normal-intersection-and-product]]
+    for the product of two normal subgroups.'
+  packaging:
+  - Direct.

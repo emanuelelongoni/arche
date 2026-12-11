@@ -1,0 +1,25 @@
+id: grp.homs.eg-telling-groups-apart
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (telling groups apart by an invariant).** Each row gives two groups with the same number of elements and a feature, preserved by every isomorphism by [[grp.homs.isomorphism-invariants]], on which they differ. Here $V_4$ is the Klein four-group, $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ ([[grp.zoo.v4]]); $D_4$ is the group of the eight symmetries of a square ([[grp.zoo.d4]]); $Q_8$ is the quaternion group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$.
+
+  | Groups | Feature | Values |
+  |---|---|---|
+  | $C_4$ and $V_4$ | number of elements of order $2$ | $1$ and $3$ |
+  | $C_6$ and $S_3$ | abelian | yes and no |
+  | $\mathbb{Z}$ and $\mathbb{Q}$, under addition | cyclic | yes and no |
+  | $D_4$ and $Q_8$ | number of elements of order $2$ | $5$ and $1$ |
+
+  The last row needs a feature finer than the first ones: $D_4$ and $Q_8$ both have $8$ elements, both are non-abelian, and both have a centre of order $2$ (the half turn in $D_4$, and $-1$ in $Q_8$). In $D_4$ the elements of order $2$ are the half turn and the four reflections; in $Q_8$ only $-1$, since $(\pm i)^2 = (\pm j)^2 = (\pm k)^2 = -1$.
+
+  That $\mathbb{Q}$ is not cyclic: if $\mathbb{Q} = \langle q \rangle$ then $q \ne 0$, and $q/2 = mq$ for some integer $m$, so $m = 1/2$, which is not an integer.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 334
+  last: 347
+references:
+- grp.homs.isomorphism-invariants
+- grp.zoo.d4
+- grp.zoo.v4

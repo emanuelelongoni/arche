@@ -1,0 +1,37 @@
+id: grp.sylow.normal-iff-unique.proof-conjugacy
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **A second proof that a Sylow subgroup is normal exactly when it is the only one: the conjugacy class is a single subgroup.**
+
+  *Idea.* The Sylow $p$-subgroups are the conjugates of $S$. A subgroup is normal when it is its only conjugate.
+
+  The statement is [[grp.sylow.normal-iff-unique]]: a Sylow $p$-subgroup $S$ of a finite group $G$ is normal in $G$ if and only if $n_p = 1$, and then $S$ contains every $p$-subgroup and every $p$-element of $G$.
+
+  $S$ is normal in $G$ exactly when $gSg^{-1} = S$ for every $g \in G$, that is, when the set of conjugates of $S$ is $\lbrace S \rbrace$. By [[grp.sylow.conjugacy]] together with (F2), the set of conjugates of $S$ is $\operatorname{Syl}_p(G)$. So $S$ is normal exactly when $\operatorname{Syl}_p(G) = \lbrace S \rbrace$, that is, when $n_p = 1$. The same follows from part 1 of [[grp.sylow.counting]]: $n_p = [G : N_G(S)]$ is $1$ exactly when $N_G(S) = G$.
+
+  Suppose $S$ is normal, and let $T$ be a $p$-subgroup. By [[grp.sylow.containment]], $T \le gSg^{-1} = S$ for some $g$. A $p$-element $x$ generates a $p$-subgroup $\langle x \rangle$, so $x \in S$. $\blacksquare$
+
+
+  **Against the proof in the first lesson of the cluster.** That proof uses no Sylow theorem: if $S$ is normal then $ST$ is a $p$-subgroup containing $S$ for every $p$-subgroup $T$, so $T \le S$, and in particular every other Sylow $p$-subgroup equals $S$; conversely every conjugate of $S$ is a Sylow $p$-subgroup, so if there is only one then $S$ is normal. The proof here is shorter but stands on conjugacy. The earlier one is the one that had to come first, since Proof A of the lemma in this lesson is the same multiplication carried out inside $N_G(S)$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 394
+  last: 409
+cited_uses:
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
+- atom: grp.sylow.containment
+  citation: '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
+legacy_target: grp.sylow.normal-iff-unique
+references:
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
+  packaging:
+  - Direct; a chain of equivalences.

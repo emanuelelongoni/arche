@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-subgroup-of-product-is-product.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  In $C_2 \times C_2$ with $C_2 = \lbrace e, a \rbrace$, the diagonal $\lbrace (e, e), (a, a) \rbrace$ is a subgroup. It meets each factor only in the identity, so if it were $A \times B$ then $A$ and $B$ would be trivial and so would the subgroup. $C_2 \times C_2$ has $5$ subgroups, not $2 \times 2 = 4$.
+
+  *Where the argument fails.* The proof shows that the component $x_i$ is a power of $x$, choosing an exponent $u$ that is $1$ modulo $|x_i|$ and $0$ modulo the orders of the other components. That needs the orders of the components to be coprime. For $x = (a, a)$ both components have order $2$; the powers of $x$ are $(e, e)$ and $(a, a)$, and the component $(a, e)$ is not among them. See also [[grp.products.false-subgroups-are-products]].
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 449
+  last: 457
+refutes: grp.nilpotent.false-subgroup-of-product-is-product
+references:
+- grp.products.false-subgroups-are-products

@@ -1,0 +1,57 @@
+id: grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of part 3 (a quotient of $\Pi$ that would be free and has an element divisible by every $n$).**
+
+  *Idea.* If $\Pi$ had a basis, countably many basis elements would already account for $\Sigma$, and the quotient by what they generate would again be free. But modulo $\Sigma$ a sequence such as $(1!, 2!, 3!, \dots)$ is divisible by every $n$, and a free abelian group has no such element except $0$.
+
+  Suppose $\Pi$ has a basis $B$.
+
+  *Step 1: a countable part of $B$ that accounts for $\Sigma$.* For each $n \ge 1$ the element $e_n$ is an integer combination of $B$ in exactly one way; let $B_n$ be the finite set of basis elements that occur in it with non-zero coefficient. Let $B_0 = \bigcup_{n \ge 1} B_n$, a countable set by (C2), and $H = \langle B_0 \rangle$. Every $e_n$ lies in $H$, so $\Sigma \subseteq H$. The elements of $H$ are the integer combinations of the countable set $B_0$, so $H$ is countable by (C3) and (C1).
+
+  *Step 2: $\Pi/H$ is free abelian.* Let $K = \langle B \setminus B_0 \rangle$. Splitting the basis $B$ into $B_0$ and $B \setminus B_0$ gives $\Pi = H \oplus K$ (notation paragraph, applied to the subgroups $\langle b \rangle$, $b \in B$). The set $B \setminus B_0$ generates $K$ and is independent, being part of a basis; so $K$ is free abelian. The map $K \to \Pi/H$, $c \mapsto c + H$, is a homomorphism; it is surjective because $\Pi = H + K$, and injective because $K \cap H = 0$. So $\Pi/H \cong K$.
+
+  *Step 3: an element outside $H$.* For a sequence $\varepsilon = (\varepsilon_n)$ of $0$s and $1$s let $x^\varepsilon = (\varepsilon_n \, n!)_n \in \Pi$. Different $\varepsilon$ give different $x^\varepsilon$, so the set of all $x^\varepsilon$ is not countable, by (C4). $H$ is countable. So some $x = x^\varepsilon$ is not in $H$ (otherwise the set of all $x^\varepsilon$ would be a subset of $H$, hence countable by (C1)).
+
+  *Step 4: $x + H$ is divisible by every $n$ in $\Pi/H$.* Let $n \ge 1$. Let $s = (x_1, \dots, x_{n-1}, 0, 0, \dots) \in \Sigma$. For $j \ge n$ the integer $n$ divides $j!$, so $x_j = \varepsilon_j \, j!$ is a multiple of $n$; define $y \in \Pi$ by $y_j = 0$ for $j < n$ and $y_j = x_j/n$ for $j \ge n$. Then $x = s + ny$, and $s \in \Sigma \subseteq H$. So $x + H = n(y + H)$.
+
+  *Step 5: the contradiction.* By Step 3, $x + H \ne 0$ in $\Pi/H$; by Step 4 it is divisible by every $n \ge 1$ in $\Pi/H$. The isomorphism of Step 2 carries it to an element of $K$ that is not $0$ and is divisible by every $n \ge 1$ in $K$. But $K$ is free abelian, hence a direct sum of cyclic groups, and part 2 of [[grp.abelian.properties-of-sums-of-cyclics]] says that such an element does not exist. So $\Pi$ has no basis. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 380
+  last: 405
+cited_uses:
+- atom: grp.abelian.free-abelian-group
+  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2);
+    (C1) to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2),
+    that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
+    of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
+    differ), so no choice is needed for it.'
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2);
+    (C1) to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2),
+    that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
+    of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
+    differ), so no choice is needed for it.'
+- atom: grp.abelian.rank-of-free-abelian
+  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2);
+    (C1) to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2),
+    that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
+    of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
+    differ), so no choice is needed for it.'
+legacy_target: grp.abelian.baer-specker
+references:
+- grp.abelian.free-abelian-group
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.rank-of-free-abelian
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2); (C1)
+    to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2), that
+    a union of a sequence of finite sets is countable, is here applied to finite sets of sequences of
+    integers; these can each be listed by a fixed rule (compare sequences at the first term where they
+    differ), so no choice is needed for it.'
+  packaging:
+  - Contradiction.

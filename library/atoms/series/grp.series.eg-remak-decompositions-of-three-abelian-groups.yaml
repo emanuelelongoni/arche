@@ -1,0 +1,23 @@
+id: grp.series.eg-remak-decompositions-of-three-abelian-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (all Remak decompositions of $V_4$, $C_2 \times C_4$ and $C_6 \times C_2$).**
+
+  - $V_4$ has three: the three pairs of subgroups of order $2$ (the pair of this lesson).
+  - $C_2 \times C_4 = \langle a \rangle \times \langle b \rangle$ has four: $\lbrace U, W \rbrace$ with $U \in \lbrace \langle a \rangle, \langle ab^2 \rangle \rbrace$ and $W \in \lbrace \langle b \rangle, \langle ab \rangle \rbrace$ (Exercise 1).
+  - $C_6 \times C_2 = \langle c \rangle \times \langle d \rangle$ has three: $\langle c^2 \rangle$, of order $3$, together with any two of the three subgroups $\langle c^3 \rangle$, $\langle d \rangle$, $\langle c^3 d \rangle$ of order $2$ (Exercise 1).
+
+  In each group the decompositions have the same types of factors: $C_2, C_2$; then $C_2, C_4$; then $C_2, C_2, C_3$. These groups are abelian, so every automorphism is central, and by [[grp.series.remak-decompositions-and-central-automorphisms]] the decompositions of each group form one orbit under its automorphism group. The counts agree with part 3 of that theorem:
+
+  - $|\operatorname{Aut}(V_4)| = 6$, and the automorphisms keeping the set $\lbrace \langle a \rangle, \langle b \rangle \rbrace$ are the identity and the exchange of $a$ and $b$: $6/2 = 3$.
+  - $|\operatorname{Aut}(C_2 \times C_4)| = 8$ ([[grp.products.eg-aut-of-c4-times-c2]]), and the automorphisms keeping $\langle a \rangle$ and $\langle b \rangle$ are $a \mapsto a$, $b \mapsto b^{\pm 1}$: $8/2 = 4$.
+  - $|\operatorname{Aut}(C_6 \times C_2)| = 12$, and four automorphisms keep the set $\lbrace \langle c^2 \rangle, \langle c^3 \rangle, \langle d \rangle \rbrace$ (they may exchange $c^3$ and $d$, and may invert $c^2$): $12/4 = 3$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 559
+  last: 571
+references:
+- grp.products.eg-aut-of-c4-times-c2
+- grp.series.remak-decompositions-and-central-automorphisms

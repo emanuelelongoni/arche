@@ -1,0 +1,15 @@
+id: grp.homs.false-simple-quotient-unique.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $C_6 = \langle c \rangle$ has the maximal normal subgroups $\langle c^2 \rangle$, of order $3$, and $\langle c^3 \rangle$, of order $2$. The quotients have orders $2$ and $3$.
+
+  *Where the argument fails.* Jordan–Hölder fixes the list of pieces, not their order in the series. The two quotients here are the two ends of two different composition series, $C_6 > \langle c^2 \rangle > 1$ and $C_6 > \langle c^3 \rangle > 1$, and [[grp.homs.two-maximal-normal]] shows that the top of one series reappears lower down in the other: $C_6/\langle c^2 \rangle \cong \langle c^3 \rangle / \lbrace e \rbrace$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 479
+  last: 487
+refutes: grp.homs.false-simple-quotient-unique
+references:
+- grp.homs.two-maximal-normal

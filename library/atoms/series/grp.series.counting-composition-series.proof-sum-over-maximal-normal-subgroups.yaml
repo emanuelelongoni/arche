@@ -1,0 +1,51 @@
+id: grp.series.counting-composition-series.proof-sum-over-maximal-normal-subgroups
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A: the recursion over maximal normal subgroups.**
+
+  *Idea.* A composition series is a choice of a maximal normal subgroup followed by a composition series of it. Every count then follows by induction from that recursion.
+
+  *Part 1.* Let $G \ne 1$. If $G = G_0 > G_1 > \cdots > G_n = 1$ is a composition series, then $n \ge 1$, $G/G_1$ is simple, so $G_1$ is a maximal normal subgroup of $G$ ([[grp.homs.maximal-normal-subgroup]]), and $G_1 > \cdots > G_n$ is a composition series of $G_1$. Conversely, if $M$ is a maximal normal subgroup and $M = H_1 > \cdots > H_n = 1$ is a composition series of $M$, then $G > H_1 > \cdots > H_n$ is a composition series of $G$, since $G/M$ is simple. The two constructions are inverse to each other. So the composition series of $G$ are in bijection with the pairs ($M$, a composition series of $M$), and $c(G) = \sum_M c(M)$. Each $M$ is smaller than $G$, so this computes $c$ by induction on the order, starting from $c(1) = 1$.
+
+  *Part 2.* Write $V = C_p^n$ additively. Every subgroup of $V$ is closed under adding an element to itself, so under multiplication by integers, and so it is a subspace of $V$ seen as a vector space over $\mathbb{F}_p$. Every subgroup is normal, as $V$ is abelian, and $V/M$ is simple exactly when it has prime order ([[grp.homs.simple-abelian]]), that is, order $p$. So the maximal normal subgroups of $V$ are its subspaces of dimension $n - 1$, its hyperplanes. Each hyperplane is the kernel of a non-zero linear map $f : V \to \mathbb{F}_p$ (choose a vector outside it, and a basis of the hyperplane; together they form a basis of $V$, and $f$ is the coordinate of that vector), and two non-zero linear maps have the same kernel exactly when one is a non-zero multiple of the other. There are $p^n - 1$ non-zero linear maps, in classes of $p - 1$, so $V$ has $(p^n - 1)/(p - 1)$ hyperplanes, each isomorphic to $C_p^{n-1}$. By part 1,
+
+  $$c(C_p^n) = \frac{p^n - 1}{p - 1}\, c(C_p^{n-1}),$$
+
+  and with $c(C_p^0) = c(1) = 1$ induction on $n$ gives the product. A composition series $V = V_0 > V_1 > \cdots > V_n = 0$ has $\dim V_i = n - i$, so it is a complete flag, read downwards.
+
+  *Part 3.* Let $\gcd(|A|, |B|) = 1$. By [[grp.order.product-of-coprime-lattices]], every subgroup of $A \times B$ is $H \times K$ with $H \le A$, $K \le B$. Such a subgroup is normal exactly when $H \trianglelefteq A$ and $K \trianglelefteq B$ (conjugate by $(a, e)$ and by $(e, b)$), and then $(A \times B)/(H \times K) \cong A/H \times B/K$. This is simple exactly when one of $A/H$, $B/K$ is trivial and the other simple: a direct product of two non-trivial groups has each of them as a normal subgroup other than $1$ and itself. So the maximal normal subgroups of $A \times B$ are the $M \times B$ with $M$ maximal normal in $A$ and the $A \times N$ with $N$ maximal normal in $B$. These are again products of groups of coprime orders, with $l(M) = l(A) - 1$ and $l(N) = l(B) - 1$ ([[grp.series.length-additive]]). Write $a = l(A)$, $b = l(B)$, and prove the formula by induction on $a + b$. If $a = 0$ or $b = 0$, one factor is trivial and both sides equal $c$ of the other. Otherwise, by part 1 and the induction hypothesis,
+
+  $$c(A \times B) = \sum_M \binom{a + b - 1}{a - 1} c(M)\, c(B) + \sum_N \binom{a + b - 1}{a} c(A)\, c(N) = \left[\binom{a + b - 1}{a - 1} + \binom{a + b - 1}{a}\right] c(A)\, c(B),$$
+
+  using $\sum_M c(M) = c(A)$ and $\sum_N c(N) = c(B)$ from part 1. By Pascal's rule the bracket is $\binom{a + b}{a}$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 327
+  last: 348
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.simple-abelian]], [[grp.order.product-of-coprime-lattices]],
+    [[grp.series.length-additive]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.simple-abelian]], [[grp.order.product-of-coprime-lattices]],
+    [[grp.series.length-additive]].'
+- atom: grp.order.product-of-coprime-lattices
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.simple-abelian]], [[grp.order.product-of-coprime-lattices]],
+    [[grp.series.length-additive]].'
+- atom: grp.series.length-additive
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.simple-abelian]], [[grp.order.product-of-coprime-lattices]],
+    [[grp.series.length-additive]].'
+legacy_target: grp.series.counting-composition-series
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian
+- grp.order.product-of-coprime-lattices
+- grp.series.length-additive
+annotations:
+  uses_note:
+  - '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.simple-abelian]], [[grp.order.product-of-coprime-lattices]],
+    [[grp.series.length-additive]].'
+  packaging:
+  - Part 1 is a bijection; parts 2 and 3 are inductions (on $n$, on $l(A) + l(B)$) driven by part 1.

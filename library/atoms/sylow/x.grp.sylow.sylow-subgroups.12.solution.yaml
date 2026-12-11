@@ -1,0 +1,25 @@
+id: x.grp.sylow.sylow-subgroups.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (c), (e), (a), (h), (d), (f). Lines (b) and (g) do not belong.
+
+  Line (c) introduces $Q$, which (e) and (a) use in turn; (h) cites (a); (d) draws its conclusion from (h); (f) cites (d) and (h). So the order is forced.
+
+  Line (b) is false in general: in $A_4$ with $S = V$ and $K = \langle (1\,2)(3\,4) \rangle$, $S \cap K = K$ is not normal in $A_4$, since conjugating $(1\,2)(3\,4)$ by $(1\,2\,3)$ gives $(2\,3)(1\,4)$. What is true is that $S \cap K$ is normal in $K$, and nothing in the proof needs even that. Line (g) is true, by the conjugacy theorem of a later lesson, but it is weaker than (e) here and the proof does not use it.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 584
+  last: 610
+solves: x.grp.sylow.sylow-subgroups.12
+techniques: []
+references:
+- grp.sylow.normal-iff-unique
+annotations:
+  technique_note:
+  - None from the registry. The proof uses part (iii) of [[grp.sylow.normal-iff-unique]] and then the
+    definition of a Sylow subgroup in $K$.
+  related_uses:
+  - Without normality of $S$ the intersection need not be Sylow in $K$; that, and what replaces it, is
+    in the lesson on normalisers and inheritance. Exercise 13 makes the matching statement for a quotient.

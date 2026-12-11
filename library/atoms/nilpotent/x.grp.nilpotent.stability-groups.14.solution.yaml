@@ -1,0 +1,42 @@
+id: x.grp.nilpotent.stability-groups.14.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Write $G = \mathbb{Z}/2^a \times \mathbb{Z}/2^b$ additively. For $k \ge 0$ let $\Omega_k = \lbrace g : 2^k g = 0 \rbrace$ and $2^k G = \lbrace 2^k g : g \in G \rbrace$. Each is mapped onto itself by every automorphism, since an automorphism preserves element orders and commutes with multiplication by $2^k$; so is any sum of such subgroups. In coordinates,
+
+  $$\Omega_k = 2^{a-k}\mathbb{Z}/2^a \times 2^{b-k}\mathbb{Z}/2^b \ (k \le a), \qquad \Omega_k = \mathbb{Z}/2^a \times 2^{b-k}\mathbb{Z}/2^b \ (a \le k \le b),$$
+
+  so $|\Omega_k| = 2^{2k}$ for $k \le a$ and $|\Omega_k| = 2^{a+k}$ for $a \le k \le b$, and $\Omega_b = G$.
+
+  For $a \le k < b$ the step $\Omega_k < \Omega_{k+1}$ has index $2$. For $k < a$ it has index $4$, and we put a term in between: $M_k = \Omega_k + 2^{b-k-1} G$. Since $b - k - 1 \ge a - k$, the first coordinate of $2^{b-k-1}G$ lies in $2^{a-k}\mathbb{Z}/2^a$, so
+
+  $$M_k = 2^{a-k}\mathbb{Z}/2^a \times 2^{b-k-1}\mathbb{Z}/2^b ,$$
+
+  of order $2^{2k+1}$, with $\Omega_k < M_k < \Omega_{k+1}$, each of index $2$. This gives a chain
+
+  $$G = \Omega_b > \Omega_{b-1} > \dots > \Omega_a > M_{a-1} > \Omega_{a-1} > \dots > M_0 > \Omega_0 = 0$$
+
+  of $a + b$ steps, every term mapped onto itself by every automorphism, every factor of order $2$. An automorphism induces on a factor of order $2$ an automorphism of $C_2$, which can only be the identity. So every automorphism of $G$ stabilises the chain, and $\mathrm{Aut}(G)$ is its stability group. By [[grp.nilpotent.stability-group-coprime]], every prime dividing $\lvert \mathrm{Aut}(G) \rvert$ divides $|G| = 2^{a+b}$: $\mathrm{Aut}(G)$ is a $2$-group, and by [[grp.nilpotent.stability-group-nilpotent]] its class is at most $a + b - 1$.
+
+  For $a = b$ the answer is no. The matrix with rows $(0, -1)$ and $(1, -1)$ has determinant $1$, so it is invertible over $\mathbb{Z}/2^a$ and acts as an automorphism of $C_{2^a} \times C_{2^a}$; its cube is the identity matrix (it satisfies $t^2 + t + 1 = 0$, and $t^3 - 1 = (t - 1)(t^2 + t + 1)$), and it is not the identity, so it has order $3$. The chain argument breaks at the bottom: $\Omega_1 \cong C_2 \times C_2$ has three subgroups of order $2$, and the automorphism of order $3$ permutes them, so no chain of subgroups fixed by all automorphisms has factors of order $2$ there. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 828
+  last: 857
+solves: x.grp.nilpotent.stability-groups.14
+techniques: []
+references:
+- grp.abelian.finite-structure
+- grp.nilpotent.eg-aut-of-c2-x-c4
+- grp.nilpotent.stability-group-coprime
+- grp.nilpotent.stability-group-nilpotent
+annotations:
+  technique_note:
+  - None from the registry. The solution builds a chain of subgroups fixed by all automorphisms with every
+    factor of order $2$, and applies the two theorems of this lesson to it.
+  related_uses:
+  - The case $a = 1$, $b = 2$ is [[grp.nilpotent.eg-aut-of-c2-x-c4]]. The subgroups $\Omega_k$ and $2^k
+    G$ describe all finite abelian $p$-groups in [[grp.abelian.finite-structure]]. For odd $p$ the same
+    chain has factors of order $p$, on which automorphisms can act as any element of $C_{p-1}$, and $p
+    - 1$ divides $\lvert \mathrm{Aut}(C_{p^a} \times C_{p^b}) \rvert$.

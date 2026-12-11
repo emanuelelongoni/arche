@@ -1,0 +1,30 @@
+id: x.tech.pass-through-a-characteristic-subgroup.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 3 can only be applied to normal subgroups of $G$, and step 4 applies it to $M'$ and $Z(M)$. So step 2 must show that these two subgroups of the normal subgroup $M$ are normal in $G$.
+
+  **The missing step.** $M'$ and $Z(M)$ are characteristic in $M$: an automorphism of $M$ permutes the commutators of $M$, so it maps the subgroup they generate onto itself ([[grp.solvable.derived-subgroup-functorial]]), and it maps central elements to central elements ([[grp.homs.centre-characteristic]]). Since $M$ is normal in $G$, both are normal in $G$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 490
+  last: 511
+solves: x.tech.pass-through-a-characteristic-subgroup.12
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.homs.centre-characteristic
+- grp.series.characteristically-simple-group
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.derived-subgroup-functorial
+- tech.pass-through-a-characteristic-subgroup
+- tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - '[[grp.series.characteristically-simple-group]], where every characteristic subgroup of a minimal
+    normal subgroup is passed up in the same way; [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]];
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'

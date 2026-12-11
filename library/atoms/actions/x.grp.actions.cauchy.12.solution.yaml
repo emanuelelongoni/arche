@@ -1,0 +1,25 @@
+id: x.grp.actions.cauchy.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Suppose an odd prime $q$ divides $|G|$. By Cauchy's theorem $G$ has an element $x$ of order $q$. But $x^2 = e$, so $q$ divides $2$, which is false for an odd prime. So no odd prime divides $|G|$, and $|G|$ is a power of $2$. $\blacksquare$
+
+  Equivalently: every element has order $1$ or $2$, both powers of $2$, so [[grp.actions.prime-power-order-by-elements]] applies.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 741
+  last: 756
+solves: x.grp.actions.cauchy.12
+techniques: []
+references:
+- grp.actions.prime-power-order-by-elements
+- grp.foundations.exponent-two-abelian
+- grp.zoo.elementary-abelian
+annotations:
+  technique_note:
+  - None from the registry. The solution applies Cauchy's theorem to a prime that is to be ruled out.
+  related_uses:
+  - Such a group is also abelian ([[grp.foundations.exponent-two-abelian]]), and so it is an elementary
+    abelian $2$-group ([[grp.zoo.elementary-abelian]]). The same argument shows that a finite group of
+    exponent $p^k$ has order a power of $p$.

@@ -1,0 +1,33 @@
+id: x.grp.free.finitely-generated-groups.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $\varphi : G \to G$ be onto, and fix $n \ge 1$. Let $\mathcal{S}_n$ be the set of subgroups of index $n$; it is finite by [[grp.free.finitely-many-subgroups-of-index-n]]. For $L \in \mathcal{S}_n$ put $\Phi(L) = \varphi^{-1}(L)$, a subgroup of $G$.
+
+  *$\Phi(L)$ has index $n$.* The rule $g\varphi^{-1}(L) \mapsto \varphi(g)L$ is a bijection from the left cosets of $\varphi^{-1}(L)$ to those of $L$. Indeed $\varphi(g)L = \varphi(g')L$ holds exactly when $\varphi(g^{-1}g') \in L$, that is, when $g^{-1}g' \in \varphi^{-1}(L)$; this gives well-definedness and injectivity. The rule is onto because $\varphi$ is.
+
+  *$\Phi$ is injective.* Since $\varphi$ is onto, $\varphi(\varphi^{-1}(L)) = L$, so $L$ can be recovered from $\Phi(L)$.
+
+  So $\Phi$ is an injective map from the finite set $\mathcal{S}_n$ to itself, hence a bijection. Every $L \in \mathcal{S}_n$ is therefore $\varphi^{-1}(L')$ for some $L'$, and so contains $\varphi^{-1}(\lbrace e \rbrace) = \ker\varphi$. As $n$ was arbitrary, $\ker\varphi$ lies in every subgroup of finite index. If $g \in \ker\varphi$ and $g \ne e$, residual finiteness gives a subgroup of finite index not containing $g$, a contradiction. So $\ker\varphi = \lbrace e \rbrace$, and $\varphi$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 872
+  last: 891
+solves: x.grp.free.finitely-generated-groups.16
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.hopfian
+- grp.free.residually-finite
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - 'This is Mal''cev''s theorem, [[grp.free.hopfian]], and with [[grp.free.residually-finite]] it shows
+    that every surjective endomorphism of a free group of finite rank is an automorphism. The hypothesis
+    of finite generation cannot be dropped: on $\bigoplus_{i \ge 1} C_2$, which is residually finite,
+    the shift that deletes the first coordinate is onto and not injective.'

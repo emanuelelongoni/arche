@@ -1,0 +1,18 @@
+id: grp.nilpotent.eg-direct-sum-of-dihedral-2-groups
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Non-example (an infinite direct sum of nilpotent groups).** Let $G$ be the set of sequences $(g_1, g_2, g_3, \dots)$ with $g_k \in D_{2^k}$ (dihedral of order $2^{k+1}$) and $g_k = e$ for all but finitely many $k$, multiplied term by term. Each $D_{2^k}$ is nilpotent ([[grp.nilpotent.dihedral-nilpotent]], proved in a later lesson; Exercise 13 works it out), but $G$ is not.
+
+  *Why.* $G$ contains a copy of each $D_{2^k}$: the sequences that are $e$ except in place $k$. In $D_{2^k} = \langle r, s \rangle$, with $r$ of order $2^k$, the computation in [[grp.nilpotent.eg-groups-of-order-8-and-16]] (which uses only $s r^a s = r^{-a}$) gives $[r^a, s] = r^{-2a}$. So the iterated commutator $[\dots[[r, s], s], \dots, s]$ with $j$ copies of $s$ is $r^{(-2)^j}$, and it lies in $\gamma_{j+1}(D_{2^k})$. For $j = k - 1$ it is $r^{\pm 2^{k-1}} \ne e$. So $\gamma_k(D_{2^k}) \ne \lbrace e \rbrace$, and $D_{2^k}$ has class at least $k$. If $G$ had class $c$, its subgroup $D_{2^{c+1}}$ would have class at most $c$ by [[grp.nilpotent.closure-properties]], part 1. So $G$ is not nilpotent.
+
+  *What does hold.* Every finitely generated subgroup of $G$ lies in the finite product of the first $m$ factors for some $m$, which is nilpotent by part 3. And $G$ is solvable of derived length $2$: commutators are computed term by term, the derived subgroup of each $D_{2^k}$ lies in the abelian subgroup $\langle r \rangle$, so $G'' = \lbrace e \rbrace$. A bound on the derived length survives infinite products; a bound on the class is exactly what fails. An infinite product of nilpotent groups whose classes are bounded by $c$ is nilpotent of class at most $c$ (Exercise 4(b)).
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 392
+  last: 398
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.eg-groups-of-order-8-and-16

@@ -1,0 +1,56 @@
+id: x.grp.abelian.not-sums-of-cyclics.18.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) *Step 1: $f$ vanishes on sequences whose $n$-th term is divisible by $2^n$ for every $n$.* Let $z \in \Pi$ with $z_n = 2^n a_n$. Fix $k \ge 1$. Let $s = (z_1, \dots, z_{k-1}, 0, 0, \dots)$ and let $w$ be the sequence with $w_n = 0$ for $n < k$ and $w_n = 2^{n-k}a_n$ for $n \ge k$. Then $z = s + 2^k w$. Now $s = \sum_{n < k} z_n e_n$, so $f(s) = \sum_{n<k} z_n f(e_n) = 0$, and $f(z) = 2^k f(w)$. So the integer $f(z)$ is divisible by $2^k$ for every $k \ge 1$. A non-zero integer $c$ is not divisible by $2^k$ once $2^k > |c|$. Hence $f(z) = 0$.
+
+  *Step 2: the same with $3$ in place of $2$.* If $z_n = 3^n b_n$ for every $n$, the same argument with $3^k$ gives $f(z) = 0$.
+
+  *Step 3: every sequence is a sum of one of each kind.* Let $x \in \Pi$. For each $n$, $\gcd(2^n, 3^n) = 1$, so there are integers $s_n, t_n$ with $s_n 2^n + t_n 3^n = 1$; then $x_n = 2^n (s_n x_n) + 3^n (t_n x_n)$. Let $z = (2^n s_n x_n)_n$ and $z' = (3^n t_n x_n)_n$. Then $x = z + z'$ and $f(x) = f(z) + f(z') = 0$ by Steps 1 and 2. $\blacksquare$
+
+  (The integers $s_n, t_n$ can be given by a rule, for instance by the Euclidean algorithm, so no choice is involved.)
+
+  (b) Suppose $B$ is a basis of $\Pi$. As in Step 1 of [[grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand]], for each $n$ let $B_n$ be the finite set of basis elements occurring in the expression of $e_n$, and let $B_0 = \bigcup_n B_n$, a countable set by (C2).
+
+  If $B = B_0$, then $B$ is countable, and $\Pi$, the set of integer combinations of $B$, is countable by (C3) and (C1). But $\Pi$ is not countable (part 1 of [[grp.abelian.baer-specker]]). So there is $b \in B \setminus B_0$.
+
+  Let $f : \Pi \to \mathbb{Z}$ be the homomorphism with $f(b) = 1$ and $f(b') = 0$ for every other $b' \in B$; it exists by [[grp.abelian.free-abelian-universal-property]], and $f\bigl(\sum_{b'} c_{b'} b'\bigr) = c_b$. Each $e_n$ is an integer combination of $B_n \subseteq B_0$, in which $b$ does not occur, so $f(e_n) = 0$ for every $n$. By (a), $f = 0$. But $f(b) = 1$. This contradiction shows that $\Pi$ has no basis. $\blacksquare$
+
+  *Remark.* This is a third proof of part 3 of the Baer-Specker theorem. Like Proof B it is complete given (C1) to (C4), and like Proof B it starts from the countable set $B_0$; in place of an element divisible by every $n$ in a quotient, it uses that $\Pi$ has too few homomorphisms to $\mathbb{Z}$: a free group with basis $B$ has one for each basis element, independent of the others. *Stated, not proved:* in fact every homomorphism $\Pi \to \mathbb{Z}$ is a finite integer combination of the coordinate maps $x \mapsto x_n$ (a theorem of Specker); part (a) is the first half of its proof.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 1005
+  last: 1035
+solves: x.grp.abelian.not-sums-of-cyclics.18
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] (Step 3 writes each term as a multiple of $2^n$ plus a multiple
+    of $3^n$), [[tech.extend-from-a-free-basis]] (the coordinate map in (b)), [[tech.study-the-nth-power-map]]
+    (an integer divisible by every power of $2$ is $0$).'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.bezout-on-exponents]] (Step 3 writes each term as a multiple of $2^n$ plus a multiple
+    of $3^n$), [[tech.extend-from-a-free-basis]] (the coordinate map in (b)), [[tech.study-the-nth-power-map]]
+    (an integer divisible by every power of $2$ is $0$).'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.bezout-on-exponents]] (Step 3 writes each term as a multiple of $2^n$ plus a multiple
+    of $3^n$), [[tech.extend-from-a-free-basis]] (the coordinate map in (b)), [[tech.study-the-nth-power-map]]
+    (an integer divisible by every power of $2$ is $0$).'
+references:
+- grp.abelian.baer-specker
+- grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand
+- grp.abelian.coprime-splitting
+- grp.abelian.free-abelian-universal-property
+- grp.abelian.properties-of-sums-of-cyclics
+- tech.bezout-on-exponents
+- tech.extend-from-a-free-basis
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] (Step 3 writes each term as a multiple of $2^n$ plus a multiple of $3^n$),
+    [[tech.extend-from-a-free-basis]] (the coordinate map in (b)), [[tech.study-the-nth-power-map]] (an
+    integer divisible by every power of $2$ is $0$).'
+  related_uses:
+  - '[[grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand]]; the same use of
+    "divisible by every power of $2$ forces $0$" in part 2 of [[grp.abelian.properties-of-sums-of-cyclics]];
+    [[grp.abelian.coprime-splitting]] for splitting by two coprime numbers.'

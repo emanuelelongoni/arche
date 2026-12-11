@@ -1,0 +1,32 @@
+id: x.tech.pass-through-a-characteristic-subgroup.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* No normal subgroup is given, so nothing can be passed through, and there is no subgroup of index $2$ in sight whose conjugates could be combined. A subgroup of index $2$ is the kernel of a homomorphism onto a group of order $2$, and the sign of permutations is such a homomorphism; to use it, make $G$ into a group of permutations.
+
+  By [[grp.actions.cauchy]] there is $t \in G$ of order $2$. Let $\lambda \colon G \to \operatorname{Sym}(G)$ send $g$ to the permutation $x \mapsto g x$; it is a homomorphism ([[grp.permutations.cayley]]). The permutation $\lambda(t)$ has no fixed point, because $t x = x$ would give $t = e$, and its square is $\lambda(t^2)$, the identity. So it is a product of $2m/2 = m$ disjoint transpositions, and its sign is $(-1)^m = -1$ because $m$ is odd. Hence the composite of $\lambda$ with the sign homomorphism ([[grp.permutations.sign]]) is a homomorphism $G \to \lbrace 1, -1 \rbrace$ that is onto. Its kernel is a normal subgroup of index $2$ ([[grp.homs.first-isomorphism]]).
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 512
+  last: 527
+solves: x.tech.pass-through-a-characteristic-subgroup.13
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]] and [[tech.show-normal-as-a-kernel]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.act-on-itself-by-translation]] and [[tech.show-normal-as-a-kernel]].'
+references:
+- grp.actions.cauchy
+- grp.homs.first-isomorphism
+- grp.permutations.alternating-group
+- grp.permutations.cayley
+- grp.permutations.sign
+- tech.act-on-itself-by-translation
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]] and [[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - '[[grp.permutations.cayley]]; [[grp.permutations.alternating-group]], the kernel of the sign; Exercise
+    14, which takes this result one step further.'

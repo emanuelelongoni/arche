@@ -1,0 +1,16 @@
+id: grp.classification.false-normal-subgroups-force-abelian.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $Q_8$. Its subgroups are $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$. The subgroup $\lbrace \pm 1 \rbrace$ is the centre, the three of order $4$ have index $2$, and the other two are $\lbrace 1 \rbrace$ and the whole group; all six are normal. But $ij = k \ne -k = ji$. It is the smallest witness: the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), where $\lbrace e, (1\,2) \rbrace$ is not normal; and of the two non-abelian groups of order $8$, $D_4$ has the non-normal subgroup $\lbrace e, s \rbrace$.
+
+  *Where the argument fails.* Normality of $\langle x \rangle$ gives $g x g^{-1} = x^k$ for some $k$, not $g x g^{-1} = x$. In $Q_8$ the conjugate $j i j^{-1}$ is $i^{-1}$, which lies in $\langle i \rangle$ without being $i$. The non-abelian groups in which every subgroup is normal are classified ([[grp.cosets.dedekind-group]]); Exercise 12 meets the next one.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 347
+  last: 355
+refutes: grp.classification.false-normal-subgroups-force-abelian
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.dedekind-group

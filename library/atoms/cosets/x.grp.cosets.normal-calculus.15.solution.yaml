@@ -1,0 +1,34 @@
+id: x.grp.cosets.normal-calculus.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Put $H' = g H g^{-1}$ and suppose $H H' = G$. Taking inverses of both sides, $H' H = (H H')^{-1} = G^{-1} = G$ ([[grp.cosets.set-product-laws]]). So $g = x h$ with $x \in H'$ and $h \in H$. Then
+
+  $$H' = g H g^{-1} = x (h H h^{-1}) x^{-1} = x H x^{-1} ,$$
+
+  since $h H h^{-1} = H$. So $H = x^{-1} H' x$ ([[grp.cosets.conjugation-preserves-structure]], part 7). As $x \in H'$, $x^{-1} H' x = H'$. Hence $H' = H$, and $G = H H' = HH = H$, a contradiction. $\blacksquare$
+
+  (b) $g = (1\,4)$ carries the permutations fixing $4$ to those fixing $1$. These two subgroups of order $6$ meet in $\lbrace e, (2\,3) \rbrace$, so the product set has $36 / 2 = 18$ elements ([[grp.cosets.product-formula]]): more than half of $S_4$, and still not all of it, as (a) requires.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 838
+  last: 858
+solves: x.grp.cosets.normal-calculus.15
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.maximal-permutable-normal
+- grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate
+- grp.cosets.product-formula
+- grp.cosets.set-product-laws
+- grp.cosets.union-of-conjugates
+- x.grp.cosets.product-of-subgroups.05
+annotations:
+  technique_note:
+  - None from the registry. The solution rewrites one conjugate of $H$ as a conjugate by an element of
+    that conjugate, which is the step used in [[grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate]].
+  related_uses:
+  - '[[grp.cosets.maximal-permutable-normal]]; a related fact, that a proper subgroup of finite index
+    is not the union of its conjugates, is [[grp.cosets.union-of-conjugates]]; the products in (b) were
+    described in [[x.grp.cosets.product-of-subgroups.05]].'

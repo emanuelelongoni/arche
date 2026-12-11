@@ -1,0 +1,35 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *$d(G) = 2$.* By part 2 of [[grp.pgroups.burnside-basis]], $d(G)$ is the least number of generators, so $d(G) \le 2$; and $d(G) \ge 2$ because $G$ is not cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]). So $V = G/\Phi(G)$ is a plane over $\mathbb{F}_p$, $[G : \Phi(G)] = p^2$, and there are $(p^2 - 1)/(p - 1) = p + 1$ maximal subgroups ([[grp.pgroups.maximal-subgroup-count]]).
+
+  *Two of them meet in $\Phi(G)$.* Let $M_1 \ne M_2$ be maximal. By [[grp.pgroups.maximal-subgroup-count]] they are the preimages of two different lines $L_1, L_2$ of $V$. The intersection $L_1 \cap L_2$ is a subspace of $L_1$; it is not $L_1$, since otherwise $L_1 \le L_2$ and, both having $p$ elements, $L_1 = L_2$. So $L_1 \cap L_2 = \lbrace 0 \rbrace$. The preimage of an intersection is the intersection of the preimages, so $M_1 \cap M_2 = \pi^{-1}(\lbrace 0 \rbrace) = \Phi(G)$.
+
+  *Every element lies in one.* For $x \in G$, $\langle x \rangle \ne G$ because $G$ is not cyclic, so $\langle x \rangle$ lies in some maximal subgroup by part 1 of [[grp.pgroups.maximal-subgroups]]. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 717
+  last: 734
+solves: x.grp.pgroups.frattini-and-burnside-basis.11
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The $p + 1$ maximal subgroups of a group of rank $2$ are used in [[grp.pgroups.non-abelian-order-p-cubed-shape]]
+    and in the classification of $p$-groups with a cyclic maximal subgroup, [[grp.pgroups.cyclic-maximal-subgroup]].

@@ -1,0 +1,15 @@
+id: grp.actions.false-faithful-transitive-is-regular.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $S_3$ acting on the set with elements $1, 2, 3$. It is faithful, since only the identity permutation fixes all three points, and transitive, since $(1\,2)$ and $(1\,3)$ carry $1$ to $2$ and to $3$. But $G_1 = \lbrace e, (2\,3) \rbrace$ is not trivial. No group of smaller order is a witness: a group of order less than $6$ has order $1$, $2$, $3$ or $5$, and is then cyclic, or order $4$, and is then abelian ([[grp.pgroups.order-p-squared]]); in each case the theorem applies. A witness of order $8$ is $D_4$ acting on the corners of the square, in the worked example above.
+
+  *Where the argument fails.* Proof A of the abelian theorem uses $g G_x g^{-1} = G_x$. Here the conjugates of $G_1$ are the three subgroups $\lbrace e, (2\,3) \rbrace$, $\lbrace e, (1\,3) \rbrace$, $\lbrace e, (1\,2) \rbrace$, whose intersection, the kernel, is trivial although each of them has order $2$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 363
+  last: 371
+refutes: grp.actions.false-faithful-transitive-is-regular
+references:
+- grp.pgroups.order-p-squared

@@ -1,0 +1,61 @@
+id: x.grp.order.zorn-equivalents.21.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Reduction.* It is enough to find $P \subseteq G$ (the "positive" elements) with
+
+  - (P1) $P + P \subseteq P$;
+  - (P2) $0 \notin P$;
+  - (P3) for every $g \ne 0$, $g \in P$ or $-g \in P$.
+
+  Then $x < y$ when $y - x \in P$ is the order wanted. It is irreflexive by (P2). It is transitive by (P1): $z - x = (z - y) + (y - x)$. It is asymmetric: $y - x$ and $x - y$ both in $P$ would put $0$ in $P$ by (P1). It is total by (P3). And $(y + z) - (x + z) = y - x$ gives the invariance. With $x \le y$ meaning $x < y$ or $x = y$, this is a total order.
+
+  *The family.* Let $\mathcal{F}$ be the set of $P \subseteq G$ satisfying (P1), (P2) and
+
+  - (P4) $P$ is *pure*: if $ng \in P$ for some integer $n \ge 1$, then $g \in P$.
+
+  It is non-empty: $\varnothing \in \mathcal{F}$. It contains the union $U$ of each of its chains: two elements of $U$ lie in one member, which contains their sum; $0$ lies in no member; and if $ng \in U$, then $ng$ lies in some member, which is pure, so $g$ lies in it. By [[grp.order.zorn-for-set-families]] there is a maximal $P \in \mathcal{F}$.
+
+  *Maximality gives (P3).* Let $g \ne 0$ with $-g \notin P$; we show $g \in P$. Let
+
+  $$P' = \lbrace p + ng : p \in P \cup \lbrace 0 \rbrace,\ n \in \mathbb{N},\ \text{not both } p = 0 \text{ and } n = 0 \rbrace .$$
+
+  - $0 \notin P'$. Suppose $p + ng = 0$. If $n = 0$ then $p = 0$, which is excluded. If $n \ge 1$ and $p = 0$, then $ng = 0$, so $g$ has finite order, and $g = 0$ by the hypothesis on $G$, a contradiction. If $n \ge 1$ and $p \in P$, then $n(-g) = p \in P$, so $-g \in P$ by purity, a contradiction.
+  - $P'$ is closed under addition: $(p + ng) + (p' + n'g) = (p + p') + (n + n')g$, with $p + p' \in P \cup \lbrace 0 \rbrace$ by (P1); and if $p + p' = 0$ and $n + n' = 0$, then $n = n' = 0$, so $p, p' \in P$, and $p + p' \in P$ is not $0$ by (P2). So the sum is in $P'$. Hence $k$ times an element of $P'$, a sum of $k$ copies of it, is in $P'$ for every $k \ge 1$.
+
+  Now let $P'' = \lbrace x \in G : mx \in P' \text{ for some } m \ge 1 \rbrace$.
+
+  - (P2): $m \cdot 0 = 0 \notin P'$.
+  - (P1): if $mx \in P'$ and $ky \in P'$, then $mk(x + y) = k(mx) + m(ky) \in P'$.
+  - (P4): if $nx \in P''$, then $m(nx) \in P'$ for some $m \ge 1$, so $x \in P''$.
+  - $P \subseteq P''$ (take $m = 1$, $n = 0$), and $g \in P''$ (take $p = 0$, $n = 1$, $m = 1$).
+
+  So $P'' \in \mathcal{F}$ and $P \subseteq P''$. By maximality $P'' = P$, and $g \in P$. Hence for every $g \ne 0$, either $-g \in P$ or $g \in P$: that is (P3).
+
+  The hypothesis on $G$ was used once, to rule out $ng = 0$. It cannot be dropped, by Exercise 18(a). Commutativity was used twice: in the closure of $P'$ under addition, $(p + ng) + (p' + n'g) = (p + p') + (n + n')g$, and in the closure of $P''$, $mk(x + y) = k(mx) + m(ky)$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 1077
+  last: 1120
+solves: x.grp.order.zorn-equivalents.21
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
+    (for the union of a chain).'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
+    (for the union of a chain).'
+references:
+- grp.abelian.divisible-group
+- grp.order.basis-exists
+- grp.order.zorn-for-set-families
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (for the
+    union of a chain).'
+  related_uses:
+  - Exercise 14, where a maximal partial order is shown to be total in the same way; [[grp.abelian.divisible-group]],
+    where a maximal subgroup avoiding a divisible subgroup gives a complement; [[grp.order.basis-exists]].

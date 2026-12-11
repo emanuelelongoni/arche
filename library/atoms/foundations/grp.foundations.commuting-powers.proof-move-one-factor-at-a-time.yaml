@@ -1,0 +1,38 @@
+id: grp.foundations.commuting-powers.proof-move-one-factor-at-a-time
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on commuting powers: move one factor at a time.**
+
+  *Idea.* Move $a$ past the copies of $b$ one at a time to get $a b^n = b^n a$. Then $b^n$ and $a$ are a commuting pair, and the same argument moves $b^n$ past the copies of $a$.
+
+  *Step 1: $a b^n = b^n a$ for every integer $n$.* For $n \ge 0$ use induction on $n$. For $n = 0$ both sides are $a$. If $a b^n = b^n a$ for some $n \ge 0$, then
+
+  $$a b^{n+1} = (a b^n) b = (b^n a) b = b^n (a b) = b^n (b a) = b^{n+1} a ,$$
+
+  using $b^{n+1} = b^n b$ (the laws of exponents) at both ends, the induction hypothesis in the second step and $ab = ba$ in the fourth. For $n = -k$ with $k \ge 1$, multiply the equation $a b^k = b^k a$ on the left and on the right by $b^{-k}$:
+
+  $$b^{-k} a b^{k} b^{-k} = b^{-k} b^{k} a b^{-k} .$$
+
+  Since $b^k b^{-k} = b^{-k} b^k = e$, this reads $b^{-k} a = a b^{-k}$.
+
+  *Step 2.* Fix $n$ and put $c = b^n$. Step 1 says $ac = ca$. So $c$ and $a$ form a commuting pair, and Step 1 applied to that pair, with $c$ in the place of $a$ and $a$ in the place of $b$, gives $c a^m = a^m c$ for every integer $m$. That is $b^n a^m = a^m b^n$, statement 1.
+
+  Statement 2 is statement 4 of [[grp.foundations.laws-of-exponents]], proved in Step 5 of [[grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]]. $\blacksquare$
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 200
+  last: 221
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.commuting-powers
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
+annotations:
+  uses_note:
+  - '[[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Induction on $n \ge 0$, a reflection to negative $n$, then the result applied to a second pair.

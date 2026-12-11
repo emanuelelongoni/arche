@@ -1,0 +1,32 @@
+id: x.grp.linear.gl-and-sl.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  A matrix with a power equal to $0$ (a nilpotent matrix) need not be upper triangular. For $n \ge 2$, $N = e_{21}$ has $N^2 = e_{21}e_{21} = 0$, so $N^n = 0$, and its entry in row $2$, column $1$ is $1$, so it is not upper triangular. For $n = 2$ it is $\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. What is true is that a nilpotent matrix is conjugate to an upper triangular one with zeros on the diagonal (linear algebra), which is a statement about the conjugacy class of $N$ and not about $N$.
+
+  Steps (1) and (2) are correct, and step (4) follows from (2) and (3); it is false only because (3) is. For (1): $u - I$ carries $V_j$ into $V_{j-1}$ for each $j$, so $(u - I)^n$ carries $F^n = V_n$ into $V_0 = 0$. For (2): $g(u - I)g^{-1}$ multiplied by itself $n$ times telescopes, the inner factors $g^{-1}g$ cancelling.
+
+  The claim is false for every $n \ge 2$: let $s$ be the permutation matrix that exchanges $e_1$ and $e_2$ and fixes the other $e_j$. Then $s = s^{-1}$ and $s\, e_{12}\, s^{-1} = e_{21}$, so $s E_{12}(1) s^{-1} = E_{21}(1)$, which is not upper triangular and so not in $U_n(F)$. For $n = 2$, $s$ is the matrix $w_0$ of [[grp.linear.false-triangular-normal-in-gl]]. The argument does prove something true: every conjugate of a unitriangular matrix is unipotent, that is, $v - I$ is nilpotent.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 685
+  last: 711
+solves: x.grp.linear.gl-and-sl.12
+techniques: []
+references:
+- grp.linear.false-triangular-normal-in-gl
+- grp.linear.unitriangular-normal-in-triangular
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what it claims, and a witness refutes the false
+    one.
+  related_uses:
+  - 'Step (2) is the true and useful fact that conjugation preserves nilpotency, so the unipotent matrices
+    form a union of conjugacy classes. For $n \ge 2$ they do not form a subgroup: $E_{12}(1)$ and $E_{21}(1)$
+    are unipotent, but their product $I + e_{12} + e_{21} + e_{11}$ has trace $n + 1$, while a unipotent
+    matrix has trace $n$, since a nilpotent matrix has trace $0$ (linear algebra: its only eigenvalue
+    is $0$). That $U_n(F)$ is normal in $B_n(F)$, but not in $GL_n(F)$, is [[grp.linear.unitriangular-normal-in-triangular]];
+    that $B_n(F)$ is exactly its normaliser is Exercise 16.'

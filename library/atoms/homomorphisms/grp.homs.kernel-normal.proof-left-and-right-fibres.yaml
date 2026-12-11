@@ -1,0 +1,33 @@
+id: grp.homs.kernel-normal.proof-left-and-right-fibres
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of parts 1 and 3: a nonempty fibre is a left coset and a right coset at once.**
+
+  *Idea.* The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
+
+  Write $K = \ker f$, a subgroup of $G$ ([[grp.homs.homomorphism]]), and fix $a \in G$. For $x \in G$:
+
+  - $f(x) = f(a)$ holds if and only if $f(a^{-1} x) = f(a)^{-1} f(x) = e$, that is $a^{-1} x \in K$, that is $x \in aK$. (Multiply both sides of $f(x) = f(a)$ on the left by $f(a)^{-1}$ for one direction, by $f(a)$ for the other.)
+  - $f(x) = f(a)$ holds if and only if $f(x a^{-1}) = f(x) f(a)^{-1} = e$, that is $x a^{-1} \in K$, that is $x \in Ka$. (The same, multiplying on the right.)
+
+  So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, which is part 3, and therefore $aK = Ka$. This holds for every $a \in G$, so $K \trianglelefteq G$ by the description of normality by cosets in [[grp.cosets.normal-subgroup]], which is part 1. Part 2 is proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 204
+  last: 220
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.homs.kernel-normal
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,32 @@
+id: x.grp.foundations.cyclic-groups.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: '**Step 5 is wrong.** For commuting elements, $(ab)^k = a^k b^k$ ([[grp.foundations.commuting-powers]]),
+  so $(ab)^2 = a^2 b^2 = e$: the order of $ab$ divides $2$, and it is not $4$. The order of a product
+  of two commuting elements is the product of their orders when the two orders are coprime (Exercise 18),
+  not in general; here both orders are $2$. Step 4 is not wrong: it describes exactly the case of $V_4$,
+  where $a$, $b$ and $ab$ all have order $2$ and the claim fails ([[grp.foundations.false-abelian-is-cyclic]]).
+  Step 2 is correct (every order divides the order of a finite group), and step 3 is part 2 of [[grp.foundations.order-of-cyclic-group]].'
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 753
+  last: 775
+solves: x.grp.foundations.cyclic-groups.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: testing step 5 on $V_4$ shows the error at once.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-powers
+- grp.foundations.false-abelian-is-cyclic
+- grp.foundations.false-commuting-product-order-is-lcm
+- grp.foundations.false-order-of-product-divides-lcm
+- grp.foundations.order-of-cyclic-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: testing step 5 on $V_4$ shows the error at once.'
+  related_uses:
+  - '[[grp.foundations.false-commuting-product-order-is-lcm]]; [[grp.foundations.commuting-coprime-orders]];
+    [[grp.foundations.false-order-of-product-divides-lcm]].'

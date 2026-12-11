@@ -1,0 +1,45 @@
+id: x.grp.linear.borel-and-bruhat.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  By [[grp.linear.parabolic-subgroups]] there are $2^3 = 8$, one for each $J \subseteq \lbrace 1, 2, 3 \rbrace$; the cuts between blocks are after the $k \notin J$. Over $\mathbb{F}_2$, $|GL_1| = 1$, $|GL_2| = 6$, $|GL_3| = 168$, and the order is the product of the orders of the diagonal blocks times $2$ to the number of entries in the blocks above them.
+
+  | $J$ | block sizes | order |
+  |---|---|---|
+  | $\emptyset$ | $1, 1, 1, 1$ | $2^6 = 64$ |
+  | $\lbrace 1 \rbrace$ | $2, 1, 1$ | $6 \cdot 2^5 = 192$ |
+  | $\lbrace 2 \rbrace$ | $1, 2, 1$ | $6 \cdot 2^5 = 192$ |
+  | $\lbrace 3 \rbrace$ | $1, 1, 2$ | $6 \cdot 2^5 = 192$ |
+  | $\lbrace 1, 3 \rbrace$ | $2, 2$ | $6 \cdot 6 \cdot 2^4 = 576$ |
+  | $\lbrace 1, 2 \rbrace$ | $3, 1$ | $168 \cdot 2^3 = 1344$ |
+  | $\lbrace 2, 3 \rbrace$ | $1, 3$ | $168 \cdot 2^3 = 1344$ |
+  | $\lbrace 1, 2, 3 \rbrace$ | $4$ | $20160$ |
+
+  As a check with the second formula: $|P_{\lbrace 1, 3 \rbrace}| = 64 \sum_{w \in W_J} 2^{\ell(w)}$ with $W_J = \lbrace e, s_1, s_3, s_1s_3 \rbrace$ of lengths $0, 1, 1, 2$, which gives $64 \cdot 9 = 576$.
+
+  The maximal ones are those with $|J| = 2$: the stabilisers of $V_2$ (order $576$), of $V_3$ (order $1344$) and of $V_1$ (order $1344$). They are maximal subgroups of the whole group, not only among the subgroups containing $B$, because any subgroup containing one of them contains $B$.
+
+  $P_{s_2} \in P_J$ exactly when $2 \in J$: four of the eight.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1131
+  last: 1161
+solves: x.grp.linear.borel-and-bruhat.13
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]]: each group is the stabiliser of part of the standard flag, and
+    its order is read from the block shape.'
+references:
+- grp.linear.eg-four-subgroups-above-b-in-gl3
+- grp.linear.parabolic-subgroups
+- grp.linear.point-stabiliser-structure
+- tech.stabilise-a-flag
+- x.grp.linear.projective-space.14
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]]: each group is the stabiliser of part of the standard flag, and its order
+    is read from the block shape.'
+  related_uses:
+  - '[[grp.linear.eg-four-subgroups-above-b-in-gl3]]; the stabiliser of a line of $P^3(\mathbb{F}_2)$,
+    of order $576$, appears in [[x.grp.linear.projective-space.14]]; the stabiliser of a point in [[grp.linear.point-stabiliser-structure]].'

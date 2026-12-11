@@ -1,0 +1,32 @@
+id: x.grp.permutations.conjugacy.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Since $\beta$ commutes with $\alpha$, $\beta\alpha\beta^{-1} = \alpha$. By [[grp.permutations.conjugation-relabels]], $\beta\alpha\beta^{-1} = (\beta(a_1)\,\beta(a_2)\,\dots\,\beta(a_k))$. Two cycles of length $k \ge 2$ are equal only if they have the same entries in the same cyclic order, so $\beta(a_1), \dots, \beta(a_k)$ is a rotation of $a_1, \dots, a_k$: there is $j$ with $\beta(a_t) = a_{t+j}$ for every $t$, indices modulo $k$. So $\beta$ maps the support onto itself and agrees there with $\alpha^j$, which sends $a_t$ to $a_{t+j}$.
+
+  (b) Let $\gamma = \alpha^{-j}\beta$. On the support, $\gamma(a_t) = \alpha^{-j}(a_{t+j}) = a_t$. So $\gamma$ fixes every $a_i$, and $\beta = \alpha^j\gamma$. Since $\gamma$ is a product of elements commuting with $\alpha$, it commutes with $\alpha$, and it maps the $n - k$ fixed points of $\alpha$ among themselves. Conversely, any $\alpha^j \gamma$ with $\gamma$ fixing every $a_i$ commutes with $\alpha$, since such a $\gamma$ has support disjoint from that of $\alpha$ ([[grp.permutations.disjoint-permutations-commute]]). The pair $(j \bmod k, \gamma)$ is determined by $\beta$ (the first by $\beta(a_1)$, then $\gamma = \alpha^{-j}\beta$), and there are $k$ choices of $j$ and $(n-k)!$ of $\gamma$. So $|C_{S_n}(\alpha)| = k\,(n-k)!$, which is $\prod_i i^{m_i} m_i!$ for the type $k, 1, \dots, 1$ when $k \ge 2$, as [[grp.permutations.centraliser-of-permutation]] says.
+
+  (c) If $k = n$ there are no other points, so $\gamma = e$ and $\beta = \alpha^j$. If $k < n$, no: when $k \le n - 2$ a transposition of two fixed points of $\alpha$ commutes with $\alpha$ and is not a power of it, for instance $(5\,6)$ and $(1\,2\,3\,4)$ in $S_6$. When $k = n - 1$, $\gamma$ fixes all points but one, hence also that one, so $\beta$ is a power of $\alpha$ after all, as in [[grp.permutations.centraliser-of-n-cycle]].
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 736
+  last: 757
+solves: x.grp.permutations.conjugacy.11
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.conjugation-relabels
+- grp.permutations.disjoint-permutations-commute
+- tech.conjugate-by-relabelling
+- x.grp.permutations.conjugacy.09
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The same move, applied to every cycle at once, is Proof A of [[grp.permutations.centraliser-of-permutation]].
+    Exercise 9 ([[x.grp.permutations.conjugacy.09]]) proves the first half of (a) without cycle notation,
+    for any set.

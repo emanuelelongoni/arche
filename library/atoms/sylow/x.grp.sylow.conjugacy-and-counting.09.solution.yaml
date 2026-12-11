@@ -1,0 +1,39 @@
+id: x.grp.sylow.conjugacy-and-counting.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  By [[grp.cosets.product-formula]], whether or not $PQ$ is a subgroup,
+
+  $$|PQ| = \frac{|P| \cdot |Q|}{|P \cap Q|} = \frac{p^{2n}}{|P \cap Q|} . \qquad (\ast)$$
+
+  The order of $P \cap Q$ divides $|P| = p^n$, so it is a power of $p$, and so is $|PQ|$.
+
+  (a) Suppose $PQ$ is a subgroup. By $(\ast)$ it is a $p$-subgroup, and it contains $P$ and $Q$. Since $P$ is contained in no larger $p$-subgroup, $PQ = P$, so $Q \le P$. Since $Q$ is contained in no larger $p$-subgroup, $Q = P$. That contradicts $P \ne Q$.
+
+  (b) Suppose $Q \le N_G(P)$. Then for $x \in P$ and $y \in Q$ we have $yx = (yxy^{-1})\,y \in PQ$ and $xy = y\,(y^{-1}xy) \in QP$, so $PQ = QP$ and $PQ$ is a subgroup ([[grp.cosets.product-is-subgroup]]), against (a). Alternatively: part 1 of [[grp.sylow.normaliser-p-elements]] would give $Q \le P$ and then $Q = P$.
+
+  (c) $P \cap Q \ne P$, since otherwise $P \le Q$ and then $P = Q$. So $P \cap Q$ is a proper subgroup of $P$ and $|P \cap Q| \le p^{n-1}$. By $(\ast)$, $|PQ| \ge p^{2n}/p^{n-1} = p^{n+1}$. If $P \cap Q = \lbrace e \rbrace$ then $(\ast)$ gives $|PQ| = p^{2n}$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 817
+  last: 844
+solves: x.grp.sylow.conjugacy-and-counting.09
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]], used in the contrapositive: the product of a subgroup
+    with one it normalises would be a subgroup of a forbidden order.'
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.sylow.no-simple-below-60
+- grp.sylow.normaliser-p-elements
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]], used in the contrapositive: the product of a subgroup with
+    one it normalises would be a subgroup of a forbidden order.'
+  related_uses:
+  - Proof A of [[grp.sylow.normaliser-p-elements]] is this argument inside the normaliser. The bound $|PQ|
+    = p^{2n}/|P \cap Q| \le |G|$ forces two Sylow $p$-subgroups to overlap when $p^{2n} > |G|$, which
+    is where the arguments about intersections in [[grp.sylow.no-simple-below-60]] start.

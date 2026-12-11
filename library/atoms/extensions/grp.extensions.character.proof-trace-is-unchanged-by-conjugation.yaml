@@ -1,0 +1,35 @@
+id: grp.extensions.character.proof-trace-is-unchanged-by-conjugation
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the five properties of characters.**
+
+  *Idea.* Each property is a fact about traces: the trace of an identity matrix, the invariance of the trace under conjugation (T2), and the trace of a matrix made of diagonal blocks.
+
+  *Property 1.* $\rho(e)$ is the identity map, whose matrix in any basis has $\dim V$ ones on the diagonal.
+
+  *Property 2.* For $g, h \in G$, $\rho(hgh^{-1}) = \rho(h)\rho(g)\rho(h)^{-1}$ because $\rho$ is a homomorphism, and this has the same trace as $\rho(g)$ by (T2).
+
+  *Property 3.* Let $T : V \to V'$ be an isomorphism of representations $(V, \rho)$ and $(V', \rho')$. Then $T\rho(g) = \rho'(g)T$, so $\rho'(g) = T\rho(g)T^{-1}$. Choose a basis of $V$ and carry it to $V'$ by $T$; in these bases $\rho(g)$ and $\rho'(g)$ have the same matrix, hence the same trace.
+
+  *Property 4.* Choose a basis of each $U_i$ and put them together into a basis of $V$. Since $\rho(g)$ maps each $U_i$ into itself, its matrix in this basis consists of square blocks along the diagonal, the $i$-th being the matrix of $\rho(g)$ restricted to $U_i$, and zeros elsewhere. The trace of such a matrix is the sum of the traces of the blocks. For a direct sum of representations $V \oplus V'$ the subspaces $V \oplus 0$ and $0 \oplus V'$ are invariant, are isomorphic to $V$ and $V'$, and have direct sum $V \oplus V'$; so the first statement and property 3 give the second.
+
+  *Property 5.* A linear map of a one-dimensional space to itself is multiplication by a number, which is its trace. So $\rho(g) = \chi_V(g)\,\mathrm{id}$, and $\rho(gh) = \rho(g)\rho(h)$ reads $\chi_V(gh) = \chi_V(g)\chi_V(h)$. The values are not zero because $\rho(g)$ is invertible. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 366
+  last: 383
+cited_uses:
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal
+    matrix, from linear algebra.'
+legacy_target: grp.extensions.character
+references:
+- grp.extensions.linear-representation
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal matrix,
+    from linear algebra.'
+  packaging:
+  - Direct.

@@ -1,0 +1,49 @@
+id: x.grp.series.groups-with-operators.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) False. (f) False.
+
+  (a) The operators of $H$ are the operators of $G$ restricted to $H$, so "every $w$ maps $K$ into $K$" means the same in $H$ and in $G$.
+
+  (b) A characteristic subgroup is mapped onto itself by every automorphism, in particular by every inner automorphism; so it is an $\operatorname{Inn}(G)$-subgroup, that is a normal subgroup ([[grp.series.special-cases-of-operators]], parts 3 and 4).
+
+  (c) Take $W$ empty, $G = D_4$, $H = \lbrace e, r^2, s, r^2 s \rbrace$ and $K = \langle s \rangle$. $K$ has index $2$ in $H$, so $K \trianglelefteq H$; $H$ has index $2$ in $D_4$, so $H \trianglelefteq D_4$; but $r s r^{-1} = r^2 s \notin K$. The statement becomes true when $W$ contains every conjugation $c_g$, $g \in G$: then every $W$-subgroup of $G$, $K$ included, is normal in $G$.
+
+  (d) An inner automorphism $c_g$ maps every normal subgroup $N$ into $N$. So if every operator is inner, every normal subgroup of $G$ is a $W$-subgroup, and a $W$-simple $G$ has no normal subgroups other than $1$ and $G$. The point of the pair is that the operators on $V_4$ coming from $A_4$ are not inner automorphisms of $V_4$; inner automorphisms of the abelian group $V_4$ are all the identity.
+
+  (e) $V_4$ with $W = A_4$ acting by conjugation is $W$-simple and not simple ([[grp.series.false-operator-simple-means-simple]]); by (d), the operators that make this possible cannot all be inner.
+
+  (f) $(\mathbb{Q}, +)$ with the rationals acting by multiplication is $W$-simple, so $\mathbb{Q} > 0$ is a $W$-composition series, and $\mathbb{Q}$ is infinite ([[grp.series.false-abelian-with-operator-composition-series-is-finite]]).
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 576
+  last: 608
+solves: x.grp.series.groups-with-operators.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] (part (c): the witness is found among the dihedral
+    groups).'
+references:
+- grp.series.false-abelian-with-operator-composition-series-is-finite
+- grp.series.false-operator-simple-means-simple
+- grp.series.special-cases-of-operators
+- grp.series.special-cases-of-operators.proof-unwind-admissibility
+- grp.series.subnormal-subgroup
+- tech.search-the-small-groups-first
+- x.grp.series.groups-with-operators.02
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] (part (c): the witness is found among the dihedral groups).'
+  related_uses:
+  - In the language of lesson 01, the witness of (c) is a subnormal subgroup of defect $2$ ([[grp.series.subnormal-subgroup]]).
+    The comparison of operator sets behind part (b) also shows why a characteristic subgroup of a normal
+    subgroup is normal, the fact which the Techniques note of part (d) of [[x.grp.series.groups-with-operators.02]]
+    rephrases (the solution of 2(d) argues directly). Let $N \trianglelefteq G$. Each $c_g$ with $g \in
+    G$ maps $N$ onto $N$, so its restriction to $N$ is an automorphism of $N$, and the set of endomorphisms
+    of $N$ attached to the operators $G$ is contained in $\operatorname{Aut}(N)$. Enlarging the set of
+    endomorphisms can only shrink the set of $W$-subgroups, since a subgroup mapped into itself by every
+    member of the larger set is mapped into itself by every member of the smaller (the step used in [[grp.series.special-cases-of-operators.proof-unwind-admissibility]],
+    part 5), so an $\operatorname{Aut}(N)$-subgroup of $N$, that is a characteristic subgroup of $N$,
+    is a $G$-subgroup of $N$, that is a normal subgroup of $G$ (part 2 of the same theorem).

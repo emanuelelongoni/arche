@@ -1,0 +1,32 @@
+id: x.grp.classification.order-8.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step 5 is wrong. From $b \notin A$ it follows only that $\langle b \rangle$ is not contained in $A$; it does not follow that $\langle b \rangle$ meets $A$ only in $e$. If $b$ has order $4$, then $b^2$ is an involution, and it can be the involution $a^2$ of $A$.
+
+  *Witness.* In $Q_8$ take $a = i$ and $b = j$. Then $j \notin \langle i \rangle$, but $\langle j \rangle \cap \langle i \rangle = \lbrace 1, -1 \rbrace$, since $j^2 = -1 = i^2$. Steps 1 to 4 hold for this pair, and the conclusion fails: $Q_8$ has one involution and $D_4$ has five.
+
+  What step 5 should say: $b^2 \in A$ has order $1$ or $2$ (as $b$ has order $2$ or $4$), so $b^2 \in \lbrace e, a^2 \rbrace$. Step 6 is then correct in the case $b^2 = e$, and the case $b^2 = a^2$ gives $Q_8$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 498
+  last: 522
+solves: x.grp.classification.order-8.05
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: the correct version of step 5 lists
+    the possible squares of the outside element.'
+references:
+- grp.classification.false-order-8-split
+- grp.classification.order-12
+- grp.zoo.dicn
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: the correct version of step 5 lists the
+    possible squares of the outside element.'
+  related_uses:
+  - The same error, treating $\langle b \rangle$ as a complement of $A$, is the false statement [[grp.classification.false-order-8-split]];
+    the place where $b^2$ lands is the fork that separates the dicyclic groups from the dihedral ones
+    in [[grp.zoo.dicn]] and in [[grp.classification.order-12]].

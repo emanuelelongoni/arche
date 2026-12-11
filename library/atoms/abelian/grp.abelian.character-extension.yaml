@@ -1,0 +1,21 @@
+id: grp.abelian.character-extension
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (characters extend from a subgroup).** Let $G$ be a finite abelian group, $H$ a subgroup and $\psi \in \widehat{H}$.
+
+  1. $\psi$ extends to a character of $G$, and exactly $[G : H]$ characters of $G$ extend $\psi$.
+  2. The restriction map $\operatorname{res}_H : \widehat{G} \to \widehat{H}$, $\chi \mapsto \chi|_H$, is a surjective homomorphism with kernel $H^\perp$, and $|H^\perp| = [G : H]$.
+  3. $|\widehat{G}| = |G|$.
+  4. *Characters separate points.* If $g \ne e$, some $\chi \in \widehat{G}$ has $\chi(g) \ne 1$. Equivalently, if $g \ne h$, some $\chi$ has $\chi(g) \ne \chi(h)$.
+
+  *The hypotheses.* Commutativity is needed: $S_3$ has only two characters ([[grp.abelian.false-dual-has-order-of-group-nonabelian]]). The target matters: homomorphisms into a group in which roots may fail to exist need not extend ([[grp.abelian.false-homomorphisms-into-any-group-extend]]). Finiteness is used for the counts and to stop the induction in Proof A. For infinite abelian groups the one-element step of Proof A still works, with one more case, and Zorn's lemma continues it. The new case: if no positive power of $x$ lies in $L$, which can happen only when $x$ has infinite order, then the set $T$ of step (b) is $\lbrace 0 \rbrace$, there is no $m$, each element of $\langle L, x \rangle$ is $l x^j$ in exactly one way, and every $w \in \mathbb{C}^\times$ gives an extension $l x^j \mapsto \lambda(l) w^j$. Otherwise $m$ exists, but the value $\lambda(x^m)$ need no longer be a root of unity, so the step needs every non-zero complex number to have $m$-th roots: $\mathbb{C}^\times$ is divisible. That is the case of $\mathbb{C}^\times$ in [[grp.abelian.homomorphisms-into-divisible-extend]], in the lesson on divisible groups.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 222
+  last: 231
+references:
+- grp.abelian.false-dual-has-order-of-group-nonabelian
+- grp.abelian.false-homomorphisms-into-any-group-extend
+- grp.abelian.homomorphisms-into-divisible-extend

@@ -1,0 +1,22 @@
+id: grp.series.false-every-composition-series-is-a-chief-series.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  In $D_4$,
+
+  $$D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$$
+
+  is a composition series: each step has index $2$, so each term is normal in the one before and each factor has order $2$. It is not a chief series, because it is not a normal series: $r s r^{-1} = r^2 s \notin \langle s \rangle$.
+
+  *Where the argument fails.* "Cannot be refined" means two different things. In a composition series the inserted subgroup would only have to be normal in the term above it; in a chief series it, and every term, must be normal in $G$. A composition series passes the stronger test of having nothing to insert, but its own terms need not qualify as terms of a chief series. What is true: a composition series all of whose terms are normal in $G$ is a chief series, and a chief series all of whose factors are simple is a composition series (Exercise 17).
+
+  *$8$ is the least order of a witness.* In an abelian group every subgroup is normal, so a composition series is a normal series without repeated terms; a normal subgroup strictly between two consecutive terms $G_{i+1} < X < G_i$ would give the proper non-trivial normal subgroup $X/G_{i+1}$ of the simple group $G_i/G_{i+1}$; so it is a chief series. A group of order less than $8$ is abelian or isomorphic to $S_3$: orders $1, 2, 3, 5, 7$ give cyclic groups, groups of order $4$ are abelian ([[grp.pgroups.order-p-squared]]), and a group of order $6$ is cyclic or isomorphic to $S_3$ ([[grp.classification.order-6]]). In $S_3$ the term after $S_3$ in a composition series is a normal subgroup with simple quotient, so it is $A_3$; hence the only composition series is $S_3 > A_3 > 1$, which is a chief series.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 472
+  last: 486
+refutes: grp.series.false-every-composition-series-is-a-chief-series
+references:
+- grp.classification.order-6
+- grp.pgroups.order-p-squared

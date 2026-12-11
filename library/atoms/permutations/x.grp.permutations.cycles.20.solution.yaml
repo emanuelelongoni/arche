@@ -1,0 +1,35 @@
+id: x.grp.permutations.cycles.20.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) In $S_3$: $1$ is fixed by $e$ and $(2\,3)$; lies in a $2$-cycle in $(1\,2)$ and $(1\,3)$; lies in a $3$-cycle in $(1\,2\,3)$ and $(1\,3\,2)$. So $N(3, k) = 2, 2, 2$. In $S_4$, from the table of [[grp.permutations.eg-cycles-s3-and-s4-by-shape]]: $1$ is fixed by $e$, the three transpositions and the two $3$-cycles not involving $1$, which is $6$; $1$ lies in a $2$-cycle in the three transpositions through $1$ and the three double transpositions, which is $6$; in a $3$-cycle in the six $3$-cycles through $1$; and in a $4$-cycle in all six $4$-cycles. So $N(4, k) = 6, 6, 6, 6$.
+
+  (b) *Conjecture.* $N(n, k) = (n-1)!$ for every $k$ from $1$ to $n$.
+
+  (c) *Proof.* Write the cycle through $1$ starting at $1$, as $(1\ \ a_2\ \dots\ a_k)$; written from $1$, the spelling is unique. A permutation $\sigma$ in which $1$ lies in a cycle of length $k$ is determined by two independent pieces of data: the sequence $a_2, \dots, a_k$ of distinct points other than $1$, and the permutation that $\sigma$ induces on the remaining $n - k$ points, which $\sigma$ maps to themselves because they form a union of orbits. Conversely, any such sequence and any permutation of the remaining $n - k$ points together define one such $\sigma$. There are $(n-1)(n-2)\cdots(n-k+1) = (n-1)!/(n-k)!$ sequences and $(n-k)!$ permutations of the rest, so $N(n, k) = (n-1)!$.
+
+  *A second check.* Summing over $k$ gives $n \cdot (n-1)! = n!$, every permutation once, as it must.
+
+  (d) The length of the cycle containing $1$ is equally likely to be each of $1, 2, \dots, n$, with probability $1/n$ each. In particular the probability that a random permutation is an $n$-cycle is $1/n$, and the probability that it fixes $1$ is also $1/n$. A reader might go on to ask for the average number of cycles, or the chance that $1$ and $2$ lie in the same cycle (it is $1/2$).
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 976
+  last: 1002
+solves: x.grp.permutations.cycles.20
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.count-by-successive-choices]] in (c).'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.count-by-successive-choices]] in (c).'
+references:
+- grp.permutations.cycle-statistics
+- grp.permutations.eg-cycles-s3-and-s4-by-shape
+- tech.count-by-successive-choices
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.count-by-successive-choices]] in (c).'
+  related_uses:
+  - These statistics are collected in [[grp.permutations.cycle-statistics]]. The case $k = n$ is the count
+    of $n$-cycles in Exercise 7.

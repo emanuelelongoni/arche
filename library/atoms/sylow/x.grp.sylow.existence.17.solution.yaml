@@ -1,0 +1,32 @@
+id: x.grp.sylow.existence.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) For $1 \le r \le N$, $\binom{N}{r} = \frac{N}{r} \binom{N-1}{r-1}$, and $\binom{N-1}{r-1} = \prod_{i=1}^{r-1} \frac{N-i}{i}$. With $r = p^k$, $N / p^k = p^{n-k} m$.
+
+  (b) Write $i = p^v u$ with $v = v(i)$ and $p \nmid u$. Since $i < p^k \le p^n$, $v < k \le n$. Then $N - i = p^v (p^{n-v} m - u)$, and $p^{n-v} m - u$ is not divisible by $p$, because $p$ divides $p^{n-v} m$ (as $n - v \ge 1$) and not $u$. So $v(N - i) = v$, and the two quotients $p^{n-v} m - u$ and $u$ satisfy $p^{n-v} m - u \equiv -u \pmod p$.
+
+  (c) By (b), $\prod_{i=1}^{p^k - 1} \frac{N - i}{i} = \frac{A}{B}$ with $A = \prod_i (p^{n - v(i)} m - u_i)$ and $B = \prod_i u_i$, both products of integers prime to $p$, so $p \nmid A$ and $p \nmid B$. This product is the integer $Q = \binom{N-1}{p^k - 1}$, and $QB = A$, so $p \nmid Q$. By (a), $v\bigl(\binom{N}{p^k}\bigr) = v(p^{n-k} m) + v(Q) = n - k$.
+
+  For $k = n$, (a) reads $\binom{N}{p^n} = mQ$. By (b), $A \equiv (-1)^{p^n - 1} B \pmod p$, so $QB \equiv (-1)^{p^n - 1} B$, and since $B$ is invertible modulo $p$, $Q \equiv (-1)^{p^n - 1} \pmod p$. If $p$ is odd, $p^n - 1$ is even and $Q \equiv 1$; if $p = 2$, then $-1 \equiv 1 \pmod 2$. Either way $Q \equiv 1$ and $\binom{N}{p^n} \equiv m \pmod p$. (For $n = 0$ the product is empty and $Q = 1$.) $\blacksquare$
+
+  This is a third proof of the case $k = n$ of [[grp.sylow.binomial-congruence]] when $p \nmid m$, by pure arithmetic, and a proof of the exact power $p^{n-k}$, which Proof A of the subgroups of prime power order needs.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 806
+  last: 831
+solves: x.grp.sylow.existence.17
+techniques: []
+references:
+- grp.actions.lucas-congruence
+- grp.sylow.binomial-congruence
+- grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
+annotations:
+  technique_note:
+  - None from the registry. The move is to pair each factor $N - i$ of the numerator with the factor $i$
+    of the denominator that has the same power of $p$.
+  related_uses:
+  - '[[grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group]] reaches the same exact power by counting
+    orbits; [[grp.actions.lucas-congruence]] is the classical congruence of which the case $k = n$ is
+    an iterate.'

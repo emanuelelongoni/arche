@@ -1,0 +1,41 @@
+id: grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of part 2 of the coprime theorem: a fixed point in each coset.**
+
+  *Idea.* An automorphism of prime order $q$ that stabilises the chain permutes each coset $x G_{i+1}$ inside $G_i$. If $q$ does not divide the size of the coset, the group it generates has a fixed point there, and a single fixed point spreads to the whole coset once $G_{i+1}$ is fixed.
+
+  Let $G$ be finite. As in Proof A, it is enough to show that $\mathrm{St}(\mathcal{G})$ has no element of prime order $q$ with $q$ not dividing $|G|$: then an element whose order had such a prime factor would have a power of order $q$, and part 2 follows with [[grp.actions.cauchy]] as before.
+
+  So let $a \in \mathrm{St}(\mathcal{G})$ have prime order $q$ not dividing $|G|$. We show that $a$ fixes $G_i$ elementwise, by induction on $n - i$; for $i = n$ there is nothing to show. Let $i < n$, suppose $a$ fixes $G_{i+1}$ elementwise, and let $C = x G_{i+1}$ with $x \in G_i$. For $g \in G_{i+1}$, $a(xg) = a(x)\, g \in x G_{i+1} g = C$, because $a(x) \in x G_{i+1}$. So the group $\langle a \rangle$, of order $q$, acts on the set $C$. The size of $C$ is $|G_{i+1}|$, which divides $|G|$ ([[grp.cosets.lagrange]]) and so is not divisible by $q$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of points of $C$ fixed by $a$ is congruent to $|C|$ modulo $q$, so it is not $0$: some $y \in C$ has $a(y) = y$. Now $C = y G_{i+1}$, and for $g \in G_{i+1}$, $a(yg) = a(y)\, a(g) = y g$. So $a$ fixes $C$ elementwise. The cosets of $G_{i+1}$ in $G_i$ cover $G_i$, so $a$ fixes $G_i$ elementwise. At $i = 0$, $a$ is the identity, against its order being $q$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 334
+  last: 347
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy]].'
+- atom: grp.nilpotent.stability-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy]].'
+legacy_target: grp.nilpotent.stability-group-coprime
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.cosets.lagrange
+- grp.nilpotent.stability-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy]].'
+  packaging:
+  - Reduction to an element of prime order; induction from the bottom of the chain upwards; contradiction.

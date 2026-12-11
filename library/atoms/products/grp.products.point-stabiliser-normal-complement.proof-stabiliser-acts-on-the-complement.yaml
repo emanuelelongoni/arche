@@ -1,0 +1,41 @@
+id: grp.products.point-stabiliser-normal-complement.proof-stabiliser-acts-on-the-complement
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of the case $n \ge 5$: the stabiliser would act on $K$ by too many automorphisms.**
+
+  *Idea.* A normal complement $K$ can be matched with the $n$ points, so that conjugation by $P_n$ on $K$ becomes the action of $P_n$ on the points. Then every permutation of the elements of $K$ other than $e$ would be an automorphism of $K$. But an automorphism that fixes $a$ and $b$ must fix $ab$.
+
+  Suppose $n \ge 5$ and $S_n = K \rtimes P_n$ with $K$ normal. As in Proof A, $|K| = n$.
+
+  *Step 1: match $K$ with the points.* Define $\beta : K \to \lbrace 1, \dots, n \rbrace$ by $\beta(k) = k(n)$. If $\beta(k) = \beta(k')$ then $k'^{-1} k$ fixes $n$, so it lies in $K \cap P_n = \lbrace e \rbrace$, and $k = k'$. So $\beta$ is injective, and since $|K| = n$ it is a bijection. It sends $e$ to the point $n$.
+
+  *Step 2: conjugation becomes the action on points.* Let $\sigma \in P_n$. Conjugation by $\sigma$ maps $K$ to itself because $K$ is normal, and it is an automorphism $\gamma_\sigma$ of $K$. For $k \in K$, using $\sigma^{-1}(n) = n$,
+
+  $$\beta(\sigma k \sigma^{-1}) = \sigma\bigl(k(\sigma^{-1}(n))\bigr) = \sigma\bigl(k(n)\bigr) = \sigma\bigl(\beta(k)\bigr) .$$
+
+  *Step 3: four elements.* $K$ has $n - 1 \ge 4$ elements other than $e$. Choose $a \in K$ with $a \ne e$. Choose $b \in K$ outside the set with elements $e, a, a^{-1}$; this is possible because $K$ has at least $5$ elements. Put $c = ab$. Then $c \ne e$ because $b \ne a^{-1}$; $c \ne a$ because $b \ne e$; and $c \ne b$ because $a \ne e$. Choose $d \in K$ different from $e, a, b, c$; this is possible because $K$ has at least $5$ elements.
+
+  *Step 4: the contradiction.* The points $\beta(c)$ and $\beta(d)$ are different from each other and from $n = \beta(e)$. Let $\sigma$ be the transposition exchanging $\beta(c)$ and $\beta(d)$. It fixes $n$, so $\sigma \in P_n$, and it fixes the points $\beta(a)$ and $\beta(b)$. By step 2, $\beta(\gamma_\sigma(a)) = \sigma(\beta(a)) = \beta(a)$, so $\gamma_\sigma(a) = a$; likewise $\gamma_\sigma(b) = b$. Since $\gamma_\sigma$ is a homomorphism, $\gamma_\sigma(c) = \gamma_\sigma(a)\gamma_\sigma(b) = ab = c$. But by step 2, $\beta(\gamma_\sigma(c)) = \sigma(\beta(c)) = \beta(d)$, so $\gamma_\sigma(c) = d \ne c$. This contradiction shows that no such $K$ exists. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 544
+  last: 565
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
+- atom: grp.homs.inner-automorphism
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
+- atom: grp.products.semidirect-finite-criterion
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
+legacy_target: grp.products.point-stabiliser-normal-complement
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.inner-automorphism
+- grp.products.semidirect-finite-criterion
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
+  packaging:
+  - Contradiction.

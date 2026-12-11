@@ -1,0 +1,22 @@
+id: grp.cosets.eg-products-in-s3
+kind: example
+cluster: cosets
+status: draft
+body: '**Example (every product of two subgroups of $S_3$).** $S_3$ has six subgroups: $\lbrace e \rbrace$,
+  the three subgroups of order $2$, namely $T_1 = \lbrace e, (2\,3) \rbrace$, $T_2 = \lbrace e, (1\,3)
+  \rbrace$, $T_3 = \lbrace e, (1\,2) \rbrace$, the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$,
+  and $S_3$. A product with $\lbrace e \rbrace$ or with $S_3$ as one factor is the other factor or $S_3$.
+  A subgroup times itself is itself: $XX = X$ for every subgroup $X$ (rule 3 of [[grp.cosets.product-set]]),
+  so $A_3 A_3 = A_3$ and $T_i T_i = T_i$. For $i \ne j$, $T_i \cap T_j = \lbrace e \rbrace$, so $|T_i
+  T_j| = 4$ by the product formula, and $T_i T_j$ is not a subgroup, since $4$ does not divide $6$ ([[grp.cosets.lagrange]]);
+  so $T_i T_j \ne T_j T_i$ by [[grp.cosets.product-is-subgroup]]. $T_i \cap A_3 = \lbrace e \rbrace$,
+  so $|T_i A_3| = 6$, and $T_i A_3 = A_3 T_i = S_3$. So two subgroups of $S_3$ fail to permute exactly
+  when they are two different subgroups of order $2$.'
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 335
+  last: 337
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-is-subgroup
+- grp.cosets.product-set

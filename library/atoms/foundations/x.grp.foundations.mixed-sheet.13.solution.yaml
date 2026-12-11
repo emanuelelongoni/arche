@@ -1,0 +1,31 @@
+id: x.grp.foundations.mixed-sheet.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **The missing step.** If $a = b$, then $n = a^2$, and $a > 2$ because $n > 4$. Hence $2a < a \cdot a = n$, so $a$ and $2a$ are two different numbers among $1, 2, \dots, n - 1$. Both occur as factors of $(n-1)!$, so $a \cdot 2a = 2n$ divides $(n - 1)!$, and so does $n$.
+
+  *Where $n > 4$ is used.* Only here, to get $a > 2$ and with it $2a < n$. For $n = 4$ the numbers $a$ and $2a$ are $2$ and $4$, and $4$ is not a factor of $3!$; indeed $3! = 6 \equiv 2 \pmod 4$.
+
+  With [[grp.foundations.wilson-theorem]] this gives the value of $(n - 1)!$ mod $n$ for every $n \ge 2$: it is $-1$ if $n$ is prime, $2$ if $n = 4$, and $0$ otherwise. In particular $(n-1)! \equiv -1 \pmod n$ exactly when $n$ is prime.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 720
+  last: 742
+solves: x.grp.foundations.mixed-sheet.13
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]]: the exercise is the converse of Wilson''s theorem, in a strong
+    form. The step itself is arithmetic and uses no technique from the registry.'
+references:
+- grp.foundations.false-wilson-for-composite
+- grp.foundations.wilson-theorem
+- tech.ask-for-the-converse
+- x.grp.abelian.exponent.10
+- x.grp.foundations.cyclic-by-counting.10
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]]: the exercise is the converse of Wilson''s theorem, in a strong form.
+    The step itself is arithmetic and uses no technique from the registry.'
+  related_uses:
+  - '[[grp.foundations.false-wilson-for-composite]]; [[x.grp.foundations.cyclic-by-counting.10]]; [[x.grp.abelian.exponent.10]].'

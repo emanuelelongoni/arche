@@ -1,0 +1,28 @@
+id: x.grp.extensions.burnside-normal-complement.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $G = S_3 \times C_3$ and $p = 3$.
+
+  Here $P = A_3 \times C_3$, of order $9$, abelian and normal (its index is $2$), so $N_G(P) = G$. The element $((1\,2), e)$ of $G$ does not commute with $((1\,2\,3), e) \in P$, so $P$ is not central in $N_G(P)$. But $S_3 \times \lbrace e \rbrace$ is a normal subgroup of index $3$, the kernel of the projection onto $C_3$.
+
+  So Burnside's hypothesis is not necessary for $G$ to have *some* normal subgroup of index $p$; it is necessary, when $P$ is abelian, for a normal $p$-complement (Exercise 2), and indeed $G$ has none: a normal $3$-complement would be a normal subgroup of order $2$, and $G$ has three Sylow $2$-subgroups. The focal subgroup theorem measures the gap: $\mathrm{Foc}_G(P) = A_3 \times \lbrace e \rbrace$, so the image of the transfer has order $|P/\mathrm{Foc}_G(P)| = 3$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 740
+  last: 757
+solves: x.grp.extensions.burnside-normal-complement.14
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.extensions.focal-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Part 4 of [[grp.extensions.focal-subgroup]] gives the order of the image of the transfer used here;
+    Exercise 16 shows that, for abelian $P$, the quotients of order $p$ of $G$ are already visible in
+    $N_G(P)$.

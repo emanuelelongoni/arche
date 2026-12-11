@@ -1,0 +1,27 @@
+id: x.grp.products.semidirect-product.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Onto $C_3$.* The projection $\pi(x, j) = j$ is a surjective homomorphism by [[grp.products.semidirect-structure]].
+
+  *Not onto $C_7$.* Write $C_7 = \mathbb{Z}/7$ additively. Let $\theta : G \to \mathbb{Z}/7$ be a homomorphism, and let $\alpha$ and $\beta$ be its restrictions to the two factors as in [[grp.products.semidirect-universal-property]]. Condition $(\ast)$ reads, in the abelian group $\mathbb{Z}/7$, $\alpha(\varphi_j(x)) = \beta(j) + \alpha(x) - \beta(j) = \alpha(x)$. With $j = 1$, $\alpha(2x) = \alpha(x)$, so $2\alpha(x) = \alpha(x)$ and $\alpha(x) = 0$ for every $x$. Hence $\theta(x, j) = \alpha(x) + \beta(j) = \beta(j)$, and the image of $\theta$ is the image of $\beta$, a subgroup of $\mathbb{Z}/7$ whose order divides $|C_3| = 3$ by the first isomorphism theorem and divides $7$ by Lagrange's theorem. So the image is $\lbrace 0 \rbrace$: the only homomorphism $G \to C_7$ is trivial. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 859
+  last: 874
+solves: x.grp.products.semidirect-product.12
+techniques: []
+references:
+- grp.products.metacyclic-invariants
+- grp.products.semidirect-structure
+- grp.products.semidirect-universal-property
+- grp.solvable.abelianisation-universal-property
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.products.semidirect-universal-property]] to an
+    abelian target.
+  related_uses:
+  - Every homomorphism to an abelian group kills the derived subgroup, which here is $\widehat{N}$ (Exercise
+    15 does the same computation for $C_5 \rtimes_2 C_4$, and [[grp.solvable.abelianisation-universal-property]]
+    is the general statement); the abelianisation of $C_n \rtimes_t C_m$ is computed in [[grp.products.metacyclic-invariants]].

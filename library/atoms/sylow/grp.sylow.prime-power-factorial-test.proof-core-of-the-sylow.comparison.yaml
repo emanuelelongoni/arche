@@ -1,0 +1,20 @@
+id: grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: '**Comparing the two proofs.** Proof B is a restatement: the work was done in the previous lesson,
+  and the proof only checks that $(m-1)!$ and $m!$ carry the same power of $p$. It gives more than non-simplicity,
+  a normal $p$-subgroup of order at least $p^{k-e}$. Proof A uses no property of $S$ except its index:
+  it works for any subgroup of order $p^k$ and index $m$, whether or not $p$ divides $m$ ([[grp.sylow.prime-power-subgroups]]
+  provides one), and its variant with the point stabiliser adapts to the alternating group, where it gives
+  $p^k \mid (m-1)!/2$ for a non-abelian simple group. For order $112 = 2^4 \cdot 7$ that refinement matters:
+  $2^4$ divides $6! = 720$ but not $6!/2 = 360$ (Exercise 9).'
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 235
+  last: 246
+source_proof_group:
+- grp.sylow.prime-power-factorial-test.proof-act-on-cosets
+- grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow
+references:
+- grp.sylow.prime-power-subgroups

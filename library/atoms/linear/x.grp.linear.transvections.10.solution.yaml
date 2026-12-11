@@ -1,0 +1,29 @@
+id: x.grp.linear.transvections.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Missing step.** *There is $a \in F^\ast$ with $a^2 \ne 1$. Indeed, the elements with $a^2 = 1$ are the roots of the polynomial $x^2 - 1$, which, having degree $2$ over a field, has at most two roots; since $F$ has more than three elements, $F^\ast$ has at least three, so one of them is not a root.*
+
+  The size of $F$ is used only here. Step 4 then needs $a^2 - 1 \ne 0$ and $a^{-2} - 1 \ne 0$ to divide by them, and $a^{-2} = 1$ would give $a^2 = 1$. For $F = \mathbb{F}_2$ and $\mathbb{F}_3$ the step fails: $1^2 = 1$ and $2^2 = 4 = 1$ in $\mathbb{F}_3$, so every $D$ commutes with $E_{12}(x)$. The conclusion fails too ([[grp.linear.false-sl2-always-perfect]]).
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 676
+  last: 696
+solves: x.grp.linear.transvections.10
+techniques:
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.write-generators-as-commutators]]: perfectness is reduced to writing each generator
+    as a commutator.'
+references:
+- grp.linear.false-sl2-always-perfect
+- grp.linear.psl-simple
+- grp.linear.sl-perfect.proof-a-transvection-is-a-commutator
+- grp.solvable.an-perfect
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.write-generators-as-commutators]]: perfectness is reduced to writing each generator as a commutator.'
+  related_uses:
+  - '[[grp.linear.sl-perfect.proof-a-transvection-is-a-commutator]]; [[grp.solvable.an-perfect]], where
+    the $3$-cycles are the generators; [[grp.linear.psl-simple]].'

@@ -1,0 +1,27 @@
+id: x.grp.homs.aut-of-cyclic.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (2) $p$ cannot divide both $x - 1$ and $x + 1$: it would then divide their difference $(x + 1) - (x - 1) = 2$, and $p$ is an odd prime.
+
+  Step (3) then uses Euclid's lemma in the form: if $d$ divides $bc$ and $\gcd(d, b) = 1$ then $d$ divides $c$. For $p = 2$ step (2) fails, since $2$ divides $2$; that is why modulo $8$ there are four solutions $1, 3, 5, 7$ (the opening pair).
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 556
+  last: 578
+solves: x.grp.homs.aut-of-cyclic.04
+techniques: []
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.units-mod-odd-prime-power
+annotations:
+  technique_note:
+  - None from the registry. The missing step is one line of divisibility.
+  related_uses:
+  - The claim says that $(\mathbb{Z}/p^e)^\times$ has exactly one element of order $2$, as a cyclic group
+    of even order must ([[grp.homs.units-mod-odd-prime-power]], [[grp.foundations.subgroups-of-cyclic]]);
+    over a field the analogous step, that a product is zero only when one of its factors is, shows that
+    $x^2 = 1$ has only the roots $\pm 1$, an instance of the bound (at most $d$ roots for a polynomial
+    of degree $d$) used in [[grp.abelian.finite-subgroup-of-field-cyclic]].

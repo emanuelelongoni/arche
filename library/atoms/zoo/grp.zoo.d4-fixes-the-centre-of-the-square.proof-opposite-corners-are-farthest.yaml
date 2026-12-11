@@ -1,0 +1,41 @@
+id: grp.zoo.d4-fixes-the-centre-of-the-square.proof-opposite-corners-are-farthest
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that the symmetries of $Q$ are the eight maps $r^i s^j$.**
+
+  *Idea.* Pairs of opposite corners are the only pairs of points of $Q$ at the largest distance, so an isometry of $Q$ permutes the corners; it then fixes their average, the centre, and is a linear map fixed by where two corners go.
+
+  We take as known that every isometry of the plane has the form $g(x) = Ax + b$ with $A$ an orthogonal $2 \times 2$ matrix and $b$ a vector ([[grp.zoo.euclidean-plane]]).
+
+  *The eight maps are symmetries.* Each of $R^i S^j$ is a signed permutation matrix, so it is orthogonal and maps the set $Q = \lbrace (x, y) : |x| \le 1,\ |y| \le 1 \rbrace$ onto itself: it permutes the two coordinates and changes their signs, and neither changes whether both have absolute value at most $1$.
+
+  *Farthest pairs.* For $p = (p_1, p_2)$ and $q = (q_1, q_2)$ in $Q$, each of $|p_1 - q_1|$ and $|p_2 - q_2|$ is at most $2$, so the squared distance $(p_1 - q_1)^2 + (p_2 - q_2)^2$ is at most $8$, with equality exactly when $|p_1 - q_1| = |p_2 - q_2| = 2$, that is when $p_1 = -q_1 = \pm 1$ and $p_2 = -q_2 = \pm 1$: when $p$ and $q$ are opposite corners.
+
+  *Corners go to corners.* Let $g$ be an isometry with $g(Q) = Q$. Each corner $p$ has an opposite corner $q$ at distance $\sqrt 8$. Their images lie in $Q$ and are at distance $\sqrt 8$, so by the previous step they are opposite corners. So $g$ maps the four corners to corners, injectively since it preserves distances, hence bijectively.
+
+  *The centre is fixed.* $g(x) = Ax + b$ gives $g\big(\tfrac14 \sum_i c_i\big) = \tfrac14 \sum_i g(c_i)$. The corners add up to $0$, and $g$ permutes them, so $g(0) = 0$, which says $b = 0$ and $g$ is the linear map $A$.
+
+  *At most eight.* $c_1$ and $c_2$ form a basis of the plane, so the linear map $A$ is determined by $A c_1$ and $A c_2$. $A c_1$ is one of $4$ corners. $c_2$ is at distance $2$ from $c_1$ (adjacent), so $A c_2$ is a corner at distance $2$ from $A c_1$: one of the $2$ corners adjacent to it. So at most $4 \times 2 = 8$ isometries map $Q$ onto itself. The eight maps $R^i S^j$ are distinct (they are distinct matrices: rotations and reflections differ in determinant, and the four of each kind differ in where they send $c_1$), so these are all.
+
+  Finally, a symmetry is linear and is determined by its values on the corners $c_1, c_2$, so it is determined by the permutation of corners it induces. $\blacksquare$
+
+
+  No proof by a different idea is given here. A second route, through the orbit of a corner (size $4$) and its stabiliser (the identity and the reflection in the diagonal through it), is the second proof of the order of $D_n$ in [[grp.zoo.dn]], and it needs the same fact that corners go to corners.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 216
+  last: 239
+cited_uses:
+- atom: grp.zoo.euclidean-plane
+  citation: '[[grp.zoo.euclidean-plane]].'
+legacy_target: grp.zoo.d4-fixes-the-centre-of-the-square
+references:
+- grp.zoo.dn
+- grp.zoo.euclidean-plane
+annotations:
+  uses_note:
+  - '[[grp.zoo.euclidean-plane]].'
+  packaging:
+  - 'Direct: an upper bound by counting choices, met by eight explicit maps.'

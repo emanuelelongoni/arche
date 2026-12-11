@@ -1,0 +1,20 @@
+id: grp.foundations.hasse-diagram
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (covering, the Hasse diagram, the subgroup lattice).** Let $(P, \le)$ be a poset.
+
+  - $b$ *covers* $a$ if $a < b$ and there is no $c \in P$ with $a < c < b$.
+  - The *Hasse diagram* of a finite poset is the drawing in which each element is a point, $b$ is drawn higher than $a$ whenever $a < b$, and a segment joins $a$ to $b$ whenever $b$ covers $a$.
+
+  In a finite poset, $a < b$ holds exactly when one can climb from $a$ to $b$ along segments of the diagram, so the diagram determines the order. One direction is transitivity. For the other, let $a < b$. The set of $c$ with $a < c \le b$ is finite and contains $b$; choose a minimal element $c_1$ of it. Then $c_1$ covers $a$, since an element strictly between $a$ and $c_1$ would lie in the set below $c_1$. If $c_1 \ne b$, repeat with $c_1$ in place of $a$. The elements found strictly increase and $P$ is finite, so the climb reaches $b$.
+
+  The poset $\operatorname{Sub}(G)$ under inclusion is the *subgroup lattice* of $G$; it is a complete lattice by [[grp.foundations.subgroups-form-a-complete-lattice]]. Its Hasse diagram, for finite $G$, is the *subgroup diagram*: $K$ covers $H$ when $H \subsetneq K$ and no subgroup lies strictly between them. In an infinite poset covers can be missing altogether: in $\operatorname{Sub}(\mathbb{Z})$ no subgroup covers $\lbrace 0 \rbrace$, although $\lbrace 0 \rbrace \subseteq \mathbb{Z}$ ([[grp.foundations.eg-maximal-and-minimal-subgroups-of-z]]).
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 194
+  last: 203
+references:
+- grp.foundations.eg-maximal-and-minimal-subgroups-of-z
+- grp.foundations.subgroups-form-a-complete-lattice

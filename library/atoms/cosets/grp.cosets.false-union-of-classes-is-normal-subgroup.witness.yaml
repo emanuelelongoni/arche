@@ -1,0 +1,15 @@
+id: grp.cosets.false-union-of-classes-is-normal-subgroup.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $\mathbb{Z}/4$, written additively, every class has one element, so $\lbrace 0, 1 \rbrace$ is a union of classes containing $0$, of size $2$, which divides $4$. It is not a subgroup: $1 + 1 = 2$. A non-abelian witness: in $D_6$, of order $12$, the class of the reflection $s$ is $\lbrace s, s r^2, s r^4 \rbrace$, since every element of $D_6$ is a rotation $r^j$ or a reflection $r^j s$, and $r^j s r^{-j} = r^{2j} s = s r^{-2j}$ and $(r^j s) s (r^j s)^{-1} = r^j s r^{-j} = r^{2j} s$ ([[grp.cosets.eg-classes-of-dn]]). With $e$ it forms a set of $4$ elements, and $4$ divides $12$. It is not a subgroup: $s \cdot s r^2 = r^2$ is not in it.
+
+  *Where the argument fails.* Being closed under conjugation and having a possible size say nothing about closure under products. The class method narrows the search; the subgroup test must still be made.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 429
+  last: 437
+refutes: grp.cosets.false-union-of-classes-is-normal-subgroup
+references:
+- grp.cosets.eg-classes-of-dn

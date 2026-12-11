@@ -1,0 +1,36 @@
+id: x.grp.permutations.generators-of-sn.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** False. It holds for $n = 3$ and fails for every $n \ge 4$.
+
+  For $n = 3$, the transpositions $(1\,2)$ and $(2\,3)$ have order $2$ and generate $S_3$, since their graph is connected.
+
+  Let $n \ge 4$, and let $x, y \in S_n$ have order $2$. Put $r = xy$. Then $x r x^{-1} = x\,x\,y\,x = y x = r^{-1}$, so $x r^i = r^{-i} x$ for every $i$, and $y = x r$. Every product of $x$'s and $y$'s can therefore be rewritten as $r^i$ or $r^i x$, so $|\langle x, y \rangle| \le 2|r|$: the group is dihedral or smaller ([[grp.zoo.dn]]).
+
+  Now bound $|r|$. The order of a permutation is the least common multiple of its cycle lengths $k_1, \dots, k_c$ (fixed points included; [[grp.permutations.order-from-cycle-type]]), which is at most their product. If $r$ is an $n$-cycle, $|r| = n \le (n-1)!$, because $n \ge 4$. Otherwise $c \ge 2$, and
+
+  $$k_1 k_2 \cdots k_c \le k_1!\,k_2! \cdots k_c! \le k_1!\,(n - k_1)! = \frac{n!}{\binom{n}{k_1}} \le \frac{n!}{n} = (n-1)!,$$
+
+  using $k \le k!$, then that the factorials of $k_2, \dots, k_c$ multiply to at most the factorial of their sum $n - k_1$, and then $\binom{n}{k_1} \ge n$ for $1 \le k_1 \le n - 1$. In both cases $|r| \le (n-1)!$, so $|\langle x, y \rangle| \le 2\,(n-1)! < n \cdot (n-1)! = n!$, since $n > 2$. So no two elements of order $2$ generate $S_n$.
+
+  The argument fails for $n = 3$ only at the step $n \le (n-1)!$: a $3$-cycle has order $3 > 2!$, and indeed $(1\,2)(2\,3) = (1\,2\,3)$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 802
+  last: 827
+solves: x.grp.permutations.generators-of-sn.16
+techniques: []
+references:
+- grp.permutations.false-two-involutions-generate-sn
+- grp.permutations.landau-function
+- grp.permutations.order-from-cycle-type
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The proof bounds the subgroup by the rewriting rule of dihedral groups and
+    bounds element orders by the cycle type.
+  related_uses:
+  - '[[grp.permutations.false-two-involutions-generate-sn]] gives the witness $n = 4$; the bound on element
+    orders is a crude form of [[grp.permutations.landau-function]].'

@@ -1,0 +1,27 @@
+id: x.grp.abelian.converse-of-lagrange.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Four: the cyclic subgroups $\langle b \rangle$, $\langle ab \rangle$, $\langle a^2 b \rangle$, and the non-cyclic subgroup $\langle a, b^3 \rangle = \lbrace x \in G : x^3 = e \rbrace$.
+
+  The elements are $a^i b^j$ with $0 \le i < 3$, $0 \le j < 9$, and $(a^i b^j)^3 = b^{3j}$, which is $e$ exactly when $3$ divides $j$. So the $9$ elements $a^i b^{3t}$ satisfy $x^3 = e$; they form the subgroup $\langle a, b^3 \rangle$ of order $9$, which is not cyclic since no element of it has order $9$. The other $18$ elements have order $9$: their cube is not $e$ and their ninth power is.
+
+  A subgroup of order $9$ either contains an element of order $9$, and is then the cyclic subgroup it generates, or has all its elements solving $x^3 = e$, and is then $\langle a, b^3 \rangle$, which has the same order. A cyclic group of order $9$ has $\phi(9) = 6$ generators, and distinct cyclic subgroups of order $9$ share no generator, so there are $18 / 6 = 3$ cyclic subgroups of order $9$. They are $\langle b \rangle$, $\langle ab \rangle$, $\langle a^2 b \rangle$: these are distinct, since $(ab)^k = a^k b^k$ equals $b$ only if $3 \mid k$ and $k \equiv 1 \pmod 9$, which is impossible, and likewise for the other pairs.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 669
+  last: 686
+solves: x.grp.abelian.converse-of-lagrange.15
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.pgroups.counting-subgroups
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Exercise 1 is the same count in $C_2 \times C_4$; counting subgroups of each order in an abelian $p$-group
+    through element counts like these is the method of [[grp.pgroups.counting-subgroups]].

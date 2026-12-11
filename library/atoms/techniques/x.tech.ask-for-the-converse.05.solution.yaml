@@ -1,0 +1,30 @@
+id: x.tech.ask-for-the-converse.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The known theorem says that a subgroup whose index is the *smallest* prime dividing $|G|$ is normal ([[grp.actions.smallest-prime-index]]). The question keeps the conclusion and removes the word "smallest" from the hypothesis. That is not the converse: the converse, "a normal subgroup of prime index has the smallest prime as its index", fails at once in $C_6$, whose subgroup of order $2$ has index $3$. What is asked is whether the hypothesis was needed.
+
+  **Answer.** False. In $S_3$ the subgroup $H = \lbrace e, (1\,2) \rbrace$ has index $3$, a prime, and it is not normal: conjugation by $(1\,3)$ carries $(1\,2)$ to $(2\,3) \notin H$. This is a smallest witness, since every group of order less than $6$ is abelian, and every subgroup of an abelian group is normal.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 321
+  last: 336
+solves: x.tech.ask-for-the-converse.05
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]], with the witness found by [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.drop-a-hypothesis]], with the witness found by [[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.false-prime-index-is-normal
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-normal
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]], with the witness found by [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.actions.false-prime-index-is-normal]]; [[grp.cosets.index-two-normal]], the case $p = 2$, where
+    "smallest" holds automatically.'

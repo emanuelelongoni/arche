@@ -1,0 +1,31 @@
+id: x.grp.solvable.supersolvable-groups.18.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) $S_3$ is supersolvable, and a direct product of finitely many supersolvable groups is supersolvable ([[grp.solvable.supersolvable-closure]], part 3).
+
+  (b) Let $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ over $\mathbb{F}_3$, so $R^2 = -I$ and $R$ has order $4$, and let $G$ be the group of maps $v \mapsto R^k v + w$ of $\mathbb{F}_3^2$, of order $9 \cdot 4 = 36$. The translations form a normal subgroup $V$ of order $9$, the Sylow $3$-subgroup. A normal subgroup of $G$ of order $3$ inside $V$ would be a line of $\mathbb{F}_3^2$ mapped to itself by $R$, so spanned by an eigenvector of $R$. The eigenvalues of $R$ are the roots of $x^2 + 1$, and $x^2 + 1$ has no root in $\mathbb{F}_3$ ($0^2 + 1 = 1$, $1^2 + 1 = 2$, $2^2 + 1 = 5 = 2$). So $V$ is a minimal normal subgroup of order $9$, and $G$ is not supersolvable ([[grp.solvable.supersolvable-chief-factors]]).
+
+  (c) Let $C$ be a normal cyclic Sylow $3$-subgroup, of order $9$. Then $G/C$ has order $4$, a prime power, so it is supersolvable, and $C$ is cyclic and normal; by part 4 of [[grp.solvable.supersolvable-closure]] $G$ is supersolvable.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 917
+  last: 940
+solves: x.grp.solvable.supersolvable-groups.18
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-closure
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The same computation over $\mathbb{F}_5$, where $x^2 + 1$ does have roots, is what makes the subgroups
+    $A$ and $B$ of Exercise 16 supersolvable. Exercise 3 makes the same distinction between "normal" and
+    "normal cyclic" for order $p^2q$.

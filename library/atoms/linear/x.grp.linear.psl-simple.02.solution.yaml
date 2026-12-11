@@ -1,0 +1,27 @@
+id: x.grp.linear.psl-simple.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  None of the pairs is exceptional, so [[grp.linear.normal-subgroups-of-sl-and-gl]] applies.
+
+  - $SL_2(\mathbb{F}_9)$, of order $9 \cdot 80 = 720$: the centre has $\gcd(2, 8) = 2$ elements, so there are $\tau(2) + 1 = 3$ normal subgroups, of orders $1, 2, 720$.
+  - $GL_2(\mathbb{F}_4)$, of order $15 \cdot 12 = 180$: $\mathbb{F}_4^\ast$ has order $3$, so there are $2\tau(3) = 4$: the central ones, of orders $1$ and $3$, and those containing $SL_2(\mathbb{F}_4)$, of orders $60$ and $180$.
+  - $GL_3(\mathbb{F}_2)$, of order $168$: $\mathbb{F}_2^\ast$ is trivial, so there are $2\tau(1) = 2$, of orders $1$ and $168$. The group is simple.
+  - $GL_2(\mathbb{F}_9)$, of order $80 \cdot 72 = 5760$: $\mathbb{F}_9^\ast$ is cyclic of order $8$, with four subgroups, so there are $2\tau(8) = 8$: central ones of orders $1, 2, 4, 8$, and the groups of matrices with determinant in a subgroup of order $1, 2, 4, 8$ of $\mathbb{F}_9^\ast$, of orders $720, 1440, 2880, 5760$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 667
+  last: 686
+solves: x.grp.linear.psl-simple.02
+techniques: []
+references:
+- grp.linear.eg-normal-subgroups-of-gl2-f5
+- grp.linear.normal-subgroups-of-sl-and-gl
+- grp.zoo.cn-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the theorem and counts divisors.
+  related_uses:
+  - '[[grp.linear.eg-normal-subgroups-of-gl2-f5]] does $GL_2(\mathbb{F}_5)$ and $GL_2(\mathbb{F}_7)$;
+    the count of subgroups of a cyclic group is [[grp.zoo.cn-subgroup-lattice]].'

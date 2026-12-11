@@ -1,0 +1,18 @@
+id: grp.series.eg-fitting-decomposition-of-two-matrices
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (two matrices).** Over $\mathbb{R}$, let
+
+  $$A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} .$$
+
+  For $A$: the image is the plane spanned by $e_1, e_2$ and the kernel is the line spanned by $e_3$, and $A^2$ has the same image and kernel. So $n = 1$ and $\mathbb{R}^3 = (\mathbb{R}e_1 + \mathbb{R}e_2) \oplus \mathbb{R}e_3$. On the plane $A$ is invertible, although it is not diagonalisable there. For $N$: $N e_1 = 0$, $N e_2 = e_1$, $N e_3 = e_2$, so the ranks of $N^0, N^1, N^2, N^3$ are $3, 2, 1, 0$. So $n = 3 = d$, the stable image is $0$ and the stable kernel is $\mathbb{R}^3$: the bound $n \le d$ in [[grp.series.fitting-decomposition-of-a-linear-map]] is attained.
+
+  The matrix $T$ of the pair lies between the two: $n = 2$, with a stable image of dimension $1$. In terms of eigenvalues, when the characteristic polynomial splits, the stable kernel is the generalised eigenspace for the eigenvalue $0$ and the stable image is the sum of the generalised eigenspaces for the other eigenvalues. The Fitting decomposition is the coarsest part of the Jordan decomposition: it separates the eigenvalue $0$ from the rest and does nothing more. The sentence on eigenvalues is quoted from linear algebra and is not used elsewhere in the lesson.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 536
+  last: 544
+references:
+- grp.series.fitting-decomposition-of-a-linear-map

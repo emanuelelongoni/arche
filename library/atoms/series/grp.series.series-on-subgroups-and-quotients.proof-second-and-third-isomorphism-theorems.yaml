@@ -1,0 +1,57 @@
+id: grp.series.series-on-subgroups-and-quotients.proof-second-and-third-isomorphism-theorems
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on induced series: the isomorphism theorems inside each term.**
+
+  *Idea.* Inside the group $G_i$, the term $G_{i+1}$ is a normal subgroup, so the second isomorphism theorem compares any subgroup of $G_i$ with it. For quotients, compute the kernel of $G_i \to G_i N / G_{i+1} N$ by Dedekind's law.
+
+  *1.* Fix $i < n$. The subgroup $H \cap G_i$ of $G_i$ and the normal subgroup $G_{i+1}$ of $G_i$ satisfy the hypotheses of [[grp.homs.second-isomorphism]] inside the group $G_i$. So $(H \cap G_i) G_{i+1}$ is a subgroup of $G_i$, the intersection $(H \cap G_i) \cap G_{i+1}$ is normal in $H \cap G_i$, and
+
+  $$\frac{H \cap G_i}{(H \cap G_i) \cap G_{i+1}} \cong \frac{(H \cap G_i) G_{i+1}}{G_{i+1}} .$$
+
+  Because $G_{i+1} \le G_i$, the intersection $(H \cap G_i) \cap G_{i+1}$ is $H \cap G_{i+1}$. So $H \cap G_{i+1} \trianglelefteq H \cap G_i$, with the factor stated. The subgroup $(H \cap G_i) G_{i+1}$ contains $G_{i+1}$ and lies in $G_i$, so its quotient by $G_{i+1}$ is a subgroup of $G_i / G_{i+1}$ ([[grp.homs.correspondence]]). The first term is $H \cap G = H$ and the last is $H \cap 1 = 1$, so the chain is a subnormal series of $H$ with $n$ steps.
+
+  *2.* Write $M_i = G_i N$. Because $N$ is normal in $G$, the set $M_i$ is a subgroup of $G$, and it contains $N$; and $M_{i+1} \le M_i$ because $G_{i+1} \le G_i$. We show $M_{i+1} \trianglelefteq M_i$. The elements $x$ of $G$ with $x M_{i+1} x^{-1} = M_{i+1}$ form a subgroup, the normaliser of $M_{i+1}$, so it is enough to show that it contains $G_i$ and $N$, since these generate $M_i$.
+
+  - For $g \in G_i$: $g G_{i+1} g^{-1} = G_{i+1}$ because $G_{i+1} \trianglelefteq G_i$, and $g N g^{-1} = N$ because $N \trianglelefteq G$; so $g M_{i+1} g^{-1} = (g G_{i+1} g^{-1})(g N g^{-1}) = M_{i+1}$.
+  - For $m \in N$: take $h \in G_{i+1}$ and $m' \in N$. Then $m h m' m^{-1} = h \cdot (h^{-1} m h) \cdot m' m^{-1}$, and $h^{-1} m h \in N$ because $N \trianglelefteq G$, so $m h m' m^{-1} \in h N \subseteq M_{i+1}$. Hence $m M_{i+1} m^{-1} \subseteq M_{i+1}$. The same with $m^{-1}$ in place of $m$ gives $m^{-1} M_{i+1} m \subseteq M_{i+1}$, that is $M_{i+1} \subseteq m M_{i+1} m^{-1}$. So $m M_{i+1} m^{-1} = M_{i+1}$.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]) the quotients $M_i / N$ are subgroups of $G/N$ with $M_{i+1}/N \trianglelefteq M_i / N$, and by [[grp.homs.third-isomorphism]] $(M_i / N) / (M_{i+1} / N) \cong M_i / M_{i+1}$. The ends are $M_0 / N = G/N$ and $M_n / N = N/N = 1$. So the chain is a subnormal series of $G/N$ with $n$ steps, and its $i$-th factor is isomorphic to $G_i N / G_{i+1} N$.
+
+  To identify that factor, work inside $M_i$ with its subgroup $G_i$ and its normal subgroup $M_{i+1}$. By the second isomorphism theorem,
+
+  $$\frac{G_i M_{i+1}}{M_{i+1}} \cong \frac{G_i}{G_i \cap M_{i+1}} .$$
+
+  Here $G_i M_{i+1} = G_i G_{i+1} N = G_i N = M_i$. Put $L_i = G_i \cap M_{i+1} = G_i \cap G_{i+1} N$. Dedekind's law ([[grp.cosets.dedekind-law]]), applied with $G_{i+1} \le G_i$, gives $G_{i+1} N \cap G_i = G_{i+1}(N \cap G_i)$, so $L_i = G_{i+1}(G_i \cap N)$. The second isomorphism theorem also says that $L_i$ is normal in $G_i$, and $L_i$ contains $G_{i+1}$. So by [[grp.homs.third-isomorphism]] $G_i / L_i \cong (G_i / G_{i+1}) / (L_i / G_{i+1})$, a quotient of $G_i / G_{i+1}$.
+
+  *3.* Suppose every $G_i$ is normal in $G$. For $h \in H$, $h (H \cap G_i) h^{-1} = H \cap h G_i h^{-1} = H \cap G_i$, so $H \cap G_i \trianglelefteq H$. For $g \in G$, $g G_i N g^{-1} = (g G_i g^{-1})(g N g^{-1}) = G_i N$, so $G_i N \trianglelefteq G$, and then $G_i N / N \trianglelefteq G/N$ by the correspondence theorem. $\blacksquare$
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 240
+  last: 268
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
+    [[grp.cosets.dedekind-law]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
+    [[grp.cosets.dedekind-law]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
+    [[grp.cosets.dedekind-law]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
+    [[grp.cosets.dedekind-law]].'
+legacy_target: grp.series.series-on-subgroups-and-quotients
+references:
+- grp.cosets.dedekind-law
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- grp.homs.third-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]].'
+  packaging:
+  - Direct, one index $i$ at a time.

@@ -1,0 +1,25 @@
+id: tech.split-with-a-section.false-abstractly-split-means-split.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  Let $G = C_2 \times D_4$, with $C_2 = \lbrace 0, 1 \rbrace$ written additively and $D_4 = \langle r, s \rangle$ the symmetries of a square, with $r$ a quarter turn, $s$ a reflection and $s r s^{-1} = r^{-1}$, and let $N = Z(G) = C_2 \times \lbrace e, r^2 \rbrace$, the centre ([[grp.products.centre-of-product]]), a Klein four-group. The map $(a, g) \mapsto g \lbrace e, r^2 \rbrace$ is onto $D_4/\lbrace e, r^2 \rbrace \cong V_4$ with kernel $N$, so $G/N \cong V_4$.
+
+  *$N$ has no complement.* A complement would have order $4$ and map isomorphically onto $G/N \cong V_4$, so it would consist of $e$ and three elements of order $2$ outside $N$ that commute, the product of any two being the third. The elements of order $2$ outside $N$ are the eight $(a, r^i s)$. Two of them commute exactly when $r^i s\, r^j s = r^j s\, r^i s$, that is $r^{i - j} = r^{j - i}$, that is $i \equiv j \pmod 2$; and then their product $(a + b, r^{i - j})$ lies in $N$. So no complement exists.
+
+  *Yet $G \cong N \rtimes (G/N)$.* Let $M = \lbrace 0 \rbrace \times \langle r^2, s \rangle$, normal because $\langle r^2, s \rangle$ has index $2$ in $D_4$, and a Klein four-group. Let $K = \lbrace (0, e), (1, e), (0, rs), (1, rs) \rbrace$, a Klein four-group since $(0, rs)$ has order $2$ and $(1, e)$ is central. $M \cap K$ is trivial because $rs \notin \langle r^2, s \rangle$, and $|M| \cdot |K| = 16 = |G|$, so $G = M \rtimes K$ ([[grp.products.semidirect-finite-criterion]]). As $M \cong N$ and $K \cong V_4 \cong G/N$, transporting the action gives $G \cong N \rtimes (G/N)$, with a non-trivial action: $(0, rs)$ conjugates $(0, s)$ to $(0, r^2 s)$. The isomorphism carries $N$, which is central, onto $M$, which is not.
+
+  *No smaller witness.* A witness is not abelian: in an abelian group a semidirect product $N \rtimes Q$ has trivial action, so $G \cong N \times G/N$, and for finite abelian groups that forces a complement ([[x.grp.extensions.split-extensions.13]]). The script checks all $28$ groups of order at most $15$, abelian or not, and finds none; that list of $28$ groups is taken from [[grp.classification.order-up-to-15]] and not checked.
+
+  *The step that breaks.* Splitting is a property of the map $\pi$, not of the three groups $N$, $G$ and $G/N$ up to isomorphism. An isomorphism $G \cong N \rtimes Q$ need not send the given $N$ to the copy of $N$ in the semidirect product. The direct-product version of the claim is [[grp.extensions.false-abstract-product-means-split]], whose witness is infinite; this witness is finite but refutes only the semidirect version, since $C_2 \times D_4$ is not abelian and so is not $N \times G/N \cong V_4 \times V_4$.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 188
+  last: 202
+refutes: tech.split-with-a-section.false-abstractly-split-means-split
+references:
+- grp.classification.order-up-to-15
+- grp.extensions.false-abstract-product-means-split
+- grp.products.centre-of-product
+- grp.products.semidirect-finite-criterion
+- x.grp.extensions.split-extensions.13

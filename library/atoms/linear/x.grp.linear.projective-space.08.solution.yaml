@@ -1,0 +1,32 @@
+id: x.grp.linear.projective-space.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) The number of orbits of $G$ on a finite set is the average number of fixed points ([[grp.actions.orbit-counting]]). On $X$ there is one orbit, so $\sum_g \mathrm{fix}(g) = |G|$. Let $G$ act on $X \times X$ by $g \cdot (x, y) = (g \cdot x, g \cdot y)$. A pair $(x, y)$ is fixed by $g$ exactly when $x$ and $y$ both are, so $g$ fixes $\mathrm{fix}(g)^2$ pairs. The orbits on $X \times X$ are: the pairs $(x, x)$, one orbit because $G$ is transitive; and the pairs $(x, y)$ with $x \ne y$, which exist because $|X| \ge 2$ and form one orbit because $G$ is $2$-transitive. No element carries a pair of the first kind to one of the second. So there are exactly two orbits, and $\sum_g \mathrm{fix}(g)^2 = 2|G|$.
+
+  (b) The action is $2$-transitive ([[grp.linear.sl-two-transitive-on-points]]) and $|G| = 168$. Let $a$ elements fix exactly one point and $b$ none. Then $7 + 21 \cdot 3 + a = 168$, so $a = 98$, and $b = 168 - 1 - 21 - 98 = 48$. This agrees with the second formula of (a): $7^2 + 21 \cdot 3^2 + 98 \cdot 1 = 49 + 189 + 98 = 336 = 2 \cdot 168$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 699
+  last: 717
+solves: x.grp.linear.projective-space.08
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the
+    sum of fixed points is wanted.'
+references:
+- grp.actions.derangement-exists
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs
+- grp.linear.sl-two-transitive-on-points
+- tech.count-orbits-by-averaging
+- x.grp.linear.projective-line.09
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the sum of
+    fixed points is wanted.'
+  related_uses:
+  - The second formula is [[grp.actions.orbits-on-pairs]]; the same check is made for $PGL_2(\mathbb{F}_q)$
+    on the projective line in [[x.grp.linear.projective-line.09]]; an element fixing no point exists in
+    every transitive action on more than one point ([[grp.actions.derangement-exists]]).

@@ -1,0 +1,38 @@
+id: grp.products.central-automorphisms-of-product.proof-check-directly
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on central automorphisms.**
+
+  *Idea.* The correction $f(h)$ is central, so it can be moved past anything; that is all a computation needs.
+
+  *$\varphi_f$ is a homomorphism.* For $(g, h), (g', h') \in G \times H$,
+
+  $$\varphi_f(g, h)\, \varphi_f(g', h') = (g f(h) g' f(h'),\ h h') = (g g' f(h) f(h'),\ h h') = (g g' f(h h'),\ h h') = \varphi_f(g g', h h') ,$$
+
+  where the second step moves $f(h) \in Z(G)$ past $g'$ and the third uses that $f$ is a homomorphism.
+
+  *The group $\operatorname{Hom}(H, Z(G))$.* For $f, f' \in \operatorname{Hom}(H, Z(G))$ the map $ff' : h \mapsto f(h) f'(h)$ is a homomorphism: $f(hh') f'(hh') = f(h) f(h') f'(h) f'(h') = f(h) f'(h) f(h') f'(h')$ since $Z(G)$ is abelian. The product is associative and commutative because it is computed in $Z(G)$; the identity is the trivial homomorphism $1$; and $\bar f : h \mapsto f(h)^{-1}$ is a homomorphism (again since $Z(G)$ is abelian) with $f \bar f = 1$. So $\operatorname{Hom}(H, Z(G))$ is an abelian group.
+
+  *$f \mapsto \varphi_f$ is an injective homomorphism into $\operatorname{Aut}(G \times H)$.* $\varphi_f(\varphi_{f'}(g, h)) = \varphi_f(g f'(h), h) = (g f'(h) f(h), h) = \varphi_{ff'}(g, h)$, using that $Z(G)$ is abelian; and $\varphi_1$ is the identity. So $\varphi_f \circ \varphi_{\bar f} = \varphi_1 = \varphi_{\bar f} \circ \varphi_f$, which makes $\varphi_f$ bijective, an automorphism, and $f \mapsto \varphi_f$ a homomorphism. If $\varphi_f$ is the identity then $(f(h), h) = \varphi_f(e, h) = (e, h)$ for all $h$, so $f = 1$.
+
+  *The factors.* $\varphi_f(g, e) = (g f(e), e) = (g, e)$, so $\varphi_f$ is the identity on $G \times 1$. And $\varphi_f(e, h) = (f(h), h)$, so $\varphi_f(1 \times H)$ is the graph of $f$, which equals $1 \times H$ only if $f(h) = e$ for all $h$. By part 2 of [[grp.products.aut-of-product-factorwise]], $\varphi_f$ is of the form $\alpha \times \beta$ only when $f$ is trivial. The statement for $k : G \to Z(H)$ is the same computation with the coordinates exchanged. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 382
+  last: 401
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].'
+- atom: grp.products.aut-of-product-factorwise
+  citation: '[[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].'
+legacy_target: grp.products.central-automorphisms-of-product
+references:
+- grp.cosets.centre
+- grp.products.aut-of-product-factorwise
+annotations:
+  uses_note:
+  - '[[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].'
+  packaging:
+  - Direct.

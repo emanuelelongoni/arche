@@ -1,0 +1,33 @@
+id: x.grp.abelian.divisible.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  The rule $g'(m + kx) = g(m)$ does not define a map unless it gives the same value for every way of writing an element. Let $n \ge 0$ be the integer with $\lbrace k : kx \in M \rbrace = n\mathbb{Z}$. If $n \ge 1$, the element $nx$ of $M$ can be written as $nx + 0x$ and as $0 + nx$, and the rule gives $g(nx)$ and $g(0) = 0$. So the rule is a definition only if $g(nx) = 0$ (and then it is one, by [[grp.abelian.extend-by-one-element]] with $d = 0$). The computation in step (4) that $g'$ is additive is correct for a well-defined $g'$; what is missing is the check before it.
+
+  Steps (1), (2), (3) and (5) are correct for every $W$. The claim itself is false: for $G = W = \mathbb{Z}$, $H = 2\mathbb{Z}$ and $f(2k) = k$ there is no extension, since $2g(1) = 1$ has no solution. In that case the maximal pair of step (2) is $(2\mathbb{Z}, f)$ itself, $x = 1$, $n = 2$ and $g(nx) = f(2) = 1 \ne 0$.
+
+  The repair is to allow $g'(m + kx) = g(m) + kd$ and to look for $d \in W$ with $nd = g(nx)$; that is possible for all $M$, $g$ and $x$ exactly when $W$ is divisible ([[grp.abelian.homomorphisms-into-divisible-extend]], both parts).
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 845
+  last: 870
+solves: x.grp.abelian.divisible.07
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.abelian.extend-by-one-element
+- grp.abelian.false-extension-without-divisible-target
+- grp.abelian.homomorphisms-into-divisible-extend
+- grp.free.presentation
+- grp.order.well-defined-map
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same check decides when a rule on cosets is a map ([[grp.order.well-defined-map]]) and when a
+    map can be defined on generators ([[grp.free.presentation]]); [[grp.abelian.false-extension-without-divisible-target]].

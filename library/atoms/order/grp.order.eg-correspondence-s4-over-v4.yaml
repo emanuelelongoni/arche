@@ -1,0 +1,22 @@
+id: grp.order.eg-correspondence-s4-over-v4
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the subgroups of $S_4$ above $V$).** Let $V$ be the normal four-group of $S_4$. The subgroups of $S_4$ that contain $V$ are six: $V$; the three subgroups of order $8$, each the symmetry group of a square whose vertices are $1, 2, 3, 4$ in some order, all containing $V$; $A_4$; and $S_4$. The quotient $S_4/V$ has order $6$ and is not abelian: the images of $(1\,2)$ and $(1\,3)$ commute only if $(1\,2)(1\,3)(1\,2)^{-1}(1\,3)^{-1} = (1\,3\,2)^2 = (1\,2\,3)$ lies in $V$, and it does not. A non-abelian group of order $6$ is a copy of $S_3$ ([[grp.classification.order-up-to-7]]), which has six subgroups. The correspondence matches them:
+
+  | In $[V, S_4]$ | Index in $S_4$ | Normal | In $\operatorname{Sub}(S_3)$ | Index in $S_3$ | Normal |
+  |---|---|---|---|---|---|
+  | $V$ | 6 | yes | $\lbrace e \rbrace$ | 6 | yes |
+  | the three subgroups of order 8 | 3 | no | the three of order 2 | 3 | no |
+  | $A_4$ | 2 | yes | $A_3$ | 2 | yes |
+  | $S_4$ | 1 | yes | $S_3$ | 1 | yes |
+
+  as statement 3 of [[grp.order.correspondence-lattice-isomorphism]] says it must. The three subgroups of order $8$ are maximal in $S_4$, because the three subgroups of order $2$ are maximal in $S_3$. The other subgroups of $S_4$, such as the subgroups of order $3$ or the four subgroups of order $6$, do not contain $V$, so they lie outside the interval $[V, S_4]$ that the correspondence describes.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 492
+  last: 503
+references:
+- grp.classification.order-up-to-7
+- grp.order.correspondence-lattice-isomorphism

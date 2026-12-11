@@ -1,0 +1,35 @@
+id: x.grp.extensions.representations-and-maschke.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) Let $d = \dim V \ge 1$. Then $V$ is a finite set with $p^d$ elements, and $G$ acts on this set by $g \cdot v = \rho(g)v$. The fixed points of the action are the vectors of $V^G$. For a group of order a power of $p$ acting on a finite set, the number of fixed points is congruent modulo $p$ to the size of the set ([[grp.actions.fixed-point-congruence]]). So
+
+  $$|V^G| \equiv |V| = p^d \equiv 0 \pmod p .$$
+
+  The zero vector is fixed, so $|V^G| \ge 1$, and a positive multiple of $p$ is at least $p \ge 2$. So some non-zero vector is fixed.
+
+  (b) Let $v \ne 0$ be fixed. The line $\mathbb{F}_p v$ is a non-zero invariant subspace, so it is $V$ if $V$ is irreducible. Then $\dim V = 1$, and each $\rho(g)$ fixes $v$ and is linear, so it is the identity.
+
+  So the only irreducible representation of a $p$-group over $\mathbb{F}_p$, up to isomorphism, is the trivial representation. Compare the complex numbers, where a group of order $p^n$ has $p^n$ pairwise non-isomorphic one-dimensional representations if it is abelian.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 576
+  last: 600
+solves: x.grp.extensions.representations-and-maschke.05
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.normal-meets-centre
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.pgroups.centre-nontrivial]], the same count for a $p$-group acting on itself by conjugation;
+    [[grp.actions.cauchy]]; Exercise 17 below. Applied to an elementary abelian normal subgroup of a $p$-group,
+    on which the group acts by conjugation, part (a) says that the subgroup meets the centre ([[grp.pgroups.normal-meets-centre]]).'

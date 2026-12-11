@@ -1,0 +1,57 @@
+id: grp.order.ore-locally-cyclic.proof-finite-case-through-the-primary-parts
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof C of statement 3, "only if": one prime at a time.**
+
+  *Idea.* A finite abelian group is the product of its primary parts. A $p$-group with a distributive subgroup lattice has only one maximal subgroup, and an element outside it generates. Cyclic groups of coprime orders multiply to a cyclic group.
+
+  Let $G$ be finite with $\operatorname{Sub}(G)$ distributive. By Step 1 of Proof B, $G$ is abelian. By [[grp.abelian.primary-decomposition]], $G$ is the direct product of its $p$-primary parts $G_p$, one for each prime $p$ dividing $|G|$. Each $\operatorname{Sub}(G_p) = [\lbrace e \rbrace, G_p]$ is an interval of $\operatorname{Sub}(G)$, so it is distributive.
+
+  *Each $G_p$ is cyclic.* Let $P = G_p \ne \lbrace e \rbrace$. Suppose $P$ had two distinct maximal subgroups $M_1$, $M_2$. Each is normal of index $p$ ([[grp.pgroups.maximal-subgroups]]), and $M_2 \not\subseteq M_1$, since otherwise $M_2 \subsetneq M_1 \subsetneq P$ would contradict the maximality of $M_2$. So $M_1 M_2$ is a subgroup (as $P$ is abelian) strictly containing $M_1$, so $M_1 M_2 = P$, and with $D = M_1 \cap M_2$ the product formula gives $|D| = |M_1||M_2|/|P| = |P|/p^2$. The quotient $Q = P/D$ is abelian of order $p^2$ and contains the two distinct subgroups $M_1/D$ and $M_2/D$ of order $p$. Take $\bar x \ne e$ in the first and $\bar y \ne e$ in the second. Then $(\bar x \bar y)^p = \bar x^p \bar y^p = e$, and $\bar x \bar y \ne e$ since $\bar y^{-1} \notin M_1/D$; so $\langle \bar x \bar y \rangle$ has order $p$, and it differs from $\langle \bar x \rangle$ and $\langle \bar y \rangle$ because $\bar x \bar y$ lies in neither: if it lay in $\langle \bar x \rangle$, so would $\bar y$, and if it lay in $\langle \bar y \rangle$, so would $\bar x$. Three distinct subgroups of order $p$ of a group of order $p^2$ meet pairwise in $\lbrace e \rbrace$ and join pairwise to $Q$ by the product formula, so as in Step 3 of Proof B $\operatorname{Sub}(Q)$ is not distributive. But $\operatorname{Sub}(Q) \cong [D, P]$ by the correspondence theorem, which is distributive. So $P$ has exactly one maximal subgroup $M$. Pick $g \in P \setminus M$. If $\langle g \rangle \ne P$, the finite poset of proper subgroups of $P$ containing $\langle g \rangle$ has a maximal element ([[grp.order.finite-poset-has-maximal]]), which is a maximal subgroup of $P$, so equals $M$, against $g \notin M$. So $P = \langle g \rangle$ is cyclic.
+
+  *Assembling.* $G$ is the direct product of cyclic groups of pairwise coprime orders. A product of two cyclic groups of coprime orders is cyclic ([[grp.products.crt]]), and that product's order is again coprime to the remaining orders, so by induction on the number of factors $G$ is cyclic. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 611
+  last: 626
+cited_uses:
+- atom: grp.abelian.primary-decomposition
+  citation: Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
+- atom: grp.cosets.product-formula
+  citation: Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
+- atom: grp.order.correspondence-lattice-isomorphism
+  citation: Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
+- atom: grp.order.finite-poset-has-maximal
+  citation: Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
+- atom: grp.pgroups.maximal-subgroups
+  citation: Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
+- atom: grp.products.crt
+  citation: Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
+legacy_target: grp.order.ore-locally-cyclic
+references:
+- grp.abelian.primary-decomposition
+- grp.cosets.product-formula
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.finite-poset-has-maximal
+- grp.pgroups.maximal-subgroups
+- grp.products.crt
+annotations:
+  uses_note:
+  - Step 1 of Proof B, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]], [[grp.cosets.product-formula]],
+    [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]], [[grp.products.crt]].
+  packaging:
+  - Contradiction inside, then induction on the number of primes.

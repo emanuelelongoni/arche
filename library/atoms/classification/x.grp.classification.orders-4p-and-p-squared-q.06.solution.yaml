@@ -1,0 +1,33 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.06.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) None exists. (b) $F_{52}$.
+
+  *(a)* Let $|G| = 44$. The subgroup $P = \langle a \rangle$ of order $11$ is normal ([[grp.classification.order-4p]], part 1). Let $Q$ be a Sylow $2$-subgroup, of order $4$. Every element of $Q$ has order dividing $4$, so its twist on $a$ satisfies $t^4 \equiv 1 \pmod{11}$, and the only solutions are $\pm 1$. If $Q = \langle b \rangle$ is cyclic, $b$ has twist $\pm 1$, so $z = b^2$ is an involution with twist $(\pm 1)^2 = 1$, and it commutes with $a$. If $Q \cong V_4$, squaring gives nothing, since every square in $V_4$ is $e$; instead, the twist is a homomorphism from $Q$ to $\lbrace \pm 1 \rbrace$, a group of order $2$, so its kernel has order at least $2$, and an involution $z$ in the kernel has twist $1$ and commutes with $a$. Either way $a$ and $z$ commute and have coprime orders $11$ and $2$, so $az$ has order $22$.
+
+  *(b)* In $F_{52}$, every involution is $a^k b^2$ (the proof of [[grp.classification.order-4p-distinct]]) and inverts $a$, since $b^2$ has twist $5^2 \equiv -1 \pmod{13}$. An element of order $26$ would be the product of commuting elements of orders $13$ and $2$, and no involution commutes with an element of order $13$. So $F_{52}$ has elements of orders $1, 2, 4, 13$ only.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 678
+  last: 698
+solves: x.grp.classification.orders-4p-and-p-squared-q.06
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.compute-order-as-lcm]].'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.compute-order-as-lcm]].'
+references:
+- grp.classification.false-order-20-element-of-order-10
+- grp.classification.order-4p
+- grp.classification.order-4p-distinct
+- grp.classification.pair-order-20-and-order-28
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.compute-order-as-lcm]].'
+  related_uses:
+  - The same squaring argument is [[grp.classification.pair-order-20-and-order-28]], Case 2; the witness
+    in (b) has the same shape as [[grp.classification.false-order-20-element-of-order-10]].

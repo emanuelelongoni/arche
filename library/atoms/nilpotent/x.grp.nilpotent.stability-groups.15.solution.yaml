@@ -1,0 +1,40 @@
+id: x.grp.nilpotent.stability-groups.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Let $b \in A$ have order $m$ and let $q$ be a prime dividing $m$ with $q \ne 3$; we derive a contradiction. Put $c = b^{m/q}$, of order $q$; it is $\equiv I \pmod 3$ because products of matrices $\equiv I$ are $\equiv I$. Since $c \ne I$, some entry of $c - I$ is non-zero; choose $k$ so that $3^k$ does not divide it. Let $Q = \mathbb{Z}^n / 3^k \mathbb{Z}^n$, a finite group of order $3^{kn}$, and let $Q_j$ be the image of $3^j \mathbb{Z}^n$, so that $Q = Q_0 \ge Q_1 \ge \dots \ge Q_k = 0$ is a chain. The matrix $c$ maps $3^k\mathbb{Z}^n$ into itself, so it induces an endomorphism $\bar c$ of $Q$, and $\bar c$ is an automorphism because $c^{-1}$ is an integer matrix too. For $x = 3^j y$, $c x - x = 3^j (c y - y) \in 3^{j+1}\mathbb{Z}^n$, so $\bar c$ stabilises the chain. Its order divides $q$, and it is not $1$ because $c \not\equiv I \pmod{3^k}$; so it is $q$, which is prime to $|Q|$. This contradicts [[grp.nilpotent.stability-group-coprime]]. So every prime dividing $m$ is $3$.
+
+  (b) Suppose $a \in A$ has order $3$. Write $a = I + 3^k B$ with $k \ge 1$ as large as possible, so that $B$ is an integer matrix not $\equiv 0 \pmod 3$. Since $I$ and $B$ commute, the binomial theorem gives
+
+  $$I = a^3 = I + 3^{k+1} B + 3^{2k+1} B^2 + 3^{3k} B^3 .$$
+
+  Divide $3^{k+1} B + 3^{2k+1} B^2 + 3^{3k} B^3 = 0$ by $3^{k+1}$: $B = -3^{k} B^2 - 3^{2k-1} B^3$. Since $k \ge 1$, both exponents $k$ and $2k - 1$ are at least $1$, so $B \equiv 0 \pmod 3$, a contradiction. With (a), every element of $A$ has order $1$: $A$ is trivial.
+
+  (c) *Modulus $2$.* The conclusion fails: $-I$ has order $2$ and $-I \equiv I \pmod 2$; so does the diagonal matrix with entries $1$ and $-1$. In the computation of (b) with $q = 2$ and $a = I + 2^k B$, one gets $2^{k+1} B + 2^{2k} B^2 = 0$, so $B = -2^{k-1} B^2$, which forces $B \equiv 0 \pmod 2$ only when $k \ge 2$. *Modulus $4$.* Then $k \ge 2$, so there is no element of order $2$; part (a) with $2$ in place of $3$ (the quotients $\mathbb{Z}^n/2^k\mathbb{Z}^n$ are $2$-groups) excludes odd primes; so $A$ is trivial again. *Statement.* For $m \ge 3$, a finite group of integer matrices with determinant $\pm 1$ maps injectively to the matrices modulo $m$: the kernel of the reduction map is trivial, by the above for $m = 3$ and $m = 4$, and every $m \ge 3$ is divisible by $4$ or by an odd prime $p$, for which (a) and (b) go through with $p$ in place of $3$ (in (b), after dividing by $p^{k+1}$, every other term of the expansion of $(I + p^k B)^p$ is still divisible by $p$, because $p$ divides $\binom{p}{j}$ for $0 < j < p$ and $pk \ge k + 2$). So $|A|$ divides $|GL_n(\mathbb{F}_3)|$ for every finite group $A$ of integer matrices with determinant $\pm 1$; this is a theorem of Minkowski. A reader might also notice that the finite subgroups of $GL_2(\mathbb{Z})$ have orders dividing $|GL_2(\mathbb{F}_3)| = 48$; the largest in fact has order $12$, a fact not proved here.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 858
+  last: 883
+solves: x.grp.nilpotent.stability-groups.15
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.work-in-a-quotient]], [[tech.expand-one-plus-nilpotent-binomially]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.work-in-a-quotient]], [[tech.expand-one-plus-nilpotent-binomially]], [[tech.test-against-infinite-groups]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], [[tech.expand-one-plus-nilpotent-binomially]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.nilpotent.stability-group-coprime
+- grp.sylow.sylow-of-gl
+- tech.expand-one-plus-nilpotent-binomially
+- tech.test-against-infinite-groups
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], [[tech.expand-one-plus-nilpotent-binomially]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - Expanding $(I + pB)^p$ is how the order of a unit modulo $p^k$ is found in [[grp.homs.aut-of-cyclic]]
+    and of a unitriangular matrix in [[grp.sylow.sylow-of-gl]]. The chain of (a) is infinite in $\mathbb{Z}^n$
+    and does not end at $0$, which is why the argument passes to the finite quotients first.

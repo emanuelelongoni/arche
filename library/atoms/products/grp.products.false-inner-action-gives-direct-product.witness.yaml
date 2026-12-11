@@ -1,0 +1,19 @@
+id: grp.products.false-inner-action-gives-direct-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $N = Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ and $H = \lbrace e, c \rbrace$ of order $2$, with $\varphi_c = c_i$, conjugation by $i$. This is a homomorphism, because $c_i \circ c_i = c_{i^2} = c_{-1}$ is the identity ($-1$ is central). In $Q_8 \rtimes_\varphi C_2$,
+
+  $$(q, c)^2 = \bigl(q \cdot i q i^{-1},\ e\bigr) ,$$
+
+  which is the identity exactly when $i q i^{-1} = q^{-1}$. That holds for $q = \pm 1$, fails for $q = \pm i$ (then $i q i^{-1} = q \ne q^{-1}$), and holds for $q = \pm j, \pm k$, since $i j i^{-1} = -j = j^{-1}$ and $i k i^{-1} = -k = k^{-1}$. So there are $6$ involutions outside $\widehat{N}$ and one, $(-1, e)$, inside: $7$ in all. In $Q_8 \times C_2$ an element $(q, h)$ has square $(q^2, e)$, which is the identity only for $q = \pm 1$: $3$ involutions. The groups are not isomorphic.
+
+  *Where the argument fails.* Part 1 of the proof, where $s(h) s(k) = s(hk)$ uses that $t$ is a homomorphism. The elements $n$ with $c_n = c_i$ are $i$ and $-i$, both of order $4$, so no homomorphism $t : C_2 \to Q_8$ has $c_{t(c)} = c_i$. The sheared element $(i^{-1}, c)$ still commutes with $\widehat{N}$, but its square is $(i^{-1} \cdot i\, i^{-1} i^{-1}, e) = (i^{-2}, e) = (-1, e)$: it generates a cyclic group of order $4$ that meets $\widehat{N}$ in $\lbrace (\pm 1, e) \rbrace$, not a complement. The sheared element and $\widehat{N}$ generate the whole group, since the sheared element projects onto $c$. Thus the group is a central product of $Q_8$ and $C_4$ in the sense of [[grp.products.central-product]]. When $Z(N)$ is trivial this cannot happen (part 3 of the theorem).
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 528
+  last: 540
+refutes: grp.products.false-inner-action-gives-direct-product
+references:
+- grp.products.central-product

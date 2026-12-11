@@ -1,0 +1,21 @@
+id: grp.abelian.false-indecomposable-is-cyclic
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False: "an indecomposable abelian group is cyclic, of infinite or prime power order."**
+
+  *Why it is tempting.* For finitely generated groups it is true: such a group is a direct sum of cyclic groups, and part 4 of [[grp.abelian.properties-of-sums-of-cyclics]] applies. The indecomposable finite abelian groups are exactly the cyclic groups of prime power order, the building blocks of [[grp.abelian.finite-structure]].
+
+  *Witnesses.* $\mathbb{Q}$, and every subgroup of $\mathbb{Q}$ that is not cyclic, such as $\mathbb{Z}[1/2]$: indecomposable by part 2 of [[grp.abelian.finitely-generated-subgroups-of-q]], not cyclic by part 4. A torsion witness: $\mathbb{Z}(p^\infty)$. Its subgroups form a chain (part 3 of [[grp.abelian.subgroups-of-prufer]]), so of two subgroups other than $0$ one contains the other and their intersection is not $0$; and it is not cyclic, since it is infinite and every element has finite order, while an infinite cyclic group is isomorphic to $\mathbb{Z}$.
+
+  *Where the tempting argument fails.* The argument for finitely generated groups starts from a decomposition into cyclic summands and observes that an indecomposable group can have only one summand. For a group that is not finitely generated there may be no such decomposition to start from. Indecomposable groups are the pieces that cannot be split further; they are not always cyclic, and (stated, not proved) not every abelian group is a direct sum of indecomposable groups either.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 461
+  last: 469
+references:
+- grp.abelian.finite-structure
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.subgroups-of-prufer

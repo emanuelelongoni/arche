@@ -1,0 +1,15 @@
+id: grp.pgroups.false-frattini-inside-centre.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $D_8 = \langle r, s \rangle$, the dihedral group of order $16$ with $|r| = 8$ ([[grp.zoo.dn]]). Here $\Phi(D_8) = \langle r^2 \rangle$ has order $4$, while $Z(D_8) = \lbrace e, r^4 \rbrace$ has order $2$. Concretely, $s r^2 s^{-1} = r^{-2} \ne r^2$, so $r^2$ is in $\Phi$ but not central.
+
+  *Where the argument fails.* For order $p^3$ the inclusion comes from counting: $\Phi \ge G'$ is forced to have order $p$, and so equals $Z(G)$. Nothing in the definition makes $p$-th powers central; in $D_8$ the square $r^2$ of the rotation $r$ is inverted by every reflection.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 459
+  last: 467
+refutes: grp.pgroups.false-frattini-inside-centre
+references:
+- grp.zoo.dn

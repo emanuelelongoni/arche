@@ -1,0 +1,22 @@
+id: grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Comparing the two proofs.** They are different ideas.
+
+  - *What each uses.* Proof A goes down: it passes to the maximal subgroups and reads them in the vector space $G/\Phi(G)$, so it needs the Burnside basis theorem and the count of hyperplanes. Proof B goes up: it passes to quotients by central subgroups and needs only that the centre is non-trivial, that normal subgroups meet it, and the count of lines in an elementary abelian group. Both make one double count modulo $p$ in the inductive step.
+  - *What each shows that the other hides.* Proof B proves the stronger statement on normal subgroups on the way, and it shows that the non-normal subgroups of each order are a multiple of $p$ in number. Proof A shows that the count is controlled by $G/\Phi(G)$ alone at each step: how many maximal subgroups there are, and how many contain a given subgroup.
+  - *Which generalises.* Proof A carries over word for word to the subgroups containing a fixed subgroup $H$ ([[grp.pgroups.counting-subgroups-containing]]): restrict the pairs to those above $H$. Proof B does not, unless $H$ is normal, when one can pass to $G/H$ instead (Exercise 13). The conjugation step of Proof B applies to any set of subgroups that conjugation preserves, which is why it reappears in [[grp.sylow.counting]].
+  - Proof A never uses that subgroups of order $p^k$ exist, and the results it quotes (maximal subgroups have index $p$, the Frattini quotient, the counts in $C_p^n$) are proved in lessons 05 to 07 without [[grp.pgroups.subgroups-of-every-order]]. So Proof A can be used to prove existence, as the next proof does.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 257
+  last: 277
+source_proof_group:
+- grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups
+- grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre
+references:
+- grp.pgroups.counting-subgroups-containing
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.counting

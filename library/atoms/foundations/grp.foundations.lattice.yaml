@@ -1,0 +1,18 @@
+id: grp.foundations.lattice
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (lattice and complete lattice).** A *lattice* is a non-empty poset in which every two elements have a join and a meet. A *complete lattice* is a non-empty poset in which every subset, the empty subset and infinite subsets included, has a join and a meet.
+
+  - *Finite subsets.* In a lattice every non-empty finite subset has a join and a meet. By induction on the number $n$ of elements: for $n = 1$, $\bigvee \lbrace a \rbrace = a$. For $n \ge 2$, let $s$ be the join of $a_1, \dots, a_{n-1}$ and put $t = s \vee a_n$. Then $t$ is an upper bound of all the $a_i$, since $a_i \le s \le t$ for $i < n$ and $a_n \le t$. If $u$ is any upper bound of $a_1, \dots, a_n$, then $u$ is an upper bound of the first $n - 1$, so $s \le u$; also $a_n \le u$; so $u$ is an upper bound of $s$ and $a_n$, and $t \le u$. So $t = a_1 \vee \cdots \vee a_n$. Meets are handled in the same way.
+  - *Least and greatest elements.* A complete lattice $P$ has a least element, $\bigvee \varnothing = \bigwedge P$, and a greatest element, $\bigwedge \varnothing = \bigvee P$.
+  - *Examples.* The subsets of a set under inclusion form a complete lattice, with union as join and intersection as meet. The integers under the usual order form a lattice, with $a \vee b = \max(a, b)$ and $a \wedge b = \min(a, b)$, which is not complete: the set of all integers has no upper bound. The positive integers under divisibility form a lattice, with greatest common divisor as meet and least common multiple as join ([[grp.foundations.lattice-of-z]]); it is not complete, since no positive integer is divisible by every prime. Adding $0$, which every integer divides, gives a complete lattice: it is order-isomorphic to $\operatorname{Sub}(\mathbb{Z})$ with the order reversed (part 5 of [[grp.foundations.lattice-of-z]]), and that is complete by [[grp.foundations.subgroups-form-a-complete-lattice]] and [[grp.foundations.order-isomorphism-preserves-bounds]].
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 179
+  last: 185
+references:
+- grp.foundations.lattice-of-z
+- grp.foundations.order-isomorphism-preserves-bounds
+- grp.foundations.subgroups-form-a-complete-lattice

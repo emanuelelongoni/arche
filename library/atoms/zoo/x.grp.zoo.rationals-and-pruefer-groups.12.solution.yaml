@@ -1,0 +1,29 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** E, C, F, A, D. Lines B and G do not belong.
+
+  Line B is false in general: the integers in $S$ are the multiples of $z$ only. In $S = \langle 2/3 \rangle$ with $a/b = 4/3$, the identity $1 \cdot 4 + (-1) \cdot 3 = 1$ has $v = -1 \notin S$, and indeed $1/3 \notin S$; scaled by $z = 2$ it gives $2/3 = 2 \cdot 4/3 - 2$, both terms in $S$. Line G fails twice: a denominator of $S$ need not be an element of $S$, and a subgroup of $(\mathbb{Q}, +)$ need not contain reciprocals.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 758
+  last: 781
+solves: x.grp.zoo.rationals-and-pruefer-groups.12
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: None from the registry. The move is Bézout's identity scaled by $z$; the registered [[tech.bezout-on-exponents]]
+    is its relative for elements of finite order, and is not tagged here because no order is involved.
+references:
+- grp.zoo.cn
+- grp.zoo.q-subgroup-invariants
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - None from the registry. The move is Bézout's identity scaled by $z$; the registered [[tech.bezout-on-exponents]]
+    is its relative for elements of finite order, and is not tagged here because no order is involved.
+  related_uses:
+  - 'Part 3 of [[grp.zoo.q-subgroup-invariants]]; the unscaled move is the one used for [[grp.zoo.cn]],
+    for instance in showing that $g^k$ generates $C_n = \langle g \rangle$ when $\gcd(k, n) = 1$: from
+    $uk + vn = 1$, $g = (g^k)^u (g^n)^v = (g^k)^u$.'

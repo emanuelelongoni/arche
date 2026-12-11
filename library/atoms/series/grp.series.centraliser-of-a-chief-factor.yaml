@@ -1,0 +1,19 @@
+id: grp.series.centraliser-of-a-chief-factor
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (the centraliser of a chief factor; central chief factors).** Let $K \le H$ be normal subgroups of $G$. The *centraliser of $H/K$ in $G$* is
+
+  $$C_G(H/K) = \lbrace g \in G : g h g^{-1} h^{-1} \in K \text{ for all } h \in H \rbrace ,$$
+
+  the set of elements of $G$ that act as the identity on $H/K$ by conjugation. (Since $K$ is normal, $xK = yK$ exactly when $x y^{-1} \in K$; so $g \cdot (hK) = hK$ exactly when $g h g^{-1} h^{-1} \in K$.) For $K = 1$ it is the ordinary centraliser $C_G(H)$ ([[grp.cosets.centraliser]]).
+
+  A chief factor $H/K$ of $G$ is *central* if $C_G(H/K) = G$, that is, if $H/K \le Z(G/K)$. This is the notion used in [[grp.nilpotent.chief-factors-central]].
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 256
+  last: 264
+references:
+- grp.cosets.centraliser
+- grp.nilpotent.chief-factors-central

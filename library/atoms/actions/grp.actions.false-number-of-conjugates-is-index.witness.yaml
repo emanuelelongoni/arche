@@ -1,0 +1,15 @@
+id: grp.actions.false-number-of-conjugates-is-index.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The trivial subgroup of $C_2$ has one conjugate and index $2$. A witness that is not normal: $\langle s \rangle$ in $D_4$ has $2$ conjugates and index $4$ ([[grp.actions.eg-reflection-subgroups-of-dihedral]]).
+
+  *Where the argument fails.* The map $aH \mapsto aHa^{-1}$ is not injective: $aHa^{-1} = bHb^{-1}$ says that $b^{-1}a$ lies in $N_G(H)$, not in $H$. In $D_4$, $r^2 \langle s \rangle r^{-2} = \langle s \rangle$ while $r^2 \langle s \rangle \ne \langle s \rangle$. The count is the index of the stabiliser, $N_G(H)$, and it equals $[G:H]$ only when $H$ is its own normaliser.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 363
+  last: 371
+refutes: grp.actions.false-number-of-conjugates-is-index
+references:
+- grp.actions.eg-reflection-subgroups-of-dihedral

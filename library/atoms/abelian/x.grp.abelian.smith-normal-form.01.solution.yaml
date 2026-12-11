@@ -1,0 +1,31 @@
+id: x.grp.abelian.smith-normal-form.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The Smith normal form is the diagonal matrix with entries $3, 9$, and $\mathbb{Z}^2 / R(A) \cong C_3 \times C_9$, of order $27$.
+
+  The corner entry $3$ has the least absolute value and divides every entry. Subtract $2$ times column 1 from column 2, giving rows $(3, 0)$ and $(6, -9)$; subtract $2$ times row 1 from row 2, giving rows $(3, 0)$ and $(0, -9)$; multiply row 2 by $-1$. The result is diagonal with entries $3, 9$, and $3 \mid 9$. By [[grp.abelian.quotient-from-the-diagonal]] the quotient is $C_3 \times C_9$.
+
+  *Check.* $\Delta_1(A) = 3$ and $\Delta_2(A) = \lvert 9 - 36 \rvert = 27$, so $d_1 = 3$ and $d_2 = 27 / 3 = 9$ ([[grp.abelian.smith-normal-form-unique]]), and the order is $27 = \lvert \det A \rvert$ ([[grp.abelian.index-is-determinant]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 678
+  last: 699
+solves: x.grp.abelian.smith-normal-form.01
+techniques:
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.diagonalise-the-relation-matrix]].'
+references:
+- grp.abelian.eg-two-relations-c2-x-c10
+- grp.abelian.index-is-determinant
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.quotient-from-the-diagonal
+- grp.abelian.smith-normal-form-unique
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - '[[tech.diagonalise-the-relation-matrix]].'
+  related_uses:
+  - '[[grp.abelian.eg-two-relations-c2-x-c10]] and Exercise 3 use the same reduction; the same group $C_3
+    \times C_9$ appears among the abelian groups of order $27$ counted in [[grp.abelian.number-of-abelian-groups]].'

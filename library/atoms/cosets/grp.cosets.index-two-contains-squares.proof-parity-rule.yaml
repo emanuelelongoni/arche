@@ -1,0 +1,34 @@
+id: grp.cosets.index-two-contains-squares.proof-parity-rule
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on squares: count factors outside $H$.**
+
+  *Idea.* In $gg$ the two factors lie on the same side of $H$; an element of odd order is the square of one of its own powers; and in $a b a^{-1} b^{-1}$ each of $a$ and $b$ appears together with its inverse, which lies on the same side.
+
+  1. Both factors of $g \cdot g$ lie on the same side of $H$, so $g^2 \in H$ by part 2 of [[grp.cosets.index-two-parity]].
+
+  2. Let $g$ have finite odd order $2m + 1$ ([[grp.foundations.order-of-element]]). Then $g^{2m+1} = e$, so $g = g \cdot g^{2m+1} = g^{2m+2} = (g^{m+1})^2$, which lies in $H$ by 1.
+
+  3. By part 1 of the parity rule, $a$ and $a^{-1}$ lie on the same side of $H$, and so do $b$ and $b^{-1}$. So the number of factors of $a b a^{-1} b^{-1}$ outside $H$ is $0$, $2$ or $4$: even. By part 3 of the parity rule, the product lies in $H$.
+
+  For the consequences: if $g \notin H$ had finite odd order, 2 would put it in $H$; so its order, if finite, is even. And $H$ is a subgroup containing every square, so it contains the subgroup they generate. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 283
+  last: 298
+cited_uses:
+- atom: grp.cosets.index-two-parity
+  citation: '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.cosets.index-two-contains-squares
+references:
+- grp.cosets.index-two-parity
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.

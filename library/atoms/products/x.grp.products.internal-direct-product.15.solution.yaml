@@ -1,0 +1,28 @@
+id: x.grp.products.internal-direct-product.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $A$ and $B$ are normal in $H$, so by [[grp.products.direct-factor-quotient]], part 2, they are normal in $G$. $K$ is normal in $G$, so $BK$ is a normal subgroup of $G$ ([[grp.cosets.normal-intersection-and-product]]). Next, $A(BK) = (AB)K = HK = G$. Finally let $x \in A \cap BK$, say $x = a = bk$. Then $b^{-1} a = k$ lies in $H \cap K = \lbrace e \rbrace$, so $k = e$ and $a = b \in A \cap B = \lbrace e \rbrace$. So $G$ is the internal direct product of $A$ and $BK$. $\blacksquare$
+
+  (b) $V$ has index $2$ in $D_4$, so it is normal. $V$ is abelian ($r^2$ is central, and $s \cdot r^2 s = r^{-2} = r^2 = r^2 s \cdot s$), so $T \trianglelefteq V$. But $r s r^{-1} = r \cdot r s = r^2 s \notin T$, so $T$ is not normal in $D_4$. There is no contradiction, because $V$ is normal but not a direct factor of $D_4$: by [[grp.products.eg-d6-centre-times-s3]], $D_4$ is not the internal direct product of two proper subgroups. Normality passes down through direct factors, not through normal subgroups in general ([[grp.cosets.false-normality-transitive]]).
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 808
+  last: 824
+solves: x.grp.products.internal-direct-product.15
+techniques: []
+references:
+- grp.cosets.false-normality-transitive
+- grp.cosets.normal-intersection-and-product
+- grp.products.direct-factor-quotient
+- grp.products.eg-d6-centre-times-s3
+- grp.products.quotient-of-internal-product
+- grp.products.semidirect-iterated
+annotations:
+  technique_note:
+  - None from the registry. Part (a) checks the three conditions of the definition, and part (b) computes
+    one conjugate.
+  related_uses:
+  - The same passage of normality through a factor gives [[grp.products.quotient-of-internal-product]];
+    for semidirect products the analogue is [[grp.products.semidirect-iterated]].

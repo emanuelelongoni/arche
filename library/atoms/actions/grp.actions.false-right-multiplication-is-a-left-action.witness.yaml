@@ -1,0 +1,14 @@
+id: grp.actions.false-right-multiplication-is-a-left-action.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $G = S_3$, $g = (1\,2)$, $h = (1\,3)$ and $x = e$. Then $(gh) \cdot e = gh = (1\,3\,2)$, while $g \cdot (h \cdot e) = (eh) g = hg = (1\,2\,3)$.
+
+  *Where the argument fails.* At (A2): $(gh) \cdot x = xgh$ but $g \cdot (h \cdot x) = (xh) g = xhg$, so the two elements arrive in the opposite order. The rule is a right action. It is a left action exactly when $G$ is abelian: if $G$ is abelian then $xgh = xhg$; conversely, (A2) at $x = e$ says $gh = hg$ for all $g, h$. The repair is to act by the inverse: $g \cdot x = x g^{-1}$ satisfies $(gh) \cdot x = x h^{-1} g^{-1} = g \cdot (h \cdot x)$ for every group (Exercise 3).
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 276
+  last: 284
+refutes: grp.actions.false-right-multiplication-is-a-left-action
+references: []

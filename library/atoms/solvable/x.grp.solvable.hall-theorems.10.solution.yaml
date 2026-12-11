@@ -1,0 +1,41 @@
+id: x.grp.solvable.hall-theorems.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $p = 2$: eight $2$-complements (order $21$), one class. $p = 3$: none (order $56$). $p = 7$: fourteen $7$-complements (order $24$), in two classes of seven.
+
+  *$p = 2$, order $21$.* Let $P$ be a subgroup of order $7$. There are eight, all conjugate (Sylow), so $|N_G(P)| = 168/8 = 21$, and $N_G(P)$ is a $2$-complement. Conversely, let $K$ have order $21$. The number of Sylow $7$-subgroups of $K$ divides $3$ and is $1$ modulo $7$, so it is $1$: $K$ has a normal subgroup $P$ of order $7$, so $K \le N_G(P)$, and equal orders give $K = N_G(P)$. So the $2$-complements are the eight normalisers $N_G(P)$; they are conjugate because the $P$ are.
+
+  *$p = 3$, order $56$.* Suppose $K$ has order $56$, index $3$. Then $G$ acts on the three cosets of $K$ by left multiplication, which gives a homomorphism $G \to S_3$. Its kernel is a normal subgroup of $G$ contained in $K$ (it fixes the coset $K$), so it is not $G$; since $G$ is simple the kernel is $1$, and $G$ embeds in $S_3$, impossible as $168 > 6$. So there is no $3$-complement.
+
+  *$p = 7$, order $24$.* These are the Hall $\lbrace 2, 3 \rbrace$-subgroups: the seven stabilisers of non-zero vectors and the seven stabilisers of planes, two conjugacy classes ([[grp.solvable.false-hall-subgroups-conjugate-in-every-group]]); the script checks that there are no others.
+
+  So $G$ has $p$-complements for two of its three primes, and is not solvable; Hall's converse ([[grp.solvable.hall-converse]]) needs all of them ([[grp.solvable.false-one-p-complement-implies-solvable]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 690
+  last: 711
+solves: x.grp.solvable.hall-theorems.10
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]] for $p = 3$; [[tech.narrow-the-sylow-count]]
+    for $p = 2$, where the count of Sylow $7$-subgroups inside a group of order $21$ is forced to be $1$.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.compare-the-order-with-n-factorial]] for $p = 3$; [[tech.narrow-the-sylow-count]]
+    for $p = 2$, where the count of Sylow $7$-subgroups inside a group of order $21$ is forced to be $1$.'
+references:
+- grp.actions.n-factorial
+- grp.solvable.eg-hall-subgroups-of-a5
+- grp.solvable.false-hall-subgroups-conjugate-in-every-group
+- grp.solvable.false-one-p-complement-implies-solvable
+- grp.solvable.hall-converse
+- grp.sylow.simple-168-first-facts
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]] for $p = 3$; [[tech.narrow-the-sylow-count]] for $p =
+    2$, where the count of Sylow $7$-subgroups inside a group of order $21$ is forced to be $1$.'
+  related_uses:
+  - '[[grp.sylow.simple-168-first-facts]]; [[grp.actions.n-factorial]]; [[grp.solvable.eg-hall-subgroups-of-a5]].'

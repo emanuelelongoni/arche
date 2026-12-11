@@ -1,0 +1,45 @@
+id: grp.products.pair-subgroups-of-two-small-grids
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Subgroups drawn on a grid.**
+
+  *Case 1: $\mathbb{Z}/2 \times \mathbb{Z}/2$, written additively.* Its subgroups have order $1$, $2$ or $4$ by Lagrange's theorem, and a subgroup of order $2$ is $\lbrace 0, x \rbrace$ for one of the three non-zero elements $x$, since $x + x = 0$. So there are five subgroups: $\lbrace (0,0) \rbrace$, $\mathbb{Z}/2 \times 0$, $0 \times \mathbb{Z}/2$, the whole group, and the diagonal $D = \lbrace (0,0), (1,1) \rbrace$. Four of them are rectangles $A \times B$. The fifth looks like this, with rows indexed by the first coordinate and columns by the second:
+
+  ```
+            0   1
+       0    *   .
+       1    .   *
+  ```
+
+  *Case 2: $\mathbb{Z}/2 \times \mathbb{Z}/4$, written additively.* There are eight subgroups (all are listed in [[grp.products.eg-subgroups-of-c2-times-c4]] below). Six are rectangles $A \times B$, with $A$ one of the two subgroups $0$, $\mathbb{Z}/2$ of $\mathbb{Z}/2$ and $B$ one of the three subgroups $0$, $\lbrace 0, 2 \rbrace$, $\mathbb{Z}/4$ of $\mathbb{Z}/4$. The other two are $W = \langle (1, 2) \rangle = \lbrace (0,0), (1,2) \rbrace$ and $U = \langle (1, 1) \rangle = \lbrace (0,0), (1,1), (0,2), (1,3) \rbrace$:
+
+  ```
+     W:     0   1   2   3              U:     0   1   2   3
+       0    *   .   .   .                0    *   .   *   .
+       1    .   .   *   .                1    .   *   .   *
+  ```
+
+  **Prompt.** For each subgroup $L$ above, read off its projections $A$ (the rows it meets), $B$ (the columns it meets) and its axis parts $A_0$ (the rows in which it meets column $0$) and $B_0$ (the columns in which it meets row $0$). How can the rectangles be recognised from these four sets? For the others, compare the part of $L$ in row $0$ with the part in row $1$: what does $L$ do with the cosets of $B_0$ in $B$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  A rectangle $A \times B$ has $A_0 = A$ and $B_0 = B$. Each of the three non-rectangles has $A_0 \ne A$:
+
+  - $D$: $A = B = \mathbb{Z}/2$, $A_0 = B_0 = 0$.
+  - $W$: $A = \mathbb{Z}/2$, $A_0 = 0$, $B = \lbrace 0, 2 \rbrace$, $B_0 = 0$.
+  - $U$: $A = \mathbb{Z}/2$, $A_0 = 0$, $B = \mathbb{Z}/4$, $B_0 = \lbrace 0, 2 \rbrace$.
+
+  In $U$, row $0$ is the coset $B_0 = \lbrace 0, 2 \rbrace$ and row $1$ is the other coset $\lbrace 1, 3 \rbrace$ of $B_0$ in $B$. So $U$ is made of whole cosets of $A_0 \times B_0$, and it pairs each coset of $A_0$ in $A$ (here each row) with exactly one coset of $B_0$ in $B$: $0 \mapsto \lbrace 0, 2 \rbrace$, $1 \mapsto \lbrace 1, 3 \rbrace$. The same holds for $D$ ($0 \mapsto 0$, $1 \mapsto 1$) and $W$ ($0 \mapsto 0$, $1 \mapsto 2$), where $A_0$ and $B_0$ are trivial and the cosets are single elements. In every case the pairing is a bijection that respects addition: an isomorphism $A/A_0 \to B/B_0$. A rectangle is the case where both quotients are trivial.
+
+  So each subgroup sits inside the rectangle $A \times B$, contains the smaller rectangle $A_0 \times B_0$, and between the two it is the graph of an isomorphism of quotients. Goursat's lemma says this holds for every subgroup of every direct product, and that the data $(A, A_0, B, B_0, \text{isomorphism})$ can be chosen freely.
+
+  </details>
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 130
+  last: 165
+references:
+- grp.products.eg-subgroups-of-c2-times-c4

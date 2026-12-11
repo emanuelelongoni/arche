@@ -1,0 +1,25 @@
+id: x.grp.sylow.normalisers-and-inheritance.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** False.
+
+  Every finite group has a Sylow $p$-subgroup for every prime $p$. If $S \le N$ then $p \nmid [G : N]$ by [[grp.sylow.sylow-of-quotient]] (d), so the only $p$-subgroup of $G/N$ is the trivial one, by Lagrange's theorem, and it is the Sylow $p$-subgroup of $G/N$: $n_p(G/N) = 1$. It is also the image $SN/N = N/N$, so part (a) of the quotient theorem holds in this case too. Witness: $G = S_4$, $N = A_4$, $p = 3$, $S = \langle (1\,2\,3) \rangle \le A_4$; the quotient has order $2$, and its Sylow $3$-subgroup is its trivial subgroup.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 609
+  last: 624
+solves: x.grp.sylow.normalisers-and-inheritance.02
+techniques: []
+references:
+- grp.sylow.generated-by-sylow
+- grp.sylow.sylow-of-quotient
+- grp.sylow.sylow-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off the convention that the trivial subgroup is the Sylow
+    $p$-subgroup of a group of order prime to $p$.
+  related_uses:
+  - The same convention is set out in [[grp.sylow.sylow-subgroup]] and is used in [[grp.sylow.generated-by-sylow]],
+    where a prime not dividing $|G|$ contributes nothing.

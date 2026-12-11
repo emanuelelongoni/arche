@@ -1,0 +1,22 @@
+id: grp.products.centraliser-of-regular-representation
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the centraliser of the translations).** Let $G$ be a group, $L = \lambda(G)$ and $R = \rho(G)$.
+
+  1. The centraliser of $L$ in $\mathrm{Sym}(G)$ is $R$, and the centraliser of $R$ is $L$.
+  2. $L \cap R = \lambda(Z(G)) = \rho(Z(G))$: the translations by central elements. So $L = R$ if and only if $G$ is abelian, and $L \cap R$ is trivial if and only if $Z(G)$ is.
+  3. For every $g \in G$,
+
+  $$\rho(g) = \lambda(g^{-1})\, c_g, \qquad \lambda(g) = \rho(g^{-1})\, c_g, \qquad c_g = \lambda(g)\,\rho(g) .$$
+
+  So $R$ lies in the holomorph inside $\mathrm{Sym}(G)$, with $\rho(g) = \Theta(g^{-1}, c_g)$, and $\Theta^{-1}(R) = \lbrace (g^{-1}, c_g) : g \in G \rbrace$ is the centraliser of $\widehat{G}$ in $\operatorname{Hol}(G)$.
+
+  Part 1 is also part 2 and part 3 of [[grp.permutations.regular-representations-centralise]]. It is proved again here because the holomorph needs it, and because there is a second proof that applies to every transitive group of permutations.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 248
+  last: 260
+references:
+- grp.permutations.regular-representations-centralise

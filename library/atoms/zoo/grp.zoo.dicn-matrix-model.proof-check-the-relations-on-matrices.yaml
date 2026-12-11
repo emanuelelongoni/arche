@@ -1,0 +1,45 @@
+id: grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of existence by matrices.**
+
+  *Idea.* Write down two matrices, verify the three conditions of the definition by multiplying, and count the group they generate by separating diagonal matrices from matrices with zero diagonal.
+
+  For every integer $k$, $A^k = \begin{pmatrix} \zeta^k & 0 \\ 0 & \zeta^{-k} \end{pmatrix}$, which is $I$ exactly when $\zeta^k = 1$, that is, when $2n$ divides $k$. So $|A| = 2n$, and $A^n = -I$ because $\zeta^n = -1$. Next, $B^2 = -I$ and $B^4 = I$, so $|B| = 4$ and $B^{-1} = -B$. Multiplying out,
+
+  $$BA = \begin{pmatrix} 0 & -\zeta^{-1} \\ \zeta & 0 \end{pmatrix} = A^{-1}B, \qquad\text{so}\qquad BAB^{-1} = A^{-1} .$$
+
+  Let $S$ be the set of the matrices $A^k$ and $A^kB = \begin{pmatrix} 0 & -\zeta^k \\ \zeta^{-k} & 0 \end{pmatrix}$ for $0 \le k < 2n$. The $2n$ matrices $A^k$ are distinct because $|A| = 2n$; the $2n$ matrices $A^kB$ are distinct because their lower left entries $\zeta^{-k}$ are; and no $A^k$ equals an $A^lB$, since the first has non-zero diagonal entries and the second has zero diagonal. So $S$ has $4n$ elements. From $BA^k = A^{-k}B$ and $B^2 = A^n$ we get $A^i \cdot A^kB^l = A^{i+k}B^l$, $A^iB \cdot A^k = A^{i-k}B$ and $A^iB \cdot A^kB = A^{i-k+n}$, so $S$ is closed under multiplication. A finite non-empty subset of a group that is closed under multiplication is a subgroup ([[grp.foundations.finite-subgroup-test]]). The test holds in any group, $GL_2(\mathbb{C})$ included; for completeness, here is its proof in this case: for $x \in S$ the positive powers $x, x^2, x^3, \dots$ all lie in the finite set $S$, so $x^r = x^s$ for some $r < s$, hence $x^{s-r} = I$ and $x$ has finite order $t$; then $x^{-1} = x^{t-1}$ if $t \ge 2$, and $x^{-1} = x$ if $t = 1$, and in both cases $x^{-1}$ is a positive power of $x$ and lies in $S$. So $S$ is a subgroup; it contains $A$ and $B$ and every element of it is a product of powers of $A$ and $B$, so $S = \langle A, B \rangle$. It has order $4n$, and $(A, B)$ satisfies the three conditions of the definition. Both generators have determinant $1$, so $S \le SL_2(\mathbb{C})$.
+
+  Finally $B^{-1} = -B = A^nB$ lies in $S$, has order $4$, and $B^{-1}A(B^{-1})^{-1} = B^{-1}AB = B^{-2}(BAB^{-1})B^2 = A^{-1}$ because $B^2 = -I$ commutes with everything; and $\langle A, B^{-1} \rangle = \langle A, B \rangle$. So $(A, B^{-1})$ is a standard pair too. $\blacksquare$
+
+
+  **The two existence proofs compared.** The quotient proof uses the semidirect product and the quotient group, and no numbers beyond integers; it shows where the relation $a^n = b^2$ comes from (two elements of a larger group are identified), and its method applies to other lists of relations: start from a known group that is too large but has the right conjugation relation, and divide by a central subgroup chosen so that the generators keep their orders. The matrix proof needs the complex numbers and a guess, but then every element can be written down and multiplied, and it shows more: the dicyclic groups are subgroups of $SL_2(\mathbb{C})$, in fact of the group of unitary matrices of determinant $1$. What the matrix proof hides is the reason inside the group for there being exactly one involution, namely that every element outside $\langle a \rangle$ squares to $a^n$ (part 1 of [[grp.zoo.dicn-element-orders]]). In the matrix model the same fact has an outside reason: $-I$ is the only matrix of order $2$ in $SL_2(\mathbb{C})$. Indeed, if $M^2 = I$ then $M$ is a root of $x^2 - 1 = (x - 1)(x + 1)$, which has two different roots, so $M$ is diagonalisable with eigenvalues in $\lbrace 1, -1 \rbrace$; their product is $\det M = 1$, so both are $1$ or both are $-1$, and $M = I$ or $M = -I$. The quotient proof generalises to presentations for which no matrix model is known; the matrix proof is the quicker check that a normal form does not collapse.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 291
+  last: 308
+cited_uses:
+- atom: grp.foundations.finite-subgroup-test
+  citation: 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]].
+    Techniques: [[tech.detect-in-a-concrete-model]].'
+- atom: grp.foundations.order-of-element
+  citation: 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]].
+    Techniques: [[tech.detect-in-a-concrete-model]].'
+- atom: tech.detect-in-a-concrete-model
+  citation: 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]].
+    Techniques: [[tech.detect-in-a-concrete-model]].'
+legacy_target: grp.zoo.dicn-matrix-model
+references:
+- grp.foundations.finite-subgroup-test
+- grp.foundations.order-of-element
+- grp.zoo.dicn-element-orders
+- tech.detect-in-a-concrete-model
+annotations:
+  uses_note:
+  - 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]].
+    Techniques: [[tech.detect-in-a-concrete-model]].'
+  packaging:
+  - Direct construction.

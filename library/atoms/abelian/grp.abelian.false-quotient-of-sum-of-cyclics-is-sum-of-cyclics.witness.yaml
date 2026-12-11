@@ -1,0 +1,17 @@
+id: grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  Let $\Sigma = \bigoplus_{n \ge 1} \mathbb{Z}$ with basis $\lbrace e_n \rbrace$ and let $f : \Sigma \to \mathbb{Q}$ be the homomorphism with $f(e_n) = 1/n!$ ([[grp.abelian.free-abelian-universal-property]]). It is surjective: a rational $a/b$ with $b \ge 1$ equals $a(b-1)!/b! = f(a(b-1)!\,e_b)$. So $\mathbb{Q} \cong \Sigma/\ker f$ ([[grp.homs.first-isomorphism]]) is a quotient of a free abelian group, and $\mathbb{Q}$ is not a direct sum of cyclic groups.
+
+  *Where the tempting argument fails.* The quotient of $\bigoplus_n H_n$ by a subgroup $K$ is the direct sum of the quotients $H_n/(K \cap H_n)$ only if $K$ is the direct sum of the subgroups $K \cap H_n$. Here $K = \ker f$ contains $e_n - (n+1)e_{n+1}$ for every $n$, so $K \ne 0$; but $K \cap \langle e_n \rangle = 0$ for every $n$, because $f(ce_n) = c/n!$ is $0$ only for $c = 0$. A subgroup of a direct sum need not be the sum of its intersections with the summands ([[grp.abelian.false-subgroup-is-product-of-intersections]]).
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 488
+  last: 496
+refutes: grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics
+references:
+- grp.abelian.false-subgroup-is-product-of-intersections
+- grp.abelian.free-abelian-universal-property
+- grp.homs.first-isomorphism

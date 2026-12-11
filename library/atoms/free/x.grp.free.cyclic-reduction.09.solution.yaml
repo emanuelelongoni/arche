@@ -1,0 +1,24 @@
+id: x.grp.free.cyclic-reduction.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Step (5) concludes $c' = c$ from "$c'$ is conjugate to $c$". That is the statement being proved, used on $c$ and $c'$; and it is false, since $ab$ and its rotation $ba$ are different. Steps (1) to (4) are correct, and with (5) removed they are the induction step of Proof A of [[grp.free.conjugacy-in-free-groups]]: the right conclusion is that $c$ is a rotation of a rotation of ... of $d$, hence a rotation of $d$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 720
+  last: 743
+solves: x.grp.free.cyclic-reduction.09
+techniques: []
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what has been proved; step (5) assumes the conclusion.
+  related_uses:
+  - '[[grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator]], where the same steps are carried
+    out correctly; choosing a counterexample of least size, as here, is [[tech.choose-an-extremal-object]].'

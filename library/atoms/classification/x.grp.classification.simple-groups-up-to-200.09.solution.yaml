@@ -1,0 +1,42 @@
+id: x.grp.classification.simple-groups-up-to-200.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $|G| = 60$ with $n_5 > 1$. The values allowed for $n_5$ are $1$ and $6$, so $n_5 = 6$, and $G$ has $6 \cdot 4 = 24$ elements of order $5$. Suppose $N$ is a normal subgroup with $\lbrace e \rbrace \ne N \ne G$.
+
+  *Case 1: $5$ divides $|N|$.* Then $N$ has a subgroup of order $5$ ([[grp.actions.cauchy]]), which is a Sylow $5$-subgroup $P$ of $G$. Every conjugate $g P g^{-1}$ lies in $g N g^{-1} = N$, and the six Sylow $5$-subgroups are conjugate, so all of them, and all $24$ elements of order $5$, lie in $N$. So $|N| \ge 25$, and $|N|$ divides $60$ and is less than $60$: $|N| = 30$. By [[grp.classification.order-30]] the group $N$ has a cyclic subgroup $K$ of order $15$, and by part 2 of [[grp.classification.twice-odd-index-two]] $K$ is the set of elements of odd order of $N$. Then $K$ contains all $24$ elements of order $5$, but $|K| = 15$. This is impossible.
+
+  *Case 2: $5$ does not divide $|N|$.* Then $|N| \in \lbrace 2, 3, 4, 6, 12 \rbrace$. If $|N| = 12$, then $N$ has a normal Sylow subgroup $M$ of order $3$ or $4$ ([[grp.classification.order-12-normal-sylow]]); it is the only subgroup of its order in $N$, so it is characteristic in $N$ and normal in $G$ ([[grp.homs.characteristic-subgroup]]). Replacing $N$ by $M$, we may assume $|N| \in \lbrace 2, 3, 4, 6 \rbrace$. Then $G/N$ has order $30$, $20$, $15$ or $10$, and in each case it has a normal subgroup of order $5$: orders $20$, $15$ and $10$ are forced at $5$ (the divisors of $4$, $3$ and $2$ that are $1$ modulo $5$ are only $1$), and a group of order $30$ has a normal cyclic subgroup of order $15$ whose one subgroup of order $5$ is characteristic in it, hence normal ([[grp.classification.order-30]]). The preimage $Q$ of that subgroup is normal in $G$ ([[grp.homs.correspondence]]), of order $5|N|$, which is $10$, $15$, $20$ or $30$. So $Q$ is a normal subgroup of order divisible by $5$, other than $\lbrace e \rbrace$ and $G$, and Case 1 applied to $Q$ gives a contradiction.
+
+  So $G$ has no such $N$ and is simple. This gives another proof that $A_5$, which has six Sylow $5$-subgroups, is simple.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 552
+  last: 573
+solves: x.grp.classification.simple-groups-up-to-200.09
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.actions.cauchy
+- grp.classification.order-12-normal-sylow
+- grp.classification.order-30
+- grp.classification.twice-odd-index-two
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.sylow.order-60-several-sylow-5
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+- x.grp.classification.simple-groups-up-to-200.08
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The Sylow cluster plans the same statement as [[grp.sylow.order-60-several-sylow-5]]. Lifting a normal
+    Sylow subgroup from a quotient is also the second case of [[x.grp.classification.simple-groups-up-to-200.08]];
+    passing through a characteristic subgroup gives the normal Sylow subgroups of [[grp.classification.order-30]].

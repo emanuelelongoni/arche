@@ -1,0 +1,39 @@
+id: grp.linear.triangular-group-solvable.proof-diagonal-commutators-and-levels
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $B_n(F)$ is solvable.**
+
+  *Idea.* The levels give the derived series of $U_n(F)$ at once, since each derived subgroup doubles the level. For $B_n(F)$, a commutator of a diagonal matrix with $E_{ij}(c)$ is $E_{ij}$ of a multiple of $c$, and the multiple can be made non-zero once $F$ has an element other than $0$ and $1$.
+
+  *1.* By induction on $d$. $U_n(F)^{(0)} = U_n(F) = U_{n,1}$. If $U_n(F)^{(d)} = U_{n,2^d}$, then $U_n(F)^{(d+1)} = [U_{n,2^d}, U_{n,2^d}] = U_{n,2^{d+1}}$ by statement 1 of [[grp.linear.unitriangular-group]]. So $U_n(F)^{(d)} = \lbrace I \rbrace$ exactly when $2^d \ge n$, because $U_{n,k} \ne \lbrace I \rbrace$ for $k < n$ (it contains $E_{1n}(1)$).
+
+  *2.* By [[grp.linear.unitriangular-normal-in-triangular]], $B_n(F)/U_n(F) \cong (F^\ast)^n$, which is abelian. In the abelian quotient every commutator is trivial, so every commutator of $B_n(F)$ lies in $U_n(F)$, and $B_n(F)' \le U_n(F)$. Then by induction $B_n(F)^{(d+1)} \le U_n(F)^{(d)}$ for all $d$ (each step takes derived subgroups of both sides, and $H \le K$ gives $H' \le K'$), so $B_n(F)^{(d+1)} = \lbrace I \rbrace$ for the least $d$ with $2^d \ge n$.
+
+  *3.* Let $F$ have an element $\lambda \notin \lbrace 0, 1 \rbrace$. Let $i < j$, $c \in F$, and let $t$ be the diagonal matrix with $\lambda$ in place $i$ and $1$ elsewhere. Multiplying on the left by $t$ multiplies row $i$ by $\lambda$, and multiplying on the right by $t^{-1}$ multiplies column $i$ by $\lambda^{-1}$. The matrix $e_{ij}$ has its only non-zero entry in row $i$ and column $j \ne i$, so $t e_{ij} t^{-1} = \lambda e_{ij}$, and $t E_{ij}(c) t^{-1} = I + \lambda c\, e_{ij} = E_{ij}(\lambda c)$. So
+
+  $$[t, E_{ij}(c)] = t E_{ij}(c) t^{-1} E_{ij}(c)^{-1} = E_{ij}(\lambda c)\, E_{ij}(-c) = E_{ij}\bigl((\lambda - 1)c\bigr) ,$$
+
+  using $E_{ij}(a) E_{ij}(b) = E_{ij}(a + b)$ (multiply out; $e_{ij}^2 = 0$ for $i \ne j$). Since $\lambda - 1 \ne 0$, as $c$ runs over $F$ so does $(\lambda - 1)c$. So every $E_{ij}(c)$ with $i < j$ lies in $B_n(F)'$, and these generate $U_n(F)$ by part 3 of [[grp.linear.superdiagonal-filtration]] with $k = 1$. With part 2, $B_n(F)' = U_n(F)$, so $B_n(F)^{(d+1)} = U_n(F)^{(d)}$ for every $d$. If $n \ge 2$, or $n = 1$ and $F^\ast \ne \lbrace 1 \rbrace$ (true here, since $\lambda \in F^\ast$), the group $B_n(F)$ is not trivial, and its derived length is $1$ plus that of $U_n(F)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 479
+  last: 496
+cited_uses:
+- atom: grp.linear.superdiagonal-filtration
+  citation: '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
+- atom: grp.linear.unitriangular-group
+  citation: '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
+- atom: grp.linear.unitriangular-normal-in-triangular
+  citation: '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
+legacy_target: grp.linear.triangular-group-solvable
+references:
+- grp.linear.superdiagonal-filtration
+- grp.linear.unitriangular-group
+- grp.linear.unitriangular-normal-in-triangular
+annotations:
+  uses_note:
+  - '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
+  packaging:
+  - Direct, with an induction on $d$.

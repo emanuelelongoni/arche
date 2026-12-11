@@ -1,0 +1,26 @@
+id: x.grp.products.semidirect-isomorphism-criterion.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Step 3.** *There is $g \in G'$ with $g\, \theta(\widehat{H})\, g^{-1} = \widehat{H}$.* Reason: $|G'| = |N| \cdot p$ and $p$ does not divide $|N|$, so the subgroups of order $p$ of $G'$ are its Sylow $p$-subgroups. Both $\theta(\widehat{H})$ and $\widehat{H}$ have order $p$. Any two Sylow $p$-subgroups of a finite group are conjugate ([[grp.sylow.conjugacy]]).
+
+  Step 4 needs exactly this $g$, and nothing weaker will do: that $\theta(\widehat{H})$ and $\widehat{H}$ are isomorphic, or that both are complements of $\widehat{N}$, does not give an element conjugating one to the other.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 947
+  last: 968
+solves: x.grp.products.semidirect-isomorphism-criterion.16
+techniques: []
+references:
+- grp.classification.order-p-squared-q-scheme
+- grp.products.semidirect-isomorphism-converse
+- grp.solvable.schur-zassenhaus-conjugacy
+- grp.sylow.conjugacy
+annotations:
+  technique_note:
+  - None from the registry. The step quotes the conjugacy of Sylow subgroups.
+  related_uses:
+  - This is the proof of [[grp.products.semidirect-isomorphism-converse]] in the case $|H| = p$; the same
+    step with a general complement is what [[grp.solvable.schur-zassenhaus-conjugacy]] supplies; it is
+    used in this form in [[grp.classification.order-p-squared-q-scheme]].

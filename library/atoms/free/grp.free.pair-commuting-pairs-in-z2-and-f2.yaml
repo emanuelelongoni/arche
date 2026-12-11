@@ -1,0 +1,32 @@
+id: grp.free.pair-commuting-pairs-in-z2-and-f2
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Commuting pairs in $\mathbb{Z} \times \mathbb{Z}$ and in $F(a, b)$.**
+
+  *Case 1: $\mathbb{Z} \times \mathbb{Z}$, written additively.* Every two elements commute. Take $(2, 0)$ and $(0, 3)$. Are they multiples of one element $(x, y)$? If $(2, 0) = k(x, y)$ and $(0, 3) = m(x, y)$ with integers $k, m$, then $k \ne 0$ and $ky = 0$, so $y = 0$; and $m \ne 0$ and $mx = 0$, so $x = 0$. Then $(0, 3) = m(0, 0) = (0, 0)$, which is false. So these two commute, and they are not multiples of any one element.
+
+  *Case 2: $F(a, b)$.* Look for pairs of elements that commute.
+
+  - $a^2$ and $a^3$ commute: both products are $a^5$. Both are powers of $a$.
+  - $abab$ and $ab$ commute: $abab \cdot ab = ababab = ab \cdot abab$, with no cancellation in either product. Both are powers of $ab$: $abab = (ab)^2$.
+  - $b a^2 b^{-1}$ and $b a^{-5} b^{-1}$ commute: in both orders the inner $b^{-1} b$ cancels and the $a$'s combine, giving $b a^{-3} b^{-1}$. Both are powers of $b a b^{-1}$: $(b a b^{-1})^n = b a^n b^{-1}$ because the inner $b^{-1} b$ cancel, so $b a^2 b^{-1} = (b a b^{-1})^2$ and $b a^{-5} b^{-1} = (b a b^{-1})^{-5}$.
+  - $a$ and $b$ do not commute: $ab$ and $ba$ are different reduced words.
+
+  **Prompt.** In each commuting pair found in $F(a, b)$, is there one element of which both are powers? Try to find a commuting pair in $F(a, b)$ for which there is none. What would you have to understand about an element $g$ of $F(a, b)$ to describe all the elements that commute with it?
+
+  <details>
+  <summary>What the two cases share, and where they differ</summary>
+
+  In every commuting pair in $F(a, b)$ above, both elements are powers of one element: $a$, $ab$, $b a b^{-1}$. In $\mathbb{Z} \times \mathbb{Z}$ that fails for $(2, 0)$ and $(0, 3)$. The theorem [[grp.free.commuting-elements]] says no counterexample exists in a free group: two elements commute exactly when they are powers of one element.
+
+  The third pair shows what must be understood. The word $b a^2 b^{-1}$ is not itself a repeated block, but conjugating by $b^{-1}$ strips the outer letters and leaves $a^2$, which is. The part that conjugation cannot strip, the *cyclic reduction*, carries the information: its powers do not cancel, its conjugates are its rotations, and a word commuting with it must, after the same conjugation, read like a piece of the infinite repetition of it. The lesson makes each of these precise.
+
+  </details>
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 100
+  last: 122
+references:
+- grp.free.commuting-elements

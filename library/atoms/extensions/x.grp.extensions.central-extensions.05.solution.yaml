@@ -1,0 +1,35 @@
+id: x.grp.extensions.central-extensions.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Two classes. The split one has middle group $C_6 \times C_4 \cong C_{12} \times C_2$; the other has middle group $C_{24}$.
+
+  By [[grp.extensions.central-extensions-of-cyclic]], the classes correspond to $C_6 / 4C_6$. Writing $C_6 = \lbrace 0, 1, \ldots, 5 \rbrace$, the multiples of $4$ are $0, 4, 2$, so $4C_6 = \lbrace 0, 2, 4 \rbrace$ has index $2$: two classes, represented by $a_u = 0$ and $a_u = 1$.
+
+  For $a_u = 0$ the extension splits and $G \cong C_6 \times C_4$ ([[grp.extensions.split-central-is-direct]]). Since $C_6 \cong C_2 \times C_3$ and $C_3 \times C_4 \cong C_{12}$ ([[grp.products.crt]]), this is $C_{12} \times C_2$. It is not cyclic: every element has order dividing $\operatorname{lcm}(6, 4) = 12$.
+
+  For $a_u = 1$, a lift $u$ of a generator $t$ has $u^4 = \iota(1)$, of order $6$. If $u^k = e$ then $t^k = e$, so $4 \mid k$, and $u^k = \iota(1)^{k/4} = \iota(k/4)$ is $e$ exactly when $6 \mid k/4$. So $u$ has order $24 = |G|$, and $G \cong C_{24}$. Item 3 of the theorem gives the same answer by another route: $G \cong \mathbb{Z}^2 / \langle (6, 0), (-1, 4) \rangle$, and integer row and column operations reduce the relation matrix with rows $(6, 0)$ and $(-1, 4)$ to the diagonal matrix with entries $1$ and $24$ (add $6$ times the second row to the first to get $(0, 24)$, then clear the $4$ in the second row by a column operation), so $G \cong \mathbb{Z}/24$.
+
+  The two middle groups are not isomorphic, so the classes are told apart by their groups as well.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 533
+  last: 554
+solves: x.grp.extensions.central-extensions.05
+techniques:
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.diagonalise-the-relation-matrix]].'
+references:
+- grp.abelian.smith-normal-form
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.eg-cyclic-by-cyclic
+- grp.extensions.split-central-is-direct
+- grp.products.crt
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - '[[tech.diagonalise-the-relation-matrix]].'
+  related_uses:
+  - The same relation matrix computation identifies every abelian group given by generators and relations
+    ([[grp.abelian.smith-normal-form]]). The count $\gcd(6, 4) = 2$ is [[grp.extensions.eg-cyclic-by-cyclic]].

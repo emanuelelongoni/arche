@@ -1,0 +1,18 @@
+id: grp.free.free-groups-torsion-free
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (free groups are torsion-free; lengths of powers).** Let $g \in F$ with $g \ne e$, and let $c$ be its cyclic reduction and $u$ its conjugating part, so that $g = u c u^{-1}$ reduced as written and $c \ne \epsilon$. For every integer $n \ne 0$,
+
+  $$g^n = u\, c^n\, u^{-1} \quad \text{reduced as written}, \qquad \ell(g^n) = 2\ell(u) + |n|\, \ell(c) \ \ge\ |n|,$$
+
+  where for $n \ge 1$ the word $c^n$ is the concatenation of $n$ copies of $c$, and for $n \le -1$ it is the concatenation of $|n|$ copies of $c^{-1}$. The word $c^n$ is cyclically reduced, so it is the cyclic reduction of $g^n$. Consequently $g^n \ne e$ for every $n \ne 0$: no element of a free group other than $e$ has finite order ([[grp.foundations.order-of-element]]).
+
+  The same holds for any group that is free on some set, since an isomorphism preserves orders.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 146
+  last: 154
+references:
+- grp.foundations.order-of-element

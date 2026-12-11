@@ -1,0 +1,18 @@
+id: grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = D_4$, $M = \langle r^2, s \rangle = \lbrace e, r^2, s, r^2 s \rbrace$, $A = \langle r^2 \rangle$, $B = \langle s \rangle$. Here $M$ is normal in $D_4$ (index $2$), $M = A \times B$ is a Klein four-group, and $A = Z(D_4)$ is normal in $D_4$. But $A$ is not a direct factor of $D_4$: every normal subgroup of $D_4$ other than $1$ contains $r^2$ (a non-trivial normal subgroup of a $2$-group contains an element of the centre other than $e$, and the centre is $\langle r^2 \rangle$), so no normal subgroup $K \ne 1$ has $A \cap K = 1$, and $D_4$ is indecomposable (part 2 of [[grp.series.indecomposability-criteria]]).
+
+  *Least order.* $M$ is the product of two subgroups other than $1$, so $|M| \ge 4$; and $M \ne G$, as otherwise the statement is true. (Without the condition $B \ne 1$ the statement would say that every normal subgroup is a direct factor, which fails already in $C_4$.) So $|G| \ge 8$, and $D_4$ has the least possible order. An abelian witness of order $8$: in $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$ take $M = \langle a^2 \rangle \times \langle b \rangle$ and $A = \langle a^2 \rangle$. A complement $K$ of $A$ would have order $4$ and no element of order $4$ (its square would be $a^2$), so $K = M$, which contains $a^2$.
+
+  *The failing step.* The proof for a direct factor $H$ of $G = H \times K$ builds the complement of $A$ as $BK$; it uses $K$. When $M$ is only normal there is no $K$ to multiply $B$ by, and the candidate $B$ itself need not be normal in $G$: here $\langle s \rangle$ is not normal in $D_4$ ([[grp.zoo.false-normal-in-normal-is-normal]]).
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 407
+  last: 417
+refutes: grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor
+references:
+- grp.series.indecomposability-criteria
+- grp.zoo.false-normal-in-normal-is-normal

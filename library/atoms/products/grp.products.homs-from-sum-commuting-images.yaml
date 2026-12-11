@@ -1,0 +1,22 @@
+id: grp.products.homs-from-sum-commuting-images
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (maps out of a direct sum).** Let $K$ be a group and $\varphi_i : G_i \to K$ a homomorphism for each $i \in I$. A product over the empty set means $e$.
+
+  1. If $\varphi : \bigoplus_{i} G_i \to K$ is a homomorphism with $\varphi \circ \iota_i = \varphi_i$ for every $i$, then for $i \neq j$ every element of $\varphi_i(G_i)$ commutes with every element of $\varphi_j(G_j)$, and
+
+  $$\varphi(f) = \prod_{i \in \operatorname{supp} f} \varphi_i(f(i)) ,$$
+
+  the finite product being the same in every order.
+  2. Conversely, if the images $\varphi_i(G_i)$ and $\varphi_j(G_j)$ commute elementwise whenever $i \neq j$, then the displayed formula defines a homomorphism $\varphi : \bigoplus_i G_i \to K$ with $\varphi \circ \iota_i = \varphi_i$ for every $i$, and it is the only such homomorphism.
+
+  For $I = \lbrace 1, 2 \rbrace$ this is [[grp.products.homs-out-of-product]]. The condition on images cannot be dropped: [[grp.products.false-sum-is-coproduct-of-groups]].
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 180
+  last: 191
+references:
+- grp.products.false-sum-is-coproduct-of-groups
+- grp.products.homs-out-of-product

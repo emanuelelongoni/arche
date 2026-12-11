@@ -1,0 +1,20 @@
+id: grp.actions.fixed-points
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition (fixed points).** Let $G$ act on $X$, let $g \in G$ and $x \in X$. The element $g$ *fixes* $x$ if $g \cdot x = x$, and *moves* $x$ otherwise. The set of points fixed by $g$ is
+
+  $$\mathrm{Fix}(g) = \lbrace x \in X : g \cdot x = x \rbrace .$$
+
+  A point fixed by every element of $G$ is a *fixed point of the action*, and the set of these is
+
+  $$X^G = \lbrace x \in X : g \cdot x = x \text{ for every } g \in G \rbrace = \bigcap_{g \in G} \mathrm{Fix}(g) .$$
+
+  The words point the two ways one can read the condition $g \cdot x = x$: for one element $g$, collect the points ($\mathrm{Fix}(g)$, a subset of $X$); for one point $x$, collect the elements (the stabiliser $G_x$, a subgroup of $G$, defined in [[grp.actions.stabiliser]]). So $x \in X^G$ exactly when $G_x = G$, and $g$ lies in the kernel exactly when $\mathrm{Fix}(g) = X$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 134
+  last: 144
+references:
+- grp.actions.stabiliser

@@ -1,0 +1,45 @@
+id: x.grp.linear.order-of-gl.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $\begin{pmatrix} 1 & \ast \\ 0 & A \end{pmatrix}$ with $A \in GL_2(\mathbb{F}_3)$; order $432$. (b) $\begin{pmatrix} c & \ast \\ 0 & A \end{pmatrix}$ with $c \in \mathbb{F}_3^\ast$, $A \in GL_2(\mathbb{F}_3)$; order $864$. (c) $\begin{pmatrix} A & \ast \\ 0 & c \end{pmatrix}$ with $A \in GL_2(\mathbb{F}_3)$, $c \in \mathbb{F}_3^\ast$; order $864$. Here $\ast$ is an arbitrary row of length $2$ in (a) and (b) and an arbitrary column of length $2$ in (c), and $0$ is a block of zeros.
+
+  (a) $g e_1 = e_1$ says the first column of $g$ is $e_1$. The rest of the first row is free ($3^2 = 9$ choices) and the lower right $2 \times 2$ block $A$ must be invertible, since $\det g = \det A$ by expansion along the first column. So the order is $9 \cdot 48 = 432$, using $|GL_2(\mathbb{F}_3)| = 48$. Check: $11232 / 432 = 26 = 27 - 1$, the number of non-zero vectors, which form one orbit.
+
+  (b) $g \langle e_1 \rangle = \langle e_1 \rangle$ says $g e_1 = c e_1$ with $c \ne 0$: the first column is $c e_1$. Now $\det g = c \det A$, so the order is $2 \cdot 9 \cdot 48 = 864$. Check: $11232 / 864 = 13$, the number of lines.
+
+  (c) $g$ fixes $\langle e_1, e_2 \rangle$ exactly when its first two columns have third entry $0$, as in [[grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser]]. The determinant is $c \det A$, the last column's top two entries are free, so the order is $48 \cdot 9 \cdot 2 = 864$. Check: $11232/864 = 13$ planes.
+
+  In each case the action is transitive by [[grp.linear.regular-action-on-bases]], so [[grp.actions.orbit-stabiliser-finite-count]] predicts the order from the count, and the two agree.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 467
+  last: 488
+solves: x.grp.linear.order-of-gl.02
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in
+    the checks, run backwards: the order of the group divided by the order of a stabiliser is the size
+    of the orbit).'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in
+    the checks, run backwards: the order of the group divided by the order of a stabiliser is the size
+    of the orbit).'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
+- grp.linear.parabolic-subgroups
+- grp.linear.regular-action-on-bases
+- grp.linear.stabilisers-on-the-line
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks,
+    run backwards: the order of the group divided by the order of a stabiliser is the size of the orbit).'
+  related_uses:
+  - The stabiliser of the line $\langle e_1 \rangle$ in $GL_2$ is $B_2$, the case $n = 2$ of (b) (the
+    stabilisers of the other lines are its conjugates), and it reappears as the point stabiliser of the
+    projective line in [[grp.linear.stabilisers-on-the-line]]. Stabilisers of subspaces are the parabolic
+    subgroups of [[grp.linear.parabolic-subgroups]].

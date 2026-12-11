@@ -1,0 +1,25 @@
+id: x.grp.sylow.existence.09
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 9.** Let $|G| = p^n m$ with $p \nmid m$, let $P \le G$ have order $p^n$, and let $H \le G$ have order $p^a b$ with $p \nmid b$. Put the lines below in order to prove that $|H \cap gPg^{-1}| = p^a$ for some $g \in G$. Two lines do not belong.
+
+  - **A.** The second factor of this product is the order of a subgroup of $gPg^{-1}$, a group of order $p^n$, so it is a power of $p$.
+  - **B.** Let $H$ act on the set $X$ of left cosets of $P$ in $G$ by $h \cdot xP = hxP$.
+  - **C.** Since $P$ is normal in $G$, $gPg^{-1} = P$, so $H \cap P$ already has order $p^a$.
+  - **D.** The stabiliser of $gP$ in $H$ is the set of $h \in H$ with $g^{-1} h g \in P$, that is, $H \cap gPg^{-1}$.
+  - **E.** Since $p \nmid |O|$, that power of $p$ is the whole power of $p$ in $|H|$, which is $p^a$.
+  - **F.** The orbits of $H$ partition $X$ and their sizes add up to $m$, so not all of them are divisible by $p$; let $O$ be an orbit with $p \nmid |O|$, and choose $gP$ in $O$.
+  - **G.** Since $H$ is a $p$-group, the orbit $O$ consists of $gP$ alone.
+  - **H.** By the orbit–stabiliser theorem applied to $gP$, $|H| = |O| \cdot |H \cap gPg^{-1}|$.
+  - **I.** This set $X$ has $[G : P] = m$ elements, and $p \nmid m$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 612
+  last: 639
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

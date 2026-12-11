@@ -1,0 +1,50 @@
+id: grp.abelian.product-of-all-elements-sharp.proof-coordinates-in-cyclic-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B: compute the product coordinate by coordinate.**
+
+  *Idea.* Write $G$ as a product of cyclic groups. In each coordinate the exponents $0, 1, \dots, n - 1$ each occur equally often, so the product of all elements has an exponent that can be written down, and it is a matter of arithmetic when that exponent kills the coordinate.
+
+  By part 2 of [[grp.abelian.p-group-product-of-cyclics]], $G$ is the internal direct product of cyclic subgroups $\langle z_1 \rangle, \dots, \langle z_r \rangle$ of orders $n_1, \dots, n_r > 1$ (with $r = 0$ if $G$ is trivial, when $P = e$ and case 1 holds). Every element of $G$ is $z_1^{a_1} \cdots z_r^{a_r}$ for exactly one choice of exponents with $0 \le a_i < n_i$. Fix $i$. Each value of $a_i$ occurs in $|G| / n_i$ elements, one for each choice of the other exponents. So, collecting the powers of $z_i$ in the product of all the elements,
+
+  $$P = z_1^{S_1} \cdots z_r^{S_r}, \qquad S_i = \frac{|G|}{n_i} \bigl( 0 + 1 + \cdots + (n_i - 1) \bigr) = \frac{|G|}{n_i} \cdot \frac{n_i (n_i - 1)}{2} = \frac{|G| (n_i - 1)}{2} .$$
+
+  Write $M_i = |G| / n_i$, the product of the $n_j$ with $j \ne i$.
+
+  *If $n_i$ is odd*, then $(n_i - 1)/2$ is an integer, so $S_i$ is a multiple of $|G|$, hence of $n_i$, and $z_i^{S_i} = e$.
+
+  *If $n_i$ is even and $M_i$ is even*, then $S_i = n_i \cdot (M_i / 2) \cdot (n_i - 1)$ is a multiple of $n_i$, and $z_i^{S_i} = e$.
+
+  *If $n_i$ is even and $M_i$ is odd*, then $S_i = (n_i / 2) \cdot M_i (n_i - 1)$, and $M_i (n_i - 1)$ is odd, say $2c + 1$. So $z_i^{S_i} = (z_i^{n_i})^c \cdot z_i^{n_i / 2} = z_i^{n_i/2}$, the element of order $2$ of $\langle z_i \rangle$.
+
+  Now $M_i$ is odd exactly when every $n_j$ with $j \ne i$ is odd. Let $k$ be the number of indices $i$ with $n_i$ even. By [[grp.abelian.size-of-killed-subgroup]], $|G[2]| = \prod_i \gcd(2, n_i) = 2^k$, so $G$ has $2^k - 1$ elements of order $2$.
+
+  - $k = 0$: every $z_i^{S_i} = e$, so $P = e$, and $G$ has no element of order $2$.
+  - $k = 1$, say $n_1$ even: $M_1$ is odd, so $z_1^{S_1} = z_1^{n_1/2}$, and the other factors are $e$. So $P = z_1^{n_1/2}$, which has order $2$, and it is the only element of order $2$ since $2^1 - 1 = 1$.
+  - $k \ge 2$: for every $i$ with $n_i$ even, some other $n_j$ is even, so $M_i$ is even and $z_i^{S_i} = e$. So $P = e$, and $G$ has $2^k - 1 \ge 3$ elements of order $2$.
+
+  The three cases of the statement are the cases $k = 0$, $k = 1$, $k \ge 2$, since they are told apart by the number $2^k - 1$ of elements of order $2$. $\blacksquare$
+
+
+
+  *Comparing the proofs.* The two ideas differ. Proof A uses no structure theory: it needs only that $G[2]$ is a subgroup, and two pairings, by $x \mapsto x^{-1}$ on $G$ and by $x \mapsto sx$ on $G[2]$. It shows more than it set out to: the argument for the parity of $m$ proves that a finite group in which every element has square $e$, and which has more than two elements, has order divisible by $4$. Proof B rests on the existence of a decomposition into cyclic groups, which is the hard half of the structure theorem, and in return it locates the product: it is $z_i^{n_i/2}$ for the one factor of even order. Proof B also explains the three cases in the terms of lesson 06: the product is not $e$ exactly when the $2$-primary component of $G$ is cyclic and not trivial. The computation of Proof B gives other sums and products as well; for example, the sum of all the classes modulo $n$ is the class of $n(n-1)/2$, which is $0$ for odd $n$ and $n/2$ for even $n$. Proof A is the one that survives in other settings: the same translation argument shows that the sum of all the vectors of a finite vector space over the field with two elements is $0$ as soon as the space has more than two vectors.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 180
+  last: 210
+cited_uses:
+- atom: grp.abelian.p-group-product-of-cyclics
+  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.abelian.size-of-killed-subgroup]].'
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.abelian.size-of-killed-subgroup]].'
+legacy_target: grp.abelian.product-of-all-elements-sharp
+references:
+- grp.abelian.p-group-product-of-cyclics
+- grp.abelian.size-of-killed-subgroup
+annotations:
+  uses_note:
+  - '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.abelian.size-of-killed-subgroup]].'
+  packaging:
+  - Direct computation, by cases on the parity of $n_i$ and of $M_i$.

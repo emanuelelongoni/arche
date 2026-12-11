@@ -1,0 +1,16 @@
+id: grp.permutations.false-any-transposition-with-an-n-cycle.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,3)$ and $(1\,2\,3\,4)$ generate a group of order $8$ in $S_4$ ([[grp.permutations.eg-generators-square]]). For $n = 2$ and $n = 3$, every transposition with every $n$-cycle generates $S_n$, by the prime case of [[grp.permutations.transposition-and-n-cycle]], so $n = 4$ is the smallest case.
+
+  *Where the argument fails.* A relabelling $f$ that turns the $n$-cycle into $(1\,2\,\cdots\,n)$ is forced up to a rotation, and it keeps the number of steps from $a$ to $b$ along the cycle. In $(1\,2\,3\,4)$ the points $1$ and $3$ are two steps apart, and no relabelling makes them neighbours while keeping the cycle. Only when that number of steps is coprime to $n$ can one pass to a power of the cycle in which they are neighbours.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 412
+  last: 420
+refutes: grp.permutations.false-any-transposition-with-an-n-cycle
+references:
+- grp.permutations.eg-generators-square
+- grp.permutations.transposition-and-n-cycle

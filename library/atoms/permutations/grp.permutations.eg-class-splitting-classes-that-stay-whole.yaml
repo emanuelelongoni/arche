@@ -1,0 +1,15 @@
+id: grp.permutations.eg-class-splitting-classes-that-stay-whole
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (classes that stay whole: $3$-cycles for $n \ge 5$, and a product of two $3$-cycles).** For $n \ge 5$ the type of a $3$-cycle is $3, 1, 1, \dots, 1$, with the part $1$ repeated $n - 3 \ge 2$ times. By [[grp.permutations.class-splitting-in-an]] its class does not split: all $3$-cycles are conjugate in $A_n$, as [[grp.permutations.three-cycles-conjugate-in-an]] found by repairing a conjugator with the transposition of two fixed points. For $n = 3, 4$ the part $1$ occurs at most once and the class splits.
+
+  The permutation $y = (1\,2\,3)(4\,5\,6)$ in $A_6$ has all its cycles of odd length and no fixed point, but the length $3$ is repeated. The odd permutation $w = (1\,4)(2\,5)(3\,6)$ swaps the two cycles entry by entry: relabelling $y$ by $w$ gives $(4\,5\,6)(1\,2\,3) = y$. So $w$ commutes with $y$, and the $40$ elements of type $3, 3$ form one class of $A_6$.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 390
+  last: 394
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.three-cycles-conjugate-in-an

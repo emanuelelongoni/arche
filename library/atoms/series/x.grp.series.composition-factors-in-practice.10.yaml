@@ -1,0 +1,25 @@
+id: x.grp.series.composition-factors-in-practice.10
+kind: problem
+cluster: series
+status: draft
+body: |-
+  **Exercise 10.** Let $A$ and $B$ be finite groups of coprime orders $m$ and $n$. Put seven of the following lines in order to prove that every subgroup $H$ of $A \times B$ is a product $H_A \times H_B$ with $H_A \le A$ and $H_B \le B$. Two lines do not belong.
+
+  - A. Let $H \le A \times B$. Since $\gcd(m, n) = 1$, choose an integer $k$ with $k \equiv 1 \pmod m$ and $k \equiv 0 \pmod n$.
+  - B. Let $(a, b) \in H$.
+  - C. Then $(a, b)^k = (a^k, b^k) = (a, e)$, since $a^m = e$ and $b^n = e$ by Lagrange's theorem.
+  - D. So $(a, e) \in H$; with the roles of the two congruences exchanged, also $(e, b) \in H$.
+  - E. Let $H_A$ be the set of $a \in A$ with $(a, e) \in H$, and $H_B$ the set of $b \in B$ with $(e, b) \in H$; they are subgroups. By the previous line, $H \subseteq H_A \times H_B$.
+  - F. Conversely, for $a \in H_A$ and $b \in H_B$, $(a, b) = (a, e)(e, b)$ lies in $H$.
+  - G. So $H = H_A \times H_B$.
+  - X. Since $H$ is normal in $A \times B$, conjugating by elements $(x, e)$ shows that $H_A$ is normal in $A$.
+  - Y. In the same way every subgroup of $C_2 \times C_2$ is a product of a subgroup of the first factor and one of the second.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 696
+  last: 723
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

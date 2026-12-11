@@ -1,0 +1,36 @@
+id: grp.zoo.zn-is-a-group.proof-transport-from-the-quotient
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B that $\mathbb{Z}/n$ is a group: it is the quotient $\mathbb{Z}/n\mathbb{Z}$ in other clothes.**
+
+  *Idea.* The quotient group $\mathbb{Z}/n\mathbb{Z}$ is already known to be a group. Each of its cosets contains exactly one of $0, \dots, n - 1$, and the operation on $\lbrace 0, \dots, n - 1 \rbrace$ is the coset operation read through that choice.
+
+  The subgroup $n\mathbb{Z}$ of the abelian group $\mathbb{Z}$ is normal, so the cosets $a + n\mathbb{Z}$ form a group under $(a + n\mathbb{Z}) + (b + n\mathbb{Z}) = (a + b) + n\mathbb{Z}$ ([[grp.cosets.quotient-group]]). Two integers lie in the same coset exactly when their difference is in $n\mathbb{Z}$. By division with remainder each integer $a$ lies in the coset of $r_n(a)$, and two of the integers $0, \dots, n - 1$ differ by less than $n$ in absolute value, so they lie in the same coset only if they are equal. Hence
+
+  $$\rho : \lbrace 0, \dots, n - 1 \rbrace \to \mathbb{Z}/n\mathbb{Z}, \qquad \rho(r) = r + n\mathbb{Z},$$
+
+  is a bijection. For $a, b \in \lbrace 0, \dots, n - 1 \rbrace$, the integer $r_n(a + b)$ lies in the coset of $a + b$, so
+
+  $$\rho(r_n(a + b)) = (a + b) + n\mathbb{Z} = \rho(a) + \rho(b).$$
+
+  So the operation $a + b := r_n(a + b)$ is exactly the operation obtained by carrying the group structure of $\mathbb{Z}/n\mathbb{Z}$ back along the bijection $\rho$: the "sum" of $a$ and $b$ is $\rho^{-1}(\rho(a) + \rho(b))$. A set with an operation that a bijection carries onto a group is itself a group, with identity, inverses and associativity carried back along the bijection; commutativity is carried back in the same way, and $\mathbb{Z}/n\mathbb{Z}$ is abelian because $(a + b) + n\mathbb{Z} = (b + a) + n\mathbb{Z}$, a quotient of the abelian group $\mathbb{Z}$. So $\mathbb{Z}/n$ is an abelian group and $\rho$ is an isomorphism. Its identity is $\rho^{-1}(n\mathbb{Z}) = 0$; the inverse of $k$ is $\rho^{-1}(-k + n\mathbb{Z})$, which is $0$ for $k = 0$ and $n - k$ for $1 \le k \le n - 1$, since $-k$ and $n - k$ differ by $n$. Composing the quotient map $\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ with $\rho^{-1}$ gives $\pi$, a surjective homomorphism with kernel $n\mathbb{Z}$, which is part 2; part 3 follows from part 2 as in Step 5 of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 243
+  last: 262
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]], division with remainder.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]], division with remainder.'
+legacy_target: grp.zoo.zn-is-a-group
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]], division with remainder.'
+  packaging:
+  - 'Direct: transport of structure along a bijection.'

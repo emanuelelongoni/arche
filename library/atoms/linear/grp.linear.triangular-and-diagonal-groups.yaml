@@ -1,0 +1,20 @@
+id: grp.linear.triangular-and-diagonal-groups
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition and proposition (the triangular and diagonal groups).** A matrix $A = (a_{ij})$ is *upper triangular* if $a_{ij} = 0$ whenever $i > j$, and *lower triangular* if $a_{ij} = 0$ whenever $i < j$. Define, inside $GL_n(F)$:
+
+  - $B_n(F)$, the invertible upper triangular matrices;
+  - $B_n^-(F)$, the invertible lower triangular matrices;
+  - $U_n(F)$, the upper triangular matrices with every diagonal entry equal to $1$ (the *upper unitriangular* matrices);
+  - $T_n(F)$, the invertible diagonal matrices, written $\mathrm{diag}(t_1, \dots, t_n)$.
+
+  A triangular matrix is invertible exactly when all its diagonal entries are non-zero, because its determinant is the product of its diagonal entries. So $U_n(F) \subseteq SL_n(F)$. Each of the four sets is a subgroup of $GL_n(F)$, and $T_n(F) = B_n(F) \cap B_n^-(F)$, $U_n(F) \le B_n(F)$, $T_n(F) \le B_n(F)$.
+
+  *The flag description.* Put $V_0 = 0$ and $V_j = \langle e_1, \dots, e_j \rangle$ for $1 \le j \le n$. A matrix $A$ is upper triangular exactly when $A V_j \subseteq V_j$ for every $j$, and upper unitriangular exactly when $(A - I) V_j \subseteq V_{j-1}$ for every $j \ge 1$. The chain $V_1 \subset V_2 \subset \dots \subset V_{n-1}$ is the *standard flag*.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 153
+  last: 164
+references: []

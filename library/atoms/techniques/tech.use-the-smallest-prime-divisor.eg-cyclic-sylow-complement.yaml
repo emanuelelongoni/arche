@@ -1,0 +1,22 @@
+id: tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A cyclic Sylow subgroup for the smallest prime.** *Serves* [[grp.extensions.burnside-normal-complement]] and [[grp.extensions.cyclic-sylow-smallest-prime]].
+
+  *Claim.* If the Sylow $p$-subgroups of $G$ are cyclic, $G$ has a normal $p$-complement.
+
+  Let $P$ be a Sylow $p$-subgroup, cyclic of order $p^a$. Since $P$ is abelian, $P \le C_G(P) \le N_G(P)$. Conjugation gives a homomorphism $N_G(P) \to \operatorname{Aut}(P)$ with kernel $C_G(P)$, so $N_G(P)/C_G(P)$ is isomorphic to a subgroup of $\operatorname{Aut}(P)$ ([[grp.homs.n-over-c]]), whose order is $p^{a-1}(p-1)$ ([[grp.homs.aut-of-cyclic]]). Its order also divides $[N_G(P) : P]$, which is prime to $p$ because $P$ is a Sylow subgroup of $N_G(P)$. So $|N_G(P)/C_G(P)|$ divides $p - 1$, and it divides $|G|$; by the move it is $1$. So $P$ lies in the centre of its normaliser, and Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) supplies the normal complement. Only that last step needs the transfer.
+
+  *Instances.* The groups of order $12$ with a cyclic Sylow $2$-subgroup are $C_{12}$ and $\mathrm{Dic}_3$ ([[grp.classification.order-12]]). Each has a normal subgroup of order $3$, the $2$-complement. Three groups of order $20$ with a cyclic Sylow $2$-subgroup are $C_{20}$, $\mathrm{Dic}_5 = \mathbb{Z}/5 \rtimes_{-1} \mathbb{Z}/4$ and $F_{20}$. Each has a normal subgroup of order $5$. In $F_{20}$ the normaliser of a Sylow $2$-subgroup is that subgroup itself, since there are $5$ of them, so $N_G(P) = C_G(P) = P$ as the argument predicts.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 166
+  last: 174
+references:
+- grp.classification.order-12
+- grp.extensions.burnside-normal-complement
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c

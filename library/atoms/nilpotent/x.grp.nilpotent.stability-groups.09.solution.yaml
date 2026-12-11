@@ -1,0 +1,42 @@
+id: x.grp.nilpotent.stability-groups.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  $V$ is a vector space over $\mathbb{F}_p$, its subgroups are its subspaces, and its automorphisms are the invertible linear maps ([[grp.pgroups.elementary-abelian]]).
+
+  (a) Choose a basis adapted to the chain, from the bottom up: a basis of $W_{n-1}$, extended to a basis of $W_{n-2}$, and so on up to $W_0 = V$. Call the result $e_1, \dots, e_m$, so that each $W_i$ is spanned by $e_1, \dots, e_{m_i}$ with $m_i = \dim W_i$. Let $g$ stabilise the chain, and let $e_j$ be a basis vector with $e_j \in W_i$ and $e_j \notin W_{i+1}$, that is $m_{i+1} < j \le m_i$. Then $g e_j - e_j \in W_{i+1} = \langle e_1, \dots, e_{m_{i+1}} \rangle$, and $m_{i+1} < j$. So the $j$-th column of the matrix of $g$ has $1$ on the diagonal and zeros below it, and also zeros in the rows $r$ with $m_{i+1} < r < j$: $g$ is upper unitriangular, and more precisely block upper unitriangular, with identity blocks of sizes $d_{n-1}, \dots, d_0$ along the diagonal (the block of $W_i/W_{i+1}$ is the set of indices $j$ with $m_{i+1} < j \le m_i$) and zeros below them. Conversely, such a block unitriangular matrix sends each $e_j$ with $m_{i+1} < j \le m_i$ to $e_j$ plus a combination of $e_1, \dots, e_{m_{i+1}}$, so $g - 1$ maps $W_i$ into $W_{i+1}$ by linearity, and $g$ stabilises the chain. So in this basis the stability group is the group of block unitriangular matrices, a subgroup of $U_m(\mathbb{F}_p)$. Changing from the standard basis to $e_1, \dots, e_m$ is conjugation in $GL_m(\mathbb{F}_p)$.
+
+  (b) In the block form, the entries above the diagonal blocks are free and all others are fixed. The block of rows belonging to $W_i/W_{i+1}$ and columns belonging to $W_k/W_{k+1}$, with $k < i$, has $d_i d_k$ free entries. So the order is
+
+  $$p^{\sum_{0 \le k < i \le n-1} d_k d_i} .$$
+
+  For a complete flag all $d_i = 1$ and this is $p^{m(m-1)/2}$, the order of $U_m(\mathbb{F}_p)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 703
+  last: 727
+solves: x.grp.nilpotent.stability-groups.09
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.stabilise-a-flag]].'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.stabilise-a-flag]].'
+references:
+- grp.linear.bruhat
+- grp.pgroups.elementary-abelian
+- grp.sylow.sylow-of-gl
+- tech.do-linear-algebra-over-fp
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.stabilise-a-flag]].'
+  related_uses:
+  - 'Choosing a basis adapted to a chain of subspaces is how [[grp.sylow.sylow-of-gl]] identifies the
+    unitriangular group as a Sylow subgroup, and the block unitriangular group is the unipotent radical
+    of the parabolic subgroup behind [[grp.linear.bruhat]]: that parabolic is the full stabiliser of the
+    chain, the block upper triangular matrices with arbitrary invertible diagonal blocks, and the stability
+    group is the kernel of its action on the factors. Exercise 13 shows that every $p$-subgroup of $GL_m(\mathbb{F}_p)$
+    lies in the stability group of some complete flag; it need not be the whole stability group of any
+    chain (a subgroup of order $2$ of $GL_3(\mathbb{F}_2)$ is not, since by (b) those orders are $1$,
+    $4$ and $8$).'

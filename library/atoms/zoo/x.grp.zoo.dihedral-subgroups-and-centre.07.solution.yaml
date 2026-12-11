@@ -1,0 +1,26 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (D). The subgroup $\langle r^d, s r^k \rangle$ contains every $s r^{k + dj}$, so it depends only on $k$ modulo $d$: the $n$ choices of $k$ give only $d$ different subgroups, each counted $n/d$ times. The correct count for each $d$ is $d$, and the total is $\tau(n) + \sigma(n)$. For $n = 6$ the argument gives $4 + 24 = 28$ instead of $16$. The two formulas agree only for $n = 1$.
+
+  Steps (A), (B) and (C) are parts of [[grp.zoo.dn-subgroups.proof-intersect-with-the-rotations]], and (E) is correct arithmetic from (D).
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 561
+  last: 582
+solves: x.grp.zoo.dihedral-subgroups-and-centre.07
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.pgroups.counting-subgroups
+- grp.zoo.dn-subgroup-count
+- grp.zoo.dn-subgroups.proof-intersect-with-the-rotations
+annotations:
+  technique_note:
+  - None from the registry. The flaw is a failure of the distinctness step, found by testing on one value
+    of $n$.
+  related_uses:
+  - '[[grp.zoo.dn-subgroup-count]]; overcounting of the same kind in counting subgroups of order $p$ by
+    their generators, each subgroup having $p - 1$ of them ([[grp.actions.cauchy]]); [[grp.pgroups.counting-subgroups]].'

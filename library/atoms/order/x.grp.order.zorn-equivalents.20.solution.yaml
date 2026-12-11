@@ -1,0 +1,45 @@
+id: x.grp.order.zorn-equivalents.20.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) One sorting, with reasons.
+
+  - *ACC to maximal condition*: DC. If a non-empty subset had no maximal element, the relation $x < y$ on it would satisfy the hypothesis of DC, and the sequence DC provides is an infinite strictly ascending sequence. Each step depends on the one before. (It is known, and quoted, that this passage for all posets is equivalent to DC over ZF.)
+  - *Finite posets*: no choice. The climb of [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]] makes finitely many choices, and the induction of the other proof makes one choice per step.
+  - *Maximal subgroups of finitely generated groups*: no choice ([[grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group]]). First $H$ is enlarged, with no choice, by adding the generators to it one at a time in their given order and stopping just before the subgroup becomes $G$ ([[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]]); this gives a proper subgroup $H'$ and an element $x \notin H'$ with $G = \langle H' \cup \lbrace x \rbrace \rangle$. A finitely generated group is countable, and listing the words in the generators by length gives an enumeration of it by a rule. Starting from $H'$, one runs through the list and adjoins each element unless that would bring in $x$. The union $M$ avoids $x$ and every subgroup strictly containing $M$ contains $x$; as it also contains $H'$, it is $G$, so $M$ is a maximal subgroup containing $H$. The enlargement matters: avoiding a fixed generator without it can stop too early. In $\mathbb{Z}^2$ with $H = 0$, avoiding $e_1 = (1, 0)$, a list that starts $(1, 2), (2, 0)$ adjoins both and ends at the kernel of $\mathbb{Z}^2 \to \mathbb{Z}/4$, $(a, b) \mapsto 2a + b$, which avoids $e_1$ and admits nothing more without $e_1$, but lies in the proper subgroup of index $2$ of the $(a, b)$ with $b$ even. The proof with Zorn's lemma uses the full axiom, but it can be avoided.
+  - *Bases*: the full axiom. It is a theorem, quoted here, that "every vector space has a basis" implies the axiom of choice over ZF (Blass, 1984), and it is consistent with ZF together with DC that $\mathbb{R}$ has no basis over $\mathbb{Q}$. For the second: a basis $B$ of $\mathbb{R}$ over $\mathbb{Q}$ gives a transversal of $\mathbb{Q}$ in $\mathbb{R}$ with no further use of choice, and the result quoted in the pair holds in a model of DC. To get the transversal, write $1 = \sum_i q_i b_i$ with finitely many distinct $b_i \in B$ and non-zero rationals $q_i$, and replace one $b_j$ by $1$ (a single choice). The new set is again a basis: it spans, since $b_j = q_j^{-1}\bigl(1 - \sum_{i \ne j} q_i b_i\bigr)$; and it is independent, since a relation with coefficient $r$ at $1$ becomes, after substituting for $1$, a relation among elements of $B$ with coefficient $r q_j$ at $b_j$, so $r = 0$, and then the remaining coefficients vanish because $B$ is independent. The third bullet of [[grp.order.eg-transversals-of-q-in-r]] then applies to this basis containing $1$.
+  - *Right inverses of all surjections*: the full axiom, by [[grp.order.choice-formulations]]. For a surjection onto $\mathbb{N}$ only CC is needed.
+  - *The countable ordinals*: CC, to show that a countable union of countable sets is countable.
+
+  (b) *Conjecture.* An argument needs only DC when it builds one object by countably many steps, each choice depending on the previous ones, and the conclusion is reached at the end of a sequence; it needs the full axiom when uncountably many independent choices are needed (a transversal of $\mathbb{Q}$ in $\mathbb{R}$), or when a climb must go on past every countable stage (Zorn's lemma in general). A reader may test it on Hausdorff's principle for a countable poset $P = \lbrace p_0, p_1, \dots \rbrace$: going through the enumeration and adding $p_n$ whenever it keeps the set a chain gives a maximal chain with no choice at all, once the enumeration is fixed. A reader may also find, as a quoted result, that countable choice for families of sets of reals is already not provable in ZF.
+
+  (c) *AC implies DC.* Let $c$ be a choice function on the non-empty subsets of $X$ ([[grp.order.choice-formulations]]), fix $x_0 \in X$, and define $x_{n+1} = c(\lbrace y : x_n \mathrel{R} y \rbrace)$ by recursion on $n$; each of these sets is non-empty by hypothesis. *DC implies CC.* Let $(X_n)_{n \in \mathbb{N}}$ be non-empty sets. Let $T$ be the set of finite tuples $(y_0, \dots, y_{k-1})$ with $y_i \in X_i$ (including the empty tuple), and let $t \mathrel{R} t'$ mean that $t'$ extends $t$ by one entry. Every tuple of length $k$ has an extension, by an element of the non-empty $X_k$. DC gives a sequence $t_0 \mathrel{R} t_1 \mathrel{R} \cdots$; the tuple $t_n$ has length $n$ plus the length of $t_0$, and each extends the previous one, so together they define $y_i$ for every $i$, with $y_i \in X_i$: a choice function.
+
+  What else a reader might find: that DC does not imply the axiom of choice (quoted: the models mentioned in the pair satisfy DC); and that the arguments about the Prüfer groups and $\mathbb{Q}$ in the earlier lessons need no choice at all, since those groups are countable and enumerated by a rule.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 1046
+  last: 1076
+solves: x.grp.order.zorn-equivalents.20
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: each argument is reread to mark where a choice is made
+    and how many.'
+references:
+- grp.order.choice-formulations
+- grp.order.eg-transversals-of-q-in-r
+- grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+- grp.order.hausdorff-maximality
+- grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+- grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+- grp.order.zorn
+- grp.order.zorn.proof-transfinite-climb
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: each argument is reread to mark where a choice is made and how
+    many.'
+  related_uses:
+  - '[[grp.order.zorn.proof-transfinite-climb]], where the full axiom is used once, for all chains at
+    once; the comparisons after the proofs of [[grp.order.hausdorff-maximality]] and [[grp.order.zorn]].'

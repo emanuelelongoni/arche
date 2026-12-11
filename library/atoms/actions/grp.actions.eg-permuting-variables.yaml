@@ -1,0 +1,17 @@
+id: grp.actions.eg-permuting-variables
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (permuting the variables of a polynomial).** Let $S_n$ act on the polynomials in $x_1, \dots, x_n$ with rational coefficients: $\sigma \cdot f$ is the polynomial obtained from $f$ by replacing each $x_i$ by $x_{\sigma(i)}$, all at once. For instance, with $\sigma = (1\,2\,3)$ and $f = x_1^2 x_2$, $\sigma \cdot f = x_2^2 x_3$.
+
+  *This is a left action.* Law (A1) holds because $e$ replaces each $x_i$ by itself. For (A2), let $\sigma, \tau \in S_n$. The polynomial $\tau \cdot f$ has $x_{\tau(i)}$ wherever $f$ had $x_i$. Acting by $\sigma$ replaces each $x_j$ by $x_{\sigma(j)}$, so the variable $x_{\tau(i)}$ becomes $x_{\sigma(\tau(i))} = x_{(\sigma\tau)(i)}$. So $\sigma \cdot (\tau \cdot f)$ has $x_{(\sigma\tau)(i)}$ wherever $f$ had $x_i$, which is $(\sigma\tau) \cdot f$.
+
+  *The other rule is a right action.* Replacing each $x_i$ by $x_{\sigma^{-1}(i)}$ instead is $\sigma^{-1} \cdot f$ in the notation above, and $\sigma^{-1} \cdot (\tau^{-1} \cdot f) = (\sigma^{-1}\tau^{-1}) \cdot f = (\tau\sigma)^{-1} \cdot f$: the order of $\sigma$ and $\tau$ is reversed. Which rule a text uses is a convention; this library uses the first.
+
+  *Kernel and fixed points.* Since $\sigma \cdot x_i = x_{\sigma(i)}$, only $e$ fixes every polynomial, so the action is faithful. The polynomials fixed by all of $S_n$ are the symmetric polynomials, such as $x_1 + \dots + x_n$ and $x_1 x_2 \cdots x_n$. The polynomials fixed by a subgroup are the subject of Exercises 6 and 7.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 267
+  last: 275
+references: []

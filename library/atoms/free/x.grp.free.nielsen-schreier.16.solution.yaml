@@ -1,0 +1,38 @@
+id: x.grp.free.nielsen-schreier.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *From the tree to the basis.* Call the graph $\Gamma$. For $h \in G$ the map $g \mapsto hg$ is a bijection of $G$ that carries the edge $\lbrace g, ga \rbrace$ to the edge $\lbrace hg, hga \rbrace$, and its inverse $g \mapsto h^{-1}g$ does the same; so it is an automorphism, and $G$ acts on $\Gamma$ by left multiplication.
+
+  The action is free. If $hg = g$ then $h = e$. Suppose $h$ exchanges the ends of an edge $\lbrace g, ga \rbrace$: $hg = ga$ and $hga = g$. Then $gaa = hga = g$, so $a^2 = e$. But then the pair $(ga, a)$ gives the edge $\lbrace ga, gaa \rbrace = \lbrace ga, g \rbrace$, the same edge as the pair $(g, a)$, and the pairs are different because $ga \ne g$. That contradicts the first supposition. So no element maps an edge to itself.
+
+  All vertices form one orbit, since $g = g \cdot e$. So $D = \lbrace e \rbrace$ is a subtree with exactly one vertex in each orbit, and [[grp.free.free-action-implies-free]] applies. The translates of $D$ are the single vertices, and $S$ is the set of $g \ne e$ adjacent to $e$. The edges at $e$ are $\lbrace e, a \rbrace$, from the pairs $(e, a)$, and $\lbrace a^{-1}, e \rbrace$, from the pairs $(a^{-1}, a)$. So $S = A \cup A^{-1}$. Each pair $\lbrace g, g^{-1} \rbrace \subseteq S$ contains an element of $A$. It does not contain two: if $a$ and $a^{-1}$ were both in $A$, the pairs $(e, a)$ and $(a, a^{-1})$ would both give the edge $\lbrace e, a \rbrace$, and they are different pairs because $a \ne e$. So $A$ contains exactly one element of each pair, and by statement 3 of the theorem $A$ is a free basis of $G$.
+
+  *From the basis to the tree.* Let $A$ be a free basis, and let $\theta \colon F(A) \to G$ be the isomorphism that is the identity on $A$ ([[grp.free.basis-criterion]]). By statement 1 of [[grp.free.free-group-acts-freely-on-its-tree]], in $F(A)$ the sets $\lbrace w, wa \rbrace$ are different for different pairs and are the edges of the tree of reduced words. The bijection $\theta$ carries the pair $(w, a)$ to $(\theta(w), a)$ and the set $\lbrace w, wa \rbrace$ to $\lbrace \theta(w), \theta(w)a \rbrace$. So in $G$ different pairs give different sets, and $\theta$ is a bijection between the vertex sets of the two graphs carrying edges to edges in both directions. It carries walks to walks and cycles to cycles, so the graph on $G$ is connected and has no cycle: it is a tree.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 980
+  last: 999
+solves: x.grp.free.nielsen-schreier.16
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]] and [[tech.let-the-group-act]]: the group acts on its
+    own Cayley graph, and the theorem on free actions is applied with a one-vertex tile.'
+- atom: tech.let-the-group-act
+  citation: '[[tech.act-on-itself-by-translation]] and [[tech.let-the-group-act]]: the group acts on its
+    own Cayley graph, and the theorem on free actions is applied with a one-vertex tile.'
+references:
+- grp.free.basis-criterion
+- grp.free.cayley-graph
+- grp.free.eg-cayley-graphs
+- grp.free.free-action-implies-free
+- grp.free.free-group-acts-freely-on-its-tree
+- tech.act-on-itself-by-translation
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]] and [[tech.let-the-group-act]]: the group acts on its own Cayley
+    graph, and the theorem on free actions is applied with a one-vertex tile.'
+  related_uses:
+  - '[[grp.free.cayley-graph]]; [[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.eg-cayley-graphs]].'

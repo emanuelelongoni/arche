@@ -1,0 +1,19 @@
+id: grp.order.eg-divisors-as-exponent-vectors
+kind: example
+cluster: order
+status: draft
+body: '**Example (divisors as exponent vectors).** Let $n = p_1^{a_1} \cdots p_k^{a_k}$ with distinct
+  primes $p_i$ and $a_i \ge 1$. By unique factorisation each divisor of $n$ is $p_1^{e_1} \cdots p_k^{e_k}$
+  for exactly one vector $(e_1, \dots, e_k)$ with $0 \le e_i \le a_i$, and one divisor divides another
+  iff each exponent of the first is at most the corresponding exponent of the second. So $d \mapsto (e_1,
+  \dots, e_k)$ is an order isomorphism from $D(n)$ to the product $\lbrace 0, \dots, a_1 \rbrace \times
+  \dots \times \lbrace 0, \dots, a_k \rbrace$ of chains with the product order ([[grp.order.product-order]]).
+  For $12 = 2^2 \cdot 3$: $1, 2, 4, 3, 6, 12 \mapsto (0,0), (1,0), (2,0), (0,1), (1,1), (2,1)$ in $\lbrace
+  0, 1, 2 \rbrace \times \lbrace 0, 1 \rbrace$. The shape of $D(n)$ therefore depends only on the exponents
+  $a_i$, not on the primes: Exercise 12 shows it depends exactly on the multiset of exponents.'
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 401
+  last: 403
+references:
+- grp.order.product-order

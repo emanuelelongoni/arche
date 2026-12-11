@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.normaliser-condition.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) For instance $D_8$, of order $16$: $\langle s, r^4 \rangle$ is maximal abelian of order $4$, and $\langle r \rangle$ is abelian of order $8$. (b) $D_4$ or $Q_8$; each has three abelian subgroups of order $4$. No.
+
+  *What a marker accepts.* (a) Any finite $2$-group with two subgroups exhibited, $B$ and $C$, where $B$ is abelian and contained in no larger abelian subgroup, and $C$ is abelian with $|C| > |B|$; the marker checks these three properties of the named subgroups. No group of order at most $8$ works: groups of order at most $4$ are abelian, and part (b) rules out order $8$. (b) Exactly $D_4$ and $Q_8$ are correct, since they are the only non-abelian groups of order $8$, and an abelian group of order $8$ has only one abelian subgroup of largest order, itself. The second answer is "No".
+
+  (a) An element commuting with $s$ lies in $C_{D_8}(s) = \langle s, r^4 \rangle$ (the pair). So an abelian subgroup containing $s$ lies in $\langle s, r^4 \rangle$, which is abelian; that makes it maximal abelian. In the same way the maximal abelian subgroups of $D_8$ are $\langle r \rangle$ and the four groups $\langle r^4, r^i s \rangle$ with $0 \le i \le 3$: an abelian subgroup with no reflection lies in $\langle r \rangle$, and one containing $r^i s$ lies in $C(r^i s) = \langle r^4, r^i s \rangle$.
+
+  (b) $D_4$ is not abelian, so its abelian subgroups have order at most $4$, and $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ are three abelian subgroups of order $4$. In the same way $Q_8$ is not abelian, and $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ are three abelian subgroups of order $4$. For the second question: in an abelian group of order $8$ the only maximal abelian subgroup is the group. In a non-abelian group of order $8$ every maximal abelian subgroup has order $4$, by the argument in [[grp.nilpotent.false-maximal-abelian-subgroup-normal]]. So no.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 700
+  last: 720
+solves: x.grp.nilpotent.normaliser-condition.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.nilpotent.abelian-normal-self-centralising
+- grp.nilpotent.centre-index-square.proof-maximal-abelian-subgroup-is-lagrangian
+- grp.nilpotent.false-maximal-abelian-subgroup-normal
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'In a finite group of class $2$ with cyclic derived subgroup the maximal abelian subgroups all have
+    the same order ([[grp.nilpotent.centre-index-square.proof-maximal-abelian-subgroup-is-lagrangian]]);
+    $D_8$ has class $3$. Maximal abelian *normal* subgroups behave better: [[grp.nilpotent.abelian-normal-self-centralising]].'

@@ -1,0 +1,29 @@
+id: grp.linear.psl2-f5-is-a5.proof-simple-group-of-order-60-is-unique
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B that $PSL_2(\mathbb{F}_5) \cong A_5$: there is only one simple group of order $60$.**
+
+  *Idea.* Quote two theorems.
+
+  $PSL_2(\mathbb{F}_5)$ is simple ([[grp.linear.psl-simple]]) and has $5 \cdot 24/2 = 60$ elements. Every simple group of order $60$ is isomorphic to $A_5$ ([[grp.sylow.simple-of-order-60]]). $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 361
+  last: 370
+cited_uses:
+- atom: grp.linear.psl-simple
+  citation: '[[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].'
+- atom: grp.sylow.simple-of-order-60
+  citation: '[[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].'
+legacy_target: grp.linear.psl2-f5-is-a5
+references:
+- grp.linear.psl-simple
+- grp.sylow.simple-of-order-60
+annotations:
+  uses_note:
+  - '[[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].'
+  packaging:
+  - Direct. This proves only that an isomorphism $PSL_2(\mathbb{F}_5) \to A_5$ exists; it gives no formula
+    and says nothing about $PGL_2(\mathbb{F}_5)$.

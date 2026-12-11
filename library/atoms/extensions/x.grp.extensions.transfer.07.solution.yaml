@@ -1,0 +1,27 @@
+id: x.grp.extensions.transfer.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) None exists. (b) $G = \mathbb{Z}$, $H = 2\mathbb{Z}$.
+
+  (a) If $V \colon G \to H/H'$ is injective then $|G| \le |H/H'| \le |H|$. But $H \ne G$ and $G$ is finite, so $|H| < |G|$, a contradiction.
+
+  (b) By [[grp.extensions.eg-transfer-from-the-integers]], the transfer from $\mathbb{Z}$ to $2\mathbb{Z}$ is $a \mapsto 2a$, which is injective (and onto, so an isomorphism).
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 441
+  last: 458
+solves: x.grp.extensions.transfer.07
+techniques: []
+references:
+- grp.extensions.eg-transfer-from-the-integers
+- grp.extensions.false-transfer-restricts-to-projection
+annotations:
+  technique_note:
+  - None from the registry. Part (a) compares orders; part (b) reads off an example.
+  related_uses:
+  - Counting shows that a finite group has no injective homomorphism to a proper subgroup at all; the
+    infinite case is the one where a group can be isomorphic to a proper subgroup, as $\mathbb{Z} \cong
+    2\mathbb{Z}$. Compare [[grp.extensions.false-transfer-restricts-to-projection]], where $V$ fails to
+    be injective already on $H$.

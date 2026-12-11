@@ -1,0 +1,17 @@
+id: grp.homs.fully-invariant-subgroup
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (fully invariant subgroup).** A subgroup $H$ of $G$ is *fully invariant* if $f(H) \subseteq H$ for every endomorphism $f$ of $G$.
+
+  Every automorphism is an endomorphism, so a fully invariant subgroup is characteristic, and therefore normal by [[grp.homs.characteristic-implies-normal]]. In order of increasing strength, then: normal (invariant under the inner automorphisms), characteristic (under all automorphisms), fully invariant (under all endomorphisms). Neither implication reverses ([[grp.homs.false-normal-is-characteristic]], [[grp.homs.false-characteristic-is-fully-invariant]]). All three conditions are written as inclusions $f(H) \subseteq H$. For the first two the inclusion already forces $f(H) = H$, because the maps in question come with inverses of the same kind ($c_g^{-1} = c_{g^{-1}}$, and the inverse of an automorphism is an automorphism), so the hypothesis covers $f^{-1}$ too ([[grp.homs.characteristic-equivalent-forms]]). For endomorphisms it does not: an endomorphism need not be onto, and $f(H) = H$ fails for the trivial endomorphism whenever $H \ne \lbrace e \rbrace$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 234
+  last: 238
+references:
+- grp.homs.characteristic-equivalent-forms
+- grp.homs.characteristic-implies-normal
+- grp.homs.false-characteristic-is-fully-invariant
+- grp.homs.false-normal-is-characteristic

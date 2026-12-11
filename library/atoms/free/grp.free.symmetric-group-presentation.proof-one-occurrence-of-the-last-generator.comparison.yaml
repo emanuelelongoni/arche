@@ -1,0 +1,27 @@
+id: grp.free.symmetric-group-presentation.proof-one-occurrence-of-the-last-generator.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the two proofs.** They are close relatives, and by the measure of this library they
+  share one idea: the descending run $s_{n-1} \cdots s_k$ absorbs every generator, either by growing,
+  by shrinking, or by letting the generator through to the left. Proof A sees this as "the $n$ cosets
+  $Hg_k$ are closed"; Proof B sees it as "a word can be sorted into (smaller word)(run)". They differ
+  in what they deliver. Proof A needs only the single computation of case (iv) and never describes an
+  element of $G_n$; it is the pattern that works when no normal form is known, as for the polyhedral groups
+  below, and it is what [[grp.free.coset-enumeration]] mechanises. Proof B gives statement 2: an explicit
+  list of $n!$ words and a procedure that brings any word to its normal form, so that two words can be
+  compared (the word problem for this presentation, [[grp.free.word-problem]]). Neither proof shows why
+  the bound is attained; both borrow the model. A proof with a different idea would make the generators
+  act on the set of normal forms and never mention $S_n$ ([[tech.act-on-normal-forms]]); it is not given
+  here.'
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 389
+  last: 421
+source_proof_group:
+- grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group
+- grp.free.symmetric-group-presentation.proof-one-occurrence-of-the-last-generator
+references:
+- grp.free.coset-enumeration
+- grp.free.word-problem
+- tech.act-on-normal-forms

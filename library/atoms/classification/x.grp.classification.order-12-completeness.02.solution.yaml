@@ -1,0 +1,38 @@
+id: x.grp.classification.order-12-completeness.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **The missing step.** If $np = n_1 p_1$ with $n, n_1 \in N$ and $p, p_1 \in P$, then $n = n_1$ and $p = p_1$.
+
+  *Reason.* Multiplying $np = n_1 p_1$ on the left by $n_1^{-1}$ and on the right by $p^{-1}$ gives $n_1^{-1} n = p_1 p^{-1}$. The left side is in $N$ and the right side is in $P$, so both are in $N \cap P = \lbrace e \rbrace$ by step 1. So $n = n_1$ and $p = p_1$.
+
+  Neither subgroup was assumed normal. The claim holds in $A_4$, where $N$ is not normal, and in $D_6$, where $P$ is not.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 620
+  last: 646
+solves: x.grp.classification.order-12-completeness.02
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in step 1: the order of $N \cap P$ divides two coprime
+    numbers. [[tech.compare-sizes-to-force-equality]] in steps 2 to 4: the map $(n, p) \mapsto np$ from
+    a set of $12$ pairs to a set of $12$ elements is injective, so it is surjective.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in step 1: the order of $N \cap P$ divides two coprime
+    numbers. [[tech.compare-sizes-to-force-equality]] in steps 2 to 4: the map $(n, p) \mapsto np$ from
+    a set of $12$ pairs to a set of $12$ elements is injective, so it is surjective.'
+references:
+- grp.classification.order-30
+- grp.cosets.product-formula
+- grp.sylow.order-pq
+- tech.compare-sizes-to-force-equality
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]] in step 1: the order of $N \cap P$ divides two coprime numbers.
+    [[tech.compare-sizes-to-force-equality]] in steps 2 to 4: the map $(n, p) \mapsto np$ from a set of
+    $12$ pairs to a set of $12$ elements is injective, so it is surjective.'
+  related_uses:
+  - The general count is [[grp.cosets.product-formula]]. The same two steps give $G = NP$ for a group
+    of order $pq$ ([[grp.sylow.order-pq]]) and for a group of order $30$ ([[grp.classification.order-30]]).

@@ -1,0 +1,31 @@
+id: grp.products.holomorph-as-normaliser
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the holomorph is the normaliser of the translations).** Let $G$ be a group, $L = \lambda(G)$ and $R = \rho(G)$.
+
+  1. For $a \in \operatorname{Aut}(G)$ and $g \in G$,
+
+  $$a\, \lambda(g)\, a^{-1} = \lambda\bigl(a(g)\bigr), \qquad a\, \rho(g)\, a^{-1} = \rho\bigl(a(g)\bigr) .$$
+
+  2. The map
+
+  $$\Theta : \operatorname{Hol}(G) \to \mathrm{Sym}(G), \qquad \Theta(g, a) = \lambda(g)\, a, \quad\text{that is,}\quad \Theta(g, a) : x \mapsto g\, a(x),$$
+
+  is an injective homomorphism. So $(g, a) \cdot x = g\, a(x)$ is a faithful action of $\operatorname{Hol}(G)$ on the set $G$. It is transitive, and the stabiliser of the point $e$ is $\widehat{A}$.
+
+  3. The image of $\Theta$ is the normaliser of $L$ in $\mathrm{Sym}(G)$, and this normaliser is an internal semidirect product:
+
+  $$N_{\mathrm{Sym}(G)}(L) = L \rtimes \operatorname{Aut}(G) .$$
+
+  In particular the permutations in $N_{\mathrm{Sym}(G)}(L)$ that fix $e$ are exactly the automorphisms of $G$.
+
+  4. The same group is the normaliser of the right translations: $N_{\mathrm{Sym}(G)}(R) = N_{\mathrm{Sym}(G)}(L) = R \rtimes \operatorname{Aut}(G)$.
+
+  So $\operatorname{Hol}(G)$ can be defined without mentioning automorphisms, as the normaliser of the left translations in $\mathrm{Sym}(G)$. Below, "the holomorph inside $\mathrm{Sym}(G)$" means the subgroup $L\operatorname{Aut}(G) = \Theta(\operatorname{Hol}(G))$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 225
+  last: 247
+references: []

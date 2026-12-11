@@ -1,0 +1,49 @@
+id: grp.products.internal-direct-sum.proof-collect-by-index
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of (a), (b) and (c): collect the factors by member.**
+
+  *Idea.* Commuting comes from normality and trivial intersections; uniqueness comes from the fact that in an independent family a product of non-identity elements from distinct members is never $e$.
+
+  *(a).* For $i \neq j$, $H_i \cap H_j \subseteq H_i \cap \langle H_k : k \neq i \rangle = \lbrace e \rbrace$ by (I). Both are normal by (N), so for $h \in H_i$ and $k \in H_j$ the commutator $h k h^{-1} k^{-1} = (h k h^{-1}) k^{-1} = h (k h^{-1} k^{-1})$ lies in $H_j$ and in $H_i$, hence is $e$, and $hk = kh$. This is [[grp.products.normal-trivial-intersection-commute]].
+
+  *(b), existence.* By (a) the family commutes elementwise and by (G) it generates $G$, so by Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]) every element is a product of elements of distinct members; delete the identity factors.
+
+  *(b), uniqueness.* Let $g$ have reduced expressions on $F_1$ and $F_2$ with elements $h_i$ and $k_i$, and extend both by $e$ to $F = F_1 \cup F_2 = \lbrace f_1, \dots, f_n \rbrace$ as in Proof A. By (a), $h_{f_1} \cdots h_{f_n} = g = k_{f_1} \cdots k_{f_n}$. Hence
+
+  $$e = h_{f_1} \cdots h_{f_n}\, k_{f_n}^{-1} \cdots k_{f_1}^{-1} .$$
+
+  The factor $k_{f_n}^{-1}$ already stands next to $h_{f_n}$. The factor $k_{f_{n-1}}^{-1}$ commutes with $h_{f_n} k_{f_n}^{-1} \in H_{f_n}$, since elements of distinct members commute, so it can be moved left to stand next to $h_{f_{n-1}}$; and so on down to $k_{f_1}^{-1}$. This gives $e = \prod_{t=1}^{n} (h_{f_t} k_{f_t}^{-1})$ with the $t$-th factor in $H_{f_t}$. If some factors were not $e$, the product of those factors alone would be $e$ (the others are $e$), a product of non-identity elements of distinct members of an independent family, which [[grp.products.independent-products-nontrivial]] forbids. So $h_i = k_i$ for every $i \in F$, and as in Proof A, $F_1 = F_2$.
+
+  *(c).* As in Proof A: $\mu$ is a homomorphism by (a) and [[grp.products.homs-from-sum-commuting-images]], onto by existence in (b), and one-to-one by uniqueness in (b). $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 359
+  last: 380
+cited_uses:
+- atom: grp.products.homs-from-sum-commuting-images
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]],
+    [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+- atom: grp.products.independent-products-nontrivial
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]],
+    [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]],
+    [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+- atom: x.grp.products.infinite-products-and-direct-sums.03
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]],
+    [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+legacy_target: grp.products.internal-direct-sum
+references:
+- grp.products.homs-from-sum-commuting-images
+- grp.products.independent-products-nontrivial
+- grp.products.normal-trivial-intersection-commute
+- x.grp.products.infinite-products-and-direct-sums.03
+annotations:
+  uses_note:
+  - '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]],
+    [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+  packaging:
+  - Direct.

@@ -1,0 +1,51 @@
+id: grp.foundations.order-divides-group-order.proof-product-of-all-elements
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B, for abelian groups only: multiply all the elements together.**
+
+  *Idea.* Multiplying every element of $G$ by $g$ only reorders $G$. In an abelian group the product of all the elements does not depend on the order of the factors, so the product $P$ of all elements equals the product of all the $gx$, which is $g^{|G|} P$.
+
+  *Scope.* This proves the theorem only when $G$ is abelian. Commutativity is used at the two places marked (i) and (ii).
+
+  *A preliminary fact.* In an abelian group, a product of finitely many factors does not depend on their order. By [[grp.foundations.generalised-associativity]] brackets can be dropped. Exchanging two neighbouring factors does not change the product: $\cdots (x_i x_{i+1}) \cdots = \cdots (x_{i+1} x_i) \cdots$, by associativity and $x_i x_{i+1} = x_{i+1} x_i$. Any reordering of a finite list is reached by a sequence of exchanges of neighbours (move the factor wanted first to the front one place at a time, then do the same with the rest of the list).
+
+  *Proof.* Let $G$ be finite and abelian, list its elements as $x_1, \dots, x_N$ with $N = |G|$, and put $P = x_1 x_2 \cdots x_N$. The map $x \mapsto gx$ is a bijection of $G$ ([[grp.foundations.translations-are-bijections]]), so $g x_1, \dots, g x_N$ is a list of all the elements of $G$, each once, in some order. (i) By the preliminary fact, their product is $P$:
+
+  $$P = (g x_1)(g x_2) \cdots (g x_N) .$$
+
+  (ii) By the preliminary fact again, the $N$ factors $g$ can be moved to the front:
+
+  $$(g x_1)(g x_2) \cdots (g x_N) = g^N x_1 x_2 \cdots x_N = g^N P .$$
+
+  So $P = g^N P$, that is $eP = g^N P$, and cancelling $P$ on the right ([[grp.foundations.cancellation]]) gives $g^N = e$. By the criterion of [[grp.foundations.order-of-element]], $|g|$ divides $N$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 280
+  last: 303
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
+    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
+    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
+    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+- atom: grp.foundations.translations-are-bijections
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
+    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+legacy_target: grp.foundations.order-divides-group-order
+references:
+- grp.foundations.cancellation
+- grp.foundations.generalised-associativity
+- grp.foundations.order-of-element
+- grp.foundations.translations-are-bijections
+annotations:
+  uses_note:
+  - '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]],
+    [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+  packaging:
+  - 'Direct: one product evaluated in two ways.'

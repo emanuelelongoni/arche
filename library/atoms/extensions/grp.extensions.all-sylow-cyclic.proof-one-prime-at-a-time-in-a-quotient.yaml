@@ -1,0 +1,70 @@
+id: grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of the structure theorem: one prime at a time, in a quotient.**
+
+  *Idea.* Steps 1, 2, 4 and 5 are those of Proof A; only Step 3 changes. If a prime $p$ divided both $m$ and $n$, factor out the part of $G'$ of order prime to $p$. In the quotient, the derived subgroup is a non-trivial cyclic $p$-group sitting strictly inside a normal cyclic Sylow $p$-subgroup $S$. A $p'$-element $h$ with $\langle S, h \rangle$ the whole quotient makes the derived subgroup equal to $\lbrace h x h^{-1} x^{-1} : x \in S \rbrace$, and the lemma says this set is either trivial or all of $S$. Both are impossible.
+
+  *Steps 1 and 2* are as in Proof A: $G' = \langle a \rangle$ is cyclic of order $m$ and $G/G'$ is cyclic of order $n$.
+
+  *Step 3, again.* Suppose a prime $p$ divides both $m$ and $n$. Write $m = p^f m_0$ with $p \nmid m_0$, $f \ge 1$, and let $M = \langle a^{p^f} \rangle$, the subgroup of $\langle a \rangle$ of order $m_0$. As in Step 5 of Proof A, $M$ is the only subgroup of $\langle a \rangle$ of its order, so it is normal in $G$. Put $\bar G = G/M$, a Z-group by Part 2 of [[grp.extensions.z-group-is-solvable]].
+
+  (i) By [[grp.solvable.derived-subgroup-functorial]], $\bar G' = G'M/M = \langle a \rangle/M$, a cyclic group of order $p^f > 1$. And $\bar G/\bar G' \cong G/G'$ by the third isomorphism theorem, so $\bar G/\bar G'$ is cyclic of order $n$, and $p$ divides $n$.
+
+  (ii) Let $S$ be a Sylow $p$-subgroup of $\bar G$. It is cyclic. $\bar G'$ is a normal $p$-subgroup, so $\bar G' \le S$ ([[grp.sylow.p-core]]), and $\bar G' \ne S$ because $|\bar G| = p^f \cdot n$ and $p$ divides $n$, so $|S| > p^f$. By [[grp.sylow.sylow-of-quotient]], $S/\bar G'$ is a Sylow $p$-subgroup of the cyclic group $\bar G/\bar G'$; a subgroup of an abelian group is normal, so $S/\bar G'$ is normal there, and its preimage $S$ is normal in $\bar G$.
+
+  (iii) $\bar G/S$ is a quotient of $\bar G/\bar G'$, so it is cyclic, of order prime to $p$. Let $gS$ generate it, let $|g| = p^i c$ with $p \nmid c$, and put $h = g^{p^i}$. Then $h$ has order $c$, prime to $p$, and $hS = (gS)^{p^i}$ still generates $\bar G/S$ because $p^i$ is prime to the order of $\bar G/S$. So $\bar G = S \langle h \rangle$.
+
+  (iv) Conjugation by $h$ is an automorphism $\sigma$ of the normal subgroup $S$, and its order divides $|h|$, so it is prime to $p$. Let $D = \lbrace \sigma(x) x^{-1} : x \in S \rbrace$. As in Part 3 of the lemma, $x \mapsto \sigma(x) x^{-1}$ is a homomorphism of the abelian group $S$, so $D$ is a subgroup of $S$; it is the only subgroup of the cyclic group $S$ of its order, so it is characteristic in $S$ and normal in $\bar G$ ([[grp.homs.characteristic-in-normal]]). In $\bar G/D$ the image of $h$ commutes with the image of every $x \in S$, because $h x h^{-1} x^{-1} = \sigma(x) x^{-1} \in D$; the image of $S$ is abelian; and these images generate $\bar G/D$. So $\bar G/D$ is abelian and $\bar G' \le D$. Conversely every element $\sigma(x) x^{-1} = [h, x]$ of $D$ is a commutator. So $\bar G' = D$.
+
+  (v) If $\sigma = \mathrm{id}$, then $D = \lbrace e \rbrace$, so $\bar G' = \lbrace e \rbrace$, against (i). If $\sigma \ne \mathrm{id}$, then by Part 3 of [[grp.extensions.coprime-automorphism-of-cyclic-p-group]] $D = S$ (conjugation by $h$ fixes only $e$ in $S$, so every element of $S$ is a commutator $[h, x]$: [[tech.fixed-point-free-action-makes-commutators]]); so $\bar G' = S$, against (ii). Both are impossible, so no prime divides both $m$ and $n$.
+
+  *Steps 4 and 5* are as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 267
+  last: 292
+cited_uses:
+- atom: grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
+  citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+- atom: grp.extensions.coprime-automorphism-of-cyclic-p-group
+  citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+- atom: grp.extensions.z-group-is-solvable
+  citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+- atom: grp.solvable.derived-subgroup-functorial
+  citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+- atom: grp.sylow.p-core
+  citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+- atom: grp.sylow.sylow-of-quotient
+  citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+legacy_target: grp.extensions.all-sylow-cyclic
+references:
+- grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
+- grp.extensions.coprime-automorphism-of-cyclic-p-group
+- grp.extensions.z-group-is-solvable
+- grp.homs.characteristic-in-normal
+- grp.solvable.derived-subgroup-functorial
+- grp.sylow.p-core
+- grp.sylow.sylow-of-quotient
+- tech.fixed-point-free-action-makes-commutators
+annotations:
+  uses_note:
+  - Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
+    [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
+    [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
+  packaging:
+  - Step 3 by contradiction, in a quotient.

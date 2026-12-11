@@ -1,0 +1,20 @@
+id: grp.solvable.burnside-paqb
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (Burnside's $p^aq^b$ theorem). Stated, not proved.** Let $p$ and $q$ be primes and $a, b \ge 0$. Every group of order $p^aq^b$ is solvable.
+
+  *What is proved in this lesson.* The theorem is equivalent to the statement that *no non-abelian simple group has order $p^aq^b$*. This is the reduction lemma, [[grp.solvable.solvable-orders-reduce-to-simple]], applied to the set $S$ of all integers $p^cq^d$ with $c, d \ge 0$: a positive divisor of $p^cq^d$ is again of that form, by unique factorisation, so $S$ satisfies the hypothesis of the lemma. The cases $b = 0$ (a $p$-group), $p^1q^1$ and $p^2q^1$ are proved in this lesson by other means.
+
+  *What a proof needs.* Suppose $G$ is a non-abelian simple group of order $p^aq^b$. The first step is elementary and is Exercise 18: a non-identity element $z$ in the centre of a Sylow $q$-subgroup has a conjugacy class whose size is a power $p^k$ of $p$, and $k \ge 1$ because a non-abelian simple group has trivial centre. The second step is a lemma of Burnside: a finite group with a conjugacy class of size $p^k$, $k \ge 1$, for a prime $p$, is not simple. Burnside's proof of the lemma (1904) uses the complex characters of the finite group and the arithmetic of algebraic integers; it is not given in this library, which introduces characters only in outline ([[grp.extensions.maschke]]). Proofs that avoid characters were found later and are longer.
+
+  *Where it stops.* The theorem is about two primes. With three primes it is false: $A_5$ has order $2^2 \cdot 3 \cdot 5$ ([[grp.solvable.false-three-primes-always-solvable]]).
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 174
+  last: 182
+references:
+- grp.extensions.maschke
+- grp.solvable.false-three-primes-always-solvable
+- grp.solvable.solvable-orders-reduce-to-simple

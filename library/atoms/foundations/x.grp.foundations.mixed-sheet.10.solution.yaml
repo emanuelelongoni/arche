@@ -1,0 +1,39 @@
+id: x.grp.foundations.mixed-sheet.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $24$; in general $n \varphi(d)$. (b) $30$, $0$ and $24$. (c) Exactly for odd $n$.
+
+  (a) $G$ has $\varphi(d)$ elements $z$ of order $d$ ([[grp.foundations.elements-of-order-d-in-cyclic]]). For each such $z$ and each $x \in G$ there is exactly one $y$ with $xy = z$, namely $y = x^{-1}z$. So there are $n \varphi(d)$ pairs; for $n = 12$, $d = 4$ that is $12 \cdot 2 = 24$. Nothing but the number of elements of order $d$ was used, so in any finite group the count is $|G|$ times that number.
+
+  (b) Let $G = \langle g \rangle$. The generators are the $g^u$ with $\gcd(u, n) = 1$ ([[grp.foundations.generators-of-cyclic]]), and $g^u g^v = g^{u+v}$. So the pairs wanted correspond to the pairs of residues $(u, v)$ mod $n$ with $u$, $v$ and $u + v$ all coprime to $n$.
+
+  *$n = 7$.* $u$ can be any of the $6$ non-zero residues, and $v$ any non-zero residue other than $-u$: $6 \cdot 5 = 30$.
+
+  *$n = 12$.* $u$ and $v$ must be odd, so $u + v$ is even and is not coprime to $12$: no pairs.
+
+  *$n = 15$.* A residue mod $15$ is coprime to $15$ exactly when it is non-zero mod $3$ and non-zero mod $5$, and a residue mod $15$ is determined by its residues mod $3$ and mod $5$, each of the $3 \cdot 5$ combinations occurring once. Mod $3$ the pairs with $u, v, u + v$ all non-zero are $(1, 1)$ and $(2, 2)$: two pairs. Mod $5$: $u$ is any of $4$ residues and $v$ is non-zero and not $-u$: $4 \cdot 3 = 12$ pairs. Together $2 \cdot 12 = 24$.
+
+  (c) If $n$ is even, the argument for $12$ applies: $u$ and $v$ are odd, $u + v$ is even, and $\gcd(u + v, n) \ge 2$. If $n$ is odd, then $\gcd(2, n) = 1$, so $(g, g)$ is such a pair: $g^2$ is a generator. (For $n = 1$ the pair $(e, e)$ serves.)
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 635
+  last: 664
+solves: x.grp.foundations.mixed-sheet.10
+techniques:
+- atom: tech.exponent-map
+  citation: '[[tech.exponent-map]]: the count of pairs of generators becomes a count of pairs of residues.'
+references:
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.generators-of-cyclic
+- grp.foundations.totient-multiplicative.proof-residue-pairs
+- tech.exponent-map
+- x.grp.foundations.cyclic-groups.07
+- x.grp.foundations.generators-and-totient.02
+annotations:
+  technique_note:
+  - '[[tech.exponent-map]]: the count of pairs of generators becomes a count of pairs of residues.'
+  related_uses:
+  - '[[x.grp.foundations.cyclic-groups.07]]; [[x.grp.foundations.generators-and-totient.02]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]],
+    which splits residues mod $mn$ into residues mod $m$ and mod $n$ as the case $n = 15$ does.'

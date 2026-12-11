@@ -1,0 +1,44 @@
+id: grp.linear.pair-gl2-f2-and-gl2-f3
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two small groups of matrices, counted.**
+
+  *Case 1: $GL_2(\mathbb{F}_2)$ moving the non-zero vectors.* The plane $\mathbb{F}_2^2$ has four vectors, and three of them are non-zero:
+
+  $$v_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad v_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad v_3 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}.$$
+
+  An invertible matrix sends non-zero vectors to non-zero vectors, and different vectors to different vectors, so each of the six matrices of $GL_2(\mathbb{F}_2)$ permutes $v_1, v_2, v_3$. Writing $i$ for $v_i$, and naming the matrices as in [[grp.linear.eg-gl2-f2]]:
+
+  | Matrix | Rows | Sends $v_1, v_2, v_3$ to | Permutation |
+  |---|---|---|---|
+  | $I$ | $(1, 0), (0, 1)$ | $v_1, v_2, v_3$ | $e$ |
+  | $u$ | $(1, 1), (0, 1)$ | $v_1, v_3, v_2$ | $(2\,3)$ |
+  | $l$ | $(1, 0), (1, 1)$ | $v_3, v_2, v_1$ | $(1\,3)$ |
+  | $s$ | $(0, 1), (1, 0)$ | $v_2, v_1, v_3$ | $(1\,2)$ |
+  | $r$ | $(0, 1), (1, 1)$ | $v_2, v_3, v_1$ | $(1\,2\,3)$ |
+  | $r'$ | $(1, 1), (1, 0)$ | $v_3, v_1, v_2$ | $(1\,3\,2)$ |
+
+  For instance $u v_2 = \begin{pmatrix} 1 \\ 1 \end{pmatrix} = v_3$ and $u v_3 = \begin{pmatrix} 1 + 1 \\ 1 \end{pmatrix} = v_2$. The six matrices give the six permutations of three objects, each exactly once.
+
+  *Case 2: $GL_2(\mathbb{F}_3)$ built column by column.* Over $\mathbb{F}_3 = \lbrace 0, 1, 2 \rbrace$ a $2 \times 2$ matrix is a pair of columns. For the matrix to be invertible its first column must be non-zero: $9 - 1 = 8$ choices. Fix the first column, say $e_1$. The matrix with columns $e_1$ and $(b, d)$ has determinant $d$, so it is invertible exactly when $d \ne 0$: the second column may be any of the $9$ vectors except the $3$ vectors $0, e_1, 2e_1$ of the line through $e_1$, leaving $6$. The same happens for every first column $c$: the determinant vanishes exactly when the two columns are linearly dependent, that is, when the second is one of the three multiples $0, c, 2c$ of the first. So
+
+  $$|GL_2(\mathbb{F}_3)| = 8 \times 6 = 48 .$$
+
+  **Prompt.** In Case 1, what does a matrix have to do to $v_1$ and $v_2$, and why does that already decide what it does to $v_3$? In Case 2, what is forbidden for the second column, and why? Write the count of Case 1 in the same form as the count of Case 2. What is being counted in both?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases a matrix is the same thing as its list of columns, the images $g e_1, g e_2$ of the standard basis, and the matrix is invertible exactly when those columns form a basis. So both counts are counts of **ordered bases** of the plane: the first vector is any non-zero vector, and the second is any vector off the line spanned by the first.
+
+  Over $\mathbb{F}_q$ a line has $q$ vectors, so this gives $(q^2 - 1)(q^2 - q)$: for $q = 3$ it is $8 \times 6 = 48$, and for $q = 2$ it is $3 \times 2 = 6$. In Case 1 the line through a non-zero vector $v$ is just $\lbrace 0, v \rbrace$, so an ordered basis is any ordered pair of distinct non-zero vectors. The matrix sends $v_3 = v_1 + v_2$ to $g v_1 + g v_2$, the third non-zero vector, so the pair of images of $v_1, v_2$ decides the whole permutation, and every ordered pair of distinct non-zero vectors occurs. That is why the six matrices give the six permutations. The lesson proves the count for all $n$ and $q$, in two ways, and then counts subspaces in the same manner.
+
+  </details>
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 88
+  last: 122
+references:
+- grp.linear.eg-gl2-f2

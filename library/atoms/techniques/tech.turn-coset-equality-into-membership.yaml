@@ -1,0 +1,24 @@
+id: tech.turn-coset-equality-into-membership
+kind: technique
+cluster: techniques
+status: draft
+body: Rewrite aH = bH as 'a^{-1}b lies in H' (and Ha = Hb as 'ab^{-1} lies in H'), so that a statement
+  about cosets becomes a statement about elements of H.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.turn-coset-equality-into-membership
+  name: Turn an equality of cosets into a membership
+  move: Rewrite aH = bH as 'a^{-1}b lies in H' (and Ha = Hb as 'ab^{-1} lies in H'), so that a statement
+    about cosets becomes a statement about elements of H.
+  cue: An equation between cosets, or a map whose inputs are cosets.
+  instances:
+  - grp.cosets.coset
+  - grp.cosets.quotient-group
+  - grp.cosets.normal-subgroup
+  - grp.cosets.index
+  - grp.actions.coset-action
+  near:
+  - tech.check-well-definedness
+  - tech.work-in-a-quotient
+references: []

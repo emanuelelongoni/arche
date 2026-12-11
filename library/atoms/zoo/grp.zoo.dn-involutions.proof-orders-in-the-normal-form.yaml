@@ -1,0 +1,35 @@
+id: grp.zoo.dn-involutions.proof-orders-in-the-normal-form
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on element orders.**
+
+  *Idea.* Reflections square to $e$; the orders of rotations are the orders in a cyclic group of order $n$.
+
+  *Reflections.* By (N3), $(s r^k)(s r^k) = r^{k-k} = e$, and $s r^k \ne e$ by (N2). So each of the $n$ reflections has order exactly $2$.
+
+  *Rotations.* By [[grp.foundations.order-of-power]], $r^k$ has order $n / \gcd(k, n)$. The rotations form a cyclic group of order $n$, which by [[grp.foundations.subgroups-of-cyclic]] has, for each divisor $m$ of $n$, exactly one subgroup of order $m$, cyclic, and the elements of order $m$ are its $\varphi(m)$ generators. A rotation has order dividing $n$, so no rotation has an order that does not divide $n$. In particular a rotation of order $2$ exists only when $n$ is even, and then there is $\varphi(2) = 1$ of it. It is $r^{n/2}$: $r^{n/2} \ne e$ because $0 < n/2 < n$, and $(r^{n/2})^2 = r^n = e$.
+
+  *Counting.* Order $1$: only $e$. Order $2$: the $n$ reflections, plus $r^{n/2}$ when $n$ is even. Order $m \ge 3$: no reflection, and $\varphi(m)$ rotations if $m \mid n$, none otherwise. $\blacksquare$
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 220
+  last: 233
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
+- atom: grp.zoo.dn
+  citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
+legacy_target: grp.zoo.dn-involutions
+references:
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
+  packaging:
+  - Direct, by cases.

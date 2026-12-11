@@ -1,0 +1,38 @@
+id: x.tech.distinguish-by-an-invariant.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two routes are open. The semidirect products $C_4 \rtimes C_2$ can be listed and compared with $Q_8$ by an invariant. Or one can ask what $Q_8$ would need to contain for such a decomposition, without listing anything.
+
+  **Answer.** No.
+
+  *Route 1: compare with the list.* A semidirect product $C_4 \rtimes C_2$ is given by a homomorphism $C_2 \to \mathrm{Aut}(C_4)$, and $\mathrm{Aut}(C_4) \cong (\mathbb{Z}/4)^\times = \lbrace 1, 3 \rbrace$ ([[grp.homs.aut-of-cyclic]]). The trivial homomorphism gives $C_4 \times C_2$, with $3$ involutions. The other sends the generator to inversion and gives $D_4$ ([[grp.products.dihedral-as-semidirect]]), with $5$ involutions: the half turn and four reflections. $Q_8$ has $1$ involution, $-1$. So $Q_8$ is isomorphic to neither.
+
+  *Route 2: no complement.* If $Q_8 \cong N \rtimes K$ with $N \cong C_4$ and $K \cong C_2$, then inside $Q_8$ there is a subgroup $N$ of order $4$ and an involution $k$ outside it, generating $K$ with $N \cap K = \lbrace e \rbrace$. But the only involution of $Q_8$ is $-1$, and $-1$ lies in every subgroup of order $4$, since each of these is $\langle \pm i \rangle$, $\langle \pm j \rangle$ or $\langle \pm k \rangle$ and these contain $i^2 = -1$, $j^2 = -1$ and $k^2 = -1$ respectively. So no such $k$ exists.
+
+  Route 1 needed the list of semidirect products and a count in each. Route 2 needed only the elements of order $2$ in $Q_8$, and it proves more: no subgroup of order $4$ in $Q_8$ has a complement.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 552
+  last: 573
+solves: x.tech.distinguish-by-an-invariant.12
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: Route 1 is [[tech.distinguish-by-an-invariant]]; route 2 is [[tech.rule-out-a-complement-by-element-orders]].
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: Route 1 is [[tech.distinguish-by-an-invariant]]; route 2 is [[tech.rule-out-a-complement-by-element-orders]].
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.complement
+- grp.products.dihedral-as-semidirect
+- grp.zoo.dic3
+- tech.distinguish-by-an-invariant
+- tech.rule-out-a-complement-by-element-orders
+- x.grp.zoo.quaternion-group.05
+annotations:
+  technique_note:
+  - Route 1 is [[tech.distinguish-by-an-invariant]]; route 2 is [[tech.rule-out-a-complement-by-element-orders]].
+  related_uses:
+  - '[[grp.products.complement]]; [[grp.zoo.dic3]], where an element of order $2$ again lies in every
+    candidate and blocks a complement; [[x.grp.zoo.quaternion-group.05]].'

@@ -1,0 +1,22 @@
+id: x.grp.pgroups.order-p-squared.07
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 7.** Here is a "proof" that a finite group $G$ whose quotient $G/Z(G)$ is abelian must be abelian. Exactly one step is wrong. Which, and why?
+
+  (1) Let $Z = Z(G)$, and choose $g_1, \dots, g_k \in G$ such that the cosets $g_1 Z, \dots, g_k Z$ generate $G/Z$.
+  (2) Every coset is a product of the $g_i Z$ and their inverses, so every element of $G$ is a product of elements $g_i^{\pm 1}$ followed by an element of $Z$.
+  (3) Since $G/Z$ is abelian, $g_i Z \cdot g_j Z = g_j Z \cdot g_i Z$ for all $i, j$.
+  (4) Hence $g_i g_j = g_j g_i$ for all $i, j$.
+  (5) Elements of $Z$ commute with everything, and the $g_i$ and their inverses commute with one another, so any two elements written as in (2) commute.
+  (6) So $G$ is abelian.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 487
+  last: 511
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

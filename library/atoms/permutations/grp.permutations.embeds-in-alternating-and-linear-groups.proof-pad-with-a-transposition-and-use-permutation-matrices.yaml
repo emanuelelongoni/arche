@@ -1,0 +1,37 @@
+id: grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A: pad with a transposition, and use permutation matrices.**
+
+  *Idea.* An odd permutation of $\lbrace 1, \dots, n \rbrace$ becomes even if it also swaps two new points; a permutation of a basis is an invertible matrix.
+
+  *Part 1.* By Cayley's theorem $G$ is isomorphic to a subgroup of $S_n$, $n = |G|$ ([[grp.permutations.cayley]]), so it is enough to embed $S_n$ in $A_{n+2}$ for $n \ge 1$, including the trivial group. Let $\tau = (n{+}1\ \ n{+}2) \in S_{n+2}$ and regard each $\sigma \in S_n$ as a permutation of $\lbrace 1, \dots, n+2 \rbrace$ fixing $n+1$ and $n+2$. Define
+
+  $$\theta(\sigma) = \begin{cases} \sigma & \text{if } \sigma \text{ is even,} \\ \sigma\tau & \text{if } \sigma \text{ is odd.} \end{cases}$$
+
+  Equivalently $\theta(\sigma) = \sigma\,\tau^{e(\sigma)}$, where $e(\sigma) \in \lbrace 0, 1 \rbrace$ and $\mathrm{sgn}(\sigma) = (-1)^{e(\sigma)}$. Every $\theta(\sigma)$ is even: if $\sigma$ is odd, $\sigma\tau$ is a product of two odd permutations. $\theta$ is a homomorphism: $\tau$ moves only $n+1$ and $n+2$, which every $\sigma$ fixes, so $\tau$ commutes with each $\sigma$ ([[grp.permutations.disjoint-permutations-commute]]), and $\tau^2 = e$; hence $\theta(\sigma)\theta(\sigma') = \sigma\sigma'\tau^{e(\sigma) + e(\sigma')}$, and $e(\sigma) + e(\sigma')$ has the same parity as $e(\sigma\sigma')$ because the sign is multiplicative ([[grp.permutations.sign]]). $\theta$ is injective: $\theta(\sigma)$ agrees with $\sigma$ on $1, \dots, n$. So $G \cong$ a subgroup of $S_n \cong \theta(S_n) \le A_{n+2}$.
+
+  *Part 2.* Let $e_1, \dots, e_n$ be the standard basis of $F^n$. For $\sigma \in S_n$ let $P_\sigma$ be the matrix of the linear map with $e_i \mapsto e_{\sigma(i)}$: its column $i$ has a $1$ in row $\sigma(i)$ and $0$ elsewhere. Then $P_\sigma P_{\sigma'} e_i = P_\sigma e_{\sigma'(i)} = e_{\sigma\sigma'(i)} = P_{\sigma\sigma'} e_i$, so $P_\sigma P_{\sigma'} = P_{\sigma\sigma'}$; $P_\sigma P_{\sigma^{-1}} = P_e = I$, so $P_\sigma$ is invertible; and $P_\sigma = I$ forces $\sigma(i) = i$ for all $i$. So $\sigma \mapsto P_\sigma$ embeds $S_n$, and with it $G$, in $GL_n(F)$. Nothing about $F$ is used beyond $0 \ne 1$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 313
+  last: 329
+cited_uses:
+- atom: grp.permutations.cayley
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
+legacy_target: grp.permutations.embeds-in-alternating-and-linear-groups
+references:
+- grp.permutations.cayley
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
+  packaging:
+  - Direct, by explicit embeddings.

@@ -1,0 +1,38 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $\overline{7/60} = \overline{1/4} + \overline{2/3} + \overline{1/5}$, and this is the only way.
+
+  Let $x = \overline{7/60}$, of order $60 = 4 \cdot 15$. Since $1 = 16 - 15$, $x = 16x - 15x$. Here $16x = \overline{112/60} = \overline{13/15}$ is killed by $15$, and $-15x = \overline{-7/4} = \overline{1/4}$ is killed by $4$. Repeat for $y = \overline{13/15}$ with $1 = 6 - 5$: $6y = \overline{78/15} = \overline{1/5}$ and $-5y = \overline{-13/3} = \overline{2/3}$. Check: $1/4 + 2/3 + 1/5 = 67/60 = 1 + 7/60$.
+
+  Uniqueness: if $x_2 + x_3 + x_5 = x_2' + x_3' + x_5'$, then $x_2 - x_2' = (x_3' - x_3) + (x_5' - x_5)$. The left side has order a power of $2$, and the right side is killed by a power of $15$. An element whose order divides both a power of $2$ and a power of $15$ has order $1$. So $x_2 = x_2'$, and in the same way $x_3 = x_3'$ and $x_5 = x_5'$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 803
+  last: 820
+solves: x.grp.zoo.rationals-and-pruefer-groups.14
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing
+    $1 = um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$
+    is split into its parts of prime-power order).'
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing
+    $1 = um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$
+    is split into its parts of prime-power order).'
+references:
+- grp.abelian.primary-decomposition
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing $1
+    = um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$ is
+    split into its parts of prime-power order).'
+  related_uses:
+  - '[[grp.abelian.primary-decomposition]] does this for every finite abelian group, and [[grp.products.crt]]
+    is the same computation for $\mathbb{Z}/60$. Applied to every class, it shows that $\mathbb{Q}/\mathbb{Z}$
+    is the direct sum of the groups $\mathbb{Z}(p^\infty)$.'

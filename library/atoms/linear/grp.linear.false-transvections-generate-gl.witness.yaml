@@ -1,0 +1,16 @@
+id: grp.linear.false-transvections-generate-gl.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $\mathrm{diag}(2, 1) \in GL_2(\mathbb{F}_3)$ has determinant $2 \ne 1$, and every product of transvections has determinant $1$. In general the transvections generate $SL_n(F)$ ([[grp.linear.transvections-generate]]), which is all of $GL_n(F)$ only when $F^\ast = \lbrace 1 \rbrace$, that is, $F = \mathbb{F}_2$.
+
+  *Where the argument fails.* The reduction of Proof A ends at $\mathrm{diag}(1, \dots, 1, \det A)$, and the last entry can be changed only by a matrix of determinant other than $1$ ([[grp.linear.row-reduction-in-gl]]).
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 460
+  last: 468
+refutes: grp.linear.false-transvections-generate-gl
+references:
+- grp.linear.row-reduction-in-gl
+- grp.linear.transvections-generate

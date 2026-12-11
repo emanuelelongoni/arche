@@ -1,0 +1,39 @@
+id: grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A that every transitive action is a coset action: the orbit–stabiliser bijection respects the action.**
+
+  *Idea.* Two elements send $x$ to the same point exactly when they lie in the same coset of $G_x$; that is well-definedness and injectivity together. Equivariance is the second axiom of the action.
+
+  Let $g, g' \in G$. The set of elements carrying $x$ to $g \cdot x$ is the coset $gG_x$ ([[grp.actions.transporter-is-coset]]). So $g' \cdot x = g \cdot x$ holds exactly when $g' \in gG_x$, that is when $g'G_x = gG_x$. Read from right to left, this says that $\varphi(gG_x) = g \cdot x$ does not depend on the choice of $g$ in its coset; read from left to right, that $\varphi$ is injective. The image of $\varphi$ is $\lbrace g \cdot x : g \in G \rbrace = G \cdot x$. For $k \in G$, $\varphi(k \cdot gG_x) = \varphi(kgG_x) = (kg) \cdot x = k \cdot (g \cdot x) = k \cdot \varphi(gG_x)$, by the second axiom of an action, so $\varphi$ is equivariant. Hence $\varphi$ is an equivariant bijection from $G/G_x$ onto $G \cdot x$, which is an action of $G$ by [[grp.actions.decomposition-into-transitive-actions]]. If $G$ is transitive, $G \cdot x = X$. Conversely $G/H$ is transitive and the stabiliser of the point $H$ is $H$, by parts 3 and 4 of [[grp.actions.coset-action]]. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 332
+  last: 341
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
+    [[grp.actions.coset-action]].'
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
+    [[grp.actions.coset-action]].'
+- atom: grp.actions.decomposition-into-transitive-actions
+  citation: '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
+    [[grp.actions.coset-action]].'
+- atom: grp.actions.transporter-is-coset
+  citation: '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
+    [[grp.actions.coset-action]].'
+legacy_target: grp.actions.transitive-is-coset-action
+references:
+- grp.actions.action
+- grp.actions.coset-action
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.transporter-is-coset
+annotations:
+  uses_note:
+  - '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
+    [[grp.actions.coset-action]].'
+  packaging:
+  - 'Direct: an explicit bijection.'

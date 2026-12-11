@@ -1,0 +1,42 @@
+id: grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on transitive subgroups: correct an element of $G$ by one of the stabiliser.**
+
+  *Idea.* If $H$ can already move $x$ to wherever $g$ moves it, then $g$ differs from an element of $H$ by an element fixing $x$; conversely, a factorisation $g = hs$ shows that $h$ moves $x$ where $g$ does.
+
+  *Part 1, only if.* Let $H$ be transitive. Then $X$ is not empty and $H \cdot x = X$ for every $x$; since $H \cdot x \subseteq G \cdot x$, also $G \cdot x = X$, and $G$ is transitive. Fix $x \in X$ and let $g \in G$. The point $g \cdot x$ lies in $X = H \cdot x$, so $g \cdot x = h \cdot x$ for some $h \in H$. Then $(h^{-1}g) \cdot x = x$, so $s = h^{-1}g$ lies in $G_x$, and $g = hs \in HG_x$. So $G \subseteq HG_x$, and the other inclusion holds because $H$ and $G_x$ lie in $G$.
+
+  *Part 2, which also gives the "if" of part 1.* Let $G$ be transitive and $G = HG_x$ for one point $x$. Let $y \in X$. By transitivity $y = g \cdot x$ for some $g \in G$; write $g = hs$ with $h \in H$ and $s \in G_x$. Then $y = h \cdot (s \cdot x) = h \cdot x$. So $H \cdot x = X$, and $H$ is transitive. By the "only if" half, $G = HG_y$ for every $y$.
+
+  *Part 3.* $G$ is transitive on $G/K$ and the stabiliser of the point $K$ is $K$ ([[grp.actions.coset-action]], parts 3 and 4). By parts 1 and 2 with $x = K$, $H$ is transitive on $G/K$ exactly when $G = HK$. If $G$ is finite, $HK \subseteq G$ and $|HK| = |H|\,|K| / |H \cap K|$ ([[grp.cosets.product-formula]]), so $G = HK$ exactly when $|H|\,|K| / |H \cap K| = |G|$, that is $|H| / |H \cap K| = |G|/|K| = [G:K]$. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 434
+  last: 447
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.actions.transitive-action
+  citation: '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]],
+    [[grp.cosets.product-formula]].'
+legacy_target: grp.actions.transitive-subgroup-factorisation
+references:
+- grp.actions.action
+- grp.actions.coset-action
+- grp.actions.transitive-action
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]], [[grp.cosets.product-formula]].'
+  packaging:
+  - Direct; part 1 by two inclusions.

@@ -1,0 +1,25 @@
+id: grp.order.normal-subgroup-lattice.proof-fixed-points-of-lattice-automorphisms.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A works with elements and needs only that each $\alpha$ is
+  a homomorphism, so it covers endomorphisms and the fully invariant subgroups; it also gives the formula
+  $M \vee N = MN$. Proof B never looks at an element of $G$: it sees normality as being fixed by a group
+  of lattice automorphisms, namely the action of $G$ on $\operatorname{Sub}(G)$ by conjugation ([[grp.actions.conjugation-on-subgroups]]),
+  and the conclusion holds for the fixed points of any set of automorphisms of any complete lattice. Proof
+  B can be stretched to endomorphisms after all. For an endomorphism $\alpha$, the map $\alpha_\ast$ is
+  order-preserving and preserves all joins, since $\alpha(\langle S \rangle) = \langle \alpha(S) \rangle$,
+  but not meets; the condition $\alpha(H) \subseteq H$ says that $H$ is a pre-fixed point, $\alpha_\ast(H)
+  \le H$. The pre-fixed points of an order-preserving map are closed under meets (the first step of Proof
+  A of [[grp.order.knaster-tarski]]), and those of a join-preserving map under joins. So the two proofs
+  meet: Proof A is this argument written out with elements.'
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 336
+  last: 355
+source_proof_group:
+- grp.order.normal-subgroup-lattice.proof-conjugate-each-factor
+- grp.order.normal-subgroup-lattice.proof-fixed-points-of-lattice-automorphisms
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.order.knaster-tarski

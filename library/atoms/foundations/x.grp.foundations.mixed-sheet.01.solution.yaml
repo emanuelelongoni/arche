@@ -1,0 +1,45 @@
+id: x.grp.foundations.mixed-sheet.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) The identity is $r$. Inverses: $p^{-1} = s$, $s^{-1} = p$, $u^{-1} = w$, $w^{-1} = u$, and each of $q, r, t, v$ is its own inverse. Orders: $r$ has order $1$; $q, t, v$ have order $2$; $p, s, u, w$ have order $4$. (b) Abelian, not cyclic. (c) $(\mathbb{Z}/15)^\times$.
+
+  (a) Row $r$ and column $r$ repeat the labels, so $rx = xr = x$ for all $x$, and the identity of a group is unique ([[grp.foundations.identity-and-inverse-unique]]). The inverse of $x$ is the label of the column in which row $x$ has the entry $r$. The diagonal gives the squares: $p^2 = q$, $q^2 = r$, $s^2 = q$, $t^2 = r$, $u^2 = q$, $v^2 = r$, $w^2 = q$. So $q, t, v$ have order $2$. Each of $p, s, u, w$ has square $q \ne r$ and fourth power $q^2 = r$; its order divides $4$ and is not $1$ or $2$, so it is $4$.
+
+  (b) The table is unchanged when rows and columns are exchanged (it is symmetric about the diagonal), so $xy = yx$ for all $x, y$. A group of order $8$ is cyclic exactly when it has an element of order $8$ (part 2 of [[grp.foundations.order-of-cyclic-group]]), and there is none.
+
+  (c) An isomorphism keeps orders and commutativity ([[grp.foundations.isomorphism-preserves-order]]). $\mathbb{Z}/8$ has an element of order $8$; $D_4$ is not abelian; in $(\mathbb{Z}/24)^\times$ every square is $1$, so it has no element of order $4$. That leaves $(\mathbb{Z}/15)^\times = \lbrace 1, 2, 4, 7, 8, 11, 13, 14 \rbrace$, in which $4, 11, 14$ have order $2$ and $2, 7, 8, 13$ have order $4$. Equal numbers of elements of each order do not yet give an isomorphism, so one has to be written down.
+
+  In the table, $p$ has order $4$ with powers $p, q, s, r$, and $t$ has order $2$ and is not a power of $p$. Column $t$ gives $pt = u$, $qt = v$, $st = w$. So every element is $p^i t^j$ for exactly one pair $0 \le i \le 3$, $0 \le j \le 1$. In $(\mathbb{Z}/15)^\times$ the element $7$ has order $4$ with powers $7, 4, 13, 1$, and $11$ has order $2$ and is not among them; $7 \cdot 11 \equiv 2$, $4 \cdot 11 \equiv 14$, $13 \cdot 11 \equiv 8$. So every unit is $7^i 11^j$ for exactly one such pair. Let $f(p^i t^j) = 7^i 11^j$:
+
+  $$r \mapsto 1, \quad p \mapsto 7, \quad q \mapsto 4, \quad s \mapsto 13, \quad t \mapsto 11, \quad u \mapsto 2, \quad v \mapsto 14, \quad w \mapsto 8 .$$
+
+  Both groups are abelian, $p^4 = r$, $t^2 = r$, $7^4 \equiv 1$ and $11^2 \equiv 1$; so $(p^i t^j)(p^k t^l) = p^{i+k} t^{j+l}$ with the exponents reduced mod $4$ and mod $2$, and the same rule holds for $7$ and $11$. Hence $f$ respects products, and it is a bijection.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 365
+  last: 405
+solves: x.grp.foundations.mixed-sheet.01
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], to rule out three of the four candidates; [[tech.rewrite-to-a-normal-form]],
+    to write both groups as $x^i y^j$ and match them.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.distinguish-by-an-invariant]], to rule out three of the four candidates; [[tech.rewrite-to-a-normal-form]],
+    to write both groups as $x^i y^j$ and match them.'
+references:
+- grp.foundations.eg-cyclic-or-not-units-mod-5-and-15
+- grp.foundations.false-same-order-isomorphic
+- grp.foundations.identity-and-inverse-unique
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.order-of-cyclic-group
+- tech.distinguish-by-an-invariant
+- tech.rewrite-to-a-normal-form
+- x.grp.foundations.group-axioms.07
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], to rule out three of the four candidates; [[tech.rewrite-to-a-normal-form]],
+    to write both groups as $x^i y^j$ and match them.'
+  related_uses:
+  - '[[x.grp.foundations.group-axioms.07]]; [[grp.foundations.eg-cyclic-or-not-units-mod-5-and-15]]; [[grp.foundations.false-same-order-isomorphic]].'

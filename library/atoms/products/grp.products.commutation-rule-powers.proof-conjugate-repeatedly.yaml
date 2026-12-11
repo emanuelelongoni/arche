@@ -1,0 +1,34 @@
+id: grp.products.commutation-rule-powers.proof-conjugate-repeatedly
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on moving powers: conjugate repeatedly.**
+
+  *Idea.* Conjugating by $b$ once raises $a$ to the power $t$; conjugating $j$ times raises it to the power $t$ a total of $j$ times, that is, to the power $t^j$. A power $a^k$ then follows because conjugation respects powers.
+
+  *The case $k = 1$, by induction on $j \ge 0$.* For $j = 0$ both sides are $a = a^{t^0}$. Suppose $b^j a b^{-j} = a^{t^j}$ for some $j \ge 0$. Then
+
+  $$b^{j+1} a\, b^{-(j+1)} = b\,\bigl(b^j a b^{-j}\bigr)\,b^{-1} = b\, a^{t^j}\, b^{-1} = \bigl(b a b^{-1}\bigr)^{t^j} = \bigl(a^t\bigr)^{t^j} = a^{t^{j+1}} .$$
+
+  The third equality is $g x^s g^{-1} = (g x g^{-1})^s$ for an integer $s$ ([[grp.foundations.conjugate-power]]), here with $s = t^j$, which is an integer (negative if $t$ is negative and $j$ odd). The last is $(x^u)^v = x^{uv}$ ([[grp.foundations.laws-of-exponents]]).
+
+  *Any $k$.* By [[grp.foundations.conjugate-power]] again, $b^j a^k b^{-j} = (b^j a b^{-j})^k = (a^{t^j})^k = a^{k t^j}$. Multiplying both sides on the right by $b^j$ gives the second form. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 344
+  last: 359
+cited_uses:
+- atom: grp.foundations.conjugate-power
+  citation: '[[grp.foundations.conjugate-power]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.conjugate-power]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.products.commutation-rule-powers
+references:
+- grp.foundations.conjugate-power
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.conjugate-power]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Induction on $j$, then a direct step.

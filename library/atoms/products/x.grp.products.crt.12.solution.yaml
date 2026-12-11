@@ -1,0 +1,33 @@
+id: x.grp.products.crt.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $\mathbb{Z}/360 \cong \mathbb{Z}/8 \times \mathbb{Z}/9 \times \mathbb{Z}/5$ by $x \mapsto (x \bmod 8, x \bmod 9, x \bmod 5)$; the three residues are $225$, $280$, $216$. (b) $96$ both ways.
+
+  (a) $360 = 2^3 \cdot 3^2 \cdot 5$, so [[grp.products.crt-prime-powers]] gives the isomorphism. The residue for $\mathbb{Z}/8$ is a multiple of $45$ that is $1$ modulo $8$: $45 \equiv 5 \pmod 8$ and $5 \cdot 5 = 25 \equiv 1$, so $5 \cdot 45 = 225$. For $\mathbb{Z}/9$: a multiple of $40$, $40 \equiv 4 \pmod 9$ and $4 \cdot 7 = 28 \equiv 1$, so $7 \cdot 40 = 280$. For $\mathbb{Z}/5$: a multiple of $72$, $72 \equiv 2 \pmod 5$ and $2 \cdot 3 = 6 \equiv 1$, so $3 \cdot 72 = 216$. As a check, $225 + 280 + 216 = 721 \equiv 1 \pmod{360}$, which is the residue corresponding to $(1, 1, 1)$, as it must be.
+
+  (b) *Directly.* The generators of $\mathbb{Z}/360$ are the residues coprime to $360$ ([[grp.foundations.generators-of-cyclic]]), and $\varphi(360) = 360 \cdot \tfrac12 \cdot \tfrac23 \cdot \tfrac45 = 96$.
+  *Through the product.* An isomorphism carries generators to generators. By Exercise 7, $(a, b, c)$ generates $\mathbb{Z}/8 \times \mathbb{Z}/9 \times \mathbb{Z}/5$ exactly when each entry generates its factor: $\varphi(8) \cdot \varphi(9) \cdot \varphi(5) = 4 \cdot 6 \cdot 4 = 96$ choices.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 785
+  last: 804
+solves: x.grp.products.crt.12
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-two-ways]] in (b).'
+- atom: tech.count-two-ways
+  citation: '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-two-ways]] in (b).'
+references:
+- grp.abelian.primary-decomposition
+- grp.foundations.generators-of-cyclic
+- grp.foundations.totient-multiplicative
+- grp.products.crt-prime-powers
+- tech.argue-one-prime-at-a-time
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-two-ways]] in (b).'
+  related_uses:
+  - '[[grp.foundations.totient-multiplicative]]; Exercise 8(b); [[grp.abelian.primary-decomposition]].'

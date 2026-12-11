@@ -1,0 +1,25 @@
+id: x.grp.homs.second-isomorphism.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** For $H = \langle s \rangle$: $H \cap N = \lbrace e \rbrace$, $HN = \lbrace e, r^2, s, r^2 s \rbrace$ with $r^2 s = (1\,3)$, and $HN/N$ has order $2$; it is isomorphic to $H$. For $H = \langle r \rangle$: $H \cap N = N$, $HN = \langle r \rangle$, and $HN/N$ has order $2$; it is not isomorphic to $H$, which has order $4$.
+
+  $N$ is normal: $r^2$ commutes with $r$, and $sr^2s^{-1} = r^{-2} = r^2$, so $r^2$ commutes with both generators and hence with all of $D_4$. For $H = \langle s \rangle = \lbrace e, s \rbrace$, the element $s$ is not $r^2$, so $H \cap N = \lbrace e \rbrace$ and $HN = \lbrace e, s, r^2, r^2 s \rbrace$. Here $r^2 = (1\,3)(2\,4)$, and $r^2 s = (1\,3)(2\,4)(2\,4) = (1\,3)$. By [[grp.homs.complement-copies-quotient]], $HN/N \cong H$. For $H = \langle r \rangle$, $N \subseteq H$, so $HN = H$ and $H \cap N = N$, and $HN/N = \langle r \rangle/\lbrace e, r^2 \rbrace$ has $4/2 = 2$ elements. The theorem gives $H/(H \cap N) = \langle r \rangle/N$ on both sides, which is no information, as always when $N \le H$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 406
+  last: 421
+solves: x.grp.homs.second-isomorphism.02
+techniques: []
+references:
+- grp.homs.complement-copies-quotient
+- grp.homs.eg-s4-modulo-v4
+- grp.homs.false-hn-over-n-is-h
+annotations:
+  technique_note:
+  - None from the registry. The solution lists two small products and applies the corollary.
+  related_uses:
+  - The second case is the witness pattern of [[grp.homs.false-hn-over-n-is-h]]; the first is an instance
+    of [[grp.homs.complement-copies-quotient]] with $HN \ne G$, like the subgroup $\langle (1\,2) \rangle$
+    in [[grp.homs.eg-s4-modulo-v4]].

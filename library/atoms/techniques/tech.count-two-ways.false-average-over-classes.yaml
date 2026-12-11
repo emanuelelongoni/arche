@@ -1,0 +1,16 @@
+id: tech.count-two-ways.false-average-over-classes
+kind: refuted-claim
+cluster: techniques
+status: draft
+body: |-
+  **False: "the number of orbits is the average number of fixed points, taking one element from each conjugacy class."**
+
+  *The claim.* Let a finite group $G$ act on a finite set $X$, and let $g_1, \dots, g_k$ be representatives of the conjugacy classes of $G$. Then the number of orbits is $\frac{1}{k}\sum_{i=1}^{k} |\operatorname{fix}(g_i)|$.
+
+  *Why it is tempting.* Conjugate elements fix the same number of points ([[grp.actions.fixed-points-constant-on-classes]]), so one element per class seems to carry all the information, and computing one fixed-point count per class is how the averaging formula is used in practice.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 210
+  last: 220
+references:
+- grp.actions.fixed-points-constant-on-classes

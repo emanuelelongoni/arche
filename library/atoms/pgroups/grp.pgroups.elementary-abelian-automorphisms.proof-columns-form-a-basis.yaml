@@ -1,0 +1,49 @@
+id: grp.pgroups.elementary-abelian-automorphisms.proof-columns-form-a-basis
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: the columns of an automorphism form a basis.**
+
+  *Idea.* An automorphism is an invertible linear map; it is fixed by the images of $e_1, \dots, e_n$, and those images must form a basis. Count bases one vector at a time.
+
+  By part 3 of [[grp.pgroups.elementary-abelian]] the automorphisms of $\mathbb{F}_p^n$ are its invertible linear maps. A linear map $\alpha$ satisfies $\alpha(\sum a_j e_j) = \sum a_j \alpha(e_j)$, so it is fixed by the tuple $(\alpha(e_1), \dots, \alpha(e_n))$, and every tuple $(u_1, \dots, u_n)$ comes from exactly one linear map, $\sum a_j e_j \mapsto \sum a_j u_j$. That map is onto if and only if the $u_j$ span, and one-to-one if and only if $\sum a_j u_j = 0$ forces all $a_j = 0$, that is, if and only if the $u_j$ are independent. So $\alpha$ is invertible exactly when $(u_1, \dots, u_n)$ is a basis, exactly when the matrix with columns $u_j$ is invertible. Composition of maps corresponds to the product of matrices, so $\alpha \mapsto$ (matrix of $\alpha$) is an isomorphism $\operatorname{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$ ([[grp.homs.automorphism-group]]).
+
+  *Part 1.* Count ordered bases $(u_1, \dots, u_n)$ by choosing the vectors in turn. Suppose $u_1, \dots, u_i$ are independent. Their combinations $\sum_{j \le i} a_j u_j$ are $p^i$ different vectors, by independence, and they form the span. The tuple $(u_1, \dots, u_{i+1})$ is independent exactly when $u_{i+1}$ is outside that span. If $u_{i+1}$ is inside, it gives a relation. If $u_{i+1}$ is outside and $\sum_{j \le i+1} a_j u_j = 0$, then $a_{i+1} = 0$, for otherwise $u_{i+1} = -a_{i+1}^{-1} \sum_{j \le i} a_j u_j$ would be inside; the relation is then among $u_1, \dots, u_i$, so every $a_j$ is $0$ by their independence. So there are $p^n - p^i$ choices for $u_{i+1}$, and
+
+  $$|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1}) ,$$
+
+  as in [[grp.linear.order-of-gl]].
+
+  *Part 2.* Let $\beta$ and $\gamma$ be the automorphisms with $\beta(e_j) = u_j$ and $\gamma(e_j) = w_j$. Then $\gamma \beta^{-1}$ sends $u_j$ to $w_j$. Any automorphism doing so agrees with $\gamma \beta^{-1}$ on a basis, so it is $\gamma \beta^{-1}$.
+
+  *Part 3.* A basis $w_1, \dots, w_k$ of a subspace $W$ can be extended to a basis of $\mathbb{F}_p^n$: add vectors outside the current span one at a time, as in part 1, until the span is everything. Given two subspaces $W, W'$ of dimension $k$, extend a basis of each and use part 2 to map the first extended basis to the second; the automorphism maps $W$ onto $W'$. Subgroups of order $p^k$ are the subspaces of dimension $k$ ([[grp.pgroups.elementary-abelian]], and a $k$-dimensional space has $p^k$ vectors by part 1's count). The case $k = 1$, with $W = \langle v \rangle$ and $W' = \langle v' \rangle$ and the bases $v$ and $v'$, sends $v$ to $v'$: the action on non-zero vectors is transitive. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 279
+  last: 298
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
+    [[grp.linear.regular-action-on-bases]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
+    [[grp.linear.regular-action-on-bases]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
+    [[grp.linear.regular-action-on-bases]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
+    [[grp.linear.regular-action-on-bases]].'
+legacy_target: grp.pgroups.elementary-abelian-automorphisms
+references:
+- grp.homs.automorphism-group
+- grp.linear.order-of-gl
+- grp.linear.regular-action-on-bases
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
+    [[grp.linear.regular-action-on-bases]].'
+  packaging:
+  - Direct; the count is by successive choices.

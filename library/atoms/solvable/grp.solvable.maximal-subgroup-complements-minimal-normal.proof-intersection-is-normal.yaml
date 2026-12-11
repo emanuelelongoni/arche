@@ -1,0 +1,36 @@
+id: grp.solvable.maximal-subgroup-complements-minimal-normal.proof-intersection-is-normal
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the complement theorem: $M \cap N$ is normal in $G$.**
+
+  *Idea.* Maximality gives $MN = G$. The intersection $M \cap N$ is normalised by $M$, because $M$ normalises both $M$ and $N$, and by $N$, because $N$ is abelian. So it is normalised by $MN = G$, and minimality makes it trivial.
+
+  *Proof.* Since $N \trianglelefteq G$, the product $MN = \lbrace mn : m \in M,\ n \in N \rbrace$ is a subgroup of $G$ ([[grp.cosets.product-is-subgroup]]). It contains $M$, and it contains $N$, which is not inside $M$; so $MN \ne M$. By the maximality of $M$, $MN = G$.
+
+  Let $D = M \cap N$. For $m \in M$: $mMm^{-1} = M$ and $mNm^{-1} = N$, so $mDm^{-1} \subseteq M \cap N = D$. For $n \in N$ and $x \in D$: $x \in N$ and $N$ is abelian, so $nxn^{-1} = x$; hence $nDn^{-1} = D$. Every $g \in G$ is a product $g = mn$ with $m \in M$ and $n \in N$, since $G = MN$; so $gDg^{-1} = m(nDn^{-1})m^{-1} = mDm^{-1} \subseteq D$. So $D \trianglelefteq G$. Also $D \le N$, and $D \ne N$ because $N \not\le M$. By the minimality of $N$, $D = 1$. So $M$ is a complement of $N$.
+
+  If $G$ is finite, the product formula ([[grp.cosets.product-formula]]) gives $|G| = |MN| = |M||N| / |M \cap N| = |M||N|$, so $[G:M] = |N|$. $\blacksquare$
+
+
+  The step to watch is "$N$ normalises $D$". It holds because $N$ is abelian, so that conjugation by elements of $N$ fixes $D$ pointwise. A subgroup of $N$ need not be normalised by $N$ when $N$ is not abelian, and then the conclusion fails ([[grp.solvable.false-complement-theorem-without-abelian]]).
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 291
+  last: 306
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+legacy_target: grp.solvable.maximal-subgroup-complements-minimal-normal
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.solvable.false-complement-theorem-without-abelian
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+  packaging:
+  - Direct.

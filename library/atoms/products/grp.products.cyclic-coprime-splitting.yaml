@@ -1,0 +1,16 @@
+id: grp.products.cyclic-coprime-splitting
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem 5 (splitting a cyclic group along coprime factors of its order).** Let $a$ be an element of a group, of finite order $d = d_1 d_2 \cdots d_n$, where $n \ge 1$ and $d_1, \dots, d_n \ge 1$ are pairwise coprime. Put $e_i = d / d_i$ and $a_i = a^{e_i}$. Then:
+
+  1. $a_i$ has order $d_i$;
+  2. every element of $\langle a \rangle$ is a product $x_1 x_2 \cdots x_n$ with $x_i \in \langle a_i \rangle$, so $\langle a \rangle = \langle a_1 \rangle \langle a_2 \rangle \cdots \langle a_n \rangle$ as a set of products;
+  3. the multiplication map $\mu : \langle a_1 \rangle \times \cdots \times \langle a_n \rangle \to \langle a \rangle$, $\mu(x_1, \dots, x_n) = x_1 \cdots x_n$, is an isomorphism. So $\langle a \rangle$ is the internal direct product of $\langle a_1 \rangle, \dots, \langle a_n \rangle$ ([[grp.products.internal-product-of-many]]), and $C_d \cong C_{d_1} \times \cdots \times C_{d_n}$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 172
+  last: 178
+references:
+- grp.products.internal-product-of-many

@@ -1,0 +1,28 @@
+id: grp.free.every-group-a-quotient.proof-free-on-the-underlying-set
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statement 1: use the whole group.**
+
+  *Idea.* The same, with the set of all elements of $G$ in place of a chosen generating set; nothing has to be chosen.
+
+  The underlying set of $G$ generates $G$. Take one symbol $x_g$ for each $g \in G$; the map $x_g \mapsto g$ extends to a homomorphism $F(X_G) \to G$ ([[grp.free.universal-property]]), onto because every $g$ is the image of $x_g$, and $G \cong F(X_G)/K_G$ with $K_G$ its kernel ([[grp.homs.first-isomorphism]]). $\blacksquare$
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 293
+  last: 304
+cited_uses:
+- atom: grp.free.universal-property
+  citation: '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.free.every-group-a-quotient
+references:
+- grp.free.universal-property
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

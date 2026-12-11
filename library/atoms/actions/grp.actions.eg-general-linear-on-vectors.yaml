@@ -1,0 +1,19 @@
+id: grp.actions.eg-general-linear-on-vectors
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (invertible matrices on vectors, and on lines).** Let $GL_n(\mathbb{R})$ be the group of invertible $n \times n$ real matrices and let it act on the column vectors $\mathbb{R}^n$ by $A \cdot v = Av$. Law (A1) is $Iv = v$ and law (A2) is $(AB)v = A(Bv)$, the associativity of matrix multiplication. The permutation representation sends $A$ to the bijection $v \mapsto Av$, whose inverse is $v \mapsto A^{-1} v$.
+
+  *Kernel.* If $Av = v$ for every $v$, then $A e_i = e_i$ for each standard basis vector $e_i$, so the $i$-th column of $A$ is $e_i$ for each $i$, and $A = I$. The action is faithful.
+
+  *Fixed points.* $\mathrm{Fix}(A) = \lbrace v : (A - I) v = 0 \rbrace$ is the null space of $A - I$, a subspace, which is not zero exactly when $1$ is an eigenvalue of $A$. The only vector fixed by the whole group is $0$: for $v \ne 0$ the matrix $2I$ sends $v$ to $2v \ne v$. So $X^G = \lbrace 0 \rbrace$.
+
+  *Lines: an action that is not faithful.* The same group acts on the set of lines through the origin, by $A \cdot L = \lbrace Av : v \in L \rbrace$, which is again a line because $A$ is invertible; the two laws follow from those on vectors. A matrix fixes every line exactly when every non-zero vector is an eigenvector of it. Then $A e_i = \lambda_i e_i$ for each $i$, and for $i \ne j$, $A(e_i + e_j) = \mu (e_i + e_j)$ for some $\mu$, while also $A(e_i + e_j) = \lambda_i e_i + \lambda_j e_j$; comparing coefficients, $\lambda_i = \mu = \lambda_j$. So $A$ is a scalar matrix $\lambda I$ with $\lambda \ne 0$, and conversely every such matrix fixes every line. The kernel is the group of non-zero scalar matrices, and by [[grp.actions.quotient-acts-faithfully]] the quotient of $GL_n(\mathbb{R})$ by it acts faithfully on the lines; that quotient is the projective linear group ([[grp.linear.projective-groups]]).
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 258
+  last: 266
+references:
+- grp.actions.quotient-acts-faithfully
+- grp.linear.projective-groups

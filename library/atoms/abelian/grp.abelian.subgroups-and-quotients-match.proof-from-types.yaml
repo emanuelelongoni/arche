@@ -1,0 +1,28 @@
+id: grp.abelian.subgroups-and-quotients-match.proof-from-types
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of consequence 1: from the elementary divisors.**
+
+  *Idea.* Subgroups and quotients of $G$ have the same possible elementary divisors, namely those dominated by the elementary divisors of $G$; so whatever occurs as one also occurs as the other.
+
+  This is the solution of [[x.grp.abelian.finite-structure.13]]. Let $H \le G$. By part 1 of [[grp.abelian.subgroup-and-quotient-types]], for each prime $p$ the $p$-power elementary divisors of $H$ are dominated, term by term, by those of $G$. By part 2 of the same theorem, applied with $K = H$, $G$ has a quotient isomorphic to $H$. In the same way, the last sentence of part 1, which states the same domination for the quotient group $G/H$, and part 2 applied with $K = G/H$ give a subgroup of $G$ isomorphic to $G/H$. $\blacksquare$
+
+  This proves consequence 1 only. It gives no bijection $\sigma$, so it does not give consequences 2 and 3.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 522
+  last: 535
+cited_uses:
+- atom: grp.abelian.subgroup-and-quotient-types
+  citation: '[[grp.abelian.subgroup-and-quotient-types]] (part 1 for $H$ and for $G/H$; part 2).'
+legacy_target: grp.abelian.subgroups-and-quotients-match
+references:
+- grp.abelian.subgroup-and-quotient-types
+- x.grp.abelian.finite-structure.13
+annotations:
+  uses_note:
+  - '[[grp.abelian.subgroup-and-quotient-types]] (part 1 for $H$ and for $G/H$; part 2).'
+  packaging:
+  - Direct.

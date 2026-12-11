@@ -1,0 +1,45 @@
+id: x.grp.abelian.mixed-sheet.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) *Odd $p$.* $x^2 \equiv 1$ means $p^k \mid (x - 1)(x + 1)$. The two factors differ by $2$, so $p$, being odd, does not divide both. Hence $p^k$ divides one of them: $x \equiv 1$ or $x \equiv -1$. These are different classes, since $p^k > 2$. Two solutions.
+
+  *Powers of $2$.* Modulo $2$ the only class prime to $2$ is $1$: one solution. Modulo $4$: $1$ and $3$, two solutions. Let $k \ge 3$. A solution $x$ is odd, and $x - 1$, $x + 1$ are consecutive even numbers, so exactly one of them is divisible by $4$ and the other is twice an odd number. So $2^k \mid (x-1)(x+1)$ exactly when the factor divisible by $4$ is divisible by $2^{k-1}$, that is, when $x \equiv 1$ or $x \equiv -1$ modulo $2^{k-1}$. Modulo $2^k$ this gives the four classes $1$, $1 + 2^{k-1}$, $-1$, $-1 + 2^{k-1}$, which are different for $k \ge 3$ (the differences $2^{k-1}$, $2$ and $2^{k-1} \pm 2$ are not multiples of $2^k$). Four solutions.
+
+  (b) Let $G = (\mathbb{Z}/n)^\times$, a finite abelian group, and let $N(n)$ be the number of solutions of $x^2 \equiv 1$ modulo $n$, that is, $|G[2]|$. The class $-1$ lies in $G[2]$ and is not $1$, because $n \ge 3$; so $G$ has at least one element of order $2$. By [[grp.abelian.product-of-all-elements-sharp]], $W_n = -1$ if $-1$ is the only element of order $2$, that is if $N(n) = 2$, and $W_n = 1$ if $N(n) > 2$.
+
+  Write $n = 2^a p_1^{k_1} \cdots p_s^{k_s}$ with distinct odd primes $p_i$, $a \ge 0$. A class $x$ modulo $n$ satisfies $x^2 \equiv 1$ modulo $n$ exactly when it does so modulo each prime power, and the classes modulo $n$ correspond to the tuples of classes modulo the prime powers ([[grp.products.crt]]). So $N(n) = N(2^a) \cdot 2^s$, with $N(2^a) = 1, 1, 2, 4$ for $a = 0$, $a = 1$, $a = 2$, $a \ge 3$, by (a). Then $N(n) = 2$ in exactly these cases: $s = 1$ and $a \le 1$, which is $n = p^k$ or $n = 2p^k$; or $s = 0$ and $a = 2$, which is $n = 4$. (With $s = 0$ and $a \le 1$, $n \le 2$, which is excluded.) $\blacksquare$
+
+  (c) $18 = 2 \cdot 3^2$ and $27 = 3^3$ are of the listed forms: $W_{18} \equiv -1 = 17$ and $W_{27} \equiv -1 = 26$. $20 = 4 \cdot 5$ and $24 = 8 \cdot 3$ are not: $W_{20} = W_{24} = 1$, with $N(20) = 2 \cdot 2 = 4$ and $N(24) = 4 \cdot 2 = 8$, as in the pair.
+
+  *Remark.* For $n = p$ prime this is Wilson's theorem, $(p-1)! \equiv -1$. The values of $n$ in (b) with $W_n \equiv -1$, together with $n = 1$ and $n = 2$, are exactly those for which $(\mathbb{Z}/n)^\times$ is cyclic ([[grp.zoo.units-mod-n]]); one direction is visible here, since a cyclic group has at most one element of order $2$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 491
+  last: 518
+solves: x.grp.abelian.mixed-sheet.10
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.pair-off-with-an-involution]], through the theorem; [[tech.count-elements-by-order]],
+    for the solutions of $x^2 = 1$.'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]], through the theorem; [[tech.count-elements-by-order]],
+    for the solutions of $x^2 = 1$.'
+references:
+- grp.abelian.product-of-all-elements-sharp
+- grp.products.crt
+- grp.zoo.units-mod-n
+- tech.count-elements-by-order
+- tech.pair-off-with-an-involution
+- x.grp.abelian.characters.17
+- x.grp.abelian.exponent.02
+- x.grp.abelian.exponent.10
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]], through the theorem; [[tech.count-elements-by-order]], for
+    the solutions of $x^2 = 1$.'
+  related_uses:
+  - '[[x.grp.abelian.exponent.10]] is the case of a prime; [[x.grp.abelian.exponent.02]] computes three
+    instances; [[x.grp.abelian.characters.17]] finds the $n$ for which every unit is a solution of $x^2
+    = 1$.'

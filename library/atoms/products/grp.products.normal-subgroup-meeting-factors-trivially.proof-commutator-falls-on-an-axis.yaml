@@ -1,0 +1,62 @@
+id: grp.products.normal-subgroup-meeting-factors-trivially.proof-commutator-falls-on-an-axis
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the proposition on normal subgroups: a commutator falls on an axis.**
+
+  *Idea.* Commuting an element $(a, b)$ of $N$ with $(g, e)$ gives an element of $N$ whose second entry is $e$; it lies on the first axis, where $N$ has only the identity.
+
+  *Part 1.* Let $(a, b) \in N$ and $g \in G$. The element
+
+  $$c = (g, e)(a, b)(g, e)^{-1}(a, b)^{-1} = (g a g^{-1} a^{-1},\ b b^{-1}) = (g a g^{-1} a^{-1}, e)$$
+
+  lies in $N$, because $(g, e)(a, b)(g, e)^{-1} \in N$ by normality and $(a, b)^{-1} \in N$. It also lies in $G \times 1$. So $c = (e, e)$, that is $ga = ag$. This holds for every $g \in G$, so $a \in Z(G)$. In the same way, with $(e, h)$ in place of $(g, e)$, $b \in Z(H)$. So $N \subseteq Z(G) \times Z(H)$, and this is $Z(G \times H)$ by [[grp.products.centre-of-product]].
+
+  The axis parts of $N$ are trivial by hypothesis, so by [[grp.products.goursat]] $\theta_N$ is an isomorphism $A/1 \to B/1$, that is an isomorphism $\theta : A \to B$ (identifying $a$ with its coset $\lbrace a \rbrace$), and $N = \lbrace (a, \theta(a)) : a \in A \rbrace$. Here $A = p_1(N) \subseteq Z(G)$ and $B \subseteq Z(H)$ by what was just shown.
+
+  Conversely, let $\theta : A \to B$ be an isomorphism with $A \le Z(G)$, $B \le Z(H)$. Its graph $N$ is a subgroup (part 2 of [[grp.products.goursat]] with $A_0 = B_0 = 1$), with trivial axis parts by the same part. It lies in $Z(G) \times Z(H) = Z(G \times H)$, so each of its elements commutes with everything, and $x n x^{-1} = n \in N$ for all $x$: $N$ is normal.
+
+  *Part 2.* Let $G$ and $H$ be simple and non-abelian. $Z(G)$ is a normal subgroup of $G$ ([[grp.cosets.centre]]) other than $G$, so $Z(G) = 1$; likewise $Z(H) = 1$. Let $N \trianglelefteq G \times H$ with axis parts $A_0$, $B_0$. For $g \in G$ and $x \in A_0$, $(g, e)(x, e)(g, e)^{-1} = (g x g^{-1}, e) \in N$, so $A_0 \trianglelefteq G$, and $A_0$ is $1$ or $G$; likewise $B_0$ is $1$ or $H$.
+
+  - If $A_0 = B_0 = 1$, part 1 gives $N \subseteq Z(G) \times Z(H) = 1$.
+  - If $A_0 = G$, then for $(a, b) \in N$ also $(a, e) \in N$, so $(e, b) = (a, e)^{-1}(a, b) \in N$ and $b \in B_0$. So $N \subseteq G \times B_0$; and $N$ contains $G \times 1$ and $1 \times B_0$, hence their product $G \times B_0$. So $N = G \times B_0$, which is $G \times 1$ or $G \times H$.
+  - If $B_0 = H$, in the same way $N$ is $1 \times H$ or $G \times H$.
+
+  All four are normal by [[grp.products.factors-in-product]]. $\blacksquare$
+
+
+  A second proof of part 1 can be built on Goursat's lemma: since the axis parts are trivial, $N$ is the graph of $\theta : A \to B$, and conjugating $(a, \theta(a))$ by $(g, e)$ gives $(g a g^{-1}, \theta(a))$, which lies in $N$ only if $\theta(g a g^{-1}) = \theta(a)$, so $g a g^{-1} = a$ by injectivity. That is the same commutator, read through $\theta$; it is one idea in two packagings, not two ideas.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 316
+  last: 343
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
+    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
+    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+- atom: grp.products.centre-of-product
+  citation: '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
+    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
+    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+- atom: grp.products.goursat
+  citation: '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
+    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+legacy_target: grp.products.normal-subgroup-meeting-factors-trivially
+references:
+- grp.cosets.centre
+- grp.homs.simple-group
+- grp.products.centre-of-product
+- grp.products.factors-in-product
+- grp.products.goursat
+annotations:
+  uses_note:
+  - '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
+    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+  packaging:
+  - Direct; part 2 by cases on the axis parts.

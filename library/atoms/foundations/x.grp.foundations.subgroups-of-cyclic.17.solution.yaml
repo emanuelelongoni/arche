@@ -1,0 +1,51 @@
+id: x.grp.foundations.subgroups-of-cyclic.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Let $G$ have at most four subgroups. If $G = \lbrace e \rbrace$ it is cyclic. Otherwise $\lbrace e \rbrace$ and $G$ are two different subgroups, and there are at most two others.
+
+  *No others.* Any $g \ne e$ generates a subgroup other than $\lbrace e \rbrace$, so $\langle g \rangle = G$.
+
+  *One other, $H$.* $H \ne G$, so choose $g \in G$ outside $H$. Then $g \ne e$ (as $e \in H$), and $\langle g \rangle$ is neither $\lbrace e \rbrace$ nor $H$ (it contains $g$), so $\langle g \rangle = G$.
+
+  *Two others, $H$ and $K$.* No group is the union of two proper subgroups ([[grp.foundations.union-of-two-subgroups]]), so choose $g \in G$ outside $H \cup K$. As before $\langle g \rangle$ is none of $\lbrace e \rbrace, H, K$, so $\langle g \rangle = G$.
+
+  In every case $G$ is cyclic. $\blacksquare$
+
+  (b) By (a), $G$ is cyclic. An infinite cyclic group has infinitely many subgroups ([[grp.foundations.subgroups-of-infinite-cyclic]]), so $G$ is finite, of order $n$, with exactly $\tau(n)$ subgroups, the number of positive divisors of $n$ ([[grp.foundations.subgroups-of-cyclic]]). As in Exercise 9, $\tau(p_1^{a_1} \cdots p_r^{a_r}) = (a_1 + 1) \cdots (a_r + 1)$. So:
+
+  - one subgroup: $n = 1$;
+  - two: $n = p$ prime;
+  - three: $3$ is prime, so $n = p^2$;
+  - four: $4 = 4$ or $2 \cdot 2$, so $n = p^3$ or $n = pq$ with $p \ne q$ primes.
+
+  Cyclic groups of the same order are isomorphic ([[grp.foundations.cyclic-classification]]), so the groups are, up to isomorphism, $C_1$; $C_p$; $C_{p^2}$; and $C_{p^3}$ and $C_{pq}$; for primes $p \ne q$.
+
+  (c) $V_4$ has five subgroups ([[grp.foundations.eg-subgroups-of-small-groups]]) and is not cyclic. By (a), five is the least number of subgroups a non-cyclic group can have.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 875
+  last: 909
+solves: x.grp.foundations.subgroups-of-cyclic.17
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (c). Parts (a) and (b) use none from the registry:
+    (a) finds an element outside every proper subgroup and lets it generate, and (b) counts divisors.'
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.eg-subgroups-of-small-groups
+- grp.foundations.false-never-union-of-three
+- grp.foundations.no-proper-subgroups
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-infinite-cyclic
+- grp.foundations.union-of-two-subgroups
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (c). Parts (a) and (b) use none from the registry: (a)
+    finds an element outside every proper subgroup and lets it generate, and (b) counts divisors.'
+  related_uses:
+  - '[[grp.foundations.no-proper-subgroups]], the case of two subgroups; [[grp.foundations.false-never-union-of-three]],
+    which is why the argument stops at four: $V_4$ is the union of three proper subgroups; [[grp.zoo.counterexamples]].'

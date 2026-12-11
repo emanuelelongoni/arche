@@ -1,0 +1,24 @@
+id: tech.split-with-a-section.eg-torsion-splits-off
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The torsion subgroup of a finitely generated abelian group.** *Serves* [[grp.abelian.torsion-subgroup]] and [[grp.abelian.finitely-generated-structure]], through [[grp.abelian.surjection-onto-free-splits]].
+
+  Let $A$ be a finitely generated abelian group, written additively, and $T$ its torsion subgroup, the elements of finite order. *Then $A = T \oplus F$ with $F$ free abelian of finite rank, and $T$ is finite.*
+
+  The quotient $A/T$ is torsion-free: if $k(a + T) = T$ with $k \ge 1$, then $ka \in T$, so $mka = 0$ for some $m \ge 1$, and $a \in T$. It is finitely generated, as a quotient of $A$. So it is free abelian on some basis $\bar a_1, \dots, \bar a_r$ ([[grp.abelian.torsion-subgroup]]). Choose any $a_i \in A$ with $a_i + T = \bar a_i$. The target $A$ is abelian, so the lifts commute, and the universal property of a free abelian group ([[grp.abelian.free-abelian-group]]) gives a homomorphism $s \colon A/T \to A$ with $s(\bar a_i) = a_i$. The composite of $s$ with the quotient map fixes each $\bar a_i$, so it is the identity. Hence $F = s(A/T) = \langle a_1, \dots, a_r \rangle$ is a complement of $T$, free abelian of rank $r$, and since $A$ is abelian, $A = T \oplus F$. Finally $T \cong A/F$ is finitely generated, being a quotient of $A$, and a finitely generated abelian group whose elements all have finite order is finite ([[grp.abelian.torsion-generators-finite]]).
+
+  What was hidden: the lifts commuted only because $A$ is abelian. The complement is not unique: in $\mathbb{Z} \times \mathbb{Z}/2$ both $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$ complement $T = \lbrace 0 \rbrace \times \mathbb{Z}/2$, one for each lift of the basis element $1$ of the quotient $\mathbb{Z}$ ([[grp.abelian.false-complement-of-torsion-unique]]). And finite generation was used: for an abelian group that is not finitely generated, $A/T$ need not be free and $T$ need not split off ([[grp.abelian.torsion-need-not-split]]).
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 127
+  last: 135
+references:
+- grp.abelian.false-complement-of-torsion-unique
+- grp.abelian.finitely-generated-structure
+- grp.abelian.free-abelian-group
+- grp.abelian.surjection-onto-free-splits
+- grp.abelian.torsion-generators-finite
+- grp.abelian.torsion-need-not-split
+- grp.abelian.torsion-subgroup

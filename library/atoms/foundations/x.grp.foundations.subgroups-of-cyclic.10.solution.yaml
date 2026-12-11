@@ -1,0 +1,39 @@
+id: x.grp.foundations.subgroups-of-cyclic.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  By [[grp.foundations.subgroups-of-cyclic]], $H = \langle x \rangle$ for some $x \in G$, and then $f(H) = f(\langle x \rangle) = \langle f(x) \rangle$, a subgroup of $G$ (part 4 of [[grp.foundations.isomorphism-preserves-order]]).
+
+  *$G$ finite.* $f$ is one-to-one, so $f(H)$ has as many elements as $H$. A finite cyclic group has only one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]), so $f(H) = H$.
+
+  *$G$ infinite.* Let $G = \langle g \rangle$. Then $f(g)$ generates $G$ (part 4 of [[grp.foundations.isomorphism-preserves-order]]), so $f(g) = g^k$ for some $k$ with $g \in \langle g^k \rangle$, which forces $k = 1$ or $k = -1$ (part 3 of [[grp.foundations.order-of-power-infinite]]). Write $H = \langle g^m \rangle$. Then $f(H) = \langle f(g^m) \rangle = \langle f(g)^m \rangle = \langle g^{\pm m} \rangle = \langle g^m \rangle = H$, using $f(g^m) = f(g)^m$ (part 1 of [[grp.foundations.isomorphism-preserves-order]]) and the fact that an element and its inverse generate the same subgroup (part 4 of [[grp.foundations.powers-of-a-power]]). $\blacksquare$
+
+  In the infinite case the order of $H$ does not identify it ([[grp.foundations.false-equal-size-subgroups-of-cyclic-equal]]), so the finite argument cannot be used; the generators of $G$ have to be found instead.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 730
+  last: 749
+solves: x.grp.foundations.subgroups-of-cyclic.10
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]] in the finite case: $H$ is the only subgroup of its order,
+    and isomorphisms keep orders.'
+references:
+- grp.foundations.false-equal-size-subgroups-of-cyclic-equal
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.order-of-power-infinite
+- grp.foundations.powers-of-a-power
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.unique-involution-central
+- grp.homs.aut-of-cyclic
+- grp.homs.characteristic-subgroup
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]] in the finite case: $H$ is the only subgroup of its order, and
+    isomorphisms keep orders.'
+  related_uses:
+  - Subgroups carried to themselves by every automorphism are [[grp.homs.characteristic-subgroup]]; the
+    automorphisms of a cyclic group are found in [[grp.homs.aut-of-cyclic]]; [[grp.foundations.unique-involution-central]]
+    uses uniqueness in the same way.

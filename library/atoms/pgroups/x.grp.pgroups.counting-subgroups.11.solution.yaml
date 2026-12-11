@@ -1,0 +1,30 @@
+id: x.grp.pgroups.counting-subgroups.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  $G$ is not trivial, since the trivial group is cyclic; let $|G| = p^n$ with $n \ge 1$. The maximal subgroups are the subgroups of order $p^{n-1}$, so by [[grp.pgroups.counting-subgroups]] their number $m$ is $1$ modulo $p$. If $m = 1$, then $G$ is cyclic ([[grp.pgroups.cyclic-iff-one-maximal]], or Exercise 10(b)). So $m \ne 1$, and the least number greater than $1$ that is $1$ modulo $p$ is $p + 1$. Hence $m \ge p + 1$.
+
+  Likewise the number $t$ of subgroups of order $p$ is $1$ modulo $p$. If $t = 1$, then by [[grp.pgroups.unique-subgroup-of-order-p]] $G$ is cyclic or $p = 2$ and $G$ is generalised quaternion; the first is excluded. Otherwise $t \ge p + 1$. $\blacksquare$
+
+  Both bounds are attained by $C_p \times C_p$, which has $p + 1$ subgroups of order $p$ and they are also its maximal subgroups. The exception is real: $Q_8$ has one subgroup of order $2$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 626
+  last: 643
+solves: x.grp.pgroups.counting-subgroups.11
+techniques: []
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.sylow.counting
+annotations:
+  technique_note:
+  - None from the registry. The solution combines the congruence with the two characterisations of the
+    case "exactly one".
+  related_uses:
+  - The count of maximal subgroups is [[grp.pgroups.maximal-subgroup-count]], where $m = p + 1$ exactly
+    when $d(G) = 2$; the same "$1$ modulo $p$ and not $1$" step gives $n_p \ge p + 1$ for a Sylow subgroup
+    that is not normal ([[grp.sylow.counting]]).

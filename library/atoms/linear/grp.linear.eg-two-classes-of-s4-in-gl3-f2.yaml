@@ -1,0 +1,18 @@
+id: grp.linear.eg-two-classes-of-s4-in-gl3-f2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (two kinds of subgroup $S_4$ in $GL_3(\mathbb{F}_2)$).** The stabiliser of a line $\ell$ of the Fano plane also has order $168/7 = 24$, since $GL_3(\mathbb{F}_2)$ is transitive on the seven lines (statement 3 of [[grp.linear.regular-action-on-bases]]). By statement 1 of [[grp.linear.points-and-hyperplanes]], $g$ fixes the line $\ker f$ exactly when $g^{-T}$ fixes the point $f^T$; so the automorphism $g \mapsto g^{-T}$ carries each line stabiliser onto a point stabiliser, and line stabilisers are isomorphic to $S_4$ too. Directly: the stabiliser of $\ell$ acts faithfully on the four points off $\ell$, because those four points contain three non-collinear ones (a line meets $\ell$, so it has at most two points off $\ell$) and a matrix fixing three independent vectors is $I$.
+
+  The seven point stabilisers are conjugate to one another and so are the seven line stabilisers ([[grp.actions.stabilisers-conjugate]]). They are fourteen different subgroups: a point stabiliser fixes exactly one point, so different points have different stabilisers, likewise for lines; and a point stabiliser fixes no line, having orbits of sizes $3$ and $4$ on lines. So no point stabiliser is conjugate to a line stabiliser: $GL_3(\mathbb{F}_2)$ has two conjugacy classes of subgroups isomorphic to $S_4$, with seven subgroups in each, exchanged by the automorphism $g \mapsto g^{-T}$. An inner automorphism carries every subgroup to a conjugate of itself, so $g \mapsto g^{-T}$ is not an inner automorphism of $GL_3(\mathbb{F}_2)$.
+
+  By the exhaustive search in the check script, these fourteen are all the subgroups of order $24$ of $GL_3(\mathbb{F}_2)$; that fact is computed there and not proved here.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 423
+  last: 429
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.points-and-hyperplanes
+- grp.linear.regular-action-on-bases

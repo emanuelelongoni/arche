@@ -1,0 +1,17 @@
+id: tech.compare-sizes-to-force-equality.false-injective-endomorphism-is-onto.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  On $\mathbb{Z}$, the map $x \mapsto 2x$ is an injective homomorphism, and $1$ is not a value, since $1$ is odd. On $\mathbb{Q}/\mathbb{Z}$, the map $x \mapsto 2x$ is a surjective homomorphism, since $x + \mathbb{Z}$ is the double of $x/2 + \mathbb{Z}$, and its kernel is $\lbrace \mathbb{Z},\ \tfrac12 + \mathbb{Z} \rbrace$. Every witness is infinite, because for finite groups the statement holds.
+
+  *The step that breaks.* "An injective map from a set to itself takes every value" uses that the set is finite. An infinite set can be in bijection with a proper subset of itself, as $\mathbb{Z}$ is with $2\mathbb{Z}$, so "the same size" in the sense of a bijection does not prevent a proper inclusion. The same failure appears in [[grp.homs.false-injective-endo-onto]], [[grp.free.false-injective-endomorphism-is-surjective]] and [[grp.free.false-surjective-endomorphism-is-injective]].
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 179
+  last: 187
+refutes: tech.compare-sizes-to-force-equality.false-injective-endomorphism-is-onto
+references:
+- grp.free.false-injective-endomorphism-is-surjective
+- grp.free.false-surjective-endomorphism-is-injective
+- grp.homs.false-injective-endo-onto

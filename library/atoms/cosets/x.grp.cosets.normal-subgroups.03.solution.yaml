@@ -1,0 +1,36 @@
+id: x.grp.cosets.normal-subgroups.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) False. (d) True.
+
+  (a) $A_3 \trianglelefteq S_3$, and $(1\,2)(1\,2\,3) = (2\,3) \ne (1\,3) = (1\,2\,3)(1\,2)$ ([[grp.cosets.false-normal-means-elementwise-commuting]]).
+
+  (b) $Q_8$: every subgroup is normal (Exercise 2(b)), and $ij = k \ne -k = ji$.
+
+  (c) $A_3 = \langle (1\,2\,3) \rangle$ is cyclic, so abelian, and normal in $S_3$, but by the computation in (a) $(1\,2\,3)$ does not commute with $(1\,2)$. Since every group of order less than $6$ is abelian (see [[grp.cosets.false-every-subgroup-normal]]), $S_3$ is the smallest group that can serve. Another witness is the rotation group $R = \langle r \rangle$ of $D_n$ for any $n \ge 3$, which is cyclic and normal in $D_n$ ([[grp.cosets.eg-normal-subgroups]]): from $s r s^{-1} = r^{-1}$ we get $sr = r^{-1} s$, and $r^{-1} s \ne rs$ because $r^{-1} \ne r$, as $r^2 \ne e$. Being abelian is a statement about pairs of elements of $A$; commuting with all of $G$ is a statement about pairs with one element outside $A$.
+
+  (d) Write $N = \lbrace e, n \rbrace$ and let $g \in G$. By condition 2, $g n g^{-1} \in N$. It is not $e$, since $g n g^{-1} = e$ would give $n = g^{-1} e g = e$. So $g n g^{-1} = n$, that is $gn = ng$. And $e$ commutes with everything. So $N$ lies in the centre $Z(G)$, the set of central elements (see [[grp.cosets.centre]], later in this cluster).
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 476
+  last: 502
+solves: x.grp.cosets.normal-subgroups.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.centre
+- grp.cosets.eg-normal-subgroups
+- grp.cosets.false-every-subgroup-normal
+- grp.cosets.false-normal-means-elementwise-commuting
+- grp.zoo.smallest-hamiltonian-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Part (d) is the case $p = 2$ of Exercise 19, which needs $G$ finite; part (d) does not. The smallest
+    witnesses here come from the list of small groups, as in [[grp.cosets.false-every-subgroup-normal]]
+    and [[grp.zoo.smallest-hamiltonian-group]].

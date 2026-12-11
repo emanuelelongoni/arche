@@ -1,0 +1,41 @@
+id: x.grp.solvable.commutators.13.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) If $c$ commutes with $x$, then $[x^m, y] = c^m$ for every integer $m$, and $[x, y^n] = c^n$ can fail. If $c$ commutes with $y$, then $[x, y^n] = c^n$ for every integer $n$, and $[x^m, y] = c^m$ can fail.
+
+  (b) *When $c$ commutes with $y$.* From $xy = c\,yx$, conjugation by $x$ sends $y$ to $cy$, so it sends $y^n$ to $(cy)^n$, which is $c^n y^n$ because $c$ and $y$ commute; this holds for negative $n$ too, since conjugation is an automorphism and $(cy)^{-k} = c^{-k}y^{-k}$. So $[x, y^n] = (x y^n x^{-1})\,y^{-n} = c^n$. This is step 2 of Proof A, which used only that $c$ commutes with $y$.
+
+  *When $c$ commutes with $x$.* By induction on $m \ge 0$, $x^m y x^{-m} = c^m y$: for $m = 0$ it is $y = y$, and $x^{m+1} y x^{-(m+1)} = x\,(c^m y)\,x^{-1} = c^m\,(x y x^{-1}) = c^{m+1} y$, moving $c^m$ past $x$. For $m = -k < 0$, conjugate $x^k y x^{-k} = c^k y$ by $x^{-k}$: $y = c^k\, x^{-k} y x^k$, so $x^{-k} y x^k = c^{-k} y$. Hence $[x^m, y] = c^m$ for every integer $m$.
+
+  *Witnesses, in $S_3$.* Let $x = (1\,2\,3)$ and $y = (1\,2)$. Conjugating by relabelling, $y x^{-1} y^{-1} = x$, so $c = x \cdot x = x^2 = (1\,3\,2)$, which commutes with $x$ and not with $y$. Then $[x, y^2] = [x, e] = e$, but $c^2 = x^4 = x \ne e$. With the roles exchanged, $x = (1\,2)$ and $y = (1\,2\,3)$ give $c = y$, which commutes with $y$ and not with $x$, and $[x^2, y] = e \ne c^2$: this is [[grp.solvable.false-commutator-power-rule-without-centrality]].
+
+  So each half of the hypothesis of [[grp.solvable.central-commutator-powers]] controls the exponent on one side, and the two-variable rule $[x^m, y^n] = c^{mn}$ needs both.
+
+  *What else a reader might find.* With only one half of the hypothesis, $(xy)^n$ has no formula of the shape $x^n y^n c^{k}$ with $k$ depending on $n$ alone. The witness of [[grp.solvable.false-power-of-product-without-centrality]] refutes only the exponent $-n(n-1)/2$: there $(xy)^2 = e = x^2 y^2 c$, so $k = 1$ works for that pair. A pair for which no $k$ works lives in $A_4$: let $x = (2\,3\,4)$ and $y = (1\,2)(3\,4)$. Relabelling gives $x y x^{-1} = (1\,3)(2\,4)$, so $c = (1\,3)(2\,4)(1\,2)(3\,4) = (1\,4)(2\,3)$, which commutes with $y$ (both lie in the abelian group $V_4$) and not with $x$. Then $xy = (1\,3\,2)$ and $(xy)^2 = (1\,2\,3)$, which moves $1$ to $2$; but $x^2 y^2 c^k = (2\,4\,3)\,c^k$ is $(2\,4\,3)$, which fixes $1$, or $(2\,4\,3)(1\,4)(2\,3)$, which sends $1$ to $3$. For $n = 3$: $(xy)^3 = e$, while $x^3 y^3 c^k = y\,c^k$ is $(1\,2)(3\,4)$ or $(1\,3)(2\,4)$. The pair $(y, x)$, whose commutator $c^{-1} = c$ commutes with its first element $y$ only, fails in the same way: $(yx)^2 = (1\,4\,2)$, and $y^2 x^2 c^k$ is again one of $(2\,4\,3)$ and $(2\,4\,3)(1\,4)(2\,3)$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 659
+  last: 685
+solves: x.grp.solvable.commutators.13
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.lagrange
+- grp.products.internal-semidirect-product
+- grp.solvable.central-commutator-powers
+- grp.solvable.false-commutator-power-rule-without-centrality
+- grp.solvable.false-power-of-product-without-centrality
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Asking which half of a hypothesis each step uses is the method of the false statements in this lesson,
+    and of [[grp.cosets.lagrange]] against its false converse. Conjugation by $x$ acting on the powers
+    of $y$ as $y \mapsto cy$ is the semidirect-product picture of [[grp.products.internal-semidirect-product]].

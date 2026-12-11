@@ -1,0 +1,26 @@
+id: x.grp.nilpotent.class-two.17.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $p^{2n} + p - 1$.
+
+  The $p$ central elements form $p$ classes of size $1$. For $g \notin Z$, the class of $g$ is $\lbrace g[g, h] : h \in G \rbrace$ by (C2). The map $h \mapsto [g, h]$ is a homomorphism into $G' = Z$, of order $p$ (Exercise 6), and it is not trivial because $g$ is not central; so it is onto $Z$, and the class of $g$ is the coset $gZ$. The $p^{2n+1} - p$ non-central elements therefore fall into $p^{2n} - 1$ classes of size $p$. In all, $p + p^{2n} - 1$ classes. For $p = 2$, $n = 1$ this gives $5$, the number of classes of $D_4$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 813
+  last: 828
+solves: x.grp.nilpotent.class-two.17
+techniques:
+- atom: tech.commutator-map-is-a-homomorphism
+  citation: '[[tech.commutator-map-is-a-homomorphism]].'
+references:
+- grp.actions.class-equation
+- grp.pgroups.extraspecial-classes
+- tech.commutator-map-is-a-homomorphism
+annotations:
+  technique_note:
+  - '[[tech.commutator-map-is-a-homomorphism]].'
+  related_uses:
+  - '[[grp.pgroups.extraspecial-classes]]; the class equation, [[grp.actions.class-equation]], gives the
+    same count from centraliser orders.'

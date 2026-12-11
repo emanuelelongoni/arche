@@ -1,0 +1,25 @@
+id: x.grp.linear.projective-line.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $z \mapsto 5/(z - 2)$, that is $z \mapsto (0z + 5)/(z + 5)$. The coefficients $(a, b, c, d)$ are fixed only up to a common non-zero factor, so any non-zero multiple of $(0, 5, 1, 5)$ is equally right, for instance $(0, 1, 3, 1)$; an answer is checked by its images of $0, 1, 2$. (b) $z \mapsto (1 + z)/(1 - z)$; it sends $3$ to $-2$.
+
+  (a) Pass through $(\infty, 0, 1)$. By the formula of [[grp.linear.pgl2-sharply-three-transitive]], $n_1 : z \mapsto (z - 1)(2 - 0)/((z - 0)(2 - 1)) = 2(z - 1)/z$ sends $0, 1, 2$ to $\infty, 0, 1$. With $\infty$ in third place, $n_2 : z \mapsto (z - 2)/(z - 1)$ sends $1, 2, \infty$ to $\infty, 0, 1$. The element wanted is $n_2^{-1} n_1$. Solving $w = (z - 2)/(z - 1)$ for $z$ gives $n_2^{-1} : w \mapsto (w - 2)/(w - 1)$. With $w = 2(z - 1)/z$: $w - 2 = -2/z$ and $w - 1 = (z - 2)/z$, so the composite is $z \mapsto -2/(z - 2) = 5/(z - 2)$. Check: $0 \mapsto 5/5 = 1$, $1 \mapsto 5/6 = 5 \cdot 6 = 30 = 2$, and $2 \mapsto \infty$.
+
+  (b) A map sending $1$ to $\infty$ has denominator vanishing at $1$, and one sending $-1$ to $0$ has numerator vanishing at $-1$; so it is $z \mapsto k(z + 1)/(1 - z)$ for some $k \ne 0$, and sending $0$ to $1$ forces $k = 1$. Uniqueness is [[grp.linear.pgl2-sharply-three-transitive]]. Then $3 \mapsto 4/(-2) = -2$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 485
+  last: 505
+solves: x.grp.linear.projective-line.02
+techniques: []
+references:
+- grp.linear.cross-ratio
+- grp.linear.pgl2-sharply-three-transitive
+annotations:
+  technique_note:
+  - None from the registry. Both parts are read off the normalising formula and its uniqueness.
+  related_uses:
+  - Passing through the standard triple is Proof A of [[grp.linear.pgl2-sharply-three-transitive]], and
+    Exercise 12 passes through it again; the map $n_1$ in (a) is how a cross-ratio is computed ([[grp.linear.cross-ratio]]).

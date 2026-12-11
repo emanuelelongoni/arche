@@ -1,0 +1,56 @@
+id: grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A that $PSL_2(\mathbb{F}_9) \cong A_6$: $A_6$ acts on ten splittings.**
+
+  *Idea.* $P^1(\mathbb{F}_9)$ has ten points, so look for ten things that $A_6$ permutes: the ten ways to split six points into two triples ([[tech.build-a-set-to-act-on]]). The two $3$-cycles $(1\ 2\ 3)$ and $(4\ 5\ 6)$ fix one splitting and move the other nine as the translations $z \mapsto z + 1$ and $z \mapsto z + i$ move $\mathbb{F}_9$; the labelling of the theorem is chosen to make this so ([[tech.label-by-the-projective-line]]). One more generator is checked by a table.
+
+  *Step 1: the labelling is a bijection.* A splitting other than $\lbrace 1,2,3 \rbrace, \lbrace 4,5,6 \rbrace$ has a part containing exactly one of $1, 2, 3$ (if one part contains two of them, the other contains one), and that part contains two of $4, 5, 6$. So it is determined by the point $a + 1$ of $\lbrace 1,2,3 \rbrace$ in that part and the point $b + 4$ of $\lbrace 4,5,6 \rbrace$ not in it: nine splittings, one for each $a + bi \in \mathbb{F}_9$. The table in Step 3 lists them.
+
+  *Step 2: $S_6$ acts faithfully on the splittings.* Let $g \in S_6$ fix every splitting and suppose $g \ne e$, say $g(a) = b \ne a$. For each of the four points $c \ne a, b$, $g$ fixes the splitting with part $\lbrace a, b, c \rbrace$. The image $\lbrace b, g(b), g(c) \rbrace$ of this part contains $b$, so it is the part $\lbrace a, b, c \rbrace$ and not the other one: $\lbrace g(b), g(c) \rbrace = \lbrace a, c \rbrace$. Taking two different $c$ shows $g(b) = a$, and then $g(c) = c$ for all four $c$. So $g = (a\ b)$. But $(a\ b)$ does not fix the splitting with part $\lbrace a, c, c' \rbrace$, where $c, c' \ne a, b$: it carries that part to $\lbrace b, c, c' \rbrace$, which is neither it nor its complement. This contradiction shows $g = e$.
+
+  So the action is an injective homomorphism $\varphi$ from $S_6$ to the group of permutations of $P^1(\mathbb{F}_9)$.
+
+  *Step 3: three elements act by Möbius maps.* $(1\ 2\ 3)$ fixes $\infty$ and replaces the point $a + 1$ by the point $(a + 1) + 1$, so it is $a + bi \mapsto (a + 1) + bi$, that is, $z \mapsto z + 1$. $(4\ 5\ 6)$ fixes $\infty$ and replaces the omitted point $b + 4$ by $(b + 1) + 4$: it is $z \mapsto z + i$. For $\sigma = (1\ 2\ 4)$, which sends $1 \mapsto 2 \mapsto 4 \mapsto 1$, and $\mu(z) = 1/(1 - z)$:
+
+  | label $\zeta$ | part of the splitting | its image under $\sigma$ | the same splitting has part | label of the image | $\mu(\zeta)$ |
+  |---|---|---|---|---|---|
+  | $\infty$ | $\lbrace 1,2,3 \rbrace$ | $\lbrace 2,4,3 \rbrace$ | $\lbrace 1,5,6 \rbrace$ | $0$ | $0$ |
+  | $0$ | $\lbrace 1,5,6 \rbrace$ | $\lbrace 2,5,6 \rbrace$ | $\lbrace 2,5,6 \rbrace$ | $1$ | $1/1 = 1$ |
+  | $1$ | $\lbrace 2,5,6 \rbrace$ | $\lbrace 4,5,6 \rbrace$ | $\lbrace 1,2,3 \rbrace$ | $\infty$ | $1/0 = \infty$ |
+  | $-1$ | $\lbrace 3,5,6 \rbrace$ | $\lbrace 3,5,6 \rbrace$ | $\lbrace 3,5,6 \rbrace$ | $-1$ | $1/2 = -1$ |
+  | $i$ | $\lbrace 1,4,6 \rbrace$ | $\lbrace 2,1,6 \rbrace$ | $\lbrace 3,4,5 \rbrace$ | $-1-i$ | $1/(1-i) = -1-i$ |
+  | $1+i$ | $\lbrace 2,4,6 \rbrace$ | $\lbrace 4,1,6 \rbrace$ | $\lbrace 1,4,6 \rbrace$ | $i$ | $1/(-i) = i$ |
+  | $-1+i$ | $\lbrace 3,4,6 \rbrace$ | $\lbrace 3,1,6 \rbrace$ | $\lbrace 2,4,5 \rbrace$ | $1-i$ | $1/(-1-i) = 1-i$ |
+  | $-i$ | $\lbrace 1,4,5 \rbrace$ | $\lbrace 2,1,5 \rbrace$ | $\lbrace 3,4,6 \rbrace$ | $-1+i$ | $1/(1+i) = -1+i$ |
+  | $1-i$ | $\lbrace 2,4,5 \rbrace$ | $\lbrace 4,1,5 \rbrace$ | $\lbrace 1,4,5 \rbrace$ | $-i$ | $1/i = -i$ |
+  | $-1-i$ | $\lbrace 3,4,5 \rbrace$ | $\lbrace 3,1,5 \rbrace$ | $\lbrace 2,4,6 \rbrace$ | $1+i$ | $1/(-1+i) = 1+i$ |
+
+  The inverses in the last column are checked by multiplying: $(1 - i)(-1 - i) = -1 - i + i + i^2 = -2 = 1$; $(-i) \cdot i = 1$; $(1 + i)(-1 + i) = -1 + i^2 = -2 = 1$; and $2 \cdot 2 = 1$. The last two columns agree, so $\varphi(\sigma) = \mu$.
+
+  *Step 4: conclusion.* The three Möbius maps $z + 1$, $z + i$, $1/(1 - z)$ have determinant $1$ (the last has the matrix with rows $(0, 1)$, $(-1, 1)$), so they lie in $PSL_2(\mathbb{F}_9)$. The three permutations generate $A_6$: conjugating $(1\ 2\ 4)$ by $(4\ 5\ 6)$ and by its square gives $(1\ 2\ 5)$ and $(1\ 2\ 6)$, and $(1\ 2\ 3), (1\ 2\ 4), (1\ 2\ 5), (1\ 2\ 6)$ generate $A_6$ ([[grp.permutations.smaller-generating-sets-of-an]]). So $\varphi(A_6) \le PSL_2(\mathbb{F}_9)$. By Step 2, $\varphi$ is injective, and $|A_6| = 360 = 9 \cdot 80/2 = |PSL_2(\mathbb{F}_9)|$. So $\varphi$ maps $A_6$ isomorphically onto $PSL_2(\mathbb{F}_9)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 506
+  last: 538
+cited_uses:
+- atom: grp.linear.projective-line-action
+  citation: '[[grp.permutations.smaller-generating-sets-of-an]], [[grp.linear.psl2-two-transitive]], [[grp.linear.projective-line-action]].'
+- atom: grp.linear.psl2-two-transitive
+  citation: '[[grp.permutations.smaller-generating-sets-of-an]], [[grp.linear.psl2-two-transitive]], [[grp.linear.projective-line-action]].'
+- atom: grp.permutations.smaller-generating-sets-of-an
+  citation: '[[grp.permutations.smaller-generating-sets-of-an]], [[grp.linear.psl2-two-transitive]], [[grp.linear.projective-line-action]].'
+legacy_target: grp.linear.psl2-f9-is-a6
+references:
+- grp.linear.projective-line-action
+- grp.linear.psl2-two-transitive
+- grp.permutations.smaller-generating-sets-of-an
+- tech.build-a-set-to-act-on
+- tech.label-by-the-projective-line
+annotations:
+  uses_note:
+  - '[[grp.permutations.smaller-generating-sets-of-an]], [[grp.linear.psl2-two-transitive]], [[grp.linear.projective-line-action]].'
+  packaging:
+  - 'Direct. No simplicity theorem is used: neither that of $A_6$ nor that of $PSL_2(\mathbb{F}_9)$.'

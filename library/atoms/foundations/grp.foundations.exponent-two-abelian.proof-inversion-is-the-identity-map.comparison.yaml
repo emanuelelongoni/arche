@@ -1,0 +1,21 @@
+id: grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Both use the hypothesis for exactly three elements: $a$, $b$ and
+  $ab$. So each proves more than the theorem states: if $a$, $b$ and $ab$ all square to $e$, then $ab
+  = ba$ (Exercise 10). The condition on $ab$ cannot be dropped ([[grp.foundations.false-involutions-commute]]).
+  Proof A goes through the square law, so it belongs with the exponent laws, and the same expansion and
+  cancellation start the proofs of the theorem on three exponents and of the cube law. Proof B goes through
+  inversion. It shows that a group is abelian exactly when $x \mapsto x^{-1}$ respects products (Exercise
+  11), and here inversion is the identity map, which respects products. The two ideas are different: one
+  cancels letters, the other compares two maps of $G$ to itself.'
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 294
+  last: 309
+source_proof_group:
+- grp.foundations.exponent-two-abelian.proof-expand-the-square
+- grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map
+references:
+- grp.foundations.false-involutions-commute

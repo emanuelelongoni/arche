@@ -1,0 +1,15 @@
+id: grp.linear.eg-frobenius-group-of-order-20
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the Frobenius group of order $20$).** Let $G = F_{20}$ be the group of maps $x \mapsto cx + k$ of $\mathbb{F}_5$, with $c \in \mathbb{F}_5^\ast$ and $k \in \mathbb{F}_5$ ([[grp.zoo.f20]]). It acts faithfully on the five elements of $\mathbb{F}_5$, and $2$-transitively: for $x \ne y$ and $x' \ne y'$ the map with $c = (x' - y')/(x - y)$ and $k = x' - cx$ sends $x$ to $x'$ and $y$ to $y'$. The stabiliser of $0$ is $G_0 = \lbrace x \mapsto cx \rbrace$, cyclic of order $4$. Take $A = G_0$. It is abelian and normal in itself. Its conjugates generate a normal subgroup $M$ containing the maximal subgroup $G_0$; and $G_0$ is not normal, since conjugating $x \mapsto 2x$ by the translation $x \mapsto x + 1$ gives $x \mapsto 2x - 1$. So $M = G$.
+
+  The criterion gives: every normal subgroup of $F_{20}$ other than $\lbrace e \rbrace$ contains the derived subgroup. The derived subgroup is the group $T$ of the five translations: the map $G \to \mathbb{F}_5^\ast$, $(x \mapsto cx + k) \mapsto c$, is a homomorphism onto an abelian group with kernel $T$, so $G' \le T$; and $G' \ne \lbrace e \rbrace$ because $G$ is not abelian, while $T$ has prime order. The subgroups containing $T$ correspond to the subgroups of $G/T \cong C_4$, of orders $1$, $2$, $4$. So $F_{20}$ has exactly four normal subgroups, of orders $1$, $5$, $10$ and $20$, in agreement with [[grp.zoo.f20-data-sheet]].
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 458
+  last: 462
+references:
+- grp.zoo.f20
+- grp.zoo.f20-data-sheet

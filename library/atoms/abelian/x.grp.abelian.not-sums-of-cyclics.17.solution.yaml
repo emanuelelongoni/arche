@@ -1,0 +1,73 @@
+id: x.grp.abelian.not-sums-of-cyclics.17.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  One line of development.
+
+  (a) *Subgroup.* $0 = 0/1 \in R$, and $-(a/b) = (-a)/b$. For $a/b, c/d \in R$ with $b, d$ square-free, let $l = \operatorname{lcm}(b, d)$; each prime divides $l$ at most once, so $l$ is square-free, and $a/b + c/d = (a \cdot l/b + c \cdot l/d)/l \in R$.
+
+  *A description of $R$.* A rational lies in $R$ exactly when its denominator in lowest terms is square-free: if $a/b$ has $b$ square-free, cancelling common factors leaves a divisor of $b$, which is square-free.
+
+  *$pR \ne R$.* $1/p \in R$. If $1/p = p y$ with $y \in R$, then $y = 1/p^2$, which is in lowest terms with denominator $p^2$, not square-free.
+
+  *Not cyclic.* A cyclic subgroup $\langle a/b \rangle$ with $a/b$ in lowest terms consists of rationals $ka/b$, whose denominators in lowest terms divide $b$. $R$ contains $1/q$ for a prime $q \nmid b$. So $R \ne \langle a/b \rangle$.
+
+  So $\pi(R)$ is empty, like $\pi(\mathbb{Z})$, and $R \not\cong \mathbb{Z}$ because $R$ is not cyclic.
+
+  (b) In $\mathbb{Z}$: $12 = 2^2 \cdot 3$, so the sequence of $12$ is $(2, 1, 0, 0, \dots)$. In $\mathbb{Z}[1/2]$: $12 = 2^k \cdot 12/2^k$ for every $k$, so $h_2 = \infty$; $12 = 3 \cdot 4$ and $12 = 9y$ gives $y = 4/3 \notin \mathbb{Z}[1/2]$, so $h_3 = 1$; for $p \ge 5$, $12/p \notin \mathbb{Z}[1/2]$, so $h_p = 0$: the sequence is $(\infty, 1, 0, 0, \dots)$. In $R$: $1 = p \cdot 1/p$ with $1/p \in R$, and $1/p^2 \notin R$, so $h_p(1) = 1$ for every $p$: the sequence is $(1, 1, 1, \dots)$. In $\mathbb{Q}$: $(\infty, \infty, \infty, \dots)$.
+
+  (c) *Observation.* In $\mathbb{Z}$ the sequence of $a$ is $(v_2(a), v_3(a), \dots)$, which is $0$ at all but finitely many primes whatever $a$ is. In $R$ the element $1$ has $1$ at every prime. This suggests that changing the element changes only finitely many entries.
+
+  *Conjecture.* Let $A$ be a torsion-free abelian group, $a \ne 0$ in $A$ and $m \ne 0$ an integer. Then $h_p(ma) = h_p(a) + v_p(m)$ for every prime $p$, with $\infty + v = \infty$.
+
+  *Proof.* Write $m = p^v m'$ with $p \nmid m'$. If $a = p^k c$ then $ma = p^{k+v} m'c$, so $h_p(ma) \ge h_p(a) + v$. Conversely let $ma = p^j d$ with $d \in A$; if $j \le v$ then $j \le h_p(a) + v$ already, so let $j > v$. Then $p^v(m'a - p^{j-v}d) = 0$, and $A$ is torsion-free, so $m'a = p^{j-v}d$. Since $\gcd(m', p^{j-v}) = 1$ there are integers $s, t$ with $sm' + tp^{j-v} = 1$, and
+
+  $$a = sm'a + tp^{j-v}a = p^{j-v}(sd + ta) \in p^{j-v}A .$$
+
+  So $h_p(a) \ge j - v$ for every such $j$, which gives $h_p(ma) \le h_p(a) + v$. $\blacksquare$
+
+  *Consequence for subgroups of $\mathbb{Q}$.* If $a, b$ are non-zero elements of a subgroup $A$ of $\mathbb{Q}$, there are non-zero integers $m, n$ with $ma = nb$ (part 2 of [[grp.abelian.finitely-generated-subgroups-of-q]]). So $h_p(a) + v_p(m) = h_p(b) + v_p(n)$ for all $p$: the sequences of $a$ and $b$ are infinite at the same primes, and differ, by a finite amount, at only finitely many primes (those dividing $m$ or $n$). Call two sequences *equivalent* when they are related in this way. The equivalence class of the sequence of any non-zero element is then attached to $A$ itself.
+
+  *It is an invariant.* An isomorphism $\varphi : A \to A'$ satisfies $\varphi(p^kA) = p^kA'$, so $h_p(\varphi(a)) = h_p(a)$. Hence isomorphic subgroups of $\mathbb{Q}$ have equivalent sequences.
+
+  *Separating $R$ from $\mathbb{Z}$.* The sequences $(1, 1, 1, \dots)$ and $(0, 0, 0, \dots)$ differ at infinitely many primes, so they are not equivalent, and $R \not\cong \mathbb{Z}$. In words: in $R$ the element $1$ is divisible by infinitely many primes, and in $\mathbb{Z}$ no non-zero element is. The same invariant separates all five groups of [[grp.abelian.eg-subgroups-of-q-not-isomorphic]], since $\pi(A)$ is the set of primes at which the sequence is $\infty$.
+
+  *What else a reader might find.* (i) $R$ is a subgroup of $\mathbb{Q}$ that is not cyclic and in which no non-zero element is divisible by every power of any one prime. Still, $1$ is divisible in $R$ by infinitely many integers, and a non-zero element of a free abelian group is divisible by only finitely many (part 2 of [[grp.abelian.properties-of-sums-of-cyclics]]); so $R$ is not free, by divisibility alone, as well as by Proof A of [[grp.abelian.q-not-sum-of-cyclics]]. (ii) The converse holds: two subgroups of $\mathbb{Q}$ with equivalent sequences are isomorphic. This is a theorem of Baer, stated here and not proved. (iii) The exponent sequence attached to a subgroup of $\mathbb{Q}$ in [[grp.zoo.q-subgroup-classification]] is built from denominators; the writer has not worked out its exact relation to the sequences here.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 955
+  last: 1004
+solves: x.grp.abelian.not-sums-of-cyclics.17
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]], [[tech.bezout-on-exponents]]
+    (in the proof of the conjecture), [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]], [[tech.bezout-on-exponents]]
+    (in the proof of the conjecture), [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]], [[tech.bezout-on-exponents]]
+    (in the proof of the conjecture), [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]], [[tech.bezout-on-exponents]]
+    (in the proof of the conjecture), [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.abelian.isomorphism-criterion
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.q-not-sum-of-cyclics
+- grp.zoo.q-subgroup-classification
+- tech.argue-one-prime-at-a-time
+- tech.bezout-on-exponents
+- tech.distinguish-by-an-invariant
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]], [[tech.bezout-on-exponents]]
+    (in the proof of the conjecture), [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - '`x.grp.abelian.divisible.08`, where the elements divisible by every $n$ in a torsion-free group are
+    shown to form a divisible subgroup by the same cancellation; [[grp.abelian.isomorphism-criterion]]
+    for invariants that do decide isomorphism, among finite groups.'

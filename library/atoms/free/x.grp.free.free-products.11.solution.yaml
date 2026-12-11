@@ -1,0 +1,28 @@
+id: x.grp.free.free-products.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** "One more step (M) on each result replaces the two letters by $(i, (gh)k)$ and by $(i, g(hk))$, and these are the same letter because the product of $G_i$ is associative."
+
+  In the first result $(i, gh)$ and $(i, k)$ are neighbours of the same factor, so a step (M) applies and gives $(i, (gh)k)$; in the second, $(i, g)$ and $(i, hk)$ give $(i, g(hk))$. The associative law of the group $G_i$ says $(gh)k = g(hk)$. Nothing else is needed: it does not matter whether any of $g$, $h$, $k$, $gh$, $hk$ or $ghk$ is the identity, because a step (M) is allowed for any two neighbouring letters of one factor.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 814
+  last: 831
+solves: x.grp.free.free-products.11
+techniques:
+- atom: tech.diamond-lemma
+  citation: '[[tech.diamond-lemma]].'
+references:
+- grp.free.false-terminating-rewriting-has-unique-normal-forms
+- grp.free.free-product-normal-form.proof-diamond-lemma
+- grp.free.reduced-words.proof-diamond-lemma
+- tech.diamond-lemma
+annotations:
+  technique_note:
+  - '[[tech.diamond-lemma]].'
+  related_uses:
+  - The whole argument is [[grp.free.free-product-normal-form.proof-diamond-lemma]]. For free groups the
+    overlapping case needed no further step ([[grp.free.reduced-words.proof-diamond-lemma]]); a system
+    in which an overlap cannot be rejoined is [[grp.free.false-terminating-rewriting-has-unique-normal-forms]].

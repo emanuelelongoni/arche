@@ -1,0 +1,36 @@
+id: x.grp.classification.order-8.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Missing step 2.** *Let $c = ab$. Then $c \notin A$, since otherwise $b = a^{-1} c$ would lie in $A$; and $c^2 = a^2 b^2 = a^2 \cdot a^2 = a^4 = e$, using that $G$ is abelian. Also $c \ne e$, since $c \notin A$.*
+
+  Step 3 needs an element $c$ outside $A$ with $c^2 = e$: then $|c| = 2$ and $\langle c \rangle = \lbrace e, c \rbrace$ meets $A$ only in $e$. The element $b$ itself does not do, since it has order $4$. The element $a^3 b = a^{-1} b$ works equally well. In $C_4 \times C_2$ with $a = (1, 0)$ and $b = (1, 1)$, the step gives $c = (2, 1)$, an involution.
+
+  Proof A reached the same conclusion by a count: the elements squaring to $e$ form the kernel of the squaring map, of order $4$, so two of them lie outside $A$. The step here finds one of them by multiplying $b$ by a power of $a$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 470
+  last: 497
+solves: x.grp.classification.order-8.04
+techniques:
+- atom: tech.choose-better-generators
+  citation: '[[tech.choose-better-generators]]: replace $b$ by $ab$ so that the outside generator becomes
+    an involution. [[tech.recognise-a-product-from-inside]] in steps 4 and 5.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.choose-better-generators]]: replace $b$ by $ab$ so that the outside generator becomes
+    an involution. [[tech.recognise-a-product-from-inside]] in steps 4 and 5.'
+references:
+- grp.classification.order-12
+- grp.classification.twist-up-to-generator-change
+- grp.products.internal-direct-product
+- tech.choose-better-generators
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.choose-better-generators]]: replace $b$ by $ab$ so that the outside generator becomes an involution.
+    [[tech.recognise-a-product-from-inside]] in steps 4 and 5.'
+  related_uses:
+  - The same replacement of $b$ by $a^i b$ makes the twist or the square take a standard form in [[grp.classification.twist-up-to-generator-change]]
+    and in the abelian branch of [[grp.classification.order-12]]. Recognising a product from two normal
+    subgroups is [[grp.products.internal-direct-product]].

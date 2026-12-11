@@ -1,0 +1,59 @@
+id: grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the product theorem: pair with inverses, then pair by a translation.**
+
+  *Idea.* An element that is not its own inverse cancels against its inverse. What is left is the set $T$ of elements with $x^2 = e$, which is a subgroup. Inside $T$, multiplication by a fixed $a \ne e$ pairs the elements off again, each pair having product $a$; and this is so for every choice of $a$.
+
+  Let $T = \lbrace x \in G : x^2 = e \rbrace$. An element $x$ lies in $T$ exactly when $x = x^{-1}$, and the elements of $T$ other than $e$ are the elements of order $2$ of $G$.
+
+  *Step 1: $P$ is the product of the elements of $T$.* If $x \notin T$, then $x^{-1} \ne x$, and $x^{-1} \notin T$ because $(x^{-1})^{-1} = x \ne x^{-1}$. So the elements outside $T$ fall into two-element sets $\lbrace x, x^{-1} \rbrace$, and two such sets are equal or disjoint. Since $G$ is abelian, the factors of $P$ may be taken in any order: take the two members of each set next to each other. Each such pair contributes $x x^{-1} = e$. Hence $P = P_T$, the product of the elements of $T$.
+
+  *Step 2: $T$ is a subgroup.* $e \in T$. If $x, y \in T$, then $(xy)^2 = x^2 y^2 = e$ because $x$ and $y$ commute ([[grp.foundations.commuting-powers]]), and $x^{-1} = x \in T$. So $T \le G$ by [[grp.foundations.subgroup-tests]].
+
+  *Step 3: the cases $|T| = 1$ and $|T| = 2$.* If $T = \lbrace e \rbrace$, then $G$ has no element of order $2$ and $P = P_T = e$. If $T = \lbrace e, t \rbrace$, then $t$ is the only element of order $2$ and $P = P_T = e\,t = t$.
+
+  *Step 4: the case $|T| > 2$.* Then $G$ has more than one element of order $2$. Fix $a \in T$ with $a \ne e$, and let $\lambda(x) = ax$ for $x \in T$. Since $T$ is a subgroup, $\lambda$ maps $T$ to $T$. It is its own inverse: $\lambda(\lambda(x)) = a^2 x = x$. It fixes no element: $ax = x$ would give $a = e$ by cancellation ([[grp.foundations.cancellation]]). So $T$ falls into two-element sets $\lbrace x, ax \rbrace$, any two of them equal or disjoint; let $m$ be their number, so that $|T| = 2m$. The product of the two members of a set is $x \cdot ax = a x^2 = a$. Taking the members of each set next to each other in $P_T$ gives
+
+  $$P_T = a^m \qquad \text{for every } a \in T \text{ with } a \ne e .$$
+
+  The number $m = |T|/2$ does not depend on $a$. Suppose $m$ is odd. Then $a^m = a$, because $a^2 = e$, so $P_T = a$ for every $a \ne e$ in $T$. But $T$ has at least two different elements other than $e$, and $P_T$ cannot equal both. So $m$ is even, $a^m = e$, and $P = P_T = e$.
+
+  In every case $P$ is $e$ or an element of order $2$, so $P^2 = e$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 176
+  last: 200
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
+    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.commuting-powers
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
+    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
+    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
+    [[grp.foundations.cancellation]].'
+- atom: x.grp.foundations.binary-operations.15
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
+    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
+    [[grp.foundations.cancellation]].'
+legacy_target: grp.foundations.product-of-all-elements
+references:
+- grp.foundations.cancellation
+- grp.foundations.commuting-powers
+- grp.foundations.subgroup-tests
+- x.grp.foundations.binary-operations.15
+annotations:
+  uses_note:
+  - '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend
+    on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
+    [[grp.foundations.cancellation]].'
+  packaging:
+  - Direct, by cases on the size of $T$. The last case contains a short argument by contradiction for
+    the parity of $m$.

@@ -1,0 +1,18 @@
+id: grp.products.complement
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (complement; split; section; retraction).** Let $N \trianglelefteq G$.
+
+  1. A *complement* of $N$ in $G$ is a subgroup $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. If $N$ has a complement, $N$ is *complemented*, and $G$ *splits over $N$*: the extension of $G/N$ by $N$ is *split*. Then $G = N \rtimes H$ is an internal semidirect product ([[grp.products.internal-semidirect-product]]).
+  2. A *section* of $\pi$ is a map $s : G/N \to G$ with $\pi \circ s = \mathrm{id}_{G/N}$, that is, $s(x) \in x$ for every coset $x$. It is a *homomorphic section* if $s$ is a homomorphism.
+  3. For a subgroup $N \le G$, normal or not, a *retraction* of $G$ onto $N$ is a homomorphism $r : G \to N$ with $r(n) = n$ for every $n \in N$.
+
+  *A complement is a transversal that is a subgroup.* A subgroup $H$ is a complement of $N$ exactly when it contains exactly one element of each coset of $N$. Indeed, $g \in NH$ holds exactly when $g = nh$ for some $n \in N$, $h \in H$, that is, when $h = n^{-1} g \in Ng$ for some $h \in H$; so $NH = G$ says that every coset meets $H$. And two different elements $h \ne h'$ of $H$ lie in one coset exactly when $h' h^{-1} \in N$, which gives an element $h' h^{-1} \ne e$ of $N \cap H$; conversely a non-identity $m \in N \cap H$ puts $e$ and $m$ in the coset $N$. So $N \cap H = \lbrace e \rbrace$ says that no coset meets $H$ twice.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 162
+  last: 170
+references:
+- grp.products.internal-semidirect-product

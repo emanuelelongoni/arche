@@ -1,0 +1,345 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.complements-and-splitting",
+    "title": "Complements, sections and split extensions",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "A complement is exactly the second factor of an internal semidirect product; the theorem on crossed homomorphisms is stated inside such a product, and the remark after it carries the result to every external product N x|_phi H."
+      },
+      {
+        "id": "grp.products.semidirect-unique-factorisation",
+        "reason": "The proofs on crossed homomorphisms and the solutions of Exercises 17 and 18 use that every element of NH is nh for exactly one pair; part 1 of the theorem on isomorphic complements quotes that a complement is a copy of G/N."
+      },
+      {
+        "id": "grp.products.semidirect-by-retraction",
+        "reason": "Proof B of the theorem on sections passes through the idempotent endomorphism s o pi and this criterion."
+      },
+      {
+        "id": "grp.products.semidirect-finite-criterion",
+        "reason": "The examples on S_n, S_4 and GL_2(F_3) and the solutions of Exercises 1, 2 and 15 recognise a complement by N cap H = 1 and |N||H| = |G|."
+      },
+      {
+        "id": "grp.products.semidirect-intermediate-subgroups",
+        "reason": "Parts 1 and 3 of the theorem on intermediate subgroups and quotients restate parts 1 and 2 of that theorem in the language of complements; its proof is cited for them."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The remark after the theorem on crossed homomorphisms, Exercise 9(b), Exercise 8(c) and Exercise 20 use external semidirect products and the notation C_n x|_t C_m."
+      },
+      {
+        "id": "grp.products.semidirect-direct-iff-trivial-action",
+        "reason": "The solution of Exercise 9(b) uses that the second factor of N x|_phi H is normal only for the trivial action."
+      },
+      {
+        "id": "grp.products.direct-factor",
+        "reason": "The theorem on retractions is about direct factors, and the false statements and exercises on direct factors use the definition."
+      },
+      {
+        "id": "grp.products.direct-factor-quotient",
+        "reason": "Both proofs of the theorem on retractions use that the projection onto one factor of an internal direct product is a homomorphism."
+      },
+      {
+        "id": "grp.products.factors-in-product",
+        "reason": "Proof B of the theorem on retractions uses that N x 1 and 1 x Q are normal subgroups of N x Q meeting trivially and generating it."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Every statement is about a normal subgroup N; the proof of the theorem on isomorphic complements uses gNg^-1 = N."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Sections are maps out of G/N, and the theorem on sections, the theorem on infinite cyclic quotients and part 3 of the theorem on intermediate subgroups work in G/N."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The proof of the theorem on intermediate subgroups and quotients and the solution of Exercise 5 intersect the factorisation G = NH with a subgroup."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The false statement on centres, Exercises 1, 2, 11 and 19 and the example of GL_2(F_3) use the centre."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "Part 4 of the theorem on crossed homomorphisms and the solution of Exercise 12 use the centraliser C_N(H)."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Part 4 of the theorem on crossed homomorphisms counts a class of complements as the index of a kernel."
+      },
+      {
+        "id": "grp.homs.quotient-universal-property",
+        "reason": "Proof B of the theorem on sections factors an endomorphism through G/N."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof A of the theorem on retractions shows that the kernel of the retraction is normal, and the solution of Exercise 16 that the translations are normal, by exhibiting them as kernels."
+      },
+      {
+        "id": "grp.homs.homs-from-cyclic",
+        "reason": "Proof A of the theorem on infinite cyclic quotients defines a homomorphism out of an infinite cyclic group by the image of a generator, and the false statement on cyclic quotients and the solution of Exercise 6 use the condition for a finite cyclic group."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The example on A_n in S_n, the pair and Exercises 3 and 7 use that A_n is the normal subgroup of even permutations, of index 2."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The example on A_n in S_n and the solution of Exercise 7 sort complements into conjugacy classes by cycle type."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "The example on V_4 in S_4 uses that conjugation carries the stabiliser of a point to the stabiliser of its image."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The solution of Exercise 12 and the example of GL_2(F_3) count conjugate subgroups as an index."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The examples and exercises on dihedral groups use D_n = <r, s> of order 2n with r^n = s^2 = e and s r s^-1 = r^-1."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The false statement on centres and Exercises 1 and 3 use the subgroups of Q_8."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The solution of Exercise 1 uses that the normal subgroups of A_4 are 1, V_4 and A_4."
+      },
+      {
+        "id": "grp.products.semidirect-structure",
+        "reason": "The solution of Exercise 9(b) uses that the second factor of an external semidirect product is a complement of the first."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The example on V_4 in S_4 uses that a non-cyclic group of order 6 is a copy of S_3; the minimality claims of the false statement on smaller normal subgroups and of Exercise 8(b) check every group of order at most 7; the solution of Exercise 9(a) takes S_3 from it as the only non-abelian group of order below 8."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The solution of Exercise 9(a) lists the non-abelian groups of order 8."
+      },
+      {
+        "id": "grp.classification.order-2p",
+        "reason": "The solution of Exercise 9(a) uses that the non-abelian group of order 10 is D_5."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The solution of Exercise 9(b) uses that a group of order p^2 is abelian."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The solution of Exercise 5 lists the subgroups of S_4 containing V_4 through the subgroups of S_4/V_4."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 10(b) uses that a cyclic group has one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The solution of Exercise 15 computes the order of a power of an element."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "The solutions of Exercises 13 and 14 treat an elementary abelian p-group as a vector space over F_p."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "The solution of Exercise 14 splits a finite abelian group into its primary parts."
+      },
+      {
+        "id": "grp.products.crt-congruences",
+        "reason": "The solution of Exercise 14 shows that each primary component of an element is a power of it."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The example on the infinite dihedral group takes the group, as maps of Z, from there."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The false statement on centres and the solution of Exercise 15 use that a group of order divisible by a prime p has an element of order p, and the solution of Exercise 2(b) that a group of order 6 has elements of orders 2 and 3."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The solution of Exercise 15 uses that the order of an element of N divides |N|."
+      }
+    ],
+    "techniques": [
+      "tech.split-with-a-section",
+      "tech.choose-a-section-and-measure-its-failure",
+      "tech.recognise-a-product-from-inside",
+      "tech.apply-dedekind-modular-law",
+      "tech.show-normal-as-a-kernel",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.map-into-a-product-by-components",
+      "tech.extend-from-a-free-basis",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.do-linear-algebra-over-fp",
+      "tech.argue-one-prime-at-a-time",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.complement",
+        "rel": "specialises",
+        "to": "grp.extensions.extension",
+        "reason": "G is an extension of G/N by N, and it is split exactly when the quotient map has a homomorphic section, which by the theorem on sections is when N has a complement."
+      },
+      {
+        "from": "grp.products.split-iff-section",
+        "rel": "equivalent-to",
+        "to": "grp.products.semidirect-by-retraction",
+        "reason": "A homomorphic section s gives the idempotent endomorphism s o pi with kernel N and image s(G/N), and an idempotent endomorphism with kernel N factors as s o pi; Proof B of the theorem on sections is this translation."
+      },
+      {
+        "from": "grp.products.complements-are-isomorphic",
+        "rel": "uses",
+        "to": "grp.products.semidirect-unique-factorisation",
+        "reason": "Part 1, that a complement is a copy of G/N, is quoted from that theorem."
+      },
+      {
+        "from": "grp.products.complements-and-crossed-homomorphisms",
+        "rel": "equivalent-to",
+        "to": "grp.extensions.complements-and-h1",
+        "reason": "It is the same statement; the extensions cluster calls the crossed homomorphisms derivations and the quotient Z^1/B^1 the first cohomology group."
+      },
+      {
+        "from": "grp.products.complements-and-crossed-homomorphisms",
+        "rel": "same-idea-as",
+        "to": "grp.extensions.factor-set",
+        "reason": "Both measure how far a chosen section is from being a homomorphism; crossed homomorphisms record the change between two homomorphic sections, factor sets the failure of one section."
+      },
+      {
+        "from": "grp.solvable.schur-zassenhaus",
+        "rel": "generalises",
+        "to": "grp.products.complement",
+        "reason": "It supplies a complement, unique up to conjugacy, whenever the order and the index of the normal subgroup are coprime; Exercise 15 is the case of a cyclic quotient."
+      },
+      {
+        "from": "grp.products.retraction-gives-direct-factor",
+        "rel": "equivalent-to",
+        "to": "grp.extensions.retraction-gives-direct-product",
+        "reason": "The same theorem in the language of extensions, where the retraction is a homomorphism G -> N restricting to the identity."
+      },
+      {
+        "from": "grp.products.retraction-gives-direct-factor",
+        "rel": "contrasts-with",
+        "to": "grp.products.semidirect-by-retraction",
+        "reason": "A retraction onto the normal subgroup gives a direct product; an idempotent endomorphism with image the complement, that is a retraction onto the complement, gives only a semidirect product."
+      },
+      {
+        "from": "grp.products.infinite-cyclic-quotient-splits",
+        "rel": "specialises",
+        "to": "grp.extensions.free-quotient-splits",
+        "reason": "The infinite cyclic group is the free group of rank 1, and both proofs define a section on a free basis with no relation to check."
+      },
+      {
+        "from": "grp.products.complements-in-intermediate-and-quotient",
+        "rel": "uses",
+        "to": "grp.products.semidirect-intermediate-subgroups",
+        "reason": "Parts 1 and 3 are that theorem read with H as a complement, and the proof cites it for them; part 2 is not in that theorem and is proved here."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/complements_and_splitting.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "one round so far: round 1 read the whole lesson; second round pending"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 133,
+      "last": 139,
+      "text": "# Complements, sections and split extensions\n\nThroughout, $G$ is a group with identity $e$ and $N \\trianglelefteq G$ is a normal subgroup. The map $\\pi : G \\to G/N$, $\\pi(g) = gN$, is the quotient map ([[grp.cosets.quotient-group]]); left and right cosets of $N$ agree, $gN = Ng$. For subsets $A, B$ of $G$, $AB = \\lbrace ab : a \\in A,\\ b \\in B \\rbrace$. The dihedral group $D_n$ has order $2n$ and is generated by $r$ and $s$ with $r^n = s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Permutations compose right to left.\n\n## Two cases first"
+    },
+    {
+      "first": 160,
+      "last": 161,
+      "text": "## Statements"
+    },
+    {
+      "first": 235,
+      "last": 236,
+      "text": "## Proofs"
+    },
+    {
+      "first": 405,
+      "last": 406,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 511,
+      "last": 512,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1005,
+      "last": 1073,
+      "text": "## Techniques in this lesson\n\n**[[tech.split-with-a-section]]: show that a surjection splits by building a homomorphism back.** The theorem [[grp.products.split-iff-section]] turns finding a complement into finding a homomorphic section. Used in Proof A of [[grp.products.infinite-cyclic-quotient-splits]] (lift a generator of an infinite cyclic quotient), in Exercise 4 (the section of $S_4 \\to S_3$) and in Exercise 6 (sections of $D_n \\to C_2$). Where else: [[grp.extensions.free-quotient-splits]]; [[grp.products.semidirect-by-retraction]], where the section becomes an idempotent endomorphism.\n\n**[[tech.choose-a-section-and-measure-its-failure]]: pick representatives and record how far they are from a homomorphism.** Used in Proof B of [[grp.products.complements-and-crossed-homomorphisms]], where measuring every section against the one given by $H$ produces the crossed rule; in Exercise 17 (the same computation, with the uniqueness step to supply); and in Exercise 11, where the commutator of two lifts measures the failure and does not change when the lifts do. Where else: factor sets, [[grp.extensions.factor-set]]; the transfer, [[grp.extensions.transfer]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup meeting it only in $e$ and filling the group give a semidirect product, direct if both are normal.** Used in both proofs of [[grp.products.retraction-gives-direct-factor]], in Exercise 15 (a cyclic subgroup of the right order missing $N$) and in Exercise 19 (a complement of a central subgroup is normal). Where else: [[grp.products.internal-direct-product]]; [[grp.products.internal-semidirect-product]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup containing one factor.** Used in the proof of [[grp.products.complements-in-intermediate-and-quotient]] and in Exercise 5. Where else: [[grp.products.semidirect-intermediate-subgroups]]; [[grp.cosets.dedekind-intermediate]].\n\n**[[tech.show-normal-as-a-kernel]]: exhibit a subgroup as the kernel of a homomorphism.** Used in Proof A of [[grp.products.retraction-gives-direct-factor]] (the kernel of a retraction), in the witness to [[grp.products.false-retraction-without-normality]] (whose kernel $A_3$ is the other factor), in [[grp.products.eg-infinite-dihedral-complements]] and in Exercise 16 (the translations). Where else: [[grp.homs.kernel-normal]]; the alternating group as the kernel of the sign, [[grp.permutations.alternating-group]].\n\n**[[tech.rule-out-a-complement-by-element-orders]]: the elements a complement would need already lie in $N$.** Used in the pair (Case 1), in [[grp.products.false-cyclic-quotient-splits]] and [[grp.products.false-centre-has-complement]], and in Exercises 1, 2(b), 3, 8 and 10(b). Where else: [[grp.products.false-nonsimple-groups-split]]; the quaternion groups in [[grp.zoo.q8]].\n\n**[[tech.map-into-a-product-by-components]]: a homomorphism into a product is a pair of homomorphisms.** Used in Proof B of [[grp.products.retraction-gives-direct-factor]], with the retraction and the quotient map as the two components. Where else: [[grp.products.product-universal-property]]; [[grp.products.crt]].\n\n**[[tech.extend-from-a-free-basis]]: a homomorphism out of a free group may send the basis anywhere.** Used in Proof A of [[grp.products.infinite-cyclic-quotient-splits]], with the free group of rank $1$. Exercise 11 shows its limit: out of the free abelian group $\\mathbb{Z} \\times \\mathbb{Z}$ the images must commute, which fails in a non-abelian target. Where else: [[grp.extensions.free-quotient-splits]]; [[grp.free.free-group]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators, and a generator of finite order has few possible images.** Used in Exercise 6, where a section of $D_n \\to C_2$ is fixed by the image of $sN$, an element of order dividing $2$ in the coset $sN$. Where else: [[grp.homs.homs-from-cyclic]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.act-by-conjugation-on-subgroups]]: count conjugates of a subgroup as the index of its normaliser.** Used in Exercise 12 and, through it, in [[grp.products.eg-quaternion-in-sl2-and-gl2-f3]]. Where else: [[grp.sylow.counting]]; [[grp.actions.orbit-stabiliser]].\n\n**[[tech.do-linear-algebra-over-fp]]: an elementary abelian group is a vector space.** Used in Exercises 13 and 14 (extend a basis of a subspace to one of the whole space). Where else: [[grp.pgroups.elementary-abelian]]; [[grp.products.aut-of-elementary-abelian]].\n\n**[[tech.argue-one-prime-at-a-time]]: split a finite abelian group into primary parts.** Used in Exercise 14. Where else: [[grp.abelian.primary-decomposition]]; [[grp.products.crt-prime-powers]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 8 and 9 and for the minimality claims of [[grp.products.false-complements-conjugate]] and [[grp.products.false-complement-passes-to-smaller-normal]]. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercise 20. Where else: the counts of complements of $A_n$ in Exercise 7 invite the same treatment.\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in [[grp.products.false-cyclic-quotient-splits]] (drop \"infinite\") and [[grp.products.false-retraction-without-normality]] (drop \"normal\"); [[grp.products.false-subgroups-of-semidirect-split]] drops \"$N \\le K$\" from part 1 of [[grp.products.complements-in-intermediate-and-quotient]]. Where else: [[grp.products.false-one-normal-suffices]].\n\nExercises 7 and 18 use none of these techniques, and Exercise 10(a) uses none; each says so in its solution, with what it uses in its place.\n\n## Connections\n\n- **What the lesson uses.** The internal semidirect product and its unique factorisation ([[grp.products.internal-semidirect-product]], [[grp.products.semidirect-unique-factorisation]]), from which the description of complements as transversals that are subgroups comes; the retraction criterion of that lesson ([[grp.products.semidirect-by-retraction]]), in Proof B on sections; Dedekind's law ([[grp.cosets.dedekind-law]]) for subgroups and quotients; and homomorphisms out of cyclic groups ([[grp.homs.homs-from-cyclic]]) for infinite cyclic quotients.\n- **Equivalent forms.** Complements, homomorphic sections of $G \\to G/N$ and idempotent endomorphisms with kernel $N$ are one notion in three forms ([[grp.products.split-iff-section]], [[grp.products.semidirect-by-retraction]]). Normal complements, retractions onto $N$ and direct factors are another ([[grp.products.retraction-gives-direct-factor]]; the same statement for extensions is [[grp.extensions.retraction-gives-direct-product]]). The theorem on crossed homomorphisms is, word for word, the statement that complements are classified by derivations and their classes by the first cohomology group, [[grp.extensions.complements-and-h1]].\n- **What generalises it.** The Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) guarantees a complement, and conjugacy of all complements, when $|N|$ and $[G:N]$ are coprime; Exercise 15 is its cyclic case and Exercise 6 for $n$ odd illustrates the conjugacy. The theorem on infinite cyclic quotients is the rank-one case of [[grp.extensions.free-quotient-splits]]. A split extension is a special extension ([[grp.extensions.extension]]); factor sets ([[grp.extensions.factor-set]]) measure non-split extensions as crossed homomorphisms measure complements.\n- **What uses it.** The next lessons classify semidirect products: when two of them are isomorphic ([[grp.products.semidirect-isomorphism-criterion]]) the answer depends on which complements are conjugate, and the holomorph ([[grp.products.holomorph]]) and the wreath product ([[grp.products.wreath-product]]) are built as split extensions. Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]) finds, for a Sylow subgroup $P$, a normal subgroup $K$ with $G = K \\rtimes P$, that is, a retraction of $G$ onto the subgroup $P$, which is not normal, as in [[grp.products.false-retraction-without-normality]].\n- **What it is easily confused with.** A subgroup isomorphic to $G/N$ need not be a complement (Case 1 of the pair). Complements are isomorphic but need not be conjugate ([[grp.products.false-complements-conjugate]]). A complemented normal subgroup need not be a direct factor ([[grp.products.false-complemented-is-direct-factor]]), and a retraction onto a non-normal subgroup gives only a semidirect product ([[grp.products.false-retraction-without-normality]]). Being complemented passes up and to quotients, not down ([[grp.products.false-complement-passes-to-smaller-normal]]). A retraction onto the normal subgroup $N$ makes $N$ a direct factor, while an idempotent endomorphism with kernel $N$, a retraction onto the complement, gives only $G = N \\rtimes H$ ([[grp.products.semidirect-by-retraction]]).\n- No connection was looked for outside group theory, beyond the remark that Exercise 13 is the existence of complementary subspaces in linear algebra.\n\n## Check record\n\n**Attack.** One round so far. In round 1 an attacker read the whole lesson, re-derived the proofs and solutions, and checked the concrete claims by brute force over all subgroups (including every minimality claim, over all groups of order at most $7$ and over $D_4$ and $C_4 \\times C_2$). Every unit is therefore marked `attacked`. It raised fifteen objections: one error, one gap, three unclear points and ten nits. All fifteen were accepted and fixed; none is open and no unit is disputed.\n\n*Round 1.*\n\n1. x.grp.products.complements-and-splitting.16, **error.** The Where else cited the infinite dihedral group as an infinite cyclic quotient that splits with more than one class, but there the infinite cyclic group is the normal subgroup and the quotient has order $2$. Fixed: the witness is now $\\mathbb{Z} \\times C_2$ over $\\lbrace 0 \\rbrace \\times C_2$, with the two non-conjugate complements $\\langle (1, 0) \\rangle$ and $\\langle (1, 1) \\rangle$, and the infinite dihedral group is mentioned with its roles stated correctly.\n2. grp.products.eg-quaternion-in-sl2-and-gl2-f3, **gap.** The example counted eight complements and showed that the class of $H$ has four, but did not show that the other four form one class. Fixed: added that $C_Q(H') = \\lbrace \\pm I \\rbrace$, so by Exercise 12 the class of $H'$ has four members, disjoint from the class of $H$; the script now asserts $C_Q(H')$ and the size of the class of $H'$.\n3. x.grp.products.complements-and-splitting.04, unclear. The answer to \"what $s$ does to the swap of $P_1$ and $P_3$\" depended on the section chosen, and the solution gave only $(1\\,3)$. Fixed: the question now asks for the section whose image fixes $4$, and the solution says that the sections with images $\\mathrm{Stab}(2)$, $\\mathrm{Stab}(4)$ give $(1\\,3)$ and those with images $\\mathrm{Stab}(1)$, $\\mathrm{Stab}(3)$ give $(2\\,4)$; the script asserts all four.\n4. x.grp.products.complements-and-splitting.05, unclear. The solution implied that $K \\cap \\mathrm{Stab}(4)$ fails for two of the subgroups of order $8$; it does not. Fixed: the solution now gives $\\langle (2\\,3) \\rangle$ and $\\langle (1\\,2) \\rangle$ from the same intersection and says why the table's entry $\\langle (1\\,4) \\rangle$ is also correct; the script asserts both intersections.\n5. x.grp.products.complements-and-splitting.14, unclear. The remark on complemented groups and on $A_4$ used \"complement\" for non-normal subgroups, which the definition does not cover. Fixed: the remark now defines a complement of an arbitrary subgroup and says that it extends [[grp.products.complement]].\n6. x.grp.products.complements-and-splitting.12, nit. The statement assumed $N$ abelian for a deduction that the solution proves without it. Fixed: the hypothesis is removed from the statement, and the action $\\varphi_h$ is named there.\n7. x.grp.products.complements-and-splitting.18, nit. The solution said $\\rho$ exists only when $N$ is a direct factor; it is a homomorphism exactly when the given $H$ is normal, and $N$ being a direct factor is not sufficient. Fixed, with the witness $S_3 \\times S_3$ over $S_3 \\times 1$ with $H$ the diagonal, which the script now checks.\n8. grp.products.eg-infinite-dihedral-complements and front matter, nit. The zoo unit for $D_\\infty$ was cited but not assumed, and the assumes reason for external semidirect products named this example, which does not use one. Fixed: [[grp.zoo.infinite-dihedral]] added to `assumes`; the example removed from that reason.\n9. Front matter, assumes [[grp.classification.order-up-to-7]], nit. The reason named the wrong minimality claims and omitted Exercise 9(a). Fixed: it now names the false statement on smaller normal subgroups, Exercise 8(b) and Exercise 9(a).\n10. Cauchy's theorem, nit. It was used in Exercises 2(b) and 15 and in grp.products.false-centre-has-complement without being assumed. Fixed: [[grp.actions.cauchy]] added to `assumes` and cited at each use; [[grp.cosets.lagrange]], used by name in Exercise 15, was added as well.\n11. x.grp.products.complements-and-splitting.03, nit. The closing remark drew a conclusion about all of $Q_8$ from line (g), which treats only $\\langle i \\rangle$. Fixed: it now adds the same argument for $\\langle j \\rangle$ and $\\langle k \\rangle$ and points to Exercise 1; the script asserts those two cases.\n12. x.grp.products.complements-and-splitting.02, nit. Part (a) did not say why a subgroup of order $4$ contains two reflections. Fixed: added that $r^3$ is the only rotation of order $2$, so at least two of the three involutions are reflections; the script asserts it.\n13. grp.products.retraction-gives-direct-factor.proof-map-into-the-product, nit. The Uses line omitted the definitions of a retraction and of a direct factor. Fixed: [[grp.products.complement]] and [[grp.products.direct-factor]] added.\n14. Front-matter connection from grp.products.complements-in-intermediate-and-quotient, nit. `equivalent-to` was inaccurate, since part 2 is not in the cited theorem. Fixed: the relation is now `uses`, with the reason saying which parts are cited.\n15. grp.products.false-centre-has-complement, nit. The aside that $SL_2(\\mathbb{F}_3)$ has no subgroup of order $12$ was stated without a reason and is not needed. Fixed: the aside is dropped (and its assertion removed from the script).\n\n**Script.** `checks/complements_and_splitting.py` lists all subgroups of each finite group it uses and asserts the concrete claims of: the pair (both cases); the examples on $A_n$ in $S_n$ for $n = 3, 4, 5$, on $V_4$ in $S_4$, on $D_4$ (including the cycles of the four reflections and the crossed homomorphisms), and on $Q_8$ in $SL_2(\\mathbb{F}_3)$ and $GL_2(\\mathbb{F}_3)$ (the matrices, the element orders, the four and eight complements, the two classes, $C_Q(H)$ and $C_Q(H')$, the normaliser of order $12$ and the two complements through each subgroup of order $3$); the witnesses to all six false statements, including the minimality claims, by checking every group of order at most $7$ (cyclic groups, $V_4$, $S_3$); and the answers to Exercises 1, 2, 3, 4 (all four sections), 5, 7, 8, 9, 11 (by a symbolic computation with sympy), 18 (including the witness in $S_3 \\times S_3$) and 20. These units are marked `script`.\n\nIt also asserts instances only, which do not earn the mark: the theorems on sections, on isomorphic complements, on crossed homomorphisms (including the brute-force list of crossed homomorphisms for $D_4$ and $S_4$), on retractions and on subgroups and quotients; the conjugation formulas of the example on the infinite dihedral group for $|k|, |m| \\le 6$; Exercise 6 for $3 \\le n \\le 12$; Exercise 10 for $C_4$, $C_8$, $C_9$, $C_{25}$, $C_{27}$ and two pairs of rationals; Exercise 12 on three groups; Exercise 13 for $p = 2, 3, 5, 7$ and on $C_2^3$; Exercise 14 on fifteen abelian groups; Exercise 15 on three groups, including the example in $C_{12}$; Exercise 16 for a few values of $b$ and $c$, and the two complements in $\\mathbb{Z} \\times C_2$ on a finite window; and Exercise 19 on $D_6$. Exercise 17 and the unit on $n\\mathbb{Z}$ in $\\mathbb{Z}$ have nothing finite to compute beyond what is stated; the theorem on infinite cyclic quotients has nothing finite to compute."
+    }
+  ],
+  "units": [
+    "grp.products.pair-c4-and-s3-over-c2",
+    "grp.products.complement",
+    "grp.products.crossed-homomorphism",
+    "grp.products.split-iff-section",
+    "grp.products.complements-are-isomorphic",
+    "grp.products.complements-and-crossed-homomorphisms",
+    "grp.products.retraction-gives-direct-factor",
+    "grp.products.infinite-cyclic-quotient-splits",
+    "grp.products.complements-in-intermediate-and-quotient",
+    "grp.products.split-iff-section.proof-invert-the-restricted-projection",
+    "grp.products.split-iff-section.proof-through-idempotent-endomorphisms",
+    "grp.products.complements-are-isomorphic.proof-conjugate-by-the-n-part",
+    "grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset",
+    "grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section",
+    "grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction",
+    "grp.products.retraction-gives-direct-factor.proof-map-into-the-product",
+    "grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator",
+    "grp.products.infinite-cyclic-quotient-splits.proof-exponents-in-the-quotient",
+    "grp.products.complements-in-intermediate-and-quotient.proof-dedekind-on-the-factorisation",
+    "grp.products.eg-complements-of-an-in-sn",
+    "grp.products.eg-complements-of-klein-in-s4",
+    "grp.products.eg-complements-in-d4",
+    "grp.products.eg-quaternion-in-sl2-and-gl2-f3",
+    "grp.products.eg-infinite-dihedral-complements",
+    "grp.products.eg-integers-do-not-split",
+    "grp.products.false-complements-conjugate",
+    "grp.products.false-complement-passes-to-smaller-normal",
+    "grp.products.false-cyclic-quotient-splits",
+    "grp.products.false-complemented-is-direct-factor",
+    "grp.products.false-centre-has-complement",
+    "grp.products.false-retraction-without-normality",
+    "x.grp.products.complements-and-splitting.01",
+    "x.grp.products.complements-and-splitting.02",
+    "x.grp.products.complements-and-splitting.03",
+    "x.grp.products.complements-and-splitting.04",
+    "x.grp.products.complements-and-splitting.05",
+    "x.grp.products.complements-and-splitting.06",
+    "x.grp.products.complements-and-splitting.07",
+    "x.grp.products.complements-and-splitting.08",
+    "x.grp.products.complements-and-splitting.09",
+    "x.grp.products.complements-and-splitting.10",
+    "x.grp.products.complements-and-splitting.11",
+    "x.grp.products.complements-and-splitting.12",
+    "x.grp.products.complements-and-splitting.13",
+    "x.grp.products.complements-and-splitting.14",
+    "x.grp.products.complements-and-splitting.15",
+    "x.grp.products.complements-and-splitting.16",
+    "x.grp.products.complements-and-splitting.17",
+    "x.grp.products.complements-and-splitting.18",
+    "x.grp.products.complements-and-splitting.19",
+    "x.grp.products.complements-and-splitting.20"
+  ]
+}

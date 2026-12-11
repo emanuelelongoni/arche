@@ -1,0 +1,15 @@
+id: grp.products.false-normal-and-product-suffice.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $Q_8$ with $H = \langle i \rangle$ and $K = \langle j \rangle$. Both have index $2$, so both are normal; $|HK| = 4 \cdot 4 / 2 = 8$, so $HK = Q_8$; but $H \cap K = \lbrace \pm 1 \rbrace$. The map is not injective ($H \times K$ has $16$ elements), and it is not even a homomorphism: in $H \times K$ the elements $(i, 1)$ and $(1, j)$ commute, so a homomorphism would send both $(i, 1)(1, j)$ and $(1, j)(i, 1)$ to the same element, forcing $ij = ji$; but $ij = k$ and $ji = -k$. With proper subgroups, order $8$ is the least order of a witness: in each group of order less than $8$ (the cyclic groups, $C_2 \times C_2$ and $S_3$), two proper normal subgroups with product the whole group meet only in $e$.
+
+  *Where the argument fails.* Proof A computes the kernel of $\mu$, when $H$ and $K$ commute, as $\lbrace (x, x^{-1}) : x \in H \cap K \rbrace$; here that is not trivial. Worse, the lemma [[grp.products.normal-trivial-intersection-commute]] only puts the commutator in $H \cap K$, and $ij(i^{-1})(j^{-1}) = -1$ is a non-trivial element of it. What survives is Exercise 16: $G/(H \cap K) \cong G/H \times G/K$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 436
+  last: 444
+refutes: grp.products.false-normal-and-product-suffice
+references:
+- grp.products.normal-trivial-intersection-commute

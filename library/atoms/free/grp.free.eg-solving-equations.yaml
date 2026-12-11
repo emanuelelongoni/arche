@@ -1,0 +1,18 @@
+id: grp.free.eg-solving-equations
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (solving equations in $F(a, b)$).**
+
+  - $x^2 = abab$. The root of $abab$ is $ab$ with exponent $2$, and $2 \mid 2$, so by statement 3 of [[grp.free.roots-in-free-groups]] the only solution is $x = ab$.
+  - $x^3 = a^6$. The root is $a$ with exponent $6$, so the only solution is $x = a^2$.
+  - $x a = a x$. The solutions are the elements of $C_F(a) = \langle a \rangle$: $x = a^i$, $i \in \mathbb{Z}$.
+  - $x a x^{-1} = b$. No solution: $a$ and $b$ are cyclically reduced and $b$ is not a rotation of $a$. Exponent sums give a second reason. By [[grp.free.universal-property]] there is a homomorphism $\sigma_a \colon F(a, b) \to \mathbb{Z}$ with $a \mapsto 1$ and $b \mapsto 0$, and $\sigma_a(x a x^{-1}) = \sigma_a(x) + 1 - \sigma_a(x) = 1 \ne 0 = \sigma_a(b)$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 458
+  last: 465
+references:
+- grp.free.roots-in-free-groups
+- grp.free.universal-property

@@ -1,0 +1,32 @@
+id: x.grp.linear.borel-and-bruhat.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** $U$ is normal in $B = N_G(U)$. Let $S \le B$ have order $|U|$. Then $S$ and $U$ are Sylow $p$-subgroups of $B$, since $|U|$ is the largest power of $p$ dividing $|G|$ and so also the largest dividing $|B|$. Sylow $p$-subgroups of $B$ are conjugate in $B$ ([[grp.sylow.conjugacy]]), so $S = bUb^{-1}$ for some $b \in B$, and $bUb^{-1} = U$ because $U \trianglelefteq B$.
+
+  **(b)** Let $g \in N_G(B)$. Then $gUg^{-1} \le gBg^{-1} = B$, and $gUg^{-1}$ has order $|U|$. By (a), $gUg^{-1} = U$, so $g \in N_G(U) = B$. The other inclusion $B \le N_G(B)$ always holds.
+
+  **(c)** *Statement.* If $P$ is a Sylow $p$-subgroup of a finite group $\Gamma$ and $M = N_\Gamma(P)$, then $N_\Gamma(M) = M$. *Proof.* Nothing changes: $P$ is normal in $M$, hence the only Sylow $p$-subgroup of $M$; an element $g$ normalising $M$ carries $P$ to a subgroup of $M$ of the same order, which is $P$; so $g \in N_\Gamma(P) = M$. This is [[grp.sylow.normaliser-self-normalising]]. So over a finite field the equality $N_G(B) = B$ is a general fact about Sylow normalisers, once $N_G(U) = B$ is known; over an infinite field there are no Sylow subgroups to appeal to, and the proof by flags in [[grp.linear.borel-self-normalising]] is needed.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1162
+  last: 1185
+solves: x.grp.linear.borel-and-bruhat.14
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$,
+    so whatever normalises $B$ normalises $U$.'
+references:
+- grp.linear.borel-self-normalising
+- grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup
+- grp.sylow.conjugacy
+- grp.sylow.normaliser-self-normalising
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever
+    normalises $B$ normalises $U$.'
+  related_uses:
+  - '[[grp.sylow.normaliser-self-normalising]]; that a normal Sylow subgroup is the only subgroup of its
+    order rests on [[grp.sylow.conjugacy]]; the proof by flags is in [[grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup]].'

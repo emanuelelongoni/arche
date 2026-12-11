@@ -1,0 +1,43 @@
+id: x.grp.zoo.quaternion-group.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Let $z$ be the element of order $2$.
+
+  *Element orders.* By Lagrange's theorem every element has order $1, 2, 4$ or $8$. An element of order $8$ would make $G$ cyclic, hence abelian. If every element other than $e$ had order $2$, $G$ would be abelian ([[grp.foundations.exponent-two-abelian]]). So some $a$ has order $4$, and then $a^2$ has order $2$, so $a^2 = z$.
+
+  *A second generator.* Choose $b \notin \langle a \rangle$. The order of $b$ is not $1$ or $8$; it is not $2$, since then $b = z = a^2 \in \langle a \rangle$. So $b$ has order $4$, and $b^2$ has order $2$, so $b^2 = z = a^2$. The subgroup $\langle a, b \rangle$ strictly contains $\langle a \rangle$, so by Lagrange's theorem it is $G$.
+
+  *The conjugation relation.* $\langle a \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and $b a b^{-1} \in \langle a \rangle$ has order $4$, so it is $a$ or $a^3 = a^{-1}$. If $b a b^{-1} = a$, then $a$ and $b$ commute, and $G = \langle a, b \rangle$ is abelian, a contradiction. So $b a b^{-1} = a^{-1}$.
+
+  *Conclusion.* $a$ and $b$ satisfy $a^4 = e$, $a^2 = b^2$, $b a b^{-1} = a^{-1}$, the relations of the presentation in [[grp.zoo.q8-generators]]. So there is a homomorphism from $Q_8$ to $G$ with $A \mapsto a$ and $B \mapsto b$ ([[grp.free.presentation]]). Its image contains $a$ and $b$, so it is $G$; it is a surjection between groups of order $8$, hence a bijection. So $G \cong Q_8$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 751
+  last: 772
+solves: x.grp.zoo.quaternion-group.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]]
+    for the last step and for $\langle a, b \rangle = G$.'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]]
+    for the last step and for $\langle a, b \rangle = G$.'
+references:
+- grp.classification.order-8
+- grp.cosets.index-two-normal
+- grp.foundations.exponent-two-abelian
+- grp.free.presentation
+- grp.pgroups.order-p-cubed
+- grp.zoo.q8-generators
+- tech.compare-sizes-to-force-equality
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]] for the
+    last step and for $\langle a, b \rangle = G$.'
+  related_uses:
+  - The same route, picking an element of largest order and an element outside its subgroup and finding
+    their relations, classifies all groups of order $8$ ([[grp.classification.order-8]]) and of order
+    $p^3$ ([[grp.pgroups.order-p-cubed]]).

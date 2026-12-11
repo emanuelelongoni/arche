@@ -1,0 +1,47 @@
+id: grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 2: the second isomorphism theorem between two correspondences.**
+
+  *Idea.* $H/(H \cap N)$ and $HN/N$ are isomorphic groups, and the correspondence theorem identifies the subgroups of each with an interval of $\operatorname{Sub}(G)$.
+
+  By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $H \cap N \trianglelefteq H$ and $\theta \colon H/(H \cap N) \to HN/N$, $h(H \cap N) \mapsto hN$, is an isomorphism. Consider three lattice isomorphisms:
+
+  - $\alpha \colon [H \cap N, H] \to \operatorname{Sub}(H/(H \cap N))$, $K \mapsto K/(H \cap N)$, the correspondence theorem for $H$ and its normal subgroup $H \cap N$ ([[grp.order.correspondence-lattice-isomorphism]]);
+  - $\theta_\ast \colon \operatorname{Sub}(H/(H \cap N)) \to \operatorname{Sub}(HN/N)$, $X \mapsto \theta(X)$, an order isomorphism because $\theta$ is an isomorphism ([[grp.order.maps-induced-on-subgroups]], statement 3);
+  - $\beta \colon [N, HN] \to \operatorname{Sub}(HN/N)$, $M \mapsto M/N$, the correspondence theorem for $HN$ and $N$.
+
+  For $K \in [H \cap N, H]$, $\theta_\ast(\alpha(K)) = \lbrace kN : k \in K \rbrace = KN/N = \beta(KN)$. So $K \mapsto KN$ is the composite $\beta^{-1} \theta_\ast \alpha$ of order isomorphisms, hence an order isomorphism and a lattice isomorphism ([[grp.order.sublattice-and-homomorphism]], statement 4). Its inverse is $M \mapsto M \cap H$: let $M = KN$; certainly $K \subseteq KN \cap H$; and if $h \in KN \cap H$, then $hN = kN$ for some $k \in K$, that is $\theta(h(H \cap N)) = \theta(k(H \cap N))$, so $h(H \cap N) = k(H \cap N)$ because $\theta$ is injective, and $h \in k(H \cap N) \subseteq K$.
+
+  *Indices.* Let $H \cap N \le K \le K' \le H$. Then $H \cap N$ is normal in $K'$, and by statement 3 of the correspondence theorem for $K'$, $[K' : K] = [K'/(H \cap N) : K/(H \cap N)]$. The isomorphism $\theta$ restricts to an isomorphism $K'/(H \cap N) \to K'N/N$ carrying $K/(H \cap N)$ onto $KN/N$, and an isomorphism carries the left cosets of a subgroup bijectively onto the left cosets of its image, so the index is kept: $[K'/(H \cap N) : K/(H \cap N)] = [K'N/N : KN/N]$. By the correspondence theorem for $K'N$ and its normal subgroup $N$, this is $[K'N : KN]$. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 417
+  last: 436
+cited_uses:
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.correspondence-lattice-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.maps-induced-on-subgroups
+  citation: '[[grp.homs.second-isomorphism]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.sublattice-and-homomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.order.sublattice-and-homomorphism]].'
+legacy_target: grp.order.diamond-isomorphism
+references:
+- grp.homs.second-isomorphism
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.maps-induced-on-subgroups
+- grp.order.sublattice-and-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.order.sublattice-and-homomorphism]].'
+  packaging:
+  - 'Direct: a composite of three isomorphisms.'

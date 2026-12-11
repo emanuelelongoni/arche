@@ -1,0 +1,40 @@
+id: grp.homs.simple-abelian.proof-name-a-subgroup
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on simple abelian groups: name a subgroup.**
+
+  *Idea.* A non-identity element generates a non-trivial subgroup, so it generates everything. A cyclic group that is infinite, or of composite order, has a subgroup that can be written down.
+
+  *Part 1.* Let $G$ have more than one element and no subgroups besides $\lbrace e \rbrace$ and $G$. Choose $a \in G$ with $a \ne e$. The subgroup $\langle a \rangle$ contains $a$, so it is not $\lbrace e \rbrace$; hence $\langle a \rangle = G$, and $G$ is cyclic.
+
+  Suppose $a$ had infinite order. Then $a^2 \ne e$, so $\langle a^2 \rangle \ne \lbrace e \rbrace$. And $\langle a^2 \rangle \ne G$: otherwise $a = a^{2k}$ for some integer $k$, so $a^{2k - 1} = e$ with $2k - 1$ odd and so not $0$, against the infinite order of $a$. So $\langle a^2 \rangle$ would be a third subgroup, which is impossible. Hence $a$ has finite order $n$, and $n \ge 2$ because $a \ne e$; and $|G| = n$.
+
+  Suppose $n$ were not prime: $n = rs$ with $1 < r < n$, so $1 < s < n$. The element $a^r$ has order $n / \gcd(n, r) = n / r = s$ ([[grp.foundations.order-of-power]]), so $\langle a^r \rangle$ has $s$ elements, which is neither $1$ nor $n$. Again a third subgroup, which is impossible. So $n$ is prime.
+
+  Conversely, a subgroup of a group of prime order $p$ has order dividing $p$ by Lagrange's theorem, so it has $1$ or $p$ elements: it is $\lbrace e \rbrace$ or the whole group ([[grp.cosets.prime-order-cyclic]]).
+
+  *Part 2.* Let $G$ be abelian. Every subgroup of $G$ is normal ([[grp.cosets.abelian-all-normal]]). So $G$ is simple exactly when $G$ is non-trivial and has no subgroups besides $\lbrace e \rbrace$ and $G$, which by part 1 happens exactly when $G$ has prime order; and a group of prime order is cyclic and abelian. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 265
+  last: 282
+cited_uses:
+- atom: grp.cosets.abelian-all-normal
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.abelian-all-normal]].'
+- atom: grp.cosets.prime-order-cyclic
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.abelian-all-normal]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.abelian-all-normal]].'
+legacy_target: grp.homs.simple-abelian
+references:
+- grp.cosets.abelian-all-normal
+- grp.cosets.prime-order-cyclic
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.abelian-all-normal]].'
+  packaging:
+  - 'Part 1: two arguments by contradiction, each excluding one case by exhibiting a subgroup. Part 2:
+    direct.'

@@ -1,0 +1,53 @@
+id: grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the index theorem: pass to the quotient by the core.**
+
+  *Idea.* Divide out the core $K$ of $M$ in one step. In $G/K$ the image of $M$ contains no non-trivial normal subgroup, so every minimal normal subgroup of $G/K$ escapes it and is complemented by it.
+
+  *Proof.* Let $K = \bigcap_{g \in G} gMg^{-1}$ be the core of $M$; it is normal in $G$ and contained in $M$ ([[grp.cosets.core]]). Write $\bar G = G/K$ and $\bar M = M/K$. As in Proof A, $\bar M$ is a maximal subgroup of $\bar G$, the group $\bar G$ is finite and solvable, and $[\bar G : \bar M] = [G:M]$.
+
+  $\bar M$ is core-free in $\bar G$: a normal subgroup of $\bar G$ inside $\bar M$ is $L/K$ for some $L \trianglelefteq G$ with $K \le L \le M$ (correspondence), and the core $K$ is the largest normal subgroup of $G$ inside $M$, so $L = K$.
+
+  $\bar G \ne 1$ because $\bar M \ne \bar G$. Let $\bar N$ be any minimal normal subgroup of $\bar G$. It is elementary abelian of order $p^d$ for some prime $p$ and $d \ge 1$ ([[grp.solvable.minimal-normal-elementary-abelian]]). It is not contained in $\bar M$, since $\bar M$ contains no non-trivial normal subgroup of $\bar G$. By [[grp.solvable.maximal-subgroup-complements-minimal-normal]], $[\bar G : \bar M] = |\bar N| = p^d$. So $[G:M] = p^d$.
+
+  For the last sentence of the theorem: $\bar N = N/K$ with $N \trianglelefteq G$, and $N/K$ is a minimal normal subgroup of $G/K$; so $K < N$ with no normal subgroup of $G$ strictly between, and the normal series $G \ge N > K \ge 1$ refines to a chief series of $G$ in which $N/K$ is a chief factor ([[grp.series.chief-series-exists]]). $\blacksquare$
+
+
+  *Comparing the two proofs.* The key step is the same in both: a maximal subgroup that misses an abelian minimal normal subgroup is a complement of it, so the index is the order of that subgroup. They differ in how they reach a minimal normal subgroup that $M$ misses. Proof A peels off minimal normal subgroups one at a time, passing to smaller quotients, until one escapes $M$; Proof B divides out everything that can be peeled off, the core, at once. So they are one idea in two packagings: induction against a single quotient. Proof B shows more: the index is the order of a chief factor, and every minimal normal subgroup of $G/K$ has that same order (Exercise 9 shows there is only one). Proof A is the shape to copy when the statement to be proved is not visibly about the core; it is the standard use of [[tech.take-a-minimal-normal-subgroup]]. Both break when the minimal normal subgroup reached is not abelian, which is why $A_5$, with maximal subgroups of index $6$ and $10$, is no counterexample to anything proved here.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 321
+  last: 338
+cited_uses:
+- atom: grp.cosets.core
+  citation: '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+- atom: grp.series.chief-series-exists
+  citation: '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  citation: '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+legacy_target: grp.solvable.maximal-subgroup-prime-power-index
+references:
+- grp.cosets.core
+- grp.homs.correspondence
+- grp.series.chief-series-exists
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.take-a-minimal-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+  packaging:
+  - Direct; no induction.

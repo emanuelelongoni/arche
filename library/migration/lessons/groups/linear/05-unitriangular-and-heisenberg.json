@@ -1,0 +1,306 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.linear.unitriangular-and-heisenberg",
+    "title": "Unitriangular matrices and the Heisenberg group",
+    "cluster": "grp.linear",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.linear.triangular-and-diagonal-groups",
+        "reason": "U_n(F), B_n(F), T_n(F) and the standard flag V_1 < ... < V_(n-1) are defined there, with the flag description that A is unitriangular exactly when (A - I)V_j lies in V_(j-1) for every j; the lemma on levels refines that description and Proof B of the theorem on U_n(F) starts from it."
+      },
+      {
+        "id": "grp.linear.unitriangular-normal-in-triangular",
+        "reason": "The proof that B_n(F) is solvable uses that B_n(F)/U_n(F) is isomorphic to (F^*)^n, which is abelian; Exercise 3 uses that U_n(F) is the kernel of the map to the diagonal entries."
+      },
+      {
+        "id": "grp.linear.elementary-matrix-relations",
+        "reason": "Both proofs of the theorem on U_n(F) and the solution of Exercise 9 use the relation [E_ij(a), E_jk(b)] = E_ik(ab) for distinct i, j, k, which is proved in the lesson on transvections; it is a short multiplication and is restated where it is used. The proof that B_n(F) is solvable uses it only through statement 1 of the theorem on U_n(F)."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Proof B of the theorem on p-subgroups uses that the largest power of p dividing |GL_n(F_q)| is q^(n(n-1)/2), through Exercise 16 of the lesson on the order of GL_n."
+      },
+      {
+        "id": "x.grp.linear.order-of-gl.16",
+        "reason": "Proof B of the theorem on p-subgroups uses that U_n(F_q) is a Sylow p-subgroup of GL_n(F_q), which that exercise proves."
+      },
+      {
+        "id": "grp.sylow.sylow-of-gl",
+        "reason": "A pointer only. Proof B of the theorem on p-subgroups and Connections name it as the case q = p of the exercise just listed, and the section on techniques names it as another place where a flag is stabilised; no argument uses it beyond that exercise."
+      },
+      {
+        "id": "x.grp.linear.gl-and-sl.16",
+        "reason": "A pointer only, off the default route. Exercise 3(a) mentions, after its witness, that the normaliser of U_n(F_q) is exactly B_n(F_q), which that exercise proves; the verdict of 3(a) does not depend on it. Exercise 14 names it under \"Where else\"."
+      },
+      {
+        "id": "x.grp.linear.gl-and-sl.15",
+        "reason": "That exercise finds the largest order of an element of U_n(F_p); the theorem on unipotent matrices here extends it to every unipotent matrix over every field of characteristic p, and its table is cited, not repeated."
+      },
+      {
+        "id": "grp.sylow.containment",
+        "reason": "Proof B of the theorem on p-subgroups puts a p-subgroup of GL_n(F_q) inside some Sylow p-subgroup."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Proof B of the theorem on p-subgroups uses that every Sylow p-subgroup of GL_n(F_q) is conjugate to U_n(F_q)."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Proof A of the theorem on p-subgroups applies the congruence |Fix| = |X| (mod p) to a p-group acting on a finite F_p-vector space. Off the default route, Conjecture 3 of Exercise 12 applies it to U_n(F_p) acting by conjugation on the solutions of g^p = I."
+      },
+      {
+        "id": "grp.permutations.cayley",
+        "reason": "Part 3 of the theorem on p-subgroups embeds a finite p-group of order m in S_m, and then in GL_m(F_p) by permutation matrices."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The Heisenberg group modulo its centre is identified with R^2, the levels U_(n,k)/U_(n,k+1) with F^(n-k), and in Proof A of the theorem on p-subgroups the image of a p-group in GL_(n-1)(F) is a p-group, each through the first isomorphism theorem. Off the default route, Exercise 11(c) and (d) use it to find the order of Aut(H(F_p)) from the kernel and the image of its map to GL_2(F_p)."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "The theorems on orders use that g^m = e exactly when the order of g divides m."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "Commutators [x, y] = x y x^(-1) y^(-1) and the subgroups [H, K] are used throughout; the definition is restated in the opening paragraph, since grp.solvable is not among this cluster's dependencies."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The derived subgroups of U_n(F), B_n(F) and H(R) are computed; the definition is restated in the opening paragraph."
+      },
+      {
+        "id": "grp.solvable.derived-series",
+        "reason": "The theorem that B_n(F) is solvable computes the derived series of U_n(F) and its derived length; the definition is restated in the opening paragraph."
+      },
+      {
+        "id": "grp.solvable.solvable-group",
+        "reason": "The theorem that B_n(F) is solvable; the definition (some term of the derived series is trivial) is restated in the opening paragraph."
+      },
+      {
+        "id": "grp.nilpotent.lower-central-series",
+        "reason": "The theorem on U_n(F) computes the lower central series; the definition is restated in the opening paragraph, since grp.nilpotent is not among this cluster's dependencies."
+      },
+      {
+        "id": "grp.nilpotent.upper-central-series",
+        "reason": "The theorem on U_n(F) computes the upper central series using the element criterion (x lies in Z_(k+1) exactly when [x, g] lies in Z_k for every g), restated in the opening paragraph."
+      },
+      {
+        "id": "grp.nilpotent.nilpotent-group",
+        "reason": "The class of U_n(F) and of H(Z) is found; the definition of class (the least c with gamma_(c+1) = 1, equivalently Z_c = G) is restated in the opening paragraph."
+      },
+      {
+        "id": "grp.nilpotent.three-subgroups-lemma",
+        "reason": "Proof B of the theorem on U_n(F) applies it inside the group U_(n+1)(F); the statement is restated in that proof."
+      },
+      {
+        "id": "grp.free.presentation",
+        "reason": "The theorem on H(Z) gives a presentation, and the identifications of H(F_2) with D_4 and of a subgroup of U_4(F_2) with Q_8 use presentations of D_4 and Q_8; the definition is restated in the opening paragraph."
+      },
+      {
+        "id": "grp.free.von-dyck",
+        "reason": "The same three places define a homomorphism out of a presented group by checking the relations on the images of the generators."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The presentation of D_4 as <r, s | r^4 = s^2 = e, s r s^(-1) = r^(-1)> identifies H(F_2)."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 7 uses Q_8 and its presentation <i, j | i^4 = e, i^2 = j^2, j i j^(-1) = i^(-1)>, and the false statement that H(F_2) is Q_8, Witness 2 of the false statement on nilpotent linear groups, and the paragraph after the theorem on p-subgroups use Q_8 and that it has exactly one element of order 2; the false statement on groups of order p^3 names it as the witness for p = 2."
+      },
+      {
+        "id": "grp.pgroups.order-p-cubed",
+        "reason": "The false statement on groups of order p^3 and Exercise 15 refer to the list of non-abelian groups of order p^3; no proof on the default route uses it."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Exercise 11 uses Inn(G), isomorphic to G/Z(G), to find the kernel of the map from Aut(H(F_p)) to GL_2(F_p)."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Part 4 of the proof of the lemma on levels (|U_(n,k)| = q^(n-k) |U_(n,k+1)|, from the order of the quotient U_(n,k)/U_(n,k+1)), Proof A of the theorem on powers (part 4, a subgroup of H(F_2) of order greater than 4 has order 8) and Proof A of the theorem on p-subgroups (part 2, the image of P in GL_(n-1)(F) has order dividing |P|) use it on the default route, and so does the example of U_3(F_3) (a subgroup of order 9 meets the centre, of order 3, in 1 or 3 elements). Off the route, Exercise 3(b) bounds the orders of elements of U_n(F_q) by the order of the group, Exercise 7 finds the order of a subgroup of order at most 8 containing one of order 4, Exercise 11(c) and (d) find the order of Aut(H) as the order of the kernel times the order of the image, and Exercise 15(b) uses that a subgroup of a group of order p is trivial or everything."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Exercise 15(b) only, which is not on the default route; it uses |SZ| = |S||Z|/|S ∩ Z|. The example of U_3(F_3) proves the same containment of the centre by a different argument and does not use it."
+      }
+    ],
+    "techniques": [
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.compute-with-central-commutators",
+      "tech.stabilise-a-flag",
+      "tech.rotate-with-three-subgroups-lemma",
+      "tech.reduce-to-the-identity-by-generators",
+      "tech.check-on-generators",
+      "tech.count-fixed-points-mod-p",
+      "tech.do-linear-algebra-over-fp",
+      "tech.rewrite-to-a-normal-form",
+      "tech.detect-in-a-concrete-model",
+      "tech.define-on-generators-and-check-relations",
+      "tech.realise-inside-a-concrete-group",
+      "tech.distinguish-by-an-invariant",
+      "tech.lift-from-a-quotient",
+      "tech.act-by-conjugation-on-elements",
+      "tech.translate-into-commutator-language",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.linear.unitriangular-group",
+        "rel": "specialises",
+        "to": "grp.nilpotent.nilpotent-group",
+        "reason": "U_n(F) is nilpotent of class n - 1, and both its central series are the chain of levels U_(n,k), the matrices whose first k - 1 superdiagonals vanish."
+      },
+      {
+        "from": "grp.linear.unitriangular-group",
+        "rel": "uses",
+        "to": "grp.nilpotent.three-subgroups-lemma",
+        "reason": "Proof B treats U_n(F) as the group acting as the identity on the factors of the standard flag and bounds [U_(n,i), U_(n,j)] by the three subgroups lemma applied in U_(n+1)(F) to two levels and a group of translations."
+      },
+      {
+        "from": "grp.linear.p-subgroups-fix-a-vector",
+        "rel": "uses",
+        "to": "grp.actions.fixed-point-congruence",
+        "reason": "Proof A lets the p-group act on the finite F_p-span of an orbit, a set of p-power size with the fixed point 0, so there are at least p fixed points."
+      },
+      {
+        "from": "grp.linear.p-subgroups-fix-a-vector",
+        "rel": "uses",
+        "to": "grp.sylow.containment",
+        "reason": "Proof B, over F_q only, puts a p-subgroup inside a Sylow p-subgroup, which is conjugate to U_n(F_q), and U_n(F_q) fixes e_1."
+      },
+      {
+        "from": "grp.linear.p-subgroups-fix-a-vector",
+        "rel": "uses",
+        "to": "grp.permutations.cayley",
+        "reason": "Part 3 embeds a group of order p^k in S_(p^k) and then, by permutation matrices, in GL_(p^k)(F_p), where part 2 conjugates it into the unitriangular matrices."
+      },
+      {
+        "from": "grp.linear.heisenberg-over-prime-fields",
+        "rel": "illuminates",
+        "to": "grp.zoo.heisenberg-p",
+        "reason": "The power formula (a, b, c)^k = (ka, kb, kc + C(k,2) ab) gives the exponent p for odd p and an element of order 4 for p = 2."
+      },
+      {
+        "from": "grp.linear.heisenberg-over-prime-fields",
+        "rel": "illuminates",
+        "to": "grp.pgroups.order-p-cubed",
+        "reason": "H(F_p) is the non-abelian group of order p^3 and exponent p for odd p, and D_4 for p = 2."
+      },
+      {
+        "from": "grp.linear.triangular-group-solvable",
+        "rel": "specialises",
+        "to": "grp.solvable.solvable-group",
+        "reason": "B_n(F) has the normal series 1 < U_n(F) < B_n(F) with U_n(F) nilpotent and B_n(F)/U_n(F) abelian, and the derived series of U_n(F) is U_(n,1), U_(n,2), U_(n,4), ..."
+      },
+      {
+        "from": "grp.linear.orders-of-unipotent-matrices",
+        "rel": "generalises",
+        "to": "x.grp.linear.gl-and-sl.15",
+        "reason": "That exercise finds the orders of elements of U_n(F_p); the theorem gives g^(p^k) = I + N^(p^k) for every unipotent matrix over every field of characteristic p, and infinite order in characteristic 0."
+      },
+      {
+        "from": "grp.linear.heisenberg-over-the-integers",
+        "rel": "uses",
+        "to": "grp.free.von-dyck",
+        "reason": "The presentation <x, y | [x, [x, y]], [y, [x, y]]> maps onto H(Z) because the relations hold there, and the normal form x^a y^b z^c shows the map is injective."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/unitriangular_and_heisenberg.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 31,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 19 changed units, the opening, one section and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 113,
+      "last": 127,
+      "text": "# Unitriangular matrices and the Heisenberg group\n\nThroughout, $F$ is a field and $p$ a prime; $\\mathbb{F}_q$ is the field with $q$ elements, $q$ a power of $p$. Vectors are columns and a matrix acts on them on the left. $e_1, \\dots, e_n$ is the standard basis of $F^n$, $e_{ij}$ is the matrix with $1$ in row $i$ and column $j$ and $0$ elsewhere, and $E_{ij}(c) = I + c\\, e_{ij}$ for $i \\ne j$. $U_n(F)$, $B_n(F)$ and $T_n(F)$ are the upper unitriangular, the invertible upper triangular and the invertible diagonal matrices ([[grp.linear.triangular-and-diagonal-groups]]), and $V_j = \\langle e_1, \\dots, e_j \\rangle$, with $V_j = 0$ for $j \\le 0$. A matrix $A$ lies in $U_n(F)$ exactly when $(A - I)V_j \\subseteq V_{j-1}$ for every $j$. Linear algebra over a field is taken as known (bases, dimension, quotient spaces, the binomial theorem for commuting matrices, the Cayley–Hamilton theorem); a step that uses one of its facts says which.\n\nSeveral notions from clusters outside this one's dependencies are used. They are restated here.\n\n- The *commutator* of $x$ and $y$ is $[x, y] = x y x^{-1} y^{-1}$, so $xy = [x, y]\\, yx$ and $[x, y]^{-1} = [y, x]$ ([[grp.solvable.commutator]]). For subgroups $H, K$, $[H, K]$ is the subgroup generated by all $[h, k]$ with $h \\in H$, $k \\in K$; then $[H, K] = [K, H]$, and $[H_1, K] \\le [H_2, K]$ when $H_1 \\le H_2$.\n- The *derived subgroup* is $G' = [G, G]$ ([[grp.solvable.derived-subgroup]]). The *derived series* is $G^{(0)} = G$, $G^{(d+1)} = (G^{(d)})'$; $G$ is *solvable* if $G^{(d)} = \\lbrace e \\rbrace$ for some $d$, and the least such $d$ is its *derived length* ([[grp.solvable.derived-series]], [[grp.solvable.solvable-group]]).\n- The *lower central series* is $\\gamma_1(G) = G$, $\\gamma_{k+1}(G) = [\\gamma_k(G), G]$ ([[grp.nilpotent.lower-central-series]]). The *upper central series* is $Z_0(G) = \\lbrace e \\rbrace$, with $Z_{k+1}(G)/Z_k(G) = Z(G/Z_k(G))$; equivalently, $x \\in Z_{k+1}(G)$ exactly when $[x, g] \\in Z_k(G)$ for every $g \\in G$, and $Z_1(G) = Z(G)$ ([[grp.nilpotent.upper-central-series]]). $G$ is *nilpotent of class $c$* if $c$ is the least integer with $\\gamma_{c+1}(G) = \\lbrace e \\rbrace$; this is also the least $c$ with $Z_c(G) = G$ ([[grp.nilpotent.nilpotent-group]]).\n- The *exponent* of a group, finite or not, is the least $m \\ge 1$ with $g^m = e$ for every $g$, when such an $m$ exists; it exists exactly when the orders of the elements are finite and bounded, and then every order divides it ([[grp.foundations.order-of-element]]).\n- A *presentation* $\\langle X \\mid R \\rangle$ is the free group on $X$ modulo the normal subgroup generated by the words in $R$ ([[grp.free.presentation]]). By von Dyck's theorem ([[grp.free.von-dyck]]), a map from $X$ to a group $G$ under which every word of $R$ becomes $e$ extends to a unique homomorphism $\\langle X \\mid R \\rangle \\to G$, onto exactly when the images generate $G$. We use $D_4 = \\langle r, s \\mid r^4 = s^2 = e,\\ s r s^{-1} = r^{-1} \\rangle$ of order $8$ ([[grp.zoo.d4]]) and $Q_8 = \\langle i, j \\mid i^4 = e,\\ i^2 = j^2,\\ j i j^{-1} = i^{-1} \\rangle$ of order $8$, which has exactly one element of order $2$ ([[grp.zoo.q8]]).\n\n## Two cases first"
+    },
+    {
+      "first": 158,
+      "last": 159,
+      "text": "## Statements"
+    },
+    {
+      "first": 252,
+      "last": 253,
+      "text": "## Proofs"
+    },
+    {
+      "first": 523,
+      "last": 524,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 621,
+      "last": 622,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1010,
+      "last": 1122,
+      "text": "## Techniques in this lesson\n\nFive of the six techniques the blueprint names for this lesson are not in the registry (`tech.filter-by-superdiagonals`, `tech.bilinear-commutator`, `tech.normal-form-for-words`, `tech.binomial-theorem-in-characteristic-p`, `tech.embed-in-a-known-group`). The nearest registered ids are used below; the first two moves have no registered counterpart and are described in words at the end.\n\n**[[tech.expand-one-plus-nilpotent-binomially]]: write $g = I + N$ and expand $(I + N)^k$.** Used in the pair, in the proof of [[grp.linear.orders-of-unipotent-matrices]], and in Exercise 2. Where else: [[x.grp.linear.gl-and-sl.15]]; the order of a transvection, [[grp.linear.transvection]]; the units $1 + pk$ modulo $p^2$, [[grp.zoo.units-mod-n]].\n\n**[[tech.compute-with-central-commutators]]: when commutators are central, $(uw)^k = u^k w^k [w, u]^{\\binom{k}{2}}$.** Used in Proof B of [[grp.linear.heisenberg-over-prime-fields]] and in Exercise 10. Where else: [[grp.pgroups.order-p-cubed]]; [[grp.zoo.heisenberg-p]]; [[grp.extensions.central-extension]].\n\n**[[tech.stabilise-a-flag]]: read unitriangular matrices as the maps that act as the identity on the factors of a flag.** Used in Proof B of [[grp.linear.unitriangular-group]] (the description $(\\dagger)$ of the levels) and in part 2 of [[grp.linear.p-subgroups-fix-a-vector]], where the flag $W_j$ is built. Where else: [[x.grp.linear.gl-and-sl.16]]; [[grp.sylow.sylow-of-gl]]; [[grp.linear.bruhat]].\n\n**[[tech.rotate-with-three-subgroups-lemma]]: trade a hard triple commutator for two easy ones.** Used in Proof B of [[grp.linear.unitriangular-group]], where $[[A_i, A_j], T_m]$ is bounded through $[[A_j, T_m], A_i]$ and $[[T_m, A_i], A_j]$. Where else: [[grp.nilpotent.three-subgroups-lemma]]; [[grp.nilpotent.central-series]].\n\n**[[tech.reduce-to-the-identity-by-generators]] and [[tech.check-on-generators]].** The generators of $U_{n,k}$ are found by clearing one superdiagonal at a time (part 3 of [[grp.linear.superdiagonal-filtration]]), and a subgroup is shown to contain $U_{n,k}$ by checking that it contains those generators (Step 2 of Proof A of [[grp.linear.unitriangular-group]], part 3 of the proof of [[grp.linear.triangular-group-solvable]]); in Exercise 11 an automorphism is pinned down by its values on two generators. Where else: [[grp.linear.transvections-generate]]; [[grp.permutations.generators-of-sn]].\n\n**[[tech.count-fixed-points-mod-p]]: a $p$-group acting on a finite set has as many fixed points as the set has elements, modulo $p$.** Used in Proof A of [[grp.linear.p-subgroups-fix-a-vector]], where the set is the $\\mathbb{F}_p$-span of an orbit, and in Exercise 12, where it is the set of solutions of $g^p = I$ under conjugation. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.centre-nontrivial]]; [[grp.actions.cauchy]].\n\n**[[tech.do-linear-algebra-over-fp]]: treat an elementary abelian $p$-group as a vector space.** Used in Proof A of [[grp.linear.p-subgroups-fix-a-vector]] (the finite set $W$ has $p^d$ elements) and in Exercise 11 ($H/Z$ as $\\mathbb{F}_p^2$, on which automorphisms act linearly). Where else: [[grp.linear.aut-of-elementary-abelian]]; [[grp.pgroups.elementary-abelian]].\n\n**[[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]] and [[tech.define-on-generators-and-check-relations]].** In [[grp.linear.heisenberg-over-the-integers]] the words of the presented group are pushed into the form $x^a y^b z^c$ (an upper bound), a homomorphism to $H(\\mathbb{Z})$ is defined by checking the relations, and the matrices show that the forms are distinct (a lower bound). The third is used again to identify $H(\\mathbb{F}_2)$ with $D_4$ and, in Exercise 7, a subgroup of $U_4(\\mathbb{F}_2)$ with $Q_8$; the second is not, since there the order of the presented group is already known to be $8$, and the matrices are used only to show that the image has $8$ elements. The first is used again in Exercise 10. Where else: [[grp.free.von-dyck]]; [[grp.zoo.q8]]; [[grp.classification.order-8]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a group by matrices.** Used in part 3 of [[grp.linear.p-subgroups-fix-a-vector]] (every $p$-group inside some $U_m(\\mathbb{F}_p)$) and in Exercise 7. Where else: [[grp.permutations.cayley]]; [[grp.zoo.heisenberg-p]].\n\n**[[tech.distinguish-by-an-invariant]].** The number of elements of order $2$ separates $H(\\mathbb{F}_2)$ from $Q_8$ (the false statement and Exercise 7), and the exponent separates $H(\\mathbb{F}_p)$ from $C_{p^2} \\rtimes C_p$; in Exercise 15 the numbers of elements of each order fail to separate $U_3(\\mathbb{F}_p)$ from $C_p^3$. Where else: [[grp.classification.order-8]]; [[grp.pgroups.order-p-cubed]].\n\n**[[tech.lift-from-a-quotient]].** In Exercise 4 the abelian subgroups of $H(\\mathbb{F}_q)$ containing the centre are found as preimages of lines in $H/Z \\cong \\mathbb{F}_q^2$. Where else: [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.act-by-conjugation-on-elements]].** Exercises 6 and 12. Where else: [[grp.actions.class-equation]].\n\n**[[tech.translate-into-commutator-language]].** Exercise 15(b): $gsg^{-1} = [g, s]\\, s$, so a subgroup containing the derived subgroup is normal. Where else: [[grp.solvable.derived-subgroup]].\n\n**[[tech.transport-structure-along-an-isomorphism]].** Exercise 14: the definition of the fixed space is carried across conjugation by $g$, so $g$ carries the space fixed by $O$ to the space fixed by $gOg^{-1}$, which is $O$ again when $O$ is normal; so the whole group carries the fixed space to itself. Where else: [[x.grp.linear.gl-and-sl.16]]; [[grp.actions.stabilisers-conjugate]].\n\n**[[tech.tabulate-and-guess]].** Exercise 12. Where else: [[x.grp.linear.gl-and-sl.15]].\n\n**Two moves without a registered id.** *Filter by superdiagonals*: measure a unitriangular matrix by its first non-zero superdiagonal, and use that levels add under products and commutators (the lemma on levels; both proofs of the theorem on $U_n(F)$; the theorem on $B_n(F)$; Exercises 9 and 12). *The commutator pairing*: on a group whose commutators are central, $(gZ, hZ) \\mapsto [g, h]$ is bilinear and alternating on the quotient by the centre, here the determinant (the proposition on $H(R)$; Exercises 4, 11 and 13).\n\nExercises 1, 3, 5, 8, 9, 13 and 16 use no registered technique; each says so in its solution, with what it uses instead. Of these, Exercise 9 makes the unregistered move \"filter by superdiagonals\" and Exercise 13 the move \"the commutator pairing\", both described in the paragraph above.\n\n## Connections\n\n- **What the results use.** The lemma on levels uses only the multiplication of matrices. The theorem on $U_n(F)$ uses the commutator relation among elementary matrices ([[grp.linear.elementary-matrix-relations]]), proved in the lesson on transvections, and, for Proof B, the three subgroups lemma ([[grp.nilpotent.three-subgroups-lemma]]). The theorem on $p$-subgroups uses the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) in Proof A and the Sylow theorems ([[grp.sylow.containment]], [[grp.sylow.conjugacy]]) with the order of $GL_n(\\mathbb{F}_q)$ in Proof B, and Cayley's theorem ([[grp.permutations.cayley]]) for its last part. The presentation of $H(\\mathbb{Z})$ uses von Dyck's theorem ([[grp.free.von-dyck]]).\n- **What they specialise.** $U_n(F)$ is the standard example of a nilpotent group ([[grp.nilpotent.nilpotent-group]]): its two central series coincide and are given by superdiagonals. $B_n(F)$ is a standard example of a solvable group ([[grp.solvable.solvable-group]]) that is not nilpotent when $|F| > 2$ and $n \\ge 2$ (its lower central series stops at $U_n(F)$, since $[B_n(F), U_n(F)] = U_n(F)$ by the same diagonal commutators). $H(\\mathbb{F}_p)$ is the non-abelian group of order $p^3$ and exponent $p$ for odd $p$ and is $D_4$ for $p = 2$, which places it in the classification of groups of order $p^3$ ([[grp.pgroups.order-p-cubed]], [[grp.zoo.heisenberg-p]]).\n- **What they generalise.** The theorem on unipotent matrices extends [[x.grp.linear.gl-and-sl.15]] from $U_n(\\mathbb{F}_p)$ to every unipotent matrix over every field of characteristic $p$, and adds characteristic $0$. The theorem on $p$-subgroups extends the statement that $U_n(\\mathbb{F}_q)$ is a Sylow $p$-subgroup ([[x.grp.linear.order-of-gl.16]], [[grp.sylow.sylow-of-gl]]) to infinite fields of characteristic $p$, where there are no Sylow subgroups to speak of.\n- **What uses them.** The Borel subgroup and its normaliser ([[grp.linear.borel-subgroup]], [[grp.linear.borel-self-normalising]]) and the Bruhat decomposition ([[grp.linear.bruhat]]) use $U_n$ and its normality in $B_n$; the affine group of the plane over $\\mathbb{F}_2$ contains $H(\\mathbb{F}_2)$ ([[grp.linear.affine-group]]). Every finite $p$-group sits in some $U_m(\\mathbb{F}_p)$, so statements about $p$-groups can be tested on unitriangular matrices.\n- **What they are easily confused with.** \"Unipotent\" is not \"of finite order\" outside characteristic $p$; \"exponent $p$\" holds for $U_n(\\mathbb{F}_p)$ only when $n \\le p$; a nilpotent linear group need not be triangularisable; $H(\\mathbb{F}_2)$ is $D_4$, not $Q_8$; and $B_n(\\mathbb{F}_2)' \\ne U_n(\\mathbb{F}_2)$. Each is a false statement above with a witness.\n- **Contrast with the projective groups.** Dividing $GL_n(F)$ by its centre leaves a group with trivial centre ([[grp.linear.projective-groups-centreless]]); dividing $H(F)$ by its centre leaves $F^2$, which is abelian and so is its own centre.\n\n## Check record\n\n**Attack.** There were two rounds of attack, 31 objections in all: 4 errors, 1 gap, 8 unclear, 18 nits. Round 1 read the whole lesson and raised 24; round 2 read the units changed in round 1, the opening paragraph, the section \"Techniques in this lesson\" and the front matter, and raised 7. None is open and no unit is disputed.\n\n**Round 1.** On 5 December 2026 one attacker, given only this file and not the script, read the whole lesson: the front matter, the opening paragraph, the pair, every statement, every proof with its comparing paragraph, the examples, the false statements, Exercises 1 to 16, the section \"Techniques in this lesson\", Connections and this record. It recomputed every concrete number in the lesson with its own brute-force scripts and found all of them correct; its objections are about warrants, the front matter and the posing of exercises. It raised 24 objections: 4 errors, 1 gap, 6 unclear, 13 nits. Twenty-three were accepted and fixed; one (11) was answered without a change. None is open and no unit is disputed.\n\n**The objections, and what was done about each.**\n\n1. [[grp.linear.p-subgroups-fix-a-vector]], error. The last paragraph said that Witness 2 of the false statement shows the order of the group must be a prime power, but $Q_8$ has order $8$; both witnesses have prime-power order, and neither shows that the order hypothesis is needed. Accepted. The paragraph now says the hypothesis is that $|P|$ is a power of the characteristic, and gives one witness for each way of weakening it: a power of the wrong prime (Witness 1, order $3$ in characteristic $2$), a prime power in characteristic $0$ (Witness 2), and an order divisible by the characteristic but not a power of it ($GL_2(\\mathbb{F}_2)$, of order $6$, which contains the element of Witness 1 and so fixes no non-zero vector). $GL_2(\\mathbb{F}_2)$ is not nilpotent, so it is placed in the theorem and not in the false statement about nilpotent groups. The script asserts it.\n2. Front matter, the `assumes` entry for [[grp.cosets.lagrange]], error. It said only Exercise 3 uses Lagrange's theorem, but part 4 of Proof A of [[grp.linear.heisenberg-over-prime-fields]], part 2 of Proof A of [[grp.linear.p-subgroups-fix-a-vector]], Exercise 7 and Exercise 15(b) use it too. Accepted. The reason lists every use, including the new one in [[grp.linear.eg-heisenberg-over-f3]] (objection 22); the two proofs cite it in the text and in *Uses*.\n3. Front matter, the `assumes` entry for [[grp.linear.elementary-matrix-relations]], error. It said that the proof that $B_n(F)$ is solvable and Exercise 7 use the relation $[E_{ij}(a), E_{jk}(b)] = E_{ik}(ab)$; neither does, while Exercise 9 does. Accepted. The reason now names both proofs of the theorem on $U_n(F)$ and Exercise 9, and says that the proof on $B_n(F)$ uses the relation only through statement 1 of that theorem.\n4. [[grp.linear.triangular-group-solvable.proof-diagonal-commutators-and-levels]], error. Part 3 said that conjugating $E_{ij}(c)$ by $t$ \"multiplies row $i$ by $\\lambda$ and column $j$ by $1$\"; in fact right multiplication by $t^{-1}$ scales column $i$ by $\\lambda^{-1}$. The conclusion was right. Accepted. The sentence now says what left and right multiplication do, and that $t e_{ij} t^{-1} = \\lambda e_{ij}$ because the one non-zero entry of $e_{ij}$ is in row $i$ and column $j \\ne i$.\n5. [[x.grp.linear.unitriangular-and-heisenberg.07]], gap. \"Order greater than $4$ and at most $8$, hence $8$\" did not exclude $5$, $6$ and $7$. Accepted. The solution now applies Lagrange's theorem to the subgroup $\\langle i \\rangle$ of order $4$, so the order is a multiple of $4$ greater than $4$ and at most $8$. The script asserts that $4$ divides it.\n6. [[grp.linear.orders-of-unipotent-matrices]], unclear. Part 2 speaks of the exponent of $U_n(F)$ for infinite $F$, while the opening paragraph defined the exponent only for finite groups. Accepted. The opening paragraph now defines the exponent of any group whose element orders are bounded.\n7. [[grp.linear.heisenberg-group]], unclear. The last sentence called all of part 3 a case of [[grp.linear.unitriangular-group]], but $H/Z \\cong F^2$ is part 4 of the lemma on levels. Accepted, and reworded as the attacker proposed.\n8. The section \"Techniques in this lesson\" and Exercise 8, unclear. The section said that Exercises 9 and 13 use none of the techniques, just after naming the unregistered moves they make; and Exercise 8 is untagged although the argument it examines is a binomial expansion. The first point is accepted: the section now says \"no registered technique\" and names the unregistered move each of Exercises 9 and 13 makes. The second is answered: the expansion is made in steps (2) and (3) of the argument given, which the solution accepts, and the solution's own move is to test the smallest case $n > p$. The solution now says so, and takes $g^2 = I + N^2$ for its witness from step (3), so the tag stays \"None from the registry\".\n9. [[x.grp.linear.unitriangular-and-heisenberg.04]] and [[x.grp.linear.unitriangular-and-heisenberg.07]], unclear. They are marked by rule but ask for a subgroup or for matrices, of which there are many correct choices. Accepted. Each statement now names its rule-marked answers without their values (in Exercise 4 the largest order of an abelian subgroup and the number of such subgroups of that order; in Exercise 7 the two values of $n$) and says that any subgroup or matrices with the stated properties are accepted, and how they are checked. No claim is made that the subgroup of 4(b) is unique.\n10. This record, unclear. It said every concrete claim of the `script` units is asserted, but its own list omitted some claims of [[grp.linear.eg-heisenberg-over-f3]], [[grp.linear.false-heisenberg-over-f2-is-q8]] and the pair. Accepted. All fourteen `script` units were audited against the script, and assertions were added wherever a claim was missing: in those three units, and also in [[grp.linear.eg-heisenberg-over-f2-is-d4]] (the swaps and maps named, the centre, the elements of orders $2$ and $4$), [[grp.linear.eg-orders-of-jordan-blocks]] ($N^2$, $N^3$, $N^5$), [[grp.linear.false-nilpotent-linear-groups-are-triangularisable]] ($g^2$, the images of the three vectors, the centre $\\lbrace \\pm I \\rbrace$ and the abelian quotient of order $4$), [[grp.linear.false-derived-subgroup-of-triangular-always-unitriangular]] ($B_2(\\mathbb{F}_2)$ and $T_n(\\mathbb{F}_2) = \\lbrace I \\rbrace$), and Exercises 2 and 7. The list below is rewritten to match.\n11. [[grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices]], unclear. The slug speaks of powers, while the proof is about the leading term $AB - BA$ of a commutator. Answered, not changed: the slug is a poor description, but unit ids are stable once written and are not renamed. The heading of the proof names its idea, \"the leading term of a commutator\".\n12. [[grp.linear.triangular-group-solvable]], nit. \"Over $\\mathbb{F}_2$ part 3 fails for $n \\ge 2$\" left out $n = 1$, where the clause on the derived length fails. Accepted; the closing paragraph now treats $n \\ge 2$ and $n = 1$ separately. The script asserts $B_1(\\mathbb{F}_2) = \\lbrace I \\rbrace$.\n13. [[grp.linear.unitriangular-group.proof-stabilise-the-standard-flag]], nit. The formula for $E_{1n}(1)$ needs $n \\ge 2$; the induction for $U_{n,n-k} \\le Z_k(U)$ omitted its one working line; and $V_m$, $T_m$ were used for every integer $m$ though $V_m$ is defined only for $m \\le n$. Accepted: all three are fixed.\n14. Front matter, the `assumes` entry for [[grp.cosets.product-formula]], nit. The example of $U_3(\\mathbb{F}_3)$ relied on Exercise 15(b), which uses the product formula. Accepted, together with objection 22: the example now proves the containment itself, without the product formula, and the reason says so.\n15. Front matter, `assumes`, nit. [[grp.sylow.sylow-of-gl]] and [[x.grp.linear.gl-and-sl.16]] are cited and were not listed. Accepted: both are added, each with a reason that says it is a pointer and where it is cited.\n16. [[x.grp.linear.unitriangular-and-heisenberg.14]] and the section \"Techniques in this lesson\", nit. The tag [[tech.transport-structure-along-an-isomorphism]] did not describe the move as the solution made it. Accepted in part. The registry's move covers carrying a statement across conjugation by an element, and that is the move: $g$ carries the space fixed by $O$ to the space fixed by $gOg^{-1}$, which is $O$. The solution and the section are reworded to make this move explicitly, and the tag is kept.\n17. [[x.grp.linear.unitriangular-and-heisenberg.02]], nit. \"Where else\" said that Exercise 12 counts the elements of order $p$ in general. Accepted; it now says what Exercise 12 counts.\n18. [[x.grp.linear.unitriangular-and-heisenberg.09]], nit. The proof that $B_n(F)$ is solvable uses this computation only through statement 1 of the theorem on $U_n(F)$. Accepted; \"Where else\" says so.\n19. [[x.grp.linear.unitriangular-and-heisenberg.11]], nit. The remark that $SL_2(\\mathbb{F}_p)$ acts on $H(\\mathbb{F}_p)$ fixing the centre holds for $p$ odd only. Accepted; the remark now says \"for $p$ odd\" and what happens for $p = 2$.\n20. [[grp.linear.heisenberg-over-prime-fields.proof-split-off-a-central-commutator]], the comparing paragraph, nit. The step from the rule for two elements to the exponent of the whole group needed an induction on words and the order of every commutator. Accepted. The paragraph now proves that the commutator is bilinear in class $2$, deduces that every commutator has order dividing $p$, and then inducts on the length of a word; the separate clause on commutators is dropped, being a consequence.\n21. [[grp.linear.pair-heisenberg-over-f2-and-f3]], nit. The step from \"$gh$ and $hg$ differ only in the corner\" to \"$[g, h] = I + d\\, e_{13}$\" was hidden. Accepted; the computation is now displayed with its reason. The script asserts both facts it uses.\n22. [[grp.linear.eg-heisenberg-over-f3]], nit. An example on the default route leaned on Exercise 15(b). Accepted. The example now proves that a subgroup of order $9$ contains the centre: otherwise it meets the centre only in $e$ (Lagrange), maps injectively onto $\\mathbb{F}_3^2$, and so contains elements over $(1, 0)$ and $(0, 1)$, whose commutator is $(0, 0, 1)$. The script asserts the containment and the commutator.\n23. [[grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices]], nit. The parenthesis in Step 2 covered products of two matrix units only, while the expansion has products of three and four. Accepted; it now covers every product of two or more, with the reason.\n24. [[x.grp.linear.unitriangular-and-heisenberg.12]], nit. \"For $n \\le p$ this holds for every $g$\" stood before a table whose rows include $n > p$. Accepted; the sentence now names the three entries it does not cover.\n\n**Changed after the attack.** The text of nineteen units changed: the pair, [[grp.linear.heisenberg-group]], [[grp.linear.p-subgroups-fix-a-vector]], [[grp.linear.triangular-group-solvable]], both proofs of [[grp.linear.unitriangular-group]], both proofs of [[grp.linear.heisenberg-over-prime-fields]] (Proof B in its comparing paragraph only), Proof A of [[grp.linear.p-subgroups-fix-a-vector]], the proof on $B_n(F)$, [[grp.linear.eg-heisenberg-over-f3]], and Exercises 2, 4, 7, 8, 9, 11, 12 and 14; so did the front matter, the opening paragraph and the section \"Techniques in this lesson\". Connections did not change. These changes were examined in round 2.\n\n**Round 2.** On 5 December 2026 a second attacker, given only this file and not the script, read the nineteen units changed in round 1, the opening paragraph, the section \"Techniques in this lesson\", the front matter and the account of round 1 above. It re-derived every proof among them step by step and recomputed their concrete claims with its own scripts, and found them correct; it found that the round-1 fixes do what the list above says (except objection 10, which concerns the script it was not given) and did not break the units that refer to them. It raised 7 objections: no errors, no gaps, 2 unclear, 5 nits. All 7 were accepted and fixed. None is open and no unit is disputed.\n\n1. [[grp.linear.unitriangular-group.proof-stabilise-the-standard-flag]], nit. The displayed nested commutator for $E_{1n}(1)$ makes no sense for $n = 2$ (it names $E_{0,1}(1)$) and repeats $E_{12}(1)$ for $n = 3$. Accepted. The elements $c_s$ are now defined by recursion, $c_{n-1} = E_{n-1,n}(1)$ and $c_s = [E_{s,s+1}(1), c_{s+1}]$, and a descending induction shows $c_s = E_{sn}(1) \\in \\gamma_{n-s}(U)$; for $n = 2$ the relation is not used and $c_1 = E_{12}(1) \\in \\gamma_1(U)$.\n2. [[grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices]], unclear. The parenthesis in Step 2 said a factor \"ends in the row where the next begins\", which is muddled, listed $e_{st}$ among the factors, and did not show where the coefficient $c$ comes from. Accepted. The parenthesis now states the rule $e_{ab} e_{a'b'} = e_{ab'}$ if $b = a'$ and $0$ otherwise, shows that the terms of degree $1$ cancel and that the only non-zero longer product is $e_{sl} e_{lt}$, and adds up its coefficients $c - c + c$ from factors $1$ and $2$, $1$ and $4$, $3$ and $4$.\n3. The section \"Techniques in this lesson\" and [[x.grp.linear.unitriangular-and-heisenberg.07]], unclear. The section said [[tech.detect-in-a-concrete-model]] is used again in Exercise 7, whose tags do not include it. Accepted, and settled in favour of the tags: the registry's move gives a lower bound on a presented group, and in Exercise 7 and in the identification of $H(\\mathbb{F}_2)$ with $D_4$ the presented group is already known to have order $8$. The section now says that only [[tech.define-on-generators-and-check-relations]] is used again in those two places, and why the other is not. Exercise 7 is unchanged.\n4. [[x.grp.linear.unitriangular-and-heisenberg.12]], nit. In Conjecture 3, \"every orbit has size a power of $p$\" rested on orbit–stabiliser or the fixed-point congruence, neither cited. Accepted. The proof now applies the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) directly to $U$ acting on $X$ by conjugation, and the front-matter reason for that unit names Exercise 12.\n5. [[x.grp.linear.unitriangular-and-heisenberg.12]], nit. Conjecture 2 said its values $2$ and $216$ were \"as in the table\", but the table lists elements of order $p$. Accepted. The sentence now says where each value was found: $2 = 8 - 6$ from the pair, and $216$ from the paragraph under the table.\n6. Front matter, nit. The reason for [[grp.cosets.lagrange]] did not list the step $|U_{n,k}| = q^{n-k}|U_{n,k+1}|$ in part 4 of the lemma on levels or the orders found in Exercise 11(c) and (d), and those steps did not cite it; the reasons for [[grp.homs.first-isomorphism]], [[grp.sylow.sylow-of-gl]] and [[grp.zoo.q8]] also left out uses. Accepted. The proof of the lemma on levels (text and *Uses*) and Exercise 11(c) and (d) now cite Lagrange's theorem at those steps, and Exercise 11(c) cites the first isomorphism theorem by id; the four reasons are extended (Exercise 11 for the first two, the section on techniques for [[grp.sylow.sylow-of-gl]], and for [[grp.zoo.q8]] the false statement on $H(\\mathbb{F}_2)$, Witness 2 of the false statement on nilpotent linear groups, the paragraph after the theorem on $p$-subgroups and the false statement on groups of order $p^3$). The remaining Lagrange claim of the attacker, in Conjecture 3 of Exercise 12, is removed by the fix of objection 4. The text was swept again for the same kind of step; the count $|SZ| = q|L|$ in Exercise 4 and the order $3$ of the image of $S$ in $H/Z$ in [[grp.linear.eg-heisenberg-over-f3]] count the elements of cosets of the centre, and are not counted as uses of Lagrange's theorem.\n7. [[x.grp.linear.unitriangular-and-heisenberg.04]], nit. Part (a) stated the value $q^2$ that the statement then named as a rule-marked answer. Accepted. Part (a) now asks for the largest order of an abelian subgroup without giving it, and the answer line states it; the two rule-marked answers are unchanged.\n\n**Changed in round 2.** The text of six units changed: both proofs of [[grp.linear.unitriangular-group]], [[grp.linear.superdiagonal-filtration.proof-multiply-levels]] (part 4 and *Uses*), and Exercises 4, 11 and 12; so did the front matter, the section \"Techniques in this lesson\" and this record. The script gained one assertion, that Conjecture 2 gives $2 = 8 - 6$ for $p = 2$ and $216$ for $p = 3$. These changes have not been examined a third time.\n\n**Script.** `checks/unitriangular_and_heisenberg.py` runs in about ten seconds and prints one line per unit it checks. Fourteen units are marked `script`. After objection 10 each of them was checked against the script claim by claim, and every concrete claim in them is asserted:\n\n- [[grp.linear.pair-heisenberg-over-f2-and-f3]]: the orders and element counts in $U_3(\\mathbb{F}_2)$ and $U_3(\\mathbb{F}_3)$, $A^2$ and $A^3$, the formula for $g^2$ over $\\mathbb{F}_2$, the two products, that $gh - hg$ is a multiple of $e_{13}$ and $e_{13}M = e_{13}$ for unitriangular $M$, that the commutators fill out the centre, of order $p$, that $(a, b, c) \\mapsto (a, b)$ is a homomorphism onto $(\\mathbb{F}_p^2, +)$ with kernel the centre, and the two predictions ($U_3(\\mathbb{F}_5)$ of exponent $5$; an element of order $9$ in $U_4(\\mathbb{F}_3)$).\n- [[grp.linear.eg-heisenberg-over-f2-is-d4]]: the formula for the action on the four points, faithfulness, the $4$-cycle of $r$, the maps of $s$ and of the half turn, the images of the four sides under $s$, that every element keeps the square's sides, the fixed points and swaps of every rotation and reflection named, the powers of $r$, the centre, and the elements of orders $2$ and $4$.\n- [[grp.linear.eg-heisenberg-over-f3]]: order, exponent, the two products, the four subgroups of order $9$ found by brute force and matched to the four lines, that each contains the centre, is abelian and has exponent $3$, the commutator of $(1, 0, c)$ and $(0, 1, c')$, and an element of order $9$ in $C_9 \\rtimes C_3$, built as the maps $x \\mapsto ux + t$ of $\\mathbb{Z}/9$.\n- [[grp.linear.eg-u4-over-f2]]: the orders of the levels, the lower and upper central series and the derived series computed as subgroups, the centre, that $U_{4,2}$ is elementary abelian, and the counts $27$ and $36$.\n- [[grp.linear.eg-orders-of-jordan-blocks]]: the orders $4$ and $9$; over $\\mathbb{F}_2$, $N^2 = e_{13}$, $N^3 = 0$ and $J_3^2$; over $\\mathbb{F}_3$, $N^3$, $N^5 = 0$, $N^9 = 0$ and $J_5^3$.\n- [[grp.linear.false-heisenberg-over-f2-is-q8]]: $Q_8$, built from quaternion matrices, has one element of order $2$ and $H(\\mathbb{F}_2)$ has five; both are non-abelian with a centre of order $2$ and a quotient of order $4$ in which every square is trivial; every element of $Q_8$ outside the centre squares to $-1$; and squaring in $H(\\mathbb{F}_2)$ is $(a, b, c) \\mapsto (0, 0, ab)$, trivial exactly on the three cosets with $(a, b) \\ne (1, 1)$.\n- [[grp.linear.false-unipotent-matrices-have-finite-order]]: the characteristic polynomial, and $E_{12}(1)^k = E_{12}(k)$ symbolically in $k$.\n- [[grp.linear.false-nilpotent-linear-groups-are-triangularisable]]: $g^2$, the order of $g$, its images of the three non-zero vectors of $\\mathbb{F}_2^2$, and that it moves each; the roots of $t^2 + t + 1$ in $\\mathbb{F}_4$; the relations, order and single involution of the copy of $Q_8$ in $GL_2(\\mathbb{C})$, its centre $\\lbrace \\pm I \\rbrace$ and abelian quotient of order $4$, and the images of $e_1, e_2$ under $j_0$.\n- [[grp.linear.false-derived-subgroup-of-triangular-always-unitriangular]]: $B_3(\\mathbb{F}_2) = U_3(\\mathbb{F}_2)$ and its derived subgroup of order $2$; $B_2(\\mathbb{F}_2) = U_2(\\mathbb{F}_2)$, of order $2$, with trivial derived subgroup; and $T_n(\\mathbb{F}_2) = \\lbrace I \\rbrace$ for $n = 1, 2, 3$.\n- Exercises 1, 2, 7, 8 and 9: every answer; in Exercise 2 the powers $g^2$, $g^4$, $g^8$ in $H(\\mathbb{Z}/4)$ and the count $28 = 2 \\cdot (4 + 10)$ of matrices with $N^2 = 0$; in Exercise 7 the orders of $U_1(\\mathbb{F}_2)$ and $U_2(\\mathbb{F}_2)$, the element $(1, 1, 0)$ of order $4$, the products $N^2$, $M^2$, $NM$, $MN$, $ij$, $ji$, the relations, the subgroup $\\langle i \\rangle$, the order of $\\langle i, j \\rangle$ and that $4$ divides it; in Exercise 8 the witness, $N^2 = e_{13}$, $g^2 = I + e_{13}$, $g^4 = I$ and its order $4$; in Exercise 9 the witnesses against lines G and H, over $\\mathbb{F}_2$, $\\mathbb{F}_3$ and $\\mathbb{F}_5$.\n\nThe script also checks instances, which do not earn the mark `script`, of these units: the lemma on levels ($n \\le 4$ over $\\mathbb{F}_2$ and $\\mathbb{F}_3$: subgroups, normality in $B_n$ on a sample, generators, orders of the factors); the theorem on $U_n(F)$ ($n \\le 4$ over $\\mathbb{F}_2$ and $\\mathbb{F}_3$: statement 1 for most pairs $i, j$, both central series, the centre) and Step 4 of Proof A on every element of those groups; the proposition on $H(R)$ (product, inverse and commutator symbolically over $\\mathbb{Z}$; centre and derived subgroup over $\\mathbb{Z}/m$ for $m = 2, \\dots, 6$); the power formula symbolically over $\\mathbb{Z}$ for every integer exponent, and over $\\mathbb{Z}/m$; the general rule of Proof B of the power formula; the theorem on unipotent matrices (Jordan blocks of size up to $7$ over $\\mathbb{F}_2, \\mathbb{F}_3, \\mathbb{F}_5$, and every element of $U_n(\\mathbb{F}_p)$ for nine pairs $(n, p)$); the theorem on $p$-subgroups (many $p$-subgroups of $GL_2(\\mathbb{F}_2)$, $GL_2(\\mathbb{F}_3)$, $GL_3(\\mathbb{F}_2)$ fix a non-zero vector, and $GL_2(\\mathbb{F}_2)$, of order $6$, fixes none); the theorem on $B_n(F)$ ($B_n'$ for three groups with $|F| > 2$, the case $\\mathbb{F}_2$, derived lengths of $U_n$ for seven pairs); the normal form in $H(\\mathbb{Z})$ (symbolically) and $[x^m, y^k] = z^{mk}$ for small $m, k$; the witness $C_{p^2} \\rtimes C_p$ for $p = 3, 5$; Exercise 3 for small $n$ and $q$; Exercises 4 and 6 for $q = 2, 3$ (and $5$ for Exercise 6); Exercise 5 for $B_2(\\mathbb{F}_3)$, $B_3(\\mathbb{F}_3)$, $B_2(\\mathbb{F}_5)$, $B_3(\\mathbb{F}_2)$; Exercise 10 for $m = 2, 3, 4$ on a box of exponents; Exercise 11 by counting all automorphisms of $H(\\mathbb{F}_3)$ ($432$, inducing all $48$ elements of $GL_2(\\mathbb{F}_3)$, $9$ each) and of $H(\\mathbb{F}_2)$ ($8$, inducing $2$ elements); Exercise 12's table, $513 = 27 \\cdot 19$, and Conjecture 2 for $p = 2, 3$; Exercise 16 for $p = 2, 3, 5$.\n\nWhere the script computes a commutator subgroup of two large groups, or the upper central series of a large group, it uses two standard facts, stated in its comments: $[\\langle X \\rangle, \\langle Y \\rangle]$ is the normal closure of the commutators of the generators in $\\langle X, Y \\rangle$, and for a normal subgroup $Z$ an element is central modulo $Z$ as soon as it is central modulo $Z$ against a generating set.\n\nNothing in this lesson is marked reviewed, proved or machine-checked."
+    }
+  ],
+  "units": [
+    "grp.linear.pair-heisenberg-over-f2-and-f3",
+    "grp.linear.superdiagonal-filtration",
+    "grp.linear.unitriangular-group",
+    "grp.linear.heisenberg-group",
+    "grp.linear.heisenberg-over-prime-fields",
+    "grp.linear.unipotent-matrix",
+    "grp.linear.orders-of-unipotent-matrices",
+    "grp.linear.p-subgroups-fix-a-vector",
+    "grp.linear.triangular-group-solvable",
+    "grp.linear.heisenberg-over-the-integers",
+    "grp.linear.superdiagonal-filtration.proof-multiply-levels",
+    "grp.linear.heisenberg-group.proof-multiply-triples",
+    "grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices",
+    "grp.linear.unitriangular-group.proof-stabilise-the-standard-flag",
+    "grp.linear.heisenberg-over-prime-fields.proof-power-formula-by-induction",
+    "grp.linear.heisenberg-over-prime-fields.proof-split-off-a-central-commutator",
+    "grp.linear.orders-of-unipotent-matrices.proof-binomial-theorem-in-characteristic-p",
+    "grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace",
+    "grp.linear.p-subgroups-fix-a-vector.proof-conjugate-into-a-sylow-subgroup",
+    "grp.linear.triangular-group-solvable.proof-diagonal-commutators-and-levels",
+    "grp.linear.heisenberg-over-the-integers.proof-normal-form-in-the-presented-group",
+    "grp.linear.eg-heisenberg-over-f2-is-d4",
+    "grp.linear.eg-heisenberg-over-f3",
+    "grp.linear.eg-u4-over-f2",
+    "grp.linear.eg-orders-of-jordan-blocks",
+    "grp.linear.eg-heisenberg-over-z",
+    "grp.linear.eg-unitriangular-over-q",
+    "grp.linear.false-heisenberg-over-f2-is-q8",
+    "grp.linear.false-unitriangular-has-exponent-p",
+    "grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed",
+    "grp.linear.false-unipotent-matrices-have-finite-order",
+    "grp.linear.false-nilpotent-linear-groups-are-triangularisable",
+    "grp.linear.false-derived-subgroup-of-triangular-always-unitriangular",
+    "x.grp.linear.unitriangular-and-heisenberg.01",
+    "x.grp.linear.unitriangular-and-heisenberg.02",
+    "x.grp.linear.unitriangular-and-heisenberg.03",
+    "x.grp.linear.unitriangular-and-heisenberg.04",
+    "x.grp.linear.unitriangular-and-heisenberg.05",
+    "x.grp.linear.unitriangular-and-heisenberg.06",
+    "x.grp.linear.unitriangular-and-heisenberg.07",
+    "x.grp.linear.unitriangular-and-heisenberg.08",
+    "x.grp.linear.unitriangular-and-heisenberg.09",
+    "x.grp.linear.unitriangular-and-heisenberg.10",
+    "x.grp.linear.unitriangular-and-heisenberg.11",
+    "x.grp.linear.unitriangular-and-heisenberg.12",
+    "x.grp.linear.unitriangular-and-heisenberg.13",
+    "x.grp.linear.unitriangular-and-heisenberg.14",
+    "x.grp.linear.unitriangular-and-heisenberg.15",
+    "x.grp.linear.unitriangular-and-heisenberg.16"
+  ]
+}

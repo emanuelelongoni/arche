@@ -1,0 +1,35 @@
+id: x.grp.homs.butterfly.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) Let $V_4 = \lbrace e, a, b, ab \rbrace$ be the Klein four-group, $A = B = V_4$, $A_0 = \lbrace e, a \rbrace$ and $B_0 = \lbrace e, b \rbrace$; all subgroups are normal because $V_4$ is abelian. Then $C = V_4$, $A_0 \cap B = A_0$, $A \cap B_0 = B_0$ and $K = A_0 B_0 = V_4 = C$, so both wings are trivial (indeed $L_0 = A_0 B_0 = V_4 = L$). But $V_4$ lies in neither $A_0$ nor $B_0$.
+
+  (b) Intersections of normal subgroups are normal, and the product of two normal subgroups is a normal subgroup ([[grp.cosets.normal-intersection-and-product]]). $C$, $A_0 \cap B$ and $A \cap B_0$ are intersections of normal subgroups; $K$, $L$, $L_0$, $R$ and $R_0$ are products of two of these or of $A_0$, $B_0$ with one of them. So all twelve are normal in $G$.
+
+  (c) $G = S_3$, $A = \lbrace e, (1\,2) \rbrace$, $A_0 = \lbrace e \rbrace$, $B = B_0 = S_3$. Then $A_0$ and $B_0$ are normal in $G$, and $A_0(A \cap B_0) = A = \lbrace e, (1\,2) \rbrace$, which is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 555
+  last: 578
+solves: x.grp.homs.butterfly.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]. The witnesses in (a) and (c) were found in the two
+    smallest groups that could serve: $V_4$, the smallest group with two different subgroups of order
+    $2$ whose product is the whole group, and $S_3$, the smallest group with a subgroup that is not normal.'
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.normal-lattice-modular
+- grp.series.chief-series
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]. The witnesses in (a) and (c) were found in the two smallest
+    groups that could serve: $V_4$, the smallest group with two different subgroups of order $2$ whose
+    product is the whole group, and $S_3$, the smallest group with a subgroup that is not normal.'
+  related_uses:
+  - Case (b) is the setting of chief series, where every term is normal in $G$ ([[grp.series.chief-series]]);
+    the product of normal subgroups is also used in [[grp.cosets.normal-lattice-modular]].

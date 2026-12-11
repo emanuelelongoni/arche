@@ -1,0 +1,33 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.17.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  For a non-zero rational write $v_p(a/b) = v_p(a) - v_p(b)$, so that $v_p(xy) = v_p(x) + v_p(y)$. Put $h_p = v_p(z) - m_p$, read as $-\infty$ when $m_p = \infty$, and define $h'_p$ likewise from $(z', M')$.
+
+  *Step 1: $S$ is the set of rationals $x \ne 0$ with $v_p(x) \ge h_p$ for all $p$, together with $0$.* A non-zero $x$ lies in $S = z S_{1,M}$ exactly when the reduced denominator of $x/z$ lies in $D_M$. That denominator has exponent $\max(0, -v_p(x/z))$ at $p$, so the condition is $-v_p(x) + v_p(z) \le m_p$ for all $p$.
+
+  *Step 2: for a rational $c \ne 0$, $cS$ is the set described by the numbers $h_p + v_p(c)$.* By Step 1, since $v_p(cx) = v_p(c) + v_p(x)$.
+
+  *Step 3: if the numbers $h_p$ and $h'_p$ agree for all $p$, then $S = S'$,* by Step 1. Conversely the $h_p$ are determined by $S$: by Step 1 and admissibility, $h_p$ is the least value of $v_p$ on the non-zero elements of $S$, attained at $z/p^{m_p}$, or $-\infty$ if there is no least value.
+
+  *Only if.* Let $f : S \to S'$ be an isomorphism. By Exercise 11(a), $f$ is multiplication by a rational $c$, non-zero since $f$ is injective and $S \ne \lbrace 0 \rbrace$. So $S' = cS$, and by Steps 2 and 3, $h'_p = h_p + v_p(c)$ for every $p$. As $v_p(c)$ is finite, $h_p = -\infty$ exactly when $h'_p = -\infty$, which is (i). For all primes $p$ not dividing $z$, $z'$, the numerator or the denominator of $c$ (all but finitely many), $h_p = -m_p$, $h'_p = -m'_p$ and $v_p(c) = 0$, so $m_p = m'_p$, which is (ii).
+
+  *If.* Assume (i) and (ii). For primes $p$ with $m_p$ finite, $m'_p$ is finite by (i); let $t_p = h'_p - h_p$. By (ii), $t_p = 0$ for all but finitely many such $p$ (those with $m_p \ne m'_p$ or dividing $zz'$). Let $c$ be the product of the $p^{t_p}$ over the finitely many primes with $t_p \ne 0$. Then $h_p + v_p(c) = h'_p$ for every $p$: by construction when $m_p$ is finite, and as $-\infty = -\infty$ otherwise. By Steps 2 and 3, $cS = S'$, so $x \mapsto cx$ is an isomorphism from $S$ onto $S'$. $\blacksquare$
+
+  For example $\mathbb{Z}[1/2] \not\cong \mathbb{Z}[1/3]$ by (i), the group of squarefree denominators is isomorphic neither to $\mathbb{Z}$ nor to $\mathbb{Q}$ by (ii) and (i), and every non-zero cyclic subgroup is isomorphic to $\mathbb{Z}$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 853
+  last: 878
+solves: x.grp.zoo.rationals-and-pruefer-groups.17
+techniques: []
+references:
+- grp.foundations.cyclic-classification
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces isomorphism to equality after scaling (Exercise 11) and
+    then compares the two subgroups at each prime separately.
+  related_uses:
+  - The invariant $h_p$ is the one found at the end of Exercise 6; that the non-zero cyclic subgroups
+    all fall in one class is [[grp.foundations.cyclic-classification]] for infinite cyclic groups.

@@ -1,0 +1,32 @@
+id: x.tech.define-on-generators-and-check-relations.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A homomorphism out of $Q_8$ into a symmetric group is in question, and it would be possible to hunt for two permutations that satisfy the relators of $Q_8$. For (a) no hunt is needed, since every group acts on itself. For (b) the answer turns out to be "no", and checking relators can only ever confirm a proposed pair. What is needed is a reason that applies to every action of $Q_8$ on seven points at once: the sizes of the orbits.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) Let $Q_8$ act on its own eight elements by left multiplication. This gives a homomorphism $Q_8 \to S_8$, and it is injective because $g \cdot 1 = g$, so only $g = 1$ fixes every point ([[grp.permutations.cayley]]).
+
+  (b) Let $\varphi \colon Q_8 \to S_7$ be a homomorphism; through it $Q_8$ acts on $\lbrace 1, \dots, 7 \rbrace$. The size of each orbit divides $8$ ([[grp.actions.orbit-stabiliser-finite-count]]) and is at most $7$, so it is $1$, $2$ or $4$, and the stabiliser of each point has order $8$, $4$ or $2$. In particular no stabiliser is trivial. Every subgroup of $Q_8$ other than $\lbrace 1 \rbrace$ contains $-1$: it contains some $g \ne 1$, and either $g = -1$ or $g^2 = -1$. So $-1$ lies in the stabiliser of every point, which says that $\varphi(-1)$ is the identity permutation. Hence $\varphi$ is not injective.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 560
+  last: 583
+solves: x.tech.define-on-generators-and-check-relations.13
+techniques: []
+references:
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.cayley
+- grp.pgroups.unique-subgroup-of-order-p
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the homomorphism as an action, bounds each orbit by [[grp.actions.orbit-stabiliser]],
+    and uses that all non-trivial subgroups of $Q_8$ share an element.
+  related_uses:
+  - '[[grp.permutations.cayley]]; [[grp.pgroups.unique-subgroup-of-order-p]], whose groups admit the same
+    argument; [[grp.actions.coset-action]], which describes every transitive action and so every orbit
+    used here.'

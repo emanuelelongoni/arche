@@ -1,0 +1,15 @@
+id: grp.pgroups.false-order-two-primes-abelian.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $S_3$, of order $6 = 2 \cdot 3$: $(1\,2)(2\,3) = (1\,2\,3)$ while $(2\,3)(1\,2) = (1\,3\,2)$.
+
+  *Where the argument fails.* In Proofs A and B, at the centre: the class sizes of $S_3$ are $1$, $2$ and $3$, which are not all multiples of one prime, so nothing forces the centre to be non-trivial, and it is trivial. In Proof C, at normality: the subgroup $\langle (1\,2\,3) \rangle$ has index $2$ and is normal, but the subgroup $\langle (1\,2) \rangle$ has index $3$, which is not the smallest prime dividing $6$, and it is not normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. Which orders $pq$ force commutativity is settled in [[grp.sylow.order-pq]].
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 323
+  last: 331
+refutes: grp.pgroups.false-order-two-primes-abelian
+references:
+- grp.sylow.order-pq

@@ -1,0 +1,15 @@
+id: grp.solvable.false-three-cycle-argument-with-four-points.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  In $A_4$, every commutator of two $3$-cycles lies in $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$: of the $64$ ordered pairs of the eight $3$-cycles, every one gives an element of $V_4$, and every element of $V_4$ occurs. The reason is that $V_4$ is normal in $A_4$ with quotient of order $3$, which is abelian, so all commutators of $A_4$ lie in $V_4$. In fact $A_4' = V_4$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]), and $A_4$ is not perfect.
+
+  *Where the argument fails.* The identity $(a\,b\,c) = [(a\,b\,d), (a\,c\,e)]$ needs five distinct points. With four, the only choice is $e = d$, and then, for example, $[(1\,2\,4), (1\,3\,4)] = (1\,4)(2\,3)$. In the point-by-point check of the identity, the line for $c$ used that $y = (a\,c\,e)$ fixes $d$; with $e = d$ the cycle $y$ moves $d$, and $c$ is sent to $b$ instead of $a$.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 405
+  last: 413
+refutes: grp.solvable.false-three-cycle-argument-with-four-points
+references:
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups

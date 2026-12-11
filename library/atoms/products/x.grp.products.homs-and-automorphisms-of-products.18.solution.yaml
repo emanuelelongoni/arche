@@ -1,0 +1,34 @@
+id: x.grp.products.homs-and-automorphisms-of-products.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E. Lines X and Y do not belong.
+
+  Line C is the $n$-factor form of the universal property of the product ([[x.grp.products.direct-product.10]], part (a)).
+
+  The order is forced: B uses the $L$ of A; C rewrites the equation that B produces; D starts from the equation of C; E needs D for every $L$. This is part 2 of Proof A of [[grp.products.cancellation]].
+
+  X is false. For $A = B = C_2$ and $n = 2$, take $\theta$ to be the swap of the two coordinates: the composite sends $a$ to the first coordinate of $\theta(a, e) = (e, a)$, which is $e$, so it is the trivial map, not an isomorphism. Y is false: $\hom(C_2, D_4) = 6$ (Exercise 17), which does not divide $|D_4| = 8$. Neither is needed.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 932
+  last: 959
+solves: x.grp.products.homs-and-automorphisms-of-products.18
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]]: line C counts homomorphisms into $A^n$ as $n$-tuples
+    of homomorphisms into $A$.'
+references:
+- grp.cosets.poincare
+- grp.products.cancellation
+- grp.products.cancellation.proof-divide-the-hom-counts
+- grp.products.crt
+- tech.map-into-a-product-by-components
+- x.grp.products.direct-product.10
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]]: line C counts homomorphisms into $A^n$ as $n$-tuples of
+    homomorphisms into $A$.'
+  related_uses:
+  - '[[grp.products.cancellation.proof-divide-the-hom-counts]]; [[grp.products.crt]]; [[grp.cosets.poincare]].'

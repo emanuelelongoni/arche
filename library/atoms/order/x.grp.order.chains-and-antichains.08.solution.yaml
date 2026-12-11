@@ -1,0 +1,31 @@
+id: x.grp.order.chains-and-antichains.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  A subset of $H$ that is in bijection with $H$ equals $H$ only when $H$ is finite. For infinite sets it fails: $m \mapsto 2m$ is a bijection from $\mathbb{Z}$ onto the proper subset $2\mathbb{Z}$. The witness [[grp.order.false-conjugate-inside-is-equal]] shows step 4 failing for a subgroup: with $H$ the integer translations of $\mathbb{Q}$ and $g$ the doubling map, $gHg^{-1}$ is the even translations, in bijection with $H$ and strictly inside it; and there $g \in S$ while $g^{-1} \notin S$. So the conclusion is false in general, not only the proof.
+
+  Steps 1, 2 and 3 are correct: step 3 is the true inclusion $H \subseteq g^{-1}Hg$, which is the wrong way round for $g^{-1} \in S$. Step 5 is correct given step 4. When $H$ is finite, step 4 is correct, and the proof is a valid proof of case (a) of [[grp.order.conjugates-form-antichain]].
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 649
+  last: 672
+solves: x.grp.order.chains-and-antichains.08
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group
+    and breaks there.'
+references:
+- grp.order.conjugates-form-antichain
+- grp.order.eg-conjugating-into-is-a-monoid
+- grp.order.false-conjugate-inside-is-equal
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group and
+    breaks there.'
+  related_uses:
+  - Proof A of [[grp.order.conjugates-form-antichain]], where the same count is used with $H$ finite;
+    [[grp.order.eg-conjugating-into-is-a-monoid]].

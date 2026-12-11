@@ -1,0 +1,36 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $V = G/\Phi(G)$, of dimension $d$, with basis $v_1, \dots, v_d$.
+
+  *Existence.* For $0 \le k \le d$ let $W$ be the span of $v_{k+1}, \dots, v_d$, a subspace of dimension $d - k$, and let $N$ be its preimage under $\pi$. Then $N$ contains $\Phi(G)$ and is normal in $G$: it is the kernel of the composite $G \to V \to V/W$ (the subgroup $W$ is normal in the abelian group $V$). By the third isomorphism theorem ([[grp.homs.third-isomorphism]]), $G/N \cong (G/\Phi(G))/(N/\Phi(G)) = V/W$, an elementary abelian group of order $p^d/p^{d-k} = p^k$, hence $\cong C_p^k$ ([[grp.pgroups.elementary-abelian-classification]]).
+
+  *Non-existence.* If $G/N \cong C_p^k$, then $G/N$ is elementary abelian, so $\Phi(G) \le N$ by part 3 of [[grp.pgroups.frattini-of-p-group]]. Then $|G/N| \le |G/\Phi(G)|$, that is $p^k \le p^d$, so $k \le d$. $\blacksquare$
+
+  So $d(G)$ is also the largest $k$ for which $C_p^k$ is a quotient of $G$.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 655
+  last: 674
+solves: x.grp.pgroups.frattini-and-burnside-basis.08
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.homs.third-isomorphism
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.quotients-of-every-order
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The same pull-back of subspaces gives the maximal subgroups in [[grp.pgroups.maximal-subgroup-count]],
+    and the quotients of every order in [[grp.pgroups.quotients-of-every-order]].

@@ -1,0 +1,15 @@
+id: grp.products.false-subgroups-are-products.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  In $C_2 \times C_2 = \lbrace (e, e), (a, e), (e, b), (a, b) \rbrace$, the diagonal $L = \lbrace (e, e), (a, b) \rbrace$ is a subgroup, since $(a, b)^2 = (e, e)$. Its projections are the whole of each factor, so if $L$ were $A \times B$ it would be $C_2 \times C_2$, which has four elements. It is the smallest witness: in a product of order less than $4$ one factor is trivial, and when $H$ is trivial every subgroup of $G \times 1$ is $A \times 1$ for the subgroup $A = p_1(L)$.
+
+  *Where the argument fails.* From $a \in p_1(L)$ one learns only that $(a, y) \in L$ for some $y$, not that $(a, e) \in L$. The subgroups of a product are described in [[grp.products.goursat]]; the products $A \times B$ are only some of them.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 531
+  last: 539
+refutes: grp.products.false-subgroups-are-products
+references:
+- grp.products.goursat

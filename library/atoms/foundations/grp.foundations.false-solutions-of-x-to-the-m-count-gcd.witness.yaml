@@ -1,0 +1,15 @@
+id: grp.foundations.false-solutions-of-x-to-the-m-count-gcd.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In [[grp.zoo.v4]], of order $4$, all four elements satisfy $x^2 = e$, while $\gcd(2, 4) = 2$. In $S_3$ the identity and the three transpositions satisfy $x^2 = e$: four solutions, against $\gcd(2, 6) = 2$.
+
+  *Where the argument fails.* The proof wrote every element as $g^j$ for one fixed $g$, which needs an element whose powers are all of $G$. In general the count is not $\gcd(m, |G|)$. A theorem of Frobenius, not proved here, says that it is always a multiple of $\gcd(m, |G|)$; both witnesses agree ($4$ is a multiple of $2$).
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 452
+  last: 460
+refutes: grp.foundations.false-solutions-of-x-to-the-m-count-gcd
+references:
+- grp.zoo.v4

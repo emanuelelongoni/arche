@@ -1,0 +1,29 @@
+id: x.tech.fibres-are-cosets.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The question asks for all the elements that conjugate one given element to another: a fibre of the orbit map $g \mapsto g s g^{-1}$ of the conjugation action. Find one such $g$ and multiply it by the centraliser of $s$.
+
+  **Answer.** $g = r^3$ and $g = r^3 s$.
+
+  From $s r s = r^{-1}$ follows $s r^k = r^{-k} s$ for every $k$. *One solution.* For a rotation, $r^k s r^{-k} = r^k r^k s = r^{2k} s$, which is $rs$ exactly when $2k \equiv 1 \pmod 5$, that is, $k = 3$. *The centraliser of $s$.* A rotation $r^k$ commutes with $s$ exactly when $r^k s = s r^k = r^{-k} s$, that is, $r^{2k} = e$, which for $0 \le k < 5$ happens only for $k = 0$. A reflection $r^k s$ commutes with $s$ exactly when $r^k s s = s r^k s$, that is, $r^k = r^{-k}$, again only for $k = 0$. So $C_{D_5}(s) = \lbrace e, s \rbrace$. By the move the answer is $r^3 \lbrace e, s \rbrace = \lbrace r^3, r^3 s \rbrace$. As a check, $r^3 s$ is its own inverse, and $(r^3 s)\, s\, (r^3 s) = r^3 \cdot r^3 s = r^6 s = rs$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 256
+  last: 273
+solves: x.tech.fibres-are-cosets.02
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.actions.class-size
+- grp.actions.transporter-is-coset
+- grp.zoo.dn
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.actions.transporter-is-coset]]; [[grp.actions.class-size]], which counts the conjugates the
+    same way; [[grp.zoo.dn]].'

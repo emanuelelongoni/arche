@@ -1,0 +1,34 @@
+id: x.grp.series.schreier-refinement.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $H_{1,1} = \lbrace e, r^2, s, r^2 s \rbrace$, $H_{1,2} = \lbrace e, s \rbrace$, $K_{1,1} = \lbrace e, r^2, rs, r^3 s \rbrace$, $K_{1,2} = \lbrace e, rs \rbrace$, $X_{1,1} = \lbrace e, r^2 \rbrace$, $Y_{1,1} = \lbrace e \rbrace$. (b) Cosets $\lbrace e, s \rbrace, \lbrace r^2, r^2 s \rbrace$ and $\lbrace e, rs \rbrace, \lbrace r^2, r^3 s \rbrace$; the isomorphism sends $\lbrace e, s \rbrace \mapsto \lbrace e, rs \rbrace$ and $\lbrace r^2, r^2 s \rbrace \mapsto \lbrace r^2, r^3 s \rbrace$. (c) No, and no.
+
+  (a) Both series are subnormal, each term having index $2$ in the one before ([[grp.cosets.index-two-normal]]). $H_1 = \langle r^2, s \rangle$ and $K_1 = \langle r^2, rs \rangle$ meet in $\langle r^2 \rangle$, since $s, r^2 s \notin K_1$. So $H_{1,1} = H_2 (H_1 \cap K_1) = \langle s \rangle \langle r^2 \rangle = \lbrace e, s, r^2, r^2 s \rbrace = H_1$, and $H_{1,2} = \langle s \rangle (H_1 \cap \langle rs \rangle) = \langle s \rangle$, because $rs \notin H_1$. Likewise $K_{1,1} = \langle rs \rangle \langle r^2 \rangle = \lbrace e, rs, r^2, r^3 s \rbrace$ (as $r^2 \cdot rs = r^3 s$) and $K_{1,2} = \langle rs \rangle (K_1 \cap \langle s \rangle) = \langle rs \rangle$. Then $X_{1,1} = \langle r^2 \rangle$ and $Y_{1,1} = (H_2 \cap K_1)(H_1 \cap K_2) = 1 \cdot 1$.
+
+  (b) Each coset of $H_{1,2}$ in $H_{1,1}$ contains exactly one element of $X_{1,1}$: $e$ in the first, $r^2$ in the second. That is the perspectivity $H_{1,1} = H_{1,2} X_{1,1}$, $H_{1,2} \cap X_{1,1} = Y_{1,1}$, and the isomorphism $X_{1,1}/Y_{1,1} \to H_{1,1}/H_{1,2}$ is $x \mapsto x H_{1,2}$ ([[grp.homs.second-isomorphism]]). The same holds on the $K$ side. Composing one with the inverse of the other: the coset of $H_{1,2}$ containing $x \in X_{1,1}$ goes to the coset of $K_{1,2}$ containing the same $x$.
+
+  (c) No. The coset $\lbrace e, s \rbrace$ can be named $e H_{1,2}$ or $s H_{1,2}$; the rule gives $K_{1,2}$ for the first name and $s K_{1,2} = \lbrace s, s \cdot rs \rbrace$ for the second, which is not even a coset inside $K_{1,1}$, because $s \notin K_{1,1}$. Different names give different answers, so the rule defines no map. The two quotients are not perspective, since perspectivity needs one of $H_{1,1}$, $K_{1,1}$ to contain the other, and neither does. They are projective, through $X_{1,1}/Y_{1,1}$, which is all the grid theorem claims.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 530
+  last: 553
+solves: x.grp.series.schreier-refinement.03
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: each wing is identified with $X/(X \cap B)$ for the subgroup
+    $B$ below it.'
+references:
+- grp.cosets.index-two-normal
+- grp.homs.butterfly
+- grp.homs.second-isomorphism
+- tech.slide-across-the-diamond
+- x.grp.series.schreier-refinement.11
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: each wing is identified with $X/(X \cap B)$ for the subgroup $B$
+    below it.'
+  related_uses:
+  - '[[grp.homs.butterfly]], of which this cell is an instance; [[x.grp.series.schreier-refinement.11]],
+    where perspectivity is followed through intermediate subgroups.'

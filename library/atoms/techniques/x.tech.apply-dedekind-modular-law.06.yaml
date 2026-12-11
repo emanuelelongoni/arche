@@ -1,0 +1,21 @@
+id: x.tech.apply-dedekind-modular-law.06
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 6.** Let $\pi$ be a set of primes and $\pi'$ the set of the other primes. A *Hall $\pi$-subgroup* of a finite group is a subgroup whose order has all its prime factors in $\pi$ and whose index has all its prime factors in $\pi'$ ([[grp.solvable.hall-subgroup]]). Let $G$ be a finite group with a Hall $\pi$-subgroup $H$ and a Hall $\pi'$-subgroup $K$. The following proves that for every subgroup $L$ with $H \le L \le G$, the subgroup $K \cap L$ is a Hall $\pi'$-subgroup of $L$. Supply the missing step 2.
+
+  1. $\lvert H \rvert$ is the largest divisor of $\lvert G \rvert$ with all prime factors in $\pi$, and $\lvert K \rvert$ the largest with all prime factors in $\pi'$; so $\lvert H \rvert \lvert K \rvert = \lvert G \rvert$. The two orders are coprime, so $H \cap K = \lbrace e \rbrace$, and $\lvert HK \rvert = \lvert H \rvert \lvert K \rvert = \lvert G \rvert$; so $G = HK$.
+  2. (Missing.)
+  3. Since $H \cap (K \cap L) = \lbrace e \rbrace$, the product formula gives $\lvert L \rvert = \lvert H \rvert \lvert K \cap L \rvert$.
+  4. So $K \cap L$ is a subgroup of $L$ whose order, dividing $\lvert K \rvert$, has all its prime factors in $\pi'$, and whose index $\lvert L \rvert / \lvert K \cap L \rvert = \lvert H \rvert$ has all its prime factors in $\pi$: a Hall $\pi'$-subgroup of $L$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 343
+  last: 365
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references:
+- grp.solvable.hall-subgroup

@@ -1,0 +1,51 @@
+id: grp.solvable.chief-factors-elementary-abelian.proof-chief-factors-are-minimal-normal
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on chief factors: chief factors are minimal normal subgroups of quotients.**
+
+  *Idea.* A chief factor $G_i/G_{i+1}$ is a minimal normal subgroup of $G/G_{i+1}$, a solvable group when $G$ is; the anchor applies to it. Conversely a chief series with abelian factors is an abelian series.
+
+  *Proof.* (1 implies 2.) Let $G = G_0 > G_1 > \dots > G_n = 1$ be a chief series and fix $i$. By the correspondence theorem ([[grp.homs.correspondence]]), the normal subgroups of $G/G_{i+1}$ inside $G_i/G_{i+1}$ are the groups $L/G_{i+1}$ with $L \trianglelefteq G$ and $G_{i+1} \le L \le G_i$. Since the series cannot be refined, $L$ is $G_{i+1}$ or $G_i$. So $G_i/G_{i+1}$ is a minimal normal subgroup of $G/G_{i+1}$ ([[grp.series.chief-iff-minimal-normal-factors]]). The group $G/G_{i+1}$ is finite and solvable, as a quotient of $G$ ([[grp.solvable.closure-properties]]). By [[grp.solvable.minimal-normal-elementary-abelian]], $G_i/G_{i+1}$ is an elementary abelian $p$-group for some prime $p$.
+
+  (2 implies 3.) A finite group has a chief series ([[grp.series.chief-series-exists]]): start from $G > 1$ and insert normal subgroups of $G$ while that is possible; it stops because each insertion lengthens a chain of subgroups of the finite group $G$. By (2) its factors are elementary abelian, in particular abelian.
+
+  (3 implies 1.) Each term of a chief series is normal in $G$, so it is normal in the term before it. A chief series with abelian factors is therefore an abelian series, and $G$ is solvable ([[grp.solvable.solvable-group]]). $\blacksquare$
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 263
+  last: 276
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+- atom: grp.series.chief-series-exists
+  citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+legacy_target: grp.solvable.chief-factors-elementary-abelian
+references:
+- grp.homs.correspondence
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series-exists
+- grp.solvable.closure-properties
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.solvable-group
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
+    [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
+  packaging:
+  - A cycle of three implications.

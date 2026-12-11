@@ -1,0 +1,28 @@
+id: grp.products.infinite-direct-product.proof-componentwise-axioms
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that the direct product is a group, and that $p_j$ and $\iota_j$ are homomorphisms.**
+
+  *Idea.* Each group axiom is an identity between families, and two families are equal when they agree in every place; in each place the axiom is that of $G_i$.
+
+  *Closure.* For $f, g$ in the product, $(fg)(i) = f(i) g(i) \in G_i$ for every $i$, so $fg$ is a component function.
+
+  *Associativity.* For every $i$, $((fg)h)(i) = (f(i) g(i)) h(i) = f(i) (g(i) h(i)) = (f(gh))(i)$, by associativity in $G_i$. Two functions on $I$ that agree at every $i$ are equal.
+
+  *Identity and inverses.* Let $\varepsilon(i) = e$ for all $i$. Then $(f \varepsilon)(i) = f(i) = (\varepsilon f)(i)$. With $f'(i) = f(i)^{-1}$, $(f f')(i) = e = (f' f)(i)$.
+
+  *The maps.* $p_j(fg) = (fg)(j) = f(j) g(j) = p_j(f) p_j(g)$. For $g, g' \in G_j$, the families $\iota_j(g g')$ and $\iota_j(g) \iota_j(g')$ both have $g g'$ in place $j$ and $e \cdot e = e$ elsewhere. $p_j(\iota_j(g)) = g$, so $\iota_j$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 241
+  last: 256
+cited_uses: []
+legacy_target: grp.products.infinite-direct-product
+references: []
+annotations:
+  uses_note:
+  - The group axioms in each $G_i$.
+  packaging:
+  - Direct.

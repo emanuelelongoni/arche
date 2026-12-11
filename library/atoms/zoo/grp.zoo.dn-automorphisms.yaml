@@ -1,0 +1,20 @@
+id: grp.zoo.dn-automorphisms
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (automorphisms).** Let $n \ge 3$. For a unit $a$ modulo $n$ and any $b$ modulo $n$ there is exactly one automorphism $\alpha_{a,b}$ of $D_n$ with
+
+  $$\alpha_{a,b}(r) = r^a, \qquad \alpha_{a,b}(s) = s r^b ,$$
+
+  namely $r^k \mapsto r^{ak}$ and $s r^k \mapsto s r^{b + ak}$. Every automorphism of $D_n$ is one of these, and they are distinct, so $|\mathrm{Aut}(D_n)| = n\varphi(n)$. They compose by
+
+  $$\alpha_{a,b} \circ \alpha_{a',b'} = \alpha_{aa',\ b + ab'},$$
+
+  which is the law of composition of the affine maps $x \mapsto ax + b$ of $\mathbb{Z}/n$. So $\mathrm{Aut}(D_n)$ is isomorphic to the group of these affine maps, which is the holomorph of $C_n$ ([[grp.products.holomorph]]). The hypothesis $n \ge 3$ is needed: $|\mathrm{Aut}(D_2)| = 6$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 179
+  last: 189
+references:
+- grp.products.holomorph

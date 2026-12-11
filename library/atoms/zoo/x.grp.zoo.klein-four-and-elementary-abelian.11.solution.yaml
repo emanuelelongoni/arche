@@ -1,0 +1,26 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) False. (b) Exactly for $n \le 4$.
+
+  *Witness for $n = 5$.* $u = 11110$ and $v = 11101$ have weight $4$, and $u \oplus v = 00011$ has weight $2$. By the weight formula of [[grp.zoo.binary-words-hamming-weight]], $\operatorname{wt}(u \oplus v) = 4 + 4 - 2 \times 3 = 2$, since $u \wedge v = 11100$ has weight $3$. For any $n \ge 5$, pad both words with $n - 5$ zeros at the end.
+
+  *For $n \le 4$.* If $n \le 3$ the only word with weight a multiple of $4$ is $0 \dots 0$, which forms the trivial subgroup. If $n = 4$ the words are $0000$ and $1111$, and $1111 \oplus 1111 = 0000$, so they form a subgroup of order $2$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 740
+  last: 757
+solves: x.grp.zoo.klein-four-and-elementary-abelian.11
+techniques: []
+references:
+- grp.zoo.binary-words-hamming-weight
+- grp.zoo.false-hamming-weight-is-a-homomorphism
+annotations:
+  technique_note:
+  - None from the registry. The witness is built so that two words of weight $4$ overlap in three positions,
+    using the weight formula.
+  related_uses:
+  - Words of even weight do form a subgroup, part 4 of [[grp.zoo.binary-words-hamming-weight]]; the overlap
+    correction $-2\operatorname{wt}(u \wedge v)$ is [[grp.zoo.false-hamming-weight-is-a-homomorphism]].

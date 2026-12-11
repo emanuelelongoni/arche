@@ -1,0 +1,48 @@
+id: grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B: enumerate the cocycles.**
+
+  *Idea.* Over $\mathbb{F}_2$ the cocycle identity is a system of linear equations. Two families of its instances already force a cocycle to be bilinear; then divide by the coboundaries, and read the quadratic form off the diagonal.
+
+  *The cocycles.* Write $a = e_1$, $b = e_2$, $a + b$ for the non-zero elements of $\mathbb{F}_2^2$. A normalised cochain $f$ is fixed by its $9$ values $f(x, y)$ with $x, y$ non-zero, so there are $2^9 = 512$ of them; signs do not matter over $\mathbb{F}_2$. Two cases of the cocycle identity $f(y, z) + f(x, y + z) = f(x, y) + f(x + y, z)$, with the zero terms dropped by normalisation, are:
+
+  - (I) $z = y$, with $x, y$ non-zero and different: $f(x + y, y) = f(x, y) + f(y, y)$;
+  - (II) $y = x$, with $x, z$ non-zero and different: $f(x, x + z) = f(x, z) + f(x, x)$.
+
+  Put $\alpha = f(a, a)$, $\beta = f(b, b)$, $p = f(a, b)$, $r = f(b, a)$. Then (II) at $(x, z) = (a, b)$ and at $(b, a)$ gives $f(a, a + b) = p + \alpha$ and $f(b, a + b) = r + \beta$; (I) at $(x, y) = (a, b)$ and at $(b, a)$ gives $f(a + b, b) = p + \beta$ and $f(a + b, a) = r + \alpha$; and (I) at $(x, y) = (a, a + b)$ gives $f(b, a + b) = f(a, a + b) + f(a + b, a + b)$, so $f(a + b, a + b) = \alpha + \beta + p + r$. So a cocycle is fixed by $(\alpha, \beta, p, r)$, and there are at most $16$. A bilinear map $m_{11} x_1 y_1 + m_{12} x_1 y_2 + m_{21} x_2 y_1 + m_{22} x_2 y_2$ is a normalised cocycle (as in Proof A), with $(\alpha, \beta, p, r) = (m_{11}, m_{22}, m_{12}, m_{21})$, and these take all $16$ values. So the normalised cocycles are exactly the $16$ bilinear maps.
+
+  *The coboundaries.* A normalised $1$-cochain $c$ is fixed by $c(a), c(b), c(a + b)$, so there are $8$, and $d$ is a homomorphism from them to the cocycles. Its kernel is the set of $c$ with $c(x) + c(y) = c(x + y)$, the homomorphisms $\mathbb{F}_2^2 \to \mathbb{F}_2$, of which there are $4$ (one for each choice of $c(a), c(b)$). So there are $8/4 = 2$ coboundaries. The cochain with $c(a) = c(b) = 0$ and $c(a + b) = 1$ is not a homomorphism, and $dc(a, b) = dc(b, a) = 1$, $dc(a, a) = dc(b, b) = 0$: so $dc = x_1 y_2 + x_2 y_1$. The coboundaries are $0$ and $x_1 y_2 + x_2 y_1$, and $H^2$ has $16/2 = 8$ elements.
+
+  *The diagonal.* For a bilinear $b$ let $D(b)(x) = b(x, x) = m_{11} x_1 + (m_{12} + m_{21}) x_1 x_2 + m_{22} x_2$. Then $D$ is additive, it maps the $16$ bilinear maps onto the $8$ quadratic forms (coefficients $(\alpha, \beta, \gamma) = (m_{11}, m_{22}, m_{12} + m_{21})$), and its kernel, $m_{11} = m_{22} = 0$ and $m_{12} = m_{21}$, is exactly the set of coboundaries. So $D$ induces a bijection, indeed an isomorphism of groups, from $H^2(\mathbb{F}_2^2, \mathbb{F}_2)$ onto the quadratic forms under addition. For the extension $G_b$ of a bilinear cocycle, the lift $(0, x)$ has square $(b(x, x), 0)$, so $q_{G_b} = D(b)$; every central extension is equivalent to one of these, and equivalent extensions have the same squares of lifts. This is item 3. The polar form of $D(b)$ is $b(x, y) + b(y, x)$, which is $c_E$ by item 4 of [[grp.extensions.commutator-pairing]]: that is item 1, once squares of lifts are known not to depend on the lift (the first paragraph of Proof A). Item 2 is the count of coefficients, and item 4 follows from items 1 and 3 by the last paragraph of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 362
+  last: 382
+cited_uses:
+- atom: grp.extensions.commutator-pairing
+  citation: '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
+    [[grp.extensions.commutator-pairing]].'
+- atom: grp.extensions.factor-set
+  citation: '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
+    [[grp.extensions.commutator-pairing]].'
+- atom: grp.extensions.group-from-cocycle
+  citation: '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
+    [[grp.extensions.commutator-pairing]].'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
+    [[grp.extensions.commutator-pairing]].'
+legacy_target: grp.extensions.central-extensions-of-c2-by-v4
+references:
+- grp.extensions.commutator-pairing
+- grp.extensions.factor-set
+- grp.extensions.group-from-cocycle
+- grp.extensions.two-cocycle
+annotations:
+  uses_note:
+  - '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
+    [[grp.extensions.commutator-pairing]].'
+  packaging:
+  - 'Direct: solve the linear system, then compute a quotient.'

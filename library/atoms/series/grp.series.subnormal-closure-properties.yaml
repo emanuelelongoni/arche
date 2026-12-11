@@ -1,0 +1,20 @@
+id: grp.series.subnormal-closure-properties
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (what subnormality survives).** Let $G$ be a group.
+
+  1. *Transitivity.* If $H \mathrel{\trianglelefteq\trianglelefteq} K$ and $K \mathrel{\trianglelefteq\trianglelefteq} G$, then $H \mathrel{\trianglelefteq\trianglelefteq} G$, with defect at most the sum of the two defects.
+  2. *Intersection with a subgroup.* If $H \mathrel{\trianglelefteq\trianglelefteq} G$ with defect $d$ and $K \le G$ is any subgroup, then $H \cap K \mathrel{\trianglelefteq\trianglelefteq} K$, with defect at most $d$. In particular, if $H \le K \le G$ then $H \mathrel{\trianglelefteq\trianglelefteq} K$.
+  3. *Intersection of two subnormal subgroups.* If $H \mathrel{\trianglelefteq\trianglelefteq} G$ and $K \mathrel{\trianglelefteq\trianglelefteq} G$, with defects $d$ and $d'$, then $H \cap K \mathrel{\trianglelefteq\trianglelefteq} G$, with defect at most $\max(d, d')$.
+  4. *Images.* If $f : G \to G'$ is a surjective homomorphism and $H \mathrel{\trianglelefteq\trianglelefteq} G$ with defect $d$, then $f(H) \mathrel{\trianglelefteq\trianglelefteq} G'$, with defect at most $d$. In particular every image of $H$ under an automorphism of $G$, and so every conjugate $gHg^{-1}$, is subnormal in $G$ with the same defect as $H$.
+  5. *Preimages.* If $f : G \to G'$ is any homomorphism and $H' \mathrel{\trianglelefteq\trianglelefteq} G'$ with defect $d$, then $f^{-1}(H') \mathrel{\trianglelefteq\trianglelefteq} G$, with defect at most $d$.
+
+  Surjectivity in part 4 cannot be dropped: [[grp.series.false-image-of-subnormal-is-subnormal]].
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 129
+  last: 139
+references:
+- grp.series.false-image-of-subnormal-is-subnormal

@@ -1,0 +1,34 @@
+id: grp.classification.twist-determines-the-group.proof-normal-form
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof that the twist determines the group.**
+
+  *Idea.* The products $a^i b^j$ are as many as the elements of $G$ and all different, and the twist tells how to move a $b$ past an $a$; so the twist writes the multiplication table.
+
+  *Part 1.* Let $A = \langle a \rangle$ and $B = \langle b \rangle$. By the product formula ([[grp.cosets.product-formula]]) the set $AB$ has $|A||B| / |A \cap B| = mn$ elements, which is $|G|$, so $AB = G$. Every element of $A$ is $a^i$ with $0 \le i < m$ and every element of $B$ is $b^j$ with $0 \le j < n$, so every element of $G$ is some $a^i b^j$ in that range. The $mn$ pairs $(i, j)$ in the range give $mn$ products, which cover the $mn$ elements of $G$; a surjection between finite sets of the same size is a bijection, so different pairs give different elements.
+
+  *Part 2.* By part 1 of [[grp.classification.twist-congruence]], $b^j a^k b^{-j} = a^{k t^j}$ for $j \ge 0$, so $b^j a^k = a^{k t^j} b^j$. Hence
+
+  $$(a^i b^j)(a^k b^l) = a^i\,(b^j a^k)\,b^l = a^i\, a^{t^j k}\, b^j\, b^l = a^{\,i + t^j k}\, b^{\,j + l} .$$
+
+  *Part 3.* Let $f(a^i b^j) = a'^i b'^j$ for $0 \le i < m$ and $0 \le j < n$. By part 1 for $G$, $f$ is defined on all of $G$ and gives one value at each element. By part 1 for $G'$, it is a bijection. Let $x = a^i b^j$ and $y = a^k b^l$ with exponents in the ranges. Let $r$ be the remainder of $i + t^j k$ on division by $m$, and $s$ the remainder of $j + l$ on division by $n$. Part 2 gives $xy = a^{i + t^j k} b^{j + l} = a^r b^s$, since $a$ has order $m$ and $b$ has order $n$; so $f(xy) = a'^r b'^s$. Part 2 in $G'$ gives $f(x) f(y) = a'^{\,i + t'^j k}\, b'^{\,j + l}$. Since $t' \equiv t \pmod m$, also $t'^j \equiv t^j \pmod m$, so $i + t'^j k \equiv r \pmod m$; and $j + l \equiv s \pmod n$. As $a'$ has order $m$ and $b'$ has order $n$, $f(x) f(y) = a'^r b'^s = f(xy)$. So $f$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 218
+  last: 233
+cited_uses:
+- atom: grp.classification.twist-congruence
+  citation: '[[grp.cosets.product-formula]], [[grp.classification.twist-congruence]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]], [[grp.classification.twist-congruence]].'
+legacy_target: grp.classification.twist-determines-the-group
+references:
+- grp.classification.twist-congruence
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]], [[grp.classification.twist-congruence]].'
+  packaging:
+  - Direct; part 3 is an explicit isomorphism.

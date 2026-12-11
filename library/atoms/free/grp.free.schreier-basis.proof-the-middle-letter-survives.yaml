@@ -1,0 +1,79 @@
+id: grp.free.schreier-basis.proof-the-middle-letter-survives
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on the Schreier basis: the middle letter survives.**
+
+  *Idea.* Each generator is a reduced word $t\,y\,s^{-1}$ with a distinguished letter $y$ in the middle. When two generators are multiplied, cancellation happens between $s^{-1}$ and the next $t'$, which are both made of members of $T$; because $T$ is closed under prefixes, the cancellation stops before it reaches either middle letter, unless the second generator is the inverse of the first. So in a product of $n$ generators all $n$ middle letters survive.
+
+  Throughout, for a pair $(t, y)$ write $s = \overline{ty}$; for a pair $(t', y')$ write $s' = \overline{t'y'}$. Recall that $Hs = Hty$.
+
+  *Statement 1.* $\gamma(t, y) = e$ means $ty = \overline{ty}$, which holds exactly when $ty$ is the member of $T$ in its coset, that is, when $ty \in T$.
+
+  *Statement 2.* Let $(t, y) \in P$.
+
+  (i) *The word $ty$ is reduced.* Otherwise $t$ ends with the letter $y^{-1}$, say $t = t_0 y^{-1}$, and the product $ty$ is $t_0$, a prefix of $t$. Then $ty \in T$, because $T$ is closed under prefixes; that contradicts $(t, y) \in P$.
+
+  (ii) *The word $s$ does not end with the letter $y$.* Otherwise $s = s_0 y$ with $s_0$ a prefix of $s$, so $s_0 \in T$. Now $Hs_0 = Hsy^{-1} = Htyy^{-1} = Ht$, and $s_0$ and $t$ are both in $T$, so $s_0 = t$. Then $ty = s_0 y = s \in T$, a contradiction.
+
+  The words $t$ and $s^{-1}$ are reduced. The junction of $t$ with $y$ is reduced by (i). The first letter of $s^{-1}$ is the inverse of the last letter of $s$, which is not $y$ by (ii); so the junction of $y$ with $s^{-1}$ is reduced. Hence $t\,y\,s^{-1}$ is reduced as written.
+
+  (iii) *The inverse pair.* $Hsy^{-1} = Ht$, so $\overline{sy^{-1}} = t$. If $sy^{-1}$ were in $T$ it would equal $t$, and then $ty = s \in T$, a contradiction. So $(s, y^{-1}) \in P$, and $\gamma(s, y^{-1}) = s\,y^{-1}\,t^{-1} = \gamma(t, y)^{-1}$. Write $\iota(t, y) = (s, y^{-1})$. Applying the same to $(s, y^{-1})$ gives $\iota(s, y^{-1}) = (t, y)$: so $\iota$ is a map from $P$ to $P$ with $\iota \circ \iota$ the identity, and it exchanges the pairs whose letter is in $X$ with those whose letter is in $X^{-1}$.
+
+  *The junction of two generators.* Let $p = (t, y)$ and $p' = (t', y')$ be in $P$ with $p' \ne \iota(p)$. Let $c$ be the longest common prefix of the words $s$ and $t'$, and write $s = c\,s_1$, $t' = c\,t_1$. Then $s_1$ and $t_1$ do not begin with the same letter, so the word $m = s_1^{-1} t_1$ is reduced, and it equals the product $s^{-1}t'$ in $F$ ([[grp.free.reduced-product-length]]). *Claim: the word*
+
+  $$t\; y\; m\; y'\; s'^{-1} \;=\; t\; y\; s_1^{-1}\; t_1\; y'\; s'^{-1}$$
+
+  *is reduced.* It equals $\gamma(p)\gamma(p')$ in $F$, since $s^{-1}t' = m$. The word $t\,y\,s_1^{-1}$ is reduced, being a prefix of the reduced word $t\,y\,s^{-1} = t\,y\,s_1^{-1}c^{-1}$; the word $t_1\,y'\,s'^{-1}$ is reduced, being a suffix of the reduced word $t'\,y'\,s'^{-1} = c\,t_1\,y'\,s'^{-1}$; and $s_1^{-1}t_1$ is reduced. There are four cases.
+
+  - *$s_1$ and $t_1$ both non-empty.* Every pair of neighbouring letters of the word lies in $t\,y\,s_1^{-1}$, in $s_1^{-1}t_1$ or in $t_1\,y'\,s'^{-1}$. So the word is reduced.
+  - *$s_1$ empty, $t_1$ non-empty.* The word is $t\,y\,t_1\,y'\,s'^{-1}$, and the one junction to check is $y$ against the first letter $z$ of $t_1$. Here $s = c$ and $sz$ is a prefix of $t'$, so $sz \in T$. If $z = y^{-1}$, then $sy^{-1} \in T$; but $(s, y^{-1}) \in P$ by (iii), which says $sy^{-1} \notin T$. So $z \ne y^{-1}$.
+  - *$s_1$ non-empty, $t_1$ empty.* The word is $t\,y\,s_1^{-1}\,y'\,s'^{-1}$, and the junction to check is the last letter of $s_1^{-1}$ against $y'$. That letter is $z^{-1}$, where $z$ is the first letter of $s_1$. Here $t' = c$ and $t'z$ is a prefix of $s$, so $t'z \in T$. If $z = y'$, then $t'y' \in T$, which contradicts $(t', y') \in P$. So $z^{-1} \ne y'^{-1}$.
+  - *Both empty.* Then $s = t'$, the word is $t\,y\,y'\,s'^{-1}$, and the junction to check is $y$ against $y'$. If $y' = y^{-1}$, then $p' = (s, y^{-1}) = \iota(p)$, which was excluded.
+
+  So the claim holds in every case. Note what it says: in the reduced form of $\gamma(p)\gamma(p')$, the part up to and including the middle letter $y$ of the first factor, and the part from the middle letter $y'$ of the second factor on, are untouched.
+
+  *Statement 3.* Let $p, p' \in P$ with $\gamma(p) = \gamma(p')$. Then $\gamma(p)\,\gamma(\iota(p')) = \gamma(p)\gamma(p')^{-1} = e$. If $\iota(p') \ne \iota(p)$, the claim, applied to $p$ and $\iota(p')$, would give a reduced word of length at least $2$ for this product. So $\iota(p') = \iota(p)$, and applying $\iota$ gives $p' = p$.
+
+  *Products of any number of generators.* Let $p_1, \dots, p_n \in P$ with $n \ge 1$ and $p_{i+1} \ne \iota(p_i)$ for $1 \le i < n$; write $p_i = (t_i, y_i)$ and $s_i = \overline{t_i y_i}$, and let $m_i$ be the reduced form of $s_i^{-1}t_{i+1}$. Consider the word
+
+  $$w = t_1\; y_1\; m_1\; y_2\; m_2\; y_3 \cdots m_{n-1}\; y_n\; s_n^{-1} .$$
+
+  Its value in $F$ is $\gamma(p_1)\gamma(p_2)\cdots\gamma(p_n)$, because $m_i = s_i^{-1}t_{i+1}$ in $F$. Every pair of neighbouring letters of $w$ lies in $t_1 y_1$, or in $y_i\,m_i\,y_{i+1}$ for some $i$, or in $y_n\,s_n^{-1}$ (these pieces overlap in the letters $y_i$ and cover $w$). The first and last are parts of the reduced words of statement 2, and $y_i\,m_i\,y_{i+1}$ is part of the reduced word of the claim for $p_i, p_{i+1}$. So $w$ is reduced. It contains the $n$ letters $y_1, \dots, y_n$, so it is not empty, and a non-empty reduced word is not the identity of $F$ ([[grp.free.reduced-words]]). Hence $\gamma(p_1)\cdots\gamma(p_n) \ne e$.
+
+  *Statement 4.* By Schreier's lemma ([[grp.free.schreier-lemma]], statement 2, with $G = F$, $S = X$, and $T$, which contains $e$), $H$ is generated by the elements $\gamma(t, x)$ with $t \in T$, $x \in X$. Those different from $e$ are the elements of $A$, by statement 1. So $A$ generates $H$. Treat the elements of $A$ as symbols; by statement 3 each $a \in A$ is $\gamma(p)$ for exactly one $p \in P_+$, and then $a^{-1} = \gamma(\iota(p))$. A reduced word in these symbols, of length $n \ge 1$, is $a_1^{\varepsilon_1} \cdots a_n^{\varepsilon_n}$ with $a_i \in A$, $\varepsilon_i = \pm 1$, and never $a_{i+1} = a_i$ together with $\varepsilon_{i+1} = -\varepsilon_i$. Let $p_i$ be the pair in $P_+$ with $\gamma(p_i) = a_i$ if $\varepsilon_i = 1$, and $\iota$ of that pair if $\varepsilon_i = -1$. Then $\gamma(p_i) = a_i^{\varepsilon_i}$, and $p_{i+1} \ne \iota(p_i)$: for $p_{i+1} = \iota(p_i)$ would give $a_{i+1}^{\varepsilon_{i+1}} = a_i^{-\varepsilon_i}$ with the two pairs on opposite sides of the division of $P$ into $P_+$ and $\iota(P_+)$, hence $\varepsilon_{i+1} = -\varepsilon_i$ and $a_{i+1} = a_i$. By the last paragraph the value $\gamma(p_1)\cdots\gamma(p_n)$ is not $e$. So no non-empty reduced word in $A$ has value $e$, and $A$ is a free basis of $H$ by [[grp.free.basis-criterion]]. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 375
+  last: 420
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
+    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
+    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+- atom: grp.free.reduced-product-length
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
+    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
+    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+- atom: grp.free.schreier-lemma
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
+    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+legacy_target: grp.free.schreier-basis
+references:
+- grp.cosets.coset
+- grp.free.basis-criterion
+- grp.free.reduced-product-length
+- grp.free.reduced-words
+- grp.free.schreier-lemma
+annotations:
+  uses_note:
+  - '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a
+    common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  packaging:
+  - Direct; the product of $n$ generators is handled by looking at each pair of neighbouring factors,
+    which is an induction on $n$ written out all at once.

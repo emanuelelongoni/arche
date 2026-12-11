@@ -1,0 +1,24 @@
+id: grp.series.eg-fitting-factor-that-is-a-twisted-copy-of-s3
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (a stable image that is not the factor one expects).** Let $G = S_3 \times C_4$ with $C_4 = \langle c \rangle$, and let $\varepsilon : S_3 \to \lbrace 0, 1 \rbrace$ be $0$ on even permutations and $1$ on odd ones. Define
+
+  $$\varphi(\sigma, c^j) = \big(\sigma,\ c^{\,2j + 2\varepsilon(\sigma)}\big) .$$
+
+  This is $\pi + z$, where $\pi(\sigma, c^j) = (\sigma, e)$ is the projection onto $S_3 \times 1$ and $z(\sigma, c^j) = (e, c^{2j + 2\varepsilon(\sigma)})$ is a homomorphism from $G$ to its centre $1 \times C_4$ (it is a homomorphism because $\varepsilon(\sigma\tau) \equiv \varepsilon(\sigma) + \varepsilon(\tau) \pmod 2$ and $c^4 = e$). Both are normal endomorphisms and the image of $z$ is central, so $\varphi$ is a normal endomorphism.
+
+  - $\operatorname{im} \varphi = S_3 \times \langle c^2 \rangle$, of order $12$, and $\ker \varphi = 1 \times \langle c^2 \rangle$, of order $2$. The kernel lies in the image.
+  - $\varphi^2(\sigma, c^j) = \varphi\big(\sigma, c^{2j + 2\varepsilon(\sigma)}\big) = \big(\sigma, c^{4j + 4\varepsilon(\sigma) + 2\varepsilon(\sigma)}\big) = \big(\sigma, c^{2\varepsilon(\sigma)}\big)$, and $\varphi^3 = \varphi^2$.
+  - So $n = 2$, the stable kernel is $K = 1 \times C_4$, and the stable image is
+
+  $$H = \lbrace (\sigma, c^{2\varepsilon(\sigma)}) : \sigma \in S_3 \rbrace .$$
+
+  $H$ is a subgroup of order $6$ isomorphic to $S_3$, and $G = H \times K$. But $H$ is not the subgroup $S_3 \times 1$: the odd permutations appear in $H$ with second coordinate $c^2$. So $G$ has two direct decompositions with the same second factor, $G = (S_3 \times 1) \times K = H \times K$, and Fitting's lemma for this $\varphi$ finds the less visible one. On $H$ the map $\varphi$ is the identity; on $K$ it is $c \mapsto c^2 \mapsto e$. That a direct factor is not determined as a subgroup by its complement is taken up in [[grp.series.krull-remak-schmidt]].
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 521
+  last: 535
+references:
+- grp.series.krull-remak-schmidt

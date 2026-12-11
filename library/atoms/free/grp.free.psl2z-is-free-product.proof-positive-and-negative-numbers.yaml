@@ -1,0 +1,77 @@
+id: grp.free.psl2z-is-free-product.proof-positive-and-negative-numbers
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on $PSL_2(\mathbb{Z})$: positive and negative numbers.**
+
+  *Idea.* Generation is the Euclidean algorithm on the first column of a matrix. For injectivity, let $PSL_2(\mathbb{Z})$ act on the irrational numbers: the element of order $2$ exchanges the positive and the negative numbers, and both non-identity powers of the element of order $3$ send the positive numbers to negative ones. That is the ping-pong lemma for free products, and the group with three elements is the one that needs them.
+
+  *Statement 1.* Multiplying out:
+
+  $$S^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad U^2 = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix}, \qquad U^3 = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} .$$
+
+  So $S^4 = I$ with $S^2 \ne I$: the order of $S$ is $4$. And $U^6 = I$, while $U^2 \ne I$ and $U^3 \ne I$, so the order of $U$, a divisor of $6$ that divides neither $2$ nor $3$, is $6$. In $PSL_2(\mathbb{Z})$: $\overline{S}^2 = \overline{-I} = e$ and $\overline{S} \ne e$ because $S \ne \pm I$; $\overline{U}^3 = e$ and $\overline{U} \ne e$ because $U \ne \pm I$. So the orders are $2$ and $3$.
+
+  *Statement 2.* We show by induction on $|r|$ that every $M = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in SL_2(\mathbb{Z})$ lies in $\langle S, T \rangle$. If $r = 0$, then $ps = 1$, so $p = s = 1$ or $p = s = -1$. In the first case $M = T^q$. In the second $M = \begin{pmatrix} -1 & q \\ 0 & -1 \end{pmatrix} = -T^{-q} = S^2 T^{-q}$. Now let $r \ne 0$. Divide $p$ by $r$ with remainder: $p = cr + \rho$ with integers $c$, $\rho$ and $0 \le \rho < |r|$. Left multiplication by $T^{-c}$ subtracts $c$ times the second row from the first, and left multiplication by $S$ sends a column $(x, y)$ to $(-y, x)$. So the first column of $S\, T^{-c} M$ is $(-r, \rho)$: its lower left entry $\rho$ has $|\rho| < |r|$. By the induction hypothesis $S\, T^{-c} M \in \langle S, T \rangle$, hence $M \in \langle S, T \rangle$.
+
+  Next, $S^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, and
+
+  $$S^{-1} U = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = T, \qquad S^{-1} U^2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = L .$$
+
+  So $T \in \langle S, U \rangle$ and $\langle S, U \rangle = SL_2(\mathbb{Z})$. The quotient map $M \mapsto \overline{M}$ is onto, so $\overline{S}$ and $\overline{U}$ generate $PSL_2(\mathbb{Z})$. In the quotient $\overline{S}^{-1} = \overline{S}$, so
+
+  $$\overline{T} = \overline{S}\, \overline{U}, \qquad \overline{L} = \overline{S}\, \overline{U}^2 . \qquad (\ddagger)$$
+
+  *Statement 3: $f$ exists and is onto.* By statement 1, $s \mapsto \overline{S}$ and $u \mapsto \overline{U}$ define homomorphisms $C_2 \to PSL_2(\mathbb{Z})$ and $C_3 \to PSL_2(\mathbb{Z})$ (the image of a generator of $C_n$ may be any element whose $n$-th power is $e$). They induce $f$, by statement 3 of [[grp.free.free-product-normal-form]]. The image of $f$ contains $\overline{S}$ and $\overline{U}$, so $f$ is onto by statement 2.
+
+  *$f$ is injective.* Let $PSL_2(\mathbb{Z})$ act on $\Omega = \mathbb{R} \setminus \mathbb{Q}$ as in [[grp.free.mobius-action-on-irrationals]]. Put
+
+  $$H = \langle \overline{U} \rangle = \lbrace e, \overline{U}, \overline{U}^2 \rbrace, \qquad K = \langle \overline{S} \rangle = \lbrace e, \overline{S} \rbrace, \qquad A = \lbrace z \in \Omega : z < 0 \rbrace, \qquad B = \lbrace z \in \Omega : z > 0 \rbrace .$$
+
+  $A$ and $B$ are disjoint and non-empty. By statement 4 of the lemma, for $z \in B$, that is $z > 0$:
+
+  $$\overline{U} \cdot z = -\frac{1}{z + 1} \in (-1, 0), \qquad \overline{U}^2 \cdot z = -1 - \frac1z < -1 ,$$
+
+  so both non-identity elements of $H$ send $B$ into $A$. For $z \in A$: $\overline{S} \cdot z = -1/z > 0$, so the non-identity element of $K$ sends $A$ into $B$. And $H$ has three elements. By statement 1 of [[grp.free.ping-pong-for-free-products]], no product of non-identity elements taken alternately from $H$ and $K$ is $e$.
+
+  Now let $w$ be a non-empty reduced sequence of $C_2 \ast C_3$. Its terms are $s$ and $u^{\pm 1}$, alternately, and $f(w)$ is the product of the corresponding elements $\overline{S}$ and $\overline{U}^{\pm 1}$, which are non-identity elements taken alternately from $K$ and $H$. So $f(w) \ne e$. The kernel of $f$ is trivial, $f$ is injective, and with the previous paragraph $f$ is an isomorphism. The last sentence of statement 3 is statement 4 of [[grp.free.free-product-normal-form]] carried over by $f$. $\blacksquare$
+
+
+  Note which group is which. The powers of $\overline{U}$ send positive numbers to negative ones, but they do not send all negative numbers to positive ones: $\overline{U} \cdot z = -1/(z+1)$ is negative for $-1 < z < 0$. So $\overline{U}$ has to play the part of $H$, whose elements are only asked to move $B$. The sets $A$ and $B$ fill $\Omega$, so no point is left over for the form with a point, and the hypothesis on three elements is what makes the lemma apply.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 402
+  last: 441
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.mobius-action-on-irrationals
+  citation: '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.ping-pong-for-free-products
+  citation: '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.free.psl2z-is-free-product
+references:
+- grp.cosets.quotient-group
+- grp.free.free-product-normal-form
+- grp.free.mobius-action-on-irrationals
+- grp.free.ping-pong-for-free-products
+- grp.homs.injective-iff-trivial-kernel
+- tech.play-ping-pong
+- tech.reduce-to-the-identity-by-generators
+annotations:
+  uses_note:
+  - '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct; generation by induction on the size of the lower left entry ([[tech.reduce-to-the-identity-by-generators]]),
+    injectivity by [[tech.play-ping-pong]].

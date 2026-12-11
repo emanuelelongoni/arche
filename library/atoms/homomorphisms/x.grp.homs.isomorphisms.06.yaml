@@ -1,0 +1,21 @@
+id: x.grp.homs.isomorphisms.06
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 6.** Let $D_3 = \langle r, s \rangle$ with $r^3 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$, and let $\varphi(s^i r^k) = (2\,3)^i (1\,2\,3)^k$. The following argument claims that $\varphi$ is not a homomorphism. Exactly one step is wrong. Which, and why?
+
+  1. From $s r s^{-1} = r^{-1}$ we get $r s = s r^{-1} = s r^2$.
+  2. So $\varphi(r s) = \varphi(s r^2) = (2\,3)(1\,3\,2)$, since $(1\,2\,3)^2 = (1\,3\,2)$.
+  3. Reading right to left, $(1\,3\,2)$ sends $1$ to $3$ and then $(2\,3)$ sends $3$ to $2$; likewise $2 \mapsto 1 \mapsto 1$ and $3 \mapsto 2 \mapsto 3$. So $\varphi(rs) = (1\,2)$.
+  4. On the other hand $\varphi(r)\varphi(s) = (1\,2\,3)(2\,3)$. Here $(1\,2\,3)$ sends $1$ to $2$ and then $(2\,3)$ sends $2$ to $3$; likewise $3 \mapsto 1 \mapsto 1$ and $2 \mapsto 3 \mapsto 2$. So $\varphi(r)\varphi(s) = (1\,3)$.
+  5. Since $(1\,2) \ne (1\,3)$, $\varphi(rs) \ne \varphi(r)\varphi(s)$, and $\varphi$ is not a homomorphism.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 568
+  last: 589
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

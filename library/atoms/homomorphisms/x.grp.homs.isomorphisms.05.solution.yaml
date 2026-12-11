@@ -1,0 +1,36 @@
+id: x.grp.homs.isomorphisms.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) False.
+
+  (a) Let $G$ have $5$ elements and let $g \ne e$. The order of $g$ divides $5$ ([[grp.cosets.lagrange]]) and is not $1$, so it is $5$, and $\langle g \rangle$ has $5$ elements, so $G = \langle g \rangle$ is cyclic. Two cyclic groups with the same number of elements are isomorphic ([[grp.foundations.cyclic-classification]]).
+
+  (b) $C_6$ is abelian and $S_3$ is not, since $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$. By part 3 of [[grp.homs.isomorphism-invariants]] they are not isomorphic.
+
+  (c) $D_4$ and $Q_8$ are both non-abelian with $8$ elements; $D_4$ has five elements of order $2$ and $Q_8$ has one.
+
+  (d) $C_4$ and $V_4$ are both abelian; $C_4$ has an element of order $4$ and $V_4$ has none.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 541
+  last: 567
+solves: x.grp.homs.isomorphisms.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] for (b), (c) and (d).'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.lagrange
+- grp.cosets.prime-order-cyclic
+- grp.foundations.cyclic-classification
+- grp.homs.eg-telling-groups-apart
+- grp.homs.isomorphism-invariants
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] for (b), (c) and (d).'
+  related_uses:
+  - The full list of groups of each order up to $7$ is [[grp.classification.order-up-to-7]], and part
+    (a) is the case of [[grp.cosets.prime-order-cyclic]]. Part (c) is the last row of [[grp.homs.eg-telling-groups-apart]].

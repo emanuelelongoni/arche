@@ -1,0 +1,39 @@
+id: grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the counting theorem: fill a template and divide.**
+
+  *Idea.* Write down a fixed pattern of empty brackets with the right lengths. Filling it with $1, \dots, n$ can be done in $n!$ ways, each filling spells out a permutation of the right type, and every such permutation is spelled out by the same number of fillings.
+
+  Fix a *template*: a row of empty brackets, $m_i$ of them of length $i$ for each $i$, ordered by length, with $n$ slots in all. A *filling* puts the numbers $1, \dots, n$ into the slots, one per slot. A filling is a bijection from the $n$ slots to the $n$ points, so there are $n!$ fillings ([[grp.permutations.order-of-sn]]). Read each filled bracket $(b_1\,\dots\,b_i)$ as a cycle, a bracket of length $1$ standing for a fixed point. The brackets hold distinct numbers, so these cycles are disjoint, and their product is a permutation $\pi(F)$ of the given type, by uniqueness of the decomposition ([[grp.permutations.cycle-decomposition]]).
+
+  *Every permutation of the type is $\pi(F)$ for exactly $P = \prod_i i^{m_i} m_i!$ fillings $F$.* Let $\sigma$ have the type. A filling $F$ has $\pi(F) = \sigma$ exactly when its brackets are the cycles of $\sigma$, because the brackets of $F$ are disjoint cycles with product $\pi(F)$ and the decomposition of $\sigma$ is unique. Such an $F$ is fixed by two independent choices.
+
+  - For each length $i$: which of the $m_i$ cycles of $\sigma$ of length $i$ goes into which of the $m_i$ brackets of length $i$. That is a bijection between two sets of size $m_i$: $m_i!$ ways.
+  - For each cycle, which of its points is written first. Once the first entry $b_1$ is chosen, the rest are forced to be $\sigma(b_1), \sigma^2(b_1), \dots$; so a cycle of length $i$ can be written in exactly $i$ ways, one for each choice of $b_1$, and different choices of $b_1$ give different fillings.
+
+  Different choices give different fillings, and each choice gives a filling with $\pi(F) = \sigma$. So exactly $\prod_i m_i! \cdot i^{m_i} = P$ fillings give $\sigma$; in particular at least one does, so every permutation of the type arises.
+
+  *Count the fillings two ways.* Each of the $n!$ fillings gives exactly one permutation of the type, and each permutation of the type comes from exactly $P$ fillings. So $n! = N \cdot P$, where $N$ is the number of permutations of the type, and $N = n!/P$.
+
+  For a $k$-cycle in $S_n$, $m_k = 1$ and $m_1 = n - k$, so $P = k \cdot (n-k)!$ and $N = n!/(k\,(n-k)!) = \binom{n}{k}(k-1)!$. For $k = n$ this is $(n-1)!$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 200
+  last: 220
+cited_uses:
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].'
+- atom: grp.permutations.order-of-sn
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].'
+legacy_target: grp.permutations.count-by-cycle-type
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.order-of-sn
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].'
+  packaging:
+  - 'Direct: a count of one set (the fillings) in two ways.'

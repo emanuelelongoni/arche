@@ -1,0 +1,29 @@
+id: x.grp.products.complements-and-splitting.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Split: (b), (c), (d), (f). Of these only (c) is direct. Not split: (a), (e), (g).
+
+  (a) Not split: Case 1 of the pair. (b) Split by $\langle (1\,2) \rangle$; not direct, because $C_3 \times C_2$ is abelian and $S_3$ is not. (c) $C_6 = \lbrace 0, \dots, 5 \rbrace$ written additively, $N = \lbrace 0, 3 \rbrace$: the subgroup $\lbrace 0, 2, 4 \rbrace$ is a complement, and in an abelian group every complement is normal, so it is direct. (d) Split by $\langle (1\,2\,3) \rangle$ (Exercise 1); not direct, because $V_4 \times C_3$ is abelian and $A_4$ is not. (e) A complement would have order $4$ and contain $-1$ (Exercise 1): not split. (f) Split by $\langle s \rangle$; not direct, because $D_4$ is not abelian while $C_4 \times C_2$ is. (g) A complement would have order $2$, so it would be $\lbrace \pm 1 \rbrace$, which lies in $\langle i \rangle$: not split.
+
+  In (b), (d) and (f) the reason the extension is not direct is the same: $N$ and $G/N$ are abelian, so a direct product of them would be abelian. (e), (g) and the same argument for $\langle j \rangle$ and $\langle k \rangle$ (or Exercise 1, which treats all four) show that $Q_8$ is not a semidirect product with a proper non-trivial normal factor at all, while (f) has the same $N$ and the same quotient as (g) and does split.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 573
+  last: 598
+solves: x.grp.products.complements-and-splitting.03
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.extensions.extension
+- grp.products.false-nonsimple-groups-split
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - That $Q_8$ admits no such decomposition is [[grp.products.false-nonsimple-groups-split]]. Lines (f)
+    and (g) together show that $N$ and $G/N$ do not determine whether an extension splits, a theme of
+    [[grp.extensions.extension]].

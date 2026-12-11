@@ -1,0 +1,35 @@
+id: x.grp.linear.psl-simple.18.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) **Step 3.** "For $x, y \in N$ and $z, z' \in Z$ we have $[xz, yz'] = [x, y]$, because $z$ and $z'$ commute with every element. So every commutator of two elements of $G = NZ$ is a commutator of two elements of $N$, and $G' = N' \le N$. Since $G$ is perfect, $G = G' \le N$."
+
+  The computation: $[xz, yz'] = xz \cdot yz' \cdot z^{-1}x^{-1} \cdot z'^{-1}y^{-1}$, and moving the central elements $z, z', z^{-1}, z'^{-1}$ together they cancel, leaving $xyx^{-1}y^{-1}$.
+
+  (b) The centre $Z(G)$ is a normal subgroup. It is not $G$: otherwise $G$ would be abelian and perfect, hence trivial, while $G/Z$ is simple and so not trivial. By (a), $Z(G) \le Z$. And $Z \le Z(G)$ by hypothesis.
+
+  Without "perfect" the claim fails: see [[grp.linear.false-lifting-without-perfect]].
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 1096
+  last: 1125
+solves: x.grp.linear.psl-simple.18
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.work-in-a-quotient]] for step 1; [[tech.lift-from-a-quotient]] is what the claim achieves.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] for step 1; [[tech.lift-from-a-quotient]] is what the claim achieves.'
+references:
+- grp.linear.false-lifting-without-perfect
+- grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness
+- grp.linear.projective-groups-centreless
+- tech.lift-from-a-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] for step 1; [[tech.lift-from-a-quotient]] is what the claim achieves.'
+  related_uses:
+  - Statement 1 in [[grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness]];
+    Exercise 15 lists groups to which it applies; that the quotient $G/Z$ then has trivial centre is,
+    for the linear groups, [[grp.linear.projective-groups-centreless]].

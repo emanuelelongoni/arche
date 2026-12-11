@@ -1,0 +1,71 @@
+id: x.grp.classification.order-12-completeness.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *A generator of $P$ that fixes $a$.* Put $x' = xy$. Since $x$ and $y$ commute and have order $2$, $x'^2 = x^2 y^2 = e$, and $x' \ne e$ because $x \ne y = y^{-1}$. So $x'$ has order $2$. It fixes $a$:
+
+  $$x' a x'^{-1} = x\,(y a y^{-1})\,x^{-1} = x a^2 x^{-1} = (x a x^{-1})^2 = a^4 = a .$$
+
+  Also $x' y = x y^2 = x$, so $P = \lbrace e, x', y, x'y \rbrace$: the elements $x'$ and $y$ generate $P$ as well as $x$ and $y$ do.
+
+  *An element of order $6$.* Put $\rho = a x'$. The elements $a$ and $x'$ commute and have the coprime orders $3$ and $2$, so $\rho$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]).
+
+  *An element of order $2$ that inverts it.* Put $\sigma = y$, of order $2$. It inverts $a$ by hypothesis and commutes with $x'$, so
+
+  $$\sigma \rho \sigma^{-1} = (y a y^{-1})(y x' y^{-1}) = a^{-1} x' = a^{-1} x'^{-1} = (x' a)^{-1} = (a x')^{-1} = \rho^{-1} .$$
+
+  *Conclusion.* $G$ has order $12 = 2 \cdot 6$, an element $\rho$ of order $6$ and an element $\sigma$ of order $2$ with $\sigma\rho\sigma^{-1} = \rho^{-1}$. By part 1 of [[grp.classification.dihedral-from-inverting-involution]], $G \cong D_6$. $\blacksquare$
+
+  For comparison, in $D_6$ itself take $a = r^2$, $x = s$, $y = r^3 s$. Both invert $a$, and $x' = xy = r^{-3} = r^3$, which is central.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 693
+  last: 724
+solves: x.grp.classification.order-12-completeness.05
+techniques:
+- atom: tech.choose-better-generators
+  citation: '[[tech.choose-better-generators]] in the first step: the generator $x$ is replaced by $xy$,
+    so that one generator of $P$ fixes $a$ and the case becomes one already understood. [[tech.recognise-a-dihedral-group]]
+    for the rest, with [[tech.compute-order-as-lcm]] for the order of $\rho$. The change of generators
+    is the smallest instance of [[tech.classify-actions-up-to-equivalence]]: the automorphism of $P$ that
+    sends $x$ to $xy$ and fixes $y$ turns this action into the one of Exercise 6.'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.choose-better-generators]] in the first step: the generator $x$ is replaced by $xy$,
+    so that one generator of $P$ fixes $a$ and the case becomes one already understood. [[tech.recognise-a-dihedral-group]]
+    for the rest, with [[tech.compute-order-as-lcm]] for the order of $\rho$. The change of generators
+    is the smallest instance of [[tech.classify-actions-up-to-equivalence]]: the automorphism of $P$ that
+    sends $x$ to $xy$ and fixes $y$ turns this action into the one of Exercise 6.'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.choose-better-generators]] in the first step: the generator $x$ is replaced by $xy$,
+    so that one generator of $P$ fixes $a$ and the case becomes one already understood. [[tech.recognise-a-dihedral-group]]
+    for the rest, with [[tech.compute-order-as-lcm]] for the order of $\rho$. The change of generators
+    is the smallest instance of [[tech.classify-actions-up-to-equivalence]]: the automorphism of $P$ that
+    sends $x$ to $xy$ and fixes $y$ turns this action into the one of Exercise 6.'
+- atom: tech.recognise-a-dihedral-group
+  citation: '[[tech.choose-better-generators]] in the first step: the generator $x$ is replaced by $xy$,
+    so that one generator of $P$ fixes $a$ and the case becomes one already understood. [[tech.recognise-a-dihedral-group]]
+    for the rest, with [[tech.compute-order-as-lcm]] for the order of $\rho$. The change of generators
+    is the smallest instance of [[tech.classify-actions-up-to-equivalence]]: the automorphism of $P$ that
+    sends $x$ to $xy$ and fixes $y$ turns this action into the one of Exercise 6.'
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-2p
+- grp.foundations.commuting-coprime-orders
+- tech.choose-better-generators
+- tech.classify-actions-up-to-equivalence
+- tech.compute-order-as-lcm
+- tech.recognise-a-dihedral-group
+annotations:
+  technique_note:
+  - '[[tech.choose-better-generators]] in the first step: the generator $x$ is replaced by $xy$, so that
+    one generator of $P$ fixes $a$ and the case becomes one already understood. [[tech.recognise-a-dihedral-group]]
+    for the rest, with [[tech.compute-order-as-lcm]] for the order of $\rho$. The change of generators
+    is the smallest instance of [[tech.classify-actions-up-to-equivalence]]: the automorphism of $P$ that
+    sends $x$ to $xy$ and fixes $y$ turns this action into the one of Exercise 6.'
+  related_uses:
+  - The same replacement merges twists in the lesson on orders $2p$, $pq$ and $p^2$ ([[grp.classification.order-2p]]),
+    and merges the two faithful actions of $C_4$ on $C_5$ in Exercise 15. Case 3 of Proof A reaches the
+    same end without naming generators, by taking the kernel of the sign, and it recognises $D_6$ by two
+    elements of order $2$ whose product has order $6$, where this solution uses an element of order $6$
+    and one element of order $2$ that inverts it.

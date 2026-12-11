@@ -1,0 +1,42 @@
+id: x.grp.series.fitting-lemma.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $I_k = \operatorname{im} f^k$. Since $f$ is normal, the $I_k$ form a descending sequence of normal subgroups of $G$ (part 1 of [[grp.series.endomorphism-chains-stabilise]]), so by Min-n there is $n$ with $I_n = I_{n+1}$. Let $x \in G$. Then $f^n(x) \in I_{n+1}$, so $f^n(x) = f^{n+1}(y) = f^n(f(y))$ for some $y$. The map $f^n$ is injective, as a composite of injective maps; so $x = f(y)$. Hence $f$ is surjective.
+
+  (b) The shift is not a normal endomorphism. Its image is the set of elements of $S$ that fix $1$, which is a subgroup different from $1$ and from $S$; as $S$ is simple, this subgroup is not normal. The image of a normal endomorphism is a normal subgroup (part 2 of [[grp.series.normal-endomorphism-properties]]). So (a) does not apply. In (a) the hypothesis "normal" is what allows Min-n to replace the condition Min on all subgroups.
+
+  (c) If $f$ is injective, it is surjective by (a). If $f$ is surjective, it is injective by part 1 of [[grp.series.endomorphisms-under-chain-conditions]], which needs Max-n and nothing about $f$. So "surjective implies injective" holds for every endomorphism of a group with Max-n, and "injective implies surjective" needs $f$ normal if only Min-n is assumed, by (b).
+
+  A second proof of (c) reads it off the Fitting decomposition $G = H \times K$: $f$ is injective if and only if $K = 1$ (because $\ker f \le K$, and if $K \ne 1$ the nilpotent restriction of $f$ to $K$ is not injective), and $f$ is surjective if and only if $H = G$ (because $\operatorname{im} f \ge H$, and if $\operatorname{im} f = G$ then every $\operatorname{im} f^k = G$). And $K = 1$ if and only if $H = G$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 897
+  last: 920
+solves: x.grp.series.fitting-lemma.11
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.iterate-until-the-chain-stabilises]] in (a); [[tech.dualise-the-statement]]: (a) is
+    the mirror image of the statement about surjective endomorphisms, and the exercise tracks what the
+    mirror does to the hypotheses.'
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]] in (a); [[tech.dualise-the-statement]]: (a) is
+    the mirror image of the statement about surjective endomorphisms, and the exercise tracks what the
+    mirror does to the hypotheses.'
+references:
+- grp.free.hopfian
+- grp.series.endomorphism-chains-stabilise
+- grp.series.endomorphisms-under-chain-conditions
+- grp.series.normal-endomorphism-properties
+- tech.dualise-the-statement
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]] in (a); [[tech.dualise-the-statement]]: (a) is the mirror
+    image of the statement about surjective endomorphisms, and the exercise tracks what the mirror does
+    to the hypotheses.'
+  related_uses:
+  - '[[grp.series.endomorphisms-under-chain-conditions]]; [[grp.free.hopfian]], where "surjective implies
+    injective" is proved for finitely generated free groups, which do not satisfy Max-n, by a different
+    method.'

@@ -1,0 +1,305 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.first-isomorphism",
+    "title": "The universal property of the quotient and the first isomorphism theorem",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Every statement is about a homomorphism, its kernel and its image. The proofs use that a homomorphism sends the identity to the identity and inverses to inverses, and that its image is a subgroup."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The quotient by the kernel is a group only because a kernel is a normal subgroup; and the projection onto G/N is used as a surjective homomorphism with kernel N in the universal property and in Proof B of the first isomorphism theorem."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The product (aN)(bN) = abN in G/N is the homomorphism step of the proof of the universal property and of Proof A. Proof C does not use it."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "Proof A turns aK = bK into the membership of a^{-1}b in K, the proof of the universal property does the same in its injectivity step (a^{-1}b in N gives aN = bN, and kN = eN gives k in N), and the second proof of the theorem on quotients of products does the same in each coordinate."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The universal property is stated for a normal subgroup N, and the second proof of the theorem on quotients of products checks normality by conjugating."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The first proof of the theorem on the order of the image divides the order of G by the order of the kernel, and applies Lagrange's theorem to the image inside H."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "The theorem on the order of the image is stated with the index of the kernel."
+      },
+      {
+        "id": "grp.order.well-defined-map",
+        "reason": "The proof of the universal property defines a map on cosets from a map that is constant on each coset."
+      },
+      {
+        "id": "grp.foundations.isomorphic-groups",
+        "reason": "The conclusion of the first isomorphism theorem is that a bijective homomorphism exists."
+      },
+      {
+        "id": "grp.foundations.transport-of-structure",
+        "reason": "Proof C carries the group structure of the image across a bijection to the set of fibres."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-z",
+        "reason": "The example that obtains every cyclic group as a quotient of Z needs that every subgroup of Z is nZ for one n at least 0."
+      },
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "The same example, and the proof here of the theorem on homomorphisms out of a cyclic group, use that k -> a^k is a homomorphism from Z."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "The false statement that a quotient embeds uses that two cyclic groups of the same order are isomorphic. The example on cyclic groups as quotients of Z is a worked application of the first isomorphism theorem that reaches this statement and cites it; the statement itself belongs to the cluster on foundations. The fourth proof of the theorem on homomorphisms out of a cyclic group does not use it; it takes the isomorphism Z/nZ -> A, k + nZ -> a^k, from that example."
+      },
+      {
+        "id": "grp.homs.homs-from-cyclic",
+        "reason": "Proved in the lesson on maps from cyclic groups; this lesson gives a fourth proof of it and restates it there. The example counting homomorphisms out of C_n and Exercise 7 use the bijection it gives."
+      },
+      {
+        "id": "grp.homs.hom-preserves-structure",
+        "reason": "The fourth proof of the theorem on homomorphisms out of a cyclic group uses that a homomorphism sends k-th powers to k-th powers, for its uniqueness step."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The false statement that a quotient embeds uses it to show that the statement holds for finite cyclic groups, and the solution of Exercise 7 uses it too; both need that a cyclic group of order m has exactly one subgroup of each order dividing m, and that it is cyclic."
+      },
+      {
+        "id": "grp.cosets.order-of-element-divides",
+        "reason": "The example on the circle uses it to show that a subgroup of order n of R/Z consists of the classes of multiples of 1/n; the solution of Exercise 16(a) uses that the n-th power of every element of a group of order n is the identity."
+      },
+      {
+        "id": "grp.order.finite-injective-iff-surjective",
+        "reason": "Exercise only. The missing step of Exercise 10 is that a surjection between finite sets of the same size is injective."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "A forward reference. The theorem on quotients of products is about the group of pairs with componentwise product, which is defined in one line where it is used."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "A forward reference, used as a concrete homomorphism in the table of examples, in the second witness of the false statement that G is the product of the kernel and the image (the sign on S_3, with kernel A_3), and in Exercise 15(c); and, in Exercise 14(b), for the theorem that the parity of the number of transpositions in a product equal to a given permutation is the same for every such product."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "A forward reference. The table of examples takes A_n to be, by definition, the kernel of the sign."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Exercise only. The solution of Exercise 14(a) uses that any two transpositions are conjugate in S_n."
+      },
+      {
+        "id": "grp.permutations.generators-of-sn",
+        "reason": "Exercise only. The solution of Exercise 14(a) uses that every permutation is a product of transpositions."
+      },
+      {
+        "id": "grp.foundations.general-linear-group",
+        "reason": "The opening case, the table of examples and Exercise 1 use invertible matrices and the rule det(AB) = det(A)det(B)."
+      },
+      {
+        "id": "grp.zoo.circle",
+        "reason": "The opening case and the example on R/Z use the group of complex numbers of modulus 1."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The quaternion group is the witness for the false statement that a quotient embeds in the group; Exercise 6(c) takes its normal subgroups from this data sheet."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "Exercise only. Exercises 6(a) and 7(a) take the normal subgroups of S_3 from this data sheet."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise only. Exercise 5(c) takes the centre of D_4 from this data sheet, and Exercises 6(b) and 7(b) its normal subgroups."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "Exercise only. Exercise 7(c) takes the normal subgroups of A_4 from this data sheet."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The remarks that no group of order less than 8 is a witness to four of the false statements rest on this list of the groups of order at most 7, which the check script runs through."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The remark that Q_8 is the only witness of order 8 to the false statement that a quotient embeds rests on this list of the five groups of order 8."
+      },
+      {
+        "id": "grp.abelian.divisible-group",
+        "reason": "A forward reference, quoted without proof in the solution of Exercise 17 for the isomorphism of T with C^x, from which that solution concludes that Case 2 of the opening pair is no witness for the false statement that the quotient is the codomain."
+      }
+    ],
+    "techniques": [
+      "tech.factor-through-the-quotient",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.check-well-definedness",
+      "tech.fibres-are-cosets",
+      "tech.turn-coset-equality-into-membership",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.map-into-a-product-by-components",
+      "tech.show-normal-as-a-kernel",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.compare-sizes-to-force-equality",
+      "tech.list-the-possible-kernels",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.recognise-a-product-from-inside",
+      "tech.work-in-a-quotient",
+      "tech.distinguish-by-an-invariant",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "uses",
+        "to": "grp.homs.quotient-universal-property",
+        "reason": "Proof B obtains the isomorphism as the map induced on G/N in the case N = ker f, where the kernel of the induced map is (ker f)/N and so is trivial."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "specialises",
+        "to": "grp.order.canonical-factorisation",
+        "reason": "Every map of sets factors as a surjection onto its set of non-empty fibres, a bijection onto its image, and an inclusion. For a homomorphism the fibres are the cosets of the kernel, and the theorem adds that the bijection is a homomorphism (Proof C)."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "same-idea-as",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "Let G act on the set H by a.h = f(a)h. The orbit of e is im f and its stabiliser is ker f, and the bijection a(ker f) -> f(a) from cosets to the orbit is the map of the theorem."
+      },
+      {
+        "from": "grp.homs.second-isomorphism",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "The second isomorphism theorem is the first applied to the projection G -> G/N restricted to H, whose kernel is the intersection of H and N and whose image is HN/N."
+      },
+      {
+        "from": "grp.homs.third-isomorphism",
+        "rel": "uses",
+        "to": "grp.homs.quotient-universal-property",
+        "reason": "For N inside M the map aN -> aM from G/N to G/M exists because N lies in the kernel M of the projection G -> G/M; its kernel is M/N by part 2 of the universal property."
+      },
+      {
+        "from": "grp.homs.inner-automorphisms",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "Sending g to conjugation by g is a homomorphism from G to Aut(G) with kernel Z(G) and image Inn(G)."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "illuminates",
+        "to": "grp.foundations.cyclic-classification",
+        "reason": "For a generator a of a cyclic group, k -> a^k is a surjective homomorphism from Z whose kernel is nZ, so the group is isomorphic to Z/nZ; this is worked out in this lesson as the example grp.homs.eg-cyclic-groups-as-quotients-of-z."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "illuminates",
+        "to": "grp.products.crt",
+        "reason": "For coprime m and n the homomorphism x -> (x + mZ, x + nZ) from Z has kernel mnZ, and it is surjective because um + vn = 1 for some integers u, v, so that mZ + nZ = Z; hence Z/mnZ is isomorphic to Z/m x Z/n (Exercise 13). Counting gives surjectivity too, since the image then has mn elements."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "contrasts-with",
+        "to": "grp.products.complement",
+        "reason": "The theorem realises G/K as the image of f, which lies in H. A subgroup of G that the projection maps isomorphically onto G/K is a complement of K, and need not exist; the quaternion group and its centre are a witness."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/first_isomorphism.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 27,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 15 units changed in round 1, the units with an error or gap, and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 113,
+      "last": 128,
+      "text": "# The universal property of the quotient and the first isomorphism theorem\n\nThroughout, $G$ and $H$ are groups, each with identity written $e$, and $f : G \\to H$ is a homomorphism: $f(ab) = f(a) f(b)$ for all $a, b \\in G$. Its kernel is $\\ker f = \\lbrace a \\in G : f(a) = e \\rbrace$ and its image is $\\operatorname{im} f = \\lbrace f(a) : a \\in G \\rbrace$.\n\nFour facts from the earlier lessons of this cluster are used without further comment ([[grp.homs.homomorphism]], [[grp.homs.kernel-normal]]):\n\n- $f(e) = e$ and $f(a^{-1}) = f(a)^{-1}$ for every $a \\in G$;\n- $\\operatorname{im} f$ is a subgroup of $H$;\n- $\\ker f$ is a normal subgroup of $G$;\n- if $N$ is a normal subgroup of $G$, the *projection* $\\pi : G \\to G/N$, $\\pi(a) = aN$, is a surjective homomorphism with kernel $N$.\n\nThe product in the quotient group $G/N$ is $(aN)(bN) = abN$ ([[grp.cosets.quotient-group]]). The non-zero real numbers under multiplication are written $\\mathbb{R}^{\\times}$, the positive real numbers under multiplication $\\mathbb{R}_{>0}$, the non-zero complex numbers under multiplication $\\mathbb{C}^{\\times}$, and the complex numbers of modulus $1$ under multiplication $\\mathbb{T}$, the *circle group* ([[grp.zoo.circle]]).\n\n## Two cases first"
+    },
+    {
+      "first": 163,
+      "last": 164,
+      "text": "## Statements"
+    },
+    {
+      "first": 215,
+      "last": 216,
+      "text": "## Proofs"
+    },
+    {
+      "first": 401,
+      "last": 402,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 536,
+      "last": 537,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1027,
+      "last": 1134,
+      "text": "## Techniques in this lesson\n\n**[[tech.identify-a-quotient-by-a-surjection]]: to prove $G/N \\cong Q$, build a surjective homomorphism $G \\to Q$ with kernel $N$.** Nothing is defined on cosets. Used here in the first proof of [[grp.homs.quotient-of-product]], in the example [[grp.homs.eg-cyclic-groups-as-quotients-of-z]], in every row of the table of examples (with the target replaced by the image in the four rows where the stated target is larger), in the two examples on the circle and on the method, and in Exercises 1, 2(a), 2(c), 5, 11, 13, 17 and 18. Where else: the second isomorphism theorem ([[grp.homs.second-isomorphism]]), where the surjection is the projection restricted to a subgroup; $G/Z(G) \\cong \\operatorname{Inn}(G)$ ([[grp.homs.inner-automorphisms]]); the embedding of $N_G(H)/C_G(H)$ in $\\operatorname{Aut}(H)$ ([[grp.homs.n-over-c]]).\n\n**[[tech.factor-through-the-quotient]]: to define a homomorphism out of $G/N$, define one out of $G$ and check that $N$ lies in its kernel.** Used here in Proof B of the first isomorphism theorem, in the fourth proof of [[grp.homs.homs-from-cyclic]], in the example on $\\mathbb{Z}/12\\mathbb{Z} \\to \\mathbb{Z}/4\\mathbb{Z}$, and in Exercises 3, 7, 8 and 10. Where else: the map $aN \\mapsto aM$ of the third isomorphism theorem ([[grp.homs.third-isomorphism]]); every homomorphism to an abelian group factors through the abelianisation ([[grp.solvable.derived-subgroup]]); homomorphisms out of a group given by a presentation ([[grp.free.von-dyck]]).\n\n**[[tech.check-well-definedness]]: take two names for one coset and show that the outputs agree.** Used here in Proof A and in the second proof of [[grp.homs.quotient-of-product]]; its failure is the false statement [[grp.homs.false-any-rule-on-cosets]]; and Exercise 3 replaces it by a test on one generator. Where else: the product of cosets in [[grp.cosets.quotient-group]]; [[grp.order.well-defined-map]] and [[grp.order.well-defined-operation]].\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $aK = bK$ as $a^{-1}b \\in K$.** Used here in the chain $(\\ast)$ of Proof A and in the second proof of [[grp.homs.quotient-of-product]]. Where else: [[grp.cosets.coset-equality]]; the proof of [[grp.actions.orbit-stabiliser]].\n\n**[[tech.fibres-are-cosets]]: the elements with a given image form a coset of the kernel.** Used here in Step 3 of Proof C and in the second proof of [[grp.homs.order-of-image]]. Where else: the lemma behind [[grp.actions.orbit-stabiliser]]; the fibres of the multiplication map $H \\times K \\to HK$ in [[grp.cosets.product-fibres]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a structure across a bijection instead of building it again.** Used here in Step 2 of Proof C, where the fibres receive their group structure from the image. Where else: [[grp.foundations.transport-of-structure]]; [[grp.permutations.sym-depends-only-on-cardinality]].\n\n**[[tech.map-into-a-product-by-components]]: a homomorphism into a product is a pair of homomorphisms, and its kernel is the intersection of their kernels.** Used here in the first proof of [[grp.homs.quotient-of-product]] and in Exercises 2(b), 5, 13 and 18. Where else: [[grp.products.product-universal-property]]; [[grp.products.crt]]; [[grp.cosets.poincare]].\n\n**[[tech.show-normal-as-a-kernel]]: a subgroup is normal if it is the kernel of a homomorphism.** Used here for $N_1 \\times N_2$ in the first proof of [[grp.homs.quotient-of-product]] and for $SL_n(\\mathbb{R})$ in Exercise 1. Where else: [[grp.homs.kernel-normal]]; [[grp.permutations.alternating-group]]; the core of a subgroup as the kernel of the action on its cosets ([[grp.actions.coset-action]]).\n\n**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used here in statement 4 of [[grp.homs.order-of-image]] and in Exercise 12. Where else: an element whose order is coprime to $[G:N]$ lies in $N$ ([[grp.permutations.orders-in-a-quotient]]); a normal subgroup of order coprime to its index is the only subgroup of its order ([[grp.cosets.normal-coprime-index-unique]]); [[grp.products.coprime-normal-subgroups]].\n\n**[[tech.compare-sizes-to-force-equality]]: between finite sets of equal size, an inclusion or a surjection is already a bijection.** Used here in Exercises 10 and 12. Where else: [[grp.order.finite-injective-iff-surjective]]; [[grp.foundations.finite-subgroup-test]].\n\n**[[tech.list-the-possible-kernels]]: the kernel of a homomorphism out of $G$ is one of the normal subgroups of $G$.** Used here in Exercises 4(d), 6 and 7. Where else: a homomorphism out of a simple group is injective or trivial ([[grp.homs.simple-group]]); [[grp.permutations.homomorphic-images-of-sn]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is determined by the images of generators, and those images are constrained.** Used here in the fourth proof of [[grp.homs.homs-from-cyclic]] and in Exercise 14. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.permutations.automorphisms-preserving-transpositions]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup that meet only in the identity and together give everything.** Used here in Exercise 15. Where else: [[grp.products.internal-semidirect-product]]; [[grp.products.internal-direct-product]].\n\n**[[tech.work-in-a-quotient]]: pass to $G/N$, where membership of $N$ becomes equality with the identity.** Used here in Exercise 16(b). Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.cosets.power-lands-in-finite-index]].\n\n**[[tech.distinguish-by-an-invariant]]: prove two groups are not isomorphic by computing something isomorphisms preserve.** Used here in the witnesses of the false statements (the number of elements of order $2$, the existence of an element of order $4$, being abelian) and in Exercise 11(b). Where else: [[grp.foundations.order-invariants]]; [[grp.classification.order-8]].\n\n**[[tech.search-the-small-groups-first]], [[tech.drop-a-hypothesis]], [[tech.test-against-infinite-groups]], [[tech.tabulate-and-guess]].** The first two organise the false statements of this lesson: each drops a hypothesis or strengthens a conclusion of one of the theorems. Where a false statement remarks that its finite witness is the smallest (in [[grp.homs.false-quotient-is-codomain]], [[grp.homs.false-quotient-embeds]], [[grp.homs.false-kernel-times-image]], [[grp.homs.false-iso-subgroups-iso-quotients]] and [[grp.homs.false-iso-quotients-iso-kernels]]), that witness was found by going through the groups of order at most $8$. The witnesses of [[grp.homs.false-any-rule-on-cosets]] are maps out of $\\mathbb{Z}$, and the first witness of [[grp.homs.false-iso-subgroups-iso-quotients]] is the infinite cyclic group; no claim of smallness is made for those. The third is Exercise 17, where a statement proved by counting fails for the circle group. The fourth is Exercise 18. Where else: [[grp.zoo.counterexamples]].\n\nExercise 9 uses none of the registered techniques; its solution says so, with what it uses in its place.\n\n## Connections\n\n- **What the results use.** The definition of a homomorphism and of its kernel and image ([[grp.homs.homomorphism]]); that kernels are normal and that the projection onto $G/N$ is a homomorphism with kernel $N$ ([[grp.homs.kernel-normal]]); the quotient group ([[grp.cosets.quotient-group]]). Proof C of the first isomorphism theorem uses neither of the last two theorems: it proves again, for kernels, that the product of two cosets is a coset and that the cosets form a group, and, in a remark after the proof, that the kernel is normal. From the quotient group it takes only the name $G/K$ and the product of sets that defines it. The theorem on the order of the image uses Lagrange's theorem ([[grp.cosets.lagrange]]) in its first proof and not in its second.\n- **What uses them.** Almost every later identification of a quotient. The second isomorphism theorem ([[grp.homs.second-isomorphism]]) is the first applied to the projection $G \\to G/N$ restricted to a subgroup $H$. The third ([[grp.homs.third-isomorphism]]) is the first applied to the map $aN \\mapsto aM$ that the universal property supplies. $G/Z(G) \\cong \\operatorname{Inn}(G)$ ([[grp.homs.inner-automorphisms]]) is the first applied to $g \\mapsto (x \\mapsto g x g^{-1})$. The embedding of $G/\\operatorname{core}(H)$ in $S_n$ for a subgroup $H$ of index $n$ ([[grp.actions.n-factorial]]) is the first applied to the action on cosets.\n- **What they specialise.** The first isomorphism theorem is the canonical factorisation of a map of sets ([[grp.order.canonical-factorisation]]) in the case of a homomorphism, with the addition that the bijection respects the products. Its counting form is Lagrange's theorem for a normal subgroup, read backwards.\n- **What they illuminate.** The classification of cyclic groups ([[grp.foundations.cyclic-classification]]), reached here from $k \\mapsto a^k$ in the example [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]; the Chinese remainder theorem ([[grp.products.crt]]), proved in Exercise 13 from $x \\mapsto (x + m\\mathbb{Z}, x + n\\mathbb{Z})$.\n- **What they are the same idea as.** The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]). Let $G$ act on the set $H$ by $a \\cdot h = f(a)h$; the orbit of $e$ is $\\operatorname{im} f$, its stabiliser is $\\ker f$, and the bijection $a \\ker f \\mapsto f(a)$ of that theorem is $\\bar f$. The first isomorphism theorem adds that the bijection is a homomorphism, which makes sense because here the stabiliser is normal and the orbit is a group.\n- **What they are easily confused with.** The quotient by the kernel is a copy of the image, not of the target ([[grp.homs.false-quotient-is-codomain]]). It is a copy of the image inside $H$, not of a subgroup of $G$ ([[grp.homs.false-quotient-embeds]]); a subgroup of $G$ that maps isomorphically onto the quotient is a complement of the kernel ([[grp.products.complement]]), and it may not exist. Neither of the kernel and the quotient determines the other, even with $G$ fixed ([[grp.homs.false-iso-subgroups-iso-quotients]], [[grp.homs.false-iso-quotients-iso-kernels]]), and $G$ is not their product ([[grp.homs.false-kernel-times-image]]).\n- **Outside group theory.** The same theorem, with the same three proofs, holds for rings, vector spaces and modules; for vector spaces its counting form is the rank–nullity formula. No unit of this library records those versions yet.\n\n## Check record\n\n**Written** on 4 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read all of it and re-derived by hand every proof (the universal property, Proofs A, B and C, both proofs of the order of the image, both proofs on quotients of products, the classification of cyclic groups, the fourth proof on homomorphisms out of a cyclic group) and every exercise solution, looking also for circularity, and found none. With throwaway scripts it recomputed the witnesses and the smallness claims of the false statements over the groups of order at most $8$, the normal subgroups and quotients of Exercise 6, the products right to left in Exercise 5, the criterion of Exercise 3, the counts of Exercise 7 and of the example on $C_n$, the automorphisms in Exercise 11(b), Exercise 15(c), the determinants in the opening pair, the kernel formula of Exercise 18, and the derived subgroups of $GL_2(\\mathbb{F}_p)$ for $p = 2, 3, 5$. Every concrete numerical claim it tested was correct. It did not examine whether this record is true of the script, the claim that the lesson on isomorphisms proves the same three isomorphisms, or the \"Where else\" pointers to other units. Every unit then in the lesson was examined. It raised 17 objections (1 error, 6 gaps, 3 unclear, 7 nits). All 17 were fixed; none was answered without a change, none is open, and no unit is disputed. Each claim was re-derived before the change; for objection 2 the derived subgroups of $GL_2(\\mathbb{F}_p)$ for $p = 2, 3, 5, 7$ and of $GL_3(\\mathbb{F}_2)$ were recomputed (orders $3$, $24$, $120$, $336$, $168$, against $\\lvert SL \\rvert = 6, 24, 120, 336, 168$).\n\n1. **`grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n`, gap.** The proof proved a theorem stated only in another lesson; its paragraphs referred to \"part 3\" without saying what the parts were, so nobody could check that it proved exactly the theorem. *Fixed:* the statement, with its three numbered parts as the lesson on maps from cyclic groups gives them, now opens the unit, and each paragraph of the proof is labelled by the part it proves (existence in parts 1 and 2, necessity in part 2, uniqueness and the formula in parts 1 and 2, part 3).\n2. **`x.grp.homs.first-isomorphism.14`, \"Where else\", error.** It said that every homomorphism from $GL_n(F)$ to an abelian group factors through the determinant \"with two small exceptions\". That holds exactly when the derived subgroup of $GL_n(F)$ is $SL_n(F)$, which fails only for $GL_2(\\mathbb{F}_2) \\cong S_3$; the two exceptions belong to the different statement that $SL_n(F)$ is perfect. *Fixed:* the pointer now says \"with one small exception, $GL_2(\\mathbb{F}_2) \\cong S_3$\", cites [[grp.linear.false-derived-subgroup-of-gl2-f2]] beside [[grp.linear.sl-perfect]] (whose planned statement records both facts), and says that the two exceptions $SL_2(\\mathbb{F}_2)$, $SL_2(\\mathbb{F}_3)$ are those of the other statement.\n3. **Front matter, reason for `grp.permutations.sign`, gap.** It said \"used only as a concrete homomorphism in the table and in Exercise 14\", but the sign is also used in [[grp.homs.false-kernel-times-image]] and Exercise 15(c), and Exercise 14(b) uses the theorem that parity is well defined. *Fixed:* \"only\" is dropped, all four places are listed, and the Exercise 14(b) entry names the parity theorem.\n4. **Front matter `assumes`, gap.** Units cited as warrants in proofs and solutions were missing. *Fixed:* added with reasons, those used only in exercises marked \"Exercise only\", as the other lessons of this cluster do: [[grp.homs.hom-preserves-structure]], [[grp.homs.homs-from-cyclic]], [[grp.foundations.cyclic-classification]], [[grp.foundations.subgroups-of-cyclic]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.cosets.order-of-element-divides]], [[grp.zoo.s3]], [[grp.zoo.d4]], [[grp.zoo.a4]], [[grp.classification.order-up-to-7]], [[grp.classification.order-8]] and [[grp.order.finite-injective-iff-surjective]]; the reason for [[grp.zoo.q8]] now also names Exercise 6(c).\n5. **`grp.homs.eg-circle-as-quotient`, gap.** \"The cosets of $0, \\tfrac1n, \\dots, \\tfrac{n-1}n$ form the only subgroup of order $n$\" had no argument. *Fixed:* the step is given: in a subgroup of order $n$ every element has order dividing $n$ ([[grp.cosets.order-of-element-divides]]), so $nt \\in \\mathbb{Z}$; there are exactly $n$ such cosets, so the subgroup is all of them.\n6. **`x.grp.homs.first-isomorphism.17`, gap.** The exercise is rule-marked, but the answer gave \"one example\" while many answers are correct, so no rule was stated. *Fixed:* the answer now states the marking rule (a group $G$, a normal $N \\ne \\lbrace e \\rbrace$, and a surjective homomorphism $G \\to G$ with kernel $N$ or an explicit isomorphism $G/N \\to G$, with its properties checked; no finite group and not $\\mathbb{Z}$), then gives $\\mathbb{T}$ as the model answer. The mark stays `rule`.\n7. **`grp.homs.false-quotient-embeds`, \"Why it is tempting\", gap.** \"For every finite cyclic group the statement is true\" was a general claim with no proof, while the script checks only orders up to $12$. *Fixed:* a short proof is added: the quotient of $C_n = \\langle a \\rangle$ by its subgroup of order $d$ is generated by $aN$ and has $n/d$ elements, and $\\langle a^d \\rangle$ is a cyclic subgroup of the same order ([[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.cyclic-classification]]).\n8. **`grp.homs.false-kernel-times-image`, \"Where the argument fails\", unclear.** \"To make $G$ a product one would need a subgroup … that commutes with the kernel\", read as a necessary condition for an abstract isomorphism $G \\cong \\ker f \\times \\operatorname{im} f$, is false for some infinite abelian groups (the attacker's witness: a countable direct sum of copies of $\\mathbb{Z}/4 \\oplus \\mathbb{Z}/2$, with $K$ generated by $2$ in the first $\\mathbb{Z}/4$; re-derived and correct). *Fixed:* the sentence now speaks of making $G$ the internal direct product of $\\ker f$ and a subgroup, and says that this is where the natural argument breaks, not a test for the isomorphism; for the two witnesses the invariants settle the matter.\n9. **`grp.homs.eg-define-on-the-group-not-the-cosets` and the Techniques entry for [[tech.identify-a-quotient-by-a-surjection]], unclear.** Both said every row of the table follows the four steps, but in rows two to five the homomorphism is not onto its stated target. *Fixed:* step 2 now says to take $Q$ to be the image when $f$ was written with a larger target; the example and the Techniques entry say that rows two to five do this.\n10. **Techniques section, last paragraph, unclear.** \"Each witness is the smallest one, found by going through the groups of order at most $8$\" is untrue of the witnesses out of $\\mathbb{Z}$ in [[grp.homs.false-any-rule-on-cosets]] and of the infinite cyclic witness in [[grp.homs.false-iso-subgroups-iso-quotients]]. *Fixed:* the claim is restricted to the five false statements that remark on the smallness of a finite witness, named by id, and the infinite witnesses are said to carry no such claim.\n11. **`grp.homs.quotient-universal-property.proof-constant-on-cosets` and `grp.homs.first-isomorphism.proof-check-the-induced-map`, \"Uses\" lines, nit.** The first omitted [[grp.homs.kernel-normal]] (the projection is a homomorphism, in part 3) and [[grp.cosets.coset-equality]] (the injectivity step); the second omitted [[grp.foundations.isomorphic-groups]]. *Fixed:* all three added, and the front-matter reason for [[grp.cosets.coset-equality]] now names the proof of the universal property.\n12. **Comparison after the two proofs of [[grp.homs.quotient-of-product]] (in `grp.homs.quotient-of-product.proof-map-on-cosets`), nit.** It counted \"five\" checks and listed six. *Fixed:* \"six (subgroup, normal, well defined, injective, homomorphism, surjective)\", counted as the first proof's three are.\n13. **`grp.homs.eg-circle-as-quotient`, the $SO_2(\\mathbb{R})$ paragraph, nit.** $A A^{\\mathsf T} = I$ speaks of rows, and the argument used columns. *Fixed:* the text now says that $A A^{\\mathsf T} = I$ makes $A^{\\mathsf T}$ the inverse of $A$, so $A^{\\mathsf T} A = I$ too, which says the columns are orthonormal.\n14. **`x.grp.homs.first-isomorphism.02` and the Techniques section, nit.** Part (c) makes the move of [[tech.identify-a-quotient-by-a-surjection]] and part (b) that of [[tech.map-into-a-product-by-components]] (a kernel of a map into a product as the intersection of kernels), but the exercise was tagged \"None from the registry\". *Fixed:* both are tagged, part by part; part (a) still uses none, and the Techniques section lists Exercise 2(b) and 2(c) under the two techniques and keeps only Exercise 9 and Exercise 2(a) in its \"none\" sentence.\n15. **`x.grp.homs.first-isomorphism.11`, \"Where else\", nit.** \"(b) shows that the subgroup of squares is characteristic\" overstated what the statement of (b) shows. *Fixed:* \"the direct argument in (b), that an automorphism sends squares to squares, shows that the subgroup of squares … is one\".\n16. **Front-matter connection `illuminates grp.products.crt`, nit.** Its reason proved surjectivity by counting, while Exercise 13 proves it through Bézout's identity, which gives $m\\mathbb{Z} + n\\mathbb{Z} = \\mathbb{Z}$. *Fixed:* the reason now gives the Bézout argument of Exercise 13 and mentions counting as a second route.\n17. **Connections, first bullet, and the remark after Proof C (in `grp.homs.first-isomorphism.proof-transport-from-the-image`), nit.** They said Proof C proves kernel-normal and quotient-group again, while the proof itself proves only that cosets multiply (normality is in a remark) and takes the name $G/K$ from the quotient group. *Fixed:* both now say that Step 1 proves again that cosets of the kernel multiply, Step 2 makes them a group, a remark after the proof shows normality, and only the name $G/K$ and the product of sets that defines it come from [[grp.cosets.quotient-group]].\n**Change made for the second-run namespace rule, not for an objection (5 December 2026).** Units of this lesson may carry only ids of the `grp.homs` cluster. The proof unit `grp.foundations.cyclic-classification.proof-kernel-of-the-power-map`, a proof of a statement of the foundations cluster, was replaced by the example [[grp.homs.eg-cyclic-groups-as-quotients-of-z]], which carries the same argument as a worked application of the first isomorphism theorem and cites [[grp.foundations.cyclic-classification]] for the statement. It now stands in the Examples section, after the table. Every reference inside the lesson was updated: the fourth proof of [[grp.homs.homs-from-cyclic]] cites the example for the isomorphism $\\mathbb{Z}/n\\mathbb{Z} \\to A$, the \"Powers\" row of the table, the front-matter reasons for [[grp.foundations.subgroups-of-z]] and [[grp.foundations.laws-of-exponents]], the connection to [[grp.foundations.cyclic-classification]], the Techniques entry for [[tech.identify-a-quotient-by-a-surjection]] and the Connections section, and the script's output line. The entry in `proposals.yaml` under `cross_cluster_proofs` is kept and now has `text_in` naming the example. The example was marked `none` after this change; round 2 examined it under its new id, and it is now marked `attacked`. One positional reference was missed by this change and fixed in round 2 (objection 1): the \"Winding\" row of the table pointed to \"the next example\", which had become the example on cyclic groups.\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, examined the units changed in round 1 or carrying an error or gap objection in round 1, and the example that replaced a unit under the namespace rule: [[grp.homs.eg-cyclic-groups-as-quotients-of-z]] (including the case $n = 0$, the identification of $n$ with $\\lvert C \\rvert$ and with the order of $a$, and the absence of circularity with the fourth proof), the fourth proof of [[grp.homs.homs-from-cyclic]], the proof of the universal property, Proofs A and C, the second proof on quotients of products, the table of examples, the examples on the circle and on the method, the false statements that a quotient embeds and that $G$ is the product of kernel and image, Exercises 2, 11, 14 and 17, and the front matter (the `assumes` reasons and the nine connections). It re-derived each by hand and with throwaway scripts recomputed Exercise 2, the subgroup of squares of $C_4 \\times C_2$ and its automorphisms, the coset representatives of $Z(Q_8)$, the derived subgroups of $GL_2(\\mathbb{F}_2)$ and $GL_2(\\mathbb{F}_3)$, the subgroup of order $6$ of $\\mathbb{R}/\\mathbb{Z}$ and the kernel of doubling on $\\mathbb{Q}/\\mathbb{Z}$; all were correct, and it found every round-1 objection resolved in the text. It found no mathematical error and raised 10 objections (0 errors, 1 gap, 2 unclear, 7 nits), about a broken cross-reference, the record, the front matter and marking. All 10 were fixed; none was answered without a change, none is open, and no unit is disputed. Each was re-derived before the change. Every changed unit was examined in this round, except Proof B, which was examined in round 1; each change answers an objection on the unit directly, so they stay `attacked`; the example on cyclic groups, examined in this round, is now `attacked` (not `script`: the script asserts only instances of its general claims).\n\n1. **`grp.homs.eg-quotients-by-surjections`, unclear.** The \"Winding\" reason said the row is \"treated in the next example\", which since the namespace change is the example on cyclic groups, while the \"Powers\" reason correctly pointed to that example; the record's claim that every reference was updated was not fully true. *Fixed:* the \"Winding\" reason now points to [[grp.homs.eg-circle-as-quotient]] by id, and the paragraph on the namespace change records the missed reference.\n2. **Front matter `assumes` and `x.grp.homs.first-isomorphism.17`, gap.** The solution of Exercise 17 quotes the structure theorem for divisible abelian groups ([[grp.abelian.divisible-group]]) as the warrant for $\\mathbb{T} \\cong \\mathbb{C}^{\\times}$, and draws a conclusion about [[grp.homs.false-quotient-is-codomain]] from it, but the unit was not in `assumes`. *Fixed:* added as a forward reference, quoted without proof, with that reason.\n3. **`x.grp.homs.first-isomorphism.17`, unclear.** The exercise was marked `rule`, but the rule (\"each with its properties checked\") needs a reader for infinite groups, and as a sufficient condition it left undecided correct answers such as $G = \\mathbb{C}^{\\times}$, $N = \\mathbb{R}_{>0}$, where $G/N \\cong \\mathbb{T} \\cong G$ rests on the non-constructive isomorphism. Re-derived: that answer is correct given the quoted fact. *Fixed:* the exercise is now marked `judged`; the solution says that marking needs a reader, gives the condition as \"if and only if\" (a normal $N \\ne \\lbrace e \\rbrace$ and a correct proof that $G/N \\cong G$), and says that a proof resting on a named theorem quoted without proof, such as that example, is correct when the theorem is named and its hypotheses are checked.\n4. **Check record, \"Script\" entry for [[grp.homs.false-quotient-is-codomain]], nit.** It said Exercise 17 \"is marked `none`\", but its header says `check=attacked`. *Fixed:* \"which is not marked `script`\".\n5. **`grp.homs.first-isomorphism.proof-transport-from-the-image`, nit.** Proof C stopped once $\\bar f$ was shown to be an isomorphism and did not mention the theorem's three consequences. *Fixed:* a sentence before the end of the proof says that they follow from the isomorphism exactly as at the end of Proof A. Proof B (`grp.homs.first-isomorphism.proof-universal-property`), outside this round, had the same omission, which the objection noted; the same sentence was added there.\n6. **Front matter, reason for `grp.foundations.cyclic-classification`, nit.** It said that the fourth proof on homomorphisms out of a cyclic group uses the isomorphism $\\mathbb{Z}/n\\mathbb{Z} \\to A$, but that proof takes it from the example, which derives it from the first isomorphism theorem. *Fixed:* the reason now leads with the genuine use (the false statement that a quotient embeds), says that the example reaches and cites the statement, and says that the fourth proof does not use it.\n7. **`x.grp.homs.first-isomorphism.02` and the Techniques section, nit.** Part (a) was said to use no registered technique, while part (c), doing the same with a map that is onto its target, was tagged [[tech.identify-a-quotient-by-a-surjection]], and the Techniques entry counts rows of the table whose target is replaced by the image as uses. *Fixed:* by the lesson's own standard (a) is a use; the solution of (a) now says that $f$, read as a map onto its image, is a surjection with kernel $\\lbrace \\bar 0, \\bar 4, \\bar 8 \\rbrace$; (a) is tagged; the Techniques entry lists Exercise 2(a); and the \"none\" sentence names only Exercise 9. This reverses the part of the round-1 answer to objection 14 that left (a) untagged.\n8. **`grp.homs.eg-circle-as-quotient` and the remark after the table, nit.** [[grp.zoo.q-and-q-mod-z]] and [[grp.products.internal-direct-product]] were cited beside claims as if warrants, and are not in `assumes`. *Fixed:* both claims are now proved in place (the isomorphism sends the coset of $\\tfrac kn$ to $e^{2\\pi i k/n}$; $z = ru$ with $r > 0$, $\\lvert u \\rvert = 1$ forces $r = \\lvert z \\rvert$), and the two units are cited as pointers (\"see\").\n9. **`grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n`, part 3, nit.** When $a$ has finite order $n$, a homomorphism is attached to $h$ in part 2 only if $h^n = e$, which the proof did not say. *Fixed:* a parenthesis says that $h^n = e$ holds by the necessity just shown, so part 2 applies.\n10. **`grp.homs.eg-cyclic-groups-as-quotients-of-z`, nit.** The tag [[tech.identify-a-quotient-by-a-surjection]] sat on the sentence that concludes by transitivity, not on the application of the theorem. *Fixed:* the tag is moved to the sentence \"By [[grp.homs.first-isomorphism]], applied to this surjection, …\".\n\n**Script.** `checks/first_isomorphism.py` builds small finite groups as multiplication tables (the cyclic groups of order at most $8$ and of order $12$, $V_4$, $C_4 \\times C_2$, $C_2 \\times C_2 \\times C_2$, $S_3$, $D_4$, $Q_8$ as matrices over the field with three elements, $A_4$, $S_4$), enumerates all homomorphisms between pairs of them, and asserts the following.\n\n*Units marked `script`: every concrete claim of the unit is asserted.*\n\n- [[grp.homs.eg-reduction-z12-to-z4]]: the rule is a homomorphism, its kernel, its image, the quotient.\n- [[grp.homs.eg-homs-out-of-cn]]: the two counts and the lists of solutions behind them ($e$ and the three transpositions in $S_3$; $e$ and $c^2$ in $C_4$); and the bijection with the elements $h$ with $h^n = e$, for every $n \\le 8$ and six target groups. The bijection in general is the theorem [[grp.homs.homs-from-cyclic]], proved in the Proofs section.\n- [[grp.homs.false-any-rule-on-cosets]]: both witnesses, the value $f(6) = 2 + 4\\mathbb{Z}$, and the criterion \"$n$ divides $m$\" for all moduli up to $12$.\n- [[grp.homs.false-quotient-is-codomain]]: the two finite witnesses, and that $x \\mapsto 2x$ is additive and injective on a window of integers. The fact about $\\mathbb{T}$ and $\\mathbb{C}^{\\times}$ is not stated in this unit; it sits in the solution of Exercise 17, which is not marked `script`.\n- [[grp.homs.false-quotient-embeds]]: the witness $Q_8$; that no group of order at most $7$ is a witness; that $Q_8$ is the only one of order $8$; that no cyclic group of order at most $12$ is a witness (the text proves it for every finite cyclic group); that none of the sixteen sets of representatives of the cosets of $Z(Q_8)$ is closed under products, and the squares used in the argument. The lists of groups of those orders are taken from the classification, not proved by the script. The infinite witness rests on the one-line argument in the text.\n- [[grp.homs.false-kernel-times-image]]: both witnesses; that $C_4$ has one subgroup of order $2$; that $\\langle (1\\,2) \\rangle$ maps onto the image of the second witness and fails to commute with its kernel; and that for $C_1$, $C_2$, $C_3$ and $V_4$ the group is isomorphic to $K \\times G/K$ for every normal subgroup $K$, so that no homomorphism out of them is a witness, whatever its target.\n- [[grp.homs.false-iso-subgroups-iso-quotients]] and [[grp.homs.false-iso-quotients-iso-kernels]]: the finite witnesses, that no group of order at most $7$ is a witness for either, and the remark on $C_4$ and $V_4$. Of the infinite witness only the counts of cosets are asserted; that $\\langle a^2 \\rangle \\cong \\langle a^3 \\rangle$ rests on the one-line argument in the text.\n- Exercises 2, 3, 4, 5, 6, 7, 9 and 15, and part (b) of Exercise 11: every stated answer and every witness. In Exercise 3 the general criterion is asserted for all $m, n \\le 12$ and all $c$. The general statements that these units prove rather than compute (Exercise 4(a), (b), (e) and the remark in (c); the counting formula of Exercise 7; Exercise 11(a); Exercise 15(a), (b)) are not concrete claims; the script asserts them on instances: Exercise 4(b) for four sources and three targets, Exercise 7's formula for five pairs of groups, Exercise 11(a) for every automorphism of six groups, and Exercise 15(a), (b) for every idempotent endomorphism of eight small groups.\n\n*Units not marked `script` for which the script asserts instances only.* These units make general statements or concern infinite groups, so a finite computation cannot assert every claim.\n\n- The example [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]: for every element $x$ of $C_6$, $C_8$ and $C_{12}$, that the kernel of $k \\mapsto x^k$ on a window of integers is the set of multiples of the order of $x$.\n- The fourth proof of [[grp.homs.homs-from-cyclic]]: for $n \\le 8$, six target groups and every $h$, that $k \\mapsto h^k$ is constant on the cosets of $n\\mathbb{Z}$ exactly when $h^n = e$, and that the induced map is then a homomorphism sending $1 + n\\mathbb{Z}$ to $h$.\n- The three main theorems [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]] and [[grp.homs.order-of-image]]: every clause, for every homomorphism from each of ten groups of order at most $12$ to each of eight groups of order at most $8$ and every normal subgroup of the source; also the equality $F_x F_y = F_{xy}$ of Proof C.\n- [[grp.homs.quotient-of-product]]: for five pairs of groups and all pairs of normal subgroups.\n- The opening pair, the table of examples and the example on the circle: the identities for determinants, moduli and rotation matrices symbolically; the matrices $X$, $X'$, $Y$; the exponential at multiples of $\\tfrac1{12}$, exactly; the determinant on $GL_2(\\mathbb{F}_p)$ for $p = 2, 3, 5$; the sign on $S_3$ and $S_4$.\n- Exercise 1(b) for $p = 2, 3, 5$; Exercises 8, 10, 12, 13 and 14 on small groups; Exercise 17 (the kernel of squaring, and the finite case); Exercise 18 for ten pairs $(a, b)$ on a box of integer points.\n\n**Not checked by a script.** The proofs in the Proofs section; the solutions of Exercises 1(a), 8, 10, 12, 13, 14, 16, 17 and 18 as arguments (all re-derived by hand in round 1 of the attack, as was the argument of [[grp.homs.eg-cyclic-groups-as-quotients-of-z]] under its old id; Exercises 14 and 17 and that example were re-derived again in round 2); the facts from analysis quoted in the example on the circle; the isomorphism of $\\mathbb{T}$ with $\\mathbb{C}^{\\times}$ quoted in the solution of Exercise 17; the \"Where else\" pointers, which refer to units of other clusters that are planned and not yet written."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-determinant-and-winding",
+    "grp.homs.induced-homomorphism",
+    "grp.homs.quotient-universal-property",
+    "grp.homs.first-isomorphism",
+    "grp.homs.order-of-image",
+    "grp.homs.quotient-of-product",
+    "grp.homs.quotient-universal-property.proof-constant-on-cosets",
+    "grp.homs.first-isomorphism.proof-check-the-induced-map",
+    "grp.homs.first-isomorphism.proof-universal-property",
+    "grp.homs.first-isomorphism.proof-transport-from-the-image",
+    "grp.homs.order-of-image.proof-lagrange-in-the-quotient",
+    "grp.homs.order-of-image.proof-count-the-fibres",
+    "grp.homs.quotient-of-product.proof-surjection-onto-the-product",
+    "grp.homs.quotient-of-product.proof-map-on-cosets",
+    "grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n",
+    "grp.homs.eg-quotients-by-surjections",
+    "grp.homs.eg-cyclic-groups-as-quotients-of-z",
+    "grp.homs.eg-circle-as-quotient",
+    "grp.homs.eg-define-on-the-group-not-the-cosets",
+    "grp.homs.eg-reduction-z12-to-z4",
+    "grp.homs.eg-homs-out-of-cn",
+    "grp.homs.false-any-rule-on-cosets",
+    "grp.homs.false-quotient-is-codomain",
+    "grp.homs.false-quotient-embeds",
+    "grp.homs.false-kernel-times-image",
+    "grp.homs.false-iso-subgroups-iso-quotients",
+    "grp.homs.false-iso-quotients-iso-kernels",
+    "x.grp.homs.first-isomorphism.01",
+    "x.grp.homs.first-isomorphism.02",
+    "x.grp.homs.first-isomorphism.03",
+    "x.grp.homs.first-isomorphism.04",
+    "x.grp.homs.first-isomorphism.05",
+    "x.grp.homs.first-isomorphism.06",
+    "x.grp.homs.first-isomorphism.07",
+    "x.grp.homs.first-isomorphism.08",
+    "x.grp.homs.first-isomorphism.09",
+    "x.grp.homs.first-isomorphism.10",
+    "x.grp.homs.first-isomorphism.11",
+    "x.grp.homs.first-isomorphism.12",
+    "x.grp.homs.first-isomorphism.13",
+    "x.grp.homs.first-isomorphism.14",
+    "x.grp.homs.first-isomorphism.15",
+    "x.grp.homs.first-isomorphism.16",
+    "x.grp.homs.first-isomorphism.17",
+    "x.grp.homs.first-isomorphism.18"
+  ]
+}

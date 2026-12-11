@@ -1,0 +1,41 @@
+id: grp.order.canonical-factorisation.proof-quotient-by-the-kernel
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the canonical factorisation: divide by the kernel.**
+
+  *Idea.* Apply the theorem on maps on classes with $\sim$ equal to the kernel of $f$. Then $f$ is constant on classes by definition, and the induced map is injective because the relation is exactly the kernel.
+
+  The kernel $\equiv_f$ is an equivalence relation ([[grp.order.kernel-of-a-map]]). The map $f$ is constant on its classes, since $x \equiv_f y$ means $f(x) = f(y)$. By [[grp.order.well-defined-map]] there is a unique map $\bar f : X/{\equiv_f} \to Y$ with $\bar f([x]) = f(x)$; its image is $f(X)$, and it is injective because the relation is the kernel of $f$ (statement 3). Let $\beta : X/{\equiv_f} \to f(X)$ be $\bar f$ with its target cut down to $f(X)$: it is injective, and surjective onto $f(X)$, so it is a bijection. For every $x$, $\iota(\beta(\pi(x))) = \beta([x]) = f(x)$, so $f = \iota \circ \beta \circ \pi$.
+
+  The class of $x$ is $\lbrace y : f(y) = f(x) \rbrace = f^{-1}(f(x))$, and every non-empty fibre $f^{-1}(y)$ with $y = f(x)$ is of this form; $\beta$ sends it to $y$. If $X$ is finite, $X$ is the disjoint union of the classes ([[grp.order.equivalence-and-partition]]), so $|X|$ is the sum of their sizes ([[grp.order.counting-by-classes]]), one for each $y \in f(X)$. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 205
+  last: 216
+cited_uses:
+- atom: grp.order.counting-by-classes
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
+    [[grp.order.counting-by-classes]].'
+- atom: grp.order.equivalence-and-partition
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
+    [[grp.order.counting-by-classes]].'
+- atom: grp.order.kernel-of-a-map
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
+    [[grp.order.counting-by-classes]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
+    [[grp.order.counting-by-classes]].'
+legacy_target: grp.order.canonical-factorisation
+references:
+- grp.order.counting-by-classes
+- grp.order.equivalence-and-partition
+- grp.order.kernel-of-a-map
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
+    [[grp.order.counting-by-classes]].'
+  packaging:
+  - Direct.

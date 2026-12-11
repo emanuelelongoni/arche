@@ -1,0 +1,38 @@
+id: x.grp.classification.order-30.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) $K$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $G/K$ is a group of order $2$ ([[grp.cosets.quotient-group]]), with $K$ as its identity. The cosets $xK$ and $yK$ are both the other element of $G/K$, whose square is the identity; so $xyK = (xK)(yK) = K$ and $xy \in K$. (This part does not use that $m$ is odd.)
+
+  (b) The smallest odd order with a non-abelian group is $21$: every odd $m < 21$ is $1$, a prime, $9 = 3^2$ or $15$, and the groups of these orders are abelian (a group of prime order is cyclic, a group of order $9$ is abelian by [[grp.pgroups.order-p-squared]], and a group of order $15$ is cyclic by [[grp.classification.eg-order-15]]); $C_7 \rtimes C_3$ is non-abelian of order $21$ ([[grp.classification.eg-order-21]]). So take $G = C_2 \times (C_7 \rtimes C_3)$, of order $42$. Its elements of odd order are those of $\lbrace e \rbrace \times (C_7 \rtimes C_3)$, so by part 2 of [[grp.classification.twice-odd-index-two]] this is its only subgroup of order $21$, that is of index $2$; whichever $K$ is taken, it is $C_7 \rtimes C_3$, which is not abelian.
+
+  (c) In $C_6 = \langle g \rangle$, $m = 3$ and $K = \langle g^2 \rangle$; the element $g$ is outside $K$ and has order $6$.
+
+  (d) Let $L \le G$ have odd order. The order of each element of $L$ divides $|L|$ ([[grp.cosets.lagrange]]), so it is odd. The given $K$ has order $m$, so by part 2 of [[grp.classification.twice-odd-index-two]] it is the only subgroup of order $m$, the subgroup of part 1 of that theorem, and it is the set of elements of $G$ of odd order. So every element of $L$ lies in $K$.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 431
+  last: 457
+solves: x.grp.classification.order-30.03
+techniques: []
+references:
+- grp.classification.eg-order-15
+- grp.classification.eg-order-21
+- grp.classification.eg-order-42-outline
+- grp.classification.twice-odd-index-two
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.pgroups.order-p-squared
+- x.grp.actions.n-factorial.13
+annotations:
+  technique_note:
+  - None from the registry. Part (a) computes in the quotient of order $2$, part (d) applies the theorem
+    directly, and (b) and (c) are settled by the smallest witnesses at hand.
+  related_uses:
+  - That a group of order $2m$ with $m > 1$ odd is not simple follows from part 1 of [[grp.classification.twice-odd-index-two]],
+    since its subgroup of index $2$ is then neither $\lbrace e \rbrace$ nor $G$, and is [[x.grp.actions.n-factorial.13]];
+    the order $42$ of (b) is the subject of [[grp.classification.eg-order-42-outline]].

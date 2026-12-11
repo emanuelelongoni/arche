@@ -1,0 +1,30 @@
+id: grp.zoo.roots-of-unity-cyclic.proof-roots-of-a-polynomial-in-a-field
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B that $\mu_n$ is cyclic of order $n$, part of Part 1 of [[grp.zoo.roots-of-unity-cyclic]] (roots of a polynomial in a field).**
+
+  *Idea.* $\mu_n$ is the set of roots of $x^n - 1$, a finite subgroup of the multiplicative group of a field.
+
+  This proof shows only that $\mu_n$ is a cyclic group with exactly $n$ elements. The rest of Part 1 (that $\mu_n \subseteq \mathbb{T}$, that its elements are the $\zeta_n^k$, that $\zeta_n$ generates it, and that it is the image of $\langle \overline{1/n} \rangle$ under $e$) is proved by Proof A.
+
+  If $w^n = 1$ and $w'^n = 1$ then $(ww')^n = 1$ and $(w^{-1})^n = 1$, and $1^n = 1$; so $\mu_n$ is a subgroup of $\mathbb{C}^\times$. A polynomial of degree $n$ over a field has at most $n$ roots, so $\mu_n$ is finite, and a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). It has exactly $n$ elements: over $\mathbb{C}$ the polynomial $x^n - 1$ is a product of $n$ linear factors, and it has no repeated root, since a repeated root would also be a root of the derivative $n x^{n-1}$, whose only root is $0$, and $0$ is not a root of $x^n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 394
+  last: 408
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]]; that $\mathbb{C}$ is algebraically closed;
+    that a repeated root of a polynomial is a root of its derivative.'
+legacy_target: grp.zoo.roots-of-unity-cyclic
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.zoo.roots-of-unity-cyclic
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-subgroup-of-field-cyclic]]; that $\mathbb{C}$ is algebraically closed; that
+    a repeated root of a polynomial is a root of its derivative.'
+  packaging:
+  - Direct.

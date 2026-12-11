@@ -1,0 +1,44 @@
+id: x.grp.linear.iwasawa.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Write $g = ns$ with $n \in N$, $s \in S$. Then $gag^{-1} = n(sas^{-1})n^{-1} = na'n^{-1}$, where $a' = sas^{-1} \in A$ because $A \trianglelefteq S$. Now
+
+  $$na'n^{-1} = n\,(a'n^{-1}a'^{-1})\,a' ,$$
+
+  and $a'n^{-1}a'^{-1} \in N$ because $N$ is normal. So $na'n^{-1} \in N \cdot N \cdot A = NA$.
+
+  (b) $NA$ is a subgroup, since $N$ is normal ([[grp.cosets.product-is-subgroup]]). By (a) it contains every conjugate of $A$, so it contains the subgroup they generate, which is $G$. The second isomorphism theorem gives $G/N = NA/N \cong A/(A \cap N)$ ([[grp.homs.second-isomorphism]]).
+
+  (c) The action supplies the subgroup $S$. If $G$ acts primitively on $X$ and $N$ is a normal subgroup not contained in the kernel, then $N$ is transitive and so $G = NG_x$: the one subgroup $S = G_x$ satisfies $G = NS$ for *every* such $N$ at once. In terms of subgroups only: the criterion holds for any maximal subgroup $S$ of $G$, with $K$ the intersection of the conjugates of $S$, and Proof B of [[grp.linear.normal-subgroups-of-primitive-groups]] is the argument that $N \not\le K$ gives $G = NS$.
+
+  This computation proves statement 1 of the criterion without ever showing that $NA$ is normal in $G$; it is a third packaging of the one idea of Proofs A and B.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 665
+  last: 693
+solves: x.grp.linear.iwasawa.06
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]] for (c); [[tech.multiply-by-a-normal-subgroup]] for the
+    subgroup $NA$.'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.ask-what-the-proof-used]] for (c); [[tech.multiply-by-a-normal-subgroup]] for the
+    subgroup $NA$.'
+references:
+- grp.cosets.product-is-subgroup
+- grp.homs.second-isomorphism
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.nilpotent.frattini-nilpotent
+- grp.permutations.primitive-iff-stabiliser-maximal
+- tech.ask-what-the-proof-used
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]] for (c); [[tech.multiply-by-a-normal-subgroup]] for the subgroup
+    $NA$.'
+  related_uses:
+  - The same rewriting $na'n^{-1} = n(a'n^{-1}a'^{-1})a'$ shows that $NA$ is closed under products in
+    [[grp.cosets.product-is-subgroup]]; the maximal-subgroup form of primitivity is [[grp.permutations.primitive-iff-stabiliser-maximal]];
+    a maximal subgroup and a normal subgroup outside it are also the setting of [[grp.nilpotent.frattini-nilpotent]].

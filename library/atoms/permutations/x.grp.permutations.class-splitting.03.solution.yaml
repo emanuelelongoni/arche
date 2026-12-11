@@ -1,0 +1,35 @@
+id: x.grp.permutations.class-splitting.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) True. (f) False.
+
+  (a) $(2\,3)(4\,5)$ is even and carries $(1\,2\,3)$ to $(1\,3\,2)$: relabelling by it changes $2$ to $3$ and $3$ to $2$, and $(2\,3)(4\,5)$ fixes $1$. The type $3, 1, 1$ repeats the part $1$, so the class does not split.
+
+  (b) A $5$-cycle in $S_6$ has type $5, 1$, with odd distinct parts, so its class splits ([[grp.permutations.class-splitting-in-an]]). A witness: $(1\,2\,3\,4\,5)$ and $(2\,1\,3\,4\,5)$. The transposition $(1\,2)$ carries the first to the second by relabelling, and the centraliser of $(1\,2\,3\,4\,5)$ in $S_6$ has order $5 \cdot 1 = 5$, so it is $\langle (1\,2\,3\,4\,5) \rangle$, all even; so every conjugator is odd.
+
+  (c) The type is $3, 3, 1$, with the part $3$ repeated. The odd permutation $(1\,4)(2\,5)(3\,6)$ swaps the two $3$-cycles and commutes with the element.
+
+  (d) The type is $5, 3, 1$, with odd distinct parts.
+
+  (e) The type $n$ has a single part, odd, so the class splits into two halves; there are no other $n$-cycles.
+
+  (f) The type is $4, 2, 1, 1$; it is even (two even parts), so the class lies in $A_8$, but it has even parts, and the $4$-cycle $(1\,2\,3\,4)$ is odd and commutes with the element.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 489
+  last: 521
+solves: x.grp.permutations.class-splitting.03
+techniques: []
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.classes-of-small-an
+- grp.permutations.false-splits-iff-all-cycles-odd
+annotations:
+  technique_note:
+  - None from the registry. Each part applies [[grp.permutations.class-splitting-in-an]] to a cycle type,
+    fixed points included.
+  related_uses:
+  - The trap of (a) and (c) is [[grp.permutations.false-splits-iff-all-cycles-odd]]; (b) is the reason
+    the $5$-cycles of $A_6$ form two classes in [[grp.permutations.classes-of-small-an]].

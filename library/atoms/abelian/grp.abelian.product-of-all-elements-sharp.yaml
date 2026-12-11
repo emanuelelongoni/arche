@@ -1,0 +1,21 @@
+id: grp.abelian.product-of-all-elements-sharp
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the product of all elements, sharp form).** Let $G$ be a finite abelian group, and let $P$ be the product of all the elements of $G$, which does not depend on the order of the factors.
+
+  1. If $G$ has no element of order $2$, then $P = e$.
+  2. If $G$ has exactly one element $t$ of order $2$, then $P = t$.
+  3. If $G$ has more than one element of order $2$, then $P = e$.
+
+  So $P \ne e$ exactly when $G$ has exactly one element of order $2$, and then $P$ is that element. In terms of a decomposition of $G$ as an internal direct product of cyclic subgroups, case 1 holds when no factor has even order, case 2 when exactly one has, and case 3 when at least two have; in case 3 the number of elements of order $2$ is $2^k - 1$, where $k \ge 2$ is the number of factors of even order.
+
+  *Hypotheses.* Commutativity is needed even to speak of "the" product: in $Q_8$, which has exactly one element of order $2$, the product of all the elements depends on the order of the factors ([[grp.abelian.false-product-of-all-elements-nonabelian]]). Case 3 is what a first guess gets wrong ([[grp.abelian.false-even-order-product-has-order-two]]).
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 146
+  last: 156
+references:
+- grp.abelian.false-even-order-product-has-order-two
+- grp.abelian.false-product-of-all-elements-nonabelian

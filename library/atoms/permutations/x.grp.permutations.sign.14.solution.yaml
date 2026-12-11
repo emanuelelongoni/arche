@@ -1,0 +1,31 @@
+id: x.grp.permutations.sign.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **The missing step.** Every transposition $(a\,b)$ with $a < b$ is a product $t_1 \cdots t_r$ of an odd number $r$ of adjacent transpositions. Any statement to this effect is correct, and so is any correct explicit factorisation of $(a\,b)$ into an odd number of adjacent transpositions; the standard one is
+
+  $$(a\,b) = s_a s_{a+1} \cdots s_{b-2}\; s_{b-1}\; s_{b-2} \cdots s_{a+1} s_a , \qquad r = 2(b - a) - 1 .$$
+
+  *Why the step is true, by induction on $b - a$.* If $b - a = 1$ then $(a\,b) = s_a$, one factor. If $b - a \ge 2$, conjugate $(a{+}1\;\,b)$ by $s_a$: by [[grp.permutations.conjugation-relabels]], $s_a\,(a{+}1\;\,b)\,s_a^{-1} = (s_a(a{+}1)\;\,s_a(b)) = (a\,b)$, because $s_a$ sends $a + 1$ to $a$ and fixes $b$, which is at least $a + 2$. Since $s_a^{-1} = s_a$, this says $(a\,b) = s_a\,(a{+}1\;\,b)\,s_a$. By the induction hypothesis $(a{+}1\;\,b)$ is the displayed product with $a + 1$ in place of $a$, which has $2(b - a - 1) - 1$ factors; adding $s_a$ on each side gives the displayed product for $(a\,b)$, with $2(b - a) - 1$ factors. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 864
+  last: 887
+solves: x.grp.permutations.sign.14
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.generators-of-sn
+- grp.permutations.sign.proof-count-inversions
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - Step 2 of [[grp.permutations.sign.proof-count-inversions]] proves the same factorisation by one conjugation
+    instead of an induction; [[grp.permutations.generators-of-sn]] reaches all transpositions from adjacent
+    ones in the same way; Exercise 7 finds that $(a\,b)$ has exactly $2(b - a) - 1$ inversions, so this
+    factorisation is as short as possible.

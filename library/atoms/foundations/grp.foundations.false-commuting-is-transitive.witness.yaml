@@ -1,0 +1,15 @@
+id: grp.foundations.false-commuting-is-transitive.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The cheapest: $b = e$, which commutes with everything, and $a = (1\,2)$, $c = (1\,3)$ in $S_3$, which do not commute. With $b$ not central: in $S_4$ ([[grp.zoo.s4]]) let $a = (1\,2)$, $b = (1\,2)(3\,4)$, $c = (1\,3)(2\,4)$. Then $a$ commutes with $b$, since $(1\,2)$ commutes with itself and with the disjoint $(3\,4)$. And $b$ commutes with $c$: both products are $(1\,4)(2\,3)$. But $ac = (1\,3\,2\,4)$ and $ca = (1\,4\,2\,3)$. The only element of $S_4$ that commutes with every element is $e$, so $b$ is not central.
+
+  *Where the argument fails.* From $ab = ba$ and $bc = cb$ no equation joins $a$ to $c$ directly: each equation moves only $b$. What is true is that the elements commuting with a fixed $b$ are closed under products and inverses (Exercise 5); they form a subgroup, not a class of an equivalence relation.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 468
+  last: 476
+refutes: grp.foundations.false-commuting-is-transitive
+references:
+- grp.zoo.s4

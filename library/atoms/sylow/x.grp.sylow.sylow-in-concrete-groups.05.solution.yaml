@@ -1,0 +1,31 @@
+id: x.grp.sylow.sylow-in-concrete-groups.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) By part 2 of [[grp.sylow.sylow-of-dihedral]], $n_2 = k$, the odd part of $n$; for odd $n$ that is $n$. Each Sylow $2$-subgroup is $\lbrace e, t \rbrace$ for one of the $n$ reflections $t$.
+
+  (b) $12 = 4 \cdot 3$, so $a = 2$ and $k = 3$: there are three Sylow $2$-subgroups, each of order $8$, and none is normal ([[grp.sylow.normal-iff-unique]]).
+
+  (c) For odd $n$: the Sylow $2$-subgroups have order $2$, and for odd $p$ the Sylow $p$-subgroup is a subgroup of the cyclic group of rotations, hence cyclic. For even $n$ a Sylow $2$-subgroup contains the half turn $r^{n/2}$ and a reflection, two different elements of order $2$, which a cyclic group cannot have.
+
+  (d) For odd $p$ the Sylow $p$-subgroup is unique, by part 1 of the theorem, hence normal.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 514
+  last: 540
+solves: x.grp.sylow.sylow-in-concrete-groups.05
+techniques: []
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-of-dihedral
+- x.grp.sylow.normalisers-and-inheritance.04
+annotations:
+  technique_note:
+  - None from the registry. Each part is read off [[grp.sylow.sylow-of-dihedral]].
+  related_uses:
+  - Whether a group has all its Sylow subgroups cyclic matters in [[grp.extensions.all-sylow-cyclic]];
+    the self-normalising question for $D_n$ is [[x.grp.sylow.normalisers-and-inheritance.04]].

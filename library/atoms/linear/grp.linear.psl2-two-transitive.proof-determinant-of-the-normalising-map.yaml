@@ -1,0 +1,37 @@
+id: grp.linear.psl2-two-transitive.proof-determinant-of-the-normalising-map
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on $PSL_2$: the determinant of the one map that works.**
+
+  *Idea.* By sharp $3$-transitivity, exactly one element of $PGL_2(F)$ carries one triple to another; the triples are in one $H$-orbit exactly when that element is in $H$, and membership of $H$ is read off the determinant modulo squares.
+
+  *Statement 2.* If $A$ and $\lambda A$ both represent $g$, then $\det(\lambda A) = \lambda^2 \det A$, so the class of the determinant in $F^\ast/(F^\ast)^2$ does not depend on the choice. The determinant is multiplicative, so $\delta$ is a homomorphism. If $g \in H$ then $g = \pi(S)$ with $\det S = 1$, so $\delta(g) = 1$. Conversely, if $\det A = \mu^2$ with $\mu \in F^\ast$ then $\mu^{-1} A$ has determinant $1$ and represents $g$, so $g \in H$. (This is the case $n = 2$ of [[grp.linear.psl-inside-pgl]].)
+
+  *Statement 3.* Let $T, T'$ be ordered triples of distinct points and $g$ the unique element of $PGL_2(F)$ with $g \cdot T = T'$ ([[grp.linear.pgl2-sharply-three-transitive]]). If $h \in H$ has $h \cdot T = T'$ then $h = g$, by uniqueness, so $T'$ is in the $H$-orbit of $T$ exactly when $g \in H$, exactly when $\delta(g) = 1$. For the bijection, fix $T$ and write $g_{T'}$ for the element sending $T$ to $T'$. The rule $T' \mapsto \delta(g_{T'})$ is constant on $H$-orbits: if $T'' = h \cdot T'$ with $h \in H$ then $g_{T''} = h g_{T'}$, by uniqueness, and $\delta(h g_{T'}) = \delta(g_{T'})$. It is injective on orbits: if $\delta(g_{T'}) = \delta(g_{T''})$ then $g_{T''} g_{T'}^{-1}$ lies in $H$ and sends $T'$ to $T''$. It is surjective: for $a \in F^\ast$ the map $m_a : z \mapsto az$ has matrix with rows $(a, 0), (0, 1)$, so $\delta(m_a)$ is the class of $a$, and $g_{m_a \cdot T} = m_a$.
+
+  *Statement 1.* Let $(x_1, x_2)$ and $(y_1, y_2)$ be ordered pairs of distinct points. A projective line has at least three points, so choose $x_3$ different from $x_1, x_2$ and $y_3$ different from $y_1, y_2$, and let $g$ send $(x_1, x_2, x_3)$ to $(y_1, y_2, y_3)$. Let $s \in PGL_2(F)$ send $0$ to $y_1$ and $\infty$ to $y_2$, choose $a \in F^\ast$ whose class is $\delta(g)^{-1}$, and put $k = s m_a s^{-1}$. Then $k$ fixes $y_1$ and $y_2$, because $m_a$ fixes $0$ and $\infty$, and $\delta(k) = \delta(s)\delta(m_a)\delta(s)^{-1} = \delta(m_a)$ because $F^\ast/(F^\ast)^2$ is abelian. So $kg$ sends $x_1, x_2$ to $y_1, y_2$ and $\delta(kg) = 1$, that is, $kg \in H$.
+
+  *Statement 4.* By statement 3, $H$ has one orbit on ordered triples exactly when $F^\ast/(F^\ast)^2$ is trivial, that is, when every non-zero element of $F$ is a square (and $0 = 0^2$). Over $\mathbb{F}_q$ with $q$ even, $x \mapsto x^2$ is injective on $\mathbb{F}_q^\ast$, since $x^2 = y^2$ gives $(x - y)^2 = 0$ in characteristic $2$; so it is onto the finite set $\mathbb{F}_q^\ast$, $\delta$ is trivial and $H = PGL_2(\mathbb{F}_q)$. With $q$ odd, $x \mapsto x^2$ is a homomorphism of $\mathbb{F}_q^\ast$ with kernel $\lbrace 1, -1 \rbrace$ of order $2$, so $(\mathbb{F}_q^\ast)^2$ has index $2$ and there are two orbits. Since $H$ has index $2$ in $PGL_2(\mathbb{F}_q)$ and acts on triples with trivial stabilisers, each orbit has $|H| = (q+1)q(q-1)/2$ triples ([[grp.actions.orbit-stabiliser-finite-count]]). $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 267
+  last: 282
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.linear.psl-inside-pgl
+  citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.linear.psl2-two-transitive
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.psl-inside-pgl
+annotations:
+  uses_note:
+  - '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - Direct; statement 1 by correcting a first choice.

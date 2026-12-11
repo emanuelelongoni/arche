@@ -1,0 +1,32 @@
+id: x.grp.foundations.binary-operations.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  The outermost product of a bracketing may split the factors anywhere, not only before the last one. For $n = 3$ the bracketing $a_1 (a_2 a_3)$ has outer parts $a_1$ and $a_2 a_3$; its right part is not the single factor $a_3$, and step (3) does not apply to it. Every other step is a definition, the induction hypothesis, or a correct count.
+
+  There is a quick way to see that something must be wrong: the argument never uses the associative law. If it were correct it would prove the claim for every binary operation, and the claim fails for subtraction on $\mathbb{Z}$: $1 - (1 - 1) = 1$, while $L(1, 1, 1) = (1 - 1) - 1 = -1$. The step that should have used associativity is the one that pretends all bracketings have the shape $q\, a_n$. Proof A of [[grp.foundations.generalised-associativity]] handles a split after any $a_k$ with a lemma, and that lemma is where the associative law enters.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 710
+  last: 734
+solves: x.grp.foundations.binary-operations.09
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never
+    used points to the step where it should have been.'
+references:
+- grp.actions.false-monoid-orbit-stabiliser
+- grp.foundations.false-inverses-agree-without-associativity
+- grp.foundations.generalised-associativity
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points
+    to the step where it should have been.'
+  related_uses:
+  - The same test, "which hypothesis did the proof use, and does the conclusion fail without it?", is
+    applied to the orbit–stabiliser theorem with inverses dropped ([[grp.actions.false-monoid-orbit-stabiliser]])
+    and in [[grp.foundations.false-inverses-agree-without-associativity]].

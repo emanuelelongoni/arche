@@ -1,0 +1,23 @@
+id: x.grp.pgroups.subgroups-of-every-order.08
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 8.** The lines below, put in the right order, give the inductive step of a proof that a group $G$ of order $p^n$ has a normal subgroup of order $p^k$, for $0 \le k \le n$, assuming this for groups of order $p^{n-1}$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $Z = \langle z \rangle$; it has order $p$, and it is normal in $G$ because $z$ commutes with every element of $G$.
+  - **B.** The quotient $G/Z$ has order $p^{n-1}$, so by the induction hypothesis it has a normal subgroup $\overline{N}$ of order $p^{k-1}$.
+  - **C.** Since $n \ge 1$, the centre of $G$ is not trivial, and a power of one of its non-identity elements is a central element $z$ of order $p$.
+  - **D.** The set $N = \lbrace g \in G : gZ \in \overline{N} \rbrace$ is a subgroup of $G$ containing $Z$; it is normal because $\overline{N}$ is normal in $G/Z$, and it has order $p^{k-1} \cdot p = p^k$.
+  - **E.** If $k = 0$ the trivial subgroup will do; so let $k \ge 1$, which forces $n \ge 1$.
+  - **F.** Since $Z$ is normal, $G$ is the direct product of $Z$ and $G/Z$.
+  - **G.** Every subgroup of $G$ that contains $Z$ is normal in $G$, because $Z$ is central.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 521
+  last: 546
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

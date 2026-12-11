@@ -1,0 +1,37 @@
+id: x.tech.lift-from-a-quotient.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The move turns the normal Sylow subgroup $\overline{P}$ of $G/N$ into a normal subgroup of $G$, its preimage. But that preimage has order $\lvert \overline{P} \rvert \lvert N \rvert$ and contains $N$, so it is a $p$-group only when $N$ is. Nothing in the hypothesis makes $N$ a $p$-group; so the move produces a normal subgroup, not a normal Sylow subgroup, and the claim is a candidate for a small witness.
+
+  **Answer.** False.
+
+  *A witness.* $G = S_3$, $N = A_3$, $p = 2$. The quotient has order $2$, so it is its own Sylow $2$-subgroup, which is normal. But $S_3$ has three Sylow $2$-subgroups, $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$ and $\langle (2\,3) \rangle$, so none is normal ([[grp.sylow.normal-iff-unique]]). It is the smallest witness: every group of order less than $6$ is abelian, and in an abelian group every subgroup is normal. In the witness, the preimage that the move gives is $S_3$ itself.
+
+  *What is true.* Each Sylow $p$-subgroup of $G$ maps onto a Sylow $p$-subgroup of $G/N$, and each of these is reached ([[grp.sylow.sylow-of-quotient]]), but several Sylow subgroups of $G$ may map onto the same one, as all three do here. If $N$ is itself a $p$-group, the claim is true, by the move: the preimage of $\overline{P}$ is then a normal $p$-subgroup of order $\lvert \overline{P} \rvert \lvert N \rvert$, which is the largest power of $p$ dividing $\lvert G \rvert$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 324
+  last: 343
+solves: x.tech.lift-from-a-quotient.06
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.search-the-small-groups-first]]; [[tech.follow-a-sylow-into-subgroup-or-quotient]]
+    for what is true.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]; [[tech.follow-a-sylow-into-subgroup-or-quotient]]
+    for what is true.'
+references:
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-of-quotient
+- grp.zoo.s3
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]; [[tech.follow-a-sylow-into-subgroup-or-quotient]] for what
+    is true.'
+  related_uses:
+  - '[[grp.sylow.sylow-of-quotient]]; [[grp.zoo.s3]]; [[tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs]].'

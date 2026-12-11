@@ -1,0 +1,39 @@
+id: x.grp.series.composition-series.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Only (b) has one.
+
+  (a) No: $\mathbb{Q}/\mathbb{Z}$ is abelian and infinite (the classes of $1/k$, $k \ge 1$, are all different), so [[grp.series.abelian-composition-series]] applies.
+
+  (b) Yes: it is simple ([[grp.permutations.finitary-alternating-group-simple]]), so $\mathrm{FAlt}(\mathbb{N}) > 1$ is a composition series.
+
+  (c) No: abelian and infinite.
+
+  (d) No. $N = \mathbb{Z} \times 1$ is normal in $\mathbb{Z} \times S_3$, being the kernel of the projection onto $S_3$. By Exercise 13, if $\mathbb{Z} \times S_3$ had a composition series, so would $N \cong \mathbb{Z}$, which has none ([[grp.series.false-every-group-has-a-composition-series]]).
+
+  (e) No. The translations $x \mapsto x + k$ form a subgroup $T \cong \mathbb{Z}$ of index $2$, hence normal ([[grp.cosets.index-two-normal]]). As in (d), a composition series of $D_\infty$ would give one of $T \cong \mathbb{Z}$.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 773
+  last: 796
+solves: x.grp.series.composition-series.14
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.finitary-alternating-group-simple
+- grp.series.abelian-composition-series
+- grp.series.chain-conditions
+- grp.series.false-every-group-has-a-composition-series
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The same normal-subgroup test settles $\mathbb{Z} \times F$ for every finite group $F$, and every
+    group with a normal subgroup isomorphic to $\mathbb{Z}$. A group with a composition series satisfies
+    the ascending and the descending chain condition on its subnormal subgroups, which gives another test;
+    chain conditions are the subject of [[grp.series.chain-conditions]].

@@ -1,0 +1,29 @@
+id: x.grp.foundations.order-of-element.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $d = \gcd(m, n)$. By Bézout's identity there are integers $u, v$ with $d = um + vn$. By the laws of exponents
+
+  $$g^d = g^{um + vn} = (g^m)^u \, (g^n)^v = e^u e^v = e . \qquad \blacksquare$$
+
+  *A second route.* One of $m, n$ is not $0$, so $g$ has a positive exponent (any positive one among $m, -m, n, -n$, since $g^{-m} = (g^m)^{-1} = e$ and likewise for $n$), and $|g|$ is finite. By the criterion of [[grp.foundations.order-of-element]], $|g|$ divides $m$ and $n$. Every common divisor $c$ of $m$ and $n$ divides $d$, because $d = um + vn$ by Bézout's identity and $c$ divides both terms. So $|g|$ divides $d$, and $g^d = e$ by the criterion again. Both routes use Bézout's identity; the second also uses the criterion, and so division with remainder.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 529
+  last: 546
+solves: x.grp.foundations.order-of-element.06
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - The same combination of exponents gives Proof B of [[grp.foundations.order-of-power]], and it splits
+    an element of order $mn$, with $m$ and $n$ coprime, into commuting parts of orders $m$ and $n$ (`grp.foundations.coprime-decomposition`,
+    lesson 10).

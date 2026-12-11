@@ -1,0 +1,30 @@
+id: x.tech.ask-for-the-converse.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The statement is a converse (of "a cyclic group has one subgroup of each order"), but the proof has been chosen already: it reduces to a bound on the number of solutions of $x^d = e$. Step 4 adds up $\varphi(k)$ over the divisors $k$ of $d$, so step 3 must bound the solutions of order $k$ by $\varphi(k)$.
+
+  **The missing step.** For each divisor $k$ of $d$, all solutions of order $k$ generate cyclic subgroups of order $k$, and there is at most one subgroup of order $k$; so they all lie in one cyclic subgroup of order $k$ and are among its generators, of which there are $\varphi(k)$ ([[grp.foundations.order-of-power]]). Every solution has order dividing $d$, so the number of solutions is at most $\sum_{k \mid d} \varphi(k)$.
+
+  *Marking.* An answer is right if it contains both points: the solutions of order $k$ lie in the one subgroup of order $k$, as generators of it, so there are at most $\varphi(k)$ of them; and every solution has order dividing $d$, so the total is at most the sum of $\varphi(k)$ over the divisors $k$ of $d$.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 424
+  last: 446
+solves: x.tech.ask-for-the-converse.10
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.cyclic-iff-unique-subgroups
+- grp.foundations.order-of-power
+- grp.foundations.totient-sum
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.cyclic-iff-unique-subgroups]], which states this result; [[grp.foundations.totient-sum]];
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], where the same count makes a group of units cyclic.'

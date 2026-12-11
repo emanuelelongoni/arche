@@ -1,0 +1,17 @@
+id: grp.pgroups.eg-c4-by-c4-no-element-of-order-8
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Non-example ($C_4 \rtimes C_4$ has no cyclic subgroup of index $2$).** Let $G$ be the semidirect product $\langle a \rangle \rtimes \langle b \rangle$ of two cyclic groups of order $4$ in which $b a b^{-1} = a^{-1}$ ([[grp.products.semidirect-product]]). It has order $16$ and is not abelian. The subgroup $\langle a, b^2 \rangle$ is abelian, because $b^2$ acts on $a$ as the square of inversion, and it is $C_4 \times C_2$ with elements of order at most $4$. Every element of $G$ is $a^i b^j$, and those outside $\langle a, b^2 \rangle$ are the ones with $j$ odd. For odd $j$ the element $b^j$ also inverts $a$, and $b^{2j} = b^2$ because $b^4 = e$; so
+
+  $$(a^i b^j)^2 = a^i\,(b^j a^i b^{-j})\,b^{2j} = a^i a^{-i} b^{2} = b^2,$$
+
+  of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, and $G$ has exponent $4$: one element of order $1$, three of order $2$ and twelve of order $4$. It has no element of order $8$, so the theorem says nothing about it, and it is not one of $D_8$, $Q_{16}$, $SD_{16}$, $M_{16}$. The non-abelian groups of order $16$ without an element of order $8$ are taken up in [[grp.pgroups.order-16-list]].
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 525
+  last: 531
+references:
+- grp.pgroups.order-16-list
+- grp.products.semidirect-product

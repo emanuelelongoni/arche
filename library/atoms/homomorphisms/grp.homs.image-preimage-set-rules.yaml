@@ -1,0 +1,18 @@
+id: grp.homs.image-preimage-set-rules
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (images and preimages against the set operations).** Let $f : S \to T$ be a map of sets, let $(X_i)_{i \in I}$ be a family of subsets of $S$ and $(Y_i)_{i \in I}$ a family of subsets of $T$, with $I$ not empty, and let $A, B \subseteq S$ and $Y \subseteq T$.
+
+  1. Preimages preserve everything: $f^{-1}\big(\bigcup_i Y_i\big) = \bigcup_i f^{-1}(Y_i)$, $\ f^{-1}\big(\bigcap_i Y_i\big) = \bigcap_i f^{-1}(Y_i)$, and $f^{-1}(T \setminus Y) = S \setminus f^{-1}(Y)$.
+  2. Images preserve unions, $f\big(\bigcup_i X_i\big) = \bigcup_i f(X_i)$, but for intersections only an inclusion holds: $f\big(\bigcap_i X_i\big) \subseteq \bigcap_i f(X_i)$.
+  3. $A \subseteq f^{-1}(f(A))$, and $f(f^{-1}(Y)) = Y \cap f(S)$.
+  4. If $A$ is a union of fibres, then $f(A \cap B) = f(A) \cap f(B)$. If $f$ is injective, every subset is a union of fibres, so then $f(A \cap B) = f(A) \cap f(B)$ for all $A$ and $B$.
+
+  Both $X \mapsto f(X)$ and $Y \mapsto f^{-1}(Y)$ preserve inclusion.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 129
+  last: 138
+references: []

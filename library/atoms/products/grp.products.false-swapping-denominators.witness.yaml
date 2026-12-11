@@ -1,0 +1,19 @@
+id: grp.products.false-swapping-denominators.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Inside $C_4 = \langle c \rangle$, take $H_1 = C_4$, $H_2 = N_2 = \langle c^2 \rangle$ and $N_1 = \lbrace e \rbrace$. Every subgroup of the abelian group $H_1$ is normal in it, $N_1$ is normal in everything, and $N_2$ is normal in $H_2 = N_2$. Then
+
+  $$H_1/N_1 \times H_2/N_2 \cong C_4 \times \lbrace e \rbrace \cong C_4, \qquad H_1/N_2 \times H_2/N_1 \cong C_2 \times C_2 ,$$
+
+  and these are not isomorphic. No witness has smaller groups on the two sides: whenever the groups are finite, both sides have order $|H_1| \cdot |H_2| / (|N_1| \cdot |N_2|)$, and $4$ is the least order with two non-isomorphic groups.
+
+  *Where the argument fails.* [[grp.products.quotient-of-internal-product]] assumes that $G$ is the internal direct product of $H_1$ and $H_2$ and that $N_i \trianglelefteq H_i$. If $N_1$ were also a subgroup of $H_2$ it would lie in $H_1 \cap H_2 = \lbrace e \rbrace$; so in the internal setting the hypothesis of the false statement forces $N_1 = N_2 = \lbrace e \rbrace$, and the swap holds for an empty reason (Exercise 8). Outside that setting nothing ties $H_1/N_2$ to either factor of the other side: in the witness it is $C_4/\langle c^2 \rangle \cong C_2$, while $H_1/N_1$ is $C_4$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 472
+  last: 484
+refutes: grp.products.false-swapping-denominators
+references:
+- grp.products.quotient-of-internal-product

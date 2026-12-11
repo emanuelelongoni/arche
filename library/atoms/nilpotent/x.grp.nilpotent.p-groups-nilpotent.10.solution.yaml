@@ -1,0 +1,47 @@
+id: x.grp.nilpotent.p-groups-nilpotent.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $p^2 + p - 1$. (b) $2p^2 - 1$.
+
+  The size of the class of $x$ is $[G : C_G(x)]$, and $G$ is the disjoint union of its classes ([[grp.actions.class-equation]]); we count the classes of each size.
+
+  (a) $\lvert Z(G) \rvert = p$: it is non-trivial, a proper subgroup, and not of index $p$ ([[grp.pgroups.centre-index-at-least-p-squared]]). For $x \notin Z(G)$, the centraliser contains $\langle x \rangle Z(G)$, of order at least $p^2$ since $x \notin Z(G)$, and is not $G$; so $\lvert C_G(x) \rvert = p^2$ and the class of $x$ has $p$ elements. So there are $p$ classes of size $1$ and $(p^3 - p)/p = p^2 - 1$ classes of size $p$: in all $p^2 + p - 1$.
+
+  (b) By [[grp.nilpotent.maximal-class-series]], $\lvert Z(G) \rvert = p$, $\gamma_3 = Z(G)$ and $\gamma_2$ has order $p^2$. Choose $y \in \gamma_2 \setminus Z(G)$. For every $g$, $[y, g] \in [\gamma_2, G] = \gamma_3 = Z(G)$, which is central, so $[y, gh] = [y, h][y, g]^h = [y, g][y, h]$, and $g \mapsto [y, g]$ is a homomorphism from $G$ to $Z(G)$. Its kernel is $C_G(y)$, which therefore has index at most $p$, and is not $G$ since $y \notin Z(G)$. So $A = C_G(y)$ has index $p$. Since $\gamma_2 = \langle y \rangle Z(G)$, $A = C_G(\gamma_2)$; and $\gamma_2$, of order $p^2$, is abelian, so $\gamma_2 \le A$ and $\gamma_2 \le Z(A)$. Then $A/Z(A)$ is a quotient of $A/\gamma_2$, of order $p$, so it is cyclic and $A$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+
+  - For $x \in Z(G)$: $p$ classes of size $1$.
+  - For $x \in A \setminus Z(G)$: $C_G(x) \ge A$ and $C_G(x) \neq G$, so $C_G(x) = A$ and the class has $p$ elements: $(p^3 - p)/p = p^2 - 1$ classes.
+  - For $x \notin A$: $C_G(x) \ge \langle x \rangle Z(G)$, of order at least $p^2$, and $C_G(x) \neq G$ because $x \notin Z(G) = \gamma_3 \le A$. If $\lvert C_G(x) \rvert$ were $p^3$, then $C_G(x) A = G$, because $C_G(x)$ contains $x \notin A$ and $A$ has index $p$; so $C_G(x) \cap A$ would have order $p^3 \cdot p^3 / p^4 = p^2$; its elements commute with $x$ and with the abelian group $A$, hence with $\langle x, A \rangle = G$, so $Z(G)$ would have order at least $p^2$, which is false. So $\lvert C_G(x) \rvert = p^2$ and the class has $p^2$ elements: $(p^4 - p^3)/p^2 = p^2 - p$ classes.
+
+  In all $p + (p^2 - 1) + (p^2 - p) = 2p^2 - 1$. For $p = 2$ this is $7$, the number of classes of $D_8$, $SD_{16}$ and $Q_{16}$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 727
+  last: 752
+solves: x.grp.nilpotent.p-groups-nilpotent.10
+techniques:
+- atom: tech.commutator-map-is-a-homomorphism
+  citation: '[[tech.commutator-map-is-a-homomorphism]] (to find the abelian subgroup $A$ of index $p$);
+    [[tech.rule-out-cyclic-central-quotient]] (to see that $A$ is abelian).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.commutator-map-is-a-homomorphism]] (to find the abelian subgroup $A$ of index $p$);
+    [[tech.rule-out-cyclic-central-quotient]] (to see that $A$ is abelian).'
+references:
+- grp.actions.class-equation
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.grun-lemma
+- grp.nilpotent.maximal-class-series
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.class-number-congruence
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- tech.commutator-map-is-a-homomorphism
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.commutator-map-is-a-homomorphism]] (to find the abelian subgroup $A$ of index $p$); [[tech.rule-out-cyclic-central-quotient]]
+    (to see that $A$ is abelian).'
+  related_uses:
+  - '[[grp.nilpotent.grun-lemma]]; [[grp.pgroups.non-abelian-order-p-cubed-shape]], where part (a) is
+    proved in other ways; [[grp.pgroups.class-number-congruence]].'

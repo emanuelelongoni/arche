@@ -1,0 +1,34 @@
+id: x.grp.products.holomorph.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** If $n$ is odd the centre is trivial. If $n$ is even the centre has two elements, the identity and the translation $x \mapsto x + n/2$.
+
+  The group is the holomorph of $\mathbb{Z}/n$ ([[grp.products.holomorph-of-cyclic]]). By [[grp.products.centre-of-holomorph]] its centre consists of the translations $t_g$ by the elements $g$ with $ag = g$ for every unit $a$.
+
+  Since $-1$ is a unit, such a $g$ satisfies $-g = g$, that is $2g = 0$. If $n$ is odd, $2$ is a unit modulo $n$ and $g = 0$. If $n$ is even, $2g = 0$ leaves $g = 0$ and $g = n/2$. The element $n/2$ is fixed by every unit: a unit $a$ modulo an even number is odd, so $(a - 1)\cdot n/2 = \frac{a-1}{2}\, n$ is a multiple of $n$.
+
+  For $n = 1$ the group is trivial. For $n = 2$ it has two elements and is its own centre; for $n = 4$ the centre of $D_4$ is found again.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 971
+  last: 990
+solves: x.grp.products.holomorph.10
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.interpret-the-fixed-points]]: central in the holomorph means fixed by every automorphism.'
+references:
+- grp.products.centre-of-holomorph
+- grp.products.generalised-dihedral
+- grp.products.holomorph-of-cyclic
+- grp.products.semidirect-centre
+- grp.zoo.dn-centre
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.interpret-the-fixed-points]]: central in the holomorph means fixed by every automorphism.'
+  related_uses:
+  - The centre of $D_n$, which is $\mathbb{Z}/n \rtimes \lbrace \pm 1 \rbrace$ inside this group, is found
+    in the same way in [[grp.zoo.dn-centre]] and part 3 of [[grp.products.generalised-dihedral]]; the
+    general statement is [[grp.products.semidirect-centre]].

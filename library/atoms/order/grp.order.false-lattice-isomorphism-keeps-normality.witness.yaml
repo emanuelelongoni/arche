@@ -1,0 +1,15 @@
+id: grp.order.false-lattice-isomorphism-keeps-normality.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Every isomorphism $\operatorname{Sub}(S_3) \to \operatorname{Sub}(C_3 \times C_3)$ sends the four elements covering the least element to the four elements covering the least element ([[grp.order.isomorphism-invariants]], statement 3), so it sends each of the three subgroups of order $2$ of $S_3$, none of them normal, to a subgroup of order $3$ of $C_3 \times C_3$, which is normal because $C_3 \times C_3$ is abelian. Orders are kept in the witness of order $16$, but normality still is not: the isomorphism of Exercise 11 sends $\langle b \rangle$ in $C_8 \times C_2$, normal, to $\langle b \rangle$ in $M_{16}$, which is not normal, since $a b a^{-1} = a^4 b$ there.
+
+  *Where the argument fails.* Normality is defined by conjugation by elements, and orders by counting elements; neither is defined from inclusion alone, so [[grp.order.isomorphism-invariants]] says nothing about them.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 463
+  last: 471
+refutes: grp.order.false-lattice-isomorphism-keeps-normality
+references:
+- grp.order.isomorphism-invariants

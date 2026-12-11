@@ -1,0 +1,20 @@
+id: grp.actions.action-on-subsets
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition and proposition (actions on subsets).** Let $\mathcal{P}(G)$ be the set of all subsets of $G$, and for a whole number $k$ let $\mathcal{P}_k(G)$ be the set of subsets with exactly $k$ elements.
+
+  - *Left translation*: $a \cdot S = aS$.
+  - *Conjugation*: $a \cdot S = aSa^{-1}$.
+
+  Each rule is an action of $G$ on $\mathcal{P}(G)$, and each keeps the number of elements of a subset, so each restricts to an action on $\mathcal{P}_k(G)$ for every $k$.
+
+  Conjugation of subsets carries subgroups to subgroups; restricted to $\mathrm{Sub}(G)$ it is the action of [[grp.actions.conjugation-on-subgroups]], and restricted to the one-element subsets $\lbrace x \rbrace$ it is the action of $G$ on itself by conjugation ([[grp.actions.class-equation]]). Left translation does not keep subgroups: $aH$ is a subgroup only when $e \in aH$, that is when $a \in H$. Right translation $S \mapsto Sa$ is a left action only when $G$ is abelian; the rule $a \cdot S = Sa^{-1}$ is a left action in every group.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 174
+  last: 183
+references:
+- grp.actions.class-equation
+- grp.actions.conjugation-on-subgroups

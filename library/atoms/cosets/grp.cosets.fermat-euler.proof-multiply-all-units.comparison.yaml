@@ -1,0 +1,27 @@
+id: grp.cosets.fermat-euler.proof-multiply-all-units.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** They are different ideas. Proof A uses Lagrange''s theorem in the
+  group $(\mathbb{Z}/n)^\times$ and works in any finite group: it shows $g^{|G|} = e$ for every element
+  of every finite group. Proof B uses only that multiplication by $a$ permutes the units and that the
+  units commute with one another. It needs commutativity: in a non-abelian group, reordering the factors
+  of $(g x_1)(g x_2) \cdots$ is not allowed. So Proof A generalises to all finite groups, and Proof B
+  proves the same statement for finite abelian groups ([[grp.foundations.order-divides-group-order.proof-product-of-all-elements]]).
+  What Proof B shows that Proof A hides is that Euler''s theorem needs no notion of coset or subgroup
+  at all: it is a fact about a permutation of a finite set. Exercise 13 asks for a third proof of Fermat''s
+  little theorem that uses no groups. The proof in its solution uses only one fact about primes, Euclid''s
+  lemma (a prime dividing a product of integers divides one of the factors). That lemma is the cancellation
+  law modulo $p$, and among the finitely many residues modulo $p$ being able to cancel $a$ is the same
+  as $a$ having an inverse. So Exercise 13 avoids the language of groups and of inverses, not their substance:
+  what it shows that Proofs A and B hide is that the binomial theorem alone, with Euclid''s lemma, already
+  gives $a^p \equiv a$.'
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 222
+  last: 235
+source_proof_group:
+- grp.cosets.fermat-euler.proof-order-in-the-unit-group
+- grp.cosets.fermat-euler.proof-multiply-all-units
+references:
+- grp.foundations.order-divides-group-order.proof-product-of-all-elements

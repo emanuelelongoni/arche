@@ -1,0 +1,29 @@
+id: grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B that exponent two forces commutativity: inversion does nothing and reverses products.**
+
+  *Idea.* Under the hypothesis every element is its own inverse. Taking inverses reverses the order of a product, and here taking inverses changes nothing; so the order of a product does not matter.
+
+  For $x \in G$, multiplying $x^2 = e$ on the left by $x^{-1}$ gives $x = x^{-1}$. Let $a, b \in G$. Then
+
+  $$ab = (ab)^{-1} = b^{-1} a^{-1} = ba ,$$
+
+  using $x = x^{-1}$ for $x = ab$, then the reversal rule ([[grp.foundations.inverse-of-product]]), then $x = x^{-1}$ for $x = b$ and for $x = a$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 294
+  last: 309
+cited_uses:
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.inverse-of-product]].'
+legacy_target: grp.foundations.exponent-two-abelian
+references:
+- grp.foundations.inverse-of-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.inverse-of-product]].'
+  packaging:
+  - A chain of equalities.

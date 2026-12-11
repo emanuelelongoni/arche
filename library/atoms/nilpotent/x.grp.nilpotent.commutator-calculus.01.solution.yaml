@@ -1,0 +1,36 @@
+id: x.grp.nilpotent.commutator-calculus.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $(1\,4\,2)$, $(1\,3\,4)$, $(1\,2\,3)$, with product $e$. (b) Each is the identity matrix.
+
+  (a) As in the first example, $[\sigma, \tau] = \sigma^{-1}\sigma^\tau$, and $\sigma^\tau$ is found by replacing each entry $i$ of $\sigma$ by $\tau^{-1}(i)$. Note $z^{-1} = (1\,4\,3\,2)$.
+
+  *First.* $[x, y^{-1}] = [x, y] = (1\,2)\,(1\,2)^y = (1\,2)(1\,3) = (1\,3\,2)$. Then $(1\,3\,2)^z = (4\,2\,1) = (1\,4\,2)$, so $[(1\,3\,2), z] = (1\,2\,3)(1\,4\,2) = (1\,4\,3)$. Conjugating by $y = (2\,3)$ swaps the entries $2$ and $3$: the first element is $(1\,4\,2)$.
+
+  *Second.* $(2\,3)^{z^{-1}}$ is found by replacing $i$ by $z(i)$, giving $(3\,4)$; so $[y, z^{-1}] = (2\,3)(3\,4) = (2\,3\,4)$. Then $(2\,3\,4)^x = (1\,3\,4)$ and $[(2\,3\,4), x] = (2\,4\,3)(1\,3\,4) = (1\,2\,4)$. Conjugating by $z$ replaces $i$ by $z^{-1}(i)$: the second element is $(4\,1\,3) = (1\,3\,4)$.
+
+  *Third.* $z^x = (2\,1\,3\,4) = (1\,3\,4\,2)$, so $[z, x^{-1}] = [z, x] = (1\,4\,3\,2)(1\,3\,4\,2) = (1\,2\,4)$. Then $(1\,2\,4)^y = (1\,3\,4)$ and $[(1\,2\,4), y] = (1\,4\,2)(1\,3\,4) = (1\,3\,2)$. Conjugating by $x$ swaps $1$ and $2$: the third element is $(2\,3\,1) = (1\,2\,3)$.
+
+  *Product.* $(1\,4\,2)(1\,3\,4) = (1\,3\,2)$ and $(1\,3\,2)(1\,2\,3) = e$, in agreement with [[grp.nilpotent.hall-witt]].
+
+  (b) A commutator of two upper unitriangular $3 \times 3$ matrices has the form $1 + t e_{13}$ (their entries on the first superdiagonal add under multiplication, so a commutator has zeros there), and $1 + t e_{13}$ commutes with every upper unitriangular matrix. So $[x, y^{-1}]$ is central and $[x, y^{-1}, z] = e$, and likewise for the other two. In a group in which every commutator is central the identity holds because each factor is $e$ on its own.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 596
+  last: 623
+solves: x.grp.nilpotent.commutator-calculus.01
+techniques: []
+references:
+- grp.nilpotent.eg-hall-witt-in-s4
+- grp.nilpotent.hall-witt
+- grp.zoo.heisenberg-p
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - None from the registry. The three elements are computed from their definitions.
+  related_uses:
+  - The same computation with three transpositions is [[grp.nilpotent.eg-hall-witt-in-s4]]. The group
+    in (b) is the integer form of [[grp.zoo.heisenberg-p]]; identities that hold factor by factor in class
+    $2$ are the subject of the technique [[tech.compute-with-central-commutators]].

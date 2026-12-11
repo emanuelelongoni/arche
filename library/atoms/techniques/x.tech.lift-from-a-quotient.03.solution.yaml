@@ -1,0 +1,31 @@
+id: x.tech.lift-from-a-quotient.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 4 needs a subgroup $L$ between $H$ and $K$ with $L/H$ of order $d$; step 2 provides a quotient group in which a subgroup of order $d$ is wanted. A subgroup of the quotient, brought back to $K$, is the missing step.
+
+  **The missing step.** By the converse of Lagrange's theorem for finite abelian groups ([[grp.abelian.converse-of-lagrange]]), $K/H$ has a subgroup $\overline{L}$ of order $d$. Let $L$ be its preimage under the projection $K \to K/H$, the union of the cosets of $H$ that are elements of $\overline{L}$. By the correspondence theorem, applied to $K$ and its normal subgroup $H$ ([[grp.homs.correspondence]]), $L$ is a subgroup of $K$ that contains $H$, and $L/H = \overline{L}$.
+
+  For example, in $G = C_4 \times C_6$, with $H = \langle (2, 0) \rangle$ of order $2$ and $K = G$ of order $24$, the divisor $d = 4$ gives $L$ of order $8$, such as $\langle (1, 0), (0, 3) \rangle$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 255
+  last: 277
+solves: x.tech.lift-from-a-quotient.03
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
+- grp.abelian.intermediate-subgroups
+- grp.homs.correspondence
+- tech.lift-from-a-quotient
+- x.grp.abelian.converse-of-lagrange.08
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.abelian.intermediate-subgroups]], which is this statement; [[grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back]];
+    [[x.grp.abelian.converse-of-lagrange.08]].'

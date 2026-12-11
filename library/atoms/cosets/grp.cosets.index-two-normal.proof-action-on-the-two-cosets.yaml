@@ -1,0 +1,34 @@
+id: grp.cosets.index-two-normal.proof-action-on-the-two-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof C of part 2: $H$ is the kernel of an action on two points.**
+
+  *Idea.* $G$ permutes its two left cosets of $H$. An element of $H$ fixes the coset $H$, and a permutation of two points that fixes one fixes both; so $H$ is exactly the set of elements that move neither coset, the kernel of an action, and kernels are normal.
+
+  Let $X = \lbrace H, G \setminus H \rbrace$ be the set of left cosets of $H$ (two sets, by the first paragraph of Proof A). $G$ acts on $X$ by $x \cdot (yH) = (xy)H$ ([[grp.actions.coset-action]]). Let $N$ be the kernel of this action, the set of $x \in G$ with $x \cdot C = C$ for both cosets $C$; it is a normal subgroup of $G$ ([[grp.actions.kernel-of-action]]).
+
+  *$N \subseteq H$.* If $x \in N$ then $x \cdot H = xH = H$, so $x = xe \in H$.
+
+  *$H \subseteq N$.* Let $h \in H$. Then $h \cdot H = hH = H$, so $h$ fixes the point $H$ of $X$. The map $C \mapsto h \cdot C$ is a permutation of $X$, and $X$ has only one other point, $G \setminus H$; a permutation of a two-point set that fixes one point must fix the other too. So $h$ fixes both points and $h \in N$.
+
+  So $H = N$, which is normal. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 234
+  last: 251
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
+- atom: grp.actions.kernel-of-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
+legacy_target: grp.cosets.index-two-normal
+references:
+- grp.actions.coset-action
+- grp.actions.kernel-of-action
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
+  packaging:
+  - 'Direct: two inclusions.'

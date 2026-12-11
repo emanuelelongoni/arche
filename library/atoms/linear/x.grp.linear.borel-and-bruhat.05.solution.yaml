@@ -1,0 +1,39 @@
+id: x.grp.linear.borel-and-bruhat.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  By statement 1 of [[grp.linear.bruhat-cell-size]], the entry in place $(k, l)$, $k < l$, must vanish exactly when $w^{-1}(k) > w^{-1}(l)$, that is, when the value $k$ stands to the right of the value $l$ in the list $w(1)w(2)w(3)$.
+
+  | $w$ | places that must be $0$ | order over $\mathbb{F}_q$ |
+  |---|---|---|
+  | $123$ | none | $(q-1)^3 q^3$ |
+  | $213$ | $(1,2)$ | $(q-1)^3 q^2$ |
+  | $132$ | $(2,3)$ | $(q-1)^3 q^2$ |
+  | $231$ | $(1,2)$, $(1,3)$ | $(q-1)^3 q$ |
+  | $312$ | $(1,3)$, $(2,3)$ | $(q-1)^3 q$ |
+  | $321$ | $(1,2)$, $(1,3)$, $(2,3)$ | $(q-1)^3$ |
+
+  For instance in $231$ the value $1$ stands to the right of $2$ and of $3$, and $2$ stands to the left of $3$. In each row the number of forced zeros is $\ell(w)$ and the order is $(q-1)^3 q^{3 - \ell(w)}$. For $w = 321$ the group is $T$.
+
+  $B$ is the stabiliser of $\mathcal{V}$ and $P_wBP_w^{-1}$ is the stabiliser of $P_w \cdot \mathcal{V}$ ([[grp.linear.flag-action]]), so $B \cap P_wBP_w^{-1}$ is the set of matrices fixing both flags, the standard one and the one spanned by $e_{w(1)}, e_{w(2)}, e_{w(3)}$ in this order. For $w = 321$ these are the flags of the basis read forwards and backwards, and a matrix fixing both fixes each $V_k \cap P_{w_0}V_{4-k} = \langle e_k \rangle$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 918
+  last: 944
+solves: x.grp.linear.borel-and-bruhat.05
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]]: the intersection is recognised as the stabiliser of two flags.'
+references:
+- grp.linear.bruhat-cell-size
+- grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate
+- grp.linear.flag-action
+- grp.linear.stabilisers-on-the-line
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]]: the intersection is recognised as the stabiliser of two flags.'
+  related_uses:
+  - '[[grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate]]; the stabiliser of two points
+    of the projective line in [[grp.linear.stabilisers-on-the-line]] is the case $n = 2$, $w = 21$.'

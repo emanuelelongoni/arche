@@ -1,0 +1,43 @@
+id: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the Bruhat decomposition, first half (every matrix lies in some $BP_wB$): reduce by the operations that $B$ allows.**
+
+  *Idea.* Multiplying on the left by elements of $B$ adds multiples of lower rows to higher rows; multiplying on the right adds multiples of earlier columns to later columns. Row swaps are not allowed. So in each column take as pivot the lowest non-zero entry, clear everything above it and everything to its right, and go on to the next column. The pivots end up in the pattern of a permutation matrix.
+
+  Let $g \in GL_n(F)$. The following procedure treats the columns $j = 1, \dots, n$ in order, changing a matrix $m$ that starts as $g$. Before step $j$ the matrix $m$ has this property, called $(\ast_j)$: there are distinct rows $w(1), \dots, w(j-1)$ such that, for each $k < j$, the entry of $m$ in place $(w(k), k)$ is non-zero and is the only non-zero entry both of column $k$ and of row $w(k)$. Property $(\ast_1)$ says nothing, so it holds at the start.
+
+  *Step $j$.* Column $j$ of $m$ is not zero, since $m$ is invertible. By $(\ast_j)$ its entries in rows $w(1), \dots, w(j-1)$ are zero. Let $w(j)$ be the largest row index $i$ with $m_{ij} \ne 0$; so $w(j) \notin \lbrace w(1), \dots, w(j-1) \rbrace$.
+
+  (a) For each $i < w(j)$ with $m_{ij} \ne 0$, multiply $m$ on the left by $E_{i\,w(j)}(-m_{ij}/m_{w(j)j})$: this adds a multiple of row $w(j)$ to row $i$ and makes the entry in place $(i, j)$ zero. Row $w(j)$ has zeros in columns $1, \dots, j-1$, because the only non-zero entry of column $k < j$ is in row $w(k) \ne w(j)$. So the operation changes nothing in columns $1, \dots, j - 1$. The rows $i$ that are changed are not among $w(1), \dots, w(j-1)$, because those rows have a zero in column $j$. After (a), the entry in place $(w(j), j)$ is the only non-zero entry of column $j$.
+
+  (b) For each $l > j$ with $m_{w(j)l} \ne 0$, multiply $m$ on the right by $E_{jl}(-m_{w(j)l}/m_{w(j)j})$: this adds a multiple of column $j$ to column $l$. Column $j$ is zero outside row $w(j)$, so only the entry in place $(w(j), l)$ changes, and it becomes zero. After (b), row $w(j)$ has its only non-zero entry in column $j$, and nothing else has changed. So $(\ast_{j+1})$ holds.
+
+  After step $n$ the matrix $m$ has exactly one non-zero entry $d_j$ in each column $j$, in row $w(j)$, and $w$ is a permutation of $\lbrace 1, \dots, n \rbrace$. As in the proof of [[grp.linear.monomial-group]], $m = P_w d$ with $d = \mathrm{diag}(d_1, \dots, d_n)$.
+
+  Every matrix used in (a) is $E_{ik}(c)$ with $i < k$, and so is every matrix used in (b); all lie in $U$. So $m = u_1 g u_2$ with $u_1, u_2 \in U$, and
+
+  $$g = u_1^{-1}\,P_w\,(d\,u_2^{-1}) \in B P_w B. \qquad \blacksquare$$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 425
+  last: 446
+cited_uses:
+- atom: grp.linear.monomial-group
+  citation: '[[grp.linear.transvection]] (the effect of $E_{ab}(c)$ on rows and columns), [[grp.linear.monomial-group]]
+    (a monomial matrix is $P_w d$).'
+- atom: grp.linear.transvection
+  citation: '[[grp.linear.transvection]] (the effect of $E_{ab}(c)$ on rows and columns), [[grp.linear.monomial-group]]
+    (a monomial matrix is $P_w d$).'
+legacy_target: grp.linear.bruhat
+references:
+- grp.linear.monomial-group
+- grp.linear.transvection
+annotations:
+  uses_note:
+  - '[[grp.linear.transvection]] (the effect of $E_{ab}(c)$ on rows and columns), [[grp.linear.monomial-group]]
+    (a monomial matrix is $P_w d$).'
+  packaging:
+  - An algorithm with an invariant; induction on the column index.

@@ -1,0 +1,39 @@
+id: x.grp.cosets.index-two.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $g \in G$ and $q \in Q$. Then
+
+  $$(gq)^2 \, q^{-1} \, (g^{-1})^2 = g q g q \, q^{-1} \, g^{-1} g^{-1} = g q g g^{-1} g^{-1} = g q g^{-1} .$$
+
+  The three factors on the left lie in $Q$: $(gq)^2$ and $(g^{-1})^2$ are squares, and $q^{-1} \in Q$. So $g q g^{-1} \in Q$, which is condition 2 of [[grp.cosets.normal-subgroup]].
+
+  (b) A subgroup $H$ of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), so it is normal by (a). This is not circular if the theorem on squares is proved by Proof C ([[grp.cosets.index-two-contains-squares.proof-powers-land]]), which uses only [[grp.cosets.power-lands-in-finite-index]], or by Proof A, which uses the parity rule; neither uses normality. Proof B of that theorem uses the quotient $G/H$, which needs normality, and could not be used here.
+
+  (c) No. In $C_3 = \lbrace e, c, c^2 \rbrace$ the trivial subgroup is normal, but $c = (c^2)^2$ is a square and is not in it. A normal subgroup $N$ contains every square exactly when every element of $G/N$ squares to the identity, since $(gN)^2 = g^2 N$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 680
+  last: 703
+solves: x.grp.cosets.index-two.10
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], in (c): the converse of (a) is tested on the smallest group
+    where it could fail and refuted.'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-contains-squares.proof-powers-land
+- grp.cosets.normal-subgroup
+- grp.cosets.power-lands-in-finite-index
+- grp.cosets.quotient-inherits
+- tech.ask-for-the-converse
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], in (c): the converse of (a) is tested on the smallest group where
+    it could fail and refuted.'
+  related_uses:
+  - The identity in (a) is a relative of the one in Proof C of the theorem on squares, $a^2 (a^{-1} b)^2
+    b^{-2} = a b a^{-1} b^{-1}$. A subgroup containing every square is the starting point of Exercise
+    20, and the same kind of rewriting proves [[grp.cosets.quotient-inherits]] (a quotient is abelian
+    when the subgroup contains every $a b a^{-1} b^{-1}$).

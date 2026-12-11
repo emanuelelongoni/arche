@@ -1,0 +1,46 @@
+id: grp.zoo.q8-generators.proof-normal-form-from-the-relations
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the generators theorem.**
+
+  *Idea.* Two elements of order $4$ that are not $\pm$ each other already give $-I$ and their product, and so all eight elements. For the presentation, the relations let every word be pushed into the shape $a^m b^n$; there are at most eight such shapes, and the matrices show that all eight are different.
+
+  *Item 1.* $\langle A, B \rangle$ contains $A$, $B$, $AB = C$ and $A^2 = -I$, so it contains the negatives $-A = (-I)A$, $-B$, $-C$ and $I$: all eight elements. In the same way $\langle B, C \rangle \ni BC = A$ and $\langle A, C \rangle \ni CA = B$, and each contains $-I$ as a square. For the general form: $\langle x \rangle$ has order $4$; $\langle x, y \rangle$ contains $\langle x \rangle$ and also $y \notin \langle x \rangle$, so its order is greater than $4$. By Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $8$, so it is $8$, and $\langle x, y \rangle = Q_8$.
+
+  *Item 2.* By the table, $(-I)^2 = I$ and every $\pm X$ with $X \in \lbrace A, B, C \rbrace$ squares to $-I \ne I$ and has fourth power $I$. So the orders are as stated, a cyclic subgroup has at most $4$ elements, and no single element generates. With item 1 this shows each listed pair is a minimal generating set.
+
+  *Item 3.* Let $G$ be the group presented by generators $a, b$ and relations $a^4 = e$, $a^2 = b^2$, $bab^{-1} = a^{-1}$ ([[grp.free.presentation]]).
+
+  *Step 1: $G$ has at most $8$ elements.* From the relations, $b^4 = (b^2)^2 = (a^2)^2 = a^4 = e$, so $a^{-1} = a^3$ and $b^{-1} = b^3$; hence every element of $G$ is a product of copies of $a$ and $b$, with no inverses needed. From $bab^{-1} = a^{-1}$ we get $ba = a^{-1} b$. Let $S$ be the set of the eight words $a^m b^n$ with $0 \le m < 4$ and $0 \le n < 2$. $S$ contains $e = a^0 b^0$. Multiplying an element of $S$ on the right by a generator stays in $S$:
+
+  - $a^m b^0 \cdot a = a^{m+1}$, and $a^m b \cdot a = a^m (ba) = a^m a^{-1} b = a^{m-1} b$;
+  - $a^m b^0 \cdot b = a^m b$, and $a^m b \cdot b = a^m b^2 = a^m a^2 = a^{m+2}$;
+
+  with exponents of $a$ read modulo $4$, as $a^4 = e$ allows. By induction on the length of a product of generators, every such product lies in $S$, so $G = S$ and $|G| \le 8$.
+
+  *Step 2: a homomorphism onto $Q_8$.* The matrices satisfy the relations: $A^4 = (-I)^2 = I$, $A^2 = -I = B^2$, and $BAB^{-1} = BA(-B) = -(BA)B = CB = -A = A^{-1}$, using item 2 of [[grp.zoo.q8-multiplication]]. So there is a homomorphism $\theta \colon G \to Q_8$ with $\theta(a) = A$ and $\theta(b) = B$ ([[grp.free.presentation]]). Its image is a subgroup containing $A$ and $B$, which is $Q_8$ by item 1.
+
+  *Step 3.* $\theta$ maps $G$, of at most $8$ elements, onto $Q_8$, of $8$ elements. So $|G| = 8$ and $\theta$ is a bijection, an isomorphism. The eight words of $S$ are then distinct, since $|S| \ge |G| = 8$ and $S$ has at most eight words. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 228
+  last: 252
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
+- atom: grp.free.presentation
+  citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
+- atom: grp.zoo.q8-multiplication
+  citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
+legacy_target: grp.zoo.q8-generators
+references:
+- grp.cosets.lagrange
+- grp.free.presentation
+- grp.zoo.q8-multiplication
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
+  packaging:
+  - Direct. Step 1 is an induction on word length; Step 3 compares sizes.

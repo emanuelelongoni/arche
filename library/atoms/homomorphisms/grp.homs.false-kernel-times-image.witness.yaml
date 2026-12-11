@@ -1,0 +1,14 @@
+id: grp.homs.false-kernel-times-image.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = C_4 = \langle a \rangle$ and $f : C_4 \to C_4$, $f(x) = x^2$, a homomorphism because $C_4$ is abelian. Then $\ker f = \lbrace e, a^2 \rbrace$ and $\operatorname{im} f = \lbrace e, a^2 \rbrace$, both of order $2$, and $C_2 \times C_2$ has no element of order $4$, so it is not isomorphic to $C_4$. This is the smallest witness: a group of order $1$, $2$ or $3$ has only itself and the trivial subgroup as possible kernels, and then the statement holds; and for $V_4$, the other group of order $4$, it holds for every homomorphism (checked by the script). A witness of another kind is the sign on $S_3$: kernel $A_3 \cong C_3$, image of order $2$, and $C_3 \times C_2$ is abelian while $S_3$ is not.
+
+  *Where the argument fails.* The equality of orders is an equality of numbers and gives no map. The natural way to obtain such an isomorphism would be to make $G$ the internal direct product of $\ker f$ and a subgroup, and for that one needs a subgroup of $G$ that the homomorphism maps isomorphically onto the image and whose elements commute with the kernel. This describes where the natural argument breaks, not a test for the isomorphism: it does not exclude an isomorphism found some other way. For the two witnesses the invariants above settle the matter. In $C_4$ there is no such subgroup at all, since the only subgroup of order $2$ is the kernel itself; in $S_3$ there is one that maps isomorphically onto the image, $\langle (1\,2) \rangle$, but it does not commute with the kernel. Exercise 15 says what can be salvaged. For vector spaces a subspace complementary to the kernel always exists, which is why the linear statement is true.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 507
+  last: 515
+refutes: grp.homs.false-kernel-times-image
+references: []

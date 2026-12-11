@@ -1,0 +1,19 @@
+id: grp.order.finite-lattice-is-complete
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (finite lattices are complete).**
+
+  1. In a poset in which every two elements have an infimum, every non-empty finite subset $\lbrace x_1, \dots, x_n \rbrace$ has an infimum, namely $(\cdots((x_1 \wedge x_2) \wedge x_3) \cdots) \wedge x_n$. Dually for suprema.
+  2. A finite poset that has a greatest element, and in which every two elements have an infimum, is a complete lattice. Dually, a finite poset with a least element in which every two elements have a supremum is a complete lattice.
+  3. A non-empty finite lattice is a complete lattice. In particular it has a least and a greatest element.
+
+  Each hypothesis is needed: without finiteness see [[grp.order.false-bounded-lattice-is-complete]], and without the greatest element in statement 2 see [[grp.order.false-meets-suffice]].
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 196
+  last: 204
+references:
+- grp.order.false-bounded-lattice-is-complete
+- grp.order.false-meets-suffice

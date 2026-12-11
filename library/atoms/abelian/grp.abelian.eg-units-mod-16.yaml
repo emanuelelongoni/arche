@@ -1,0 +1,25 @@
+id: grp.abelian.eg-units-mod-16
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the units modulo $16$, with each proof run on them).** Let $A = (\mathbb{Z}/16)^\times = \lbrace 1, 3, 5, 7, 9, 11, 13, 15 \rbrace$ ([[grp.zoo.units-mod-n]]), a group of order $8$ under multiplication modulo $16$. The orders of its elements are: $1$ for $1$; $4$ for $3, 5, 11, 13$; $2$ for $7, 9, 15$. So the largest order is $4$, and $A$ is not cyclic, as it has no element of order $8$. Take $u = 3$, with $\langle 3 \rangle = \lbrace 1, 3, 9, 11 \rbrace$.
+
+  *Proof A.* The quotient $A / \langle 3 \rangle$ has two cosets, $\langle 3 \rangle$ and $5 \langle 3 \rangle = \lbrace 5, 15, 13, 7 \rbrace$ (the products $5 \cdot 1, 5 \cdot 3, 5 \cdot 9, 5 \cdot 11$ reduced modulo $16$). The second has order $2$ in the quotient. Part 2 of the lemma promises an element of order $2$ in it, and there are two, $7$ and $15$; the construction of part 2 finds one from the representative $5$: $5^2 = 25 \equiv 9 = 3^2$, so $c = 3$, and $5 \cdot 3^{-1} = 5 \cdot 11 = 55 \equiv 7$. Either lift gives a complement: $A = \langle 3 \rangle \times \langle 7 \rangle = \langle 3 \rangle \times \langle 15 \rangle$.
+
+  *Proof B.* The subgroups meeting $\langle 3 \rangle$ only in $1$ are $\lbrace 1 \rbrace$, $\langle 7 \rangle$ and $\langle 15 \rangle$: the third subgroup of order $2$, $\langle 9 \rangle$, lies inside $\langle 3 \rangle$, and each of the three subgroups of order $4$ contains $9$. The two maximal ones, $\langle 7 \rangle$ and $\langle 15 \rangle$, are both complements, as Proof B says they must be.
+
+  *Proof C.* Start with $H = \langle 3 \rangle$ and $f$ the identity, and take $x = 5 \notin H$. The least $m \ge 1$ with $5^m \in H$ is $m = 2$, with $h = 5^2 = 9$. Step 2 asks for $w \in \langle 3 \rangle$ with $w^2 = f(9) = 9$, and there are two: $w = 3$ and $w = 11$. Since $H \langle 5 \rangle = A$, every element is $3^i 5^j$, and the extension is $F(3^i 5^j) = 3^i w^j$.
+
+  - With $w = 3$: $F(3^i 5^j) = 3^{i+j}$. Since $7 = 3^3 \cdot 5$, $F(7) = 3^4 = 1$, and the kernel is $\lbrace 1, 7 \rbrace$.
+  - With $w = 11$: since $15 = 3 \cdot 5$, $F(15) = 3 \cdot 11 = 33 \equiv 1$, and the kernel is $\lbrace 1, 15 \rbrace$.
+
+  The two choices of a root give the two complements.
+
+  The element $5$ also has the largest order; $\langle 5 \rangle = \lbrace 1, 5, 9, 13 \rbrace$, and its complements are again $\langle 7 \rangle$ and $\langle 15 \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 371
+  last: 386
+references:
+- grp.zoo.units-mod-n

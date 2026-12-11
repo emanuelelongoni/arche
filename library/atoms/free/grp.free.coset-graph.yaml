@@ -1,0 +1,22 @@
+id: grp.free.coset-graph
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition and proposition (the coset graph).** Let $H \le F = F(X)$. The *coset graph* $\Gamma_H$ is the based $X$-graph whose vertices are the right cosets $Hg$, with one edge $Hg \xrightarrow{x} Hgx$ for each coset $Hg$ and each $x \in X$, and with base vertex the coset $H$.
+
+  1. $\Gamma_H$ is folded, complete and connected, and $(Hg) \cdot w = Hgw$ for every word $w$.
+  2. The closed walks at the vertex $Hg$ read exactly the words whose value lies in $g^{-1}Hg$: so $L(\Gamma_H, Hg) = g^{-1}Hg$, and in particular $L(\Gamma_H, H) = H$. *The subgroup $H$ is the set of labels of the closed walks at the vertex $H$.*
+  3. The number of vertices is the index $[F : H]$ ([[grp.cosets.index]], for right cosets). If $X$ has $n$ elements and $[F : H] = k$ is finite, $\Gamma_H$ has $k$ vertices and $kn$ edges.
+
+  This is the graph drawn for any group in [[grp.free.schreier-lemma.proof-cycles-in-the-coset-graph]]. If $H$ is normal, $\Gamma_H$ is the Cayley graph of $F/H$ for the images of $X$ ([[grp.free.cayley-graph]]), with an edge kept for each letter even when two letters have the same image. Which based graphs are coset graphs is answered by [[grp.free.folded-graph-embeds]], and the part of $\Gamma_H$ that matters when $H$ is finitely generated is the core, [[grp.free.core-graph]].
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 197
+  last: 205
+references:
+- grp.cosets.index
+- grp.free.cayley-graph
+- grp.free.core-graph
+- grp.free.folded-graph-embeds
+- grp.free.schreier-lemma.proof-cycles-in-the-coset-graph

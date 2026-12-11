@@ -1,0 +1,32 @@
+id: x.tech.split-with-a-section.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A section would have to send each element of order $2$ of $SL_2(\mathbb{F}_2)$ to an element of order $2$ of $SL_2(\mathbb{Z})$ outside the kernel. So find the elements of order $2$ of $SL_2(\mathbb{Z})$ first; if they all lie in the kernel, nothing more is needed.
+
+  **Answer.** False.
+
+  *Onto.* $E = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $E' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ are in $SL_2(\mathbb{Z})$. Modulo $2$ they have order $2$ and their product $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ (entries mod $2$) has order $3$, so they generate a subgroup of order divisible by $6$ of $SL_2(\mathbb{F}_2)$, which has order $6$.
+
+  *Elements of order $2$ in $SL_2(\mathbb{Z})$.* Let $M^2 = I$ with $\det M = 1$ and trace $t$. By the Cayley–Hamilton theorem $M^2 - tM + I = 0$, so $tM = 2I$. Then $t \ne 0$, $M = (2/t) I$ is scalar, and $\det M = (2/t)^2 = 1$ gives $M = \pm I$. So $-I$ is the only element of order $2$, and it reduces to $I$.
+
+  *No section.* $W = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ lies in $SL_2(\mathbb{F}_2)$ (its determinant is $-1 = 1$ in $\mathbb{F}_2$) and has order $2$. A homomorphic section $s$ would give $s(W)^2 = s(W^2) = I$ with $s(W) \ne I$, so $s(W) = -I$, which reduces to $I \ne W$.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 347
+  last: 368
+solves: x.tech.split-with-a-section.07
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.linear.false-kernel-modulo-two-torsion-free
+- grp.linear.finite-subgroups-of-gl2-z
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - Exercise 14, where the same question for $GL_2(\mathbb{Z})$ has the other answer; [[grp.linear.false-kernel-modulo-two-torsion-free]],
+    since $-I$ lies in the kernel; [[grp.linear.finite-subgroups-of-gl2-z]].

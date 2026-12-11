@@ -1,0 +1,22 @@
+id: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: the minimal normal subgroups of $S_4$ and $A_4$, and the action on $V_4$.**
+
+  *$A_4$.* Let $N$ be a normal subgroup of $A_4$. The three non-identity elements $u, v, w$ of $V_4$ are conjugate in $A_4$: conjugation by $(1\,2\,3)$ relabels the points by $1 \mapsto 2 \mapsto 3 \mapsto 1$, $4 \mapsto 4$, and so sends $u = (1\,2)(3\,4)$ to $(2\,3)(1\,4) = w$, $w = (1\,4)(2\,3)$ to $(2\,4)(3\,1) = v$, and $v = (1\,3)(2\,4)$ to $(2\,1)(3\,4) = u$. So $N \cap V_4$, a normal subgroup of $A_4$ inside $V_4$, is $1$ or $V_4$.
+
+  If $N$ contains an element of order $3$, it is a $3$-cycle, say fixing the point $i$; conjugating it by the elements of $V_4$ gives $3$-cycles fixing $v(i)$ for each $v \in V_4$, and $V_4$ moves $i$ to all four points. So $N$ contains at least four $3$-cycles and $e$, $|N| \ge 5$, and $|N|$ divides $12$; $|N|$ is $6$ or $12$. $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so $N = A_4$. If $N$ contains no element of order $3$, then its elements other than $e$ have order $2$ (the elements of $A_4$ have orders $1, 2, 3$), and the elements of order $2$ of $A_4$ are $u, v, w$; so $N \le V_4$, and $N$ is $1$ or $V_4$. So the normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, and $V_4$ is the only minimal normal subgroup.
+
+  *$S_4$.* Let $N \trianglelefteq S_4$. Then $N \cap A_4$ is normal in $A_4$, so it is $1$, $V_4$ or $A_4$, and $[N : N \cap A_4] \le 2$, since $N/(N \cap A_4) \cong NA_4/A_4$ lies in $S_4/A_4$. If $N \cap A_4 = 1$, then $|N| \le 2$; a normal subgroup of order $2$ is central, because its non-identity element is fixed by every conjugation, and $Z(S_4) = 1$; so $N = 1$. If $N \cap A_4 = V_4$, then $N = V_4$ or $|N| = 8$; a normal subgroup of order $8$ would be a normal Sylow $2$-subgroup, hence the only one, but $S_4$ has three Sylow $2$-subgroups ([[grp.solvable.eg-maximal-subgroups-of-s4]]). If $N \cap A_4 = A_4$, then $N$ is $A_4$ or $S_4$. So the normal subgroups of $S_4$ are $1$, $V_4$, $A_4$ and $S_4$, and $V_4$ is again the only minimal normal subgroup.
+
+  *The action.* $C_{S_4}(V_4)$ is a normal subgroup containing $V_4$ (it is the kernel of the conjugation action on $V_4$), so it is $V_4$, $A_4$ or $S_4$; it is not $A_4$, since $(1\,2\,3)$ does not commute with $u$. So $C_{S_4}(V_4) = V_4$, and $S_4/V_4$, of order $6$, acts faithfully on the plane $V_4$ over $\mathbb{F}_2$ ([[grp.solvable.minimal-normal-irreducible-action]]). It is a subgroup of order $6$ of $GL_2(\mathbb{F}_2)$, which has order $(4-1)(4-2) = 6$, so it is all of $GL_2(\mathbb{F}_2)$: every permutation of the three non-zero vectors $u, v, w$ occurs. For $A_4$ the image is the subgroup of order $3$ of $GL_2(\mathbb{F}_2)$, permuting $u, v, w$ cyclically; it fixes no line, since each line contains exactly one of $u, v, w$, and the action is still irreducible.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 341
+  last: 351
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.eg-maximal-subgroups-of-s4
+- grp.solvable.minimal-normal-irreducible-action

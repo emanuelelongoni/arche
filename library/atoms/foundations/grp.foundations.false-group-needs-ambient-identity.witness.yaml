@@ -1,0 +1,22 @@
+id: grp.foundations.false-group-needs-ambient-identity.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The residues $2, 4, 6, 8$ modulo $10$. Their products are
+
+  $$2 \cdot 2 = 4, \quad 2 \cdot 4 = 8, \quad 2 \cdot 6 = 2, \quad 2 \cdot 8 = 6, \quad 4 \cdot 4 = 6, \quad 4 \cdot 6 = 4, \quad 4 \cdot 8 = 2, \quad 6 \cdot 6 = 6, \quad 6 \cdot 8 = 8, \quad 8 \cdot 8 = 4 ,$$
+
+  all modulo $10$. So the set is closed; multiplication of residues is associative and commutative; $6$ is neutral, since $6x \equiv x$ for each of the four; and $2 \cdot 8 \equiv 4 \cdot 4 \equiv 6 \cdot 6 \equiv 6$ gives each element an inverse. It is a group with identity $6$, and in fact the powers $2, 4, 8, 6$ of $2$ run through all four elements. It does not contain $1$.
+
+  A second witness among matrices: the real $2 \times 2$ matrices $A_t$ with all four entries equal to $t \ne 0$. Then $A_s A_t = A_{2st}$, the matrix $A_{1/2}$ is neutral, and $A_t$ has inverse $A_{1/(4t)}$ in this set. It is a group under matrix multiplication, inside the monoid of all real $2 \times 2$ matrices, and does not contain the identity matrix; its identity $A_{1/2}$ is not invertible as a matrix.
+
+  *Where the argument fails.* The proof of [[grp.foundations.subgroup-identity]] cancels $f$ from $ff = fe$, which needs $f$ to have an inverse in the surrounding structure. Here $6 \cdot 6 \equiv 6 \cdot 1$ but $6 \not\equiv 1$: $6$ is not a unit modulo $10$, and $A_{1/2}$ has determinant $0$. The groups inside a monoid $M$ that do contain its identity are exactly the subgroups of its group of units ([[grp.foundations.units-of-a-monoid]]): each element of such a group has an inverse there, which is a two-sided inverse in $M$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 485
+  last: 499
+refutes: grp.foundations.false-group-needs-ambient-identity
+references:
+- grp.foundations.subgroup-identity
+- grp.foundations.units-of-a-monoid

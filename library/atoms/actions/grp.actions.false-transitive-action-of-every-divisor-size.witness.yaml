@@ -1,0 +1,16 @@
+id: grp.actions.false-transitive-action-of-every-divisor-size.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $A_4$, of order $12$, and $d = 2$. A transitive action on $2$ points would be isomorphic to $A_4/L$ with $[A_4 : L] = 2$ ([[grp.actions.transitive-is-coset-action]]), so $|L| = 6$; but $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  *Where the argument fails.* "Orbit sizes divide $|G|$" is the converse direction. A transitive action on $d$ points is the same as a subgroup of index $d$, up to conjugacy, so the statement is the false converse of Lagrange's theorem in disguise.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 569
+  last: 577
+refutes: grp.actions.false-transitive-action-of-every-divisor-size
+references:
+- grp.actions.transitive-is-coset-action
+- grp.permutations.a4-no-subgroup-of-order-6

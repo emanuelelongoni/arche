@@ -1,0 +1,32 @@
+id: grp.free.confluence-lemma.proof-induction-along-rewriting
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the confluence lemma.**
+
+  *Idea.* Induction along the rewriting relation: assume the claim for everything $w$ rewrites to in one step. Two irreducible forms of $w$ start with two first steps; local confluence joins the two first results, and the hypothesis, applied to each of them, glues the pieces together.
+
+  *Existence.* Let $w \in W$. If $w$ is irreducible, it is an irreducible form of itself. Otherwise choose $w_1$ with $w \to w_1$; if $w_1$ is not irreducible, choose $w_2$ with $w_1 \to w_2$; and so on. If this never stopped it would give an infinite chain, which termination forbids. So it stops at an irreducible $t$ with $w \to^\ast t$.
+
+  *An induction principle.* Call $w$ *good* if it has at most one irreducible form. Suppose we show: (H) every $w$ whose one-step rewrites are all good is good. Then every element is good. For if some element were not good, then by (H) each element that is not good rewrites in one step to an element that is not good; starting from one and repeatedly taking such a step would give an infinite chain, which termination forbids.
+
+  *Proof of (H).* Let every one-step rewrite of $w$ be good, and let $t_1, t_2$ be irreducible forms of $w$. If $w$ is irreducible, the only chain starting at $w$ is the one of length $0$, so $t_1 = w = t_2$. Otherwise neither $t_i$ equals $w$, so the two chains have first steps: $w \to u_1 \to^\ast t_1$ and $w \to u_2 \to^\ast t_2$. By local confluence there is an $s$ with $u_1 \to^\ast s$ and $u_2 \to^\ast s$, and by existence $s$ has an irreducible form $t$. Now $t_1$ and $t$ are both irreducible forms of $u_1$ (the second through $s$), and $u_1$ is good, so $t_1 = t$. In the same way $t_2$ and $t$ are irreducible forms of the good element $u_2$, so $t_2 = t$. Hence $t_1 = t_2$, and $w$ is good. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 334
+  last: 347
+cited_uses:
+- atom: grp.free.rewriting-system
+  citation: '[[grp.free.rewriting-system]] and nothing else.'
+legacy_target: grp.free.confluence-lemma
+references:
+- grp.free.rewriting-system
+annotations:
+  uses_note:
+  - '[[grp.free.rewriting-system]] and nothing else.'
+  packaging:
+  - Induction along a terminating relation (well-founded induction), justified by producing an infinite
+    chain from a counterexample. When the system has a measure that drops at every step, such as the length
+    of a word, this is an ordinary strong induction on the measure. Exercise 9 puts the lines of the same
+    argument, written as a minimal counterexample, in order.

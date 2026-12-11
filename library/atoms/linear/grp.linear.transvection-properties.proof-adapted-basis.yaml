@@ -1,0 +1,32 @@
+id: grp.linear.transvection-properties.proof-adapted-basis
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the basic properties: look at $g - I$, then choose a basis adapted to it.**
+
+  *Idea.* Everything about $t_{u,f}$ is visible in $N = t_{u,f} - I$, the map $v \mapsto f(v)u$: its image is the line $\langle u \rangle$ and its kernel the hyperplane $\ker f$, and $f(u) = 0$ says the image lies in the kernel. In a basis that starts in $\ker f$ and ends outside it, $t_{u,f}$ is unitriangular.
+
+  *Part 1.* (a) implies (c): if $g = t_{u,f}$ then $Nv = f(v)u$. Since $f \ne 0$ there is $v$ with $f(v) = 1$, so the image of $N$ is the line $\langle u \rangle$ and $N$ has rank $1$; in particular $N \ne 0$ and $g \ne I$. And $N^2 v = f(v) N u = f(v) f(u)\, u = 0$. (c) implies (a): the image of $N$ is a line $\langle u \rangle$ with $u \ne 0$, so for each $v$ there is a unique scalar $f(v)$ with $Nv = f(v)u$. The map $f$ is linear, because $N$ is linear and $u \ne 0$, and it is non-zero, because $N \ne 0$. Then $0 = N^2 v = f(v) f(u)\, u$ for every $v$; taking $v$ with $f(v) \ne 0$ gives $f(u) = 0$. So $g = I + N = t_{u,f}$. (a) implies (b): take $H = \ker f$, a hyperplane because $f \ne 0$. For $h \in H$, $gh = h + f(h)u = h$; for every $v$, $gv - v = f(v)u \in H$ because $f(u) = 0$. (b) implies (c): $N$ vanishes on $H$, and $N \ne 0$, so its kernel is exactly the hyperplane $H$ and, by rank and nullity, $N$ has rank $1$. Its image lies in $H$ by hypothesis, which is its kernel, so $N^2 = 0$. The same argument shows that in (b) the hyperplane is the kernel of $N$, which is $\ker f$ when $g = t_{u,f}$.
+
+  *Part 2.* If $t_{u,f} = t_{u',f'}$, then the maps $v \mapsto f(v)u$ and $v \mapsto f'(v)u'$ are equal, so they have the same image: $\langle u \rangle = \langle u' \rangle$, and $u' = cu$ with $c \in F^\ast$. Then $f(v)u = c f'(v) u$ for every $v$, and since $u \ne 0$, $f = c f'$, that is $f' = c^{-1} f$. Conversely $(cu)(c^{-1} f) = uf$.
+
+  *Part 3.* The kernel of $f$ has dimension $n - 1$ and contains $u \ne 0$. Extend $u$ to a basis $v_1 = u, v_2, \dots, v_{n-1}$ of $\ker f$, and choose $v_n$ with $f(v_n) = 1$ (possible since $f \ne 0$: take any $v$ with $f(v) \ne 0$ and divide it by $f(v)$). Then $v_1, \dots, v_n$ is a basis of $F^n$, since $v_n \notin \ker f$. Now $t_{u,f} v_k = v_k$ for $k < n$ and $t_{u,f} v_n = v_n + v_1$. Let $P$ be the invertible matrix with columns $v_1, \dots, v_n$ ([[grp.linear.regular-action-on-bases]]); comparing columns, $t_{u,f} P = P\, E_{1n}(1)$. So $\det t_{u,f} = \det E_{1n}(1) = 1$, the determinant of a triangular matrix with every diagonal entry $1$.
+
+  *Part 4.* Using $fu = f(u) = 0$, $(I + uf)(I + uf') = I + uf + uf' + u(fu)f' = I + u(f + f')$. With $f' = -f$ this is $I$, so $t_{u,f}^{-1} = t_{u,-f}$, which is a transvection because $-f$ is non-zero and vanishes at $u$. By induction on $k$, $t_{u,f}^{\,k} = I + u(kf)$, where $kf$ is $f$ added to itself $k$ times. This is $I$ exactly when $kf = 0$, that is (as $f \ne 0$) when $k \cdot 1 = 0$ in $F$. In characteristic $p$ this happens first at $k = p$; in characteristic $0$ never. $\blacksquare$
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 193
+  last: 208
+cited_uses:
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]]; rank and nullity; the determinant of a triangular
+    matrix.'
+legacy_target: grp.linear.transvection-properties
+references:
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]]; rank and nullity; the determinant of a triangular matrix.'
+  packaging:
+  - Direct; part 4 by induction on $k$.

@@ -1,0 +1,41 @@
+id: x.grp.solvable.supersolvable-groups.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *$P$ is normal.* Suppose not. Then $N_G(P) \ne G$, so $N_G(P)$ lies in some maximal subgroup $M$ of $G$ ($G$ is finite), of prime index $q$. The number of Sylow $p$-subgroups of $G$ is $n_p(G) = [G : N_G(P)]$, the size of the conjugacy class of $P$, and $n_p(G) \equiv 1 \pmod p$ ([[grp.sylow.counting]]). Inside $M$: $P \le N_G(P) \le M$, and $|P|$ is the full power of $p$ dividing $|G|$, hence dividing $|M|$; so $P$ is a Sylow $p$-subgroup of $M$, with normaliser $N_M(P) = M \cap N_G(P) = N_G(P)$. So $n_p(M) = [M : N_G(P)] \equiv 1 \pmod p$. Now
+
+  $$n_p(G) = [G : N_G(P)] = [G : M] \, [M : N_G(P)] = q \cdot n_p(M),$$
+
+  and reducing modulo $p$ gives $1 \equiv q \cdot 1$, so $q \equiv 1 \pmod p$. A prime $q$ with $q \equiv 1 \pmod p$ is at least $p + 1$, so $q > p$. But $q = [G:M]$ divides $|G|$, against the choice of $p$ as the largest prime dividing $|G|$. So $P$ is normal.
+
+  *$G$ is solvable.* By induction on $|G|$, with the statement: every finite group whose maximal subgroups all have prime index is solvable. The trivial group is solvable. For $G \ne 1$, let $P$ be as above; $P \ne 1$. The maximal subgroups of $G/P$ are the $M/P$ with $M$ maximal in $G$ and $P \le M$, and $[G/P : M/P] = [G:M]$ ([[grp.homs.correspondence]]); so $G/P$ satisfies the hypothesis, and by induction it is solvable. $P$ is a $p$-group, so it is solvable ([[grp.solvable.p-groups-solvable]]). So $G$ is solvable ([[grp.solvable.closure-properties]], part 3).
+
+  The argument shows more. Repeating it in $G/P$, whose maximal subgroups also have prime index, gives normal subgroups of $G$ of orders $p_1^{a_1}$, $p_1^{a_1}p_2^{a_2}$, and so on, for the primes $p_1 > p_2 > \dots$ dividing $|G|$: a Sylow tower as in statement 2 of [[grp.solvable.supersolvable-sylow-tower]]. It is the first step of Huppert's theorem ([[grp.solvable.huppert-converse]]).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 831
+  last: 852
+solves: x.grp.solvable.supersolvable-groups.14
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.induct-on-the-order]].'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.induct-on-the-order]].'
+references:
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.huppert-converse
+- grp.solvable.p-groups-solvable
+- grp.solvable.supersolvable-sylow-tower
+- grp.sylow.counting
+- grp.sylow.normaliser-self-normalising
+- tech.act-by-conjugation-on-subgroups
+- tech.induct-on-the-order
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], [[tech.induct-on-the-order]].'
+  related_uses:
+  - Comparing the Sylow count of $G$ with that of a subgroup containing the normaliser also proves that
+    a subgroup containing $N_G(P)$ is self-normalising ([[grp.sylow.normaliser-self-normalising]]). The
+    induction through a normal Sylow subgroup is Step 2 of Proof B of [[grp.solvable.supersolvable-sylow-tower]].

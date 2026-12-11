@@ -1,0 +1,16 @@
+id: grp.extensions.false-abstract-product-means-split.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $T$ be the direct sum of countably many copies of $\mathbb{Z}/2$ (sequences with finitely many non-zero terms), let $G = \mathbb{Z} \oplus T$ and $N = 2\mathbb{Z} \oplus 0$. Then $N \cong \mathbb{Z}$ and $G/N \cong \mathbb{Z}/2 \oplus T \cong T$, because adding one more copy of $\mathbb{Z}/2$ to a countable direct sum of copies gives a countable direct sum of copies. So $N \times (G/N) \cong \mathbb{Z} \oplus T = G$. Suppose $K$ were a complement of $N$. Then $K \cong G/N \cong T$ by [[grp.extensions.split-iff-complement]], so every element of $K$ has order at most $2$. An element $(a, t)$ of $G$ with $2(a, t) = 0$ has $2a = 0$, so $a = 0$. So $K \subseteq 0 \oplus T$, and then $N + K \subseteq 2\mathbb{Z} \oplus T$, which does not contain $(1, 0)$. So $N + K \ne G$, a contradiction.
+
+  *Where the argument fails.* An isomorphism $G \cong N \times (G/N)$ need not carry the subgroup $N$ to $N \times 0$, nor be compatible with the quotient map; [[grp.extensions.retraction-gives-direct-product]] asks for an *equivalence*, which is compatible with both. For finite abelian groups the statement is true (Exercise 13), and the proof there counts homomorphisms, which is where finiteness enters.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 286
+  last: 294
+refutes: grp.extensions.false-abstract-product-means-split
+references:
+- grp.extensions.retraction-gives-direct-product
+- grp.extensions.split-iff-complement

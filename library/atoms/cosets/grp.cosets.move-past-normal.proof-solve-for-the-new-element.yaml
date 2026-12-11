@@ -1,0 +1,27 @@
+id: grp.cosets.move-past-normal.proof-solve-for-the-new-element
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on moving an element past $N$.**
+
+  *Idea.* Solve $a n = n' a$ for $n'$.
+
+  $(a n a^{-1}) a = a n (a^{-1} a) = a n$, so $an = n' a$ with $n' = a n a^{-1}$, and $n' \in N$ by condition 2 of [[grp.cosets.normal-subgroup]]. Likewise $a (a^{-1} n a) = n a$, so $na = a n''$ with $n'' = a^{-1} n a$, which is the conjugate of $n$ by $a^{-1}$ and so lies in $N$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 248
+  last: 257
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: Condition 2 of [[grp.cosets.normal-subgroup]] (and only it, so there is no circularity in
+    using this proposition in the proof of $3 \Rightarrow 7$).
+legacy_target: grp.cosets.move-past-normal
+references:
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - Condition 2 of [[grp.cosets.normal-subgroup]] (and only it, so there is no circularity in using this
+    proposition in the proof of $3 \Rightarrow 7$).
+  packaging:
+  - Direct.

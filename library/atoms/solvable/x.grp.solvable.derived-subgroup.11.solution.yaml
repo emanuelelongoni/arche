@@ -1,0 +1,36 @@
+id: x.grp.solvable.derived-subgroup.11.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) $H' \le H$, and $H' \le G'$ by [[grp.solvable.derived-subgroup-functorial]], statement 2. So $H' \le H \cap G' = \lbrace e \rbrace$, and $H$ is abelian by [[grp.solvable.abelian-quotient-criterion]], statement 4.
+
+  (b) False for $G = S_3$ and $H = A_3 = G'$: then $H' = \lbrace e \rbrace \ne A_3 = G'$.
+
+  (c) Let $f : G \to S_4$ be a homomorphism and $K = f(G)$. By [[grp.solvable.derived-subgroup-functorial]], $K' = f(G)' = f(G') = f(G) = K$, so $K$ is a perfect subgroup of $S_4$. Then, using statement 2 of the same theorem at each step, $K = K' \le S_4' = A_4$, so $K = K' \le A_4' = V_4$, so $K = K' \le V_4' = \lbrace e \rbrace$, as $V_4$ is abelian. So $f$ is trivial. $\blacksquare$
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 606
+  last: 629
+solves: x.grp.solvable.derived-subgroup.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (b).'
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.derived-series
+- grp.solvable.derived-subgroup-functorial
+- grp.solvable.false-abelianisation-is-a-subgroup
+- grp.solvable.solvable-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (b).'
+  related_uses:
+  - The chain in (c), $S_4 > A_4 > V_4 > \lbrace e \rbrace$, is the derived series of $S_4$. The argument
+    of (c), run down any derived series that reaches $\lbrace e \rbrace$, shows that a perfect group has
+    no non-trivial homomorphism to any solvable group ([[grp.solvable.solvable-group]], [[grp.solvable.derived-series]]).
+    Part (a) is the reason a subgroup meeting $G'$ only in $e$, such as a complement to $G'$, must be
+    abelian; compare [[grp.solvable.false-abelianisation-is-a-subgroup]].

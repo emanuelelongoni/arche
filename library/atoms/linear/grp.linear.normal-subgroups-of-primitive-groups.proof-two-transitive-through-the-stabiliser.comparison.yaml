@@ -1,0 +1,29 @@
+id: grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the proofs.** Proofs A and B of statement 2 are two views of one correspondence, the
+  one in [[grp.linear.primitive-iff-maximal-stabiliser]]: Proof A works on the side of blocks and Proof
+  B on the side of subgroups, and the block $N \cdot x$ of Proof A corresponds to the subgroup $NG_x$
+  of Proof B. Proof A needs nothing beyond the definition of a block, and it shows more: for any transitive
+  group the orbits of a normal subgroup form a system of blocks, which is what goes wrong in [[grp.linear.false-iwasawa-without-primitive]].
+  Proof B is the form in which the result is used in the criterion, since it produces the factorisation
+  $G = NG_x$ in the same breath. Statement 3 also has a proof on the side of blocks: a block containing
+  $x$ and $y \ne x$ is pushed onto any third point by an element fixing $x$. That proof is given under
+  [[grp.linear.sl-two-transitive-on-points]]; the proof here is its translation to subgroups. Read in
+  double cosets, the proof here says that $G = G_x \cup G_xhG_x$ for any $h \notin G_x$; for $GL_2(F)$
+  acting on the projective line, with $x = \infty$, this is the decomposition $GL_2(F) = B \cup BwB$ of
+  [[grp.linear.bruhat-gl2]].'
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 324
+  last: 336
+source_proof_group:
+- grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks
+- grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal
+- grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser
+references:
+- grp.linear.bruhat-gl2
+- grp.linear.false-iwasawa-without-primitive
+- grp.linear.primitive-iff-maximal-stabiliser
+- grp.linear.sl-two-transitive-on-points

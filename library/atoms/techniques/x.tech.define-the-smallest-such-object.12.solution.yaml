@@ -1,0 +1,35 @@
+id: x.tech.define-the-smallest-such-object.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Part (b) asks for a smallest member of a family, so the first thing to check is that the family is closed under intersections, which is (a). The rest is to identify the smallest member, by the usual two halves: the candidate is a member containing $A$, and it lies in every such member.
+
+  Two facts are used throughout. *Reversal:* if $X \subseteq Y$ then $C(Y) \subseteq C(X)$, since commuting with all of $Y$ includes commuting with all of $X$. *Symmetry:* $X \subseteq C(Y)$ exactly when every element of $X$ commutes with every element of $Y$, exactly when $Y \subseteq C(X)$.
+
+  **(a)** For subsets $X_i$, an element commutes with every element of every $X_i$ exactly when it commutes with every element of their union, so $\bigcap_i C(X_i) = C(\bigcup_i X_i)$. The empty family is covered by $G = C(\emptyset)$.
+
+  **(b)** By (a), the centraliser subgroups containing $A$ form a family that contains $G$ and is closed under intersections; so it has a smallest member. Now $A \subseteq C(C(A))$ by symmetry, applied to $C(A) \subseteq C(A)$; so $C(C(A))$ is a member. If $A \subseteq C(X)$, then $X \subseteq C(A)$ by symmetry, and by reversal $C(C(A)) \subseteq C(X)$. So $C(C(A))$ lies in every member and is the smallest.
+
+  **(c)** By (b) applied to $C(A)$, we have $C(A) \subseteq C(C(C(A)))$. By (b) for $A$, $A \subseteq C(C(A))$, and by reversal $C(C(C(A))) \subseteq C(A)$.
+
+  **(d)** A permutation commutes with $(1\,2)$ exactly when conjugating by it fixes $(1\,2)$, that is, when it maps the set $\lbrace 1, 2 \rbrace$ to itself; then it also maps $\lbrace 3, 4 \rbrace$ to itself. So $C(A) = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$. An element commuting with both $(1\,2)$ and $(3\,4)$ again maps $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$ to themselves, so it lies in this same group of order $4$; and that group is abelian, so all of it commutes with all of it. Hence $C(C(A)) = C(A)$, of order $4$. The smallest centraliser subgroup containing $(1\,2)$ is larger than $\langle (1\,2) \rangle$: it also contains $(3\,4)$.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 468
+  last: 499
+solves: x.tech.define-the-smallest-such-object.12
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]].'
+references:
+- grp.cosets.centraliser
+- grp.order.closure-operator
+- grp.order.galois-closure
+- tech.define-the-smallest-such-object
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]].'
+  related_uses:
+  - '[[grp.order.galois-closure]], of which this is the case of the relation "commutes with"; [[grp.order.closure-operator]];
+    [[grp.cosets.centraliser]].'

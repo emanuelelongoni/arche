@@ -1,0 +1,29 @@
+id: x.grp.pgroups.order-p-cubed.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** False. The first part is true; the conclusion is not.
+
+  Both groups have one element of order $1$, $p^2 - 1$ of order $p$ and $p^3 - p^2$ of order $p^2$ ([[grp.pgroups.order-p-cubed-invariants]]). But $C_{p^2} \times C_p$ is abelian and $C_{p^2} \rtimes C_p$ is not: there $y x y^{-1} = x^{1+p} \ne x$, since $x$ has order $p^2$. An isomorphism $\varphi$ preserves commutativity, because $\varphi(g)\varphi(h) = \varphi(gh)$ and $\varphi(h)\varphi(g) = \varphi(hg)$, and every pair of elements of the target is of the form $\varphi(g), \varphi(h)$. So the groups are not isomorphic.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 631
+  last: 646
+solves: x.grp.pgroups.order-p-cubed.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.pgroups.false-modular-distinguished-by-order-statistics
+- grp.pgroups.false-order-statistics-determine-p-cubed
+- grp.pgroups.false-shape-determines-group
+- grp.pgroups.order-p-cubed-invariants
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.pgroups.false-order-statistics-determine-p-cubed]]; [[grp.pgroups.false-modular-distinguished-by-order-statistics]],
+    the same pair one order up; [[grp.pgroups.false-shape-determines-group]], where $D_4$ and $Q_8$ agree
+    in centre, quotient and derived subgroup and are told apart by element orders instead.'

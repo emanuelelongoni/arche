@@ -1,0 +1,39 @@
+id: x.grp.homs.automorphisms.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $D_4$ and $Q_8$. (b) None exists.
+
+  (a) Both have order $8$ and centre of order $2$ ($\lbrace e, r^2 \rbrace$ and $\lbrace \pm 1 \rbrace$), so both inner automorphism groups have order $4$ ([[grp.homs.inner-automorphisms]]). In both groups every square is central: in $D_4$ the squares are $e$ and $r^2$, in $Q_8$ they are $\pm 1$. So $c_g^2 = c_{g^2} = \mathrm{id}$ for every $g$, and every non-identity element of $\operatorname{Inn}$ has order $2$. A group of order $4$ with no element of order $4$ is not cyclic, so it is a copy of $V_4$ ([[grp.zoo.v4]]). $D_4 \not\cong Q_8$, because $D_4$ has five elements of order $2$ and $Q_8$ has one ([[grp.homs.isomorphism-invariants]]).
+
+  Other answers to (a) are correct too, for example $S_3$ and $S_3 \times C_2$. Accept any pair of groups $G$, $H$ shown to be non-isomorphic (by an invariant such as the order or the number of elements of order $2$) with $G/Z(G) \cong H/Z(H)$ non-trivial; by [[grp.homs.inner-automorphisms]] that is the same as $\operatorname{Inn}(G) \cong \operatorname{Inn}(H)$.
+
+  (b) A group of order $2$ is cyclic ([[grp.cosets.prime-order-cyclic]]), and [[grp.homs.inn-not-cyclic]] says that $\operatorname{Inn}(G)$ is never non-trivial cyclic.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 771
+  last: 790
+solves: x.grp.homs.automorphisms.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.rule-out-cyclic-central-quotient]] in (b); [[tech.distinguish-by-an-invariant]] in
+    (a).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]] in (b); [[tech.distinguish-by-an-invariant]] in
+    (a).'
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.prime-order-cyclic
+- grp.homs.false-same-aut-same-group
+- grp.homs.inn-not-cyclic
+- grp.homs.inner-automorphisms
+- grp.homs.isomorphism-invariants
+- grp.zoo.v4
+- tech.distinguish-by-an-invariant
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]] in (b); [[tech.distinguish-by-an-invariant]] in (a).'
+  related_uses:
+  - '[[grp.homs.false-same-aut-same-group]]; [[grp.cosets.central-quotient-not-prime]].'

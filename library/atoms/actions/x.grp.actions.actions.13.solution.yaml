@@ -1,0 +1,31 @@
+id: x.grp.actions.actions.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Since $x \mapsto g \cdot x$ is a bijection of $X$ ([[grp.actions.two-forms-agree]]), it carries a subset with $k$ elements to a subset with $k$ elements. The laws: $e \cdot A = \lbrace e \cdot a : a \in A \rbrace = A$, and $(gh) \cdot A = \lbrace g \cdot (h \cdot a) : a \in A \rbrace = g \cdot (h \cdot A)$ by the second law on $X$.
+
+  (b) Let $K_k$ be the kernel of the action on $k$-element subsets. If $g \in K$ then $g \cdot a = a$ for each $a$, so $g \cdot A = A$ for every $A$; hence $K \subseteq K_k$.
+
+  For the converse, fix $x \in X$ and let $\mathcal{A}$ be the family of $k$-element subsets containing $x$. *The intersection of the family $\mathcal{A}$ is $\lbrace x \rbrace$.* Every member contains $x$. Let $y \ne x$. The set $X$ minus the points $x$ and $y$ has $n - 2$ elements, and $k - 1 \le n - 2$ because $k \le n - 1$, so it contains a subset $B$ with $k - 1$ elements; then $B$ together with $x$ is a member of $\mathcal{A}$ that does not contain $y$. (This also shows that $\mathcal{A}$ is not empty, since $k \ge 1$.)
+
+  Now let $g \in K_k$. For each $A \in \mathcal{A}$, $g \cdot x \in g \cdot A = A$. So $g \cdot x$ lies in the intersection of the family $\mathcal{A}$, which is $\lbrace x \rbrace$; that is, $g \cdot x = x$. As $x$ was arbitrary, $g \in K$. So $K_k = K$.
+
+  (c) For $k = 0$ the only subset is the empty set, and for $k = n$ the only subset is $X$; each is fixed by every element. So the kernel is $G$ in both cases.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 597
+  last: 622
+solves: x.grp.actions.actions.13
+techniques: []
+references:
+- grp.actions.two-forms-agree
+- grp.sylow.existence
+annotations:
+  technique_note:
+  - None from the registry. The solution recovers each point as the intersection of the subsets of a given
+    size that contain it, so that fixing those subsets forces fixing the point.
+  related_uses:
+  - The action on subsets of a fixed size is used to prove the first Sylow theorem ([[grp.sylow.existence]]).
+    By (b), a faithful action on points gives a faithful action on $k$-element subsets for $1 \le k \le
+    n - 1$; for $S_4$ acting on the six $2$-element subsets this embeds $S_4$ in $S_6$.

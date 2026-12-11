@@ -1,0 +1,31 @@
+id: x.grp.extensions.schur-centre-finite-index.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** A, C, B, E, F, G. Line D does not belong.
+
+  A introduces $D$; C is the chain of equivalences, and B draws from it ("So") both well-definedness (the forward direction) and injectivity (the backward direction). E refers to the index just bounded, so it follows B. F needs $D \le Z(H)$ from E and the bound from B. G applies [[grp.extensions.schur-centre-finite-index]] to $H$.
+
+  Line D is false: an element of $Z(H)$ commutes with $H$, not necessarily with $G$. For $H$ abelian, $Z(H) = H$, which need not lie in $Z(G)$; in $S_3$ with $H = A_3$, $Z(H) = A_3$ while $D = \lbrace e \rbrace$. Only the inclusion $D \le Z(H)$ of line E holds, and only it is needed.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 524
+  last: 549
+solves: x.grp.extensions.schur-centre-finite-index.10
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]] (lines C and B send a coset of $H \cap Z$ to
+    the coset of $Z$ containing it).'
+references:
+- grp.cosets.poincare
+- grp.extensions.finite-derived-finitely-generated
+- grp.extensions.schur-centre-finite-index
+- tech.bound-the-index-of-an-intersection
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]] (lines C and B send a coset of $H \cap Z$ to the coset
+    of $Z$ containing it).'
+  related_uses:
+  - 'Quotients behave the same way: $Z(G)N/N \le Z(G/N)$, so $[G/N : Z(G/N)] \le [G : Z(G)]$. The same
+    injection of cosets gives [[grp.cosets.poincare]], and is used in the proof of [[grp.extensions.finite-derived-finitely-generated]].'

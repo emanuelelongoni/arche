@@ -1,0 +1,20 @@
+id: x.grp.classification.five-groups-of-order-12.02
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  **Exercise 2.** Let $G = \langle x, y \mid x^3 = y^4 = e,\ y x y^{-1} = x^2 \rangle$, a group of order $12$ in which $x$ has order $3$ and $y$ has order $4$. Here is a proof that $y^2$ lies in the centre, with one step missing. Supply the missing step.
+
+  1. For $g \in G$ let $c_g$ be conjugation by $g$, the map $h \mapsto g h g^{-1}$. Since $c_y(x) = x^2$ and $c_y(x^2) = x^4 = x$, the map $c_y$ sends $X = \lbrace e, x, x^2 \rbrace$ onto itself, so its restriction to $X$ is an automorphism $\alpha$ of $X$. Since $c_{y^2}(h) = y (y h y^{-1}) y^{-1}$, the restriction of $c_{y^2}$ to $X$ is $\alpha \circ \alpha$.
+  2. An automorphism of $X$ sends $x$ to an element of order $3$, that is to $x$ or to $x^2$, and it is determined by the image of $x$; so $X$ has at most two automorphisms. It has two: the identity sends $x$ to $x$, and $\alpha$ of step 1 sends $x$ to $x^2$. So the automorphisms of $X$ form a group of order $2$ under composition.
+  3. *(missing)*
+  4. So $y^2 x y^{-2} = x$, that is, $y^2$ commutes with $x$. It also commutes with $y$. The elements that commute with $y^2$ form a subgroup, and it contains the generators $x$ and $y$; so it is all of $G$.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 464
+  last: 483
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

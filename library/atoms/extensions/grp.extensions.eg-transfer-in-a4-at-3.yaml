@@ -1,0 +1,16 @@
+id: grp.extensions.eg-transfer-in-a4-at-3
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (the transfer of $A_4$ into a Sylow $3$-subgroup).** Let $G = A_4$, $p = 3$, $x = (1\,2\,3)$ and $P = \langle x \rangle$, so $n = [G:P] = 4$. By the pair, $N_G(P) = P$, which is abelian, so Burnside's theorem applies and predicts $V(x) = x^4 = x$.
+
+  The four elements $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ of $V_4$ form a left transversal of $P$: two of them, $t$ and $t'$, lie in the same left coset exactly when $t'^{-1} t \in P \cap V_4 = \lbrace e \rbrace$, and there are four cosets. The element $x$ fixes the coset $P$ (since $x \cdot e = e \cdot x$) and, having order $3$, permutes the other three cosets; it fixes none of them, because $t^{-1} x t$ is a $3$-cycle fixing $t^{-1}(4) \ne 4$ for $t \ne e$ in $V_4$, so it is not in $P$. So $x$ has one fixed coset and one cycle of length $3$. The cycle formula ([[grp.extensions.transfer-cycle-formula]]) gives the factor $e^{-1} x\, e = x$ for the fixed coset and $t^{-1} x^3 t = e$ for the $3$-cycle, so $V(x) = x$, as predicted.
+
+  The kernel of $V$ is exactly $V_4$: $V$ maps onto the group $P$ of order $3$, so its kernel has order $4$, and $V_4$ is the only subgroup of $A_4$ of order $4$, being its normal Sylow $2$-subgroup. This is the normal $3$-complement of the pair, now found as a kernel.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 376
+  last: 382
+references:
+- grp.extensions.transfer-cycle-formula

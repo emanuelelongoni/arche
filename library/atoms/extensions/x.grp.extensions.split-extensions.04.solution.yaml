@@ -1,0 +1,39 @@
+id: x.grp.extensions.split-extensions.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) False.
+
+  (a) $A_n$ is the kernel of the sign ([[grp.permutations.alternating-group]]). The transposition $(1\,2)$ has sign $-1$ and order $2$, so $\lbrace e, (1\,2) \rbrace$ is a subgroup of order $2$ meeting $A_n$ only in $e$. Since $A_n$ has index $2$, $A_n \langle (1\,2) \rangle$ is $A_n \cup A_n (1\,2) = S_n$. So $\langle (1\,2) \rangle$ is a complement, and the extension splits by [[grp.extensions.split-iff-complement]]. A homomorphic section is $1 \mapsto e$, $-1 \mapsto (1\,2)$.
+
+  (b) For $a \in F^\ast$ let $d(a)$ be the diagonal matrix with entries $a, 1, \dots, 1$. Then $d(a)\, d(b) = d(ab)$ and $\det d(a) = a$, so $d : F^\ast \to GL_n(F)$ is a homomorphic section of the determinant ([[grp.linear.special-linear-group]]). The extension splits, and $GL_n(F) \cong SL_n(F) \rtimes F^\ast$.
+
+  (c) Suppose $K \le \mathbb{Q}$ were a complement of $\mathbb{Z}$. $K \ne 0$, since otherwise $\mathbb{Z} = \mathbb{Z} + K = \mathbb{Q}$, which is false as $1/2 \notin \mathbb{Z}$. Take a non-zero $a/b \in K$ with $a, b$ integers and $b \ge 1$. Then $b \cdot (a/b) = a$ lies in $K$ (a subgroup is closed under adding an element to itself) and in $\mathbb{Z}$, and $a \ne 0$. So $K \cap \mathbb{Z} \ne 0$, a contradiction.
+
+  (d) Suppose $K \le \mathbb{Z}$ were a complement of $n\mathbb{Z}$. $K \ne 0$, since $n\mathbb{Z} \ne \mathbb{Z}$. Take $k \ne 0$ in $K$; then $nk$ is a non-zero element of $K \cap n\mathbb{Z}$, a contradiction.
+
+  The two false cases share one reason: in $\mathbb{Q}$, and so in $\mathbb{Z}$, any two non-zero subgroups meet in a non-zero element, so a non-zero proper subgroup can never have a complement.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 380
+  last: 408
+solves: x.grp.extensions.split-extensions.04
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.extensions.split-iff-complement
+- grp.linear.order-of-gl
+- grp.linear.special-linear-group
+- grp.permutations.alternating-group
+- grp.zoo.q-and-q-mod-z
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The same "any two non-zero subgroups meet" argument shows that $\mathbb{Q}$ and the Prüfer groups
+    are not direct sums of two non-zero subgroups ([[grp.zoo.q-and-q-mod-z]]). The section $d$ in (b)
+    shows that the determinant is surjective, which with [[grp.linear.order-of-gl]] gives $|SL_n(\mathbb{F}_q)|
+    = |GL_n(\mathbb{F}_q)| / (q - 1)$.

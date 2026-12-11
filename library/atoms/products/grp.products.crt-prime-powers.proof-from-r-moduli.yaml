@@ -1,0 +1,28 @@
+id: grp.products.crt-prime-powers.proof-from-r-moduli
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of Theorem 6: the case of prime powers in Theorem 2.**
+
+  *Idea.* Distinct prime powers are pairwise coprime.
+
+  For $i \ne j$, a prime dividing $p_i^{a_i}$ is $p_i$, which does not divide $p_j^{a_j}$; so $p_1^{a_1}, \dots, p_r^{a_r}$ are pairwise coprime, and their product is $n$. Theorem 2(a) with $m_i = p_i^{a_i}$ gives the isomorphism. Under it, the residue $n / p_i^{a_i}$ has $i$-th entry coprime to $p_i^{a_i}$ (it is a product of the other prime powers, so (E1) applies) and all other entries $0$. A residue coprime to $q$ generates $\mathbb{Z}/q$ ([[grp.foundations.generators-of-cyclic]]), so the multiples of that $i$-th entry are all of $\mathbb{Z}/p_i^{a_i}$, while the other entries of every multiple stay $0$. So the multiples of $n / p_i^{a_i}$ correspond to the elements of $0 \times \cdots \times \mathbb{Z}/p_i^{a_i} \times \cdots \times 0$, and $\mathbb{Z}/n$ is the internal direct sum of the subgroups $\langle n / p_i^{a_i} \rangle$ because the product is the internal direct sum of the copies of its factors. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 373
+  last: 382
+cited_uses:
+- atom: grp.foundations.generators-of-cyclic
+  citation: '[[grp.products.crt-congruences]], [[grp.foundations.generators-of-cyclic]], (E1).'
+- atom: grp.products.crt-congruences
+  citation: '[[grp.products.crt-congruences]], [[grp.foundations.generators-of-cyclic]], (E1).'
+legacy_target: grp.products.crt-prime-powers
+references:
+- grp.foundations.generators-of-cyclic
+- grp.products.crt-congruences
+annotations:
+  uses_note:
+  - '[[grp.products.crt-congruences]], [[grp.foundations.generators-of-cyclic]], (E1).'
+  packaging:
+  - 'Direct: a special case.'

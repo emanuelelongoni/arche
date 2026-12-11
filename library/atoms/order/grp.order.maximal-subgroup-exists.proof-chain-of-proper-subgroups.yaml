@@ -1,0 +1,50 @@
+id: grp.order.maximal-subgroup-exists.proof-chain-of-proper-subgroups
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A (a chain of proper subgroups).**
+
+  *Idea.* Apply Zorn's lemma to the proper subgroups containing $H$. If the union of a chain of them were all of $G$, each of the finitely many extra generators would lie in one member, hence all of them in the largest of these members, which would then be $G$.
+
+  Let $\mathcal{F}$ be the set of proper subgroups of $G$ that contain $H$, a family of subsets of $G$. It is non-empty, since $H \in \mathcal{F}$. Note that $n \ge 1$: if $n = 0$, then $G = \langle H \rangle = H$, against $H$ being proper.
+
+  $\mathcal{F}$ is closed under unions of chains. Let $\mathcal{C}$ be a chain in $\mathcal{F}$ and $U = \bigcup \mathcal{C}$. By [[grp.order.union-of-chain-of-subgroups]], $U$ is a subgroup of $G$; it contains $H$, since $\mathcal{C}$ is non-empty and each member contains $H$. Suppose $U = G$. Then each $x_i$ lies in $U$, so in some member $K_i$ of $\mathcal{C}$. The set $\lbrace K_1, \dots, K_n \rbrace$ is a finite non-empty subset of a chain, so it is totally ordered and has a maximal element ([[grp.order.finite-poset-has-maximal]]), which is its greatest element ([[grp.order.maximal-and-greatest]], statement 3); call it $K$. Then $K$ contains $H$ and $x_1, \dots, x_n$, and so contains the subgroup they generate ([[grp.foundations.generated-subgroup]]), which is $G$. This contradicts $K$ being proper. So $U \ne G$, and $U \in \mathcal{F}$.
+
+  By [[grp.order.zorn-for-set-families]], $\mathcal{F}$ has a member $M$ with $H \subseteq M$ that is maximal in $\mathcal{F}$. $M$ is a maximal subgroup of $G$: it is proper, and if $L$ is a subgroup with $M \subsetneq L$, then $L$ contains $H$, so $L \notin \mathcal{F}$ by the maximality of $M$, which means $L$ is not proper: $L = G$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 238
+  last: 252
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.finite-poset-has-maximal
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.maximal-and-greatest
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.union-of-chain-of-subgroups
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.order.maximal-subgroup-exists
+references:
+- grp.foundations.generated-subgroup
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- grp.order.union-of-chain-of-subgroups
+- grp.order.zorn-for-set-families
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - 'Direct, with a contradiction inside the step showing that the union is proper. Techniques: [[tech.take-a-maximal-object-by-zorn]],
+    with [[tech.finitely-many-elements-lie-in-one-member]] to keep the union proper.'

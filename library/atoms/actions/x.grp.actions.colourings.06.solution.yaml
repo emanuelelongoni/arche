@@ -1,0 +1,40 @@
+id: x.grp.actions.colourings.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) True.
+
+  (a) For $n = 1, 2$ each map $i \mapsto a - i$ is a rotation, since $-i \equiv i$ modulo $1$ and modulo $2$; so turning over adds no new permutation of the beads, and the counts agree. For $n = 3, 4, 5$, [[grp.actions.necklace-count]] and [[grp.actions.bracelet-count]] give $4, 6, 8$ for both: for instance $N(5, 2) = (32 - 2)/5 + 2 = 8$ and $B = 4 + 2^3/2 = 8$.
+
+  (b) The orbits partition the $k^n$ colourings, and each has at most $|G|$ colourings, by [[grp.actions.orbit-stabiliser-finite-count]]. So there are at least $k^n / |G|$ orbits.
+
+  (c) The term of degree $n$ in $\frac{1}{|G|} \sum_g k^{c(g)}$ comes from the elements with $c(g) = n$, which are those fixing every point: the kernel $K$ of the action. So the leading term is $|K| k^n / |G|$, which is $k^n / |G|$ only when the action is faithful. Witness: $D_4$ acting on the two diagonals of a square, with kernel of order $4$. Four elements fix both diagonals and four exchange them, so the count is $(4k^2 + 4k)/8 = (k^2 + k)/2$, with leading term $k^2/2$, not $k^2/8$.
+
+  (d) The colouring $g \cdot f$ takes the value $f(x)$ at the point $g \cdot x$, and $x \mapsto g \cdot x$ is a bijection; so the points of colour $j$ under $g \cdot f$ are the images of the points of colour $j$ under $f$, and there are as many.
+
+  (e) Let $g \ne e$. It generates $G$, because $\langle g \rangle$ is a subgroup of order greater than $1$ dividing $p$. A point fixed by $g$ would be fixed by all of $G$, so $g$ fixes no point, and as $g$ has order $p$ its cycles all have length $p$: $c(g) = n/p$. The identity has $c = n$. By [[grp.actions.colouring-count]] the count is $(k^n + (p-1) k^{n/p})/p = (k^n - k^{n/p})/p + k^{n/p}$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 551
+  last: 580
+solves: x.grp.actions.colourings.06
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], in (c) and (e).'
+references:
+- grp.actions.bracelet-count
+- grp.actions.colouring-count
+- grp.actions.false-divide-by-the-order-of-the-group
+- grp.actions.necklace-count
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.quotient-acts-faithfully
+- tech.count-orbits-by-averaging
+- x.grp.actions.colourings.01
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], in (c) and (e).'
+  related_uses:
+  - Part (e) with $n = p$ is [[x.grp.actions.colourings.01]]; the kernel in (c) is the subject of [[grp.actions.quotient-acts-faithfully]];
+    part (b) is the bound that [[grp.actions.false-divide-by-the-order-of-the-group]] turns into a false
+    equality.

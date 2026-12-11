@@ -1,0 +1,26 @@
+id: grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the three proofs.** Each uses $ab = ba$ exactly once, in $(\ast)$, and each uses coprimality
+  once more than the fact that coprime divisors multiply: Proof A to conclude that an element whose order
+  divides $m$ and $n$ is $e$, Proof B in Euclid''s lemma, Proof C in Bézout''s identity. Proof A isolates
+  the reason, $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, and that is the form which
+  survives when the orders are not coprime: part 4 of [[grp.foundations.order-of-commuting-product]] has
+  the same proof with "$C = \lbrace e \rbrace$" as a hypothesis. Proof B needs no subgroup and no auxiliary
+  integers, and it is the one that still gives something for arbitrary $m$ and $n$: the bound $L/d$ of
+  part 2 of that theorem. Proof C shows more than the order: it recovers $a$ and $b$ from $ab$ with explicit
+  exponents, which is the existence half of [[grp.foundations.coprime-factorisation]] read backwards,
+  and it shows that $\langle a, b \rangle$ is cyclic. Proofs A and B are close (both prove $a^k = e$ from
+  $(ab)^k = e$), but A goes through an element and B through an exponent; C has a different idea.'
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 254
+  last: 271
+source_proof_group:
+- grp.foundations.commuting-coprime-orders.proof-powers-meet-trivially
+- grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor
+- grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors
+references:
+- grp.foundations.coprime-factorisation
+- grp.foundations.order-of-commuting-product

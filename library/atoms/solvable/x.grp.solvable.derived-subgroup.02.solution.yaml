@@ -1,0 +1,30 @@
+id: x.grp.solvable.derived-subgroup.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** The missing expression is $[g, h]$.
+
+  Indeed $[g,h]\,h = ghg^{-1}h^{-1}h = ghg^{-1}$, by the definition of the commutator and $h^{-1}h = e$. The first factor is a commutator, so it lies in $G' \le H$.
+
+  Taking $H = G'$ itself shows that $G'$ is normal: this is the one-line normality argument of Step 3 of [[grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels]].
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 399
+  last: 418
+solves: x.grp.solvable.derived-subgroup.02
+techniques: []
+references:
+- grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels
+- grp.solvable.normal-subgroup-without-commutators-central
+annotations:
+  technique_note:
+  - None from the registry. The step rewrites a conjugate as a commutator times the original element,
+    straight from the definition.
+  related_uses:
+  - 'The same rewriting, $ghg^{-1} = [g,h]\,h$, shows that a normal subgroup $N$ contains every $[g, n]$
+    with $n \in N$: from $gng^{-1} = [g,n]\,n$, the commutator $[g,n] = (gng^{-1})\,n^{-1}$ is a product
+    of two elements of $N$. That fact is statement 1 of [[grp.solvable.normal-subgroup-without-commutators-central]]
+    in the commutator lesson, stated there for $[n,g] = [g,n]^{-1}$. A close relative of the rewriting,
+    $[n,g] = n \cdot (gn^{-1}g^{-1})$, which writes a commutator as an element times a conjugate of its
+    inverse, is the first step of Exercise 8.'

@@ -1,0 +1,38 @@
+id: x.grp.nilpotent.class-two.12.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) By part 4 of [[grp.nilpotent.class-two-commutator-pairing]] and the commutativity of $G'$, every element of $G'$ is $[x, y]^\alpha [x, z]^\beta [y, z]^\gamma$ for some integers $\alpha, \beta, \gamma$. For $g = x^{a_1} y^{a_2} z^{a_3}$ and $h = x^{b_1} y^{b_2} z^{b_3}$, identities 1 and 2 of [[grp.nilpotent.class-two-identities]] give
+
+  $$[g, h] = [x, y]^{a_1 b_2 - a_2 b_1}\, [x, z]^{a_1 b_3 - a_3 b_1}\, [y, z]^{a_2 b_3 - a_3 b_2} .$$
+
+  If $\alpha = \beta = 0$, take $g = y^\gamma$ and $h = z$. Otherwise let $d = \gcd(\alpha, \beta)$ and write $\alpha = d\alpha'$, $\beta = d\beta'$, with $\alpha'$ and $\beta'$ coprime. By Bézout there are integers $s, t$ with $s\beta' - t\alpha' = \gamma$. Take $g = x^d y^s z^t$ and $h = y^{\alpha'} z^{\beta'}$. The formula gives exponents $d\alpha' = \alpha$, $d\beta' = \beta$ and $s\beta' - t\alpha' = \gamma$. So the element is $[g, h]$.
+
+  (b) The group of [[grp.nilpotent.false-derived-elements-are-commutators-in-class-two]] is generated modulo its centre by the four elements $(e_i, 0)$, and $[e_1, e_2][e_3, e_4]$ is not a commutator there.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 695
+  last: 719
+solves: x.grp.nilpotent.class-two.12
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.compute-with-central-commutators]].'
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.bezout-on-exponents]], [[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.class-two-commutator-pairing
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.false-derived-elements-are-commutators-in-class-two
+- grp.permutations.commutators-in-sn
+- tech.bezout-on-exponents
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.compute-with-central-commutators]].'
+  related_uses:
+  - Over a field, (a) says that every vector of $\Lambda^2$ of a $3$-dimensional space is decomposable,
+    the fact behind the cross product; Bézout makes the same argument work over $\mathbb{Z}$. Whether
+    every element of $G'$ is a commutator is asked for perfect groups in [[grp.permutations.commutators-in-sn]].

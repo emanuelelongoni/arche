@@ -1,0 +1,24 @@
+id: grp.nilpotent.false-elements-of-order-p-form-subgroup
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "in a finite $p$-group the elements $x$ with $x^p = e$ form a subgroup."**
+
+  *Why it is tempting.* It holds in every abelian group, in every group of class at most $2$ with $p$ odd and $G'$ of exponent $p$ ([[grp.nilpotent.power-map-in-class-two]]), and so in every group of order $p^3$ with $p$ odd.
+
+  *Witness for $p = 2$.* $D_4$: $s$ and $rs$ have order $2$, and $s \cdot rs = r^{-1}$ has order $4$. No smaller $2$-group is a witness: groups of order at most $4$ are abelian ([[grp.pgroups.order-p-squared]]).
+
+  *Witness for $p = 3$.* The wreath product $C_3 \wr C_3$: the pairs $(v, k)$ with $v \in \mathbb{F}_3^3$ and $k \in \mathbb{Z}/3$, multiplied by $(v, k)(v', k') = (v + \sigma^k v', k + k')$, where $\sigma$ moves each coordinate one place to the right cyclically. It has order $81$. Its cube map is $(v, k)^3 = (v + \sigma^k v + \sigma^{2k} v, 0)$; for $k = 0$ this is $(3v, 0) = e$, and for $k \ne 0$ the three shifts are all three cyclic shifts, so $(v, k)^3 = ((t, t, t), 0)$ with $t = v_1 + v_2 + v_3$. So $x^3 = e$ exactly when $k = 0$, or $k \ne 0$ and $t = 0$: that is $27 + 2 \cdot 9 = 45$ elements, and $45$ does not divide $81$. (The same count, $p^p + (p-1)p^{p-1}$ elements of $C_p \wr C_p$, of order $p^{p+1}$, works for every odd $p$.)
+
+  *No smaller witness for $p = 3$.* Groups of order $3$ and $9$ are abelian. A group of order $27$ is abelian, or non-abelian with $Z = G'$ of order $3$ ([[grp.nilpotent.eg-order-p-cubed]]), and then the theorem applies. For larger odd $p$ the smallest witnesses have order $p^{p+1}$: by a theorem of P. Hall on *regular* $p$-groups, every group of order at most $p^p$ is regular, and in a regular $p$-group the elements with $x^p = e$ form a subgroup. That theorem is cited here, not proved.
+
+  *Where the argument fails.* The tempting argument multiplies $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$. In $D_4$ the identity holds but $p(p-1)/2 = 1$ is not a multiple of $p = 2$. In $C_3 \wr C_3$, which has class $3$, the identity itself fails, because the commutators are not central, although $G'$ has exponent $3$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 409
+  last: 421
+references:
+- grp.nilpotent.eg-order-p-cubed
+- grp.nilpotent.power-map-in-class-two
+- grp.pgroups.order-p-squared

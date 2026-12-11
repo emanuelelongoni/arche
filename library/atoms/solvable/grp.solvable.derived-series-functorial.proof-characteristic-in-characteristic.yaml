@@ -1,0 +1,33 @@
+id: grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of Part 3 only: characteristic in characteristic is characteristic.**
+
+  *Idea.* Each step of the derived series takes a characteristic subgroup of the term before, and a characteristic subgroup of a characteristic subgroup is characteristic.
+
+  For any group $H$, the derived subgroup $H'$ is characteristic in $H$: an automorphism $\beta$ of $H$ permutes the commutators of $H$, since $\beta([a,b]) = [\beta(a), \beta(b)]$ and $\beta^{-1}$ does the same, so it maps the subgroup they generate onto itself. (This is part of [[grp.solvable.derived-subgroup-functorial]].)
+
+  Induct on $i$. $G^{(0)} = G$ is characteristic in $G$. Suppose $G^{(i)}$ is characteristic in $G$, and let $\alpha$ be an automorphism of $G$. Then $\alpha\big(G^{(i)}\big) = G^{(i)}$, so the restriction of $\alpha$ is a bijective homomorphism from $G^{(i)}$ to itself, that is an automorphism $\beta$ of $G^{(i)}$. By the paragraph above, applied to $H = G^{(i)}$, $\beta$ maps $\big(G^{(i)}\big)' = G^{(i+1)}$ onto itself. So $\alpha\big(G^{(i+1)}\big) = G^{(i+1)}$ for every automorphism $\alpha$ of $G$, and $G^{(i+1)}$ is characteristic in $G$. For an endomorphism $\alpha$ of $G$ the same induction works with "into" for "onto": $\alpha(G^{(0)}) \le G^{(0)}$, and if $\alpha\big(G^{(i)}\big) \le G^{(i)}$, the restriction of $\alpha$ is an endomorphism $\beta$ of $G^{(i)}$, and $\beta([a,b]) = [\beta(a), \beta(b)]$ shows that $\beta$ maps the commutators of $G^{(i)}$ into the set of commutators of $G^{(i)}$, and so maps the subgroup $G^{(i+1)}$ they generate into $G^{(i+1)}$. Finally, for $g \in G$, conjugation $x \mapsto gxg^{-1}$ is an automorphism of $G$, so $gG^{(i)}g^{-1} = G^{(i)}$: each $G^{(i)}$ is normal in $G$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 212
+  last: 225
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.derived-subgroup-functorial
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.solvable.derived-series-functorial
+references:
+- grp.homs.characteristic-subgroup
+- grp.solvable.commutator
+- grp.solvable.derived-subgroup-functorial
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Induction on $i$.

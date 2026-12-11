@@ -1,0 +1,31 @@
+id: x.grp.sylow.sylow-in-concrete-groups.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** There are none: a cyclic Sylow $p$-subgroup of $S_n$ has order $1$ or $p$.
+
+  Let $p^e$ be the largest power of $p$ dividing $n!$, and suppose a Sylow $p$-subgroup is cyclic of order $p^e$ with $e \ge 2$. Its generator has order $p^e$. The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]); for this to be $p^e$, some cycle must have length $p^e$, so $n \ge p^e \ge p^2$.
+
+  Now use part 1 of [[grp.sylow.sylow-of-sn]]. Let $m = \lfloor n/p \rfloor$; since $n \ge p^2$, $m \ge p$ and $\lfloor n/p^2 \rfloor \ge 1$, so $e \ge m + 1$. Also $n < (m+1)p$. Since $p^m \ge 2^m \ge m + 1$ for every $m \ge 1$,
+
+  $$p^e \ge p^{m+1} = p \cdot p^m \ge p(m+1) > n ,$$
+
+  which contradicts $n \ge p^e$. So $e \le 1$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 541
+  last: 562
+solves: x.grp.sylow.sylow-in-concrete-groups.06
+techniques: []
+references:
+- grp.permutations.order-from-cycle-type
+- grp.sylow.false-sylow-2-of-sn-is-dihedral
+- grp.sylow.sylow-of-sn
+annotations:
+  technique_note:
+  - None from the registry. The solution plays the order of an element, bounded by $n$, against Legendre's
+    lower bound for $e$.
+  related_uses:
+  - Bounding element orders by cycle lengths is also how [[grp.sylow.false-sylow-2-of-sn-is-dihedral]]
+    is refuted; the Sylow subgroups of $S_n$ for $n < p^2$ are described in Exercise 11.

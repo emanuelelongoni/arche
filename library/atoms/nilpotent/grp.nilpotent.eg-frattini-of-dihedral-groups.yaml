@@ -1,0 +1,31 @@
+id: grp.nilpotent.eg-frattini-of-dihedral-groups
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (dihedral groups).** For every $n \ge 1$,
+
+  $$\Phi(D_n) = \langle r^m \rangle \qquad \text{with } m = \operatorname{rad}(n) ,$$
+
+  a group of order $n/m$. In particular $\Phi(D_n)$ is trivial exactly when $n$ is a product of distinct primes (or $n = 1$), and $\Phi(D_4) = \langle r^2 \rangle$, $\Phi(D_9) = \langle r^3 \rangle$, $\Phi(D_{12}) = \langle r^6 \rangle$.
+
+  *$\Phi(D_n) \le \langle r^m \rangle$.* The rotation subgroup $\langle r \rangle$ has index $2$, so it is maximal. Let $p$ be a prime dividing $n$. The set
+
+  $$M_p = \lbrace r^{pk} : k \in \mathbb{Z} \rbrace \cup \lbrace r^{pk} s : k \in \mathbb{Z} \rbrace$$
+
+  is closed under products, by the rules $r^a \cdot r^b s = r^{a+b} s$, $r^a s \cdot r^b = r^{a-b} s$ and $r^a s \cdot r^b s = r^{a-b}$, so it is a subgroup; it is $\langle r^p, s \rangle$ and has $2n/p$ elements ([[grp.zoo.dn-subgroups]]). Its index $p$ is prime, so it is maximal. Its rotations are the powers of $r^p$. Therefore
+
+  $$\Phi(D_n) \le \langle r \rangle \cap \bigcap_{p \mid n} M_p = \bigcap_{p \mid n} \langle r^p \rangle = \langle r^m \rangle ,$$
+
+  the last step being the computation for cyclic groups above. (For $n = 1$ there are no primes, and the bound is $\Phi(D_1) \le \langle r \rangle = \lbrace e \rbrace$.)
+
+  *$\langle r^m \rangle \le \Phi(D_n)$.* The subgroup $\langle r \rangle$ is normal in $D_n$, being of index $2$, and $\Phi(\langle r \rangle) = \langle r^m \rangle$ by the computation for cyclic groups. By part 2 of [[grp.nilpotent.frattini-of-normal-subgroup]], $\langle r^m \rangle \le \Phi(D_n)$.
+
+  The second half did not need the list of all maximal subgroups of $D_n$: the theorem on normal subgroups gave the lower bound, and a few maximal subgroups gave the upper bound.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 420
+  last: 440
+references:
+- grp.nilpotent.frattini-of-normal-subgroup
+- grp.zoo.dn-subgroups

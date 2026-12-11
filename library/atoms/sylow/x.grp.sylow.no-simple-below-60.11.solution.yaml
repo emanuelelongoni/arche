@@ -1,0 +1,54 @@
+id: x.grp.sylow.no-simple-below-60.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $180 = 2^2 \cdot 3^2 \cdot 5$. Suppose $G$ is simple; it is not abelian, so $n_p > 1$ for each $p$.
+
+  *The prime $5$.* $n_5$ divides $36$ and is $1$ modulo $5$, so $n_5 \in \lbrace 6, 36 \rbrace$. If $n_5 = 6$, then $G$ is isomorphic to a subgroup $H$ of $A_6$ ([[grp.sylow.simple-embeds-in-alternating]]), of order $180$ and index $360/180 = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and it is neither $\lbrace e \rbrace$ nor $A_6$; but $A_6$ is simple ([[grp.permutations.an-simple]]). So $n_5 = 36$, and since $5$ divides $180$ once, $G$ has $36 \cdot 4 = 144$ elements of order $5$ ([[grp.sylow.elements-of-order-p]]).
+
+  *The prime $3$.* $n_3$ divides $20$ and is $1$ modulo $3$, so $n_3 \in \lbrace 4, 10 \rbrace$; $n_3 = 4$ would embed $G$ in $A_4$, of order $12$. So $n_3 = 10$. Here $10 \equiv 1 \pmod 9$, so the congruence modulo $9$ gives no intersection. Count instead. If every two of the ten Sylow $3$-subgroups met in $\lbrace e \rbrace$, they would contain $10 \cdot 8 = 80$ elements other than $e$, all of order $3$ or $9$, so different from the $144$ elements of order $5$; and $144 + 80 = 224 > 179$. So two of them, $P \ne Q$, meet in a subgroup $D \ne \lbrace e \rbrace$; since $D \ne P$, its order is $3$, and its index in $P$ is $3$.
+
+  *The normaliser of $D$.* By part 2 of [[grp.sylow.sylow-intersection-normaliser]], $M = N_G(D)$ has order $9t$, where $t = [M : P]$ divides $20$ and is a multiple of $n_3(M) \ge 4$, which is $1$ modulo $3$; so $n_3(M) \in \lbrace 4, 10 \rbrace$ and $t \in \lbrace 4, 10, 20 \rbrace$. Then $[G : M] = 20/t \in \lbrace 5, 2, 1 \rbrace$. Index $1$ makes $D$ normal; index $2$ or $5$ would make $|G|$ divide $2!/2 = 1$ or $5!/2 = 60$. Each is impossible. $\blacksquare$
+
+  The lemma on the intersection was stated for an overlap of index $p$, whatever produced it; here a count produced it, not the congruence.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 718
+  last: 739
+solves: x.grp.sylow.no-simple-below-60.11
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]], [[tech.list-the-possible-kernels]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]], [[tech.list-the-possible-kernels]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]], [[tech.list-the-possible-kernels]].'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.an-simple
+- grp.sylow.elements-of-order-p
+- grp.sylow.simple-embeds-in-alternating
+- grp.sylow.simple-of-order-60
+- grp.sylow.sylow-intersection-normaliser
+- tech.compare-the-order-with-n-factorial
+- tech.count-elements-until-no-room
+- tech.list-the-possible-kernels
+- tech.narrow-the-sylow-count
+- tech.normalise-a-sylow-intersection
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - Exercise 10 reaches its intersection by the congruence; [[grp.sylow.simple-of-order-60]] counts its
+    way to an overlap of Sylow $2$-subgroups in the same way.

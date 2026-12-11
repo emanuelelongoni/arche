@@ -1,0 +1,54 @@
+id: grp.linear.sl-perfect.proof-a-transvection-is-a-commutator
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on derived subgroups: every elementary transvection is a commutator.**
+
+  *Idea.* Since the elementary transvections generate $SL_n(F)$, it is enough to write each of them as a commutator of elements of the group. When $n \ge 3$ a third index makes room: $E_{ij}(c) = [E_{ik}(c), E_{kj}(1)]$. When $n = 2$ a diagonal matrix $\mathrm{diag}(a, a^{-1})$ rescales $E_{12}(c)$ by $a^2$, and the commutator is $E_{12}((a^2 - 1)c)$, which is useful once some $a$ has $a^2 \ne 1$.
+
+  In any group $G$ the derived subgroup lies in $G$, so to show $SL_n(F)' = SL_n(F)$ it suffices to show $SL_n(F) \le SL_n(F)'$, and by [[grp.linear.transvections-generate]] it suffices that every $E_{ij}(c)$ is a commutator of two elements of $SL_n(F)$.
+
+  *Part 1, $n \ge 3$.* Given $i \ne j$, choose $k$ different from both. By part 2 of [[grp.linear.elementary-matrix-relations]], with the indices $i, k, j$, $[E_{ik}(c), E_{kj}(1)] = E_{ij}(c \cdot 1) = E_{ij}(c)$, a commutator of two elements of $SL_n(F)$.
+
+  *Part 1, $n = 2$ and $F$ with more than $3$ elements.* The elements $a \in F$ with $a^2 = 1$ are the roots of $x^2 - 1$, and a polynomial of degree $2$ over a field has at most $2$ roots. Since $F^\ast$ has at least $3$ elements, there is $a \in F^\ast$ with $a^2 \ne 1$. Let $D = \mathrm{diag}(a, a^{-1}) \in SL_2(F)$. By part 4 of [[grp.linear.elementary-matrix-relations]], $[D, E_{12}(x)] = E_{12}((a^2 - 1)x)$ and $[D, E_{21}(x)] = E_{21}((a^{-2} - 1)x)$, and both $a^2 - 1$ and $a^{-2} - 1$ are non-zero. Given $c$, take $x = c/(a^2 - 1)$ in the first and $x = c/(a^{-2} - 1)$ in the second: $E_{12}(c)$ and $E_{21}(c)$ are commutators.
+
+  *Part 2.* The determinant is a homomorphism from $GL_n(F)$ to the abelian group $F^\ast$ with kernel $SL_n(F)$ ([[grp.linear.sl-normal-in-gl]]), so $GL_n(F)/SL_n(F)$ is abelian and $GL_n(F)' \le SL_n(F)$. For the other inclusion, first let $F$ have at least $3$ elements and choose $a \in F^\ast$ with $a \ne 1$. For $i \ne j$ let $D_i$ be the diagonal matrix with $a$ in position $i$ and $1$ elsewhere, an element of $GL_n(F)$. By part 4 of [[grp.linear.elementary-matrix-relations]], $[D_i, E_{ij}(x)] = E_{ij}((a - 1)x)$, so taking $x = c/(a - 1)$ shows that every $E_{ij}(c)$ is a commutator in $GL_n(F)$, and $SL_n(F) \le GL_n(F)'$ by [[grp.linear.transvections-generate]]. This covers $GL_2(\mathbb{F}_3)$, where part 1 does not apply. If $F = \mathbb{F}_2$, then $\det$ takes only the value $1$, so $GL_n(\mathbb{F}_2) = SL_n(\mathbb{F}_2)$, and for $n \ge 3$ part 1 gives $GL_n(\mathbb{F}_2)' = SL_n(\mathbb{F}_2)' = SL_n(\mathbb{F}_2)$. The only case left out is $n = 2$, $F = \mathbb{F}_2$. $\blacksquare$
+
+
+  The proof uses $n \ge 3$ or $\lvert F \rvert > 3$ exactly once, to find room for a commutator, and its failure in the remaining cases is not a weakness of the proof: [[grp.linear.false-sl2-always-perfect]] shows that both $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_3)$ have abelian quotients of order $2$ and $3$. Only one proof is given. Over a finite field one could instead count, but the identity above is shorter and works over every field.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 325
+  last: 342
+cited_uses:
+- atom: grp.linear.elementary-matrix-relations
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
+    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
+    degree $2$ over a field has at most two roots.'
+- atom: grp.linear.sl-normal-in-gl
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
+    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
+    degree $2$ over a field has at most two roots.'
+- atom: grp.linear.transvections-generate
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
+    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
+    degree $2$ over a field has at most two roots.'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
+    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
+    degree $2$ over a field has at most two roots.'
+legacy_target: grp.linear.sl-perfect
+references:
+- grp.linear.elementary-matrix-relations
+- grp.linear.false-sl2-always-perfect
+- grp.linear.sl-normal-in-gl
+- grp.linear.transvections-generate
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4),
+    [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$
+    over a field has at most two roots.'
+  packaging:
+  - Direct, by cases on $n$ and on the size of $F$.

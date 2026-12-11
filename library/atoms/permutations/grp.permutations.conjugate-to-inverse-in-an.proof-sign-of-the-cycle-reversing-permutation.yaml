@@ -1,0 +1,61 @@
+id: grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on inverses.**
+
+  *Idea.* Reversing each cycle carries $x$ to $x^{-1}$, and on a cycle of odd length $k$ the reversal is a product of $(k-1)/2$ transpositions. When the centraliser is even, every conjugator from $x$ to $x^{-1}$ has the sign of this one.
+
+  $x^{-1}$ has the same cycle type as $x$ by [[grp.permutations.conjugate-to-coprime-powers]], so it lies in the $S_n$-class $K$ of $x$.
+
+  *Part 1.* By [[grp.permutations.class-splitting-in-an]] the class $K$ does not split, so it is the $A_n$-class of $x$, and $x^{-1} \in K$.
+
+  *Part 2.* Write $x = \gamma_1 \cdots \gamma_m$ with $\gamma_j = (a_{j,1}\,a_{j,2}\,\dots\,a_{j,k_j})$, every point in exactly one cycle. Let $r$ fix each $a_{j,1}$ and send $a_{j,i}$ to $a_{j,k_j + 2 - i}$ for $2 \le i \le k_j$. Applying $r$ to the entries of $\gamma_j$ gives $(a_{j,1}\,a_{j,k_j}\,a_{j,k_j-1}\,\dots\,a_{j,2})$, which is $\gamma_j^{-1}$: it sends each entry to the one before it in $\gamma_j$. By [[grp.permutations.conjugation-relabels]], $r x r^{-1} = \gamma_1^{-1} \cdots \gamma_m^{-1} = x^{-1}$, the last step because the $\gamma_j$ commute. On the $k_j$ points of $\gamma_j$, with $k_j$ odd, $r$ fixes $a_{j,1}$ and swaps the other $k_j - 1$ points in $(k_j - 1)/2$ pairs. So $r$ is a product of $\sum_j (k_j - 1)/2$ disjoint transpositions, and
+
+  $$\operatorname{sgn}(r) = \prod_{j=1}^{m} (-1)^{(k_j - 1)/2} .$$
+
+  For odd $k$, $(k-1)/2$ is odd exactly when $k \equiv 3 \pmod 4$. So $r$ is even exactly when the number of $j$ with $k_j \equiv 3 \pmod 4$ is even. No odd permutation commutes with $x$ (the third case of the proof of [[grp.permutations.class-splitting-in-an]]), so by part 3 of [[grp.permutations.conjugators-of-one-parity]] every permutation carrying $x$ to $x^{-1}$ has the sign of $r$. Hence $x$ is conjugate to $x^{-1}$ in $A_n$ exactly when $r$ is even. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 337
+  last: 354
+cited_uses:
+- atom: grp.permutations.class-splitting-in-an
+  citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
+    [[grp.permutations.conjugators-of-one-parity]].'
+- atom: grp.permutations.conjugate-to-coprime-powers
+  citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
+    [[grp.permutations.conjugators-of-one-parity]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
+    [[grp.permutations.conjugators-of-one-parity]].'
+- atom: grp.permutations.conjugators-of-one-parity
+  citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
+    [[grp.permutations.conjugators-of-one-parity]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
+    [[grp.permutations.conjugators-of-one-parity]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
+    [[grp.permutations.conjugators-of-one-parity]].'
+legacy_target: grp.permutations.conjugate-to-inverse-in-an
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugate-to-coprime-powers
+- grp.permutations.conjugation-relabels
+- grp.permutations.conjugators-of-one-parity
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]], [[grp.permutations.conjugators-of-one-parity]].'
+  packaging:
+  - Direct, by cases on the cycle type; the sign is computed cycle by cycle.

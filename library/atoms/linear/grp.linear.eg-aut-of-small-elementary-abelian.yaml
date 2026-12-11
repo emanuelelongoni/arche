@@ -1,0 +1,15 @@
+id: grp.linear.eg-aut-of-small-elementary-abelian
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (automorphisms of $C_2 \times C_2$ and of $C_3 \times C_3$).** By [[grp.linear.aut-of-elementary-abelian]], $\mathrm{Aut}(C_2 \times C_2) \cong GL_2(\mathbb{F}_2) \cong S_3$, using [[grp.linear.eg-gl2-f2-is-s3]]. This can be seen without matrices. Write the group as $\lbrace 0, a, b, c \rbrace$ with $a + b = c$, $a + c = b$, $b + c = a$ and $x + x = 0$ for each $x$. An automorphism fixes $0$ and permutes $a, b, c$. Conversely every permutation $\sigma$ of $a, b, c$, extended by $\sigma(0) = 0$, is an automorphism: the sum of two distinct non-zero elements is the third, a description that every permutation of the three respects, and $x + x = 0$ and $x + 0 = x$ are respected as well. So the automorphisms are exactly the six permutations of $a, b, c$.
+
+  For $C_3 \times C_3$ there are $|GL_2(\mathbb{F}_3)| = 48$ automorphisms, though the group has only $8$ non-identity elements and $8! = 40320$ permutations of them. An automorphism is decided by the images of two generators: any ordered pair of elements that generate the group, and there are $8 \times 6 = 48$ such pairs, as in Case 2 of the pair. Likewise $|\mathrm{Aut}(C_2^3)| = 168$ and $|\mathrm{Aut}(C_5^2)| = 480$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 376
+  last: 380
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.eg-gl2-f2-is-s3

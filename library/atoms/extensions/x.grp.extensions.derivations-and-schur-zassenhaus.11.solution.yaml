@@ -1,0 +1,72 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $Q = C_2 = \lbrace e, t \rbrace$ acting on $A = \mathbb{Z}$ by $t \cdot a = -a$. Then $H^1 \cong \mathbb{Z}/2$ and $H^2 = 0$. The middle group $\mathbb{Z} \rtimes C_2$ is the infinite dihedral group; the complements of $\mathbb{Z}$ are $K_k = \lbrace (0, e), (k, t) \rbrace$ for $k \in \mathbb{Z}$, in two classes, $k$ even and $k$ odd.
+
+  *$H^1$.* By [[grp.extensions.h1-of-cyclic]] with $n = 2$: $N(a) = a + t \cdot a = 0$ for all $a$, so $\ker N = \mathbb{Z}$, and $(1 - t)\mathbb{Z} = \lbrace a + a \rbrace = 2\mathbb{Z}$. So $H^1 \cong \mathbb{Z}/2\mathbb{Z}$.
+
+  *$H^2$.* By [[grp.extensions.h2-of-cyclic]], $H^2 \cong A^Q / N(A)$. Here $A^Q = \lbrace a : -a = a \rbrace = \lbrace 0 \rbrace$ in $\mathbb{Z}$, so $H^2 = 0$: every extension of $\mathbb{Z}$ by $C_2$ with this action splits.
+
+  *Complements.* $A \rtimes Q$ has product $(a, x)(b, y) = (a + x \cdot b, xy)$; it acts on $\mathbb{Z}$ by $(a, e) : z \mapsto z + a$ and $(a, t) : z \mapsto a - z$, faithfully, as the group of all maps $z \mapsto \pm z + a$: the infinite dihedral group ([[grp.zoo.infinite-dihedral]]). By [[grp.extensions.complements-and-h1]], the complements are the graphs $K_d$ of the derivations $d$, and $d \mapsto d(t) = k$ identifies $Z^1$ with $\mathbb{Z}$; so the complements are $K_k = \lbrace (0, e), (k, t) \rbrace$, and indeed $(k, t)^2 = (k - k, e) = (0, e)$. Two are conjugate exactly when their labels differ by an element of $(1 - t)\mathbb{Z} = 2\mathbb{Z}$. Geometrically, $(k, t)$ is the reflection of the integer line in the point $k/2$: the two classes are the reflections in integer points and in the midpoints between them.
+
+  *Why the answer uses an infinite module.* If $Q$ is finite cyclic and $A$ is finite, then $|H^1(Q, A)| = |H^2(Q, A)|$, by [[x.grp.extensions.factor-sets.13]] combined with item 3 of [[grp.extensions.h1-of-cyclic]]; so with a finite cyclic $Q$ and a finite module, $H^2 = 0$ forces $H^1 = 0$, and an example with $Q$ finite cyclic needs an infinite module. This says nothing about a $Q$ that is infinite or not cyclic, and there finite modules do occur. For $Q = \mathbb{Z}$ with the trivial action on $A = \mathbb{Z}/2$, $H^1 = \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2)$ has order $2$ (item 4 of [[grp.extensions.derivation]]), and $H^2 = 0$: every normalised $2$-cocycle is the factor set of an extension with the given action ([[grp.extensions.group-from-cocycle]]), every extension with quotient $\mathbb{Z}$ splits ([[grp.extensions.free-quotient-splits]]), and a split extension has class $0$ ([[grp.extensions.split-iff-class-zero]]). Its two complements are those of [[grp.extensions.false-coprime-without-finiteness]]. An example with $A$ and $Q$ both finite follows.
+
+  *A finite example.* Let $Q = S_3$ act on $\mathbb{F}_3^3$ by permuting coordinates: $x \cdot v$ is the vector whose coordinate at place $x(i)$ is $v_i$. This is a left action, $(xy) \cdot v = x \cdot (y \cdot v)$, because permutations compose right to left in this library ($xy$ applies $y$ first); composed the other way, the same formula would give a right action. Permuting coordinates keeps the sum of the coordinates, so $W = \lbrace v \in \mathbb{F}_3^3 : v_1 + v_2 + v_3 = 0 \rbrace$, of order $9$, is a $Q$-module. It contains the line $L = \lbrace (a, a, a) \rbrace$, since $3a = 0$, and every permutation fixes each vector of $L$. Write $\rho = (1\,2\,3)$ and $\tau = (1\,2)$.
+
+  $H^1(S_3, W) \ne 0$. Let $w_0 = (1, 0, 0)$ and $d(x) = x \cdot w_0 - w_0$. The coordinates of $d(x)$ sum to $1 - 1 = 0$, so $d$ takes values in $W$, and $d$ is a derivation, being the principal derivation of $-w_0$ in the module $\mathbb{F}_3^3$ (item 2 of [[grp.extensions.derivation]]). Suppose $d = d_b$ with $b \in W$. Then $x \cdot w_0 - w_0 = b - x \cdot b$, that is, $x \cdot (w_0 + b) = w_0 + b$, for every $x$; a vector fixed by every permutation of its coordinates is some $(c, c, c)$, whose coordinates sum to $3c = 0$, while those of $w_0 + b$ sum to $1 + 0 = 1$. So $d$ is not principal, and $[d] \ne 0$.
+
+  $H^2(S_3, W) = 0$. By [[grp.extensions.group-from-cocycle]] and [[grp.extensions.split-iff-class-zero]], as above, it is enough that every extension $1 \to W \xrightarrow{\iota} G \xrightarrow{\pi} S_3 \to 1$ with this action splits.
+
+  1. *Every lift of $\rho$ has order $3$.* Fix $g_0$ with $\pi(g_0) = \rho$; every lift of $\rho$ is $g = \iota(w)\, g_0$ with $w \in W$. By $(\dagger)$ applied twice, $g^3 = \iota(w + \rho \cdot w + \rho^2 \cdot w)\, g_0^3$, and each coordinate of $w + \rho \cdot w + \rho^2 \cdot w$ is $w_1 + w_2 + w_3 = 0$. So every lift of $\rho$ has the same cube $z = g_0^3$, which lies in $\iota(W)$ since $\rho^3 = e$, and which commutes with $g_0$; so $z = \iota(z_0)$ with $\rho \cdot z_0 = z_0$, and $z_0 \in L$, since a vector fixed by the cyclic shift has equal coordinates. The same computation with $\rho^2$, also a cyclic shift, shows that every lift of $\rho^{-1} = \rho^2$ has one common cube $z'$. Now $g_0^{-1}$ lifts $\rho^{-1}$, so $z' = z^{-1}$. And for a lift $u$ of $\tau$, $u g_0 u^{-1}$ lifts $\tau \rho \tau^{-1} = \rho^{-1}$, so $z' = u z u^{-1} = \iota(\tau \cdot z_0) = z$, since $\tau$ fixes $L$. Hence $z = z^{-1}$, so $z^2 = e$, and $z = e$ because $W$ has odd order. No lift of $\rho$ lies in $\iota(W)$, so each has order $3$.
+  2. *A lift of $\tau$ of order $2$.* The preimage $\pi^{-1}(\langle \tau \rangle)$ has order $18$, and $\iota(W)$ is an abelian normal subgroup of it of order $9$ and index $2$. By [[grp.extensions.schur-zassenhaus-abelian-kernel]] it has a complement $\lbrace e, u \rbrace$, and $\pi(u) = \tau$.
+  3. *A lift of $\rho$ inverted by $u$.* For a lift $g$ of $\rho$ put $\varphi(g) = u g^{-1} u^{-1}$, a lift of $\tau \rho^{-1} \tau = \rho$. Since $u^2 = e$, $\varphi(\varphi(g)) = u u g u^{-1} u^{-1} = g$. So $\varphi$ pairs off the $9$ lifts of $\rho$, and since $9$ is odd, some lift $g$ is paired with itself: $u g u^{-1} = g^{-1}$.
+  4. *The complement.* Let $K = \langle g, u \rangle$. From $u g = g^{-1} u$, $g^3 = e$ and $u^2 = e$, every element of $K$ is $g^i u^j$ with $0 \le i \le 2$ and $0 \le j \le 1$, so $|K| \le 6$. And $\pi(K)$ contains $\rho$ and $\tau$, which generate $S_3$, so $|K| = 6$ and $\pi$ maps $K$ bijectively onto $S_3$. Hence $K \cap \iota(W) = \lbrace e \rbrace$ and $\iota(W) K = G$: $K$ is a complement, and the extension splits.
+
+  *The complements.* For each $w \in \mathbb{F}_3^3$, the function $d^w(x) = x \cdot w - w$ takes values in $W$ and is a derivation, as shown for $w_0$ above. Since $d^w - d^{w'} = d^{w - w'}$, two vectors give the same derivation exactly when $x \cdot (w - w') = w - w'$ for every $x$, that is, when $w - w' \in L$; so the $27$ vectors give $9$ derivations. And $d^v$ is principal in $W$ exactly when $v \in W$: if $v \in W$, then $d^v = d_{-v}$ with $-v \in W$; if $d^v = d_b$ with $b \in W$, then $x \cdot (v + b) = v + b$ for every $x$, so $v + b \in L \subseteq W$ and $v \in W$. So $d^w$ and $d^{w'}$ are cohomologous exactly when $w$ and $w'$ have the same coordinate sum, and the $9$ derivations fall into $3$ classes of $3$. That there are no other derivations is not shown here: the script finds $|Z^1(S_3, W)| = 9$, by counting the complements of $W$ in $W \rtimes S_3$, a group of order $54$, and again by linear algebra over $\mathbb{F}_3$. With that count, the complements are the $9$ graphs $\lbrace (x \cdot w - w,\ x) : x \in S_3 \rbrace$, one for each $w$ modulo $L$, and two are conjugate exactly when their vectors $w$ have the same coordinate sum: $3$ classes of $3$, so $|H^1(S_3, W)| = 3$ and $|B^1| = [W : W^{S_3}] = 9 / 3$, as $W^{S_3} = L$. The script checks this list of complements and classes, and confirms $H^2 = 0$ by solving the cocycle identity as linear equations over $\mathbb{F}_3$.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 696
+  last: 730
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.11
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work,
+    so the search tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the
+    finite example: $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired
+    with itself is inverted by $u$.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work,
+    so the search tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the
+    finite example: $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired
+    with itself is inverted by $u$.'
+references:
+- grp.actions.cauchy
+- grp.actions.eg-p-equals-two-by-inverses
+- grp.extensions.complements-and-h1
+- grp.extensions.derivation
+- grp.extensions.false-coprime-without-finiteness
+- grp.extensions.false-divisible-kernel-kills-h1
+- grp.extensions.free-quotient-splits
+- grp.extensions.group-from-cocycle
+- grp.extensions.h1-of-cyclic
+- grp.extensions.h2-of-cyclic
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.extensions.split-iff-class-zero
+- grp.zoo.infinite-dihedral
+- tech.pair-off-with-an-involution
+- tech.test-against-infinite-groups
+- x.grp.extensions.factor-sets.13
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search
+    tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the finite example:
+    $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired with itself is inverted
+    by $u$.'
+  related_uses:
+  - '[[grp.extensions.false-divisible-kernel-kills-h1]] and [[grp.extensions.false-coprime-without-finiteness]]
+    are other infinite modules where a finite pattern breaks. In the answer splitting comes from $A^Q
+    = 0$, not from a free quotient as in [[grp.extensions.free-quotient-splits]]. [[grp.actions.eg-p-equals-two-by-inverses]],
+    the case $p = 2$ of [[grp.actions.cauchy]], pairs off the elements of a group by $x \mapsto x^{-1}$
+    as the finite example pairs off lifts.'

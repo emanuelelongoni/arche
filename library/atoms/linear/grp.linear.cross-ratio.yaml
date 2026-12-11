@@ -1,0 +1,21 @@
+id: grp.linear.cross-ratio
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Definition and theorem (the cross-ratio).** Let $(z_1, z_2, z_3, z_4)$ be an ordered quadruple of distinct points of $P^1(F)$, and let $g$ be the element of $PGL_2(F)$ with $g \cdot (z_1, z_2, z_3) = (\infty, 0, 1)$ ([[grp.linear.pgl2-sharply-three-transitive]]). The *cross-ratio* is $\operatorname{cr}(z_1, z_2, z_3, z_4) = g \cdot z_4$. Since $g$ is injective and $z_4$ differs from $z_1, z_2, z_3$, the cross-ratio lies in $F \setminus \lbrace 0, 1 \rbrace$. By the formula of [[grp.linear.pgl2-sharply-three-transitive]], for $z_1, \dots, z_4 \in F$,
+
+  $$\operatorname{cr}(z_1, z_2, z_3, z_4) = \frac{(z_4 - z_2)(z_3 - z_1)}{(z_4 - z_1)(z_3 - z_2)},$$
+
+  and if one of the points is $\infty$ the two factors containing it are deleted.
+
+  1. $\operatorname{cr}(h \cdot z_1, h \cdot z_2, h \cdot z_3, h \cdot z_4) = \operatorname{cr}(z_1, z_2, z_3, z_4)$ for every $h \in PGL_2(F)$.
+  2. Two ordered quadruples of distinct points lie in the same orbit of $PGL_2(F)$ exactly when they have the same cross-ratio, and then exactly one element of $PGL_2(F)$ carries the first to the second.
+  3. Every $\lambda \in F \setminus \lbrace 0, 1 \rbrace$ occurs: $\operatorname{cr}(\infty, 0, 1, \lambda) = \lambda$.
+  4. So for $|F| \ge 3$ the orbits on ordered quadruples of distinct points correspond to the elements of $F \setminus \lbrace 0, 1 \rbrace$. Over $\mathbb{F}_q$ there are $q - 2$ of them, and $PGL_2(\mathbb{F}_q)$ is $4$-transitive on $P^1(\mathbb{F}_q)$ only for $q = 3$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 167
+  last: 178
+references:
+- grp.linear.pgl2-sharply-three-transitive

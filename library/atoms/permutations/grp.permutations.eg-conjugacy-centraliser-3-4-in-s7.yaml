@@ -1,0 +1,16 @@
+id: grp.permutations.eg-conjugacy-centraliser-3-4-in-s7
+kind: example
+cluster: permutations
+status: draft
+body: '**Example (a centraliser that is just the cyclic group).** Let $s = (1\,2\,3)(4\,5\,6\,7)$ in $S_7$.
+  Its cycle lengths, $3$ and $4$, are distinct and there is no fixed point, so by [[grp.permutations.centraliser-distinct-cycle-lengths]]
+  the centraliser is $\lbrace (1\,2\,3)^a (4\,5\,6\,7)^b \rbrace$, of order $3 \cdot 4 = 12$. The element
+  $s$ itself has order $\operatorname{lcm}(3, 4) = 12$, so here $C_{S_7}(s) = \langle s \rangle$: indeed
+  $s^4 = (1\,2\,3)$ and $s^9 = (4\,5\,6\,7)$, so both cycles are powers of $s$. The class of $s$ has $5040
+  / 12 = 420$ elements.'
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 399
+  last: 401
+references:
+- grp.permutations.centraliser-distinct-cycle-lengths

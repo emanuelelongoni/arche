@@ -1,0 +1,18 @@
+id: grp.cosets.eg-squaring-on-residues
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (a rule on cosets that is not a function, and two that are).** A rule that names a coset by a representative defines a function only if equal cosets give equal answers. Let $E = 2\mathbb{Z}$ in $\mathbb{Z}$.
+
+  - *$a + E \mapsto a^2$, into $\mathbb{Z}$: not well defined.* $3 + E = 5 + E$ because $5 - 3 = 2 \in E$, but $3^2 = 9$ and $5^2 = 25$.
+  - *$a + E \mapsto a^2 + E$, into $\mathbb{Z}/2\mathbb{Z}$: well defined.* If $a' = a + 2k$ then $a'^2 = a^2 + 2(2ak + 2k^2)$, so $a'^2 + E = a^2 + E$. In fact $a^2 + E = a + E$, since $a^2 - a = a(a-1)$ is a product of two consecutive integers, one of them even.
+  - *$a + E \mapsto a^2 + 4\mathbb{Z}$, into $\mathbb{Z}/4\mathbb{Z}$: well defined*, because $a'^2 - a^2 = 4(ak + k^2)$. But $a + E \mapsto a + 4\mathbb{Z}$ is not: $1 + E = 3 + E$ while $1 + 4\mathbb{Z} \ne 3 + 4\mathbb{Z}$.
+
+  The check is always the same: take $a$ and $a'$ with $aN = a'N$, write $a' = an$, and compare the outputs ([[grp.cosets.quotient-group]], part 4).
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 433
+  last: 441
+references:
+- grp.cosets.quotient-group

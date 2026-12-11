@@ -1,0 +1,17 @@
+id: grp.foundations.generated-by-commuting
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (commuting generators).** Let $S \subseteq G$ be a set whose elements commute in pairs: $st = ts$ for all $s, t \in S$. Then:
+
+  1. $\langle S \rangle$ is abelian;
+  2. every element of $\langle S \rangle$ is a product $s_1^{k_1} s_2^{k_2} \cdots s_r^{k_r}$ with $r \ge 0$, with $s_1, \dots, s_r$ *distinct* elements of $S$ and $k_1, \dots, k_r \in \mathbb{Z}$.
+
+  In particular, if $S = \lbrace a_1, \dots, a_r \rbrace$ is finite, then $\langle S \rangle = \lbrace a_1^{k_1} \cdots a_r^{k_r} : k_1, \dots, k_r \in \mathbb{Z} \rbrace$, and in additive notation in an abelian group $\langle a_1, \dots, a_r \rangle = \lbrace k_1 a_1 + \dots + k_r a_r : k_i \in \mathbb{Z} \rbrace$. Without the hypothesis that the elements commute, part 2 fails already for two elements of $S_3$ ([[grp.foundations.false-join-is-product-set]]).
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 160
+  last: 167
+references:
+- grp.foundations.false-join-is-product-set

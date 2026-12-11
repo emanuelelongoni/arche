@@ -1,0 +1,19 @@
+id: grp.order.union-of-chain-of-subgroups
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (unions of chains of subgroups).** Let $G$ be a group and $\mathcal{C}$ a non-empty set of subgroups of $G$ that is *directed*: any two members of $\mathcal{C}$ lie in a common member. Every chain of subgroups is directed, since of two members the larger one contains both. Let $U = \bigcup \mathcal{C}$. Then:
+
+  1. $U$ is a subgroup of $G$.
+  2. If every member of $\mathcal{C}$ is normal in $G$, so is $U$.
+  3. If every member of $\mathcal{C}$ is abelian, so is $U$.
+  4. If $p$ is a prime and every element of every member has order a power of $p$, then every element of $U$ has order a power of $p$.
+
+  Directedness is needed for statement 1: in $V_4 = \lbrace e, a, b, ab \rbrace$ the union of $\langle a \rangle$ and $\langle b \rangle$ is not a subgroup, since it misses $ab$. The theorem does not say that every property passes to the union: being proper, finite, cyclic or finitely generated does not ([[grp.order.false-union-of-chain-of-proper]] and Exercise 7).
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 172
+  last: 181
+references:
+- grp.order.false-union-of-chain-of-proper

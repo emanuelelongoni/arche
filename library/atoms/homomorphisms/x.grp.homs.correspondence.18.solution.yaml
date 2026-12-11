@@ -1,0 +1,38 @@
+id: x.grp.homs.correspondence.18.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** False in general; true when $[G : N]$ is finite.
+
+  *When $[G:N]$ is finite.* $[G:N] = [G:M]\,[M:N]$ ([[grp.cosets.index-multiplicative]]), with $[M:N] \ge 2$ because $N \ne M$. So $|G/N| = [G:N] > [G:M] = |G/M|$, and groups of different finite orders are not isomorphic. In particular the statement holds for every finite group.
+
+  *A witness.* Let $G$ be the group of all sequences $(a_1, a_2, a_3, \dots)$ of integers with only finitely many non-zero terms, under termwise addition. It is abelian, so every subgroup is normal. Let $N = \lbrace 0 \rbrace$ and let $M$ be the subgroup of sequences that are zero from the second term on; $N$ is a proper subgroup of $M$. The map $\sigma : G \to G$, $\sigma(a_1, a_2, a_3, \dots) = (a_2, a_3, a_4, \dots)$, which deletes the first term, is a homomorphism, it is surjective (any sequence $(b_1, b_2, \dots)$ is the image of $(0, b_1, b_2, \dots)$), and its kernel is $M$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/M \cong G = G/N$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 894
+  last: 911
+solves: x.grp.homs.correspondence.18
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.test-against-infinite-groups]], [[tech.identify-a-quotient-by-a-surjection]] (the
+    shift is a surjection with kernel $M$).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], [[tech.identify-a-quotient-by-a-surjection]] (the
+    shift is a surjection with kernel $M$).'
+references:
+- grp.cosets.index-multiplicative
+- grp.homs.false-injective-endo-onto
+- grp.homs.first-isomorphism
+- grp.zoo.q-and-q-mod-z
+- tech.identify-a-quotient-by-a-surjection
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], [[tech.identify-a-quotient-by-a-surjection]] (the shift is
+    a surjection with kernel $M$).'
+  related_uses:
+  - A group isomorphic to a proper quotient of itself is called non-Hopfian; the shift is the same phenomenon
+    as an injective endomorphism that is not onto ([[grp.homs.false-injective-endo-onto]]), read for quotients.
+    Among the standard groups, a Prüfer group divided by its subgroup of order $p$ is again isomorphic
+    to itself ([[grp.zoo.q-and-q-mod-z]]).

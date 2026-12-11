@@ -1,0 +1,51 @@
+id: x.grp.extensions.extension-problem.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  *$D$ is a group.* Each $a \mapsto x \cdot a$ is an automorphism of $N$, so if $d, d' \in D$ then $(d + d')(xy) = d(x) + x\cdot d(y) + d'(x) + x \cdot d'(y) = (d + d')(x) + x \cdot (d + d')(y)$, using that $N$ is abelian; likewise for $-d$ and for the zero function. So $D$ is a subgroup of the abelian group of all functions $Q \to N$.
+
+  *From a self-equivalence to an element of $D$.* Let $\theta$ be a self-equivalence. For $g \in G$, $\pi(\theta(g)\, g^{-1}) = \pi(g)\, \pi(g)^{-1} = e$, so $\theta(g)\, g^{-1} \in \iota(N)$; define $\delta(g) \in N$ by $\iota(\delta(g)) = \theta(g)\, g^{-1}$. If $\pi(h) = \pi(g)$ then $h = \iota(a)\, g$ for some $a \in N$, and
+
+  $$\theta(h)\, h^{-1} = \theta(\iota(a))\, \theta(g)\, g^{-1}\, \iota(a)^{-1} = \iota(a)\, \big(\theta(g) g^{-1}\big)\, \iota(a)^{-1} = \theta(g)\, g^{-1},$$
+
+  using $\theta \iota = \iota$ and that $\iota(N)$ is abelian. So $\delta(g)$ depends only on $\pi(g)$: there is a function $d \colon Q \to N$ with
+
+  $$\theta(g) = \iota\big(d(\pi(g))\big)\, g \qquad \text{for all } g \in G .$$
+
+  For $x, y \in Q$ choose lifts $g, h$; then $gh$ lifts $xy$, and
+
+  $$\theta(g)\theta(h) = \iota(d(x))\, g\, \iota(d(y))\, h = \iota(d(x))\, \big(g\, \iota(d(y))\, g^{-1}\big)\, gh = \iota\big(d(x) + x \cdot d(y)\big)\, gh .$$
+
+  Since $\theta(gh) = \iota(d(xy))\, gh$ and $\theta(gh) = \theta(g)\theta(h)$, injectivity of $\iota$ gives $d(xy) = d(x) + x \cdot d(y)$: $d \in D$.
+
+  *From an element of $D$ to a self-equivalence.* Given $d \in D$, put $\theta_d(g) = \iota(d(\pi(g)))\, g$. The computation above, read backwards, shows $\theta_d(gh) = \theta_d(g)\theta_d(h)$. From $d(e) = d(e) + e \cdot d(e) = 2 d(e)$ we get $d(e) = 0$, so $\theta_d(\iota(a)) = \iota(a)$; and $\pi(\theta_d(g)) = \pi(g)$ because $\iota(N) = \ker \pi$. So $\theta_d$ is a morphism from the extension to itself, an automorphism of $G$ by [[grp.extensions.equivalence-is-isomorphism]].
+
+  *The two constructions are inverse, and respect the operations.* The first paragraph shows $\theta = \theta_d$ for the $d$ it produces, and the $d$ produced from $\theta_d$ is $d$, by injectivity of $\iota$. Finally, since $\theta_{d'}$ does not change $\pi(g)$,
+
+  $$\theta_d\big(\theta_{d'}(g)\big) = \iota\big(d(\pi(g))\big)\, \iota\big(d'(\pi(g))\big)\, g = \iota\big((d + d')(\pi(g))\big)\, g = \theta_{d + d'}(g) .$$
+
+  So $d \mapsto \theta_d$ is an isomorphism from $(D, +)$ onto the group of self-equivalences under composition. $\blacksquare$
+
+  In particular the self-equivalences commute with one another, even when $G$ is not abelian. For the trivial action, $D$ is the group of homomorphisms $Q \to N$, which explains the coincidence in Exercise 4.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 746
+  last: 783
+solves: x.grp.extensions.extension-problem.15
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]] ($\theta(g) g^{-1}$ depends only on $\pi(g)$).'
+references:
+- grp.extensions.complements-and-h1
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.derivation
+- grp.extensions.equivalence-is-isomorphism
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]] ($\theta(g) g^{-1}$ depends only on $\pi(g)$).'
+  related_uses:
+  - The functions in $D$ are the derivations of [[grp.extensions.derivation]], and in a split extension
+    they also parametrise the complements, [[grp.extensions.complements-and-h1]]. By [[grp.extensions.count-classes-on-a-middle-group]]
+    the same group is $\ker \rho$.

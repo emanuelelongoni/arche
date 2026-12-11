@@ -1,0 +1,30 @@
+id: x.grp.order.sets-families-multisets.21.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) *Injective.* If $\pi_i \circ \varphi = \pi_i \circ \psi$ for every $i$, then for each $z$ the families $\varphi(z)$ and $\psi(z)$ have the same entry at every index, so they are equal; hence $\varphi = \psi$. *Surjective.* Given $(\varphi_i)$, define $\varphi(z)$ to be the family $(\varphi_i(z))_{i \in I}$. Its entry at $i$ lies in $X_i$, so $\varphi(z) \in P$, and $\pi_i \circ \varphi = \varphi_i$.
+
+  (b) The product $\varphi(k)\varphi(k')$ is computed entry by entry, so $\varphi(kk') = \varphi(k)\varphi(k')$ holds iff it holds at every entry, that is iff $(\pi_i \circ \varphi)(kk') = (\pi_i \circ \varphi)(k)\,(\pi_i \circ \varphi)(k')$ for every $i$. The identity of $P$ is the family of identities, so $\varphi(k) = e$ iff $(\pi_i \circ \varphi)(k) = e$ for every $i$, which says $\ker \varphi = \bigcap_i \ker(\pi_i \circ \varphi)$, the set of $k \in K$ that lie in every $\ker(\pi_i \circ \varphi)$. When $I$ is empty, $P$ has one element, the empty family ([[grp.order.product-empty-cases]]), so $\ker \varphi = K$, and the condition on $k$ is empty, so the intersection taken inside $K$ is $K$ too. $\blacksquare$
+
+  In particular, for normal subgroups $M$ and $N$ of a group $G$, the map $G \to G/M \times G/N$ by components has kernel $M \cap N$, so $G / (M \cap N)$ is isomorphic to a subgroup of $G/M \times G/N$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 932
+  last: 952
+solves: x.grp.order.sets-families-multisets.21
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]].'
+references:
+- grp.order.product-empty-cases
+- grp.products.crt
+- grp.products.product-universal-property-family
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - Part (b) is the universal property of the direct product ([[grp.products.product-universal-property-family]]).
+    The embedding of $G/(M \cap N)$ gives the Chinese remainder theorem for $\mathbb{Z}/mn$ when $m$ and
+    $n$ are coprime ([[grp.products.crt]]).

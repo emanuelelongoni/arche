@@ -1,0 +1,18 @@
+id: grp.series.eg-series-of-z12
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (all the series of $C_{12}$ without repetition).** Write $C_{12}$ as $\mathbb{Z}/12$, as in the pair. It has exactly one subgroup of each order dividing $12$, namely $\langle 12/a \rangle$ of order $a$, and a subgroup of order $a$ contains one of order $b$ exactly when $b$ divides $a$ ([[grp.foundations.subgroups-of-cyclic]]). The group is abelian, so every chain of subgroups is a normal series. A series without repetition is therefore the same thing as a chain of orders $12 = a_0 > a_1 > \cdots > a_k = 1$ in which each $a_{i+1}$ divides $a_i$, and its factors are the cyclic groups of orders $a_i / a_{i+1}$. There are eight such chains:
+
+  - length $1$: $12, 1$;
+  - length $2$: $12, 6, 1$ and $12, 4, 1$ and $12, 3, 1$ and $12, 2, 1$;
+  - length $3$: $12, 6, 3, 1$ (factors $C_2, C_2, C_3$) and $12, 6, 2, 1$ (factors $C_2, C_3, C_2$) and $12, 4, 2, 1$ (factors $C_3, C_2, C_2$).
+
+  Each series of length $3$ refines exactly three others: $12,6,3,1$ refines $12,6,1$ and $12,3,1$ and $12,1$; $12,6,2,1$ refines $12,6,1$ and $12,2,1$ and $12,1$; $12,4,2,1$ refines $12,4,1$ and $12,2,1$ and $12,1$. Of the series of length $2$, the series $12,6,1$ and $12,2,1$ are each refined by two of those of length $3$, and $12,4,1$ and $12,3,1$ by one each. No series of length $3$ refines another, and none of them has a proper refinement, because all its factors have prime order. The three of length $3$ are pairwise equivalent; the four of length $2$ fall into two equivalence classes, $\lbrace 12,6,1;\ 12,2,1 \rbrace$ with factors $C_2$ and $C_6$, and $\lbrace 12,4,1;\ 12,3,1 \rbrace$ with factors $C_3$ and $C_4$.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 333
+  last: 341
+references:
+- grp.foundations.subgroups-of-cyclic

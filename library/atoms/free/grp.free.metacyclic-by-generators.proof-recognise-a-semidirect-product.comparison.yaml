@@ -1,0 +1,23 @@
+id: grp.free.metacyclic-by-generators.proof-recognise-a-semidirect-product.comparison
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Comparing the three proofs.** All three share Step 1 (normal forms, the upper bound), Step 2 (the congruence is necessary) and the passage from a model to uniqueness; they differ in where the model comes from, and in particular in where associativity comes from.
+
+  - Proof A borrows associativity from composition of maps. It needs a guess of how $a$ and $b$ should act, here on the pairs $(i, j)$ that name the normal forms $a^i b^j$: $\alpha$ and $\beta$ are left multiplication by $a$ and by $b$, read off from the product rule, since $a \cdot a^i b^j = a^{i+1} b^j$ and $b \cdot a^i b^j = a^{ti} b^{j+1}$. This is the idea that generalises: letting the generators act on the normal forms is how uniqueness of reduced words is proved in [[grp.free.reduced-words]], and coset enumeration builds such actions mechanically.
+  - Proof B asks for nothing but the formula, and checks associativity by algebra. It is self-contained, needing no construction from elsewhere, but it gives no reason why the formula should be associative, and the same direct check becomes long for richer formulas.
+  - Proof C places the group inside a general construction. It shows at once why $t^n \equiv 1$ is the condition (an action of $C_n$ needs the $n$-th power of the automorphism to be the identity), and it is the natural setting for the question of which values of $t$ give isomorphic groups (Exercise 17). Its associativity is taken from [[grp.products.semidirect-product]]. A semidirect product is usually shown to be a group either by expanding both bracketings, as in Proof B, or by realising it inside a group of bijections, as in Proof A, so at bottom Proof C typically repeats one of them.
+
+  Proofs A and B rest on different ideas; Proof C, completed in either of those usual ways, is a repackaging of A or of B, depending on how the semidirect product is shown to be a group.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 366
+  last: 389
+source_proof_group:
+- grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+- grp.free.metacyclic-by-generators.proof-check-the-formula-directly
+- grp.free.metacyclic-by-generators.proof-recognise-a-semidirect-product
+references:
+- grp.free.reduced-words
+- grp.products.semidirect-product

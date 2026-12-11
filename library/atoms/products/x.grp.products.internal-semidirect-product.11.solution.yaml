@@ -1,0 +1,35 @@
+id: x.grp.products.internal-semidirect-product.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Product.* Let $f \in E$ and $a = f(0)$. Then $s = t_{-a} \circ f$ is an isometry with $s(0) = f(0) - a = 0$, so $s \in O$, and $f = t_a s$. So $E = \mathrm{Tr}\, O$.
+
+  *Intersection.* A translation fixing the origin is $t_0$, the identity.
+
+  *Normality and the action.* For $s \in O$, linear, and $b \in \mathbb{R}^2$: $s t_b s^{-1}(x) = s(s^{-1}(x) + b) = x + s(b)$, so $s t_b s^{-1} = t_{s(b)}$. For $f = t_a s$, $f t_b f^{-1} = t_a\, t_{s(b)}\, t_{-a} = t_{s(b)}$, since translations commute. So $\mathrm{Tr}$ is normal and $E = \mathrm{Tr} \rtimes O$. Under the isomorphism $b \mapsto t_b$ from $(\mathbb{R}^2, +)$ to $\mathrm{Tr}$, the action of $s$ is $b \mapsto s(b)$: $O$ acts on the translations through its linear action on vectors. Since $O = O(2)$, relabelling $\mathrm{Tr}$ as $\mathbb{R}^2$ by $t_b \mapsto b$ ([[grp.products.semidirect-relabel-factors]]) gives $E \cong \mathbb{R}^2 \rtimes O(2)$ with the natural action.
+
+  *Orientation-preserving isometries.* The linear part $s$ of $f = t_a s$ is unique ([[grp.products.semidirect-unique-factorisation]]), and $E^+$ consists of the $t_a s$ with $\det s = 1$, so $\mathrm{Tr} \le E^+$ and $E^+ \cap O = SO(2)$. The map $t_a s \mapsto \det s$ is the projection to $O$ followed by $\det$, a homomorphism, so $E^+$, its kernel, is a subgroup. By the theorem on intermediate subgroups, $E^+ = \mathrm{Tr} \rtimes (E^+ \cap O) = \mathrm{Tr} \rtimes SO(2)$.
+
+  The first two paragraphs reprove the decomposition $f = t_a s$ of [[grp.linear.euclidean-group-decomposition]].
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 794
+  last: 815
+solves: x.grp.products.internal-semidirect-product.11
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.linear.affine-group
+- grp.linear.euclidean-group-decomposition
+- grp.products.euclidean-group
+- grp.products.semidirect-relabel-factors
+- grp.products.semidirect-unique-factorisation
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.products.euclidean-group]] does the same in $\mathbb{R}^n$; the affine group [[grp.linear.affine-group]]
+    is the same construction with $GL_n$ in place of $O(n)$.'

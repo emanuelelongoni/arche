@@ -1,0 +1,42 @@
+id: x.grp.order.modular-lattice.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) A chief series is a maximal chain from $\lbrace e \rbrace$ to $G$ in $\operatorname{NSub}(G)$ ([[grp.series.chief-series]]): its steps are covers in $\operatorname{NSub}(G)$, which is what "no normal subgroup strictly between" says. $\operatorname{NSub}(G)$ is modular ([[grp.order.modular-lattice]], statement 3(a)) and finite, and two chief series are two finite maximal chains from $\lbrace e \rbrace$ to $G$, so they have the same length by statement 1 of [[grp.order.modular-chain-lengths]].
+
+  (b) $\operatorname{Sub}(P)$ is modular since $P$ is abelian, and finite, so every $H$ has a finite maximal chain from $\lbrace e \rbrace$ and $d$ is defined. Let $K \lessdot H$ in $\operatorname{Sub}(P)$. By the correspondence theorem ([[grp.order.correspondence-lattice-isomorphism]]; $K$ is normal since $P$ is abelian), the subgroups of $H/K$ match the subgroups between $K$ and $H$, of which there are two; so $H/K$ has no subgroups but itself and the trivial one, and is cyclic of prime order ([[grp.foundations.no-proper-subgroups]]). Its order divides $|P|$, a power of $p$, so $[H : K] = p$. A maximal chain from $\lbrace e \rbrace$ to $H$ therefore has $\log_p |H|$ steps, so $d(H) = \log_p |H|$.
+
+  In $\operatorname{Sub}(P)$, $H \wedge K = H \cap K$ and $H \vee K = HK$, since $P$ is abelian. Statement 3 of [[grp.order.modular-chain-lengths]] gives $\log_p |H| + \log_p |K| = \log_p |H \cap K| + \log_p |HK|$, that is,
+
+  $$|H|\,|K| = |H \cap K|\,|HK| ,$$
+
+  the product formula ([[grp.cosets.product-formula]]). So for abelian $p$-groups the length formula of a modular lattice and the product formula are the same statement.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1028
+  last: 1051
+solves: x.grp.order.modular-lattice.11
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$,
+    whose subgroups correspond to those between $K$ and $H$.'
+references:
+- grp.cosets.product-formula
+- grp.foundations.no-proper-subgroups
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.modular-chain-lengths
+- grp.order.modular-lattice
+- grp.pgroups.maximal-subgroups
+- grp.series.chief-jordan-holder
+- grp.series.chief-series
+- grp.series.jordan-holder
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$, whose
+    subgroups correspond to those between $K$ and $H$.'
+  related_uses:
+  - '[[grp.series.chief-jordan-holder]] proves more about chief series, that their factors match; [[grp.series.jordan-holder]]
+    proves the corresponding statement for composition series; [[grp.pgroups.maximal-subgroups]] is the
+    step $[H : K] = p$ for arbitrary $p$-groups.'

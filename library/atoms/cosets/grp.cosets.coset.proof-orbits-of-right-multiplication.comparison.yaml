@@ -1,0 +1,21 @@
+id: grp.cosets.coset.proof-orbits-of-right-multiplication.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **Comparing the three proofs.** All three rest on one computation: if $a$ and $b$ differ by an element of $H$ on the right, then so do $b$ and $a$, and differences compose. By the standard of this library they are one idea in three packagings, not three ideas.
+
+  - Proof A shows which property of $H$ is used where: the identity gives reflexivity, inverses give symmetry, closure under products gives transitivity. Drop one and the corresponding property fails; [[grp.cosets.false-translates-of-any-subset-partition]] and [[grp.cosets.false-translates-of-a-submonoid-partition]] show what then goes wrong. Proof A also produces the criterion $aH = bH \iff a^{-1} b \in H$ as a by-product, since both say that $a$ and $b$ lie in one class.
+  - Proof B is the shortest and names no relation. It hides the role of each axiom inside the single step $k h^{-1} \in H$.
+  - Proof C uses the most, the theory of actions, and generalises furthest: the orbits of any group acting on any set partition it. It explains why the right cosets arise from multiplying on the left and the left cosets from multiplying on the right.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 227
+  last: 246
+source_proof_group:
+- grp.cosets.coset.proof-equivalence-relation
+- grp.cosets.coset.proof-overlapping-cosets-coincide
+- grp.cosets.coset.proof-orbits-of-right-multiplication
+references:
+- grp.cosets.false-translates-of-a-submonoid-partition
+- grp.cosets.false-translates-of-any-subset-partition

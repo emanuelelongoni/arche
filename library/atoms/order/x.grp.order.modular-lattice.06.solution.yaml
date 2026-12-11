@@ -1,0 +1,23 @@
+id: x.grp.order.modular-lattice.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines G and H do not belong.
+
+  A introduces $u$ and $v$ and must come first. C uses the value of $v \wedge y$ found in B, so B precedes C. D starts the joins ("Now"), after the meets; E uses the value of $u \vee y$ found in D. F draws the conclusion from C and E. Line G is false, and contradicts C and B: in the witness of the pair, $u \wedge y = v \wedge y$. Line H assumes what is not given: the argument starts from a failure of (M).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 907
+  last: 931
+solves: x.grp.order.modular-lattice.06
+techniques: []
+references:
+- grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond
+- grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon
+annotations:
+  technique_note:
+  - None from the registry. The lines are ordered by which quantity each one uses.
+  related_uses:
+  - These are steps (ii) and (iii) of [[grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon]];
+    the same squeeze between a known meet and a known join appears in step (c) of [[grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond]].

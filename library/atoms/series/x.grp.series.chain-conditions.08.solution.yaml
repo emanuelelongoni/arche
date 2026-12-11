@@ -1,0 +1,32 @@
+id: x.grp.series.chain-conditions.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step (2). Normality is not transitive: a normal subgroup of a normal subgroup need not be normal in the whole group.
+
+  In $D_4$, with $r$ a rotation of order $4$ and $s$ a reflection, $\langle s \rangle \trianglelefteq \langle r^2, s \rangle \trianglelefteq D_4$: the first because $\langle r^2, s \rangle$ is abelian, the second because it has index $2$. But $r s r^{-1} = r^2 s \notin \langle s \rangle$, so $\langle s \rangle$ is not normal in $D_4$ ([[grp.series.pair-reflection-in-d4-and-transposition-in-s3]]).
+
+  The claim itself is false ([[grp.series.false-max-n-passes-to-normal-subgroups]]), so no repair of step (2) can save it. Two true statements are near. If "normal" is replaced by "subnormal" throughout, step (2) becomes transitivity of subnormality and the argument is correct: Max-sn passes to normal subgroups. And if $G = N \times M$ is a direct product, then a normal subgroup $K$ of $N$ is normal in $G$, because $(n, m) K (n, m)^{-1} = nKn^{-1} = K$; so Max-n passes to direct factors.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 708
+  last: 731
+solves: x.grp.series.chain-conditions.08
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: None from the registry. Each step is tested against the definitions; the witness comes from
+    [[tech.search-the-small-groups-first]].
+references:
+- grp.homs.false-normal-upstairs-from-relative
+- grp.series.direct-factors-and-normality
+- grp.series.false-max-n-passes-to-normal-subgroups
+- grp.series.pair-reflection-in-d4-and-transposition-in-s3
+- grp.series.subnormal-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definitions; the witness comes from [[tech.search-the-small-groups-first]].
+  related_uses:
+  - '[[grp.series.subnormal-subgroup]], which exists because normality is not transitive; [[grp.homs.false-normal-upstairs-from-relative]];
+    [[grp.series.direct-factors-and-normality]].'

@@ -1,0 +1,45 @@
+id: x.grp.linear.transvections.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Marking.** The numbers in (a) and (b) are marked by a rule; the argument, and (c), are read by a person.
+
+  **Answer.** (a) $q + 1$. (b) $q - 1$ each, and $(q + 1)(q - 1) = q^2 - 1$.
+
+  (a) $\lvert SL_2(\mathbb{F}_q) \rvert = q(q^2 - 1)$ ([[grp.linear.order-of-sl]]) and $p$ does not divide $q^2 - 1$, so a Sylow $p$-subgroup has order $q$. The group $U = \lbrace E_{12}(b) : b \in \mathbb{F}_q \rbrace$ is a subgroup of order $q$ (part 1 of [[grp.linear.elementary-matrix-relations]]), so it is one. For a line $L$ of $\mathbb{F}_q^2$ let $U_L$ be the set of transvections with direction $L$, together with $I$; it is a subgroup (Exercise 6), and $U = U_{\langle e_1 \rangle}$. In dimension $2$ the fixed hyperplane of a transvection is its direction (both are $\langle u \rangle$, since $u \in \ker f$ and $\ker f$ is a line), so $U_L$ is also the set of transvections fixing the vectors of $L$, with $I$. For $g \in SL_2(\mathbb{F}_q)$, $g U g^{-1} = U_{gL}$ by part 1 of [[grp.linear.conjugacy-of-transvections]], with $L = \langle e_1 \rangle$. Every line $\langle v \rangle$ is $g\langle e_1 \rangle$ for some $g \in SL_2(\mathbb{F}_q)$: extend $v$ to a basis $v, v'$ and take $g$ with columns $v$ and $v'/\det(v \mid v')$. Distinct lines give distinct subgroups, because a transvection in $U_L$ fixes exactly the vectors of $L$. The Sylow $p$-subgroups are the conjugates of $U$ ([[grp.sylow.conjugacy]]), so they are the $U_L$, one for each of the $q + 1$ lines of $\mathbb{F}_q^2$.
+
+  (b) Each $U_L$ has $q - 1$ elements other than $I$, all transvections, and each transvection lies in exactly one $U_L$, the one for its direction. So the number of transvections is $(q + 1)(q - 1) = q^2 - 1$, as in [[grp.linear.eg-counting-transvections]]. The check $q + 1 \equiv 1 \pmod p$ and $(q + 1) \mid (q^2 - 1)$ agrees with [[grp.sylow.counting]].
+
+  (c) An element of order $p$ generates a $p$-subgroup, which lies in some Sylow $p$-subgroup ([[grp.sylow.containment]]), that is, in some $U_L$; and every non-identity element of $U_L$ is a transvection.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 777
+  last: 798
+solves: x.grp.linear.transvections.15
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: the Sylow subgroups are labelled by the lines on which $SL_2(\mathbb{F}_q)$
+    acts, and [[tech.transport-structure-along-an-isomorphism]] carries $U$ to each $U_L$ by conjugation.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.let-the-group-act]]: the Sylow subgroups are labelled by the lines on which $SL_2(\mathbb{F}_q)$
+    acts, and [[tech.transport-structure-along-an-isomorphism]] carries $U$ to each $U_L$ by conjugation.'
+references:
+- grp.linear.borel-subgroup
+- grp.linear.conjugacy-of-transvections
+- grp.linear.eg-counting-transvections
+- grp.linear.elementary-matrix-relations
+- grp.linear.order-of-sl
+- grp.linear.sylow-subgroups-of-sl2
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.counting
+- grp.sylow.sylow-of-gl
+- tech.let-the-group-act
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: the Sylow subgroups are labelled by the lines on which $SL_2(\mathbb{F}_q)$
+    acts, and [[tech.transport-structure-along-an-isomorphism]] carries $U$ to each $U_L$ by conjugation.'
+  related_uses:
+  - '[[grp.linear.sylow-subgroups-of-sl2]]; [[grp.sylow.sylow-of-gl]]; [[grp.linear.borel-subgroup]].'

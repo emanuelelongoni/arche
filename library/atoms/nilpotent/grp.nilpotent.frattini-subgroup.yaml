@@ -1,0 +1,18 @@
+id: grp.nilpotent.frattini-subgroup
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem ($\Phi(G)$ is the set of non-generators).** Call an element $x$ of a group $G$ a *non-generator* of $G$ if it can be removed from every generating set: for every subset $X$ of $G$,
+
+  $$\langle X, x \rangle = G \quad \text{implies} \quad \langle X \rangle = G .$$
+
+  Then $\Phi(G)$ is exactly the set of non-generators of $G$. This holds in every group, finite or infinite. For infinite groups the proof uses Zorn's lemma.
+
+  The word is easy to misread. A non-generator is not "an element that does not generate $G$": in $\mathbb{Z}/6$ the element $3$ does not generate the group, and it is not a non-generator ([[grp.nilpotent.eg-three-in-c6-is-not-a-non-generator]]).
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 180
+  last: 188
+references:
+- grp.nilpotent.eg-three-in-c6-is-not-a-non-generator

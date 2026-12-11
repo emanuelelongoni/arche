@@ -1,0 +1,45 @@
+id: grp.actions.few-classes.proof-element-orders
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the forward direction of Statement 2 (with Statement 1, this gives Statement 4): all non-identity elements would have one prime order.**
+
+  *Idea.* If all elements other than $e$ are conjugate, they all have the same order, which must be a prime $p$. For $p = 2$ the group is abelian; for odd $p$ every element would be conjugate to its inverse in a group of odd order.
+
+  Let $G$ be finite with exactly two classes, so $|G| \ge 2$ and all elements other than $e$ form one class. Conjugate elements have the same order ([[grp.actions.conjugacy-class]]), so every element other than $e$ has one order $m \ge 2$. For each prime $q$ dividing $|G|$, Cauchy's theorem ([[grp.actions.cauchy]]) gives an element of order $q$, so $q = m$. Hence $m$ is a prime $p$ and $p$ is the only prime dividing $|G|$.
+
+  If $p = 2$, then $g^2 = e$ for every $g$, so $G$ is abelian ([[grp.foundations.exponent-two-abelian]]); every class of an abelian group has one element, and two classes means $|G| = 2$.
+
+  If $p$ is odd, $|G|$ is a power of $p$ and so odd. Take $x \ne e$. Then $x^{-1} \ne e$, and $x^{-1} \ne x$ because $x^2 \ne e$ (the order $p$ of $x$ is odd). So $x^{-1}$ lies in the one class other than $\lbrace e \rbrace$, which is the class of $x$: $x$ is conjugate to $x^{-1}$. This contradicts Statement 1 of [[grp.actions.self-inverse-classes]]. So $p = 2$ and $|G| = 2$.
+
+  The converse is the one line of Proof A: a group of order $2$ is abelian, so each of its two elements is a class. And Statement 4 follows as at the end of Proof A, from Statement 1 and Statement 2: a group of order at least $3$ has neither one class nor two. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 364
+  last: 381
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
+    [[grp.actions.self-inverse-classes]].'
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
+    [[grp.actions.self-inverse-classes]].'
+- atom: grp.actions.self-inverse-classes
+  citation: '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
+    [[grp.actions.self-inverse-classes]].'
+- atom: grp.foundations.exponent-two-abelian
+  citation: '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
+    [[grp.actions.self-inverse-classes]].'
+legacy_target: grp.actions.few-classes
+references:
+- grp.actions.cauchy
+- grp.actions.conjugacy-class
+- grp.actions.self-inverse-classes
+- grp.foundations.exponent-two-abelian
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
+    [[grp.actions.self-inverse-classes]].'
+  packaging:
+  - Direct, with the case of odd $p$ by contradiction.

@@ -1,0 +1,18 @@
+id: grp.free.folded-graph-embeds
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a folded graph lies inside the coset graph of its subgroup).** Let $\Delta$ be a connected folded based $X$-graph with base vertex $v_0$, and let $H = L(\Delta, v_0)$.
+
+  1. The rule $v_0 \cdot w \mapsto Hw$ is a well-defined injective map from the vertices of $\Delta$ to the vertices of $\Gamma_H$. Together with the map sending an edge $u \xrightarrow{x} v$ of $\Delta$ to the edge labelled $x$ that starts at the image of $u$, it is a morphism of based graphs $\eta \colon \Delta \to \Gamma_H$, injective on vertices and on edges. It is the only morphism of based graphs from $\Delta$ to $\Gamma_H$.
+  2. If $\Delta$ is complete, $\eta$ is an isomorphism. So a connected, complete, folded based $X$-graph is the coset graph of its subgroup, and the index of that subgroup is the number of vertices.
+  3. Consequently $H \mapsto \Gamma_H$ matches the subgroups of $F(X)$ with the connected, complete, folded based $X$-graphs up to isomorphism of based graphs; and between two connected folded based graphs there is at most one morphism of based graphs.
+
+  So a folded graph determines a subgroup, and the theorem says how much of the graph the subgroup determines: all of it when the graph is complete. For graphs that are not complete see statement 5 of [[grp.free.core-graph]].
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 206
+  last: 214
+references:
+- grp.free.core-graph

@@ -1,0 +1,15 @@
+id: grp.order.false-composite-bijective.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $f \colon \lbrace 1 \rbrace \to \lbrace 1, 2 \rbrace$ the inclusion and $g \colon \lbrace 1, 2 \rbrace \to \lbrace 1 \rbrace$ the constant map. Then $g \circ f = \mathrm{id}_{\lbrace 1 \rbrace}$ is bijective, while $f$ is not surjective and $g$ is not injective.
+
+  *Where the argument fails.* What does follow is that $f$ is injective (if $f(x) = f(x')$ then $g(f(x)) = g(f(x'))$, so $x = x'$) and that $g$ is surjective (every $z$ is $g(f(x))$ for some $x$). To get more one would need the middle set $Y$ to be no larger than needed, which nothing forces. If $Y$ is finite and the same size as $X$, then $f$ is a bijection by [[grp.order.finite-injective-iff-surjective]], and then so is $g = (g \circ f) \circ f^{-1}$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 443
+  last: 451
+refutes: grp.order.false-composite-bijective
+references:
+- grp.order.finite-injective-iff-surjective

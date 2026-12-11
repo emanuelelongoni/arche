@@ -1,0 +1,23 @@
+id: x.grp.linear.psl-simple.05
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 5.** The following "proof" has exactly one wrong step. Which, and why?
+
+  *Claim.* $PSL_2(\mathbb{F}_3)$ is simple.
+
+  1. $S = SL_2(\mathbb{F}_3)$ acts $2$-transitively on the four points of $P^1(\mathbb{F}_3)$, so the action is primitive; its kernel is $\lbrace I, -I \rbrace$.
+  2. The stabiliser of $\infty$ is the group of upper triangular matrices of determinant $1$, and $A = \lbrace E_{12}(b) : b \in \mathbb{F}_3 \rbrace$ is an abelian normal subgroup of it.
+  3. The conjugates of $A$ contain every $E_{12}(b)$ and every $E_{21}(b)$, and these generate $S$.
+  4. For $a = 2$ and any $b$, $\ [\mathrm{diag}(2, 2^{-1}), E_{12}(b)] = E_{12}((2^2 - 1)b) = E_{12}(3b)$. As $b$ varies, $3b$ takes every value, because $3 \ne 0$. So every $E_{12}(c)$ is a commutator, and in the same way every $E_{21}(c)$. Hence $S$ is perfect.
+  5. By Iwasawa's criterion, $S/\lbrace I, -I \rbrace = PSL_2(\mathbb{F}_3)$ is simple.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 726
+  last: 750
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

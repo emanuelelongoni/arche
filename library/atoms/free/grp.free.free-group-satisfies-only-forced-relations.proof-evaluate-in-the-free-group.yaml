@@ -1,0 +1,30 @@
+id: grp.free.free-group-satisfies-only-forced-relations.proof-evaluate-in-the-free-group
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that a free group satisfies only forced relations.**
+
+  *Idea.* One direction maps $F(X)$ to $G$; the other takes $G$ to be $F(X)$ itself, where the value of a word is its reduced form.
+
+  *1 implies 2.* Let $\varphi \colon X \to G$. As shown in the proof of [[grp.free.universal-property]], deleting inverse pairs does not change the value of a word under $\varphi$, so the value of $w$ equals the value of $\rho(w) = \epsilon$, which is $e$.
+
+  *2 implies 1.* Take $G = F(X)$ and $\varphi$ the inclusion of $X$. The value of $w = y_1 \cdots y_k$ is the product $y_1 \ast \cdots \ast y_k$ in $F(X)$. Deleting inverse pairs does not change the value, so it equals the value of $\rho(w)$, and the value of a reduced word is that word, by statement 3 of [[grp.free.reduced-words-form-a-group]]. So the value of $w$ in $F(X)$ is $\rho(w)$, and statement 2 says it is $e = \epsilon$. $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 362
+  last: 373
+cited_uses:
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.universal-property]], [[grp.free.reduced-words-form-a-group]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.free.universal-property]], [[grp.free.reduced-words-form-a-group]].'
+legacy_target: grp.free.free-group-satisfies-only-forced-relations
+references:
+- grp.free.reduced-words-form-a-group
+- grp.free.universal-property
+annotations:
+  uses_note:
+  - '[[grp.free.universal-property]], [[grp.free.reduced-words-form-a-group]].'
+  packaging:
+  - Direct, in both directions.

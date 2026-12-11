@@ -1,0 +1,17 @@
+id: grp.classification.false-one-group-iff-prime.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $n = 15$: every group of order $15$ is cyclic ([[grp.classification.eg-order-15]]), and $15$ is not prime. It is the smallest witness, by the list up to $15$.
+
+  *Where the argument fails.* $C_a \times C_b$ is cyclic when $\gcd(a, b) = 1$ ([[grp.products.crt]]): $C_3 \times C_5 \cong C_{15}$. A non-cyclic group of order $n$ needs a repeated prime or a prime $p$ dividing $q - 1$ for another prime $q \mid n$, and $15$ has neither. The correct statement is [[grp.classification.cyclic-orders]].
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 456
+  last: 464
+refutes: grp.classification.false-one-group-iff-prime
+references:
+- grp.classification.cyclic-orders
+- grp.classification.eg-order-15
+- grp.products.crt

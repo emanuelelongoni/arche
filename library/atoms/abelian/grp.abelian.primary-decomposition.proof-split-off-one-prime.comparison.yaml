@@ -1,0 +1,24 @@
+id: grp.abelian.primary-decomposition.proof-split-off-one-prime.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the three proofs.**
+
+  - **Proof A** is one identity applied elementwise: $a = \prod_i a^{c_i q_i}$. It produces the projections $a \mapsto a^{c_i q_i}$ explicitly (these are the maps $x \mapsto 4x$ and $x \mapsto 9x$ of Case 1), and it counts very little. Parts 1 and 3 count only through Lagrange's theorem, a count of cosets, used to know that $n$ kills every element (and, in part 3, to know that $A_{p_i} = A[p_i^{e_i}]$); part 4 does not count at all, since the integer that kills $a$ is the order of $a$; and part 2 reads the sizes off the bijection $\mu$, $|A| = |A_{p_1}| \cdots |A_{p_m}|$. That part 4 needs no count is why it **generalises**: for part 4 the same identity is used with the order of the single element $a$ in place of $|A|$, so it works in any abelian group in which every element has finite order, however large, and gives a direct sum (for example $\mathbb{Q}/\mathbb{Z}$, in [[grp.abelian.eg-q-mod-z-primary]]). The sizes in part 2 are not visible in it; they need $(\ast)$, or Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]], whose proofs do not depend on this lesson).
+  - **Proof B** never writes a Bezout identity. It uses the order of a product of commuting elements, and counting, and it finds the sizes first. Counting needs $A$ finite, so it says nothing about part 4.
+  - **Proof C** is an induction built on coprime splitting. If coprime splitting is proved by Proof A of that theorem, Proof C is Proof A taken one prime at a time: the same idea in other packaging. If coprime splitting is proved by its Proof B, which compares a kernel and an image, then Proof C uses no Bezout identity either, and its idea is that of Proof B of coprime splitting ([[tech.study-the-nth-power-map]]): for a positive integer $k$, the $k$-th power map of a finite abelian group $A$ is $|A[k]|$-to-one, so its image has $|A| / |A[k]|$ elements.
+
+  So there are two ideas: Bezout on exponents (Proof A, and Proof C with Bezout inside), and counting (Proof B, and Proof C with counting inside). Both need the fact $(\ast)$ for the sizes. Only the first reaches infinite torsion groups.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 269
+  last: 292
+source_proof_group:
+- grp.abelian.primary-decomposition.proof-bezout-idempotents
+- grp.abelian.primary-decomposition.proof-coprime-orders-and-count
+- grp.abelian.primary-decomposition.proof-split-off-one-prime
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.eg-q-mod-z-primary
+- tech.study-the-nth-power-map

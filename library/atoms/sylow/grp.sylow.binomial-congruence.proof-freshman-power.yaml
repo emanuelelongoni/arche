@@ -1,0 +1,34 @@
+id: grp.sylow.binomial-congruence.proof-freshman-power
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the case $k = n$: compare coefficients of a power of $1 + x$ modulo $p$.**
+
+  *Idea.* Modulo $p$, raising to the power $p$ is additive on polynomials, so $(1 + x)^{p^n m}$ and $(1 + x^{p^n})^m$ are the same polynomial; read off the coefficient of $x^{p^n}$ on each side.
+
+  Work in the ring $\mathbb{F}_p[x]$ of polynomials with coefficients in the integers modulo $p$. For $0 < i < p$, the integer $\binom{p}{i} = \dfrac{p!}{i!\,(p-i)!}$ is divisible by $p$: the prime $p$ divides the numerator, and it divides none of the factors $1, \dots, i$ and $1, \dots, p - i$ of the denominator, all of which are less than $p$. So, by the binomial theorem,
+
+  $$(1 + y)^p = 1 + y^p \quad \text{in } \mathbb{F}_p[y] .$$
+
+  Substituting $y = x^{p^{j}}$, which respects sums and products, gives $(1 + x^{p^j})^p = 1 + x^{p^{j+1}}$. By induction on $n$, starting from $(1 + x)^{p^0} = 1 + x$,
+
+  $$(1 + x)^{p^n} = \bigl( (1 + x)^{p^{n-1}} \bigr)^p = (1 + x^{p^{n-1}})^p = 1 + x^{p^n} .$$
+
+  Raising to the power $m$:
+
+  $$(1 + x)^{p^n m} = (1 + x^{p^n})^m = \sum_{j=0}^{m} \binom{m}{j} x^{p^n j} .$$
+
+  The coefficient of $x^{p^n}$ on the left is $\binom{p^n m}{p^n}$, reduced modulo $p$. On the right, $x^{p^n j}$ has exponent $p^n$ only for $j = 1$, with coefficient $\binom{m}{1} = m$. Two equal polynomials have equal coefficients, so $\binom{p^n m}{p^n} \equiv m \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 222
+  last: 245
+cited_uses: []
+legacy_target: grp.sylow.binomial-congruence
+references: []
+annotations:
+  uses_note:
+  - The binomial theorem, and that $p$ is prime. No group theory.
+  packaging:
+  - Direct, with an induction on $n$ for the identity $(1 + x)^{p^n} = 1 + x^{p^n}$.

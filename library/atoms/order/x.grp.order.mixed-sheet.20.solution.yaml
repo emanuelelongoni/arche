@@ -1,0 +1,36 @@
+id: x.grp.order.mixed-sheet.20.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $C_{30}$. (b) $V_4$. (c) $C_4$ (or $\mathbb{Z}$). (d) The group of finitely supported sequences in $\mathbb{Z}/2$, or any infinite group $E$ with $2E = 0$.
+
+  (a) By [[grp.order.boolean-subgroup-lattice]] the group is cyclic of squarefree order with three prime factors; the least such order is $2 \cdot 3 \cdot 5 = 30$.
+
+  (b) Groups of order $1, 2, 3$ have chains of at most two subgroups, which are distributive; $C_4$ has a chain of three, distributive. $V_4$ has the diamond: it is complemented ([[grp.order.false-complemented-means-squarefree-cyclic]]) and not distributive, since with $x, y, z$ its three subgroups of order $2$, $x \wedge (y \vee z) = x \wedge V_4 = x$ while $(x \wedge y) \vee (x \wedge z) = \lbrace e \rbrace$.
+
+  (c) $\operatorname{Sub}(C_4)$ is a chain of three, distributive, and its middle element has no complement. In $\mathbb{Z}$, the lattice is distributive ([[grp.order.ore-locally-cyclic]]) and $2\mathbb{Z}$ has no complement: a subgroup $m\mathbb{Z}$ with $m \ne 0$ meets $2\mathbb{Z}$ in $\operatorname{lcm}(2, m)\mathbb{Z} \ne \lbrace 0 \rbrace$, and $\lbrace 0 \rbrace \vee 2\mathbb{Z} = 2\mathbb{Z}$.
+
+  (d) In an abelian group $E$ with $2E = 0$ every subgroup has a complement ([[x.grp.order.zorn.11]], with $p = 2$). The sequences of Exercise 6(g) form such a group, and it is infinite.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 854
+  last: 880
+solves: x.grp.order.mixed-sheet.20
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (b).'
+references:
+- grp.order.boolean-subgroup-lattice
+- grp.order.false-complemented-means-squarefree-cyclic
+- grp.order.false-lattice-complement-is-group-complement
+- grp.order.ore-locally-cyclic
+- tech.search-the-small-groups-first
+- x.grp.order.lattice.15
+- x.grp.order.zorn.11
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (b).'
+  related_uses:
+  - '[[x.grp.order.lattice.15]]; [[grp.order.false-lattice-complement-is-group-complement]]; Exercise
+    21.'

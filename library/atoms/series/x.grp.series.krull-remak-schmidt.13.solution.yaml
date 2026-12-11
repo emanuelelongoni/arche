@@ -1,0 +1,35 @@
+id: x.grp.series.krull-remak-schmidt.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Step 2 is wrong.** A normal endomorphism commutes with every *inner automorphism*; nothing makes two normal endomorphisms commute with each other. In $V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle$ let $\pi_1$ be the projection onto $\langle a \rangle$ along $\langle b \rangle$ and $p_1$ the projection onto $\langle a \rangle$ along $\langle ab \rangle$. Since $b = a \cdot ab$, we get $p_1(b) = a$ and $\pi_1(p_1(b)) = a$, while $\pi_1(b) = e$ and $p_1(\pi_1(b)) = e$.
+
+  Every other step is correct once step 2 is granted. Step 3: $\pi_i p_j \pi_i p_j = \pi_i \pi_i p_j p_j$ by commuting the middle two. Step 4: $\varepsilon(G) = \pi_i(p_j(G)) \subseteq H_i$ and $\varepsilon(G) = p_j(\pi_i(G)) \subseteq K_j$, and both projections fix an element of $H_i \cap K_j$. Step 5: [[grp.series.direct-factors-and-idempotents]], part 1, and [[grp.cosets.dedekind-law]] applied to $\operatorname{im} \varepsilon \le H_i \le G = (\operatorname{im} \varepsilon)(\ker \varepsilon)$; the two factors of $H_i$ are normal in $G$ and meet only in $e$. Step 6: $x = p_1(x) p_2(x)$.
+
+  The claim itself is false, with the same witness. What is true is that the projections of two decompositions commute when $Z(G) = 1$, because then the decompositions are equal. In general the composite $\pi_i \circ p_j$, restricted to $H_i$, is only a normal endomorphism of $H_i$, and the proof of the theorem has to work with that.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1021
+  last: 1047
+solves: x.grp.series.krull-remak-schmidt.13
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: the argument never used a property that $V_4$ lacks, although
+    the claim fails for $V_4$; the step that cannot be justified is the one that makes two projections
+    commute.'
+references:
+- grp.cosets.dedekind-law
+- grp.series.direct-factors-and-idempotents
+- grp.series.eg-exchange-in-c2-times-c4
+- grp.series.false-factors-are-unique-as-subgroups
+- tech.ask-what-the-proof-used
+- x.grp.series.fitting-lemma.07
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: the argument never used a property that $V_4$ lacks, although the
+    claim fails for $V_4$; the step that cannot be justified is the one that makes two projections commute.'
+  related_uses:
+  - '[[grp.series.false-factors-are-unique-as-subgroups]]; [[grp.series.eg-exchange-in-c2-times-c4]],
+    where $\pi \circ p_1$ is not idempotent on $\langle b \rangle$ but nilpotent; [[x.grp.series.fitting-lemma.07]],
+    a flawed proof found in the same way.'

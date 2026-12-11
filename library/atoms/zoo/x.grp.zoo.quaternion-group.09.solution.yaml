@@ -1,0 +1,27 @@
+id: x.grp.zoo.quaternion-group.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $N = \lbrace I \rbrace$: $Q_8$ itself. $N = \lbrace \pm I \rbrace$: a Klein four-group. $N = \langle A \rangle$, $\langle B \rangle$ or $\langle C \rangle$: cyclic of order $2$. $N = Q_8$: the trivial group.
+
+  Every subgroup is normal ([[grp.zoo.q8-hamiltonian]]), so the six subgroups of [[grp.zoo.q8-subgroup-lattice]] are the six normal subgroups. The quotient by $\lbrace I \rbrace$ is isomorphic to $Q_8$ by $x \mapsto x\lbrace I \rbrace$, and the quotient by $Q_8$ has one element. The quotient by the centre is a Klein four-group by [[grp.zoo.q8-classes-and-centre]]. A quotient by a subgroup of order $4$ has $8/4 = 2$ elements, and every group of order $2$ is cyclic.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 660
+  last: 675
+solves: x.grp.zoo.quaternion-group.09
+techniques: []
+references:
+- grp.solvable.derived-subgroup
+- grp.zoo.d4
+- grp.zoo.q8-classes-and-centre
+- grp.zoo.q8-hamiltonian
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The quotients are named from their orders and from the theorem on the central
+    quotient.
+  related_uses:
+  - The same list for $D_4$ gives the same quotients except that $D_4$ has more subgroups, not all normal
+    ([[grp.zoo.d4]]); the quotient by the derived subgroup is the abelianisation ([[grp.solvable.derived-subgroup]]).

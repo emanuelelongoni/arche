@@ -1,0 +1,39 @@
+id: x.grp.abelian.primary-decomposition.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $A$ have order $n = p_1^{e_1} \cdots p_m^{e_m}$.
+
+  *If $A$ is cyclic.* Every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), so each $A_{p_i}$ is cyclic.
+
+  *If each $A_{p_i}$ is cyclic.* By part 2 of [[grp.abelian.primary-decomposition]], $|A_{p_i}| = p_i^{e_i}$, so $A_{p_i}$ has a generator $g_i$ of order $p_i^{e_i}$. Put $g = g_1 g_2 \cdots g_m$. The $g_i$ commute and have pairwise coprime orders, so by [[grp.foundations.commuting-coprime-orders]], applied $m - 1$ times as in Step 2 of [[grp.abelian.primary-decomposition.proof-coprime-orders-and-count]], the order of $g$ is $p_1^{e_1} \cdots p_m^{e_m} = n$. An element of order $|A|$ generates $A$, so $A$ is cyclic. $\blacksquare$
+
+  *Units modulo $21$.* By [[grp.abelian.eg-units-mod-21]], the $2$-component is $\lbrace 1, 8, 13, 20 \rbrace$, in which every element squares to $1$; a group of order $4$ with no element of order $4$ is not cyclic. So the units modulo $21$ do not form a cyclic group.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 645
+  last: 664
+solves: x.grp.abelian.primary-decomposition.11
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'
+references:
+- grp.abelian.eg-units-mod-21
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.primary-decomposition
+- grp.abelian.primary-decomposition.proof-coprime-orders-and-count
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.subgroups-of-cyclic
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'
+  related_uses:
+  - 'The statement for $A = C_m \times C_n$ is [[grp.products.crt]]. It is also a step in one proof that
+    a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]):
+    there each $A_p$ has at most $p$ solutions of $x^p = e$, hence is cyclic.'

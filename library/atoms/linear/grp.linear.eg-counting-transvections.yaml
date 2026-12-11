@@ -1,0 +1,16 @@
+id: grp.linear.eg-counting-transvections
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (how many transvections).** Over $\mathbb{F}_q$, with $n \ge 2$, choose the pair $(u, f)$: there are $q^n - 1$ non-zero vectors $u$, and for each, the forms vanishing at $u$ form a space of dimension $n - 1$, of which $q^{n-1} - 1$ are non-zero. By part 2 of [[grp.linear.transvection-properties]] each transvection comes from exactly $q - 1$ pairs, namely $(cu, c^{-1}f)$ for $c \in \mathbb{F}_q^\ast$. So $SL_n(\mathbb{F}_q)$ contains
+
+  $$\frac{(q^n - 1)(q^{n-1} - 1)}{q - 1}$$
+
+  transvections: $q^2 - 1$ when $n = 2$, which is $3$, $8$, $15$, $24$ for $q = 2, 3, 4, 5$; and $21$ in $SL_3(\mathbb{F}_2)$, $104$ in $SL_3(\mathbb{F}_3)$. In $SL_2(\mathbb{F}_2)$ the three transvections are the three elements of order $2$; in $SL_3(\mathbb{F}_2)$ the $21$ transvections are again exactly the elements of order $2$, since an element $g$ of order $2$ in characteristic $2$ has $(g - I)^2 = g^2 - I = 0$, so the image of $g - I$ lies in its kernel; the two dimensions add up to $3$, so the rank of $g - I$ is at most $1$, and it is not $0$ because $g \ne I$. By part 1 of [[grp.linear.transvection-properties]], $g$ is a transvection.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 385
+  last: 391
+references:
+- grp.linear.transvection-properties

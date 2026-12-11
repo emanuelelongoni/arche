@@ -1,0 +1,19 @@
+id: grp.products.eg-congruent-pairs-of-integers
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (congruent pairs of integers).** Write $\mathbb{Z}$ additively and let $n \ge 1$. Reduction modulo $n$ is a surjection $\mathbb{Z} \to \mathbb{Z}/n$, and the fibre product of it with itself is
+
+  $$L_n = \lbrace (a, b) \in \mathbb{Z} \times \mathbb{Z} : a \equiv b \pmod n \rbrace .$$
+
+  It is a subdirect product of $\mathbb{Z}$ and $\mathbb{Z}$, it contains $n\mathbb{Z} \times n\mathbb{Z}$, its axis parts are $n\mathbb{Z}$ and $n\mathbb{Z}$, and $L_n/(n\mathbb{Z} \times n\mathbb{Z})$ is the graph of the identity of $\mathbb{Z}/n$. Its index in $\mathbb{Z} \times \mathbb{Z}$ is $n$: $(a, b)$ lies in the coset $(0, r) + L_n$ exactly when $b - a \equiv r$, so the $n$ cosets are those of $(0, 0), (0, 1), \dots, (0, n-1)$. Part 4 of Goursat's lemma does not apply to these infinite groups.
+
+  The same lemma finds every subdirect product of $\mathbb{Z}$ and $\mathbb{Z}$. Its axis parts are subgroups of $\mathbb{Z}$, so they are $m\mathbb{Z}$ and $m'\mathbb{Z}$ with integers $m, m' \ge 0$ ([[grp.foundations.subgroups-of-z]]), and $\mathbb{Z}/m\mathbb{Z} \cong \mathbb{Z}/m'\mathbb{Z}$. For $m, m' \ge 1$ the two quotients have orders $m$ and $m'$; for $m = 0$ (or $m' = 0$) the quotient is $\mathbb{Z}$, which is infinite; so $m = m'$. For $m = n \ge 1$, $\theta$ is an automorphism of $\mathbb{Z}/n$, which is multiplication by a unit $u$ modulo $n$ ([[grp.homs.aut-of-cyclic]]), and the subgroup is $\lbrace (x, y) : y \equiv ux \pmod n \rbrace$. For $m = 0$, $\theta$ is an automorphism of $\mathbb{Z}$. It sends $1$ to some $k$, and then $x$ to $kx$; it is onto, so $1 = kx$ for some integer $x$, and $k = \pm 1$. So $\theta$ is $x \mapsto x$ or $x \mapsto -x$, and the subgroup is the diagonal or the antidiagonal. ($n = 1$ gives $\mathbb{Z} \times \mathbb{Z}$.)
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 442
+  last: 450
+references:
+- grp.foundations.subgroups-of-z
+- grp.homs.aut-of-cyclic

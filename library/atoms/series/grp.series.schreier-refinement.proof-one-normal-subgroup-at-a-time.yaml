@@ -1,0 +1,95 @@
+id: grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the refinement theorem, part 1: one normal subgroup at a time.**
+
+  *Idea.* The top step $G \ge K_1$ of $\mathcal{K}$ is a normal subgroup $N = K_1$. Refining $\mathcal{H}$ against the series $G \ge N \ge 1$ needs only the first and second isomorphism theorems, Dedekind's law and the series that $\mathcal{H}$ induces on $N$ and on $G/N$: it cuts each factor of $\mathcal{H}$ into a piece that lives in $G/N$ and a piece that lives in $N$. The pieces in $G/N$ also refine the step $G \ge N$ of $\mathcal{K}$, and the pieces in $N$ form a series of $N$ that can be compared with the rest of $\mathcal{K}$ by induction on its length.
+
+  We prove, by induction on $n \ge 1$, the statement $P(n)$: *for every group $G$, every subnormal series $\mathcal{K}$ of $G$ of length $n$ and every subnormal series $\mathcal{H}$ of $G$ of length $m \ge 1$ have subnormal refinements that are equivalent.* The induction is over all groups at once, because the hypothesis is applied to a subgroup of $G$.
+
+  *Base, $n = 1$.* Then $\mathcal{K}$ is $G \ge 1$. The series $\mathcal{H}$ refines it: $G = H_0$ and $1 = H_m$ stand at positions $0 < m$. So $\mathcal{H}$, as a refinement of $\mathcal{H}$ and as a refinement of $\mathcal{K}$, is equivalent to itself.
+
+  *Step.* Let $n \ge 2$ and assume $P(n-1)$. Put $N = K_1$; it is normal in $K_0 = G$.
+
+  (a) *Two series of $N$.* The tail $\mathcal{K}' : N = K_1 \ge K_2 \ge \cdots \ge K_n = 1$ is a subnormal series of $N$ of length $n - 1 \ge 1$. The series $\mathcal{T} : N = H_0 \cap N \ge H_1 \cap N \ge \cdots \ge H_m \cap N = 1$ is a subnormal series of $N$ of length $m$, by part 1 of [[grp.series.series-on-subgroups-and-quotients]]. By $P(n-1)$, applied to the group $N$, they have equivalent subnormal refinements $\mathcal{T}'$ of $\mathcal{T}$ and $\mathcal{K}''$ of $\mathcal{K}'$, of a common length $\ell$, with a bijection $\tau$ of $\lbrace 0, \dots, \ell - 1 \rbrace$ such that $T'_k / T'_{k+1} \cong K''_{\tau(k)} / K''_{\tau(k)+1}$. Since $\mathcal{T}'$ refines $\mathcal{T}$, there are positions $0 = t_0 < t_1 < \cdots < t_m = \ell$ with $T'_{t_i} = H_i \cap N$.
+
+  (b) *A refinement of $\mathcal{K}$.* Let $\mathcal{K}^{+}$ be
+
+  $$G = H_0 N \ \ge\ H_1 N \ \ge\ \cdots\ \ge\ H_m N = N \ \ge\ K''_1 \ \ge\ \cdots\ \ge\ K''_\ell = 1 ,$$
+
+  the series $H_i N$ followed by $\mathcal{K}''$, the shared term $N = K''_0$ written once. Each $H_i N$ is a subgroup containing $N$, and $H_{i+1} N \trianglelefteq H_i N$, by part 2 of [[grp.series.series-on-subgroups-and-quotients]]; with $\mathcal{K}''$ subnormal, $\mathcal{K}^{+}$ is subnormal, of length $m + \ell$. It refines $\mathcal{K}$: $K_0 = G$ stands at position $0$, $K_1 = N$ at position $m \ge 1$, and each later $K_j$ at $m$ plus its position in $\mathcal{K}''$, and these positions increase strictly. Its factors are $H_i N / H_{i+1} N$ for $0 \le i < m$, followed by the factors of $\mathcal{K}''$.
+
+  (c) *A refinement of $\mathcal{H}$.* Fix $i < m$ and write $M = H_{i+1}$. For $t_i \le k \le t_{i+1}$ the term $T'_k$ lies between $T'_{t_{i+1}} = H_{i+1} \cap N$ and $T'_{t_i} = H_i \cap N$. Between $H_i$ and $H_{i+1}$ insert
+
+  $$H_i \ \ge\ M T'_{t_i} \ \ge\ M T'_{t_i + 1} \ \ge\ \cdots\ \ge\ M T'_{t_{i+1}} = M(H_{i+1} \cap N) = H_{i+1} .$$
+
+  *The first step.* $M T'_{t_i} = H_{i+1}(H_i \cap N)$ is a product of two normal subgroups of $H_i$ ($H_{i+1} \trianglelefteq H_i$ because $\mathcal{H}$ is subnormal, and $H_i \cap N \trianglelefteq H_i$ because $N \trianglelefteq G$), so it is a normal subgroup of $H_i$. The map $H_i \to H_i N / H_{i+1} N$, $g \mapsto g H_{i+1} N$, is a surjective homomorphism, and its kernel is $H_i \cap H_{i+1} N = H_{i+1}(H_i \cap N)$ by Dedekind's law with $H_{i+1} \le H_i$. (It is surjective because an element $hx$ of $H_i N$, with $h \in H_i$ and $x \in N \le H_{i+1}N$, lies in the coset $h H_{i+1} N$.) So $H_i / M T'_{t_i} \cong H_i N / H_{i+1} N$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). This is worked in full in [[x.grp.series.series-and-refinements.12]], parts (a) and (c).
+
+  *The later steps: lifting a factor of $\mathcal{T}'$.* Let $L = T'_k$ and $L' = T'_{k+1}$ with $t_i \le k < t_{i+1}$; so $L' \trianglelefteq L$ and $H_{i+1} \cap N \le L' \le L \le H_i \cap N$. We show that $ML$ and $ML'$ are subgroups, that $ML' \trianglelefteq ML$, and that $ML / ML' \cong L / L'$.
+
+  - *Subgroups.* $L$ and $L'$ lie in $H_i$, so their elements normalise $M \trianglelefteq H_i$; hence $ML = LM$ and $ML' = L'M$ are subgroups ([[grp.cosets.product-is-subgroup]]).
+  - *Normality.* Every element of $ML$ is a product of an element of $M$ and an element of $L$, so it is enough that conjugation by each of these maps $ML'$ into itself. For $l \in L$: $l M l^{-1} = M$ and $l L' l^{-1} = L'$, since $L' \trianglelefteq L$. For $x \in M$ and an element $y l'$ of $ML'$ ($y \in M$, $l' \in L'$): $x\, y l'\, x^{-1} = (x y)\,(l' x^{-1} l'^{-1})\, l'$, and $l' x^{-1} l'^{-1} \in M$ because $l' \in H_i$ normalises $M$. So $x (y l') x^{-1} \in ML'$.
+  - *The intersection.* Dedekind's law with $L' \le L$ gives $L \cap ML' = L \cap L'M = L'(M \cap L)$. Now $M \cap L \le H_{i+1} \cap N \le L'$, because $L \le N$. So $L \cap ML' = L'$.
+  - *The isomorphism.* Inside the group $ML$, the subgroup $ML'$ is normal and $L$ is a subgroup with $L \cdot ML' = ML$ (it contains $LM = ML$ and lies in $ML$). By [[grp.homs.second-isomorphism]], $ML / ML' = L(ML')/ML' \cong L / (L \cap ML') = L / L'$.
+
+  So the inserted terms make a subnormal series from $H_i$ down to $H_{i+1}$ with $1 + (t_{i+1} - t_i)$ factors: one isomorphic to $H_i N / H_{i+1} N$, then one isomorphic to $T'_k / T'_{k+1}$ for each $k$ with $t_i \le k < t_{i+1}$. Doing this for every $i$ gives a subnormal series $\mathcal{H}^{+}$. It refines $\mathcal{H}$: $H_i$ stands at position $i + t_i$, and these positions increase strictly. Its length is $\sum_{i<m} (1 + t_{i+1} - t_i) = m + \ell$, and its factors are, up to isomorphism, the $m$ groups $H_i N / H_{i+1} N$ and the $\ell$ factors of $\mathcal{T}'$, each once.
+
+  (d) *The matching.* $\mathcal{H}^{+}$ and $\mathcal{K}^{+}$ both have length $m + \ell$. Match the factor of $\mathcal{H}^{+}$ isomorphic to $H_i N / H_{i+1} N$ with the factor at position $i$ of $\mathcal{K}^{+}$, and the factor isomorphic to $T'_k / T'_{k+1}$ with the factor at position $m + \tau(k)$ of $\mathcal{K}^{+}$, which is $K''_{\tau(k)} / K''_{\tau(k)+1}$. This is a bijection of positions matching isomorphic factors, so $\mathcal{H}^{+}$ and $\mathcal{K}^{+}$ are equivalent. This proves $P(n)$. $\blacksquare$
+
+  Part 2 of the theorem follows from part 1 by deleting repeated terms, exactly as in Proof A: that argument uses only that the two refinements are equivalent refinements of the given series, and that those have no repeated terms.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 259
+  last: 301
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: grp.series.schreier-refinement.proof-butterfly-grid
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: grp.series.series-on-subgroups-and-quotients
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+- atom: x.grp.series.series-and-refinements.12
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+legacy_target: grp.series.schreier-refinement
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.product-is-subgroup
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- grp.series.refinement
+- grp.series.schreier-refinement.proof-butterfly-grid
+- grp.series.series-on-subgroups-and-quotients
+- x.grp.series.series-and-refinements.12
+annotations:
+  uses_note:
+  - '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
+    for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
+  packaging:
+  - Induction on the length $n$ of the second series, for all groups at once.

@@ -1,0 +1,30 @@
+id: grp.products.centre-of-holomorph.proof-read-off-the-three-conditions
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on the centre: the three conditions for a central pair.**
+
+  *Idea.* The centre of any semidirect product is described by three conditions; in the holomorph the second says "fixed by every automorphism" and forces the rest.
+
+  *$F$ is a central subgroup.* If $a(g) = g$ and $a(h) = h$ then $a(gh^{-1}) = gh^{-1}$, and $a(e) = e$, so $F$ is a subgroup. If $g \in F$ then in particular $c_x(g) = g$ for every $x \in G$, which says that $g$ commutes with every $x$. So $F \le Z(G)$.
+
+  *The centre.* By [[grp.products.semidirect-centre]], applied with $N = G$, $H = \operatorname{Aut}(G)$ and $\varphi$ the identity, the pair $(g, a)$ is central in $\operatorname{Hol}(G)$ if and only if (1) $a \in Z(\operatorname{Aut}(G))$; (2) $b(g) = g$ for every $b \in \operatorname{Aut}(G)$; (3) $a(m) = g^{-1} m g$ for every $m \in G$. Suppose all three hold. Condition (2) says $g \in F$, so $g$ is central in $G$, and then (3) says $a(m) = m$ for all $m$: $a = \mathrm{id}$. Conversely, if $g \in F$ and $a = \mathrm{id}$, then (1) holds, (2) is the definition of $F$, and (3) holds because $g$ is central. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 495
+  last: 507
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.products.semidirect-centre]], [[grp.cosets.centre]].'
+- atom: grp.products.semidirect-centre
+  citation: '[[grp.products.semidirect-centre]], [[grp.cosets.centre]].'
+legacy_target: grp.products.centre-of-holomorph
+references:
+- grp.cosets.centre
+- grp.products.semidirect-centre
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-centre]], [[grp.cosets.centre]].'
+  packaging:
+  - Direct.

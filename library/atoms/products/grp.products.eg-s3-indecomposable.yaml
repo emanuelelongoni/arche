@@ -1,0 +1,17 @@
+id: grp.products.eg-s3-indecomposable
+kind: example
+cluster: products
+status: draft
+body: '**Non-example ($S_3$ is not a product of two non-trivial groups).** Suppose $S_3 \cong G \times
+  H$ with $G$ and $H$ both non-trivial. The product has $|G| \cdot |H| = 6$ elements, so the two orders
+  are $2$ and $3$. A group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]) and so abelian,
+  and by [[grp.products.product-abelian-iff]] the product of two abelian groups is abelian. But $S_3$
+  is not abelian: $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$. So no such $G$ and $H$
+  exist.'
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 503
+  last: 505
+references:
+- grp.cosets.prime-order-cyclic
+- grp.products.product-abelian-iff

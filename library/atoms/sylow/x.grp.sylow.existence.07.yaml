@@ -1,0 +1,23 @@
+id: x.grp.sylow.existence.07
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 7.** The following argument claims to prove the existence theorem by induction on $|G|$. Exactly one step is wrong. Which, and why?
+
+  > Let $|G| = p^n m$ with $p \nmid m$.
+  > (1) If $n = 0$, take $\lbrace e \rbrace$. Let $n \ge 1$, and suppose the theorem holds for every group of order less than $|G|$.
+  > (2) By Cauchy's theorem $G$ has an element $x$ of order $p$; let $X = \langle x \rangle$, of order $p$.
+  > (3) The cosets of $X$ form a group $G/X$ of order $|G|/p = p^{n-1} m$.
+  > (4) Since $|G/X| < |G|$, the induction hypothesis gives a subgroup $\bar Q$ of $G/X$ of order $p^{n-1}$.
+  > (5) By the correspondence theorem, $\bar Q = Q/X$ for a subgroup $Q$ of $G$ containing $X$.
+  > (6) Then $|Q| = |\bar Q| \cdot |X| = p^n$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 568
+  last: 593
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

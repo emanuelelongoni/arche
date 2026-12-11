@@ -1,0 +1,25 @@
+id: grp.series.eg-remak-decompositions-of-small-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (Remak decompositions of five groups).**
+
+  - $C_{12} = \langle g \rangle$: $C_{12} = \langle g^3 \rangle \times \langle g^4 \rangle$, with factors of orders $4$ and $3$. By part 2 of the theorem on cyclic groups there is no other.
+  - $C_2 \times C_4$: the two coordinate subgroups are indecomposable, so the group as written is a Remak decomposition. It is one of four ([[grp.series.eg-decomposable-in-more-than-one-way]]).
+  - $D_6 = \langle r^2, s \rangle \times \langle r^3 \rangle$, a copy of $S_3$ times the centre.
+  - $S_3 \times S_3$: the two coordinate subgroups are indecomposable. The script finds that this is the only decomposition of $S_3 \times S_3$ into two factors other than $1$.
+  - $C_6 \times S_3$ has a Remak decomposition with three factors, of orders $2$, $3$ and $6$: the subgroups of orders $2$ and $3$ of $C_6 \times 1$, and $1 \times S_3$. The factor isomorphic to $S_3$ is not unique as a subgroup. Let $c$ be the element of order $2$ of $C_6$ and put
+
+  $$T = \lbrace (e, \sigma) : \sigma \text{ even} \rbrace \cup \lbrace (c, \sigma) : \sigma \text{ odd} \rbrace .$$
+
+    $T$ is the image of the injective homomorphism $\sigma \mapsto (c^{\epsilon(\sigma)}, \sigma)$, where $\epsilon(\sigma)$ is $0$ for even and $1$ for odd $\sigma$; so $T \cong S_3$. It is normal, because conjugating $(c^{\epsilon(\sigma)}, \sigma)$ by $(x, \tau)$ gives $(c^{\epsilon(\sigma)}, \tau\sigma\tau^{-1})$ and $\tau\sigma\tau^{-1}$ has the parity of $\sigma$. It meets $C_6 \times 1$ only in the identity, and $|T| \cdot 6 = 36$. So $C_6 \times S_3 = (C_6 \times 1) \times T$ as well, with $T \ne 1 \times S_3$.
+
+  In each case the number of factors and their isomorphism types came out the same in every decomposition found. That this must happen for finite groups is [[grp.series.krull-remak-schmidt]].
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 547
+  last: 561
+references:
+- grp.series.eg-decomposable-in-more-than-one-way
+- grp.series.krull-remak-schmidt

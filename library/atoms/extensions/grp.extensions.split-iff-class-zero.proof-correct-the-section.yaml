@@ -1,0 +1,43 @@
+id: grp.extensions.split-iff-class-zero.proof-correct-the-section
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that split means class zero.**
+
+  *Idea.* A section is a homomorphism exactly when its factor set is $0$, and changing the section by $c$ adds $dc$. So a homomorphic section can be reached from $s$ exactly when $-f_s$ is a coboundary.
+
+  By item 2 of [[grp.extensions.factor-set]], $s_c(x) = \iota(c(x))\, s(x)$ is a normalised section with factor set $f_s + dc$. By $(\ast)$ in that proof, $s_c(x)\, s_c(y) = \iota\big((f_s + dc)(x, y)\big)\, s_c(xy)$, so $s_c$ is a homomorphism if and only if $(f_s + dc)(x, y) = 0$ for all $x, y$ ($\iota$ is injective), that is, if and only if $dc = -f_s$.
+
+  If $E$ splits, it has a homomorphic section $\sigma$, which is normalised ([[grp.extensions.split-extension]]); then $f_\sigma = 0$ and $[E] = [f_\sigma] = 0$. Conversely, if $[E] = 0$ then $f_s = dc_0$ for some $c_0 \in C^1(Q, A)$, and $c = -c_0$ has $dc = -f_s$ because $d$ is a homomorphism ([[grp.extensions.two-cocycle]]); so $s_c$ is a homomorphic section and $E$ splits.
+
+  The standard extension $A \to A \rtimes Q \to Q$, with $a \mapsto (a, e)$ and $(a, x) \mapsto x$, is the extension $G_0$ of [[grp.extensions.group-from-cocycle]], whose section $x \mapsto (0, x)$ has factor set $0$; so its class is $0$. By item 4 of [[grp.extensions.factor-set]], the extensions with the given action and class $0$ are exactly those equivalent to it. $\blacksquare$
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 279
+  last: 292
+cited_uses:
+- atom: grp.extensions.factor-set
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]],
+    [[grp.extensions.split-extension]].'
+- atom: grp.extensions.group-from-cocycle
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]],
+    [[grp.extensions.split-extension]].'
+- atom: grp.extensions.split-extension
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]],
+    [[grp.extensions.split-extension]].'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]],
+    [[grp.extensions.split-extension]].'
+legacy_target: grp.extensions.split-iff-class-zero
+references:
+- grp.extensions.factor-set
+- grp.extensions.group-from-cocycle
+- grp.extensions.split-extension
+- grp.extensions.two-cocycle
+annotations:
+  uses_note:
+  - '[[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]],
+    [[grp.extensions.split-extension]].'
+  packaging:
+  - Direct, both directions.

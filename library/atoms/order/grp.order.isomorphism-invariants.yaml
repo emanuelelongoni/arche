@@ -1,0 +1,29 @@
+id: grp.order.isomorphism-invariants
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (what an order isomorphism carries across).** Let $f \colon P \to Q$ be an order isomorphism, let $S \subseteq P$, and let $x, y, u \in P$.
+
+  1. $u$ is an upper bound of $S$ if and only if $f(u)$ is an upper bound of $f(S)$, and $u = \sup S$ if and only if $f(u) = \sup f(S)$. So $S$ has a supremum in $P$ if and only if $f(S)$ has one in $Q$, and then $f(\sup S) = \sup f(S)$. The same holds for lower bounds and infima.
+  2. $x$ is maximal, minimal, greatest or least in $P$ if and only if $f(x)$ is maximal, minimal, greatest or least in $Q$, respectively.
+  3. $y$ covers $x$ if and only if $f(y)$ covers $f(x)$.
+  4. A subset $C \subseteq P$ is a chain (an antichain) if and only if $f(C)$ is one.
+  5. $f({\downarrow} x) = {\downarrow} f(x)$, $f({\uparrow} x) = {\uparrow} f(x)$ and $f([x, y]) = [f(x), f(y)]$, and the restrictions of $f$ to these subposets are order isomorphisms onto them.
+  6. Consequently isomorphic posets have the same number of elements, of pairs $x < y$, of covering pairs, of maximal and of minimal elements; one has a greatest (or least) element if and only if the other does; and the largest number of elements in a chain, and in an antichain, is the same for both, when it exists.
+
+  If $f$ is an anti-isomorphism instead, statements 1′ to 6′ below hold in place of 1 to 6: each is the statement of the same number with every notion on the side of $Q$ replaced by its dual, and every notion on the side of $P$ left as it is.
+
+  - **1′.** $u$ is an upper bound of $S$ if and only if $f(u)$ is a lower bound of $f(S)$, and $u = \sup S$ if and only if $f(u) = \inf f(S)$. So $S$ has a supremum in $P$ if and only if $f(S)$ has an infimum in $Q$, and then $f(\sup S) = \inf f(S)$. Likewise lower bounds and infima in $P$ go to upper bounds and suprema in $Q$.
+  - **2′.** $x$ is maximal, minimal, greatest or least in $P$ if and only if $f(x)$ is minimal, maximal, least or greatest in $Q$, respectively.
+  - **3′.** $y$ covers $x$ if and only if $f(x)$ covers $f(y)$.
+  - **4′.** $C \subseteq P$ is a chain (an antichain) if and only if $f(C)$ is one.
+  - **5′.** $f({\downarrow} x) = {\uparrow} f(x)$, $f({\uparrow} x) = {\downarrow} f(x)$ and $f([x, y]) = [f(y), f(x)]$, and the restrictions of $f$ to these subposets are anti-isomorphisms onto them.
+  - **6′.** $P$ and $Q$ have the same number of elements, of pairs $x < y$ and of covering pairs; the number of maximal elements of $P$ is the number of minimal elements of $Q$, and the other way round; $P$ has a greatest element if and only if $Q$ has a least one, and the other way round; and the largest number of elements in a chain, and in an antichain, is the same for both, when it exists.
+
+  For finite posets, statement 3 says that the Hasse diagram of $Q$ is that of $P$ with its labels changed, and, when $f$ is an anti-isomorphism, statement 3′ says that it is that of $P$ with its labels changed and turned upside down.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 213
+  last: 233
+references: []

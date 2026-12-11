@@ -1,0 +1,63 @@
+id: grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the data sheet of $F_{20}$.**
+
+  *Idea.* A map outside the translations fixes exactly one point of $\mathbb{F}_5$ and is a multiplication centred at that point. Its order is the order of its multiplier, and the subgroups it generates are the stabilisers of points.
+
+  $F_{20}$ is $\mathrm{Aff}(\mathbb{F}_5)$ of [[grp.zoo.affine-group-of-fp]], with multiplier map $\lambda$ onto $\mathbb{F}_5^\times = \lbrace 1, 2, 3, 4 \rbrace$. In $\mathbb{F}_5^\times$ the powers of $2$ are $2, 4, 3, 1$, so $2$ and $3$ have order $4$ and $4$ has order $2$ ($4^2 = 16 \equiv 1$). By (F1), $t^k m^j = t_k m_{2^j} = f_{2^j, k}$.
+
+  *Orders.* A translation $t_k$ with $k \ne 0$ has order $5$, since $t_k^n = t_{nk}$. By part 5 of [[grp.zoo.affine-group-of-fp]], $f_{c,k}$ with $c \ne 1$ has the order of $c$: $2$ for the five maps $f_{4,k}$, and $4$ for the ten maps $f_{2,k}$, $f_{3,k}$. So there are $1, 5, 10, 4$ elements of orders $1, 2, 4, 5$.
+
+  *Classes.* By (F3), the conjugates of $t_s$ are the $t_{cs}$ for all $c \in \mathbb{F}_5^\times$, so the four translations other than $e$ form one class. As in Proof A for order $21$, conjugation keeps the multiplier, because $\lambda$ maps to an abelian group, and by (F4) conjugating $f_{c,k}$ ($c \ne 1$) by the translations gives all five $f_{c,k'}$. So the classes are $\lbrace e \rbrace$, the four translations, and for each $c \in \lbrace 2, 3, 4 \rbrace$ the five maps with multiplier $c$.
+
+  *Centre.* Only $\lbrace e \rbrace$ is a class of one element, so $Z(F_{20}) = \lbrace e \rbrace$.
+
+  *Derived subgroup.* By (F3), $[m, t] = m t m^{-1} t^{-1} = t_2 t_{-1} = t_1$, so $t \in F_{20}'$ and $T \le F_{20}'$. The quotient $F_{20}/T \cong \mathbb{F}_5^\times$ is abelian, so $F_{20}' \le T$ ([[grp.solvable.derived-subgroup]]). So $F_{20}' = T$, and the quotient is $\mathbb{F}_5^\times$, cyclic of order $4$.
+
+  *Subgroups.* Their orders divide $20$ ([[grp.cosets.lagrange]]).
+
+  - *Order $5$.* A subgroup of order $5$ consists of $e$ and four elements of order $5$; there are only four, the non-identity translations. So $T$ is the only one.
+  - *Order $2$.* One for each element of order $2$: the five $\lbrace e, f_{4,k} \rbrace$.
+  - *Order $4$.* Let $K$ have order $4$. $K \cap T$ is a subgroup of both, so its order divides $4$ and $5$, and $K \cap T = \lbrace e \rbrace$. So $\lambda$ restricted to $K$ has trivial kernel and maps $K$ onto a subgroup of order $4$ of $\mathbb{F}_5^\times$, which is all of it. In particular $K$ contains a map $f$ with multiplier $2$, which has order $4$, so $K = \langle f \rangle$ is cyclic. Now read off the fixed point: $f$ fixes exactly one point $x_0$, so every power of $f$ fixes $x_0$, and $K$ lies in the stabiliser of $x_0$. The translations carry $0$ to every point, so the action on $\mathbb{F}_5$ is transitive and that stabiliser has $20 / 5 = 4$ elements ([[grp.actions.orbit-stabiliser-finite-count]]). So $K$ is the stabiliser of $x_0$. Conversely every stabiliser has order $4$, and different points have different stabilisers, since the stabiliser of $x_0$ contains the map $x \mapsto -x + 2x_0$, which fixes no other point. So there are exactly five subgroups of order $4$, the five stabilisers, all cyclic.
+  - *Order $10$.* Let $K$ have order $10$. If $K \cap T$ were $\lbrace e \rbrace$, then $\lambda$ would be injective on $K$, which is impossible since $10 > 4$. So $K \cap T$ has order $5$ and equals $T$. Then $\lambda(K) = K/T$ has order $2$, so it is $\lbrace 1, 4 \rbrace$, and $K \subseteq \lambda^{-1}(\lbrace 1, 4 \rbrace) = D$. Both have ten elements, so $K = D$. That $D \cong D_5$ is [[grp.zoo.eg-dihedral-inside-affine-group]].
+
+  In all, $1 + 5 + 5 + 1 + 1 + 1 = 14$ subgroups.
+
+  *Normal subgroups.* $T$ is the kernel of $\lambda$, and $D$ is the preimage under $\lambda$ of a subgroup of the abelian group $\mathbb{F}_5^\times$; both are normal. A subgroup of order $2$ or $4$ contains a map $f_{c,k}$ with $c \ne 1$ but not the whole class of five maps with multiplier $c$, so it is not a union of classes and not normal ([[grp.cosets.normal-union-of-classes]]). So there are exactly four normal subgroups. $\blacksquare$
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 330
+  last: 358
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.cosets.normal-union-of-classes
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.affine-group-of-fp
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.zoo.f20-data-sheet
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.cosets.normal-union-of-classes
+- grp.solvable.derived-subgroup
+- grp.zoo.affine-group-of-fp
+- grp.zoo.eg-dihedral-inside-affine-group
+annotations:
+  uses_note:
+  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct; the subgroups are sorted by order.

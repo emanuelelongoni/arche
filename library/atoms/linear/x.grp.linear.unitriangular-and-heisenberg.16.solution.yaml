@@ -1,0 +1,25 @@
+id: x.grp.linear.unitriangular-and-heisenberg.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $4$, $8$, $16$; $9$, $27$. (b) $n = p + 1$ and $n = p^2 + 1$.
+
+  (a) By part 2 of [[grp.linear.orders-of-unipotent-matrices]], $J_n$ over a field of characteristic $p$ has order the least power of $p$ that is at least $n$: over $\mathbb{F}_2$, $4 \ge 4$, $8 \ge 5$, $16 \ge 9$; over $\mathbb{F}_3$, $9 \ge 4$, $27 \ge 10$.
+
+  (b) The exponent of $U_n(\mathbb{F}_p)$ is $p^e$ with $p^e$ the least power of $p$ that is at least $n$. It is $p^2$ exactly when $p < n \le p^2$, so the least such $n$ is $p + 1$; it is $p^3$ exactly when $p^2 < n \le p^3$, so the least such $n$ is $p^2 + 1$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 991
+  last: 1009
+solves: x.grp.linear.unitriangular-and-heisenberg.16
+techniques: []
+references:
+- grp.linear.orders-of-unipotent-matrices
+- x.grp.linear.gl-and-sl.15
+annotations:
+  technique_note:
+  - None from the registry. Both parts read the order off the theorem.
+  related_uses:
+  - The table of largest orders in [[x.grp.linear.gl-and-sl.15]] is the case $n \le 5$; Exercise 12 counts
+    how many elements reach the largest order when $n = p + 1$.

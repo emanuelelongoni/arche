@@ -1,0 +1,38 @@
+id: grp.products.endomorphisms-as-matrices.proof-both-universal-properties
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that maps between sums are matrices.**
+
+  *Idea.* A homomorphism into $C \oplus D$ is a pair of homomorphisms into $C$ and into $D$ (the universal property of the product). A homomorphism out of $A \oplus B$ into an abelian group is a pair of homomorphisms out of $A$ and out of $B$ (the theorem on maps out of a product, with nothing to check). Doing both at once gives four homomorphisms.
+
+  *Part 1.* Let $\varphi : A \oplus B \to C \oplus D$ be a homomorphism. By [[grp.products.product-universal-property]], $\varphi$ is determined by the two homomorphisms $q_1 \circ \varphi : A \oplus B \to C$ and $q_2 \circ \varphi : A \oplus B \to D$, and $\varphi(x) = (q_1 \varphi(x), q_2 \varphi(x))$. Since $C$ is abelian, part 1 of [[grp.products.homs-out-of-product]] gives $q_1 \varphi(a, b) = f_{11}(a) + f_{12}(b)$ with $f_{11} = q_1 \circ \varphi \circ \iota_1$ and $f_{12} = q_1 \circ \varphi \circ \iota_2$; likewise $q_2 \varphi(a, b) = f_{21}(a) + f_{22}(b)$. So $\varphi$ is given by the formula, with $f_{ij} = q_i \circ \varphi \circ \iota_j$. This also shows the array is unique, since it is recovered from $\varphi$.
+
+  Conversely, let four homomorphisms $f_{ij}$ be given. Since $C$ is abelian, part 2 of [[grp.products.homs-out-of-product]] makes $(a, b) \mapsto f_{11}(a) + f_{12}(b)$ a homomorphism $A \oplus B \to C$, and likewise $(a, b) \mapsto f_{21}(a) + f_{22}(b)$ is a homomorphism into $D$. By [[grp.products.product-universal-property]] the pair of them is a homomorphism into $C \oplus D$, and that pair is $\varphi$.
+
+  *Part 2.* Let $(a, b) \in A \oplus B$ and write $\varphi(a, b) = (c, d)$ with $c = f_{11}(a) + f_{12}(b)$ and $d = f_{21}(a) + f_{22}(b)$. The first coordinate of $\psi(c, d)$ is
+
+  $$g_{11}(c) + g_{12}(d) = g_{11} f_{11}(a) + g_{11} f_{12}(b) + g_{12} f_{21}(a) + g_{12} f_{22}(b) ,$$
+
+  because $g_{11}$ and $g_{12}$ are homomorphisms of additive groups. Regrouping, it is $(g_{11} f_{11} + g_{12} f_{21})(a) + (g_{11} f_{12} + g_{12} f_{22})(b)$. By the uniqueness in part 1, applied to the homomorphism $\psi \circ \varphi : A \oplus B \to E \oplus F$ (part 1 holds for any four abelian groups in place of $A$, $B$, $C$, $D$), the first row of the array of $\psi \circ \varphi$ is $g_{11} f_{11} + g_{12} f_{21}$ and $g_{11} f_{12} + g_{12} f_{22}$. The second row is found in the same way from the second coordinate.
+
+  *Part 3.* Take $C = A$ and $D = B$. The identity map has $q_i \circ \mathrm{id} \circ \iota_j$ equal to the identity of the factor when $i = j$ and to the zero map when $i \ne j$. A homomorphism is an automorphism exactly when it has a two-sided inverse homomorphism, and by part 2 this means that its array has a two-sided inverse array. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 306
+  last: 325
+cited_uses:
+- atom: grp.products.homs-out-of-product
+  citation: '[[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].'
+- atom: grp.products.product-universal-property
+  citation: '[[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].'
+legacy_target: grp.products.endomorphisms-as-matrices
+references:
+- grp.products.homs-out-of-product
+- grp.products.product-universal-property
+annotations:
+  uses_note:
+  - '[[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].'
+  packaging:
+  - Direct.

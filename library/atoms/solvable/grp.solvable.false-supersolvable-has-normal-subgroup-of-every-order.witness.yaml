@@ -1,0 +1,15 @@
+id: grp.solvable.false-supersolvable-has-normal-subgroup-of-every-order.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $S_3$: its normal subgroups are $1$, $A_3$ and $S_3$, of orders $1, 3, 6$, and it has no normal subgroup of order $2$. Order $6$ is least, since every group of order less than $6$ is abelian, as shown under [[grp.solvable.false-sylow-for-smallest-prime-is-normal]].
+
+  *Where the argument fails.* The terms of a chief series have orders that are products of the factor orders from the bottom up, and the tower theorem forces the largest prime to the bottom. A divisor of $|G|$ that is not such a partial product, like $2$ in $S_3$, where the only chief series is $S_3 > A_3 > 1$, need not be the order of a normal subgroup. The subgroups of every order are found by complements, which are not normal.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 525
+  last: 533
+refutes: grp.solvable.false-supersolvable-has-normal-subgroup-of-every-order
+references:
+- grp.solvable.false-sylow-for-smallest-prime-is-normal

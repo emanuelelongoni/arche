@@ -1,0 +1,16 @@
+id: grp.free.eg-table-presentations-of-c3-and-v4
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (two multiplication-table presentations, shortened).**
+
+  *$C_3$.* Let $C_3 = \lbrace e, g, g^2 \rbrace$ and write $x_i$ for the symbol of $g^i$. The nine relators are $x_i x_j x_k^{-1}$ with $k = i + j$ modulo $3$. In the presented group: from $(i, j) = (0, 0)$, $\bar x_0 = e$; from $(1, 1)$, $\bar x_2 = \bar x_1^2$; from $(1, 2)$, $\bar x_1^3 = \bar x_1 \bar x_2 = \bar x_0 = e$. So $x_0$, $x_1^2 x_2^{-1}$ and $x_1^3$ are consequences of the nine. Conversely, if these three hold then $\bar x_i = \bar x_1^i$ for $i = 0, 1, 2$, and each table relation $\bar x_i \bar x_j = \bar x_k$ reads $\bar x_1^{i+j} = \bar x_1^{k}$, which holds because $i + j - k$ is $0$ or $3$. Each set of relators consists of consequences of the other, so the two have the same normal closure in $F(x_0, x_1, x_2)$ and the same group: the nine relators say no more than "$x_0 = e$, $x_2 = x_1^2$, $x_1^3 = e$". Removing $x_0$ and $x_2$ altogether to reach $\langle x_1 \mid x_1^3 \rangle$ changes the set of generators; that move is justified in [[grp.free.tietze-moves-preserve-the-group]].
+
+  *$V_4$.* Let $V_4 = \lbrace e, u, v, w \rbrace$ with $w = uv$, every non-identity element of order $2$, and the product of two different non-identity elements the third. There are $16$ relators $x_g x_h x_{gh}^{-1}$. They give $\bar x_e = e$, $\bar x_u^2 = \bar x_v^2 = e$, $\bar x_u \bar x_v = \bar x_w = \bar x_v \bar x_u$. Conversely, if $\bar x_e = e$, $\bar x_u^2 = \bar x_v^2 = e$, $\bar x_u \bar x_v = \bar x_v \bar x_u$ and $\bar x_w = \bar x_u \bar x_v$, then writing the element of $V_4$ with coordinates $(i, j)$ as $u^i v^j$ ($i, j \in \lbrace 0, 1 \rbrace$), each $\bar x_g$ is $\bar x_u^i \bar x_v^j$, and each table relation becomes $\bar x_u^{i+i'} \bar x_v^{j+j'} = \bar x_u^{(i+i') \bmod 2} \bar x_v^{(j+j') \bmod 2}$, which follows from the squares and the commutation. So the $16$ relators have the same normal closure as the five relators $x_e$, $x_u^2$, $x_v^2$, $[x_u, x_v]$, $x_u x_v x_w^{-1}$.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 389
+  last: 395
+references:
+- grp.free.tietze-moves-preserve-the-group

@@ -1,0 +1,75 @@
+id: grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on normal subgroups: pair each normal subgroup with the central subgroups of order $p$ inside it.**
+
+  *Idea.* Count the pairs $(N, Z)$ with $N$ normal of order $p^k$ and $Z$ a central subgroup of order $p$ inside $N$. Each $N$ holds $1$ modulo $p$ such $Z$, because $N$ meets the centre; each $Z$ lies in $1$ modulo $p$ such $N$, by induction in $G/Z$; and there are $1$ modulo $p$ such $Z$.
+
+  *A count first.* Let $A$ be a non-trivial finite abelian $p$-group. Then the number of subgroups of order $p$ of $A$ is $(p^a - 1)/(p - 1)$ for some $a \ge 1$, so it is congruent to $1$ modulo $p$. Reason: $\Omega_1(A) = \lbrace x \in A : x^p = e \rbrace$ is an elementary abelian subgroup of $A$ ([[grp.pgroups.omega-and-p-th-powers]]), of order $p^a$ for some $a$ by [[grp.cosets.lagrange]]. Every subgroup of $A$ of order $p$ lies in $\Omega_1(A)$, since its elements satisfy $x^p = e$. And $a \ge 1$: $A$ has an element $y \ne e$, of order $p^t$ with $t \ge 1$, and $y^{p^{t-1}}$ has order $p$ ([[grp.foundations.order-of-power]]) and lies in $\Omega_1(A)$. So the subgroups of order $p$ of $A$ are those of $\Omega_1(A) \cong C_p^a$ ([[grp.pgroups.elementary-abelian-classification]]), and there are $(p^a - 1)/(p - 1) = 1 + p + \cdots + p^{a-1}$ of them ([[grp.pgroups.elementary-abelian-subgroup-count]], the case $k = 1$).
+
+  *The induction.* The proof is by induction on $n$, for all $k$ at once. For every $n$, $\nu_0(G) = 1$, since $\lbrace e \rbrace$ is normal; this covers $n = 0$. Let $n \ge 1$, suppose the statement holds for groups of order $p^{n-1}$, and let $1 \le k \le n$. The centre $Z(G)$ is a non-trivial abelian $p$-group ([[grp.pgroups.centre-nontrivial]]); let $\mathcal{Z}$ be the set of its subgroups of order $p$. By the count above, $|\mathcal{Z}| \equiv 1 \pmod p$. Let
+
+  $$P = \lbrace (N, Z) : N \trianglelefteq G,\ |N| = p^k,\ Z \in \mathcal{Z},\ Z \le N \rbrace .$$
+
+  *Counted by $N$.* For a normal subgroup $N$ of order $p^k$, the $Z \in \mathcal{Z}$ with $Z \le N$ are the subgroups of order $p$ of $N \cap Z(G)$. This is an abelian $p$-group, and it is not trivial because $N \ne \lbrace e \rbrace$ ($k \ge 1$) and a non-trivial normal subgroup of a $p$-group meets the centre in more than $e$ ([[grp.pgroups.normal-meets-centre]]). By the count above it has a number of subgroups of order $p$ congruent to $1$ modulo $p$. So $|P| \equiv \nu_k(G) \pmod p$.
+
+  *Counted by $Z$.* A subgroup $Z \in \mathcal{Z}$ is central, so normal: $g z g^{-1} = z$ for all $g$ and $z \in Z$. By the correspondence theorem ([[grp.homs.correspondence]]), $N \mapsto N/Z$ is a bijection from the normal subgroups of $G$ containing $Z$ to the normal subgroups of $G/Z$, with $|N/Z| = |N|/p$. So the number of $N$ paired with $Z$ is $\nu_{k-1}(G/Z)$. Since $|G/Z| = p^{n-1}$ and $0 \le k - 1 \le n - 1$, the induction hypothesis gives $\nu_{k-1}(G/Z) \equiv 1 \pmod p$. So $|P| \equiv |\mathcal{Z}| \equiv 1 \pmod p$.
+
+  Comparing, $\nu_k(G) \equiv 1 \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 237
+  last: 256
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian-classification
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.omega-and-p-th-powers
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.counting-normal-subgroups
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.omega-and-p-th-powers
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Induction on $n$, through the quotients by central subgroups of order $p$; in the step, one set counted
+    in two ways, modulo $p$.

@@ -1,0 +1,42 @@
+id: x.grp.homs.second-isomorphism.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** No finite example exists; an infinite one does. The finite case is marked against the verdict "none exists" together with its one-line reason, the count $|HK/K| = |H|/|H \cap K| < |H|$; the verdict alone is not accepted. Many infinite examples are correct, so a reader's example is marked by checking its stated properties: $K$ is normal in $G$, $H \cap K \ne \lbrace e \rbrace$, and an explicit isomorphism $HK/K \to H$ (or a homomorphism from $HK$ onto $H$ with kernel $K$) is given. The example below is one of them.
+
+  *Finite groups.* By [[grp.homs.second-isomorphism]], $|HK/K| = |H| / |H \cap K|$. If $H \cap K \ne \lbrace e \rbrace$ this is less than $|H|$, and isomorphic groups have the same order. So no finite example exists.
+
+  *An infinite example.* Let $G$ be the set of sequences $x = (x_1, x_2, x_3, \dots)$ with each $x_i \in \mathbb{Z}/2\mathbb{Z}$ and only finitely many $x_i$ non-zero, added coordinatewise; it is an abelian group. Let $H = G$ and $K = \lbrace (t, 0, 0, \dots) : t \in \mathbb{Z}/2\mathbb{Z} \rbrace$, of order $2$. Then $H \cap K = K \ne \lbrace 0 \rbrace$ and $HK = G$. The shift $\sigma(x_1, x_2, x_3, \dots) = (x_2, x_3, \dots)$ is a homomorphism, because addition is coordinatewise. It is onto, because $y = \sigma(0, y_1, y_2, \dots)$, and its kernel is the set of sequences with $x_2 = x_3 = \dots = 0$, which is $K$. By [[grp.homs.first-isomorphism]], $G/K \cong G$, that is $HK/K \cong H$.
+
+  Dividing by a non-trivial subgroup can return a copy of the same group only when the group is infinite. Another example, for a prime $p$: the Prüfer group, the elements of $\mathbb{Q}/\mathbb{Z}$ whose order is a power of $p$ (for $\mathbb{Q}/\mathbb{Z}$ see [[grp.zoo.q-and-q-mod-z]]). The map $x \mapsto px$ sends it onto itself, since $k/p^j + \mathbb{Z} = p\,(k/p^{j+1} + \mathbb{Z})$, and its kernel is the subgroup $\lbrace k/p + \mathbb{Z} : 0 \le k < p \rbrace$ of order $p$. So, by the first isomorphism theorem, the Prüfer group divided by its subgroup of order $p$ is a copy of itself.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 660
+  last: 679
+solves: x.grp.homs.second-isomorphism.14
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.test-against-infinite-groups]]: a statement whose proof is a count is tested on an
+    infinite group. [[tech.identify-a-quotient-by-a-surjection]]: $G/K$ is identified by the shift, not
+    by listing cosets.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: a statement whose proof is a count is tested on an
+    infinite group. [[tech.identify-a-quotient-by-a-surjection]]: $G/K$ is identified by the shift, not
+    by listing cosets.'
+references:
+- grp.cosets.false-proper-subgroup-infinite-index
+- grp.homs.false-hn-over-n-is-h
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- grp.zoo.q-and-q-mod-z
+- tech.identify-a-quotient-by-a-surjection
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: a statement whose proof is a count is tested on an infinite
+    group. [[tech.identify-a-quotient-by-a-surjection]]: $G/K$ is identified by the shift, not by listing
+    cosets.'
+  related_uses:
+  - '[[grp.homs.false-hn-over-n-is-h]]; [[grp.cosets.false-proper-subgroup-infinite-index]], another count
+    that infinite groups escape.'

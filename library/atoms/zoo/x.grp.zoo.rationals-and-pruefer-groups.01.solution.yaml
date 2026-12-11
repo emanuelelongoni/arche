@@ -1,0 +1,26 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) By [[grp.zoo.q-finitely-generated-subgroups-cyclic]], $S = \langle \gcd(2 \cdot 5, 3 \cdot 6)/15 \rangle = \langle 2/15 \rangle$. Directly: $2/15 = 2 \cdot (2/3) - 6/5$, while $2/3 = 5 \cdot (2/15)$ and $6/5 = 9 \cdot (2/15)$.
+
+  (b) The elements are the $2k/15$. Such an element is an integer exactly when $15 \mid k$, so $S \cap \mathbb{Z} = 2\mathbb{Z}$ and $z_S = 2$. Since $2$ is coprime to $15$, the reduced denominator of $2k/15$ is $15/\gcd(k, 15)$, which takes the values $1, 3, 5, 15$. So $D_S = \lbrace 1, 3, 5, 15 \rbrace$, and $m_3 = m_5 = 1$ with all other $m_p = 0$.
+
+  (c) $4/5 = 6 \cdot (2/15) \in S$. $1/15 \notin S$: its numerator $1$ is not a multiple of $z_S = 2$. $2/9 \notin S$: $9$ is not a denominator of $S$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 538
+  last: 555
+solves: x.grp.zoo.rationals-and-pruefer-groups.01
+techniques: []
+references:
+- grp.zoo.q-finitely-generated-subgroups-cyclic
+- grp.zoo.z
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the formula for two generators and reads the invariants
+    off the list of multiples.
+  related_uses:
+  - The invariants of a general cyclic subgroup are found in Exercise 5; the same replacement of two generators
+    by one, for integers, gives the subgroups of [[grp.zoo.z]].

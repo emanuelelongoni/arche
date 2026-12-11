@@ -1,0 +1,19 @@
+id: grp.linear.bruhat-gl2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the Bruhat decomposition of $GL_2(F)$).** Let $w = P_{s_1} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and let $B$, $U$ be the triangular and unitriangular subgroups of $GL_2(F)$.
+
+  1. $GL_2(F)$ is the disjoint union of $B$ and $BwB$.
+  2. $BwB$ is the set of matrices in $GL_2(F)$ whose lower left entry is not $0$.
+  3. Every element of $BwB$ is $u\,w\,b$ for exactly one $u \in U$ and exactly one $b \in B$: if $g = \begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix}$ with $\gamma \ne 0$ and $\Delta = \alpha\delta - \beta\gamma$, then
+
+  $$g = \begin{pmatrix} 1 & \alpha/\gamma \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \gamma & \delta \\ 0 & -\Delta/\gamma \end{pmatrix}.$$
+
+  4. Over $\mathbb{F}_q$: $|B| = q(q-1)^2$ and $|BwB| = q\,|B| = q^2(q-1)^2$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 215
+  last: 225
+references: []

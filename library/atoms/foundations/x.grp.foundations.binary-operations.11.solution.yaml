@@ -1,0 +1,29 @@
+id: x.grp.foundations.binary-operations.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Suppose $g \circ f = \mathrm{id}_X$. If $f(x) = f(x')$, then $x = g(f(x)) = g(f(x')) = x'$; so $f$ is injective. Conversely, let $f$ be injective. If $X$ is empty, $\mathrm{Map}(X)$ has one element, the empty map, which is $\mathrm{id}_X$, and it is a left inverse of itself. Otherwise fix $x_0 \in X$. For $y \in X$, if $y = f(x)$ for some $x$, that $x$ is unique by injectivity; put $g(y) = x$. If $y$ is not a value of $f$, put $g(y) = x_0$. Then $g(f(x)) = x$ for every $x$, so $g \circ f = \mathrm{id}_X$.
+
+  (b) Suppose $f \circ h = \mathrm{id}_X$. Every $y \in X$ is $f(h(y))$, so $f$ is surjective. Conversely, let $f$ be surjective. For each $y \in X$ the set of $x$ with $f(x) = y$ is not empty; choose one element of it and call it $h(y)$. Then $f(h(y)) = y$ for every $y$, so $f \circ h = \mathrm{id}_X$. When $X$ is finite the choices can be made one at a time; when $X$ is infinite, making all of them at once is an application of the axiom of choice.
+
+  (c) If $f$ is invertible it has a left and a right inverse, so it is injective and surjective by (a) and (b). If $f$ is a bijection, it is injective and surjective, so it has a left inverse $g$ and a right inverse $h$ by (a) and (b), and $g = h$ by [[grp.foundations.inverse-in-a-monoid-unique]]; so $f$ is invertible. Its inverse is the inverse map, which sends $y$ to the unique $x$ with $f(x) = y$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 753
+  last: 774
+solves: x.grp.foundations.binary-operations.11
+techniques: []
+references:
+- grp.foundations.false-one-sided-inverse-is-two-sided
+- grp.foundations.inverse-in-a-monoid-unique
+- grp.permutations
+annotations:
+  technique_note:
+  - None from the registry. Each direction is read off the definitions of injective, surjective and inverse,
+    and part (c) applies the proposition on inverses.
+  related_uses:
+  - The invertible elements of $\mathrm{Map}(X)$ form the symmetric group of $X$ ([[grp.permutations]]).
+    For a finite $X$, injective and surjective are equivalent; that is the special case of Exercise 13
+    for $\mathrm{Map}(X)$. The shift on $\mathbb{N}$ ([[grp.foundations.false-one-sided-inverse-is-two-sided]])
+    is injective and not surjective.

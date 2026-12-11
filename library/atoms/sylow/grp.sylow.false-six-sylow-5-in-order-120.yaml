@@ -1,0 +1,23 @@
+id: grp.sylow.false-six-sylow-5-in-order-120
+kind: refuted-claim
+cluster: sylow
+status: draft
+body: |-
+  **False statement: a group of order $120$ with exactly six Sylow $5$-subgroups is isomorphic to $S_5$.**
+
+  *Why it is tempting.* In order $60$ six Sylow $5$-subgroups pin the group down as $A_5$. $S_5$ has order $120$ and six Sylow $5$-subgroups, and Proof B seems to copy over with $S_6$ in place of $A_6$ (Exercise 12 shows that it does, when the action is faithful).
+
+  *Witnesses.* Three groups of order $120$ with $n_5 = 6$ that are pairwise not isomorphic:
+
+  - $S_5$, with $25$ elements of order $2$ (ten transpositions and fifteen double transpositions) and trivial centre;
+  - $SL_2(\mathbb{F}_5)$, the $2 \times 2$ matrices of determinant $1$ over $\mathbb{F}_5$, with exactly one element of order $2$;
+  - $A_5 \times C_2$, with $15 + 1 + 15 = 31$ elements of order $2$ and centre of order $2$.
+
+  For $SL_2(\mathbb{F}_5)$: it has order $120$, as the script counts. The upper and the lower unitriangular matrices give two different subgroups of order $5$, so $n_5 \ne 1$, and $n_5 \in \lbrace 1, 6 \rbrace$ since $n_5$ divides $24$; so $n_5 = 6$. If $A \in SL_2(\mathbb{F}_5)$ has $A^2 = I$, write $t$ for its trace; the Cayley–Hamilton theorem gives $A^2 - tA + I = 0$, so $tA = 2I$. If $t = 0$ this says $2I = 0$, false in $\mathbb{F}_5$. So $t \ne 0$ and $A = (2/t) I$ is scalar, $A = \lambda I$ with $\lambda^2 = \det A = 1$, so $A = \pm I$. The only element of order $2$ is $-I$. The script also builds the group as permutations of the $24$ non-zero vectors of $\mathbb{F}_5^2$.
+
+  *Where the argument fails.* The step "the kernel of the action on the six Sylow $5$-subgroups is $\lbrace e \rbrace$" used simplicity. In $SL_2(\mathbb{F}_5)$ the central subgroup $\lbrace I, -I \rbrace$ normalises every subgroup, so it is the kernel; in $A_5 \times C_2$ the kernel is the factor $C_2$. For $S_5$ the kernel is trivial, but the image is not inside $A_6$ (a transposition acts as an odd permutation), so the step "the image is even" fails too; Exercise 12 shows that a trivial kernel already forces $S_5$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 363
+  last: 377
+references: []

@@ -1,0 +1,75 @@
+id: grp.pgroups.cyclic-index-p-normal-form.proof-cosets-and-a-central-quotient
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the normal-form theorem.**
+
+  *Idea.* The $p$ cosets of $\langle x \rangle$ are represented by $e, y, \dots, y^{p-1}$, which gives the normal form; the two congruences come from letting $y^p$ act on $x$ and letting $y$ act on $y^p$. For existence, start from a semidirect product in which the outside element has too large an order, and divide by a central subgroup that forces $y^p = x^s$.
+
+  Write $A = \langle x \rangle$.
+
+  *Part 1.* $A$ has order $N = p^{n-1}$, so index $p$, and a subgroup of index $p$ of a finite $p$-group is normal with quotient of order $p$ ([[grp.pgroups.maximal-subgroups]]). So $y x y^{-1} \in A$, say $y x y^{-1} = x^r$, and $r$ is determined modulo $N$ because $x$ has order $N$. Conjugation by $y$ is a homomorphism, so $y x^m y^{-1} = x^{rm}$ for every integer $m$, and by induction on $k \ge 0$
+
+  $$y^k x^m y^{-k} = x^{m r^k} . \tag{1}$$
+
+  In $G/A$, of order $p$, the coset $yA$ is not the identity, so it has order $p$; hence $y^p \in A$, say $y^p = x^s$, with $s$ determined modulo $N$. Now $y^p$ lies in the abelian group $A$, so it commutes with $x$, and (1) with $k = p$, $m = 1$ gives $x = y^p x y^{-p} = x^{r^p}$: so $r^p \equiv 1 \pmod N$. Also $y$ commutes with its own power $y^p = x^s$, and (1) with $k = 1$, $m = s$ gives $x^s = y x^s y^{-1} = x^{rs}$: so $s(r - 1) \equiv 0 \pmod N$.
+
+  *Part 2.* Since $yA$ has order $p$ in $G/A$, the cosets $A, yA, \dots, y^{p-1}A$ are different, and there are $p = [G : A]$ of them, so they are all the cosets. As $A$ is normal, $y^b A = A y^b$. So every element of $G$ lies in exactly one $A y^b$ with $0 \le b < p$, and is there $x^a y^b$ for exactly one $a$ with $0 \le a < N$. For the product, (1) gives $y^b x^c = x^{c r^b} y^b$, so
+
+  $$(x^a y^b)(x^c y^d) = x^a\, x^{c r^b}\, y^b y^d = x^{a + c r^b}\, y^{b+d},$$
+
+  and if $b + d \ge p$ then $y^{b+d} = y^p\, y^{b+d-p} = x^s\, y^{b+d-p}$ with $0 \le b + d - p < p$.
+
+  *Part 3.* By part 2 applied to both groups, $f \colon x_1^a y_1^b \mapsto x_2^a y_2^b$ ($0 \le a < N$, $0 \le b < p$) is a well-defined bijection. The rule of part 2 expresses the normal form of a product through $a, b, c, d$ and the residues of $r$ and $s$ modulo $N$ alone, and these residues are the same in the two groups. So $f(gh) = f(g) f(h)$ for all $g, h \in G_1$, and $f$ is an isomorphism.
+
+  *Part 4.* Let $(r, s)$ be admissible. From $r \cdot r^{p-1} \equiv 1 \pmod N$, $r$ is prime to $N$, so $\alpha \colon a \mapsto ra$ is an automorphism of the additive group $\mathbb{Z}/N$ ([[grp.homs.aut-of-cyclic]]), and $\alpha^p$ is the identity because $r^p \equiv 1$. Hence $\alpha^{pN}$ is the identity too, and $k \mapsto \alpha^k$ is a well-defined homomorphism from $\mathbb{Z}/pN$ to $\operatorname{Aut}(\mathbb{Z}/N)$. Let $S$ be the semidirect product $\mathbb{Z}/N \rtimes \mathbb{Z}/pN$ for this homomorphism ([[grp.products.semidirect-product]]): its elements are the pairs $(a, k)$ and $(a, k)(c, l) = (a + r^k c,\ k + l)$. Put $X = (1, 0)$ and $T = (0, 1)$. Then $X$ has order $N$, $T$ has order $pN$, $T X T^{-1} = X^r$, and every element of $S$ is $X^a T^k = (a, k)$ for exactly one $a$ modulo $N$ and one $k$ modulo $pN$.
+
+  The element $T^p$ commutes with $T$, and with $X$ because $T^p X T^{-p} = X^{r^p} = X$; as $X$ and $T$ generate $S$, $T^p$ is central. The element $X^{-s}$ commutes with $X$, and with $T$ because $T X^{-s} T^{-1} = X^{-rs} = X^{-s}$ (here $rs \equiv s$ is the second congruence); so $X^{-s}$ is central. Therefore
+
+  $$W = X^{-s}\, T^{p}$$
+
+  is central in $S$, and $W^k = X^{-sk}\, T^{pk}$ for every integer $k$. By the uniqueness of the form $X^a T^k$, $W^k = e$ exactly when $pk \equiv 0 \pmod{pN}$ and $sk \equiv 0 \pmod N$, that is, exactly when $N$ divides $k$. So $C = \langle W \rangle$ is a central, hence normal, subgroup of order $N$, and $G = S/C$ has order $N \cdot pN / N = p^n$.
+
+  Let $x = XC$ and $y = TC$. *The order of $x$ is $N$:* $x^a = e$ means $X^a = W^k = X^{-sk} T^{pk}$ for some $k$; comparing forms, $pk \equiv 0 \pmod{pN}$, so $N \mid k$, and then $a \equiv -sk \equiv 0 \pmod N$. *$y$ is not in $\langle x \rangle$:* otherwise $T = X^a W^k = X^{a - sk} T^{pk}$ for some $a, k$, so $pk \equiv 1 \pmod{pN}$, which is impossible because $p$ divides $pk$ and $pN$ but not $1$. *The relations:* $y x y^{-1} = x^r$ because $T X T^{-1} = X^r$, and $y^p = T^p C = X^s W C = x^s$. So $(x, y)$ is a pair of $G$ with data $(r, s)$.
+
+  *Part 5.* Put $g = x^c y^b$ and $\sigma_j = 1 + \rho + \cdots + \rho^{j-1}$. By (1), $g x^m g^{-1} = x^c\,(y^b x^m y^{-b})\,x^{-c} = x^{m\rho}$. We show $g^j = x^{c\sigma_j} y^{bj}$ by induction on $j$; for $j = 1$ it is the definition of $g$. If it holds for $j$, then
+
+  $$g^{j+1} = g \cdot x^{c \sigma_j} y^{bj} = (g\, x^{c\sigma_j}\, g^{-1})\; g\; y^{bj} = x^{c \sigma_j \rho}\; x^c y^b\; y^{bj} = x^{c(1 + \rho \sigma_j)}\, y^{b(j+1)},$$
+
+  and $1 + \rho\sigma_j = \sigma_{j+1}$. For $b = 1$ and $j = p$ this reads $(x^c y)^p = x^{c\sigma} y^p = x^{c\sigma + s}$. The element $x^c y$ lies in the coset $Ay \ne A$, so it is outside $A$, and it conjugates $x$ to $x^c x^r x^{-c} = x^r$; so $(x, x^c y)$ is a pair with data $(r, c\sigma + s)$. If $p \nmid j$, then $y^j A = (yA)^j \ne A$, so $y^j \notin A$; by (1) $y^j x y^{-j} = x^{r^j}$, and $(y^j)^p = (y^p)^j = x^{js}$. So $(x, y^j)$ is a pair with data $(r^j, js)$.
+
+  *Part 6.* If $r \equiv 1$, then $x$ and $y$ commute; they generate $G$ by part 2, so $G$ is abelian. Let $r \not\equiv 1 \pmod N$. An element $x^a y^b$ with $0 < b < p$ conjugates $x$ to $x^{r^b}$. If this were $x$, then $r^b \equiv 1$; choosing integers $u, v$ with $ub + vp = 1$ (possible as $p \nmid b$) we would get $r = (r^b)^u (r^p)^v \equiv 1$, which is excluded. So no element outside $A$ commutes with $x$: the centre lies in $A$, and $G$ is not abelian. An element $x^a$ commutes with $x$; it is central exactly when it also commutes with $y$, that is when $x^a = y x^a y^{-1} = x^{ra}$, that is when $a(r - 1) \equiv 0 \pmod N$.
+
+  For the derived subgroup, $[y, x] = y x y^{-1} x^{-1} = x^{r-1}$. The subgroup $D = \langle x^{r-1} \rangle$ of the cyclic group $A$ is carried to itself by conjugation by $x$ and by $y$ (which raises its elements to the power $r$), so it is normal in $G$. In $G/D$ the images of $x$ and $y$ commute and generate, so $G/D$ is abelian and $G' \le D$; and $D \le G'$ because $x^{r-1}$ is a commutator. So $G' = D$. Finally let $d = \gcd(r - 1, N)$. The congruence $a(r-1) \equiv 0 \pmod N$ holds exactly when $N/d$ divides $a$, so $\lvert Z(G) \rvert = d$; and $x^{r-1}$ has order $N/d$ ([[grp.foundations.order-of-power]]). So $\lvert Z(G) \rvert \cdot \lvert G' \rvert = N$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 272
+  last: 315
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$),
+    [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$),
+    [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$),
+    [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$),
+    [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.pgroups.cyclic-index-p-normal-form
+references:
+- grp.foundations.order-of-power
+- grp.homs.aut-of-cyclic
+- grp.pgroups.maximal-subgroups
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$), [[grp.homs.aut-of-cyclic]],
+    [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - 'Direct; part 5 by induction on $j$. Part 4 is a construction: the semidirect product $S$ handles
+    the action, and the central quotient handles $y^p = x^s$, so associativity never has to be checked
+    by hand.'

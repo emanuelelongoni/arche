@@ -1,0 +1,44 @@
+id: x.grp.order.zorn-equivalents.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Let $(X_i)_{i \in I}$ be a family of non-empty sets and $X = \bigcup_i X_i$. Let $\mathcal{P}$ be the set of *partial choice functions*: subsets $g \subseteq I \times X$ in which no two pairs have the same first entry and $(i, x) \in g$ implies $x \in X_i$. Order $\mathcal{P}$ by inclusion. It is non-empty: $\varnothing \in \mathcal{P}$.
+
+  *Every chain has an upper bound.* Let $\mathcal{K}$ be a chain of $\mathcal{P}$ and $U = \bigcup \mathcal{K}$. If $(i, x) \in U$, it lies in some $g \in \mathcal{K}$, so $x \in X_i$. If $(i, x), (i, y) \in U$, say $(i, x) \in g$ and $(i, y) \in g'$, then one of $g, g'$ contains the other, so both pairs lie in one partial choice function, and $x = y$. So $U \in \mathcal{P}$, and it contains every member of $\mathcal{K}$.
+
+  By Zorn's lemma ([[grp.order.zorn]]) $\mathcal{P}$ has a maximal element $g$. Suppose some $i \in I$ is the first entry of no pair of $g$. As $X_i$ is non-empty, let $x \in X_i$; then $g \cup \lbrace (i, x) \rbrace \in \mathcal{P}$ strictly contains $g$, a contradiction. So every $i$ is the first entry of exactly one pair of $g$, whose second entry lies in $X_i$: $g$ is a choice function for the family.
+
+  Only one choice was made outside Zorn's lemma, the single element $x$ in the final contradiction, and that is allowed.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 839
+  last: 858
+solves: x.grp.order.zorn-equivalents.11
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
+    (two pairs of the union lie in one member). The partial choice functions, ordered by extension, are
+    an instance of a move not yet in the registry, *partial objects ordered by extension* (see Techniques
+    in this lesson).'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
+    (two pairs of the union lie in one member). The partial choice functions, ordered by extension, are
+    an instance of a move not yet in the registry, *partial objects ordered by extension* (see Techniques
+    in this lesson).'
+references:
+- grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
+- grp.order.zorn
+- grp.order.zorn-equivalents.proof-round-of-implications
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
+    of the union lie in one member). The partial choice functions, ordered by extension, are an instance
+    of a move not yet in the registry, *partial objects ordered by extension* (see Techniques in this
+    lesson).'
+  related_uses:
+  - The step T ⇒ AC of [[grp.order.zorn-equivalents.proof-round-of-implications]], with the same partial
+    choice functions; [[grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets]] (partial
+    well-orderings); Exercise 15(a) (partial injections).

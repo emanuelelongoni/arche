@@ -1,0 +1,17 @@
+id: grp.pgroups.false-hamming-corrects-two-errors
+kind: refuted-claim
+cluster: pgroups
+status: draft
+body: |-
+  **False: "the Hamming code $H_3$ corrects two errors": if at most two letters of a codeword are changed, the decoding rule of [[grp.pgroups.hamming-code]] returns the codeword.**
+
+  As in [[grp.pgroups.linear-code]], $\varepsilon_i$ is the word with a single $1$, in position $i$.
+
+  *Why it is tempting.* The rule corrects every single error, and two errors give a non-zero syndrome, so the receiver knows something went wrong.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 558
+  last: 568
+references:
+- grp.pgroups.hamming-code
+- grp.pgroups.linear-code

@@ -1,0 +1,47 @@
+id: x.grp.products.crt.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) Write $n = 2^a p_1^{a_1} \cdots p_r^{a_r}$ with $p_1, \dots, p_r$ distinct odd primes, $a \ge 0$ and each $a_i \ge 1$. The number is $c \cdot 2^r$, where $c = 1$ if $a \le 1$, $c = 2$ if $a = 2$, and $c = 4$ if $a \ge 3$.
+
+  (a) For $n = 1$ there is one residue, $0$, and it is a root, as the formula $c \cdot 2^0 = 1$ says; let $n \ge 2$.
+
+  *Reduce to prime powers.* Let $q_1, \dots, q_s$ be the prime powers exactly dividing $n$. By [[grp.products.crt-congruences]], $x \mapsto (x \bmod q_1, \dots, x \bmod q_s)$ is a bijection from residues modulo $n$ to tuples of residues. Since $n$ divides $x^2 - 1$ exactly when every $q_j$ does (by (E2) of the introduction), $x$ is a root modulo $n$ exactly when each $x \bmod q_j$ is a root modulo $q_j$. So the number of roots modulo $n$ is the product of the numbers of roots modulo the $q_j$.
+
+  *Odd prime power $p^k$.* If $x^2 \equiv 1$ then $p^k \mid (x - 1)(x + 1)$. The prime $p$ cannot divide both factors, since it would divide their difference $2$. If $p$ does not divide $x + 1$, then $x + 1$ is coprime to $p^k$, so $p^k$ divides $x - 1$, by the Bezout argument in the proof of (E2) of the introduction; likewise, if $p$ does not divide $x - 1$, then $p^k$ divides $x + 1$. So $x \equiv 1$ or $x \equiv -1$. These are different residues since $p^k > 2$, and both are roots. Two roots.
+
+  *Powers of $2$.* Modulo $2$: one root, $1$. Modulo $4$: two roots, $1$ and $3$. Modulo $2^k$ with $k \ge 3$: a root $x$ is odd, so $x - 1$ and $x + 1$ are even and differ by $2$; one of them is $\equiv 2 \pmod 4$, divisible by $2$ only once, so the other is divisible by $2^{k-1}$. Hence $x \equiv \pm 1 \pmod{2^{k-1}}$, so $x$ is one of $1$, $1 + 2^{k-1}$, $-1$, $-1 + 2^{k-1}$ modulo $2^k$. These four are distinct, since $2^{k-1} \ge 4$, and all are roots: $(\pm 1 + 2^{k-1})^2 = 1 \pm 2^k + 2^{2k-2} \equiv 1 \pmod{2^k}$, because $2k - 2 \ge k$. Four roots.
+
+  Multiplying gives $c \cdot 2^r$, a power of $2$.
+
+  (b) Every root of $x^2 \equiv 1$ is a unit, its own inverse, so the roots are the elements of $U(n)$ with $x^2 = 1$. In each of the three cases the count in (a) is at least $4$: $c = 4$; or $r \ge 2$; or $c \ge 2$ and $r \ge 1$. A cyclic group has at most $2$ elements with $x^2 = e$: the elements with $x^2 = e$ are those of order $1$ or $2$, and a cyclic group has at most one element of order $1$ and at most $\varphi(2) = 1$ of order $2$ ([[grp.foundations.elements-of-order-d-in-cyclic]]). So $U(n)$ is not cyclic. $\blacksquare$
+
+  The remaining $n$ are $1, 2, 4, p^k$ and $2p^k$ with $p$ an odd prime, and for these $U(n)$ is cyclic ([[grp.zoo.units-mod-n]]); that direction needs more than counting square roots of $1$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 851
+  last: 879
+solves: x.grp.products.crt.15
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-elements-by-order]] in (b), where
+    the number of solutions of $x^2 = e$ rules out a cyclic group.'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-elements-by-order]] in (b), where
+    the number of solutions of $x^2 = e$ rules out a cyclic group.'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.products.crt-congruences
+- grp.products.crt.proof-count-elements-of-order-p
+- grp.products.false-units-cyclic
+- grp.zoo.units-mod-n
+- tech.argue-one-prime-at-a-time
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-elements-by-order]] in (b), where the number
+    of solutions of $x^2 = e$ rules out a cyclic group.'
+  related_uses:
+  - '[[grp.products.crt.proof-count-elements-of-order-p]]; [[grp.products.false-units-cyclic]]; [[grp.foundations.cyclic-by-counting]].'

@@ -1,0 +1,21 @@
+id: grp.abelian.aligned-bases
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (aligned bases).** Let $F$ be an abelian group with a basis of $n$ elements, and let $H$ be any subgroup of $F$. Then there are a basis $f_1, \dots, f_n$ of $F$, an integer $k$ with $0 \le k \le n$, and positive integers $d_1 \mid d_2 \mid \cdots \mid d_k$ such that
+
+  $$d_1 f_1,\ d_2 f_2,\ \dots,\ d_k f_k \quad \text{is a basis of } H .$$
+
+  Such a basis of $F$ is *aligned with $H$*. In particular $H$ is free abelian of rank $k \le n$, and
+
+  $$F / H \;\cong\; C_{d_1} \times \cdots \times C_{d_k} \times \mathbb{Z}^{n-k}.$$
+
+  No hypothesis is put on $H$: it is not assumed to be finitely generated, and Proof B does not use that it is. The numbers $k$ and $d_1, \dots, d_k$ depend only on $H$, not on the aligned basis chosen: the isomorphism above and [[grp.abelian.finitely-generated-invariants-unique]] determine $n - k$ and the $d_i$ greater than $1$, and the number of $d_i$ equal to $1$ is then $k$ minus the number of the others. The aligned basis itself is far from unique, and not every basis of $H$ is of the form $d_1 f_1, \dots, d_k f_k$ ([[grp.abelian.false-every-basis-of-h-is-aligned]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 181
+  last: 191
+references:
+- grp.abelian.false-every-basis-of-h-is-aligned
+- grp.abelian.finitely-generated-invariants-unique

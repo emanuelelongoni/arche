@@ -1,0 +1,55 @@
+id: grp.order.pair-joins-in-v4-and-s3
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **The join of two subgroups of order 2, in two groups.**
+
+  *Case 1: $V_4$.* Let $V_4 = \lbrace e, a, b, ab \rbrace$, with every element other than $e$ of order $2$ and $ab = ba$ ([[grp.zoo.v4]]). By Lagrange's theorem ([[grp.cosets.lagrange]]) a subgroup has order $1$, $2$ or $4$; the subgroups of order $2$ are $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$, one for each element of order $2$. So $\operatorname{Sub}(V_4)$ has five elements:
+
+  ```
+            V4
+         /   |   \
+      <a>   <b>   <ab>
+         \   |   /
+            {e}
+  ```
+
+  Take $H = \langle a \rangle$ and $K = \langle b \rangle$. Their set product is $HK = \lbrace e, a, b, ab \rbrace = V_4$, with $|H||K|/|H \cap K| = 2 \cdot 2 / 1 = 4$ elements ([[grp.cosets.product-formula]]). It is a subgroup, it contains $H$ and $K$, and every subgroup containing $a$ and $b$ contains $ab$; so the join $H \vee K$ is $HK$, with four elements.
+
+  *Case 2: $S_3$.* $S_3$ has six subgroups: $\lbrace e \rbrace$; $T_{12} = \langle (1\,2) \rangle$, $T_{13} = \langle (1\,3) \rangle$ and $T_{23} = \langle (2\,3) \rangle$, of order $2$; $A_3 = \langle (1\,2\,3) \rangle$, of order $3$; and $S_3$ ([[grp.zoo.s3]]).
+
+  ```
+                 S3
+          /    /    \    \
+       T12   T13    T23   A3
+          \    \    /    /
+                {e}
+  ```
+
+  Take $H = T_{12}$ and $K = T_{13}$. Permutations are composed right to left. Then $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$, so
+
+  $$HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace , \qquad KH = \lbrace e, (1\,2), (1\,3), (1\,2\,3) \rbrace .$$
+
+  Again $|HK| = |H||K|/|H \cap K| = 4$. But $HK$ is not a subgroup: $4$ does not divide $6$, and directly, $(1\,3\,2)^2 = (1\,2\,3)$ is not in $HK$. The join $H \vee K$ contains $(1\,2)$ and $(1\,3\,2)$, so it has an element of order $2$ and one of order $3$, and its order is a multiple of $6$: it is $S_3$. The two elements of $S_3$ missing from $HK$ are $(1\,2\,3) = (1\,3)(1\,2)$, a product with the factor from $K$ first, and $(2\,3) = (1\,2)(1\,3)(1\,2)$, a product of three factors.
+
+  **Prompt.** In each case the join of $H$ and $K$ contains every product $hk$. When is the set of these products already the whole join? What distinguishes the two cases, and how long must a product of elements of $H$ and $K$ be to reach every element of $H \vee K$ in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases $H \vee K$ consists of products of elements of $H$ and $K$, and $HK$ is the set of products of length two, of the form $hk$. In $V_4$ the group is abelian, so $HK = KH$, and $HK$ is closed under products: $(hk)(h'k') = (hh')(kk')$. That makes $HK$ a subgroup, and so the join. In $S_3$, $HK \ne KH$, and products of length two are not enough: $(2\,3)$ needs three factors, $(1\,2)(1\,3)(1\,2)$, and $(1\,2\,3) = (1\,3)(1\,2)$ is a product in the other order, which as an alternating product $h_1 k_1 h_2 k_2$ starting in $H$ is $e \cdot (1\,3) \cdot (1\,2) \cdot e$. Alternating products $h_1 k_1 h_2 k_2$ with two factors from each subgroup already give all six elements of $S_3$, and those with one from each give only four. So the order of the join is not $|H||K|/|H \cap K|$ in general; that number counts $HK$ only.
+
+  The general statement is [[grp.order.join-of-subgroups]]: the join is the set of all alternating products $h_1 k_1 h_2 k_2 \cdots h_n k_n$, and it equals $HK$ exactly when $HK = KH$, which holds in particular when one of the two normalises the other. In both cases the join is the supremum in $\operatorname{Sub}(G)$, not among all subsets: the union $H \cup K$ has three elements in both, and is not a subgroup in either.
+
+  </details>
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 148
+  last: 189
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.order.join-of-subgroups
+- grp.zoo.s3
+- grp.zoo.v4

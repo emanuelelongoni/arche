@@ -1,0 +1,38 @@
+id: x.grp.cosets.cosets.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) By [[grp.cosets.coset-equality]], $a b^{-1} \in H$ holds exactly when $Ha = Hb$, so the classes are the right cosets. They differ from the left cosets as soon as some right coset is not a left coset. Trying the smallest non-abelian group: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, the class of $(1\,3)$ is $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$, and the left coset containing $(1\,3)$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$.
+
+  (b) In $\mathbb{Z}$ under addition, let $S = \mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$. A sum of two non-negative integers is non-negative, so $S + S \subseteq S$, and every $s \in S$ is $s + 0$, so $S \subseteq S + S$. Thus $S + S = S$. But $-1 \notin S$, so $S$ does not contain the inverse of $1$ and is not a subgroup.
+
+  (c) $SS = S$ gives in particular $SS \subseteq S$: the product of two elements of $S$ lies in $S$. A finite non-empty subset of a group closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]). The witness in (b) shows that the hypothesis "finite" cannot be dropped.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 691
+  last: 714
+solves: x.grp.cosets.cosets.10
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]]
+    in (b) and (c), where the witness shows that finiteness is needed.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]]
+    in (b) and (c), where the witness shows that finiteness is needed.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.false-translates-of-a-submonoid-partition
+- grp.foundations.false-closed-subset-is-subgroup
+- grp.foundations.finite-subgroup-test
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]] in (b)
+    and (c), where the witness shows that finiteness is needed.'
+  related_uses:
+  - The witness in (b) is the same set as in [[grp.cosets.false-translates-of-a-submonoid-partition]],
+    and the failure of closure alone to give a subgroup in an infinite group is [[grp.foundations.false-closed-subset-is-subgroup]].

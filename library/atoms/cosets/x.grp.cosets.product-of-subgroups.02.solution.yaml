@@ -1,0 +1,30 @@
+id: x.grp.cosets.product-of-subgroups.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** The smallest order is $6$: in $S_3$ take $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$.
+
+  *The example.* $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$ has $4$ elements, and a subgroup of $S_3$ has order dividing $6$.
+
+  *No smaller group.* In an abelian group $hk = kh$ for all $h$ and $k$, so $HK = KH$, and $HK$ is a subgroup by [[grp.cosets.product-is-subgroup]]. Every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]).
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 432
+  last: 449
+solves: x.grp.cosets.product-of-subgroups.02
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.false-product-size-divides-means-subgroup
+- grp.cosets.product-is-subgroup
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same search finds the smallest witnesses in [[grp.cosets.false-product-size-divides-means-subgroup]]
+    (order $8$) and in Exercise 7. The standard list of small counterexamples is [[grp.zoo.counterexamples]].

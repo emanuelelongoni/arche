@@ -1,0 +1,28 @@
+id: x.grp.linear.gl-and-sl.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** C, A, B, D, E, F. Line G does not belong.
+
+  C defines $\delta$, and A, D and E name it, so C comes before all three. B continues "that sum" of A, so it comes after A. D cites "the computation of $(bc)_{ii}$", which ends in B, so it comes after B. E speaks of "the homomorphism $\delta$", which D establishes, so it follows D, and F needs both surjectivity and the kernel from E. These constraints, C before A, A before B, B before D, D before E, E before F, leave exactly one order. Line G does not belong because no other line uses it. It is also false whenever $n \ge 2$ and $F$ has more than two elements ([[grp.linear.false-diagonal-normal-in-triangular]]): commuting with one another says nothing about commuting with the rest of $B_n(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 712
+  last: 735
+solves: x.grp.linear.gl-and-sl.13
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.first-isomorphism
+- grp.linear.false-diagonal-normal-in-triangular
+- grp.linear.sl-normal-in-gl
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - The same chain with the determinant in place of $\delta$ proves [[grp.linear.sl-normal-in-gl]]; with
+    the linear part of an affine map, it proves `grp.linear.affine-group-structure`. In general it is
+    [[grp.homs.first-isomorphism]].

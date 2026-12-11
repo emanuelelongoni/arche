@@ -1,0 +1,28 @@
+id: grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that a transitive action has an element with no fixed point.**
+
+  *Idea.* The average number of fixed points is $1$, and the identity fixes more than one point. So some element is below the average: it fixes no point.
+
+  Let $n = |X| \ge 2$. There is one orbit, so [[grp.actions.orbit-counting]] gives $\sum_{g \in G} |\mathrm{Fix}(g)| = |G|$. Suppose every element fixed at least one point. The identity fixes all $n$ points and each of the other $|G| - 1$ elements fixes at least one, so the sum would be at least $n + |G| - 1 \ge |G| + 1$. That contradicts the sum being $|G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 263
+  last: 272
+cited_uses:
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].'
+- atom: grp.actions.transitive-action
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].'
+legacy_target: grp.actions.derangement-exists
+references:
+- grp.actions.orbit-counting
+- grp.actions.transitive-action
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].'
+  packaging:
+  - Contradiction; equivalently, an element below the average.

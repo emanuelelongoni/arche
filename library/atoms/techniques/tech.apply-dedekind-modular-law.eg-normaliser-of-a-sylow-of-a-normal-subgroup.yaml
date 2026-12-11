@@ -1,0 +1,22 @@
+id: tech.apply-dedekind-modular-law.eg-normaliser-of-a-sylow-of-a-normal-subgroup
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The normaliser of a Sylow subgroup of a normal subgroup.** *Serves* [[grp.sylow.frattini-argument]].
+
+  Let $N$ be a normal subgroup of a finite group $G$, $P$ a Sylow $p$-subgroup of $N$, and $M = N_G(P)$; then $N \cap M = N_N(P)$. *If $N_N(P)$ is a maximal subgroup of $N$, then $M$ is a maximal subgroup of $G$.*
+
+  The Frattini argument gives $G = NM$ ([[grp.sylow.frattini-argument]]). Let $L$ be a subgroup with $M \le L \le G$. It contains the factor $M$, so the move gives $L = M(N \cap L)$. Now $N \cap L$ is a subgroup of $N$ containing $N \cap M = N_N(P)$, which is maximal in $N$; so $N \cap L$ is $N_N(P)$ or $N$. In the first case $L = M \cdot N_N(P) = M$. In the second, $L \supseteq MN = G$. And $M \ne G$: otherwise $P$ would be normal in $G$, so $N_N(P) = N$, which is not a maximal subgroup of $N$. So $M$ is maximal.
+
+  For example, take $G = S_4$, $N = A_4$ and $P = \langle (1\,2\,3) \rangle$. The four subgroups of order $3$ of $A_4$ are conjugate in $A_4$, so $N_{A_4}(P)$ has index $4$ and is $P$ itself; $P$ is maximal in $A_4$, since a larger subgroup would have order $6$ or $12$ and $A_4$ has none of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $N_{S_4}(P)$, the stabiliser of $4$, is maximal in $S_4$. Likewise, with $G = S_5$, $N = A_5$ and $P = \langle (1\,2\,3\,4\,5) \rangle$: $A_5$ has six subgroups of order $5$, all conjugate, so $N_{A_5}(P)$ has order $10$; it is maximal in $A_5$, since $A_5$ has no subgroup of order $20$ or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]); so $N_{S_5}(P)$, of order $20$, is maximal in $S_5$.
+
+  The disguise: the factorisation is not in the statement; the Frattini argument makes it. A second route exists here: $N \cap L$ is normal in $L$ and $P$ is a Sylow subgroup of it, so the Frattini argument run inside $L$ gives $L = (N \cap L) N_L(P) = (N \cap L) M$ directly. The move saves re-running the argument in each $L$. Where the argument that produced the factorisation cannot be re-run inside $L$, as in Problem 2, the move is the only route of the two.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 139
+  last: 149
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.sylow.frattini-argument
+- grp.zoo.a5-missing-subgroup-orders

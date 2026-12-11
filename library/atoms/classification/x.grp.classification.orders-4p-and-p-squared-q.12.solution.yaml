@@ -1,0 +1,34 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $C_{20}$: $1$. $C_{10} \times C_2$: $1$. $D_{10}$: $5$. $\mathrm{Dic}_5$: $5$. $F_{20}$: $5$.
+
+  The number divides $5$ and is odd, so it is $1$ or $5$. In an abelian group every subgroup is normal, so the Sylow $2$-subgroup is unique. In the other three, count the elements of $2$-power order and divide.
+
+  - $D_{10}$ has no element of order $4$, so a Sylow $2$-subgroup is a copy of $V_4$, made of $e$ and three involutions. The involutions are $z = r^5$, which is central, and the ten reflections $r^k s$. A product of two reflections is $r^k s \cdot r^l s = r^{k - l}$, an involution only when $k - l \equiv 5 \pmod{10}$. So every copy of $V_4$ is $\lbrace e, z, r^k s, r^{k+5} s \rbrace$, and the ten reflections fall into five such pairs: five subgroups.
+  - $\mathrm{Dic}_5$ has ten elements of order $4$, the $x^k y$; a cyclic subgroup of order $4$ contains exactly two of them, so there are five.
+  - $F_{20}$ has ten elements of order $4$ (the $a^k b$ and $a^k b^3$), and a Sylow $2$-subgroup is cyclic, as $b$ has order $4$; each contains two elements of order $4$, so there are five.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 811
+  last: 830
+solves: x.grp.classification.orders-4p-and-p-squared-q.12
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.narrow-the-sylow-count]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.count-elements-by-order]], [[tech.narrow-the-sylow-count]].'
+references:
+- grp.classification.eg-order-12-as-4p
+- grp.classification.order-12-normal-sylow
+- tech.count-elements-by-order
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - Counting Sylow subgroups through their elements is [[tech.count-elements-until-no-room]] turned around,
+    as in [[grp.classification.order-12-normal-sylow]]; the count for $A_4$ is [[grp.classification.eg-order-12-as-4p]].

@@ -1,0 +1,47 @@
+id: x.grp.pgroups.automorphisms.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $(u, b)(u', b') = (uu', ub' + b)$; the order is $m\varphi(m)$. (b) $D_4$. (c) Order $32$; the centre is $\lbrace (1, 0), (1, 4) \rbrace$. (d) $D_8$ has $32$ automorphisms.
+
+  (a) $(u, b)$ after $(u', b')$ sends $a$ to $u(u'a + b') + b = uu'a + (ub' + b)$. So the set is closed under composition; it contains the identity $(1, 0)$; and $(u, b)$ has the inverse $(u^{-1}, -u^{-1}b)$. Different pairs give different maps ($b$ is the image of $0$ and $u + b$ the image of $1$), so the order is $\varphi(m) \cdot m$.
+
+  (b) $A_4$ has order $2 \cdot 4 = 8$. It is not abelian: $(1, 1)(3, 0) = (3, 1)$ and $(3, 0)(1, 1) = (3, 3)$. It has at least two elements of order $2$: $(3, 0)$, the map $a \mapsto -a$, and $(1, 2)$, the map $a \mapsto a + 2$. By [[grp.pgroups.order-p-cubed]] a non-abelian group of order $8$ is $D_4$ or $Q_8$, and $Q_8$ has only one element of order $2$. So $A_4 \cong D_4$.
+
+  (c) $\lvert A_8 \rvert = 4 \cdot 8 = 32$. Let $(u, b)$ be central. It commutes with $(1, 1)$: $(u, b)(1, 1) = (u, u + b)$ and $(1, 1)(u, b) = (u, b + 1)$, so $u = 1$. Then $(1, b)$ commutes with $(v, 0)$ for each unit $v$: $(1, b)(v, 0) = (v, b)$ and $(v, 0)(1, b) = (v, vb)$, so $(v - 1)b = 0$ for $v = 3, 5, 7$, that is, $2b = 4b = 6b = 0$ in $\mathbb{Z}/8$, which holds exactly for $b \in \lbrace 0, 4 \rbrace$. Conversely $(1, 0)$ and $(1, 4)$ commute with every $(1, c)$ and every $(v, 0)$, and every element is a product $(1, c)(v, 0) = (v, c)$ of such; so they are central.
+
+  (d) Let $f$ be an automorphism of $D_m$. Each $r^a s$ has order $2$, because $(r^a s)^2 = r^a r^{-a} = e$; and $m \ge 3$. So the elements of order $m$ all lie in $\langle r \rangle$, and $f(r) = r^u$ with $u$ a unit modulo $m$. Then $f$ maps $\langle r \rangle$ onto itself and so $f(s) = r^b s$ for some $b$. As $r, s$ generate, $f$ is determined by $(u, b)$: at most $m\varphi(m)$ automorphisms.
+
+  Each pair occurs. Define $f_{u,b}(r^a s^\varepsilon) = r^{ua + \varepsilon b} s^\varepsilon$. For each $\varepsilon$ the map $a \mapsto ua + \varepsilon b$ is a bijection of $\mathbb{Z}/m$, so $f_{u,b}$ is a bijection. Products in $D_m$ are $(r^a s^\varepsilon)(r^{a'} s^{\varepsilon'}) = r^{a + (-1)^\varepsilon a'} s^{\varepsilon + \varepsilon'}$, with $\varepsilon + \varepsilon'$ read modulo $2$. The exponent of $r$ in $f_{u,b}$ of the product is $u(a + (-1)^\varepsilon a') + [\varepsilon + \varepsilon']\, b$, where $[\varepsilon + \varepsilon']$ is $0$ or $1$; in the product of the images it is $ua + \varepsilon b + (-1)^\varepsilon (ua' + \varepsilon' b)$. They agree if $\varepsilon b + (-1)^\varepsilon \varepsilon' b = [\varepsilon + \varepsilon']\, b$, and the four cases $(\varepsilon, \varepsilon') = (0,0), (0,1), (1,0), (1,1)$ give $0 = 0$, $b = b$, $b = b$, $b - b = 0$. So $f_{u,b}$ is an automorphism, with $r \mapsto r^u$ and $s \mapsto r^b s$.
+
+  Composition: $f_{u,b}(f_{u',b'}(r)) = r^{uu'}$ and $f_{u,b}(f_{u',b'}(s)) = f_{u,b}(r^{b'} s) = r^{ub' + b} s$, so $f_{u,b} f_{u',b'} = f_{uu', ub' + b}$, the rule of (a). So $(u, b) \mapsto f_{u,b}$ is an isomorphism $A_m \to \operatorname{Aut}(D_m)$. In particular $\lvert \operatorname{Aut}(D_8) \rvert = 32$, and $\operatorname{Aut}(D_4) \cong A_4 \cong D_4$ once more. On the elements $r^a s$, the automorphism $f_{u,b}$ acts as the map $(u, b)$ acts on $a$.
+
+  For $m = 2$ the statement fails: $D_2 = V_4$ has $6$ automorphisms and there are only $2$ maps $a \mapsto ua + b$ of $\mathbb{Z}/2$. The argument breaks at "the elements of order $m$ all lie in $\langle r \rangle$".
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 839
+  last: 871
+solves: x.grp.pgroups.automorphisms.09
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (d); [[tech.realise-inside-a-concrete-group]]:
+    the automorphisms are modelled as the maps $a \mapsto ua + b$.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (d); [[tech.realise-inside-a-concrete-group]]:
+    the automorphisms are modelled as the maps $a \mapsto ua + b$.'
+references:
+- grp.homs.aut-of-s3
+- grp.homs.eg-aut-of-d4
+- grp.pgroups.order-p-cubed
+- grp.products.holomorph
+- tech.pin-down-a-map-by-generator-images
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] in (d); [[tech.realise-inside-a-concrete-group]]: the
+    automorphisms are modelled as the maps $a \mapsto ua + b$.'
+  related_uses:
+  - $A_m$ is the holomorph of $C_m$ ([[grp.products.holomorph]]), the semidirect product of $C_m$ by its
+    whole automorphism group. The same count of automorphisms by generator images is [[grp.homs.eg-aut-of-d4]]
+    and [[grp.homs.aut-of-s3]].

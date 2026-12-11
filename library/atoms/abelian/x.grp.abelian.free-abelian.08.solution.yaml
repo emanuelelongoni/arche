@@ -1,0 +1,33 @@
+id: x.grp.abelian.free-abelian.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** B, E, G, C, F, A. Line D does not belong.
+
+  B introduces the two bases and must come first. E uses the first basis, so it follows B. G composes the map $\theta$ of E. C counts the group "just reached", which is $\mathbb{Z}^n / 2\mathbb{Z}^n$ from G. F concludes from G and C that $|F/2F| = 2^n$ and repeats the count for the second basis. A compares the two counts. Line D is false except when $n = 1$: $2F$ has index $2^n$, not $2$ (for $F = \mathbb{Z}^2$, the four classes of $(0, 0)$, $(1, 0)$, $(0, 1)$, $(1, 1)$ are distinct). And even when $n = 1$ its reason does not support it: every element of $F/2F$ having order at most $2$ says only that $F/2F$ is a product of copies of $C_2$, not how many.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 598
+  last: 621
+solves: x.grp.abelian.free-abelian.08
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (the size of $F/2F$ does not depend on the basis); [[tech.study-the-nth-power-map]]
+    ($2F$ is the image of doubling).'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.distinguish-by-an-invariant]] (the size of $F/2F$ does not depend on the basis); [[tech.study-the-nth-power-map]]
+    ($2F$ is the image of doubling).'
+references:
+- grp.abelian.isomorphism-criterion
+- grp.abelian.rank-well-defined.proof-count-f-mod-2f
+- tech.distinguish-by-an-invariant
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (the size of $F/2F$ does not depend on the basis); [[tech.study-the-nth-power-map]]
+    ($2F$ is the image of doubling).'
+  related_uses:
+  - This is [[grp.abelian.rank-well-defined.proof-count-f-mod-2f]] for two finite bases. The count of
+    solutions of $2x = 0$ and the size of the quotient by doubles distinguish finite abelian groups in
+    [[grp.abelian.isomorphism-criterion]].

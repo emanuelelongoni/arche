@@ -1,0 +1,31 @@
+id: x.grp.actions.actions-on-cosets.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True.
+
+  (a) Let $G$ be any group, $X = \lbrace 1, 2 \rbrace$ and $Y = \lbrace 1 \rbrace$, both with the trivial action, and $f$ the only map. It is equivariant, every stabiliser is $G$, and $f$ is not injective.
+
+  (b) Let $f(x) = f(y)$. As $G$ is transitive on $X$, $y = g \cdot x$ for some $g$. Then $f(x) = f(y) = f(g \cdot x) = g \cdot f(x)$, so $g \in G_{f(x)} = G_x$, and $y = g \cdot x = x$.
+
+  (c) Take $x \in X$. By part 3 of [[grp.actions.stabilisers-under-equivariant-maps]], $f(G \cdot x) = G \cdot f(x)$, which is $Y$ because $G$ is transitive on $Y$. So $f$ is onto.
+
+  So in (a) the failure is between orbits: $f$ is injective on each orbit, but two orbits can be sent to one.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 706
+  last: 731
+solves: x.grp.actions.actions-on-cosets.06
+techniques: []
+references:
+- grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the definition of an equivariant map, together with transitivity.
+  related_uses:
+  - Part (b) is the injectivity step of [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]];
+    its converse, that an injective equivariant map keeps stabilisers, is used in [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]].
+    Part (c) is used in Exercise 13.

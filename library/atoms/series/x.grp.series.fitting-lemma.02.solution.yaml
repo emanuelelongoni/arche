@@ -1,0 +1,23 @@
+id: x.grp.series.fitting-lemma.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Step 2.** $f^{2n}(x) = f^n(f^n(x)) = f^n(z) = e$, so $x \in \ker f^{2n}$. By hypothesis $\ker f^{2n} = \ker f^n$, so $x \in \ker f^n$, that is, $f^n(x) = e$.
+
+  The restriction of $f^n$ to the subgroup $\operatorname{im} f^n$ is a homomorphism, and steps 1 to 3 show that its kernel is $1$; a homomorphism with kernel $1$ is injective.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 650
+  last: 669
+solves: x.grp.series.fitting-lemma.02
+techniques: []
+references:
+- grp.series.endomorphism-chains-stabilise
+- grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase
+annotations:
+  technique_note:
+  - None from the registry. The step unwinds what $\ker f^{2n} = \ker f^n$ says about one element.
+  related_uses:
+  - Part 4 (b) of [[grp.series.endomorphism-chains-stabilise]]; part 1 of [[grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase]],
+    where the same step is taken with $f$ surjective.

@@ -1,0 +1,71 @@
+id: grp.zoo.dn-derived-subgroup-and-quotients.proof-one-commutator-and-a-small-quotient
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on quotients and the derived subgroup.**
+
+  *Idea.* Modulo $\langle r^d \rangle$ the images of $r$ and $s$ satisfy the dihedral relations with $d$ in place of $n$, and the quotient has the right order. For the derived subgroup, one commutator gives $r^2$, and the quotient by $\langle r^2 \rangle$ is already abelian.
+
+  *Part 1.* $N = \langle r^d \rangle = R_d$ is normal by [[grp.zoo.dn-normal-subgroups]], of order $n/d$, so $Q = D_n/N$ has order $2n/(n/d) = 2d$ ([[grp.cosets.quotient-group]], [[grp.cosets.lagrange]]). Write $x = rN$ and $y = sN$. They generate $Q$, since $r$ and $s$ generate $D_n$. Also $x^d = r^d N = N$, $y^2 = s^2 N = N$, and $y x y^{-1} = s r s^{-1} N = r^{-1} N = x^{-1}$. By (N5) with $m = d$, there is an isomorphism $D_d \to Q$ sending the standard generators to $x, y$. For $d = 1$ this reads $D_n/\langle r \rangle \cong D_1 = C_2$. For even $n \ge 4$, $Z(D_n) = \langle r^{n/2} \rangle = R_{n/2}$ by [[grp.zoo.dn-centre]], and the quotient is $D_{n/2}$.
+
+  *Part 2.* The commutator of $r$ and $s$ is $r s r^{-1} s^{-1} = r (s r^{-1} s) = r \cdot r = r^2$, using (N1) in the form $s r^{-1} s = r$. So $r^2 \in D_n'$ and $\langle r^2 \rangle \le D_n'$. In the other direction, $\langle r^2 \rangle$ is the subgroup of $\langle r \rangle$ of order $n/\gcd(2,n)$ ([[grp.foundations.order-of-power]]), which is $R_{\gcd(2,n)}$ by [[grp.foundations.subgroups-of-cyclic]]. By part 1 the quotient $D_n / R_{\gcd(2,n)}$ is $D_1 = C_2$ or $D_2 = V_4$, both abelian. The derived subgroup is contained in every normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]), so $D_n' \le \langle r^2 \rangle$. Hence $D_n' = \langle r^2 \rangle$; it is $R_1 = \langle r \rangle$ for odd $n$ and $R_2$, of index $2$ in $\langle r \rangle$, for even $n$.
+
+  *Part 3.* This is part 1 with $d = \gcd(2, n)$. $\blacksquare$
+
+
+  A second route to part 2 uses Proof 1 of [[grp.zoo.dn-normal-subgroups]] in place of the commutator: the derived subgroup is normal with abelian quotient, and among the normal subgroups only $\langle r^2 \rangle$ and the groups containing it have abelian quotients ($D_n/R_d \cong D_d$ is abelian only for $d \le 2$). The smallest of these is $\langle r^2 \rangle$. That route needs the full list of normal subgroups; the commutator route needs one product.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 345
+  last: 360
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.cosets.quotient-group
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.foundations.order-of-power
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.solvable.derived-subgroup
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.zoo.dn
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.zoo.dn-centre
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+- atom: grp.zoo.dn-normal-subgroups
+  citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+legacy_target: grp.zoo.dn-derived-subgroup-and-quotients
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.solvable.derived-subgroup
+- grp.zoo.dn
+- grp.zoo.dn-centre
+- grp.zoo.dn-normal-subgroups
+annotations:
+  uses_note:
+  - (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.solvable.derived-subgroup]].
+  packaging:
+  - Direct; part 2 by two inclusions.

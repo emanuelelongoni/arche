@@ -1,0 +1,14 @@
+id: grp.homs.false-any-rule-on-cosets.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $f : \mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$ be reduction modulo $4$ and $N = 6\mathbb{Z}$. The "rule" $x + 6\mathbb{Z} \mapsto x + 4\mathbb{Z}$ from $\mathbb{Z}/6\mathbb{Z}$ to $\mathbb{Z}/4\mathbb{Z}$ is not a map: $0 + 6\mathbb{Z}$ and $6 + 6\mathbb{Z}$ are the same coset, but $0 + 4\mathbb{Z} \ne 6 + 4\mathbb{Z}$. Here $N = 6\mathbb{Z}$ is not contained in $\ker f = 4\mathbb{Z}$, since $6 \notin 4\mathbb{Z}$. The same happens with smaller moduli: $x + 2\mathbb{Z} \mapsto x + 3\mathbb{Z}$ would send the one coset $0 + 2\mathbb{Z} = 2 + 2\mathbb{Z}$ to both $0 + 3\mathbb{Z}$ and $2 + 3\mathbb{Z}$. In general $x + m\mathbb{Z} \mapsto x + n\mathbb{Z}$ is a map exactly when $m\mathbb{Z} \subseteq n\mathbb{Z}$, that is when $n$ divides $m$.
+
+  *Where the argument fails.* At the step (i) $\Rightarrow$ (ii) of the proof of the universal property: $f(an) = f(a)f(n)$ equals $f(a)$ only if $f(n) = e$. With $a = 0$ and $n = 6$ the two values differ by $f(6) = 2 + 4\mathbb{Z}$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 478
+  last: 486
+refutes: grp.homs.false-any-rule-on-cosets
+references: []

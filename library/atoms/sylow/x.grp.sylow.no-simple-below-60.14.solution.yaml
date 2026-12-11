@@ -1,0 +1,28 @@
+id: x.grp.sylow.no-simple-below-60.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False; the smallest witness is $n = 72$ with $p = 3$.
+
+  (a) An allowed value $k$ divides $m$, so $k \le m$ and $k!$ divides $m!$. If $n \mid k!$, then $p^a m \mid m! = m \cdot (m-1)!$, and dividing by $m$ gives $p^a \mid (m-1)!$. This is the contrapositive of (a). The check script confirms (a) for every $n < 3000$ and every prime $p$ dividing $n$; the argument here proves it for all $n$. So the prime-power test at $p$ never excludes an order that the factorial test on $n_p$ at the same prime fails to exclude: it is the weaker test of the two, and its use is that it needs no list of allowed values.
+
+  (b) $72 = 3^2 \cdot 8$. The allowed values of $n_3$ are $1$ and $4$, and $72 \nmid 4! = 24$. But $9 \mid 7! = 5040 = 9 \cdot 560$. The check script confirms that no smaller $n$, at any prime $p$, has the property. The test on $n_3$ is stronger here because it uses that $n_3$ is a divisor of $8$ that is $1$ modulo $3$, not merely a number at most $8$.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 776
+  last: 797
+solves: x.grp.sylow.no-simple-below-60.14
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]].'
+references:
+- grp.sylow.false-every-test-passed-means-simple
+- grp.sylow.false-factorial-converse
+- tech.ask-for-the-converse
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]].'
+  related_uses:
+  - '[[grp.sylow.false-factorial-converse]] is another converse that fails in the same family of tests;
+    [[grp.sylow.false-every-test-passed-means-simple]] shows that passing all of them proves nothing.'

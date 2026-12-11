@@ -1,0 +1,17 @@
+id: grp.products.eg-equal-sign-pairs
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (pairs of permutations of equal sign).** Let $\operatorname{sgn} : S_3 \to \lbrace \pm 1 \rbrace$ be the sign ([[grp.permutations.sign]]), a surjective homomorphism with kernel $A_3$. The fibre product of $\operatorname{sgn}$ with itself is
+
+  $$E = \lbrace (g, h) \in S_3 \times S_3 : \operatorname{sgn} g = \operatorname{sgn} h \rbrace .$$
+
+  By [[grp.products.fibre-product]] it is a subdirect product, of order $36/2 = 18$, containing $A_3 \times A_3$, with axis parts $A_3$ and $A_3$ and quintuple $(S_3, A_3, S_3, A_3, \theta)$, $\theta$ the only isomorphism between two groups of order $2$. It is not $S_3 \times S_3$. It is normal, being the kernel of the homomorphism $(g, h) \mapsto \operatorname{sgn}(g)\operatorname{sgn}(h)$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 435
+  last: 441
+references:
+- grp.permutations.sign
+- grp.products.fibre-product

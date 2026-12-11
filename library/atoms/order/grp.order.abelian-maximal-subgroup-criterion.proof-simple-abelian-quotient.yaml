@@ -1,0 +1,62 @@
+id: grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof (a simple abelian quotient).**
+
+  *Idea.* $M$ is maximal exactly when $G/M$ has no subgroups but the trivial one and itself, which for a non-trivial group means prime order $p$; that forces $pG \subseteq M$. Conversely, if $pG \ne G$, then $G/pG$ is a non-zero vector space over the field with $p$ elements, and a subspace of codimension $1$ pulls back to a subgroup of index $p$.
+
+  *A lemma.* A non-trivial group $Q$ whose only subgroups are $\lbrace e \rbrace$ and $Q$ is cyclic of prime order. Take $a \in Q$ with $a \ne e$; then $\langle a \rangle$ is not trivial, so $\langle a \rangle = Q$. If $a$ had infinite order, $\langle a^2 \rangle$ would be a subgroup containing $a^2 \ne e$ and not containing $a$ (from $a = a^{2k}$ would follow $a^{2k-1} = e$ with $2k - 1 \ne 0$), so neither trivial nor $Q$. So $a$ has finite order $n \ge 2$, and $|Q| = n$. If $n = rs$ with $1 < r < n$, then $a^r$ has order $n/r = s$ ([[grp.foundations.order-of-power]]) with $1 < s < n$, and $\langle a^r \rangle$ is neither trivial nor $Q$. So $n$ is prime.
+
+  *Statement 1.* Let $M$ be maximal. As $G$ is abelian, $M$ is normal and $G/M$ is a group ([[grp.cosets.quotient-group]]), non-trivial because $M \ne G$. Its subgroups correspond to the subgroups of $G$ containing $M$ ([[grp.homs.correspondence]]), which are only $M$ and $G$; so $G/M$ has only the trivial subgroup and itself, and by the lemma it has prime order $p = [G:M]$. For $g \in G$ the order of $g + M$ divides $p$ ([[grp.cosets.lagrange]]), so $p(g + M) = 0$, that is $pg \in M$; so $pG \subseteq M$. Conversely, let $[G:M] = p$ be prime and $M \subseteq L \subseteq G$ a subgroup. Then $p = [G:L][L:M]$ ([[grp.cosets.index-multiplicative]]), so $[G:L] = 1$, giving $L = G$, or $[L:M] = 1$, giving $L = M$. As $p > 1$, $M \ne G$; so $M$ is maximal.
+
+  *Statement 2, "only if".* If $M$ is maximal with $[G:M] = p$, then $pG \subseteq M \ne G$.
+
+  *Statement 2, "if".* Let $p$ be a prime with $pG \ne G$, let $V = G/pG$, and write $\bar{g} = g + pG$ and $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$. Define $(k + p\mathbb{Z}) \cdot \bar{g} = \overline{kg}$. This does not depend on the representatives: if $k' = k + pl$ and $g' = g + ph$, then $k'g' - kg = p(lg + kh + plh) \in pG$. The vector space axioms follow from the rules $k(g + h) = kg + kh$, $(k + l)g = kg + lg$, $(kl)g = k(lg)$ and $1g = g$ in the abelian group $G$. So $V$ is a vector space over the field $\mathbb{F}_p$, and $V \ne 0$ because $pG \ne G$. Take $v \in V$ with $v \ne 0$. The set $\lbrace v \rbrace$ is independent: $cv = 0$ with $c \ne 0$ would give $v = c^{-1}(cv) = 0$. By [[grp.order.basis-exists]] there is a basis $B$ of $V$ with $v \in B$. Every $w \in V$ is uniquely a finite combination of elements of $B$; let $\varphi(w) \in \mathbb{F}_p$ be its coefficient on $v$. By uniqueness of the combinations, $\varphi(w + w') = \varphi(w) + \varphi(w')$, so $\varphi$ is a homomorphism of additive groups, and it is onto because $\varphi(cv) = c$. Then $g \mapsto \varphi(\bar{g})$ is a surjective homomorphism from $G$ onto $\mathbb{F}_p$, a group of order $p$; let $M$ be its kernel. By [[grp.homs.first-isomorphism]], $G/M$ has order $p$, so $[G:M] = p$ and $M$ is maximal by statement 1.
+
+  *Statement 3.* If $G$ is divisible, then $pG = G$ for every prime $p$, and statement 2 gives that $G$ has no maximal subgroup.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 364
+  last: 382
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+- atom: grp.order.basis-exists
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+legacy_target: grp.order.abelian-maximal-subgroup-criterion
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.order.basis-exists
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
+  packaging:
+  - 'Direct, in both directions. Techniques: [[tech.lift-from-a-quotient]] (from $G/M$, and from a subspace
+    of $G/pG$, back to $G$) and [[tech.do-linear-algebra-over-fp]].'

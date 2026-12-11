@@ -1,0 +1,24 @@
+id: grp.products.internal-semidirect-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (recognising a semidirect product).** Let $N \trianglelefteq G$ and $H \le G$ with $G = N \rtimes H$.
+
+  1. For each $h \in H$ the map $\varphi_h : n \mapsto h n h^{-1}$ is an automorphism of $N$, and $\varphi : H \to \operatorname{Aut}(N)$, $h \mapsto \varphi_h$, is a homomorphism.
+  2. The *multiplication map*
+
+  $$\mu : N \rtimes_\varphi H \to G, \qquad \mu(n, h) = nh ,$$
+
+  is an isomorphism of groups. It carries $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$.
+
+  3. Conversely, let $N_0$ and $H_0$ be groups, $\psi : H_0 \to \operatorname{Aut}(N_0)$ a homomorphism and $\theta : N_0 \rtimes_\psi H_0 \to G$ an isomorphism. Then $N = \theta(\widehat{N_0})$ and $H = \theta(\widehat{H_0})$ satisfy $N \trianglelefteq G$ and $G = N \rtimes H$; the maps $n \mapsto \theta(n, e)$ and $h \mapsto \theta(e, h)$ are isomorphisms $N_0 \to N$ and $H_0 \to H$; and under them $\psi$ becomes the conjugation action:
+
+  $$\theta\bigl(\psi_h(n), e\bigr) = \theta(e, h)\, \theta(n, e)\, \theta(e, h)^{-1} .$$
+
+  So $G$ is isomorphic to some semidirect product of a copy of $N_0$ by a copy of $H_0$ exactly when $G$ has a normal subgroup isomorphic to $N_0$ with a complement isomorphic to $H_0$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 184
+  last: 199
+references: []

@@ -1,0 +1,78 @@
+# Proposals from the grp.cosets cluster to the orchestrating session.
+techniques:
+  - id: tech.choose-a-transversal
+    name: Choose a transversal
+    move: "Fix one representative in each coset and compute with the unique factorisation g = t h, t in the transversal and h in the subgroup."
+    instances: [grp.cosets.index-multiplicative.proof-refine-the-partition, grp.cosets.transversal-product, x.grp.cosets.index.09, x.grp.cosets.index.16, x.grp.cosets.index.18]
+    near: [tech.rewrite-along-a-transversal]
+  - id: tech.product-set-too-big
+    name: The product set is too big
+    move: "Since |HK| = |H||K|/|H ∩ K| cannot exceed |G|, subgroups whose orders multiply past |G| must meet non-trivially."
+    instances: [grp.cosets.intersection-lower-bound, grp.cosets.eg-order-twenty, x.grp.cosets.product-of-subgroups.12, x.grp.cosets.product-of-subgroups.13]
+    near: [tech.compare-sizes-to-force-equality]
+  - id: tech.translate-by-an-element
+    name: Translate by an element
+    move: "Multiplying a subset by one fixed element is a bijection of the group; use it to move a set to one containing e, or to compare sets of the same shape."
+    instances: [grp.cosets.cosets-same-size.proof-translation-is-a-bijection, grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup, x.grp.cosets.cosets.12, x.grp.cosets.cosets.13]
+    near: [tech.turn-coset-equality-into-membership]
+  - id: tech.insert-a-cancelling-pair
+    name: Insert a cancelling pair
+    move: "Insert g^{-1}g between two factors so that a product of conjugates becomes a conjugate of a product, or the reverse."
+    instances: [grp.cosets.conjugation-preserves-structure.proof-inner-factors-cancel, grp.cosets.conjugate-of-coset.proof-insert-g-inverse-g, x.grp.cosets.conjugation.03, x.grp.cosets.conjugation.19]
+    near: [tech.evaluate-a-product-two-ways]
+  - id: tech.separate-conjugates-by-an-invariant
+    name: Separate conjugates by an invariant
+    move: "Show that two elements or subgroups are not conjugate by finding a quantity that conjugation preserves (order, being central, fixed points, determinant, number of square roots) on which they differ."
+    instances: [grp.cosets.false-same-order-conjugate, x.grp.cosets.conjugation.09, x.grp.cosets.conjugation.14, x.grp.cosets.conjugation.17]
+    near: []
+  - id: tech.conjugate-by-an-element-of-the-conjugate
+    name: Conjugate by an element of the conjugate
+    move: "Rewrite a conjugate g H g^{-1} as a conjugate of H by an element that already lies in a known subgroup (for instance in H times the conjugate), so that a product of H with its conjugate is seen to be a subgroup or to equal G."
+    instances: [grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate, x.grp.cosets.normal-calculus.15]
+    near: [tech.insert-a-cancelling-pair]
+  - id: tech.solve-for-the-exponent
+    name: Solve a congruence for the exponent
+    move: "To show that a conjugate g x g^{-1} is a power of x, write it as x^k and find k from congruences forced by the relations; once the exponent exists, every subgroup of a cyclic normal subgroup is carried to itself."
+    instances: [grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator, x.grp.cosets.normal-calculus.16]
+    near: [tech.show-normal-by-uniqueness]
+  - id: tech.complement-is-a-coset
+    name: The complement is a coset
+    move: "If [G:H] = 2 and a lies outside H, then aH = Ha = G minus H; so left and right cosets agree and every question about cosets becomes a question about one set and its complement."
+    instances: [grp.cosets.index-two-normal.proof-complement-is-the-other-coset, grp.cosets.index-two-parity]
+    near: [tech.turn-coset-equality-into-membership]
+  - id: tech.pick-outside-and-multiply
+    name: Pick one element outside and multiply by it
+    move: "Fix one element a outside a subgroup of index 2; multiplication by a exchanges the subgroup and its complement, so counts and properties move between the two halves."
+    instances: [grp.cosets.index-two-meets-subgroup.proof-inject-cosets, grp.cosets.index-two-largest-proper.proof-a-second-coset]
+    near: [tech.translate-by-an-element]
+  - id: tech.chase-an-element
+    name: Chase one element through the hypotheses
+    move: "Follow one element (a conjugate, a square, a product) through the hypotheses until it is forced into the subgroup, rather than reasoning about whole sets."
+    instances: [grp.cosets.index-two-normal.proof-chase-a-conjugate]
+    near: []
+  - id: tech.bound-the-centre-by-centralisers
+    name: Bound the centre by a few centralisers
+    move: "Intersect the centralisers of a few well-chosen elements to bound the centre from above, then check that the survivors commute with a generating set."
+    instances: [x.grp.cosets.centre-and-centralisers.01, x.grp.cosets.centre-and-centralisers.03, x.grp.cosets.centre-and-centralisers.04]
+    near: [tech.check-on-generators]
+  - id: tech.split-as-product-of-outside-elements
+    name: Write an inside element as a product of two outside elements
+    move: "If H is a proper subgroup and y lies outside it, every h in H is (h y) y^{-1} with both factors outside H; so what is known about the elements outside a proper subgroup can be carried to the elements inside."
+    instances: [grp.cosets.periodic-outside-centre, x.grp.cosets.quotient-by-centre.14, x.grp.cosets.quotient-by-centre.20, grp.cosets.false-periodic-outside-a-proper-subgroup]
+    near: [tech.check-on-generators]
+cross_cluster_proofs:
+  - {statement: grp.pgroups.order-p-squared, where: x.grp.cosets.quotient-by-centre.08, note: "Part (b) proves the abelian half: a group of order p^2 with non-trivial centre is abelian."}
+  - {statement: grp.homs.inner-automorphisms, where: x.grp.cosets.quotient-by-centre.09, note: "The solution identifies the inner automorphism group with G/Z(G)."}
+  - {statement: grp.permutations.centre-of-sn, where: x.grp.cosets.centre-and-centralisers.19, note: "The solution proves that S_n has trivial centre for n >= 3 by centralisers of transpositions."}
+  - {statement: grp.zoo.dn-centre, where: grp.cosets.eg-centre-of-dn, note: "The example computes the centre of D_n from generators."}
+  - {statement: grp.linear.centre-of-gl, where: x.grp.cosets.centre-and-centralisers.04, note: "The solution finds the centres of GL_2 and SL_2 over a field."}
+  - {statement: grp.products.centre-of-product, where: x.grp.cosets.centre-and-centralisers.11, note: "The solution shows Z(G x H) = Z(G) x Z(H)."}
+  - {statement: grp.pgroups.centre-nontrivial, where: x.grp.cosets.centre-and-centralisers.18, note: "The solution counts classes by centraliser indices to show a finite p-group has non-trivial centre."}
+  - {statement: grp.actions.smallest-prime-index, where: x.grp.cosets.index-two.21, note: "Part (c) of the solution proves by counting cosets that a subgroup whose index is the smallest prime dividing a finite group's order is normal; it is set as an exercise, not as a proof unit."}
+cross_links: []
+disputed: []
+requests:
+  - "The blueprint lessons/blueprint/grp.cosets.yaml cites technique ids that are not in the registry: tech.count-by-partition, tech.sandwich-the-order, tech.translate-by-element, tech.check-well-defined, tech.inject-cosets, tech.product-set-too-big. Writers used registry ids in their place (tech.partition-and-compare-sizes, tech.compare-sizes-to-force-equality, tech.check-well-definedness) and proposed tech.translate-by-an-element and tech.product-set-too-big above."
+  - "tools/check_lessons.py flags a banned word inside the id grp.cosets.coprime-orders-meet-trivially when it is cited as [[...]] in prose; lesson 09 cites Lagrange's theorem in words instead. The banned-word check could skip text inside [[...]]."
+  - "The blueprint cites tech.draw-the-lattice (lessons normal-calculus and others); it is in neither the registry nor the technique proposals, so lesson 09 does not cite it."
+notes: []

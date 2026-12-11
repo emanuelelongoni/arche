@@ -1,0 +1,22 @@
+id: grp.order.pentagon-criterion
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (the pentagon criterion).** The *pentagon* $N_5$ is the lattice with five elements $0 < a < c < 1$ and $0 < b < 1$, where $b$ is incomparable with $a$ and with $c$ ([[grp.order.eg-pentagon-and-diamond]]). For a lattice $L$ the following are equivalent.
+
+  1. $L$ is modular.
+  2. *Cancellation for comparable elements.* If $x \le y$, $x \wedge z = y \wedge z$ and $x \vee z = y \vee z$, then $x = y$.
+  3. $L$ has no sublattice isomorphic to $N_5$.
+
+  More precisely, if $x \le z$ and $x \vee (y \wedge z) \ne (x \vee y) \wedge z$, then the five elements $y \wedge z$, $x \vee (y \wedge z)$, $(x \vee y) \wedge z$, $y$, $x \vee y$ are distinct and form a sublattice isomorphic to $N_5$.
+
+  Five elements ordered like $N_5$ that are not a sublattice are no obstruction ([[grp.order.false-pentagon-as-subposet]]), and the hypothesis $x \le y$ in statement 2 cannot be dropped ([[grp.order.false-cancellation-without-comparability]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 231
+  last: 241
+references:
+- grp.order.eg-pentagon-and-diamond
+- grp.order.false-cancellation-without-comparability
+- grp.order.false-pentagon-as-subposet

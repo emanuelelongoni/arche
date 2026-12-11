@@ -1,0 +1,39 @@
+id: x.grp.sylow.no-simple-below-60.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Step (3): $5 \equiv 1 \pmod 4$.
+
+  Of the two values left in step (2), only $15$ is not $1$ modulo $4$. When $n_2 = 5$, part 2 of [[grp.sylow.counting-mod-higher-power]] puts no constraint on the intersections, and indeed in $A_5$, where $n_2 = 5$, any two Sylow $2$-subgroups meet in $\lbrace e \rbrace$ (the check script confirms it). So there is no $D$ to work with.
+
+  The other steps are correct. Step (1) uses $n_3 = [G : N_G(P_3)]$, so $|N_G(P_3)| = 6$. Steps (4) and (5) are [[grp.sylow.sylow-intersection-normaliser]] and the factorial test. Step (6) is part 1 of [[grp.sylow.order-12]] followed by the move of [[grp.sylow.normaliser-inside-normaliser]], made with $M$ in place of the normaliser of a Sylow subgroup: a subgroup with only one Sylow $3$-subgroup lies in that subgroup's normaliser. So with the error repaired the argument proves something true: in a simple group of order $60$, $n_2 \ne 15$, hence $n_2 = 5$. That is one of the facts of [[grp.sylow.order-60-sylow-numbers]].
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 630
+  last: 655
+solves: x.grp.sylow.no-simple-below-60.07
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: None from the registry. The flaw is found by checking each congruence against the numbers;
+    the argument itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
+- atom: tech.normalise-a-sylow-intersection
+  citation: None from the registry. The flaw is found by checking each congruence against the numbers;
+    the argument itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
+references:
+- grp.sylow.counting-mod-higher-power
+- grp.sylow.false-converse-of-higher-power-congruence
+- grp.sylow.no-simple-below-60
+- grp.sylow.normaliser-inside-normaliser
+- grp.sylow.order-12
+- grp.sylow.order-60-sylow-numbers
+- grp.sylow.sylow-intersection-normaliser
+- tech.compare-the-order-with-n-factorial
+- tech.normalise-a-sylow-intersection
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by checking each congruence against the numbers; the argument
+    itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
+  related_uses:
+  - The same congruence modulo $p^2$ is read correctly at orders $24$, $36$ and $48$ in Proof B of [[grp.sylow.no-simple-below-60]],
+    and its converse fails in [[grp.sylow.false-converse-of-higher-power-congruence]].

@@ -1,0 +1,45 @@
+id: x.grp.foundations.coprime-orders.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *First solution, with a theorem from a later cluster.* By Cauchy's theorem ([[grp.actions.cauchy]]), $G$ has an element $a$ of order $p$ and an element $b$ of order $q$. They commute and $\gcd(p, q) = 1$, so $|ab| = pq = |G|$ by [[grp.foundations.commuting-coprime-orders]], and $G = \langle ab \rangle$ by part 2 of [[grp.foundations.order-of-cyclic-group]]. $\blacksquare$
+
+  *Second solution, by counting, with the results of this cluster only.* The order of every element divides $pq$ ([[grp.foundations.order-divides-group-order]]), so it is $1$, $p$, $q$ or $pq$. If some element has order $pq$, then $G$ is cyclic. If $G$ has an element of order $p$ and an element of order $q$, their product has order $pq$ as in the first solution. It remains to exclude the case that, for one prime $r \in \lbrace p, q \rbrace$, every element other than $e$ has order $r$; that is, $x^r = e$ for all $x \in G$.
+
+  *Claim: a finite abelian group $G$ with $x^r = e$ for all $x$, $r$ a prime, has order a power of $r$.* Build subgroups $H_0 \subset H_1 \subset \cdots$ with $|H_i| = r^i$, starting from $H_0 = \lbrace e \rbrace$. Suppose $H_i \le G$ with $|H_i| = r^i$ has been built. If $H_i = G$, stop. Otherwise choose $b \in G$ with $b \notin H_i$, and let
+
+  $$H_{i+1} = \lbrace h b^j : h \in H_i,\ 0 \le j \le r - 1 \rbrace .$$
+
+  It is closed under products: $(h b^j)(h' b^l) = (hh') b^{j+l}$ because $G$ is abelian, and $b^{j+l} = b^{t}$ with $t$ the remainder of $j + l$ mod $r$, because $b^r = e$. A non-empty finite subset of a group that is closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]), so $H_{i+1} \le G$, and it contains $H_i$ (take $j = 0$). The expressions $h b^j$ are pairwise different: suppose $h b^j = h' b^l$ with $0 \le l < j \le r - 1$. Then $b^{j-l} = h^{-1} h' \in H_i$ with $0 < j - l < r$. As $r$ is prime, $\gcd(j - l, r) = 1$, so there are integers $u, v$ with $u(j - l) + vr = 1$, and $b = b^{u(j-l)} (b^r)^v = (b^{j-l})^u \in H_i$, against the choice of $b$. So $j = l$, and then $h = h'$. Hence $|H_{i+1}| = r \cdot |H_i| = r^{i+1}$. The orders increase strictly and $G$ is finite, so the construction stops, and it stops only when $H_k = G$. So $|G| = r^k$.
+
+  By the claim $pq = r^k$, which is impossible since $pq$ has two different prime factors. So the excluded case does not occur, and $G$ is cyclic. $\blacksquare$
+
+  Commutativity is needed: $S_3$ has order $2 \cdot 3$ and is not cyclic.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 957
+  last: 982
+solves: x.grp.foundations.coprime-orders.16
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: 'First solution: none from the registry beyond applying the two theorems. Second solution:
+    [[tech.bezout-on-exponents]] (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup
+    by one element at a time.'
+references:
+- grp.actions.cauchy
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.finite-subgroup-test
+- grp.foundations.no-proper-subgroups
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group
+- grp.pgroups.elementary-abelian
+- grp.sylow.order-pq
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - 'First solution: none from the registry beyond applying the two theorems. Second solution: [[tech.bezout-on-exponents]]
+    (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup by one element at a time.'
+  related_uses:
+  - '[[grp.sylow.order-pq]], which treats all groups of order $pq$; [[grp.pgroups.elementary-abelian]],
+    where the chain $H_0 \subset H_1 \subset \cdots$ is the choice of a basis; [[grp.foundations.no-proper-subgroups]].'

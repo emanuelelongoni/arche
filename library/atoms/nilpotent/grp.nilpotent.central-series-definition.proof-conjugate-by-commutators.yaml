@@ -1,0 +1,27 @@
+id: grp.nilpotent.central-series-definition.proof-conjugate-by-commutators
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that the terms of a central series are normal, and of the equivalence.**
+
+  *Idea.* Conjugating an element of $G_{i+1}$ changes it by a commutator, and that commutator lies in $G_i \le G_{i+1}$.
+
+  $G_0 = 1$ is normal. Let $0 \le i < n$, $x \in G_{i+1}$ and $g \in G$. By (C2), $x^g = x [x, g]$, and $[x, g] \in [G_{i+1}, G] \le G_i \le G_{i+1}$. So $x^g \in G_{i+1}$, and $G_{i+1}$ is normal.
+
+  Now every $G_i$ is normal and $G_i \le G_{i+1}$, so part 2 of [[grp.nilpotent.central-modulo-n]] applies with $H = G_{i+1}$ and $N = G_i$: $[G_{i+1}, G] \le G_i$ holds if and only if $G_{i+1}/G_i \le Z(G/G_i)$. Conversely, a chain of normal subgroups with $G_{i+1}/G_i \le Z(G/G_i)$ satisfies $[G_{i+1}, G] \le G_i$ by the same lemma. A subgroup of the centre is abelian, so every factor is abelian. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 180
+  last: 191
+cited_uses:
+- atom: grp.nilpotent.central-modulo-n
+  citation: '[[grp.nilpotent.central-modulo-n]], (C2).'
+legacy_target: grp.nilpotent.central-series-definition
+references:
+- grp.nilpotent.central-modulo-n
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-modulo-n]], (C2).'
+  packaging:
+  - Direct.

@@ -1,0 +1,39 @@
+id: grp.classification.cyclic-orders.proof-normal-complement
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of 2 implies 1: split off one Sylow subgroup at a time.** *Not on the default route: it quotes a theorem from the cluster on extensions, on which this cluster does not depend.*
+
+  *Idea.* Under the condition, a Sylow subgroup of prime order is central in its normaliser, so Burnside's theorem gives it a normal complement; the complement is cyclic by induction, and the Sylow subgroup can act on it only by the identity.
+
+  Induct on $n$; $n = 1$ is clear. Let $n > 1$ with $\gcd(n, \varphi(n)) = 1$, so $n$ is squarefree, and let $p$ be a prime dividing $n$. A Sylow $p$-subgroup $P$ of $G$ has order $p$. The group $N_G(P)/C_G(P)$ embeds in $\mathrm{Aut}(P)$, of order $p - 1$ ([[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]]); its order divides $n$ and $p - 1$, and $p - 1$ divides $\varphi(n)$, so it is $1$. Thus $N_G(P) = C_G(P)$: $P$ lies in the centre of its normaliser. By Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]) $G$ has a normal subgroup $K$ of order $n/p$ with $K \cap P = \lbrace e \rbrace$, and $G = KP$. By Step 1 of Proof A, $\gcd(n/p, \varphi(n/p)) = 1$, so $K$ is cyclic by induction. Conjugation by $P$ gives a homomorphism from $P$ to $\mathrm{Aut}(K)$, of order $\varphi(n/p)$, which divides $\varphi(n)$ and so is prime to $p$; the homomorphism is trivial. So a generator of $K$ commutes with a generator of $P$, their orders $n/p$ and $p$ are coprime, and their product generates $G$ ([[grp.foundations.commuting-coprime-orders]]). $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 314
+  last: 325
+cited_uses:
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+legacy_target: grp.classification.cyclic-orders
+references:
+- grp.extensions.burnside-normal-complement
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+  packaging:
+  - Induction on $n$.

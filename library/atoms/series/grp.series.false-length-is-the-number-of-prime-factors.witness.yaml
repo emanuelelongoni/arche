@@ -1,0 +1,17 @@
+id: grp.series.false-length-is-the-number-of-prime-factors.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $A_5$ is simple, so its only composition series $A_5 > 1$ has length $1$, while $60 = 2 \cdot 2 \cdot 3 \cdot 5$ has four prime factors. Order $60$ is the least possible: in a group of order less than $60$ every factor of a composition series is simple of order less than $60$, so of prime order by [[grp.sylow.no-simple-below-60]] and [[grp.homs.simple-abelian]], and the factor orders multiply to $|G|$ by [[grp.series.order-from-factors]].
+
+  *Where the argument fails.* The order formula makes $|G|$ the product of the orders of the factors. Each factor of prime order contributes one prime; a non-abelian simple factor contributes several.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 452
+  last: 460
+refutes: grp.series.false-length-is-the-number-of-prime-factors
+references:
+- grp.homs.simple-abelian
+- grp.series.order-from-factors
+- grp.sylow.no-simple-below-60

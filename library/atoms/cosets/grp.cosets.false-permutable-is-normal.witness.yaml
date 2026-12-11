@@ -1,0 +1,24 @@
+id: grp.cosets.false-permutable-is-normal.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  Let $G$ be the group of the sixteen maps $t \mapsto u t + v$ of $\mathbb{Z}/8$ with $u \in \lbrace 1, 5 \rbrace$ and $v \in \mathbb{Z}/8$, under composition. Let $a$ be $t \mapsto t + 1$, of order $8$, and $b$ be $t \mapsto 5t$, of order $2$ since $25 \equiv 1$. Then $b a b^{-1} : t \mapsto 5(5t + 1) = t + 5$, so $b a b^{-1} = a^5$; every element is $a^i b^j$ with $0 \le i < 8$ and $j \in \lbrace 0, 1 \rbrace$. Let $B = \langle b \rangle = \lbrace e, b \rbrace$.
+
+  *$B$ is not normal:* $a b a^{-1} = a (b a^{-1} b^{-1}) b = a \cdot a^{-5} \cdot b = a^4 b$, and $a^4 b \notin B$ (it is $t \mapsto 5t + 4$).
+
+  *$B$ permutes with every subgroup $X$.* First, for any subgroup $\lbrace e, h \rbrace$ of order $2$: if $h \notin X$, then $\lbrace e, h \rbrace X = X \cup hX$ and $X \lbrace e, h \rbrace = X \cup Xh$, where $hX$ and $Xh$ are disjoint from $X$; so the two products are equal exactly when $hX = Xh$, that is when $h X h^{-1} = X$. So it is enough to show that $b X b^{-1} = X$ whenever $b \notin X$. Conjugation by $b$ sends $a^i$ to $a^{5i}$ and $a^i b$ to $a^{5i} b$. Now $X \cap \langle a \rangle = \langle a^d \rangle$ for some $d$, and $b \langle a^d \rangle b^{-1} = \langle a^{5d} \rangle = \langle a^d \rangle$, since $5$ is prime to $8$. If $X \subseteq \langle a \rangle$ we are done. Otherwise $X$ contains some $a^i b$. For two elements $a^i b$ and $a^{i'} b$ of $X$, the element $(a^i b)^{-1} a^{i'} b = b^{-1} a^{i' - i} b$ lies in $X \cap \langle a \rangle$; so the elements of $X$ outside $\langle a \rangle$ form the single coset $a^i b \langle a^d \rangle$, and $X = \langle a^d \rangle \cup a^i b \langle a^d \rangle$. Then $b X b^{-1} = \langle a^d \rangle \cup a^{5i} b \langle a^d \rangle$, which is $X$ exactly when $(a^i b)^{-1} a^{5i} b \in \langle a^d \rangle$; this element is $b^{-1} a^{4i} b = a^{20 i} = a^{4i}$. If $i$ is even, $a^{4i} = e$. If $i$ is odd, $a^{4i} = a^4$, and $(a^i b)^2 = a^i (b a^i b^{-1}) = a^{6i} \ne e$, so $\langle a^d \rangle = X \cap \langle a \rangle$ contains the non-identity element $a^{6i}$ of $\langle a \rangle$; every non-trivial subgroup of the cyclic group $\langle a \rangle$ of order $8$ contains its unique element of order $2$, which is $a^4$. In every case $b X b^{-1} = X$.
+
+  So $B$ is permutable and not normal. (In this group any two subgroups permute; the script checks all pairs.)
+
+  *No smaller witness.* An abelian group has every subgroup normal. The non-abelian groups of order less than $16$ are $S_3$, $D_4$, $Q_8$, $D_5$, $A_4$, $D_6$, the dicyclic group of order $12$ and $D_7$ ([[grp.classification.order-up-to-15]]); the check script tests every subgroup of each and finds no permutable subgroup that is not normal.
+
+  *Where the argument fails.* Permuting with every subgroup gives $X B = B X$ as sets; normality would need $x B = B x$ for each single element $x$, a much finer condition. Here $a B = \lbrace a, ab \rbrace$ and $B a = \lbrace a, ba \rbrace = \lbrace a, a^5 b \rbrace$, different sets, while $\langle a \rangle B = B \langle a \rangle = G$. Permutable subgroups are still close to normal ones: in a finite group every permutable subgroup is subnormal (a theorem of Ore, not proved here; see [[grp.series.subnormal-subgroup]] for the notion).
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 483
+  last: 499
+refutes: grp.cosets.false-permutable-is-normal
+references:
+- grp.classification.order-up-to-15
+- grp.series.subnormal-subgroup

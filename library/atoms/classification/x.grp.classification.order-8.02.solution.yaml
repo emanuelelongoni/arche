@@ -1,0 +1,36 @@
+id: x.grp.classification.order-8.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) False. (e) True.
+
+  (a) $C_4 \times C_2$ has four elements of order $4$, namely $(x, y)$ with $x \in \lbrace 1, 3 \rbrace$; $D_4$ has two, $r$ and $r^3$.
+
+  (b) $D_4$ has five involutions and $C_2^3$ has seven.
+
+  (c) $C_4 \times C_2$ and $C_2^3$ are such products. The other three are not. In $H \times K$ with $|H| \cdot |K| = 8$ and both non-trivial, one factor has order $2$ and the other order $4$, and groups of order $2$ and $4$ are abelian ([[grp.classification.order-4]]), so $H \times K$ is abelian; that excludes $D_4$ and $Q_8$. And $H \times K$ then has at least three involutions, $(h, e)$, $(e, k)$ and $(h, k)$ for involutions $h \in H$ and $k \in K$ (each factor has even order, so it has one), while $C_8$ has one.
+
+  (d) $C_2^3$ has no element of order $4$.
+
+  (e) Every group of order 8 has a subgroup of order $4$: look at the list ($\langle 2 \rangle$ in $C_8$, $\langle (1, 0) \rangle$ in $C_4 \times C_2$, $\lbrace e, x, y, xy \rbrace$ in $C_2^3$, $\langle r \rangle$ in $D_4$, $\langle i \rangle$ in $Q_8$). A subgroup of order $4$ has index $2$, so it is normal.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 424
+  last: 453
+solves: x.grp.classification.order-8.02
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (a), (b) and (c), where element counts settle the
+    question.'
+references:
+- grp.classification.false-unique-involution-cyclic
+- grp.classification.order-4
+- grp.pgroups.subgroups-of-every-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (a), (b) and (c), where element counts settle the question.'
+  related_uses:
+  - That a group of order $p^n$ has a normal subgroup of each order $p^k$ is the general form of (e) ([[grp.pgroups.subgroups-of-every-order]]).
+    The count in (c) is the same as in [[grp.classification.false-unique-involution-cyclic]].

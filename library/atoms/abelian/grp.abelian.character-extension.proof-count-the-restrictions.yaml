@@ -1,0 +1,51 @@
+id: grp.abelian.character-extension.proof-count-the-restrictions
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the extension theorem: count the restrictions.**
+
+  *Idea.* Count $\widehat{G}$ from a decomposition of $G$ into cyclic groups, count the kernel of the restriction map through the quotient $G/H$, and let the sizes force the restriction map to be onto.
+
+  *$|\widehat{G}| = |G|$ for every finite abelian group.* By part 2 of [[grp.abelian.p-group-product-of-cyclics]], $G$ is the internal direct product of cyclic subgroups $Z_1, \dots, Z_s$. By [[grp.abelian.dual-of-product]], $\widehat{G} \cong \widehat{Z_1} \times \cdots \times \widehat{Z_s}$, and by [[grp.abelian.dual-of-cyclic]], $|\widehat{Z_i}| = |Z_i|$. So $|\widehat{G}| = |Z_1| \cdots |Z_s| = |G|$. This does not use the extension theorem.
+
+  *The kernel.* Let $q : G \to G/H$ be the quotient map. A character $\chi$ of $G$ that is trivial on $H$ factors as $\chi = \bar\chi \circ q$ for exactly one character $\bar\chi$ of $G/H$ ([[grp.homs.quotient-universal-property]]), and for every character $\lambda$ of $G/H$, $\lambda \circ q$ is a character of $G$ trivial on $H$. So $H^\perp$ is in bijection with $\widehat{G/H}$, and by the count just made for the finite abelian group $G/H$, $|H^\perp| = |G/H| = [G : H]$.
+
+  *The image.* $\operatorname{res}_H$ is a homomorphism with kernel $H^\perp$. By [[grp.homs.first-isomorphism]] its image has $|\widehat{G}| / |H^\perp| = |G| / [G : H] = |H|$ elements ([[grp.cosets.lagrange]]). The image is a subgroup of $\widehat{H}$, which has $|H|$ elements by the count applied to $H$. So the image is all of $\widehat{H}$: every $\psi$ extends. The extensions of $\psi$ form a fibre of $\operatorname{res}_H$, which is a coset of the kernel $H^\perp$, so there are exactly $[G : H]$ of them. This gives parts 1, 2 and 3; part 4 follows from part 1 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 376
+  last: 391
+cited_uses:
+- atom: grp.abelian.dual-of-cyclic
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.abelian.dual-of-product
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.abelian.p-group-product-of-cyclics
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.character-extension
+references:
+- grp.abelian.dual-of-cyclic
+- grp.abelian.dual-of-product
+- grp.abelian.p-group-product-of-cyclics
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+annotations:
+  uses_note:
+  - '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count.'

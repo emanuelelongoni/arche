@@ -1,0 +1,39 @@
+id: grp.actions.pair-diagonals-and-turning-the-plane
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Two groups that act, and the elements that do nothing.**
+
+  *Case 1: the symmetries of a square, acting on its two diagonals.* Label the corners of a square $1, 2, 3, 4$ anticlockwise, let $r = (1\,2\,3\,4)$ be the quarter turn anticlockwise and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. Call the diagonals $d$, joining $1$ and $3$, and $d'$, joining $2$ and $4$. A symmetry carries a diagonal to a diagonal, so each of the eight symmetries either keeps both diagonals where they are or swaps them:
+
+  | Symmetry | As a permutation of the corners | Effect on the diagonals |
+  |---|---|---|
+  | $e$ | $e$ | keeps both |
+  | $r^2$ | $(1\,3)(2\,4)$ | keeps both |
+  | $s$ | $(2\,4)$ | keeps both |
+  | $r^2 s$ | $(1\,3)$ | keeps both |
+  | $r$ | $(1\,2\,3\,4)$ | swaps |
+  | $r^3$ | $(1\,4\,3\,2)$ | swaps |
+  | $rs$ | $(1\,2)(3\,4)$ | swaps |
+  | $r^3 s$ | $(1\,4)(2\,3)$ | swaps |
+
+  Doing one symmetry after another, the effects combine as they should: two swaps give "keeps both", a swap and a keep give a swap. So eight symmetries produce only two permutations of the diagonals, and four of them, $e, r^2, s, r^2 s$, do nothing at all to the diagonals.
+
+  *Case 2: the real numbers, turning the plane.* The real numbers under addition form a group. Let the number $t$ turn the plane about the origin anticlockwise through the angle $t$ (in radians), which is multiplication of column vectors by the matrix $R_t$ with rows $\cos t, -\sin t$ and $\sin t, \cos t$. Turning through $u$ and then through $t$ is turning through $t + u$: by the formulas for the cosine and sine of a sum, $R_t R_u = R_{t + u}$. So sums of numbers go to composites of turnings. The number $t$ does nothing to the plane exactly when $\cos t = 1$ and $\sin t = 0$, that is, when $t$ is a whole multiple of $2\pi$.
+
+  **Prompt.** In each case each element of a group gives a permutation of a set. What happens to a product (in Case 2, a sum)? What kind of subset of the group do the elements that do nothing form? When do two elements of the group give the same permutation?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the rule "element $\mapsto$ permutation" turns the group operation into composition: it is a homomorphism from the group to the group of all permutations of the set. The elements that do nothing are the elements sent to the identity permutation, so they form the kernel of that homomorphism, a normal subgroup: $\lbrace e, r^2, s, r^2 s \rbrace$ in Case 1 and the multiples of $2\pi$ in Case 2.
+
+  Two elements give the same permutation exactly when they lie in the same coset of that kernel. In Case 1 the two cosets are the two halves of the table, and the quotient, of order $8 / 4 = 2$, acts on the diagonals with no element other than the identity doing nothing. In Case 2 the numbers $t$ and $t'$ turn the plane in the same way exactly when $t - t'$ is a multiple of $2\pi$; the quotient is the group of angles taken modulo a full turn, and only the zero angle does nothing. In both cases, then, the group acts through a quotient that acts faithfully, and in Case 1, where the set is finite, the order of that quotient divides the number of permutations of the set: $2$ divides $2!$.
+
+  </details>
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 70
+  last: 100
+references: []

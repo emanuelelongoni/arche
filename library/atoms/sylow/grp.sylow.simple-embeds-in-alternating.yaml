@@ -1,0 +1,17 @@
+id: grp.sylow.simple-embeds-in-alternating
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (a simple group acts by even permutations).** Let $G$ be a non-abelian simple group.
+
+  1. If $H \le G$ has index $n > 1$, the action of $G$ by left multiplication on the $n$ left cosets of $H$ is faithful, and every element of $G$ acts as an even permutation. So, once the cosets are numbered $1, \dots, n$, $G$ is isomorphic to a subgroup of $A_n$, and $|G|$ divides $n!/2$.
+  2. If $p$ is a prime with $n_p(G) = n > 1$, the action of $G$ by conjugation on $\mathrm{Syl}_p(G)$ is faithful, and every element acts as an even permutation. So $G$ is isomorphic to a subgroup of $A_n$, and $|G|$ divides $n!/2$.
+
+  In a non-abelian simple group $n_p > 1$ for every prime $p$ dividing $|G|$: otherwise the Sylow $p$-subgroup would be normal, not $\lbrace e \rbrace$, and not $G$, because a group of prime power order is not non-abelian simple (step (a) of Proof A of the main theorem). So part 2 becomes a test: *if for some prime $p$ dividing $n = |G|$ every allowed value $k > 1$ of $n_p$ has $n \nmid k!/2$, then no non-abelian simple group has order $n$.* The word "non-abelian" cannot be dropped ([[grp.sylow.false-abelian-simple-in-alternating]]).
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 158
+  last: 165
+references:
+- grp.sylow.false-abelian-simple-in-alternating

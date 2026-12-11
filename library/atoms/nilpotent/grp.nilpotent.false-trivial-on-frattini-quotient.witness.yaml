@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-trivial-on-frattini-quotient.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  Inversion on $C_4$: $\Phi(C_4) = \lbrace 0, 2 \rbrace$ and $C_4/\Phi$ has order $2$, so every automorphism induces the identity on it. Also every non-trivial inner automorphism of $D_4$: it moves each element $x$ to $x[x, g^{-1}]$ with $[x, g^{-1}] \in D_4' \le \Phi(D_4)$.
+
+  *Where the argument fails.* Inducing the identity on $P/\Phi$ fixes each coset $x_k \Phi$, not the element $x_k$; the automorphism may move $x_k$ to another element of its coset. Part 1 of [[grp.nilpotent.action-on-frattini-quotient]] measures the freedom this leaves: at most $p^{d(n-d)}$ automorphisms, one for each choice of images in the cosets. What is true is part 2: such an automorphism of order prime to $p$ is the identity.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 468
+  last: 476
+refutes: grp.nilpotent.false-trivial-on-frattini-quotient
+references:
+- grp.nilpotent.action-on-frattini-quotient

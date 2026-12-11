@@ -1,0 +1,19 @@
+id: tech.define-on-generators-and-check-relations.eg-dihedral-onto-a-smaller-dihedral
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A dihedral group maps onto a smaller one.** *Serves* [[grp.zoo.dn]].
+
+  Let $3 \le m \le n$, and write $r, s$ for the standard generators of $D_n$ and $\rho, \sigma$ for those of $D_m$. *There is a homomorphism $D_n \to D_m$ with $r \mapsto \rho$ and $s \mapsto \sigma$ if and only if $m$ divides $n$; it is then onto, with kernel $\langle r^m \rangle$ of order $n/m$.*
+
+  Put $\rho, \sigma$ into the relators $r^n$, $s^2$, $s r s r$ of $D_n$. The second and third become $\sigma^2$ and $\sigma\rho\sigma\rho$, which are $e$ because they are relators of $D_m$. The first becomes $\rho^n$, which is $e$ exactly when the order $m$ of $\rho$ divides $n$ ([[grp.foundations.order-of-element]]). So the homomorphism exists exactly when $m$ divides $n$. When it exists it is onto, because $\rho$ and $\sigma$ generate $D_m$, and its kernel has $2n/2m = n/m$ elements. The element $r^m$ lies in the kernel and has order $n/m$, so the kernel is $\langle r^m \rangle$.
+
+  Problem 1 is the case $n = 6$, $m = 3$. For $n = 6$ and $m = 4$ there is no homomorphism $D_6 \to D_4$ sending $r$ to $\rho$, because $\rho^6 = \rho^2 \ne e$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 142
+  last: 150
+references:
+- grp.foundations.order-of-element
+- grp.zoo.dn

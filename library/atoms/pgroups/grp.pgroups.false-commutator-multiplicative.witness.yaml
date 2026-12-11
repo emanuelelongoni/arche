@@ -1,0 +1,16 @@
+id: grp.pgroups.false-commutator-multiplicative.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $D_8$, with $x = y = s$ and $z = r$. Then $xy = s^2 = e$, so $[xy, z] = [e, r] = e$. But $[x, z] = [y, z] = [s, r] = s r s^{-1} r^{-1} = r^{-1} r^{-1} = r^6$, so $[x, z][y, z] = r^{12} = r^4 \ne e$. The witness works in the other convention too: there $s^{-1} r^{-1} s r = r \cdot r = r^2$, and $(r^2)^2 = r^4 \ne e$ again. The same statement for all groups fails already in $S_3$ ([[grp.solvable.false-commutator-is-multiplicative]]).
+
+  *Where the argument fails.* Proof A writes $[xy, z] = x\,[y, z]\, z x^{-1} z^{-1}$, which is $x\,[y, z]\,x^{-1}\,[x, z]$ (true in every group, part 3 of [[grp.solvable.commutator-identities]]), and then moves $[y, z]$ past $x$, which needs $[y, z]$ to commute with $x$. Here $[y, z] = r^6$ is not central, and $s$ inverts it: $x\,[y, z]\,x^{-1} = s r^6 s^{-1} = r^2$, so $[xy, z] = r^2 \cdot r^6 = e$, while moving $r^6$ unchanged would give $r^6 \cdot r^6 = r^4$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 405
+  last: 413
+refutes: grp.pgroups.false-commutator-multiplicative
+references:
+- grp.solvable.commutator-identities
+- grp.solvable.false-commutator-is-multiplicative

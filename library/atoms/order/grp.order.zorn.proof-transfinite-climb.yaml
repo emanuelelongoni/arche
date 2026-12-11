@@ -1,0 +1,28 @@
+id: grp.order.zorn.proof-transfinite-climb
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of Zorn's lemma (outline): climb through the ordinals.**
+
+  *Idea.* If no element were maximal, every chain would have a strict upper bound. Choosing one for every chain at once lets one climb through $P$ along all the ordinals, and the climb would inject a well-ordered set too large for $P$ into $P$.
+
+  *Status.* An outline: it quotes the facts (O1), (O2) and (O3) about ordinals stated in Proof B of [[grp.order.bourbaki-witt]] (the ordinals are well-ordered; transfinite recursion; Hartogs' lemma), all theorems of ZF. It uses the axiom of choice once, for the map $c$ below.
+
+  *The outline.* Let $P$ be non-empty, with every chain bounded above, and suppose $P$ had no maximal element. For a chain $C$, let $S(C)$ be the set of *strict upper bounds* of $C$, the $y \in P$ with $x < y$ for every $x \in C$. It is non-empty: $C$ has an upper bound $u$, $u$ is not maximal, so $u < y$ for some $y$, and then $x \le u < y$ for every $x \in C$. By the axiom of choice there is a map $c$ from the non-empty subsets of $P$ to $P$ with $c(A) \in A$. Fix $p \in P$. By (O2) define, for $\alpha < h(P)$: $x_0 = p$, and $x_\alpha = c\bigl(S(\lbrace x_\beta : \beta < \alpha \rbrace)\bigr)$ for $\alpha > 0$ if $\lbrace x_\beta : \beta < \alpha \rbrace$ is a chain, and $x_\alpha = p$ otherwise. By induction on $\alpha$, the terms with index below $\alpha$ increase strictly: if they do, they form a chain (non-empty when $\alpha > 0$), so $x_\alpha$ is a strict upper bound of all of them. So $\alpha \mapsto x_\alpha$ is strictly increasing, hence injective, from $h(P)$ to $P$, against (O3). So $P$ has a maximal element. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 317
+  last: 330
+cited_uses:
+- atom: grp.order.choice-formulations
+  citation: (O1), (O2), (O3) as quoted; the axiom of choice, in the form (b) of [[grp.order.choice-formulations]].
+legacy_target: grp.order.zorn
+references:
+- grp.order.bourbaki-witt
+- grp.order.choice-formulations
+annotations:
+  uses_note:
+  - (O1), (O2), (O3) as quoted; the axiom of choice, in the form (b) of [[grp.order.choice-formulations]].
+  packaging:
+  - 'Contradiction: a climb that never stops, stopped by Hartogs'' lemma.'

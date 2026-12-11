@@ -1,0 +1,34 @@
+id: grp.extensions.false-character-table-determines-group.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  The dihedral group $D_4$ and the quaternion group $Q_8$, both of order $8$. With the classes in the order shown, both have the table
+
+  | class in $D_4$ | $e$ | $r^2$ | $r, r^3$ | $s, r^2s$ | $rs, r^3s$ |
+  |---|---|---|---|---|---|
+  | class in $Q_8$ | $1$ | $-1$ | $\pm i$ | $\pm j$ | $\pm k$ |
+  | $\lambda_1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\lambda_2$ | $1$ | $1$ | $1$ | $-1$ | $-1$ |
+  | $\lambda_3$ | $1$ | $1$ | $-1$ | $1$ | $-1$ |
+  | $\lambda_4$ | $1$ | $1$ | $-1$ | $-1$ | $1$ |
+  | $\chi$ | $2$ | $-2$ | $0$ | $0$ | $0$ |
+
+  (Exercise 2 derives both). The groups are not isomorphic: $D_4$ has five elements of order $2$ and $Q_8$ has one ([[grp.zoo.q8-versus-d4]]).
+
+  *Where the tempting argument fails.* The table does not determine the class containing the square of an element. In $D_4$ the elements of the fourth class, $s$ and $r^2s$, have square $e$; in $Q_8$ the elements of the fourth class, $\pm j$, have square $-1$. An isomorphism would have to respect this.
+
+  *Order $8$ is least.* Suppose $G$ and $H$ have the same table. The identity column is the unique column whose entries are all positive real numbers. At the identity its entries are the positive degrees $d_i$, and at every other element $g$ the regular character gives $\sum_i d_i\chi_i(g)=0$ ([[grp.extensions.permutation-character]], part 4). Thus the table bijections preserve the identity column and hence the order $\sum_i d_i^2$. If $G$ is abelian, all degrees are $1$, so $H$ is abelian too ([[grp.extensions.linear-characters]]). For an abelian group the rows of the table are the elements of the dual group, and the product of two rows, entry by entry, is again a row; the bijections between the two tables respect these products, so $\widehat{G} \cong \widehat{H}$, and then $G \cong \widehat{G} \cong \widehat{H} \cong H$ by [[grp.abelian.dual-group]]. So a witness consists of two non-abelian groups of the same order. The trivial group is cyclic, groups of order $2, 3, 5, 7$ are cyclic ([[grp.cosets.prime-order-cyclic]]), groups of order $4$ are abelian ([[grp.pgroups.order-p-squared]]), and the only non-abelian group of order $6$ is $S_3$ ([[grp.classification.order-6]]). So no witness has order less than $8$.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 663
+  last: 684
+refutes: grp.extensions.false-character-table-determines-group
+references:
+- grp.abelian.dual-group
+- grp.classification.order-6
+- grp.cosets.prime-order-cyclic
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character
+- grp.pgroups.order-p-squared
+- grp.zoo.q8-versus-d4

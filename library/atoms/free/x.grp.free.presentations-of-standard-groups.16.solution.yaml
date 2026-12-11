@@ -1,0 +1,47 @@
+id: x.grp.free.presentations-of-standard-groups.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Five classes: (a) $\mathrm{Dic}_3$; (b) and (f) $D_6$; (c) $C_2 \times C_6$; (d) $C_{12}$; (e) $A_4$.
+
+  (a) The relators say $x^4 = e$, $y^3 = e$ and $x y x^{-1} = y^{-1}$. By [[grp.free.product-presentations]] this is $C_3 \rtimes C_4$ with the generator of $C_4$ inverting $C_3$, which is $\mathrm{Dic}_3$ ([[grp.free.eg-dicyclic-group-of-order-12]]).
+
+  (b) The second presentation of $D_6$ in [[grp.free.dihedral-presentation]].
+
+  (c) $C_2 \times C_6$, by [[grp.free.product-presentations]], statement 2.
+
+  (d) $C_3 \times C_4$ by the same statement, and $C_3 \times C_4 \cong C_{12}$: the element $xy$ has order $12$, since $(xy)^k = x^k y^k$ is $e$ only when $3 \mid k$ and $4 \mid k$.
+
+  (e) $T(3, 3, 2) \cong A_4$ ([[x.grp.free.presentations-of-standard-groups.02]], part (a)).
+
+  (f) $S_3 \times C_2$ by [[grp.free.product-presentations]], with $S_3 = \langle x, y \mid x^2, y^3, xyxy \rangle$. It is not abelian. Its elements $x y^i$ ($i = 0, 1, 2$), $z$ and $x y^i z$ have order $2$, which makes seven, and $yz$ has order $6$. Up to isomorphism the groups of order $12$ that are not abelian are $A_4$, $D_6$ and $\mathrm{Dic}_3$ ([[grp.classification.order-12]]); $A_4$ has no element of order $6$ and $\mathrm{Dic}_3$ has one element of order $2$. So the group is $D_6$, the same class as (b). (Directly: $r = yz$ and $s = x$ satisfy $r^6 = s^2 = e$ and $s r s^{-1} = y^{-1} z = r^{-1}$, and they generate.)
+
+  The five classes are different: (c) and (d) are abelian, one cyclic and one not, and the other three are told apart by the number of elements of order $2$, which is $1$ for $\mathrm{Dic}_3$, $7$ for $D_6$ and $3$ for $A_4$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1233
+  last: 1267
+solves: x.grp.free.presentations-of-standard-groups.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].'
+references:
+- grp.classification.dic3-two-presentations
+- grp.classification.order-12
+- grp.free.dihedral-presentation
+- grp.free.eg-dicyclic-group-of-order-12
+- grp.free.product-presentations
+- grp.zoo.eg-order-statistics-of-order-12
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- x.grp.free.presentations-of-standard-groups.02
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - The table of orders for the five groups is [[grp.zoo.eg-order-statistics-of-order-12]], and the proof
+    that there are no others is [[grp.classification.order-12]]. The two presentations of $\mathrm{Dic}_3$,
+    (a) and the dicyclic one, are compared in [[grp.classification.dic3-two-presentations]].

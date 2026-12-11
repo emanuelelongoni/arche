@@ -1,0 +1,44 @@
+id: x.grp.products.homs-and-automorphisms-of-products.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $p^3 (p - 1)^2$; for instance $8$ when $p = 2$ and $108$ when $p = 3$. (b) $96$.
+
+  (a) Write $G = \mathbb{Z}/p \oplus \mathbb{Z}/p^2$, with generators $a = (1, 0)$ of order $p$ and $b = (0, 1)$ of order $p^2$. An automorphism is fixed by $(x, y) = (\varphi(a), \varphi(b))$ ([[grp.homs.determined-on-generators]]).
+
+  *Which pairs occur.* If $px = 0$ and $p^2 y = 0$, then $(s, t) \mapsto s x + t y$ is a well-defined homomorphism ([[grp.homs.homs-from-cyclic]] for each factor, and [[grp.products.homs-out-of-product]] since $G$ is abelian), and it sends $a, b$ to $x, y$. It is bijective exactly when it is onto, $G$ being finite, that is, when $\langle x, y \rangle = G$. For an automorphism, $y$ must have order $p^2$ and $x$ must lie outside $\langle y \rangle$, else the image lies in $\langle y \rangle$ of order at most $p^2 < p^3$. Conversely, if $y$ has order $p^2$, $px = 0$ and $x \notin \langle y \rangle$, then $\langle x \rangle$ has order $p$ and meets $\langle y \rangle$ in a proper subgroup of $\langle x \rangle$, whose order divides $p$ ([[grp.cosets.lagrange]]) and is less than $p$, so only in $0$; so $\langle x, y \rangle$ has $p \cdot p^2 = p^3$ elements and is $G$.
+
+  *The count.* An element $(s, t)$ has order $p^2$ exactly when $t$ is not divisible by $p$ (its order is $\operatorname{lcm}$ of the orders of $s$ and $t$, and $s$ has order at most $p$): $p \cdot (p^2 - p) = p^3 - p^2$ choices for $y$. The elements with $px = 0$ are the $(s, t)$ with $p \mid t$: $p \cdot p = p^2$ of them. Of these, exactly $p$ lie in $\langle y \rangle$, namely the elements of the cyclic group $\langle y \rangle$ of order $p^2$ whose order divides $p$. So $x$ has $p^2 - p$ choices, whatever $y$ is. The number of automorphisms is $(p^3 - p^2)(p^2 - p) = p^3 (p - 1)^2$.
+
+  (b) Write $G = \mathbb{Z}/4 \oplus \mathbb{Z}/4$ and $2G = \lbrace 2g : g \in G \rbrace = \lbrace (s, t) : s, t \text{ even} \rbrace$, of order $4$. Any pair $(x, y)$ gives an endomorphism $(s, t) \mapsto sx + ty$, since $4x = 4y = 0$; it is an automorphism exactly when $\langle x, y \rangle = G$. Claim: $\langle x, y \rangle = G$ exactly when the images of $x$ and $y$ in $G/2G \cong \mathbb{F}_2^2$ form a basis. If $\langle x, y \rangle = G$, the images generate $G/2G$, and two generating vectors of $\mathbb{F}_2^2$ form a basis. Conversely, if the images form a basis, then $G = S + 2G$ with $S = \langle x, y \rangle$; doubling, $2G = 2S + 4G = 2S \subseteq S$; so $G = S + 2G \subseteq S$. There are $6$ ordered bases of $\mathbb{F}_2^2$ ([[grp.products.eg-aut-of-klein]]), and each vector of $G/2G$ is the image of $4$ elements of $G$. So there are $6 \cdot 4 \cdot 4 = 96$ automorphisms.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 798
+  last: 819
+solves: x.grp.products.homs-and-automorphisms-of-products.12
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.pin-down-a-map-by-generator-images]] to reduce automorphisms to pairs of images; [[tech.count-by-successive-choices]]
+    for $y$ and then $x$ in (a).'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] to reduce automorphisms to pairs of images; [[tech.count-by-successive-choices]]
+    for $y$ and then $x$ in (a).'
+references:
+- grp.cosets.lagrange
+- grp.homs.determined-on-generators
+- grp.homs.homs-from-cyclic
+- grp.linear.order-of-gl
+- grp.pgroups.burnside-basis
+- grp.products.eg-aut-of-klein
+- grp.products.homs-out-of-product
+- tech.count-by-successive-choices
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] to reduce automorphisms to pairs of images; [[tech.count-by-successive-choices]]
+    for $y$ and then $x$ in (a).'
+  related_uses:
+  - '[[grp.pgroups.burnside-basis]], where generating a $p$-group is tested modulo a subgroup in the same
+    way as in (b); [[grp.linear.order-of-gl]]; Exercise 4 of this lesson, which is the case $p = 2$ of
+    (a).'

@@ -1,0 +1,24 @@
+id: x.grp.solvable.mixed-sheet.10
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 10.** The lines below, shuffled, prove that every group $G$ of order $108 = 2^2 \cdot 3^3$ is solvable. Two of them do not belong. Put the others in order.
+
+  (a) So $K$ is a $3$-group, hence solvable; $\varphi(G)$ is a subgroup of $S_4$, hence solvable; and $G$ is solvable, being an extension of $K$ by $G/K \cong \varphi(G)$.
+  (b) Otherwise $n_3 = 4$, and conjugation permutes the four Sylow $3$-subgroups, giving a homomorphism $\varphi : G \to S_4$.
+  (c) By Sylow's theorem $n_2 = 1$, since $27$ has no divisor other than $1$ that is congruent to $1$ modulo $2$.
+  (d) The number $n_3$ of Sylow $3$-subgroups divides $4$ and is congruent to $1$ modulo $3$, so $n_3 \in \lbrace 1, 4 \rbrace$.
+  (e) The Sylow $3$-subgroups are conjugate, so the action is transitive and $4$ divides $|\varphi(G)|$; and $|\varphi(G)|$ divides $\gcd(108, 24) = 12$. So $|\varphi(G)| \in \lbrace 4, 12 \rbrace$ and $|K| \in \lbrace 27, 9 \rbrace$.
+  (f) As $G$ is simple, $K = 1$, and $G$ embeds in $S_4$.
+  (g) If $n_3 = 1$, the Sylow $3$-subgroup $P$ is normal; $P$ is solvable, being a $3$-group, and $G/P$ has order $4$, so it is abelian. Hence $G$ is solvable.
+  (h) Since $108$ does not divide $24$, $\varphi$ is not injective: $K = \ker \varphi$ is not trivial.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 470
+  last: 494
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

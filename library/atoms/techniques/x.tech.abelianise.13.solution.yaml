@@ -1,0 +1,45 @@
+id: x.tech.abelianise.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* All three are lower bounds on a presented group, so try the abelianisation first and see how far it reaches. Part (a) separates two elements; an abelian image may do that. Parts (b) and (c) need more: the abelianisation turns out to give $xy^{-1}$ order $2$, and it can never show that a group is not abelian. For those a non-abelian model is needed.
+
+  The one relator $x^2 y^{-2}$ has exponent-sum vector $(2, -2)$. So a homomorphism to an abelian group $A$, written additively, is a pair $(u, v)$ with $2u = 2v$.
+
+  (a) Take $A = \mathbb{Z}/2$, $u = 1$, $v = 0$: then $2u = 0 = 2v$. By [[grp.free.von-dyck]] there is a homomorphism $G \to \mathbb{Z}/2$ with $x \mapsto 1$ and $y \mapsto 0$. The images differ, so $x \ne y$.
+
+  (b) In $G^{\mathrm{ab}}$, which is $\mathbb{Z}^2$ modulo the span of $(2, -2)$, the element $x y^{-1}$ is the class of $(1, -1)$, which has order $2$. So the abelianisation shows only that the order of $x y^{-1}$ is even or infinite. Use a model. On the set $\mathbb{Z}^2$ let
+
+  $$X(s, t) = (s + 1,\ -t), \qquad Y(s, t) = (s + 1,\ 1 - t),$$
+
+  both bijections. Then $X^2(s, t) = (s + 2, t)$ and $Y^2(s, t) = Y(s + 1, 1 - t) = (s + 2, t)$, so $X^2 = Y^2$ and there is a homomorphism $\varphi$ from $G$ to the group of bijections of $\mathbb{Z}^2$ with $\varphi(x) = X$, $\varphi(y) = Y$. The inverse of $Y$ is $Y^{-1}(s, t) = (s - 1, 1 - t)$, and
+
+  $$X Y^{-1}(s, t) = X(s - 1,\ 1 - t) = (s,\ t - 1),$$
+
+  a translation, whose $k$-th power moves every point by $k$ in the second coordinate. So $x y^{-1}$ has infinite order.
+
+  (c) In the same model, $XY(s, t) = X(s + 1, 1 - t) = (s + 2, t - 1)$ and $YX(s, t) = Y(s + 1, -t) = (s + 2, 1 + t)$. These differ, so $xy \ne yx$.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 514
+  last: 549
+solves: x.tech.abelianise.13
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]] in (a); [[tech.detect-in-a-concrete-model]] in (b) and (c).'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.abelianise]] in (a); [[tech.detect-in-a-concrete-model]] in (b) and (c).'
+references:
+- grp.free.false-abelianisation-z-means-infinite-cyclic
+- grp.free.von-dyck
+- grp.zoo.infinite-dihedral
+- tech.abelianise
+- tech.abelianise.eg-trefoil-group-is-infinite
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.abelianise]] in (a); [[tech.detect-in-a-concrete-model]] in (b) and (c).'
+  related_uses:
+  - '[[tech.abelianise.eg-trefoil-group-is-infinite]], which divides the work in the same way; [[grp.zoo.infinite-dihedral]],
+    shown infinite by a model of the same kind; [[grp.free.false-abelianisation-z-means-infinite-cyclic]].'

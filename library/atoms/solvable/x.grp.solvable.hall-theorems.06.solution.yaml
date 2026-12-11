@@ -1,0 +1,30 @@
+id: x.grp.solvable.hall-theorems.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** E, C, H, F, A, D. Lines B and G do not belong.
+
+  E fixes an arbitrary element. C and H show that $gHg^{-1}$ is again a Hall $\pi$-subgroup of $N$; H needs C, since a Hall $\pi$-subgroup of $N$ must lie in $N$. F applies the conjugacy part of Hall's theorem inside the solvable group $N$ ([[grp.solvable.hall-existence]]). A and D finish: $(x^{-1}g)H(x^{-1}g)^{-1} = x^{-1}(gHg^{-1})x = H$.
+
+  Line G is wrong twice over: $G$ is not assumed solvable, and Hall subgroups of $G$ are not what is at stake, only those of $N$. Line B is false in general: in $S_4$ with $N = A_4$ and $\pi = \lbrace 3 \rbrace$, a subgroup of order $3$ is a Hall $\pi$-subgroup of $N$ and is not normal in $S_4$. The argument shows only that each $g$ normalises $H$ after it has been corrected by an element of $N$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 601
+  last: 627
+solves: x.grp.solvable.hall-theorems.06
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]].'
+references:
+- grp.solvable.hall-existence
+- grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument
+- grp.sylow.frattini-argument
+- tech.frattini-argument
+- x.grp.solvable.hall-theorems.15
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]].'
+  related_uses:
+  - '[[grp.sylow.frattini-argument]]; [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument]];
+    [[x.grp.solvable.hall-theorems.15]].'

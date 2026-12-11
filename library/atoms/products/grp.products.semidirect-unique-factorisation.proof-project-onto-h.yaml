@@ -1,0 +1,35 @@
+id: grp.products.semidirect-unique-factorisation.proof-project-onto-h
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 3: build the projection first.**
+
+  *Idea.* Define $\pi(nh) = h$ using unique factorisation; the twisted rule shows it is a homomorphism, and the first isomorphism theorem turns it into $G/N \cong H$.
+
+  Part 1 is proved as in Proof A, and it makes $\pi(nh) = h$ a well-defined map $G \to H$. It is a homomorphism: by the computation of Proof A of the recognition theorem, $(nh)(mk) = (n\, h m h^{-1})(hk)$ with $n\, hmh^{-1} \in N$ and $hk \in H$, so $\pi\bigl((nh)(mk)\bigr) = hk = \pi(nh)\pi(mk)$. It is surjective, since $\pi(h) = h$. Its kernel consists of the $nh$ with $h = e$, which is $N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $nhN \mapsto h$ is an isomorphism $G/N \to H$. Its inverse sends $h$ to $hN$, so $h \mapsto hN$ is an isomorphism $H \to G/N$. Part 2 follows from part 3 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 335
+  last: 346
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.semidirect-unique-factorisation
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.first-isomorphism
+- grp.products.unique-representation-iff-trivial-intersection
+annotations:
+  uses_note:
+  - '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

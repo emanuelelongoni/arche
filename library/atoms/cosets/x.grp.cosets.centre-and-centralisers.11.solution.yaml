@@ -1,0 +1,27 @@
+id: x.grp.cosets.centre-and-centralisers.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $Z(G \times H) = Z(G) \times Z(H)$. (b) $Z(S_3 \times C_4) = \lbrace e \rbrace \times C_4$ has order $4$ and is cyclic. $Z(D_4 \times Q_8) = \lbrace e, r^2 \rbrace \times \lbrace 1, -1 \rbrace$ has order $4$ and is not cyclic.
+
+  (a) In $G \times H$ the product is taken coordinate by coordinate ([[grp.products.direct-product]]), so $(g, h)$ and $(g', h')$ commute exactly when $g g' = g' g$ and $h h' = h' h$. If $g \in Z(G)$ and $h \in Z(H)$ both conditions hold for all $(g', h')$, so $(g, h)$ is central. Conversely, if $(g, h)$ is central, it commutes with $(g', e)$ for every $g' \in G$, so $g \in Z(G)$, and with $(e, h')$ for every $h' \in H$, so $h \in Z(H)$.
+
+  (b) $Z(S_3) = \lbrace e \rbrace$ and $Z(C_4) = C_4$, so the centre is $\lbrace e \rbrace \times C_4$, cyclic of order $4$. $Z(D_4) = \lbrace e, r^2 \rbrace$ and $Z(Q_8) = \lbrace \pm 1 \rbrace$ ([[grp.cosets.eg-centres-of-small-groups]]), so the centre has four elements, each of order at most $2$; a cyclic group of order $4$ has an element of order $4$, so this centre is not cyclic.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 731
+  last: 748
+solves: x.grp.cosets.centre-and-centralisers.11
+techniques: []
+references:
+- grp.cosets.eg-centres-of-small-groups
+- grp.products.centre-of-product
+- grp.products.direct-product
+annotations:
+  technique_note:
+  - None from the registry. The commuting condition is split into its two coordinates, and each coordinate
+    is tested against a set of elements that is enough to force centrality.
+  related_uses:
+  - Part (a) is [[grp.products.centre-of-product]]. It shows that a product of centreless groups is centreless,
+    and that $D_4 \times C_2$, of order $16$, has a centre of order $4$.

@@ -1,0 +1,19 @@
+id: grp.free.free-product-normal-form.proof-diamond-lemma.comparison
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Comparing Proofs A and B.** They have different ideas. Proof A finds an invariant: a permutation $\sigma_w$ that steps do not change and from which the reduced sequence can be read. It needs no earlier result, and it gives more than uniqueness: the group of reduced sequences appears as a group of permutations, so its associative law costs nothing. Proof B looks only at the steps. It uses the confluence lemma, and then has to prove the group laws by hand, though each is short. What Proof B shows that A hides is exactly where the group laws of the factors enter: the identity law rejoins a deletion with a merge, and the associative law rejoins two merges. The same two laws are what make $\sigma_i$ an action in Proof A.
+
+  Both are the proofs of [[grp.free.reduced-words]] carried from letters to factors. In [[grp.free.reduced-words.proof-van-der-waerden-action]] a letter is put in front or cancels the first letter; here an element of $G_i$ is put in front, combines with the first term, or cancels it, and writing a reduced sequence as $\langle h; r \rangle$ turns the three cases into one multiplication. In [[grp.free.reduced-words.proof-diamond-lemma]] two overlapping deletions give equal words outright; here two overlapping merges give different sequences that need one more step each. Proof B generalises further: for a terminating rewriting system, checking that every overlap can be rejoined proves uniqueness of irreducible forms. Proof A generalises to free products with a subgroup amalgamated, where a set to act on is still easy to write down; that is outside this lesson.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 274
+  last: 306
+source_proof_group:
+- grp.free.free-product-normal-form.proof-van-der-waerden-action
+- grp.free.free-product-normal-form.proof-diamond-lemma
+references:
+- grp.free.reduced-words
+- grp.free.reduced-words.proof-diamond-lemma
+- grp.free.reduced-words.proof-van-der-waerden-action

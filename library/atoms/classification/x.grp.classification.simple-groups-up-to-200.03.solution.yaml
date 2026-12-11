@@ -1,0 +1,30 @@
+id: x.grp.classification.simple-groups-up-to-200.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Step 3.** The remaining $144 - 128 = 16$ elements include the identity and every element whose order is a power of $2$, since such an element has order neither $3$ nor $9$. A Sylow $2$-subgroup has $16$ elements, all of order a power of $2$ by Lagrange's theorem, so it lies inside this set of $16$ and, having the same size, equals it. So every Sylow $2$-subgroup is this one set.
+
+  This is a second proof of the first step of [[grp.classification.eg-order-144]], which used a congruence modulo $9$ instead. The count needs that $n_2 > 1$, which holds in every simple group of this order by part 3 of [[grp.classification.simple-order-filters]]; the congruence needs nothing about $n_2$.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 411
+  last: 434
+solves: x.grp.classification.simple-groups-up-to-200.03
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]].'
+references:
+- grp.classification.eg-order-144
+- grp.classification.no-simple-of-order-180.proof-sylow-3-intersection
+- grp.classification.simple-order-filters
+- grp.sylow.no-room-for-a-second-sylow
+- tech.count-elements-until-no-room
+- x.grp.classification.simple-groups-up-to-200.02
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The same count is the repair of [[x.grp.classification.simple-groups-up-to-200.02]] and the case $n_5
+    = 36$ of [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]]; [[grp.sylow.no-room-for-a-second-sylow]]
+    states the general form.

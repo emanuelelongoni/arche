@@ -1,0 +1,28 @@
+id: grp.products.eg-c5-by-c4-actions
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example ($C_5 \rtimes C_4$: four actions, three groups).** The automorphisms of $\mathbb{Z}/5$ are the multiplications by $1, 2, 3, 4$ ([[grp.homs.aut-of-cyclic]]), and each of these has order dividing $4$, since $2^2 = 4$, $2^3 \equiv 3$, $2^4 \equiv 1 \pmod 5$. A homomorphism $\mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/5)$ may send the generator $1$ to any of them ([[grp.homs.homs-from-cyclic]]). So there are four actions, with multipliers $t = 1, 2, 3, 4$.
+
+  *Orbits.* $\operatorname{Aut}(\mathbb{Z}/5)$ is abelian, so conjugating by $\alpha$ changes nothing. The automorphisms of $\mathbb{Z}/4$ are $j \mapsto j$ and $j \mapsto 3j$. Write $t_\varphi$ and $t_\psi$ for the multipliers of two actions. Relation $(\mathrm{E})$ with $\alpha = \mathrm{id}$ and $\beta(j) = 3j$, taken at $h = 1$, reads $\psi_3 = \varphi_1$, that is $t_\psi^{\,3} = t_\varphi$. Since $3^3 = 27 \equiv 2$, the multipliers $2$ and $3$ are in one orbit; $1^3 = 1$ and $4^3 = 64 \equiv 4$ are alone. The orbits are $\lbrace 1 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 4 \rbrace$, which agrees with part 3 of [[grp.products.count-semidirect-products]]: the cyclic group $(\mathbb{Z}/5)^\times$ of order $4$ has three subgroups, $\lbrace 1 \rbrace$, $\lbrace 1, 4 \rbrace$ and the whole group, and $2$ and $3$ are the two generators of the whole group.
+
+  *The groups.* By part 1 of the criterion, $(x, j) \mapsto (x, 3j)$ is an isomorphism $C_5 \rtimes_2 C_4 \to C_5 \rtimes_3 C_4$. The orders $5$ and $4$ are coprime and $4$ is a prime power, so by part 2 of [[grp.products.count-semidirect-products]] the three orbits give three groups, no two isomorphic. They can also be told apart by hand, using [[grp.products.semidirect-centre]]: $(x, j)$ is central exactly when $t x = x$ and $t^j = 1$.
+
+  - $t = 1$: the direct product $C_5 \times C_4 \cong C_{20}$, abelian.
+  - $t = 4 \equiv -1$: the centre is $\lbrace (0, 0), (0, 2) \rbrace$, of order $2$. The element $a = (1, 2)$ has order $10$, the element $b = (0, 1)$ satisfies $b^2 = (0, 2) = a^5$ and $b a b^{-1} = a^{-1}$, so this is the dicyclic group of order $20$ ([[grp.zoo.dicn-uniqueness]]).
+  - $t = 2$ or $3$: the centre is trivial. This is the group of maps $x \mapsto ax + b$ of $\mathbb{Z}/5$, the Frobenius group of order $20$ ([[grp.zoo.f20]], [[grp.products.eg-order-20-affine]]).
+
+  The orders of the centres, $20$, $2$ and $1$, confirm that the three are different.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 445
+  last: 457
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-from-cyclic
+- grp.products.count-semidirect-products
+- grp.products.eg-order-20-affine
+- grp.products.semidirect-centre
+- grp.zoo.dicn-uniqueness
+- grp.zoo.f20

@@ -1,0 +1,24 @@
+id: x.grp.permutations.generators-of-sn.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  $f (1\,2\,3\,4) f^{-1} = (f(1)\,f(2)\,f(3)\,f(4)) = (1\,3\,2\,4)$, a $4$-cycle, but the theorem says that $(1\,2)$ generates $S_n$ together with $(1\,2\,\cdots\,n)$, in which $1$ and $2$ are neighbours. In $(1\,3\,2\,4)$ they are two steps apart, and $(1\,2)$ with $(1\,3\,2\,4)$ generates only a group of order $8$: the symmetries of the square with corners $1, 3, 2, 4$ in that order. Steps (1), (2), (3) and (5) are correct. In fact $H$ has order $8$ ([[grp.permutations.eg-generators-square]]).
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 694
+  last: 716
+solves: x.grp.permutations.generators-of-sn.11
+techniques: []
+references:
+- grp.permutations.eg-generators-square
+- grp.permutations.false-any-transposition-with-an-n-cycle
+- grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the exact hypotheses of the result it quotes.
+  related_uses:
+  - The false statement [[grp.permutations.false-any-transposition-with-an-n-cycle]] is the conclusion
+    the faulty step would give in general; the correct relabelling argument is in [[grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks]].

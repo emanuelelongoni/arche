@@ -1,0 +1,23 @@
+id: grp.foundations.eg-diagrams-of-z8-and-q8
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the subgroup diagrams of $\mathbb{Z}/8$ and $Q_8$).**
+
+  *$\mathbb{Z}/8$, the residues modulo $8$ under addition.* Let $H$ be a subgroup. If $H$ contains an odd residue $u$, then $u$ has order $8 / \gcd(8, u) = 8$ ([[grp.foundations.order-of-power]], in additive notation), so its multiples are all eight residues and $H = \mathbb{Z}/8$. Otherwise $H \subseteq \lbrace 0, 2, 4, 6 \rbrace$. If $H$ contains $2$ or $6$, each of order $4$, then $H = \lbrace 0, 2, 4, 6 \rbrace$. Otherwise $H \subseteq \lbrace 0, 4 \rbrace$. So there are four subgroups, forming a chain:
+
+  $$\lbrace 0 \rbrace \subsetneq \lbrace 0, 4 \rbrace \subsetneq \lbrace 0, 2, 4, 6 \rbrace \subsetneq \mathbb{Z}/8 .$$
+
+  *$Q_8$, the quaternion group* ([[grp.zoo.q8]]), with elements $\pm 1, \pm i, \pm j, \pm k$, where $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and $-1$ commutes with everything. Each of $\pm i, \pm j, \pm k$ has order $4$ and square $-1$; $-1$ has order $2$. Let $H$ be a subgroup other than $\lbrace 1 \rbrace$. If $H$ contains one of $\pm i, \pm j, \pm k$, it contains its square $-1$; so in every case $-1 \in H$. If $H$ contains $i$ or $-i$, it contains $\langle i \rangle = \lbrace 1, i, -1, -i \rbrace$. If it also contains one of $\pm j, \pm k$, it contains $j$ or $k$ (multiplying by $-1$ if needed), hence $ij = k$ or $ik = -j$, and then all of $\pm j, \pm k$: so $H = Q_8$. The same holds with the letters permuted. So the subgroups are $\lbrace 1 \rbrace$, $\langle -1 \rangle = \lbrace 1, -1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$, six in all:
+
+  $$\begin{array}{ccccc} & & Q_8 & & \\ & \diagup & \Big\vert & \diagdown & \\ \langle i \rangle & & \langle j \rangle & & \langle k \rangle \\ & \diagdown & \Big\vert & \diagup & \\ & & \langle -1 \rangle & & \\ & & \Big\vert & & \\ & & \lbrace 1 \rbrace & & \end{array}$$
+
+  Both groups have exactly one subgroup of order $2$, and every non-trivial subgroup contains it; $\langle -1 \rangle$ is the only minimal subgroup of $Q_8$. But the lattice of $\mathbb{Z}/8$ is a chain and that of $Q_8$ is not. The symmetries of a square $D_4$, also of order $8$, have five subgroups of order $2$ (Exercise 3). So the three lattices are pairwise not isomorphic, and by the argument of the pair the three groups are pairwise not isomorphic.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 461
+  last: 473
+references:
+- grp.foundations.order-of-power
+- grp.zoo.q8

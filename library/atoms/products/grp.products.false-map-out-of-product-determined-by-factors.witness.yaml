@@ -1,0 +1,15 @@
+id: grp.products.false-map-out-of-product-determined-by-factors.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Let $P = \prod_{k \in \mathbb{N}} C_2$ and $W = \bigoplus_{k \in \mathbb{N}} C_2$, a normal subgroup of $P$, and let $q : P \to P/W$ be the quotient map ([[grp.cosets.quotient-group]]). Every coordinate subgroup lies in $W$, so $q$ is trivial on each. But $(1, 1, 1, \dots) \notin W$, so $q(1, 1, 1, \dots) \neq W$, and $q$ is not trivial. Equivalently, $q$ and the trivial homomorphism are two different homomorphisms that agree on every coordinate subgroup.
+
+  *Where the argument fails.* Agreement on a set of elements passes to the subgroup they generate and no further. The coordinate subgroups generate $W$, not $P$.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 479
+  last: 487
+refutes: grp.products.false-map-out-of-product-determined-by-factors
+references:
+- grp.cosets.quotient-group

@@ -1,0 +1,43 @@
+id: grp.nilpotent.maximal-subgroups-normal.proof-normaliser-of-a-maximal-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A on maximal subgroups: the normaliser of $M$.**
+
+  *Idea.* The normaliser of $M$ is strictly larger than $M$, so by maximality it is $G$. The quotient $G/M$ then has no subgroups but the two trivial ones, which forces prime order.
+
+  By [[grp.nilpotent.normaliser-condition]], $M < N_G(M)$. Since $M$ is maximal, $N_G(M) = G$, so $M \trianglelefteq G$.
+
+  Let $Q = G/M$. By [[grp.homs.correspondence]] the subgroups of $Q$ correspond to the subgroups of $G$ containing $M$, which are $M$ and $G$ alone; so $Q \ne 1$ and the only subgroups of $Q$ are $1$ and $Q$. Take $x \in Q$ with $x \ne e$. Then $\langle x \rangle \ne 1$, so $\langle x \rangle = Q$ and $Q$ is cyclic. $Q$ is not infinite cyclic: if it were, $\langle x^2 \rangle$ would be a subgroup other than $1$ (as $x^2 \ne e$) and other than $Q$ (if $x \in \langle x^2 \rangle$ then $x = x^{2k}$ for some integer $k$, so $x^{2k-1} = e$ with $2k - 1 \ne 0$, which is impossible for an element of infinite order), by [[grp.foundations.cyclic-classification]]. So $Q$ is cyclic of some finite order $m > 1$. If $m$ had a divisor $d$ with $1 < d < m$, then $\langle x^d \rangle$ would have order $m/d$, strictly between $1$ and $m$. So $m$ is a prime $p$, and $[G : M] = |Q| = p$.
+
+  Finally $Q$ is cyclic, hence abelian, so $G' \le M$ by [[grp.solvable.derived-subgroup]]. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 282
+  last: 295
+cited_uses:
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.homs.correspondence]], [[grp.foundations.cyclic-classification]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.homs.correspondence]], [[grp.foundations.cyclic-classification]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.nilpotent.normaliser-condition
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.homs.correspondence]], [[grp.foundations.cyclic-classification]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.homs.correspondence]], [[grp.foundations.cyclic-classification]],
+    [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.nilpotent.maximal-subgroups-normal
+references:
+- grp.foundations.cyclic-classification
+- grp.homs.correspondence
+- grp.nilpotent.normaliser-condition
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.normaliser-condition]], [[grp.homs.correspondence]], [[grp.foundations.cyclic-classification]],
+    [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - 'Direct. No finiteness is used: the argument on $Q$ works for any group with exactly two subgroups.'

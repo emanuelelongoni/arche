@@ -1,0 +1,15 @@
+id: grp.pgroups.elementary-abelian-subgroup-count
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the number of subgroups of $C_p^n$).** Every subgroup of $C_p^n$ has order $p^k$ for some $0 \le k \le n$, and for each such $k$ the number of subgroups of order $p^k$ is the Gaussian binomial coefficient
+
+  $$\binom{n}{k}_p = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} = \frac{(p^n - 1)(p^{n-1} - 1) \cdots (p^{n-k+1} - 1)}{(p^k - 1)(p^{k-1} - 1) \cdots (p - 1)} ,$$
+
+  an empty product being $1$. This number is congruent to $1$ modulo $p$. In particular $C_p^n$ has $(p^n - 1)/(p - 1)$ subgroups of order $p$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 163
+  last: 169
+references: []

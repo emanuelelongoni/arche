@@ -1,0 +1,65 @@
+id: grp.pgroups.aut-of-small-p-groups.proof-q8-action-on-three-cyclic-subgroups
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of part 5: $\operatorname{Aut}(Q_8)$ on three subgroups, and on four pairs of frames.**
+
+  *Idea.* Any two elements of order $4$ that are not in one cyclic subgroup satisfy the same relations as $i$ and $j$, so there are $6 \times 4$ automorphisms. Their action on the three subgroups of order $4$ has kernel $\operatorname{Inn}(Q_8)$ and image $S_3$. To name the group of order $24$, a faithful action on four objects is needed: the objects are the four pairs $\lbrace T, -T \rbrace$, where $T$ picks one generator from each of the three subgroups.
+
+  *Step 1: $24$ automorphisms.* The elements of order $4$ are $\pm i, \pm j, \pm k$; each has square $-1$; and two of them that do not lie in the same subgroup $\langle i \rangle$, $\langle j \rangle$ or $\langle k \rangle$ anticommute: $ba = -ab$. (This is read off the products $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and it is unchanged when a sign is put on either factor.) Every element of $Q_8$ is $i^m j^\varepsilon$ for exactly one $m$ modulo $4$ and one $\varepsilon \in \lbrace 0, 1 \rbrace$: the powers of $i$ are $1, i, -1, -i$ and their products with $j$ are $j, k, -j, -k$. From $ji = i^{-1}j$ (which is $ji = -ij$, as $-i = i^{-1}$) and $j^2 = i^2$, products are computed by
+
+  $$(i^m j^\varepsilon)(i^{m'} j^{\varepsilon'}) = i^{\,m + (-1)^\varepsilon m'}\, j^{\,\varepsilon + \varepsilon'} , \qquad \text{with } j^2 \text{ replaced by } i^2 . \tag{$\ast$}$$
+
+  Now let $a, b$ be elements of order $4$ with $b \notin \langle a \rangle$. Then $a^4 = 1$, $b^2 = -1 = a^2$ and $ba = -ab = a^{-1}b$. The eight elements $a^m b^\varepsilon$ are distinct, since $b \notin \langle a \rangle$, and by the same derivation they multiply by the rule $(\ast)$ with $a, b$ in place of $i, j$. So $\varphi(i^m j^\varepsilon) = a^m b^\varepsilon$ is a bijection of $Q_8$ that respects products: an automorphism with $\varphi(i) = a$ and $\varphi(j) = b$. Conversely every automorphism $f$ has $f(i)$ and $f(j)$ of order $4$ with $f(j) \notin \langle f(i) \rangle = f(\langle i \rangle)$, and it is determined by them ([[grp.homs.determined-on-generators]]). There are $6$ choices for $a$ and then $4$ for $b$. So $\lvert \operatorname{Aut}(Q_8) \rvert = 24$.
+
+  *Step 2: the three subgroups.* Let $\mathcal{S} = \lbrace \langle i \rangle, \langle j \rangle, \langle k \rangle \rbrace$, the set of subgroups of order $4$. Automorphisms permute $\mathcal{S}$; this gives a homomorphism $\eta \colon \operatorname{Aut}(Q_8) \to \operatorname{Sym}(\mathcal{S}) \cong S_3$. An automorphism $f$ is in $\ker\eta$ exactly when $f(i) \in \lbrace \pm i \rbrace$ and $f(j) \in \lbrace \pm j \rbrace$ (then $f(k) = f(i)f(j) = \pm k$), so by Step 1 $\ker\eta$ has $2 \times 2 = 4$ elements. Each subgroup of order $4$ has index $2$ and is normal, so every inner automorphism lies in $\ker\eta$; and $\operatorname{Inn}(Q_8) \cong Q_8/\lbrace \pm 1 \rbrace$ has order $4$ ([[grp.homs.inner-automorphisms]]). So $\ker\eta = \operatorname{Inn}(Q_8)$. It is isomorphic to $V_4$, because $c_g^2 = c_{g^2}$ and $g^2 = \pm 1$ is central. The image of $\eta$ has order $24/4 = 6$, so $\eta$ is onto, and by [[grp.homs.first-isomorphism]] $\operatorname{Out}(Q_8) = \operatorname{Aut}(Q_8)/\operatorname{Inn}(Q_8) \cong S_3$.
+
+  *Step 3: four objects.* Call a set $T = \lbrace \delta_1 i,\ \delta_2 j,\ \delta_3 k \rbrace$, with each $\delta_m \in \lbrace 1, -1 \rbrace$, a *frame*: it holds one of the two generators of each subgroup of order $4$. There are $8$ frames. For a frame $T$, the set $-T$ of the negatives of its elements is a frame, different from $T$; so the frames fall into $4$ pairs $\lbrace T, -T \rbrace$. (If $\pm i, \pm j, \pm k$ are drawn as the six centres of the faces of a cube, a frame is three faces meeting at a corner, and a pair $\lbrace T, -T \rbrace$ is a long diagonal of the cube.) An automorphism $f$ maps generators of a subgroup of order $4$ to generators of its image and permutes $\mathcal{S}$, so $f(T)$ is a frame; and $f(-x) = f(-1)f(x) = -f(x)$, because $-1$ is the only element of order $2$, so $f(-T) = -f(T)$. Hence $\operatorname{Aut}(Q_8)$ acts on the set $\mathcal{D}$ of the four pairs.
+
+  *Step 4: the action on $\mathcal{D}$ is faithful.* Let $f$ fix each of the four pairs. Put $T_0 = \lbrace i, j, k \rbrace$ and write $u_1 = i$, $u_2 = j$, $u_3 = k$. For $m = 1, 2, 3$ let $T_m$ be $T_0$ with $u_m$ replaced by $-u_m$. Then $T_0 \cap T_m$ has two elements, the $u_l$ with $l \ne m$. By assumption $f(T_0) = cT_0$ and $f(T_m) = c_m T_m$ with $c, c_m \in \lbrace 1, -1 \rbrace$. Since $f$ is a bijection, $f(T_0) \cap f(T_m) = f(T_0 \cap T_m)$ has two elements. But $cT_0 \cap c_m T_m$ has two elements if $c_m = c$, namely the $c u_l$ with $l \ne m$, and one element if $c_m = -c$, namely $c u_m$. So $c_m = c$ and
+
+  $$f\bigl(\lbrace u_l : l \ne m \rbrace\bigr) = \lbrace c u_l : l \ne m \rbrace \qquad \text{for } m = 1, 2, 3 .$$
+
+  The element $u_1$ lies in the sets for $m = 2$ and $m = 3$, so $f(u_1) \in \lbrace c u_1, c u_3 \rbrace \cap \lbrace c u_1, c u_2 \rbrace = \lbrace c u_1 \rbrace$; likewise $f(u_2) = c u_2$ and $f(u_3) = c u_3$. Finally $ck = f(k) = f(i)f(j) = c^2 ij = k$, so $c = 1$ and $f$ fixes $i$ and $j$: $f$ is the identity.
+
+  *Step 5.* So $\operatorname{Aut}(Q_8) \to \operatorname{Sym}(\mathcal{D}) \cong S_4$ is an injective homomorphism between groups of order $24$, hence an isomorphism. $\blacksquare$
+
+
+  *Why Step 2 is not enough.* A group of order $24$ with a normal subgroup $V_4$ and quotient $S_3$ need not be $S_4$: $C_2 \times C_2 \times S_3$ is another. Steps 3 to 5 are what name the group. A second proof with a different idea, through the group $GL_2(\mathbb{F}_3)$ of order $48$, is Exercise 15.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 475
+  last: 502
+cited_uses:
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+- atom: grp.zoo.q8
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+- atom: grp.zoo.s4
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+legacy_target: grp.pgroups.aut-of-small-p-groups
+references:
+- grp.homs.determined-on-generators
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.zoo.q8
+- grp.zoo.s4
+- tech.identify-by-a-faithful-action-and-order
+- tech.rewrite-to-a-normal-form
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.zoo.s4]].'
+  packaging:
+  - 'Direct: count by generator images, then two actions ([[tech.rewrite-to-a-normal-form]] in Step 1,
+    [[tech.identify-by-a-faithful-action-and-order]] in Steps 3 to 5).'

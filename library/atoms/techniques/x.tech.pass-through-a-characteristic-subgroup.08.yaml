@@ -1,0 +1,24 @@
+id: x.tech.pass-through-a-characteristic-subgroup.08
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 8.** The lines below, put in the right order and with the lines that do not belong removed, prove: *in a group $G$ of order $30$ the Sylow $3$-subgroup and the Sylow $5$-subgroup are both normal.* Write $P_3$ and $P_5$ for a Sylow $3$-subgroup and a Sylow $5$-subgroup. Give the order of the lines by their numbers, and say which lines do not belong.
+
+  - **(1)** In the cyclic group $H$ there is exactly one subgroup of order $5$, namely $P_5$, so every automorphism of $H$ maps $P_5$ to itself.
+  - **(2)** The number of Sylow $5$-subgroups is $1$ or $6$, and the number of Sylow $3$-subgroups is $1$ or $10$. If both were greater than $1$, $G$ would have $6 \times 4 = 24$ elements of order $5$ and $10 \times 2 = 20$ of order $3$, more than $30$ in all. So $P_3$ or $P_5$ is normal in $G$.
+  - **(3)** Since $P_5$ is normal in $H$ and $H$ is normal in $G$, $P_5$ is normal in $G$.
+  - **(4)** Because one of $P_3$, $P_5$ is normal, $H = P_3 P_5$ is a subgroup of $G$, of order $3 \cdot 5 = 15$ and index $2$.
+  - **(5)** By (6), conjugation by any $g \in G$ maps $H$ onto $H$, so it restricts to an automorphism of $H$; by (1) that automorphism maps $P_5$ to itself. So $P_5$ is normal in $G$.
+  - **(6)** $H$ has index $2$, so it is normal in $G$; and a group of order $15$ is cyclic, because $3$ does not divide $5 - 1$.
+  - **(7)** In the same way $P_3$ is the only subgroup of order $3$ of $H$, and so it is normal in $G$.
+  - **(8)** The number of Sylow $5$-subgroups divides $6$ and is $1$ modulo $5$, so it is $1$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 385
+  last: 417
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

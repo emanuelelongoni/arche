@@ -1,0 +1,35 @@
+id: x.grp.pgroups.order-p-cubed.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $H_p$: $p^2 + p + 1$ and $p + 1$. $C_{p^2} \rtimes C_p$: $p + 1$ and $p + 1$. $D_4$: $5$ and $3$. $Q_8$: $1$ and $3$.
+
+  *Order $p$.* A subgroup of order $p$ is $e$ together with $p - 1$ elements of order $p$, and two different ones share only $e$; so the count is the number of elements of order $p$ divided by $p - 1$. $H_p$ has $p^3 - 1$ elements of order $p$, giving $p^2 + p + 1$; $C_{p^2} \rtimes C_p$ has $p^2 - 1$, giving $p + 1$; $D_4$ has $5$ involutions and $Q_8$ has $1$ ([[grp.pgroups.order-p-cubed-invariants]]).
+
+  *Order $p^2$.* These have index $p$, so they are exactly the maximal subgroups. In a non-abelian group of order $p^3$, $\Phi(G) = Z(G)$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so $G/\Phi(G)$ is a plane over $\mathbb{F}_p$ and there are $(p^2 - 1)/(p - 1) = p + 1$ maximal subgroups ([[grp.pgroups.maximal-subgroup-count]]). At $p = 2$ that is $3$, for $D_4$ and for $Q_8$.
+
+  As [[grp.pgroups.counting-subgroups]] predicts, every count is $1$ modulo $p$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 739
+  last: 758
+solves: x.grp.pgroups.order-p-cubed.10
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.counting-subgroups
+- grp.pgroups.eg-groups-of-order-27
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed-invariants
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.pgroups.eg-groups-of-order-27]]; [[grp.pgroups.subgroups-of-order-p-squared-group]], the same
+    count one order down; [[grp.pgroups.counting-elements-of-order-p]].'

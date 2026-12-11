@@ -1,0 +1,32 @@
+id: grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the index theorem: a centraliser strictly between.**
+
+  *Idea.* Any element outside the centre has a centraliser strictly between $Z(G)$ and $G$, so the index of the centre is a product of two indices, each greater than $1$.
+
+  Let $G$ be a finite $p$-group that is not abelian, and choose $x \notin Z(G)$. The centraliser $C_G(x)$ contains $Z(G)$ and contains $x$, so $Z(G) \subsetneq C_G(x)$. Since $x$ is not central, some $y \in G$ does not commute with $x$, and $y \notin C_G(x)$; so $C_G(x) \subsetneq G$. All three groups have order a power of $p$, and by Lagrange's theorem
+
+  $$[G : Z(G)] = [G : C_G(x)] \cdot [C_G(x) : Z(G)],$$
+
+  a product of two powers of $p$, each greater than $1$. So $[G : Z(G)] \ge p \cdot p = p^2$. The consequence follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 242
+  last: 257
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.centre-index-at-least-p-squared
+references:
+- grp.cosets.centraliser
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

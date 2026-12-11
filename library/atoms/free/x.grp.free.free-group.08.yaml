@@ -1,0 +1,21 @@
+id: x.grp.free.free-group.08
+kind: problem
+cluster: free
+status: draft
+body: |-
+  **Exercise 8.** Here is an argument for part of the associativity of the product of reduced words. Let $u$, $v$, $w$ be reduced. Let $c$ be the longest final segment of $u$ whose formal inverse is an initial segment of $v$, and $d$ the longest final segment of $v$ whose formal inverse is an initial segment of $w$; write $u = u_1 c$, $v = c^{-1} v_1$, $v = v_2 d$ and $w = d^{-1} w_1$. The argument treats the case $\ell(c) + \ell(d) \le \ell(v)$. Exactly one step is wrong. Which, and why?
+
+  - (A) The product $u \ast v$ is $u_1 v_1$ and the product $v \ast w$ is $v_2 w_1$.
+  - (B) Since $\ell(c) + \ell(d) \le \ell(v)$, the initial segment $c^{-1}$ and the final segment $d$ of $v$ do not overlap, so $v = c^{-1} m\, d$ for a word $m$, with $v_1 = m\, d$ and $v_2 = c^{-1} m$.
+  - (C) So the word $(u \ast v) w$ is $u_1 m\, d\, d^{-1} w_1$ and the word $u (v \ast w)$ is $u_1 c\, c^{-1} m\, w_1$; deleting the inverse pairs in the middle of $d\, d^{-1}$, and of $c\, c^{-1}$, one at a time, turns both into $u_1 m\, w_1$.
+  - (D) The word $u_1 m\, w_1$ is reduced, because the words $u_1 m$ and $m\, w_1$ are reduced: they are obtained from the reduced words $u_1 v_1$ and $v_2 w_1$ by removing a final, respectively an initial, segment.
+  - (E) By (C) and (D), $u_1 m\, w_1$ is the reduced form of both $(u \ast v) w$ and $u (v \ast w)$, so $(u \ast v) \ast w = u \ast (v \ast w)$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 635
+  last: 655
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

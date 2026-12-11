@@ -1,0 +1,33 @@
+id: x.grp.cosets.cosets.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  The inverse of a product is the product of the inverses *in the reverse order*: $(a^{-1} b)^{-1} = b^{-1} (a^{-1})^{-1} = b^{-1} a$ ([[grp.foundations.inverse-of-product]]). Step (3) keeps the order, and the element $a b^{-1}$ it produces is a different element in general. Steps (1), (2), (4) and (5) are correct as written. With step (3) corrected, the argument proves only $b^{-1} a \in H$, which is the statement $aH = bH$ again ([[grp.cosets.coset-equality]], (ii) and (iv)), and says nothing about $Ha$ and $Hb$.
+
+  The conclusion is false: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, the elements $a = (1\,3)$ and $b = (1\,2\,3)$ satisfy $aH = bH$, but $Ha = \lbrace (1\,3), (1\,3\,2) \rbrace \ne \lbrace (1\,2\,3), (2\,3) \rbrace = Hb$. Here $a^{-1} b = (1\,2)$ and $a b^{-1} = (2\,3)$. In an abelian group step (3) is correct, and so is the claim.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 665
+  last: 690
+solves: x.grp.cosets.cosets.09
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]: the solution tests the rule on two representatives of one
+    coset, $(1\,3)$ and $(1\,2\,3)$, and finds two different outputs.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.false-gh-to-hg-well-defined
+- grp.cosets.left-right-bijection
+- grp.foundations.false-inverse-of-product-same-order
+- grp.foundations.inverse-of-product
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]: the solution tests the rule on two representatives of one coset,
+    $(1\,3)$ and $(1\,2\,3)$, and finds two different outputs.'
+  related_uses:
+  - '[[grp.cosets.false-gh-to-hg-well-defined]] records the same failure; the corrected rule $aH \mapsto
+    H a^{-1}$ is [[grp.cosets.left-right-bijection]]. The same order-reversal is behind [[grp.foundations.false-inverse-of-product-same-order]].'

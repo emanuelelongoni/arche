@@ -1,0 +1,46 @@
+id: x.tech.count-two-ways.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 2 passes from a number of subgroups ($n_3 = 4$) to a number of elements, and the elements of order $3$ sit inside those subgroups. That is a count of pairs (element, subgroup containing it), and the only question is whether each element lies in exactly one of the subgroups.
+
+  **The missing step.** Count the pairs $(x, Q)$ with $Q$ a Sylow $3$-subgroup and $x$ an element of order $3$ in $Q$. Sorted by $Q$: each $Q$ has order $3$, so it is cyclic and contains $2$ elements of order $3$; there are $4 \times 2 = 8$ pairs. Sorted by $x$: an element $x$ of order $3$ generates a subgroup $\langle x \rangle$ of order $3$, which is a Sylow $3$-subgroup; any Sylow $3$-subgroup containing $x$ contains $\langle x \rangle$ and has the same order, so it equals $\langle x \rangle$. Each element of order $3$ lies in exactly one $Q$, so the number of elements of order $3$ is $8$.
+
+  The group $A_4$ shows the situation occurs: its four Sylow $3$-subgroups contain the eight three-cycles, and the other four elements form its normal Klein subgroup.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 341
+  last: 364
+solves: x.tech.count-two-ways.06
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to
+    5 together, in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal
+    and shows that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which
+    is the counting half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them;
+    in the contradiction form, two different Sylow $2$-subgroups would together contain at least $5$ elements
+    whose order is not $3$, and there are only $4$.'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to
+    5 together, in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal
+    and shows that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which
+    is the counting half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them;
+    in the contradiction form, two different Sylow $2$-subgroups would together contain at least $5$ elements
+    whose order is not $3$, and there are only $4$.'
+references:
+- grp.sylow.elements-of-order-p
+- grp.sylow.order-12
+- tech.count-elements-until-no-room
+- tech.count-two-ways
+- tech.count-two-ways.eg-sylow-count-in-gl2
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together,
+    in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal and shows
+    that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which is the counting
+    half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them; in the contradiction
+    form, two different Sylow $2$-subgroups would together contain at least $5$ elements whose order is
+    not $3$, and there are only $4$.'
+  related_uses:
+  - '[[grp.sylow.elements-of-order-p]]; [[grp.sylow.order-12]]; [[tech.count-two-ways.eg-sylow-count-in-gl2]].'

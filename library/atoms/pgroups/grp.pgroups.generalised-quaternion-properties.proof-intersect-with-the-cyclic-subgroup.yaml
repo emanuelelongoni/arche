@@ -1,0 +1,86 @@
+id: grp.pgroups.generalised-quaternion-properties.proof-intersect-with-the-cyclic-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on the generalised quaternion groups.**
+
+  *Idea.* Every outside element inverts $X$ and has square $z$. So a subgroup that is not inside $X$ is $H \cap X$ together with one coset of it, and an outside element of $H$ with a generator of $H \cap X$ is again a pair with quaternion data, unless $H \cap X$ is too small.
+
+  By the normal form ([[grp.pgroups.cyclic-index-p-normal-form]], part 2) the elements of $Q$ are the $x^a$ with $a$ modulo $N$, which form $X$, and the $x^c y$ with $c$ modulo $N$, which are the elements outside $X$. From $y x y^{-1} = x^{-1}$ we get $y x^a y^{-1} = x^{-a}$, and since $x^c$ commutes with $x^a$,
+
+  $$(x^c y)\, x^a\, (x^c y)^{-1} = x^{-a} \qquad \text{for all } a, c. \tag{1}$$
+
+  Also $x\,(x^c y)\,x^{-1} = x^{c+1}\,(y x^{-1} y^{-1})\, y = x^{c+2}\, y$, and so, for every integer $b$,
+
+  $$x^b\,(x^c y)\,x^{-b} = x^{c + 2b}\, y . \tag{2}$$
+
+  *Part 1.* By (1), $(x^c y)^2 = x^c\,(y x^c y^{-1})\,y^2 = x^c x^{-c} z = z$. As $z$ has order $2$, the element $x^c y$ has order $4$; in particular it is not an involution. The cyclic group $X$ of even order $N$ has exactly one involution, $z$ ([[grp.foundations.subgroups-of-cyclic]]). So $z$ is the only involution of $Q$. A subgroup $H \ne \lbrace e \rbrace$ is a non-trivial $2$-group, so it contains an involution ([[grp.actions.cauchy]]), which must be $z$.
+
+  *Part 2.* Here $r = -1 \not\equiv 1 \pmod N$, because $N \ge 4$. By part 6 of [[grp.pgroups.cyclic-index-p-normal-form]], $Z(Q) = \lbrace x^a : -2a \equiv 0 \pmod N \rbrace = \lbrace e, z \rbrace$. Write $\bar g$ for the image of $g$ in $\bar Q = Q / \lbrace e, z \rbrace$, a group of order $2^{n-1}$. The power $x^a$ lies in $\lbrace e, z \rbrace$ exactly when $N/2$ divides $a$, so $\bar x$ has order $N/2 = 2^{n-2}$. The element $\bar y$ is not a power of $\bar x$, since otherwise $y \in X \lbrace e, z \rbrace = X$. And $\bar y \bar x \bar y^{-1} = \bar x^{-1}$, $\bar y^2 = \bar z = \bar e$. If $n \ge 4$, then $(\bar x, \bar y)$ is a pair of the group $\bar Q$ of order $2^{n-1} \ge 8$ with data $(-1, 0)$, which is the data of the dihedral group of that order ([[grp.pgroups.dihedral-quaternion-semidihedral]]); so $\bar Q \cong D_{2^{n-2}}$. If $n = 3$, then $\bar Q$ has order $4$ and contains the two different involutions $\bar x$ and $\bar y$; a cyclic group of order $4$ has one involution, so $\bar Q$ is not cyclic and is $V_4$ ([[grp.pgroups.order-p-squared-classification]]).
+
+  *Part 3.* Let $H \le Q$. If $H \subseteq X$, then $H$ is cyclic. Suppose not, and choose $g = x^c y \in H$. The subgroup $H \cap X$ of the cyclic group $X$ is $\langle x^d \rangle$ for a divisor $d$ of $N$ ([[grp.foundations.subgroups-of-cyclic]]), so $d = 2^k$ with $0 \le k \le n - 1$. If $h = x^{c'} y$ is any element of $H$ outside $X$, then $h g^{-1} = x^{c' - c} \in H \cap X$. Hence
+
+  $$H = (H \cap X) \cup (H \cap X)\, g, \qquad \lvert H \rvert = 2\, \lvert H \cap X \rvert .$$
+
+  By part 1, $z = g^2 \in H \cap X$, so $H \cap X$ has even order $N/d$; hence $d \le N/2$, that is $k \le n - 2$, and $\lvert H \rvert = 2N/d = 2^{n-k}$.
+
+  If $k = n - 2$, then $\lvert H \rvert = 4$, and $g \in H$ has order $4$: $H = \langle g \rangle$ is cyclic.
+
+  If $k \le n - 3$, put $x_1 = x^d$ and $N_1 = N/d = 2^{n-1-k} \ge 4$. Then $x_1$ has order $N_1 = \lvert H \rvert / 2$; $g \in H$ is not in $\langle x_1 \rangle \subseteq X$; $g x_1 g^{-1} = x_1^{-1}$ by (1); and $g^2 = z = x^{N/2} = x_1^{N_1/2}$, because $d \cdot N_1/2 = N/2$. So $(x_1, g)$ is a pair of $H$ with data $(-1,\ N_1/2)$, where $H$ has order $2N_1 = 2^{n-k}$ and $n - k \ge 3$. This is the data of $Q_{2^{n-k}}$, and two groups with pairs with the same data are isomorphic ([[grp.pgroups.cyclic-index-p-normal-form]], part 3): $H \cong Q_{2^{n-k}}$.
+
+  *Part 4.* Fix $m$ with $2 \le m \le n - 1$. Inside the cyclic group $X$ of order $2^{n-1}$ there is exactly one subgroup of order $2^m$. By part 3, a subgroup of order $2^m$ not inside $X$ is $W \cup W x^c y$, where $W = \langle x^d \rangle$ has order $2^{m-1}$, so that $d = N / 2^{m-1} = 2^{n-m}$. Conversely, for this $d$ and any $c$ the set $S_c = W \cup W g$, with $g = x^c y$, is a subgroup: $z \in W$ because $W$ has even order; $g W g^{-1} = W$ by (1), so $W g = g W$; hence $(Wg)(Wg) = W W g^2 = W$ and $W (Wg) = (Wg) W = Wg$, and a non-empty finite subset closed under multiplication is a subgroup. It has order $2^m$ and is not inside $X$. Finally $S_c = S_{c'}$ exactly when $x^{c'} y \in W x^c y$, that is when $c' \equiv c \pmod d$. So there are $d = 2^{n-m}$ such subgroups, and $2^{n-m} + 1$ subgroups of order $2^m$ in all. The subgroups of order $1$ and $2^n$ are $\lbrace e \rbrace$ and $Q$, and the only subgroup of order $2$ is $\lbrace e, z \rbrace$ by part 1. The total is
+
+  $$3 + \sum_{m=2}^{n-1} \left( 2^{n-m} + 1 \right) = 3 + \left( 2^{n-1} - 2 \right) + (n - 2) = 2^{n-1} + n - 1 .$$
+
+  *Part 5.* A subgroup $\langle x^d \rangle$ of $X$ is normal in $Q$: conjugation by $x$ fixes its elements and conjugation by $y$ inverts them, and $x, y$ generate $Q$. There are $n$ of them, one for each divisor $d = 2^k$ of $N$, $0 \le k \le n - 1$. Now let $H$ be a normal subgroup not inside $X$, and let $g = x^c y \in H$. By (2), $x g x^{-1} = x^{c+2} y \in H$, so $x^2 = (x^{c+2} y)(x^c y)^{-1} \in H$. Hence $H$ contains $\langle x^2 \rangle \cup \langle x^2 \rangle g$, which by part 4 (with $m = n - 1$, $d = 2$) is a subgroup of order $2^{n-1}$, of index $2$. So $H$ is that subgroup or $H = Q$. The two subgroups of this kind are $\langle x^2 \rangle \cup \langle x^2 \rangle y = \langle x^2, y \rangle$ and $\langle x^2 \rangle \cup \langle x^2 \rangle xy = \langle x^2, xy \rangle$; both are normal, having index $2$ ([[grp.cosets.index-two-normal]]).
+
+  For the quotients, let $d = 2^k$ with $1 \le k \le n - 2$, and write $\bar g$ for the image of $g$ in $\bar Q = Q / \langle x^d \rangle$, of order $2^n / (N/d) = 2d$. As in part 2: $\bar x$ has order $d$; $\bar y \notin \langle \bar x \rangle$; $\bar y \bar x \bar y^{-1} = \bar x^{-1}$; and $\bar y^2 = \bar z = \bar e$, because $z \in \langle x^d \rangle$ ($d$ divides $N/2$). If $d = 2$, $\bar Q$ has order $4$ and two different involutions $\bar x, \bar y$, so it is $V_4$. If $d \ge 4$, $(\bar x, \bar y)$ is a pair with data $(-1, 0)$ of a group of order $2d \ge 8$, which is therefore $D_d$. The remaining normal subgroups other than $\lbrace e \rbrace$ are $X$, the two other subgroups of index $2$, and $Q$, with quotients of order $2$, $2$, $2$ and $1$. None of the quotients found is cyclic of order greater than $2$, and none is generalised quaternion: $V_4$ and $D_d$ have more than one involution. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 252
+  last: 289
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+legacy_target: grp.pgroups.generalised-quaternion-properties
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.dihedral-quaternion-semidihedral
+- grp.pgroups.eg-finite-2-subgroups-of-the-quaternions
+- grp.pgroups.order-p-squared-classification
+- tech.rewrite-to-a-normal-form
+annotations:
+  uses_note:
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.cosets.index-two-normal]].'
+  packaging:
+  - 'Direct, by the normal form ([[tech.rewrite-to-a-normal-form]]). Only one idea is offered for this
+    theorem: the facts are read off from the two relations, and a second proof would be the same computation
+    in a model, for instance in the quaternions ([[grp.pgroups.eg-finite-2-subgroups-of-the-quaternions]]).'

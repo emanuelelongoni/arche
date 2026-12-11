@@ -1,0 +1,21 @@
+id: grp.order.eg-closed-families-in-a-group
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (intersection-closed families in a group).** Let $G$ be a group. Each family below contains $G$ and contains the intersection of every non-empty subfamily, so it is intersection-closed, with the closure operator named.
+
+  - *Subgroups*; the closure of $S$ is $\langle S \rangle$. An element of every member of a family of subgroups lies in each, so products and inverses of such elements do too.
+  - *Normal subgroups*; closure $\operatorname{ncl}_G(S)$. If each $N_i$ is normal and $x \in \bigcap N_i$, then $g x g^{-1} \in N_i$ for each $i$.
+  - *Characteristic subgroups* ([[grp.homs.characteristic-subgroup]]); closure: the smallest characteristic subgroup containing $S$. An automorphism $\alpha$ is a bijection, so $\alpha(\bigcap K_i) = \bigcap \alpha(K_i) = \bigcap K_i$.
+  - *Subgroups containing a fixed subset $T$*: an intersection of subgroups each containing $T$ contains $T$. The closure of $S$ is $\langle S \cup T \rangle$.
+  - *Subsets invariant under an action* of $G$ on a set $Y$ (subsets $B$ with $g \cdot b \in B$ for all $g, b$; [[grp.actions.action]]). The closure of $B$ is $G \cdot B = \lbrace g \cdot b : g \in G, b \in B \rbrace$, the union of the orbits meeting $B$: it is invariant, since $h \cdot (g \cdot b) = (hg) \cdot b$, and it contains $B$ since $e \cdot b = b$; every invariant set containing $B$ contains it. This family is also closed under unions, unlike the others.
+
+  The abelian subgroups, the cyclic subgroups and the finite subgroups are closed under intersections of non-empty subfamilies, but the family need not contain $G$ (Exercise 1). For a family of subgroups to be intersection-closed, $G$ must belong to it.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 426
+  last: 436
+references:
+- grp.actions.action
+- grp.homs.characteristic-subgroup

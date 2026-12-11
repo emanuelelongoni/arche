@@ -1,0 +1,38 @@
+id: grp.abelian.exponent.proof-larger-element
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the exponent theorem: an element of largest order cannot be beaten.**
+
+  *Idea.* Take an element $a$ of largest order. If some order failed to divide $|a|$, one prime would occur to a higher power in that order than in $|a|$, and trading the part of $a$ at that prime for the larger part would produce an element of larger order.
+
+  Since $G$ has finite exponent, $m = m(G)$ is defined by [[grp.abelian.maximal-order-and-exponent]]; choose $a \in G$ with $|a| = m$. Suppose, for a contradiction, that some $b \in G$ has an order $n$ that does not divide $m$. Then some prime $p$ occurs in $n$ to a higher power than in $m$: write
+
+  $$m = p^j u, \qquad n = p^i v, \qquad i > j \ge 0, \qquad p \nmid u, \quad p \nmid v .$$
+
+  By [[grp.foundations.order-of-power]], $a^{p^j}$ has order $m / \gcd(m, p^j) = m / p^j = u$, and $b^v$ has order $n / \gcd(n, v) = n / v = p^i$. The group is abelian, so $a^{p^j}$ and $b^v$ commute, and their orders $u$ and $p^i$ are coprime because $p \nmid u$. By [[grp.foundations.commuting-coprime-orders]], the element $a^{p^j} b^v$ has order $p^i u$. But $p^i u > p^j u = m$, since $i > j$, and this contradicts the choice of $a$ as an element of largest order. So every element order divides $m$, and by statement 4 of [[grp.abelian.maximal-order-and-exponent]], $m = \exp(G)$ and $a$ has order $\exp(G)$. $\blacksquare$
+
+
+  *How the proof is found.* The statement to prove is "every order divides $m$". Its failure is witnessed by a single prime $p$ at which $b$ beats $a$, so it is natural to look at that prime alone. The two elements can each be cut down by taking powers: raising $a$ to the power $p^j$ removes exactly its $p$-part and keeps the rest $u$, and raising $b$ to the power $v$ keeps exactly its $p$-part $p^i$. The pieces now have coprime orders, and in an abelian group coprime orders multiply. The new element has the better $p$-part of $b$ and all the other primes of $a$, so it beats $a$. In $C_4 \times C_6$ with $a = (e, h)$ of order $6 = 2 \cdot 3$ and $b = (g, e)$ of order $4 = 2^2$: $p = 2$, $j = 1$, $u = 3$, $i = 2$, $v = 1$, and $a^2 b = (g, h^2)$ has order $12 > 6$.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 174
+  last: 189
+cited_uses:
+- atom: grp.abelian.maximal-order-and-exponent
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+legacy_target: grp.abelian.exponent
+references:
+- grp.abelian.maximal-order-and-exponent
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.abelian.maximal-order-and-exponent]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+  packaging:
+  - 'Contradiction, from an extremal choice: an element of largest order.'

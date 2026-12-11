@@ -1,0 +1,51 @@
+id: x.grp.foundations.group-axioms.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Writing each entry as row times column:
+
+  | | $e$ | $a$ | $b$ | $c$ |
+  |---|---|---|---|---|
+  | $e$ | $e$ | $a$ | $b$ | $c$ |
+  | $a$ | $a$ | $b$ | $c$ | $e$ |
+  | $b$ | $b$ | $c$ | $e$ | $a$ |
+  | $c$ | $c$ | $e$ | $a$ | $b$ |
+
+  *No element appears twice in a row or in a column.* In any group, if $xy = xz$ then multiplying on the left by $x^{-1}$ and regrouping gives $y = z$; so the entries of the row of $x$ are all different. Likewise $yx = zx$ gives $y = z$, so the entries of a column are all different. (Lesson 3 states this as `grp.foundations.cancellation` and `grp.foundations.cayley-table`.) With four entries and four elements, each row and each column lists every element exactly once.
+
+  *Filling in.* The row and the column of $e$ are given by (G2).
+
+  - Row $a$ has $a$ and $b$ (from $ae = a$ and $aa = b$), so $ab$ and $ac$ are $e$ and $c$ in some order. Column $c$ already has $c$ (from $ec = c$), so $ac \ne c$; hence $ac = e$ and $ab = c$.
+  - Column $c$ now has $c$ and $e$, so $bc$ and $cc$ are $a$ and $b$ in some order. Row $b$ has $b$ (from $be = b$), so $bc \ne b$; hence $bc = a$ and $cc = b$.
+  - Row $b$ now has $b$ and $a$, so $ba$ and $bb$ are $e$ and $c$. Column $b$ has $b$ and $c$ (from $eb$ and $ab$), so $bb \ne c$; hence $bb = e$ and $ba = c$.
+  - Row $c$ has $c$ and $b$ (from $ce$ and $cc$), so $ca$ and $cb$ are $e$ and $a$. Column $a$ has $a$, $b$, $c$ (from $ea$, $aa$, $ba$), so $ca = e$ and $cb = a$.
+
+  Every entry was forced, so no other table is possible.
+
+  *It is a group table.* Let $R$ be the matrix of the quarter turn of the plane, with rows $(0, -1)$ and $(1, 0)$. Its powers $I, R, R^2, R^3$ are four different matrices, $R^4 = I$, and $R^i R^j = R^{i+j}$ with the exponent read mod $4$. These four matrices form a group under matrix multiplication: the set is closed under products, matrix multiplication is associative, $I$ is in it, and $R^i R^{4-i} = I = R^{4-i} R^i$. Send $e, a, b, c$ to $I, R, R^2, R^3$. Then $aa = b$ goes to $R \cdot R = R^2$, and checking the other entries in the same way, every entry of the table above goes to the corresponding product of matrices; for instance $bc = a$ goes to $R^2 R^3 = R^5 = R$. So the table's operation is the one carried across from this group of matrices by the renaming, and it is a group by [[grp.foundations.transport-of-structure]] (statement 4). The same renaming with $e, a, b, c \mapsto [0], [1], [2], [3]$ matches the table with the addition table of $\mathbb{Z}/4$ in [[grp.foundations.eg-residues-under-addition]].
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 582
+  last: 615
+solves: x.grp.foundations.group-axioms.07
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from
+    a table, is borrowed from matrix multiplication.'
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.transport-of-structure
+- grp.permutations.cayley
+- grp.zoo.dn
+- grp.zoo.q8
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from a table,
+    is borrowed from matrix multiplication.'
+  related_uses:
+  - 'Checking a table for associativity by finding permutations or matrices with the same table is how
+    [[grp.zoo.dn]] and [[grp.zoo.q8]] are shown to be groups, and every finite group has such a model
+    by [[grp.permutations.cayley]]. A table in which every row and column is a permutation can still fail
+    to be associative: `grp.foundations.false-latin-square-is-a-group-table` in lesson 3.'

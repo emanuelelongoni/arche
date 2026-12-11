@@ -1,0 +1,54 @@
+id: grp.zoo.affine-group-of-fp.proof-compose-affine-maps
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on the affine group.**
+
+  *Idea.* Composing two maps $x \mapsto cx + k$ gives another, and the multiplier of the composite is the product of the multipliers. Everything follows from that one formula, (F1).
+
+  *Part 1.* For $c \ne 0$ the map $f_{c^{-1}, -c^{-1}k}$ undoes $f_{c,k}$: by (F1), $f_{c,k} f_{c^{-1}, -c^{-1}k} = f_{1,\ c(-c^{-1}k) + k} = f_{1,0}$, and $f_{c^{-1}, -c^{-1}k} f_{c,k} = f_{1,\ c^{-1}k - c^{-1}k} = f_{1,0}$, the identity map. So each $f_{c,k}$ is a permutation of $\mathbb{F}_p$. Different pairs give different maps, because $f_{c,k}(0) = k$ and $f_{c,k}(1) - f_{c,k}(0) = c$ recover the pair from the map. There are $p - 1$ choices of $c$ and $p$ of $k$, so $p(p-1)$ maps. By (F1) the composite of two of them is $f_{cc', ck' + k}$, and $cc' \ne 0$ because $\mathbb{F}_p$ is a field. So the set contains the identity $f_{1,0}$ and is closed under composition and inverses; composition of maps is associative. It is a subgroup of the group of permutations of $\mathbb{F}_p$.
+
+  *Part 2.* (F1) gives $\lambda(fg) = \lambda(f)\lambda(g)$, so $\lambda$ is a homomorphism, and $\lambda(m_c) = c$ shows it is surjective. Its kernel is the set of maps with multiplier $1$, the translations $T$, so $T$ is normal ([[grp.homs.kernel-normal]]) and $\mathrm{Aff}(\mathbb{F}_p)/T \cong \mathbb{F}_p^\times$ ([[grp.homs.first-isomorphism]]). By (F1), $t_s t_{s'} = t_{s + s'}$, so $t_s \mapsto s$ is an isomorphism $T \cong \mathbb{Z}/p$, and $T$ is cyclic of order $p$. For (F3), apply (F1) twice: $f_{c,k}\, t_s = f_{c,\ cs + k}$, and then $f_{c,\, cs + k}\, f_{c^{-1}, -c^{-1}k} = f_{1,\ -k + cs + k} = t_{cs}$. For (F4): $t_s f_{c,k} = f_{c,\ k + s}$ and $f_{c,\, k + s}\, t_{-s} = f_{c,\ -cs + k + s} = f_{c,\ k + (1 - c)s}$.
+
+  *Part 3.* $G_U = \lambda^{-1}(U)$ is the preimage of a subgroup under a homomorphism, so it is a subgroup; it has $p$ elements for each $c \in U$, so $pd$ elements. It contains $T$, which is normal in it because it is normal in $\mathrm{Aff}(\mathbb{F}_p)$. By (F1), $m_c m_{c'} = m_{cc'}$, so $M_U$ is a subgroup and $m_c \mapsto c$ is an isomorphism $M_U \cong U$. A map in $T \cap M_U$ has multiplier $1$ and constant term $0$, so $T \cap M_U = \lbrace e \rbrace$. By (F1), $t_k m_c = f_{c,k}$, so $T M_U = G_U$. Hence $G_U$ is the internal semidirect product $T \rtimes M_U$ ([[grp.products.internal-semidirect-product]]), and by (F3) $m_c$ acts on $T$ by $t_s \mapsto t_{cs}$. If $d = 1$ then $G_U = T$ is abelian. If $d > 1$ choose $c \in U$ with $c \ne 1$; by (F1), $m_c t_1 = f_{c,c}$ and $t_1 m_c = f_{c,1}$, and these differ because $c \ne 1$. So $G_U$ is not abelian.
+
+  *Part 4.* The non-zero elements of a field form a group under multiplication whose finite subgroups are cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so $\mathbb{F}_p^\times$ is cyclic of order $p - 1$. A cyclic group of order $p - 1$ has exactly one subgroup of each order $d$ dividing $p - 1$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  *Part 5.* Let $c \ne 1$. Then $f_{c,k}(x) = x$ means $(1 - c)x = k$, and $1 - c$ is a non-zero element of the field $\mathbb{F}_p$, so there is exactly one solution, $x_0 = k(1 - c)^{-1}$. Next, $t_{x_0} m_c t_{x_0}^{-1}(x) = c(x - x_0) + x_0 = cx + (1 - c)x_0 = cx + k$, so $f_{c,k} = t_{x_0} m_c t_{x_0}^{-1}$. Conjugate elements have the same order, and $m_c^n = m_{c^n}$ by (F1), which is the identity exactly when $c^n = 1$. So the order of $f_{c,k}$ is the order of $c$ in $\mathbb{F}_p^\times$. $\blacksquare$
+
+
+  The same computation can be done with the matrices $\begin{pmatrix} c & k \\ 0 & 1 \end{pmatrix}$ acting on columns with entries $x, 1$: the product of two such matrices is the matrix of the composite. That is the same idea in other packaging, not a second proof.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 266
+  last: 285
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.zoo.affine-group-of-fp
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.products.internal-semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct.

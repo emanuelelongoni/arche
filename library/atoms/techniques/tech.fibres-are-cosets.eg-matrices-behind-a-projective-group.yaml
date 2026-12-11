@@ -1,0 +1,21 @@
+id: tech.fibres-are-cosets.eg-matrices-behind-a-projective-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **How many matrices stand for one projective transformation.** *Serves* [[grp.linear.projective-groups]].
+
+  *Each element of $PGL_2(\mathbb{F}_7)$ is the image of exactly $6$ invertible matrices under $GL_2(\mathbb{F}_7) \to PGL_2(\mathbb{F}_7)$, and each element of $PSL_2(\mathbb{F}_7)$ is the image of exactly $2$ matrices of $SL_2(\mathbb{F}_7)$ under $SL_2(\mathbb{F}_7) \to PSL_2(\mathbb{F}_7)$. So $|PGL_2(\mathbb{F}_7)| = 336$ and $|PSL_2(\mathbb{F}_7)| = 168$.*
+
+  The quotient map $\pi \colon GL_2(\mathbb{F}_7) \to PGL_2(\mathbb{F}_7)$ is a surjective homomorphism whose kernel is the centre, the $6$ scalar matrices $aI$ with $a \in \mathbb{F}_7^\times$ ([[grp.linear.centre-of-gl]]). By the move the fibre over $\pi(A)$ is the coset $A \cdot Z$, that is, the six matrices $aA$. Since $|GL_2(\mathbb{F}_7)| = (49 - 1)(49 - 7) = 2016$, there are $2016/6 = 336$ fibres.
+
+  For the special linear group, $|SL_2(\mathbb{F}_7)| = 2016/6 = 336$, because the fibres of $\det$ are the $6$ cosets of $SL_2(\mathbb{F}_7)$, as in Problem 1. The centre of $SL_2(\mathbb{F}_7)$ consists of the scalar matrices $aI$ of determinant $a^2 = 1$ ([[grp.linear.centre-of-gl]], the part on the centre of $SL_n$); in a field $a^2 = 1$ means $(a - 1)(a + 1) = 0$, so $a = \pm 1$, and the centre is $\lbrace I, -I \rbrace$. The quotient map $SL_2(\mathbb{F}_7) \to PSL_2(\mathbb{F}_7)$ has fibres $\lbrace A, -A \rbrace$, so $|PSL_2(\mathbb{F}_7)| = 336/2 = 168$.
+
+  The disguise is slight: an element of a quotient group is a coset by definition. The work lies in naming the kernel.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 133
+  last: 143
+references:
+- grp.linear.centre-of-gl
+- grp.linear.projective-groups

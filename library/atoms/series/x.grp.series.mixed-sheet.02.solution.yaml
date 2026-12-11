@@ -1,0 +1,60 @@
+id: x.grp.series.mixed-sheet.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.**
+
+  | | $\operatorname{cl}$ | order of socle | $r$ | central chief factors | chief series |
+  |---|---|---|---|---|---|
+  | $C_{12}$ | $3$ | $6$ | $2$ | $3$ | $3$ |
+  | $C_6 \times C_2$ | $3$ | $12$ | $3$ | $3$ | $9$ |
+  | $D_6$ | $3$ | $6$ | $2$ | $2$ | $4$ |
+  | $\mathrm{Dic}_3$ | $3$ | $6$ | $1$ | $2$ | $2$ |
+  | $A_4$ | $2$ | $4$ | $1$ | $1$ | $1$ |
+
+  Only the last column separates all five.
+
+  *$C_{12}$.* Every subgroup is normal and there is one of each order dividing $12$. A chief series has factors of orders $2, 2, 3$ in some order, and the order determines the series: three chief series. The minimal normal subgroups are those of orders $2$ and $3$, with product of order $6$. $C_{12} \cong C_4 \times C_3$ with both factors indecomposable, so $r = 2$. In an abelian group every chief factor is central.
+
+  *$C_6 \times C_2 \cong C_2 \times C_2 \times C_3$.* A product of three simple groups, so it is its own socle and $r = \operatorname{cl} = l = 3$ ([[grp.series.length-inequalities]]). Chief series are composition series, as the group is abelian, and $c(V_4 \times C_3) = \binom{3}{1} \cdot 3 \cdot 1 = 9$ (part 3 of [[grp.series.counting-composition-series]]).
+
+  *$D_6$.* By [[grp.series.eg-reading-the-lattice-of-normal-subgroups]]: chief length $3$, socle $\langle r \rangle$ of order $6$, $r(D_6) = 2$, four chief series. In the chief series $D_6 > \langle r \rangle > \langle r^3 \rangle > 1$ the top factor is central (the quotient has order $2$), the bottom one is central ($r^3$ commutes with $r$ and $s$), and the middle one is not: $D_6/\langle r^3 \rangle$ has order $6$ and is not abelian, since $s r s^{-1} r^{-1} = r^{-2} \notin \langle r^3 \rangle$.
+
+  *$\mathrm{Dic}_3$.* The six elements outside $\langle a \rangle$ are $a^i x$, and $(a^i x)^2 = a^i (x a^i x^{-1}) x^2 = a^i a^{-i} a^3 = a^3$, so they have order $4$ ([[grp.zoo.dic3]]). A normal subgroup containing one of them has order divisible by $4$; it is not of order $4$, because $a x a^{-1} = a (x a^{-1} x^{-1}) x = a^2 x \notin \langle x \rangle = \lbrace e, x, a^3, a^3 x \rbrace$ and likewise for the other two subgroups of order $4$; so it is the whole group. The other normal subgroups lie in $\langle a \rangle$: they are $1$, $\langle a^3 \rangle$, $\langle a^2 \rangle$, $\langle a \rangle$, all normal. So the chief series are $G > \langle a \rangle > \langle a^2 \rangle > 1$ and $G > \langle a \rangle > \langle a^3 \rangle > 1$; the socle is $\langle a^2 \rangle \langle a^3 \rangle = \langle a \rangle$. A decomposition into two factors would need normal subgroups of orders $2$ and $6$ or $3$ and $4$ with intersection $1$, and there are none ($\langle a^3 \rangle \le \langle a \rangle$): $r = 1$. In the second series the top and bottom factors are central ($a^3 = x^2$ commutes with $a$ and $x$) and the middle one is not, as for $D_6$.
+
+  *$A_4$.* Normal subgroups $1$, $V_4$, $A_4$: one chief series, of length $2$; socle $V_4$; indecomposable; the top factor is central and $V_4$ is not, as $Z(A_4) = 1$.
+
+  The number of central factors is the same for every chief series of a group ([[grp.series.chief-jordan-holder]]), so it may be computed from any one. $C_{12}$ and $D_6$ agree in the first three columns.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 456
+  last: 491
+solves: x.grp.series.mixed-sheet.02
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.distinguish-by-an-invariant]]. [[tech.count-by-successive-choices]] for the chief
+    series of the abelian groups.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]. [[tech.count-by-successive-choices]] for the chief
+    series of the abelian groups.'
+references:
+- grp.series.chief-jordan-holder
+- grp.series.counting-composition-series
+- grp.series.eg-reading-the-lattice-of-normal-subgroups
+- grp.series.length-inequalities
+- grp.zoo.dic3
+- grp.zoo.eg-order-statistics-of-order-12
+- tech.count-by-successive-choices
+- tech.distinguish-by-an-invariant
+- x.grp.series.chief-series.02
+- x.grp.series.composition-factors-in-practice.03
+- x.grp.series.krull-remak-schmidt.02
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]. [[tech.count-by-successive-choices]] for the chief series of
+    the abelian groups.'
+  related_uses:
+  - The numbers of composition series of these groups are in [[x.grp.series.composition-factors-in-practice.03]],
+    the chief series of $D_6$ in [[x.grp.series.chief-series.02]], and its Remak decompositions in [[x.grp.series.krull-remak-schmidt.02]].
+    [[grp.zoo.eg-order-statistics-of-order-12]] tells the five groups apart by element orders.

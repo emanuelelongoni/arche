@@ -1,0 +1,48 @@
+id: grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the theorem on three consecutive exponents.**
+
+  *Idea.* Evaluate $(ab)^{n+1}$ in two ways, with the law at $n$ and with the law at $n + 1$; cancelling gives $b^n a = a b^n$. The laws at $n + 1$ and $n + 2$ give $b^{n+1} a = a b^{n+1}$ in the same way, and these two equations together give $ba = ab$.
+
+  By the laws of exponents and the law at $n$,
+
+  $$(ab)^{n+1} = (ab)^n (ab) = a^n b^n a b .$$
+
+  By the law at $n + 1$ and the laws of exponents, $(ab)^{n+1} = a^{n+1} b^{n+1} = a^n a b^n b$. So $a^n b^n a b = a^n a b^n b$. Cancelling $a^n$ on the left and $b$ on the right ([[grp.foundations.cancellation]]) gives
+
+  $$b^n a = a b^n . \qquad (1)$$
+
+  The same three steps with $n + 1$ in place of $n$, using the laws at $n + 1$ and $n + 2$, give
+
+  $$b^{n+1} a = a b^{n+1} . \qquad (2)$$
+
+  Now
+
+  $$b^n (ba) = b^{n+1} a = a b^{n+1} = (a b^n) b = (b^n a) b = b^n (ab) ,$$
+
+  by the laws of exponents, then $(2)$, then the laws of exponents, then $(1)$. Cancelling $b^n$ on the left gives $ba = ab$. The second sentence of the theorem follows by applying the first to every pair. $\blacksquare$
+
+
+  The proof uses nothing about $a$ and $b$ except the three equations, so it works for any integer $n$, negative or not. With only two consecutive exponents it stops at $(1)$: every $b^n$ commutes with $a$, and no more ([[grp.foundations.false-two-consecutive-powers]]).
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 310
+  last: 337
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
+legacy_target: grp.foundations.three-consecutive-powers
+references:
+- grp.foundations.cancellation
+- grp.foundations.false-two-consecutive-powers
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,15 @@
+id: grp.permutations.false-same-order-same-type.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)$ and $(1\,2)(3\,4)$ in $S_4$ both have order $2$; their types are $1^2 2^1$ and $2^2$. No smaller $n$ works: in $S_1$, $S_2$ and $S_3$ each order is the order of only one type.
+
+  *Where the argument fails.* The map from types to orders is "take the lcm of the parts", and different partitions can have the same lcm, here $(2, 1, 1)$ and $(2, 2)$. The two elements are therefore not conjugate either, a point taken up in [[grp.permutations.false-same-order-conjugate]].
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 351
+  last: 359
+refutes: grp.permutations.false-same-order-same-type
+references:
+- grp.permutations.false-same-order-conjugate

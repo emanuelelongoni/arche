@@ -1,0 +1,34 @@
+id: x.grp.order.chains-and-antichains.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $H \le G$, and let $\mathcal{F}$ be the set of finitely generated subgroups of $H$. It is non-empty, since $\lbrace e \rbrace = \langle e \rangle \in \mathcal{F}$. An infinite strictly ascending sequence in $\mathcal{F}$ would be one among the subgroups of $G$, so $\mathcal{F}$ with inclusion has the ACC, and by [[grp.order.acc-iff-maximal-condition]] it has a maximal element $K = \langle k_1, \dots, k_r \rangle$. Suppose $K \ne H$, and take $h \in H \setminus K$. Then $K' = \langle k_1, \dots, k_r, h \rangle$ is finitely generated and lies in $H$, so $K' \in \mathcal{F}$; it contains $K$ and also $h \notin K$, so $K \subsetneq K'$. This contradicts the maximality of $K$. So $H = K$ is finitely generated.
+
+  With Exercise 9 this gives: a group satisfies the ACC on subgroups if and only if all its subgroups are finitely generated.
+
+  (b) Let $q_1, \dots, q_r \in \mathbb{Q}$, written with positive denominators $b_1, \dots, b_r$, and $b = b_1 \cdots b_r$. Each $q_i$ lies in $\tfrac1b\mathbb{Z}$, a subgroup, so $\langle q_1, \dots, q_r \rangle \subseteq \tfrac1b\mathbb{Z}$, which does not contain $\tfrac{1}{2b}$. So no finite set generates $\mathbb{Q}$. The sequence $\tfrac{1}{n!}\mathbb{Z}$, $n = 1, 2, \dots$, is strictly ascending ([[grp.order.eg-chain-conditions-in-groups]]). By (a), its existence alone already shows that some subgroup of $\mathbb{Q}$ is not finitely generated.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 700
+  last: 718
+solves: x.grp.order.chains-and-antichains.10
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: a maximal finitely generated subgroup of $H$ is chosen,
+    and if it were not $H$ a larger one could be built.'
+references:
+- grp.abelian.subgroups-of-free-abelian
+- grp.order.acc-iff-maximal-condition
+- grp.order.eg-chain-conditions-in-groups
+- grp.order.maximal-subgroup-exists
+- grp.series.chain-conditions
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: a maximal finitely generated subgroup of $H$ is chosen, and if
+    it were not $H$ a larger one could be built.'
+  related_uses:
+  - '[[grp.order.maximal-subgroup-exists]], where Zorn''s lemma supplies a maximal object in the same
+    way; [[grp.abelian.subgroups-of-free-abelian]], which gives that subgroups of $\mathbb{Z}^n$ are finitely
+    generated, so $\mathbb{Z}^n$ has the ACC; [[grp.series.chain-conditions]].'

@@ -1,0 +1,27 @@
+id: grp.foundations.intersection-of-subgroups.proof-test-in-each-member
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that an intersection of subgroups is a subgroup.**
+
+  *Idea.* The one-step test is a condition on pairs of elements. A pair in the intersection is a pair in every member, and every member passes the test.
+
+  Write $D = \bigcap_{i \in I} H_i$. Each $H_i$ is a subgroup, so $e \in H_i$ for every $i$ ([[grp.foundations.subgroup-tests]], statement 2), and $e \in D$, even if the family is empty. Let $a, b \in D$. For each $i \in I$, both $a$ and $b$ lie in $H_i$, so $a b^{-1} \in H_i$ by statement 4 of the tests. So $a b^{-1}$ lies in every $H_i$, that is, in $D$. By statement 4 of the tests, $D \le G$.
+
+  For the consequence: let $S \subseteq G$ and let $D_S$ be the intersection of all subgroups of $G$ containing $S$; the family contains $G$, so it is not empty. $D_S$ is a subgroup by the first part, it contains $S$ because every member does, and it lies inside every subgroup containing $S$ because it is the intersection of all of them. $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 318
+  last: 329
+cited_uses:
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroup-tests]].'
+legacy_target: grp.foundations.intersection-of-subgroups
+references:
+- grp.foundations.subgroup-tests
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-tests]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,24 @@
+id: grp.cosets.index-splits-across-a-subgroup.proof-two-towers.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** Proof A works with orders and so needs $L$ and $K$ finite ($H$ then
+  is). Proof B works with indices and needs only $[L : H \cap K]$ finite, so it holds, for instance, for
+  non-zero subgroups $H$, $K$ of $\mathbb{Z}$, where every non-zero subgroup is infinite. Proof B also
+  shows where each factor comes from: the factor $\lvert HK/K \rvert$ is the step $[H : H \cap K]$ of
+  the tower through $H$, and $\lvert LK/K \rvert$ is the step $[L : L \cap K]$ of the tower through $L
+  \cap K$, each read as a number of left cosets of $K$. Neither proof uses Dedekind''s law; the law enters
+  only when $HK \cap L$ is a subgroup (for instance when $HK$ is), where the count in Proof B of the law
+  identifies $[HK \cap L : H]$ with $[K \cap L : H \cap K]$. Then the tower law for $H \le HK \cap L \le
+  L$ gives $[L : HK \cap L] = \lvert LK/K \rvert / \lvert HK/K \rvert$, so the two factors of the formula
+  are the indices in the chain $H \le HK \cap L \le L$. In Case 2 of the pair, $HK$ is not a subgroup,
+  yet $HK \cap L$ is one, with $[HK \cap L : H] = 2 = [K \cap L : H \cap K]$ and $[L : HK \cap L] = 2
+  = \lvert LK \rvert / \lvert HK \rvert = 24/12$ (here $LK = S_4$, because $L$ moves $1$ to every point).'
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 253
+  last: 268
+source_proof_group:
+- grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice
+- grp.cosets.index-splits-across-a-subgroup.proof-two-towers
+references: []

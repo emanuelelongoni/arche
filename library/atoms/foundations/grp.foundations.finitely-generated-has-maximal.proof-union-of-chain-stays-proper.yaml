@@ -1,0 +1,37 @@
+id: grp.foundations.finitely-generated-has-maximal.proof-union-of-chain-stays-proper
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on maximal subgroups: Zorn's lemma.**
+
+  *Idea.* Apply Zorn's lemma to the proper subgroups containing $H$. A union of a chain of them is a subgroup containing $H$, and it is proper, because finitely many generators would already lie in one member of the chain.
+
+  Take as known *Zorn's lemma* ([[grp.order.zorn]]): if every chain in a poset $P$, the empty chain included, has an upper bound in $P$, then $P$ has a maximal element.
+
+  Let $G = \langle s_1, \dots, s_n \rangle$. Since $H \ne G$, the group $G$ is not trivial, so $n \ge 1$. Let $\mathcal{P}$ be the set of subgroups $K$ of $G$ with $H \subseteq K$ and $K \ne G$, ordered by inclusion. Let $\mathcal{C}$ be a chain in $\mathcal{P}$. If $\mathcal{C}$ is empty, $H \in \mathcal{P}$ is an upper bound. Otherwise let $U$ be the union of the members of $\mathcal{C}$. It is a subgroup of $G$ by [[grp.foundations.union-of-chain]], and it contains $H$.
+
+  *$U$ is proper.* Suppose $U = G$. Then each generator $s_j$ lies in some member $K_j$ of $\mathcal{C}$. The finitely many subgroups $K_1, \dots, K_n$ lie in a chain, so one of them, say $K$, contains all the others; this follows by induction on $n$, since of two comparable subgroups one contains the other. Then $K$ contains $s_1, \dots, s_n$, and so $K \supseteq \langle s_1, \dots, s_n \rangle = G$ by part 1 of [[grp.foundations.generated-subgroup]]. That contradicts $K \in \mathcal{P}$. So $U \ne G$, $U \in \mathcal{P}$, and $U$ is an upper bound of $\mathcal{C}$.
+
+  By Zorn's lemma $\mathcal{P}$ has a maximal element $M$. It is a maximal subgroup of $G$: it is proper, and a subgroup $K$ with $M \subsetneq K \subsetneq G$ would contain $H$ and so lie in $\mathcal{P}$ above $M$, which is impossible. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 369
+  last: 384
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.union-of-chain
+  citation: '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.order.zorn
+  citation: '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.foundations.finitely-generated-has-maximal
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.union-of-chain
+- grp.order.zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct, through Zorn's lemma; the properness of $U$ by contradiction.

@@ -1,0 +1,64 @@
+id: grp.series.completely-reducible-groups.proof-split-off-a-minimal-normal-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A (split off a minimal normal subgroup).** We prove (i) $\Rightarrow$ (iii) $\Rightarrow$ (ii) $\Rightarrow$ (i).
+
+  *Idea.* A minimal normal subgroup either lies inside a given normal subgroup or meets it only in the identity. So minimal normal subgroups can be added to a normal subgroup one at a time, keeping a product direct, and split off one at a time when every normal subgroup has a complement.
+
+  *(i) $\Rightarrow$ (iii).* Let $G = S_1 \times \cdots \times S_k$ with simple $S_i$. Each $S_i$ is normal in $G$ and not trivial, and a normal subgroup of $G$ contained in $S_i$ is a normal subgroup of $S_i$, so it is $1$ or $S_i$. So each $S_i$ is a minimal normal subgroup of $G$, and they generate $G$.
+
+  *(iii) $\Rightarrow$ (ii).* Let $N \trianglelefteq G$. Among the normal subgroups $K$ of $G$ with $N \cap K = 1$ (there is one, $K = 1$) choose one of greatest order. Suppose $NK \ne G$. Since the minimal normal subgroups generate $G$, some minimal normal subgroup $M$ is not contained in the normal subgroup $NK$, and then $M \cap NK = 1$ (part 1 of [[grp.series.minimal-normal-subgroups-commute]]). The subgroup $KM$ is normal in $G$, and it is larger than $K$ because $M \ne 1$ and $M \cap K = 1$. It still meets $N$ only in the identity: if $n = km$ with $n \in N$, $k \in K$, $m \in M$, then $m = k^{-1}n \in NK \cap M = 1$, so $n = k \in N \cap K = 1$. This contradicts the choice of $K$. So $NK = G$, and with $N \cap K = 1$ and both normal, $G = N \times K$ ([[grp.products.internal-direct-product]]).
+
+  *(ii) $\Rightarrow$ (i).* By induction on $|G|$; for $G = 1$ there is nothing to prove. Let $G \ne 1$ and let $N$ be a minimal normal subgroup of $G$ ([[grp.series.minimal-normal-subgroup-exists]]). By (ii), $G = N \times K$ for some $K$.
+
+  - $N$ is simple: a normal subgroup of $N$ is normal in $G$ because $N$ is a direct factor (part 3 of [[grp.series.direct-factors-and-normality]]), so it is $1$ or $N$.
+  - $K$ satisfies (ii). Let $L \trianglelefteq K$. Then $L \trianglelefteq G$ for the same reason, so $G = L \times L'$ for some $L' \trianglelefteq G$. As $L \le K$, Dedekind's law gives $K = K \cap LL' = L\,(K \cap L')$ ([[grp.cosets.dedekind-law]]). Here $K \cap L'$ is normal in $K$ and meets $L$ only in the identity, so $K = L \times (K \cap L')$.
+
+  Since $|K| < |G|$, the induction hypothesis gives $K = S_2 \times \cdots \times S_k$ with simple $S_i$, and then $G = N \times S_2 \times \cdots \times S_k$ (part 2 of [[grp.series.direct-factors-compose]]).
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 296
+  last: 315
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
+    [[grp.series.direct-factors-compose]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
+    [[grp.series.direct-factors-compose]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
+    [[grp.series.direct-factors-compose]].'
+- atom: grp.series.direct-factors-compose
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
+    [[grp.series.direct-factors-compose]].'
+- atom: grp.series.minimal-normal-subgroup-exists
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
+    [[grp.series.direct-factors-compose]].'
+- atom: grp.series.minimal-normal-subgroups-commute
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
+    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
+    [[grp.series.direct-factors-compose]].'
+legacy_target: grp.series.completely-reducible-groups
+references:
+- grp.cosets.dedekind-law
+- grp.products.internal-direct-product
+- grp.series.direct-factors-and-normality
+- grp.series.direct-factors-compose
+- grp.series.minimal-normal-subgroup-exists
+- grp.series.minimal-normal-subgroups-commute
+annotations:
+  uses_note:
+  - '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
+  packaging:
+  - 'Two moves. To build a complement: take a normal subgroup that is as large as possible subject to
+    meeting $N$ only in the identity, and show that a minimal normal subgroup outside $NK$ would enlarge
+    it. To pass (ii) to a direct factor: cut a complement in $G$ down to $K$ with Dedekind''s law.'

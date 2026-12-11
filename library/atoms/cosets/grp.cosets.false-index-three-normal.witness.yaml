@@ -1,0 +1,21 @@
+id: grp.cosets.false-index-three-normal.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $S_3$ and $K = \lbrace e, (1\,2) \rbrace$, of index $6/2 = 3$. With $g = (1\,3)$:
+
+  $$gK = \lbrace (1\,3),\ (1\,3)(1\,2) \rbrace = \lbrace (1\,3),\ (1\,2\,3) \rbrace, \qquad Kg = \lbrace (1\,3),\ (1\,2)(1\,3) \rbrace = \lbrace (1\,3),\ (1\,3\,2) \rbrace,$$
+
+  and $g (1\,2) g^{-1} = (1\,3)(1\,2)(1\,3) = (2\,3) \notin K$. No group of order less than $6$ is a witness, because those groups are abelian and every subgroup of an abelian group is normal (the script checks the groups of order less than $6$ on the list [[grp.classification.order-up-to-15]]).
+
+  *Where the argument fails.* The proofs of [[grp.cosets.index-two-normal]] use that the complement of $H$ is a single coset. Here the complement of $K$, which has four elements, is the union of two left cosets and also of two right cosets; $gK$ and $Kg$ each fill half of it, and they are different halves. Exercise 21 locates the failing step in each of the three proofs. The same subgroup shows that the other theorems of this lesson do not extend to index $3$ either: the cube $(1\,3)^3 = (1\,3)$ is not in $K$ ([[grp.cosets.false-index-power-lands]]), and the next false statement fails there too.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 411
+  last: 423
+refutes: grp.cosets.false-index-three-normal
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.false-index-power-lands
+- grp.cosets.index-two-normal

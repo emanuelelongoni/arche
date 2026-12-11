@@ -1,0 +1,57 @@
+id: grp.homs.isomorphism-invariants.proof-transport-each-property
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on invariants: carry each defining equation across.**
+
+  *Idea.* Each feature in the list is defined by equations in the group operation. A bijection that preserves products turns each such equation in $G$ into the same equation in $H$, and since every element of $H$ is $f$ of something, nothing in $H$ is missed.
+
+  *Part 1.* $f$ is a bijection from $G$ to $H$.
+
+  *Part 2.* For every integer $k$, $f(a)^k = f(a^k)$, and $f(x) = e$ exactly when $x = e$, because $f(e) = e$ and $f$ is injective. So
+
+  $$a^k = e \iff f(a^k) = e \iff f(a)^k = e .$$
+
+  The set of integers $k$ with $a^k = e$ is therefore the same as the set with $f(a)^k = e$. The order of an element is the least positive member of this set if there is one, and infinite if there is none ([[grp.foundations.order-of-element]]), so $a$ and $f(a)$ have the same order. Hence $f$ maps the elements of order $n$ in $G$ into the elements of order $n$ in $H$; the map is injective because $f$ is, and onto because each $h \in H$ of order $n$ is $f(a)$ for some $a$, which then has order $n$.
+
+  *Part 3.* Suppose $G$ is abelian and let $x, y \in H$. Write $x = f(a)$ and $y = f(b)$, using that $f$ is onto. Then $xy = f(ab) = f(ba) = yx$. So $H$ is abelian. Suppose $G = \langle a \rangle$. Every element of $H$ is $f(a^k)$ for some integer $k$, and $f(a^k) = f(a)^k$, so $H = \langle f(a) \rangle$. The converses follow by applying the same arguments to $f^{-1}$, which is an isomorphism by [[grp.homs.inverse-of-isomorphism]].
+
+  *Part 4.* Let $z \in Z(G)$ and $y \in H$; write $y = f(g)$. Then $f(z) y = f(zg) = f(gz) = y f(z)$. So $f(Z(G)) \subseteq Z(H)$. Applying this to the isomorphism $f^{-1}$ gives $f^{-1}(Z(H)) \subseteq Z(G)$, and applying $f$ to both sides gives $Z(H) \subseteq f(Z(G))$.
+
+  *Part 5.* Let $L \le G$. Then $e = f(e) \in f(L)$, and for $a, b \in L$ we have $f(a) f(b) = f(ab) \in f(L)$ and $f(a)^{-1} = f(a^{-1}) \in f(L)$; so $f(L) \le H$, and it has as many elements as $L$ because $f$ is injective. The same holds for $f^{-1}$, and since $f$ is a bijection, $f^{-1}(f(L)) = L$ for every subgroup $L$ of $G$ and $f(f^{-1}(M)) = M$ for every subgroup $M$ of $H$. So $L \mapsto f(L)$ is a bijection from the subgroups of $G$ to those of $H$, with inverse $M \mapsto f^{-1}(M)$, and it preserves the number of elements. For the index: $f(aL) = f(a) f(L)$, so the rule $aL \mapsto f(aL)$ sends left cosets of $L$ to left cosets of $f(L)$; it is injective because $f$ is injective on subsets, and onto because $h f(L) = f(f^{-1}(h) L)$. So $[H : f(L)] = [G : L]$. For normality: $f(g L g^{-1}) = f(g) f(L) f(g)^{-1}$. If $L$ is normal, then $f(g) f(L) f(g)^{-1} = f(L)$ for every $g$, and every element of $H$ is some $f(g)$, so $f(L)$ is normal. The converse follows by applying this to $f^{-1}$.
+
+  *Part 6.* $f(g^2) = f(g)^2$, so $f$ maps squares to squares; and every square $h^2$ in $H$ is $f(g)^2 = f(g^2)$ where $f(g) = h$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 224
+  last: 247
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.homs.isomorphism-invariants
+references:
+- grp.cosets.centre
+- grp.cosets.normal-subgroup
+- grp.foundations.order-of-element
+- grp.homs.homomorphism
+- grp.homs.inverse-of-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, part by part; each converse by applying the forward direction to $f^{-1}$.

@@ -1,0 +1,61 @@
+id: grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the criterion: intersect all the abelian kernels.**
+
+  *Idea.* First show, without commutators, that there is a smallest normal subgroup with abelian quotient: the intersection of all of them still has abelian quotient, because $G$ modulo the intersection sits inside the product of the abelian quotients. Then identify that smallest subgroup with $G'$.
+
+  Let $\mathcal{N}$ be the set of normal subgroups $N$ of $G$ with $G/N$ abelian. It is not empty, since $G \in \mathcal{N}$. Let $M$ be the intersection of all members of $\mathcal{N}$.
+
+  *Step 1: $M \in \mathcal{N}$.* $M$ is normal, because an intersection of normal subgroups is normal: if $x$ lies in every $N \in \mathcal{N}$, so does $gxg^{-1}$. Let $P$ be the direct product of the groups $G/N$ for $N \in \mathcal{N}$: its elements are the families $(x_N)_{N \in \mathcal{N}}$ with $x_N \in G/N$, multiplied entry by entry ([[grp.products.direct-product]]; the family may be infinite, and the definition is the same). $P$ is abelian, because each $G/N$ is. Define $\varphi : G \to P$ by $\varphi(g) = (gN)_{N \in \mathcal{N}}$. Each entry is a quotient map, so $\varphi$ is a homomorphism. Its kernel is the set of $g$ with $gN = N$ for every $N$, which is $M$. By [[grp.homs.first-isomorphism]], $G/M$ is isomorphic to $\varphi(G)$, a subgroup of the abelian group $P$, so $G/M$ is abelian. Hence $M \in \mathcal{N}$, and $M$ is the smallest member of $\mathcal{N}$.
+
+  *Step 2: $G' \le M$.* Let $N \in \mathcal{N}$ and $q : G \to G/N$ the quotient map. For $a, b \in G$, $q([a,b]) = [q(a), q(b)]$, which is the identity because $q(a)$ and $q(b)$ commute in the abelian group $G/N$. So every commutator lies in $N$, and so does the subgroup $G'$ they generate. This holds for every $N \in \mathcal{N}$, so $G' \le M$.
+
+  *Step 3: $M \le G'$.* It is enough to show $G' \in \mathcal{N}$. For normality, let $g \in G$ and $x \in G'$: then $gxg^{-1} = [g,x]\,x$ is a product of two elements of $G'$, so it lies in $G'$. For the quotient, let $q : G \to G/G'$ be the quotient map and $a, b \in G$. From $ab = [a,b]\,ba$ we get $q(a)q(b) = q([a,b])\,q(b)q(a) = q(b)q(a)$, since $[a,b] \in G'$ is sent to the identity. So $G/G'$ is abelian and $G' \in \mathcal{N}$, whence $M \le G'$.
+
+  So $M = G'$. This proves statement 1 and the last sentence of statement 2. The rest follows.
+
+  *Statement 2.* If $G/N$ is abelian then $N \in \mathcal{N}$, so $N \ge M = G'$. Conversely, if $G' \le N$ with $N$ normal, then $G'$ lies in the kernel of the quotient map $G \to G/N$, so by [[grp.homs.quotient-universal-property]] there is a homomorphism $G/G' \to G/N$ with $gG' \mapsto gN$. It is surjective, and the image of an abelian group under a homomorphism is abelian. So $G/N$ is abelian.
+
+  *Statement 3.* If $G' \le H \le G$, then $H/G'$ is a subgroup of the abelian group $G/G'$, so it is normal in $G/G'$. By [[grp.homs.correspondence]], which matches the subgroups of $G$ containing $G'$ with the subgroups of $G/G'$ and normal ones with normal ones, $H$ is normal in $G$. Then $G/H$ is abelian by statement 2.
+
+  *Statement 4.* $G \cong G/\lbrace e \rbrace$, which is abelian if and only if $G' \le \lbrace e \rbrace$, by statement 2 with $N = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 206
+  last: 233
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+legacy_target: grp.solvable.abelian-quotient-criterion
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.products.direct-product
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].'
+  packaging:
+  - 'Direct: an object defined as an intersection, then identified by two inclusions.'

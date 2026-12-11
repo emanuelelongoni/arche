@@ -1,0 +1,48 @@
+id: x.grp.pgroups.normal-meets-centre.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) In $H_p$ the classes are the $p$ singletons of the centre and, for each $(a, b) \ne (0, 0)$, the set $\lbrace (a, b, c) : c \in \mathbb{F}_p \rbrace$ of size $p$ (from the conjugation formula in the pair). For $H_3$:
+
+  - $N = 1$: $k = 1$.
+  - $N = Z$: $k = 3$.
+  - each of the four $K_\ell$ of order $9$: the $3$ central singletons and $6/3 = 2$ classes of size $3$, so $k = 5$.
+  - $N = H_3$: $3 + 24/3 = 11$.
+
+  For $D_4$: $N = 1$ gives $1$; $\langle r^2 \rangle$ gives $2$; each subgroup of order $4$ gives $3$ (for example $\lbrace e \rbrace, \lbrace r^2 \rbrace, \lbrace r, r^3 \rbrace$); $D_4$ gives $5$.
+
+  (b) *Guess.* For $H_3$ every value is odd, so try $k_G(N) \equiv 1 \pmod{p - 1}$. *Test.* For $H_5$: $1$, $5$, $5 + 20/5 = 9$ for each of the six subgroups of order $25$, and $5 + 120/5 = 29$; all are $1$ modulo $4$. *Proof.* $N$ is a union of classes of $G$ (it is normal), so $|N| = \sum |K|$ over the $k_G(N)$ classes $K$ inside $N$. Each $|K|$ is a power of $p$ ([[grp.pgroups.class-sizes-powers-of-p]]), and $p^a \equiv 1^a = 1 \pmod{p - 1}$. So $|N| \equiv k_G(N) \pmod{p - 1}$, and $|N|$ is a power of $p$, so $|N| \equiv 1$. Hence $k_G(N) \equiv 1 \pmod{p - 1}$. For $p = 2$ this says nothing, and $D_4$ shows both parities.
+
+  (c) The classes inside $N$ are the $|N \cap Z(G)|$ singletons of central elements, and the others, each of size at least $p$, which together have $|N| - |N \cap Z(G)|$ elements. So there are at most $(|N| - |N \cap Z(G)|)/p$ of the others, and
+
+  $$k_G(N) \le |N \cap Z(G)| + \frac{|N| - |N \cap Z(G)|}{p} ,$$
+
+  with equality exactly when every non-central class inside $N$ has size $p$. In $H_p$ this happens for every normal subgroup, since all non-central classes have size $p$; it happens in $D_4$ too, where they have size $2$.
+
+  (d) With $N = G$: the number of conjugacy classes $k(G)$ satisfies $k(G) \equiv 1 \pmod{p - 1}$ and $k(G) \le |Z(G)| + (|G| - |Z(G)|)/p$. These are the statements of [[grp.pgroups.class-number-congruence]]; the general case is the same count, made inside $N$.
+
+  *What else a reader might find.* Reading the same sum modulo $p$ instead gives the main theorem back: $|N| \equiv |N \cap Z(G)| \pmod p$. A lower bound comes from the largest class size: if every class of $G$ has size at most $p^m$, then $k_G(N) \ge |N \cap Z(G)| + (|N| - |N \cap Z(G)|)/p^m$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 788
+  last: 825
+solves: x.grp.pgroups.normal-meets-centre.17
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-normal-subgroups-from-classes]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.pgroups.class-number-congruence
+- grp.pgroups.class-sizes-powers-of-p
+- grp.pgroups.extraspecial-classes
+- tech.build-normal-subgroups-from-classes
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - With $N = G$, the bound of (c) is attained exactly when every non-central class has size $p$, which
+    is what [[grp.pgroups.extraspecial-classes]] shows for extraspecial groups; the congruence modulo
+    $p - 1$ for $N = G$ is [[grp.pgroups.class-number-congruence]].

@@ -1,0 +1,30 @@
+id: x.grp.free.finitely-generated-groups.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Step 5 is wrong. The exponent $k_{i+1} - k_i$ can be $0$, when two neighbouring factors in step 3 have the same index; then two powers of $x$ meet, and they may cancel.
+
+  *Witness.* With $U \supseteq \lbrace 1, 2 \rbrace$, step 3 allows $s = g_1 g_1^{-1} g_2$, with $k = (1, 1, 2)$ and $a = (1, -1, 1)$. The word of step 4 is $y\, x\, y^0\, x^{-1}\, y\, x\, y^{-2} = y x x^{-1} y x y^{-2}$, which is not reduced; its reduced word is $y^2 x y^{-2}$, which begins with two letters $y$, not $k_1 = 1$. Step 6 is true, but this expression does not show it.
+
+  *Repair.* In step 3 choose, for the given $s$, an expression with $t$ as small as possible. Then every $a_i \ne 0$, or that factor could be dropped. And $k_i \ne k_{i+1}$ for every $i$: otherwise $g_{k_i}^{a_i} g_{k_i}^{a_{i+1}} = g_{k_i}^{a_i + a_{i+1}}$ would replace two factors by one, or by none if $a_i + a_{i+1} = 0$, giving a shorter expression. Now the word of step 4 is a sequence of non-empty blocks $y^{k_1}, x^{a_1}, y^{k_2 - k_1}, x^{a_2}, \dots, x^{a_t}, y^{-k_t}$, alternating between powers of $y$ and powers of $x$, every exponent non-zero. Inside a block all letters are equal, and at a junction a letter $y^{\pm 1}$ meets a letter $x^{\pm 1}$. So no letter stands next to its inverse, and the word is reduced. Steps 6 and 7 then follow: by uniqueness of reduced words, the reduced word of $s$ begins with exactly $k_1 \in U$ letters $y$, while that of $g_m$ begins with exactly $m \notin U$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 776
+  last: 801
+solves: x.grp.free.finitely-generated-groups.12
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]].'
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.eg-conjugates-of-x-by-positive-powers-of-y
+- grp.free.free-product-normal-form
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]].'
+  related_uses:
+  - '[[grp.free.eg-conjugates-of-x-by-positive-powers-of-y]] proves the same claim with a homomorphism
+    and no normal form. Reading off the reduced form of a product of conjugates is how [[grp.free.conjugates-free-of-infinite-rank]]
+    is proved; choosing a shortest expression is how the normal form of a free product is reached ([[grp.free.free-product-normal-form]]).'

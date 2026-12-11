@@ -1,0 +1,41 @@
+id: grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A for $S_n$: the derived series stops at $A_n$.**
+
+  *Idea.* Compute the derived series. For $n \ge 5$ it reaches $A_n$ in one step and then stays there.
+
+  *Proof.* Let $n \ge 5$. By [[grp.solvable.an-perfect]], $S_n^{(1)} = A_n$ and $A_n' = A_n$, so by induction $S_n^{(k)} = A_n$ for every $k \ge 1$. $A_n$ is not trivial (it has order $n!/2 \ge 60$), so no term of the derived series of $S_n$ is trivial and $S_n$ is not solvable, by definition (a). The derived series of $A_n$ is constant at $A_n$, so $A_n$ is not solvable either.
+
+  For $n \le 4$: $S_1$ is trivial, of derived length $0$. $S_2$ has order $2$, abelian and non-trivial, of derived length $1$. $S_3' = A_3$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]), which has order $3$ and is abelian, so the derived series is $S_3 > A_3 > 1$ and the derived length is $2$. The derived series of $S_4$ is $S_4 > A_4 > V_4 > 1$ ([[grp.solvable.eg-derived-series-of-s4]]), of length $3$. Subgroups of solvable groups are solvable (part 1 of [[grp.solvable.closure-properties]]). $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 303
+  last: 314
+cited_uses:
+- atom: grp.solvable.an-perfect
+  citation: '[[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]],
+    [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]],
+    [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.eg-derived-series-of-s4
+  citation: '[[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]],
+    [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  citation: '[[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]],
+    [[grp.solvable.closure-properties]].'
+legacy_target: grp.solvable.sn-not-solvable
+references:
+- grp.solvable.an-perfect
+- grp.solvable.closure-properties
+- grp.solvable.eg-derived-series-of-s4
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+annotations:
+  uses_note:
+  - '[[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]],
+    [[grp.solvable.closure-properties]].'
+  packaging:
+  - Direct computation; induction on $k$.

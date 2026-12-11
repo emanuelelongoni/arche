@@ -1,0 +1,35 @@
+id: x.grp.series.chief-series.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) **False.** $G = A_4$, $N = V_4$: the chief series $A_4 > V_4 > 1$ gives $V_4 > 1$, which is not a chief series of $V_4$, since $\langle a \rangle$ is a normal subgroup of $V_4$ strictly between. The terms below $N$ are normal in $G$ and so in $N$, and form a normal series of $N$ without repeated terms; but $N$ has more normal subgroups than those that are normal in $G$.
+
+  (b) **True.** Part 3 of [[grp.series.chief-series-exists]].
+
+  (c) **True.** In an abelian group every subgroup is normal, so the subnormal series and the normal series are the same series, and a refinement of one that is a subnormal series is a normal series. So "no proper refinement that is a subnormal series" and "no proper refinement that is a normal series" are the same condition; the first describes the composition series among the series without repeated terms ([[grp.series.composition-iff-unrefinable]]), the second the chief series.
+
+  (d) **False.** $D_4$: every chief factor has order $2$, and $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$ is a composition series that is not a normal series.
+
+  (e) **False.** $G = V_4$: the chief factors $\langle a \rangle / 1$ and $V_4 / \langle b \rangle$ both have order $2$ and $G$ acts as the identity on both, so the only isomorphism between them is a $G$-isomorphism. A chief factor is a pair of subgroups; $G$-isomorphism compares the groups with their actions, not the positions.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 681
+  last: 708
+solves: x.grp.series.chief-series.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the witnesses are $A_4$, $D_4$ and $V_4$.'
+references:
+- grp.series.chief-series-exists
+- grp.series.composition-iff-unrefinable
+- grp.series.false-every-composition-series-is-a-chief-series
+- grp.series.false-subgroups-inherit-composition-series
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the witnesses are $A_4$, $D_4$ and $V_4$.'
+  related_uses:
+  - '[[grp.series.false-every-composition-series-is-a-chief-series]]; [[grp.series.false-subgroups-inherit-composition-series]];
+    [[grp.zoo.counterexamples]].'

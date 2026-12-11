@@ -1,0 +1,33 @@
+id: x.grp.sylow.order-60-and-168.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) If $n_5 > 1$ the group is simple by [[grp.sylow.order-60-several-sylow-5]]. So a group of order $60$ that is not simple has $n_5 = 1$, and its Sylow $5$-subgroup is normal.
+
+  (b) $A_5$ has six subgroups of order $5$ ([[grp.sylow.eg-a5]]), so none of them is normal.
+
+  (c) A normal subgroup of order $3$ is neither $\lbrace e \rbrace$ nor the group, so the group is not simple, and (a) applies.
+
+  (d) In $D_{30}$ the reflections have order $2$, so every element of order $5$ is a rotation; the rotations form a cyclic group of order $30$, which has exactly one subgroup of order $5$ ([[grp.foundations.subgroups-of-cyclic]]). So $D_{30}$ has exactly one subgroup of order $5$; but it is not abelian, since a reflection $s$ and the rotation $r$ by $1/30$ of a turn satisfy $srs^{-1} = r^{-1} \ne r$. $A_4 \times C_5$ is another witness.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 410
+  last: 439
+solves: x.grp.sylow.order-60-and-168.02
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.eg-a5
+- grp.sylow.eg-sylow-numbers-of-orders-12-and-30
+- grp.sylow.false-order-60-means-a5
+- grp.sylow.order-60-several-sylow-5
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (c) apply the theorem and its contrapositive; (b) and (d) are
+    settled by witnesses already computed.
+  related_uses:
+  - The contrapositive form is how [[grp.sylow.false-order-60-means-a5]] is answered; witnesses of the
+    kind in (d) appear in [[grp.sylow.eg-sylow-numbers-of-orders-12-and-30]].

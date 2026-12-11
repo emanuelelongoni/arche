@@ -1,0 +1,50 @@
+id: grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup.proof-count-subgroups-of-order-p-on-the-list
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the lemma: go through the list.**
+
+  *Idea.* The groups with a cyclic subgroup of index $p$ are known, and for each the number of subgroups of order $p$ is known.
+
+  If $G$ is abelian, it is cyclic by [[grp.pgroups.abelian-unique-subgroup-of-order-p]] ($n \ge 1$, since $G$ has a subgroup of order $p$).
+
+  Let $G$ be non-abelian. By [[grp.pgroups.cyclic-maximal-subgroup]], $n \ge 3$ and $G$ is isomorphic to one of: $M_{p^n}$, if $p$ is odd; $D_4$ or $Q_8$, if $p = 2$ and $n = 3$; $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$ or $M_{2^n}$, if $p = 2$ and $n \ge 4$.
+
+  - In $M_{p^n}$, for any $p$, the elements with $g^p = e$ form a subgroup isomorphic to $C_p \times C_p$ ([[grp.pgroups.modular-group-properties]], part 3), which has $p + 1$ subgroups of order $p$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]).
+  - The dihedral group of order $2^n$, $n \ge 3$, has $2^{n-1} + 1 \ge 5$ involutions, and the semidihedral group of order $2^n$, $n \ge 4$, has $2^{n-2} + 1 \ge 5$ ([[grp.pgroups.two-groups-of-maximal-class-data]]).
+
+  Each of these has more than one subgroup of order $p$. The only groups left are $Q_8$ and $Q_{2^n}$ with $n \ge 4$, and these occur only for $p = 2$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 290
+  last: 306
+cited_uses:
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]],
+    [[grp.pgroups.modular-group-properties]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]],
+    [[grp.pgroups.modular-group-properties]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
+- atom: grp.pgroups.modular-group-properties
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]],
+    [[grp.pgroups.modular-group-properties]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]],
+    [[grp.pgroups.modular-group-properties]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]],
+    [[grp.pgroups.modular-group-properties]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
+legacy_target: grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+references:
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.modular-group-properties
+- grp.pgroups.subgroups-of-order-p-squared-group
+- grp.pgroups.two-groups-of-maximal-class-data
+annotations:
+  uses_note:
+  - '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]], [[grp.pgroups.modular-group-properties]],
+    [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
+  packaging:
+  - 'Direct: inspection of a list.'

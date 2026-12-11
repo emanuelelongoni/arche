@@ -1,0 +1,45 @@
+id: grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on $O_2$: follow $e_1$ and $e_2$.**
+
+  *Idea.* An element of $O_2$ is pinned down by where it sends $e_1$ and $e_2$. Those images are perpendicular unit vectors, and there are only two kinds of such pairs, the columns of a rotation and the columns of a reflection.
+
+  *Part 2 first.* A $2 \times 2$ matrix $A$ whose columns are perpendicular unit vectors satisfies $A^{\mathsf{T}} A = I$, since the entries of $A^{\mathsf{T}} A$ are the dot products of the columns. Such an $A$ preserves distance: $|Ax - Ay|^2 = (x - y)^{\mathsf{T}} A^{\mathsf{T}} A (x - y) = |x - y|^2$. It fixes $0$ because it is linear. The columns of $\mathrm{Rot}(\theta)$ are $(\cos\theta, \sin\theta)$ and $(-\sin\theta, \cos\theta)$, and those of $\mathrm{Ref}(\varphi)$ are $(\cos 2\varphi, \sin 2\varphi)$ and $(\sin 2\varphi, -\cos 2\varphi)$; in both cases each has length $1$, by $\cos^2 + \sin^2 = 1$, and their dot product is $0$. This proves part 2.
+
+  *Two perpendicular unit vectors.* Let $u_1 = (\cos\theta, \sin\theta)$ and $u_2 = (-\sin\theta, \cos\theta)$. These are perpendicular unit vectors, so they form a basis of $\mathbb{R}^2$. If $w = \alpha u_1 + \beta u_2$ is a unit vector perpendicular to $u_1$, then $0 = w \cdot u_1 = \alpha$ and $1 = |w|^2 = \beta^2$. So the unit vectors perpendicular to $u_1$ are exactly $u_2$ and $-u_2 = (\sin\theta, -\cos\theta)$.
+
+  *Part 1.* Let $s$ be an isometry with $s(0) = 0$. By [[grp.linear.right-angle-by-distance]], $s(e_1)$ and $s(e_2)$ are perpendicular unit vectors. Write $s(e_1) = (\cos\theta, \sin\theta)$ for some $\theta$. Then $s(e_2)$ is $u_2$ or $-u_2$.
+
+  - If $s(e_2) = u_2$, then $s$ and $\mathrm{Rot}(\theta)$ agree at $0$, $e_1$ and $e_2$, since the columns of $\mathrm{Rot}(\theta)$ are $u_1$ and $u_2$. Both are isometries, by part 2 for $\mathrm{Rot}(\theta)$. By [[grp.linear.isometry-determined-by-three-points]], $s = \mathrm{Rot}(\theta)$.
+  - If $s(e_2) = -u_2 = (\sin\theta, -\cos\theta)$, then $s$ and $\mathrm{Ref}(\theta/2)$ agree at $0$, $e_1$ and $e_2$, since the columns of $\mathrm{Ref}(\theta/2)$ are $(\cos\theta, \sin\theta)$ and $(\sin\theta, -\cos\theta)$. By the same theorem, $s = \mathrm{Ref}(\theta/2)$.
+
+  *Part 3.* $\mathrm{Rot}(\theta) = \mathrm{Rot}(\theta')$ exactly when the first columns agree (the second column is determined by the first), that is when $\cos\theta = \cos\theta'$ and $\sin\theta = \sin\theta'$, that is when $\theta - \theta'$ is a multiple of $2\pi$. Likewise $\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi')$ exactly when $2\varphi - 2\varphi'$ is a multiple of $2\pi$. The determinants are $\cos^2\theta + \sin^2\theta = 1$ and $-\cos^2 2\varphi - \sin^2 2\varphi = -1$, so no rotation equals a reflection.
+
+  *Part 4.* Each $\mathrm{Rot}(\theta)$ and $\mathrm{Ref}(\varphi)$ is a matrix with perpendicular unit columns, so $A^{\mathsf{T}} A = I$ and $A$ is invertible with inverse $A^{\mathsf{T}}$. The transpose of $\mathrm{Rot}(\theta)$ is $\mathrm{Rot}(-\theta)$, since $\cos$ is even and $\sin$ is odd, and $\mathrm{Ref}(\varphi)$ is its own transpose. Both inverses lie in $O_2$ by part 2. $\blacksquare$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 210
+  last: 230
+cited_uses:
+- atom: grp.linear.isometry-determined-by-three-points
+  citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]];
+    from linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
+    A = I$ is invertible.'
+- atom: grp.linear.right-angle-by-distance
+  citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]];
+    from linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
+    A = I$ is invertible.'
+legacy_target: grp.linear.o2-rotations-and-reflections
+references:
+- grp.linear.isometry-determined-by-three-points
+- grp.linear.right-angle-by-distance
+annotations:
+  uses_note:
+  - '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]]; from
+    linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
+    A = I$ is invertible.'
+  packaging:
+  - Direct, with a split into two cases by the sign of $s(e_2)$ relative to $u_2$.

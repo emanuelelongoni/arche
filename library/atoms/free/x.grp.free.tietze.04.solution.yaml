@@ -1,0 +1,44 @@
+id: x.grp.free.tietze.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $G$ be the group presented, with relators $aba(bab)^{-1}$ and $a^2$.
+
+  *$b^2$ is a consequence.* From $aba = bab$, $(ab)a = b(ab)$, so $b = (ab)\,a\,(ab)^{-1}$ and $b^2 = (ab)\,a^2\,(ab)^{-1} = e$.
+
+  *$(ab)^3$ is a consequence.* $(ab)^3 = (aba)(bab) = (aba)(aba) = ab\,a^2\,ba = a\,b^2\,a = a^2 = e$.
+
+  So two moves (T1) add $b^2$ and $(ab)^3$.
+
+  *The braid relator is now redundant.* From $a^2 = b^2 = (ab)^3 = e$: $(aba)(bab) = e$, so $aba = (bab)^{-1} = b^{-1}a^{-1}b^{-1} = bab$. So $aba(bab)^{-1}$ is a consequence of the other three relators, and (T2) removes it.
+
+  Hence $G = \langle a, b \mid a^2,\ b^2,\ (ab)^3 \rangle$, which has order $6$ by statement 2 of [[grp.free.dihedral-presentation]] with $n = 3$. In $S_3$ the transpositions $(1\,2)$ and $(2\,3)$ satisfy the three relators, their product $(1\,2)(2\,3) = (1\,2\,3)$ having order $3$, and they generate $S_3$. By [[grp.free.presentation-recognition]], statement 1, $G \cong S_3$ by $\bar a \mapsto (1\,2)$, $\bar b \mapsto (2\,3)$. $\blacksquare$
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 683
+  last: 706
+solves: x.grp.free.tietze.04
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.change-the-presentation]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.change-the-presentation]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.free.dihedral-presentation
+- grp.free.false-braid-relations-present-sn
+- grp.free.presentation-recognition
+- grp.free.symmetric-group-presentation
+- grp.free.trefoil-two-presentations
+- tech.change-the-presentation
+- tech.compare-sizes-to-force-equality
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.free.false-braid-relations-present-sn]], which shows that the relator $a^2$ cannot be left
+    out; [[grp.free.symmetric-group-presentation]] for $n = 3$; statement 3 of [[grp.free.trefoil-two-presentations]],
+    which is the quotient map from $B$ to this group.'

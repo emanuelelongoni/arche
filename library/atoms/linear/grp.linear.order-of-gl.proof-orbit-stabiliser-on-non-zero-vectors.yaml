@@ -1,0 +1,45 @@
+id: grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the order of $GL_n(\mathbb{F}_q)$: the orbit of $e_1$ and its stabiliser.**
+
+  *Idea.* $GL_n(\mathbb{F}_q)$ moves $e_1$ to every non-zero vector, and the matrices fixing $e_1$ are built from an arbitrary row and a matrix in $GL_{n-1}(\mathbb{F}_q)$. Induct on $n$.
+
+  We prove the second form, $|GL_n(\mathbb{F}_q)| = q^{n(n-1)/2} \prod_{i=1}^n (q^i - 1)$, by induction on $n$; Proof A shows that it equals the first. For $n = 1$, $GL_1(\mathbb{F}_q) = \mathbb{F}_q^\ast$ has $q - 1$ elements, as the formula says.
+
+  Let $n \ge 2$ and let $G = GL_n(\mathbb{F}_q)$ act on the set $X$ of non-zero vectors of $\mathbb{F}_q^n$ by $g \cdot v = gv$; an invertible matrix sends non-zero vectors to non-zero vectors, so this is an action. A single non-zero vector is a linearly independent $1$-tuple, so by statement 2 of [[grp.linear.regular-action-on-bases]] the orbit of $e_1$ is all of $X$, which has $q^n - 1$ elements.
+
+  The stabiliser of $e_1$ consists of the $g \in G$ with $g e_1 = e_1$, that is, whose first column is $e_1$. Such a matrix has the block form
+
+  $$g = \begin{pmatrix} 1 & b \\ 0 & A \end{pmatrix},$$
+
+  where $b$ is a row of length $n - 1$, $0$ is a column of $n - 1$ zeros and $A$ is an $(n-1) \times (n-1)$ matrix. Expanding the determinant along the first column gives $\det g = \det A$, so $g$ is invertible exactly when $A \in GL_{n-1}(\mathbb{F}_q)$. The row $b$ is arbitrary: $q^{n-1}$ choices. So $|G_{e_1}| = q^{n-1} \, |GL_{n-1}(\mathbb{F}_q)|$.
+
+  By [[grp.actions.orbit-stabiliser-finite-count]] and the induction hypothesis,
+
+  $$|GL_n(\mathbb{F}_q)| = (q^n - 1) \cdot q^{n-1} \cdot q^{(n-1)(n-2)/2} \prod_{i=1}^{n-1} (q^i - 1) = q^{n(n-1)/2} \prod_{i=1}^{n} (q^i - 1),$$
+
+  because $(n - 1) + (n-1)(n-2)/2 = (n-1)n/2$. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 215
+  last: 240
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.regular-action-on-bases]] (statement
+    2, for $k = 1$ only), and the expansion of a determinant along a column.'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.linear.regular-action-on-bases]] (statement 2, for
+    $k = 1$ only), and the expansion of a determinant along a column.'
+legacy_target: grp.linear.order-of-gl
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.regular-action-on-bases]] (statement
+    2, for $k = 1$ only), and the expansion of a determinant along a column.'
+  packaging:
+  - Induction on $n$.

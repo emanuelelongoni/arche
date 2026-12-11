@@ -1,0 +1,15 @@
+id: grp.abelian.false-every-subgroup-is-a-summand.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $2\mathbb{Z} \le \mathbb{Z}$: a complement would be a subgroup $C$ with $C \cap 2\mathbb{Z} = 0$, and a non-zero subgroup $c\mathbb{Z}$ contains $2c \ne 0$; so $C = 0$, and $2\mathbb{Z} + 0 \ne \mathbb{Z}$. Finite: $\lbrace 0, 2 \rbrace \le \mathbb{Z}/4$, since every non-zero subgroup of $\mathbb{Z}/4$ contains $2$. Inside a divisible group: $L_1 \le \mathbb{Z}(p^\infty)$, by part 3 of [[grp.abelian.subgroups-of-prufer]].
+
+  *Where the argument fails.* In Proof A, the maximal subgroup $M$ with $M \cap D = 0$ still exists; Step 3 divides an element $d \in D$ by $p$ inside $D$, and for $D = 2\mathbb{Z}$, $p = 2$, $d = 2$ that is not possible. In Proof B, the identity map of $D$ need not extend to $G$, by the previous false statement.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 661
+  last: 669
+refutes: grp.abelian.false-every-subgroup-is-a-summand
+references:
+- grp.abelian.subgroups-of-prufer

@@ -1,0 +1,61 @@
+id: grp.classification.cyclic-orders.proof-minimal-counterexample
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on cyclic orders: a minimal counterexample.**
+
+  *Idea.* A smallest group that satisfies the condition and is not cyclic has all its proper subgroups and quotients cyclic. A normal subgroup would split it as a direct product of cyclic groups of coprime orders, so it has none; then its maximal subgroups are self-normalising and meet only in $e$, and their conjugates need more elements than the group has.
+
+  *2 and 3 are equivalent.* Write $\varphi(n) = \prod_p p^{a_p - 1}(p - 1)$. If $p^2 \mid n$ for a prime $p$, then $p \mid p^{a_p - 1}$ divides $\varphi(n)$, and $p$ is a common factor. If $p \mid q - 1$ with primes $p, q \mid n$, then $p$ divides $\varphi(n)$ and $n$. Conversely, if a prime $r$ divides $n$ and $\varphi(n)$, then $r$ divides some factor $p^{a_p - 1}$, which forces $r = p$ and $p^2 \mid n$, or some factor $p - 1$ with $p \mid n$.
+
+  *1 implies 2.* This is [[x.grp.classification.orders-16-to-31-and-counting.13]]: whenever $\gcd(n, \varphi(n)) > 1$, its solution builds a group of order $n$ that is not cyclic.
+
+  *2 implies 1.* Suppose not, and let $G$ be a group of least order $n$ with $\gcd(n, \varphi(n)) = 1$ that is not cyclic. Then $n > 1$, and $n$ is squarefree by the equivalence of 2 and 3.
+
+  *Step 1: the condition passes to divisors.* Let $d \mid n$. As $n$ is squarefree, $\varphi(d) = \prod_{p \mid d} (p - 1)$ divides $\prod_{p \mid n}(p - 1) = \varphi(n)$, so a common factor of $d$ and $\varphi(d)$ is a common factor of $n$ and $\varphi(n)$, and $\gcd(d, \varphi(d)) = 1$. A proper subgroup of $G$ has order a proper divisor of $n$ ([[grp.cosets.lagrange]]), and so does a quotient $G/K$ with $K \ne \lbrace e \rbrace$. By the minimality of $n$, every proper subgroup of $G$ and every such quotient is cyclic.
+
+  *Step 2: no normal subgroup other than $\lbrace e \rbrace$ and $G$.* Suppose $K \trianglelefteq G$ with $1 < |K| = m < n$, and let $k = n/m$. Then $\gcd(m, k) = 1$, as $n$ is squarefree. $K$ and $G/K$ are cyclic by Step 1; let $gK$ generate $G/K$. The order of $gK$ is $k$, so $k$ divides the order $|g|$, and $j = |g|/k$ is coprime to $k$ because $|g|$ divides the squarefree $n$. So $h = g^j$ has order $k$, and $hK = (gK)^j$ still generates $G/K$. Let $H = \langle h \rangle$. Then $|H \cap K|$ divides $\gcd(k, m) = 1$, so $|HK| = km = n$ and $G = HK$ ([[grp.cosets.product-formula]]). Conjugation by elements of $H$ maps $K$ to itself and gives a homomorphism from $H$ to $\mathrm{Aut}(K)$, a group of order $\varphi(m)$ ([[grp.homs.aut-of-cyclic]]). Its image has order dividing $k$ and $\varphi(m)$. Both divide numbers with no common factor, $k \mid n$ and $\varphi(m) \mid \varphi(n)$ (Step 1), so the image is trivial and $h$ commutes with every element of $K$. A generator $x$ of $K$ and $h$ commute and have coprime orders $m$ and $k$, so $xh$ has order $mk = n$ ([[grp.foundations.commuting-coprime-orders]]) and $G$ is cyclic, a contradiction.
+
+  *Step 3: $G$ is not abelian, and $Z(G) = \lbrace e \rbrace$.* Take $g \ne e$. As $G$ is not cyclic, $\langle g \rangle \ne G$. If $G$ were abelian, $\langle g \rangle$ would be a normal subgroup other than $\lbrace e \rbrace$ and $G$, against Step 2. So $Z(G) \ne G$; the centre is normal, so $Z(G) = \lbrace e \rbrace$ by Step 2.
+
+  *Step 4: two different maximal subgroups meet in $e$.* A maximal subgroup is a proper subgroup contained in no larger proper subgroup. Let $M_1 \ne M_2$ be maximal and $x \in M_1 \cap M_2$. Both are cyclic by Step 1, hence abelian, so the centraliser $C_G(x)$ contains $M_1$ and $M_2$. It is a subgroup containing $M_1$ and the element of $M_2$ outside $M_1$ (one exists, as $M_2 \not\le M_1$ by maximality of $M_2$), so it is larger than $M_1$, hence equal to $G$. So $x \in Z(G) = \lbrace e \rbrace$.
+
+  *Step 5: count.* Every $g \ne e$ lies in a maximal subgroup: $\langle g \rangle$ is proper, and a proper subgroup of largest order containing it is maximal. A maximal subgroup $M$ is not $\lbrace e \rbrace$ (any $g \ne e$ generates a proper subgroup larger than it), so it is not normal, by Step 2. Its normaliser $N_G(M)$ contains $M$ and is not $G$, so it is $M$. So $M$ has $[G : M]$ conjugates ([[grp.actions.orbit-stabiliser-index]], for the action by conjugation on subgroups), each maximal, distinct, and meeting the others in $e$ by Step 4. With $|M| = a \ge 2$, their union holds $\frac{n}{a}(a - 1) = n - \frac{n}{a} \ge \frac{n}{2}$ elements other than $e$. That is fewer than $n - 1$, as $\frac{n}{a} \ge 2$, so some $g \ne e$ lies in no conjugate of $M$. Let $M'$ be a maximal subgroup containing $g$; it is not a conjugate of $M$. The conjugates of $M'$ hold at least $\frac{n}{2}$ further elements other than $e$, none of them in a conjugate of $M$ by Step 4. So $G$ has at least $\frac{n}{2} + \frac{n}{2} = n$ elements other than $e$, which is impossible. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 290
+  last: 313
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser-index]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+- atom: x.grp.classification.orders-16-to-31-and-counting.13
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+legacy_target: grp.classification.cyclic-orders
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- x.grp.classification.orders-16-to-31-and-counting.13
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.orbit-stabiliser-index]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
+  packaging:
+  - Minimal counterexample, ending in a contradiction by counting.

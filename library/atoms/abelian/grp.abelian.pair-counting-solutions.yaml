@@ -1,0 +1,37 @@
+id: grp.abelian.pair-counting-solutions
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two pairs of groups that the first invariants do not separate.**
+
+  *Case 1.* Let $A = C_4 \times C_4 = \langle a \rangle \times \langle b \rangle$ with $|a| = |b| = 4$, and $B = C_4 \times C_2 \times C_2 = \langle c \rangle \times \langle d \rangle \times \langle f \rangle$ with $|c| = 4$ and $|d| = |f| = 2$. Both have order $16$. In both the fourth power of every element is $e$, and $a$ and $c$ have order $4$, so both have exponent $4$. Count the solutions of $x^2 = e$. An element of $A$ is $a^i b^j$ with $i, j$ taken modulo $4$, and $(a^i b^j)^2 = a^{2i} b^{2j}$, which is $e$ exactly when $4$ divides $2i$ and $2j$, that is when $i$ and $j$ are even: $2 \times 2 = 4$ solutions. In $B$, $(c^i d^j f^l)^2 = c^{2i}$, which is $e$ exactly when $i$ is even, whatever $j$ and $l$ are: $2 \times 2 \times 2 = 8$ solutions. An isomorphism carries solutions of $x^2 = e$ to solutions, so $A$ and $B$ are not isomorphic.
+
+  *Case 2.* Let $C = C_8 \times C_2 \times C_2$ and $D = C_4 \times C_4 \times C_2$, both of order $32$. In a cyclic factor of order $8$, $4$ or $2$, exactly $2$ elements satisfy $x^2 = e$, so both $C$ and $D$ have $2 \times 2 \times 2 = 8$ solutions of $x^2 = e$. For $x^4 = e$: a cyclic group of order $8$ has $4$ solutions, one of order $4$ has $4$, one of order $2$ has $2$. So $C$ has $4 \times 2 \times 2 = 16$ solutions and $D$ has $4 \times 4 \times 2 = 32$.
+
+  The number of solutions of $x^{2^k} = e$ for $k = 0, 1, 2, 3, 4$, found coordinate by coordinate in the same way:
+
+  | Group | Orders of the factors | $k = 0$ | $k = 1$ | $k = 2$ | $k = 3$ | $k = 4$ |
+  |---|---|---|---|---|---|---|
+  | $A$ | $4, 4$ | $1$ | $4$ | $16$ | $16$ | $16$ |
+  | $B$ | $4, 2, 2$ | $1$ | $8$ | $16$ | $16$ | $16$ |
+  | $C$ | $8, 2, 2$ | $1$ | $8$ | $16$ | $32$ | $32$ |
+  | $D$ | $4, 4, 2$ | $1$ | $8$ | $32$ | $32$ | $32$ |
+
+  **Prompt.** In each row, divide each count by the count to its left. Each quotient is a power of $2$; how can the orders of the factors be read off these quotients? Could two different lists of orders give the same counts for every $k$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In a cyclic group of order $2^f$, the equation $x^{2^k} = e$ has $2^{\min(k, f)}$ solutions, and a product is counted coordinate by coordinate, so for a product of cyclic factors of orders $2^{f_1}, \dots, 2^{f_s}$ the count is $2$ to the power $\sum_i \min(k, f_i)$. Passing from $k - 1$ to $k$, a factor with $f_i \ge k$ adds one to the exponent and a factor with $f_i \le k - 1$ adds nothing. So the quotient is $2^{c_k}$, where $c_k$ is the number of factors of order at least $2^k$. The numbers $c_1 \ge c_2 \ge \cdots$ never rise as $k$ grows, so once one of them is $0$ all later ones are $0$.
+
+  Row $A$: quotients $4, 4, 1, 1$, so $c_1 = 2$, $c_2 = 2$, $c_3 = c_4 = 0$: two factors, both of order $4$. Row $B$: $8, 2, 1, 1$, so three factors, one of order at least $4$, none of order $8$: orders $4, 2, 2$. Row $C$: $8, 2, 2, 1$: three factors, one of order at least $4$, that one of order at least $8$, and none of order $16$ since $c_4 = 0$: orders $8, 2, 2$. Row $D$: $8, 4, 1, 1$: orders $4, 4, 2$. In every row the last quotient is $1$, so every later one is $1$ too, and the table holds all the information in the whole sequence of counts.
+
+  So the sequence of counts for all $k \ge 0$ determines the list of orders: the list has $c_k - c_{k+1}$ entries equal to $2^k$. Two different lists therefore give different sequences. A table cut off too early can hide the difference: $C_8 \times C_2 \times C_2$ and $C_{16} \times C_2 \times C_2$ both have the counts $1, 8, 16, 32$ for $k \le 3$, and differ only at $k = 4$, with $32$ against $64$. Since the counts are defined from the group alone, without any decomposition, two decompositions of one group cannot have different lists, and two groups with different lists cannot be isomorphic. Those are the uniqueness theorem and the isomorphism test below.
+
+  </details>
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 91
+  last: 119
+references: []

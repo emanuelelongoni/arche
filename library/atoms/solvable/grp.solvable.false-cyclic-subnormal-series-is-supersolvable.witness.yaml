@@ -1,0 +1,16 @@
+id: grp.solvable.false-cyclic-subnormal-series-is-supersolvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $A_4 > V_4 > \langle (1\,2)(3\,4) \rangle > 1$. Each term is normal in the one before ($V_4$ in $A_4$; the subgroup of order $2$ in the abelian group $V_4$), and the factors have orders $3, 2, 2$, so they are cyclic. But $A_4$ is not supersolvable. In fact every finite solvable group has such a series, a composition series with factors of prime order (formulation (c) of [[grp.solvable.solvable-group]]), so the statement would make "solvable" and "supersolvable" the same for finite groups. Order $12$ is least, as for the previous false statement.
+
+  *Where the argument fails.* Every theorem of this lesson uses normality in $G$. Proof A of [[grp.solvable.supersolvable-chief-factors]] intersects the terms with a normal subgroup $H$ and multiplies by $K$, and needs the results to be normal in $G$ so that minimality of $H/K$ can be applied. With $\langle (1\,2)(3\,4) \rangle$, which is not normal in $A_4$, nothing can be compared with the chief factor $V_4$.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 489
+  last: 497
+refutes: grp.solvable.false-cyclic-subnormal-series-is-supersolvable
+references:
+- grp.solvable.solvable-group
+- grp.solvable.supersolvable-chief-factors

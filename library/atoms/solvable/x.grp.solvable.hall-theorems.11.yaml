@@ -1,0 +1,24 @@
+id: x.grp.solvable.hall-theorems.11
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 11.** Find the wrong step in this proof, and give the smallest example you can that shows the step is wrong.
+
+  *Claim.* In a finite solvable group $G$, any two Hall $\pi$-subgroups are conjugate.
+
+  *Proof.* Induct on $|G|$; the case $|G| = 1$ is clear. Let $M$ be a minimal normal subgroup of $G$, an elementary abelian $p$-group, and let $H$, $K$ be Hall $\pi$-subgroups of $G$.
+
+  1. If $p \in \pi$, then $M \le H$ and $M \le K$; $H/M$ and $K/M$ are Hall $\pi$-subgroups of $G/M$, conjugate by induction, so $H$ and $K$ are conjugate.
+  2. If $p \notin \pi$, then $H \cap M = K \cap M = 1$, and $HM/M$ and $KM/M$ are Hall $\pi$-subgroups of $G/M$.
+  3. By induction there is $g \in G$ with $g(HM)g^{-1} = KM$, that is, $(gHg^{-1})M = KM$.
+  4. The subgroups $gHg^{-1}$ and $K$ meet $M$ only in $e$ and have the same product with $M$; so $gHg^{-1} = K$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 712
+  last: 738
+task:
+  level: 3
+  marking: rule
+  form: find-flaw
+references: []

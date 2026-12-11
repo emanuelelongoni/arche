@@ -1,0 +1,83 @@
+id: x.grp.linear.psl-simple.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  $G$ is $2$-transitive on the $8$ points of $P^1(\mathbb{F}_7)$, it acts faithfully, and an element other than the identity fixes at most two points ([[grp.linear.psl2-two-transitive]], [[grp.linear.fixed-points-of-mobius-maps]]).
+
+  (a) *One fixed point.* The stabiliser of $\infty$ in $G$ consists of the maps $z \mapsto az + b$ with $a \in \lbrace 1, 2, 4 \rbrace$, $b \in \mathbb{F}_7$. For $a \ne 1$ the map also fixes $z = b/(1 - a)$. For $a = 1$, $b \ne 0$ it fixes no $z \in \mathbb{F}_7$ and has order $7$. So exactly $6$ elements fix $\infty$ and no other point, and by transitivity there are $8 \cdot 6 = 48$ elements with exactly one fixed point, all of order $7$. Conversely an element of order $7$ permutes the $8$ points in cycles of length $1$ or $7$, so it has one cycle of length $7$ and exactly one fixed point.
+
+  *Two fixed points.* The elements of $G$ fixing $\infty$ and $0$ are $z \mapsto az$, $a \in \lbrace 1, 2, 4 \rbrace$; the two with $a \ne 1$ have order $3$, since $2^3 = 4^3 = 1$ in $\mathbb{F}_7$. By $2$-transitivity each of the $\binom{8}{2} = 28$ pairs of points is fixed pointwise by exactly two elements other than the identity, and these are conjugates of $z \mapsto 2z$ and $z \mapsto 4z$. An element with exactly two fixed points is counted for exactly one pair. So there are $56$ such elements, all of order $3$. Conversely an element of order $3$ has cycles of length $1$ or $3$ on $8$ points, so the number of its fixed points is $2$, $5$ or $8$; being neither the identity nor allowed more than two, it is $2$.
+
+  *One class.* It remains to see that $y : z \mapsto 2z$ and $y^{-1} : z \mapsto 4z$ are conjugate. Let $k : z \mapsto -1/z$, which lies in $G$ (determinant $1$) and is its own inverse. Then $k y k^{-1}(z) = k(2 \cdot (-1/z)) = k(-2/z) = z/2 = 4z$, because $2^{-1} = 4$.
+
+  (b) If $7$ divides $|N|$, Cauchy's theorem gives $x \in N$ of order $7$. It has a single fixed point $p$; choose $g \in G$ with $g \cdot p = \infty$. Then $gxg^{-1} \in N$ fixes $\infty$ only, so it is $z \mapsto z + b$ with $b \ne 0$, and its powers are all six maps $z \mapsto z + b'$, $b' \ne 0$. Every element with exactly one fixed point is conjugate to one of these six, by the same choice of $g$. So $N$ contains all $48$. If $3$ divides $|N|$, $N$ contains an element of order $3$ and hence, being normal, its whole class, which by (a) is the set of all $56$ elements of order $3$.
+
+  (c) $|N|$ divides $168 = 2^3 \cdot 3 \cdot 7$.
+
+  - If $3$ and $7$ both divide $|N|$: by (b), $|N| \ge 1 + 48 + 56 = 105$. The only divisor of $168$ that is at least $105$ is $168$. So $N = G$.
+  - If $3$ divides $|N|$ and $7$ does not: $|N|$ divides $24$, but $|N| \ge 57$ by (b). Impossible.
+  - If $7$ divides $|N|$ and $3$ does not: $|N| \in \lbrace 7, 14, 28, 56 \rbrace$ and $|N| \ge 49$, so $|N| = 56$. By Sylow's theorem ([[grp.sylow.existence]]) $N$ has a subgroup $T$ of order $8$. The elements of $T$ have order dividing $8$, so none has order $7$; and $N$ has exactly $56 - 48 = 8$ elements that are not of order $7$. So $T$ is the set of those $8$ elements, and it is the only subgroup of order $8$ of $N$. Every automorphism of $N$ maps $T$ to a subgroup of order $8$, hence to $T$: so $T$ is characteristic in $N$, and normal in $G$ ([[grp.homs.characteristic-in-normal]]).
+  - If neither divides $|N|$ and $N \ne \lbrace 1 \rbrace$: $|N| \in \lbrace 2, 4, 8 \rbrace$. The action of $G$ is $2$-transitive, hence primitive, and faithful; so the normal subgroup $N \ne \lbrace 1 \rbrace$ is transitive on the $8$ points ([[grp.linear.normal-subgroups-of-primitive-groups]]), and $8$ divides $|N|$. So $|N| = 8$.
+
+  In the two cases that survive with $N \ne G$, $G$ has a normal subgroup of order $8$.
+
+  (d) Suppose $T \trianglelefteq G$ with $|T| = 8$. The element $y : z \mapsto 2z$ of order $3$ acts on the $7$ elements of $T \setminus \lbrace 1 \rbrace$ by conjugation. The orbits of $\langle y \rangle$ have size $1$ or $3$, and $7$ is not a multiple of $3$, so some $t \in T$, $t \ne 1$, has $yty^{-1} = t$. The order of $t$ is $2$, $4$ or $8$. By (a), an element with exactly one fixed point has order $7$ and one with exactly two has order $3$; so $t$ fixes no point. Since $t$ commutes with $y$, it maps the set $\lbrace 0, \infty \rbrace$ of fixed points of $y$ to itself, and so it exchanges $0$ and $\infty$. A Möbius map with matrix rows $(\alpha, \beta)$, $(\gamma, \delta)$ that sends $0$ to $\infty$ has $\delta = 0$, and if it sends $\infty$ to $0$ it has $\alpha = 0$; so $t(z) = \lambda/z$ with $\lambda = \beta/\gamma \ne 0$. But then
+
+  $$t(y(1)) = \frac{\lambda}{2} = 4\lambda, \qquad y(t(1)) = 2\lambda,$$
+
+  and $4\lambda \ne 2\lambda$ because $2\lambda \ne 0$. So $t$ does not commute with $y$: a contradiction.
+
+  By (c) and (d), a normal subgroup of $G$ is $\lbrace 1 \rbrace$ or $G$; and $G$ is not trivial. So $G$ is simple.
+
+  The $63$ elements without fixed points were never sorted into classes; what replaced that was the primitivity of the action, used once, in the last case of (c).
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 1048
+  last: 1095
+solves: x.grp.linear.psl-simple.17
+techniques:
+- atom: tech.catch-one-generator-and-conjugate
+  citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
+    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
+    on $7$ elements.'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
+    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
+    on $7$ elements.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
+    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
+    on $7$ elements.'
+- atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
+  citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
+    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
+    on $7$ elements.'
+references:
+- grp.homs.characteristic-in-normal
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.linear.psl2-two-transitive
+- grp.sylow.existence
+- grp.sylow.simple-168-first-facts
+- grp.zoo.psl2-f7-classes-and-simplicity
+- tech.catch-one-generator-and-conjugate
+- tech.count-fixed-points-mod-p
+- tech.pass-through-a-characteristic-subgroup
+- tech.use-orbits-of-a-normal-subgroup-as-blocks
+annotations:
+  technique_note:
+  - '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
+    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
+    on $7$ elements.'
+  related_uses:
+  - '[[grp.zoo.psl2-f7-classes-and-simplicity]] is the proof with all the classes; [[grp.sylow.simple-168-first-facts]]
+    counts elements in any simple group of order $168$ by Sylow''s theorems. A normal subgroup of order
+    $8$ does occur in other groups of order $168$ (for instance in the group of maps $x \mapsto a\sigma(x)
+    + b$ of $\mathbb{F}_8$, with $a \ne 0$ and $\sigma$ a power of the map $x \mapsto x^2$), which is
+    why (d) needs a computation in $G$.'

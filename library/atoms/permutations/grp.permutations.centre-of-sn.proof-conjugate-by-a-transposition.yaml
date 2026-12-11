@@ -1,0 +1,29 @@
+id: grp.permutations.centre-of-sn.proof-conjugate-by-a-transposition
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that $Z(S_n)$ is trivial for $n \ge 3$: move one arrow.**
+
+  *Idea.* An element other than $e$ has an arrow $a \mapsto b$ with $a \ne b$. Conjugating by a transposition that moves $b$ but not $a$ redirects that arrow, so the element is not central.
+
+  Let $n \ge 3$ and $\sigma \in S_n$ with $\sigma \ne e$. Choose a point $a$ with $b = \sigma(a) \ne a$. Since $n \ge 3$ there is a point $c$ different from $a$ and $b$. Let $\rho = (b\,c)$, which is its own inverse and fixes $a$. Then
+
+  $$\rho\sigma\rho^{-1}(a) = \rho(\sigma(\rho(a))) = \rho(\sigma(a)) = \rho(b) = c \ne b = \sigma(a).$$
+
+  So $\rho\sigma\rho^{-1} \ne \sigma$, that is, $\sigma$ does not commute with $\rho$, and $\sigma \notin Z(S_n)$. The identity is central in every group. So $Z(S_n) = \lbrace e \rbrace$. For $n \le 2$ the group $S_n$ has at most two elements, the identity and possibly one transposition, which commute. $\blacksquare$
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 318
+  last: 331
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.centre]].'
+legacy_target: grp.permutations.centre-of-sn
+references:
+- grp.cosets.centre
+annotations:
+  uses_note:
+  - '[[grp.cosets.centre]].'
+  packaging:
+  - 'Contrapositive: an element other than $e$ is shown not to be central.'

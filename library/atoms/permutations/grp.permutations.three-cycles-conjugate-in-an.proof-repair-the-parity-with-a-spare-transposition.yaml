@@ -1,0 +1,43 @@
+id: grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that 3-cycles are conjugate in $A_n$ for $n \ge 5$: repair the parity with a spare transposition.**
+
+  *Idea.* Some permutation carries one $3$-cycle to the other. If it is odd, multiply it by a transposition of two points that the first $3$-cycle does not move: the parity changes and the conjugate does not.
+
+  Let $x = (a\,b\,c)$ and $y = (a'\,b'\,c')$. Choose any $\sigma \in S_n$ with $\sigma(a) = a'$, $\sigma(b) = b'$, $\sigma(c) = c'$; one exists, since a bijection from $\lbrace a, b, c \rbrace$ onto $\lbrace a', b', c' \rbrace$ extends to a permutation by adjoining any bijection between their complements, which have the same size. By [[grp.permutations.conjugation-relabels]], $\sigma x \sigma^{-1} = (\sigma(a)\,\sigma(b)\,\sigma(c)) = y$. If $\sigma$ is even, we are done with $g = \sigma$.
+
+  If $\sigma$ is odd: since $n \ge 5$, there are two points $d, e$ outside $\lbrace a, b, c \rbrace$. The transposition $t = (d\,e)$ is disjoint from $x$, so it commutes with $x$ ([[grp.permutations.disjoint-permutations-commute]]), and $t^{-1} = t$. Put $g = \sigma t$. Then $g$ is even, since $\operatorname{sgn}(g) = (-1)(-1) = 1$, and
+
+  $$g x g^{-1} = \sigma\,(t x t^{-1})\,\sigma^{-1} = \sigma x \sigma^{-1} = y.$$
+
+
+
+  The same repair works for any even permutation $x$ that commutes with some odd permutation; that is the criterion of [[grp.permutations.splitting-by-centraliser]].
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 369
+  last: 385
+cited_uses:
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.sign]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.sign]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.sign]].'
+legacy_target: grp.permutations.three-cycles-conjugate-in-an
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.sign
+- grp.permutations.splitting-by-centraliser
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
+  packaging:
+  - Direct, by cases on the parity of $\sigma$.

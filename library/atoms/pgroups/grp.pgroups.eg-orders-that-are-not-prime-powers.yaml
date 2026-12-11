@@ -1,0 +1,20 @@
+id: grp.pgroups.eg-orders-that-are-not-prime-powers
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (orders that are not powers of $p$, and groups that are not $p$-groups).**
+
+  - *Composite orders.* $A_4$, of order $12$, has no subgroup of order $6$ ([[grp.zoo.a4-subgroup-lattice]]), and $S_4$ has four ([[grp.zoo.s4-subgroups]]). For an order that is not a prime power no congruence of this kind holds: $4$ is $0$ modulo $2$, and $0$ is $0$ modulo both $2$ and $3$.
+  - *Prime power orders in groups that are not $p$-groups.* $S_4$ has $9$ subgroups of order $2$, $7$ of order $4$, $3$ of order $8$ and $4$ of order $3$; $A_4$ has $3$ of order $2$, $1$ of order $4$ and $4$ of order $3$ ([[grp.zoo.s4-subgroups]], [[grp.zoo.a4-subgroup-lattice]]). Each is $1$ modulo the prime. For order $p$ this is [[grp.pgroups.counting-elements-of-order-p]], and for the largest power of $p$ it is the Sylow count [[grp.sylow.counting]]. That it holds for every power of $p$ dividing $|G|$, in every finite group, is a theorem of Frobenius that this library does not prove; Exercise 18 explores it.
+  - *Normal subgroups need the $p$-group.* $S_3$ has three subgroups of order $2$ (odd, as [[grp.pgroups.counting-elements-of-order-p]] says), and none of them is normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. So $\nu_1 = 0$ for $p = 2$, and [[grp.pgroups.counting-normal-subgroups]] fails when the hypothesis that $|G|$ is a power of $p$ is dropped. The conjugation step of Proof B breaks as well: here $s_1 = 3$ and $\nu_1 = 0$ are not congruent modulo $2$, because the three subgroups of order $2$ form one orbit of conjugation, of size $3$, prime to $2$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 341
+  last: 347
+references:
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.counting-normal-subgroups
+- grp.sylow.counting
+- grp.zoo.a4-subgroup-lattice
+- grp.zoo.s4-subgroups

@@ -1,0 +1,35 @@
+id: x.grp.sylow.conjugacy-and-counting.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** E, C, H, A, G, D. Lines B and F do not belong.
+
+  E sets up the action, and every other line of the proof refers to it. C describes the fixed points of "this action", so it follows E. H starts from a fixed point as described in C and reaches $S \le R$; A starts from "that $R$" with $S \le R$ and reaches $S = R$; so the order is C, H, A. G draws the conclusion that $S$ is the only fixed point and checks that $S$ is one. D turns "exactly one fixed point" into the congruence and must come last.
+
+  Line B is true but is not used: it concerns the action of all of $G$, and it gives the formula $n_p = [G:N_G(S)]$ only with the conjugacy theorem. Line F is false in general, since $S$ need not be normal in $G$; and if it were used it would make every point fixed, not one.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 729
+  last: 755
+solves: x.grp.sylow.conjugacy-and-counting.06
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.pgroups.centre-nontrivial
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - 'The same three moves, in the same order, prove that a non-trivial $p$-group has a non-trivial centre
+    ([[grp.pgroups.centre-nontrivial]]: the group acts on itself by conjugation and the fixed points are
+    the central elements) and Cauchy''s theorem ([[grp.actions.cauchy]]).'

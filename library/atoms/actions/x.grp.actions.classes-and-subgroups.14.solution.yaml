@@ -1,0 +1,28 @@
+id: x.grp.actions.classes-and-subgroups.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Order $18$: $H = C_3 \times C_3$ and $G = H \rtimes \langle t \rangle$ with $t$ of order $2$ acting by inversion.
+
+  *No smaller group.* By [[grp.actions.complement-of-index-two-is-one-class]], Part 2, the hypothesis is condition (i) on centralisers, and by Exercise 13 (b) $H$ is then abelian of odd order. An abelian group of odd order less than $9$ has order $1$, $3$, $5$ or $7$, and a group of order $1$ or of prime order is cyclic. So a non-cyclic $H$ has $|H| \ge 9$ and $|G| \ge 18$.
+
+  *The example.* $C_3 \times C_3$ is abelian of odd order $9$ and not cyclic, since every element $v$ satisfies $3v = 0$ (writing it additively) so no element has order $9$. By Exercise 13 (c), $G \setminus H$ is one class, of $9$ elements. The whole class equation is $18 = 1 + 2 + 2 + 2 + 2 + 9$: the eight elements of $H$ other than $0$ pair into the classes $\lbrace v, -v \rbrace$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 840
+  last: 857
+solves: x.grp.actions.classes-and-subgroups.14
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]].'
+references:
+- grp.actions.complement-of-index-two-is-one-class
+- grp.zoo.dn
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]].'
+  related_uses:
+  - The smallest instance with $H$ cyclic and non-trivial is $S_3 = D_3$ (with $H = \lbrace e \rbrace$,
+    $G = C_2$ already qualifies); the family is studied in [[grp.zoo.dn]] for $H$ cyclic.

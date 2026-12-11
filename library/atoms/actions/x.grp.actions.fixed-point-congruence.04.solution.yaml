@@ -1,0 +1,39 @@
+id: x.grp.actions.fixed-point-congruence.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** *Each orbit with more than one point has size divisible by $p$.* Reason: the orbit of $x$ has size $[G : G_x] = p^n / |G_x|$ by [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], a divisor of $p^n$; the divisors of $p^n$ are $1, p, \dots, p^n$, and a size greater than $1$ is one of $p, \dots, p^n$, all multiples of $p$.
+
+  Without this step the next sentence has no warrant: "a sum of multiples of $p$" is exactly what it supplies.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 416
+  last: 434
+solves: x.grp.actions.fixed-point-congruence.04
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors
+    of $p^n$ and notes which of those divisors are multiples of $p$. (The claim being proved is itself
+    the case $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here,
+    not a tool.)'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors
+    of $p^n$ and notes which of those divisors are multiples of $p$. (The claim being proved is itself
+    the case $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here,
+    not a tool.)'
+references:
+- grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+- grp.pgroups.centre-nontrivial.proof-class-equation
+- tech.count-fixed-points-mod-p
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$
+    and notes which of those divisors are multiples of $p$. (The claim being proved is itself the case
+    $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here, not a tool.)'
+  related_uses:
+  - The same step is statement 1 of [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]]
+    and the step "each term is a power $p^t$ with $t \ge 1$" of [[grp.pgroups.centre-nontrivial.proof-class-equation]].

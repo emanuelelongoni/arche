@@ -1,0 +1,30 @@
+id: x.grp.foundations.generators-and-totient.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** E, C, G, A, D. Lines B and F do not belong.
+
+  E defines $P$ and counts it; C defines $f$ and needs $P$; G proves injectivity from the last clause of C; A starts from injectivity and proves surjectivity; D concludes. No other order works: C refers to $P$, A refers to the injectivity shown in G, and D needs both.
+
+  B is false: the denominator is $n / \gcd(k, n)$, not $\gcd(k, n)$; for $n = 12$ and $k = 3$ the fraction $3/12 = 1/4$ has denominator $4$, while $\gcd(3, 12) = 3$. F assumes what is being proved.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 639
+  last: 664
+solves: x.grp.foundations.generators-and-totient.09
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through
+    the bijection with $\lbrace 1, \dots, n \rbrace$.'
+references:
+- grp.foundations.pair-residues-by-order-and-fractions-by-denominator
+- grp.foundations.totient-sum
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through the bijection
+    with $\lbrace 1, \dots, n \rbrace$.'
+  related_uses:
+  - Proof B of [[grp.foundations.totient-sum]], which these lines are; the pair [[grp.foundations.pair-residues-by-order-and-fractions-by-denominator]];
+    Exercise 14, where the same partition is weighted by $\gcd(k, n)$.

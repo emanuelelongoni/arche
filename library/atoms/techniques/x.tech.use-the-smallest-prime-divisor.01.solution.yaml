@@ -1,0 +1,30 @@
+id: x.tech.use-the-smallest-prime-divisor.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A subgroup of index $3$ is normal when $3$ is the smallest prime dividing the order, so the first thing to look at is whether the order is even.
+
+  **Answer.** For $27$, $33$ and $75$. It fails for $6$ and $48$.
+
+  $27 = 3^3$, $33 = 3 \cdot 11$ and $75 = 3 \cdot 5^2$ are odd and divisible by $3$, so $3$ is the smallest prime dividing each, and every subgroup of index $3$ is normal ([[grp.actions.smallest-prime-index]]). For $6$ and $48$ the smallest prime is $2$, the move does not apply, and there are witnesses. In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has index $3$ and $(1\,3)(1\,2)(1\,3) = (2\,3)$. In $S_4 \times C_2$, with $D_4 = \langle (1\,2\,3\,4), (1\,3) \rangle$, the subgroup $D_4 \times C_2$ has order $16$ and index $3$; conjugating by $((1\,2), e)$ carries $((1\,3), e)$ to $((2\,3), e)$, which is not in $D_4 \times C_2$ because $(2\,3)$ is not one of the eight symmetries of the square $1\,2\,3\,4$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 227
+  last: 244
+solves: x.tech.use-the-smallest-prime-divisor.01
+techniques:
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]].'
+references:
+- grp.actions.false-prime-index-is-normal
+- grp.actions.smallest-prime-index
+- grp.pgroups.maximal-subgroups
+- tech.use-the-smallest-prime-divisor
+- x.grp.cosets.lagrange.16
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]].'
+  related_uses:
+  - '[[grp.actions.false-prime-index-is-normal]] for the witness of order $6$; [[x.grp.cosets.lagrange.16]];
+    [[grp.pgroups.maximal-subgroups]], for the order $27$.'

@@ -1,0 +1,37 @@
+id: grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof C of parts (iv) and (v): conjugate one transposition around a cycle.**
+
+  *Idea.* Conjugating a transposition by a power of a cycle moves both of its points along the cycle. Going once round the cycle produces a whole known generating set.
+
+  *Part (iv).* Let $H = \langle (1\,2), \rho \rangle$. For $0 \le j \le n - 2$, the power $\rho^j$ sends $1$ to $1 + j$ and $2$ to $2 + j$, so by [[grp.permutations.conjugation-relabels]]
+
+  $$\rho^j\,(1\,2)\,\rho^{-j} = (1{+}j\;\;2{+}j) = s_{j+1}.$$
+
+  These lie in $H$. So $H$ contains $s_1, \dots, s_{n-1}$, and by part (iii), $H = S_n$.
+
+  *Part (v).* Let $n \ge 3$, $2 \le k \le n$ and $H = \langle (1\,k), \delta \rangle$. The cycle $\delta = (2\,3\,\cdots\,n)$ fixes $1$, so for every $j$, relabelling gives $\delta^j (1\,k) \delta^{-j} = (1\;\,\delta^j(k))$. The points $k, \delta(k), \delta^2(k), \dots, \delta^{n-2}(k)$ run once round the cycle $\delta$, so they are $2, 3, \dots, n$ in some order. So $H$ contains $(1\,2), \dots, (1\,n)$, and by part (ii), $H = S_n$. With $j = 1$ the relabelling reads $\delta (1\,k) \delta^{-1} = (1\;\,k{+}1)$ for $k < n$ and $\delta (1\,n) \delta^{-1} = (1\,2)$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 250
+  last: 267
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts
+    (ii) and (iii), by any of Proofs A, B and D.'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts
+    (ii) and (iii), by any of Proofs A, B and D.'
+legacy_target: grp.permutations.generators-of-sn
+references:
+- grp.foundations.generated-subgroup
+- grp.permutations.conjugation-relabels
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts (ii)
+    and (iii), by any of Proofs A, B and D.'
+  packaging:
+  - Direct; reach a set already known to generate.

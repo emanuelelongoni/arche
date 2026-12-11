@@ -1,0 +1,22 @@
+id: grp.extensions.false-free-abelian-quotient-splits.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $G$ be the group of integer matrices
+
+  $$h(x, y, z) = \begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}, \qquad x, y, z \in \mathbb{Z},$$
+
+  under multiplication. Multiplying out gives $h(x, y, z)\, h(x', y', z') = h(x + x', y + y', z + z' + x y')$. So $p(h(x, y, z)) = (x, y)$ is a homomorphism onto $\mathbb{Z}^2$, free abelian on $(1, 0)$ and $(0, 1)$, with kernel $N = \lbrace h(0, 0, z) \rbrace$. Write $X = h(1, 0, 0)$, $Y = h(0, 1, 0)$, $Z = h(0, 0, 1)$. The elements of $G$ lying over $(1, 0)$ are the $X Z^a$ and those over $(0, 1)$ are the $Y Z^b$, for $a, b \in \mathbb{Z}$. A complement of $N$ would be isomorphic to $\mathbb{Z}^2$, hence abelian, and would contain an element over $(1, 0)$ and one over $(0, 1)$. But for all $a, b$,
+
+  $$(X Z^a)^{-1} (Y Z^b)^{-1} (X Z^a)(Y Z^b) = Z \ne e ,$$
+
+  so no two such elements commute. So $N$ has no complement.
+
+  *Where the argument fails.* A homomorphism out of $\mathbb{Z}^2$ is fixed by the images of the basis only if those images commute; the universal property of a free abelian group is stated for abelian targets. In $G$ the lifts of the two basis elements never commute.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 295
+  last: 311
+refutes: grp.extensions.false-free-abelian-quotient-splits
+references: []

@@ -1,0 +1,32 @@
+id: x.tech.compare-sizes-to-force-equality.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step (4) proves an inclusion between two sets, and steps (3) and (4) give their sizes, both $8$. Step (6) uses equality. The gap is the move.
+
+  **Answer.** (5) $P \subseteq R$, and both sets have $8$ elements, so $P = R$.
+
+  Step (6) then follows: every Sylow $2$-subgroup equals the one set $R$, so there is exactly one, and a Sylow subgroup that is the only one of its order is normal ([[grp.sylow.normal-iff-unique]]). Groups as in the statement exist: the affine maps $x \mapsto ux + c$ of the field with $8$ elements form one, of order $56$, with eight Sylow $7$-subgroups.
+
+  Steps (1) to (3) count elements of order $7$ as in [[tech.count-elements-until-no-room]], with a difference: there the count exceeds $|G|$ and gives a contradiction, while here it measures what is left, exactly $8$ elements, and the move then names those $8$ elements.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 345
+  last: 376
+solves: x.tech.compare-sizes-to-force-equality.07
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] for step (5).'
+references:
+- grp.sylow.no-simple-below-60
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-12
+- tech.compare-sizes-to-force-equality
+- tech.count-elements-until-no-room
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] for step (5).'
+  related_uses:
+  - '[[grp.sylow.order-12]], where a group of order $12$ with four Sylow $3$-subgroups has its Sylow $2$-subgroup
+    forced in the same way; [[grp.sylow.no-simple-below-60]].'

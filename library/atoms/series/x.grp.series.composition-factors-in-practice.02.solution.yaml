@@ -1,0 +1,44 @@
+id: x.grp.series.composition-factors-in-practice.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $|G| = 180$; $|Z(G)| = 3$; factors $C_3$ and $A_5$; length $2$; two composition series.
+
+  *Order.* $(4^2 - 1)(4^2 - 4) = 15 \cdot 12 = 180$ ([[grp.linear.order-of-gl]]).
+
+  *Centre.* The central matrices are the scalar matrices $cI$ with $c \in \mathbb{F}_4^\times$ ([[grp.linear.centre-of-gl]]), so $|Z| = 3$.
+
+  *Two normal subgroups.* The determinant is a homomorphism onto $\mathbb{F}_4^\times$, of order $3$; its kernel $SL = SL_2(\mathbb{F}_4)$ is normal of order $60$. $\det(cI) = c^2$, and $c^2 = 1$ with $c^3 = 1$ forces $c = c^3 / c^2 = 1$, so $Z \cap SL = 1$. Both are normal, they meet only in the identity, and $|SL| \cdot |Z| = 180$, so $G$ is the internal direct product $SL \times Z$. The same computation shows that the only scalar matrix in $SL$ is $I$. A matrix commuting with every element of $SL$ commutes with $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, both of determinant $1$, and so is scalar, by the computation in [[grp.series.eg-three-groups-with-factors-c2-and-a5]], which holds over any field. So the centre of $SL$ is trivial, and $PSL_2(\mathbb{F}_4)$, the quotient of $SL$ by its scalar matrices, is $SL$ itself. It is simple ([[grp.linear.psl-simple]]; $q = 4$ is not one of the two exceptions), of order $60$, so isomorphic to $A_5$ ([[grp.sylow.simple-of-order-60]]).
+
+  *Factors.* By [[grp.series.composition-factors-of-products]], those of $SL$ and of $Z$: $A_5$ and $C_3$. The length is $2$, against five prime factors of $180$.
+
+  *Number of series.* A maximal normal subgroup $M$ has $G/M$ simple, and $G/M$ is the top factor of a composition series, so $C_3$ or $A_5$. If $G/M \cong C_3$, then $G/M$ is abelian, so $M$ contains every commutator; the commutators of elements of $SL$ generate a normal subgroup of the simple non-abelian group $SL$ other than $1$, so all of $SL$; so $M \supseteq SL$, and $M = SL$ by orders. If $G/M \cong A_5$, then $|M| = 3$. $M \cap SL$ is normal in the simple group $SL$ and has order at most $3$, so it is $1$. For $m \in M$ and $y \in SL$ the commutator $m y m^{-1} y^{-1}$ lies in both $M$ and $SL$, both normal, so it is $e$: $M$ centralises $SL$, and as $G = SL \times Z$ with $Z$ central, $M$ is central. So $M \le Z$ and $M = Z$. The two maximal normal subgroups $SL$ and $Z$ are simple, so each has one composition series, and $c(G) = 1 + 1 = 2$: the series $G > SL > 1$ and $G > Z > 1$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 509
+  last: 532
+solves: x.grp.series.composition-factors-in-practice.02
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] for $M \le C_G(SL)$.'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.order-of-gl
+- grp.linear.psl-simple
+- grp.series.composition-factors-of-products
+- grp.series.composition-factors-of-symmetric-groups
+- grp.series.counting-composition-series
+- grp.series.eg-three-groups-with-factors-c2-and-a5
+- grp.sylow.simple-of-order-60
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]] for $M \le C_G(SL)$.'
+  related_uses:
+  - The decomposition $GL_2(\mathbb{F}_4) \cong A_5 \times C_3$ is planned as an example in the cluster
+    on linear groups; the same commutator argument finds the maximal normal subgroups of $S_n \times C_2$
+    in Exercise 13 and, in the comparison after the two proofs of [[grp.series.composition-factors-of-symmetric-groups]],
+    shows that a normal subgroup of prime order meeting a simple normal subgroup only in the identity
+    commutes with it. Part 3 of [[grp.series.counting-composition-series]] does not apply, since $3$ divides
+    $60$; the answer agrees with it all the same.

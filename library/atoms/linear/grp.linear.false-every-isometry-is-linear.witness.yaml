@@ -1,0 +1,16 @@
+id: grp.linear.false-every-isometry-is-linear.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The translation $t_{(1, 0)}$ preserves distance and sends $0$ to $(1, 0)$; a linear map sends $0$ to $0$.
+
+  *Where the argument fails.* Proof B of [[grp.linear.o2-rotations-and-reflections]] starts from $|s(x)| = d(s(x), s(0)) = d(x, 0)$, which needs $s(0) = 0$. Without it, distances are preserved but lengths, measured from $0$, are not, and nor are dot products. *What is true.* The linear isometries are exactly the elements of $O_2$: a linear map fixes $0$, so a linear isometry lies in $O_2$, and every element of $O_2$ is linear. Every isometry is a linear map followed by a translation ([[grp.linear.euclidean-group-decomposition]]).
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 405
+  last: 413
+refutes: grp.linear.false-every-isometry-is-linear
+references:
+- grp.linear.euclidean-group-decomposition
+- grp.linear.o2-rotations-and-reflections

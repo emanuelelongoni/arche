@@ -1,0 +1,25 @@
+id: tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The subgroups of $S_4$ that contain a $4$-cycle.** *Serves* [[grp.cosets.dedekind-intermediate]].
+
+  Let $C = \langle (1\,2\,3\,4) \rangle$ and let $K$ be the stabiliser of $4$ in $S_4$, a copy of $S_3$. The powers of $(1\,2\,3\,4)$ other than $e$ move $4$, so $C \cap K = \lbrace e \rbrace$, and $\lvert CK \rvert = 4 \cdot 6 = 24$ ([[grp.cosets.product-formula]]); so $S_4 = CK$. For every subgroup $L \supseteq C$ the move gives
+
+  $$L = C(K \cap L), \qquad \lvert L \rvert = 4 \lvert K \cap L \rvert, \qquad [S_4 : L] = [K : K \cap L],$$
+
+  where $K \cap L$ is the set of elements of $L$ that fix $4$. Since $\lvert K \cap L \rvert \in \lbrace 1, 2, 3, 6 \rbrace$, $\lvert L \rvert \in \lbrace 4, 8, 12, 24 \rbrace$. The only subgroup of $S_4$ of order $12$ is $A_4$ ([[grp.zoo.s4-subgroups]]), which contains no $4$-cycle, a $4$-cycle being odd. A subgroup of order $8$ containing $C$ has $C$ as a subgroup of index $2$, so normal, and so it lies in $N_{S_4}(C)$; the three cyclic subgroups of order $4$ of $S_4$ are conjugate, so $N_{S_4}(C)$ has index $3$ and order $8$, and it is $D = \langle (1\,2\,3\,4), (1\,3) \rangle$. So the subgroups above $C$ are $C$, $D$ and $S_4$, and the move sends them to
+
+  $$K \cap C = \lbrace e \rbrace, \qquad K \cap D = \lbrace e, (1\,3) \rbrace, \qquad K \cap S_4 = K .$$
+
+  Three of the six subgroups of $K$ are reached; $\langle (1\,2) \rangle$, $\langle (2\,3) \rangle$ and $\langle (1\,2\,3) \rangle$ are not. The count $\lvert L \rvert = 4 \lvert L_4 \rvert$ also follows from the orbit–stabiliser theorem, since $C$, and so $L$, is transitive on $\lbrace 1, 2, 3, 4 \rbrace$ ([[grp.actions.orbit-stabiliser-finite-count]]); the move says more, that $L$ is the set $C \cdot L_4$ and so is determined by $L_4$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 126
+  last: 138
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.dedekind-intermediate
+- grp.cosets.product-formula
+- grp.zoo.s4-subgroups

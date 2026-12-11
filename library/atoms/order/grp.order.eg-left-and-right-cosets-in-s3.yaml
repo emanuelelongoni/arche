@@ -1,0 +1,21 @@
+id: grp.order.eg-left-and-right-cosets-in-s3
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (one subgroup, two partitions).** Let $H = \lbrace e, (1\,2) \rbrace$ in $S_3$. By [[grp.order.equivalence-from-subset]], "$x^{-1} y \in H$" is an equivalence relation whose classes are the left cosets $xH$. Computing right to left, $(1\,3)(1\,2) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$, so the left cosets are
+
+  $$H, \qquad \lbrace (1\,3),\ (1\,2\,3) \rbrace, \qquad \lbrace (2\,3),\ (1\,3\,2) \rbrace .$$
+
+  The relation "$x y^{-1} \in H$" is also an equivalence relation (Exercise 8), with the right cosets $Hx$ as classes. Since $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,2)(2\,3) = (1\,2\,3)$, the right cosets are
+
+  $$H, \qquad \lbrace (1\,3),\ (1\,3\,2) \rbrace, \qquad \lbrace (2\,3),\ (1\,2\,3) \rbrace .$$
+
+  Both partitions have three blocks of two elements, and they are different partitions, so by [[grp.order.equivalence-and-partition]] they come from different relations: $(1\,3)$ and $(1\,2\,3)$ are in the same left coset and not in the same right coset. For the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ the two partitions coincide; Exercise 8 says exactly when this happens.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 306
+  last: 316
+references:
+- grp.order.equivalence-and-partition
+- grp.order.equivalence-from-subset

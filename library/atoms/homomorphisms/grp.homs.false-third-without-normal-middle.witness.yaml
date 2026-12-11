@@ -1,0 +1,14 @@
+id: grp.homs.false-third-without-normal-middle.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The smallest: $G = S_3$, $N$ trivial, $M = \langle (1\,2) \rangle$. With $N$ not trivial: $G = D_6$, of order $12$, $N = \langle r^3 \rangle$, the centre, and $M = \lbrace e, r^3, s, r^3 s \rbrace$. Then $M/N = \lbrace N, sN \rbrace$, and $(rN)(sN)(rN)^{-1} = rsr^{-1}N = r^2 s N$, which is not $N$ or $sN$ because $r^2 s \notin M$. No witness with $N$ non-trivial has order less than $12$: $G/N$ must be non-abelian, so $|G/N| \ge 6$ and $|G| \ge 12$.
+
+  *Where the argument fails.* In Proof A the map $aN \mapsto aM$ goes to the set of left cosets of $M$, where the quotient product is not well defined; in Proof B the first step, the image of a normal subgroup, has no normal subgroup to start from. What survives is the index: $[G : M] = [G/N : M/N]$ by part 4 of the correspondence theorem, which needs no normality of $M$; here $[D_6 : M] = 3 = [D_6/N : M/N]$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 492
+  last: 500
+refutes: grp.homs.false-third-without-normal-middle
+references: []

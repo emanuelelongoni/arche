@@ -1,0 +1,76 @@
+id: grp.nilpotent.subgroups-split-over-primes.proof-primary-components-of-each-element
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that everything splits over the primes.**
+
+  *Idea.* Each element is the product of its $p_i$-components, and each component is a power of the element. So a subgroup contains the components of each of its elements, and everything that is defined by elements splits factor by factor.
+
+  *Part 1.* By the theorem, the multiplication map $\mu : P_1 \times \cdots \times P_k \to G$ is an isomorphism; so each $x$ is $x_1 \cdots x_k$ for exactly one tuple, and the $x_i$ commute with one another because they lie in different factors ([[grp.nilpotent.direct-product-of-sylows]], part 1). The order of $x$ is the least common multiple of the $|x_i|$ ([[grp.products.order-in-product]]), and these are powers of distinct primes, so it is their product. Write $m_i = |x_i|$ and $m = m_1 \cdots m_k = |x|$. Since $m_i$ and $m / m_i$ are coprime, there are integers $a, b$ with $a m_i + b (m/m_i) = 1$. Put $u = b (m / m_i)$. Then $u = 1 - a m_i$ is $1$ modulo $m_i$, and $u$ is a multiple of $m_j$ for every $j \ne i$. Since the $x_j$ commute,
+
+  $$x^{u} = x_1^{u} \cdots x_k^{u} = x_i^{u} = x_i^{1 - a m_i} = x_i ,$$
+
+  so $x_i$ is a power of $x$.
+
+  *Part 2.* Let $H \le G$. Each $H \cap P_i$ is a subgroup of $H$, so $(H \cap P_1) \cdots (H \cap P_k) \subseteq H$. Conversely, for $x \in H$ each component $x_i$ is a power of $x$ by part 1, so $x_i \in H \cap P_i$, and $x = x_1 \cdots x_k$ lies in the product. So $H = (H \cap P_1) \cdots (H \cap P_k)$. Each $H \cap P_i$ is normal in $H$, since $P_i$ is normal in $G$; and $(H \cap P_1) \cdots (H \cap P_{i-1})$ meets $H \cap P_i$ only in $e$, since $P_1 \cdots P_{i-1}$ meets $P_i$ only in $e$. So $H$ is the internal direct product of the $H \cap P_i$ ([[grp.products.internal-product-of-many]]), and $|H| = \prod_i |H \cap P_i|$. As $|H \cap P_i|$ is a power of $p_i$, it is $|H|_{p_i}$: $H \cap P_i$ is a Sylow $p_i$-subgroup of $H$, and being normal in $H$ it is the only one ([[grp.sylow.normal-iff-unique]]).
+
+  For the bijection: given $H_i \le P_i$, the $H_i$ commute elementwise, so $H_1 \cdots H_k$ is a subgroup ([[grp.products.commuting-subgroups-product]], applied $k - 1$ times); and an element $h_1 \cdots h_k$ with $h_j \in H_j$ lies in $P_i$ exactly when $h_j = e$ for $j \ne i$, by uniqueness of components, so $(H_1 \cdots H_k) \cap P_i = H_i$. Together with $H = \prod_i (H \cap P_i)$, this shows that the two rules are inverse to each other; both preserve inclusion by their form. If $H \trianglelefteq G$ then $H \cap P_i \trianglelefteq P_i$. Conversely, if each $H_i \trianglelefteq P_i$ and $g = g_1 \cdots g_k \in G$, then $g H_i g^{-1} = g_i H_i g_i^{-1} = H_i$, because the $g_j$ with $j \ne i$ commute with $H_i \le P_i$; so $G$ normalises each $H_i$, hence their product.
+
+  *Part 3.* Let $N \trianglelefteq G$ and $N_i = N \cap P_i$, so $N_i \trianglelefteq P_i$ and $N = N_1 \cdots N_k$ by part 2. The map $\varphi : G \to P_1/N_1 \times \cdots \times P_k/N_k$, $\varphi(x) = (x_1 N_1, \dots, x_k N_k)$, is a homomorphism, because $\mu$ is an isomorphism and so components multiply coordinatewise; it is onto, because $\mu$ is; and its kernel is the set of $x$ with every $x_i \in N_i$, which is $N_1 \cdots N_k = N$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $G/N \cong \prod_i P_i/N_i$.
+
+  *Part 4.* The isomorphism $\mu$ carries the centre, the derived subgroup and every term of the two central series of $P_1 \times \cdots \times P_k$ onto the corresponding subgroup of $G$, since all of them are defined from the multiplication alone. For the external product, $\gamma_j$ and $Z_j$ of a product of two groups are the products of those of the factors ([[grp.nilpotent.series-of-products]]); by induction on $k$ the same holds for $k$ factors. The centre is $Z_1$ and the derived subgroup is $\gamma_2$. The statement on the class is part 3 of [[grp.nilpotent.closure-properties]]. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 325
+  last: 346
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.nilpotent.direct-product-of-sylows
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.nilpotent.series-of-products
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.products.commuting-subgroups-product
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.products.order-in-product
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+legacy_target: grp.nilpotent.subgroups-split-over-primes
+references:
+- grp.homs.first-isomorphism
+- grp.nilpotent.closure-properties
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.series-of-products
+- grp.products.commuting-subgroups-product
+- grp.products.internal-product-of-many
+- grp.products.order-in-product
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
+    [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
+    [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
+  packaging:
+  - Direct.

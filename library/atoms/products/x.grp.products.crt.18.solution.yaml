@@ -1,0 +1,29 @@
+id: x.grp.products.crt.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Onto $\mathbb{Z}/36$: $f(a, b) = 3a + 2b \bmod 36$. Onto $\mathbb{Z}/24$: none.
+
+  *Onto $\mathbb{Z}/36$.* The rule $a \bmod 12 \mapsto 3a \bmod 36$ is well defined, since changing $a$ by $12$ changes $3a$ by $36$; likewise $b \bmod 18 \mapsto 2b \bmod 36$, since $2 \cdot 18 = 36$. Each is a homomorphism, so their sum $f(a, b) = 3a + 2b$ is a homomorphism from the product (the target is abelian). Since $f(1, 17) = 3 + 34 = 37 \equiv 1$, the image contains the generator $1$, so $f$ is surjective.
+
+  *Not onto $\mathbb{Z}/24$.* Every element $(a, b)$ has order dividing $\operatorname{lcm}(12, 18) = 36$ ([[grp.products.order-in-product]]), and a homomorphism sends an element to one whose order divides the order of the element. If $f$ were onto $\mathbb{Z}/24$, some $(a, b)$ would map to $1$, of order $24$; then $24$ would divide $36$, which is false.
+
+  *In general.* $\mathbb{Z}/m \times \mathbb{Z}/n$ maps onto $\mathbb{Z}/k$ exactly when $k$ divides $\operatorname{lcm}(m, n)$. The argument above gives "only if". For "if", use $\mathbb{Z}/m \times \mathbb{Z}/n \cong \mathbb{Z}/\gcd(m, n) \times \mathbb{Z}/\operatorname{lcm}(m, n)$ ([[grp.products.crt-general-gcd]]), project onto the second factor, and reduce modulo $k$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 922
+  last: 941
+solves: x.grp.products.crt.18
+techniques: []
+references:
+- grp.products.crt-general-gcd
+- grp.products.false-crt-without-coprime
+- grp.products.homs-out-of-product
+- grp.products.order-in-product
+annotations:
+  technique_note:
+  - None from the registry. The obstruction is the order of an element and its image; the construction
+    defines a map on each factor and adds.
+  related_uses:
+  - Exercise 14; [[grp.products.homs-out-of-product]]; [[grp.products.false-crt-without-coprime]].

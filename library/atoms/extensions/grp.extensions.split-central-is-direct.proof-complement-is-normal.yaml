@@ -1,0 +1,47 @@
+id: grp.extensions.split-central-is-direct.proof-complement-is-normal
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A that a split central extension is a direct product: the complement is normal.**
+
+  *Idea.* A complement of a central subgroup is normalised by itself and by the central subgroup, and these two generate $G$. A normal complement gives a direct product.
+
+  *(a) implies (b), and the moreover.* Suppose $E$ splits. By [[grp.extensions.split-iff-complement]], $\iota(A)$ has a complement; let $K$ be any complement, so $\iota(A) \cap K = \lbrace e \rbrace$ and $\iota(A) K = G$. Let $g \in G$ and $k' \in K$. Since $G = \iota(A) K$, write $g = \iota(a)\, k$ with $a \in A$ and $k \in K$. Then
+
+  $$g\, k'\, g^{-1} = \iota(a)\, (k k' k^{-1})\, \iota(a)^{-1} = k k' k^{-1} \in K,$$
+
+  where the middle step holds because $\iota(a)$ is central and so commutes with $k k' k^{-1}$, and the last because $K$ is a subgroup. So $g K g^{-1} \subseteq K$ for every $g$, and $K$ is normal. The subgroup $\iota(A)$ is normal too, being central. Two normal subgroups that meet in $\lbrace e \rbrace$ and whose product is $G$ make $G$ their internal direct product, which is the moreover. Since $\iota(A)$ has a normal complement, the step from (c) to (b) of [[grp.extensions.retraction-gives-direct-product]] shows that $E$ is equivalent to the direct-product extension.
+
+  *(b) implies (a).* The direct-product extension has the homomorphic section $x \mapsto (0, x)$. Suppose $E$ is equivalent to it. By [[grp.extensions.equivalence-is-isomorphism]] there is a morphism $\theta$ from the direct-product extension to $E$; it is a homomorphism $A \times Q \to G$ with $\pi(\theta(a, x)) = x$. Then $x \mapsto \theta(0, x)$ is a homomorphism and a section of $E$, so $E$ splits.
+
+  *(a) if and only if (c).* This is [[grp.extensions.split-iff-class-zero]]. $\blacksquare$
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 200
+  last: 217
+cited_uses:
+- atom: grp.extensions.equivalence-is-isomorphism
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.split-iff-class-zero]].'
+- atom: grp.extensions.retraction-gives-direct-product
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.split-iff-class-zero]].'
+- atom: grp.extensions.split-iff-class-zero
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.split-iff-class-zero]].'
+- atom: grp.extensions.split-iff-complement
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]],
+    [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.split-iff-class-zero]].'
+legacy_target: grp.extensions.split-central-is-direct
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.retraction-gives-direct-product
+- grp.extensions.split-iff-class-zero
+- grp.extensions.split-iff-complement
+annotations:
+  uses_note:
+  - '[[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]], [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.split-iff-class-zero]].'
+  packaging:
+  - Direct; a cycle of implications.

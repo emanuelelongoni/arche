@@ -1,0 +1,24 @@
+id: x.grp.cosets.centre-and-centralisers.13
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  **Exercise 13.** Let $x \in G$ and $C = C_G(x)$. Put the lines below in order to prove that $|\operatorname{Cl}_G(x)| = [G : C]$. One line does not belong. Give the order and name the line that does not belong.
+
+  - **A.** Read from right to left, this equivalence says that the rule $gC \mapsto g x g^{-1}$ on left cosets of $C$ is well defined; read from left to right, that it is injective.
+  - **B.** Let $g, h \in G$.
+  - **C.** Then $g x g^{-1} = h x h^{-1}$ holds if and only if $(h^{-1} g) x (h^{-1} g)^{-1} = x$: conjugate both sides by $h^{-1}$ in one direction and by $h$ in the other.
+  - **D.** That equation holds if and only if $h^{-1} g$ commutes with $x$, that is $h^{-1} g \in C$.
+  - **E.** That condition holds if and only if $gC = hC$. So $g x g^{-1} = h x h^{-1}$ if and only if $gC = hC$.
+  - **F.** The rule is also surjective onto $\operatorname{Cl}_G(x)$, since every element of the class is $g x g^{-1}$ for some $g$, the image of $gC$.
+  - **G.** Being a bijection from the set of left cosets of $C$ onto $\operatorname{Cl}_G(x)$, it shows that the class has $[G : C]$ elements.
+  - **H.** Since $C$ is normal in $G$, $gC = Cg$ for every $g$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 775
+  last: 799
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

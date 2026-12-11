@@ -1,0 +1,34 @@
+id: x.grp.pgroups.order-p-squared.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) An action of $G$ on a set $X$ with $n$ elements is a homomorphism from $G$ to the group of permutations of $X$, which has $n!$ elements, and the action is faithful when this homomorphism is injective. Then its image is a subgroup of order $p^2$, so $p^2$ divides $n!$ by Lagrange's theorem. Suppose $n < 2p$. Among $1, 2, \dots, n$ the only possible multiple of $p$ is $p$ itself, since $2p > n$; and $p$ is divisible by $p$ but not by $p^2$. So $p$ divides $n!$ at most once, and $p^2$ does not divide $n!$. So no faithful action on fewer than $2p$ points exists.
+
+  (b) Write $C_p \times C_p$ as pairs $(a, b)$ of integers modulo $p$, and let $X$ consist of the $2p$ symbols $(i, 0)$ and $(i, 1)$ with $i$ an integer modulo $p$. Let $(a, b) \cdot (i, 0) = (i + a, 0)$ and $(a, b) \cdot (i, 1) = (i + b, 1)$. The identity moves no point, and acting by $(a, b)$ and then by $(a', b')$ is acting by $(a + a', b + b')$, so this is an action. If $(a, b)$ moves no point then $i + a = i$ and $i + b = i$, so $a = b = 0$: the action is faithful.
+
+  (c) Let $G = \langle g \rangle$ of order $p^2$ act faithfully on a set $X$. The set $X$ is not empty, since on the empty set every element acts as the identity and $G \ne \lbrace e \rbrace$. The kernel of the action, the set of elements that fix every point, is the intersection of the stabilisers $G_x$ over all points $x \in X$. The subgroups of $G$ are $\lbrace e \rbrace$, $\langle g^p \rangle$ and $G$: by [[grp.pgroups.subgroups-of-order-p-squared-group]] (part 1) $G$ has exactly three subgroups, one of each order $1$, $p$ and $p^2$, and $\langle g^p \rangle$ is the one of order $p$, because $g^p$ has order $p^2 / \gcd(p^2, p) = p$ ([[grp.foundations.order-of-power]]). Each contains the one before, so an intersection of a non-empty family of them equals the smallest one among them. The kernel is trivial, so some point $x$ has $G_x = \lbrace e \rbrace$, and its orbit has $[G : G_x] = p^2$ points ([[grp.actions.orbit-stabiliser-index]]). So $X$ has at least $p^2$ elements. The action of $G$ on itself by translation shows $p^2$ is attained. The argument used only that the subgroups of $G$ form a chain, not that $G$ is abelian; the same argument fails for $C_p \times C_p$, whose $p + 1$ subgroups of order $p$ meet only in $e$, and that is what (b) exploits.
+
+  The bounds agree exactly when $2p = p^2$, that is $p = 2$: both groups of order $4$ act faithfully on $4$ points and on no fewer. For $p \ge 3$, $p^2 > 2p$, and the cyclic group needs more points than the non-cyclic one.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 662
+  last: 687
+solves: x.grp.pgroups.order-p-squared.14
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-index
+- grp.foundations.order-of-power
+- grp.permutations.cayley
+- grp.permutations.false-cayley-degree-is-least
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - '[[grp.permutations.cayley]], which gives a faithful action on $\lvert G \rvert$ points; [[grp.permutations.false-cayley-degree-is-least]];
+    [[grp.actions.n-factorial]].'

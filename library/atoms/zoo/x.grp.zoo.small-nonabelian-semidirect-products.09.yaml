@@ -1,0 +1,24 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.09
+kind: problem
+cluster: zoo
+status: draft
+body: |-
+  **Exercise 9.** The lines below, put in the right order, prove that the centre of $H_p$ is $\lbrace U(0, 0, z) : z \in \mathbb{F}_p \rbrace$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+  - **A.** Conversely, $U(0, 0, z)\, U(a', b', c') = U(a', b', c' + z) = U(a', b', c')\, U(0, 0, z)$ for every $U(a', b', c')$, since both cross terms are products with a zero entry; so each $U(0, 0, z)$ is central.
+  - **B.** Let $x = U(a, b, c)$ be central.
+  - **C.** Then $x$ commutes with $U(0, 1, 0)$. By (H1), $x\, U(0, 1, 0) = U(a, b + 1, c + a)$ and $U(0, 1, 0)\, x = U(a, b + 1, c)$, so $a = 0$.
+  - **D.** With $a = 0$ known, $x = U(0, b, c)$, and $x$ also commutes with $U(1, 0, 0)$. By (H1), $U(0, b, c)\, U(1, 0, 0) = U(1, b, c)$ and $U(1, 0, 0)\, U(0, b, c) = U(1, b, c + b)$, so $b = 0$.
+  - **E.** So $x = U(0, 0, c)$.
+  - **F.** Hence the centre is exactly the set of matrices $U(0, 0, z)$, a group of order $p$.
+  - **G.** The quotient of $H_p$ by its centre is cyclic, so $H_p$ is abelian.
+  - **H.** A group of order $p^3$ has a centre of order $p$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 687
+  last: 711
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,30 @@
+id: x.grp.solvable.derived-series.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. It is true for finite abelian groups and false for infinite ones.
+
+  It fails in two ways. An infinite abelian group need not have a subgroup of prime order at all: $\mathbb{Z}$ has none, since every non-zero element has infinite order. And even when one exists, "repeat" is an induction on $|A|$, which does not terminate when $A$ is infinite: in $\mathbb{Z}/2 \times \mathbb{Z}$, dividing by the subgroup of order $2$ leaves $\mathbb{Z}$, and the process stops there with no series. The conclusion is false: $\mathbb{Z}$ is solvable and has no composition series ([[grp.solvable.false-solvable-has-composition-series]]). For finite $G$ the step is the lemma in [[grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order]], and the "proof" is correct.
+
+  Steps 2, 4 and 5 are correct as written: step 4 needs only that $G_{i+1} \trianglelefteq G_i$, and step 5 only that groups of prime order are simple, by Lagrange's theorem.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 575
+  last: 598
+solves: x.grp.solvable.derived-series.09
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.series.chain-conditions
+- grp.solvable.false-solvable-has-composition-series
+- grp.solvable.false-solvable-has-series-with-cyclic-factors
+- grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - 'The same test separates the finite and infinite forms of other statements: [[grp.solvable.false-solvable-has-series-with-cyclic-factors]]
+    (in $\mathbb{Q}$), and the chain conditions of [[grp.series.chain-conditions]].'

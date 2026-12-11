@@ -1,0 +1,33 @@
+id: grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of part 1: factor the index through a centraliser.**
+
+  *Idea.* If $G$ is not abelian, a centraliser sits strictly between $Z(G)$ and $G$, so the index of the centre is a product of two indices, each at least $2$.
+
+  If $G$ is abelian the index is $1$, which is not a prime. Otherwise choose $x \notin Z(G)$. By part 3 of [[grp.cosets.centraliser-sandwich]],
+
+  $$Z(G) \subsetneq C_G(x) \subsetneq G .$$
+
+  Suppose $[G : Z(G)]$ is finite. By [[grp.cosets.index-multiplicative]], $[G : Z(G)] = [G : C_G(x)]\,[C_G(x) : Z(G)]$, and both factors are finite whole numbers. Each is at least $2$, because each inclusion is strict and a subgroup of index $1$ is the whole group. A product of two whole numbers each at least $2$ is not prime. $\blacksquare$
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 266
+  last: 281
+cited_uses:
+- atom: grp.cosets.centraliser-sandwich
+  citation: '[[grp.cosets.centraliser-sandwich]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.centraliser-sandwich]], [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.cosets.central-quotient-not-prime
+references:
+- grp.cosets.centraliser-sandwich
+- grp.cosets.index-multiplicative
+- x.grp.cosets.centre-and-centralisers.14
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser-sandwich]], [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct. This is the solution of [[x.grp.cosets.centre-and-centralisers.14]], restated as a proof unit.

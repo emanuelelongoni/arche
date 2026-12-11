@@ -1,0 +1,35 @@
+id: x.grp.cosets.index-two.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) Three: $\lbrace (0,0), (2,0), (0,1), (2,1) \rbrace$, $\lbrace (0,0), (1,0), (2,0), (3,0) \rbrace$ and $\lbrace (0,0), (2,0), (1,1), (3,1) \rbrace$. (b) Only $A_4$. (c) Only $A_4 \times \lbrace 0 \rbrace$.
+
+  (a) In additive notation the square of $x$ is $x + x$. A subgroup $H$ of index $2$ contains every $x + x$ ([[grp.cosets.index-two-contains-squares]]), and these form $T = \lbrace (0,0), (2,0) \rbrace$. $T$ is a subgroup of order $2$, of index $4$, with cosets $T$, $(1,0) + T$, $(0,1) + T$, $(1,1) + T$. By the tower law $[H : T] = 2$, so $H$ is $T$ together with one of the other three cosets, say $v + T$. Each such union is a subgroup: it contains $(0,0)$; the sum of two elements of $v + T$ lies in $v + v + T = T$, since $v + v \in T$; and the sum of an element of $T$ and one of $v + T$ lies in $v + T$. A finite subset containing the identity and closed under the operation is a subgroup, since the powers of each of its elements include its inverse. (Directly: $-(v + t) = v + (-2v - t)$ lies in $v + T$, because $2v \in T$.) It has $4$ elements, so index $2$. The three unions are the three sets in the answer.
+
+  (b) A subgroup $H$ of index $2$ has $12$ elements and contains every square. In $S_4$ every $3$-cycle is a square, $(a\,b\,c) = (a\,c\,b)^2$, and every product of two disjoint transpositions is a square, for instance $(1\,3)(2\,4) = (1\,2\,3\,4)^2$, and likewise $(1\,2)(3\,4) = (1\,3\,2\,4)^2$ and $(1\,4)(2\,3) = (1\,2\,4\,3)^2$. With $e$ that gives $1 + 8 + 3 = 12$ elements, all of $A_4$. So $A_4 \subseteq H$, both have $12$ elements, and $H = A_4$.
+
+  (c) $A_4 \times \lbrace 0 \rbrace$ is the kernel of the projection $(x, c) \mapsto c$ onto $C_2$, so it has index $2$. Let $H$ be any subgroup of index $2$, and apply [[grp.cosets.index-two-meets-subgroup]] to $K = A_4 \times \lbrace 0 \rbrace$, a copy of $A_4$. Either $K \subseteq H$, or $K \cap H$ has index $2$ in $K$. The second is impossible, because $A_4$ has no subgroup of index $2$ ([[grp.cosets.false-even-order-has-index-two]]). So $K \subseteq H$; both have $12$ elements; $H = K$.
+
+  So among groups of order $24$, $S_4$ and $A_4 \times C_2$ each have exactly one subgroup of index $2$; Exercise 14(c) gives one with none.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 588
+  last: 613
+solves: x.grp.cosets.index-two.06
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], in (b) and (c): an inclusion between sets of $12$
+    elements.'
+references:
+- grp.cosets.false-even-order-has-index-two
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-meets-subgroup
+- tech.compare-sizes-to-force-equality
+- x.grp.cosets.index.12
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], in (b) and (c): an inclusion between sets of $12$ elements.'
+  related_uses:
+  - Exercise 5, for $n$ odd; Exercise 12(b); part (a) is the finite version of [[x.grp.cosets.index.12]],
+    where the same method finds the three subgroups of index $2$ of $\mathbb{Z} \times \mathbb{Z}$.

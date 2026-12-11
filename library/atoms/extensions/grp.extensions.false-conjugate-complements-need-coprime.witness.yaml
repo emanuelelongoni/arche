@@ -1,0 +1,16 @@
+id: grp.extensions.false-conjugate-complements-need-coprime.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $D_4$ with $A = \lbrace e, r^2, s, r^2 s \rbrace$, a Klein four-subgroup of index $2$. The elements outside $A$ are $r$, $r^3$ (of order $4$) and $r s$, $r^3 s$ (of order $2$), so the complements are $\langle r s \rangle$ and $\langle r^3 s \rangle$, and $r (r s) r^{-1} = r^3 s$: they are conjugate. In the terms of the lesson: conjugation by $r$ swaps $s$ and $r^2 s$ and fixes $r^2$, so $A \cong \mathbb{F}_2^2$ with the swap $t(x, y) = (y, x)$; then $\ker N = \lbrace (x, y) : (x + y, x + y) = 0 \rbrace = \lbrace 0, (1, 1) \rbrace$ and $(1 - t)A = \lbrace (x + y, x + y) \rbrace = \lbrace 0, (1, 1) \rbrace$, so $H^1 = 0$ ([[grp.extensions.h1-of-cyclic]]) although $\gcd(4, 2) = 2$. No smaller group will do: among the groups of order below $8$ ([[grp.classification.order-up-to-7]]), every one of order $1, 2, 3, 5, 6$ or $7$ has every normal subgroup of order prime to its index, and in order $4$, $C_4$ has no complement to its subgroup of order $2$ while $V_4$ has two non-conjugate complements to each.
+
+  *Where the argument fails.* Nowhere: the theorem is an implication, and this is its converse. Coprimality is sufficient for $H^1 = 0$ and $H^2 = 0$, not necessary; here $H^1(C_2, \mathbb{F}_2^2)$ vanishes because $C_2$ permutes a basis of $A$ freely ($A$ is the regular module $\mathbb{F}_2[C_2]$), not because of the orders.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 439
+  last: 447
+refutes: grp.extensions.false-conjugate-complements-need-coprime
+references:
+- grp.classification.order-up-to-7
+- grp.extensions.h1-of-cyclic

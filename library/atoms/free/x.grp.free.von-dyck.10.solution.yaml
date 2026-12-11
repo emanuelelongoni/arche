@@ -1,0 +1,38 @@
+id: x.grp.free.von-dyck.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** C, E, G, A, D. Lines B and F do not belong.
+
+  C gives the upper bound by normal forms; E, which begins "Next, to see that this bound is reached", needs C before it, and gives the model; G applies [[grp.free.von-dyck]] to the values of E; A shows the homomorphism of G is onto; D combines A with the bound of C, as in [[grp.free.presentation-recognition]], statement 1.
+
+  Line B is false reasoning: a relator $a^3$ says only that the order of $\bar a$ divides $3$ ([[grp.free.false-relation-exponent-is-the-order]]), and even an element of order $3$ would give only three elements. Line F confuses two maps: the normal closure of the relators is the kernel of $F(a, b) \to G$, not of $f$; and a kernel that is a normal closure need not be trivial.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 755
+  last: 780
+solves: x.grp.free.von-dyck.10
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.free.dihedral-presentation
+- grp.free.false-relation-exponent-is-the-order
+- grp.free.presentation-recognition
+- grp.free.quaternion-presentation
+- grp.free.symmetric-group-presentation
+- grp.free.von-dyck
+- tech.compare-sizes-to-force-equality
+- tech.detect-in-a-concrete-model
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same five steps prove each presentation in [[grp.free.dihedral-presentation]] and [[grp.free.quaternion-presentation]],
+    and, with the upper bound found by counting cosets, the presentations of [[grp.free.symmetric-group-presentation]].

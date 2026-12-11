@@ -1,0 +1,35 @@
+id: grp.sylow.pair-subsets-of-s3-and-c6
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Two groups of order $6$ moving their subsets around.**
+
+  A group $G$ moves its subsets by left multiplication: $g$ sends a subset $S$ to $gS$, which has as many elements as $S$ because $s \mapsto gs$ is injective. The *stabiliser* of $S$ is the set of $g$ with $gS = S$.
+
+  *Case 1: $S_3$ and its subsets of size $3$.* $|S_3| = 6 = 3 \cdot 2$, so for $p = 3$ the full power is $3$. The group $S_3$ has $\binom{6}{3} = 20$ subsets of size $3$. Write $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $T = \lbrace (1\,2), (1\,3), (2\,3) \rbrace$.
+
+  - If a $3$-cycle $c$ satisfies $cS = S$, then $S$ is closed under left multiplication by $c$ and so by $A_3 = \langle c \rangle$; with each element $s$ it contains the three elements $A_3 s$, so $S = A_3 s$. The two sets of this form are $A_3$ and $T = A_3 (1\,2)$.
+  - If a transposition $t$ satisfies $tS = S$, then $S$ splits into pairs $\lbrace s, ts \rbrace$ with $ts \ne s$. A set of size $3$ cannot be split into pairs, so this never happens.
+
+  So $A_3$ and $T$ have stabiliser $A_3$, and $(1\,2) A_3 = T$, $(1\,2) T = A_3$: they form one orbit of size $2$. The other $18$ subsets have trivial stabiliser, so their orbits have $6$ elements each, and there are three such orbits. In all, $20 = 2 + 6 + 6 + 6$.
+
+  *Case 2: $C_6$ and its subsets of size $2$.* Let $C_6 = \langle a \rangle$. Now $|C_6| = 6 = 2 \cdot 3$, so for $p = 2$ the full power is $2$. There are $\binom{6}{2} = 15$ subsets of size $2$. An element that fixes a subset $\lbrace x, y \rbrace$ and is not $e$ must swap $x$ and $y$, so it has order $2$: it is $a^3$, and then $y = a^3 x$. So the subsets with a non-trivial stabiliser are the three sets $\lbrace x, a^3 x \rbrace$, the cosets of $\lbrace e, a^3 \rbrace$. They form one orbit of size $3$ with stabiliser $\lbrace e, a^3 \rbrace$. The other $12$ subsets have trivial stabiliser and form two orbits of size $6$. In all, $15 = 3 + 6 + 6$.
+
+  **Prompt.** In each case the subsets have the size of the full power $p^n$ of a prime $p$ in $|G|$, and $m = |G|/p^n$. Is the number of subsets divisible by $p$? Which orbit sizes are divisible by $p$, and which are not? What is the stabiliser of a subset in an orbit whose size is not divisible by $p$, and what is its order?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 1, $p = 3$, $m = 2$, and $20$ leaves remainder $2 = m$ on division by $3$. In Case 2, $p = 2$, $m = 3$, and $15$ is odd, as $m$ is. In both, the number of subsets is not divisible by $p$.
+
+  The orbits of size $6$ are divisible by $p$, so they cannot use up all the subsets: some orbit has size not divisible by $p$. In both cases that orbit has size $m$, and the stabiliser of a subset in it is a subgroup of order exactly $p^n$: $A_3$ of order $3$, and $\lbrace e, a^3 \rbrace$ of order $2$. The orbit consists of the cosets of that subgroup.
+
+  Nothing about $S_3$ or $C_6$ was used beyond their order. Any group of order $p^n m$ has $\binom{p^n m}{p^n}$ subsets of size $p^n$; if that number is not divisible by $p$, some orbit has size prime to $p$, and its stabiliser has order divisible by $p^n$. A stabiliser of a set of size $p^n$ cannot have more than $p^n$ elements. That is Wielandt's proof of the existence theorem, below.
+
+  </details>
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 112
+  last: 138
+references: []

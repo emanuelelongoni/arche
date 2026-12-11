@@ -1,0 +1,43 @@
+id: x.grp.zoo.quaternion-group.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) $Q_8$ acts on its own eight elements by left multiplication, $g \cdot x = gx$, and the action is faithful because $gx = x$ forces $g = I$. Numbering the elements gives an injective homomorphism into $S_8$ ([[grp.permutations.cayley]]).
+
+  (b) By [[grp.zoo.q8-minimal-permutation-degree]], any faithful action of $Q_8$ has an orbit of $8$ points, so it needs at least $8$ points.
+
+  (c) Over $\mathbb{F}_3$, let $A_3 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and $B_3 = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$. Then $A_3^2 = -I$ and $B_3^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = -I$; and $A_3 B_3 = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}$ while $B_3 A_3 = \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix}$, so $B_3 A_3 = -A_3 B_3$ and $B_3 A_3 B_3^{-1} = -A_3 = A_3^{-1}$. These are the relations of the presentation in [[grp.zoo.q8-generators]], so $A \mapsto A_3$, $B \mapsto B_3$ defines a homomorphism from $Q_8$ onto $\langle A_3, B_3 \rangle$. Its image strictly contains $\lbrace \pm I, \pm A_3 \rbrace$, as $B_3$ is not in it, and has order dividing $8$, so it has order $8$ and the homomorphism is injective.
+
+  (d) In the embedding of (a), left multiplication by $-I$ swaps $x$ and $-x$ for each of the four pairs $\pm x$: it is a product of four disjoint transpositions, even. Left multiplication by an element $g$ of order $4$ has no fixed point and its fourth power is the identity, while its square, multiplication by $-I$, fixes nothing; so every cycle has length $4$, and there are two of them, each an odd permutation, making an even product. The identity is even. So the image lies in $A_8$.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 724
+  last: 750
+solves: x.grp.zoo.quaternion-group.12
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.realise-inside-a-concrete-group]] in (c), and [[tech.define-on-generators-and-check-relations]]
+    to make the map.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]] in (c), and [[tech.define-on-generators-and-check-relations]]
+    to make the map.'
+references:
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.zoo.q8-automorphisms
+- grp.zoo.q8-generators
+- grp.zoo.q8-minimal-permutation-degree
+- grp.zoo.sl2-f3
+- tech.define-on-generators-and-check-relations
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]] in (c), and [[tech.define-on-generators-and-check-relations]]
+    to make the map.'
+  related_uses:
+  - The copy in (c) is normal in $GL_2(\mathbb{F}_3)$ and is used in Proof B of [[grp.zoo.q8-automorphisms]];
+    it is the Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ ([[grp.zoo.sl2-f3]]). The parity count in (d)
+    is the one for any regular permutation representation ([[grp.permutations.sign]]).

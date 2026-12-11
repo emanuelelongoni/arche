@@ -1,0 +1,32 @@
+id: x.grp.homs.aut-of-cyclic.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = (\mathbb{Z}/n)^\times$, a finite abelian group; $\Pi$ is the product of its elements. By [[grp.abelian.product-of-all-elements]], this equals the product of the elements of order $2$, and that is the product of all elements of $V = \lbrace x \in G : x^2 = 1 \rbrace$, since $V$ consists of $1$ and the elements of order $2$. $V$ is a subgroup, because $G$ is abelian: $(xy)^2 = x^2 y^2$.
+
+  *$n$ in the list.* By [[grp.homs.cyclic-unit-groups]], $G$ is cyclic. As $n \ge 3$, $-1 \not\equiv 1$ has order $2$, and a cyclic group has at most one element of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). So $V = \lbrace 1, -1 \rbrace$ and $\Pi \equiv -1$.
+
+  *$n$ not in the list.* By Proof A of [[grp.homs.cyclic-unit-groups]], $G$ has two different elements $v, w$ of order $2$. Then $W = \lbrace 1, v, w, vw \rbrace$ is a subgroup of $V$ of order $4$ (it is closed under products, as each element squares to $1$ and $G$ is abelian; and $vw \ne 1, v, w$ because $v \ne w$ and $v, w \ne 1$). The cosets of $W$ partition $V$ ([[grp.cosets.coset]]). For a coset $xW$ with $x \in V$, the product of its four elements is $x^4 \cdot v \cdot w \cdot vw = x^4 v^2 w^2 = 1$. So the product over $V$, a product of the products over its cosets, is $1$, and $\Pi \equiv 1$. $\blacksquare$
+
+  For example, modulo $8$: $1 \cdot 3 \cdot 5 \cdot 7 = 105 = 13 \cdot 8 + 1$; modulo $9$: $1 \cdot 2 \cdot 4 \cdot 5 \cdot 7 \cdot 8 = 2240 = 249 \cdot 9 - 1$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 805
+  last: 824
+solves: x.grp.homs.aut-of-cyclic.16
+techniques: []
+references:
+- grp.abelian.product-of-all-elements
+- grp.cosets.coset
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.cyclic-unit-groups
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - None from the registry. The solution quotes the theorem on the product of all elements and splits
+    $V$ into cosets of a four-group.
+  related_uses:
+  - '[[grp.abelian.product-of-all-elements]] pairs each element with its inverse, the move of [[tech.pair-off-with-an-involution]];
+    the criterion used here is [[grp.homs.cyclic-unit-groups]], so this exercise shows that the product
+    of the units detects whether $(\mathbb{Z}/n)^\times$ is cyclic.'

@@ -1,0 +1,38 @@
+id: x.tech.abelianise.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The target $S_3$ is not abelian, so the abelianisation counts only the homomorphisms whose image is abelian. The others must be found from the normal subgroups of $S_4$, which are known: every homomorphism has one of them as its kernel.
+
+  **Answer.** $10$.
+
+  The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V_4$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]). The image of a homomorphism with kernel $K$ is isomorphic to $S_4/K$ ([[grp.homs.first-isomorphism]]), of order $24$, $6$, $2$ or $1$, and it is a subgroup of $S_3$, so its order is at most $6$.
+
+  - Kernel $S_4$: the trivial homomorphism. $1$.
+  - Kernel $A_4$: the image has order $2$. Such a homomorphism is the sign followed by an isomorphism of $\lbrace 1, -1 \rbrace$ onto one of the three subgroups $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$. $3$.
+  - Kernel $V_4$: the image has order $6$, so it is $S_3$, and the homomorphism is the quotient map $S_4 \to S_4/V_4$ followed by an isomorphism $S_4/V_4 \to S_3$. Since $S_4/V_4 \cong S_3$ ([[grp.homs.eg-s4-modulo-v4]]), there are as many such isomorphisms as automorphisms of $S_3$, namely $6$ ([[grp.homs.aut-of-s3]]). $6$.
+
+  In all, $1 + 3 + 6 = 10$. The move accounts for the first four: they are the homomorphisms with abelian image, and they correspond to the $4$ homomorphisms from $S_4^{\mathrm{ab}} \cong C_2$ to $S_3$ (the identity and the three transpositions are the elements whose square is $e$). The six surjections are invisible to it.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 366
+  last: 389
+solves: x.tech.abelianise.06
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]].'
+references:
+- grp.homs.aut-of-s3
+- grp.homs.eg-s4-modulo-v4
+- grp.homs.first-isomorphism
+- grp.permutations.homomorphic-images-of-sn
+- grp.permutations.normal-subgroups-of-s4
+- tech.abelianise.false-subgroups-of-every-index
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]].'
+  related_uses:
+  - '[[tech.abelianise.false-subgroups-of-every-index]], where $S_4/V_4$ also appears; [[grp.permutations.homomorphic-images-of-sn]];
+    [[grp.homs.first-isomorphism]].'

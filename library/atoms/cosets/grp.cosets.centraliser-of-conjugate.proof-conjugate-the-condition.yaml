@@ -1,0 +1,36 @@
+id: grp.cosets.centraliser-of-conjugate.proof-conjugate-the-condition
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on centralisers of conjugates.**
+
+  *Idea.* $y$ commutes with $x$ if and only if $g y g^{-1}$ commutes with $g x g^{-1}$: conjugation by $g$ respects products, so it respects commuting.
+
+  Write $c_g(y) = g y g^{-1}$. By part 5 of [[grp.cosets.conjugation-preserves-structure]], if $y$ commutes with $x$ then $c_g(y)$ commutes with $c_g(x)$; applying the same to $c_{g^{-1}}$, which is the inverse map of $c_g$ (part 1), gives the converse. So, for $w \in G$,
+
+  $$w \in C_G(g x g^{-1}) \iff c_{g^{-1}}(w) \in C_G(x) \iff w \in g\, C_G(x)\, g^{-1} ,$$
+
+  where the second step is $w = c_g(c_{g^{-1}}(w))$. For a subset $S$: $C_G(g S g^{-1})$ is the intersection of the $C_G(g s g^{-1}) = g C_G(s) g^{-1}$ over $s \in S$, and the conjugate of an intersection is the intersection of the conjugates ([[grp.cosets.conjugation-respects-meets-and-joins]]). For $S$ empty both sides are $G$. $\blacksquare$
+
+
+  Part (a) of [[x.grp.cosets.conjugation.14]] is the case of one element.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 321
+  last: 336
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]].'
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]].'
+legacy_target: grp.cosets.centraliser-of-conjugate
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.conjugation-respects-meets-and-joins
+- x.grp.cosets.conjugation.14
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]].'
+  packaging:
+  - Direct; a chain of equivalences.

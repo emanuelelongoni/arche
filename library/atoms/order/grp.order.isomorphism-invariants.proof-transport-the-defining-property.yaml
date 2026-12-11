@@ -1,0 +1,61 @@
+id: grp.order.isomorphism-invariants.proof-transport-the-defining-property
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on what an isomorphism carries across.**
+
+  *Idea.* Each notion is defined from the order alone. Apply $f$ to the definition to get one direction, and use that $f$ is onto and reflects the order to get the other.
+
+  Two facts are used throughout. Every element of $Q$ is $f(v)$ for exactly one $v \in P$, because $f$ is a bijection. And $x < y \iff f(x) < f(y)$, because $f$ preserves and reflects $\le$ and, being injective, preserves $\ne$.
+
+  *Statement 1.* $u$ is an upper bound of $S$ iff $s \le u$ for every $s \in S$, iff $f(s) \le f(u)$ for every $s \in S$, iff $f(u)$ is an upper bound of $f(S)$, since the elements of $f(S)$ are exactly the $f(s)$. Let $U$ be the set of upper bounds of $S$. Every upper bound of $f(S)$ is $f(v)$ for some $v$, and then $v \in U$ by what was just shown; so $f$ maps $U$ onto the set of upper bounds of $f(S)$. Now $u = \sup S$ means $u \in U$ and $u \le v$ for every $v \in U$. Applying $f$, this holds iff $f(u)$ is an upper bound of $f(S)$ and $f(u) \le f(v)$ for every $v \in U$, that is, below every upper bound of $f(S)$; which says $f(u) = \sup f(S)$. If $f(S)$ has a supremum $w$, then $w = f(u)$ for some $u$, and $u = \sup S$ by the equivalence. For lower bounds and infima, apply this to $f$ viewed as a map $P^{\mathrm{op}} \to Q^{\mathrm{op}}$, which is again an order isomorphism, since $x \le^{\mathrm{op}} y \iff y \le x \iff f(y) \le f(x) \iff f(x) \le^{\mathrm{op}} f(y)$; upper bounds and suprema in the duals are lower bounds and infima in $P$ and $Q$.
+
+  *Statement 2.* $f(x)$ fails to be maximal iff $f(x) < w$ for some $w \in Q$; writing $w = f(z)$, iff $f(x) < f(z)$ for some $z \in P$, iff $x < z$ for some $z$, iff $x$ fails to be maximal. $x$ is greatest iff $z \le x$ for every $z \in P$, iff $f(z) \le f(x)$ for every $z \in P$, iff $w \le f(x)$ for every $w \in Q$, because the $f(z)$ are all of $Q$. Minimal and least follow by the duals, as in statement 1.
+
+  *Statement 3.* $y$ covers $x$ iff $x < y$ and no $z \in P$ has $x < z < y$. The first condition holds iff $f(x) < f(y)$. If some $z$ had $x < z < y$, then $f(x) < f(z) < f(y)$; and if some $w \in Q$ had $f(x) < w < f(y)$, then $w = f(z)$ with $x < z < y$. So the second condition holds iff no element of $Q$ lies strictly between $f(x)$ and $f(y)$.
+
+  *Statement 4.* Two elements $x, y$ are comparable iff $f(x), f(y)$ are, since $f$ preserves and reflects $\le$; and $x \ne y$ iff $f(x) \ne f(y)$.
+
+  *Statement 5.* $z \le x$ implies $f(z) \le f(x)$, so $f({\downarrow} x) \subseteq {\downarrow} f(x)$; and if $w \le f(x)$, then $w = f(z)$ with $z \le x$, so the inclusion is an equality. Dually for ${\uparrow}$. Since $[x, y] = {\uparrow} x \cap {\downarrow} y$ and an injective map carries an intersection of two sets to the intersection of their images ([[grp.order.image-and-preimage]], statement 3), $f([x, y]) = [f(x), f(y)]$. The restriction of $f$ to any subset is a bijection onto the image of that subset that preserves and reflects the order.
+
+  *Statement 6.* The rule $(x, y) \mapsto (f(x), f(y))$ is a bijection from $P \times P$ to $Q \times Q$. By the facts above it maps the pairs $(x, y)$ of $P$ with $x < y$ onto the pairs $(w, w')$ of $Q$ with $w < w'$: such a pair is $(f(x), f(y))$ for some $x, y$ because $f$ is onto, and then $x < y$. By statement 3 and the same use of surjectivity, it maps the covering pairs of $P$ onto those of $Q$. By statement 2 and surjectivity, $f$ maps the maximal (minimal) elements of $P$ onto those of $Q$; and $x$ is greatest (least) in $P$ if and only if $f(x)$ is greatest (least) in $Q$, so one has a greatest (least) element if and only if the other does. By statement 4, $f$ maps chains onto chains and antichains onto antichains, keeping their sizes because it is injective, and every chain or antichain of $Q$ is the image of one of $P$ because $f$ is onto.
+
+  *Anti-isomorphisms.* An anti-isomorphism $P \to Q$ is an order isomorphism $P \to Q^{\mathrm{op}}$. Apply statements 1 to 6 to it, and translate each notion in $Q^{\mathrm{op}}$ back to $Q$; the notions in $P$ are not touched. Statement $k$, so translated, is statement $k'$. An upper bound (lower bound) in $Q^{\mathrm{op}}$ is a lower bound (upper bound) in $Q$, and a supremum (infimum) in $Q^{\mathrm{op}}$ is an infimum (supremum) in $Q$. A maximal (minimal) element of $Q^{\mathrm{op}}$ is a minimal (maximal) element of $Q$, and a greatest (least) element of $Q^{\mathrm{op}}$ is a least (greatest) element of $Q$. "$w$ covers $v$ in $Q^{\mathrm{op}}$" means "$v$ covers $w$ in $Q$", and a pair $w < w'$ in $Q^{\mathrm{op}}$ is the pair $w' < w$ in $Q$. A chain or antichain of $Q^{\mathrm{op}}$ is one of $Q$. The down-set ${\downarrow} w$ in $Q^{\mathrm{op}}$ is the up-set ${\uparrow} w$ in $Q$, and the other way round. The interval from $f(x)$ to $f(y)$ in $Q^{\mathrm{op}}$, the set of $w$ with $f(x) \le^{\mathrm{op}} w \le^{\mathrm{op}} f(y)$, is the set of $w$ with $f(y) \le w \le f(x)$, which is $[f(y), f(x)]$ in $Q$. A subset of $Q^{\mathrm{op}}$ with the induced order is the same subset of $Q$ with the dual of the induced order, so an order isomorphism onto a subposet of $Q^{\mathrm{op}}$ is an anti-isomorphism onto the same subset of $Q$. $\blacksquare$
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 286
+  last: 309
+cited_uses:
+- atom: grp.order.covering-and-hasse
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
+    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
+    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+- atom: grp.order.image-and-preimage
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
+    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+- atom: grp.order.interval-and-down-set
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
+    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+- atom: grp.order.order-isomorphism
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
+    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+- atom: grp.order.supremum
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
+    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+legacy_target: grp.order.isomorphism-invariants
+references:
+- grp.order.covering-and-hasse
+- grp.order.extremal-elements
+- grp.order.image-and-preimage
+- grp.order.interval-and-down-set
+- grp.order.order-isomorphism
+- grp.order.supremum
+annotations:
+  uses_note:
+  - '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  packaging:
+  - Direct; each statement is a chain of equivalences.

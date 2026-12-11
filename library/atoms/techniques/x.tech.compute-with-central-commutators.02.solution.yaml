@@ -1,0 +1,32 @@
+id: x.tech.compute-with-central-commutators.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Write $E_{ij}$ for the matrix with $1$ in place $(i, j)$ and $0$ elsewhere, and $[x, y] = xyx^{-1}y^{-1}$. $A$ lies in the Heisenberg group $U_3(\mathbb{F}_3)$ of upper unitriangular $3 \times 3$ matrices, where every commutator is central and both the move and a binomial expansion work. $B$ lies in $U_4(\mathbb{F}_3)$, which is not of class $2$: $[I + E_{12}, I + E_{23}] = I + E_{13}$, and $I + E_{13}$ does not commute with $I + E_{34}$, since $(I + E_{13})(I + E_{34}) = I + E_{13} + E_{34} + E_{14}$ while the product in the other order is $I + E_{13} + E_{34}$. So the formula $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$ is not available in $U_4(\mathbb{F}_3)$ as a whole. Its version for a single pair does not help either: there are $81$ ways to write $B = xy$ with $[x, y]$ commuting with $x$ and $y$, but in each of them $x$ or $y$ has order $9$. Indeed $x^3 = y^3 = e$ would give $B^3 = x^3 y^3 [y, x]^3 = [y^3, x] = e$ ([[grp.solvable.central-commutator-powers]]), which is false, as computed below; and every element of $U_4(\mathbb{F}_3)$ has order dividing $9$, since $(I + M)^9 = I + M^9 = I$ for $M$ strictly upper triangular. So the pairwise version only moves the question to another element of order $9$. The matrix is $I$ plus a nilpotent matrix: expand.
+
+  **Answer.** $A$ has order $3$ and $B$ has order $9$.
+
+  $B = I + N$ with $N = E_{12} + E_{23} + E_{34}$. Then $N^2 = E_{13} + E_{24}$, $N^3 = E_{14}$ and $N^4 = 0$. Since $I$ and $N$ commute, the binomial theorem applies, and in characteristic $3$ the middle coefficients of $(I + N)^3$ vanish: $B^3 = I + 3N + 3N^2 + N^3 = I + E_{14} \ne I$. Then $B^9 = (I + E_{14})^3 = I + 3E_{14} = I$, since $E_{14}^2 = 0$. So the order of $B$ divides $9$ and is not $1$ or $3$: it is $9$.
+
+  For $A = I + M$ with $M = E_{12} + E_{23}$, $M^3 = 0$, so $A^3 = I + M^3 = I$, and $A \ne I$: the order is $3$. (By the move: writing $(a, b, z)$ for the matrix with $a$, $b$, $z$ in places $(1, 2)$, $(2, 3)$, $(1, 3)$, $A = (1, 1, 0)$, and the power formula $(a, b, z)^n = (na, nb, nz + ab\, n(n-1)/2)$ of [[tech.compute-with-central-commutators.eg-heisenberg-exponent]] gives $A^3 = (3, 3, 3) = (0, 0, 0)$.)
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 291
+  last: 312
+solves: x.tech.compute-with-central-commutators.02
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.linear.false-unitriangular-has-exponent-p
+- grp.linear.unitriangular-group
+- grp.solvable.central-commutator-powers
+- tech.compute-with-central-commutators.eg-heisenberg-exponent
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - '[[grp.linear.false-unitriangular-has-exponent-p]], of which $B$ is an instance ($n = 4 > p = 3$);
+    [[grp.linear.unitriangular-group]]; the comparison under "Near techniques".'

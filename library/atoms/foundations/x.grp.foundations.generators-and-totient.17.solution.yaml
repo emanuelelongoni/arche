@@ -1,0 +1,50 @@
+id: x.grp.foundations.generators-and-totient.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The values are
+
+  | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $S(n)$ | $1$ | $-1$ | $-1$ | $0$ | $-1$ | $1$ | $-1$ | $0$ | $0$ | $1$ | $-1$ | $0$ |
+
+  They follow from two facts proved in (c): the sum $T(n)$ of all the $n$-th roots of unity is $0$ for $n \ge 2$ and $1$ for $n = 1$; and $T(n) = \sum_{d \mid n} S(d)$. So $S(1) = 1$ and $S(n) = -\sum_{d \mid n,\ d < n} S(d)$ for $n \ge 2$. Directly: $S(2) = -1$; $S(4) = i + (-i) = 0$; $S(6) = e^{i\pi/3} + e^{-i\pi/3} = 2\cos(\pi/3) = 1$; for a prime $p$ every element of $\mu_p$ except $1$ is primitive, so $S(p) = T(p) - 1 = -1$.
+
+  (b) *Conjecture.* $S(n) = \mu(n)$, the Möbius function of Exercise 16: $(-1)^s$ when $n$ is a product of $s$ distinct primes, and $0$ when the square of a prime divides $n$. The table agrees: $S(4) = S(8) = S(9) = S(12) = 0$, $S(6) = S(10) = 1$, and $S(p) = -1$ for the primes $p$.
+
+  (c) *Step 1: $T(n)$.* Write $\zeta = \zeta_n$. The elements of $\mu_n$ are $\zeta^0, \dots, \zeta^{n-1}$, so $T(n) = \sum_{j=0}^{n-1} \zeta^j$. Then $\zeta T(n) = \sum_{j=1}^{n} \zeta^j = T(n)$, because $\zeta^n = 1 = \zeta^0$. So $(\zeta - 1)T(n) = 0$. For $n \ge 2$, $\zeta \ne 1$ (it has order $n$), so $T(n) = 0$. For $n = 1$, $T(1) = 1$.
+
+  *Step 2: $T(n) = \sum_{d \mid n} S(d)$.* Sort $\mu_n$ by order. By part 1 of [[grp.foundations.elements-of-order-d-in-cyclic]], every element of $\mu_n$ has order dividing $n$. For $d \mid n$, an element $z \in \mu_n$ of order $d$ satisfies $z^d = 1$, so it lies in $\mu_d$ and has order $d$ there: it is a primitive $d$-th root of unity. Conversely a primitive $d$-th root $z$ satisfies $z^n = (z^d)^{n/d} = 1$, so it lies in $\mu_n$, with order $d$. So the elements of $\mu_n$ of order $d$ are exactly the primitive $d$-th roots, and summing $\mu_n$ class by class gives $T(n) = \sum_{d \mid n} S(d)$.
+
+  *Step 3: $\mu$ satisfies the same recursion.* $\mu(1) = 1$. Let $n \ge 2$ with distinct prime divisors $p_1, \dots, p_r$, $r \ge 1$. Only the divisors of $n$ that are products of distinct primes have $\mu \ne 0$, and these are the $e_S = \prod_{i \in S} p_i$, one for each subset $S$ of $\lbrace 1, \dots, r \rbrace$. So $\sum_{d \mid n} \mu(d) = \sum_{S} (-1)^{|S|} = (1 - 1)^r = 0$.
+
+  *Step 4: conclusion.* $S$ and $\mu$ both take the value $1$ at $1$, and for $n \ge 2$ both satisfy "the sum over the divisors of $n$ is $0$", which fixes the value at $n$ from the values at smaller divisors. By strong induction on $n$, $S(n) = \mu(n)$ for every $n \ge 1$.
+
+  *What else a reader might find.* The number of primitive $n$-th roots is $\varphi(n)$ ([[grp.foundations.generators-of-cyclic]]), and the identity $\sum_{d \mid n} \varphi(d) = n$ is Step 2 with every root replaced by $1$. In particular $S(n)$ is always an integer, although it is a sum of $\varphi(n)$ complex numbers that are not real for $n \ge 3$. A reader might go on to sum the $k$-th powers of the primitive $n$-th roots; for fixed $n$, the result depends only on $\gcd(k, n)$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 868
+  last: 903
+solves: x.grp.foundations.generators-and-totient.17
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2,
+    where the group $\mu_n$ is sorted by order and each class is identified.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2,
+    where the group $\mu_n$ is sorted by order and each class is identified.'
+references:
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.generators-of-cyclic
+- grp.foundations.totient-sum
+- grp.zoo.circle
+- tech.count-elements-by-order
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
+    group $\mu_n$ is sorted by order and each class is identified.'
+  related_uses:
+  - Proof A of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise 16;
+    [[grp.zoo.circle]], whose finite-order elements are the roots of unity.

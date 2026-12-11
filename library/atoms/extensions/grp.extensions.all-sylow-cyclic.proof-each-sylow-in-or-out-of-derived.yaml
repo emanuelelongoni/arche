@@ -1,0 +1,125 @@
+id: grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the structure theorem: each Sylow subgroup lies in $G'$ or misses it.**
+
+  *Idea.* Show first that $G/G'$ and $G'$ are cyclic, using only that Z-groups are closed under subgroups and quotients and are solvable. Coprimality is then the in-or-out theorem applied prime by prime. Schur–Zassenhaus splits $G$, and a computation of $G'$ inside the split group gives $\gcd(m, r - 1) = 1$.
+
+  *Step 1: an abelian Z-group is cyclic; so $G/G'$ is cyclic.* Let $A$ be an abelian Z-group of order $p_1^{e_1} \cdots p_s^{e_s}$, the $p_i$ distinct primes. By [[grp.abelian.primary-decomposition]], $A$ is the internal direct product of its primary components $A_{p_i}$, with $|A_{p_i}| = p_i^{e_i}$; so $A_{p_i}$ is a Sylow $p_i$-subgroup, and it is cyclic, say $A_{p_i} = \langle a_i \rangle$. Put $x = a_1 \cdots a_s$. For an integer $k$, $x^k = a_1^k \cdots a_s^k$ because $A$ is abelian, and $a_i^k \in A_{p_i}$; by the uniqueness of the decomposition, $x^k = e$ exactly when every $a_i^k = e$, that is when every $p_i^{e_i}$ divides $k$, that is when $|A|$ divides $k$. So $x$ has order $|A|$ and $A = \langle x \rangle$. Now $G/G'$ is abelian ([[grp.solvable.abelian-quotient-criterion]]) and a Z-group (Part 2 of [[grp.extensions.z-group-is-solvable]]), so it is cyclic.
+
+  *Step 2: $G'$ is cyclic.* We prove that $G'$ is cyclic for every Z-group $G$, by strong induction on $|G|$. If $G = \lbrace e \rbrace$ this holds. Let $G \ne \lbrace e \rbrace$. $G$ is solvable ([[grp.extensions.z-group-is-solvable]]), so $G' \ne G$: if $G' = G$ then every term of the derived series would be $G \ne \lbrace e \rbrace$, which contradicts [[grp.solvable.solvable-group]]. So $G'$ is a Z-group (Part 1) of smaller order. By the induction hypothesis $G'' = (G')'$ is cyclic, and by Step 1 applied to the Z-group $G'$, the quotient $G'/G''$ is cyclic. Next, $G''$ is normal in $G$: for $g \in G$, conjugation by $g$ carries $G'$ onto itself, since $G'$ is normal, and carries a commutator $[x, y]$ with $x, y \in G'$ to $[g x g^{-1}, g y g^{-1}]$, again a commutator of elements of $G'$; so it carries the generators of $G''$ into $G''$, and hence $G''$ into itself. So conjugation gives a homomorphism $G \to \operatorname{Aut}(G'')$, whose kernel is $C_G(G'')$. As $G''$ is cyclic, $\operatorname{Aut}(G'')$ is abelian ([[grp.homs.aut-of-cyclic]], part 3), so $G/C_G(G'')$ is isomorphic to an abelian group and $G' \le C_G(G'')$ by [[grp.solvable.abelian-quotient-criterion]]. That is, $G''$ lies in the centre of $G'$. Now $G'$ has a central subgroup $G''$ with cyclic quotient $G'/G''$, so $G'$ is abelian by [[grp.cosets.quotient-by-centre-cyclic]]. An abelian Z-group is cyclic by Step 1, so $G'$ is cyclic.
+
+  *Step 3: $\gcd(m, n) = 1$.* Let $p$ divide $|G|$ and let $P$ be a Sylow $p$-subgroup; it is cyclic. By [[grp.extensions.cyclic-sylow-in-or-out-of-derived]], $P \le G'$ or $P \cap G' = \lbrace e \rbrace$. In the first case the full power of $p$ dividing $|G|$ divides $|G'| = m$, so $p$ does not divide $n = |G|/m$. In the second case $P \cap G'$, which is a Sylow $p$-subgroup of the normal subgroup $G'$ ([[grp.sylow.sylow-of-normal-subgroup]]), is trivial, so $p$ does not divide $m$. So no prime divides both $m$ and $n$.
+
+  *Step 4: the splitting.* $G'$ is abelian and normal, and its order $m$ is prime to its index $n$. By [[grp.extensions.schur-zassenhaus-abelian-kernel]] it has a complement $B$: $B \cap G' = \lbrace e \rbrace$ and $BG' = G$. The map $B \to G/G'$, $x \mapsto xG'$, is a homomorphism, injective because $B \cap G' = \lbrace e \rbrace$ and onto because $BG' = G$, so $B \cong G/G'$ is cyclic of order $n$; let $b$ generate it, and let $a$ generate $G'$. Then $G = \langle a \rangle \langle b \rangle$ and $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$. Conjugation by $b$ restricts to an automorphism of the normal cyclic subgroup $\langle a \rangle$, so by [[grp.homs.aut-of-cyclic]] $b a b^{-1} = a^r$ for an integer $r$ prime to $m$. By induction on $j$, $b^j a b^{-j} = a^{r^j}$: conjugating $b^j a b^{-j} = a^{r^j}$ by $b$ gives $b^{j+1} a b^{-(j+1)} = (a^r)^{r^j}$. Taking $j = n$ and using $b^n = e$ gives $a = a^{r^n}$, so $r^n \equiv 1 \pmod m$.
+
+  *Step 5: $\gcd(m, r - 1) = 1$; $m$ is odd.* Let $L = \langle a^{r-1} \rangle$. It is the only subgroup of $\langle a \rangle$ of its order ([[grp.foundations.subgroups-of-cyclic]]), so every automorphism of $\langle a \rangle$ maps it to itself, and since $\langle a \rangle = G'$ is normal in $G$, $L$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]). In $G/L$ the images $\bar a$ and $\bar b$ satisfy $\bar b \bar a \bar b^{-1} \bar a^{-1} = \overline{a^{r} a^{-1}} = \overline{a^{r-1}} = \bar e$, so they commute; they generate $G/L$ because $G = \langle a \rangle \langle b \rangle$; so $G/L$ is abelian, and $G' \le L$ by [[grp.solvable.abelian-quotient-criterion]]. Also $L \le \langle a \rangle = G'$. So $\langle a^{r-1} \rangle = \langle a \rangle$, which says that $a^{r-1}$ has order $m$, that is $\gcd(m, r - 1) = 1$. With Step 3, $\gcd(m, n(r-1)) = 1$. If $m$ were even, $r$ would be odd, because it is prime to $m$, so $r - 1$ would be even and $2$ would divide $\gcd(m, r - 1)$. So $m$ is odd. Finally $\langle a \rangle$ is a cyclic normal subgroup with $G/\langle a \rangle \cong \langle b \rangle$ cyclic, so $G$ is metacyclic, and $G \cong G(m, n, r)$ by the uniqueness in [[grp.free.metacyclic-by-generators]]. $\blacksquare$
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 249
+  last: 266
+cited_uses:
+- atom: grp.abelian.primary-decomposition
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.extensions.cyclic-sylow-in-or-out-of-derived
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.extensions.z-group-is-solvable
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.free.metacyclic-by-generators
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.homs.characteristic-in-normal
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+- atom: grp.sylow.sylow-of-normal-subgroup
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+legacy_target: grp.extensions.all-sylow-cyclic
+references:
+- grp.abelian.primary-decomposition
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.burnside-normal-complement
+- grp.extensions.cyclic-sylow-in-or-out-of-derived
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.extensions.z-group-is-solvable
+- grp.foundations.subgroups-of-cyclic
+- grp.free.metacyclic-by-generators
+- grp.homs.aut-of-cyclic
+- grp.homs.characteristic-in-normal
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.solvable-group
+- grp.sylow.sylow-of-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.abelian.primary-decomposition]], [[grp.extensions.z-group-is-solvable]], [[grp.solvable.solvable-group]],
+    [[grp.homs.aut-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] (and through it [[grp.extensions.burnside-normal-complement]]),
+    [[grp.sylow.sylow-of-normal-subgroup]], [[grp.extensions.schur-zassenhaus-abelian-kernel]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.free.metacyclic-by-generators]].'
+  packaging:
+  - Direct, with a strong induction on the order in Step 2.

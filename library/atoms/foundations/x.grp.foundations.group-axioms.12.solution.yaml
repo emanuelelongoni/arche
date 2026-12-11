@@ -1,0 +1,48 @@
+id: x.grp.foundations.group-axioms.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *$\odot$ is a binary operation on $U$.* Let $a, b \in U$ and let $r$ be the remainder of $ab$ on division by $n$, so $0 \le r \le n - 1$ and $n$ divides $ab - r$. A common divisor of $r$ and $n$ divides $ab = r + (ab - r)$, and a common divisor of $ab$ and $n$ divides $r$ in the same way, so $\gcd(r, n) = \gcd(ab, n)$. And $\gcd(ab, n) = 1$: a prime dividing $ab$ and $n$ would divide $a$ or $b$, and so would be a common factor of $n$ with $a$ or with $b$. So $\gcd(r, n) = 1$. Moreover $r \ne 0$, because $\gcd(0, n) = n$, and $n \ne 1$ since $n \ge 2$. So $a \odot b = r$ lies in $U$.
+
+  Let $\rho : U \to (\mathbb{Z}/n)^\times$ send $a$ to its class $[a]$. It does land in $(\mathbb{Z}/n)^\times$, because $\gcd(a, n) = 1$ makes $[a]$ invertible by [[grp.foundations.units-mod-n-form-a-group]].
+
+  *$\rho$ is injective.* Two different integers in the range $1, \dots, n - 1$ differ by less than $n$, so $n$ does not divide their difference and their classes differ.
+
+  *$\rho$ is surjective.* Let $[c]$ be an invertible class, and let $r$ be the remainder of $c$ on division by $n$, so $0 \le r \le n - 1$ and $[r] = [c]$. Then $\gcd(c, n) = 1$ by statement 1 of [[grp.foundations.units-mod-n-form-a-group]], and $\gcd(r, n) = \gcd(c, n)$ because $r$ and $c$ differ by a multiple of $n$, as in the closure step. Moreover $r \ne 0$, because $\gcd(0, n) = n$, and $n \ne 1$ since $n \ge 2$. So $r \in U$ and $\rho(r) = [c]$.
+
+  *$\rho$ turns $\odot$ into multiplication of classes.* Now that $a \odot b$ is known to lie in $U$, $\rho(a \odot b)$ is defined, and since the remainder of $ab$ lies in the class of $ab$, $\rho(a \odot b) = [ab] = [a][b] = \rho(a)\rho(b)$.
+
+  Now apply [[grp.foundations.transport-of-structure]] to the bijection $f = \rho^{-1} : (\mathbb{Z}/n)^\times \to U$. For classes $[a], [b]$ with $a, b \in U$, $f([a][b]) = f(\rho(a \odot b)) = a \odot b = f([a]) \odot f([b])$. By statement 4 of the theorem, $\odot$ is the operation carried across from $(\mathbb{Z}/n)^\times$, so $(U, \odot)$ is a group, abelian because $(\mathbb{Z}/n)^\times$ is, of order $|U| = |(\mathbb{Z}/n)^\times| = \varphi(n)$. Its identity is $f([1]) = 1$, since $1 \in U$. $\blacksquare$
+
+  *Where $n \ge 2$ was used.* Three times, and each time in the same form, that $0$ is not coprime to $n$, or equivalently that $1$ lies in the range $1, \dots, n - 1$: in the closure step, to see that the remainder of $ab$ is not $0$; in surjectivity, to see that the remainder of $c$ is not $0$; and in naming the identity, which is $1$ because $1 \in U$. Only the use in surjectivity is essential. For $n = 1$ the set $U$ is empty, so closure holds with nothing to check, and $1 \notin U$ is a consequence of that emptiness; what fails is surjectivity, that is, the non-emptiness of $U$.
+
+  *Without $n \ge 2$.* For $n = 1$ the class $[1] = [0]$ is invertible, but its representative in the range $0, \dots, n - 1$ is $0$, which the definition of $U$ excludes. So surjectivity fails, $U$ is empty, and the statement is false: [[grp.foundations.false-coprime-residues-below-n-for-every-n]].
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 720
+  last: 747
+solves: x.grp.foundations.group-axioms.12
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.transport-structure-along-an-isomorphism]] to get the axioms from the classes; [[tech.drop-a-hypothesis]]
+    for the last paragraph.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] to get the axioms from the classes; [[tech.drop-a-hypothesis]]
+    for the last paragraph.'
+references:
+- grp.cosets.quotient-group
+- grp.foundations.false-coprime-residues-below-n-for-every-n
+- grp.foundations.transport-of-structure
+- grp.foundations.units-mod-n-form-a-group
+- tech.drop-a-hypothesis
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] to get the axioms from the classes; [[tech.drop-a-hypothesis]]
+    for the last paragraph.'
+  related_uses:
+  - Replacing classes by chosen representatives and carrying the operation across is also how the residues
+    $0, \dots, n-1$ with addition mod $n$ are made into a group that is not a subgroup of $\mathbb{Z}$,
+    in lesson 5 (`grp.foundations.eg-residues-are-not-a-subgroup-of-z`). The same choice of representatives
+    defines the quotient group [[grp.cosets.quotient-group]] in coordinates.

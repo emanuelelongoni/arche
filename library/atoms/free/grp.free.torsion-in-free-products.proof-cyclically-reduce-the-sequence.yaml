@@ -1,0 +1,52 @@
+id: grp.free.torsion-in-free-products.proof-cyclically-reduce-the-sequence
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on elements of finite order: cyclically reduce the sequence.**
+
+  *Idea.* If the two ends of a reduced sequence belong to one factor, conjugating by the first term brings them together and shortens the sequence. When that is no longer possible, either the sequence has length at most $1$ and lies in a factor, or its ends belong to different factors, and then its powers are reduced as written and grow in length.
+
+  Write $x \cdot y$ for the product in $P$ and identify $g \in G_i$, $g \ne e$, with $\iota_i(g) = [(i, g)]$.
+
+  *Statement 1.* By induction on the length $k$ of the reduced sequence $w = [a_1, \dots, a_k]$. If $w$ is cyclically reduced, take $u = [\,]$ and $c = w$. Otherwise $k \ge 2$ and $a_1 = (i, g)$, $a_k = (i, h)$ belong to the same factor; since neighbours in $w$ belong to different factors, $k \ge 3$, and neither $a_2$ nor $a_{k-1}$ is a letter of $G_i$. Put $x = [a_1]$. Then
+
+  $$x^{-1} \cdot w \cdot x = \rho\big([(i, g^{-1}), (i, g), a_2, \dots, a_{k-1}, (i, h), (i, g)]\big) .$$
+
+  Merging the first two letters gives $(i, e)$, which is deleted. Merging the last two gives $(i, hg)$. If $hg = e$ it is deleted and $[a_2, \dots, a_{k-1}]$ remains, a subword of $w$, so reduced, of length $k - 2$. If $hg \ne e$, the sequence $[a_2, \dots, a_{k-1}, (i, hg)]$ remains; it has no identity letter, and its new pair of neighbours is $a_{k-1}, (i, hg)$, of different factors; so it is reduced, of length $k - 1$. In both cases $w' = x^{-1} \cdot w \cdot x$ is shorter than $w$. By induction $w' = u' \cdot c \cdot u'^{-1}$ with $c$ cyclically reduced and no longer than $w'$, and then $w = (x \cdot u') \cdot c \cdot (x \cdot u')^{-1}$.
+
+  The second case has no counterpart in a free group: the ends combine without cancelling, and the sequence loses one letter, not two.
+
+  *Statement 2.* Let $c = [a_1, \dots, a_k]$ be cyclically reduced with $k \ge 2$. The concatenation of $n$ copies of $c$ has no identity letter; two neighbours inside one copy belong to different factors because $c$ is reduced; and the neighbours at a junction are $a_k, a_1$, which belong to different factors because $c$ is cyclically reduced. So the concatenation is reduced. By statement 2 of [[grp.free.free-product-normal-form]] and induction on $n$, $c^n = c^{n-1} \cdot c$ is this concatenation, of length $nk \ge 2$. It is not the empty sequence, so $c^n \ne e$ for all $n \ge 1$.
+
+  *Statement 3.* Let $w = u \cdot c \cdot u^{-1}$ as in statement 1. Then $w^n = u \cdot c^n \cdot u^{-1}$, so $w^n = e$ exactly when $c^n = e$, and $w$ and $c$ have the same order. If $c$ has length at least $2$, the order is infinite by statement 2. If $c = [(i, g)]$ has length $1$, then $c = \iota_i(g)$ has the order of $g$, because $\iota_i$ is an injective homomorphism. If $c = [\,]$ then $w=e$ and has order $1$. Thus a non-identity element has finite order exactly when it is conjugate to a non-identity $\iota_i(g)$ with $g$ of finite order, and the orders agree.
+
+  *Statement 4.* $\iota_i(g) \cdot \iota_j(h) = [(i, g), (j, h)]$ is reduced, of length $2$, with ends in different factors. By statement 2 it has infinite order, and a group with an element of infinite order is infinite.
+
+  *Statement 5.* Let $z \ne e$, $z = [a_1, \dots, a_k]$ with $k \ge 1$, and let $a_1$ be a letter of $G_i$. At least two factors are not trivial, so there is $j \ne i$ and $h \in G_j$ with $h \ne e$; put $y = [(j, h)]$. Then $y \cdot z = [(j, h), a_1, \dots, a_k]$, reduced because $j \ne i$, of length $k + 1$, with first letter $(j, h)$. If $a_k$ is not a letter of $G_j$, then $z \cdot y = [a_1, \dots, a_k, (j, h)]$ has first letter $a_1 \ne (j, h)$. If $a_k = (j, h')$, then $z \cdot y$ is $[a_1, \dots, a_{k-1}, (j, h'h)]$ or $[a_1, \dots, a_{k-1}]$, of length at most $k$. In both cases $z \cdot y \ne y \cdot z$. So no element other than $e$ is central. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 385
+  last: 410
+cited_uses:
+- atom: grp.free.cyclically-reduced-sequence
+  citation: '[[grp.free.free-product-normal-form]], [[grp.free.cyclically-reduced-sequence]].'
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.free-product-normal-form]], [[grp.free.cyclically-reduced-sequence]].'
+legacy_target: grp.free.torsion-in-free-products
+references:
+- grp.free.cyclically-reduced-sequence
+- grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree
+- grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word
+- grp.free.free-product-normal-form
+- tech.cyclically-reduce-first
+annotations:
+  uses_note:
+  - '[[grp.free.free-product-normal-form]], [[grp.free.cyclically-reduced-sequence]].'
+  packaging:
+  - 'Statement 1 by induction on length; the rest direct ([[tech.cyclically-reduce-first]]). It is the
+    proof [[grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word]] with one new
+    case and one new outcome: a cyclically reduced element of length $1$ can have finite order. Only one
+    proof is given. A second, by letting $P$ act on a tree and showing that a finite subgroup fixes a
+    vertex, needs the tree of a free product, which this lesson does not build; the free-group version
+    of that idea is [[grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree]].'

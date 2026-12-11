@@ -1,0 +1,16 @@
+id: grp.actions.eg-six-bead-inventory
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (necklaces of six beads by the number of black beads).** Here $Z(C_6) = \frac16\big(a_1^6 + a_2^3 + 2a_3^2 + 2a_6\big)$. By [[grp.actions.polya-enumeration]], with colour variables $b$ (black) and $w$ (white), the necklaces are counted by
+
+  $$\tfrac16\Big( (b + w)^6 + (b^2 + w^2)^3 + 2(b^3 + w^3)^2 + 2(b^6 + w^6) \Big) .$$
+
+  The coefficient of $b^2 w^4$ comes from the first term ($\binom62 = 15$) and the second ($\binom31 = 3$): $18/6 = 3$. The coefficient of $b^3 w^3$ comes from the first term ($20$) and the third ($2 \cdot 2 = 4$): $24/6 = 4$. In all the coefficients of $b^m w^{6-m}$ for $m = 0, \dots, 6$ are $1, 1, 3, 4, 3, 1, 1$, adding up to $14$. The three necklaces with two black beads have the black beads adjacent, with one bead between them, or opposite.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 355
+  last: 361
+references:
+- grp.actions.polya-enumeration

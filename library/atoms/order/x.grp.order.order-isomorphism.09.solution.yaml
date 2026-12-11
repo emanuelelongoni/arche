@@ -1,0 +1,40 @@
+id: x.grp.order.order-isomorphism.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $5$: a least element, a greatest element and three pairwise incomparable elements between. (b) $6$: the shape of $D(12)$, turned upside down. (c) $6$: a least element, a greatest element and four pairwise incomparable elements between. (d) $5$: the shape of (a).
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $H \mapsto H/N$ is an order isomorphism from the interval $[N, G]$ of $\operatorname{Sub}(G)$ onto $\operatorname{Sub}(G/N)$, so in each case it is enough to know $G/N$.
+
+  (a) $D_4/Z(D_4)$ is a four-group ([[grp.order.eg-correspondence-in-d4]]), with five subgroups: trivial, three of order $2$, whole. The subgroups of $D_4$ containing $Z(D_4)$ are listed in that example.
+
+  (b) $\mathbb{Z}/12\mathbb{Z}$ is cyclic of order $12$, so its subgroup poset is $D(12)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). Directly: the subgroups containing $12\mathbb{Z}$ are the $m\mathbb{Z}$ with $m \mid 12$, namely $\mathbb{Z}, 2\mathbb{Z}, 3\mathbb{Z}, 4\mathbb{Z}, 6\mathbb{Z}, 12\mathbb{Z}$, and $m\mathbb{Z} \subseteq m'\mathbb{Z}$ iff $m' \mid m$, so the order is $D(12)$ reversed; $D(12)$ is self-dual by [[grp.order.eg-order-reversing-bijections]], so the shape is that of $D(12)$ as well.
+
+  (c) $S_4/V \cong S_3$, with six subgroups. This is an instance of the second isomorphism theorem ([[grp.homs.second-isomorphism]]) with $H$ the stabiliser of $4$, a copy of $S_3$, and $N = V$: every element of $V$ other than $e$ moves $4$, so $H \cap V = \lbrace e \rbrace$. Then $hv = h'v'$ with $h, h' \in H$ and $v, v' \in V$ gives $h'^{-1}h = v'v^{-1} \in H \cap V$, so $h = h'$ and $v = v'$; the $6 \cdot 4 = 24$ products $hv$ are distinct, and $HV = S_4$, and $S_4/V = HV/V \cong H/(H \cap V) \cong S_3$. It is the first row of [[grp.homs.eg-s4-modulo-v4]]. The six subgroups of $S_4$ containing $V$ are $V$, the three subgroups of order $8$ (each the stabiliser of one of the three ways of splitting $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs), $A_4$ and $S_4$; the three of order $8$ and $A_4$ are the four between.
+
+  (d) $Q_8/\lbrace \pm 1 \rbrace$ has order $4$ and every element squares into $\lbrace \pm 1 \rbrace$, so it is a four-group: five subgroups. The subgroups of $Q_8$ containing $-1$ are $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$; in fact every subgroup of $Q_8$ except the trivial one contains $-1$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 700
+  last: 725
+solves: x.grp.order.order-isomorphism.09
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.homs.eg-s4-modulo-v4
+- grp.homs.second-isomorphism
+- grp.homs.third-isomorphism
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.eg-correspondence-in-d4
+- grp.order.eg-order-reversing-bijections
+- grp.order.subgroups-of-cyclic-as-divisors
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The correspondence is restated as an isomorphism of lattices in [[grp.order.correspondence-lattice-isomorphism]],
+    and the subgroups between $N$ and $G$ are compared again in [[grp.homs.third-isomorphism]].

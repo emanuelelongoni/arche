@@ -1,0 +1,49 @@
+id: x.grp.free.free-products.18.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) False. (e) True. (f) True.
+
+  (a) $C_2 \ast C_2$ is infinite: $st$ has infinite order ([[grp.free.false-free-product-of-finite-groups-is-finite]]).
+
+  (b) By [[grp.free.torsion-in-free-products]], statement 3, an element of finite order in $G \ast H$ is conjugate to an element of finite order of $G$ or of $H$, which is $e$ by hypothesis; and the only conjugate of $e$ is $e$.
+
+  (c) Isomorphic groups have the same number of homomorphisms into any given group. A homomorphism from $C_m \ast C_n$ to $C_3$ is a pair $(x, y)$ with $x^m = e$, $y^n = e$. For $C_2 \ast C_3$ there are $1 \times 3 = 3$; for $C_2 \ast C_5$ there are $1 \times 1 = 1$. (Another witness: $C_2 \ast C_3$ has an element of order $3$ and $C_2 \ast C_5$ has none, by the theorem used in (b).)
+
+  (d) Count homomorphisms to $C_2$: from $C_2 \ast C_2 \ast C_2$ there are $2^3 = 8$, from $C_2 \ast C_4$ there are $2 \times 2 = 4$.
+
+  (e) Let $f \colon \langle g \rangle \ast \langle h \rangle \to G \ast H$ be induced by the two inclusions. A non-empty reduced sequence of $\langle g \rangle \ast \langle h \rangle$ has terms that are alternately non-identity powers of $g$ and of $h$; these are non-identity elements alternately of $G$ and of $H$, so its value under $f$ is given by a non-empty reduced sequence of $G \ast H$, and is not $e$. The image of $f$ is $\langle g, h \rangle$. By statement 5 of [[grp.free.free-product-normal-form]], applied with $K = \langle g, h \rangle$, the claim holds.
+
+  (f) By statement 3 of the theorem, an element of order $2$ is conjugate to an element of order $2$ of $C_2$ or of $C_3$; $C_3$ has none, and the only one in $C_2$ is $a$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 990
+  last: 1022
+solves: x.grp.free.free-products.18
+techniques:
+- atom: tech.cyclically-reduce-first
+  citation: '[[tech.distinguish-by-an-invariant]] in (c) and (d); [[tech.cyclically-reduce-first]], through
+    the theorem, in (b) and (f); (e) applies the recognition statement directly.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (c) and (d); [[tech.cyclically-reduce-first]], through
+    the theorem, in (b) and (f); (e) applies the recognition statement directly.'
+references:
+- grp.free.false-free-product-of-finite-groups-is-finite
+- grp.free.free-product-normal-form
+- grp.free.invariants-from-presentations
+- grp.free.ping-pong-for-free-products
+- grp.free.torsion-in-free-products
+- tech.cyclically-reduce-first
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (c) and (d); [[tech.cyclically-reduce-first]], through the
+    theorem, in (b) and (f); (e) applies the recognition statement directly.'
+  related_uses:
+  - 'Counting homomorphisms into a small group to tell presented groups apart is [[grp.free.invariants-from-presentations]].
+    Statement (e) is the simplest case of finding a free product inside a group; when the two subgroups
+    do not come from different factors, a set on which they act is used instead ([[grp.free.ping-pong-for-free-products]]).
+    More than (c) and (d) is true: a free product of finite non-trivial groups determines its factors
+    up to isomorphism and order. That follows from the Kurosh subgroup theorem and is stated here without
+    proof.'

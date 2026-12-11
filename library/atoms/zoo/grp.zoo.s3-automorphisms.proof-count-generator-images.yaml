@@ -1,0 +1,33 @@
+id: grp.zoo.s3-automorphisms.proof-count-generator-images
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the automorphism theorem: at most six candidates, six of them inner.**
+
+  *Idea.* An automorphism is fixed by where it sends $a$ and $b$, and there are only $2 \times 3$ possible places. The six inner automorphisms are distinct, so they use up every possibility.
+
+  Let $\alpha$ be an automorphism. Every element is $a^i b^j$, so $\alpha(a^i b^j) = \alpha(a)^i \alpha(b)^j$ and $\alpha$ is determined by the pair $(\alpha(a), \alpha(b))$. An automorphism keeps orders, so $\alpha(a)$ is one of the two elements of order $3$ and $\alpha(b)$ one of the three of order $2$. So there are at most $2 \times 3 = 6$ automorphisms.
+
+  On the other hand $g \mapsto c_g$ is a homomorphism $S_3 \to \mathrm{Aut}(S_3)$ whose kernel is $Z(S_3)$ ([[grp.homs.inner-automorphisms]]), which is trivial by [[grp.zoo.s3-classes-and-centre]]. So the six inner automorphisms $c_g$ are distinct. Six distinct automorphisms among at most six: $\mathrm{Aut}(S_3) = \mathrm{Inn}(S_3)$, and $g \mapsto c_g$ is an isomorphism $S_3 \to \mathrm{Aut}(S_3)$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 343
+  last: 356
+cited_uses:
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.s3-classes-and-centre
+  citation: '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
+legacy_target: grp.zoo.s3-automorphisms
+references:
+- grp.homs.inner-automorphisms
+- grp.zoo.s3
+- grp.zoo.s3-classes-and-centre
+annotations:
+  uses_note:
+  - '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
+  packaging:
+  - 'Direct: an upper bound met by a lower bound.'

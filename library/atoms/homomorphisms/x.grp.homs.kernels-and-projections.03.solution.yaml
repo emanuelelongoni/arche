@@ -1,0 +1,38 @@
+id: x.grp.homs.kernels-and-projections.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $Q_8/Z = \lbrace Z, iZ, jZ, kZ \rbrace$; its subgroups are the trivial one, $\lbrace Z, iZ \rbrace$, $\lbrace Z, jZ \rbrace$, $\lbrace Z, kZ \rbrace$ and the whole group. (b) The preimages are $Z$, $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$, all normal. (c) $Q_8$ has six subgroups, $\lbrace 1 \rbrace$ and the five in (b), and all six are normal.
+
+  (a) $Z$ is central, so normal. Its cosets have two elements each, $xZ = \lbrace x, -x \rbrace$, so there are $8/2 = 4$ of them. For each $x \in Q_8$, $x^2 \in \lbrace 1, -1 \rbrace = Z$, so $(xZ)^2 = x^2 Z = Z$. A group of order $4$ in which every element squares to the identity has, besides itself and the trivial subgroup, exactly the three subgroups $\lbrace Z, xZ \rbrace$ with $x \in \lbrace i, j, k \rbrace$: by [[grp.cosets.lagrange]] a subgroup has order $1$, $2$ or $4$, a subgroup of order $2$ is the identity together with one element of order $2$, and a subgroup of order $4$ is the whole group.
+
+  (b) The preimage of $\lbrace Z, iZ \rbrace$ under the projection $\pi$ is the union of the cosets $Z$ and $iZ$, that is $\lbrace 1, -1, i, -i \rbrace = \langle i \rangle$; likewise for $j$ and $k$; the trivial subgroup and the whole group pull back to $Z$ and $Q_8$. The quotient is abelian, since $xZ \cdot yZ$ and $yZ \cdot xZ$ are $xyZ$ and $yxZ$, and $yx = \pm xy$. So every subgroup of the quotient is normal, and its preimage is normal by [[grp.homs.preimage-of-subgroup]].
+
+  (c) Let $A \ne \lbrace 1 \rbrace$ be a subgroup. Its order divides $8$ ([[grp.cosets.lagrange]]), so it is even, and a group of even order has an element of order $2$ ([[grp.foundations.even-order-involution]]). The only element of $Q_8$ of order $2$ is $-1$: the elements $\pm i, \pm j, \pm k$ have square $-1$. So $-1 \in A$, that is $Z \subseteq A$, and by [[grp.homs.image-preimage-formulas]] $A$ is the preimage of the subgroup $\pi(A)$ of $Q_8/Z$. So $A$ is one of the five subgroups in (b). Together with $\lbrace 1 \rbrace$, which is normal, that gives six subgroups, all normal.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 421
+  last: 440
+solves: x.grp.homs.kernels-and-projections.03
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.cosets.dedekind-group
+- grp.cosets.lagrange
+- grp.foundations.even-order-involution
+- grp.homs.correspondence
+- grp.homs.image-preimage-formulas
+- grp.homs.preimage-of-subgroup
+- grp.pgroups.centre-nontrivial
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - Part (c) shows that $Q_8$ is a non-abelian group in which every subgroup is normal ([[grp.cosets.dedekind-group]]).
+    Finding all subgroups that contain a given normal subgroup by listing the subgroups of the quotient
+    is [[grp.homs.correspondence]]; the same move, lifting subgroups from the quotient by a central subgroup,
+    gives a $p$-group subgroups of every order dividing its order once [[grp.pgroups.centre-nontrivial]]
+    is known.

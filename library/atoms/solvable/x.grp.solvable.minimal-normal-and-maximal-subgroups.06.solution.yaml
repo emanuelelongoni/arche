@@ -1,0 +1,30 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 3.
+
+  A group does not in general normalise each of its subgroups: $N$ normalises a subgroup $D \le N$ exactly when $D$ is normal in $N$. The step is right when $N$ is abelian, since then conjugation by elements of $N$ fixes every element of $N$; that is the hypothesis of the true theorem [[grp.solvable.maximal-subgroup-complements-minimal-normal]].
+
+  The claim is false: take $G = S_5$, $N = A_5$ (a minimal normal subgroup of $S_5$) and $M = S_4$, the stabiliser of the point $5$, maximal of index $5$. Then $M \cap N = A_4$, which is not normal in $A_5$, and $[G:M] = 5 \ne 60 = |N|$. The other steps are correct for any finite group: steps 1, 2 and 6 use no property of $N$ beyond normality, and steps 4 and 5 are correct consequences of the steps before them.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 576
+  last: 602
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.06
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]. Running the proof of the complement theorem without "abelian"
+    locates the one step that used it.'
+references:
+- grp.solvable.false-complement-theorem-without-abelian
+- grp.solvable.false-minimal-normal-subgroup-is-abelian
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]. Running the proof of the complement theorem without "abelian" locates
+    the one step that used it.'
+  related_uses:
+  - '[[grp.solvable.false-complement-theorem-without-abelian]]; [[grp.solvable.false-minimal-normal-subgroup-is-abelian]].'

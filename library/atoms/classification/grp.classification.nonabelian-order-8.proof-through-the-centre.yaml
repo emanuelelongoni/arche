@@ -1,0 +1,81 @@
+id: grp.classification.nonabelian-order-8.proof-through-the-centre
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of the theorem on non-abelian groups: through the centre.**
+
+  *Idea.* The centre $Z$ of a non-abelian group of order $8$ has order $2$, say $Z = \lbrace e, z \rbrace$, and $G/Z$ has order $4$ and is not cyclic, so every square lies in $Z$. Squares are constant on the three non-trivial cosets of $Z$, and one identity, $(uv)^2 = z\,u^2 v^2$, ties the three values together. The group is $D_4$ when one coset squares to $z$ and $Q_8$ when all three do.
+
+  *Step 1: the centre and the quotient.* $G$ has order $2^3$, so its centre $Z$ is not trivial ([[grp.pgroups.centre-nontrivial]]); and $Z \ne G$ since $G$ is not abelian. By Lagrange's theorem $|Z| \in \lbrace 2, 4 \rbrace$. If $|Z| = 4$, then $G/Z$ has order $2$ and is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), a contradiction. So $Z = \lbrace e, z \rbrace$ with $z$ an involution. The quotient $G/Z$ ([[grp.cosets.quotient-group]]) has order $4$ and, by the same theorem, is not cyclic; so it has no element of order $4$, and every element of $G/Z$ squares to the identity. That is, $g^2 \in Z$ for every $g \in G$.
+
+  *Step 2: commutators and cosets.* For $g, h \in G$ the commutator $g h g^{-1} h^{-1}$ maps to the identity of $G/Z$, because $G/Z$ is abelian, being a group in which every square is the identity (step 1 and [[grp.foundations.exponent-two-abelian]]); so it lies in $Z$. If $g$ and $h$ do not commute it is not $e$, so it is $z$, and then $gh = z\,hg$, or equivalently $hg = z\,gh$ (as $z = z^{-1}$ is central).
+
+  Now let $u, v \in G$ lie in two different cosets of $Z$, neither equal to $Z$. Then $u$ and $v$ do not commute. Indeed, $G/Z$ has four elements $Z$, $uZ$, $vZ$ and a fourth, and the fourth is $uvZ$: it is not $Z$ (else $vZ = u^{-1}Z = uZ$, as $u^2 \in Z$), not $uZ$ (else $v \in Z$) and not $vZ$ (else $u \in Z$). So every element of $G$ has the form $u^\alpha v^\beta y$ with $\alpha, \beta \in \lbrace 0, 1 \rbrace$ and $y \in Z$. If $u$ and $v$ commuted, any two such elements would commute, and $G$ would be abelian.
+
+  *Step 3: the squares.* If $g \in G$ and $y \in Z$, then $(gy)^2 = g^2 y^2 = g^2$, because $y$ is central and $y^2 = e$. So all elements of one coset of $Z$ have the same square. For $u, v$ as in step 2, using $vu = z\,uv$,
+
+  $$(uv)^2 = u\,(vu)\,v = u\,(z\,uv)\,v = z\,u^2 v^2 .$$
+
+  *Step 4: part 1.* By step 1 the square of every element lies in $\lbrace e, z \rbrace$, and an element whose square is $z$ has order $4$. Some element has square $z$: otherwise $G$ would have exponent $2$ and be abelian ([[grp.foundations.exponent-two-abelian]]). So $G$ has elements of order $4$. Let $a$ be any of them. Then $a^2 \in Z$ and $a^2 \ne e$, so $a^2 = z$, and $A = \langle a \rangle = \lbrace e, a, z, az \rbrace = Z \cup aZ$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Let $b \notin A$. Then $bZ$ is a third coset, different from $Z$ and $aZ$, so by step 2 $a$ and $b$ do not commute and $b a b^{-1} a^{-1} = z = a^2$. So $b a b^{-1} = a^3$.
+
+  *Step 5: part 2.* Fix $a$ of order $4$ and $b \notin A$. The elements outside $A$ make up the two cosets $bZ$ and $abZ$. By step 3 with $u = a$, $v = b$, and $a^2 = z$,
+
+  $$(ab)^2 = z\, a^2 b^2 = z \cdot z \cdot b^2 = b^2 .$$
+
+  So the two cosets outside $A$ have the same square, and by step 3 again all four elements outside $A$ have the same square $b^2 \in Z = \lbrace e, a^2 \rbrace$.
+
+  *Step 6: part 3.* If $b^2 = e$, every element outside $A$ is an involution; if $b^2 = a^2 = z$, every one has order $4$. In each case $a^4 = e$, $b a b^{-1} = a^{-1}$, and $b^2 = e$ or $b^2 = a^2$; by the naming step of Proof A of [[grp.classification.order-8]], these relations fix the table, and $G \cong D_4$ or $G \cong Q_8$ respectively. $\blacksquare$
+
+  In the language of step 3: of the three cosets of $Z$ other than $Z$, the number whose elements square to $z$ is odd, by the identity $(uv)^2 = z\,u^2 v^2$. It is $1$ in $D_4$ (the coset $\lbrace r, r^3 \rbrace$) and $3$ in $Q_8$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 235
+  last: 264
+cited_uses:
+- atom: grp.classification.order-8.proof-largest-element-order
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+- atom: grp.foundations.exponent-two-abelian
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+legacy_target: grp.classification.nonabelian-order-8
+references:
+- grp.classification.order-8
+- grp.classification.order-8.proof-largest-element-order
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+- grp.cosets.quotient-group
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.quotient-group]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.classification.order-8.proof-largest-element-order]] (the naming step only).'
+  packaging:
+  - Direct; step 1 closes the case of a centre of order 4 by contradiction, and the end is a split into
+    two cases by the square $b^2$.

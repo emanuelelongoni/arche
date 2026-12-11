@@ -1,0 +1,19 @@
+id: grp.homs.circle-models
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (three models of the circle).** Let $\mathbb{T} = \lbrace z \in \mathbb{C} : z \bar z = 1 \rbrace$ be the complex numbers of modulus $1$ under multiplication ([[grp.zoo.circle]]); let $SO_2(\mathbb{R})$ be the real $2 \times 2$ matrices $A$ with $A^{\mathsf T} A = I$ and $\det A = 1$, under matrix multiplication; and let $\mathbb{R}/\mathbb{Z}$ be the quotient of the additive group of the reals by the integers ([[grp.cosets.quotient-group]]), written additively.
+
+  1. The rule $\Phi(t + \mathbb{Z}) = e^{2\pi i t}$ is a well-defined isomorphism $\Phi \colon \mathbb{R}/\mathbb{Z} \to \mathbb{T}$. Its inverse sends $e^{2\pi i t}$ to $t + \mathbb{Z}$.
+  2. The rule
+  $$\Psi(x + iy) = \begin{pmatrix} x & -y \\ y & x \end{pmatrix}$$
+  is an isomorphism $\Psi \colon \mathbb{T} \to SO_2(\mathbb{R})$. It sends $e^{i\theta}$ to the matrix of the rotation of the plane by the angle $\theta$.
+  3. Hence $\Psi \circ \Phi$, which sends $t + \mathbb{Z}$ to the rotation by $2\pi t$, is an isomorphism from $\mathbb{R}/\mathbb{Z}$ to $SO_2(\mathbb{R})$, and the three groups are isomorphic.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 177
+  last: 185
+references:
+- grp.cosets.quotient-group
+- grp.zoo.circle

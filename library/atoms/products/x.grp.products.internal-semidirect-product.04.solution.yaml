@@ -1,0 +1,31 @@
+id: x.grp.products.internal-semidirect-product.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  $\langle x \rangle$ has order $p$, and the orders $q$ and $p$ are coprime with product $|G|$, so the finite criterion [[grp.products.semidirect-finite-criterion]] gives $G = N \rtimes \langle x \rangle$. By [[grp.products.internal-semidirect-product]], $G \cong N \rtimes_\varphi \langle x \rangle$ for the conjugation action $\varphi$. Groups of prime order are cyclic, so there are isomorphisms $\alpha : N \to C_q$ and $\beta : \langle x \rangle \to C_p$, and relabelling along them ([[grp.products.semidirect-relabel-factors]]) gives $G \cong C_q \rtimes_\psi C_p$ with $\psi_{\beta(h)} = \alpha\, \varphi_h\, \alpha^{-1}$.
+
+  The image of $\varphi$ is a subgroup of $\operatorname{Aut}(N) \cong \operatorname{Aut}(C_q)$, which has order $q - 1$ ([[grp.homs.aut-of-cyclic]]). It is also a quotient of $C_p$, so its order is $1$ or $p$. If $p$ does not divide $q - 1$, Lagrange's theorem leaves only $1$: the action is trivial. Then $x$ commutes with $N$, so by Exercise 3 $G$ is the internal direct product of $N$ and $\langle x \rangle$, and $G \cong C_q \times C_p \cong C_{pq}$ because $p$ and $q$ are coprime ([[grp.products.crt]]).
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 620
+  last: 635
+solves: x.grp.products.internal-semidirect-product.04
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+- grp.products.internal-semidirect-product
+- grp.products.nonabelian-group-of-order-pq
+- grp.products.semidirect-finite-criterion
+- grp.products.semidirect-relabel-factors
+- grp.sylow.order-pq
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The classification of groups of order $pq$ ([[grp.sylow.order-pq]]) supplies $N$ by Sylow's theorems
+    and the element $x$ by Cauchy's theorem; the non-abelian case is built in [[grp.products.nonabelian-group-of-order-pq]].

@@ -1,0 +1,17 @@
+id: grp.permutations.minimal-degree
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition and remarks (minimal degree).** The *minimal degree* of a finite group $G$ is the least $n \ge 1$ such that $G$ is isomorphic to a subgroup of $S_n$; equivalently, the least size of a non-empty set on which $G$ has a faithful permutation representation.
+
+  - It is at most $|G|$, by Cayley's theorem ([[grp.permutations.cayley]]).
+  - It can be much smaller: $S_n$ has order $n!$ and minimal degree at most $n$.
+  - For a cyclic group of prime power order $p^k$ it equals $p^k$. Reason: $C_{p^k}$ embeds in $S_{p^k}$ by Cayley's theorem. Conversely, a subgroup of $S_n$ isomorphic to $C_{p^k}$ contains an element of order $p^k$, and the order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). A least common multiple equal to $p^k$ is a least common multiple of divisors of $p^k$, which is the largest of them, so one cycle has length $p^k$ and $n \ge p^k$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 164
+  last: 170
+references:
+- grp.permutations.cayley
+- grp.permutations.order-from-cycle-type

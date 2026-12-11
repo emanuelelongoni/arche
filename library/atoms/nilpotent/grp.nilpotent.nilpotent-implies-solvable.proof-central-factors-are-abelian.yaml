@@ -1,0 +1,49 @@
+id: grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A that nilpotent groups are solvable: central factors are abelian.**
+
+  *Idea.* A central series is in particular a normal series whose factors are abelian, and a normal series of length $c$ with abelian factors forces the $c$-th derived subgroup to be trivial. For the inclusion in an arbitrary group, apply this to the nilpotent quotient $G/\gamma_{i+1}(G)$.
+
+  Let $\lbrace e \rbrace = G_0 \le \dots \le G_c = G$ be a central series of length $c$. For each $i < c$,
+
+  $$[G_{i+1}, G_{i+1}] \le [G_{i+1}, G] \le G_i ,$$
+
+  so $G_{i+1}/G_i$ is abelian. We show $G^{(k)} \le G_{c-k}$ for $0 \le k \le c$, by induction on $k$. For $k = 0$, $G^{(0)} = G = G_c$. If $G^{(k)} \le G_{c-k}$ and $k < c$, then $G^{(k+1)} = [G^{(k)}, G^{(k)}] \le [G_{c-k}, G_{c-k}] \le G_{c-k-1}$. For $k = c$ this gives $G^{(c)} \le G_0 = \lbrace e \rbrace$, so $G$ is solvable ([[grp.solvable.solvable-group]]) of derived length at most $c$.
+
+  This proves the second sentence of the theorem. For the displayed inclusion, let $G$ be any group, nilpotent or not, let $i \ge 0$, and let $\pi \colon G \to Q = G/\gamma_{i+1}(G)$ be the quotient map. By [[grp.nilpotent.series-terms-characteristic]], $\gamma_j(Q) = \pi(\gamma_j(G))$ for every $j$, so $\gamma_{i+1}(Q)$ is trivial, and $\lbrace e \rbrace = \gamma_{i+1}(Q) \le \gamma_i(Q) \le \dots \le \gamma_1(Q) = Q$ is a central series of $Q$ of length $i$, since $[\gamma_j(Q), Q] = \gamma_{j+1}(Q)$. What was just shown, with $c = i$, gives $Q^{(i)} = \lbrace e \rbrace$. A surjective homomorphism carries the derived series onto the derived series: $\pi(G^{(0)}) = Q = Q^{(0)}$, and if $\pi(G^{(k)}) = Q^{(k)}$ then $\pi$ maps the generators $[x, y]$ of $G^{(k+1)}$, with $x, y \in G^{(k)}$, onto the elements $[\pi(x), \pi(y)]$, which are all the generators of $Q^{(k+1)}$; so $\pi(G^{(k+1)}) = Q^{(k+1)}$. Hence $\pi(G^{(i)}) = Q^{(i)} = \lbrace e \rbrace$, that is, $G^{(i)} \le \ker \pi = \gamma_{i+1}(G)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 298
+  last: 313
+cited_uses:
+- atom: grp.nilpotent.central-series-definition
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.derived-series
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+legacy_target: grp.nilpotent.nilpotent-implies-solvable
+references:
+- grp.nilpotent.central-series-definition
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.series-terms-characteristic
+- grp.solvable.derived-series
+- grp.solvable.solvable-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+  packaging:
+  - Induction on $k$, first for a central series and then along the derived series of the quotient.

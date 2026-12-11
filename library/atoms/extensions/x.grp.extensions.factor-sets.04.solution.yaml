@@ -1,0 +1,34 @@
+id: x.grp.extensions.factor-sets.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $A = V_4 = (\mathbb{Z}/2)^2$ with $t$ swapping the coordinates. Others: $A = \mathbb{Z}/8$ with $t \cdot a = 3a$ or with $t \cdot a = 5a$.
+
+  By [[grp.extensions.h2-of-cyclic]] and [[grp.extensions.split-iff-class-zero]], every extension with a given action of $C_2 = \langle t \rangle$ splits exactly when $A^Q = N(A)$, where $N(a) = a + t \cdot a$.
+
+  *$V_4$ with the swap.* $A^Q = \lbrace (0,0), (1,1) \rbrace$ and $N(p, q) = (p + q, p + q)$ takes both values. So $A^Q = N(A)$, although $|A|$ and $|C_2|$ are both even.
+
+  *$\mathbb{Z}/8$.* For $t \cdot a = 3a$: $A^Q = \lbrace a : 2a = 0 \rbrace = \lbrace 0, 4 \rbrace$ and $N(a) = 4a$ takes the values $0, 4$. For $t \cdot a = 5a$: $A^Q = \lbrace a : 4a = 0 \rbrace = \lbrace 0, 2, 4, 6 \rbrace$ and $N(a) = 6a$ takes exactly the even values. In both cases $A^Q = N(A)$.
+
+  *$\mathbb{Z}/2$.* The only action is trivial, $A^Q = A$ and $N(a) = 2a = 0$: $H^2 \cong \mathbb{Z}/2 \neq 0$, and the extension $C_4$ does not split.
+
+  *$\mathbb{Z}/4$.* The automorphisms are $a \mapsto a$ and $a \mapsto -a$. Trivial action: $A^Q = A$, $N(A) = 2A = \lbrace 0, 2 \rbrace \ne A$. Inversion: $A^Q = \lbrace 0, 2 \rbrace$, $N(a) = 0$, so $N(A) = 0 \ne A^Q$. In both cases $H^2 \ne 0$, and the non-split extensions are $C_8$ and $Q_8$ (Exercise 2).
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 489
+  last: 512
+solves: x.grp.extensions.factor-sets.04
+techniques: []
+references:
+- grp.extensions.h2-of-cyclic
+- grp.extensions.order-kills-cohomology
+- grp.extensions.split-iff-class-zero
+annotations:
+  technique_note:
+  - None from the registry. The solution tries modules of order $2$, $4$ and $8$ in turn and applies the
+    formula for $H^2$ of a cyclic group to each; the registry's move of testing a statement on the standard
+    small groups is close but not the same, since here modules, not groups, are searched.
+  related_uses:
+  - Exercise 14 uses the two modules $\mathbb{Z}/8$ found here. The coprime case, where $H^2 = 0$ for
+    every action, is Exercise 5 and, for every finite $Q$, [[grp.extensions.order-kills-cohomology]].

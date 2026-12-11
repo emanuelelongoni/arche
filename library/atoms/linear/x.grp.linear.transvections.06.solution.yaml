@@ -1,0 +1,28 @@
+id: x.grp.linear.transvections.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Choose a form $f_0$ with $\ker f_0 = H$. A transvection $t_{u,f}$ has fixed hyperplane $\ker f$ ([[grp.linear.transvection-properties]], part 1), and $\ker f = H$ exactly when $f = c f_0$ with $c \in F^\ast$ (two non-zero forms with the same kernel are proportional: pick $v \notin H$; then $f - \frac{f(v)}{f_0(v)} f_0$ vanishes on $H$ and at $v$, hence everywhere). By part 2 of the same theorem, $t_{u, c f_0} = t_{cu, f_0}$. So these transvections are exactly the $I + u f_0$ with $u \in H$, $u \ne 0$, and $u = 0$ gives $I$. Define $\phi : H \to SL_n(F)$ by $\phi(u) = I + u f_0$. Then $\phi(u)\phi(u') = I + u f_0 + u' f_0 + u (f_0 u') f_0 = I + (u + u') f_0$, because $f_0(u') = 0$. So $\phi$ is a homomorphism from the additive group $H$; it is injective, because $\phi(u) = I$ forces $u f_0 = 0$, hence $u = 0$ as $f_0 \ne 0$. Its image, the set in question, is therefore a subgroup isomorphic to $H$, a vector space of dimension $n - 1$, so to $F^{n-1}$.
+
+  (b) By part 2 of [[grp.linear.transvection-properties]], every transvection with direction $\langle u \rangle$ can be written $I + uf$ with $f(u) = 0$, $f \ne 0$, and $f$ is then unique. The forms vanishing at $u$ form a space $U$ of dimension $n - 1$. The map $f \mapsto I + uf$ from $U$ is a homomorphism by part 4 of the same theorem, and injective, so the set is a subgroup isomorphic to $U \cong F^{n-1}$.
+
+  (c) These are the $I + c\, u f_0$ with $c \in F^\ast$, plus $I$ for $c = 0$; the map $c \mapsto I + c\, u f_0$ is an injective homomorphism from $(F, +)$, by (a) applied to $cu, c'u \in H$. For $n = 2$ we have $H = \langle u \rangle$, so (a), (b) and (c) describe the same group: for $H = \langle e_1 \rangle$ it is $\lbrace E_{12}(c) : c \in F \rbrace$, the group $U_2(F)$ of upper unitriangular matrices (upper triangular with both diagonal entries $1$).
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 597
+  last: 620
+solves: x.grp.linear.transvections.06
+techniques: []
+references:
+- grp.linear.borel-subgroup
+- grp.linear.transvection-properties
+- grp.linear.unitriangular-group
+- x.grp.linear.transvections.15
+annotations:
+  technique_note:
+  - None from the registry. Each part writes the set as the image of an injective homomorphism from a
+    vector space, using the formula for products.
+  related_uses:
+  - '[[grp.linear.unitriangular-group]], where $U_n(F)$ is built from such groups; [[x.grp.linear.transvections.15]],
+    where the groups of (c) for $n = 2$ are the Sylow $p$-subgroups of $SL_2(\mathbb{F}_q)$; [[grp.linear.borel-subgroup]].'

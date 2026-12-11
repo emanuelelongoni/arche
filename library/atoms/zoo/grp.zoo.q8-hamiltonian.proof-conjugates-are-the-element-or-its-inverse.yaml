@@ -1,0 +1,30 @@
+id: grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: every conjugate of an element is the element or its inverse.**
+
+  *Idea.* Any two elements of $Q_8$ either commute or anticommute. So conjugating $x$ gives $x$ or $-x$, and $-x$ is $x^{-1}$ whenever the two differ. A subgroup contains the inverses of its elements, so it is closed under conjugation. No list of subgroups is needed.
+
+  Let $g, x \in Q_8$. If $g$ or $x$ is $\pm I$, then $g$ and $x$ commute (item 3 of [[grp.zoo.q8-multiplication]]) and $g x g^{-1} = x$. Otherwise $g = \varepsilon X$ and $x = \delta Y$ with signs $\varepsilon, \delta$ and $X, Y \in \lbrace A, B, C \rbrace$. If $X = Y$ then $g = \pm x$ commutes with $x$, and $g x g^{-1} = x$. If $X \ne Y$, item 2 of [[grp.zoo.q8-multiplication]] gives $XY = -YX$, and moving the signs out (item 3) gives $gx = -xg$. Then $g x g^{-1} = -x g g^{-1} = -x$. Since $x^2 = -I$, $x \cdot (-x) = -x^2 = I$, so $-x = x^{-1}$. In every case $g x g^{-1} \in \lbrace x, x^{-1} \rbrace$.
+
+  Now let $H \le Q_8$, $g \in Q_8$, $h \in H$. Then $g h g^{-1}$ is $h$ or $h^{-1}$, and both lie in $H$. So $g H g^{-1} \subseteq H$ for every $g$, and $H$ is normal ([[grp.cosets.normal-subgroup]]). As in Proof A, $AB \ne BA$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 279
+  last: 292
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.zoo.q8-multiplication
+  citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.zoo.q8-hamiltonian
+references:
+- grp.cosets.normal-subgroup
+- grp.zoo.q8-multiplication
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-multiplication]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - 'Direct: an elementwise statement, then a one-line consequence for subgroups.'

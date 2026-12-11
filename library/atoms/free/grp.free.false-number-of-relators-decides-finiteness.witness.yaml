@@ -1,0 +1,16 @@
+id: grp.free.false-number-of-relators-decides-finiteness.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\langle a, b \mid a^2, b^2 \rangle$ is infinite. On the real line let $\alpha(x) = -x$ and $\beta(x) = 1 - x$. Both have square the identity, so by [[grp.free.presentation-is-largest-model]] the presented group maps onto the group they generate, with $a \mapsto \alpha$ and $b \mapsto \beta$. That group contains $\alpha \beta \colon x \mapsto -(1 - x) = x - 1$, a translation of infinite order, so it is infinite, and so is $\langle a, b \mid a^2, b^2 \rangle$. Another witness has more relators than generators: $\langle a, b \mid [a, b], [a^2, b], [a, b^2] \rangle$ is $\langle a, b \mid [a, b] \rangle \cong \mathbb{Z} \times \mathbb{Z}$, because the last two relators are consequences of the first ([[grp.free.eg-reading-presentations]]).
+
+  *Where the argument fails.* Relators can repeat one another's content: a relator that is a consequence of the others adds nothing. And relators like $a^2$ and $b^2$ constrain the generators without constraining their products. Only the inequality $m < n$ forces anything, and it forces infiniteness, never finiteness.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 442
+  last: 450
+refutes: grp.free.false-number-of-relators-decides-finiteness
+references:
+- grp.free.eg-reading-presentations
+- grp.free.presentation-is-largest-model

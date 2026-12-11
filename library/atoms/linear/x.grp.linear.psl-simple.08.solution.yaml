@@ -1,0 +1,43 @@
+id: x.grp.linear.psl-simple.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $\varphi : S \to H$ be a homomorphism with $|H| < |PSL_n(\mathbb{F}_q)|$, and $K = \ker\varphi$. By statement 1 of [[grp.linear.normal-subgroups-of-sl-and-gl]], $K \le Z(S)$ or $K = S$. If $K \le Z(S)$, then $|\varphi(S)| = |S|/|K| \ge |S|/|Z(S)| = |PSL_n(\mathbb{F}_q)| > |H|$, which is impossible for a subgroup of $H$. So $K = S$ and $\varphi$ is trivial.
+
+  (b) Let $S = SL_2(\mathbb{F}_q)$ with $q = 5$ or $7$, and let $H \le S$ have index $m \ge 2$. $S$ acts on the $m$ left cosets of $H$ by left multiplication, which gives a homomorphism $\varphi : S \to S_m$ whose kernel is contained in $H$ ([[grp.actions.coset-action]]). The kernel is not $S$, so as in (a) it lies in $Z(S)$, and $|\varphi(S)|$ is $|S|$ or $|S|/2$; in both cases it is a multiple of $|PSL_2(\mathbb{F}_q)|$.
+
+  The image $\varphi(S)$ is perfect, being the image of a perfect group. The subgroup $\varphi(S) \cap A_m$ has index $1$ or $2$ in $\varphi(S)$; if the index were $2$ it would be a normal subgroup with quotient of order $2$, which is abelian, so it would contain the derived subgroup $\varphi(S)$: impossible. So $\varphi(S) \le A_m$, and $|PSL_2(\mathbb{F}_q)|$ divides $m!/2$.
+
+  For $q = 5$: $60$ divides none of $2!/2 = 1$, $3!/2 = 3$, $4!/2 = 12$. So $m \ge 5$.
+
+  For $q = 7$: $168 = 7 \cdot 24$ divides $m!/2$ only if $7$ divides $m!$, that is, only if $m \ge 7$.
+
+  (Both bounds are attained: Exercise 20 exhibits subgroups of index $5$ in $PSL_2(\mathbb{F}_5)$ and of index $7$ in $PSL_2(\mathbb{F}_7)$, and their preimages in $SL_2$ have the same indices.)
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 815
+  last: 841
+solves: x.grp.linear.psl-simple.08
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.actions.simple-group-embeds-in-an
+- grp.linear.normal-subgroups-of-sl-and-gl
+- grp.permutations.small-index-in-an
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]]; [[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - '[[grp.actions.simple-group-embeds-in-an]]; [[grp.actions.n-factorial]]; [[grp.permutations.small-index-in-an]]
+    does the same for $A_n$.'

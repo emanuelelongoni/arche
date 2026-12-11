@@ -1,0 +1,22 @@
+id: grp.zoo.affine-group-of-fp
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the affine group of $\mathbb{F}_p$ and its subgroups $G_U$).** Let $p$ be a prime.
+
+  1. The maps $f_{c,k}$ ($c \in \mathbb{F}_p^\times$, $k \in \mathbb{F}_p$) are $p(p-1)$ distinct permutations of $\mathbb{F}_p$, and they form a group $\mathrm{Aff}(\mathbb{F}_p)$ under composition, with product (F1) and $f_{c,k}^{-1} = f_{c^{-1},\, -c^{-1}k}$.
+  2. The *multiplier map* $\lambda(f_{c,k}) = c$ is a surjective homomorphism $\mathrm{Aff}(\mathbb{F}_p) \to \mathbb{F}_p^\times$ whose kernel is the group $T$ of translations, cyclic of order $p$. So $T$ is normal and $\mathrm{Aff}(\mathbb{F}_p)/T \cong \mathbb{F}_p^\times$. Conjugation acts on $T$ by
+  $$f_{c,k}\, t_s\, f_{c,k}^{-1} = t_{cs}, \qquad \text{(F3)}$$
+  and conjugating by a translation moves the constant term:
+  $$t_s\, f_{c,k}\, t_s^{-1} = f_{c,\ k + (1 - c)s} . \qquad \text{(F4)}$$
+  3. Let $U \le \mathbb{F}_p^\times$ be a subgroup of order $d$. Then $G_U = \lbrace f_{c,k} : c \in U \rbrace$ is a subgroup of order $pd$. It is the internal semidirect product of $T$ by $M_U = \lbrace m_c : c \in U \rbrace \cong U$, with $m_c$ acting on $T \cong \mathbb{Z}/p$ as multiplication by $c$. It is non-abelian exactly when $d > 1$.
+  4. $\mathbb{F}_p^\times$ is cyclic of order $p - 1$, so for each $d$ dividing $p - 1$ there is exactly one subgroup $U$ of order $d$, and one group $G_U$ of order $pd$.
+  5. Each $f_{c,k}$ with $c \ne 1$ fixes exactly one point of $\mathbb{F}_p$, namely $x_0 = k(1 - c)^{-1}$; it equals $t_{x_0}\, m_c\, t_{x_0}^{-1}$, and its order is the order of $c$ in $\mathbb{F}_p^\times$.
+
+  The case $U = \lbrace 1, 2, 4 \rbrace \le \mathbb{F}_7^\times$ is $C_7 \rtimes C_3$, with $a = t_1$ and $b = m_2$; the case $U = \mathbb{F}_5^\times$ is $F_{20}$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 195
+  last: 208
+references: []

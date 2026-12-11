@@ -1,0 +1,19 @@
+id: grp.homs.image-and-preimage
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (image and preimage of a subset).** Let $f : S \to T$ be any map of sets. For a subset $X \subseteq S$, the *image* of $X$ is
+
+  $$f(X) = \lbrace f(x) : x \in X \rbrace \subseteq T ,$$
+
+  and for a subset $Y \subseteq T$, the *preimage* of $Y$ is
+
+  $$f^{-1}(Y) = \lbrace x \in S : f(x) \in Y \rbrace \subseteq S .$$
+
+  The notation $f^{-1}(Y)$ does not ask $f$ to be invertible; it names a subset of $S$ for every map $f$. So $f$ gives two maps between families of subsets: $X \mapsto f(X)$ from subsets of $S$ to subsets of $T$, and $Y \mapsto f^{-1}(Y)$ from subsets of $T$ to subsets of $S$. The *fibre* of $f$ over $t \in T$ is $f^{-1}(\lbrace t \rbrace)$. For a homomorphism, $\operatorname{im} f = f(G)$ and $\ker f = f^{-1}(\lbrace e \rbrace)$. A subset $X \subseteq S$ is a *union of fibres* when $X = f^{-1}(f(X))$, that is, when any element of $S$ with the same value as an element of $X$ lies in $X$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 118
+  last: 128
+references: []

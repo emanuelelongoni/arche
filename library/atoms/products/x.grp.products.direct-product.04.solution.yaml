@@ -1,0 +1,32 @@
+id: x.grp.products.direct-product.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) True.
+
+  (a) The direction from left to right is (c). The other direction fails: $C_2$ is cyclic, and $C_2 \times C_2$ is not, since each of its elements has order at most $2$.
+
+  (b) In $\mathbb{Z}/2 \times \mathbb{Z}/3$ the element $(1, 1)$ has order $\operatorname{lcm}(2, 3) = 6$, while its entries have orders $2$ and $3$.
+
+  (c) $G$ is the image of $G \times H$ under the surjective homomorphism $p_1$, and an image of a cyclic group is cyclic: if $c$ generates, then every element of the image is a power of $p_1(c)$. The same holds for $H$.
+
+  (d) By [[grp.products.order-in-product]], $\operatorname{lcm}(|g|, |h|) = 4$, so $|g|$ and $|h|$ divide $4$ and each is $1$, $2$ or $4$. If neither were $4$, the least common multiple would be at most $2$. So one of them is $4$. The same argument works for any power of a prime in place of $4$, which is why (b), with $6 = 2 \cdot 3$, behaves differently.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 638
+  last: 664
+solves: x.grp.products.direct-product.04
+techniques: []
+references:
+- grp.products.crt
+- grp.products.order-in-product
+- grp.products.product-abelian-iff
+annotations:
+  technique_note:
+  - None from the registry. Parts (a), (b) and (d) are settled by a witness from the pair at the start
+    of the lesson or by the formula for the order of a pair; part (c) by the projections, which are surjective
+    homomorphisms.
+  related_uses:
+  - Part (b) is the reason a cyclic group of order $6$ can be built from groups of orders $2$ and $3$
+    ([[grp.products.crt]]); part (c) is the case of a quotient in [[grp.products.product-abelian-iff]].

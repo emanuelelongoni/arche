@@ -1,0 +1,25 @@
+id: tech.bezout-on-exponents.eg-factors-are-powers-of-the-product
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The factors are powers of the product.** *Serves* [[grp.foundations.commuting-coprime-orders]].
+
+  Let $ab = ba$ with $|a| = m$, $|b| = n$ and $\gcd(m, n) = 1$, and write $um + vn = 1$. Since $a$ and $b$ commute,
+
+  $$(ab)^{vn} = a^{vn} \, (b^n)^v = a^{vn} = a^{1 - um} = a \, (a^m)^{-u} = a, \qquad (ab)^{um} = (a^m)^u \, b^{um} = b^{1 - vn} = b .$$
+
+  So $a$ and $b$ are powers of $ab$. The order of a power divides the order of the element ([[grp.foundations.order-of-power]]), so $m$ and $n$ both divide $|ab|$, and so does $mn$, since $m$ and $n$ are coprime. Also $(ab)^{mn} = (a^m)^n (b^n)^m = e$. So $|ab| = mn$. This is [[grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors]].
+
+  *Numbers.* In $S_{13}$ let $a = (1\,2\,3\,4)$ and $b = (5\,6\,7\,8\,9\,10\,11\,12\,13)$, which commute because they move disjoint sets of points. Here $1 = 9 - 2 \cdot 4$, so $(ab)^9 = a$ and $(ab)^{-8} = b$, and $|ab| = 36$.
+
+  The converse direction is the splitting of the third item of the move: an element $g$ of order $mn$ is $g^{vn} \cdot g^{um}$, a product of commuting elements of orders $m$ and $n$ ([[grp.foundations.coprime-factorisation.proof-bezout-split]]). Problem 2 was this with $m = 2$, $n = 3$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 137
+  last: 149
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors
+- grp.foundations.coprime-factorisation.proof-bezout-split
+- grp.foundations.order-of-power

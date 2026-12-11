@@ -1,0 +1,31 @@
+id: x.grp.cosets.dedekind-law.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $\lvert LC \rvert = 24$, $\lvert HC \rvert = 8$, $[L \cap C : H \cap C] = 1$; $3 = 3 \cdot 1$. (b) $\lvert LC \rvert = 24$, $\lvert HC \rvert = 24$, $[L \cap C : H \cap C] = 2$; $2 = 1 \cdot 2$.
+
+  The elements of $C$ are $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$; the two $4$-cycles are odd and $(1\,3)(2\,4)$ is even and lies in $V$.
+
+  (a) $A_4 \cap C = V \cap C = \lbrace e, (1\,3)(2\,4) \rbrace$, so the index of one in the other is $1$. By the product formula ([[grp.cosets.product-formula]]), $\lvert A_4 C \rvert = 12 \cdot 4 / 2 = 24$ and $\lvert VC \rvert = 4 \cdot 4 / 2 = 8$. So $(24/8) \cdot 1 = 3 = [A_4 : V]$.
+
+  (b) $S_4 \cap C = C$ has $4$ elements and $A_4 \cap C$ has $2$, so the index is $2$. $\lvert S_4 C \rvert = 24$ and $\lvert A_4 C \rvert = 12 \cdot 4/2 = 24$. So $(24/24) \cdot 2 = 2 = [S_4 : A_4]$.
+
+  In (a) the whole index comes from the products and none from the intersections; in (b) the reverse.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 480
+  last: 504
+solves: x.grp.cosets.dedekind-law.07
+techniques: []
+references:
+- grp.cosets.dedekind-cancellation
+- grp.cosets.index-splits-across-a-subgroup
+- grp.cosets.product-formula
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the product formula to each product set and Lagrange's
+    theorem to each intersection.
+  related_uses:
+  - '[[grp.cosets.index-splits-across-a-subgroup]]; the cancellation theorem [[grp.cosets.dedekind-cancellation]]
+    is the case where both factors are $1$.'

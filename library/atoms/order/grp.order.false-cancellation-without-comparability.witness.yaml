@@ -1,0 +1,17 @@
+id: grp.order.false-cancellation-without-comparability.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $V_4$ with $H = \langle a \rangle$, $K = \langle b \rangle$, $L = \langle ab \rangle$: $H \cap K = H \cap L = \lbrace e \rbrace$ and $HK = HL = V_4$, but $K \ne L$. This is [[grp.cosets.false-cancellation-without-containment]] with the letters moved.
+
+  *Where the argument fails.* Replacing the products by joins gives the lattice cancellation law without comparability, statement 2 of [[grp.order.m3-n5-criterion]], which is equivalent to distributivity. In the $V_4$ witness the products are joins and $\operatorname{Sub}(V_4)$ is the diamond $M_3$, where the law fails. With $K \le L$ only cancellation for comparable elements is needed, the form in [[grp.order.pentagon-criterion]], and for product sets that form always holds.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 751
+  last: 759
+refutes: grp.order.false-cancellation-without-comparability
+references:
+- grp.cosets.false-cancellation-without-containment
+- grp.order.m3-n5-criterion
+- grp.order.pentagon-criterion

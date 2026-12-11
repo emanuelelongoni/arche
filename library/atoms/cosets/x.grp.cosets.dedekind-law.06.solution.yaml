@@ -1,0 +1,27 @@
+id: x.grp.cosets.dedekind-law.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  The join is the set of all finite products of elements of $H$ and of $K$ in any order, such as $k h$ or $h k h' k'$, and these need not reduce to a single product $hk$. Step (2) holds exactly when $HK$ is a subgroup, that is, when $HK = KH$ ([[grp.cosets.product-is-subgroup]]); with that hypothesis added, the argument is the proof of [[grp.cosets.modular-identity-for-permuting-subgroups]]. The other steps are sound. Step (2) is false in [[grp.cosets.eg-pentagon-in-d4]]: there $\langle H, K \rangle = D_4$ has $8$ elements and $HK = \lbrace e, s, sr, r \rbrace$ has $4$. So is the conclusion: $\langle H, K \cap L \rangle = H$ has $2$ elements, while $\langle H, K \rangle \cap L = L$ has $4$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 457
+  last: 479
+solves: x.grp.cosets.dedekind-law.06
+techniques: []
+references:
+- grp.cosets.eg-pentagon-in-d4
+- grp.cosets.false-product-is-subgroup
+- grp.cosets.modular-identity-for-permuting-subgroups
+- grp.cosets.product-is-subgroup
+- grp.foundations.false-join-is-product-set
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definitions, and the failing step is confirmed
+    by a witness.
+  related_uses:
+  - The same confusion of the join with the product set is [[grp.foundations.false-join-is-product-set]];
+    compare [[grp.cosets.false-product-is-subgroup]].

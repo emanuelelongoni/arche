@@ -1,0 +1,38 @@
+id: grp.zoo.a4-normal-subgroups.proof-run-through-the-lattice
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the theorem on normal subgroups: test each of the ten subgroups.**
+
+  *Idea.* The ten subgroups are known; conjugate each by one well-chosen element and see whether it moves.
+
+  By [[grp.zoo.a4-subgroup-lattice]] the subgroups are $1$, $\langle a \rangle, \langle b \rangle, \langle c \rangle$, $P_1, \dots, P_4$, $V$ and $A_4$.
+
+  - $1$ and $A_4$ are normal in any group.
+  - $V$ is the only subgroup of order 4, and a conjugate of a subgroup is a subgroup of the same order, so $g V g^{-1} = V$ for every $g$: $V$ is normal.
+  - $x \langle a \rangle x^{-1} = \langle x a x^{-1} \rangle = \langle c \rangle \ne \langle a \rangle$, by the relabelling in [[grp.zoo.a4-elements-and-classes]]. Likewise $x \langle c \rangle x^{-1} = \langle b \rangle$ and $x \langle b \rangle x^{-1} = \langle a \rangle$. None of the three is normal.
+  - $P_i$ is the stabiliser of $i$ in $A_4$, so $g P_i g^{-1} = P_{g(i)}$ ([[grp.actions.stabilisers-conjugate]]). For each $i$ some even permutation moves $i$ (a 3-cycle through $i$), and the $P_j$ are distinct, so $P_i$ is not normal. For example $a P_4 a^{-1} = P_3$.
+
+  So the normal subgroups are $1$, $V$ and $A_4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 336
+  last: 354
+cited_uses:
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.zoo.a4-elements-and-classes
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.zoo.a4-subgroup-lattice
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
+legacy_target: grp.zoo.a4-normal-subgroups
+references:
+- grp.actions.stabilisers-conjugate
+- grp.zoo.a4-elements-and-classes
+- grp.zoo.a4-subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
+  packaging:
+  - Direct; case by case.

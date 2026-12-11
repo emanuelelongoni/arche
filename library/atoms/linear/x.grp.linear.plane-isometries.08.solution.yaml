@@ -1,0 +1,33 @@
+id: x.grp.linear.plane-isometries.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** The class of $\mathrm{Rot}(\theta)$ is $\lbrace \mathrm{Rot}(\theta), \mathrm{Rot}(-\theta) \rbrace$. All the reflections form one class. The classes with one element are those of $\mathrm{Rot}(0)$ and $\mathrm{Rot}(\pi)$. In $D_4$ the four reflections fall into two classes. The rule accepts any angle congruent to the one given modulo $2\pi$ for $\mathrm{Rot}$ (so $\mathrm{Rot}(2\pi - \theta)$ for $\mathrm{Rot}(-\theta)$) and modulo $\pi$ for $\mathrm{Ref}$, and the matrices written out.
+
+  Every element of $O_2$ is a rotation or a reflection, so it is enough to conjugate by each kind. Use (R1)–(R3) and the forms of Exercise 3, $\mathrm{Ref}(\varphi)\mathrm{Rot}(\theta) = \mathrm{Ref}(\varphi - \theta/2)$ and $\mathrm{Rot}(\theta)\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \theta/2)$.
+
+  *Rotations.* $\mathrm{Rot}(\alpha)\mathrm{Rot}(\theta)\mathrm{Rot}(-\alpha) = \mathrm{Rot}(\theta)$ by (R1), and $\mathrm{Ref}(p)\mathrm{Rot}(\theta)\mathrm{Ref}(p)^{-1} = \mathrm{Ref}(p)\mathrm{Rot}(\theta)\mathrm{Ref}(p) = \mathrm{Rot}(-\theta)$ by (R3). So the class is $\lbrace \mathrm{Rot}(\theta), \mathrm{Rot}(-\theta) \rbrace$, which has one element exactly when $2\theta$ is a multiple of $2\pi$, that is for $\mathrm{Rot}(0)$ and $\mathrm{Rot}(\pi)$.
+
+  *Reflections.* $\mathrm{Rot}(\alpha)\mathrm{Ref}(\varphi)\mathrm{Rot}(-\alpha) = \mathrm{Rot}(\alpha)\mathrm{Ref}(\varphi + \alpha/2) = \mathrm{Ref}(\varphi + \alpha)$, and $\mathrm{Ref}(p)\mathrm{Ref}(\varphi)\mathrm{Ref}(p) = \mathrm{Rot}(2(p - \varphi))\mathrm{Ref}(p) = \mathrm{Ref}(2p - \varphi)$. Taking $\alpha = \psi - \varphi$ shows that every reflection $\mathrm{Ref}(\psi)$ is conjugate to $\mathrm{Ref}(\varphi)$, and conjugates of reflections are reflections. So the reflections form one class, which is infinite.
+
+  In words: conjugating the reflection in a line $\ell$ through $0$ by $g \in O_2$ gives the reflection in $g(\ell)$, and $SO_2$ alone can turn any line through $0$ to any other.
+
+  *In $D_4$.* Inside the eight symmetries of the square ([[grp.linear.eg-symmetries-of-the-square-in-o2]]) the available conjugators are $\mathrm{Rot}(k\pi/2)$ and $\mathrm{Ref}(j\pi/4)$ for integers $j, k$, and the mirror angles are $0, \pi/4, \pi/2, 3\pi/4$. Conjugating $\mathrm{Ref}(\varphi)$ by $\mathrm{Rot}(k\pi/2)$ gives $\mathrm{Ref}(\varphi + k\pi/2)$, and by $\mathrm{Ref}(j\pi/4)$ gives $\mathrm{Ref}(j\pi/2 - \varphi)$. In both cases the new angle is $\pm\varphi$ plus a multiple of $\pi/2$. Since $-0 = 0$ and $-\pi/4 \equiv \pi/4$ modulo $\pi/2$, the angles congruent to $0$ modulo $\pi/2$ go to angles of the same kind, and so do those congruent to $\pi/4$. And $\mathrm{Rot}(\pi/2)$ conjugates $\mathrm{Ref}(0)$ to $\mathrm{Ref}(\pi/2)$ and $\mathrm{Ref}(\pi/4)$ to $\mathrm{Ref}(3\pi/4)$. So $\mathrm{Ref}(0)$ and $\mathrm{Ref}(\pi/2)$ form one class (the mirrors through midpoints of sides) and $\mathrm{Ref}(\pi/4)$, $\mathrm{Ref}(3\pi/4)$ another (the diagonals). Classes in a subgroup can be smaller than in the whole group.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 616
+  last: 639
+solves: x.grp.linear.plane-isometries.08
+techniques: []
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.eg-symmetries-of-the-square-in-o2
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The conjugates are computed with the multiplication rules.
+  related_uses:
+  - The class sizes of the dihedral groups, with the split of the reflections when $n$ is even, are in
+    [[grp.zoo.dn]]; the centre found here reappears in Exercise 9. The rule "the conjugate of the reflection
+    in $\ell$ is the reflection in $g(\ell)$" is the plane case of [[grp.actions.stabilisers-conjugate]].

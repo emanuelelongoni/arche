@@ -1,0 +1,27 @@
+id: grp.pgroups.outer-automorphism-of-p-power-order.proof-abelian-case-only
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem of Gaschütz for abelian groups only.**
+
+  *Idea.* In an abelian group every automorphism but the identity is not inner, and an automorphism of order $p$ exists.
+
+  Let $G$ be an abelian $p$-group of order at least $p^2$. Then $c_g(x) = g x g^{-1} = x$ for all $g, x$, so $\operatorname{Inn}(G)$ is trivial. By part 1 of [[grp.pgroups.automorphism-of-order-p]] there is an automorphism of order $p$; it is not the identity, so it is not inner. $\blacksquare$
+
+  **The non-abelian case is not proved in this lesson.** No elementary argument is offered for it, and none of the methods above gives it: part 2 of [[grp.pgroups.automorphism-of-order-p]] produces automorphisms of $p$-power order, but they are inner.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 503
+  last: 514
+cited_uses:
+- atom: grp.pgroups.automorphism-of-order-p
+  citation: '[[grp.pgroups.automorphism-of-order-p]].'
+legacy_target: grp.pgroups.outer-automorphism-of-p-power-order
+references:
+- grp.pgroups.automorphism-of-order-p
+annotations:
+  uses_note:
+  - '[[grp.pgroups.automorphism-of-order-p]].'
+  packaging:
+  - Direct, for one of the two cases of the statement.

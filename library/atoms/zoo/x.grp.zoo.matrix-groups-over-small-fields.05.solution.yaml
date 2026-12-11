@@ -1,0 +1,35 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** In both groups the centraliser is $\lbrace \pm I, \pm u, \pm u^{-1} \rbrace = \left\lbrace \begin{pmatrix} \alpha & \beta \\ 0 & \alpha \end{pmatrix} : \alpha = \pm 1 \right\rbrace$, of order $6$. The class of $u$ has $8$ elements in $GL_2(\mathbb{F}_3)$ and $4$ in $SL_2(\mathbb{F}_3)$. $u$ is conjugate to $u^{-1}$ in $GL_2(\mathbb{F}_3)$, by $d = \operatorname{diag}(1, -1)$, and not in $SL_2(\mathbb{F}_3)$.
+
+  $u$ is not scalar, so the matrices commuting with it are $\alpha I + \beta u = \begin{pmatrix} \alpha + \beta & \beta \\ 0 & \alpha + \beta \end{pmatrix}$ (part 2 of [[grp.zoo.two-by-two-normal-form]]); renaming $\alpha + \beta$ as $\alpha$, these are the matrices $\begin{pmatrix} \alpha & \beta \\ 0 & \alpha \end{pmatrix}$, with determinant $\alpha^2$. They are invertible for $\alpha = \pm 1$ and then have determinant $1$: $2 \cdot 3 = 6$ matrices, all in $SL_2(\mathbb{F}_3)$. By [[grp.actions.orbit-stabiliser-finite-count]] the class has $48/6 = 8$ elements in $GL_2(\mathbb{F}_3)$ and $24/6 = 4$ in $SL_2(\mathbb{F}_3)$.
+
+  $d u d^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = u^{-1}$, and $\det d = -1$. In $SL_2(\mathbb{F}_3)$, a matrix $k$ with $k u k^{-1} = u^{-1}$ would have to be $\begin{pmatrix} \alpha & \beta \\ 0 & -\alpha \end{pmatrix}$ with $-\alpha^2 = 1$, impossible in $\mathbb{F}_3$ (the proof of the data sheet). The class of $u$ in $GL_2(\mathbb{F}_3)$ splits into two classes of $4$ in $SL_2(\mathbb{F}_3)$, one containing $u$ and one containing $u^{-1}$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 733
+  last: 750
+solves: x.grp.zoo.matrix-groups-over-small-fields.05
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.classify-matrices-by-canonical-form]].'
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.classify-matrices-by-canonical-form]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.class-splitting-in-an
+- grp.zoo.psl2-f7-classes-and-simplicity
+- grp.zoo.two-by-two-normal-form
+- tech.act-by-conjugation-on-elements
+- tech.classify-matrices-by-canonical-form
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]], [[tech.classify-matrices-by-canonical-form]].'
+  related_uses:
+  - A class of the larger group splitting in a subgroup of index $2$ is [[grp.permutations.class-splitting-in-an]]
+    for $S_n$ and $A_n$, where a class splits exactly when no odd permutation centralises its elements;
+    here no matrix of determinant $-1$ centralises $u$. The same split over $\mathbb{F}_7$ gives the two
+    classes of order $7$ in [[grp.zoo.psl2-f7-classes-and-simplicity]].

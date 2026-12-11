@@ -1,0 +1,28 @@
+id: x.grp.cosets.quotient-group.24.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Let $H \le G$ with $|H| = |N|$, and let $h \in H$. By Lagrange's theorem in $H$, $|h|$ divides $|H| = |N|$. By [[grp.cosets.order-in-quotient]], the order of $hN$ divides $|h|$, hence divides $|N|$, and it divides $n$. As $\gcd(|N|, n) = 1$, $hN = N$, that is $h \in N$. So $H \subseteq N$, and since both are finite of the same order, $H = N$. $\blacksquare$
+
+  $G$ is finite here, of order $n|N|$ by [[grp.cosets.lifting-from-quotient]], but the argument did not use that. Without the coprimality the statement fails: in $V_4$ each of the three subgroups of order $2$ is normal of index $2$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 1007
+  last: 1022
+solves: x.grp.cosets.quotient-group.24
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.lifting-from-quotient
+- grp.cosets.order-in-quotient
+- grp.solvable.schur-zassenhaus
+- grp.sylow.existence
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - Exercise 8(c) is the step used here. A normal Sylow subgroup is the case where $|N|$ is the full power
+    of a prime ([[grp.sylow.existence]]); the existence of a complement to such an $N$ is [[grp.solvable.schur-zassenhaus]].

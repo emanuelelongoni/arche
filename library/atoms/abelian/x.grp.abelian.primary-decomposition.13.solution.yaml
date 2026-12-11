@@ -1,0 +1,39 @@
+id: x.grp.abelian.primary-decomposition.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Let $\sigma$ be an automorphism of $A$. By Exercise 10(b), $\sigma(A_{p_i}) = A_{p_i}$, so the restriction $\sigma_i$ of $\sigma$ to $A_{p_i}$ is an automorphism of $A_{p_i}$. Define
+
+  $$\Phi(\sigma) = (\sigma_1, \dots, \sigma_m) .$$
+
+  *$\Phi$ is a homomorphism.* The restriction of $\sigma \tau$ to $A_{p_i}$ is the composite of the restrictions, because $\tau$ maps $A_{p_i}$ into $A_{p_i}$.
+
+  *$\Phi$ is injective.* If every $\sigma_i$ is the identity, then for $a = a_1 \cdots a_m$ with $a_i \in A_{p_i}$, $\sigma(a) = \sigma(a_1) \cdots \sigma(a_m) = a_1 \cdots a_m = a$.
+
+  *$\Phi$ is onto.* Given automorphisms $\tau_i$ of $A_{p_i}$, define $\tau(a_1 \cdots a_m) = \tau_1(a_1) \cdots \tau_m(a_m)$. As in Exercise 10(c) this is well defined, a homomorphism, and bijective with inverse built from the $\tau_i^{-1}$; and its restriction to $A_{p_i}$ is $\tau_i$. $\blacksquare$
+
+  (b) **Answer.** $12$ and $4$.
+
+  *$C_2 \times C_6$.* Its $2$-component is a Klein four-group $\lbrace e, s, t, st \rbrace$ and its $3$-component is cyclic of order $3$ (as in Exercise 12 with the factors exchanged). An automorphism of the Klein four-group fixes $e$ and permutes the three elements of order $2$. Every one of the $6$ permutations $\sigma$ of them, extended by $\sigma(e) = e$, is an automorphism. To check $\sigma(ab) = \sigma(a) \sigma(b)$: if $a$ or $b$ is $e$ there is nothing to check; if $a = b \ne e$, both sides are $e$, since every element squares to $e$; if $a, b$ are distinct and not $e$, then $ab$ is the third element $c$ of order $2$, and $\sigma(a) \sigma(b)$ is the product of two distinct elements of order $2$, so it is the third one, which is $\sigma(c)$ because $\sigma$ permutes the three. A cyclic group of order $3$ has $2$ automorphisms, one for each generator the chosen generator can be sent to ([[grp.homs.aut-of-cyclic]]). So there are $6 \cdot 2 = 12$.
+
+  *$C_{12}$.* Its components are cyclic of orders $4$ and $3$, with $2$ automorphisms each ([[grp.homs.aut-of-cyclic]]), so there are $2 \cdot 2 = 4$. This agrees with the count of units modulo $12$: $1, 5, 7, 11$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 685
+  last: 715
+solves: x.grp.abelian.primary-decomposition.13
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.elementary-abelian
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The automorphism group of a finite nilpotent group splits over its Sylow subgroups in the same way.
+    The automorphism group of an elementary abelian group of order $p^k$ is a general linear group ([[grp.pgroups.elementary-abelian]]),
+    which is where the $6$ for the Klein four-group comes from.

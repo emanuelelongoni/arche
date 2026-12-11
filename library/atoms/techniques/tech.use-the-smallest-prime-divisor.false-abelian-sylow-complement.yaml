@@ -1,0 +1,20 @@
+id: tech.use-the-smallest-prime-divisor.false-abelian-sylow-complement
+kind: refuted-claim
+cluster: techniques
+status: draft
+body: |-
+  **False: "a Sylow $p$-subgroup that is abelian, for $p$ the smallest prime, has a normal $p$-complement"; and "a cyclic Sylow subgroup for any prime has one".**
+
+  *Why it is tempting.* The proof in the cyclic case needed $P$ to lie in the centre of its normaliser, that is $N_G(P) = C_G(P)$. An abelian $P$ is only known to lie in its own centraliser, $P \le C_G(P)$, which is weaker; the two conditions are easily confused. The second version drops the word "smallest", which the statement can seem to carry for no reason.
+
+  *A witness to the first.* $A_4$ with $p = 2$: the Sylow $2$-subgroup $V_4$ is abelian, and a normal $2$-complement would be a normal subgroup of order $3$, but $A_4$ has four subgroups of order $3$, all conjugate. No smaller witness exists: below $12$, the orders with a non-cyclic Sylow subgroup for their smallest prime are $4$, $8$ and $9$, prime powers, where the trivial subgroup is a normal complement. This is also [[grp.extensions.false-smallest-prime-abelian-sylow]].
+
+  *A witness to the second.* $S_3$ with the prime $3$: the Sylow $3$-subgroup $A_3$ is cyclic, and a normal $3$-complement would be a normal subgroup of order $2$, which $S_3$ does not have.
+
+  *The step that breaks.* $N_G(P)/C_G(P)$ embeds in $\operatorname{Aut}(P)$, and its order divides $|G|$ and is prime to $p$. The argument needs it to be $1$, which follows when no prime factor of $|\operatorname{Aut}(P)|$ other than $p$ divides $|G|$; for a cyclic $P$ and the smallest prime $p$, those other factors divide $p - 1$, and that is where the argument breaks for other $P$ or other $p$. For $A_4$, $N_G(V_4)/C_G(V_4) = A_4/V_4$ has order $3$, which divides $|\operatorname{Aut}(V_4)| = 6$ and $|A_4|$: the factor $3$ is a prime of $|\operatorname{Aut}(P)|$ larger than $p$. For $S_3$, $N_G(A_3)/C_G(A_3) = S_3/A_3$ has order $2$, which divides $|\operatorname{Aut}(C_3)| = 2$ and $|S_3|$: the factor $2$ of $p - 1$ divides $|G|$ because $3$ is not the smallest prime.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 204
+  last: 214
+references:
+- grp.extensions.false-smallest-prime-abelian-sylow

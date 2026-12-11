@@ -1,0 +1,20 @@
+id: grp.free.false-order-is-the-product-of-exponents
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False: "$\langle a, b \mid a^m, b^n, b a b^{-1} a^{-t} \rangle$ has order $mn$."**
+
+  *Why it is tempting.* The relators turn every word into one of the $mn$ words $a^i b^j$, no relator visibly identifies two of them, and for the familiar choices ($t = 1$, or $n = 2$ and $t = -1$) the order is $mn$.
+
+  *Witnesses.* $(m, n, t) = (3, 3, 2)$: order $3$, since $a = b^3 a b^{-3} = a^8$ gives $a^7 = e$, and with $a^3 = e$, $a = e$. $(5, 2, 2)$: order $2$, since $a = a^4$ gives $a^3 = e$, and with $a^5 = e$, $a = e$. $(9, 2, 2)$: order $6$, since $a^3 = e$ but $a$ need not be $e$ (the example above).
+
+  *Where the argument fails.* Normal forms give only $\lvert G \rvert \le mn$. The other inequality needs a model in which the $mn$ normal forms have different values, and by [[grp.free.metacyclic-presentation]] such a model exists exactly when $t^n \equiv 1 \pmod m$; here $2^3 = 8 \not\equiv 1 \pmod 3$, $2^2 = 4 \not\equiv 1 \pmod 5$ and $4 \not\equiv 1 \pmod 9$. The same error in the language of lesson 01 is [[grp.free.false-count-of-normal-forms-is-the-order]] and [[grp.free.false-relation-exponent-is-the-order]].
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 489
+  last: 497
+references:
+- grp.free.false-count-of-normal-forms-is-the-order
+- grp.free.false-relation-exponent-is-the-order
+- grp.free.metacyclic-presentation

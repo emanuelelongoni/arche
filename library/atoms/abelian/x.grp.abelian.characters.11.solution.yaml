@@ -1,0 +1,32 @@
+id: x.grp.abelian.characters.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *The first.* $HK = \lbrace hk : h \in H, k \in K \rbrace$ is a subgroup since $G$ is abelian. A character trivial on $HK$ is trivial on $H$ and on $K$, which lie in $HK$. Conversely, if $\chi$ is trivial on $H$ and on $K$, then $\chi(hk) = \chi(h)\chi(k) = 1$. So $(HK)^\perp = H^\perp \cap K^\perp$.
+
+  *The second.* Put $Y = H^\perp K^\perp$, a subgroup of $\widehat{G}$ since $\widehat{G}$ is abelian. Since $H \cap K \le H$, part 4 of [[grp.abelian.annihilator-correspondence]] gives $H^\perp \le (H \cap K)^\perp$; likewise $K^\perp \le (H \cap K)^\perp$; so $Y \le (H \cap K)^\perp$. For the reverse, by part 3 of the correspondence $Y = L^\perp$ with $L = Y_\perp$. From $H^\perp \le Y = L^\perp$, part 4 gives $L \le H$; likewise $L \le K$. So $L \le H \cap K$, and part 4 once more gives $(H \cap K)^\perp \le L^\perp = Y$. $\blacksquare$
+
+  The second identity can also be had from the first by sizes: $|H^\perp K^\perp| = |H^\perp| |K^\perp| / |H^\perp \cap K^\perp| = [G : H][G : K] / [G : HK]$, and the product formula $|HK| = |H||K| / |H \cap K|$ ([[grp.cosets.product-formula]]) turns this into $[G : H \cap K]$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 878
+  last: 897
+solves: x.grp.abelian.characters.11
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]].'
+references:
+- grp.abelian.annihilator-correspondence
+- grp.cosets.product-formula
+- grp.homs.correspondence
+- grp.order.lattice
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]].'
+  related_uses:
+  - An inclusion-reversing bijection between two sets of subgroups exchanges the smallest subgroup containing
+    two given ones with the largest contained in both; the same exchange of joins and meets is in the
+    correspondence theorem [[grp.homs.correspondence]] (where inclusion is kept) and in the lattice theory
+    of [[grp.order.lattice]].

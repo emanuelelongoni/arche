@@ -1,0 +1,20 @@
+id: grp.sylow.sylow-of-sn.proof-recursion-and-index.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: '**Comparing the two proofs.** Both build the same subgroup; they differ in how they show that it
+  is large enough. Proof A counts multiples of $p^i$ among $1, \dots, n$ (Legendre''s count) and compares
+  with $|W_k|$ by a closed formula. Proof B never counts multiples of $p^i$: it matches the recursion
+  $|W_k| = p |W_{k-1}|^p$ with a recursion for the factorial, run by run, and handles general $n$ by showing
+  that the block stabiliser $Y$ has index prime to $p$. Proof B shows more: any subgroup containing $Y$,
+  such as the stabiliser of the set of blocks, has index prime to $p$ too. Proof A gives the formula $e
+  = \sum_i \lfloor n/p^i \rfloor$ directly, and that is the form to use when $n$ is given in base ten.
+  The two ideas are different: one is a count of divisors, the other a recursion through blocks.'
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 209
+  last: 236
+source_proof_group:
+- grp.sylow.sylow-of-sn.proof-legendre-and-wreath
+- grp.sylow.sylow-of-sn.proof-recursion-and-index
+references: []

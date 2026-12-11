@@ -1,0 +1,28 @@
+id: grp.abelian.primary-decomposition-unique.proof-compare-sizes
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of uniqueness, for finite $A$: an inclusion and a count.**
+
+  *Idea.* Each $B_j$ sits inside $A_{r_j}$, and the two have the same size.
+
+  Every element of $B_j$ has order dividing $|B_j|$ by Lagrange's theorem, and $|B_j|$ is a power of $r_j$, so $B_j \subseteq A_{r_j}$. Since $\mu : B_1 \times \cdots \times B_k \to A$ is a bijection, $|A| = |B_1| \cdots |B_k|$. Each $|B_j|$ is a power $r_j^{f_j}$ with $f_j \ge 1$, because $B_j$ is non-trivial. So by unique factorisation the primes dividing $|A|$ are exactly $r_1, \dots, r_k$, and $r_j^{f_j}$ is the exact power of $r_j$ dividing $|A|$. By part 2 of [[grp.abelian.primary-decomposition]], $|A_{r_j}| = r_j^{f_j} = |B_j|$. A subset of a finite set with the same number of elements is the whole set, so $B_j = A_{r_j}$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 293
+  last: 302
+cited_uses:
+- atom: grp.abelian.primary-decomposition
+  citation: '[[grp.cosets.lagrange]], [[grp.abelian.primary-decomposition]] (part 2).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.abelian.primary-decomposition]] (part 2).'
+legacy_target: grp.abelian.primary-decomposition-unique
+references:
+- grp.abelian.primary-decomposition
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.abelian.primary-decomposition]] (part 2).'
+  packaging:
+  - 'Direct: an inclusion, then equal sizes.'

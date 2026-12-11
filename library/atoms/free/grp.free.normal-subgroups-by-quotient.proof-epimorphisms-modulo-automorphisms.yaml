@@ -1,0 +1,35 @@
+id: grp.free.normal-subgroups-by-quotient.proof-epimorphisms-modulo-automorphisms
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on normal subgroups with a given quotient.**
+
+  *Idea.* $\mathrm{Aut}(Q)$ acts on $\mathrm{Epi}(G, Q)$ by composition. The action is free, and its orbits are exactly the sets of epimorphisms with one kernel. So each normal subgroup with quotient $Q$ accounts for exactly $\lvert \mathrm{Aut}(Q) \rvert$ epimorphisms.
+
+  *Statement 1.* For $f \in \mathrm{Epi}(G, Q)$, [[grp.homs.first-isomorphism]] gives $G/\ker f \cong Q$. Conversely, if $N \trianglelefteq G$ and $\psi \colon G/N \to Q$ is an isomorphism, then $\psi \circ q$, where $q \colon G \to G/N$ is the quotient map, is onto with kernel $N$.
+
+  *Statement 2.* Let $f, f'$ be epimorphisms with the same kernel $N$, and let $q \colon G \to G/N$ be the quotient map. By [[grp.homs.first-isomorphism]] there are isomorphisms $\bar f, \bar f' \colon G/N \to Q$ with $f = \bar f \circ q$ and $f' = \bar f' \circ q$. Then $\alpha = \bar f' \circ \bar f^{-1}$ is an automorphism of $Q$, and $\alpha \circ f = \bar f' \circ \bar f^{-1} \circ \bar f \circ q = f'$. Conversely, if $f' = \beta \circ f$ with $\beta \in \mathrm{Aut}(Q)$, then $f'(g) = e$ exactly when $f(g) = \beta^{-1}(e) = e$, so $\ker f' = \ker f$. The automorphism is unique: if $\alpha \circ f = \beta \circ f$ then $\alpha$ and $\beta$ agree on $f(G) = Q$.
+
+  *Statement 3.* The group $\mathrm{Aut}(Q)$ acts on $\mathrm{Epi}(G, Q)$ by $\alpha \cdot f = \alpha \circ f$: a composite of a surjection and an automorphism is a surjective homomorphism, $\mathrm{id} \circ f = f$, and $(\alpha\beta) \circ f = \alpha \circ (\beta \circ f)$. By statement 2 the orbits are exactly the sets of epimorphisms with one kernel, and each orbit has $\lvert \mathrm{Aut}(Q) \rvert$ elements, because $\alpha \mapsto \alpha \circ f$ is injective. By statement 1 the orbits correspond one to one with the normal subgroups $N$ with $G/N \cong Q$. The set $\mathrm{Epi}(G, Q)$ is finite: if $s_1, \dots, s_d$ generate $G$, an epimorphism is fixed by $(f(s_1), \dots, f(s_d))$, so there are at most $|Q|^d$. Dividing the number of epimorphisms by the common size of the orbits gives the formula. $\blacksquare$
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 318
+  last: 331
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
+legacy_target: grp.free.normal-subgroups-by-quotient
+references:
+- grp.foundations.check-on-generators
+- grp.homs.automorphism-group
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
+  packaging:
+  - Direct; an action of $\mathrm{Aut}(Q)$ whose orbits are counted.

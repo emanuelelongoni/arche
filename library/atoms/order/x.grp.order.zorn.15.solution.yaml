@@ -1,0 +1,36 @@
+id: x.grp.order.zorn.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Missing step.** Let $x, x' \in \operatorname{dom} u$ with $u(x) = u(x')$. The pairs $(x, u(x))$ and $(x', u(x'))$ lie in the graphs of members $f$ and $g$ of $\mathcal{C}$. These are comparable, say $f \le g$, so both pairs lie in the graph of $g$: $g(x) = u(x) = u(x') = g(x')$. As $g$ is injective, $x = x'$.
+
+  By [[grp.order.zorn-for-set-families]] there is then a maximal injective partial function $f$. If some $x \in X$ is outside $\operatorname{dom} f$ and some $y \in Y$ is outside the image of $f$, then $f$ together with $x \mapsto y$ is a larger injective partial function; so $f$ is defined on all of $X$, or its image is all of $Y$. In the first case $f$ is an injection $X \to Y$; in the second its inverse is an injection $Y \to X$. The next lesson returns to this.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 892
+  last: 911
+solves: x.grp.order.zorn.15
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]: injectivity is a condition on two points,
+    which lie in one member. [[tech.take-a-maximal-object-by-zorn]]: once unions of chains stay in the
+    family, Zorn''s lemma for families gives a maximal injective partial function.'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]: injectivity is a condition on two points,
+    which lie in one member. [[tech.take-a-maximal-object-by-zorn]]: once unions of chains stay in the
+    family, Zorn''s lemma for families gives a maximal injective partial function.'
+references:
+- grp.order.eg-partial-functions
+- grp.order.inductive-properties-of-subgroups.proof-zorn-on-subgroups-with-the-property
+- grp.order.zorn-for-set-families
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.finitely-many-elements-lie-in-one-member]]: injectivity is a condition on two points, which
+    lie in one member. [[tech.take-a-maximal-object-by-zorn]]: once unions of chains stay in the family,
+    Zorn''s lemma for families gives a maximal injective partial function.'
+  related_uses:
+  - '[[grp.order.eg-partial-functions]]; [[grp.order.inductive-properties-of-subgroups.proof-zorn-on-subgroups-with-the-property]];
+    Exercise 2(h).'

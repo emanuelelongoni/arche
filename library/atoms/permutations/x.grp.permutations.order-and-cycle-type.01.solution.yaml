@@ -1,0 +1,32 @@
+id: x.grp.permutations.order-and-cycle-type.01.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $(1\,3\,5)(2\,7)(4\,8)$, order $6$. (b) $(1\,2\,3\,4\,5)$, order $5$. (c) $(1\,2\,3\,4\,5\,6)$, order $6$. (d) $(1\,3\,9\,5\,4)(2\,6\,7\,10\,8)$, order $5$.
+
+  (a) Follow $1$: $1 \mapsto 3 \mapsto 5 \mapsto 1$. Then $2 \mapsto 7 \mapsto 2$, then $4 \mapsto 8 \mapsto 4$, and $6$ is fixed. The lengths are $3, 2, 2$, so the order is $\operatorname{lcm}(3, 2, 2) = 6$ by [[grp.permutations.order-from-cycle-type]].
+
+  (b) The factors overlap, so first find the disjoint form, applying $(3\,4\,5)$ first: $1 \mapsto 1 \mapsto 2$, $2 \mapsto 2 \mapsto 3$, $3 \mapsto 4 \mapsto 4$, $4 \mapsto 5 \mapsto 5$, $5 \mapsto 3 \mapsto 1$. So the product is the $5$-cycle $(1\,2\,3\,4\,5)$, of order $5$.
+
+  (c) Apply the factors from the right. The point $1$ is moved only by $(1\,2)$, so $1 \mapsto 2$. The point $2$ is fixed by $(5\,6)$, $(4\,5)$ and $(3\,4)$, sent to $3$ by $(2\,3)$, and $3$ is fixed by $(1\,2)$; so $2 \mapsto 3$. In the same way $3 \mapsto 4$ and $4 \mapsto 5$, and $5 \mapsto 6$. Finally $6 \mapsto 5 \mapsto 4 \mapsto 3 \mapsto 2 \mapsto 1$. So the product is $(1\,2\,3\,4\,5\,6)$, of order $6$.
+
+  (d) $1 \mapsto 3 \mapsto 9 \mapsto 27 - 22 = 5 \mapsto 15 - 11 = 4 \mapsto 12 - 11 = 1$, and $2 \mapsto 6 \mapsto 18 - 11 = 7 \mapsto 21 - 11 = 10 \mapsto 30 - 22 = 8 \mapsto 24 - 22 = 2$. The map is a permutation because $3$ is invertible modulo $11$, and its two cycles have length $5$, so its order is $5$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 380
+  last: 407
+solves: x.grp.permutations.order-and-cycle-type.01
+techniques: []
+references:
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.order-from-cycle-type
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. Each part decomposes the permutation into disjoint cycles by following points
+    and then reads the order from [[grp.permutations.order-from-cycle-type]].
+  related_uses:
+  - Part (d) is the permutation of the non-zero residues modulo $11$ given by multiplying by $3$; its
+    cycles all have the length of the multiplicative order of $3$, as in [[grp.zoo.units-mod-n]]. Part
+    (c) writes a $6$-cycle as a product of transpositions, the theme of [[grp.permutations.cycle-as-transpositions]].

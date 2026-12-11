@@ -1,0 +1,40 @@
+id: grp.order.every-set-a-group.proof-multiply-into-a-well-ordered-part
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of statement 2 (outline): multiply into a well-ordered part.**
+
+  *Idea.* Glue to $X$ a well-ordered set $W$ too large to inject into $X$, and put a group structure on the union. Left multiplication by $x \in X$ is injective, so it cannot send all of $W$ into $X$; the least $w$ with $xw \in W$, together with $xw$, pins down $x$. So $X$ injects into the well-ordered set $W \times W$.
+
+  *Status.* An outline only in that it quotes Hartogs' lemma, in the form: (O3') for every set $X$ there is a well-ordered set $W$ such that no map $W \to X$ is injective. That is (O3) of Proof B of [[grp.order.bourbaki-witt]], with $W = h(X)$ ordered as an ordinal, and it is a theorem of ZF. Everything else is proved here.
+
+  *The proof.* By the round of implications ([[grp.order.zorn-equivalents]], the step W ⇒ AC), it is enough to show that every set $X$ has a well-ordering. If $X$ is empty, the empty order is one. Otherwise take $W$ as in (O3'). It is non-empty, since the empty map into $X$ is injective. Let $X' = X \times \lbrace 0 \rbrace$ and $W' = W \times \lbrace 1 \rbrace$, disjoint copies of $X$ and $W$, and give $W'$ the order of $W$. By hypothesis the non-empty set $Y = X' \cup W'$ carries a group structure; write its operation as juxtaposition.
+
+  Let $x \in X'$. The map $W' \to Y$, $w \mapsto xw$, is injective, since $xw = xw'$ gives $w = w'$ on multiplying on the left by $x^{-1}$. Its values cannot all lie in $X'$: otherwise the composite $w \mapsto (w, 1) \mapsto x(w, 1) \mapsto z$, where $x(w, 1) = (z, 0)$, would be an injective map $W \to X$, which does not exist. So the set of $w \in W'$ with $xw \in W'$ is non-empty. Let $w_x$ be its least element, and $v_x = x w_x \in W'$. Then $x = v_x w_x^{-1}$, so $x$ is determined by the pair $(w_x, v_x)$: the map $x \mapsto (w_x, v_x)$ from $X'$ to $W' \times W'$ is injective, and it is defined by a rule, with no choice.
+
+  Order $W' \times W'$ lexicographically: $(w, v) < (w', v')$ when $w < w'$, or $w = w'$ and $v < v'$. This is a well-ordering: a non-empty subset has a least first entry $w$, and among its pairs with first entry $w$ a least second entry (Exercise 16(b)). Pull it back along the injection: for $x, y \in X'$ put $x \le y$ when $(w_x, v_x) \le (w_y, v_y)$. Antisymmetry holds because the map is injective, totality and transitivity are inherited, and a non-empty $S \subseteq X'$ has as least element the $x \in S$ whose image is least among the images of $S$. So $X'$, and with it $X$, has a well-ordering. $\blacksquare$
+
+  The proof used only that left multiplication by $x$ is injective and that $x$ can be recovered from $x w$ and $w$; any operation on $Y$ with these two cancellation properties would do.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 439
+  last: 458
+cited_uses:
+- atom: grp.foundations.group
+  citation: (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
+- atom: grp.order.chain-conditions
+  citation: (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
+- atom: grp.order.zorn-equivalents
+  citation: (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
+legacy_target: grp.order.every-set-a-group
+references:
+- grp.foundations.group
+- grp.order.bourbaki-witt
+- grp.order.chain-conditions
+- grp.order.zorn-equivalents
+annotations:
+  uses_note:
+  - (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
+  packaging:
+  - 'Direct: an explicit injection into a well-ordered set.'

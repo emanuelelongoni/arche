@@ -1,0 +1,30 @@
+id: x.tech.count-fixed-points-mod-p.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group is a $p$-group, which suggests the move; but the move gives only that the centre is non-trivial, which is a known theorem (line E). The real work is to show that the centre cannot be exactly of order $p$, and that is an argument about the quotient by the centre.
+
+  **Answer.** E, B, H, A, F, D. Lines C and G do not belong.
+
+  Line C is false: $C_{p^2}$ has elements of order $p^2$. Line G asserts that $G$ is a direct product of two subgroups of order $p$, which is false for $C_{p^2}$ (it has only one subgroup of order $p$); and it is not needed.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 461
+  last: 487
+solves: x.tech.count-fixed-points-mod-p.12
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]],
+    whose proof is the argument of Problem 1 of this lesson; here it is used, not proved.'
+references:
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]], whose
+    proof is the argument of Problem 1 of this lesson; here it is used, not proved.'
+  related_uses:
+  - '[[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]]; [[grp.pgroups.centre-index-at-least-p-squared]].'

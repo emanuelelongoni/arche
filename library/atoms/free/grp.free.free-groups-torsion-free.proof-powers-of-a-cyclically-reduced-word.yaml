@@ -1,0 +1,35 @@
+id: grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the torsion theorem: powers of a cyclically reduced word do not cancel.**
+
+  *Idea.* Conjugate $g$ to its cyclic reduction $c$. The powers of $c$ are concatenations with nothing to cancel, so they are long words, and conjugating back by $u$ adds the same $u$ and $u^{-1}$ at the ends without cancelling either.
+
+  Let $n \ge 1$. In $F$, $g^n = (u c u^{-1})(u c u^{-1}) \cdots (u c u^{-1}) = u\, c^n u^{-1}$, since each inner $u^{-1} u$ is $e$. By statement 1 of [[grp.free.cyclically-reduced-word]] the word $c^n$, $n$ copies of $c$, is reduced and cyclically reduced, so it is the power $c^n$ in $F$. Let $\alpha$ and $\omega$ be the first and last letters of $c$; they are also the first and last letters of $c^n$. If $u = \epsilon$ the word $u\, c^n u^{-1}$ is $c^n$, which is reduced. If $u \ne \epsilon$, let $z$ be its last letter. The junctions of the concatenation $u\, c^n u^{-1}$ are $z\, \alpha$ and $\omega\, z^{-1}$, the same pairs as the junctions of $u\, c\, u^{-1}$, which is reduced; so neither is an inverse pair, and $u\, c^n u^{-1}$ is reduced as written. It has the form of statement 2 of [[grp.free.cyclically-reduced-word]] with $c^n$ cyclically reduced, so $c^n$ is the cyclic reduction of $g^n$, and $\ell(g^n) = 2\ell(u) + n\ell(c)$.
+
+  For $n \le -1$, $g^n = (g^{|n|})^{-1}$ is the formal inverse of the reduced word $u\, c^{|n|} u^{-1}$ (statement 1 of [[grp.free.reduced-words-form-a-group]]). By statement 5 of [[grp.free.word-monoid]] that formal inverse is $u\, (c^{-1})^{|n|} u^{-1}$, a reduced word, of the same length $2\ell(u) + |n|\ell(c)$; and $(c^{-1})^{|n|}$ is cyclically reduced by statement 1 of [[grp.free.cyclically-reduced-word]], so it is the cyclic reduction of $g^n$.
+
+  Since $c \ne \epsilon$, $\ell(c) \ge 1$ and $\ell(g^n) \ge |n| \ge 1$ for $n \ne 0$. So $g^n$ is not the empty word, that is $g^n \ne e$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 240
+  last: 253
+cited_uses:
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
+- atom: grp.free.word-monoid
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
+legacy_target: grp.free.free-groups-torsion-free
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.reduced-words-form-a-group
+- grp.free.word-monoid
+annotations:
+  uses_note:
+  - '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
+  packaging:
+  - Direct.

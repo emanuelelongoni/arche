@@ -1,0 +1,41 @@
+id: x.grp.permutations.cycles.21.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  *One cycle first.* Let $c = (a_0\,a_1\,\dots\,a_{k-1})$ with $k \ge 2$, and read indices modulo $k$, so that $c(a_i) = a_{i+1}$. Define $s$ and $t$ on the support of $c$ by
+
+  $$s(a_i) = a_{-i}, \qquad t(a_i) = a_{1-i},$$
+
+  and let both fix every other point. Each is a bijection and its own inverse, since $-(-i) = i$ and $1 - (1 - i) = i$; so $s$ and $t$ are involutions. And $ts(a_i) = t(a_{-i}) = a_{1 - (-i)} = a_{i+1} = c(a_i)$, while both sides fix the points outside the support. So $c = ts$. On the indices, $s$ and $t$ are the reflections $i \mapsto -i$ and $i \mapsto 1 - i$ of the integers modulo $k$, and their composite is the rotation $i \mapsto i + 1$.
+
+  *Any permutation.* Write $\sigma = c_1 \cdots c_r$ as a product of disjoint cycles ([[grp.permutations.cycle-decomposition]]) and, for each $j$, $c_j = t_j s_j$ as above, with $s_j$ and $t_j$ supported on the support of $c_j$. Let $s = s_1 \cdots s_r$ and $t = t_1 \cdots t_r$. Factors with different $j$ are disjoint, so they commute ([[grp.permutations.disjoint-permutations-commute]]). Hence $s^2 = s_1^2 \cdots s_r^2 = e$, likewise $t^2 = e$, and
+
+  $$ts = t_1 \cdots t_r\, s_1 \cdots s_r = (t_1 s_1)(t_2 s_2) \cdots (t_r s_r) = c_1 \cdots c_r = \sigma,$$
+
+  where each $s_j$ is moved left past the $t_i$ and $s_i$ with $i \ne j$, all disjoint from it. For $\sigma = e$ take $s = t = e$.
+
+  *The example.* With $a_0, \dots, a_4 = 1, \dots, 5$: $s$ fixes $1$ and swaps $a_1 \leftrightarrow a_4$, $a_2 \leftrightarrow a_3$, so $s = (2\,5)(3\,4)$; $t$ swaps $a_0 \leftrightarrow a_1$, $a_2 \leftrightarrow a_4$ and fixes $a_3$, so $t = (1\,2)(3\,5)$. Check from the right: $1 \mapsto 1 \mapsto 2$, $2 \mapsto 5 \mapsto 3$, $3 \mapsto 4 \mapsto 4$, $4 \mapsto 3 \mapsto 5$, $5 \mapsto 2 \mapsto 1$. So $(1\,2)(3\,5) \cdot (2\,5)(3\,4) = (1\,2\,3\,4\,5)$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 1003
+  last: 1028
+solves: x.grp.permutations.cycles.21
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]]: a $k$-cycle is modelled as the rotation $i \mapsto
+    i + 1$ of the integers modulo $k$, where it is visibly the composite of two reflections.'
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.false-two-involutions-generate-sn
+- grp.zoo.dn
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]]: a $k$-cycle is modelled as the rotation $i \mapsto i +
+    1$ of the integers modulo $k$, where it is visibly the composite of two reflections.'
+  related_uses:
+  - 'This is the fact that a rotation of a regular polygon is a product of two reflections, in the dihedral
+    groups ([[grp.zoo.dn]]). It does not mean that two involutions generate $S_n$: the two found here
+    depend on $\sigma$, and two involutions generate only a dihedral group ([[grp.permutations.false-two-involutions-generate-sn]]).'

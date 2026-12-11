@@ -1,0 +1,32 @@
+id: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (symmetric and alternating groups).** For every $n \ge 1$, $S_n' = A_n$.
+
+  For $n \le 2$ both are trivial, since $S_1$ and $S_2$ are abelian and $A_1 = A_2 = \lbrace e \rbrace$. Let $n \ge 3$.
+
+  *$S_n' \le A_n$, by the sign.* The sign is a homomorphism from $S_n$ onto the group $\lbrace \pm 1 \rbrace$, which is abelian, and its kernel is $A_n$ ([[grp.permutations.sign]]). By [[grp.solvable.abelianisation-universal-property]] (or directly: $\operatorname{sgn}[a,b] = \operatorname{sgn}(a)\operatorname{sgn}(b)\operatorname{sgn}(a)^{-1}\operatorname{sgn}(b)^{-1} = 1$), every commutator is even, so $S_n' \le A_n$.
+
+  *$A_n \le S_n'$, first route: every $3$-cycle is a commutator.* For distinct points $a, b, c$,
+
+  $$[(a\,b), (a\,c)] = (a\,b)(a\,c)(a\,b)(a\,c) = (a\,b\,c) .$$
+
+  To check it, follow each point through the four factors from right to left: $a \mapsto c \mapsto c \mapsto a \mapsto b$; $b \mapsto b \mapsto a \mapsto c \mapsto c$; $c \mapsto a \mapsto b \mapsto b \mapsto a$; every other point is fixed. So every $3$-cycle lies in $S_n'$, and the $3$-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]).
+
+  *$A_n \le S_n'$, second route: one $3$-cycle and normality.* Only one commutator is needed: $(1\,2\,3) = [(1\,2), (1\,3)]$ lies in $S_n'$. Since $S_n'$ is normal ([[grp.solvable.abelian-quotient-criterion]]), it contains every conjugate $\sigma (1\,2\,3) \sigma^{-1} = (\sigma(1)\,\sigma(2)\,\sigma(3))$, and choosing $\sigma$ with $\sigma(1) = a$, $\sigma(2) = b$, $\sigma(3) = c$ gives every $3$-cycle $(a\,b\,c)$ ([[grp.permutations.conjugacy-is-cycle-type]]). Again the $3$-cycles generate $A_n$.
+
+  So $S_n' = A_n$, and $S_n^{\mathrm{ab}} = S_n / A_n$ is cyclic of order $2$ for $n \ge 2$.
+
+  *The alternating groups $A_3$ and $A_4$.* $A_3$ is cyclic of order $3$, hence abelian, so $A_3' = \lbrace e \rbrace$. For $A_4$, let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. It is a subgroup, and normal in $A_4$ because conjugation preserves cycle type and $V_4$ consists of $e$ and all the elements of cycle type $2+2$. The quotient $A_4/V_4$ has order $12/4 = 3$, so it is cyclic and abelian, and $A_4' \le V_4$ by [[grp.solvable.abelian-quotient-criterion]]. Conversely, $[(1\,2\,3), (1\,2\,4)] = (1\,2)(3\,4)$ lies in $A_4'$. Conjugating it by $(1\,2\,3)$ relabels $1 \to 2 \to 3 \to 1$ and gives $(2\,3)(1\,4) = (1\,4)(2\,3)$; conjugating by $(1\,3\,2)$ gives $(3\,1)(2\,4) = (1\,3)(2\,4)$. Since $A_4'$ is normal in $A_4$, it contains all three, so $A_4' = V_4$ and $A_4^{\mathrm{ab}}$ is cyclic of order $3$. In particular $A_4' \ne A_4 \cap S_4'$, since $A_4 \cap S_4' = A_4$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 268
+  last: 286
+references:
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.sign
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.abelianisation-universal-property

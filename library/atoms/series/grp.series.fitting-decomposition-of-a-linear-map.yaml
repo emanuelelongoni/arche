@@ -1,0 +1,18 @@
+id: grp.series.fitting-decomposition-of-a-linear-map
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the Fitting decomposition of a linear map).** Let $V$ be a vector space of finite dimension $d$ over a field $F$, and let $T : V \to V$ be a linear map. Then there is an integer $n$ with $0 \le n \le d$ such that $\operatorname{im} T^m = \operatorname{im} T^n$ and $\ker T^m = \ker T^n$ for all $m \ge n$, and for any such $n$
+
+  $$V = \operatorname{im} T^n \oplus \ker T^n .$$
+
+  Both summands are mapped into themselves by $T$. The restriction of $T$ to $\operatorname{im} T^n$ is invertible, and the restriction of $T$ to $\ker T^n$ is nilpotent. In particular $V = \operatorname{im} T^d \oplus \ker T^d$.
+
+  This is [[grp.series.fitting-lemma-with-operators]] for the additive group of $V$ with the scalars as operators. It is not Fitting's lemma for the bare abelian group $V$, which need not satisfy either chain condition.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 234
+  last: 242
+references:
+- grp.series.fitting-lemma-with-operators

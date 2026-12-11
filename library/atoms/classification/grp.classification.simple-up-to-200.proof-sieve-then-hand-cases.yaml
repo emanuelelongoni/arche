@@ -1,0 +1,102 @@
+id: grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the theorem on simple groups up to 200.**
+
+  *Idea.* Run the four tests over every order; they leave seven orders from $60$ to $200$, and each of the five that are not $60$ or $168$ falls to a count or to an argument of its own.
+
+  Let $G$ be a non-abelian simple group of order $n \le 200$. By [[grp.sylow.no-simple-below-60]], $n \ge 60$. By [[grp.classification.simple-order-filters]], $n$ passes the sieve. The table [[grp.classification.eg-sieve-table]], computed by the script, lists every $n \le 200$ that passes the sieve: $56, 60, 105, 120, 132, 144, 168, 180$. So $n$ is one of $60, 105, 120, 132, 144, 168, 180$.
+
+  *Order 105.* Here $105 = 3 \cdot 5 \cdot 7$. The values allowed for $n_7$ are the divisors of $15$ that are $1$ modulo $7$: $1$ and $15$; for $n_5$, the divisors of $21$ that are $1$ modulo $5$: $1$ and $21$. Part 3 of the theorem on filters gives $n_7 = 15$ and $n_5 = 21$. Distinct subgroups of prime order meet only in $e$ ([[grp.sylow.elements-of-order-p]]), so $G$ has $15 \cdot 6 = 90$ elements of order $7$ and $21 \cdot 4 = 84$ of order $5$: $174$ elements, more than $105$.
+
+  *Order 132.* Here $132 = 2^2 \cdot 3 \cdot 11$. The values allowed for $n_{11}$ are the divisors of $12$ that are $1$ modulo $11$: $1$ and $12$; so $n_{11} = 12$, giving $12 \cdot 10 = 120$ elements of order $11$. The values allowed for $n_3$ are the divisors of $44$ that are $1$ modulo $3$: $1$, $4$ and $22$. Part 3 excludes $1$ and part 5 excludes $4$, since $132$ does not divide $12$; so $n_3 = 22$, giving $44$ elements of order $3$. That is $164$ elements, more than $132$.
+
+  *Orders 120, 144 and 180.* No group of order $120$ is simple ([[grp.classification.no-simple-of-order-120]]), none of order $144$ ([[grp.classification.eg-order-144]]), and none of order $180$ ([[grp.classification.no-simple-of-order-180]]).
+
+  So $n = 60$ or $n = 168$. Both occur. $A_5$ is simple ([[grp.permutations.a5-simple]]) and has order $5!/2 = 60$. The group $\mathrm{SL}_2(\mathbb{F}_7)$ has order $(7^2 - 1)(7^2 - 7)/(7 - 1) = 336$, its centre is $\lbrace I, -I \rbrace$, and $\mathrm{PSL}_2(\mathbb{F}_7)$ is the quotient, of order $168$; it is simple by [[grp.linear.psl-simple]], quoted. $\blacksquare$
+
+
+  Only one idea is given for the theorem as a whole. Another arrangement sorts the orders into families first (orders $pq$, $p^2 q$, $pqr$, twice an odd number, $p^a m$ with $m < p$) and treats the rest by hand; it uses the same arguments in a different order.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 256
+  last: 275
+cited_uses:
+- atom: grp.classification.eg-order-144
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.classification.eg-sieve-table
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.classification.no-simple-of-order-120
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.classification.no-simple-of-order-180
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.classification.simple-order-filters
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.linear.psl-simple
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.permutations.a5-simple
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.sylow.no-simple-below-60
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+- atom: grp.zoo.psl2-f7
+  citation: '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+legacy_target: grp.classification.simple-up-to-200
+references:
+- grp.classification.eg-order-144
+- grp.classification.eg-sieve-table
+- grp.classification.no-simple-of-order-120
+- grp.classification.no-simple-of-order-180
+- grp.classification.simple-order-filters
+- grp.linear.psl-simple
+- grp.permutations.a5-simple
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-simple-below-60
+- grp.zoo.psl2-f7
+annotations:
+  uses_note:
+  - '[[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]],
+    [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
+    [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
+  packaging:
+  - 'Direct: a sieve, then the survivors one by one.'

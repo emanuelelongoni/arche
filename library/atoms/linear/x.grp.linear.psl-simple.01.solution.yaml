@@ -1,0 +1,36 @@
+id: x.grp.linear.psl-simple.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $|PSL_2(\mathbb{F}_q)| = q(q^2 - 1)$ for $q$ even and $q(q^2 - 1)/2$ for $q$ odd, since the centre of $SL_2(\mathbb{F}_q)$ has $\gcd(2, q - 1)$ elements. This gives
+
+  | $q$ | $4$ | $5$ | $7$ | $8$ | $9$ | $11$ | $13$ | $16$ | $17$ |
+  |---|---|---|---|---|---|---|---|---|---|
+  | order | $60$ | $60$ | $168$ | $504$ | $360$ | $660$ | $1092$ | $4080$ | $2448$ |
+
+  $|SL_3(\mathbb{F}_q)| = q^3(q^3 - 1)(q^2 - 1)$ and the centre has $\gcd(3, q - 1)$ elements, which is $1$ for $q = 2, 3$: $|PSL_3(\mathbb{F}_2)| = 8 \cdot 7 \cdot 3 = 168$ and $|PSL_3(\mathbb{F}_3)| = 27 \cdot 26 \cdot 8 = 5616$.
+
+  (b) By [[grp.linear.psl-simple]] the group is simple unless $(n, q)$ is $(2, 2)$ or $(2, 3)$. For $n = 2$ the order grows with $q$ among odd $q$ and among even $q$, and the table shows that it is below $2000$ exactly for $q = 4, 5, 7, 8, 9, 11, 13$. For $n = 3$: $q = 2$ gives $168$, $q = 3$ gives $5616$, $q = 4$ gives $60480/3 = 20160$, and for $q \ge 5$ the order is at least $q^3(q^3 - 1)(q^2 - 1)/3 \ge 125 \cdot 124 \cdot 24/3 = 124000$. For $n \ge 4$, since $\gcd(n, q - 1) \le q - 1$,
+
+  $$|PSL_n(\mathbb{F}_q)| \ \ge\ \frac{|SL_n(\mathbb{F}_q)|}{q - 1} = q^{n(n-1)/2}\,(q + 1)\prod_{i=3}^{n}(q^i - 1) \ \ge\ 2^6 \cdot 3 \cdot 7 \cdot 15 = 20160 .$$
+
+  So the pairs are $(2, 4), (2, 5), (2, 7), (2, 8), (2, 9), (2, 11), (2, 13)$ and $(3, 2)$, with orders $60, 60, 168, 504, 360, 660, 1092$ and $168$. The orders $60$ and $168$ each occur twice.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 640
+  last: 666
+solves: x.grp.linear.psl-simple.01
+techniques: []
+references:
+- grp.linear.order-of-gl
+- grp.linear.orders-of-simple-psl
+- grp.linear.psl-simple
+- grp.linear.psl2-f5-is-a5
+- grp.linear.psl2-f7-is-gl3-f2
+annotations:
+  technique_note:
+  - None from the registry. The solution evaluates the order formula and bounds it from below.
+  related_uses:
+  - '[[grp.linear.orders-of-simple-psl]]; the two repeated orders are explained in [[grp.linear.psl2-f5-is-a5]]
+    and [[grp.linear.psl2-f7-is-gl3-f2]]; the orders themselves come from [[grp.linear.order-of-gl]].'

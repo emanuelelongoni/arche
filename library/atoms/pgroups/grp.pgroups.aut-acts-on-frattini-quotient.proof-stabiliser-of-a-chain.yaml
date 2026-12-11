@@ -1,0 +1,97 @@
+id: grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the bound in part 2: peel a central layer off $\Phi$ and induct.**
+
+  *Idea.* Divide $G$ by a characteristic subgroup $N$ that is central, of exponent $p$ and inside $\Phi$. An automorphism in $K$ induces one of $G/N$ of the same kind. Those that induce the identity on $G/N$ multiply each $g$ by an element of $N$ that depends on $g$ through a homomorphism $G \to N$; there are at most $\lvert N \rvert^d$ of those. Repeating this until the quotient has trivial Frattini subgroup gives a chain of subgroups of $G$, one layer at a time, and bounds $K$ by the product of the layers' contributions.
+
+  Parts 1 and 3, and the first sentence of part 2, are proved as in Proof A; they do not involve the bound. Write $K(G)$ for the kernel $K$ of the group $G$. We prove, by induction on $n$, that $\lvert K(G) \rvert$ divides $p^{d(n-d)}$ for every $p$-group $G$ of order $p^n$ with $d = d(G)$.
+
+  *If $\Phi(G)$ is trivial* (this includes $n = 0$), then $\alpha \in K(G)$ means $\alpha(x) \in x\lbrace e \rbrace$ for all $x$, so $K(G)$ is trivial and its order $1$ divides everything.
+
+  *If $\Phi = \Phi(G)$ is not trivial,* put
+
+  $$N = \lbrace z \in Z(G) \cap \Phi : z^p = e \rbrace .$$
+
+  - $N$ is a subgroup: $Z(G) \cap \Phi$ is an abelian group, and in an abelian group $(zw)^p = z^p w^p$, so the elements with $z^p = e$ are closed under products and inverses.
+  - $N$ is not trivial: $\Phi$ is a non-trivial normal subgroup of the $p$-group $G$, so $Z(G) \cap \Phi$ is not trivial ([[grp.pgroups.normal-meets-centre]]); an element of it of order $p^k$ with $k \ge 1$ has the power $z^{p^{k-1}}$ of order $p$.
+  - $N$ is characteristic: an automorphism maps $Z(G)$ onto itself, $\Phi$ onto itself, and elements with $z^p = e$ to such elements.
+  - $N$ is elementary abelian; write $\lvert N \rvert = p^m$ with $m \ge 1$.
+
+  Let $\bar G = G/N$, of order $p^{n-m}$. Since $N \le \Phi$, part 1 of [[grp.pgroups.frattini-of-subgroups-and-quotients]] gives $\Phi(\bar G) = \Phi N / N = \Phi/N$, so $[\bar G : \Phi(\bar G)] = [G : \Phi] = p^d$ and $d(\bar G) = d$.
+
+  Because $N$ is characteristic, each $\alpha \in \operatorname{Aut}(G)$ induces an automorphism $\alpha_N$ of $\bar G$, $\alpha_N(gN) = \alpha(g)N$, and $\alpha \mapsto \alpha_N$ is a homomorphism (the argument of part 1 with $N$ in place of $\Phi$). If $\alpha \in K(G)$ then $\alpha(g) = g u$ with $u \in \Phi$, so $\alpha_N(gN) = gN \cdot uN$ with $uN \in \Phi/N = \Phi(\bar G)$; that is, $\alpha_N \in K(\bar G)$. So there is a homomorphism
+
+  $$\theta \colon K(G) \to K(\bar G), \qquad \theta(\alpha) = \alpha_N , \qquad \ker\theta = L = \lbrace \beta \in \operatorname{Aut}(G) : \beta(g) \in gN \text{ for all } g \in G \rbrace .$$
+
+  (Every such $\beta$ is in $K(G)$, because $N \le \Phi$.)
+
+  *The order of $L$ divides $p^{dm}$.* For $\beta \in L$ define $f_\beta \colon G \to N$ by $f_\beta(g) = g^{-1}\beta(g)$. It is a homomorphism: for $g, h \in G$,
+
+  $$f_\beta(gh) = h^{-1} g^{-1} \beta(g) \beta(h) = h^{-1} f_\beta(g)\, \beta(h) = f_\beta(g)\, h^{-1}\beta(h) = f_\beta(g) f_\beta(h) ,$$
+
+  where the third equality holds because $f_\beta(g) \in N$ is central. The image of $f_\beta$ lies in the elementary abelian group $N$, so $G/\ker f_\beta$ is elementary abelian, and by part 3 of [[grp.pgroups.frattini-of-p-group]] $\Phi \le \ker f_\beta$. In particular $f_\beta(z) = e$ for $z \in N$, that is, **$\beta$ fixes every element of $N$**. It follows that $\beta \mapsto f_\beta$ respects products: for $\beta, \gamma \in L$,
+
+  $$f_{\beta\gamma}(g) = g^{-1}\beta(\gamma(g)) = g^{-1}\beta\bigl(g f_\gamma(g)\bigr) = g^{-1}\beta(g)\, f_\gamma(g) = f_\beta(g) f_\gamma(g) .$$
+
+  So $\beta \mapsto f_\beta$ is a homomorphism from $L$ to the group $H$ of all homomorphisms $f \colon G \to N$ with $\Phi \le \ker f$, under pointwise multiplication; it is injective, since $f_\beta(g) = e$ for all $g$ means $\beta$ is the identity. A homomorphism $f \colon G \to N$ that kills $\Phi$ is the same thing as a homomorphism $V = G/\Phi \to N$, and these are the linear maps from a space of dimension $d$ to one of dimension $m$ over $\mathbb{F}_p$ (part 3 of [[grp.pgroups.elementary-abelian]]): one for each choice of the images of $d$ basis vectors, so $\lvert H \rvert = (p^m)^d$. By [[grp.cosets.lagrange]], $\lvert L \rvert$ divides $p^{dm}$.
+
+  *Putting the layers together.* By [[grp.homs.first-isomorphism]], $\lvert K(G) \rvert = \lvert L \rvert \cdot \lvert \theta(K(G)) \rvert$. The second factor divides $\lvert K(\bar G) \rvert$, which by the induction hypothesis for $\bar G$, of order $p^{n-m}$ and rank $d$, divides $p^{d(n-m-d)}$. So $\lvert K(G) \rvert$ divides $p^{dm} \cdot p^{d(n-m-d)} = p^{d(n-d)}$. $\blacksquare$
+
+
+  *What the induction leaves behind.* Every element $\beta$ of $L$ fixes $N$ elementwise and moves each $g$ within $gN$: it stabilises the chain $G \ge N \ge 1$ in the sense of [[grp.nilpotent.stability-group]], and the isomorphism of $L$ into $\operatorname{Hom}(G/\Phi, N)$ is part 3 of [[grp.nilpotent.stability-group-of-two-steps]] for this chain. In fact $L$ is all of $H$: each $f \in H$ gives the homomorphism $g \mapsto g f(g)$ by centrality of $N$. It is inverse to $g \mapsto g f(g)^{-1}$, since $f$ is trivial on $N \le \Phi$, and it induces the identity on $G/N$. The proof above needs only the inclusion.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 260
+  last: 306
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.frattini-of-subgroups-and-quotients
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.aut-acts-on-frattini-quotient
+references:
+- grp.cosets.lagrange
+- grp.homs.characteristic-subgroup
+- grp.homs.first-isomorphism
+- grp.nilpotent.stability-group
+- grp.nilpotent.stability-group-of-two-steps
+- grp.pgroups.elementary-abelian
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.frattini-of-subgroups-and-quotients
+- grp.pgroups.normal-meets-centre
+- tech.induct-on-the-order
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]], [[grp.pgroups.frattini-of-p-group]],
+    [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Induction on the order of $G$ ([[tech.induct-on-the-order]]), through the quotient by a characteristic
+    subgroup.

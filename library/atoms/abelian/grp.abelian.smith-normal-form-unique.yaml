@@ -1,0 +1,20 @@
+id: grp.abelian.smith-normal-form-unique
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the Smith normal form is unique).** Let $A$ be an $m \times n$ integer matrix.
+
+  1. For every $P \in GL_m(\mathbb{Z})$, every $Q \in GL_n(\mathbb{Z})$ and every $k$, $\Delta_k(PAQ) = \Delta_k(A)$.
+  2. If $D$ is a Smith normal form of $A$, with diagonal entries $d_1 \mid \cdots \mid d_r$, then $\Delta_k(A) = d_1 d_2 \cdots d_k$ for $k \le r$ and $\Delta_k(A) = 0$ for $k > r$. Consequently
+
+  $$d_k = \frac{\Delta_k(A)}{\Delta_{k-1}(A)} \qquad (1 \le k \le r),$$
+
+  and $A$ has exactly one Smith normal form. The numbers $d_1, \dots, d_r$ are the *invariant factors of the matrix $A$*.
+
+  Part 2 uses the divisibility $d_1 \mid \cdots \mid d_r$: for the diagonal matrix with entries $2, 3$ the gcd of the $1 \times 1$ minors is $1$, not $2$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 161
+  last: 172
+references: []

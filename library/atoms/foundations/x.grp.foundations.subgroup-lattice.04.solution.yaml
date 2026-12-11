@@ -1,0 +1,35 @@
+id: x.grp.foundations.subgroup-lattice.04.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answers.** (a) False. (b) True. (c) True. (d) True. (e) False. (f) False.
+
+  (a) The join is $\gcd(4, 6)\mathbb{Z} = 2\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]); indeed $2 = 6 - 4$ lies in it. $24\mathbb{Z}$ does not even contain $4$.
+
+  (b) The intersection is $\operatorname{lcm}(4, 6)\mathbb{Z} = 12\mathbb{Z}$.
+
+  (c) For $n \ge 1$, $2n\mathbb{Z} \subsetneq n\mathbb{Z}$ (since $n \notin 2n\mathbb{Z}$), and $2n\mathbb{Z} \ne \lbrace 0 \rbrace$. Every non-trivial subgroup is $n\mathbb{Z}$ with $n \ge 1$ ([[grp.foundations.subgroups-of-z]]).
+
+  (d) The subgroups containing $6\mathbb{Z}$ are $k\mathbb{Z}$ with $k \in \lbrace 1, 2, 3, 6 \rbrace$. Those that lie in $2\mathbb{Z}$ as well need $2 \mid k$, so are $2\mathbb{Z}$ and $6\mathbb{Z}$: nothing lies strictly between, and $2\mathbb{Z}$ covers $6\mathbb{Z}$.
+
+  (e) $6\mathbb{Z} \subsetneq 2\mathbb{Z} \subsetneq \mathbb{Z}$, since $2 \notin 6\mathbb{Z}$ and $1 \notin 2\mathbb{Z}$; so $\mathbb{Z}$ does not cover $6\mathbb{Z}$.
+
+  (f) If $n\mathbb{Z}$ with $n \ge 1$ contains $\lbrace 0 \rbrace$, then $2n\mathbb{Z}$ lies strictly between them, by (c).
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 661
+  last: 693
+solves: x.grp.foundations.subgroup-lattice.04
+techniques: []
+references:
+- grp.foundations.eg-maximal-and-minimal-subgroups-of-z
+- grp.foundations.false-subgroups-of-q-are-multiples
+- grp.foundations.lattice-of-z
+- grp.foundations.subgroups-of-z
+annotations:
+  technique_note:
+  - None from the registry. Each part reads a containment as a divisibility.
+  related_uses:
+  - '[[grp.foundations.eg-maximal-and-minimal-subgroups-of-z]]; the residues modulo $n$ in Exercise 1;
+    the subgroups of the rationals in [[grp.foundations.false-subgroups-of-q-are-multiples]].'

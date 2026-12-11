@@ -1,0 +1,29 @@
+id: x.grp.sylow.order-60-and-168.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Step (d).
+
+  A normal subgroup can lie inside a proper subgroup without being trivial: the Klein four-group of double transpositions is normal in $S_4$ and lies in a subgroup of order $8$. Here the witness is $G = SL_2(\mathbb{F}_5)$, which has six Sylow $5$-subgroups; the central subgroup $\lbrace I, -I \rbrace$ normalises every subgroup, so it lies in $K$, and $K = \lbrace I, -I \rbrace$ has order $2$ ([[grp.sylow.false-six-sylow-5-in-order-120]]). Steps (a) to (c) are correct ([[grp.sylow.sylow-count-factorial]]), and (e) to (g) are correct once $K = \lbrace e \rbrace$ is known ([[grp.permutations.normal-subgroups-of-sn]]); Exercise 12 shows what can be said about $K$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 530
+  last: 559
+solves: x.grp.sylow.order-60-and-168.07
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]].'
+references:
+- grp.permutations.normal-subgroups-of-sn
+- grp.sylow.false-four-sylow-3-means-s4
+- grp.sylow.false-six-sylow-5-in-order-120
+- grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+- grp.sylow.sylow-count-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]].'
+  related_uses:
+  - Faithfulness from simplicity is Step 1 of [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]];
+    the same gap, a kernel assumed trivial without simplicity, is [[grp.sylow.false-four-sylow-3-means-s4]].

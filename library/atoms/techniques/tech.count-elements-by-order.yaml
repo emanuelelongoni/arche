@@ -1,0 +1,29 @@
+id: tech.count-elements-by-order
+kind: technique
+cluster: techniques
+status: draft
+body: Sort the elements of a finite group by their order, or count the solutions of x^d = e, using that
+  each cyclic subgroup of order d holds exactly phi(d) elements of order d.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.count-elements-by-order
+  name: Count elements by their order
+  move: Sort the elements of a finite group by their order, or count the solutions of x^d = e, using that
+    each cyclic subgroup of order d holds exactly phi(d) elements of order d.
+  cue: A question about how many elements of a given order a group has, or a hypothesis that bounds the
+    number of solutions of x^d = e.
+  instances:
+  - grp.foundations.totient-sum
+  - grp.foundations.cyclic-by-counting
+  - grp.abelian.finite-structure
+  - grp.homs.aut-of-cyclic
+  - grp.abelian.finite-subgroup-of-field-cyclic
+  - grp.zoo.units-mod-n
+  near:
+  - tech.count-elements-until-no-room
+  - tech.distinguish-by-an-invariant
+  - tech.pair-off-with-an-involution
+  - tech.rule-out-a-complement-by-element-orders
+  - tech.split-cases-by-largest-element-order
+references: []

@@ -1,0 +1,41 @@
+id: x.grp.zoo.a5-and-s5.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Every divisor of $120$ except $15$, $30$ and $40$: the orders $1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60, 120$ occur.
+
+  *Subgroups.* $\lbrace e \rbrace$; $\langle (1\,2) \rangle$; $\langle (1\,2\,3) \rangle$; $\langle (1\,2\,3\,4) \rangle$; $\langle (1\,2\,3\,4\,5) \rangle$; $\langle (1\,2\,3)(4\,5) \rangle$, cyclic of order $6$; a subgroup of order $8$ of the copy of $S_4$ fixing $5$, such as the symmetry group of a square with corners $1, 3, 2, 4$ ([[grp.zoo.s4-sylow-subgroups]]); a subgroup $D_5$ of order $10$ ([[grp.zoo.a5-subgroups]]); $A_4$ fixing $5$, of order $12$; a subgroup of order $20$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]); $S_4$ fixing $5$; $A_5$; $S_5$.
+
+  *No order $15$.* A group of order $15$ is cyclic ([[grp.sylow.order-pq]]), so it would contain an element of order $15$. The element orders in $S_5$ are at most $6$.
+
+  *No order $30$.* Let $|H| = 30$. The sign restricted to $H$ has kernel $H \cap A_5$, of index $1$ or $2$ in $H$, so $H \cap A_5$ is a subgroup of $A_5$ of order $30$ or $15$. $A_5$ has neither ([[grp.zoo.a5-missing-subgroup-orders]]).
+
+  *No order $40$.* Let $|H| = 40$, of index $3$. $S_5$ acts on the three left cosets of $H$, giving a homomorphism $S_5 \to S_3$ whose kernel $K$ is contained in $H$. Its image has order at most $6$, so $|K| \ge 20$. $K$ is normal in $S_5$, so it is $A_5$ or $S_5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]). Either way $K$ has at least $60$ elements and cannot lie in $H$, which has $40$.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 814
+  last: 835
+solves: x.grp.zoo.a5-and-s5.12
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.permutations.false-sn-has-subgroups-of-every-order
+- grp.sylow.order-pq
+- grp.zoo.a5-missing-subgroup-orders
+- grp.zoo.a5-subgroups
+- grp.zoo.false-subgroup-of-every-divisor-order
+- grp.zoo.s4-sylow-subgroups
+- grp.zoo.s5-normal-subgroups-and-subgroups
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - '[[grp.permutations.false-sn-has-subgroups-of-every-order]], of which $S_5$ is the smallest witness;
+    [[grp.zoo.a5-missing-subgroup-orders]]; [[grp.zoo.false-subgroup-of-every-divisor-order]], with the
+    witness $A_4$.'

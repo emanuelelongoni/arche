@@ -1,0 +1,42 @@
+id: x.grp.products.crt.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) Let $\Theta(x \bmod M) = (x \bmod m_1, \dots, x \bmod m_k)$. It is well defined because each $m_i$ divides $M$, so integers congruent modulo $M$ are congruent modulo each $m_i$; and it is a homomorphism because reduction respects sums in each entry. Its kernel consists of the residues $x \bmod M$ with $m_i \mid x$ for every $i$. The $m_i$ are pairwise coprime, so then $M \mid x$ by (E2) of the introduction, and $x \bmod M = 0$. So the kernel is trivial and $\Theta$ is injective. Both groups have $M$ elements, so $\Theta$ is a bijection. The residues modulo $M$ solving the system are those in $\Theta^{-1}(f_1 \bmod m_1, \dots, f_k \bmod m_k)$, and there is exactly one. The hypothesis $m_i > 1$ is not needed: a modulus $1$ imposes no condition and contributes a trivial factor.
+
+  (b) Two witnesses, one for each way it fails. With $m_1 = 2$, $m_2 = 4$ and $f_1 = 0$, $f_2 = 1$ there is no solution: $x \equiv 1 \pmod 4$ makes $x$ odd. With $f_1 = f_2 = 1$ the solutions modulo $M = 8$ are $1$ and $5$, two of them.
+
+  (c) If $x$ and $x'$ are solutions, every $m_i$ divides $x - x'$, so $\operatorname{lcm}(m_1, \dots, m_k)$ divides $x - x'$, because the common multiples of the $m_i$ are exactly the multiples of their lcm (shown in the proof of [[grp.products.lcm-equals-product]] from [[grp.foundations.lattice-of-z]]). So all solutions lie in one class modulo the lcm. Whether there is a solution at all depends on the $f_i$, as (b) shows; for two moduli the condition is in Exercise 11.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 599
+  last: 622
+solves: x.grp.products.crt.04
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.map-into-a-product-by-components]] and [[tech.compare-sizes-to-force-equality]] in
+    (a): a map into a product built from one reduction per factor, with kernel the intersection $m_1\mathbb{Z}
+    \cap \cdots \cap m_k\mathbb{Z}$, shown injective and then bijective by counting.'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]] and [[tech.compare-sizes-to-force-equality]] in
+    (a): a map into a product built from one reduction per factor, with kernel the intersection $m_1\mathbb{Z}
+    \cap \cdots \cap m_k\mathbb{Z}$, shown injective and then bijective by counting.'
+references:
+- grp.cosets.poincare
+- grp.foundations.lattice-of-z
+- grp.products.crt-congruences
+- grp.products.crt.proof-kernel-and-counting
+- grp.products.lcm-equals-product
+- tech.compare-sizes-to-force-equality
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]] and [[tech.compare-sizes-to-force-equality]] in (a): a
+    map into a product built from one reduction per factor, with kernel the intersection $m_1\mathbb{Z}
+    \cap \cdots \cap m_k\mathbb{Z}$, shown injective and then bijective by counting.'
+  related_uses:
+  - '[[grp.products.crt-congruences]]; [[grp.products.crt.proof-kernel-and-counting]]; [[grp.cosets.poincare]],
+    where the same map embeds $G/(H \cap K)$ in a product.'

@@ -1,0 +1,49 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) In each group $[b, a] = b a b^{-1} a^{-1} = a^r a^{-1} = a^{r-1}$. The table:
+
+  - $C_8 \times C_2$ ($r = 1$): $G' = \lbrace e \rbrace$; central.
+  - $SD_{16}$ ($r = 3$): $G' = \langle a^2 \rangle$, of order $4$; not central, as $b a^2 b^{-1} = a^6$.
+  - $M_{16}$ ($r = 5$): $G' = \langle a^4 \rangle$, of order $2$; central, as $b a^4 b^{-1} = a^{20} = a^4$.
+  - $D_8$ ($r = 7$): $G' = \langle a^6 \rangle = \langle a^2 \rangle$; not central, as $b a^6 b^{-1} = a^{42} = a^2$.
+  - $Q_{16}$ ($r = 7$, $t = 4$): the same as $D_8$.
+
+  *Why $G' = \langle a^{r-1} \rangle$.* $K = \langle a^{r-1} \rangle$ is normal: $a$ commutes with it and $b a^{r-1} b^{-1} = a^{r(r-1)} \in K$. In $G/K$ the images of $a$ and $b$ commute, because $[b, a] \in K$; they generate $G/K$, so $G/K$ is abelian and $G' \le K$ ([[grp.solvable.abelian-quotient-criterion]]). And $a^{r-1}$ is a commutator, so $K \le G'$.
+
+  (b) *Rule.* The commutators are central exactly when $r \equiv 1 \pmod 4$. The value of $t$ plays no part.
+
+  *Proof.* $G' = \langle a^{r-1} \rangle$ lies in $Z(G)$ exactly when $a^{r-1}$ commutes with the generators $a$ and $b$. It commutes with $a$. And $b a^{r-1} b^{-1} = a^{r(r-1)}$, which equals $a^{r-1}$ exactly when $8$ divides $r(r-1) - (r-1) = (r-1)^2$. Write $r - 1 = 2k$ ($r$ is odd); then $(r-1)^2 = 4k^2$ is divisible by $8$ exactly when $k$ is even, that is when $4 \mid r - 1$.
+
+  (c) The group is $M_{16}$, with $G' = \langle a^4 \rangle$ of order $2$. As in Exercise 13, $x \mapsto x^n$ is a homomorphism exactly when $[y, x]^{n(n-1)/2} = e$ for all $x, y$, that is when $n(n-1)/2$ is even, that is $n \equiv 0, 1 \pmod 4$: $n \in \lbrace 0, 1, 4, 5 \rbrace$. For $n = 4$: $(a^i b^j)^4 = a^{4i} b^{4j} [b^j, a^i]^{6} = a^{4i}$, since $b^4 = e$ and $G'$ has exponent $2$. So the image is $\langle a^4 \rangle = G'$ and the kernel is $\lbrace a^i b^j : i \text{ even} \rbrace$, of order $8$.
+
+  *What else a reader might find.* In $D_8$, $SD_{16}$ and $Q_{16}$ the only $n$ in $0 \le n < 8$ giving a homomorphism are $0$ and $1$. $M_{16}$ and $C_8 \times C_2$ have the same number of elements of each order, though one is abelian and the other is not ([[grp.pgroups.false-modular-distinguished-by-order-statistics]]). For $n \ge 4$ the non-abelian groups of order $2^n$ with a cyclic subgroup of index $2$ are the dihedral, generalised quaternion, semidihedral and modular groups ([[grp.pgroups.cyclic-maximal-subgroup]]).
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 737
+  last: 770
+solves: x.grp.pgroups.class-two-and-order-p-cubed.14
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.dihedral-quaternion-semidihedral
+- grp.pgroups.eg-d8-commutators-not-central
+- grp.pgroups.false-modular-distinguished-by-order-statistics
+- grp.pgroups.modular-group
+- grp.pgroups.modular-group-properties
+- grp.solvable.abelian-quotient-criterion
+- tech.compute-with-central-commutators
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.pgroups.dihedral-quaternion-semidihedral]] and [[grp.pgroups.modular-group]] define these groups;
+    [[grp.pgroups.modular-group-properties]] gives the centre and derived subgroup of $M_{p^n}$; $D_8$
+    is [[grp.pgroups.eg-d8-commutators-not-central]].'

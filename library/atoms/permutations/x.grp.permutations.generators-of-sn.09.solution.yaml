@@ -1,0 +1,46 @@
+id: x.grp.permutations.generators-of-sn.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answers.** None for $m = 1, 2, 3$. For $m = 4$: $(2\,3\,4\,5)$. For $m = 5$: $(1\,2\,3\,4\,5)$, and in fact every $5$-cycle. For $m = 6$: $(1\,3)(2\,4\,5)$.
+
+  $m = 1$: then $\sigma = e$, and $(1\,2)$ alone generates a group of order $2$.
+
+  $m = 2$: let $x = (1\,2)$ and $y = \sigma$, both of order $2$, and $r = xy$. Then $x r x^{-1} = x x y x = y x = r^{-1}$, so every product of $x$ and $y$ can be rewritten as $r^i$ or $r^i x$, and the group they generate has at most $2|r|$ elements. The order of an element of $S_5$ is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), and the cycle types of $S_5$ give at most $6$ (for type $3, 2$). So the group has at most $12$ elements, fewer than $120$.
+
+  $m = 3$: an element of order $3$ in $S_5$ has all cycle lengths dividing $3$ and at least one equal to $3$; two $3$-cycles would need $6$ points, so $\sigma$ is a single $3$-cycle. If $\sigma$ moves neither $1$ nor $2$, it commutes with $(1\,2)$, and the group they generate is abelian, so it is not $S_5$. Otherwise the two supports together contain at most $2 + 3 - 1 = 4$ points, so some point is fixed by both generators and therefore by every element of the group they generate; again not $S_5$.
+
+  $m = 4$: $(2\,3\,4\,5)$ with $(1\,2)$ is part (v) of [[grp.permutations.generators-of-sn]] with $k = 2$ ([[grp.permutations.eg-generators-transposition-and-shorter-cycle]]).
+
+  $m = 5$: every transposition with every $5$-cycle generates $S_5$, since $5$ is prime ([[grp.permutations.transposition-and-n-cycle]]).
+
+  $m = 6$: let $\sigma = (1\,3)(2\,4\,5)$. Its powers include $\sigma^3 = (1\,3)$ and $\sigma^4 = (2\,4\,5)$, because the two cycles are disjoint and commute. Relabelling $(1\,2)$ by $(2\,4\,5)$ and by $(2\,4\,5)^2 = (2\,5\,4)$ gives $(1\,4)$ and $(1\,5)$. So the group contains $(1\,2), (1\,3), (1\,4), (1\,5)$, which generate $S_5$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 641
+  last: 666
+solves: x.grp.permutations.generators-of-sn.09
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]] and [[tech.reach-a-known-generating-set]] for $m = 6$.
+    For $m = 2$ none from the registry: the bound comes from the rewriting rule of dihedral groups.'
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.conjugate-by-relabelling]] and [[tech.reach-a-known-generating-set]] for $m = 6$.
+    For $m = 2$ none from the registry: the bound comes from the rewriting rule of dihedral groups.'
+references:
+- grp.permutations.eg-generators-transposition-and-shorter-cycle
+- grp.permutations.false-two-involutions-generate-sn
+- grp.permutations.generators-of-sn
+- grp.permutations.order-from-cycle-type
+- grp.permutations.transposition-and-n-cycle
+- grp.zoo.dn
+- tech.conjugate-by-relabelling
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]] and [[tech.reach-a-known-generating-set]] for $m = 6$. For $m =
+    2$ none from the registry: the bound comes from the rewriting rule of dihedral groups.'
+  related_uses:
+  - The bound for two involutions is the reason in [[grp.permutations.false-two-involutions-generate-sn]]
+    and in Exercise 16; the rewriting rule $x r x^{-1} = r^{-1}$ is the defining relation of [[grp.zoo.dn]].

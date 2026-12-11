@@ -1,0 +1,38 @@
+id: grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the theorem on unions of two subgroups.**
+
+  *Idea.* If neither subgroup contains the other, take $h$ in $H$ but not in $K$, and $k$ in $K$ but not in $H$. The product $hk$ cannot lie in $H$, since then $k$ would, and cannot lie in $K$, since then $h$ would.
+
+  *If.* If $H \subseteq K$ then $H \cup K = K$, a subgroup; if $K \subseteq H$ then $H \cup K = H$.
+
+  *Only if.* Suppose that neither $H \subseteq K$ nor $K \subseteq H$. Then there are $h \in H$ with $h \notin K$, and $k \in K$ with $k \notin H$. Both lie in $H \cup K$. If $H \cup K$ were a subgroup, $hk$ would lie in $H \cup K$, so in $H$ or in $K$.
+
+  - If $hk \in H$, then $k = h^{-1}(hk)$ is a product of two elements of $H$, so $k \in H$, which is false.
+  - If $hk \in K$, then $h = (hk) k^{-1}$ is a product of two elements of $K$, so $h \in K$, which is false.
+
+  So $H \cup K$ is not a subgroup.
+
+  *The consequence.* Suppose $G = H \cup K$ with $H$ and $K$ proper subgroups. Then $H \cup K$ is a subgroup, namely $G$, so by what was proved $H \subseteq K$ or $K \subseteq H$. In the first case $G = H \cup K = K$, and in the second $G = H$; either way one of them is not proper, a contradiction. $\blacksquare$
+
+
+  The same idea can be packaged directly: if $H \cup K$ is a subgroup and $K \not\subseteq H$, fix $k \in K$ outside $H$; for each $h \in H$ the product $hk$ lies in $H \cup K$ but not in $H$, so it lies in $K$, and $h = (hk)k^{-1} \in K$. So $H \subseteq K$. Exercise 14 gives the consequence a second proof, by another route: an element outside a proper subgroup multiplies everything into the complement.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 330
+  last: 350
+cited_uses:
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroup-tests]] (closure under products and inverses).'
+legacy_target: grp.foundations.union-of-two-subgroups
+references:
+- grp.foundations.subgroup-tests
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-tests]] (closure under products and inverses).'
+  packaging:
+  - 'The "only if" is a contrapositive: from "neither contains the other" to "the union is not closed".
+    The consequence is by contradiction.'

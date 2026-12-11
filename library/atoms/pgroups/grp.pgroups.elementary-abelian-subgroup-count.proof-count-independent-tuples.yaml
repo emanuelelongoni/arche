@@ -1,0 +1,39 @@
+id: grp.pgroups.elementary-abelian-subgroup-count.proof-count-independent-tuples
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the subgroup count: count independent tuples.**
+
+  *Idea.* Count the pairs (a subspace of dimension $k$, an ordered basis of it) in two ways.
+
+  By [[grp.pgroups.elementary-abelian]] the subgroups of $C_p^n$ are the subspaces of $\mathbb{F}_p^n$, and a subspace of dimension $k$ has $p^k$ elements; by Lagrange's theorem ([[grp.cosets.lagrange]]) every subgroup has order $p^k$ with $0 \le k \le n$. So we count subspaces of dimension $k$; call their number $N$.
+
+  Let $T$ be the set of ordered $k$-tuples of independent vectors of $\mathbb{F}_p^n$. Choosing the vectors in turn as in the proof of [[grp.pgroups.elementary-abelian-automorphisms]],
+
+  $$|T| = (p^n - 1)(p^n - p) \cdots (p^n - p^{k-1}) .$$
+
+  Each tuple in $T$ spans exactly one subspace of dimension $k$, and is an ordered basis of it. Each subspace $W$ of dimension $k$ is isomorphic to $\mathbb{F}_p^k$, so it has $(p^k - 1)(p^k - p) \cdots (p^k - p^{k-1})$ ordered bases. Counting $T$ by the subspace each tuple spans,
+
+  $$|T| = N \cdot \prod_{i=0}^{k-1} (p^k - p^i), \qquad N = \prod_{i=0}^{k-1} \frac{p^n - p^i}{p^k - p^i} = \prod_{i=0}^{k-1} \frac{p^i (p^{n-i} - 1)}{p^i (p^{k-i} - 1)} = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 299
+  last: 316
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.elementary-abelian-subgroup-count
+references:
+- grp.cosets.lagrange
+- grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count in two ways.'

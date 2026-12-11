@@ -1,0 +1,46 @@
+id: x.grp.products.homs-and-automorphisms-of-products.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.**
+
+  | From | into $D_4$: all | injective | into $Q_8$: all | injective |
+  |---|---|---|---|---|
+  | $C_2$ | $6$ | $5$ | $2$ | $1$ |
+  | $C_4$ | $8$ | $2$ | $8$ | $6$ |
+  | $V_4$ | $28$ | $12$ | $4$ | $0$ |
+
+  The counts from $C_2$ and from $V_4$ tell the groups apart; the count from $C_4$ does not, though its injective count does.
+
+  A homomorphism from $C_n$ is the choice of an element $x$ with $x^n = e$, and it is injective exactly when $x$ has order $n$ ([[grp.homs.homs-from-cyclic]]). In $D_4$ (rotations $e, r, r^2, r^3$ and four reflections) the identity has order $1$, $r^2$ and the four reflections order $2$, and $r, r^3$ order $4$. In $Q_8$, $1$ has order $1$, $-1$ order $2$, and $\pm i, \pm j, \pm k$ order $4$.
+
+  *From $C_2$.* $D_4$: $1 + 5 = 6$, of which $5$ injective. $Q_8$: $2$, of which $1$.
+
+  *From $C_4$.* Every element of either group satisfies $x^4 = e$, so $8$ each; injective: $2$ into $D_4$, $6$ into $Q_8$.
+
+  *From $V_4 = C_2 \times C_2$.* By [[grp.products.homs-out-of-product]], homomorphisms are pairs $(x, y)$ with $x^2 = y^2 = e$ and $xy = yx$. In $Q_8$, $x, y \in \lbrace \pm 1 \rbrace$: $4$ pairs, none injective, since an injective one needs $3$ elements of order $2$. In $D_4$ the elements with $x^2 = e$ are $e$, $r^2$ and the four reflections. The number of such $y$ commuting with a given $x$ is $6$ for $x = e$ and for $x = r^2$ (which is central), and $4$ for each reflection $x$ (namely $e$, $r^2$, $x$ and $r^2 x$; the other two reflections do not commute with $x$). Total $6 + 6 + 4 \cdot 4 = 28$. An injective homomorphism is an isomorphism onto a subgroup isomorphic to $V_4$; $D_4$ has two such subgroups, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$, and each is the image of $|\operatorname{Aut}(V_4)| = 6$ of them ([[grp.homs.aut-of-v4]]): $12$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 902
+  last: 931
+solves: x.grp.products.homs-and-automorphisms-of-products.17
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved
+    by isomorphisms, and it differs here.'
+references:
+- grp.classification.order-8
+- grp.homs.aut-of-v4
+- grp.homs.eg-telling-groups-apart
+- grp.homs.homs-from-cyclic
+- grp.products.hom-counts-determine-group
+- grp.products.homs-out-of-product
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved
+    by isomorphisms, and it differs here.'
+  related_uses:
+  - '[[grp.homs.eg-telling-groups-apart]]; [[grp.products.hom-counts-determine-group]], which says that
+    these counts, over all test groups, always tell finite groups apart; [[grp.classification.order-8]].'

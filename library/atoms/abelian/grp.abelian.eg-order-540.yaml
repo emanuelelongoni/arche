@@ -1,0 +1,24 @@
+id: grp.abelian.eg-order-540
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (three products of order $540$, put in invariant factor form).** Let
+
+  $$G_1 = C_6 \times C_{90}, \qquad G_2 = C_{18} \times C_{30}, \qquad G_3 = C_{10} \times C_{54},$$
+
+  each of order $540 = 2^2 \cdot 3^3 \cdot 5$. Split each factor into prime powers by [[grp.products.crt]], then collect by part 3 of [[grp.abelian.invariant-factors]].
+
+  - $G_1$: $6 \to 2, 3$ and $90 \to 2, 9, 5$. The $2$-powers are $2, 2$, the $3$-powers $9, 3$, the $5$-power $5$. So $d_2 = 2 \cdot 9 \cdot 5 = 90$ and $d_1 = 2 \cdot 3 = 6$: $G_1$ was already in invariant factor form, as $6 \mid 90$.
+  - $G_2$: $18 \to 2, 9$ and $30 \to 2, 3, 5$. The same elementary divisors, so $G_2 \cong C_6 \times C_{90} \cong G_1$, though $18 \nmid 30$.
+  - $G_3$: $10 \to 2, 5$ and $54 \to 2, 27$. The $2$-powers are $2, 2$, the $3$-power $27$, the $5$-power $5$. So $d_2 = 2 \cdot 27 \cdot 5 = 270$ and $d_1 = 2$: $G_3 \cong C_2 \times C_{270}$.
+
+  So $G_1 \cong G_2$ and $G_3$ is isomorphic to neither. A single count confirms the difference ([[tech.distinguish-by-an-invariant]]): $|G_1[3]| = \gcd(3, 6) \gcd(3, 90) = 9$, while $|G_3[3]| = \gcd(3, 10) \gcd(3, 54) = 3$. In $G_3$ every element of order $3$ lies in one cyclic subgroup of order $3$; in $G_1$ there are four such subgroups.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 395
+  last: 407
+references:
+- grp.abelian.invariant-factors
+- grp.products.crt
+- tech.distinguish-by-an-invariant

@@ -1,0 +1,55 @@
+id: grp.linear.flag-action.proof-adapt-a-basis-to-the-flag
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on flags: adapt a basis, then divide the order of the group by the order of $B$.**
+
+  *Idea.* Every flag has an adapted basis, and the matrix with that basis as its columns carries the standard flag to it. The number of flags is then an index.
+
+  *1.* Let $\mathcal{W}$ be a complete flag. For each $k$ from $1$ to $n$ choose $v_k \in W_k$ with $v_k \notin W_{k-1}$; this is possible because $\dim W_k > \dim W_{k-1}$. By induction on $k$, $v_1, \dots, v_k$ is a basis of $W_k$: they are $k$ vectors of the $k$-dimensional space $W_k$, and $v_k$ is not in the span $W_{k-1}$ of the earlier ones, so they are independent. So $v_1, \dots, v_n$ is a basis of $F^n$ adapted to $\mathcal{W}$. Let $g$ be the matrix with columns $v_1, \dots, v_n$; it is invertible ([[grp.linear.regular-action-on-bases]]), and $gV_k = \langle ge_1, \dots, ge_k \rangle = \langle v_1, \dots, v_k \rangle = W_k$. So $g \cdot \mathcal{V} = \mathcal{W}$, and every flag is in the orbit of $\mathcal{V}$. Replacing $v_1$ by $(\det g)^{-1} v_1$ changes no $W_k$ and divides the determinant by $\det g$; so $g$ may be taken in $SL_n(F)$.
+
+  *2.* By statement 1 of [[grp.linear.borel-subgroup]] the stabiliser of $\mathcal{V}$ is $B$. An element $h$ fixes $g \cdot \mathcal{V}$ if and only if $g^{-1}hg$ fixes $\mathcal{V}$, that is, if and only if $h \in gBg^{-1}$ ([[grp.actions.stabilisers-conjugate]]). For a transitive action, $gB \mapsto g \cdot \mathcal{V}$ is a well-defined bijection from the cosets of the stabiliser $B$ to the set acted on, and it commutes with the action ([[grp.actions.transitive-is-coset-action]]).
+
+  *3.* By 2 and [[grp.actions.orbit-stabiliser-finite-count]] the number of flags is $|GL_n(\mathbb{F}_q)|/|B|$. By [[grp.linear.order-of-gl]],
+
+  $$|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1} (q^n - q^i) = \prod_{i=0}^{n-1} q^i (q^{n-i} - 1) = q^{N_0} \prod_{i=1}^{n} (q^i - 1),$$
+
+  since $0 + 1 + \dots + (n-1) = N_0$. Dividing by $|B| = (q-1)^n q^{N_0}$ gives $\prod_{i=1}^n (q^i - 1)/(q - 1)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 341
+  last: 358
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+- atom: grp.actions.transitive-is-coset-action
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.borel-subgroup
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+legacy_target: grp.linear.flag-action
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-is-coset-action
+- grp.linear.borel-subgroup
+- grp.linear.order-of-gl
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]].'
+  packaging:
+  - Direct.

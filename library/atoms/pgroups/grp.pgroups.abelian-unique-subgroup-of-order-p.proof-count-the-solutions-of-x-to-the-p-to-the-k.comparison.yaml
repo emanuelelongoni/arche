@@ -1,0 +1,27 @@
+id: grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: '**Comparing the two proofs for abelian groups.** Both study the $p$-th power map ([[tech.study-the-nth-power-map]]),
+  and both use the hypothesis only once, to see that its kernel has order $p$. Proof A goes down into
+  the image $A^p$ and comes back up with a $p$-th root; it shows that $A^p$ is cyclic of index $p$. Proof
+  B never leaves $A$: it climbs the chain of kernels $K_1 \subseteq K_2 \subseteq \cdots$ and counts.
+  What Proof B proves is a statement about counting, "if $a^{p^k} = e$ has at most $p^k$ solutions for
+  each $k$, the group is cyclic", and in that form it applies to a finite group of non-zero elements of
+  a field, where a polynomial of degree $d$ has at most $d$ roots ([[grp.abelian.finite-subgroup-of-field-cyclic]],
+  Exercise 16). A third proof, with a different idea, is [[grp.abelian.unique-subgroup-of-order-p-cyclic.proof-element-of-order-p-outside]]:
+  an element of largest order that did not generate $A$ would leave room for an element of order $p$ outside
+  the subgroup it generates. All three need commutativity. In $Q_8$ the solutions of $a^2 = e$ are $\pm
+  1$, but squaring is not a homomorphism ($i^2 j^2 = 1$ and $(ij)^2 = -1$), the image of squaring is $\lbrace
+  \pm 1 \rbrace$ and not a subgroup of index $2$, and $a^4 = e$ has $8$ solutions, not at most $4$.'
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 232
+  last: 251
+source_proof_group:
+- grp.pgroups.abelian-unique-subgroup-of-order-p.proof-p-th-power-map-has-kernel-of-order-p
+- grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.unique-subgroup-of-order-p-cyclic.proof-element-of-order-p-outside
+- tech.study-the-nth-power-map

@@ -1,0 +1,56 @@
+id: x.grp.actions.n-factorial.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) The map $g \mapsto g^{-1}$ is a bijection of $G$ that is its own inverse. It pairs each element with its inverse, and the elements left unpaired are those with $g = g^{-1}$, that is, $g^2 = e$. The paired elements come in sets of two, so the number of unpaired elements has the same parity as $|G| = 2m$, which is even. The identity is unpaired, so at least one other element $t$ is unpaired: $t \ne e$ and $t^2 = e$, so $t$ has order $2$.
+
+  (b) Each $\lambda_g$ is a bijection of $G$, with inverse $\lambda_{g^{-1}}$, and $\lambda_{gh} = \lambda_g \lambda_h$ because $(gh)x = g(hx)$. So $\lambda$ is a homomorphism from $G$ to the group of permutations of the set $G$ ([[grp.permutations.cayley]]). The permutation $\lambda_t$ fixes no element, since $tx = x$ would give $t = e$; and $\lambda_t \lambda_t = \lambda_{t^2}$ is the identity. So $\lambda_t$ exchanges $x$ and $tx$ for every $x$, and its cycles are the $m$ sets $\lbrace x, tx \rbrace$, each of two elements. A product of $m$ disjoint transpositions has sign $(-1)^m = -1$, as $m$ is odd ([[grp.permutations.sign]]).
+
+  (c) Let $\varepsilon(g)$ be the sign of $\lambda_g$. Then $\varepsilon$ is a homomorphism from $G$ to the group $\lbrace 1, -1 \rbrace$, being the homomorphism $\lambda$ followed by the sign homomorphism. By (b), $\varepsilon(t) = -1$, so $\varepsilon$ is onto. Its kernel, the set of $g$ with $\lambda_g$ even, is a normal subgroup, and by the first isomorphism theorem its index is $2$. If $m > 1$, this kernel has $m$ elements with $1 < m < 2m$, so it is a normal subgroup other than $\lbrace e \rbrace$ and $G$, and $G$ is not simple.
+
+  (d) The argument needs some $g$ with $\lambda_g$ odd, and for $|G| = 12$ that depends on the group.
+
+  First the sign of $\lambda_g$ in general. Let $g$ have order $k$ in a finite group $G$. The cycle of $\lambda_g$ through $x$ is $x, gx, g^2x, \dots$, and $g^ix = x$ exactly when $g^i = e$, so every cycle has exactly $k$ elements; the cycles are the $|G|/k$ right cosets $\langle g \rangle x$. A cycle of length $k$ has sign $(-1)^{k-1}$, so $\lambda_g$ has sign $(-1)^{(k-1)|G|/k}$.
+
+  For $|G| = 12$ the possible orders are $1, 2, 3, 4, 6, 12$, and $(k - 1) \cdot 12/k$ is $0, 6, 8, 9, 10, 11$. So $\lambda_g$ is odd exactly when the order of $g$ is $4$ or $12$, that is, divisible by $4$. In particular an element $t$ of order $2$ gives six transpositions, an even permutation, and the argument as written in (b) and (c) gives nothing.
+
+  - If $G$ has an element of order divisible by $4$, then $\varepsilon$ is onto and its kernel, the $g$ with $\lambda_g$ even, is a normal subgroup of index $2$. This happens in $C_{12}$ and in the dicyclic group $C_3 \rtimes C_4$ ([[grp.zoo.dic3]]), which has elements of order $4$.
+  - If every element has order $1$, $2$, $3$ or $6$, then $\varepsilon$ sends everything to $1$ and the argument gives nothing. This happens in $A_4$, $D_6$ and $C_2 \times C_6$. In $D_6$ a subgroup of index $2$ exists all the same, the rotations, so the argument can give nothing where the conclusion is true. In $A_4$ there is no subgroup of index $2$ at all ([[grp.actions.false-smallest-prime-index-exists]]), so no argument could have produced one.
+
+  The link with this lesson: $\lambda$ is the action of $G$ on the cosets of the trivial subgroup. By [[grp.actions.simple-group-embeds-in-an]], a simple group of order greater than $2$ acts there by even permutations only; (b) shows that this fails when $|G| = 2m$ with $m$ odd, so such a group is simple only when $|G| = 2$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 707
+  last: 740
+solves: x.grp.actions.n-factorial.13
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b).
+    [[tech.show-normal-as-a-kernel]] in (c).'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b).
+    [[tech.show-normal-as-a-kernel]] in (c).'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b).
+    [[tech.show-normal-as-a-kernel]] in (c).'
+references:
+- grp.actions.cauchy
+- grp.actions.false-smallest-prime-index-exists
+- grp.actions.simple-group-embeds-in-an
+- grp.classification.simple-up-to-200
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.sylow.no-simple-below-60
+- grp.zoo.dic3
+- tech.act-on-itself-by-translation
+- tech.pair-off-with-an-involution
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b). [[tech.show-normal-as-a-kernel]]
+    in (c).'
+  related_uses:
+  - The element of order $2$ in (a) is the case $p = 2$ of [[grp.actions.cauchy]]. Groups of order $2m$
+    with $m$ odd are among the first orders cleared in [[grp.sylow.no-simple-below-60]], and the same
+    argument applies to orders $2m$ up to $200$ in [[grp.classification.simple-up-to-200]].

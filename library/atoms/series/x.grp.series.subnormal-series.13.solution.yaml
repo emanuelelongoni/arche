@@ -1,0 +1,37 @@
+id: x.grp.series.subnormal-series.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) The infinite dihedral group $G = \langle r, s \rangle$, with $r$ of infinite order, $s^2 = e$ and $s r s = r^{-1}$ ([[grp.zoo.infinite-dihedral]]), with $K_j = \langle r^{2^j}, s \rangle$. (b) No: in a finite group every such intersection is subnormal.
+
+  Every element of $G$ is $r^a$ or $r^a s$ for a unique integer $a$, and $K_j$ consists of the $r^a$ and $r^a s$ with $2^j$ dividing $a$. So $K_{j+1}$ has index $2$ in $K_j$, hence is normal in it, and $K_j$ is subnormal in $G$ with defect at most $j$. The intersection of all the $K_j$ consists of the $r^a$ and $r^a s$ with $a$ divisible by every power of $2$, that is $a = 0$: it is $\langle s \rangle = \lbrace e, s \rbrace$.
+
+  *$\langle s \rangle$ is not subnormal.* The computation in the lemma of Exercise 12 uses no finiteness: the normal closure of $\langle s \rangle$ in $\langle r^a, s \rangle$ is $\langle r^{2a}, s \rangle$. Starting from $N_0 = G = \langle r, s \rangle$, induction on $j$ gives that the normal closure series of $\langle s \rangle$ in $G$ is $N_j = \langle r^{2^j}, s \rangle = K_j$, and each $N_j$ is infinite. It never reaches $\langle s \rangle$, so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ is not subnormal.
+
+  *(b) No finite example.* A finite group has finitely many subgroups, so a descending chain $K_0 \ge K_1 \ge \cdots$ in it is constant from some point on, and its intersection is one of the $K_j$, which is subnormal. More generally, in a finite group an intersection of any family of subnormal subgroups is an intersection of finitely many of them, and is subnormal by part 3 of [[grp.series.subnormal-closure-properties]], applied repeatedly.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 630
+  last: 650
+solves: x.grp.series.subnormal-series.13
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.test-against-infinite-groups]], [[tech.combine-all-conjugates]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], [[tech.combine-all-conjugates]].'
+references:
+- grp.series.chain-conditions
+- grp.series.normal-closure-series
+- grp.series.subnormal-closure-properties
+- grp.zoo.infinite-dihedral
+- grp.zoo.z
+- tech.combine-all-conjugates
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], [[tech.combine-all-conjugates]].'
+  related_uses:
+  - The same group and the same chain show that a descending chain of subgroups need not stop, the failure
+    of the minimal condition in [[grp.series.chain-conditions]]; in the integers ([[grp.zoo.z]]) the chain
+    $2\mathbb{Z} > 4\mathbb{Z} > 8\mathbb{Z} > \cdots$ of normal subgroups does the same.

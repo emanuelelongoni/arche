@@ -1,0 +1,31 @@
+id: x.grp.foundations.group-axioms.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) False, for every group $G$. (b) False: a group of order $2$ is a witness; the non-empty subsets of $G$ form a group only when $G$ is trivial. (c) The one-element subsets $\lbrace g \rbrace$, $g \in G$.
+
+  (a) The empty set has no inverse: $\varnothing B = \varnothing$ for every $B$, since there is no product $ab$ with $a \in \varnothing$, and $\varnothing \ne \lbrace e \rbrace$. A monoid has only one neutral element, so any inverse would have to be taken with respect to $\lbrace e \rbrace$.
+
+  (b) The non-empty subsets are closed under the product, and $\lbrace e \rbrace$ is among them. If $G$ has a second element, look at $G$ itself as a subset. For any non-empty $B$, pick $b \in B$; every $g \in G$ equals $(gb^{-1})b \in GB$, so $GB = G$. Since $G \ne \lbrace e \rbrace$, no $B$ is an inverse of $G$. If $G$ is trivial, its only non-empty subset is $\lbrace e \rbrace$, and the non-empty subsets form the trivial group. So the smallest witness is a group of order $2$.
+
+  (c) Each $\lbrace g \rbrace$ is invertible, with inverse $\lbrace g^{-1} \rbrace$, since $\lbrace g \rbrace \lbrace g^{-1} \rbrace = \lbrace e \rbrace = \lbrace g^{-1} \rbrace \lbrace g \rbrace$. Conversely, suppose $AB = \lbrace e \rbrace = BA$. Neither $A$ nor $B$ is empty, by (a). Fix $b \in B$. For $a, a' \in A$, both $ab$ and $a'b$ lie in $AB$, so $ab = e = a'b$, and multiplying on the right by $b^{-1}$ gives $a = a'$. So $A$ has one element. By [[grp.foundations.units-of-a-monoid]] these singletons form a group, and $\lbrace g \rbrace \lbrace h \rbrace = \lbrace gh \rbrace$, so it is a copy of $G$ inside $\mathcal{P}(G)$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 616
+  last: 639
+solves: x.grp.foundations.group-axioms.08
+techniques: []
+references:
+- grp.cosets.coset
+- grp.cosets.product-formula
+- grp.foundations.eg-bijections-of-a-set
+- grp.foundations.units-of-a-monoid
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) each exhibit an element with no inverse; part (c) cancels
+    in $G$.
+  related_uses:
+  - Products of subsets return with cosets, $gH = \lbrace g \rbrace H$, in [[grp.cosets.coset]], and products
+    of two subgroups in [[grp.cosets.product-formula]]. The theorem on units is applied in the same way
+    in [[grp.foundations.eg-bijections-of-a-set]].

@@ -1,0 +1,33 @@
+id: x.grp.permutations.cycles.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $\tau$ commutes with $(1\,2)$ exactly when $\tau$ maps the set $\lbrace 1, 2 \rbrace$ to itself; there are $2\,(n-2)!$ of them. $\tau$ commutes with both exactly when $\tau(1) = 1$, $\tau(2) = 2$ and $\tau(3) = 3$; there are $(n-3)!$ of them. For $n = 3$ only the identity commutes with both, which proves again that $S_3$ is not abelian.
+
+  Renaming the points by $\tau$ ([[grp.permutations.sym-depends-only-on-cardinality]] with $X = Y$ and $f = \tau$) gives $\tau(1\,2)\tau^{-1} = (\tau(1)\ \tau(2))$. Now $\tau$ commutes with $(1\,2)$ if and only if $\tau(1\,2)\tau^{-1} = (1\,2)$, that is $(\tau(1)\ \tau(2)) = (1\,2)$. Two transpositions are equal exactly when they have the same support, so this says $\lbrace \tau(1), \tau(2) \rbrace = \lbrace 1, 2 \rbrace$. Count: $\tau$ sends $1, 2$ to $1, 2$ in one of $2$ orders, and permutes the other $n - 2$ points in any of $(n-2)!$ ways.
+
+  In the same way $\tau$ commutes with $(2\,3)$ exactly when $\lbrace \tau(2), \tau(3) \rbrace = \lbrace 2, 3 \rbrace$. If both hold, $\tau(2)$ lies in $\lbrace 1, 2 \rbrace \cap \lbrace 2, 3 \rbrace = \lbrace 2 \rbrace$, so $\tau(2) = 2$, and then $\tau(1) = 1$ and $\tau(3) = 3$. Conversely such a $\tau$ maps both sets to themselves. These $\tau$ are the permutations of the remaining $n - 3$ points, extended by fixing $1, 2, 3$: $(n-3)!$ of them.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 828
+  last: 845
+solves: x.grp.permutations.cycles.14
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.centre-of-sn
+- grp.permutations.sym-depends-only-on-cardinality
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The set found is the centraliser of $\lbrace (1\,2), (2\,3) \rbrace$; the centraliser of an arbitrary
+    permutation is computed the same way in [[grp.permutations.centraliser-of-permutation]]. The answer,
+    with the points $1, 2, 3$ renamed, says that a permutation commuting with $(a\,b)$ and $(b\,c)$ fixes
+    $a$, $b$ and $c$, for any three distinct points. For $n \ge 3$ every point lies in such a triple,
+    so a permutation commuting with every transposition fixes every point; this shows that the centre
+    of $S_n$ is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]).

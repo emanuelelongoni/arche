@@ -1,0 +1,37 @@
+id: x.tech.do-linear-algebra-over-fp.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A group of order $16$ is a $2$-group, so its Frattini quotient is a vector space over $\mathbb{F}_2$ and generating sets are controlled by spanning sets there. In a vector space, a spanning set from which nothing can be removed is a basis.
+
+  **Answer.** None exists. In every finite $p$-group all irredundant generating sets have $d(G)$ elements.
+
+  Let $G$ be a finite $p$-group, $V = G/\Phi(G)$, a vector space of dimension $d = d(G)$, and let $S$ be an irredundant generating set. A subset of $G$ generates $G$ exactly when its image spans $V$ ([[tech.do-linear-algebra-over-fp.eg-burnside-basis]]). So the image of $S$ spans $V$. Suppose two elements $s \ne t$ of $S$ had the same image, or the image of some $s \in S$ lay in the span of the images of the other elements. Then the images of $S \setminus \lbrace s \rbrace$ would still span $V$, so $S \setminus \lbrace s \rbrace$ would generate $G$, against irredundance. So $S$ maps injectively onto a linearly independent spanning set, a basis of $V$, and $|S| = d$.
+
+  Outside $p$-groups this fails, and already at order $6$: see [[tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size]].
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 528
+  last: 547
+solves: x.tech.do-linear-algebra-over-fp.14
+techniques:
+- atom: tech.discard-non-generators
+  citation: '[[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]] inside the cited
+    instance.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]] inside the cited
+    instance.'
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.false-minimal-generating-sets-same-size
+- grp.pgroups.order-16-list
+- tech.discard-non-generators
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-burnside-basis
+- tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]] inside the cited instance.'
+  related_uses:
+  - '[[grp.pgroups.burnside-basis]]; [[grp.pgroups.false-minimal-generating-sets-same-size]]; [[grp.pgroups.order-16-list]].'

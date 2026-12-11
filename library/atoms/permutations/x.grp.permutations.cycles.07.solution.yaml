@@ -1,0 +1,32 @@
+id: x.grp.permutations.cycles.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  A spelling of a $k$-cycle is a sequence $(a_1, \dots, a_k)$ of $k$ distinct points. Every such sequence spells a $k$-cycle. The number of sequences is $n(n-1)\cdots(n-k+1) = n!/(n-k)!$: $n$ choices for $a_1$, then $n - 1$ for $a_2$, and so on down to $n - k + 1$ for $a_k$. Each $k$-cycle has exactly $k$ spellings, one starting at each point of its support ([[grp.permutations.eg-cycles-names-and-inverses]]). So sorting the sequences by the cycle they spell gives piles of exactly $k$, and the number of $k$-cycles is
+
+  $$\frac{n!}{(n-k)!} \cdot \frac{1}{k} = \frac{n!}{k\,(n-k)!} = \binom{n}{k}(k-1)! .$$
+
+  The second form says: choose the support ($\binom{n}{k}$ ways), then arrange it as a cycle starting from its least point ($(k-1)!$ ways).
+
+  For $k = 1$ the formula gives $n$, but every $1$-cycle is the identity. The step that fails is "exactly $k$ spellings": the identity has $n$ spellings as a $1$-cycle, one for each point, not one.
+
+  For instance, $S_5$ has $5!/(2 \cdot 3!) = 10$ transpositions, $5!/(3 \cdot 2!) = 20$ three-cycles, $5!/(4 \cdot 1!) = 30$ four-cycles and $5!/5 = 24$ five-cycles, as in Exercise 6.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 629
+  last: 654
+solves: x.grp.permutations.cycles.07
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.permutations.count-by-cycle-type
+- grp.permutations.eg-cycles-names-and-inverses
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The same division by the number of spellings counts every cycle type ([[grp.permutations.count-by-cycle-type]]).
+    The number $(n-1)!$ of $n$-cycles reappears in Exercise 20.

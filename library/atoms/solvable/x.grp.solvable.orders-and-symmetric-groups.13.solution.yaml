@@ -1,0 +1,50 @@
+id: x.grp.solvable.orders-and-symmetric-groups.13.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $G'$ is a subgroup of $G$. If it were proper it would be solvable, and $G/G'$ is abelian ([[grp.solvable.abelian-quotient-criterion]]), so $G$ would be solvable by part 3 of [[grp.solvable.closure-properties]]. So $G' = G$.
+
+  (b) $R$ exists by [[grp.solvable.solvable-radical]], and $R \ne G$ because $G$ is not solvable; so $G/R$ is not trivial. Let $M/R$ be a normal subgroup of $G/R$ other than $G/R$. Then $M$ is a normal subgroup of $G$ with $M \ne G$ ([[grp.homs.correspondence]]), so $M$ is a proper subgroup, hence solvable, hence $M \le R$ by the choice of $R$; so $M = R$. Thus $G/R$ is simple. If $G/R$ were abelian, then $G' \le R$, and by (a) $G = G' \le R$, which is false. So $G/R$ is non-abelian simple.
+
+  (c) Let $G = SL_2(\mathbb{F}_5)$ and $Z = \lbrace I, -I \rbrace$. $G$ is not trivial and $G' = G$, so $G$ is not solvable (Exercise 2), and its proper subgroups are solvable, so (b) applies. $Z$ is an abelian normal subgroup, so $Z \le R$. By (b), $G/R$ is non-abelian simple; its order divides $120/|Z| = 60$ and, by [[grp.sylow.no-simple-below-60]], is at least $60$. So $|G/R| = 60$, $R = Z$, and $G/Z$ is a simple group of order $60$, isomorphic to $A_5$ by [[grp.sylow.simple-of-order-60]].
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 738
+  last: 759
+solves: x.grp.solvable.orders-and-symmetric-groups.13
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.take-a-minimal-counterexample]] is the setting (a group all of whose proper subgroups
+    are solvable is what a least non-solvable group looks like); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a); [[tech.lift-from-a-quotient]] in (b).'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.take-a-minimal-counterexample]] is the setting (a group all of whose proper subgroups
+    are solvable is what a least non-solvable group looks like); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a); [[tech.lift-from-a-quotient]] in (b).'
+- atom: tech.take-a-minimal-counterexample
+  citation: '[[tech.take-a-minimal-counterexample]] is the setting (a group all of whose proper subgroups
+    are solvable is what a least non-solvable group looks like); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a); [[tech.lift-from-a-quotient]] in (b).'
+references:
+- grp.homs.correspondence
+- grp.linear.exceptional-isomorphisms
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.closure-properties
+- grp.solvable.false-solvable-proper-subgroups-imply-solvable
+- grp.solvable.feit-thompson
+- grp.solvable.solvable-radical
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-of-order-60
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.lift-from-a-quotient
+- tech.take-a-minimal-counterexample
+annotations:
+  technique_note:
+  - '[[tech.take-a-minimal-counterexample]] is the setting (a group all of whose proper subgroups are
+    solvable is what a least non-solvable group looks like); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a); [[tech.lift-from-a-quotient]] in (b).'
+  related_uses:
+  - '[[grp.solvable.false-solvable-proper-subgroups-imply-solvable]]; [[grp.linear.exceptional-isomorphisms]],
+    where $PSL_2(\mathbb{F}_5) \cong A_5$ is proved by an action; the proof of the odd order theorem starts
+    from such a group ([[grp.solvable.feit-thompson]]).'

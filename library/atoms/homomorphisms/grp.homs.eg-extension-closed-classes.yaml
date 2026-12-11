@@ -1,0 +1,26 @@
+id: grp.homs.eg-extension-closed-classes
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (classes closed under isomorphism, quotients and extensions).** In each case $K \trianglelefteq A$, and $|A| = |K| \cdot |A/K|$ when $A$ is finite, by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  - *Finite groups.* A quotient of a finite group is finite, and if $K$ and $A/K$ are finite then $|A| = |K|\,|A/K|$ is finite.
+  - *Finite $p$-groups* for a prime $p$, the trivial group included. $|A/K|$ divides $|A|$, and a product of powers of $p$ is a power of $p$. So for a $p$-subgroup $P$ and a normal $p$-subgroup $N$ of a finite group, $PN$ is a $p$-subgroup ([[grp.sylow.product-with-normal-p-subgroup]]); this is how a normal $p$-subgroup is shown to lie in every Sylow $p$-subgroup ([[grp.sylow.p-core]]).
+  - *Finite groups of order prime to $p$.* The same two facts about orders.
+  - *Finitely generated groups* and *torsion groups* (every element of finite order): Exercises 6 and 7.
+  - *Solvable groups* ([[grp.solvable.closure-properties]]); for them the theorem is part 2 of [[grp.solvable.products-of-solvable-groups]].
+
+  Classes that fail: abelian groups and cyclic groups are closed under quotients but not under extensions ([[grp.homs.false-closed-class-without-extensions]], Exercise 6(a)); torsion-free groups are closed under extensions but not under quotients ([[grp.homs.false-closed-class-without-quotients]]); simple groups fail both, since $A/A$ is trivial and $C_4$ is an extension of $C_2$ by $C_2$ (Exercise 4).
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 441
+  last: 451
+references:
+- grp.cosets.lagrange
+- grp.homs.false-closed-class-without-extensions
+- grp.homs.false-closed-class-without-quotients
+- grp.solvable.closure-properties
+- grp.solvable.products-of-solvable-groups
+- grp.sylow.p-core
+- grp.sylow.product-with-normal-p-subgroup

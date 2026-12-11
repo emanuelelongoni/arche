@@ -1,0 +1,35 @@
+id: grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on maps out of a coset space.**
+
+  *Idea.* Every coset is $g \cdot H$, so an equivariant map is fixed by where it sends the base coset $H$; that image must be fixed by $H$, since $H$ fixes the base coset; and any point fixed by $H$ will do.
+
+  *Part 1.* Let $x \in X^H$. If $gH = g'H$ then $g = g'h$ for some $h \in H$ ([[grp.cosets.coset]]), so $g \cdot x = g' \cdot (h \cdot x) = g' \cdot x$, using the second axiom and $h \cdot x = x$. So $f_x$ is well defined. For $k \in G$, $f_x(k \cdot gH) = f_x(kgH) = (kg) \cdot x = k \cdot (g \cdot x) = k \cdot f_x(gH)$.
+
+  *Part 2.* Let $f$ be equivariant and $x = f(H)$. For $h \in H$, $h \cdot x = h \cdot f(H) = f(hH) = f(H) = x$, since $hH = H$; so $x \in X^H$. For every coset, $f(gH) = f(g \cdot H) = g \cdot f(H) = g \cdot x = f_x(gH)$; so $f = f_x$. Conversely $f_x(H) = e \cdot x = x$. So $x \mapsto f_x$ and $f \mapsto f(H)$ are inverse to each other.
+
+  *Part 3.* By part 4 of [[grp.actions.coset-action]] the stabiliser of $aK$ is $aKa^{-1}$, so $aK$ is fixed by every element of $H$ exactly when $H \le aKa^{-1}$, that is $a^{-1}Ha \le K$. For such $a$, $f_{aK}(gH) = g \cdot aK = gaK$. Different cosets $aK$ give different maps, by part 2. There is such a coset exactly when $H$ lies in some conjugate $aKa^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 384
+  last: 397
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
+- atom: grp.actions.coset-action
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
+legacy_target: grp.actions.maps-between-coset-spaces
+references:
+- grp.actions.action
+- grp.actions.coset-action
+- grp.cosets.coset
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
+  packaging:
+  - Direct; part 2 is "a map is determined by one value".

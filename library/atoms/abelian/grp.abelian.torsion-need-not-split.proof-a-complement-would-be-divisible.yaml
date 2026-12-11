@@ -1,0 +1,57 @@
+id: grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ (a complement of $T$ would be divisible).**
+
+  *Idea.* Away from the coordinate $p$, every element of $P$ can be divided by $p$. So modulo the elements of finite support everything is divisible, while in $P$ itself nothing is divisible by every prime. A complement of $T$ would be a copy of $P/T$ inside $P$.
+
+  *Part 1.* Let $x \in P$ have finite support and let $m$ be the product of the primes in its support (with $m = 1$ if $x = 0$). Then $(mx)_p = m x_p = 0$ for every $p$: for $p$ in the support because $p \mid m$, and otherwise because $x_p = 0$. So $x \in T$. Conversely let $mx = 0$ with $m \ge 1$. If $p$ is a prime not dividing $m$, then $m x_p = 0$ in $\mathbb{Z}/p\mathbb{Z}$ and $m$ is invertible modulo $p$, so $x_p = 0$. So the support of $x$ lies in the set of primes dividing $m$, which is finite. The elements of finite support form the external direct sum, which is a direct sum of cyclic groups by form (ii) of [[grp.abelian.sum-of-cyclic-groups]].
+
+  *Part 2.* If $x = py$ with $y \in P$, then $x_p = p y_p = 0$ in $\mathbb{Z}/p\mathbb{Z}$. So an element with $x_p \ne 0$ is not divisible by $p$. An element other than $0$ has $x_p \ne 0$ for some prime $p$, so it is not divisible by that prime.
+
+  *Part 3.* $P/T$ is torsion-free by part 2 of [[grp.abelian.torsion-subgroup]].
+
+  *It is not $0$.* Let $u = (1, 1, 1, \dots)$ be the element with every coordinate $1$. Its support is the set of all primes, which is infinite, so $u \notin T$ by part 1.
+
+  *It is divisible.* Let $x \in P$ and $n \ge 1$. Define $y \in P$ as follows. For a prime $p$ not dividing $n$, let $n'$ be an integer with $n n' \equiv 1 \pmod p$ and put $y_p = n' x_p$; then $n y_p = x_p$. For a prime $p$ dividing $n$ put $y_p = 0$. Then $x - ny$ has its support among the primes dividing $n$, so it has finite support and lies in $T$ by part 1. Hence $x + T = n(y + T)$ in $P/T$.
+
+  *Part 4.* Suppose $P = T \oplus C$ for a subgroup $C$. The map $C \to P/T$, $c \mapsto c + T$, is a homomorphism. It is surjective because every element of $P$ is $t + c$ with $t \in T$, $c \in C$, and $t + c + T = c + T$. Its kernel is $C \cap T = 0$. So $C \cong P/T$, and by part 3, $C$ is divisible and not $0$. Take $c \in C$ with $c \ne 0$. For every prime $p$ there is $c' \in C$ with $pc' = c$; since $c' \in P$, the element $c$ is divisible by $p$ in $P$. So $c$ is a non-zero element of $P$ divisible by every prime, which contradicts part 2.
+
+  *The equivalent form.* If $P = T \oplus C$, the projection onto $T$ is a homomorphism $r : P \to T$ that is the identity on $T$. Conversely, if $r : P \to T$ is a homomorphism with $r(t) = t$ for $t \in T$, put $C = \ker r$. For $x \in P$ we have $r(x - r(x)) = r(x) - r(x) = 0$, since $r(x) \in T$; so $x = r(x) + (x - r(x)) \in T + C$. And if $t \in T \cap C$ then $t = r(t) = 0$. So $P = T \oplus C$.
+
+  *Part 5.* In $T \oplus (P/T)$ an element $(0, z)$ with $z \ne 0$ is divisible by every prime $p$: $z = pz'$ for some $z' \in P/T$ by part 3, and $(0, z) = p(0, z')$. Such $z$ exists by part 3. An isomorphism $\varphi$ from $T \oplus (P/T)$ to $P$ would carry $(0, z)$ to an element other than $0$ that is divisible by every prime, since $\varphi(pw) = p\varphi(w)$; part 2 says there is none. Finally, if $P$ were a direct sum of cyclic groups, its torsion subgroup $T$ would be a direct summand by part 1 of [[grp.abelian.properties-of-sums-of-cyclics]], contradicting part 4. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 311
+  last: 334
+cited_uses:
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  citation: '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
+    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
+    of $n$ modulo $p$, so no choice is needed.'
+- atom: grp.abelian.sum-of-cyclic-groups
+  citation: '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
+    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
+    of $n$ modulo $p$, so no choice is needed.'
+- atom: grp.abelian.torsion-subgroup
+  citation: '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
+    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
+    of $n$ modulo $p$, so no choice is needed.'
+legacy_target: grp.abelian.torsion-need-not-split
+references:
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.sum-of-cyclic-groups
+- grp.abelian.torsion-subgroup
+annotations:
+  uses_note:
+  - '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
+    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
+    of $n$ modulo $p$, so no choice is needed.'
+  packaging:
+  - Parts 1 to 3 direct; parts 4 and 5 by contradiction.

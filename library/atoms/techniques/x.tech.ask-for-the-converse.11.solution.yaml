@@ -1,0 +1,46 @@
+id: x.tech.ask-for-the-converse.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A theorem "if $q \not\equiv 1 \pmod p$ then every group of order $pq$ is cyclic" is given, and an exact criterion is asked for. An exact criterion is the theorem together with its converse, so the question is whether the congruence condition is also necessary.
+
+  **(a)** Not every group is abelian for $(2, 3)$ ($S_3$), $(2, 5)$ ($D_5$), $(3, 7)$ and $(5, 11)$; every group is abelian, indeed cyclic, for $(3, 5)$ and $(5, 7)$, by the theorem, since $5 \not\equiv 1 \pmod 3$ and $7 \not\equiv 1 \pmod 5$. For $(3, 7)$ and $(5, 11)$ the groups are constructed in (b).
+
+  **(b)** *Every group of order $pq$ is abelian if and only if $q \not\equiv 1 \pmod p$.*
+
+  One direction is the theorem. For the converse, suppose $p$ divides $q - 1$. The group $(\mathbb{Z}/q)^\times$ is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so it has an element $t$ of order $p$ ([[grp.foundations.subgroups-of-cyclic]]). The map $y \mapsto (x \mapsto t^y x)$ is a homomorphism from $\mathbb{Z}/p$ to $\operatorname{Aut}(\mathbb{Z}/q)$, well defined because $t^p \equiv 1 \pmod q$. The semidirect product ([[grp.products.semidirect-product]]) is the set $\mathbb{Z}/q \times \mathbb{Z}/p$ with
+
+  $$(x, y)(x', y') = (x + t^y x',\ y + y'),$$
+
+  a group of order $pq$. It is not abelian: $(0, 1)(1, 0) = (t, 1)$ and $(1, 0)(0, 1) = (1, 1)$, and $t \not\equiv 1 \pmod q$ because $t$ has order $p > 1$. For $(3, 7)$ take $t = 2$, since $2^3 = 8 \equiv 1 \pmod 7$; for $(5, 11)$ take $t = 3$, since $3^5 = 243 = 22 \cdot 11 + 1$.
+
+  *What else a reader might find.* For $p = 2$ the condition always holds, and the group built is the dihedral group $D_q$. The group $(\mathbb{Z}/q)^\times$ has $p - 1$ elements of order $p$, and different choices of $t$ give isomorphic groups ([[grp.products.semidirect-isomorphism-criterion]]). Every non-abelian group of order $pq$ is one of these semidirect products: by Sylow's theorems its Sylow $q$-subgroup is normal, since the number of them divides $p$, is $1$ modulo $q$ and $p < q$, and a Sylow $p$-subgroup is a complement to it. So there are exactly two groups of order $pq$ when $p$ divides $q - 1$ (this remark is cited, not checked).
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 447
+  last: 476
+solves: x.tech.ask-for-the-converse.11
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]] to see what is being asked, and [[tech.build-a-semidirect-product]]
+    to prove the converse.'
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.ask-for-the-converse]] to see what is being asked, and [[tech.build-a-semidirect-product]]
+    to prove the converse.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.classification.order-2p
+- grp.foundations.subgroups-of-cyclic
+- grp.free.metacyclic-by-generators
+- grp.products.semidirect-isomorphism-criterion
+- grp.products.semidirect-product
+- grp.zoo.c7-c3
+- tech.ask-for-the-converse
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]] to see what is being asked, and [[tech.build-a-semidirect-product]]
+    to prove the converse.'
+  related_uses:
+  - '[[grp.zoo.c7-c3]], the case $(3, 7)$; [[grp.classification.order-2p]], the case $p = 2$; [[grp.free.metacyclic-by-generators]].'

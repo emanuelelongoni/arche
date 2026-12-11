@@ -1,0 +1,42 @@
+id: grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of statements 1 and 2 on normal subgroups: the orbits of $N$ are blocks.**
+
+  *Idea.* Because $gN = Ng$, an element $g$ carries the orbit of $x$ under $N$ onto the orbit of $g \cdot x$. So the orbits of $N$ are permuted by $G$, which makes each of them a block ([[tech.use-orbits-of-a-normal-subgroup-as-blocks]]).
+
+  *Statement 1.* Let $g \in G$ and $x \in X$. Since $N$ is normal, $gN = Ng$ as sets. So
+
+  $$g(N \cdot x) = \lbrace (gn) \cdot x : n \in N \rbrace = \lbrace (n'g) \cdot x : n' \in N \rbrace = N \cdot (g \cdot x).$$
+
+  Now let $G$ be transitive and $B = N \cdot x$. For $g \in G$ the set $gB = N \cdot (g \cdot x)$ is again an orbit of $N$. Two orbits of $N$ are equal or disjoint ([[grp.actions.orbits-partition]]). So $gB = B$ or $gB \cap B = \emptyset$: $B$ is a block.
+
+  *Statement 2.* Let the action be primitive and fix $x \in X$. By statement 1 the orbit $N \cdot x$ is a block, so it is $X$ or $\lbrace x \rbrace$. If $N \cdot x = X$, then $N$ is transitive. If $N \cdot x = \lbrace x \rbrace$, then for every $g \in G$ statement 1 gives $N \cdot (g \cdot x) = g(N \cdot x) = \lbrace g \cdot x \rbrace$, so $N$ fixes $g \cdot x$. Every point of $X$ is $g \cdot x$ for some $g$, because $G$ is transitive. So $N$ fixes every point: $N \le K$. $\blacksquare$
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 292
+  last: 308
+cited_uses:
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];
+    normality of $N$ in the form $gN = Ng$.'
+- atom: grp.permutations.block
+  citation: '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];
+    normality of $N$ in the form $gN = Ng$.'
+- atom: grp.permutations.primitive-group
+  citation: '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];
+    normality of $N$ in the form $gN = Ng$.'
+legacy_target: grp.linear.normal-subgroups-of-primitive-groups
+references:
+- grp.actions.orbits-partition
+- grp.permutations.block
+- grp.permutations.primitive-group
+- tech.use-orbits-of-a-normal-subgroup-as-blocks
+annotations:
+  uses_note:
+  - '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];
+    normality of $N$ in the form $gN = Ng$.'
+  packaging:
+  - Direct.

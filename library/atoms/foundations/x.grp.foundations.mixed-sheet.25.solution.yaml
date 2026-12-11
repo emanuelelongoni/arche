@@ -1,0 +1,62 @@
+id: x.grp.foundations.mixed-sheet.25.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  For $n = 1$ and $n = 2$ the group is trivial, $W(n) = 1$, and $1 \equiv -1$ modulo $1$ and modulo $2$. Let $n \ge 3$. Then $-1 \not\equiv 1 \pmod n$, so the class of $-1$ is an element of order $2$ of the finite abelian group $(\mathbb{Z}/n)^\times$. By [[grp.foundations.product-of-all-elements]]:
+
+  - if $x^2 \equiv 1 \pmod n$ has only the solutions $x \equiv \pm 1$, then $-1$ is the only element of order $2$ and $W(n) \equiv -1$;
+  - if it has another solution, there is more than one element of order $2$ and $W(n) \equiv 1$.
+
+  So it remains to decide when $x^2 \equiv 1 \pmod n$ has a solution other than $\pm 1$.
+
+  *$n = 4$.* The units are $1$ and $3 \equiv -1$: no other solution.
+
+  *$n = p^k$, $p$ an odd prime.* If $p^k$ divides $(x - 1)(x + 1)$, then $p$ does not divide both factors, because their difference is $2$ and $p$ is odd. So all of $p^k$ divides one of them: $x \equiv 1$ or $x \equiv -1$.
+
+  *$n = 2p^k$, $p$ an odd prime.* If $2p^k$ divides $(x - 1)(x + 1)$, then, as before, $p^k$ divides one factor. The product is even, so $x$ is odd and both factors are even. So the factor divisible by $p^k$ is divisible by $2$ as well, hence by $2p^k$, since $2$ and $p^k$ are coprime: $x \equiv \pm 1 \pmod{2p^k}$.
+
+  *$n = 2^k$, $k \ge 3$.* Let $x = 2^{k-1} + 1$. Then $x^2 = 2^{2k - 2} + 2^k + 1 \equiv 1 \pmod{2^k}$, because $2k - 2 \ge k$. And $x \not\equiv 1$, since $0 < 2^{k-1} < 2^k$; and $x \not\equiv -1$, since $0 < x + 1 = 2^{k-1} + 2 < 2^k$ for $k \ge 3$.
+
+  *Every other $n \ge 3$.* Claim: $n = ab$ with $\gcd(a, b) = 1$, $a \ge 3$ and $b \ge 3$. Indeed $n$ is not a power of $2$, so it has an odd prime factor $p$; write $n = 2^s p^k m$ with $m$ odd and not divisible by $p$. If $m > 1$, take $a = p^k$ and $b = 2^s m \ge 3$. If $m = 1$, then $s \ge 2$, because $p^k$ and $2p^k$ are excluded; take $a = 2^s \ge 4$ and $b = p^k$.
+
+  Choose integers $u, v$ with $ua + vb = 1$, and let $x = vb - ua$. Then $x \equiv vb = 1 - ua \equiv 1 \pmod a$ and $x \equiv -ua = vb - 1 \equiv -1 \pmod b$. So $x^2 - 1$ is divisible by $a$ and by $b$, hence by $ab = n$, as $a$ and $b$ are coprime. And $x \not\equiv 1 \pmod n$, since $x \equiv -1 \not\equiv 1 \pmod b$ for $b \ge 3$; and $x \not\equiv -1 \pmod n$, since $x \equiv 1 \not\equiv -1 \pmod a$ for $a \ge 3$.
+
+  The five cases cover every $n \ge 3$: a power of $2$ is $4$ or $2^k$ with $k \ge 3$; any other $n$ is $p^k$, $2p^k$, or one of "every other". $\blacksquare$
+
+  For instance $W(10) = 1 \cdot 3 \cdot 7 \cdot 9 = 189 \equiv 9 \equiv -1$, and $W(24) \equiv 1$, as in [[grp.foundations.eg-exponent-two-group-of-order-eight]]. For a prime $n$ this is Wilson's theorem.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 1127
+  last: 1165
+solves: x.grp.foundations.mixed-sheet.25
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question
+    to counting the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity
+    for the moduli, the idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies
+    the identity to exponents.'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question
+    to counting the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity
+    for the moduli, the idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies
+    the identity to exponents.'
+references:
+- grp.abelian.product-of-all-elements-sharp
+- grp.foundations.eg-exponent-two-group-of-order-eight
+- grp.foundations.product-of-all-elements
+- grp.homs.cyclic-unit-groups
+- grp.products.crt
+- tech.bezout-on-exponents
+- tech.pair-off-with-an-involution
+- x.grp.foundations.cyclic-by-counting.18
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question to
+    counting the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity
+    for the moduli, the idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies
+    the identity to exponents.'
+  related_uses:
+  - '[[x.grp.foundations.cyclic-by-counting.18]], which counts the solutions of $x^2 \equiv 1 \pmod n$
+    for every $n$; [[grp.homs.cyclic-unit-groups]]: the moduli with $W(n) \equiv -1$ are exactly those
+    whose unit group is cyclic; [[grp.abelian.product-of-all-elements-sharp]].'

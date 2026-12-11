@@ -1,0 +1,38 @@
+id: x.grp.abelian.smith-normal-form.20.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Two classes: $G_1 \cong G_4 \cong C_2 \times C_{10}$, and $G_2 \cong G_3 \cong C_{20}$.
+
+  For a $2 \times 2$ relation matrix $A$ with $\det A \ne 0$, the Smith normal form has $d_1 = \Delta_1(A)$, the gcd of the entries, and $d_2 = \lvert \det A \rvert / d_1$ ([[grp.abelian.smith-normal-form-unique]]), so no reduction is needed.
+
+  - $G_1$: $\Delta_1 = \gcd(6, 4, 4, 6) = 2$ and $\det = 36 - 16 = 20$; so $d_1, d_2 = 2, 10$.
+  - $G_2$: $\Delta_1 = 1$ and $\det = -11 - 9 = -20$; so $d_1, d_2 = 1, 20$.
+  - $G_3$: $\Delta_1 = \gcd(4, 0, 0, 5) = 1$ and $\det = 20$; so $1, 20$.
+  - $G_4$: the opening pair, $\Delta_1 = 2$ and $\lvert \det \rvert = 20$; so $2, 10$.
+
+  By [[grp.abelian.quotient-from-the-diagonal]] these give $C_2 \times C_{10}$ for $G_1$ and $G_4$ and $C_{20}$ for $G_2$ and $G_3$, and by [[grp.abelian.finitely-generated-invariants-unique]] the two are not isomorphic ($C_2 \times C_{10}$ has no element of order $20$). The common order $20 = \lvert \det \rvert$ does not decide the question; the gcd of the entries does.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 1111
+  last: 1135
+solves: x.grp.abelian.smith-normal-form.20
+techniques:
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.finitely-generated-invariants-unique
+- grp.abelian.isomorphism-criterion
+- grp.abelian.quotient-from-the-diagonal
+- grp.abelian.smith-normal-form-unique
+- tech.diagonalise-the-relation-matrix
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Exercise 5(c) is the general form of the test used here; for finite groups given by their elements,
+    lesson 06 decides isomorphism by counting elements of each order ([[grp.abelian.isomorphism-criterion]]).

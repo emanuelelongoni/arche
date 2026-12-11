@@ -1,0 +1,85 @@
+id: grp.cosets.normal-subgroup.proof-cycle-of-implications
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the seven equivalences.**
+
+  *Idea.* Conjugating the inclusion for $g^{-1}$ by $g$ turns inclusion into equality; multiplying $g H g^{-1} = H$ on the right by $g$ gives $gH = Hg$; and a left coset that is a right coset must be the right coset through its own representative. Conditions 5 and 6 are condition 2 in other words, and condition 7 is condition 3 put to work.
+
+  Let $H \le G$. The proof shows $1 \Rightarrow 2 \Rightarrow 1$, then $1 \Rightarrow 3 \Rightarrow 4 \Rightarrow 3 \Rightarrow 2$, then $2 \Leftrightarrow 5$, $2 \Leftrightarrow 6$ and $3 \Rightarrow 7 \Rightarrow 2$.
+
+  *$1 \Rightarrow 2$.* Equality implies inclusion.
+
+  *$2 \Rightarrow 1$.* Let $g \in G$. Condition 2 for $g$ gives $g H g^{-1} \subseteq H$. Condition 2 for the element $g^{-1}$ gives $g^{-1} H g \subseteq H$. Conjugating a subset by $g$ preserves inclusions (see the opening paragraph), and conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], part 7). So conjugating $g^{-1} H g \subseteq H$ by $g$ gives $H \subseteq g H g^{-1}$. With the first inclusion, $g H g^{-1} = H$.
+
+  *$1 \Rightarrow 3$.* Multiply both sides of $g H g^{-1} = H$ on the right by $g$, as set products: $(g H g^{-1}) g = g H (g^{-1} g) = gH$ by associativity of set products ([[grp.cosets.set-product-laws]]), and the right side becomes $Hg$. So $gH = Hg$.
+
+  *$3 \Rightarrow 4$.* Under condition 3, the left coset $gH$ is the right coset $Hg$, and the right coset $Hg$ is the left coset $gH$.
+
+  *$4 \Rightarrow 3$.* Suppose every left coset is a right coset, and let $g \in G$. Then $gH = Hk$ for some $k \in G$. Since $g = ge \in gH = Hk$, the right cosets $Hk$ and $Hg$ both contain $g$, so they are equal, because two right cosets with a common element coincide ([[grp.cosets.coset]], [[grp.cosets.coset-equality]]). So $gH = Hg$. If instead every right coset is a left coset, the same argument with sides exchanged gives $Hg = gH$ for every $g$. Either half of condition 4 therefore gives condition 3, which gives both halves.
+
+  *$3 \Rightarrow 2$.* Let $g \in G$ and $h \in H$. Then $gh \in gH = Hg$, so $gh = h' g$ for some $h' \in H$, and $g h g^{-1} = h' \in H$.
+
+  *$2 \Leftrightarrow 5$.* The class of $h$ is $\lbrace g h g^{-1} : g \in G \rbrace$ ([[grp.cosets.conjugate]]). "$H$ contains the class of each of its elements" says that $g h g^{-1} \in H$ for all $h \in H$ and $g \in G$, which is condition 2 word for word. A set that contains the class of each of its elements is the union of those classes, since each element lies in its own class.
+
+  *$2 \Rightarrow 6$.* Let $ab \in H$. Then $ba = a^{-1}(ab)a$, which is the conjugate of $ab$ by $a^{-1}$, so it lies in $H$ by condition 2. Exchanging the names $a$ and $b$ gives the converse.
+
+  *$6 \Rightarrow 2$.* Let $g \in G$ and $h \in H$. Put $a = h g^{-1}$ and $b = g$. Then $ab = h \in H$, so by condition 6 also $ba = g h g^{-1} \in H$.
+
+  *$3 \Rightarrow 7$.* For $a, b \in G$, using associativity of set products, then $Hb = bH$, then $HH = H$ (a subgroup is closed under products and contains $e$):
+
+  $$(aH)(bH) = a(Hb)H = a(bH)H = ab(HH) = abH .$$
+
+  The same computation element by element: for $h, h' \in H$, [[grp.cosets.move-past-normal]] gives $a h\, b h' = a b\, (b^{-1} h b) h' \in abH$, and conversely $ab h = (a e)(b h) \in (aH)(bH)$. Condition 3 gives condition 2 as shown above, so the proposition applies.
+
+  *$7 \Rightarrow 2$.* Let $a \in G$. By condition 7 the set $(aH)(a^{-1}H)$ is a left coset of $H$. It contains $a e \cdot a^{-1} e = e$, and the only left coset containing $e$ is $eH = H$. So $(aH)(a^{-1}H) = H$. For $h \in H$ it contains $(ah)(a^{-1} e) = a h a^{-1}$; so $a h a^{-1} \in H$. $\blacksquare$
+
+
+  **On the step $2 \Rightarrow 1$.** When $H$ is finite there is a second argument for one $g$ at a time: $g H g^{-1}$ has as many elements as $H$ ([[grp.cosets.conjugate-subgroup]]), so an inclusion $g H g^{-1} \subseteq H$ between finite sets of the same size is an equality. That argument needs the inclusion for one $g$ only, but it needs $H$ finite. The argument in the proof needs the inclusion for $g$ and for $g^{-1}$, but nothing finite. The two arguments have different ideas: one counts, the other uses that inverses exist in $G$. Only the second survives in every group, and [[grp.cosets.false-one-sided-containment]] shows that the counting idea cannot be stretched to infinite $H$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 210
+  last: 247
+cited_uses:
+- atom: grp.cosets.conjugate
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+- atom: grp.cosets.move-past-normal
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+legacy_target: grp.cosets.normal-subgroup
+references:
+- grp.cosets.conjugate
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.false-one-sided-containment
+- grp.cosets.move-past-normal
+- grp.cosets.set-product-laws
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
+    [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
+    below uses only condition 2).'
+  packaging:
+  - Direct; a cycle of implications with two side loops.

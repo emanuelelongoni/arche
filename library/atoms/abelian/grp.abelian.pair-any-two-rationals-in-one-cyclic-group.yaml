@@ -1,0 +1,38 @@
+id: grp.abelian.pair-any-two-rationals-in-one-cyclic-group
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two groups in which every finite piece is as simple as possible.**
+
+  *Case 1: $\mathbb{Q}$.* Take two rationals $a/b$ and $c/d$, with integers $a, c$ and $b, d \ge 1$. Then
+
+  $$\frac{a}{b} = ad \cdot \frac{1}{bd} , \qquad \frac{c}{d} = bc \cdot \frac{1}{bd} ,$$
+
+  so both lie in the cyclic subgroup $\langle 1/(bd) \rangle$. For instance $\tfrac23$ and $\tfrac54$ both lie in $\langle \tfrac1{12} \rangle$, as $8 \cdot \tfrac1{12}$ and $15 \cdot \tfrac1{12}$. So any two elements of $\mathbb{Q}$, and in the same way any finite number, lie in one cyclic subgroup. Yet $\mathbb{Q}$ itself is not cyclic: if $x \ne 0$, the rational $x/2$ is not an integer multiple of $x$, so $\langle x \rangle \ne \mathbb{Q}$; and $\langle 0 \rangle = 0$.
+
+  *Case 2: $\mathbb{Q}/\mathbb{Z}$.* Take $\overline{5/12}$, of order $12$. Since $\tfrac23 + \tfrac34 = \tfrac{17}{12} = 1 + \tfrac{5}{12}$,
+
+  $$\overline{5/12} = \overline{2/3} + \overline{3/4} ,$$
+
+  a sum of an element of order $3$ and an element of order $4$. In the same way every element of $\mathbb{Q}/\mathbb{Z}$ is a sum of elements of prime power order, one for each prime dividing its order, in exactly one way ([[grp.abelian.torsion-primary-decomposition]]). So $\mathbb{Q}/\mathbb{Z}$ is a direct sum, of the subgroups $\mathbb{Z}(p^\infty)$, and every element lies in a finite cyclic subgroup. Yet no cyclic subgroup other than $0$ is a direct summand of $\mathbb{Q}/\mathbb{Z}$. Suppose $\mathbb{Q}/\mathbb{Z} = \langle c \rangle \oplus K$ with $c$ of order $n > 1$. Write $c = \overline{a/n}$ and put $y = \overline{a/n^2}$, so that $ny = c$. Write $y = mc + k$ with $m \in \mathbb{Z}$ and $k \in K$. Then $c = ny = nmc + nk = nk$, because $nc = 0$. So $c$ lies in $\langle c \rangle \cap K = 0$, which contradicts $n > 1$. For $c = \overline{1/2}$: $y = \overline{1/4}$, and whatever $K$ is, $\overline{1/2} = 2 \cdot \overline{1/4}$ lands in $K$.
+
+  **Prompt.** In both groups every finitely generated subgroup is cyclic. What stops each group from being built, as a direct sum, out of cyclic subgroups? Name one property of an element of a cyclic group $\langle x \rangle$ that the elements of $\mathbb{Q}$ and of $\mathbb{Q}/\mathbb{Z}$ do not have.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Every finitely generated subgroup of $\mathbb{Q}$ is cyclic (Case 1), and so is every finitely generated subgroup of $\mathbb{Q}/\mathbb{Z}$: it is the image of a finitely generated subgroup of $\mathbb{Q}$. Both groups are divisible: every element is $n$ times another, for every $n \ge 1$. In a cyclic group that fails: in $\mathbb{Z}$ the element $c \ne 0$ is not $n$ times anything once $n > |c|$, and in a cyclic group of order $m$ a non-zero element is not $m$ times anything. The argument of Case 2 used only that $c$ can be divided by $n$ in the whole group; it shows that an element of a direct summand that is divisible by $n$ in the group is divisible by $n$ inside the summand.
+
+  This is the first of the two obstructions of the lesson: a direct sum of cyclic groups has no element other than $0$ that is divisible by every $n$. The second is special to $\mathbb{Q}$ and its subgroups: any two non-zero subgroups of $\mathbb{Q}$ have a non-zero element in common (if $a$ and $c$ are non-zero integers, $ac$ is a multiple of both $a/b$ and $c/d$), so $\mathbb{Q}$ cannot be split into two summands at all, while $\mathbb{Q}/\mathbb{Z}$ can.
+
+  The structure theorem for finitely generated abelian groups ([[grp.abelian.finitely-generated-structure]]) says that every finitely generated abelian group is a direct sum of cyclic groups. The two cases show that this does not survive when "finitely generated" is dropped, even if every finitely generated subgroup is cyclic.
+
+  </details>
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 104
+  last: 131
+references:
+- grp.abelian.finitely-generated-structure
+- grp.abelian.torsion-primary-decomposition

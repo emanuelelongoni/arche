@@ -1,0 +1,21 @@
+id: grp.zoo.false-isomorphic-subgroups-give-isomorphic-quotients.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  Again $G = \mathbb{Z}/4 \times \mathbb{Z}/2$. Let $H = \lbrace (0,0), (2,0) \rbrace$ and $K = \lbrace (0,0), (0,1) \rbrace$, both of order $2$ and so isomorphic ([[grp.zoo.order-two-forced]]). Twice any element of $G$ is $2(a, b) = (r_4(2a), 0)$, which lies in $H$; so in $G/H$ every element has order at most $2$, and $G/H$, of order $4$, is not cyclic. In $G/K$ the coset $(1, 0) + K$ has order $4$: its multiples $(1,0), (2,0), (3,0)$ are not in $K$, and $4(1, 0) = (r_4(4), 0) = (0, 0)$ is. So $G/K \cong \mathbb{Z}/4$ and $G/H \not\cong G/K$.
+
+  *The same failure in an infinite group.* The statement as quoted is about finite groups, so what follows is not a witness to it; it witnesses the statement with the word "finite" dropped. In $\mathbb{Z}$, the subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ are both isomorphic to $\mathbb{Z}$ ([[grp.zoo.z-subgroups]], part 4), but $\mathbb{Z}/2\mathbb{Z}$ has order $2$ and $\mathbb{Z}/3\mathbb{Z}$ has order $3$.
+
+  *No smaller finite witness.* $G/H$ and $G/K$ have the same order and are not isomorphic, so that order is at least $4$, by the uniqueness of groups of order at most $3$. If $H$ were trivial then so would be $K$, and $G/H \cong G \cong G/K$. So $\lvert H \rvert \ge 2$, and $\lvert G \rvert = \lvert H \rvert \cdot \lvert G/H \rvert \ge 2 \cdot 4 = 8$ by Lagrange's theorem ([[grp.cosets.lagrange]]). So no finite witness has $\lvert G \rvert < 8$; "smaller" here means of smaller order.
+
+  *Where the argument fails.* $H$ and $K$ are isomorphic as groups but sit differently inside $G$: $(2, 0)$ is twice an element of $G$ and $(0, 1)$ is not, since every element of the form $2y$ has second coordinate $0$. The quotient depends on how the subgroup is placed, not on its isomorphism type.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 461
+  last: 473
+refutes: grp.zoo.false-isomorphic-subgroups-give-isomorphic-quotients
+references:
+- grp.cosets.lagrange
+- grp.zoo.order-two-forced
+- grp.zoo.z-subgroups

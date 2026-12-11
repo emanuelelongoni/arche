@@ -1,0 +1,38 @@
+id: x.grp.series.minimal-normal-subgroups.19.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) An automorphism $\alpha$ of $N$ sends $x y x^{-1} y^{-1}$ to $\alpha(x) \alpha(y) \alpha(x)^{-1} \alpha(y)^{-1}$, so it maps the generating set of $N'$ into itself, and the same holds for $\alpha^{-1}$; so $N'$ is characteristic in $N$ ([[grp.solvable.derived-subgroup]]). The centre $Z(N)$ is characteristic too ([[grp.homs.centre-characteristic]]). By [[grp.series.minimal-normal-is-characteristically-simple]], each of $Z(N)$ and $N'$ is $1$ or $N$. Suppose $N$ is not abelian. Then $Z(N) \ne N$, so $Z(N) = 1$; and some commutator $x y x^{-1} y^{-1}$ is not $e$, so $N' \ne 1$ and $N' = N$.
+
+  (b) $H = A_5 \times A_6$. Its centre is $Z(A_5) \times Z(A_6) = 1$ and its derived subgroup is $A_5' \times A_6' = A_5 \times A_6$ ([[grp.products.centre-of-product]], parts 3 and 4; $A_n' = A_n$ for $n \ge 5$ by [[grp.solvable.an-perfect]], and $Z(A_n) = 1$ because $A_n$ is simple and not abelian). By part 4 of [[grp.series.normal-subgroups-of-products-of-simple-groups]], every automorphism of $H$ permutes the two subgroups $A_5 \times 1$ and $1 \times A_6$; they have different orders, $60$ and $360$, so each is mapped to itself. So $A_5 \times 1$ is a characteristic subgroup of $H$ other than $1$ and $H$, and $H$ is not characteristically simple. By [[grp.series.minimal-normal-is-characteristically-simple]], $H$ is not a minimal normal subgroup of any group.
+
+  For a finite group $N$ to occur as a minimal normal subgroup, the exact condition is that $N$ be a nonempty direct product of copies of one simple group. The structure theorem gives necessity. For sufficiency, such an $N$ is characteristically simple, and in the semidirect product $N\rtimes\operatorname{Aut}(N)$ any normal subgroup contained in $N$ is invariant under every automorphism of $N$. So the only such subgroups are $1$ and $N$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 1040
+  last: 1057
+solves: x.grp.series.minimal-normal-subgroups.19
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] in (a). In (b) the two factors are told apart
+    by their orders, which automorphisms preserve; no registry technique records that move for subgroups.'
+references:
+- grp.homs.centre-characteristic
+- grp.linear.false-perfect-implies-simple
+- grp.products.centre-of-product
+- grp.series.minimal-normal-is-characteristically-simple
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.solvable.an-perfect
+- grp.solvable.derived-subgroup
+- grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
+- grp.solvable.perfect-group
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] in (a). In (b) the two factors are told apart by
+    their orders, which automorphisms preserve; no registry technique records that move for subgroups.'
+  related_uses:
+  - '[[grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal]]
+    uses $N''$ in the same way to show that a minimal normal subgroup of a solvable group is abelian;
+    [[grp.solvable.perfect-group]]; [[grp.linear.false-perfect-implies-simple]].'

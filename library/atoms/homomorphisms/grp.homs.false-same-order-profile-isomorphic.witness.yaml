@@ -1,0 +1,20 @@
+id: grp.homs.false-same-order-profile-isomorphic.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = C_3 \times C_3 \times C_3$, the triples of integers modulo $3$ under componentwise addition, and let $H$ be the group of upper unitriangular $3 \times 3$ matrices over the integers modulo $3$ ([[grp.zoo.heisenberg-p]]),
+
+  $$\begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}, \qquad x, y, z \in \mathbb{Z}/3 .$$
+
+  Both have $27$ elements. In $G$ every element other than the identity has order $3$, since $3(x, y, z) = 0$. In $H$, writing $[x, y, z]$ for the matrix above, the product is $[x, y, z][x', y', z'] = [x + x',\ y + y',\ z + z' + x y']$, and by induction $[x, y, z]^n = [nx,\ ny,\ nz + \tfrac{n(n-1)}{2} xy]$; for $n = 3$ this is $[0, 0, 3z + 3xy] = [0, 0, 0]$. So in both groups the identity has order $1$ and the other $26$ elements have order $3$. But $G$ is abelian and $H$ is not: $[1, 0, 0][0, 1, 0] = [1, 1, 1]$ while $[0, 1, 0][1, 0, 0] = [1, 1, 0]$. By part 3 of [[grp.homs.isomorphism-invariants]], $G \not\cong H$. A witness with $16$ elements is the subject of Exercise 16.
+
+  *Where the argument fails.* An isomorphism must carry each element of order $n$ to an element of order $n$, so equal counts are necessary. They are not sufficient: a bijection matching orders need not carry products to products, and the counts say nothing about how two elements multiply.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 394
+  last: 406
+refutes: grp.homs.false-same-order-profile-isomorphic
+references:
+- grp.homs.isomorphism-invariants
+- grp.zoo.heisenberg-p

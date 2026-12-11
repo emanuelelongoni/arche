@@ -1,0 +1,23 @@
+id: x.grp.extensions.characters.12
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  **Exercise 12.** Let $(V, \rho)$ be a representation of a finite group $G$ over $\mathbb{C}$ with character $\chi$, and put $P = \tfrac{1}{|G|}\sum_{g \in G}\rho(g)$. The lines below, put in the right order, prove that $\dim V^G = \tfrac{1}{|G|}\sum_{g \in G}\chi(g)$. Two lines do not belong to the proof. Give the order and name the two lines.
+
+  - **A.** In a basis of $V$ made of a basis of $V^G$ followed by a basis of $\ker P$, the matrix of $P$ is therefore diagonal, with ones in the places belonging to $V^G$ and zeros in the others; so $\operatorname{tr}P = \dim V^G$.
+  - **B.** For every $h \in G$ we have $\rho(h)P = P$, because $hg$ runs through $G$ when $g$ does.
+  - **C.** Since $V$ is irreducible, $P$ is a scalar $\lambda\,\mathrm{id}$ by Schur's lemma, and so $\operatorname{tr}P = \lambda\dim V$.
+  - **D.** On the other hand, the trace of a sum is the sum of the traces, so $\operatorname{tr}P = \tfrac{1}{|G|}\sum_{g}\chi(g)$. Comparing this with the value of $\operatorname{tr}P$ just found gives the formula.
+  - **E.** Consequently every vector $Pv$ is fixed by $G$; and $Pv = v$ when $v$ is fixed by $G$, since then every term of the sum is $v$. So the image of $P$ is $V^G$, and $P(Pv) = Pv$ for all $v$.
+  - **F.** It follows that each $v \in V$ is the sum of $Pv \in V^G$ and $v - Pv \in \ker P$, and that a vector in both $V^G$ and $\ker P$ is $v = Pv = 0$. So $V = V^G \oplus \ker P$.
+  - **G.** Since each $\rho(g)$ has a basis of eigenvectors, so has their sum, and hence so has $P$.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1051
+  last: 1076
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

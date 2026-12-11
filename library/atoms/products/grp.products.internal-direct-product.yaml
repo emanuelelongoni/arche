@@ -1,0 +1,22 @@
+id: grp.products.internal-direct-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (recognising a direct product).**
+
+  1. If $G$ is the internal direct product of $H$ and $K$, then the *multiplication map*
+
+  $$\mu : H \times K \to G, \qquad \mu(h, k) = hk,$$
+
+  is an isomorphism from the external direct product $H \times K$ onto $G$.
+
+  2. Conversely, let $A$ and $B$ be groups and $\theta : A \times B \to G$ an isomorphism. Then $G$ is the internal direct product of $H = \theta(A \times \lbrace e \rbrace)$ and $K = \theta(\lbrace e \rbrace \times B)$, with $H \cong A$ and $K \cong B$. Taking $\theta$ to be the identity: every external direct product $A \times B$ is the internal direct product of $A \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times B$.
+
+  So "is isomorphic to a direct product of two groups" and "is the internal direct product of two of its subgroups" say the same thing. If the hypothesis $HK = G$ is dropped from part 1, what remains is that $HK$ is a subgroup and is the internal direct product of $H$ and $K$. The reason: $H$ and $K$ are normal in $G$, so $HK$ is a subgroup ([[grp.cosets.normal-intersection-and-product]]); $H$ and $K$ are normal in $HK$, being normal in $G$; they meet only in $e$; and their product is $HK$. So part 1, applied to the group $HK$ in place of $G$, shows that $\mu$ is an isomorphism from $H \times K$ onto $HK$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 158
+  last: 170
+references:
+- grp.cosets.normal-intersection-and-product

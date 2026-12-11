@@ -1,0 +1,41 @@
+id: x.grp.nilpotent.stability-groups.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** B, E, F, A, C. The order B, E, A, F, C is also accepted, and no other: these are the only two orders that the dependencies below allow. Lines D and G do not belong.
+
+  *Why exactly these two orders.* B is the base case, which the statement puts first; it also sets up $\Gamma$ and the normality of $\gamma_{i+2}(G)$ that C needs, and the inclusion $[G, A] \le \gamma_2(G)$ that A needs. E states the induction hypothesis and introduces $i$, so it precedes F, which uses the hypothesis, and A, which uses the same $i$. F and A are the two hypotheses $[A, \gamma_i, G] \le \gamma_{i+2}$ and $[G, A, \gamma_i] \le \gamma_{i+2}$ of [[grp.nilpotent.three-subgroups-lemma]] for the subgroups $A$, $\gamma_i(G)$, $G$; neither uses the other, so they may come in either order. A also uses [[grp.nilpotent.commutators-of-series-terms]] and part 6 of [[grp.nilpotent.commutator-subgroup-basics]]. C is the conclusion of the lemma, $[\gamma_i, G, A] \le \gamma_{i+2}$, with $[\gamma_i(G), G] = \gamma_{i+1}(G)$; it uses F, A and B, so it comes last. So the order is B, E, then F and A in either order, then C: two orders.
+
+  *Why D and G do not belong.* D uses $\gamma_{i+1}(G) \le \gamma_{i+2}(G)$, which is the wrong way round. G uses an associativity that commutators of subgroups do not have ([[grp.nilpotent.false-commutator-of-subgroups-associative]]); the three subgroups lemma is what replaces it.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 728
+  last: 753
+solves: x.grp.nilpotent.stability-groups.10
+techniques:
+- atom: tech.induct-along-a-series
+  citation: '[[tech.put-group-and-automorphisms-in-one-group]], [[tech.rotate-with-three-subgroups-lemma]],
+    [[tech.induct-along-a-series]].'
+- atom: tech.put-group-and-automorphisms-in-one-group
+  citation: '[[tech.put-group-and-automorphisms-in-one-group]], [[tech.rotate-with-three-subgroups-lemma]],
+    [[tech.induct-along-a-series]].'
+- atom: tech.rotate-with-three-subgroups-lemma
+  citation: '[[tech.put-group-and-automorphisms-in-one-group]], [[tech.rotate-with-three-subgroups-lemma]],
+    [[tech.induct-along-a-series]].'
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.commutators-of-series-terms
+- grp.nilpotent.false-commutator-of-subgroups-associative
+- grp.nilpotent.stability-group-nilpotent
+- grp.nilpotent.three-subgroups-lemma
+- tech.induct-along-a-series
+- tech.put-group-and-automorphisms-in-one-group
+- tech.rotate-with-three-subgroups-lemma
+annotations:
+  technique_note:
+  - '[[tech.put-group-and-automorphisms-in-one-group]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].'
+  related_uses:
+  - The same induction with an arbitrary normal chain in place of the lower central series is Proof A
+    of [[grp.nilpotent.stability-group-nilpotent]]; with $A$ replaced by $G$ itself it is [[grp.nilpotent.commutators-of-series-terms]].
+    Exercise 11 reaches the conclusion of this exercise by a computation with elements.

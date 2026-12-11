@@ -1,0 +1,16 @@
+id: grp.order.eg-number-orders
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (orders on numbers).** The sets $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$ with their usual order are totally ordered: of two numbers, one is at most the other.
+
+  Divisibility is a partial order on $\mathbb{N}$. It is reflexive, since $a = a \cdot 1$, and transitive, since $b = ak$ and $c = bl$ give $c = a(kl)$. For antisymmetry let $a \mid b$ and $b \mid a$ with $a, b \in \mathbb{N}$. If $a = 0$ then $b = 0 \cdot k = 0$. Otherwise $b \ne 0$, since $b = 0$ would make $a = 0 \cdot l = 0$; then $b = ak$ and $a = bl$ give $a = akl$, so $kl = 1$. Since $a$ and $b$ are positive, $k = b/a$ and $l = a/b$ are positive integers, and a product of two positive integers is $1$ only when both are $1$; so $k = l = 1$ and $a = b$. Divisibility on $\mathbb{N}$ is not total: $2 \nmid 3$ and $3 \nmid 2$. Its least element is $1$, which divides everything, and its greatest element is $0$, since every $n$ divides $0 = n \cdot 0$. That matches the subgroups of $\mathbb{Z}$: $n \mapsto n\mathbb{Z}$ reverses the order, and $0\mathbb{Z} = \lbrace 0 \rbrace$ is the smallest subgroup ([[grp.order.subgroups-of-cyclic-as-divisors]]).
+
+  In $(\mathbb{N}, \mid)$ the supremum of $a$ and $b$ is their least common multiple and the infimum is their greatest common divisor, both taken in the divisibility order. For $a, b$ positive these are the usual ones: the common multiples of $a$ and $b$ are the multiples of the least positive common multiple, and the common divisors are the divisors of the greatest common divisor. If $a = 0$ the only common multiple is $0$, so $a \vee b = 0$, and the common divisors are the divisors of $b$, so $a \wedge b = b$; in particular $0 \wedge 0 = 0$, since every number divides $0$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 347
+  last: 353
+references:
+- grp.order.subgroups-of-cyclic-as-divisors

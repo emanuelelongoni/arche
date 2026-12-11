@@ -1,0 +1,39 @@
+id: grp.zoo.v4
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition and data sheet (the Klein four-group).** Let $\lbrace 1, a \rbrace$ and $\lbrace 1, b \rbrace$ be two cyclic groups of order $2$, each with identity $1$. Their direct product $C_2 \times C_2$ has the four elements
+
+  $$(1, 1), \quad (a, 1), \quad (1, b), \quad (a, b),$$
+
+  multiplied coordinate by coordinate. Write $e = (1, 1)$ and, abusing notation, $a = (a, 1)$ and $b = (1, b)$; then $(a, b) = (a, 1)(1, b) = ab$. The **Klein four-group** is this group,
+
+  $$V_4 = \lbrace e, a, b, ab \rbrace, \qquad a^2 = b^2 = e, \quad ab = ba,$$
+
+  or any group isomorphic to it. Its table is
+
+  | $\cdot$ | $e$ | $a$ | $b$ | $ab$ |
+  |---|---|---|---|---|
+  | $e$ | $e$ | $a$ | $b$ | $ab$ |
+  | $a$ | $a$ | $e$ | $ab$ | $b$ |
+  | $b$ | $b$ | $ab$ | $e$ | $a$ |
+  | $ab$ | $ab$ | $b$ | $a$ | $e$ |
+
+  The data sheet:
+
+  1. $V_4$ has order $4$ and is abelian.
+  2. Every element other than $e$ has order $2$: one element of order $1$, three of order $2$, none of order $4$. So $V_4$ is not cyclic.
+  3. The product of two different elements of $\lbrace a, b, ab \rbrace$ is the third.
+  4. The centre is $Z(V_4) = V_4$; there are four conjugacy classes, each with one element.
+  5. Any two different elements of $\lbrace a, b, ab \rbrace$ generate $V_4$.
+  6. Subgroups: five, all normal ([[grp.zoo.v4-subgroup-lattice]]). Automorphisms: six, forming a group isomorphic to $S_3$ ([[grp.zoo.v4-automorphisms]]).
+  7. $V_4$ is the elementary abelian group $C_2^2$ ([[grp.zoo.elementary-abelian]]); with $a \mapsto (1, 0)$ and $b \mapsto (0, 1)$ it is the additive group $\mathbb{F}_2^2$. In the notation where $D_n$ has order $2n$, it is also $D_2$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 108
+  last: 135
+references:
+- grp.zoo.elementary-abelian
+- grp.zoo.v4-automorphisms
+- grp.zoo.v4-subgroup-lattice

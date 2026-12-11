@@ -1,0 +1,20 @@
+id: grp.homs.unique-maximal-subgroup
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (a group with exactly one maximal subgroup).** A *maximal subgroup* of $G$ is a subgroup $M \ne G$ such that no subgroup $L$ satisfies $M < L < G$ ([[grp.foundations.maximal-subgroup]]). Suppose that $G$ has exactly one maximal subgroup $M$.
+
+  1. $f(M) = M$ for every automorphism $f$ of $G$. In particular $g M g^{-1} = M$ for every $g \in G$, so $M \trianglelefteq G$.
+  2. $G/M$ is cyclic of prime order.
+  3. If $G$ is finitely generated, in particular if $G$ is finite, then $G$ is cyclic of order $p^k$ for a prime $p$ and some $k \ge 1$, and $M$ is its subgroup of order $p^{k-1}$. Conversely, for every prime $p$ and $k \ge 1$ the cyclic group of order $p^k$ has exactly one maximal subgroup.
+
+  Without finite generation, part 3 fails: $\mathbb{Q} \times C_2$ has exactly one maximal subgroup and is not cyclic (Exercise 9, and [[grp.order.false-one-maximal-subgroup-infinite]]). Parts 1 and 2 hold for every group. Some groups have no maximal subgroup at all, such as $\mathbb{Q}$ and the Prüfer groups ([[grp.order.false-every-group-has-maximal-subgroup]]); the theorem says nothing about them.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 217
+  last: 225
+references:
+- grp.foundations.maximal-subgroup
+- grp.order.false-every-group-has-maximal-subgroup
+- grp.order.false-one-maximal-subgroup-infinite

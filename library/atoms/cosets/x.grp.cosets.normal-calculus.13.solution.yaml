@@ -1,0 +1,35 @@
+id: x.grp.cosets.normal-calculus.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $D_4 = RV$ (or $Q_8 = \langle i \rangle \langle j \rangle$); order $8$ is the least.
+
+  (a) In $D_4$, $R = \langle r \rangle$ and $V = \lbrace e, r^2, s, r^2 s \rbrace$ are abelian and normal and $RV = D_4$ ([[grp.cosets.eg-d4-product-of-normal-abelian]]). In $Q_8$, $\langle i \rangle$ and $\langle j \rangle$ are cyclic, normal, meet in $\lbrace \pm 1 \rbrace$, and their product has $4 \cdot 4 / 2 = 8$ elements. A non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]); its abelian normal subgroups are $\lbrace e \rbrace$ and $A_3$ (the subgroup $S_3$ itself is not abelian), and every product of two of them lies in $A_3$.
+
+  (b) By [[grp.cosets.disjoint-normals-commute]], each element of $N$ commutes with each element of $M$. For $n, n' \in N$, $m, m' \in M$: $(nm)(n'm') = n n' m m' = n' n m' m = (n'm')(nm)$, using in turn $m n' = n' m$, that $N$ and $M$ are abelian, and $n m' = m' n$. Every element of $G$ is some $nm$, so $G$ is abelian.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 795
+  last: 813
+solves: x.grp.cosets.normal-calculus.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.search-the-small-groups-first]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.disjoint-normals-commute
+- grp.cosets.eg-d4-product-of-normal-abelian
+- grp.nilpotent.fitting-subgroup
+- grp.products.internal-direct-product
+- tech.search-the-small-groups-first
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - A product of two nilpotent normal subgroups is nilpotent, which is how the Fitting subgroup is built
+    ([[grp.nilpotent.fitting-subgroup]]); (a) shows that "abelian" is not kept by the same product. Part
+    (b) is [[grp.products.internal-direct-product]] for abelian factors.

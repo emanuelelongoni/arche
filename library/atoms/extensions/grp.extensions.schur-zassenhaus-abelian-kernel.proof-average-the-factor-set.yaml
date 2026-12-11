@@ -1,0 +1,69 @@
+id: grp.extensions.schur-zassenhaus-abelian-kernel.proof-average-the-factor-set
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the Schur–Zassenhaus theorem: average the factor set.**
+
+  *Idea.* Choose any transversal of $A$ and measure its failure to be a subgroup by its factor set $f$. Summing $f$ over one variable gives $n f = dc$; dividing $c$ by $n$, which coprimality allows, gives the cochain that corrects the transversal into a complement. For conjugacy, the same division turns any derivation into a principal one.
+
+  Let $n = [G : A]$ and $m = |A|$, let $Q = G/A$ with quotient map $\pi$, and let $\iota$ be the inclusion of $A$; then $E = (G, \iota, \pi)$ is an extension of $A$ by $Q$ ([[grp.extensions.extension]]). The group $A$ is written additively in formulas about the module and multiplicatively in $G$; $\iota$ marks the change. Since $A$ is abelian, $A$ is a $Q$-module by $\iota(x \cdot a) = g\, \iota(a)\, g^{-1}$ for any $g$ with $\pi(g) = x$ (item 4 of [[grp.extensions.outer-action]]).
+
+  *The line where coprimality is used.* Since $\gcd(m, n) = 1$, multiplication by $n$ is a bijection of $A$ (item 4 of [[grp.extensions.order-kills-cohomology]]). Existence and conjugacy both use this, and nothing else in them uses coprimality. Item 3 uses coprimality separately, through Lagrange's theorem; without it a subgroup of order $[G : A]$ need not be a complement: in $V_4$, a subgroup $A$ of order $2$ has order $[V_4 : A]$ and is not a complement of itself.
+
+  *Existence.* Choose a normalised section $s$: an element of each coset of $A$, with $s(e) = e$. Its factor set $f = f_s$ is a normalised $2$-cocycle (item 1 of [[grp.extensions.factor-set]]). By items 2 and 3 of [[grp.extensions.order-kills-cohomology]], the normalised cochain $c'$ with $n\, c'(x) = \sum_{z \in Q} f(x, z)$ satisfies $f = dc'$. Put $s'(x) = \iota(-c'(x))\, s(x)$. By item 2 of [[grp.extensions.factor-set]], $s'$ is a normalised section with factor set $f + d(-c') = f - dc' = 0$, so $s'(x)\, s'(y) = s'(xy)$ for all $x, y$: $s'$ is a homomorphic section. By [[grp.extensions.split-iff-complement]], $K = s'(Q)$ is a complement of $A$.
+
+  *Conjugacy.* Let $K$ and $K'$ be complements of $A$. Let $\sigma$ be the homomorphic section with $\sigma(Q) = K$ ([[grp.extensions.split-iff-complement]]) and apply [[grp.extensions.complements-and-h1]] with it: $K = K_0$, and $K' = K_d$ for a derivation $d$. By item 3 of [[grp.extensions.order-kills-cohomology]], $d = d_{a'}$ where $n a' = \sum_{y \in Q} d(y)$. By item 3 of the theorem on complements, $K' = K_{0 + d_{a'}} = \iota(a')\, K\, \iota(a')^{-1}$: $K'$ is conjugate to $K$ by the element $\iota(a')$ of $A$.
+
+  *Item 3.* A complement $K$ meets each coset of $A$ in exactly one element (it is the image of a section, [[grp.extensions.split-iff-complement]]), so $|K| = n$. Conversely let $K \le G$ with $|K| = n$. The order of $A \cap K$ divides $m$ and $n$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $1$. By the product formula ([[grp.cosets.product-formula]]), $|AK| = |A||K| / |A \cap K| = mn = |G|$, so $AK = G$ and $K$ is a complement. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 324
+  last: 341
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.extensions.complements-and-h1
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.extensions.factor-set
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.extensions.order-kills-cohomology
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.extensions.outer-action
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.extensions.split-iff-complement
+  citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+legacy_target: grp.extensions.schur-zassenhaus-abelian-kernel
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.extensions.complements-and-h1
+- grp.extensions.extension
+- grp.extensions.factor-set
+- grp.extensions.order-kills-cohomology
+- grp.extensions.outer-action
+- grp.extensions.split-iff-complement
+annotations:
+  uses_note:
+  - '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
+    [[grp.cosets.product-formula]].'
+  packaging:
+  - 'Direct and constructive: the complement is $\lbrace \iota(-c''(x))\, s(x) \rbrace$, and the conjugating
+    element is $\iota(a'')$.'

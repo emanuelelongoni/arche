@@ -1,0 +1,28 @@
+id: x.grp.abelian.primary-decomposition.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** For each $i$, $\left(a^{c_i q_i}\right)^{p_i^{e_i}} = a^{c_i q_i p_i^{e_i}} = a^{c_i n} = (a^n)^{c_i} = e$, because $a^n = e$: the order of $a$ divides $n$ by Lagrange's theorem ([[grp.cosets.lagrange]]). So the order of $a^{c_i q_i}$ divides $p_i^{e_i}$ ([[grp.foundations.order-of-element]]), and the divisors of $p_i^{e_i}$ are powers of $p_i$.
+
+  The missing step needs both facts: that $q_i p_i^{e_i} = n$, which is why the $q_i$ were chosen as they were, and that $n$ kills every element.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 472
+  last: 489
+solves: x.grp.abelian.primary-decomposition.04
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.abelian.exponent
+- grp.abelian.primary-decomposition
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - The same step, with the order of a single element in place of $n$, proves part 4 of [[grp.abelian.primary-decomposition]]
+    for infinite torsion groups, and it splits an element into parts of coprime orders in [[grp.abelian.exponent]].

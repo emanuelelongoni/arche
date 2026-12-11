@@ -1,0 +1,17 @@
+id: grp.sylow.false-maximal-means-largest.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  In $S_3$, take the property "abelian". The subgroup $\langle (1\,2) \rangle$ is abelian, and the only subgroups containing it are itself and $S_3$ (a subgroup containing it has order $2$ or $6$ by Lagrange's theorem), and $S_3$ is not abelian. So $\langle (1\,2) \rangle$ is a maximal abelian subgroup, of order $2$. So is $A_3$, of order $3$, for the same reason with orders $3$ and $6$.
+
+  *Where the argument fails.* Maximality compares a subgroup only with the subgroups that contain it. Two maximal subgroups with a property that do not contain one another are not compared at all. For $p$-subgroups the conclusion needs a theorem (conjugacy, or a count), and this lesson has it only for a normal Sylow subgroup, in [[grp.sylow.normal-sylow-index]]. That is why the lesson never assumes a Sylow subgroup has order $p^n$.
+
+  **Dropping the hypotheses, in summary.** Finiteness from (a) of the first facts: the infinite witness above. Normality of $N$ from the product theorem: $S_3$. Maximality from the uniqueness and index theorems: $C_4$. Normality from the index theorem: the statement stays true, so there is no witness; only the proof given here is lost.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 338
+  last: 348
+refutes: grp.sylow.false-maximal-means-largest
+references:
+- grp.sylow.normal-sylow-index

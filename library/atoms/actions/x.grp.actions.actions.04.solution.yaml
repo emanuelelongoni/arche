@@ -1,0 +1,34 @@
+id: x.grp.actions.actions.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) Let $X$ have two elements $p, q$, let $G$ be any group, and put $g \cdot x = p$ for every $g$ and $x$. Both sides of $(gh) \cdot x = g \cdot (h \cdot x)$ equal $p$, so the second law holds. But $e \cdot q = p \ne q$. Here no element acts as a bijection.
+
+  (b) Write $\varepsilon(x) = e \cdot x$. By the second law with $g = h = e$, $\varepsilon(\varepsilon(x)) = e \cdot (e \cdot x) = (ee) \cdot x = e \cdot x = \varepsilon(x)$ for every $x$. Apply this to the two points $\varepsilon(x)$ and $x$: they have the same image under the injective map $\varepsilon$, so $\varepsilon(x) = x$. That is the first law.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 398
+  last: 418
+solves: x.grp.actions.actions.04
+techniques: []
+references:
+- grp.actions.false-monoid-acts-by-permutations
+- grp.actions.two-forms-agree
+- grp.homs.homomorphism
+annotations:
+  technique_note:
+  - None from the registry. Part (a) tests the hypothesis on the smallest set where it can fail; part
+    (b) cancels an injective map.
+  related_uses:
+  - 'In [[grp.actions.two-forms-agree]] the first law is used only to show that each element acts as a
+    bijection. For a homomorphism of groups the identity is sent to the identity automatically ([[grp.homs.homomorphism]]).
+    Here, writing $\rho_g$ for the map $x \mapsto g \cdot x$, the second law alone says only that $\rho_{gh}
+    = \rho_g \rho_h$ as maps $X \to X$, so it forces $\rho_e \rho_e = \rho_e$. In $\mathrm{Sym}(X)$ the
+    only map with this property is $\mathrm{id}_X$ (compose both sides with the inverse of $\rho_e$),
+    but among all maps $X \to X$ there are others, such as the constant map of (a). Part (b) says that
+    an injective map with this property is $\mathrm{id}_X$. Compare [[grp.actions.false-monoid-acts-by-permutations]]:
+    there the first law holds and the elements that act have no inverses; here $G$ is a group and the
+    first law fails.'

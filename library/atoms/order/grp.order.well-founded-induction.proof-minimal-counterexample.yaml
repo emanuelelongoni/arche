@@ -1,0 +1,38 @@
+id: grp.order.well-founded-induction.proof-minimal-counterexample
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of well-founded induction.**
+
+  *Idea.* If the property failed somewhere, a minimal place where it fails would have the property everywhere below it, and so would have the property.
+
+  Let $S = \lbrace x \in P : \Phi(x) \text{ fails} \rbrace$ and suppose $S$ is non-empty. By the minimal condition $S$ has a minimal element $m$. If $y < m$, then $y \notin S$, since $m$ is minimal in $S$; so $\Phi(y)$ holds. This holds for every $y < m$, so by the hypothesis on $\Phi$, $\Phi(m)$ holds, that is $m \notin S$. This contradicts $m \in S$. So $S$ is empty.
+
+  The minimal condition was used once, to give the minimal member $m$ of the non-empty set $S$ of counterexamples; everything else is the hypothesis on $\Phi$.
+
+  *The converse.* Suppose induction holds in $P$ and let $S \subseteq P$ have no minimal element. Let $\Phi(x)$ say $x \notin S$. If $\Phi(y)$ holds for every $y < x$, then no element of $S$ lies strictly below $x$; if $x$ were in $S$ it would be minimal in $S$, which is impossible; so $\Phi(x)$. Induction gives $\Phi(x)$ for all $x$, so $S$ is empty. So every non-empty subset has a minimal element. $\blacksquare$
+
+
+  Induction on the order of a finite group ([[tech.induct-on-the-order]]) is this theorem for $\mathbb{N}$, applied to the property "the statement holds for every group of order $n$"; inside one finite group, induction over its subgroups is the theorem for the poset of subgroups, which is finite and so has the minimal condition. No second proof is offered: induction and a minimal counterexample are one idea in two packagings, as the converse shows.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 227
+  last: 242
+cited_uses:
+- atom: grp.order.chain-conditions
+  citation: '[[grp.order.chain-conditions]], [[grp.order.extremal-elements]].'
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.chain-conditions]], [[grp.order.extremal-elements]].'
+legacy_target: grp.order.well-founded-induction
+references:
+- grp.order.chain-conditions
+- grp.order.extremal-elements
+- tech.induct-on-the-order
+- tech.take-a-minimal-counterexample
+annotations:
+  uses_note:
+  - '[[grp.order.chain-conditions]], [[grp.order.extremal-elements]].'
+  packaging:
+  - A minimal counterexample, which is [[tech.take-a-minimal-counterexample]] in any poset with the minimal
+    condition in place of the orders of groups.

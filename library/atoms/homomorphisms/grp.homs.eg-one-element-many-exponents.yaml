@@ -1,0 +1,16 @@
+id: grp.homs.eg-one-element-many-exponents
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Remark (one element, many exponents).** Let $a$ be an element of a group, $A = \langle a \rangle$, and $h$ an element of a group $H$. By the theorem above there is at most one homomorphism $A \to H$ sending $a$ to $h$, and if there is one it sends $a^k$ to $h^k$. So the only candidate is the rule $a^k \mapsto h^k$. That rule is stated through an exponent, and an element of $A$ usually has many exponents. In $C_6 = \langle a \rangle$ the element $a^2$ is also $a^8$, $a^{14}$ and $a^{-4}$. Take $H = C_4 = \langle c \rangle$.
+
+  - With $h = c^2$: $h^2 = c^4 = e$, $h^8 = e$, $h^{14} = c^{28} = e$, $h^{-4} = e$. All the exponents of $a^2$ give the same answer, $e$.
+  - With $h = c$: $h^2 = c^2$ but $h^8 = c^8 = e$. The rule assigns two different values to $a^2$, so it defines no map at all.
+
+  In general $a^i = a^j$ exactly when $a^{i - j} = e$, so the rule is consistent exactly when every exponent $k$ with $a^k = e$ also has $h^k = e$. If $a$ has order $n$, the exponents with $a^k = e$ are the multiples of $n$, and the condition becomes $h^n = e$. If $a$ has infinite order, the only such exponent is $0$, and there is no condition. The next theorem records this.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 122
+  last: 129
+references: []

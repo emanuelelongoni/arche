@@ -1,0 +1,31 @@
+id: x.grp.actions.cauchy.19.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $|G| = 15 = 3 \cdot 5$. By [[grp.actions.order-pq-normal-subgroup]] with $3 < 5$, $G$ has exactly one subgroup $N$ of order $5$, and $N$ is normal. Let $x$ generate $N$; it has order $5$, since $N$ has prime order. By Cauchy's theorem $G$ has an element $y$ of order $3$.
+
+  Since $N$ is normal, conjugation by any $g \in G$ maps $N$ to $N$, and restricted to $N$ it is an automorphism $\varphi_g$ of $N$; the map $g \mapsto \varphi_g$ is a homomorphism from $G$ to $\mathrm{Aut}(N)$, because $\varphi_{gh}(n) = gh n h^{-1} g^{-1} = \varphi_g(\varphi_h(n))$. So $\varphi_y^3 = \varphi_{y^3} = \varphi_e$ is the identity, and the order of $\varphi_y$ divides $3$. The group $\mathrm{Aut}(N)$ has order $4$, since $N$ is cyclic of order $5$ and its automorphism group is the unit group of $\mathbb{Z}/5$ ([[grp.homs.aut-of-cyclic]]). By Lagrange's theorem the order of $\varphi_y$ divides $4$. It divides $\gcd(3, 4) = 1$, so $\varphi_y$ is the identity: $y x y^{-1} = x$.
+
+  So $x$ and $y$ commute and have coprime orders $5$ and $3$, and their product $xy$ has order $15$ ([[grp.foundations.commuting-coprime-orders]]). Hence $G = \langle xy \rangle$ is cyclic. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 878
+  last: 895
+solves: x.grp.actions.cauchy.19
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group
+- grp.actions.order-pq-normal-subgroup
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - The same argument shows that a group of order $pq$ with $p < q$ and $p$ not dividing $q - 1$ is cyclic
+    ([[grp.sylow.order-pq]]), and it is the method of [[grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group]].

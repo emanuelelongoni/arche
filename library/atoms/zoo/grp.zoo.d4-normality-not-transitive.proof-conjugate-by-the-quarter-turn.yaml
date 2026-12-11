@@ -1,0 +1,29 @@
+id: grp.zoo.d4-normality-not-transitive.proof-conjugate-by-the-quarter-turn
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that normality is not transitive in $D_4$.**
+
+  *Idea.* The quarter turn carries the vertical axis to the horizontal one, so it moves $s$ to the other mid-line reflection $r^2 s$, which lies in $K_1$ but not in $\langle s \rangle$.
+
+  $K_1$ is abelian: its elements are $e$ and three involutions whose products in pairs are the third ([[grp.zoo.d4-subgroup-lattice.proof-list-by-order]]). Every subgroup of an abelian group is normal, so $\langle s \rangle \trianglelefteq K_1$. $K_1$ has index $2$ in $D_4$, so $K_1 \trianglelefteq D_4$ ([[grp.cosets.index-two-normal]]). But $r s r^{-1} = r \cdot r s = r^2 s$, using $s r^{-1} = r s$; and $r^2 s \notin \lbrace e, s \rbrace$. So $\langle s \rangle$ is not normal in $D_4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 367
+  last: 376
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.d4-subgroup-lattice]], [[grp.cosets.index-two-normal]].'
+- atom: grp.zoo.d4-subgroup-lattice
+  citation: '[[grp.zoo.d4-subgroup-lattice]], [[grp.cosets.index-two-normal]].'
+legacy_target: grp.zoo.d4-normality-not-transitive
+references:
+- grp.cosets.index-two-normal
+- grp.zoo.d4-subgroup-lattice
+- grp.zoo.d4-subgroup-lattice.proof-list-by-order
+annotations:
+  uses_note:
+  - '[[grp.zoo.d4-subgroup-lattice]], [[grp.cosets.index-two-normal]].'
+  packaging:
+  - Direct, with an explicit conjugate.

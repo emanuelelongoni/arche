@@ -1,0 +1,32 @@
+id: grp.zoo.dn-vertex-labelling.proof-read-off-the-labels
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on labels.**
+
+  *Idea.* Statement 1 is Proof A read again; statements 2 and 3 are computations with $x \mapsto x + 1$ and $x \mapsto -x$.
+
+  *1.* For symmetries $g, h$ and $x \in \mathbb{Z}/n$ we have $(gh)(v_x) = g(v_{\pi_h(x)}) = v_{\pi_g(\pi_h(x))}$, so $\pi_{gh} = \pi_g \pi_h$: the map is a homomorphism. It is injective by Step 3 of [[grp.zoo.dn-order.proof-adjacent-vertices]], and Steps 2 and 4 of that proof show that its image is the set of maps $x \mapsto \varepsilon x + b$. The image of a homomorphism is a subgroup, and an injective homomorphism is an isomorphism onto its image.
+
+  *2.* $\rho(v_x) = v_{x+1}$ and $\sigma(v_x) = v_{-x}$ by the definition. By statement 1, $\pi_{\rho^k}$ is $x \mapsto x + 1$ applied $k$ times, which is $x \mapsto x + k$, and $\pi_{\sigma\rho^k}(x) = \pi_\sigma(x + k) = -x - k$.
+
+  *3.* The vertex numbered $j$ is $v_{j-1}$. The rotation sends it to $v_j$, numbered $j + 1$, and sends the vertex numbered $n$, which is $v_{n-1}$, to $v_0$, numbered $1$. So $\rho = (1\ 2\ \cdots\ n)$. The reflection sends $v_{j-1}$ to $v_{-(j-1)} = v_{n - j + 1}$, numbered $n - j + 2$ when $2 \le j \le n$, and it fixes $v_0$, numbered $1$. So $\sigma$ fixes $1$ and sends $j \mapsto n + 2 - j$ for $2 \le j \le n$. A number $j$ in that range is fixed exactly when $2j = n + 2$, that is $j = \tfrac{n}{2} + 1$, which happens only for even $n$. The other numbers from $2$ to $n$ are exchanged in pairs $(j\ \ n + 2 - j)$ with $j < n + 2 - j$, that is $2 \le j < \tfrac{n}{2} + 1$. For even $n$ the last such $j$ is $\tfrac{n}{2}$, giving the transposition $\left(\tfrac{n}{2}\ \ \tfrac{n}{2} + 2\right)$ and $\tfrac{n}{2} - 1$ transpositions in all. For odd $n$ the last is $j = \tfrac{n+1}{2}$, giving $\left(\tfrac{n+1}{2}\ \ \tfrac{n+3}{2}\right)$ and $\tfrac{n-1}{2}$ transpositions in all. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 304
+  last: 317
+cited_uses:
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.dn-order.proof-adjacent-vertices]]; the definition [[grp.zoo.dn]].'
+- atom: grp.zoo.dn-order.proof-adjacent-vertices
+  citation: '[[grp.zoo.dn-order.proof-adjacent-vertices]]; the definition [[grp.zoo.dn]].'
+legacy_target: grp.zoo.dn-vertex-labelling
+references:
+- grp.zoo.dn
+- grp.zoo.dn-order.proof-adjacent-vertices
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-order.proof-adjacent-vertices]]; the definition [[grp.zoo.dn]].'
+  packaging:
+  - Direct.

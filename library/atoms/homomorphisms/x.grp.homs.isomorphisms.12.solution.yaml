@@ -1,0 +1,35 @@
+id: x.grp.homs.isomorphisms.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) A map, a surjective homomorphism, not an isomorphism. (b) Not a map. (c) An isomorphism. (d) Not a map.
+
+  (a) If $t' = t + m$ with $m \in \mathbb{Z}$ then $2t' = 2t + 2m$, and $2m \in \mathbb{Z}$, so the value does not depend on $t$. It is a homomorphism since $2(t + u) = 2t + 2u$, and onto since $t/2 + \mathbb{Z} \mapsto t + \mathbb{Z}$. It is not injective: $\tfrac12 + \mathbb{Z} \mapsto 1 + \mathbb{Z} = \mathbb{Z}$, the identity, and $\tfrac12 + \mathbb{Z}$ is not the identity.
+
+  (b) $0 + \mathbb{Z} = 1 + \mathbb{Z}$, but the rule gives $0 + \mathbb{Z}$ for the first name and $\tfrac12 + \mathbb{Z}$ for the second, and these differ because $\tfrac12 \notin \mathbb{Z}$. So the rule does not define a map.
+
+  (c) If $t' = t + m$ then $-t' = -t - m$, so the value is well defined; it is a homomorphism since $-(t + u) = (-t) + (-u)$; and applying it twice gives the identity map, so it is a bijection.
+
+  (d) $\tfrac13 + \mathbb{Z} = \tfrac43 + \mathbb{Z}$, but $\tfrac19$ and $\tfrac{16}9$ differ by $\tfrac{15}{9} = \tfrac53$, which is not an integer. So the rule does not define a map.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 710
+  last: 736
+solves: x.grp.homs.isomorphisms.12
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.homs.circle-models.proof-explicit-maps
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same check is part 1 of [[grp.homs.circle-models.proof-explicit-maps]], and it is what [[grp.homs.quotient-universal-property]]
+    makes automatic. The map in (a) has kernel with $2$ elements, and the first isomorphism theorem ([[grp.homs.first-isomorphism]])
+    then says that $\mathbb{R}/\mathbb{Z}$ is isomorphic to a quotient of itself by a subgroup of order
+    $2$.

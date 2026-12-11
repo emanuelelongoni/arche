@@ -1,0 +1,28 @@
+id: x.grp.abelian.converse-of-lagrange.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  $(bN)^p = N$ says $b^p N = N$, that is $b^p \in N$, not $b^p = e$. Witness: $G = C_6 = \langle g \rangle$, $p = 2$, $a = g^2$. Then $m = 3$, which $2$ does not divide, and $N = \lbrace e, g^2, g^4 \rbrace$. The coset $gN$ has order $2$ in $G/N$ (since $g \notin N$ and $g^2 \in N$), but $b = g$ has order $6$, not $2$.
+
+  Every other step is sound: (2) by [[grp.foundations.order-of-power]], (3) by Lagrange's theorem and because $p$ is prime, (4) by the induction hypothesis. The repair is to show only that $p$ divides $|b|$ and then take $b^{|b|/p}$; in the witness that is $g^3$. This is Proof A, [[grp.abelian.cauchy-abelian.proof-induct-through-a-quotient]].
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 456
+  last: 480
+solves: x.grp.abelian.converse-of-lagrange.07
+techniques: []
+references:
+- grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
+- grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
+- grp.foundations.order-of-power
+- grp.pgroups.subgroups-of-every-order
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what it claims to follow from.
+  related_uses:
+  - Lifting an element from a quotient preserves its order only up to a multiple; the same care is needed
+    in [[grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back]], which lifts a whole subgroup
+    instead, and in [[grp.pgroups.subgroups-of-every-order]].

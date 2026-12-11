@@ -1,0 +1,47 @@
+id: x.grp.abelian.not-sums-of-cyclics.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) No. (b) Yes. (c) No. (d) Yes. (e) No. (f) Yes. (g) No.
+
+  (a) The element $(0, 0, 1)$ is not $0$ and is divisible by every $n \ge 1$: $(0, 0, 1) = n \cdot (0, 0, 1/n)$. By part 3 of [[grp.abelian.q-not-sum-of-cyclics]] the group is not a direct sum of cyclic groups.
+
+  (b) Every positive rational is a product of integer powers of primes in exactly one way, apart from the order of the factors. Written multiplicatively this says that the primes form a basis: $\mathbb{Q}_{>0}$ is free abelian on the set of primes, the direct sum of the infinite cyclic groups $\lbrace p^k : k \in \mathbb{Z} \rbrace$.
+
+  (c) $\mathbb{Q}/\mathbb{Z}$ is divisible, as a quotient of $\mathbb{Q}$, and not $0$; part 3 of the theorem applies.
+
+  (d) It is an external direct sum of cyclic groups: form (ii) of [[grp.abelian.sum-of-cyclic-groups]].
+
+  (e) It is a subgroup of $\mathbb{Q}$ that is not cyclic (part 4 of [[grp.abelian.finitely-generated-subgroups-of-q]], as $2\mathbb{Z}[1/2] = \mathbb{Z}[1/2]$), so it is not a direct sum of cyclic groups (part 2 of [[grp.abelian.q-not-sum-of-cyclics]]).
+
+  (f) Every non-zero rational is $\pm 1$ times a positive rational in exactly one way, so $\mathbb{Q}^\times$ is the internal direct product of $\lbrace 1, -1 \rbrace$, cyclic of order $2$, and $\mathbb{Q}_{>0}$. With (b), the set consisting of $-1$ and the primes is a cyclic basis.
+
+  (g) This is the Prüfer group $\mathbb{Z}(2^\infty)$, which is divisible and not $0$ ([[grp.abelian.subgroups-of-prufer]]).
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 563
+  last: 598
+solves: x.grp.abelian.not-sums-of-cyclics.03
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (a), (c), (g): the presence of a non-zero element
+    divisible by every $n$. [[tech.test-against-infinite-groups]] throughout.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.distinguish-by-an-invariant]] in (a), (c), (g): the presence of a non-zero element
+    divisible by every $n$. [[tech.test-against-infinite-groups]] throughout.'
+references:
+- grp.abelian.false-torsion-free-is-free
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.abelian.q-not-sum-of-cyclics
+- grp.abelian.subgroups-of-prufer
+- grp.abelian.sum-of-cyclic-groups
+- tech.distinguish-by-an-invariant
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (a), (c), (g): the presence of a non-zero element divisible
+    by every $n$. [[tech.test-against-infinite-groups]] throughout.'
+  related_uses:
+  - Part (b) is `x.grp.abelian.free-abelian.16`; the same invariant separates $\mathbb{Q}$ from $\mathbb{Q}_{>0}$
+    there. [[grp.abelian.false-torsion-free-is-free]].

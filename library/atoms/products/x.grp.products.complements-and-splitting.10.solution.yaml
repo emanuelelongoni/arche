@@ -1,0 +1,34 @@
+id: x.grp.products.complements-and-splitting.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Let $A, B$ be non-zero subgroups, and pick non-zero $x = a/b \in A$ and $y = c/d \in B$ with $a, b, c, d$ integers, all non-zero. Then $ac = (bc)\, x \in A$ and $ac = (ad)\, y \in B$, and $ac \ne 0$. Now let $A$ have a complement $B$. Then $A \cap B = \lbrace 0 \rbrace$, so one of $A$, $B$ is $\lbrace 0 \rbrace$. If $A = \lbrace 0 \rbrace$ we are done; if $B = \lbrace 0 \rbrace$ then $A = A + B = \mathbb{Q}$.
+
+  (b) A cyclic group of order $p^k$ has exactly one subgroup of each order dividing $p^k$ ([[grp.foundations.subgroups-of-cyclic]]). A non-trivial subgroup has order $p^j$ with $j \ge 1$, and itself contains a subgroup of order $p$, which must be the unique one, $P$. So any two non-trivial subgroups contain $P$, so they have more than the identity in common, and the argument of (a) applies. $\blacksquare$
+
+  The same holds for $\mathbb{Z}$, by [[grp.products.eg-integers-do-not-split]]. A group in which any two non-trivial subgroups have more than the identity in common has no proper non-trivial complemented subgroup at all; $Q_8$ is another such group.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 740
+  last: 758
+solves: x.grp.products.complements-and-splitting.10
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]] in (b), where every subgroup of order $p$
+    is the same one; none from the registry in (a), which shows directly that two subgroups meet.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.products.eg-integers-do-not-split
+- grp.products.eg-integers-indecomposable
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]] in (b), where every subgroup of order $p$ is the
+    same one; none from the registry in (a), which shows directly that two subgroups meet.'
+  related_uses:
+  - '[[grp.pgroups.unique-subgroup-of-order-p]] describes the finite $p$-groups with a unique subgroup
+    of order $p$: the cyclic and the generalised quaternion groups, none of which has a proper non-trivial
+    complemented subgroup. [[grp.products.eg-integers-indecomposable]] is the weaker statement that $\mathbb{Z}$
+    is not a direct product.'

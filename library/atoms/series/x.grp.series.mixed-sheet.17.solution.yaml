@@ -1,0 +1,43 @@
+id: x.grp.series.mixed-sheet.17.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True. (e) False. (f) False.
+
+  (a) If there were none, every normal subgroup other than $1$ would properly contain another one, and starting from $G$ one would get a strictly descending sequence of normal subgroups.
+
+  (b) $\mathbb{Z}$ satisfies Max-n (every subgroup is $n\mathbb{Z}$, and $n\mathbb{Z} \le m\mathbb{Z}$ means $m$ divides $n$), and every subgroup $n\mathbb{Z} \ne 0$ properly contains $2n\mathbb{Z} \ne 0$.
+
+  (c) The order of a group with a subnormal series is the product of the orders of the factors (part 2 of [[grp.series.order-from-factors]]).
+
+  (d) Multiplication by a rational number $q \ne 0$ is an automorphism of $\mathbb{Q}$. A characteristic subgroup $X \ne 0$ contains some $x \ne 0$, hence $(y/x) \cdot x = y$ lies in $X$ for every non-zero $y \in \mathbb{Q}$. The subgroup also contains $0$. So the characteristic subgroups are $0$ and $\mathbb{Q}$, and $\mathbb{Q} > 0$ is a characteristic series. But $\mathbb{Q}$ has no chief series and no composition series: the last non-trivial term would be a subgroup $M \ne 0$ with no subgroup strictly between $0$ and $M$, and for $x \ne 0$ in $M$ the subgroup $\langle 2x \rangle$ is one.
+
+  (e) Every subgroup $n\mathbb{Z}$ of $\mathbb{Z}$ is characteristic (an automorphism is $x \mapsto \pm x$). A series ends with $n\mathbb{Z} > 0$ for some $n \ge 1$, and $2n\mathbb{Z}$ lies strictly between.
+
+  (f) An infinite simple group, such as the group of even permutations of $\mathbb{N}$ that move only finitely many points ([[grp.series.eg-chain-conditions-in-the-finitary-alternating-group]]). Its normal subgroups are $1$ and itself; both are direct factors and both chain conditions hold. Exercise 14 gives what is true: such a group is a direct product of finitely many simple groups.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 885
+  last: 917
+solves: x.grp.series.mixed-sheet.17
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: $\mathbb{Z}$, $\mathbb{Q}$ and an infinite simple
+    group are the three standard tests for statements about series.'
+references:
+- grp.series.characteristic-series
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+- grp.series.eg-integers-have-no-chief-series
+- grp.series.false-every-group-has-a-minimal-normal-subgroup
+- grp.series.order-from-factors
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: $\mathbb{Z}$, $\mathbb{Q}$ and an infinite simple group are
+    the three standard tests for statements about series.'
+  related_uses:
+  - '[[grp.series.false-every-group-has-a-minimal-normal-subgroup]]; [[grp.series.eg-integers-have-no-chief-series]];
+    [[grp.series.composition-series-iff-chain-conditions]]; part (d) shows that part 4 of [[grp.series.characteristic-series]]
+    has no meaning for a group without a chief series.'

@@ -1,0 +1,24 @@
+id: grp.linear.count-independent-tuples.proof-avoid-the-span
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the count of independent tuples.**
+
+  *Idea.* Choose the vectors one at a time. Each new vector must avoid the span of the earlier ones, and that span has the same size whatever the earlier choices were.
+
+  Let $0 \le i < k$ and suppose $(v_1, \dots, v_i)$ is linearly independent. Then $(v_1, \dots, v_i, v)$ is linearly independent exactly when $v$ does not lie in $S = \langle v_1, \dots, v_i \rangle$: if $v \in S$ there is a non-trivial relation, and if $v \notin S$ a relation $a_1 v_1 + \dots + a_i v_i + a v = 0$ must have $a = 0$ (otherwise $v$ would lie in $S$), and then all $a_j = 0$ by the independence of $v_1, \dots, v_i$. The subspace $S$ has basis $v_1, \dots, v_i$, so the map $(a_1, \dots, a_i) \mapsto a_1 v_1 + \dots + a_i v_i$ is a bijection from $\mathbb{F}_q^i$ to $S$, and $|S| = q^i$ (for $i = 0$, $S = \lbrace 0 \rbrace$ has $q^0 = 1$ element). So there are exactly $q^n - q^i$ ways to extend $(v_1, \dots, v_i)$, the same number for every independent $i$-tuple.
+
+  Every independent $k$-tuple is reached in exactly one way by choosing $v_1$, then $v_2$, and so on, since every initial segment of an independent tuple is independent. Multiplying the numbers of choices at the steps $i = 0, 1, \dots, k - 1$ gives $\prod_{i=0}^{k-1} (q^n - q^i)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 189
+  last: 200
+cited_uses: []
+legacy_target: grp.linear.count-independent-tuples
+references: []
+annotations:
+  uses_note:
+  - Linear algebra only.
+  packaging:
+  - Direct; a count by successive choices, which is an induction on $k$.

@@ -1,0 +1,34 @@
+id: grp.cosets.lagrange.proof-cosets-equal-size
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of Lagrange's theorem: the cosets are equal blocks.**
+
+  *Idea.* The left cosets of $H$ cut $G$ into disjoint blocks, and every block has $|H|$ elements; so $|G|$ is the number of blocks times $|H|$.
+
+  Each left coset of $H$ is a subset of $G$, so there are finitely many; let $g_1 H, \dots, g_m H$ be the distinct ones. The left cosets of $H$ partition $G$ ([[grp.cosets.coset]]): every element of $G$ lies in one of them, and two distinct ones do not meet. So $G$ is the disjoint union of $g_1 H, \dots, g_m H$, and
+
+  $$|G| = |g_1 H| + |g_2 H| + \dots + |g_m H| .$$
+
+  Each $g_i H$ has exactly $|H|$ elements, because $h \mapsto g_i h$ is a bijection from $H$ onto $g_i H$ ([[grp.cosets.cosets-same-size]]). So the sum has $m$ terms, each equal to $|H|$, and $|G| = m |H|$. This is statement 1. Statement 2 follows: $|G|$ is a multiple of $|H|$, and $m = |G| / |H|$ because $|H| \ge 1$.
+
+  For statement 3, run the same argument with right cosets: they also partition $G$, and each has $|H|$ elements by [[grp.cosets.cosets-same-size]], so their number is $|G| / |H|$ too. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 156
+  last: 171
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
+- atom: grp.cosets.cosets-same-size
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
+legacy_target: grp.cosets.lagrange
+references:
+- grp.cosets.coset
+- grp.cosets.cosets-same-size
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
+  packaging:
+  - 'Direct: a count of $G$ by a partition into equal pieces.'

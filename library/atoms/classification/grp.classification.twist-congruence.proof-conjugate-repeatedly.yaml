@@ -1,0 +1,53 @@
+id: grp.classification.twist-congruence.proof-conjugate-repeatedly
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the twist congruence: conjugate again and again.**
+
+  *Idea.* Conjugation by $b$ is a homomorphism, so it raises the exponent of any power of $a$ to the power $t$; doing it $n$ times raises it to the power $t^n$, and doing it $n$ times is doing nothing when $b^n = e$.
+
+  Write $c_b(x) = b x b^{-1}$. It is a homomorphism from $G$ to $G$, because $c_b(x) c_b(y) = b x b^{-1} b y b^{-1} = b xy b^{-1} = c_b(xy)$. A homomorphism sends $x^i$ to $c_b(x)^i$ for every integer $i$, negative ones included, since it sends inverses to inverses.
+
+  *Part 1, by induction on $k$.* For $k = 0$ both sides are $a^i$. Suppose $b^k a^i b^{-k} = a^{i t^k}$ for every $i$. Then
+
+  $$b^{k+1} a^i b^{-(k+1)} = c_b\!\left(b^k a^i b^{-k}\right) = c_b\!\left(a^{i t^k}\right) = c_b(a)^{i t^k} = \left(a^t\right)^{i t^k} = a^{i t^{k+1}} .$$
+
+  *Part 2.* Put $k = n$ and $i = 1$ in part 1. Since $b^n = e$, the left side is $a$, so $a = a^{t^n}$, that is $a^{t^n - 1} = e$. An element of order $m$ has $a^s = e$ exactly when $m$ divides $s$ ([[grp.foundations.order-of-element]]), so $t^n \equiv 1 \pmod m$. Then $t \cdot t^{n-1} \equiv 1 \pmod m$, so every common divisor of $t$ and $m$ divides $1$.
+
+  *Part 3.* If $\langle a \rangle$ is normal, $b a b^{-1} \in \langle a \rangle$, so $b a b^{-1} = a^t$ for some integer $t$. If also $b a b^{-1} = a^{t'}$, then $a^{t - t'} = e$ and $m$ divides $t - t'$. The map $c_b$ is injective (its inverse is $c_{b^{-1}}$), so $b a b^{-1}$ has the same order $m$ as $a$. The order of $a^t$ is $m / \gcd(m, t)$ ([[grp.foundations.order-of-power]]), so $\gcd(m, t) = 1$.
+
+  *Part 4.* Suppose $t^p \equiv 1 \pmod q$. Then $q$ does not divide $t$, so $t$ is an element of the group $U = (\mathbb{Z}/q)^\times$, which has order $q - 1$. The order $d$ of $t$ in $U$ divides $p$, because $t^p = 1$, and divides $q - 1$, by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  If $p$ does not divide $q - 1$, then $d$ divides two coprime numbers ($p$ is prime), so $d = 1$ and $t \equiv 1$. Conversely $t = 1$ is a solution. So there is exactly one solution.
+
+  If $p$ divides $q - 1$: $\mathbb{Z}/q$ is a field, so $U$ is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]); let $g$ generate it. For $0 \le s < q - 1$, $(g^s)^p = 1$ holds exactly when $q - 1$ divides $sp$, that is when $(q-1)/p$ divides $s$. There are exactly $p$ such $s$ in the range, namely the multiples of $(q-1)/p$, so there are exactly $p$ solutions. They are the powers of $h = g^{(q-1)/p}$, which has order $p$, so they form the subgroup $\langle h \rangle$ of order $p$. Every subgroup of order $p$ of $U$ consists of elements $x$ with $x^p = 1$ (Lagrange's theorem), and there are only $p$ of those, so $\langle h \rangle$ is the only subgroup of order $p$. An element other than $1$ of a group of prime order $p$ has order $p$, by Lagrange's theorem, so it generates the group. $\blacksquare$
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 180
+  last: 203
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+legacy_target: grp.classification.twist-congruence
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  packaging:
+  - Part 1 by induction on $k$; parts 2 to 4 direct.

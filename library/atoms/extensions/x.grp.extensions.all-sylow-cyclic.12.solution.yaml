@@ -1,0 +1,25 @@
+id: x.grp.extensions.all-sylow-cyclic.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (3) No prime divides $m$. Suppose a prime $p$ divides $m$. Since $\gcd(m, r - 1) = 1$, $r \not\equiv 1 \pmod p$; and $r^n \equiv 1 \pmod p$. So the order $d$ of $r$ modulo $p$ is greater than $1$, divides $n$, and divides $p - 1$, the order of $(\mathbb{Z}/p)^\times$. Let $\ell$ be a prime dividing $d$. Then $\ell$ divides $n$, hence $N$, and $\ell$ divides $p - 1$, which divides $\varphi(N)$ by (1), since $p \mid N$. This contradicts $\gcd(N, \varphi(N)) = 1$.
+
+  Both halves of the condition $\gcd(m, n(r-1)) = 1$ are used: $\gcd(m, r - 1) = 1$ to get $d > 1$; $\gcd(m, n) = 1$ only through the structure theorem in (2). The step that $d$ divides $p - 1$ uses Lagrange's theorem in $(\mathbb{Z}/p)^\times$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 677
+  last: 697
+solves: x.grp.extensions.all-sylow-cyclic.12
+techniques: []
+references:
+- grp.classification.cyclic-orders
+- grp.extensions.cyclic-numbers
+- grp.sylow.order-pq-structure
+annotations:
+  technique_note:
+  - None from the registry. The missing step is arithmetic on the order of $r$ modulo $p$, with Lagrange's
+    theorem in $(\mathbb{Z}/p)^\times$.
+  related_uses:
+  - This is the proof of [[grp.extensions.cyclic-numbers]]; [[grp.classification.cyclic-orders]] proves
+    the same theorem by a minimal counterexample. The case of two primes is part 4 of [[grp.sylow.order-pq-structure]].

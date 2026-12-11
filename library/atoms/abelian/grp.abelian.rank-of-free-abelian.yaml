@@ -1,0 +1,26 @@
+id: grp.abelian.rank-of-free-abelian
+kind: definition
+cluster: abelian
+status: draft
+body: |-
+  **Definition (rank).** A free abelian group $F$ with a finite basis has *finite rank*, and its *rank* is the number of elements of any basis, which is the same for all bases by [[grp.abelian.rank-well-defined]]. The rank is $0$ exactly when $F = \lbrace 0 \rbrace$. By consequence 1 of [[grp.abelian.free-abelian-universal-property]], a free abelian group of rank $n$ is isomorphic to $\mathbb{Z}^n$. Two free abelian groups of finite rank are isomorphic if and only if their ranks are equal. If both have rank $n$, both are isomorphic to $\mathbb{Z}^n$ by consequence 1. Conversely, an isomorphism carries a basis of the first group to a basis of the second with as many elements (it carries generating sets to generating sets and independent sets to independent sets, as in the conclusion of [[grp.abelian.rank-well-defined.proof-count-f-mod-2f]]), and every basis of the second group has as many elements as its rank, by [[grp.abelian.rank-well-defined]].
+
+  A useful reformulation, from Proof B of the rank theorem: in a free abelian group of rank $n$ every independent subset has at most $n$ elements, and some independent subset (a basis) has exactly $n$.
+
+  **Remark: bases of infinite size (stated, not proved here).** Two facts about free abelian groups with an infinite basis are standard. This lesson states them and does not prove them, and nothing in it depends on them.
+
+  - (i) Any two bases of a free abelian group have the same cardinality. For infinite bases the proof needs cardinal arithmetic for infinite sets (that an infinite set $B$ has exactly as many finite subsets as elements), or the theorem that two bases of a vector space of infinite dimension have the same cardinality, applied to $F/2F$ over the field with two elements. Neither is developed in this library.
+  - (ii) Every subgroup of a free abelian group with basis $B$ is free abelian, with a basis whose cardinality is at most that of $B$. The proof needs a well-ordering of $B$ (the well-ordering theorem, which is equivalent to Zorn's lemma, [[grp.order.zorn]]) and transfinite induction, running the projection argument of [[grp.abelian.subgroups-of-free-abelian.proof-project-and-split]] one basis element at a time.
+
+  Fact (ii) is what the lesson on groups that are not sums of cyclic groups leans on when it states the Baer-Specker theorem ([[grp.abelian.baer-specker]]).
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 155
+  last: 166
+references:
+- grp.abelian.baer-specker
+- grp.abelian.free-abelian-universal-property
+- grp.abelian.rank-well-defined
+- grp.abelian.rank-well-defined.proof-count-f-mod-2f
+- grp.abelian.subgroups-of-free-abelian.proof-project-and-split
+- grp.order.zorn

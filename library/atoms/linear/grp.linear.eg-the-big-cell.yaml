@@ -1,0 +1,17 @@
+id: grp.linear.eg-the-big-cell
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the big cell).** The cell $C(w_0)$ of the longest permutation $w_0(j) = n + 1 - j$ is the set of $g \in GL_n(F)$ all of whose *lower left corner minors* are non-zero: for $k = 1, \dots, n$, the determinant of the block in rows $n - k + 1, \dots, n$ and columns $1, \dots, k$.
+
+  *Reason.* For $P_{w_0}$ the number of $k \le j$ with $w_0(k) = n + 1 - k \ge i$ is $\min(j, n + 1 - i)$. So by statement 2 of [[grp.linear.bruhat]], $g \in C(w_0)$ if and only if $r_g(i, j) = \min(j, n + 1 - i)$ for all $i, j$, that is, if and only if every corner block has the largest rank its shape allows. For the square corner blocks ($i = n + 1 - j$) this says that the minor is non-zero. Conversely, if the square corner blocks are all invertible, take any $i, j$: when $j \le n + 1 - i$, the block in rows $i, \dots, n$ and columns $1, \dots, j$ contains the rows of the invertible square block of size $j$, so it has rank $j$; when $j > n + 1 - i$, it contains the columns of the invertible square block of size $n + 1 - i$, so it has rank $n + 1 - i$.
+
+  Over $\mathbb{F}_q$ the big cell has $q^{N_0}|B|$ elements, the fraction $q^{N_0}/\prod_{i=1}^n [i]_q$ of the group: $q/(q+1)$ for $n = 2$, and $64/168 = 8/21$ for $GL_3(\mathbb{F}_2)$. In terms of flags, $g \in C(w_0)$ if and only if $V_i \cap gV_j = 0$ whenever $i + j \le n$: the flags $\mathcal{V}$ and $g \cdot \mathcal{V}$ are as far from each other as two flags can be. By [[grp.linear.bruhat-normal-form]] every element of the big cell is $u\,P_{w_0}\,b$ with unique $u \in U$ and $b \in B$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 688
+  last: 694
+references:
+- grp.linear.bruhat
+- grp.linear.bruhat-normal-form

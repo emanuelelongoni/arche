@@ -1,0 +1,18 @@
+id: grp.foundations.eg-chain-of-roots-of-unity
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a union of a chain of finite subgroups).** In $\mathbb{C}^{\ast}$ let $\mu_{2^k} = \lbrace z : z^{2^k} = 1 \rbrace$ for $k \ge 0$. If $z^{2^k} = 1$ then $z^{2^{k+1}} = (z^{2^k})^2 = 1$, so
+
+  $$\mu_1 \subseteq \mu_2 \subseteq \mu_4 \subseteq \mu_8 \subseteq \cdots ,$$
+
+  a chain of subgroups, each finite. By [[grp.foundations.union-of-chain]] their union $\mu_{2^\infty} = \lbrace z : z^{2^k} = 1 \text{ for some } k \ge 0 \rbrace$ is a subgroup of $\mathbb{C}^{\ast}$. It is infinite: $\zeta_k = \cos(2\pi/2^k) + i \sin(2\pi/2^k)$ has order $2^k$, so the $\zeta_k$ are different for different $k$. Yet every element has finite order, a power of $2$. And $\mu_{2^\infty}$ is none of the $\mu_{2^k}$, because $\zeta_{k+1} \notin \mu_{2^k}$. By the general form of [[grp.foundations.finite-subgroup-test]], every non-empty subset of $\mu_{2^\infty}$ closed under multiplication is a subgroup, although such a subset may be infinite. This is the Prüfer $2$-group of [[grp.zoo.q-and-q-mod-z]].
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 458
+  last: 464
+references:
+- grp.foundations.finite-subgroup-test
+- grp.foundations.union-of-chain
+- grp.zoo.q-and-q-mod-z

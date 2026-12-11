@@ -1,0 +1,40 @@
+id: x.grp.order.sets-families-multisets.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) If $f(x) = f(x')$ then $g(f(x)) = g(f(x'))$, and injectivity of $g \circ f$ gives $x = x'$.
+
+  (c) Each $z \in Z$ is $g(f(x))$ for some $x$, so it is $g(y)$ with $y = f(x)$.
+
+  (b) and (d): one witness serves both. Let $f \colon \lbrace 1 \rbrace \to \lbrace 1, 2 \rbrace$ be the inclusion and $g \colon \lbrace 1, 2 \rbrace \to \lbrace 1 \rbrace$ the constant map. Then $g \circ f$ is the identity of $\lbrace 1 \rbrace$, injective and surjective, while $g$ is not injective and $f$ is not surjective.
+
+  So: the first map of an injective composite is injective, and the last map of a surjective composite is surjective; nothing more follows.
+
+  For finite sets, a witness to (b) needs $|Y| > |X|$ and a witness to (d) needs $|Y| > |Z|$, so one witness for both needs both. For (b): $f$ is injective by (a), so $|X| \le |Y|$; if $|X| = |Y|$ then $f$ is a bijection ([[grp.order.finite-injective-iff-surjective]]) and $g = (g \circ f) \circ f^{-1}$ is injective. For (d): $g$ is surjective by (c), so $|Y| \ge |Z|$; if $|Y| = |Z|$ then $g$ is a bijection and $f = g^{-1} \circ (g \circ f)$ is surjective. For infinite sets no size condition is needed: on the set $\mathbb{N}$ of whole numbers $n \ge 0$, let $f(n) = n + 1$, and let $g(0) = 0$ and $g(n) = n - 1$ for $n \ge 1$. Then $g(f(n)) = n$ for every $n$, so $g \circ f$ is the identity, while $0$ is not a value of $f$ and $g(0) = g(1)$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 658
+  last: 686
+solves: x.grp.order.sets-families-multisets.10
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], in the remark on sizes: between finite sets of
+    one size an injective map, or a surjective one, is a bijection. Otherwise (a) and (c) apply the definitions
+    to one element, and (b) and (d) are settled by a witness.'
+references:
+- grp.order.false-composite-bijective
+- grp.order.finite-injective-iff-surjective
+- grp.products.split-iff-section
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], in the remark on sizes: between finite sets of one size
+    an injective map, or a surjective one, is a bijection. Otherwise (a) and (c) apply the definitions
+    to one element, and (b) and (d) are settled by a witness.'
+  related_uses:
+  - 'This is [[grp.order.false-composite-bijective]] taken apart. For homomorphisms: if $\psi \circ \varphi$
+    is an isomorphism of groups, then $\varphi$ is injective and $\psi$ is surjective, and the image of
+    $\varphi$ is a complement to the normal subgroup $\ker \psi$, which is the subject of [[grp.products.split-iff-section]].'

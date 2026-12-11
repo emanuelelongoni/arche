@@ -1,0 +1,33 @@
+id: x.grp.pgroups.extraspecial.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  | group | order of $Z(G)$ | of $G'$ | of $\Phi(G)$ | extraspecial |
+  |---|---|---|---|---|
+  | $D_4$ | $2$ | $2$ | $2$ | yes |
+  | $Q_8$ | $2$ | $2$ | $2$ | yes |
+  | $C_2 \times D_4$ | $4$ | $2$ | $2$ | no |
+  | $D_8$ | $2$ | $4$ | $4$ | no |
+  | $C_4 \circ D_4$ | $4$ | $2$ | $2$ | no |
+  | $H_5$ | $5$ | $5$ | $5$ | yes |
+
+  $D_4$, $Q_8$ and $H_5$ are non-abelian of order $p^3$, so $Z = G' = \Phi$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]], part 1). For $C_2 \times D_4$: the centre is $C_2 \times Z(D_4)$, commutators are $(0, [g, h])$ and squares are $(0, g^2)$, so $G' = \Phi(G) = \lbrace 0 \rbrace \times \langle r^2 \rangle$. For $D_8 = \langle r, s \rangle$ with $|r| = 8$: the centre is $\lbrace e, r^4 \rbrace$; $[r, s] = r^2$ and every commutator is a power of $r^2$ (the quotient by $\langle r^2 \rangle$ has order $4$, so it is abelian), so $G' = \langle r^2 \rangle$; the squares are the $r^{2k}$ and $(r^k s)^2 = e$, so $\Phi(G) = G^2 G' = \langle r^2 \rangle$. For $C_4 \circ D_4$: see the non-example, $Z = \langle c \rangle$ and $G' = \Phi(G) = \langle z \rangle$. The three failures are of two kinds: the centre is too big while $G' = \Phi(G)$ has order $p$ (twice), or the centre has order $p$ and $G'$ is too big.
+
+  An abelian group has $G' = \lbrace e \rbrace$, which does not have order $p$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 630
+  last: 654
+solves: x.grp.pgroups.extraspecial.01
+techniques: []
+references:
+- grp.pgroups.false-centre-of-order-p
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.non-abelian-order-p-cubed-shape
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the three subgroups off the definitions, with $\Phi(G)
+    = G^p G'$.
+  related_uses:
+  - '[[grp.pgroups.frattini-of-p-group]]; [[grp.pgroups.false-centre-of-order-p]].'

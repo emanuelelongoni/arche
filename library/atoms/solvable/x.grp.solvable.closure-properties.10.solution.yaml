@@ -1,0 +1,44 @@
+id: x.grp.solvable.closure-properties.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) Let $H$ be a solvable subgroup of index $n = 4$. Let $G$ act on the set of the $4$ left cosets of $H$ by $g \cdot xH = gxH$. This gives a homomorphism $\varphi : G \to S_4$ whose kernel $K$ is the core of $H$, the intersection of the conjugates of $H$ ([[grp.actions.coset-action]]); in particular $K \le H$. So $K$ is solvable by part 1 of [[grp.solvable.closure-properties]]. $G/K$ is isomorphic to the subgroup $\varphi(G)$ of $S_4$, which is solvable ([[grp.solvable.eg-s4-from-v4-and-s3]]), so $G/K$ is solvable by part 1 again. By part 3, $G$ is solvable. The same argument works for index $1$, $2$ or $3$, as $S_1$, $S_2$ and $S_3$ are solvable too.
+
+  (b) $G = A_5$ and $H = A_4$, the even permutations fixing $5$, of index $60/12 = 5$. $A_4$ is solvable ($V_4 \trianglelefteq A_4$ with quotient of order $3$), and $A_5$ is not, being simple and non-abelian ([[grp.permutations.a5-simple]]).
+
+  The argument of (a) breaks at index $5$ exactly because $S_5$ is not solvable: the image $\varphi(G)$ can then be $A_5$ or $S_5$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 604
+  last: 626
+solves: x.grp.solvable.closure-properties.10
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.assemble-from-normal-subgroup-and-quotient]], [[tech.drop-a-hypothesis]]
+    (part (b) raises the index from $4$ to $5$ and finds a witness).'
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.act-on-cosets]], [[tech.assemble-from-normal-subgroup-and-quotient]], [[tech.drop-a-hypothesis]]
+    (part (b) raises the index from $4$ to $5$ and finds a witness).'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.act-on-cosets]], [[tech.assemble-from-normal-subgroup-and-quotient]], [[tech.drop-a-hypothesis]]
+    (part (b) raises the index from $4$ to $5$ and finds a witness).'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.actions.smallest-prime-index
+- grp.permutations.a5-simple
+- grp.solvable.closure-properties
+- grp.solvable.eg-s4-from-v4-and-s3
+- tech.act-on-cosets
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.assemble-from-normal-subgroup-and-quotient]], [[tech.drop-a-hypothesis]]
+    (part (b) raises the index from $4$ to $5$ and finds a witness).'
+  related_uses:
+  - The homomorphism to $S_n$ with kernel the core is [[grp.actions.n-factorial]]; it also gives the normality
+    of a subgroup of smallest prime index ([[grp.actions.smallest-prime-index]]).

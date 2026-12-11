@@ -1,0 +1,34 @@
+id: x.grp.nilpotent.normaliser-condition.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer to (b).** $p^4$ for order $p^{10}$; $p^5$ for order $p^{11}$. (Part (a) is a proof; the bound it proves is $p^3$, because the least $a$ with $a(a+1)/2 \ge 6$ is $3$.)
+
+  Let $A$ be an abelian normal subgroup of a group of order $p^n$, maximal among such; it exists because the group is finite and $1$ is abelian and normal. The group is nilpotent ([[grp.nilpotent.p-groups-nilpotent]]), so if $|A| = p^a$ then $n \le a(a+1)/2$ by [[grp.nilpotent.abelian-normal-self-centralising]]. Since $a(a+1)/2$ increases with $a$, $a$ is at least the least whole number with $a(a+1)/2 \ge n$.
+
+  (a) $n = 6$: $a = 2$ gives $3 < 6$, and $a = 3$ gives $6$. So $a \ge 3$.
+
+  (b) $n = 10$: $a = 3$ gives $6 < 10$, and $a = 4$ gives $10$; so $a \ge 4$. $n = 11$: $a = 4$ gives $10 < 11$, and $a = 5$ gives $15$; so $a \ge 5$.
+
+  In general the bound is roughly $a \ge \sqrt{2n} - \tfrac12$: a group of order $p^n$ has abelian normal subgroups of order growing at least like $p^{\sqrt{2n}}$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 721
+  last: 743
+solves: x.grp.nilpotent.normaliser-condition.10
+techniques:
+- atom: tech.take-a-self-centralising-normal-subgroup
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]].'
+references:
+- grp.nilpotent.abelian-normal-self-centralising
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.quotient-by-fitting-embeds
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- tech.take-a-self-centralising-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-self-centralising-normal-subgroup]].'
+  related_uses:
+  - The same move with the Fitting subgroup in place of $A$ bounds a finite solvable group by its Fitting
+    subgroup ([[grp.nilpotent.quotient-by-fitting-embeds]]); for $p$-groups alone it is [[grp.pgroups.maximal-normal-abelian-self-centralising]].

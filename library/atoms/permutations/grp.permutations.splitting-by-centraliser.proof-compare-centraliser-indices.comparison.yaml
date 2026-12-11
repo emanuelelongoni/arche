@@ -1,0 +1,27 @@
+id: grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the two proofs.** Proof A works with elements: it repairs a conjugator of the wrong
+  parity by multiplying it by an odd element of the centraliser, and when no such element exists it builds
+  one from a supposed even conjugator, which is impossible. Apart from part 4, which turns sizes into
+  centraliser orders, it never counts, so parts 1 to 3, with "the two have the same size" in place of
+  "each with $|K|/2$ elements", go through for any group with a subgroup of index $2$ in place of $A_n$
+  (Exercise 14), and it gives the exchange by $t$ directly. Proof B works with sizes: the conjugation
+  action of $S_n$ on $K$ is restricted to $A_n$, and the orbit of $x$ shrinks by the factor $|K|/|[x]|
+  = 2/[C : C \cap A_n]$, which is $[S_n : A_n C]$: by $2$ when $C \le A_n$, and not at all otherwise.
+  It is shorter, it gives the sizes and the centraliser orders at once, but for the exchange by an odd
+  $t$ it borrows Proof A''s step. The two proofs have different ideas. Proof B generalises: for a normal
+  subgroup $H$ of a finite group $G$, the same idea, made into an action of $G$ on the classes of $H$
+  inside the class of $x$, shows that a class of $G$ inside $H$ breaks into $[G : H\,C_G(x)]$ classes
+  of $H$ of equal size (Exercise 17). The proof of [[grp.permutations.at-most-two-classes]] is a third,
+  shorter argument for the bound alone, with the idea of part 2 of the theorem on parities.'
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 253
+  last: 274
+source_proof_group:
+- grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element
+- grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices
+references:
+- grp.permutations.at-most-two-classes

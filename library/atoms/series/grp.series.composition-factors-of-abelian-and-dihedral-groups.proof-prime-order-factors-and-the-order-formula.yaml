@@ -1,0 +1,49 @@
+id: grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-prime-order-factors-and-the-order-formula
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A: refine, then count primes.**
+
+  *Idea.* Refining a series with abelian factors gives a composition series whose factors are still abelian, so of prime order; the primes then multiply to $|G|$.
+
+  Let $G = G_0 \ge G_1 \ge \cdots \ge G_k = 1$ be a subnormal series with every factor $G_i / G_{i+1}$ abelian; for part 1 take the series $G \ge 1$. Delete repeated terms; the factors left are among the old ones. By [[grp.series.composition-series-through-a-normal-subgroup]] the series has a refinement that is a composition series $G = H_0 > H_1 > \cdots > H_m = 1$. Each factor $H_j / H_{j+1}$ lies between two consecutive terms of the old series: $G_{i+1} \le H_{j+1} < H_j \le G_i$ for some $i$. Both $H_j$ and $H_{j+1}$ contain $G_{i+1}$, which is normal in $G_i$ and so in $H_j$, and
+
+  $$H_j / H_{j+1} \cong (H_j / G_{i+1}) \big/ (H_{j+1} / G_{i+1})$$
+
+  by the third isomorphism theorem ([[grp.homs.third-isomorphism]]). The right side is a quotient of a subgroup of the abelian group $G_i / G_{i+1}$, so it is abelian. It is also simple, so it has prime order ([[grp.homs.simple-abelian]]). By [[grp.series.order-from-factors]] the orders of the factors $H_j / H_{j+1}$ multiply to $|G| = n$, so they are the prime factors of $n$, each as often as it divides $n$, by uniqueness of factorisation. By [[grp.series.jordan-holder]] every composition series of $G$ has these factors.
+
+  For part 3: $D_n$ has the series $D_n \ge \langle r \rangle \ge 1$, with $r$ a rotation of order $n$, whose factors $C_2$ and $C_n$ are abelian ($\langle r \rangle$ has index $2$, so it is normal); its order is $2n$. A semidirect product $C_a \rtimes C_b$ has the series $C_a \rtimes C_b \ge C_a \ge 1$ with factors $C_b$ and $C_a$, and order $ab$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 295
+  last: 310
+cited_uses:
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.series.jordan-holder
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+legacy_target: grp.series.composition-factors-of-abelian-and-dihedral-groups
+references:
+- grp.homs.simple-abelian
+- grp.homs.third-isomorphism
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.series.jordan-holder
+- grp.series.order-from-factors
+annotations:
+  uses_note:
+  - '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]], [[grp.homs.simple-abelian]],
+    [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
+  packaging:
+  - Direct.

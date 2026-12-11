@@ -1,0 +1,38 @@
+id: x.grp.solvable.orders-and-symmetric-groups.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  In each case we find a normal Sylow subgroup $P$; then $P$ and $G/P$ have prime power order, so both are solvable ([[grp.solvable.p-groups-solvable]]), and $G$ is solvable by part 3 of [[grp.solvable.closure-properties]].
+
+  *Order $40 = 2^3 \cdot 5$.* $n_5$ divides $8$ and is $1$ modulo $5$; among $1, 2, 4, 8$ only $1$ qualifies. The Sylow $5$-subgroup is normal, and the quotient has order $8$.
+
+  *Order $54 = 2 \cdot 3^3$.* $n_3$ divides $2$ and is $1$ modulo $3$, so $n_3 = 1$. The Sylow $3$-subgroup, of order $27$, is normal, and the quotient has order $2$.
+
+  *Order $56 = 2^3 \cdot 7$.* $n_7$ divides $8$ and is $1$ modulo $7$, so $n_7 \in \lbrace 1, 8 \rbrace$. If $n_7 = 1$ we are done, with quotient of order $8$. If $n_7 = 8$: two distinct subgroups of order $7$ meet only in $e$ (their intersection is a subgroup of each, of order dividing $7$, and not $7$), so the eight Sylow $7$-subgroups contain $8 \cdot 6 = 48$ elements of order $7$. That leaves $56 - 48 = 8$ elements whose order is not $7$. A Sylow $2$-subgroup has $8$ elements, none of order $7$, so it consists of exactly these $8$ elements; hence there is only one Sylow $2$-subgroup, and it is normal, with quotient of order $7$.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 574
+  last: 593
+solves: x.grp.solvable.orders-and-symmetric-groups.06
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] for order $56$; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] for order $56$; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] for order $56$; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.solvable.closure-properties
+- grp.solvable.p-groups-solvable
+- grp.solvable.pair-groups-of-order-20-and-42
+- grp.sylow.no-simple-below-60
+- grp.sylow.order-pqr
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] for order $56$; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The pair [[grp.solvable.pair-groups-of-order-20-and-42]]; [[grp.sylow.no-simple-below-60]]; [[grp.sylow.order-pqr]].

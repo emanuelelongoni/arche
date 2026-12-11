@@ -1,0 +1,20 @@
+id: tech.lift-from-a-quotient.eg-sylow-from-a-central-element
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **One case of the existence of Sylow subgroups.** *Serves* [[grp.sylow.existence]], in the case of [[grp.sylow.existence.proof-class-equation-induction]] where $p$ divides the order of the centre.
+
+  Let $G$ be finite of order $p^a m$ with $p$ prime, $a \ge 1$ and $p \nmid m$, and suppose, as the induction there provides, that every group of smaller order has a subgroup of the largest power of $p$ dividing its order. Suppose $p$ divides $\lvert Z(G) \rvert$. The normal subgroup is not given; it is chosen. By Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]) the centre has an element $z$ of order $p$, and $Z = \langle z \rangle$ is normal, since its elements commute with everything. The quotient $G/Z$ has order $p^{a-1} m$, smaller than $\lvert G \rvert$, so it has a subgroup $\overline{P}$ of order $p^{a-1}$. Its preimage $P$ has order $p^{a-1} \cdot p = p^a$.
+
+  For example, $G = C_3 \times S_3$ and $p = 3$: $z$ generates the factor $C_3$, $G/\langle z \rangle$ is a copy of $S_3$, $\overline{P}$ is its subgroup of order $3$, and $P = C_3 \times A_3$, of order $9$. The other case of the proof, when $p$ does not divide $\lvert Z(G) \rvert$, uses no quotient: it finds a proper centraliser of index prime to $p$ and applies the induction to it. $S_3$ with $p = 3$ is in that case, since $Z(S_3)$ is trivial.
+
+  The disguise: the normal subgroup is made, from a central element, so that the quotient is smaller and the question there is the same question.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 128
+  last: 136
+references:
+- grp.abelian.cauchy-abelian
+- grp.sylow.existence
+- grp.sylow.existence.proof-class-equation-induction

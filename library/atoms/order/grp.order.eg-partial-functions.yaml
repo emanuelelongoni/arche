@@ -1,0 +1,28 @@
+id: grp.order.eg-partial-functions
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (partial functions, and what Zorn's lemma gives for choice functions).** Let $X$ and $Y$ be sets. A *partial function* from $X$ to $Y$ is a function $f : D \to Y$ defined on a subset $D = \operatorname{dom} f$ of $X$. Identify $f$ with its graph $\Gamma_f = \lbrace (x, f(x)) : x \in D \rbrace \subseteq X \times Y$, a set of pairs no two of which have the same first entry; each such set of pairs is the graph of exactly one partial function. Say that $g$ *extends* $f$, and write $f \le g$, if $\operatorname{dom} f \subseteq \operatorname{dom} g$ and $g(x) = f(x)$ for every $x \in \operatorname{dom} f$. This holds exactly when $\Gamma_f \subseteq \Gamma_g$. So the partial functions form a poset, the inclusion order on a family of subsets of $X \times Y$ ([[grp.order.poset]]), with the empty function as least element.
+
+  *When the order is total.* The poset is totally ordered exactly when $X = \emptyset$, or $Y = \emptyset$, or $X$ has at most one element and $Y$ exactly one. Equivalently, it fails to be totally ordered exactly when $X$ and $Y$ are both non-empty and have at least three elements between them.
+
+  - If $x \in X$ and $y \ne y'$ in $Y$, the functions $\lbrace x \mapsto y \rbrace$ and $\lbrace x \mapsto y' \rbrace$ are incomparable: neither graph contains the other.
+  - If $x \ne x'$ in $X$ and $y \in Y$, the functions $\lbrace x \mapsto y \rbrace$ and $\lbrace x' \mapsto y \rbrace$ are incomparable.
+  - If $X = \emptyset$, the only partial function is the empty one. If $Y = \emptyset$, a function into $Y$ has empty domain, so again the empty function is the only one. If $X = \lbrace x \rbrace$ and $Y = \lbrace y \rbrace$, there are two, the empty function and $\lbrace x \mapsto y \rbrace$, and they are comparable.
+
+  When $X$ and $Y$ are non-empty and have at least three elements between them, $Y$ has two elements or $X$ has two, and one of the first two bullets applies; otherwise the third bullet covers every case.
+
+  *Unions of chains.* Let $\mathcal{C}$ be a chain of partial functions and $U$ the union of their graphs. If $(x, y)$ and $(x, y')$ lie in $U$, they lie in the graphs of members $f$ and $g$; these are comparable, say $\Gamma_f \subseteq \Gamma_g$, so both pairs lie in $\Gamma_g$, and $y = y'$ because $g$ is a function. So $U$ is the graph of a partial function, which extends every member: the family is closed under unions of chains. If $Y \ne \emptyset$, a maximal partial function $f$ has domain $X$: if $x \notin \operatorname{dom} f$ and $y \in Y$, then $\Gamma_f \cup \lbrace (x, y) \rbrace$ is the graph of a strictly larger partial function. Here Zorn's lemma is not needed, since a constant function is already maximal.
+
+  *Partial choice functions.* Now let $(A_i)_{i \in I}$ be a family of non-empty sets ([[grp.order.family]]). A *partial choice function* is a partial function $f$ from $I$ to $\bigcup_i A_i$ with $f(i) \in A_i$ for every $i \in \operatorname{dom} f$. The union of a chain of partial choice functions is a partial function, by the previous paragraph, and its value at each $i$ in its domain is the value of some member, which lies in $A_i$. So the partial choice functions form a non-empty family (it contains the empty function) closed under unions of chains, and by [[grp.order.zorn-for-set-families]] it has a maximal member $f$. Then $\operatorname{dom} f = I$: if $i \notin \operatorname{dom} f$, take an element $a$ of the non-empty set $A_i$, and $f$ together with $i \mapsto a$ is a strictly larger partial choice function. So $f$ is a choice function, $f(i) \in A_i$ for every $i$. Zorn's lemma thus gives the axiom of choice ([[grp.order.axiom-of-choice]]); taking one element $a$ from one non-empty set needs no axiom, so all the choosing is done by the lemma. The converse is proved in the next lesson ([[grp.order.zorn-equivalents]]).
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 423
+  last: 437
+references:
+- grp.order.axiom-of-choice
+- grp.order.family
+- grp.order.poset
+- grp.order.zorn-equivalents
+- grp.order.zorn-for-set-families

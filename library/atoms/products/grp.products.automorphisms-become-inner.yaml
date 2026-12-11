@@ -1,0 +1,24 @@
+id: grp.products.automorphisms-become-inner
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (in the holomorph every automorphism is a conjugation).** Let $G$ be a group.
+
+  1. For $a \in \operatorname{Aut}(G)$ and $g \in G$,
+
+  $$(e, a)\,(g, \mathrm{id})\,(e, a)^{-1} = \bigl(a(g),\ \mathrm{id}\bigr) .$$
+
+  So, when $G$ is identified with $\widehat{G}$ by $g \mapsto (g, \mathrm{id})$, every automorphism of $G$ is the restriction to $\widehat{G}$ of an inner automorphism of $\operatorname{Hol}(G)$.
+
+  2. A subgroup $K \le G$ is characteristic in $G$ if and only if $\widehat{K} = \lbrace (k, \mathrm{id}) : k \in K \rbrace$ is normal in $\operatorname{Hol}(G)$.
+
+  3. For $g, h \in G$: the elements $(g, \mathrm{id})$ and $(h, \mathrm{id})$ are conjugate in $\operatorname{Hol}(G)$ if and only if $h = a(g)$ for some $a \in \operatorname{Aut}(G)$. So the conjugacy classes of $\operatorname{Hol}(G)$ that lie in $\widehat{G}$ are the orbits of $\operatorname{Aut}(G)$ on $G$.
+
+  Compare [[grp.homs.characteristic-implies-normal]]: a subgroup is normal in $G$ when the inner automorphisms of $G$ preserve it, and characteristic when all automorphisms do. Part 2 says that the second notion is the first one, applied in a larger group.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 291
+  last: 305
+references:
+- grp.homs.characteristic-implies-normal

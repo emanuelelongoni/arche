@@ -1,0 +1,31 @@
+id: x.grp.zoo.alternating-group-a4.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ are products of two transpositions, so they are even and lie in $A_4$. Each is a product of two disjoint transpositions, which commute and square to $e$, so each squares to $e$ and is not $e$: each has order 2. They are different permutations (the first sends 1 to 2, the second sends 1 to 3).
+
+  (b) Suppose a group $G$ has exactly one element $t$ of order 2. For $g \in G$, the conjugate $g t g^{-1}$ satisfies $(g t g^{-1})^2 = g t^2 g^{-1} = e$ and is not $e$ (else $t = e$), so it has order 2, and therefore $g t g^{-1} = t$. So $t$ commutes with every $g$, and $t \in Z(G)$. Now $A_4$ has elements of order 2 (for instance $(1\,2)(3\,4)$), and its centre is trivial ([[grp.zoo.a4-elements-and-classes]]), so no element of order 2 is central. Hence $A_4$ does not have exactly one; it has at least two.
+
+  (c) Exactly three: $a, b, c$. An element of order 2 in $S_4$ is a transposition or a double transposition, and transpositions are odd.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 571
+  last: 588
+solves: x.grp.zoo.alternating-group-a4.02
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]]: part (b) uses that conjugation preserves orders,
+    so a unique element of a given order is fixed by every conjugation and is central.'
+references:
+- grp.zoo.a4-elements-and-classes
+- grp.zoo.dicn
+- grp.zoo.q8
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]]: part (b) uses that conjugation preserves orders, so a unique
+    element of a given order is fixed by every conjugation and is central.'
+  related_uses:
+  - The same argument shows that the unique involution of $Q_8$ ([[grp.zoo.q8]]) and of the dicyclic groups
+    ([[grp.zoo.dicn]]) is central.

@@ -1,0 +1,43 @@
+id: x.grp.actions.colourings.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) By [[grp.actions.necklace-count]] the sum is $n$ times the number of necklaces of $n$ beads in $k$ colours, which is a whole number. So $n$ divides it. For $n = p$ prime this is $p \mid k^p - k + pk$, that is Fermat's congruence $k^p \equiv k \pmod p$.
+
+  (b) Count the $k^n$ colourings orbit by orbit. By Proof B of [[grp.actions.necklace-count]], every colouring has a period $p$ dividing $n$, its orbit has $p$ colourings, all of period $p$ (their stabilisers are conjugate by [[grp.actions.stabilisers-conjugate]], hence equal, as $C_n$ is abelian), and it is determined by its first $p$ beads, which form a colouring of $p$ beads. That shorter colouring is primitive: if the rotation of the $p$ beads through $q$ steps, with $0 < q < p$, fixed it, then the long colouring would satisfy $f(i + q) = f(i)$ for every $i$, because $f(i)$ depends only on $i$ modulo $p$; so $r^q$ would lie in the stabiliser $\langle r^p \rangle$ of $f$, whose elements turn through multiples of $p$ steps, and $q$ is not one. Conversely, let $h$ be a primitive colouring of $p$ beads, and let $f(i) = h(i \bmod p)$ be its repetition, a colouring of $n$ beads, well defined because $p$ divides $n$. Then $r^p$ fixes $f$, so the period $p'$ of $f$ divides $p$. If $p' < p$, then $f(i + p') = f(i)$ for every $i$, which says $h(t + p') = h(t)$ for every $t$ modulo $p$: the rotation of the $p$ beads through $p'$ steps fixes $h$, against primitivity. So $f$ has period $p$, and its first $p$ beads give back $h$. Rotating the long colouring rotates the short one, so this matches the orbits of colourings of $n$ beads with period $p$ with the necklaces of $p$ beads made of primitive colourings. So there are $L(p)$ orbits of period $p$, each of $p$ colourings. Adding up the sizes of the orbits ([[grp.actions.orbits-partition]]) gives $k^n = \sum_{p \mid n} p\, L(p)$, and counting the orbits gives $\sum_{p \mid n} L(p)$ necklaces. $\blacksquare$
+
+  *Values for $k = 2$.* $L(1) = 2$ (the one-bead colourings). $L(2) = 1$: of the $4$ colourings of $2$ beads, the $2$ constant ones are fixed by the swap, and the other $2$ form one necklace. $L(3) = 2$: the $6$ non-constant colourings of $3$ beads form $2$ necklaces. $L(6)$, counted directly: a colouring of $6$ beads that is not primitive is fixed by some $r^j$ with $1 \le j \le 5$, hence by every power of $r^j$, and $\langle r^j \rangle$ contains $r^2$ (when $j$ is even or $\gcd(6, j) = 1$) or $r^3$ (when $j = 3$). The rotation $r^2$ fixes $2^2 = 4$ colourings, $r^3$ fixes $2^3 = 8$, and both fix exactly the $2$ fixed by $r = r^3 r^{-2}$, the one-colour colourings. So $4 + 8 - 2 = 10$ colourings are not primitive and $54$ are. A primitive colouring has trivial stabiliser, so its orbit has $6$ colourings ([[grp.actions.orbit-stabiliser-finite-count]]), and $L(6) = 54/6 = 9$. Both identities now check: $1 \cdot 2 + 2 \cdot 1 + 3 \cdot 2 + 6 \cdot 9 = 2 + 2 + 6 + 54 = 64 = 2^6$, and $2 + 1 + 2 + 9 = 14$, the number of necklaces of $6$ beads.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 727
+  last: 746
+solves: x.grp.actions.colourings.13
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted
+    at once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a
+    count.'
+- atom: tech.sum-over-orbits
+  citation: '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted
+    at once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a
+    count.'
+references:
+- grp.actions.necklace-count
+- grp.actions.necklace-count.proof-count-colourings-by-period
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.actions.stabilisers-conjugate
+- grp.foundations.totient-sum
+- tech.count-two-ways
+- tech.sum-over-orbits
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at
+    once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a count.'
+  related_uses:
+  - '[[x.grp.actions.fixed-point-congruence.06]], where Fermat''s congruence comes from fixed points;
+    [[grp.actions.necklace-count.proof-count-colourings-by-period]]; [[grp.foundations.totient-sum]],
+    an identity of the same shape, $n = \sum_{d \mid n} \varphi(d)$, from sorting the $n$ elements of
+    a cyclic group by order.'

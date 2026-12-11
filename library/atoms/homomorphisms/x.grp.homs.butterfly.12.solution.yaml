@@ -1,0 +1,39 @@
+id: x.grp.homs.butterfly.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  For finite subgroups $X$, $Y$ of $G$ the set $XY$ has $|X||Y|/|X \cap Y|$ elements, whether or not it is a subgroup ([[grp.cosets.product-formula]]). Apply this three times. Two intersections first: since $A_0 \le A$, $\ A_0 \cap C = A_0 \cap B$ and $A_0 \cap (A \cap B_0) = A_0 \cap B_0$; and since moreover $B_0 \le B$, $\ (A_0 \cap B) \cap (A \cap B_0) = A_0 \cap B_0$. So
+
+  $$|L| = \frac{|A_0|\,|C|}{|A_0 \cap B|}, \qquad |L_0| = \frac{|A_0|\,|A \cap B_0|}{|A_0 \cap B_0|}, \qquad |K| = \frac{|A_0 \cap B|\,|A \cap B_0|}{|A_0 \cap B_0|} .$$
+
+  Dividing the first by the second gives
+
+  $$\frac{|L|}{|L_0|} = \frac{|C|\,|A_0 \cap B_0|}{|A_0 \cap B|\,|A \cap B_0|} = \frac{|C|}{|K|} .$$
+
+  The middle expression is unchanged when the roles of $(A, A_0)$ and $(B, B_0)$ are exchanged, since that exchanges $A_0 \cap B$ with $A \cap B_0$ and fixes $C$ and $A_0 \cap B_0$. The same computation for the mirror configuration gives $|R|/|R_0|$ as that same expression. $\blacksquare$
+
+  Since $L_0$, $K$ and $R_0$ are subgroups of $L$, $C$ and $R$, the three numbers are the orders of the wings and of the body. The count used no normality at all: for any subgroups $A_0 \le A$ and $B_0 \le B$ of a finite group the three ratios of sizes agree. Normality is what makes the sets groups and the quotients isomorphic, not just equal in size; without it the sets need not even be subgroups ([[grp.homs.false-butterfly-without-normality]]).
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 693
+  last: 720
+solves: x.grp.homs.butterfly.12
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]]. Each of $L$, $L_0$ and $K$ is a product of a subgroup
+    with a subgroup it normalises, and its order is read off as $|H||N|/|H \cap N|$.'
+references:
+- grp.cosets.product-formula
+- grp.homs.diamond-indices
+- grp.homs.false-butterfly-without-normality
+- grp.series.jordan-holder
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]]. Each of $L$, $L_0$ and $K$ is a product of a subgroup with
+    a subgroup it normalises, and its order is read off as $|H||N|/|H \cap N|$.'
+  related_uses:
+  - The product formula is used in the same way in [[grp.homs.diamond-indices]] and [[grp.cosets.product-formula]];
+    that the orders of the factors of two equivalent series agree is the shadow of [[grp.series.jordan-holder]]
+    that a count can see.

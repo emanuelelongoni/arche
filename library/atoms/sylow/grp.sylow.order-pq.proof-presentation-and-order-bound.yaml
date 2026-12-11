@@ -1,0 +1,52 @@
+id: grp.sylow.order-pq.proof-presentation-and-order-bound
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the classification: by presentations.**
+
+  *Idea.* A classification is three claims: the groups on the list exist, every group is on the list, and the list has no repetitions ([[tech.separate-existence-completeness-distinctness]]). Each has been proved above; this proof assembles them.
+
+  *Existence.* The cyclic group $C_{pq}$ exists for all $p, q$. If $p$ divides $q - 1$, the lemma [[grp.sylow.roots-of-one-mod-q]] gives an integer $t$ of order $p$ modulo $q$, and by part 2 of [[grp.sylow.order-pq-presentation]] the group $G_t$ has order $pq$ and is not abelian.
+
+  *Completeness.* Let $G$ be a group of order $pq$. If $G$ is abelian, it is cyclic by part 3 of [[grp.sylow.order-pq-structure]], so $G \cong C_{pq}$. If $G$ is not abelian, pick a generator $a$ of its subgroup of order $q$ and an element $b$ of order $p$. There is a relation $b a b^{-1} = a^s$ with $s$ of order $p$ modulo $q$ ([[grp.sylow.order-pq-relation]]), so $p$ divides $q - 1$. The presented group $G_s$ maps onto $G$, and the normal form bounds $|G_s|$ by $pq$, so the map is an isomorphism; and $G_s \cong G_t$ for the $t$ fixed above. This is part 4 of [[grp.sylow.order-pq-presentation]].
+
+  So if $p$ does not divide $q - 1$, every group of order $pq$ is abelian, hence cyclic: this is statement 1. If $p$ divides $q - 1$, every group of order $pq$ is isomorphic to $C_{pq}$ or to $G_t$.
+
+  *Distinctness.* $C_{pq}$ is abelian and $G_t$ is not, and an isomorphism carries commuting elements to commuting elements. So the two are not isomorphic, and the list in statement 2 has exactly two members.
+
+  *The other descriptions.* $G_t \cong \mathrm{Aff}_p(q)$ by [[grp.sylow.nonabelian-order-pq-is-affine]] applied to $G = G_t$ (or by Proof B of the theorem on the presented groups). The description as a semidirect product is in the next proof. The counts of subgroups and elements are parts 1 and 3 of [[grp.sylow.order-pq-structure]]: one subgroup of order $q$, holding the $q - 1$ elements of order $q$; $n_p = q$ because the group is not cyclic; and the $pq - q = q(p-1)$ elements outside $Q$ all of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 405
+  last: 422
+cited_uses:
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
+    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+- atom: grp.sylow.order-pq-presentation
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
+    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+- atom: grp.sylow.order-pq-relation
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
+    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+- atom: grp.sylow.order-pq-structure
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
+    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+- atom: grp.sylow.roots-of-one-mod-q
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
+    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+legacy_target: grp.sylow.order-pq
+references:
+- grp.sylow.nonabelian-order-pq-is-affine
+- grp.sylow.order-pq-presentation
+- grp.sylow.order-pq-relation
+- grp.sylow.order-pq-structure
+- grp.sylow.roots-of-one-mod-q
+- tech.separate-existence-completeness-distinctness
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
+    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+  packaging:
+  - Direct, as three separate claims.

@@ -1,0 +1,20 @@
+id: grp.extensions.order-kills-cohomology
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem ($|Q|$ kills cohomology).** Let $Q$ be finite of order $n$ and $A$ a $Q$-module.
+
+  1. For every derivation $d$, $\ n \cdot d = d_a$ with $a = \sum_{y \in Q} d(y)$. So $n \cdot H^1(Q, A) = 0$.
+  2. For every normalised $2$-cocycle $f$, $\ n \cdot f = dc$ with $c(x) = \sum_{z \in Q} f(x, z)$, which is a normalised $1$-cochain. So $n \cdot H^2(Q, A) = 0$.
+  3. If multiplication by $n$, $a \mapsto na$, is a bijection of $A$, then $H^1(Q, A) = 0$ and $H^2(Q, A) = 0$. Explicitly, $d = d_{a'}$ where $n a' = \sum_y d(y)$, and $f = dc'$ where $n\, c'(x) = \sum_z f(x, z)$.
+  4. Multiplication by $n$ is a bijection of $A$ whenever $A$ is finite of order prime to $n$.
+
+  Each half of item 3, for $H^1$ and for $H^2$, needs both parts of "bijection": onto, to divide by $n$, and one to one, to cancel $n$. Without one to one, the $H^1$ half fails by [[grp.extensions.false-divisible-kernel-kills-h1]], where $C_2$ has the trivial action on $\mathbb{Q}/\mathbb{Z}$ and multiplication by $2$ is onto. The $H^2$ half fails for the other action of $C_2 = \lbrace e, t \rbrace$ on $A = \mathbb{Q}/\mathbb{Z}$, by sign, $t \cdot a = -a$: multiplication by $2$ is still onto, $A^Q = \lbrace a : 2a = 0 \rbrace = \lbrace 0, 1/2 + \mathbb{Z} \rbrace$ and $N(a) = a - a = 0$, so $H^2 \cong A^Q / N(A) \cong \mathbb{Z}/2$ ([[grp.extensions.h2-of-cyclic]]). Without onto it fails by Exercise 11, where $C_2$ acts on $\mathbb{Z}$ by sign, multiplication by $2$ is one to one, and $H^1 \cong \mathbb{Z}/2$; and for $H^2$, by $\mathbb{Z}$ with the trivial action of $C_2$, where $H^2 \cong A^Q / N(A) = \mathbb{Z}/2\mathbb{Z}$ ([[grp.extensions.h2-of-cyclic]]).
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 196
+  last: 205
+references:
+- grp.extensions.false-divisible-kernel-kills-h1
+- grp.extensions.h2-of-cyclic

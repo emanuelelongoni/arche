@@ -1,0 +1,46 @@
+id: x.grp.actions.subgroups-and-subsets.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) By part 1 of [[grp.actions.conjugation-on-subgroups]], $|gHg^{-1}| = |H|$. A subset of a finite set with as many elements as the set is the whole set.
+
+  (b) Let $g^m = e$ with $m \ge 1$. Conjugation by $g$ keeps inclusions: if $A \subseteq B$ then $gAg^{-1} \subseteq gBg^{-1}$. Applying this to $gHg^{-1} \subseteq H$ again and again gives
+
+  $$H = g^m H g^{-m} \subseteq g^{m-1} H g^{-(m-1)} \subseteq \cdots \subseteq gHg^{-1} \subseteq H ,$$
+
+  where the second axiom of the action of [[grp.actions.conjugation-on-subgroups]] identifies $g(g^jHg^{-j})g^{-1}$ with $g^{j+1}Hg^{-(j+1)}$. The chain begins and ends with $H$, so every inclusion is an equality.
+
+  (c) Conjugation by $g$ is an automorphism of $G$, so it carries the left cosets of $H$ bijectively to the left cosets of $gHg^{-1}$: $aH \mapsto gaHg^{-1} = (gag^{-1})(gHg^{-1})$. So $[G : gHg^{-1}] = [G : H]$, which is finite. Since $gHg^{-1} \le H \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]): $[G : gHg^{-1}] = [G : H]\,[H : gHg^{-1}]$. So $[H : gHg^{-1}] = 1$ and $gHg^{-1} = H$.
+
+  (d) Let $G$ be the group of invertible $2 \times 2$ rational matrices, $H$ the set of matrices with rows $(1, m)$ and $(0, 1)$ for $m \in \mathbb{Z}$, and $g$ the diagonal matrix with entries $2, 1$. Multiplying out, $g$ times the matrix with rows $(1, m)$, $(0, 1)$ times $g^{-1}$ is the matrix with rows $(1, 2m)$, $(0, 1)$. So $gHg^{-1}$ is the set of such matrices with even upper right entry, a proper part of $H$. Here $H$ is infinite, $g$ has infinite order, and $H$ has infinite index (its cosets $aH$ for $a$ diagonal with entries $q, 1$, $q$ a positive rational, are all distinct).
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 731
+  last: 760
+solves: x.grp.actions.subgroups-and-subsets.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.actions.false-conjugate-inside-means-normalises
+- grp.cosets.index-multiplicative
+- grp.cosets.normal-subgroup
+- tech.compare-sizes-to-force-equality
+- tech.realise-inside-a-concrete-group
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - 'Part (d) is [[grp.actions.false-conjugate-inside-means-normalises]] in matrix form; the group of
+    affine maps used there is the group of these matrices with second row $(0, 1)$. One inclusion suffices
+    in the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]) for a different reason, which
+    works for infinite $H$ too: there the inclusion is assumed for $g^{-1}$ as well, and $g^{-1}Hg \subseteq
+    H$, conjugated by $g$, gives $H \subseteq gHg^{-1}$ (see [[grp.actions.false-conjugate-inside-means-normalises]]).
+    The argument of (a) works one element $g$ at a time, and only for finite $H$.'

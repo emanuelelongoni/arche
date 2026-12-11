@@ -1,0 +1,41 @@
+id: grp.zoo.sl2-f3-quaternion-subgroup.proof-only-one-subgroup-of-order-eight
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: a subgroup of order $8$ exists and has no room to be anything else.**
+
+  *Idea.* A Sylow $2$-subgroup has order $8$ and must consist of elements of $2$-power order, of which there are exactly eight; so it is unique, hence normal, and the counts inside it force $Q_8$.
+
+  $|G| = 24 = 8 \cdot 3$, so $G$ has a Sylow $2$-subgroup $H$ of order $8$. Its elements have orders dividing $8$, and by the data sheet $G$ has exactly $1 + 1 + 6 = 8$ elements of order $1$, $2$ or $4$ and none of order $8$. So $H$ is exactly this set, $Q$; in particular $Q$ is a subgroup and the only subgroup of order $8$, hence normal ([[grp.sylow.normal-iff-unique]]).
+
+  $Q$ has one element of order $2$, namely $z = -I$, and six of order $4$. Take $x \in Q$ of order $4$ and $y \in Q$ of order $4$ outside $\langle x \rangle$ (possible since $\langle x \rangle$ holds only two of the six). Then $x^2$ and $y^2$ have order $2$, so $x^2 = y^2 = z$. The subgroup $\langle x \rangle$ has index $2$ in $Q$, so it is normal, and $y x y^{-1}$ is an element of order $4$ in $\langle x \rangle$: it is $x$ or $x^{-1}$. If it were $x$, then $x$ and $y$ would commute and $(x y^{-1})^2 = x^2 y^{-2} = z z^{-1} = e$; so $xy^{-1}$ would be $e$ or $z$, giving $y = x$ or $y = x z^{-1} = x^{-1}$, both in $\langle x \rangle$. So $y x y^{-1} = x^{-1}$, and $x, y$ satisfy the relations $x^4 = e$, $x^2 = y^2$, $yxy^{-1} = x^{-1}$ of [[grp.zoo.q8-generators]]. The homomorphism from $Q_8$ that this gives has image $\langle x, y \rangle$, which has more than $4$ elements and lies in $Q$, so it is $Q$; comparing orders, $Q \cong Q_8$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 375
+  last: 388
+cited_uses:
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.sylow.normal-iff-unique]],
+    [[grp.zoo.q8-generators]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.existence]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.sylow.normal-iff-unique]],
+    [[grp.zoo.q8-generators]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.sylow.existence]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.sylow.normal-iff-unique]],
+    [[grp.zoo.q8-generators]].'
+- atom: grp.zoo.sl2-f3-data-sheet
+  citation: '[[grp.sylow.existence]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.sylow.normal-iff-unique]],
+    [[grp.zoo.q8-generators]].'
+legacy_target: grp.zoo.sl2-f3-quaternion-subgroup
+references:
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+- grp.zoo.q8-generators
+- grp.zoo.sl2-f3-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.sylow.normal-iff-unique]],
+    [[grp.zoo.q8-generators]].'
+  packaging:
+  - Direct; one short case split by contradiction.

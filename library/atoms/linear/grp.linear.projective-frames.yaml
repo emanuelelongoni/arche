@@ -1,0 +1,19 @@
+id: grp.linear.projective-frames
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($PGL_n$ is simply transitive on projective frames).** Let $n \ge 2$. An *ordered projective frame* of $P^{n-1}(F)$ is an ordered $(n+1)$-tuple of points $(x_1, \dots, x_{n+1})$ such that every $n$ of them span $F^n$ (that is, vectors spanning those $n$ points form a basis). The *standard frame* is $(\langle e_1 \rangle, \dots, \langle e_n \rangle, \langle e_1 + \dots + e_n \rangle)$.
+
+  1. *Adapted bases.* For a frame $(x_1, \dots, x_{n+1})$ there are vectors $v_1, \dots, v_n$ with $x_i = \langle v_i \rangle$ for $i \le n$ and $x_{n+1} = \langle v_1 + \dots + v_n \rangle$. They form a basis, and they are unique up to multiplying all of them by one scalar of $F^\ast$.
+  2. For any two ordered projective frames exactly one element of $PGL_n(F)$ carries the first to the second. In particular the only elements of $GL_n(F)$ fixing every point of a frame are the scalar matrices.
+  3. Over $\mathbb{F}_q$ the number of ordered projective frames of $P^{n-1}(\mathbb{F}_q)$ is $|PGL_n(\mathbb{F}_q)| = |GL_n(\mathbb{F}_q)|/(q - 1)$.
+
+  For $n = 2$ a frame is an ordered triple of distinct points and the theorem is [[grp.linear.pgl2-sharply-three-transitive]]. If "every $n$ span" is weakened to "the points are distinct", statement 2 fails for $n \ge 3$ ([[grp.linear.false-pgl3-three-transitive]]).
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 190
+  last: 198
+references:
+- grp.linear.false-pgl3-three-transitive
+- grp.linear.pgl2-sharply-three-transitive

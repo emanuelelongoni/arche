@@ -1,0 +1,43 @@
+id: x.grp.actions.fixed-point-congruence.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** True.
+
+  Write $|G| = p^a m$ with $a \ge 0$ and $p \nmid m$, and suppose, for a contradiction, that $m > 1$. Let $X$ be the set of subsets of $G$ with $p^a$ elements, and let $G$ act on $X$ by left multiplication, $g \cdot A = gA = \lbrace gs : s \in A \rbrace$. This is an action: $gA$ again has $p^a$ elements because $x \mapsto gx$ is a bijection of $G$, $eA = A$, and $g(hA) = (gh)A$ by associativity.
+
+  *How many points.* $|X| = \binom{p^a m}{p^a} \equiv m \pmod p$ by the consequence in [[grp.actions.lucas-congruence]] (or by Exercise 13), so $|X|$ is not a multiple of $p$.
+
+  *No fixed point.* Suppose $gA = A$ for every $g \in G$. The set $A$ is non-empty, since $p^a \ge 1$; take $x \in A$. Then $gx \in gA = A$ for every $g \in G$, and every $y \in G$ has this form, with $g = y x^{-1}$. So $A = G$, and $p^a = |A| = |G| = p^a m$, which contradicts $m > 1$. Hence no subset is fixed by all of $G$.
+
+  So the number of fixed points is $0$, while $|X| \equiv m \not\equiv 0 \pmod p$. This contradicts the hypothesis, so $m = 1$ and $|G| = p^a$. $\blacksquare$
+
+  The argument covers $a = 0$, where $p$ does not divide $|G|$: then $X$ is the set of single elements, that is, $G$ acting on itself by left multiplication, with $|G|$ points and none fixed. It uses nothing from the cluster on Sylow's theorems. The count of $X$ modulo $p$ is the first step of Wielandt's proof of [[grp.sylow.existence]], which goes on to find a stabiliser of order $p^a$; here the count is used only to show that $G$ has no fixed point.
+
+  *Small witnesses.* A failure of the congruence needs an orbit whose size is greater than $1$ and prime to $p$, and that orbit alone is then a witness; a set of $0$ or $1$ points never fails. So a witness has at least $2$ points, and many groups give one with exactly $2$ (any group with a subgroup of index $2$, with $p$ odd). The smallest group that gives a witness at all is $C_2$, acting on itself with any odd prime $p$: $2$ points, none fixed, and $2 \not\equiv 0 \pmod p$; it is the only group of order $2$, and the trivial group never fails. If $p$ is also to divide $|G|$, then $|G|$ has at least two distinct prime factors, so the smallest such groups have order $6$: $C_6$ and $S_3$. With $p = 3$ each acts on the $2$ cosets of its subgroup of order $3$ with no fixed point; with $p = 2$ each acts on the $3$ cosets of a subgroup of order $2$ with no fixed point, which for $S_3$ is [[grp.actions.false-congruence-for-any-group]] in another form.
+
+  So the congruence for all actions characterises $p$-groups among finite groups.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 653
+  last: 680
+solves: x.grp.actions.fixed-point-congruence.14
+techniques:
+- atom: tech.act-on-subsets-of-fixed-size
+  citation: '[[tech.act-on-subsets-of-fixed-size]]: the group acts on its own subsets of size $p^a$, and
+    their number is taken modulo $p$; here no stabiliser is sought, only the absence of a fixed subset.'
+references:
+- grp.actions.false-congruence-for-any-group
+- grp.actions.lucas-congruence
+- grp.actions.lucas-congruence.proof-rotate-the-columns
+- grp.sylow.existence
+- tech.act-on-subsets-of-fixed-size
+- x.grp.actions.fixed-point-congruence.13
+annotations:
+  technique_note:
+  - '[[tech.act-on-subsets-of-fixed-size]]: the group acts on its own subsets of size $p^a$, and their
+    number is taken modulo $p$; here no stabiliser is sought, only the absence of a fixed subset.'
+  related_uses:
+  - '[[x.grp.actions.fixed-point-congruence.13]], which counts the same kind of set modulo $p$; [[grp.sylow.existence]]
+    in Wielandt''s form; [[grp.actions.lucas-congruence.proof-rotate-the-columns]].'

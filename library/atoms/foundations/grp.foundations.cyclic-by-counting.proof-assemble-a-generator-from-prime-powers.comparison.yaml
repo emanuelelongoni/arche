@@ -1,0 +1,26 @@
+id: grp.foundations.cyclic-by-counting.proof-assemble-a-generator-from-prime-powers.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs of the criterion.** Proof A counts and Proof B builds. Proof A uses
+  the totient identity and the hypothesis for every divisor $d$ of $n$ that is an element order; it gives,
+  with no extra work, the full table $N_d(G) = \varphi(d)$, and it never says which element is a generator.
+  Proof B uses no identity about $\varphi$ and the hypothesis only at $d = n/p$ and $d = p^a$ for the
+  prime powers $p^a$ exactly dividing $n$; it shows why the group is abelian, which Proof A hides: a set
+  of solutions $R_d(G)$ is closed under conjugation, and two cyclic subgroups of coprime orders that are
+  closed under conjugation commute elementwise. That last step is the pattern by which a group is later
+  recognised as a product of two normal subgroups ([[grp.products.internal-direct-product]]). Proof B
+  is also a recipe: to find a generator of $(\mathbb{Z}/p)^\times$, find for each prime $q$ dividing $p
+  - 1$ one element $x$ with $x^{(p-1)/q} \ne 1$, and multiply the resulting elements $y$. Proof A is the
+  one that generalises to counting arguments in which a group is shown to have an element of a given order
+  because the other orders cannot fill it (Exercise 17, [[grp.sylow.order-pq]]).'
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 247
+  last: 275
+source_proof_group:
+- grp.foundations.cyclic-by-counting.proof-squeeze-against-the-totient-sum
+- grp.foundations.cyclic-by-counting.proof-assemble-a-generator-from-prime-powers
+references:
+- grp.products.internal-direct-product
+- grp.sylow.order-pq

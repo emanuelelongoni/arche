@@ -1,0 +1,25 @@
+id: grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** Both use the root bound, and they use it differently. Proof A uses
+  it once, for the single polynomial $X^E - 1$ with $E = \exp(G)$, and gets the rest from the exponent
+  theorem, which is where commutativity of $G$ enters. Proof B uses it for every $d$ and never mentions
+  commutativity of $G$ explicitly; the work is hidden in the counting criterion, whose proof sorts the
+  elements by order and uses $\sum_{d \mid n} \varphi(d) = n$. Proof A proves more than the theorem: a
+  finite abelian group $G$ with $|G| \le \exp(G)$ is cyclic (by statement 3 of [[grp.abelian.maximal-order-and-exponent]],
+  $\exp(G)$ divides $|G|$, so this means $\exp(G) = |G|$, the criterion of Exercise 9). Proof B shows
+  a different thing: the commutativity of $G$ is not needed at all once $x^d = e$ has few solutions for
+  each $d$. A third proof, from the structure theorem, is given in the lesson on invariant factors: if
+  $G$ were not cyclic, its first two invariant factors $d_1 \mid d_2$, with $d_1 > 1$, would give at least
+  $d_1^2 > d_1$ solutions of $x^{d_1} = 1$ (exactly $d_1^r$ if there are $r$ invariant factors, one factor
+  $d_1$ from each, since $d_1$ divides every $d_i$).'
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 212
+  last: 223
+source_proof_group:
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions
+references:
+- grp.abelian.maximal-order-and-exponent

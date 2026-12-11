@@ -1,0 +1,42 @@
+id: x.grp.products.semidirect-isomorphism-criterion.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Actions.* The units modulo $15$ are $1, 2, 4, 7, 8, 11, 13, 14$. Their squares are $1, 4, 1, 4, 4, 1, 4, 1$, and $4^2 = 16 \equiv 1$; so every unit $t$ has $t^4 \equiv 1$. There are $8$ homomorphisms, one for each unit.
+
+  *Orbits.* $\operatorname{Aut}(C_{15})$ is abelian, and the automorphisms of $\mathbb{Z}/4$ are $j \mapsto \pm j$; so the class of $t$ is $\lbrace t, t^{-1} \rbrace$. The inverses: $2 \cdot 8 = 16 \equiv 1$ and $7 \cdot 13 = 91 \equiv 1$, while $4, 11, 14$ are their own inverses. Orbits: $\lbrace 1 \rbrace$, $\lbrace 2, 8 \rbrace$, $\lbrace 4 \rbrace$, $\lbrace 7, 13 \rbrace$, $\lbrace 11 \rbrace$, $\lbrace 14 \rbrace$. Six orbits, so at most six groups, by part 1 of [[grp.products.count-semidirect-products]].
+
+  *The groups differ.* By [[grp.products.semidirect-centre]], $(x, j)$ is central exactly when $tx \equiv x \pmod{15}$ and $t^j \equiv 1$ (condition 1 holds as $H$ is abelian; condition 3 says $\varphi_j$ is the identity as $N$ is abelian). The first has $\gcd(15, t - 1)$ solutions $x$; the second has $4/d$ solutions $j$, where $d$ is the order of $t$. So the centre has order $\gcd(15, t - 1) \cdot 4/d$:
+
+  - $t = 1$: $15 \cdot 4 = 60$.
+  - $t = 2$ ($d = 4$): $1 \cdot 1 = 1$.
+  - $t = 4$ ($d = 2$): $3 \cdot 2 = 6$.
+  - $t = 7$ ($d = 4$): $3 \cdot 1 = 3$.
+  - $t = 11$ ($d = 2$): $5 \cdot 2 = 10$.
+  - $t = 14$ ($d = 2$): $1 \cdot 2 = 2$.
+
+  Six different orders, so six groups. (That there are six also follows from part 2 of [[grp.products.count-semidirect-products]], as $15$ and $4$ are coprime and $4$ is a prime power.)
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 612
+  last: 638
+solves: x.grp.products.semidirect-isomorphism-criterion.04
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.products.count-semidirect-products
+- grp.products.eg-c5-by-c4-actions
+- grp.products.metacyclic-invariants
+- grp.products.semidirect-centre
+- tech.classify-actions-up-to-equivalence
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same count with the centre separates the groups of order $20$ in [[grp.products.eg-c5-by-c4-actions]];
+    the general formula for the centre of $C_n \rtimes C_m$ is part of [[grp.products.metacyclic-invariants]].

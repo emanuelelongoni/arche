@@ -1,0 +1,30 @@
+id: grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that a left and a right neutral element are equal.**
+
+  *Idea.* The only thing known about $l$ and $r$ is how each behaves in a product; put them into one product, $l \ast r$, and read it off twice.
+
+  Since $l$ is left neutral, $l \ast a = a$ for every $a \in A$; with $a = r$ this gives $l \ast r = r$. Since $r$ is right neutral, $a \ast r = a$ for every $a$; with $a = l$ this gives $l \ast r = l$. The two values of the one element $l \ast r$ agree, so $l = r$.
+
+  For statement 1, let $e$ and $e'$ be two-sided neutral elements. Then $e$ is left neutral and $e'$ is right neutral, so $e = e'$. For statement 2, let $l$ be left neutral and $r$ right neutral; then $l = r$, so this element is two-sided neutral. Any other left neutral element $l'$ also equals $r$, and any other right neutral element $r'$ also equals $l$; so there is only one of each. $\blacksquare$
+
+
+  There is no second proof by a different idea here: the hypotheses are two equations, one about $l$ and one about $r$, and the product $l \ast r$ is the only place where they meet.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 175
+  last: 188
+cited_uses:
+- atom: grp.foundations.neutral-element
+  citation: '[[grp.foundations.neutral-element]] and nothing else; associativity is not used.'
+legacy_target: grp.foundations.neutral-element-unique
+references:
+- grp.foundations.neutral-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.neutral-element]] and nothing else; associativity is not used.'
+  packaging:
+  - Direct.

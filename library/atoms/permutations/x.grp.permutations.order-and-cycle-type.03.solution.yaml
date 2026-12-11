@@ -1,0 +1,34 @@
+id: x.grp.permutations.order-and-cycle-type.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $20$, $90$ and $720$. (b) $15$ and $105$; $(2r)!/(2^r r!) = 1 \cdot 3 \cdot 5 \cdots (2r-1)$. (c) $40$ and $45$.
+
+  All of these are [[grp.permutations.count-by-cycle-type]], $n!/\prod_i i^{m_i} m_i!$.
+
+  (a) A $k$-cycle chooses its $k$ points in $\binom{n}{k}$ ways and arranges them in a cycle in $(k-1)!$ ways (write the least point first and order the rest), so there are $\binom{n}{k}(k-1)!$. For $n = 5$, $k = 3$: $10 \cdot 2 = 20$. For $n = 6$, $k = 4$: $15 \cdot 6 = 90$. For $k = n = 7$: $\binom{7}{7} \cdot 6! = 720$.
+
+  (b) Type $2^r$ in $S_{2r}$: $(2r)!/(2^r r!)$. Pair the point $1$ with one of the $2r - 1$ others, then the least unpaired point with one of the $2r - 3$ remaining, and so on, which gives the same number as the product $1 \cdot 3 \cdots (2r-1)$. For $r = 3$: $720/48 = 15$. For $r = 4$: $40320/384 = 105$.
+
+  (c) Type $3^2$: $720/(3^2 \cdot 2!) = 40$. Type $1^2 2^2$: $720/(1^2 \cdot 2! \cdot 2^2 \cdot 2!) = 45$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 431
+  last: 454
+solves: x.grp.permutations.order-and-cycle-type.03
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.order-of-gl
+- grp.permutations.count-by-cycle-type
+- grp.permutations.involution-recurrence
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The count of perfect matchings in (b) is the count of the involutions without fixed points, which
+    enters [[grp.permutations.involution-recurrence]]; the same successive-choice count gives the order
+    of a general linear group in [[grp.linear.order-of-gl]].

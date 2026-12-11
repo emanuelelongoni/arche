@@ -1,0 +1,21 @@
+id: x.grp.sylow.order-60-and-168.09
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 9.** Fill in the missing step of this proof that a simple group $G$ of order $60$ does not have fifteen Sylow $2$-subgroups.
+
+  Suppose $n_2 = 15$. We already know that $n_5 = 6$ and $n_3 = 10$, and that $G$ has no subgroup of index $2$, $3$ or $4$.
+
+  [Missing step: there are Sylow $2$-subgroups $S \ne S'$ with $|S \cap S'| = 2$.]
+
+  Let $D = S \cap S'$. Groups of order $4$ are abelian, so $S$ and $S'$ normalise $D$, and $M = N_G(D)$ has order a multiple of $4$, greater than $4$ and dividing $60$: $12$, $20$ or $60$. It is not $60$, since $D$ is not normal, and not $20$, since $M$ would have index $3$. So $|M| = 12$. $M$ has at least two Sylow $2$-subgroups, so by the theorem on order $12$ it has a normal subgroup $T$ of order $3$, and $M \le N_G(T)$, of order $60/10 = 6$, a contradiction.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 592
+  last: 613
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

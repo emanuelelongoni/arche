@@ -1,0 +1,28 @@
+id: x.grp.cosets.quotient-by-centre.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) The index is $1$, $2$ or $3$. By part 1 of [[grp.cosets.central-quotient-not-prime]] it is not the prime $2$ or $3$. So it is $1$, $Z(G) = G$, and $G$ is abelian. For finite $G$, $|Z(G)| > |G|/4$ says exactly that $[G : Z(G)] = |G|/|Z(G)| < 4$.
+
+  (b) Let $|G| = p^2$. By [[grp.pgroups.centre-nontrivial]], $|Z(G)| > 1$, and by Lagrange's theorem $|Z(G)|$ divides $p^2$, so it is $p$ or $p^2$. If it were $p$, the index $[G : Z(G)] = p$ would be prime, which part 1 of [[grp.cosets.central-quotient-not-prime]] forbids. So $|Z(G)| = p^2$ and $G$ is abelian.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 580
+  last: 596
+solves: x.grp.cosets.quotient-by-centre.08
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+- tech.rule-out-cyclic-central-quotient
+- x.grp.cosets.centre-and-centralisers.14
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - Part (b) is the first half of [[grp.pgroups.order-p-squared]]. The same argument appears in [[x.grp.cosets.centre-and-centralisers.14]]
+    and in Exercise 15.

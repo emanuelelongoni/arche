@@ -1,0 +1,27 @@
+id: grp.sylow.pair-order-15-and-order-12
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Two orders, one test.**
+
+  *Case 1: order $15 = 3 \cdot 5$.* For $p = 3$ the index of a Sylow $3$-subgroup is $5$. Its divisors are $1$ and $5$, and $5 \equiv 2 \pmod 3$. So $n_3 = 1$. For $p = 5$ the index is $3$, with divisors $1$ and $3$, and $3 \not\equiv 1 \pmod 5$. So $n_5 = 1$. Every group of order $15$, whatever it is, has a normal subgroup of order $3$ and a normal subgroup of order $5$, and no group had to be looked at to learn this.
+
+  *Case 2: order $12 = 2^2 \cdot 3$.* For $p = 3$ the index is $4$, with divisors $1, 2, 4$; both $1$ and $4$ are $1$ modulo $3$. For $p = 2$ the index is $3$, with divisors $1$ and $3$; both are odd, so both are $1$ modulo $2$. The arithmetic allows $n_3 \in \lbrace 1, 4 \rbrace$ and $n_2 \in \lbrace 1, 3 \rbrace$. Both larger values happen:
+
+  - In $A_4$ the eight $3$-cycles generate four subgroups of order $3$, namely $\langle (1\,2\,3) \rangle$, $\langle (1\,2\,4) \rangle$, $\langle (1\,3\,4) \rangle$ and $\langle (2\,3\,4) \rangle$. So $n_3(A_4) = 4$.
+  - In $D_6$, the symmetries of a regular hexagon, write $r$ for the rotation by a sixth of a turn and $s$ for a reflection. The half turn $r^3$ commutes with every element, and the three sets $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$ for $i = 0, 1, 2$ are subgroups of order $4$. So $n_2(D_6) = 3$.
+
+  **Prompt.** In each case the counting theorem gives a list of allowed values of $n_p$. What property of the list decided the matter in Case 1? In Case 2, did the length of the list tell you that some group of order $12$ has a non-normal Sylow subgroup, or did that need a group to be found?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the work is the same: list the divisors of the index $m$ and keep those that are $1$ modulo $p$. In Case 1 the list is $\lbrace 1 \rbrace$ at each prime, and then $n_p = 1$ in every group of that order: the order alone forces a normal Sylow subgroup. In Case 2 the list has a second entry at each prime, and the arithmetic stops there. It does not say that the second entry happens; that took the groups $A_4$ and $D_6$. The lesson names the first situation ("the order is forced at $p$"), and shows by order $30$ that the second situation does not by itself produce a non-normal Sylow subgroup.
+
+  </details>
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 98
+  last: 116
+references: []

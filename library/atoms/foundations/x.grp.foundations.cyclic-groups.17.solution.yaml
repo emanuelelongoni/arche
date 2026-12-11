@@ -1,0 +1,35 @@
+id: x.grp.foundations.cyclic-groups.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) $m_k(x + y) = k(x + y) = kx + ky$, by the distributive law for residues ([[grp.foundations.eg-residues-under-addition]]). If $\gcd(k, n) = 1$, write $uk + vn = 1$ with integers $u, v$ (Bézout). Then $m_u(m_k(x)) = ukx = (1 - vn)x = x$ in $\mathbb{Z}/n$, and likewise $m_k(m_u(x)) = x$, so $m_u$ is the inverse of $m_k$ and $m_k$ is a bijection. If $d = \gcd(k, n) > 1$, then $[n/d] \ne [0]$, since $0 < n/d < n$, while $m_k([n/d]) = [(k/d) n] = [0] = m_k([0])$; so $m_k$ is not injective.
+
+  (b) Let $f$ be an isomorphism from $\mathbb{Z}/n$ to itself and $f([1]) = [k]$ with $0 \le k \le n - 1$. Every element is $[x] = x[1]$, the $x$-th multiple of $[1]$, so by part 1 of [[grp.foundations.isomorphism-preserves-order]] (in additive notation) $f([x]) = x f([1]) = x[k] = m_k([x])$. So $f = m_k$, and $k$ is determined by $f([1]) = [k]$. By (a), $\gcd(k, n) = 1$. Conversely each such $m_k$ is an isomorphism by (a). So there are exactly as many isomorphisms as $k$ in $\lbrace 0, \dots, n-1 \rbrace$ coprime to $n$; these $k$ are also the generators $[k]$ of $\mathbb{Z}/n$ ([[grp.foundations.powers-of-a-power]], part 3), as part 4 of [[grp.foundations.isomorphism-preserves-order]] requires.
+
+  (c) **$m_1, m_5, m_7, m_{11}$**: $x \mapsto x$, $5x$, $7x$, $11x$. Each is its own inverse, since $1, 25, 49, 121$ are all $\equiv 1$ modulo $12$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 875
+  last: 896
+solves: x.grp.foundations.cyclic-groups.17
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with
+    $uk \equiv 1$. Part (b) applies part 1 of [[grp.foundations.isomorphism-preserves-order]] to the generator
+    $[1]$.'
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.powers-of-a-power
+- grp.foundations.units-mod-n-form-a-group.proof-bezout
+- grp.homs.aut-of-cyclic
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with $uk \equiv
+    1$. Part (b) applies part 1 of [[grp.foundations.isomorphism-preserves-order]] to the generator $[1]$.'
+  related_uses:
+  - '[[grp.homs.aut-of-cyclic]]; [[grp.foundations.units-mod-n-form-a-group.proof-bezout]]; [[grp.foundations.cyclic-classification]],
+    part 3 (uniqueness).'

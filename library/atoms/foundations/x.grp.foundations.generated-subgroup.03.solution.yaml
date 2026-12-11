@@ -1,0 +1,35 @@
+id: x.grp.foundations.generated-subgroup.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) **Six.** The determinant $ad - bc$ is $1$ modulo $2$ when $ad = 1$ and $bc = 0$ (so $a = d = 1$ and $(b, c)$ is one of $(0,0), (0,1), (1,0)$: three matrices) or $ad = 0$ and $bc = 1$ (so $b = c = 1$ and $(a, d)$ is one of $(0,0), (0,1), (1,0)$: three matrices).
+
+  (b) Multiplying modulo $2$:
+
+  $$UL = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}, \quad LU = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \quad ULU = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} .$$
+
+  The six matrices $I, U, L, UL, LU, ULU$ are different, so they are all of $GL_2(\mathbb{F}_2)$, and $U, L$ generate it. Since $U^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \equiv I$, $\langle U \rangle = \lbrace I, U \rbrace$. (Also $LUL = ULU$: a relation, as in [[grp.foundations.eg-words-name-elements-many-ways]].)
+
+  (c) $PUP = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = L$. So $\langle P, U \rangle$ contains $U$ and $L$, and by part 1 of [[grp.foundations.check-on-generators]] it contains $\langle U, L \rangle$, which is the whole group by (b).
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 556
+  last: 583
+solves: x.grp.foundations.generated-subgroup.03
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing
+    from it the members of a set already known to generate.'
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.eg-words-name-elements-many-ways
+- grp.linear.transvections-generate
+- grp.permutations.generators-of-sn
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing from
+    it the members of a set already known to generate.'
+  related_uses:
+  - '[[grp.permutations.generators-of-sn]]; [[grp.linear.transvections-generate]]; Exercise 20.'

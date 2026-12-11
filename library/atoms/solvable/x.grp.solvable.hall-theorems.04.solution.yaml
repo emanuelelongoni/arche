@@ -1,0 +1,32 @@
+id: x.grp.solvable.hall-theorems.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $n = |G|$.
+
+  (a) $|H \cap K|$ divides $|H|$, a $\pi$-number, and $|K|$, a $\pi'$-number; these are coprime, so $H \cap K = 1$ (Lagrange). By the product formula $|HK| = |H||K| = n_\pi n_{\pi'} = n$, so the set $HK$ is all of $G$; the same count gives $KH = G$.
+
+  (b) $N$ is a Hall $\sigma$-subgroup: $|N|$ is a $\sigma$-number by the choice of $\sigma$, and $[G:N]$ is coprime to $|N|$, so it is a $\sigma'$-number. By the order criterion $|N| = n_\sigma$. If $K$ is a complement of $N$, then $|K| = |G|/|N| = n_{\sigma'}$ (from $NK = G$ and $N \cap K = 1$, by the product formula), so $K$ is a Hall $\sigma'$-subgroup. Conversely, if $K$ is a Hall $\sigma'$-subgroup, then by (a) applied to $N$ and $K$, $N \cap K = 1$ and $NK = G$: $K$ is a complement.
+
+  (c) If $G$ is solvable, Hall's theorem ([[grp.solvable.hall-existence]]) gives a Hall $\sigma'$-subgroup and shows that any two are conjugate; by (b) these are the complements of $N$. This is the Schur–Zassenhaus theorem with its conjugacy part ([[grp.solvable.schur-zassenhaus-conjugacy]]) in the special case where all of $G$ is solvable.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 553
+  last: 576
+solves: x.grp.solvable.hall-theorems.04
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]]: the order of $H \cap K$ divides two coprime numbers.'
+references:
+- grp.cosets.coprime-indices
+- grp.solvable.hall-existence
+- grp.solvable.schur-zassenhaus
+- grp.solvable.schur-zassenhaus-conjugacy
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]]: the order of $H \cap K$ divides two coprime numbers.'
+  related_uses:
+  - '[[grp.solvable.schur-zassenhaus]]; [[grp.cosets.coprime-indices]], the same statement with indices
+    in place of orders.'

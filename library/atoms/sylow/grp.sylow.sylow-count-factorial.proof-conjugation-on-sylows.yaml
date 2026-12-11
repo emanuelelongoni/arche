@@ -1,0 +1,50 @@
+id: grp.sylow.sylow-count-factorial.proof-conjugation-on-sylows
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof that many Sylow subgroups give a map to $S_k$.**
+
+  *Idea.* Conjugation moves Sylow subgroups to Sylow subgroups; the elements that move none of them form the kernel, and they normalise each one.
+
+  For $g \in G$ and $P \in \mathrm{Syl}_p(G)$, the conjugate $g P g^{-1}$ is a subgroup of order $|P|$, so it is a Sylow $p$-subgroup ([[grp.sylow.sylow-theorems]]). The rule $g \cdot P = g P g^{-1}$ is an action: $e \cdot P = P$ and $(gh) P (gh)^{-1} = g (h P h^{-1}) g^{-1}$. Numbering the $k$ Sylow subgroups turns it into a homomorphism $\psi : G \to S_k$, whose kernel $K$ is normal ([[grp.homs.kernel-normal]]). An element $g$ lies in $K$ exactly when $g P g^{-1} = P$ for every $P$, that is, when $g \in N_G(P)$ for every $P$; this is the formula for $K$.
+
+  By [[grp.sylow.conjugacy]] every Sylow $p$-subgroup is a conjugate of any given one, so the action is transitive. Since $k > 1$, some element moves some point, so $\psi$ is not trivial and $K \ne G$. By [[grp.homs.first-isomorphism]], $G/K$ is isomorphic to a subgroup of $S_k$, so $|G/K|$ divides $k!$. If $K = \lbrace e \rbrace$ then $|G|$ divides $k!$. So if $|G| \nmid k!$, then $K \ne \lbrace e \rbrace$, and $K$ is a normal subgroup other than $\lbrace e \rbrace$ and $G$. $\blacksquare$
+
+
+  The same theorem follows from [[grp.actions.n-factorial]] applied to $N_G(P)$, which has index $n_p = k$ by [[grp.sylow.counting]]: the action on $\mathrm{Syl}_p(G)$ is the action on the cosets of $N_G(P)$ under the bijection $g N_G(P) \mapsto g P g^{-1}$. That is the same idea in different packaging, so it is not counted as a second proof.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 230
+  last: 243
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.sylow-count-factorial
+references:
+- grp.actions.n-factorial
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.sylow-theorems
+annotations:
+  uses_note:
+  - '[[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; the final sentence is the contrapositive of "$K$ trivial implies $|G|$ divides $k!$".

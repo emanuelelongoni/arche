@@ -1,0 +1,33 @@
+id: x.grp.extensions.burnside-normal-complement.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) *Witness.* $G = D_4$, the dihedral group of order $8$, and $p = 2$. Then $P = G$, and $\lbrace e \rbrace$ is a normal $2$-complement. But $N_G(P) = D_4$ is not abelian, so $P = D_4$ does not lie in $Z(D_4)$. For a witness with a non-trivial complement, take $D_4 \times C_3$: the normal $2$-complement is $\lbrace e \rbrace \times C_3$, and $P = D_4 \times \lbrace e \rbrace$ is again not abelian, so not central in anything that contains it. By Exercise 2 the statement is true when $P$ is abelian; any counterexample has a non-abelian $P$.
+
+  (b) *Proof.* $P \le H \le G$ and $|P|$ is the full power of $p$ dividing $|G|$, hence also the full power dividing $|H|$, which divides $|G|$; so $P$ is a Sylow $p$-subgroup of $H$. Its normaliser in $H$ is $N_H(P) = N_G(P) \cap H \le N_G(P)$, and every element of $N_G(P)$ commutes with every element of $P$; so $P \le Z(N_H(P))$. Burnside's theorem applied to $H$ gives a normal $p$-complement of $H$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 501
+  last: 521
+solves: x.grp.extensions.burnside-normal-complement.03
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]] for (a), whose smallest witness is a $p$-group; [[tech.follow-a-sylow-into-subgroup-or-quotient]]
+    for (b).'
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.ask-for-the-converse]] for (a), whose smallest witness is a $p$-group; [[tech.follow-a-sylow-into-subgroup-or-quotient]]
+    for (b).'
+references:
+- grp.sylow.sylow-of-subgroup
+- tech.ask-for-the-converse
+- tech.follow-a-sylow-into-subgroup-or-quotient
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]] for (a), whose smallest witness is a $p$-group; [[tech.follow-a-sylow-into-subgroup-or-quotient]]
+    for (b).'
+  related_uses:
+  - The converse of Burnside's theorem for abelian $P$ is Exercise 2. Passing a Sylow hypothesis down
+    to a subgroup is the content of [[grp.sylow.sylow-of-subgroup]].

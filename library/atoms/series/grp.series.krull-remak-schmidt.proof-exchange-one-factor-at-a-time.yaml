@@ -1,0 +1,33 @@
+id: grp.series.krull-remak-schmidt.proof-exchange-one-factor-at-a-time
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the Krull–Remak–Schmidt theorem.**
+
+  *Idea.* Replace the factors of the first decomposition by factors of the second, one at a time, keeping the product direct. Each replacement pairs an $H_i$ with a $K_j$ isomorphic to it. When all the $H_i$ have been replaced, the $K_j$ that were used already give all of $G$, so none is left over.
+
+  A Remak decomposition exists by [[grp.series.direct-decomposition-exists]], since $G \ne 1$ satisfies Max-n. Let two Remak decompositions be given as in the statement. By part 2 of [[grp.series.exchange-property]], $r = s$, and the $K_j$ can be renumbered so that $H_i \cong K_i$ for every $i$. Writing $\sigma(i)$ for the original index of the factor that is called $K_i$ after the renumbering, $\sigma$ is a permutation of $\lbrace 1, \dots, r \rbrace$ and $H_i \cong K_{\sigma(i)}$. $\blacksquare$
+
+
+  **On a second proof.** The writer knows no proof of the theorem for all groups with Max-n and Min-n that avoids the exchange of one factor at a time. For special classes there are proofs with other ideas, and the lesson gives two: for finite abelian groups, by counting solutions of $x^{p^k} = e$ (Proof B of [[grp.series.krull-remak-schmidt-for-finite-abelian-groups]]); and for groups with trivial centre, by centralisers, where no chain condition is needed and the factors are even unique as subgroups (Proof B of [[grp.series.unique-decomposition-without-central-automorphisms]]).
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 358
+  last: 369
+cited_uses:
+- atom: grp.series.direct-decomposition-exists
+  citation: '[[grp.series.exchange-property]], [[grp.series.direct-decomposition-exists]].'
+- atom: grp.series.exchange-property
+  citation: '[[grp.series.exchange-property]], [[grp.series.direct-decomposition-exists]].'
+legacy_target: grp.series.krull-remak-schmidt
+references:
+- grp.series.direct-decomposition-exists
+- grp.series.exchange-property
+- grp.series.krull-remak-schmidt-for-finite-abelian-groups
+- grp.series.unique-decomposition-without-central-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.exchange-property]], [[grp.series.direct-decomposition-exists]].'
+  packaging:
+  - Direct; the work is in the exchange property.

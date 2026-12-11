@@ -1,0 +1,42 @@
+id: x.grp.foundations.cyclic-by-counting.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a)
+
+  | $k$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $2^k$ mod $13$ | $1$ | $2$ | $4$ | $8$ | $3$ | $6$ | $12$ | $11$ | $9$ | $5$ | $10$ | $7$ |
+
+  (b) $x^5 \equiv 7$: $x \equiv 11$. $x^4 \equiv 3$: $x \equiv 2, 3, 10, 11$. $x^3 \equiv 2$: no solution. $x^2 \equiv 10$: $x \equiv 6, 7$.
+
+  The table shows that $2$ is a primitive root mod $13$: the twelve powers are the twelve units. So every unit is $2^t$ for exactly one $t$ mod $12$, and $2^s = 2^t$ exactly when $s \equiv t \pmod{12}$ ([[grp.foundations.order-of-element]]). Writing $x = 2^t$ and the right-hand side as $2^b$, the congruence $x^a \equiv 2^b \pmod{13}$ becomes the linear congruence $a t \equiv b \pmod{12}$ in the unknown $t$. Such a congruence has a solution exactly when $\gcd(a, 12)$ divides $b$, and then it has $\gcd(a, 12)$ solutions mod $12$.
+
+  - $x^5 \equiv 7 = 2^{11}$: $5t \equiv 11 \pmod{12}$. Since $5 \cdot 5 = 25 \equiv 1$, $t \equiv 5 \cdot 11 = 55 \equiv 7$. So $x = 2^7 = 11$.
+  - $x^4 \equiv 3 = 2^{4}$: $4t \equiv 4 \pmod{12}$, that is $t \equiv 1 \pmod 3$: $t = 1, 4, 7, 10$, giving $x = 2, 3, 11, 10$.
+  - $x^3 \equiv 2 = 2^{1}$: $3t \equiv 1 \pmod{12}$ has no solution, since $3$ divides $3t$ and $12$ and not $1$.
+  - $x^2 \equiv 10 = 2^{10}$: $2t \equiv 10 \pmod{12}$, that is $t \equiv 5 \pmod 6$: $t = 5, 11$, giving $x = 6, 7$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 643
+  last: 670
+solves: x.grp.foundations.cyclic-by-counting.08
+techniques:
+- atom: tech.exponent-map
+  citation: '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence
+    between exponents of a generator.'
+references:
+- grp.foundations.cyclic-classification.proof-exponent-map
+- grp.foundations.order-of-element
+- grp.foundations.roots-of-identity-among-powers
+- grp.homs.aut-of-cyclic
+- tech.exponent-map
+annotations:
+  technique_note:
+  - '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence between
+    exponents of a generator.'
+  related_uses:
+  - '[[grp.foundations.roots-of-identity-among-powers]], which is the case of right-hand side $1$; [[grp.foundations.cyclic-classification.proof-exponent-map]];
+    [[grp.homs.aut-of-cyclic]], where the map $x \mapsto x^a$ of a cyclic group is studied for its own
+    sake.'

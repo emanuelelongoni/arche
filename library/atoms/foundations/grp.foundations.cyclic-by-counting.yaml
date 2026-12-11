@@ -1,0 +1,19 @@
+id: grp.foundations.cyclic-by-counting
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the counting criterion for cyclic groups).** Let $G$ be a finite group of order $n$. The following are equivalent.
+
+  1. $G$ is cyclic.
+  2. For every integer $d \ge 1$, exactly $\gcd(d, n)$ elements of $G$ satisfy $x^d = e$.
+  3. For every integer $d \ge 1$, at most $d$ elements of $G$ satisfy $x^d = e$.
+  4. For every positive divisor $d$ of $n$, at most $d$ elements of $G$ satisfy $x^d = e$.
+
+  The content is that 4 implies 1; the other implications are short. Condition 4 is a finite list of checks, one for each divisor of $n$. Proof B below uses even fewer: it needs the bound only for $d = n/p$ and for $d = p^a$, where $p$ runs over the primes dividing $n$ and $p^a$ is the highest power of $p$ dividing $n$. The bound for the prime divisors $d = p$ alone is not enough ([[grp.foundations.false-prime-exponents-suffice]]). Nothing is assumed about commutativity: that $G$ is abelian is part of the conclusion.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 153
+  last: 162
+references:
+- grp.foundations.false-prime-exponents-suffice

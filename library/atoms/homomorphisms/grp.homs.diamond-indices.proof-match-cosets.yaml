@@ -1,0 +1,42 @@
+id: grp.homs.diamond-indices.proof-match-cosets
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the index proposition: match the cosets.**
+
+  *Idea.* For two elements of $H$, lying in the same coset of $H \cap K$ is the same as lying in the same coset of $K$, because their quotient $h^{-1}h'$ is in $H$ already.
+
+  *Part 1.* For $h, h' \in H$,
+
+  $$h(H \cap K) = h'(H \cap K) \iff h^{-1}h' \in H \cap K \iff h^{-1}h' \in K \iff hK = h'K ,$$
+
+  by [[grp.cosets.coset-equality]] at both ends and because $h^{-1}h' \in H$ in the middle. From left to right this says that the rule $h(H \cap K) \mapsto hK$ is well defined. From right to left it says that the rule is injective. Every $hK$ meets $H$, at $h$. Conversely, if a coset $xK$ meets $H$, say at $h$, then $h \in xK$ gives $xK = hK$. So the rule is a bijection onto the cosets of $K$ that meet $H$. Finally $HK = \bigcup_{h \in H} hK$, the union of exactly these cosets.
+
+  *Part 2.* Distinct left cosets of $K$ are disjoint ([[grp.cosets.coset]]), and by part 1 there are $[H : H \cap K]$ of them in $HK$. When $K$ is finite each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HK| = [H : H \cap K]\,|K| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite, using $[H : H \cap K] = |H| / |H \cap K|$ ([[grp.cosets.lagrange]]).
+
+  *Part 3.* If $HK$ is a subgroup, its left cosets of $K$ are the $xK$ with $x \in HK$. Each meets $H$: write $x = hk$, so that $xK = hK \ni h$. And every coset that meets $H$ lies in $HK$. So the cosets of $K$ in $HK$ are exactly the cosets of part 1, and $[HK : K] = [H : H \cap K]$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 278
+  last: 295
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.cosets-same-size
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+legacy_target: grp.homs.diamond-indices
+references:
+- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.cosets-same-size
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct. The proof does not use the product formula, and its part 2 is a proof of it.

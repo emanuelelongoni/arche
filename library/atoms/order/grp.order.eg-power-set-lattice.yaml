@@ -1,0 +1,16 @@
+id: grp.order.eg-power-set-lattice
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the subsets of a set).** Let $X$ be a set. In $\mathcal{P}(X)$ the supremum of a family of subsets is its union and the infimum is its intersection: the union contains each member and lies inside every set that contains each member, and dually. For the empty family the union is $\varnothing$ and the intersection is taken to be $X$, the set of elements of $X$ lying in every member of the family. So every family has a supremum and an infimum, and $\mathcal{P}(X)$ is a complete lattice, with least element $\varnothing$ and greatest element $X$.
+
+  In $\mathcal{P}(\lbrace 1, 2, 3, 4 \rbrace)$ take the three subsets $\varnothing$, $\lbrace 1, 2 \rbrace$ and $\lbrace 2, 3 \rbrace$. A subset is an upper bound of the three exactly when it contains $1$, $2$ and $3$; so the upper bounds are $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 1, 2, 3, 4 \rbrace$, and the least of them is the union $\lbrace 1, 2, 3 \rbrace$. The only lower bound is $\varnothing$, which is the intersection.
+
+  $\mathcal{P}(X)$ has more structure than a lattice. It satisfies the *distributive law* $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$: an element lies in the left side when it lies in $A$ and in $B$ or $C$, and in the right side when it lies in $A$ and $B$, or in $A$ and $C$, which is the same condition. Each subset $A$ has a *complement* $X \setminus A$, with $A \cap (X \setminus A) = \varnothing$ and $A \cup (X \setminus A) = X$. A *Boolean algebra* is a lattice with a least element $0$ and a greatest element $1$ that satisfies the distributive law $x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$ and in which every $x$ has a complement $x'$, with $x \wedge x' = 0$ and $x \vee x' = 1$. As an algebra it has the operations $\wedge$, $\vee$, $'$, $0$ and $1$. So $\mathcal{P}(X)$, with $\cap$, $\cup$, $A \mapsto X \setminus A$, $\varnothing$ and $X$, is a Boolean algebra. Distributive lattices are studied in [[grp.order.distributive-lattice]]; the subgroup lattice of $V_4$ is not one (Exercise 8).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 354
+  last: 360
+references:
+- grp.order.distributive-lattice

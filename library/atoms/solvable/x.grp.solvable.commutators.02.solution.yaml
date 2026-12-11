@@ -1,0 +1,32 @@
+id: x.grp.solvable.commutators.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  In commutator notation the claim is $c^2 = [x, y^2] = [x^2, y]$.
+
+  *$[x, y^2] = c^2$.* The second product rule ([[grp.solvable.commutator-identities]]), written with fresh letters as $[a, uv] = [a,u]\,(u [a,v] u^{-1})$ and taken with $a = x$ and $u = v = y$, gives $[x, y\,y] = [x,y]\,(y [x,y] y^{-1}) = c\,(y c y^{-1})$. Since $c$ commutes with $y$, $y c y^{-1} = c$, so $[x, y^2] = c^2$.
+
+  *$[x^2, y] = c^2$.* The first product rule, written as $[uv, w] = (u [v,w] u^{-1})\,[u,w]$ and taken with $u = v = x$ and $w = y$, gives $[x\,x, y] = (x [x,y] x^{-1})\,[x,y] = (x c x^{-1})\,c = c^2$, since $c$ commutes with $x$.
+
+  Written out, these are the two displayed equalities. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 407
+  last: 428
+solves: x.grp.solvable.commutators.02
+techniques:
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]].'
+references:
+- grp.pgroups.order-p-cubed
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-identities
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]].'
+  related_uses:
+  - The same expansion at a general exponent is Exercise 6; with every commutator central it gives the
+    rules of [[grp.solvable.central-commutator-powers]] and the computations in groups of order $p^3$
+    ([[grp.pgroups.order-p-cubed]]).

@@ -1,0 +1,35 @@
+id: x.grp.classification.order-30.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) Fix $b \notin K$. For $h \in K$ the element $hb$ is outside $K$ (as $K$ is a subgroup and $b \notin K$), so $(hb)^2 = e$, that is $h b h b = e$, and since $b = b^{-1}$ this reads $b h b^{-1} = h^{-1}$. So conjugation by $b$, which is an automorphism of the normal subgroup $K$, sends every element to its inverse. For $x, y \in K$, evaluate $b (xy) b^{-1}$ in two ways: as the inverse of $xy$ it is $y^{-1} x^{-1}$; as $(b x b^{-1})(b y b^{-1})$ it is $x^{-1} y^{-1}$. So $y^{-1} x^{-1} = x^{-1} y^{-1}$, and taking inverses $xy = yx$. Every element outside $K$ is $hb$ for some $h \in K$, and conjugation by $hb$ is conjugation by $b$ followed by conjugation by $h$, which does nothing on the abelian group $K$. $\blacksquare$
+
+  Conversely, if $K$ is abelian and $b$ inverts it, then $(hb)^2 = h (b h b^{-1}) b^2 = h h^{-1} = e$ for every $h \in K$; so the property holds exactly when $K$ is abelian and inverted by an outside involution.
+
+  (b) *Order 30.* $K$ is cyclic of order $15$ and is inverted, so the twist is $-1 \equiv 14$ and $G \cong D_{15}$, by [[grp.classification.order-30]] or directly by [[grp.classification.dihedral-from-inverting-involution]]. Check: all $15$ elements of $D_{15}$ outside the rotations are reflections.
+
+  *Order 18.* The property says that $G$ has $9$ involutions, all outside $K$. Of the five groups of order $18$ ([[grp.classification.order-18]]), those with $9$ involutions are $D_9$ ($K = C_9$ inverted) and $\mathrm{Dih}(C_3 \times C_3)$ ($K = C_3 \times C_3$ inverted). The others have $1$, $1$ and $3$ involutions.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 692
+  last: 714
+solves: x.grp.classification.order-30.13
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.evaluate-a-product-two-ways]].'
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-18
+- grp.classification.order-30
+- grp.foundations.exponent-two-abelian
+- lesson.grp.classification.orders-4p-and-p-squared-q
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.evaluate-a-product-two-ways]].'
+  related_uses:
+  - The same two evaluations show that a group in which inversion is a homomorphism is abelian, and that
+    a group of exponent $2$ is abelian ([[grp.foundations.exponent-two-abelian]]); groups of this shape
+    for any abelian $K$ are the generalised dihedral groups, met as $\mathrm{Dih}(C_3 \times C_3)$ in
+    [[lesson.grp.classification.orders-4p-and-p-squared-q]].

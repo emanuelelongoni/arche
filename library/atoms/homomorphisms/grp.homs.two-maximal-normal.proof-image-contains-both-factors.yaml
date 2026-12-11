@@ -1,0 +1,31 @@
+id: grp.homs.two-maximal-normal.proof-image-contains-both-factors
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 3: the image contains both factors.**
+
+  *Idea.* Instead of solving for an element, look at the images of $N$ and of $M$ under $\varphi$: they are the two factors of the product, and a subgroup containing both factors is everything.
+
+  Take part 1 and the homomorphism $\varphi(g) = (gM, gN)$, with kernel $M \cap N$, from Proof A. The image $\operatorname{im} \varphi$ is a subgroup of $G/M \times G/N$. For $n \in N$, $\varphi(n) = (nM, N)$. By [[grp.homs.restriction-of-projection]], part 3, applied to the subgroup $N$ and the normal subgroup $M$, every coset of $M$ contained in $NM$ is $nM$ for some $n \in N$; since $NM = G$, every coset of $M$ in $G$ is of this form. So $\operatorname{im} \varphi$ contains $(aM, N)$ for every $a \in G$. Exchanging the roles, it contains $(M, bN)$ for every $b \in G$. It is closed under products, so it contains $(aM, N)(M, bN) = (aM, bN)$. Hence $\varphi$ is surjective, and the first isomorphism theorem finishes as before. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 333
+  last: 344
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
+    homomorphism $\varphi$ from Proof A.'
+- atom: grp.homs.restriction-of-projection
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
+    homomorphism $\varphi$ from Proof A.'
+legacy_target: grp.homs.two-maximal-normal
+references:
+- grp.homs.first-isomorphism
+- grp.homs.restriction-of-projection
+annotations:
+  uses_note:
+  - '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
+    $\varphi$ from Proof A.'
+  packaging:
+  - Direct.

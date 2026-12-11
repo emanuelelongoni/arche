@@ -1,0 +1,15 @@
+id: grp.order.eg-conjugating-into-is-a-monoid
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Non-example (conjugating into a subgroup is not a subgroup condition).** For $H \le G$ let $S = \lbrace g \in G : gHg^{-1} \subseteq H \rbrace$. Then $e \in S$, and $S$ is closed under products: if $g, g' \in S$ then $(gg')H(gg')^{-1} = g(g'Hg'^{-1})g^{-1} \subseteq gHg^{-1} \subseteq H$. The normaliser $N_G(H)$ is the set of $g$ with $g \in S$ and $g^{-1} \in S$, since $g^{-1} \in S$ says $H \subseteq gHg^{-1}$.
+
+  But $S$ need not be closed under inverses, so it need not be a subgroup. In the group of [[grp.order.false-conjugate-inside-is-equal]], the doubling map $g$ lies in $S$, while $g^{-1}$ conjugates the translation by $1$ to the translation by $\tfrac12$, which is not in $H$; so $g^{-1} \notin S$. By [[grp.order.conjugates-form-antichain]], $S = N_G(H)$ whenever $H$ is finite or of finite index, or every element of $G$ has finite order.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 410
+  last: 414
+references:
+- grp.order.conjugates-form-antichain
+- grp.order.false-conjugate-inside-is-equal

@@ -1,0 +1,31 @@
+id: x.grp.extensions.transfer.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) The remainders $1, \dots, n$ form a transversal: each non-zero remainder $x$ is either in $\lbrace 1, \dots, n \rbrace$ or equal to $-(p - x)$ with $p - x \in \lbrace 1, \dots, n \rbrace$, and no two of $1, \dots, n$ differ by a sign since $i + j \le p - 1 < p$. For $i \in \lbrace 1, \dots, n \rbrace$ let $x$ be the remainder of $gi$. If $x \le n$ then $gi = x \cdot 1$ and the factor is $1$. If $x > n$ then $gi = (p - x) \cdot (-1)$ with $p - x \le n$, and the factor is $-1$. So exactly $\mu(g)$ factors are $-1$, and $V(g) = (-1)^{\mu(g)}$ ($H$ is abelian, so $H' = \lbrace 1 \rbrace$).
+
+  (b) $G$ is abelian, so $H$ is central, of index $n$; by the theorem on central subgroups, $V(g) = g^n$.
+
+  (c) The group $G$ is cyclic of order $p - 1 = 2n$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); let $\gamma$ generate it and write $g = \gamma^k$. Then $g^n = \gamma^{kn}$ equals $1$ exactly when $2n$ divides $kn$, that is when $k$ is even. And $g$ is a square exactly when $k$ is even: if $k = 2l$ then $g = (\gamma^l)^2$, and if $g = y^2$ with $y = \gamma^l$ then $k \equiv 2l$ modulo $2n$, so $k$ is even. Combining with (a) and (b): $g$ is a square if and only if $(-1)^{\mu(g)} = 1$, that is $\mu(g)$ even.
+
+  For $p = 7$, $n = 3$: the multiples $2, 4, 6$ of $g = 2$ have two remainders above $3$, so $\mu(2) = 2$ and $2$ is a square ($3^2 = 9 \equiv 2$). The multiples $3, 6, 9 \equiv 2$ of $g = 3$ have one, so $\mu(3) = 1$ and $3$ is not a square. These are the two computations of Case 1.
+
+  This is Gauss's lemma on quadratic residues, and $V$ is the Legendre symbol.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 556
+  last: 581
+solves: x.grp.extensions.transfer.12
+techniques: []
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.extensions.burnside-normal-complement
+- grp.extensions.derived-exponent-divides-index
+annotations:
+  technique_note:
+  - None from the registry. The transfer named in the statement is computed once from the definition and
+    once by the power-map formula, and the two answers are compared; part (c) uses that the group is cyclic.
+  related_uses:
+  - The power-map form is used again in Exercise 14 and in [[grp.extensions.derived-exponent-divides-index]].
+    Computing the transfer two ways is the heart of [[grp.extensions.burnside-normal-complement]].

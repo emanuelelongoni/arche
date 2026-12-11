@@ -1,0 +1,305 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.groups-with-operators",
+    "title": "Groups with operators, in outline",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.subnormal-subgroup",
+        "reason": "W-series are subnormal series whose terms are W-subgroups; their length (which counts repeated terms) and their factors are as defined there."
+      },
+      {
+        "id": "grp.series.refinement",
+        "reason": "W-refinements and W-equivalence are refinements and equivalence as defined there, with the factors compared by W-isomorphisms."
+      },
+      {
+        "id": "grp.series.composition-series",
+        "reason": "The case of no operators; the conventions that a composition series has no repeated terms and that the trivial group has the series of length 0 are carried over to W-composition series."
+      },
+      {
+        "id": "grp.series.composition-iff-unrefinable",
+        "reason": "Part 1 of Proof A of the operator Jordan–Hölder theorem repeats its proof with W-subgroups."
+      },
+      {
+        "id": "grp.series.butterfly-grid",
+        "reason": "Proof A of the operator Jordan–Hölder theorem uses the grid of subgroups H_(i,j), K_(j,i), X_(i,j), Y_(i,j) and the two equalities that make each cell a perspectivity."
+      },
+      {
+        "id": "grp.series.schreier-refinement",
+        "reason": "Proof A of the operator Jordan–Hölder theorem repeats its Proof A (the bijection of positions and the deletion of repeated terms) for W-series."
+      },
+      {
+        "id": "grp.series.jordan-holder",
+        "reason": "The theorem for no operators; Proofs A and B of the operator form repeat its Proofs A and B, and Exercise 16(b) uses it to give every composition series of G the length l(G)."
+      },
+      {
+        "id": "grp.series.two-maximal-normal-subgroups",
+        "reason": "Proof B of the operator Jordan–Hölder theorem proves the operator form of this lemma inside the proof, following its Proof A."
+      },
+      {
+        "id": "grp.series.equivalence-ignores-trivial-factors",
+        "reason": "Deleting repeated terms from a W-series is part 1 of that lemma, applied to W-series; Proof A of the operator Jordan–Hölder theorem and the theorem on normal W-subgroups use it."
+      },
+      {
+        "id": "grp.series.refine-to-composition-series",
+        "reason": "Part 4 of the operator Jordan–Hölder theorem is the operator form of the bound in its part 1; Exercise 16 uses both clauses of its part 1 for ordinary series, the bound in (a) and the refinement to a composition series in (b)."
+      },
+      {
+        "id": "grp.series.length-additive",
+        "reason": "The case of no operators of the theorem on normal W-subgroups; the proof given here follows its proof that cuts a composition series by N."
+      },
+      {
+        "id": "x.grp.series.composition-series.13",
+        "reason": "The proof of the theorem on normal W-subgroups is the operator form of that exercise, which cuts a composition series by a normal subgroup."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Operators are endomorphisms, and W-homomorphisms are homomorphisms with an extra condition."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The kernel of a W-homomorphism is a normal subgroup."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Part 3 of the operator isomorphism theorems starts from the ordinary isomorphism and checks that it commutes with the operators."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Part 4 of the operator isomorphism theorems, used for every perspectivity and for the diamond in Proof B."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Part 5 of the operator isomorphism theorems."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Part 6 of the operator isomorphism theorems restricts the correspondence to W-subgroups; Exercises 4 and 13 use the ordinary correspondence."
+      },
+      {
+        "id": "grp.homs.butterfly",
+        "reason": "Part 7 of the operator isomorphism theorems says that the subgroups and the isomorphism of the butterfly lemma are compatible with operators."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "W-simple groups generalise simple groups; Exercise 16 compares the two."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The special case W = Aut(G); Exercises 6 and 9."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "The special case W = Aut(G), and the automorphisms of D_4 in Exercise 9."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "The special cases W = G acting by conjugation and W = Inn(G); Exercises 1 and 6."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "A subgroup is a W-subgroup for conjugation exactly when it is normal; every W-series has each term normal in the one before."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "Proof B uses that the product and the intersection of two normal subgroups are normal; the theorem on normal W-subgroups uses the same inside each term."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The proof of the theorem on normal W-subgroups shows that no step of the cut series is trivial on both sides by Dedekind's law."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The examples C_4 × C_2, C_2 × C_2 × C_2, C_3 × C_3 and C_2 × S_3."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The pair and the first false statement use V_4 inside A_4."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The example of the chief series of S_4 and Exercise 2."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The examples and Exercises 1, 2, 6 and 9 use D_4 with r of order 4 and s a reflection."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Exercise 2 uses D_6, of order 12."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 8 lists the groups of order 8, and part (b) of Exercise 9 uses the subgroups of Q_8 and the automorphism of Q_8 that permutes i, j, k cyclically."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The least witnesses of two false statements (that a W-simple group is simple, and that every subgroup of an abelian W-group is a W-subgroup) and part (b) of Exercise 9 use the list of the groups of order at most 7."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "Part (b) of Exercise 8 runs through the five groups of order 8, and part (b) of Exercise 9 checks for each of them whether a characteristic subgroup fails to be fully invariant."
+      },
+      {
+        "id": "grp.series.abelian-composition-series",
+        "reason": "The false statement about (Q, +) contrasts it with the fact that an abelian group with a composition series is finite, and uses that fact to show that (Q, +) has no composition series."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "A cyclic group has exactly one subgroup of each order dividing its order; Exercises 2(d) and 9(b) and the false statement on admissible subgroups (every subgroup of C_4 is fully invariant) use it."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Exercise 17 counts the fixed points of a p-group acting on a p-group."
+      }
+    ],
+    "techniques": [
+      "tech.ask-what-the-proof-used",
+      "tech.carry-over-by-analogy",
+      "tech.check-well-definedness",
+      "tech.slide-across-the-diamond",
+      "tech.take-a-maximal-normal-subgroup",
+      "tech.induct-along-a-series",
+      "tech.restrict-and-project-a-series",
+      "tech.check-on-generators",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.factor-through-the-quotient",
+      "tech.list-the-possible-kernels",
+      "tech.lift-from-a-quotient",
+      "tech.do-linear-algebra-over-fp",
+      "tech.search-the-small-groups-first",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.drop-a-hypothesis",
+      "tech.stabilise-a-flag",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.induct-on-the-order",
+      "tech.choose-an-extremal-object",
+      "tech.count-fixed-points-mod-p"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.operator-jordan-holder",
+        "rel": "generalises",
+        "to": "grp.series.jordan-holder",
+        "reason": "With no operators every subgroup is a W-subgroup and every isomorphism a W-isomorphism, and the operator theorem reads word for word as the Jordan–Hölder theorem."
+      },
+      {
+        "from": "grp.series.chief-jordan-holder",
+        "rel": "specialises",
+        "to": "grp.series.operator-jordan-holder",
+        "reason": "A chief series of G is a W-composition series of G for W = G acting by conjugation (part 2 of the theorem on special cases), and W-isomorphic chief factors are in particular isomorphic."
+      },
+      {
+        "from": "grp.series.operator-isomorphism-theorems",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "Each operator isomorphism theorem is the ordinary isomorphism, checked to commute with the operators; the second isomorphism theorem carries every perspectivity of the grid and the diamond."
+      },
+      {
+        "from": "grp.series.special-cases-of-operators",
+        "rel": "illuminates",
+        "to": "grp.extensions.maschke",
+        "reason": "A representation of a finite group H over a field is an abelian group with the elements of the group algebra as operators, and Maschke's theorem says that, when the characteristic does not divide the order of H, every W-subgroup has a complementary W-subgroup."
+      },
+      {
+        "from": "grp.series.dimension-from-jordan-holder",
+        "rel": "illuminates",
+        "to": "grp.abelian.rank-well-defined",
+        "reason": "One proof that the rank of a free abelian group Z^n is well defined passes to Z^n / pZ^n, a vector space over F_p with a basis of n elements, and the dimension theorem here makes n an invariant of that space."
+      },
+      {
+        "from": "grp.series.dimension-from-jordan-holder.proof-exchange-lemma",
+        "rel": "same-idea-as",
+        "to": "grp.series.krull-remak-schmidt",
+        "reason": "Both replace the members of one decomposition by members of another one at a time while keeping the whole space or group generated; here basis vectors are exchanged, there direct factors."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/groups_with_operators.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 25,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 14 changed units and units with an error or gap, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 111,
+      "last": 119,
+      "text": "# Groups with operators, in outline\n\nThroughout, series are written downwards, $G = G_0 \\ge G_1 \\ge \\cdots \\ge G_n = 1$, as in [[grp.series.subnormal-subgroup]]. The *length* of a series is $n$ and counts repeated terms; where the number of non-trivial factors is meant, this lesson says so in those words. $D_n$ is the dihedral group of order $2n$, generated by a rotation $r$ of order $n$ and a reflection $s$ with $s r s^{-1} = r^{-1}$. Inside $A_4$, $V_4 = \\lbrace e, a, b, c \\rbrace$ with $a = (1\\,2)(3\\,4)$, $b = (1\\,3)(2\\,4)$, $c = (1\\,4)(2\\,3)$. For $g$ in a group, $c_g$ is conjugation by $g$, the automorphism $x \\mapsto g x g^{-1}$.\n\nThis lesson is an outline. It sets up one language in which composition series, chief series, series of characteristic subgroups, and composition series of modules and vector spaces are all the same thing, and it checks, step by step, that the proofs of lessons 04 and 05 go through in that language. Later lessons use it: [[lesson.grp.series.chief-series]] for chief series, [[lesson.grp.series.chain-conditions]] and [[lesson.grp.series.fitting-lemma]] for chain conditions and endomorphisms.\n\n## Two cases first"
+    },
+    {
+      "first": 146,
+      "last": 147,
+      "text": "## Statements"
+    },
+    {
+      "first": 218,
+      "last": 219,
+      "text": "## Proofs"
+    },
+    {
+      "first": 386,
+      "last": 387,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 464,
+      "last": 465,
+      "text": "## Exercises"
+    },
+    {
+      "first": 866,
+      "last": 956,
+      "text": "## Techniques in this lesson\n\n**[[tech.ask-what-the-proof-used]] and [[tech.carry-over-by-analogy]]: reread a proof, mark what it used, and replace each term by its analogue.** Every result of the Statements section is proved this way: subgroups become $W$-subgroups and isomorphisms become $W$-isomorphisms, and the work is to check, at each step of the old proof, that the subgroups formed are products, intersections, images or preimages of $W$-subgroups. Used in the proof of [[grp.series.operator-isomorphism-theorems]], in both proofs of [[grp.series.operator-jordan-holder]] and in the proof of [[grp.series.operator-normal-subgroup-and-quotient]]. Where else: the Jordan–Hölder theorem for chief series ([[grp.series.chief-jordan-holder]]) and for series of characteristic subgroups ([[grp.series.characteristic-series]]); Fitting's lemma for linear maps ([[grp.series.fitting-decomposition-of-a-linear-map]]).\n\n**[[tech.check-well-definedness]].** The operators on $G/N$ are defined on representatives (part 2 of the isomorphism theorems), and Exercise 11 uses that definition. Where else: [[grp.homs.quotient-universal-property]]; [[grp.series.normal-endomorphism]].\n\n**[[tech.slide-across-the-diamond]].** The perspectivities of the grid and the diamond $G, M, N, M \\cap N$ in Proof B pass between $A/(A \\cap B)$ and $AB/B$. Where else: [[grp.series.two-maximal-normal-subgroups]]; [[grp.series.butterfly-grid]].\n\n**[[tech.take-a-maximal-normal-subgroup]].** Proof B starts from the maximal normal $W$-subgroups $M$ and $N$; Exercise 14 builds a $W$-composition series from the top. Where else: [[grp.series.composition-series-exists]]; [[grp.series.jordan-holder]].\n\n**[[tech.induct-along-a-series]].** Proof B inducts on the length of a $W$-composition series, one top factor at a time. Where else: [[grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups]]; [[grp.series.length-additive]].\n\n**[[tech.restrict-and-project-a-series]].** The proof of [[grp.series.operator-normal-subgroup-and-quotient]] intersects a $W$-composition series with $N$ and multiplies it by $N$. Where else: [[x.grp.series.composition-series.13]]; [[grp.series.series-on-subgroups-and-quotients]].\n\n**[[tech.check-on-generators]].** Exercise 1(b): invariance under the conjugations by the generators $r$, $s$ gives invariance under all of $D_4$. Where else: [[grp.cosets.normal-closure]].\n\n**[[tech.pass-through-a-characteristic-subgroup]].** Exercise 2(d): the subgroups of the cyclic normal subgroup $\\langle r \\rangle$ of $D_6$ are characteristic in it, so normal in $D_6$. Where else: [[grp.homs.characteristic-subgroup]]; [[grp.sylow.counting]].\n\n**[[tech.factor-through-the-quotient]] and [[tech.list-the-possible-kernels]].** Exercise 3 (a $W$-homomorphism that kills $N$ factors through $G/N$; one out of a $W$-simple group is injective or trivial) and Exercise 12 (conjugation on an abelian normal subgroup factors through the quotient). Where else: [[grp.homs.quotient-universal-property]]; [[grp.homs.simple-group]].\n\n**[[tech.lift-from-a-quotient]].** Exercise 4(b): normal subgroups of $G/K$ inside $H/K$ come from normal subgroups of $G$ between $K$ and $H$. Where else: [[grp.homs.correspondence]]; [[grp.series.splicing-series]].\n\n**[[tech.do-linear-algebra-over-fp]].** Exercises 8 and 15: $W$-subgroups of an elementary abelian group under a linear operator are its invariant subspaces. Where else: [[grp.zoo.elementary-abelian]]; [[grp.series.minimal-normal-subgroup]].\n\n**[[tech.stabilise-a-flag]].** Exercise 10: a $W$-composition series of $K^n$ under a matrix is a flag of invariant subspaces, and the matrix is block triangular in an adapted basis. Where else: [[grp.linear.bruhat]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]].** Exercise 12. Where else: [[grp.homs.n-over-c]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.pin-down-a-map-by-generator-images]].** The least witnesses of the false statements, Exercise 6(c), Exercise 9 (with the endomorphisms of $D_4$ found from the images of $r$ and $s$) and Exercise 13. Where else: [[grp.series.false-same-composition-factors-implies-isomorphic]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.drop-a-hypothesis]].** Exercise 7(b) drops \"abelian\". Where else: the false statements of this lesson and of [[grp.series.jordan-holder]].\n\n**[[tech.induct-on-the-order]].** Exercise 14. Where else: [[grp.series.composition-series-exists]].\n\n**[[tech.choose-an-extremal-object]].** Exercise 16(a): a $W$-series of greatest length. Where else: [[grp.series.composition-series-exists]].\n\n**[[tech.count-fixed-points-mod-p]].** Exercise 17. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.centre-nontrivial]].\n\nExercise 5 uses none of these. It reads dimension as composition length and lifts a basis from a quotient.\n\n## Connections\n\n- **What it generalises.** With no operators, every result here is a result of lessons 03 to 05: [[grp.series.composition-iff-unrefinable]], [[grp.series.schreier-refinement]], [[grp.series.jordan-holder]], [[grp.series.length-additive]]. The isomorphism theorems with operators extend [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]] and [[grp.homs.butterfly]], each by one check.\n- **What it unifies, and what uses it.** Taking $G$ acting on itself by conjugation gives chief series, and [[grp.series.chief-jordan-holder]] is a special case of the operator theorem. Taking $\\operatorname{Aut}(G)$ gives series of characteristic subgroups ([[grp.series.characteristic-series]]). Taking the scalars of a field gives vector spaces, and the dimension theorem; taking a ring gives modules. The chain conditions ([[grp.series.chain-conditions]]) and Fitting's lemma ([[grp.series.fitting-lemma]]), with its linear form [[grp.series.fitting-decomposition-of-a-linear-map]], are stated for operator groups so that they cover groups and vector spaces at once.\n- **Representation theory.** A representation of a group $H$ over a field is an abelian group with the group algebra as operators; Maschke's theorem ([[grp.extensions.maschke]]) says when the composition series of such a module split, and Exercise 15 shows one that does not.\n- **Same idea elsewhere.** The dimension theorem reads the size of a basis as a length, and one proof that the rank of a free abelian group is well defined passes to a vector space over $\\mathbb{F}_p$ ([[grp.abelian.rank-well-defined]]). The exchange proof of the dimension theorem exchanges basis vectors one at a time, as [[grp.series.krull-remak-schmidt]] exchanges direct factors.\n- **What it is easily confused with.** $W$-simple is not simple; the $W$-subgroups of a normal subgroup $N$ under conjugation by $G$ are the normal subgroups of $G$ in $N$, not those of $N$; $W$-equivalence is finer than equivalence; and an abelian group with operators can have a composition series of length $1$ and be infinite. Each is a false statement above with a witness.\n\n## Check record\n\n**Script.** `checks/groups_with_operators.py` asserts the concrete claims of the pair (the five subgroups of $V_4$ and its three composition series; the three conjugates by $(1\\,2\\,3)$; only $1$ and $V_4$ admitted); of the examples ($V_4$ under $A_4$ and $S_4$; the $D_4$-subgroups and the unique $D_4$-composition series of $\\lbrace e, r^2, s, r^2 s \\rbrace$ with every element acting as the identity on both factors; the six subgroups of $\\mathbb{Z}/12$; the two submodules of $\\mathbb{F}_2^2$ under all sixteen matrices, which carry any non-zero vector to any other; the normal subgroups and the single chief series of $S_4$ against its three composition series; squaring on $S_3$; the map $\\mu$ on $C_2^3$); of the witnesses to the false statements, with the least witnesses ($C_4$ has a fully invariant subgroup of order $2$; the smaller abelian groups have only trivial subgroups and $C_4$ only fully invariant ones; the two $W$-structures on $C_2$ and on $C_3$; the two $W$-series of $C_2^3$ under $(x, y, z) \\mapsto (x, 0, 0)$ and the action on their top factors); and the answers to Exercises 1, 2 (new after round 1: the permutations of $\\lbrace a, b, c \\rbrace$ induced by $A_4$, three, and by $S_4$, six, with kernel $V_4$ in $S_4$, and the action of $(1\\,2\\,3)$ and of $(1\\,2)$), 6(c), 7(b), 8 (the cycle of $T$, its characteristic polynomial, the absence of $T$-subgroups, and the fully invariant subgroup generated by squares in the other four groups of order $8$, with all endomorphisms enumerated; new after round 2, the seven subspaces of each dimension $1$ and $2$ named in the marking rule), 9 (the $36$ endomorphisms and $8$ automorphisms of $D_4$, the three classes, the separating maps, the six automorphisms of $V_4$, the search through all groups of order at most $8$, and the centre of $C_2 \\times S_3$; new after round 2, the characteristic and fully invariant subgroups of $C_8$, $C_4 \\times C_2$, $Q_8$ and $C_2^3$ and the automorphisms $\\beta$, $\\gamma$, $\\pm i \\mapsto \\pm j \\mapsto \\pm k$ and $T$ used in the check by hand), 12(c), 13 (the witness) and 15. It also asserts the remark on the kernel of an operator, and instances only, which do not earn the mark `script`: the invariant lines of Exercise 10 over $\\mathbb{F}_2$, $\\mathbb{F}_3$ and $\\mathbb{F}_5$, and the conclusion of Exercise 17 for the chief series of $D_4$ and $Q_8$. The false statement about $(\\mathbb{Q}, +)$ and all general proofs are not checked by script.\n\n### Round 1 (attack of the whole lesson)\n\nThe attacker, given only the text, examined every unit and found no false mathematical claim in the statements or the main proofs; it checked that every subgroup the proofs build is a $W$-subgroup (the grid subgroups, the $A_i$, $B_i$ and $A_i G_{i+1}$, $\\ker \\psi$, $MN$, $D$, the butterfly subgroups, and those in Exercises 14, 16 and 17). It recomputed by brute force, and matched, the $36$ endomorphisms and $8$ automorphisms of $D_4$; the $3$ fully invariant, $4$ characteristic and $6$ normal subgroups of $D_4$; that no group of order at most $7$ has a characteristic subgroup that is not fully invariant, and that among those of order $8$ only $D_4$ has one; Exercise 1(c); the $7$-cycle of $T$ and its characteristic polynomial in Exercise 8; the eigenvectors over $\\mathbb{F}_5$ in Exercise 10(c); and the pair. Fourteen objections, all resolved:\n\n1. [[x.grp.series.groups-with-operators.14]], error. Marked `rule`, but the order is not unique: line E needs only C and P, not D, and D does not need E, so P, A, B, C, E, D, F is also correct. **Fixed.** The answer now accepts both orders, says why D and E are independent, and says that F needs both.\n2. [[x.grp.series.groups-with-operators.02]], gap. The answer to (b) said that in $S_4$ the $3$-cycles permute $a, b, c$ cyclically, as in (a); but a transposition such as $(1\\,2)$ fixes $a$ and exchanges $b$ and $c$, which is exactly the difference between (a) and (b). **Fixed.** The answer now separates (a) and (b): $A_4$ induces the three cyclic permutations of $\\lbrace a, b, c \\rbrace$, $S_4$ all six, and each element of $V_4$ acts as the identity; the solution proves this, and the script asserts the counts, the kernel and the two sample actions.\n3. [[x.grp.series.groups-with-operators.16]], gap. Part 1 of [[grp.series.refine-to-composition-series]] is cited both for the bound on series without repeated terms and, in (b), for the refinement of such a series to a composition series; the attacker took the second citation to be wrong. **Answered.** Part 1 of that theorem states both: every subnormal series without repeated terms has length at most $n$ *and* has a refinement that is a composition series. The citation stands. To remove the doubt, (a) now cites \"the bound in part 1\", (b) \"the second clause of part 1\", the note after [[grp.series.operator-jordan-holder]] says which clause part 4 generalises and that Exercise 16(b) uses the other, and the reason in `assumes` names both.\n4. [[grp.series.false-abelian-with-operator-composition-series-is-finite]] (and through it Exercises 6(f) and 16(c)), gap. \"$(\\mathbb{Q}, +)$ has no composition series\" rested on [[grp.series.eg-groups-without-composition-series]], not in `assumes`. **Fixed.** The witness now derives it from [[grp.series.abelian-composition-series]], which is assumed: $\\mathbb{Q}$ is abelian and infinite, and an abelian group with a composition series is finite. The reason in `assumes` says so. Exercises 6(f) and 16(c) cite the false statement and are unchanged.\n5. [[x.grp.series.groups-with-operators.02]], [[x.grp.series.groups-with-operators.09]], [[grp.series.false-every-subgroup-is-admissible]], gap. They use that a cyclic group has exactly one subgroup of each order dividing its order, which was not assumed. **Fixed.** [[grp.foundations.subgroups-of-cyclic]] is added to `assumes` and cited in all three; 9(b) also shows that the set of $x$ with $x^d = e$ has exactly $d$ elements, and the false statement says why the subgroup of order $2$ of $C_4$ is fully invariant.\n6. [[x.grp.series.groups-with-operators.08]], unclear. Marked `rule`, but (a) has many right answers. **Fixed.** The solution now states the rule: accept any group of composition length $3$ with a set $W$ of endomorphisms for which the only normal $W$-subgroups are $1$ and $G$, with a check of that; in (b) the group $C_2 \\times C_2 \\times C_2$ is what is marked.\n7. [[x.grp.series.groups-with-operators.06]], unclear. \"Where else\" said part (b) is why a characteristic subgroup of a normal subgroup is normal, but part (b) concerns $\\operatorname{Inn}(G)$ acting on $G$ itself. **Fixed.** It now gives the reason: for $N \\trianglelefteq G$ each $c_g$ restricts to an automorphism of $N$, enlarging the set of operators shrinks the set of $W$-subgroups (part 5 of [[grp.series.special-cases-of-operators]]), so a characteristic subgroup of $N$ is a $G$-subgroup, that is normal in $G$ (part 2); it names Exercise 2(d) as the place that uses it.\n8. [[x.grp.series.groups-with-operators.10]], gap. \"What else one might find\" claimed that the characteristic polynomial of $A$, a product, gives another proof that the blocks' characteristic polynomials are invariants; a product being invariant does not make its factors invariant without further facts (irreducible blocks have irreducible characteristic polynomials; unique factorisation in $K[X]$). And (b) used, unnamed, that every complex linear map of a non-zero space has an eigenvector. **Fixed.** The claim is dropped; the paragraph now only says that the determinant and the characteristic polynomial of $A$ are the products of those of the blocks. (b) now names the fundamental theorem of algebra as the reason an eigenvector exists.\n9. [[x.grp.series.groups-with-operators.10]], nit. The basis is listed from $V_{k-1}$, so \"the $i$-th diagonal block is the matrix of the map induced on $V_{i-1}/V_i$\" had the order reversed. **Fixed.** The blocks are now listed from the top left as those for $V_{k-1}/V_k$, $V_{k-2}/V_{k-1}$, and so on up to $V_0/V_1$.\n10. [[grp.series.dimension-from-jordan-holder.proof-exchange-lemma]], comparison paragraph, unclear. \"Any independent set can be enlarged to a basis using vectors of a given spanning set\" claimed more than the exchange lemma shows, which is only that the new list spans. **Fixed.** The paragraph now says the lemma completes the independent list to a spanning list of $n$ vectors, and adds the argument that, when the $v$'s form a basis, the completed list is independent too (a dependent spanning list of $n$ vectors would give $n - 1$ spanning vectors, and the lemma would then give $n \\le n - 1$).\n11. [[x.grp.series.groups-with-operators.05]], nit. In (b) the letter $w$ named vectors though it denotes operators throughout, $c$ named both scalars and elements of $C$, and \"a $K$-isomorphism carries a $K$-composition series to one\" lacked a reason. **Fixed.** The vectors are now $b_j$ and the scalars $a_j$; the last step now shows directly that a linear bijection $C \\to V/U$ carries a basis to a basis, and applies the dimension theorem.\n12. [[x.grp.series.groups-with-operators.09]], nit. \"Any bijection of $\\lbrace a, b, c \\rbrace$ extends to an automorphism of $V_4$\" lacked a reason. **Fixed.** The solution now gives it: $V_4$ is described by $a, b, c$ having order $2$ and the product of any two distinct ones being the third, and a bijection of $\\lbrace a, b, c \\rbrace$ fixing $e$ preserves that description.\n13. [[grp.series.special-cases-of-operators]] and [[x.grp.series.groups-with-operators.04]], nit. Part 2 defined chief series by pointing to a later lesson not assumed, and 4(b) used \"chief factor\", defined nowhere here. **Fixed.** Part 2 now defines a chief series and a chief factor itself, and points to [[grp.series.chief-series]] only for further study; 4(b) cites part 2 for \"chief factor\".\n14. Front matter, nit. The reason for [[grp.series.perspective-factors]] in `assumes` said Proof A matches factors through perspective quotients, but the id is never cited and Proof A uses only part 4 of the operator isomorphism theorems; several other entries ([[grp.homs.automorphism-group]], [[grp.products.direct-product]], the `grp.zoo` entries) are never cited. **Fixed** for the first: the entry is removed. **Answered** for the others: they are the notions and named groups the units use without a link ($\\operatorname{Aut}(G)$ as an operator set, the direct products $C_4 \\times C_2$, $C_2 \\times S_3$ and others, and the small groups $A_4$, $S_4$, $D_4$, $D_6$, $Q_8$), and each reason says where; they are kept.\n\nNothing is left disputed. The changed units are listed in the entries above; the comparison paragraph after Proof B of the dimension theorem belongs to the unit [[grp.series.dimension-from-jordan-holder.proof-exchange-lemma]].\n\n### Round 2 (second attack: changed units and units with an error or gap)\n\nThe attacker examined fourteen units: [[grp.series.operator-jordan-holder]], [[grp.series.special-cases-of-operators]], [[grp.series.dimension-from-jordan-holder.proof-exchange-lemma]] with its comparison paragraph, [[grp.series.false-every-subgroup-is-admissible]], [[grp.series.false-abelian-with-operator-composition-series-is-finite]], and Exercises 02, 04, 05, 06, 08, 09, 10, 14 and 16; also the `assumes` list and the round 1 entries about these. It recomputed and matched the $36$ endomorphisms and $8$ automorphisms of $D_4$ with its $3$ fully invariant, $4$ characteristic and $10$ subgroups; that among the groups of order $8$ only $D_4$ has a characteristic subgroup that is not fully invariant ($C_8$ with $8$ endomorphisms; $C_4 \\times C_2$ with $32$ and $4$ characteristic subgroups; $Q_8$ with $28$ and $3$; all fully invariant); the $7$-cycle of $T$ and $X^3 + X + 1$; the eigenvectors over $\\mathbb{F}_5$ and the cases $\\mathbb{F}_2$, $\\mathbb{F}_3$ of Exercise 10; all of Exercise 2, including $D_6$; and that exactly P, A, B, C, D, E, F and P, A, B, C, E, D, F are valid in Exercise 14. It judged round 1 fixes 1, 2, 3, 4, 9, 11, 12 and 13 right and complete, and fixes 5, 6, 7, 10 and 14 right with small residues, taken up below. It found [[grp.series.special-cases-of-operators]], the false statement about $(\\mathbb{Q}, +)$, and Exercises 04, 05, 14 and 16 sound. Eleven objections, all resolved:\n\n1. [[grp.series.dimension-from-jordan-holder.proof-exchange-lemma]], gap. \"Proof B of part 2\" never proves the claim $n = l_K(V)$ of part 2, and its *Uses* says \"nothing from group theory\". **Fixed.** The proof is now titled \"Proof B of the first claim of part 2\". A closing paragraph says that the second claim does not come from the exchange lemma: by part 1 the basis gives a $K$-composition series of length $n$, and $l_K(V)$ is well defined by part 3 of [[grp.series.operator-jordan-holder]], as in Proof A. *Uses* now separates the two claims.\n2. [[x.grp.series.groups-with-operators.08]], unclear. Marked `rule`, but (a) accepted any group with a check of $W$-simplicity, and judging such a check (for instance $A_5^3$ with a cyclic shift) is reading a proof. **Fixed.** (a) now fixes $G = C_2 \\times C_2 \\times C_2$ and asks for one endomorphism $T$ making $G$ $T$-simple; the marking rule accepts any $T$ that maps none of the seven subspaces of dimension $1$ and none of the seven of dimension $2$ into itself, which is checked mechanically. (b) now asks which of the five groups of order $8$ are $W$-simple for some $W$; the group is what is marked, as in a true-false exercise, and the reason is in the solution. The marking stays `rule`, as section 5 of the format requires for an example hunt.\n3. Front matter, the reason for [[grp.series.composition-iff-unrefinable]], error. \"Exercise 16 uses it for ordinary composition series\" is false: Exercise 16 uses part 1 of the operator theorem, [[grp.series.refine-to-composition-series]] and [[grp.series.jordan-holder]]. **Fixed.** The clause is deleted, and the reason for [[grp.series.jordan-holder]] now says that Exercise 16(b) uses it.\n4. [[x.grp.series.groups-with-operators.09]] and the reason for [[grp.classification.order-8]], gap. \"Among the groups of order $8$, $D_4$ is the only one with such a subgroup\" had no reason in the text, and the reason in `assumes` said that 9(b) runs through the five groups of order $8$, which the solution did not do. **Fixed.** The solution now checks the other four by hand: in $C_8$ every subgroup is fully invariant; in $C_4 \\times C_2$ the subgroups $2G$ and $E$ are fully invariant and the automorphisms $\\beta(u, v) = (u, v + u)$ and $\\gamma(u, v) = (u + 2v, v)$ exchange the other proper non-trivial subgroups in pairs; in $Q_8$ the automorphism $\\pm i \\mapsto \\pm j \\mapsto \\pm k \\mapsto \\pm i$ permutes $\\langle i \\rangle$, $\\langle j \\rangle$, $\\langle k \\rangle$, and $\\langle -1 \\rangle$ is the set of squares; in $C_2^3$ the automorphism $T$ of Exercise 8 leaves only $1$ and the whole group. The script asserts each of these. The reasons for [[grp.classification.order-8]] and [[grp.zoo.q8]] now say what 9(b) does with them.\n5. Front matter, the reason for [[grp.classification.order-up-to-7]], and [[grp.series.false-every-subgroup-is-admissible]], nit. The reason said three false statements use the list; only the one on $W$-simple groups cited it, the one on admissible subgroups used the abelian groups of order at most $4$ without citing it, and the one on isomorphic $W$-groups does not need it. **Fixed.** The false statement on admissible subgroups now cites the list, and the reason names the two false statements that use it.\n6. [[grp.series.false-every-subgroup-is-admissible]], nit. \"No smaller abelian group will do\", followed by $C_4$, which is not smaller than $V_4$. **Fixed.** It now reads \"No abelian group of order less than $4$ will do, nor the other group of order $4$, $C_4$\".\n7. Comparison paragraph after [[grp.series.dimension-from-jordan-holder.proof-exchange-lemma]], unclear. \"The lemma, applied to the $n$ independent vectors $v_1, \\dots, v_n$ in their span\" reads as the span of the $v$'s, but they must lie in $S$, the span of the $n - 1$ remaining vectors. **Fixed.** The sentence now says that $v_1, \\dots, v_n$ would be $n$ independent vectors in $S$, the span of those $n - 1$ vectors.\n8. [[grp.series.operator-jordan-holder]], the note after the statement, nit. \"Such a series refines to a composition series\" had no antecedent. **Fixed.** It now reads \"every subnormal series without repeated terms refines to a composition series\".\n9. [[x.grp.series.groups-with-operators.06]], *Where else*, and [[x.grp.series.groups-with-operators.02]], nit. The text said that part (d) of Exercise 2 uses \"a characteristic subgroup of a normal subgroup is normal\", but 2(d) argues directly and only its *Techniques* note mentions characteristic subgroups; and the monotonicity \"enlarging the set of endomorphisms can only shrink the set of $W$-subgroups\" was cited to part 5 of [[grp.series.special-cases-of-operators]], whose statement does not contain it. **Fixed.** The text now says that the *Techniques* note of 2(d) rephrases the fact and that the solution argues directly; the monotonicity is given its one-line reason and cited to the proof, [[grp.series.special-cases-of-operators.proof-unwind-admissibility]], part 5.\n10. [[x.grp.series.groups-with-operators.02]], nit. In (c) and (d) \"trivial action\" meant that every element acts as the identity, while the lesson elsewhere uses \"the trivial endomorphism\" for $x \\mapsto e$; on $C_2$ these differ. **Fixed.** Both places now say \"every element acting as the identity\", and so does the Script paragraph above. The same phrase remains in Exercise 15, which round 2 did not examine; there it is followed by \"and one with $\\tau = -1$\" and the solution says \"as the identity\", so it is left.\n11. [[x.grp.series.groups-with-operators.10]], gap (minor). (a) and (b) spoke of \"such a block triangular form\" without showing that $K^n$ has a $W$-composition series, and \"possible by Exercise 5\" left implicit that a basis of $V_i$ with lifts of a basis of $V_{i-1}/V_i$ is a basis of $V_{i-1}$. **Fixed.** (a) now shows existence: every $W$-series is a $K$-series, so by part 4 of [[grp.series.operator-jordan-holder]] it has at most $n$ non-trivial factors, and one without repeated terms of greatest length is a $W$-composition series by part 1, as in Exercise 16(a). It also gives the half-line from the solution of Exercise 5(b): the lifts span a complement $C$ of $V_i$ in $V_{i-1}$, so together with a basis of $V_i$ they span $V_{i-1}$ and are independent because $V_i \\cap C = 0$.\n\nNothing is left disputed. The units changed in round 2 are [[grp.series.operator-jordan-holder]], [[grp.series.dimension-from-jordan-holder.proof-exchange-lemma]], [[grp.series.false-every-subgroup-is-admissible]] and Exercises 02, 06, 08, 09 and 10, with the front matter."
+    }
+  ],
+  "units": [
+    "grp.series.pair-v4-alone-and-v4-in-a4",
+    "grp.series.operator-group",
+    "grp.series.operator-composition-series",
+    "grp.series.operator-isomorphism-theorems",
+    "grp.series.operator-jordan-holder",
+    "grp.series.operator-normal-subgroup-and-quotient",
+    "grp.series.special-cases-of-operators",
+    "grp.series.dimension-from-jordan-holder",
+    "grp.series.operator-isomorphism-theorems.proof-check-each-map-commutes-with-operators",
+    "grp.series.operator-jordan-holder.proof-repeat-the-butterfly-argument",
+    "grp.series.operator-normal-subgroup-and-quotient.proof-cut-the-series-by-n",
+    "grp.series.operator-jordan-holder.proof-repeat-the-diamond-induction",
+    "grp.series.special-cases-of-operators.proof-unwind-admissibility",
+    "grp.series.dimension-from-jordan-holder.proof-flag-of-spans",
+    "grp.series.dimension-from-jordan-holder.proof-exchange-lemma",
+    "grp.series.eg-v4-under-conjugation",
+    "grp.series.eg-modules",
+    "grp.series.eg-chief-series-of-s4",
+    "grp.series.eg-maps-that-are-not-operators",
+    "grp.series.false-operator-simple-means-simple",
+    "grp.series.false-every-subgroup-is-admissible",
+    "grp.series.false-abelian-with-operator-composition-series-is-finite",
+    "grp.series.false-operator-length-equals-composition-length",
+    "grp.series.false-isomorphic-operator-groups-are-operator-isomorphic",
+    "x.grp.series.groups-with-operators.01",
+    "x.grp.series.groups-with-operators.02",
+    "x.grp.series.groups-with-operators.03",
+    "x.grp.series.groups-with-operators.04",
+    "x.grp.series.groups-with-operators.05",
+    "x.grp.series.groups-with-operators.06",
+    "x.grp.series.groups-with-operators.07",
+    "x.grp.series.groups-with-operators.08",
+    "x.grp.series.groups-with-operators.09",
+    "x.grp.series.groups-with-operators.10",
+    "x.grp.series.groups-with-operators.11",
+    "x.grp.series.groups-with-operators.12",
+    "x.grp.series.groups-with-operators.13",
+    "x.grp.series.groups-with-operators.14",
+    "x.grp.series.groups-with-operators.15",
+    "x.grp.series.groups-with-operators.16",
+    "x.grp.series.groups-with-operators.17"
+  ]
+}

@@ -1,0 +1,29 @@
+id: x.grp.nilpotent.p-groups-nilpotent.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) The three abelian groups: centre of order $8$, upper series of orders $1, 8$, class $1$. $D_4$ and $Q_8$: centre of order $2$, upper series of orders $1, 2, 8$, class $2$. (b) Class $1$: three groups. Class $2$: two groups. No other class occurs.
+
+  (a) An abelian group is its own centre, so $Z_1 = G$ and the class is $1$. In $D_4$ the centre is $\langle r^2 \rangle$ (a rotation $r^j$ commutes with $s$ only for $r^{-j} = r^j$, and no reflection commutes with $r$); in $Q_8$ it is $\lbrace \pm 1 \rbrace$. In both, $G/Z(G)$ has order $4$, so it is abelian ([[grp.pgroups.order-p-squared]]), and $Z_2 = G$.
+
+  (b) By [[grp.pgroups.order-p-cubed]] there are three abelian groups of order $p^3$ and two non-abelian ones. The abelian ones have class $1$. A non-abelian one has class at least $2$ and, by [[grp.nilpotent.class-bound-for-p-groups]] with $n = 3$, at most $2$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 522
+  last: 539
+solves: x.grp.nilpotent.p-groups-nilpotent.01
+techniques: []
+references:
+- grp.nilpotent.class-bound-for-p-groups
+- grp.nilpotent.eg-order-p-cubed
+- grp.nilpotent.eg-order-sixteen-by-class
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+annotations:
+  technique_note:
+  - None from the registry. The answers are read off the definition of the upper series and the class
+    bound.
+  related_uses:
+  - The same reading gives the classes of [[grp.nilpotent.eg-order-p-cubed]] and of [[grp.nilpotent.eg-order-sixteen-by-class]];
+    Exercise 5 pushes it one step further, to central quotients of order $p^3$.

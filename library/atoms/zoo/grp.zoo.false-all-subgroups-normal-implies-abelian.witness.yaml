@@ -1,0 +1,15 @@
+id: grp.zoo.false-all-subgroups-normal-implies-abelian.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $Q_8$: every subgroup is normal by [[grp.zoo.q8-hamiltonian]], and $AB = C \ne -C = BA$.
+
+  *Where the argument fails.* The natural argument says: $\langle x \rangle$ is normal, so $y x y^{-1} \in \langle x \rangle$, so $yxy^{-1} = x$. The last step fails: normality only puts $y x y^{-1}$ somewhere in $\langle x \rangle$, and in $Q_8$ it lands on $x^{-1}$, for example $B A B^{-1} = -A = A^{-1}$. The theorem of Dedekind and Baer says this is the only way it can fail: a non-abelian group with all subgroups normal contains a copy of $Q_8$.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 407
+  last: 415
+refutes: grp.zoo.false-all-subgroups-normal-implies-abelian
+references:
+- grp.zoo.q8-hamiltonian

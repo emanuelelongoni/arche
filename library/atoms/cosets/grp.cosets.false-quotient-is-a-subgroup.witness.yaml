@@ -1,0 +1,17 @@
+id: grp.cosets.false-quotient-is-a-subgroup.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $Q_8/\lbrace 1, -1 \rbrace \cong V_4$ ([[grp.cosets.eg-quotients-by-centre-d4-q8]]), which has three elements of order $2$. But $Q_8$ has only one element of order $2$, namely $-1$, so it has no subgroup isomorphic to $V_4$. No group of order less than $8$ is a witness: checking the groups $C_1, \dots, C_7$, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]) one by one, every quotient is isomorphic to a subgroup. An infinite witness: $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none.
+
+  *Where the argument fails.* The quotient is built from cosets, which are subsets of $G$, not elements, and nothing in the construction picks out a subgroup of $G$. A subgroup $K$ meeting each coset of $N$ in exactly one element (a complement, [[grp.products.complement]]) would be isomorphic to $G/N$, since then $k \mapsto kN$ is a bijection from $K$ onto $G/N$ and $(kN)(k'N) = kk'N$; but a complement may not exist. Nor is a complement needed: in $\mathbb{Z}/4$ with $N = \lbrace 0, 2 \rbrace$ the only subgroup of order $2$ is $N$ itself, so $N$ has no complement, and still $G/N$ has order $2$ and is isomorphic to $N$. The statement asks only for some subgroup isomorphic to $G/N$, and the witness fails for a different reason: $Q_8$ has too few elements of order $2$ to contain any copy of $V_4$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 457
+  last: 465
+refutes: grp.cosets.false-quotient-is-a-subgroup
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.eg-quotients-by-centre-d4-q8
+- grp.products.complement

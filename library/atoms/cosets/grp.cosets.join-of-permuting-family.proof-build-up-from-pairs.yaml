@@ -1,0 +1,50 @@
+id: grp.cosets.join-of-permuting-family.proof-build-up-from-pairs
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on permuting families: build the join up two subgroups at a time.**
+
+  *Idea.* Adjacent factors of a product of subgroups that permute can be swapped. So a product of finitely many of them is a product of two subgroups that permute, and the theorem for two subgroups applies; induct on the number of factors.
+
+  *Statement 1.* Let $i, j \in I$ and let $X$ and $Y$ be subsets of $G$ (possibly $\lbrace e \rbrace$). By the associativity of products of subsets ([[grp.cosets.product-set]]),
+
+  $$X H_i H_j Y = X (H_i H_j) Y = X (H_j H_i) Y = X H_j H_i Y .$$
+
+  So swapping two adjacent factors of $H_{i_1} \cdots H_{i_n}$ does not change the set. Every rearrangement of a finite list can be reached by swapping adjacent entries one pair at a time, so $H_F$ does not depend on the order of the list.
+
+  *Statement 2, by induction on the number $n$ of elements of $F$.* If $n = 1$, $H_F$ is one of the subgroups $H_i$. Let $n \ge 2$, suppose statement 2 holds for sets of $n - 1$ indices, choose $i \in F$ and put $F' = F \setminus \lbrace i \rbrace$. By statement 1, listing $i$ first and then listing it last,
+
+  $$H_i H_{F'} = H_F = H_{F'} H_i .$$
+
+  By the induction hypothesis $H_{F'}$ is a subgroup. So $H_i$ and $H_{F'}$ are two subgroups that permute, and by [[grp.cosets.product-is-subgroup]] their product $H_F$ is a subgroup. It contains each $H_j$ with $j \in F$: take the factor from $H_j$ and the identity from every other factor. Any subgroup containing all these $H_j$ contains every product of their elements, so it contains $H_F$. Hence $H_F$ is the smallest subgroup containing all $H_j$ with $j \in F$, which is their join.
+
+  *Statement 3.* Let $U$ be the union of the sets $H_F$ over all non-empty finite $F \subseteq I$. If $F \subseteq F''$, then $H_F \subseteq H_{F''}$: list the members of $F$ first, as statement 1 allows, and take the identity from each later factor. $U$ is a subgroup: it is not empty, and if $x \in H_F$ and $y \in H_{F'}$, then $x$ and $y$ both lie in $H_{F \cup F'}$, which is a subgroup by statement 2, so $x y^{-1} \in H_{F \cup F'} \subseteq U$; the one-step subgroup test ([[grp.foundations.subgroup]]) applies. $U$ contains every $H_i$, and any subgroup containing every $H_i$ contains every $H_F$ and so contains $U$. So $U$ is the join of the family. Finally, a product $y_1 \cdots y_n$ with $y_k \in H_{i_k}$ and $i_1, \dots, i_n$ distinct is an element of $H_F$ for $F = \lbrace i_1, \dots, i_n \rbrace$, listed in that order; and every element of $H_F$ is such a product. So $U$ is the set of these products. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 290
+  last: 311
+cited_uses:
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.cosets.product-set
+  citation: '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+legacy_target: grp.cosets.join-of-permuting-family
+references:
+- grp.cosets.product-is-subgroup
+- grp.cosets.product-set
+- grp.foundations.join-of-subgroups
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
+  packaging:
+  - Induction on the number of factors.

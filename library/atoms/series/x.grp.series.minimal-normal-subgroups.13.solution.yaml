@@ -1,0 +1,44 @@
+id: x.grp.series.minimal-normal-subgroups.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) In $C_n$ every subgroup is normal and there is exactly one subgroup of each order dividing $n$, with the subgroup of order $d'$ inside the subgroup of order $d$ exactly when $d'$ divides $d$ ([[grp.foundations.subgroups-of-cyclic]]). So the minimal normal subgroups are the subgroups of prime order, one for each prime dividing $n$. There is exactly one when $n$ is a power of a prime.
+
+  (b) *The data.* $D_3$: $\langle r \rangle$, of order $3$. $D_4$: $\langle r^2 \rangle$, of order $2$. $D_5$: $\langle r \rangle$, of order $5$. $D_6$: $\langle r^3 \rangle$ and $\langle r^2 \rangle$, of orders $2$ and $3$. In each case they are the subgroups of prime order of the rotation subgroup.
+
+  *Guess.* For $n \ge 3$ the minimal normal subgroups of $D_n$ are the subgroups of prime order of $\langle r \rangle$, one for each prime dividing $n$; so there is exactly one when $n$ is a power of a prime.
+
+  *Proof.* Every subgroup of $\langle r \rangle$ is normal in $D_n$: it is $\langle r^d \rangle$ for some $d$, and $s r^d s^{-1} = r^{-d}$. By [[grp.zoo.dn-normal-subgroups]], a normal subgroup $K$ of $D_n$ not contained in $\langle r \rangle$ is $D_n$ itself or, for even $n$, one of $\langle r^2, s \rangle$ and $\langle r^2, sr \rangle$. Each of these contains $\langle r^2 \rangle$, which is normal in $D_n$, is not trivial because $n \ge 3$, and is smaller than $K$ because $K$ contains a reflection. So such a $K$ is not minimal normal. Hence the minimal normal subgroups of $D_n$ are the non-trivial subgroups of $\langle r \rangle$ that contain no smaller non-trivial subgroup of $\langle r \rangle$, and by (a) these are the subgroups of prime order.
+
+  (c) $D_1 = \lbrace e, s \rbrace$ has order $2$ and is its own unique minimal normal subgroup; here the minimal normal subgroup is not inside the rotation subgroup, which is trivial. $D_2 = \lbrace e, r, s, rs \rbrace$ is $V_4$, with three minimal normal subgroups, although $2$ is a prime power. So the complete answer is: $D_n$ has exactly one minimal normal subgroup when $n = 1$ or $n$ is a prime power other than $2$. The proof in (b) breaks for $n \le 2$ at "$\langle r^2 \rangle$ is not trivial".
+
+  (d) For $n \ge 3$ the socle of $D_n$ is the socle of $\langle r \rangle$: the subgroup of $\langle r \rangle$ whose order is the product of the different primes dividing $n$. It is cyclic; for $D_6$ it is $\langle r \rangle$ and for $D_{12}$ it is $\langle r^2 \rangle$, of order $6$.
+
+  *What else one might find.* The number of minimal normal subgroups of $D_n$ ($n \ge 3$) and of $C_n$ is the number of different primes dividing $n$. All of them are cyclic of prime order, so of kind (A) with $k = 1$; In $D_2$ the socle has rank $2$, and each of its three minimal normal subgroups has rank $1$. Thus every minimal normal subgroup of a finite dihedral group has prime order. A group with exactly one minimal normal subgroup is sometimes called *monolithic*; Exercises 8 and 9 show what that gives.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 894
+  last: 919
+solves: x.grp.series.minimal-normal-subgroups.13
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]] for $n = 1, 2$, where the
+    pattern breaks.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]] for $n = 1, 2$, where the
+    pattern breaks.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.minimal-normal-order-p
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.false-n-two-follows-the-pattern
+- tech.look-at-the-smallest-case
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]] for $n = 1, 2$, where the pattern
+    breaks.'
+  related_uses:
+  - '[[grp.zoo.dn-normal-subgroups]]; [[grp.zoo.false-n-two-follows-the-pattern]]; [[grp.pgroups.minimal-normal-order-p]],
+    part 3 (a $p$-group with cyclic centre has one minimal normal subgroup).'

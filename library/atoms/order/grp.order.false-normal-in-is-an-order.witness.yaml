@@ -1,0 +1,17 @@
+id: grp.order.false-normal-in-is-an-order.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $D_4 = \langle r, s \rangle$ (as in [[grp.order.eg-intervals]]) let $H = \langle s \rangle = \lbrace e, s \rbrace$ and $K = \lbrace e, r^2, s, r^2 s \rbrace$. A subgroup of index $2$ is normal, so $H \trianglelefteq K$ and $K \trianglelefteq D_4$. But $r s r^{-1} = r^2 s$, using $s r^{-1} = r s$, and $r^2 s \notin H$, so $H$ is not normal in $D_4$. Transitivity fails.
+
+  No group of order less than $8$ has such a pair. In an abelian group every subgroup is normal. The only non-abelian group of order less than $8$ is $S_3$, whose normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$. If $H \trianglelefteq K \trianglelefteq S_3$, then $K$ is one of these three. If $K = S_3$ then $H$ is normal in $S_3$ already; if $K = A_3$ then $H$ is $\lbrace e \rbrace$ or $A_3$, both normal in $S_3$; if $K = \lbrace e \rbrace$ then so is $H$.
+
+  *Where the argument fails.* Transitivity would need: if $g K g^{-1} = K$ and $k H k^{-1} = H$ for every $k \in K$, then $g H g^{-1} = H$ for every $g \in G$. Conjugation by $g$ maps $K$ to itself, but it may move $H$ to another subgroup of $K$, and the hypothesis says nothing about conjugation by elements outside $K$. Here conjugation by $r$ moves $\lbrace e, s \rbrace$ to $\lbrace e, r^2 s \rbrace$, another subgroup of $K$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 467
+  last: 477
+refutes: grp.order.false-normal-in-is-an-order
+references:
+- grp.order.eg-intervals

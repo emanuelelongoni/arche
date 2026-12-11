@@ -1,0 +1,27 @@
+id: x.grp.linear.projective-space.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  Three vectors can be independent in pairs without being independent: $e_1, e_2, e_1 + e_2$. Step (2) is correct, and steps (4) and (5) follow correctly from (3) by [[grp.linear.regular-action-on-bases]]. So the argument proves exactly this: any non-collinear triple can be carried to any non-collinear triple. The conclusion is false ([[grp.linear.false-pgl3-three-transitive]]): a collinear triple cannot be carried to a non-collinear one.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 793
+  last: 815
+solves: x.grp.linear.projective-space.11
+techniques: []
+references:
+- grp.linear.collinear-triples
+- grp.linear.false-pgl3-three-transitive
+- grp.linear.projective-frames
+- grp.linear.regular-action-on-bases
+- x.grp.linear.projective-line.13
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested on the triple $e_1, e_2, e_1 + e_2$.
+  related_uses:
+  - The correct statement, with the collinear case treated separately, is [[grp.linear.collinear-triples]];
+    the same slip between "distinct" and "in general position" is the hypothesis "every $n$ span" in [[grp.linear.projective-frames]];
+    a parallel wrong step on the projective line is [[x.grp.linear.projective-line.13]].

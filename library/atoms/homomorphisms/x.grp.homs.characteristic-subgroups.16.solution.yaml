@@ -1,0 +1,51 @@
+id: x.grp.homs.characteristic-subgroups.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *Cyclic groups.* Exercise 2(b).
+
+  *Non-cyclic finite abelian groups.* Let $G$ be finite abelian and not cyclic. By [[grp.abelian.finite-structure]], $G$ is the internal direct product of cyclic subgroups of prime-power orders. If no two of these orders were powers of the same prime, the orders would be pairwise coprime and $G$ would be cyclic ([[grp.products.crt]]). So two of the factors, $\langle u \rangle$ and $\langle v \rangle$, have orders $p^a$ and $p^b$ for one prime $p$, labelled so that $a \ge b \ge 1$, and $G = \langle u \rangle \times \langle v \rangle \times R$ with $R$ the product of the remaining factors.
+
+  Let $w = u^{p^{a-b}} v$. Since $G$ is abelian, $w^{p^b} = u^{p^a} v^{p^b} = e$. Define $f \colon G \to G$ by
+
+  $$f(u^i v^j x) = u^i w^j x \qquad (x \in R).$$
+
+  It is well defined because each element of $G$ is $u^i v^j x$ with $i$ determined modulo $p^a$, $j$ modulo $p^b$ and $x \in R$ determined, and $w^{p^b} = e$. It is a homomorphism because $G$ is abelian and the formula is additive in $i$, $j$ and multiplicative in $x$. The map $g$ defined the same way with $w' = u^{-p^{a-b}} v$ satisfies $f(g(v)) = f(u)^{-p^{a-b}} f(v) = u^{-p^{a-b}} u^{p^{a-b}} v = v$ and fixes $u$ and $R$, so $fg$ is the identity, and likewise $gf$. So $f$ is an automorphism.
+
+  Now $f(\langle v \rangle) = \langle w \rangle$. If $w$ lay in $\langle v \rangle$, say $w = v^k$, then $u^{p^{a-b}} = v^{k-1}$ would lie in $\langle u \rangle \cap \langle v \rangle = \lbrace e \rbrace$; but $u^{p^{a-b}}$ has order $p^b \ge p$, so it is not $e$. So $w \notin \langle v \rangle$, and $\langle v \rangle$ is not characteristic. This proves the contrapositive of the first statement. $\blacksquare$
+
+
+  *Infinite groups.* It fails. The Prüfer group $\mathbb{Z}(p^\infty)$, the elements of $\mathbb{Q}/\mathbb{Z}$ of $p$-power order, is abelian and not cyclic, and its proper subgroups are finite cyclic, one of each order $p^k$ ([[grp.zoo.pruefer-group-subgroups]]); so each subgroup is the only one of its order and is characteristic. On the other hand $\mathbb{Q}$ has the non-characteristic subgroup $\mathbb{Z}$ ([[grp.homs.false-invariant-means-fixed]]). For non-abelian groups even "every subgroup normal" does not make every subgroup characteristic: in $Q_8$ every subgroup is normal and three of them are permuted ([[grp.homs.eg-dihedral-and-quaternion]]).
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 900
+  last: 927
+solves: x.grp.homs.characteristic-subgroups.16
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.pin-down-a-map-by-generator-images]], [[tech.test-against-infinite-groups]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.pin-down-a-map-by-generator-images]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.pin-down-a-map-by-generator-images]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.abelian.elementary-divisors
+- grp.abelian.finite-structure
+- grp.homs.eg-dihedral-and-quaternion
+- grp.homs.false-invariant-means-fixed
+- grp.pgroups.aut-of-small-p-groups
+- grp.products.crt
+- grp.zoo.pruefer-group-subgroups
+- tech.argue-one-prime-at-a-time
+- tech.pin-down-a-map-by-generator-images
+- tech.test-against-infinite-groups
+annotations:
+  packaging:
+  - 'Contrapositive: a non-cyclic group gets an explicit automorphism that moves a subgroup.'
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.pin-down-a-map-by-generator-images]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The automorphism $v \mapsto u^{p^{a-b}} v$ is the move of Exercise 4 in $C_2 \times C_4$; counting
+    such automorphisms gives the order of $\operatorname{Aut}$ of a finite abelian $p$-group ([[grp.pgroups.aut-of-small-p-groups]]);
+    [[grp.abelian.elementary-divisors]].

@@ -1,0 +1,51 @@
+id: grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of part 2 of the counting theorem: $S$ acting on its own cosets.**
+
+  *Idea.* Let $S$ act on the left cosets of $S$. The cosets it fixes are those inside $N_G(S)$, so $[N_G(S):S] \equiv [G:S] \pmod p$; divide by $[N_G(S):S]$, which is prime to $p$.
+
+  Write $N = N_G(S)$. Let $S$ act on the set $X$ of left cosets of $S$ in $G$ by $s \cdot gS = sgS$. For $g \in G$,
+
+  $$sgS = gS \text{ for all } s \in S \iff g^{-1}sg \in S \text{ for all } s \in S \iff g^{-1}Sg \le S \iff g^{-1}Sg = S \iff g \in N .$$
+
+  The third step holds because $g^{-1}Sg$ and $S$ are finite of the same order; the last because $g^{-1} \in N$ exactly when $g \in N$, as $N$ is a subgroup. So the fixed cosets are the cosets $gS$ with $g \in N$, which are the left cosets of $S$ in $N$: there are $[N : S]$ of them. By [[grp.actions.fixed-point-congruence]],
+
+  $$[N : S] \equiv [G : S] \pmod p .$$
+
+  By part 1 of the theorem and [[grp.cosets.index-multiplicative]], $[G : S] = n_p\,[N : S]$. So $p$ divides $(n_p - 1)\,[N : S]$. By part 3 of the lemma [[grp.sylow.normaliser-p-elements]], $p \nmid [N : S]$; as $p$ is prime, $p$ divides $n_p - 1$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 312
+  last: 331
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
+    (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
+    (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
+    (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
+    (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
+- atom: grp.sylow.normaliser-p-elements
+  citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
+    (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.sylow.counting
+references:
+- grp.actions.coset-action
+- grp.actions.fixed-point-congruence
+- grp.cosets.index-multiplicative
+- grp.sylow.conjugacy
+- grp.sylow.normaliser-p-elements
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
+    (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct.

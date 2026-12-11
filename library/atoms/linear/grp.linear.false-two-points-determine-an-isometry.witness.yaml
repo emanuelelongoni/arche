@@ -1,0 +1,15 @@
+id: grp.linear.false-two-points-determine-an-isometry.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $\mathrm{Ref}(0)$, the reflection in the $x_1$-axis, fixes $0$ and $e_1$ and sends $e_2$ to $-e_2$. Three points on one line do not suffice either: $\mathrm{Ref}(0)$ fixes $0$, $e_1$ and $2e_1$.
+
+  *Where the argument fails.* The proof of [[grp.linear.isometry-determined-by-three-points]] needs three points not on a line (its Step 1): two candidate images $y \ne z$ are told apart only by a point off their perpendicular bisector, and the $x_1$-axis is the perpendicular bisector of $e_2$ and $-e_2$. Within $O_2$, the image of $e_1$ leaves two choices for the image of $e_2$, as in Proof A. The appeal to a basis miscounts: an element of $O_2$ is a linear map, so it is fixed by the images of both basis vectors $e_1$ and $e_2$, and fixing $0$, which every linear map does, adds nothing. Fixing $0$ and $e_1$ settles only one of the two vectors.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 414
+  last: 422
+refutes: grp.linear.false-two-points-determine-an-isometry
+references:
+- grp.linear.isometry-determined-by-three-points

@@ -1,0 +1,49 @@
+id: grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that a non-trivial normal subgroup of a $p$-group meets the centre in more than $e$ ([[grp.pgroups.normal-meets-centre]]).**
+
+  *Idea.* Let the group act on the normal subgroup by conjugation. The fixed points are the elements of $N$ that are central, and the identity is one of them; the congruence then supplies at least $p - 1$ more.
+
+  Let $G$ have order $p^n$ and let $N \trianglelefteq G$ with $N \ne \lbrace e \rbrace$. For $g \in G$ and $x \in N$, $g x g^{-1} \in N$ because $N$ is normal ([[grp.cosets.normal-subgroup]]). So the conjugation action of $G$ on itself ([[grp.actions.conjugation-action]]) restricts to an action on the set $N$. An element $x \in N$ is fixed by it exactly when $g x g^{-1} = x$ for all $g \in G$, that is when $x \in Z(G)$ ([[grp.cosets.centre]]). So the set of fixed points is $N \cap Z(G)$.
+
+  By [[grp.cosets.lagrange]], $|N| = p^k$ with $k \ge 1$ since $N \ne \lbrace e \rbrace$. By [[grp.actions.fixed-point-congruence]], $|N \cap Z(G)| \equiv p^k \equiv 0 \pmod p$. Since $e \in N \cap Z(G)$, the number is at least $1$, so it is at least $p \ge 2$. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 276
+  last: 287
+cited_uses:
+- atom: grp.actions.conjugation-action
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.centre
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.normal-meets-centre
+references:
+- grp.actions.conjugation-action
+- grp.actions.fixed-point-congruence
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.pgroups.centre-nontrivial.proof-class-equation
+- grp.pgroups.normal-meets-centre
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct. With $N = G$ this is the statement that a non-trivial $p$-group has non-trivial centre, which
+    [[grp.pgroups.centre-nontrivial.proof-class-equation]] proved from the class equation by the same
+    count.

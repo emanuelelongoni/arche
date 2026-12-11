@@ -1,0 +1,57 @@
+id: grp.zoo.cn-automorphisms.proof-image-of-a-generator
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms: a homomorphism is fixed by the image of $1$.**
+
+  *Idea.* Every element of $\mathbb{Z}/n$ is a multiple of $1$, so a homomorphism is decided by where it sends $1$; it is bijective exactly when that image is again a generator.
+
+  *Part 1.* For an integer $k$ and $x, y \in \mathbb{Z}/n$, the integers $k\,r_n(x + y)$ and $k(x + y)$ differ by $k$ times a multiple of $n$. So, by Steps 1 and 2 of [[grp.zoo.zn-is-a-group.proof-reduce-from-the-integers]],
+
+  $$\mu_k(x + y) = r_n(k\,r_n(x + y)) = r_n(kx + ky) = \mu_k(x) + \mu_k(y).$$
+
+  So $\mu_k$ is a homomorphism. Let $f$ be any homomorphism and $k = f(1) \in \lbrace 0, \dots, n - 1 \rbrace$. For $x \in \mathbb{Z}/n$, $x$ is the multiple $x \cdot 1$ ([[grp.zoo.zn-is-a-group]], part 3), so $f(x) = x f(1)$, the multiple of $k$ computed in $\mathbb{Z}/n$, which is $r_n(xk) = \mu_k(x)$ by part 2 of that theorem. So $f = \mu_k$. Different $k$ in $\lbrace 0, \dots, n - 1 \rbrace$ give different maps, since $\mu_k(1) = r_n(k \cdot r_n(1)) = r_n(k) = k$ (with $1$ read as $r_n(1)$, by the Conventions; Step 1 of the same proof).
+
+  *Part 2.* The image of $\mu_k$ is the set of multiples of $k$ in $\mathbb{Z}/n$, that is $\langle k \rangle$. A map from a finite set to itself is bijective exactly when it is surjective. So $\mu_k$ is an automorphism exactly when $\langle k \rangle = \mathbb{Z}/n$, which by [[grp.zoo.cn-generators]], part 2, is $\gcd(k, n) = 1$.
+
+  *Part 3.* By parts 1 and 2, $k \mapsto \mu_k$ is a bijection from $U_n$ to $\operatorname{Aut}(\mathbb{Z}/n)$. For $k, l \in U_n$ and $x \in \mathbb{Z}/n$, the integers $k\,r_n(lx)$ and $klx$ differ by a multiple of $n$, so $\mu_k(\mu_l(x)) = r_n(klx) = \mu_{r_n(kl)}(x)$, that is $\mu_k \circ \mu_l = \mu_{k \ast l}$; and $k \ast l$ lies in $U_n$ because $\mu_k \circ \mu_l$ is an automorphism. $\operatorname{Aut}(\mathbb{Z}/n)$ is a group under composition ([[grp.homs.automorphism-group]]), and a bijection that turns $\ast$ into composition carries that group structure back onto $U_n$. So $U_n$ is a group and the bijection is an isomorphism. Its order is $\lvert U_n \rvert = \varphi(n)$.
+
+  *Part 4.* For each $n \le 12$, $U_n$ is listed by testing $\gcd(k, n) = 1$. A group of order $\varphi(n)$ is cyclic exactly when it has an element of that order. For $n = 5, 7, 9, 10, 11$ the stated generator has order $\varphi(n)$: for instance modulo $7$ the powers of $3$ are $3, 2, 6, 4, 5, 1$, and modulo $9$ the powers of $2$ are $2, 4, 8, 7, 5, 1$. For $n = 3, 4, 6$ the group has order $2$ and is $C_2$ by [[grp.zoo.order-two-forced]]. For $n = 8$: $3^2 = 9$, $5^2 = 25$ and $7^2 = 49$ are all $1$ modulo $8$; for $n = 12$: $5^2 = 25$, $7^2 = 49$ and $11^2 = 121$ are all $1$ modulo $12$. In both, a group of order $4$ with every element other than the identity of order $2$ is a Klein four-group ([[grp.zoo.v4]]). The script checks each row. $\blacksquare$
+
+
+  Only one idea is offered for this theorem; a second route, through the action of $\operatorname{Aut}(\mathbb{Z}/n)$ on the set of generators, reaches part 2 with the same step underneath (an automorphism must send $1$ to a generator).
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 379
+  last: 400
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
+    [[grp.zoo.v4]].'
+- atom: grp.zoo.cn-generators
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
+    [[grp.zoo.v4]].'
+- atom: grp.zoo.order-two-forced
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
+    [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
+    [[grp.zoo.v4]].'
+- atom: grp.zoo.zn-is-a-group
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
+    [[grp.zoo.v4]].'
+legacy_target: grp.zoo.cn-automorphisms
+references:
+- grp.homs.automorphism-group
+- grp.zoo.cn-generators
+- grp.zoo.order-two-forced
+- grp.zoo.v4
+- grp.zoo.zn-is-a-group
+- grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+annotations:
+  uses_note:
+  - '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
+    [[grp.zoo.v4]].'
+  packaging:
+  - Direct; part 1 bounds the candidates and part 2 tests them.

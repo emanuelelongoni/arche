@@ -1,0 +1,22 @@
+id: grp.extensions.factor-set
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (factor sets).** Let $E = (G, \iota, \pi)$ be an extension of an abelian group $A$ by $Q$, and make $A$ a $Q$-module by the action of $E$. For a normalised section $s$ of $E$ ([[grp.extensions.section]]) define its *factor set* $f_s \colon Q \times Q \to A$ by
+
+  $$\iota\big(f_s(x, y)\big) = s(x)\, s(y)\, s(xy)^{-1} .$$
+
+  1. $f_s$ is a normalised $2$-cocycle.
+  2. If $s'$ is another normalised section, there is exactly one $c \in C^1(Q, A)$ with $s'(x) = \iota(c(x))\, s(x)$ for all $x$, and $f_{s'} = f_s + dc$. So the class $[E] = [f_s] \in H^2(Q, A)$ does not depend on the section. Conversely, for every $c \in C^1(Q, A)$, the rule $s'(x) = \iota(c(x))\, s(x)$ defines a normalised section.
+  3. Equivalent extensions of $A$ by $Q$ have the same action and the same class.
+  4. Fix a $Q$-module $A$. The rule $E \mapsto [E]$ induces a bijection from the set of equivalence classes of extensions of $A$ by $Q$ whose action is the given one onto $H^2(Q, A)$.
+
+  The hypothesis that $A$ is abelian is what gives an action at all. For a non-abelian kernel, conjugation by $s(x)$ depends on the choice of $s(x)$, and $x \mapsto$ (conjugation by $s(x)$) need not be a homomorphism ([[grp.extensions.false-lifts-give-an-action]]); the theory of this lesson does not apply as stated.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 142
+  last: 153
+references:
+- grp.extensions.false-lifts-give-an-action
+- grp.extensions.section

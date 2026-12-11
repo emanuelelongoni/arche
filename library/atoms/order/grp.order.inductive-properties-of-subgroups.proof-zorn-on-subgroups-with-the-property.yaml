@@ -1,0 +1,36 @@
+id: grp.order.inductive-properties-of-subgroups.proof-zorn-on-subgroups-with-the-property
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof (Zorn's lemma on the subgroups with the property).**
+
+  *Idea.* The subgroups with the property form a family closed under unions of chains, by hypothesis; Zorn's lemma for families gives a maximal one above any given one. For the four examples, each property is a condition on one or two elements at a time, which a union inherits from its members.
+
+  Let $A$ be a subgroup with $\Phi$, and let $\mathcal{F}$ be the set of subgroups of $G$ with $\Phi$, a family of subsets of $G$. It is non-empty ($A \in \mathcal{F}$) and closed under unions of chains (that is the hypothesis). By [[grp.order.zorn-for-set-families]] there is $M \in \mathcal{F}$ with $A \subseteq M$ and no member of $\mathcal{F}$ strictly containing $M$; that is, $M$ is maximal with respect to $\Phi$.
+
+  Now let $\mathcal{C}$ be a chain of subgroups and $U = \bigcup \mathcal{C}$, a subgroup by [[grp.order.union-of-chain-of-subgroups]].
+
+  - (a) If every member is abelian, $U$ is abelian: statement 3 of [[grp.order.union-of-chain-of-subgroups]].
+  - (b) If every element of every member has order a power of $p$, so does every element of $U$: statement 4 there.
+  - (c) If no member contains $x$, then $x \notin U$, since an element of $U$ lies in some member.
+  - (d) If every member $C$ satisfies $C \cap K = \lbrace e \rbrace$, then $U \cap K = \bigcup_{C \in \mathcal{C}} (C \cap K) = \lbrace e \rbrace$, the first equality because an element lies in $U$ exactly when it lies in some member.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 308
+  last: 325
+cited_uses:
+- atom: grp.order.union-of-chain-of-subgroups
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]].'
+legacy_target: grp.order.inductive-properties-of-subgroups
+references:
+- grp.order.union-of-chain-of-subgroups
+- grp.order.zorn-for-set-families
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]].'
+  packaging:
+  - Direct ([[tech.take-a-maximal-object-by-zorn]]).

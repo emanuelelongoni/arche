@@ -1,0 +1,57 @@
+id: x.grp.pgroups.normal-meets-centre.18.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $p^6$. It is attained for every $p$ by the group of upper unitriangular $4 \times 4$ matrices over $\mathbb{F}_p$, with $A$ the matrices whose only non-zero entries off the diagonal are in the last column.
+
+  *The bound.* Let $A$ be the maximal normal abelian subgroup, of order $p^3$. By [[grp.pgroups.maximal-normal-abelian-self-centralising]], $G/A$ is isomorphic to a subgroup of $\mathrm{Aut}(A)$. It is a $p$-group, so its order divides the highest power of $p$ dividing $|\mathrm{Aut}(A)|$. An abelian group of order $p^3$ is isomorphic to one of $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p \times C_p \times C_p$ ([[grp.abelian.finite-structure]]). We find the highest power of $p$ dividing the order of each automorphism group.
+
+  - $|\mathrm{Aut}(C_{p^3})| = p^3 - p^2 = p^2 (p - 1)$, the number of units modulo $p^3$ ([[grp.homs.aut-of-cyclic]]). Its $p$-part is $p^2$.
+  - $C_p^3$ is a vector space of dimension $3$ over $\mathbb{F}_p$, and its automorphisms are the invertible linear maps. Counting ordered bases ([[grp.linear.order-of-gl]]) there are $(p^3 - 1)(p^3 - p)(p^3 - p^2) = p^3 (p^3 - 1)(p^2 - 1)(p - 1)$ of them. None of $p^3 - 1$, $p^2 - 1$, $p - 1$ is divisible by $p$, so the $p$-part is $p^3$.
+  - $C_{p^2} \times C_p$, written additively with generators $u = (1, 0)$ of order $p^2$ and $v = (0, 1)$ of order $p$. An automorphism is determined by the images $u', v'$ of $u$ and $v$. Here $u'$ must have order $p^2$ and $v'$ order $p$, and $v' \notin \langle u' \rangle$, or the image would lie in $\langle u' \rangle$. Conversely, for any such $u', v'$ the rule $(i, j) \mapsto i u' + j v'$ is well defined (as $p^2 u' = 0$ and $p v' = 0$), it is a homomorphism, and its image $\langle u', v' \rangle$ strictly contains $\langle u' \rangle$, so has order $p^3$: it is an automorphism. The elements of order dividing $p$ are the $(i, j)$ with $i$ a multiple of $p$, so there are $p^2$ of them, and $p^3 - p^2$ elements of order $p^2$. Given $u'$, there are $p^2 - 1$ elements of order $p$, of which $p - 1$ lie in $\langle u' \rangle$, leaving $p^2 - p$ choices for $v'$. So $|\mathrm{Aut}(C_{p^2} \times C_p)| = (p^3 - p^2)(p^2 - p) = p^3 (p - 1)^2$, with $p$-part $p^3$.
+
+  In every case $|G/A| \le p^3$, so $|G| \le p^3 \cdot p^3 = p^6$.
+
+  *Attained.* Let $G$ be the group of $4 \times 4$ matrices over $\mathbb{F}_p$ with ones on the diagonal and zeros below it. Write such a matrix in blocks as $(u, v)$, where $u$ is its upper left $3 \times 3$ block, itself upper triangular with ones on the diagonal, and $v \in \mathbb{F}_p^3$ is the column above the last diagonal entry. Multiplying blocks gives
+
+  $$(u, v)(u', v') = (u u',\ u v' + v) .$$
+
+  There are $p^3$ choices for $u$ (its three entries above the diagonal) and $p^3$ for $v$, so $|G| = p^6$ and $G$ is a $p$-group. Let $A = \lbrace (I, v) : v \in \mathbb{F}_p^3 \rbrace$, where $I$ is the identity matrix. By the product rule, $(u, v) \mapsto u$ is a homomorphism with kernel $A$, so $A$ is normal, and $(I, v)(I, v') = (I, v + v')$, so $A$ is abelian of order $p^3$. For $(u, w) \in G$ and $(I, v) \in A$, the product rule gives $(u, w)(I, v) = (u, u v + w)$ and $(I, v)(u, w) = (u, w + v)$, which are equal exactly when $u v = v$. If $(u, w)$ commutes with every element of $A$, then $u v = v$ for every $v$; taking for $v$ the three standard basis vectors shows that each column of $u$ is the corresponding column of $I$, so $u = I$. Hence $C_G(A) = A$, and by the converse in [[grp.pgroups.maximal-normal-abelian-self-centralising]], $A$ is a maximal normal abelian subgroup of $G$. So the order $p^6$ is attained, for every prime $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 826
+  last: 853
+solves: x.grp.pgroups.normal-meets-centre.18
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]], [[tech.do-linear-algebra-over-fp]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-by-successive-choices]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]], [[tech.do-linear-algebra-over-fp]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-by-successive-choices]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]], [[tech.do-linear-algebra-over-fp]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-by-successive-choices]].'
+- atom: tech.take-a-self-centralising-normal-subgroup
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]], [[tech.do-linear-algebra-over-fp]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-by-successive-choices]].'
+references:
+- grp.abelian.finite-structure
+- grp.homs.aut-of-cyclic
+- grp.linear.order-of-gl
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.pgroups.normal-abelian-subgroup-bound
+- tech.count-by-successive-choices
+- tech.do-linear-algebra-over-fp
+- tech.pin-down-a-map-by-generator-images
+- tech.take-a-self-centralising-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-self-centralising-normal-subgroup]], [[tech.do-linear-algebra-over-fp]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-by-successive-choices]].'
+  related_uses:
+  - For $|A| = p^a$ the same method gives $|G| \le p^{a(a+1)/2}$, which is [[grp.pgroups.normal-abelian-subgroup-bound]];
+    the case $a = 2$ is Exercise 12. Counting automorphisms by the images of generators is the method
+    of [[grp.pgroups.aut-of-small-p-groups]].

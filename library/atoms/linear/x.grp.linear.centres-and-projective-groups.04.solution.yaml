@@ -1,0 +1,28 @@
+id: x.grp.linear.centres-and-projective-groups.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $(\lambda_{u+v} - \lambda_u)\, u + (\lambda_{u+v} - \lambda_v)\, v = 0$.
+
+  **Marking.** The equation is marked by a rule. It accepts an equation $\alpha u + \beta v = 0$ with $\alpha = \pm(\lambda_{u+v} - \lambda_u)$ and $\beta = \pm(\lambda_{u+v} - \lambda_v)$, the same sign in both, and the literal result of subtracting, $\lambda_{u+v}(u + v) - \lambda_u u - \lambda_v v = 0$ (or its negative). It does not accept the equation $\lambda_{u+v}(u + v) = \lambda_u u + \lambda_v v$ already given in the text, nor any other form in which the coefficients of $u$ and of $v$ are not collected. The reason why $\lambda_{u+v}$ is defined is free text and is read by a person.
+
+  Linear independence then makes both coefficients zero, which is the last sentence. The number $\lambda_{u+v}$ is defined only for a non-zero vector, and $u + v \ne 0$ because $u + v = 0$ would be a non-trivial linear relation between $u$ and $v$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 464
+  last: 483
+solves: x.grp.linear.centres-and-projective-groups.04
+techniques: []
+references:
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.kernel-on-lines.proof-eigenvectors-with-different-eigenvalues-add-badly
+annotations:
+  technique_note:
+  - None from the registry. The step is the distributive law followed by a comparison of coefficients
+    in a basis.
+  related_uses:
+  - This is the central step of [[grp.linear.kernel-on-lines.proof-eigenvectors-with-different-eigenvalues-add-badly]].
+    The same "sum of two eigenvectors" argument shows that eigenvectors with distinct eigenvalues are
+    linearly independent, and it reappears in [[grp.linear.fixed-points-of-mobius-maps]], where an element
+    of $PGL_2(F)$ other than the identity is shown to fix at most two points of the projective line.

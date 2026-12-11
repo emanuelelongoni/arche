@@ -1,0 +1,56 @@
+id: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the conjugacy theorem: a $p$-subgroup acting on the conjugates of $S$ leaves one in place.**
+
+  *Idea.* Let $\Omega$ be the set of conjugates of $S$. When $S$ acts on $\Omega$ by conjugation it leaves only itself in place, so $|\Omega| \equiv 1 \pmod p$. When another $p$-subgroup $T$ acts on $\Omega$, the number it leaves in place is also $1$ modulo $p$, so it is not $0$; and to be left in place by $T$ is to contain $T$.
+
+  Fix a Sylow $p$-subgroup $S$ and let
+
+  $$\Omega = \lbrace gSg^{-1} : g \in G \rbrace ,$$
+
+  a finite set. By (F2) every member of $\Omega$ is a Sylow $p$-subgroup of $G$.
+
+  *Step 1: any $p$-subgroup acts on $\Omega$.* Let $T$ be a $p$-subgroup of $G$. For $t \in T$ and $R = gSg^{-1} \in \Omega$ put $t \cdot R = tRt^{-1} = (tg)S(tg)^{-1}$, again a member of $\Omega$. This is an action: $eRe^{-1} = R$ and $(tt')R(tt')^{-1} = t\,(t'Rt'^{-1})\,t^{-1}$.
+
+  *Step 2: the fixed points.* A member $R$ of $\Omega$ is fixed by $T$ exactly when $tRt^{-1} = R$ for all $t \in T$, that is, when $T \le N_G(R)$. If $T \le N_G(R)$ then $T \le R$, by part 1 of the lemma [[grp.sylow.normaliser-p-elements]] applied to the Sylow $p$-subgroup $R$. Conversely, if $T \le R$ then $T \le N_G(R)$, because $R \le N_G(R)$. So the set of fixed points is
+
+  $$\operatorname{Fix}_T(\Omega) = \lbrace R \in \Omega : T \le R \rbrace .$$
+
+  *Step 3: counting modulo $p$.* $T$ is a group of order a power of $p$ acting on the finite set $\Omega$, so $|\operatorname{Fix}_T(\Omega)| \equiv |\Omega| \pmod p$ by [[grp.actions.fixed-point-congruence]]. (If $T$ is trivial every point is fixed and the two sides are equal.)
+
+  *Step 4: take $T = S$.* By step 2, $\operatorname{Fix}_S(\Omega) = \lbrace R \in \Omega : S \le R \rbrace$. Each $R \in \Omega$ is a $p$-subgroup and $S$ is contained in no larger $p$-subgroup, so $S \le R$ forces $R = S$; and $S = eSe^{-1}$ is in $\Omega$. So $S$ fixes exactly one point, and by step 3
+
+  $$|\Omega| \equiv 1 \pmod p .$$
+
+  *Step 5: any $p$-subgroup $T$.* By steps 3 and 4, $|\operatorname{Fix}_T(\Omega)| \equiv |\Omega| \equiv 1 \pmod p$. So the number of fixed points is not $0$: there is $R = gSg^{-1} \in \Omega$ with $T \le R$.
+
+  *Step 6: $T$ a Sylow $p$-subgroup.* Now let $T$ be a Sylow $p$-subgroup. By step 5, $T \le gSg^{-1}$ for some $g$, and $gSg^{-1}$ is a $p$-subgroup. Since $T$ is contained in no larger $p$-subgroup, $T = gSg^{-1}$. $\blacksquare$
+
+  Two things have been proved on the way and are used again below: $|\Omega| \equiv 1 \pmod p$ (step 4, which needs no second Sylow subgroup), and every $p$-subgroup of $G$ lies in a conjugate of $S$ (step 5).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 229
+  last: 260
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+- atom: grp.sylow.normaliser-p-elements
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+legacy_target: grp.sylow.conjugacy
+references:
+- grp.actions.fixed-point-congruence
+- grp.sylow.existence
+- grp.sylow.normaliser-p-elements
+annotations:
+  uses_note:
+  - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  packaging:
+  - 'Direct. The same argument is often set out as a contradiction: if a Sylow $p$-subgroup $T$ were not
+    in $\Omega$ it would lie in no member of $\Omega$ (lying in one, it would equal it), so by step 2
+    it would fix nothing and $|\Omega| \equiv 0$, against $|\Omega| \equiv 1$ from the action of $S$.
+    That is the same idea, not a second proof.'

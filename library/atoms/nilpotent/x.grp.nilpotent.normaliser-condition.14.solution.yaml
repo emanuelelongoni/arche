@@ -1,0 +1,34 @@
+id: x.grp.nilpotent.normaliser-condition.14.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Write $n = 2^k$, the order of $r$, and $K_m = \langle s, r^{2^m} \rangle$ for $0 \le m \le k$; its elements are the $r^{2^m t}$ and the $r^{2^m t} s$, so $|K_m| = 2 \cdot 2^{k-m}$. Then $K_0 = D_{2^k}$ and $K_k = H$.
+
+  (a) By $(\ast)$ the conjugates of $s$ are the $r^{\pm 2v} s$ with $v$ an integer, that is, the reflections $r^{2u} s$ with $u$ taken modulo $2^{k-1}$; there are $2^{k-1}$ of them, and each generates a different subgroup of order $2$.
+
+  (b) Let $1 \le m \le k$. The rotations $\langle r^{2^m} \rangle$ are normalised by every element. So $g$ normalises $K_m$ exactly when $s^g$ is a reflection of $K_m$, that is $s^g = r^{2^m t} s$ for some $t$. By $(\ast)$, for $g = r^v$ or $g = r^v s$ this holds exactly when $2^m$ divides $2v$, that is $2^{m-1}$ divides $v$. So $N(K_m) = K_{m-1}$. Starting from $K_k = H$, the $j$-th normaliser is $K_{k-j}$, of order $2^{j+1}$.
+
+  (c) Let $0 \le m < k$. The conjugates of $s$ by elements of $K_m$ are, by $(\ast)$, the $r^{2^{m+1} t} s$; they generate $K_{m+1}$, since they include $s$ and $(r^{-2^{m+1}} s)\, s = r^{-2^{m+1}}$. So the normal closure of $H$ in $K_m$ is $K_{m+1}$, and the normal closure series is $K_0 > K_1 > \cdots > K_k = H$, strictly decreasing for $k$ steps. By [[grp.series.normal-closure-series]], $H$ has defect exactly $k$. $D_{2^k}$ has class $k$ ([[grp.nilpotent.dihedral-nilpotent]]), so for $c \ge 1$ the group $D_{2^c}$ and its subgroup $\langle s \rangle$ attain the bound of [[grp.nilpotent.subgroups-subnormal]]. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 804
+  last: 827
+solves: x.grp.nilpotent.normaliser-condition.14
+techniques:
+- atom: tech.climb-by-normalisers
+  citation: '[[tech.climb-by-normalisers]].'
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.subgroups-subnormal
+- grp.pgroups.subgroups-subnormal
+- grp.series.false-subnormal-defect-at-most-two
+- grp.series.normal-closure-series
+- tech.climb-by-normalisers
+annotations:
+  technique_note:
+  - '[[tech.climb-by-normalisers]].'
+  related_uses:
+  - The defect part is the witness of [[grp.series.false-subnormal-defect-at-most-two]] for every $k$.
+    Climbing by normalisers to reach the whole group is the standard proof that every subgroup of a finite
+    $p$-group is subnormal ([[grp.pgroups.subgroups-subnormal]]).

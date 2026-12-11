@@ -1,0 +1,14 @@
+id: grp.free.false-characteristic-subgroup-without-finite-generation.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $V = \bigoplus_{i \ge 1} C_2$, a vector space over the field with two elements, whose subgroups are its subspaces, and $H = K_1$, the subspace of sequences with first coordinate $0$, of index $2$. The only characteristic subgroups of $V$ are $\lbrace 0 \rbrace$ and $V$. Indeed, let $U$ be a subgroup with $U \ne \lbrace 0 \rbrace$ and $U \ne V$; pick $u \in U$ with $u \ne 0$ and $v \in V$ with $v \notin U$. Both have finite support, so both lie in the span $V_m$ of the first $m$ standard basis vectors for some $m$. In the finite-dimensional space $V_m$ extend $u$ to a basis and $v$ to a basis; the linear map of $V_m$ taking the first basis to the second is invertible and sends $u$ to $v$. Extend it by the identity on the other standard basis vectors. This is an automorphism of $V$ that moves $u \in U$ outside $U$, so $U$ is not characteristic. The subgroup $\lbrace 0 \rbrace$ has infinite index, and $V \not\le H$; so $H$ contains no characteristic subgroup of finite index.
+
+  *Where the argument fails.* The proof intersects all subgroups of index $n$, which an automorphism permutes. Without finite generation there may be infinitely many of them, here one for each non-zero homomorphism $V \to C_2$, and their intersection is $\lbrace 0 \rbrace$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 500
+  last: 508
+refutes: grp.free.false-characteristic-subgroup-without-finite-generation
+references: []

@@ -1,0 +1,36 @@
+id: x.grp.permutations.sign.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) Odd. (b) Odd, and odd. (c) Odd. (d) Even.
+
+  Each rule is a permutation of a set of $m$ residues, and its sign is read from its cycles as for $S_m$ ([[grp.permutations.sign-on-a-finite-set]]).
+
+  (a) $0 \mapsto 1 \mapsto \cdots \mapsto 9 \mapsto 0$ is one cycle of length $10$, which has sign $(-1)^9 = -1$.
+
+  (b) $x \mapsto -x$ fixes $x$ exactly when $2x \equiv 0$, and otherwise swaps $x$ and $-x$. For $m = 11$ only $0$ is fixed and the other ten residues form $5$ transpositions: sign $(-1)^5 = -1$. For $m = 12$ the residues $0$ and $6$ are fixed and the other ten form $5$ transpositions: again $-1$.
+
+  (c) $0$ is fixed, and $1 \mapsto 3 \mapsto 2 \mapsto 6 \mapsto 4 \mapsto 5 \mapsto 1$ (the powers of $3$ modulo $7$) is a cycle of length $6$: sign $(-1)^5 = -1$.
+
+  (d) $0 \mapsto 1 \mapsto 3 \mapsto 7 \mapsto 6 \mapsto 4 \mapsto 0$ (for instance $2 \cdot 7 + 1 = 15 \equiv 6$ and $2 \cdot 4 + 1 = 9 \equiv 0$), a cycle of length $6$; then $2 \mapsto 5 \mapsto 2$, a transposition; and $8 \mapsto 17 \equiv 8$ is fixed. Sign $(-1)^5 (-1)^1 = 1$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 712
+  last: 740
+solves: x.grp.permutations.sign.08
+techniques:
+- atom: tech.work-cycle-by-cycle
+  citation: '[[tech.work-cycle-by-cycle]].'
+references:
+- grp.permutations.eg-cycles-out-shuffle-of-8
+- grp.permutations.order-twice-odd
+- grp.permutations.sign-on-a-finite-set
+- tech.work-cycle-by-cycle
+annotations:
+  technique_note:
+  - '[[tech.work-cycle-by-cycle]].'
+  related_uses:
+  - The sign of the cycles of multiplication modulo a prime is Exercise 21; the sign of translation by
+    an element of a finite group is the heart of [[grp.permutations.order-twice-odd]]; the cycles of doubling
+    modulo $7$ are [[grp.permutations.eg-cycles-out-shuffle-of-8]].

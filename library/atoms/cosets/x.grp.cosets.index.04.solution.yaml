@@ -1,0 +1,30 @@
+id: x.grp.cosets.index.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** A, F, C, E, B, G. Lines D and H do not belong.
+
+  A names the cosets that every later line uses, so it comes first. F starts from an arbitrary $g$ and ends with $gK = g_i h_j K$; C draws the conclusion "so every coset is in the list" from F. E refers to "that list", which C introduced, and ends with $i = i'$; B continues from E, with $i = i'$ already known, to $j = j'$. G concludes from C (every coset is in the list) and from E and B (no repetitions).
+
+  Line D is not used: it relates orders, and the proof must count cosets without using orders. (As an equation of cardinals it is true for every group, as statement 3 of the tower law; cited as Lagrange's theorem it would also need $G$ finite.) Line H assumes that $K$ is normal in $H$, which is not given and not needed.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 420
+  last: 446
+solves: x.grp.cosets.index.04
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: '[[tech.partition-and-compare-sizes]].'
+references:
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- tech.partition-and-compare-sizes
+annotations:
+  technique_note:
+  - '[[tech.partition-and-compare-sizes]].'
+  related_uses:
+  - This is [[grp.cosets.index-multiplicative.proof-refine-the-partition]] with the cosets listed; listing
+    them uses no axiom of choice because there are finitely many. The same cutting of cosets into smaller
+    cosets proves [[grp.cosets.lagrange]] (the case $K = \lbrace e \rbrace$) and appears in [[grp.cosets.product-formula]].

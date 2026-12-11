@@ -1,0 +1,29 @@
+id: grp.pgroups.normalisers-grow.proof-fixed-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that a proper subgroup of a $p$-group is strictly smaller than its normaliser ([[grp.pgroups.normalisers-grow]]).**
+
+  *Idea.* In a $p$-group the index of a proper subgroup is a multiple of $p$, and the normaliser congruence turns that into a multiple of $p$ for $[N_G(H) : H]$.
+
+  Let $G$ have order $p^n$ and let $H$ be a subgroup with $H \ne G$. By [[grp.cosets.lagrange]], $|H| = p^m$ with $m < n$, so $[G : H] = p^{n - m}$ is a multiple of $p$. By [[grp.actions.p-subgroup-normaliser-congruence]], $p$ divides $[N_G(H) : H]$, which is at least $1$; so $[N_G(H) : H] \ge p$ and $N_G(H) \ne H$. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 266
+  last: 275
+cited_uses:
+- atom: grp.actions.p-subgroup-normaliser-congruence
+  citation: '[[grp.actions.p-subgroup-normaliser-congruence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.p-subgroup-normaliser-congruence]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.normalisers-grow
+references:
+- grp.actions.p-subgroup-normaliser-congruence
+- grp.cosets.lagrange
+- grp.pgroups.normalisers-grow
+annotations:
+  uses_note:
+  - '[[grp.actions.p-subgroup-normaliser-congruence]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

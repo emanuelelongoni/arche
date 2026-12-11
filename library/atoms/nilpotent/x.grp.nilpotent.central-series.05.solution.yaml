@@ -1,0 +1,29 @@
+id: x.grp.nilpotent.central-series.05.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** The missing expression is $[x, h]\, [x, g]$.
+
+  The first equality is the rule $[x, gh] = [x, h] [x, g]^h$; multiplying out, both sides equal $x^{-1} h^{-1} g^{-1} x g h$. The second, $[x, h] [x, g]^h = [x, h] [x, g]$, holds because $x \in Z_2(G)$ makes $[x, g]$ central ([[grp.nilpotent.upper-central-series]], element criterion), and conjugating a central element by $h$ leaves it unchanged. The third, $[x, h] [x, g] = [x, g] [x, h]$, holds because $[x, h]$ is central for the same reason.
+
+  Using first that $[x, h]$ is central would instead give $[x, g]^h\, [x, h]$ in the blank, again with three correct equalities; the statement rules that route out by saying which fact is used.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 541
+  last: 560
+solves: x.grp.nilpotent.central-series.05
+techniques:
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]].'
+references:
+- grp.nilpotent.hall-witt
+- grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre
+- grp.nilpotent.upper-central-series
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]].'
+  related_uses:
+  - The same expansion is the core of [[grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre]]
+    and of the Hall–Witt identity ([[grp.nilpotent.hall-witt]]).

@@ -1,0 +1,15 @@
+id: grp.zoo.false-quotient-by-centre-has-trivial-centre.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $D_4 / Z(D_4) \cong V_4$ is abelian, so its centre is the whole quotient, of order $4$ ([[grp.zoo.d4-quotient-by-centre]]).
+
+  *Where the argument fails.* A coset $gZ$ is central in $G/Z$ when $g x g^{-1} x^{-1} \in Z$ for all $x$: $g$ need only commute with everything up to an element of $Z$, not exactly. In $D_4$, $r$ and $s$ commute up to $r^2$: $rsr^{-1}s^{-1} = r^2 \in Z$. Iterating gives the upper central series, and the groups where it reaches the whole group are the nilpotent groups; $D_4$ is one.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 438
+  last: 446
+refutes: grp.zoo.false-quotient-by-centre-has-trivial-centre
+references:
+- grp.zoo.d4-quotient-by-centre

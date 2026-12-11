@@ -1,0 +1,16 @@
+id: grp.order.equivalence-and-partition
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (equivalence relations are partitions).** Let $X$ be a set.
+
+  1. For an equivalence relation $\sim$ on $X$, the set of classes $X/{\sim} = \lbrace [x] : x \in X \rbrace$ is a partition of $X$.
+  2. For a partition $P$ of $X$, the relation $\sim_P$ defined by "$x \sim_P y$ when some block of $P$ contains both $x$ and $y$" is an equivalence relation, and its classes are the blocks of $P$.
+  3. The two rules ${\sim} \mapsto X/{\sim}$ and $P \mapsto {\sim_P}$ are mutually inverse bijections between the set of equivalence relations on $X$ and the set of partitions of $X$.
+  4. For equivalence relations $\sim$ and $\approx$ on $X$: ${\sim} \subseteq {\approx}$ (that is, $x \sim y$ implies $x \approx y$) if and only if $X/{\sim}$ refines $X/{\approx}$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 141
+  last: 148
+references: []

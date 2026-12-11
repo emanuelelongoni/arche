@@ -1,0 +1,30 @@
+id: x.grp.sylow.order-pq.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $a = a^{3 \cdot 26 - 11 \cdot 7} = (a^{26})^3 (a^7)^{-11} = e$. Any integers $u, v$ with $26u + 7v = 1$ serve in the same way, for instance $u = -4$, $v = 15$.
+
+  The step needs $26$ and $7$ to be coprime, so that $1$ is an integer combination of them: $3 \cdot 26 = 78$ and $11 \cdot 7 = 77$. Then $a = a^1$ is a product of powers of $a^{26}$ and $a^7$, both of which are $e$. Said another way, the order of $a$ divides both $26$ and $7$, so it divides their greatest common divisor, which is $1$.
+
+  **Marking.** The blank has more than one correct filling. Accept any correct derivation of $a = e$ from $a^{26} = e$ and $a^7 = e$: either integers $u, v$ with $26u + 7v = 1$ (check the arithmetic) together with $a = (a^{26})^u (a^7)^v$, or the statement that the order of $a$ divides $\gcd(26, 7) = 1$. Reject a filling that does not use both $a^{26} = e$ and $a^7 = e$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 798
+  last: 817
+solves: x.grp.sylow.order-pq.10
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.sylow.false-presentation-with-any-t
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - This is the collapse of [[grp.sylow.false-presentation-with-any-t]]. With $\gcd(m, t^n - 1)$ in place
+    of $\gcd(7, 26)$ the same step is the first half of Exercise 14. Writing $1$ as a combination of two
+    coprime exponents is also how an element of order $mn$, with $m$ and $n$ coprime, is split into commuting
+    parts of orders $m$ and $n$, the converse of [[grp.foundations.commuting-coprime-orders]].

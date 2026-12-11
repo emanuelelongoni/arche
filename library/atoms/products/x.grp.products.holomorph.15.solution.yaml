@@ -1,0 +1,24 @@
+id: x.grp.products.holomorph.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 2: *$g' = \tau(g)$.* Reason: apply both sides of the equation in step 1 to the element $e$. The left side gives $\tau(\lambda(g)(e)) = \tau(g)$. The right side gives $\lambda(g')(\tau(e)) = g'\,\tau(e) = g'$, because $\tau(e) = e$.
+
+  The hypothesis $\tau(e) = e$ is used exactly here. Without it the same evaluation gives $\tau(g) = g'\,\tau(e)$, and step 4 becomes $\tau(gh) = \tau(g)\,\tau(e)^{-1}\,\tau(h)$: if $\tau(e)\ne e$ then $\tau$ is not a homomorphism, but $\lambda(\tau(e))^{-1}\tau$ is, which is how the proof of [[grp.products.holomorph-as-normaliser]] begins.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 1100
+  last: 1121
+solves: x.grp.products.holomorph.15
+techniques: []
+references:
+- grp.permutations.cayley
+- grp.products.holomorph-as-normaliser
+- grp.products.left-and-right-translations
+annotations:
+  technique_note:
+  - None from the registry. The step evaluates an equation between maps at a well-chosen point.
+  related_uses:
+  - Evaluating at $e$ also finds the kernel of $\Psi$ in [[grp.products.left-and-right-translations]]
+    and shows that $\lambda$ is injective in [[grp.permutations.cayley]].

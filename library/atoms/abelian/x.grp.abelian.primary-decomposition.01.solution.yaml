@@ -1,0 +1,29 @@
+id: x.grp.abelian.primary-decomposition.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $|A_2| = 8$ and $A_2 = \langle x^3 \rangle \times \langle y^9 \rangle \cong C_4 \times C_2$. $|A_3| = 27$ and $A_3 = \langle x^4 \rangle \times \langle y^2 \rangle \cong C_3 \times C_9$.
+
+  $|A| = 216 = 2^3 \cdot 3^3$, so $A_2 = A[8]$ and $A_3 = A[27]$ by [[grp.abelian.primary-component]]. An element $x^i y^j$ satisfies $(x^i y^j)^8 = e$ exactly when $x^{8i} = e$ and $y^{8j} = e$, that is, $12 \mid 8i$ and $18 \mid 8j$, that is, $3 \mid i$ and $9 \mid j$. So $A_2$ consists of the $x^i y^j$ with $i \in \lbrace 0, 3, 6, 9 \rbrace$ and $j \in \lbrace 0, 9 \rbrace$: it is $\langle x^3 \rangle \times \langle y^9 \rangle$, with $|x^3| = 4$ and $|y^9| = 2$. Likewise $(x^i y^j)^{27} = e$ exactly when $12 \mid 27 i$ and $18 \mid 27 j$, that is, $4 \mid i$ and $2 \mid j$; so $A_3 = \langle x^4 \rangle \times \langle y^2 \rangle$, with $|x^4| = 3$ and $|y^2| = 9$. In each case the two cyclic subgroups lie in different factors of $A$, so they meet only in $e$ and every element of the set is uniquely a product. Check: $8 \cdot 27 = 216$.
+
+  Although $8$ divides $|A|$, $A$ has no element of order $8$: the largest order in $A_2$ is $4$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 402
+  last: 419
+solves: x.grp.abelian.primary-decomposition.01
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.abelian.finite-structure
+- grp.abelian.primary-component
+annotations:
+  technique_note:
+  - None from the registry. The solution reads $A_2$ and $A_3$ off from part 2 of [[grp.abelian.primary-component]]
+    and solves divisibility conditions on exponents.
+  related_uses:
+  - The same computation for any product of cyclic groups shows that the primary components of a product
+    are the products of the primary components; this is how [[grp.abelian.finite-structure]] reads elementary
+    divisors off a product of cyclic groups. The absence of an element of order $8$ is the kind of fact
+    counted in [[grp.abelian.exponent]].

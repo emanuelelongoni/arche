@@ -1,0 +1,31 @@
+id: grp.pgroups.cyclic-index-p-normal-form
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (a cyclic subgroup of index $p$: data, normal form, existence).** Let $n \ge 2$ and $N = p^{n-1}$.
+
+  1. *Data.* Let $G$ be a group of order $p^n$, let $x \in G$ have order $N$ and let $y \in G$ lie outside $\langle x \rangle$. Then $\langle x \rangle$ is normal in $G$, and there are integers $r$ and $s$, unique modulo $N$, with
+     $$y x y^{-1} = x^r, \qquad y^p = x^s .$$
+     They satisfy
+     $$r^p \equiv 1 \pmod N, \qquad s\,(r - 1) \equiv 0 \pmod N .$$
+     We call $(x, y)$ a *pair of $G$ with data $(r, s)$*, and we call a pair of integers $(r, s)$ *admissible* (for $p$ and $n$) if it satisfies the two congruences.
+  2. *Normal form.* In the situation of part 1, every element of $G$ is $x^a y^b$ for exactly one $a$ with $0 \le a < N$ and one $b$ with $0 \le b < p$. For all integers $a, c$ and all $b, d$ with $0 \le b, d < p$,
+     $$(x^a y^b)(x^c y^d) = x^{a + c r^b}\, y^{b + d}, \qquad \text{where } y^{b+d} = x^s\, y^{b + d - p} \text{ if } b + d \ge p .$$
+  3. *Uniqueness.* If $G_1$ has a pair $(x_1, y_1)$ and $G_2$ has a pair $(x_2, y_2)$ with the same data modulo $N$, then $x_1^a y_1^b \mapsto x_2^a y_2^b$ is an isomorphism $G_1 \to G_2$.
+  4. *Existence.* For every admissible $(r, s)$ there is a group of order $p^n$ that has a pair with data $(r, s)$.
+  5. *Powers.* In the situation of part 1, let $c$ and $b$ be integers with $b \ge 0$, and put $\rho = r^b$. Then for every $j \ge 1$
+     $$(x^c y^b)^j = x^{c\,(1 + \rho + \rho^2 + \cdots + \rho^{j-1})}\; y^{bj} .$$
+     In particular, with $\sigma = 1 + r + \cdots + r^{p-1}$,
+     $$(x^c y)^p = x^{c\sigma + s},$$
+     and $(x, x^c y)$ is a pair of $G$ with data $(r,\ c\sigma + s)$. If $p \nmid j$, then $(x, y^j)$ is a pair of $G$ with data $(r^j,\ js)$.
+  6. *Centre and derived subgroup.* In the situation of part 1: if $r \equiv 1 \pmod N$ then $G$ is abelian. If $r \not\equiv 1 \pmod N$ then $G$ is not abelian,
+     $$Z(G) = \lbrace x^a : a\,(r - 1) \equiv 0 \pmod N \rbrace, \qquad G' = \langle x^{r-1} \rangle, \qquad [y, x] = x^{r-1},$$
+     and $\lvert Z(G) \rvert \cdot \lvert G' \rvert = N$.
+
+  So a group of order $p^n$ with a cyclic subgroup of index $p$ is determined, up to isomorphism, by one admissible pair of numbers; but different admissible pairs can give isomorphic groups, because the pair $(x, y)$ can be chosen in many ways. Part 5 says how the data changes when $y$ is replaced by $x^c y$ or by $y^j$. The classification consists of using these two changes to reach a shortest list.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 187
+  last: 209
+references: []

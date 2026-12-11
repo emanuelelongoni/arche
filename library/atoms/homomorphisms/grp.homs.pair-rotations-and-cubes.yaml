@@ -1,0 +1,35 @@
+id: grp.homs.pair-rotations-and-cubes
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Two subgroups that no automorphism can move.**
+
+  *Case A: the rotations in $D_4$.* The elements of $D_4$ have orders
+
+  $$e: 1, \qquad r, r^3: 4, \qquad r^2: 2, \qquad s, rs, r^2 s, r^3 s: 2 .$$
+
+  So $r$ and $r^3$ are the only elements of order $4$, and $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$ is the only cyclic subgroup of order $4$. Let $f$ be any automorphism of $D_4$. It keeps the order of every element, so $f(r)$ is $r$ or $r^3$, and $f(\langle r \rangle) = \langle f(r) \rangle = \langle r \rangle$. Other subgroups do move. The map $\tau$ with $\tau(r) = r$ and $\tau(s) = rs$ is an automorphism of $D_4$ ([[grp.homs.eg-aut-of-d4]]); it carries $\langle s \rangle = \lbrace e, s \rbrace$ to $\lbrace e, rs \rbrace$, and it carries the normal subgroup $K_1$ to $\lbrace \tau(e), \tau(r^2), \tau(s), \tau(r^2 s) \rbrace = \lbrace e, r^2, rs, r^3 s \rbrace = K_2$.
+
+  *Case B: the cubes in $S_3$.* In $S_3$ the elements whose cube is the identity are $e$, $(1\,2\,3)$ and $(1\,3\,2)$; a transposition $t$ has $t^3 = t \ne e$. So
+
+  $$A_3 = \lbrace x \in S_3 : x^3 = e \rbrace .$$
+
+  Let $f$ be any automorphism of $S_3$. If $x^3 = e$ then $f(x)^3 = f(x^3) = f(e) = e$, so $f(A_3) \subseteq A_3$. The subgroups of order $2$ move: the conjugation $c_{(1\,3)}$ is an automorphism and $(1\,3)(1\,2)(1\,3) = (2\,3)$, so it carries $\langle (1\,2) \rangle$ to $\langle (2\,3) \rangle$.
+
+  **Prompt.** In each case one subgroup is carried to itself by every automorphism and others are not. What do the two descriptions, "the only cyclic subgroup of order $4$" and "the elements whose cube is $e$", have in common that a description of $\langle s \rangle$ or $\langle (1\,2) \rangle$ lacks? And what does Case A say about normal subgroups?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Each subgroup that stays put is described using nothing but the multiplication of the group: "has order $4$", "is cyclic", "has cube $e$". An automorphism is a relabelling of the elements that respects multiplication, so it carries every such description to itself, and with it the subgroup described. To single out $\langle s \rangle$ among the five subgroups of order $2$ of $D_4$, or $\langle (1\,2) \rangle$ among the three of $S_3$, one has to name a particular element; a relabelling can send that element elsewhere.
+
+  Case A also shows that being carried to itself by every conjugation (being normal) is weaker than being carried to itself by every automorphism: $K_1$ is normal in $D_4$, having index $2$, yet $\tau$ moves it. The subgroups fixed by every automorphism are the characteristic subgroups of the next section.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 160
+  last: 185
+references:
+- grp.homs.eg-aut-of-d4

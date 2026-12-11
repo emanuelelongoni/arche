@@ -1,0 +1,36 @@
+id: x.grp.free.cyclic-reduction.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) Conjugate, $g = a^2$. (b) Not conjugate. (c) Conjugate, $g = b^{-1} a b^2$. (d) Not conjugate.
+
+  (a) Both are cyclically reduced and $y = a^2 \cdot b^{-1}$ while $x = b^{-1} \cdot a^2$, so with $p = a^2$ and $q = b^{-1}$, $y = pq$ and $x = qp$. By [[grp.free.conjugacy-in-free-groups]], $g = p = a^2$ works: $a^2 (b^{-1} a^2) a^{-2} = a^2 b^{-1}$.
+
+  (b) Both are cyclically reduced of length $4$. The rotations of $a b a^{-1} b^{-1}$ are $a b a^{-1} b^{-1}$, $b a^{-1} b^{-1} a$, $a^{-1} b^{-1} a b$ and $b^{-1} a b a^{-1}$, and $b a b^{-1} a^{-1}$ is none of them. So they are not conjugate, although $x = y^{-1}$.
+
+  (c) $y = b^{-1} (a b b a)\, b$, with cyclic reduction $abba$. The rotations of $aabb$ include $abba$: with $p = abb$, $q = a$, $abba = pq$ and $aabb = qp$. So $(abb)(a^2 b^2)(abb)^{-1} = abba$, and conjugating further by $b^{-1}$ gives $y$. So $g = b^{-1} a b^2$: $g x g^{-1} = b^{-1} a b^2 \cdot a^2 b^2 \cdot b^{-2} a^{-1} b = b^{-1} a b^2 a b = y$.
+
+  (d) Both are cyclically reduced, of lengths $2$ and $4$; not conjugate. The homomorphisms to $\mathbb{Z}$ that count the exponent sums of $a$ and of $b$ give $0$ and $2$ on both, so they cannot decide this case.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 563
+  last: 586
+solves: x.grp.free.cyclic-reduction.02
+techniques:
+- atom: tech.abelianise
+  citation: None from the registry. Each part cyclically reduces and compares rotations, as [[grp.free.conjugacy-in-free-groups]]
+    prescribes; part (d) notes that [[tech.abelianise]] does not separate the two elements.
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.eg-deciding-conjugacy
+- grp.free.word-problem
+- grp.permutations.conjugacy-is-cycle-type
+- tech.abelianise
+annotations:
+  technique_note:
+  - None from the registry. Each part cyclically reduces and compares rotations, as [[grp.free.conjugacy-in-free-groups]]
+    prescribes; part (d) notes that [[tech.abelianise]] does not separate the two elements.
+  related_uses:
+  - '[[grp.free.eg-deciding-conjugacy]]; the conjugacy problem in general is [[grp.free.word-problem]];
+    conjugacy in symmetric groups is decided by cycle type instead ([[grp.permutations.conjugacy-is-cycle-type]]).'

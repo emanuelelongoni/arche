@@ -1,0 +1,52 @@
+id: x.grp.series.krull-remak-schmidt.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **(a), (b).** The answer is $\binom{p+1}{2} = \tfrac{1}{2} p (p+1)$: that is $3$, $6$ and $15$ for $p = 2, 3, 5$.
+
+  $C_p \times C_p$ has the Remak decomposition into its two coordinate subgroups, so by [[grp.series.krull-remak-schmidt]] every Remak decomposition consists of two subgroups of order $p$. Every element other than $e$ has order $p$ and lies in exactly one subgroup of order $p$, which contains $p - 1$ such elements; so there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$. Two different ones meet only in $e$, so their product has $p^2$ elements and they form a decomposition. So the decompositions are the unordered pairs of different subgroups of order $p$, and there are $\binom{p+1}{2}$ of them.
+
+  **(c)** *Conjecture.* A finite abelian group $G \ne 1$ has exactly one Remak decomposition if and only if it is cyclic.
+
+  *Tests.* $C_{12}$ has one, with factors of orders $4$ and $3$ ([[grp.series.indecomposable-cyclic-groups]], part 2). $C_2 \times C_4$ has four (Exercise 1). $C_4 \times C_4 = \langle x \rangle \times \langle y \rangle$ has at least two, since it is also $\langle xy \rangle \times \langle y \rangle$. The script counts twelve.
+
+  *Proof.* If $G$ is cyclic it has exactly one Remak decomposition, by part 2 of [[grp.series.indecomposable-cyclic-groups]].
+
+  Let $G$ be finite abelian and not cyclic. By part 1 of [[grp.abelian.finite-structure]], $G$ is the internal direct product of cyclic subgroups of prime power orders greater than $1$; these are indecomposable ([[grp.series.indecomposable-cyclic-groups]], part 1), so this is a Remak decomposition. If the orders were powers of pairwise different primes, they would be pairwise coprime and $G$ would be cyclic ([[grp.products.crt]]). So two of the members, $\langle x \rangle$ and $\langle y \rangle$, have orders $p^c \ge p^d$ that are powers of the same prime. Let $R$ be the product of all members other than $\langle x \rangle$; it contains $y$, and $G = \langle x \rangle \times R$.
+
+  We claim that $G = \langle xy \rangle \times R$. First, $\langle xy \rangle R$ contains $xy \cdot y^{-1} = x$ and $R$, so it is $G$. Second, if $(xy)^k \in R$ then $x^k = (xy)^k y^{-k} \in R \cap \langle x \rangle = 1$, so $p^c$ divides $k$, so $p^d$ divides $k$ and $y^k = e$; hence $(xy)^k = e$. So $\langle xy \rangle \cap R = 1$. By Exercise 6, $\langle xy \rangle \cong \langle x \rangle$, which is indecomposable. So replacing $\langle x \rangle$ by $\langle xy \rangle$ gives a Remak decomposition.
+
+  It is a different one. $\langle xy \rangle \ne \langle x \rangle$, since otherwise $y = x^{-1} (xy) \in \langle x \rangle \cap R = 1$. And $\langle xy \rangle$ is not one of the other members, which lie in $R$, since $xy \notin R$ (otherwise $x \in R$). So $G$ has at least two Remak decompositions.
+
+  *What else one might find.* The criterion of Exercise 11 gives (c) at once: there is a non-trivial homomorphism $C_{p^c} \to C_{q^d}$ exactly when $p = q$. For an elementary abelian group $C_p^n$ the same orbit count as in the lesson's examples gives $|GL_n(\mathbb{F}_p)| / \big((p-1)^n\, n!\big)$ decompositions, which is $28$ for $C_2^3$; the script confirms that value.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 987
+  last: 1020
+solves: x.grp.series.krull-remak-schmidt.12
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.tabulate-and-guess]] for the formula and the conjecture. [[tech.recognise-a-product-from-inside]]:
+    the new decomposition $\langle xy \rangle \times R$ is verified by product and intersection.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for the formula and the conjecture. [[tech.recognise-a-product-from-inside]]:
+    the new decomposition $\langle xy \rangle \times R$ is verified by product and intersection.'
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.abelian.false-cyclic-decomposition-unique-as-subgroups
+- grp.abelian.finite-structure
+- grp.products.aut-of-elementary-abelian
+- grp.products.crt
+- grp.series.indecomposable-cyclic-groups
+- grp.series.krull-remak-schmidt
+- tech.recognise-a-product-from-inside
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for the formula and the conjecture. [[tech.recognise-a-product-from-inside]]:
+    the new decomposition $\langle xy \rangle \times R$ is verified by product and intersection.'
+  related_uses:
+  - '[[grp.abelian.false-cyclic-decomposition-unique-as-subgroups]]; [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]],
+    where a complement is likewise far from unique; [[grp.products.aut-of-elementary-abelian]] for the
+    count over $GL_n(\mathbb{F}_p)$.'

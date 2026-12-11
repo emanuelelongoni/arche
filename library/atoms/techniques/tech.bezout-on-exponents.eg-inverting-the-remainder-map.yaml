@@ -1,0 +1,21 @@
+id: tech.bezout-on-exponents.eg-inverting-the-remainder-map
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Inverting the remainder map.** *Serves* [[grp.products.crt]].
+
+  Let $m$ and $n$ be coprime and let $\varphi \colon \mathbb{Z}/mn \to \mathbb{Z}/m \times \mathbb{Z}/n$ send $x$ to $(x \bmod m,\ x \bmod n)$; it is a well-defined homomorphism because $m$ and $n$ divide $mn$. Write $um + vn = 1$. Then $vn = 1 - um$ is $\equiv 1 \pmod m$ and $\equiv 0 \pmod n$, and $um$ is $\equiv 0 \pmod m$ and $\equiv 1 \pmod n$. So
+
+  $$\psi(a, b) = a \cdot vn + b \cdot um \pmod{mn}$$
+
+  satisfies $\varphi(\psi(a, b)) = (a, b)$. The value of $\psi$ does not depend on the representatives $a$ and $b$: changing $a$ by a multiple of $m$ changes $a \cdot vn$ by a multiple of $mn$, and likewise for $b$. And $\psi(\varphi(x)) \equiv x(vn + um) = x \pmod{mn}$. So $\varphi$ is an isomorphism with inverse $\psi$. This is [[grp.products.crt.proof-bezout-idempotents]]; the multiplicative move "raise to both sides" is here "multiply by both sides", because the group is written additively.
+
+  *Numbers.* With $m = 5$, $n = 7$: $1 = 3 \cdot 5 - 2 \cdot 7$, so $vn = -14 \equiv 21$ and $um = 15$, and $\psi(a, b) = 21a + 15b \pmod{35}$. The solution of $x \equiv 2 \pmod 5$, $x \equiv 3 \pmod 7$ is $\psi(2, 3) = 87 \equiv 17 \pmod{35}$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 150
+  last: 160
+references:
+- grp.products.crt
+- grp.products.crt.proof-bezout-idempotents

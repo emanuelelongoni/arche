@@ -1,0 +1,39 @@
+id: x.grp.pgroups.normal-meets-centre.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) By [[grp.pgroups.centre-nontrivial]], $Z(G)$ contains an element $z$ of order $p$ (a suitable power of any non-identity element of $Z(G)$). Put $Z_0 = \langle z \rangle$; it is central, hence normal. The quotient $\bar G = G/Z_0$ has order $p^{n-1} \ge p$, so it is a non-trivial $p$-group, and its centre contains an element $\bar y$ of order $p$ for the same reason. The subgroup $\langle \bar y \rangle$ is central in $\bar G$, hence normal. By [[grp.homs.correspondence]], its preimage $N = \lbrace g \in G : g Z_0 \in \langle \bar y \rangle \rbrace$ is a normal subgroup of $G$ containing $Z_0$, with $N / Z_0 = \langle \bar y \rangle$; so $|N| = p \cdot p = p^2$. A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]).
+
+  (b) Let $A$ be a maximal normal abelian subgroup. By [[grp.pgroups.maximal-normal-abelian-self-centralising]], $G/A$ is isomorphic to a subgroup of $\mathrm{Aut}(A)$. If $|A| = 1$, then $\mathrm{Aut}(A)$ is trivial; if $|A| = p$, then $|\mathrm{Aut}(A)| = p - 1$ ([[grp.homs.aut-of-cyclic]]). In either case $|G/A|$ is a power of $p$ dividing $1$ or $p - 1$, so it is $1$, and $G = A$ has order at most $p$, contradicting $n \ge 2$. So $|A| \ge p^2$. $\blacksquare$
+
+  Note that (b) does not follow from (a) by containment: a maximal normal abelian subgroup need not contain the subgroup built in (a).
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 652
+  last: 672
+solves: x.grp.pgroups.normal-meets-centre.11
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.lift-from-a-quotient]] in (a); [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    (b).'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]] in (a); [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    (b).'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.pgroups.normal-abelian-subgroup-bound
+- grp.pgroups.order-p-squared
+- grp.pgroups.subgroups-of-every-order
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]] in (a); [[tech.act-on-normal-subgroup-by-automorphisms]] in (b).'
+  related_uses:
+  - Repeating the construction of (a) one step at a time gives normal subgroups of every order, [[grp.pgroups.subgroups-of-every-order]].
+    The argument of (b), with the $p$-part of $|\mathrm{Aut}(A)|$ in place of $1$ or $p - 1$, is Exercises
+    12 and 18 and in general [[grp.pgroups.normal-abelian-subgroup-bound]].

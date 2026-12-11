@@ -1,0 +1,49 @@
+id: grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the binomial congruence: count the subsets in a cyclic group.**
+
+  *Idea.* $\binom{p^n m}{p^k}$ is the number of subsets of size $p^k$ of any group of order $p^n m$. Choose the group whose subgroups are known, a cyclic one, let it translate the subsets, and add up the orbits.
+
+  Let $N = p^n m$ and let $C$ be a cyclic group of order $N$ (for instance the integers modulo $N$, written multiplicatively). Let $\Omega_k$ be the set of subsets of $C$ of size $p^k$, so $|\Omega_k| = \binom{N}{p^k}$, and let $C$ act on $\Omega_k$ by translation.
+
+  *Every orbit has size $p^{n-j} m$ with $j \le k$.* Let $S \in \Omega_k$ with stabiliser $C_S$. By part 2 of [[grp.sylow.stabiliser-of-a-subset]], $|C_S|$ divides $p^k$, so $|C_S| = p^j$ with $j \le k$. By [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $S$ has $N / p^j = p^{n-j} m$ elements.
+
+  *The orbits with $j = k$.* A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]); let $Z_k$ be the subgroup of $C$ of order $p^k$. If $|C_S| = p^k = |S|$, then by part 3 of the lemma $S$ is a right coset of the subgroup $C_S$, which has order $p^k$, so $C_S = Z_k$ and $S$ is a coset of $Z_k$. Conversely every coset of $Z_k$ is a right coset of a subgroup of order $p^k$, so by part 3 its stabiliser is $Z_k$, of order $p^k$. So the members of $\Omega_k$ with $j = k$ are exactly the cosets of $Z_k$. By part 3 again they form a single orbit, the set of left cosets of $Z_k$, which has $[C : Z_k] = p^{n-k} m$ elements.
+
+  *The sum.* The orbits partition $\Omega_k$ ([[grp.actions.orbits-partition]]). One orbit has $p^{n-k} m$ elements. Every other orbit has $p^{n-j} m$ elements with $j \le k - 1$, a multiple of $p^{n-k+1}$. So
+
+  $$\binom{N}{p^k} = |\Omega_k| \equiv p^{n-k} m \pmod{p^{n-k+1}} .$$
+
+  For $k = n$ this reads $\binom{p^n m}{p^n} \equiv m \pmod p$. If $p \nmid m$, then $p^{n-k} m$ is divisible by $p^{n-k}$ and not by $p^{n-k+1}$, and so is $\binom{N}{p^k}$, which differs from it by a multiple of $p^{n-k+1}$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 202
+  last: 221
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.stabiliser-of-a-subset
+  citation: '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.sylow.binomial-congruence
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.stabiliser-of-a-subset
+annotations:
+  uses_note:
+  - '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - 'Direct: one set counted twice, once by the binomial coefficient and once orbit by orbit.'

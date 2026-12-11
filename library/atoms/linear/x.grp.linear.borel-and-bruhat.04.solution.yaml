@@ -1,0 +1,42 @@
+id: x.grp.linear.borel-and-bruhat.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** By statement 3 of [[grp.linear.bruhat-cell-size]], as an identity of polynomials,
+
+  $$\sum_{w \in S_4} x^{\ell(w)} = (1 + x)(1 + x + x^2)(1 + x + x^2 + x^3).$$
+
+  $(1 + x)(1 + x + x^2) = 1 + 2x + 2x^2 + x^3$, and multiplying by $1 + x + x^2 + x^3$ adds up each run of four consecutive coefficients of $1, 2, 2, 1$: the result is $1 + 3x + 5x^2 + 6x^3 + 5x^4 + 3x^5 + x^6$. So the numbers of permutations of lengths $0, \dots, 6$ are $1, 3, 5, 6, 5, 3, 1$ (total $24$).
+
+  **(b)** $|B| = 2^6 = 64$, and $|C(w)| = 64 \cdot 2^{\ell(w)}$:
+
+  | length | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+  |---|---|---|---|---|---|---|---|
+  | size of each cell | $64$ | $128$ | $256$ | $512$ | $1024$ | $2048$ | $4096$ |
+  | number of cells | $1$ | $3$ | $5$ | $6$ | $5$ | $3$ | $1$ |
+
+  The total is $64\,(1 + 3 \cdot 2 + 5 \cdot 4 + 6 \cdot 8 + 5 \cdot 16 + 3 \cdot 32 + 64) = 64 \cdot 315 = 20160 = |GL_4(\mathbb{F}_2)|$, and $315 = 3 \cdot 7 \cdot 15$ is the number of complete flags of $\mathbb{F}_2^4$.
+
+  **(c)** For $GL_4(\mathbb{F}_2)$: $4096/20160 = 64/315$, about a fifth. In general the fraction is $q^{N_0}|B|/|G| = q^{N_0}/\prod_{i=1}^n [i]_q$. For $n = 2$ it is $q/(q + 1)$. Since $N_0 = 0 + 1 + \dots + (n-1)$,
+
+  $$\frac{q^{N_0}}{\prod_{i=1}^n [i]_q} = \prod_{i=1}^{n} \frac{q^{i-1}}{1 + q + \dots + q^{i-1}},$$
+
+  and each factor tends to $1$ as $q \to \infty$. So for fixed $n$ and large $q$ almost every invertible matrix lies in the big cell; for small $q$ this is far from true.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 881
+  last: 917
+solves: x.grp.linear.borel-and-bruhat.04
+techniques: []
+references:
+- grp.linear.bruhat-cell-size
+- grp.linear.eg-the-big-cell
+- grp.linear.flag-action
+annotations:
+  technique_note:
+  - None from the registry. The answers are read off from the polynomial identity and the sizes of the
+    cells.
+  related_uses:
+  - The identity is proved without matrices in Exercise 9; [[grp.linear.eg-the-big-cell]]; the count of
+    flags in [[grp.linear.flag-action]].

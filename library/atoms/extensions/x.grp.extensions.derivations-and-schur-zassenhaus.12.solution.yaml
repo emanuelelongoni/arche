@@ -1,0 +1,32 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By item 3 of [[grp.extensions.central-extension]], the inclusion of $Z = Z(G)$ and the quotient map make $G$ a central extension of $Z$ by $G/Z$. Their orders are coprime, so by [[grp.extensions.central-coprime-is-direct]] $Z$ has a normal complement $K$, and $G$ is the internal direct product of $Z$ and $K$, with $K \cong G/Z$ (the quotient map restricted to $K$ is an isomorphism, [[grp.extensions.split-iff-complement]]). So $G \cong Z \times G/Z$.
+
+  The centre of a direct product is the product of the centres ([[grp.products.centre-of-product]]), so $Z(G) = Z(Z) \times Z(K) = Z \times Z(K)$ inside $Z \times K$. But $Z(G) = Z = Z \times \lbrace e \rbrace$. Comparing, $Z(K) = \lbrace e \rbrace$, and so $G/Z \cong K$ has trivial centre. $\blacksquare$
+
+  *Example.* $G = S_3 \times C_5$. Its centre is $\lbrace e \rbrace \times C_5$, since $S_3$ has trivial centre, of order $5$ and index $6$.
+
+  The coprimality cannot be dropped: in $D_4$ the centre has order $2$ and index $4$, and $D_4 / Z(D_4) \cong V_4$ has non-trivial centre.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 731
+  last: 750
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.12
+techniques: []
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.central-coprime-is-direct
+- grp.extensions.central-extension
+- grp.extensions.eg-groups-over-their-centres
+- grp.extensions.split-iff-complement
+- grp.products.centre-of-product
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.extensions.central-coprime-is-direct]] and computes
+    a centre factor by factor.
+  related_uses:
+  - '[[grp.extensions.eg-groups-over-their-centres]] lists groups as central extensions of their centres;
+    [[grp.cosets.quotient-by-centre-cyclic]] is another restriction on $G/Z(G)$.'

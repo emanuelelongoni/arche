@@ -1,0 +1,17 @@
+id: grp.foundations.false-commuting-powers-give-commuting.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The cheapest: $m = 0$, since $a^0 = e$ commutes with every $b$, together with any pair that does not commute, such as $a = (1\,2)$ and $b = (1\,3)$ in $S_3$. With $m = 2$, where the power is not $e$: the symmetries of a square ([[grp.zoo.d4]]), as permutations of its corners $1, 2, 3, 4$ taken in order round the square: $r = (1\,2\,3\,4)$ and $s = (2\,4)$. Then $r^2 = (1\,3)(2\,4)$ commutes with $s$: $r^2$ and $e$ are the only elements commuting with all eight symmetries. But $rs = (1\,2)(3\,4)$ and $sr = (1\,4)(2\,3)$, so $r$ does not commute with $s$. Exercise 15 gives a pair in which neither $a^2$ nor $b^2$ is $e$, $a^2$ commutes with $b^2$, and $a$ does not commute with $b$.
+
+  *Where the argument fails.* Proof B of the theorem shows that whatever commutes with $a$ passes the property on to everything built from it by products and inverses. Going back from $a^m$ to $a$ would need $a$ to be built from $a^m$, which happens when $a$ is a power of $a^m$. For instance, if $a$ has finite order $k$ and $m$ is coprime to $k$, Bézout's identity gives integers $u, v$ with $um + vk = 1$, and then $a = a^{um + vk} = (a^m)^u (a^k)^v = (a^m)^u$, by the laws of exponents and, in the last step, $a^k = e$ ([[grp.foundations.order-of-element]]); the next lesson treats the powers of a power in full ([[grp.foundations.powers-of-a-power]]). In the witnesses this fails: the only power of $a^0 = e$ is $e$, and $r$ is not a power of $r^2$, whose powers are $e$ and $r^2$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 411
+  last: 419
+refutes: grp.foundations.false-commuting-powers-give-commuting
+references:
+- grp.foundations.order-of-element
+- grp.foundations.powers-of-a-power
+- grp.zoo.d4

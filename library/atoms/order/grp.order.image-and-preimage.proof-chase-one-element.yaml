@@ -1,0 +1,33 @@
+id: grp.order.image-and-preimage.proof-chase-one-element
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on images and preimages: chase one element.**
+
+  *Idea.* $x \in f^{-1}(B)$ says exactly $f(x) \in B$, so a Boolean statement about subsets of $Y$, evaluated at $f(x)$, becomes the same statement about their preimages, evaluated at $x$. For images there is an existential quantifier, "$y = f(a)$ for some $a$", which commutes with "or" and not with "and".
+
+  *Statement 1.* For $x \in X$:
+
+  $$x \in f^{-1}\Bigl(\bigcup_i B_i\Bigr) \iff f(x) \in \bigcup_i B_i \iff f(x) \in B_i \text{ for some } i \iff x \in f^{-1}(B_i) \text{ for some } i \iff x \in \bigcup_i f^{-1}(B_i) .$$
+
+  Replacing "for some $i$" by "for every $i$" throughout gives the law for intersections. For complements: $x \in f^{-1}(Y \setminus B)$ iff $f(x) \notin B$ iff $x \notin f^{-1}(B)$ iff $x \in X \setminus f^{-1}(B)$. Each step is the definition of preimage, union, intersection or complement.
+
+  *Statement 2.* $y \in f(\bigcup_i A_i)$ iff $y = f(a)$ for some $a$ that lies in some $A_i$, iff for some $i$ there is $a \in A_i$ with $y = f(a)$, iff $y \in \bigcup_i f(A_i)$; two existential quantifiers can be exchanged. For intersections: if $y = f(a)$ with $a$ in every $A_i$, then $y \in f(A_i)$ for every $i$. The converse would need one $a$ that works for every $i$, and the hypothesis $y \in f(A_i)$ gives an $a_i$ for each $i$ separately: the existential quantifier does not commute with "for every".
+
+  *Statement 3.* Suppose $f$ is injective and $y \in f(A) \cap f(A')$, say $y = f(a) = f(a')$ with $a \in A$, $a' \in A'$. Injectivity gives $a = a'$, which lies in $A \cap A'$, so $y \in f(A \cap A')$; with statement 2 this gives equality. Conversely suppose $f$ is not injective, say $f(x) = f(x')$ with $x \ne x'$. With $A = \lbrace x \rbrace$ and $A' = \lbrace x' \rbrace$, the set $f(A \cap A') = f(\varnothing)$ is empty and $f(A) \cap f(A')$ contains $f(x)$. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 255
+  last: 272
+cited_uses:
+- atom: grp.order.binary-relation
+  citation: '[[grp.order.binary-relation]] only for the notion of map.'
+legacy_target: grp.order.image-and-preimage
+references:
+- grp.order.binary-relation
+annotations:
+  uses_note:
+  - '[[grp.order.binary-relation]] only for the notion of map.'
+  packaging:
+  - 'Direct: chains of equivalences, and a witness for the converse in statement 3.'

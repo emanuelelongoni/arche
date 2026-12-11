@@ -1,0 +1,18 @@
+id: grp.permutations.order-from-cycle-type
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the order is the lcm of the cycle lengths).** Let $\sigma \in S_n$ be a product of disjoint cycles of lengths $k_1, \dots, k_r$ (fixed points may be included as cycles of length $1$ or left out; it makes no difference). For an integer $m$, $\sigma^m = e$ exactly when every $k_i$ divides $m$. Consequently
+
+  $$|\sigma| = \operatorname{lcm}(k_1, \dots, k_r),$$
+
+  with the convention that the lcm of no numbers is $1$, the order of the identity.
+
+  The hypothesis that the cycles are disjoint is needed: [[grp.permutations.false-lcm-for-overlapping-cycles]].
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 104
+  last: 112
+references:
+- grp.permutations.false-lcm-for-overlapping-cycles

@@ -1,0 +1,30 @@
+id: x.grp.extensions.factor-sets.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (2) $\quad = \iota(c(x))\, \iota(x \cdot c(y))\, s(x)\, s(y)\, s(xy)^{-1}\, \iota(c(xy))^{-1}$, because $s(x)\, \iota(c(y)) = \iota(x \cdot c(y))\, s(x)$.
+
+  The reason: $s(x)$ is a lift of $x$, and by the definition of the action of an extension with abelian kernel ([[grp.extensions.outer-action]], item 4), conjugation by any lift of $x$ sends $\iota(a)$ to $\iota(x \cdot a)$. So $s(x)\, \iota(c(y))\, s(x)^{-1} = \iota(x \cdot c(y))$; multiply on the right by $s(x)$. Step (3) then replaces $s(x) s(y) s(xy)^{-1}$ by $\iota(f_s(x, y))$ and $\iota(c(xy))^{-1}$ by $\iota(-c(xy))$; step (4) collects the four elements of $\iota(A)$, which commute because $A$ is abelian.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 559
+  last: 579
+solves: x.grp.extensions.factor-sets.07
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: the step is the core of how the failure
+    changes with the section.'
+references:
+- grp.extensions.complements-and-h1
+- grp.extensions.h2-of-cyclic
+- grp.extensions.outer-action
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]]: the step is the core of how the failure changes
+    with the section.'
+  related_uses:
+  - The same move, passing a kernel element across a lift and picking up the action, gives the formula
+    $(\iota(b) u)^n = \iota(N(b)) u^n$ in [[grp.extensions.h2-of-cyclic]] and the rule that changing a
+    homomorphic section by $c$ needs $c$ to be a derivation ([[grp.extensions.complements-and-h1]]).

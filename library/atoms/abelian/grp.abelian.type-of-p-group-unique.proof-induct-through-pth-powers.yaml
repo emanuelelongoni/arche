@@ -1,0 +1,56 @@
+id: grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of uniqueness for $p$-groups: take $p$-th powers and induct.**
+
+  *Idea.* The kernel $P[p]$ of the $p$-th power map counts the factors, and the map carries $P[p^k]$ onto the corresponding subgroup of the smaller group $P^p$, whose factors are those of $P$ shortened by one step. So the formula for $P$ at level $k$ is the formula for $P^p$ at level $k - 1$, and an induction on $|P|$ does the rest.
+
+  We prove the formula of the statement, for every finite abelian $p$-group $P$, every decomposition of $P$ into non-trivial cyclic subgroups $Z_1, \dots, Z_m$ with $|Z_i| = p^{e_i}$, and every $k \ge 1$, by strong induction on $|P|$ ([[tech.induct-on-the-order]]).
+
+  If $|P| = 1$, then $m = 0$, because a product of integers greater than $1$ equals $1$ only when it is empty; and $P[p^k] = P[p^{k-1}] = P$, so both sides of the formula are $0$. Let $|P| > 1$, and suppose the formula holds for every decomposition of every abelian $p$-group of smaller order into non-trivial cyclic subgroups.
+
+  *Level $1$: the number of factors.* By [[grp.abelian.size-of-killed-subgroup]] with $n = p$, $|P[p]| = \prod_i \gcd(p, p^{e_i}) = p^m$, and $P[1] = \lbrace e \rbrace$. So $\log_p (|P[p]| / |P[1]|) = m = \#\lbrace i : e_i \ge 1 \rbrace$, and $m \ge 1$ because $|P| > 1$.
+
+  *The $p$-th powers.* By the same theorem, $P^p$ is the internal direct product of the subgroups $Z_i^p$. If $Z_i = \langle z_i \rangle$, then $Z_i^p = \langle z_i^p \rangle$, since $(z_i^a)^p = (z_i^p)^a$, and $z_i^p$ has order $p^{e_i} / \gcd(p, p^{e_i}) = p^{e_i - 1}$ by [[grp.foundations.order-of-power]]. So $Z_i^p$ is trivial exactly when $e_i = 1$. Leaving out the trivial factors does not change an internal direct product, so $P^p$ is the internal direct product of non-trivial cyclic subgroups of orders $p^{e_i - 1}$, one for each $i$ with $e_i \ge 2$. By [[grp.abelian.power-and-torsion-subgroups]], $|P^p| = |P| / |P[p]| = |P| / p^m < |P|$.
+
+  *One level down.* Let $j \ge 1$. The map $x \mapsto x^p$ is a homomorphism of $P$, since $P$ is abelian. It sends $P[p^j]$ into $P^p[p^{j-1}]$, the set of elements of $P^p$ whose $p^{j-1}$-th power is $e$, because $(x^p)^{p^{j-1}} = x^{p^j}$. It is onto: if $y = g^p$ lies in $P^p[p^{j-1}]$, then $g^{p^j} = y^{p^{j-1}} = e$, so $g \in P[p^j]$. Its kernel on $P[p^j]$ is $P[p]$. By [[grp.homs.first-isomorphism]],
+
+  $$|P^p[p^{j-1}]| = \frac{|P[p^j]|}{|P[p]|} \qquad \text{for every } j \ge 1 .$$
+
+  *Level $k \ge 2$.* Apply the induction hypothesis to $P^p$, with the decomposition just found, at level $k - 1 \ge 1$. The number of its factors of order at least $p^{k-1}$ is the number of $i$ with $e_i - 1 \ge k - 1$, that is with $e_i \ge k$. So, using the display with $j = k$ and $j = k - 1$,
+
+  $$\#\lbrace i : e_i \ge k \rbrace = \log_p \frac{|P^p[p^{k-1}]|}{|P^p[p^{k-2}]|} = \log_p \frac{|P[p^k]| / |P[p]|}{|P[p^{k-1}]| / |P[p]|} = \log_p \frac{|P[p^k]|}{|P[p^{k-1}]|} .$$
+
+  This proves the formula. *Consequently.* The right side is defined from $P$ alone, so a second decomposition into non-trivial cyclic subgroups $W_1, \dots, W_l$ with $|W_j| = p^{f_j}$ has $\#\lbrace j : f_j \ge k \rbrace = \#\lbrace i : e_i \ge k \rbrace$ for every $k \ge 1$. The number of $i$ with $e_i = k$ exactly is $\#\lbrace i : e_i \ge k \rbrace - \#\lbrace i : e_i \ge k + 1 \rbrace$, and likewise for the $f_j$, so the two lists of orders agree up to order; and $k = 1$ gives $m = l = \log_p |P[p]|$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 221
+  last: 250
+cited_uses:
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
+    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
+    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
+    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
+    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.abelian.type-of-p-group-unique
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.size-of-killed-subgroup
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- tech.induct-on-the-order
+annotations:
+  uses_note:
+  - '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
+    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Strong induction on $|P|$, through $P^p$.

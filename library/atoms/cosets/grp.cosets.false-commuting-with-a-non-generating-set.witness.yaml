@@ -1,0 +1,15 @@
+id: grp.cosets.false-commuting-with-a-non-generating-set.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = D_4$ and $S = \lbrace s, r^2 \rbrace$. The element $s$ commutes with $s$ and with $r^2$ (the pair), but it is not central, since $rs \ne sr$. Here $\langle S \rangle = V_1$ has order $4$.
+
+  *Where the argument fails.* Both proofs of [[grp.cosets.centre-from-generators]] show that an element commuting with $S$ commutes with $\langle S \rangle$, and nothing more. Part 1 of that proposition is still true: $Z(G) \subseteq C_G(S)$ for every $S$, so testing against any set of elements gives an upper bound for the centre, which is how Exercise 4 is solved.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 470
+  last: 478
+refutes: grp.cosets.false-commuting-with-a-non-generating-set
+references:
+- grp.cosets.centre-from-generators

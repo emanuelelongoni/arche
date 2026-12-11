@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.finite-characterisation.14.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) $G \cong P_1 \times \cdots \times P_k$ with $P_i$ cyclic of order $p_i^{a_i}$. If $x_i$ generates $P_i$, the element $x = x_1 \cdots x_k$ has order $p_1^{a_1} \cdots p_k^{a_k} = |G|$ by part 1 of [[grp.nilpotent.subgroups-split-over-primes]], so it generates $G$.
+
+  (b) Two elements $x = x_1 \cdots x_k$ and $y = y_1 \cdots y_k$ multiply coordinatewise, and $x_i y_i = y_i x_i$ in the abelian $P_i$, so $xy = yx$. (Or: $G' = P_1' \times \cdots \times P_k' = \lbrace e \rbrace$ by part 4.)
+
+  (c) $S_3$: its Sylow subgroups have orders $2$ and $3$, so are cyclic, and $S_3$ is not abelian.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 759
+  last: 784
+solves: x.grp.nilpotent.finite-characterisation.14
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.nilpotent.false-cyclic-sylows-nilpotent
+- grp.nilpotent.subgroups-split-over-primes
+- grp.products.product-of-cyclics-cyclic-iff
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - Part (a) is the statement that $C_{n_1} \times \cdots \times C_{n_k}$ is cyclic for pairwise coprime
+    $n_i$ ([[grp.products.product-of-cyclics-cyclic-iff]]); finite groups all of whose Sylow subgroups
+    are cyclic are described in [[grp.extensions.all-sylow-cyclic]], and (c) is the false neighbour [[grp.nilpotent.false-cyclic-sylows-nilpotent]].

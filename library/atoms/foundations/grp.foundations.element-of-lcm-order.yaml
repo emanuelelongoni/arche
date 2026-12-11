@@ -1,0 +1,21 @@
+id: grp.foundations.element-of-lcm-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (an element of order $\operatorname{lcm}(m, n)$).** Let $a, b \in G$ with $ab = ba$, of finite orders $m$ and $n$. Then some product of a power of $a$ and a power of $b$ has order $\operatorname{lcm}(m, n)$. One such product is found as follows. Let
+
+  $$m' = \prod_{p \,:\, v_p(m) \ge v_p(n)} p^{v_p(m)}, \qquad n' = \prod_{p \,:\, v_p(m) < v_p(n)} p^{v_p(n)},$$
+
+  the products being over the primes $p$ dividing $mn$. Then $m'$ divides $m$, $n'$ divides $n$, $\gcd(m', n') = 1$, $m'n' = \operatorname{lcm}(m, n)$, and
+
+  $$\left| a^{m/m'}\, b^{n/n'} \right| = \operatorname{lcm}(m, n) .$$
+
+  In words: each prime is given to whichever of $m$ and $n$ contains it to the higher power (to $m$ in a tie), and each of $a$, $b$ is cut down to the part of its order made of its own primes. The product $ab$ itself need not have order $\operatorname{lcm}(m, n)$ ([[grp.foundations.false-commuting-product-order-is-lcm]]). The simpler choice $m' = m$, $n' = n / \gcd(m, n)$ is not always coprime: for $m = 2$, $n = 4$ it gives $2$ and $2$. The same lemma is stated in the abelian cluster as [[grp.abelian.element-of-lcm-order]].
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 179
+  last: 189
+references:
+- grp.abelian.element-of-lcm-order
+- grp.foundations.false-commuting-product-order-is-lcm

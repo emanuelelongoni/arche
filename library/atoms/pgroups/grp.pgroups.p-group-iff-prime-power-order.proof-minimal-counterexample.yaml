@@ -1,0 +1,48 @@
+id: grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the harder direction: a smallest counterexample and the class equation.**
+
+  *Idea.* An abelian group whose elements have $p$-power order is the image of a product of cyclic $p$-groups, so its order divides a power of $p$. A non-abelian counterexample of least order would have every proper subgroup a $p$-group, so every non-central class would have size divisible by a forbidden prime $q$, and the class equation would push $q$ into $|Z(G)|$.
+
+  The first direction is proved as in Proof A. For the second, we first treat abelian groups.
+
+  *Step 1: abelian groups.* Let $A$ be a finite abelian group in which every element has order a power of $p$, and list its elements as $a_1, \dots, a_m$. Let $P = \langle a_1 \rangle \times \dots \times \langle a_m \rangle$ be the direct product of the cyclic subgroups they generate, of order $|a_1| \cdots |a_m|$, a product of powers of $p$. Define $\varphi : P \to A$ by $\varphi(x_1, \dots, x_m) = x_1 x_2 \cdots x_m$. It is a homomorphism: $\varphi((x_i)(y_i)) = x_1 y_1 x_2 y_2 \cdots x_m y_m = (x_1 \cdots x_m)(y_1 \cdots y_m)$, because $A$ is abelian and the factors may be reordered. It is surjective, because $a_i = \varphi(e, \dots, a_i, \dots, e)$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $A$ is isomorphic to $P / \ker \varphi$, so $|A| \cdot |\ker \varphi| = |P|$ by Lagrange's theorem, and $|A|$ divides a power of $p$. So $|A|$ is a power of $p$.
+
+  *Step 2: all finite groups.* Suppose the statement fails, and let $G$ be a finite group of least order in which every element has order a power of $p$ but $|G|$ is not a power of $p$. Let $q \ne p$ be a prime dividing $|G|$. Every proper subgroup $K$ of $G$ inherits the hypothesis, since its elements are elements of $G$, and $|K| < |G|$; by the choice of $G$, $|K|$ is a power of $p$. By Step 1, $G$ is not abelian, so $Z(G) \ne G$.
+
+  Now look at the class equation ([[grp.actions.class-equation]]):
+
+  $$|G| = |Z(G)| + \sum_{i} [G : C_G(x_i)],$$
+
+  where $x_1, x_2, \dots$ are representatives of the classes with more than one element. For each $i$, $x_i \notin Z(G)$, so some element does not commute with $x_i$ and $C_G(x_i)$ is a proper subgroup; hence $|C_G(x_i)|$ is a power of $p$, and $q$ does not divide it. Since $|G| = |C_G(x_i)| \cdot [G : C_G(x_i)]$ and the prime $q$ divides $|G|$, it divides $[G : C_G(x_i)]$. So $q$ divides $|G|$ and every term of the sum, hence $q$ divides $|Z(G)|$. But $Z(G)$ is a proper subgroup, so $|Z(G)|$ is a power of $p$, which $q$ does not divide. This contradiction shows that no counterexample exists. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 164
+  last: 185
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]];
+    not [[grp.actions.cauchy]].'
+- atom: grp.actions.class-equation
+  citation: '[[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]];
+    not [[grp.actions.cauchy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]];
+    not [[grp.actions.cauchy]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]];
+    not [[grp.actions.cauchy]].'
+legacy_target: grp.pgroups.p-group-iff-prime-power-order
+references:
+- grp.actions.cauchy
+- grp.actions.class-equation
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]]; not [[grp.actions.cauchy]].'
+  packaging:
+  - Minimal counterexample (induction on $|G|$), with the abelian case done first and directly.

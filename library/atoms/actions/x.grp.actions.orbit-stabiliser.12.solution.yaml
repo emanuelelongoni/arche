@@ -1,0 +1,25 @@
+id: x.grp.actions.orbit-stabiliser.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing expression is $(g^{-1} g) \cdot x$.
+
+  The equality before it, $g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x$, is the second axiom of an action read from right to left. The equality after it holds because $g^{-1} g = e$ in the group. The first equality of the line, $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x)$, uses the hypothesis $g \cdot x = x$.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 567
+  last: 584
+solves: x.grp.actions.orbit-stabiliser.12
+techniques: []
+references:
+- grp.actions.false-monoid-orbit-stabiliser
+- grp.actions.orbits-partition.proof-check-equivalence
+- grp.actions.transporter-is-coset.proof-translate-back
+annotations:
+  technique_note:
+  - None from the registry. The step is the second axiom of an action, applied to $g^{-1}$ and $g$.
+  related_uses:
+  - Acting by $g^{-1}$ to undo $g$ is also the symmetric step of [[grp.actions.orbits-partition.proof-check-equivalence]]
+    and the first step of [[grp.actions.transporter-is-coset.proof-translate-back]]. Acting by an inverse
+    is what is unavailable for monoid actions; see [[grp.actions.false-monoid-orbit-stabiliser]].

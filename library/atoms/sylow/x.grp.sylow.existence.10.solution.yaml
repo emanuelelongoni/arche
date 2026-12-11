@@ -1,0 +1,38 @@
+id: x.grp.sylow.existence.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $168$ and $8$. (b) Only $\sigma = e$. (c) For example $g$ with columns $e_1 + e_2$, $e_3$, $e_1$; then $M_{(1\,2)} \in gUg^{-1}$ and the subgroup is $\lbrace e, (1\,2) \rbrace$.
+
+  (a) The columns of an invertible matrix form a basis: $7$ choices for the first (any non-zero vector), $8 - 2 = 6$ for the second, $8 - 4 = 4$ for the third. So $|GL_3(\mathbb{F}_2)| = 7 \cdot 6 \cdot 4 = 168 = 2^3 \cdot 21$. A unitriangular matrix is determined by its three entries above the diagonal, so $|U| = 2^3 = 8$, the full power of $2$ in $168$.
+
+  (b) The $i$-th diagonal entry of $M_\sigma$ is the $i$-th coordinate of $e_{\sigma(i)}$, which is $1$ exactly when $\sigma(i) = i$. So $M_\sigma$ has all diagonal entries $1$ only for $\sigma = e$, and $M_e$ is the identity matrix, which lies in $U$.
+
+  (c) By (b), $U$ itself meets the image of $S_3$ only in the identity, though the full power of $2$ in $|S_3| = 6$ is $2$. The descent theorem says some conjugate of $U$ will do. A matrix $M$ lies in $gUg^{-1}$ when $g^{-1} M g$ is upper unitriangular, that is, when the columns $f_1, f_2, f_3$ of $g$ satisfy $M f_1 = f_1$, $M f_2 - f_2 \in \langle f_1 \rangle$ and $M f_3 - f_3 \in \langle f_1, f_2 \rangle$. For $M = M_{(1\,2)}$, which swaps $e_1$ and $e_2$ and fixes $e_3$, take $f_1 = e_1 + e_2$ and $f_2 = e_3$, both fixed, and $f_3 = e_1$, with $M f_3 = e_2 = f_3 + f_1$. So
+
+  $$g^{-1} M_{(1\,2)}\, g = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \in U .$$
+
+  The set of $\sigma$ with $M_\sigma \in gUg^{-1}$ is a subgroup of $S_3$, since it is the preimage of a subgroup under a homomorphism; it contains $(1\,2)$, and its order is a power of $2$ dividing $6$, because it maps injectively into $gUg^{-1}$, of order $8$. So it is $\lbrace e, (1\,2) \rbrace$.
+
+  *Remark.* $S_3$ acts on the $21$ left cosets of $U$ in $GL_3(\mathbb{F}_2)$ with five orbits of size $3$ and one of size $6$. The descent proof picks a coset in an orbit of odd size; each of the five gives a conjugate of $U$ meeting $S_3$ in a subgroup of order $2$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 640
+  last: 669
+solves: x.grp.sylow.existence.10
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]].'
+references:
+- grp.pgroups.p-subgroups-of-gl-are-unitriangular
+- grp.sylow.existence.proof-embed-in-gl
+- grp.sylow.sylow-of-gl
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]].'
+  related_uses:
+  - '[[grp.sylow.existence.proof-embed-in-gl]] runs this for any finite group; [[grp.sylow.sylow-of-gl]]
+    and [[grp.pgroups.p-subgroups-of-gl-are-unitriangular]] use the flag description of the conjugates
+    of $U$.'

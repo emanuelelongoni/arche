@@ -1,0 +1,43 @@
+id: grp.abelian.pair-order-8-and-order-72
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two counts, and two ways of writing one group.**
+
+  *Case 1: order $8$.* By [[grp.abelian.finite-structure]], an abelian group of order $8$ is the internal direct product of cyclic subgroups of orders $2^{e_1}, \dots, 2^{e_m}$ with $e_1 \ge \cdots \ge e_m \ge 1$, and the list $(e_1, \dots, e_m)$ depends only on the group. The orders multiply to $8$, so $e_1 + \cdots + e_m = 3$, and the list is one of $(3)$, $(2, 1)$, $(1, 1, 1)$. Each list occurs, so there are exactly three abelian groups of order $8$ up to isomorphism:
+
+  $$C_8, \qquad C_4 \times C_2, \qquad C_2 \times C_2 \times C_2 .$$
+
+  The number of solutions of $x^2 = e$ tells them apart: it is $2$, $4$ and $8$, since a cyclic group of even order has exactly two such elements and the count multiplies over the factors of a product ([[grp.abelian.size-of-killed-subgroup]]).
+
+  *Case 2: order $72 = 2^3 \cdot 3^2$.* An abelian group of order $72$ is the internal direct product of its $2$-component, of order $8$, and its $3$-component, of order $9$ ([[grp.abelian.primary-decomposition]]). The first is one of the three groups of Case 1. The second has type $(2)$ or $(1, 1)$, so it is $C_9$ or $C_3 \times C_3$. Each of the $3 \times 2 = 6$ choices gives a group of order $72$, and different choices give different elementary divisors, so non-isomorphic groups.
+
+  Take the choice $C_4 \times C_2$ and $C_9$, the group $G = C_2 \times C_4 \times C_3 \times C_9$. Cyclic factors of coprime orders can be merged, since $C_a \times C_b \cong C_{ab}$ when $\gcd(a, b) = 1$ ([[grp.products.crt]]). Merging the larger $2$-factor with the larger $3$-factor, and the smaller with the smaller, gives
+
+  $$G \cong C_6 \times C_{36} .$$
+
+  Merging across instead, $C_4$ with $C_3$ and $C_2$ with $C_9$, gives $G \cong C_{12} \times C_{18}$. Both are correct.
+
+  **Prompt.** Where do the numbers $3$ and $6$ come from? Of the two ways of writing $G$ with two factors, in which can the largest order of an element of $G$ be read off at a glance? What relation between the two factors holds in one way of writing $G$ and fails in the other?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The number $3$ is the number of ways of writing $3$ as a sum of positive integers, the order of the terms disregarded: $3$, $2 + 1$, $1 + 1 + 1$. The number $6 = 3 \times 2$ is a product of such counts, one for each prime dividing the order, because the primary components can be chosen independently: $2$ is the number of ways of writing the exponent $2$ of $3$ in $72$ as such a sum. This is [[grp.abelian.number-of-abelian-groups]].
+
+  In $C_6 \times C_{36}$ the first factor divides the second; in $C_{12} \times C_{18}$ it does not. When $6$ divides $36$, every element $(x, y)$ of $C_6 \times C_{36}$ satisfies $(x, y)^{36} = (e, e)$, and a generator of the second factor has order $36$; so $36$ is the largest element order and also the exponent. In $C_{12} \times C_{18}$ the largest element order is $\operatorname{lcm}(12, 18) = 36$, which is neither factor. Merging largest with largest, prime by prime, always produces a list in which each number divides the next. Such a list exists for every finite abelian group, it is unique, its last term is the exponent, and its length is the least number of generators. That is the theorem of this lesson ([[grp.abelian.invariant-factors]], [[grp.abelian.generators-and-invariant-factors]]).
+
+  </details>
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 83
+  last: 110
+references:
+- grp.abelian.finite-structure
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.invariant-factors
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.primary-decomposition
+- grp.abelian.size-of-killed-subgroup
+- grp.products.crt

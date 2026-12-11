@@ -1,0 +1,30 @@
+id: x.tech.build-a-semidirect-product.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group is already built; what is wanted is a model of it as permutations of a small set. Cayley's theorem gives permutations of $21$ points, too many. The semidirect product suggests seven points: $\mathbb{Z}/7$ itself, with $\hat N$ translating and $\hat H$ multiplying.
+
+  Send $(x, b^j)$ to the permutation $\pi_{x, j} \colon y \mapsto 2^j y + x$ of $\mathbb{Z}/7$; it is a bijection because $2^j$ is a unit. It is a homomorphism. The product is $(x, b^j)(y, b^k) = (x + 2^j y, b^{j+k})$, sent to $z \mapsto 2^{j+k} z + x + 2^j y$; and $\pi_{x, j}\pi_{y, k}$ sends $z \mapsto 2^j(2^k z + y) + x$, the same map. It is injective: $\pi_{x, j}$ is the identity only if it fixes $0$, so $x = 0$, and fixes $1$, so $2^j \equiv 1 \pmod 7$, so $3 \mid j$ and $b^j = e$. Numbering the points of $\mathbb{Z}/7$ as $1, \dots, 7$, the image is a subgroup of $S_7$ isomorphic to $G$.
+
+  $S_6$ has $720 = 2^4 \cdot 3^2 \cdot 5$ elements, and $7$ does not divide $720$, so by [[grp.cosets.lagrange]] $S_6$ has no subgroup of order $21$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 429
+  last: 446
+solves: x.tech.build-a-semidirect-product.08
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.cosets.lagrange
+- grp.sylow.affine-group-of-order-pq
+- grp.zoo.eg-order-21-in-s7
+- tech.build-a-semidirect-product.eg-holomorph
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - '[[grp.zoo.eg-order-21-in-s7]]; [[grp.sylow.affine-group-of-order-pq]]; [[tech.build-a-semidirect-product.eg-holomorph]],
+    where the same map identifies the holomorph of $C_n$ with affine maps.'

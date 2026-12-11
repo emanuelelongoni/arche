@@ -1,0 +1,51 @@
+id: grp.free.schreier-transversal.proof-spanning-tree-of-the-coset-graph
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of the theorem on Schreier transversals (statements 2 and 1): a subtree that meets every coset once.**
+
+  *Idea.* Closed under prefixes means: together with a word, the whole road to it from the empty word. That is what a subtree through $\epsilon$ is. So a Schreier transversal is a subtree of the tree of reduced words meeting every orbit of $H$ once, and the lemma on orbit subtrees provides one.
+
+  *Statement 2.* By statement 3 of [[grp.free.tree-of-reduced-words]], for a reduced word $t = y_1 \cdots y_n$ the prefixes $\epsilon, y_1, y_1 y_2, \dots, t$ form a walk in $\mathcal{T}$ from $\epsilon$ to $t$ along which the length grows by $1$ at each step. It does not backtrack, since its vertices have different lengths. So it is the geodesic from $\epsilon$ to $t$ ([[grp.free.walks-in-a-tree]], statement 2).
+
+  Let $T$ be a set of reduced words containing $\epsilon$. If $T$ is closed under prefixes, then each $t \in T$ is joined to $\epsilon$ by the walk through its prefixes, which lies in $T$; so any two members of $T$ are joined by a walk in $T$ through $\epsilon$, and $T$ is a subtree. Conversely, if $T$ is a subtree, it contains the geodesic from $\epsilon$ to each of its members ([[grp.free.walks-in-a-tree]], statement 3), that is, all the prefixes of each member. The orbits of $H$ on the vertices of $\mathcal{T}$ are the right cosets ([[grp.free.free-group-acts-freely-on-its-tree]], statement 3), so "one vertex in each orbit" is "one element in each right coset". This proves statement 2.
+
+  *Statement 1.* Apply [[grp.free.orbit-subtree]] to $H$ acting on $\mathcal{T}$, with $v_0 = \epsilon$: there is a subtree $T$ containing $\epsilon$ and exactly one vertex of each orbit. By statement 2 it is a Schreier transversal. $\blacksquare$
+
+  > **Stated, not proved.** The following remark explains the name of this proof and is not used in it. The coset graph of $H$ ([[grp.free.coset-graph]], in the next lesson; used for any group in [[grp.free.schreier-lemma.proof-cycles-in-the-coset-graph]]) has the right cosets as vertices and an arrow labelled $x$ from $Hg$ to $Hgx$. It is what remains of $\mathcal{T}$ when each orbit of $H$ is drawn as one point. A Schreier transversal then becomes a set of arrows that reaches every coset from $H$ exactly once without closing a round trip, called a spanning tree of the coset graph, and the member $t$ of the transversal is the word read along the way from $H$ to $Ht$. The proof above works in $\mathcal{T}$, where there are no loops or repeated edges to take care of.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 356
+  last: 374
+cited_uses:
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  citation: '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]];
+    [[grp.free.tree-of-reduced-words]]; [[grp.free.free-group-acts-freely-on-its-tree]].'
+- atom: grp.free.orbit-subtree
+  citation: '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]];
+    [[grp.free.tree-of-reduced-words]]; [[grp.free.free-group-acts-freely-on-its-tree]].'
+- atom: grp.free.tree-of-reduced-words
+  citation: '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]];
+    [[grp.free.tree-of-reduced-words]]; [[grp.free.free-group-acts-freely-on-its-tree]].'
+- atom: grp.free.walks-in-a-tree
+  citation: '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]];
+    [[grp.free.tree-of-reduced-words]]; [[grp.free.free-group-acts-freely-on-its-tree]].'
+- atom: grp.order.zorn
+  citation: '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]];
+    [[grp.free.tree-of-reduced-words]]; [[grp.free.free-group-acts-freely-on-its-tree]].'
+legacy_target: grp.free.schreier-transversal
+references:
+- grp.free.coset-graph
+- grp.free.free-group-acts-freely-on-its-tree
+- grp.free.orbit-subtree
+- grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
+- grp.free.tree-of-reduced-words
+- grp.free.walks-in-a-tree
+- grp.order.zorn
+annotations:
+  uses_note:
+  - '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]]; [[grp.free.tree-of-reduced-words]];
+    [[grp.free.free-group-acts-freely-on-its-tree]].'
+  packaging:
+  - Direct, from the lemma.

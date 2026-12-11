@@ -1,0 +1,36 @@
+id: grp.series.schreier-refinement.proof-butterfly-grid
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the refinement theorem: refine each series by the grid.**
+
+  *Idea.* Refine $\mathcal{H}$ to $\mathcal{H}^\ast$ and $\mathcal{K}$ to $\mathcal{K}^\ast$. Cell $(i,j)$ of the first and cell $(j,i)$ of the second are the two wings of one butterfly, so the swap $(i,j) \mapsto (j,i)$ matches isomorphic factors. Trivial factors match trivial factors, so the repetitions can be deleted on both sides at once.
+
+  *Part 1.* Let $\mathcal{H}$ and $\mathcal{K}$ be subnormal series of lengths $m, n \ge 1$. By [[grp.series.butterfly-grid]], $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ are subnormal refinements of $\mathcal{H}$ and $\mathcal{K}$, both of length $mn$. Every integer $p$ with $0 \le p < mn$ can be written as $p = in + j$ with $0 \le i < m$ and $0 \le j < n$ in exactly one way (divide by $n$ with remainder), and also as $jm + i$ in exactly one way (divide by $m$). So
+
+  $$\sigma(in + j) = jm + i$$
+
+  defines a bijection $\sigma$ of $\lbrace 0, \dots, mn - 1 \rbrace$. The factor of $\mathcal{H}^\ast$ at position $in + j$ is $H_{i,j}/H_{i,j+1}$, and by part 3 of the grid theorem it is isomorphic to $K_{j,i}/K_{j,i+1}$, the factor of $\mathcal{K}^\ast$ at position $\sigma(in + j)$. So $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ are equivalent.
+
+  *Deleting repeated terms.* In a series the terms decrease, so equal terms stand next to each other: if $T_p = T_q$ with $p < q$, then $T_p \ge T_{p+1} \ge \cdots \ge T_q = T_p$ forces all of them to be equal. If $T_{p+1} = T_p$ in a subnormal series, deleting $T_{p+1}$ leaves a subnormal series, since $T_{p+2} \trianglelefteq T_{p+1} = T_p$; it removes the one trivial factor $T_p / T_{p+1}$ and changes no other factor. Repeating this until no two consecutive terms are equal turns a subnormal series into a subnormal series without repetition, whose factors are the non-trivial factors of the old one, in the same order; call it the *reduced* series.
+
+  *Part 2.* Suppose neither $\mathcal{H}$ nor $\mathcal{K}$ has a repeated term. Two isomorphic groups are both trivial or both not, so $\sigma$ sends the positions of the non-trivial factors of $\mathcal{H}^\ast$ onto the positions of the non-trivial factors of $\mathcal{K}^\ast$. Let $t$ be their common number. The reduced series of $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ both have length $t$, and $\sigma$, restricted to those positions and renumbered in order, is a bijection of $\lbrace 0, \dots, t-1 \rbrace$ matching isomorphic factors; so the reduced series are equivalent. Each is still a refinement of the series it came from: the terms $H_0 > H_1 > \cdots > H_m$ are distinct terms of $\mathcal{H}^\ast$, the reduced series keeps one copy of every term of $\mathcal{H}^\ast$, in decreasing order, so it contains $H_0, \dots, H_m$ at strictly increasing positions, the first at position $0$ and the last at the end. The same holds for $\mathcal{K}$. $\blacksquare$
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 241
+  last: 258
+cited_uses:
+- atom: grp.series.butterfly-grid
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement]].'
+legacy_target: grp.series.schreier-refinement
+references:
+- grp.series.butterfly-grid
+- grp.series.refinement
+annotations:
+  uses_note:
+  - '[[grp.series.butterfly-grid]], [[grp.series.refinement]].'
+  packaging:
+  - 'Direct: an explicit pair of refinements and an explicit bijection.'

@@ -1,0 +1,39 @@
+id: x.grp.pgroups.order-p-squared.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) None. (b) $D_4$ (or $Q_8$). (c) The Heisenberg group of order $27$. (d) None. (e) $C_2 \times D_4$.
+
+  (a) and (d). If $G/Z(G)$ is cyclic then $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), so $Z(G) = G$ and $G/Z(G)$ is trivial. So $G/Z(G)$ is never a non-trivial cyclic group.
+
+  (b) For $D_4$ the centre is $\lbrace e, r^2 \rbrace$ and the quotient is $V_4$, as in [[grp.pgroups.eg-order-p-squared-d4-central-quotient]].
+
+  (c) Let $G$ be the upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$, with product $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. An element $(a, b, c)$ commutes with every $(a', b', c')$ exactly when $ab' = a'b$ for all $a', b'$; taking $(a', b') = (1, 0)$ and $(0, 1)$ gives $b = 0$ and $a = 0$. So $Z(G) = \lbrace (0, 0, c) \rbrace$ has order $3$ and $G/Z(G)$ has order $9$. It is not cyclic, by the argument of (a), since $G$ is not abelian ($(1,0,0)$ and $(0,1,0)$ do not commute). By [[grp.pgroups.order-p-squared-classification]] it is $C_3 \times C_3$.
+
+  (e) The centre of a direct product is the product of the centres: $(a, x)$ commutes with every $(b, y)$ exactly when $a$ commutes with every $b$ and $x$ with every $y$. So $Z(C_2 \times D_4) = C_2 \times \lbrace e, r^2 \rbrace$, of order $4$, and the group has order $2 \times 8 = 16$.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 539
+  last: 566
+solves: x.grp.pgroups.order-p-squared.09
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.inner-automorphisms
+- grp.pgroups.eg-order-p-squared-d4-central-quotient
+- grp.pgroups.false-centre-of-order-p
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared-classification
+- tech.rule-out-cyclic-central-quotient
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.pgroups.false-centre-of-order-p]], whose witness is the group of (e); [[grp.homs.inner-automorphisms]]:
+    no group has a non-trivial cyclic group of inner automorphisms; [[grp.pgroups.non-abelian-order-p-cubed-shape]].'

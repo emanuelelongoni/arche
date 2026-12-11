@@ -1,0 +1,36 @@
+id: grp.pgroups.central-quotient-of-order-p-squared.proof-centralisers-first
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of parts 2 and 3: the class sizes first, then the derived subgroup.**
+
+  *Idea.* For a non-central $g$ the commutators $[h, g]$ are the values of a homomorphism whose kernel is $C_G(g)$, a subgroup of index $p$; so they form a subgroup $T_g$ of order $p$. Any two non-commuting elements give the same $T$, and every non-central element fails to commute with one of them, so all the $T_g$ coincide and make up $G'$.
+
+  *Proof.* Part 1 is proved as in Proof A; write $Z = Z(G)$. Let $g \notin Z$. As in Proof A, part 3, $[G : C_G(g)] = p$. By part 2 of [[grp.pgroups.class-two-identities]], the map $h \mapsto [h, g]$ is a homomorphism $G \to Z$; its kernel is the set of $h$ commuting with $g$, which is $C_G(g)$. By [[grp.homs.first-isomorphism]] its image $T_g = \lbrace [h, g] : h \in G \rbrace$ is a subgroup of order $[G : C_G(g)] = p$. The class of $g$ is $\lbrace [h, g] g \rbrace = T_g\, g$, of $p$ elements. For $g \in Z$ put $T_g = \lbrace e \rbrace$.
+
+  Fix $x, y$ with $[x, y] \ne e$. Then $[y, x] \ne e$ lies in $T_x$, which has prime order, so $T_x = \langle [y, x] \rangle$; likewise $T_y = \langle [x, y] \rangle = \langle [y, x]^{-1} \rangle = T_x$. Let $g \notin Z$. If $g \notin C_G(x)$, the same argument applied to $g$ and $x$ gives $T_g = T_x$. If $g \in C_G(x)$, then $C_G(x)/Z$ has order $p$ and contains $gZ \ne Z$, so $C_G(x) = \langle g \rangle Z \le C_G(g)$, and as both have index $p$ they are equal; since $y \notin C_G(x) = C_G(g)$, the argument applied to $g$ and $y$ gives $T_g = T_y = T_x$. So every commutator $[h, g]$ lies in $T_x$, and $G' = T_x$, of order $p$, made of commutators. The class of each $g \notin Z$ is $T_g g = G' g = g G'$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 343
+  last: 356
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: Part 1 as in Proof A, [[grp.pgroups.class-two-identities]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].
+- atom: grp.homs.first-isomorphism
+  citation: Part 1 as in Proof A, [[grp.pgroups.class-two-identities]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].
+- atom: grp.pgroups.class-two-identities
+  citation: Part 1 as in Proof A, [[grp.pgroups.class-two-identities]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].
+legacy_target: grp.pgroups.central-quotient-of-order-p-squared
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.pgroups.class-two-identities
+annotations:
+  uses_note:
+  - Part 1 as in Proof A, [[grp.pgroups.class-two-identities]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]].
+  packaging:
+  - Direct, with a case split on whether $g$ commutes with $x$.

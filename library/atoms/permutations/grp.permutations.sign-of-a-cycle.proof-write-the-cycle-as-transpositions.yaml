@@ -1,0 +1,29 @@
+id: grp.permutations.sign-of-a-cycle.proof-write-the-cycle-as-transpositions
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **First proof of the sign of a cycle: count the transpositions.**
+
+  *Idea.* A $k$-cycle is a product of $k - 1$ transpositions.
+
+  A cycle of length $1$ is the identity, whose sign is $1 = (-1)^0$. Let $k \ge 2$. By [[grp.permutations.cycle-as-transpositions]], $(a_1\,a_2\,\cdots\,a_k) = (a_1\,a_k)(a_1\,a_{k-1}) \cdots (a_1\,a_2)$, a product of $k - 1$ transpositions. By [[grp.permutations.even-and-odd]] and the parity theorem [[grp.permutations.sign]], its sign is $(-1)^{k-1}$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 328
+  last: 337
+cited_uses:
+- atom: grp.permutations.cycle-as-transpositions
+  citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
+legacy_target: grp.permutations.sign-of-a-cycle
+references:
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.even-and-odd
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
+  packaging:
+  - Direct.

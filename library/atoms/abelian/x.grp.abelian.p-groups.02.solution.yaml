@@ -1,0 +1,33 @@
+id: x.grp.abelian.p-groups.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Two: $C_{49}$, with one subgroup of order $7$, and $C_7 \times C_7$, with eight.
+
+  Every group of order $p^2$, for a prime $p$, is abelian ([[grp.pgroups.order-p-squared]]). So by [[grp.abelian.order-p-squared]] a group of order $49$ is isomorphic to exactly one of $C_{49}$ and $C_7 \times C_7$.
+
+  $C_{49}$ is cyclic, so it has exactly one subgroup of each order dividing $49$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  In $C_7 \times C_7$ every element $(a, b)$ satisfies $(a, b)^7 = e$, so the $48$ elements other than $e$ all have order $7$. Each subgroup of order $7$ contains exactly $6$ of them, and two different subgroups of order $7$ meet only in $e$, since their intersection is a subgroup of a group of prime order other than the whole. So there are $48 / 6 = 8$ subgroups of order $7$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 528
+  last: 547
+solves: x.grp.abelian.p-groups.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.order-p-squared
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.order-p-squared
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - 'In general $C_p \times C_p$ has $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$: [[grp.pgroups.subgroups-of-order-p-squared-group]].
+    The count of subgroups of every order in $C_p^n$ is [[grp.pgroups.elementary-abelian-subgroup-count]].'

@@ -1,0 +1,57 @@
+id: x.grp.order.mixed-sheet.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) true; (b) true; (c) false; (d) false; (e) true; (f) false; (g) false.
+
+  (a) Suppose neither contains the other: take $h \in H \setminus K$ and $k \in K \setminus H$. Then $hk \in H \cup K$. If $hk \in H$, then $k = h^{-1}(hk) \in H$; if $hk \in K$, then $h = (hk)k^{-1} \in K$. Both are false.
+
+  (b) $N$ is normal, so $MN$ is a subgroup ([[grp.order.join-of-subgroups]], statement 4). It contains $M$ and $N \not\subseteq M$, so $M \subsetneq MN$, and $MN = G$ by maximality.
+
+  (c) $\operatorname{Sub}(C_6)$ and $\operatorname{Sub}(C_8)$ both have four elements. Send the subgroups of $C_6$ of orders $1, 2, 3, 6$ to those of $C_8$ of orders $1, 2, 4, 8$. The only inclusions in $C_6$ are those of $\lbrace e \rbrace$ in everything and of everything in $C_6$, and their images hold in the chain $\operatorname{Sub}(C_8)$; so the map is order-preserving and bijective. It is not an isomorphism, since the subgroups of orders $2$ and $3$ are incomparable and their images are not ([[grp.order.false-monotone-bijection-is-isomorphism]]).
+
+  (d) In $A_4$ the normal four-group $V$ and $\langle (1\,2\,3) \rangle$ are maximal subgroups, of orders $4$ and $3$, with intersection $\lbrace e \rbrace$, which is not maximal in $V$: it lies in the subgroups of order $2$.
+
+  (e) Send $k(H \cap K)$, for $k \in K$, to $kH$. For $k, k' \in K$: $k(H \cap K) = k'(H \cap K)$ iff $k^{-1}k' \in H \cap K$ iff $k^{-1}k' \in H$ (it lies in $K$ anyway) iff $kH = k'H$. So the rule is well defined and injective from the cosets of $H \cap K$ in $K$ to the cosets of $H$ in $G$.
+
+  (f) $\mathbb{Q} \times C_2$ has the maximal subgroup $\mathbb{Q} \times \lbrace 0 \rbrace$ ([[grp.order.false-proper-subgroup-in-maximal]]). It is not finitely generated: its image $\mathbb{Q}$ under the first projection would then be finitely generated, but finitely many rationals with denominators $b_1, \dots, b_k$ lie in $\tfrac{1}{b}\mathbb{Z}$ with $b = b_1 \cdots b_k$, which does not contain $\tfrac{1}{2b}$.
+
+  (g) Let $V$ be the group of sequences $(v_0, v_1, \dots)$ of elements of $\mathbb{Z}/2$ with only finitely many non-zero terms, under coordinatewise addition. It is a vector space over the field with two elements, and its subgroups are its subspaces, since the only scalars are $0$ and $1$. It is not finitely generated: $k$ elements of a group in which $2v = 0$ for every $v$ generate at most $2^k$ elements, and $V$ is infinite. Let $W$ be a proper subgroup and $v \notin W$. Take a basis $B_W$ of $W$; then $B_W \cup \lbrace v \rbrace$ is independent, and it extends to a basis $B$ of $V$ ([[grp.order.basis-exists]]). Let $M$ be the span of $B \setminus \lbrace v \rbrace$. Then $W \subseteq M$, $v \notin M$, and $V = M \cup (v + M)$, so $[V:M] = 2$, and a subgroup of index $2$ is maximal, since by [[grp.cosets.index-multiplicative]] a subgroup between them has index $1$ or $2$ in $V$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 495
+  last: 530
+solves: x.grp.order.mixed-sheet.06
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.search-the-small-groups-first]] for (c) and (d); [[tech.test-against-infinite-groups]]
+    for (f) and (g); [[tech.bound-the-index-of-an-intersection]] for (e), whose map is the restriction
+    of the one in that technique.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (c) and (d); [[tech.test-against-infinite-groups]]
+    for (f) and (g); [[tech.bound-the-index-of-an-intersection]] for (e), whose map is the restriction
+    of the one in that technique.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.search-the-small-groups-first]] for (c) and (d); [[tech.test-against-infinite-groups]]
+    for (f) and (g); [[tech.bound-the-index-of-an-intersection]] for (e), whose map is the restriction
+    of the one in that technique.'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.poincare
+- grp.foundations.union-of-two-subgroups
+- grp.order.basis-exists
+- grp.order.false-every-group-has-maximal-subgroup
+- grp.order.false-monotone-bijection-is-isomorphism
+- grp.order.false-proper-subgroup-in-maximal
+- grp.order.join-of-subgroups
+- tech.bound-the-index-of-an-intersection
+- tech.search-the-small-groups-first
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (c) and (d); [[tech.test-against-infinite-groups]] for
+    (f) and (g); [[tech.bound-the-index-of-an-intersection]] for (e), whose map is the restriction of
+    the one in that technique.'
+  related_uses:
+  - '[[grp.foundations.union-of-two-subgroups]]; [[grp.cosets.poincare]]; [[grp.order.false-every-group-has-maximal-subgroup]].'

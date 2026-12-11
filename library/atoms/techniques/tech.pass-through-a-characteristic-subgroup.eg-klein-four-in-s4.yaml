@@ -1,0 +1,19 @@
+id: tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The Klein four-group in $S_4$.** *Serves* [[grp.zoo.s4]].
+
+  *$V_4$ is normal in $S_4$.* The alternating group $A_4$ has index $2$ in $S_4$, so it is normal ([[grp.cosets.index-two-normal]]). Its $12$ elements are $e$, the $3$ products of two disjoint transpositions and the $8$ three-cycles. A subgroup of $A_4$ of order $4$ contains no element of order $3$, since the order of an element divides the order of the subgroup ([[grp.cosets.lagrange]]); so it consists of $e$ and the three products of two transpositions, and it is $V_4$. Thus $V_4$ is the only subgroup of $A_4$ of order $4$. An automorphism of $A_4$ maps $V_4$ to a subgroup of order $4$, so to $V_4$: it is characteristic in $A_4$, and so normal in $S_4$.
+
+  The same subgroup is also $A_4'$, the derived subgroup of $A_4$ ([[grp.zoo.a4-derived-subgroup-and-quotient]]), which is a second way of seeing that it is characteristic in $A_4$. And here a direct check is also short: conjugation in $S_4$ preserves cycle type, and $V_4$ consists of $e$ and all elements of $S_4$ of type $(2,2)$. What the move does not use is any computation in $S_4$ outside $A_4$, and uniqueness of its order in $S_4$ is not available: $S_4$ has $7$ subgroups of order $4$, of which $3$ are cyclic and $4$ are isomorphic to $V_4$. (Other properties do single $V_4$ out in $S_4$, such as consisting of $e$ and all elements of type $(2,2)$, which is the direct check just given.)
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 120
+  last: 126
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.zoo.a4-derived-subgroup-and-quotient
+- grp.zoo.s4

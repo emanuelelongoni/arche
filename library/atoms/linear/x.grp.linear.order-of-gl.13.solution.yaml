@@ -1,0 +1,41 @@
+id: x.grp.linear.order-of-gl.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $96$, $288$ and $3888$.
+
+  *The test for invertibility.* For a matrix $A$ over a commutative ring, the adjugate matrix satisfies $A\,\mathrm{adj}(A) = \mathrm{adj}(A)\,A = (\det A) I$ (linear algebra, valid over any commutative ring). If $\det A$ is a unit $u$, then $u^{-1} \mathrm{adj}(A)$ is an inverse; if $AB = I$, then $\det A \det B = 1$ and $\det A$ is a unit. So $A$ is invertible exactly when $\det A$ is a unit, as for the integers in [[grp.linear.eg-integer-matrices]].
+
+  *$\mathbb{Z}/4$.* Reduction modulo $2$, applied to each entry, is a homomorphism $\rho$ from the additive group of $2 \times 2$ matrices over $\mathbb{Z}/4$ onto that over $\mathbb{F}_2$, and it also respects products. Its kernel is the $2^4 = 16$ matrices with even entries, so each of its fibres is a coset of the kernel and has $16$ elements. Since $\rho$ respects sums and products, $\det \rho(A) = \det A \bmod 2$. The units of $\mathbb{Z}/4$ are $1$ and $3$, the odd classes, so $A$ is invertible exactly when $\det A$ is odd, exactly when $\rho(A) \in GL_2(\mathbb{F}_2)$. So $GL_2(\mathbb{Z}/4)$ is the union of the $6$ fibres over $GL_2(\mathbb{F}_2)$, and has $6 \cdot 16 = 96$ elements.
+
+  *$\mathbb{Z}/9$.* The same argument with reduction modulo $3$: the units of $\mathbb{Z}/9$ are the classes not divisible by $3$, each fibre has $3^4 = 81$ elements, and $|GL_2(\mathbb{F}_3)| = 48$, so the order is $48 \cdot 81 = 3888$.
+
+  *$\mathbb{Z}/6$.* The map $x \mapsto (x \bmod 2, x \bmod 3)$ is a bijection $\mathbb{Z}/6 \to \mathbb{Z}/2 \times \mathbb{Z}/3$ ([[grp.products.crt]]), and it respects addition and multiplication. Applied to each entry it gives a bijection from $2 \times 2$ matrices over $\mathbb{Z}/6$ to pairs of a matrix over $\mathbb{F}_2$ and a matrix over $\mathbb{F}_3$, which respects products, since the entries of a product are sums of products of entries, and sends $I$ to $(I, I)$. So $A$ has an inverse exactly when both of its reductions do, and $GL_2(\mathbb{Z}/6) \cong GL_2(\mathbb{F}_2) \times GL_2(\mathbb{F}_3)$ has order $6 \cdot 48 = 288$.
+
+  The formula for fields fails for all three rings: with $q = 4, 6, 9$ it would give $180$, $1050$ and $5760$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 743
+  last: 766
+solves: x.grp.linear.order-of-gl.13
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]], [[tech.map-into-a-product-by-components]].'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.fibres-are-cosets]], [[tech.map-into-a-product-by-components]].'
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.eg-integer-matrices
+- grp.linear.false-kernel-modulo-two-torsion-free
+- grp.products.crt
+- grp.products.crt-units
+- tech.fibres-are-cosets
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]], [[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - By Proof B of [[grp.linear.aut-of-elementary-abelian]], $GL_2(\mathbb{Z}/m)$ is the automorphism group
+    of $C_m \times C_m$; for $n = 1$ the splitting by primes is [[grp.products.crt-units]]. The kernel
+    of reduction modulo $2$ on integer matrices is the subject of [[grp.linear.false-kernel-modulo-two-torsion-free]].

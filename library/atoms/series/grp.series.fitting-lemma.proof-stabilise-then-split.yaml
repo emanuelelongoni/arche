@@ -1,0 +1,50 @@
+id: grp.series.fitting-lemma.proof-stabilise-then-split
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of Fitting's lemma: stop both chains, then split.**
+
+  *Idea.* Take $n$ beyond the point where both chains have stopped. Then $f^n$ and $f^{2n}$ have the same image, which lets every $x$ be corrected by an element of the image so that it falls into the kernel; and they have the same kernel, which makes $f^n$ injective on its own image.
+
+  *The integer $n$.* Keep the notation $K_k = \ker f^k$, $I_k = \operatorname{im} f^k$. By part 3 of [[grp.series.endomorphism-chains-stabilise]], Max-n gives $n_1$ with $K_{n_1} = K_{n_1 + 1}$, and Min-n together with the normality of $f$ gives $n_2$ with $I_{n_2} = I_{n_2+1}$. Let $n = \max(n_1, n_2)$. By part 2 of that theorem, $K_m = K_n$ and $I_m = I_n$ for all $m \ge n$. From now on $n$ is any integer with this property, $H = I_n$ and $K = K_n$.
+
+  *Part 1.* Since $I_{2n} = I_n$, part 4 (a) of the theorem on the two chains gives $G = HK$. Since $K_{2n} = K_n$, part 4 (b) gives $H \cap K = 1$. $K$ is normal as a kernel, and $H$ is normal because $f^n$ is a normal endomorphism (parts 1 and 2 of [[grp.series.normal-endomorphism-properties]]). Two normal subgroups with $HK = G$ and $H \cap K = 1$: so $G = H \times K$ ([[grp.products.internal-direct-product]]).
+
+  *Part 2.* $f(H) = f(I_n) = I_{n+1} = I_n = H$. So $f$ restricts to a surjective homomorphism $H \to H$. Its kernel is $H \cap \ker f \le H \cap K = 1$, because $\ker f = K_1 \le K_n$ if $n \ge 1$, and if $n = 0$ then $K = 1$ and $\ker f = K_1 = K_0 = 1$. So the restriction is bijective, an automorphism of $H$. If $x \in K$ then $f^n(f(x)) = f(f^n(x)) = e$, so $f(x) \in K$; and $f^n(x) = e$ for every $x \in K$, which says that the $n$-th power of the restriction of $f$ to $K$ is $0$. (If $n = 0$ then $K = 1$, and its only endomorphism is nilpotent.)
+
+  *Part 3.* The sequence $I_k$ is descending and constant from $k = n$ on, so $\bigcap_k I_k = I_n = H$; the sequence $K_k$ is ascending and constant from $n$ on, so $\bigcup_k K_k = K_n = K$. Neither expression mentions $n$.
+
+  Now let $G = H' \times K'$ be as in the statement. The restriction of $f$ to $K'$ is nilpotent, so there is $m$ with $f^m(x) = e$ for all $x \in K'$; hence $K' \le K_m \le K$. The restriction of $f$ to $H'$ is a bijection of $H'$, so $H' = f^n(H') \le I_n = H$. Let $h \in H$ and write $h = h'k'$ with $h' \in H'$, $k' \in K'$. Then $k' = h'^{-1} h$ lies in $K' \le K$ and in $H$, because $h' \in H' \le H$; so $k' \in H \cap K = 1$ and $h = h' \in H'$. So $H = H'$. In the same way, for $k \in K$ written as $k = h'k'$, the element $h' = k k'^{-1}$ lies in $H' \le H$ and in $K$, so $h' = e$ and $k \in K'$. So $K = K'$. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 293
+  last: 310
+cited_uses:
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]];
+    [[grp.products.internal-direct-product]]; [[grp.series.chain-conditions]].'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]];
+    [[grp.products.internal-direct-product]]; [[grp.series.chain-conditions]].'
+- atom: grp.series.endomorphism-chains-stabilise
+  citation: '[[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]];
+    [[grp.products.internal-direct-product]]; [[grp.series.chain-conditions]].'
+- atom: grp.series.normal-endomorphism-properties
+  citation: '[[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]];
+    [[grp.products.internal-direct-product]]; [[grp.series.chain-conditions]].'
+legacy_target: grp.series.fitting-lemma
+references:
+- grp.products.internal-direct-product
+- grp.series.chain-conditions
+- grp.series.endomorphism-chains-stabilise
+- grp.series.normal-endomorphism-properties
+- tech.iterate-until-the-chain-stabilises
+- tech.recognise-a-product-from-inside
+annotations:
+  uses_note:
+  - '[[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]]; [[grp.products.internal-direct-product]];
+    [[grp.series.chain-conditions]].'
+  packaging:
+  - Direct. [[tech.iterate-until-the-chain-stabilises]] finds $n$; [[tech.recognise-a-product-from-inside]]
+    concludes.

@@ -1,0 +1,19 @@
+id: grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Comparing the two proofs.** The ideas differ in where the element of order $p$ outside $\langle x \rangle$ comes from. Proof A gets it for free: the $p$-th power map is a homomorphism, its kernel has order at least $p^2$, and so it sticks out of $\langle x \rangle$. Proof B makes it by hand, by the correction $y = x^{-j} b_1$, which is the non-abelian version of the correction in the abelian case. The cost is the same in both, and it is paid in the same place: the binomial coefficient $\binom{p}{2}$ must be divisible by $p$. In Proof A it is hidden inside [[grp.pgroups.p-th-power-map-class-two]], where $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$; in Proof B it is the sum $1 + r + \cdots + r^{p-1} \equiv p$. At $p = 2$ that sum is $1 + 3 = 4 \equiv 0 \pmod 4$, the correction cannot change $b_1^2$, and $Q_8$ is what is left (Exercise 15).
+
+  Proof B's Case 2 uses linear algebra in place of the commutator calculus, and it does not need the lesson on class two at all. It also shows where $H_p$ sits: it is $C_p^2 \rtimes C_p$ with the generator acting by a shear (Exercise 14). Proof B generalises to groups of order $p^n$ with a cyclic subgroup of index $p$ ([[grp.pgroups.cyclic-maximal-subgroup]]), where the same three steps (find $r$, cut it down, correct the outside element) are made. Proof A generalises in the other direction, to groups of class two: the exponent, read through the $p$-th power map, is what tells apart the two extraspecial groups of each order for odd $p$ ([[grp.pgroups.extraspecial-classification]]).
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 352
+  last: 387
+source_proof_group:
+- grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map
+- grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
+references:
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.extraspecial-classification
+- grp.pgroups.p-th-power-map-class-two

@@ -1,0 +1,15 @@
+id: grp.order.false-bounded-pairs-have-suprema.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $P = \lbrace a, b, c, d \rbrace$, with $a \le c$, $a \le d$, $b \le c$, $b \le d$ and no other relations between distinct elements. Then $c$ and $d$ are upper bounds of $\lbrace a, b \rbrace$, and they are the only ones. They are incomparable, so neither lies below the other, and $\lbrace a, b \rbrace$ has no supremum. No poset with fewer than four elements will do. Let $x$ and $y$ have a common upper bound. If they are comparable, the larger of the two is their supremum. If not, a common upper bound is a third element, distinct from both, and with three elements in all there is only one, which is then the least.
+
+  *Where the argument fails.* An upper bound exists; a least one needs the upper bounds to have a least element, and the set of upper bounds may have two minimal elements and no least one, as here. By statement 2 of [[grp.order.maximal-and-greatest]], in its form for least and minimal elements, a set of upper bounds with two minimal elements has no least element. The tempting argument needs the converse, that a minimal upper bound is least, and that converse is false.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 478
+  last: 486
+refutes: grp.order.false-bounded-pairs-have-suprema
+references:
+- grp.order.maximal-and-greatest

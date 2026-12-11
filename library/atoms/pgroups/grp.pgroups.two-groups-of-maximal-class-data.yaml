@@ -1,0 +1,24 @@
+id: grp.pgroups.two-groups-of-maximal-class-data
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the four families of $2$-groups: involutions, centre, derived subgroup).** Let $n \ge 4$, let $G$ be one of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ with its pair $(x, y)$, and put $z = x^{2^{n-2}}$. The elements outside $\langle x \rangle$ are the $x^c y$ with $0 \le c < 2^{n-1}$, and:
+
+  | | $D_{2^{n-1}}$ | $Q_{2^n}$ | $SD_{2^n}$ | $M_{2^n}$ |
+  |---|---|---|---|---|
+  | $(x^c y)^2$ | $e$ | $z$ | $e$ if $c$ is even, $z$ if $c$ is odd | $x^{2c(1 + 2^{n-3})}$ |
+  | order of $x^c y$ | $2$ | $4$ | $2$ if $c$ is even, $4$ if $c$ is odd | the order of $x^c$, or $2$ if $x^c = e$ |
+  | number of involutions | $2^{n-1} + 1$ | $1$ | $2^{n-2} + 1$ | $3$ |
+  | $Z(G)$ | $\lbrace e, z \rbrace$ | $\lbrace e, z \rbrace$ | $\lbrace e, z \rbrace$ | $\langle x^2 \rangle$, of order $2^{n-2}$ |
+  | $G'$ | $\langle x^2 \rangle$, of order $2^{n-2}$ | $\langle x^2 \rangle$ | $\langle x^2 \rangle$ | $\lbrace e, z \rbrace$ |
+
+  For $n = 3$ the columns for $D_4$ and $Q_8$ hold as written (with $z = x^2$, $5$ involutions against $1$, and $Z(G) = G' = \lbrace e, x^2 \rbrace$).
+
+  The first three families have a centre of order $2$ and a quotient $G/G'$ of order $4$, the least that a non-abelian $2$-group can have; these are $2$-groups *of maximal class* (their nilpotency class is $n - 1$, the largest possible for order $2^n$. In each family $G' = \langle x^2 \rangle$, and taking the commutator subgroup $[\langle x^{2^i} \rangle,G]$ gives $\langle x^{2^{i+1}} \rangle$, because $r-1$ is twice an odd number. See [[grp.nilpotent.dihedral-nilpotent]]). That they are the only $2$-groups of maximal class is true but is not proved in this lesson. The modular group is at the other extreme: its centre has index $4$ and its derived subgroup has order $2$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 244
+  last: 258
+references:
+- grp.nilpotent.dihedral-nilpotent

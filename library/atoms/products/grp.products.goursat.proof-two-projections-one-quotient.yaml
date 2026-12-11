@@ -1,0 +1,55 @@
+id: grp.products.goursat.proof-two-projections-one-quotient
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of Goursat's lemma: one quotient of $L$, seen from both sides.**
+
+  *Idea.* The two projections of $L$ have kernels $1 \times B_0$ and $A_0 \times 1$. Pushing each one further down to $A/A_0$ and to $B/B_0$ gives two surjections out of $L$ with the same kernel $A_0 \times B_0$, so by the first isomorphism theorem both quotients are $L/(A_0 \times B_0)$.
+
+  *Normality.* $G \times 1$ is normal in $G \times H$ ([[grp.products.factors-in-product]]), so $L \cap (G \times 1) = A_0 \times 1$ is normal in $L$. The restriction $q_1 : L \to A$ of $p_1$ is a surjective homomorphism, and the image of a normal subgroup under a surjective homomorphism is normal ([[grp.homs.image-of-normal-subgroup]]). So $A_0 = q_1(A_0 \times 1) \trianglelefteq A$. In the same way $B_0 \trianglelefteq B$.
+
+  *Two surjections with one kernel.* Let $\alpha : L \to A/A_0$ be $q_1$ followed by the quotient map, $\alpha(a, b) = aA_0$; it is a surjective homomorphism. Its kernel is $K = A_0 \times B_0$. For if $a \in A_0$ and $b \in B_0$ then $(a, e)$ and $(e, b)$ lie in $L$ and so does their product $(a, b)$, and $\alpha(a, b) = A_0$; and if $(a, b) \in L$ with $a \in A_0$, then $(a, e) \in L$ and $(e, b) = (a, e)^{-1}(a, b) \in L$, so $b \in B_0$. In the same way $\beta : L \to B/B_0$, $\beta(a, b) = bB_0$, is a surjective homomorphism with the same kernel $K$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $\alpha$ and $\beta$ induce isomorphisms $\bar\alpha : L/K \to A/A_0$ and $\bar\beta : L/K \to B/B_0$. Put $\theta_L = \bar\beta \circ \bar\alpha^{-1}$, an isomorphism. For $(a, b) \in L$,
+
+  $$\theta_L(aA_0) = \bar\beta\big(\bar\alpha^{-1}(aA_0)\big) = \bar\beta\big((a, b)K\big) = bB_0 .$$
+
+  Every coset $aA_0$ with $a \in A$ comes from some $(a, b) \in L$, so this property fixes $\theta_L$, and no other map has it.
+
+  *$L$ is the preimage of a graph.* The map $\pi : A \times B \to (A/A_0) \times (B/B_0)$, $\pi(a, b) = (aA_0, bB_0)$, is a surjective homomorphism with kernel $A_0 \times B_0 = K$. The graph $\Gamma = \lbrace (u, \theta_L(u)) : u \in A/A_0 \rbrace$ is a subgroup of the target because $\theta_L$ is a homomorphism, and by the display above $\pi(L) = \Gamma$ (each $u = aA_0$ is reached). $L$ is a subgroup of $A \times B$ containing $\ker \pi$, so by the correspondence theorem ([[grp.homs.correspondence]]) $L = \pi^{-1}(\pi(L)) = \pi^{-1}(\Gamma)$, which is the set of $(a, b) \in A \times B$ with $\theta_L(aA_0) = bB_0$. This proves part 1.
+
+  *Parts 2 and 3.* For a quintuple $Q$, $L_Q = \pi^{-1}(\Gamma_\theta)$ is the preimage of the subgroup $\Gamma_\theta = \lbrace (u, \theta(u)) \rbrace$ under a homomorphism, so it is a subgroup. That its projections, axis parts and map are $A$, $B$, $A_0$, $B_0$ and $\theta$ is the same five-line check as in Proof A, part 2, and part 3 follows as there; this proof borrows both.
+
+  *Part 4.* $L/K \cong A/A_0$, so by Lagrange's theorem $|L| = |K| \cdot |A/A_0| = |A_0|\,|B_0| \cdot |A|/|A_0| = |A| \cdot |B_0|$, and likewise $|L| = |A_0| \cdot |B|$ from $L/K \cong B/B_0$. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 260
+  last: 283
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
+- atom: grp.homs.correspondence
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
+legacy_target: grp.products.goursat
+references:
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.image-of-normal-subgroup
+- grp.products.factors-in-product
+annotations:
+  uses_note:
+  - '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
+  packaging:
+  - 'Direct: two applications of the first isomorphism theorem and one of the correspondence theorem.'

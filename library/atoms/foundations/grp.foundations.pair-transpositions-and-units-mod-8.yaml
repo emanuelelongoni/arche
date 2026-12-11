@@ -1,0 +1,34 @@
+id: grp.foundations.pair-transpositions-and-units-mod-8
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Squaring a product, twice.**
+
+  *Case 1: two transpositions of $S_3$.* Let $a = (1\,2)$ and $b = (1\,3)$, permutations of the set with elements $1, 2, 3$ ([[grp.zoo.s3]]). To find $ab$, follow each point through $b$ first and then through $a$: $1 \mapsto 3 \mapsto 3$, $3 \mapsto 1 \mapsto 2$, $2 \mapsto 2 \mapsto 1$. So $ab = (1\,3\,2)$, and
+
+  $$(ab)^2 = (1\,3\,2)(1\,3\,2) = (1\,2\,3).$$
+
+  On the other side $a^2 = b^2 = e$, so $a^2 b^2 = e$. Here $(ab)^2 \ne a^2 b^2$.
+
+  *Case 2: two units modulo $8$.* The residues $1, 3, 5, 7$ modulo $8$ form a group under multiplication ([[grp.zoo.units-mod-n]]). Let $a = 3$ and $b = 5$. Then $ab = 15 \equiv 7$ and $(ab)^2 = 49 \equiv 1$, while $a^2 = 9 \equiv 1$ and $b^2 = 25 \equiv 1$, so $a^2 b^2 \equiv 1$. Here $(ab)^2 = a^2 b^2$.
+
+  **Prompt.** Write both sides as words in the letters $a$ and $b$: $(ab)^2 = abab$ and $a^2b^2 = aabb$. In which positions do the two words differ? What decides, in each case, whether the two products are equal? In Case 1, compare $(ab)^2$ with $ba$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The words $abab$ and $aabb$ have the same first letter and the same last letter, and differ in the middle: $ba$ against $ab$. Multiplying an equation on the left by $a^{-1}$ and on the right by $b^{-1}$ can be undone by multiplying by $a$ and $b$ ([[grp.foundations.cancellation]]), so $abab = aabb$ holds exactly when $ba = ab$. In Case 2 multiplication of residues is commutative, so equality was bound to hold. In Case 1 the two products differ: $ab = (1\,3\,2)$, while $ba$ is $(1\,2\,3)$ ($1 \mapsto 2 \mapsto 2$, $2 \mapsto 1 \mapsto 3$, $3 \mapsto 3 \mapsto 1$). In fact $(ab)^2 = (1\,2\,3) = ba$: the square of $ab$ is the product in the other order, because $ab$ has order $3$, so $(ab)^2 = (ab)^{-1} = b^{-1}a^{-1} = ba$.
+
+  Case 2 shows one more thing. There every element squares to $1$, and the group is commutative. That is not a coincidence: [[grp.foundations.exponent-two-abelian]]. In Case 1 not every square is $e$; the square of $(1\,3\,2)$ is $(1\,2\,3)$.
+
+  </details>
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 132
+  last: 153
+references:
+- grp.foundations.cancellation
+- grp.foundations.exponent-two-abelian
+- grp.zoo.s3
+- grp.zoo.units-mod-n

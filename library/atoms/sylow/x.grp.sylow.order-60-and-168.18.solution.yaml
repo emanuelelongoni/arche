@@ -1,0 +1,43 @@
+id: x.grp.sylow.order-60-and-168.18.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $|N_G(P)| = 60/n_5 = 10$.
+
+  (b) Let $L$ be a subgroup with $|L| \in \lbrace 3, 4, 6 \rbrace$, and suppose $P$ normalises $L$. Then $PL = LP$, since $P \le N_G(L)$, so $PL$ is a subgroup ([[grp.cosets.product-is-subgroup]]), of order $5|L| \in \lbrace 15, 20, 30 \rbrace$ ([[grp.cosets.product-formula]]), since $P \cap L = \lbrace e \rbrace$ by coprimality. In each case $PL$ has exactly one subgroup of order $5$: order $15$ by [[grp.sylow.order-pq-structure]], order $20$ because $n_5$ divides $4$ and is $1$ modulo $5$, order $30$ by [[grp.sylow.order-30]]. So $P$ is normal in $PL$, and $PL \le N_G(P)$. But $|PL| \ge 15 > 10$. This contradiction proves (b).
+
+  (c) A normal subgroup of order $3$, $4$ or $6$ is normalised by $P$, which (b) forbids. A normal subgroup $N$ of order $12$ has a normal Sylow $2$- or $3$-subgroup $M$ ([[grp.sylow.order-12]], part 1), which is the only subgroup of $N$ of its order and so characteristic in $N$, hence normal in $G$ ([[grp.homs.characteristic-subgroup]]), of order $4$ or $3$; that has just been ruled out.
+
+  (d) Order $2$. If $|N| = 2$, then $PN$ has order $10$, and $P$ is normal in it; so $PN \le N_G(P)$, which has order $10$, and there is no contradiction. In the proof of [[grp.sylow.order-60-several-sylow-5]] this case is done by passing to $G/N$, of order $30$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 820
+  last: 847
+solves: x.grp.sylow.order-60-and-168.18
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.characteristic-subgroup
+- grp.sylow.false-every-allowed-count-occurs
+- grp.sylow.order-12
+- grp.sylow.order-30
+- grp.sylow.order-60-several-sylow-5
+- grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup
+- grp.sylow.order-pq-structure
+- grp.sylow.product-with-normal-p-subgroup
+- tech.pass-through-a-characteristic-subgroup
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - Step 2 of [[grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup]] makes the same
+    passage to a characteristic subgroup; enlarging a normaliser to rule out a Sylow number is used in
+    [[grp.sylow.false-every-allowed-count-occurs]]; the product of a subgroup with a normalised one is
+    [[grp.sylow.product-with-normal-p-subgroup]].

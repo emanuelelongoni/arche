@@ -1,0 +1,15 @@
+id: grp.homs.false-preimage-of-image.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The same $f : V_4 \to C_2$ and $A = \langle a \rangle$: $f(A) = C_2$, whose preimage is all of $V_4$, of order $4$, while $A$ has order $2$.
+
+  *Where the argument fails.* $f^{-1}(f(A))$ collects every element with the same value as some element of $A$, and $ab$ has the same value as $e$. In general $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], and that equals $A$ exactly when $\ker f \subseteq A$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 355
+  last: 363
+refutes: grp.homs.false-preimage-of-image
+references:
+- grp.homs.image-preimage-formulas

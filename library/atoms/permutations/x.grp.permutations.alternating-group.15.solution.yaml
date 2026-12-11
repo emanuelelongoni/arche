@@ -1,0 +1,31 @@
+id: x.grp.permutations.alternating-group.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $D \le A_n$ exactly when $n \equiv 1 \pmod 4$. In general:
+
+  - *$n$ odd.* All rotations are even. The reflections are all even if $n \equiv 1 \pmod 4$ and all odd if $n \equiv 3 \pmod 4$.
+  - *$n$ even.* A rotation by $k$ steps is even exactly when $k$ is even. If $n \equiv 0 \pmod 4$, the reflections in lines through two vertices are odd and those through midpoints of two sides are even; if $n \equiv 2 \pmod 4$ it is the other way round.
+
+  *Rotations.* The rotation by one step is the $n$-cycle $r = (1\,2\,\dots\,n)$, of sign $(-1)^{n-1}$; the rotation by $k$ steps is $r^k$, of sign $(-1)^{k(n-1)}$.
+
+  *Reflections.* If $n$ is odd, each reflection fixes one vertex and swaps the other $n - 1$ in $(n-1)/2$ pairs, so its sign is $(-1)^{(n-1)/2}$, which is $1$ exactly when $n \equiv 1 \pmod 4$. If $n$ is even, a reflection through two opposite vertices fixes them and swaps the rest in $(n-2)/2$ pairs, and a reflection through the midpoints of two opposite sides swaps all vertices in $n/2$ pairs. If $n \equiv 0 \pmod 4$, $(n-2)/2$ is odd and $n/2$ is even; if $n \equiv 2 \pmod 4$, the reverse.
+
+  *When $D \le A_n$.* For $n$ even, $r$ is odd. For $n$ odd, all rotations are even and the reflections are even exactly when $n \equiv 1 \pmod 4$. In every other case exactly $n$ of the $2n$ symmetries are even, as [[grp.permutations.subgroup-half-even]] requires. For $n = 3$ the even part is the rotations, $A_3$; for $n = 4$ it is the Klein four-group of the example of this lesson.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 871
+  last: 893
+solves: x.grp.permutations.alternating-group.15
+techniques: []
+references:
+- grp.permutations.subgroup-half-even
+- grp.zoo.dn
+- grp.zoo.s4
+annotations:
+  technique_note:
+  - None from the registry. Each sign is read off from the cycle type of a symmetry.
+  related_uses:
+  - The data sheet of the dihedral groups is [[grp.zoo.dn]]. The same count for the rotations of a cube
+    acting on its vertices or faces is a question about [[grp.zoo.s4]].

@@ -1,0 +1,40 @@
+id: grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that $V$ is a normal subgroup: a whole class, closed under products.**
+
+  *Idea.* $d_1, d_2, d_3$ are all the permutations of cycle type $2, 2$, so they form one class; with $e$ they are closed under products; a subgroup that is a union of classes is normal.
+
+  *Products.* Multiplying right to left, $d_1 d_2 = (1\,2)(3\,4)(1\,3)(2\,4)$ sends $1 \mapsto 3 \mapsto 4$, $4 \mapsto 2 \mapsto 1$, $2 \mapsto 4 \mapsto 3$ and $3 \mapsto 1 \mapsto 2$, so $d_1 d_2 = (1\,4)(2\,3) = d_3$. Each $d_i$ is a product of two disjoint transpositions, so $d_i^2 = e$ and $d_i^{-1} = d_i$. Then $d_2 d_1 = d_2^{-1} d_1^{-1} = (d_1 d_2)^{-1} = d_3^{-1} = d_3$. Multiplying $d_1 d_2 = d_3$ on the left by $d_1$ gives $d_2 = d_1 d_3$, and inverting gives $d_2 = d_3 d_1$; multiplying $d_2 d_1 = d_3$ on the left by $d_2$ gives $d_1 = d_2 d_3$, and inverting gives $d_1 = d_3 d_2$. So the product of two different elements of $\lbrace d_1, d_2, d_3 \rbrace$ is the third, in either order, and the square of each is $e$. Hence $V$ is closed under products, contains $e$ and contains the inverse of each of its elements: it is a subgroup, and it is abelian, with every element other than $e$ of order $2$.
+
+  *Normal.* The elements of $S_4$ of cycle type $2, 2$ are exactly $d_1, d_2, d_3$: such an element is determined by the partner of $1$, which is $2$, $3$ or $4$. By [[grp.permutations.conjugacy-is-cycle-type]] they form one conjugacy class of $S_4$. So $V$ is the union of the classes $\lbrace e \rbrace$ and $\lbrace d_1, d_2, d_3 \rbrace$, and by [[grp.permutations.normal-iff-union-of-classes]] the subgroup $V$ is normal.
+
+  *In $A_4$.* Each $d_i$ is a product of two transpositions, so it is even ([[grp.permutations.alternating-group]]).
+
+  *Points.* Each $d_i$ consists of two $2$-cycles covering all four points, so it moves every point. The elements $e, d_1, d_2, d_3$ send $1$ to $1, 2, 3, 4$ respectively. For any $i$, two different elements $v, w$ of $V$ cannot send $i$ to the same point: if $v(i) = w(i)$ then $w^{-1} v$ fixes $i$, so $w^{-1} v = e$ and $v = w$. So the four elements of $V$ send $i$ to four different points, and exactly one of them sends $i$ to a given $j$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 244
+  last: 259
+cited_uses:
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.alternating-group]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.alternating-group]].'
+- atom: grp.permutations.normal-iff-union-of-classes
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.alternating-group]].'
+legacy_target: grp.permutations.klein-four-in-s4
+references:
+- grp.permutations.alternating-group
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.normal-iff-union-of-classes
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.alternating-group]].'
+  packaging:
+  - Direct.

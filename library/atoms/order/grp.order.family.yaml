@@ -1,0 +1,18 @@
+id: grp.order.family
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (indexed family).** Let $I$ be a set. A *family indexed by $I$* is a set $x$ of ordered pairs ([[grp.order.cartesian-product]]) such that every pair in $x$ has its first entry in $I$ and every $i \in I$ is the first entry of exactly one pair in $x$. That pair is $(i, x_i)$: $x_i$ is the *value* of the family at $i$, and the family is written $(x_i)_{i \in I}$. For a set $X$, it is a *family of elements of $X$* if every value lies in $X$, that is, if $x \subseteq I \times X$; then $x$ is a total, single-valued relation from $I$ to $X$, the graph of exactly one map $I \to X$ ([[grp.order.binary-relation]]), and the family is often spoken of as that map. A family carries no codomain: a family of elements of $X$ is also a family of elements of every set that contains $X$. The set $I$ is the *index set*, and the *members* of the family are its values, the elements of the set $\lbrace x_i : i \in I \rbrace$. When $I = [n]$ a family is a *finite sequence* or *$n$-tuple* $(x_1, \dots, x_n)$; when $I$ is the set of positive whole numbers it is a *sequence*.
+
+  A *family of sets* $(X_i)_{i \in I}$ is a family whose members are sets; a *family of subsets* of $X$ is a family $(A_i)_{i \in I}$ with every $A_i \subseteq X$, that is, a family of elements of the power set of $X$.
+
+  A family is not the set of its members. Two families are equal when they are equal as sets of pairs, that is, exactly when they have the same index set and the same value at every index. So the order of the indices matters and repetitions are allowed: $A_i = A_j$ with $i \ne j$ is possible. Forgetting the indices but keeping the repetitions turns a family with finitely many indices into the multiset of its members, on any set that contains its members ([[grp.order.multiset]]): the multiplicity of $A$ is the number of indices $i$ with $A_i = A$, and is $0$ off the members. In the formulation of a multiset as pairs over its support it is the same whatever that set is. Forgetting the repetitions as well leaves the set of members.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 104
+  last: 110
+references:
+- grp.order.binary-relation
+- grp.order.cartesian-product
+- grp.order.multiset

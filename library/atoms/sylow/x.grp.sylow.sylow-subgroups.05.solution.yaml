@@ -1,0 +1,28 @@
+id: x.grp.sylow.sylow-subgroups.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $\mathrm{Syl}_3(D_6) = \lbrace \langle r^2 \rangle \rbrace$, so $n_3 = 1$. $\mathrm{Syl}_2(D_6)$ consists of the three subgroups $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$ for $i = 0, 1, 2$, so $n_2 = 3$.
+
+  *Element orders.* From $s r s = r^{-1}$ we get $s r^j = r^{-j} s$, so $(r^i s)^2 = r^i r^{-i} s s = e$: every reflection $r^i s$ has order $2$. The rotation $r^j$ has order $6/\gcd(j, 6)$: orders $1, 6, 3, 2, 3, 6$ for $j = 0, \dots, 5$. So the elements of order $3$ are $r^2, r^4$, the elements of order $2$ are $r^3$ and the six reflections, and no element has order $4$.
+
+  *$p = 3$.* $|D_6| = 12 = 4 \cdot 3$, so a $3$-subgroup has order $1$ or $3$, and the subgroups of order $3$ are Sylow by [[grp.sylow.first-facts]] (c). A subgroup of order $3$ consists of $e$ and two elements of order $3$, so it is $\langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$, and it contains $\lbrace e \rbrace$. So $n_3 = 1$.
+
+  *$p = 2$.* A $2$-subgroup has order $1$, $2$ or $4$, and the subgroups of order $4$ are Sylow by (c). A subgroup $K$ of order $4$ has no element of order $4$, so it is $e$ and three elements of order $2$. Its three elements of order $2$ cannot all be reflections: for $i \ne j$, $r^i s \cdot r^j s = r^{i-j}$ is a rotation other than $e$, and it would lie in $K$. So $K$ contains a rotation of order $2$, which can only be $r^3$, and then $K$ contains $r^3$ and two reflections $r^i s$ and $r^3 \cdot r^i s = r^{i+3} s$. Conversely, for each $i$ the set $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$ is closed: $r^3$ commutes with $s$ (since $s r^3 s = r^{-3} = r^3$) and with every rotation, each element is its own inverse, and $r^i s \cdot r^{i+3} s = r^{-3} = r^3$. The six reflections pair off as $\lbrace s, r^3 s \rbrace$, $\lbrace rs, r^4 s \rbrace$, $\lbrace r^2 s, r^5 s \rbrace$, giving three subgroups of order $4$. Every element of order $2$ lies in one of them, so every $2$-subgroup of order $1$ or $2$ lies in one, and none of order $4$ lies in another. So $n_2 = 3$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 439
+  last: 458
+solves: x.grp.sylow.sylow-subgroups.05
+techniques: []
+references:
+- grp.sylow.first-facts
+annotations:
+  technique_note:
+  - None from the registry. Element orders are listed from the relation $s r s = r^{-1}$, and the maximal
+    $2$-subgroups are then forced.
+  related_uses:
+  - The Sylow subgroups of every dihedral group are found in the lesson on Sylow subgroups in concrete
+    groups. The same three subgroups of order $4$ meet in $\langle r^3 \rangle$, which is $O_2(D_6)$ (Exercise
+    17).

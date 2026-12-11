@@ -1,0 +1,43 @@
+id: x.tech.bezout-on-exponents.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* In (a) the exponent $14$ shares the factor $2$ with the order $20$, so the move does not start as it stands: run with $\gcd(14, 20) = 2$ it would only show that $g^{14}$ has the same powers as $g^2$, and the order of $g^2$ would still be wanted. An order is asked for, and the direct route is to solve the divisibility that says when a power of $g^{14}$ is $e$. In (b) a power is to be undone, but the exponent $6$ also shares the factor $2$ with $20$, so the move cannot undo the sixth power at once. Split it as $x^6 = (x^2)^3$: the cube can be undone, since $3$ is coprime to $10$, and $10$ kills $x^2$. What remains, an equation $x^2 = g^i$ with a known $i$, is a congruence to solve, and it has two solutions.
+
+  **Answer.** (a) $10$. (b) $x = g^4$ and $x = g^{14}$.
+
+  (a) For an integer $k$, $(g^{14})^k = g^{14k}$ is $e$ exactly when $20$ divides $14k$ ([[grp.foundations.order-of-element]]), that is, when $10$ divides $7k$. Since $7$ and $10$ are coprime, that happens exactly when $10$ divides $k$. The least positive such $k$ is $10$, so $|g^{14}| = 10$.
+
+  (b) Let $x$ be a power of $g$ with $x^6 = g^4$, and put $y = x^2$. Then $y^3 = g^4$, and $y^{10} = x^{20} = e$. Since $3 \cdot 7 = 21 = 2 \cdot 10 + 1$,
+
+  $$y = y^{21} \, (y^{10})^{-2} = (y^3)^7 = g^{28} = g^8 .$$
+
+  So $x^2 = g^8$. Write $x = g^j$ with $0 \le j < 20$; then $g^{2j} = g^8$ says that $20$ divides $2j - 8$, that is, $10$ divides $j - 4$, so $j = 4$ or $j = 14$. Both are solutions: $(g^4)^6 = g^{24} = g^4$ and $(g^{14})^6 = g^{84} = g^{4} (g^{20})^4 = g^4$.
+
+  Without the split the move does not start: $\gcd(6, 20) = 2$, and indeed the sixth-power map on the powers of $g$ is not injective, since $g^4$ and $g^{14}$ have the same sixth power. The answer covers only the powers of $g$; other elements of $G$ might also have sixth power $g^4$ (Exercise 12 is about roots outside the powers of $g$).
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 243
+  last: 272
+solves: x.tech.bezout-on-exponents.01
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j
+    = e$ exactly when $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b),
+    applied to $x^2$ after splitting off the common factor $2$.'
+references:
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- grp.foundations.powers-of-a-power
+- grp.zoo.cn-generators.proof-bezout
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j = e$ exactly
+    when $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b), applied to
+    $x^2$ after splitting off the common factor $2$.'
+  related_uses:
+  - '[[grp.foundations.order-of-power]] is (a) in general; [[grp.foundations.powers-of-a-power]] is the
+    move used in (b), stated in general; [[grp.zoo.cn-generators.proof-bezout]] uses it to find the generators
+    of a cyclic group.'

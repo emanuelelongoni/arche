@@ -1,0 +1,38 @@
+id: x.grp.actions.subgroups-and-subsets.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $N_{S_4}(V) = S_4$, $C_{S_4}(V) = V$, quotient of order $6$; every one of the $6$ automorphisms of $V$ is obtained. $N_{S_4}(W)$ is the group of order $8$ with elements $e$, $(1\,2)$, $(3\,4)$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, $(1\,3\,2\,4)$, $(1\,4\,2\,3)$; $C_{S_4}(W) = W$; quotient of order $2$; the automorphisms obtained are the identity and the one swapping $(1\,2)$ and $(3\,4)$ and fixing $(1\,2)(3\,4)$.
+
+  *$V$.* $V$ is the identity together with all three elements of cycle type $(2,2)$, and conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so $V$ is normal and $N_{S_4}(V) = S_4$. The class of $(1\,2)(3\,4)$ has $3$ elements, so its centraliser has $24/3 = 8$ elements; it is the set of permutations preserving the splitting of $1,2,3,4$ into $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$. Likewise the centraliser of $(1\,3)(2\,4)$ is the set of permutations preserving the splitting into $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$. An element commuting with every element of $V$ preserves both splittings. Of the $8$ permutations preserving $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$, listed in the answer for $N_{S_4}(W)$ below, exactly $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ also preserve $\lbrace 1, 3 \rbrace$, $\lbrace 2, 4 \rbrace$: the transpositions $(1\,2)$ and $(3\,4)$ send $\lbrace 1, 3 \rbrace$ to $\lbrace 2, 3 \rbrace$ and $\lbrace 1, 4 \rbrace$, and the $4$-cycles $(1\,3\,2\,4)$ and $(1\,4\,2\,3)$ send it to $\lbrace 3, 2 \rbrace$ and $\lbrace 4, 1 \rbrace$. So $C_{S_4}(V) \subseteq V$, and $V$ is abelian, so $C_{S_4}(V) = V$. The quotient has order $24/4 = 6$.
+
+  By [[grp.homs.n-over-c]], $N/C$ embeds in $\mathrm{Aut}(V)$. An automorphism of $V$ fixes $e$ and permutes the three other elements, and it is determined by that permutation, so $\mathrm{Aut}(V)$ has at most $3! = 6$ elements. The embedded copy of $N/C$ already has $6$. So $\mathrm{Aut}(V)$ has exactly $6$ elements and every one of them is conjugation by some permutation.
+
+  *$W$.* Conjugating $W$ by $\sigma$ gives $\lbrace e, (\sigma 1\, \sigma 2), (\sigma 3\, \sigma 4), (\sigma 1\, \sigma 2)(\sigma 3\, \sigma 4) \rbrace$, which is $W$ exactly when $\sigma$ preserves the splitting $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$. Those are the $8$ permutations listed. An element commuting with $(1\,2)$ maps $\lbrace 1, 2 \rbrace$ to itself, so its centraliser has the $4$ elements of $W$ ($24/6 = 4$, as the class of $(1\,2)$ has $6$ elements); $W$ is abelian, so $C_{S_4}(W) = W$, and the quotient has order $2$. Conjugation by $(1\,3)(2\,4)$ sends $(1\,2) \mapsto (3\,4)$, $(3\,4) \mapsto (1\,2)$ and $(1\,2)(3\,4)$ to itself. No element can move $(1\,2)(3\,4)$ to $(1\,2)$, because conjugation keeps cycle type. So only $2$ of the $6$ automorphisms of $W$ are obtained.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 682
+  last: 701
+solves: x.grp.actions.subgroups-and-subsets.12
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.conjugate-by-relabelling]].'
+references:
+- grp.homs.n-over-c
+- grp.permutations.conjugacy-is-cycle-type
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - 'The same map to $\mathrm{Aut}(V)$ gives the homomorphism $S_4 \to S_3$ with kernel $V$, so $S_4/V
+    \cong S_3$. The bound by $|\mathrm{Aut}(H)|$ can force a normal subgroup to be central: if $H$ is
+    normal of order $2$, then $N_G(H) = G$ and $\mathrm{Aut}(H)$ is trivial, so $G/C_G(H)$ is trivial
+    and $H$ lies in the centre. In [[grp.sylow.order-pq]] the same map, from a subgroup of order $p$ to
+    the automorphisms of a normal subgroup of order $q$, can be non-trivial only when $p$ divides $q -
+    1$.'

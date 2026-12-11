@@ -1,0 +1,277 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.crt",
+    "title": "The Chinese remainder theorem for cyclic groups",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Every statement is about a direct product of groups, with the componentwise operation."
+      },
+      {
+        "id": "grp.products.order-in-product",
+        "reason": "Proof A of Theorem 1, Proof A of Theorem 4, part 1 of the proof of Theorem 7, the Remark after Proof A of Theorem 1, the examples of four factors and of Z/4 x Z/6, the false statements that drop the coprimality from Theorems 1 and 4, and the solutions of Exercises 2, 7, 8, 10, 18 and 19 compute the order of an element of a product as the least common multiple of the orders of its entries."
+      },
+      {
+        "id": "grp.products.product-abelian-iff",
+        "reason": "Proof B of Theorem 4 uses part 2 of that proposition, that the factors of a cyclic direct product are cyclic."
+      },
+      {
+        "id": "grp.products.product-commutative-associative",
+        "reason": "Proof B of Theorem 4, the proof of Theorem 7 and the solutions of Exercises 3 and 13 regroup and reorder the factors of a product up to isomorphism."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Theorem 5 says that a cyclic group is the internal direct product of several of its subgroups, in the sense of that theorem."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "Proof B of Theorem 4, the last paragraph of Proof A of Theorem 4, the solutions of Exercises 6 and 9 and the notation C_n use that a cyclic group of order n is isomorphic to Z/n, and an infinite one to Z."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Proof A of Theorem 1, part 1 of the proof of Theorem 9 and the solution of Exercise 13 use that a power or multiple of an element is the identity exactly when the order of the element divides the exponent."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The proof of Theorem 5 and the solution of Exercise 8 use |g^k| = n / gcd(n, k) when |g| = n."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Proof A of Theorem 4 and the solution of Exercise 9 use that a subgroup of a cyclic group is cyclic; the solutions of Exercises 9 and 16 use that a cyclic group of order n has exactly one subgroup of each order dividing n (in Exercise 9, that a subgroup of prime order p exists in each of two factors)."
+      },
+      {
+        "id": "grp.foundations.elements-of-order-d-in-cyclic",
+        "reason": "Proof D of Theorem 1 uses that a cyclic group has at most p - 1 elements of prime order p, and the solution of Exercise 15(b) that it has at most one element of order 2."
+      },
+      {
+        "id": "grp.foundations.generators-of-cyclic",
+        "reason": "Proof A of Theorem 6 uses that a residue coprime to q generates Z/q; the solutions of Exercises 8 and 12 count the generators of a cyclic group of order n as phi(n)."
+      },
+      {
+        "id": "grp.foundations.lattice-of-z",
+        "reason": "Bezout's identity mZ + nZ = gcd(m, n) Z is used in Proof C of Theorem 1, the proof of Theorem 5, the proof of Theorem 9 and the solution of Exercise 11; mZ cap nZ = lcm(m, n) Z is used in Proof B of Theorem 1, the proof of Lemma 3 (extended there to several integers by induction) and the solutions of Exercises 4(c), 11 and 20."
+      },
+      {
+        "id": "grp.foundations.order-divides-group-order",
+        "reason": "Proof A of Theorem 4, the proof of Theorem 9, the false statement that U(n) is always cyclic and the solutions of Exercises 7 and 13 use that the order of an element of a finite group divides the order of the group."
+      },
+      {
+        "id": "grp.foundations.units-mod-n",
+        "reason": "Theorem 8 is about the unit groups modulo n, and Euler's phi is defined as their order."
+      },
+      {
+        "id": "grp.cosets.fermat-euler",
+        "reason": "Proof B of Theorem 2 uses that z^phi(m) = 1 mod m when gcd(z, m) = 1."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The maps of Theorems 1 and 2 are homomorphisms, and kernels are used in Proof B of Theorem 1."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of Theorem 1 identifies the image of Z in Z/m x Z/n with Z modulo the kernel."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Theorem 9 and the solution of Exercise 17 are about the automorphism group of a product."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The last part of Theorem 8 and the solution of Exercise 17 identify Aut(C_n) with the unit group modulo n."
+      },
+      {
+        "id": "grp.foundations.isomorphism-preserves-order",
+        "reason": "The solutions of Exercises 3 and 6 tell groups apart by the orders of their elements."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solution of Exercise 19 uses that a finite group whose order is divisible by a prime p has an element of order p."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The solution of Exercise 16 uses the list of the six subgroups of S_3."
+      }
+    ],
+    "techniques": [
+      "tech.compute-order-as-lcm",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.compare-sizes-to-force-equality",
+      "tech.bezout-on-exponents",
+      "tech.count-elements-by-order",
+      "tech.map-into-a-product-by-components",
+      "tech.argue-one-prime-at-a-time",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.distinguish-by-an-invariant",
+      "tech.count-two-ways",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.fibres-are-cosets"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.crt",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.commuting-coprime-orders",
+        "reason": "In Z/m x Z/n the generator (1, 1) is the sum of the commuting elements (1, 0) and (0, 1), of coprime orders m and n, and its order mn is what that theorem gives."
+      },
+      {
+        "from": "grp.products.crt",
+        "rel": "uses",
+        "to": "grp.products.order-in-product",
+        "reason": "Proof A decides whether Z/m x Z/n is cyclic from the order lcm(m, n) of (1, 1), which is given by that theorem."
+      },
+      {
+        "from": "grp.products.crt-congruences",
+        "rel": "generalises",
+        "to": "grp.products.crt",
+        "reason": "Theorem 2 is the statement of Theorem 1 for r pairwise coprime moduli; for r = 2 it is the implication (1) implies (2) of Theorem 1(b), since Theorem 2 assumes the moduli coprime."
+      },
+      {
+        "from": "grp.products.product-of-cyclics-cyclic-iff",
+        "rel": "generalises",
+        "to": "grp.products.crt",
+        "reason": "Theorem 4 with two factors Z/m and Z/n is the equivalence of statements 1 and 3 of Theorem 1(b)."
+      },
+      {
+        "from": "grp.products.cyclic-coprime-splitting",
+        "rel": "generalises",
+        "to": "grp.foundations.coprime-factorisation",
+        "reason": "The case n = 2 of Theorem 5 splits an element of order d_1 d_2, with d_1 and d_2 coprime, into commuting powers of orders d_1 and d_2."
+      },
+      {
+        "from": "grp.products.crt-prime-powers",
+        "rel": "specialises",
+        "to": "grp.abelian.primary-decomposition",
+        "reason": "Theorem 6 is the primary decomposition of the finite abelian group Z/n; its p-primary part is the subgroup of order p^a."
+      },
+      {
+        "from": "grp.products.crt-units",
+        "rel": "uses",
+        "to": "grp.homs.aut-of-cyclic",
+        "reason": "With Aut(Z/n) identified with the unit group modulo n, Theorem 8 gives Aut(C_mn) isomorphic to Aut(C_m) x Aut(C_n) for coprime m and n."
+      },
+      {
+        "from": "grp.products.crt-units",
+        "rel": "illuminates",
+        "to": "grp.foundations.totient-multiplicative",
+        "reason": "Counting the two sides of the isomorphism of Theorem 8 gives phi(mn) = phi(m) phi(n) for coprime m and n."
+      },
+      {
+        "from": "grp.products.aut-of-coprime-product",
+        "rel": "specialises",
+        "to": "grp.products.goursat",
+        "reason": "In Goursat's description of a subgroup by an isomorphism A/A_0 -> B/B_0, the order of A/A_0 divides |G| and that of B/B_0 divides |H|; when these are coprime both quotients are trivial and the subgroup is A x B, which is part 2 of Theorem 9."
+      },
+      {
+        "from": "grp.products.aut-of-coprime-product",
+        "rel": "specialises",
+        "to": "grp.products.aut-of-product-factorwise",
+        "reason": "That theorem identifies Aut(G) x Aut(H) with the automorphisms preserving G x 1 and 1 x H; part 1 of Theorem 9 shows that every automorphism does so when the orders are coprime."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/crt.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 16 changed units, the units with an error or gap in round 1, and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 97,
+      "last": 108,
+      "text": "# The Chinese remainder theorem for cyclic groups\n\nThroughout, for an integer $n \\ge 1$, $\\mathbb{Z}/n$ is the group of residues modulo $n$ under addition, and $x \\bmod n$ is the residue of an integer $x$. It is cyclic of order $n$, generated by $1$, and every cyclic group of order $n$ is isomorphic to it ([[grp.foundations.cyclic-classification]]); $C_n$ stands for a cyclic group of order $n$ written multiplicatively. For positive integers $m, n$, $\\gcd(m, n) \\cdot \\operatorname{lcm}(m, n) = mn$. *Bezout's identity*: there are integers $u, v$ with $um + vn = \\gcd(m, n)$; this is the statement $m\\mathbb{Z} + n\\mathbb{Z} = \\gcd(m, n)\\mathbb{Z}$ of [[grp.foundations.lattice-of-z]], which also gives $m\\mathbb{Z} \\cap n\\mathbb{Z} = \\operatorname{lcm}(m, n)\\mathbb{Z}$. Integers $m_1, \\dots, m_r$ are *pairwise coprime* if $\\gcd(m_i, m_j) = 1$ whenever $i \\ne j$. Two facts of arithmetic are used often, both consequences of Euclid's lemma (a prime dividing a product divides a factor):\n\n- (E1) if $c$ is coprime to each of $b_1, \\dots, b_k$, then $c$ is coprime to $b_1 \\cdots b_k$;\n- (E2) if pairwise coprime integers $m_1, \\dots, m_r$ all divide $z$, then $m_1 \\cdots m_r$ divides $z$.\n\nFor (E1): a prime dividing $c$ and the product would divide some $b_j$. For (E2), induct on $r$: if $P = m_1 \\cdots m_{r-1}$ divides $z$, write $z = Py$; then $m_r$ divides $Py$ and is coprime to $P$ by (E1), so $m_r$ divides $y$: by Bezout $1 = uP + v m_r$ for some integers $u, v$, so $y = u(Py) + v m_r y = uz + v m_r y$, and $m_r$ divides both terms. Hence $P m_r$ divides $z$.\n\n## Two cases first"
+    },
+    {
+      "first": 141,
+      "last": 142,
+      "text": "## Statements"
+    },
+    {
+      "first": 208,
+      "last": 209,
+      "text": "## Proofs"
+    },
+    {
+      "first": 451,
+      "last": 452,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 536,
+      "last": 537,
+      "text": "## Exercises"
+    },
+    {
+      "first": 989,
+      "last": 1059,
+      "text": "## Techniques in this lesson\n\n**[[tech.bezout-on-exponents]]: when coprime integers appear, write $1$ as an integer combination of them.** This is the reflex the lesson trains most. Here the combination splits something into components of coprime orders: in Proof C of [[grp.products.crt]] it splits a residue modulo $mn$ into a part that only $m$ sees and a part that only $n$ sees; in the proof of [[grp.products.cyclic-coprime-splitting]] it splits a generator $a$ of a cyclic group of order $d_1 \\cdots d_n$ as $a = \\prod a_i^{k_i}$ with $a_i$ of order $d_i$, which is where the inverse of the decomposition comes from; in the proof of [[grp.products.aut-of-coprime-product]] the power $(g, h)^{vb}$ pulls the first entry out of a pair. The same move with Euler's theorem in place of Bezout gives Proof B of [[grp.products.crt-congruences]]. Where else: [[grp.foundations.coprime-factorisation]]; [[grp.foundations.order-of-power]]; [[grp.abelian.primary-decomposition]].\n\n**[[tech.compute-order-as-lcm]]: the order of a tuple is the lcm of the orders of its entries.** Used in Proof A of [[grp.products.crt]], Proof A of [[grp.products.product-of-cyclics-cyclic-iff]], and Exercises 2, 7 and 8. Where else: [[grp.permutations.order-from-cycle-type]]; [[grp.foundations.commuting-coprime-orders]]; [[grp.abelian.exponent]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: compute a kernel and apply the first isomorphism theorem.** Used in Proof B of [[grp.products.crt]], where $\\mathbb{Z}/\\operatorname{lcm}(m, n)$ is identified with the image of $\\mathbb{Z}$. Where else: [[grp.homs.first-isomorphism]]; [[grp.homs.third-isomorphism]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion or injectivity, let the count do the rest.** Used in Proofs A and B of [[grp.products.crt]], the proof of [[grp.products.cyclic-coprime-splitting]] (an injective map between groups of order $d$), part 1 of the proof of [[grp.products.crt-general-gcd]] (the image inside $D$, both of size $l$), and Exercise 4(a). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].\n\n**[[tech.count-elements-by-order]]: count solutions of $x^d = e$.** Used in Proof D of [[grp.products.crt]] ($p^2 - 1$ elements of order $p$ against $p - 1$) and in Exercise 15(b) (four square roots of $1$ against at most two). Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.zoo.units-mod-n]].\n\n**[[tech.map-into-a-product-by-components]]: reduce modulo each modulus.** Every version of the theorem starts from the map $x \\mapsto (x \\bmod m_1, \\dots, x \\bmod m_r)$, whose kernel is the intersection of the $m_i\\mathbb{Z}$; it is tagged in Exercise 4(a), where the solution has to build and analyse the map. Where else: [[grp.cosets.poincare]]; [[grp.products.internal-direct-product]].\n\n**[[tech.argue-one-prime-at-a-time]]: split along prime powers, treat each prime, reassemble.** Used in part 2 of the proof of [[grp.products.crt-general-gcd]] (the primes where $m$ has the larger power go one way, the rest the other), and in Exercises 1(b) and (c), 12(a), 13 and 15(a). Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.finite-structure]]; [[grp.nilpotent.finite-characterisation]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: an order dividing two coprime numbers is $1$.** Used in part 1 of the proof of [[grp.products.aut-of-coprime-product]]: $|h|$ divides $|H|$, and $h^{|G|} = e$ makes it divide $|G|$ too. Where else: [[grp.products.coprime-normal-subgroups]]; [[grp.foundations.commuting-coprime-orders]]; [[grp.sylow.order-pq]].\n\n**[[tech.distinguish-by-an-invariant]]: count elements of a given order.** Used in Exercise 3. Where else: [[grp.products.eg-abelian-groups-of-order-8]]; [[grp.abelian.finite-structure]].\n\n**[[tech.count-two-ways]]: one set, two counts.** Used in Exercises 8(b) and 12(b), where the generators of a cyclic group are counted directly and through a product. Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a map out of a cyclic group is its value on a generator.** Used in Exercise 14. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.products.aut-of-elementary-abelian]].\n\n**[[tech.fibres-are-cosets]]: the fibres of a homomorphism are the cosets of its kernel.** Used in Exercise 20. Where else: [[grp.homs.first-isomorphism]]; [[grp.actions.orbit-stabiliser]].\n\nExercises 5, 6, 9, 10, 11, 16, 17, 18 and 19 use none of these techniques; each says so in its solution, with what it uses in their place. The idempotent move of Proof C of [[grp.products.crt]], Exercise 1(a) and the examples (find the residue that is $1$ modulo one modulus and $0$ modulo the others, then combine) is not yet a technique of the registry.\n\n## Connections\n\n- **What the lesson uses.** The order of an element of a product ([[grp.products.order-in-product]]) for Proof A of Theorem 1 and for Theorem 4; the first isomorphism theorem for Proof B; Euler's theorem ([[grp.cosets.fermat-euler]]) for Proof B of Theorem 2; Bezout's identity and $m\\mathbb{Z} \\cap n\\mathbb{Z} = \\operatorname{lcm}(m, n)\\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]) almost everywhere; the facts about cyclic groups from the foundations cluster; and $\\operatorname{Aut}(C_n) \\cong U(n)$ ([[grp.homs.aut-of-cyclic]]) for the last part of Theorem 8.\n- **What it generalises and specialises.** Theorem 2 generalises Theorem 1 to $r$ moduli, and Theorem 4 generalises it to any finite cyclic factors (and to arbitrary finite factors, which must then be cyclic). Theorem 5 generalises the splitting of an element of order $d_1 d_2$ into commuting parts ([[grp.foundations.coprime-factorisation]]) to $n$ pairwise coprime factors. Theorem 6 is the primary decomposition of the abelian group $\\mathbb{Z}/n$ ([[grp.abelian.primary-decomposition]]). Part 2 of Theorem 9 is the coprime case of Goursat's description of subgroups of a product ([[grp.products.goursat]]), and part 3 is the coprime case of [[grp.products.aut-of-product-factorwise]].\n- **What it is the same idea as.** In $\\mathbb{Z}/m \\times \\mathbb{Z}/n$, $(1, 1) = (1, 0) + (0, 1)$ is a sum of commuting elements of orders $m$ and $n$; when these are coprime the sum has order $mn$, which is [[grp.foundations.commuting-coprime-orders]].\n- **What uses it.** The multiplicativity of Euler's function ([[grp.foundations.totient-multiplicative]]) follows by counting the two sides of Theorem 8, or by counting generators (Exercise 8). The structure of the unit groups ([[grp.zoo.units-mod-n]]) is assembled prime by prime from Theorem 8. In the structure theorem for finite abelian groups ([[grp.abelian.finite-structure]]), Theorems 6 and 7 are the conversions between its two normal forms, products of cyclic groups of prime-power order and products $C_{d_1} \\times \\cdots \\times C_{d_k}$ with each $d_i$ dividing the next. The groups of order $pq$ with both Sylow subgroups normal are cyclic by Theorem 1 ([[grp.sylow.order-pq]]).\n- **What it is easily confused with.** \"Coprime\" for three or more numbers means pairwise coprime, not coprime as a set ([[grp.products.false-pairwise-versus-jointly-coprime]]). Divisibility by each of several numbers gives divisibility by their lcm, not their product (Exercise 10). And the coprime case of Theorem 9 is special: in general $\\operatorname{Aut}(G \\times H)$ is larger than $\\operatorname{Aut}(G) \\times \\operatorname{Aut}(H)$ ([[grp.products.false-aut-of-product]]).\n- **Outside group theory.** Proof C works in any commutative ring with ideals $I + J = R$, giving $R/(I \\cap J) \\cong R/I \\times R/J$; that ring version belongs to a later cluster on rings, which this library does not yet have, so no id is given.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** An attacker read the whole lesson, re-derived every proof and solution, and recomputed the concrete claims with two scripts of its own; it found every concrete claim correct. Every unit is therefore marked `attacked`. It raised sixteen objections, about proofs, wording and metadata; all were judged right and fixed, and none is open.\n\n1. [[grp.products.crt-prime-powers.proof-split-inside]], `error`. The proof left the identification of each subgroup $\\langle n/p_i^{a_i} \\rangle$ with $\\mathbb{Z}/p_i^{a_i}$ free and then claimed, citing Proof A, that the resulting isomorphism is inverse to the reduction map; with the natural identification it is not (for $n = 6$ it gives $(s, t) \\mapsto 3s + 2t$, which reduces to $(s, 2t)$), and Proof A says nothing about it. So the proof did not establish the theorem's main assertion. Fixed: each subgroup is now identified with $\\mathbb{Z}/d_i$ by reduction modulo $d_i$, shown to be an isomorphism, and the reduction map is shown to equal $(\\beta_1 \\times \\cdots \\times \\beta_r) \\circ \\mu^{-1}$; the comparison paragraph after it was rewritten and keeps the $n = 6$ example as a warning. The script now checks this identity for $n < 250$ (instances only).\n2. [[grp.products.crt-prime-powers.proof-from-r-moduli]], `gap`. \"Its multiples correspond to $0 \\times \\cdots \\times \\mathbb{Z}/p_i^{a_i} \\times \\cdots \\times 0$\" needs that a residue coprime to $q$ generates $\\mathbb{Z}/q$. Fixed: the step now says so, citing [[grp.foundations.generators-of-cyclic]], which was added to *Uses* and to that `assumes` reason.\n3. [[grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic]] (closing paragraph), `unclear`. It said part 1 applied to $\\mathbb{Z}/m \\times \\mathbb{Z}/n$ shows $\\mathbb{Z}/m \\times 0$ is the set of elements killed by $m$, without the needed hypothesis $\\gcd(m, n) = 1$. Fixed: the hypothesis is stated, with $\\mathbb{Z}/2 \\times \\mathbb{Z}/2$ as the case where it fails.\n4. Front matter, connection from [[grp.products.crt-congruences]] to [[grp.products.crt]], `error` (minor). The reason said that for $r = 2$ Theorem 2 is the equivalence of (1) and (2) of Theorem 1(b), but Theorem 2 assumes coprimality and gives only (1) ⇒ (2). Fixed: the reason now says so.\n5. [[grp.products.crt-congruences.proof-euler-idempotents]] (comparison paragraph), `unclear`. \"Euler needs no computation\" ignores that $\\varphi(m_i)$ in general needs $m_i$ factorised. Fixed: the paragraph now says Euler needs no inverse, only $\\varphi(m_i)$, which in general means factorising $m_i$.\n6. [[grp.products.crt.proof-count-elements-of-order-p]] (comparison paragraph), `nit`. Proof C was said to work \"for any ring\" with $I + J = R$, without naming the ring that replaces $\\mathbb{Z}/mn$; in a non-commutative ring it does not work verbatim. Fixed: \"any commutative ring $R$ with $I + J = R$, with $R/(I \\cap J)$ in place of $\\mathbb{Z}/mn$\".\n7. [[grp.products.lcm-equals-product.proof-remove-a-shared-prime]], `gap`. The step \"the common multiples of $n_1, \\dots, n_{m-1}$ are the multiples of $L$\" was unproved for more than two integers, *Uses* was incomplete, and \"$m = 1$ is clear\" is banned wording. Fixed: a paragraph proves by induction on the number of integers that the common multiples are the multiples of the lcm, from [[grp.foundations.lattice-of-z]]; *Uses* now lists that id and $\\gcd \\cdot \\operatorname{lcm} = $ product; the base case is $\\operatorname{lcm}(n_1) = n_1$. The same fact, used without warrant in [[x.grp.products.crt.04]](c), now cites this proof.\n8. [[x.grp.products.crt.09]] (closing paragraph), `unclear`. \"The route avoids orders of elements throughout\" overclaims, since Euler's theorem and the uniqueness of subgroups of a cyclic group are proved with orders. Fixed: \"avoids orders of elements of the product throughout\", which is what the exercise asks.\n9. [[grp.products.eg-z4-times-z6]], `nit`. The step from $\\langle u \\rangle \\cap \\langle v \\rangle = \\lbrace 0 \\rbrace$ to \"$\\langle u \\rangle + \\langle v \\rangle$ has $24$ elements\" was unwarranted, and the orders of $u$ and $v$ were computed as lcms without citation. Fixed: the map $(s, t) \\mapsto su + tv$ is shown to be a well-defined homomorphism with trivial kernel, and [[grp.products.order-in-product]] is cited.\n10. [[grp.products.false-aut-of-product]], `nit`. The witness showed at least six automorphisms of $C_2 \\times C_2$ but not at most six; the same step was used in [[x.grp.products.crt.17]]. Fixed: both now give the upper bound (an automorphism is determined by the images of $(1, 0)$ and $(0, 1)$, which are distinct and non-zero), and Exercise 17 also shows that distinct automorphisms induce distinct permutations.\n11. [[grp.products.crt.proof-order-of-one-one]] (Remark), `nit`. The Remark took a fact from an exercise of another lesson that is not among the `assumes`. Fixed: the one-line argument is given instead ($(1, \\dots, 1)$ has order the lcm, and the lcm kills every element).\n12. Front matter, `assumes`, `gap`. The solution of [[x.grp.products.crt.16]] uses the six subgroups of $S_3$, but [[grp.zoo.s3]] was not assumed. Fixed: the entry was added with its reason.\n13. Front matter, `assumes` reasons, `nit`. The reasons for `grp.products.order-in-product`, `grp.foundations.cyclic-classification` and `grp.foundations.elements-of-order-d-in-cyclic` omitted places that use them, and that for `grp.foundations.isomorphism-preserves-order` wrongly listed Exercise 17. Fixed: the four reasons were extended or corrected. (Proof B of Theorem 6 no longer uses `cyclic-classification` after fix 1, so it is not listed there.)\n14. [[x.grp.products.crt.15]] (odd prime power step), `nit`. \"So $p^k$ divides one of them\" skipped the reason. Fixed: if $p$ does not divide $x + 1$, then $x + 1$ is coprime to $p^k$ and $p^k$ divides $x - 1$ by the Bezout argument in the proof of (E2), and symmetrically.\n15. *Uses* of [[grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements]] and [[grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic]], `nit`. The first omitted [[grp.foundations.cyclic-classification]], which it cites; the second used [[grp.foundations.order-of-element]] without citing it. Fixed: both *Uses* lines are complete, the second proof cites the id in Part 1, and the `assumes` reason for `order-of-element` mentions it.\n16. [[x.grp.products.crt.13]], `nit` (marking). The exercise is rule-marked, but \"a direct product of cyclic groups\" has many correct answers. Fixed: the statement now asks for non-trivial cyclic factors of prime-power order, the answer gives those forms with an explicit marking rule (the list of factor orders, in any order), and the script asserts the new forms.\n\n**Attack, round 2 (5 December 2026).** A fresh attacker examined the sixteen units changed in round 1, the units with an `error` or `gap` objection in round 1 (adding [[x.grp.products.crt.16]]), the front matter and this record, and recomputed their concrete claims with a script of its own; it found every concrete claim correct and every round-1 fix made and right. It raised six objections (one `unclear`, five `nit`, no `error` or `gap`); all were judged right and fixed, and none is open. The units it did not examine keep their round-1 status.\n\n1. Front matter, `assumes` reasons, `nit`. Four reasons still omitted places that use the id: [[grp.products.product-commutative-associative]] in Exercise 13; [[grp.products.order-in-product]] in [[grp.products.eg-four-factors]], [[grp.products.false-pairwise-versus-jointly-coprime]], [[grp.products.false-crt-without-coprime]] and Exercise 10; [[grp.foundations.subgroups-of-cyclic]] for \"a subgroup of a cyclic group is cyclic\" and the existence of a subgroup of order $p$ in Exercise 9; [[grp.foundations.order-divides-group-order]] in [[grp.products.false-units-cyclic]] and Exercise 13. Fixed: the four reasons now list these places, and that for [[grp.foundations.order-of-element]] adds Exercise 13 (see 2).\n2. [[x.grp.products.crt.13]], `nit`. The argument that $2$ generates $U(25)$ used that the order of $2$ divides $20$, and that an order dividing neither $4$ nor $10$ is not reached by $2^4$ or $2^{10}$, without citing the ids. Fixed: [[grp.foundations.order-divides-group-order]] and [[grp.foundations.order-of-element]] are cited at those steps.\n3. [[grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements]], `nit`. \"The order of every element divides $\\operatorname{lcm}(n_1, \\dots, n_m)$\" and \"the lcm divides the product\" need that common multiples are multiples of the lcm, which is proved only inside the proof of Lemma 3; the argument itself needs only inequalities. Fixed: the proof now says the order is at most $\\operatorname{lcm}(n_1, \\dots, n_m)$, a common multiple of the $|g_i|$, and that the lcm is at most the product, a common multiple of the $n_i$.\n4. [[x.grp.products.crt.09]] (closing paragraph), `unclear`. It said Proofs B and C of [[grp.products.crt]] compute no order of an element of the product, but Proof B finds the size of $\\langle (1, 1) \\rangle$, which is the order of $(1, 1)$ in another form, as the paragraph comparing the four proofs of Theorem 1 says. Fixed: the paragraph now rests the claim on Proof B of Theorem 2 alone, and says in brackets that of the proofs of Theorem 1 only Proof C avoids such orders.\n5. [[x.grp.products.crt.15]] (a), `nit`. The reduction to prime powers does not cover $n = 1$, where there are no prime powers and Theorem 2 does not apply. Fixed: the case $n = 1$ (one residue, a root, matching $c \\cdot 2^0 = 1$) is treated first; the script now checks the count from $n = 1$.\n6. [[x.grp.products.crt.15]] (b), `nit`. In the third case ($4$ and an odd prime divide $n$) $c$ may be $4$, as for $n = 24$, so \"$c = 2$\" was wrong as stated, though the conclusion stands. Fixed: \"$c \\ge 2$ and $r \\ge 1$\".\n\n**Script.** `checks/crt.py` (plain Python, using `sympy` for Euler's function, for factorising integers and for the permutations of $S_3$; it runs in about a second) asserts every concrete claim of the following units, which are marked `script`: the pair (both tables, the pairs hit and missed, and the parity condition); the examples of the idempotents $70, 21, 15$ and of their Euler forms, of the four-factor products ($8190$, $8820$ and $630$), of $\\mathbb{Z}/4 \\times \\mathbb{Z}/6$ (the orders of $u$ and $v$, the trivial intersection, and equal counts of elements of each order with $\\mathbb{Z}/2 \\times \\mathbb{Z}/12$), of $U(15)$ and $U(21)$ (the reduction maps, the generators named, and the element orders), of the subgroups of $C_2 \\times C_3$ and $C_2 \\times C_2$, and of the two systems with moduli $4$ and $6$; the witnesses of the six false statements, including that no smaller witness exists for [[grp.products.false-crt-without-coprime]] and [[grp.products.false-units-cyclic]], the generators named for $U(1), \\dots, U(7)$ and the six non-cyclic $U(n)$ listed, and that $\\operatorname{Aut}(C_2 \\times C_2)$ has six elements; and the answers to Exercises 1, 2, 3, 10, 12, 13 (in both the prime-power forms of the answer and the forms found on the way), 16, 17 and 18. For Exercise 17 it checks the orders of the four automorphism groups, the element orders of $U(15)$ and $U(30)$, and that the six automorphisms of $C_2 \\times C_2$ do not commute and permute the three non-zero elements in six different ways.\n\nIt also asserts instances only, which do not earn the mark `script`: Theorem 1 for all $m, n \\le 15$ (that $\\theta$ is injective, that the product is cyclic, and that both happen exactly when the gcd is $1$; the Bezout inverse of Proof C; the count $p^2 - 1$ of Proof D); part 1 of Theorem 7, and equal element-order counts for $\\mathbb{Z}/m \\times \\mathbb{Z}/n$ and $\\mathbb{Z}/g \\times \\mathbb{Z}/l$, for $m, n \\le 12$; Proof B of Theorem 6, that reduction modulo the prime powers equals $(\\beta_1 \\times \\cdots \\times \\beta_r) \\circ \\mu^{-1}$, for $2 \\le n < 250$; Exercise 4(a) for four sets of moduli and the witnesses of 4(b); Exercise 5 for seven tuples; Exercise 7 for six products; Exercise 8(b) for $n, m \\le 12$; Exercise 11 for $m, n \\le 12$; Exercise 14 for $m, n \\le 15$; Exercise 15 for $1 \\le n < 400$; Exercise 19 for seven products of cyclic groups; and the data and conjecture of Exercise 20 for $m, n \\le 12$. No proof is checked by the script, and Theorems 2 to 5, 8 and 9 are not checked at all; Theorems 1, 6 and 7 are checked only through the instances just listed."
+    }
+  ],
+  "units": [
+    "grp.products.pair-z6-and-z8",
+    "grp.products.crt",
+    "grp.products.crt-congruences",
+    "grp.products.lcm-equals-product",
+    "grp.products.product-of-cyclics-cyclic-iff",
+    "grp.products.cyclic-coprime-splitting",
+    "grp.products.crt-prime-powers",
+    "grp.products.crt-general-gcd",
+    "grp.products.crt-units",
+    "grp.products.aut-of-coprime-product",
+    "grp.products.crt.proof-order-of-one-one",
+    "grp.products.crt.proof-kernel-and-counting",
+    "grp.products.crt.proof-bezout-idempotents",
+    "grp.products.crt.proof-count-elements-of-order-p",
+    "grp.products.crt-congruences.proof-induction-on-moduli",
+    "grp.products.crt-congruences.proof-euler-idempotents",
+    "grp.products.lcm-equals-product.proof-remove-a-shared-prime",
+    "grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements",
+    "grp.products.product-of-cyclics-cyclic-iff.proof-induction-from-two-factors",
+    "grp.products.cyclic-coprime-splitting.proof-bezout-map",
+    "grp.products.crt-prime-powers.proof-from-r-moduli",
+    "grp.products.crt-prime-powers.proof-split-inside",
+    "grp.products.crt-general-gcd.proof-count-then-regroup",
+    "grp.products.crt-units.proof-ring-isomorphism",
+    "grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic",
+    "grp.products.eg-solve-by-idempotents",
+    "grp.products.eg-euler-idempotents",
+    "grp.products.eg-four-factors",
+    "grp.products.eg-z4-times-z6",
+    "grp.products.eg-units-15-and-21",
+    "grp.products.eg-subgroups-of-c2-c3-and-c2-c2",
+    "grp.products.eg-non-coprime-system",
+    "grp.products.false-crt-without-coprime",
+    "grp.products.false-pairwise-versus-jointly-coprime",
+    "grp.products.false-aut-of-product",
+    "grp.products.false-units-cyclic",
+    "grp.products.false-splitting-without-coprime",
+    "grp.products.false-units-product-without-coprime",
+    "x.grp.products.crt.01",
+    "x.grp.products.crt.02",
+    "x.grp.products.crt.03",
+    "x.grp.products.crt.04",
+    "x.grp.products.crt.05",
+    "x.grp.products.crt.06",
+    "x.grp.products.crt.07",
+    "x.grp.products.crt.08",
+    "x.grp.products.crt.09",
+    "x.grp.products.crt.10",
+    "x.grp.products.crt.11",
+    "x.grp.products.crt.12",
+    "x.grp.products.crt.13",
+    "x.grp.products.crt.14",
+    "x.grp.products.crt.15",
+    "x.grp.products.crt.16",
+    "x.grp.products.crt.17",
+    "x.grp.products.crt.18",
+    "x.grp.products.crt.19",
+    "x.grp.products.crt.20"
+  ]
+}

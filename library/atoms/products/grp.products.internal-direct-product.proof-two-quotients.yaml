@@ -1,0 +1,51 @@
+id: grp.products.internal-direct-product.proof-two-quotients
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 1: map $G$ into the product of its two quotients.**
+
+  *Idea.* Send $g$ to the pair of cosets $(gH, gK)$. This is a homomorphism for any normal $H$ and $K$; its kernel is $H \cap K$, it is onto because $HK = G$, and the second isomorphism theorem identifies the two quotients with $K$ and $H$.
+
+  Since $H$ and $K$ are normal, $G/H$ and $G/K$ are groups. Let $\psi : G \to G/H \times G/K$, $\psi(g) = (gH, gK)$. Each component is a quotient map, which is a homomorphism, so $\psi$ is a homomorphism into the direct product.
+
+  *Kernel.* $\psi(g)$ is the identity exactly when $gH = H$ and $gK = K$, that is $g \in H \cap K = \lbrace e \rbrace$. So $\psi$ is injective.
+
+  *Image.* Let $(aH, bK)$ be any element of $G/H \times G/K$. Since $G = HK$, write $a = h_1 k_1$ and $b = h_2 k_2$ with $h_i \in H$, $k_i \in K$, and put $g = h_2 k_1$. Then $a^{-1} g = k_1^{-1} (h_1^{-1} h_2) k_1$ is a conjugate of an element of $H$, so it lies in $H$ and $gH = aH$. And $b^{-1} g = k_2^{-1} h_2^{-1} h_2 k_1 = k_2^{-1} k_1 \in K$, so $gK = bK$. So $\psi$ is surjective, and $\psi$ is an isomorphism.
+
+  *The two quotients.* By [[grp.homs.second-isomorphism]], applied to the subgroup $K$ and the normal subgroup $H$, the map $\alpha : K \to HK/H = G/H$, $k \mapsto kH$, is surjective with kernel $H \cap K = \lbrace e \rbrace$, so it is an isomorphism. Likewise $\beta : H \to G/K$, $h \mapsto hK$, is an isomorphism.
+
+  *Recovering $\mu$.* For $g = hk$ we have $gH = hkH = h H k = kH$ (using $Hk = kH$, as $H$ is normal) and $gK = hK$. So $\alpha^{-1}(gH) = k$ and $\beta^{-1}(gK) = h$. Composing $\psi$ with $\beta^{-1}$ on the second component and $\alpha^{-1}$ on the first, and swapping the two components ([[grp.products.product-commutative-associative]]), gives an isomorphism $G \to H \times K$ that sends $hk$ to $(h, k)$. This is the inverse of $\mu$, so $\mu$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 278
+  last: 297
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
+    [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
+    [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
+    [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
+    [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
+- atom: grp.products.product-commutative-associative
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
+    [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
+legacy_target: grp.products.internal-direct-product
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.second-isomorphism
+- grp.products.direct-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.product-commutative-associative
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
+    [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
+  packaging:
+  - 'Direct: an explicit injective and surjective homomorphism, followed by identifications.'

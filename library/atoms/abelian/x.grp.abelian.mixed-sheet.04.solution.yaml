@@ -1,0 +1,54 @@
+id: x.grp.abelian.mixed-sheet.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $G \cong C_4 \times C_4 \times C_3 \times C_3 \cong C_{12} \times C_{12}$. (b) $3$ of order $18$, $12$ of order $24$, $28$ of order $12$.
+
+  (a) $144 = 2^4 \cdot 3^2$, so $G = G_2 \times G_3$ with $|G_2| = 16$ and $|G_3| = 9$ ([[grp.abelian.primary-decomposition]]). The counts give $|G[2]| = 1 + 3 = 4$ and $|G[4]| = 1 + 3 + 12 = 16$. In a decomposition of $G_2$ into cyclic groups, the number of factors is $\log_2 |G[2]| = 2$, and the number of factors of order at least $4$ is $\log_2 (|G[4]| / |G[2]|) = 2$ ([[grp.abelian.finite-structure]], part 2). Two factors, both of order at least $4$, with product of orders $16$: $G_2 \cong C_4 \times C_4$. (The other group of order $16$ with three elements of order $2$ is $C_8 \times C_2$, which has only $4$ elements of order $4$.) And $|G[3]| = 1 + 8 = 9 = |G_3|$, so $G_3$ has two factors: $G_3 \cong C_3 \times C_3$. Finally $C_4 \times C_3 \cong C_{12}$ ([[grp.products.crt]]).
+
+  (b) *Subgroups split.* If $H \le G$, then $H$ is the internal direct product of $H \cap G_2$ and $H \cap G_3$, its own primary components; and for $A \le G_2$, $B \le G_3$ the product $AB$ is a subgroup with $AB \cap G_2 = A$ and $AB \cap G_3 = B$. So the subgroups of order $2^a 3^b$ correspond to the pairs of a subgroup of $G_2$ of order $2^a$ and a subgroup of $G_3$ of order $3^b$, and the numbers multiply.
+
+  *In $G_3 = C_3 \times C_3$:* one subgroup of order $1$, one of order $9$, and $8/2 = 4$ of order $3$ (each holds two of the eight elements of order $3$).
+
+  *In $G_2 = C_4 \times C_4$:* three subgroups of order $2$, one for each element of order $2$. Subgroups of order $8$ have index $2$, and there are as many subgroups of index $2$ as of order $2$ ([[grp.abelian.subgroups-and-quotients-match]], part 3): three. Subgroups of order $4$: the cyclic ones number $12 / 2 = 6$, since each holds two of the twelve elements of order $4$; a non-cyclic one consists of elements of square $e$, so it lies in $G_2[2]$, which has order $4$: one. Seven in all.
+
+  *Counts.* Order $18 = 2 \cdot 9$: $3 \cdot 1 = 3$. Order $24 = 8 \cdot 3$: $3 \cdot 4 = 12$. Order $12 = 4 \cdot 3$: $7 \cdot 4 = 28$.
+
+  The script finds the same numbers by listing all $90$ subgroups of $C_{12} \times C_{12}$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 324
+  last: 352
+solves: x.grp.abelian.mixed-sheet.04
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.count-elements-by-order]] in (a) and for the cyclic subgroups; [[tech.argue-one-prime-at-a-time]]
+    in (b); [[tech.pass-to-the-character-group]] for the subgroups of order $8$, through the matching
+    of subgroups of order $d$ and index $d$.'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] in (a) and for the cyclic subgroups; [[tech.argue-one-prime-at-a-time]]
+    in (b); [[tech.pass-to-the-character-group]] for the subgroups of order $8$, through the matching
+    of subgroups of order $d$ and index $d$.'
+- atom: tech.pass-to-the-character-group
+  citation: '[[tech.count-elements-by-order]] in (a) and for the cyclic subgroups; [[tech.argue-one-prime-at-a-time]]
+    in (b); [[tech.pass-to-the-character-group]] for the subgroups of order $8$, through the matching
+    of subgroups of order $d$ and index $d$.'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.abelian.subgroups-and-quotients-match
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.count-elements-by-order
+- tech.pass-to-the-character-group
+- x.grp.abelian.finite-structure.05
+- x.grp.abelian.primary-decomposition.12
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] in (a) and for the cyclic subgroups; [[tech.argue-one-prime-at-a-time]]
+    in (b); [[tech.pass-to-the-character-group]] for the subgroups of order $8$, through the matching
+    of subgroups of order $d$ and index $d$.'
+  related_uses:
+  - '[[x.grp.abelian.finite-structure.05]] identifies a group from such counts; [[x.grp.abelian.primary-decomposition.12]]
+    counts subgroups prime by prime.'

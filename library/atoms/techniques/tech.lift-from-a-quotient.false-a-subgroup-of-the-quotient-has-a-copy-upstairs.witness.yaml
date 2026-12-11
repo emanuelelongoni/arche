@@ -1,0 +1,15 @@
+id: tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $Q_8$ with $N = \lbrace \pm 1 \rbrace$. The quotient $Q_8/N$ has order $4$ and every element of it squares to the identity, since $i^2 = j^2 = k^2 = -1 \in N$; so it is a copy of $V_4$, the internal direct product of $\langle iN \rangle$ and $\langle jN \rangle$. But $Q_8$ has only one element of order $2$, namely $-1$, while $V_4$ has three; so $Q_8$ has no subgroup isomorphic to $V_4$. Every non-trivial subgroup of $Q_8$ contains $-1$ (it contains an element of order $2$ or $4$, and the square of an element of order $4$ is $-1$), so no two non-trivial subgroups meet only in $e$, and $Q_8$ is not the internal direct product of two non-trivial subgroups. And $\langle iN \rangle = \langle i \rangle / N$ has the complement $\langle jN \rangle$ in $Q_8/N$, while $\langle i \rangle$ has no complement in $Q_8$: a complement would have order $2$, so it would be $\lbrace \pm 1 \rbrace$, which lies in $\langle i \rangle$. No group of order at most $8$ other than $Q_8$ is a witness to the first claim (the check script tests every normal subgroup and every subgroup of each quotient).
+
+  *The step that breaks.* The move returns the preimage, which contains $N$. The preimage of the copy of $V_4$ is $Q_8$ itself, a group with a normal subgroup $N$ and quotient $V_4$, not a copy of $V_4$; the preimages of two factors of a direct decomposition meet in $N$, not in $\lbrace e \rbrace$. To get a copy of the subgroup one needs a complement to $N$ inside the preimage, and whether one exists is a different question ([[grp.products.complement]]).
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 174
+  last: 184
+refutes: tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs
+references:
+- grp.products.complement

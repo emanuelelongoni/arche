@@ -1,0 +1,30 @@
+id: x.grp.pgroups.counting-subgroups.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  A subgroup $H$ of order $p$ may lie inside $\Phi$, and then $H \cap \Phi = H$ and $H\Phi/\Phi$ is trivial. Then $H$ lies in every maximal subgroup, $(p^d - 1)/(p - 1)$ of them, not $(p^{d-1} - 1)/(p - 1)$. Step (3) is correct for those $H$ with $H \cap \Phi = \lbrace e \rbrace$, and step (4) uses (3) for all $H$, which is where the false claim of (2) enters.
+
+  *Test on $D_4$.* $d = 2$ and $\Phi(D_4) = \langle r^2 \rangle$. The maximal subgroups $\langle r \rangle$, $V$, $V'$ have $1, 3, 3$ subgroups of order $2$, so the formula gives $s_1(D_4) = \frac{1}{1} \cdot 7 = 7$, but $D_4$ has $5$. The correct count of $P$ by $H$ is $3$ for $\langle r^2 \rangle = \Phi(D_4)$ and $1$ for each of the four reflection subgroups: $3 + 4 = 7$ ([[grp.pgroups.eg-double-count-in-d4]]).
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 576
+  last: 600
+solves: x.grp.pgroups.counting-subgroups.09
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups
+- grp.pgroups.eg-double-count-in-d4
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - The correct version of the count is Proof A, [[grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups]],
+    which uses only the residue of the number of maximal subgroups containing $H$. An element of $\Phi(G)$
+    is a non-generator, which is the content of [[grp.pgroups.burnside-basis]].

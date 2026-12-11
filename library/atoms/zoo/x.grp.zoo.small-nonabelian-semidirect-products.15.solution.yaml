@@ -1,0 +1,43 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) Using the two conjugation formulas (F3) and (F4) as in the data sheets, the numbers are:
+
+  | $(p, d)$ | $(5,1)$ | $(5,2)$ | $(5,4)$ | $(7,2)$ | $(7,3)$ | $(7,6)$ |
+  |---|---|---|---|---|---|---|
+  | classes | $5$ | $4$ | $5$ | $5$ | $5$ | $7$ |
+
+  $(5, 1)$ is $C_5$; $(5, 2)$ is $D_5$; $(5, 4)$ is $F_{20}$; $(7, 3)$ is $C_7 \rtimes C_3$.
+
+  (b) *Conjecture.* $G_{p,d}$ has $\frac{p-1}{d} + d$ classes: $\lbrace e \rbrace$, then $\frac{p-1}{d}$ classes of size $d$, then $d - 1$ classes of size $p$.
+
+  (c) *Proof.* By [[grp.zoo.affine-group-of-fp]] the multiplier set $U = \lbrace c : c^d = 1 \rbrace$ is the subgroup of order $d$ of $\mathbb{F}_p^\times$, and $G_{p,d} = G_U$. By (F3), the class of a translation $t_s$ with $s \ne 0$ is $\lbrace t_{cs} : c \in U \rbrace$; the map $c \mapsto cs$ is injective, so this class has $d$ elements, and it corresponds to the coset $sU$ of $U$ in $\mathbb{F}_p^\times$. These cosets partition the $p - 1$ non-zero elements, so the non-identity translations form $\frac{p-1}{d}$ classes of size $d$. A map $f_{c,k}$ with $c \ne 1$ keeps its multiplier under conjugation, and by (F4) its conjugates by translations are all $p$ maps $f_{c,k'}$; so for each of the $d - 1$ multipliers $c \in U$ other than $1$ there is one class of size $p$. Total: $1 + \frac{p-1}{d} + (d - 1) = \frac{p-1}{d} + d$. As a check on sizes, $1 + (p - 1) + (d - 1)p = pd$. $\blacksquare$
+
+  (d) The divisors $d$ and $\frac{p-1}{d}$ give the same number $\frac{p-1}{d} + d$, and $x + \frac{p-1}{x}$ decreases as $x$ rises to $\sqrt{p - 1}$. So the fewest classes come from the largest divisor $d$ of $p - 1$ with $d \le \sqrt{p - 1}$, or from its partner $\frac{p-1}{d}$: for $p = 5$, $d = 2$ (four classes, $D_5$); for $p = 7$, $d = 2$ or $3$ (five classes each); for $p = 13$, $d = 3$ or $4$ (seven classes each).
+
+  *What else a reader might find.* The ratio of classes to order, $\left(\frac{p-1}{d} + d\right) / (pd)$, is the probability that two elements chosen at random commute ([[grp.actions.commuting-pairs]]). For $d$ prime the formula is the class count of the non-abelian group of order $pd$ in [[grp.products.order-pq-inside-affine-group]], and for $d = p - 1$ it gives $p$ classes, as in [[grp.products.affine-group-classes]].
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 819
+  last: 851
+solves: x.grp.zoo.small-nonabelian-semidirect-products.15
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.actions.commuting-pairs
+- grp.products.affine-group-classes
+- grp.products.order-pq-inside-affine-group
+- grp.zoo.affine-group-of-fp
+- grp.zoo.dicn-classes
+- grp.zoo.dn-conjugacy-classes
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - Counting classes by first finding the classes inside a normal abelian subgroup, then the classes outside
+    it, is also how the classes of $D_n$ are found ([[grp.zoo.dn-conjugacy-classes]]) and those of $\mathrm{Dic}_n$
+    ([[grp.zoo.dicn-classes]]).

@@ -1,0 +1,29 @@
+id: x.grp.foundations.exponents.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $c^{-1} = (1\,5\,4\,3\,2)$, $c^{-2} = c^{23} = (1\,4\,2\,5\,3)$. (b) $5$, $4$, $2$, $4$. (c) $1$. (d) $240^\circ$, $120^\circ$, $k = 5$.
+
+  (a) $c$ sends each point to the next one round the cycle, so $c^k$ moves each point $k$ places on, and $c^5 = e$. The inverse moves each point one place back: $c^{-1} = (1\,5\,4\,3\,2)$. By the laws of exponents $c^{-2} = c^{-2} (c^5) = c^3$ and $c^{23} = (c^5)^4 c^3 = c^3$. $c^3$ sends $1 \mapsto 4 \mapsto 2 \mapsto 5 \mapsto 3 \mapsto 1$, so $c^3 = (1\,4\,2\,5\,3)$.
+
+  (b) $3 \cdot 5 = 15 \equiv 1$, so $3^{-1} = 5$. Then $3^{-2} = (3^{-1})^2 = 25 \equiv 4$ and $3^{-4} = (3^{-2})^2 = 16 \equiv 2$. For the last, $3^2 \equiv 2$, $3^3 \equiv 6$, $3^6 = (3^3)^2 \equiv 36 \equiv 1$; as $100 = 6 \cdot 16 + 4$, $3^{100} = (3^6)^{16} 3^4 \equiv 3^4 = 81 \equiv 4$. As a check, $3^4 \cdot 3^{-4} \equiv 4 \cdot 2 = 8 \equiv 1$.
+
+  (c) $(-7)\cdot 5 = 7 \cdot (-5) = 7 \cdot 7 = 49 \equiv 1$.
+
+  (d) The composite of the rotations about the origin by $\alpha$ and by $\beta$ is the rotation by $\alpha + \beta$, so $R^k$ is the rotation by $60k^\circ$ for every integer $k$, and $R^6 = I$. So $R^{-2}$ is the rotation by $-120^\circ$, which is the rotation by $240^\circ$, that is $R^4$; and $R^{20} = (R^6)^3 R^2 = R^2$, the rotation by $120^\circ$. Finally $R^{-7} = R^{-7} (R^6)^2 = R^5$, and no smaller $k \ge 1$ works, because $R^1, \ldots, R^4$ are rotations by $60^\circ, \ldots, 240^\circ$ and differ from $R^5$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 479
+  last: 505
+solves: x.grp.foundations.exponents.01
+techniques: []
+references:
+- grp.foundations.eg-orders-of-residues-mod-12
+- grp.foundations.eg-quarter-turn-and-shear
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces each exponent modulo a power that is the identity, by
+    the laws of exponents.
+  related_uses:
+  - '[[grp.foundations.eg-orders-of-residues-mod-12]]; [[grp.foundations.eg-quarter-turn-and-shear]].'

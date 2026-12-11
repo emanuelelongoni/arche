@@ -1,0 +1,25 @@
+id: tech.recognise-a-product-from-inside.eg-order-pq
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Groups of order $pq$.** *Serves* [[grp.sylow.order-pq]].
+
+  Let $p < q$ be primes and $|G| = pq$. The number of subgroups of order $q$ divides $p$ and is congruent to $1$ modulo $q$ ([[grp.sylow.counting]]); since $p < q$ the only such number is $1$, so the subgroup $Q$ of order $q$ is normal. A subgroup $P$ of order $p$ exists ([[grp.sylow.existence]]). The orders are coprime, so $P \cap Q = \lbrace e \rbrace$, and $|P| \cdot |Q| = pq$, so $QP = G$. Hence
+
+  $$G \cong C_q \rtimes C_p .$$
+
+  The product is direct exactly when $P$ is normal, and then $G \cong C_q \times C_p \cong C_{pq}$ ([[grp.products.crt]]). Otherwise the action $C_p \to \operatorname{Aut}(C_q)$ is not trivial; since $\operatorname{Aut}(C_q)$ has order $q - 1$ ([[grp.homs.aut-of-cyclic]]), its image has order $p$, and $p$ divides $q - 1$.
+
+  What was hidden: a statement about every group of order $pq$, with no group given, was turned by the move into a question about homomorphisms from $C_p$ to $\operatorname{Aut}(C_q)$, a group of order $q - 1$. Answering that question is a different step ([[tech.classify-actions-up-to-equivalence]]), and it is where [[grp.sylow.order-pq]] finishes.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 155
+  last: 165
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.order-pq
+- tech.classify-actions-up-to-equivalence

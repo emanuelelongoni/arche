@@ -1,0 +1,48 @@
+id: x.grp.foundations.mixed-sheet.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) True. (f) False.
+
+  (a) $g^{j + k} = g^j g^k$ is the first law of exponents ([[grp.foundations.laws-of-exponents]]).
+
+  (b) $(g x g^{-1})(g y g^{-1}) = g x (g^{-1} g) y g^{-1} = g (xy) g^{-1}$.
+
+  (c) The map respects products only for $a = e$: if $a(xy) = (ax)(ay)$ for all $x, y$, take $x = y = e$ to get $a = a^2$, so $a = e$. Witness: $G = \mathbb{Z}/2$ and $a = 1$, where $x \mapsto 1 + x$ sends $0 + 0$ to $1$ and not to $1 + 1 = 0$. Translation by a non-identity element is a bijection ([[grp.foundations.translations-are-bijections]]) that does not respect products.
+
+  (d) $(xy)^{-1} = y^{-1} x^{-1}$ in every group ([[grp.foundations.inverse-of-product]]). So inversion respects products exactly when $y^{-1} x^{-1} = x^{-1} y^{-1}$ for all $x, y$; as $x^{-1}$ and $y^{-1}$ run over all of $G$ when $x$ and $y$ do, that is exactly commutativity.
+
+  (e) This is [[grp.foundations.square-law-abelian]]: $(xy)^2 = x^2 y^2$ for all $x, y$ if and only if $G$ is abelian.
+
+  (f) In the Heisenberg group over $\mathbb{F}_3$ every cube is the identity, so cubing respects products, and the group is not abelian ([[grp.foundations.false-exponent-three-abelian]]).
+
+  Each map here that respects products is a homomorphism, the subject of a later cluster ([[grp.homs.homomorphism]]). In that language (a) says that $k \mapsto g^k$ is a homomorphism from $\mathbb{Z}$, which is the map behind [[grp.foundations.cyclic-classification]]; (b) says that conjugation is one, which is why conjugate elements have the same order ([[grp.foundations.order-of-conjugate]]); and (d), (e) say that inversion and squaring are homomorphisms exactly for abelian groups.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 777
+  last: 811
+solves: x.grp.foundations.mixed-sheet.15
+techniques:
+- atom: tech.expand-and-cancel
+  citation: '[[tech.expand-and-cancel]] in (b), (c) and (d): each condition is written as an equation
+    between words and simplified.'
+references:
+- grp.foundations.cube-law
+- grp.foundations.cyclic-classification
+- grp.foundations.false-exponent-three-abelian
+- grp.foundations.false-product-respecting-map-keeps-orders
+- grp.foundations.inverse-of-product
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-conjugate
+- grp.foundations.square-law-abelian
+- grp.foundations.translations-are-bijections
+- grp.homs.homomorphism
+- tech.expand-and-cancel
+- x.grp.foundations.exponents.11
+annotations:
+  technique_note:
+  - '[[tech.expand-and-cancel]] in (b), (c) and (d): each condition is written as an equation between
+    words and simplified.'
+  related_uses:
+  - '[[grp.foundations.cube-law]]; [[x.grp.foundations.exponents.11]]; [[grp.foundations.false-product-respecting-map-keeps-orders]].'

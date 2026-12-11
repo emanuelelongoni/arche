@@ -1,0 +1,16 @@
+id: grp.products.false-inverting-element-gives-dihedral.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  The quaternion group $Q_8$ ([[grp.zoo.q8]]) with $n = 4$, $a = i$, $b = j$: $i$ has order $4$, $j \notin \langle i \rangle$, and $j i j^{-1} = -i = i^{-1}$. But $Q_8$ has one element of order $2$, and $D_4$ has five.
+
+  *The step that fails.* In Proof B the map $\beta(j) = s^j$ from $\mathbb{Z}/2$ is well defined because $s^2 = e$. Here $b^2 = j^2 = -1 \ne 1$, so $b$ has order $4$ and there is no homomorphism $\mathbb{Z}/2 \to G$ sending the generator to $b$. From $b \notin \langle a \rangle$ and the index $2$ one gets only $b^2 \in \langle a \rangle$. If $b$ is assumed to have order $2$, the statement is true ([[grp.classification.dihedral-from-inverting-involution]]).
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 647
+  last: 655
+refutes: grp.products.false-inverting-element-gives-dihedral
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.zoo.q8

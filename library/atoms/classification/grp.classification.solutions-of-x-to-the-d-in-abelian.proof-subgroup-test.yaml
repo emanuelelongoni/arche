@@ -1,0 +1,30 @@
+id: grp.classification.solutions-of-x-to-the-d-in-abelian.proof-subgroup-test
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the lemma.**
+
+  *Idea.* In an abelian group, $d$-th powers respect products, so the solutions of $x^d = e$ are closed under multiplication.
+
+  Let $S = \lbrace x \in G : x^d = e \rbrace$. First, $e^d = e$, so $e \in S$. Next let $x, y \in S$. Because $G$ is abelian, the factors of $(xy)^d = xy\,xy \cdots xy$ can be rearranged into $x^d y^d$, so $(xy)^d = x^d y^d = e$ and $xy \in S$. Last, if $x \in S$ then $(x^{-1})^d = (x^d)^{-1} = e$, so $x^{-1} \in S$. By the subgroup test ([[grp.foundations.subgroup]]), $S$ is a subgroup, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order $s_d(G)$ divides $|G|$. $\blacksquare$
+
+  Put another way, $S$ is the kernel of the homomorphism $x \mapsto x^d$ of the abelian group $G$ to itself; that is the same argument in other words.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 213
+  last: 224
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]].'
+legacy_target: grp.classification.solutions-of-x-to-the-d-in-abelian
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

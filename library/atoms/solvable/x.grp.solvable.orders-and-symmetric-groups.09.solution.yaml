@@ -1,0 +1,28 @@
+id: x.grp.solvable.orders-and-symmetric-groups.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** "The order of $G_i/G_{i+1}$ divides $|G_i|$, which divides $|G| = 60$, by Lagrange's theorem. No non-abelian simple group has order less than $60$. So $|G_i/G_{i+1}| = 60 = |G|$."
+
+  Step (4) then follows: $|G_i/G_{i+1}| = |G_i|/|G_{i+1}| = 60$ with $|G_i| \le 60$ forces $|G_i| = 60$ and $|G_{i+1}| = 1$. Step (2) uses part (b) of [[grp.solvable.nonsolvable-section-criterion]]; the missing step uses [[grp.sylow.no-simple-below-60]] and [[grp.cosets.lagrange]].
+
+  This is a second proof of [[grp.solvable.smallest-nonsolvable-group]]. The proof in the Proofs section splits $G$ along a normal subgroup; this one looks at its composition factors, as Proof A on orders below $60$ does.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 645
+  last: 668
+solves: x.grp.solvable.orders-and-symmetric-groups.09
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.solvable.nonsolvable-section-criterion
+- grp.solvable.order-below-60-solvable
+- grp.solvable.smallest-nonsolvable-group
+- grp.sylow.no-simple-below-60
+annotations:
+  technique_note:
+  - None from the registry. The step combines Lagrange's theorem with the Sylow cluster's list of small
+    simple groups.
+  related_uses:
+  - Proof A of [[grp.solvable.order-below-60-solvable]]; Exercise 16.

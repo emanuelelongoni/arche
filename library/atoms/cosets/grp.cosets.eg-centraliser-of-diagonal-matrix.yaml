@@ -1,0 +1,16 @@
+id: grp.cosets.eg-centraliser-of-diagonal-matrix
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the centraliser of a diagonal matrix).** Let $F$ be a field and $D$ the diagonal $n \times n$ matrix with diagonal entries $d_1, \dots, d_n$, all non-zero and pairwise distinct. For a matrix $A$ with entries $a_{ij}$, the $(i, j)$ entry of $AD$ is $a_{ij} d_j$ (column $j$ of $A$ is multiplied by $d_j$) and that of $DA$ is $d_i a_{ij}$ (row $i$ is multiplied by $d_i$). So $AD = DA$ exactly when $a_{ij}(d_j - d_i) = 0$ for all $i, j$, that is when $a_{ij} = 0$ for $i \ne j$. Hence
+
+  $$C_{GL_n(F)}(D) = \lbrace \text{invertible diagonal matrices} \rbrace ,$$
+
+  an abelian group, a copy of the product of $n$ copies of the multiplicative group of $F$. Repeated diagonal entries enlarge the centraliser: if all $d_i$ are equal, $D$ is a scalar matrix and its centraliser is all of $GL_n(F)$. The scalar matrices are exactly the centre of $GL_n(F)$ ([[grp.linear.centre-of-gl]]; Exercise 4 for $n = 2$). The script checks $n = 2$ over the fields with $3$, $5$ and $7$ elements, and the linear computation for $n = 3$ over the field with $5$ elements; these are instances, so the unit is not marked `script`.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 403
+  last: 409
+references:
+- grp.linear.centre-of-gl

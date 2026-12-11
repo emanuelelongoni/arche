@@ -1,0 +1,28 @@
+id: x.grp.products.direct-product.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines X and Y do not belong.
+
+  B uses the $k$ introduced in A, C draws its conclusion from B, D refers to "these two conditions" of C, E combines C and D, and F reads off the order from E.
+
+  X is false: $(g, h)^k = (e, e)$ exactly when $k$ is a common multiple of $m$ and $n$, and a common multiple need not be a multiple of $mn$; with $m = n = 2$ and $k = 2$, the pair is killed by $k$ while $mn = 4$ does not divide $k$. Y multiplies the orders of two commuting elements, which gives the order of the product only when the orders are coprime; it is the false statement [[grp.products.false-order-is-product-of-orders]] in disguise.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 665
+  last: 691
+solves: x.grp.products.direct-product.05
+techniques: []
+references:
+- grp.foundations.order-of-commuting-product
+- grp.permutations.order-from-cycle-type
+- grp.products.false-order-is-product-of-orders
+annotations:
+  technique_note:
+  - None from the registry. The proof reads the order off the definition of the multiplication and the
+    criterion for $g^k = e$.
+  related_uses:
+  - The same chain of equivalences gives the order of a permutation as the least common multiple of its
+    cycle lengths ([[grp.permutations.order-from-cycle-type]]), and of a product of commuting elements
+    whose powers meet only in the identity ([[grp.foundations.order-of-commuting-product]]).

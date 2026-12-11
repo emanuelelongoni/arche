@@ -1,0 +1,40 @@
+id: x.grp.nilpotent.finite-characterisation.18.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $5$, $10$, $10$ and $10$.
+
+  *The count.* Let $n = p_1^{a_1} \cdots p_k^{a_k}$. A nilpotent group of order $n$ is isomorphic to $P_1 \times \cdots \times P_k$ with $|P_i| = p_i^{a_i}$, and every such product is nilpotent of order $n$ ([[grp.nilpotent.finite-characterisation]]). Two such products $\prod P_i$ and $\prod P_i'$ are isomorphic exactly when $P_i \cong P_i'$ for every $i$: an isomorphism of the products carries the only Sylow $p_i$-subgroup of one onto the only Sylow $p_i$-subgroup of the other, since it preserves orders of subgroups; and isomorphisms of the factors combine into one of the products. So the number of nilpotent groups of order $n$ is the product, over $i$, of the number of groups of order $p_i^{a_i}$.
+
+  For every prime $p$ there is $1$ group of order $p$, there are $2$ of order $p^2$ ($C_{p^2}$ and $C_p \times C_p$, [[grp.pgroups.order-p-squared-classification]]) and $5$ of order $p^3$ (three abelian and two non-abelian, [[grp.pgroups.order-p-cubed]]; for $p = 2$ they are $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$). So:
+
+  - $24 = 2^3 \cdot 3$: $5 \times 1 = 5$;
+  - $72 = 2^3 \cdot 3^2$: $5 \times 2 = 10$;
+  - $200 = 2^3 \cdot 5^2$: $5 \times 2 = 10$;
+  - $500 = 2^2 \cdot 5^3$: $2 \times 5 = 10$.
+
+  The ten of order $72$ are $A \times B$ with $A$ one of $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$, $Q_8$ and $B$ one of $C_9$, $C_3 \times C_3$.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 870
+  last: 894
+solves: x.grp.nilpotent.finite-characterisation.18
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.order-16-list
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared-classification
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - For abelian groups the same reduction to prime powers is [[grp.abelian.primary-decomposition]] followed
+    by [[grp.abelian.finite-structure]]; for the next prime power the count of groups of order $16$ is
+    [[grp.pgroups.order-16-list]], which gives $14 \times 2 = 28$ nilpotent groups of order $144$.

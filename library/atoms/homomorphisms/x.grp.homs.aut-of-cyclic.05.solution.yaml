@@ -1,0 +1,29 @@
+id: x.grp.homs.aut-of-cyclic.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $3$ modulo $50$ and $5$ modulo $54$.
+
+  Both moduli have the form $2p^e$: $50 = 2 \cdot 5^2$ and $54 = 2 \cdot 3^3$. By [[grp.homs.units-mod-n-decomposition]], $(\mathbb{Z}/2p^e)^\times \cong (\mathbb{Z}/2)^\times \times (\mathbb{Z}/p^e)^\times$ by reduction, and $(\mathbb{Z}/2)^\times$ is trivial; so reduction modulo $p^e$ is an isomorphism from $(\mathbb{Z}/2p^e)^\times$ onto $(\mathbb{Z}/p^e)^\times$, and an integer is a primitive root modulo $2p^e$ exactly when it is odd and a primitive root modulo $p^e$.
+
+  *Modulo $50$.* The only unit below $3$ is $1$, which has order $1$. Now $3$ is odd. Modulo $5$, the powers of $3$ are $3, 4, 2, 1$, so $3$ is a primitive root modulo $5$; and $3^4 = 81 = 3 \cdot 25 + 6 \not\equiv 1 \pmod{25}$. By part 3 of [[grp.homs.units-mod-odd-prime-power]], $3$ is a primitive root modulo $25$, hence modulo $50$.
+
+  *Modulo $54$.* The units below $5$: $2$ and $4$ are even and $3$ is not coprime to $54$, so only $1$, of order $1$. Now $5$ is odd, $5 \equiv 2$ is a primitive root modulo $3$, and $5^2 = 25 \not\equiv 1 \pmod 9$. So $5$ is a primitive root modulo $27$, hence modulo $54$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 579
+  last: 598
+solves: x.grp.homs.aut-of-cyclic.05
+techniques: []
+references:
+- grp.homs.cyclic-unit-groups
+- grp.homs.eg-generator-mod-25
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-odd-prime-power
+annotations:
+  technique_note:
+  - None from the registry. The solution combines the decomposition with the lifting criterion.
+  related_uses:
+  - The same reduction from $2p^e$ to $p^e$ is the step "$n = 2p^e$" in Proof A of [[grp.homs.cyclic-unit-groups]];
+    [[grp.homs.eg-generator-mod-25]] applies the lifting criterion to $7$ and $12$.

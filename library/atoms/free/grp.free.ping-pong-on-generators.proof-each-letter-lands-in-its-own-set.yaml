@@ -1,0 +1,50 @@
+id: grp.free.ping-pong-on-generators.proof-each-letter-lands-in-its-own-set
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the form with a set for each generator and each inverse.**
+
+  *Idea.* Give every letter $y$ (a symbol or an inverse symbol) the set $D(y)$ into which it throws things. Reading a reduced word from the right, the point is in $D$ of the letter just applied; the next letter is not the inverse of that one, so the point is outside the set the next letter cannot handle.
+
+  For a letter $y = x_i$ put $D(y) = X_i^{+}$ and $\underline{y} = a_i$; for $y = x_i^{-1}$ put $D(y) = X_i^{-}$ and $\underline{y} = a_i^{-1}$. So $D(y^{-1})$ is the other set of the same index, and $\underline{y^{-1}} = \underline{y}^{-1}$.
+
+  *Both letters of an index satisfy the same condition.* We claim that for every letter $y$
+
+  $$\underline{y} \cdot \big(\Omega \setminus D(y^{-1})\big) \subseteq D(y) . \qquad (\ast)$$
+
+  For $y = x_i$ this is the hypothesis. For $y = x_i^{-1}$ it says $a_i^{-1} \cdot (\Omega \setminus X_i^{+}) \subseteq X_i^{-}$. Let $z \notin X_i^{+}$ and suppose $a_i^{-1} \cdot z \notin X_i^{-}$. Then the hypothesis applies to the point $a_i^{-1} \cdot z$ and gives $z = a_i \cdot (a_i^{-1} \cdot z) \in X_i^{+}$, a contradiction. So $a_i^{-1} \cdot z \in X_i^{-}$.
+
+  *The induction.* Let $w = y_1 y_2 \cdots y_k$ be a non-empty reduced word, written letter by letter, and $g_r = \underline{y_r} \cdots \underline{y_k}$. We claim $g_r \cdot p \in D(y_r)$ for $r = k, \dots, 1$. For $r = k$: $p$ lies in none of the sets, in particular not in $D(y_k^{-1})$, so $(\ast)$ gives $\underline{y_k} \cdot p \in D(y_k)$. For $r < k$: by the claim for $r + 1$, the point $q = g_{r+1} \cdot p$ lies in $D(y_{r+1})$. Since $w$ is reduced, $y_{r+1} \ne y_r^{-1}$, so $D(y_{r+1})$ and $D(y_r^{-1})$ are two different members of the family of $2|I|$ sets, hence disjoint. So $q \notin D(y_r^{-1})$, and $(\ast)$ gives $g_r \cdot p = \underline{y_r} \cdot q \in D(y_r)$.
+
+  For $r = 1$: $\varphi(w) \cdot p \in D(y_1)$, and $p \notin D(y_1)$. So $\varphi(w) \ne e$, and $\varphi$ is injective; the conclusions follow as in the previous proof. $\blacksquare$
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 300
+  last: 319
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.free.basis-criterion]].'
+- atom: grp.free.basis-criterion
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.free.basis-criterion]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.free.basis-criterion]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.free.basis-criterion]].'
+legacy_target: grp.free.ping-pong-on-generators
+references:
+- grp.actions.action
+- grp.free.basis-criterion
+- grp.free.universal-property
+- grp.homs.injective-iff-trivial-kernel
+- tech.play-ping-pong
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.free.basis-criterion]].'
+  packaging:
+  - Direct, with a downward induction along the letters of the word ([[tech.play-ping-pong]]).

@@ -1,0 +1,23 @@
+id: x.grp.products.semidirect-product.09
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 9.** The lines below, put in the right order, prove without the projection onto $H$ that $\widehat{N}$ is normal in $G = N \rtimes_\varphi H$. Two lines do not belong to the proof. Give the order of the lines that belong, and say why each of the other two does not.
+
+  - (a) Since $N$ is abelian, $m\, \varphi_k(n)\, m^{-1} = \varphi_k(n)$, so the result is $(\varphi_k(n), e)$.
+  - (b) Multiplying this on the right by $g^{-1} = (\varphi_{k^{-1}}(m^{-1}),\ k^{-1})$ gives $g x g^{-1} = \bigl(m\, \varphi_k(n)\, \varphi_k(\varphi_{k^{-1}}(m^{-1})),\ k k^{-1}\bigr)$, by the definition of the product.
+  - (c) Let $g = (m, k) \in G$ and $x = (n, e) \in \widehat{N}$; it is to be shown that $g x g^{-1} \in \widehat{N}$.
+  - (d) Since $\varphi$ is a homomorphism, $\varphi_k \circ \varphi_{k^{-1}} = \varphi_e = \mathrm{id}_N$, so $g x g^{-1} = (m\, \varphi_k(n)\, m^{-1},\ e)$.
+  - (e) Since $\varphi_k$ is a homomorphism of $N$, $\varphi_k(\varphi_{k^{-1}}(m^{-1})) = \varphi_k(m^{-1})\, \varphi_{k^{-1}}(m^{-1})$.
+  - (f) This pair has second coordinate $e$, so $g x g^{-1} \in \widehat{N}$; as $g$ and $x$ were arbitrary, $\widehat{N}$ is normal in $G$.
+  - (g) By the definition of the product, $g x = (m\, \varphi_k(n),\ k)$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 783
+  last: 808
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

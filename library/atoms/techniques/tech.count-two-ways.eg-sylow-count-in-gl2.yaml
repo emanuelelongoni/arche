@@ -1,0 +1,28 @@
+id: tech.count-two-ways.eg-sylow-count-in-gl2
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **How many Sylow $p$-subgroups has $GL_2(\mathbb{F}_p)$?** *Serves* [[grp.sylow.elements-of-order-p]] and [[grp.sylow.sylow-of-gl]].
+
+  *For a prime $p$, the group $GL_2(\mathbb{F}_p)$ has exactly $p + 1$ Sylow $p$-subgroups.*
+
+  The order of $GL_2(\mathbb{F}_p)$ is $(p^2 - 1)(p^2 - p) = p(p-1)^2(p+1)$ ([[grp.linear.order-of-gl]]), so $p$ divides it exactly once and the Sylow $p$-subgroups have order $p$. Count the pairs $(A, P)$ with $P$ a Sylow $p$-subgroup and $A$ an element of order $p$ in $P$. Sorted by $P$: each $P$ is cyclic of order $p$ and has $p - 1$ elements of order $p$, so there are $n_p (p-1)$ pairs. Sorted by $A$: a Sylow $p$-subgroup containing $A$ has order $p$ and contains $\langle A \rangle$, which also has order $p$, so it is $\langle A \rangle$; each $A$ lies in exactly one. Hence
+
+  $$n_p \cdot (p - 1) = \text{the number of elements of order } p.$$
+
+  It remains to count the matrices of order $p$, and this is where the work moves. Write $A = I + N$. If $A^p = I$ then $N^p = (A - I)^p = A^p - I = 0$: the binomial expansion applies because $A$ and $I$ commute, the middle binomial coefficients are divisible by $p$, and for $p = 2$ the signs do not matter. The minimal polynomial of $N$ divides $t^p$, so it is a power of $t$; it also divides the characteristic polynomial, which has degree $2$ (the Cayley–Hamilton theorem). So it is $t$ or $t^2$, and in either case $N^2 = 0$. Conversely, if $N^2 = 0$ and $N \ne 0$, then $(I + N)^p = I + pN = I$ and $I + N \ne I$, so $I + N$ has order $p$. So the elements of order $p$ correspond to the non-zero $N$ with $N^2 = 0$. These are the non-zero matrices of trace $0$ and determinant $0$. By the Cayley–Hamilton theorem $N^2 = (\operatorname{tr} N) N - (\det N) I$, so trace $0$ and determinant $0$ give $N^2 = 0$. Conversely, if $N^2 = 0$ and $N \ne 0$, the minimal polynomial of $N$ is $t^2$; it divides the characteristic polynomial $t^2 - (\operatorname{tr} N) t + \det N$, and both are monic of degree $2$, so they are equal and $\operatorname{tr} N = \det N = 0$. Writing $N$ with rows $(a, b)$ and $(c, -a)$, the condition is $a^2 + bc = 0$. If $b \ne 0$, then $a$ is arbitrary and $c = -a^2/b$: $(p - 1)p$ solutions. If $b = 0$, then $a = 0$ and $c$ is arbitrary: $p$ solutions. That is $p^2$ solutions, and $p^2 - 1$ of them non-zero. So
+
+  $$n_p = \frac{p^2 - 1}{p - 1} = p + 1.$$
+
+  One of the $p + 1$ is the group of upper unitriangular matrices, with rows $(1, b)$ and $(0, 1)$, which is the Sylow $p$-subgroup that [[grp.sylow.sylow-of-gl]] names for $n = 2$ (it is $I + N$ for the $N$ with $a = c = 0$); the others are its conjugates ([[grp.sylow.conjugacy]]). For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \cong S_3$; for $p = 3$ it gives $4$ subgroups of order $3$ in a group of order $48$. The answer agrees with $n_p \equiv 1 \pmod p$, as [[grp.sylow.counting]] requires, and it says more.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 171
+  last: 185
+references:
+- grp.linear.order-of-gl
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.sylow-of-gl

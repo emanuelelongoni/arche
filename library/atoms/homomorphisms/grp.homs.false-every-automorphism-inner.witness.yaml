@@ -1,0 +1,16 @@
+id: grp.homs.false-every-automorphism-inner.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $C_3 = \lbrace e, g, g^2 \rbrace$. It is abelian, so every conjugation is the identity. But $x \mapsto x^{-1}$ is an automorphism ([[grp.homs.inversion-automorphism]]) and it exchanges $g$ and $g^2$.
+
+  *Where the argument fails.* Nothing in the definition of an automorphism refers to elements of $G$; a conjugation is built from one. Part 3 of [[grp.homs.automorphisms-permute-classes]] gives a test: an inner automorphism keeps every element inside its conjugacy class, and inversion on $C_3$ moves $g$ out of its class $\lbrace g \rbrace$. A non-abelian witness is $\tau$ in the example of $D_4$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 481
+  last: 489
+refutes: grp.homs.false-every-automorphism-inner
+references:
+- grp.homs.automorphisms-permute-classes
+- grp.homs.inversion-automorphism

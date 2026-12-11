@@ -1,0 +1,16 @@
+id: grp.homs.false-injective-endo-onto.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Doubling, $n \mapsto 2n$, on $(\mathbb{Z}, +)$. Its kernel is $\lbrace 0 \rbrace$, so it is injective by [[grp.homs.injective-iff-trivial-kernel]], and its image is the set of even integers, which misses $1$.
+
+  *Where the argument fails.* The comparison of sizes needs the group to be finite. An infinite set can be in bijection with a proper subset of itself, and here $\mathbb{Z}$ is in bijection, through a homomorphism, with its proper subgroup $2\mathbb{Z}$ ([[grp.foundations.false-not-isomorphic-to-proper-subgroup]]).
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 350
+  last: 358
+refutes: grp.homs.false-injective-endo-onto
+references:
+- grp.foundations.false-not-isomorphic-to-proper-subgroup
+- grp.homs.injective-iff-trivial-kernel

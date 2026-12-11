@@ -1,0 +1,18 @@
+id: grp.pgroups.eg-gaussian-binomial-congruence
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example ($C_p^n$, where the theorem is a congruence of Gaussian binomial coefficients).** The subgroups of $C_p^n$ of order $p^k$ number $\binom{n}{k}_p$ ([[grp.pgroups.elementary-abelian-subgroup-count]]). For $C_2^4$, $C_3^4$ and $C_5^3$ the counts by order are
+
+  $$1, 15, 35, 15, 1; \qquad 1, 40, 130, 40, 1; \qquad 1, 31, 31, 1 .$$
+
+  Each is $1$ modulo $2$, $3$ and $5$ respectively ($15 = 7 \cdot 2 + 1$, $35 = 17 \cdot 2 + 1$, $40 = 13 \cdot 3 + 1$, $130 = 43 \cdot 3 + 1$, $31 = 6 \cdot 5 + 1$). Lesson 06 proves $\binom{n}{k}_p \equiv 1 \pmod p$ inside the vector space, by splitting along a hyperplane ([[grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane]]); [[grp.pgroups.counting-subgroups]] proves it again, as a statement about groups.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 334
+  last: 340
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane

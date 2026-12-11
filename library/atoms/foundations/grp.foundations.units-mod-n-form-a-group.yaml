@@ -1,0 +1,18 @@
+id: grp.foundations.units-mod-n-form-a-group
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the invertible residues mod $n$).** Let $n \ge 1$ and let $\mathbb{Z}/n$ be the set of residue classes of integers mod $n$, a commutative monoid under multiplication of classes with neutral element $[1]$ ([[grp.foundations.eg-residues-under-addition]]). Then:
+
+  1. A class $[a]$ is invertible in this monoid if and only if $\gcd(a, n) = 1$. (The condition depends only on the class, because $a + kn$ and $a$ have the same common divisors with $n$.)
+  2. The invertible classes form an abelian group $(\mathbb{Z}/n)^\times$ under multiplication of classes.
+  3. The order of $(\mathbb{Z}/n)^\times$ is $\varphi(n)$, the number of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$.
+
+  The function $\varphi$ is Euler's totient function; it is studied in lesson 11 of this cluster (`grp.foundations.totient`, `grp.foundations.totient-formula`). For $n = 1$ the monoid $\mathbb{Z}/1$ has the single class $[0] = [1]$, and $\varphi(1) = 1$ because $\gcd(1, 1) = 1$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 139
+  last: 147
+references:
+- grp.foundations.eg-residues-under-addition

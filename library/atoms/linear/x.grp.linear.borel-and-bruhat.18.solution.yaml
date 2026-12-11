@@ -1,0 +1,39 @@
+id: x.grp.linear.borel-and-bruhat.18.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  By [[grp.linear.parabolic-subgroups]] the proper subgroups containing $B$ are $B$, $P_{\lbrace 1 \rbrace}$ and $P_{\lbrace 2 \rbrace}$, over any field. $B$ is solvable ([[grp.linear.triangular-group-solvable]]).
+
+  *The structure of $P = P_{\lbrace 2 \rbrace}$.* Its elements are the block matrices $\begin{pmatrix} a & r \\ 0 & A \end{pmatrix}$ with $a \in F^\ast$, $r$ a row of length $2$ and $A \in GL_2(F)$. Multiplying two of them multiplies the entries $a$ and multiplies the blocks $A$, so $\begin{pmatrix} a & r \\ 0 & A \end{pmatrix} \mapsto (a, A)$ is a homomorphism from $P$ onto $F^\ast \times GL_2(F)$. Its kernel $K$ consists of the matrices with $a = 1$, $A = I$, and $\begin{pmatrix} 1 & r \\ 0 & I \end{pmatrix}\begin{pmatrix} 1 & r' \\ 0 & I \end{pmatrix} = \begin{pmatrix} 1 & r + r' \\ 0 & I \end{pmatrix}$, so $K$ is abelian. In the same way $P_{\lbrace 1 \rbrace}$ maps onto $GL_2(F) \times F^\ast$ with an abelian kernel. A group with a solvable normal subgroup and solvable quotient is solvable, and quotients and subgroups of solvable groups are solvable ([[grp.solvable.closure-properties]]). So $P_{\lbrace 1 \rbrace}$ and $P_{\lbrace 2 \rbrace}$ are solvable if and only if $GL_2(F)$ is.
+
+  **(a) True.** $GL_2(\mathbb{F}_3)$ is solvable: its centre $Z$ has order $2$, and $GL_2(\mathbb{F}_3)/Z = PGL_2(\mathbb{F}_3)$ has order $24$ and acts faithfully on the four points of the projective line, so it is isomorphic to $S_4$ ([[grp.linear.eg-lines-over-f2-and-f3]]), which is solvable ([[grp.zoo.s4]]). An abelian normal subgroup with solvable quotient gives a solvable group.
+
+  **(b) False.** $GL_2(\mathbb{F}_4)$ contains $SL_2(\mathbb{F}_4)$, which is perfect ([[grp.linear.sl-perfect]]) and not trivial; a perfect non-trivial group is not solvable, since its derived series never moves. So $GL_2(\mathbb{F}_4)$ is not solvable, and neither is $P_{\lbrace 2 \rbrace} \le GL_3(\mathbb{F}_4)$, which has it as a quotient.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1280
+  last: 1303
+solves: x.grp.linear.borel-and-bruhat.18
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an
+    abelian normal subgroup and the quotient $F^\ast \times GL_2(F)$.'
+references:
+- grp.linear.eg-lines-over-f2-and-f3
+- grp.linear.false-sl2-always-perfect
+- grp.linear.parabolic-subgroups
+- grp.linear.point-stabiliser-structure
+- grp.linear.sl-perfect
+- grp.linear.triangular-group-solvable
+- grp.solvable.closure-properties
+- grp.zoo.s4
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an abelian
+    normal subgroup and the quotient $F^\ast \times GL_2(F)$.'
+  related_uses:
+  - '[[grp.linear.triangular-group-solvable]] uses the same pattern for $B$ with $U$ and $T$; [[grp.linear.point-stabiliser-structure]]
+    gives the structure of $P_{\lbrace 2 \rbrace}$ in every dimension; [[grp.linear.false-sl2-always-perfect]]
+    is why $q = 2, 3$ behave differently.'

@@ -1,0 +1,18 @@
+id: grp.free.eg-three-non-examples
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Non-examples (three pairs that look like players).**
+
+  1. *Shears by one.* $T$ and $L$ have infinite order and do not commute ($TL = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, $LT = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$), but they are not a free basis: [[grp.free.false-unipotent-pair-is-free]].
+  2. *Two rotations about one axis.* Let $\alpha$ be the rotation of [[grp.free.free-subgroup-of-so3]] and $\alpha' = \alpha^2$, or any other rotation about the $z$-axis. They commute, so the non-empty reduced word $x\,y\,x^{-1} y^{-1}$ has value $I$. The proof modulo $3$ used that $c(\alpha^\epsilon)^{\mathsf T} c(\beta^{\epsilon'})$ is not divisible by $3$, a fact about these two axes; for two rotations about one axis there is nothing to put in its place.
+  3. *The maps $x \mapsto 2x$ and $x \mapsto 2x + 1$.* They throw the integers into two disjoint sets of integers, the even and the odd numbers, and still satisfy a relation: [[grp.free.false-positive-ping-pong-gives-a-free-group]].
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 688
+  last: 694
+references:
+- grp.free.false-positive-ping-pong-gives-a-free-group
+- grp.free.false-unipotent-pair-is-free
+- grp.free.free-subgroup-of-so3

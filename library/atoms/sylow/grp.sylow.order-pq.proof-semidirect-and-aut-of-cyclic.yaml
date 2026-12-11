@@ -1,0 +1,95 @@
+id: grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the classification: semidirect products and the automorphisms of a cyclic group.**
+
+  *Idea.* A group of order $pq$ is its normal subgroup $Q$ extended by $P$ acting on $Q$ through $\mathrm{Aut}(Q)$, which is cyclic of order $q - 1$. A non-trivial action is an embedding of $P$ in $\mathrm{Aut}(Q)$; all such embeddings have the same image, and two of them differ by an automorphism of $P$.
+
+  *The setting.* Recall that for groups $N$ and $H$ and a homomorphism $\theta \colon H \to \mathrm{Aut}(N)$, the semidirect product $N \rtimes_\theta H$ is the set $N \times H$ with the product
+
+  $$(x, y)(x', y') = \bigl(x \cdot \theta(y)(x'),\ yy'\bigr),$$
+
+  a group of order $|N| \cdot |H|$ ([[grp.products.semidirect-product]]). Recall also that $\mathrm{Aut}(C_q) \cong (\mathbb{Z}/q)^\times$ ([[grp.homs.aut-of-cyclic]]), which is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $\mathrm{Aut}(C_q)$ has a subgroup of order $p$ exactly when $p$ divides $q - 1$, and then it has exactly one, which we call $D$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  *Existence.* If $p$ divides $q - 1$, let $\theta_0 \colon C_p \to \mathrm{Aut}(C_q)$ send a generator of $C_p$ to a generator of $D$; this is an injective homomorphism. The group $C_q \rtimes_{\theta_0} C_p$ has order $pq$ ([[tech.build-a-semidirect-product]]). It is not abelian: choose $y \in C_p$ and $x \in C_q$ with $\theta_0(y)(x) \ne x$; then $(e, y)(x, e) = (\theta_0(y)(x), y)$, while $(x, e)(e, y) = (x, y)$.
+
+  *Completeness.* Let $G$ be a group of order $pq$, with $Q$ and $P$ as in [[grp.sylow.order-pq-structure]]: $Q$ is normal, $Q \cap P = \lbrace e \rbrace$ and $QP = G$. So $G$ is the internal semidirect product of $Q$ by $P$: the map $(x, y) \mapsto xy$ is an isomorphism from $Q \rtimes_\theta P$ to $G$, where $\theta(y)$ is the automorphism $x \mapsto yxy^{-1}$ of $Q$ ([[grp.products.internal-semidirect-product]]). Choosing isomorphisms $Q \cong C_q$ and $P \cong C_p$ and carrying $\theta$ across, we get $G \cong C_q \rtimes_\theta C_p$ for some homomorphism $\theta \colon C_p \to \mathrm{Aut}(C_q)$.
+
+  The kernel of $\theta$ is a subgroup of $C_p$, so it is $C_p$ or trivial.
+
+  If $\theta$ is trivial, the product is $(x, y)(x', y') = (xx', yy')$, so $G \cong C_q \times C_p$, which is cyclic because $p \ne q$: the element $(x, y)$ with $x$ of order $q$ and $y$ of order $p$ has order $pq$.
+
+  If $\theta$ is injective, its image is a subgroup of order $p$ of $\mathrm{Aut}(C_q)$. So $p$ divides $q - 1$, and the image is $D$. The same holds for $\theta_0$. So $\theta$ and $\theta_0$ are two bijections from $C_p$ onto $D$, both homomorphisms. Let $\theta^{-1} \colon D \to C_p$ be the inverse of $\theta$ as a map onto $D$, and put
+
+  $$\sigma = \theta^{-1} \circ \theta_0 \colon C_p \to C_p .$$
+
+  Then $\sigma$ is an automorphism of $C_p$, and $\theta \circ \sigma = \theta_0$. Define
+
+  $$\Phi \colon C_q \rtimes_{\theta_0} C_p \to C_q \rtimes_{\theta} C_p, \qquad \Phi(x, y) = (x, \sigma(y)).$$
+
+  $\Phi$ is a bijection because $\sigma$ is. It is a homomorphism: on the one hand
+
+  $$\Phi\bigl((x, y)(x', y')\bigr) = \Phi\bigl(x \cdot \theta_0(y)(x'),\ yy'\bigr) = \bigl(x \cdot \theta_0(y)(x'),\ \sigma(y)\sigma(y')\bigr),$$
+
+  and on the other
+
+  $$\Phi(x, y)\,\Phi(x', y') = (x, \sigma(y))(x', \sigma(y')) = \bigl(x \cdot \theta(\sigma(y))(x'),\ \sigma(y)\sigma(y')\bigr),$$
+
+  and the two agree because $\theta(\sigma(y)) = \theta_0(y)$. So $G \cong C_q \rtimes_{\theta_0} C_p$ ([[tech.classify-actions-up-to-equivalence]]; this is an instance of [[grp.products.semidirect-isomorphism-criterion]]).
+
+  So every group of order $pq$ is cyclic or, when $p$ divides $q - 1$, isomorphic to the one group $C_q \rtimes_{\theta_0} C_p$; and since the argument applies to every injective $\theta$, every non-trivial action of $C_p$ on $C_q$ gives this group.
+
+  *Distinctness.* As in Proof A: one group is abelian and the other is not. $\blacksquare$
+
+
+  **The two proofs of the classification compared.** They have the same skeleton, and at the step that matters most they are one idea in two packagings. In Proof B, $\theta(b)$ is the automorphism $x \mapsto x^t$ of $Q$, and an automorphism $\sigma$ of $P$ is $b \mapsto b^k$ with $p \nmid k$; then $\theta \circ \sigma$ sends $b$ to $x \mapsto x^{t^k}$. So "two embeddings of $P$ in $\mathrm{Aut}(Q)$ differ by an automorphism of $P$" is "replacing $b$ by $b^k$ replaces $t$ by $t^k$", and "all embeddings have the same image $D$" is "the roots of one other than $1$ are powers of each other".
+
+  The proofs differ in how the non-abelian group is shown to exist with the right order. Proof B takes the order from the construction, since the underlying set of a semidirect product is $Q \times P$; the price is the general theory, where the associativity of the product and the recognition of an internal semidirect product have been proved once. Proof A has to prove the order of the presented group by hand, with a normal form and a model, but ends with generators and relations that can be computed with and matched against a group met in the wild. A third assembly needs neither: $\mathrm{Aff}_p(q)$ exists by [[grp.sylow.affine-group-of-order-pq]], and every non-abelian group of order $pq$ is isomorphic to it by [[grp.sylow.nonabelian-order-pq-is-affine]].
+
+  What generalises: Proof B is the pattern for every order at which a normal Sylow subgroup with known automorphism group can be forced (orders $p^2 q$, $4p$, $pqr$), where the actions are no longer all equivalent and have to be sorted. Proof A is the pattern when a cyclic normal subgroup of small index is at hand ([[grp.classification.order-8]], [[grp.pgroups.order-p-cubed]]).
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 423
+  last: 472
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.sylow.order-pq-structure
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.sylow.order-pq
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.classification.order-8
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.pgroups.order-p-cubed
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-isomorphism-criterion
+- grp.products.semidirect-product
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.nonabelian-order-pq-is-affine
+- grp.sylow.order-pq-structure
+- tech.build-a-semidirect-product
+- tech.classify-actions-up-to-equivalence
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct, as three separate claims.

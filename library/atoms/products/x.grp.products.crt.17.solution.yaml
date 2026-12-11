@@ -1,0 +1,36 @@
+id: x.grp.products.crt.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $\operatorname{Aut}(C_{15}) \cong C_2 \times C_4$ (order $8$); $\operatorname{Aut}(C_2 \times C_3 \times C_5) \cong C_2 \times C_4$ (order $8$); $\operatorname{Aut}(C_4) \cong C_2$ (order $2$); $\operatorname{Aut}(C_2 \times C_2) \cong S_3$ (order $6$).
+
+  $\operatorname{Aut}(C_n) \cong U(n)$ ([[grp.homs.aut-of-cyclic]]). So $\operatorname{Aut}(C_{15}) \cong U(15) \cong C_2 \times C_4$ ([[grp.products.eg-units-15-and-21]]), and $\operatorname{Aut}(C_4) \cong U(4) = \lbrace 1, 3 \rbrace \cong C_2$.
+
+  $C_2 \times C_3 \times C_5$ is the product of $C_2$ and $C_3 \times C_5$, of coprime orders $2$ and $15$, so by [[grp.products.aut-of-coprime-product]] its automorphism group is $\operatorname{Aut}(C_2) \times \operatorname{Aut}(C_3 \times C_5)$, and applying the theorem again to $C_3 \times C_5$ gives $\operatorname{Aut}(C_2) \times \operatorname{Aut}(C_3) \times \operatorname{Aut}(C_5) \cong 1 \times C_2 \times C_4$. As a check, $C_2 \times C_3 \times C_5 \cong C_{30}$ and $U(30) \cong U(2) \times U(3) \times U(5)$ by [[grp.products.crt-units]], which is the same answer.
+
+  $C_2 \times C_2$: by [[grp.products.false-aut-of-product]] it has exactly six automorphisms, at least six by the construction there and at most six because an automorphism is determined by the images of $(1, 0)$ and $(0, 1)$, two distinct elements of order $2$. Each automorphism permutes the three elements of order $2$, and two automorphisms inducing the same permutation agree on $(1, 0)$ and $(0, 1)$, so are equal. So the six automorphisms give six different permutations of a set of three, that is all of them, and composition of automorphisms is composition of permutations; so $\operatorname{Aut}(C_2 \times C_2) \cong S_3$.
+
+  So the two groups of order $4$ have automorphism groups of different orders, $2$ and $6$, while the cyclic group $C_{30}$ and the product $C_2 \times C_3 \times C_5$, which are isomorphic, have the same automorphism group, computed in two ways.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 900
+  last: 921
+solves: x.grp.products.crt.17
+techniques: []
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.aut-of-coprime-product
+- grp.products.aut-of-elementary-abelian
+- grp.products.aut-of-product-factorwise
+- grp.products.crt-units
+- grp.products.eg-units-15-and-21
+- grp.products.false-aut-of-product
+- grp.products.holomorph-of-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.homs.aut-of-cyclic]] and [[grp.products.aut-of-coprime-product]]
+    and checks one against the other.
+  related_uses:
+  - '[[grp.products.aut-of-elementary-abelian]], where $\operatorname{Aut}(C_2 \times C_2) \cong GL_2(\mathbb{F}_2)$;
+    [[grp.products.aut-of-product-factorwise]]; [[grp.products.holomorph-of-cyclic]].'

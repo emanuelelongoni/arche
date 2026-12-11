@@ -1,0 +1,20 @@
+id: grp.order.false-image-preserves-intersections
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "the image map on subgroups preserves intersections, and the preimage map preserves joins."**
+
+  *Why it is tempting.* Both maps are order-preserving ([[grp.order.maps-induced-on-subgroups]]), and preimage preserves intersections while image preserves joins (Exercise 15), so the other two laws look like the same kind of fact.
+
+  *Witness for images.* Let $V_4 = \lbrace e, a, b, ab \rbrace$ and let $\pi \colon V_4 \to V_4/\langle ab \rangle$ be the projection. $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, whose image is trivial. But $\pi(a) = \pi(b)$, since $a^{-1} b = ab \in \langle ab \rangle$, so $\pi(\langle a \rangle) = \pi(\langle b \rangle)$ is the whole quotient, of order $2$, and the intersection of the images has order $2$.
+
+  *Witness for preimages.* Let $i \colon \langle ab \rangle \to V_4$ be the inclusion. $i^{-1}(\langle a \rangle) = \langle ab \rangle \cap \langle a \rangle = \lbrace e \rbrace$ and likewise $i^{-1}(\langle b \rangle) = \lbrace e \rbrace$, so the join of the preimages is $\lbrace e \rbrace$. But $\langle a \rangle \vee \langle b \rangle = V_4$, whose preimage is $\langle ab \rangle$.
+
+  *Where the argument fails.* For the image: an element of $f(A) \cap f(A')$ is $f(a) = f(a')$ with $a \in A$ and $a' \in A'$, and nothing puts $a$ or $a'$ in $A \cap A'$ unless $f$ is injective. For the preimage: an element of $f^{-1}(B \vee B')$ maps to a product of elements of $B$ and $B'$, and those elements need not be values of $f$; when $f$ is surjective they are, and the law holds (Exercise 15(e)).
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 472
+  last: 482
+references:
+- grp.order.maps-induced-on-subgroups

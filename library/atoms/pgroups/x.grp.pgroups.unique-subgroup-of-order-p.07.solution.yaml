@@ -1,0 +1,32 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $D_8$, the dihedral group of order $16$ (or $SD_{16}$). (b) None. (c) $C_3 \times Q_8$.
+
+  (a) $D_8$ has nine involutions, so it is neither cyclic nor quaternion. It has no normal Klein subgroup: a Klein subgroup $V$ contains an involution $x^c y$ outside $\langle x \rangle$, since $\langle x \rangle$ has only one; if $V$ were normal it would contain $x\,(x^c y)\,x^{-1}\,(x^c y)^{-1} = x^2$, of order $4$. The same argument works in every dihedral group of order at least $16$. It does not work in $D_4$, where $x^2$ has order $2$, and $D_4$ does have normal Klein subgroups.
+
+  (b) Let $G$ have order $3^n$ with every abelian subgroup cyclic; then $G \ne \lbrace e \rbrace$ or $G$ is cyclic already. By [[grp.pgroups.every-abelian-subgroup-cyclic]] $G$ has exactly one subgroup of order $3$, and by the main theorem for an odd prime $G$ is cyclic.
+
+  (c) In $C_3 \times Q_8$ the element $(c, q)$ has order $2$ exactly when $c = e$ and $q = -1$, and order $3$ exactly when $c \ne e$ and $q = 1$ (the orders of elements of $Q_8$ are $1$, $2$, $4$). So there is one involution and there are two elements of order $3$: one subgroup of each order. The group is not abelian because $Q_8$ is not. (The dicyclic group of order $24$ is another answer. $SL_2(\mathbb{F}_3)$ is not: it has one involution and four subgroups of order $3$.)
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 630
+  last: 653
+solves: x.grp.pgroups.unique-subgroup-of-order-p.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (a) and (c). Part (b) applies two theorems of this
+    lesson.'
+references:
+- grp.pgroups.every-abelian-subgroup-cyclic
+- grp.pgroups.false-non-cyclic-has-normal-klein
+- grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (a) and (c). Part (b) applies two theorems of this lesson.'
+  related_uses:
+  - '[[grp.pgroups.false-non-cyclic-has-normal-klein]]; Exercise 15, which finds every answer to (a);
+    [[grp.pgroups.false-unique-subgroups-of-prime-order-cyclic]].'

@@ -1,0 +1,90 @@
+id: grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the Schur–Zassenhaus theorem: reduce to the abelian case by the Frattini argument.**
+
+  *Idea.* Induct on $|G|$. Take a Sylow subgroup $P$ of $N$. If $P$ is not normal in $G$, the Frattini argument puts all the needed information inside the proper subgroup $N_G(P)$. If $P$ is normal, its centre $Z$ is a non-trivial abelian normal subgroup of $G$ inside $N$; a complement of $N/Z$ in $G/Z$ lifts to a subgroup $K$ in which $Z$ is an abelian normal Hall subgroup, and the abelian case finishes.
+
+  The proof is by strong induction on $|G|$ ([[tech.induct-on-the-order]]): assume that for every finite group $G_1$ with $|G_1| < |G|$, every normal Hall subgroup of $G_1$ has a complement in $G_1$. Let $N$ be a normal Hall subgroup of $G$ and $m = [G:N]$. If $N = 1$, then $G$ is a complement. So let $N \ne 1$, let $p$ be a prime dividing $|N|$, and let $P$ be a Sylow $p$-subgroup of $N$ ([[grp.sylow.existence]]); $P \ne 1$. By the lemma on complements by order, it is enough to find a subgroup of $G$ of order $m$.
+
+  By the Frattini argument ([[grp.sylow.frattini-argument]]), since $N \trianglelefteq G$ and $P$ is a Sylow subgroup of $N$, $G = N L$ with $L = N_G(P)$. The subgroup $N \cap L$ is normal in $L$, being the intersection with $L$ of the normal subgroup $N$ of $G$. By the second isomorphism theorem $L/(N \cap L) \cong LN/N = G/N$, so $[L : N \cap L] = m$; and $|N \cap L|$ divides $|N|$, so it is coprime to $m$. Thus $N \cap L$ is a normal Hall subgroup of $L$.
+
+  *Case 1: $L \ne G$.* Then $|L| < |G|$, and by the induction hypothesis $N \cap L$ has a complement $H$ in $L$. By the lemma on complements by order, applied in $L$, $|H| = [L : N \cap L] = m$. So $H$ is a subgroup of $G$ of order $m$, and is a complement of $N$ in $G$.
+
+  *Case 2: $L = G$, that is, $P \trianglelefteq G$.* Let $Z = Z(P)$. It is non-trivial, because $P$ is a non-trivial $p$-group ([[grp.pgroups.centre-nontrivial]]). It is characteristic in $P$ (an automorphism of $P$ maps central elements to central elements), and $P$ is normal in $G$, so $Z$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). It is abelian, and $Z \le P \le N$.
+
+  In $\bar G = G/Z$, the subgroup $\bar N = N/Z$ is normal, of order $|N|/|Z|$, which divides $|N|$, and of index $[G:N] = m$. So $\bar N$ is a normal Hall subgroup of $\bar G$, and $|\bar G| < |G|$ because $Z \ne 1$. By the induction hypothesis $\bar N$ has a complement in $\bar G$, of order $m$. By the correspondence theorem ([[grp.homs.correspondence]]) it is $K/Z$ for a subgroup $K$ with $Z \le K \le G$, and $|K| = m|Z|$.
+
+  In $K$, the subgroup $Z$ is normal (it is normal in $G$), abelian, and of index $m$, which is coprime to $|Z|$ because $|Z|$ divides $|N|$. By the abelian case ([[grp.solvable.schur-zassenhaus-abelian-case]]) $Z$ has a complement $H$ in $K$, and $|H| = [K:Z] = m$. So $H$ is a subgroup of $G$ of order $m$, and is a complement of $N$ in $G$.
+
+  In both cases $N$ has a complement, which completes the induction. Finally, $G$ is the internal semidirect product of $N$ by $H$ ([[grp.products.internal-semidirect-product]]), and $H \cong G/N$ by the map $h \mapsto hN$, which is one-to-one because $H \cap N = 1$ and onto because $NH = G$. $\blacksquare$
+
+
+  *Where coprimality is used.* Three times: to see that $N \cap L$, $N/Z$ and $Z$ are again Hall subgroups of $L$, $G/Z$ and $K$, so that the induction hypothesis and the abelian case apply; inside the abelian case at its $m$-th root; and in the lemma on complements by order, to turn "order $m$" into "complement". The Frattini argument itself does not need it.
+
+  *Why only one proof is given.* Every standard proof of existence for non-abelian $N$ goes through an abelian normal subgroup of $G$ inside $N$ and a reduction to the abelian case; the choices are only in how that subgroup is reached. Here it is reached through a Sylow subgroup and its centre, which works for any $N$. When $N$ is solvable one could instead take the last non-trivial term of the derived series of $N$, as in part (a) of the conjugacy proof; that is a variation of the same reduction.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 355
+  last: 380
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+legacy_target: grp.solvable.schur-zassenhaus
+references:
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- grp.pgroups.centre-nontrivial
+- grp.products.internal-semidirect-product
+- grp.solvable.complement-of-normal-hall-subgroup-by-order
+- grp.solvable.schur-zassenhaus-abelian-case
+- grp.sylow.existence
+- grp.sylow.frattini-argument
+- tech.induct-on-the-order
+annotations:
+  uses_note:
+  - '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
+    [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases. The same argument can be packaged as a minimal counterexample
+    (a least group in which some normal Hall subgroup has no complement must have every Sylow subgroup
+    of $N$ normal in $G$, and then $Z(P)$ gives a contradiction); that is the same idea, not a second
+    proof.

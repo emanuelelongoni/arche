@@ -1,0 +1,21 @@
+id: grp.products.false-holomorph-is-g-times-g
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "$\operatorname{Hol}(G) \cong G \times G$ as soon as $Z(G)$ is trivial"; "… as soon as every automorphism of $G$ is inner"; "… as soon as $|\operatorname{Aut}(G)| = |G|$."**
+
+  *Why it is tempting.* Each of the three conditions is part of what completeness gives, and the third makes the orders agree: $|\operatorname{Hol}(G)| = |G|^2$.
+
+  *Witnesses.* (a) Trivial centre alone: $A_4$ has trivial centre and $24$ automorphisms, of which $12$ are inner ([[grp.zoo.a4-automorphisms]]). So $|\operatorname{Hol}(A_4)| = 12 \cdot 24 = 288$, not $144$. (b) Only inner automorphisms: $C_2$ has only the identity automorphism, and $\operatorname{Hol}(C_2) = C_2$ has order $2$, not $4$. (c) Equal orders: $D_4$ has $8$ automorphisms, so $|\operatorname{Hol}(D_4)| = 64 = |D_4 \times D_4|$. But the centre of $\operatorname{Hol}(D_4)$ has order $2$, since the elements of $D_4$ fixed by all automorphisms are $e$ and $r^2$ ([[grp.products.centre-of-holomorph]]), while the centre of $D_4 \times D_4$ has order $4$ ([[grp.products.centre-of-product]]).
+
+  *Where the argument fails.* In Proof A of [[grp.products.holomorph-of-complete-group]], the map $\Psi : G \times G \to \mathrm{Sym}(G)$ always has kernel the diagonal of the centre and image $L \rtimes \operatorname{Inn}(G)$. In (a) the image is a proper subgroup of the holomorph, of index $2$. In (b) the kernel is not trivial. In (c) both fail, in ways that cancel in the count: the kernel has order $2$ and the image has index $2$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 686
+  last: 694
+references:
+- grp.products.centre-of-holomorph
+- grp.products.centre-of-product
+- grp.products.holomorph-of-complete-group
+- grp.zoo.a4-automorphisms

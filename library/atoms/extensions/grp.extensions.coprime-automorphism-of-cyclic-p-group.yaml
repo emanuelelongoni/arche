@@ -1,0 +1,18 @@
+id: grp.extensions.coprime-automorphism-of-cyclic-p-group
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Lemma (coprime automorphisms of a cyclic $p$-group).** Let $P$ be cyclic of order $p^e$ with $e \ge 1$, and let $\sigma$ be an automorphism of $P$ whose order is prime to $p$, with $\sigma \ne \mathrm{id}$. Write $\sigma(x) = x^k$ ([[grp.homs.aut-of-cyclic]]). Then:
+
+  1. $k \not\equiv 1 \pmod p$;
+  2. $\sigma$ fixes no element of $P$ other than $e$;
+  3. the map $\delta \colon P \to P$, $\delta(x) = \sigma(x) x^{-1} = x^{k-1}$, is an automorphism of $P$; in particular every element of $P$ has the form $\sigma(x) x^{-1}$.
+
+  For $p = 2$ the lemma says that no such $\sigma$ exists: $\operatorname{Aut}(P)$ is then a $2$-group.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 145
+  last: 153
+references:
+- grp.homs.aut-of-cyclic

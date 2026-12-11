@@ -1,0 +1,31 @@
+id: x.grp.permutations.sign.13.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** C, F, A, G, E, B. Lines D and H do not belong.
+
+  C introduces $\sigma$, its factorisation and the partial products. F gives the change in the number of cycles at each step ([[grp.permutations.transposition-merges-or-splits]]), and A turns it into a change of sign. G starts the induction from $\pi_0 = e$, which has $n$ cycles, and uses A at each step. E is G at $j = m$. B compares two factorisations through E. No other order works: A needs F, G needs A, E needs G and B needs E, and C must come first because it defines the $\pi_j$.
+
+  D uses that $\operatorname{sgn}$ is a well-defined homomorphism, which is the sentence after part 3 of the theorem and rests on part 2 itself, so it is not allowed: placed before B it assumes what is being proved, and placed after B it is still not justified by the lines (it would need the lemma [[grp.permutations.parity-reduces-to-the-identity]] as well) and is not needed for the conclusion, which B has already stated. H is false: by [[grp.permutations.minimal-transposition-length]] the least length is $n - c(\sigma)$, but a factorisation may be longer, so $m \ge n - c(\sigma)$, not $m = n - c(\sigma)$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 837
+  last: 863
+solves: x.grp.permutations.sign.13
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.track-a-parity-invariant]].'
+references:
+- grp.permutations.minimal-transposition-length
+- grp.permutations.parity-reduces-to-the-identity
+- grp.permutations.sign.proof-count-inversions
+- grp.permutations.transposition-merges-or-splits
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.track-a-parity-invariant]].'
+  related_uses:
+  - The same order of lines, with the number of inversions in place of $n - c$ and line F replaced by
+    Steps 1 and 2 of Proof C, gives [[grp.permutations.sign.proof-count-inversions]]; the 15-puzzle in
+    Exercise 18 uses a third quantity, the colour of the cell holding the empty space.

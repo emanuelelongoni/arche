@@ -1,0 +1,31 @@
+id: x.grp.homs.characteristic-subgroups.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 4. An endomorphism need not be onto; step 4 holds when $f$ is surjective, in particular when it is an automorphism, and that is all the argument proves. In $C_2 \times S_3$ an endomorphism carries a central element outside the centre.
+
+  *The witness.* In $G = C_2 \times S_3$, with $C_2 = \lbrace e, t \rbrace$, the centre is $C_2 \times \lbrace e \rbrace$ ([[grp.products.centre-of-product]]), and the endomorphism $\psi(t^a, \sigma) = (e, (1\,2)^a)$ sends $(t, e)$ to $(e, (1\,2))$, which does not commute with $(e, (1\,3))$. The image of $\psi$ is $\lbrace e \rbrace \times \lbrace e, (1\,2) \rbrace$, so step 3 tells us only that $\psi(t, e)$ commutes with those two elements.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 728
+  last: 749
+solves: x.grp.homs.characteristic-subgroups.09
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: marking where the proof uses surjectivity locates the flaw
+    and says what the argument does prove.'
+references:
+- grp.homs.false-characteristic-is-fully-invariant
+- grp.homs.false-hom-carries-centre
+- grp.nilpotent.false-centre-is-fully-invariant
+- grp.products.centre-of-product
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: marking where the proof uses surjectivity locates the flaw and
+    says what the argument does prove.'
+  related_uses:
+  - '[[grp.homs.false-characteristic-is-fully-invariant]] and [[grp.nilpotent.false-centre-is-fully-invariant]]
+    use the same witness; the same step decides when the image of the centre lies in the centre of the
+    target ([[grp.homs.false-hom-carries-centre]]).'

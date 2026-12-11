@@ -1,0 +1,26 @@
+id: x.grp.zoo.a5-and-s5.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** In $S_5$: $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, $(1\,2)$, $(3\,4)$, $(1\,3\,2\,4)$, $(1\,4\,2\,3)$. In $A_5$: the first four.
+
+  A permutation $\sigma$ commutes with $c = (1\,2)(3\,4)$ exactly when $\sigma c \sigma^{-1} = c$. By the relabelling rule, $\sigma c \sigma^{-1} = (\sigma(1)\,\sigma(2))(\sigma(3)\,\sigma(4))$, and this equals $c$ exactly when $\sigma$ carries the pairs $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$ to the same two pairs, possibly swapped. Then $\sigma$ also fixes $5$. Choose $\sigma(1)$ among $1, 2, 3, 4$ ($4$ ways); $\sigma(2)$ is the partner of $\sigma(1)$; $\sigma(3)$ is one of the other two ($2$ ways); $\sigma(4)$ is its partner. That gives $8$ permutations, the ones listed. The two transpositions and the two $4$-cycles are odd; the other four are even.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 583
+  last: 598
+solves: x.grp.zoo.a5-and-s5.01
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.zoo.s4-cycle-types
+- grp.zoo.s5-classes
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - Part 4 of [[grp.zoo.s5-classes]]; the same eight permutations, fixing $5$, are the centraliser of
+    $(1\,2)(3\,4)$ in $S_4$ ([[grp.zoo.s4-cycle-types]]), a dihedral group of order $8$.

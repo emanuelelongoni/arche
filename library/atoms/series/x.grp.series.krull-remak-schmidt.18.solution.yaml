@@ -1,0 +1,32 @@
+id: x.grp.series.krull-remak-schmidt.18.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **(a)** Let $G = A \times B$. If $A = 1$ take $I$ empty, and if $B = 1$ take $I = \lbrace 1, \dots, r \rbrace$. Otherwise $A$ and $B$ satisfy Max-n and Min-n, because their normal subgroups are normal in $G$ ([[grp.products.direct-factor-quotient]], part 2). So they have Remak decompositions $A = A_1 \times \cdots \times A_a$ and $B = B_1 \times \cdots \times B_b$ ([[grp.series.direct-decomposition-exists]]), and together these form a Remak decomposition of $G$ ([[grp.series.direct-factors-compose]], part 2). By [[grp.series.krull-remak-schmidt]], $a + b = r$ and there is a bijection from the list $A_1, \dots, A_a, B_1, \dots, B_b$ to the list $H_1, \dots, H_r$ under which corresponding groups are isomorphic. Let $I$ be the set of indices $i$ for which $H_i$ corresponds to one of the $A_k$. Then $A \cong A_1 \times \cdots \times A_a \cong \prod_{i \in I} H_i$.
+
+  **(b)** There are $2^r$ subsets $I$, and by (a) every direct factor is isomorphic to the product belonging to one of them.
+
+  **(c)** Attained: $G = C_2 \times C_3 \times C_5 \cong C_{30}$ has $r = 3$, and the products over the $8$ subsets have the $8$ different orders $1, 2, 3, 5, 6, 10, 15, 30$; each occurs as a direct factor of $G$, namely the subgroup of that order. Not attained: $V_4 = C_2 \times C_2$ has $r = 2$ and three direct factors up to isomorphism, $1$, $C_2$ and $V_4$, because the subsets $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ give isomorphic products.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1148
+  last: 1169
+solves: x.grp.series.krull-remak-schmidt.18
+techniques: []
+references:
+- grp.products.direct-factor-quotient
+- grp.series.cancellation-and-roots
+- grp.series.direct-decomposition-exists
+- grp.series.direct-factors-compose
+- grp.series.eg-cancellation-identifies-a-complement
+- grp.series.false-direct-factor-is-a-product-of-given-factors
+- grp.series.krull-remak-schmidt
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the main theorem to a decomposition of $G$ assembled
+    from decompositions of $A$ and of $B$.
+  related_uses:
+  - '[[grp.series.false-direct-factor-is-a-product-of-given-factors]], which shows that "isomorphic to"
+    cannot be replaced by "equal to"; [[grp.series.eg-cancellation-identifies-a-complement]]; Proof A
+    of [[grp.series.cancellation-and-roots]], which counts factors in the same way.'

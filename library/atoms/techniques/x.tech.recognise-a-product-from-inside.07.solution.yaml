@@ -1,0 +1,53 @@
+id: x.tech.recognise-a-product-from-inside.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The first step is to write every group of order $63$ as a product of known pieces, which the move does once Sylow counting supplies a normal subgroup. But the question is "how many", and the move alone cannot count: the decisive step is to list the actions of the complement and to decide which give the same group.
+
+  **Answer.** Four: $C_{63}$, $C_3 \times C_{21}$, $C_7 \rtimes C_9$ and $C_3 \times (C_7 \rtimes C_3)$, where in each semidirect product a generator of the acting group acts on $C_7$, written additively as $\mathbb{Z}/7$ throughout this solution, as $x \mapsto 2x$.
+
+  *Splitting.* Let $|G| = 63 = 3^2 \cdot 7$. The number $n_7$ divides $9$ and is $\equiv 1 \pmod 7$; of $1, 3, 9$ only $1$ qualifies. So the Sylow $7$-subgroup $N \cong C_7$ is normal. A Sylow $3$-subgroup $P$ has order $9$, meets $N$ only in $e$ and $7 \cdot 9 = 63$, so $G \cong C_7 \rtimes P$, with $P \cong C_9$ or $C_3 \times C_3$ ([[grp.classification.eg-order-9]]), acting through a homomorphism $\varphi \colon P \to \operatorname{Aut}(C_7)$. Here $\operatorname{Aut}(C_7) \cong (\mathbb{Z}/7)^\ast$ has order $6$ ([[grp.homs.aut-of-cyclic]]), and its elements of order dividing $3$ are the multiplications by $1, 2, 4$.
+
+  *$P = C_9 = \langle b \rangle$.* $\varphi(b)$ has order dividing $9$ and $6$, so dividing $3$: it is multiplication by $1$, $2$ or $4$. Multiplication by $1$ gives $C_7 \times C_9 \cong C_{63}$. The other two give isomorphic groups: if $b$ acts by $x \mapsto 4x$, then $b^2$, another generator of $C_9$, acts by $x \mapsto 16x = 2x$. So with $P$ cyclic there are two groups.
+
+  *$P = C_3 \times C_3$.* If $\varphi$ is trivial, $G \cong C_7 \times C_3 \times C_3 \cong C_3 \times C_{21}$. Otherwise the image of $\varphi$ has order $3$, so its kernel is a subgroup $L$ of order $3$. For any $b \in P$ outside $L$, the subgroups $L$ and $\langle b \rangle$ have order $3$ and are different, so they meet only in $e$ and $P = L \times \langle b \rangle$; and $\varphi(b) \ne 1$, so replacing $b$ by $b^2$ if needed, $b$ acts by $x \mapsto 2x$. Now apply the move a second time, to $L$ and $N \langle b \rangle$.
+
+  - $L$ is central in $G$: its elements act as the identity on $N$, that is, commute with $N$, and commute with the abelian group $P$; and $N$ and $P$ generate $G$. So $L$ is normal.
+  - $N \langle b \rangle$ is a subgroup of order $21$, since $\langle b \rangle$ normalises $N$. Writing each element of $G$ as $np$ with $n \in N$, $p \in P$, the map $np \mapsto p\langle b \rangle$ is the composite of the homomorphisms $G \to G/N \cong P$ and $P \to P/\langle b \rangle$, and its kernel is $N \langle b \rangle$. So $N \langle b \rangle$ is normal.
+  - They meet only in $e$. $L$ has prime order, so it meets $N \langle b \rangle$ either in $\lbrace e \rbrace$ or in all of $L$. In the second case $L \le P \cap N \langle b \rangle$, and $P \cap N \langle b \rangle = \langle b \rangle$ (if $n b^j \in P$ with $n \in N$ then $n \in P \cap N = \lbrace e \rbrace$), so $L = \langle b \rangle$, which is false. And $3 \cdot 21 = 63$.
+
+  So $G \cong L \times (N \rtimes \langle b \rangle) \cong C_3 \times (C_7 \rtimes C_3)$, whichever non-trivial $\varphi$ was chosen.
+
+  *The four are different.* $C_{63}$ is cyclic and $C_3 \times C_{21}$ is abelian but not cyclic. The other two are not abelian; $C_7 \rtimes C_9$ has an element of order $9$, while in $C_3 \times (C_7 \rtimes C_3)$ every element has order dividing $21$.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 421
+  last: 450
+solves: x.tech.recognise-a-product-from-inside.07
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] for the splitting;
+    [[tech.classify-actions-up-to-equivalence]] for the count, which is where the answer is decided.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] for the splitting;
+    [[tech.classify-actions-up-to-equivalence]] for the count, which is where the answer is decided.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] for the splitting;
+    [[tech.classify-actions-up-to-equivalence]] for the count, which is where the answer is decided.'
+references:
+- grp.classification.eg-order-9
+- grp.classification.order-up-to-15
+- grp.homs.aut-of-cyclic
+- grp.products.semidirect-cyclic-acting-group
+- grp.sylow.order-pq
+- tech.classify-actions-up-to-equivalence
+- tech.narrow-the-sylow-count
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] for the splitting; [[tech.classify-actions-up-to-equivalence]]
+    for the count, which is where the answer is decided.'
+  related_uses:
+  - '[[grp.sylow.order-pq]], where the acting group has prime order; [[grp.products.semidirect-cyclic-acting-group]],
+    the rule that changing the generator of a cyclic acting group gives the same group; [[grp.classification.order-up-to-15]].'

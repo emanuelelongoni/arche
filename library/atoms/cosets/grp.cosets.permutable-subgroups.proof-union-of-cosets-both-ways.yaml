@@ -1,0 +1,35 @@
+id: grp.cosets.permutable-subgroups.proof-union-of-cosets-both-ways
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on permuting and permutable subgroups.**
+
+  *Idea.* $HK$ is the union of the cosets $hK$ and $KH$ the union of the cosets $Kh$, over $h \in H$; if these agree one by one, the unions agree.
+
+  *Part 1.* $HK = \bigcup_{h \in H} hK$ and $KH = \bigcup_{h \in H} Kh$, directly from the definition of the set product. If $hK = Kh$ for each $h$, the two unions are equal. If every $h$ commutes with every $k \in K$, then $hk = kh$ gives $hK = Kh$. If $K \trianglelefteq G$, then $hK = Kh$ by condition 3 of [[grp.cosets.normal-subgroup]]. If $H \trianglelefteq G$, then $kH = Hk$ for every $k \in K$, and the same argument with the letters exchanged gives $KH = HK$.
+
+  *Part 2.* If $N \trianglelefteq G$ and $K \le G$, part 1 with $N$ in the place of $K$ (the normal factor) gives $KN = NK$. So $N$ permutes with every subgroup.
+
+  *Part 3.* Suppose $H \langle k \rangle = \langle k \rangle H$ for every $k \in G$, and let $K \le G$. For $k \in K$, $Hk \subseteq H \langle k \rangle = \langle k \rangle H \subseteq KH$. Taking the union over $k \in K$ gives $HK \subseteq KH$. Taking inverses preserves inclusion, and $(HK)^{-1} = K^{-1} H^{-1} = KH$ and $(KH)^{-1} = HK$, since a subgroup is its own inverse ([[grp.cosets.set-product-laws]], parts 3 and 5). So $KH = (HK)^{-1} \subseteq (KH)^{-1} = HK$, and $HK = KH$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 310
+  last: 323
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
+legacy_target: grp.cosets.permutable-subgroups
+references:
+- grp.cosets.coset
+- grp.cosets.normal-subgroup
+- grp.cosets.set-product-laws
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
+  packaging:
+  - Direct.

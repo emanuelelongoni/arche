@@ -1,0 +1,52 @@
+id: grp.homs.circle-models.proof-explicit-maps
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on models of the circle.**
+
+  *Idea.* Write down the maps and check each property; the one subtle point is that $\Phi$ is defined on cosets, so its value must not depend on the number $t$ chosen to name the coset.
+
+  Four facts about the complex exponential are taken as known: for real $\alpha, \beta$, (E1) $e^{i\alpha} e^{i\beta} = e^{i(\alpha + \beta)}$; (E2) $e^{i\alpha} = \cos\alpha + i \sin\alpha$, which has modulus $1$; (E3) $e^{i\alpha} = 1$ exactly when $\alpha$ is an integer multiple of $2\pi$; (E4) every complex number of modulus $1$ is $e^{i\alpha}$ for some real $\alpha$.
+
+  *Part 1.* *Well defined.* Suppose $t + \mathbb{Z} = t' + \mathbb{Z}$. Then $t' = t + m$ for an integer $m$, and $e^{2\pi i t'} = e^{2\pi i t} e^{2\pi i m} = e^{2\pi i t}$ by (E1) and (E3). So $\Phi$ does not depend on the representative, and its values lie in $\mathbb{T}$ by (E2). *Homomorphism.* $\Phi\big((t + \mathbb{Z}) + (t' + \mathbb{Z})\big) = \Phi(t + t' + \mathbb{Z}) = e^{2\pi i (t + t')} = e^{2\pi i t} e^{2\pi i t'}$ by (E1). *Injective.* If $\Phi(t + \mathbb{Z}) = 1$ then $2\pi t$ is an integer multiple of $2\pi$ by (E3), so $t \in \mathbb{Z}$ and $t + \mathbb{Z}$ is the identity of $\mathbb{R}/\mathbb{Z}$; a homomorphism with trivial kernel is injective. *Surjective.* By (E4) each $z \in \mathbb{T}$ is $e^{i\alpha} = \Phi(\alpha/2\pi + \mathbb{Z})$. So $\Phi$ is an isomorphism. Its inverse sends $e^{2\pi i t}$ to $t + \mathbb{Z}$, and it is a homomorphism by [[grp.homs.inverse-of-isomorphism]]. That this inverse rule is well defined (two numbers $t, t'$ with $e^{2\pi i t} = e^{2\pi i t'}$ give the same coset) is exactly the injectivity of $\Phi$.
+
+  *Part 2.* Write $M(x, y)$ for the matrix in the statement. *Values in $SO_2(\mathbb{R})$.* If $x^2 + y^2 = 1$ then $M(x,y)^{\mathsf T} M(x, y) = (x^2 + y^2) I = I$ and $\det M(x, y) = x^2 + y^2 = 1$. *Homomorphism.* $(x + iy)(u + iv) = (xu - yv) + i(xv + yu)$, and multiplying out,
+
+  $$M(x, y)\, M(u, v) = \begin{pmatrix} xu - yv & -(xv + yu) \\ xv + yu & xu - yv \end{pmatrix} = M(xu - yv,\ xv + yu).$$
+
+  *Injective.* $M(x, y)$ determines $x$ and $y$ as its first column. *Surjective.* Let $A \in SO_2(\mathbb{R})$ have columns $c_1 = (a, b)$ and $c_2$. The equation $A^{\mathsf T} A = I$ says that $c_1$ and $c_2$ have length $1$ and are perpendicular. The vectors of length $1$ perpendicular to $(a, b)$ are $(-b, a)$ and $(b, -a)$, and the second gives $\det A = -a^2 - b^2 = -1$. So $c_2 = (-b, a)$, $a^2 + b^2 = 1$, and $A = M(a, b) = \Psi(a + ib)$. By (E2), $\Psi(e^{i\theta}) = M(\cos\theta, \sin\theta)$, which is the matrix of the rotation by $\theta$.
+
+  *Part 3.* A composite of isomorphisms is an isomorphism ([[grp.homs.isomorphism-equivalence]]), and $\Psi(\Phi(t + \mathbb{Z})) = \Psi(e^{2\pi i t})$ is the rotation by $2\pi t$. $\blacksquare$
+
+
+  The isomorphism of part 1 is obtained again, without the check that $\Phi$ is well defined, from the first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to the homomorphism $t \mapsto e^{2\pi i t}$ from $(\mathbb{R}, +)$ onto $\mathbb{T}$, whose kernel is $\mathbb{Z}$. That proof belongs to the lesson on that theorem; it packages the check made here once and for all.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 310
+  last: 331
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.isomorphism-equivalence
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+legacy_target: grp.homs.circle-models
+references:
+- grp.cosets.quotient-group
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+- grp.homs.inverse-of-isomorphism
+- grp.homs.isomorphism-equivalence
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.homs.isomorphism-equivalence]].'
+  packaging:
+  - 'Direct: explicit maps.'

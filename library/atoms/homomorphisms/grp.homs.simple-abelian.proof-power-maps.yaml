@@ -1,0 +1,34 @@
+id: grp.homs.simple-abelian.proof-power-maps
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 2: the power maps.**
+
+  *Idea.* In an abelian group, raising to the $n$-th power is a homomorphism. Its kernel and its image are normal, so in a simple abelian group each is trivial or everything. That forces prime exponent or a torsion-free group in which everything is an $n$-th power, and the second case cannot be cyclic.
+
+  Let $G$ be abelian and simple. For each integer $n$, the map $p_n : G \to G$, $p_n(x) = x^n$, is a homomorphism, because $(xy)^n = x^n y^n$ when $x$ and $y$ commute. Write $G[n] = \ker p_n$, the set of $x$ with $x^n = e$, and $G^n = \operatorname{im} p_n$, the set of $n$-th powers. Both are subgroups, normal because $G$ is abelian. As $G$ is simple, each is $\lbrace e \rbrace$ or $G$.
+
+  *Step 1: if some element $b \ne e$ has finite order, then every element satisfies $x^q = e$ for one prime $q$.* Let $b$ have finite order $m \ge 2$ and let $q$ be a prime dividing $m$. Then $b^{m/q}$ has order $m / \gcd(m, m/q) = q$ ([[grp.foundations.order-of-power]]), so it is a non-identity element of $G[q]$. Hence $G[q] = G$.
+
+  *Step 2: otherwise $G^n = G$ for every $n \ge 1$.* If no element other than $e$ has finite order, then $G[n] = \lbrace e \rbrace$ for every $n \ge 1$, so $p_n$ is injective. Its image $G^n$ is then not $\lbrace e \rbrace$, since $G$ has more than one element, and so $G^n = G$.
+
+  *Step 3.* Choose $a \ne e$. The subgroup $\langle a \rangle$ is normal and not trivial, so $\langle a \rangle = G$. In the case of Step 2, $a \in G = G^2$, so $a = b^2$ for some $b \in G = \langle a \rangle$, say $b = a^k$; then $a^{2k - 1} = e$ with $2k - 1 \ne 0$, against the assumption of that case that $a$ has infinite order. So the case of Step 1 holds: $a^q = e$ and $a \ne e$, so $a$ has order $q$, and $|G| = |\langle a \rangle| = q$. The converse is as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 283
+  last: 300
+cited_uses:
+- atom: grp.cosets.prime-order-cyclic
+  citation: '[[grp.foundations.order-of-power]]; for the converse, [[grp.cosets.prime-order-cyclic]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]]; for the converse, [[grp.cosets.prime-order-cyclic]].'
+legacy_target: grp.homs.simple-abelian
+references:
+- grp.cosets.prime-order-cyclic
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]]; for the converse, [[grp.cosets.prime-order-cyclic]].'
+  packaging:
+  - A case split, the second case ending in a contradiction.

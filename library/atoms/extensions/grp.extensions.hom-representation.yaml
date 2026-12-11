@@ -1,0 +1,24 @@
+id: grp.extensions.hom-representation
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Lemma (the representation on linear maps).** Let $(V, \rho)$ and $(W, \sigma)$ be representations of $G$, and let $\operatorname{Hom}(V, W)$ be the vector space of all linear maps $V \to W$; its dimension is $\dim V \cdot \dim W$. For $g \in G$ and $T \in \operatorname{Hom}(V, W)$ put
+
+  $$g \cdot T = \sigma(g)\, T\, \rho(g)^{-1} .$$
+
+  1. This is a representation of $G$ on $\operatorname{Hom}(V, W)$.
+  2. Its fixed vectors are exactly the homomorphisms of representations $V \to W$. Their space is written $\operatorname{Hom}_G(V, W)$.
+  3. Its character is $g \mapsto \overline{\chi_V(g)}\, \chi_W(g)$.
+
+  Consequently, by [[grp.extensions.fixed-space-dimension]],
+
+  $$\dim \operatorname{Hom}_G(V, W) = \frac{1}{|G|}\sum_{g \in G} \chi_W(g)\,\overline{\chi_V(g)} = \langle \chi_W, \chi_V \rangle$$
+
+  for any two representations $V$ and $W$, irreducible or not.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 251
+  last: 265
+references:
+- grp.extensions.fixed-space-dimension

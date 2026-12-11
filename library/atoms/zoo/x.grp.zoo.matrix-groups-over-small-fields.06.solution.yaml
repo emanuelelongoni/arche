@@ -1,0 +1,36 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $Q_8 \times C_3$. The answer is not unique: the dicyclic group $\mathrm{Dic}_6$ of order $24$ and the semidirect product $C_3 \rtimes C_8$ are two others.
+
+  In $Q_8 \times C_3$, $(x, y)^2 = (x^2, y^2)$ is the identity exactly when $x^2 = e$ and $y^2 = e$. In $C_3$ only $e$ squares to $e$, and in $Q_8$ only $\pm 1$ do ([[grp.zoo.q8-classes-and-centre]]), so the only element of order $2$ is $(-1, e)$. The group is not abelian because $Q_8$ is not. Its centre is $Z(Q_8) \times C_3$, of order $2 \cdot 3 = 6$, while $SL_2(\mathbb{F}_3)$ has centre of order $2$ ([[grp.zoo.sl2-f3-data-sheet]]); an isomorphism maps centre onto centre, so the two are not isomorphic. (Element orders also separate them: $Q_8 \times C_3$ has elements of order $\operatorname{lcm}(4, 3) = 12$, and $SL_2(\mathbb{F}_3)$ has none.)
+
+  The dicyclic group $\mathrm{Dic}_6$ of order $24$ also has a single involution ([[grp.zoo.dicn-element-orders]]). It has elements of order $12$, so it is not $SL_2(\mathbb{F}_3)$, and its centre has order $2$, so it is not $Q_8 \times C_3$.
+
+  A third answer: let $x$ generate $C_3$ and $y$ generate $C_8$, and let $y$ act on $C_3$ by inversion, $y x y^{-1} = x^{-1}$; the group $C_3 \rtimes C_8$ has the $24$ elements $x^i y^j$ with $0 \le i < 3$, $0 \le j < 8$. It is not abelian, since $yx = x^{-1}y \ne xy$. For $j$ odd, $y^j$ inverts $x$, so $(x^i y^j)^2 = x^i x^{-i} y^{2j} = y^{2j}$, which has order $4$: these twelve elements have order $8$. For $j$ even, $y^j$ commutes with $x$, and $x^i y^j$ has order $\operatorname{lcm}(|x^i|, |y^j|)$, which is $2$ only for $x^0 y^4$. So $y^4$ is the single involution. The twelve elements of order $8$ separate it from $SL_2(\mathbb{F}_3)$, $Q_8 \times C_3$ and $\mathrm{Dic}_6$, none of which has an element of order $8$.
+
+  **Marking.** Any non-abelian group of order $24$ with exactly one element of order $2$, together with an invariant that separates it from $SL_2(\mathbb{F}_3)$, is accepted; the three groups above are examples, and the list is not claimed to be complete.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 751
+  last: 772
+solves: x.grp.zoo.matrix-groups-over-small-fields.06
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.zoo.dicn-element-orders
+- grp.zoo.f20-not-dicyclic
+- grp.zoo.false-unique-involution-means-cyclic-or-two-group
+- grp.zoo.gl2-f3-not-a-direct-product
+- grp.zoo.q8-classes-and-centre
+- grp.zoo.sl2-f3-data-sheet
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Groups with a single involution are catalogued in [[grp.zoo.false-unique-involution-means-cyclic-or-two-group]];
+    telling groups of equal order apart by their centres is used in [[grp.zoo.f20-not-dicyclic]] and [[grp.zoo.gl2-f3-not-a-direct-product]].

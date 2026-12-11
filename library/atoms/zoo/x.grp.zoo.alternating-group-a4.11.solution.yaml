@@ -1,0 +1,37 @@
+id: x.grp.zoo.alternating-group-a4.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.**
+
+  | $H$ | $N_{A_4}(H)$ | conjugates |
+  |---|---|---|
+  | $1$ | $A_4$ | 1 |
+  | $\langle a \rangle$, $\langle b \rangle$, $\langle c \rangle$ | $V$ | 3 |
+  | $P_i$ | $P_i$ | 4 |
+  | $V$ | $A_4$ | 1 |
+  | $A_4$ | $A_4$ | 1 |
+
+  There are five conjugacy classes of subgroups.
+
+  The number of conjugates of $H$ is the index of its normaliser, since the conjugates form one orbit under conjugation and the stabiliser of $H$ is $N_{A_4}(H)$. $1$, $V$ and $A_4$ are normal. For $\langle a \rangle$: conjugation by $x$ sends it to $\langle c \rangle$ and then to $\langle b \rangle$, and every conjugate is a subgroup of order 2, so there are exactly 3 conjugates and the normaliser has order $12 / 3 = 4$; it contains $V$ because $V$ is abelian, so it is $V$. For $P_i$: $g P_i g^{-1} = P_{g(i)}$, and $A_4$ moves $i$ to every point (it contains 3-cycles through $i$), so there are 4 conjugates and the normaliser has order 3; it contains $P_i$, so it is $P_i$. The classes of subgroups are $\lbrace 1 \rbrace$, the three subgroups of order 2, the four of order 3, $\lbrace V \rbrace$ and $\lbrace A_4 \rbrace$.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 754
+  last: 779
+solves: x.grp.zoo.alternating-group-a4.11
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $H$ is the index of
+    $N_G(H)$.'
+references:
+- grp.sylow.counting
+- grp.zoo.s4
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $H$ is the index of $N_G(H)$.'
+  related_uses:
+  - The same count gives the number of Sylow subgroups as an index of a normaliser ([[grp.sylow.counting]])
+    and the conjugacy classes of subgroups of $S_4$ ([[grp.zoo.s4]]).

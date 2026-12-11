@@ -1,0 +1,31 @@
+id: x.grp.products.infinite-products-and-direct-sums.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $x$: support $\lbrace 2, 3, 4 \rbrace$, order $12$, in the direct sum. $y$: support the even numbers, order $2$, not in the direct sum. $z$: support $\lbrace 2, 3, 4, \dots \rbrace$, infinite order, not in the direct sum.
+
+  $mf = 0$ means $m f(n) \equiv 0 \pmod n$ in every place $n$, so the order of $f$ is the least $m \ge 1$ that is a multiple of the order of every coordinate, if one exists.
+
+  - $x$: the coordinates $1 \in \mathbb{Z}/2$, $1 \in \mathbb{Z}/3$, $1 \in \mathbb{Z}/4$ have orders $2$, $3$, $4$, and the rest are $0$. The least common multiple is $12$.
+  - $y$: for even $n$, $n/2 \not\equiv 0 \pmod n$ and $2 \cdot n/2 = n \equiv 0$, so every coordinate in the support has order $2$. So $y \neq 0$ and $2y = 0$: the order is $2$. An element can have infinite support and finite order.
+  - $z$: $mz$ has $m \bmod (m + 1) = m \neq 0$ in place $m + 1$, so $mz \neq 0$ for every $m \ge 1$.
+
+  Places are numbered from $1$ and $\mathbb{Z}/1 = \lbrace 0 \rbrace$, so the first coordinate of $z$ is $0$ and place $1$ is never in a support.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 562
+  last: 589
+solves: x.grp.products.infinite-products-and-direct-sums.04
+techniques: []
+references:
+- grp.products.false-product-of-torsion-is-torsion
+- grp.products.order-in-product
+annotations:
+  technique_note:
+  - None from the registry. Each order is read off coordinate by coordinate, as in [[grp.products.order-in-product]],
+    with the common multiple taken over the whole support.
+  related_uses:
+  - $z$ is the witness of [[grp.products.false-product-of-torsion-is-torsion]]; Exercise 13 decides in
+    general when a product of finite groups has an element of infinite order; Exercise 12 is about the
+    same phenomenon for the groups $\mathbb{Z}/p$.

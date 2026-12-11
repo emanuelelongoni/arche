@@ -1,0 +1,19 @@
+id: grp.free.metacyclic-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the metacyclic presentation).** Let $m, n \ge 1$ and let $t$ be an integer. Put $d = \gcd(m, t^n - 1)$, with $\gcd(m, 0) = m$, and
+
+  $$G = \langle a, b \mid a^m,\ b^n,\ b a b^{-1} a^{-t} \rangle .$$
+
+  1. $\lvert G \rvert = nd$. In $G$, $\bar a$ has order $d$ and $\bar b$ has order $n$, and every element is $\bar a^i \bar b^j$ for exactly one pair with $0 \le i < d$ and $0 \le j < n$.
+  2. $G \cong C_d \rtimes C_n$, where a generator of $C_n$ acts on $C_d$ by $u \mapsto u^t$.
+  3. $\lvert G \rvert = mn$ if and only if $t^n \equiv 1 \pmod m$.
+
+  When $t^n \not\equiv 1 \pmod m$ the relators force $\bar a$ to have smaller order than the exponent $m$ suggests; when $d = 1$, $\bar a = e$ and $G \cong C_n$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 225
+  last: 235
+references: []

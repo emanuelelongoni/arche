@@ -1,0 +1,27 @@
+id: x.grp.abelian.exponent.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The missing expression is $m / (m/m')$.
+
+  The equality $\gcd(m, m/m') = m/m'$ holds because $m/m'$ is a positive integer dividing $m$ (as $m = m' \cdot (m/m')$), and the greatest common divisor of a number and one of its divisors is that divisor. Then $m / (m/m') = m'$.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 354
+  last: 371
+solves: x.grp.abelian.exponent.03
+techniques: []
+references:
+- grp.abelian.element-of-lcm-order.proof-split-the-primes
+- grp.abelian.exponent.proof-larger-element
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The step evaluates the formula of [[grp.foundations.order-of-power]] at a
+    divisor.
+  related_uses:
+  - The same step occurs twice in [[grp.abelian.element-of-lcm-order.proof-split-the-primes]] and twice
+    in [[grp.abelian.exponent.proof-larger-element]]. It says that a cyclic group of order $m$ contains
+    an element of every order dividing $m$, which is part of [[grp.foundations.subgroups-of-cyclic]].

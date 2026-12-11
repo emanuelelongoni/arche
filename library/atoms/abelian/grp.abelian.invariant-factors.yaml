@@ -1,0 +1,27 @@
+id: grp.abelian.invariant-factors
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (invariant factors).** Let $G$ be a finite abelian group.
+
+  1. *Existence.* There are an integer $r \ge 0$ and integers $d_1, \dots, d_r$ with
+  $$1 < d_1, \qquad d_1 \mid d_2 \mid \cdots \mid d_r ,$$
+  such that $G$ is the internal direct product of cyclic subgroups of orders $d_1, \dots, d_r$. So $G \cong C_{d_1} \times \cdots \times C_{d_r}$. For the trivial group $r = 0$.
+  2. *Uniqueness.* If also $G \cong C_{d'_1} \times \cdots \times C_{d'_s}$ with $1 < d'_1$ and $d'_1 \mid d'_2 \mid \cdots \mid d'_s$, then $s = r$ and $d'_i = d_i$ for every $i$.
+
+     A list of integers greater than $1$, each dividing the next, is a *divisor chain*. The numbers $d_1, \dots, d_r$ are the *invariant factors* of $G$, and $C_{d_1} \times \cdots \times C_{d_r}$ is its *invariant factor form*.
+  3. *Passage to and from elementary divisors.* For each prime $p$, let the elementary divisors of $G$ that are powers of $p$ be $p^{\lambda_{p,1}}, \dots, p^{\lambda_{p,m_p}}$ with $\lambda_{p,1} \ge \cdots \ge \lambda_{p,m_p} \ge 1$, and put $\lambda_{p,j} = 0$ for $j > m_p$. Then
+  $$r = \max_p m_p, \qquad d_{r+1-j} = \prod_p p^{\lambda_{p,j}} \quad (1 \le j \le r).$$
+  In words: the largest invariant factor is the product of the largest elementary divisor for each prime, the next is the product of the next largest for each prime, and so on, until the primes run out. Conversely, the elementary divisors of $G$ are the numbers $p^{v_p(d_i)}$ with $1 \le i \le r$ and $p$ a prime dividing $d_i$.
+  4. $d_1 d_2 \cdots d_r = |G|$, and $d_r = \exp(G)$ when $G$ is not trivial.
+
+  *Hypotheses.* Commutativity is needed for existence: a direct product of cyclic groups is abelian, so $S_3$ has no such form. Finiteness is used in both proofs (Proof A through the structure theorem, Proof B by induction on the order); an infinite abelian $p$-group need not be a product of cyclic groups at all ([[grp.abelian.false-p-group-product-of-cyclics-infinite]]), and the finitely generated case has its own form ([[grp.abelian.finitely-generated-structure]]). The divisibility condition is what makes the list unique: without it, different lists give the same group ([[grp.abelian.false-different-lists-different-groups]]).
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 113
+  last: 128
+references:
+- grp.abelian.false-different-lists-different-groups
+- grp.abelian.false-p-group-product-of-cyclics-infinite
+- grp.abelian.finitely-generated-structure

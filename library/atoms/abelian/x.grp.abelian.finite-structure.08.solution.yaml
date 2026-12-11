@@ -1,0 +1,32 @@
+id: x.grp.abelian.finite-structure.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** A, D, B, F, C, H. Lines E and G do not belong.
+
+  A introduces $G$, $H$ and the list. D needs the list, and introduces the $g_i$ and $h_i$. B speaks of the $g_i$, and F defines $\varphi$ using the fact of B that each $a_i$ is determined modulo $q_i$. C refers to "this map $\varphi$", and H to "the homomorphism $\varphi$", which C establishes. In H, $|G| = q_1 \cdots q_s$ because the order of an internal direct product is the product of the orders of the factors.
+
+  Line E is not needed, since H gets injectivity by counting, and its reason is wrong: equal exponents do not make a map injective. Line G is false: in $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ the element $x$ has the largest order and $\langle xy \rangle$ is another cyclic subgroup of order $4$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 579
+  last: 605
+solves: x.grp.abelian.finite-structure.08
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.abelian.dual-group
+- grp.foundations.cyclic-classification
+- tech.compare-sizes-to-force-equality
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - Mapping a generator of a cyclic group to an element of the same order is [[grp.foundations.cyclic-classification]];
+    the same construction, one cyclic factor at a time, shows that a finite abelian group is isomorphic
+    to its character group in [[grp.abelian.dual-group]].

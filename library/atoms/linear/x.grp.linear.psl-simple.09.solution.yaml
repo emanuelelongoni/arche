@@ -1,0 +1,35 @@
+id: x.grp.linear.psl-simple.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $A \in SL_2(\mathbb{F}_q)$ with $A^2 = I$, and let $t$ be its trace. By the Cayley–Hamilton theorem $A^2 - tA + I = 0$, so $tA = 2I$. Since $q$ is odd, $2 \ne 0$ in $\mathbb{F}_q$; so $t \ne 0$ and $A = (2/t)I$ is scalar, $A = aI$ with $a^2 = \det A = 1$, that is, $a = \pm 1$. So $A = I$ or $A = -I$, and $-I \ne I$ has order $2$.
+
+  (b) Suppose $H \le SL_2(\mathbb{F}_q)$ is isomorphic to $PSL_2(\mathbb{F}_q)$. Its order is $q(q^2 - 1)/2$. One of the consecutive even numbers $q - 1$, $q + 1$ is divisible by $4$, so $8$ divides $q^2 - 1$ and $|H|$ is even. By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ has an element of order $2$, and by (a) it is $-I$. But $-I$ commutes with every matrix, so it is a central element of $H$ other than the identity, while the centre of $PSL_2(\mathbb{F}_q)$ is trivial ([[grp.linear.projective-groups-centreless]]). Contradiction.
+
+  (c) $PSL_2(\mathbb{F}_q) \times C_2$ has the subgroup $PSL_2(\mathbb{F}_q) \times \lbrace e \rbrace$, isomorphic to $PSL_2(\mathbb{F}_q)$. An isomorphism to $SL_2(\mathbb{F}_q)$ would carry it to a subgroup of $SL_2(\mathbb{F}_q)$ isomorphic to $PSL_2(\mathbb{F}_q)$, which (b) excludes.
+
+  So for $q \ge 5$ odd the perfect group $SL_2(\mathbb{F}_q)$ has the simple quotient $PSL_2(\mathbb{F}_q)$ by a subgroup of order $2$, and this quotient cannot be found again inside the group.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 842
+  last: 866
+solves: x.grp.linear.psl-simple.09
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$, and whether one
+    of them is central.'
+references:
+- grp.actions.cauchy
+- grp.linear.false-sl-is-psl-times-centre
+- grp.linear.projective-groups-centreless
+- grp.zoo.q8-versus-d4
+- grp.zoo.sl2-f3-not-s4
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$, and whether one of them
+    is central.'
+  related_uses:
+  - '[[grp.linear.false-sl-is-psl-times-centre]] has the case $q = 3$ by counting; [[grp.zoo.sl2-f3-not-s4]];
+    [[grp.zoo.q8-versus-d4]] separates two groups of order $8$ by the same count.'

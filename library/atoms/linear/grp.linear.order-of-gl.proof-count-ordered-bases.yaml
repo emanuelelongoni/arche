@@ -1,0 +1,32 @@
+id: grp.linear.order-of-gl.proof-count-ordered-bases
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the order of $GL_n(\mathbb{F}_q)$: count ordered bases.**
+
+  *Idea.* A matrix is its list of columns, and it is invertible exactly when the columns form a basis; the $i$-th column must avoid the $q^{i-1}$ vectors in the span of the earlier ones.
+
+  By statement 1 of [[grp.linear.regular-action-on-bases]], $g \mapsto (ge_1, \dots, ge_n)$ is a bijection from $GL_n(\mathbb{F}_q)$ to the set of ordered bases of $\mathbb{F}_q^n$. An ordered basis is the same as a linearly independent $n$-tuple, since $n$ independent vectors in an $n$-dimensional space form a basis. By [[grp.linear.count-independent-tuples]] with $k = n$ there are $\prod_{i=0}^{n-1} (q^n - q^i)$ of these.
+
+  For the second form, write $q^n - q^i = q^i (q^{n-i} - 1)$. The product of the factors $q^i$ for $i = 0, \dots, n-1$ is $q^{0 + 1 + \dots + (n-1)} = q^{n(n-1)/2}$, and as $i$ runs over $0, \dots, n-1$ the exponent $n - i$ runs over $n, \dots, 1$. So the product is $q^{n(n-1)/2} \prod_{j=1}^n (q^j - 1)$.
+
+  For the power of $p$: $q^j$ is divisible by $p$ for $j \ge 1$, so $q^j - 1$ leaves remainder $p - 1$ on division by $p$ and is not divisible by $p$. Since $p$ is prime, the product of the factors $q^j - 1$ is not divisible by $p$ either, and the exact power of $p$ dividing the order is that of $q^{n(n-1)/2}$. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 201
+  last: 214
+cited_uses:
+- atom: grp.linear.count-independent-tuples
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
+legacy_target: grp.linear.order-of-gl
+references:
+- grp.linear.count-independent-tuples
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
+  packaging:
+  - Direct; a bijection followed by a count.

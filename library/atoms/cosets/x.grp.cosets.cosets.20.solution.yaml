@@ -1,0 +1,33 @@
+id: x.grp.cosets.cosets.20.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $r$ and $rs$: same left coset, different right cosets. $r$ and $r^3 s$: different left cosets, same right coset. (b) The left cosets of $K$ are $K = H \cup r^2 H$ and $rK = \lbrace r, r^3, rs, r^3 s \rbrace = rH \cup r^3 H$; $|aK/H| = 2$ for both.
+
+  (a) Use $s r^k = r^{-k} s$ and the criteria of [[grp.cosets.coset-equality]]. For $a = r$, $b = rs$: $a^{-1} b = r^{-1} r s = s \in H$, so $aH = bH$; and $b^{-1} = s r^{-1}$, so $a b^{-1} = r s r^{-1} = r \cdot r s = r^2 s \notin H$, so $Ha \ne Hb$. For $a = r$, $b = r^3 s$: $a^{-1} b = r^{-1} r^3 s = r^2 s \notin H$, so $aH \ne bH$; and $b^{-1} = s r^{-3} = s r$, so $a b^{-1} = r s r = r \cdot r^{-1} s = s \in H$, so $Ha = Hb$. This agrees with the lists in [[grp.cosets.eg-cosets-in-d4]]: $rH = \lbrace r, rs \rbrace$ and $Hr = \lbrace r, r^3 s \rbrace$.
+
+  (b) $K$ is a subgroup of order $4$ in a group of order $8$, so it has two left cosets: $K$ and the coset of any element outside it, $rK = \lbrace r, r^3, rs, r^3 s \rbrace$. For any $a$, the set $aK$ is the union of the sets $akH$ for $k \in K$, because $kH \subseteq K$ for $k \in K$ and $k \in kH$. So $K = H \cup r^2 H$, with $r^2 H = \lbrace r^2, r^2 s \rbrace$, and $rK = rH \cup r^3 H$, with $rH = \lbrace r, rs \rbrace$ and $r^3 H = \lbrace r^3, r^3 s \rbrace$. In both cases $|aK/H| = 2$. In general, for $H \le K$, the rule $kH \mapsto akH$ is a bijection from $K/H$ to $aK/H$, since translation by $a$ is injective on subsets (rule 4 of [[grp.cosets.set-product-laws]]); so every left coset of $K$ contains the same number $|K/H|$ of left cosets of $H$.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 965
+  last: 985
+solves: x.grp.cosets.cosets.20
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]] in (a), where each question about cosets becomes
+    a test of membership in $H$.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.eg-cosets-in-d4
+- grp.cosets.false-gh-to-hg-well-defined
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.set-product-laws
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]] in (a), where each question about cosets becomes a test
+    of membership in $H$.'
+  related_uses:
+  - Part (b) in general is the first step of the tower law ([[grp.cosets.index-multiplicative.proof-refine-the-partition]]).
+    Part (a) shows that "same left coset" and "same right coset" are different relations, as in [[grp.cosets.false-gh-to-hg-well-defined]].

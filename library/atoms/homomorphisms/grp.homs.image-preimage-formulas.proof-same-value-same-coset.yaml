@@ -1,0 +1,45 @@
+id: grp.homs.image-preimage-formulas.proof-same-value-same-coset
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the formulas: two elements have the same value exactly when they differ by the kernel.**
+
+  *Idea.* $f(x) = f(a)$ if and only if $x \in aK$ (part 3 of [[grp.homs.kernel-normal]]). So $x$ has the same value as some element of $X$ exactly when $x$ lies in $aK$ for some $a \in X$.
+
+  *Part 1.* For $x \in G$: $x \in f^{-1}(f(X))$ iff $f(x) = f(a)$ for some $a \in X$ iff $x \in aK$ for some $a \in X$ (part 3 of [[grp.homs.kernel-normal]]) iff $x \in XK$. Since $K$ is normal, $aK = Ka$ for every $a$, and taking the union over $a \in X$ gives $XK = KX$.
+
+  *Part 2.* This is part 3 of [[grp.homs.image-preimage-set-rules]], with $f(S) = \operatorname{im} f$.
+
+  *Part 3.* If $A = f^{-1}(Y)$ for some $Y \subseteq H$, then $e \in A$ since $A$ is a subgroup, so $e = f(e) \in Y$, and every $k \in K$ has $f(k) = e \in Y$; so $K \subseteq A$. If $K \subseteq A$ then $AK \subseteq A$, because $A$ is closed under products, and $A = Ae \subseteq AK$; so $A = AK = f^{-1}(f(A))$ by part 1. If $A = f^{-1}(f(A))$ then $A$ is the preimage of the subset $f(A)$, which closes the cycle. The subset $f(A)$ is a subgroup by [[grp.homs.image-of-normal-subgroup]].
+
+  *Part 4.* By part 1, $AK = f^{-1}(f(A))$; $f(A)$ is a subgroup of $H$ ([[grp.homs.image-of-normal-subgroup]]), so its preimage $AK$ is a subgroup of $G$ ([[grp.homs.preimage-of-subgroup]]). It contains $A = Ae$ and $K = eK$. Any subgroup containing $A$ and $K$ contains every product $ak$, so it contains $AK$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 286
+  last: 301
+cited_uses:
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.image-preimage-set-rules
+  citation: '[[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]].'
+legacy_target: grp.homs.image-preimage-formulas
+references:
+- grp.homs.image-of-normal-subgroup
+- grp.homs.image-preimage-set-rules
+- grp.homs.kernel-normal
+- grp.homs.preimage-of-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.preimage-of-subgroup]].'
+  packaging:
+  - Direct. One idea, that $f(x) = f(a)$ iff $x \in aK$; the four parts are that idea read four ways.

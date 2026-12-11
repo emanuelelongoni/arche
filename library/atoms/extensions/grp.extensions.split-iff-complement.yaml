@@ -1,0 +1,22 @@
+id: grp.extensions.split-iff-complement
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (three faces of splitting).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
+
+  - (a) The extension splits.
+  - (b) $i(N)$ has a complement in $G$: a subgroup $K$ with $i(N) \cap K = \lbrace e \rbrace$ and $i(N) K = G$ ([[grp.products.complement]]).
+  - (c) The extension is equivalent to the standard extension $1 \to N \to N \rtimes_\varphi Q \to Q \to 1$ of some homomorphism $\varphi : Q \to \mathrm{Aut}(N)$.
+
+  Moreover, the rule $s \mapsto s(Q)$ is a bijection from the set of homomorphic sections to the set of complements of $i(N)$. Its inverse sends a complement $K$ to $(\pi|_K)^{-1}$, where $\pi|_K : K \to Q$ is the restriction of $\pi$, which is an isomorphism. In particular every complement of $i(N)$ is isomorphic to $Q$. And for a complement $K$, with $t = (\pi|_K)^{-1}$, the extension is equivalent to the standard extension of the homomorphism $\varphi : Q \to \mathrm{Aut}(N)$ given by $\varphi(x)(n) = i^{-1}\big(t(x)\, i(n)\, t(x)^{-1}\big)$, through the isomorphism $\theta : N \rtimes_\varphi Q \to G$, $\theta(n, x) = i(n)\, t(x)$. So $\varphi(x)$ is conjugation by the element of $K$ lying over $x$, carried to $N$ by $i$.
+
+  The homomorphism $\varphi$ obtained in this way may depend on the complement chosen; see [[grp.extensions.eg-s3-times-c2]]. When $N$ is abelian it does not: it is the action of $Q$ on $N$ by conjugation by lifts ([[grp.extensions.outer-action]]).
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 132
+  last: 142
+references:
+- grp.extensions.eg-s3-times-c2
+- grp.extensions.outer-action
+- grp.products.complement

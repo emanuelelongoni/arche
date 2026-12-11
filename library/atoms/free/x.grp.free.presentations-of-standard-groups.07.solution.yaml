@@ -1,0 +1,40 @@
+id: x.grp.free.presentations-of-standard-groups.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  By [[grp.free.dicyclic-presentation]], $\lvert G \rvert = 4n$, every element is $a^i b^j$ for exactly one pair with $0 \le i < 2n$, $j \in \lbrace 0, 1 \rbrace$, and $a$ has order $2n$.
+
+  (a) From $b a b^{-1} = a^{-1}$ we get $b a^i b^{-1} = a^{-i}$, that is $b a^i = a^{-i} b$, for every integer $i$. So $(a^i b)^2 = a^i (b a^i) b = a^i a^{-i} b\, b = b^2 = a^n$.
+
+  (b) An element outside $\langle a \rangle$ is $a^i b$, and by (a) its square is $a^n$, which is not $e$ because $a$ has order $2n$. So it does not have order $2$ (it has order $4$, as $a^n$ has order $2$). An element $a^i$ with $0 < i < 2n$ has $a^{2i} = e$ exactly when $2n$ divides $2i$, that is when $i = n$. So $a^n$ is the only element of order $2$.
+
+  (c) The dihedral group of order $4n$ is $\langle r, s \mid r^{2n},\ s^2,\ srsr \rangle$, with the $4n$ different elements $r^i s^j$ ([[grp.free.dihedral-presentation]]). In it $s$ and $sr$ are different, neither is $e$, and $s^2 = e$, $(sr)^2 = srsr = e$. So it has at least two elements of order $2$. An isomorphism carries elements of order $2$ to elements of order $2$ bijectively, and by (b) $G$ has only one. For $n = 1$ this is the statement that $C_4$ is not $C_2 \times C_2$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 970
+  last: 993
+solves: x.grp.free.presentations-of-standard-groups.07
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-8
+- grp.free.dicyclic-presentation
+- grp.free.dihedral-presentation
+- grp.zoo.dicn-element-orders
+- grp.zoo.eg-order-statistics-of-order-12
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The full list of orders in a dicyclic group is [[grp.zoo.dicn-element-orders]]. A unique involution
+    is what separates $Q_8$ from $D_4$ in [[grp.classification.order-8]], and $\mathrm{Dic}_3$ from $D_6$
+    and $A_4$ in [[grp.zoo.eg-order-statistics-of-order-12]].

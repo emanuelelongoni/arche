@@ -1,0 +1,16 @@
+id: grp.foundations.eg-invertible-matrices
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (invertible matrices).** Let $M_n(\mathbb{R})$ be the set of $n \times n$ real matrices under matrix multiplication. It is a monoid: the product is associative (it corresponds to composition of linear maps) and the identity matrix $I$ is neutral. From linear algebra, taken as known, a matrix has a two-sided inverse exactly when its determinant is non-zero. By [[grp.foundations.units-of-a-monoid]] the invertible matrices form a group, the *general linear group* $GL_n(\mathbb{R})$. For $n = 1$ it is $\mathbb{R}^\times$. For $n \ge 2$ it is not abelian; for $n = 2$,
+
+  $$A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \quad AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \quad BA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} ,$$
+
+  and both $A$ and $B$ have determinant $1$. (For larger $n$, put $A$ and $B$ in the top left corner and fill the rest of the diagonal with ones.) The matrix with rows $(1, 2)$ and $(2, 4)$ has determinant $0$ and is not in the group, although it is in the monoid.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 309
+  last: 315
+references:
+- grp.foundations.units-of-a-monoid

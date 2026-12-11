@@ -1,0 +1,46 @@
+id: x.tech.define-the-smallest-such-object.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Smallest subgroup containing" and "smallest normal subgroup containing" ask for the smallest members of two families, so the first thing to settle is that they exist, and then to identify them. The first is found from the inside, by multiplying; the second most quickly from the outside, by testing the short list of normal subgroups of $S_4$.
+
+  **Answer.** The subgroup $\lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2),\ (1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3) \rbrace$, of order $8$; and $S_4$, of order $24$.
+
+  *Existence.* Put $c = (1\,2\,3\,4)$ and $t = (1\,3)$. The subgroups of $S_4$ that contain $c$ and $t$ form a family that contains $S_4$, and an intersection of subgroups is a subgroup ([[grp.foundations.intersection-of-subgroups]]); so the intersection of the family is its smallest member. The same holds for the normal subgroups containing $c$ and $t$, since an intersection of normal subgroups is normal.
+
+  *The subgroup.* Here $t c t$ sends $1 \mapsto 3 \mapsto 4 \mapsto 4$, $4 \mapsto 4 \mapsto 1 \mapsto 3$, $3 \mapsto 1 \mapsto 2 \mapsto 2$ and $2 \mapsto 2 \mapsto 3 \mapsto 1$, so $t c t = (1\,4\,3\,2) = c^{-1}$. Hence $t c = c^{-1} t$, every word in $c$ and $t$ can be rewritten as $c^i$ or $c^i t$ with $0 \le i \le 3$, and these eight elements form the subgroup $\langle c, t \rangle$ ([[grp.foundations.generated-subgroup]]). They are the four powers of $c$ and the four products $c^i t$, listed above: the symmetries of a square with corners $1, 2, 3, 4$ in order.
+
+  *The normal subgroup.* It contains the odd permutation $(1\,3)$, so it is not inside $A_4$; among $\lbrace e \rbrace$, $V$, $A_4$, $S_4$ only $S_4$ is left. From the inside the same answer: the normal closure contains every conjugate of $(1\,3)$, that is, every transposition ([[grp.permutations.conjugacy-is-cycle-type]]), and the transpositions generate $S_4$.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 229
+  last: 250
+solves: x.tech.define-the-smallest-such-object.01
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.define-the-smallest-such-object]] (both objects are shown to exist as smallest members
+    of intersection-closed families, and are then identified, from the inside for the first and against
+    the list of normal subgroups for the second); [[tech.combine-all-conjugates]] for the description
+    of the normal closure.'
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]] (both objects are shown to exist as smallest members
+    of intersection-closed families, and are then identified, from the inside for the first and against
+    the list of normal subgroups for the second); [[tech.combine-all-conjugates]] for the description
+    of the normal closure.'
+references:
+- grp.cosets.normal-closure
+- grp.foundations.generated-subgroup
+- grp.foundations.intersection-of-subgroups
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.d4
+- tech.combine-all-conjugates
+- tech.define-the-smallest-such-object
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]] (both objects are shown to exist as smallest members of
+    intersection-closed families, and are then identified, from the inside for the first and against the
+    list of normal subgroups for the second); [[tech.combine-all-conjugates]] for the description of the
+    normal closure.'
+  related_uses:
+  - '[[grp.zoo.d4]], where the subgroup found here is the standard copy of $D_4$ in $S_4$; [[grp.cosets.normal-closure]].'

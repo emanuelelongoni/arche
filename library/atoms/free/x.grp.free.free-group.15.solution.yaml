@@ -1,0 +1,29 @@
+id: x.grp.free.free-group.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Yes. Let $s$, $t$ be symbols for $a$, $b a b^{-1}$. First, $(b a b^{-1})^n = b a^n b^{-1}$ for every integer $n$: for $n \ge 1$ by induction, since $b a^{n-1} b^{-1} \cdot b a b^{-1}$ loses the pair $b^{-1} b$ at the junction and is then $b a^n b^{-1}$, reduced; for $n \le -1$ by taking formal inverses. A non-empty reduced word in $s$, $t$ groups into maximal blocks $s^{m_1} t^{n_1} s^{m_2} t^{n_2} \cdots$ (it may start with either symbol), with all exponents non-zero. Its value is the concatenation of the reduced words $a^{m_1}$, $b a^{n_1} b^{-1}$, $a^{m_2}$, $b a^{n_2} b^{-1}$, $\dots$. Each junction is a letter $a^{\pm 1}$ followed by $b$, or $b^{-1}$ followed by a letter $a^{\pm 1}$, never an inverse pair. So the value is a non-empty reduced word, not $e$, and by the basis criterion [[grp.free.basis-criterion]] the set is a free basis of the subgroup it generates.
+
+  (b) No. With symbols $s$, $t$, $p$ for $a^2$, $b$, $a b^2$: the value of $p\, t^{-2}$ is $a b^2 b^{-2} = a$, so the value of $(p\, t^{-2})^2$ is $a^2$, the value of $s$. Hence the word $s^{-1} p\, t^{-1} t^{-1} p\, t^{-1} t^{-1}$ is non-empty, is reduced (no symbol stands next to its own inverse) and has value $a^{-2} \cdot a \cdot a = e$. The three elements generate all of $F(a, b)$, since $b$ and $a = (a b^2) b^{-2}$ lie in the subgroup, so this is the situation of [[grp.free.false-three-elements-rank-three]] in a less visible form.
+
+  (c) No. $(a b a^{-1})^2 = a b^2 a^{-1}$ (the pair $a^{-1} a$ cancels), so with symbols $p$, $q$ the word $p\, p\, q^{-1}$ is reduced, non-empty and has value $e$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 802
+  last: 818
+solves: x.grp.free.free-group.15
+techniques: []
+references:
+- grp.free.basis-criterion
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.eg-free-subgroups-of-f2
+- grp.free.false-three-elements-rank-three
+- grp.free.schreier-basis
+annotations:
+  technique_note:
+  - None from the registry; each part applies the basis criterion, (a) by showing that substitution produces
+    a reduced word.
+  related_uses:
+  - '[[grp.free.eg-free-subgroups-of-f2]]; [[grp.free.conjugates-free-of-infinite-rank]], which extends
+    (a) to all the conjugates $b^k a b^{-k}$; [[grp.free.schreier-basis]].'

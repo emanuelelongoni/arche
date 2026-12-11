@@ -1,0 +1,76 @@
+id: grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof C of part 1, for finite groups: two minimal normal subgroups.**
+
+  *Idea.* Induct on the order. Two chief series with the same bottom term $M$ are compared in $G/M$. If the bottom terms $M \ne N$ differ, build two further chief series that agree above $MN$ and end $MN > M > 1$ and $MN > N > 1$; their last two factors are the same up to a swap, because $MN/M \cong_G N$ and $MN/N \cong_G M$.
+
+  Let $G$ be finite. We prove by strong induction on $|G|$ that any two chief series of $G$ are $G$-equivalent. If $|G| = 1$ there is only the series of length $0$. Let $|G| > 1$, and let $\mathcal{G} : G = G_0 > \cdots > G_n = 1$ and $\mathcal{H} : G = H_0 > \cdots > H_m = 1$ be chief series; $n, m \ge 1$. Put $M = G_{n-1}$ and $N = H_{m-1}$. By (iii) of [[grp.series.chief-iff-minimal-normal-factors]] both are minimal normal subgroups of $G$.
+
+  *Step 1: passing to $G/M$.* Let $K \le H$ and $K' \le H'$ be normal subgroups of $G$ that contain $M$. The third isomorphism theorem gives an isomorphism $\theta : (H/M)/(K/M) \to H/K$, $(hM)(K/M) \mapsto hK$ ([[grp.homs.third-isomorphism]]). The group $G/M$ acts on the left side by conjugation, and $\theta$ carries the action of $gM$ to the action of $g$: the coset $(hM)(K/M)$ is sent by $gM$ to $(g h g^{-1} M)(K/M)$, whose image under $\theta$ is $(g h g^{-1})K = g \cdot (hK)$. So if $(H/M)/(K/M)$ and $(H'/M)/(K'/M)$ are $(G/M)$-isomorphic by $\psi$, then $H/K \cong_G H'/K'$ by $\theta' \psi \theta^{-1}$.
+
+  *Step 2: two chief series with the same bottom term are $G$-equivalent.* Suppose $M = N$. By the correspondence theorem and (ii) of [[grp.series.chief-iff-minimal-normal-factors]], $G/M = G_0/M > \cdots > G_{n-1}/M = 1$ and $G/M = H_0/M > \cdots > H_{m-1}/M = 1$ are chief series of $G/M$. As $|G/M| < |G|$, they are $(G/M)$-equivalent by the induction hypothesis: $n - 1 = m - 1$, and there is a bijection $\sigma$ of $\lbrace 0, \dots, n-2 \rbrace$ matching $(G/M)$-isomorphic factors. By Step 1, $G_i/G_{i+1} \cong_G H_{\sigma(i)}/H_{\sigma(i)+1}$ for $i \le n - 2$. Extend $\sigma$ by $\sigma(n-1) = n-1$; the last factors of the two series are both $M/1$. So $\mathcal{G}$ and $\mathcal{H}$ are $G$-equivalent.
+
+  *Step 3: different bottom terms.* Suppose $M \ne N$. By part 2 of [[grp.series.minimal-normal-subgroups-commute]], $M \cap N = 1$, and $MN$ is a normal subgroup of $G$. By [[x.grp.series.minimal-normal-subgroups.04]], applied to the minimal normal subgroup $M$ and the normal subgroup $N$, which does not contain $M$: $MN/N$ is a minimal normal subgroup of $G/N$, and $m \mapsto mN$ is an isomorphism $M \to MN/N$ that commutes with conjugation by $G$. So $MN/N$ is a chief factor of $G$ (part 1 of [[grp.series.chief-iff-minimal-normal-factors]]) and $MN/N \cong_G M/1$. Exchanging the roles of $M$ and $N$: $MN/M$ is a chief factor of $G$ and $MN/M \cong_G N/1$.
+
+  The finite group $G/MN$ has a chief series ([[grp.series.chief-series-exists]]). Its terms are $L_j/MN$ for normal subgroups $G = L_0 > L_1 > \cdots > L_k = MN$ of $G$, with no normal subgroup of $G$ strictly between consecutive terms ([[grp.homs.correspondence]]). Therefore
+
+  $$\mathcal{T}_M : G = L_0 > \cdots > L_k = MN > M > 1 \qquad \text{and} \qquad \mathcal{T}_N : G = L_0 > \cdots > L_k = MN > N > 1$$
+
+  are chief series of $G$, by (ii) of [[grp.series.chief-iff-minimal-normal-factors]]. They have the same length $k + 2$ and the same factors $L_j/L_{j+1}$ for $j < k$; the last two factors of $\mathcal{T}_M$ are $MN/M \cong_G N$ and $M$, and those of $\mathcal{T}_N$ are $MN/N \cong_G M$ and $N$. Matching each $L_j / L_{j+1}$ with itself and exchanging the last two places shows that $\mathcal{T}_M$ and $\mathcal{T}_N$ are $G$-equivalent.
+
+  Now $\mathcal{G}$ and $\mathcal{T}_M$ have the same bottom term $M$, so they are $G$-equivalent by Step 2; likewise $\mathcal{H}$ and $\mathcal{T}_N$. $G$-equivalence of series is transitive, since bijections and $G$-isomorphisms can be composed. So $\mathcal{G}$, $\mathcal{T}_M$, $\mathcal{T}_N$, $\mathcal{H}$ are all $G$-equivalent. $\blacksquare$
+
+
+  **The three proofs compared.** Proofs A and B are one idea, Schreier's refinement of each series by the other; Proof A quotes it in the generality of groups with operators, and Proof B carries it out for normal series, where the only new point is Step 1: the isomorphism of the second isomorphism theorem commutes with conjugation when all four subgroups are normal. Both work for every group that has a chief series, and Proof A also gives part 2. Proof C is a different idea. It never refines anything; it compares two series only at their bottom ends and lets induction do the rest, so it needs finiteness (or at least induction on something), and it proves only part 1. What it shows that the others hide is where the reordering of factors comes from: a single exchange $MN > M > 1$ against $MN > N > 1$ inside the direct product $M \times N$. It is the proof for composition series by two maximal normal subgroups ([[grp.series.two-maximal-normal-subgroups]]) turned upside down, with minimal normal subgroups for maximal ones and the product $MN$ for the intersection. Proof A generalises furthest, to any set of operators.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 367
+  last: 392
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+- atom: grp.series.chief-series-exists
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+- atom: grp.series.minimal-normal-subgroups-commute
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+- atom: x.grp.series.minimal-normal-subgroups.04
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+legacy_target: grp.series.chief-jordan-holder
+references:
+- grp.homs.correspondence
+- grp.homs.third-isomorphism
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series-exists
+- grp.series.minimal-normal-subgroups-commute
+- grp.series.two-maximal-normal-subgroups
+- tech.induct-on-the-order
+- tech.slide-across-the-diamond
+- tech.take-a-minimal-normal-subgroup
+- x.grp.series.minimal-normal-subgroups.04
+annotations:
+  uses_note:
+  - '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
+    [[grp.homs.third-isomorphism]].'
+  packaging:
+  - Strong induction on the order of $G$ ([[tech.induct-on-the-order]], [[tech.take-a-minimal-normal-subgroup]]);
+    the comparison through $MN$ is [[tech.slide-across-the-diamond]].

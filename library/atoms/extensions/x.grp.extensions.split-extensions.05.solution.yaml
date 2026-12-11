@@ -1,0 +1,36 @@
+id: x.grp.extensions.split-extensions.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) False.
+
+  (a) $KM$ is a subgroup because $M$ is normal, and it contains $M$. We show $KM/M$ is a complement of $N/M$ in $G/M$. Products: $(N/M)(KM/M) = NKM/M = G/M$, since $NK = G$. Intersection: a coset $gM$ lies in both $N/M$ and $KM/M$ exactly when $g \in N \cap KM$, because both $N$ and $KM$ are unions of cosets of $M$. By Dedekind's law ([[grp.cosets.dedekind-law]]) with $M \le N$, $N \cap KM = N \cap MK = M(N \cap K) = M$. So the intersection is the coset $M$ alone, the identity of $G/M$.
+
+  (b) Each complement $K'$ is isomorphic to $G/N$, through the restriction of the quotient map, by [[grp.extensions.split-iff-complement]]; so any two are isomorphic to each other.
+
+  (c) $G = V_4 = \lbrace e, a, b, ab \rbrace$ and $N = \langle a \rangle$. Both $\langle b \rangle$ and $\langle ab \rangle$ are complements, and in an abelian group each subgroup is its only conjugate.
+
+  (d) $G = C_4 \times C_2$, $N = C_4 \times \lbrace 0 \rbrace$ with complement $\lbrace 0 \rbrace \times C_2$, and $H = \langle (1, 1) \rangle$, cyclic of order $4$. Then $N \cap H = \lbrace (0, 0), (2, 0) \rbrace$ is the subgroup of order $2$ of the cyclic group $H$, and its only possible complement in $H$ would be another subgroup of order $2$ of $H$, of which there is none.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 409
+  last: 435
+solves: x.grp.extensions.split-extensions.05
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]] in (a).'
+references:
+- grp.cosets.dedekind-law
+- grp.extensions.complements-and-h1
+- grp.extensions.false-complements-are-conjugate
+- grp.extensions.split-iff-complement
+- grp.products.complements-in-intermediate-and-quotient
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]] in (a).'
+  related_uses:
+  - Part (a) with Exercise 8 is [[grp.products.complements-in-intermediate-and-quotient]]. Which complements
+    are conjugate is counted by $H^1$ in [[grp.extensions.complements-and-h1]], and (c) is [[grp.extensions.false-complements-are-conjugate]].
+    Part (d) shows that the condition $N \le H$ in Exercise 8 cannot be dropped.

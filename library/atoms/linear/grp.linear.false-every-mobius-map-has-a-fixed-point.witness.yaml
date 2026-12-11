@@ -1,0 +1,15 @@
+id: grp.linear.false-every-mobius-map-has-a-fixed-point.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Over $\mathbb{F}_2$, $z \mapsto 1/(z + 1)$ sends $\infty \mapsto 0 \mapsto 1 \mapsto \infty$: a $3$-cycle on the three points. Over $\mathbb{R}$, $z \mapsto -1/z$ fixes nothing.
+
+  *Where the argument fails.* Fixed points are eigenlines ([[grp.linear.fixed-points-of-mobius-maps]]), and an eigenvalue in $F$ is a root of $\chi_A$ in $F$. For the matrix with rows $(0, 1), (1, 1)$ over $\mathbb{F}_2$, $\chi_A(x) = x^2 + x + 1$ has no root in $\mathbb{F}_2$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 433
+  last: 441
+refutes: grp.linear.false-every-mobius-map-has-a-fixed-point
+references:
+- grp.linear.fixed-points-of-mobius-maps

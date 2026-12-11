@@ -1,0 +1,48 @@
+id: grp.sylow.existence.proof-wielandt-subsets
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of existence: the stabiliser of a subset of size $p^n$ (Wielandt).**
+
+  *Idea.* Let $G$ translate its subsets of size $p^n$. Their number is not divisible by $p$, so some orbit has size prime to $p$; the stabiliser of a subset in that orbit has order divisible by $p^n$, and the lemma bounds it by $p^n$.
+
+  Let $\Omega$ be the set of subsets of $G$ with exactly $p^n$ elements, and let $G$ act on $\Omega$ by $g \cdot S = gS$. Then $|\Omega| = \binom{p^n m}{p^n}$, and by [[grp.sylow.binomial-congruence]] this is congruent to $m$ modulo $p$. Since $p \nmid m$, $p \nmid |\Omega|$.
+
+  The orbits partition $\Omega$ ([[grp.actions.orbits-partition]]), so $|\Omega|$ is the sum of the orbit sizes. If $p$ divided every orbit size it would divide $|\Omega|$. So some orbit $G \cdot S$ has size not divisible by $p$. Let $H$ be the stabiliser of $S$. By [[grp.actions.orbit-stabiliser-finite-count]], $p^n m = |G| = |G \cdot S| \cdot |H|$. The prime $p$ does not divide $|G \cdot S|$, so all $n$ factors $p$ of $|G|$ lie in $|H|$: $p^n$ divides $|H|$. By part 2 of [[grp.sylow.stabiliser-of-a-subset]], $|H|$ divides $|S| = p^n$. So $|H| = p^n$. $\blacksquare$
+
+  By part 3 of the lemma, $S$ is a right coset $Hs$, and the orbit of $S$ is the set of left cosets of the subgroup $s^{-1} H s$, which also has order $p^n$ and is a member of the orbit.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 246
+  last: 259
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser-finite-count]]. Not Cauchy''s theorem, not the class equation, not
+    any quotient group.'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]]. Not Cauchy''s theorem, not the class equation, not any quotient
+    group.'
+- atom: grp.sylow.binomial-congruence
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]]. Not Cauchy''s theorem, not the class equation, not any quotient
+    group.'
+- atom: grp.sylow.stabiliser-of-a-subset
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]]. Not Cauchy''s theorem, not the class equation, not any quotient
+    group.'
+legacy_target: grp.sylow.existence
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.sylow.binomial-congruence
+- grp.sylow.stabiliser-of-a-subset
+annotations:
+  uses_note:
+  - '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser-finite-count]]. Not Cauchy''s theorem, not the class equation, not
+    any quotient group.'
+  packaging:
+  - 'Direct: a count modulo $p$ forces an orbit of size prime to $p$.'

@@ -1,0 +1,23 @@
+id: grp.order.finite-index-sublattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (subgroups of finite index).** Let $G$ be a group and $\mathcal{F}$ the set of subgroups of $G$ of finite index.
+
+  1. If $H \in \mathcal{F}$ and $H \le K \le G$, then $K \in \mathcal{F}$, and $[G:K]$ divides $[G:H]$. So $\mathcal{F}$ is an up-set of $\operatorname{Sub}(G)$ ([[grp.order.interval-and-down-set]]), and it contains $G$.
+  2. If $H, K \in \mathcal{F}$, then $H \cap K \in \mathcal{F}$ and $[G : H \cap K] \le [G:H][G:K]$.
+  3. Hence $\mathcal{F}$ is a sublattice of $\operatorname{Sub}(G)$ ([[grp.order.sublattice-and-homomorphism]]): with $H$ and $K$ it contains $H \cap K$, by 2, and $H \vee K$, by 1, since $H \le H \vee K$.
+  4. If $H \in \mathcal{F}$ and $[G:H] = n$, then $\operatorname{core}_G(H)$ is a normal subgroup of $G$ inside $H$ of finite index, with $n \mid [G : \operatorname{core}_G(H)]$ and $[G : \operatorname{core}_G(H)] \mid n!$. So every member of $\mathcal{F}$ contains a member of $\mathcal{F}$ that is normal in $G$.
+
+  The sublattice need not be closed under infinite meets ([[grp.order.false-finite-index-intersections]]); it can be $\lbrace G \rbrace$ for an infinite group ([[grp.order.false-infinite-group-has-finite-index-subgroup]]); and in statement 4 the index of the normal subgroup can exceed $n$ ([[grp.order.false-normal-subgroup-of-same-index]]).
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 183
+  last: 192
+references:
+- grp.order.false-finite-index-intersections
+- grp.order.false-infinite-group-has-finite-index-subgroup
+- grp.order.false-normal-subgroup-of-same-index
+- grp.order.interval-and-down-set
+- grp.order.sublattice-and-homomorphism

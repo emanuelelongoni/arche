@@ -1,0 +1,37 @@
+id: x.grp.series.jordan-holder.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $K \le G$ with $|K| = |N|$. As $N$ is normal, $KN$ is a subgroup and $KN/N \cong K/(K \cap N)$ by the second isomorphism theorem. Its order divides $|K| = |N|$, and, being the order of a subgroup of $G/N$, it divides $[G:N]$. The two numbers have no common prime factor, so $|KN/N| = 1$, $K \le N$, and $K = N$ because they have the same order.
+
+  (b) By [[grp.series.length-additive]], $m_S(G) = m_S(N) + m_S(G/N)$ for every simple $S$. The orders of the composition factors of $N$ multiply to $|N|$ ([[grp.series.order-from-factors]]), so each divides $|N|$; likewise each factor of $G/N$ has order dividing $[G : N]$. A composition factor $S$ is not trivial, so $|S| > 1$ has a prime factor, which cannot divide both $|N|$ and $[G:N]$. If $|S|$ divides $|N|$, then $|S|$ does not divide $[G:N]$, so $m_S(G/N) = 0$ and $m_S(G) = m_S(N)$. Otherwise $m_S(N) = 0$ and $m_S(G) = m_S(G/N)$.
+
+  For example in $A_4$ with $N = V_4$: $V_4$ is the only subgroup of order $4$, and the factors $C_2, C_2$ come from $N$, $C_3$ from $A_4 / V_4$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 812
+  last: 832
+solves: x.grp.series.jordan-holder.15
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.multiply-by-a-normal-subgroup]] in (a). [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (b).'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] in (a). [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (b).'
+references:
+- grp.series.length-additive
+- grp.series.order-from-factors
+- grp.series.subnormal-coprime-index-normal
+- grp.sylow.normal-iff-unique
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] in (a). [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (b).'
+  related_uses:
+  - '[[grp.series.subnormal-coprime-index-normal]], from the first lesson of this cluster, where a subnormal
+    subgroup of order coprime to its index is shown to be normal; [[grp.sylow.normal-iff-unique]] is the
+    case of a Sylow subgroup.'

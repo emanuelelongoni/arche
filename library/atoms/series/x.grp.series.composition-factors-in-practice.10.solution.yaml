@@ -1,0 +1,33 @@
+id: x.grp.series.composition-factors-in-practice.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F, G. Lines X and Y do not belong.
+
+  A introduces $H$ and $k$; B takes an element of $H$; C needs both; D draws the conclusion of C; E needs D for the inclusion; F needs the sets defined in E; G joins E and F. $H_A$ is a subgroup because it is the preimage of $H$ under the homomorphism $a \mapsto (a, e)$, and likewise $H_B$.
+
+  X does not belong: $H$ is any subgroup, not assumed normal, and normality is not needed. Y does not belong and is false: the diagonal $\lbrace (0, 0), (1, 1) \rbrace$ of $C_2 \times C_2$ is not a product, and the proof breaks at A, since no $k$ is $1$ modulo $2$ and $0$ modulo $2$. That diagonal is what gives $V_4$ its third composition series ([[grp.series.false-count-multiplies-over-direct-products]]).
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 696
+  last: 723
+solves: x.grp.series.composition-factors-in-practice.10
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]]: a power of $(a, b)$ chosen by the Chinese remainder theorem
+    splits off each coprime part.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.order.product-of-coprime-lattices
+- grp.series.counting-composition-series
+- grp.series.false-count-multiplies-over-direct-products
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]]: a power of $(a, b)$ chosen by the Chinese remainder theorem splits
+    off each coprime part.'
+  related_uses:
+  - This is the statement [[grp.order.product-of-coprime-lattices]], used by both proofs of part 3 of
+    [[grp.series.counting-composition-series]]; the same splitting of an element into parts of coprime
+    orders is [[grp.foundations.commuting-coprime-orders]] read backwards.

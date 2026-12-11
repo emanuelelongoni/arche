@@ -1,0 +1,40 @@
+id: grp.linear.pair-diagonal-over-f5-and-euclid-over-z
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Reducing to the identity with row additions only.** In both cases the only move allowed is "add a multiple of one row to another", that is, multiplication on the left (or, at the very end, on the right) by an elementary transvection. No row may be swapped and no row may be scaled.
+
+  *Case 1: $\mathrm{diag}(2, 3)$ in $SL_2(\mathbb{F}_5)$.* In $\mathbb{F}_5$, $2 \cdot 3 = 6 = 1$, so the matrix $A$ with rows $(2, 0)$ and $(0, 3)$ has determinant $1$. The entry in the corner is $2$, and it cannot be divided by $2$ without scaling a row. So first make the entry below it non-zero, then use it.
+
+  $$A = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix} \xrightarrow{\ \text{row}_2 + \text{row}_1\ } \begin{pmatrix} 2 & 0 \\ 2 & 3 \end{pmatrix} \xrightarrow{\ \text{row}_1 + 2\,\text{row}_2\ } \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix} \xrightarrow{\ \text{row}_2 + 3\,\text{row}_1\ } \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}.$$
+
+  In the second step $2 + 2 \cdot 2 = 6 = 1$ and $0 + 2 \cdot 3 = 6 = 1$; in the third, $2 + 3 = 5 = 0$ and $3 + 3 = 6 = 1$. The last matrix is $E_{12}(1)$. So $E_{21}(3) E_{12}(2) E_{21}(1) A = E_{12}(1)$, and since $E_{ij}(c)^{-1} = E_{ij}(-c)$,
+
+  $$\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix} = E_{21}(-1) E_{12}(-2) E_{21}(-3) E_{12}(1) = E_{21}(4) E_{12}(3) E_{21}(2) E_{12}(1).$$
+
+  *Case 2: a matrix of $SL_2(\mathbb{Z})$.* Let $B$ have rows $(8, 3)$ and $(5, 2)$, of determinant $16 - 15 = 1$. Over $\mathbb{Z}$ there is no division at all; what is available is division with remainder, applied to the first column $(8, 5)$.
+
+  $$B = \begin{pmatrix} 8 & 3 \\ 5 & 2 \end{pmatrix} \xrightarrow{\ \text{row}_1 - \text{row}_2\ } \begin{pmatrix} 3 & 1 \\ 5 & 2 \end{pmatrix} \xrightarrow{\ \text{row}_2 - \text{row}_1\ } \begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix} \xrightarrow{\ \text{row}_1 - \text{row}_2\ } \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \xrightarrow{\ \text{row}_2 - 2\,\text{row}_1\ } \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.$$
+
+  The first column runs $(8, 5) \to (3, 5) \to (3, 2) \to (1, 2) \to (1, 0)$: these are the remainders $8 = 1 \cdot 5 + 3$, $5 = 1 \cdot 3 + 2$, $3 = 1 \cdot 2 + 1$, $2 = 2 \cdot 1 + 0$. So $E_{21}(-2) E_{12}(-1) E_{21}(-1) E_{12}(-1) B = I$, and
+
+  $$\begin{pmatrix} 8 & 3 \\ 5 & 2 \end{pmatrix} = E_{12}(1) E_{21}(1) E_{12}(1) E_{21}(2) = E_{12}(1)\, E_{21}(1)\, E_{12}(1)\, E_{21}(1)^2,$$
+
+  a word in the two matrices $E_{12}(1)$ and $E_{21}(1)$ alone.
+
+  **Prompt.** What did the two reductions have to achieve in the first column, and how did each get there? Why was neither a scaling of a row nor a swap ever needed at the end? What would go wrong with a matrix of determinant $2$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both drive the first column to $(1, 0)$, after which the matrix is $E_{12}(b)$ for some $b$: the second column is $(b, d)$ and the determinant, which row additions never change, forces $d = 1$. Over the field $\mathbb{F}_5$ one division does it, once a non-zero entry has been put below the corner: add $\frac{1 - a_{11}}{a_{21}}$ times row $2$ to row $1$. Over $\mathbb{Z}$ the division is repeated, with remainders, which is the Euclidean algorithm on the column; it ends at $\pm 1$ (here at $1$) because the two entries of a column of a matrix of determinant $1$ have no common factor other than $\pm 1$. No scaling is needed because the determinant was $1$ from the start and every step keeps it. With determinant $2$ the reduction over $\mathbb{F}_5$ would end at $\mathrm{diag}(1, 2)$, not at $I$: row additions cannot change the determinant, so a matrix of determinant other than $1$ is never a product of them. The theorem of this lesson is that over every field the first case is typical: every matrix of determinant $1$ is a product of elementary transvections ([[grp.linear.transvections-generate]]). The second case is the theorem on $SL_2(\mathbb{Z})$ ([[grp.linear.sl2-over-the-integers]]).
+
+  </details>
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 96
+  last: 125
+references:
+- grp.linear.sl2-over-the-integers
+- grp.linear.transvections-generate

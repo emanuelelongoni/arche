@@ -1,0 +1,18 @@
+id: grp.extensions.maschke
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Maschke).** Let $G$ be a finite group and $F$ a field in which $|G|$ is invertible, that is, the characteristic of $F$ does not divide $|G|$ (characteristic $0$ is allowed). Let $V$ be a finite-dimensional representation of $G$ over $F$ and let $W$ be an invariant subspace of $V$. Then $W$ has an invariant complement: there is an invariant subspace $U$ with
+
+  $$V = W \oplus U .$$
+
+  Without finiteness of $G$ or invertibility of $|G|$ in $F$ the conclusion can fail, as in [[grp.extensions.false-maschke-for-infinite-groups]] and [[grp.extensions.maschke-converse]]. Proof A can also handle arbitrary dimensions if a basis of $W$ is extended to a basis of $V$ using the axiom of choice. Proof B uses finite dimension for the perpendicular complement. The complement is in general not unique ([[grp.extensions.false-invariant-complement-is-unique]]).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 151
+  last: 157
+references:
+- grp.extensions.false-invariant-complement-is-unique
+- grp.extensions.false-maschke-for-infinite-groups
+- grp.extensions.maschke-converse

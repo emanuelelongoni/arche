@@ -1,0 +1,77 @@
+id: grp.order.diamond-isomorphism.proof-modular-law-twice
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the diamond isomorphism: the modular law twice.**
+
+  *Idea.* Going up by $\vee b$ and coming back by $\wedge a$ is one instance of (M); going the other way round is another.
+
+  *Statement 1.* Let $x \in [a \wedge b, a]$. Then $b \le x \vee b$, and $x \le a$ gives $x \vee b \le a \vee b$; so $\varphi(x) \in [b, a \vee b]$. Since $x \le a$, (M) gives
+
+  $$\psi(\varphi(x)) = (x \vee b) \wedge a = x \vee (b \wedge a) = x ,$$
+
+  the last because $a \wedge b \le x$. Let $y \in [b, a \vee b]$. Then $y \wedge a \le a$, and $b \le y$ gives $a \wedge b \le y \wedge a$; so $\psi(y) \in [a \wedge b, a]$. Since $b \le y$, (M) with $b$ in the first place gives
+
+  $$\varphi(\psi(y)) = (y \wedge a) \vee b = b \vee (a \wedge y) = (b \vee a) \wedge y = y ,$$
+
+  the last because $y \le a \vee b$. So $\varphi$ and $\psi$ are mutually inverse. Both are order-preserving, by monotonicity of join and meet ([[grp.order.lattice-inequalities]], statement 1), so $\varphi$ is an order isomorphism ([[grp.order.order-isomorphism]]); the two intervals are sublattices of $L$, hence lattices, and by statement 4 of [[grp.order.sublattice-and-homomorphism]] $\varphi$ is a lattice isomorphism with inverse $\psi$. Finally, $a$ covers $a \wedge b$ exactly when $[a \wedge b, a]$ has exactly two elements, and a bijection keeps that.
+
+  *Statement 2.* $N$ is normal, so for every subgroup $K$ the product $KN = NK$ is a subgroup, namely $K \vee N$ ([[grp.order.join-of-subgroups]], statement 4). Let $K \in [H \cap N, H]$. Then $N \le KN \le HN$, and by Dedekind's law ([[grp.cosets.dedekind-law]]) for $K \le H$,
+
+  $$KN \cap H = K(N \cap H) = K ,$$
+
+  the last because $N \cap H \le K$. Let $M \in [N, HN]$. Then $H \cap N \le M \cap H \le H$, since $N \le M$. For any subset $X$ of $G$, $XN = NX$, as $xn = (xnx^{-1})x$ and $nx = x(x^{-1}nx)$; so by Dedekind's law for $N \le M$,
+
+  $$(M \cap H)N = N(H \cap M) = NH \cap M = M ,$$
+
+  the last because $M \le HN = NH$. So the two maps are mutually inverse. Both preserve inclusion, so as in statement 1 they are lattice isomorphisms of the two intervals. For the indices when $G$ is finite: $H \cap N \le K \le H$ gives $K \cap N = H \cap N$, and likewise $K' \cap N = H \cap N$, so by the product formula ([[grp.cosets.product-formula]]) $|K'N| / |KN| = |K'| / |K|$. For infinite $G$ the index statement is proved in Proof B. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 389
+  last: 416
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.order.join-of-subgroups
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.order.lattice-inequalities
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.order.modular-lattice
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.order.order-isomorphism
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.order.sublattice-and-homomorphism
+  citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+legacy_target: grp.order.diamond-isomorphism
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.product-formula
+- grp.order.join-of-subgroups
+- grp.order.lattice-inequalities
+- grp.order.modular-lattice
+- grp.order.order-isomorphism
+- grp.order.sublattice-and-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
+    [[grp.cosets.product-formula]].'
+  packaging:
+  - 'Direct: two maps, each composite computed.'

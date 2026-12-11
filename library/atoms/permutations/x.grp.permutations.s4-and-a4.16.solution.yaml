@@ -1,0 +1,42 @@
+id: x.grp.permutations.s4-and-a4.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Let $|G| = n < 12$. If $n$ is $1$ or a prime power ($2, 3, 4, 5, 7, 8, 9, 11$), $G$ has a subgroup of each order dividing $n$ ([[grp.pgroups.subgroups-of-every-order]]). The remaining orders are $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$. For $n = 2p$ with $p$ an odd prime, the divisors are $1, 2, p, 2p$; Cauchy's theorem ([[grp.actions.cauchy]]) gives elements of orders $2$ and $p$, which generate subgroups of those orders, and $\lbrace e \rbrace$ and $G$ supply the rest. So every group of order less than $12$ is full.
+
+  (b) $S_4$ has subgroups of every order dividing $24$: $1, 2, 3, 4, 6, 8, 12, 24$ ([[grp.permutations.eg-subgroups-of-s4-by-order]]). $A_4$ has subgroups of orders $1, 2, 3, 4, 12$ and none of order $6$ ([[grp.permutations.subgroups-of-a4]]). So a full group can have a subgroup that is not full.
+
+  (c) Four of the five are full. Each has subgroups of orders $1$ and $12$, of orders $2$ and $3$ by Cauchy's theorem, and of order $4$, a Sylow $2$-subgroup ([[grp.sylow.existence]]). For order $6$: $C_{12}$ has $\langle g^2 \rangle$ for a generator $g$; $C_6 \times C_2$ has $C_6 \times \lbrace e \rbrace$; $D_6$ has its rotations; $\mathrm{Dic}_3$ has $\langle a \rangle$. $A_4$ has none. So $A_4$ is the only group of order $12$ that is not full, and with (a) it is a smallest group that is not full.
+
+  (d) *Condition.* If $|G| = 2m$ with $m$ odd, then $G$ has a subgroup of index $2$: Cauchy's theorem gives an element of order $2$, and [[grp.permutations.order-twice-odd]], with $a = 1$, gives the subgroup, consisting of the $g$ whose left multiplication is an even permutation of $G$. *Test.* $12 = 4 \cdot 3$ is not of this form, so the condition does not apply to $A_4$, consistent with its having no subgroup of index $2$. *What $A_4$ shows.* Even order alone does not suffice, even when multiples of eight are excluded: $A_4$ has order $4 \cdot 3$.
+
+  *What else a reader might find.* Fullness is not inherited by subgroups, by (b), and not by order alone: $S_4$ is full and the group $SL_2(\mathbb{F}_3)$ of $2 \times 2$ matrices of determinant $1$ over the field with three elements, also of order $24$, is not. Its elements are $1$ of order $1$, the matrix $-I$ of order $2$, $6$ of order $4$, $8$ of order $3$ and $8$ of order $6$. A subgroup of index $2$ would contain every square, hence $-I$ (the square of each element of order $4$) and the $8$ elements of order $3$ (each is the square of its own square); and with $x$ and $-I$ it contains $-x$, and for $x$ of order $3$ the elements $-x$ are the $8$ elements of order $6$. That is $1 + 1 + 8 + 8 = 18 > 12$ elements. A reader might also find that every finite abelian group is full ([[grp.abelian.converse-of-lagrange]]).
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 896
+  last: 922
+solves: x.grp.permutations.s4-and-a4.16
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.search-the-small-groups-first]], [[tech.ask-for-the-converse]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.ask-for-the-converse]].'
+references:
+- grp.abelian.clt-groups
+- grp.abelian.converse-of-lagrange
+- grp.actions.cauchy
+- grp.cosets.false-converse-of-lagrange
+- grp.permutations.eg-subgroups-of-s4-by-order
+- grp.permutations.order-twice-odd
+- grp.permutations.subgroups-of-a4
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.existence
+- tech.ask-for-the-converse
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.ask-for-the-converse]].'
+  related_uses:
+  - The full groups are studied as [[grp.abelian.clt-groups]]; the converse of Lagrange for $p$-groups
+    is [[grp.pgroups.subgroups-of-every-order]], and its failure in general is [[grp.cosets.false-converse-of-lagrange]].

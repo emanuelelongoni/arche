@@ -1,0 +1,25 @@
+id: x.grp.free.nielsen-schreier.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Suppose $z = y^{-1}$. The word $s\,y^{-1} = s\,z$ is a prefix of $t'$, and $T$ is closed under prefixes, so $sy^{-1} \in T$. Its coset is $Hsy^{-1} = Htyy^{-1} = Ht$, because $Hs = Hty$. The members $sy^{-1}$ and $t$ of $T$ lie in the same coset, so $sy^{-1} = t$, and therefore $ty = s \in T$. That contradicts $ty \notin T$. Hence $z \ne y^{-1}$.
+
+  This is the second of the four cases of the junction in Proof A of [[grp.free.schreier-basis]], and one of the two places where the middle letter $y$ is protected by closure under prefixes.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 848
+  last: 868
+solves: x.grp.free.nielsen-schreier.10
+techniques: []
+references:
+- grp.free.reduced-product-length
+- grp.free.schreier-basis
+- grp.free.schreier-basis.proof-the-middle-letter-survives
+annotations:
+  technique_note:
+  - None from the registry. The step reads off what closure under prefixes says about one word and uses
+    that two members of a transversal in one coset are equal.
+  related_uses:
+  - Steps (i) to (iii) of [[grp.free.schreier-basis.proof-the-middle-letter-survives]] use the same two
+    facts; [[grp.free.reduced-product-length]] is the general statement about a junction.

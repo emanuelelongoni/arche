@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-one-normal-sylow.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $S_3$: its Sylow $3$-subgroup $\langle (1\,2\,3) \rangle$ has index $2$ and is normal, but $n_2(S_3) = 3$, and $S_3$ is not nilpotent (its centre is trivial). The same group shows that one prime is not enough in [[grp.nilpotent.p-nilpotent-for-all-p]]: the $2'$-elements of $S_3$ are $e$, $(1\,2\,3)$ and $(1\,3\,2)$, a subgroup.
+
+  *Where the argument fails.* The proof of [[grp.nilpotent.direct-product-of-sylows]] uses normality of both factors at the first step: $[x, y] = x^{-1}(y^{-1} x y)$ lies in $P_i$ only because $P_i$ is normal, and $[x, y] = (x^{-1} y^{-1} x) y$ lies in $P_j$ only because $P_j$ is normal. With only the Sylow $3$-subgroup normal, the commutator $[(1\,2), (1\,2\,3)] = (1\,3\,2)$ lies in the normal Sylow $3$-subgroup and is not $e$.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 422
+  last: 430
+refutes: grp.nilpotent.false-one-normal-sylow
+references:
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.p-nilpotent-for-all-p

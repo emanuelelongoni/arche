@@ -1,0 +1,32 @@
+id: x.grp.series.chief-series.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **R, T, P, V, S** (the last two in either order). Lines **Q** and **U** do not belong.
+
+  R comes first, because it introduces $Y$ and shows that $Y$ is the centre of $H/K$. T uses that to show that $Y$ is normal in $G/K$; P applies minimality, and needs the conclusion of T. V and S translate the two cases of P back, in either order. So the accepted answers are R, T, P, V, S and R, T, P, S, V.
+
+  Line Q would do the work of T and P together, but its first clause is false in general: a chief factor need not be simple ([[grp.series.false-chief-factors-are-simple]]). Line U is a true statement that the proof does not use.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 866
+  last: 891
+solves: x.grp.series.chief-series.14
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: the centre of $H/K$ is defined without choices,
+    so it is normal in $G/K$ although an arbitrary normal subgroup of $H/K$ need not be.'
+references:
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.chief-factor-centraliser-properties
+- grp.series.false-chief-factors-are-simple
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]]: the centre of $H/K$ is defined without choices,
+    so it is normal in $G/K$ although an arbitrary normal subgroup of $H/K$ need not be.'
+  related_uses:
+  - Part 2 of [[grp.series.chief-factor-centraliser-properties]]; the dichotomy [[grp.series.abelian-or-centreless-minimal-normal]];
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].

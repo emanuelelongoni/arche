@@ -1,0 +1,16 @@
+id: grp.foundations.false-prime-exponents-suffice.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $Q_8$. Its solutions of $x^2 = e$ are $1$ and $-1$, two of them; for an odd prime $p$ the only solution of $x^p = e$ is $1$, because the element orders are $1, 2, 4$. But $x^4 = e$ has eight solutions, and $Q_8$ is not cyclic ([[grp.foundations.eg-square-roots-of-minus-one-in-q8]]). It is the smallest witness, given the list of the groups of order at most $8$ ([[lesson.grp.classification.list-up-to-15]], not proved in this cluster): the groups of order less than $8$ that are not cyclic are $V_4$ and $S_3$, with four solutions of $x^2 = e$ each, and the other groups of order $8$ that are not cyclic, $\mathbb{Z}/2 \times \mathbb{Z}/4$, $\mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/2$ and $D_4$, have $4$, $8$ and $6$ solutions of $x^2 = e$.
+
+  *Where the argument fails.* Proof A needs $N_d \le \varphi(d)$ for every divisor $d$ of $n$, and for $d = 4$ it has no hypothesis to draw on: $Q_8$ has six elements of order $4$ against $\varphi(4) = 2$. Proof B stops at its first step: it needs an element with $x^{n/p} = x^4 \ne e$, and there is none. The same group shows that "at most one subgroup of each prime order" does not imply cyclic: $Q_8$ has one subgroup of order $2$ and three of order $4$. Witnesses of other orders exist, for example of order $12$ and of order $24$ (Exercise 16).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 421
+  last: 429
+refutes: grp.foundations.false-prime-exponents-suffice
+references:
+- grp.foundations.eg-square-roots-of-minus-one-in-q8
+- lesson.grp.classification.list-up-to-15

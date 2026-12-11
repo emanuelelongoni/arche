@@ -1,0 +1,15 @@
+id: grp.solvable.false-every-simple-group-has-even-order.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  The cyclic group $C_3$ is simple (by Lagrange its only subgroups are $1$ and $C_3$) and has odd order; so does $C_p$ for every odd prime $p$.
+
+  *Where it fails.* The abelian simple groups are exactly the groups of prime order ([[grp.solvable.solvable-simple-is-prime-order]]), and they are solvable; the odd order theorem says nothing against them. The correct form is "every *non-abelian* finite simple group has even order". The converse confusion fails too: a group of even order can be solvable, $C_2$ being the smallest example.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 441
+  last: 449
+refutes: grp.solvable.false-every-simple-group-has-even-order
+references:
+- grp.solvable.solvable-simple-is-prime-order

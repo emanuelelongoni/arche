@@ -1,0 +1,56 @@
+id: grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of parts 2 and 4, and then part 1: the translations are a kernel.**
+
+  *Idea.* Define the linear part of an isometry without writing down any conjugate, check that it is a homomorphism, and read off that the translations are its kernel.
+
+  For $f \in E_2$ let $L(f)$ be the map $x \mapsto f(x) - f(0)$. By [[grp.linear.euclidean-group-decomposition]], $f = t_a s$ with $a = f(0)$, and then $f(x) - f(0) = s(x)$; so $L(f)$ is the element $s$ of $O_2$, the same map as in the statement.
+
+  *$L$ is a homomorphism.* For $f, g \in E_2$ and $x \in \mathbb{R}^2$, write $f = t_a s$. For any two points $y, y'$, $f(y) - f(y') = s(y) - s(y') = s(y - y')$, because $s$ is linear. Taking $y = g(x)$ and $y' = g(0)$,
+
+  $$L(fg)(x) = f(g(x)) - f(g(0)) = s\bigl(g(x) - g(0)\bigr) = L(f)\bigl(L(g)(x)\bigr) .$$
+
+  *Kernel and image.* $L(f)$ is the identity exactly when $f(x) = x + f(0)$ for every $x$, that is when $f$ is the translation $t_{f(0)}$. So the kernel of $L$ is $\mathrm{Trans}_2$, which is therefore normal in $E_2$ ([[grp.homs.kernel-normal]]). $L(s) = s$ for $s \in O_2$, so $L$ is surjective, and [[grp.homs.first-isomorphism]] gives $E_2 / \mathrm{Trans}_2 \cong O_2$.
+
+  *Part 1 again.* For $s \in O_2$, $L(s\, t_a\, s^{-1}) = s \cdot \mathrm{id} \cdot s^{-1}$ is the identity, so $s\, t_a\, s^{-1}$ is a translation, by the vector it sends $0$ to: $s(t_a(s^{-1}(0))) = s(a)$. Part 3 then follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 335
+  last: 354
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
+    (for part 3).'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
+    (for part 3).'
+- atom: grp.linear.euclidean-group-decomposition
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
+    (for part 3).'
+- atom: grp.linear.o2-rotations-and-reflections
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
+    (for part 3).'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
+    (for part 3).'
+legacy_target: grp.linear.translations-normal-in-euclidean-group
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.linear.euclidean-group-decomposition
+- grp.linear.o2-rotations-and-reflections
+- grp.products.internal-semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
+  packaging:
+  - Direct.

@@ -1,0 +1,29 @@
+id: grp.cosets.index-multiplicative.proof-divide-orders
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the tower law, for finite $G$ only: divide orders.**
+
+  *Idea.* When every group in sight is finite, each index is a quotient of orders, and the quotients cancel.
+
+  Let $G$ be finite. Then $H$ and $K$ are finite, and by [[grp.cosets.index]], which rests on Lagrange's theorem ([[grp.cosets.lagrange]]), $[G:K] = |G|/|K|$, $[G:H] = |G|/|H|$ and $[H:K] = |H|/|K|$. So
+  $$[G:H]\,[H:K] = \frac{|G|}{|H|} \cdot \frac{|H|}{|K|} = \frac{|G|}{|K|} = [G:K] . \qquad \blacksquare$$
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 184
+  last: 196
+cited_uses:
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index]].'
+legacy_target: grp.cosets.index-multiplicative
+references:
+- grp.cosets.index
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.index]].'
+  packaging:
+  - 'Direct: a computation.'

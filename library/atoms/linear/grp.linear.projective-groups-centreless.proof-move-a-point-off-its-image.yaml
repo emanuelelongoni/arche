@@ -1,0 +1,36 @@
+id: grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B that the projective groups have trivial centre: a central element cannot move a point.**
+
+  *Idea.* Under the hypothesis of $(\ast)$, $g$ and every $h \in SL_n(F)$ commute as maps of points. If $g$ moved a point $\langle u \rangle$ to $\langle v \rangle$, a transvection that fixes $\langle u \rangle$ but moves $\langle v \rangle$ would tell $gh$ and $hg$ apart.
+
+  *Proof of $(\ast)$.* Let $g$ be as in $(\ast)$. For each $h \in SL_n(F)$ we have $gh = c\,hg$ for a non-zero scalar $c$, and scalar matrices fix every point ([[grp.linear.kernel-on-lines]]), so $gh$ and $hg$ have the same effect on every point of $P^{n-1}(F)$. Suppose $g$ moves some point: $g \cdot \langle u \rangle = \langle v \rangle$ with $\langle v \rangle \ne \langle u \rangle$, where $v = gu$. Then $u$ and $v$ are linearly independent, and since $n \ge 2$ they extend to a basis $u, v, w_3, \dots, w_n$ of $F^n$. Let $h$ be the linear map with $hu = u$, $hv = v + u$ and $hw_k = w_k$. In this basis its matrix is $E_{12}(1)$, of determinant $1$, so $h \in SL_n(F)$. Now
+
+  $$(gh) \cdot \langle u \rangle = g \cdot \langle u \rangle = \langle v \rangle, \qquad (hg) \cdot \langle u \rangle = h \cdot \langle v \rangle = \langle v + u \rangle ,$$
+
+  and $\langle v + u \rangle \ne \langle v \rangle$, because $v + u = cv$ would make $u = (c - 1)v$, contradicting independence. This contradicts the fact that $gh$ and $hg$ act alike. So $g$ fixes every point, and by [[grp.linear.kernel-on-lines]] it is scalar.
+
+  *From $(\ast)$ to the theorem.* As in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 274
+  last: 291
+cited_uses:
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of Proof
+    A).'
+- atom: grp.linear.kernel-on-lines
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of Proof
+    A).'
+legacy_target: grp.linear.projective-groups-centreless
+references:
+- grp.linear.centre-of-gl
+- grp.linear.kernel-on-lines
+annotations:
+  uses_note:
+  - '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of Proof A).'
+  packaging:
+  - Contradiction, inside a direct proof.

@@ -1,0 +1,15 @@
+id: grp.products.false-quotient-recovers-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = C_4 = \langle c \rangle$, $H = \langle c^2 \rangle \cong C_2$ and $K = C_2$. Then $G/H \cong C_2 = K$, but $C_4$ is cyclic and $C_2 \times C_2$ is not. Order $4$ is the least possible: in a group of order at most $3$, $H$ is $\lbrace e \rbrace$ or $G$, and then $G \cong H \times K$ does hold.
+
+  *Where the argument fails.* The recognition theorem would give $G \cong H \times K$ if $G$ had a normal subgroup $N \cong K$ with $HN = G$ and $H \cap N = \lbrace e \rbrace$, that is, a normal direct complement of $H$. That is the route the tempting argument hopes for. (It is a sufficient condition, not a necessary one: the conclusion asks only for an abstract isomorphism, and in some infinite groups such an isomorphism exists although $H$ has no direct complement; the Check record gives one. In $C_4$ no isomorphism exists at all.) The quotient $G/H$ is a group of cosets, not a subgroup, and $C_4$ has only one subgroup of order $2$, which is $H$ itself. Such a quotient need not even lift to a subgroup meeting $H$ only in $e$; that is the question of complements ([[grp.products.complement]]).
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 454
+  last: 462
+refutes: grp.products.false-quotient-recovers-product
+references:
+- grp.products.complement

@@ -1,0 +1,36 @@
+id: x.grp.foundations.mixed-sheet.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** E, B, H, A, G, D. Lines C and F do not belong. Line H is independent of E and B and may stand anywhere before A, so H, E, B, A, G, D and E, H, B, A, G, D are equally right. What the rule requires: E before B; B and H before A; then G; then D.
+
+  E counts the elements of order $d$ by the cyclic subgroups they generate ([[grp.foundations.elements-of-order-d-multiple-of-phi]]). B needs the formula of E and the hypothesis. H is [[grp.foundations.order-divides-group-order]]. A needs the inequality of B and the equality of H, and uses $\sum_{d \mid n} \varphi(d) = n$ ([[grp.foundations.totient-sum]]). G reads off the term $d = n$, and D turns the element of order $n$ into a generator ([[grp.foundations.order-of-cyclic-group]]).
+
+  C misreads the hypothesis, which says "at most one" and gives no existence guarantee for a proper non-trivial subgroup of any given order. (That $c_d = 1$ for every divisor $d$ is true in the end, as a consequence of line A.) F is false: one cyclic subgroup of order $d$ holds $\varphi(d)$ elements of order $d$, and $\varphi(d) > 1$ for $d \ge 3$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 608
+  last: 634
+solves: x.grp.foundations.mixed-sheet.09
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] in E and H; [[tech.squeeze-a-sum]] in A.'
+- atom: tech.squeeze-a-sum
+  citation: '[[tech.count-elements-by-order]] in E and H; [[tech.squeeze-a-sum]] in A.'
+references:
+- grp.foundations.cyclic-iff-unique-subgroups
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.false-one-subgroup-per-order-abelian
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.totient-sum
+- tech.count-elements-by-order
+- tech.squeeze-a-sum
+- x.grp.foundations.cyclic-by-counting.05
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] in E and H; [[tech.squeeze-a-sum]] in A.'
+  related_uses:
+  - '[[grp.foundations.cyclic-iff-unique-subgroups]], whose proof this is; [[x.grp.foundations.cyclic-by-counting.05]],
+    where the hypothesis is on the solutions of $x^d = e$; [[grp.foundations.false-one-subgroup-per-order-abelian]].'

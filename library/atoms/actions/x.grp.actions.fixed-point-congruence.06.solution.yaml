@@ -1,0 +1,36 @@
+id: x.grp.actions.fixed-point-congruence.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $A$ be an alphabet of $a$ letters and let $X$ be the set of strings $w = (w_1, \dots, w_p)$ of length $p$ with entries in $A$; $|X| = a^p$. Let $C_p = \mathbb{Z}/p\mathbb{Z}$ act on $X$ by cyclic shift: for $k \in \mathbb{Z}/p\mathbb{Z}$, $(k \cdot w)_i = w_{i - k}$, indices read modulo $p$. This is an action: $0$ shifts by nothing, and shifting by $l$ and then by $k$ is shifting by $k + l$.
+
+  *Fixed strings.* A string fixed by the whole group is in particular fixed by $1$, so $w_i = w_{i-1}$ for every $i$, and all its entries are equal. Conversely a constant string is fixed by every shift. So there are exactly $a$ fixed strings, one for each letter.
+
+  $C_p$ has order $p^1$, so by [[grp.actions.fixed-point-congruence]], $a \equiv a^p \pmod p$. $\blacksquare$
+
+  Along the way: a non-constant string has an orbit of exactly $p$ strings, so the non-constant strings fall into $(a^p - a)/p$ classes under rotation, the number of necklaces of $p$ beads with $a$ colours that are not all one colour.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 460
+  last: 479
+solves: x.grp.actions.fixed-point-congruence.06
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.actions.pair-triangle-colourings-and-square-conjugation
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - The same set, with the letters replaced by elements of a group and the strings restricted to those
+    whose product is $e$, proves [[grp.actions.cauchy]] in the lesson on Cauchy's theorem; the case of
+    two colours is Case 1 of [[grp.actions.pair-triangle-colourings-and-square-conjugation]] with $p =
+    3$.

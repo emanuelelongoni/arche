@@ -1,0 +1,40 @@
+id: grp.nilpotent.unitriangular-nilpotent.proof-delete-a-corner-and-induct
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Second proof of Statement 4: delete a corner and induct.**
+
+  *Idea.* Deleting the last row and column, or the first row and column, of a unitriangular matrix gives two homomorphisms onto $U_{n-1}(R)$. Only the corner entry $(1, n)$ is lost by both, and the matrices that differ from $1$ only there are central. So $U_n(R)$ modulo a central subgroup sits inside $U_{n-1}(R) \times U_{n-1}(R)$, and induction on $n$ gives the class.
+
+  We show by induction on $n \ge 1$ that $U_n(R)$ has class at most $n - 1$. For $n = 1$ it is trivial. Let $n \ge 2$. For $g \in U_n(R)$ let $\rho(g)$ be $g$ with its last row and column deleted and $\lambda(g)$ be $g$ with its first row and column deleted. Both are homomorphisms to $U_{n-1}(R)$: for upper triangular $g, h$ and $i, l \le n - 1$, the entry $(gh)_{il} = \sum_m g_{im} h_{ml}$ has non-zero terms only for $m \le l \le n - 1$, so the top left block of $gh$ is the product of the top left blocks; the bottom right block is handled the same way, with $m \ge i \ge 2$. An entry $(i, l)$ with $i < l$ survives in $\rho(g)$ if $l \le n - 1$ and in $\lambda(g)$ if $i \ge 2$; only $(1, n)$ survives in neither. So the kernel of $g \mapsto (\rho(g), \lambda(g))$ is $K = \lbrace x_{1n}(t) : t \in R \rbrace$, and $U_n(R)/K$ is isomorphic to a subgroup of $U_{n-1}(R) \times U_{n-1}(R)$ by the first isomorphism theorem. By induction and [[grp.nilpotent.closure-properties]] (finite direct products, then subgroups), $U_n(R)/K$ is nilpotent of class at most $n - 2$.
+
+  The subgroup $K$ is central. For $a$ strictly upper triangular, $e_{1n} a = 0$, since row $n$ of $a$ is zero, and $a e_{1n} = 0$, since column $1$ of $a$ is zero; so $x_{1n}(t)$ commutes with $1 + a$. By [[grp.nilpotent.central-quotient-criterion]], $U_n(R)$ is nilpotent of class at most $n - 1$.
+
+  For the reverse inequality one commutator suffices. With the identity $[x_{ij}(s), x_{jl}(t)] = x_{il}(st)$ of the first proof, the left-normed commutator $[x_{12}(1), x_{23}(1), \dots, x_{n-1,n}(1)]$ equals $x_{1n}(1)$, which is not $1$. It is a commutator of weight $n - 1$, so it lies in $\gamma_{n-1}$, and the class is at least $n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 334
+  last: 349
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.nilpotent.closure-properties]], [[grp.nilpotent.central-quotient-criterion]], [[grp.homs.first-isomorphism]],
+    and the commutator identity from the first proof.'
+- atom: grp.nilpotent.central-quotient-criterion
+  citation: '[[grp.nilpotent.closure-properties]], [[grp.nilpotent.central-quotient-criterion]], [[grp.homs.first-isomorphism]],
+    and the commutator identity from the first proof.'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.closure-properties]], [[grp.nilpotent.central-quotient-criterion]], [[grp.homs.first-isomorphism]],
+    and the commutator identity from the first proof.'
+legacy_target: grp.nilpotent.unitriangular-nilpotent
+references:
+- grp.homs.first-isomorphism
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.closure-properties
+- tech.subdirect-embedding
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.closure-properties]], [[grp.nilpotent.central-quotient-criterion]], [[grp.homs.first-isomorphism]],
+    and the commutator identity from the first proof.'
+  packaging:
+  - 'Induction on $n$. Technique: [[tech.subdirect-embedding]].'

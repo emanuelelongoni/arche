@@ -1,0 +1,49 @@
+id: x.tech.do-linear-algebra-over-fp.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $U$ is a $2$-group, and both questions are about its Frattini quotient. The work is to identify that quotient; a natural candidate is the map that reads off the entries just above the diagonal.
+
+  **Answer.** (a) $3$. (b) $7$.
+
+  For $i < j$ let $E_{ij}$ be the matrix with $1$ in place $(i, j)$ and $0$ elsewhere, and $X_{ij} = I + E_{ij}$. Write an element of $U$ as $I + M$ with $M$ strictly upper triangular.
+
+  *A homomorphism onto $\mathbb{F}_2^3$.* Let $\sigma(I + M) = (m_{12}, m_{23}, m_{34})$, the entries just above the diagonal. Then $(I + M)(I + M') = I + M + M' + MM'$, and $MM'$ has zeros in the places $(1,2)$, $(2,3)$, $(3,4)$, because a product of two strictly upper triangular matrices is zero on and just above the diagonal. So $\sigma$ is a homomorphism, and it is onto, with $\sigma(X_{12}), \sigma(X_{23}), \sigma(X_{34})$ the standard basis. Its kernel $K$ is the set of $I + M$ with $m_{12} = m_{23} = m_{34} = 0$, of order $2^3 = 8$.
+
+  *$K = \Phi(U)$.* $K$ contains every square and every commutator of $U$, because $U/K \cong \mathbb{F}_2^3$ is abelian of exponent $2$; so $U'U^2 \le K$. Conversely, each $X_{ij}$ is its own inverse, and $X_{12} X_{23} X_{12} X_{23} = X_{13}$, $X_{23} X_{34} X_{23} X_{34} = X_{24}$, $X_{12} X_{24} X_{12} X_{24} = X_{14}$, by multiplying out (for instance $X_{12} X_{23} = I + E_{12} + E_{23} + E_{13}$, and the product of this matrix with itself is $I + E_{13}$). The matrices $X_{13}, X_{24}, X_{14}$ commute and generate the $8$ elements of $K$, so $K \le U'$. Hence $K = U'U^2 = \Phi(U)$ by [[tech.do-linear-algebra-over-fp.eg-burnside-basis]], and $U / \Phi(U) \cong \mathbb{F}_2^3$.
+
+  (a) By the same instance $d(U) = 3$; for example $X_{12}, X_{23}, X_{34}$ generate $U$, their images being a basis. (b) The maximal subgroups are the preimages of the $2^3 - 1 = 7$ hyperplanes of $\mathbb{F}_2^3$.
+
+  $U$ is a Sylow $2$-subgroup of $GL_4(\mathbb{F}_2)$, whose order is $15 \cdot 14 \cdot 12 \cdot 8 = 20160 = 2^6 \cdot 315$ ([[grp.sylow.sylow-of-gl]]).
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 548
+  last: 573
+solves: x.tech.do-linear-algebra-over-fp.15
+techniques:
+- atom: tech.discard-non-generators
+  citation: '[[tech.do-linear-algebra-over-fp]], with [[tech.identify-a-quotient-by-a-surjection]] to
+    find $U/\Phi(U)$ and [[tech.discard-non-generators]] inside the cited instance.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], with [[tech.identify-a-quotient-by-a-surjection]] to
+    find $U/\Phi(U)$ and [[tech.discard-non-generators]] inside the cited instance.'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.do-linear-algebra-over-fp]], with [[tech.identify-a-quotient-by-a-surjection]] to
+    find $U/\Phi(U)$ and [[tech.discard-non-generators]] inside the cited instance.'
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.p-subgroups-of-gl-are-unitriangular
+- grp.sylow.sylow-of-gl
+- grp.zoo.heisenberg-p
+- tech.discard-non-generators
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-burnside-basis
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], with [[tech.identify-a-quotient-by-a-surjection]] to find $U/\Phi(U)$
+    and [[tech.discard-non-generators]] inside the cited instance.'
+  related_uses:
+  - '[[grp.pgroups.burnside-basis]]; [[grp.pgroups.p-subgroups-of-gl-are-unitriangular]]; [[grp.zoo.heisenberg-p]],
+    the $3 \times 3$ case, where the same map gives $d = 2$.'

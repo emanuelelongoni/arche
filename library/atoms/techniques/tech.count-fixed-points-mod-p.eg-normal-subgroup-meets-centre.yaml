@@ -1,0 +1,23 @@
+id: tech.count-fixed-points-mod-p.eg-normal-subgroup-meets-centre
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A normal subgroup of a $p$-group meets the centre.** *Serves* [[grp.pgroups.normal-meets-centre]].
+
+  Let $G$ be a finite $p$-group and $N \ne \lbrace e \rbrace$ a normal subgroup. *Then $N \cap Z(G)$ has at least $p$ elements.*
+
+  Since $N$ is normal, $g n g^{-1} \in N$ for $g \in G$ and $n \in N$, so $G$ acts on the set $N$ by conjugation. An element $n$ of $N$ is fixed by all of $G$ exactly when it commutes with every element of $G$, so $\operatorname{Fix}_G(N) = N \cap Z(G)$. The order of $N$ divides $|G|$ ([[grp.cosets.lagrange]]) and is not $1$, so it is a positive power of $p$, and
+
+  $$|N \cap Z(G)| \equiv |N| \equiv 0 \pmod p.$$
+
+  The identity lies in $N \cap Z(G)$, so this multiple of $p$ is at least $p$.
+
+  In $D_4$ with $N = \langle r \rangle$: the fixed points are $e$ and $r^2$, and $r, r^3 = s r s^{-1}$ form one orbit of size $2$. Here the set acted on is a subgroup, and the point known in advance is $e$; Problem 1 is the case $N = G$.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 144
+  last: 156
+references:
+- grp.cosets.lagrange
+- grp.pgroups.normal-meets-centre

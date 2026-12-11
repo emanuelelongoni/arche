@@ -1,0 +1,28 @@
+id: grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of statement 3: in a $2$-transitive action the stabiliser of a point is maximal.**
+
+  *Idea.* A subgroup $H$ strictly above $G_x$ contains an element moving $x$. Any other element moving $x$ differs from it only by elements of $G_x$, since $G_x$ can carry one point other than $x$ to any other.
+
+  Let the action be $2$-transitive. It is transitive: given $x, x' \in X$, choose $y \ne x$ and $y' \ne x'$ (possible since $X$ has at least two points) and take $g$ with $g \cdot x = x'$, $g \cdot y = y'$. Fix $x$, let $G_x \le H \le G$ with $H \ne G_x$, and choose $h \in H$ with $h \cdot x \ne x$. Let $g \in G$. If $g \cdot x = x$ then $g \in G_x \le H$. If $g \cdot x \ne x$, then $(x, h \cdot x)$ and $(x, g \cdot x)$ are two pairs of distinct points, so some $k \in G$ has $k \cdot x = x$ and $k \cdot (h \cdot x) = g \cdot x$. Then $(kh)^{-1}g$ fixes $x$, so $g \in kh\,G_x$. Here $k \in G_x \le H$, $h \in H$ and $G_x \le H$, so $g \in H$. Hence $H = G$, and $G_x$ is maximal ($G_x \ne G$ because $G$ is transitive on at least two points). By statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]] the action is primitive. $\blacksquare$
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 324
+  last: 336
+cited_uses:
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.permutations.k-transitive]].'
+- atom: grp.permutations.k-transitive
+  citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.permutations.k-transitive]].'
+legacy_target: grp.linear.normal-subgroups-of-primitive-groups
+references:
+- grp.linear.primitive-iff-maximal-stabiliser
+- grp.permutations.k-transitive
+annotations:
+  uses_note:
+  - '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.permutations.k-transitive]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,28 @@
+id: x.grp.homs.correspondence.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Since $H$ is a proper subgroup of $K$, there is an $x \in K$ with $x \notin H$. Its coset $xN$ lies in $K/N$. Suppose that $xN$ lies in $H/N$. Then $xN = hN$ for some $h \in H$, so $x = xe \in xN = hN$; and $hN \subseteq H$, because $N \subseteq H$ and $H$ is closed under products. So $x \in H$, which is false. Hence $xN \in (K/N) \setminus (H/N)$. Every coset $hN$ with $h \in H$ is the coset of an element of $K$, so $H/N \subseteq K/N$, and the inclusion is proper.
+
+  (b) In $D_4$, with $r$ a rotation of order $4$ and $s$ a reflection, let $N = \langle r^2 \rangle$, which is normal because $r^2$ commutes with every element, and let $H = \langle s \rangle = \lbrace e, s \rbrace$ and $K = \lbrace e, r^2, s, r^2 s \rbrace$. Then $H < K$, and $HN = \lbrace e, r^2, s, r^2 s \rbrace = KN$, so $HN/N = KN/N = \lbrace N, sN \rbrace$. Read with $HN/N = \lbrace hN : h \in H \rbrace$ in place of $H/N$, the argument of (a) breaks at the step $hN \subseteq H$: here $x = r^2$ lies in $K$ and not in $H$, yet $xN = N = eN$ with $e \in H$, and the coset $eN = \lbrace e, r^2 \rbrace$ is not contained in $H$. A smaller witness is $G = N = C_2$ with $H$ trivial and $K = G$: both images are the trivial subgroup of $G/N$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 553
+  last: 571
+solves: x.grp.homs.correspondence.03
+techniques: []
+references:
+- grp.homs.correspondence
+- grp.homs.false-correspondence-all-subgroups
+- grp.homs.maximal-normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Part (a) passes between an element and its coset and uses that a subgroup
+    containing $N$ is a union of cosets of $N$; part (b) checks where that use breaks.
+  related_uses:
+  - Part (a) is the harder half of the clause on proper subgroups in part 2 of [[grp.homs.correspondence]].
+    Restricted to normal subgroups, that clause shows that a normal subgroup $M$ of $G$ is maximal among
+    the proper normal subgroups exactly when $G/M$ is not trivial and has no normal subgroups besides
+    the trivial one and itself ([[grp.homs.maximal-normal-subgroup]]). Part (b) is the witness of [[grp.homs.false-correspondence-all-subgroups]]
+    seen from the other side.

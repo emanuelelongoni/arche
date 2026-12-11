@@ -1,0 +1,19 @@
+id: grp.linear.false-normal-subgroups-of-gl-in-exceptional-case
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False statement (normal subgroups of $GL_n(\mathbb{F}_q)$, with no exception).** "For every $n \ge 2$ and every $q$, a normal subgroup of $GL_n(\mathbb{F}_q)$ is central or contains $SL_n(\mathbb{F}_q)$."
+
+  *Why it is tempting.* It is statement 2 of [[grp.linear.normal-subgroups-of-sl-and-gl]] with the hypothesis "not exceptional" left out, and that hypothesis is easy to forget because the statement does not mention simplicity.
+
+  *Witnesses.* In $GL_2(\mathbb{F}_3)$, of order $48$: the quaternion subgroup $Q_8$, of order $8$. It is normal in $GL_2(\mathbb{F}_3)$, being the second derived subgroup ([[grp.linear.exceptional-cases-solvable]]). It is not central, since it is not abelian, and it does not contain $SL_2(\mathbb{F}_3)$, which has order $24$. In $GL_2(\mathbb{F}_2) \cong S_3$: the subgroup of order $3$; the centre is trivial and $SL_2(\mathbb{F}_2)$ is the whole group. The complete lists, by order: $1, 2, 8, 24, 48$ for $GL_2(\mathbb{F}_3)$ and $1, 3, 6$ for $GL_2(\mathbb{F}_2)$.
+
+  *The step that fails.* In the proof of statement 1 the line "$S = S' = N' \le N$" uses that $S$ is perfect; and before that, "$S/Z$ is simple" is already false.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 609
+  last: 617
+references:
+- grp.linear.exceptional-cases-solvable
+- grp.linear.normal-subgroups-of-sl-and-gl

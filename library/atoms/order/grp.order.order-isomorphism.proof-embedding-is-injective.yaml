@@ -1,0 +1,41 @@
+id: grp.order.order-isomorphism.proof-embedding-is-injective
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on order isomorphisms.**
+
+  *Idea.* An order embedding is injective because antisymmetry turns $f(x) = f(y)$ into $x = y$. Its inverse on the image preserves the order because the embedding reflects it.
+
+  *Statement 1.* Let $f$ be an order embedding and suppose $f(x) = f(y)$. Then $f(x) \le f(y)$ and $f(y) \le f(x)$ by reflexivity in $Q$, so $x \le y$ and $y \le x$ because $f$ reflects the order, and $x = y$ by antisymmetry in $P$. So $f$ is injective, and it is a bijection from $P$ onto $f(P)$. The order on $f(P)$ is the restriction of the order of $Q$, so $x \le y \iff f(x) \le f(y)$ holds with $f(x), f(y)$ read in $f(P)$, and $f$ is an order isomorphism onto $f(P)$.
+
+  *(a) implies (b).* A bijection is surjective, and the condition $x \le y \iff f(x) \le f(y)$ is the definition of an order embedding.
+
+  *(b) implies (a).* A surjective order embedding is injective by statement 1, hence a bijection, and it satisfies the condition.
+
+  *(a) implies (c).* A bijection has a two-sided inverse $g \colon Q \to P$ ([[grp.order.one-sided-inverses]]). Let $u \le v$ in $Q$. Since $u = f(g(u))$ and $v = f(g(v))$, this says $f(g(u)) \le f(g(v))$, and because $f$ reflects the order, $g(u) \le g(v)$. So $g$ is order-preserving, and $f$ is order-preserving by (a).
+
+  *(c) implies (a).* A map with a two-sided inverse is a bijection ([[grp.order.one-sided-inverses]]). If $f(x) \le f(y)$ then, as $g$ is order-preserving, $g(f(x)) \le g(f(y))$, that is $x \le y$. So $f$ reflects the order; it preserves it by hypothesis.
+
+  *Statement 2.* The identity is a bijection that preserves and reflects the order. If $f$ is an order isomorphism with inverse $g$, then by (c) $g$ is order-preserving with order-preserving two-sided inverse $f$, so $g$ satisfies (c) and is an order isomorphism. If $f \colon P \to Q$ and $h \colon Q \to R$ are order isomorphisms, $h \circ f$ is a bijection and $x \le y \iff f(x) \le f(y) \iff h(f(x)) \le h(f(y))$. So the automorphisms of $P$ contain the identity and are closed under composites and inverses, and they form a subgroup of the group of permutations of $P$ ([[grp.foundations.symmetric-group-of-set]]). $\blacksquare$
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 266
+  last: 285
+cited_uses:
+- atom: grp.foundations.symmetric-group-of-set
+  citation: '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.foundations.symmetric-group-of-set]].'
+- atom: grp.order.one-sided-inverses
+  citation: '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.foundations.symmetric-group-of-set]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.foundations.symmetric-group-of-set]].'
+legacy_target: grp.order.order-isomorphism
+references:
+- grp.foundations.symmetric-group-of-set
+- grp.order.one-sided-inverses
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.foundations.symmetric-group-of-set]].'
+  packaging:
+  - Direct; a cycle of implications.

@@ -1,0 +1,16 @@
+id: grp.permutations.false-regular-image-is-normal.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $G = C_4$, with $\lambda(C_4) = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ as in the first case above. Conjugating $(1\,2\,3\,4)$ by $(1\,2)$ relabels its entries ([[grp.permutations.conjugation-relabels]]) and gives $(2\,1\,3\,4) = (1\,3\,4\,2)$, which is not in $\lambda(C_4)$. For groups of order at most $3$ the image is $S_1$, $S_2$ or $A_3$, all normal, and for $V_4$ it is the normal Klein four-group of $S_4$ ([[grp.permutations.klein-four-in-s4]]); so $C_4$ is the smallest witness.
+
+  *Where the argument fails.* Images of homomorphisms are subgroups, not normal subgroups; only kernels are guaranteed to be normal. Conjugating $\lambda(G)$ by a permutation $\beta$ of $G$ gives the image of $\lambda$ under the relabelling $\beta$, and different labellings can give different subgroups.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 479
+  last: 487
+refutes: grp.permutations.false-regular-image-is-normal
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.klein-four-in-s4

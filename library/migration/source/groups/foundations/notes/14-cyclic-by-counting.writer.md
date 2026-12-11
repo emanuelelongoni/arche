@@ -1,0 +1,49 @@
+# Writer's doubts: `14-cyclic-by-counting`
+
+Written by the writer of the lesson on 9 December 2026, before any attack. These are the units the writer was least sure of; nothing here has been checked.
+
+## Least sure of
+
+- `grp.foundations.cyclic-by-counting.proof-assemble-a-generator-from-prime-powers` (Proof B): this proof is the writer's own arrangement and differs from the outline in the cluster's `plan.yaml`. Check step 2 (a conjugate of a power of `y_i` satisfies `x^{q_i} = e`, so lies in `R_{q_i}(G) = <y_i>`) and step 3 (the commutator bracketed two ways lies in both cyclic subgroups). The proof uses the hypothesis at `d = n/p_i` and at `d = q_i` only.
+- `grp.foundations.cyclic-by-counting`, remark after the statement: "Proof B needs the bound only for `d = n/p` and `d = p^a`". This sharper claim is read off Proof B. The script tests it on 123 small groups only (`crit_few`), and those are instances.
+- `grp.foundations.at-most-phi-elements-of-order-d`, part 3 (at most one subgroup of order `d`, cyclic or not): added to the plan's statement. It applies `grp.foundations.order-divides-group-order` to the subgroup `H` as a finite group in its own right.
+- `grp.foundations.root-bound-mod-p.proof-split-off-one-root`: the induction is on the degree with the hypothesis "leading coefficient not divisible by `p`"; check that `q` has leading coefficient `c_d` and degree exactly `d - 1`, and the base case `d = 0`. The remark that the same proof works in any field (and any commutative system without zero divisors) is asserted, not proved; the examples and Exercises 13 and 14 rely on it for the fields with 9 elements, the complex numbers and the reals.
+- `grp.foundations.false-prime-exponents-suffice`: "`Q_8` is the smallest witness" rests on the list of groups of order at most 8, which is cited from the classification cluster and not proved or checked here. The script checks only the six named groups.
+- `grp.foundations.false-units-mod-n-cyclic`: "8 is the smallest" is asserted by the script; the sentence that the unit group is cyclic for `n = 2p^k` is quoted from `grp.homs.cyclic-unit-groups`.
+- `grp.foundations.false-counting-criterion-infinite`: the claims about `Q/Z` (exactly `d` solutions, `phi(d)` elements of order `d`, one subgroup of each finite order) are tested by the script only on fractions with denominator up to 60. For that reason the unit is marked `none`, although its two witnesses are standard.
+- `x.grp.foundations.cyclic-by-counting.06`: the question was rewritten once, because the first version asked for which moduli "the step" is valid and the answer "primes" was wrong for the step as applied to the two factors `x - 1`, `x + 1` (it is valid mod 4 and mod 9). The present wording asks about the general rule. Check that statement and answer now match.
+- `x.grp.foundations.cyclic-by-counting.05`: the accepted orders are C, F, A, E, B, G and A, C, F, E, B, G; check that no other order reads as a valid proof.
+- `grp.foundations.false-few-solutions-give-an-element`: the witnesses with `d = |G|` are degenerate; the witness with a proper divisor is `A_4` (and `Z/2 x Z/6`) with `d = 4`, asserted by the script. No claim is made about the smallest such witness.
+- `x.grp.foundations.cyclic-by-counting.09` (b): the bound `2d - d/p` and the comparison `phi(d) <= d - d/p`; tested on the zoo only.
+- `x.grp.foundations.cyclic-by-counting.12` (a): uses Bézout's identity for a gcd that need not be 1, and identifies the `k`-th powers with `R_{(p-1)/c}` through part 2 of `grp.foundations.subgroups-of-cyclic`.
+- `x.grp.foundations.cyclic-by-counting.16` (b): the group `Z/3 x Q_8` is treated as known from `grp.products.direct-product`; the remark that there is a witness of order 12 identifies the script's group `dicyclic(3)` with `grp.zoo.dic3` by its relations only.
+- `x.grp.foundations.cyclic-by-counting.18` (b): the case `2^k`, `k >= 3` (exactly one of `x - 1`, `x + 1` is divisible by 4). The formula is checked by the script for `n < 600`; the proof is not checked.
+- `x.grp.foundations.cyclic-by-counting.19`: the induction through the subgroup of `p`-th powers is the writer's own; check that each value of `x -> x^p` is taken exactly `p` times and that the two cases for `|b|` are exhaustive. Tested on the 108 abelian groups of the zoo only.
+- `x.grp.foundations.cyclic-by-counting.20` (c) and `.21`: the binomial expansions. In `.21`, step 2, the estimate for the terms `2 <= i <= p - 1` uses `1 + 2j >= j + 2`, and for the last term `pj >= j + 2`; part (b) claims the lemma holds for `p = 2`, `j >= 2`. Both exercises overlap with `grp.homs.units-mod-odd-prime-power` and `grp.homs.powers-near-one`, which were skimmed and agree in statement; the proofs were not compared line by line.
+- General claims tested by the script on instances only: every theorem unit of the lesson (`at-most-phi-elements-of-order-d`, `cyclic-by-order-counts`, `cyclic-by-counting`, `cyclic-iff-unique-subgroups`, `root-bound-mod-p`, `generator-test`, `primitive-root-mod-p`) and Exercises 7, 9, 10, 11, 12, 14, 19, 20(b)(c), 21.
+- "Where else" pointers to units the writer did not read in full: `grp.linear.singer-cycle` (blueprint only), `grp.sylow.elements-of-order-p`, `grp.sylow.no-room-for-a-second-sylow`, `grp.products.crt-units`, `grp.products.order-in-product`, `grp.abelian.unique-subgroup-of-order-p-cyclic`, `grp.homs.fibres-of-homomorphism`. They are described from their titles or statements.
+
+## Departures from the plan
+
+- Added theorem units: `grp.foundations.cyclic-by-order-counts` (the squeeze lemma, stated once and used by both criteria), `grp.foundations.root-bound-mod-p` (proved, not quoted), `grp.foundations.generator-test`. Added false statement: `grp.foundations.false-few-solutions-give-an-element`.
+- Added proof: `grp.foundations.cyclic-by-counting.proof-assemble-a-generator-from-prime-powers` (id taken from the cluster's first plan, `plan.yaml`).
+- `grp.foundations.cyclic-by-counting` is stated as an equivalence of four conditions; `grp.foundations.cyclic-iff-unique-subgroups` has "at most one cyclic subgroup of each order dividing n" as its weakest condition. The second has one proof only; the route through the counting criterion is Exercise 7 and is described as the same idea.
+- No definition unit for "primitive root": `grp.homs.primitive-root` already defines it. The term is introduced inside the theorem `grp.foundations.primitive-root-mod-p` and the homs unit is cited.
+- Plan example "Q_8 in the quaternions: six square roots of -1": six is the count in `Q_8`; in the quaternions there are infinitely many. The example says both.
+- Plan themes on squares mod `p` and on `-1` being a square need `p` odd; stated so.
+- Plan theme "prove that there are 0 or phi(d) elements of order d": this is the proof of the theorem; Exercise 9 sets the contrapositive with a sharper bound.
+- Plan theme on fields with 4 and 8 elements: Exercise 13. For these the group of non-zero elements has prime order, so "the two proofs work word for word" has no content there; the solution says so, and the field with 9 elements carries that point as an example.
+- Plan theme "order of 2 mod p for small p" and "an element of order d for d dividing p - 1": Exercise 4. Theme on `Q/Z` and the circle group: Exercise 14 treats `C^x`, `R^x` and `Q/Z`; the circle group is covered by `C^x` and not named.
+- Techniques: `tech.squeeze-a-sum`, `tech.polynomial-root-bound` and `tech.exponent-map` are proposed (not in the registry). For `tech.squeeze-a-sum` every instance found goes through this lesson's one lemma, so it has one independent place and may not earn a unit. `tech.partition-and-compare-sizes`, listed by the plan, is not tagged: no proof here derives a divisibility from pieces of equal size.
+- `assumes` uses the written ids `grp.foundations.units-mod-n-form-a-group` and `grp.foundations.eg-residues-under-addition` for the plan's `units-mod-n` and `integers-mod-n`.
+- Exercise 21 (level 4, units mod `p^k`) goes beyond the plan's explore theme, which stops at `p^2`.
+
+## Overlaps and ids
+
+- `grp.abelian.finite-subgroup-of-field-cyclic` and its two proofs: the two proofs of `grp.foundations.primitive-root-mod-p` are the same two arguments for `Z/p`, with the root bound proved. Cited and connected (`specialises`).
+- `grp.abelian.false-finite-unit-group-of-ring-cyclic` and `grp.abelian.false-finite-subgroup-of-division-ring-cyclic`: same witnesses as `grp.foundations.false-units-mod-n-cyclic` and `grp.foundations.false-finite-subgroup-of-division-ring`. The plan ids are kept; each unit cites its twin and locates the failing step in this lesson's proof of the root bound.
+- `grp.abelian.exponent`: the step "every order divides the largest order" is redone inline in Proof B for the units mod `p`, from `grp.foundations.element-of-lcm-order`, so that the route stays inside the cluster.
+- `grp.homs.units-mod-odd-prime-power`, `grp.homs.false-primitive-root-lifts`, `grp.homs.eg-generator-mod-25`, `grp.homs.cyclic-unit-groups`: Exercises 18(d), 20 and 21 overlap; cited in "Where else".
+- `grp.foundations.wilson-theorem` (planned for the mixed sheet): Exercise 10 is its proof by powers of a generator.
+- The technique note in `lessons/groups/sylow/06-order-pq.md` says the root-bound move is not in the registry; `tech.polynomial-root-bound` is proposed here.
+- Ids wanted but not citable: a unit for the definition of a field or of a commutative ring without zero divisors (the remark after the root bound describes it in words); a unit for the quaternions as a number system (described in words in `grp.foundations.eg-square-roots-of-minus-one-in-q8`, with `grp.zoo.q8` cited for the group); a unit for Euclid's lemma and for Bézout's identity (listed as facts about integers at the head of the lesson).

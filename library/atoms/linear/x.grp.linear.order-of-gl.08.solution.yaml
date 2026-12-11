@@ -1,0 +1,42 @@
+id: x.grp.linear.order-of-gl.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) *From the formulas.* By [[grp.linear.counting-subspaces]],
+
+  $$\binom{n}{k}_q = \frac{|GL_n(\mathbb{F}_q)|}{|GL_k(\mathbb{F}_q)|\, |GL_{n-k}(\mathbb{F}_q)|\, q^{k(n-k)}} ,$$
+
+  and the right side is unchanged when $k$ and $n - k$ are exchanged, since $k(n-k) = (n-k)k$.
+
+  *By a bijection.* For a subspace $W$ of $\mathbb{F}_q^n$ let $W^\perp = \lbrace v : v^T w = 0 \text{ for all } w \in W \rbrace$, where $v^T w = v_1 w_1 + \dots + v_n w_n$. If $w_1, \dots, w_k$ is a basis of $W$, then $W^\perp$ is the kernel of the $k \times n$ matrix $M$ with rows $w_1^T, \dots, w_k^T$. That matrix has rank $k$ (its rows are independent), so its kernel has dimension $n - k$ (rank and nullity add up to $n$). So $W \mapsto W^\perp$ sends $k$-dimensional subspaces to $(n-k)$-dimensional ones. Every $w \in W$ satisfies $v^T w = w^T v = 0$ for all $v \in W^\perp$, so $W \subseteq (W^\perp)^\perp$; both have dimension $k$, by the dimension count applied twice, so $W = (W^\perp)^\perp$. Hence $W \mapsto W^\perp$ and $U \mapsto U^\perp$ are inverse bijections, and the two numbers are equal.
+
+  Over a finite field $W \cap W^\perp$ need not be zero: in $\mathbb{F}_2^2$ the line $\langle e_1 + e_2 \rangle$ is its own $\perp$. The argument above never used $W \cap W^\perp = 0$, only dimensions.
+
+  (b) $q^m - 1 = (q - 1)[m]_q$, so each factor is $\frac{q^{n-i} - 1}{q^{i+1} - 1} = \frac{[n-i]_q}{[i+1]_q}$, and
+
+  $$\binom{n}{k}_q = \prod_{i=0}^{k-1} \frac{[n-i]_q}{[i+1]_q} .$$
+
+  At $q = 1$, $[m]_1 = m$, so the expression becomes $\prod_{i=0}^{k-1} \frac{n - i}{i + 1} = \frac{n(n-1)\cdots(n-k+1)}{k!} = \binom{n}{k}$. The number of subspaces is a "$q$-analogue" of the number of subsets: the formula for subspaces becomes the formula for subsets when $q$ is set to $1$, although there is no field with one element.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 608
+  last: 636
+solves: x.grp.linear.order-of-gl.08
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.linear.counting-subspaces
+- grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
+- grp.linear.false-subspaces-counted-by-binomials
+- grp.linear.points-and-hyperplanes
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same "inclusion plus equal dimension" step proves $(W^\perp)^\perp = W$ here and $gV_k = V_k$
+    from $gV_k \subseteq V_k$ in [[grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser]];
+    the bijection between points and hyperplanes of projective space is [[grp.linear.points-and-hyperplanes]].
+    The value at $q = 1$ explains the false statement [[grp.linear.false-subspaces-counted-by-binomials]].

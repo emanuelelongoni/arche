@@ -1,0 +1,50 @@
+id: grp.free.reduced-words.proof-cancel-the-last-insertion
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof C of uniqueness: remove the insertions one at a time.**
+
+  *Idea.* Prove more: if $w \sim \mu$ and $\mu$ is reduced, then $w$ reaches $\mu$ by removals alone. Take a list of removals and insertions from $w$ to $\mu$ and look at the last insertion. Since $\mu$ is reduced, a later removal must destroy at least one of the two inserted letters, and whichever way it does so, the word that results is the one obtained by leaving out both the insertion and that removal. So the insertion can be cut out.
+
+  *The stronger claim.* Let $w \sim \mu$ with $\mu$ reduced. Then $\mu \le w$.
+
+  Take a list $w = w_0, w_1, \dots, w_n = \mu$ in which each step is a removal or an insertion, and argue by induction on the number $k$ of insertion steps in it. If $k = 0$, the list is a removal sequence and $\mu \le w$.
+
+  Let $k \ge 1$, and let the step from $w_{i-1}$ to $w_i$ be the last insertion: $w_{i-1} = pq$ and $w_i = p\, y\, y^{-1} q$. Call these two letters $y$ and $y^{-1}$ the *marked* letters. Every later step is a removal.
+
+  *While the marked letters survive, they stay together.* Suppose that the steps $i + 1, \dots, j - 1$ delete no marked letter. We claim $w_{j-1} = P\, y\, y^{-1} Q$ with the marked letters in the middle, where $P \le p$ and $Q \le q$, by removal sequences whose lengths add up to $j - 1 - i$. This holds for $j - 1 = i$ with $P = p$ and $Q = q$. If it holds for $w_{m-1}$ and the step to $w_m$ deletes no marked letter, that step deletes two neighbouring letters of $P\, y\, y^{-1} Q$, neither of them marked. The only pairs of neighbours that are not both in $P$ or both in $Q$ are (last letter of $P$, $y$), ($y$, $y^{-1}$) and ($y^{-1}$, first letter of $Q$), and each contains a marked letter. So the step deletes an inverse pair inside $P$ or inside $Q$, and the claim holds for $w_m$.
+
+  *Some removal destroys a marked letter.* If none of the steps $i + 1, \dots, n$ did, then $\mu = w_n = P\, y\, y^{-1} Q$ would contain the inverse pair $y\, y^{-1}$, which is impossible as $\mu$ is reduced. Let step $j$ be the first that deletes a marked letter. Then $w_{j-1} = P\, y\, y^{-1} Q$ as above, and the step deletes two neighbouring letters, at least one of them marked, that form an inverse pair. There are three possibilities.
+
+  - It deletes $y\, y^{-1}$. Then $w_j = PQ$.
+  - It deletes the last letter of $P$ together with $y$. These form an inverse pair, so the last letter of $P$ is $y^{-1}$: $P = P' y^{-1}$, and $w_j = P' y^{-1} Q = PQ$.
+  - It deletes $y^{-1}$ together with the first letter of $Q$. Then that letter is $y$: $Q = y\, Q'$, and $w_j = P\, y\, Q' = PQ$.
+
+  In every case $w_j = PQ$.
+
+  *Cut out the insertion.* Replace the steps $i, i+1, \dots, j$ of the list by the removal steps that carry $p$ to $P$, applied to the left-hand part of $pq$, followed by those that carry $q$ to $Q$, applied to the right-hand part. They lead from $w_{i-1} = pq$ to $PQ = w_j$. Then continue with the old steps $j + 1, \dots, n$. The new list goes from $w$ to $\mu$ and has $k - 1$ insertion steps, so $\mu \le w$ by the induction hypothesis.
+
+  *Uniqueness.* Every word has a reduced word below it ([[grp.free.reduction-order]], statement 4). If $\mu_1 \le w$ and $\mu_2 \le w$ are reduced, then $\mu_1 \sim w \sim \mu_2$ ([[grp.free.free-equivalence]]), so $\mu_1 \sim \mu_2$, and the stronger claim, applied to the word $\mu_1$ and the reduced word $\mu_2$, gives $\mu_2 \le \mu_1$. A reduced word is minimal for $\le$ ([[grp.free.reduction-order]], statement 3), so $\mu_2 = \mu_1$. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 279
+  last: 306
+cited_uses:
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+- atom: grp.free.free-equivalence
+  citation: '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+- atom: grp.free.reduction-order
+  citation: '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+legacy_target: grp.free.reduced-words
+references:
+- grp.free.elementary-reduction
+- grp.free.free-equivalence
+- grp.free.reduction-order
+annotations:
+  uses_note:
+  - '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+  packaging:
+  - A stronger statement, proved by induction on the number of insertion steps in a list, with an inner
+    induction that tracks the two marked letters; then uniqueness as a corollary.

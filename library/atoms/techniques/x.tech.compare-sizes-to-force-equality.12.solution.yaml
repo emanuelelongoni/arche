@@ -1,0 +1,32 @@
+id: x.tech.compare-sizes-to-force-equality.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Every element can be written as …" invites the move, but $AB$ is not the image of an injective map from a set of size $|G|$, and nothing here is a subgroup. What the sizes force is that two sets meet, not that two sets are equal: an inequality between sizes, not an equality.
+
+  Let $g \in G$ and let $gB^{-1} = \lbrace g b^{-1} : b \in B \rbrace$. The map $b \mapsto g b^{-1}$ is injective, so $|gB^{-1}| = |B|$. The sets $A$ and $gB^{-1}$ lie in $G$ and $|A| + |gB^{-1}| > |G|$, so they meet, since otherwise their union would have more than $|G|$ elements. Take $a \in A \cap gB^{-1}$, say $a = g b^{-1}$. Then $g = ab$.
+
+  For the second statement take $A = B = S$: then $|A| + |B| = 2|S| > |G|$.
+
+  The bound is sharp: in $\mathbb{Z}/2$ with $A = B = \lbrace 0 \rbrace$, $|A| + |B| = |G|$ and $A + B = \lbrace 0 \rbrace$.
+
+  The same kind of count, for two subgroups and through the product formula, is [[tech.product-set-too-big]]; here there are no subgroups and no product formula, only two subsets of $G$ whose sizes add to more than $|G|$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 457
+  last: 478
+solves: x.tech.compare-sizes-to-force-equality.12
+techniques:
+- atom: tech.translate-by-an-element
+  citation: '[[tech.translate-by-an-element]], followed by a count that forces two sets to meet.'
+references:
+- grp.cosets.eg-order-twenty
+- grp.cosets.intersection-lower-bound
+- tech.product-set-too-big
+- tech.translate-by-an-element
+annotations:
+  technique_note:
+  - '[[tech.translate-by-an-element]], followed by a count that forces two sets to meet.'
+  related_uses:
+  - '[[grp.cosets.intersection-lower-bound]]; [[grp.cosets.eg-order-twenty]].'

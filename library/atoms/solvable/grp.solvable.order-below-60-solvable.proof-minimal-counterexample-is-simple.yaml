@@ -1,0 +1,29 @@
+id: grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B for orders below 60: a smallest counterexample would be simple.**
+
+  *Idea.* Take a non-solvable group of least order below $60$. Splitting it along a normal subgroup would give two smaller solvable pieces, so it cannot be split: it is simple, which the Sylow cluster rules out.
+
+  *Proof.* Suppose some group of order less than $60$ is not solvable, and let $G$ be one of least order. $G$ is not trivial. If $G$ had a normal subgroup $N$ with $1 < N < G$, then $N$ and $G/N$ would have orders less than $|G|$, so both would be solvable by the choice of $G$, and $G$ would be solvable by part 3 of [[grp.solvable.closure-properties]]. So $G$ is simple. It is not abelian, since abelian groups are solvable. So $G$ is a non-abelian simple group of order less than $60$, which [[grp.sylow.no-simple-below-60]] says does not exist. $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 267
+  last: 278
+cited_uses:
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.closure-properties]], [[grp.sylow.no-simple-below-60]].'
+- atom: grp.sylow.no-simple-below-60
+  citation: '[[grp.solvable.closure-properties]], [[grp.sylow.no-simple-below-60]].'
+references:
+- grp.solvable.closure-properties
+- grp.sylow.no-simple-below-60
+annotations:
+  uses_note:
+  - '[[grp.solvable.closure-properties]], [[grp.sylow.no-simple-below-60]].'
+  packaging:
+  - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the
+    induction written as a least counterexample.
+proves: grp.solvable.order-below-60-solvable

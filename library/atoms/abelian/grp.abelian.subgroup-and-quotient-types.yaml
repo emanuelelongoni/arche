@@ -1,0 +1,17 @@
+id: grp.abelian.subgroup-and-quotient-types
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the elementary divisors of subgroups and quotients).** Let $G$ be a finite abelian group and $p$ a prime, and let the elementary divisors of $G$ that are powers of $p$ be $p^{\lambda_1}, \dots, p^{\lambda_m}$ with $\lambda_1 \ge \cdots \ge \lambda_m \ge 1$.
+
+  1. Let $H \le G$, and let the elementary divisors of $H$ that are powers of $p$ be $p^{\mu_1}, \dots, p^{\mu_l}$ with $\mu_1 \ge \cdots \ge \mu_l \ge 1$. Then $l \le m$ and $\mu_i \le \lambda_i$ for every $i \le l$. The same holds with the quotient group $G/H$ in place of $H$.
+  2. Conversely, let $K$ be a finite abelian group such that, for every prime $p$, the $p$-power elementary divisors of $K$ stand in the relation of part 1 to those of $G$. Then $G$ has a subgroup isomorphic to $K$ and a quotient group isomorphic to $K$.
+
+  In terms of the counts of the definition, the relation of part 1 between $H$ and $G$ says $r_{p,k}(H) \le r_{p,k}(G)$ for every $k \ge 1$ (step 4 of Proof A shows the two forms agree). Part 1 bounds the elementary divisors of $H$ and of $G/H$ by those of $G$; it does not say that those of $G/H$ are determined by those of $H$ ([[grp.abelian.false-quotient-type-determined]]).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 173
+  last: 180
+references:
+- grp.abelian.false-quotient-type-determined

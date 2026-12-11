@@ -1,0 +1,23 @@
+id: grp.abelian.false-subgroup-rank-bound-nonabelian
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False statement: in a group that is free on $n$ elements (in the sense of [[grp.free.free-group]]), every subgroup is free on at most $n$ elements.**
+
+  This drops commutativity from [[grp.abelian.subgroups-of-free-abelian]].
+
+  *Why it is tempting.* The abelian theorem holds, and subgroups of free groups are indeed free ([[grp.free.nielsen-schreier]]).
+
+  *Witness (a stated fact from another cluster, not proved here).* By the Schreier index formula ([[grp.free.schreier-index-formula]]), a subgroup of index $k$ in a free group of rank $n$ is free of rank $k(n - 1) + 1$. In the free group on two letters, the kernel of the homomorphism onto $C_2$ that sends both letters to the generator has index $2$, so it is free of rank $2 \cdot 1 + 1 = 3 > 2$. Subgroups of larger finite index have larger rank still, and the commutator subgroup of the free group on two letters, which has infinite index, is free on infinitely many elements.
+
+  *Where the argument fails.* Proof A of the subgroup theorem projects onto the last coordinate and uses that the kernel of the projection, $\mathbb{Z}^{n-1} \times \lbrace 0 \rbrace$, is free of smaller rank, so that the induction hypothesis applies to it. In the free group on letters $a$ and $b$ the analogous homomorphism onto $\mathbb{Z}$, sending $a$ to $1$ and $b$ to $0$, has a kernel containing the infinitely many elements $a^k b a^{-k}$, $k \in \mathbb{Z}$; by the theory of free groups (stated, not proved here) they are free generators of that kernel. So the kernel is not free on fewer letters, and the induction has nothing to apply to. In $\mathbb{Z}^2$ the same elements are $k e_1 + e_2 - k e_1 = e_2$, all equal, which is commutativity at work.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 412
+  last: 422
+references:
+- grp.abelian.subgroups-of-free-abelian
+- grp.free.free-group
+- grp.free.nielsen-schreier
+- grp.free.schreier-index-formula

@@ -1,0 +1,29 @@
+id: x.grp.actions.subgroups-and-subsets.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing step is $g^{-1}xg \in H$.
+
+  Its reason: for $y \in G$, $yH = H$ holds exactly when $y \in H$. If $yH = H$ then $y = ye \in yH = H$; if $y \in H$ then $yH \subseteq H$ by closure, and every $h \in H$ is $y(y^{-1}h)$ with $y^{-1}h \in H$, so $yH = H$.
+
+  For completeness, the other two steps: the first multiplies $xgH = gH$ on the left by $g^{-1}$ (and back by $g$); the last says $g^{-1}xg = h$ with $h \in H$ exactly when $x = ghg^{-1}$.
+
+  If $H$ is finite, the stabiliser of $gH$ has $|gHg^{-1}| = |H| = |gH|$ elements, the largest size allowed by [[grp.actions.stabiliser-of-subset-under-translation]], and $gH = (gHg^{-1})\,g$ is a right coset of its stabiliser. In $S_3$ with $H = \langle (1\,2) \rangle$ the three cosets have the three subgroups of order $2$ as stabilisers.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 445
+  last: 466
+solves: x.grp.actions.subgroups-and-subsets.02
+techniques: []
+references:
+- grp.actions.coset-action
+- grp.actions.stabiliser-of-subset-under-translation
+- grp.actions.stabilisers-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The step is the criterion $yH = H \iff y \in H$, which is the case $b = e$
+    of the criterion for two cosets to be equal.
+  related_uses:
+  - The same computation, with the coset action, is the statement that the stabiliser of $gH$ in [[grp.actions.coset-action]]
+    is $gHg^{-1}$; the stabilisers of the points of one orbit are conjugate in general by [[grp.actions.stabilisers-conjugate]].

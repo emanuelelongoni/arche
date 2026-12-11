@@ -1,0 +1,32 @@
+id: x.grp.permutations.conjugacy.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. A $3$-cycle in $S_4$ moves three of the four points and so leaves exactly one point unmoved, not two. The claim is false: $(1\,2\,3)$ and $(1\,3\,2)$ are not conjugate in $A_4$.
+
+  Every other step is correct. Step 1 is [[grp.permutations.conjugacy-is-cycle-type]]; step 4 is [[grp.permutations.disjoint-permutations-commute]]; step 5 is the computation $(\sigma t) x (\sigma t)^{-1} = \sigma t x t^{-1} \sigma^{-1}$; step 2 uses that a permutation that is not even is odd, and step 6 the other parity facts stated at the top, which are proved in [[grp.permutations.sign]] and [[grp.permutations.sign-of-a-cycle]].
+
+  *Witness.* The conjugators in $S_4$ from $(1\,2\,3)$ to $(1\,3\,2)$ are exactly $(1\,2)$, $(1\,3)$, $(2\,3)$, transpositions and so odd, hence not even: Exercise 6(d) computed them as one coset of the centraliser of $(1\,2\,3)$, which is $\langle (1\,2\,3) \rangle$. So none lies in $A_4$. What the argument needs is an odd permutation commuting with $x$; the centraliser of $(1\,2\,3)$ in $S_4$ has only the three powers of $(1\,2\,3)$, which are $e$ and two $3$-cycles, all even.
+
+  In $S_5$ step 3 is true ($x = (1\,2\,3)$ leaves $4$ and $5$ unmoved), and the argument proves that all $3$-cycles are conjugate in $A_5$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 635
+  last: 661
+solves: x.grp.permutations.conjugacy.07
+techniques: []
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.sign
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element
+- grp.permutations.three-cycles-conjugate-in-an
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by counting the points that a $3$-cycle leaves unmoved in
+    a set of four.
+  related_uses:
+  - The repaired argument, which needs an odd permutation commuting with $x$, is [[grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element]];
+    for $n \ge 5$ it gives [[grp.permutations.three-cycles-conjugate-in-an]].

@@ -1,0 +1,15 @@
+id: grp.linear.counting-subspaces
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (counting subspaces).** For $0 \le k \le n$, the number of $k$-dimensional subspaces of $\mathbb{F}_q^n$ is
+
+  $$\binom{n}{k}_q = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{i+1} - 1} = \frac{N_q(n, k)}{N_q(k, k)} = \frac{|GL_n(\mathbb{F}_q)|}{|GL_k(\mathbb{F}_q)|\,|GL_{n-k}(\mathbb{F}_q)|\, q^{k(n-k)}},$$
+
+  with $|GL_0(\mathbb{F}_q)|$ read as $1$. The number $\binom{n}{k}_q$ is called a *Gaussian binomial coefficient*. For $k = 1$ it is $(q^n - 1)/(q - 1)$, the number of lines.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 157
+  last: 163
+references: []

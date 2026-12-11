@@ -1,0 +1,45 @@
+id: x.grp.free.reduced-words.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) $A^k = \begin{pmatrix} 1 & 2k \\ 0 & 1 \end{pmatrix}$ and $B^k = \begin{pmatrix} 1 & 0 \\ 2k & 1 \end{pmatrix}$, for $k \ge 0$ by induction on $k$, multiplying by $A$ or $B$ once more; and for $k < 0$ because the matrix with $-2|k|$ is inverse to the one with $2|k|$ (their product is $I$).
+
+  (b) $A^k (x, y) = (x + 2ky, y)$. If $|x| < |y|$ and $|k| \ge 1$, then $|x + 2ky| \ge 2|k||y| - |x| > 2|y| - |y| = |y|$, so the image lies in $P$. In the same way $B^k (x, y) = (x, y + 2kx)$, and if $|y| < |x|$ then $|y + 2kx| > |x|$, so the image lies in $Q$.
+
+  (c) By Exercise 12, a non-empty reduced word is a product of blocks $a^{k}$ and $b^{k}$, $k \ne 0$, alternating between $a$ and $b$. Its value is the product of the corresponding powers of $A$ and $B$.
+
+  - If $w$ begins and ends with a block in $a$, take $v = (0, 1) \in Q$ and apply the blocks from the right. The last block $A^{k}$ carries $v$ into $P$, the next $B^{k'}$ carries that into $Q$, and so on, alternately; the first block is again a power of $A$, so $M(w) v \in P$. As $v \in Q$, $M(w) v \ne v$ and $M(w) \ne I$.
+  - If $w$ begins and ends with a block in $b$, the same with $v = (1, 0) \in P$ shows $M(w) v \in Q$, so $M(w) \ne I$.
+  - If $w = a^{k_1} \cdots b^{k_m}$ begins with $a$ and ends with $b$, choose an integer $t$ with $t \ne 0$ and $t \ne -k_1$. The word $a^{t} w\, a^{-t}$ reduces to $a^{t + k_1} \cdots b^{k_m} a^{-t}$, a reduced word that begins and ends with a block in $a$. A removal step does not change the value of a word (Exercise 14), so the value $A^t M(w) A^{-t}$ of $a^t w\, a^{-t}$ is the value of that reduced word, which is not $I$ by the first case. If $M(w)$ were $I$, this value would be $A^t A^{-t} = I$. So $M(w) \ne I$.
+  - If $w = b^{k_1} \cdots a^{k_m}$ begins with $b$ and ends with $a$, choose $t \ne 0$, $t \ne k_m$; then $a^t w\, a^{-t}$ reduces to $a^t b^{k_1} \cdots a^{k_m - t}$, and the argument is the same.
+
+  (d) Let a word $w$ reduce to reduced words $\mu_1$ and $\mu_2$. A removal step does not change the value (Exercise 14), so $M(\mu_1) = M(w) = M(\mu_2)$. Put $u = \mu_1$ and $v = \mu_2^{-1}$, which is reduced by the argument of Exercise 5(b) (its pairs of neighbours are those of $\mu_2$, inverted and in the opposite order), and write $u = u'c$, $v = c^{-1} v'$ with $c$ as long as possible. By statement 1 of [[grp.free.reduced-product-length]], which does not use uniqueness, $u'v'$ is reduced and $uv$ reduces to it, so $M(u'v') = M(uv) = M(\mu_1) M(\mu_2^{-1})$. If $\mu_2 = y_1 \cdots y_n$ and $g_i$ is the value of $y_i$, then $\mu_2^{-1} = y_n^{-1} \cdots y_1^{-1}$ has value $g_n^{-1} \cdots g_1^{-1} = (g_1 \cdots g_n)^{-1}$, so $M(\mu_2^{-1}) = M(\mu_2)^{-1}$, and $M(u'v') = M(\mu_1) M(\mu_2)^{-1} = I$. By (c), $u'v' = \epsilon$, so $u' = v' = \epsilon$. Then $\mu_1 = c$ and $\mu_2^{-1} = c^{-1}$, so $\mu_2 = c = \mu_1$.
+
+  (e) With $A_1 = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $B_1 = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, (b) fails: $A_1 (1, -2) = (-1, -2)$ stays in $Q$. And (c) fails: $A_1 B_1^{-1} A_1 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, whose fourth power is $I$. So the non-empty reduced word $(a\, b^{-1} a)^4$, which written out is $a\, b^{-1} a^2 b^{-1} a^2 b^{-1} a^2 b^{-1} a$, has value $I$.
+
+  A reader might go on to find that the argument of (b) and (c) works with any real $m$, $|m| \ge 2$, in place of $2$, and that with $m = 1$ the two matrices generate the whole group of integer matrices of determinant $1$, in which many relations hold.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 881
+  last: 919
+solves: x.grp.free.reduced-words.16
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.play-ping-pong]], [[tech.detect-in-a-concrete-model]].'
+- atom: tech.play-ping-pong
+  citation: '[[tech.play-ping-pong]], [[tech.detect-in-a-concrete-model]].'
+references:
+- grp.free.ping-pong
+- grp.free.reduced-product-length
+- grp.free.reduced-words.proof-van-der-waerden-action
+- grp.free.sanov-subgroup
+- tech.detect-in-a-concrete-model
+- tech.play-ping-pong
+annotations:
+  technique_note:
+  - '[[tech.play-ping-pong]], [[tech.detect-in-a-concrete-model]].'
+  related_uses:
+  - The general form of (b) and (c) is [[grp.free.ping-pong]], and these matrices are the subject of [[grp.free.sanov-subgroup]];
+    Proof A of uniqueness ([[grp.free.reduced-words.proof-van-der-waerden-action]]) builds the model from
+    the words themselves instead of finding it among matrices.

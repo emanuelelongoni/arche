@@ -1,0 +1,18 @@
+id: grp.abelian.eg-three-multiplicative-groups
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the non-zero complex, real and rational numbers under multiplication).** These three groups are written multiplicatively, so "divisible" means that every element has an $n$-th root in the group for every $n \ge 1$.
+
+  - $\mathbb{C}^\times$ is divisible: every non-zero complex number $re^{i\theta}$ has the $n$-th root $r^{1/n} e^{i\theta/n}$. Its torsion subgroup is the group of all roots of unity, which is isomorphic to $\mathbb{Q}/\mathbb{Z}$ by $\overline{x} \mapsto e^{2\pi i x}$ (as in form (c) of [[grp.abelian.prufer-group]], for all denominators at once).
+  - $\mathbb{R}^\times$ is not divisible: $-1$ has no real square root. The subgroup $\mathbb{R}_{>0}$ of positive reals is divisible, since a positive real has a positive $n$-th root, and torsion-free. Every non-zero real is $\pm 1$ times a positive real in exactly one way, so $\mathbb{R}^\times = \mathbb{R}_{>0} \times \lbrace 1, -1 \rbrace$ internally. The group $\lbrace 1, -1 \rbrace$ is finite and not trivial, so it is reduced (part 5 of [[grp.abelian.divisible-closure]], applied to its two subgroups). By part 3 of [[grp.abelian.divisible-and-reduced-parts]], the divisible part of $\mathbb{R}^\times$ is $\mathbb{R}_{>0}$.
+  - $\mathbb{Q}^\times$ is reduced. Let $U$ be a divisible subgroup and $u \in U$. By unique factorisation $u = \pm \prod_p p^{k_p}$ with integers $k_p$, almost all $0$, determined by $u$. For each $n \ge 1$ there is $v \in U$ with $v^n = u$, so every $k_p$ is $n$ times an exponent of $v$. An integer divisible by every $n \ge 1$ is $0$, so $u = \pm 1$. And $u = -1$ is impossible, since $-1$ would be a square of a rational. So $U = \lbrace 1 \rbrace$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 592
+  last: 598
+references:
+- grp.abelian.divisible-and-reduced-parts
+- grp.abelian.divisible-closure
+- grp.abelian.prufer-group

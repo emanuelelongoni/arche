@@ -1,0 +1,39 @@
+id: grp.sylow.normaliser-self-normalising.proof-frattini
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the normaliser theorem (the Frattini argument in $N_G(H)$).**
+
+  *Idea.* $H$ is normal in its own normaliser, and $P$ is a Sylow subgroup of $H$; the Frattini argument in $N_G(H)$ writes $N_G(H)$ as $H$ times something that normalises $P$, and everything normalising $P$ is already in $H$.
+
+  *Proof.* Let $M \le H \le G$ and put $L = N_G(H)$. Then $H$ is a normal subgroup of $L$, and, as in Proof A, $P$ is a Sylow $p$-subgroup of $H$ because it has order $p^n$. The Frattini argument ([[grp.sylow.frattini-argument]] (a)) applied to the group $L$, its normal subgroup $H$ and $P \in \operatorname{Syl}_p(H)$ gives
+
+  $$L = H \, N_L(P) .$$
+
+  Now $N_L(P) \le N_G(P) = M \le H$, so $L = H \, N_L(P) \subseteq H H = H$. With $H \le L$ this gives $N_G(H) = L = H$, which is (b); (a) is the case $H = M$.
+
+
+
+  *Comparing the two proofs.* Part (a) of Proof A needs only the lemma on the normaliser from the lesson on conjugacy and counting and the fact that a conjugate of a Sylow subgroup is one ([[grp.sylow.first-facts]] (b)); both are proved before and without the conjugacy theorem. So that part shows that (a) is a fact about a single Sylow subgroup and its normaliser. Part (b) of Proof A is the Frattini argument written out by hand inside $N_G(H)$, so the two proofs of (b) are one idea. Proof B is shorter because it calls the Frattini argument by name, and it shows why the theorem holds: whatever normalises $H$ is $H$ times something normalising $P$. Proof B also generalises, word for word, to any family of subgroups that conjugation by $G$ permutes and whose members lying in any subgroup $K$ form a single conjugacy class under $K$, such as the Hall $\pi$-subgroups of a solvable group.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 291
+  last: 307
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.sylow.frattini-argument]], [[grp.sylow.first-facts]] (c), [[grp.cosets.normaliser]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.frattini-argument]], [[grp.sylow.first-facts]] (c), [[grp.cosets.normaliser]].'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.sylow.frattini-argument]], [[grp.sylow.first-facts]] (c), [[grp.cosets.normaliser]].'
+legacy_target: grp.sylow.normaliser-self-normalising
+references:
+- grp.cosets.normaliser
+- grp.sylow.first-facts
+- grp.sylow.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.sylow.frattini-argument]], [[grp.sylow.first-facts]] (c), [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct.

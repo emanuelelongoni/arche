@@ -1,0 +1,32 @@
+id: x.grp.free.free-group.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  By the universal property, $f$ and $g$ send a word to the product of the images of its letters.
+
+  For $f$: $f(ab) = (1\,2)(1\,2\,3) = (2\,3)$ and $f(ba) = (1\,2\,3)(1\,2) = (1\,3)$.
+
+  - $f(w_1) = (1\,2\,3)(1\,2)(1\,3\,2) = (2\,3)$, the transposition $(1\,2)$ with its points renamed by $(1\,2\,3)$.
+  - $f(w_2) = (2\,3)^3 = (2\,3)$.
+  - $f(w_3) = (1\,2)(1\,2\,3)(1\,2) \cdot (1\,3\,2) = (1\,3\,2)(1\,3\,2) = (1\,2\,3)$.
+  - $f(w_4) = (2\,3)^2 \big((1\,3)^2\big)^{-1} = e$.
+
+  For $g$, add the images with signs: $g(w_1) = -3 + 2 + 3 = 2$; $g(w_2) = 3(2 - 3) = -3$; $g(w_3) = 2 - 3 - 2 + 3 = 0$; $g(w_4) = 2(2 - 3) - 2(-3 + 2) = 0$.
+
+  So $w_4$ lies in both kernels, $w_3$ in the kernel of $g$ only, and $w_1$, $w_2$ in neither. The word $w_4 = a b a b a^{-1} b^{-1} a^{-1} b^{-1}$ is reduced and non-empty, so neither $f$ nor $g$ is injective.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 509
+  last: 536
+solves: x.grp.free.free-group.02
+techniques: []
+references:
+- grp.free.eg-computing-in-f2
+- grp.free.homs-out-of-a-presentation
+annotations:
+  technique_note:
+  - None from the registry; the solution applies the formula of the universal property.
+  related_uses:
+  - '[[grp.free.eg-computing-in-f2]]; [[grp.free.homs-out-of-a-presentation]], where such images are checked
+    against relators.'

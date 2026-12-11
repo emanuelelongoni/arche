@@ -1,0 +1,58 @@
+id: grp.products.pair-pentagon-and-affine-maps-of-z5
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Two groups of maps of $\mathbb{Z}/5$.**
+
+  *Case 1: the symmetries of a regular pentagon.* Label the corners $0, 1, 2, 3, 4$ in order. The ten symmetries act on the labels as the ten maps
+
+  $$x \mapsto x + b \quad (\text{five rotations}), \qquad x \mapsto -x + b \quad (\text{five reflections}), \qquad b \in \mathbb{Z}/5 .$$
+
+  Two of these compose by substituting one into the other: with $\varepsilon, \varepsilon' = \pm 1$,
+
+  $$(\varepsilon x + b) \circ (\varepsilon' x + b') = \varepsilon\varepsilon'\, x + (\varepsilon b' + b) .$$
+
+  A rotation other than the identity moves every corner, since $x + b = x$ forces $b = 0$. The reflection $x \mapsto -x + b$ fixes the corner $x$ exactly when $2x = b$, that is $x = 3b$, because $3 \cdot 2 = 6 = 1$ in $\mathbb{Z}/5$. So each reflection fixes exactly one corner:
+
+  | reflection $x \mapsto -x + b$ with $b =$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+  |---|---|---|---|---|---|
+  | fixes the corner | $0$ | $3$ | $1$ | $4$ | $2$ |
+
+  Each reflection $g$ is its own inverse. Conjugating the rotation $x \mapsto x + 1$ by $g : x \mapsto -x + b$ gives $x \mapsto -\bigl((-x + b) + 1\bigr) + b = x - 1$: the rotation is reversed. The orders are: one element of order $1$, four of order $5$ and five of order $2$.
+
+  *Case 2: all the maps $x \mapsto ax + b$ of $\mathbb{Z}/5$.* Now let $a$ be any of $1, 2, 3, 4$ and $b$ any of $0, \dots, 4$: twenty maps $f_{a,b} : x \mapsto ax + b$, each a permutation of $\mathbb{Z}/5$ because $a$ has an inverse modulo $5$. They compose by the same substitution,
+
+  $$f_{a,b} \circ f_{c,d} = f_{ac,\ ad + b},$$
+
+  so they form a group, which contains the ten maps of Case 1 (those with $a = 1$ or $a = 4 = -1$). The map $f_{a,b}$ fixes $x$ exactly when $(1 - a)x = b$. For $a = 1$ and $b \ne 0$ there is no such $x$. For $a \ne 1$ there is exactly one, $x = b/(1 - a)$; for instance $x \mapsto 2x + 1$ fixes only $x = 1/(1-2) = -1 = 4$, and indeed $2 \cdot 4 + 1 = 9 = 4$. Conjugating the translation $x \mapsto x + 1$ by $f_{a,b}$ gives
+
+  $$f_{a,b} \circ t_1 \circ f_{a,b}^{-1} : x \mapsto a\bigl(a^{-1}(x - b) + 1\bigr) + b = x + a .$$
+
+  Sorted by order, the twenty maps are:
+
+  | multiplier $a$ | maps | order of each |
+  |---|---|---|
+  | $1$, $b = 0$ | $1$ | $1$ |
+  | $1$, $b \ne 0$ | $4$ | $5$ |
+  | $4$ | $5$ | $2$ |
+  | $2$ or $3$ | $10$ | $4$ |
+
+  **Prompt.** In each case find: a subgroup of order $5$ that is carried to itself by every conjugation; the set of maps fixing the point $0$; and what conjugation by a map fixing $0$ does to the subgroup of order $5$. How is each group assembled from these two subgroups? What is the same in the two cases and what differs?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the five translations $t_b : x \mapsto x + b$ form a subgroup $T$ of order $5$, and a conjugate of a translation is a translation: conjugating $t_1$ gives $t_{-1}$ in Case 1 and $t_a$ in Case 2, and every translation is a power of $t_1$. So $T$ is a normal subgroup. In both cases every element outside $T$ fixes exactly one point.
+
+  The maps fixing $0$ are those with $b = 0$: the two maps $x \mapsto \pm x$ in Case 1, and the four maps $x \mapsto ax$ in Case 2. They form a subgroup $M$ which meets $T$ only in the identity, and $|T| \cdot |M|$ is $5 \cdot 2 = 10$ and $5 \cdot 4 = 20$, the order of the group. Every map is a translation after a map fixing $0$, in exactly one way: $f_{a,b} = t_b \circ f_{a,0}$. So each group is the semidirect product $T \rtimes M$ ([[grp.products.semidirect-finite-criterion]]).
+
+  What differs is the size of $M$ and so the way it acts on $T$. In Case 1 the one map of $M$ other than the identity turns each translation into its inverse. In Case 2 the map $x \mapsto ax$ turns $t_1$ into $t_a$, so $M$ acts on $T$ through every automorphism of $T$: there is "more than a flip on top". The first group is a subgroup of index $2$ in the second.
+
+  </details>
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 184
+  last: 232
+references:
+- grp.products.semidirect-finite-criterion

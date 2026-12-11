@@ -1,0 +1,20 @@
+id: grp.abelian.orthogonality-relations
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (orthogonality relations).** Let $G$ be a finite abelian group.
+
+  1. For $\chi \in \widehat{G}$: $\displaystyle\sum_{g \in G} \chi(g) = |G|$ if $\chi = 1$, and $0$ otherwise.
+  2. For $g \in G$: $\displaystyle\sum_{\chi \in \widehat{G}} \chi(g) = |G|$ if $g = e$, and $0$ otherwise.
+  3. For $\chi, \psi \in \widehat{G}$, and for $g, h \in G$:
+
+  $$\sum_{x \in G} \chi(x) \overline{\psi(x)} = \begin{cases} |G| & \chi = \psi, \\ 0 & \chi \ne \psi, \end{cases} \qquad \sum_{\chi \in \widehat{G}} \chi(g) \overline{\chi(h)} = \begin{cases} |G| & g = h, \\ 0 & g \ne h. \end{cases}$$
+
+  In terms of the *character table*, the square matrix with rows indexed by $\widehat{G}$, columns by $G$ and entry $\chi(g)$: distinct rows are orthogonal and distinct columns are orthogonal, for the standard inner product on $\mathbb{C}^{|G|}$. Relation 1 holds for every finite group, abelian or not, by the same proof. Relation 2 needs commutativity: for $S_3$ the sum over its two characters at a $3$-cycle is $2$ ([[grp.abelian.false-dual-has-order-of-group-nonabelian]]).
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 241
+  last: 251
+references:
+- grp.abelian.false-dual-has-order-of-group-nonabelian

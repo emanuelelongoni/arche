@@ -1,0 +1,35 @@
+id: x.grp.classification.order-12-completeness.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  By the theorem, $G$ is isomorphic to one of the five groups, and falls under the matching row of its table.
+
+  *(a)* Four of the five have an element of order $6$: in $C_{12}$ the square of a generator; in $C_6 \times C_2$ a generator of the factor $C_6$; in $D_6$ the rotation $r$; in $\mathrm{Dic}_3$ the element $x y^2$, because $y^2$ has order $2$ and commutes with $x$ (as $y^2 x y^{-2} = x^4 = x$), so the product has order $6$ ([[grp.foundations.commuting-coprime-orders]]). Having an element of order $6$ is preserved by isomorphism. So a group of order $12$ without one is isomorphic to the fifth group, $A_4$.
+
+  *(b)* The rows of the table with a cyclic Sylow $2$-subgroup are rows 2 and 3, which name $C_{12}$ and $\mathrm{Dic}_3$.
+
+  *(c)* The rows with one subgroup of order $3$ and a non-abelian group are rows 3 and 5: $G \cong \mathrm{Dic}_3$ or $G \cong D_6$. In $\mathrm{Dic}_3$ the elements are $x^i y^j$. Those with $j$ odd have order $4$ (Exercise 4(b), applied to $g = y$ and $g = y^3$). Those with $j = 0$ have order $1$ or $3$. Those with $j = 2$ are $y^2$, of order $2$, and $x y^2$, $x^2 y^2$, of order $6$. So $\mathrm{Dic}_3$ has exactly one element of order $2$, and $G$, which has more than one, is isomorphic to $D_6$. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 903
+  last: 928
+solves: x.grp.classification.order-12-completeness.12
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]]: with the complete list in hand, each part computes
+    invariants (an element of order $6$, the shape of a Sylow $2$-subgroup, the number of elements of
+    order $2$) until one candidate is left.'
+references:
+- grp.classification.order-up-to-15
+- grp.foundations.commuting-coprime-orders
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]]: with the complete list in hand, each part computes invariants
+    (an element of order $6$, the shape of a Sylow $2$-subgroup, the number of elements of order $2$)
+    until one candidate is left.'
+  related_uses:
+  - 'Part (a) can be proved without the list: Step 1 of Proof B finds an element of order $6$ in every
+    group of order $12$ with a normal subgroup of order $3$. The lesson on the full list up to order $15$
+    recognises groups from partial data in this way throughout ([[grp.classification.order-up-to-15]]).'

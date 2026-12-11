@@ -1,0 +1,25 @@
+id: grp.free.false-intersections-of-fg-subgroups-in-any-group.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Let $G = F(a, b) \times \mathbb{Z}$, and
+
+  $$H = \langle (a, 0), (b, 0) \rangle = F(a, b) \times \lbrace 0 \rbrace, \qquad K = \langle (a, 0), (b, 1) \rangle .$$
+
+  The map $w \mapsto (w, \sigma_b(w))$, where $\sigma_b(w)$ is the exponent sum of $b$ in $w$, is a homomorphism $F(a, b) \to G$ that sends $a$ to $(a, 0)$ and $b$ to $(b, 1)$; so its image is $K$, and $K = \lbrace (w, \sigma_b(w)) \rbrace$. Hence
+
+  $$H \cap K = \lbrace (w, 0) : \sigma_b(w) = 0 \rbrace ,$$
+
+  a copy of the kernel of $\sigma_b$, which is the normal closure of $a$ in $F(a, b)$ and is free of infinite rank ([[grp.free.conjugates-free-of-infinite-rank]]), hence not finitely generated (as in the proof of statement 3 of [[grp.free.kernel-to-z2-infinite-rank]]).
+
+  *The step that fails.* The proof for free groups represents each subgroup by a finite folded graph and reads the intersection off the product. In $F(a, b) \times \mathbb{Z}$ a subgroup is not the set of words read along the closed walks of a finite folded graph: the first step, statement 4 of [[grp.free.walks-in-folded-graphs]], uses that two words with the same value differ by cancellations of $y\,y^{-1}$ only.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 816
+  last: 832
+refutes: grp.free.false-intersections-of-fg-subgroups-in-any-group
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.kernel-to-z2-infinite-rank
+- grp.free.walks-in-folded-graphs

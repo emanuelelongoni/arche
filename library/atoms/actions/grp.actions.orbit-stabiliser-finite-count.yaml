@@ -1,0 +1,17 @@
+id: grp.actions.orbit-stabiliser-finite-count
+kind: statement
+cluster: actions
+status: draft
+body: For a finite group G acting on X and x ∈ X, |G| = |G·x| |Gₓ|.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 115
+  last: 122
+references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The first factor counts destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The second factor counts elements fixing x.

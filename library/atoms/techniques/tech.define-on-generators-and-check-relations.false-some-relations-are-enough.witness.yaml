@@ -1,0 +1,17 @@
+id: tech.define-on-generators-and-check-relations.false-some-relations-are-enough.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = S_3$ with $a = (1\,2)$ and $b = (1\,2\,3)$; $H = \mathbb{Z}/3$ under addition, $x = 0$, $y = 1$. The relations $a^2 = e$ and $b^3 = e$ hold at the images: $2 \cdot 0 = 0$ and $3 \cdot 1 = 0$. But there is no homomorphism $S_3 \to \mathbb{Z}/3$ with $a \mapsto 0$, $b \mapsto 1$. In $S_3$ the element $ab = (2\,3)$ has $(ab)^2 = e$, while its image would be $0 + 1 = 1$, and $2 \cdot 1 = 2 \ne 0$. In fact the only homomorphism $S_3 \to \mathbb{Z}/3$ is the trivial one.
+
+  A witness with a smaller source: $G = C_2 \times C_2$ with $a = (1, 0)$, $b = (0, 1)$, and $x = (1\,2)$, $y = (1\,3)$ in $S_3$. Both images have order $2$, but $ab = ba$ in $G$ while $(1\,2)(1\,3) \ne (1\,3)(1\,2)$.
+
+  *The step that breaks.* [[grp.free.von-dyck]] produces a homomorphism out of the group *presented by the relators that were checked*. The relators $a^2, b^3$ present a group of which $S_3$ is a quotient, and it is a proper quotient: that group also maps onto $A_4$, by $a \mapsto (1\,2)(3\,4)$, $b \mapsto (1\,2\,3)$, where the product of the two images has order $3$ and not $2$. A homomorphism out of the larger group passes to $S_3$ only if it also respects the missing relator $(ab)^2$. The move needs every relation of $G$ to be a consequence of the ones checked.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 205
+  last: 217
+refutes: tech.define-on-generators-and-check-relations.false-some-relations-are-enough
+references:
+- grp.free.von-dyck

@@ -1,0 +1,22 @@
+id: grp.permutations.cycle-decomposition
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the disjoint cycle decomposition).** Let $X$ be a finite set and $\sigma \in \operatorname{Sym}(X)$.
+
+  1. *Existence.* $\sigma = c_1 c_2 \cdots c_r$ for some $r \ge 0$ and some cycles $c_1, \dots, c_r$, each of length at least $2$, that are pairwise disjoint. (For $\sigma = e$, $r = 0$ and the product is empty.)
+  2. *Uniqueness.* If also $\sigma = d_1 d_2 \cdots d_s$ with $d_1, \dots, d_s$ pairwise disjoint cycles of length at least $2$, then $s = r$ and $d_1, \dots, d_s$ are $c_1, \dots, c_r$ in some order.
+  3. The supports of $c_1, \dots, c_r$ are exactly the orbits of $\sigma$ with at least two points.
+
+  By [[grp.permutations.disjoint-permutations-commute]] the order of the factors does not matter, so the decomposition is unique up to the order of the factors (and the spelling of each cycle). Many texts also write a $1$-cycle $(x)$ for each fixed point $x$. As permutations every $1$-cycle is $e$, so this changes nothing about $\sigma$ and nothing in the theorem; it is a convention of notation. The convention prescribes exactly one $1$-cycle for each fixed point, and with it the written factors correspond one to one with all the orbits of $\sigma$, so the written decomposition is again unique up to order. That uniqueness is a property of the convention, not of the group: without the rule "one $1$-cycle per fixed point", $(1\,2)$, $(1\,2)(3)$ and $(1\,2)(3)(4)$ would all be decompositions of the same permutation of $\lbrace 1, 2, 3, 4 \rbrace$. The form with $1$-cycles shows the size of the set: $(1\,2)$ and $(1\,2)(3)$ are the same permutation of $\lbrace 1, 2, 3 \rbrace$, and only the second shows that the set has three points.
+
+  The hypothesis that $X$ is finite cannot be dropped ([[grp.permutations.false-infinite-decomposition]]), nor can the word "disjoint" in the uniqueness ([[grp.permutations.false-product-of-cycles-is-its-decomposition]]).
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 147
+  last: 157
+references:
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.false-infinite-decomposition
+- grp.permutations.false-product-of-cycles-is-its-decomposition

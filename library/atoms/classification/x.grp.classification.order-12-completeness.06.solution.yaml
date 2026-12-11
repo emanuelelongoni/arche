@@ -1,0 +1,61 @@
+id: x.grp.classification.order-12-completeness.06.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *(a)* The elements $a$ and $x$ commute and have the coprime orders $3$ and $2$, so $\rho = ax$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]). Since they commute, $\rho^k = a^k x^k$, so
+
+  $$\langle \rho \rangle = \lbrace e,\ ax,\ a^2,\ x,\ a,\ a^2 x \rbrace = \lbrace a^i x^j : 0 \le i < 3,\ j \in \lbrace 0, 1 \rbrace \rbrace .$$
+
+  *(b)* **Answer: the six elements $a^i y$ and $a^i xy$ with $i = 0, 1, 2$**, among them $y$ and $axy$.
+
+  By Exercise 2 every element of $G$ is $a^i p$ in one way, with $p \in P$. By (a), the elements of $\langle \rho \rangle$ are those with $p \in \lbrace e, x \rbrace$. They commute with $\rho$, and $\rho \ne \rho^{-1}$, so none of them inverts $\rho$.
+
+  The other six elements are $\sigma = a^i w$ with $w \in \lbrace y, xy \rbrace$. Such a $w$ has order $2$, commutes with $x$, and inverts $a$: for $w = y$ by hypothesis, and for $w = xy$ because $xy\,a\,(xy)^{-1} = x a^{-1} x^{-1} = a^{-1}$. Then
+
+  $$\sigma^2 = a^i\,(w a^i w^{-1})\,w^2 = a^i a^{-i} = e ,$$
+
+  and $\sigma \ne e$, so $\sigma$ has order $2$. Conjugation by $w$ sends $\rho = ax$ to $a^{-1} x = a^{-1}x^{-1} = (ax)^{-1} = \rho^{-1}$, and conjugation by $a^i$ fixes $\rho^{-1}$, since $a$ commutes with $a$ and with $x$. So $\sigma \rho \sigma^{-1} = a^i \rho^{-1} a^{-i} = \rho^{-1}$. All six elements outside $\langle \rho \rangle$ qualify.
+
+  *(c)* Take $\sigma = y$. Then $G$ has order $12 = 2 \cdot 6$, $\rho$ has order $6$, $\sigma$ has order $2$ and $\sigma \rho \sigma^{-1} = \rho^{-1}$, so $G \cong D_6$ by part 1 of [[grp.classification.dihedral-from-inverting-involution]].
+
+  *Why the table is forced.* The subgroup $\langle \rho \rangle$ has $6$ elements and $\sigma$ is not in it, so the coset $\langle \rho \rangle \sigma$ supplies $6$ more. Because $G$ has $12$ elements, that is all of $G$: every element is $\rho^i \sigma^j$ for exactly one $i$ modulo $6$ and one $j$ modulo $2$. The third equation, written $\sigma \rho = \rho^{-1} \sigma$, moves $\sigma$ past a power of $\rho$: $\sigma \rho^k = \rho^{-k} \sigma$. So
+
+  $$(\rho^i \sigma^j)(\rho^k \sigma^l) = \rho^{\,i + (-1)^j k}\, \sigma^{\,j + l} ,$$
+
+  with the exponents reduced modulo $6$ and modulo $2$ by the first two equations. The product of any two of the twelve elements is thereby named, in terms of $i, j, k, l$ only. The same rule holds in $D_6$ for $r$ and $s$, so $\rho^i \sigma^j \mapsto r^i s^j$ respects products. This is the proof of [[grp.classification.split-data-determine-group]] in this case.
+
+  *Why the equations alone are not enough.* They do not say that the twelve expressions $\rho^i \sigma^j$ are different elements. In $S_3$ the elements $\rho = (1\,2\,3)$ and $\sigma = (1\,2)$ satisfy all three equations, and so do $\rho = \sigma = e$ in the trivial group. The equations bound the group from above: at most $12$ elements $\rho^i\sigma^j$. The order $12$ supplies the bound from below. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 725
+  last: 768
+solves: x.grp.classification.order-12-completeness.06
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.recognise-a-dihedral-group]] in (c); [[tech.compute-order-as-lcm]] in (a); [[tech.rewrite-to-a-normal-form]]
+    in the explanation of (c).'
+- atom: tech.recognise-a-dihedral-group
+  citation: '[[tech.recognise-a-dihedral-group]] in (c); [[tech.compute-order-as-lcm]] in (a); [[tech.rewrite-to-a-normal-form]]
+    in the explanation of (c).'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.recognise-a-dihedral-group]] in (c); [[tech.compute-order-as-lcm]] in (a); [[tech.rewrite-to-a-normal-form]]
+    in the explanation of (c).'
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.split-data-determine-group
+- grp.foundations.commuting-coprime-orders
+- grp.free.metacyclic-by-generators
+- tech.compute-order-as-lcm
+- tech.recognise-a-dihedral-group
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-dihedral-group]] in (c); [[tech.compute-order-as-lcm]] in (a); [[tech.rewrite-to-a-normal-form]]
+    in the explanation of (c).'
+  related_uses:
+  - Case 3 of Proof A recognises the same group through two elements of order $2$, $\alpha = axy$ and
+    $\beta = y$; both appear in the list of (b), and $\alpha\beta = \rho$. The pair of bounds, from above
+    by the relations and from below by a model or by the known order, is how the lesson on the five groups
+    of order $12$ shows that a presentation of $\mathrm{Dic}_3$ defines a group of order exactly $12$
+    ([[grp.free.metacyclic-by-generators]]).

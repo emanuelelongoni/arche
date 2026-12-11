@@ -1,0 +1,35 @@
+id: x.grp.nilpotent.frattini-subgroup.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Put $A = Z(G) \cap G'$. If $G$ has no maximal subgroup then $\Phi(G) = G$. Otherwise let $M$ be a maximal subgroup, and suppose that $A \not\le M$. The subgroup $A$ is normal in $G$, because each of its elements is central. So $AM = G$.
+
+  *$M$ is normal in $G$.* Each $g \in G$ is $am$ with $a \in A$ and $m \in M$, and $g M g^{-1} = a (m M m^{-1}) a^{-1} = a M a^{-1} = M$, the last step because $a$ is central.
+
+  *$G/M$ is abelian.* Every coset of $M$ is $aM$ with $a \in A$, since $G = AM$; and $aM \cdot a'M = aa'M = a'aM = a'M \cdot aM$ because $A$ is abelian.
+
+  The derived subgroup lies in every normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]), so $G' \le M$. Then $A \le G' \le M$, which contradicts $A \not\le M$. So $A$ lies in every maximal subgroup, that is, in $\Phi(G)$.
+
+  (b) In $G = C_2$ the centre is $G$ and $\Phi(G)$ is trivial. A non-abelian example is $C_2 \times S_3$, with centre $C_2 \times 1$ of order $2$ and trivial Frattini subgroup ([[grp.nilpotent.frattini-of-product]]). For the derived subgroup: $S_3' = A_3$ and $\Phi(S_3)$ is trivial. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 847
+  last: 871
+solves: x.grp.nilpotent.frattini-subgroup.15
+techniques:
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]].'
+references:
+- grp.nilpotent.eg-frattini-of-standard-groups
+- grp.nilpotent.frattini-of-product
+- grp.nilpotent.wielandt-derived-in-frattini
+- grp.solvable.derived-subgroup
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]].'
+  related_uses:
+  - For a finite nilpotent group the whole derived subgroup lies in $\Phi(G)$, and that property characterises
+    nilpotent groups among finite groups ([[grp.nilpotent.wielandt-derived-in-frattini]]). In $D_4$ and
+    $Q_8$ the subgroup $Z(G) \cap G'$ is all of $\Phi(G)$ ([[grp.nilpotent.eg-frattini-of-standard-groups]]).

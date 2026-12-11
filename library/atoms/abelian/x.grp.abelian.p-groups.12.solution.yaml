@@ -1,0 +1,31 @@
+id: x.grp.abelian.p-groups.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Every $a \in A$ is $u_1^{t_1} \cdots u_m^{t_m}$, with each factor determined by $a$. Then $a^p = u_1^{p t_1} \cdots u_m^{p t_m}$, and since $e$ is written in only one way as such a product, $a^p = e$ exactly when $(u_i^{t_i})^p = e$ for every $i$. So $A[p]$ is the internal direct product of the subgroups $\langle u_i \rangle [p]$. Each $\langle u_i \rangle$ is cyclic of order $p^{e_i}$ with $e_i \ge 1$, and its elements with $g^p = e$ form its unique subgroup of order $p$ ([[grp.foundations.subgroups-of-cyclic]]). So $|A[p]| = p^m$.
+
+  (b) By (a), $m$ is the exponent of $p$ in $|A[p]|$, which depends only on $A$. Let $A$ be non-trivial. If $A$ is cyclic, it is a decomposition with $m = 1$ by itself, so $|A[p]| = p$. Conversely, if $|A[p]| = p$, then by the product theorem $A$ has a decomposition, and by (a) it has $m = 1$ factor; so $A = \langle u_1 \rangle$ is cyclic. The hypothesis "non-trivial" is needed: the trivial group is cyclic, with $m = 0$ and $|A[p]| = 1$.
+
+  The number $m$ is the first of the invariants that determine $A$; the others come from $|A[p^k]|$ for larger $k$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 759
+  last: 779
+solves: x.grp.abelian.p-groups.12
+techniques:
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.elementary-divisors
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.omega-and-p-th-powers
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.study-the-nth-power-map]].'
+  related_uses:
+  - The full set of invariants, from $|A[p^k]|$ for all $k$, is [[grp.abelian.elementary-divisors]]; (b)
+    is a third proof of [[grp.abelian.unique-subgroup-of-order-p-cyclic]]; the subgroup $A[p]$ is studied
+    as a vector space in [[grp.pgroups.omega-and-p-th-powers]].

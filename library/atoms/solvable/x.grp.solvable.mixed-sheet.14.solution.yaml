@@ -1,0 +1,36 @@
+id: x.grp.solvable.mixed-sheet.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 3: *$\lambda(t)$ is a product of $45$ disjoint transpositions.* For if $tx = x$ then $t = e$, so $\lambda(t)$ fixes no element; and $\lambda(t)^2 = \lambda(t^2) = \mathrm{id}$, so every cycle of $\lambda(t)$ has length $1$ or $2$, hence length $2$. The $90$ elements fall into $45$ cycles of length $2$, and a product of $45$ transpositions has sign $(-1)^{45} = -1$ ([[grp.permutations.sign]]).
+
+  The other steps: step 1 is Cayley's theorem ([[grp.permutations.cayley]]); step 2 is Cauchy's theorem ([[grp.actions.cauchy]]); step 5 uses [[grp.solvable.orders-pq-p2q-pqr-solvable]] and part 3 of [[grp.solvable.closure-properties]]. The argument works for every order $2m$ with $m$ odd: such a group has a normal subgroup of index $2$. The script runs steps 1 to 4 on three groups of order $90$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 582
+  last: 607
+solves: x.grp.solvable.mixed-sheet.14
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.solvable.closure-properties
+- grp.solvable.odd-order-equivalent-forms
+- grp.solvable.orders-pq-p2q-pqr-solvable
+- tech.act-on-itself-by-translation
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.track-a-parity-invariant
+- x.grp.solvable.mixed-sheet.17
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[x.grp.solvable.mixed-sheet.17]]; [[grp.solvable.odd-order-equivalent-forms]].'

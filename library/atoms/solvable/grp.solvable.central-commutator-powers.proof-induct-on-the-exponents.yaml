@@ -1,0 +1,38 @@
+id: grp.solvable.central-commutator-powers.proof-induct-on-the-exponents
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the power rule: conjugation by $x$ moves $y$ by $c$, then induction on the exponents.**
+
+  *Idea.* The exchange rule says $x y x^{-1} = c y$. Conjugation by $x$ is an automorphism, so it sends $y^n$ to $(cy)^n$, which is $c^n y^n$ because $c$ commutes with $y$. Repeating the conjugation $m$ times multiplies by $c^n$ each time, because $c$ commutes with $x$.
+
+  *Step 1.* From $xy = [x,y]\,yx = c\,yx$ ([[grp.solvable.commutator-trivial-iff-commute]]), multiplying on the right by $x^{-1}$ gives $x y x^{-1} = c y$.
+
+  *Step 2: $x y^n x^{-1} = c^n y^n$ for every integer $n$.* For $n \ge 0$, by induction on $n$. For $n = 0$ both sides are $e$. If it holds for $n$, then
+  $$ x y^{n+1} x^{-1} = (x y^n x^{-1})(x y x^{-1}) = c^n y^n\, c\, y = c^{n+1} y^{n+1}, $$
+  using step 1 and that $c$ commutes with $y$, hence with $y^n$. For $n < 0$, write $n = -k$ with $k > 0$. Conjugation by $x$ preserves inverses, so $x y^{-k} x^{-1} = (x y^k x^{-1})^{-1} = (c^k y^k)^{-1} = y^{-k} c^{-k} = c^{-k} y^{-k}$, since $c^{-k}$ commutes with $y^{-k}$.
+
+  *Step 3: $x^m y^n x^{-m} = c^{mn} y^n$ for all integers $m$ and $n$.* Fix $n$. For $m \ge 0$, by induction on $m$. For $m = 0$ both sides are $y^n$. If it holds for $m$, then
+  $$ x^{m+1} y^n x^{-(m+1)} = x\,(c^{mn} y^n)\,x^{-1} = c^{mn}\,(x y^n x^{-1}) = c^{mn} c^n y^n = c^{(m+1)n} y^n, $$
+  using that $c$ commutes with $x$ and step 2. For $m < 0$, write $m = -k$ with $k > 0$. Conjugating the equation $x^k y^n x^{-k} = c^{kn} y^n$ by $x^{-k}$ gives $y^n = x^{-k} c^{kn} y^n x^{k} = c^{kn}\,(x^{-k} y^n x^{k})$, since $c$ commutes with $x$; so $x^{-k} y^n x^k = c^{-kn} y^n$, which is the claim for $m = -k$.
+
+  *Conclusion.* $[x^m, y^n] = (x^m y^n x^{-m})\,y^{-n} = c^{mn} y^n y^{-n} = c^{mn}$. The particular cases are $m = k$, $n = 1$ and $m = 1$, $n = k$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 248
+  last: 267
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.solvable.commutator-trivial-iff-commute]], [[grp.foundations.group]].'
+- atom: grp.solvable.commutator-trivial-iff-commute
+  citation: '[[grp.solvable.commutator-trivial-iff-commute]], [[grp.foundations.group]].'
+legacy_target: grp.solvable.central-commutator-powers
+references:
+- grp.foundations.group
+- grp.solvable.commutator-trivial-iff-commute
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator-trivial-iff-commute]], [[grp.foundations.group]].'
+  packaging:
+  - Induction on $n$, then on $m$, each with a separate step for negative exponents.

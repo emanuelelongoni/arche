@@ -1,0 +1,24 @@
+id: grp.foundations.false-exponent-three-abelian.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The Heisenberg group over $\mathbb{F}_3$ ([[grp.zoo.heisenberg-p]] with $p = 3$): the $27$ matrices
+
+  $$\begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}, \qquad x, y, z \in \mathbb{F}_3 ,$$
+
+  under matrix multiplication. It is shown to be a group in which every cube is the identity matrix, and not to be abelian, in [[grp.foundations.false-cube-law-abelian]]: with $X$ having $x = 1$, $y = z = 0$ and $Y$ having $y = 1$, $x = z = 0$, the product $XY$ has $z = 1$ and $YX$ has $z = 0$. Its $26$ elements other than the identity all have order $3$.
+
+  *Where the argument fails.* The proof for squares runs $ab = (ab)^{-1} = b^{-1} a^{-1} = ba$, and uses at the first and last step that every element is its own inverse. When every cube is $e$, the inverse of $x$ is $x^2$, and the same chain gives only $(ab)^2 = b^2 a^2$, which is true in the witness and is not commutativity.
+
+  *No smaller witness.* No group with fewer than $27$ elements is a witness. In a group where every cube is $e$, the law $(ab)^3 = a^3 b^3$ holds with both sides $e$, and [[x.grp.foundations.exponents.17]] shows that a finite non-abelian group with that law has at least $27$ elements. That solution uses Cauchy's theorem ([[grp.actions.cauchy]]), which is later material.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 337
+  last: 351
+refutes: grp.foundations.false-exponent-three-abelian
+references:
+- grp.actions.cauchy
+- grp.foundations.false-cube-law-abelian
+- grp.zoo.heisenberg-p
+- x.grp.foundations.exponents.17

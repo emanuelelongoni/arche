@@ -1,0 +1,42 @@
+id: x.grp.sylow.sylow-subgroups.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $O_2(D_3) = \lbrace e \rbrace$, $O_2(D_4) = D_4$, $O_2(D_5) = \lbrace e \rbrace$, $O_2(D_6) = \langle r^3 \rangle$. (b), (c) Write $k = 2^a m$ with $m$ odd. If $m = 1$ then $O_2(D_k) = D_k$. If $m > 1$ then $O_2(D_k)$ is the subgroup $\langle r^m \rangle$ of the rotations, cyclic of order $2^a$; in particular it is trivial when $k$ is odd.
+
+  *Case $m = 1$.* $|D_k| = 2^{a+1}$, so $D_k$ is a $2$-group, normal in itself, and the largest normal $2$-subgroup is $D_k$.
+
+  *Case $m > 1$: a normal $2$-subgroup with no reflection lies in $\langle r^m \rangle$.* The rotations $R = \langle r \rangle$ form a cyclic group of order $k$. A $2$-subgroup of $R$ has order a power of $2$ dividing $k$, so dividing $2^a$, and in a cyclic group the subgroup of order $d$ lies in the subgroup of order $d'$ whenever $d$ divides $d'$ ([[grp.foundations.subgroups-of-cyclic]]). So every $2$-subgroup of $R$ lies in $C = \langle r^m \rangle$, the unique subgroup of $R$ of order $2^a$.
+
+  *$C$ is normal.* $R$ has index $2$, so it is normal, and conjugation by any $g \in D_k$ maps $R$ onto $R$ by an automorphism of $R$. That automorphism sends $C$ to a subgroup of $R$ of order $2^a$, which can only be $C$. So $C$ is a normal $2$-subgroup of $D_k$, and $C \le O_2(D_k)$.
+
+  *$O_2(D_k)$ contains no reflection.* Suppose it contains $t = r^i s$. Since $O_2(D_k)$ is normal it also contains $r t r^{-1} = r^{i+1} s r^{-1} = r^{i+2} s$, and hence the product $t \cdot r^{i+2} s = r^i s r^{i+2} s = r^{-2}$. The order of $r^{-2}$ is $k / \gcd(k, 2)$, which is divisible by the odd number $m > 1$; so $O_2(D_k)$ would have an element whose order is not a power of $2$. This is impossible in a $2$-group. So $O_2(D_k) \le R$, and by the first step $O_2(D_k) \le C$. With the second step, $O_2(D_k) = C$.
+
+  *Part (a) from the formula.* $k = 3, 5$: $a = 0$, so $C$ is trivial. $k = 4$: $m = 1$. $k = 6$: $a = 1$, $m = 3$, $C = \langle r^3 \rangle$, which is also the intersection of the three Sylow $2$-subgroups found in Exercise 5.
+
+  *What else a reader might find.* Let $p$ be an odd prime and $p^b$ the full power of $p$ in $k$, which is also the full power of $p$ in $|D_k| = 2k$ because $p$ is odd. Let $C_p$ be the subgroup of $R$ of order $p^b$. A $p$-subgroup of $D_k$ contains no reflection, since its elements have orders that are powers of the odd prime $p$ and every reflection has order $2$; so it lies in $R$, and by the argument of the first step, with $p$ in place of $2$, it lies in $C_p$. By the argument of the second step $C_p$ is normal in $D_k$. Its order is the full power of $p$ in $2k$, so it is a Sylow $p$-subgroup by [[grp.sylow.first-facts]] (c); being normal, it is the only one by [[grp.sylow.normal-iff-unique]]. So for odd $p$, $n_p(D_k) = 1$, and $O_p(D_k) = C_p$, since $O_p(D_k)$ is the intersection of the Sylow $p$-subgroups ([[grp.sylow.p-core]]). For $p = 2$ with $m > 1$ and $a \ge 1$, $C = O_2(D_k)$ is not trivial, and it is not a Sylow $2$-subgroup: $s$ normalises $C$ (since $s r^m s = r^{-m}$), so $C\langle s \rangle$ is a $2$-subgroup of order $2^{a+1}$ properly containing $C$. So a $p$-core need be neither trivial nor Sylow.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 696
+  last: 725
+solves: x.grp.sylow.sylow-subgroups.17
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $C$ is defined inside the normal subgroup
+    $R$ without choices, so it is normal in $D_k$.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.characteristic-subgroup
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique
+- grp.sylow.p-core
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]]: $C$ is defined inside the normal subgroup $R$ without
+    choices, so it is normal in $D_k$.'
+  related_uses:
+  - '[[grp.homs.characteristic-subgroup]]; Exercise 18 (a), where the $p$-core of a normal subgroup passes
+    up the same way; the Sylow subgroups of all dihedral groups are found in the lesson on Sylow subgroups
+    in concrete groups.'

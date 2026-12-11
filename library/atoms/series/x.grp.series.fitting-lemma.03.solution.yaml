@@ -1,0 +1,41 @@
+id: x.grp.series.fitting-lemma.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) false; (b) true; (c) false; (d) true; (e) true; (f) false.
+
+  (a) Let $G = S_3$, $t = (1\,2)$ and $f = c_t : x \mapsto t x t^{-1}$. It is an automorphism, so its image is $S_3$, a normal subgroup. If $f$ were normal then, being surjective, it would satisfy $g^{-1} f(g) \in Z(S_3) = 1$ for all $g$ (part 3 of [[grp.series.normal-endomorphism-properties]]), so $f$ would be the identity. But $f((1\,2\,3)) = (1\,3\,2)$.
+
+  (b) Let $z \in Z(G)$ and $g \in G$. Then $g f(z) g^{-1} = f(g z g^{-1}) = f(z)$. So $f(z)$ commutes with every $g$.
+
+  (c) Let $G = V_4 = \lbrace e, a, b, ab \rbrace$ and let $f$ exchange $a$ and $b$ and fix $ab$. It is an automorphism, and it is normal because $V_4$ is abelian. The subgroup $\langle a \rangle$ is normal and $f(a) = b \notin \langle a \rangle$. What is true is that $f(N)$ is again a normal subgroup (part 2 of the theorem).
+
+  (d) The restriction is an endomorphism of $N$ because $f(N) \le N$. The condition $f(g x g^{-1}) = g f(x) g^{-1}$ holds for all $g, x \in G$, in particular for all $g, x \in N$.
+
+  (e) The map $\bar f : xN \mapsto f(x)N$ is well defined: if $xN = yN$ then $x^{-1}y \in N$, so $f(x)^{-1} f(y) = f(x^{-1}y) \in f(N) \le N$. It is a homomorphism because $f$ is. For $g, x \in G$, $\bar f\big((gN)(xN)(gN)^{-1}\big) = f(g x g^{-1})N = g f(x) g^{-1} N = (gN)\, \bar f(xN)\, (gN)^{-1}$.
+
+  (f) Let $G = S_3 \times S_3$. Its centre is $Z(S_3) \times Z(S_3) = 1$ ([[grp.products.centre-of-product]]). The projection onto the first factor is a normal endomorphism ([[grp.series.eg-projections-and-their-sum]]) and is neither $0$ nor the identity. The statement becomes true if $G$ is also assumed indecomposable with both chain conditions (Exercise 15).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 670
+  last: 702
+solves: x.grp.series.fitting-lemma.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the three witnesses, which are $S_3$, $V_4$ and
+    $S_3 \times S_3$.'
+references:
+- grp.homs.false-image-of-normal-is-normal
+- grp.products.centre-of-product
+- grp.series.direct-factors-and-idempotents
+- grp.series.eg-projections-and-their-sum
+- grp.series.normal-endomorphism-properties
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the three witnesses, which are $S_3$, $V_4$ and $S_3 \times
+    S_3$.'
+  related_uses:
+  - '[[grp.homs.false-image-of-normal-is-normal]]; [[grp.series.direct-factors-and-idempotents]], part
+    2, where for an idempotent endomorphism "normal" and "normal image" do coincide.'

@@ -1,0 +1,20 @@
+id: grp.pgroups.eg-heisenberg-class-equation
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the Heisenberg group of order $p^3$).** Case 2 of the pair works for every prime $p$. Let $H_p$ be the group of $3 \times 3$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal, written $(a, b, c)$ as there, with $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. It has $p^3$ elements and the inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$. Multiplying out,
+
+  $$(x, y, z)(a, b, c)(x, y, z)^{-1} = (a,\ b,\ c + xb - ay).$$
+
+  If $(a, b) \ne (0, 0)$, then as $(x, y)$ runs over $\mathbb{F}_p^2$ the value $xb - ay$ runs over all of $\mathbb{F}_p$ (one of $a, b$ is invertible), so the class of $(a, b, c)$ is $\lbrace (a, b, t) : t \in \mathbb{F}_p \rbrace$, of size $p$. If $(a, b) = (0, 0)$ the element is central. So $Z(H_p) = \lbrace (0, 0, c) \rbrace$ has order $p$, the class equation is
+
+  $$p^3 = \underbrace{1 + \dots + 1}_{p} + \underbrace{p + \dots + p}_{p^2 - 1},$$
+
+  and $k(H_p) = p + p^2 - 1$. Here $[H_p : Z(H_p)] = p^2$, and the bound of [[grp.pgroups.class-number-congruence]] with $n = 3$, namely $p^2 + p - 1$, is attained.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 278
+  last: 288
+references:
+- grp.pgroups.class-number-congruence

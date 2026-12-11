@@ -1,0 +1,79 @@
+id: grp.extensions.maschke.proof-average-a-projection
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of Maschke's theorem: average a projection.**
+
+  *Idea.* An invariant complement of $W$ is the kernel of a projection onto $W$ that commutes with the group. Linear algebra gives a projection onto $W$ that need not commute with the group; averaging its conjugates over the group gives one that does.
+
+  *Step 1: a projection.* A basis of $W$ can be extended to a basis of $V$; this is the fact of linear algebra used here, and for a space of finite dimension it needs no choice principle. Let $\pi_0 : V \to V$ be the linear map that fixes each basis vector in $W$ and sends each of the added basis vectors to $0$. Then
+
+  $$\pi_0(V) \subseteq W \qquad \text{and} \qquad \pi_0(w) = w \ \text{ for all } w \in W. \qquad (\ast)$$
+
+  *Step 2: the average.* Since $|G|$ is invertible in $F$, we may define
+
+  $$\pi = \frac{1}{|G|} \sum_{g \in G} \rho(g)\, \pi_0\, \rho(g)^{-1} ,$$
+
+  a linear map $V \to V$. This is the only place where the hypothesis on $|G|$ is used, and the sum is the only place where finiteness of $G$ is used.
+
+  *Step 3: $\pi$ satisfies $(\ast)$.* Let $v \in V$. Each term $\rho(g)\pi_0\rho(g)^{-1}v$ lies in $W$: $\pi_0$ maps into $W$ and $W$ is invariant. So $\pi(V) \subseteq W$. Let $w \in W$. For each $g$, $\rho(g)^{-1}w = \rho(g^{-1})w \in W$ because $W$ is invariant, so $\pi_0$ fixes it, and $\rho(g)\pi_0\rho(g)^{-1}w = \rho(g)\rho(g)^{-1}w = w$. The sum has $|G|$ terms equal to $w$, so $\pi(w) = \tfrac{1}{|G|} \cdot |G|\, w = w$.
+
+  *Step 4: $\pi$ is a homomorphism of representations.* Let $h \in G$. Then
+
+  $$\rho(h)\, \pi\, \rho(h)^{-1} = \frac{1}{|G|} \sum_{g \in G} \rho(hg)\, \pi_0\, \rho(hg)^{-1} = \frac{1}{|G|} \sum_{k \in G} \rho(k)\, \pi_0\, \rho(k)^{-1} = \pi .$$
+
+  The first equality uses $\rho(h)\rho(g) = \rho(hg)$ and $\rho(g)^{-1}\rho(h)^{-1} = \rho(hg)^{-1}$. The second replaces the index $g$ by $k = hg$: the map $g \mapsto hg$ is a bijection of $G$, with inverse $k \mapsto h^{-1}k$, and a finite sum of linear maps does not depend on the order of its terms. So $\rho(h)\pi = \pi\rho(h)$.
+
+  *Step 5: the kernel is an invariant complement.* Put $U = \ker \pi$. By Step 4 and item 1 of [[grp.extensions.kernel-and-image-invariant]], $U$ is invariant. If $w \in W \cap U$ then $w = \pi(w) = 0$ by Step 3, so $W \cap U = 0$. For any $v \in V$ write $v = \pi(v) + (v - \pi(v))$. The first term lies in $W$. For the second, $\pi(v) \in W$ gives $\pi(\pi(v)) = \pi(v)$ by Step 3, so $\pi(v - \pi(v)) = 0$ and $v - \pi(v) \in U$. Hence $V = W \oplus U$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 211
+  last: 238
+cited_uses:
+- atom: grp.extensions.kernel-and-image-invariant
+  citation: '[[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]];
+    from linear algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]],
+    [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the
+    map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to
+    V$ is the identity of $W$).'
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]];
+    from linear algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]],
+    [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the
+    map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to
+    V$ is the identity of $W$).'
+- atom: tech.average-over-the-group
+  citation: '[[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]];
+    from linear algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]],
+    [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the
+    map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to
+    V$ is the identity of $W$).'
+- atom: tech.reindex-a-product-along-a-bijection
+  citation: '[[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]];
+    from linear algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]],
+    [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the
+    map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to
+    V$ is the identity of $W$).'
+- atom: tech.split-with-a-section
+  citation: '[[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]];
+    from linear algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]],
+    [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the
+    map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to
+    V$ is the identity of $W$).'
+legacy_target: grp.extensions.maschke
+references:
+- grp.extensions.kernel-and-image-invariant
+- grp.extensions.linear-representation
+- tech.average-over-the-group
+- tech.reindex-a-product-along-a-bijection
+- tech.split-with-a-section
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]]; from linear
+    algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]],
+    [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the
+    map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to
+    V$ is the identity of $W$).'
+  packaging:
+  - 'Direct and constructive: $U$ is given by a formula in terms of $\pi_0$.'

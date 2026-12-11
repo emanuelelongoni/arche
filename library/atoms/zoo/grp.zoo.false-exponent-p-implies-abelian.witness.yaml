@@ -1,0 +1,17 @@
+id: grp.zoo.false-exponent-p-implies-abelian.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  Let $p = 3$ and let $G$ be the group of $3 \times 3$ upper triangular matrices over $\mathbb{F}_3$ with $1$s on the diagonal ([[grp.zoo.heisenberg-p]]); it has $3^3 = 27$ elements. Each element is $I + N$ with $N$ strictly upper triangular, so $N^3 = 0$, and by the binomial theorem (valid since $I$ and $N$ commute) $(I + N)^3 = I + 3N + 3N^2 + N^3 = I$ over $\mathbb{F}_3$. So every non-identity element has order $3$. But with $x = I + E_{12}$ and $y = I + E_{23}$, where $E_{ij}$ has a single $1$ in row $i$, column $j$, one gets $xy = I + E_{12} + E_{23} + E_{13}$ and $yx = I + E_{12} + E_{23}$, so $xy \ne yx$.
+
+  The same group works for every odd prime $p$, with $\mathbb{F}_p$ in place of $\mathbb{F}_3$; it has $p^3$ elements. Since $N^3 = 0$, the binomial theorem gives $(I + N)^p = I + pN + \binom{p}{2} N^2$, and for odd $p$ both $p$ and $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ are multiples of $p$, so $(I + N)^p = I$. A non-identity element therefore has order dividing $p$ and not $1$, that is order $p$. The products $xy$ and $yx$ are computed as above, with entries in $\mathbb{F}_p$, and still differ in the entry $(1, 3)$. (For $p = 2$ the argument stops: $\binom{2}{2} = 1$, and indeed $(I + E_{12} + E_{23})^2 = I + E_{13} \ne I$.)
+
+  *Where the argument fails.* The proof for $p = 2$ writes $xy = (xy)^{-1} = y^{-1} x^{-1} = yx$, using that every element is its own inverse. For odd $p$ an element of order $p$ is not its own inverse, and there is no replacement for that step.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 486
+  last: 496
+refutes: grp.zoo.false-exponent-p-implies-abelian
+references:
+- grp.zoo.heisenberg-p

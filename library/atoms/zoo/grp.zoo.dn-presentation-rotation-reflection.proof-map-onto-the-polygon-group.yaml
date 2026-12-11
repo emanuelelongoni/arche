@@ -1,0 +1,44 @@
+id: grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 2 of the characterisation theorem (parts 2 and 5): through the presented group.**
+
+  *Idea.* Let $\Pi$ be the group presented by the three relations. The normal form says $\Pi$ has at most $2n$ elements. The polygon group $D_n$ is a concrete group in which the relations hold and which has $2n$ elements, so $\Pi$ has at least $2n$ ([[tech.detect-in-a-concrete-model]]). Then $\Pi$ is $D_n$, and every other group satisfying the relations is an image of $\Pi$.
+
+  Let $\Pi = \langle a, b \mid a^n,\ b^2,\ baba \rangle$ ([[grp.free.presentation]]). In $\Pi$ the generators satisfy $a^n = e$, $b^2 = e$ and $bab = a^{-1}$, so part 1 (proved in Proof 1 from the relations alone) applies to $\Pi$ with $r = a$, $s = b$: $|\Pi| \le 2n$.
+
+  In $D_n$ we have $\rho^n = e$, $\sigma^2 = e$ and $\sigma\rho\sigma\rho = \rho^{-1}\rho = e$, by [[grp.zoo.dn-normal-form]]. By von Dyck's theorem ([[grp.free.von-dyck]], [[tech.define-on-generators-and-check-relations]]) there is a homomorphism $\psi \colon \Pi \to D_n$ with $\psi(a) = \rho$, $\psi(b) = \sigma$. It is surjective because $\rho, \sigma$ generate $D_n$. So $|\Pi| \ge 2n$. Hence $|\Pi| = 2n$ and $\psi$, a surjection between sets of the same finite size, is a bijection: $\Pi \cong D_n$. This is part 5.
+
+  For $G$ as in the theorem, the relations hold for $r, s$, so von Dyck's theorem gives a surjective homomorphism $\chi \colon \Pi \to G$ with $\chi(a) = r$, $\chi(b) = s$. Then $\varphi = \chi\psi^{-1} \colon D_n \to G$ is a surjective homomorphism with $\varphi(\rho) = r$ and $\varphi(\sigma) = s$. It is the only homomorphism with these two values, because $\rho$ and $\sigma$ generate $D_n$ and two homomorphisms that agree on a generating set agree everywhere. This is part 2; parts 3 and 4 follow as in Proof 1. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 374
+  last: 389
+cited_uses:
+- atom: grp.free.presentation
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1
+    from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1
+    from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
+- atom: grp.zoo.dn-normal-form
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1
+    from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
+- atom: grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1
+    from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
+legacy_target: grp.zoo.dn-presentation-rotation-reflection
+references:
+- grp.free.presentation
+- grp.free.von-dyck
+- grp.zoo.dn-normal-form
+- grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+annotations:
+  uses_note:
+  - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1 from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
+  packaging:
+  - 'Direct: an upper bound and a lower bound that meet.'

@@ -1,0 +1,22 @@
+id: grp.extensions.eg-extensions-of-c2-by-c2
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (all extensions of $C_2$ by $C_2$).** Write $N = \lbrace e, z \rbrace$ and $Q = \lbrace e, q \rbrace$, both of order $2$. There are exactly two classes of extensions of $N$ by $Q$: one with middle group $V_4$ and one with middle group $C_4$.
+
+  Let $E = (G, \iota, \pi)$ be an extension. By Lagrange's theorem $|G| = |N|\,|Q| = 4$, so $G$ is abelian ([[grp.classification.order-up-to-7]]). Choose $t \in G$ with $\pi(t) = q$. The cosets of $\iota(N)$ are $\iota(N)$ and $t\,\iota(N)$, so $G = \lbrace e, \iota(z), t, t\iota(z) \rbrace$. Since $\pi(t^2) = q^2 = e$, the square $t^2$ lies in $\iota(N)$; let $\sigma(E) \in N$ be the element with $\iota(\sigma(E)) = t^2$.
+
+  *$\sigma(E)$ does not depend on $t$.* The other choice is $t\,\iota(z)$, and $(t\,\iota(z))^2 = t^2\, \iota(z)^2 = t^2$ because $G$ is abelian and $z^2 = e$.
+
+  *$\sigma(E)$ is unchanged by equivalence.* If $\theta$ is a morphism from $E$ to $E'$, then $\theta(t)$ lifts $\pi'(\theta(t)) = \pi(t) = q$, and $\theta(t)^2 = \theta(t^2) = \theta(\iota(\sigma(E))) = \iota'(\sigma(E))$. So $\sigma(E') = \sigma(E)$.
+
+  *Extensions with the same $\sigma$ are equivalent.* If $\sigma(E) = \sigma(E') = c$, define $\theta \colon G \to G'$ by $\theta(\iota(z)^a t^b) = \iota'(z)^a\, t'^b$ for $a, b \in \lbrace 0, 1 \rbrace$, where $t'$ lifts $q$ in $G'$. Every element of $G$ has exactly one such form. Both groups are abelian, and in both the product of $\iota(z)^a t^b$ and $\iota(z)^{a'} t^{b'}$ is computed by adding exponents and replacing $t^2$ by $\iota(c)$ and $\iota(z)^2$ by $e$; so $\theta$ is a homomorphism. It satisfies $\theta \iota = \iota'$ and $\pi' \theta = \pi$.
+
+  *Both values occur.* If $\sigma(E) = e$, every element of $G$ has square $e$ and $G \cong V_4$: the extension $C_2 \times \lbrace 0 \rbrace \to V_4 \to C_2$ of the pair is one. If $\sigma(E) = z$, then $t^2 \ne e$, so $t$ has order $4$ and $G \cong C_4$: the extension $\lbrace 0, 2 \rbrace \to \mathbb{Z}/4 \to \mathbb{Z}/2$ is one.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 304
+  last: 316
+references:
+- grp.classification.order-up-to-7

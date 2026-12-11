@@ -1,0 +1,19 @@
+id: grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals.comparison
+kind: comparison
+cluster: solvable
+status: draft
+body: |-
+  **Comparing the two proofs.** They are one idea in two packagings. In each, $m$ elements of $N$ are multiplied together, one for each coset, and an $m$-th root is taken; that root is the only place where $\gcd(m, |N|) = 1$ enters (Step 0 and Step 5 of Proof A, again in Step 8; the regularity paragraph of Proof B). Indeed, fixing one transversal $S_0$, with $s(x)$ its element in the coset $x$, identifies $\Omega$ with $N$ by $[S] \mapsto \delta(S, S_0)$, and the action of $g$ becomes $n \mapsto (g n g^{-1})\, \delta(gS_0, S_0)$. Writing $g = n_0 s(y)$ with $n_0 \in N$ and $y = gN$, one finds $g\, s(y^{-1}x) = n_0 f(y, y^{-1}x)\, s(x)$, so $\delta(gS_0, S_0) = n_0^m \prod_{z \in Q} f(y, z) = n_0^m d(y)$, with $f$ and $d$ as in Proof A. So Proof B is Proof A's averaging made into an action. Both use that $N$ is abelian where the $m$ factors are multiplied: the product over $Q$ must not depend on the order of its factors, and must turn $(\ast)$ or $\delta(S,R)\delta(R,T) = \delta(S,T)$ into an identity. Proof A needs it at two further places, which Proof B avoids: in Step 1, so that $x \cdot n$ does not depend on the element of the coset $x$ chosen and $Q$ acts on $N$; and in Step 0, so that $n \mapsto n^m$ is a homomorphism and $m$-th roots can be taken factor by factor, as Steps 5 and 8 do.
+
+  The packagings differ in what they show and hide. Proof A is explicit: from a section it computes a complement (the example [[grp.solvable.eg-averaging-a-section-in-a4]] runs it by hand), and its identity $(\ast)$ is the identity of factor sets, so it is the form that generalises to the theory of extensions ([[grp.extensions.factor-set]]) and to the averaging in Maschke's theorem ([[grp.extensions.maschke]]). But it proves conjugacy by a second, separate computation. Proof B hides the formulas and gains structure: existence and conjugacy come at one stroke, as "every point stabiliser is a complement" and "stabilisers along an orbit are conjugate"; and it shows why the number of complements divides $|N|$: the map $\omega \mapsto G_\omega$ from $\Omega$ onto the set of complements is compatible with the action of $N$, so the complements form one orbit of $N$ (compare the regular actions in the pair and Exercise 6).
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 313
+  last: 354
+source_proof_group:
+- grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+- grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
+references:
+- grp.extensions.factor-set
+- grp.extensions.maschke
+- grp.solvable.eg-averaging-a-section-in-a4

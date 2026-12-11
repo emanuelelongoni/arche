@@ -1,0 +1,35 @@
+id: x.grp.permutations.order-and-cycle-type.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Cycle type $1^2 2^1 8^6$; eight out-shuffles.
+
+  For $0 \le i \le 50$ the new position is $2i$ reduced modulo $51$: if $i \le 25$ then $2i \le 50$, and if $26 \le i \le 50$ then $2i - 51$ lies between $1$ and $49$. Position $51$ goes to $2 \cdot 51 - 51 = 51$. So the shuffle is the map $x \mapsto 2x$ on the residues modulo $51$, together with the fixed position $51$. Its $j$-th power is $x \mapsto 2^j x$.
+
+  The cycle through $x$ has length the least $j \ge 1$ with $2^j x \equiv x \pmod{51}$, that is, $51$ divides $(2^j - 1)x$, that is, $51/\gcd(x, 51)$ divides $2^j - 1$. Here $51 = 3 \cdot 17$. Now $2^2 = 4 \equiv 1 \pmod 3$ while $2 \not\equiv 1$, and $2^4 = 16 \equiv -1 \pmod{17}$, so $2^8 \equiv 1 \pmod{17}$ while $2^1, 2^2, 2^4 \not\equiv 1$; the least $j$ with $17 \mid 2^j - 1$ is $8$ (it divides $8$ and is not $1$, $2$ or $4$). Hence:
+
+  - $x = 0$: fixed.
+  - $\gcd(x, 51) = 17$, that is $x = 17, 34$: length $2$; the cycle is $(17\ 34)$.
+  - $\gcd(x, 51) = 3$, that is the $16$ non-zero multiples of $3$ below $51$: length $8$, since $17$ must divide $2^j - 1$; two cycles.
+  - $\gcd(x, 51) = 1$, the $32$ residues coprime to $51$: length the least $j$ with $3$ and $17$ both dividing $2^j - 1$, which is $\operatorname{lcm}(2, 8) = 8$; four cycles.
+
+  With position $51$ fixed, the type is $1^2 2^1 8^6$ (and $2 + 2 + 48 = 52$). By [[grp.permutations.order-from-cycle-type]] the order is $\operatorname{lcm}(1, 2, 8) = 8$, so eight out-shuffles restore the deck and no fewer do.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 773
+  last: 797
+solves: x.grp.permutations.order-and-cycle-type.16
+techniques: []
+references:
+- grp.actions.orbit-stabiliser
+- grp.permutations.order-from-cycle-type
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. The solution identifies the shuffle with multiplication by $2$ modulo $51$
+    and reads the cycle lengths off multiplicative orders.
+  related_uses:
+  - The orders of residues are the subject of [[grp.zoo.units-mod-n]]; that every cycle of $x \mapsto
+    2x$ on the residues coprime to $51$ has the same length is an instance of the orbits of a cyclic group
+    acting freely, as in [[grp.actions.orbit-stabiliser]].

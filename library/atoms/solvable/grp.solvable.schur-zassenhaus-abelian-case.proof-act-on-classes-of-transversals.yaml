@@ -1,0 +1,71 @@
+id: grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the abelian case: let $G$ act on classes of transversals.**
+
+  *Idea.* Measure the difference of two transversals of $N$ by one element of $N$, the product of their differences coset by coset. Call two transversals equivalent when the difference is $e$. Left multiplication by $G$ permutes the classes, and $N$ permutes them regularly, because $n$ changes the difference by $n^m$. A group acting on a set on which a normal subgroup acts regularly is split by any point stabiliser, and the complements are exactly these stabilisers, which are conjugate.
+
+  As before, $Q = G/N$, $m = |Q|$, $N$ is abelian, and $\gcd(m, |N|) = 1$.
+
+  *Transversals and their difference.* A *transversal* of $N$ is a subset $S$ of $G$ that meets each coset of $N$ in exactly one element; write $S_x$ for the element of $S$ in the coset $x$. For two transversals $S$ and $R$, the elements $S_x$ and $R_x$ lie in the same coset $x = N R_x$, so $S_x R_x^{-1} \in N$. Put
+
+  $$\delta(S,R) = \prod_{x \in Q} S_x\, R_x^{-1} \in N .$$
+
+  Since $N$ is abelian the product does not depend on the order of the factors, and for transversals $S, R, T$:
+
+  $$\delta(S,R)\, \delta(R,T) = \prod_{x} S_x R_x^{-1} R_x T_x^{-1} = \delta(S,T), \qquad \delta(S,S) = e, \qquad \delta(R,S) = \delta(S,R)^{-1} .$$
+
+  So the relation $S \sim R$, meaning $\delta(S,R) = e$, is reflexive, symmetric and transitive. Let $\Omega$ be the set of its classes, and $[S]$ the class of $S$.
+
+  *$G$ acts on $\Omega$.* For $g \in G$ the set $gS = \lbrace gs : s \in S \rbrace$ is a transversal: left multiplication by $g$ permutes the cosets ($g \cdot x = gx$), so $gS$ meets the coset $x$ exactly in $g S_{g^{-1}x}$; that is, $(gS)_x = g\, S_{g^{-1}x}$. Then, reindexing the product by $x' = g^{-1}x$,
+
+  $$\delta(gS, gR) = \prod_x g\, S_{g^{-1}x}\, R_{g^{-1}x}^{-1}\, g^{-1} = g\, \delta(S,R)\, g^{-1},$$
+
+  because conjugation by $g$ is an automorphism of the normal subgroup $N$. So $S \sim R$ implies $gS \sim gR$, and $g[S] = [gS]$ is well defined. It is an action ([[grp.actions.action]]): $e S = S$, and $(gh)S = g(hS)$.
+
+  *$N$ acts regularly on $\Omega$.* Let $n \in N$. For each coset $x$ we have $n^{-1} x = x$, since $n^{-1} N S_x = N S_x$; so $(nS)_x = n S_x$ and
+
+  $$\delta(nS, S) = \prod_x n\, S_x\, S_x^{-1} = n^m .$$
+
+  Now take two classes $[S]$ and $[R]$. Then $\delta(nR, S) = \delta(nR, R)\, \delta(R,S) = n^m\, \delta(R,S)$, so $n[R] = [S]$ exactly when $n^m = \delta(R,S)^{-1} = \delta(S,R)$. **Since $\gcd(m, |N|) = 1$, the map $n \mapsto n^m$ is a bijection of $N$ (Step 0 of Proof A); this is the line at which coprimality is used.** So for any two classes there is exactly one $n \in N$ carrying the first to the second: $N$ is transitive on $\Omega$, and the stabiliser in $N$ of every class is $1$. In particular $|\Omega| = |N|$.
+
+  *Existence.* Fix $\omega \in \Omega$ and let $G_\omega$ be its stabiliser. For $g \in G$, the class $g\omega$ is $n\omega$ for some $n \in N$, since $N$ is transitive; then $n^{-1}g \in G_\omega$ and $g = n (n^{-1} g) \in N G_\omega$. So $G = N G_\omega$. And $N \cap G_\omega$ is the stabiliser of $\omega$ in $N$, which is $1$. So $G_\omega$ is a complement of $N$, for every $\omega \in \Omega$.
+
+  *Conjugacy.* Let $H$ be a complement of $N$. Then $H$ is a transversal (shown in Step 8 of Proof A), and $hH = H$ for $h \in H$, so $H$ fixes the class $[H]$: $H \le G_{[H]}$. By the existence paragraph $G_{[H]}$ is a complement, so it has order $m = |H|$ (lemma on complements by order), and $H = G_{[H]}$. Now let $K$ be another complement. Since $N$ is transitive on $\Omega$, $[K] = n[H]$ for some $n \in N$, and stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]):
+
+  $$K = G_{[K]} = G_{n[H]} = n\, G_{[H]}\, n^{-1} = n H n^{-1} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 313
+  last: 354
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
+    (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
+    (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
+    (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
+    (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
+    (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
+legacy_target: grp.solvable.schur-zassenhaus-abelian-case
+references:
+- grp.actions.action
+- grp.actions.stabilisers-conjugate
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.solvable.complement-of-normal-hall-subgroup-by-order
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
+    (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
+  packaging:
+  - 'Direct: an action is built, and both halves of the theorem are read off from it.'

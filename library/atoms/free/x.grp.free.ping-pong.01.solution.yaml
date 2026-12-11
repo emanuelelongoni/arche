@@ -1,0 +1,30 @@
+id: x.grp.free.ping-pong.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $(1, 4) \in B$, then $(-7, 4) \in A$, then $(-7, -10) \in B$. (b) $g = \begin{pmatrix} -7 & -2 \\ -10 & -3 \end{pmatrix}$.
+
+  (a) $b^n(x, y) = (x, y + 2nx)$ and $a^n(x, y) = (x + 2ny, y)$. So $b^2(1, 0) = (1, 4)$, with $|1| < |4|$: in $B$. Then $a^{-1}(1, 4) = (1 - 8, 4) = (-7, 4)$, with $|-7| > |4|$: in $A$. Then $b(-7, 4) = (-7, 4 - 14) = (-7, -10)$, with $|-7| < |-10|$: in $B$.
+
+  (b) $a^{-1} b^2 = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 4 & 1 \end{pmatrix} = \begin{pmatrix} -7 & -2 \\ 4 & 1 \end{pmatrix}$, and $g = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} -7 & -2 \\ 4 & 1 \end{pmatrix} = \begin{pmatrix} -7 & -2 \\ -10 & -3 \end{pmatrix}$. Its first column is the image $(-7, -10)$ of $(1, 0)$, as it must be.
+
+  (c) The point $(1, 0)$ lies in $A$ and its image under $g$ lies in $B$. The regions are disjoint, so $g$ moves the point and is not the identity. Only the three inclusions $b^2 \cdot A \subseteq B$, $a^{-1} \cdot B \subseteq A$, $b \cdot A \subseteq B$ are needed for that, not the coordinates.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 756
+  last: 775
+solves: x.grp.free.ping-pong.01
+techniques:
+- atom: tech.play-ping-pong
+  citation: '[[tech.play-ping-pong]].'
+references:
+- grp.free.eg-the-game-played-by-hand
+- grp.free.ping-pong
+- tech.play-ping-pong
+annotations:
+  technique_note:
+  - '[[tech.play-ping-pong]].'
+  related_uses:
+  - The same computation for a word beginning and ending with $a$ is [[grp.free.eg-the-game-played-by-hand]];
+    the general step is step 1 of the proof of [[grp.free.ping-pong]].

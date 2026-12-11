@@ -1,0 +1,33 @@
+id: x.grp.cosets.lagrange.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Let $|G| = n \le 5$. If $n = 1$, $G = \lbrace e \rbrace$ is abelian. If $n$ is $2$, $3$ or $5$, it is prime, so $G$ is cyclic ([[grp.cosets.prime-order-cyclic]]), and a cyclic group is abelian, because $g^i g^j = g^{i+j} = g^j g^i$.
+
+  Let $n = 4$. Every element has order $1$, $2$ or $4$ ([[grp.cosets.order-of-element-divides]]). If some element has order $4$, it generates $G$ ([[grp.foundations.order-of-cyclic-group]]), and $G$ is cyclic, hence abelian. Otherwise every element has order $1$ or $2$, so $g^2 = e$ for every $g \in G$, and a group in which every element squares to $e$ is abelian ([[grp.foundations.exponent-two-abelian]]): for $a, b \in G$, $ab = (ab)^{-1} = b^{-1} a^{-1} = ba$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 528
+  last: 545
+solves: x.grp.cosets.lagrange.10
+techniques:
+- atom: tech.split-cases-by-largest-element-order
+  citation: '[[tech.split-cases-by-largest-element-order]].'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.order-of-element-divides
+- grp.cosets.prime-order-cyclic
+- grp.foundations.exponent-two-abelian
+- grp.foundations.order-of-cyclic-group
+- grp.pgroups.order-p-squared
+- tech.split-cases-by-largest-element-order
+annotations:
+  packaging:
+  - Cases on the order of the group, and for order $4$ on the largest order of an element.
+  technique_note:
+  - '[[tech.split-cases-by-largest-element-order]].'
+  related_uses:
+  - '$S_3$, of order $6$, is not abelian, so $5$ is the largest bound for which the statement holds; the
+    groups of order up to $7$ are listed in [[grp.classification.order-up-to-7]]. The case of order $4$
+    is the case $p = 2$ of [[grp.pgroups.order-p-squared]]: every group of order $p^2$ is abelian.'

@@ -1,0 +1,20 @@
+id: grp.foundations.powers-of-a-power.proof-count-the-powers.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** They are different ideas. Proof A builds the reverse inclusion by
+  hand: it names an exponent $v$, from Bézout''s identity, with $g^d = (g^k)^v$. Proof B names nothing;
+  it lets a count force the reverse inclusion, and the count rests on the formula for $|g^k|$, whose own
+  proofs use Bézout''s identity, so Bézout is hidden rather than avoided. Proof A generalises in one direction
+  that Proof B does not: it never used that $n$ is the *least* positive exponent, only that $g^n = e$.
+  So for any $x$ and any $N$ with $x^N = e$, the sets $\langle x^k \rangle$ and $\langle x^{\gcd(N, k)}
+  \rangle$ are equal. Proof B needs the exact order to count. Proof B is the pattern of many later arguments:
+  prove the easy inclusion and compare sizes.'
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 200
+  last: 211
+source_proof_group:
+- grp.foundations.powers-of-a-power.proof-bezout
+- grp.foundations.powers-of-a-power.proof-count-the-powers
+references: []

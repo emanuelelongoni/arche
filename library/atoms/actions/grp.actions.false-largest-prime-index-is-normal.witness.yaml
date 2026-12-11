@@ -1,0 +1,15 @@
+id: grp.actions.false-largest-prime-index-is-normal.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $D_5$, with $r$ a rotation of order $5$ and $s$ a reflection, let $H = \lbrace e, s \rbrace$. Its index is $5$, the largest prime dividing $10$. From $sr = r^{-1}s$ we get $rsr^{-1} = r^2s \ne s$, so $H$ is not normal. (In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$, of index $3$, is a witness too.)
+
+  *Where the argument fails.* In Proof B of [[grp.actions.smallest-prime-index]] the four cosets other than $H$ split into orbits of $H$ of size dividing $2$, and $2$ is now smaller than the index; here they form two orbits of size $2$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 400
+  last: 408
+refutes: grp.actions.false-largest-prime-index-is-normal
+references:
+- grp.actions.smallest-prime-index

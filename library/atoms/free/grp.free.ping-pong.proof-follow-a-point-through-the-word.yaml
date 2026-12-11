@@ -1,0 +1,73 @@
+id: grp.free.ping-pong.proof-follow-a-point-through-the-word
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the ping-pong lemma: follow a set through the word.**
+
+  *Idea.* Read a reduced word block by block from the right. Each block throws the set reached so far into the set of its own element. If the word begins and ends with the same symbol, a set belonging to a different symbol ends up inside a set disjoint from it, so the word moved something. Every other word becomes of that shape after conjugation by a power of its first symbol.
+
+  Let $w$ be a non-empty reduced word in the symbols $x_i$, with block form
+
+  $$w = x_{i_1}^{n_1} x_{i_2}^{n_2} \cdots x_{i_k}^{n_k}, \qquad k \ge 1, \quad n_r \ne 0, \quad i_r \ne i_{r+1},$$
+
+  and put $g = \varphi(w) = a_{i_1}^{n_1} a_{i_2}^{n_2} \cdots a_{i_k}^{n_k}$, since $\varphi$ is a homomorphism. For $1 \le r \le k$ write $g_r = a_{i_r}^{n_r} \cdots a_{i_k}^{n_k}$ for the product of the last $k - r + 1$ blocks, so that $g_1 = g$ and $g_r = a_{i_r}^{n_r}\, g_{r+1}$ for $r < k$. In each statement we show $g \ne e$. Then the kernel of $\varphi$ contains no non-empty reduced word, that is, no element of $F$ other than the identity, and $\varphi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]).
+
+  *Statement 2, step 1: a set is carried into $X_{i_1}$.* Let $j \in I$ with $j \ne i_k$. We claim $g_r \cdot X_j \subseteq X_{i_r}$ for $r = k, k-1, \dots, 1$. For $r = k$: $g_k = a_{i_k}^{n_k}$, and $a_{i_k}^{n_k} \cdot X_j \subseteq X_{i_k}$ by the hypothesis, because $j \ne i_k$ and $n_k \ne 0$. For $r < k$, assuming the claim for $r + 1$:
+
+  $$g_r \cdot X_j = a_{i_r}^{n_r} \cdot (g_{r+1} \cdot X_j) \subseteq a_{i_r}^{n_r} \cdot X_{i_{r+1}} \subseteq X_{i_r} .$$
+
+  The equality is the axiom $(gh) \cdot x = g \cdot (h \cdot x)$ of an action; the first inclusion is the claim for $r + 1$; the second is the hypothesis, which applies because $i_r \ne i_{r+1}$ (the word is reduced) and $n_r \ne 0$. For $r = 1$ the claim reads $g \cdot X_j \subseteq X_{i_1}$.
+
+  *Step 2: words for which some index differs from both ends.* Suppose there is $j \in I$ with $j \ne i_1$ and $j \ne i_k$. By step 1, $g \cdot X_j \subseteq X_{i_1}$. Since $X_j$ is non-empty, pick $q \in X_j$. Then $g \cdot q \in X_{i_1}$, while $q \notin X_{i_1}$ because $X_j$ and $X_{i_1}$ are disjoint ($j \ne i_1$). So $g \cdot q \ne q$. As $e \cdot q = q$, we get $g \ne e$. Such a $j$ exists whenever $i_1 = i_k$, because $I$ has at least two members; and it exists for every word if $I$ has at least three members.
+
+  *Step 3: the remaining words.* Suppose $i_1 \ne i_k$; then $k \ge 2$. Choose an integer $t$ with $t \ne 0$ and $t \ne -n_1$, and consider the word
+
+  $$w' = x_{i_1}^{\,t + n_1}\, x_{i_2}^{n_2} \cdots x_{i_k}^{n_k}\, x_{i_1}^{-t} .$$
+
+  Its exponents are all non-zero ($t + n_1 \ne 0$ and $-t \ne 0$ by the choice of $t$), and neighbouring symbols differ (the new last block has symbol $x_{i_1} \ne x_{i_k}$). So $w'$ is in block form: it is a non-empty reduced word, and it begins and ends with the same symbol $x_{i_1}$. In $F$ we have $w' = x_{i_1}^{t}\, w\, x_{i_1}^{-t}$, so $\varphi(w') = a_{i_1}^{t}\, g\, a_{i_1}^{-t}$. By step 2, $\varphi(w') \ne e$. If $g$ were $e$ then $\varphi(w') = a_{i_1}^t a_{i_1}^{-t} = e$. So $g \ne e$.
+
+  Steps 2 and 3 cover every non-empty reduced word. This proves statement 2, and statement 1 is the case $I = \lbrace 1, 2 \rbrace$, $a_1 = a$, $a_2 = b$, $X_1 = A$, $X_2 = B$.
+
+  *Statement 3.* We claim $g_r \cdot p \in X_{i_r}$ for $r = k, \dots, 1$. For $r = k$ this is the hypothesis $a_{i_k}^{n_k} \cdot p \in X_{i_k}$. For $r < k$: $g_r \cdot p = a_{i_r}^{n_r} \cdot (g_{r+1} \cdot p) \in a_{i_r}^{n_r} \cdot X_{i_{r+1}} \subseteq X_{i_r}$, using $i_r \ne i_{r+1}$. So $g \cdot p \in X_{i_1}$, and $p \notin X_{i_1}$; hence $g \cdot p \ne p$ and $g \ne e$. No word needs conjugating, and disjointness of the sets was not used.
+
+  *The conclusions.* Let $\varphi$ be injective. If $a_i = a_j$ with $i \ne j$, then $\varphi(x_i x_j^{-1}) = e$ for the non-empty reduced word $x_i x_j^{-1}$, which is impossible; so the $a_i$ are pairwise different. A non-empty reduced word in the elements $a_i$ is the image under $\varphi$ of the same word in the symbols $x_i$, so its value is not $e$; by [[grp.free.basis-criterion]] the $a_i$ are a free basis of the subgroup they generate. The word $x_i^n$ ($n \ne 0$) gives $a_i^n \ne e$. $\blacksquare$
+
+
+  **One idea, three packagings.** The three statements are proved by the same induction; the mathematics offers no second idea here that the writer knows of. They differ in how the last step finds something that is moved: a set belonging to a third index (statement 2 with three or more sets), a set after a conjugation (two sets), or a point kept outside all the sets (statement 3). Statement 3 is the easiest to apply when a spare point exists. The form with two sets applies even when they fill the space, as in the action on the positive and negative irrationals below. For shears by two, the points outside the two regions lie on the diagonals, and each of them stays on a diagonal under at least one of a shear and its inverse.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 264
+  last: 299
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]]
+    (block form), [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
+- atom: grp.free.basis-criterion
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]]
+    (block form), [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]]
+    (block form), [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]]
+    (block form), [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
+- atom: x.grp.free.reduced-words.12
+  citation: '[[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]]
+    (block form), [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
+legacy_target: grp.free.ping-pong
+references:
+- grp.actions.action
+- grp.free.basis-criterion
+- grp.free.universal-property
+- grp.homs.injective-iff-trivial-kernel
+- tech.conjugate-to-a-convenient-form
+- tech.play-ping-pong
+- x.grp.free.reduced-words.12
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]] (block form),
+    [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
+  packaging:
+  - Direct, with a downward induction along the blocks of the word ([[tech.play-ping-pong]]), and a conjugation
+    to reduce one kind of word to another ([[tech.conjugate-to-a-convenient-form]]).

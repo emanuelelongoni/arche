@@ -1,0 +1,31 @@
+id: tech.frattini-argument
+kind: technique
+cluster: techniques
+status: draft
+body: When a subgroup N acts transitively on a set that G permutes, correct any element of G by an element
+  of N so that it fixes a chosen point x, which gives G = N G_x; for the Sylow p-subgroups of a normal
+  subgroup N this reads G = N N_G(P).
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.frattini-argument
+  name: The Frattini argument
+  move: When a subgroup N acts transitively on a set that G permutes, correct any element of G by an element
+    of N so that it fixes a chosen point x, which gives G = N G_x; for the Sylow p-subgroups of a normal
+    subgroup N this reads G = N N_G(P).
+  cue: A normal subgroup whose Sylow subgroups, or other mutually conjugate objects, are permuted by the
+    whole group, and a need to factorise G.
+  instances:
+  - grp.sylow.frattini-argument
+  - grp.sylow.normaliser-self-normalising
+  - grp.nilpotent.frattini-nilpotent
+  - grp.linear.iwasawa
+  - grp.solvable.schur-zassenhaus
+  near:
+  - tech.supplement-a-maximal-subgroup
+  - tech.discard-non-generators
+  - tech.restrict-the-action-to-a-subgroup
+  - tech.apply-dedekind-modular-law
+  - tech.use-orbits-of-a-normal-subgroup-as-blocks
+  - tech.follow-a-sylow-into-subgroup-or-quotient
+references: []

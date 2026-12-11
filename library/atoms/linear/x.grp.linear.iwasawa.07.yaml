@@ -1,0 +1,24 @@
+id: x.grp.linear.iwasawa.07
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 7.** The following "proof" claims more than the criterion does. Exactly one step is wrong. Which, and why?
+
+  *Claim.* Let $G$ act primitively on $X$ with kernel $K$, let $A$ satisfy (i), (ii) and (iii) at the point $x$, and let $N \trianglelefteq G$ with $N \not\le K$. Then $G$ is abelian.
+
+  1. $N$ is transitive, because the action is primitive and $N \not\le K$.
+  2. So $G = NG_x$.
+  3. Let $g \in G$ and write $g = ns$ with $n \in N$, $s \in G_x$. Then $gAg^{-1} = n(sAs^{-1})n^{-1} = nAn^{-1}$, because $A \trianglelefteq G_x$.
+  4. Since $N$ is a normal subgroup of $G$, $nAn^{-1} = A$.
+  5. So every conjugate of $A$ equals $A$, and by (iii) $G = A$.
+  6. $A$ is abelian by (ii), so $G$ is abelian.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 694
+  last: 721
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

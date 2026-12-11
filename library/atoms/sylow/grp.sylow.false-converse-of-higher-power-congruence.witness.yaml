@@ -1,0 +1,20 @@
+id: grp.sylow.false-converse-of-higher-power-congruence.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  The smallest is $D_5$, of order $10$, with $p = 2$: its five reflections give $n_2 = 5 \equiv 1 \pmod 4$, and two of its Sylow $2$-subgroups, being of order $2$, meet with index $2$. That witness is degenerate: when $|S| = p$ no intersection can have index $p^2$, so the hypothesis of part 2 could not have held. No group of smaller order is a witness. Since $n_p = [G : N_G(S)] \le [G : S]$, every group satisfies $|G| \ge |S| \cdot n_p$. A witness has $n_p > 1$ and $n_p \equiv 1 \pmod{p^2}$, so $n_p \ge p^2 + 1$: for $p = 2$ that gives $|G| \ge 2 \cdot 5 = 10$, and for $p \ge 3$ it gives $|G| \ge 3 \cdot 10 = 30$.
+
+  A witness in which the Sylow subgroups are large enough for the hypothesis to have held: $D_{10}$, of order $20$, with $p = 2$. Its Sylow $2$-subgroups have order $4$ and $n_2 = 5 \equiv 1 \pmod 4$, yet any two of them meet in the centre, of index $2$ ([[grp.sylow.eg-order-twenty]]). No smaller group does this: it needs $|S| \ge p^2$ and $n_p \ge p^2 + 1$, so $|G| \ge 4 \cdot 5 = 20$ for $p = 2$ and $|G| \ge 9 \cdot 10 = 90$ for $p \ge 3$.
+
+  *For every exponent $j \ge 2$.* The converse of part 2 with $p^j$ in place of $p^2$ fails too: if $n_p \equiv 1 \pmod{p^j}$ and $n_p > 1$, two Sylow $p$-subgroups may still meet with index $p$. Let $q = 2^j + 1$ and $k = 2^{j-1} q$, and let $G = D_k$, of order $2k = 2^j q$ with $q$ odd, with rotation $r$ of order $k$ and a reflection $s$. The rotation $c = r^q$ has order $2^{j-1}$. For each $i$ let $P_i = \langle c, sr^i \rangle$. The reflection $sr^i$ has order $2$ and conjugates $c$ to $c^{-1}$, so $\langle c \rangle$ is normal in $P_i$ and $P_i = \langle c \rangle \cup sr^i \langle c \rangle$, of order $2^j$. Its rotations are the elements of $\langle c \rangle$, and its reflections are the elements $sr^i c^a = sr^{i + aq}$, that is, the reflections $sr^t$ with $t \equiv i \pmod q$. So $P_0, \dots, P_{q-1}$ are $q$ different subgroups of order $2^j$, the full power of $2$ in $|G|$, and each is a Sylow $2$-subgroup by (F3). By [[grp.sylow.counting]], $n_2$ divides $q$; as $q$ of them have been found, $n_2 = q = 2^j + 1 \equiv 1 \pmod{2^j}$. Two different ones share no reflection and both contain $\langle c \rangle$, so they meet in $\langle c \rangle$, of index $2$. For $j = 2$ this is $D_{10}$ again; for $j = 3$ it is $D_{36}$, of order $72$, with $n_2 = 9$.
+
+  *Where the argument fails.* The sum $n_p = \sum_R [S : S \cap R]$ can be $1$ modulo $p^2$ without each term after the first being a multiple of $p^2$: in $D_{10}$ it is $1 + 2 + 2$. Exercise 17 gives $1 + 2 + 2 + 4$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 526
+  last: 538
+refutes: grp.sylow.false-converse-of-higher-power-congruence
+references:
+- grp.sylow.counting
+- grp.sylow.eg-order-twenty

@@ -1,0 +1,36 @@
+id: x.tech.check-on-generators.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Steps 5 and 6 are sound: the normaliser is a subgroup, so it is enough to put the generators in it. What has to be checked is how they were put there. Step 3 passes from "contained in and in bijection with" to "equal", which is a fact about finite sets, and nothing in the statement makes $H$ finite. So test the statement on an infinite group.
+
+  **Answer.** Step 3. An infinite set can be in bijection with a proper subset of itself, as $\mathbb{Z}$ is with $3\mathbb{Z}$ by $t \mapsto 3t$.
+
+  The statement is false. In $GL_2(\mathbb{Q})$, write $E_{12}(t)$ for the upper unitriangular matrix with corner entry $t$, now for rational $t$, and let
+
+  $$X = E_{12}(1), \qquad Y = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}, \qquad G = \langle X, Y \rangle, \qquad S = \lbrace X, Y \rbrace, \qquad H = \langle X \rangle.$$
+
+  Since $E_{12}(u) E_{12}(t) = E_{12}(u + t)$, $H$ is the set of $E_{12}(t)$ with $t \in \mathbb{Z}$. Then $X H X^{-1} = H$ because $X \in H$, and $Y E_{12}(t) Y^{-1} = E_{12}(3t)$, so $Y H Y^{-1}$ is the set of $E_{12}(3t)$ with $t \in \mathbb{Z}$: contained in $H$, in bijection with $H$, and not equal to it. But $Y^{-1} X Y = E_{12}(\tfrac13)$, which is not in $H$, so $H$ is not normal in $G$.
+
+  Steps 1, 2, 5 and 6 are correct, and step 4 follows from step 3. Step 3 is correct when $H$ is finite, and the argument then proves the statement for every finite $H$.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 409
+  last: 439
+solves: x.tech.check-on-generators.07
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies
+    for finite sets.'
+references:
+- grp.cosets.false-conjugate-into-is-equal
+- grp.cosets.normality-on-generators
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies for finite
+    sets.'
+  related_uses:
+  - '[[grp.cosets.false-conjugate-into-is-equal]] is the same phenomenon for one element; [[grp.cosets.normality-on-generators]]
+    states the correct test, with $t^{-1} s t$ as well as $t s t^{-1}$.'

@@ -1,0 +1,16 @@
+id: grp.extensions.false-five-lemma-kernel-into-kernel.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $V_4 = \lbrace e, n, t, tn \rbrace$, with $\iota$ sending the generator of $C_2$ to $n$ and $\pi \colon V_4 \to C_2$ the surjection with kernel $\lbrace e, n \rbrace$. Let $\theta \colon V_4 \to V_4$ send $e, n \mapsto e$ and $t, tn \mapsto t$: the projection of $\langle n \rangle \times \langle t \rangle$ onto its second factor, a homomorphism. Then $\theta(\iota(C_2)) = \lbrace e \rbrace \subseteq \iota(C_2)$ and $\pi \theta = \pi$, and $\theta$ is not injective.
+
+  *Where the argument fails.* In Proof A, $\theta(\iota(n)) = e$ no longer says $\iota'(n) = e$, so $n = e$ cannot be concluded. The true statement keeps an isomorphism on the kernel: if $\theta \circ \iota = \iota' \circ \alpha$ and $\pi' \circ \theta = \beta \circ \pi$ with $\alpha$ and $\beta$ automorphisms, then $\theta \circ (\iota \circ \alpha^{-1}) = \iota'$ and $\pi' \circ \theta = \beta \circ \pi$, so $\theta$ is a morphism from the twist $E^{(\alpha, \beta)} = (G, \iota \circ \alpha^{-1}, \beta \circ \pi)$, an extension by part 1 of [[grp.extensions.twisted-classes]], to $E' = (G', \iota', \pi')$, and hence an isomorphism by [[grp.extensions.equivalence-is-isomorphism]].
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 377
+  last: 385
+refutes: grp.extensions.false-five-lemma-kernel-into-kernel
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.twisted-classes

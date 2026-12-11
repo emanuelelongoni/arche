@@ -1,0 +1,173 @@
+id: grp.classification.order-12.proof-normal-sylow-3
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on the groups of order 12: the Sylow 2-subgroup acts on the subgroup of order 3 by a sign.**
+
+  *Idea.* Set $A_4$ aside. In every other group of order $12$ there is a normal subgroup $\langle a \rangle$ of order $3$, and each element of a Sylow $2$-subgroup $P$ either fixes $a$ or inverts it. The shape of $P$ and the set of its elements that fix $a$ determine the group.
+
+  Let $G$ be a group of order $12$. By [[grp.classification.order-12-normal-sylow]], either $n_3 = 4$ and $G \cong A_4$, which is the first row of the table, or $n_3 = 1$. Suppose $n_3 = 1$, and let $\langle a \rangle$ be the normal subgroup of order $3$. Let $P$ be a Sylow $2$-subgroup, of order $4$.
+
+  *The two parts.* $\langle a \rangle \cap P$ is a subgroup of both, so its order divides $3$ and $4$ and is $1$. By [[grp.cosets.product-formula]] the set $\langle a \rangle P$ has $12$ elements, so $G = \langle a \rangle P$.
+
+  *The sign.* For $g \in G$ the element $g a g^{-1}$ lies in $\langle a \rangle$, because $\langle a \rangle$ is normal, and has order $3$. So it is $a$ or $a^{-1}$: write $g a g^{-1} = a^{\varepsilon(g)}$ with $\varepsilon(g) \in \lbrace 1, -1 \rbrace$. For $g, h \in G$,
+
+  $$(gh) a (gh)^{-1} = g\, a^{\varepsilon(h)}\, g^{-1} = (g a g^{-1})^{\varepsilon(h)} = a^{\varepsilon(g)\varepsilon(h)} ,$$
+
+  so $\varepsilon$ is a homomorphism from $G$ to the group $\lbrace 1, -1 \rbrace$ under multiplication. An element $g$ fixes $a$ when $\varepsilon(g) = 1$ and inverts $a$ when $\varepsilon(g) = -1$.
+
+  By [[grp.classification.order-up-to-7]], $P$ is isomorphic to $C_4$ or to $V_4$, and is abelian in either case.
+
+  *Case 1: every element of $P$ fixes $a$.* Then $a$ commutes with every element of $P$, and $P$ is abelian, so any two elements $a^i g$ and $a^j h$ of $G = \langle a \rangle P$ commute: $G$ is abelian. In an abelian group every subgroup is normal, so $\langle a \rangle$ and $P$ are normal subgroups with trivial intersection and product $G$, and $G \cong \langle a \rangle \times P$ ([[grp.products.internal-direct-product]]). If $P \cong C_4$ this is $C_3 \times C_4 \cong C_{12}$, and if $P \cong V_4$ it is $C_3 \times C_2 \times C_2 \cong C_6 \times C_2$ ([[grp.products.crt]], twice). These are rows 2 and 4 of the table.
+
+  *Case 2: $P = \langle b \rangle$ is cyclic and some element of $P$ inverts $a$.* If $b$ fixed $a$, every power of $b$ would. So $b$ inverts $a$: $b a b^{-1} = a^2$. Apply [[grp.classification.split-data-determine-group]] with $N = \langle a \rangle$, $H = \langle b \rangle$ and, in $\mathrm{Dic}_3$, $N' = \langle x \rangle$, $H' = \langle y \rangle$. In $\mathrm{Dic}_3$ the subgroup $\langle x \rangle$ is carried to itself by $x$ and by $y$, which generate, so it is normal; it meets $\langle y \rangle$ only in $e$, by the orders $3$ and $4$; and the product has $12$ elements, so it is $\mathrm{Dic}_3$. Let $\varphi(a^i) = x^i$ and $\psi(b^j) = y^j$, isomorphisms between cyclic groups of equal orders. Condition $(\dagger)$ on the generators is
+
+  $$\varphi(b a b^{-1}) = \varphi(a^2) = x^2 = y x y^{-1} = \psi(b)\varphi(a)\psi(b)^{-1} .$$
+
+  So $G \cong \mathrm{Dic}_3$. Here $G$ is not abelian, since $ba \ne ab$. This is row 3.
+
+  *Case 3: $P \cong V_4$ and some element of $P$ inverts $a$.* The restriction of $\varepsilon$ to $P$ is a homomorphism onto $\lbrace 1, -1 \rbrace$, so its kernel $K$ has index $2$ in $P$ ([[grp.homs.first-isomorphism]]): $K = \lbrace e, z \rbrace$ with $z$ of order $2$. Choose $w \in P$ outside $K$. Then
+
+  $$P = \lbrace e, z, w, zw \rbrace, \qquad z a = a z, \qquad w a w^{-1} = a^{-1},$$
+
+  and $z$ and $w$ commute and have order $2$. Put $\alpha = azw$ and $\beta = w$. Using $wa = a^{-1}w$, then that $z$ commutes with $a^{-1}$ and with $w$,
+
+  $$\alpha^2 = a z\,(w a)\, z w = a z a^{-1} w z w = a a^{-1} \cdot z w z w = z^2 w^2 = e ,$$
+
+  and $\alpha \ne e$, since $\alpha = e$ would put $a = (zw)^{-1}$ in $P$. So $\alpha$ has order $2$, and so has $\beta$. Their product is $\alpha\beta = a z w^2 = az$, and $az$ has order $6$, because $a$ and $z$ commute and have the coprime orders $3$ and $2$ ([[grp.foundations.commuting-coprime-orders]]). Since $G$ has order $12 = 2 \cdot 6$, part 2 of [[grp.classification.dihedral-from-inverting-involution]] gives $G \cong D_6$. Here $G$ is not abelian, since $wa \ne aw$. This is row 5.
+
+  Written with two generators $x$ and $y$ of $P$, Case 3 hides three sub-cases: $x$ fixes $a$ and $y$ inverts it; $x$ inverts $a$ and $y$ fixes it; both invert $a$ (and then $xy$ fixes it). Choosing $z$ as the element of order $2$ that fixes $a$ treats the three at once; the second becomes the first when the names $x$ and $y$ are exchanged, and the third becomes the first when $x$ is replaced by $xy$. Exercise 6 is set in the first sub-case and Exercise 5 in the third.
+
+  *At least one.* The cases are exhaustive: $n_3$ is $4$ or $1$; if it is $1$ then $P$ is cyclic or not, and either every element of $P$ fixes $a$ or some element inverts it. So $G$ is isomorphic to one of the five groups, and in each case $G$ has the properties in the row of the table that names its group. The rows exclude one another, so $G$ falls under exactly one row.
+
+  *At most one.* The three entries of a row (the number of subgroups of order $3$, whether a Sylow $2$-subgroup is cyclic, whether the group is abelian) are the same for isomorphic groups, since an isomorphism carries subgroups of order $3$ to subgroups of order $3$ and Sylow $2$-subgroups to Sylow $2$-subgroups. So two of the named groups that fall under different rows are not isomorphic. The five named groups fall under five different rows:
+
+  - $A_4$ has four subgroups of order $3$ (the opening pair).
+  - $C_{12}$ is abelian and its subgroup of order $4$ is cyclic.
+  - $C_6 \times C_2$ is abelian and has no element of order $4$, since the sixth power of each of its elements is the identity.
+  - $D_6$ is not abelian, has one subgroup of order $3$ and has the non-cyclic subgroup $\lbrace e, r^3, s, r^3 s \rbrace$ of order $4$ (the opening pair).
+  - $\mathrm{Dic}_3$ is not abelian, its subgroup $\langle x \rangle$ of order $3$ is normal and so is the only one, and its subgroup $\langle y \rangle$ of order $4$ is cyclic.
+
+  So no two of the five are isomorphic, and $G$ is isomorphic to exactly one of them. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 360
+  last: 411
+cited_uses:
+- atom: grp.classification.dihedral-from-inverting-involution
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.classification.order-12-normal-sylow
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.classification.order-up-to-7
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.classification.split-data-determine-group
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.products.crt
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+legacy_target: grp.classification.order-12
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-12-normal-sylow
+- grp.classification.order-up-to-7
+- grp.classification.split-data-determine-group
+- grp.cosets.product-formula
+- grp.foundations.commuting-coprime-orders
+- grp.homs.first-isomorphism
+- grp.products.crt
+- grp.products.internal-direct-product
+- grp.sylow.conjugacy
+- grp.sylow.normal-iff-unique
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.classify-actions-up-to-equivalence
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-product-from-inside
+annotations:
+  uses_note:
+  - '[[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]],
+    [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
+    [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
+  packaging:
+  - Direct, by cases.

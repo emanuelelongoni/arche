@@ -1,0 +1,21 @@
+id: x.tech.build-a-semidirect-product.05
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 5.** The following argument claims to construct a non-abelian group of order $15$. Exactly one step is wrong. Which one, and why?
+
+  1. The automorphisms of $\mathbb{Z}/5$ are $\mu_1, \mu_2, \mu_3, \mu_4$.
+  2. $\mu_2$ is not the identity, since $\mu_2(1) = 2$.
+  3. Write $C_3 = \lbrace e, b, b^2 \rbrace$ and define $f \colon C_3 \to \operatorname{Aut}(\mathbb{Z}/5)$ by $f(e) = \mu_1$, $f(b) = \mu_2$ and $f(b^2) = \mu_2^2 = \mu_4$.
+  4. $f$ is a homomorphism, because it sends $e$ to the identity, $b$ to $\mu_2$ and $b^2$ to the square of $\mu_2$.
+  5. So $\mathbb{Z}/5 \rtimes_f C_3$ has $15$ elements, and it is not abelian because $f$ is not trivial.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 359
+  last: 386
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

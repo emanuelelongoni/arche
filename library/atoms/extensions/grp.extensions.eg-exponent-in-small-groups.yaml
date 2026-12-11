@@ -1,0 +1,21 @@
+id: grp.extensions.eg-exponent-in-small-groups
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (the index of the centre against the derived subgroup in small groups).** For a finite group all three quantities can be computed by listing elements. In each row, the exponent of $G'$ divides $n$, as the exponent theorem says, and the number of commutators is at most $(n - 1)^2 + 1$.
+
+  | $G$ | $n = [G : Z(G)]$ | commutators | $G'$ | exponent of $G'$ |
+  |---|---|---|---|---|
+  | $S_3$ | $6$ | $3$ | $A_3$, order $3$ | $3$ |
+  | $D_4$ | $4$ | $2$ | $\lbrace e, r^2 \rbrace$, order $2$ | $2$ |
+  | $Q_8$ | $4$ | $2$ | $\lbrace \pm 1 \rbrace$, order $2$ | $2$ |
+  | $A_4$ | $12$ | $4$ | $V_4$, order $4$ | $2$ |
+  | $SL_2(\mathbb{F}_3)$ | $12$ | $8$ | $Q_8$, order $8$ | $4$ |
+
+  In $D_4$, $r = (1\,2\,3\,4)$ is the quarter turn. The last row shows that $|G'|$ need not divide $n$ (Exercise 5). For finite groups Schur's theorem says nothing, since $G'$ is finite anyway; its content is for infinite groups, where it is the statement that the finitely many commutators generate a finite group.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 275
+  last: 287
+references: []

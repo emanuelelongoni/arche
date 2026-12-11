@@ -1,0 +1,38 @@
+id: grp.foundations.shifted-power-law.proof-conjugate-by-a
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the shifted law: $ab$ is a conjugate of $ba$.**
+
+  *Idea.* Conjugating $ba$ by $a$ gives $ab$. Conjugation carries powers to powers, so the $(n-1)$-th powers of $ba$ and $ab$ are conjugate by $a$ too.
+
+  First, $a (ba) a^{-1} = (ab)(a a^{-1}) = ab$. By statement 1 of [[grp.foundations.order-of-conjugate]], with $x = a$ and $g = ba$, for every integer $n$
+
+  $$a (ba)^{n-1} a^{-1} = (ab)^{n-1} .$$
+
+  Multiply both sides on the right by $ab$. The left side becomes $a (ba)^{n-1} a^{-1} a b = a (ba)^{n-1} b$, and the right side becomes $(ab)^{n-1} (ab) = (ab)^n$ by the laws of exponents. The consequence follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 258
+  last: 273
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.order-of-conjugate
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+legacy_target: grp.foundations.shifted-power-law
+references:
+- grp.foundations.cancellation
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-conjugate
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
+  packaging:
+  - Direct, with no case split.

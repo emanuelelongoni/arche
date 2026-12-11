@@ -1,0 +1,29 @@
+id: grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs of the diamond lemma.** Proof A finds $G = MN$ first, by maximality,
+  and then uses the second isomorphism theorem for each side of the diamond. Proof B starts from the map
+  into the product of the two simple quotients; its key step is that $MN/N$, the image of $M$ in the simple
+  group $Q$, is $1$ or $Q$, and it reads statements 1 to 3 off the product only after showing that the
+  map is onto. Both arguments extend to $k$ maximal normal subgroups $M_1, \dots, M_k$, one quotient at
+  a time. Suppose the map $\varphi_J$ from $G$ to the product of the $G/M_j$ with $j$ in a set $J$ is
+  onto, put $D_J = \bigcap_{j \in J} M_j$, and take $i \notin J$. In Proof A''s form: $D_J M_i$ is a normal
+  subgroup containing $M_i$, so it is $M_i$ or $G$, and if it is $G$ coordinates are lifted as in step
+  4 of Proof A. In Proof B''s form: the image $D_J M_i / M_i$ of $D_J$ in the simple group $G/M_i$ is
+  $1$ or $G/M_i$, and if it is $G/M_i$ the image of $G$ in the larger product contains $1 \times G/M_i$,
+  and so is everything. In either form, what does not extend is the exclusion of the first case. For $k
+  = 2$, $D_J = M_1 \le M_2$ would force $M_1 = M_2$; for $k \ge 3$, $D_J \le M_i$ can happen (the three
+  subgroups of order $2$ of $V_4$), so $G/(M_1 \cap \cdots \cap M_k)$ is a direct product of only some
+  of the $G/M_i$, and the proof of that (Exercise 16) must choose the set $J$. Proof A is the one that
+  generalises to modular lattices, where there is no product of quotients but there is a join $M \vee
+  N$ and the second isomorphism theorem becomes the statement that the intervals $[M, M \vee N]$ and $[M
+  \wedge N, N]$ are isomorphic.'
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 252
+  last: 267
+source_proof_group:
+- grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger
+- grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
+references: []

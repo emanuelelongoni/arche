@@ -1,0 +1,53 @@
+id: x.grp.foundations.generated-subgroup.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) *First:* $ab = (1\,2\,3)$ has order $3$, and $G = S_3$ has $6$ elements (the pair). *Second:* $a$ and $b$ are disjoint, so they commute, $ab = (1\,2)(3\,4)$ has order $2$, and $G = \lbrace e, a, b, ab \rbrace$ has $4$ elements ([[grp.foundations.generated-by-commuting]]). *Third:* $c = ab = (1\,4\,3\,2)$, of order $4$; the elements $c^k$ and $c^k a$ for $k = 0, 1, 2, 3$ are
+
+  $$e,\ (1\,4\,3\,2),\ (1\,3)(2\,4),\ (1\,2\,3\,4),\qquad (1\,2)(3\,4),\ (2\,4),\ (1\,4)(2\,3),\ (1\,3) ,$$
+
+  eight different permutations, all in $G$, and part (c) shows there are no others. So $|G| = 8$.
+
+  (b) The table $|ab| = 3, 2, 4$ against $|G| = 6, 4, 8$ suggests $|G| = 2\,|ab|$. In Witness 2, $ab$ has infinite order and $G$ is infinite, which fits.
+
+  (c) **Claim.** If $|ab|$ is finite then $|G| = 2|ab|$; if $ab$ has infinite order then $G$ is infinite.
+
+  Let $c = ab$. Since $a^{-1} = a$ and $b^{-1} = b$, $c^{-1} = b^{-1} a^{-1} = ba$ ([[grp.foundations.inverse-of-product]]). Then $a c a^{-1} = a(ab)a = ba = c^{-1}$, so $ac = c^{-1} a$, and by induction $a c^k = c^{-k} a$ for every integer $k$ (for negative $k$ apply the same to $c^{-1}$, using $a c^{-1} a^{-1} = (a c a^{-1})^{-1} = c$).
+
+  *$G$ is the set $P = \lbrace c^k, c^k a : k \in \mathbb{Z} \rbrace$.* $P$ contains $a = c^0 a$ and $b = a c = c^{-1} a$. It is closed under products: $c^i c^j = c^{i+j}$, $c^i \cdot c^j a = c^{i+j} a$, $c^i a \cdot c^j = c^{i-j} a$ and $c^i a \cdot c^j a = c^{i-j} a a = c^{i-j}$. It is closed under inverses: $(c^k)^{-1} = c^{-k}$ and $(c^k a)^{-1} = a c^{-k} = c^{k} a$. So $P$ is a subgroup containing $a$ and $b$, and $G \le P$ by part 1 of [[grp.foundations.check-on-generators]]; and $P \subseteq G$, since $c, a \in G$.
+
+  *The two halves of $P$ do not meet.* Suppose $c^i a = c^j$ for some $i, j$. Then $a = c^{j - i}$ commutes with $c$, so $c = a c a^{-1} = c^{-1}$ and $c^2 = e$. Then the powers of $c$ are $e$ and $c$, so $a = e$, impossible since $a$ has order $2$, or $a = c = ab$, which gives $b = e$, also impossible. So no $c^k a$ is a power of $c$.
+
+  *Counting.* The map $c^k \mapsto c^k a$ is a bijection from $\langle c \rangle$ to $\lbrace c^k a \rbrace$, with inverse "multiply on the right by $a$". So $G$ is the disjoint union of two sets of the same size as $\langle c \rangle$. If $c$ has order $n$, $\langle c \rangle$ has $n$ elements ([[grp.foundations.distinct-powers]]) and $|G| = 2n$; if $c$ has infinite order, $\langle c \rangle$ is infinite and so is $G$.
+
+  *What else a reader might find.* The proof shows that $G$ is determined by $n = |ab|$: it is the group of symmetries of a regular $n$-gon for $n \ge 3$ ([[grp.zoo.dn]]), $V_4$ for $n = 2$, the group of order $2$ for $n = 1$ (then $a = b$), and the infinite dihedral group when $ab$ has infinite order ([[grp.zoo.infinite-dihedral]]). Every pair of involutions in any group behaves in one of these ways.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 869
+  last: 904
+solves: x.grp.foundations.generated-subgroup.17
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where
+    every element is pushed into the shape $c^k$ or $c^k a$.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where
+    every element is pushed into the shape $c^k$ or $c^k a$.'
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.distinct-powers
+- grp.foundations.generated-by-commuting
+- grp.foundations.inverse-of-product
+- grp.free.dihedral-presentation
+- grp.permutations.false-two-involutions-generate-sn
+- grp.zoo.dn
+- grp.zoo.infinite-dihedral
+- tech.rewrite-to-a-normal-form
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where every
+    element is pushed into the shape $c^k$ or $c^k a$.'
+  related_uses:
+  - '[[grp.zoo.dn]]; [[grp.free.dihedral-presentation]]; [[grp.permutations.false-two-involutions-generate-sn]].'

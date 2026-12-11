@@ -1,0 +1,28 @@
+id: x.grp.products.direct-product.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 5 is wrong. That $a$ lies in $A = p_1(N)$ means that $(a, y) \in N$ for some $y \in H$, not that $(a, e) \in N$.
+
+  *Witness.* In $C_2 \times C_2 = \lbrace (e, e), (a, e), (e, b), (a, b) \rbrace$ the diagonal $N = \lbrace (e, e), (a, b) \rbrace$ is a subgroup, and it is normal because the group is abelian ([[grp.cosets.abelian-all-normal]]). Here $A$ and $B$ are both of order $2$, so $A \times B$ is the whole group, of order $4$, while $N$ has order $2$. The pair $(a, e)$ is not in $N$, which is where step 5 fails. And no choice of $A$ and $B$ rescues the claim: if $N$ were $A \times B$ for any subgroups $A$ and $B$, then $A = p_1(N)$ and $B = p_2(N)$, because $A$ and $B$ are not empty, so $N$ would be the whole group.
+
+  Steps 2, 3 and 4 are correct: the projections of a normal subgroup are normal, and $N \subseteq p_1(N) \times p_2(N)$ always.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 856
+  last: 880
+solves: x.grp.products.direct-product.13
+techniques: []
+references:
+- grp.cosets.abelian-all-normal
+- grp.products.false-normal-subgroups-are-products
+- grp.products.goursat
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by asking what membership in a projection says, and the
+    witness is the smallest product of two non-trivial groups.
+  related_uses:
+  - The correct description of the normal subgroups, and of all subgroups, of a product is [[grp.products.goursat]];
+    the claim is the false statement [[grp.products.false-normal-subgroups-are-products]], which also
+    has a non-abelian witness in $S_3 \times S_3$.

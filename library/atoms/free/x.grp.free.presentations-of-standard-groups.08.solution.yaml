@@ -1,0 +1,46 @@
+id: x.grp.free.presentations-of-standard-groups.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (b) The centre is $\langle c \rangle$. (d) The order of $ab$ is $m$ if $m$ is odd and $2m$ if $m$ is even, and that number is also $N$.
+
+  Use the product formula of [[grp.free.heisenberg-presentation]], $(a^i b^j c^k)(a^{i'} b^{j'} c^{k'}) = a^{i+i'} b^{j+j'} c^{k+k'-ji'}$ (the exponents renamed, since $m$ is the modulus here), and the uniqueness of the form $a^i b^j c^k$.
+
+  (a) $(a^i b^j)(a^{-i} b^{-j}) = a^{0} b^{0} c^{-j \cdot (-i)} = c^{ij}$.
+
+  (b) An element is central if and only if it commutes with $a$ and with $b$, since the elements commuting with a given one form a subgroup and $a, b, c$ generate ($c$ is central by the relators). Now $(a^i b^j c^k)\,a = a^{i+1} b^j c^{k-j}$ and $a\,(a^i b^j c^k) = a^{i+1} b^j c^k$; these are equal exactly when $j = 0$. And $(a^i b^j c^k)\, b = a^i b^{j+1} c^k$ while $b\,(a^i b^j c^k) = a^i b^{j+1} c^{k-i}$; equal exactly when $i = 0$. So the centre is $\lbrace c^k : k \in \mathbb{Z} \rbrace = \langle c \rangle$.
+
+  (c) Let $G'$ be the group with the three relators of $G$ and $a^m$, $b^m$. It is an image of $G$, so the identity of (a) holds in it: $c^m = a^m\, b\, a^{-m}\, b^{-1}$. As $a^m = e$ in $G'$, the right side is $b\,b^{-1} = e$. So $c^m = e$ in $G'$, and $G' = G_m$.
+
+  (d) By induction on $t \ge 0$, as in [[grp.free.eg-heisenberg-modulo-2-and-3]], $(a^i b^j c^k)^t = a^{ti} b^{tj} c^{tk - ij\binom{t}{2}}$; this holds in $G$ and so in its image $G_m$. In $G_m$ the element $a^x b^y c^z$ is $e$ exactly when $m$ divides $x$, $y$ and $z$ (uniqueness of the form with exponents taken modulo $m$). So $(ab)^t = a^t b^t c^{-\binom{t}{2}}$ is $e$ exactly when $m \mid t$ and $m \mid \binom{t}{2}$. For $t = m$: $\binom{m}{2} = m \cdot \frac{m-1}{2}$ is a multiple of $m$ when $m$ is odd, and for even $m$ it is $\frac{m}{2}(m - 1)$ with $m - 1$ odd, not a multiple of $m$. For $t = 2m$: $\binom{2m}{2} = m(2m - 1)$, a multiple of $m$. The order of $ab$ is a multiple of $m$ and divides $2m$, so it is $m$ for odd $m$ and $2m$ for even $m$.
+
+  For any element, $(a^i b^j c^k)^t$ with $t = m$ ($m$ odd) or $t = 2m$ ($m$ even) has all three exponents divisible by $m$, by the same two computations. So $N$ divides that $t$, and $N$ is a multiple of the order of $ab$, which is $t$. Hence $N = m$ for odd $m$ and $N = 2m$ for even $m$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 994
+  last: 1024
+solves: x.grp.free.presentations-of-standard-groups.08
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.compute-with-central-commutators]], [[tech.rewrite-to-a-normal-form]], [[tech.check-on-generators]].'
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]], [[tech.rewrite-to-a-normal-form]], [[tech.check-on-generators]].'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.compute-with-central-commutators]], [[tech.rewrite-to-a-normal-form]], [[tech.check-on-generators]].'
+references:
+- grp.free.eg-heisenberg-modulo-2-and-3
+- grp.free.heisenberg-presentation
+- grp.solvable.power-of-product-with-central-commutator
+- grp.zoo.heisenberg-p-exponent
+- tech.check-on-generators
+- tech.compute-with-central-commutators
+- tech.rewrite-to-a-normal-form
+- x.grp.free.presentations-of-standard-groups.13
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]], [[tech.rewrite-to-a-normal-form]], [[tech.check-on-generators]].'
+  related_uses:
+  - The power formula in matrix form is [[grp.zoo.heisenberg-p-exponent]], and for any two elements with
+    central commutator it is [[grp.solvable.power-of-product-with-central-commutator]]. That a relator
+    on a commutator follows from relators on the generators is the pattern of [[x.grp.free.presentations-of-standard-groups.13]].

@@ -1,0 +1,15 @@
+id: grp.foundations.unique-involution-central
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (a unique involution is central).** Let $G$ be a group, finite or infinite, that has exactly one involution $t$ (an element of order $2$). Then $xt = tx$ for every $x \in G$.
+
+  The proof uses only that $t$ is the one element of its order. Stated that way the theorem gains nothing: an element $c$ of order $d \ge 3$, or of infinite order, is never the only one of its order, since $c^{-1} \ne c$ (otherwise $c^2 = e$, and $|c|$ would be $1$ or $2$) and $|c^{-1}| = |c|$ by [[grp.foundations.order-of-power]] with $k = -1$ (for finite order $n$, $|c^{-1}| = n/\gcd(n, -1) = n$; for infinite order, its part 2). So orders $1$ and $2$ are the only cases, and order $1$ is the identity. The next case, an element alone with its inverse in its order, does not force commuting ([[grp.foundations.false-element-with-only-its-inverse-is-central]]).
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 173
+  last: 177
+references:
+- grp.foundations.false-element-with-only-its-inverse-is-central
+- grp.foundations.order-of-power

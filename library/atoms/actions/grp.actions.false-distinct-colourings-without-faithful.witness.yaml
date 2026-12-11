@@ -1,0 +1,15 @@
+id: grp.actions.false-distinct-colourings-without-faithful.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The group $D_4$ of the eight symmetries of a square acting on its two diagonals. The $2! = 2$ colourings of the diagonals with two different colours form one orbit (a quarter turn exchanges the diagonals), while $n!/|G| = 2/8$ is not even a whole number.
+
+  *Where the argument fails.* At the last step of Proof A: from $g^{-1} \cdot x = x$ for every $x$ it concludes $g = e$, which needs the kernel to be trivial. Here the kernel has $4$ elements (the identity, the half turn, and the two reflections in the diagonals), and they fix every colouring. The correct count is $n! \cdot |K| / |G|$, with $K$ the kernel, since the quotient $G/K$ acts faithfully ([[grp.actions.quotient-acts-faithfully]]): here $2 \cdot 4/8 = 1$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 424
+  last: 432
+refutes: grp.actions.false-distinct-colourings-without-faithful
+references:
+- grp.actions.quotient-acts-faithfully

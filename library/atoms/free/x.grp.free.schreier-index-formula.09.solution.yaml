@@ -1,0 +1,55 @@
+id: x.grp.free.schreier-index-formula.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) The core of $\langle a, bab^{-1} \rangle$: fold the loop $u_0 \xrightarrow{a} u_0$ and the closed walk $u_0 \xrightarrow{b} q$, $q \xrightarrow{a} r$, $u_0 \xrightarrow{b} r$; the two $b$-edges from $u_0$ fold, and the result has two vertices $u_0, u_1$ and the edges $u_0 \xrightarrow{a} u_0$, $u_1 \xrightarrow{a} u_1$, $u_0 \xrightarrow{b} u_1$. The core of $\langle a^2, b \rangle$ has two vertices $w_0, w_1$ and the edges $w_0 \xrightarrow{a} w_1$, $w_1 \xrightarrow{a} w_0$, $w_0 \xrightarrow{b} w_0$.
+
+  The product has the four $a$-edges $(u_i, w_j) \xrightarrow{a} (u_i, w_{j+1})$ (indices of $w$ modulo $2$) and the one $b$-edge $(u_0, w_0) \xrightarrow{b} (u_1, w_0)$. All four vertices are reached from $(u_0, w_0)$. So $\Pi$ has $4$ vertices and $5$ edges, and by [[grp.free.intersection-of-fg-subgroups]] the intersection is free of rank $5 - 4 + 1 = 2$. Take the spanning tree
+
+  $$(u_0, w_0) \xrightarrow{a} (u_0, w_1), \qquad (u_0, w_0) \xrightarrow{b} (u_1, w_0), \qquad (u_1, w_0) \xrightarrow{a} (u_1, w_1),$$
+
+  with tree labels $\epsilon$, $a$, $b$, $ba$. The two other edges are $(u_0, w_1) \xrightarrow{a} (u_0, w_0)$, giving $a \cdot a$, and $(u_1, w_1) \xrightarrow{a} (u_1, w_0)$, giving $ba \cdot a \cdot b^{-1}$. So
+
+  $$\langle a,\ bab^{-1} \rangle \cap \langle a^2,\ b \rangle = \langle a^2,\ ba^2b^{-1} \rangle, \quad \text{free on } a^2,\ ba^2b^{-1} .$$
+
+  (b) The core of $\langle ab, ba \rangle$ is its wedge, which is folded: vertices $0, 1, 2$ and edges $0 \xrightarrow{a} 1$, $1 \xrightarrow{b} 0$, $0 \xrightarrow{b} 2$, $2 \xrightarrow{a} 0$. The core of $\langle a^2, b^2 \rangle$ is its wedge: vertices $0, 1', 2'$ and edges $0 \xrightarrow{a} 1'$, $1' \xrightarrow{a} 0$, $0 \xrightarrow{b} 2'$, $2' \xrightarrow{b} 0$. The edges of the product at the base pair $(0, 0)$ are
+
+  $$(0,0) \xrightarrow{a} (1,1'), \qquad (2,1') \xrightarrow{a} (0,0), \qquad (0,0) \xrightarrow{b} (2,2'), \qquad (1,2') \xrightarrow{b} (0,0) .$$
+
+  At $(1, 1')$ there is no other edge: an $a$-edge would need one starting at $1$ or a second one ending at $1$ in the first graph, and a $b$-edge would need one at $1'$ in the second. Likewise at $(2, 2')$ (no $a$-edge at $2'$, no $b$-edge starting at $2$ nor a second one ending there), at $(2, 1')$ (no $b$-edge at $1'$, no $a$-edge ending at $2$) and at $(1, 2')$ (no $a$-edge at $2'$, no $b$-edge ending at $1$). So $\Pi$ has $5$ vertices and $4$ edges: rank $4 - 5 + 1 = 0$. The intersection is trivial, and its free basis is empty.
+
+  Here $\Pi$ is not the core of the intersection: the core of the trivial subgroup is one vertex, and $\Pi$ is a tree with four hanging edges. The theorem does not need $\Pi$ to be a core.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1060
+  last: 1093
+solves: x.grp.free.schreier-index-formula.09
+techniques:
+- atom: tech.count-edges-and-vertices
+  citation: '[[tech.fold-a-labelled-graph]] for the cores; [[tech.count-edges-and-vertices]] for the ranks;
+    [[tech.map-into-a-product-by-components]] in spirit: a walk in the product is a pair of walks, as
+    a homomorphism to a product is a pair of homomorphisms with kernel the intersection of the kernels.'
+- atom: tech.fold-a-labelled-graph
+  citation: '[[tech.fold-a-labelled-graph]] for the cores; [[tech.count-edges-and-vertices]] for the ranks;
+    [[tech.map-into-a-product-by-components]] in spirit: a walk in the product is a pair of walks, as
+    a homomorphism to a product is a pair of homomorphisms with kernel the intersection of the kernels.'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.fold-a-labelled-graph]] for the cores; [[tech.count-edges-and-vertices]] for the ranks;
+    [[tech.map-into-a-product-by-components]] in spirit: a walk in the product is a pair of walks, as
+    a homomorphism to a product is a pair of homomorphisms with kernel the intersection of the kernels.'
+references:
+- grp.cosets.poincare
+- grp.free.eg-fibre-product
+- grp.free.intersection-of-fg-subgroups
+- tech.count-edges-and-vertices
+- tech.fold-a-labelled-graph
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.fold-a-labelled-graph]] for the cores; [[tech.count-edges-and-vertices]] for the ranks; [[tech.map-into-a-product-by-components]]
+    in spirit: a walk in the product is a pair of walks, as a homomorphism to a product is a pair of homomorphisms
+    with kernel the intersection of the kernels.'
+  related_uses:
+  - '[[grp.free.eg-fibre-product]]; [[grp.cosets.poincare]], the statement for subgroups of finite index
+    in any group, proved by the same pairing of cosets.'

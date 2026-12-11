@@ -1,0 +1,44 @@
+id: x.tech.distinguish-by-an-invariant.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The groups are given only by presentations that differ in one relator, so any count of elements would first require working out each group. The abelianisation can be read off the relators directly, so it is the invariant to try first.
+
+  **Answer.** False.
+
+  Write the relators additively, with generators $a$ and $x$ ([[grp.free.invariants-from-presentations]]).
+
+  *$G^{\mathrm{ab}}$:* $6a = 0$, $2x = 0$, and $x + a - x + a = 2a = 0$. The first follows from the third, so $G^{\mathrm{ab}} = \langle a, x \mid 2a,\ 2x \rangle_{\mathrm{ab}} \cong C_2 \times C_2$.
+
+  *$H^{\mathrm{ab}}$:* $6a = 0$, $2x - 3a = 0$, $2a = 0$. From $2a = 0$, $3a = a$, so the second relation reads $a = 2x$. Then $a$ is a multiple of $x$, and $4x = 2a = 0$, so $H^{\mathrm{ab}} = \langle x \mid 4x \rangle_{\mathrm{ab}} \cong C_4$; the relations $6a = 0$ and $2a = 0$ become $12x = 0$ and $4x = 0$, which add nothing.
+
+  $C_2 \times C_2$ has three involutions and $C_4$ has one, so $G^{\mathrm{ab}} \not\cong H^{\mathrm{ab}}$ and hence $G \not\cong H$. (In fact $G \cong D_6$ and $H \cong \mathrm{Dic}_3$, by [[grp.free.dihedral-presentation]] and [[grp.free.dicyclic-presentation]].)
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 382
+  last: 409
+solves: x.tech.distinguish-by-an-invariant.05
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.distinguish-by-an-invariant]], with the abelianisation as the invariant; [[tech.abelianise]]
+    to compute it.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], with the abelianisation as the invariant; [[tech.abelianise]]
+    to compute it.'
+references:
+- grp.classification.dic3-two-presentations
+- grp.free.dicyclic-presentation
+- grp.free.dihedral-presentation
+- grp.free.homs-out-of-a-presentation
+- grp.free.invariants-from-presentations
+- tech.abelianise
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.eg-two-presentations
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], with the abelianisation as the invariant; [[tech.abelianise]]
+    to compute it.'
+  related_uses:
+  - '[[tech.distinguish-by-an-invariant.eg-two-presentations]]; [[grp.classification.dic3-two-presentations]];
+    [[grp.free.homs-out-of-a-presentation]].'

@@ -1,0 +1,39 @@
+id: grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the corollary: $G$ has no room to act on $N$.**
+
+  *Idea.* Conjugation gives a homomorphism from $G$ to $\mathrm{Aut}(N)$ with kernel $C_G(N)$. The image has order a power of $p$ and divides $|\mathrm{Aut}(C_p)| = p - 1$, so it is trivial.
+
+  Since $N$ is normal, each $g \in G$ gives an automorphism $n \mapsto g n g^{-1}$ of $N$, and this defines a homomorphism $G \to \mathrm{Aut}(N)$ whose kernel is $C_G(N)$. By [[grp.homs.n-over-c]] (with $N_G(N) = G$, as $N$ is normal), $G / C_G(N)$ is isomorphic to a subgroup of $\mathrm{Aut}(N)$. A group of prime order $p$ is cyclic, and by [[grp.homs.aut-of-cyclic]] its automorphism group is isomorphic to the unit group of $\mathbb{Z}/p$, of order $p - 1$. So $|G / C_G(N)|$ divides $p - 1$ by Lagrange's theorem. It also divides $|G|$, a power of $p$. The only power of $p$ dividing $p - 1$ is $1$, since $p$ does not divide $p - 1$. So $C_G(N) = G$, which says that every element of $N$ commutes with every element of $G$: $N \le Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 231
+  last: 242
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
+    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
+    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
+    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
+    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+legacy_target: grp.pgroups.normal-of-order-p-central
+references:
+- grp.cosets.lagrange
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem,
+    and not [[grp.pgroups.centre-nontrivial]].'
+  packaging:
+  - Direct.

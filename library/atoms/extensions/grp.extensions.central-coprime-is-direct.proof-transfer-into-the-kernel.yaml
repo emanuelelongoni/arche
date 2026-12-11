@@ -1,0 +1,35 @@
+id: grp.extensions.central-coprime-is-direct.proof-transfer-into-the-kernel
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of the theorem on central extensions: the transfer is a retraction up to a power.** This proof uses the transfer of [[lesson.grp.extensions.transfer]], the next lesson, and is off the default route.
+
+  *Idea.* For a central subgroup of index $n$, the map $g \mapsto g^n$ is a homomorphism into it. On the subgroup itself it is $a \mapsto a^n$, which coprimality inverts; composing with the inverse gives a retraction onto the kernel.
+
+  Let $n = |Q| = [G : \iota(A)]$. Since $\iota(A) \le Z(G)$, [[grp.extensions.transfer-into-central-subgroup]] says that $V(g) = g^n$ defines a homomorphism $V : G \to \iota(A)$. On $\iota(A)$, $V(\iota(a)) = \iota(na)$, and $a \mapsto na$ is a bijection of $A$ because $\gcd(|A|, n) = 1$ (item 4 of [[grp.extensions.order-kills-cohomology]]); call its inverse $\nu$, a homomorphism. Then $r = \nu \circ \iota^{-1} \circ V : G \to A$ is a homomorphism with $r(\iota(a)) = \nu(na) = a$, a retraction in the sense of [[grp.extensions.retraction-gives-direct-product]]. By that theorem, (a) ⇒ (b), the extension is equivalent to the direct-product extension, and $\ker r = \lbrace g : g^n = e \rbrace$ is a normal complement of $\iota(A)$. Uniqueness of the complement is proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 398
+  last: 409
+cited_uses:
+- atom: grp.extensions.order-kills-cohomology
+  citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.retraction-gives-direct-product]].'
+- atom: grp.extensions.retraction-gives-direct-product
+  citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.retraction-gives-direct-product]].'
+- atom: grp.extensions.transfer-into-central-subgroup
+  citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.retraction-gives-direct-product]].'
+legacy_target: grp.extensions.central-coprime-is-direct
+references:
+- grp.extensions.order-kills-cohomology
+- grp.extensions.retraction-gives-direct-product
+- grp.extensions.transfer-into-central-subgroup
+- lesson.grp.extensions.transfer
+annotations:
+  uses_note:
+  - '[[grp.extensions.transfer-into-central-subgroup]], [[grp.extensions.order-kills-cohomology]], [[grp.extensions.retraction-gives-direct-product]].'
+  packaging:
+  - 'Direct: an explicit retraction.'

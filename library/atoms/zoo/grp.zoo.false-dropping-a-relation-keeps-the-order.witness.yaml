@@ -1,0 +1,16 @@
+id: grp.zoo.false-dropping-a-relation-keeps-the-order.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  For every $n \ge 1$, the semidirect product $K = C_{2n} \rtimes C_4$ of [[grp.zoo.dicn-existence]] satisfies all three conditions and has order $8n$. In it $a^n \ne b^2$. The smallest case is $n = 1$: $K = C_2 \times C_4$, with $a$ of order $2$, $b$ of order $4$ and $bab^{-1} = a = a^{-1}$, has order $8$, not $4$.
+
+  *Where the argument fails.* The derivation of $a^n = b^2$ in [[grp.zoo.dicn-uniqueness]] starts from $|G| = 4n$, which makes $\langle a \rangle$ of index $2$. Without the order, $\langle a \rangle \cap \langle b \rangle$ may be $\lbrace e \rbrace$ instead of $\lbrace e, b^2 \rbrace$. The definition needs either the order $4n$ or the relation $a^n = b^2$; the relation is what halves the order from $8n$ to $4n$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 460
+  last: 468
+refutes: grp.zoo.false-dropping-a-relation-keeps-the-order
+references:
+- grp.zoo.dicn-existence
+- grp.zoo.dicn-uniqueness

@@ -1,0 +1,15 @@
+id: grp.free.false-any-map-on-generators-extends.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\langle a \mid a^2 \rangle \cong C_2$ and $H = \mathbb{Z}$, with $a \mapsto 1$. The relator $a^2$ has value $1 + 1 = 2 \ne 0$. So there is no such homomorphism; indeed $\mathbb{Z}$ has no element of order $2$, so the only homomorphism $C_2 \to \mathbb{Z}$ is trivial.
+
+  *Where the argument fails.* In Proof A of [[grp.free.von-dyck]], the extension $\varphi_\ast \colon F(a) \to \mathbb{Z}$ exists, $a^k \mapsto k$; but its kernel is trivial and does not contain $a^2$, so it does not pass to the quotient by the normal closure of $a^2$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 471
+  last: 479
+refutes: grp.free.false-any-map-on-generators-extends
+references:
+- grp.free.von-dyck

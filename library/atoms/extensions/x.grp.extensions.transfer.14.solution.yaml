@@ -1,0 +1,40 @@
+id: x.grp.extensions.transfer.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $|P| = p^a$ and $m = [G:P]$, so $p$ does not divide $m$. Since $P$ is central, the transfer $V \colon G \to P$ is $V(g) = g^m$ (theorem on central subgroups), a homomorphism. Let $K = \ker V$, a normal subgroup.
+
+  *$V$ is onto.* On $P$, $V$ is $x \mapsto x^m$. If $x \in P$ and $x^m = e$, the order of $x$ divides both $m$ and $p^a$, which are coprime, so $x = e$. So $x \mapsto x^m$ is injective on the finite set $P$, hence a bijection of $P$, and $V(G) \supseteq V(P) = P$.
+
+  *Orders.* By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $|K| = |G|/|P| = m$. And $K \cap P$ is the kernel of $V$ on $P$, which is $\lbrace e \rbrace$ by the last paragraph.
+
+  *The product.* By the product formula ([[grp.cosets.product-formula]]), $|PK| = |P||K|/|P \cap K| = p^a m = |G|$, so $PK = G$. Both $P$ (central) and $K$ (a kernel) are normal, and $P \cap K = \lbrace e \rbrace$, so $G = P \times K$ ([[grp.products.internal-direct-product]]). $\blacksquare$
+
+  For instance, in $S_3 \times C_5$ with $p = 5$ the transfer to $P = C_5$ is $g \mapsto g^6$, with kernel $S_3 \times \lbrace e \rbrace$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 608
+  last: 629
+solves: x.grp.extensions.transfer.14
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.use-the-transfer]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.use-the-transfer
+  citation: '[[tech.use-the-transfer]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.cosets.product-formula
+- grp.extensions.burnside-normal-complement
+- grp.extensions.central-coprime-is-direct
+- grp.homs.first-isomorphism
+- grp.products.internal-direct-product
+- tech.recognise-a-product-from-inside
+- tech.use-the-transfer
+annotations:
+  technique_note:
+  - '[[tech.use-the-transfer]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - This is the case of Burnside's theorem [[grp.extensions.burnside-normal-complement]] in which $P$
+    is central in all of $G$, not only in its normaliser; there the transfer is still a power map on $P$,
+    but the proof that it is needs the cycle formula and a fusion argument. Compare [[grp.extensions.central-coprime-is-direct]],
+    which reaches a direct product for a central subgroup of coprime index by cohomology.

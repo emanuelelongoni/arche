@@ -1,0 +1,15 @@
+id: grp.abelian.false-converse-infinite.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $\mathbb{Q}$ fails both parts at once. It has no subgroup of order $2$: a non-zero rational number has infinite order, so any subgroup containing one is infinite, and the only finite subgroup is $\lbrace 0 \rbrace$. It has no subgroup of finite index other than $\mathbb{Q}$: if $H \le \mathbb{Q}$ has index $n$, then $\mathbb{Q}/H$ has order $n$, so $n(x + H) = H$, that is $nx \in H$, for every $x \in \mathbb{Q}$ (Lagrange's theorem in $\mathbb{Q}/H$); every $y \in \mathbb{Q}$ is $n \cdot (y/n)$, so $H = \mathbb{Q}$ and $n = 1$. $\mathbb{Z}$ is a witness to the first part alone: for the same reason it has no subgroup of order $2$, though it has a subgroup $n\mathbb{Z}$ of every finite index $n$.
+
+  *Where the argument fails.* Both proofs induct on the order of the group, and Cauchy's theorem needs "$p$ divides $|G|$"; for an infinite group neither makes sense. An infinite abelian group may have few finite subgroups ($\mathbb{Z}$) or few subgroups of finite index ($\mathbb{Q}$); the groups with no proper subgroup of finite index are studied in the lesson on divisible groups ([[grp.abelian.divisible-group]]).
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 313
+  last: 321
+refutes: grp.abelian.false-converse-infinite
+references:
+- grp.abelian.divisible-group

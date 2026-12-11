@@ -1,0 +1,50 @@
+id: grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the cube count: sort the rotations by axis.**
+
+  *Idea.* List the $24$ rotations as signed permutation matrices and sort them into five kinds by axis. For each kind, find in coordinates the cycles of every member at once on faces, vertices and edges; all members of a kind have the same cycle counts, so five computations give the whole table.
+
+  Place the cube with vertices $(\pm 1, \pm 1, \pm 1)$, as in [[grp.actions.eg-cube-rotations]], where its rotation group $G$ is shown to have $24$ elements. Write a point as $x = (x_1, x_2, x_3)$, or $(a, b, c)$. A face is named by its centre, one of the six points $(\pm 1, 0, 0)$, $(0, \pm 1, 0)$, $(0, 0, \pm 1)$; an edge by its midpoint, one of the twelve points with one coordinate $0$ and the other two $\pm 1$. So the vertices, edge midpoints and face centres are the points whose coordinates are $m$ entries $\pm 1$ and $3 - m$ zeros, for $m = 3$, $2$ and $1$.
+
+  *The list.* A *signed permutation matrix* permutes the three coordinates and then changes the signs of some of them. It is orthogonal, and it carries a point with $m$ entries $\pm 1$ and $3 - m$ zeros to another such point, so it permutes the vertices, the edge midpoints and the face centres. There are $3! \cdot 2^3 = 48$ of them, all different as matrices, and exactly half have determinant $1$: changing the sign of the first coordinate afterwards is a bijection from those of determinant $1$ to those of determinant $-1$. These $24$ are rotations that permute the vertices, so they carry the cube, the convex hull of its vertices, to itself and lie in $G$; since $|G| = 24$ they are all of $G$. The determinant is the sign of the permutation of the coordinates times the product of the three signs. Sorting by that permutation gives five kinds; write $y$ for the image of $x$, and in kinds 2, 3 and 5 let $\lbrace i, j \rbrace$ be one of the three pairs of coordinates, $l$ the remaining coordinate, and $\epsilon = \pm 1$.
+
+  1. Coordinates not permuted, no sign changed: the identity.
+  2. $x_i$ and $x_j$ exchanged, $x_l$ keeping its sign, product of signs $-1$: $y_i = -\epsilon x_j$, $y_j = \epsilon x_i$, $y_l = x_l$. For $\lbrace i, j \rbrace = \lbrace 1, 2 \rbrace$ these are $(a, b, c) \mapsto (-b, a, c)$ and $(a, b, c) \mapsto (b, -a, c)$, the two quarter turns about the $c$-axis. Three pairs and two signs: $6$ rotations.
+  3. Coordinates not permuted, the signs of $x_i$ and $x_j$ changed: $y_i = -x_i$, $y_j = -x_j$, $y_l = x_l$, the half turn about the $x_l$-axis, for example $(a, b, c) \mapsto (-a, -b, c)$: $3$ rotations.
+  4. Coordinates permuted cyclically, product of signs $1$: the maps $(a, b, c) \mapsto (\epsilon_1 c, \epsilon_2 a, \epsilon_3 b)$, the *first form*, and $(a, b, c) \mapsto (\epsilon_1 b, \epsilon_2 c, \epsilon_3 a)$, the *second form*, with $\epsilon_1 \epsilon_2 \epsilon_3 = 1$; four sign choices for each form, $8$ rotations.
+  5. $x_i$ and $x_j$ exchanged, $x_l$ changing sign, product of signs $-1$: $y_i = \epsilon x_j$, $y_j = \epsilon x_i$, $y_l = -x_l$. For $\lbrace i, j \rbrace = \lbrace 1, 2 \rbrace$ these are $(a, b, c) \mapsto (b, a, -c)$ and $(a, b, c) \mapsto (-b, -a, -c)$. Three pairs and two signs: $6$ rotations.
+
+  These are all $24$: with the coordinates not permuted the product of signs must be $1$, so no sign or two signs change (kinds 1 and 3); with two coordinates exchanged it must be $-1$, and the third coordinate keeps its sign (kind 2) or not (kind 5); with a cyclic permutation it must be $1$ (kind 4). So the kinds have $1 + 6 + 3 + 8 + 6 = 24$ members.
+
+  *Their cycles.* The length of the cycle of $g$ through a point $x$ is the least $t \ge 1$ with $g^t \cdot x = x$, and $g^m \cdot x = x$ exactly when $t$ divides $m$ (divide $m$ by $t$ with remainder: the remainder $s$ has $g^s \cdot x = x$ and $s < t$, so $s = 0$). So if $g$ has prime order $q$, each cycle has length $1$ or $q$, and if $g$ fixes $f$ of $N$ points it has $f + (N - f)/q$ cycles on them. If $g$ has order $4$, a point lies in a cycle of length $1$ or $2$ when $g^2$ fixes it, and in a cycle of length $4$ when not. The identity has $6$, $8$ and $12$ cycles. For the other kinds, take a general member, in the notation of the list.
+
+  - *Kind 2.* Applying the map twice gives $y_i = -\epsilon(\epsilon x_i) = -x_i$, $y_j = \epsilon(-\epsilon x_j) = -x_j$, $y_l = x_l$: the square is the half turn of kind 3 about the $x_l$-axis, so the map has order $4$. The square fixes exactly the points with $x_i = x_j = 0$. Faces: the two centres on the $x_l$-axis are fixed by the map itself, and the other four are not fixed by the square, so they form one $4$-cycle: $3$ cycles. Vertices and edge midpoints have at most one zero coordinate, so none is fixed by the square: $8/4 = 2$ and $12/4 = 3$ cycles.
+  - *Kind 3, order $2$.* The fixed points have $x_i = x_j = 0$. Faces: the $2$ centres on the $x_l$-axis are fixed: $2 + 4/2 = 4$ cycles. Vertices: none is fixed: $4$ cycles. Edges: none is fixed, since an edge midpoint has only one zero coordinate: $6$ cycles.
+  - *Kind 4.* Applying a map of either form three times multiplies every coordinate by $\epsilon_1 \epsilon_2 \epsilon_3 = 1$, and the map is not the identity, so it has order $3$. A point is fixed by $(a, b, c) \mapsto (\epsilon_1 c, \epsilon_2 a, \epsilon_3 b)$ exactly when $b = \epsilon_2 a$ and $c = \epsilon_3 b = \epsilon_2 \epsilon_3 a$ (the remaining condition, $a = \epsilon_1 c = \epsilon_1 \epsilon_2 \epsilon_3 a$, then holds), so the fixed points form the line through $(1, \epsilon_2, \epsilon_2 \epsilon_3)$. In the same way $(a, b, c) \mapsto (\epsilon_1 b, \epsilon_2 c, \epsilon_3 a)$ fixes exactly the line through $(1, \epsilon_2 \epsilon_3, \epsilon_3)$. Each line is a long diagonal; its points have their three coordinates equal up to sign, so it contains no face centre and no edge midpoint, and exactly two vertices, its ends. Faces: $6/3 = 2$ cycles. Vertices: $2 + 6/3 = 4$ cycles. Edges: $12/3 = 4$ cycles. So each of the eight is a rotation of order $3$ about a long diagonal, a turn through a third of a turn. The four maps of the first form fix the four vertices $(1, \epsilon_2, \epsilon_2 \epsilon_3)$, which are different, and each long diagonal has exactly one end with first coordinate $1$; so they turn about four different diagonals, one each. The inverse of a map of the first form is its square, $(a, b, c) \mapsto (\epsilon_1 \epsilon_3 b, \epsilon_1 \epsilon_2 c, \epsilon_2 \epsilon_3 a)$, which is of the second form and turns about the same diagonal, and which differs from the map because the order is $3$. Different maps have different inverses, so the inverses of the four maps of the first form are the four maps of the second form. So each diagonal carries exactly two of the eight, a third turn and its inverse.
+  - *Kind 5.* Applying the map twice gives $y_i = \epsilon(\epsilon x_i) = x_i$, $y_j = x_j$, $y_l = x_l$, so it has order $2$. Its fixed points have $x_l = 0$ and $x_i = \epsilon x_j$. Faces: a fixed face centre would have $x_l = 0$ and $x_i, x_j$ both zero or both non-zero, while a face centre has exactly one non-zero coordinate; none is fixed: $6/2 = 3$ cycles. Vertices: none has $x_l = 0$: $4$ cycles. Edges: the fixed midpoints are those with $x_l = 0$, $x_i = 1$, $x_j = \epsilon$ and with $x_l = 0$, $x_i = -1$, $x_j = -\epsilon$: $2 + 10/2 = 7$ cycles. So the map is the half turn about the line joining these two midpoints of opposite edges; for $\lbrace i, j \rbrace = \lbrace 1, 2 \rbrace$, $(b, a, -c)$ turns about the line through $(1, 1, 0)$ and $(-1, -1, 0)$, and $(-b, -a, -c)$ about the line through $(1, -1, 0)$ and $(-1, 1, 0)$.
+
+  So all members of one kind have the same cycle counts. By part 2 of [[grp.actions.colouring-count]], with the counts $1, 6, 3, 8, 6$ of the five kinds:
+
+  $$\begin{aligned} \text{faces:}&\quad \tfrac{1}{24}\big(k^6 + 6k^3 + 3k^4 + 8k^2 + 6k^3\big) = \tfrac{1}{24}\big(k^6 + 3k^4 + 12k^3 + 8k^2\big), \\ \text{vertices:}&\quad \tfrac{1}{24}\big(k^8 + 6k^2 + 3k^4 + 8k^4 + 6k^4\big) = \tfrac{1}{24}\big(k^8 + 17k^4 + 6k^2\big), \\ \text{edges:}&\quad \tfrac{1}{24}\big(k^{12} + 6k^3 + 3k^6 + 8k^4 + 6k^7\big). \qquad \blacksquare \end{aligned}$$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 256
+  last: 286
+cited_uses:
+- atom: grp.actions.colouring-count
+  citation: '[[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].'
+- atom: grp.actions.eg-cube-rotations
+  citation: '[[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].'
+legacy_target: grp.actions.cube-colourings
+references:
+- grp.actions.colouring-count
+- grp.actions.eg-cube-rotations
+annotations:
+  uses_note:
+  - '[[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].'
+  packaging:
+  - 'Direct: $24$ rotations are found, shown to be all of the group by counting, and sorted into five
+    kinds.'

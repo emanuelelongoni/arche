@@ -1,0 +1,30 @@
+id: x.grp.abelian.divisible.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** D, A, F, H, E, B or D, A, F, E, H, B. Lines C and G do not belong.
+
+  D sets up two expressions of one element. A moves the multiples of $x$ to one side. F applies the hypothesis on $n$ to the integer $m - m'$. H rewrites $k' - k$ as a multiple of $nx$, an element of $K$ to which $g$ can be applied. E uses $nd = g(nx)$. H and E each use F and can appear in either order. B combines H and E: $g(k') - g(k) = (m - m')d$.
+
+  Line C is not available: $W$ was not assumed divisible, and an element $d'$ depending on $m$ and $m'$ would be of no use, since the rule uses the fixed $d$. Line G is false whenever $n \ge 2$: then $x \notin K$ but $0 + nx = nx + 0x$ are two different expressions of one element.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 894
+  last: 920
+solves: x.grp.abelian.divisible.09
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.abelian.character-extension
+- grp.abelian.extend-by-one-element
+- grp.foundations.cyclic-classification
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - This is the sufficiency half of [[grp.abelian.extend-by-one-element]]. The same pattern, two expressions
+    differing by a multiple of one relation, proves that a homomorphism out of a cyclic group is well
+    defined ([[grp.foundations.cyclic-classification]]) and that characters extend ([[grp.abelian.character-extension]]).

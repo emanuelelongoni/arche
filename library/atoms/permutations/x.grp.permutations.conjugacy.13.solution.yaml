@@ -1,0 +1,31 @@
+id: x.grp.permutations.conjugacy.13.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $1/2$ for $S_3$, $5/24$ for $S_4$, $7/120$ for $S_5$.
+
+  Count the commuting pairs by their first entry: for fixed $x$, the $y$ commuting with $x$ form $C_G(x)$, so the number of pairs is $\sum_{x \in G} |C_G(x)|$. Now sort the $x$ by conjugacy class. If $K$ is the class of $x$, then $|K| \cdot |C_G(x)| = |G|$ ([[grp.cosets.class-size-is-index]] and Lagrange's theorem), and every element of $K$ has a centraliser of the same order. So each class contributes $\sum_{x \in K} |C_G(x)| = |K| \cdot |G|/|K| = |G|$, and the number of commuting pairs is $k(G) \cdot |G|$, where $k(G)$ is the number of classes. The proportion is $k(G)\,|G| / |G|^2 = k(G)/|G|$.
+
+  By [[grp.permutations.number-of-classes-of-sn]], $k(S_n) = p(n)$: $3$, $5$ and $7$ for $n = 3, 4, 5$. So the proportions are $3/6 = 1/2$, $5/24$ and $7/120$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 785
+  last: 802
+solves: x.grp.permutations.conjugacy.13
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.actions.orbit-counting
+- grp.cosets.class-size-is-index
+- grp.cosets.commuting-probability
+- grp.permutations.number-of-classes-of-sn
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - The same count gives the bound on commuting pairs in a non-abelian group ([[grp.cosets.commuting-probability]]),
+    and summing fixed points over the group is the method of [[grp.actions.orbit-counting]], of which
+    this is the case of the action by conjugation.

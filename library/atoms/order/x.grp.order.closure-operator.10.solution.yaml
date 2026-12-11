@@ -1,0 +1,23 @@
+id: x.grp.order.closure-operator.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** A, C, B, D, or A, B, C, D; E and F do not belong. Both orders are accepted: B uses only the argument of A, and C uses its conclusion.
+
+  A puts the special value $y = f(x)$ into the equivalence. C applies $f$ to A's inequality. B repeats A on the other side of the connection. D combines the two inequalities of B and C. Line E argues in a circle: the idempotence of $g \circ f$ is proved from the identity being shown ([[grp.order.galois-closure]], statement 3). And idempotence of $g \circ f$ alone does not give it: from $g(f(g(f(x)))) = g(f(x))$, cancelling $g$ needs $g$ injective on the image of $f$, which is statement 4 of [[grp.order.galois-closure]], itself proved from the identity being shown. Line F is false: in the commuting relation of $C_2$, the centraliser map sends both $\varnothing$ and $\lbrace e \rbrace$ to $C_2$, so it is not injective, and $C(C(\lbrace e \rbrace)) = C_2 \ne \lbrace e \rbrace$ ([[grp.order.false-double-centraliser]]).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 798
+  last: 820
+solves: x.grp.order.closure-operator.10
+techniques: []
+references:
+- grp.order.false-double-centraliser
+- grp.order.galois-closure
+- grp.order.galois-closure.proof-apply-the-maps-three-times
+annotations:
+  technique_note:
+  - None from the registry; the proof is the move proposed below as *apply a Galois map three times*.
+  related_uses:
+  - '[[grp.order.galois-closure.proof-apply-the-maps-three-times]]; Exercise 13(b).'

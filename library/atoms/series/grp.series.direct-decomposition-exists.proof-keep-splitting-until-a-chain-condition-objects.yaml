@@ -1,0 +1,59 @@
+id: grp.series.direct-decomposition-exists.proof-keep-splitting-until-a-chain-condition-objects
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the existence theorem: keep splitting until a chain condition objects.**
+
+  *Idea.* If $G$ has no Remak decomposition, it splits, and one of the two pieces again has none. Keeping that piece and setting the other aside, over and over, gives a strictly descending sequence of pieces kept and a strictly ascending sequence of products of pieces set aside. All of them are normal subgroups of $G$.
+
+  Call a group *good* if it is trivial or has a Remak decomposition, and *bad* otherwise.
+
+  *Step 1: a group that is the internal direct product of two good subgroups is good.* Let $X = A \times B$ with $A$ and $B$ good. If $A = 1$ then $X = B$, and if $B = 1$ then $X = A$. Otherwise $A$ and $B$ have Remak decompositions, and by part 2 of [[grp.series.direct-factors-compose]] the two lists together form a Remak decomposition of $X$.
+
+  *Step 2: a bad group $X$ is $A \times B$ with $A$ bad and $B \ne 1$.* A bad group is not trivial, and it is not indecomposable, since an indecomposable group is its own Remak decomposition. So $X = A \times B$ with $A \ne 1$ and $B \ne 1$. By Step 1, $A$ and $B$ are not both good; name them so that $A$ is bad.
+
+  *Step 3: the two sequences.* Suppose, for a contradiction, that $G$ is bad. Put $G_0 = G$. By Step 2 choose subgroups with $G_0 = G_1 \times H_1$, $G_1$ bad, $H_1 \ne 1$; then $G_1 = G_2 \times H_2$ with $G_2$ bad and $H_2 \ne 1$; and so on. This makes infinitely many choices, each depending on the one before. Put $K_n = H_1 H_2 \cdots H_n$.
+
+  *Claim: for every $n \ge 1$, $G_n$ and $K_n$ are normal subgroups of $G$ and $G = G_n \times K_n$.* For $n = 1$ this is $G = G_1 \times H_1$. Suppose it holds for $n$. Since $G = G_n \times K_n$ and $G_n = G_{n+1} \times H_{n+1}$, part 1 of [[grp.series.direct-factors-compose]] (with $H = G_n$, $A = G_{n+1}$, $B = H_{n+1}$, $K = K_n$) gives that $G_{n+1}$ and $H_{n+1}$ are normal in $G$ and $G = G_{n+1} \times H_{n+1} K_n$. Since $H_{n+1}$ and $K_n$ are normal, $H_{n+1} K_n = K_n H_{n+1} = K_{n+1}$. That is the claim for $n + 1$.
+
+  *Both sequences are strict.* $G_{n+1} < G_n$: otherwise $H_{n+1} \le G_n = G_{n+1}$ and $H_{n+1} = H_{n+1} \cap G_{n+1} = 1$. $K_n < K_{n+1}$: otherwise $H_{n+1} \le K_n$, and $H_{n+1} \le G_n$ as well, so $H_{n+1} \le G_n \cap K_n = 1$. Both contradict $H_{n+1} \ne 1$.
+
+  *Conclusion.* So
+
+  $$G = G_0 > G_1 > G_2 > \cdots \qquad \text{and} \qquad K_1 < K_2 < K_3 < \cdots$$
+
+  are a strictly descending and a strictly ascending infinite sequence of normal subgroups of $G$. The first cannot exist if $G$ satisfies Min-n, the second cannot exist if $G$ satisfies Max-n. So $G$ is good, and since $G \ne 1$ it has a Remak decomposition. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 323
+  last: 348
+cited_uses:
+- atom: grp.series.chain-conditions
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form
+    (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
+    are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
+    in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+- atom: grp.series.direct-factors-compose
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form
+    (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
+    are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
+    in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+- atom: grp.series.false-max-n-passes-to-normal-subgroups
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form
+    (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
+    are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
+    in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+legacy_target: grp.series.direct-decomposition-exists
+references:
+- grp.series.chain-conditions
+- grp.series.direct-factors-compose
+- grp.series.false-max-n-passes-to-normal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a).
+    The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are
+    applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in
+    $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+  packaging:
+  - Contradiction, with a sequence built by dependent choices.

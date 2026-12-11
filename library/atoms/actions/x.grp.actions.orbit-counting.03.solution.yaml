@@ -1,0 +1,30 @@
+id: x.grp.actions.orbit-counting.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** B, D, F, A, G, E. Lines C and H do not belong.
+
+  B comes first, since it defines $F$. D counts "the same set $F$" the other way, so it follows B. F rewrites "this last sum", the sum of the $|G_x|$ that D produced. A groups "this sum" of the terms $|G| / |G \cdot x|$ that F produced. G adds up the orbit contributions that A found. E compares the value of $|F|$ from G with the one from B.
+
+  Line C is false: an orbit has $|G| / |G_x|$ points, not $|G|$ ([[grp.actions.false-orbits-number-size-over-order]]). Line H is false as stated: a sum over $G$ may be taken class by class only with each class counted as often as it has elements ([[grp.actions.false-average-over-class-representatives]]).
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 493
+  last: 519
+solves: x.grp.actions.orbit-counting.03
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.actions.false-average-over-class-representatives
+- grp.actions.false-orbits-number-size-over-order
+- grp.actions.weighted-orbit-counting
+- tech.count-two-ways
+- x.grp.actions.orbit-stabiliser.07
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - The same pairs are counted in [[x.grp.actions.orbit-stabiliser.07]], for a transitive action; the
+    same lines with weights prove [[grp.actions.weighted-orbit-counting]].

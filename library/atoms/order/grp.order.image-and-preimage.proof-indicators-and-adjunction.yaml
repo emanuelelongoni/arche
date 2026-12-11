@@ -1,0 +1,35 @@
+id: grp.order.image-and-preimage.proof-indicators-and-adjunction
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B: preimage as composition, image as its partner.**
+
+  *Idea.* A subset $B$ of $Y$ is the same thing as its indicator map $\chi_B \colon Y \to \lbrace 0, 1 \rbrace$, and the preimage is composition: $\chi_{f^{-1}(B)} = \chi_B \circ f$. Union, intersection and complement are computed one point at a time, and composing with $f$ only changes the point. For images use one equivalence, $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$, and read the image laws off it.
+
+  *Statement 1.* For $B \subseteq Y$ let $\chi_B(y) = 1$ if $y \in B$ and $0$ otherwise; a subset is determined by its indicator. For each $x$, $\chi_B(f(x)) = 1$ iff $f(x) \in B$ iff $x \in f^{-1}(B)$, so $\chi_{f^{-1}(B)} = \chi_B \circ f$. The indicator of a union is the pointwise supremum, $\chi_{\bigcup B_i}(y) = \sup_i \chi_{B_i}(y)$; of an intersection the pointwise infimum; of a complement $1 - \chi_B$. Composing with $f$ commutes with any operation done one point at a time: $(\sup_i \chi_{B_i}) \circ f$ and $\sup_i (\chi_{B_i} \circ f)$ both take the value $\sup_i \chi_{B_i}(f(x))$ at $x$; the same for infimum and for $1 - \chi$. Translating back from indicators gives the three laws.
+
+  *The equivalence.* $f(A) \subseteq C$ says that $f(a) \in C$ for every $a \in A$, which says that every $a \in A$ lies in $f^{-1}(C)$. So $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$. Two consequences: taking $C = f(A)$ gives $A \subseteq f^{-1}(f(A))$; and $A \subseteq A'$ implies $f(A) \subseteq f(A')$.
+
+  *Statement 2.* For any $C \subseteq Y$, using in turn the equivalence, the fact that a union is contained in a set exactly when each of its members is (the definition of union), the equivalence for each $A_i$, and the same fact about unions again:
+
+  $$f\Bigl(\bigcup_i A_i\Bigr) \subseteq C \iff \bigcup_i A_i \subseteq f^{-1}(C) \iff A_i \subseteq f^{-1}(C) \text{ for all } i \iff f(A_i) \subseteq C \text{ for all } i \iff \bigcup_i f(A_i) \subseteq C .$$
+
+  Two subsets of $Y$ contained in exactly the same sets $C$ are equal (take $C$ to be each of them). For intersections, $\bigcap_k A_k \subseteq A_i$ gives $f(\bigcap_k A_k) \subseteq f(A_i)$ for each $i$.
+
+  *Statement 3.* Two facts first. If $f$ is injective then $f^{-1}(f(A)) = A$: if $f(x) = f(a)$ with $a \in A$ then $x = a$. And if $C \subseteq f(X)$ then $f(f^{-1}(C)) = C$: each $c \in C$ is $f(x)$ for some $x$, and that $x$ lies in $f^{-1}(C)$; the other inclusion is $f^{-1}(C) \subseteq f^{-1}(C)$ read through the equivalence. Now let $f$ be injective and put $C = f(A) \cap f(A')$, a subset of $f(X)$. By statement 1 and the first fact, $f^{-1}(C) = f^{-1}(f(A)) \cap f^{-1}(f(A')) = A \cap A'$, so by the second fact $C = f(f^{-1}(C)) = f(A \cap A')$. The converse uses the same witness as Proof A: two points with one image, as singletons. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 273
+  last: 294
+cited_uses:
+- atom: grp.order.binary-relation
+  citation: '[[grp.order.binary-relation]] for the notion of map; the indicator of a subset.'
+legacy_target: grp.order.image-and-preimage
+references:
+- grp.order.binary-relation
+annotations:
+  uses_note:
+  - '[[grp.order.binary-relation]] for the notion of map; the indicator of a subset.'
+  packaging:
+  - Direct. Statement 2 by showing that two sets lie in the same sets $C$.

@@ -1,0 +1,22 @@
+id: x.grp.free.presentations-of-standard-groups.11
+kind: problem
+cluster: free
+status: draft
+body: |-
+  **Exercise 11.** The following argument claims to show that $G = \langle a, b \mid a^2,\ b^3,\ (ab)^4 \rangle$ has at most $18$ elements. Exactly one step is wrong. Which, and why?
+
+  1. Let $H = \langle b \rangle$; it has at most $3$ elements. Number six right cosets of $H$: $1 = H$, $2 = 1 \cdot a$, $3 = 2 \cdot b$, $4 = 3 \cdot a$, $5 = 3 \cdot b$, $6 = 4 \cdot b$.
+  2. Since $b \in H$, $1 \cdot b = 1$. Since $a^2 = e$, $2 \cdot a = 1$ and $4 \cdot a = 3$.
+  3. The walk of $b^3$ from $2$ is $2, 3, 5, 5 \cdot b$ and ends at $2$. So $5 \cdot b = 2$.
+  4. The walk of $(ab)^4$ from $1$ is $1, 2, 3, 4, 6, X, Y, Z, 1$ with $X = 6 \cdot a$, $Y = X \cdot b$, $Z = Y \cdot a$ and $Z \cdot b = 1$. Since $1 \cdot b = 1$, (I) gives $Z = 1$. Then $Y \cdot a = 1 = 2 \cdot a$ gives $Y = 2$, and $X \cdot b = 2 = 5 \cdot b$ gives $X = 5$. So $6 \cdot a = 5$, and $5 \cdot a = 6$ because $a^2 = e$.
+  5. So $a$ exchanges $1$ and $2$, $3$ and $4$, $5$ and $6$, and $b$ sends $1 \to 1$, $2 \to 3$, $3 \to 5$, $5 \to 2$, $4 \to 6$. Each of the six cosets is carried by $a$ and by $b$ to one of the six, so every right coset of $H$ is one of them.
+  6. Hence $\lvert G \rvert \le 6 \cdot 3 = 18$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1073
+  last: 1097
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

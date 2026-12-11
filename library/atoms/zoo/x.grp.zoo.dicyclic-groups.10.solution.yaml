@@ -1,0 +1,41 @@
+id: x.grp.zoo.dicyclic-groups.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  The order of $a$ is $2n = 2^{s+1}m$. Put $C = \langle a^{2^{s+1}} \rangle$, of order $m$, and $x = a^m$, of order $2^{s+1} = 2 \cdot 2^s$. Put $Q = \langle x, b \rangle$.
+
+  *$C$ is normal.* $a$ commutes with $a^{2^{s+1}}$ and $b$ inverts it, so both generators of $\mathrm{Dic}_n$ normalise $C$.
+
+  *$Q$ is dicyclic of order $2^{s+2}$.* We have $|x| = 2 \cdot 2^s$, $|b| = 4$ and $bxb^{-1} = x^{-1}$. The elements $x^ib^j = a^{mi}b^j$ with $0 \le i < 2^{s+1}$, $j \in \lbrace 0, 1 \rbrace$ are $2^{s+2}$ different elements by part 2 of [[grp.zoo.dicn-uniqueness]]. They are closed under multiplication, since $bx^k = x^{-k}b$ and $b^2 = a^n = (a^m)^{2^s} = x^{2^s}$ is a power of $x$. So they form the subgroup $Q$, which has order $4 \cdot 2^s$ and satisfies the definition with standard pair $(x, b)$.
+
+  *$C \cap Q = \lbrace e \rbrace$ and $CQ = G$.* The order of $C \cap Q$ divides the odd number $m$ and the power of two $2^{s+2}$, so it is $1$. By [[grp.cosets.product-formula]], $|CQ| = m \cdot 2^{s+2} = 4n$.
+
+  So $\mathrm{Dic}_n = C \rtimes Q$ ([[grp.products.internal-semidirect-product]]). The generator $x = a^m$ of $Q$ commutes with $C$, and $b$ inverts every element of $C$. The subgroup $Q$ is a Sylow $2$-subgroup: cyclic of order $4$ if $s = 0$, and the generalised quaternion group of order $2^{s+2}$ if $s \ge 1$.
+
+  For $n = 6$: $\mathrm{Dic}_6 = C_3 \rtimes Q_8$, where the subgroup $\langle a^3 \rangle$ of order $4$ in $Q_8 = \langle a^3, b \rangle$ acts as the identity on $C_3 = \langle a^4 \rangle$ and the elements outside it invert $C_3$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 680
+  last: 703
+solves: x.grp.zoo.dicyclic-groups.10
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]; the coprime orders are used as in [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.recognise-a-product-from-inside]]; the coprime orders are used as in [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.cosets.product-formula
+- grp.products.crt
+- grp.products.internal-semidirect-product
+- grp.zoo.dicn-uniqueness
+- grp.zoo.dn
+- tech.recognise-a-product-from-inside
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]; the coprime orders are used as in [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - Splitting off the odd part of a cyclic group is [[grp.products.crt]]; a normal subgroup of order prime
+    to its index has a complement in general, which is the Schur–Zassenhaus theorem; the dihedral group
+    $D_{2^s m}$ splits in the same way as $C_m \rtimes D_{2^s}$ ([[grp.zoo.dn]]).

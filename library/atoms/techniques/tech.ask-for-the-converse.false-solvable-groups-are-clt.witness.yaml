@@ -1,0 +1,17 @@
+id: tech.ask-for-the-converse.false-solvable-groups-are-clt.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $A_4$. It is solvable: its derived subgroup is $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which is abelian, so the derived series $A_4 > V > \lbrace e \rbrace$ reaches the identity. It has no subgroup of order $6$ ([[tech.ask-for-the-converse.eg-converse-of-lagrange]]). It is a smallest witness, because every group of order less than $12$ is CLT.
+
+  *The step that breaks.* The proof for abelian groups needs, for a prime $p$ dividing $d$, a normal subgroup of order $p$. For $d = 6$ in $A_4$ it needs a normal subgroup of order $2$ or $3$, and the normal subgroups of $A_4$ have orders $1$, $4$ and $12$. Solvability supplies a normal subgroup with abelian quotient, not one of prime order. Even a series of normal subgroups with factors of prime order, which is supersolvability ([[grp.solvable.supersolvable-group]]), is not enough for the proof as it stands: it gives a normal subgroup of some prime order, but not necessarily of a prime dividing $d$. $S_3$ is supersolvable, through $\lbrace e \rbrace < A_3 < S_3$ with $A_3$ normal and factors of orders $3$ and $2$, and for $d = 2$ the proof would need a normal subgroup of order $2$, which $S_3$ lacks: its three subgroups of order $2$ are conjugate to one another. Supersolvable groups are nonetheless CLT (fact (i), cited in [[grp.abelian.clt-groups]], not proved here), by an argument with a further case. The converse of "CLT implies solvable" is exactly the claim above, and it is false.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 218
+  last: 228
+refutes: tech.ask-for-the-converse.false-solvable-groups-are-clt
+references:
+- grp.abelian.clt-groups
+- grp.solvable.supersolvable-group
+- tech.ask-for-the-converse.eg-converse-of-lagrange

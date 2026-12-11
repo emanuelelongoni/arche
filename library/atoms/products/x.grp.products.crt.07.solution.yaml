@@ -1,0 +1,35 @@
+id: x.grp.products.crt.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Write $o_i = |a_i|$. Each $o_i$ divides $n_i$ ([[grp.foundations.order-divides-group-order]]). The lcm of several positive integers divides their product, and the lcm of $o_1, \dots, o_m$ divides $\operatorname{lcm}(n_1, \dots, n_m)$, since each $o_i$ divides $n_i$. So
+
+  $$\operatorname{lcm}(o_1, \dots, o_m) \le \operatorname{lcm}(n_1, \dots, n_m) \le n_1 \cdots n_m \quad\text{and}\quad \operatorname{lcm}(o_1, \dots, o_m) \le o_1 \cdots o_m \le n_1 \cdots n_m .$$
+
+  *Only if.* If $\operatorname{lcm}(o_1, \dots, o_m) = n_1 \cdots n_m$, every inequality in both chains is an equality. From the first chain, $\operatorname{lcm}(n_1, \dots, n_m) = n_1 \cdots n_m$, so the $n_i$ are pairwise coprime by [[grp.products.lcm-equals-product]]. From the second, $o_1 \cdots o_m = n_1 \cdots n_m$ with $o_i \le n_i$ for each $i$, which forces $o_i = n_i$ for every $i$.
+
+  *If.* If $o_i = n_i$ for all $i$ and the $n_i$ are pairwise coprime, then $\operatorname{lcm}(o_1, \dots, o_m) = \operatorname{lcm}(n_1, \dots, n_m) = n_1 \cdots n_m$ by [[grp.products.lcm-equals-product]].
+
+  *Generators.* By [[grp.products.order-in-product]], $|a| = \operatorname{lcm}(o_1, \dots, o_m)$, and $a$ generates the product exactly when $|a| = n_1 \cdots n_m$. So $a$ generates exactly when every $a_i$ generates $G_i$ and the $n_i$ are pairwise coprime. In particular, when the $n_i$ are not pairwise coprime no element generates, which is the "only if" half of [[grp.products.product-of-cyclics-cyclic-iff]] again. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 664
+  last: 689
+solves: x.grp.products.crt.07
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]].'
+references:
+- grp.foundations.generators-of-cyclic
+- grp.foundations.order-divides-group-order
+- grp.products.lcm-equals-product
+- grp.products.order-in-product
+- grp.products.product-of-cyclics-cyclic-iff
+- grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]].'
+  related_uses:
+  - '[[grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements]]; Exercise 8(b); [[grp.foundations.generators-of-cyclic]].'

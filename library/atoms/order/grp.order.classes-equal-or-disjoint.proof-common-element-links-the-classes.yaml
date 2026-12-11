@@ -1,0 +1,31 @@
+id: grp.order.classes-equal-or-disjoint.proof-common-element-links-the-classes
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof that classes are equal or disjoint.**
+
+  *Idea.* An element in both classes is related to $x$ and to $y$; symmetry and transitivity then link $x$ to $y$, and once $x \sim y$ every element of one class is carried into the other.
+
+  *1 ⇒ 2.* Suppose $x \sim y$. Let $z \in [y]$, so $y \sim z$. From $x \sim y$ and $y \sim z$, transitivity gives $x \sim z$, so $z \in [x]$. Hence $[y] \subseteq [x]$. By symmetry $y \sim x$, and the same argument with $x$ and $y$ exchanged gives $[x] \subseteq [y]$. So $[x] = [y]$.
+
+  *2 ⇒ 3.* By reflexivity $y \sim y$, so $y \in [y] = [x]$, and $y$ lies in $[x] \cap [y]$.
+
+  *3 ⇒ 1.* Let $z \in [x] \cap [y]$. Then $x \sim z$ and $y \sim z$ by the definition of a class. Symmetry turns the second into $z \sim y$, and transitivity applied to $x \sim z$ and $z \sim y$ gives $x \sim y$.
+
+  Two classes $[x]$ and $[y]$ either meet, and then they are equal by 3 ⇒ 1 ⇒ 2, or they are disjoint. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 182
+  last: 197
+cited_uses:
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]].'
+legacy_target: grp.order.classes-equal-or-disjoint
+references:
+- grp.order.equivalence-relation
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]].'
+  packaging:
+  - Direct; a cycle of three implications.

@@ -1,0 +1,14 @@
+id: grp.order.false-converse-of-zorn.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $P$ consist of the natural numbers together with new elements $m_0, m_1, m_2, \dots$, ordered by: the usual order on $\mathbb{N}$; $k \le m_n$ when $k \le n$; and each $m_n$ comparable only with itself among the $m$'s, and below nothing but itself. This is a partial order: reflexivity is built in, antisymmetry holds because no $m_n$ lies below a natural number, and transitivity holds because $j \le k \le m_n$ gives $j \le n$, so $j \le m_n$, while nothing lies strictly above an $m_n$. Each $m_n$ is maximal, and each $n \in \mathbb{N}$ lies below the maximal element $m_n$. But the chain $\mathbb{N}$ has no upper bound: $k \in \mathbb{N}$ fails at $k + 1$, and $m_n$ fails at $n + 1$.
+
+  *Where the tempting argument fails.* An attempt to bound a chain by "a maximal element above one of its elements" fails because different elements of the chain lie below different maximal elements, and none lies above them all.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 568
+  last: 576
+refutes: grp.order.false-converse-of-zorn
+references: []

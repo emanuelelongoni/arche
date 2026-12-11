@@ -1,0 +1,27 @@
+id: x.grp.extensions.all-sylow-cyclic.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** None exists, and the hypothesis on the Sylow subgroups is not needed.
+
+  Let $G$ be any finite group, $p$ a prime not dividing $|G'|$, and $P$ a normal Sylow $p$-subgroup. For $g \in G$ and $x \in P$, the commutator $[g, x] = (g x g^{-1}) x^{-1}$ lies in $P$, because $P$ is normal, and in $G'$. By Lagrange's theorem $P \cap G' = \lbrace e \rbrace$, since its order divides both a power of $p$ and $|G'|$. So $[g, x] = e$, that is $g x = x g$, for all $g$ and $x$: $P$ is central.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 556
+  last: 571
+solves: x.grp.extensions.all-sylow-cyclic.06
+techniques:
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]].'
+references:
+- grp.products.internal-direct-product
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]].'
+  related_uses:
+  - The same argument shows that two normal subgroups meeting only in $e$ commute elementwise, the key
+    step of recognising an internal direct product ([[grp.products.internal-direct-product]]). In a Z-group,
+    the Sylow $p$-subgroups for the primes not dividing $|G'|$ are normal only if central, and Exercise
+    8 finds the centre.

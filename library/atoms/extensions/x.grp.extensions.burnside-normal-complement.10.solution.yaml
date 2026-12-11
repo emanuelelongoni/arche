@@ -1,0 +1,33 @@
+id: x.grp.extensions.burnside-normal-complement.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** The least order is $24$. In $S_4$ with $p = 2$, take $P = \langle (1\,2\,3\,4), (2\,4) \rangle$, $x = (1\,3)(2\,4)$ and $y = (1\,2)(3\,4)$.
+
+  *The example.* Both $x$ and $y$ lie in $P$ (Exercise 4 lists its elements), and they are conjugate in $S_4$ because they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). $S_4$ has three Sylow $2$-subgroups, so $N_{S_4}(P)$ has index $3$ and equals $P$. But $x = (1\,2\,3\,4)^2$ commutes with $(1\,2\,3\,4)$ and with $(2\,4)$, hence with all of $P$; so its only conjugate under $P$ is $x$ itself, and $y \ne x$.
+
+  *Nothing smaller.* Suppose $G$, $p$, $P$, $x$, $y$ are as required. By the fusion lemma ([[grp.extensions.burnside-fusion]]), $P$ is not abelian, so $|P| \ge p^3$, since groups of order $p$ and $p^2$ are abelian ([[grp.pgroups.order-p-squared]]). $P$ is not normal in $G$, since otherwise $N_G(P) = G$. So the number of Sylow $p$-subgroups is greater than $1$ and $1$ modulo $p$, hence at least $p + 1$, and it divides $[G : P]$ ([[grp.sylow.counting]]). So $|G| \ge p^3 (p + 1)$, and $[G:P]$ is prime to $p$. For $p = 2$, $[G:P]$ is odd and at least $3$, so $|G| \ge 8 \cdot 3 = 24$. For odd $p$, $|G| \ge 27 \cdot 4 = 108$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 651
+  last: 668
+solves: x.grp.extensions.burnside-normal-complement.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.extensions.burnside-fusion
+- grp.extensions.false-self-normalising-sylow-suffices
+- grp.permutations.conjugacy-is-cycle-type
+- grp.pgroups.order-p-squared
+- grp.sylow.counting
+- lesson.grp.sylow.conjugacy-and-counting
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same lower bound appears in [[grp.extensions.false-self-normalising-sylow-suffices]]. Exercise
+    15 of [[lesson.grp.sylow.conjugacy-and-counting]] uses this pair of elements to show that the fusion
+    lemma needs an abelian $P$.

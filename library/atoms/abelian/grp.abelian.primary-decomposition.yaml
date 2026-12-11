@@ -1,0 +1,18 @@
+id: grp.abelian.primary-decomposition
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (primary decomposition).** Let $A$ be a finite abelian group of order $n = p_1^{e_1} p_2^{e_2} \cdots p_m^{e_m}$, where $p_1, \dots, p_m$ are distinct primes and every $e_i \ge 1$. Put $q_i = n / p_i^{e_i}$.
+
+  1. $A$ is the internal direct product of $A_{p_1}, \dots, A_{p_m}$: every $a \in A$ is $a = a_1 a_2 \cdots a_m$ with $a_i \in A_{p_i}$, in exactly one way.
+  2. $|A_{p_i}| = p_i^{e_i}$ for each $i$.
+  3. $A_{p_i} = A[p_i^{e_i}] = A^{q_i}$. The integers $q_1, \dots, q_m$ have greatest common divisor $1$, and for any integers $c_1, \dots, c_m$ with $c_1 q_1 + \cdots + c_m q_m = 1$, the component $a_i$ of $a$ in part 1 is $a^{c_i q_i}$.
+  4. *(Torsion groups.)* Let $A$ be any abelian group, possibly infinite, in which every element has finite order. Then $A$ is the internal direct sum of its primary components $A_p$, $p$ running over all primes: every element of $A$ is a product of finitely many elements of $p$-power order for distinct primes $p$, and the factors other than $e$ are determined by the element.
+
+  When $A$ is trivial, $m = 0$: part 1 holds with the empty product, which is the trivial group; part 2 is vacuous, there being no $i$; and part 3, which speaks of integers $q_1, \dots, q_m$ with greatest common divisor $1$, is meant only for $m \ge 1$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 136
+  last: 145
+references: []

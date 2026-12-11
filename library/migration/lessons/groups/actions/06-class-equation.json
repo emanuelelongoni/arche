@@ -1,0 +1,269 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.actions.class-equation",
+    "title": "The conjugation action, conjugacy classes and the class equation",
+    "cluster": "grp.actions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.actions.action",
+        "reason": "The proof that conjugation is an action checks the two axioms of an action; the kernel of an action is used in the same unit."
+      },
+      {
+        "id": "grp.actions.orbits-partition",
+        "reason": "The proof that conjugacy is an equivalence relation, and the proof of the class equation, use that the orbits of an action partition the set."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof A of the class-size theorem is the orbit–stabiliser theorem applied to conjugation."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The centre Z(G) and the fact that it is a subgroup are used from the first statement on."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The centraliser C_G(a) and the fact that it is a subgroup are used in the class-size theorem and in every class equation."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "Proof B of the class-size theorem uses the criterion that xH = yH exactly when y^{-1}x lies in H."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "The class-size theorem and the class equation are stated with indices of centralisers."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The class equation's remark that each term divides [G:Z(G)], and Exercise 14, use [G:Z] = [G:C][C:Z] for Z ≤ C ≤ G."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Turns indices into quotients of orders for finite groups throughout; Proof B of the smallest-prime theorem uses that the order of a subgroup of Aut(N) divides |Aut(N)|."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The theorem that a normal subgroup is a union of classes uses the definition of a normal subgroup by conjugation."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Exercises 8, 14 and 15 use that a group whose quotient by its centre is cyclic is abelian."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercise 9 uses that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Proof B of the smallest-prime theorem and Exercise 16 use that a cyclic group of prime order p has p - 1 automorphisms."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of the smallest-prime theorem uses that the image of a homomorphism out of G has order dividing |G|; the remark on inner automorphisms uses the theorem itself."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "The remark after the conjugation action identifies its image with the group of inner automorphisms."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Exercises 6, 12 and 13 and the false statement on elements of equal order find classes in symmetric groups by cycle type."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The false statement on the number of classes and Exercise 13 need the list of groups of order at most 7."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The first case of the pair, and several witnesses."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The second case of the pair, and the false statement on class equations."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 1 and the false statement on class equations."
+      },
+      {
+        "id": "grp.actions.orbit",
+        "reason": "Item 1 of the conjugation action, and its proof, read the class of x off the definition of an orbit."
+      },
+      {
+        "id": "grp.actions.stabiliser",
+        "reason": "Item 2 of the conjugation action, and its proof, read the centraliser off the definition of a stabiliser."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Exercise 4 uses that the stabilisers of two points of one orbit are conjugate, to show the index form does not depend on the representatives."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The example on A_4 and Exercise 13 take A_4 and its elements from the data sheet."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercise 13 gives C_3 ⋊ C_4 as a second example of order 12."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "Exercise 15 uses the group of upper unitriangular 3 x 3 matrices over F_p as a non-abelian group of order p^3, in the remark on p = 3 and in part (d)."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "Exercise 13 uses that the non-abelian groups of order 8 are D_4 and Q_8."
+      },
+      {
+        "id": "grp.classification.order-2p",
+        "reason": "Exercise 13 uses that the only non-abelian group of order 10 is D_5."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "Exercise 16(c) builds C_7 ⋊ C_3, and Exercise 15(d) builds F_p^3 ⋊ C_p, as semidirect products."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 12(a) takes the even part of a centraliser in S_5 as the kernel of the sign map restricted to it."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The example on A_4 and Exercises 6 and 12 use A_n as the group of even permutations."
+      }
+    ],
+    "techniques": [
+      "tech.act-by-conjugation-on-elements",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.interpret-the-fixed-points",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.conjugate-by-relabelling",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.actions.class-equation",
+        "rel": "uses",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "The class equation is the partition of G into the orbits of the conjugation action, with each orbit's size written as the index of its stabiliser, a centraliser."
+      },
+      {
+        "from": "grp.pgroups.centre-nontrivial",
+        "rel": "uses",
+        "to": "grp.actions.class-equation",
+        "reason": "In a group of order p^n every term of the class equation other than |Z(G)| is a power of p greater than 1, so p divides |Z(G)|; this lesson writes out that proof."
+      },
+      {
+        "from": "grp.actions.normal-of-smallest-prime-order-is-central",
+        "rel": "same-idea-as",
+        "to": "grp.actions.smallest-prime-index",
+        "reason": "Both map G into a group whose order has no prime factor at least p other than p itself (Aut(N) of order p - 1 here, S_p there), and both conclude because no prime factor of |G| is smaller than p."
+      },
+      {
+        "from": "grp.actions.conjugation-action",
+        "rel": "illuminates",
+        "to": "grp.homs.inner-automorphisms",
+        "reason": "The permutation representation of the conjugation action has kernel Z(G) and image the inner automorphisms, so the first isomorphism theorem gives Inn(G) isomorphic to G/Z(G)."
+      },
+      {
+        "from": "grp.actions.normal-subgroup-is-union-of-classes",
+        "rel": "illuminates",
+        "to": "grp.permutations.a5-simple",
+        "reason": "Exercise 12 proves A_5 simple from its class sizes 1, 12, 12, 15, 20 alone, since no sum of 1 and some of the others divides 60 except 1 and 60."
+      },
+      {
+        "from": "grp.actions.class-equation",
+        "rel": "contrasts-with",
+        "to": "grp.actions.orbit-counting",
+        "reason": "The class equation adds up the sizes of the classes; the orbit-counting lemma applied to conjugation counts the classes, and the number of classes need not divide |G| (the false statement on the number of classes)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/class_equation.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 10,
+        "open": 0,
+        "note": "two attacks, each by one attacker on the same model as the writer, given only this file; first: 0 errors, 0 gaps, 4 unclear, 6 nits, 9 fixed and 1 rejected with a reason; second, on the changed units: 0 errors, 0 gaps, 3 nits, all fixed; the three units changed in the second round are not re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 99,
+      "last": 105,
+      "text": "# The conjugation action, conjugacy classes and the class equation\n\nThroughout, $G$ is a group with identity $e$. Products are written $gh$; for permutations, $gh$ means \"apply $h$, then $g$\". The centre of $G$ is $Z(G) = \\lbrace z \\in G : zg = gz \\text{ for all } g \\in G \\rbrace$ ([[grp.cosets.centre]]) and the centraliser of $a \\in G$ is $C_G(a) = \\lbrace g \\in G : ga = ag \\rbrace$ ([[grp.cosets.centraliser]]); both are subgroups. In this lesson $G$ plays two parts at once: it is the group that acts, and it is the set that is acted on. Keeping the two parts apart is most of the work.\n\n## Two cases first"
+    },
+    {
+      "first": 142,
+      "last": 143,
+      "text": "## Statements"
+    },
+    {
+      "first": 207,
+      "last": 208,
+      "text": "## Proofs"
+    },
+    {
+      "first": 361,
+      "last": 362,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 436,
+      "last": 437,
+      "text": "## Exercises"
+    },
+    {
+      "first": 833,
+      "last": 893,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-by-conjugation-on-elements]]: let the group act on its own elements by conjugation.** The orbits are the classes, the stabilisers the centralisers and the fixed points the centre, so a question about commuting becomes a question about orbit sizes. Used here where an action is set up and its orbits, stabilisers or fixed points are named: in Proof A of the class-size theorem, the proof of the class equation and the proof that normal subgroups are unions of classes; in Proof A of the smallest-prime theorem, which writes the class equation of $G$ acting on $N$; and in Exercise 11 (lines C and F). Conjugation restricted to a normal subgroup counts. It is not counted where a solution passes between a class and a centraliser only by applying the class-size theorem, a statement of this lesson, and sets up no action of its own: for instance Exercises 1, 6, 9, 12, 13, 14 and 15. Where else: [[grp.pgroups.centre-nontrivial]]; the count of classes in [[grp.actions.orbit-counting]]; [[grp.solvable.burnside-paqb]], whose proof starts from a class of prime power size.\n\n**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of the group order.** Here the set is $G$ or a normal subgroup $N$, and the divisors are class sizes. Used in Proof A of the smallest-prime theorem (every non-central term is at least $p$), in the proof that $p$-groups have non-trivial centre, and in Exercises 10 and 11; in Exercise 10 the flaw is to take the divisors of $|N|$ in place of those of $|G|$. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.sylow.counting]]; [[x.grp.actions.orbit-stabiliser.04]].\n\n**[[tech.interpret-the-fixed-points]]: say what a fixed point means.** A fixed point of conjugation is a central element. Used in the proof that $p$-groups have non-trivial centre and in Exercise 11, where a count produces fixed points and the conclusion is about the centre. Where else: [[grp.pgroups.normal-meets-centre]]; [[grp.sylow.conjugacy]], where a fixed coset gives a containment; [[grp.pgroups.normalisers-grow]].\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes.** Used in the example on $A_4$ and in Exercises 6 ($S_4$) and 12 ($A_5$). Where else: [[grp.permutations.normal-subgroups-of-sn]]; [[grp.permutations.a5-simple]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.use-the-smallest-prime-divisor]]: no prime factor of the order is smaller than $p$.** Used in both proofs of [[grp.actions.normal-of-smallest-prime-order-is-central]]: in Proof A to make every non-central class too big for $N$, in Proof B to make $|G|$ and $p - 1$ coprime. Also in the repair in Exercise 10, which turns the flawed argument into Proof A. Exercise 16(b) shows the second use reaching further than the hypothesis. Where else: [[grp.actions.smallest-prime-index]]; [[grp.sylow.order-pq]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation on a normal subgroup lands in its automorphism group.** Used in Proof B of the smallest-prime theorem and in Exercise 16. Where else: [[grp.homs.n-over-c]]; [[grp.sylow.order-pq]]; [[grp.products.semidirect-product]], where the action is given instead of found.\n\n**[[tech.conjugate-by-relabelling]]: conjugate a permutation by renaming its entries.** Used in the pair (Case 1) and in the example on $A_4$, where renaming entries shows which permutations commute with a double transposition and with a $3$-cycle. Exercises 6, 12 and 13 cite the theorem that classes in a symmetric group are cycle types instead of relabelling by hand. Where else: [[grp.permutations.conjugacy-is-cycle-type]]; [[grp.permutations.class-splitting-in-an]].\n\n**[[tech.rule-out-cyclic-central-quotient]]: the quotient by the centre is never cyclic and non-trivial.** Used in Exercises 8, 14 and 15. Where else: [[grp.pgroups.order-p-squared]]; [[grp.pgroups.order-p-cubed]]; [[grp.classification.order-8]].\n\n**[[tech.search-the-small-groups-first]]: test the standard small groups in turn.** Used in Exercise 13, and in finding the smallest witnesses of the false statements on the number of classes and on class equations. Where else: [[grp.zoo.counterexamples]]; [[x.grp.actions.orbit-stabiliser.06]].\n\nExercises 1, 2, 3, 4, 5, 7 and 9 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** The orbit–stabiliser theorem and the partition into orbits ([[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]]), applied to one action; centres and centralisers as subgroups ([[grp.cosets.centre]], [[grp.cosets.centraliser]]); and, for the smallest-prime theorem's Proof B, the automorphisms of a cyclic group ([[grp.homs.aut-of-cyclic]]) and the first isomorphism theorem.\n- **What uses it.** The class equation is the first step of [[grp.pgroups.centre-nontrivial]], proved above, and through it of the structure of $p$-groups ([[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-cubed]]) and of the Sylow theorems. The description of normal subgroups as unions of classes is how [[grp.permutations.a5-simple]] and [[grp.permutations.normal-subgroups-of-sn]] are proved by counting.\n- **What it is the same idea as.** Proof B of the smallest-prime theorem is the idea of [[grp.actions.smallest-prime-index]]: map $G$ into a group whose order shares no prime with $|G|$ except possibly $p$, and conclude that the map is trivial or nearly so. The conjugation action's kernel and image are the centre and the inner automorphisms ([[grp.homs.inner-automorphisms]]).\n- **What it is easily confused with.** The class sizes divide $|G|$; their number need not. Class sizes of $G$ inside a normal subgroup $N$ divide $|G|$, not $|N|$. Equal class equations do not make groups isomorphic, and equal orders do not make elements conjugate. Each is a false statement or an exercise above with a witness.\n- **What it contrasts with.** The class equation adds up class sizes; the orbit-counting lemma ([[grp.actions.orbit-counting]]) counts classes, as the average order of a centraliser. No connection was looked for outside group theory.\n\n## Check record\n\n**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed the concrete claims (the tables of $S_3$ and $D_4$, the classes and centralisers of $A_4$, the class sizes of $S_4$, $A_5$ and $D_8$, the sums of Exercises 6 and 12, the products in $C_7 \\rtimes C_3$, and the class of an element of order $4$ in $C_3 \\rtimes C_4$). The attacker ran on the same model as the writer, because the stronger model was not available; an attack by a different model has not been made. It found no mathematical error and raised 10 objections: 0 errors, 0 gaps, 4 unclear, 6 nits. Nine were fixed and one was rejected with a reason. None is open and no unit is disputed. Every unit was examined, so every unit is now marked `attacked`, and those whose concrete claims the script asserts are marked `attacked,script`.\n\n**The objections, and what was done about each.**\n\n1. [[x.grp.actions.class-equation.01]], with [[grp.actions.false-class-equation-determines-group]], [[x.grp.actions.class-equation.07]] and [[x.grp.actions.class-equation.15]], unclear. The lesson wrote \"the class equation\" in two forms, with $|Z(G)|$ as one term (the theorem, Exercise 1's answer) and as the list of all class sizes (the pair, the false statement, Exercises 7 and 15), and Exercise 1, marked by rule, expected only the first. Fixed: a paragraph after [[grp.actions.class-equation]] now names both forms and says why they carry the same information; Exercise 1's answer prints both and says either is correct; its \"Where else\" now says \"the same class equation as $D_4$, in either form\".\n2. [[x.grp.actions.class-equation.06]], part (b), unclear. \"Using only the class sizes found in (a)\" all but named the method, and was inaccurate, since the solution also needs to know which elements make up each class. Fixed: (b) now reads \"Find every normal subgroup of $S_4$, and show that there are no others.\" The solution is unchanged.\n3. [[x.grp.actions.class-equation.09]] and the section \"Techniques in this lesson\", unclear. Exercise 9 was tagged [[tech.act-by-conjugation-on-elements]] though its solution sets up no action and applies the class-size theorem, as Exercise 1 does untagged; Exercises 14 and 15 had the same tag on the same grounds. Fixed: the tag is removed from Exercises 9, 14 and 15, each of which now says what its solution does instead; the section now counts the technique only where an action is set up (Proof A of the class-size theorem, the proof of the class equation) and says why Exercises 1, 9, 12, 14 and 15 are not counted. The closing list of exercises with no technique now names Exercise 9 in place of Exercise 10.\n4. [[x.grp.actions.class-equation.10]], nit. The tag \"None from the registry\" missed that the answer turns on [[tech.orbit-sizes-divide-the-order]] and that the repair makes the move of [[tech.use-the-smallest-prime-divisor]]. Fixed: both are tagged, with a sentence saying where each move is made, and both entries of the techniques section now list Exercise 10.\n5. [[x.grp.actions.class-equation.15]], part (d), unclear. The question did not say whether $p$ was fixed, arbitrary or some prime, and the solution answered only for $p = 2$. Fixed: (d) now asks about every prime $p$, and the solution gives, for every $p$, the group $H \\times C_p$ with $H$ non-abelian of order $p^3$ (centre of order $p^2$, with its class equation proved), and a group with centre of order $p$: $D_8$ for $p = 2$, and for odd $p$ the semidirect product $\\mathbb{F}_p^3 \\rtimes C_p$ with $C_p$ acting by a unipotent $3 \\times 3$ Jordan block, whose centre is computed in full. The script asserts both families for $p = 3$ and $p = 5$ and the case $p = 2$.\n6. [[x.grp.actions.class-equation.07]], nit. Nothing showed that the listed pairs $\\lbrace r^k, r^{-k} \\rbrace$ are distinct, on which the counts of classes rest. Fixed: one sentence shows that for $1 \\le k < k'$ in the range, neither $k' - k$ nor $k' + k$ is divisible by $n$, and checks that the pairs with $e$ (and $r^m$) account for all $n$ rotations.\n7. [[x.grp.actions.class-equation.12]], part (a), nit. The solution listed the four even elements of $C_{S_5}((1\\,2)(3\\,4))$ without saying they commute with $x$. Fixed: it now says they form the abelian group $V_4$, which contains $x$.\n8. [[grp.actions.class-equation]], nit. \"($k = 0$ if $G$ is abelian)\" stated only one direction. Fixed: \"($k = 0$ exactly when $G$ is abelian)\".\n9. Front matter `assumes`, nit. Units used by proofs, the example on $A_4$ and Exercises 4, 13, 15 and 16 were not listed. Fixed: added [[grp.actions.orbit]], [[grp.actions.stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4]], [[grp.zoo.dic3]], [[grp.zoo.heisenberg-p]], [[grp.classification.order-8]], [[grp.classification.order-2p]] and [[grp.products.semidirect-product]], each with the unit that uses it. For [[grp.pgroups.order-p-squared]], which the attacker also named, no entry was added: it is proved in this lesson as Exercise 8, and Exercise 13 now cites Exercise 8 for it.\n10. [[x.grp.actions.class-equation.02]], nit (the attacker marked its fix optional). Part (a) repeats what the conjugacy-class proposition and the class equation already state. Rejected: the exercise is a level-1 exercise in unwinding the two definitions, and Exercises 8 and 14 cite part (b) for the normality of $Z(G)$; the suggested replacement, a class of two elements giving a centraliser of index $2$, is the first step of Exercise 9 and would duplicate it.\n\n**Changed after the attack.** The text of these units changed: [[grp.actions.class-equation]] and Exercises 1, 6, 7, 9, 10, 12, 13, 14 and 15; so did the front matter and the section \"Techniques in this lesson\". The second attack, below, re-examined them.\n\n**Second attack.** On 4 December 2026 a fresh attacker, given only this file, re-derived the units changed after the first attack, the front matter and the section \"Techniques in this lesson\", and checked the answer to each of the ten objections above. It recomputed the construction of Exercise 15(d) for $p = 3$ and $p = 5$ (centre of order $p$; class sizes $1$, $p$ and $p^2$, with $17$ and $49$ classes), the identity $p^4 = p^2 + p(p^3 - p)$, the class lists of $D_4 \\times C_2$ and $D_8$, the sums of Exercises 6(b) and 12(c), and the distinctness argument of Exercise 7. Every number agreed. It found no error and no gap, judged the ten earlier answers correct, and raised 3 nits. All 3 were fixed. None is open and no unit is disputed.\n\n1. [[x.grp.actions.class-equation.15]], part (d), nit. \"For $p = 2$, $H$ is $D_4$\" read as if $H$ were forced, though $H = Q_8$ is also a non-abelian group of order $8$. Fixed: the sentence now takes $H = D_4$, says the unitriangular group over the field with two elements is $D_4$, and notes that $Q_8$ would do and gives the same class sizes.\n2. \"Techniques in this lesson\", the entry for [[tech.act-by-conjugation-on-elements]], with [[x.grp.actions.class-equation.11]], nit. Exercise 11 sets up the conjugation action of $G$ on $N$ (line C) and reads its fixed points as central elements (line F), so it met the entry's own criterion but was neither counted nor excluded; Proof A of the smallest-prime theorem likewise; and the exclusion list omitted Exercises 6 and 13. Fixed: Exercise 11 is tagged with the technique, with a sentence naming lines C and F; the entry now counts Exercise 11, Proof A of the smallest-prime theorem and the proof that normal subgroups are unions of classes, says that conjugation restricted to a normal subgroup counts, and gives the excluded exercises as examples, now including 6 and 13.\n3. Front matter `assumes`, for [[x.grp.actions.class-equation.12]], [[x.grp.actions.class-equation.06]] and [[grp.actions.eg-class-equation-of-a4]], nit. Nothing covered the sign homomorphism or $A_n$ as the even permutations. Fixed: [[grp.permutations.sign]] and [[grp.permutations.alternating-group]] are added with reasons, and Exercise 12(a) now cites [[grp.permutations.sign]] where it takes the kernel of the sign map.\n\n**Changed after the second attack.** [[x.grp.actions.class-equation.11]], [[x.grp.actions.class-equation.12]] and [[x.grp.actions.class-equation.15]] (one sentence or link each), the front matter and the technique entry above. These changes have not been re-examined by an attacker; no concrete claim changed, so the script is unchanged.\n\n**Script.** `checks/class_equation.py` asserts, with the lesson's convention for products, the concrete claims of: the pair (the classes and centralisers of $S_3$ and $D_4$, the conjugates computed in the text, the centres); the example on $A_4$ (the classes as listed, the centralisers, that the unions of classes of size dividing $12$ have sizes $1, 4, 12$ and are normal subgroups, and that the $3$-cycles form one class of $8$ in $S_4$); the example on affine maps (the three identities, symbolically); the witnesses of all five false statements (including that $D_4$ and $Q_8$ have $5$ and $1$ elements of order $2$, and the class counts of the groups of order at most $7$); and the answers to Exercises 1 (both forms of the class equation), 5, 6, 7 (for $n = 3$ to $12$), 10, 12, 13, 15 (for $p = 2$ with $D_4$ and $Q_8$, for $p = 3$ with both non-abelian groups of order $27$, and part (d), where it builds $H \\times C_p$ and $\\mathbb{F}_p^3 \\rtimes C_p$ for $p = 3$ and $p = 5$ and checks their centres, and the class sizes of $H \\times C_p$) and 16. For Exercise 6 it also finds the normal subgroups of $S_4$ by brute force over all subgroups. It also tests, without earning a mark, the general statements of the Statements section on ten small groups, the claim of Exercise 9 on six groups, the claim of Exercise 11 on five groups of prime power order, and the bound of Exercise 14 on ten groups.\n\n**Id change after merge.** The unit that proved that a non-trivial finite $p$-group has non-trivial centre from the class equation was first written as a proof with the id of the $p$-groups cluster. That cluster owns that id, so the unit is now the example `grp.actions.eg-centre-of-a-p-group`; its text is unchanged apart from the heading, and it remains `attacked`."
+    }
+  ],
+  "units": [
+    "grp.actions.pair-s3-and-d4-under-conjugation",
+    "grp.actions.conjugation-action",
+    "grp.actions.conjugacy-class",
+    "grp.actions.class-size-is-centraliser-index",
+    "grp.actions.class-equation",
+    "grp.actions.normal-subgroup-is-union-of-classes",
+    "grp.actions.normal-of-smallest-prime-order-is-central",
+    "grp.actions.inverse-of-class-is-class",
+    "grp.actions.conjugation-action.proof-check-the-axioms",
+    "grp.actions.conjugacy-class.proof-orbits-of-conjugation",
+    "grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation",
+    "grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly",
+    "grp.actions.class-equation.proof-orbit-equation-for-conjugation",
+    "grp.actions.normal-subgroup-is-union-of-classes.proof-closed-under-conjugation",
+    "grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper",
+    "grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group",
+    "grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate",
+    "grp.actions.eg-centre-of-a-p-group",
+    "grp.actions.eg-class-equation-of-a4",
+    "grp.actions.eg-affine-maps-of-the-line",
+    "grp.actions.false-class-equation-determines-group",
+    "grp.actions.false-number-of-classes-divides-order",
+    "grp.actions.false-same-order-means-conjugate",
+    "grp.actions.false-normal-of-prime-order-is-central",
+    "grp.actions.false-subgroup-of-smallest-prime-order-is-central",
+    "x.grp.actions.class-equation.01",
+    "x.grp.actions.class-equation.02",
+    "x.grp.actions.class-equation.03",
+    "x.grp.actions.class-equation.04",
+    "x.grp.actions.class-equation.05",
+    "x.grp.actions.class-equation.06",
+    "x.grp.actions.class-equation.07",
+    "x.grp.actions.class-equation.08",
+    "x.grp.actions.class-equation.09",
+    "x.grp.actions.class-equation.10",
+    "x.grp.actions.class-equation.11",
+    "x.grp.actions.class-equation.12",
+    "x.grp.actions.class-equation.13",
+    "x.grp.actions.class-equation.14",
+    "x.grp.actions.class-equation.15",
+    "x.grp.actions.class-equation.16"
+  ]
+}

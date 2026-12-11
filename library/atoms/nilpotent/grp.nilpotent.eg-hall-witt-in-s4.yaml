@@ -1,0 +1,25 @@
+id: grp.nilpotent.eg-hall-witt-in-s4
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (the Hall–Witt identity for three transpositions).** In $S_4$ take $x = (1\,2)$, $y = (1\,3)$, $z = (1\,4)$. Each is its own inverse. Two rules shorten the work. A conjugate $\sigma^\tau = \tau^{-1}\sigma\tau$ is found by replacing each entry $i$ in the cycles of $\sigma$ by $\tau^{-1}(i)$ ([[grp.permutations.conjugacy-is-cycle-type]]). And $[\sigma, \tau] = \sigma^{-1}\sigma^\tau$ by (C4).
+
+  *First factor.* $[x, y^{-1}] = [x, y] = x^{-1} x^y = (1\,2)(3\,2) = (1\,2\,3)$. Then $[(1\,2\,3), z] = (1\,3\,2)\,(1\,2\,3)^z = (1\,3\,2)(4\,2\,3) = (1\,3\,4)$. Conjugating by $y = (1\,3)$ swaps the entries $1$ and $3$: $[x, y^{-1}, z]^y = (3\,1\,4) = (1\,4\,3)$.
+
+  *Second factor.* $[y, z] = (1\,3)(4\,3) = (1\,3\,4)$. Then $[(1\,3\,4), x] = (1\,4\,3)(2\,3\,4) = (1\,4\,2)$, and conjugating by $z = (1\,4)$ gives $[y, z^{-1}, x]^z = (4\,1\,2) = (1\,2\,4)$.
+
+  *Third factor.* $[z, x] = (1\,4)(2\,4) = (1\,4\,2)$. Then $[(1\,4\,2), y] = (1\,2\,4)(3\,4\,2) = (1\,2\,3)$, and conjugating by $x = (1\,2)$ gives $[z, x^{-1}, y]^x = (2\,1\,3) = (1\,3\,2)$.
+
+  *The product.* $(1\,4\,3)(1\,2\,4) = (1\,2\,3)$, and $(1\,2\,3)(1\,3\,2) = e$, as the identity requires.
+
+  *The three words.* Here $u = x z x^{-1} y x = (1\,4\,2\,3)$, $v = y x y^{-1} z y = (1\,2\,3\,4)$ and $w = z y z^{-1} x z = (1\,3\,4\,2)$, and the three factors are $u^{-1}v$, $v^{-1}w$, $w^{-1}u$.
+
+  *Without the conjugations.* Since $x$, $y$, $z$ are their own inverses, the unconjugated factors $[x, y^{-1}, z]$, $[y, z^{-1}, x]$, $[z, x^{-1}, y]$ are $(1\,3\,4)$, $(1\,4\,2)$, $(1\,2\,3)$, computed above, and their product is $(1\,3\,4)(1\,4\,2)(1\,2\,3) = (1\,3)(2\,4) \ne e$. So the conjugations by $y$, $z$, $x$ cannot be dropped, even with the inverses kept. Because the three elements are involutions, this example says nothing about dropping the inverses; that is done in [[grp.nilpotent.false-jacobi-without-conjugates]].
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 467
+  last: 481
+references:
+- grp.nilpotent.false-jacobi-without-conjugates
+- grp.permutations.conjugacy-is-cycle-type

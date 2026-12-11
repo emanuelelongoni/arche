@@ -1,0 +1,43 @@
+id: x.grp.linear.iwasawa.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  Fix $x \in X$ and let $\varphi : N \to X$, $\varphi(n) = n \cdot x$. As in Exercise 8(b), $\varphi$ is a bijection with $\varphi(e) = x$, and for $s \in G_x$
+
+  $$s \cdot \varphi(n) = (sns^{-1}) \cdot (s \cdot x) = \varphi(sns^{-1}).$$
+
+  *$G_x$ is transitive on $N \setminus \lbrace e \rbrace$ by conjugation.* Let $m, n \in N \setminus \lbrace e \rbrace$. Then $\varphi(m)$ and $\varphi(n)$ are points other than $x$. By $2$-transitivity, applied to the pairs $(x, \varphi(m))$ and $(x, \varphi(n))$, some $s \in G$ fixes $x$ and sends $\varphi(m)$ to $\varphi(n)$. Then $\varphi(sms^{-1}) = s \cdot \varphi(m) = \varphi(n)$, so $sms^{-1} = n$.
+
+  *One prime order.* Conjugate elements have the same order, so all elements of $N \setminus \lbrace e \rbrace$ have one order. $N$ is not trivial, because $|N| = |X| \ge 2$. Let $p$ be a prime dividing $|N|$; by Cauchy's theorem ([[grp.actions.cauchy]]) $N$ has an element of order $p$, so every non-identity element has order $p$. No other prime divides $|N|$, by Cauchy's theorem again, so $N$ is a $p$-group.
+
+  *Abelian.* A non-trivial finite $p$-group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]). For $s \in G_x$, conjugation by $s$ is an automorphism of $N$, so it maps $Z(N)$ onto $Z(N)$. Take $z \in Z(N)$, $z \ne e$. Every $n \in N \setminus \lbrace e \rbrace$ is $szs^{-1}$ for some $s \in G_x$, hence lies in $Z(N)$. So $Z(N) = N$. $\blacksquare$
+
+  So $|X| = |N|$ is a power of a prime, and $N$ is an elementary abelian group. The two affine groups of [[grp.linear.false-perfect-two-transitive-is-simple]] are instances, with $N$ the translations.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 831
+  last: 853
+solves: x.grp.linear.iwasawa.12
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$);
+    [[tech.act-on-normal-subgroup-by-automorphisms]] ($G_x$ acting on $N$ by conjugation).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$);
+    [[tech.act-on-normal-subgroup-by-automorphisms]] ($G_x$ acting on $N$ by conjugation).'
+references:
+- grp.actions.cauchy
+- grp.linear.affine-two-transitive
+- grp.linear.false-perfect-two-transitive-is-simple
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.elementary-abelian
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    ($G_x$ acting on $N$ by conjugation).'
+  related_uses:
+  - Exercise 11(c) reaches the same conclusion from "abelian" in place of "$2$-transitive"; elementary
+    abelian groups are [[grp.pgroups.elementary-abelian]]; the translation subgroup of [[grp.linear.affine-two-transitive]].

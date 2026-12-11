@@ -1,0 +1,23 @@
+id: x.tech.fibres-are-cosets.11
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 11.** Put lines in order to prove that a subgroup $H$ of index $2$ in a group $G$, which may be infinite, is normal. Two of the lines do not belong.
+
+  - (A) Let $g \in G$. The left coset $gH$ and the right coset $Hg$ both contain $g$, and by the previous line each is the one of $H$ and $G \setminus H$ that contains $g$; so $gH = Hg$.
+  - (B) So $H$ is the kernel of the quotient map $G \to G/H$, and kernels are normal.
+  - (C) The right cosets of $H$ also partition $G$, and there are as many right cosets as left cosets, so by the same reasoning they are $H$ and $G \setminus H$.
+  - (D) Multiplying $gH = Hg$ on the right by $g^{-1}$ gives $g H g^{-1} = H$ for every $g \in G$, so $H$ is normal.
+  - (E) The left cosets of $H$ partition $G$ and there are two of them; one is $H$ itself, so the other is the complement $G \setminus H$.
+  - (F) Hence the partition of $G$ into left cosets and the partition into right cosets are the same, namely $H$ and $G \setminus H$.
+  - (G) Every element outside $H$ has order $2$, so it is its own inverse.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 438
+  last: 463
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

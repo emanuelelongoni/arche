@@ -1,0 +1,38 @@
+id: x.tech.recognise-a-product-from-inside.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The order has two prime factors, and Sylow counting often forces both Sylow subgroups to be normal; then the two pieces have coprime orders multiplying to $|G|$ and the group is their direct product.
+
+  Let $|G| = 99 = 3^2 \cdot 11$. The number $n_{11}$ of Sylow $11$-subgroups divides $9$ and is $\equiv 1 \pmod{11}$; of $1, 3, 9$ only $1$ qualifies. The number $n_3$ divides $11$ and is $\equiv 1 \pmod 3$; of $1, 11$ only $1$ qualifies, since $11 \equiv 2 \pmod 3$. So the Sylow subgroups $P$ (order $9$) and $Q$ (order $11$) are normal ([[grp.sylow.normal-iff-unique]]). Their orders are coprime, so $P \cap Q = \lbrace e \rbrace$, and $9 \cdot 11 = 99$, so $PQ = G$. Both are normal, so $G \cong P \times Q$ ([[grp.products.internal-direct-product]]). A group of order $9$ is abelian ([[grp.pgroups.order-p-squared]]) and $Q$ is cyclic, so $G$ is abelian.
+
+  There are two groups of order $9$, $C_9$ and $C_3 \times C_3$ ([[grp.classification.eg-order-9]]), so $G$ is $C_9 \times C_{11} \cong C_{99}$ or $C_3 \times C_3 \times C_{11}$. These are not isomorphic: the first has an element of order $99$, while every element of the second has order dividing $33$ ([[grp.products.order-in-product]]).
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 341
+  last: 358
+solves: x.tech.recognise-a-product-from-inside.03
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] to get the normal subgroups, then [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.narrow-the-sylow-count]] to get the normal subgroups, then [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.eg-order-9
+- grp.nilpotent.direct-product-of-sylows
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- grp.products.order-in-product
+- grp.sylow.eg-order-85
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] to get the normal subgroups, then [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.sylow.eg-order-85]], where the same counting makes a group cyclic; [[grp.nilpotent.direct-product-of-sylows]],
+    the general form; [[grp.sylow.order-pq]], where only one of the two Sylow subgroups is forced to be
+    normal.'

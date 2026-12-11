@@ -1,0 +1,35 @@
+id: x.grp.nilpotent.frattini-subgroup.13.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Write $|G| = p^k m$ with $p$ not dividing $m$, and let $P$ be a subgroup of order $p^k$, which exists by Sylow's theorem ([[grp.sylow.existence]]); if $k = 0$ then $P = \lbrace e \rbrace$. The index $[G : P] = m$ is not divisible by $p$.
+
+  Suppose $P \ne G$. Since $G$ is finite, $P$ lies in a maximal subgroup $M$, and by hypothesis $[G : M] = p$. By [[grp.cosets.index-multiplicative]],
+
+  $$m = [G : P] = [G : M]\,[M : P] = p\,[M : P] ,$$
+
+  so $p$ divides $m$, a contradiction. Hence $P = G$ and $|G| = p^k$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 800
+  last: 819
+solves: x.grp.nilpotent.frattini-subgroup.13
+techniques:
+- atom: tech.put-it-inside-a-maximal-subgroup
+  citation: '[[tech.put-it-inside-a-maximal-subgroup]].'
+references:
+- grp.cosets.index-multiplicative
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.frattini-supplement
+- grp.pgroups.maximal-subgroups
+- grp.sylow.existence
+- tech.put-it-inside-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.put-it-inside-a-maximal-subgroup]].'
+  related_uses:
+  - 'The converse is [[grp.pgroups.maximal-subgroups]]: every maximal subgroup of a finite $p$-group has
+    index $p$. The same move, with the normaliser of a Sylow subgroup in place of the Sylow subgroup,
+    shows that a finite group whose maximal subgroups are all normal is nilpotent ([[grp.nilpotent.finite-characterisation]]).
+    Proof A of [[grp.nilpotent.frattini-supplement]] makes the move with $H$.'

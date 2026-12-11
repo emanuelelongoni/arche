@@ -1,0 +1,20 @@
+id: grp.pgroups.eg-normaliser-chain-in-heisenberg
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (a normaliser chain in the Heisenberg group of order 27).** Let $G$ be the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$ ([[grp.zoo.heisenberg-p]]), written as triples $(a, b, c)$ for the matrix with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$, so that
+
+  $$(a, b, c)(a', b', c') = (a + a',\ b + b',\ c + c' + a b') .$$
+
+  The identity is $(0, 0, 0)$ and the centre is $\lbrace (0, 0, c) \rbrace$. Let $x = (1, 0, 0)$ and $H = \langle x \rangle = \lbrace (0,0,0), (1,0,0), (2,0,0) \rbrace$, a subgroup of order $3$ not inside the centre. For $g = (a, b, c)$ one computes $g x g^{-1} = (1, 0, -b)$, so $g$ normalises $H$ exactly when $b = 0$:
+
+  $$N_G(H) = \lbrace (a, 0, c) \rbrace ,$$
+
+  of order $9$. That is the kernel of the homomorphism $(a, b, c) \mapsto b$ onto $\mathbb{F}_3$, so it is normal, and its normaliser is $G$. The chain is $H < N_G(H) < G$, of orders $3, 9, 27$.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 360
+  last: 370
+references:
+- grp.zoo.heisenberg-p

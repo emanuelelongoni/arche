@@ -1,0 +1,37 @@
+id: grp.foundations.finite-subset-generates.proof-collect-the-letters
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that a finite part of any generating set suffices.**
+
+  *Idea.* Write each of finitely many generators as a word in $X$. Only finitely many letters occur, and they already generate.
+
+  *Part 1.* Since $G$ is finitely generated, $G = \langle g_1, \dots, g_n \rangle$ for some $g_1, \dots, g_n$. Since $G = \langle X \rangle$, each $g_i$ is the value of a word in $X$ ([[grp.foundations.generated-subgroup]], part 2). Each word has finitely many letters; let $F$ be the set of elements of $X$ that occur in at least one of these $n$ words. Then $F$ is a finite subset of $X$, and each $g_i$ is the value of a word in $F$, so $g_i \in \langle F \rangle$. By part 1 of [[grp.foundations.check-on-generators]], $G = \langle g_1, \dots, g_n \rangle \le \langle F \rangle$. So $F$ generates $G$.
+
+  *Part 2.* Among the subsets of the finite set $F$ that generate $G$ (there is at least one, $F$ itself) choose one, $F_0$, with as few elements as possible. No proper subset of $F_0$ generates $G$, since it would have fewer elements. So $F_0$ is a finite irredundant generating set contained in $X$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 312
+  last: 323
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.check-on-generators]]
+    (part 1), [[grp.foundations.generating-set]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.check-on-generators]]
+    (part 1), [[grp.foundations.generating-set]].'
+- atom: grp.foundations.generating-set
+  citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.check-on-generators]]
+    (part 1), [[grp.foundations.generating-set]].'
+legacy_target: grp.foundations.finite-subset-generates
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.generated-subgroup
+- grp.foundations.generating-set
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.check-on-generators]] (part 1),
+    [[grp.foundations.generating-set]].'
+  packaging:
+  - Direct; part 2 chooses an object of least size.

@@ -1,0 +1,44 @@
+id: grp.homs.centre-characteristic.proof-push-the-property
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups described without choices: push the description through $f$.**
+
+  *Idea.* Each subgroup is the set of elements, or the only subgroup, with a property stated in terms of multiplication alone; an automorphism carries an element or subgroup with the property to one with the property.
+
+  Let $f \in \operatorname{Aut}(G)$. In each part we show $f(H) \subseteq H$ for the subgroup $H$ in question, which is the definition.
+
+  *1.* Let $z \in Z(G)$ and $y \in G$. Since $f$ is onto, $y = f(x)$ for some $x \in G$. Then
+
+  $$f(z)\, y = f(z) f(x) = f(zx) = f(xz) = f(x) f(z) = y\, f(z),$$
+
+  using that $f$ is a homomorphism and that $z$ commutes with $x$. So $f(z)$ commutes with every $y \in G$, that is $f(z) \in Z(G)$.
+
+  *2.* The restriction of $f$ to $H$ is an injective homomorphism from $H$ onto the subgroup $f(H)$ ([[grp.homs.kernel-image-subgroups]]), so $f(H) \cong H$. By hypothesis the only subgroup of $G$ isomorphic to $H$ is $H$, so $f(H) = H$. If $H$ is the only subgroup of its order, then in particular it is the only subgroup isomorphic to it, since isomorphic groups have the same order.
+
+  *3.* Let $T = \lbrace x \in G : x^m = e \rbrace$, assumed to be a subgroup. For $x \in T$, $f(x)^m = f(x^m) = f(e) = e$ by [[grp.homs.hom-preserves-structure]], so $f(x) \in T$. $\blacksquare$
+
+
+  Part 3 never used that $f$ is bijective, so a set $T$ of this kind is fully invariant when it is a subgroup. Part 1 used that $f$ is onto, at "$y = f(x)$", and only there: the centre is carried into itself by every surjective endomorphism, and Exercise 9 shows the step cannot be skipped.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 299
+  last: 320
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
+- atom: grp.homs.kernel-image-subgroups
+  citation: '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
+legacy_target: grp.homs.centre-characteristic
+references:
+- grp.cosets.centre
+- grp.homs.hom-preserves-structure
+- grp.homs.kernel-image-subgroups
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
+  packaging:
+  - Direct, in three parts.

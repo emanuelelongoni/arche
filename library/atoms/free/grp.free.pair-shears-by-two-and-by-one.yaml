@@ -1,0 +1,43 @@
+id: grp.free.pair-shears-by-two-and-by-one
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Two pairs of shears of the plane.**
+
+  Divide the plane, with the two diagonals $|x| = |y|$ removed, into two regions:
+
+  $$A = \lbrace (x, y) : |x| > |y| \rbrace, \qquad B = \lbrace (x, y) : |x| < |y| \rbrace .$$
+
+  $A$ is the pair of opposite sectors around the $x$-axis, $B$ the pair around the $y$-axis. The point $(0, 1)$ lies in $B$ and $(1, 0)$ in $A$.
+
+  *Case 1: shears by two.* Let
+
+  $$a = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = T^2, \qquad b = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} = L^2 .$$
+
+  Then $a^n (x, y) = (x + 2ny,\ y)$ and $b^n (x, y) = (x,\ y + 2nx)$ for every integer $n$. Take a point of $B$, say $(0, 1)$. Then $a (0, 1) = (2, 1)$, which lies in $A$. Apply $b^{-1}$: $b^{-1} (2, 1) = (2, 1 - 4) = (2, -3)$, back in $B$. Apply $a^2$: $a^2 (2, -3) = (2 - 12, -3) = (-10, -3)$, in $A$ again. Each time the coordinate that was the smaller becomes the larger, and the numbers grow. This is no accident of the point chosen: if $|x| < |y|$ and $n \ne 0$, then $|x + 2ny| \ge 2|n||y| - |x| \ge 2|y| - |x| > |y|$, so every non-zero power of $a$ throws all of $B$ into $A$; in the same way every non-zero power of $b$ throws all of $A$ into $B$.
+
+  *Case 2: shears by one.* Now take $T$ and $L$ themselves, with $T^n (x, y) = (x + ny, y)$ and $L^n (x, y) = (x, y + nx)$. The point $(-1, 2)$ lies in $B$, and $T(-1, 2) = (1, 2)$ is still in $B$. The point $(2, -1)$ lies in $A$, and $L (2, -1) = (2, 1)$ is still in $A$. So the regions are not thrown across. And here is a product of three factors:
+
+  $$T L^{-1} T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} .$$
+
+  This is the rotation of the plane through a quarter turn (clockwise). Its square is $-I$ and its fourth power is $I$. So the word $(x\, y^{-1} x)^4$ in two symbols, which written out is $x\, y^{-1} x^2 y^{-1} x^2 y^{-1} x^2 y^{-1} x$, a non-empty reduced word of twelve letters, has value $I$ when $x \mapsto T$, $y \mapsto L$.
+
+  **Prompt.** In Case 2 a non-empty reduced word in the two matrices has value $I$. Could that happen in Case 1? Take a reduced word in $a$ and $b$ that begins and ends with a power of $a$, such as $a^2 b^{-1} a$, and ask where it sends the point $(0, 1)$. What property of the regions $A$ and $B$ decides the answer, and where does Case 2 lack it?
+
+  <details>
+  <summary>What the two cases share, and where they part</summary>
+
+  Both pairs consist of a shear along the $x$-axis and a shear along the $y$-axis, both matrices of each pair have infinite order, and neither pair commutes. They part at the regions. In Case 1, every non-zero power of $a$ maps $B$ into $A$ and every non-zero power of $b$ maps $A$ into $B$. So a word such as $a^2 b^{-1} a$ sends the point $(0, 1)$ of $B$ first into $A$, then into $B$, then into $A$: the image $(-10, -3)$ lies in $A$, and $(0, 1)$ does not, so the word does not act as the identity. Nothing in this used the particular exponents. Every reduced word that begins and ends with a power of $a$ sends $B$ into $A$, so it is not the identity; and any other non-empty reduced word can be brought to that shape by conjugating with a power of $a$. Hence no non-empty reduced word in $a$ and $b$ has value $I$: the two matrices are a free basis of the group they generate.
+
+  In Case 2 the inequality fails: $|x + ny| \ge |n||y| - |x|$ is only greater than $|y|$ when $|n||y| > |x| + |y|$, which $|n| = 1$ does not give. The regions leak, and through the leak comes a relation.
+
+  The argument of Case 1 is the *ping-pong lemma* ([[grp.free.ping-pong]]). The rest of the lesson states it in the forms that are used, for elements and for subgroups, and plays the game in the plane, on the irrational numbers, on the reduced words of a free group and, in a different form, on vectors of integers modulo $3$.
+
+  </details>
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 110
+  last: 143
+references:
+- grp.free.ping-pong

@@ -1,0 +1,32 @@
+id: x.grp.cosets.quotient-group.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** There are three: $N = \langle (2,0) \rangle$, $M = \langle (0,1) \rangle$, $L = \langle (2,1) \rangle$. $G/N \cong V_4$, $G/M \cong C_4$, $G/L \cong C_4$.
+
+  A subgroup of order $2$ is $\lbrace 0, x \rbrace$ with $x$ of order $2$. The elements of order $2$ are those $(a, b) \ne (0, 0)$ with $2a \equiv 0 \pmod 4$, that is $a \in \lbrace 0, 2 \rbrace$: they are $(2,0)$, $(0,1)$ and $(2,1)$. All subgroups are normal since $G$ is abelian, and each quotient has order $4$.
+
+  - $G/N$: $2(a,b) = (2a, 0) \in N$ for every $(a, b)$, so every coset has order at most $2$, and the quotient is not cyclic: $V_4$.
+  - $G/M$: $k(1,0) = (k, 0) \in M$ only when $4$ divides $k$, so $(1,0) + M$ has order $4$: $C_4$.
+  - $G/L$: $2(1,0) = (2,0) \notin L$ and $4(1,0) = (0,0) \in L$, so $(1,0) + L$ has order $4$: $C_4$.
+
+  The three subgroups are isomorphic and the quotients are not all isomorphic: this is the witness of [[grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients]].
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 800
+  last: 821
+solves: x.grp.cosets.quotient-group.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.invariant-factors
+- grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The groups of order $4$ are told apart by element orders again in Exercise 3; the invariant that separates
+    $N$ from $M$ inside $G$ (being twice an element) is the subject of [[grp.abelian.invariant-factors]].

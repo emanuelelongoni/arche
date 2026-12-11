@@ -1,0 +1,15 @@
+id: grp.actions.false-kernel-of-coset-action-is-h.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $G = S_3$ and $H = \langle (1\,2) \rangle$. By Case 1 of the pair the action on the three cosets is the action on $\lbrace 1, 2, 3 \rbrace$, which is faithful: the kernel is $\lbrace e \rbrace \ne H$. Here $[G:H] = 3$, while the kernel has index $6$.
+
+  *Where the argument fails.* An element $h \in H$ fixes the coset $H$, but it fixes $aH$ only when $a^{-1}ha \in H$. The kernel is the intersection of all the stabilisers $aHa^{-1}$ ([[grp.actions.coset-action]], part 5), which equals $H$ exactly when $H$ is normal, since $H$ is then its own core, and otherwise the core is a smaller normal subgroup.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 511
+  last: 519
+refutes: grp.actions.false-kernel-of-coset-action-is-h
+references:
+- grp.actions.coset-action

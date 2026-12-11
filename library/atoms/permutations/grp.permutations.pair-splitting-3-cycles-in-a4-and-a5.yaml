@@ -1,0 +1,37 @@
+id: grp.permutations.pair-splitting-3-cycles-in-a4-and-a5
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **The two $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$, seen from inside $A_4$ and from inside $A_5$.**
+
+  *Case 1: in $S_4$.* Write $x = (1\,2\,3)$ and $y = (1\,3\,2)$. Writing $y$ under $x$ and reading off where each entry goes gives one permutation carrying $x$ to $y$: $1 \mapsto 1$, $2 \mapsto 3$, $3 \mapsto 2$, $4 \mapsto 4$, that is $(2\,3)$, and $(2\,3)\,x\,(2\,3)^{-1} = (1\,3\,2)$. The permutations of $S_4$ commuting with $x$ are $e$, $x$ and $x^2$: the formula $\prod_i i^{m_i} m_i!$ of [[grp.permutations.centraliser-of-permutation]], where $m_i$ is the number of cycles of length $i$, fixed points counted as cycles of length $1$, gives $3 \cdot 1 = 3$ of them. So the permutations carrying $x$ to $y$ form the coset $(2\,3)\lbrace e, x, x^2 \rbrace$, and they are
+
+  $$(2\,3), \qquad (2\,3)(1\,2\,3) = (1\,3), \qquad (2\,3)(1\,3\,2) = (1\,2).$$
+
+  All three are odd. So no even permutation carries $x$ to $y$, and $x$ and $y$ are not conjugate in $A_4$. Conjugating $x$ by the four even permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ gives
+
+  $$(1\,2\,3), \qquad (1\,4\,2), \qquad (1\,3\,4), \qquad (2\,4\,3),$$
+
+  one $3$-cycle leaving each of the points $4, 3, 2, 1$ unmoved, and these four are the whole class of $x$ in $A_4$, since that class has $12 / 3 = 4$ elements. The other four $3$-cycles are the inverses of these, and they form a second class of $A_4$: since $g x^{-1} g^{-1} = (g x g^{-1})^{-1}$, the inverses of the elements of a class form a class, and this one is disjoint from the first.
+
+  *Case 2: in $S_5$.* The same $x = (1\,2\,3)$ now leaves two points unmoved, $4$ and $5$, and the odd permutation $(4\,5)$ commutes with $x$. The permutations of $S_5$ commuting with $x$ number $3 \cdot 1^2 \cdot 2! = 6$; they are $e, x, x^2$ and $(4\,5), x(4\,5), x^2(4\,5)$. The permutations carrying $x$ to $y$ form the coset of this set through $(2\,3)$:
+
+  $$(2\,3),\quad (1\,3),\quad (1\,2),\quad (2\,3)(4\,5),\quad (1\,3)(4\,5),\quad (1\,2)(4\,5).$$
+
+  Three are odd and three are even. So $x$ and $y$ are conjugate in $A_5$, for instance by $(2\,3)(4\,5)$.
+
+  **Prompt.** In both cases the permutations carrying $x$ to $y$ form a coset of the set of permutations commuting with $x$. What decides whether that coset contains an even permutation? What is different about $(1\,2\,3)$ in $S_4$ and in $S_5$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the conjugators form a coset $\sigma C$, where $C$ is the centraliser of $x$ in $S_n$. If every element of $C$ is even, every element of $\sigma C$ has the sign of $\sigma$; if $C$ contains an odd element $c$, then $\sigma$ and $\sigma c$ have opposite signs and one of them is even. In $S_4$ the centraliser of $(1\,2\,3)$ is $\lbrace e, x, x^2 \rbrace$, all even, so the parity of the conjugator is forced and here it is odd. In $S_5$ the spare points $4$ and $5$ give the odd element $(4\,5)$ of the centraliser, which repairs the parity of any conjugator. So whether a class of $S_n$ stays whole in $A_n$ depends on one question about $x$: does some odd permutation commute with it?
+
+  </details>
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 106
+  last: 133
+references:
+- grp.permutations.centraliser-of-permutation

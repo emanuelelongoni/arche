@@ -1,0 +1,39 @@
+id: x.grp.order.well-defined-map.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) to (e) true; (f) false.
+
+  (a) For $g \in G$ and $k \ge 1$, $(g x g^{-1})^k = g x^k g^{-1}$, because the inner factors $g^{-1} g$ cancel. So $(g x g^{-1})^k = e$ exactly when $x^k = e$, and the two elements have the same order, finite or infinite.
+
+  (b) $\sigma (a_1\, \dots\, a_k) \sigma^{-1} = (\sigma(a_1)\, \dots\, \sigma(a_k))$: both sides send $\sigma(a_i)$ to $\sigma(a_{i+1})$, indices read cyclically, and fix every other point. Conjugating a product of disjoint cycles conjugates each cycle, so the lengths of the cycles do not change.
+
+  (c) The number of fixed points is the number of cycles of length $1$ in the cycle type, so this follows from (b). Directly: $\sigma x \sigma^{-1}$ fixes $\sigma(a)$ exactly when $x$ fixes $a$.
+
+  (d) $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ for $2 \times 2$ matrices, by writing out both diagonals. So $\operatorname{tr}(P A P^{-1}) = \operatorname{tr}(A P^{-1} P) = \operatorname{tr}(A)$.
+
+  (e) $\det(P A P^{-1}) = \det P \det A (\det P)^{-1} = \det A$.
+
+  (f) Let $A$ be the diagonal matrix with entries $1, 2$ and $P$ the matrix that swaps the two coordinates, with rows $(0, 1)$ and $(1, 0)$. Then $P^{-1} = P$, and $P A P^{-1}$ is the diagonal matrix with entries $2, 1$. The top-left entries are $1$ and $2$.
+
+  **Marking.** The true/false verdicts are fixed. For (f), any conjugate pair with different top-left entries is accepted.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 537
+  last: 571
+solves: x.grp.order.well-defined-map.05
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - Part (b) is half of [[grp.permutations.conjugacy-is-cycle-type]]; the other half says the induced
+    map on the classes of $S_n$ is injective. Functions constant on conjugacy classes are the class functions
+    of representation theory, of which the trace of a representation, (d), is the first example. Part
+    (f) is the usual way a coordinate-dependent quantity fails to be an invariant.

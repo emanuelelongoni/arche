@@ -1,0 +1,29 @@
+id: x.grp.order.poset.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *If.* Let $G = \langle a \rangle$ have order $p^k$ with $k \ge 1$. Its subgroups are the $\langle a^{p^{k-j}} \rangle$ of order $p^j$ for $0 \le j \le k$, and the one of order $p^i$ lies in the one of order $p^j$ when $i \le j$ ([[grp.foundations.subgroups-of-cyclic]]). So the subgroups form a chain, and the proper ones form a non-empty chain with greatest element $\langle a^p \rangle$ of order $p^{k-1}$.
+
+  *Only if.* Let $M$ be the greatest proper subgroup of $G$. Since $M$ is proper, choose $g \in G$ with $g \notin M$. The subgroup $\langle g \rangle$ does not lie in $M$, and every proper subgroup lies in $M$, so $\langle g \rangle$ is not proper: $G = \langle g \rangle$ is cyclic. It is not trivial, since the trivial group has no proper subgroup. It is not infinite: then $G$ would be a copy of $\mathbb{Z}$, whose proper subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ lie in no common proper subgroup, since a subgroup containing $2$ and $3$ contains $3 - 2 = 1$. So $G$ is cyclic of finite order $n \ge 2$. If two distinct primes $p, q$ divided $n$, the subgroups of orders $n/p$ and $n/q$ would be proper, and a subgroup containing both would have order divisible by $n/p$ and by $n/q$ (Lagrange's theorem, [[grp.cosets.lagrange]]), hence by their least common multiple, which is $n$; so it would be $G$, and there would be no greatest proper subgroup. So $n$ is a power of one prime. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 769
+  last: 784
+solves: x.grp.order.poset.11
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.order.false-unique-maximal-is-greatest
+- grp.pgroups.burnside-basis
+annotations:
+  technique_note:
+  - None from the registry. The key step reads "greatest" as "contains every proper subgroup", applies
+    it to the cyclic subgroup of an element outside $M$, and settles the cyclic case by divisibility.
+  related_uses:
+  - Dually, a finite group has a least non-trivial subgroup only when it is a $p$-group with exactly one
+    subgroup of order $p$ (Exercise 13). A group with exactly one maximal subgroup is cyclic of prime
+    power order when it is finite; the infinite group $\mathbb{Q} \times C_2$ of [[grp.order.false-unique-maximal-is-greatest]]
+    has exactly one maximal subgroup and no greatest proper subgroup. The Frattini subgroup, the intersection
+    of the maximal subgroups, appears in [[grp.pgroups.burnside-basis]].

@@ -1,0 +1,19 @@
+id: grp.series.chief-factor-centraliser-properties
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (centralisers of chief factors).** Let $K \le H$ be normal subgroups of a group $G$, and write $C = C_G(H/K)$.
+
+  1. $C$ is a normal subgroup of $G$ containing $K$, and $C/K = C_{G/K}(H/K)$. The map sending $g$ to the automorphism $hK \mapsto g \cdot (hK)$ is a homomorphism $G \to \operatorname{Aut}(H/K)$ with kernel $C$, so $G/C$ is isomorphic to a subgroup of $\operatorname{Aut}(H/K)$.
+  2. Let $H/K$ be a chief factor. If $H/K$ is abelian then $H \le C$. If $H/K$ is not abelian then $H \cap C = K$.
+  3. Let $H/K$ be a central chief factor. Then $H/K$ has prime order.
+  4. If $K' \le H'$ are normal subgroups of $G$ with $H/K \cong_G H'/K'$, then $C_G(H/K) = C_G(H'/K')$.
+
+  The converse of part 3 fails: $A_3/1$ is a chief factor of $S_3$ of order $3$ that is not central. The converse of part 4 fails even for chief factors that are isomorphic as groups ([[grp.series.false-equal-centralisers-means-g-isomorphic]]). By part 4 and the chief Jordan–Hölder theorem, the multiset of centralisers of the factors of a chief series does not depend on the chief series chosen.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 265
+  last: 274
+references:
+- grp.series.false-equal-centralisers-means-g-isomorphic

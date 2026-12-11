@@ -1,0 +1,15 @@
+id: grp.order.false-maximal-antichain-meets-chains.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $P = \lbrace a, b, c, d \rbrace$ with $a < c$, $b < c$, $b < d$ and no other relations between distinct elements. The antichain $\lbrace a, d \rbrace$ is maximal: $b$ is comparable with $d$, and $c$ with $a$, so neither can be added. The chain $\lbrace b, c \rbrace$ is maximal: $a$ is incomparable with $b$, and $d$ with $c$. The two are disjoint.
+
+  *Where the argument fails.* The levels of [[grp.order.height-and-levels]] are $L_0 = \lbrace a, b \rbrace$ and $L_1 = \lbrace c, d \rbrace$, and each meets every maximal chain, since a maximal chain of this poset has one element in each level. But $\lbrace a, d \rbrace$ takes one element from each level; it is maximal as an antichain without being a level. Being maximal says nothing can be added; it does not say that every chain is crossed.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 466
+  last: 474
+refutes: grp.order.false-maximal-antichain-meets-chains
+references:
+- grp.order.height-and-levels

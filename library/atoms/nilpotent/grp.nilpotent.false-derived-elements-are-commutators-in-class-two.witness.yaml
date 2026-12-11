@@ -1,0 +1,23 @@
+id: grp.nilpotent.false-derived-elements-are-commutators-in-class-two.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  Let $R$ be $\mathbb{Z}$ or $\mathbb{F}_p$. Take $A = R^4$, let $W = R^6$ with coordinates indexed by the pairs $ij$ with $1 \le i < j \le 4$, and $\beta(a, a')_{ij} = a_i a'_j$. By [[grp.nilpotent.generalised-heisenberg]], $G = A \times W$ is a group of class at most $2$ with
+
+  $$[(a, w), (a', w')] = (0, \omega), \qquad \omega_{ij} = a_i a'_j - a_j a'_i .$$
+
+  Taking $a = e_i$, $a' = e_j$ gives $\omega = e_{ij}$, so $G' = \lbrace 0 \rbrace \times W$. The element $(0, e_{12} + e_{34}) = [e_1, e_2][e_3, e_4]$ (with $e_i$ standing for $(e_i, 0)$) lies in $G'$. It is not a commutator. For every commutator, the quantity
+
+  $$\mathrm{Pf}(\omega) = \omega_{12}\omega_{34} - \omega_{13}\omega_{24} + \omega_{14}\omega_{23}$$
+
+  is $0$: substituting $\omega_{ij} = a_i a'_j - a_j a'_i$ and expanding gives twelve products, which cancel in pairs, as an identity of polynomials with integer coefficients, so it holds in every commutative ring. For $e_{12} + e_{34}$, $\mathrm{Pf} = 1 \cdot 1 - 0 + 0 = 1 \ne 0$. With $R = \mathbb{F}_2$ the witness has order $2^{10}$, and $G/Z(G) \cong \mathbb{F}_2^4$: an element $(a, w)$ with $a_i \ne 0$ does not commute with $(e_j, 0)$ for any $j \ne i$. With $R = \mathbb{Z}$ it is the free nilpotent group of class $2$ on four generators; that identification is not used or proved here.
+
+  *Where the argument fails.* Identity 1 combines two commutators into one only when they share a variable: $[x, y][x, z] = [x, yz]$. The product $[e_1, e_2][e_3, e_4]$ involves four independent directions, and a single commutator $(0, \omega)$ only ever has $\omega$ of the form $a \wedge a'$, which lies on the quadric $\mathrm{Pf} = 0$. With three generators modulo the centre, every element of $W \cong R^3$ is of that form (Exercise 12), and no such obstruction exists.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 446
+  last: 462
+refutes: grp.nilpotent.false-derived-elements-are-commutators-in-class-two
+references:
+- grp.nilpotent.generalised-heisenberg

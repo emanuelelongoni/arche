@@ -1,0 +1,33 @@
+id: grp.zoo.q-mod-z-torsion.proof-clear-the-denominator
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.q-mod-z-torsion]] (clear the denominator).**
+
+  *Idea.* A multiple of a fraction is an integer exactly when the multiplier clears the reduced denominator.
+
+  *Part 1.* Let $a/b$ be reduced and $k \ge 1$. Then $k \cdot \overline{a/b} = 0$ exactly when $ka/b$ is an integer, that is when $b$ divides $ka$, that is when $b$ divides $k$ (as $\gcd(a, b) = 1$). The least such $k$ is $b$. Every class has a reduced representative, so every order is finite; $\overline{1/b}$ has order $b$; and a group with elements of every order $b \ge 1$ is infinite.
+
+  *Part 2.* Let $T_n$ be the set of $x \in \mathbb{Q}/\mathbb{Z}$ with $nx = 0$. If $\overline{a/b} \in T_n$ with $a/b$ reduced, then $b$ divides $n$ by Part 1, so $a/b = a(n/b) \cdot (1/n)$ and $\overline{a/b} \in \langle \overline{1/n} \rangle$. Conversely $n \cdot \overline{k/n} = 0$. So $T_n = \langle \overline{1/n} \rangle$, which is cyclic of order $n$ because $\overline{1/n}$ has order $n$. Now let $H$ be any subgroup of order $n$. By [[grp.cosets.lagrange]] every $h \in H$ has $nh = 0$, so $H \subseteq T_n$. Both have $n$ elements, so $H = T_n$.
+
+  *Part 3.* By Part 1, the order of $\overline{a/b}$ (reduced) is a power of $p$ exactly when $b$ is, that is when $a/b \in \mathbb{Z}[1/p]$. So $\mathbb{Z}(p^\infty)$ is the image of $\mathbb{Z}[1/p]$ in $\mathbb{Q}/\mathbb{Z}$. The set $\mathbb{Z}[1/p]$ is a subgroup of $\mathbb{Q}$ (it is $S_{1,M}$ for the sequence with $m_p = \infty$ and all other entries $0$; see [[grp.zoo.q-subgroup-classification]]), and it is the union of the $\langle 1/p^n \rangle$. Taking images, $\mathbb{Z}(p^\infty)$ is a subgroup and the union of the $L_n$; and $L_n$ has order $p^n$ by Part 1. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 353
+  last: 367
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]]; [[grp.zoo.q-subgroup-classification]], Part 2, for one subgroup.'
+- atom: grp.zoo.q-subgroup-classification
+  citation: '[[grp.cosets.lagrange]]; [[grp.zoo.q-subgroup-classification]], Part 2, for one subgroup.'
+legacy_target: grp.zoo.q-mod-z-torsion
+references:
+- grp.cosets.lagrange
+- grp.zoo.q-mod-z-torsion
+- grp.zoo.q-subgroup-classification
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]]; [[grp.zoo.q-subgroup-classification]], Part 2, for one subgroup.'
+  packaging:
+  - Direct.

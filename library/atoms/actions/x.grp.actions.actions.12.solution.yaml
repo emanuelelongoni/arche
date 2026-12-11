@@ -1,0 +1,26 @@
+id: x.grp.actions.actions.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing expression is $f(h^{-1} \cdot (g^{-1} \cdot x))$.
+
+  It is the definition of $h \cdot f$, applied at the point $g^{-1} \cdot x$. The equality after it holds because $h^{-1} \cdot (g^{-1} \cdot x) = (h^{-1} g^{-1}) \cdot x$ by the second law of the action on $X$, and $h^{-1} g^{-1} = (gh)^{-1}$ in any group. The inverse reverses the order of the factors a second time, and that undoes the reversal found in Exercise 10. The first law is $(e \cdot f)(x) = f(e^{-1} \cdot x) = f(x)$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 578
+  last: 596
+solves: x.grp.actions.actions.12
+techniques: []
+references:
+- grp.actions.eg-permuting-variables
+annotations:
+  technique_note:
+  - None from the registry. The step is the definition, then the second law, then the rule for the inverse
+    of a product.
+  related_uses:
+  - 'The same inverse appears in the action of $G$ on itself by $g \cdot x = x g^{-1}$ (Exercise 3(b)).
+    It is also behind [[grp.actions.eg-permuting-variables]]: read a polynomial $f$ as a function of the
+    point $a = (a_1, \dots, a_n)$, and let $\sigma$ act on points by moving the entry in place $i$ to
+    place $\sigma(i)$; then $f(\sigma^{-1} \cdot a) = f(a_{\sigma(1)}, \dots, a_{\sigma(n)})$, which is
+    the rule that replaces each $x_i$ by $x_{\sigma(i)}$.'

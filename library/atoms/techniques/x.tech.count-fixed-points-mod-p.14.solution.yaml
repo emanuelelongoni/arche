@@ -1,0 +1,38 @@
+id: x.tech.count-fixed-points-mod-p.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A count modulo $p$ is wanted, the Sylow subgroups form a set whose size is known modulo $p$ (Problem 2), and a $p$-group, $Q$, can act on it by conjugation. The question is then whether the fixed points are exactly the Sylow subgroups containing $Q$.
+
+  Let $\Omega$ be the set of Sylow $p$-subgroups of $G$, so $|\Omega| \equiv 1 \pmod p$ by [[grp.sylow.counting]]. Let $Q$ act on $\Omega$ by conjugation. Since $Q$ is a $p$-group, $|\operatorname{Fix}_Q(\Omega)| \equiv |\Omega| \equiv 1 \pmod p$. It remains to show that $R \in \Omega$ is fixed by $Q$ exactly when $Q \le R$.
+
+  If $Q \le R$ then $x R x^{-1} = R$ for every $x \in Q$, so $R$ is fixed. Conversely, let $R$ be fixed, so $Q \le N_G(R)$. In $N_G(R)$ the subgroup $R$ is normal, so $QR$ is a subgroup of order $|Q||R| / |Q \cap R|$ ([[grp.cosets.product-formula]]), a power of $p$. It contains $R$, whose order is the largest power of $p$ dividing $|G|$, so $QR = R$, and $Q \le R$.
+
+  Taking $Q = \lbrace e \rbrace$ recovers $n_p \equiv 1$; taking $Q$ a Sylow subgroup gives $1$, since a Sylow subgroup lies in no Sylow subgroup but itself. In $S_4$ with $p = 2$: $\langle (1\,2) \rangle$ lies in one of the three Sylow $2$-subgroups, and $\langle (1\,2)(3\,4) \rangle$ in all three.
+
+  The argument needs $R$ to be a Sylow subgroup; with $p$-subgroups of a smaller order in place of Sylow subgroups the identification of the fixed points fails (the third false statement above).
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 506
+  last: 527
+solves: x.tech.count-fixed-points-mod-p.14
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.cosets.product-formula
+- grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+- grp.sylow.counting
+- grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - '[[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]; [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]],
+    where a Sylow subgroup acts on the Sylow subgroups and its fixed points are identified in the same
+    way.'

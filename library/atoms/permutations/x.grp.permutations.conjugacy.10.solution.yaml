@@ -1,0 +1,34 @@
+id: x.grp.permutations.conjugacy.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  A transposition $t$ commutes with $\sigma$ exactly when $\sigma t \sigma^{-1} = t$, and $\sigma (a\,b) \sigma^{-1} = (\sigma(a)\,\sigma(b))$ by [[grp.permutations.conjugation-relabels]]. So it suffices in each case to find a transposition $(a\,b)$ with $(\sigma(a)\,\sigma(b)) \ne (a\,b)$, that is, with $\lbrace \sigma(a), \sigma(b) \rbrace \ne \lbrace a, b \rbrace$.
+
+  (a) Let $(a\,b\,c\,\dots)$ be a cycle of $\sigma$ of length at least $3$, so $\sigma(a) = b$, $\sigma(b) = c$, and $a, b, c$ are distinct. Then $\sigma(a\,b)\sigma^{-1} = (b\,c) \ne (a\,b)$, since $c \notin \lbrace a, b \rbrace$.
+
+  (b) Let $(a\,b)$ and $(c\,d)$ be two cycles of $\sigma$ of length $2$; the four points are distinct. Take $t = (a\,c)$. Then $\sigma t \sigma^{-1} = (b\,d) \ne (a\,c)$.
+
+  (c) Let $\sigma = (a\,b)$. Since $n \ge 3$ there is a point $c \notin \lbrace a, b \rbrace$, and $\sigma(c) = c$. Take $t = (a\,c)$. Then $\sigma t \sigma^{-1} = (b\,c) \ne (a\,c)$.
+
+  (d) A permutation other than $e$ either has a cycle of length at least $3$, or all its cycles have length at most $2$ and at least one has length $2$; in the second case it has at least two cycles of length $2$, or exactly one, in which case it is a single transposition. So (a), (b) and (c) cover every $\sigma \ne e$ when $n \ge 3$, and no such $\sigma$ is central. The identity is central. So $Z(S_n) = \lbrace e \rbrace$. Case (c) is where $n \ge 3$ is used: in $S_2$ the transposition $(1\,2)$ is central.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 709
+  last: 735
+solves: x.grp.permutations.conjugacy.10
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.automorphisms-preserving-transpositions
+- grp.permutations.centre-of-sn
+- grp.permutations.conjugation-relabels
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - This is Proof A of [[grp.permutations.centre-of-sn]] sorted by cycle type. It also shows that the
+    only element commuting with every transposition is $e$, so that a homomorphism fixing all transpositions
+    is controlled, as in [[grp.permutations.automorphisms-preserving-transpositions]].

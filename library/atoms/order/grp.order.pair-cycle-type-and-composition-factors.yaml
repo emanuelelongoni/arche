@@ -1,0 +1,34 @@
+id: grp.order.pair-cycle-type-and-composition-factors
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **Two lists in which order does not matter and repetition does.**
+
+  *Case 1: the cycle lengths of a permutation.* In $S_5$ let $\tau = (1\,2)(3\,4)$. Written as a product of disjoint cycles with its fixed point shown, it is $(1\,2)(3\,4)(5)$, and its cycle lengths are $2, 2, 1$. The same permutation can be written $(3\,4)(5)(1\,2)$, with lengths listed as $2, 1, 2$: disjoint cycles commute, so the order of listing carries no information. Now compare $\tau$ with $\sigma = (1\,2)$, written $(1\,2)(3)(4)(5)$, with lengths $2, 1, 1, 1$. Both have the lengths $1$ and $2$ and no others, and both have order $2$. But $\tau$ has two cycles of length $2$ and $\sigma$ has one.
+
+  *Case 2: the factors along a chain of subgroups of $C_{12}$.* In the cyclic group $C_{12}$ there is exactly one subgroup of each order dividing $12$ ([[grp.foundations.subgroups-of-cyclic]]). Go down from $C_{12}$ to the trivial subgroup through subgroups, each of prime index in the one before. There are three ways, recorded here by the orders of the subgroups:
+
+  $$12 \to 6 \to 3 \to 1, \qquad 12 \to 6 \to 2 \to 1, \qquad 12 \to 4 \to 2 \to 1 .$$
+
+  The indices at the steps are $2, 2, 3$, then $2, 3, 2$, then $3, 2, 2$. The order in which the primes appear depends on the chain. What does not depend on it: the prime $2$ appears twice and the prime $3$ once. Recording only the set of primes, $2$ and $3$, would not tell $C_{12}$ from $C_6$, whose two chains have indices $2, 3$ and $3, 2$.
+
+  **Prompt.** In each case a finite list of numbers is attached to an object, and the list can be written in several orders. Which information about the list belongs to the object, and which belongs only to the way it was written down? What is lost if the list is replaced by the set of its entries?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases what belongs to the object is how many times each number occurs: for $\tau$, the length $2$ twice and the length $1$ once; for $C_{12}$, the index $2$ twice and the index $3$ once. The order of listing belongs to the description (the order in which the cycles were written, the chain chosen). Such a record, "each value with the number of times it occurs", is a *multiset*. Here they are $\lbrace\!\lbrace 2, 2, 1 \rbrace\!\rbrace$ and $\lbrace\!\lbrace 2, 2, 3 \rbrace\!\rbrace$.
+
+  Replacing the list by its set of entries loses the repetitions, and with them real information: $\sigma$ and $\tau$ have the same set of cycle lengths and are not conjugate in $S_5$ ([[grp.order.false-set-of-cycle-lengths]]), and $C_{12}$ and $C_6$ have the same set of prime indices and different orders. The precise statement that "a list up to reordering" and "a multiset" are the same thing is [[grp.order.multiset-as-orbit]]. That the multiset of factors along a chain like those of Case 2 does not depend on the chain is a case of the Jordan–Hölder theorem ([[grp.series.jordan-holder]]).
+
+  </details>
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 80
+  last: 101
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.false-set-of-cycle-lengths
+- grp.order.multiset-as-orbit
+- grp.series.jordan-holder

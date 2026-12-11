@@ -1,0 +1,24 @@
+id: x.grp.sylow.no-simple-below-60.06
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 6.** The lines below, in the right order, prove: *if $G$ is simple, $|G| = p^k m$ with $p \nmid m$ and $m > 1$, then $p^k$ divides $(m-1)!$.* Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $G$ act by left multiplication on the $m$ left cosets of $S$; this gives a homomorphism $\varphi$ from $G$ to $S_m$.
+  - **B.** The kernel of $\varphi$ is a normal subgroup contained in $S$, and $S \ne G$ because $m > 1$, so the kernel is not $G$.
+  - **C.** Since $G$ is simple, the kernel is $\lbrace e \rbrace$, and $\varphi$ is injective.
+  - **D.** So $p^k m$ divides $|S_m| = m!$, by Lagrange's theorem.
+  - **E.** Since $m! = m \cdot (m-1)!$, dividing by $m$ gives $p^k \mid (m-1)!$.
+  - **F.** Let $S$ be a Sylow $p$-subgroup of $G$; it has order $p^k$ and index $m$.
+  - **G.** Since $n_p = m$, every Sylow $p$-subgroup is its own normaliser.
+  - **H.** Since $p \nmid m$, no factor of $m!$ is divisible by $p$.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 605
+  last: 629
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

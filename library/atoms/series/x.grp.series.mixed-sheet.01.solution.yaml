@@ -1,0 +1,61 @@
+id: x.grp.series.mixed-sheet.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) True. (f) False. (g) False.
+
+  (a) Let $l(G) = 2$. A composition series is $G > M > 1$ with $M$ a maximal normal subgroup. If there were two, $G > M > 1$ and $G > N > 1$ with $M \ne N$, then $M \cap N$ would be a maximal normal subgroup of the simple group $M$, so $M \cap N = 1$; and $G = MN$ ([[grp.series.two-maximal-normal-subgroups]]). Then $G = M \times N$ would be decomposable.
+
+  (b) $S_3$. Its normal subgroups are $1$, $A_3$ and $S_3$, and $A_3$ has the complement $\langle (1\,2) \rangle$. But $S_3$ is not a direct product of simple groups: such a group of order $6$ is $C_2 \times C_3$, which is abelian. The complement is not normal, and (ii) of [[grp.series.completely-reducible-groups]] asks for a normal one.
+
+  (c) Take a characteristic series $G = G_0 > \cdots > G_n = 1$; $n \ge 1$ as $G \ne 1$. Its last factor $G_{n-1}/1 = G_{n-1}$ is a characteristic subgroup of $G$ and a characteristically simple group, so a product of copies of one simple group (parts 1 and 3 of [[grp.series.characteristic-series]]).
+
+  (d) Let $G = V_4 = \lbrace e, a, b, ab \rbrace$ and let $f$ be the endomorphism with $f(a) = e$ and $f(b) = a$. It is normal, as $G$ is abelian. Its kernel is $\lbrace e, a \rbrace$ and its image is $\lbrace e, a \rbrace$, so their product is not $G$. Fitting's lemma gives a decomposition for a power of $f$ only; here $f^2$ is trivial and $G = \ker f^2 \times \operatorname{im} f^2 = G \times 1$.
+
+  (e) $K$ is normal in $HK$ and $H \cap K$ in $H$, and $HK/K \cong H/(H \cap K)$ ([[grp.homs.second-isomorphism]]). By [[grp.series.length-additive]], $l(HK) = l(K) + l(HK/K)$ and $l(H) = l(H \cap K) + l(H/(H \cap K))$. Subtracting gives the claim.
+
+  (f) In $D_4$ take $H = \langle s \rangle$ and $K = \langle rs \rangle$. Both are subnormal: $\langle s \rangle \trianglelefteq \langle r^2, s \rangle \trianglelefteq D_4$ and $\langle rs \rangle \trianglelefteq \langle r^2, rs \rangle \trianglelefteq D_4$. They generate $D_4$, since $(rs)s = r$, and meet in $1$. So the left side is $3 + 0$ and the right side is $1 + 1$.
+
+  (g) $D_4$ and $Q_8$. Each has order $8$ and three chief factors of order $2$ ([[x.grp.series.chief-series.07]]); in each the only minimal normal subgroup is the centre, of order $2$, so the socles have order $2$ and both groups are indecomposable (part 2 of [[grp.series.indecomposability-criteria]]). They are not isomorphic: $Q_8$ has six elements of order $4$ and $D_4$ has two; also $c(D_4) = 7$ and $c(Q_8) = 3$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 420
+  last: 455
+solves: x.grp.series.mixed-sheet.01
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.slide-across-the-diamond]] in (a) and (e): the quotient on one side of a diamond is
+    moved to the other. [[tech.distinguish-by-an-invariant]] in (g). [[tech.pass-through-a-characteristic-subgroup]]
+    in (c).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.slide-across-the-diamond]] in (a) and (e): the quotient on one side of a diamond is
+    moved to the other. [[tech.distinguish-by-an-invariant]] in (g). [[tech.pass-through-a-characteristic-subgroup]]
+    in (c).'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]] in (a) and (e): the quotient on one side of a diamond is
+    moved to the other. [[tech.distinguish-by-an-invariant]] in (g). [[tech.pass-through-a-characteristic-subgroup]]
+    in (c).'
+references:
+- grp.homs.second-isomorphism
+- grp.series.characteristic-series
+- grp.series.completely-reducible-groups
+- grp.series.false-length-two-means-a-product
+- grp.series.fitting-lemma
+- grp.series.indecomposability-criteria
+- grp.series.length-additive
+- grp.series.two-maximal-normal-subgroups
+- grp.zoo.pair-q8-and-d4
+- tech.distinguish-by-an-invariant
+- tech.pass-through-a-characteristic-subgroup
+- tech.slide-across-the-diamond
+- x.grp.series.chief-series.07
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]] in (a) and (e): the quotient on one side of a diamond is moved
+    to the other. [[tech.distinguish-by-an-invariant]] in (g). [[tech.pass-through-a-characteristic-subgroup]]
+    in (c).'
+  related_uses:
+  - (a) completes [[grp.series.false-length-two-means-a-product]]; (d) is the warning attached to [[grp.series.fitting-lemma]];
+    for (f) see Exercise 21, where the two subgroups reappear; (g) repeats the lesson of [[grp.zoo.pair-q8-and-d4]]
+    in the language of this cluster.

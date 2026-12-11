@@ -1,0 +1,35 @@
+id: x.grp.series.chain-conditions.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Both: (a). Max only: (b), (e), (j). Min only: (d), (i). Neither: (c), (f), (g), (h).
+
+  Three facts decide every case: Max and Min pass to subgroups and to extensions (part 1 of [[grp.series.chain-conditions-closure]]); a group with Max is finitely generated ([[grp.series.max-iff-subgroups-finitely-generated]]); a group with Min has no element of infinite order (part 3 of [[grp.series.max-and-min-are-independent]]).
+
+  (a) Finite. (b) An extension of $\mathbb{Z}$ by $\mathbb{Z}$, so Max; it has elements of infinite order, so not Min. (c) Not finitely generated; elements of infinite order. (d) Part 2 of the independence theorem. (e) [[grp.series.eg-chain-conditions-in-the-infinite-dihedral-group]]. (f) and (g) [[grp.series.eg-which-groups-satisfy-max-and-min]]. (h) The subgroup $\mathbb{Z} \times 0$ fails Min and the subgroup $0 \times \mathbb{Z}(2^\infty)$ fails Max, so the product fails both. (i) The subgroup $\mathbb{Z}(2^\infty) \times 0$ and the quotient by it, isomorphic to $\mathbb{Z}(3^\infty)$, satisfy Min, so the product does; the subgroup $\mathbb{Z}(2^\infty) \times 0$ fails Max. (j) The subgroup $S_3 \times 0$ is finite and the quotient by it is $\mathbb{Z}$, so Max; an element of infinite order, so not Min.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 533
+  last: 552
+solves: x.grp.series.chain-conditions.01
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]] for the positive answers; the negative
+    answers read off a subgroup that fails.'
+references:
+- grp.order.eg-chain-conditions-in-groups
+- grp.series.chain-conditions-closure
+- grp.series.eg-chain-conditions-in-the-infinite-dihedral-group
+- grp.series.eg-groups-without-composition-series
+- grp.series.eg-which-groups-satisfy-max-and-min
+- grp.series.max-and-min-are-independent
+- grp.series.max-iff-subgroups-finitely-generated
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]] for the positive answers; the negative answers
+    read off a subgroup that fails.'
+  related_uses:
+  - '[[grp.order.eg-chain-conditions-in-groups]]; [[grp.series.eg-groups-without-composition-series]],
+    where the same groups are tested for a composition series.'

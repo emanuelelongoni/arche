@@ -1,0 +1,47 @@
+id: grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the lemma: the quotient $N/S$ has order prime to $p$, so a $p$-subgroup has no image in it.**
+
+  *Idea.* Prove part 3 first. Then a $p$-subgroup of $N$ maps into $N/S$ onto a subgroup whose order divides both a power of $p$ and a number prime to $p$.
+
+  *Part 3* is proved exactly as in Proof A, with Cauchy's theorem and the correspondence theorem; that argument does not use parts 1 or 2.
+
+  *Part 1.* Let $T \le N$ be a $p$-subgroup and let $\pi : N \to N/S$ be the quotient map, $\pi(x) = xS$. The restriction of $\pi$ to $T$ is a homomorphism with kernel $T \cap S$, so by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image $\pi(T)$ has order $|T| / |T \cap S|$, which divides $|T|$ and so is a power of $p$. Also $\pi(T)$ is a subgroup of $N/S$, so its order divides $|N/S| = [N : S]$ ([[grp.cosets.lagrange]]), which is prime to $p$ by part 3. A power of $p$ that divides a number prime to $p$ is $1$. So $\pi(T)$ is trivial, which says $T \le \ker \pi = S$.
+
+  *Parts 2 and 4* follow from part 1 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 213
+  last: 228
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]].'
+legacy_target: grp.sylow.normaliser-p-elements
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]].'
+  packaging:
+  - Part 3 by contradiction; part 1 direct, by two divisibilities.

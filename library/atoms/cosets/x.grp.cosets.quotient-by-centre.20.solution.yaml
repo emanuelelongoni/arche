@@ -1,0 +1,48 @@
+id: x.grp.cosets.quotient-by-centre.20.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Since $\langle x \rangle$ is normal, $y \langle x \rangle y^{-1} = \langle x \rangle$, so $y x^{-1} y^{-1} \in \langle x \rangle$ and $[x, y] = x\,(y x^{-1} y^{-1}) \in \langle x \rangle$. Since $\langle y \rangle$ is normal, $x y x^{-1} \in \langle y \rangle$ and $[x, y] = (x y x^{-1})\, y^{-1} \in \langle y \rangle$. So $c = [x, y] = x^n = y^m$ for some integers $n, m$. A power of $x$ commutes with $x$ and a power of $y$ commutes with $y$, so $c$ commutes with both.
+
+  (b) Let $c = [x, y]$. Then $c \ne e$ by part 1 of [[grp.cosets.commutator-powers]]. Write $c = x^n = y^m$ as in (a); then $n \ne 0$ and $m \ne 0$, since $x^0 = y^0 = e \ne c$. As $c$ commutes with $y$, part 3 of [[grp.cosets.commutator-powers]] gives $[x, y^m] = c^m$. But $y^m = c = x^n$ commutes with $x$, so $[x, y^m] = e$ by part 1. Hence $c^m = e$ with $m \ne 0$, and $c$ has finite order $d$, a divisor of $|m|$. Then $x^{nd} = c^d = e$ with $nd \ne 0$, so $x$ has finite order.
+
+  (c) $G$ is not abelian, so $Z(G) \ne G$, and by (b) every element outside $Z(G)$ has finite order. By part 2 of [[grp.cosets.periodic-outside-centre]], every element of $G$ has finite order. Concretely: for $z$ central, pick $y \notin Z(G)$; then $zy \notin Z(G)$, both $zy$ and $y$ have finite order by (b), and $z = (zy) y^{-1}$ is a product of two commuting elements of finite order.
+
+  (d) In $\mathbb{Z}$ every subgroup is normal, since $\mathbb{Z}$ is abelian, and $1$ has infinite order.
+
+  (e) $i^{-1} = -i$ and $j^{-1} = -j$, so $[i, j] = ij(-i)(-j) = k \cdot ij = k \cdot k = -1$. And $-1 = i^2 = j^2$, so $n = m = 2$; $-1$ is central; and $(-1)^2 = 1$, as (b) predicts.
+
+  A group in which every cyclic subgroup is normal has every subgroup $X$ normal, since for $x \in X$ and $g \in G$, $g x g^{-1} \in \langle x \rangle \subseteq X$ (as in [[x.grp.cosets.normal-calculus.16]]); so the non-abelian groups in the exercise are exactly the non-abelian Dedekind groups ([[grp.cosets.dedekind-group]]), and the exercise shows that every Hamiltonian group is periodic. The script checks (a) and the identity $x y^k x^{-1} = c^k y^k$ in $Q_8 \times C_n$ for $n = 1, 2, 3, 5, 6$, in which every cyclic subgroup is normal; these are instances.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 852
+  last: 881
+solves: x.grp.cosets.quotient-by-centre.20
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] in (a), [[tech.compute-with-central-commutators]]
+    in (b), [[tech.test-against-infinite-groups]] in (d).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] in (a), [[tech.compute-with-central-commutators]]
+    in (b), [[tech.test-against-infinite-groups]] in (d).'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] in (a), [[tech.compute-with-central-commutators]]
+    in (b), [[tech.test-against-infinite-groups]] in (d).'
+references:
+- grp.cosets.commutator-powers
+- grp.cosets.dedekind-group
+- grp.cosets.disjoint-normals-commute
+- grp.cosets.periodic-outside-centre
+- tech.compute-with-central-commutators
+- tech.test-against-infinite-groups
+- tech.trap-a-commutator-in-two-normal-subgroups
+- x.grp.cosets.normal-calculus.16
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]] in (a), [[tech.compute-with-central-commutators]]
+    in (b), [[tech.test-against-infinite-groups]] in (d).'
+  related_uses:
+  - '[[grp.cosets.disjoint-normals-commute]] traps a commutator in two normal subgroups whose intersection
+    is $\lbrace e \rbrace$; [[x.grp.cosets.normal-calculus.16]] builds Hamiltonian groups $Q_8 \times
+    A$.'

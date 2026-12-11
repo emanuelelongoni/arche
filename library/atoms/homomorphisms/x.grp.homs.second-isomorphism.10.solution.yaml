@@ -1,0 +1,33 @@
+id: x.grp.homs.second-isomorphism.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** False in general; true when $H \le H'$.
+
+  *Witness.* $V_4 = \lbrace e, a, b, ab \rbrace$ (abelian, every subgroup normal), $N = \langle a \rangle$, $H = \langle b \rangle$, $H' = \langle ab \rangle$. Both $H$ and $H'$ meet $N$ only in $e$, and $HN = H'N = V_4$, since each product has $2 \cdot 2 = 4$ elements. But $H \ne H'$.
+
+  *With $H \le H'$.* Let $x \in H'$. Then $x \in H'N = HN$, so $x = hn$ with $h \in H$ and $n \in N$. Now $n = h^{-1}x$ lies in $H'$, because $h \in H \le H'$ and $x \in H'$, and it lies in $N$. So $n \in H' \cap N = H \cap N \subseteq H$, and $x = hn \in H$. Hence $H' \subseteq H$, and $H = H'$. In one line this is Dedekind's law ([[grp.cosets.dedekind-law]]): since $H \le H'$, $\ H' = HN \cap H' = H(N \cap H') = H(N \cap H) = H$.
+
+  The diamond with corners $HN$ and $H \cap N$ therefore does not determine $H$, but it does among subgroups ordered by inclusion. For finite groups the counting formula gives only $|H| = |H'|$, which the witness also satisfies.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 582
+  last: 601
+solves: x.grp.homs.second-isomorphism.10
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]]: the factorisation $H''N = HN$ is intersected with $H''$,
+    which contains $H$.'
+references:
+- grp.cosets.dedekind-cancellation
+- grp.cosets.dedekind-law
+- grp.homs.butterfly
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]]: the factorisation $H''N = HN$ is intersected with $H''$, which
+    contains $H$.'
+  related_uses:
+  - '[[grp.cosets.dedekind-cancellation]], which is this statement for arbitrary subgroups in place of
+    the normal $N$; [[grp.homs.butterfly]], whose proof computes an intersection the same way.'

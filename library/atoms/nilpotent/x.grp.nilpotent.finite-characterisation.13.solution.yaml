@@ -1,0 +1,41 @@
+id: x.grp.nilpotent.finite-characterisation.13.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Write $Z = Z(G)$ and let $P$ be a Sylow $p$-subgroup of $G$. Its image $PZ/Z$ is a Sylow $p$-subgroup of $G/Z$ ([[grp.sylow.sylow-of-quotient]]), and since $G/Z$ is nilpotent, it is normal in $G/Z$ ([[grp.nilpotent.finite-characterisation]], (a) $\Rightarrow$ (e)). Its full preimage $PZ$ is then normal in $G$ ([[grp.homs.correspondence]]). Now $P$ is normal in $PZ$: an element $xz$ of $PZ$, with $x \in P$ and $z \in Z$, conjugates $P$ by $x$ and then by the central $z$, and both fix $P$. And $P$ is a Sylow $p$-subgroup of $PZ$, being a Sylow $p$-subgroup of $G$ contained in it. So $P$ is the only Sylow $p$-subgroup of $PZ$. For $g \in G$, $g P g^{-1} \le g (PZ) g^{-1} = PZ$ is a Sylow $p$-subgroup of $PZ$, so $g P g^{-1} = P$. So $P \trianglelefteq G$, every Sylow subgroup of $G$ is normal, and $G$ is nilpotent by condition (e).
+
+  (b) Induction on $i$. For $i = 0$, $G/Z_0 = G/\lbrace e \rbrace \cong G$. For $i \ge 1$, the group $\bar G = G/Z_{i-1}$ has centre $Z_i/Z_{i-1}$ by the definition of the upper central series, and $\bar G / Z(\bar G) \cong G/Z_i$ by the third isomorphism theorem ([[grp.homs.third-isomorphism]]). This is nilpotent, so $\bar G = G/Z_{i-1}$ is nilpotent by (a), and by the induction hypothesis $G$ is nilpotent. $\blacksquare$
+
+  The conclusions that $G$ is nilpotent, in (a) and in (b), hold for infinite groups as well ([[grp.nilpotent.central-quotient-criterion]]), with a proof through the upper central series; part (a) asks for a second proof, through Sylow subgroups, for finite groups. A proof of the last clause of (a) through the lower central series is also short: if $\gamma_{c+1}(G/Z) = 1$ then $\gamma_{c+1}(G) \le Z$, so $\gamma_{c+2}(G) = [\gamma_{c+1}(G), G] \le [Z, G] = \lbrace e \rbrace$; a marker accepts it for that clause, but not for the claim about Sylow subgroups, which it does not prove.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 741
+  last: 758
+solves: x.grp.nilpotent.finite-characterisation.13
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.homs.correspondence
+- grp.homs.third-isomorphism
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.nilpotent-modulo-frattini
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.sylow-of-quotient
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The same pattern, normal in a quotient, pulled back, then down to the unique Sylow subgroup of the
+    preimage, proves [[grp.sylow.normal-sylow-of-normal-subgroup]]; with $\Phi(G)$ in place of $Z(G)$
+    it is the heart of [[grp.nilpotent.nilpotent-modulo-frattini]], where the Frattini argument replaces
+    centrality.

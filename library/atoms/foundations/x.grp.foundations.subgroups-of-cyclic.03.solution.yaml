@@ -1,0 +1,35 @@
+id: x.grp.foundations.subgroups-of-cyclic.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answers.** (a) False. (b) False. (c) True. (d) False.
+
+  (a) $V_4$ is abelian and is a subgroup of itself, and it is not cyclic: each of its four elements squares to $e$, so none has order $4$ ([[grp.foundations.eg-subgroups-of-small-groups]]).
+
+  (b) Every subgroup of a cyclic group of order $20$ has order dividing $20$ ([[grp.foundations.subgroups-of-cyclic]]), and $8 \nmid 20$.
+
+  (c) A non-zero subgroup is $n\mathbb{Z}$ with $n \ge 1$ ([[grp.foundations.subgroups-of-z]]). The map $k \mapsto nk$ is onto $n\mathbb{Z}$, one-to-one because $nk = nl$ with $n \ne 0$ gives $k = l$, and $n(k + l) = nk + nl$; so it is an isomorphism.
+
+  (d) $V_4$ has order $4$ and subgroups of orders $1$, $2$ and $4$, and it is not cyclic, by (a). (With "exactly one subgroup" in place of "some subgroup" the statement becomes true; that is [[grp.foundations.cyclic-iff-unique-subgroups]].)
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 553
+  last: 579
+solves: x.grp.foundations.subgroups-of-cyclic.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (d).'
+references:
+- grp.foundations.cyclic-iff-unique-subgroups
+- grp.foundations.eg-subgroups-of-small-groups
+- grp.foundations.false-abelian-is-cyclic
+- grp.foundations.false-all-proper-subgroups-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-z
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (d).'
+  related_uses:
+  - '[[grp.foundations.false-all-proper-subgroups-cyclic]] uses the same group; [[grp.foundations.false-abelian-is-cyclic]].'

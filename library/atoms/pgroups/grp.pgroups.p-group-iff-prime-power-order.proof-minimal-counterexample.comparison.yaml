@@ -1,0 +1,27 @@
+id: grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: '**Comparing the two proofs.** Proof A is short because Cauchy''s theorem does the work: the whole
+  difficulty of the harder direction is to find an element whose order is divisible by $q$, and Cauchy''s
+  theorem supplies one of order exactly $q$. Proof B never names such an element; it shows instead that
+  the prime $q$ cannot be spread over the class equation. Proof B runs along the same lines as one of
+  the standard proofs of Cauchy''s theorem, so the two proofs are less independent than they look. What
+  Proof B shows that Proof A hides is where finiteness and the class equation enter, and that the abelian
+  case needs no counting at all. Both generalise word for word from one prime $p$ to a set of primes $\pi$:
+  a finite group all of whose element orders have only prime factors in $\pi$ has order with only prime
+  factors in $\pi$. Proof A needs Cauchy''s theorem, applied to one prime outside $\pi$ that divides $|G|$;
+  Proof B needs nothing new. Proof B as written proves only the consequence of Cauchy''s theorem that
+  Proof A uses: if a prime $q \ne p$ divides $|G|$, some element has order that is not a power of $p$.
+  Its generalisation, with $\pi$ the set of all primes other than $q$, gives more: if $q$ divides $|G|$,
+  some element $g$ has order with a prime factor outside $\pi$, that is, order divisible by $q$, say $|g|
+  = qm$; then $g^m$ has order $q$. That is Cauchy''s theorem itself, proved without it, since Steps 1
+  and 2 use only Lagrange''s theorem, the first isomorphism theorem and the class equation.'
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 164
+  last: 185
+source_proof_group:
+- grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy
+- grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample
+references: []

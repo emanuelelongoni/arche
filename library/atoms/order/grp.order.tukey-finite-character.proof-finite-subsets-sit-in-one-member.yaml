@@ -1,0 +1,37 @@
+id: grp.order.tukey-finite-character.proof-finite-subsets-sit-in-one-member
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of Tukey's lemma from Zorn's lemma.**
+
+  *Idea.* A finite subset of the union of a chain lies in one member of the chain. So finite character makes the family contain the union of each of its chains, and Zorn's lemma applies.
+
+  Let $\mathcal{K} \subseteq \mathcal{F}$ be a chain under inclusion and $U = \bigcup \mathcal{K}$. Let $F$ be a finite subset of $U$. If $F$ is empty, it is contained in any member of $\mathcal{K}$, which is non-empty. Otherwise write $F = \lbrace y_1, \dots, y_k \rbrace$ and choose, for each $j$, a member $K_j \in \mathcal{K}$ with $y_j \in K_j$ (finitely many choices, [[grp.order.finite-choice]]). The members $K_1, \dots, K_k$ form a finite chain under inclusion, so one of them, $K$, contains the others ([[grp.order.chains-and-antichains]]); then $F \subseteq K$. In both cases $F$ is a finite subset of a member $K$ of $\mathcal{F}$, so $F \in \mathcal{F}$, as $\mathcal{F}$ is closed under subsets ([[grp.order.finite-character]]). So every finite subset of $U$ lies in $\mathcal{F}$, and by finite character $U \in \mathcal{F}$.
+
+  So $\mathcal{F}$ is a non-empty set of subsets of $X$ that contains the union of each of its chains. By [[grp.order.zorn-for-set-families]], every member of $\mathcal{F}$ lies in a member maximal under inclusion. $\blacksquare$
+
+
+  Only one proof is given, since Tukey's lemma is a special case of [[grp.order.zorn-for-set-families]] and the work is the check that its hypothesis holds; a proof straight from the axiom of choice would repeat Proof A of Hausdorff's principle with $\mathcal{F}$ in place of the set of chains. Exercise 12 goes the other way, from Tukey's lemma to Hausdorff's principle.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 374
+  last: 387
+cited_uses:
+- atom: grp.order.finite-character
+  citation: '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
+- atom: grp.order.finite-choice
+  citation: '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
+legacy_target: grp.order.tukey-finite-character
+references:
+- grp.order.chains-and-antichains
+- grp.order.finite-character
+- grp.order.finite-choice
+- grp.order.zorn-for-set-families
+annotations:
+  uses_note:
+  - '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
+  packaging:
+  - Direct.

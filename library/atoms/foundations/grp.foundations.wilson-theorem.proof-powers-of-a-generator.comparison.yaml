@@ -1,0 +1,21 @@
+id: grp.foundations.wilson-theorem.proof-powers-of-a-generator.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs of Wilson''s theorem.** Proof A uses the least: that the units mod $p$
+  are an abelian group and that $\pm 1$ are the only square roots of $1$. It goes through unchanged for
+  every finite abelian group, and Exercise 25 applies it to the units modulo any $n$. Proof B uses the
+  existence of a primitive root, the deepest result of the cluster, and in exchange computes the product
+  in every finite cyclic group at once: the product of all the elements of $\langle g \rangle$, with $|g|
+  = n$, is $g^{n(n-1)/2}$, which is $e$ for odd $n$ and $g^{n/2}$ for even $n$. The two proofs do not
+  share an idea: one pairs elements off, the other adds exponents. A third proof counts the fixed points
+  of a group action ([[grp.actions.fermat-and-wilson]]).'
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 214
+  last: 230
+source_proof_group:
+- grp.foundations.wilson-theorem.proof-pair-residues-with-inverses
+- grp.foundations.wilson-theorem.proof-powers-of-a-generator
+references:
+- grp.actions.fermat-and-wilson

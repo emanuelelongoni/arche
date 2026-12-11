@@ -1,0 +1,18 @@
+id: tech.check-well-definedness.eg-induced-map
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The map on cosets in the first isomorphism theorem.** *Serves* [[grp.homs.first-isomorphism]].
+
+  Let $f \colon G \to H$ be a homomorphism with kernel $K$. The rule $gK \mapsto f(g)$ chooses a name $g$. Another name is $gk$ with $k \in K$, and $f(gk) = f(g) f(k) = f(g)$. So the rule defines a map $\bar f \colon G/K \to H$.
+
+  Read backwards, the same computation is injectivity. If $f(g) = f(g')$ then $f(g^{-1} g') = e$, so $g^{-1} g' \in K$ and $gK = g'K$. The single equivalence "$g^{-1} g' \in K$ if and only if $f(g) = f(g')$" gives well-definedness in one direction and injectivity in the other. That $\bar f$ is a homomorphism uses the product on $G/K$, itself well defined by the previous instance: $\bar f(gK \cdot g'K) = \bar f(gg'K) = f(gg') = f(g) f(g')$.
+
+  The two directions come apart when the subgroup is smaller than the kernel. With $f$ the sign $S_4 \to \lbrace 1, -1 \rbrace$, the rule $gM \mapsto \operatorname{sgn}(g)$ is well defined both for $M = A_4$, the kernel, and for $M = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which lies inside it; for $M = A_4$ it is injective, and for $M = V_4$ it sends the $6$ cosets onto $2$ values.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 143
+  last: 151
+references:
+- grp.homs.first-isomorphism

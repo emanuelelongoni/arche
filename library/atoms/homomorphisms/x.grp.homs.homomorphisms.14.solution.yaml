@@ -1,0 +1,59 @@
+id: x.grp.homs.homomorphisms.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **One line of development.**
+
+  (a) Every abelian group, and only those. If $G$ is abelian then $(xy)^k = x^k y^k$ for every integer $k$ ([[grp.foundations.commuting-powers]]). Conversely, if $p_k$ is a homomorphism for every $k$, then in particular $p_{-1}$ is, and by Exercise 2(a) the group is abelian.
+
+  (b) Exactly the $k$ with $k \equiv 0$ or $1 \pmod 6$. Every element of $S_3$ has order $1$, $2$ or $3$, so $x^6 = e$ for all $x$, and $p_k$ depends only on $k$ modulo $6$. Write $t = (1\,2)$, $u = (1\,3)$, so $tu = (1\,3\,2)$.
+
+  | $k$ mod $6$ | $p_k$ | homomorphism? |
+  |---|---|---|
+  | $0$ | the trivial map | yes |
+  | $1$ | the identity map | yes |
+  | $2$ | squaring | no: $p_2(tu) = (1\,2\,3)$, $p_2(t)p_2(u) = e$ |
+  | $3$ | fixes transpositions, kills $3$-cycles | no: $p_3(tu) = e$, $p_3(t)p_3(u) = tu$ |
+  | $4$ | kills transpositions, fixes $3$-cycles | no: $p_4(tu) = tu$, $p_4(t)p_4(u) = e$ |
+  | $5$ | inversion, since $x^5 = x^{-1}$ | no, by Exercise 2(a) |
+
+  (c) If $(ab)^2 = a^2 b^2$, then $abab = aabb$; cancelling $a$ on the left and $b$ on the right gives $ba = ab$.
+
+  (d) In $D_4$ and in $Q_8$ every element satisfies $x^4 = e$, so $p_k$ depends on $k$ modulo $4$. Here $p_0$ and $p_1$ are homomorphisms; $p_2$ is not, by (c), since both groups are non-abelian; and $p_3$ is inversion, which is not, by Exercise 2(a). So in all three groups tested, the only power maps that are homomorphisms are those that must be: $k \equiv 0$ or $1$ modulo the least common multiple of the orders of the elements (the *exponent*).
+
+  *Conjecture.* If $G$ is non-abelian of exponent $m$, then $p_k$ is a homomorphism only when $k \equiv 0$ or $1 \pmod m$.
+
+  *Test.* The conjecture is false. Let $M$ be the set of pairs $(i, j)$ with $i$ a residue modulo $9$ and $j$ a residue modulo $3$, with the product
+
+  $$(i, j)(i', j') = (i + 4^j i',\ j + j') .$$
+
+  This is well defined because $4^3 = 64 \equiv 1 \pmod 9$, and a computation shows that it is a non-abelian group of order $27$ and exponent $9$, in which $a = (1, 0)$ has order $9$, $b = (0, 1)$ has order $3$, and $b a b^{-1} = a^4$. In it, $p_3$ is a homomorphism (checked on all $27^2$ pairs), it is not the trivial map ($p_3(a) = (3, 0)$), and it is not the identity, so $3 \not\equiv 0, 1 \pmod 9$.
+
+  *What else a reader might find.* For $p_3$ to be a homomorphism it is enough that every commutator $xyx^{-1}y^{-1}$ is central and has order dividing $3$, because $(xy)^3 = x^3 y^3 c^{-3}$ when $c = xyx^{-1}y^{-1}$ is central. In $M$ the factor $c^{-3}$ is the identity. Groups in which $p_k$ is a homomorphism are called $k$-abelian; their structure is known, and it goes beyond this lesson.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 692
+  last: 737
+solves: x.grp.homs.homomorphisms.14
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.tabulate-and-guess]] in (b) and (d); [[tech.search-the-small-groups-first]] in (d),
+    testing the conjecture on the standard small groups before looking further.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (b) and (d); [[tech.search-the-small-groups-first]] in (d),
+    testing the conjecture on the standard small groups before looking further.'
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.square-law-abelian
+- grp.products.metacyclic-construction
+- tech.compute-with-central-commutators
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (b) and (d); [[tech.search-the-small-groups-first]] in (d), testing
+    the conjecture on the standard small groups before looking further.'
+  related_uses:
+  - Part (c) is [[grp.foundations.square-law-abelian]]. The group $M$ is one of the metacyclic groups
+    of [[grp.products.metacyclic-construction]]. Commutator formulas for powers are taken up with [[tech.compute-with-central-commutators]].

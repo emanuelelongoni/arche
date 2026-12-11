@@ -1,0 +1,47 @@
+id: x.grp.foundations.mixed-sheet.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Let $G$ be the set of all sequences $(x_1, x_2, x_3, \dots)$ of elements of $D_4$, multiplied term by term. The group axioms hold term by term, with identity $(e, e, \dots)$. Every fourth power in $D_4$ is $e$ ([[grp.foundations.false-exponent-four-abelian]]), so every fourth power in $G$ is the identity. $G$ is infinite, and it is not abelian: two sequences whose first terms do not commute do not commute.
+
+  (b) $G = C_3 \times C_3$, the pairs of residues mod $3$ under addition in each coordinate, of order $9$. Every element other than $(0, 0)$ has order $3$, so $G$ has no element of order $9$ and is not cyclic. Let $H$ be a subgroup containing an element $x \ne 0$ and an element $y$ that is not a multiple of $x$. Then the nine elements $ix + jy$, $0 \le i, j \le 2$, are different: $ix + jy = i'x + j'y$ with $j \ne j'$ would make $(j - j')y$, and so $y$ (multiply by the inverse of $j - j'$ mod $3$), a multiple of $x$; and with $j = j'$ it gives $i = i'$. So $H = G$. Hence a proper subgroup is $\lbrace 0 \rbrace$ or consists of the multiples of one element, and is cyclic.
+
+  (c) $C_3 \times C_3$ and $S_3$ have six subgroups each. $S_3$: see [[grp.foundations.eg-subgroups-of-small-groups]]. $C_3 \times C_3$: by (b) its subgroups are $\lbrace 0 \rbrace$, $G$, and the cyclic subgroups of order $3$; the $8$ elements of order $3$ lie $\varphi(3) = 2$ to a subgroup ([[grp.foundations.elements-of-order-d-multiple-of-phi]]), so there are $4$ of these. ($Q_8$ also has six subgroups and could replace $S_3$.)
+
+  (d) Let $H$ be the Heisenberg group over $\mathbb{F}_3$ of [[grp.foundations.false-exponent-three-abelian]], and let $G = H \times \mathbb{Z}/2$, the pairs $(h, \varepsilon)$ with the product $(h, \varepsilon)(h', \varepsilon') = (hh', \varepsilon + \varepsilon')$; this is a group, of order $54$, with the axioms holding in each coordinate ([[grp.products.direct-product]]). The cube of $(h, \varepsilon)$ is $(h^3, 3\varepsilon) = (I, \varepsilon)$. So
+
+  $$\bigl( (h, \varepsilon)(h', \varepsilon') \bigr)^3 = (I, \varepsilon + \varepsilon') = (I, \varepsilon)(I, \varepsilon') = (h, \varepsilon)^3 (h', \varepsilon')^3 ,$$
+
+  the cube of $(I, 1)$ is $(I, 1)$, which is not the identity, and $G$ is not abelian because $H$ is not.
+
+  Other answers are possible in every part.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 689
+  last: 719
+solves: x.grp.foundations.mixed-sheet.12
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in
+    (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in
+    (c).'
+references:
+- grp.foundations.eg-subgroups-of-small-groups
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.false-all-proper-subgroups-cyclic
+- grp.foundations.false-cube-law-abelian
+- grp.foundations.false-exponent-four-abelian
+- grp.foundations.false-exponent-three-abelian
+- grp.foundations.false-lattice-determines-group
+- grp.products.direct-product
+- tech.count-elements-by-order
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in (c).'
+  related_uses:
+  - '[[grp.foundations.false-all-proper-subgroups-cyclic]], whose usual witnesses have even order; [[grp.foundations.false-cube-law-abelian]];
+    [[grp.foundations.false-lattice-determines-group]].'

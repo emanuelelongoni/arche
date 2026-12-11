@@ -1,0 +1,15 @@
+id: grp.products.false-centreless-product-aut.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = H = S_3$. $\operatorname{Aut}(S_3) \times \operatorname{Aut}(S_3)$ has order $36$, while $\operatorname{Aut}(S_3 \times S_3)$ has order $72$; Exercise 8 proves this. The swap $(g, h) \mapsto (h, g)$ is one of the $36$ extra automorphisms.
+
+  *Where the argument fails.* The central automorphisms are one way to move a factor, not the only way: when $G \cong H$ an automorphism can exchange the two factors. For centreless finite $G$ that is not itself a direct product, part 3 of [[grp.products.aut-of-power]] says the exchanges and the pairs are all there is.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 552
+  last: 560
+refutes: grp.products.false-centreless-product-aut
+references:
+- grp.products.aut-of-power

@@ -1,0 +1,42 @@
+id: grp.foundations.element-of-lcm-order.proof-split-the-lcm-into-coprime-parts
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the lcm theorem: split $\operatorname{lcm}(m, n)$ into coprime parts taken from $m$ and from $n$.**
+
+  *Idea.* Powers of $a$ and of $b$ commute, and suitable powers have coprime orders $m'$ and $n'$ with $m'n' = \operatorname{lcm}(m, n)$. Then the coprime-orders theorem applies.
+
+  Let $m'$ and $n'$ be as in the statement. Four properties:
+
+  - *$m'$ divides $m$ and $n'$ divides $n$.* Each prime $p$ occurs in $m'$ with exponent $v_p(m)$ or $0$, and in $n'$ with exponent $v_p(n)$ or $0$.
+  - *$\gcd(m', n') = 1$.* A prime $p$ occurs in $m'$ only if $v_p(m) \ge v_p(n)$ and in $n'$ only if $v_p(m) < v_p(n)$; no prime satisfies both.
+  - *$m' n' = \operatorname{lcm}(m, n)$.* For each prime $p$ dividing $mn$, exactly one of the two conditions holds, and $p$ occurs in $m'n'$ with exponent $v_p(m)$ in the first case and $v_p(n)$ in the second: in both cases with exponent $\max(v_p(m), v_p(n))$.
+  - *The orders.* $m / m'$ is a positive divisor of $m$, so $|a^{m/m'}| = m / (m/m') = m'$ by part 1 of [[grp.foundations.order-of-power]]; likewise $|b^{n/n'}| = n'$.
+
+  The elements $a^{m/m'}$ and $b^{n/n'}$ commute by statement 1 of [[grp.foundations.commuting-powers]], and their orders $m'$ and $n'$ are coprime. By part 1 of [[grp.foundations.commuting-coprime-orders]] their product has order $m'n' = \operatorname{lcm}(m, n)$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 382
+  last: 398
+cited_uses:
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+legacy_target: grp.foundations.element-of-lcm-order
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-powers
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+  packaging:
+  - Direct; a construction.

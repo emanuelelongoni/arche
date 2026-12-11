@@ -1,0 +1,32 @@
+id: grp.free.template
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (a template for a group).** A *template* is a finite list of symbols $a_1, \dots, a_k$ together with a finite list of conditions, written
+
+  $$T = [\, a_1, \dots, a_k \mid \text{conditions} \,] .$$
+
+  Each condition is of one of three kinds:
+
+  1. a relation $u = v$ between words in the symbols. A *commutation rule* $a_j a_i = a_i^{\,t} a_j$, with $t$ an integer, is a relation of this kind, named because it is the commonest;
+  2. an exact order $\lvert a_i \rvert = n$, with $n \ge 1$;
+  3. an order for the group, $\lvert G \rvert = N$, with $N \ge 1$.
+
+  A chain such as $a^2 = b^2 = abc$ is shorthand for the relations $a^2 = b^2$ and $b^2 = abc$.
+
+  A group $G$ *fits* $T$ if $G$ contains elements $g_1, \dots, g_k$ that generate $G$ and satisfy every condition when $a_i$ names $g_i$: each relation holds, $g_i$ has order exactly $n$ for each condition $\lvert a_i \rvert = n$, and $G$ has exactly $N$ elements for each condition $\lvert G \rvert = N$. The $g_i$ need not be different, and some may equal $e$, unless a condition forbids it.
+
+  - $T$ *defines $G$ uniquely* if $G$ fits $T$ and every group that fits $T$ is isomorphic to $G$ ([[grp.foundations.isomorphic-groups]]).
+  - $T$ is *inconsistent* if no group fits it, and *consistent* otherwise. $T$ is *trivial* if the trivial group fits it and no other group does.
+  - Two templates are *equivalent* if a group fits one exactly when it fits the other.
+
+  An isomorphism carries a generating tuple satisfying the conditions to another such tuple, so a group isomorphic to one that fits $T$ also fits $T$. Renaming the symbols, or reordering the conditions, does not change which groups fit.
+
+  *What a template adds to relations.* A condition $\lvert a \rvert = n$ says $a^n = e$ together with the $n - 1$ inequations $a^d \ne e$ for $0 < d < n$. A condition $\lvert G \rvert = N$ is not a statement about words at all. So the groups that fit a template are the groups with a generating tuple that satisfies finitely many equations and finitely many inequations, with the order of the group possibly fixed. A template made of relations alone is fitted by the trivial group, with every $g_i = e$. So it is never inconsistent, and the only group it can define uniquely is the trivial group; inconsistency, and the uniqueness of a non-trivial group, can only come from inequations or from a prescribed order.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 139
+  last: 161
+references:
+- grp.foundations.isomorphic-groups

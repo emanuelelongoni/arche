@@ -1,0 +1,20 @@
+id: grp.extensions.eg-outer-action
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (outer actions that tell extensions apart).**
+
+  *Non-abelian kernel: $A_4$ by $C_2$.* Both $S_4$ and $A_4 \times C_2$ contain a normal subgroup isomorphic to $A_4$ with quotient $C_2$. In $A_4 \times C_2$ an element $(a, t)$ conjugates $A_4 \times \lbrace e \rbrace$ by the inner automorphism $c_a$, so the outer action is trivial. In $S_4$ take the lift $(1\,2)$ of the non-identity element of the quotient: it conjugates $(1\,2\,3)$ to $(2\,1\,3) = (1\,3\,2)$. In $A_4$ the $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$ are not conjugate ([[grp.zoo.a4-elements-and-classes]]). The reason: with $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, the twelve products $v x$ with $v \in V$ and $x \in \langle (1\,2\,3) \rangle$ are distinct, because $V \cap \langle (1\,2\,3) \rangle = \lbrace e \rbrace$, so they are all of $A_4$; and $x$ commutes with $(1\,2\,3)$, so conjugating by $v x$ is the same as conjugating by $v$, and the conjugates of $(1\,2\,3)$ in $A_4$ are its conjugates by the four elements of $V$; by $\sigma (i\,j\,k) \sigma^{-1} = (\sigma(i)\ \sigma(j)\ \sigma(k))$ these are $(1\,2\,3)$, $(2\,1\,4) = (1\,4\,2)$, $(3\,4\,1) = (1\,3\,4)$ and $(4\,3\,2) = (2\,4\,3)$, and $(1\,3\,2)$ is not among them. An inner automorphism carries every conjugacy class onto itself ([[grp.homs.automorphisms-permute-classes]]), so $\kappa_{(1\,2)}$ is not inner. So the outer action of $S_4$ is a non-trivial homomorphism $C_2 \to \operatorname{Out}(A_4)$, while that of $A_4 \times C_2$ is trivial. (In fact $\operatorname{Out}(A_4)$ has order $2$: $\operatorname{Aut}(A_4)$ has $24$ elements ([[grp.zoo.a4-automorphisms]]) and $\operatorname{Inn}(A_4) \cong A_4 / Z(A_4) = A_4$ has $12$.) By [[grp.extensions.outer-action]] part 5 no extension with middle group $S_4$ is equivalent to one with middle group $A_4 \times C_2$. That conclusion is not new here: $S_4$ has an element of order $4$, and $A_4 \times C_2$ has none, since its elements have orders $1$, $2$, $3$ or $6$; so the middle groups are not isomorphic, and [[grp.extensions.equivalence-is-isomorphism]] already separates the two extensions. What this case shows is how an outer action is computed when the kernel is not abelian, so that only a class modulo $\operatorname{Inn}(N)$ is defined. In the next case the middle group and the image of the kernel are the same for two extensions, and only the action tells them apart.
+
+  *Abelian kernel: $V_4$ in $D_4$.* Let $D_4 = \langle r, s \rangle$ with $r$ of order $4$, $s$ of order $2$ and $s r s^{-1} = r^{-1}$. The subgroup $K = \lbrace e, r^2, s, r^2 s \rbrace$ is a copy of $V_4$ of index $2$, hence normal. The lift $r$ of the generator of $D_4 / K$ fixes $r^2$ and swaps $s$ with $r s r^{-1} = r^2 s$. So in any extension with middle group $D_4$ and image $K$, the quotient $C_2$ acts on $V_4$ by fixing one non-identity element and swapping the other two; which element is fixed depends on $\iota$ (Exercise 5). Two such extensions whose actions fix different elements of $V_4$ have the same middle group and the same image $K$, and by [[grp.extensions.outer-action]] part 5 they are not equivalent.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 330
+  last: 336
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.outer-action
+- grp.homs.automorphisms-permute-classes
+- grp.zoo.a4-automorphisms
+- grp.zoo.a4-elements-and-classes

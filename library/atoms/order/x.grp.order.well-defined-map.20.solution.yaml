@@ -1,0 +1,39 @@
+id: x.grp.order.well-defined-map.20.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  In each case the definition is a function $q$ on a set $C$ of admissible choices, and to be a definition it must be constant on $C$. In the language of this lesson, $C$ carries the relation that relates every two of its elements, which has one class, and $q$ must induce a map on that one-element quotient.
+
+  (a) A basis is chosen. What must be shown is that any two bases have the same number of elements; this is the exchange lemma of linear algebra. A definition without a choice: the dimension is the greatest number of linearly independent vectors, or the least number of vectors that span. Each of these is defined without picking anything, but showing that either equals the size of a basis is the same work.
+
+  (b) A basis is chosen. What must be shown is that any two bases of a free abelian group have the same size ([[grp.abelian.rank-well-defined]]). A definition without a choice: if $A$ has a basis of $n$ elements then $A/2A$ has $2^n$ elements, and $A/2A$ is defined from $A$ alone; so the rank is $\log_2 |A/2A|$. That $|A/2A| = 2^n$ is shown with a basis, once, and then the number no longer depends on it.
+
+  (c) A factorisation into transpositions is chosen. What must be shown is that the parity of $m$ is the same for every factorisation ([[grp.permutations.sign]]). A definition without a choice: $\sigma \mapsto (-1)^{\text{number of inversions}}$, where an inversion is a pair $i < j$ with $\sigma(i) > \sigma(j)$, or the action of $\sigma$ on the product of $x_i - x_j$ over $i < j$. These are defined from $\sigma$ alone; what must then be shown is that they are multiplicative and send a transposition to $-1$.
+
+  (d) Nothing is chosen in counting the right cosets. But if the index has been defined as the number of left cosets, calling the number of right cosets "the index" assumes that the two counts agree. The comparison is made by a well-defined bijection: $gH \mapsto Hg^{-1}$ works for every $H$, while $gH \mapsto Hg$ works only for normal $H$ (Exercise 7).
+
+  *What else a reader might find.* The order of a coset $gN$ in $G/N$ (the example on orders in quotients) and the degree of a field extension are two more definitions of this kind. In each case there are two ways to proceed: prove independence of the choice, or find a description that makes no choice and then prove that it computes the same thing. The second is often shorter when it exists.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 964
+  last: 992
+solves: x.grp.order.well-defined-map.20
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.abelian.rank-well-defined
+- grp.order.congruence-on-group.proof-set-product-of-cosets
+- grp.order.well-defined-map.proof-compose-with-a-section
+- grp.order.well-defined-map.proof-graph-is-single-valued
+- grp.permutations.sign
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - '[[grp.order.well-defined-map.proof-graph-is-single-valued]] defines the induced map without choosing
+    representatives, and [[grp.order.congruence-on-group.proof-set-product-of-cosets]] multiplies cosets
+    without choosing; both avoid the choice, where [[grp.order.well-defined-map.proof-compose-with-a-section]]
+    makes it and checks it.'

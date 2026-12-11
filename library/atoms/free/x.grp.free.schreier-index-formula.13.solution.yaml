@@ -1,0 +1,39 @@
+id: x.grp.free.schreier-index-formula.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) *Free subgroups of finite index.* In $\mathbb{Z} \times C_2$ the subgroup $\mathbb{Z} \times \lbrace e \rbrace$ is infinite cyclic, hence free of rank $1$ ([[grp.free.free-group-small-rank]]), of index $2$. In $C_2 \ast C_2 = \langle s \rangle \ast \langle t \rangle$ the subgroup $\langle st \rangle$ is infinite cyclic of index $2$ ([[grp.free.infinite-dihedral-as-free-product]], statement 2). $C_2 \ast C_3$ has a normal subgroup of index $6$ that is free of rank $2$ ([[x.grp.free.ping-pong.16]]).
+
+  *Not free.* Each group has an element of order $2$: $(0, c)$ with $c$ the generator of $C_2$; $s$; and the generator of the factor $C_2$, which is not the identity of the free product because the factors embed ([[grp.free.free-product-factors-embed]]). A free group has no element of finite order other than $e$ ([[grp.free.free-groups-torsion-free]]).
+
+  (b) By the theorem quoted, $G$ is free; let its rank be $r$. If $r$ were infinite, every subgroup of finite index would have infinite rank (statement 2 of [[grp.free.schreier-index-formula]]); so $r$ is finite, and statement 1 gives $m - 1 = k(r - 1)$. Hence $k$ divides $m - 1$. For $k = 2$ and $m = 2$ this would say that $2$ divides $1$.
+
+  For the groups of (a), which do have elements of finite order: $\mathbb{Z} \times C_2$ and $C_2 \ast C_2$ have $k = 2$, $m = 1$, and $2$ divides $0$; so the divisibility holds although the groups are not free. It is necessary for freeness and not sufficient. $C_2 \ast C_3$ has $k = 6$, $m = 2$, and $6$ does not divide $1$; so the index formula alone shows that $C_2 \ast C_3$ is not free, with no mention of elements of finite order.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1168
+  last: 1189
+solves: x.grp.free.schreier-index-formula.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: elements of finite order, and the number $(m-1)/k$,
+    which the index formula makes the same for every free subgroup of finite index.'
+references:
+- grp.free.false-torsion-free-two-generator-is-free
+- grp.free.free-group-small-rank
+- grp.free.free-groups-torsion-free
+- grp.free.free-product-factors-embed
+- grp.free.infinite-dihedral-as-free-product
+- grp.free.schreier-index-formula
+- grp.free.torsion-in-free-products
+- tech.distinguish-by-an-invariant
+- x.grp.free.ping-pong.16
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: elements of finite order, and the number $(m-1)/k$, which the
+    index formula makes the same for every free subgroup of finite index.'
+  related_uses:
+  - '[[grp.free.torsion-in-free-products]]; Exercise 21, where the same number is computed for $PSL_2(\mathbb{Z})$;
+    [[grp.free.false-torsion-free-two-generator-is-free]], which shows that "no elements of finite order"
+    alone does not make a group free.'

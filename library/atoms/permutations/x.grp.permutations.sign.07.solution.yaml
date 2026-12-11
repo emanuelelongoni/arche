@@ -1,0 +1,40 @@
+id: x.grp.permutations.sign.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $(1\,2) \cdot \Delta = -\Delta$, with only the factor $x_2 - x_1$ changing sign. (b) $2(b - a) - 1$. (c) $-\Delta$.
+
+  (a) $(1\,2)$ puts $x_2$ for $x_1$ and $x_1$ for $x_2$. The factors go as follows: $x_2 - x_1 \mapsto x_1 - x_2 = -(x_2 - x_1)$; $x_3 - x_1 \mapsto x_3 - x_2$; $x_4 - x_1 \mapsto x_4 - x_2$; $x_3 - x_2 \mapsto x_3 - x_1$; $x_4 - x_2 \mapsto x_4 - x_1$; $x_4 - x_3 \mapsto x_4 - x_3$. The images are the six factors of $\Delta$, one of them negated, so $(1\,2) \cdot \Delta = -\Delta$.
+
+  (b) Write $\tau = (a\,b)$. The factor $x_j - x_i$ ($i < j$) goes to $x_{\tau(j)} - x_{\tau(i)}$, which is the negative of a factor of $\Delta$ exactly when $\tau(i) > \tau(j)$. Go through the pairs $i < j$.
+
+  - $i = a$, $j = b$: $\tau(a) = b > a = \tau(b)$. One pair.
+  - $i = a$, $a < j < b$: $\tau(a) = b > j = \tau(j)$. That is $b - a - 1$ pairs.
+  - $a < i < b$, $j = b$: $\tau(i) = i > a = \tau(b)$. Another $b - a - 1$ pairs.
+  - $i = a$ and $j > b$: $\tau(a) = b < j$. No.
+  - $i < a$ and $j \in \lbrace a, b \rbrace$: $\tau(i) = i < a \le \tau(j)$. No.
+  - $i = b$, $j > b$: $\tau(b) = a < j$. No.
+  - Neither $i$ nor $j$ in $\lbrace a, b \rbrace$: both are fixed. No.
+
+  So exactly $1 + 2(b - a - 1) = 2(b - a) - 1$ factors change sign. These pairs are the inversions of $\tau$, so $\mathrm{inv}((a\,b)) = 2(b - a) - 1$.
+
+  (c) The images of the factors are again the factors of $\Delta$, each once, because $\lbrace i, j \rbrace \mapsto \lbrace \tau(i), \tau(j) \rbrace$ is a bijection of the two-element subsets; an odd number of them carry a minus sign. So $(a\,b) \cdot \Delta = -\Delta$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 678
+  last: 711
+solves: x.grp.permutations.sign.07
+techniques: []
+references:
+- grp.permutations.adjacent-length-is-inversions
+- grp.permutations.eg-sign-difference-product-n3
+- grp.permutations.sign.proof-count-inversions
+annotations:
+  technique_note:
+  - None from the registry. The solution counts directly, case by case, where Proof D moves the value
+    from $(1\,2)$ to $(a\,b)$ by conjugation.
+  related_uses:
+  - The count $2(b - a) - 1$ is also the number of adjacent transpositions in the factorisation of $(a\,b)$
+    in [[grp.permutations.sign.proof-count-inversions]], as [[grp.permutations.adjacent-length-is-inversions]]
+    says it must be; [[grp.permutations.eg-sign-difference-product-n3]] is part (a) for $n = 3$.

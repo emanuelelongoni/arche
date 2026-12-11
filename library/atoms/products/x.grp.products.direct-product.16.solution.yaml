@@ -1,0 +1,36 @@
+id: x.grp.products.direct-product.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $G = \mathbb{Z}$, $H = 1$ (the group with one element), and $K$ the group of sequences $(k_1, k_2, k_3, \dots)$ of integers with only finitely many non-zero terms, under termwise addition.
+
+  $K$ is a group: the termwise sum of two such sequences has only finitely many non-zero terms, the zero sequence is the identity and $(-k_1, -k_2, \dots)$ is the inverse. The map
+
+  $$\mathbb{Z} \times K \to K, \qquad (a, (k_1, k_2, \dots)) \mapsto (a, k_1, k_2, \dots),$$
+
+  which puts $a$ in front, is a homomorphism (termwise addition) and a bijection (its inverse removes the first term). So $G \times K \cong K$. Also $H \times K = 1 \times K \cong K$ by part 3 of [[grp.products.product-commutative-associative]] together with part 1. So $G \times K \cong H \times K$, while $G = \mathbb{Z}$ is infinite and $H$ has one element.
+
+  With $G = \mathbb{Z} \times \mathbb{Z}$ and $H = \mathbb{Z}$, both non-trivial, the same map applied twice gives another example.
+
+  No example exists with $G$, $H$ and $K$ all finite: that is [[grp.products.cancellation]].
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 937
+  last: 960
+solves: x.grp.products.direct-product.16
+techniques: []
+references:
+- grp.abelian.free-abelian-group
+- grp.products.cancellation
+- grp.products.direct-sum
+- grp.products.false-cancellation-for-infinite-groups
+- grp.products.product-commutative-associative
+annotations:
+  technique_note:
+  - None from the registry. The example is built by shifting the terms of a sequence, which makes room
+    for one more entry.
+  related_uses:
+  - This is the witness of [[grp.products.false-cancellation-for-infinite-groups]]; the group $K$ is the
+    direct sum of countably many copies of $\mathbb{Z}$ ([[grp.products.direct-sum]]), and it is a free
+    abelian group ([[grp.abelian.free-abelian-group]]).

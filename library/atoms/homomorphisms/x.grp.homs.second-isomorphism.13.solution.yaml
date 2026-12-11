@@ -1,0 +1,42 @@
+id: x.grp.homs.second-isomorphism.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  $PN$ is a subgroup, since $N$ is normal ([[grp.homs.second-isomorphism]]), and $P \le PN \le G$, so $[PN : P]$ divides $[G : P] = m$ ([[grp.cosets.index-multiplicative]]). Hence $[PN : P]$ is prime to $p$. Likewise $[G : PN]$ divides $m$ and is prime to $p$.
+
+  *In $N$.* The order of $P \cap N$ divides $|P| = p^a$ ([[grp.cosets.lagrange]]), so it is a power of $p$. Apply [[grp.homs.diamond-indices]] to $N$ and $P$: since $NP = PN$ is a subgroup, $[N : N \cap P] = [PN : P]$, which is prime to $p$. So $|N| = |P \cap N|\,[N : P \cap N]$ is a power of $p$ times a number prime to $p$. By unique factorisation, $|P \cap N|$ is the largest power of $p$ dividing $|N|$, so $P \cap N$ is a Sylow $p$-subgroup of $N$.
+
+  *In $G/N$.* By the second isomorphism theorem, $|PN/N| = [P : P \cap N]$, which divides $p^a$ and so is a power of $p$. Its index in $G/N$ is
+
+  $$\frac{|G/N|}{|PN/N|} = \frac{|G|/|N|}{|PN|/|N|} = [G : PN] ,$$
+
+  which is prime to $p$. So, as before, $|PN/N|$ is the largest power of $p$ dividing $|G/N|$, and $PN/N$ is a Sylow $p$-subgroup of $G/N$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 638
+  last: 659
+solves: x.grp.homs.second-isomorphism.13
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]]: this exercise is that move, proved. [[tech.slide-across-the-diamond]]:
+    one side of the diamond is used for $N$ and the opposite side for $G/N$.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]]: this exercise is that move, proved. [[tech.slide-across-the-diamond]]:
+    one side of the diamond is used for $N$ and the opposite side for $G/N$.'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.homs.diamond-indices
+- grp.homs.second-isomorphism
+- grp.sylow.existence
+- grp.sylow.frattini-argument
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.slide-across-the-diamond
+- x.grp.homs.second-isomorphism.08
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]]: this exercise is that move, proved. [[tech.slide-across-the-diamond]]:
+    one side of the diamond is used for $N$ and the opposite side for $G/N$.'
+  related_uses:
+  - '[[grp.sylow.existence]], which guarantees that a $P$ exists; [[grp.sylow.frattini-argument]]; [[x.grp.homs.second-isomorphism.08]].'

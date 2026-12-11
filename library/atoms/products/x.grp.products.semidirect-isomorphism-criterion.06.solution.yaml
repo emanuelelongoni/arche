@@ -1,0 +1,26 @@
+id: x.grp.products.semidirect-isomorphism-criterion.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** C, F, A, B, E. Lines D and G do not belong.
+
+  C writes the product in the first group. F applies $\theta$. A splits both coordinates, using that $\alpha$ and $\beta$ respect products. B uses the hypothesis to replace $\alpha \circ \varphi_{h_1}$ by $\psi_{\beta(h_1)} \circ \alpha$. E recognises the product rule of the second group.
+
+  Line D applies the twist to the wrong factor: in a semidirect product the second element's $N$-coordinate is twisted by the first element's $H$-coordinate, never the reverse. Line G is false: $\psi_{\beta(h_1)}$ is applied to $\alpha(n_2)$ only, and an automorphism $\gamma$ satisfies $\gamma(a)\gamma(b) = \gamma(ab)$, not $a\, \gamma(b) = \gamma(ab)$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 661
+  last: 686
+solves: x.grp.products.semidirect-isomorphism-criterion.06
+techniques: []
+references:
+- grp.products.semidirect-isomorphism-criterion
+- grp.products.semidirect-relabel-factors
+- lesson.grp.classification.orders-4p-and-p-squared-q
+annotations:
+  technique_note:
+  - None from the registry. The proof is a direct computation with the two product rules, Proof A of [[grp.products.semidirect-isomorphism-criterion]].
+  related_uses:
+  - The same computation with isomorphisms onto other groups proves [[grp.products.semidirect-relabel-factors]];
+    with $\beta$ the identity it is Exercise 10 of [[lesson.grp.classification.orders-4p-and-p-squared-q]].

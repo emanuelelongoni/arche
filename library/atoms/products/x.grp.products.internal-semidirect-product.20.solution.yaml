@@ -1,0 +1,46 @@
+id: x.grp.products.internal-semidirect-product.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) *$Q$ is a copy of $Q_8$.* Squaring over $\mathbb{F}_3$: $i^2$ has rows $(-1, 0)$, $(0, -1)$, so $i^2 = -I$; $j^2$ has rows $(2, 0)$, $(0, 2)$, which is $-I$; and $k = ij$ has rows $(1, -1)$, $(-1, -1)$, with $k^2 = -I$. Direct multiplication also gives $jk = i$ and $ki = j$, and $ji = -k$, $kj = -i$, $ik = -j$. The eight matrices $\pm I, \pm i, \pm j, \pm k$ are distinct, as their entries show, and $-I$ is a scalar matrix, so it commutes with every matrix. Hence the product of any two of the eight is one of the eight, with its sign and letter given by the products just listed, exactly as in the multiplication table of $Q_8$. So $Q$ is closed under multiplication, and, being finite, it is a subgroup; and the map sending $\pm 1, \pm i, \pm j, \pm k$ in $Q_8$ to the matrices of the same names is an isomorphism $Q_8 \to Q$.
+
+  *The product.* The matrix $x$ has determinant $0 \cdot (-1) - 1 \cdot (-1) = 1$, and $x^3 = I$ with $x \ne I$, so $x$ has order $3$ and $\langle x \rangle \cap Q = \lbrace I \rbrace$ by Lagrange's theorem. Since $|Q| \cdot |\langle x \rangle| = 8 \cdot 3 = 24$, the product set $Q \langle x \rangle$ has $24$ elements by the product formula, so $Q \langle x \rangle = SL_2(\mathbb{F}_3)$. (This step does not need $Q$ to be normal; see the remark after [[grp.products.semidirect-finite-criterion]].)
+
+  *Normality and the action.* Direct multiplication gives $x i x^{-1} = j$, $x j x^{-1} = k$, $x k x^{-1} = i$. Conjugation by $x$ is a homomorphism fixing the scalar matrices $\pm I$, so it also sends $-i \mapsto -j$, $-j \mapsto -k$, $-k \mapsto -i$; so it maps $Q$ onto $Q$, and so does conjugation by every power $x^m$. Conjugation by an element of $Q$ maps $Q$ onto $Q$, as $Q$ is a subgroup. Every element of $SL_2(\mathbb{F}_3)$ is $q x^m$ with $q \in Q$, and conjugation by $q x^m$ is conjugation by $x^m$ followed by conjugation by $q$, so it maps $Q$ onto $Q$. So $Q$ is normal, and the finite criterion gives $SL_2(\mathbb{F}_3) = Q \rtimes \langle x \rangle$, with $x$ cycling $i \mapsto j \mapsto k \mapsto i$. Relabelling along the isomorphism $Q \to Q_8$ above and $x \mapsto$ a generator of $C_3$ ([[grp.products.semidirect-relabel-factors]]), $SL_2(\mathbb{F}_3) \cong Q_8 \rtimes C_3$ with $C_3$ cycling $i, j, k$.
+
+  (b) A complement of $Z$ would be a subgroup of order $12$. Its order is even, so it contains an element of order $2$ ([[grp.actions.cauchy]]), and that element is $-I \in Z$. So it meets $Z$ in more than the identity, and $Z$ has no complement.
+
+  (c) $C_2 \times A_4$ has the normal subgroup $C_2 \times \lbrace e \rbrace$ of order $2$, with complement $\lbrace 0 \rbrace \times A_4$. An isomorphism $C_2 \times A_4 \to SL_2(\mathbb{F}_3)$ would carry them, by part 3 of [[grp.products.internal-semidirect-product]], to a normal subgroup of order $2$ with a complement. A normal subgroup of order $2$ in $SL_2(\mathbb{F}_3)$ consists of $I$ and an element of order $2$, so it is $Z$, which has no complement by (b).
+
+  So $SL_2(\mathbb{F}_3)$ splits over $Q$ but not over $Z$, although $SL_2(\mathbb{F}_3)/Z$ is isomorphic to $A_4$, which does split. To see the isomorphism: $Z \le Q$ and $Z$ is normal, so by part 2 of [[grp.products.semidirect-intermediate-subgroups]], $SL_2(\mathbb{F}_3)/Z = (Q/Z) \rtimes (\langle x \rangle Z/Z)$ and $\langle x \rangle Z / Z = \langle xZ \rangle$ has order $3$. The group $Q/Z = \lbrace Z, iZ, jZ, kZ \rbrace$ has order $4$ and the square of each element lies in $Z$, so it is a Klein group, and $xZ$ cycles $iZ \mapsto jZ \mapsto kZ$. In $A_4 = V \rtimes \langle c \rangle$ ([[grp.products.eg-s4-over-klein]]) the element $c = (1\,2\,3)$ cycles $y_1 \mapsto y_2 \mapsto y_3$. The isomorphisms $\alpha : Q/Z \to V$, $iZ \mapsto y_1$, $jZ \mapsto y_2$, $kZ \mapsto y_3$, and $\beta : \langle xZ \rangle \to \langle c \rangle$, $xZ \mapsto c$, carry the one conjugation action to the other, so by [[grp.products.semidirect-relabel-factors]] and the recognition theorem both groups are isomorphic to the same $V \rtimes \langle c \rangle$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 1023
+  last: 1052
+solves: x.grp.products.internal-semidirect-product.20
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.rule-out-a-complement-by-element-orders]] in (b); [[tech.recognise-a-product-from-inside]]
+    in (a).'
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]] in (b); [[tech.recognise-a-product-from-inside]]
+    in (a).'
+references:
+- grp.actions.cauchy
+- grp.products.eg-s4-over-klein
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-finite-criterion
+- grp.products.semidirect-intermediate-subgroups
+- grp.products.semidirect-relabel-factors
+- grp.zoo.sl2-f3-no-subgroup-of-order-12
+- grp.zoo.sl2-f3-quaternion-subgroup
+- tech.recognise-a-product-from-inside
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]] in (b); [[tech.recognise-a-product-from-inside]]
+    in (a).'
+  related_uses:
+  - '[[grp.zoo.sl2-f3-quaternion-subgroup]]; [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], which (b) reproves;
+    Exercise 7(b), where the same count of involutions rules out a complement in $Q_8$.'

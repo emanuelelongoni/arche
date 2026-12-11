@@ -1,0 +1,17 @@
+id: grp.cosets.eg-element-of-order-fifteen
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (normal subgroups of orders $3$ and $5$ give an element of order $15$).** Suppose $P, Q \trianglelefteq G$ with $|P| = 3$ and $|Q| = 5$. Their orders are coprime, so they meet in $\lbrace e \rbrace$ and commute elementwise ([[grp.cosets.disjoint-normals-commute]], part 3). Take $a \in P$ and $b \in Q$ other than $e$; they have orders $3$ and $5$, since in a group of prime order every element other than $e$ generates the group ([[grp.cosets.prime-order-cyclic]]). They commute and their orders are coprime, so $ab$ has order $15$ ([[grp.foundations.commuting-coprime-orders]]).
+
+  A non-abelian instance: in $S_8$, let $G = \langle (1\,2\,3),\ (4\,5\,6\,7\,8),\ (4\,8)(5\,7) \rangle$, of order $30$. The last generator commutes with $(1\,2\,3)$ (disjoint support) and conjugates $(4\,5\,6\,7\,8)$ to $(4\,8\,7\,6\,5)$, its inverse; so $P = \langle (1\,2\,3) \rangle$ and $Q = \langle (4\,5\,6\,7\,8) \rangle$ are normal (each generator of $G$ conjugates the generator of $P$, and of $Q$, into the subgroup, which suffices in a finite group by [[grp.cosets.normality-on-generators]]). The element $(1\,2\,3)(4\,5\,6\,7\,8)$ has order $15$, while $G$ is not abelian.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 433
+  last: 437
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.cosets.normality-on-generators
+- grp.cosets.prime-order-cyclic
+- grp.foundations.commuting-coprime-orders

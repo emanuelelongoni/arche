@@ -1,0 +1,35 @@
+id: grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on complete lattices.**
+
+  *Idea.* The least upper bound of $S$ is wanted; the infimum of all the upper bounds is a candidate. It lies below every upper bound by definition, and it is itself an upper bound because each element of $S$ is a lower bound of the set of upper bounds.
+
+  *Statement 1.* Suppose every subset of $P$ has an infimum. Let $S \subseteq P$, let $U = U(S)$ be the set of its upper bounds, and let $s = \bigwedge U$, which exists by hypothesis. Let $x \in S$. Every $u \in U$ satisfies $x \le u$, by the definition of an upper bound; so $x \le U$, that is, $x$ is a lower bound of $U$. Since $s$ is the greatest lower bound of $U$, $x \le s$. This holds for each $x \in S$, so $s$ is an upper bound of $S$: $s \in U$. And $s$ is a lower bound of $U$, so $s \le u$ for every $u \in U$. So $s$ is the least element of $U$, which is the supremum of $S$ by definition ([[grp.order.supremum]]). Every subset now has an infimum, by hypothesis, and a supremum, by this argument; so $P$ is a complete lattice.
+
+  *Statement 2.* This is statement 1 for the dual poset $P^{\mathrm{op}}$, in which suprema and infima exchange places and upper and lower bounds exchange places.
+
+  *Statement 3.* Let $P$ be a complete lattice. Every pair has an infimum and a supremum, so $P$ is a lattice. Every element of $P$ is an upper bound of $\varnothing$, since the condition "$s \le u$ for every $s \in \varnothing$" has no case to check; so $U(\varnothing) = P$, and $\bigvee \varnothing$, the least element of $U(\varnothing)$, is the least element of $P$. Also $\bigwedge P$ is a lower bound of $P$ lying in $P$, so it is the least element of $P$; the two agree because a poset has at most one least element ([[grp.order.maximal-and-greatest]]). Dually $\bigwedge \varnothing = \bigvee P$ is the greatest element. Since $\bigvee \varnothing$ is an element of $P$, $P$ is not empty. $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 280
+  last: 293
+cited_uses:
+- atom: grp.order.maximal-and-greatest
+  citation: '[[grp.order.supremum]], [[grp.order.maximal-and-greatest]], [[grp.order.poset]] (the dual).'
+- atom: grp.order.poset
+  citation: '[[grp.order.supremum]], [[grp.order.maximal-and-greatest]], [[grp.order.poset]] (the dual).'
+- atom: grp.order.supremum
+  citation: '[[grp.order.supremum]], [[grp.order.maximal-and-greatest]], [[grp.order.poset]] (the dual).'
+legacy_target: grp.order.complete-lattice
+references:
+- grp.order.maximal-and-greatest
+- grp.order.poset
+- grp.order.supremum
+annotations:
+  uses_note:
+  - '[[grp.order.supremum]], [[grp.order.maximal-and-greatest]], [[grp.order.poset]] (the dual).'
+  packaging:
+  - 'Direct: the supremum is constructed.'

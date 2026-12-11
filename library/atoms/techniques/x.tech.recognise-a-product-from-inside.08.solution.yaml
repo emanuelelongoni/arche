@@ -1,0 +1,30 @@
+id: x.tech.recognise-a-product-from-inside.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two normal subgroups, $N$ and $G'$, meet only in $e$, which is half of the cue for the move. But nothing suggests that $N G' = G$, and the conclusion is about $N$ commuting with all of $G$, not only with $G'$. What is wanted is that certain commutators are trivial, and a commutator $[n, g]$ lies in $G'$ whatever $g$ is.
+
+  Let $n \in N$ and $g \in G$, and put $c = n g n^{-1} g^{-1}$. Bracketed as $n \cdot (g n^{-1} g^{-1})$, it is a product of two elements of $N$, since $N$ is normal; so $c \in N$. And $c$ is a commutator, so $c \in G'$ ([[grp.solvable.derived-subgroup]]). Hence $c \in N \cap G' = \lbrace e \rbrace$, so $ng = gn$. As $g$ was arbitrary, $n \in Z(G)$.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 451
+  last: 466
+solves: x.tech.recognise-a-product-from-inside.08
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], with $G''$ in the place of the second
+    normal subgroup and the commutator taken against an arbitrary element.'
+references:
+- grp.nilpotent.normal-meets-centre
+- grp.products.normal-subgroup-meeting-factors-trivially
+- grp.products.normal-trivial-intersection-commute
+- grp.solvable.derived-subgroup
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], with $G''$ in the place of the second normal
+    subgroup and the commutator taken against an arbitrary element.'
+  related_uses:
+  - '[[grp.products.normal-trivial-intersection-commute]]; [[grp.products.normal-subgroup-meeting-factors-trivially]],
+    the same argument inside a direct product; [[grp.nilpotent.normal-meets-centre]].'

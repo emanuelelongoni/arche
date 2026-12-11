@@ -1,0 +1,27 @@
+id: x.grp.homs.characteristic-subgroups.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Write $N = \lbrace e, n \rbrace$. Let $g \in G$. Since $N$ is normal, $g n g^{-1} \in N$. It is not $e$, since $g n g^{-1} = e$ would give $n = g^{-1} g = e$. So $g n g^{-1} = n$, that is $g n = n g$. This holds for every $g$, so $n \in Z(G)$, and $N \subseteq Z(G)$. $\blacksquare$
+
+  The same in the language of the lesson: by [[grp.homs.n-over-c]], $G / C_G(N)$ embeds in $\operatorname{Aut}(N)$, and a group of order $2$ has only the identity automorphism (it must fix $e$, hence $n$). So $C_G(N) = G$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 661
+  last: 676
+solves: x.grp.homs.characteristic-subgroups.06
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.homs.n-over-c
+- grp.pgroups.normal-meets-centre
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - Exercise 12, the same argument for a normal subgroup of order $p$; [[grp.pgroups.normal-meets-centre]],
+    where a normal subgroup of a $p$-group meets the centre; [[grp.extensions.burnside-normal-complement]].

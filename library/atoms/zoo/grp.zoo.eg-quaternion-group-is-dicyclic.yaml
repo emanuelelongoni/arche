@@ -1,0 +1,20 @@
+id: grp.zoo.eg-quaternion-group-is-dicyclic
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (the quaternion relations from the dicyclic ones).** Let $G$ be dicyclic of order $8$ with standard pair $(a, b)$, so $ba = a^3b$ and $a^2 = b^2$. Then
+
+  $$abab = a\,(ba)\,b = a \cdot a^3 b \cdot b = a^4 b^2 = b^2 = a^2 .$$
+
+  So $a^2 = b^2 = (ab)^2$, and this common value is the element of order $2$. Writing $i = a$, $j = b$, $k = ab$ and $-1 = a^2$, these are the relations $i^2 = j^2 = k^2 = ijk = -1$ of the quaternion group (here $ijk = (ab)(ab)$). Conversely, a concrete model: with $\sqrt{-1}$ the complex number written $i$ in Case 1 (not the quaternion $i$ just named), the matrices
+
+  $$A = \begin{pmatrix} \sqrt{-1} & 0 \\ 0 & -\sqrt{-1} \end{pmatrix}, \qquad B^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$$
+
+  satisfy $A^4 = I$, $(B^{-1})^2 = A^2 = -I$ and $B^{-1}A = A^3B^{-1}$, and they generate the eight matrices of Case 1 above. So the dicyclic group of order $8$ exists, and by part 2 of [[grp.zoo.dicn-small-and-odd-cases]] it is $Q_8$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 429
+  last: 439
+references:
+- grp.zoo.dicn-small-and-odd-cases

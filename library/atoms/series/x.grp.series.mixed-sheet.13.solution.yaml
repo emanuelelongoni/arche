@@ -1,0 +1,59 @@
+id: x.grp.series.mixed-sheet.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $20$ normal subgroups; $20$ subnormal subgroups; $36$ chief series; $36$ composition series; $3$ Remak decompositions; $\operatorname{cl}(G) = l(G) = 4$ and $\operatorname{ch}(G) = 3$.
+
+  Write $V$, $T$, $A$ for the three coordinate subgroups and $B = VT$, an abelian group of order $12$; $G = B \times A$.
+
+  *Normal subgroups.* Let $N \trianglelefteq G$. Then $N \cap A$ is normal in the simple group $A$. If $N \cap A = A$, then $N = N \cap BA = (N \cap B) A$ by Dedekind's law ([[grp.cosets.dedekind-law]]). If $N \cap A = 1$, then for $n \in N$ and $x \in A$ the commutator $n x n^{-1} x^{-1}$ lies in $N \cap A = 1$, so $N \le C_G(A) = B \times Z(A) = B$ (part 4 of [[grp.series.direct-factors-and-normality]]). So the normal subgroups are $U$ and $U \times A$ for the subgroups $U$ of $B$. As $|V|$ and $|T|$ are coprime, a subgroup of $B$ is a subgroup of $V$ times a subgroup of $T$: $5 \cdot 2 = 10$ of them. Total $20$.
+
+  *Subnormal subgroups, lengths.* $G$ is a direct product of four simple groups, $C_2, C_2, C_3, A_5$. So $r = \operatorname{cl} = l = 4$ ([[grp.series.length-inequalities]]), every subnormal subgroup is normal (Exercise 20(c)), and every composition series is a chief series and conversely (Exercise 3). So there are $20$ subnormal subgroups, and the two counts of series agree.
+
+  *Composition series.* By the recursion ([[grp.series.counting-composition-series]]). The maximal normal subgroups of $G$ are $X \times T \times A$ for the three subgroups $X$ of order $2$ of $V$; $V \times A$; and $V \times T = B$.
+
+  - $c(C_p \times A_5) = 2$ for $p = 2, 3$: the maximal normal subgroups are $A_5$ and $C_p$.
+  - $c(C_2 \times C_3 \times A_5) = c(C_3 \times A_5) + c(C_2 \times A_5) + c(C_6) = 2 + 2 + 2 = 6$.
+  - $c(V \times A_5) = 3 \cdot c(C_2 \times A_5) + c(V_4) = 6 + 3 = 9$.
+  - $c(B) = c(V_4 \times C_3) = 9$ (Exercise 2).
+
+  So $c(G) = 3 \cdot 6 + 9 + 9 = 36$. As a check, Exercise 16 gives $c(B \times A_5) = \binom{4}{1} \cdot 9 \cdot 1 = 36$.
+
+  *Remak decompositions.* The members are indecomposable normal subgroups of orders $2, 2, 3, 60$, by the Krull–Remak–Schmidt theorem applied to the decomposition into four simple groups. From the list of normal subgroups: the only one of order $60$ is $A$, the only one of order $3$ is $T$, and those of order $2$ are the three subgroups of $V$. Two different subgroups of order $2$ of $V$ can be chosen in $3$ ways, and each choice gives a decomposition.
+
+  *Characteristic series.* $V$ is the set of elements of $Z(G) = B$ with $x^2 = e$, $T$ the set of those with $x^3 = e$, and $A$ is the derived subgroup of $G$. So $V$, $T$, $A$ and the products of some of them are characteristic: eight subgroups. A normal subgroup that meets $V$ in a subgroup $X$ of order $2$ is not characteristic, because an automorphism of $V$ moving $X$ extends to $G$ by the identity on $T \times A$. So the characteristic subgroups are those eight. A longest chain among them adds one of $V$, $T$, $A$ at a time: $\operatorname{ch}(G) = 3$, and there are $3! = 6$ characteristic series.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 773
+  last: 805
+solves: x.grp.series.mixed-sheet.13
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.read-invariants-of-a-product-factorwise]]; [[tech.count-by-successive-choices]]; [[tech.apply-dedekind-modular-law]]
+    for the normal subgroups containing $A$.'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.read-invariants-of-a-product-factorwise]]; [[tech.count-by-successive-choices]]; [[tech.apply-dedekind-modular-law]]
+    for the normal subgroups containing $A$.'
+- atom: tech.read-invariants-of-a-product-factorwise
+  citation: '[[tech.read-invariants-of-a-product-factorwise]]; [[tech.count-by-successive-choices]]; [[tech.apply-dedekind-modular-law]]
+    for the normal subgroups containing $A$.'
+references:
+- grp.cosets.dedekind-law
+- grp.series.counting-composition-series
+- grp.series.direct-factors-and-normality
+- grp.series.eg-decomposable-in-more-than-one-way
+- grp.series.eg-three-groups-with-factors-c2-and-a5
+- grp.series.length-inequalities
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- tech.apply-dedekind-modular-law
+- tech.count-by-successive-choices
+- tech.read-invariants-of-a-product-factorwise
+annotations:
+  technique_note:
+  - '[[tech.read-invariants-of-a-product-factorwise]]; [[tech.count-by-successive-choices]]; [[tech.apply-dedekind-modular-law]]
+    for the normal subgroups containing $A$.'
+  related_uses:
+  - '[[grp.series.eg-three-groups-with-factors-c2-and-a5]] has the normal subgroups of $A_5 \times C_2$;
+    [[grp.series.normal-subgroups-of-products-of-simple-groups]] is the case with no abelian factor; [[grp.series.eg-decomposable-in-more-than-one-way]]
+    has the three decompositions of $V_4$ that reappear here.'

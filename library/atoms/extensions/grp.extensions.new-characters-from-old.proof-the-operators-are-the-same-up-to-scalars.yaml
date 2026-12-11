@@ -1,0 +1,27 @@
+id: grp.extensions.new-characters-from-old.proof-the-operators-are-the-same-up-to-scalars
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the proposition on new characters from old ones.**
+
+  *Idea.* In both constructions the set of operators acting on $V$ changes at most by non-zero scalar factors, so the invariant subspaces do not change.
+
+  *Part 1.* A composite of homomorphisms is a homomorphism, so $\rho = \bar\rho \circ q$ is a representation, and $\chi(g) = \operatorname{tr}\bar\rho(gN) = \bar\chi(gN)$. For $x \in N$, $\rho(x) = \bar\rho(N) = \mathrm{id}$, so $N \le \ker\rho$. Since $q$ is surjective, the set of operators $\lbrace \rho(g) : g \in G \rbrace$ equals $\lbrace \bar\rho(y) : y \in G/N \rbrace$. A subspace is invariant when every operator of the set maps it into itself, so the invariant subspaces are the same for $G$ and for $G/N$, and $V \ne 0$ has no invariant subspaces besides $0$ and $V$ for the one exactly when it has none for the other.
+
+  *Part 2.* Put $\rho'(g) = \lambda(g)\rho(g)$. It is invertible, with inverse $\lambda(g)^{-1}\rho(g)^{-1}$. Scalars commute with every linear map, so $\rho'(g)\rho'(h) = \lambda(g)\lambda(h)\rho(g)\rho(h) = \lambda(gh)\rho(gh) = \rho'(gh)$. Its trace is $\lambda(g)\operatorname{tr}\rho(g)$ by (T1). A subspace $U$ is closed under multiplication by scalars, so $\rho(g)U \subseteq U$ implies $\lambda(g)\rho(g)U \subseteq U$, and conversely, multiplying by $\lambda(g)^{-1}$. So $\rho$ and $\rho'$ have the same invariant subspaces. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 541
+  last: 552
+cited_uses:
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]] (invariant subspace, irreducible); fact (T1).'
+legacy_target: grp.extensions.new-characters-from-old
+references:
+- grp.extensions.linear-representation
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]] (invariant subspace, irreducible); fact (T1).'
+  packaging:
+  - Direct.

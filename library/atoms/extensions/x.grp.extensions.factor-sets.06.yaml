@@ -1,0 +1,23 @@
+id: x.grp.extensions.factor-sets.06
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  **Exercise 6.** The argument below claims to construct a group of order $8$ with a normal subgroup $A \cong \mathbb{Z}/4$, such that every element outside $A$ inverts $A$ by conjugation and some element $u$ outside $A$ has $u^2$ equal to the generator $1$ of $A$. Exactly one step is wrong. Which, and why? Is the claim true?
+
+  > Let $Q = C_2 = \lbrace e, t \rbrace$ act on $A = \mathbb{Z}/4$ by $t \cdot a = -a$, and let $f(e, e) = f(e, t) = f(t, e) = 0$ and $f(t, t) = 1$.
+  > (1) $f$ is normalised.
+  > (2) The product $(a, x)(b, y) = (a + x \cdot b + f(x, y), xy)$ makes $A \times Q$ a group as soon as $f$ satisfies the cocycle identity.
+  > (3) When one of $x, y, z$ is $e$, both sides of the identity agree because $f$ is normalised; so only $(t, t, t)$ must be checked.
+  > (4) At $(t, t, t)$, since $t t = e$, the identity reads $f(t, t) + f(t, e) = f(t, t) + f(e, t)$.
+  > (5) Both sides equal $f(t, t)$, so the identity holds.
+  > (6) So $G_f$ is a group of order $8$ in which $A \times \lbrace e \rbrace$ is normal, $(a, t)$ conjugates $(b, e)$ to $(-b, e)$, and $u = (0, t)$ has $u^2 = (f(t, t), e) = (1, e)$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 533
+  last: 558
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

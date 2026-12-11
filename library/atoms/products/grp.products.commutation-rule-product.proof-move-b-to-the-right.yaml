@@ -1,0 +1,34 @@
+id: grp.products.commutation-rule-product.proof-move-b-to-the-right
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the product formula under a commutation rule.**
+
+  *Idea.* In $a^i b^j a^k b^l$ only the middle pair $b^j a^k$ is out of order; move $b^j$ to the right of $a^k$.
+
+  By associativity and [[grp.products.commutation-rule-powers]] (which needs $j \ge 0$),
+
+  $$(a^i b^j)(a^k b^l) = a^i\, (b^j a^k)\, b^l = a^i\, \bigl(a^{k t^j} b^j\bigr)\, b^l = a^{\,i + k t^j}\, b^{\,j + l} ,$$
+
+  the last step by the laws of exponents for powers of $a$ and for powers of $b$. $\blacksquare$
+
+  In $C_n \rtimes_t C_m$ with $\hat a = (1, 0)$ and $\hat b = (0, 1)$, the element $\hat a^i \hat b^j$ is the pair $(i, j)$, so the theorem recovers the multiplication $(i, j)(k, l) = (i + t^j k,\ j + l)$ of the definition.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 372
+  last: 387
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.products.commutation-rule-powers
+  citation: '[[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.products.commutation-rule-product
+references:
+- grp.foundations.laws-of-exponents
+- grp.products.commutation-rule-powers
+annotations:
+  uses_note:
+  - '[[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - 'Direct: one rewriting step.'

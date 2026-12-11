@@ -1,0 +1,21 @@
+id: x.grp.permutations.sign.14
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 14.** The following proof has a step missing. State the missing step. (A proof of it is not asked for; the solution gives one.)
+
+  *Claim.* For every $\pi \in S_n$ and every transposition $(a\,b)$ of $S_n$, $(-1)^{\mathrm{inv}(\pi\,(a\,b))} = -(-1)^{\mathrm{inv}(\pi)}$.
+
+  1. For every $\rho \in S_n$ and $1 \le i \le n - 1$, $\mathrm{inv}(\rho\, s_i) = \mathrm{inv}(\rho) \pm 1$, so $(-1)^{\mathrm{inv}(\rho s_i)} = -(-1)^{\mathrm{inv}(\rho)}$.
+  2. (missing)
+  3. Write $\pi\,(a\,b) = \pi\, t_1 t_2 \cdots t_r$ with the factors of step 2, and apply step 1 to $\rho = \pi$, then to $\rho = \pi t_1$, and so on up to $\rho = \pi t_1 \cdots t_{r-1}$. The sign $(-1)^{\mathrm{inv}}$ changes $r$ times, and $r$ is odd, so it ends as $-(-1)^{\mathrm{inv}(\pi)}$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 864
+  last: 887
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

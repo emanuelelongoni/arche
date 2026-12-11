@@ -1,0 +1,22 @@
+id: x.grp.extensions.representations-and-maschke.08
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims to prove that for a finite group $G$ and any field $F$, every invariant subspace $W$ of a finite-dimensional representation $(V, \rho)$ of $G$ over $F$ has an invariant complement. Exactly one step is wrong. Which, and why?
+
+  > (1) Choose a linear map $\pi_0 : V \to V$ with $\pi_0(V) \subseteq W$ and $\pi_0(w) = w$ for all $w \in W$.
+  > (2) Put $\sigma = \sum_{g \in G} \rho(g)\pi_0\rho(g)^{-1}$. No fraction is used, so $\sigma$ is defined over any field.
+  > (3) For $h \in G$, $\rho(h)\sigma\rho(h)^{-1} = \sum_{g} \rho(hg)\pi_0\rho(hg)^{-1} = \sigma$, because $g \mapsto hg$ is a bijection of $G$. So $\sigma$ commutes with every $\rho(h)$, and $U = \ker\sigma$ is an invariant subspace.
+  > (4) $\sigma(V) \subseteq W$, because $\pi_0$ maps into $W$ and $W$ is invariant.
+  > (5) For $w \in W$, each term $\rho(g)\pi_0\rho(g)^{-1}w$ equals $w$, so $\sigma(w) = |G|\,w$. Since $|G| \ne 0$, the restriction of $\sigma$ to $W$ is an invertible map $W \to W$.
+  > (6) So $W \cap U = 0$. And for $v \in V$ there is, by (4) and (5), a vector $w \in W$ with $\sigma(w) = \sigma(v)$; then $v = w + (v - w)$ with $v - w \in U$. Hence $V = W \oplus U$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 662
+  last: 692
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

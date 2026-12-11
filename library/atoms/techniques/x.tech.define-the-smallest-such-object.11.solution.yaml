@@ -1,0 +1,35 @@
+id: x.tech.define-the-smallest-such-object.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The largest normal subgroup of $G$ inside $H$, the core, exists by the move, and it is the natural candidate. But the move says nothing about its index, and the index is the whole question. A homomorphism to a finite group whose kernel is the core bounds the index, and the action on the $n$ cosets of $H$ supplies one.
+
+  Let $G$ act on the set $X$ of left cosets of $H$ by $g \cdot xH = gxH$ ([[grp.actions.coset-action]]). This gives a homomorphism $\rho$ from $G$ to the group of permutations of $X$, which has order $n!$ since $|X| = n$. Let $N = \ker\rho$. It is normal. If $g \in N$ then $gH = H$, so $g \in H$; thus $N \subseteq H$. By [[grp.homs.first-isomorphism]], $G/N$ is isomorphic to the image of $\rho$, a subgroup of a group of order $n!$; so $[G:N]$ is finite and divides $n!$ by [[grp.cosets.lagrange]].
+
+  $N$ is in fact the core of $H$: $g \in N$ exactly when $gxH = xH$ for every $x$, that is, when $x^{-1} g x \in H$ for every $x$, that is, when $g \in \bigcap_x xHx^{-1}$.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 450
+  last: 467
+solves: x.tech.define-the-smallest-such-object.11
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]]; [[tech.show-normal-as-a-kernel]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.act-on-cosets]]; [[tech.show-normal-as-a-kernel]].'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.cosets.finite-index-contains-normal
+- grp.cosets.lagrange
+- grp.cosets.poincare
+- grp.homs.first-isomorphism
+- tech.act-on-cosets
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]]; [[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - '[[grp.cosets.finite-index-contains-normal]]; [[grp.actions.n-factorial]]; [[grp.cosets.poincare]],
+    which gives a cruder bound by intersecting the conjugates.'

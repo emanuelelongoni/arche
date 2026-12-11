@@ -1,0 +1,62 @@
+id: grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the converse: one prime at a time.**
+
+  *Idea.* Split $G$ into its parts for each prime. Inside an abelian group of prime power order, small subgroups are spanned by elements of order $p$, which behave like vectors over the field with $p$ elements, and large subgroups are pulled back along the map $x \mapsto x^p$. Then multiply one subgroup from each prime part.
+
+  *Step 1: reduce to prime powers.* For a prime $p$ let $G_p$ be the set of elements of $G$ whose order is a power of $p$. By the primary decomposition ([[grp.abelian.primary-decomposition]], proved in the lesson on primary decomposition without the present theorem), each $G_p$ is a subgroup and $G$ is the internal direct product of the $G_p$ for the primes $p$ dividing $|G|$: every element of $G$ is a product of elements $g_p \in G_p$, one for each such $p$, in exactly one way. Hence $|G| = \prod_p |G_p|$. Each $|G_p|$ is a power of $p$: if a prime $q \ne p$ divided $|G_p|$, Cauchy's theorem ([[grp.abelian.cauchy-abelian]]) applied to the abelian group $G_p$ would give an element of $G_p$ of order $q$, which is not a power of $p$. By unique factorisation, $|G_p| = p^{n_p}$ where $p^{n_p}$ is the highest power of $p$ dividing $|G|$.
+
+  *Step 2: one prime.* Claim: an abelian group $P$ of order $p^n$ has a subgroup of order $p^k$ for every $0 \le k \le n$. We prove this by strong induction on $n$. For $n = 0$ take $\lbrace e \rbrace$. Let $n \ge 1$, and let
+
+  $$P[p] = \lbrace x \in P : x^p = e \rbrace , \qquad P^p = \lbrace x^p : x \in P \rbrace .$$
+
+  The map $\varphi(x) = x^p$ is a homomorphism from $P$ to itself, because $(xy)^p = x^p y^p$ in an abelian group. Its kernel is $P[p]$ and its image is $P^p$, so both are subgroups. $P[p] \ne \lbrace e \rbrace$: take $x \ne e$; its order divides $p^n$ (Lagrange), so it is $p^m$ with $m \ge 1$, and $x^{p^{m-1}}$ has order $p$ by [[grp.foundations.order-of-power]]. Since $P[p]$ is a subgroup of $P$, its order divides $p^n$ by Lagrange's theorem, so it is a power of $p$; write $|P[p]| = p^s$, with $s \ge 1$. By the first isomorphism theorem, $|P^p| = |P| / |P[p]| = p^{n-s}$.
+
+  *Large orders, $s \le k \le n$.* Since $n - s < n$, the induction hypothesis gives, for each $0 \le j \le n - s$, a subgroup $Q_j$ of $P^p$ of order $p^j$. Its preimage $L_j = \lbrace x \in P : x^p \in Q_j \rbrace$ is a subgroup of $P$ containing $P[p]$, and $\varphi$ maps $L_j$ onto $Q_j$ (every element of $Q_j$ lies in the image $P^p$) with kernel $P[p]$. By the first isomorphism theorem $|L_j| = |Q_j| \cdot |P[p]| = p^{j+s}$. As $j$ runs from $0$ to $n - s$ this gives every order $p^s, \dots, p^n$.
+
+  *Small orders, $0 \le k \le s$.* Every element of $P[p]$ other than $e$ has order $p$. Build subgroups $S_0 \le S_1 \le \cdots \le S_k$ of $P[p]$ with $|S_i| = p^i$. Put $S_0 = \lbrace e \rbrace$. Given $S_{i-1}$ of order $p^{i-1} < p^s$ (as $i \le k \le s$), choose $x_i \in P[p]$ outside $S_{i-1}$ and let
+
+  $$S_i = S_{i-1} \cup x_i S_{i-1} \cup x_i^2 S_{i-1} \cup \cdots \cup x_i^{p-1} S_{i-1} .$$
+
+  $S_i$ is a subgroup: $(x_i^t u)(x_i^{t'} u') = x_i^{t+t'} u u'$ because $P$ is abelian, and $x_i^{t+t'}$ is one of $e, x_i, \dots, x_i^{p-1}$ because $x_i^p = e$; the inverse of $x_i^t u$ is $x_i^{p-t} u^{-1}$. The $p$ cosets $x_i^t S_{i-1}$ ($0 \le t < p$) are distinct: if $x_i^t S_{i-1} = x_i^{t'} S_{i-1}$ with $0 \le t < t' < p$, then $x_i^{t'-t} \in S_{i-1}$; as $0 < t' - t < p$ there are integers $\alpha, \beta$ with $\alpha(t'-t) + \beta p = 1$, so $x_i = (x_i^{t'-t})^\alpha (x_i^p)^\beta \in S_{i-1}$, contrary to the choice of $x_i$. Cosets of $S_{i-1}$ have $|S_{i-1}|$ elements each, so $|S_i| = p \cdot p^{i-1} = p^i$. In the language of linear algebra, $P[p]$ is a vector space over the field with $p$ elements, of dimension $s$, and $S_k$ is the span of $k$ linearly independent vectors ([[grp.pgroups.elementary-abelian]]).
+
+  The two ranges together cover every $0 \le k \le n$, which proves the claim.
+
+  *Step 3: assemble.* Let $d$ divide $|G|$ and write $d = \prod_p p^{a_p}$ with $0 \le a_p \le n_p$. By Step 2 choose $A_p \le G_p$ of order $p^{a_p}$, and let $A$ be the set of products $\prod_p x_p$ with $x_p \in A_p$. Since $G$ is abelian, a product of two such products, and the inverse of one, is again such a product, so $A$ is a subgroup. By the uniqueness in Step 1, distinct choices of the $x_p$ give distinct products, so $|A| = \prod_p |A_p| = d$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 206
+  last: 241
+cited_uses:
+- atom: grp.abelian.cauchy-abelian
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.abelian.primary-decomposition
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.abelian.converse-of-lagrange
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.primary-decomposition
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - A reduction to groups of prime power order, a strong induction on $n$ for those, and an assembly.

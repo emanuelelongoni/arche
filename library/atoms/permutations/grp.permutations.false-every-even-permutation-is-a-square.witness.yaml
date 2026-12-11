@@ -1,0 +1,15 @@
+id: grp.permutations.false-every-even-permutation-is-a-square.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $\sigma = (1\,2\,3\,4)(5\,6)$ in $S_6$ is even, being a product of two cycles of even length, and it is not a square. By [[grp.permutations.squares-in-sn]], a permutation is a square exactly when, for each even length, it has an even number of cycles of that length; $\sigma$ has one cycle of length $4$. A search of $S_n$ for $n \le 6$ finds no other witness: for $n \le 5$ every even permutation is a square, and in $S_6$ the even permutations that are not squares are exactly those of type $4\,2$.
+
+  *Where the argument fails.* "Square implies even" holds because $\operatorname{sgn}$ is a homomorphism to a group in which every square is $1$. The converse would need the squares to fill a whole subgroup of index $2$, and the squares need not form a subgroup at all.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 506
+  last: 514
+refutes: grp.permutations.false-every-even-permutation-is-a-square
+references:
+- grp.permutations.squares-in-sn

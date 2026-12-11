@@ -1,0 +1,24 @@
+id: grp.homs.third-isomorphism
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the third isomorphism theorem).** Let $N \le M \le G$ be a nested pair of normal subgroups ([[grp.homs.nested-normal-pair]]). Then:
+
+  1. $M/N \trianglelefteq G/N$.
+  2. The rule $\varphi(aN) = aM$ defines a surjective homomorphism $\varphi : G/N \to G/M$ with kernel $M/N$, and so
+  $$(G/N)/(M/N) \cong G/M, \qquad (aN)(M/N) \mapsto aM .$$
+  The inverse isomorphism is $aM \mapsto (aN)(M/N)$.
+  3. $[G : M] = [G/N : M/N]$ as cardinals. If $G$ is finite, $[G:M] = |G|/|M|$ and $[G/N : M/N] = \big(|G|/|N|\big) \big/ \big(|M|/|N|\big)$.
+  4. *Relative form.* Let $N \trianglelefteq G$, let $N \le K \le L \le G$, and suppose only that $K \trianglelefteq L$. Then $K/N \trianglelefteq L/N$, $\ L/K \cong (L/N)/(K/N)$ by $aK \mapsto (aN)(K/N)$, and $[L:K] = [L/N : K/N]$.
+
+  Each hypothesis is needed: without $N \le M$ the map $\varphi$ is not defined ([[grp.homs.false-third-without-containment]]); without $M \trianglelefteq G$ there is no group $G/M$ and $M/N$ need not be normal in $G/N$ ([[grp.homs.false-third-without-normal-middle]]); without $N \trianglelefteq G$ there is no group $G/N$ ([[grp.homs.false-third-without-normal-bottom]]).
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 236
+  last: 247
+references:
+- grp.homs.false-third-without-containment
+- grp.homs.false-third-without-normal-bottom
+- grp.homs.false-third-without-normal-middle
+- grp.homs.nested-normal-pair

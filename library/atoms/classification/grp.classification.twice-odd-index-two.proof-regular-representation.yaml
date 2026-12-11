@@ -1,0 +1,56 @@
+id: grp.classification.twice-odd-index-two.proof-regular-representation
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the theorem on order $2m$: an involution is an odd permutation of the group.**
+
+  *Idea.* Let $G$ permute its own elements by left multiplication. An involution moves every element and pairs them off into $m$ swaps, and $m$ is odd, so it is an odd permutation. The elements that act by even permutations then form a subgroup of index $2$.
+
+  *Part 1.* For $g \in G$ let $\lambda_g$ be the permutation $x \mapsto gx$ of the set $G$. By Cayley's theorem ([[grp.permutations.cayley]]) the map $g \mapsto \lambda_g$ is a homomorphism from $G$ to the group of permutations of the set $G$. Composing it with the sign ([[grp.permutations.sign]]) gives a homomorphism $\varepsilon$ from $G$ to the group with elements $1$ and $-1$, with $\varepsilon(g)$ the sign of $\lambda_g$.
+
+  Since $|G|$ is even, $G$ has an involution $b$ ([[grp.actions.cauchy]]). For every $x \in G$, $\lambda_b(x) = bx \ne x$, because $bx = x$ would give $b = e$; and $\lambda_b(\lambda_b(x)) = b^2 x = x$. So the cycles of $\lambda_b$ are the $m$ pairs $x, bx$: $\lambda_b$ is a product of $m$ disjoint transpositions. A transposition is odd, so $\varepsilon(b) = (-1)^m = -1$, as $m$ is odd. Hence $\varepsilon$ is onto, and its kernel $K$ is a normal subgroup of index $2$ ([[grp.homs.first-isomorphism]]), of order $m$.
+
+  *Part 2.* The order of every element of $K$ divides $|K| = m$ ([[grp.cosets.lagrange]]), so it is odd. If $g \notin K$ has order $n$, then $1 = \varepsilon(g^n) = \varepsilon(g)^n = (-1)^n$, so $n$ is even. So $K$ is exactly the set of elements of odd order, and this also proves part 3.
+
+  Now let $L$ be any subgroup of order $m$. It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and the quotient $G/L$ has order $2$. For $g$ of odd order $n$, the order of the coset $gL$ divides both $n$ and $2$, so it is $1$ and $g \in L$. So $L$ contains the $m$ elements of $K$, and $L = K$. An automorphism of $G$ preserves the order of every element, so it maps the set of elements of odd order onto itself. $\blacksquare$
+
+
+  The argument of part 1 works whenever $G$ has an element $g$ whose regular permutation $\lambda_g$ is odd. If $g$ has order $2^j$ and $|G| = 2^j m$ with $m$ odd, then $\lambda_g$ is a product of $m$ disjoint cycles of length $2^j$, each odd, so $\lambda_g$ is odd and $G$ again has a normal subgroup of index $2$; Exercise 9 is the case $j = 2$. Only part 1 carries over: for $j \ge 2$ the kernel contains elements of even order, as $C_4$ shows, where it is the subgroup of order $2$. Iterating the argument, in the kernel of order $2^{j-1} m$, which contains $g^2$ of order $2^{j-1}$, and so on down, gives a subgroup of order $m$. An element $x$ of odd order $n$ has $\varepsilon(x)^n = 1$ with $n$ odd, so $\varepsilon(x) = 1$, and the same holds in each kernel; so every element of odd order lies in each successive kernel, the subgroup of order $m$ is the set of elements of odd order, and it is normal in $G$, since conjugation preserves orders. That is the case of the prime $2$ and a cyclic Sylow $2$-subgroup of Burnside's normal complement theorem, and it is no new idea. No second proof by a different idea is given here: the general form of Burnside's theorem, for a Sylow subgroup that lies in the centre of its normaliser, is proved by transfer, belongs to a later cluster, and is longer.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 199
+  last: 216
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+legacy_target: grp.classification.twice-odd-index-two
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.permutations.cayley
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
+  packaging:
+  - 'Direct: a homomorphism onto a group of order $2$, shown to be onto by one element.'

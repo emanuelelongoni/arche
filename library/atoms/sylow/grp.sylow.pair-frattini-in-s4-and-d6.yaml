@@ -1,0 +1,38 @@
+id: grp.sylow.pair-frattini-in-s4-and-d6
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **A normal subgroup, one of its Sylow subgroups, and that subgroup's normaliser in the whole group.**
+
+  *Case 1: $A_4$ inside $S_4$, with $p = 3$.* The alternating group $A_4$ is normal in $S_4$, of index $2$. Its Sylow $3$-subgroups are the four subgroups of order $3$, each made of $e$ and two $3$-cycles; take $P = \langle (1\,2\,3) \rangle$. A permutation $g$ conjugates $(1\,2\,3)$ to $(g(1)\ g(2)\ g(3))$, so $gPg^{-1} = P$ exactly when $g$ maps the set $\lbrace 1, 2, 3 \rbrace$ to itself, that is, when $g(4) = 4$. So
+
+  $$N_{S_4}(P) = \lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2),\ (1\,3),\ (2\,3) \rbrace ,$$
+
+  the six permutations fixing $4$, a copy of $S_3$. Inside $A_4$ only the even ones are left: $N_{A_4}(P) = P$. Now multiply: $A_4 \cap N_{S_4}(P) = P$, so the set $A_4 \, N_{S_4}(P)$ has $12 \cdot 6 / 3 = 24$ elements, and
+
+  $$S_4 = A_4 \, N_{S_4}(P) .$$
+
+  Also, $S_4$ moves $P$ about by conjugation: $(3\,4)$ sends it to $\langle (1\,2\,4) \rangle$, and the conjugates of $P$ under $S_4$ are exactly the four Sylow $3$-subgroups of $A_4$, as many as $[S_4 : N_{S_4}(P)] = 24/6 = 4$.
+
+  *Case 2: the rotations inside $D_6$, with $p = 3$.* Let $D_6$ be the symmetries of a regular hexagon, of order $12$, with $r$ the rotation by a sixth of a turn and $s$ a reflection, so that $s r s^{-1} = r^{-1}$. The rotations $N = \langle r \rangle$ form a normal subgroup of index $2$, cyclic of order $6$. Its only subgroup of order $3$ is $P = \langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$, so $n_3(N) = 1$. Every element of $D_6$ normalises $P$: rotations commute with $r^2$, and $s r^2 s^{-1} = r^{-2} = r^4$. So $N_{D_6}(P) = D_6$, and again
+
+  $$D_6 = N \, N_{D_6}(P) ,$$
+
+  this time for the dull reason that the second factor is everything; and $[D_6 : N_{D_6}(P)] = 1 = n_3(N)$.
+
+  **Prompt.** In each case the whole group is the product of the normal subgroup and the normaliser of a Sylow subgroup of the normal subgroup. Compare the number of Sylow $3$-subgroups of the normal subgroup with the index of that normaliser in the whole group. Why should conjugating $P$ by an element of the whole group give a Sylow subgroup of the normal subgroup, and why should an element of the normal subgroup be able to undo that conjugation?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases $n_3(N) = [G : N_G(P)]$: $4 = 24/6$ and $1 = 12/12$. The conjugates of $P$ under the whole group are exactly the Sylow $3$-subgroups of $N$.
+
+  The reason: since $N$ is normal, conjugating $P$ by any $g \in G$ gives a subgroup $gPg^{-1}$ of $N$ of the same order as $P$, so a Sylow $3$-subgroup of $N$. The Sylow $3$-subgroups of $N$ are conjugate *inside $N$*, so some $x \in N$ has $xPx^{-1} = gPg^{-1}$. Then $x^{-1}g$ normalises $P$, and $g = x \cdot (x^{-1} g)$ lies in $N \, N_G(P)$. So $G = N \, N_G(P)$ always: this is the Frattini argument. In Case 1 the normaliser contributes the odd permutations; in Case 2 the conjugation is already undone, because $P$ is the only Sylow $3$-subgroup of $N$ and $G$ has nothing to move it to.
+
+  </details>
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 118
+  last: 147
+references: []

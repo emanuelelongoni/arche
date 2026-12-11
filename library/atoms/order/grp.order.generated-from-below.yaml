@@ -1,0 +1,33 @@
+id: grp.order.generated-from-below
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (generation from below, by stages).** A *finitary rule* on $X$ is a pair $(F, x)$ with $F$ a finite subset of $X$ and $x \in X$; it reads "if every element of $F$ is present, then $x$ must be". Let $\mathcal{R}$ be a set of finitary rules on $X$. A subset $B \subseteq X$ is *$\mathcal{R}$-closed* if $x \in B$ whenever $(F, x) \in \mathcal{R}$ and $F \subseteq B$. For $B \subseteq X$ write
+
+  $$\mathcal{R}(B) = \lbrace x \in X : (F, x) \in \mathcal{R} \text{ for some } F \subseteq B \rbrace ,$$
+
+  so that $B$ is $\mathcal{R}$-closed exactly when $\mathcal{R}(B) \subseteq B$. An operation $\omega \colon X^n \to X$ with $n \ge 1$ arguments gives the rules $(\lbrace a_1, \dots, a_n \rbrace, \omega(a_1, \dots, a_n))$, one for each $(a_1, \dots, a_n) \in X^n$, and a constant $x_0$, an operation with no arguments, gives the rule $(\varnothing, x_0)$. A subset is closed under the operation exactly when it is closed under these rules.
+
+  1. The $\mathcal{R}$-closed sets form an intersection-closed family. Let $c$ be its closure operator.
+  2. For $A \subseteq X$ define the *stages* $A_0 = A$ and $A_{n+1} = A_n \cup \mathcal{R}(A_n)$. Then $A_0 \subseteq A_1 \subseteq A_2 \subseteq \cdots$ and
+  $$c(A) = \bigcup_{n \in \mathbb{N}} A_n .$$
+  3. Every element of $c(A)$ lies in $c(F)$ for some finite $F \subseteq A$.
+
+  Three instances.
+
+  - *Subgroups.* In a group $G$ take the product (two arguments), the inverse (one) and the identity (none). The closed sets are the subsets that contain $e$ and are closed under products and inverses, which are the subgroups ([[grp.foundations.subgroup]]). So $\langle S \rangle$ is the union of the stages of $S$; it is the set of products $x_1 x_2 \cdots x_k$ with $k \ge 0$ and each $x_i \in S$ or $x_i^{-1} \in S$, the empty product being $e$ ([[grp.foundations.generated-subgroup]]).
+  - *Normal subgroups.* Add, for each $g \in G$, the operation $x \mapsto g x g^{-1}$. The closed sets are the normal subgroups ([[grp.cosets.normal-subgroup]]), and $\operatorname{ncl}_G(S)$ is the set of products of conjugates of elements of $S$ and of their inverses.
+  - *Equivalence relations.* On $X = Y \times Y$ take the rules $(\varnothing, (y, y))$, $(\lbrace (y, z) \rbrace, (z, y))$ and $(\lbrace (x, y), (y, z) \rbrace, (x, z))$ for all $x, y, z \in Y$. The closed sets are the equivalence relations on $Y$, the closure of a relation is the equivalence relation it generates, and the pairs in the union of the stages are those joined by zigzags ([[grp.order.generated-equivalence]]). Transitivity is a rule with two premises that is not an operation defined on all pairs of pairs, which is why the theorem is stated for rules.
+
+  The descriptions of $\langle S \rangle$ and of $\operatorname{ncl}_G(S)$ by products are proved at the end of [[grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed]]; the description of the generated equivalence relation by zigzags is proved in [[grp.order.generated-equivalence]].
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 196
+  last: 215
+references:
+- grp.cosets.normal-subgroup
+- grp.foundations.generated-subgroup
+- grp.foundations.subgroup
+- grp.order.generated-equivalence
+- grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed

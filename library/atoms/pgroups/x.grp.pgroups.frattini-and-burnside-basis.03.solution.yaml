@@ -1,0 +1,45 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $V_4$: $6/16$; the other three: $24/64$. All equal $3/8$.
+
+  (b) $C_3 \times C_3$: $48/81$; $C_9 \times C_3$: $\Phi$ has order $3$ and $d = 2$, so $9 \cdot 48 / 729$; the Heisenberg group: $432/729$. All equal $16/27$.
+
+  (c) *Conjecture.* For a finite $p$-group with $d(G) = 2$, the proportion of generating pairs depends only on $p$: it is $(p^2 - 1)(p^2 - p)/p^4$, which is $3/8$ for $p = 2$ and $16/27$ for $p = 3$. More generally, for $d(G) = d$ the proportion of generating $d$-tuples is $|GL_d(\mathbb{F}_p)| / p^{d^2}$.
+
+  *Proof.* By Exercise 2 there are $|\Phi(G)|^d \, |GL_d(\mathbb{F}_p)|$ generating $d$-tuples among $|G|^d$ tuples, and $|G| = |\Phi(G)| \, p^d$. Dividing, the factor $|\Phi(G)|^d$ cancels and the proportion is $|GL_d(\mathbb{F}_p)| / p^{d^2}$.
+
+  (d) Let $k \ge 0$. A $k$-tuple $(x_1, \dots, x_k)$ generates $G$ exactly when $\pi(x_1), \dots, \pi(x_k)$ span $V \cong \mathbb{F}_p^d$ (part 1 of [[grp.pgroups.burnside-basis]]). Write these vectors as the columns of a $d \times k$ matrix; they span exactly when the matrix has rank $d$, that is, when its $d$ rows are linearly independent vectors of $\mathbb{F}_p^k$. Choosing the rows one at a time, each outside the span of those before, gives $(p^k - 1)(p^k - p) \cdots (p^k - p^{d-1})$ such matrices (zero when $k < d$). Each $k$-tuple of vectors has $|\Phi(G)|^k$ preimages in $G^k$, so the proportion is
+
+  $$\frac{|\Phi(G)|^k \prod_{i=0}^{d-1} (p^k - p^i)}{|\Phi(G)|^k \, p^{dk}} = \prod_{i=0}^{d-1} \left( 1 - p^{\,i - k} \right) .$$
+
+  It depends only on $p$, $d$ and $k$. Instances: for $D_4$ and $k = 3$ it is $(1 - \tfrac18)(1 - \tfrac14) = \tfrac{21}{32}$, so $336$ of the $512$ triples generate; for $C_8$ ($d = 1$) and $k = 2$ it is $1 - \tfrac14 = \tfrac34$, so $48$ of the $64$ pairs. As $k$ grows the proportion tends to $1$.
+
+  *What else a reader might find.* For groups that are not $p$-groups the proportion is not a function of one number like this: in $C_6$ a pair generates when it generates modulo $2$ and modulo $3$, and the proportion is a product of factors at the two primes; in $S_3$, $18$ of the $36$ ordered pairs generate.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 538
+  last: 565
+solves: x.grp.pgroups.frattini-and-burnside-basis.03
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-by-successive-choices]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-by-successive-choices]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-by-successive-choices]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.linear.order-of-gl
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.burnside-basis
+- tech.count-by-successive-choices
+- tech.do-linear-algebra-over-fp
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.count-by-successive-choices]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - Counting matrices of full rank row by row is how [[grp.linear.order-of-gl]] is proved; probabilities
+    of generation in this form reappear in the count of generating tuples used for automorphisms, [[grp.pgroups.aut-acts-on-frattini-quotient]].

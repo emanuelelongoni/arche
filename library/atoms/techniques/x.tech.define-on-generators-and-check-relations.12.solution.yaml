@@ -1,0 +1,48 @@
+id: x.tech.define-on-generators-and-check-relations.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* In (a) the images of three particular elements are prescribed, and those three elements are the generators in the standard presentation of $S_4$: the question is whether the prescription respects the relators. In (b) nothing is prescribed and the answer may be "no", in which case no amount of checking chosen images will prove it; a fact that limits every homomorphism out of $S_5$ is needed, and the list of normal subgroups of $S_5$ is such a fact.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) $S_4$ is presented by $s_1 = (1\,2)$, $s_2 = (2\,3)$, $s_3 = (3\,4)$ with relators $s_1^2$, $s_2^2$, $s_3^2$, $(s_1 s_2)^3$, $(s_2 s_3)^3$, $(s_1 s_3)^2$ ([[grp.free.symmetric-group-presentation]]). Put $t_1 = (1\,2)$, $t_2 = (2\,3)$, $t_3 = (1\,2)$ in $S_3$.
+
+  - $t_1^2 = t_2^2 = t_3^2 = e$.
+  - $t_1 t_2 = (1\,2)(2\,3)$ sends $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$, so it is $(1\,2\,3)$, of order $3$.
+  - $t_2 t_3 = (2\,3)(1\,2)$ sends $1 \mapsto 2 \mapsto 3$, $3 \mapsto 3 \mapsto 2$, $2 \mapsto 1 \mapsto 1$, so it is $(1\,3\,2)$, of order $3$.
+  - $t_1 t_3 = (1\,2)(1\,2) = e$, so $(t_1 t_3)^2 = e$.
+
+  All six relators have value $e$, so by [[grp.free.von-dyck]] there is a homomorphism $\varphi \colon S_4 \to S_3$ with $\varphi(s_i) = t_i$. Its image contains $(1\,2)$ and $(2\,3)$, which generate $S_3$, so it is onto.
+
+  Its kernel has $24/6 = 4$ elements and is the subgroup $\lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace$: it contains $s_1 s_3 = (1\,2)(3\,4)$ because $\varphi(s_1 s_3) = t_1 t_3 = e$, it is normal, and the conjugates of $(1\,2)(3\,4)$ in $S_4$ are the three products of two disjoint transpositions.
+
+  The same homomorphism arises without a presentation, from the action of $S_4$ on the three ways of dividing $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs.
+
+  (b) Suppose $\varphi \colon S_5 \to S_3$ is onto. Its kernel is a normal subgroup of $S_5$ of index $6$, so of order $20$. The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]), of orders $1$, $60$ and $120$. None has order $20$, so there is no such $\varphi$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 525
+  last: 559
+solves: x.tech.define-on-generators-and-check-relations.12
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: In (a), [[tech.define-on-generators-and-check-relations]]. In (b), [[tech.list-the-possible-kernels]].
+- atom: tech.list-the-possible-kernels
+  citation: In (a), [[tech.define-on-generators-and-check-relations]]. In (b), [[tech.list-the-possible-kernels]].
+references:
+- grp.free.symmetric-group-presentation
+- grp.free.von-dyck
+- grp.homs.simple-group
+- grp.permutations.normal-subgroups-of-sn
+- grp.products.sn-as-semidirect
+- grp.zoo.s4
+- tech.define-on-generators-and-check-relations
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - In (a), [[tech.define-on-generators-and-check-relations]]. In (b), [[tech.list-the-possible-kernels]].
+  related_uses:
+  - '[[grp.products.sn-as-semidirect]] and [[grp.zoo.s4]] use the homomorphism of (a); [[grp.homs.simple-group]]
+    is the extreme case of the argument in (b).'

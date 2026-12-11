@@ -1,0 +1,26 @@
+id: x.grp.free.free-products.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  A concatenation of two reduced sequences is reduced only if, in addition, the last letter of the first and the first letter of the second belong to different factors. Here both are $s$, letters of the same factor, so a step (M) applies at the junction. Steps (1) and (2) are correct, and (4) and (5) follow correctly from (3). In fact the reduced form of $[s, t, s, s, t, s]$ is $[\,]$: $ss$ merges to an identity letter, which is deleted, then $tt$, then $ss$. So $w^2 = e$ and $w$ has order $2$.
+
+  The argument is the proof of statement 2 of [[grp.free.torsion-in-free-products]] applied to a sequence that is not cyclically reduced. For a cyclically reduced sequence of length at least $2$, such as $[s, t]$, step (3) is correct and so is the conclusion.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 894
+  last: 917
+solves: x.grp.free.free-products.14
+techniques: []
+references:
+- grp.free.false-finite-order-elements-lie-in-the-factors
+- grp.free.false-length-of-a-power
+- grp.free.torsion-in-free-products
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definition of a reduced sequence.
+  related_uses:
+  - The same slip for free groups is the false statement [[grp.free.false-length-of-a-power]]; the false
+    statement [[grp.free.false-finite-order-elements-lie-in-the-factors]] has the same witness.

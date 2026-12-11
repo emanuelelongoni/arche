@@ -1,0 +1,32 @@
+id: x.grp.abelian.characters.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The missing step is $|(G^n)^\perp| = [G : G^n]$.
+
+  *Reason.* The characters of $G$ that are trivial on $G^n$ are exactly the composites $\lambda \circ q$, where $q : G \to G/G^n$ is the quotient map and $\lambda$ runs over the characters of $G/G^n$, each composite arising from one $\lambda$ ([[grp.homs.quotient-universal-property]]). So $|(G^n)^\perp| = |\widehat{G/G^n}|$, and a finite abelian group has as many characters as elements (part 3 of [[grp.abelian.character-extension]]), so this is $|G/G^n| = [G : G^n]$. Equivalently, it is part 2 of the extension theorem with $H = G^n$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 806
+  last: 825
+solves: x.grp.abelian.characters.08
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]], [[tech.study-the-nth-power-map]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.factor-through-the-quotient]], [[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.character-extension
+- grp.abelian.dual-group
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.size-of-killed-subgroup
+- grp.homs.quotient-universal-property
+- tech.factor-through-the-quotient
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]], [[tech.study-the-nth-power-map]].'
+  related_uses:
+  - This is Proof B of [[grp.abelian.dual-group]]. The equality $|G| = |G[n]| \cdot |G^n|$ is [[grp.abelian.power-and-torsion-subgroups]],
+    and the same pair of subgroups gives the counts in [[grp.abelian.size-of-killed-subgroup]].

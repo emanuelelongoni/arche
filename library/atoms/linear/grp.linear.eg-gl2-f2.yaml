@@ -1,0 +1,18 @@
+id: grp.linear.eg-gl2-f2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($GL_2(\mathbb{F}_2)$ in full).** The six matrices of the pair are all of $GL_2(\mathbb{F}_2)$: the matrix with rows $(x_1, x_2)$ and $(x_3, x_4)$ is invertible exactly when $x_1x_4 - x_2x_3 = 1$ in $\mathbb{F}_2$, and running through the sixteen matrices gives exactly those six. Their orders are
+
+  | Matrix | $I$ | $u$ | $l$ | $s$ | $r$ | $r'$ |
+  |---|---|---|---|---|---|---|
+  | Order | $1$ | $2$ | $2$ | $2$ | $3$ | $3$ |
+
+  For instance $u^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = I$ over $\mathbb{F}_2$, $r^2 = r'$ and $r^3 = r r' = I$. Every element has determinant $1$, so $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$. The triangular subgroups are tiny: $T_2(\mathbb{F}_2) = \lbrace I \rbrace$, since $1$ is the only non-zero element, and $B_2(\mathbb{F}_2) = U_2(\mathbb{F}_2) = \lbrace I, u \rbrace$. The products $ul = r$, $lu = r'$ and $ulu = s$ show that $u$ and $l$ generate the group. A group of order $6$ with three elements of order $2$ and two of order $3$ is a copy of $S_3$ ([[grp.zoo.s3]]); the isomorphism comes from letting the group permute the three non-zero vectors of $\mathbb{F}_2^2$, which is `grp.linear.psl2-f2-is-s3`.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 334
+  last: 342
+references:
+- grp.zoo.s3

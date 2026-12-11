@@ -1,0 +1,34 @@
+id: x.grp.linear.projective-line.18.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $H$ is the image of the homomorphism from $PGL_2(\mathbb{F}_5)$ to $S_6$ given by the action, so it is a subgroup. The action is faithful ([[grp.linear.projective-line-action]]), so $H$ is isomorphic to $PGL_2(\mathbb{F}_5)$ and has order $5 \cdot 24 = 120$. Its index in $S_6$ is $720/120 = 6$. It is transitive on the six points ([[grp.linear.pgl2-sharply-three-transitive]]), so no point is fixed by all of $H$.
+
+  (b) The stabiliser of a point $i$ fixes $i$, and a conjugate $\sigma S_i \sigma^{-1}$ of it is the stabiliser of $\sigma(i)$ ([[grp.actions.stabilisers-conjugate]]), which fixes $\sigma(i)$. By (a) $H$ fixes no point, so it is none of these.
+
+  (c) $z \mapsto 2z$ lies in $H$; it fixes $0$ and $\infty$ and moves the other four points in the single $4$-cycle $1 \mapsto 2 \mapsto 4 \mapsto 3 \mapsto 1$ ([[grp.linear.eg-cycle-types-on-p1-f5]]), so it is an odd permutation. So $H \not\subseteq A_6$, and $H \cap A_6$ is the kernel of the sign restricted to $H$, a homomorphism onto a group of order $2$; so $|H \cap A_6| = 60$. It is the image of $PSL_2(\mathbb{F}_5)$, which has order $60$ and consists of even permutations (Exercise 15(b)).
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 899
+  last: 920
+solves: x.grp.linear.projective-line.18
+techniques:
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.identify-by-a-faithful-action-and-order]].'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.eg-cycle-types-on-p1-f5
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-line-action
+- grp.linear.psl2-f5-is-a5
+- grp.linear.s6-outer-automorphism-from-pgl2-f5
+- grp.permutations.false-index-n-subgroup-fixes-a-point
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.identify-by-a-faithful-action-and-order]].'
+  related_uses:
+  - $H$ is a subgroup of index $n = 6$ in $S_6$ fixing no point, the witness of [[grp.permutations.false-index-n-subgroup-fixes-a-point]];
+    that it is isomorphic to $S_5$ is [[grp.linear.psl2-f5-is-a5]], and the action of $S_6$ on its six
+    cosets gives the outer automorphism of $S_6$ ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]).

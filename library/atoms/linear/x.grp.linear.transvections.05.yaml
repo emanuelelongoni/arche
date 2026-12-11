@@ -1,0 +1,24 @@
+id: x.grp.linear.transvections.05
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 5.** Let $F$ be a field of characteristic other than $2$. The following argument claims to prove that every matrix of $SL_2(F)$ is a product of elementary transvections. Exactly one numbered step is wrong: it is false, and does not follow from the steps before it. Which, and why? Can the argument be repaired?
+
+  1. Let $A \in SL_2(F)$ have rows $(a, b)$ and $(c, d)$.
+  2. If $a = 0$, then $-bc = \det A = 1$, so $c \ne 0$.
+  3. In that case replace $A$ by $sA$, where $s$ is the swap with rows $(0, 1)$ and $(1, 0)$; this is allowed because $s = E_{12}(1) E_{21}(-1) E_{12}(1)$. Now the corner entry is $c \ne 0$.
+  4. So we may assume $a \ne 0$. Left multiplication by $E_{21}(-c/a)$ makes the entry $(2, 1)$ zero; the matrix now has rows $(a, b)$ and $(0, a^{-1})$, since its determinant is still $1$.
+  5. Right multiplication by $E_{12}(-b/a)$ subtracts $b/a$ times column $1$ from column $2$, leaving $\mathrm{diag}(a, a^{-1})$.
+  6. $\mathrm{diag}(a, a^{-1})$ is a product of four elementary transvections, by [[grp.linear.eg-diagonal-matrix-as-transvections]].
+  7. Collecting the factors, $A$ is a product of elementary transvections.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 573
+  last: 596
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references:
+- grp.linear.eg-diagonal-matrix-as-transvections

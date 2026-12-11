@@ -1,0 +1,53 @@
+id: grp.abelian.smith-normal-form.proof-from-aligned-bases
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the Smith normal form: from aligned bases.**
+
+  *Idea.* Align a basis of $\mathbb{Z}^n$ with $H = R(A)$ and use it as new coordinates: the rows of $A$ become multiples of the first $k$ coordinate vectors, that is $AQ = (C D_k \mid 0)$. The rows of $C$ generate $\mathbb{Z}^k$, and a change of the list of generators, a unimodular $P$, turns $C$ into the first $k$ rows of an identity matrix.
+
+  Let $H = R(A) \le \mathbb{Z}^n$. By [[grp.abelian.aligned-bases]], proved by Proof B, there are a basis $f_1, \dots, f_n$ of $\mathbb{Z}^n$ and positive integers $d_1 \mid \cdots \mid d_k$ such that $d_1 f_1, \dots, d_k f_k$ is a basis of $H$. The $n \times n$ matrix with rows $f_1, \dots, f_n$ has determinant $\pm 1$ ([[grp.abelian.bases-and-unimodular-matrices]], transposed), so it is unimodular; let $Q$ be its inverse, which is unimodular too. Then $f_i Q = e_i$ for each $i$.
+
+  *The shape of $AQ$.* Each row $a_j$ of $A$ lies in $H$, so $a_j = \sum_{i=1}^{k} c_{ji}\, d_i f_i$ for unique integers $c_{ji}$. Let $C = (c_{ji})$, an $m \times k$ matrix, and $D_k$ the $k \times k$ diagonal matrix with entries $d_1, \dots, d_k$. Then $a_j Q = (c_{j1} d_1, \dots, c_{jk} d_k, 0, \dots, 0)$, so $AQ = (C D_k \mid 0)$, where $0$ is an $m \times (n - k)$ block of zeros.
+
+  *The rows of $C$ generate $\mathbb{Z}^k$.* For each $i \le k$, $d_i f_i$ lies in $H = R(A)$, so $d_i f_i = xA$ for some $x \in \mathbb{Z}^m$. Multiplying on the right by $Q$ gives $d_i e_i = xAQ$, and comparing the first $k$ coordinates gives $(xC)_l\, d_l = d_i$ if $l = i$ and $0$ otherwise. Since no $d_l$ is $0$, $xC$ is the $i$-th standard vector of $\mathbb{Z}^k$. So the homomorphism $\gamma : \mathbb{Z}^m \to \mathbb{Z}^k$, $x \mapsto xC$, is surjective.
+
+  *A unimodular $P$ with $PC = \binom{I_k}{0}$.* By [[grp.abelian.surjection-onto-free-splits]], $\gamma$ has a section $\sigma$, and $\mathbb{Z}^m = \ker \gamma \oplus \sigma(\mathbb{Z}^k)$ with $\sigma$ injective. Put $s_i = \sigma(e_i)$ for $i \le k$; then $s_i C = e_i$, and $s_1, \dots, s_k$ is a basis of $\sigma(\mathbb{Z}^k)$. By [[grp.abelian.aligned-bases]] (Proof B), applied to the subgroup $\ker \gamma$ of $\mathbb{Z}^m$, $\ker \gamma$ has a basis, of $l$ elements say. Joining it to $s_1, \dots, s_k$ gives a basis of $\mathbb{Z}^m$ with $l + k$ elements, as in Step 5 of Proof B of aligned bases, so $l + k = m$ by [[grp.abelian.rank-well-defined]]. Call the basis of $\ker \gamma$ $u_1, \dots, u_{m-k}$, and let $P$ be the $m \times m$ matrix with rows $s_1, \dots, s_k, u_1, \dots, u_{m-k}$. Its rows form a basis of $\mathbb{Z}^m$, so $P$ is unimodular ([[grp.abelian.bases-and-unimodular-matrices]]). Since $s_i C = e_i$ and $u_j C = 0$, $PC$ has the identity $I_k$ on top of an $(m - k) \times k$ block of zeros. Hence
+
+  $$PAQ = P\,(C D_k \mid 0) = (PC\, D_k \mid 0) = \begin{pmatrix} D_k & 0 \\ 0 & 0 \end{pmatrix},$$
+
+  which is in Smith normal form. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 328
+  last: 353
+cited_uses:
+- atom: grp.abelian.aligned-bases
+  citation: '[[grp.abelian.aligned-bases]] (Proof B), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
+    [[grp.abelian.rank-well-defined]].'
+- atom: grp.abelian.bases-and-unimodular-matrices
+  citation: '[[grp.abelian.aligned-bases]] (Proof B), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
+    [[grp.abelian.rank-well-defined]].'
+- atom: grp.abelian.rank-well-defined
+  citation: '[[grp.abelian.aligned-bases]] (Proof B), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
+    [[grp.abelian.rank-well-defined]].'
+- atom: grp.abelian.surjection-onto-free-splits
+  citation: '[[grp.abelian.aligned-bases]] (Proof B), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
+    [[grp.abelian.rank-well-defined]].'
+legacy_target: grp.abelian.smith-normal-form
+references:
+- grp.abelian.aligned-bases
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.rank-well-defined
+- grp.abelian.surjection-onto-free-splits
+annotations:
+  uses_note:
+  - '[[grp.abelian.aligned-bases]] (Proof B), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
+    [[grp.abelian.rank-well-defined]].'
+  packaging:
+  - 'Direct, from the theorem on aligned bases. This proof gives unimodular $P$ and $Q$ but does not show
+    that they are products of elementary matrices; that part of the theorem comes from Proof A. Proof
+    A also shows that every unimodular matrix $U$ is such a product: its Smith normal form $PUQ$ has determinant
+    $\pm 1$ and positive diagonal entries, so it is $I$, and $U = P^{-1} Q^{-1}$, a product of elementary
+    matrices because the inverse of an elementary matrix is elementary.'

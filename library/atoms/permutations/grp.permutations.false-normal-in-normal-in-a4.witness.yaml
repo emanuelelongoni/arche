@@ -1,0 +1,15 @@
+id: grp.permutations.false-normal-in-normal-in-a4.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $K = \langle d_1 \rangle = \lbrace e, (1\,2)(3\,4) \rbrace$ is normal in $V$, because $V$ is abelian, and $V$ is normal in $A_4$. But $(1\,2\,3)\, d_1\, (1\,2\,3)^{-1} = (2\,3)(1\,4) = d_3$, which is not in $K$. So $K$ is not normal in $A_4$. The chain $\lbrace e \rbrace < K < V < A_4 < S_4$ has each group normal in the next, with every quotient abelian, and still $K$ is normal neither in $A_4$ nor in $S_4$.
+
+  *Where the argument fails.* Conjugation by an element $g$ of $A_4$ carries $V$ to itself, but only conjugation by elements of $V$ is known to carry $K$ to itself. Conjugation by $(1\,2\,3)$ is an automorphism of $V$ that permutes its three subgroups of order $2$ cyclically. The general statement is [[grp.cosets.false-normality-transitive]].
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 478
+  last: 486
+refutes: grp.permutations.false-normal-in-normal-in-a4
+references:
+- grp.cosets.false-normality-transitive

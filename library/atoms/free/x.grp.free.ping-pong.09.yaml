@@ -1,0 +1,24 @@
+id: x.grp.free.ping-pong.09
+kind: problem
+cluster: free
+status: draft
+body: |-
+  **Exercise 9.** A group acts on a set $\Omega$. Elements $g_x, g_y, g_z$ and non-empty, pairwise disjoint subsets $X, Y, Z$ of $\Omega$ are given, such that every non-zero power of each element maps the two sets of the other two elements into its own set (for instance $g_x^n \cdot Y \subseteq X$ and $g_x^n \cdot Z \subseteq X$ for $n \ne 0$). The lines below, in the right order, prove that no non-empty reduced word in three symbols $x, y, z$ has value $e$ at $(g_x, g_y, g_z)$. Two lines do not belong. Give the order and the two lines that do not belong.
+
+  - **A.** Since $W$ is non-empty there is a point $q \in W$; and since $W$ is disjoint from the set of the first block, $q$ does not lie in that set.
+  - **B.** The last block is a non-zero power of an element whose set is not $W$, so it maps $W$ into the set of the last block.
+  - **C.** Let $w$ be a non-empty reduced word, written in blocks: non-zero powers of symbols, neighbouring symbols different.
+  - **D.** Conjugating $w$ by a power of its first symbol, we may assume that it begins and ends with the same symbol.
+  - **E.** So the value of $w$ maps $q$ to a point different from $q$, and is therefore not $e$.
+  - **F.** There are three symbols, so some symbol differs from both the first and the last symbol of $w$; let $W$ be the set that belongs to it.
+  - **G.** Each earlier block, going leftwards, is a non-zero power of an element different from the element of the block after it, so it maps the set of that block into its own set. By induction the value of $w$ maps $W$ into the set of the first block.
+  - **H.** The value of $w$ maps the set of its last block into the set of its first block; these are disjoint, so the value is not $e$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 951
+  last: 977
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

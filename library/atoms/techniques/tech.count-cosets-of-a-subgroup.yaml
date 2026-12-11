@@ -1,0 +1,24 @@
+id: tech.count-cosets-of-a-subgroup
+kind: technique
+cluster: techniques
+status: draft
+body: In a group given by generators and relations, pick a subgroup H of bounded order, list right cosets
+  H, H g_2, ..., H g_k, and use the relations to show that every generator carries each listed coset to
+  a listed coset; then the list holds every coset and the order is at most k |H|.
+source:
+  path: lessons/groups/free/proposals.yaml
+details:
+  id: tech.count-cosets-of-a-subgroup
+  name: Count the cosets of a subgroup whose order is already bounded
+  move: In a group given by generators and relations, pick a subgroup H of bounded order, list right cosets
+    H, H g_2, ..., H g_k, and use the relations to show that every generator carries each listed coset
+    to a listed coset; then the list holds every coset and the order is at most k |H|.
+  instances:
+  - grp.free.coset-count-bound
+  - grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group
+  - grp.free.polyhedral-presentations.proof-enumerate-cosets-of-a-cyclic-subgroup
+  - x.grp.free.presentations-of-standard-groups.03
+  near:
+  - tech.rewrite-to-a-normal-form
+  - tech.act-on-cosets
+references: []

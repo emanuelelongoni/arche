@@ -1,0 +1,56 @@
+id: x.grp.extensions.mixed-sheet.20.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $|G| = 132$ and let $P$ be a Sylow $11$-subgroup. The number $n_{11}$ of Sylow $11$-subgroups divides $12$ and is congruent to $1$ modulo $11$ ([[grp.sylow.counting]]), so it is $1$ or $12$. Suppose it is $12$.
+
+  *A normal subgroup of order 12.* Then $[G : N_G(P)] = 12$, so $N_G(P)$ has order $11$ and $N_G(P) = P$. As $P$ is cyclic, $P \le Z(N_G(P))$. By Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) $G$ has a normal $11$-complement $K$: a normal subgroup of order $12$ with $G = KP$.
+
+  *$P$ acts on $K$.* Since $K$ is normal, $P$ acts on the set $K \setminus \lbrace e \rbrace$ by conjugation. This set has $11$ elements, and every orbit has size $1$ or $11$, because the size of an orbit divides $|P| = 11$ ([[grp.actions.orbit-stabiliser-finite-count]]). So either every element of $K$ is fixed, or $K \setminus \lbrace e \rbrace$ is one orbit.
+
+  *Every element fixed.* Then every element of $K$ commutes with every element of $P$. As $P$ is abelian, every element of $G = KP$ commutes with every element of $P$, so $P$ is normal in $G$ and $n_{11} = 1$: a contradiction.
+
+  *One orbit.* Then the eleven non-identity elements of $K$ are conjugate in $G$, so they all have the same order. But $K$ has order $12$, so it has an element of order $2$ and an element of order $3$ ([[grp.actions.cauchy]]): a contradiction.
+
+  So $n_{11} = 1$. $\blacksquare$
+
+  *Remark.* The count alone leaves $n_{11} = 12$ open: there would then be $120$ elements of order $11$ and $12$ others. Burnside's theorem says that these $12$ others form a normal subgroup, and the proof starts from there. With $n_{11} = 1$ established, every group of order $132$ is a semidirect product of $C_{11}$ by a group of order $12$ ([[grp.extensions.schur-zassenhaus-abelian-kernel]]).
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 754
+  last: 779
+solves: x.grp.extensions.mixed-sheet.20
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.use-the-transfer]], through Burnside''s theorem;
+    [[tech.orbit-sizes-divide-the-order]]: a group of order $11$ acting on $11$ points has no choice but
+    to fix all or move all.'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.use-the-transfer]], through Burnside''s theorem;
+    [[tech.orbit-sizes-divide-the-order]]: a group of order $11$ acting on $11$ points has no choice but
+    to fix all or move all.'
+- atom: tech.use-the-transfer
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.use-the-transfer]], through Burnside''s theorem;
+    [[tech.orbit-sizes-divide-the-order]]: a group of order $11$ acting on $11$ points has no choice but
+    to fix all or move all.'
+references:
+- grp.actions.cauchy
+- grp.actions.orbit-stabiliser-finite-count
+- grp.extensions.burnside-normal-complement
+- grp.extensions.eg-transfer-in-a4-at-3
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.sylow.counting
+- grp.sylow.mersenne-order
+- tech.narrow-the-sylow-count
+- tech.orbit-sizes-divide-the-order
+- tech.use-the-transfer
+- x.grp.extensions.burnside-normal-complement.09
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.use-the-transfer]], through Burnside''s theorem; [[tech.orbit-sizes-divide-the-order]]:
+    a group of order $11$ acting on $11$ points has no choice but to fix all or move all.'
+  related_uses:
+  - '[[x.grp.extensions.burnside-normal-complement.09]], where order $396$ is shown not to be simple;
+    [[grp.sylow.mersenne-order]], where a group of prime order permuting the non-identity elements of
+    a normal subgroup transitively is what does happen; [[grp.extensions.eg-transfer-in-a4-at-3]].'

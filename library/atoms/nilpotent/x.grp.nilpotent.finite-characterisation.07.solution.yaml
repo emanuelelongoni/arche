@@ -1,0 +1,36 @@
+id: x.grp.nilpotent.finite-characterisation.07.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Fix a prime $p$ and let $x$ be a $p$-element of $G$. By hypothesis there is a chain $\langle x \rangle = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_n = G$.
+
+  *Claim: for each $i$, $x$ lies in every Sylow $p$-subgroup of $H_i$.* For $i = 0$, $H_0 = \langle x \rangle$ is a $p$-group, so its only Sylow $p$-subgroup is $H_0$ itself, which contains $x$. Suppose the claim holds for $i$, and let $S$ be a Sylow $p$-subgroup of $H_{i+1}$. Since $H_i \trianglelefteq H_{i+1}$, the intersection $S \cap H_i$ is a Sylow $p$-subgroup of $H_i$ ([[grp.sylow.sylow-of-normal-subgroup]]). By the claim for $i$, $x \in S \cap H_i \subseteq S$.
+
+  With $i = n$: every $p$-element of $G$ lies in every Sylow $p$-subgroup of $G$. Now let $S$ and $T$ be Sylow $p$-subgroups of $G$. Every element of $T$ is a $p$-element, so lies in $S$; hence $T \le S$, and $T = S$ since they have the same order. So $n_p(G) = 1$ and the Sylow $p$-subgroup is normal. This holds for every $p$, so $G$ is nilpotent by [[grp.nilpotent.finite-characterisation]]. $\blacksquare$
+
+  The hypothesis is weaker than (c) of the theorem, which asks it of every subgroup. Only cyclic subgroups of prime-power order were used.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 611
+  last: 630
+solves: x.grp.nilpotent.finite-characterisation.07
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'
+references:
+- grp.nilpotent.finite-characterisation
+- grp.series.subnormal-coprime-is-normal
+- grp.sylow.p-core
+- grp.sylow.sylow-of-normal-subgroup
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - The same induction along a subnormal chain shows that a subnormal $p$-subgroup lies in every Sylow
+    $p$-subgroup, so in the $p$-core ([[grp.sylow.p-core]]); and it is the step from subnormal to normal
+    in [[grp.series.subnormal-coprime-is-normal]].

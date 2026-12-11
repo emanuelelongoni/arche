@@ -1,0 +1,29 @@
+id: x.grp.extensions.all-sylow-cyclic.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $21$; the non-abelian group $C_7 \rtimes C_3 = G(7, 3, 2)$, whose centre is trivial.
+
+  *Nothing smaller.* The odd orders below $21$ are $1, 3, 5, 7, 11, 13, 17, 19$ (groups of prime order, or trivial, are cyclic), $9$ (a group of order $p^2$ is abelian), and $15 = 3 \cdot 5$, where $3$ does not divide $5 - 1$, so every group of order $15$ is cyclic ([[grp.sylow.order-pq]]).
+
+  *Order $21$.* $2^3 = 8 \equiv 1 \pmod 7$ and $\gcd(7, 3 \cdot 1) = 1$, so $G(7, 3, 2)$ is a Z-group of order $21$ by [[grp.extensions.z-group-converse]], and it is not abelian because $b a b^{-1} = a^2 \ne a$. An element $a^i b^j$ commutes with $a$ only if $2^j \equiv 1 \pmod 7$, that is $j \equiv 0 \pmod 3$; and $a^i$ commutes with $b$ only if $a^{2i} = a^i$, that is $i \equiv 0 \pmod 7$. So the centre is trivial.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 572
+  last: 589
+solves: x.grp.extensions.all-sylow-cyclic.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.extensions.z-group-converse
+- grp.sylow.order-pq
+- grp.zoo.c7-c3
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Exercise 8 gives the centre of every $G(m, n, r)$. The groups of order $pq$ are classified in [[grp.sylow.order-pq]],
+    and $C_7 \rtimes C_3$ is [[grp.zoo.c7-c3]].

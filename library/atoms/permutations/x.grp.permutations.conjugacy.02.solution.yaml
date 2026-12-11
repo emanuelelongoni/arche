@@ -1,0 +1,34 @@
+id: x.grp.permutations.conjugacy.02.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $(2\,1\,3\,4\,\dots\,n)$. (b) $(n\,2\,3\,\dots\,n-1\,1)$, which is $(1\,n\,2\,3\,\dots\,n-1)$. (c) $(n\,n-1\,\dots\,2\,1) = \alpha^{-1}$. None of the three commutes with $\alpha$.
+
+  Each is [[grp.permutations.conjugation-relabels]]: apply $\rho$ to every entry of $(1\,2\,\dots\,n)$.
+
+  (a) Swap the symbols $1$ and $2$: $(2\,1\,3\,\dots\,n)$. This sends $2 \mapsto 1 \mapsto 3$, while $\alpha$ sends $2 \mapsto 3$ and $1 \mapsto 2$; they differ at $1$, which goes to $3$ instead of $2$.
+
+  (b) Swap $1$ and $n$: $(n\,2\,3\,\dots\,n-1\,1)$. Starting the cycle at $1$ gives $(1\,n\,2\,3\,\dots\,n-1)$. It sends $1 \mapsto n$, while $\alpha$ sends $1 \mapsto 2$, and $n \ne 2$ because $n \ge 3$.
+
+  (c) The reversal sends $i$ to $n + 1 - i$, so the result is $(n\,n-1\,\dots\,1)$, the cycle $(1\,2\,\dots\,n)$ read backwards, which is $\alpha^{-1}$. Since $n \ge 3$, $\alpha^{-1} \ne \alpha$ (they differ at $1$), so the reversal does not commute with $\alpha$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 494
+  last: 521
+solves: x.grp.permutations.conjugacy.02
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
+- grp.zoo.dn
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - Conjugating $(1\,2)$ by the powers of $(1\,2\,\dots\,n)$ is the step that shows $S_n$ is generated
+    by two elements ([[grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators]]). Part
+    (c) shows that the reversal and $\alpha$ generate a dihedral group of order $2n$ ([[grp.zoo.dn]]).

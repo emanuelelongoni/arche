@@ -1,0 +1,25 @@
+id: grp.homs.first-isomorphism
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the first isomorphism theorem).** Let $f : G \to H$ be a homomorphism with kernel $K$. Then the rule
+
+  $$\bar f : G/K \to \operatorname{im} f, \qquad \bar f(aK) = f(a)$$
+
+  is well defined, and it is an isomorphism of groups. So
+
+  $$G/\ker f \cong \operatorname{im} f .$$
+
+  In particular:
+
+  1. if $f$ is surjective then $G/\ker f \cong H$;
+  2. $f$ is the composite of three maps, $f = \iota \circ \bar f \circ \pi$: the projection $\pi : G \to G/K$, which is surjective; the isomorphism $\bar f$; and the inclusion $\iota$ of $\operatorname{im} f$ in $H$, which is injective. In particular $\iota \circ \bar f : G/K \to H$, $aK \mapsto f(a)$, is an injective homomorphism, so $G/\ker f$ is isomorphic to a subgroup of $H$ whether or not $f$ is surjective;
+  3. a group $Q$ is isomorphic to the image of some homomorphism out of $G$ if and only if $Q$ is isomorphic to $G/N$ for some normal subgroup $N$ of $G$.
+
+  Nothing is assumed about $G$ and $H$: they may be infinite, and $f$ need not be injective or surjective.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 183
+  last: 199
+references: []

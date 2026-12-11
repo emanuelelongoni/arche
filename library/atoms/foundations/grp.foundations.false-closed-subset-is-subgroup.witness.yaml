@@ -1,0 +1,19 @@
+id: grp.foundations.false-closed-subset-is-subgroup.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The positive integers in $(\mathbb{Z}, +)$: a sum of positive integers is positive, but $0$ is not positive, and neither is $-1$. A multiplicative witness: $\lbrace 2^k : k \ge 0 \rbrace$ in $\mathbb{Q}^{\ast}$, which is closed under multiplication and misses $\tfrac12$.
+
+  *Every witness is infinite and contains an element of infinite order.* If every element of a non-empty closed subset has finite order, Proof A of the finite subgroup test applies word for word and the subset is a subgroup. So a witness has an element $a$ of infinite order; then $a, a^2, a^3, \dots$ lie in it and are pairwise different ([[grp.foundations.distinct-powers]]), so the witness is infinite.
+
+  *Where the argument fails.* In Proof A ([[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]]) the step "$a$ has finite order" fails: $1$ has infinite order in $\mathbb{Z}$, so no positive multiple of $1$ is $0$ and its inverse $-1$ is not a positive multiple. In Proof B ([[grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset]]) the step "injective, hence onto" fails: $x \mapsto 1 + x$ maps the positive integers injectively into themselves and misses $1$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 465
+  last: 475
+refutes: grp.foundations.false-closed-subset-is-subgroup
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+- grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset

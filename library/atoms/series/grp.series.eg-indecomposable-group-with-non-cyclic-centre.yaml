@@ -1,0 +1,22 @@
+id: grp.series.eg-indecomposable-group-with-non-cyclic-centre
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (an indecomposable group of order $16$ whose centre is not cyclic).** Let $G$ be the semidirect product $C_4 \rtimes C_4$ in which a generator of the second factor acts on the first by inversion ([[grp.products.semidirect-product]]). Concretely, $G$ has $16$ elements $a^i b^j$ ($i, j$ modulo $4$) with $a^4 = b^4 = e$ and $b a b^{-1} = a^{-1}$, so that $b^j a^i b^{-j} = a^{i}$ for $j$ even and $a^{-i}$ for $j$ odd.
+
+  *Centre.* $a^2$ is central: it commutes with $a$, and $b a^2 b^{-1} = a^{-2} = a^2$. $b^2$ is central: it commutes with $b$, and $b^2 a b^{-2} = a$. So $\langle a^2, b^2 \rangle \le Z(G)$, a subgroup of order $4$ in which every element squares to $e$. $G$ is not abelian, so $G/Z(G)$ is not cyclic ([[grp.cosets.cyclic-over-central]]), so $|Z(G)| \le 4$. Hence $Z(G) = \langle a^2, b^2 \rangle \cong V_4$, which is not cyclic and is decomposable.
+
+  *Squares.* $(a^i b^j)^2 = a^i (b^j a^i b^{-j}) b^{2j}$. For $j$ even this is $a^{2i} b^{2j} = a^{2i}$, since $b^{2j} = e$. For $j$ odd it is $a^i a^{-i} b^{2j} = b^2$. So the squares in $G$ are exactly $e$, $a^2$ and $b^2$.
+
+  *$G$ is indecomposable.* Suppose $G = H \times K$ with both factors other than $1$. They are not both abelian, so one of them, say $H$, is not abelian; a group of order $1$, $2$ or $4$ is abelian, so $|H| = 8$ and $|K| = 2$. Write $K = \langle z \rangle$. Every element of $G$ is $h z^i$ with $h \in H$, and $(h z^i)^2 = h^2$ because $z$ commutes with $h$ and $z^2 = e$. So every square in $G$ lies in $H$: $a^2, b^2 \in H$, and $Z(G) = \langle a^2, b^2 \rangle \le H$. But $K$ is a normal subgroup of order $2$, so $z$ is central, so $z \in Z(G) \le H$, against $H \cap K = 1$.
+
+  So $G$ is indecomposable although its centre is $V_4$; and its normal subgroups $\langle a^2 \rangle$ and $\langle b^2 \rangle$ meet only in $e$. This is the group that shows the converse of Exercise 5 to be false. No indecomposable finite $p$-group with a non-cyclic centre has order less than $16$: a finite abelian group that is not cyclic is decomposable ([[grp.abelian.finite-structure]]); groups of order $p$ and $p^2$ are abelian; and a non-abelian group of order $p^3$ has a centre of order $p$, which is cyclic (the centre is not trivial, and the quotient by it is not cyclic, by [[grp.cosets.cyclic-over-central]]). The least order of the form $p^4$ is $16$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 591
+  last: 601
+references:
+- grp.abelian.finite-structure
+- grp.cosets.cyclic-over-central
+- grp.products.semidirect-product

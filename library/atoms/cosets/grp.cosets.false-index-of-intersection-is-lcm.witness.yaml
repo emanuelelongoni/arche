@@ -1,0 +1,15 @@
+id: grp.cosets.false-index-of-intersection-is-lcm.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $S_3$, let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then $H \cap K = \lbrace e \rbrace$ has index $6$, while $\mathrm{lcm}(3, 3) = 3$.
+
+  *Where the argument fails.* In $\mathbb{Z}$ the least common multiple comes out of the divisibility theorem [[grp.cosets.index-of-intersection-divides]]: $[\mathbb{Z} : m\mathbb{Z} \cap n\mathbb{Z}] = mn / [\mathbb{Z} : m\mathbb{Z} + n\mathbb{Z}]$, and $[\mathbb{Z} : m\mathbb{Z} + n\mathbb{Z}] = \gcd(m, n)$. That theorem needs $HK$ to be a subgroup, and here $HK = \lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ has four elements, so it is not a subgroup of a group of order $6$. Even where $HK$ is a subgroup, $[G : HK]$ need not be $\gcd([G:H], [G:K])$: in $V_4$ with two different subgroups of order $2$, $HK = V_4$ and $[V_4 : H \cap K] = 4 \ne \mathrm{lcm}(2, 2)$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 342
+  last: 350
+refutes: grp.cosets.false-index-of-intersection-is-lcm
+references:
+- grp.cosets.index-of-intersection-divides

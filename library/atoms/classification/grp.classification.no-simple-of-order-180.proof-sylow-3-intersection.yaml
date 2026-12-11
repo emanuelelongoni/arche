@@ -1,0 +1,74 @@
+id: grp.classification.no-simple-of-order-180.proof-sylow-3-intersection
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof for order 180.**
+
+  *Idea.* With six Sylow $5$-subgroups, $G$ sits in $A_6$ with index $2$. With thirty-six, the elements of order $5$ leave too little room for ten Sylow $3$-subgroups unless two of them meet in a subgroup of order $3$, and the normaliser of that subgroup is then too large.
+
+  Suppose $G$ is simple of order $180 = 2^2 \cdot 3^2 \cdot 5$; it is not abelian, since $180$ is not prime. The values allowed for $n_5$ are the divisors of $36$ that are $1$ modulo $5$: $1$, $6$ and $36$. By part 3 of [[grp.classification.simple-order-filters]], $n_5 \ne 1$.
+
+  *Case $n_5 = 6$.* By parts 4 and 5, $G$ is isomorphic to a subgroup $G'$ of $A_6$, of index $360/180 = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and $1 < 180 < 360$, so $A_6$ is not simple, against [[grp.permutations.an-simple]]. (Without that theorem: a subgroup $H$ of index $2$ is normal and $A_6/H$ has order $2$, so $(gH)^2 = H$ and $g^2 \in H$ for every $g$; an element $g$ of odd order $2j + 1$ is the square $(g^{j+1})^2 = g^{2j+2}$, so $H$ contains every element of odd order, and $A_6$ has $1 + 40 + 40 + 144 = 225$ of these, the identity, the $3$-cycles, the products of two disjoint $3$-cycles and the $5$-cycles; $225 > 180$.)
+
+  *Case $n_5 = 36$.* Two distinct subgroups of order $5$ meet only in $e$ ([[grp.sylow.elements-of-order-p]]), so $G$ has $36 \cdot 4 = 144$ elements of order $5$. The values allowed for $n_3$ are the divisors of $20$ that are $1$ modulo $3$: $1$, $4$ and $10$. Part 3 excludes $1$, and part 5 excludes $4$ because $180$ does not divide $4!/2 = 12$; so $n_3 = 10$, and each Sylow $3$-subgroup has order $9$. If every two distinct Sylow $3$-subgroups met only in $e$, they would hold $10 \cdot 8 = 80$ elements other than $e$, each of order $3$ or $9$, and with the $144$ elements of order $5$ and the identity that makes $225 > 180$. So there are Sylow $3$-subgroups $P \ne Q$ with $D = P \cap Q \ne \lbrace e \rbrace$. As $D$ is a proper subgroup of $P$, $|D| = 3$.
+
+  Groups of order $9$ are abelian ([[grp.pgroups.order-p-squared]]), so every subgroup of $P$ is normal in $P$, and $P \le N_G(D)$; likewise $Q \le N_G(D)$. So $N = N_G(D)$ contains the set $PQ$, which has $|P||Q|/|P \cap Q| = 81/3 = 27$ elements ([[grp.cosets.product-formula]]). Hence $|N| \ge 27$; also $9$ divides $|N|$, since $P \le N$, and $|N|$ divides $180$ ([[grp.cosets.lagrange]]). The multiples of $9$ dividing $180$ are $9, 18, 36, 45, 90, 180$, so $|N|$ is $36$, $45$, $90$ or $180$. It is not $180$: otherwise $D$, of order $3$, would be normal in $G$. So $[G : N]$ is $5$, $4$ or $2$, and part 4 would make $180$ divide $60$, $12$ or $1$. None does. $\blacksquare$
+
+
+  Only one idea is given for each case. The second case is the move of [[grp.classification.eg-order-144]] with a different reason for the two Sylow $3$-subgroups to meet: there a congruence, here a count.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 238
+  last: 255
+cited_uses:
+- atom: grp.classification.simple-order-filters
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.an-simple
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+references:
+- grp.classification.eg-order-144
+- grp.classification.simple-order-filters
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.permutations.an-simple
+- grp.pgroups.order-p-squared
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.an-simple]], [[grp.sylow.elements-of-order-p]], [[grp.pgroups.order-p-squared]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Contradiction, in two cases.
+proves: grp.classification.no-simple-of-order-180

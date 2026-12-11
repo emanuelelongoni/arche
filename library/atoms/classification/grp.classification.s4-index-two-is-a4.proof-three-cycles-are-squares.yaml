@@ -1,0 +1,42 @@
+id: grp.classification.s4-index-two-is-a4.proof-three-cycles-are-squares
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the lemma on $S_4$.**
+
+  *Idea.* A subgroup of index $2$ contains every square, and every $3$-cycle is a square.
+
+  Let $M$ be a subgroup of order $12$ of $S_4$. Its index is $24/12 = 2$, so $M$ is normal ([[grp.cosets.index-two-normal]]) and the quotient $S_4/M$ is a group of order $2$ ([[grp.cosets.quotient-group]]). In a group of order $2$ every square is the identity, so $(gM)^2 = M$, that is, $g^2 \in M$ for every $g \in S_4$.
+
+  Let $c$ be a $3$-cycle. Then $c^3 = e$, so $c = c^4 = (c^2)^2$ is a square, and $c \in M$. There are eight $3$-cycles in $S_4$ (four choices of the point left fixed, and two $3$-cycles on the other three points), and all of them are even permutations, so they lie in $A_4$ ([[grp.permutations.alternating-group]]).
+
+  So $M \cap A_4$ is a subgroup of $A_4$ that contains the identity and eight $3$-cycles. Its order is at least $9$ and divides $12$ ([[grp.cosets.lagrange]]), so it is $12$. Hence $A_4 \subseteq M$, and since both have $12$ elements, $M = A_4$. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 297
+  last: 310
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]],
+    [[grp.permutations.alternating-group]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]],
+    [[grp.permutations.alternating-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]],
+    [[grp.permutations.alternating-group]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]],
+    [[grp.permutations.alternating-group]].'
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.permutations.alternating-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.permutations.alternating-group]].'
+  packaging:
+  - Direct.
+proves: grp.classification.s4-index-two-is-a4

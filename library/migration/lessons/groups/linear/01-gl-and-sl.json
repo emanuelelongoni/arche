@@ -1,0 +1,213 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.linear.gl-and-sl",
+    "title": "The general and special linear groups, and the triangular subgroups",
+    "cluster": "grp.linear",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.group",
+        "reason": "The proof that the invertible matrices form a group checks the group axioms one by one."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "The proofs that SL_n, B_n, B_n^-, U_n and T_n are subgroups of GL_n check the conditions of the subgroup test."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The determinant, and the map that sends an invertible upper triangular matrix to its diagonal entries, are shown to be homomorphisms, and both proofs of normality by a kernel use that definition."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof that SL_n is normal and Proof B that U_n is normal in B_n obtain normality from being a kernel."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The quotients GL_n/SL_n and B_n/U_n are identified with F^* and (F^*)^n by it."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "The decompositions of GL_n as SL_n by the matrices diag(d, 1, ..., 1), and of B_n as U_n by T_n, are recognised from inside with its criterion (a normal subgroup and a subgroup that meet trivially and whose product is the group)."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "The false statement that B_n is normal in GL_n explains its witness by the conjugate stabiliser of a flag, and Exercise 8 deduces that B_n^- is a conjugate of B_n from it."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The remark after the proof that GL_n is not abelian shows by it that GL_2(F_2) is not abelian (a subgroup of order 4 cannot sit in a group of order 6)."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The example GL_2(F_2) is identified with S_3, the group of order 6 with three elements of order 2."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Exercise 3 checks the size of a conjugacy class in B_2(F_3) against the order of the centraliser by it."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Exercise 7 tests whether GL_n is the internal direct product of SL_n and the scalars with its criterion."
+      },
+      {
+        "id": "grp.permutations.cayley",
+        "reason": "Exercise 10(b) embeds a finite group in a symmetric group by it before passing to permutation matrices."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 10(c) compares the determinant of a permutation matrix with the sign, which it uses as a homomorphism to the group of order 2."
+      },
+      {
+        "id": "grp.permutations.generators-of-sn",
+        "reason": "Exercise 10(c) uses that the transpositions generate S_n, so two homomorphisms that agree on them agree everywhere."
+      },
+      {
+        "id": "grp.zoo.circle",
+        "reason": "Exercise 11 names the matrices of determinant 1 it finds as a copy of the circle group."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Exercise 14 shows that transpose-inverse is not an inner automorphism, using that an inner automorphism is conjugation by an element."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Exercise 15 uses that an element with u^m = e has order dividing m."
+      }
+    ],
+    "techniques": [
+      "tech.show-normal-as-a-kernel",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.split-with-a-section",
+      "tech.recognise-a-product-from-inside",
+      "tech.stabilise-a-flag",
+      "tech.look-at-the-smallest-case",
+      "tech.fibres-are-cosets",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.realise-inside-a-concrete-group",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.linear.sl-normal-in-gl",
+        "rel": "uses",
+        "to": "grp.homs.kernel-normal",
+        "reason": "SL_n(F) is shown normal as the kernel of the determinant, and its quotient is identified by the first isomorphism theorem."
+      },
+      {
+        "from": "grp.linear.unitriangular-normal-in-triangular",
+        "rel": "same-idea-as",
+        "to": "grp.linear.sl-normal-in-gl",
+        "reason": "Both are the kernel of a homomorphism to an abelian group (the diagonal entries, the determinant) that has a section (the diagonal matrices, the matrices diag(d, 1, ..., 1)), so both give a semidirect product decomposition by the same two moves."
+      },
+      {
+        "from": "grp.linear.sl-normal-in-gl",
+        "rel": "same-idea-as",
+        "to": "grp.permutations.alternating-group",
+        "reason": "A_n is the kernel of the sign and SL_n(F) the kernel of the determinant; the sign of w is the determinant of its permutation matrix (Exercise 10), so when F does not have characteristic 2, A_n is the set of w whose permutation matrix lies in SL_n(F)."
+      },
+      {
+        "from": "grp.linear.centre-of-gl",
+        "rel": "generalises",
+        "to": "grp.linear.gl-non-abelian",
+        "reason": "The centre of GL_n(F) is the group of scalar matrices; for n at least 2 the matrix E_12(1) is not scalar, so the centre is not the whole group and GL_n(F) is not abelian. The computation of the two products of E_12(1) and E_21(1) is the first case of the computation that finds the centre."
+      },
+      {
+        "from": "grp.linear.bruhat",
+        "rel": "uses",
+        "to": "grp.linear.triangular-and-diagonal-groups",
+        "reason": "The Bruhat decomposition writes GL_n(F) as a disjoint union of double cosets of B_n(F), the group defined here."
+      },
+      {
+        "from": "grp.sylow.sylow-of-gl",
+        "rel": "uses",
+        "to": "grp.linear.triangular-and-diagonal-groups",
+        "reason": "U_n(F_p) is a Sylow p-subgroup of GL_n(F_p); its elements have order a power of p by Exercise 15 of this lesson."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/gl_and_sl.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 37,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 18 changed units and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 71,
+      "last": 77,
+      "text": "# The general and special linear groups, and the triangular subgroups\n\nThroughout, $F$ is a field and $F^\\ast$ is its group of non-zero elements under multiplication. $\\mathbb{F}_q$ is the field with $q$ elements. Vectors are columns and a matrix $g$ acts on them on the left, $v \\mapsto gv$, so the product $gh$ means \"first $h$, then $g$\". $e_1, \\dots, e_n$ is the standard basis of $F^n$, $e_{ij}$ is the $n \\times n$ matrix with $1$ in row $i$ and column $j$ and $0$ elsewhere, and for $i \\ne j$ we write $E_{ij}(c) = I + c\\, e_{ij}$. Linear algebra over a field (bases, dimension, rank, the determinant and the rule $\\det(AB) = \\det A \\det B$) is taken as known; where a step uses one of its facts, the step says which.\n\n## Two cases first"
+    },
+    {
+      "first": 120,
+      "last": 121,
+      "text": "## Statements"
+    },
+    {
+      "first": 176,
+      "last": 177,
+      "text": "## Proofs"
+    },
+    {
+      "first": 327,
+      "last": 328,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 414,
+      "last": 415,
+      "text": "## Exercises"
+    },
+    {
+      "first": 839,
+      "last": 936,
+      "text": "## Techniques in this lesson\n\n**[[tech.show-normal-as-a-kernel]]: a subgroup is normal because it is a kernel.** Used in [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]] (the kernel of the determinant), in Proof B of [[grp.linear.unitriangular-normal-in-triangular]] (the kernel of the diagonal), and in Exercise 5 (the kernels of $|\\det|$ and of the sign of $\\det$). Where else: [[grp.permutations.alternating-group]]; [[grp.linear.projective-groups]], where the scalars are the kernel of the action on lines; [[grp.homs.inner-automorphisms]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: name a quotient by a surjective homomorphism with the right kernel.** Used in the same two proofs, for $GL_n(F)/SL_n(F) \\cong F^\\ast$ and $B_n(F)/U_n(F) \\cong (F^\\ast)^n$, and in Exercise 13, which puts that argument in order. Where else: [[grp.homs.first-isomorphism]]; [[grp.linear.projective-groups]].\n\n**[[tech.split-with-a-section]]: a surjection that has a homomorphism back splits.** Used in statement 3 of [[grp.linear.sl-normal-in-gl]], with the section $d \\mapsto \\mathrm{diag}(d, 1, \\dots, 1)$ of the determinant, and in Proof B of [[grp.linear.unitriangular-normal-in-triangular]], with the section $t \\mapsto \\mathrm{diag}(t_1, \\dots, t_n)$ of $\\delta$. Where else: [[grp.products.complement]]; [[grp.solvable.schur-zassenhaus]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup with trivial intersection and full product.** Used to see $GL_n(F)$ as $SL_n(F)$ by $D$ and $B_n(F)$ as $U_n(F)$ by $T_n(F)$, and in Exercise 7, where the test for a direct product with the scalars fails. Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]]; `grp.linear.affine-group-structure`.\n\n**[[tech.stabilise-a-flag]]: triangular matrices are the stabiliser of a flag.** Used in [[grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag]], in Proof A of [[grp.linear.unitriangular-normal-in-triangular]], in the explanation of [[grp.linear.false-triangular-normal-in-gl]], and in Exercises 8 and 16. Where else: [[grp.linear.bruhat]]; [[grp.sylow.sylow-of-gl]]; [[grp.linear.order-of-gl]].\n\n**[[tech.look-at-the-smallest-case]]: work out the smallest case in full.** Used in the pair (all of $GL_2(\\mathbb{F}_2)$), in the example [[grp.linear.eg-gl2-f2]], which exposes the two exceptions of this lesson ($T_n(\\mathbb{F}_2)$ trivial, $B_2(\\mathbb{F}_2)$ abelian), and in Exercise 15, which starts from $U_2$ and $U_3$. Where else: [[grp.linear.exceptional-isomorphisms]]; [[grp.classification.order-up-to-7]].\n\n**[[tech.fibres-are-cosets]]: the fibres of a homomorphism are the cosets of its kernel.** Used in [[grp.linear.eg-sl-n-real-is-normal-of-infinite-index]], where the cosets of $SL_n(\\mathbb{R})$ are the sets of matrices of one determinant. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.homs.first-isomorphism]]; `grp.linear.order-of-sl`, where the same fact counts $SL_n(\\mathbb{F}_q)$.\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a fact across a conjugation.** Used in Exercise 2 (everything about $B_n$ carried to $B_n^-$ by $w_0$), Exercise 8 (the stabiliser of the opposite flag as a conjugate) and Exercise 16 (subspaces defined from a subgroup move with the subgroup). Where else: [[grp.actions.stabilisers-conjugate]]; [[grp.sylow.conjugacy]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a group inside a matrix group.** Used in Exercises 9 ($GL_n$ inside $SL_{n+1}$), 10 (every finite group inside some $GL_m(F)$) and 11 ($\\mathbb{C}^\\ast$ inside $GL_2(\\mathbb{R})$). Where else: [[grp.permutations.cayley]]; [[grp.zoo.heisenberg-p]].\n\n**[[tech.expand-one-plus-nilpotent-binomially]] and [[tech.tabulate-and-guess]].** Both are used in Exercise 15 only: the orders of unitriangular matrices are tabulated, a pattern is guessed, and the binomial expansion of $(I + N)^{p^k}$ proves it. Where else: [[grp.sylow.sylow-of-gl]] and [[grp.zoo.heisenberg-p]] for the first; [[grp.classification.order-up-to-15]] for the second.\n\nExercises 1, 3, 4, 6, 12 and 14 use none of these techniques. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson's results use.** The theorems and their proofs use only the axioms of a group, the subgroup test, and three facts about homomorphisms: a kernel is normal ([[grp.homs.kernel-normal]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and the criterion for an internal semidirect product ([[grp.products.internal-semidirect-product]]). From linear algebra: the multiplicativity of the determinant, the determinant of a triangular matrix, and dimension. The remarks, false statements and exercises also use, among others, that stabilisers of points in one orbit are conjugate ([[grp.actions.stabilisers-conjugate]]), Lagrange's theorem ([[grp.cosets.lagrange]]), Cayley's theorem and the sign of a permutation ([[grp.permutations.cayley]], [[grp.permutations.sign]]); the front matter lists each with the place where it is used.\n- **The two theorems are one idea.** [[grp.linear.sl-normal-in-gl]] and [[grp.linear.unitriangular-normal-in-triangular]] each exhibit a homomorphism to an abelian group (the determinant, the diagonal) with a section (the matrices $\\mathrm{diag}(d, 1, \\dots, 1)$, the diagonal matrices), and read off normality, the quotient and a complement. The same idea gives $A_n \\trianglelefteq S_n$ from the sign ([[grp.permutations.alternating-group]]), and Exercise 10 shows that the sign is a determinant: $\\mathrm{sign}(w) = \\det P_w$.\n- **What uses them.** The order of $SL_n(\\mathbb{F}_q)$ (`grp.linear.order-of-sl`) is $|GL_n(\\mathbb{F}_q)|$ divided by the index $q - 1$ found here; the orders of $B_n$, $U_n$, $T_n$ over $\\mathbb{F}_q$ and the count of flags (`grp.linear.order-of-triangular-groups-and-flags`) start from the flag description; the centre ([[grp.linear.centre-of-gl]]) extends the computation that shows $GL_n(F)$ is not abelian; the projective groups ([[grp.linear.projective-groups]]) are quotients of $GL_n$ and $SL_n$; the Heisenberg group `grp.linear.heisenberg-group` is $U_3$; the Bruhat decomposition ([[grp.linear.bruhat]]) is a decomposition of $GL_n(F)$ into double cosets of $B_n(F)$; $U_n(\\mathbb{F}_p)$ is a Sylow $p$-subgroup of $GL_n(\\mathbb{F}_p)$ ([[grp.sylow.sylow-of-gl]]).\n- **What they are easily confused with.** $T_n(F)$ is not normal in $B_n(F)$ once $n \\ge 2$ and $F \\ne \\mathbb{F}_2$, and $B_n(F)$ is not normal in $GL_n(F)$ once $n \\ge 2$, although the theorems are about normality of their neighbours; $B_n(F)$ can be abelian ($n = 2$, $F = \\mathbb{F}_2$); \"non-zero\" is not \"invertible\" for $n \\ge 2$, and \"non-zero determinant\" is not \"invertible\" over $\\mathbb{Z}$; and $GL_n(F)$ splits over $SL_n(F)$ by $\\mathrm{diag}(d, 1, \\dots, 1)$ always, but by the scalars only sometimes (Exercise 7). Each of these is a false statement, an example or an exercise above.\n- **Outside group theory.** $GL_n(F)$ is the group of invertible linear maps, so every statement here is also a statement of linear algebra; no further connection was looked for.\n\n## Check record\n\n**Attack.** Two rounds, 37 objections in all: 2 errors, 1 gap, 17 unclear, 17 nits. All were accepted and fixed; none is open and no unit is disputed.\n\n*Round 1.* On 5 December 2026 one attacker, given only this file, read the whole lesson: it re-derived every proof and every solution by hand and recomputed the concrete claims with its own scripts. It found no concrete computation wrong and confirmed the given answers of Exercises 12 and 13, but questioned whether they are unique. It raised 29 objections: 1 error, 1 gap, 15 unclear, 12 nits.\n\n*Round 2.* On 5 December 2026 an attacker examined the eighteen units changed in round 1, the front matter and this record's account of round 1. With its own scripts it recomputed the matrices of the pair, the orders in $GL_2(\\mathbb{F}_2)$, the conjugates in the proof of statement 3 and in the false statement on $T_n$, the integer inverses, the centraliser order $96$, and the matrices, traces and tables of Exercises 5, 11, 12, 14 and 15, and found them correct. It confirmed that the answers of Exercises 12 and 13 are now unique, that the counts in the round 1 list match its numbered items, that the eighteen changed units are those listed, and that each id added to `assumes` by fix 10 is used where its reason says. It raised 8 objections: 1 error, 0 gaps, 2 unclear, 5 nits.\n\n**The objections of round 1, and what was done about each.**\n\n1. [[grp.linear.eg-integer-matrices]], error. The last sentence said that over a commutative ring only $F^\\ast$ changes in [[grp.linear.sl-normal-in-gl]]; but statement 3 then fails for a ring other than $\\mathbb{F}_2$ with trivial unit group, such as $\\mathbb{F}_2 \\times \\mathbb{F}_2$, where $D = \\lbrace I \\rbrace$ is normal. The sentence now names all the changes: $\\det A$ must be a unit, $R^\\ast$ replaces $F^\\ast$, and the condition $F \\ne \\mathbb{F}_2$ becomes $R^\\ast \\ne \\lbrace 1 \\rbrace$, with $\\mathbb{F}_2 \\times \\mathbb{F}_2$ given as the case that shows the change is needed. The script asserts that its only unit is $(1, 1)$.\n2. [[x.grp.linear.gl-and-sl.15]], gap. Step 3 of the proof in (b) used $p^{k-1}$ and $N_0 = e_{12} + \\cdots + e_{n-1,n}$, which make no sense for $n = 1$. Step 3 now settles $n = 1$ first and then lets $n \\ge 2$, so that $k \\ge 1$.\n3. [[grp.linear.pair-two-small-matrix-groups]], unclear. The prompt asks which quantities agree on $XY$ and $YX$, and the answer named only homomorphisms to abelian groups; but $YX = X^{-1}(XY)X$, so every conjugation invariant (trace, order) agrees too. The answer now says so, with the traces and orders of the two cases, and explains by a trace computation that a quantity that is not a homomorphism need not cut out a subgroup, which is why the lesson follows the quantities that are homomorphisms. The script asserts the conjugacy identity, the traces and the orders.\n4. [[x.grp.linear.gl-and-sl.01]], unclear. \"Name a group isomorphic to the one described\" has many correct answers, so a rule could not mark it. The statement now asks to show that reading off the diagonal is an isomorphism onto a group of $n$-tuples and to name that group, which has one answer for each part.\n5. [[x.grp.linear.gl-and-sl.02]], unclear. Part (c) asked whether $G$ equals \"a group defined in this lesson\", to which the answer is yes by definition (it is $B_n^-(\\mathbb{R})$). It now asks whether $G$ equals $B_n(\\mathbb{R})$ and whether it is isomorphic to it.\n6. [[x.grp.linear.gl-and-sl.09]] and [[x.grp.linear.gl-and-sl.11]], unclear. Both are rule-marked example hunts with many correct answers. Each solution now has a **Marking.** paragraph: the rule checks the stated properties, not agreement with the answer given, and other correct answers are listed.\n7. [[x.grp.linear.gl-and-sl.12]], unclear. \"Where else\" said that the unipotent matrices are not a subgroup without a witness, and the claim fails for $n = 1$. It now gives the witness for $n \\ge 2$: $E_{12}(1)E_{21}(1)$ has trace $n + 1$, while a unipotent matrix has trace $n$. The script asserts the trace for $n = 2, \\dots, 6$.\n8. [[x.grp.linear.gl-and-sl.05]], unclear. \"A subgroup defined by a condition on entries is rarely normal\" is not a checkable fact, and the lesson itself has counter-instances. Replaced by the precise remark that part (c) refutes normality with a single conjugate.\n9. Connections, unclear. The order of $SL_n(\\mathbb{F}_q)$ was called \"the index $q - 1$\". Corrected to $|GL_n(\\mathbb{F}_q)|$ divided by that index.\n10. Front matter `assumes` and Connections, unclear. Ids used as warrants were missing from `assumes`. Added, each with the place where it is used: [[grp.actions.stabilisers-conjugate]], [[grp.cosets.lagrange]] (for the new remark of objection 16), [[grp.zoo.s3]], [[grp.actions.orbit-stabiliser]], [[grp.products.internal-direct-product]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.generators-of-sn]], [[grp.zoo.circle]], [[grp.homs.inner-automorphisms]] and [[grp.foundations.order-of-element]]. The Connections bullet now says that its short list is what the theorems and their proofs use, and that the rest of the lesson uses more.\n11. Front matter `checks.attack`, unclear. It recorded a dated attack with zero objections before any attack had been made. It now records this attack.\n12. [[grp.linear.unitriangular-normal-in-triangular]] and [[grp.linear.false-triangular-group-always-non-abelian]], unclear. Both were marked `script` although they state general claims that the script checks only at instances, which the record said does not earn the mark. The rule is now stated below and applied to every unit. These two keep `script`: each specific matrix or identity they state is asserted exactly or symbolically, and their general claims are proved by argument. Exercises 1, 2, 8, 9, 10, 13 and 16, whose concrete content is only of the general kind, lost `script`.\n13. [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]], unclear. \"On a second proof\" said that every proof rests on the multiplicativity of the determinant, then described one whose normality step does not use it. Now: every known proof uses it somewhere, and the transvection proof uses it in showing that the transvections generate $SL_n(F)$.\n14. [[grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal]] (the comparison of the two proofs), unclear. (i) It implied that Proof B fails for partial flags; it does not, with the diagonal blocks in place of the diagonal, and only the abelian quotient is lost. (ii) It credited Proof A with the action of $B_n(F)$ on $U_n(F)$ for general $n$, which it gives only for $n = 2$. Both are corrected, and the general formula $(tut^{-1})_{ij} = t_i u_{ij} t_j^{-1}$ is given; the script asserts it for $n = 3$.\n15. [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]], nit. \"an obvious section\" is replaced by the section itself.\n16. [[grp.linear.gl-non-abelian.proof-two-transvections]], nit. The closing remark said that no proof by a different idea covering $n = 2$ over $\\mathbb{F}_2$ was known. One is now given: in an abelian group the elements with $x^2 = e$ form a subgroup, and $GL_2(\\mathbb{F}_2)$ has three elements of order $2$, so that subgroup would have order $4$, which does not divide $6$. The attacker's other suggestion, by conjugate stabilisers of lines, unwinds to the non-commuting pair $s$, $E_{12}(1)$, so it was not added as a different idea. The script asserts the count.\n17. [[grp.linear.eg-gl2-f2]], nit. The letters $r$ and $t$ named both matrix entries and elements. The entries are now $x_1, \\dots, x_4$; the script asserts that exactly six of the sixteen matrices satisfy $x_1x_4 - x_2x_3 = 1$.\n18. [[grp.linear.pair-two-small-matrix-groups]], nit. The pair gave $A^{-1}$, which is never used, and the answer used $(A'A)^{-1}$ without deriving it. The pair now gives $(A'A)^{-1}$ with the product that checks it; the script asserts both.\n19. [[grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag]], nit. For $B_n^-(F)$ the subgroup test omitted $I$. Added.\n20. [[grp.linear.false-diagonal-normal-in-triangular]] and [[x.grp.linear.gl-and-sl.13]], nit. For $n = 1$, $T_1 = B_1$, so the false statement is true there too. $n = 1$ is now listed among the exceptions, with the sentence that the witness covers every other case; the solution of Exercise 13 and the Connections bullet on $T_n$ now say \"$n \\ge 2$\".\n21. [[x.grp.linear.gl-and-sl.09]], nit. \"Where else\" said that the proof that $GL_n$ is not abelian embeds $GL_2$ by blocks, which it does not, and the description of the affine group was hard to parse. Both reworded.\n22. [[x.grp.linear.gl-and-sl.06]], nit. $D$ named a subgroup in the theorem and a matrix in the exercise. The matrix is now $\\Delta$.\n23. [[x.grp.linear.gl-and-sl.05]], nit. $n$ was not quantified. Now \"Let $n \\ge 1$\".\n24. [[x.grp.linear.gl-and-sl.01]], nit. \"Where else\" called $T_n(F)$ the quotient $B_n(F)/U_n(F)$. It is now a complement of $U_n(F)$ mapped isomorphically onto the quotient.\n25. [[x.grp.linear.gl-and-sl.15]], nit. \"The same expansion shows\" that unitriangular matrices over $\\mathbb{Q}$ or $\\mathbb{R}$ have infinite order skipped the step. Added: $(I + N)^k - I = N(kI + \\binom{k}{2}N + \\cdots)$, and the second factor is invertible in characteristic $0$.\n26. [[x.grp.linear.gl-and-sl.14]], nit. \"Where else\" said that for $n = 2$ nothing new happens, but $\\theta$ is not inner on $GL_2(F)$ when $|F| > 3$. Now: on all of $GL_2(F)$, $\\theta(A) = (\\det A)^{-1}JAJ^{-1}$, so $\\theta(H) = JHJ^{-1}$ for every subgroup $H$ that contains the scalars, as a set and not element by element. The script asserts the identity symbolically.\n27. [[x.grp.linear.gl-and-sl.13]], unclear. The answer was unique only if $\\delta$ counts as undefined until line C, which the statement did not say. The statement now says that $\\delta$ is defined by one of the lines, which must precede every line that names it, and the solution derives the chain C, A, B, D, E, F from the constraints. G is excluded because no line uses it; its falsity is a separate remark.\n28. [[x.grp.linear.gl-and-sl.12]], unclear. For $n = 1$ no step is wrong. The statement and the quoted argument now fix $n \\ge 2$; \"wrong\" is defined as false and not following from the earlier steps, so step (4), which follows from (3), is not an answer; and the witnesses are given for every $n \\ge 2$, with the permutation matrix exchanging $e_1$ and $e_2$ in place of $w_0$. The script asserts them for $n = 2, \\dots, 6$.\n29. [[x.grp.linear.gl-and-sl.14]], unclear. The hypothesis $|F| > 3$ in (b) is needed for the argument, but the conclusion still holds in some of the cases it leaves out, and the closing remark said that the obstruction came only from determinants. The solution now shows by a trace that $\\theta$ is not inner on $GL_2(\\mathbb{F}_3)$ or $GL_3(\\mathbb{F}_2)$, where the determinant cannot show it, and notes that $\\theta$ is conjugation by $J$ on $GL_2(\\mathbb{F}_2)$; the closing remark now says only that on $SL_2(F)$ the determinant obstruction disappears. The script asserts the inverses and traces, and finds by exhaustive search that no element induces $\\theta$ on $GL_2(\\mathbb{F}_3)$ or $GL_3(\\mathbb{F}_2)$, and that $J$ does on $GL_2(\\mathbb{F}_2)$.\n\n**Changed after the attack.** The text of eighteen units changed: [[grp.linear.pair-two-small-matrix-groups]], [[grp.linear.gl-non-abelian.proof-two-transvections]], [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]], [[grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag]], [[grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal]], [[grp.linear.eg-gl2-f2]], [[grp.linear.eg-integer-matrices]], [[grp.linear.false-diagonal-normal-in-triangular]] and Exercises 1, 2, 5, 6, 9, 11, 12, 13, 14 and 15; so did the front matter, the Connections section and this record. Round 2 examined these eighteen units and the front matter.\n\n**The objections of round 2, and what was done about each.**\n\n1. [[grp.linear.gl-non-abelian.proof-two-transvections]], error. The closing remark said that the count of elements with $x^2 = I$ is special to $\\mathbb{F}_2$. It is not: in $GL_2(\\mathbb{F}_3)$ there are $14$ such elements, and $14$ does not divide $48$, so the same argument works there. The remark now says that the count works over some fields and not others, with $\\mathbb{F}_3$ ($I$, $-I$ and the $12$ conjugates of $\\mathrm{diag}(1, -1)$: $14$, not dividing $48$) and $\\mathbb{F}_5$ ($32$, dividing $480$), and that it says nothing over an infinite field. The script asserts the counts $14$ and $32$, the twelve conjugates, the orders $48$ and $480$ and the two divisibility facts.\n2. [[x.grp.linear.gl-and-sl.14]], unclear. The remark after (b) opened \"the hypothesis is needed for this argument, not for the conclusion\", but the conclusion fails in some excluded cases: $\\theta$ is the identity on $GL_1(\\mathbb{F}_2)$ and $GL_1(\\mathbb{F}_3)$, and conjugation by $J$ on $GL_2(\\mathbb{F}_2)$. The remark now says that the conclusion holds in some excluded cases and fails in others, and names the three cases where $\\theta$ is inner; item 29 above was reworded to match. The script asserts that $\\theta$ is the identity on $GL_1(\\mathbb{F}_2)$ and $GL_1(\\mathbb{F}_3)$.\n3. [[x.grp.linear.gl-and-sl.11]], unclear. The question asked only for a subgroup, while the marking rule demanded an isomorphism from $\\mathbb{C}^\\ast$. The question now asks for the subgroup and an isomorphism to it from $\\mathbb{C}^\\ast$, and the rule checks that the map given is one.\n4. [[grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag]], nit. The paragraph on $T_n(F)$ did not show $I \\in T_n(F)$. Added.\n5. [[x.grp.linear.gl-and-sl.06]], nit. The unit kept `script`, but the main answer to (b), the centraliser over $\\mathbb{R}$, was not asserted. The script now asserts symbolically that $A\\,\\mathrm{diag}(1, 1, 2) = \\mathrm{diag}(1, 1, 2)\\,A$ exactly when $a_{13} = a_{23} = a_{31} = a_{32} = 0$, and that such matrices have determinant $\\det(A') a_{33}$ and multiply block by block; so the mark stands.\n6. [[x.grp.linear.gl-and-sl.01]], nit. \"Where else\" said that Exercise 2 asks the same three questions, which it no longer does. Now: Exercise 2 asks the first two for lower triangular matrices and then compares their invertible members with $B_n(\\mathbb{R})$.\n7. [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]], nit. \"On a second proof\" leant on [[grp.linear.transvections-generate]] without listing it in `assumes`. That unit is proved later in the cluster, so it is not assumed: the paragraph now says that the step is proved there, and that the paragraph describes that later proof and nothing in this lesson depends on it.\n8. Check record, item 3, nit. The record said that only the kernels of homomorphisms are subgroups, which the lesson does not claim and which is false (the matrices of order $1$ form the subgroup $\\lbrace I \\rbrace$). Item 3 now says that the trace computation shows that a quantity that is not a homomorphism need not cut out a subgroup.\n\n**Changed in round 2.** The text of six units changed: [[grp.linear.gl-non-abelian.proof-two-transvections]], [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]], [[grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag]] and Exercises 1, 11 and 14; so did the front matter and this record. These changes have not been attacked again.\n\n**Script.** `checks/gl_and_sl.py` asserts, with exact arithmetic (integers modulo $p$, and sympy for symbolic identities), the claims listed below. The rule for the mark `script` in this lesson: a unit keeps it when every specific value, matrix or identity that it states, for a fixed size over a fixed field or over a field written symbolically, is asserted exactly or symbolically. Statements for every $n$ or every prime $p$ are proved by argument; where the script checks them at small $n$ or $p$, that is an instance and earns nothing. A unit whose concrete content is only of that kind is marked `attacked` alone.\n\n- the pair: the six elements of $GL_2(\\mathbb{F}_2)$ and their determinants, $ul = r$, $lu = r'$, $ul(lu)^{-1} = r'$, the traces and orders of $r$ and $r'$, every product, inverse (including $(A'A)^{-1}$), determinant, trace and diagonal of Case 2, the identity $YX = X^{-1}(XY)X$ for symbolic $2 \\times 2$ matrices, and the traces of $E_{12}(1)$, $E_{21}(1)$ and their product;\n- the products of $E_{12}(1)$ and $E_{21}(1)$ for $n = 2, \\dots, 6$ over $\\mathbb{Z}$, their inequality over $\\mathbb{F}_2$, $\\mathbb{F}_3$, $\\mathbb{F}_5$ (instances of a general identity), the three elements of order $2$ in $GL_2(\\mathbb{F}_2)$, and the counts of elements with $x^2 = I$ in $GL_2(\\mathbb{F}_3)$ ($14$: $I$, $-I$ and twelve conjugates of $\\mathrm{diag}(1, -1)$) and $GL_2(\\mathbb{F}_5)$ ($32$), with the orders $48$ and $480$;\n- the example $GL_2(\\mathbb{F}_2)$ (six of sixteen matrices; orders $1, 2, 2, 2, 3, 3$; $SL_2 = GL_2$; $B_2 = U_2 = \\lbrace I, u \\rbrace$; $T_2$ trivial; $ulu = s$), the products in both orders and the inverse in $B_2$ symbolically, with Case 2 as an instance, the integer matrices with their inverses, the $2 \\times 2$ adjugate identity, and the units of $\\mathbb{F}_2 \\times \\mathbb{F}_2$;\n- the conjugation formula of statement 3 symbolically, with the intermediate product $gu$;\n- the false statements: the witnesses for singular and zero-divisor matrices, the conjugate of $\\mathrm{diag}(a, d)$ by $E_{12}(1)$ symbolically and over $\\mathbb{F}_3$, $w_0 E_{12}(1) w_0^{-1} = E_{21}(1)$ for $n = 2$, $B_2(\\mathbb{F}_2)$ abelian, the two commutation failures of the false statement on $B_n$ (symbolically and over $\\mathbb{Z}$);\n- the exercises that keep the mark: the counts, the conjugate and the class in Exercise 3; the formulas in Exercises 4, 5 and 11; in Exercise 6 the centraliser of $\\mathrm{diag}(1, 1, 2)$ over $\\mathbb{R}$ symbolically (the four vanishing entries, the determinant and the block product) and over $\\mathbb{F}_3$, of order $96$; the witnesses in Exercises 7 and 12; in Exercise 14 the identity of (c), $\\theta(A) = (\\det A)^{-1}JAJ^{-1}$ on $GL_2$, the two matrices with their inverses and traces, the exhaustive search over $GL_2(\\mathbb{F}_3)$, $GL_3(\\mathbb{F}_2)$ and $GL_2(\\mathbb{F}_2)$, and that $\\theta$ is the identity on $GL_1(\\mathbb{F}_2)$ and $GL_1(\\mathbb{F}_3)$; in Exercise 15 the table of largest orders and the orders in $U_3(\\mathbb{F}_2)$.\n\nIt also asserts instances that do not earn the mark: the orders $48$, $24$, $12$, $3$, $4$ of $GL_2(\\mathbb{F}_3)$, $SL_2(\\mathbb{F}_3)$, $B_2(\\mathbb{F}_3)$, $U_2(\\mathbb{F}_3)$, $T_2(\\mathbb{F}_3)$; the normality of $SL$ in $GL$ over $\\mathbb{F}_2$ and $\\mathbb{F}_3$ and of $U$ in $B$ over $\\mathbb{F}_3$; the two semidirect decompositions over $\\mathbb{F}_3$, and that $D$ is not normal there; $T_n$ not normal in $B_n$ for $n = 2, 3$ over $\\mathbb{F}_3$; $B_n$ not normal in $GL_2(\\mathbb{F}_3)$ and $GL_3(\\mathbb{F}_2)$; $B_2(\\mathbb{F}_q)$ for $q = 3, 5, 7$ and $B_3(\\mathbb{F}_2)$ non-abelian; $w_0$ reversing the entries of a symbolic $3 \\times 3$ matrix; the formula $(tut^{-1})_{ij} = t_iu_{ij}t_j^{-1}$ of the comparison of the two proofs for $n = 3$; the orders in $U_2(\\mathbb{F}_p)$ and $U_3(\\mathbb{F}_p)$ for $p \\le 5$ in Exercise 15; the general parts of Exercises 6, 12 and 14 at small $n$; and the units marked `attacked` alone: Exercise 1 for $n = 3$, Exercise 2 for $n = 3$, the flag stabilisers in $GL_3(\\mathbb{F}_2)$, $GL_2(\\mathbb{F}_3)$ and $GL_3(\\mathbb{F}_3)$ in Exercise 8, the embedding of Exercise 9 for $n = 2$, $P_wP_v = P_{wv}$ and $\\det P_w = \\mathrm{sign}(w)$ for $n \\le 4$ in Exercise 10, the diagonal of a product for $n = 3$ in Exercise 13, and the normaliser of $U_n$ in $GL_2(\\mathbb{F}_3)$, $GL_2(\\mathbb{F}_5)$, $GL_3(\\mathbb{F}_2)$ and $GL_3(\\mathbb{F}_3)$, with the subspaces $W_k$ for $n = 3, 4$, in Exercise 16."
+    }
+  ],
+  "units": [
+    "grp.linear.pair-two-small-matrix-groups",
+    "grp.linear.general-linear-group",
+    "grp.linear.gl-non-abelian",
+    "grp.linear.special-linear-group",
+    "grp.linear.sl-normal-in-gl",
+    "grp.linear.triangular-and-diagonal-groups",
+    "grp.linear.unitriangular-normal-in-triangular",
+    "grp.linear.general-linear-group.proof-check-the-axioms",
+    "grp.linear.gl-non-abelian.proof-two-transvections",
+    "grp.linear.special-linear-group.proof-subgroup-test",
+    "grp.linear.sl-normal-in-gl.proof-kernel-of-determinant",
+    "grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag",
+    "grp.linear.unitriangular-normal-in-triangular.proof-conjugation-formula",
+    "grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal",
+    "grp.linear.eg-rectangular-matrices-under-addition",
+    "grp.linear.eg-gl2-f2",
+    "grp.linear.eg-real-upper-triangular-2x2",
+    "grp.linear.eg-integer-matrices",
+    "grp.linear.eg-sl-n-real-is-normal-of-infinite-index",
+    "grp.linear.false-all-matrices-form-a-group",
+    "grp.linear.false-diagonal-normal-in-triangular",
+    "grp.linear.false-triangular-normal-in-gl",
+    "grp.linear.false-triangular-group-always-non-abelian",
+    "x.grp.linear.gl-and-sl.01",
+    "x.grp.linear.gl-and-sl.02",
+    "x.grp.linear.gl-and-sl.03",
+    "x.grp.linear.gl-and-sl.04",
+    "x.grp.linear.gl-and-sl.05",
+    "x.grp.linear.gl-and-sl.06",
+    "x.grp.linear.gl-and-sl.07",
+    "x.grp.linear.gl-and-sl.08",
+    "x.grp.linear.gl-and-sl.09",
+    "x.grp.linear.gl-and-sl.10",
+    "x.grp.linear.gl-and-sl.11",
+    "x.grp.linear.gl-and-sl.12",
+    "x.grp.linear.gl-and-sl.13",
+    "x.grp.linear.gl-and-sl.14",
+    "x.grp.linear.gl-and-sl.15",
+    "x.grp.linear.gl-and-sl.16"
+  ]
+}

@@ -1,0 +1,32 @@
+id: x.grp.abelian.characters.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The eight characters are $\chi_{s,t}(a^x b^y) = (-1)^{sx} i^{ty}$ for $s \in \lbrace 0, 1 \rbrace$ and $t \in \lbrace 0, 1, 2, 3 \rbrace$, with $\chi_{s,t}(a) = (-1)^s$ and $\chi_{s,t}(b) = i^t$. Orders: $\chi_{0,0}$ has order $1$; $\chi_{1,0}$, $\chi_{0,2}$, $\chi_{1,2}$ have order $2$; the four with $t$ odd have order $4$. $\widehat{G} = \langle \chi_{1,0} \rangle \times \langle \chi_{0,1} \rangle \cong C_2 \times C_4$.
+
+  By [[grp.abelian.dual-of-product]], a character of $G$ is $a^x b^y \mapsto \alpha(a^x)\beta(b^y)$ with $\alpha$ a character of $\langle a \rangle$ and $\beta$ one of $\langle b \rangle$; $\alpha(a) \in \lbrace 1, -1 \rbrace$ and $\beta(b) \in \lbrace 1, i, -1, -i \rbrace$ ([[grp.abelian.dual-of-cyclic]]). That gives the eight characters $\chi_{s,t}$.
+
+  Under the value-by-value product, $\chi_{s,t}\chi_{s',t'} = \chi_{s+s', t+t'}$ with $s + s'$ read modulo $2$ and $t + t'$ modulo $4$, so $\chi_{s,t}$ has order equal to the least common multiple of the order of $s$ in $\mathbb{Z}/2$ and of $t$ in $\mathbb{Z}/4$. This gives the orders listed. Every $\chi_{s,t}$ is $\chi_{1,0}^s \chi_{0,1}^t$ in exactly one way, with $\chi_{1,0}$ of order $2$ and $\chi_{0,1}$ of order $4$, so $\widehat{G}$ is the internal direct product of the cyclic subgroups they generate.
+
+  The count of orders, one of order $1$, three of order $2$ and four of order $4$, is the same as in $G$, as [[grp.abelian.dual-group]] requires.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 738
+  last: 757
+solves: x.grp.abelian.characters.05
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.abelian.dual-group
+- grp.abelian.dual-of-cyclic
+- grp.abelian.dual-of-product
+- grp.abelian.size-of-killed-subgroup
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - Reading the characters of a product off the characters of its factors is Proof A of [[grp.abelian.dual-group]];
+    the same coordinatewise description of a product of cyclic groups gives the counts in [[grp.abelian.size-of-killed-subgroup]].

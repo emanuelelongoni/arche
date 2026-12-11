@@ -1,0 +1,22 @@
+id: x.grp.homs.maps-from-cyclic.09
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 9.** Let $f, g \colon G \to H$ be homomorphisms that agree on every element of a subset $S$ of $G$. The lines below, put in the right order, prove that $f$ and $g$ agree on $\langle S \rangle$. One line does not belong. Give the order and name the line that does not belong.
+
+  - **A.** Then $E$ contains $S$, by hypothesis, and $E$ is a subgroup, by the line before; so $E$ contains $\langle S \rangle$, the smallest subgroup of $G$ containing $S$.
+  - **B.** Let $E = \lbrace x \in G : f(x) = g(x) \rbrace$. Then $e \in E$, since every homomorphism sends $e$ to $e$.
+  - **C.** So $E$ is a non-empty subset of $G$ closed under $(x, y) \mapsto x y^{-1}$, and by the one-step subgroup test it is a subgroup of $G$.
+  - **D.** Next let $x, y \in E$. Then $f(xy^{-1}) = f(x) f(y)^{-1} = g(x) g(y)^{-1} = g(xy^{-1})$, because homomorphisms respect products and inverses; so $xy^{-1} \in E$.
+  - **E.** That is, $f(x) = g(x)$ for every $x \in \langle S \rangle$.
+  - **F.** Moreover $E$ is the kernel of the map $x \mapsto f(x) g(x)^{-1}$, which is a homomorphism because $f$ and $g$ are.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 543
+  last: 567
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

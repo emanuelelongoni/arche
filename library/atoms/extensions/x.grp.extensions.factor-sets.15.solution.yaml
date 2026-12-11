@@ -1,0 +1,27 @@
+id: x.grp.extensions.factor-sets.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $A \cong \mathbb{Z}/3$ and $Q = C_4 = \langle t \rangle$. The automorphisms of $\mathbb{Z}/3$ are $a \mapsto a$ and $a \mapsto -a$, so $t$ acts as the identity or by inversion. Trivial: $A^Q = A$ and $N(a) = 4a = a$, so $N(A) = A$. Inversion: $A^Q = \lbrace a : 2a = 0 \rbrace = \lbrace 0 \rbrace$. In both cases $A^Q = N(A)$, so $H^2 = 0$ by [[grp.extensions.h2-of-cyclic]], every extension splits by [[grp.extensions.split-iff-class-zero]], and a complement of $A$ is a subgroup isomorphic to $Q \cong C_4$ ([[grp.extensions.split-iff-complement]]). The middle groups are $C_{12}$ and the dicyclic group of order $12$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 765
+  last: 780
+solves: x.grp.extensions.factor-sets.15
+techniques: []
+references:
+- grp.extensions.h2-of-cyclic
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.extensions.split-iff-class-zero
+- grp.extensions.split-iff-complement
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the computation of $H^2$ for a cyclic quotient in two
+    cases.
+  related_uses:
+  - Exercise 5 is the general coprime case. A Sylow $2$-subgroup gives the complement at once, since it
+    has order $4$ and meets $A$ only in $e$; [[grp.extensions.schur-zassenhaus-abelian-kernel]] is the
+    general form of that shortcut.

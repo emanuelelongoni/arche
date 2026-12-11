@@ -1,0 +1,61 @@
+id: x.grp.series.mixed-sheet.22.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **The values.** $1, 3, 2, 4, 5, 1, 3$.
+
+  **The formula.** $\operatorname{ch}(G) = a + b$ if $a > b$, and $\operatorname{ch}(G) = a$ if $a = b$.
+
+  Write $G$ additively, $G = \langle x \rangle \oplus \langle y \rangle$ with $x$ of order $p^a$ and $y$ of order $p^b$, and put
+
+  $$U_{i,j} = p^i \langle x \rangle \oplus p^j \langle y \rangle \qquad (0 \le i \le a,\ 0 \le j \le b),$$
+
+  a subgroup of order $p^{(a - i) + (b - j)}$. Then $U_{i,j} \cap U_{i',j'} = U_{\max(i,i'),\,\max(j,j')}$ and $U_{i,j} + U_{i',j'} = U_{\min(i,i'),\,\min(j,j')}$. Two families of characteristic subgroups are of this form: $p^k G = U_{k,\,\min(k,b)}$, and the subgroup $G[p^m]$ of elements $g$ with $p^m g = 0$, which for $m \le b$ is $U_{a-m,\,b-m}$. Sums and intersections of characteristic subgroups are characteristic.
+
+  *The case $a > b$.* Here $\operatorname{ch}(G) \le \operatorname{cl}(G) = l(G) = a + b$, so it is enough to find a chain of $a + b + 1$ characteristic subgroups. For $0 \le i < b$,
+
+  $$p^{i+1} G + \big( p^i G \cap G[p^{b-i}] \big) = U_{i+1,\,i+1} + \big( U_{i,i} \cap U_{a-b+i,\,i} \big) = U_{i+1,\,i+1} + U_{a-b+i,\,i} = U_{i+1,\,i},$$
+
+  using $a - b + i \ge i + 1$. So $U_{i+1,i}$ is characteristic, and
+
+  $$G = U_{0,0} > U_{1,0} > U_{1,1} > U_{2,1} > \cdots > U_{b,b} > U_{b+1,b} > \cdots > U_{a,b} = 0$$
+
+  is a chain of characteristic subgroups in which each index is $p$ (the terms after $U_{b,b}$ are $p^k G$ for $k > b$). It has length $2b + (a - b) = a + b$.
+
+  *The case $a = b$.* The subgroups $G > pG > p^2 G > \cdots > p^a G = 0$ are characteristic, with factors of order $p^2$. We show that no characteristic subgroup lies strictly between $p^{i+1} G$ and $p^i G$; then this chain is a characteristic series, and all characteristic series have its length $a$. The map $g \mapsto p^i g$ induces an isomorphism from $G/pG$ onto $p^i G / p^{i+1} G$ that commutes with every automorphism of $G$. So a characteristic subgroup strictly between would give a subgroup of order $p$ of $G/pG \cong \mathbb{F}_p^2$ mapped to itself by every automorphism of $G$. But every invertible $2 \times 2$ matrix over $\mathbb{F}_p$ is the reduction of an integer matrix $\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix}$ with determinant prime to $p$, and since $x$ and $y$ have the same order, $x \mapsto \alpha x + \gamma y$, $y \mapsto \beta x + \delta y$ defines an automorphism of $G$. So every invertible linear map of $\mathbb{F}_p^2$ comes from an automorphism of $G$, and no line of $\mathbb{F}_p^2$ is mapped to itself by all of them: a non-zero vector can be sent to any other non-zero vector, and there are more of those than lie on one line.
+
+  *What else a reader might find.* For more factors, the values $\operatorname{ch}(C_4 \times C_2 \times C_2) = 3$, $\operatorname{ch}(C_2^3) = 1$ and $\operatorname{ch}(C_8 \times C_8) = 3$ suggest that for an abelian $p$-group $\operatorname{ch}$ is the sum of the *different* exponents $e$ occurring among the cyclic factors $C_{p^e}$: equal factors are mixed by automorphisms and count once. This is a guess supported by these cases; it is not proved here. In the chain for $a > b$ the automorphisms cannot mix $x$ and $y$ freely, because $y$ can be sent to $y + p^{a-b}x$ but $x$ cannot be sent to an element of smaller order.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 1041
+  last: 1076
+solves: x.grp.series.mixed-sheet.22
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building
+    new characteristic subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]]
+    for the case $a = b$.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building
+    new characteristic subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]]
+    for the case $a = b$.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building
+    new characteristic subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]]
+    for the case $a = b$.'
+references:
+- grp.abelian.finite-structure
+- grp.series.eg-characteristic-series-of-small-groups
+- tech.do-linear-algebra-over-fp
+- tech.pass-through-a-characteristic-subgroup
+- tech.tabulate-and-guess
+- x.grp.series.fitting-lemma.14
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building new characteristic
+    subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]] for the
+    case $a = b$.'
+  related_uses:
+  - '[[grp.series.eg-characteristic-series-of-small-groups]] has $V_4$ and $C_4 \times C_2$; [[grp.abelian.finite-structure]]
+    gives the exponents; [[x.grp.series.fitting-lemma.14]] uses the same maps $x \mapsto px$.'

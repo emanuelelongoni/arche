@@ -1,0 +1,30 @@
+id: grp.foundations.pair-four-and-six-and-two-transpositions
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Pair (the integers from $4$ and $6$; the permutations of three points from two transpositions).**
+
+  *First case.* In the integers under addition, what is the smallest subgroup containing $4$ and $6$? Any subgroup $H$ that contains $4$ and $6$ contains their difference $6 - 4 = 2$, because a subgroup is closed under negatives and sums. Then it contains every multiple of $2$: the positive multiples $2 + 2 + \dots + 2$ by closure under sums, $0$ because it is a subgroup, and the negative multiples as negatives of positive ones. So $H$ contains all even integers. On the other hand the even integers form a subgroup, and it contains $4$ and $6$. So the smallest subgroup containing $4$ and $6$ is the set of even integers. Each even integer $2m$ can be written as $m \cdot 6 + (-m) \cdot 4$: for $m \ge 0$ a sum of $m$ copies of $6$ and $m$ copies of $-4$, and for $m < 0$ a sum of $\lvert m \rvert$ copies of $-6$ and $\lvert m \rvert$ copies of $4$. In either case it is a sum of the two given elements and their negatives.
+
+  *Second case.* In $S_3$, the group of permutations of $\lbrace 1, 2, 3 \rbrace$, take the two transpositions $a = (1\,2)$ and $b = (2\,3)$. Any subgroup containing $a$ and $b$ contains their products:
+
+  $$ab = (1\,2)(2\,3) = (1\,2\,3), \qquad ba = (2\,3)(1\,2) = (1\,3\,2), \qquad aba = (1\,2\,3)(1\,2) = (1\,3).$$
+
+  (For $ab$: $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$, applying $b$ first.) Together with $e$, $a$ and $b$ these are six different permutations, which is all of $S_3$. So the smallest subgroup containing $a$ and $b$ is $S_3$, and every element of $S_3$ is a product of $a$'s and $b$'s.
+
+  *What do the two cases share? In each, how was the smallest subgroup found, and what do its elements look like in terms of the given elements?*
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases there is a smallest subgroup containing the given set, and it was found in two steps that meet in the middle. *From inside:* every subgroup containing the set must contain all products of the given elements and their inverses ($6 + (-4)$; $ab$, $ba$, $aba$). *From above:* the set of those products is already a subgroup (the even integers; all of $S_3$), so nothing more is forced. The answer is the set of all finite products of the given elements and their inverses.
+
+  The cases differ in one point. In the integers the inverse $-4$ was needed: sums of $4$'s and $6$'s alone are positive. In $S_3$ no inverses were needed, because $a^{-1} = a$ and $b^{-1} = b$. The lesson shows that inverses are needed in general and can be left out when every given element has finite order.
+
+  </details>
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 108
+  last: 129
+references: []

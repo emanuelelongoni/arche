@@ -1,0 +1,25 @@
+id: grp.classification.eg-order-42-outline
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (order 42: six groups, an outline).** A group $G$ of order $42 = 2 \cdot 21$ has a subgroup $H$ of order $21$ and index $2$ ([[grp.classification.twice-odd-index-two]]), and $H$ is $C_{21}$ or the non-abelian group $C_7 \rtimes C_3$, in which an element of order $3$ has twist $2$ on an element of order $7$ ([[grp.classification.eg-order-21]], [[grp.zoo.c7-c3]]). This is where order $42$ parts from order $30$: $3$ divides $7 - 1$.
+
+  *$H$ cyclic.* The theorem on a cyclic half applies with $m = 21$. The solutions of $t^2 \equiv 1 \pmod{21}$ are $1, 8, 13, 20$, giving
+
+  $$C_{42}\ (t = 1), \qquad C_7 \times S_3\ (t = 8), \qquad C_3 \times D_7\ (t = 13), \qquad D_{21}\ (t = 20),$$
+
+  with centres of orders $42, 7, 3, 1$.
+
+  *$H$ non-abelian.* Now $G$ has no element of order $21$, so there is no twist to read off and the theorem on a cyclic half does not apply. There are exactly two such groups: $C_2 \times (C_7 \rtimes C_3)$, with centre of order $2$, and the group $F_{42}$ of maps $x \mapsto ux + v$ of the field $\mathbb{F}_7$ with $u \ne 0$, with trivial centre. That there are no others is [[x.grp.classification.order-30.15]].
+
+  The six groups are pairwise non-isomorphic: the centres have orders $42, 7, 3, 1, 2, 1$, and the two with trivial centre differ in their involutions, $21$ in $D_{21}$ against $7$ in $F_{42}$ (the maps $x \mapsto -x + v$). So there are six groups of order $42$, against four of order $30$, $66$ and $70$.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 325
+  last: 337
+references:
+- grp.classification.eg-order-21
+- grp.classification.twice-odd-index-two
+- grp.zoo.c7-c3
+- x.grp.classification.order-30.15

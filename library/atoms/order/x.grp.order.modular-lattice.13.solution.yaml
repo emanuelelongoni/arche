@@ -1,0 +1,33 @@
+id: x.grp.order.modular-lattice.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Distributive implies median.* By (D$'$) with first argument $y$, $(x \vee y) \wedge (y \vee z) = y \vee (x \wedge z)$. Then by (D) with first argument $z \vee x$,
+
+  $$\bigl(y \vee (x \wedge z)\bigr) \wedge (z \vee x) = \bigl(y \wedge (z \vee x)\bigr) \vee \bigl((x \wedge z) \wedge (z \vee x)\bigr) = (y \wedge z) \vee (y \wedge x) \vee (x \wedge z) ,$$
+
+  using (D) once more on $y \wedge (z \vee x)$ and absorption on the second term. This is the left side.
+
+  *Median implies modular.* Let $x \le z$. On the left, $z \wedge x = x$ and $x \wedge y \le x$, so the left side is $x \vee (y \wedge z)$. On the right, $z \vee x = z$ and $z \le y \vee z$, so the right side is $(x \vee y) \wedge z$. The identity is then (M).
+
+  *Median implies distributive.* The identity involves only meets and joins, so it holds in every sublattice. It fails in $M_3$: with $x, y, z$ the three middle elements, the left side is $0$ and the right side is $1$. So a lattice satisfying it has no sublattice isomorphic to $M_3$; it is modular, so by [[grp.order.pentagon-criterion]] it has none isomorphic to $N_5$; and by [[grp.order.m3-n5-criterion]] it is distributive.
+
+  The identity is symmetric in $x, y, z$ and self-dual, unlike (D); in a distributive lattice its common value is the *median* of $x, y, z$, which in a chain is the middle one of the three.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1076
+  last: 1101
+solves: x.grp.order.modular-lattice.13
+techniques: []
+references:
+- grp.order.m3-n5-criterion
+- grp.order.pentagon-criterion
+- x.grp.order.modular-lattice.05
+annotations:
+  technique_note:
+  - None from the registry. The first part expands with (D) and its dual; the third part rules out the
+    two forbidden lattices, a move of this lesson described under "Techniques in this lesson".
+  related_uses:
+  - '[[grp.order.m3-n5-criterion]]; [[x.grp.order.modular-lattice.05]], where another law is replaced
+    by an identity; [[grp.order.pentagon-criterion]].'

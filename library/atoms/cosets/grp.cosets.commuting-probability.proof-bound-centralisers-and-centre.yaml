@@ -1,0 +1,58 @@
+id: grp.cosets.commuting-probability.proof-bound-centralisers-and-centre
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the bound on commuting pairs.**
+
+  *Idea.* Count the pairs by their first coordinate: a central $x$ contributes $|G|$ pairs and any other $x$ at most $|G|/2$. At most a quarter of the elements are central.
+
+  *Two counts of $P$.* For fixed $x$, the pairs $(x, y)$ in $P$ are those with $y \in C_G(x)$, so $|P| = \sum_{x \in G} |C_G(x)|$. Group the terms by conjugacy class: if $x$ lies in the class $K$, then $|C_G(x)| = |G| / |K|$ by [[grp.cosets.class-size-is-index]], so the $|K|$ elements of $K$ contribute $|G|$ in all. The classes partition $G$ ([[grp.cosets.conjugate]]), so $|P| = k|G|$. (This is [[x.grp.cosets.centre-and-centralisers.17]].)
+
+  *The bound.* For $x \in Z(G)$, $C_G(x) = G$. For $x \notin Z(G)$, $C_G(x)$ is a subgroup other than $G$ (part 2 of [[grp.cosets.centraliser-sandwich]]), so its index is at least $2$ and $|C_G(x)| \le |G|/2$ by Lagrange's theorem. Hence, writing $z = |Z(G)|$ and $n = |G|$,
+
+  $$|P| \le z\,n + (n - z)\,\frac{n}{2} = \frac{n (n + z)}{2} .$$
+
+  By part 2 of [[grp.cosets.central-quotient-not-prime]], $[G : Z(G)] \ge 4$, that is $z \le n/4$. So $|P| \le \frac{n(n + n/4)}{2} = \frac58 n^2$.
+
+  *Equality.* If $|P| = \frac58 n^2$, both inequalities are equalities; in particular $z = n/4$, so $[G : Z(G)] = 4$. Conversely, suppose $[G : Z(G)] = 4$, so $z = n/4$. For $x \notin Z(G)$, part 3 of [[grp.cosets.centraliser-sandwich]] gives $Z(G) \subsetneq C_G(x) \subsetneq G$, and by [[grp.cosets.index-multiplicative]] $4 = [G : C_G(x)]\,[C_G(x) : Z(G)]$ with both factors at least $2$; so $[G : C_G(x)] = 2$ and $|C_G(x)| = n/2$. Then the first inequality is an equality as well, and $|P| = \frac{n(n + n/4)}{2} = \frac58 n^2$.
+
+  Dividing by $n$ turns $|P| = kn \le \frac58 n^2$ into $k \le \frac58 n$, with the same case of equality. $\blacksquare$
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 316
+  last: 335
+cited_uses:
+- atom: grp.cosets.central-quotient-not-prime
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.centraliser-sandwich
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.class-size-is-index
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.conjugate
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.cosets.commuting-probability
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.centraliser-sandwich
+- grp.cosets.class-size-is-index
+- grp.cosets.conjugate
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- x.grp.cosets.centre-and-centralisers.17
+annotations:
+  uses_note:
+  - '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
+    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - 'Direct: a count of one set in two ways, then two estimates.'

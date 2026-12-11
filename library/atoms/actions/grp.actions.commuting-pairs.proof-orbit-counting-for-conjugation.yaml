@@ -1,0 +1,39 @@
+id: grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the count of commuting pairs: orbit counting for conjugation.**
+
+  *Idea.* Under conjugation, the points fixed by $x$ are the elements commuting with $x$, and the orbits are the classes.
+
+  Let $G$ act on itself by conjugation, $x \cdot y = x y x^{-1}$ ([[grp.actions.conjugation-action]]). The orbits are the conjugacy classes ([[grp.actions.conjugacy-class]]), so there are $k$ of them. An element $x$ fixes $y$ when $x y x^{-1} = y$, that is when $xy = yx$; so $\mathrm{Fix}(x) = C_G(x)$ ([[grp.cosets.centraliser]]). The number of commuting pairs is therefore $\sum_{x} |C_G(x)| = \sum_x |\mathrm{Fix}(x)|$, and by [[grp.actions.orbit-counting]] this is $k |G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 323
+  last: 332
+cited_uses:
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]],
+    [[grp.actions.orbit-counting]].'
+- atom: grp.actions.conjugation-action
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]],
+    [[grp.actions.orbit-counting]].'
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]],
+    [[grp.actions.orbit-counting]].'
+- atom: grp.cosets.centraliser
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]],
+    [[grp.actions.orbit-counting]].'
+legacy_target: grp.actions.commuting-pairs
+references:
+- grp.actions.conjugacy-class
+- grp.actions.conjugation-action
+- grp.actions.orbit-counting
+- grp.cosets.centraliser
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]],
+    [[grp.actions.orbit-counting]].'
+  packaging:
+  - Direct.

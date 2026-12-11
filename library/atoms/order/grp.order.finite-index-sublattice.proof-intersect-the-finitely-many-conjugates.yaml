@@ -1,0 +1,51 @@
+id: grp.order.finite-index-sublattice.proof-intersect-the-finitely-many-conjugates
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups of finite index.**
+
+  *Idea.* The normaliser of $H$ contains $H$, so it has finite index and $H$ has finitely many conjugates; their intersection is normal and is a finite intersection of subgroups of finite index.
+
+  *Statement 1.* For $H \le K \le G$, $[G:H] = [G:K][K:H]$ as cardinals ([[grp.cosets.index-multiplicative]]). If $[G:H]$ is finite, so are both factors, and $[G:K]$ divides $[G:H]$.
+
+  *Statement 2.* $[G : H \cap K] \le [G:H][G:K]$ ([[grp.cosets.poincare]]; Exercise 18 asks for the step that makes it work).
+
+  *Statement 3* was derived in the statement from 1 and 2.
+
+  *Statement 4.* Let $[G:H] = n$ and $N = N_G(H) = \lbrace g : gHg^{-1} = H \rbrace$, the normaliser ([[grp.cosets.normaliser]]). If $g' = gm$ with $m \in N$, then $g'Hg'^{-1} = g(mHm^{-1})g^{-1} = gHg^{-1}$; so the conjugate $gHg^{-1}$ depends only on the left coset $gN$, and $H$ has at most $[G:N]$ conjugates. As $H \le N$, statement 1 gives $[G:N] \le n$. So $H$ has finitely many conjugates $H_1 = H, H_2, \dots, H_m$, with $m \le n$, and each has index $n$, because conjugation by $g$ is an automorphism of $G$ carrying the left cosets of $H$ bijectively to those of $gHg^{-1}$ ([[grp.cosets.conjugate-subgroup]]). By statement 2, applied $m - 1$ times, $\operatorname{core}_G(H) = H_1 \cap \cdots \cap H_m$ has index at most $n^m$, which is finite. It is normal, since conjugation by any $g$ permutes the $H_i$ and so maps their intersection onto itself, and it lies inside $H = H_1$. By statement 1, $n = [G:H]$ divides $[G : \operatorname{core}_G(H)]$.
+
+  This proof bounds the index of the core by $n^m$ and does not show that it divides $n!$; Proof B does.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 250
+  last: 268
+cited_uses:
+- atom: grp.cosets.conjugate-subgroup
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+- atom: grp.cosets.core
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+- atom: grp.cosets.normaliser
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+- atom: grp.cosets.poincare
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+legacy_target: grp.order.finite-index-sublattice
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.core
+- grp.cosets.index-multiplicative
+- grp.cosets.normaliser
+- grp.cosets.poincare
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]], [[grp.cosets.conjugate-subgroup]],
+    [[grp.cosets.core]].'
+  packaging:
+  - Direct.

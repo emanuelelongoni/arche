@@ -1,0 +1,42 @@
+id: x.grp.zoo.symmetric-group-s4.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $10$ homomorphisms, of which $6$ are surjective.
+
+  The kernel of a homomorphism $f : S_4 \to S_3$ is a normal subgroup of $S_4$, so by [[grp.zoo.s4-normal-series]] it is $1$, $V$, $A_4$ or $S_4$, and $S_4 / \ker f$ is isomorphic to the image, a subgroup of $S_3$.
+
+  *Kernel $1$.* Impossible: the image would have $24 > 6$ elements.
+
+  *Kernel $V$.* Then $f$ is onto (the image has $24/4 = 6$ elements). Such $f$ are the maps $\alpha \circ \varphi$, with $\varphi : S_4 \to S_3$ any one surjection with kernel $V$ (the action on splittings, [[grp.zoo.s4-quotient-by-v4]], with the splittings numbered) and $\alpha$ an automorphism of $S_3$: indeed $f$ and $\varphi$ both factor through $S_4 / V$ as isomorphisms onto $S_3$, and $\alpha$ is the composite of one with the inverse of the other. Different $\alpha$ give different $f$ because $\varphi$ is onto. $S_3$ has $6$ automorphisms ([[grp.zoo.s3]]), so there are $6$.
+
+  *Kernel $A_4$.* The image has order $2$, so it is one of the three subgroups of order $2$ of $S_3$, and $f$ is the sign followed by the isomorphism $\lbrace \pm 1 \rbrace \to \lbrace e, t \rbrace$ for a transposition $t$. That gives $3$.
+
+  *Kernel $S_4$.* The trivial homomorphism: $1$.
+
+  Total $6 + 3 + 1 = 10$, of which the $6$ with kernel $V$ are surjective.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 720
+  last: 745
+solves: x.grp.zoo.symmetric-group-s4.12
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]]; [[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.simple-group
+- grp.zoo.a5
+- grp.zoo.s3
+- grp.zoo.s4-normal-series
+- grp.zoo.s4-quotient-by-v4
+- tech.identify-a-quotient-by-a-surjection
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]]; [[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - '[[grp.homs.simple-group]]; homomorphisms out of $A_5$ ([[grp.zoo.a5]]), where the list is only $1$
+    and $A_5$; Exercise 15.'

@@ -1,0 +1,28 @@
+id: tech.recognise-a-product-from-inside.eg-coprime-exponents
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Splitting an abelian group by exponents.** *Serves* [[grp.abelian.primary-decomposition]], through [[grp.abelian.coprime-splitting]].
+
+  Let $A$ be an abelian group, written multiplicatively, and let $m, n$ be coprime positive integers with $a^{mn} = e$ for every $a \in A$. Write $1 = um + vn$ with integers $u, v$. Let $A[m] = \lbrace a : a^m = e \rbrace$ and $A[n] = \lbrace a : a^n = e \rbrace$. *Then $A = A[m] \times A[n]$.*
+
+  *Subgroups, normal.* In an abelian group $a \mapsto a^m$ is a homomorphism, and $A[m]$ is its kernel; likewise $A[n]$. Every subgroup of an abelian group is normal.
+
+  *Trivial intersection.* If $a^m = a^n = e$ then $a = a^{um + vn} = (a^m)^u (a^n)^v = e$.
+
+  *Product.* For any $a$, $a = a^{vn} \cdot a^{um}$, and $(a^{vn})^m = (a^{mn})^v = e$, $(a^{um})^n = (a^{mn})^u = e$. So $a^{vn} \in A[m]$ and $a^{um} \in A[n]$.
+
+  By [[grp.products.internal-direct-product]], $A = A[m] \times A[n]$, and the two components of $a$ are $a^{vn}$ and $a^{um}$. For example, in the additive group $\mathbb{Z}/12$ with $m = 4$, $n = 3$ and $1 = 1 \cdot 4 - 1 \cdot 3$: $A[4] = \lbrace 0, 3, 6, 9 \rbrace$, $A[3] = \lbrace 0, 4, 8 \rbrace$, and the residue $1$ splits as $-3 \equiv 9$ plus $4$.
+
+  What was hidden: the two subgroups are given by equations, not by generators, and their orders were not known in advance, so nothing could be counted. The product was shown element by element, by Bézout's identity ([[tech.bezout-on-exponents]]). Splitting off one prime power at a time gives the primary decomposition. Commutativity was used twice, for "subgroup" and for "normal": in $S_3$ the elements with $x^2 = e$ are the identity and the three transpositions, four elements, which do not form a subgroup ([[grp.abelian.false-primary-parts-nonabelian]]).
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 198
+  last: 212
+references:
+- grp.abelian.coprime-splitting
+- grp.abelian.false-primary-parts-nonabelian
+- grp.abelian.primary-decomposition
+- grp.products.internal-direct-product
+- tech.bezout-on-exponents

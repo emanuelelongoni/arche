@@ -1,0 +1,32 @@
+id: x.grp.order.sets-families-multisets.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Two left inverses, $a \mapsto 1, b \mapsto 2$ and $c \mapsto 1$ or $c \mapsto 2$; no right inverse. (b) No left inverse; three right inverses, $a \mapsto 1, 2$ or $3$ and $b \mapsto 4$. (c) $m^{n-m}$; the product of the sizes of the fibres.
+
+  (a) A left inverse $k$ must satisfy $k(a) = 1$ and $k(b) = 2$, and $k(c)$ is free in $\lbrace 1, 2 \rbrace$. A right inverse would make $f$ surjective, and $c$ is not a value.
+
+  (b) A left inverse would make $g$ injective, and $g(1) = g(2)$. A right inverse $h$ must send $a$ into the fibre $\lbrace 1, 2, 3 \rbrace$ and $b$ into the fibre $\lbrace 4 \rbrace$: $3 \cdot 1 = 3$ choices.
+
+  (c) For injective $f \colon X \to Y$, a left inverse is forced on the $m$ points of $f(X)$ and free on the other $n - m$ points, each sent to any of $m$ points: $m^{n - m}$. For surjective $f$, a right inverse sends each $y$ into its fibre, independently: $\prod_{y} |f^{-1}(\lbrace y \rbrace)|$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 615
+  last: 636
+solves: x.grp.order.sets-families-multisets.08
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.cosets.transversal
+- grp.order.transversal
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - A right inverse of the projection onto a quotient set picks one element in each class, that is a transversal
+    ([[grp.order.transversal]]); for the cosets of a subgroup these are the transversals of [[grp.cosets.transversal]].
+    Counting them as a product of class sizes gives $|H|^{[G:H]}$ transversals for a subgroup $H$ of finite
+    index in a finite group.

@@ -1,0 +1,44 @@
+id: grp.abelian.index-is-determinant.proof-triangular-box
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of parts 1 and 2: triangularise by rows and count a box of representatives.**
+
+  *Idea.* Row operations do not change $R(A)$, and they make $A$ upper triangular. For a triangular matrix with positive diagonal $t_1, \dots, t_n$, the vectors with $0 \le w_i < t_i$ contain exactly one element of each coset, and there are $t_1 \cdots t_n$ of them.
+
+  *Part 1.* Let $\det A \ne 0$. An elementary row operation replaces $A$ by $EA$ with $E$ unimodular; this does not change $R(A)$, since the rows of each matrix are integer combinations of the rows of the other, and it changes $\det A$ at most in sign. Column 1 of $A$ is not zero, since $\det A \ne 0$. While two entries of column 1 are non-zero, subtract from the row whose entry has the larger absolute value $1$ or $-1$ times the other row, with the sign that lowers that absolute value; the sum of the absolute values of the entries of column 1 strictly decreases, so after finitely many steps exactly one entry of column 1 is non-zero, and an exchange of rows brings it to row 1. Now do the same with column 2 and rows $2, \dots, n$: the entries of column 2 in rows $2, \dots, n$ are not all $0$, because otherwise the matrix would have determinant $0$ (expand along column 1: the determinant is the corner entry times the determinant of the lower right block, whose first column would be zero). Continuing column by column, and multiplying rows by $-1$ where needed, gives an upper triangular matrix $T$ with $R(T) = R(A)$ and positive diagonal entries $t_1, \dots, t_n$, and $t_1 \cdots t_n = \lvert \det T \rvert = \lvert \det A \rvert$.
+
+  Let $B$ be the set of $w \in \mathbb{Z}^n$ with $0 \le w_i < t_i$ for every $i$; it has $t_1 \cdots t_n$ elements.
+
+  *Every coset meets $B$.* Let $v \in \mathbb{Z}^n$. For $i = 1, 2, \dots, n$ in turn, divide the current $i$-th coordinate by $t_i$, say it is $q t_i + \rho$ with $0 \le \rho < t_i$, and subtract $q$ times row $i$ of $T$. Row $i$ of $T$ has zeros in coordinates $1, \dots, i - 1$ and $t_i$ in coordinate $i$, so this makes coordinate $i$ equal to $\rho$ and leaves coordinates $1, \dots, i - 1$ alone. At the end the vector lies in $B$ and differs from $v$ by an element of $R(T) = R(A)$.
+
+  *No coset meets $B$ twice.* Let $w, w' \in B$ with $w - w' = xT$ for some $x \in \mathbb{Z}^n$. Coordinate 1 of $xT$ is $x_1 t_1$, so $x_1 t_1 = w_1 - w'_1$, which has absolute value less than $t_1$; so $x_1 = 0$. Then coordinate 2 of $xT$ is $x_2 t_2$, and the same argument gives $x_2 = 0$; continuing, $x = 0$ and $w = w'$.
+
+  So $B$ contains exactly one element of each coset of $R(A)$, and $[\mathbb{Z}^n : R(A)] = \lvert B \rvert = \lvert \det A \rvert$.
+
+  *Part 2.* Let $\det A = 0$. The columns of $A$ are then linearly dependent over $\mathbb{Q}$; clearing denominators, there is a non-zero integer column vector $c$ with $Ac = 0$. The map $\lambda : \mathbb{Z}^n \to \mathbb{Z}$, $\lambda(v) = v_1 c_1 + \cdots + v_n c_n$, is a homomorphism that sends row $i$ of $A$ to the $i$-th entry of $Ac$, which is $0$. So $\lambda$ kills $R(A)$ and factors through a homomorphism from $\mathbb{Z}^n / R(A)$ onto $\lambda(\mathbb{Z}^n)$ ([[grp.homs.quotient-universal-property]]). This image is a subgroup of $\mathbb{Z}$ containing $\lambda(e_i) = c_i \ne 0$ for some $i$, so it is infinite, and so is $\mathbb{Z}^n / R(A)$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 416
+  last: 437
+cited_uses:
+- atom: grp.abelian.relation-matrix
+  citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]],
+    and facts of linear algebra: the determinant of a triangular matrix, expansion along a column, and
+    that a square matrix with determinant $0$ has dependent columns.'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]],
+    and facts of linear algebra: the determinant of a triangular matrix, expansion along a column, and
+    that a square matrix with determinant $0$ has dependent columns.'
+legacy_target: grp.abelian.index-is-determinant
+references:
+- grp.abelian.relation-matrix
+- grp.homs.quotient-universal-property
+annotations:
+  uses_note:
+  - '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]], and facts
+    of linear algebra: the determinant of a triangular matrix, expansion along a column, and that a square
+    matrix with determinant $0$ has dependent columns.'
+  packaging:
+  - 'Direct: an explicit set of coset representatives. Part 3 is not reached by this proof.'

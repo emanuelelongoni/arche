@@ -1,0 +1,22 @@
+id: grp.order.generated-from-below.proof-least-fixed-point-of-one-round.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A works by hand: it shows the union of the stages is closed
+  and lies in every closed set containing $A$, the pattern of the pair. Proof B puts the theorem inside
+  [[grp.order.knaster-tarski]]: the closure of $A$ is a least fixed point, and the stages are the climb
+  from the bottom. Both use the finiteness of premises at one point, Proof A to put the premises of a
+  rule in a single stage, Proof B to make $\Phi$ preserve increasing unions, and these are the same step.
+  Proof B shows what happens without it: for rules with infinitely many premises the climb $\Phi^n(\varnothing)$
+  can stop below the least fixed point, as in the example after Proof B of the fixed-point theorem, and
+  the stages have to be continued past $\omega$. The two proofs have one idea, closure under one round
+  of rules plus induction, in two packagings.'
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 334
+  last: 349
+source_proof_group:
+- grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed
+- grp.order.generated-from-below.proof-least-fixed-point-of-one-round
+references:
+- grp.order.knaster-tarski

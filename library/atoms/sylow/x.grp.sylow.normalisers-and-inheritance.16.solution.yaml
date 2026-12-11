@@ -1,0 +1,34 @@
+id: x.grp.sylow.normalisers-and-inheritance.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $P \le N_G(P) \le N$, and $P$ has the full $p$-power order of $|G|$, so of $|N|$; hence $P \in \operatorname{Syl}_p(N)$. The Frattini argument ([[grp.sylow.frattini-argument]]) gives $G = N \, N_G(P)$. Since $N_G(P) \le N$, $N \, N_G(P) = N$. So $G = N$.
+
+  (b) Since $p \nmid [G : N]$, $P \le N$ by [[grp.sylow.sylow-of-quotient]] (d). Then $P$ has order $p^n$, which is the full power of $p$ in $|N|$ because $|N|$ divides $p^n m$ and $p^n$ divides $|N|$; so $P \in \operatorname{Syl}_p(N)$, and the Frattini argument gives $G = N \, N_G(P)$.
+
+  Part (a) says that the normaliser of a Sylow subgroup is never trapped in a proper normal subgroup; together with [[grp.sylow.normaliser-self-normalising]] it says that a proper subgroup containing $N_G(P)$ is neither normal nor contained in a proper normal subgroup.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 897
+  last: 918
+solves: x.grp.sylow.normalisers-and-inheritance.16
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]].'
+references:
+- grp.nilpotent.frattini-nilpotent
+- grp.sylow.frattini-argument
+- grp.sylow.normaliser-self-normalising
+- grp.sylow.sylow-of-quotient
+- tech.frattini-argument
+- x.grp.sylow.normalisers-and-inheritance.20
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]].'
+  related_uses:
+  - 'The same step, with the Frattini subgroup (a subgroup of non-generators) in place of a proper normal
+    subgroup, shows that $G = N_G(P)$ for a Sylow subgroup $P$ of the Frattini subgroup in [[grp.nilpotent.frattini-nilpotent]];
+    part (b) starts from the same fact as part (c) of [[x.grp.sylow.normalisers-and-inheritance.20]]:
+    a normal subgroup of index prime to $p$ contains every Sylow $p$-subgroup ([[grp.sylow.sylow-of-quotient]]
+    (d)).'

@@ -1,0 +1,35 @@
+id: grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of parts 1 and 2 for a finite group: count the orbit of $H$.**
+
+  *Idea.* The orbit of $x$ under $H$ has $|HG_x| / |G_x|$ points; it is all of $X$ exactly when $HG_x$ is all of $G$.
+
+  Let $G$ be finite and $x \in X$. The stabiliser of $x$ in $H$ is $H \cap G_x$, so by the orbit–stabiliser theorem applied to $H$ ([[grp.actions.orbit-stabiliser-finite-count]]) and Lagrange's theorem, $|H \cdot x| = |H| / |H \cap G_x|$. By the product formula ([[grp.cosets.product-formula]]), $|HG_x| = |H|\,|G_x| / |H \cap G_x|$. So
+
+  $$|H \cdot x| = \frac{|HG_x|}{|G_x|} \le \frac{|G|}{|G_x|} = |G \cdot x| ,$$
+
+  with equality exactly when $|HG_x| = |G|$, that is $HG_x = G$. If $H$ is transitive, then $G$ is (its orbits contain those of $H$), $H \cdot x = X = G \cdot x$, and so $G = HG_x$, for every $x$. If $G$ is transitive and $G = HG_x$ for one $x$, then $|H \cdot x| = |G \cdot x| = |X|$, so $H \cdot x = X$ and $H$ is transitive. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 448
+  last: 463
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.transitive-subgroup-factorisation
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: compare two counts.'

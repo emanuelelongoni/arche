@@ -1,0 +1,62 @@
+id: x.grp.free.ping-pong.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *$\Gamma'$ is a subgroup.* Reducing the entries modulo $2$ is a homomorphism $SL_2(\mathbb{Z}) \to SL_2(\mathbb{Z}/2)$, because the entries of a product are sums of products of entries. Let $\Gamma(2)$ be its kernel: the matrices with $q, r$ even and $p, s$ odd; when $q, r$ are even, $ps = 1 + qr$ is odd, so $p, s$ are odd automatically. On $\Gamma(2)$ define $\chi(M) = p \bmod 4$, an element of the group $\lbrace 1, 3 \rbrace$ of units modulo $4$. For $M, M' \in \Gamma(2)$ the upper left entry of $MM'$ is $pp' + qr' \equiv pp' \pmod 4$, since $q$ and $r'$ are even. So $\chi$ is a homomorphism. Its kernel consists of the matrices of $\Gamma(2)$ with $p \equiv 1 \pmod 4$; for these $ps = 1 + qr \equiv 1 \pmod 4$ gives $s \equiv 1$ too. So $\ker \chi = \Gamma'$, a subgroup, and $\chi(-I) = 3$ shows that $\chi$ is onto: $[\Gamma(2) : \Gamma'] = 2$ by [[grp.homs.first-isomorphism]].
+
+  *$\Gamma \subseteq \Gamma'$.* $a, b \in \Gamma'$ and $\Gamma'$ is a subgroup.
+
+  *$\Gamma' \subseteq \Gamma$.* Let $M = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in \Gamma'$. We use induction on $|p| + |r|$. Note that $p$ is odd and $r$ is even, so $|p| \ne |r|$.
+
+  If $r = 0$: $ps = 1$, so $p = s = \pm 1$, and $p \equiv 1 \pmod 4$ gives $p = s = 1$. Then $M = \begin{pmatrix} 1 & q \\ 0 & 1 \end{pmatrix}$ with $q$ even, which is $a^{q/2}$.
+
+  If $r \ne 0$ and $|p| > |r|$: the numbers $p + 2kr$, $k \in \mathbb{Z}$, are the integers congruent to $p$ modulo $2|r|$, and exactly one of them lies in the interval $(-|r|, |r|]$, which has $2|r|$ integers. It is odd and $|r|$ is even, so it is not $|r|$; hence $|p + 2kr| < |r|$ for this $k$. The matrix $a^k M$ has first column $(p + 2kr,\ r)$ and lies in $\Gamma'$, and $|p + 2kr| + |r| < |r| + |r| < |p| + |r|$. By induction $a^k M \in \Gamma$, so $M \in \Gamma$.
+
+  If $r \ne 0$ and $|p| < |r|$: in the same way exactly one of the numbers $r + 2kp$ lies in $(-|p|, |p|]$; it is even and $|p|$ is odd, so $|r + 2kp| < |p|$. The matrix $b^k M$ has first column $(p,\ r + 2kp)$, lies in $\Gamma'$, and has smaller $|p| + |r|$. By induction $b^k M \in \Gamma$, so $M \in \Gamma$.
+
+  *The index.* $SL_2(\mathbb{Z}/2)$ has $6$ elements (it is the group of all invertible $2 \times 2$ matrices over the field with two elements: the first column is one of $3$ non-zero vectors and the second one of the $2$ vectors not a multiple of it). The reductions of $T$ and $L$ are two different elements of order $2$ that do not commute. The subgroup they generate has order dividing $6$ ([[grp.cosets.lagrange]]) and greater than $3$, since it contains the identity, the two generators and their two different products; so it is everything. Hence reduction modulo $2$ is onto, and $[SL_2(\mathbb{Z}) : \Gamma(2)] = 6$ by [[grp.homs.first-isomorphism]]. Therefore
+
+  $$[SL_2(\mathbb{Z}) : \Gamma] = [SL_2(\mathbb{Z}) : \Gamma(2)]\,[\Gamma(2) : \Gamma'] = 6 \cdot 2 = 12$$
+
+  ([[grp.cosets.index-multiplicative]]).
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 1091
+  last: 1124
+solves: x.grp.free.ping-pong.15
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.reduce-to-the-identity-by-generators]] for $\Gamma'' \subseteq \Gamma$ (a Euclidean
+    algorithm that may only use even quotients); [[tech.show-normal-as-a-kernel]] in its plain form "show
+    it is a subgroup by writing it as a kernel"; [[tech.identify-a-quotient-by-a-surjection]] for the
+    two indices.'
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.reduce-to-the-identity-by-generators]] for $\Gamma'' \subseteq \Gamma$ (a Euclidean
+    algorithm that may only use even quotients); [[tech.show-normal-as-a-kernel]] in its plain form "show
+    it is a subgroup by writing it as a kernel"; [[tech.identify-a-quotient-by-a-surjection]] for the
+    two indices.'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.reduce-to-the-identity-by-generators]] for $\Gamma'' \subseteq \Gamma$ (a Euclidean
+    algorithm that may only use even quotients); [[tech.show-normal-as-a-kernel]] in its plain form "show
+    it is a subgroup by writing it as a kernel"; [[tech.identify-a-quotient-by-a-surjection]] for the
+    two indices.'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.free.psl2z-is-free-product
+- grp.homs.first-isomorphism
+- grp.linear.false-psl2-z-simple
+- grp.linear.sl2-over-the-integers
+- tech.identify-a-quotient-by-a-surjection
+- tech.reduce-to-the-identity-by-generators
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.reduce-to-the-identity-by-generators]] for $\Gamma'' \subseteq \Gamma$ (a Euclidean algorithm
+    that may only use even quotients); [[tech.show-normal-as-a-kernel]] in its plain form "show it is
+    a subgroup by writing it as a kernel"; [[tech.identify-a-quotient-by-a-surjection]] for the two indices.'
+  related_uses:
+  - The generation step of [[grp.free.psl2z-is-free-product]] is the same descent with all quotients allowed;
+    [[grp.linear.sl2-over-the-integers]] has both the descent and reduction modulo $m$; the subgroup $\Gamma(2)$
+    is the witness of [[grp.linear.false-psl2-z-simple]].

@@ -1,0 +1,29 @@
+id: x.grp.nilpotent.p-groups-nilpotent.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $H/Z(H)$ has order $p$, so it is cyclic; a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]); so $H$ is abelian.
+
+  The step turns "the top factor has order $p$" into "$H$ is abelian", which the next sentence rewrites as $Z(H) = H$. It is the heart of [[grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic]].
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 689
+  last: 706
+solves: x.grp.nilpotent.p-groups-nilpotent.08
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic
+- grp.nilpotent.pair-d8-and-c2-x-d4
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.order-p-squared
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.centre-index-at-least-p-squared]]; [[grp.pgroups.order-p-squared]]; the claim in [[grp.nilpotent.pair-d8-and-c2-x-d4]]
+    that the last step up is never of order $2$.'

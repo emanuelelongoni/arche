@@ -1,0 +1,29 @@
+id: x.grp.cosets.quotient-by-centre.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Suppose not: every element outside $Z(G)$ satisfies $x^2 = e$. Since $G$ is not abelian, $Z(G) \ne G$, and part 3 of [[grp.cosets.periodic-outside-centre]] with $n = 2$ gives $x^2 = e$ for every $x \in G$. Then every element is its own inverse, so for all $x, y$,
+
+  $$xy = (xy)^{-1} = y^{-1} x^{-1} = yx ,$$
+
+  and $G$ is abelian. This contradicts the hypothesis.
+
+  In $S_3$ the 3-cycles, in $D_4$ the quarter turns $r^{\pm 1}$ and in $Q_8$ the elements $\pm i, \pm j, \pm k$ are such elements. Centrality cannot be replaced by an arbitrary subgroup: in the infinite dihedral group every element outside the subgroup of translations has order $2$ ([[grp.cosets.false-periodic-outside-a-proper-subgroup]]).
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 704
+  last: 723
+solves: x.grp.cosets.quotient-by-centre.14
+techniques: []
+references:
+- grp.cosets.false-periodic-outside-a-proper-subgroup
+- grp.cosets.periodic-outside-centre
+- grp.zoo.elementary-abelian
+annotations:
+  technique_note:
+  - None from the registry. The solution combines [[grp.cosets.periodic-outside-centre]] with the fact
+    that a group of exponent $2$ is abelian.
+  related_uses:
+  - The groups of exponent $2$ are the elementary abelian $2$-groups ([[grp.zoo.elementary-abelian]]);
+    Exercise 20 uses the same proposition with "finite order" in place of "order $2$".

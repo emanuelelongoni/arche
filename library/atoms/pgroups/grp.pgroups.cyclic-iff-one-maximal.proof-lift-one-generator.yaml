@@ -1,0 +1,39 @@
+id: grp.pgroups.cyclic-iff-one-maximal.proof-lift-one-generator
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A: lift one generator of the quotient.**
+
+  *Idea.* If $G/\Phi(G)$ is cyclic, one element spans it, and by the basis theorem that one element generates $G$. The other conditions all say that $G/\Phi(G)$ has dimension at most $1$.
+
+  *(a) implies (e).* If $G = \langle g \rangle$ then $G/G' = \langle g G' \rangle$.
+
+  *(e) implies (b).* By [[grp.pgroups.frattini-of-p-group]], $G' \le \Phi(G)$, so $gG' \mapsto g\Phi(G)$ is a well-defined surjective homomorphism $G/G' \to G/\Phi(G)$ (well defined because $gG' = hG'$ gives $h^{-1} g \in G' \le \Phi(G)$). The image of a cyclic group is cyclic.
+
+  *(b) implies (c).* $G/\Phi(G)$ is elementary abelian, so a cyclic generator of it has order $1$ or $p$; so $|G/\Phi(G)|$ is $1$ or $p$, and $d(G) \le 1$.
+
+  *(c) is equivalent to (d).* By [[grp.pgroups.maximal-subgroup-count]], $G$ has $(p^{d} - 1)/(p - 1)$ maximal subgroups, $d = d(G)$: this is $0$ for $d = 0$, $1$ for $d = 1$, and at least $p + 1 \ge 3$ for $d \ge 2$.
+
+  *(c) implies (a).* If $d(G) = 0$, the empty set spans $V = \lbrace 0 \rbrace$, so by part 1 of [[grp.pgroups.burnside-basis]] it generates $G$, and $G = \lbrace e \rbrace$, which is cyclic. If $d(G) = 1$, pick $x \notin \Phi(G)$; then $\pi(x)$ is a non-zero vector of a space of dimension $1$, so it spans $V$, and $\langle x \rangle = G$ by the same part 1. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 318
+  last: 335
+cited_uses:
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
+- atom: grp.pgroups.maximal-subgroup-count
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
+legacy_target: grp.pgroups.cyclic-iff-one-maximal
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroup-count
+annotations:
+  uses_note:
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
+  packaging:
+  - A cycle of implications, (a) to (e) to (b) to (c) to (a), with (c) and (d) equivalent.

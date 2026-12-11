@@ -1,0 +1,20 @@
+id: grp.series.normal-endomorphism-properties
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (what normal endomorphisms preserve).** Let $G$ be a group.
+
+  1. If $f$ and $h$ are normal endomorphisms of $G$, then so is $f \circ h$. So every power $f^k$ of a normal endomorphism is normal. If $f$ is normal and bijective, then $f^{-1}$ is normal.
+  2. Let $f$ be a normal endomorphism and $N \trianglelefteq G$. Then $f(N) \trianglelefteq G$. In particular $\operatorname{im} f^k \trianglelefteq G$ for every $k \ge 0$.
+  3. An endomorphism $f$ of $G$ is normal if and only if, for every $g \in G$, the element $g^{-1} f(g)$ commutes with every element of $\operatorname{im} f$, that is, $g^{-1} f(g) \in C_G(\operatorname{im} f)$. In particular, if $f$ is normal and surjective, then $g^{-1} f(g) \in Z(G)$ for every $g \in G$.
+
+  Part 2 is what the rest of the lesson needs. The kernels $\ker f^k$ are normal subgroups for every endomorphism ([[grp.homs.kernel-normal]]); normality of $f$ guarantees normality of the images. For an endomorphism that is not normal the image of a normal subgroup, even of $G$ itself, need not be normal ([[grp.homs.false-image-of-normal-is-normal]]; [[grp.series.eg-retraction-of-s3]]).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 157
+  last: 165
+references:
+- grp.homs.false-image-of-normal-is-normal
+- grp.homs.kernel-normal
+- grp.series.eg-retraction-of-s3

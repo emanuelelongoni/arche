@@ -1,0 +1,36 @@
+id: x.grp.cosets.normal-subgroups.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $G$ be the group of all permutations of $\mathbb{Z}$, let $H$ be the set of permutations that fix every negative integer, a subgroup since the identity fixes them and products and inverses of such permutations fix them, and let $g$ be the shift $n \mapsto n + 1$. For $h \in H$ and $n \in \mathbb{Z}$, $g h g^{-1}(n) = h(n - 1) + 1$. If $n \le 0$ then $n - 1 < 0$, so $h(n-1) = n - 1$ and $g h g^{-1}(n) = n$. So every element of $g H g^{-1}$ fixes every integer $n \le 0$, and $g H g^{-1} \subseteq H$. The inclusion is strict: the transposition $(0\ \ 1)$ is in $H$ but moves $0$, so it is not in $g H g^{-1}$.
+
+  (b) If $H$ is finite, $g H g^{-1}$ is a subset of $H$ with $|H|$ elements ([[grp.cosets.conjugate-subgroup]]), hence equal to $H$. Suppose $g$ has finite order $k$. Conjugation by $g$ preserves inclusions, so from $g H g^{-1} \subseteq H$ we get, by conjugating $j$ times, $g^{j+1} H g^{-(j+1)} \subseteq g^j H g^{-j}$ for each $j \ge 0$. The chain
+
+  $$H \supsetneq g H g^{-1} \supseteq g^2 H g^{-2} \supseteq \cdots \supseteq g^k H g^{-k} = H$$
+
+  ends at $H$ because $g^k = e$, and so gives $H \subsetneq H$, which is absurd. $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 708
+  last: 729
+solves: x.grp.cosets.normal-subgroups.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.test-against-infinite-groups]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.eg-affine-group-of-q
+- grp.cosets.false-one-sided-normaliser
+- grp.cosets.normal-subgroup.proof-cycle-of-implications
+- tech.compare-sizes-to-force-equality
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - 'The witness in the affine group of $\mathbb{Q}$ is [[grp.cosets.eg-affine-group-of-q]], and the same
+    phenomenon gives [[grp.cosets.false-one-sided-normaliser]]: the set of $g$ with $g H g^{-1} \subseteq
+    H$ need not be a subgroup. The size count in (b) is the remark after [[grp.cosets.normal-subgroup.proof-cycle-of-implications]].'

@@ -1,0 +1,36 @@
+id: x.tech.define-on-generators-and-check-relations.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The statement asks for a homomorphism out of $Q_8$ with given images of the generators, and a presentation is supplied. So the skeleton is fixed: evaluate each relator at the images, conclude that the homomorphism exists, and only then argue that it is bijective and find its order. A line that produces the homomorphism from anything other than the relators cannot be part of the proof.
+
+  **Answer.** C, G, E, F, A, I, D. Lines B and H do not belong.
+
+  *Why this order.* C names $c$ and proves $aba = b$, which G and E both use. G treats the first two relations and E the third, in the order of the presentation. F draws the conclusion from the three checks, by [[grp.free.von-dyck]]. A shows that $\varphi$ is an automorphism, which I takes as known; I computes $\varphi^3$ on the generators, using $ba = a^{-1} b$ from C and $b^2 = a^2$; and D concludes, by the uniqueness of a homomorphism with given values on generators.
+
+  *Why B does not belong.* That the images have the same orders as the generators does not give a homomorphism. For instance $b$ and $b^{-1}$ both have order $4$, but no homomorphism $Q_8 \to Q_8$ sends $a \mapsto b$ and $b \mapsto b^{-1}$: the relation $b a b^{-1} = a^{-1}$ would become $b^{-1} b\, b = b^{-1}$, that is, $b^2 = e$, which is false.
+
+  *Why H does not belong.* A homomorphism can send two generators to different elements and still have a kernel; the first false statement of this lesson's second kind, [[tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective]], has such a kernel whenever its two generators are sent to different places in a larger target as well. Injectivity comes from line A.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 487
+  last: 524
+solves: x.tech.define-on-generators-and-check-relations.11
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.free.tietze-moves-preserve-the-group
+- grp.free.von-dyck
+- grp.zoo.q8
+- tech.define-on-generators-and-check-relations
+- tech.define-on-generators-and-check-relations.eg-automorphisms-of-q8
+- tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - '[[tech.define-on-generators-and-check-relations.eg-automorphisms-of-q8]] produces all $24$ automorphisms
+    in the same way; [[grp.zoo.q8]]; [[grp.free.tietze-moves-preserve-the-group]] uses the uniqueness
+    argument of line D.'

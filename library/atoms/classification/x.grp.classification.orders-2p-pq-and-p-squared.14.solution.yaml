@@ -1,0 +1,35 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $G$ has $1 + \frac{q-1}{p} + (p - 1)$ classes: $\lbrace e \rbrace$; $\frac{q-1}{p}$ classes of size $p$, made of the elements of order $q$; and $p - 1$ classes of size $q$, made of the elements of order $p$. $C_7 \rtimes C_3$ has $5$ classes, of sizes $1, 3, 3, 7, 7$. $D_q$ has $\frac{q + 3}{2}$.
+
+  Take $G = A_U$, the maps $x \mapsto ux + c$ with $u$ in the subgroup $U$ of order $p$ of the units modulo $q$ ([[grp.classification.eg-affine-model]]). Write $(u, c)$ for the map $x \mapsto ux + c$.
+
+  *Translations.* By the computation in [[grp.classification.eg-affine-model]], conjugating $(1, c)$ by $(v, d)$ gives $(1, vc)$. For $c \ne 0$ the class of $(1, c)$ is therefore $\lbrace (1, vc) : v \in U \rbrace$, which has $p$ elements, because $vc = v'c$ forces $v = v'$ when $c$ is invertible. The $q - 1$ translations other than the identity fall into $\frac{q-1}{p}$ classes of size $p$, one for each coset of $U$ in the units.
+
+  *The other elements.* Let $g = (u, c)$ with $u \ne 1$. Conjugating by a translation $(1, d)$ gives the map $x \mapsto u(x - d) + c + d$, which is $(u,\ c + d(1 - u))$. As $1 - u$ is invertible, $c + d(1 - u)$ runs over all of $\mathbb{Z}/q$ as $d$ does, so the class of $g$ contains all $q$ maps $(u, c')$. Conjugating by $(v, 0)$ gives $x \mapsto v(u v^{-1} x + c) = (u, vc)$, so the first entry $u$ never changes under conjugation: conjugation by $(v, d)$ is conjugation by $(v, 0)$ followed by conjugation by $(1, d)$, since $(v, d) = (1, d)(v, 0)$. Hence the class of $g$ is exactly $\lbrace (u, c') : c' \in \mathbb{Z}/q \rbrace$, of size $q$, and there is one such class for each of the $p - 1$ values $u \ne 1$ in $U$.
+
+  *Count.* $1 + \frac{q-1}{p} \cdot p + (p - 1) q = pq$, as the class equation requires ([[grp.actions.class-equation]]). For $q = 7$, $p = 3$: $1 + 2 + 2 = 5$ classes. For $p = 2$, $G = D_q$ and there are $1 + \frac{q-1}{2} + 1 = \frac{q+3}{2}$ classes: the identity, the pairs of rotations $\lbrace r^k, r^{-k} \rbrace$, and all $q$ reflections together.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 729
+  last: 750
+solves: x.grp.classification.orders-2p-pq-and-p-squared.14
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.actions.class-equation
+- grp.classification.eg-affine-model
+- grp.zoo.f20
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - 'Class sizes are indices of centralisers ([[grp.actions.class-equation]]): here a translation other
+    than the identity has centraliser the $q$ translations, and $(u, c)$ with $u \ne 1$ has centraliser
+    of order $p$. The same computation in the affine model with all four units modulo $5$ gives the classes
+    of [[grp.zoo.f20]].'

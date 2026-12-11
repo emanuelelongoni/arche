@@ -1,0 +1,33 @@
+id: grp.solvable.abelian-normal-subgroup-inside-normal.proof-intersect-with-the-derived-series-of-g
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B: cut $N$ by the derived series of $G$.**
+
+  *Idea.* Intersect $N$ with the terms of the derived series of $G$ and take the last non-trivial intersection: its commutators lie in $N$ and in the next term of the series, whose intersection with $N$ is trivial.
+
+  Let $m = \operatorname{dl}(G)$, so $G^{(m)} = 1$. Each $G^{(i)}$ is characteristic in $G$ ([[grp.solvable.derived-series-functorial]]), so normal. Put $N_i = N \cap G^{(i)}$ for $0 \le i \le m$. Each $N_i$ is normal in $G$, as an intersection of two normal subgroups. $N_0 = N \ne 1$ and $N_m = N \cap 1 = 1$, so there is a largest $i$ with $N_i \ne 1$, and $i < m$. Put $A = N_i$. For $a, b \in A$, the commutator $[a,b]$ lies in $N$, because $a, b \in N$ and $N$ is a subgroup, and lies in $(G^{(i)})' = G^{(i+1)}$, because $a, b \in G^{(i)}$. So $[a,b] \in N_{i+1} = 1$, by the choice of $i$. Hence $A$ is abelian, non-trivial and normal in $G$. $\blacksquare$
+
+
+
+  *Comparing the proofs.* The two ideas differ: A looks only at $N$, B at how $N$ sits in a series of $G$. Proof A gives a subgroup that is characteristic in $N$, which Exercise 20 needs, and it works whenever $N$ is solvable, even if $G$ is not. Proof B gives a subgroup of the form $N \cap G^{(i)}$, and it works for any series $G = G_0 \ge G_1 \ge \dots \ge G_m = 1$ of normal subgroups of $G$ with abelian factors in place of the derived series, since only $G_i' \le G_{i+1}$ was used. The two subgroups can differ: in $G = S_3 \times C_3$ with $N = A_3 \times C_3$, which is abelian, Proof A returns $N$ itself, while $G' = A_3 \times 1$ and $G'' = 1$, so Proof B returns $A_3 \times 1$. For finite $G$ a third route is to take a minimal normal subgroup of $G$ inside $N$, which is elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]); it needs finiteness, and its subgroup need not be characteristic in $N$ (Exercise 20).
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 135
+  last: 147
+cited_uses:
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.solvable-group]].'
+legacy_target: grp.solvable.abelian-normal-subgroup-inside-normal
+references:
+- grp.solvable.derived-series-functorial
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.solvable-group
+annotations:
+  uses_note:
+  - '[[grp.solvable.derived-series-functorial]], [[grp.solvable.solvable-group]].'
+  packaging:
+  - 'Direct, with an extremal choice: the largest index at which the intersection is non-trivial.'

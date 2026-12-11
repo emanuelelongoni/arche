@@ -1,0 +1,20 @@
+id: grp.sylow.eg-subsets-of-s4
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (Wielandt's count in $S_4$ for $p = 3$).** $|S_4| = 24 = 3 \cdot 8$, so $p^n = 3$ and $m = 8$. The group has $\binom{24}{3} = 2024$ subsets of size $3$, and $2024 = 3 \cdot 674 + 2$ leaves remainder $2$ on division by $3$, as does $m = 8$, in line with [[grp.sylow.binomial-congruence]].
+
+  By part 2 of [[grp.sylow.stabiliser-of-a-subset]] the stabiliser of a subset of size $3$ has order $1$ or $3$. By part 3, it has order $3$ exactly when the subset is a right coset of a subgroup of order $3$. The group $S_4$ has four subgroups of order $3$, $\langle (1\,2\,3) \rangle$, $\langle (1\,2\,4) \rangle$, $\langle (1\,3\,4) \rangle$ and $\langle (2\,3\,4) \rangle$, one for each pair of mutually inverse $3$-cycles, and each has $8$ right cosets. These $32$ subsets are also the $32$ left cosets of the four subgroups, since $Hg = g(g^{-1}Hg)$ and $gH = (gHg^{-1})g$. They fall into four orbits of size $8$: by part 3 again, each orbit is the set of left cosets of one subgroup $K$ of order $3$, and $K$ is the only member of its orbit that contains $e$. The $8$ right cosets of one subgroup $H$ do not make up one orbit: the right coset $Hs$ lies in the orbit of left cosets of $s^{-1}Hs$, and in $S_4$ each of the four orbits contains exactly two right cosets of $H$. The other $2024 - 32 = 1992$ subsets have trivial stabiliser and fall into $1992 / 24 = 83$ orbits of size $24$. So
+
+  $$2024 = 4 \cdot 8 + 83 \cdot 24 .$$
+
+  Exactly four orbits have size prime to $3$, and four is the number of subgroups of order $3$. That the two numbers agree in every finite group is Exercise 18; the false statement [[grp.sylow.false-one-orbit-of-size-prime-to-p]] says what goes wrong if one expects a single such orbit.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 359
+  last: 367
+references:
+- grp.sylow.binomial-congruence
+- grp.sylow.false-one-orbit-of-size-prime-to-p
+- grp.sylow.stabiliser-of-a-subset

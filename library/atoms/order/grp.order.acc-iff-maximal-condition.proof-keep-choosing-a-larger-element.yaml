@@ -1,0 +1,43 @@
+id: grp.order.acc-iff-maximal-condition.proof-keep-choosing-a-larger-element
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on chain conditions and extremal elements.**
+
+  *Idea.* A non-empty subset with no maximal element lets one step up for ever, which is an infinite strictly ascending sequence; and the terms of such a sequence form a subset with no maximal element.
+
+  *Maximal condition gives ACC.* Suppose $x_1 < x_2 < \cdots$ is an infinite strictly ascending sequence, and let $S = \lbrace x_1, x_2, \dots \rbrace$. It is non-empty. Each element of $S$ is some $x_i$, and $x_{i+1} \in S$ is strictly above it, so $S$ has no maximal element. So the maximal condition fails.
+
+  *ACC gives maximal condition.* Suppose $S \subseteq P$ is non-empty with no maximal element. Choose $x_1 \in S$. If $x_1, \dots, x_i \in S$ have been chosen, $x_i$ is not maximal in $S$, so by the definition of maximal there is $y \in S$ with $x_i < y$; choose one and call it $x_{i+1}$. This gives $x_1 < x_2 < \cdots$, an infinite strictly ascending sequence, so the ACC fails. The choices are infinitely many and each depends on the previous one; the axiom of dependent choice says exactly that such a sequence of choices can be made.
+
+  *The dual statement.* The descending chain condition and the minimal condition for $P$ are the ascending chain condition and the maximal condition for the dual of $P$, so the first part applied to the dual gives the second. $\blacksquare$
+
+
+  The step "while the current element is not maximal, move up" is the climb of Proof A of [[grp.order.finite-poset-has-maximal]]. There finiteness stops it; here the ACC does. No proof by a different idea is offered.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 211
+  last: 226
+cited_uses:
+- atom: grp.order.chain-conditions
+  citation: '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
+legacy_target: grp.order.acc-iff-maximal-condition
+references:
+- grp.order.chain-conditions
+- grp.order.extremal-elements
+- grp.order.finite-poset-has-maximal
+- grp.order.poset
+- tech.dualise-the-statement
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  uses_note:
+  - '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
+  packaging:
+  - 'Both directions by contraposition; the second by a construction that never stops. That construction
+    is [[tech.iterate-until-the-chain-stabilises]] run in contrapositive form: keep choosing a strictly
+    larger element, and the ACC, which would stop the sequence, is what fails. The dual by [[tech.dualise-the-statement]].'

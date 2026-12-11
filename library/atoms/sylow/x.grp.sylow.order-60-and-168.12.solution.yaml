@@ -1,0 +1,58 @@
+id: x.grp.sylow.order-60-and-168.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $K$ is normal and is the intersection of the normalisers $N_G(P)$, $P \in \mathrm{Syl}_5(G)$, each of order $120/6 = 20$ ([[grp.sylow.sylow-count-factorial]]). So $|K|$ divides $20$. In $N_G(P)$ the subgroup $P$ is a normal Sylow $5$-subgroup, so it is the only subgroup of order $5$ of $N_G(P)$ ([[grp.sylow.normal-iff-unique]]). If $5$ divided $|K|$, then $K$ would contain a subgroup $Q$ of order $5$ (Cauchy), a Sylow $5$-subgroup of $G$; being normal, $K$ would contain all six Sylow $5$-subgroups ([[grp.sylow.conjugacy]]), but $K \le N_G(P)$ contains only one. So $|K|$ divides $4$.
+
+  Suppose $|K| = 4$; then $|G/K| = 30$. The Sylow $5$-subgroups of $G/K$ are the subgroups $PK/K$ with $P \in \mathrm{Syl}_5(G)$ ([[grp.sylow.sylow-of-quotient]]). If $PK/K = QK/K$ for $P, Q \in \mathrm{Syl}_5(G)$, then $PK = QK$ ([[grp.homs.correspondence]]); this is a subgroup, since $K$ is normal, of order $|P||K|/|P \cap K| = 20$ ([[grp.cosets.product-formula]]), and it contains $P$ and $Q$. In a group of order $20$, $n_5$ divides $4$ and is $1$ modulo $5$, so it is $1$; hence $P = Q$. So $G/K$ has six Sylow $5$-subgroups, but a group of order $30$ has one ([[grp.sylow.order-30]]). So $|K| \ne 4$, and $|K| \in \lbrace 1, 2 \rbrace$.
+
+  (b) If $K = \lbrace e \rbrace$, numbering the Sylow $5$-subgroups gives an injective homomorphism $\varphi : G \to S_6$; let $J = \varphi(G)$, of order $120$ and index $6$. Let $S_6$ act on the six left cosets of $J$, numbered so that $J$ is number $6$. The kernel is a normal subgroup of $S_6$ contained in $J$ ([[grp.actions.coset-action]]); the normal subgroups of $S_6$ are $\lbrace e \rbrace$, $A_6$ and $S_6$ ([[grp.permutations.normal-subgroups-of-sn]]), and $|J| = 120 < 360$, so the kernel is $\lbrace e \rbrace$. So the action is an injective homomorphism $\psi : S_6 \to S_6$, hence a bijection. As in Step 3 of [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]], $\psi(J)$ is the set of permutations in $\psi(S_6) = S_6$ fixing $6$, which is the symmetric group on $1, \dots, 5$. So $G \cong J \cong S_5$.
+
+  (c) $S_5$ has $n_5 = 6$ and $K = \lbrace e \rbrace$, since $K$ is a normal subgroup of $S_5$ of order at most $2$ and the normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]). $SL_2(\mathbb{F}_5)$ and $A_5 \times C_2$ have $n_5 = 6$ and $|K| = 2$: in each, the central subgroup of order $2$ normalises every subgroup, so it lies in $K$ ([[grp.sylow.false-six-sylow-5-in-order-120]]).
+
+  When $|K| = 2$, $K$ is central (a normal subgroup of order $2$ is fixed elementwise by conjugation), and the argument of (a), with $PK$ of order $10$, shows that $G/K$ has six Sylow $5$-subgroups; so $G/K \cong A_5$ by [[grp.sylow.order-60-several-sylow-5]] and [[grp.sylow.simple-of-order-60]].
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 648
+  last: 675
+solves: x.grp.sylow.order-60-and-168.12
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.list-the-possible-kernels]], [[tech.identify-by-a-faithful-action-and-order]],
+    [[tech.act-on-cosets]].'
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.list-the-possible-kernels]], [[tech.identify-by-a-faithful-action-and-order]],
+    [[tech.act-on-cosets]].'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.list-the-possible-kernels]], [[tech.identify-by-a-faithful-action-and-order]],
+    [[tech.act-on-cosets]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.list-the-possible-kernels]], [[tech.identify-by-a-faithful-action-and-order]],
+    [[tech.act-on-cosets]].'
+references:
+- grp.actions.coset-action
+- grp.cosets.product-formula
+- grp.homs.correspondence
+- grp.permutations.normal-subgroups-of-sn
+- grp.sylow.conjugacy
+- grp.sylow.false-six-sylow-5-in-order-120
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-30
+- grp.sylow.order-60-several-sylow-5
+- grp.sylow.simple-of-order-60
+- grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+- grp.sylow.sylow-count-factorial
+- grp.sylow.sylow-of-quotient
+- tech.act-on-cosets
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.identify-by-a-faithful-action-and-order
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.list-the-possible-kernels]], [[tech.identify-by-a-faithful-action-and-order]],
+    [[tech.act-on-cosets]].'
+  related_uses:
+  - Part (b) is Proof B of [[grp.sylow.simple-of-order-60]] with $S_6$ in place of $A_6$; following Sylow
+    subgroups into a quotient is [[grp.sylow.sylow-of-quotient]]; the find-flaw of Exercise 7 assumes
+    $K$ trivial without proof.

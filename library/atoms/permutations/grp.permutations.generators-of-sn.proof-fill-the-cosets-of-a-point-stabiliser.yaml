@@ -1,0 +1,35 @@
+id: grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof D of parts (i) to (iii): the stabiliser of a point and one element in each coset.**
+
+  *Idea.* A subgroup that contains all the permutations fixing $n$, and also, for each point $j$, one permutation sending $n$ to $j$, contains every left coset of the stabiliser of $n$, so it is everything. The stabiliser is handled by induction on $n$.
+
+  *Part (ii).* Induct on $n \ge 2$. For $n = 2$, $S_2 = \lbrace e, (1\,2) \rbrace$ and $(1\,2)$ generates it. Let $n \ge 3$, let $H = \langle (1\,2), \dots, (1\,n) \rangle$ and let $K = \lbrace \tau \in S_n : \tau(n) = n \rbrace$, a subgroup of $S_n$. Restricting an element of $K$ to $\lbrace 1, \dots, n-1 \rbrace$ gives a bijection from $K$ onto the permutations of $n - 1$ points that respects products, and it sends $(1\,i)$, for $2 \le i \le n-1$, to the transposition $(1\,i)$ of $S_{n-1}$. By the induction hypothesis these generate $S_{n-1}$. So for $\tau \in K$ the restriction of $\tau$ is a product of transpositions $(1\,i)$ of $S_{n-1}$ and their inverses, with $2 \le i \le n - 1$; each is its own inverse, so it is a product of these transpositions alone. The same product of the transpositions $(1\,i)$ of $S_n$ agrees with $\tau$ on $\lbrace 1, \dots, n-1 \rbrace$, because each factor maps that set onto itself and acts there as its namesake in $S_{n-1}$, and it fixes $n$, as $\tau$ does; so it equals $\tau$. Hence $(1\,2), \dots, (1\;\,n{-}1)$ generate $K$, and $K \subseteq H$.
+
+  For $\sigma \in S_n$, the left coset $\sigma K$ is the set of permutations $\tau$ with $\tau(n) = \sigma(n)$: indeed $\tau \in \sigma K$ if and only if $\sigma^{-1}\tau \in K$, if and only if $\sigma^{-1}(\tau(n)) = n$, if and only if $\tau(n) = \sigma(n)$. For each point $j$, $H$ contains an element $h_j$ with $h_j(n) = j$: take $h_n = e$, $h_1 = (1\,n)$ and $h_j = (1\,j)(1\,n)$ for $2 \le j \le n - 1$, which sends $n$ to $1$ and then $1$ to $j$. Now let $\sigma \in S_n$ and $j = \sigma(n)$. Then $h_j \in \sigma K$, so $\sigma K = h_j K$, since two left cosets with a common element are equal ([[grp.cosets.coset]]). Every element of $h_j K$ is a product of $h_j \in H$ and an element of $K \subseteq H$, so $h_j K \subseteq H$. Hence $\sigma = \sigma e \in \sigma K \subseteq H$. So $H = S_n$.
+
+  *Part (i)* follows, since its set contains the set (ii). *Part (iii)* follows from (ii) by the relabelling $s_k (1\,k) s_k = (1\;\,k{+}1)$ of Proof A, which builds every $(1\,k)$ from the adjacent transpositions. $\blacksquare$
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 236
+  last: 249
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
+legacy_target: grp.permutations.generators-of-sn
+references:
+- grp.cosets.coset
+- grp.foundations.generated-subgroup
+- grp.permutations.conjugation-relabels
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
+  packaging:
+  - Induction on $n$, through the stabiliser of the point $n$.

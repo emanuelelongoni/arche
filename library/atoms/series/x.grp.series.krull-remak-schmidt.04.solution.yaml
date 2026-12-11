@@ -1,0 +1,34 @@
+id: x.grp.series.krull-remak-schmidt.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Write $Z = Z(G)$. By definition $c_g$ is central if and only if $x^{-1} c_g(x) = x^{-1} g x g^{-1} \in Z$ for every $x \in G$. In the quotient $G/Z$ this says that
+
+  $$(xZ)^{-1} (gZ) (xZ) (gZ)^{-1} = Z \qquad \text{for every } x \in G ,$$
+
+  that is, $(gZ)(xZ) = (xZ)(gZ)$ for every $x$: the coset $gZ$ commutes with every element of $G/Z$.
+
+  So every $c_g$ is central exactly when every coset $gZ$ is central in $G/Z$, that is, when $G/Z$ is abelian. If $Z = 1$, then $G/Z \cong G$ has trivial centre, so $c_g$ is central only when $gZ = Z$, that is $g = e$, and then $c_g = \mathrm{id}$.
+
+  The cosets $gZ$ that are central in $G/Z$ form the second term of the upper central series of $G$ modulo the first ([[grp.nilpotent.upper-central-series]]). So $\operatorname{Inn}(G) \cap \operatorname{Aut}_c(G)$ is the image of that second term under $g \mapsto c_g$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 775
+  last: 796
+solves: x.grp.series.krull-remak-schmidt.04
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]]: the condition "lies in $Z(G)$" becomes an equation in $G/Z(G)$.'
+references:
+- grp.homs.inner-automorphisms
+- grp.nilpotent.upper-central-series
+- grp.series.eg-central-automorphisms-of-small-groups
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]]: the condition "lies in $Z(G)$" becomes an equation in $G/Z(G)$.'
+  related_uses:
+  - '[[grp.nilpotent.upper-central-series]]; [[grp.series.eg-central-automorphisms-of-small-groups]],
+    where for $D_4$ and $Q_8$ the quotient by the centre is abelian and all inner automorphisms are central;
+    [[grp.homs.inner-automorphisms]].'

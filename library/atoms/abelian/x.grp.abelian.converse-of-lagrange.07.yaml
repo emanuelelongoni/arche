@@ -1,0 +1,22 @@
+id: x.grp.abelian.converse-of-lagrange.07
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  **Exercise 7.** The following argument claims to prove Cauchy's theorem for abelian groups. Exactly one step is wrong. Which, and why?
+
+  > Let $G$ be a finite abelian group and $p$ a prime dividing $|G|$, and suppose the statement holds for abelian groups of smaller order.
+  > (1) Choose $a \in G$ with $a \ne e$, and put $m = |a|$ and $N = \langle a \rangle$.
+  > (2) If $p$ divides $m$, then $a^{m/p}$ has order $p$, and we are done.
+  > (3) Otherwise $N$ is normal in $G$, and $G/N$ is an abelian group of order $|G|/m$, which is divisible by $p$ and smaller than $|G|$.
+  > (4) By the induction hypothesis, $G/N$ has an element $bN$ of order $p$.
+  > (5) Since $(bN)^p = N$, we have $b^p = e$; and $b \ne e$ because $bN \ne N$. So $b$ has order $p$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 456
+  last: 480
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,50 @@
+id: grp.free.free-group-exists-without-normal-forms.proof-words-modulo-free-equivalence
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of construction 1: words modulo free equivalence.**
+
+  *Idea.* Take all words, and declare two equal when inserting and deleting inverse pairs turns one into the other. Products and the universal property are checked on representatives; at no point does one need to know which reduced word lies in a class.
+
+  Let $W$ be the set of all words in $X$ and $F' = W/{\sim}$ the set of free-equivalence classes.
+
+  *The product is well defined.* If $u \sim u'$ and $v \sim v'$, then $uv \sim u'v'$: a single insertion or deletion turning $u$ into $u'$ is also one turning $uv$ into $u'v$, so a chain from $u$ to $u'$ gives a chain from $uv$ to $u'v$, and likewise a chain from $v$ to $v'$ gives one from $u'v$ to $u'v'$. So $[u][v] = [uv]$ does not depend on the representatives chosen.
+
+  *The group axioms.* Associativity holds because concatenation is associative: $([u][v])[w] = [uvw] = [u]([v][w])$. The class $[\epsilon]$ is an identity. For $u = y_1 \cdots y_k$, the word $u u^{-1}$ has the inverse pair $y_k y_k^{-1}$ in its middle; deleting it and then the next middle pair, $k$ times in all, gives $\epsilon$, so $[u][u^{-1}] = [\epsilon]$. The same applied to $u^{-1}$, whose formal inverse is $u$, gives $[u^{-1}][u] = [\epsilon]$.
+
+  *The universal property.* Let $\varphi \colon X \to G$ and let $\mathrm{val}(w)$ be the value of $w$ under $\varphi$. As shown in the proof of [[grp.free.universal-property]], deleting an inverse pair does not change $\mathrm{val}$, so neither does inserting one, and $\mathrm{val}$ is constant on each class. So $f([w]) = \mathrm{val}(w)$ is well defined, and $f([u][v]) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f([u]) f([v])$, with $f([x]) = \varphi(x)$. For uniqueness: $[y_1 \cdots y_k] = [y_1] \cdots [y_k]$ and $[x^{-1}] = [x]^{-1}$ (as $[x][x^{-1}] = [x x^{-1}] = [\epsilon]$), so the classes $[x]$, $x \in X$, generate $F'$, and two homomorphisms that agree on them are equal ([[grp.foundations.check-on-generators]]). So $F'$ with $i(x) = [x]$ is free on $X$, and by statement 1 of [[grp.free.free-group-unique]] the classes $[x]$ for different $x$ are different. $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 272
+  last: 287
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.free-group-unique
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.word
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
+    not [[grp.free.reduced-words]].'
+legacy_target: grp.free.free-group-exists-without-normal-forms
+references:
+- grp.foundations.check-on-generators
+- grp.free.elementary-reduction
+- grp.free.free-group-unique
+- grp.free.reduced-words
+- grp.free.universal-property
+- grp.free.word
+annotations:
+  uses_note:
+  - '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
+    not [[grp.free.reduced-words]].'
+  packaging:
+  - 'Direct: a quotient construction, with each definition checked against a change of representative.'

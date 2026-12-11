@@ -1,0 +1,41 @@
+id: x.grp.abelian.not-sums-of-cyclics.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) Six: $G \cong \mathbb{Z}/4 \oplus \mathbb{Z}/4 \oplus \mathbb{Z}/2 \oplus \mathbb{Z}/3 \oplus \mathbb{Z}/9 \oplus \mathbb{Z}/5$, and every decomposition into indecomposable groups has six summands. (b) Three: $G \cong \mathbb{Z}/2 \oplus \mathbb{Z}/12 \oplus \mathbb{Z}/180$.
+
+  (a) By the Chinese remainder theorem ([[grp.products.crt]]), $\mathbb{Z}/12 \cong \mathbb{Z}/4 \times \mathbb{Z}/3$, $\mathbb{Z}/18 \cong \mathbb{Z}/2 \times \mathbb{Z}/9$ and $\mathbb{Z}/20 \cong \mathbb{Z}/4 \times \mathbb{Z}/5$. The six factors are cyclic of prime power order, so they are indecomposable (part 4 of [[grp.abelian.properties-of-sums-of-cyclics]]).
+
+  Now let $G = D_1 \oplus \cdots \oplus D_r$ be any decomposition into indecomposable subgroups. Each $D_i$ is finite, so it is a direct sum of cyclic groups ([[grp.abelian.finite-structure]]), and being indecomposable it is cyclic of prime power order (part 4 again). The uniqueness half of [[grp.abelian.finite-structure]] says that the prime powers occurring in such a decomposition, counted with repetition, are determined by $G$: they are $4, 4, 2, 3, 9, 5$. So $r = 6$.
+
+  (b) Group the prime powers into invariant factors ([[grp.abelian.invariant-factors]]): the largest power of each prime together, then the next largest, and so on. $4 \cdot 9 \cdot 5 = 180$, $4 \cdot 3 = 12$, $2$. So $G \cong \mathbb{Z}/2 \oplus \mathbb{Z}/12 \oplus \mathbb{Z}/180$, with three summands (and $2 \cdot 12 \cdot 180 = 4320 = 12 \cdot 18 \cdot 20$). Fewer is impossible: in a direct sum of $k$ cyclic groups the elements $x$ with $2x = 0$ number at most $2^k$, since a cyclic group has at most two of them and the condition is tested summand by summand; and $G$ has $2 \cdot 2 \cdot 2 = 8$ such elements, two in each of the three factors $\mathbb{Z}/12$, $\mathbb{Z}/18$, $\mathbb{Z}/20$. So $k \ge 3$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 540
+  last: 562
+solves: x.grp.abelian.not-sums-of-cyclics.02
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]] (the prime power factors), [[tech.study-the-nth-power-map]]
+    (counting $G[2]$ for the lower bound).'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.argue-one-prime-at-a-time]] (the prime power factors), [[tech.study-the-nth-power-map]]
+    (counting $G[2]$ for the lower bound).'
+references:
+- grp.abelian.elementary-divisors
+- grp.abelian.finite-structure
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.invariant-factors
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.size-of-killed-subgroup
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]] (the prime power factors), [[tech.study-the-nth-power-map]] (counting
+    $G[2]$ for the lower bound).'
+  related_uses:
+  - '[[grp.abelian.elementary-divisors]]; [[grp.abelian.size-of-killed-subgroup]]; the count of generators
+    in [[grp.abelian.generators-and-invariant-factors]].'

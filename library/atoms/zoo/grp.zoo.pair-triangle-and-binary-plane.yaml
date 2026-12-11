@@ -1,0 +1,43 @@
+id: grp.zoo.pair-triangle-and-binary-plane
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two groups of six, each recorded by what it does to three things.**
+
+  *Case 1: the symmetries of an equilateral triangle.* Put an equilateral triangle in the plane with its centre at the origin and label its corners $1, 2, 3$ anticlockwise. A symmetry is an isometry of the plane that carries the triangle onto itself, and it permutes the corners. Six symmetries are easy to name: the rotations about the centre by $0$, a third of a turn and two thirds of a turn anticlockwise, written $e$, $\rho$, $\rho^2$, and the reflections $\sigma_1, \sigma_2, \sigma_3$, where $\sigma_k$ is the reflection in the line through corner $k$ and the centre. Recorded by what they do to the corners:
+
+  | Symmetry | $e$ | $\rho$ | $\rho^2$ | $\sigma_1$ | $\sigma_2$ | $\sigma_3$ |
+  |---|---|---|---|---|---|---|
+  | Permutation of the corners | $e$ | $(1\,2\,3)$ | $(1\,3\,2)$ | $(2\,3)$ | $(1\,3)$ | $(1\,2)$ |
+
+  *Case 2: the invertible $2 \times 2$ matrices over the field with two elements.* Let $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ with $1 + 1 = 0$. The plane $\mathbb{F}_2^2$ has four vectors, and three of them are non-zero:
+
+  $$v_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad v_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad v_3 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}.$$
+
+  A $2 \times 2$ matrix over $\mathbb{F}_2$ is invertible when its determinant is $1$, and there are six such matrices. An invertible matrix sends non-zero vectors to non-zero vectors, so it permutes $v_1, v_2, v_3$. Record each matrix by what it does to the indices:
+
+  | Matrix | $I$ | $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ | $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ | $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ | $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ | $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ |
+  |---|---|---|---|---|---|---|
+  | Permutation of the indices | $e$ | $(1\,2\,3)$ | $(1\,3\,2)$ | $(2\,3)$ | $(1\,3)$ | $(1\,2)$ |
+
+  For instance the fourth matrix sends $v_1$ to its first column $v_1$, sends $v_2$ to its second column $v_3$, and sends $v_3 = v_1 + v_2$ to $v_1 + v_3 = v_2$; so it fixes $v_1$ and swaps $v_2$ and $v_3$.
+
+  **Prompt.** In each case, which permutations of three things occur, and how often? In Case 1 the product of two reflections is a rotation: $\sigma_1 \sigma_2$ is which rotation? Compute the product of the matrices recorded as $(2\,3)$ and $(1\,3)$, in that order, and compare. What do the two cases share?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases each of the six permutations of three things occurs exactly once. So each case gives a bijection between its group and $S_3$. The bijection respects products, because "do one symmetry, then another" is recorded by "do one permutation of the corners, then the other", and the same holds for matrices and the vectors they permute. In Case 1, $\sigma_1 \sigma_2$ is recorded as $(2\,3)(1\,3) = (1\,2\,3)$, so it is $\rho$: two reflections in lines a sixth of a turn apart give a rotation by a third of a turn. In Case 2,
+
+  $$\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix},$$
+
+  the matrix recorded as $(1\,2\,3)$. The two groups have the same multiplication as $S_3$, once each is read through its action on three objects. The realisation theorem [[grp.zoo.s3-realisations]] proves this for both cases. The idea is general: a faithful action of a group on three objects is an injective homomorphism into the group of permutations of those objects, which has six elements; so if the group also has six elements, the homomorphism is onto, and the group is isomorphic to $S_3$.
+
+  </details>
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 80
+  last: 113
+references:
+- grp.zoo.s3-realisations

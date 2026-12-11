@@ -1,0 +1,19 @@
+id: tech.use-the-smallest-prime-divisor.eg-index-two
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Index two.** *Serves* [[grp.cosets.index-two-normal]].
+
+  If $H$ has index $2$ in a finite group $G$ then $|G|$ is even and $2$ is the smallest prime dividing it, because there is no smaller prime. Use 1 of the move applies with $p = 2$: the action on the two cosets maps $G$ into $S_2$, the image has order $2$, and its kernel, which lies in $H$, has index $2$ and so equals $H$. Here the step "no prime smaller than $p$ divides $|G|$" costs nothing, which is why index $2$ is the case everyone knows.
+
+  Examples: $A_4$ is the only subgroup of index $2$ in $S_4$ and is normal. $D_4$ has three subgroups of index $2$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; $D_6$ has three as well, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; $Q_8$ has three, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$; all are normal. $A_4$ has none ([[grp.actions.false-smallest-prime-index-exists]]).
+
+  For index $2$ a direct argument works in every group, finite or not: the left coset other than $H$ is the complement of $H$, and so is the right coset other than $H$, so left and right cosets agree. That argument has no analogue for index $3$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 116
+  last: 124
+references:
+- grp.actions.false-smallest-prime-index-exists
+- grp.cosets.index-two-normal

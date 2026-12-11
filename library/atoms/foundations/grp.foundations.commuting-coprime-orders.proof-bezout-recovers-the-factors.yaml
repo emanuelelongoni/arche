@@ -1,0 +1,56 @@
+id: grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof C of parts 1 and 3: $a$ and $b$ are powers of $ab$.**
+
+  *Idea.* With $um + vn = 1$, the power $(ab)^{vn}$ kills $b$ and leaves $a^{vn} = a^{1 - um} = a$. So $a$ is a power of $ab$, and the order of a power divides the order of the element.
+
+  *Part 3.* By Bézout's identity there are integers $u, v$ with $um + vn = 1$. By $(\ast)$ and [[grp.foundations.laws-of-exponents]],
+
+  $$(ab)^{vn} = a^{vn}\, b^{vn} = a^{vn} \, (b^n)^v = a^{vn} = a^{1 - um} = a \cdot (a^m)^{-u} = a ,$$
+
+  and in the same way $(ab)^{um} = a^{um} b^{um} = b^{um} = b^{1 - vn} = b$. This holds for every pair $u, v$ with $um + vn = 1$. So $a, b \in \langle ab \rangle$. The subgroup $\langle a, b \rangle$ is the smallest subgroup containing $a$ and $b$ ([[grp.foundations.generated-subgroup]]), so $\langle a, b \rangle \subseteq \langle ab \rangle$; and $ab \in \langle a, b \rangle$ gives $\langle ab \rangle \subseteq \langle a, b \rangle$ for the same reason. Hence $\langle a, b \rangle = \langle ab \rangle$, which is cyclic, with $|ab|$ elements ([[grp.foundations.order-of-cyclic-group]]). Once part 1 is known, that number is $mn$.
+
+  *Part 1.* Put $c = ab$; it was shown before Proof A that $c$ has finite order. Since $a = c^{vn}$ is a power of $c$, part 1 of [[grp.foundations.order-of-power]] says that $m = |a|$ divides $|c|$. Since $b = c^{um}$, likewise $n$ divides $|c|$. As $\gcd(m, n) = 1$, $mn$ divides $|c|$; and $|c|$ divides $mn$. So $|ab| = mn$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 254
+  last: 271
+cited_uses:
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.order-of-cyclic-group]]; Bézout''s identity
+    and the fact that coprime divisors multiply.'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.order-of-cyclic-group]]; Bézout''s identity
+    and the fact that coprime divisors multiply.'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.order-of-cyclic-group]]; Bézout''s identity
+    and the fact that coprime divisors multiply.'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.order-of-cyclic-group]]; Bézout''s identity
+    and the fact that coprime divisors multiply.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.order-of-cyclic-group]]; Bézout''s identity
+    and the fact that coprime divisors multiply.'
+legacy_target: grp.foundations.commuting-coprime-orders
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.generated-subgroup
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.order-of-cyclic-group]]; Bézout''s identity
+    and the fact that coprime divisors multiply.'
+  packaging:
+  - Direct. The technique is [[tech.bezout-on-exponents]].

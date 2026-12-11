@@ -1,0 +1,24 @@
+id: grp.solvable.eg-s4-from-v4-and-s3
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example ($S_4$ is built from $V_4$ and $S_3$).** Let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace \le S_4$.
+
+  *$V_4$ is an abelian normal subgroup.* The three non-identity elements make up the whole conjugacy class of products of two disjoint transpositions in $S_4$, since conjugacy classes of $S_n$ are cycle types ([[grp.permutations.conjugacy-is-cycle-type]]); so $V_4$ is a union of conjugacy classes, and it is closed under products: each non-identity element has order $2$ and the product of two different ones is the third. So it is a normal subgroup. It is abelian, as every group in which each element squares to $e$ is ([[grp.foundations.exponent-two-abelian]]).
+
+  *The quotient is $S_3$.* $S_4$ permutes the three ways of splitting the set with elements $1, 2, 3, 4$ into two pairs: $\lbrace 12 \mid 34 \rbrace$, $\lbrace 13 \mid 24 \rbrace$ and $\lbrace 14 \mid 23 \rbrace$. This gives a homomorphism $\varphi : S_4 \to S_3$. The transposition $(1\,2)$ fixes the first splitting and swaps the other two, and $(2\,3\,4)$ moves the first to the second, the second to the third and the third to the first; a transposition and a $3$-cycle generate $S_3$, so $\varphi$ is onto. Its kernel therefore has order $24/6 = 4$, and each element of $V_4$ fixes all three splittings, so the kernel is $V_4$. By the first isomorphism theorem, $S_4/V_4 \cong S_3$.
+
+  *So $S_4$ is solvable.* $S_3$ has the normal subgroup $A_3 \cong C_3$ with quotient $C_2$, so $S_3$ is solvable with $\operatorname{dl}(S_3) = 2$ (it is not abelian, so not $1$). By part 3 of [[grp.solvable.closure-properties]], $S_4$ is solvable and $\operatorname{dl}(S_4) \le \operatorname{dl}(V_4) + \operatorname{dl}(S_3) = 1 + 2 = 3$.
+
+  *The bound is attained.* The derived series of $S_4$ is $S_4 > A_4 > V_4 > 1$ (also computed in [[grp.solvable.eg-derived-series-of-s4]]): $S_4' \le A_4$ by (F1); $S_4'$ contains $[(1\,2), (1\,3)] = (1\,2\,3)$, it is normal in $S_4$ because a conjugate of a commutator is a commutator, and the eight $3$-cycles form one conjugacy class of $S_4$, so $S_4'$ contains every $3$-cycle; and the $3$-cycles generate $A_4$ ([[grp.permutations.an-generated-by-3-cycles]]); $A_4' \le V_4$ by (F1), because $A_4/V_4$ has order $3$; and $A_4'$ contains $[(1\,2\,3), (1\,2)(3\,4)] = (1\,3)(2\,4)$ and is characteristic in $A_4$, hence normal in $S_4$, so it contains the whole class of that element, which is all of $V_4 \setminus \lbrace e \rbrace$. So $\operatorname{dl}(S_4) = 3$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 314
+  last: 324
+references:
+- grp.foundations.exponent-two-abelian
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.conjugacy-is-cycle-type
+- grp.solvable.closure-properties
+- grp.solvable.eg-derived-series-of-s4

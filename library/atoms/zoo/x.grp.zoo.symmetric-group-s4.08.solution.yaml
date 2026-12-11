@@ -1,0 +1,28 @@
+id: x.grp.zoo.symmetric-group-s4.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** The half turn about the line through $(0, 1, 1)$ and $(0, -1, -1)$, the midpoints of the edge from $(-1,1,1)$ to $(1,1,1)$ and of the opposite edge; its matrix sends $(x, y, z) \mapsto (-x, z, y)$. The only rotation acting as $(1\,2)(3\,4)$ is the half turn about the $x$-axis, $(x, y, z) \mapsto (x, -y, -z)$.
+
+  *First part.* The edge joining $u_1 = (1,1,1)$ and $u_2 = (-1,1,1)$ has midpoint $(0,1,1)$. The half turn $g$ about the line through that point and the origin reverses the edge, so it swaps $u_1$ and $u_2$: $g(x,y,z) = (-x, z, y)$ sends $(1,1,1) \mapsto (-1,1,1)$ and $(-1,1,1) \mapsto (1,1,1)$. It sends $u_3 = (1,-1,1) \mapsto (-1,1,-1) = -u_3$ and $u_4 = (1,1,-1) \mapsto (-1,-1,1) = -u_4$, so it fixes $d_3$ and $d_4$. Its matrix has rows $(-1,0,0)$, $(0,0,1)$, $(0,1,0)$ and determinant $1$.
+
+  *Second part.* By [[grp.zoo.s4-cube]] exactly one rotation acts as each permutation, so there is exactly one. The half turn $h(x,y,z) = (x, -y, -z)$ sends $u_1 \mapsto (1,-1,-1) = -u_2$, $u_2 \mapsto (-1,-1,-1) = -u_1$, $u_3 \mapsto (1,1,-1) = u_4$ and $u_4 \mapsto (1,-1,1) = u_3$. So it acts as $(1\,2)(3\,4)$, and it is the one.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 637
+  last: 654
+solves: x.grp.zoo.symmetric-group-s4.08
+techniques: []
+references:
+- grp.linear.finite-subgroups-of-so3
+- grp.zoo.a4
+- grp.zoo.pair-diagonals-and-pairings
+- grp.zoo.s4-cube
+annotations:
+  technique_note:
+  - None from the registry. The solution computes in the model and uses the injectivity of the action
+    proved in the theorem.
+  related_uses:
+  - The pair [[grp.zoo.pair-diagonals-and-pairings]]; [[grp.linear.finite-subgroups-of-so3]]; the tetrahedron
+    model of [[grp.zoo.a4]], in which the three half turns about face axes form $V$.

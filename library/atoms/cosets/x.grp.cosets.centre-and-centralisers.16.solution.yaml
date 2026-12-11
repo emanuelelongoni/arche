@@ -1,0 +1,37 @@
+id: x.grp.cosets.centre-and-centralisers.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) *Rotations.* $r^k$ commutes with every rotation. It commutes with $r^j s$ exactly when $r^k r^j s = r^j s r^k = r^{j-k} s$, that is when $r^{2k} = e$, that is when $n$ divides $2k$. So $C(r^k) = D_n$ when $n \mid 2k$ (that is $k = 0$, or $k = n/2$ with $n$ even), and otherwise $C(r^k) = R = \lbrace e, r, \dots, r^{n-1} \rbrace$.
+
+  *Reflections.* By the rotation case, $r^k s$ commutes with $r^j$ exactly when $n \mid 2j$. It commutes with $r^j s$ exactly when $r^k s r^j s = r^j s r^k s$, that is $r^{k-j} = r^{j-k}$, that is when $n \mid 2(k - j)$. For $n$ odd, $n \mid 2m$ forces $n \mid m$, so $C(r^k s) = \lbrace e, r^k s \rbrace$. For $n$ even, the solutions are $j = 0, n/2$ and $j = k, k + n/2$ (taken modulo $n$), so $C(r^k s) = \lbrace e, r^{n/2}, r^k s, r^{k + n/2} s \rbrace$.
+
+  (b) By [[grp.cosets.class-size-is-index]]: central elements have classes of size $1$; other rotations have $|C| = n$ and class size $2$ (the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$); reflections have class size $2n/2 = n$ for $n$ odd and $2n/4 = n/2$ for $n$ even.
+
+  (c) The table of small cases: $n = 3, 4, 5, 6$ give $3, 5, 4, 6$ classes. *Conjecture:* $(n + 3)/2$ classes for $n$ odd and $(n + 6)/2$ for $n$ even. *Proof.* A conjugate of a reflection is a reflection, by the formulas $r^j (r^k s) r^{-j} = r^{k+2j} s$ and $(r^j s)(r^k s)(r^j s)^{-1} = r^{2j - k} s$, and a conjugate of a rotation is a rotation, so the classes of reflections cover the $n$ reflections and the classes of rotations cover the $n$ rotations. For $n$ odd: $\lbrace e \rbrace$, then $(n - 1)/2$ classes $\lbrace r^k, r^{-k} \rbrace$, then the $n$ reflections in classes of size $n$, which is one class: $1 + (n-1)/2 + 1 = (n+3)/2$. For $n$ even: $\lbrace e \rbrace$ and $\lbrace r^{n/2} \rbrace$, then $(n - 2)/2$ classes $\lbrace r^k, r^{-k} \rbrace$, then the $n$ reflections in classes of size $n/2$, which is two classes: $2 + (n-2)/2 + 2 = (n+6)/2$.
+
+  (d) The number of pairs is $\sum_x |C(x)|$. For $n$ odd: $2n + (n - 1) n + n \cdot 2 = n^2 + 3n = 2n \cdot \frac{n+3}{2}$. For $n$ even: $2 \cdot 2n + (n - 2) n + n \cdot 4 = n^2 + 6n = 2n \cdot \frac{n+6}{2}$. In both cases the number of commuting pairs is $|D_n|$ times the number of classes. Exercise 17 proves that this holds in every finite group.
+
+  *What else a reader might find.* For $n$ even the two classes of reflections are the reflections through two opposite vertices and those through the midpoints of two opposite sides, as for $D_4$ in [[grp.cosets.eg-classes-of-small-groups]]. The proportion of commuting pairs, $(n+3)/(4n)$ or $(n+6)/(4n)$, tends to $1/4$ as $n$ grows, and is largest, $5/8$, for $n = 4$. The script checks (a) to (d) for $3 \le n \le 20$; these are instances.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 844
+  last: 872
+solves: x.grp.cosets.centre-and-centralisers.16
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.cosets.class-size-is-index
+- grp.cosets.commuting-probability
+- grp.cosets.eg-classes-of-dn
+- grp.cosets.eg-classes-of-small-groups
+- tech.act-by-conjugation-on-elements
+- x.grp.cosets.conjugation.02
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - The conjugation formulas are those of [[grp.cosets.eg-classes-of-dn]], and [[x.grp.cosets.conjugation.02]]
+    finds the classes directly from them, without centralisers. The value $5/8$ is the bound of [[grp.cosets.commuting-probability]].

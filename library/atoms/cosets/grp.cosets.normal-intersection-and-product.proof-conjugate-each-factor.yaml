@@ -1,0 +1,65 @@
+id: grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on intersections, products and joins: conjugate each factor.**
+
+  *Idea.* Conjugation by $g$ preserves products, so the conjugate of a product of elements of normal subgroups is the product of their conjugates, each in the same subgroup as before; and $NM = MN$ because $nM = Mn$.
+
+  *Part 1.* Write $D = \bigcap_i N_i$. It is a subgroup, as an intersection of subgroups ([[grp.foundations.intersection-of-subgroups]]). Let $g \in G$ and $x \in D$. For each $i$, $x \in N_i$ and $N_i \trianglelefteq G$, so $g x g^{-1} \in N_i$ by condition 2 of [[grp.cosets.normal-subgroup]]. Hence $g x g^{-1} \in D$, and $D \trianglelefteq G$ by the same condition.
+
+  *Part 2.* For $n \in N$, condition 3 of [[grp.cosets.normal-subgroup]] for $M$ gives $nM = Mn$. So
+
+  $$NM = \bigcup_{n \in N} nM = \bigcup_{n \in N} Mn = MN .$$
+
+  By [[grp.cosets.product-is-subgroup]], $NM$ is a subgroup and is the join of $N$ and $M$. For $g \in G$, $n \in N$, $m \in M$, part 2 of [[grp.cosets.conjugation-preserves-structure]] gives
+
+  $$g (nm) g^{-1} = (g n g^{-1})(g m g^{-1}) ,$$
+
+  and the two factors lie in $N$ and in $M$; so $g (nm) g^{-1} \in NM$, and $NM \trianglelefteq G$.
+
+  *Part 3.* By part 2 any two members of the family permute, so [[grp.cosets.join-of-permuting-family]] applies: its statement 3 is the description of the join given here, and its statement 2 gives the finite case. For normality, let $g \in G$ and let $x = n_1 \cdots n_k$ be an element of the join as described. Then
+
+  $$g x g^{-1} = (g n_1 g^{-1})(g n_2 g^{-1}) \cdots (g n_k g^{-1}) ,$$
+
+  by part 2 of [[grp.cosets.conjugation-preserves-structure]] applied $k - 1$ times; each factor $g n_j g^{-1}$ lies in the same $N_{i_j}$ as $n_j$, and the indices are still distinct. So $g x g^{-1}$ is again such a product, and the join is normal.
+
+  *Part 4.* Let $\mathcal{S}$ be a non-empty set of normal subgroups. Its intersection $D$ is normal by part 1. A subgroup contained in every member of $\mathcal{S}$ is contained in $D$, so $D$ is the greatest lower bound of $\mathcal{S}$ among all subgroups, and, being normal, also among the normal ones. Its join $J$ is normal by part 3, and every subgroup containing all members of $\mathcal{S}$ contains $J$ ([[grp.foundations.join-of-subgroups]]); so $J$ is the least upper bound of $\mathcal{S}$ among all subgroups and among the normal ones. For empty $\mathcal{S}$, every normal subgroup is a lower bound and an upper bound; the greatest is $G$ and the least is $\lbrace e \rbrace$, both normal. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 248
+  last: 275
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+- atom: grp.cosets.join-of-permuting-family
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+legacy_target: grp.cosets.normal-intersection-and-product
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.join-of-permuting-family
+- grp.cosets.normal-subgroup
+- grp.cosets.product-is-subgroup
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.join-of-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.conjugation-preserves-structure]].'
+  packaging:
+  - Direct, part by part.

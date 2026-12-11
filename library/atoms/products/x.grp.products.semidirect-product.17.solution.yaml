@@ -1,0 +1,42 @@
+id: x.grp.products.semidirect-product.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Number the points $0, 1, \dots, n - 1$, read as elements of $\mathbb{Z}/n$, so that $S_n$ is the group of permutations of $\mathbb{Z}/n$.
+
+  (a) $(i, j) \mapsto \rho^i \sigma^j$ with $\rho(x) = x + 1$ and $\sigma(x) = -x$. As in [[grp.products.eg-dihedral]], $\sigma^j \rho^i \sigma^{-j} = \rho^{(-1)^j i}$, which is condition $(\ast)$ of [[grp.products.semidirect-universal-property]], so the map is a homomorphism; and it is injective because $\rho^i \sigma^j$ sends $0$ to $i$ and $\sigma$ is not the identity when $n \ge 3$.
+
+  (b) $(b, j) \mapsto f_{b, g^j}$, the permutation $x \mapsto g^j x + b$ of $\mathbb{Z}/p$. With $\alpha(b) = (x \mapsto x + b)$ and $\beta(j) = (x \mapsto g^j x)$, both homomorphisms into $S_p$, condition $(\ast)$ holds: $\beta(j)\, \alpha(b)\, \beta(j)^{-1}$ sends $x$ to $g^j (g^{-j} x + b) = x + g^j b$, which is $\alpha(\varphi_j(b))$. So $\theta(b, j) = \alpha(b)\beta(j) = f_{b, g^j}$ is a homomorphism. If it is the identity, then $f(0) = b = 0$ and $f(1) = g^j = 1$, so $j \equiv 0 \pmod{p - 1}$ because $g$ has order $p - 1$. So $\theta$ is injective, and its image is the group of all $p(p-1)$ affine maps of $\mathbb{Z}/p$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 975
+  last: 992
+solves: x.grp.products.semidirect-product.17
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.realise-inside-a-concrete-group]]; [[tech.define-on-generators-and-check-relations]],
+    since each map is defined on the two factors and condition $(\ast)$ is checked.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]]; [[tech.define-on-generators-and-check-relations]],
+    since each map is defined on the two factors and condition $(\ast)$ is checked.'
+references:
+- grp.permutations.cayley
+- grp.products.eg-dihedral
+- grp.products.holomorph-of-cyclic
+- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-universal-property
+- grp.sylow.affine-group-of-order-pq
+- grp.zoo.dn-vertex-labelling
+- tech.define-on-generators-and-check-relations
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]]; [[tech.define-on-generators-and-check-relations]], since
+    each map is defined on the two factors and condition $(\ast)$ is checked.'
+  related_uses:
+  - Part (a) is the labelling of the vertices of the $n$-gon by $\mathbb{Z}/n$ ([[grp.zoo.dn-vertex-labelling]]);
+    part (b) is the holomorph of $C_p$ inside $S_p$ ([[grp.products.holomorph-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]]).
+    The Cayley embedding [[grp.permutations.cayley]] would give injections into $S_{2n}$ and $S_{p(p-1)}$;
+    acting on $N$ instead of on the whole group, as in Proof B of [[grp.products.semidirect-product-is-a-group]],
+    uses far fewer points.

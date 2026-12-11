@@ -1,0 +1,39 @@
+id: x.grp.abelian.free-abelian.16.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) *Generating.* A positive rational is $a/b$ with positive integers $a, b$. Write $a$ and $b$ as products of primes; then $a/b = \prod_p p^{c_p}$, where $c_p$ is the exponent of $p$ in $a$ minus its exponent in $b$, and only finitely many $c_p$ are non-zero. For instance $\tfrac{12}{35} = 2^2 \cdot 3 \cdot 5^{-1} \cdot 7^{-1}$.
+
+  *Independent.* Suppose $\prod_p p^{c_p} = 1$ with finitely many $c_p$ non-zero. Collect the primes with $c_p > 0$ on one side and those with $c_p < 0$ on the other: $\prod_{c_p > 0} p^{c_p} = \prod_{c_p < 0} p^{-c_p}$. Both sides are positive integers, written as products of primes with no prime on both sides. By uniqueness of prime factorisation the two factorisations are the same, which is possible only if both are empty. So every $c_p = 0$. Hence the primes form a basis, and $\mathbb{Q}_{>0}$ is free abelian with an infinite basis, so with no finite basis: by [[grp.abelian.rank-well-defined]], a group with one finite basis has every basis finite. $\blacksquare$
+
+  (b) No. The element $-1$ has order $2$, and a free abelian group has no element of finite order other than its identity ([[grp.abelian.free-abelian-group]]). In fact $\mathbb{Q}^\times = \lbrace \pm 1 \rbrace \times \mathbb{Q}_{>0}$, by the sign and the absolute value.
+
+  (c) No. $\mathbb{Q}_{>0}$ has a basis and the additive group $\mathbb{Q}$ has none ([[grp.abelian.eg-q-has-no-basis]]); an isomorphism would carry a basis to a basis. A visible difference: $2$ has no square root in $\mathbb{Q}_{>0}$, while every element of $\mathbb{Q}$ is twice another.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 790
+  last: 813
+solves: x.grp.abelian.free-abelian.16
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.test-against-infinite-groups]] (part (c) compares two infinite groups that both have
+    no element of finite order); [[tech.distinguish-by-an-invariant]] (being divisible by $2$).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] (part (c) compares two infinite groups that both have
+    no element of finite order); [[tech.distinguish-by-an-invariant]] (being divisible by $2$).'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.eg-q-has-no-basis
+- grp.abelian.free-abelian-group
+- grp.abelian.rank-of-free-abelian
+- grp.abelian.rank-well-defined
+- tech.distinguish-by-an-invariant
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] (part (c) compares two infinite groups that both have no element
+    of finite order); [[tech.distinguish-by-an-invariant]] (being divisible by $2$).'
+  related_uses:
+  - Part (a) is a free abelian group with an infinite basis, the setting of the remark in [[grp.abelian.rank-of-free-abelian]].
+    Divisibility by every $n$, the invariant of part (c), is the subject of [[grp.abelian.divisible-group]].

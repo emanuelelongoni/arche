@@ -1,0 +1,22 @@
+id: tech.build-a-semidirect-product.eg-holomorph
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The holomorph: the action that needs no choosing.** *Serves* [[grp.products.holomorph]], [[grp.products.holomorph-of-cyclic]] and [[grp.products.sn-as-semidirect]].
+
+  For any group $N$, take $H = \operatorname{Aut}(N)$ and let $f$ be the identity map of $\operatorname{Aut}(N)$. It is a homomorphism with nothing to check, and $N \rtimes \operatorname{Aut}(N)$ is the holomorph of $N$, of order $|N||\operatorname{Aut}(N)|$.
+
+  *$N = \mathbb{Z}/n$.* The holomorph is the set of pairs $(c, a)$ with $c \in \mathbb{Z}/n$ and $a$ a unit modulo $n$, with $(c, a)(d, a') = (c + ad, aa')$. Send $(c, a)$ to the map $x \mapsto ax + c$ of $\mathbb{Z}/n$. Following $x \mapsto a'x + d$ by $x \mapsto ax + c$ gives $x \mapsto aa'x + (ad + c)$, which is the image of the product; and different pairs give different maps (put $x = 0$, then $x = 1$). So the holomorph of $C_n$ is the group of the $n \varphi(n)$ maps $x \mapsto ax + c$ with $a$ a unit. For $n = 5$ it is $F_{20}$.
+
+  *$N = V_4 = (\mathbb{Z}/2)^2$.* $\operatorname{Aut}(V_4) = GL_2(\mathbb{F}_2)$ has $6$ elements and permutes the three non-zero vectors faithfully, so it is isomorphic to $S_3$. The holomorph has $24$ elements. The pair $(w, A)$ acts on the four vectors of $V_4$ by $v \mapsto w + Av$, and the product $(w, A)(w', A') = (w + Aw', AA')$ is the composite of the two maps, so this is an action. It is faithful: if $w + Av = v$ for all $v$, then $v = 0$ gives $w = 0$ and then $A = I$. So the holomorph of $V_4$ is isomorphic to a subgroup of order $24$ of the group of permutations of four points, that is, to $S_4$. This is the decomposition $S_4 = V_4 \rtimes S_3$.
+
+  The disguise: there is no hunt for an automorphism of the right order, because every automorphism is used at once. The move is still the same move, with the largest possible $H$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 194
+  last: 204
+references:
+- grp.products.holomorph
+- grp.products.holomorph-of-cyclic
+- grp.products.sn-as-semidirect

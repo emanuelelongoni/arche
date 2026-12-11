@@ -1,0 +1,35 @@
+id: grp.order.preorder-quotient.proof-descend-to-classes
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on preorders: check each axiom on the classes.**
+
+  *Idea.* Transitivity makes the relation blind to which representative is chosen, and antisymmetry on the classes is exactly the definition of $\approx$.
+
+  *Statement 1.* For $x \in X$, $x \preccurlyeq x$ twice gives $x \approx x$. If $x \approx y$ then $x \preccurlyeq y$ and $y \preccurlyeq x$, which is also the definition of $y \approx x$. If $x \approx y$ and $y \approx z$ then $x \preccurlyeq y \preccurlyeq z$ and $z \preccurlyeq y \preccurlyeq x$, so $x \preccurlyeq z$ and $z \preccurlyeq x$ by transitivity, and $x \approx z$.
+
+  *Statement 2.* Let $[x] = [x']$ and $[y] = [y']$, so that $x \approx x'$ and $y \approx y'$ by [[grp.order.classes-equal-or-disjoint]]. If $x \preccurlyeq y$, then $x' \preccurlyeq x \preccurlyeq y \preccurlyeq y'$, so $x' \preccurlyeq y'$ by transitivity. By symmetry of the argument, $x' \preccurlyeq y'$ implies $x \preccurlyeq y$. So whether $x \preccurlyeq y$ holds depends only on the classes. This is the check of [[grp.order.well-defined-map]], made for a relation in place of a map.
+
+  *Statement 3.* Reflexivity and transitivity of $\le$ on classes come straight from those of $\preccurlyeq$ on representatives. For antisymmetry, let $[x] \le [y]$ and $[y] \le [x]$. Then $x \preccurlyeq y$ and $y \preccurlyeq x$, that is $x \approx y$, so $[x] = [y]$. The last clause is the definition of $\le$, read with statement 2. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 311
+  last: 324
+cited_uses:
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
+legacy_target: grp.order.preorder-quotient
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.equivalence-relation
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
+  packaging:
+  - Direct, axiom by axiom.

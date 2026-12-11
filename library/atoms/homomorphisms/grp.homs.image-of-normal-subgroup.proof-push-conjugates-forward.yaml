@@ -1,0 +1,40 @@
+id: grp.homs.image-of-normal-subgroup.proof-push-conjugates-forward
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on images.**
+
+  *Idea.* An element of $\operatorname{im} f$ has the form $f(g)$, and conjugating $f(n)$ by $f(g)$ is the image of conjugating $n$ by $g$. Elements of $H$ outside the image are not of this form, and nothing controls conjugation by them.
+
+  *Part 1.* Let $A \le G$. $e = f(e) \in f(A)$. If $f(a), f(b) \in f(A)$ with $a, b \in A$, then $f(a) f(b) = f(ab) \in f(A)$ and $f(a)^{-1} = f(a^{-1}) \in f(A)$, since $ab$ and $a^{-1}$ lie in $A$. By the subgroup test ([[grp.foundations.subgroup]]), $f(A) \le H$. Taking $A = G$ shows $\operatorname{im} f \le H$.
+
+  *Part 2.* Let $N \trianglelefteq G$. By part 1, $f(N)$ is a subgroup of $H$ lying inside $\operatorname{im} f$. Let $y \in \operatorname{im} f$, say $y = f(g)$ with $g \in G$, and let $f(n) \in f(N)$ with $n \in N$. Then
+
+  $$y\, f(n)\, y^{-1} = f(g) f(n) f(g)^{-1} = f(g n g^{-1}) \in f(N),$$
+
+  because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)$ for every $y \in \operatorname{im} f$, and $f(N) \trianglelefteq \operatorname{im} f$ by [[grp.cosets.normal-subgroup]].
+
+  *Part 3.* If $f$ is surjective then $\operatorname{im} f = H$, and part 2 is the claim. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 268
+  last: 285
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.homs.image-of-normal-subgroup
+references:
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroup
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct. One idea; no proof by another idea is known to the writer. The step that needs surjectivity
+    is the choice of $g$ with $y = f(g)$.

@@ -1,0 +1,29 @@
+id: x.grp.extensions.central-extensions.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Suppose $\varphi \colon G \to Q_8$ is a surjective homomorphism with kernel $Z = Z(G)$. Choose $x, y \in G$ with $\varphi(x) = i$ and $\varphi(y) = j$. Since $i^2 = j^2 = -1$, $\varphi(x^2) = \varphi(y^2)$, so $x^2 = y^2 w$ for some $w \in Z$.
+
+  The element $x^2$ commutes with $x$. It also commutes with $y$: $y$ commutes with $y^2$ and with the central $w$, hence with $y^2 w = x^2$. Now $i$ and $j$ generate $Q_8$, so for every $g \in G$ the image $\varphi(g)$ is a product of $i^{\pm 1}$ and $j^{\pm 1}$; the same product of $x^{\pm 1}$ and $y^{\pm 1}$ has the same image, so $g$ is that product times an element of $Z$. The set of elements commuting with $x^2$ is a subgroup (the centraliser of $x^2$) containing $x$, $y$ and $Z$, so it is all of $G$. Hence $x^2 \in Z$, and $\varphi(x^2) = e$. But $\varphi(x^2) = i^2 = -1 \ne 1$. This contradiction shows that no such $G$ exists.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 666
+  last: 681
+solves: x.grp.extensions.central-extensions.11
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.zoo.heisenberg-p
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]].'
+  related_uses:
+  - The argument evaluates the relation $i^2 = j^2$ on lifts, as the squares of lifts are evaluated in
+    [[grp.extensions.central-extensions-of-c2-by-v4]]. A non-trivial cyclic group is never $G/Z(G)$ either
+    ([[grp.cosets.quotient-by-centre-cyclic]]); by contrast $V_4 \cong D_4 / Z(D_4)$ and $C_p \times C_p
+    \cong H / Z(H)$ for the group $H$ of Exercise 3 ([[grp.zoo.heisenberg-p]]).

@@ -1,0 +1,28 @@
+id: x.tech.count-two-ways.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Only the parity of a count is asked for, and nothing about its exact size. An element of order $2$ is an element equal to its own inverse, and inversion matches every other element with a partner. Pairing elements off settles parity without counting anything twice.
+
+  **Answer.** True.
+
+  Let $G$ have even order. The map $x \mapsto x^{-1}$ is a bijection of $G$ that undoes itself, so it splits $G$ into sets $\lbrace x, x^{-1} \rbrace$, of two elements when $x \ne x^{-1}$ and of one element when $x = x^{-1}$. So the number of elements with $x = x^{-1}$ has the same parity as $|G|$, which is even. These elements are those with $x^2 = e$: the identity and the elements of order $2$. So the number of elements of order $2$ is odd; in particular there is at least one.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 279
+  last: 296
+solves: x.tech.count-two-ways.03
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.actions.cauchy
+- grp.actions.solutions-of-x-to-the-p
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - '[[grp.actions.cauchy]], whose usual proof pairs off $p$-tuples in the same way with a cyclic shift
+    in place of inversion; [[grp.actions.solutions-of-x-to-the-p]].'

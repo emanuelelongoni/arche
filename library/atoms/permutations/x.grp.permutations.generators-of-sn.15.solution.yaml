@@ -1,0 +1,49 @@
+id: x.grp.permutations.generators-of-sn.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answers.** (a) $72$ and $720$. (b) $6$. (c) $1152$ and $64$.
+
+  (a) For $(1\,5)$: $b - a = 4$ and $\gcd(4, 6) = 2$, so the group $H$ preserves the partition into odd and even points ([[grp.permutations.transposition-and-n-cycle]]). Conjugating $(1\,5)$ by $\rho^2$ and $\rho^4$ gives $(3\,1)$ and $(5\,3)$, and conjugating these three by $\rho$ gives $(2\,6)$, $(4\,2)$, $(6\,4)$. So $H$ contains all transpositions within the odd points and all within the even points, which generate a subgroup $B$ of order $3! \cdot 3! = 36$ ([[grp.permutations.transposition-graph]]). Exactly as in [[grp.permutations.eg-generators-six-cycle]], $H$ lies in the group of order $72$ preserving the partition and properly contains $B$, so $|H| = 72$. For $(1\,6)$: $b - a = 5$ and $\gcd(5, 6) = 1$, so $H = S_6$, of order $720$.
+
+  (b) $\langle (a\,b), \rho \rangle = S_6$ exactly when $\gcd(b - a, 6) = 1$, that is $b - a \in \lbrace 1, 5 \rbrace$. There are $5$ pairs with $b - a = 1$ and one, $(1\,6)$, with $b - a = 5$: $6$ transpositions. They are the six transpositions of neighbours on the hexagon $1, 2, \dots, 6$.
+
+  (c) For $(1\,3)$: $\gcd(2, 8) = 2$. Conjugating by $\rho_8^2, \rho_8^4, \rho_8^6$ gives $(3\,5)$, $(5\,7)$, $(7\,1)$, whose graph on $\lbrace 1, 3, 5, 7 \rbrace$ is connected, and conjugating by $\rho_8$ gives the same on the even points. So $H$ contains the subgroup $B$ of permutations mapping the odd points onto themselves and the even points onto themselves, of order $4! \cdot 4! = 576$, and also $\rho_8 \notin B$. The permutations preserving the partition form a group of order $4! \cdot 4! \cdot 2 = 1152$ containing $H$. By Lagrange's theorem $|H|$ is a multiple of $576$ dividing $1152$ and larger than $576$: $|H| = 1152$.
+
+  For $(1\,5)$: $\gcd(4, 8) = 4$, with classes $\lbrace 1, 5 \rbrace, \lbrace 2, 6 \rbrace, \lbrace 3, 7 \rbrace, \lbrace 4, 8 \rbrace$. Conjugation by $\rho_8$ carries $(1\,5)$ to $(2\,6)$, $(3\,7)$, $(4\,8)$ and back. These four disjoint transpositions commute and generate a subgroup $K$ of order $2^4 = 16$, and $\rho_8$ normalises $K$, since it permutes its generators. So $K\langle\rho_8\rangle$ is a subgroup containing both generators of $H$ and contained in $H$: it is $H$. Every element of $K$ has order at most $2$; the powers of $\rho_8$ of order at most $2$ are $e$ and $\rho_8^4 = (1\,5)(2\,6)(3\,7)(4\,8) \in K$. So $|K \cap \langle\rho_8\rangle| = 2$, and $|H| = 16 \cdot 8 / 2 = 64$ ([[grp.cosets.product-formula]]).
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 776
+  last: 801
+solves: x.grp.permutations.generators-of-sn.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.conjugate-by-relabelling]]; [[tech.multiply-by-a-normal-subgroup]] for the last order;
+    [[tech.compare-sizes-to-force-equality]] in the form "a subgroup strictly between a subgroup and an
+    overgroup of twice its order".'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]]; [[tech.multiply-by-a-normal-subgroup]] for the last order;
+    [[tech.compare-sizes-to-force-equality]] in the form "a subgroup strictly between a subgroup and an
+    overgroup of twice its order".'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.conjugate-by-relabelling]]; [[tech.multiply-by-a-normal-subgroup]] for the last order;
+    [[tech.compare-sizes-to-force-equality]] in the form "a subgroup strictly between a subgroup and an
+    overgroup of twice its order".'
+references:
+- grp.cosets.product-formula
+- grp.permutations.block
+- grp.permutations.eg-generators-six-cycle
+- grp.permutations.transposition-and-n-cycle
+- grp.permutations.transposition-graph
+- tech.compare-sizes-to-force-equality
+- tech.conjugate-by-relabelling
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]]; [[tech.multiply-by-a-normal-subgroup]] for the last order; [[tech.compare-sizes-to-force-equality]]
+    in the form "a subgroup strictly between a subgroup and an overgroup of twice its order".'
+  related_uses:
+  - The groups of order $72$ and $1152$ are the stabilisers of a partition of the points into two halves,
+    and the group of order $64$ preserves a partition into four pairs; such partitions are the block systems
+    of [[grp.permutations.block]]. The product $K\langle\rho\rangle$ is used in the same way in [[grp.permutations.eg-generators-six-cycle]].

@@ -1,0 +1,22 @@
+id: grp.products.coproduct-of-abelian-groups
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the direct sum is the coproduct of abelian groups).** Let $A_i$ ($i \in I$) and $B$ be abelian groups, written additively. For every family of homomorphisms $\varphi_i : A_i \to B$ there is exactly one homomorphism $\varphi : \bigoplus_i A_i \to B$ with $\varphi \circ \iota_i = \varphi_i$ for every $i$, namely
+
+  $$\varphi(f) = \sum_{i \in \operatorname{supp} f} \varphi_i(f(i)) .$$
+
+  For abelian groups $A$ and $B$, the set $\operatorname{Hom}(A, B)$ of homomorphisms is an abelian group under $(\varphi + \psi)(a) = \varphi(a) + \psi(a)$; the sum of two homomorphisms is a homomorphism because $B$ is abelian. With this structure,
+
+  $$\Phi : \operatorname{Hom}\Bigl(\bigoplus_{i \in I} A_i,\ B\Bigr) \to \prod_{i \in I} \operatorname{Hom}(A_i, B), \qquad \varphi \mapsto (\varphi \circ \iota_i)_{i \in I},$$
+
+  is an isomorphism of groups. Maps *into* the product of the $A_i$ are families of maps by [[grp.products.product-universal-property-family]]; maps *out of* the direct sum are families of maps by this theorem. The product with the embeddings $\iota_i$ is not a coproduct of abelian groups when infinitely many $A_i$ are non-trivial, because uniqueness fails. The direct sum is a subgroup of the abelian group $\prod_i A_i$, so the quotient $\prod_i A_i / \bigoplus_i A_i$ is an abelian group, and the quotient map $q$ onto it and the zero map $\prod_i A_i \to \prod_i A_i / \bigoplus_i A_i$ agree on every $\iota_i(A_i)$, since each lies in the direct sum. They are different, because $\bigoplus_i A_i \neq \prod_i A_i$ by part 3 of [[grp.products.direct-sum]] (whose proof uses the axiom of choice), so $q$ is not zero. The case of countably many copies of $C_2$, where no choice is needed, is [[grp.products.false-map-out-of-product-determined-by-factors]].
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 192
+  last: 202
+references:
+- grp.products.direct-sum
+- grp.products.false-map-out-of-product-determined-by-factors
+- grp.products.product-universal-property-family

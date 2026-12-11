@@ -1,0 +1,28 @@
+id: x.tech.fibres-are-cosets.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The tempting route is a homomorphism with kernel $H$, but the natural candidate, $G \to G/H$, is a homomorphism only once $H$ is known to be normal. Without a map, the proof compares the two partitions of $G$ into cosets.
+
+  **Answer.** E, C, F, A, D. Lines B and G do not belong.
+
+  E describes the left cosets; C does the same for right cosets ([[grp.cosets.left-right-bijection]] gives equally many) and refers back to E; F combines them; A uses F to get $gH = Hg$; D finishes. Line B is circular: $G/H$ is a group, and $G \to G/H$ a homomorphism, only when $H$ is normal, which is what is to be proved. Line G is false: in $\mathbb{Z}/4$ the subgroup $\lbrace 0, 2 \rbrace$ has index $2$, and $1$ lies outside it with order $4$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 438
+  last: 463
+solves: x.tech.fibres-are-cosets.11
+techniques: []
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- grp.cosets.left-right-bijection
+annotations:
+  technique_note:
+  - None from the registry. The proof compares two partitions of $G$, into left and into right cosets,
+    and uses no map.
+  related_uses:
+  - '[[grp.cosets.index-two-normal]]; [[grp.cosets.index-two-contains-squares]]; [[grp.actions.smallest-prime-index]],
+    which generalises the statement by a different route.'

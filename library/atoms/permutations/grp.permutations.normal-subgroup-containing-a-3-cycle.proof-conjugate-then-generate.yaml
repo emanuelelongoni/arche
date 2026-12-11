@@ -1,0 +1,40 @@
+id: grp.permutations.normal-subgroup-containing-a-3-cycle.proof-conjugate-then-generate
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the lemma on $3$-cycles.**
+
+  *Idea.* One $3$-cycle in a normal subgroup brings all of its conjugates with it. For $n \ge 5$ those are all the $3$-cycles, and the $3$-cycles generate $A_n$.
+
+  Let $x$ be a $3$-cycle in $N$, and let $y$ be any $3$-cycle in $S_n$. Since $n \ge 5$, there is an even permutation $g$ with $g x g^{-1} = y$ ([[grp.permutations.three-cycles-conjugate-in-an]]). Because $g \in A_n$ and $N$ is normal in $A_n$, the conjugate $g x g^{-1}$ lies in $N$ ([[grp.cosets.normal-subgroup]]). So $y \in N$: every $3$-cycle lies in $N$.
+
+  $N$ is a subgroup, so it contains every product of $3$-cycles. Every element of $A_n$ is a product of $3$-cycles ([[grp.permutations.an-generated-by-3-cycles]]). Hence $A_n \subseteq N$, and so $N = A_n$. $\blacksquare$
+
+
+  *Where $n \ge 5$ is used.* Only in the first step. The even conjugator of [[grp.permutations.three-cycles-conjugate-in-an]] is found by taking any conjugator and, if it is odd, multiplying it by a transposition of two points that the $3$-cycle fixes; that needs two points outside the $3$-cycle, so five points in all. In $A_4$ the eight $3$-cycles form two classes, and the step fails as stated, although the conclusion of the lemma is still true there (Exercise 3(c)).
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 188
+  last: 201
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.permutations.three-cycles-conjugate-in-an]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.an-generated-by-3-cycles
+  citation: '[[grp.permutations.three-cycles-conjugate-in-an]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.three-cycles-conjugate-in-an
+  citation: '[[grp.permutations.three-cycles-conjugate-in-an]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.permutations.normal-subgroup-containing-a-3-cycle
+references:
+- grp.cosets.normal-subgroup
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.three-cycles-conjugate-in-an
+annotations:
+  uses_note:
+  - '[[grp.permutations.three-cycles-conjugate-in-an]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

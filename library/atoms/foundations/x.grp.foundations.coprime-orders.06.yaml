@@ -1,0 +1,22 @@
+id: x.grp.foundations.coprime-orders.06
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 6.** The following argument claims that in every group $G$ the set $T(G)$ of elements of finite order is a subgroup. Exactly one step is wrong. Which, and why? Give a group in which the conclusion fails, and say for which groups the argument is valid.
+
+  (1) $e$ has order $1$, so $e \in T(G)$.
+  (2) If $a \in T(G)$ then $a^{-1}$ has the same order as $a$, so $a^{-1} \in T(G)$.
+  (3) Let $a, b \in T(G)$ with orders $m, n$, and put $N = mn$. Then $a^N = (a^m)^n = e$ and $b^N = (b^n)^m = e$.
+  (4) Hence $(ab)^N = a^N b^N = e$.
+  (5) So $ab$ has finite order, and $ab \in T(G)$.
+  (6) By (1), (2) and (5), $T(G)$ is a subgroup.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 720
+  last: 742
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

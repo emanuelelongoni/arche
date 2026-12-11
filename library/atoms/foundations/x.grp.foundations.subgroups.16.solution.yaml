@@ -1,0 +1,45 @@
+id: x.grp.foundations.subgroups.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Each $G_i$ is a subgroup of each later $G_j$.* By induction on $j \ge i$: $G_i \le G_i$, and if $G_i \le G_j$ then $G_i \le G_{j+1}$ because $G_j \le G_{j+1}$ and $\le$ is transitive (the remark on subgroups of subgroups under [[grp.foundations.subgroup]]). In particular, for $a, b \in G_i$ and $j \ge i$, the product of $a$ and $b$ in $G_j$ equals their product in $G_i$.
+
+  *Definition of the product.* For $a, b \in U$ choose $i$ with $a, b \in G_i$; one exists, since $a \in G_k$ and $b \in G_l$ for some $k, l$, and both lie in $G_{\max(k, l)}$. Let $a \cdot b$ be their product in $G_i$.
+
+  *It does not depend on the choice.* If $a, b \in G_i$ and $a, b \in G_j$ with $i \le j$, then by the first paragraph the product in $G_i$ equals the product in $G_j$. So any two choices give the same element.
+
+  *Associativity.* For $a, b, c \in U$, choose one $i$ with $a, b, c \in G_i$. All the products in $(a \cdot b) \cdot c$ and $a \cdot (b \cdot c)$ may be computed in $G_i$, where they agree because $G_i$ is a group.
+
+  *Identity.* Let $e_i$ be the identity of $G_i$. Since $G_i \le G_{i+1}$, [[grp.foundations.subgroup-identity]] gives $e_i = e_{i+1}$. So all the $G_i$ have the same identity $e$. For $a \in U$, choose $i$ with $a \in G_i$; then $e \cdot a = a = a \cdot e$, computed in $G_i$.
+
+  *Inverses.* For $a \in G_i$, its inverse $a'$ in $G_i$ satisfies $a \cdot a' = e = a' \cdot a$, computed in $G_i$.
+
+  So $U$ is a group. Each $G_i$ is closed under the product of $U$, and the restriction of that product to $G_i$ is the product of $G_i$, under which $G_i$ is a group; so $G_i \le U$.
+
+  *Uniqueness.* Let $\ast$ be any operation on $U$ making $U$ a group with every $G_i$ a subgroup. For $a, b \in U$, choose $i$ with $a, b \in G_i$. Since $G_i$ is a subgroup of $(U, \ast)$, the operation $\ast$ restricted to $G_i$ is the operation of $G_i$, so $a \ast b$ is the product of $a$ and $b$ in $G_i$, which is $a \cdot b$. So $\ast = \cdot$. $\blacksquare$
+
+  When all the $G_i$ are subgroups of one group $G$, the operation found here is that of $G$, and the exercise reduces to [[grp.foundations.union-of-chain]].
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 978
+  last: 1007
+solves: x.grp.foundations.subgroups.16
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]: the product is defined by choosing a member $G_i$ containing
+    both factors, and two choices are shown to agree.'
+references:
+- grp.foundations.subgroup
+- grp.foundations.subgroup-identity
+- grp.foundations.union-of-chain
+- grp.zoo.q-and-q-mod-z
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]: the product is defined by choosing a member $G_i$ containing both
+    factors, and two choices are shown to agree.'
+  related_uses:
+  - The same construction makes the Prüfer group, the union of the cyclic groups of order $p^k$ ([[grp.zoo.q-and-q-mod-z]]),
+    and the groups $S_\infty$ of permutations of $\lbrace 1, 2, 3, \dots \rbrace$ moving finitely many
+    points, the union of the $S_n$. It is the simplest case of a direct limit.

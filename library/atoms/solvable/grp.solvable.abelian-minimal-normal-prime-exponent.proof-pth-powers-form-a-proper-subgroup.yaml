@@ -1,0 +1,33 @@
+id: grp.solvable.abelian-minimal-normal-prime-exponent.proof-pth-powers-form-a-proper-subgroup
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the theorem on abelian minimal normal subgroups: the $p$-th powers.**
+
+  *Idea.* Raising to the $p$-th power is a homomorphism of the abelian group $A$ with a non-trivial kernel, so its image is a proper subgroup. The image is normal in $G$, so it is trivial.
+
+  *Proof.* As in Proof A, $A \ne 1$ and there is a prime $p$ and an element $b \in A$ of order $p$. The map $\pi : A \to A$, $x \mapsto x^p$, is a homomorphism because $A$ is abelian: $(xy)^p = x^p y^p$. Its kernel contains $b \ne e$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), its image $A^p = \lbrace x^p : x \in A \rbrace$ is a subgroup of order $|A| / |\ker \pi| < |A|$, so $A^p \ne A$.
+
+  $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^p$, and $gxg^{-1} \in A$ because $A \trianglelefteq G$. So $A^p$ is a normal subgroup of $G$ contained in $A$ and different from $A$. By the minimality of $A$, $A^p = 1$: $x^p = e$ for every $x \in A$. The rest is as at the end of Proof A. $\blacksquare$
+
+
+  *Comparing the two proofs.* Both look at the same map, $x \mapsto x^p$, which is an endomorphism of $A$ that commutes with conjugation by every $g \in G$; for such a map both the kernel and the image are normal in $G$. Proof A uses the kernel and Proof B the image, so they are one idea in two packagings. They use finiteness differently. Proof A needs only one element of prime order in $A$: it shows that an abelian minimal normal subgroup containing an element of prime order $p$ has exponent $p$, finite or not. Proof B needs, in addition, that a homomorphism of $A$ with non-trivial kernel is not onto, which is a counting argument and fails for infinite groups: on $\mathbb{Q}/\mathbb{Z}$ the map $x \mapsto 2x$ has kernel of order $2$ and is onto. The same shape of argument, "a map that commutes with the action has invariant kernel and image", is Schur's lemma in the theory of representations.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 199
+  last: 212
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.solvable.abelian-minimal-normal-prime-exponent
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - Direct.

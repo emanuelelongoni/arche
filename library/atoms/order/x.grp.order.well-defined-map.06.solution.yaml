@@ -1,0 +1,36 @@
+id: x.grp.order.well-defined-map.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) If the rule is a map, apply it to the two names $0$ and $m$ of $[0]_m$: then $[0]_n = [km]_n$, so $n$ divides $km$. Conversely, if $n$ divides $km$ and $x' = x + am$ is another name of $[x]_m$, then $kx' = kx + a(km)$ and $[kx']_n = [kx]_n$.
+
+  (b) Two maps are equal when they agree on $[1]_m$, since then they agree on every $[x]_m$ ($[kx]_n$ is determined by $[k]_n$ and $x$); and they agree on $[1]_m$ exactly when $[k]_n = [k']_n$. So the maps of this form correspond to the residues $k$ modulo $n$ with $n \mid km$. Let $d = \gcd(m, n)$ and write $m = d m_1$, $n = d n_1$ with $\gcd(m_1, n_1) = 1$. Then $n \mid km$ means $d n_1 \mid k d m_1$, that is $n_1 \mid k m_1$, that is $n_1 \mid k$, since $n_1$ is coprime to $m_1$. Among $0, 1, \dots, n - 1$ the multiples of $n_1$ are $0, n_1, 2n_1, \dots, (d - 1)n_1$: there are $d$ of them.
+
+  (c) Let $h$ be a homomorphism and write $h([1]_m) = [k]_n$. For $x \ge 0$, $[x]_m$ is the sum of $x$ copies of $[1]_m$, so $h([x]_m)$ is the sum of $x$ copies of $[k]_n$, which is $[kx]_n$. A homomorphism sends inverses to inverses, so the same holds for $x < 0$. So $h$ is the map of (a) for this $k$.
+
+  Conversely, each map of (a) is a homomorphism, because it is induced by the homomorphism $x \mapsto [kx]_n$ of $\mathbb{Z}$, which is constant on the classes modulo $m$ exactly when its kernel contains $m\mathbb{Z}$, that is when $n \mid km$; the induced map then satisfies $[k(x + y)]_n = [kx]_n + [ky]_n$. So there are exactly $\gcd(m, n)$ homomorphisms $\mathbb{Z}/m \to \mathbb{Z}/n$. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 572
+  last: 595
+solves: x.grp.order.well-defined-map.06
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
+references:
+- grp.abelian.dual-group
+- grp.foundations.cyclic-group
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
+  related_uses:
+  - 'The criterion in (a) is the case $N = m\mathbb{Z}$ of [[grp.homs.quotient-universal-property]]: the
+    homomorphism $x \mapsto [kx]_n$ of $\mathbb{Z}$ is trivial on $m\mathbb{Z}$ exactly when $n \mid km$.
+    Determining a homomorphism by the image of a generator is [[grp.foundations.cyclic-group]]; the count
+    reappears in the dual group of a finite abelian group ([[grp.abelian.dual-group]]).'

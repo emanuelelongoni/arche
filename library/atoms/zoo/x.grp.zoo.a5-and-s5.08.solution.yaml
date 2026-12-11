@@ -1,0 +1,26 @@
+id: x.grp.zoo.a5-and-s5.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** A, D, B, C. The lines E and F do not belong.
+
+  A gives two elements that do not commute, which D turns into a non-trivial commutator; "hence" ties D to A. B adds the second property needed ("moreover" places it after a first one), and C combines the two with the simplicity of $A_5$ ([[grp.zoo.a5-normal-subgroups]]).
+
+  E is false: the index of $A_5$ in $S_5$ says nothing about $A_5 / A_5'$, which is trivial. F is false in its premise, since the double transpositions are not squares in $A_5$ (Exercise 5), and the step from squares to commutators would not follow anyway.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 737
+  last: 761
+solves: x.grp.zoo.a5-and-s5.08
+techniques: []
+references:
+- grp.permutations.commutators-in-sn
+- grp.zoo.a5-normal-subgroups
+- grp.zoo.false-derived-subgroup-is-always-proper
+annotations:
+  technique_note:
+  - None from the registry. The proof applies the definition of a simple group to one normal subgroup.
+  related_uses:
+  - '[[grp.zoo.false-derived-subgroup-is-always-proper]]; the same argument shows that every non-abelian
+    simple group equals its derived subgroup; [[grp.permutations.commutators-in-sn]] for $S_n$.'

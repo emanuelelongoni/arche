@@ -1,0 +1,25 @@
+id: x.grp.linear.plane-isometries.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** The missing expression is $\tfrac12\bigl(|x|^2 + |y|^2 - |x - y|^2\bigr)$. The rule accepts any expression of the same shape whose three terms are equal, term by term, to $|x|^2$, $|y|^2$ and $|x - y|^2$, for instance with $d(x, y)^2$ in place of $|x - y|^2$. An expression such as $x_1 y_1 + x_2 y_2$ is equal in value but is not a term-by-term rewriting, so it does not answer the question as posed.
+
+  The reasons for the two equalities on either side, which the answer does not ask for, are these. The first equality is the identity $|u - w|^2 = |u|^2 + |w|^2 - 2\, u \cdot w$, solved for $u \cdot w$, with $u = s(x)$ and $w = s(y)$. The step to the missing expression replaces each term: $|s(x)| = d(s(x), s(0)) = d(x, 0) = |x|$ because $s(0) = 0$, likewise $|s(y)| = |y|$, and $|s(x) - s(y)| = d(s(x), s(y)) = d(x, y) = |x - y|$ because $s$ is an isometry. The last equality is the same identity as the first, for $x$ and $y$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 475
+  last: 493
+solves: x.grp.linear.plane-isometries.02
+techniques: []
+references:
+- grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved
+- grp.linear.orthogonal-group
+annotations:
+  technique_note:
+  - None from the registry. The step expands a squared distance and uses the definition of an isometry.
+  related_uses:
+  - This is the first step of [[grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved]].
+    The same polarisation recovers a bilinear form from its quadratic form in any characteristic other
+    than $2$; it is why $O_n$, defined by $A^{\mathsf{T}} A = I$ (the matrix form of preserving the dot
+    product), is also the group of linear maps that preserve length ([[grp.linear.orthogonal-group]]).

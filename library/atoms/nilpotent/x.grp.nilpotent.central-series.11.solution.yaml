@@ -1,0 +1,35 @@
+id: x.grp.nilpotent.central-series.11.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Induct on $n$ in the strong form: let $n \ge 0$ and assume the inequality, for all $i$, for every group of order $p^m$ with $m < n$. For $n = 0$ the group is trivial and there is nothing to prove. Let $n \ge 1$. The centre $Z = Z(G)$ is non-trivial ([[grp.pgroups.centre-nontrivial]]), so by Lagrange's theorem $\lvert Z \rvert = p^k$ with $k \ge 1$, and $\bar G = G/Z$ has order $p^{n-k}$ with $n - k < n$. For $i = 0$ the inequality reads $1 \ge 1$. For $i \ge 1$, part 3 of [[grp.nilpotent.upper-central-series]] gives $Z_i(G)/Z = Z_{i-1}(\bar G)$, which by the induction hypothesis for $m = n - k$ has order at least $p^{\min(i-1, n-k)}$. So
+
+  $$\lvert Z_i(G) \rvert \ge p^{k + \min(i-1, n-k)} = p^{\min(i - 1 + k, n)} \ge p^{\min(i, n)},$$
+
+  using $k \ge 1$. With $i = n$, $\lvert Z_n(G) \rvert \ge p^n = \lvert G \rvert$, so $Z_n(G) = G$. $\blacksquare$
+
+  So every finite $p$-group has a central series, of length at most $n$. Finiteness is used: there are infinite groups in which every element has order a power of $p$ and the centre is trivial ([[grp.pgroups.false-infinite-p-group-has-centre]]).
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 687
+  last: 706
+solves: x.grp.nilpotent.central-series.11
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: '[[tech.induct-through-the-centre]].'
+references:
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall
+- grp.nilpotent.upper-central-series
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.false-infinite-p-group-has-centre
+- grp.pgroups.subgroups-of-every-order
+- tech.induct-through-the-centre
+annotations:
+  technique_note:
+  - '[[tech.induct-through-the-centre]].'
+  related_uses:
+  - This is [[grp.nilpotent.p-groups-nilpotent]]; the other way to say it, that each non-trivial $p$-group
+    $G/Z_i$ has a non-trivial centre so the upper series cannot stall, is [[grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall]].
+    The same induction gives subgroups of every order in a $p$-group ([[grp.pgroups.subgroups-of-every-order]]).

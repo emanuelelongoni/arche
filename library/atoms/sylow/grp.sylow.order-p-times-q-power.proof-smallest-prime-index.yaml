@@ -1,0 +1,34 @@
+id: grp.sylow.order-p-times-q-power.proof-smallest-prime-index
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B for order $p q^k$: index the smallest prime.**
+
+  *Idea.* The Sylow $q$-subgroup has prime index, and that prime is the smallest one dividing $|G|$.
+
+  Let $Q \in \mathrm{Syl}_q(G)$, so $|Q| = q^k$ and $[G : Q] = p$ by [[grp.cosets.lagrange]]. The primes dividing $|G|$ are $p$ and $q$, and $p < q$, so $p$ is the smallest. By [[grp.actions.smallest-prime-index]], $Q$ is normal, and by [[grp.sylow.normal-iff-unique]] it is the only Sylow $q$-subgroup. $\blacksquare$
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 213
+  last: 229
+cited_uses:
+- atom: grp.actions.smallest-prime-index
+  citation: '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.order-p-times-q-power
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.lagrange
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,33 @@
+id: x.grp.actions.actions.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** B, F, A, C, E, G. Lines D and H do not belong.
+
+  B introduces $K$. F says $K$ is normal, which A needs before it can use simplicity; A begins "So". C refers to "the second case" of A. E concludes from A and C. G uses the faithfulness reached in E, and is part 3 of [[grp.actions.quotient-acts-faithfully]].
+
+  Line D is false: the identity of any group has order $1$, which is not prime, and in the simple group $A_6$ the element $(1\,2\,3\,4)(5\,6)$ has order $4$. Its conclusion is not needed either. Line H is false in general: the kernel is the intersection of the stabilisers, not one of them ([[grp.actions.false-kernel-is-some-stabiliser]]); and its conclusion is not needed.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 551
+  last: 577
+solves: x.grp.actions.actions.11
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.show-normal-as-a-kernel]], [[tech.list-the-possible-kernels]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.false-kernel-is-some-stabiliser
+- grp.actions.n-factorial
+- grp.actions.quotient-acts-faithfully
+- grp.sylow.simple-of-order-60
+- tech.list-the-possible-kernels
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - The same argument gives the n! theorem for a subgroup of index $n$ ([[grp.actions.n-factorial]]),
+    and it is how a simple group of order $60$ is shown to have no subgroup of index less than $5$ ([[grp.sylow.simple-of-order-60]]).

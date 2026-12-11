@@ -1,0 +1,38 @@
+id: x.tech.distinguish-by-an-invariant.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Four abelian groups of order $24$. Some may be isomorphic and some not, so two tools are needed: an invariant to separate, and a construction to join. Count involutions first, because that is cheap in a product: $2(x_1, \dots, x_r) = 0$ exactly when each $2x_i = 0$.
+
+  **Answer.** Three classes: $\lbrace \mathbb{Z}/2 \times \mathbb{Z}/12,\ \mathbb{Z}/4 \times \mathbb{Z}/6 \rbrace$, $\lbrace \mathbb{Z}/24 \rbrace$ and $\lbrace \mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/6 \rbrace$.
+
+  *Separating.* In $\mathbb{Z}/m$ with $m$ even the solutions of $2x = 0$ are $0$ and $m/2$. So the numbers of solutions of $2x = 0$ are $2 \times 2 = 4$, $2 \times 2 = 4$, $2$ and $2 \times 2 \times 2 = 8$, and the numbers of involutions are $3$, $3$, $1$ and $7$. The number of involutions is an invariant ([[grp.classification.standard-invariants]]), so $\mathbb{Z}/24$ and $\mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/6$ are isomorphic to no other group on the list.
+
+  *Joining.* By [[grp.products.crt]], $\mathbb{Z}/12 \cong \mathbb{Z}/4 \times \mathbb{Z}/3$ and $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$, because $\gcd(4, 3) = \gcd(2, 3) = 1$. Since direct products may be rearranged and regrouped up to isomorphism ([[grp.products.product-commutative-associative]]),
+
+  $$\mathbb{Z}/2 \times \mathbb{Z}/12 \cong \mathbb{Z}/2 \times \mathbb{Z}/4 \times \mathbb{Z}/3 \cong \mathbb{Z}/4 \times (\mathbb{Z}/2 \times \mathbb{Z}/3) \cong \mathbb{Z}/4 \times \mathbb{Z}/6 .$$
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 286
+  last: 309
+solves: x.tech.distinguish-by-an-invariant.01
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] for the two groups set apart. The isomorphism is [[grp.products.crt]]
+    applied to one factor at a time; it is a construction and no technique from the registry.'
+references:
+- grp.abelian.eg-order-540
+- grp.abelian.invariant-factors
+- grp.classification.standard-invariants
+- grp.products.crt
+- grp.products.product-commutative-associative
+- tech.distinguish-by-an-invariant
+- x.grp.products.crt.03
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] for the two groups set apart. The isomorphism is [[grp.products.crt]]
+    applied to one factor at a time; it is a construction and no technique from the registry.'
+  related_uses:
+  - '[[grp.abelian.invariant-factors]], where every abelian group gets one normal form and these questions
+    become comparisons of lists; [[x.grp.products.crt.03]]; [[grp.abelian.eg-order-540]].'

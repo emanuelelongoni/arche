@@ -1,0 +1,31 @@
+id: x.grp.cosets.normal-calculus.20.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  The normal subgroups of $D_n$ are the subgroups of the rotation group $R = \langle r \rangle$, the whole group, and, when $n$ is even, $P = \langle r^2, s \rangle$ and $P' = \langle r^2, rs \rangle$, each of order $n$ ([[x.grp.cosets.normal-subgroups.18]]).
+
+  *If $4 \mid n$, there is a failure.* Let $N = P = \langle r^2, s \rangle$, normal in $D_n$, and $K = \langle r^4, s \rangle$. In $D_n$, the rotations of $K$ are the powers of $r^4$, of which there are $n/4$, and $K = \langle r^4 \rangle \cup \langle r^4 \rangle s$ has $n/2$ elements. $K \trianglelefteq N$: on the generators $r^2, s$ of $N$ and $r^4, s$ of $K$, $r^2 r^4 r^{-2} = r^4$, $s r^4 s^{-1} = r^{-4}$, $r^2 s r^{-2} = r^4 s$ and $s s s^{-1} = s$ all lie in $K$, which suffices in a finite group ([[grp.cosets.normality-on-generators]]). But $r s r^{-1} = r^2 s$, and $r^2 s \in K$ would need $r^2 \in \langle r^4 \rangle$, that is $2 \equiv 4t \pmod n$ for some $t$, impossible because $4 \mid n$ makes $4t \bmod n$ divisible by $4$. So $K \trianglelefteq N \trianglelefteq D_n$ and $K$ is not normal in $D_n$. (For $n = 4$, $K = \langle s \rangle$: the pair.)
+
+  *If $4 \nmid n$, normality is transitive.* Let $K \trianglelefteq N \trianglelefteq D_n$. If $N = D_n$, then $K \trianglelefteq D_n$. If $N \le R$, then $N$ is a subgroup of the cyclic normal subgroup $R$ and $K$ is a subgroup of $R$, so $K \trianglelefteq D_n$ by [[grp.cosets.subgroup-of-normal-cyclic]]. Otherwise $n$ is even and $N$ is $P$ or $P'$. Write $n = 2m$; since $4 \nmid n$, $m$ is odd, and $m \ge 3$ because $n \ge 3$ and $n$ even with $4 \nmid n$ gives $n \ge 6$. The group $N$ is a dihedral group of order $2m$ with rotation $\rho = r^2$ of order $m$ and reflection $s$ (or $rs$). By [[x.grp.cosets.normal-subgroups.18]] applied to $D_m$ with $m$ odd, the normal subgroups of $N$ are the subgroups of $\langle \rho \rangle$ and $N$ itself. The subgroups of $\langle \rho \rangle \le R$ are normal in $D_n$ as before, and $N$ is normal in $D_n$. So $K \trianglelefteq D_n$. $\blacksquare$
+
+  The script checks the equivalence for $3 \le n \le 16$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 952
+  last: 971
+solves: x.grp.cosets.normal-calculus.20
+techniques: []
+references:
+- grp.cosets.normality-on-generators
+- grp.cosets.subgroup-of-normal-cyclic
+- grp.zoo.dn
+- x.grp.cosets.normal-subgroups.18
+annotations:
+  technique_note:
+  - None from the registry. The solution sorts the normal subgroups of $D_n$ by the known list, settles
+    all but one case with the theorem on cyclic normal subgroups, and in the last case writes down the
+    failing subgroup $\langle r^4, s \rangle$.
+  related_uses:
+  - Exercise 17(b) passes in the same way between a subgroup and the whole group; [[grp.zoo.dn]] collects
+    the subgroups of $D_n$.

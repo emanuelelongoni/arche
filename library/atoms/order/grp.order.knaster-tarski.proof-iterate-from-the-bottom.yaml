@@ -1,0 +1,47 @@
+id: grp.order.knaster-tarski.proof-iterate-from-the-bottom
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 1 (and dually of statement 2), for a finite lattice, a lattice with the ascending chain condition, or a map that preserves suprema of increasing sequences (dually: the descending chain condition, or a map that preserves infima of decreasing sequences): iterate from the bottom.**
+
+  *Idea.* Start at the least element $0$ and apply $f$ again and again. The values climb, and where they stop climbing they have reached a fixed point, which lies below every other fixed point because the climb never passes one.
+
+  Let $0$ and $1$ be the least and greatest elements of $L$ ([[grp.order.complete-lattice]], statement 3), and write $c_n = f^n(0)$, so $c_0 = 0$ and $c_{n+1} = f(c_n)$.
+
+  *The values climb and stay below every fixed point.* $c_0 = 0 \le c_1$ because $0$ is least. If $c_n \le c_{n+1}$ then $c_{n+1} = f(c_n) \le f(c_{n+1}) = c_{n+2}$, since $f$ is order-preserving. So by induction on $n$, $c_0 \le c_1 \le c_2 \le \cdots$. Let $q$ be a fixed point. Then $c_0 = 0 \le q$, and if $c_n \le q$ then $c_{n+1} = f(c_n) \le f(q) = q$. So by induction $c_n \le q$ for every $n$.
+
+  *Case 1: $L$ finite.* The $c_n$ lie in a finite set, so $c_i = c_j$ for some $i < j$. Then $c_i \le c_{i+1} \le c_j = c_i$, so $c_{i+1} = c_i$ by antisymmetry: $p = c_i$ is a fixed point. It lies below every fixed point, so it is the least fixed point. Starting from $1$ and going down gives the greatest fixed point, by the same argument in $L^{\mathrm{op}}$. When $L$ is infinite, the two halves need different hypotheses. With the ascending chain condition ([[grp.order.chain-conditions]]) the increasing sequence $c_n$ is eventually constant, and the same argument gives the least fixed point. Dually, with the descending chain condition the decreasing sequence $f^n(1)$ is eventually constant and gives the greatest fixed point. The ascending chain condition alone does not make the descent from the top stop: the chain $\lbrace -\infty \rbrace \cup \lbrace \dots, -2, -1, 0 \rbrace$, with $-\infty$ below every integer, is complete and has the ascending chain condition, the map $f(n) = n - 1$, $f(-\infty) = -\infty$ is order-preserving, its only fixed point is $-\infty$, and the iterates of $f$ from the top element, the integers $0, -1, -2, \dots$, never become constant. (Here the infimum of the descent, $-\infty$, is still the greatest fixed point; the second example after the proof (the chain $\bot' < \bot < \cdots < 0$) is a chain with the ascending chain condition in which it is not.)
+
+  *Case 2: $f$ preserves suprema of increasing sequences*, that is, $f(\bigvee_n a_n) = \bigvee_n f(a_n)$ whenever $a_0 \le a_1 \le \cdots$. Let $p = \bigvee_n c_n$. Then $f(p) = \bigvee_n f(c_n) = \bigvee_n c_{n+1}$. The set $\lbrace c_{n+1} : n \ge 0 \rbrace$ has the same upper bounds as $\lbrace c_n : n \ge 0 \rbrace$, because the only element missing is $c_0 = 0$, which lies below everything; so the two suprema are equal and $f(p) = p$. Every fixed point $q$ is an upper bound of all the $c_n$, so $p \le q$. Dually, if $f$ preserves infima of decreasing sequences, the infimum of the $f^n(1)$ is the greatest fixed point.
+
+  Case 1 for the ascending chain condition is a special case of Case 2. Under that condition every order-preserving $f$ preserves suprema of increasing sequences: an increasing sequence $a_0 \le a_1 \le \cdots$ is constant from some $a_N$ on, so its supremum is $a_N$, and $f(a_0) \le f(a_1) \le \cdots$ is constant equal to $f(a_N)$ from the same point, so its supremum is $f(a_N)$. A finite lattice has both chain conditions. $\blacksquare$
+
+  When none of these hypotheses holds, the supremum of the climb need not be a fixed point. Let $L$ be the chain $0 < 1 < 2 < \cdots < \omega < \omega'$, the natural numbers with two elements put on top, and let $f(n) = n + 1$, $f(\omega) = \omega'$, $f(\omega') = \omega'$. $L$ is complete. A subset $S$ has supremum $\omega'$ if it contains $\omega'$; otherwise $\omega$ if it contains $\omega$ or infinitely many natural numbers; otherwise it is a finite set of natural numbers, with supremum its largest element, or $0$ if it is empty. A non-empty subset has a least element, which is its infimum, and $\bigwedge \varnothing = \omega'$. And $f$ is order-preserving. The climb from $0$ gives $c_n = n$, with supremum $\omega$, and $f(\omega) = \omega' \ne \omega$. The least fixed point is $\omega'$, reached only by continuing the climb past $\omega$. Here no hypothesis of Proof B holds: $L$ is infinite, the strictly increasing sequence $0 < 1 < 2 < \cdots$ shows that it lacks the ascending chain condition, and $f$ does not preserve the supremum of that sequence, since $f(\omega) = \omega'$ while the supremum of $1, 2, 3, \dots$ is $\omega$.
+
+  The same example in the dual order shows that preserving suprema of increasing sequences gives statement 1 only. Let $L$ be the chain $\bot' < \bot < \cdots < -2 < -1 < 0$, the non-positive integers with two elements put below, and let $f(n) = n - 1$, $f(\bot) = \bot'$, $f(\bot') = \bot'$. This is the previous chain and map with the order reversed, so $L$ is complete and $f$ is order-preserving. $L$ has the ascending chain condition: in an increasing sequence, once a term is an integer $a_k$, the later terms lie among the finitely many integers from $a_k$ to $0$, and before that they lie in $\lbrace \bot', \bot \rbrace$; so an increasing sequence takes finitely many values and is eventually constant. So $f$ preserves suprema of increasing sequences, by the remark at the end of the proof. But the descent from the top is $0, -1, -2, \dots$, its infimum is $\bot$, and $f(\bot) = \bot' \ne \bot$. The greatest fixed point is $\bot'$, the only one.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 328
+  last: 351
+cited_uses:
+- atom: grp.order.chain-conditions
+  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
+    [[grp.order.chain-conditions]] (for infinite $L$).'
+- atom: grp.order.complete-lattice
+  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
+    [[grp.order.chain-conditions]] (for infinite $L$).'
+- atom: grp.order.order-preserving-map
+  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
+    [[grp.order.chain-conditions]] (for infinite $L$).'
+legacy_target: grp.order.knaster-tarski
+references:
+- grp.order.chain-conditions
+- grp.order.complete-lattice
+- grp.order.order-preserving-map
+annotations:
+  uses_note:
+  - '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
+    [[grp.order.chain-conditions]] (for infinite $L$).'
+  packaging:
+  - Induction on $n$, then the pigeonhole principle (Case 1) or a limit (Case 2).

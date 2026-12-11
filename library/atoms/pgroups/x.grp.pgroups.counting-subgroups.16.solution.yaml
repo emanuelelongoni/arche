@@ -1,0 +1,49 @@
+id: x.grp.pgroups.counting-subgroups.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) By a computer count:
+
+  | Group | $s_1, s_2, \dots$ | Modulo 9 |
+  |---|---|---|
+  | $C_9 \times C_3$ | 4, 4 | 4, 4 |
+  | $C_3^3$ | 13, 13 | 4, 4 |
+  | $\mathrm{He}_3$ | 13, 4 | 4, 4 |
+  | $C_9 \rtimes C_3$ | 4, 4 | 4, 4 |
+  | $C_3^4$ | 40, 130, 40 | 4, 4, 4 |
+  | $C_9 \times C_9$ | 4, 13, 4 | 4, 4, 4 |
+  | $\mathrm{He}_3 \times C_3$ | 40, 49, 13 | 4, 4, 4 |
+  | $C_3 \wr C_3$ | 22, 22, 4 | 4, 4, 4 |
+
+  (b) *Conjecture.* For an odd prime $p$ and a non-cyclic group $G$ of order $p^n$, $s_k(G) \equiv 1 + p \pmod{p^2}$ for every $k$ with $0 < k < n$. (For cyclic groups every count is $1$, and for $k = 0$ or $k = n$ the count is $1$.)
+
+  (c) For $k = n - 1$ the subgroups of order $p^{n-1}$ are the maximal subgroups, and there are $(p^d - 1)/(p - 1) = 1 + p + p^2 + \cdots + p^{d-1}$ of them, with $d = d(G)$ ([[grp.pgroups.maximal-subgroup-count]]). $G$ is not cyclic, so $d \ge 2$ ([[grp.pgroups.cyclic-iff-one-maximal]]), and every term from $p^2$ on is divisible by $p^2$. So $s_{n-1}(G) \equiv 1 + p \pmod{p^2}$, for every prime $p$, including $2$. $\blacksquare$
+
+  (d) For $p = 2$ and $k = 1$ the conjecture fails: $D_4$ has $5$ subgroups of order $2$ and $Q_8$ has $1$, while $1 + p = 3$ and $5 \equiv 1 \not\equiv 3 \pmod 4$. For $k = n - 1$ (c) applies: $D_4$ and $Q_8$ each have $3$ maximal subgroups, which is $3$.
+
+  *What else a reader might find.* For odd $p$ the conjecture holds for every $k$; it is a known theorem on $p$-groups, and its proof needs more than this lesson. For $k = 1$ it can be restated through elements: since $p - 1$ is invertible modulo $p^2$ and $(p - 1)(1 + p) = p^2 - 1$, the number of subgroups of order $p$ is $1 + p$ modulo $p^2$ exactly when the number of elements of order $p$ is $-1$ modulo $p^2$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 723
+  last: 758
+solves: x.grp.pgroups.counting-subgroups.16
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.tabulate-and-guess]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.false-count-mod-p-squared
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.order-p-cubed
+- tech.do-linear-algebra-over-fp
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The congruence modulo $p$ is [[grp.pgroups.counting-subgroups]]; the false statement [[grp.pgroups.false-count-mod-p-squared]]
+    shows why $1$ is the wrong guess modulo $p^2$; the groups of order $27$ are [[grp.pgroups.order-p-cubed]].

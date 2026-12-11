@@ -1,0 +1,43 @@
+id: grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the theorem on determinants: one prime at a time, then column operations.**
+
+  *Idea.* A basis of $\mathbb{Z}^n$ stays a spanning set after reduction modulo any prime $p$, so $p$ cannot divide the determinant. Conversely, Euclid's algorithm run on the columns brings $M$ to triangular form without changing the subgroup the columns generate, and the columns of a triangular integer matrix of determinant $\pm 1$ produce every $e_j$ by back-substitution.
+
+  *Only if.* Let $v_1, \dots, v_m$ be a basis; then $m = n$ by [[grp.abelian.rank-well-defined]]. Let $p$ be a prime and $\rho : \mathbb{Z}^n \to \mathbb{F}_p^n$ the reduction of each coordinate modulo $p$, a homomorphism. Each $e_j$ is an integer combination of the $v_i$, so $\rho(e_j)$ is a combination of the $\rho(v_i)$ with coefficients in $\mathbb{F}_p$. So the $n$ vectors $\rho(v_1), \dots, \rho(v_n)$ span $\mathbb{F}_p^n$, which has dimension $n$; hence they are a basis of it, and the matrix $\rho(M)$ with these columns has non-zero determinant in $\mathbb{F}_p$ ([[tech.do-linear-algebra-over-fp]]). The determinant is a polynomial in the entries with integer coefficients, so $\det \rho(M)$ is $\det M$ reduced modulo $p$. So $p$ does not divide $\det M$. This holds for every prime $p$. The integer $0$ is divisible by every prime, and an integer other than $0$ and $\pm 1$ by at least one; so $\det M = \pm 1$.
+
+  *If.* Let $m = n$ and $\det M = \pm 1$, and let $L = \langle v_1, \dots, v_n \rangle$. Consider three *column operations*: (i) add an integer multiple of one column to another column; (ii) swap two columns; (iii) multiply a column by $-1$. Each is undone by an operation of the same kind, and the new columns are integer combinations of the old ones; so the columns after any sequence of operations generate the same subgroup $L$. Operation (i) does not change the determinant and (ii) and (iii) change only its sign.
+
+  Run Euclid's algorithm along the first row ([[tech.take-least-exponent-and-divide]]). While two entries of the first row are non-zero, take two of them, $\alpha$ and $\beta$ with $|\alpha| \le |\beta|$, write $\beta = q \alpha + r$ with $0 \le r < |\alpha|$, and subtract $q$ times the column of $\alpha$ from the column of $\beta$; the entry $\beta$ becomes $r$. The sum of the absolute values of the first-row entries goes down at each step, so the process stops, with at most one non-zero entry in the first row. Swap its column into place $1$. Now repeat with the second row, using only columns $2, \dots, n$: adding multiples of these columns to one another, and swapping them, leaves the zeros in the first row unchanged. In general, when row $k$ is reached, each of rows $1, \dots, k - 1$ is zero to the right of its diagonal entry; Euclid's algorithm on the entries of row $k$ in columns $k, \dots, n$, using only those columns, leaves at most one of them non-zero, and a swap moves it to column $k$. There is exactly one. Otherwise the first $k$ rows would have their non-zero entries in columns $1, \dots, k - 1$ only, so they would be $k$ vectors in a space of dimension $k - 1$ over $\mathbb{Q}$, hence linearly dependent, and the determinant would be $0$, not $\pm 1$. (For $k = 1$: a matrix whose first row is zero has determinant $0$.) Continuing up to row $n$ ends with a lower triangular matrix $T$, with columns $t_1, \dots, t_n$ generating $L$ and $\det T = \pm 1$. The determinant of a triangular matrix is the product of its diagonal entries, which are integers; so each diagonal entry is $\pm 1$.
+
+  Now $t_n = \pm e_n$, so $e_n \in L$. Suppose $e_{j+1}, \dots, e_n \in L$. Then $t_j = \pm e_j + \sum_{i > j} T_{ij} e_i$, so $e_j = \pm \bigl(t_j - \sum_{i > j} T_{ij} e_i\bigr) \in L$. By downward induction every $e_j$ lies in $L$, so $L = \mathbb{Z}^n$ and the $v_j$ generate. They are independent because $\det M \ne 0$: the columns of a matrix with non-zero determinant are linearly independent over $\mathbb{Q}$, so in particular no integer combination of them with coefficients not all $0$ vanishes. $\blacksquare$
+
+  *An instance.* For $v_1 = (3, 5)$ and $v_2 = (1, 2)$, of determinant $1$: replacing $v_1$ by $v_1 - 3v_2 = (0, -1)$ clears the first row, and after a swap the columns are $(1, 2)$ and $(0, -1)$, lower triangular with diagonal $1, -1$. So $e_2 = -(v_1 - 3v_2) = -v_1 + 3v_2$ and $e_1 = v_2 - 2e_2 = 2v_1 - 5v_2$. Proof A gives the same coefficients as the columns of $M^{-1} = \operatorname{adj} M = \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 259
+  last: 278
+cited_uses:
+- atom: grp.abelian.rank-well-defined
+  citation: '[[grp.abelian.rank-well-defined]]; from linear algebra over the fields $\mathbb{F}_p$ and
+    $\mathbb{Q}$, that $n$ spanning vectors of an $n$-dimensional space are a basis, that a square matrix
+    with independent columns has non-zero determinant and conversely, that a square matrix with linearly
+    dependent rows has determinant $0$, and that the determinant of a triangular matrix is the product
+    of its diagonal; the division algorithm in $\mathbb{Z}$.'
+legacy_target: grp.abelian.bases-and-unimodular-matrices
+references:
+- grp.abelian.rank-well-defined
+- tech.do-linear-algebra-over-fp
+- tech.take-least-exponent-and-divide
+annotations:
+  uses_note:
+  - '[[grp.abelian.rank-well-defined]]; from linear algebra over the fields $\mathbb{F}_p$ and $\mathbb{Q}$,
+    that $n$ spanning vectors of an $n$-dimensional space are a basis, that a square matrix with independent
+    columns has non-zero determinant and conversely, that a square matrix with linearly dependent rows
+    has determinant $0$, and that the determinant of a triangular matrix is the product of its diagonal;
+    the division algorithm in $\mathbb{Z}$.'
+  packaging:
+  - '"Only if" direct, one prime at a time; "if" by an algorithm, then downward induction on $j$.'

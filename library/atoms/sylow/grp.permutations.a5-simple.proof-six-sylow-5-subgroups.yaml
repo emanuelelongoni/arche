@@ -1,0 +1,34 @@
+id: grp.permutations.a5-simple.proof-six-sylow-5-subgroups
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof that $A_5$ is simple, from its six Sylow $5$-subgroups.**
+
+  *Idea.* $A_5$ has order $60$ and more than one subgroup of order $5$; the theorem on several Sylow $5$-subgroups does the rest.
+
+  $|A_5| = 60$, and $\langle (1\,2\,3\,4\,5) \rangle$ and $\langle (1\,2\,3\,5\,4) \rangle$ are two different subgroups of order $5$ of $A_5$, since the first does not contain $(1\,2\,3\,5\,4)$: its elements other than $e$ send $1$ to $2, 3, 4, 5$ by the powers $1, 2, 3, 4$, and the only one sending $1$ to $2$ is $(1\,2\,3\,4\,5)$ itself. So $n_5(A_5) > 1$, and [[grp.sylow.order-60-several-sylow-5]] shows that $A_5$ is simple. (In fact $n_5(A_5) = 6$, [[grp.sylow.eg-a5]].) $\blacksquare$
+
+
+  The usual proof in the cluster on permutation groups lists the conjugacy classes of $A_5$, of sizes $1, 15, 20, 12, 12$ ([[grp.permutations.classes-of-a5]]), and observes that a normal subgroup is a union of classes containing the class of $e$ whose size divides $60$, which leaves only $1$ and $60$. That proof uses the cycle structure of $A_5$ at every step; the proof here uses only the order $60$ and one fact about $A_5$, that it has two subgroups of order $5$, and so applies to every group of order $60$ at once.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 226
+  last: 237
+cited_uses:
+- atom: grp.sylow.order-60-several-sylow-5
+  citation: '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders
+    $12$, $15$ and $30$ and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the
+    argument is not circular.'
+legacy_target: grp.permutations.a5-simple
+references:
+- grp.permutations.classes-of-a5
+- grp.sylow.eg-a5
+- grp.sylow.order-60-several-sylow-5
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders $12$, $15$
+    and $30$ and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the argument is
+    not circular.'
+  packaging:
+  - Direct.

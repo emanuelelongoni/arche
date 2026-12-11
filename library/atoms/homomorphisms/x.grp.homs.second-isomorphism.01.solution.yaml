@@ -1,0 +1,25 @@
+id: x.grp.homs.second-isomorphism.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $H + N = 5\mathbb{Z}$ and $H \cap N = 30\mathbb{Z}$. Both quotients have order $3$. The isomorphism sends $30\mathbb{Z} \mapsto 15\mathbb{Z}$, $\ 10 + 30\mathbb{Z} \mapsto 10 + 15\mathbb{Z}$, $\ 20 + 30\mathbb{Z} \mapsto 20 + 15\mathbb{Z} = 5 + 15\mathbb{Z}$.
+
+  Every $10x + 15y$ is a multiple of $5$, and $5 = 10 \cdot (-1) + 15 \cdot 1$, so $10\mathbb{Z} + 15\mathbb{Z} = 5\mathbb{Z}$. The common multiples of $10$ and $15$ are the multiples of $30$, so $10\mathbb{Z} \cap 15\mathbb{Z} = 30\mathbb{Z}$. The cosets of $15\mathbb{Z}$ in $5\mathbb{Z}$ are those of $0, 5, 10$, and the cosets of $30\mathbb{Z}$ in $10\mathbb{Z}$ are those of $0, 10, 20$: three each. The isomorphism of [[grp.homs.second-isomorphism]] is $h + (H \cap N) \mapsto h + N$, which gives the list above. It is onto, and it respects addition modulo the two subgroups; for instance $(10 + 30\mathbb{Z}) + (20 + 30\mathbb{Z}) = 30\mathbb{Z}$ goes to $(10 + 15\mathbb{Z}) + (5 + 15\mathbb{Z}) = 15\mathbb{Z}$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 390
+  last: 405
+solves: x.grp.homs.second-isomorphism.01
+techniques: []
+references:
+- grp.homs.eg-gcd-and-lcm
+- grp.homs.pair-s4-and-integers
+- grp.homs.second-isomorphism
+annotations:
+  technique_note:
+  - None from the registry. The solution computes a sum and an intersection of subgroups of $\mathbb{Z}$
+    and reads the map off the statement of the theorem.
+  related_uses:
+  - The same computation for general $a$ and $b$ is [[grp.homs.eg-gcd-and-lcm]]; the case $4$, $6$ is
+    Case 2 of [[grp.homs.pair-s4-and-integers]].

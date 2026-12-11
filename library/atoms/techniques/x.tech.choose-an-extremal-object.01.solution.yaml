@@ -1,0 +1,30 @@
+id: x.tech.choose-an-extremal-object.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The set $K_i = \lbrace k \in \mathbb{Z} : g^k \in H_i \rbrace$ is closed under addition and under $k \mapsto -k$, because $H_i$ is a subgroup, and it contains $6$, because $g^6 = e$. A set of integers like that consists of the multiples of its least positive member, which divides $6$. So only the least positive member has to be found. There is no family of objects to improve: the structure of the set of exponents does the work.
+
+  **Answer.** $K_1 = 2\mathbb{Z}$, $K_2 = 3\mathbb{Z}$, $K_3 = 6\mathbb{Z}$.
+
+  *Why the multiples.* Let $K$ be a set of integers closed under addition and under $k \mapsto -k$, with a least positive member $k_0$. Every multiple of $k_0$ is in $K$. If $k \in K$, divide: $k = q k_0 + r$ with $0 \le r < k_0$. Then $r = k + (-q k_0)$ is in $K$, and as $r < k_0$ it cannot be positive, so $r = 0$ and $k$ is a multiple of $k_0$.
+
+  *The least positive members.* The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbrace$ congruent to $j + k$ modulo $6$; try $k = 1, 2, \dots$ in turn. For $H_1$: $g$ sends $1$ to $2$, outside $\lbrace 1, 3, 5 \rbrace$, while $g^2$ sends $1, 3, 5$ to $3, 5, 1$. So the least positive member of $K_1$ is $2$. For $H_2$: $g$, $g^2$ and $g^3$ send $\lbrace 1, 4 \rbrace$ to $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$ and $\lbrace 4, 1 \rbrace$. So the least is $3$. For $H_3$: $g, \dots, g^5$ send $\lbrace 1, 2 \rbrace$ to $\lbrace 2, 3 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 4, 5 \rbrace$, $\lbrace 5, 6 \rbrace$ and $\lbrace 6, 1 \rbrace$, none of them $\lbrace 1, 2 \rbrace$, and $6 \in K_3$. So the least is $6$. By the previous paragraph, $K_1 = 2\mathbb{Z}$, $K_2 = 3\mathbb{Z}$ and $K_3 = 6\mathbb{Z}$.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 230
+  last: 249
+solves: x.tech.choose-an-extremal-object.01
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.take-least-exponent-and-divide]].'
+references:
+- grp.foundations.order-of-element
+- grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.take-least-exponent-and-divide]].'
+  related_uses:
+  - '[[grp.foundations.order-of-element]], where the set of $k$ with $g^k = e$ is treated in the same
+    way; [[grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent]].'

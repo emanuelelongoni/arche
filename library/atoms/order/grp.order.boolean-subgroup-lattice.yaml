@@ -1,0 +1,15 @@
+id: grp.order.boolean-subgroup-lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (subgroup lattices that are lattices of subsets).** Let $G$ be a finite group. Then $\operatorname{Sub}(G)$ is order-isomorphic to $\mathcal{P}(X)$ for some set $X$ if and only if $G$ is cyclic of squarefree order $n$, that is, $n$ is a product of distinct primes ($n = 1$ allowed, as the empty product). In that case $|X| = \omega(n)$, and $H \mapsto \lbrace p \text{ prime} : p \text{ divides } |H| \rbrace$ is an isomorphism from $\operatorname{Sub}(G)$ onto the subsets of the set of primes dividing $n$.
+
+  Having a complement for every element, one of the two properties that make a lattice of subsets special, is not enough: [[grp.order.false-complemented-means-squarefree-cyclic]]. Without finiteness the statement fails. Proof B, with two steps added where it uses that $G$ is finite (an atom is finite, and the join of two atoms is finite), describes every group whose subgroup lattice is a lattice of subsets ([[x.grp.order.mixed-sheet.21]]).
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 178
+  last: 182
+references:
+- grp.order.false-complemented-means-squarefree-cyclic
+- x.grp.order.mixed-sheet.21

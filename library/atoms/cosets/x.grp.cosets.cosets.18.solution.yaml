@@ -1,0 +1,36 @@
+id: x.grp.cosets.cosets.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) If $gH = Hk$ for some $k$, then $g = ge \in gH = Hk$, so $Hk = Hg$ ([[grp.cosets.coset-equality]]) and $gH = Hg$. Conversely, if $gH = Hg$ then $gH$ is a right coset. So $gH$ is a right coset exactly when $gH = Hg$. Multiplying the sets on the right by $g^{-1}$ turns $gH = Hg$ into $g H g^{-1} = H$, and multiplying by $g$ turns it back (rule 4 of [[grp.cosets.set-product-laws]]). So $gH$ is a right coset exactly when $g \in N$.
+
+  (b) $e H e^{-1} = H$, so $e \in N$. If $g, k \in N$, then, by associativity of set products and $(gk)^{-1} = k^{-1} g^{-1}$,
+
+  $$(gk) H (gk)^{-1} = g (k H k^{-1}) g^{-1} = g H g^{-1} = H,$$
+
+  so $gk \in N$. If $g \in N$, multiply both sides of $g H g^{-1} = H$ on the left by $g^{-1}$ and on the right by $g$: $H = g^{-1} H g$, so $g^{-1} \in N$. So $N$ is a subgroup. If $h \in H$, then $h H h^{-1} = H h^{-1} = H$ by rule 5, so $H \subseteq N$.
+
+  (c) By (a), the left cosets that are also right cosets are the cosets $gH$ with $g \in N$. Each such coset lies in $N$, since $gh \in N$ for $h \in H \subseteq N$ by (b). Conversely, if a left coset $gH$ lies in $N$, then $g = ge \in N$. So these cosets are exactly the left cosets of $H$ contained in $N$, which are the elements of $N/H$, and there are $|N/H|$ of them.
+
+  For $H = \lbrace e, s \rbrace$ in $D_n$, Exercise 17 found $N = \lbrace e, s \rbrace$ for odd $n$ and $N = \lbrace e, s, r^{n/2}, r^{n/2} s \rbrace$ for even $n$, so $|N/H|$ is $1$ or $2$, as counted there.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 911
+  last: 938
+solves: x.grp.cosets.cosets.18
+techniques: []
+references:
+- grp.cosets.coset-equality
+- grp.cosets.normal-subgroup
+- grp.cosets.normaliser
+- grp.cosets.set-product-laws
+- grp.sylow.counting
+annotations:
+  technique_note:
+  - None from the registry. The proof compares sets by multiplying both sides by an element, and checks
+    the subgroup conditions directly.
+  related_uses:
+  - $N$ is the normaliser of $H$ ([[grp.cosets.normaliser]]); $N = G$ exactly when $H$ is normal ([[grp.cosets.normal-subgroup]]).
+    When $H$ is finite, $|N/H|$ is also the number of cosets $gH$ fixed by every element of $H$ acting
+    on $G/H$ by left multiplication, a count used in [[grp.sylow.counting]].

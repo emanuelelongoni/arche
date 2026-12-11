@@ -1,0 +1,37 @@
+id: x.grp.actions.subgroups-and-subsets.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) In an abelian group $aha^{-1} = h$ for all $a, h$, so $aHa^{-1} = H$.
+
+  (b) The quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ ([[grp.zoo.q8]]) is not abelian: $ij = k$ and $ji = -k$. Its subgroups have order $1$, $2$, $4$ or $8$. The trivial subgroup and $Q_8$ are normal. The only element of order $2$ is $-1$, so the only subgroup of order $2$ is $\lbrace \pm 1 \rbrace$, which is central and so normal. A subgroup of order $4$ has index $2$ and so is normal ([[grp.cosets.index-two-normal]]). By part 5 of [[grp.actions.conjugation-on-subgroups]], every subgroup is a fixed point.
+
+  (c) Let $H \le G$, $a \in G$ and $h \in H$. The cyclic subgroup $\langle h \rangle$ is fixed, so $aha^{-1} \in a\langle h \rangle a^{-1} = \langle h \rangle \subseteq H$. So $aHa^{-1} \subseteq H$ for every $a$; applied to $a^{-1}$ and conjugated by $a$, this gives $H \subseteq aHa^{-1}$. So $aHa^{-1} = H$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 658
+  last: 681
+solves: x.grp.actions.subgroups-and-subsets.11
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.interpret-the-fixed-points]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.interpret-the-fixed-points]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.cosets.dedekind-group
+- grp.cosets.index-two-normal
+- grp.pgroups.centre-nontrivial
+- grp.zoo.q8
+- tech.interpret-the-fixed-points
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.interpret-the-fixed-points]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Groups in which every subgroup is normal are the subject of [[grp.cosets.dedekind-group]]; $Q_8$ is
+    the smallest non-abelian one. Reading a fixed point of a conjugation action as a normality or a commuting
+    relation is also the step from the class equation to the centre in [[grp.pgroups.centre-nontrivial]].

@@ -1,0 +1,36 @@
+id: x.grp.foundations.cyclic-groups.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) By the classification it is $[k] \mapsto 3^k$: $[0], [1], [2], [3], [4], [5] \mapsto 1, 3, 2, 6, 4, 5$ ([[grp.foundations.eg-cyclic-groups-matched-by-exponents]]). Call it $f$.
+
+  (b) **$x \equiv 5 \pmod 6$.** From the table, $5 = 3^5$. By part 1 of [[grp.foundations.distinct-powers]] (the order of $3$ is $6$), $3^x = 3^5$ exactly when $6 \mid x - 5$.
+
+  (c) **$y^2 \equiv 2$: $y = 3$ or $y = 4$. $y^3 \equiv 6$: $y = 3, 5, 6$.** The residue $0$ gives $0^2 = 0^3 = 0$, which is neither $2$ nor $6$, so every solution is a unit. Every unit is $y = 3^k = f([k])$ for one $[k] \in \mathbb{Z}/6$, and $y^m = f(m[k])$ by part 1 of [[grp.foundations.isomorphism-preserves-order]]. Since $f$ is a bijection, $y^m = f([c])$ exactly when $m[k] = [c]$, that is $mk \equiv c \pmod 6$. For $y^2 \equiv 2 = f([2])$: $2k \equiv 2 \pmod 6$, so $k \equiv 1 \pmod 3$, $k = 1$ or $4$, $y = 3$ or $3^4 \equiv 4$. Check: $9 \equiv 2$, $16 \equiv 2$. For $y^3 \equiv 6 = f([3])$: $3k \equiv 3 \pmod 6$, so $k$ is odd, $k = 1, 3, 5$, $y = 3, 6, 5$. Check: $27 \equiv 6$, $216 = 210 + 6$, $125 = 119 + 6$.
+
+  (d) $2 = f([2])$, and $3k \equiv 2 \pmod 6$ has no solution, since $3k$ is $0$ or $3$ modulo $6$. So no unit cubes to $2$; and $0$ cubes to $0$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 591
+  last: 613
+solves: x.grp.foundations.cyclic-groups.05
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: each equation in $(\mathbb{Z}/7)^\times$
+    is carried across $f^{-1}$ to a linear congruence modulo $6$, solved there, and carried back.'
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.eg-cyclic-groups-matched-by-exponents
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.primitive-root-mod-p
+- grp.foundations.roots-of-identity-among-powers
+- lesson.grp.foundations.mixed-sheet
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: each equation in $(\mathbb{Z}/7)^\times$ is carried
+    across $f^{-1}$ to a linear congruence modulo $6$, solved there, and carried back.'
+  related_uses:
+  - '[[grp.foundations.roots-of-identity-among-powers]]; solving $x^k = a$ in a cyclic group in [[lesson.grp.foundations.mixed-sheet]];
+    [[grp.foundations.primitive-root-mod-p]], which makes the same translation possible modulo every prime.'

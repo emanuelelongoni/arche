@@ -1,0 +1,30 @@
+id: x.grp.series.indecomposable-groups.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Indecomposable: $C_8$, $S_3$, $D_4$, $D_5$, $Q_8$, $A_4$. Decomposable: $C_{12}$, $V_4$, $D_6$, $C_3 \times C_3$.
+
+  - $C_8$: order $2^3$, a prime power ([[grp.series.indecomposable-cyclic-groups]]).
+  - $C_{12} = \langle g \rangle = \langle g^3 \rangle \times \langle g^4 \rangle$, with factors of orders $4$ and $3$, both prime powers.
+  - $V_4 = \langle a \rangle \times \langle b \rangle$ for any two of its elements $a \ne b$ of order $2$.
+  - $S_3$, $Q_8$, $A_4$: part 3 of [[grp.series.decomposition-of-dihedral-groups]].
+  - $D_4$ and $D_5$: $4$ and $5$ are not congruent to $2$ modulo $4$ (part 1 of the same theorem).
+  - $D_6 = \langle r^2, s \rangle \times \langle r^3 \rangle$: here $6 \equiv 2 \pmod 4$. The first factor is a copy of $D_3 \cong S_3$, indecomposable; the second has order $2$.
+  - $C_3 \times C_3 = (C_3 \times 1) \times (1 \times C_3)$, two factors of prime order.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 687
+  last: 710
+solves: x.grp.series.indecomposable-groups.01
+techniques: []
+references:
+- grp.products.cyclic-coprime-splitting
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.eg-remak-decompositions-of-small-groups
+- grp.series.indecomposable-cyclic-groups
+annotations:
+  technique_note:
+  - None from the registry. Each line applies a theorem of the lesson to the group.
+  related_uses:
+  - '[[grp.series.eg-remak-decompositions-of-small-groups]]; [[grp.products.cyclic-coprime-splitting]].'

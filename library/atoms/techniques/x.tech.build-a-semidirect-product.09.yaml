@@ -1,0 +1,26 @@
+id: x.tech.build-a-semidirect-product.09
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 9.** Put the lines below in order to prove the statement, and say which lines do not belong.
+
+  *For every prime $p$ there is a non-abelian group of order $p^3$ that contains an element of order $p^2$.*
+
+  - **A.** By the binomial theorem $t^p = (1 + p)^p = 1 + p \cdot p + \binom{p}{2} p^2 + \dots + p^p$, and every term after the first is divisible by $p^2$; so $t^p \equiv 1 \pmod{p^2}$.
+  - **B.** Put $t = 1 + p$. It is coprime to $p^2$, so $\mu_t$ is an automorphism of $\mathbb{Z}/p^2$.
+  - **C.** Since $\mu_t^p = \mu_{t^p}$ is the identity, there is a homomorphism $f \colon C_p \to \operatorname{Aut}(\mathbb{Z}/p^2)$ with $f(b) = \mu_t$.
+  - **D.** Since $t \not\equiv 1 \pmod{p^2}$, $f(b)$ is not the identity and $f$ is not trivial.
+  - **E.** The semidirect product $G = \mathbb{Z}/p^2 \rtimes_f C_p$ has $p^3$ elements, and it is not abelian because $f$ is not trivial.
+  - **F.** In $G$ the powers of $(1, e)$ are the elements $(k, e)$, so $(1, e)$ has order $p^2$.
+  - **G.** Every group of order $p^3$ has a cyclic normal subgroup of order $p^2$, so $G$ is the only possibility.
+  - **H.** Since $p$ divides $p^2 - 1$, the group $C_p$ acts non-trivially on $\mathbb{Z}/p^2$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 447
+  last: 481
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,25 @@
+id: x.grp.order.zorn-equivalents.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** The missing step: *$x$ is not an upper bound of $C$, so some $c \in C$ satisfies $c \not\le x$; for that $c$, the known fact gives $x \le c$ or $f(c) \le x$; the second would give $c \le f(c) \le x$, which is excluded; so $x \le c$, and $x \ne c$ because $c \not\le x$.*
+
+  Each part needs its reason. *$x$ is not an upper bound of $C$*: if it were, then $s \le x$, since $s$ is the least upper bound, and with $x < s$ antisymmetry would give $x = s$, contradicting $x \ne s$. *$c \le f(c)$*: $f$ is inflationary. The known fact is Lemma 1 of [[grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain]], applied to the extreme element $c$; the step is the case (T3) of Lemma 2 there.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 769
+  last: 788
+solves: x.grp.order.zorn-equivalents.08
+techniques: []
+references:
+- grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+- grp.order.well-ordering-theorem
+annotations:
+  technique_note:
+  - None from the registry. The step negates "upper bound" to find a witness $c$, and uses the dichotomy
+    of Lemma 1 to rule out one case.
+  related_uses:
+  - The same "a strict lower element is not an upper bound, so something in the chain is not below it"
+    appears in the case (T3) of Lemma 1 of the same proof, and in the proof that a union of a chain of
+    well-orderings is a well-ordering (Proof A of [[grp.order.well-ordering-theorem]]).

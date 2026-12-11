@@ -1,0 +1,41 @@
+id: grp.zoo.circle-finite-subgroups.proof-killed-by-n-means-denominator-n
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.circle-finite-subgroups]] (what $n$ kills has denominator $n$).**
+
+  *Idea.* $n\overline{t} = 0$ says that $nt$ is an integer, which makes $t$ a rational with denominator $n$.
+
+  *Part 1.* If $\overline{t}$ has finite order $n$, then $nt$ is an integer $k$ and $t = k/n$ is rational. Conversely the class of a rational has finite order by [[grp.zoo.q-mod-z-torsion]]. Under $e$ the classes $\overline{k/n}$ become the $n$-th roots of unity ([[grp.zoo.roots-of-unity-cyclic]]).
+
+  *Part 2.* Let $H \le \mathbb{R}/\mathbb{Z}$ have order $n$. By [[grp.cosets.lagrange]], $nh = 0$ for every $h \in H$, so by the computation in Part 1, $H \subseteq \lbrace \overline{k/n} : k \in \mathbb{Z} \rbrace = \langle \overline{1/n} \rangle$. This group has $n$ elements, so $H = \langle \overline{1/n} \rangle$. Applying the isomorphism $e$ gives the statement for $\mathbb{T}$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 439
+  last: 451
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]],
+    [[grp.zoo.circle]].'
+- atom: grp.zoo.circle
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]],
+    [[grp.zoo.circle]].'
+- atom: grp.zoo.q-mod-z-torsion
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]],
+    [[grp.zoo.circle]].'
+- atom: grp.zoo.roots-of-unity-cyclic
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]],
+    [[grp.zoo.circle]].'
+legacy_target: grp.zoo.circle-finite-subgroups
+references:
+- grp.cosets.lagrange
+- grp.zoo.circle
+- grp.zoo.circle-finite-subgroups
+- grp.zoo.q-mod-z-torsion
+- grp.zoo.roots-of-unity-cyclic
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]], [[grp.zoo.circle]].'
+  packaging:
+  - Direct.

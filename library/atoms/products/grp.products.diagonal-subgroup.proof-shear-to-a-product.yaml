@@ -1,0 +1,42 @@
+id: grp.products.diagonal-subgroup.proof-shear-to-a-product
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on the diagonal: shear the second coordinate.**
+
+  *Idea.* Multiplying $(g, h)$ on the left by $(g, g)^{-1} \in \Delta$ moves it to $(e, g^{-1} h)$ on the second axis. So a subgroup containing $\Delta$ is decided by what it contains on that axis.
+
+  *Part 1.* Let $L$ be a subgroup containing $\Delta$, and $N = \lbrace h : (e, h) \in L \rbrace$, a subgroup (it corresponds to $L \cap (1 \times G)$). It is normal in $G$: for $g \in G$ and $n \in N$, $(g, g)(e, n)(g, g)^{-1} = (e, g n g^{-1}) \in L$. And $L = L_N$: if $(g, h) \in L$ then $(g, g)^{-1}(g, h) = (e, g^{-1} h) \in L$, so $g^{-1} h \in N$; if $g^{-1} h \in N$ then $(g, h) = (g, g)(e, g^{-1} h) \in L$.
+
+  Conversely let $N \trianglelefteq G$. $L_N$ contains $\Delta$, since $g^{-1} g = e \in N$. It is closed under products: if $g^{-1} h \in N$ and $g'^{-1} h' \in N$, then
+
+  $$(g g')^{-1} (h h') = g'^{-1} (g^{-1} h) g' \cdot g'^{-1} h' \in N ,$$
+
+  since $N$ is normal; and under inverses: $(g^{-1})^{-1} h^{-1} = g h^{-1} = g (g^{-1} h)^{-1} g^{-1} \in N$. And $\lbrace h : (e, h) \in L_N \rbrace = \lbrace h : h \in N \rbrace = N$. So the two maps are inverse to each other. Inclusions: if $N \subseteq N'$ then $L_N \subseteq L_{N'}$ from the definition; if $L_N \subseteq L_{N'}$ then $N = \lbrace h : (e, h) \in L_N \rbrace \subseteq N'$. The equality $L_N = \lbrace (g, h) : gN = hN \rbrace$ is [[grp.cosets.coset]].
+
+  *Part 2.* $L_1$ is the set of $(g, h)$ with $g^{-1} h = e$, which is $\Delta$. If $G$ is abelian then so is $G \times G$ and every subgroup is normal. If $\Delta$ is normal, then for $g, h \in G$, $(g, e)(h, h)(g, e)^{-1} = (g h g^{-1}, h) \in \Delta$, so $g h g^{-1} = h$ and $G$ is abelian. (This is also [[x.grp.products.direct-product.09]].)
+
+  *Part 3.* $L_G = G \times G$. By part 1, the subgroups $L$ with $\Delta \subsetneq L \subsetneq G \times G$ correspond to the normal subgroups $N$ with $1 \subsetneq N \subsetneq G$. So $\Delta$ is a maximal subgroup exactly when $\Delta \ne G \times G$ (that is, $G \ne 1$) and $G$ has no normal subgroup other than $1$ and $G$; that is the definition of a simple group ([[grp.homs.simple-group]]). $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 344
+  last: 363
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
+legacy_target: grp.products.diagonal-subgroup
+references:
+- grp.cosets.coset
+- grp.cosets.normal-subgroup
+- grp.homs.simple-group
+- x.grp.products.direct-product.09
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
+  packaging:
+  - Direct.

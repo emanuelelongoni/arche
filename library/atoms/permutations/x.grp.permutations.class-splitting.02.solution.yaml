@@ -1,0 +1,37 @@
+id: x.grp.permutations.class-splitting.02.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** There are five such $\sigma$: $(4\,5)$, $(1\,2\,3\,4)$, $(1\,3\,5)(2\,4)$, $(1\,4\,3)(2\,5)$ and $(1\,5\,3\,2)$. All five are odd. So $y$ and $x$ are conjugate in $S_5$ but not in $A_5$, although both are even.
+
+  *One conjugator.* Write $x$ under $y$, entry under entry: $1 \mapsto 1$, $2 \mapsto 2$, $3 \mapsto 3$, $5 \mapsto 4$, $4 \mapsto 5$. This is $\sigma_0 = (4\,5)$, and by [[grp.permutations.conjugation-relabels]] $\sigma_0 y \sigma_0^{-1} = (1\,2\,3\,4\,5) = x$.
+
+  *All conjugators.* By part 3 of [[grp.permutations.conjugacy-is-cycle-type]] they form the coset $\sigma_0 C_{S_5}(y)$, and $C_{S_5}(y) = \langle y \rangle$ because $y$ is a $5$-cycle ([[grp.permutations.centraliser-of-n-cycle]]). Computing $(4\,5) y^j$ for $j = 0, \dots, 4$, right to left, gives the five permutations listed: for instance $(4\,5)y$ sends $1 \mapsto 2$, $2 \mapsto 3$, $3 \mapsto 5 \mapsto 4$, $4 \mapsto 1$ and $5 \mapsto 4 \mapsto 5$, which is $(1\,2\,3\,4)$.
+
+  *Why that settles $A_5$.* $y$ and $x$ are conjugate in $A_5$ exactly when some even permutation carries $y$ to $x$, and the five listed are all the permutations that do. They are a transposition, two $4$-cycles and two products of a $3$-cycle with a disjoint transposition, all odd by [[grp.permutations.sign-of-a-cycle]]. Without listing them: every element of $\langle y \rangle$ is even, so every element of $(4\,5)\langle y \rangle$ has the sign of $(4\,5)$.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 469
+  last: 488
+solves: x.grp.permutations.class-splitting.02
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]].'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]].'
+references:
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.classes-of-a5
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.conjugation-relabels
+- grp.permutations.eg-class-splitting-which-5-cycles
+- grp.permutations.sign-of-a-cycle
+- tech.conjugate-by-relabelling
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]].'
+  related_uses:
+  - The same coset argument shows that a $5$-cycle is not conjugate to its square in $A_5$ ([[grp.permutations.classes-of-a5]]);
+    the description of the whole class by even rearrangements is [[grp.permutations.eg-class-splitting-which-5-cycles]].

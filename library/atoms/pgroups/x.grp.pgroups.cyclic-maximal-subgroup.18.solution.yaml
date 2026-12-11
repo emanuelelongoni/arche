@@ -1,0 +1,29 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.18.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step 3: square both sides. $5^{2^{j+1}} = (1 + 2^{j+2} u)^2 = 1 + 2^{j+3} u + 2^{2j+4} u^2 = 1 + 2^{j+3}\,(u + 2^{j+1} u^2)$, since $2j + 4 = (j + 3) + (j + 1)$.
+
+  *The order modulo $64 = 2^6$.* With $j = 4$: $5^{16} = 1 + 2^6 u_4 \equiv 1 \pmod{64}$. With $j = 3$: $5^8 = 1 + 2^5 u_3$ with $u_3$ odd, so $5^8 \equiv 33 \not\equiv 1 \pmod{64}$. The order of $5$ divides $16$ and does not divide $8$, so it is $16 = 2^{6-2}$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 1052
+  last: 1074
+solves: x.grp.pgroups.cyclic-maximal-subgroup.18
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]]: $5 = 1 + 4$ is raised to a power by expanding,
+    and the quadratic term is included to verify the parity of the new coefficient.'
+references:
+- grp.pgroups.order-p-cubed-models
+- grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]]: $5 = 1 + 4$ is raised to a power by expanding, and
+    the quadratic term is included to verify the parity of the new coefficient.'
+  related_uses:
+  - '[[grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p]]; the definition of $C_{p^2}
+    \rtimes C_p$ in [[grp.pgroups.order-p-cubed-models]], where $(1 + p)^p \equiv 1 \pmod{p^2}$; Exercise
+    19.'

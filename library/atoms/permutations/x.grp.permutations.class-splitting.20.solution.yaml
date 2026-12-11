@@ -1,0 +1,28 @@
+id: x.grp.permutations.class-splitting.20.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Let $\sigma \in S_n$ with $\sigma x \sigma^{-1} = y$, and regard $\sigma$ as a permutation of $1, \dots, n+2$ fixing the two new points; its sign is unchanged, since a factorisation into transpositions of $1, \dots, n$ is one of $1, \dots, n+2$. If $\sigma$ is even we are done. If not, let $t = (n{+}1\;\, n{+}2)$. It is disjoint from $x$, which fixes $n + 1$ and $n + 2$, so it commutes with $x$ ([[grp.permutations.disjoint-permutations-commute]]). Then $\sigma t$ is even and $(\sigma t) x (\sigma t)^{-1} = \sigma (t x t^{-1}) \sigma^{-1} = \sigma x \sigma^{-1} = y$. $\blacksquare$
+
+  (b) No. Take $x = (1\,2\,3)$ and $y = (1\,3\,2)$ in $A_3$, conjugate in $S_3$. In $S_4$ they fix only the point $4$, and they are not conjugate in $A_4$ ([[grp.permutations.eg-class-splitting-a4]]). In general, one extra point adds a part $1$ to the type: if $x$ already has a fixed point, the class no longer splits, but if $x$ has no fixed point and its type has odd, distinct parts, the new type still has them, and the class still splits.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 931
+  last: 951
+solves: x.grp.permutations.class-splitting.20
+techniques: []
+references:
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.eg-alternating-sn-inside-an-plus-2
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.three-cycles-conjugate-in-an
+annotations:
+  packaging:
+  - Direct, by cases on the parity of $\sigma$.
+  technique_note:
+  - None from the registry. A conjugator of the wrong parity is corrected by an odd permutation that commutes
+    with $x$; that move is described in the section below.
+  related_uses:
+  - The embedding of $S_n$ in $A_{n+2}$ is [[grp.permutations.eg-alternating-sn-inside-an-plus-2]]; the
+    same correction proves that $3$-cycles are conjugate in $A_n$ for $n \ge 5$, [[grp.permutations.three-cycles-conjugate-in-an]].

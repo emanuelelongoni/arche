@@ -1,0 +1,20 @@
+id: grp.zoo.eg-hexagon-two-reflections
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (which pairs of reflections generate $D_6$).** In $D_6$ take the reflections $\sigma\rho^i$ and $\sigma\rho^j$. By [[grp.zoo.dn-minimal-generating-sets]] the subgroup they generate has order $12/\gcd(j - i, 6)$.
+
+  - $\sigma$ and $\sigma\rho$: $\gcd(1, 6) = 1$, order $12$, the whole group. By part 5 of [[grp.zoo.dn-normal-form]] the axis of $\sigma\rho^k$ makes the clockwise angle $-\pi k/6$, that is $-30k$ degrees, with the vertical, so these two axes are $30$ degrees apart; by [[grp.zoo.dn-axis-convention]] the first passes through vertices and the second through midpoints of edges.
+  - $\sigma$ and $\sigma\rho^2$: $\gcd(2, 6) = 2$, order $6$. The subgroup is $\lbrace e, \rho^2, \rho^4, \sigma, \sigma\rho^2, \sigma\rho^4 \rbrace \cong D_3$: the symmetries of the triangle on vertices $0, 2, 4$.
+  - $\sigma$ and $\sigma\rho^3$: $\gcd(3, 6) = 3$, order $4$. The subgroup is $\lbrace e, \rho^3, \sigma, \sigma\rho^3 \rbrace \cong D_2$, a Klein four-group; the axes are $90$ degrees apart, that is perpendicular, and their product $\rho^3$ is the half turn, through twice $90$ degrees.
+
+  Of the $15$ pairs of distinct reflections in $D_6$, exactly $6$ generate the group: those with $j - i = \pm 1$ modulo $6$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 477
+  last: 485
+references:
+- grp.zoo.dn-axis-convention
+- grp.zoo.dn-minimal-generating-sets
+- grp.zoo.dn-normal-form

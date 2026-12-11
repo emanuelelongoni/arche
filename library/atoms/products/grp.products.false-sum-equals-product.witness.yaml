@@ -1,0 +1,15 @@
+id: grp.products.false-sum-equals-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Countably many copies of $C_2 = \lbrace 0, 1 \rbrace$. The sequence $(1, 1, 1, \dots)$ lies in the product and has infinite support, so it is not in the direct sum. More: the direct sum is countable and the product is uncountable ([[grp.products.cardinality-of-products]]), so they are not even isomorphic.
+
+  *Where the argument fails.* The tempting argument writes $(1, 1, 1, \dots) = a_1 + a_2 + a_3 + \cdots$ with $a_k$ the sequence with a single $1$ in place $k$. A group has only finite products; this infinite sum is not an expression in the group at all. Every finite sum of the $a_k$ has finite support.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 448
+  last: 456
+refutes: grp.products.false-sum-equals-product
+references:
+- grp.products.cardinality-of-products

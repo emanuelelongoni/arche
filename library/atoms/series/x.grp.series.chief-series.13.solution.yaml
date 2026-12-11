@@ -1,0 +1,28 @@
+id: x.grp.series.chief-series.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $\varphi : M \to MN/N$, $\varphi(m) = mN$. It is the restriction to $M$ of the quotient map $G \to G/N$, so it is a homomorphism. It is surjective: an element of $MN/N$ is $mnN = mN$ with $m \in M$, $n \in N$. Its kernel is $\lbrace m \in M : m \in N \rbrace = M \cap N = 1$; this is the only place where $M \cap N = 1$ is used. So $\varphi$ is an isomorphism. For $g \in G$ and $m \in M$,
+
+  $$\varphi(g \cdot m) = \varphi(g m g^{-1}) = (g m g^{-1})N = g \cdot (mN) = g \cdot \varphi(m) ,$$
+
+  where the action on $M = M/1$ is conjugation and the action on $MN/N$ is the one of the definition. So $\varphi$ is a $G$-isomorphism.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 848
+  last: 865
+solves: x.grp.series.chief-series.13
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: $M/(M \cap N) \cong MN/N$, with $M \cap N = 1$.'
+references:
+- grp.homs.second-isomorphism
+- grp.series.chief-jordan-holder
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: $M/(M \cap N) \cong MN/N$, with $M \cap N = 1$.'
+  related_uses:
+  - '[[grp.homs.second-isomorphism]]; Step 1 of Proof B of [[grp.series.chief-jordan-holder]]; Exercise
+    9(b).'

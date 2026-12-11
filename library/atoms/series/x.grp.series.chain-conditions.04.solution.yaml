@@ -1,0 +1,43 @@
+id: x.grp.series.chain-conditions.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) **True.** Part 3 of [[grp.series.max-and-min-are-independent]].
+
+  (b) **False.** The direct sum of infinitely many copies of $C_2$ ([[grp.series.eg-which-groups-satisfy-max-and-min]]).
+
+  (c) **False.** $\mathbb{Z}(2^\infty)$: its proper subgroups are the finite layers, and the layers ascend for ever. (Such a group does satisfy Min: after its first term, a strictly descending sequence consists of finite groups of strictly decreasing order.)
+
+  (d) **True.** Part 2 of [[grp.series.chain-conditions-closure]].
+
+  (e) **False.** [[grp.series.false-max-n-passes-to-normal-subgroups]].
+
+  (f) **False.** $\mathrm{FAlt}(\mathbb{N})$ is simple, so it has a composition series, and it does not satisfy Min ([[grp.series.eg-chain-conditions-in-the-finitary-alternating-group]]). A composition series gives Min-sn only.
+
+  (g) **True.** $G \cong G \times 1$, a subgroup of $G \times H$, and Max passes to subgroups.
+
+  (h) **True.** $\mathbb{Z}^2$ satisfies Max, hence Max-n, and part 1 of [[grp.series.endomorphisms-under-chain-conditions]] applies.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 605
+  last: 641
+solves: x.grp.series.chain-conditions.04
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] for the witnesses.'
+references:
+- grp.series.chain-conditions-closure
+- grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+- grp.series.eg-which-groups-satisfy-max-and-min
+- grp.series.endomorphisms-under-chain-conditions
+- grp.series.false-max-n-passes-to-normal-subgroups
+- grp.series.false-subgroups-inherit-composition-series
+- grp.series.max-and-min-are-independent
+- grp.zoo.q-no-minimal-or-maximal-subgroup
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] for the witnesses.'
+  related_uses:
+  - '[[grp.zoo.q-no-minimal-or-maximal-subgroup]]; [[grp.series.false-subgroups-inherit-composition-series]].'

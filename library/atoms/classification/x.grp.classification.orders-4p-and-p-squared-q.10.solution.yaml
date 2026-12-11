@@ -1,0 +1,31 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** The missing expression is $(Av + M'^j A w,\ j + k)$, and the equality $A M^j w = M'^j A w$ holds because $M'^j = A M^j A^{-1}$ for $j = 0, 1$, so $M'^j A = A M^j$.
+
+  For $j = 0$ both sides are $A$; for $j = 1$, $M' A = A M A^{-1} A = A M$. The next equality is the product rule of $G'$, $(Av, j)(Aw, k) = (Av + M'^j A w, j + k)$. This is the step in Proof A of [[grp.classification.order-18]] that lets $\mathrm{diag}(1, -1)$ stand for all twelve matrices of its conjugacy class; the other two canonical forms, $I$ and $-I$, are each alone in their class.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 766
+  last: 784
+solves: x.grp.classification.orders-4p-and-p-squared-q.10
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.classify-actions-up-to-equivalence]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.classify-actions-up-to-equivalence]], [[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.classification.order-18
+- grp.classification.order-p-squared-q-scheme
+- grp.products.semidirect-isomorphism-criterion
+- tech.classify-actions-up-to-equivalence
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.classify-actions-up-to-equivalence]], [[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - This is the "if" half of part 2 of [[grp.classification.order-p-squared-q-scheme]] with $\beta$ the
+    identity, and of [[grp.products.semidirect-isomorphism-criterion]]; the same move with $\alpha$ the
+    identity is Exercise 3.

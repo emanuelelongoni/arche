@@ -1,0 +1,46 @@
+id: x.grp.pgroups.automorphisms.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.**
+
+  | $G$ | $d$ | generating $d$-tuples | automorphisms | order of the image | orbits |
+  |---|---|---|---|---|---|
+  | $C_8$ | $1$ | $4$ | $4$ | $1$ | $1$ |
+  | $C_4 \times C_2$ | $2$ | $24$ | $8$ | $2$ | $3$ |
+  | $C_2^3$ | $3$ | $168$ | $168$ | $168$ | $1$ |
+  | $D_4$ | $2$ | $24$ | $8$ | $2$ | $3$ |
+  | $Q_8$ | $2$ | $24$ | $24$ | $6$ | $1$ |
+
+  The ranks are in [[grp.pgroups.eg-frattini-of-small-p-groups]] for the first four; for $Q_8$, $\Phi = \lbrace \pm 1 \rbrace$ and $d = 2$. The number of generating $d$-tuples is $2^{d(3-d)} \lvert GL_d(\mathbb{F}_2) \rvert$ by part 1 of [[grp.pgroups.order-of-aut-divides]]: $2^2 \cdot 1$, $2^2 \cdot 6$, $2^0 \cdot 168$. The numbers of automorphisms are in [[grp.pgroups.aut-of-small-p-groups]] and [[grp.pgroups.eg-aut-of-c2-cubed]]. The number of orbits is the quotient, by part 2 of the same theorem.
+
+  *The images.* For $C_8$, $GL_1(\mathbb{F}_2)$ is trivial. For $C_2^3$, $\Phi$ is trivial and the image is everything. For $D_4$ and $Q_8$ the images, of orders $2$ and $6$, were found in [[grp.pgroups.pair-aut-d4-and-aut-q8]]. For $C_4 \times C_2$, with $x = (1, 0)$ and $y = (0, 1)$: $\Phi = \lbrace 0, 2x \rbrace$ and the other cosets are $\lbrace x, 3x \rbrace$, $\lbrace y, 2x + y \rbrace$ and $\lbrace x + y, 3x + y \rbrace$. By the proof of part 3 of [[grp.pgroups.aut-of-small-p-groups]] an automorphism sends $x$ to any of the four elements of order $4$ and $y$ to $y$ or $2x + y$. So the coset of $y$ always goes to itself, and the coset of $x$ goes to itself (if $x \mapsto x$ or $3x$) or to the coset of $x + y$. The image has order $2$, and the kernel $K$ has order $4$.
+
+  *The orbits.* An automorphism preserves the orders of the two entries of a pair. In $D_4$ a generating pair $(u, v)$ has entries in two different cosets among $A$ (order $4$), $B$, $C$ (order $2$), so its pattern of orders is $(4, 2)$, $(2, 4)$ or $(2, 2)$, with $2 \cdot 4 = 8$, $8$ and $4 \cdot 2 = 8$ pairs. Three patterns and three orbits of $8$ pairs each: the orbits are the patterns. In $C_4 \times C_2$ the patterns are $(4, 2)$, $(2, 4)$ and $(4, 4)$: $4 \cdot 2 = 8$ pairs each (for $(4, 4)$: any $u$ of order $4$, then $v$ one of the two elements of order $4$ outside $u + \Phi$). Again the orbits are the patterns.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 655
+  last: 682
+solves: x.grp.pgroups.automorphisms.02
+techniques:
+- atom: tech.act-freely-and-divide
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.act-freely-and-divide]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.act-freely-and-divide]].'
+references:
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.burnside-basis
+- grp.pgroups.eg-aut-of-c2-cubed
+- grp.pgroups.eg-frattini-of-small-p-groups
+- grp.pgroups.eg-generating-pairs-of-d4
+- grp.pgroups.order-of-aut-divides
+- grp.pgroups.pair-aut-d4-and-aut-q8
+- tech.act-freely-and-divide
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.act-freely-and-divide]].'
+  related_uses:
+  - '[[grp.pgroups.eg-generating-pairs-of-d4]] lists the $24$ generating pairs of $D_4$. The count of
+    generating tuples is Exercise 2 of the lesson on Burnside''s basis theorem, [[grp.pgroups.burnside-basis]].'

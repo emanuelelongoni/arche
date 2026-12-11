@@ -1,0 +1,35 @@
+id: x.grp.sylow.conjugacy-and-counting.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Write $N = N_G(P)$, so $P \le N \le H \le G$.
+
+  *$P$ is a Sylow $p$-subgroup of $H$.* It is a $p$-subgroup of $H$, and a $p$-subgroup of $H$ containing $P$ is a $p$-subgroup of $G$ containing $P$, so it equals $P$.
+
+  *The normaliser of $P$ in $H$ is $N$.* $N_H(P) = \lbrace h \in H : hPh^{-1} = P \rbrace = H \cap N = N$, because $N \le H$.
+
+  *Count in both groups.* By [[grp.sylow.counting]] applied to $G$ and to $H$,
+
+  $$n_p(G) = [G : N] \equiv 1 \pmod p, \qquad n_p(H) = [H : N_H(P)] = [H : N] \equiv 1 \pmod p .$$
+
+  By [[grp.cosets.index-multiplicative]], $[G : N] = [G : H] \cdot [H : N]$. Reading this modulo $p$ gives $1 \equiv [G : H] \cdot 1$, that is, $[G : H] \equiv 1 \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 845
+  last: 868
+solves: x.grp.sylow.conjugacy-and-counting.10
+techniques: []
+references:
+- grp.cosets.index-multiplicative
+- grp.sylow.counting
+- grp.sylow.frattini-argument
+- grp.sylow.normaliser-self-normalising
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.sylow.counting]] twice, in $G$ and in $H$, and
+    divides one index by the other.
+  related_uses:
+  - 'The subgroups $H$ containing $N_G(P)$ are the subject of [[grp.sylow.normaliser-self-normalising]]:
+    each of them is its own normaliser. Applying a Sylow theorem inside a subgroup that contains $P$ is
+    also the step that makes [[grp.sylow.frattini-argument]] work.'

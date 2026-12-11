@@ -1,0 +1,39 @@
+id: x.grp.sylow.normalisers-and-inheritance.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Since $H$ is normal, $gKg^{-1} \le gHg^{-1} = H$. Conjugation by $g$ is a bijection, so $|gKg^{-1}| = |K| = p^a$. Hence $gKg^{-1} \in \mathcal{Y}$. The rule $g \cdot K = gKg^{-1}$ satisfies $e \cdot K = K$ and $(gh) \cdot K = g \cdot (h \cdot K)$, so it is an action.
+
+  (b) By the Sylow theorems applied to the group $H$ ([[grp.sylow.sylow-theorems]]), $H$ has a subgroup of order $p^a$, and the subgroups of order $p^a$ are exactly the Sylow $p$-subgroups of $H$, any two conjugate by an element of $H$. So $\mathcal{Y} = \operatorname{Syl}_p(H)$ is not empty, and the action of $H$ on it is transitive.
+
+  (c) Let $K \in \mathcal{Y}$ and $g \in G$. By (a), $gKg^{-1} \in \mathcal{Y}$, and by (b) there is $h \in H$ with $hKh^{-1} = gKg^{-1}$. Then $(h^{-1} g) K (h^{-1} g)^{-1} = K$, so $h^{-1} g \in N_G(K)$, and $g = h (h^{-1} g) \in H \, N_G(K)$. So $G = H \, N_G(K)$. The action of $G$ on $\mathcal{Y}$ is transitive, because that of $H$ already is, and the stabiliser of $K$ is $N_G(K)$; by the orbit–stabiliser theorem, $|\mathcal{Y}| = [G : N_G(K)]$.
+
+  (d) By (c) and the product formula, $|G| = |H| \, |N_G(K)| / |H \cap N_G(K)|$, and $H \cap N_G(K) = N_H(K)$. Dividing by $|H|$ gives $[G : H] = |N_G(K)| / |N_H(K)| = [N_G(K) : N_H(K)]$.
+
+  This is the Frattini argument, [[grp.sylow.frattini-argument]], with the Sylow subgroups of the normal subgroup described by their order.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 661
+  last: 690
+solves: x.grp.sylow.normalisers-and-inheritance.05
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.frattini-argument]], [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]], [[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.solvable.hall-existence
+- grp.sylow.frattini-argument
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.normaliser-self-normalising
+- grp.sylow.sylow-theorems
+- tech.act-by-conjugation-on-subgroups
+- tech.frattini-argument
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]], [[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - The same correction of $g$ by an element of $H$ proves [[grp.sylow.normaliser-self-normalising]] (Proof
+    B) and [[grp.sylow.normal-sylow-of-normal-subgroup]] (Proof B); with Hall subgroups in place of Sylow
+    subgroups it is used for [[grp.solvable.hall-existence]].

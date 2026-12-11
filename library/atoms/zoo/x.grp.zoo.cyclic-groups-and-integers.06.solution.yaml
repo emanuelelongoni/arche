@@ -1,0 +1,32 @@
+id: x.grp.zoo.cyclic-groups-and-integers.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** b, e, h, f, a, c, g, or equally b, e, f, h, a, c, g. Lines d and i do not belong. Both orders are accepted.
+
+  Line b disposes of the zero subgroup, which line e needs to exclude, since it uses an element $h \ne 0$. Line e introduces $n$, which every later line uses. Line f introduces $h$ and the division. Line a puts the remainder in $H$, and it needs $qn \in H$, which is the content of line h; so line h comes before line a. Line h does not use line f, nor line f line h, so they may come in either order. Line c concludes from minimality and needs line a; line g closes, and needs line c and line h. No other order works: b must precede e, e must precede f and h, a needs f and h, c needs a, and g needs c.
+
+  Line d fails: $H$ has no largest element unless $H = \lbrace 0 \rbrace$, since $h \in H$ implies $2h \in H$. Line i fails: the subgroup $\lbrace 0 \rbrace$ of the infinite group $\mathbb{Z}$ is finite, and the argument needs a non-zero element of $H$, not infinitude of $\mathbb{Z}$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 627
+  last: 654
+solves: x.grp.zoo.cyclic-groups-and-integers.06
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every
+    element, because the remainder lies in $H$ and is smaller.'
+references:
+- grp.abelian.subgroups-of-free-abelian
+- grp.foundations.order-of-element
+- grp.zoo.cn-subgroup-lattice.proof-least-positive-element
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every element,
+    because the remainder lies in $H$ and is smaller.'
+  related_uses:
+  - '[[grp.zoo.cn-subgroup-lattice.proof-least-positive-element]], where the same division is made inside
+    $\mathbb{Z}/n$; [[grp.foundations.order-of-element]], where $g^k = e$ forces the order of $g$ to divide
+    $k$; [[grp.abelian.subgroups-of-free-abelian]].'

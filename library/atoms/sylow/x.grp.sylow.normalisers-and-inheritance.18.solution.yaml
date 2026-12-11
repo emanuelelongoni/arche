@@ -1,0 +1,32 @@
+id: x.grp.sylow.normalisers-and-inheritance.18.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $p^a$ and $p^b$ be the full powers of $p$ in $|N|$ and in $|G/N| = |G|/|N|$; then $p^{a+b}$ is the full power of $p$ in $|G|$. The hypotheses say $|P \cap N| = p^a$ and $|PN/N| = p^b$. By the second isomorphism theorem, $PN/N \cong P/(P \cap N)$, so $|P| = |P \cap N| \cdot |PN/N| = p^{a+b}$, and $P$ is a Sylow $p$-subgroup of $G$ ([[grp.sylow.first-facts]] (c)).
+
+  Conversely every Sylow $p$-subgroup of $G$ satisfies both conditions ([[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.sylow-of-quotient]]). So a $p$-subgroup is a Sylow subgroup exactly when it is one "at the level of $N$" and "at the level of $G/N$". Neither condition is enough alone ([[grp.sylow.false-one-half-of-inheritance-suffices]]).
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 935
+  last: 952
+solves: x.grp.sylow.normalisers-and-inheritance.18
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]].'
+references:
+- grp.solvable.closure-properties
+- grp.sylow.false-one-half-of-inheritance-suffices
+- grp.sylow.first-facts
+- grp.sylow.product-with-normal-p-subgroup
+- grp.sylow.sylow-of-normal-subgroup
+- grp.sylow.sylow-of-quotient
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]].'
+  related_uses:
+  - The same splitting of an order through a normal subgroup is [[grp.sylow.product-with-normal-p-subgroup]];
+    assembling a property from a normal subgroup and its quotient is the move of [[grp.solvable.closure-properties]].

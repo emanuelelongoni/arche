@@ -1,0 +1,30 @@
+id: x.grp.products.internal-direct-product.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  $|P| = p$ and $|Q| = q$ are coprime with product $|G|$, and both subgroups are normal, so $G$ is the internal direct product of $P$ and $Q$ by [[grp.products.coprime-normal-subgroups]]. Let $x$ generate $P$ and $y$ generate $Q$ (groups of prime order are cyclic). By [[grp.products.normal-trivial-intersection-commute]], $xy = yx$. Commuting elements of coprime orders $p$ and $q$ have product of order $pq$ ([[grp.foundations.commuting-coprime-orders]]). So $xy$ generates $G$, which is cyclic. $\blacksquare$
+
+  The hypothesis is automatic for all three; this part uses Sylow's counting theorem ([[grp.sylow.counting]]), from a later cluster. Let $p < q$. By that theorem the number of subgroups of order $q$ divides $p$ and is $1$ modulo $q$; since $1 < p < q + 1$, it is $1$. The number of subgroups of order $p$ divides $q$ and is $1$ modulo $p$, so it is $1$ unless $q \equiv 1 \pmod p$. Here $5 \not\equiv 1 \pmod 3$, $7 \not\equiv 1 \pmod 5$ and $11 \not\equiv 1 \pmod 7$. A subgroup that is the only one of its order is normal. So every group of order $15$, $35$ or $77$ is cyclic.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 741
+  last: 756
+solves: x.grp.products.internal-direct-product.12
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.products.coprime-normal-subgroups
+- grp.products.nonabelian-group-of-order-pq
+- grp.products.normal-trivial-intersection-commute
+- grp.sylow.counting
+- grp.sylow.order-pq
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The full statement for groups of order $pq$ is [[grp.sylow.order-pq]], and the case $q \equiv 1 \pmod
+    p$ gives a non-abelian group, built in [[grp.products.nonabelian-group-of-order-pq]].

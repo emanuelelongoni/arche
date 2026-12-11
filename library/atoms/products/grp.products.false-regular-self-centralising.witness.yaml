@@ -1,0 +1,16 @@
+id: grp.products.false-regular-self-centralising.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = S_3$. The centraliser of $L$ in $\mathrm{Sym}(S_3)$ is $R$, the group of right translations, and $L \cap R = \lambda(Z(S_3))$ is trivial: no left translation other than the identity commutes with all left translations. For example $\lambda((1\,2))$ and $\lambda((1\,2\,3))$ do not commute, since $(1\,2)(1\,2\,3) \ne (1\,2\,3)(1\,2)$.
+
+  *Where the argument fails.* The count is right: the centraliser of a regular group has exactly as many elements as the group ([[grp.products.normaliser-of-regular-subgroup]], part 2). But "as many elements as $L$" does not mean "equal to $L$". The centraliser is $R$, and $R = L$ exactly when $G$ is abelian ([[grp.products.centraliser-of-regular-representation]], part 2). The slip in a computation is usually this: from $\sigma(g) = g\,\sigma(e)$ one concludes that $\sigma$ is the translation by $\sigma(e)$, without noticing that $\sigma(e)$ stands on the right (Exercise 11).
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 659
+  last: 667
+refutes: grp.products.false-regular-self-centralising
+references:
+- grp.products.centraliser-of-regular-representation
+- grp.products.normaliser-of-regular-subgroup

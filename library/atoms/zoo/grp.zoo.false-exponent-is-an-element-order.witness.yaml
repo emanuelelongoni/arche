@@ -1,0 +1,16 @@
+id: grp.zoo.false-exponent-is-an-element-order.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $S_3$ has exponent $6$ and its element orders are $1, 2, 3$ ([[grp.zoo.s3-exponent]]).
+
+  *Where the argument fails.* The proof for abelian groups takes $x$ of order $2$ and $y$ of order $3$ and says $xy$ has order $\mathrm{lcm}(2, 3) = 6$. That uses $(xy)^k = x^k y^k$, which needs $xy = yx$. In $S_3$ no element of order $2$ commutes with an element of order $3$ (the centraliser of $a$ is $\langle a \rangle$, Proof B of [[grp.zoo.s3-classes-and-centre]]).
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 431
+  last: 439
+refutes: grp.zoo.false-exponent-is-an-element-order
+references:
+- grp.zoo.s3-classes-and-centre
+- grp.zoo.s3-exponent

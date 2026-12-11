@@ -1,0 +1,17 @@
+id: grp.solvable.false-join-of-solvable-subgroups-is-solvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  In $A_5$ let $H = \langle (1\,2\,3) \rangle$ and $K = \langle (1\,2\,3\,4\,5) \rangle$, cyclic of orders $3$ and $5$, so abelian and solvable. The subgroup they generate is all of $A_5$, of order $60$, which is not solvable because it is simple and not abelian ([[grp.permutations.a5-simple]], [[grp.solvable.nonsolvable-section-criterion]] with $H = A_5$ and $K = 1$). Both subgroups are cyclic, so strengthening "solvable" to "cyclic", or to "abelian", for each subgroup does not save the statement. Any witness has a join that is not solvable, so of order at least $60$, since every group of smaller order is solvable (the planned `grp.solvable.order-below-60-solvable`).
+
+  *Where the argument fails.* The proof of part 2 uses $K \trianglelefteq G$ twice: to make $HK$ a subgroup and to make $K$ normal in it. Here neither is normal in $A_5$, which has no normal subgroups other than $1$ and itself. The set $HK$ has $|H||K|/|H \cap K| = 15$ elements ([[grp.cosets.product-formula]]), and it is not a subgroup: a subgroup containing $H$ and $K$ contains $\langle H, K \rangle = A_5$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 365
+  last: 373
+refutes: grp.solvable.false-join-of-solvable-subgroups-is-solvable
+references:
+- grp.cosets.product-formula
+- grp.permutations.a5-simple
+- grp.solvable.nonsolvable-section-criterion

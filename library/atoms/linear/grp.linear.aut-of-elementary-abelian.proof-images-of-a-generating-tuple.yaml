@@ -1,0 +1,29 @@
+id: grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$: an endomorphism is decided by where it sends $e_1, \dots, e_n$.**
+
+  *Idea.* List all homomorphisms $V \to V$ by the images of the generators $e_1, \dots, e_n$; every list of images is allowed, because every element of $V$ has order dividing $p$. Then ask which lists give bijections.
+
+  Write $V = \mathbb{F}_p^n$. Every $x \in V$ is $m_1 e_1 + \dots + m_n e_n$ with whole numbers $0 \le m_j < p$, the entries of $x$ read as integers. A homomorphism $\varphi : V \to V$ satisfies $\varphi(x) = m_1 \varphi(e_1) + \dots + m_n \varphi(e_n)$, so it is determined by the list $(a_1, \dots, a_n) = (\varphi(e_1), \dots, \varphi(e_n))$. Conversely, given any list $(a_1, \dots, a_n)$ of elements of $V$, let $A$ be the matrix with columns $a_1, \dots, a_n$; the map $x \mapsto Ax$ is a homomorphism sending $e_j$ to $a_j$. So the homomorphisms $V \to V$ correspond exactly to the $n \times n$ matrices over $\mathbb{F}_p$, by $\varphi \mapsto$ (the matrix with columns $\varphi(e_j)$), and $\varphi(x) = Ax$.
+
+  A homomorphism from the finite set $V$ to itself is bijective exactly when it is onto, which happens exactly when its image, the set of combinations $m_1 a_1 + \dots + m_n a_n$, is all of $V$. Those combinations are the $\mathbb{F}_p$-span of $a_1, \dots, a_n$. So $\varphi$ is an automorphism exactly when $a_1, \dots, a_n$ span $\mathbb{F}_p^n$, that is, form a basis, that is, when $A$ is invertible. Composition corresponds to multiplication as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 327
+  last: 340
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space
+    form a basis.'
+legacy_target: grp.linear.aut-of-elementary-abelian
+references:
+- grp.homs.automorphism-group
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space form a
+    basis.'
+  packaging:
+  - 'Direct: a parametrisation by images of generators, then a test.'

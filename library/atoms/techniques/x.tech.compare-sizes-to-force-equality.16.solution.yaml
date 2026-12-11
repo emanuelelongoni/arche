@@ -1,0 +1,51 @@
+id: x.tech.compare-sizes-to-force-equality.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* One inclusion is free, and both sizes can be computed: $|\langle\sigma\rangle| = |\sigma|$ from the cycle type, and $|C(\sigma)|$ from the size of the conjugacy class. Equal sizes give equality; different sizes show the inclusion is proper. No centraliser needs to be listed.
+
+  (a) Each power of $\sigma$ commutes with $\sigma$.
+
+  *The two sizes.* Let $\sigma$ have $m_k$ cycles of length $k$ for each $k$, counting fixed points as cycles of length $1$. The conjugacy class of $\sigma$ consists of the permutations of the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), and it has $n! / \prod_k k^{m_k} m_k!$ elements ([[grp.permutations.count-by-cycle-type]]). The centraliser is the stabiliser of $\sigma$ for the action by conjugation, so by [[grp.actions.orbit-stabiliser-finite-count]]
+
+  $$|C(\sigma)| = \prod_k k^{m_k}\, m_k! .$$
+
+  And $|\langle \sigma \rangle| = |\sigma|$ is the least common multiple $L$ of the cycle lengths ([[grp.permutations.order-from-cycle-type]]).
+
+  (b) Writing a cycle type as its list of lengths:
+
+  - $S_4$: $1,1,1,1$: $24$ against $1$; $2,1,1$: $4$ against $2$; $2,2$: $8$ against $2$; $3,1$: $3$ against $3$; $4$: $4$ against $4$. Equality exactly for the types $3,1$ and $4$.
+  - $S_5$: $1^5$: $120$ against $1$; $2,1,1,1$: $12$ against $2$; $2,2,1$: $8$ against $2$; $3,1,1$: $6$ against $3$; $3,2$: $6$ against $6$; $4,1$: $4$ against $4$; $5$: $5$ against $5$. Equality exactly for $3,2$ and $4,1$ and $5$.
+
+  (c) *Conjecture.* $C(\sigma) = \langle \sigma \rangle$ exactly when $\sigma$ has at most one fixed point and the lengths of its cycles of length at least $2$ are pairwise coprime.
+
+  *Proof.* By (a) and the move, $C(\sigma) = \langle \sigma \rangle$ exactly when $\prod_k k^{m_k} m_k! = L$. For each length $k$ that occurs, $k^{m_k} m_k! \ge k$, so
+
+  $$\prod_k k^{m_k}\, m_k! \;\ge\; \prod_{k \,:\, m_k \ge 1} k \;\ge\; L ,$$
+
+  the last because the product of some numbers is a common multiple of them. Equality in the first inequality needs $k^{m_k} m_k! = k$ for each $k$ that occurs: for $k = 1$ this says $m_1! = 1$, that is $m_1 \le 1$; for $k \ge 2$ it says $m_k = 1$, since $m_k \ge 2$ gives $k^{m_k} \ge k^2 > k$. Equality in the second needs the product of the distinct lengths to equal their least common multiple, which holds exactly when they are pairwise coprime. A repeated length $k \ge 2$ is already excluded by pairwise coprimality, since $\gcd(k, k) = k$. This is the rule.
+
+  *What else a reader might find.* In $S_6$ the permutation $(1\,2\,3)(4\,5)$, with one fixed point, has $C(\sigma) = \langle \sigma \rangle$ of order $6$, while $(1\,2\,3)(4\,5\,6)$ does not ($|C| = 18$, $|\sigma| = 3$). The same comparison can be run in $A_n$, where the centraliser is $C(\sigma) \cap A_n$ and the class may split ([[grp.permutations.class-splitting-in-an]]).
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 569
+  last: 609
+solves: x.tech.compare-sizes-to-force-equality.16
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+- grp.permutations.order-from-cycle-type
+- grp.zoo.s4-cycle-types
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.zoo.s4-cycle-types]]; [[grp.actions.class-equation]].'

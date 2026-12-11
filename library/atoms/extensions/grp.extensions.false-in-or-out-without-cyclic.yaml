@@ -1,0 +1,19 @@
+id: grp.extensions.false-in-or-out-without-cyclic
+kind: refuted-claim
+cluster: extensions
+status: draft
+body: |-
+  **False: "every Sylow subgroup $P$ of a finite group lies in $G'$ or meets it only in $e$", and the same with "abelian $P$".**
+
+  *Why it is tempting.* It is [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] with its hypothesis on $P$ dropped or weakened, and its proof seems to need only that $P$ is abelian and the lemma on automorphisms.
+
+  *Witnesses.* $D_4$ at $p = 2$: write $D_4 = \langle \rho, s \rangle$ with $\rho$ a rotation of order $4$ and $s$ a reflection; then $P = D_4$ and $D_4' = \langle \rho^2 \rangle$ of order $2$, neither $\lbrace e \rbrace$ nor $P$. This is least, because below order $8$ the only order with a non-cyclic Sylow subgroup is $4$, and groups of order $4$ are abelian, so $G' = \lbrace e \rbrace$. In $S_4$ at $p = 2$, $P \cong D_4$ meets $S_4' = A_4$ in $V_4$. With $P$ abelian: $C_3 \times S_3$ at $p = 3$, where $P \cong C_3 \times C_3$ meets $G' \cong C_3$ in $C_3$. This is least with $P$ abelian: in a group of prime power order an abelian Sylow subgroup is the whole group, so $G' = \lbrace e \rbrace$; and in the five groups of order $12$, each abelian non-cyclic Sylow subgroup ($V_4$ in $C_2 \times C_6$, $A_4$ and $D_6$) is either $G'$ or meets it only in $e$.
+
+  *Where the argument fails.* For non-cyclic abelian $P$, an automorphism of order prime to $p$ can fix some elements of $P$ and move others, so $\lbrace \sigma(x) x^{-1} \rbrace$ is a proper non-trivial subgroup. In $C_3 \times S_3$, conjugation by $(e, (1\,2))$ fixes $C_3 \times \lbrace e \rbrace$ and inverts $\lbrace e \rbrace \times A_3$. Part 2 of the lemma [[grp.extensions.coprime-automorphism-of-cyclic-p-group]] used that a cyclic $p$-group has only one subgroup of order $p$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 408
+  last: 416
+references:
+- grp.extensions.coprime-automorphism-of-cyclic-p-group
+- grp.extensions.cyclic-sylow-in-or-out-of-derived

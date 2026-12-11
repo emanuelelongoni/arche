@@ -1,0 +1,45 @@
+id: x.grp.nilpotent.class-two.14.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) $D_4$ and $Q_8$: $0, 1, 4, 5, 8, 9$. $H(\mathbb{F}_3)$ and $M_{27}$: $0, 1, 3, 4, 6, 7, 9$.
+
+  (b) *Pattern.* In all four, $G'$ is cyclic of prime order $q$ ($q = 2$ for the groups of order $8$, $q = 3$ for those of order $27$), and the list consists of the $n$ with $n(n-1)/2 \equiv 0 \pmod q$: for $q = 2$ that is $n \equiv 0, 1 \pmod 4$, for $q = 3$ that is $n \equiv 0, 1 \pmod 3$.
+
+  *Conjecture.* In a group of class at most $2$, $x \mapsto x^n$ is an endomorphism if and only if $g^{n(n-1)/2} = e$ for all $g \in G'$.
+
+  *Proof.* This is [[grp.nilpotent.power-map-in-class-two]]; in short, identity 3 of [[grp.nilpotent.class-two-identities]] says $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$, so the map is multiplicative exactly when every commutator is killed by $n(n-1)/2$.
+
+  Two things the table shows that the rule explains: the lists for $H(\mathbb{F}_3)$ and $M_{27}$ agree although the groups differ (the rule sees only $G'$), and for $M_{27}$, of exponent $9$, the endomorphisms for $n = 3$ and $n = 6$ are not trivial ([[grp.nilpotent.eg-pairing-in-small-groups]]).
+
+  (c) $S_3$: only $n = 0, 1, 6$. For $n = 2, 3, 4, 5$ a pair of transpositions $s, t$ breaks the map, since $st$ is a $3$-cycle: $(st)^2 \ne e = s^2 t^2$; $(st)^3 = e \ne st = s^3 t^3$; $(st)^4 = st \ne e = s^4 t^4$; and $n = 5$ gives inversion, which is a homomorphism only for abelian groups. What survives is only what holds in every group: $n \equiv 0$ or $1$ modulo the exponent. $S_3$ is not nilpotent: its commutators, the elements of $A_3$, are not central, so identity 3 is not available, and no rule in terms of $n(n-1)/2$ describes the list.
+
+  *What else a reader might find.* For a group of class at most $2$ whose derived subgroup has finite exponent $m$, the set of good $n$ is a union of residue classes modulo $2m$ (modulo $m$ when $m$ is odd), because $n(n-1)/2$ changes by a multiple of $m$ when $n$ is replaced by $n + 2m$, or by $n + m$ for odd $m$; and it is closed under $n \mapsto 1 - n$, because $n(n-1)/2$ is unchanged by that substitution. When $G'$ has infinite exponent, as in $H(\mathbb{Z})$, the good $n$ are only $0$ and $1$: for $n(n-1)/2 \ne 0$ some element of $G'$ is not killed by that power.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 741
+  last: 768
+solves: x.grp.nilpotent.class-two.14
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+references:
+- grp.foundations.false-power-of-product
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.eg-pairing-in-small-groups
+- grp.nilpotent.power-map-in-class-two
+- grp.pgroups.p-th-power-map-class-two
+- tech.compute-with-central-commutators
+- tech.drop-a-hypothesis
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+  related_uses:
+  - '[[grp.foundations.false-power-of-product]] for the general failure; [[grp.pgroups.p-th-power-map-class-two]]
+    for the case $n = p$.'

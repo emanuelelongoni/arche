@@ -1,0 +1,42 @@
+id: x.tech.define-on-generators-and-check-relations.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both claims are lower bounds on a group known only through a presentation: certain elements are to be shown *different* ($y^n$ from $e$, $xy$ from $yx$). Relations can only ever show that two words are equal. To show two elements different, send $G$ to a group in which the images can be computed and are seen to differ. Constructing the homomorphism is routine once the target is chosen; the idea is the target. The relation says that conjugating $y$ by $x$ doubles it, and a translation of the line is doubled when it is conjugated by the map "multiply by $2$".
+
+  In the group of bijections of the set $\mathbb{Q}$, let $X$ be the map $q \mapsto 2q$ and $Y$ the map $q \mapsto q + 1$. Then $X^{-1}$ is $q \mapsto q/2$, and
+
+  $$X Y X^{-1}(q) = X\!\left(\tfrac{q}{2} + 1\right) = q + 2 = Y^2(q).$$
+
+  So the one relator of $G$ has value the identity at $x \mapsto X$, $y \mapsto Y$, and by [[grp.free.von-dyck]] there is a homomorphism $\varphi$ from $G$ to the group of bijections of $\mathbb{Q}$ with $\varphi(x) = X$ and $\varphi(y) = Y$.
+
+  *$y$ has infinite order.* For $n \ge 1$, $\varphi(y^n) = Y^n$ is the map $q \mapsto q + n$, which is not the identity. A homomorphism sends $e$ to the identity, so $y^n \ne e$.
+
+  *$G$ is not abelian.* $\varphi(xy) = XY$ is $q \mapsto 2(q + 1) = 2q + 2$, and $\varphi(yx) = YX$ is $q \mapsto 2q + 1$. These differ, so $xy \ne yx$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 463
+  last: 486
+solves: x.tech.define-on-generators-and-check-relations.10
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]]
+    used to construct the map into the model.'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]]
+    used to construct the map into the model.'
+references:
+- grp.free.ping-pong
+- grp.free.von-dyck
+- grp.products.affine-group
+- grp.zoo.infinite-dihedral
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]] used
+    to construct the map into the model.'
+  related_uses:
+  - '[[grp.zoo.infinite-dihedral]] is shown to be infinite by a model of the same kind; [[grp.products.affine-group]]
+    is the family the model comes from; [[grp.free.ping-pong]] detects freeness in a model.'

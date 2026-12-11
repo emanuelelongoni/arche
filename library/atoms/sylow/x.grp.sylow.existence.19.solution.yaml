@@ -1,0 +1,47 @@
+id: x.grp.sylow.existence.19.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Write $|G| = p^n m$ with $p \nmid m$, so $k \le n$. Let $\Omega_k$ be the set of subsets of $G$ of size $p^k$, with $G$ acting by left translation, and let $s_k$ be the number of subgroups of order $p^k$.
+
+  *The orbits.* For $S \in \Omega_k$ the stabiliser has order $p^j$ with $j \le k$ (part 2 of [[grp.sylow.stabiliser-of-a-subset]]), and the orbit has $p^{n-j} m$ elements ([[grp.actions.orbit-stabiliser-finite-count]]).
+
+  *The orbits with $j = k$ match the subgroups of order $p^k$.* By part 3 of the lemma, $j = k$ exactly when $S$ is a right coset of a subgroup of order $p^k$, and then the orbit of $S$ is the set of left cosets of one subgroup $K$ of order $p^k$, the only member of the orbit containing $e$. Every subgroup $K$ of order $p^k$ lies in $\Omega_k$, is a right coset of itself, and so has stabiliser $K$; its orbit is one of these. Different orbits are disjoint, so they contain different subgroups. So there are exactly $s_k$ orbits with $j = k$, each of size $p^{n-k} m$.
+
+  *The count in $G$.* Every other orbit has $j \le k - 1$ and size $p^{n-j} m$, a multiple of $p^{n-k+1}$. Since the orbits partition $\Omega_k$ ([[grp.actions.orbits-partition]]),
+
+  $$|\Omega_k| \equiv s_k \, p^{n-k} m \pmod{p^{n-k+1}} .$$
+
+  *The count in a cyclic group.* $|\Omega_k| = \binom{p^n m}{p^k}$ depends only on $|G|$. By [[grp.sylow.binomial-congruence]], $\binom{p^n m}{p^k} \equiv p^{n-k} m \pmod{p^{n-k+1}}$. (Its Proof A is the count above made in a cyclic group of order $p^n m$, which has exactly one subgroup of order $p^k$.)
+
+  *Compare.* Subtracting, $p^{n-k+1}$ divides $p^{n-k} m (s_k - 1)$, so $p$ divides $m (s_k - 1)$. Since $p \nmid m$, $p$ divides $s_k - 1$: $s_k \equiv 1 \pmod p$. $\blacksquare$
+
+  *Remarks.* For $k = n$ this is Exercise 18 (d). For a $p$-group ($m = 1$) it is the theorem [[grp.pgroups.counting-subgroups]], proved in that cluster by another idea. The proof shows a little more: the number of subgroups of order $p^k$ in a group of order $N$ is congruent modulo $p$ to the number in the cyclic group of order $N$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 859
+  last: 886
+solves: x.grp.sylow.existence.19
+techniques:
+- atom: tech.act-on-subsets-of-fixed-size
+  citation: '[[tech.act-on-subsets-of-fixed-size]], [[tech.count-two-ways]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.act-on-subsets-of-fixed-size]], [[tech.count-two-ways]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.counting-subgroups
+- grp.sylow.binomial-congruence
+- grp.sylow.counting
+- grp.sylow.stabiliser-of-a-subset
+- tech.act-on-subsets-of-fixed-size
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.act-on-subsets-of-fixed-size]], [[tech.count-two-ways]].'
+  related_uses:
+  - '[[grp.sylow.counting]] is the case $k = n$; [[grp.pgroups.counting-subgroups]] is the case of a $p$-group;
+    [[grp.pgroups.counting-elements-of-order-p]] counts the subgroups of order $p$ by another set, the
+    $p$-tuples with product $e$.'

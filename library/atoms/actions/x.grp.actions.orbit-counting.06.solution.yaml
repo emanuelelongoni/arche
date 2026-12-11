@@ -1,0 +1,42 @@
+id: x.grp.actions.orbit-counting.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) By [[grp.actions.orbit-counting]] the average is $N$.
+
+  (b) Let $C_4 = \langle r \rangle$ act on the four corners of a square by rotation. There is $N = 1$ orbit, and the numbers of fixed corners are $4, 0, 0, 0$: no element fixes exactly one. The average is $1$ without any element taking the value $1$.
+
+  (c) Let $C_2$ act on two points by swapping them. Here $p = 2$, $N = 1$ and $|X| = 2$, and $1 \not\equiv 2 \pmod 2$. What is true for a $p$-group is [[grp.actions.fixed-point-congruence]], about the number of points fixed by the whole group, not about the number of orbits.
+
+  (d) Let $f(g)$ be the number of points fixed by $g$. By [[grp.actions.orbit-counting]], applied to $H$ and then to $G$, and since every $f(g) \ge 0$,
+
+  $$\#(\text{orbits of } H) = \frac{1}{|H|} \sum_{h \in H} f(h) \le \frac{1}{|H|} \sum_{g \in G} f(g) = \frac{|G|}{|H|} \cdot 1 = 2 .$$
+
+  The same argument shows that a subgroup of index $m$ in a group transitive on $X$ has at most $m$ orbits on $X$.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 567
+  last: 597
+solves: x.grp.actions.orbit-counting.06
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-cosets-are-double-cosets
+- tech.count-orbits-by-averaging
+- tech.restrict-the-action-to-a-subgroup
+- x.grp.actions.fixed-point-congruence.03
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - Part (c) is the contrast drawn in [[grp.actions.fixed-point-congruence]] and [[x.grp.actions.fixed-point-congruence.03]].
+    Part (d) can also be proved by writing $G$ as a union of $m$ cosets $Hg_i$, so that $X = \bigcup_i
+    H \cdot (g_i \cdot x)$; the orbits of a subgroup on a coset space are [[grp.actions.orbits-on-cosets-are-double-cosets]].

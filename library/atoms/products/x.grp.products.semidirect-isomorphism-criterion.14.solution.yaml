@@ -1,0 +1,32 @@
+id: x.grp.products.semidirect-isomorphism-criterion.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Step 3 is wrong.** It is true for a finite cyclic $H$ (part 2 of [[grp.products.semidirect-cyclic-acting-group]]) and for injective homomorphisms, but not in general. If $\psi \circ \beta = \varphi$ then $\beta$ carries $\ker \varphi$ onto $\ker \psi$. Write $H = \langle u \rangle \times \langle v \rangle$ with $u$ of order $4$ and $v$ of order $2$. A non-trivial $\varphi$ has a kernel of index $2$, and $H$ has three subgroups of index $2$: $\langle u \rangle$ and $\langle uv \rangle$, cyclic of order $4$, and $\langle u^2, v \rangle$, a four-group. No automorphism carries a cyclic group of order $4$ onto a four-group.
+
+  Steps 1, 2, 4 and 5 are correct: step 1 is [[grp.products.semidirect-abelian-iff]], step 4 follows from step 3, and step 5 is the criterion.
+
+  **Correct count: two.** The actions with kernels $\langle u \rangle$ and $\langle uv \rangle$ are equivalent, by the automorphism $u \mapsto uv$, $v \mapsto v$ of $H$. They give $S_3 \times C_4$, with $7$ involutions. The action with kernel $\langle u^2, v \rangle$ gives the product of the dicyclic group of order $12$ with $C_2$, with $3$ involutions ([[grp.products.false-same-image-same-product]]).
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 889
+  last: 912
+solves: x.grp.products.semidirect-isomorphism-criterion.14
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.classify-actions-up-to-equivalence]], applied correctly: the kernel, up to automorphisms
+    of $H$, is an invariant of the equivalence class.'
+references:
+- grp.classification.eg-three-kernels-one-group
+- grp.products.false-same-image-same-product
+- grp.products.semidirect-abelian-iff
+- grp.products.semidirect-cyclic-acting-group
+- tech.classify-actions-up-to-equivalence
+annotations:
+  technique_note:
+  - '[[tech.classify-actions-up-to-equivalence]], applied correctly: the kernel, up to automorphisms of
+    $H$, is an invariant of the equivalence class.'
+  related_uses:
+  - The same slip and its repair for the groups of order $12$, where $V_4$ acts on $C_3$ with three kernels
+    that are all equivalent, is [[grp.classification.eg-three-kernels-one-group]].

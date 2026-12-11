@@ -1,0 +1,17 @@
+id: grp.nilpotent.false-minimal-generating-sets-same-size.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $\mathbb{Z}/6$, as there. In $\mathbb{Z}/30$ three sizes occur: $\lbrace 1 \rbrace$, $\lbrace 2, 15 \rbrace$ and $\lbrace 6, 10, 15 \rbrace$ are minimal generating sets, and no minimal generating set has four elements.
+
+  *What is true.* Let $G$ be finite and $\pi : G \to G/\Phi(G)$ the quotient map. A subset $S$ of $G$ is a minimal generating set of $G$ exactly when $\pi$ is injective on $S$ and $\pi(S)$ is a minimal generating set of $G/\Phi(G)$. For by part 1 of [[grp.nilpotent.generators-modulo-frattini]], a subset $T$ of $S$ generates $G$ exactly when $\pi(T)$ generates $G/\Phi(G)$. If $S$ is a minimal generating set and $\pi(s) = \pi(s')$ for two different elements of $S$, then $\pi(S \setminus \lbrace s \rbrace) = \pi(S)$ generates, so $S \setminus \lbrace s \rbrace$ generates $G$, against minimality; so $\pi$ is injective on $S$, the proper subsets of $\pi(S)$ are the images of the proper subsets of $S$, and none of them generates. The converse is the same argument read backwards. So $G$ and $G/\Phi(G)$ have minimal generating sets of exactly the same sizes: $\mathbb{Z}/12$ has them of sizes $1$ and $2$, for instance $\lbrace 1 \rbrace$ and $\lbrace 3, 4 \rbrace$, like its quotient $\mathbb{Z}/6$.
+
+  *Where the argument fails.* At "$G/\Phi(G)$ is a vector space". That is where the equal sizes come from for $p$-groups, as the equal sizes of bases. In general $G/\Phi(G)$ is only a group with trivial Frattini subgroup, such as $\mathbb{Z}/6$ or $\mathbb{Z}/30$, and such a group can have minimal generating sets of several sizes.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 514
+  last: 524
+refutes: grp.nilpotent.false-minimal-generating-sets-same-size
+references:
+- grp.nilpotent.generators-modulo-frattini

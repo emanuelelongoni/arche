@@ -1,0 +1,31 @@
+id: x.grp.abelian.p-groups.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: '**Missing step: $\mu$ is onto.** The image of $\mu$ is a subgroup of $A$, being the image of a
+  homomorphism. It contains $u = \mu(u, e)$ and $v = \mu(e, v)$, so it contains $\langle u \rangle$ and
+  also $v \notin \langle u \rangle$: it is strictly larger than $\langle u \rangle$, which has order $p$.
+  Its order divides $p^2$ by Lagrange''s theorem and exceeds $p$, so it is $p^2$, and the image is $A$.'
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 691
+  last: 712
+solves: x.grp.abelian.p-groups.09
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.cover-by-a-product-of-cyclics]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.cover-by-a-product-of-cyclics
+  citation: '[[tech.cover-by-a-product-of-cyclics]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.abelian.order-p-squared
+- grp.abelian.product-of-cyclics-covers
+- grp.abelian.torsion-generators-finite
+- tech.compare-sizes-to-force-equality
+- tech.cover-by-a-product-of-cyclics
+annotations:
+  technique_note:
+  - '[[tech.cover-by-a-product-of-cyclics]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same surjection from a product of cyclic groups is [[grp.abelian.product-of-cyclics-covers]],
+    and it bounds the order of a group in [[grp.abelian.torsion-generators-finite]]. This is a third proof
+    of [[grp.abelian.order-p-squared]].

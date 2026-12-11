@@ -1,0 +1,42 @@
+id: grp.homs.butterfly.proof-wing-to-wing
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof C of the butterfly lemma: from wing to wing, with $C$ as a common set of representatives.**
+
+  *Idea.* The elements of $C$ represent every coset on both wings, and two of them represent the same coset on the left exactly when they do on the right, since both conditions say that they differ by an element of $K$. So "the coset of $x$ on the left" determines "the coset of $x$ on the right", and this is the isomorphism. The body quotient is never formed.
+
+  By [[grp.homs.butterfly-normality]], $L_0 \trianglelefteq L$ and $R_0 \trianglelefteq R$, so $L/L_0$ and $R/R_0$ are groups. By part 1 of [[grp.homs.butterfly-body-meets-wings]], every coset of $L_0$ in $L$ is $xL_0$ for some $x \in C$, and every coset of $R_0$ in $R$ is $xR_0$ for some $x \in C$. For $x, x' \in C$, the element $x^{-1}x'$ lies in $C$, so by [[grp.cosets.coset-equality]] and part 2 of the lemma
+
+  $$xL_0 = x'L_0 \iff x^{-1}x' \in C \cap L_0 = K = C \cap R_0 \iff xR_0 = x'R_0 . \qquad (\ast)$$
+
+  Define $\theta : L/L_0 \to R/R_0$ by $\theta(xL_0) = xR_0$ for $x \in C$.
+
+  - *Well defined.* Every coset of $L_0$ in $L$ has a representative in $C$, and if $xL_0 = x'L_0$ with $x, x' \in C$ then $xR_0 = x'R_0$ by $(\ast)$, read from left to right.
+  - *Injective.* If $xR_0 = x'R_0$ then $xL_0 = x'L_0$ by $(\ast)$, read from right to left.
+  - *Surjective.* Every coset of $R_0$ in $R$ is $xR_0 = \theta(xL_0)$ for some $x \in C$.
+  - *Homomorphism.* For $x, x' \in C$, the product $xx'$ lies in $C$, so $\theta(xL_0 \cdot x'L_0) = \theta(xx'L_0) = xx'R_0 = xR_0 \cdot x'R_0$.
+
+  So $\theta$ is an isomorphism, which is statement 3. The same chain $(\ast)$ with $K$ in the middle shows that $xK \mapsto xL_0$ and $xK \mapsto xR_0$ are well defined and injective; they are surjective by part 1 of the lemma and are homomorphisms for the same reason as $\theta$; this gives statements 1 and 2, except the last clause of statement 1. For that clause, let $a \in A_0$ and $x \in C$: then $ax = x(x^{-1}ax)$ with $x^{-1}ax \in A_0 \subseteq L_0$, because $x \in A$ and $A_0 \trianglelefteq A$; so $axL_0 = xL_0$, which is the image of $xK$, and the inverse of $xK \mapsto xL_0$ sends $axL_0$ to $xK$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 337
+  last: 359
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
+- atom: grp.homs.butterfly-body-meets-wings
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
+- atom: grp.homs.butterfly-normality
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.homs.butterfly
+references:
+- grp.cosets.coset-equality
+- grp.homs.butterfly-body-meets-wings
+- grp.homs.butterfly-normality
+annotations:
+  uses_note:
+  - '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative.'

@@ -1,0 +1,41 @@
+id: x.grp.series.mixed-sheet.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *(ii) $\Rightarrow$ (i).* The terms of a composition series are subnormal in $G$, so by (ii) they are normal: the series is a normal series without repeated terms. A normal subgroup $X$ of $G$ with $G_{i+1} < X < G_i$ would give the proper non-trivial normal subgroup $X/G_{i+1}$ of the simple group $G_i/G_{i+1}$. So nothing can be inserted, and the series is a chief series.
+
+  *(i) $\Rightarrow$ (ii).* Let $H$ be subnormal in $G$, and take a series $G = H_0 \trianglerighteq H_1 \trianglerighteq \cdots \trianglerighteq H_d = H \trianglerighteq 1$; delete repeated terms. It refines to a composition series ([[grp.series.composition-series-through-a-normal-subgroup]]), of which $H$ is a term. By (i) this is a chief series, so $H$ is normal in $G$.
+
+  *The five groups.*
+
+  - $Q_8$: yes. Every subgroup is normal ([[grp.zoo.q8-hamiltonian]]).
+  - $S_3$: yes. A proper subnormal subgroup lies in a proper normal subgroup, so in $A_3$; the subnormal subgroups are $1$, $A_3$, $S_3$, all normal.
+  - $D_4$: no. $\langle s \rangle \trianglelefteq \langle r^2, s \rangle \trianglelefteq D_4$, and $\langle s \rangle$ is not normal.
+  - $A_4$: no. A subgroup of order $2$ of $V_4$ is subnormal and not normal.
+  - $S_4$: no, for the same subgroup.
+
+  *Prime power order.* In a group of order $p^n$ every subgroup is subnormal ([[grp.pgroups.subgroups-subnormal]]). So (ii) says that every subgroup is normal. These are the abelian $p$-groups and, for $p = 2$, some non-abelian groups such as $Q_8$ ([[grp.nilpotent.dedekind-groups]]).
+
+  In a group with (i) and (ii), $\operatorname{cl}(G) = l(G)$ and the number of chief series equals $c(G)$. The converse fails: $D_4$ has $\operatorname{cl} = l = 3$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 492
+  last: 519
+solves: x.grp.series.mixed-sheet.03
+techniques: []
+references:
+- grp.nilpotent.dedekind-groups
+- grp.pgroups.subgroups-subnormal
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.zoo.d4-normality-not-transitive
+- grp.zoo.false-a4-normality-is-transitive
+- grp.zoo.q8-hamiltonian
+annotations:
+  technique_note:
+  - 'None from the registry. The proof passes between subgroups and series: a subnormal subgroup is a
+    term of a composition series.'
+  related_uses:
+  - '[[grp.zoo.d4-normality-not-transitive]]; [[grp.zoo.false-a4-normality-is-transitive]]; Exercise 20(c)
+    shows that completely reducible groups have property (ii); Exercise 11 counts the composition series
+    that are chief series.'

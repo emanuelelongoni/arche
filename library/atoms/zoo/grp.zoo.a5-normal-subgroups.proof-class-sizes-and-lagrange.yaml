@@ -1,0 +1,41 @@
+id: grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A that $A_5$ is simple: class sizes and Lagrange's theorem.**
+
+  *Idea.* A normal subgroup is a union of classes containing $\lbrace e \rbrace$, and its order divides $60$. No sum of class sizes passes that test except $1$ and $60$.
+
+  Let $N$ be a normal subgroup of $A_5$. Then $N$ is a union of conjugacy classes of $A_5$ ([[grp.cosets.normal-union-of-classes]]) and contains $e$, so $|N|$ is $1$ plus a sum of some of the numbers $15, 20, 12, 12$, each used at most once ([[grp.zoo.a5-classes]]). The possible values were listed in [[grp.zoo.pair-class-sums-in-a4-and-a5]]: $1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60$. By [[grp.cosets.lagrange]], $|N|$ divides $60$, and the only values in the list that divide $60$ are $1$ and $60$. If $|N| = 1$ then $N = \lbrace e \rbrace$; if $|N| = 60$ then $N = A_5$.
+
+  *The consequences.* The derived subgroup $A_5'$ is a normal subgroup of $A_5$ ([[grp.solvable.derived-subgroup]]). It is not $\lbrace e \rbrace$, because $A_5$ is not abelian: $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$ but $(3\,4\,5)(1\,2\,3) = (1\,2\,4\,5\,3)$. So $A_5' = A_5$. The kernel of a homomorphism from $A_5$ is a normal subgroup, so it is $\lbrace e \rbrace$, and the homomorphism is injective, or it is $A_5$, and everything goes to the identity. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 347
+  last: 358
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.cosets.normal-union-of-classes
+  citation: '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.a5-classes
+  citation: '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]],
+    [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.zoo.a5-normal-subgroups
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-union-of-classes
+- grp.solvable.derived-subgroup
+- grp.zoo.a5-classes
+- grp.zoo.pair-class-sums-in-a4-and-a5
+annotations:
+  uses_note:
+  - '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]], [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - 'Direct: an exhaustive check of sixteen sums.'

@@ -1,0 +1,17 @@
+id: grp.foundations.order-isomorphism
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (order-preserving maps and order isomorphisms).** Let $(P, \le)$ and $(Q, \le)$ be posets and $f : P \to Q$ a map.
+
+  - $f$ is *order-preserving* if $a \le b$ implies $f(a) \le f(b)$.
+  - $f$ is an *order isomorphism* if it is a bijection and, for all $a, b \in P$, $a \le b$ if and only if $f(a) \le f(b)$. Equivalently, $f$ is a bijection and both $f$ and $f^{-1}$ are order-preserving. Then $P$ and $Q$ are *order-isomorphic*.
+
+  An order-preserving bijection need not be an order isomorphism (Exercise 6). For lattices one also speaks of a *lattice isomorphism*, a bijection $f$ with $f(a \vee b) = f(a) \vee f(b)$ and $f(a \wedge b) = f(a) \wedge f(b)$. By [[grp.foundations.order-isomorphism-preserves-bounds]] every order isomorphism between lattices is a lattice isomorphism. Conversely a bijection between lattices that carries joins of two elements to joins is an order isomorphism, because in a lattice $a \le b$ holds exactly when $a \vee b = b$: so $a \le b$ iff $f(a) \vee f(b) = f(b)$ iff $f(a) \le f(b)$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 186
+  last: 193
+references:
+- grp.foundations.order-isomorphism-preserves-bounds

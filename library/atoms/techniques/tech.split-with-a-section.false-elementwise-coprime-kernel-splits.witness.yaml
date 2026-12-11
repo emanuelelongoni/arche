@@ -1,0 +1,16 @@
+id: tech.split-with-a-section.false-elementwise-coprime-kernel-splits.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = \mathbb{Z}$, $N = 2\mathbb{Z}$, $m = 2$. The only element of $2\mathbb{Z}$ of finite order is $0$, so the hypothesis holds. A homomorphic section of $\mathbb{Z} \to \mathbb{Z}/2$ would send $1 + 2\mathbb{Z}$ to an element of order $2$ of $\mathbb{Z}$, and there is none. The same holds for $\mathbb{Z} \to \mathbb{Z}/m$ for every $m \ge 2$, and for every surjection from a torsion-free group onto a non-trivial finite group: the image of a section would be a non-trivial finite subgroup.
+
+  *No finite witness.* A finite group in which no element other than $e$ has order dividing $m$ has order coprime to $m$, by the remark above, and Problem 3 applies. And $C_2$ is the smallest non-trivial quotient, so $\mathbb{Z} \to \mathbb{Z}/2$ is as small as a witness can be.
+
+  *The step that breaks.* Problem 3 killed $g^m \in N$ by raising it to the power $|N|$. In $\mathbb{Z}$, written additively, the lift $g = 1$ has $2g = 2 \in N$, of infinite order, so no multiple kills it, and there is nothing to correct the lift with: every lift of the generator is odd, hence of infinite order.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 177
+  last: 187
+refutes: tech.split-with-a-section.false-elementwise-coprime-kernel-splits
+references: []

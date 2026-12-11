@@ -1,0 +1,29 @@
+id: x.grp.order.poset.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines G and H do not belong.
+
+  A sets up the contradiction. B is needed before C: the choice of $h$ outside $K$ and $k$ outside $H$ is possible only once neither subgroup contains the other. D places $hk$ in one of the two, and E and F rule out each case in turn, F beginning with the case E left over. Every case gives a contradiction, so no such $H$ and $K$ exist.
+
+  Line G is false: the supremum of two subgroups among subgroups is the subgroup they generate, which is their union only when one contains the other; in $V_4$ the union of two subgroups of order $2$ is not a subgroup ([[grp.order.false-supremum-independent-of-ambient]]). Under the supposition of A the union $H \cup K$ happens to be $G$, a subgroup, but line G claims more than that, for every pair of subgroups, and the proof never needs it. Line H is false: every subgroup contains the identity.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 667
+  last: 693
+solves: x.grp.order.poset.07
+techniques: []
+references:
+- grp.order.false-supremum-independent-of-ambient
+- grp.order.maximal-subgroup-exists
+annotations:
+  technique_note:
+  - None from the registry. The proof takes one element from outside each subgroup and asks where their
+    product lies.
+  related_uses:
+  - 'The same proof shows that the union of two subgroups $H, K$ is a subgroup only when one contains
+    the other: if $L = H \cup K$ is a subgroup, then $L$ is the union of its subgroups $H$ and $K$, so
+    one of them is not proper in $L$. Three proper subgroups can cover a group: $V_4$ is the union of
+    its three subgroups of order $2$. A finitely generated group is not the union of a chain of proper
+    subgroups, which is the proof of [[grp.order.maximal-subgroup-exists]].'

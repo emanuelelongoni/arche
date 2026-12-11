@@ -1,0 +1,32 @@
+id: grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A: unwind the definitions, then read the kernel as a kernel.**
+
+  *Idea.* "Fixes every point" is "fixes $x$" for each $x$, which is membership of each $G_x$. Normality is then free, because $K$ is the kernel of a homomorphism.
+
+  Let $g \in G$. Then
+
+  $$g \in K \iff g \cdot x = x \text{ for every } x \in X \iff g \in G_x \text{ for every } x \in X \iff g \in \bigcap_{x \in X} G_x .$$
+
+  The first equivalence is the definition of the kernel ([[grp.actions.permutation-representation]]), the second the definition of $G_x$, the third the definition of an intersection; if $X$ is empty, all three conditions hold for every $g$, which is why the empty intersection is read as $G$. The kernel $K$ is the kernel of the homomorphism $\rho \colon G \to \mathrm{Sym}(X)$, and the kernel of a homomorphism is a normal subgroup ([[grp.homs.kernel-normal]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 183
+  last: 196
+cited_uses:
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].'
+legacy_target: grp.actions.kernel-is-intersection-of-stabilisers
+references:
+- grp.actions.permutation-representation
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].'
+  packaging:
+  - Direct; a chain of equivalences.

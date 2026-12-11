@@ -1,0 +1,21 @@
+id: grp.free.labelled-graph
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (labelled graphs, walks, the subgroup of a based graph).** An *$X$-graph* $\Delta$ consists of a non-empty set $V$ of *vertices* and a set $E$ of *edges*; each edge $e$ has a *start* $\alpha(e) \in V$, an *end* $\omega(e) \in V$ and a *label* $\lambda(e) \in X$. One writes $u \xrightarrow{x} v$ for an edge with start $u$, end $v$ and label $x$. Loops ($\alpha(e) = \omega(e)$) and several edges with the same start and end are allowed, even with the same label. So these are not the graphs of [[grp.free.free-action-on-a-tree]], which have neither; coset graphs need both. A *based* $X$-graph is an $X$-graph with a chosen vertex $v_0$, the *base vertex*.
+
+  - A *step* is a pair $(e, \varepsilon)$ of an edge and a sign $\varepsilon = \pm 1$. The step $(e, 1)$ goes from $\alpha(e)$ to $\omega(e)$ and *reads* the letter $\lambda(e)$; the step $(e, -1)$ goes from $\omega(e)$ to $\alpha(e)$ and reads $\lambda(e)^{-1}$. The *inverse* of the step $(e, \varepsilon)$ is $(e, -\varepsilon)$.
+  - A *walk* of length $r \ge 0$ from $u$ to $v$ is a vertex $u$ with a sequence of steps $s_1, \dots, s_r$ such that $s_1$ goes from $u$, each $s_{i+1}$ goes from the vertex that $s_i$ goes to, and $s_r$ goes to $v$ (for $r = 0$: $v = u$, the *empty walk* at $u$). Its *label* is the word of length $r$ in $X^{\pm}$ that its steps read, in order. The *inverse walk* takes the inverse steps in the opposite order; it goes from $v$ to $u$ and its label is the formal inverse of the label.
+  - A walk *backtracks* at $i$ if $s_{i+1}$ is the inverse of $s_i$. A walk is *reduced* if it backtracks nowhere. It is *closed at $u$* if $v = u$. A closed walk is *cyclically reduced* if $r \ge 1$, it is reduced, and $s_1$ is not the inverse of $s_r$. (For a loop $e$, the step $(e, 1)$ followed by $(e, 1)$ is not a backtrack; followed by $(e, -1)$ it is.)
+  - $\Delta$ is *connected* if any two vertices are joined by a walk. A *subgraph* is a non-empty set of vertices and a set of edges whose starts and ends lie in it. A *morphism* of $X$-graphs is a map of vertices together with a map of edges that preserves starts, ends and labels; a morphism of based graphs also carries base vertex to base vertex; an *isomorphism* is a morphism that is bijective on vertices and on edges.
+  - $\Delta$ is *folded* if no two different edges have the same label and the same start, and no two different edges have the same label and the same end. It is *complete* if for every vertex $v$ and every $x \in X$ at least one edge labelled $x$ starts at $v$ and at least one ends at $v$.
+  - The *subgroup of the based graph* $(\Delta, v_0)$ is the set $L(\Delta, v_0)$ of the values in $F(X)$ of the labels of the closed walks at $v_0$. It is a subgroup of $F(X)$: the empty walk has value $e$; following one closed walk by another multiplies the values; the inverse walk has the inverse value.
+
+  A morphism carries a walk to a walk with the same label. Deleting a backtrack $s_i, s_{i+1}$ from a walk leaves a walk with the same start and end, and deletes a pair $y\,y^{-1}$ from its label; so it does not change the value of the label.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 174
+  last: 185
+references:
+- grp.free.free-action-on-a-tree

@@ -1,0 +1,17 @@
+id: grp.pgroups.false-all-automorphisms-of-d4-inner.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  The automorphism $f_{1,3}$ with $r \mapsto r$ and $s \mapsto sr = r^3 s$. It is one of the eight automorphisms of $D_4$, and it is not inner: the conjugacy class of $s$ is $\lbrace s, r^2 s \rbrace$, an inner automorphism maps each class to itself ([[grp.homs.automorphisms-permute-classes]]), and $r^3 s$ is not in that class. There are $8$ automorphisms and only $4$ inner ones ([[grp.homs.eg-aut-of-d4]]).
+
+  *Where the argument fails.* The map $g \mapsto c_g$ from $D_4$ to $\operatorname{Aut}(D_4)$ is not injective: its kernel is $Z(D_4) = \lbrace e, r^2 \rbrace$. That the two groups are isomorphic is true, but no isomorphism is given by conjugation. The four automorphisms that are not inner become conjugations in $D_8$ ([[grp.pgroups.eg-aut-of-d4-inside-d8]]).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 587
+  last: 595
+refutes: grp.pgroups.false-all-automorphisms-of-d4-inner
+references:
+- grp.homs.automorphisms-permute-classes
+- grp.homs.eg-aut-of-d4
+- grp.pgroups.eg-aut-of-d4-inside-d8

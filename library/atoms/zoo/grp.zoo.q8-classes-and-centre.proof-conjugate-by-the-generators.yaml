@@ -1,0 +1,54 @@
+id: grp.zoo.q8-classes-and-centre.proof-conjugate-by-the-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the classes, centre, derived subgroup and central quotient.**
+
+  *Idea.* Proof B above confines every class to $\lbrace x, x^{-1} \rbrace$; one conjugation in each case shows the class is that whole set.
+
+  *Classes.* $\pm I$ commute with everything, so each is a class on its own. For $X \in \lbrace A, B, C \rbrace$, the class of $X$ lies in $\lbrace X, X^{-1} \rbrace = \lbrace X, -X \rbrace$ by [[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], and it is all of that set because $X$ anticommutes with some $Y \in \lbrace A, B, C \rbrace$, $Y \ne X$, giving $Y X Y^{-1} = -X$. The class of $-X$ is the same set.
+
+  *Centre.* An element is central exactly when its class has one element ([[grp.cosets.centre]]). So $Z(Q_8) = \lbrace I, -I \rbrace$. The example [[grp.zoo.eg-q8-centre]] reaches this directly.
+
+  *Derived subgroup.* For $x, y \in Q_8$, $x y x^{-1} y^{-1} = (x y x^{-1}) y^{-1}$, and $x y x^{-1} \in \lbrace y, y^{-1} \rbrace$, so the commutator is $y y^{-1} = I$ or $y^{-1} y^{-1} = y^{-2}$, which is $I$ or $-I$ by item 2 of [[grp.zoo.q8-generators]]. And $A B A^{-1} B^{-1} = AB(-A)(-B) = ABAB = C \cdot C = -I$. So the commutators are exactly $I$ and $-I$, and the subgroup they generate is $\lbrace \pm I \rbrace$ ([[grp.solvable.derived-subgroup]]).
+
+  *Central quotient.* $Q_8 / Z(Q_8)$ has $8/2 = 4$ elements ([[grp.cosets.quotient-group]]). For $x \in Q_8$, $x^2 \in \lbrace I, -I \rbrace = Z(Q_8)$, so $(x Z(Q_8))^2 = x^2 Z(Q_8)$ is the identity coset. A group of order $4$ in which every element squares to the identity is a Klein four-group ([[grp.zoo.v4]]). $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 293
+  last: 308
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+- atom: grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse
+  citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+legacy_target: grp.zoo.q8-classes-and-centre
+references:
+- grp.cosets.centre
+- grp.cosets.quotient-group
+- grp.solvable.derived-subgroup
+- grp.zoo.eg-q8-centre
+- grp.zoo.q8-generators
+- grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
+  packaging:
+  - Direct.

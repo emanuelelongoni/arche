@@ -1,0 +1,23 @@
+id: x.grp.products.homs-and-automorphisms-of-products.18
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 18.** Put lines into an order that proves: *if $A$ and $B$ are finite groups, $n \ge 1$, and $A^n \cong B^n$, then $A \cong B$.* Here $\hom(L, X)$ is the number of homomorphisms $L \to X$. Two lines do not belong.
+
+  - **A.** Let $L$ be any finite group.
+  - **B.** An isomorphism $\theta : A^n \to B^n$ gives a bijection $f \mapsto \theta \circ f$ from the homomorphisms $L \to A^n$ to the homomorphisms $L \to B^n$, so the two sets have the same size.
+  - **C.** A homomorphism into a product of $n$ factors is an $n$-tuple of homomorphisms into the factors, so the equality of sizes just found reads $\hom(L, A)^n = \hom(L, B)^n$.
+  - **D.** Both counts are at least $1$, because the trivial homomorphism exists, and $t \mapsto t^n$ is strictly increasing on positive whole numbers; so $\hom(L, A) = \hom(L, B)$.
+  - **E.** This holds for every finite group $L$, and $A$ and $B$ are finite, so $A \cong B$ by the theorem that homomorphism counts determine a finite group.
+  - **X.** Composing the isomorphism $A^n \to B^n$ with the inclusion of $A$ in the first place and the projection of $B^n$ onto its first factor gives an isomorphism $A \to B$.
+  - **Y.** Each count $\hom(L, A)$ divides $|A|$, by Lagrange's theorem.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 932
+  last: 959
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

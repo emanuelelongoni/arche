@@ -1,0 +1,31 @@
+id: grp.permutations.eg-a5-table-of-class-sums
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the table of sums for $A_5$).** The classes of $A_5$ other than $\lbrace e \rbrace$ have sizes $15$ (double transpositions), $20$ (three-cycles), $12$ and $12$ (five-cycles). Each row gives a choice of classes to add to $\lbrace e \rbrace$ and the resulting total. A row with a single $12$ stands for two choices, one for each class of five-cycles.
+
+  | Classes added to the identity | Total | Divides $60$? |
+  |---|---|---|
+  | none | $1$ | yes |
+  | $12$ | $13$ | no |
+  | $15$ | $16$ | no |
+  | $20$ | $21$ | no |
+  | $12 + 12$ | $25$ | no |
+  | $15 + 12$ | $28$ | no |
+  | $20 + 12$ | $33$ | no |
+  | $15 + 20$ | $36$ | no |
+  | $15 + 12 + 12$ | $40$ | no |
+  | $20 + 12 + 12$ | $45$ | no |
+  | $15 + 20 + 12$ | $48$ | no |
+  | $15 + 20 + 12 + 12$ | $60$ | yes |
+
+  The sixteen choices give twelve different totals, and only the first and the last divide $60$.
+
+  *A remark on the two classes of five-cycles.* The rows with a single $12$ could have been left out for another reason. If $x$ is a five-cycle, then $x$ and $x^2$ lie in different classes of $A_5$ ([[grp.permutations.classes-of-a5]]), and a subgroup that contains $x$ contains $x^2$. So a normal subgroup contains both classes of five-cycles or neither. With the five-cycles treated as one block of $24$, the totals are $1, 16, 21, 25, 36, 40, 45, 60$, and again only $1$ and $60$ divide $60$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 350
+  last: 371
+references:
+- grp.permutations.classes-of-a5

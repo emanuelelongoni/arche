@@ -1,0 +1,25 @@
+id: grp.foundations.eg-conjugation-relation-and-a-congruence
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a relation $aba^{-1} = b^k$ forces a congruence).** Let $a, b \in G$ with $|a| = p$ and $|b| = q$ finite, and suppose $a b a^{-1} = b^k$ for some integer $k$. Here $p$ and $q$ are any positive integers, not necessarily prime, and $k$ may be negative. Then $q$ divides $k^p - 1$.
+
+  *Why.* We show $a^i b a^{-i} = b^{k^i}$ for every $i \ge 0$, by induction on $i$. For $i = 0$ both sides are $b$. If it holds for $i$, then
+
+  $$a^{i+1} b a^{-(i+1)} = a \,(a^i b a^{-i})\, a^{-1} = a\, b^{k^i} a^{-1} = (a b a^{-1})^{k^i} = (b^k)^{k^i} = b^{k^{i+1}} ,$$
+
+  where the third equality is part 1 of [[grp.foundations.order-of-conjugate]] with the integer exponent $k^i$, and the last is a law of exponents. Taking $i = p$ and using $a^p = e$ gives $b = b^{k^p}$, so $b^{k^p - 1} = e$, and the criterion of [[grp.foundations.order-of-element]] gives $q \mid k^p - 1$. Only $a^p = e$ was used, not that $p$ is the least positive exponent of $a$.
+
+  *An instance.* Let $a$ and $b$ be the bijections of the residues modulo $7$ given by $a(x) = 2x$ and $b(x) = x + 1$, under composition (applied right to left). Then $a^{-1}(x) = 4x$, because $2 \cdot 4 = 8 \equiv 1$, and
+
+  $$a b a^{-1} (x) = 2(4x + 1) = 8x + 2 \equiv x + 2 = b^2(x) .$$
+
+  Here $|a| = 3$ (since $2^3 = 8 \equiv 1$ and $2, 4 \not\equiv 1$), $|b| = 7$, $k = 2$, and indeed $7$ divides $2^3 - 1 = 7$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 338
+  last: 352
+references:
+- grp.foundations.order-of-conjugate
+- grp.foundations.order-of-element

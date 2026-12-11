@@ -1,0 +1,34 @@
+id: grp.products.centraliser-of-regular-representation.proof-centraliser-of-transitive-is-semiregular
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 1: a permutation that commutes with a transitive group and fixes a point is the identity.**
+
+  *Idea.* If $\sigma$ commutes with a transitive group $T$ and fixes one point, it fixes every point, because the fixed point can be carried anywhere by $T$. So an element of the centraliser is known once its value at one point is known, and the right translations already realise every possible value at $e$.
+
+  *Lemma.* Let $T \le \mathrm{Sym}(X)$ be transitive and let $\sigma \in \mathrm{Sym}(X)$ commute with every element of $T$. If $\sigma(x) = x$ for some $x \in X$, then $\sigma$ is the identity. Indeed, any $y \in X$ is $t(x)$ for some $t \in T$, and then $\sigma(y) = \sigma(t(x)) = t(\sigma(x)) = t(x) = y$.
+
+  *Proof of part 1.* $L$ is transitive on $G$: $\lambda(hg^{-1})$ carries $g$ to $h$. The elements of $R$ commute with those of $L$, by associativity as in Proof A. Let $\sigma$ commute with every element of $L$ and put $k = \sigma(e)$. The right translation $\rho(k^{-1})$ also sends $e$ to $k$. So $\rho(k^{-1})^{-1}\sigma$ commutes with every element of $L$ and fixes $e$. By the lemma it is the identity, so $\sigma = \rho(k^{-1}) \in R$.
+
+  For the centraliser of $R$, exchange the roles: $R$ is transitive, since $\rho(h^{-1}g)$ carries $g$ to $h$, and $\lambda(k)$ sends $e$ to $k$; so a permutation $\sigma$ commuting with $R$ equals $\lambda(\sigma(e))$. $\blacksquare$
+
+  When $G$ is finite the last step can be replaced by a count. By the lemma, two elements of the centraliser that agree at $e$ are equal, so the centraliser has at most $|G|$ elements; it contains the $|G|$ elements of $R$; hence it is $R$. The argument above avoids the count and so covers infinite groups.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 423
+  last: 441
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]].'
+- atom: grp.permutations.regular-representation
+  citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]].'
+legacy_target: grp.products.centraliser-of-regular-representation
+references:
+- grp.cosets.centraliser
+- grp.permutations.regular-representation
+annotations:
+  uses_note:
+  - '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]].'
+  packaging:
+  - Direct; a lemma about transitive groups, then one application on each side.

@@ -1,0 +1,24 @@
+id: grp.homs.eg-quotients-are-not-fractions
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (quotients are not fractions).** Written as
+
+  $$\frac{HN}{N} \cong \frac{H}{H \cap N}, \qquad \frac{HK}{K} \cong H \ \text{ when } H \cap K = \lbrace e \rbrace, \qquad \frac{G/N}{M/N} \cong \frac{G}{M} \ \text{ when } N \le M ,$$
+
+  the second and third isomorphism theorems ([[grp.homs.third-isomorphism]] is the third) look like rules for cancelling fractions. That is a fair way to remember them. But each cancellation needs hypotheses that fractions do not: normality, so that the quotients exist; a trivial intersection for the middle rule ([[grp.homs.false-hn-over-n-is-h]]); and containment for the third. Other rules of arithmetic do not carry over at all. Here are three that fail, all inside $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$, with $a$ of order $4$ and $b$ of order $2$. This group is abelian, so each of its subgroups is normal in every subgroup that contains it. In the first two, $G = C_4 \times C_2$.
+
+  1. *"Equal quotients have equal denominators": if $G/H \cong G/K$ then $H \cong K$.* False: $H = \langle a \rangle$ is cyclic of order $4$, while $K = \langle a^2, b \rangle$ has three elements of order $2$ and so is a copy of $V_4$. Both have index $2$, so both quotients have order $2$ and are isomorphic.
+  2. *"Equal denominators give equal quotients": if $H \cong K$ then $G/H \cong G/K$.* False: $\langle a^2 \rangle$ and $\langle b \rangle$ both have order $2$. In $G/\langle a^2 \rangle$ every element has order at most $2$, so it is a copy of $V_4$. In $G/\langle b \rangle$ the coset of $a$ has order $4$, so it is cyclic of order $4$.
+  3. *"Cross-multiplying": if $N \cong N'$ and $G/N \cong G'/N'$ then $G \cong G'$.* False: inside $C_4 \times C_2$ take $G = \langle a \rangle$, cyclic of order $4$, and $G' = \langle a^2, b \rangle$, the copy of $V_4$ from item 1, with $N = N' = \langle a^2 \rangle$. Both $G$ and $G'$ contain $N$, and both quotients have order $4/2 = 2$, so they are isomorphic; but $G \not\cong G'$, since $G$ has an element of order $4$ and $G'$ has none. A group is not determined by a normal subgroup and the quotient.
+
+  The other side of the diamond, $HN/H \cong N/(H \cap N)$, is a fourth tempting cancellation that fails: [[grp.homs.false-diamond-other-side]].
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 344
+  last: 356
+references:
+- grp.homs.false-diamond-other-side
+- grp.homs.false-hn-over-n-is-h
+- grp.homs.third-isomorphism

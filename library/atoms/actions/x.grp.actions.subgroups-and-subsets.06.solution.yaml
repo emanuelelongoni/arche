@@ -1,0 +1,37 @@
+id: x.grp.actions.subgroups-and-subsets.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) Take $G = D_4$, $K = \lbrace e, r^2, s, r^2 s \rbrace$, $H = \langle s \rangle$. $K$ has index $2$ in $D_4$, so it is normal ([[grp.cosets.index-two-normal]]). $K$ is abelian: $r^2$ commutes with $s$ because $s r^2 s^{-1} = r^{-2} = r^2$. So every subgroup of $K$ is normal in $K$, $H$ among them. But $r s r^{-1} = r^2 s$, so $r H r^{-1} = \langle r^2 s \rangle \ne H$, and $H$ is not normal in $D_4$.
+
+  (b) The same groups: $\langle s \rangle$ and $\langle r^2 s \rangle$ are subgroups of $K$, conjugate in $D_4$ by $r$. In the abelian group $K$ conjugation fixes every subgroup, so they are not conjugate in $K$.
+
+  (c) Let $g \in G$. Then $gHg^{-1} \le gKg^{-1} = K$, since $K$ is normal, and $|gHg^{-1}| = |H|$ by [[grp.actions.conjugation-on-subgroups]]. So $gHg^{-1}$ is a subgroup of $K$ of order $|H|$, hence equal to $H$. So $H$ is normal in $G$. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 540
+  last: 563
+solves: x.grp.actions.subgroups-and-subsets.06
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.cosets.index-two-normal
+- grp.homs.characteristic-subgroup
+- grp.sylow.frattini-argument
+- tech.restrict-the-action-to-a-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'Part (b) is the reason the Frattini argument [[grp.sylow.frattini-argument]] needs the Sylow theorem
+    inside the normal subgroup: conjugacy in $G$ has to be brought down to conjugacy in $N$. Part (c)
+    is the idea behind [[grp.homs.characteristic-subgroup]]: a subgroup that every automorphism of $K$
+    fixes is normal in any group in which $K$ is normal.'

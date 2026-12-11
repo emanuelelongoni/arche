@@ -1,0 +1,43 @@
+id: grp.abelian.prufer-group-from-a-chain-of-roots.proof-map-fractions-to-the-chain
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the recognition theorem.**
+
+  *Idea.* Send the fraction $a/p^n$ to $a c_n$. The relations $pc_{n+1} = c_n$ are exactly what makes this independent of how the fraction is written, and $c_1 \ne 0$, $pc_1 = 0$ make the kernel exactly $\mathbb{Z}$.
+
+  *Two facts about the chain.* For $1 \le n \le n'$, applying $p c_{j+1} = c_j$ repeatedly gives $p^{n'-n} c_{n'} = c_n$. Hence $p^{n-1} c_n = c_1 \ne 0$ and $p^n c_n = p c_1 = 0$. So the order of $c_n$ divides $p^n$ and does not divide $p^{n-1}$; it is $p^n$ ([[grp.foundations.order-of-element]]).
+
+  *The map.* Every element of $\mathbb{Z}[1/p]$ can be written $a/p^n$ with $n \ge 1$. Define $\varphi : \mathbb{Z}[1/p] \to A$ by $\varphi(a/p^n) = a c_n$. *Well defined:* if $a/p^n = a'/p^{n'}$ with $1 \le n \le n'$, then $a' = a p^{n'-n}$, so $a' c_{n'} = a (p^{n'-n} c_{n'}) = a c_n$. *A homomorphism:* two elements can be written with a common denominator, as $a/p^n$ and $b/p^n$; their sum is $(a+b)/p^n$, sent to $(a + b)c_n = a c_n + b c_n$. *Image:* the image contains every $c_n = \varphi(1/p^n)$ and consists of multiples of the $c_n$, so it is $C$. *Kernel:* $a c_n = 0$ exactly when the order $p^n$ of $c_n$ divides $a$, that is, when $a/p^n$ is an integer. So the kernel is $\mathbb{Z}$.
+
+  By the first isomorphism theorem, $\overline{x} \mapsto \varphi(x)$ is an isomorphism from $\mathbb{Z}[1/p]/\mathbb{Z} = \mathbb{Z}(p^\infty)$ onto $C$, and it sends $\overline{1/p^n}$ to $c_n$. An isomorphism carries the elements killed by $p$ onto the elements killed by $p$, so $C[p]$ is the image of $L_1 = \langle \overline{1/p} \rangle$ (part 1 of [[grp.abelian.subgroups-of-prufer]]), which is $\langle c_1 \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 343
+  last: 356
+cited_uses:
+- atom: grp.abelian.subgroups-of-prufer
+  citation: '[[grp.homs.first-isomorphism]], [[grp.foundations.order-of-element]], part 1 of [[grp.abelian.subgroups-of-prufer]].
+    Not Zorn''s lemma. The proof makes no choice; choosing a chain in a divisible group, as in the remark
+    after the statement, makes countably many choices, each depending on the one before.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.first-isomorphism]], [[grp.foundations.order-of-element]], part 1 of [[grp.abelian.subgroups-of-prufer]].
+    Not Zorn''s lemma. The proof makes no choice; choosing a chain in a divisible group, as in the remark
+    after the statement, makes countably many choices, each depending on the one before.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.foundations.order-of-element]], part 1 of [[grp.abelian.subgroups-of-prufer]].
+    Not Zorn''s lemma. The proof makes no choice; choosing a chain in a divisible group, as in the remark
+    after the statement, makes countably many choices, each depending on the one before.'
+legacy_target: grp.abelian.prufer-group-from-a-chain-of-roots
+references:
+- grp.abelian.subgroups-of-prufer
+- grp.foundations.order-of-element
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.foundations.order-of-element]], part 1 of [[grp.abelian.subgroups-of-prufer]].
+    Not Zorn''s lemma. The proof makes no choice; choosing a chain in a divisible group, as in the remark
+    after the statement, makes countably many choices, each depending on the one before.'
+  packaging:
+  - 'Direct: a surjection with known kernel.'

@@ -1,0 +1,16 @@
+id: grp.linear.false-lu-decomposition.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The swap matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, over any field. If it were $LU$ with $L$ lower and $U$ upper triangular, both would be invertible, so their diagonal entries would be non-zero; but the top left entry of $LU$ is $L_{11}U_{11} \ne 0$, and the top left entry of the swap is $0$.
+
+  *The step that fails.* Elimination without exchanging rows needs a non-zero pivot in the diagonal place at every stage, and an exchange of rows is not a lower triangular operation. The true statements are: $g$ is $LU$ if and only if its leading principal minors are all non-zero (Exercise 16); and every invertible $g$ is $L\,P_w\,U$ for exactly one permutation $w$. The second follows from [[grp.linear.bruhat]]: the lower triangular group is $B^- = P_{w_0}BP_{w_0}$ by statement 2 of [[grp.linear.permutation-matrices-and-inversions]], and if $P_{w_0}g = b\,P_v\,b'$ then $g = (P_{w_0}bP_{w_0})\,P_{w_0v}\,b'$. So the matrices with an $LU$ decomposition form one of $n!$ pieces, $B^-B = P_{w_0}C(w_0)$, a translate of the big cell.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 729
+  last: 737
+refutes: grp.linear.false-lu-decomposition
+references:
+- grp.linear.bruhat
+- grp.linear.permutation-matrices-and-inversions

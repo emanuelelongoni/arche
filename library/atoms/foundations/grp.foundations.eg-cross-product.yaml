@@ -1,0 +1,17 @@
+id: grp.foundations.eg-cross-product
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the cross product).** The cross product $(u, v) \mapsto u \times v$ is a binary operation on $\mathbb{R}^3$. Let $i, j, k$ be the standard basis vectors, so that $i \times j = k$, $j \times k = i$, $k \times i = j$, and $u \times u = 0$ for every $u$.
+
+  - *Not commutative:* $i \times j = k$ and $j \times i = -k$.
+  - *Not associative:* $(i \times i) \times j = 0 \times j = 0$, while $i \times (i \times j) = i \times k = -j$.
+  - *No neutral element on either side.* For all $u, v$ the vector $u \times v$ is perpendicular to $v$, that is, $(u \times v) \cdot v = 0$. If $u$ were left neutral, then $u \times i = i$, and so $i \cdot i = (u \times i) \cdot i = 0$; but $i \cdot i = 1$. Since $v \times u = -(u \times v)$, a right neutral element $u$ would give $i \times u = i$, so $u \times i = -i$, and the same computation gives $-1 = 0$.
+
+  So the cross product is a binary operation with none of the properties of this lesson. Yet $\mathbb{R}^3$ with it and vector addition is a standard object (a Lie algebra), whose law $u \times (v \times w) + v \times (w \times u) + w \times (u \times v) = 0$ takes the place of associativity.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 329
+  last: 337
+references: []

@@ -1,0 +1,45 @@
+id: grp.sylow.sylow-of-direct-product.proof-project-and-enlarge
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on direct products (project, then enlarge).**
+
+  *Idea.* A Sylow subgroup $R$ of $G \times H$ sits inside the product of its two projections, which is a $p$-subgroup; by maximality $R$ is that product, and each projection must itself be maximal.
+
+  Write $\pi_1 \colon G \times H \to G$ and $\pi_2 \colon G \times H \to H$ for the projections, which are homomorphisms ([[grp.products.direct-product]]). Let $|G| = p^a u$ and $|H| = p^b v$ with $p \nmid uv$, so $|G \times H| = p^{a+b} uv$ and $p^{a+b}$ is its full power of $p$.
+
+  *Every product is a Sylow subgroup.* Let $P \in \operatorname{Syl}_p(G)$ and $Q \in \operatorname{Syl}_p(H)$. Then $P \times Q$ is a subgroup of $G \times H$ of order $|P| \, |Q| = p^a p^b = p^{a+b}$, so it is a Sylow $p$-subgroup by [[grp.sylow.first-facts]] (c). Different pairs give different products, because $\pi_1(P \times Q) = P$ and $\pi_2(P \times Q) = Q$.
+
+  *Every Sylow subgroup is a product.* Let $R \in \operatorname{Syl}_p(G \times H)$. The image $\pi_1(R)$ is isomorphic to $R / (R \cap \ker \pi_1)$ ([[grp.homs.first-isomorphism]]), so its order divides $|R|$ and it is a $p$-group; likewise $\pi_2(R)$. Each element $(g, h)$ of $R$ has $g \in \pi_1(R)$ and $h \in \pi_2(R)$, so $R \le \pi_1(R) \times \pi_2(R)$, a $p$-subgroup of $G \times H$ of order $|\pi_1(R)| \, |\pi_2(R)|$. By maximality of $R$ (formulation A), $R = \pi_1(R) \times \pi_2(R)$. Now $\pi_1(R)$ lies in some $P \in \operatorname{Syl}_p(G)$ ([[grp.sylow.first-facts]] (a)), and then $R \le P \times \pi_2(R)$, again a $p$-subgroup; by maximality of $R$, $\pi_1(R) = P$. In the same way $\pi_2(R) \in \operatorname{Syl}_p(H)$.
+
+  *The count.* The two steps give a bijection $(P, Q) \mapsto P \times Q$ from $\operatorname{Syl}_p(G) \times \operatorname{Syl}_p(H)$ onto $\operatorname{Syl}_p(G \times H)$, so $n_p(G \times H) = n_p(G) \, n_p(H)$.
+
+
+
+  A second argument uses orders only: $|R| = p^{a+b}$, while $|\pi_1(R)| \le p^a$ and $|\pi_2(R)| \le p^b$ by Lagrange's theorem, and $R \le \pi_1(R) \times \pi_2(R)$; so all three inequalities are equalities. It is the same idea, the projections, with the maximality replaced by a count, and it is not given separately.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 411
+  last: 429
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
+    (a) and (c).'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
+    (a) and (c).'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
+    (a) and (c).'
+legacy_target: grp.sylow.sylow-of-direct-product
+references:
+- grp.homs.first-isomorphism
+- grp.products.direct-product
+- grp.sylow.first-facts
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]] (a) and
+    (c).'
+  packaging:
+  - Direct; maximality is used twice.

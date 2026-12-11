@@ -1,0 +1,28 @@
+id: grp.cosets.eg-normal-subgroups
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (five normal subgroups).**
+
+  - *$A_n$ in $S_n$, for $n \ge 2$.* The sign is multiplicative ([[grp.permutations.sign]]), so $\operatorname{sgn}(\sigma \tau \sigma^{-1}) = \operatorname{sgn}\sigma \cdot \operatorname{sgn}\tau \cdot \operatorname{sgn}(\sigma)^{-1} = \operatorname{sgn}\tau$. A conjugate of an even permutation is even: condition 2 of [[grp.cosets.normal-subgroup]].
+  - *The rotations in $D_n$, for $n \ge 3$.* $D_n = \langle r, s \rangle$ and $R = \langle r \rangle$. The two conjugates of the generator $r$ by the generators are $r r r^{-1} = r$ and $s r s^{-1} = r^{-1}$, both in $R$. The group $D_n$ is finite, so by part 2 of [[grp.cosets.normality-on-generators]] nothing else needs checking.
+  - *$SL_n(F)$ in $GL_n(F)$, for a field $F$.* The determinant is multiplicative, so $\det(P A P^{-1}) = \det P \cdot \det A \cdot (\det P)^{-1} = \det A$. A conjugate of a matrix of determinant $1$ has determinant $1$.
+  - *$V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ in $S_4$.* Conjugation in $S_4$ preserves cycle type, and the three products of two disjoint transpositions form one class ([[grp.permutations.conjugacy-is-cycle-type]]). So $V_4$ is $\lbrace e \rbrace$ together with a whole class; it is a subgroup; so it is normal by condition 5.
+  - *The translations among the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$, $\alpha \ne 0$* ([[grp.cosets.eg-affine-group-of-q]]). Write $t_b$ for $q \mapsto q + b$ and $g$ for $q \mapsto \alpha q + \beta$. Then $g^{-1}$ is $q \mapsto \alpha^{-1}(q - \beta)$, and
+
+  $$g t_b g^{-1} : q \mapsto \alpha\bigl(\alpha^{-1}(q - \beta) + b\bigr) + \beta = q + \alpha b ,$$
+
+  so $g t_b g^{-1} = t_{\alpha b}$, again a translation. Conjugation does not fix each translation: it rescales it. The set of translations is fixed.
+
+  The check script tests instances of the first four (for $n = 3, 4, 5$; for $3 \le n \le 12$; for $GL_2$ over the field with three elements; and $V_4$) and the formula $g t_b g^{-1} = t_{\alpha b}$ for three choices of $g$ and $b$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 342
+  last: 356
+references:
+- grp.cosets.eg-affine-group-of-q
+- grp.cosets.normal-subgroup
+- grp.cosets.normality-on-generators
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.sign

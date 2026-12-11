@@ -1,0 +1,15 @@
+id: grp.abelian.false-primary-parts-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $S_3$ ([[grp.zoo.s3]]) with $p = 2$. The elements of $2$-power order are $e$, $(1\,2)$, $(1\,3)$, $(2\,3)$: four elements, and $4$ does not divide $6$, so they do not form a subgroup. Directly: $(1\,2)(1\,3) = (1\,3\,2)$ has order $3$. The elements of $3$-power order, $e$, $(1\,2\,3)$, $(1\,3\,2)$, do form a subgroup. The $4 \times 3 = 12$ products of an element of the first set with an element of the second cannot all be different in a group of order $6$. $S_3$ is the smallest witness, because every group of order less than $6$ is abelian.
+
+  *Where the argument fails.* In proving that $A_p$ is closed under products, an abelian group gives $(ab)^{p^k} = a^{p^k} b^{p^k}$, so $a^{p^k} = b^{p^k} = e$ forces $(ab)^{p^k} = e$. In $S_3$, $((1\,2)(1\,3))^2 = (1\,2\,3) \ne e$ although both factors square to $e$. Exercise 15 shows that the statement holds for a finite group as soon as each of these sets is a subgroup.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 353
+  last: 361
+refutes: grp.abelian.false-primary-parts-nonabelian
+references:
+- grp.zoo.s3

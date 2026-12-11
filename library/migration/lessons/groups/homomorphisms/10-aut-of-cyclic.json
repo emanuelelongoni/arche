@@ -1,0 +1,282 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.aut-of-cyclic",
+    "title": "Automorphisms of cyclic groups and the structure of the units modulo n",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homs-between-cyclic",
+        "reason": "Proof A of the main theorem starts from the list of the n endomorphisms of C_n as the power maps p_k, 0 <= k < n, which are distinct and compose by p_k p_l = p_{kl}."
+      },
+      {
+        "id": "grp.homs.homs-from-cyclic",
+        "reason": "Proof B of the main theorem builds a homomorphism out of C_n from the image of a generator, which exists when that image has order dividing n; part 4 of the main theorem uses the infinite case."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "Proof A of the main theorem shows that p_k is not injective when gcd(k, n) > 1 by a non-trivial kernel element, and Proof A of the decomposition proves injectivity from a trivial kernel."
+      },
+      {
+        "id": "grp.homs.isomorphism-invariants",
+        "reason": "Proof A of the criterion for cyclic unit groups carries elements of order 2 back along an isomorphism, which keeps orders."
+      },
+      {
+        "id": "grp.homs.determined-on-generators",
+        "reason": "The opening pair, Proof B of the main theorem and the false statement on abelian groups use that a homomorphism is fixed by the image of a generator."
+      },
+      {
+        "id": "grp.homs.hom-preserves-structure",
+        "reason": "Proof B of the main theorem uses f(a^k) = f(a)^k, to see that f(<a>) = <f(a)> and that automorphisms compose by multiplying exponents; Proof B of the criterion for cyclic unit groups uses it to see that a homomorphic image of a cyclic group is cyclic."
+      },
+      {
+        "id": "grp.homs.inversion-automorphism",
+        "reason": "Part 4 of the main theorem and Exercise 3 use that x -> x^{-1} is an automorphism of an abelian group."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Aut(G) is the group of automorphisms under composition; every statement about Aut(C_n) refers to it."
+      },
+      {
+        "id": "grp.homs.order-of-image-element",
+        "reason": "Both proofs on the units modulo an odd prime power use that the order of the image of g under reduction modulo p divides the order of g, so p - 1 divides the order of a lift of a primitive root."
+      },
+      {
+        "id": "grp.homs.aut-of-v4",
+        "reason": "The witness of the false statement on abelian groups and the Connections section use that V_4 has six automorphisms and that Aut(V_4) is not abelian."
+      },
+      {
+        "id": "grp.homs.fibres-of-homomorphism",
+        "reason": "The solution of Exercise 15 counts square roots by the fibres of the squaring homomorphism, each a coset of its kernel."
+      },
+      {
+        "id": "grp.foundations.units-mod-n-form-a-group",
+        "reason": "The units modulo n form a group of order phi(n), and a class [a] is a unit exactly when gcd(a, n) = 1; every statement of the lesson is about these groups."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Every order computation uses that g^k = e exactly when the order of g divides k."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Proof A on odd prime powers, Proof B there, and Exercises 12, 15 and 17 use |g^k| = n / gcd(n, k)."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "A cyclic group has exactly one subgroup of each order dividing its order, so at most one element of order 2: used to show unit groups are not cyclic, and in Exercises 12, 16 and 17."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Proof A on odd prime powers multiplies commuting elements of coprime orders p - 1 and p^{e-1} to get an element of order their product."
+      },
+      {
+        "id": "grp.foundations.generators-of-cyclic",
+        "reason": "Proof B of the main theorem uses that a^k generates C_n exactly when gcd(k, n) = 1, so that C_n has phi(n) generators."
+      },
+      {
+        "id": "grp.cosets.euler-phi",
+        "reason": "The formula phi(p^e) = p^{e-1}(p - 1), and the definition of phi, are used for the orders of the unit groups of prime powers."
+      },
+      {
+        "id": "grp.cosets.fermat-euler",
+        "reason": "Proof B on odd prime powers and the solution of Exercise 19 use Fermat's little theorem, g^{p-1} = 1 mod p for p not dividing g."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof A on odd prime powers and Exercises 3, 12, 17 and 19 use that the order of an element or subgroup divides the order of a finite group."
+      },
+      {
+        "id": "grp.cosets.order-of-element-divides",
+        "reason": "Proof A of the main theorem uses x^n = e for every x in C_n, so that p_k depends only on k modulo n."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The solution of Exercise 16 splits a subgroup into the cosets of a subgroup of order 4."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Both proofs on odd prime powers start from a primitive root modulo p, which exists because (Z/p)^x is cyclic; this lesson takes that as known."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The decomposition theorem is an isomorphism onto a direct product of unit groups."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof A on powers of 2 recognises the units modulo 2^e as the internal direct product of <-1> and <5>; Exercise 17 splits C_{mn} as an internal direct product."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "Proof B of the criterion for cyclic unit groups uses that C_a x C_b is cyclic only when gcd(a, b) = 1; Exercises 7 and 14 use C_2 x C_3 = C_6."
+      },
+      {
+        "id": "grp.products.order-in-product",
+        "reason": "The solution of Exercise 7 uses that the order of an element of a direct product is the lcm of the orders of its coordinates."
+      },
+      {
+        "id": "grp.foundations.totient-multiplicative",
+        "reason": "The solutions of Exercises 8 and 14 use phi(n) as the product of p^{a-1}(p - 1) over the prime powers p^a exactly dividing n."
+      },
+      {
+        "id": "grp.abelian.product-of-all-elements",
+        "reason": "The solution of Exercise 16 uses that the product of all elements of a finite abelian group is the product of its elements of order 2."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The solution of Exercise 14 uses that the abelian groups of order 4 are C_4 and V_4; the solution of Exercise 7 uses that the prime-power orders of the cyclic factors are determined by the group."
+      }
+    ],
+    "techniques": [
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.bezout-on-exponents",
+      "tech.map-into-a-product-by-components",
+      "tech.compare-sizes-to-force-equality",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.strengthen-the-statement-to-induct",
+      "tech.compute-order-as-lcm",
+      "tech.count-elements-by-order",
+      "tech.distinguish-by-an-invariant",
+      "tech.recognise-a-product-from-inside",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.aut-of-cyclic",
+        "rel": "equivalent-to",
+        "to": "grp.zoo.cn-automorphisms",
+        "reason": "Both identify the automorphisms of the cyclic group of order n with the units modulo n; the zoo states it for Z/n with multiplication maps, this lesson for an abstract C_n = <a> with power maps, and the two are carried into each other by the isomorphism Z/n -> C_n, k -> a^k."
+      },
+      {
+        "from": "grp.homs.units-mod-n-decomposition",
+        "rel": "generalises",
+        "to": "grp.products.crt-units",
+        "reason": "The planned statement in grp.products is the case r = 2 of the decomposition theorem: for coprime m and n the units modulo mn are the product of the units modulo m and modulo n."
+      },
+      {
+        "from": "grp.homs.cyclic-unit-groups",
+        "rel": "equivalent-to",
+        "to": "grp.zoo.units-mod-n-cyclic-criterion",
+        "reason": "The zoo plans the same criterion (n = 1, 2, 4, p^k or 2p^k) as a data-sheet entry; one of the two should cite the other."
+      },
+      {
+        "from": "grp.homs.units-mod-odd-prime-power",
+        "rel": "uses",
+        "to": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Both proofs start from a generator of (Z/p)^x, whose existence is the case F = Z/p of that theorem."
+      },
+      {
+        "from": "grp.sylow.order-pq",
+        "rel": "uses",
+        "to": "grp.homs.aut-of-cyclic",
+        "reason": "A non-abelian group of order pq with p < q needs an automorphism of C_q of order p; Aut(C_q) is cyclic of order q - 1, so such an automorphism exists exactly when p divides q - 1."
+      },
+      {
+        "from": "grp.free.metacyclic-by-generators",
+        "rel": "uses",
+        "to": "grp.homs.aut-of-cyclic",
+        "reason": "The relation b a b^{-1} = a^t asks that x -> x^t be an automorphism of C_m whose n-th power is the identity, that is gcd(t, m) = 1 and t^n = 1 mod m."
+      },
+      {
+        "from": "grp.homs.units-mod-power-of-two",
+        "rel": "contrasts-with",
+        "to": "grp.homs.units-mod-odd-prime-power",
+        "reason": "For odd p the units modulo p^e are cyclic for every e; for p = 2 they stop being cyclic at e = 3, because the binomial estimate behind the order of 1 + p loses a factor of 2 (the false statement on 1 + 2)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/aut_of_cyclic.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 28,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 12 units changed in round 1, the units with an error or gap, the opening, the front matter, Techniques and Connections"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 101,
+      "last": 107,
+      "text": "# Automorphisms of cyclic groups and the structure of the units modulo $n$\n\nThroughout, $n \\ge 1$ and $C_n = \\langle a \\rangle$ is a cyclic group of order $n$, written multiplicatively. For an integer $k$, the *$k$-th power map* is $p_k \\colon C_n \\to C_n$, $p_k(x) = x^k$; it is an endomorphism because $C_n$ is abelian ([[grp.homs.homs-between-cyclic]]). $(\\mathbb{Z}/n)^\\times$ is the group of classes of integers coprime to $n$ under multiplication; it has $\\varphi(n)$ elements ([[grp.foundations.units-mod-n-form-a-group]]). For $n = 1$ it has the single element $[0] = [1]$. For an integer $u$ coprime to $n$ we use $u$ also for its class, and \"the order of $u$ modulo $n$\" means the order of that class in $(\\mathbb{Z}/n)^\\times$. Two letters do double duty, as elsewhere in this cluster: $p_k$, with a subscript, is always a power map, while a bare $p$ is always a prime; and $e$ is the identity of $C_n$ and of abstract groups, while in $p^e$ and $2^e$ it is an exponent. Likewise $a$ is the generator of $C_n$ only in the units that speak of $C_n$; elsewhere (as in $2^a$, $p^a$ or $u = 1 + 2a$) it is an ordinary integer, introduced where it is used. The identity of a group of units is written $1$.\n\n## Two cases first"
+    },
+    {
+      "first": 134,
+      "last": 135,
+      "text": "## Statements"
+    },
+    {
+      "first": 190,
+      "last": 191,
+      "text": "## Proofs"
+    },
+    {
+      "first": 404,
+      "last": 405,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 501,
+      "last": 502,
+      "text": "## Exercises"
+    },
+    {
+      "first": 896,
+      "last": 974,
+      "text": "## Techniques in this lesson\n\n**[[tech.pin-down-a-map-by-generator-images]]: an automorphism of a cyclic group is fixed by the image of a generator.** Used in the opening pair (an automorphism of $\\mathbb{Z}/n$ is $\\mu_{f(1)}$) and in Proof B of [[grp.homs.aut-of-cyclic]], which turns automorphisms into generators. Where else: [[grp.homs.aut-of-v4]], [[grp.homs.aut-of-s3]], [[grp.zoo.dn-automorphisms]].\n\n**[[tech.bezout-on-exponents]]: an exponent coprime to the order is invertible.** Used in Proof A of [[grp.homs.aut-of-cyclic]], where $sk + tn = 1$ gives the inverse power map $p_s$. Where else: [[grp.foundations.order-of-power]]; [[grp.foundations.commuting-coprime-orders]].\n\n**[[tech.map-into-a-product-by-components]]: give a homomorphism into a product by its components.** Used in Proof A of [[grp.homs.units-mod-n-decomposition]], whose components are the reductions modulo each $m_i$ and whose kernel is the intersection of their kernels. Where else: [[grp.homs.quotient-of-product]]; [[grp.products.crt]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove one inclusion or injectivity, and let the count do the rest.** Used in Proof A of the decomposition (an injective map from $\\mathbb{Z}/n$ to a product of the same size), in part 2 of Proof A on powers of $2$ ($2^{e-1}$ distinct units $\\pm 5^i$), and in Exercise 15 (squares inside the units $\\equiv 1 \\bmod 8$, of the same size). Where else: Proof B of [[grp.homs.aut-of-cyclic]] (a surjection of a finite set to itself); [[grp.homs.aut-of-s3]].\n\n**[[tech.expand-one-plus-nilpotent-binomially]]: expand a power of $1$ plus a multiple of $p$ by the binomial theorem, keeping the terms that survive modulo the next power of $p$.** Used in [[grp.homs.powers-near-one]], in Proof B of [[grp.homs.units-mod-odd-prime-power]] (the lifts $g$ and $g + p$), in Exercise 10 (the flawed step is in such an expansion) and in Exercise 19. In Proof B and in Exercise 19 the base is $g + tp$ rather than $1$ plus a multiple of $p$; modulo $p^2$ it is $g(1 + tpg')$ with $g'$ an inverse of $g$ modulo $p^2$, so $(g + tp)^{p-1} \\equiv g^{p-1}(1 + tpg')^{p-1}$ and the expansion written there is this move with the factor $g^{p-1}$ carried along. Where else: [[grp.sylow.sylow-of-gl]], for unitriangular matrices.\n\n**[[tech.strengthen-the-statement-to-induct]]: carry the exact power through the induction.** Used in [[grp.homs.powers-near-one]]. The order needs a lower bound, $x^{p^k} \\not\\equiv 1 \\pmod{p^{j+k+1}}$, and that alone does not carry the step: knowing that $y \\not\\equiv 1$ says nothing about $y^p$. The upper bound alone, $x^{p^k} \\equiv 1 \\pmod{p^{j+k}}$, does carry the step by the same expansion, but gives no lower bound for the order. The induction carries both at once, as $x^{p^k} = 1 + p^{j+k} u_k$ with $p \\nmid u_k$. Where else: [[grp.abelian.p-group-product-of-cyclics]].\n\n**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements.** Used in Proof A of [[grp.homs.units-mod-odd-prime-power]] (orders $p - 1$ and $p^{e-1}$, coprime) and in Exercise 7. Where else: [[grp.permutations.order-from-cycle-type]]; [[grp.products.order-in-product]].\n\n**[[tech.count-elements-by-order]]: count the solutions of $x^d = e$.** Used in Proof A of [[grp.homs.cyclic-unit-groups]] and Proof A of [[grp.homs.units-mod-power-of-two]] (too many elements of order $2$ for a cyclic group), and in Exercises 11 and 12. Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.abelian.finite-subgroup-of-field-cyclic]].\n\n**[[tech.distinguish-by-an-invariant]]: tell a group from a cyclic group by an invariant.** Used in Proof A of [[grp.homs.cyclic-unit-groups]] (the number of elements of order $2$), in Proof B on powers of $2$ (the exponent) and in Exercises 11 and 14. Where else: [[grp.homs.eg-telling-groups-apart]]; [[grp.homs.false-same-order-isomorphic]].\n\n**[[tech.recognise-a-product-from-inside]]: find two subgroups meeting only in the identity whose product is the group.** Used in Proof A of [[grp.homs.units-mod-power-of-two]] ($\\langle -1 \\rangle$ and $\\langle 5 \\rangle$) and in Exercise 17 ($C_{mn}$ as $M \\times N$). Where else: [[grp.products.internal-direct-product]]; [[grp.products.eg-units-mod-8-and-15]].\n\n**[[tech.tabulate-and-guess]]: compute a run of cases and look for the pattern.** Used in Exercise 18 and in the table [[grp.homs.eg-units-table]], whose non-cyclic rows suggest the criterion. Where else: [[grp.homs.eg-out-small-groups]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used for the false neighbours: cyclicity ([[grp.homs.false-aut-of-abelian-is-units]]), coprimality ([[grp.homs.false-decomposition-without-coprime]]), oddness of $p$ ([[grp.homs.false-two-plus-one-pattern]]), and the condition modulo $p^2$ ([[grp.homs.false-primitive-root-lifts]]). Where else: [[grp.homs.false-third-without-containment]].\n\nExercises 1 to 6, 8, 9, 13 and 16 use none of these techniques. Each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The list of endomorphisms of a cyclic group and their composition rule ([[grp.homs.homs-between-cyclic]]), the units modulo $n$ as a group of order $\\varphi(n)$ ([[grp.foundations.units-mod-n-form-a-group]]), orders of powers and of products of commuting elements ([[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]]), Lagrange's and Fermat's theorems ([[grp.cosets.lagrange]], [[grp.cosets.fermat-euler]]), and direct products ([[grp.products.direct-product]], [[grp.products.internal-direct-product]], [[grp.products.order-in-product]], [[grp.products.crt]]). The one deep result from another cluster on which the main theorems depend is the existence of a primitive root modulo a prime ([[grp.abelian.finite-subgroup-of-field-cyclic]]); two more from that cluster, the product of all elements of a finite abelian group ([[grp.abelian.product-of-all-elements]]) and the structure of finite abelian groups ([[grp.abelian.finite-structure]]), are used only in exercises. The arithmetic is elementary: Bezout, Euclid's lemma and the binomial theorem.\n- **What it is the same as elsewhere.** [[grp.zoo.cn-automorphisms]] states the main theorem for $\\mathbb{Z}/n$; the zoo plans the structure of the unit groups as data ([[grp.zoo.units-mod-n]], [[grp.zoo.units-mod-n-cyclic-criterion]]), and the cluster on products plans the two-factor case of the decomposition ([[grp.products.crt-units]]). The decomposition is the Chinese remainder theorem for rings restricted to units; the group-theoretic form for the additive groups is [[grp.products.crt]].\n- **What uses it.** Every construction that needs an automorphism of a cyclic group of a given order: the non-abelian groups of order $pq$ exist exactly when $p$ divides $q - 1$ ([[grp.sylow.order-pq]]); the metacyclic groups $\\langle a, b \\mid a^m, b^n, bab^{-1} = a^t \\rangle$ need $t^n \\equiv 1 \\pmod m$ ([[grp.free.metacyclic-by-generators]]); the holomorph of $C_n$ has order $n\\varphi(n)$ ([[grp.products.holomorph-of-cyclic]]); for $n \\ge 3$, $\\operatorname{Aut}(D_n)$ has order $n\\varphi(n)$ ([[grp.zoo.dn-automorphisms]]; for $n = 2$, $D_2 \\cong V_4$ has six automorphisms, not $2\\varphi(2) = 2$). Through the N/C theorem ([[grp.homs.n-over-c]]), a cyclic subgroup $H$ has $N_G(H)/C_G(H)$ embedded in the abelian group $\\operatorname{Aut}(H)$; for a cyclic normal $H$ this quotient is $G/C_G(H)$.\n- **What it contrasts with.** The prime $2$ against odd primes: the binomial estimate of [[grp.homs.powers-near-one]] loses a factor at $p = 2$, $j = 1$, and that one fact is why $(\\mathbb{Z}/2^e)^\\times$ stops being cyclic at $e = 3$. Non-cyclic groups against cyclic ones: for $V_4$ the automorphism group is non-abelian ([[grp.homs.aut-of-v4]]), while $\\operatorname{Aut}(C_n)$ is always abelian.\n- **What it is easily confused with.** The additive group $\\mathbb{Z}/n$, always cyclic, against the multiplicative group $(\\mathbb{Z}/n)^\\times$, cyclic only for the listed $n$; and the coprimality of $m$ and $n$, which splits $(\\mathbb{Z}/mn)^\\times$, against the coprimality of $\\varphi(m)$ and $\\varphi(n)$, which is what cyclicity needs. Each confusion is a false statement above with a witness.\n- **No connection was looked for** outside group theory and elementary number theory, beyond the remark in the comparison of the decomposition proofs about rings with comaximal ideals.\n\n## Check record\n\n**Written** on 5 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read the whole lesson and re-derived by hand every proof (the main theorem, both proofs of the decomposition, the lemma on powers near $1$, the theorem on orders, both proofs for odd prime powers, both for powers of $2$, both of the criterion) and every exercise solution, checking the induction bases and the cases $p = 2$, $j = 1$, $e = j$ and $n = 1, 2, 4$. With throwaway scripts it recomputed the table for $n \\le 20$, the examples modulo $25$ and $32$, every witness of the false statements, the answers to Exercises 2, 5, 6, 7, 8, 13, 15, 18(a) and 19 on ranges, and the criterion with the generalised Wilson theorem for $n < 400$. It found every number, answer and witness right and no false step in any proof. It raised fifteen objections, about commentary, how some exercises are posed, warrants and wording: one `error`, four `gap`, four `unclear`, six `nit`. Each was re-derived before acting, and each was found right. All fifteen were fixed by changes to the text, objection 13 only in part, with the rest of it answered; objections 1, 4, 8, 9 and part of 13 were fixed outside the units, in the Techniques and Connections sections, the front matter and the opening paragraph. None is open, and no unit is disputed. Every unit of the lesson was examined in this round, so every unit is marked `attacked`; the units changed now are listed for the next round.\n\n1. **Techniques section, entry for [[tech.strengthen-the-statement-to-induct]], error.** It said that proving only $x^{p^k} \\equiv 1 \\pmod{p^{j+k}}$ \"would not carry the step\". That is false: if $y = 1 + p^m v$ with $m \\ge 1$, the expansion gives $y^p \\equiv 1 \\pmod{p^{m+1}}$ for every integer $v$, so the weak statement proves itself by induction; the condition $p \\nmid u_k$ is needed only for the lower bound that gives the order. *Fixed:* the entry now says that the lower bound alone, $x^{p^k} \\not\\equiv 1 \\pmod{p^{j+k+1}}$, does not carry the step (that $y \\not\\equiv 1$ says nothing about $y^p$), that the upper bound alone carries it but gives no lower bound, and that the induction carries both at once as $p \\nmid u_k$. The tag stays, as the registry's move is exactly this: a statement stronger than the one needed, so that the hypothesis carries the step.\n2. **`x.grp.homs.aut-of-cyclic.07`, gap.** Part (a), marked `rule`, asked for \"a direct product of cyclic groups\", which has many correct answers ($C_2 \\times C_2 \\times C_6 \\times C_4$, $C_2^3 \\times C_{12}$, $C_2^3 \\times C_3 \\times C_4$), so a rule had no single target. *Fixed:* (a) now asks for cyclic factors of prime-power order; the answer is $C_2 \\times C_2 \\times C_2 \\times C_3 \\times C_4$ in any order, and the solution splits $C_6 \\cong C_2 \\times C_3$ ([[grp.products.crt]]) and cites the uniqueness of the prime-power orders ([[grp.abelian.finite-structure]], added to that entry's reason in `assumes`), naming the other forms as the same group. The script asserts that all three forms have the element-order profile of $(\\mathbb{Z}/360)^\\times$.\n3. **`x.grp.homs.aut-of-cyclic.17`, gap.** The statement said \"by restricting each automorphism of $C_{mn}$ to two suitable subgroups\", which gives away the method ([[tech.recognise-a-product-from-inside]] and the characteristic-subgroup step); FORMAT section 5 forbids naming the technique in a statement. *Fixed:* the clause is deleted. The comparison after the proofs of [[grp.homs.units-mod-n-decomposition]] (inside unit `grp.homs.units-mod-n-decomposition.proof-build-the-preimage`) gave the same method away before the exercise, and now says only that Exercise 17 asks for a third route through the automorphisms of $C_{mn}$.\n4. **Connections, \"What uses it\", gap.** \"$\\operatorname{Aut}(D_n)$ has order $n\\varphi(n)$\" fails for $n = 2$: $D_2 \\cong V_4$ has six automorphisms, not $2\\varphi(2) = 2$. *Fixed:* the bullet now says \"for $n \\ge 3$\" and gives the case $n = 2$.\n5. **`grp.homs.false-primitive-root-lifts`, unclear.** \"The smallest witness\" did not say what is minimised; ordered by $g$, the paragraph's own second witness $7$ (for $p = 5$) is smaller than $8$, and $g = -1$ smaller still. *Fixed:* the witness is now \"the witness with the least modulus\", with the reason ($3$ is the least odd prime, and the smaller positive primitive roots $2$ and $5$ modulo $3$ are primitive roots modulo $9$, with their powers listed), and $7$ modulo $25$ is called \"a smaller $g$ but a larger modulus\". No claim is made about the least $g$ over all primes, which no finite search settles. The script asserts the new claims.\n6. **`grp.homs.units-mod-power-of-two.proof-repeated-squaring`, unclear.** The *Idea* said \"$2^{e-2}$ squarings\" where $e - 2$ squarings (giving $u^{2^{e-2}}$) are meant, \"within $8$ of $1$\" where \"$1$ modulo $8$\" is meant, and \"doubles the power of $2$\" where the exponent rises by one. *Fixed:* \"Squaring an odd number makes it $1$ modulo $8$, and each further squaring raises by at least one the exponent of the power of $2$ dividing the number minus $1$. So $e - 2$ squarings, that is the power $u^{2^{e-2}}$, reach $1$ modulo $2^e$.\" (\"At least\" because the proof tracks only a divisibility, the integer $x_k$ may be even, and the number may be $1$ itself; this parenthesis was corrected in round 2, objection 13.)\n7. **`x.grp.homs.aut-of-cyclic.10`, nit.** The repaired induction holds for $k \\ge 1$, and for $e = 3$ the argument of (D) and (E) needs $3^{2^0} \\not\\equiv 1 \\pmod 8$, outside that range. *Fixed:* the solution says that for $e = 3$ this fact is direct, since the repaired formula starts at $k = 1$.\n8. **`grp.homs.false-aut-of-abelian-is-units` and the front matter, gap.** The witness rests on [[grp.homs.aut-of-v4]], which was not in `assumes`; the Connections section also uses that $\\operatorname{Aut}(V_4)$ is not abelian. *Fixed:* [[grp.homs.aut-of-v4]] is in `assumes` with that reason. The unit's text is unchanged; the script already asserts the six automorphisms by brute force.\n9. **Connections, \"What the lesson uses\", unclear.** It said the lesson uses \"one result from another cluster that is not proved here\", while `assumes` lists further results of grp.products and grp.abelian used without proof. *Fixed:* the bullet now names the four results on direct products, says that the existence of a primitive root modulo a prime is the one deep result from another cluster on which the main theorems depend, and names the two grp.abelian results used only in exercises. ([[grp.homs.fibres-of-homomorphism]], also listed by the attacker, is in this cluster.)\n10. **`grp.homs.cyclic-unit-groups.proof-coprime-cyclic-factors` (the comparison of the two proofs), nit.** It said Proof A's naming of the offending elements \"is what Exercises 16 and 18 need\"; Exercise 18 counts square roots through the decomposition instead. *Fixed:* \"which is what Exercise 16 needs; Exercise 18 turns the same count into a formula.\"\n11. **`grp.homs.units-mod-n-decomposition`, nit.** The remark said pairwise coprimality is used for injectivity; both proofs also use it for surjectivity (Proof A through fact (i) for $\\sigma$, Proof B through $\\gcd(M_i, m_i) = 1$). *Fixed:* \"is used for injectivity, and in both proofs below also for surjectivity\".\n12. **`x.grp.homs.aut-of-cyclic.04`, unclear.** *Where else* said the same divisibility step proves that a quadratic over a field has at most two roots; step (2) is about $x^2 - 1$ modulo prime powers and does not prove the general bound. *Fixed:* it now says that over a field the analogous step, that a product is zero only when a factor is, shows that $x^2 = 1$ has only the roots $\\pm 1$, an instance of the bound used in [[grp.abelian.finite-subgroup-of-field-cyclic]].\n13. **Notation across the lesson (opening paragraph, the lemma, Exercises 11 and 18), nit.** $p_k$ is a power map while $p$ is a prime; $e$ is both the identity and an exponent; $q$ is a prime power in the proofs and a prime in Exercise 11. *Fixed in part:* the opening paragraph now states the conventions ($p_k$ with a subscript is always a power map, a bare $p$ a prime; $e$ is the identity of $C_n$ and of abstract groups and an exponent in $p^e$; the identity of a group of units is written $1$), and Exercise 18(d), the one unit where $e$ appeared in both senses, now says \"elements whose square is the identity\". *Answered* for the rest: $p_k$ is the cluster's name for power maps from lesson 01 on, so renaming it here would break agreement with the lessons this one cites; within each unit $q$ has one meaning, and each unit says what it is.\n14. **`grp.homs.units-mod-n-decomposition.proof-injective-then-count`, nit.** The induction step of fact (i) ended \"$M m_r = n$ divides $x$\", but fact (i) is stated for any pairwise coprime list. *Fixed:* \"$M m_r = m_1 \\cdots m_r$ divides $x$\".\n15. **`grp.homs.units-mod-power-of-two.proof-split-off-minus-one`, nit.** \"It meets $\\langle 5 \\rangle$ only in $1$\" had no stated reason. *Fixed:* \"(every power of $5$ is $1$ modulo $4$ and $-1$ is not)\".\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, re-derived by hand the twelve units changed in round 1 and the units that had an `error` or `gap` objection: [[grp.homs.units-mod-n-decomposition]] and both its proofs (fact (i) with the base $r = 1$, fact (ii), the counting step, the idempotents $E_i$, the cases $m_i = 1$ and $r = 1$), [[grp.homs.powers-near-one]] (the empty middle sum for $p = 2$, the bound $(p-1)j \\ge 2$, the induction with $j + k$ for $j$), both proofs on powers of $2$ (the bases $e = 3$, $k = 1$ and the identification of $5^{2^{e-3}}$ with $2^{e-1} + 1$), Proof B of the criterion (including $n = 1$ and the exclusion of $2^e$, $e \\ge 3$), the false statements on lifting primitive roots and on automorphisms of abelian groups, Exercises 4, 7, 10, 17 and 18, the opening paragraph, every `assumes` reason, the seven front-matter connections, and the Techniques and Connections sections. With a throwaway script it recomputed $s(n)$ for $n \\le 24$ and the formula of Exercise 18(b) for $n < 3000$, the data of Exercise 7 for $n = 360$, the witnesses for primitive roots, the orders of $3$ modulo $2^e$, the idempotents $E_i$, and the square roots of $1$ modulo $2^e$ for $e \\le 11$; all were right. It found no false step in any proof and no wrong answer, and checked that each round-1 fix says what this record claims. It raised thirteen objections, about wording, warrants and record-keeping: one `unclear`, twelve `nit`, no `error` and no `gap`. Each was re-derived before acting, and each was found right. All thirteen were fixed by changes to the text; none was only answered, none is open, and no unit is disputed. Objections 7, 8, 9, 12 and 13 were fixed outside the units (the opening paragraph, the front matter, the Techniques and Connections sections, and this record). The six units changed in this round were examined before the change and were changed in direct answer to an objection on them, so they keep the mark `attacked`; they are listed for any later round.\n\n1. **`x.grp.homs.aut-of-cyclic.07`, nit.** Part (c) first used three coordinates, in $(\\mathbb{Z}/8)^\\times$, $(\\mathbb{Z}/9)^\\times$ and $(\\mathbb{Z}/5)^\\times$, then spoke of \"coordinates of orders $1$, $1$, $6$, $4$\", four of them, silently switching to the split $C_2 \\times C_2 \\times C_6 \\times C_4$. *Fixed:* \"an element whose coordinates in $(\\mathbb{Z}/8)^\\times$, $(\\mathbb{Z}/9)^\\times$, $(\\mathbb{Z}/5)^\\times$ have orders $1$, $6$, $4$ ... has order $\\operatorname{lcm}(1, 6, 4) = 12$\", with the unit $137$ as an instance. The script asserts the coordinates and order of $137$.\n2. **`x.grp.homs.aut-of-cyclic.07` (b) and `grp.homs.units-mod-power-of-two.proof-split-off-minus-one` (part 3), nit.** Both counted square roots of $1$ only inside the unit group without saying that every integer solution of $x^2 \\equiv 1$ is a unit; and the rule-marked count of 7(b) did not say what counts as a solution. *Fixed:* 7(b) now asks for solutions with $0 \\le x < 360$, and its solution and part 3 of Proof A both say that a solution is a unit since $x \\cdot x \\equiv 1$. The script asserts that all sixteen solutions below $360$ are units.\n3. **`grp.homs.false-primitive-root-lifts`, unclear (round-1 objection 5 resolved only in part).** \"The witness with the least modulus\" still named one witness where there are many: for $p = 3$ every $g \\equiv 8 \\pmod 9$ is one, and so is $g = -1$. *Fixed:* \"For the least modulus, $p = 3$, the witnesses are exactly the $g \\equiv 8 \\equiv -1 \\pmod 9$, and $8$ is the least positive one\", with the reason (the primitive roots modulo $3$ are $g \\equiv 2, 5, 8 \\pmod 9$, and $2$, $5$ are primitive roots modulo $9$). The script asserts the characterisation for $-50 \\le g \\le 50$.\n4. **`grp.homs.false-primitive-root-lifts`, nit.** *Where the argument fails* gave no warrant for \"a multiple of $p - 1$ dividing $p(p-1)$\". *Fixed:* it cites [[grp.homs.order-of-image-element]] applied to reduction modulo $p$, and [[grp.cosets.lagrange]], as Exercise 19(a) does.\n5. **`grp.homs.false-aut-of-abelian-is-units`, nit.** \"An automorphism may move its two generators independently\" was inaccurate: the images must be two distinct non-identity elements. *Fixed:* \"an automorphism may send its two generators to any two distinct non-identity elements, $3 \\cdot 2 = 6$ choices, while a power map ... leaves only the identity map and the trivial map\". The script asserts that the pairs of images are exactly the six ordered pairs of distinct non-identity elements.\n6. **`grp.homs.units-mod-power-of-two.proof-split-off-minus-one`, nit.** The proof uses that $g^k = 1$ exactly when the order of $g$ divides $k$ (parts 2 and 3), but [[grp.foundations.order-of-element]] was not in its *Uses*. *Fixed:* added.\n7. **`grp.homs.units-mod-power-of-two.proof-repeated-squaring`, nit.** \"Let $u = 1 + 2a$\" reuses $a$, which the opening fixes as the generator of $C_n$; Exercise 18 does the same with $n = 2^a m$, and so do other units ($2^a$, $p^a$). *Fixed* in the opening paragraph, which lists the letters with two meanings: $a$ is the generator of $C_n$ only in the units that speak of $C_n$, and elsewhere an ordinary integer introduced where it is used. No unit was renamed, since the same use of $a$ runs through several units and each introduces it.\n8. **Front matter, `assumes` entry for [[grp.homs.hom-preserves-structure]], nit.** The reason named only Proof B of the main theorem; Proof B of the criterion also cites it, for the image of a cyclic group. *Fixed:* the reason now names both.\n9. **Techniques section, entry for [[tech.expand-one-plus-nilpotent-binomially]], nit.** The entry described the move as expanding a power of $1$ plus a multiple of $p$, but credited Proof B on odd prime powers and Exercise 19, which expand $(g + tp)^{p-1}$. *Fixed:* the entry now says that there the base is $g + tp$, which is $g(1 + tpg')$ modulo $p^2$ with $g'$ an inverse of $g$ modulo $p^2$, so the expansion is this move with the factor $g^{p-1}$ carried along. The tag stays, as the registry's cue is the order of a unit congruent to $1$ modulo $p$.\n10. **`x.grp.homs.aut-of-cyclic.17`, nit.** \"As $M \\cong C_m$ and $N \\cong C_n$, $\\operatorname{Aut}(G) \\cong \\operatorname{Aut}(C_m) \\times \\operatorname{Aut}(C_n)$\" used without saying so that isomorphic groups have isomorphic automorphism groups. *Fixed:* the solution now says it, with the conjugation $\\alpha \\mapsto \\theta \\alpha \\theta^{-1}$ and its inverse.\n11. **`x.grp.homs.aut-of-cyclic.18` (d), nit.** \"So $s = 1$\" applied $s$, defined for integers, to a group. *Fixed:* \"so $1$ is the only element whose square is the identity\".\n12. **Connections, \"What uses it\", nit.** \"A cyclic normal subgroup $H$ has $N_G(H)/C_G(H)$ embedded in $\\operatorname{Aut}(H)$\": for normal $H$, $N_G(H) = G$, and the N/C theorem needs no normality. *Fixed:* \"a cyclic subgroup $H$ has $N_G(H)/C_G(H)$ embedded in the abelian group $\\operatorname{Aut}(H)$; for a cyclic normal $H$ this quotient is $G/C_G(H)$.\"\n13. **Check record, nit.** (a) It said \"objections 1, 4, 8 and 9 were fixed outside the units\", but objection 13 was also fixed partly outside, in the opening paragraph. (b) The parenthesis on objection 6 gave the wrong reason for \"at least\": for $y \\equiv 1 \\pmod 4$, $y \\ne 1$, the exponent of $2$ in $y^2 - 1$ is exactly one more than in $y - 1$, since $y + 1$ contributes exactly one factor $2$, so after the first squaring \"at least\" is needed only because the proof tracks a divisibility and the number may be $1$. *Fixed:* both sentences of the round-1 record are corrected. The lesson text was right.\n\n**Script.** `checks/aut_of_cyclic.py` asserts the concrete claims of: the opening pair (all automorphisms of $\\mathbb{Z}/5$ and $\\mathbb{Z}/8$ by brute force over bijections, the maps listed, the powers of doubling, the squares and the product $\\mu_3 \\circ \\mu_5$); the definition of a primitive root (its three examples); the table of units for $n \\le 20$ (each $\\varphi(n)$, cyclicity, each pair of generators giving an internal direct product of the stated orders, and the element-order profile matching the stated product of cyclic groups); the examples modulo $25$ and $32$; every witness of the six false statements, including the smallest witnesses claimed ($8$ and $15$ for the automorphism group, $8$ modulo $9$ and $14$ modulo $29$ for primitive roots); and the answers to Exercises 1, 2, 5, 7 (from round 1 also the prime-power form of part (a) and the two other forms named in the solution), 8, 13 and 14; and, from round 1, the reason given for the least-modulus witness of [[grp.homs.false-primitive-root-lifts]]; from round 2, the witnesses for $p = 3$ as the $g \\equiv 8 \\pmod 9$, the six pairs of generator images in $V_4$, and the new claims of Exercise 7 (sixteen solutions below $360$, all units, and the unit $137$ of order $12$). It also checks instances only, which do not earn the mark `script`: the main theorem by brute force for $n \\le 8$ and by power maps for $n \\le 60$; the decomposition for $n \\le 300$; the lemma on powers near $1$ for small $p$, $j$, $u$, $k$; the orders of $1 + p$ and of $5$; both constructions of primitive roots for odd primes below $60$; the structure modulo $2^e$ for $e \\le 12$; the criterion for $n \\le 1500$; and the claims of Exercises 3, 4, 6, 9, 10, 12, 15, 16, 18 and 19 on ranges of their parameters.\n\n**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it; the instances listed above do not earn the mark. Every unit was examined in round 1, so every unit is marked `attacked`. The twelve units changed in round 1 were changed in direct answer to its objections, and round 2 re-examined them. The six units changed in round 2 were examined in that round and changed in direct answer to its objections, so they keep the mark `attacked`; no later round has re-examined them."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-c5-and-c8",
+    "grp.homs.primitive-root",
+    "grp.homs.aut-of-cyclic",
+    "grp.homs.units-mod-n-decomposition",
+    "grp.homs.powers-near-one",
+    "grp.homs.order-of-one-plus-p",
+    "grp.homs.units-mod-odd-prime-power",
+    "grp.homs.units-mod-power-of-two",
+    "grp.homs.cyclic-unit-groups",
+    "grp.homs.aut-of-cyclic.proof-filter-the-power-maps",
+    "grp.homs.aut-of-cyclic.proof-generators-to-generators",
+    "grp.homs.units-mod-n-decomposition.proof-injective-then-count",
+    "grp.homs.units-mod-n-decomposition.proof-build-the-preimage",
+    "grp.homs.powers-near-one.proof-binomial-induction",
+    "grp.homs.order-of-one-plus-p.proof-read-off-the-exponent",
+    "grp.homs.units-mod-odd-prime-power.proof-coprime-orders",
+    "grp.homs.units-mod-odd-prime-power.proof-lift-a-generator",
+    "grp.homs.units-mod-power-of-two.proof-split-off-minus-one",
+    "grp.homs.units-mod-power-of-two.proof-repeated-squaring",
+    "grp.homs.cyclic-unit-groups.proof-count-involutions",
+    "grp.homs.cyclic-unit-groups.proof-coprime-cyclic-factors",
+    "grp.homs.eg-units-table",
+    "grp.homs.eg-generator-mod-25",
+    "grp.homs.eg-units-mod-32",
+    "grp.homs.false-aut-of-cyclic-is-cyclic",
+    "grp.homs.false-aut-of-abelian-is-units",
+    "grp.homs.false-decomposition-without-coprime",
+    "grp.homs.false-primitive-root-lifts",
+    "grp.homs.false-units-of-product-cyclic",
+    "grp.homs.false-two-plus-one-pattern",
+    "x.grp.homs.aut-of-cyclic.01",
+    "x.grp.homs.aut-of-cyclic.02",
+    "x.grp.homs.aut-of-cyclic.03",
+    "x.grp.homs.aut-of-cyclic.04",
+    "x.grp.homs.aut-of-cyclic.05",
+    "x.grp.homs.aut-of-cyclic.06",
+    "x.grp.homs.aut-of-cyclic.07",
+    "x.grp.homs.aut-of-cyclic.08",
+    "x.grp.homs.aut-of-cyclic.09",
+    "x.grp.homs.aut-of-cyclic.10",
+    "x.grp.homs.aut-of-cyclic.11",
+    "x.grp.homs.aut-of-cyclic.12",
+    "x.grp.homs.aut-of-cyclic.13",
+    "x.grp.homs.aut-of-cyclic.14",
+    "x.grp.homs.aut-of-cyclic.15",
+    "x.grp.homs.aut-of-cyclic.16",
+    "x.grp.homs.aut-of-cyclic.17",
+    "x.grp.homs.aut-of-cyclic.18",
+    "x.grp.homs.aut-of-cyclic.19"
+  ]
+}

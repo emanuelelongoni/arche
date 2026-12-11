@@ -1,0 +1,19 @@
+id: grp.solvable.feit-thompson
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (the odd order theorem of Feit and Thompson). Stated, not proved.** Every finite group of odd order is solvable.
+
+  *The form for simple groups.* Equivalently: **every non-abelian finite simple group has even order**, and so, by Cauchy's theorem ([[grp.actions.cauchy]]), contains an element of order $2$. That the forms are equivalent is proved below as [[grp.solvable.odd-order-equivalent-forms]]; the proof uses neither form.
+
+  *What is proved in this lesson.* The equivalence of the forms, and the reduction it rests on: a counterexample of least order would be a non-abelian simple group of odd order all of whose proper subgroups are solvable. (If a group $G$ of odd order had a normal subgroup $N$ with $1 < N < G$, then $N$ and $G/N$ would have odd order smaller than $|G|$, so would be solvable by minimality, and so would $G$; a simple group of odd order that is abelian has prime order and is solvable; and every proper subgroup has odd order smaller than $|G|$.) What is not proved here, and is the whole difficulty, is that such a group cannot exist.
+
+  *What the proof needs.* Walter Feit and John Thompson published the proof in 1963; it fills a whole issue of a journal, about 255 pages. It studies the maximal subgroups of a minimal counterexample, which are solvable by minimality, in great detail, and combines that analysis with the character theory of finite groups. A complete machine-checked version of the proof was finished in 2012. This lesson does not sketch the argument.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 183
+  last: 191
+references:
+- grp.actions.cauchy
+- grp.solvable.odd-order-equivalent-forms

@@ -1,0 +1,29 @@
+id: x.grp.extensions.burnside-normal-complement.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $\mathrm{Foc}(P) = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace = P \cap A_4$, and the transfer to $P/P'$ has image of order $2$. $\mathrm{Foc}(Q) = Q = Q \cap A_4$, and the transfer to $Q$ is trivial.
+
+  *$P$.* Its eight elements are $e$; the $4$-cycles $(1\,2\,3\,4)$ and $(1\,4\,3\,2)$; the double transpositions $(1\,3)(2\,4)$, $(1\,2)(3\,4)$, $(1\,4)(2\,3)$; and the transpositions $(2\,4)$, $(1\,3)$. Two elements of $S_4$ are conjugate exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so the pairs $x, y \in P$ conjugate in $S_4$ are the pairs within each of these four sets. The quotients $x^{-1} y$ are: $e$; $(1\,2\,3\,4)^{-1}(1\,4\,3\,2) = (1\,3)(2\,4)$ and its inverse; products of two double transpositions, which run over the three double transpositions; and $(2\,4)(1\,3) = (1\,3)(2\,4)$. So the generators are $e$ and the three double transpositions, which together with $e$ form the Klein group $V$ above. $P \cap A_4$ is the set of even elements of $P$, which is also $V$, in agreement with the focal subgroup theorem.
+
+  $P' = \langle (1\,3)(2\,4) \rangle$, the centre of the dihedral group $P$, so $P/P'$ has order $4$, and by part 4 of [[grp.extensions.focal-subgroup]] the image of the transfer is isomorphic to $P/V$, of order $2$.
+
+  *$Q$.* Its elements are $e$, $(1\,2\,3)$ and $(1\,3\,2)$, and the two $3$-cycles are conjugate in $S_4$. So $(1\,2\,3)^{-1}(1\,3\,2) = (1\,2\,3)$ is a generator, and $\mathrm{Foc}(Q) = Q$. Also $Q \le A_4$. The image of the transfer is $Q/\mathrm{Foc}(Q)$, trivial.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 522
+  last: 541
+solves: x.grp.extensions.burnside-normal-complement.04
+techniques: []
+references:
+- grp.extensions.eg-transfer-from-s4-to-d4
+- grp.extensions.focal-subgroup
+- grp.permutations.conjugacy-is-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off the classes of $S_4$ by cycle type and applies the
+    definition.
+  related_uses:
+  - The transfer from $S_4$ to $D_4/D_4'$ is computed element by element in [[grp.extensions.eg-transfer-from-s4-to-d4]].
+    Exercise 14 computes a focal subgroup that is neither trivial nor all of $P$ for an abelian $P$.

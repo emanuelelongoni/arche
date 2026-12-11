@@ -1,0 +1,41 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) One chief series, $S_4 > A_4 > V_4 > 1$; factors $C_2$, $C_3$, $C_2 \times C_2$. (b) Two, $G > G_{21} > T > 1$ and $G > G_{14} > T > 1$, where $G_{21}$ and $G_{14}$ are the normal subgroups of orders $21$ and $14$; factors $C_2, C_3, C_7$ in either order at the top. (c) One, $SL_2(\mathbb{F}_3) > Q_8 > \lbrace \pm I \rbrace > 1$; factors $C_3$, $C_2 \times C_2$, $C_2$. Every factor is elementary abelian, as [[grp.solvable.chief-factors-elementary-abelian]] requires.
+
+  A chief series is a maximal chain in the set of normal subgroups ordered by inclusion, so it is enough to list the normal subgroups.
+
+  (a) The normal subgroups of $S_4$ are $1, V_4, A_4, S_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]), a chain. $A_4/V_4$ has order $3$, and $S_4/A_4$ order $2$.
+
+  (b) Let $N \trianglelefteq G$. $N \cap T$ is normal in $G$ and inside $T$, of prime order, so it is $1$ or $T$. If $N \cap T = 1$, then for $x \in N$ and $t \in T$ the commutator $[x,t]$ lies in $N$ and in $T$, both normal, so it is trivial: $N \le C_G(T)$. An element $x \mapsto ax + b$ commutes with $t_1$ only if $a = 1$ (conjugation sends $t_1$ to $t_a$), so $C_G(T) = T$, and $N \le T$, $N = 1$. If $T \le N$, then $N$ corresponds to a subgroup of $G/T \cong C_6$, of order $1, 2, 3$ or $6$, so $|N| \in \lbrace 7, 14, 21, 42 \rbrace$, one of each. So the normal subgroups are $1, T, G_{14}, G_{21}, G$, ordered as two chains from $T$ up to $G$.
+
+  (c) Write $Z = \lbrace \pm I \rbrace$. In $SL_2(\mathbb{F}_3)$ there is one element of order $2$, namely $-I$, eight of order $3$, six of order $4$ and eight of order $6$ (the script counts them; Exercise 16 explains the involution). The elements of order $1, 2, 4$ form the unique Sylow $2$-subgroup, a copy of $Q_8$, normal with quotient of order $3$ ([[grp.solvable.eg-sl2-f3-from-q8-and-c3]]). Let $N \trianglelefteq SL_2(\mathbb{F}_3)$. If $N$ has no element of order $3$, then $|N|$ is a power of $2$ and $N \le Q_8$; the subgroups of $Q_8$ are $1$, $Z$, three cyclic groups of order $4$ and $Q_8$, and a cyclic group of order $4$ is not normal: with $i = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $c = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $c\,i\,c^{-1} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, which is not $\pm I$ or $\pm i$. If $N$ has an element of order $3$, then $NQ_8$ strictly contains $Q_8$, which has prime index $3$, so $NQ_8 = SL_2(\mathbb{F}_3)$ and $|N| = 3\,|N \cap Q_8|$; $N \cap Q_8$ is normal, so it is $1$, $Z$ or $Q_8$. In the first two cases $N$ has order $3$ or $6$; in both, its subgroup of order $3$ is unique in $N$, hence characteristic in $N$, hence normal in $SL_2(\mathbb{F}_3)$ ([[grp.homs.characteristic-subgroup]]), and then it would be the only subgroup of order $3$, while there are eight elements of order $3$, forming four subgroups. So $N \cap Q_8 = Q_8$ and $N = SL_2(\mathbb{F}_3)$. The normal subgroups are $1 < Z < Q_8 < SL_2(\mathbb{F}_3)$, a chain. $Q_8/Z$ has order $4$ and every element squares into $Z$ ($i^2 = -I$, and so on), so it is $C_2 \times C_2$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 729
+  last: 750
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.12
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.homs.characteristic-subgroup
+- grp.series.chief-series
+- grp.solvable.chief-factors-elementary-abelian
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.eg-sl2-f3-from-q8-and-c3
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - '[[grp.series.chief-series]]; [[grp.solvable.chief-factors-elementary-abelian]]; Exercise 16, on the
+    same group.'

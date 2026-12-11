@@ -1,0 +1,32 @@
+id: x.grp.linear.plane-isometries.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $h = t_{(0, 2)}\, \mathrm{Ref}(3\pi/4)$ and $h(x_1, x_2) = (-x_2, 2 - x_1)$. It has no fixed point. $h^2 = t_{(-2, 2)}$.
+
+  By [[grp.linear.eg-reflection-in-a-line-off-the-origin]], $g = t_{(2, 0)}\, \mathrm{Ref}(\pi/2)$. Moving $\mathrm{Rot}(\pi/2)$ past the translation, $\mathrm{Rot}(\pi/2)\, t_{(2,0)} = t_{\mathrm{Rot}(\pi/2)(2, 0)}\, \mathrm{Rot}(\pi/2) = t_{(0, 2)}\, \mathrm{Rot}(\pi/2)$, and $\mathrm{Rot}(\pi/2)\,\mathrm{Ref}(\pi/2) = \mathrm{Ref}(\pi/2 + \pi/4)$ by Exercise 3. So $h = t_{(0, 2)}\, \mathrm{Ref}(3\pi/4)$. The matrix of $\mathrm{Ref}(3\pi/4)$ has rows $(0, -1)$ and $(-1, 0)$, since $\cos(3\pi/2) = 0$ and $\sin(3\pi/2) = -1$, so $h(x_1, x_2) = (-x_2, -x_1) + (0, 2) = (-x_2, 2 - x_1)$. Directly: $g(x_1, x_2) = (2 - x_1, x_2)$, and the quarter turn sends $(y_1, y_2)$ to $(-y_2, y_1)$.
+
+  *Fixed points.* $h(x) = x$ means $x_1 = -x_2$ and $x_2 = 2 - x_1 = 2 + x_2$, which is impossible. So there is none.
+
+  *Square.* $h(h(x)) = h(-x_2, 2 - x_1) = (x_1 - 2, x_2 + 2)$, so $h^2 = t_{(-2, 2)}$.
+
+  *What $h$ is.* With $\varphi = 3\pi/4$, $u_\varphi = (-1, 1)/\sqrt{2}$ and $v_\varphi = (-1, -1)/\sqrt{2}$, and $(0, 2) = \lambda u_\varphi + \mu v_\varphi$ with $\lambda = (0, 2) \cdot u_\varphi = \sqrt{2}$ and $\mu = (0, 2) \cdot v_\varphi = -\sqrt{2}$. Since $\lambda \ne 0$, [[grp.linear.eg-glide-reflection]] says that $h$ is the glide reflection whose axis is the line through $\tfrac{\mu}{2} v_\varphi = (1/2, 1/2)$ in the direction $(-1, 1)$, which is the line $x_1 + x_2 = 1$, and whose slide is $\lambda u_\varphi = (-1, 1)$. In coordinates: $h$ sends $(x_1, 1 - x_1)$ to $(x_1 - 1, 2 - x_1)$, again on that line, moved by $(-1, 1)$, and $h^2$ moves by twice that.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 658
+  last: 679
+solves: x.grp.linear.plane-isometries.10
+techniques: []
+references:
+- grp.linear.eg-glide-reflection
+- grp.linear.eg-reflection-in-a-line-off-the-origin
+- grp.zoo.euclidean-plane
+annotations:
+  technique_note:
+  - None from the registry. The solution uses the decomposition and the multiplication rules, and checks
+    the result in coordinates.
+  related_uses:
+  - '[[grp.linear.eg-glide-reflection]]; Exercise 14 does this for every $t_a s$; the composite, in either
+    order, of a reflection and a rotation other than the identity about a point off the mirror is a glide
+    reflection, one entry of [[grp.zoo.euclidean-plane]].'

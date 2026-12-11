@@ -1,0 +1,44 @@
+id: x.tech.build-a-semidirect-product.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group is given, and arbitrary; nothing is to be constructed. The statement is a completeness claim, so the work is inside $G$: find a normal subgroup and a complement, then pin down the action.
+
+  *A normal subgroup of order $7$.* The number $n_7$ of Sylow $7$-subgroups divides $3$ and is $\equiv 1 \pmod 7$, so $n_7 = 1$ and the Sylow $7$-subgroup $P = \langle a \rangle$ is normal ([[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]]). Let $Q = \langle c \rangle$ be a subgroup of order $3$ ([[grp.actions.cauchy]]).
+
+  *$G$ is a semidirect product.* $P \cap Q = \lbrace e \rbrace$, since its order divides $7$ and $3$, and $|PQ| = 21$, so $PQ = G$. By [[grp.products.internal-semidirect-product]], $G \cong P \rtimes Q$ with $Q$ acting on $P$ by conjugation.
+
+  *The action.* $c a c^{-1} = a^t$ for some $t$, since $P$ is normal. Then $a = c^3 a c^{-3} = a^{t^3}$, so $t^3 \equiv 1 \pmod 7$, and $t \in \lbrace 1, 2, 4 \rbrace$. If $t = 1$ then $a$ and $c$ commute and $G$ is abelian, which is excluded. If $t = 4$, replace $c$ by $c^2$, another generator of $Q$: $c^2 a c^{-2} = a^{16} = a^2$. So $Q$ has a generator acting on $P$ as $a \mapsto a^2$, and with $P \cong \mathbb{Z}/7$ via $a^x \leftrightarrow x$ this is the action $\mu_2$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 525
+  last: 544
+solves: x.tech.build-a-semidirect-product.12
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], then [[tech.classify-actions-up-to-equivalence]]
+    (the change of generator).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], then [[tech.classify-actions-up-to-equivalence]]
+    (the change of generator).'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], then [[tech.classify-actions-up-to-equivalence]]
+    (the change of generator).'
+references:
+- grp.actions.cauchy
+- grp.classification.eg-order-21
+- grp.classification.twist-up-to-generator-change
+- grp.products.internal-semidirect-product
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq-structure
+- tech.classify-actions-up-to-equivalence
+- tech.narrow-the-sylow-count
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], then [[tech.classify-actions-up-to-equivalence]]
+    (the change of generator).'
+  related_uses:
+  - '[[grp.sylow.order-pq-structure]]; [[grp.classification.twist-up-to-generator-change]]; [[grp.classification.eg-order-21]].'

@@ -1,0 +1,65 @@
+id: grp.homs.units-mod-odd-prime-power.proof-coprime-orders
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of parts 1 and 2: multiply elements of coprime orders.**
+
+  *Idea.* $(\mathbb{Z}/p^e)^\times$ has order $(p-1) \cdot p^{e-1}$, a product of two coprime numbers. A power of a lift of a primitive root supplies an element of order $p - 1$, and $1 + p$ an element of order $p^{e-1}$; in an abelian group their product has order $(p-1)p^{e-1}$.
+
+  Let $G = (\mathbb{Z}/p^e)^\times$; it is abelian of order $\varphi(p^e) = p^{e-1}(p - 1)$ ([[grp.cosets.euler-phi]]). A primitive root $g$ modulo $p$ exists ([[grp.abelian.finite-subgroup-of-field-cyclic]]). Let $m$ be the order of $g$ modulo $p^e$.
+
+  *$m = (p-1)p^k$ with $0 \le k \le e - 1$.* Reduction modulo $p$, $[u]_{p^e} \mapsto [u]_p$, is a homomorphism $G \to (\mathbb{Z}/p)^\times$: it is well defined because $p$ divides $p^e$, it sends units to units, and it respects products. The image of $g$ has order $p - 1$, so $p - 1$ divides $m$ ([[grp.homs.order-of-image-element]]). Also $m$ divides $|G| = p^{e-1}(p-1)$ ([[grp.cosets.lagrange]]). So $m/(p-1)$ is an integer dividing $p^{e-1}$, hence equal to $p^k$ for some $k$ with $0 \le k \le e - 1$.
+
+  *$h = g^{p^k}$ has order $p - 1$.* By [[grp.foundations.order-of-power]], the order of $g^{p^k}$ is $m / \gcd(m, p^k) = (p-1)p^k / p^k = p - 1$, because $p^k$ divides $m$.
+
+  *$h(1 + p)$ generates $G$.* The class of $1 + p$ has order $p^{e-1}$ ([[grp.homs.order-of-one-plus-p]]). The orders $p - 1$ and $p^{e-1}$ are coprime, since $p$ does not divide $p - 1$, and $h$ and $1 + p$ commute. By [[grp.foundations.commuting-coprime-orders]], $h(1+p)$ has order $(p-1)p^{e-1} = |G|$, so it generates $G$. This proves parts 1 and 2. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 298
+  last: 313
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+- atom: grp.cosets.euler-phi
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+- atom: grp.homs.order-of-image-element
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+- atom: grp.homs.order-of-one-plus-p
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+legacy_target: grp.homs.units-mod-odd-prime-power
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.euler-phi
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.order-of-power
+- grp.homs.order-of-image-element
+- grp.homs.order-of-one-plus-p
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.homs.order-of-image-element]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.cosets.euler-phi]].'
+  packaging:
+  - 'Direct: a generator is constructed.'

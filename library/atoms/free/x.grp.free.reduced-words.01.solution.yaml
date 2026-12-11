@@ -1,0 +1,41 @@
+id: x.grp.free.reduced-words.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $b\, a$; $b^{-1} a^{-1} b$; $\epsilon$. (b) Four sequences, all ending at $a$.
+
+  (a) In $a\, b\, b^{-1} a^{-1} b\, a$, delete $b\, b^{-1}$ to get $a\, a^{-1} b\, a$, then $a\, a^{-1}$ to get $b\, a$, which is reduced.
+
+  The second word is $b^{-1} a\, a\, b\, b^{-1} a^{-1} a^{-1} a^{-1} b$. Delete $b\, b^{-1}$: $b^{-1} a\, a\, a^{-1} a^{-1} a^{-1} b$. Delete the middle $a\, a^{-1}$ twice: $b^{-1} a^{-1} b$, which is reduced.
+
+  In $a\, b\, a^{-1} b^{-1} b\, a\, b^{-1} a^{-1}$, delete $b^{-1} b$: $a\, b\, a^{-1} a\, b^{-1} a^{-1}$; then $a^{-1} a$: $a\, b\, b^{-1} a^{-1}$; then $b\, b^{-1}$: $a\, a^{-1}$; then $a\, a^{-1}$: $\epsilon$.
+
+  By [[grp.free.reduced-words]] any other order gives the same answers.
+
+  (b) Number the letters of $a\, a^{-1} a\, b\, b^{-1}$ from $1$ to $5$. The inverse pairs are in places $1,2$ ($a\, a^{-1}$), $2,3$ ($a^{-1} a$) and $4,5$ ($b\, b^{-1}$).
+
+  1. Places $1,2$, giving $a\, b\, b^{-1}$; then $b\, b^{-1}$, giving $a$.
+  2. Places $2,3$, giving $a\, b\, b^{-1}$; then $b\, b^{-1}$, giving $a$.
+  3. Places $4,5$, giving $a\, a^{-1} a$; then $a\, a^{-1}$, giving $a$.
+  4. Places $4,5$, giving $a\, a^{-1} a$; then $a^{-1} a$, giving $a$.
+
+  Each has $(5 - 1)/2 = 2$ steps, and all end at $a$. Sequences 1 and 2 pass through the same words; they differ in the place of the first deletion, an overlap $a\, a^{-1} a$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 511
+  last: 543
+solves: x.grp.free.reduced-words.01
+techniques: []
+references:
+- grp.free.eg-all-removal-sequences
+- grp.free.reduced-words
+- grp.free.reduced-words.proof-van-der-waerden-action
+annotations:
+  technique_note:
+  - None from the registry. The reductions apply the definition of a removal step, and the list in (b)
+    is a search through all available steps.
+  related_uses:
+  - Every removal sequence is counted in the same way in [[grp.free.eg-all-removal-sequences]]; the single-pass
+    reduction of Proof A ([[grp.free.reduced-words.proof-van-der-waerden-action]]) finds the answer without
+    choices.

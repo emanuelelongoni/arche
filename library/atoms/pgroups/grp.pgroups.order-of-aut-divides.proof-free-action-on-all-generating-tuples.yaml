@@ -1,0 +1,44 @@
+id: grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B, of all three parts: $\operatorname{Aut}(G)$ moves all generating $d$-tuples freely.**
+
+  *Idea.* Do for the whole of $\operatorname{Aut}(G)$ and all generating $d$-tuples what Proof A of the previous theorem did for $K$ and the lifts of one basis.
+
+  *Part 1.* Let $\mathcal{T}$ be the set of generating $d$-tuples. By part 1 of [[grp.pgroups.burnside-basis]], $(y_1, \dots, y_d)$ generates $G$ exactly when $\pi(y_1), \dots, \pi(y_d)$ span $V$; and $d$ vectors span a space of dimension $d$ exactly when they form a basis. The ordered bases of $V$ number $\lvert GL_d(\mathbb{F}_p) \rvert$ (parts 1 and 2 of [[grp.pgroups.elementary-abelian-automorphisms]]), and each vector of $V$ is the image of exactly $\lvert \Phi \rvert = p^{n-d}$ elements of $G$. So $\lvert \mathcal{T} \rvert = (p^{n-d})^d \cdot \lvert GL_d(\mathbb{F}_p) \rvert$.
+
+  *Part 2.* If $y_1, \dots, y_d$ generate $G$ and $\alpha \in \operatorname{Aut}(G)$, then $\alpha(y_1), \dots, \alpha(y_d)$ generate $\alpha(G) = G$. So $\alpha \cdot (y_k) = (\alpha(y_k))$ maps $\mathcal{T}$ to itself, and it is an action. If $\alpha$ fixes a tuple in $\mathcal{T}$, it agrees with the identity on a generating set, so it is the identity ([[grp.homs.determined-on-generators]]). By [[grp.actions.orbit-stabiliser-finite-count]] every orbit has exactly $\lvert \operatorname{Aut}(G) \rvert$ elements, and $\mathcal{T}$ is the disjoint union of the orbits. So $\lvert \mathcal{T} \rvert = (\text{number of orbits}) \cdot \lvert \operatorname{Aut}(G) \rvert$.
+
+  *Part 3.* Equality holds exactly when there is one orbit, that is, when the action on $\mathcal{T}$ is transitive. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 317
+  last: 332
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.determined-on-generators]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.determined-on-generators]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.determined-on-generators]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.determined-on-generators]],
+    [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.pgroups.order-of-aut-divides
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.homs.determined-on-generators
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-automorphisms
+- tech.act-freely-and-divide
+annotations:
+  uses_note:
+  - '[[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.determined-on-generators]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - Direct count ([[tech.act-freely-and-divide]]).

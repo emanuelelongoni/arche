@@ -1,0 +1,52 @@
+id: grp.order.congruence-on-group.proof-class-of-the-identity
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on congruences: everything is decided by the class of $e$.**
+
+  *Idea.* Multiplying $x \sim y$ on the left by $x^{-1}$ moves the question to the identity: $x \sim y$ exactly when $x^{-1} y \sim e$. Compatibility on both sides then makes the class of $e$ closed under products, inverses and conjugation.
+
+  *1.* Let $\sim$ be a congruence on $G$ and $N = [e]$. By the theorem on operations ([[grp.order.well-defined-operation]]) $\sim$ is compatible on each side.
+
+  *Translation to the identity.* If $x \sim y$, multiply on the left by $x^{-1}$: $e = x^{-1} x \sim x^{-1} y$, so $x^{-1} y \in N$. If $x^{-1} y \in N$, that is $x^{-1} y \sim e$, multiply on the left by $x$: $y \sim x$. So $x \sim y$ if and only if $x^{-1} y \in N$.
+
+  *$N$ is a subgroup.* The relation "$x^{-1} y \in N$" is the equivalence relation $\sim$, so $N$ is a subgroup by [[grp.order.equivalence-from-subset]]. (Directly: $e \sim e$; if $n \sim e$ and $m \sim e$ then $nm \sim ee = e$ by compatibility; and if $n \sim e$ then multiplying on the left by $n^{-1}$ gives $e \sim n^{-1}$.)
+
+  *$N$ is normal.* If $n \in N$ and $g \in G$, then $n \sim e$; multiply on the left by $g$ and on the right by $g^{-1}$: $g n g^{-1} \sim g e g^{-1} = e$. So $g N g^{-1} \subseteq N$ for every $g$.
+
+  *The classes.* The class of $x$ is $\lbrace y : x^{-1} y \in N \rbrace = xN$, and $xN = Nx$ because $N$ is normal ([[grp.cosets.normal-subgroup]]).
+
+  *2.* Let $N \trianglelefteq G$ and $x \sim_N y$ when $x^{-1} y \in N$. Since $N$ is a subgroup, $\sim_N$ is an equivalence relation ([[grp.order.equivalence-from-subset]]). It is compatible on the left: $(zx)^{-1}(zy) = x^{-1} z^{-1} z y = x^{-1} y$. It is compatible on the right: $(xz)^{-1}(yz) = z^{-1} (x^{-1} y) z$, which lies in $N$ when $x^{-1} y$ does, because $N$ is normal. By the theorem on operations, (c) implies (b), so $\sim_N$ is a congruence. Its class of $e$ is $\lbrace y : y \in N \rbrace = N$.
+
+  *The bijection.* Part 2 sends $N$ to a congruence whose class of $e$ is $N$. Part 1 shows that a congruence $\sim$ equals $\sim_N$ for $N = [e]$. So the two passages are inverse to each other. Finally, the operation that the theorem on operations puts on $G/{\sim_N}$ is $(xN)(yN) = xyN$, which is the quotient group $G/N$ ([[grp.cosets.quotient-group]]). $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 263
+  last: 284
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]],
+    [[grp.foundations.group]].'
+- atom: grp.foundations.group
+  citation: '[[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]],
+    [[grp.foundations.group]].'
+- atom: grp.order.equivalence-from-subset
+  citation: '[[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]],
+    [[grp.foundations.group]].'
+- atom: grp.order.well-defined-operation
+  citation: '[[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]],
+    [[grp.foundations.group]].'
+legacy_target: grp.order.congruence-on-group
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.foundations.group
+- grp.order.equivalence-from-subset
+- grp.order.well-defined-operation
+annotations:
+  uses_note:
+  - '[[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]],
+    [[grp.foundations.group]].'
+  packaging:
+  - Direct, in two halves, each element by element.

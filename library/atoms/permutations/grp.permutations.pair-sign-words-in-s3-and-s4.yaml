@@ -1,0 +1,41 @@
+id: grp.permutations.pair-sign-words-in-s3-and-s4
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Writing permutations of three and four points as products of transpositions.**
+
+  *Case 1: $S_3$.* Following each point from right to left confirms each of these factorisations:
+
+  $$\begin{aligned}
+  e &= (1\,2)(1\,2) = (1\,2)(1\,3)(1\,2)(2\,3),\\
+  (1\,2\,3) &= (1\,3)(1\,2) = (1\,2)(2\,3) = (1\,2)(1\,3)(2\,3)(1\,2),\\
+  (1\,2) &= (1\,2) = (1\,3)(2\,3)(1\,3).
+  \end{aligned}$$
+
+  For example, in $(1\,2)(1\,3)(1\,2)(2\,3)$ the point $1$ is fixed by $(2\,3)$, sent to $2$ by $(1\,2)$, fixed by $(1\,3)$ and sent back to $1$ by $(1\,2)$. A search through all $3 + 9 + 27 + 81 + 243 = 363$ products of one to five of the three transpositions of $S_3$ finds the identity and the two $3$-cycles only as products of $2$ or $4$ factors, and each transposition only as a product of $1$, $3$ or $5$ factors.
+
+  *Case 2: $S_4$.* Here
+
+  $$\begin{aligned}
+  (1\,2\,3\,4) &= (1\,4)(1\,3)(1\,2) = (1\,2)(1\,3)(3\,4)(1\,4)(2\,4),\\
+  (1\,2)(3\,4) &= (1\,2)(3\,4) = (1\,2)(1\,3)(3\,4)(1\,4).
+  \end{aligned}$$
+
+  A search through all $6 + 36 + 216 + 1296 + 7776 = 9330$ products of one to five of the six transpositions of $S_4$ reaches all $24$ permutations. It finds $(1\,2\,3\,4)$ only with $3$ or $5$ factors, the identity and $(1\,2)(3\,4)$ only with $2$ or $4$, and for every one of the $24$ permutations it finds the number of factors always even or always odd, never both.
+
+  **Prompt.** In both cases one permutation has many factorisations, of different lengths. Which feature of the length never changes? Is there a way to predict it from the permutation alone, without factorising? What would have to be proved for "even" and "odd" to be properties of a permutation rather than of the way it was written down?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the lengths of the factorisations of one permutation differ, but their **parity** does not: $e$, $(1\,2\,3)$ and $(1\,2)(3\,4)$ come only from an even number of transpositions, and $(1\,2)$ and $(1\,2\,3\,4)$ only from an odd number. The parity can be predicted: it is the parity of $n - c(\sigma)$, the number of points minus the number of cycles. In $S_3$, $e$ has $3$ cycles, $(1\,2\,3)$ has $1$ and $(1\,2)$ has $2$ (the fixed point $3$ counts), giving $0$, $2$ and $1$. In $S_4$, $(1\,2\,3\,4)$ has $1$ cycle and $(1\,2)(3\,4)$ has $2$, giving $3$ and $2$.
+
+  A search, however long, only covers short products. What has to be proved is that **no** permutation is a product of an even number of transpositions and also of an odd number. Multiplying a factorisation of $\sigma$ by the reverse of another factorisation of $\sigma$ gives a factorisation of $e$ whose length is the sum of the two lengths, so it is enough to prove that the identity is never a product of an odd number of transpositions. That is the parity theorem below, and it is proved four ways.
+
+  </details>
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 90
+  last: 122
+references: []

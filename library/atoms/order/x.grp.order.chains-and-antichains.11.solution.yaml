@@ -1,0 +1,42 @@
+id: x.grp.order.chains-and-antichains.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) The Prüfer $2$-group. (b) An infinite set in which only $x \le x$ holds. (c) $S_4$, with maximal subgroups of orders $6$, $8$ and $12$. (d) None exists.
+
+  (a) The pair: its subgroups are $P_0 \subsetneq P_1 \subsetneq \cdots \subsetneq P$, and descending sequences stop while $P_0 \subsetneq P_1 \subsetneq \cdots$ does not.
+
+  (b) Let $X$ be infinite with the order "$x \le y$ only if $x = y$". Every chain has one element, so no strictly monotone sequence has two terms; and $X$ is an antichain. So the chain conditions say nothing about width.
+
+  (c) In $S_4$: $A_4$ has index $2$, so it is maximal (an intermediate subgroup would split the index $2$). A Sylow $2$-subgroup $D$ of order $8$ is maximal: a subgroup strictly containing it has order a multiple of $8$ dividing $24$ and greater than $8$, so it is $S_4$. A point stabiliser, a copy of $S_3$ of order $6$, is maximal: a subgroup strictly containing it has order $12$ or $24$; the only subgroup of order $12$ is $A_4$ (a subgroup of index $2$ is normal with quotient of order $2$, so it contains every square; each $3$-cycle is the square of its own square, and the $3$-cycles generate $A_4$ ([[grp.permutations.an-generated-by-3-cycles]])), and $A_4$ does not contain the transpositions in $S_3$. So the maximal subgroups have at least the three orders $6, 8, 12$; the script lists all eight maximal subgroups: four of order $6$, three of order $8$, one of order $12$.
+
+  (d) Suppose $C$ is an infinite chain of a poset with both conditions. By [[grp.order.acc-iff-maximal-condition]] (dual form), every non-empty subset of $C$ has a minimal element, which is least since $C$ is totally ordered. Let $c_1$ be the least element of $C$ and, given $c_1, \dots, c_k$, let $c_{k+1}$ be the least element of $C \setminus \lbrace c_1, \dots, c_k \rbrace$, which is non-empty as $C$ is infinite. Then $c_{k+1}$ lies in $C \setminus \lbrace c_1, \dots, c_{k-1} \rbrace$, of which $c_k$ is least, so $c_k \le c_{k+1}$, and they are distinct; so $c_1 < c_2 < \cdots$ is infinite and strictly ascending, against the ACC. Each $c_{k+1}$ is the unique least element of a set, so no choices are made here.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 719
+  last: 745
+solves: x.grp.order.chains-and-antichains.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal
+    subgroups of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]]
+    in (a).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal
+    subgroups of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]]
+    in (a).'
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.order.false-both-conditions-finite-height
+- grp.permutations.an-generated-by-3-cycles
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal subgroups
+    of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]] in (a).'
+  related_uses:
+  - '[[grp.order.false-both-conditions-finite-height]], which shows that (d) cannot be strengthened to
+    bounded length; [[grp.zoo.counterexamples]].'

@@ -1,0 +1,15 @@
+id: grp.products.false-semidirect-centre-is-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $S_3 \cong C_3 \rtimes_{-1} C_2$ has trivial centre, while $Z(C_3) \times Z(C_2) = C_3 \times C_2$ has $6$ elements. By [[grp.products.semidirect-centre]] with $N$ abelian, $(x, j)$ is central only if $\varphi_j = \mathrm{id}$, so $j = 0$, and $-x = x$, so $x = 0$.
+
+  *Where the argument fails.* The argument for direct products tests the two coordinates separately, and here they interact. For an element $(n, e)$, being central in $N$ is necessary but not sufficient: condition 3 of [[grp.products.semidirect-centre]] with $h = e$ says that $\mathrm{id}_N$ is conjugation by $n^{-1}$, so $n \in Z(N)$, but condition 2 also asks that $n$ be fixed by every $\varphi_k$. For an element $(n, h)$ with $h \ne e$, $n$ need not be central in $N$ at all: in $S_3 \rtimes C_2$, with the generator $c$ of $C_2$ acting as conjugation by $\tau = (1\,2)$, the element $(\tau, c)$ satisfies all three conditions (conjugation by $\tau$ fixes $\tau$, and $\varphi_c$ is conjugation by $\tau = \tau^{-1}$), so it is central, although $Z(S_3)$ is trivial. And $(e, h)$ with $h$ central in $H$ is central only if $\varphi_h$ is the identity. The theorem on the centre gives the correct conditions.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 545
+  last: 553
+refutes: grp.products.false-semidirect-centre-is-product
+references:
+- grp.products.semidirect-centre

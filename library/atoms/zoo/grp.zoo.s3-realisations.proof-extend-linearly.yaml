@@ -1,0 +1,22 @@
+id: grp.zoo.s3-realisations.proof-extend-linearly
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Second proof of part 2: every permutation of the non-zero vectors is linear.**
+
+  *Idea.* Over $\mathbb{F}_2$ the three non-zero vectors add up to zero, and that is the only relation among them; any permutation keeps it, so any permutation extends to a linear map.
+
+  Keep $X$ and $\theta$ as in the previous proof, which showed that $\theta$ is an injective homomorphism. It remains to show, without counting matrices, that $\theta$ is surjective. Let $\pi$ be a permutation of $X$. The vectors $\pi(v_1)$ and $\pi(v_2)$ are different and non-zero. Two different non-zero vectors $u, w$ of $\mathbb{F}_2^2$ are linearly independent, because the only scalar multiples of $u$ are $0$ and $u$. So $\pi(v_1), \pi(v_2)$ is a basis, and there is a unique invertible matrix $M$ with $M v_1 = \pi(v_1)$ and $M v_2 = \pi(v_2)$: its columns are $\pi(v_1)$ and $\pi(v_2)$. Then $M v_3 = M v_1 + M v_2 = \pi(v_1) + \pi(v_2)$. The sum of two different non-zero vectors of $\mathbb{F}_2^2$ is non-zero and differs from each of them, so it is the third non-zero vector, which is $\pi(v_3)$. Hence $\theta(M) = \pi$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 241
+  last: 252
+cited_uses: []
+legacy_target: grp.zoo.s3-realisations
+references: []
+annotations:
+  uses_note:
+  - The definition of $\theta$ and its injectivity from the previous proof; linear algebra over $\mathbb{F}_2$.
+  packaging:
+  - 'Direct: a preimage is constructed.'

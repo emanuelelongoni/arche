@@ -1,0 +1,28 @@
+id: x.grp.permutations.generators-of-sn.02.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  The third factor $(n\;\,n{-}1\;\cdots\;2)$ is the inverse of $\delta = (2\,3\,\cdots\,n)$, since it runs through the same points in the opposite order. So the product is the conjugate $\delta(1\,k)\delta^{-1}$, which is $(\delta(1)\ \delta(k))$ by [[grp.permutations.conjugation-relabels]]. Now $\delta(1) = 1$, and $\delta(k) = k + 1$ for $k < n$ while $\delta(n) = 2$. So the product is $(1\;\,k{+}1)$ for $2 \le k \le n - 1$, and $(1\,2)$ for $k = n$.
+
+  Check with $n = 4$, $k = 4$: the product is $(2\,3\,4)(1\,4)(4\,3\,2)$. Applying the factors from the right: $1$ is fixed by $(4\,3\,2)$, sent to $4$ by $(1\,4)$, and $4$ is sent to $2$ by $(2\,3\,4)$; so $1 \mapsto 2$. Next $2 \mapsto 4 \mapsto 1 \mapsto 1$; then $3 \mapsto 2 \mapsto 2 \mapsto 3$; and $4 \mapsto 3 \mapsto 3 \mapsto 4$. The product is $(1\,2)$, as predicted.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 476
+  last: 491
+solves: x.grp.permutations.generators-of-sn.02
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.conjugation-relabels
+- grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - This is the step of [[grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators]] for
+    part (v); the same move turns $(1\,2)$ into $s_{j+1}$ by powers of $(1\,2\,\cdots\,n)$, and it computes
+    conjugates throughout [[grp.permutations.conjugacy-is-cycle-type]].

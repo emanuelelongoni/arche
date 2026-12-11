@@ -1,0 +1,19 @@
+id: grp.pgroups.false-odd-analogue-of-q8
+kind: refuted-claim
+cluster: pgroups
+status: draft
+body: |-
+  **False statement.** "For odd $p$, some non-abelian group of order $p^3$ is not a semidirect product of two non-trivial subgroups."
+
+  *Why it is tempting.* At $p = 2$ it is true, with $Q_8$, and $C_{p^3}$ fails to split for every $p$. An odd analogue of $Q_8$ would be expected to play the same role.
+
+  *Witness that it is false.* Both non-abelian groups of order $p^3$ split. In $C_{p^2} \rtimes C_p$, the subgroup $\langle x \rangle$ of order $p^2$ is normal (index $p$) and meets $\langle y \rangle$, of order $p$, only in $e$ ([[grp.pgroups.c-p-squared-by-c-p-recognition]]); so the group is $\langle x \rangle \rtimes \langle y \rangle$. In $H_p$, the subgroup $N = \lbrace (0, b, c) \rbrace$ has order $p^2$ and index $p$, so it is normal, and it meets $\langle X \rangle = \lbrace (a, 0, 0) \rbrace$ only in $e$; so $H_p = N \rtimes \langle X \rangle$ (Exercise 14). The analogous statement at $p = 2$ is true, with $Q_8$; for odd $p$ it is false.
+
+  *Where the analogy fails.* What blocks a complement in $Q_8$ is that the elements of order $2$ are too few: there is one, and it lies in every non-trivial subgroup. For odd $p$, the elements of order dividing $p$ of a non-abelian group of order $p^3$ form a subgroup $K$ of order at least $p^2$ ([[grp.pgroups.omega-of-order-p-cubed]]), so there are elements of order $p$ outside any cyclic subgroup of order $p^2$; and if $K$ is everything, there are elements of order $p$ outside every subgroup of order $p^2$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 515
+  last: 523
+references:
+- grp.pgroups.c-p-squared-by-c-p-recognition
+- grp.pgroups.omega-of-order-p-cubed

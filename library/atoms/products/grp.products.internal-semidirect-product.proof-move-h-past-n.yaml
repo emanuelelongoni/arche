@@ -1,0 +1,55 @@
+id: grp.products.internal-semidirect-product.proof-move-h-past-n
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the recognition theorem: move $h$ past $m$.**
+
+  *Idea.* In $G$, carrying $h$ from the left of $m$ to its right costs a conjugation: $hm = (hmh^{-1})h$. So $(nh)(mk) = (n\, \varphi_h(m))(hk)$, which is the twisted rule of $N \rtimes_\varphi H$.
+
+  *Part 1.* Let $h \in H$. Since $N$ is normal, $h n h^{-1} \in N$ for every $n \in N$, so $\varphi_h$ maps $N$ to $N$. It is a homomorphism: $\varphi_h(nm) = h n m h^{-1} = (h n h^{-1})(h m h^{-1})$. It has inverse $\varphi_{h^{-1}}$, since $h^{-1}(h n h^{-1})h = n$ and $h(h^{-1} n h)h^{-1} = n$. So $\varphi_h \in \operatorname{Aut}(N)$. For $h, k \in H$ and $n \in N$, $\varphi_{hk}(n) = hk\, n\, k^{-1} h^{-1} = \varphi_h(\varphi_k(n))$, so $\varphi$ is a homomorphism. This is the restriction to $H$ and to $N$ of the homomorphism from $G$ to $\operatorname{Aut}$ given by conjugation ([[grp.homs.conjugation-automorphism]]). Hence $N \rtimes_\varphi H$ is defined, and it is a group ([[grp.products.semidirect-product-is-a-group]]).
+
+  *Part 2: $\mu$ is a homomorphism.* For $n, m \in N$ and $h, k \in H$,
+
+  $$\mu\bigl((n, h)(m, k)\bigr) = \mu\bigl(n\, \varphi_h(m),\ hk\bigr) = n\, h m h^{-1}\, h k = n h\, m k = \mu(n, h)\, \mu(m, k) .$$
+
+  *$\mu$ is surjective,* because its image is the product set $NH$, which is $G$.
+
+  *$\mu$ is injective.* If $\mu(n, h) = e$ then $n = h^{-1}$, an element of $N \cap H = \lbrace e \rbrace$; so $n = h = e$. A homomorphism with trivial kernel is injective.
+
+  So $\mu$ is an isomorphism. It sends $(n, e)$ to $n$ and $(e, h)$ to $h$, so it carries $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$.
+
+  *Part 3.* By [[grp.products.semidirect-structure]], inside $N_0 \rtimes_\psi H_0$ the subgroup $\widehat{N_0}$ is normal, $\widehat{H_0}$ is a subgroup, every element is $(n, e)(e, h)$, $\widehat{N_0} \cap \widehat{H_0}$ is trivial, $n \mapsto (n, e)$ and $h \mapsto (e, h)$ are injective homomorphisms, and $(e, h)(n, e)(e, h)^{-1} = (\psi_h(n), e)$. An isomorphism $\theta$ preserves each of these: the image of a normal subgroup under a surjective homomorphism is normal, the image of a product set of subgroups is the product set of their images, $\theta$ is injective so the images still meet only in $e$, and composing an injective homomorphism with $\theta$ leaves it injective. Applying $\theta$ to the last identity gives the displayed formula. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 261
+  last: 282
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
+    [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
+    [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
+    [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
+- atom: grp.products.semidirect-product-is-a-group
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
+    [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
+    [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
+legacy_target: grp.products.internal-semidirect-product
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.conjugation-automorphism
+- grp.products.semidirect-product
+- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
+    [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
+  packaging:
+  - Direct.

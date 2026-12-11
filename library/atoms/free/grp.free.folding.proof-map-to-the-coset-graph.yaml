@@ -1,0 +1,54 @@
+id: grp.free.folding.proof-map-to-the-coset-graph
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on folding (statements 1, 3 and 4, and Proof A of statement 2: a map to the coset graph).**
+
+  *Idea.* The wedge maps to the coset graph of $H$, because each $h_i$ leads from $H$ back to $H$. Two edges that a fold identifies have the same image there, because the coset graph is folded. So every graph met while folding still maps to the coset graph, and its closed walks at the base read words of $H$ only.
+
+  *Statement 1.* If a graph is not folded, two different edges have the same label and the same start, or the same label and the same end, and one can be folded onto the other. A fold deletes one edge. The morphism from the old graph to the new one is onto the vertices and carries walks to walks, so the new graph is connected if the old one is. The wedge is connected and has $\sum \ell(h_i)$ edges. The image in the folded graph $\Delta$ of the closed walk reading $h_1$ has positive length, so $\Delta$ has at least one edge and the number of folds, which is the number of edges lost, is less than $\sum \ell(h_i)$.
+
+  *Statement 2, Proof A.* Let $W = \Delta_0, \Delta_1, \dots, \Delta_f = \Delta$ be the graphs met, with base vertices $v_0$ and its images, and morphisms $\pi_j \colon \Delta_{j-1} \to \Delta_j$.
+
+  *Each $\Delta_j$ has a morphism of based graphs $\kappa_j$ to $\Gamma_H$.* For the wedge: let $q$ be the vertex reached from $v_0$ after the first $i'$ letters of $h_i$ along the $i$-th closed walk, and send it to the coset $Hp$, where $p$ is the prefix of length $i'$ of $h_i$. This is consistent at $v_0$, which is reached after $0$ letters and after all of them, because $H\epsilon = H = Hh_i$. An edge of the $i$-th closed walk is read as a letter $y$ between the vertices after $p$ and after $py$. If $y = x \in X$ the edge goes from the first to the second, and its image must be the edge of $\Gamma_H$ labelled $x$ from $Hp$, which ends at $Hpx$, as required. If $y = x^{-1}$ the edge goes from the second to the first, and its image is the edge labelled $x$ from $Hpx^{-1}$, which ends at $Hp$. So $\kappa_0$ is a morphism. Suppose $\kappa_{j-1}$ is one, and the fold $\pi_j$ folds $e'$ onto $e$, these having the same label $x$ and the same start $u$. Then $\kappa_{j-1}(e)$ and $\kappa_{j-1}(e')$ are edges of $\Gamma_H$ labelled $x$ starting at $\kappa_{j-1}(u)$; as $\Gamma_H$ is folded they are equal, and so are their ends $\kappa_{j-1}(\omega(e))$ and $\kappa_{j-1}(\omega(e'))$. So $\kappa_{j-1}$ takes the same value on the two vertices that the fold identifies and on the two edges, and it defines a morphism $\kappa_j$ on $\Delta_j$ with $\kappa_j \circ \pi_j = \kappa_{j-1}$. The case of a common end is the same with starts and ends exchanged.
+
+  *Both inclusions.* A closed walk at the base in $\Delta_j$ is carried by $\kappa_j$ to a closed walk at $H$ in $\Gamma_H$ with the same label, whose value lies in $H$ ([[grp.free.coset-graph]], statement 2). So $L(\Delta_j, \text{base}) \subseteq H$. The composite morphism $W \to \Delta_j$ carries the closed walk reading $h_i$ to a closed walk at the base reading $h_i$. So $h_i \in L(\Delta_j, \text{base})$ for all $i$, and $H \subseteq L(\Delta_j, \text{base})$. Hence every $\Delta_j$ has the subgroup $H$: the wedge has, each fold keeps it, and $\Delta$ has.
+
+  *Statement 3.* The composite morphism $W \to \Delta$ is onto the edges, because each fold is (the deleted edge $e'$ has the same image as $e$). So every edge of $\Delta$ lies on the image of the closed walk reading $h_i$, for some $i$. That image is a closed walk at the base with label $h_i$, a reduced word, so it is a reduced walk (statement 2 of [[grp.free.walks-in-folded-graphs]], the half that holds in any graph). Now $\Delta$ is connected and folded with subgroup $H$, and every edge lies on a reduced closed walk at the base. By statement 5 of [[grp.free.core-graph]], $\Delta$ is isomorphic to $\mathrm{Core}(H)$ by exactly one isomorphism of based graphs. The core is defined from $H$ alone; so neither the order of the folds nor the choice of the words matters.
+
+  *Statement 4.* Membership is statement 4 of [[grp.free.walks-in-folded-graphs]]. The rank and the basis are [[grp.free.basis-from-spanning-tree]]. Finite index is statement 4 of [[grp.free.core-graph]], transported along the isomorphism of statement 3. If $h_1, \dots, h_m$ were a free basis of $H$, the rank of $H$ would be $m$, since all free bases of a free group have the same size ([[grp.free.rank]]); so $r < m$ excludes that. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 572
+  last: 592
+cited_uses:
+- atom: grp.free.basis-from-spanning-tree
+  citation: '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
+- atom: grp.free.core-graph
+  citation: '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
+- atom: grp.free.coset-graph
+  citation: '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
+- atom: grp.free.rank
+  citation: '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
+legacy_target: grp.free.folding
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.core-graph
+- grp.free.coset-graph
+- grp.free.rank
+- grp.free.walks-in-folded-graphs
+- tech.fold-a-labelled-graph
+annotations:
+  uses_note:
+  - '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
+  packaging:
+  - Direct; induction on the number of folds. The technique is [[tech.fold-a-labelled-graph]].

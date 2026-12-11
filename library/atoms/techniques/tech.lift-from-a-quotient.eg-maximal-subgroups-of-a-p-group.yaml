@@ -1,0 +1,24 @@
+id: tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Maximal subgroups of a $p$-group.** *Serves* [[grp.pgroups.maximal-subgroups]].
+
+  *Every maximal subgroup $M$ of a finite $p$-group $G$ is normal, of index $p$.* Induct on $\lvert G \rvert$. For the trivial group there is no maximal subgroup. If $\lvert G \rvert = p$, then $M = \lbrace e \rbrace$, which is normal of index $p$. Let $\lvert G \rvert > p$. The centre of $G$ is not trivial ([[grp.pgroups.centre-nontrivial]]); choose $z \in Z(G)$ of order $p$ and put $Z = \langle z \rangle$, a normal subgroup.
+
+  - *If $z \notin M$.* Since $z$ is central, $MZ$ is a subgroup, and it contains $M$ strictly; so $MZ = G$. The subgroup $M$ is normalised by its own elements and by $z$, which commutes with everything, so by every element $mz^i$ of $MZ = G$. And $[G : M] = \lvert MZ \rvert / \lvert M \rvert = \lvert Z \rvert / \lvert M \cap Z \rvert = p$ ([[grp.cosets.product-formula]]).
+  - *If $z \in M$.* This is where the move comes in. A subgroup strictly between $M/Z$ and $G/Z$ would be the image of a subgroup strictly between $M$ and $G$, so $M/Z$ is maximal in the smaller $p$-group $G/Z$; by induction it is normal of index $p$ there, and both properties come back: $M \trianglelefteq G$ and $[G : M] = p$.
+
+  In $D_4$ every maximal subgroup has order $4$ and contains $Z(D_4) = \lbrace e, r^2 \rbrace$; the three are the preimages of the three subgroups of order $2$ of $D_4/Z(D_4)$, a copy of $V_4$.
+
+  The disguise: what is lifted is maximality, a property defined by the absence of subgroups, and the move is only one branch of a case split. The choice of a central $Z$ of order $p$ is the near technique [[tech.induct-through-the-centre]]; the other branch is settled by centrality, not by the move.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 137
+  last: 148
+references:
+- grp.cosets.product-formula
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.maximal-subgroups
+- tech.induct-through-the-centre

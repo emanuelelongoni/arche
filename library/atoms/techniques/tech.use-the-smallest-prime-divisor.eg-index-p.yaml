@@ -1,0 +1,24 @@
+id: tech.use-the-smallest-prime-divisor.eg-index-p
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Index $p$, with the arithmetic in view.** *Serves* [[grp.actions.smallest-prime-index]].
+
+  Let $[G : H] = p$ and let $\varphi \colon G \to S_p$ come from the action on the cosets of $H$; its kernel $N$ lies in $H$. The order of $G/N$ divides $\gcd(|G|, p!)$, which is $p$ by the computation in "The move". The table shows the corresponding gcd for a few orders, writing $\ell$ for the prime index used, which need not be the smallest prime.
+
+  | $\lvert G \rvert$ | prime $\ell$ used | smallest prime? | $\gcd(\lvert G \rvert, \ell!)$ | conclusion |
+  |---|---|---|---|---|
+  | $105$ | $3$ | yes | $3$ | a subgroup of index $3$ is normal |
+  | $385 = 5 \cdot 7 \cdot 11$ | $5$ | yes | $5$ | a subgroup of index $5$ is normal |
+  | $3^4 \cdot 7 = 567$ | $3$ | yes | $3$ | a subgroup of index $3$ is normal |
+  | $48$ | $3$ | no | $6$ | nothing: $G/N$ may have order $6$ |
+  | $20$ | $5$ | no | $20$ | nothing: $G/N$ may be all of $G$ |
+
+  The last two rows have witnesses. In $S_4 \times C_2$, of order $48$, the subgroup $D_4 \times C_2$ has index $3$ and is not normal. In $F_{20}$ each subgroup of order $4$ has index $5$ and is not normal, since there are five of them (Exercise 2).
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 125
+  last: 139
+references:
+- grp.actions.smallest-prime-index

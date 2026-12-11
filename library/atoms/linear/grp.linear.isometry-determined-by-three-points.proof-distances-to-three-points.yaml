@@ -1,0 +1,40 @@
+id: grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that three points determine an isometry.**
+
+  *Idea.* The values $f(x)$ and $g(x)$ are at the same distances from the three points $f(0)$, $f(e_1)$, $f(e_2)$. Two different points have only a line's worth of points equidistant from both, and these three points are not on a line.
+
+  Write $P_0 = f(0)$, $P_1 = f(e_1)$, $P_2 = f(e_2)$; by hypothesis these are also $g(0)$, $g(e_1)$, $g(e_2)$.
+
+  *Step 1: the three points are not on a line.* Since $f$ preserves distance, $d(P_0, P_1) = d(0, e_1) = 1$, $d(P_0, P_2) = d(0, e_2) = 1$ and $d(P_1, P_2) = d(e_1, e_2) = \sqrt{2}$. Suppose the three lay on one line, $P_i = c + \lambda_i u$ with $u$ a unit vector and $\lambda_0, \lambda_1, \lambda_2$ real. Then $d(P_i, P_j) = |\lambda_i - \lambda_j|$, and if $\lambda_k$ is the one between the other two, then $d(P_i, P_j) = d(P_i, P_k) + d(P_k, P_j)$ for the other two indices $i, j$. So one of the three distances would be the sum of the other two. But $1 + 1 = 2 \ne \sqrt{2}$ and $1 + \sqrt{2} \ne 1$. So the three points are not on a line.
+
+  *Step 2: the points equidistant from two different points form a line.* Let $y \ne z$. For any $w$, expanding both sides with [[grp.linear.right-angle-by-distance]] gives
+
+  $$d(w, y)^2 - d(w, z)^2 = 2\, w \cdot (z - y) - |z|^2 + |y|^2 .$$
+
+  So $d(w, y) = d(w, z)$ exactly when $w \cdot (z - y) = (|z|^2 - |y|^2)/2$. Since $z - y \ne 0$, this is the equation of a line.
+
+  *Step 3.* Let $x \in \mathbb{R}^2$, and put $y = f(x)$, $z = g(x)$. For each of the three points, $d(y, P_0) = d(f(x), f(0)) = d(x, 0)$ and $d(z, P_0) = d(g(x), g(0)) = d(x, 0)$; the same holds with $e_1$ and $P_1$, and with $e_2$ and $P_2$. So each $P_i$ is equidistant from $y$ and $z$. If $y \ne z$, Step 2 would put all three on one line, against Step 1. Hence $f(x) = g(x)$, and $x$ was arbitrary. $\blacksquare$
+
+  The two special cases are immediate: two elements of $O_2$ agree at $0$ already, and $t_a(0) = a$. No inverse of $f$ or $g$ was used, which matters, since isometries are not yet known to be bijective.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 188
+  last: 209
+cited_uses:
+- atom: grp.linear.plane-isometry
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].'
+- atom: grp.linear.right-angle-by-distance
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].'
+legacy_target: grp.linear.isometry-determined-by-three-points
+references:
+- grp.linear.plane-isometry
+- grp.linear.right-angle-by-distance
+annotations:
+  uses_note:
+  - '[[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].'
+  packaging:
+  - Contradiction in Steps 1 and 3; direct otherwise.

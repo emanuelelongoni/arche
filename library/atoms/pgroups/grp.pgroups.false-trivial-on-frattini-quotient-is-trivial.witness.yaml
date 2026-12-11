@@ -1,0 +1,17 @@
+id: grp.pgroups.false-trivial-on-frattini-quotient-is-trivial.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  The inner automorphism $c_r$ of $D_4$: $r \mapsto r$, $s \mapsto r^2 s$. It is not the identity and it maps each coset of $\Phi = \lbrace e, r^2 \rbrace$ to itself. So does every inner automorphism of every $p$-group (part 2 of [[grp.pgroups.aut-acts-on-frattini-quotient]]). The same statement is refuted, with the witness of inversion on $C_4$, in [[grp.nilpotent.false-trivial-on-frattini-quotient]].
+
+  *Where the argument fails.* Inducing the identity on $G/\Phi$ fixes the coset $x\Phi$ of a generator, not the generator: $c_r$ moves $s$ to another element of $s\Phi$. Proof A of the theorem counts how much freedom is left, at most $\lvert \Phi \rvert^d$. What is true: the statement holds for a given $p$-group $G$ exactly when $G$ is elementary abelian, by part 4 of [[grp.pgroups.central-shear-automorphisms]]; in every other $p$-group there are at least $p^d$ automorphisms that induce the identity on $G/\Phi(G)$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 596
+  last: 604
+refutes: grp.pgroups.false-trivial-on-frattini-quotient-is-trivial
+references:
+- grp.nilpotent.false-trivial-on-frattini-quotient
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.central-shear-automorphisms

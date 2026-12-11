@@ -1,0 +1,33 @@
+id: grp.abelian.type-of-p-group-unique.proof-count-killed-elements
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of uniqueness for $p$-groups: read the orders off the sizes of $P[p^k]$.**
+
+  *Idea.* The number of factors of order at least $p^k$ is the exponent of $|P[p^k]| / |P[p^{k-1}]|$, and $P[p^k]$ is defined without any decomposition.
+
+  By [[grp.abelian.size-of-killed-subgroup]], applied with $n_i = p^{e_i}$, for every $k \ge 1$
+
+  $$\log_p \frac{|P[p^k]|}{|P[p^{k-1}]|} = \#\lbrace i : e_i \ge k \rbrace .$$
+
+  The set $P[p^k]$ is the set of $g \in P$ with $g^{p^k} = e$, which does not refer to the $Z_i$. Let $P$ also be the internal direct product of non-trivial cyclic subgroups $W_1, \dots, W_l$ with $|W_j| = p^{f_j}$. The same computation gives $\#\lbrace j : f_j \ge k \rbrace = \log_p (|P[p^k]| / |P[p^{k-1}]|)$. So
+
+  $$\#\lbrace i : e_i \ge k \rbrace = \#\lbrace j : f_j \ge k \rbrace \qquad \text{for every } k \ge 1 .$$
+
+  The number of $i$ with $e_i = k$ exactly is $\#\lbrace i : e_i \ge k \rbrace - \#\lbrace i : e_i \ge k + 1 \rbrace$, and likewise for the $f_j$. So each value occurs equally often among the $e_i$ and among the $f_j$, which is to say the two lists of orders agree up to order. For $k = 1$, every $e_i \ge 1$, so $m = \log_p |P[p]| = l$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 203
+  last: 220
+cited_uses:
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.size-of-killed-subgroup]].'
+legacy_target: grp.abelian.type-of-p-group-unique
+references:
+- grp.abelian.size-of-killed-subgroup
+annotations:
+  uses_note:
+  - '[[grp.abelian.size-of-killed-subgroup]].'
+  packaging:
+  - 'Direct: an invariant of $P$ is computed in two decompositions.'

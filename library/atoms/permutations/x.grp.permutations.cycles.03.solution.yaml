@@ -1,0 +1,24 @@
+id: x.grp.permutations.cycles.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step (1). $\sigma = (1\,2\,3)$.
+
+  Step (1) applies the left factor $(1\,2)$ first, which is the other convention. Steps (2) and (3) correctly start with the right factor $(2\,3)$. A tell-tale sign is the outcome: steps (1) and (2) both give the value $3$, so the "permutation" would not be injective, which no product of permutations can fail to be. Redone, step (1) reads: $(2\,3)$ fixes $1$, then $(1\,2)$ sends $1$ to $2$, so $\sigma(1) = 2$. With $\sigma(2) = 3$ and $\sigma(3) = 1$ this gives $\sigma = (1\,2\,3)$. The final line only collects the three values and is not a further step.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 516
+  last: 536
+solves: x.grp.permutations.cycles.03
+techniques: []
+references:
+- grp.permutations.eg-cycles-doubling-mod-6
+- grp.permutations.eg-cycles-products-right-to-left
+annotations:
+  technique_note:
+  - None from the registry. Each step is checked against the convention, and the outcome against injectivity.
+  related_uses:
+  - The left-to-right reading is the other common convention; see [[grp.permutations.eg-cycles-products-right-to-left]]
+    for an equality that holds in one convention and fails in the other. Checking that a computed map
+    is a bijection catches many slips; compare [[grp.permutations.eg-cycles-doubling-mod-6]].

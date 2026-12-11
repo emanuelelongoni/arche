@@ -1,0 +1,30 @@
+id: x.grp.abelian.not-sums-of-cyclics.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **The missing step.** Rearranging (2) gives $nc' = b - nb'$. The left side lies in $C$ and the right side in $B$, so both lie in $B \cap C$, which is $0$ because the sum is direct.
+
+  Equivalently: $b = b + 0$ and $b = nb' + nc'$ are two expressions of $b$ as a sum of an element of $B$ and an element of $C$, and such an expression is unique.
+
+  *What the statement gives.* Applied to all $b \in B$ and all $n$: a direct summand of a divisible group is divisible. Applied with $B = \langle c \rangle$ cyclic of order $n > 1$: the element $c$ is not divisible by $n$ in $\langle c \rangle$, so if $\langle c \rangle$ is a direct summand of $A$ then $c$ is not divisible by $n$ in $A$. This is the argument of Case 2 of the opening pair: $\mathbb{Q}/\mathbb{Z}$ has no cyclic direct summand other than $0$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 683
+  last: 705
+solves: x.grp.abelian.not-sums-of-cyclics.07
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: step (3) is the statement that the projection onto $C$ sends
+    $b$ to $0$ and $na$ to $nc''$.'
+references:
+- grp.abelian.divisible-and-reduced-parts
+- grp.abelian.properties-of-sums-of-cyclics.proof-read-off-one-component
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: step (3) is the statement that the projection onto $C$ sends $b$
+    to $0$ and $na$ to $nc''$.'
+  related_uses:
+  - '[[grp.abelian.properties-of-sums-of-cyclics.proof-read-off-one-component]], where the same projection
+    is applied to one cyclic summand; [[grp.abelian.divisible-and-reduced-parts]].'

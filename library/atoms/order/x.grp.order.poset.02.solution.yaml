@@ -1,0 +1,29 @@
+id: x.grp.order.poset.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Twelve: $1 \lessdot 2$, $1 \lessdot 3$, $2 \lessdot 4$, $2 \lessdot 6$, $3 \lessdot 6$, $3 \lessdot 9$, $4 \lessdot 12$, $6 \lessdot 12$, $6 \lessdot 18$, $9 \lessdot 18$, $12 \lessdot 36$, $18 \lessdot 36$. (b) $\lbrace 4, 6 \rbrace$: upper bounds $12, 36$; lower bounds $1, 2$; supremum $12$; infimum $2$. $\lbrace 4, 9 \rbrace$: upper bound $36$; lower bound $1$; supremum $36$; infimum $1$. $\lbrace 2, 3, 4 \rbrace$: upper bounds $12, 36$; lower bound $1$; supremum $12$; infimum $1$. (c) $36$. (d) Twelve; the subsets of $\lbrace 1, 2, 3 \rbrace$.
+
+  (a) Write a divisor of $36 = 2^2 3^2$ as $2^i 3^j$ with $0 \le i, j \le 2$. Then $2^i 3^j \mid 2^k 3^l$ exactly when $i \le k$ and $j \le l$, so $2^i 3^j$ is covered exactly by $2^{i+1} 3^j$ (if $i < 2$) and $2^i 3^{j+1}$ (if $j < 2$). Raising one exponent by $1$ leaves nothing in between, since an element in between would have its exponents between those of the two ends, which differ in one place by $1$. Any element $y$ strictly above $2^i 3^j$ raises at least one exponent, so $y$ lies above $2^{i+1} 3^j$ or above $2^i 3^{j+1}$; if $y$ is neither of these two, one of them lies strictly between $2^i 3^j$ and $y$, and $y$ does not cover $2^i 3^j$. That gives $3 \times 2$ covers raising the power of $2$ and $3 \times 2$ raising the power of $3$.
+
+  (b) The upper bounds of a set of divisors are the common multiples in $P$, that is the multiples in $P$ of the least common multiple; the lower bounds are the divisors of the greatest common divisor. For $\lbrace 4, 6 \rbrace$: $\operatorname{lcm} = 12$ and $\gcd = 2$. For $\lbrace 4, 9 \rbrace$: $36$ and $1$. For $\lbrace 2, 3, 4 \rbrace$: $12$ and $1$.
+
+  (c) The upper bounds of $\lbrace 4, 6 \rbrace$ in $P'$ are those in $P$ other than $12$: only $36$. So the supremum in $P'$ is $36$. Removing an element changed a supremum, as in [[grp.order.false-supremum-independent-of-ambient]].
+
+  (d) $30 = 2 \cdot 3 \cdot 5$, and a divisor of $30$ is the product of a subset of $\lbrace 2, 3, 5 \rbrace$; one divisor divides another exactly when its subset is contained in the other's. So the diagram is that of the subsets of a three-element set, a cube with twelve covers.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 528
+  last: 554
+solves: x.grp.order.poset.02
+techniques: []
+references:
+- grp.order.false-supremum-independent-of-ambient
+- grp.order.subgroups-of-cyclic-as-divisors
+annotations:
+  technique_note:
+  - None from the registry. The solution reads covers and bounds off the exponents.
+  related_uses:
+  - The interval $[d, n]$ of Exercise 16; the subgroups of a cyclic group, which have the same diagram
+    as the divisors of its order ([[grp.order.subgroups-of-cyclic-as-divisors]]).

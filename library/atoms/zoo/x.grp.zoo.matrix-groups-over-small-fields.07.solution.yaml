@@ -1,0 +1,32 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Let $g \in SL_2(\mathbb{F}_p)$ with $g^2 = I$. If $g \ne \pm I$, then $g$ is not scalar (the only scalars $xI$ with $x^2 = 1$ are $\pm I$), and by Cayley–Hamilton $g^2 - (\operatorname{tr} g) g + I = 0$; subtracting $g^2 - I = 0$ gives $(\operatorname{tr} g)\, g = 2I$. If $\operatorname{tr} g = 0$ this says $2I = 0$, false since $p$ is odd; otherwise $g = (2/\operatorname{tr} g) I$ is scalar, a contradiction. So $g = \pm I$, and the only element of order $2$ is $-I$ (which has order $2$ because $p \ne 2$).
+
+  A subgroup isomorphic to $C_2 \times C_2$ has three elements of order $2$, so it cannot exist. $\blacksquare$
+
+  The hypothesis that $p$ is odd is needed: $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$ has three elements of order $2$, and $-I = I$ there.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 773
+  last: 790
+solves: x.grp.zoo.matrix-groups-over-small-fields.07
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]], [[tech.count-elements-by-order]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.classify-matrices-by-canonical-form]], [[tech.count-elements-by-order]].'
+references:
+- grp.foundations.unique-involution-central
+- grp.zoo.q8-versus-d4
+- grp.zoo.sl2-f3-not-s4
+- tech.classify-matrices-by-canonical-form
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - A single involution is what separates $SL_2(\mathbb{F}_3)$ from $S_4$ ([[grp.zoo.sl2-f3-not-s4]])
+    and $Q_8$ from $D_4$ ([[grp.zoo.q8-versus-d4]]); a unique involution is central ([[grp.foundations.unique-involution-central]]).

@@ -1,0 +1,39 @@
+id: grp.nilpotent.no-proper-supplement-of-derived.proof-subnormal-chain-to-a-normal-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B on supplements: a proper subgroup lies in a proper normal subgroup with abelian quotient above it.**
+
+  *Idea.* Climb a subnormal chain from $H$ until the last step before $G$. That step is a proper normal subgroup $M$ containing $H$; the non-trivial nilpotent group $G/M$ is not equal to its own derived subgroup, so $M G'$ is still proper.
+
+  Suppose $H \ne G$. By [[grp.nilpotent.subgroups-subnormal]] there is a chain $H = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_d = G$; delete repeated terms, so that $d \ge 1$ and $M = H_{d-1}$ is a proper subgroup of $G$ that is normal in $G$ and contains $H$. The quotient $Q = G/M$ is non-trivial and nilpotent ([[grp.nilpotent.closure-properties]]). A non-trivial nilpotent group $Q$ satisfies $Q' \ne Q$: otherwise $\gamma_2(Q) = Q$ and then $\gamma_i(Q) = Q$ for all $i$, so the lower series never reaches $1$. Now $Q' = G' M / M$, because the commutators of $Q$ are the images of the commutators of $G$. So $G' M \ne G$, by [[grp.homs.correspondence]]. Since $H G' \le M G'$, we get $H G' \ne G$. This proves the contrapositive. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 324
+  last: 335
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.lower-central-series]],
+    [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.lower-central-series]],
+    [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.lower-central-series]],
+    [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.subgroups-subnormal
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.lower-central-series]],
+    [[grp.homs.correspondence]].'
+legacy_target: grp.nilpotent.no-proper-supplement-of-derived
+references:
+- grp.homs.correspondence
+- grp.nilpotent.closure-properties
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.subgroups-subnormal
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.subgroups-subnormal]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.lower-central-series]],
+    [[grp.homs.correspondence]].'
+  packaging:
+  - Contrapositive.

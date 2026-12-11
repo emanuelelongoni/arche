@@ -1,0 +1,37 @@
+id: x.grp.abelian.converse-of-lagrange.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Suppose $H \le G$ with $|H| = 12$. Then $H$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $G/H$ has order $2$; hence $g^2 \in H$ for every $g \in G$.
+
+  - Every element $x$ of order $3$ is a square, since $x = x^4 = (x^2)^2$. So all $8$ elements of order $3$ lie in $H$.
+  - If $y$ has order $4$, then $y^2$ has order $2$ ([[grp.foundations.order-of-power]]), so $y^2 = -I$. So $-I \in H$.
+  - For each $x$ of order $3$, the product $(-I)x$ lies in $H$. Since $-I$ is central, of order $2$, and $\langle -I \rangle \cap \langle x \rangle = \lbrace I \rbrace$ (their orders are coprime), $(-I)x$ has order $6$. Distinct $x$ give distinct products.
+
+  So $H$ contains $I$, $-I$, eight elements of order $3$ and eight of order $6$: at least $18$ elements, more than $12$. This contradiction shows there is no such $H$.
+
+  (b) $[G : Z(G)] = 24/2 = 12$, and $G$ is not CLT. So $G$ is a second group, besides $A_4$, at which "$[G:Z(G)] < 12$" cannot be relaxed to "$[G:Z(G)] \le 12$". The two groups are not isomorphic: their orders differ.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 608
+  last: 632
+solves: x.grp.abelian.converse-of-lagrange.13
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]], for the order of $(-I)x$.'
+references:
+- grp.abelian.eg-a4-not-clt
+- grp.cosets.index-two-normal
+- grp.foundations.order-of-power
+- grp.linear.centre-of-gl
+- grp.linear.order-of-gl
+- grp.zoo.sl2-f3
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]], for the order of $(-I)x$.'
+  related_uses:
+  - The argument "a subgroup of index $2$ contains every square, and the squares are too many" also proves
+    [[grp.abelian.eg-a4-not-clt]]; the order of $\mathrm{SL}_2(\mathbb{F}_3)$ and its centre are computed
+    in [[grp.linear.order-of-gl]] and [[grp.linear.centre-of-gl]], and the group is described in [[grp.zoo.sl2-f3]].

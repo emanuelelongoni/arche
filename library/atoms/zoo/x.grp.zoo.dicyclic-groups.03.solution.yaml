@@ -1,0 +1,25 @@
+id: x.grp.zoo.dicyclic-groups.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** False. $\mathrm{Dic}_2 = Q_8$ has $6$ elements of order $4$, not $4$.
+
+  The $2n$ elements outside $\langle a \rangle$ have order $4$. But $\langle a \rangle$, cyclic of order $2n$, also contains elements of order $4$ when $4$ divides $2n$, that is, when $n$ is even: $a^{n/2}$ and $a^{3n/2}$. So the count is $2n$ for odd $n$ and $2n + 2$ for even $n$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 534
+  last: 549
+solves: x.grp.zoo.dicyclic-groups.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Counting elements of order $4$ separates $Q_8$ (six) from $D_4$ (two), see [[grp.zoo.q8]] and [[grp.zoo.d4]].

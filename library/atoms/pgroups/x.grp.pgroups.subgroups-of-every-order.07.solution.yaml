@@ -1,0 +1,25 @@
+id: x.grp.pgroups.subgroups-of-every-order.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  Nothing makes $Z$ normal. In a $p$-group the corresponding step takes $z$ in the centre, which is not trivial; a group of order $12$ may have trivial centre. In $A_4$ take $z = (1\,2)(3\,4)$: conjugating by $(1\,2\,3)$ relabels $1 \to 2 \to 3 \to 1$ and gives $(2\,3)(1\,4) \notin Z$. In fact no subgroup of order $2$ of $A_4$ is normal, and $A_4$ has no subgroup of order $6$, so the claim is false. Steps (3) to (5) are correct once $Z$ is normal; step (1) is Cauchy's theorem ([[grp.actions.cauchy]]).
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 498
+  last: 520
+solves: x.grp.pgroups.subgroups-of-every-order.07
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.classification.order-12
+- grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated reason.
+  related_uses:
+  - The same step done correctly is the start of Proof A, [[grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element]].
+    A group of order $12$ that does have a normal subgroup of order $2$, such as $D_6$, does have a subgroup
+    of order $6$ by this argument; the groups of order $12$ are sorted out in [[grp.classification.order-12]].

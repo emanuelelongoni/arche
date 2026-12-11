@@ -1,0 +1,38 @@
+id: grp.extensions.pair-permuting-coordinates
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Two groups permuting coordinates.**
+
+  *Case 1: $S_3$ permuting the coordinates of $\mathbb{Q}^3$.* Let $e_1, e_2, e_3$ be the standard basis of $\mathbb{Q}^3$ and let a permutation $\sigma \in S_3$ act by $\sigma \cdot e_i = e_{\sigma(i)}$, extended linearly. So $\sigma$ carries the entry standing in place $i$ to place $\sigma(i)$. The six images of a vector $v = (a, b, c)$ are
+
+  $$\begin{aligned} e \cdot v &= (a, b, c), & (1\,2) \cdot v &= (b, a, c), & (1\,3) \cdot v &= (c, b, a), \\ (2\,3) \cdot v &= (a, c, b), & (1\,2\,3) \cdot v &= (c, a, b), & (1\,3\,2) \cdot v &= (b, c, a). \end{aligned}$$
+
+  Two subspaces are carried to themselves by every permutation: the line $L$ of constant vectors $(a, a, a)$, each of which is fixed, and the plane $S$ of vectors with $a + b + c = 0$, because a permutation of the entries does not change their sum. They meet only in the zero vector, since $3a = 0$ forces $a = 0$ in $\mathbb{Q}$. Add the six images of $v$: each of $a, b, c$ occurs twice in each place, so the sum is $2(a + b + c) \cdot (1, 1, 1)$, and the average of the six images is
+
+  $$m \cdot (1, 1, 1), \qquad m = \frac{a + b + c}{3} .$$
+
+  For example the average of the six images of $(1, 2, 6)$ is $(3, 3, 3)$, and $(1, 2, 6) = (3, 3, 3) + (-2, -1, 3)$ with the first vector in $L$ and the second in $S$.
+
+  *Case 2: $C_2$ swapping the coordinates of $\mathbb{Q}^2$.* Let $C_2 = \lbrace e, t \rbrace$ act on $\mathbb{Q}^2$ by $t \cdot (a, b) = (b, a)$. The line $L$ of vectors $(a, a)$ is fixed by $t$. The line $S$ of vectors $(a, -a)$ is carried to itself: $t \cdot (a, -a) = (-a, a) = -(a, -a)$. They meet only in the zero vector, since $a = -a$ forces $a = 0$ in $\mathbb{Q}$. The average of the two images of $(a, b)$ is $\tfrac{1}{2}\big((a, b) + (b, a)\big) = \tfrac{a + b}{2} \cdot (1, 1)$. For example the average of the images of $(5, 1)$ is $(3, 3)$, and $(5, 1) = (3, 3) + (2, -2)$.
+
+  **Prompt.** In each case: which vectors are fixed by every element of the group? Which subspace, carried to itself by the group, together with the fixed vectors gives the whole space as a direct sum? What does averaging the images of a vector over the group do to it, in terms of these two subspaces? Where was a division needed, and by what?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the fixed vectors are the constant vectors, a line $L$; the vectors of coordinate sum $0$ form a subspace $S$ that the group carries to itself; and the whole space is $L \oplus S$, because every vector is its mean times the all-ones vector plus a vector of sum $0$. Averaging the images of $v$ over the group gives the component of $v$ in $L$: the average is a projection onto $L$ whose kernel is $S$.
+
+  Two things made this work. The average of the images of $v$ is unchanged when any group element is applied to it, because applying a group element only permutes the images among themselves; so the average is a fixed vector. And the average was formed by dividing by the order of the group, $6$ or $2$. Over the field with two elements Case 2 breaks down at exactly that point: there $(1, 1)$ has coordinate sum $0$, so $L = S$, and $L$ has no complement that the swap carries to itself ([[grp.extensions.false-maschke-in-any-characteristic]]).
+
+  Maschke's theorem ([[grp.extensions.maschke]]) says that the same averaging finds a complement for every subspace carried to itself by a finite group, as long as the order of the group can be divided by.
+
+  </details>
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 92
+  last: 119
+references:
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.maschke

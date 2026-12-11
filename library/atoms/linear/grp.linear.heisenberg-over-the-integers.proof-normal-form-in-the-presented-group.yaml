@@ -1,0 +1,58 @@
+id: grp.linear.heisenberg-over-the-integers.proof-normal-form-in-the-presented-group
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on $H(\mathbb{Z})$: a normal form in the presented group.**
+
+  *Idea.* In the presented group every word can be pushed into the shape $x^a y^b z^c$ by moving each $x$ to the left past the $y$'s, paying one power of $z$ each time. In $H(\mathbb{Z})$ the shapes are visibly different, so no two of them are equal in the presented group either.
+
+  *1.* By the product rule of [[grp.linear.heisenberg-group]], $x^a = (a, 0, 0)$, $y^b = (0, b, 0)$ and $z^c = (0, 0, c)$ for all integers $a, b, c$ (elements of each of these three forms multiply by adding the one non-zero coordinate, and the inverse of $(a, 0, 0)$ is $(-a, 0, 0)$, and so on). So $x^a y^b z^c = (a, 0, 0)(0, b, 0)(0, 0, c) = (a, b, ab)(0, 0, c) = (a, b, c + ab)$. Given $(a, b, c')$, the only choice is $c = c' - ab$; so each element is $x^a y^b z^c$ for exactly one triple.
+
+  *2.* Let $G = \langle x, y \mid [x, [x, y]],\ [y, [x, y]] \rangle$, and in $G$ put $z = [x, y]$, so that $z$ commutes with $x$ and $y$, hence with their inverses and with everything in $G$. In $H(\mathbb{Z})$, $z = [x, y] = (0, 0, 1)$ is central ([[grp.linear.heisenberg-group]]), so both relators have value $e$ there, and by von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism $\varphi : G \to H(\mathbb{Z})$ with $\varphi(x) = x$ and $\varphi(y) = y$; it sends $z$ to $z$.
+
+  *Normal form in $G$.* From $z = xyx^{-1}y^{-1}$ we get $xyx^{-1} = zy$, and conjugating by $x^{-1}$, $x^{-1} y x = z^{-1} y$. Since $z$ is central, $x^{\pm 1} y^b x^{\mp 1} = z^{\pm b} y^b$ for every integer $b$, so
+
+  $$y^b x = z^{-b}\, x\, y^b, \qquad y^b x^{-1} = z^{b}\, x^{-1} y^b . \qquad (\ddagger)$$
+
+  Let $S$ be the set of elements of $G$ of the form $x^a y^b z^c$. It contains $e$. It is closed under multiplication on the right by $y^{\pm 1}$, since $x^a y^b z^c\, y^{\pm 1} = x^a y^{b \pm 1} z^c$, $z$ being central. It is closed under multiplication on the right by $x^{\pm 1}$, since by $(\ddagger)$ $x^a y^b z^c\, x^{\pm 1} = x^a (y^b x^{\pm 1}) z^c = x^{a \pm 1} y^b z^{c \mp b}$. Every element of $G$ is a product of generators and their inverses, so it lies in $S$, by induction on the length of such a product.
+
+  *$\varphi$ is an isomorphism.* It is onto, since $H(\mathbb{Z}) = \lbrace x^a y^b z^c \rbrace$ by part 1. If $\varphi(g) = e$, write $g = x^a y^b z^c$; then $\varphi(g) = (a, b, c + ab) = (0, 0, 0)$ gives $a = b = 0$ and $c = 0$, so $g = e$.
+
+  *3.* $H(\mathbb{Z})$ is not abelian, since $z \ne e$; its derived subgroup is $\lbrace (0, 0, c) \rbrace$, which is central ([[grp.linear.heisenberg-group]]), so $\gamma_3 = [\gamma_2, H(\mathbb{Z})] = \lbrace e \rbrace$ and the class is $2$. If $(a, b, c)^k = e$ with $k \ge 1$, the power formula ([[grp.linear.heisenberg-over-prime-fields]]) gives $ka = kb = 0$, so $a = b = 0$, and then $kc = 0$, so $c = 0$.
+
+  *4.* Reduction modulo $m$, $\mathbb{Z} \to \mathbb{Z}/m$, respects sums and products, so applying it to every entry respects matrix multiplication: it is a homomorphism $H(\mathbb{Z}) \to H(\mathbb{Z}/m)$. It is onto, since $(\bar a, \bar b, \bar c)$ is the image of $(a, b, c)$, and its kernel is the set of triples that reduce to $(0, 0, 0)$. $\blacksquare$
+
+
+  Two proofs of part 3 are at hand without the presentation: the class from [[grp.linear.unitriangular-group]] with $n = 3$ (whose proof works over $\mathbb{Z}$ unchanged, since it uses only sums and products of entries and the elements $E_{ij}(c)$), and the absence of torsion from part 3 of [[grp.linear.orders-of-unipotent-matrices]] applied over $\mathbb{Q}$, which contains $\mathbb{Z}$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 497
+  last: 522
+cited_uses:
+- atom: grp.free.presentation
+  citation: '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
+    [[grp.free.presentation]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
+    [[grp.free.presentation]].'
+- atom: grp.linear.heisenberg-group
+  citation: '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
+    [[grp.free.presentation]].'
+- atom: grp.linear.heisenberg-over-prime-fields
+  citation: '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
+    [[grp.free.presentation]].'
+legacy_target: grp.linear.heisenberg-over-the-integers
+references:
+- grp.free.presentation
+- grp.free.von-dyck
+- grp.linear.heisenberg-group
+- grp.linear.heisenberg-over-prime-fields
+- grp.linear.orders-of-unipotent-matrices
+- grp.linear.unitriangular-group
+annotations:
+  uses_note:
+  - '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
+    [[grp.free.presentation]].'
+  packaging:
+  - Direct; an induction on the length of a word for the normal form.

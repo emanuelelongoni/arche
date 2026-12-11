@@ -1,0 +1,36 @@
+id: x.tech.check-well-definedness.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 2 defines $f$ from a chosen word, so step 3 is the independence check, and it is the step to test: has every way of rewriting a word been considered?
+
+  **Answer.** Step 3.
+
+  The rules listed omit $r r r = e$, which removes three letters $r$. So the words $r$ and $rrrr$ both name $r$ (since $r^3 = e$), with $m = 1$ and $m = 4$, and step 2 assigns them $-1$ and $1$. The rule is not well defined, and in fact no homomorphism $D_3 \to \lbrace 1, -1 \rbrace$ sends $r$ to $-1$: it would send $r^3 = e$ to $(-1)^3 = -1$.
+
+  For even $n$ the same rule does define a homomorphism $D_n \to \lbrace 1, -1 \rbrace$ with $r \mapsto -1$ and $s \mapsto 1$: the relations $r^n = e$, $s^2 = e$, $srsr = e$ each contain an even number of letters $r$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 364
+  last: 389
+solves: x.tech.check-well-definedness.06
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]; the repair is [[tech.define-on-generators-and-check-relations]],
+    which says exactly which rewritings must be considered.'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.check-well-definedness]]; the repair is [[tech.define-on-generators-and-check-relations]],
+    which says exactly which rewritings must be considered.'
+references:
+- grp.free.von-dyck
+- grp.zoo.dn
+- tech.check-well-definedness
+- tech.check-well-definedness.false-parity-for-conjugate-generators
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]; the repair is [[tech.define-on-generators-and-check-relations]],
+    which says exactly which rewritings must be considered.'
+  related_uses:
+  - '[[tech.check-well-definedness.false-parity-for-conjugate-generators]]; [[grp.zoo.dn]]; [[grp.free.von-dyck]].'

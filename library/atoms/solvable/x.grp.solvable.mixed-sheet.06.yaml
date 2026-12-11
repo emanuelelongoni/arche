@@ -1,0 +1,24 @@
+id: x.grp.solvable.mixed-sheet.06
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 6.** Find the wrong step in this proof, and give an example that shows the claim is false.
+
+  *Claim.* Let $x$ and $y$ be elements of a group. If $c = [x,y]$ commutes with $x$, then $c$ commutes with $y$.
+
+  *Proof.*
+
+  1. $[y, x] = c^{-1}$, by the inverse rule for commutators.
+  2. An element commutes with $c$ if and only if it commutes with $c^{-1}$.
+  3. The hypothesis says that $[x,y]$ commutes with $x$. Exchanging the names of $x$ and $y$, it says equally that $[y,x]$ commutes with $y$; by step 1, $c^{-1}$ commutes with $y$.
+  4. By step 2, $c$ commutes with $y$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 364
+  last: 390
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

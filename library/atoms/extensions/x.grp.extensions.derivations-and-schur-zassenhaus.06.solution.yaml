@@ -1,0 +1,27 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **True.**
+
+  Let $G = C_p \times C_p$ and $A$ a subgroup of order $p$. A complement has order $p^2 / p = p$. Two distinct subgroups of order $p$ meet only in $e$, since their intersection is a subgroup of each, of order dividing $p$ and less than $p$; and then their product has $p^2$ elements, so is $G$. So the complements of $A$ are the subgroups of order $p$ other than $A$. Every element other than $e$ has order $p$, and each subgroup of order $p$ contains $p - 1$ of them, so there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$ and $p$ complements of $A$. $G$ is abelian, so conjugation fixes every subgroup, and no two complements are conjugate.
+
+  In the terms of the lesson: the action of $G/A$ on $A$ is trivial, so $Z^1 = H^1 = \operatorname{Hom}(C_p, C_p)$, of order $p$, and $B^1 = 0$ (item 4 of [[grp.extensions.derivation]]).
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 584
+  last: 601
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.06
+techniques: []
+references:
+- grp.extensions.derivation
+- grp.extensions.false-complements-are-conjugate
+- grp.linear.order-of-gl
+annotations:
+  technique_note:
+  - None from the registry. The solution counts subgroups of order $p$ and reads off the action.
+  related_uses:
+  - '[[grp.extensions.false-complements-are-conjugate]] is the case $p = 2$. Counting the subgroups of
+    order $p$ in $C_p^2$ as $(p^2 - 1)/(p - 1)$ is the count of lines in a plane over $\mathbb{F}_p$,
+    as in [[grp.linear.order-of-gl]].'

@@ -1,0 +1,37 @@
+id: grp.actions.colouring-count.proof-fixed-means-constant-on-cycles
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on counting colourings.**
+
+  *Idea.* A colouring is unchanged by $g$ when moving every point one step along its cycle does not change any colour; that happens exactly when each cycle is one colour. Then count orbits by averaging.
+
+  *Part 1.* By the definition of the action, $g \cdot f = f$ means $f(g^{-1} \cdot x) = f(x)$ for every $x \in X$. As $x$ runs over $X$ so does $g \cdot x$, since $x \mapsto g \cdot x$ is a bijection of $X$; substituting $g \cdot x$ for $x$, the condition reads $f(x) = f(g \cdot x)$ for every $x$.
+
+  Suppose $f(y) = f(g \cdot y)$ for every $y \in X$. Applying this to $y = x, g \cdot x, g^2 \cdot x, \dots$ gives, by induction on $t \ge 0$, $f(g^t \cdot x) = f(x)$. Since $G$ is finite, $g$ has finite order $m$, so every integer power $g^t$ equals $g^{t'}$ for some $t' \ge 0$ (take $t'$ the remainder of $t$ on division by $m$). So $f$ takes the value $f(x)$ on the whole cycle through $x$. Conversely, if $f$ is constant on each cycle, then $f(g \cdot x) = f(x)$ for every $x$, because $g \cdot x$ lies on the cycle through $x$; so $g \cdot f = f$.
+
+  So the colourings fixed by $g$ are exactly those constant on each of the $c(g)$ cycles. Such a colouring is given by choosing a colour for each cycle, independently, and different choices give different colourings, because the cycles partition $X$. There are $k^{c(g)}$ choices.
+
+  *Part 2.* The colourings up to symmetry are the orbits of $G$ on the finite set of $k^{|X|}$ colourings. By [[grp.actions.orbit-counting]] their number is the average over $G$ of the number of colourings each element fixes, which is $k^{c(g)}$ by part 1. Replacing every $a_i$ by $k$ in the monomial of $g$ gives $k^{\sum_i c_i(g)} = k^{c(g)}$, which is the second form. Every element has $c(g) \le |X|$, with equality exactly when every cycle has length $1$, that is, when $g$ fixes every point. So the coefficient of $k^{|X|}$ is the number of elements fixing every point, divided by $|G|$; it is positive because $e$ is one of them, and the degree is $|X|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 176
+  last: 191
+cited_uses:
+- atom: grp.actions.colouring-action
+  citation: '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
+legacy_target: grp.actions.colouring-count
+references:
+- grp.actions.colouring-action
+- grp.actions.orbit-counting
+- grp.permutations.cycle-decomposition
+annotations:
+  uses_note:
+  - '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
+  packaging:
+  - 'Direct: a chain of equivalences, then a count.'

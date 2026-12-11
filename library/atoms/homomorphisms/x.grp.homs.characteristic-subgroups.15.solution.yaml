@@ -1,0 +1,51 @@
+id: x.grp.homs.characteristic-subgroups.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **(a)**
+
+  | $G$ | $S_3$ | $D_4$ | $Q_8$ | $A_4$ | $S_4$ |
+  |---|---|---|---|---|---|
+  | order of $G^2$ | 3 | 2 | 2 | 12 | 12 |
+  | order of $G^3$ | 6 | 8 | 8 | 4 | 24 |
+
+  $S_3$: squares of transpositions are $e$ and squares of $3$-cycles are $3$-cycles, so $G^2 = A_3$; cubes of transpositions are transpositions, which generate $S_3$. $D_4$: the squares are $e$ and $r^2$; the cubes include $r^3$ and every reflection, so they generate $D_4$. $Q_8$: the squares are $\pm 1$; cubes include $i^3 = -i$ and $j^3 = -j$, which generate $Q_8$. $A_4$: squares of $3$-cycles are $3$-cycles, which generate $A_4$; cubes are $e$ and the three double transpositions, so $G^3 = V$. $S_4$: squares lie in $A_4$ (the square of any permutation is even) and include every $3$-cycle, so $G^2 = A_4$; cubes include every transposition, so $G^3 = S_4$.
+
+  **(b)** $S_3$ ($A_3$), $D_4$ ($\lbrace e, r^2 \rbrace$), $Q_8$ ($\lbrace \pm 1 \rbrace$) and also $S_4$: its squares are $e$, the eight $3$-cycles, and the three double transpositions (squares of $4$-cycles), which is all of $A_4$. In $A_4$ the squares are $e$ and the eight $3$-cycles, nine elements, not a subgroup. So $G^n$ can be strictly larger than the set of $n$-th powers.
+
+  **(c)** In every case $G/G^n$ is a group in which every element $y$ has $y^n = e$: $S_3/A_3$ and $S_4/A_4$ have order $2$, $D_4/Z(D_4)$ and $Q_8/\lbrace \pm 1 \rbrace$ are four-groups, $A_4/V$ has order $3$, and the other quotients are trivial.
+
+  *Conjecture.* $G^n$ is normal, $G/G^n$ has exponent dividing $n$, and $G^n$ is contained in every normal subgroup $N$ with that property: it is the smallest such.
+
+  *Proof.* $G^n$ is normal by [[grp.homs.power-subgroup-fully-invariant]]. For $x \in G$, $(x G^n)^n = x^n G^n = G^n$ since $x^n \in G^n$. If $N$ is normal and $(xN)^n = N$ for every $x$, then $x^n \in N$ for every $x$, so $N$ contains the generating set of $G^n$ and hence $G^n$. $\blacksquare$
+
+  A reader might also find: when $\gcd(n, \lvert G \rvert) = 1$, $G^n = G$, since $x \mapsto x^n$ is then onto (each $x$ is a power of $x^n$); and $G/G^2$ is always abelian, because a group of exponent $2$ is abelian ([[grp.foundations.exponent-two-abelian]]).
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 865
+  last: 899
+solves: x.grp.homs.characteristic-subgroups.15
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.tabulate-and-guess]], [[tech.define-the-smallest-such-object]], [[tech.work-in-a-quotient]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.define-the-smallest-such-object]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.tabulate-and-guess]], [[tech.define-the-smallest-such-object]], [[tech.work-in-a-quotient]].'
+references:
+- grp.abelian.exponent
+- grp.foundations.exponent-two-abelian
+- grp.homs.power-subgroup-fully-invariant
+- grp.nilpotent.frattini-subgroup
+- grp.solvable.derived-subgroup
+- tech.define-the-smallest-such-object
+- tech.tabulate-and-guess
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.define-the-smallest-such-object]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - The derived subgroup is the smallest normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]),
+    proved the same way; the subgroups $G^p$ of a $p$-group enter the Frattini subgroup ([[grp.nilpotent.frattini-subgroup]]);
+    [[grp.abelian.exponent]].

@@ -1,0 +1,35 @@
+id: x.grp.series.fitting-lemma.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) In an abelian group the images of any two endomorphisms commute, so every sum $f + g$ is defined ([[grp.series.sum-of-endomorphisms]], part 1). Addition is associative and commutative because the product in $A$ is: $((f+g)+h)(x) = f(x)g(x)h(x) = (f + (g+h))(x)$. The endomorphism $0$ is neutral. The map $-f : x \mapsto f(x)^{-1}$ is an endomorphism, because $(f(x)f(y))^{-1} = f(x)^{-1}f(y)^{-1}$ in an abelian group, and $f + (-f) = 0$. Composition is associative with neutral element $\mathrm{id}$. The two distributive laws are part 3 of the theorem on sums.
+
+  (b) Let $f$ be an endomorphism and write $f(g) = g^m$ with $0 \le m < p^k$; there is exactly one such $m$ because $g$ has order $p^k$. Then $f(g^i) = f(g)^i = g^{mi} = (g^i)^m$, so $f = \mu_m$. Each $\mu_m$ is an endomorphism because $A$ is abelian, and different $m$ in the range give different images of $g$. Finally $(\mu_m + \mu_{m'})(x) = x^m x^{m'} = x^{m+m'}$ and $\mu_m(\mu_{m'}(x)) = x^{m'm}$.
+
+  (c) By (b), $\mu_m^j = \mu_{m^j}$. If $p$ divides $m$, then $p^k$ divides $m^k$, so $\mu_m^k = \mu_{m^k} = 0$: nilpotent. If $p$ does not divide $m$, then $\gcd(m, p^k) = 1$, so $g^m$ has order $p^k$ ([[grp.foundations.order-of-power]]) and generates $A$; so $\mu_m$ is surjective, and a surjective map of a finite set to itself is bijective. The two cases exclude each other and cover every $m$, so the nilpotent endomorphisms are the $\mu_m$ with $p \mid m$ and the automorphisms are the $\mu_m$ with $p \nmid m$.
+
+  If $p \mid m$ and $p \mid m'$ then $p \mid m + m'$: a sum of two nilpotents is nilpotent. If $p \mid m$ and $p \nmid m'$ then $p \nmid m + m'$: nilpotent plus automorphism is an automorphism.
+
+  (d) $\mu_3 : x \mapsto x^3$ on $C_6 = \langle g \rangle$. Its image is $\lbrace e, g^3 \rbrace$, so it is not surjective; and $\mu_3 \circ \mu_3 = \mu_9 = \mu_3$, so no power of it is $0$. The argument of (c) breaks because an integer can fail to be coprime to $6$ without all its powers being divisible by $6$. This agrees with the dichotomy: $C_6$ is decomposable.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 870
+  last: 896
+solves: x.grp.series.fitting-lemma.10
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (b).'
+references:
+- grp.foundations.order-of-power
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-between-cyclic
+- grp.series.indecomposable-cyclic-groups
+- grp.series.sum-of-endomorphisms
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] in (b).'
+  related_uses:
+  - '[[grp.homs.homs-between-cyclic]]; [[grp.homs.aut-of-cyclic]], which finds the automorphisms among
+    the power maps in the same way; [[grp.series.indecomposable-cyclic-groups]].'

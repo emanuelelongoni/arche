@@ -1,0 +1,45 @@
+id: x.grp.linear.plane-isometries.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $f(x) = x$ means $\mathrm{Rot}(\theta)x + a = x$, that is $(I - \mathrm{Rot}(\theta))x = a$. The determinant of $I - \mathrm{Rot}(\theta)$ is $2 - 2\cos\theta \ne 0$, so there is exactly one fixed point, $c = (I - \mathrm{Rot}(\theta))^{-1} a$. Then $c - \mathrm{Rot}(\theta)c = a$, so by [[grp.linear.eg-rotation-about-another-point]] $f = t_c\, \mathrm{Rot}(\theta)\, t_{-c}$: $f$ is the rotation through $\theta$ about $c$.
+
+  (b) $t_a(x) = x$ means $a = 0$. So a translation other than the identity has no fixed point, and the identity fixes everything.
+
+  (c) Write $a = \lambda u_\varphi + \mu v_\varphi$ and $x = \alpha u_\varphi + \beta v_\varphi$. Since $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$ and negates $v_\varphi$,
+
+  $$f(x) - x = \lambda u_\varphi + (\mu - 2\beta) v_\varphi .$$
+
+  If $\lambda \ne 0$ there is no fixed point, since the $u_\varphi$-component of $f(x) - x$ is $\lambda$; by [[grp.linear.eg-glide-reflection]], $f$ is the glide reflection with axis the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$ and slide $\lambda u_\varphi$. If $\lambda = 0$ the fixed points are the points with $\beta = \mu/2$, the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$; and $f = t_c\, \mathrm{Ref}(\varphi)\, t_{-c}$ with $c = \tfrac{\mu}{2} v_\varphi$, since $c - \mathrm{Ref}(\varphi)c = 2c = \mu v_\varphi = a$. So $f$ is the reflection in that line, which is parallel to the mirror of $s$ at half the distance that $a$ moves across it.
+
+  (d) *Conjecture.* $f$ is conjugate in $E_2$ to an element of $O_2$ exactly when $f$ has a fixed point.
+
+  *Proof.* If $g f g^{-1} = r \in O_2$, then $f = g^{-1} r g$ and $f(g^{-1}(0)) = g^{-1}(r(0)) = g^{-1}(0)$, so $g^{-1}(0)$ is fixed. Conversely, if $f(c) = c$ then $t_{-c}\, f\, t_c$ sends $0$ to $t_{-c}(f(c)) = 0$, so it lies in $O_2$. In other words, the set of elements fixing $c$ is the conjugate $t_c\, O_2\, t_{-c}$, and conjugation by $t_c$ carries the fixed point $0$ of an element of $O_2$ to the fixed point $c$ of its conjugate.
+
+  By (a)–(c), the elements conjugate into $O_2$ are the identity, the rotations about points and the reflections in lines; those that are not are the non-zero translations and the glide reflections. *What else a reader might find:* this sorting is the classification of plane isometries into four kinds ([[grp.zoo.euclidean-plane]]), with the fixed set (a point, a line, nothing) and the linear part (rotation or reflection) telling the kinds apart.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 746
+  last: 778
+solves: x.grp.linear.plane-isometries.14
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.transport-structure-along-an-isomorphism]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.linear.eg-glide-reflection
+- grp.linear.eg-rotation-about-another-point
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.pgl2-sharply-three-transitive
+- grp.zoo.euclidean-plane
+- tech.interpret-the-fixed-points
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - Exercise 5 reads the conjugates of $O_2$ as point stabilisers; Exercise 16 finds a fixed point for
+    every element of finite order; the same question, which elements fix a point of the projective line,
+    sorts the elements of $PGL_2(F)$ ([[grp.linear.fixed-points-of-mobius-maps]], [[grp.linear.pgl2-sharply-three-transitive]]).

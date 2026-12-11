@@ -1,0 +1,18 @@
+id: grp.order.eg-subgroups-of-z
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the subgroup lattice of $\mathbb{Z}$).** The subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$, $n \in \mathbb{N}$, and $n \mapsto n\mathbb{Z}$ reverses the order, from $(\mathbb{N}, \mid)$ to $\operatorname{Sub}(\mathbb{Z})$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). So the meet and join of two subgroups are
+
+  $$m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n)\, \mathbb{Z}, \qquad m\mathbb{Z} \vee n\mathbb{Z} = m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\, \mathbb{Z},$$
+
+  with $\operatorname{lcm}(m, 0) = 0$ and $\gcd(m, 0) = m$, as computed in [[grp.order.eg-divisibility-complete]]. The join is the set product, written additively, since $\mathbb{Z}$ is abelian. $\operatorname{Sub}(\mathbb{Z})$ has no atoms: a subgroup covering $\lbrace 0 \rbrace$ would be some $n\mathbb{Z}$ with $n \ge 1$, and $2n\mathbb{Z}$ lies strictly between. Its coatoms are the $p\mathbb{Z}$, $p$ prime ([[grp.order.eg-maximal-subgroups-of-z]]). Infinite meets are not reached by finite ones: $\bigcap_{k \ge 0} 2^k \mathbb{Z} = \lbrace 0 \rbrace$, since a non-zero integer is divisible by only finitely many powers of $2$, while the intersection of finitely many of the $2^k\mathbb{Z}$ is the smallest of them, which is not $\lbrace 0 \rbrace$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 504
+  last: 510
+references:
+- grp.order.eg-divisibility-complete
+- grp.order.eg-maximal-subgroups-of-z
+- grp.order.subgroups-of-cyclic-as-divisors

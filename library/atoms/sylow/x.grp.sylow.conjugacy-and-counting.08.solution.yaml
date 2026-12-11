@@ -1,0 +1,43 @@
+id: x.grp.sylow.conjugacy-and-counting.08.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $A_4$. (b) $D_7$. (c) The group of the $21$ maps $x \mapsto ax + b$ of the integers modulo $7$ with $a \in \lbrace 1, 2, 4 \rbrace$. (d) None. (e) None. (f) None.
+
+  (a) $A_4$ has order $12$ and four subgroups of order $3$ ([[grp.sylow.pair-one-sylow-conjugating-the-others]]). $S_4$ is another example.
+
+  (b) $D_7$ has order $14 = 2 \cdot 7$, so its Sylow $2$-subgroups have order $2$. The elements of order $2$ are the seven reflections, since the rotations other than $e$ have order $7$. So there are seven subgroups of order $2$.
+
+  (c) Let $G$ be the set of maps $x \mapsto ax + b$ of the integers modulo $7$ with $a \in \lbrace 1, 2, 4 \rbrace$ and $b$ arbitrary. The set $\lbrace 1, 2, 4 \rbrace$ is closed under multiplication modulo $7$ ($2 \cdot 2 = 4$, $2 \cdot 4 = 1$, $4 \cdot 4 = 2$), the composite of $x \mapsto ax + b$ after $x \mapsto a'x + b'$ is $x \mapsto aa'x + (ab' + b)$, and the inverse of $x \mapsto ax + b$ is $x \mapsto a^{-1}x - a^{-1}b$; so $G$ is a group, of order $3 \cdot 7 = 21$. Its Sylow $3$-subgroups have order $3$. By [[grp.sylow.counting]], $n_3$ divides $7$, so $n_3$ is $1$ or $7$. The subgroup $T = \lbrace x \mapsto ax : a \in \lbrace 1, 2, 4 \rbrace \rbrace$ has order $3$. Conjugating $x \mapsto 2x$ by the translation $x \mapsto x + 1$ gives $x \mapsto 2(x - 1) + 1 = 2x - 1$, which is not in $T$. So $T$ is not normal, $n_3 \ne 1$ ([[grp.sylow.normal-iff-unique]]), and $n_3 = 7$.
+
+  (d) $n_5 \equiv 1 \pmod 5$ by [[grp.sylow.counting]], and $4 \not\equiv 1 \pmod 5$.
+
+  (e) $n_p \equiv 1 \pmod p$ would give $p$ dividing $2 - 1 = 1$.
+
+  (f) In order $20 = 4 \cdot 5$, $n_5$ divides $4$, and $6$ does not.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 784
+  last: 816
+solves: x.grp.sylow.conjugacy-and-counting.08
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.realise-inside-a-concrete-group]] in (c).'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.realise-inside-a-concrete-group]] in (c).'
+references:
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- grp.sylow.pair-one-sylow-conjugating-the-others
+- grp.zoo.c7-c3
+- tech.narrow-the-sylow-count
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.realise-inside-a-concrete-group]] in (c).'
+  related_uses:
+  - The group in (c) is the non-abelian group of order $21$ ([[grp.zoo.c7-c3]]); groups of maps $x \mapsto
+    ax + b$ are the standard non-abelian examples in [[grp.sylow.order-pq]]. Exercise 18 asks which numbers
+    can occur as $n_3$ at all.

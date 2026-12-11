@@ -1,0 +1,27 @@
+id: x.grp.actions.colourings.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (5). The count is $10$.
+
+  An axis through the midpoints of two opposite edges passes through no face centre: the line through $(1, 1, 0)$ and $(-1, -1, 0)$ meets the cube's surface only at those two midpoints. A rotation fixing a face fixes its centre, so it turns about the line through that centre and the centre of the cube; an edge half turn fixes no face. It has order $2$, so it moves the six faces in three $2$-cycles: for $(a, b, c) \mapsto (b, a, -c)$ the pairs are top and bottom, the faces at $a = 1$ and $b = 1$, and the faces at $a = -1$ and $b = -1$. With $3$ cycles the last term is $6 \cdot 2^3 = 48$, and the count is $(64 + 48 + 48 + 32 + 48)/24 = 240/24 = 10$, as in [[grp.actions.cube-colourings]].
+
+  The wrong count is a whole number, so dividing by $24$ does not catch the error. Listing the colourings by the number of black faces does: $1 + 1 + 2 + 2 + 2 + 1 + 1 = 10$ ([[grp.actions.eg-cube-numbers]]).
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 525
+  last: 550
+solves: x.grp.actions.colourings.05
+techniques: []
+references:
+- grp.actions.cube-colourings
+- grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
+- grp.actions.eg-cube-numbers
+- grp.actions.eg-graphs-on-four-vertices
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the geometry of the rotation it describes.
+  related_uses:
+  - The cycles of each kind of rotation on faces, vertices and edges are tabulated in [[grp.actions.cube-colourings.proof-sort-the-rotations-by-axis]];
+    the same check by listing is used for graphs in [[grp.actions.eg-graphs-on-four-vertices]].

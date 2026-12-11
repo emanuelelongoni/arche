@@ -1,0 +1,167 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.foundations.first-consequences",
+    "title": "First consequences of the axioms",
+    "cluster": "grp.foundations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.group",
+        "reason": "Every statement about groups in this lesson is derived from the axioms alone (associativity, a two-sided identity, two-sided inverses); the statements about semigroups say when those axioms can be weakened."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The examples, two false statements and Exercises 1, 10 and 12 compute with the six permutations of a set with three elements, composed right to left."
+      }
+    ],
+    "techniques": [
+      "tech.evaluate-a-product-two-ways",
+      "tech.compare-sizes-to-force-equality",
+      "tech.pigeonhole-on-powers",
+      "tech.act-on-itself-by-translation",
+      "tech.drop-a-hypothesis",
+      "tech.ask-what-the-proof-used",
+      "tech.dualise-the-statement",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.look-at-the-smallest-case",
+      "tech.realise-inside-a-concrete-group",
+      "tech.rewrite-to-a-normal-form",
+      "tech.distinguish-by-an-invariant",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.foundations.division-characterisation",
+        "rel": "uses",
+        "to": "grp.foundations.one-sided-axioms",
+        "reason": "Proof A of the characterisation builds a left identity and left inverses from the solvability of the equations and then applies the theorem on one-sided axioms."
+      },
+      {
+        "from": "grp.foundations.finite-cancellative-monoid",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.translations-are-bijections",
+        "reason": "Proof A of the theorem on finite cancellative monoids is Proof B of the theorem on translations run inside a monoid: a translation is injective by cancellation, hence onto because the set is finite."
+      },
+      {
+        "from": "grp.foundations.order-of-element",
+        "rel": "uses",
+        "to": "grp.foundations.laws-of-exponents",
+        "reason": "The criterion g^k = e iff |g| divides k writes k = qn + r and computes g^k = (g^n)^q g^r, which uses a^m a^n = a^(m+n) and (a^m)^n = a^(mn) for integer exponents."
+      },
+      {
+        "from": "grp.permutations.cayley",
+        "rel": "uses",
+        "to": "grp.foundations.translations-are-bijections",
+        "reason": "Cayley's theorem sends g to the left translation x -> gx, which is a permutation of G by this theorem."
+      },
+      {
+        "from": "grp.foundations.exponent-two-abelian",
+        "rel": "uses",
+        "to": "grp.foundations.inverse-of-product",
+        "reason": "If every element is its own inverse then ab = (ab)^-1 = b^-1 a^-1 = ba, using the reversal rule for the inverse of a product."
+      },
+      {
+        "from": "grp.foundations.cayley-table",
+        "rel": "contrasts-with",
+        "to": "grp.foundations.false-latin-square-is-a-group-table",
+        "reason": "Every group table has each element once in each row and column, but a table with that property and an identity can still fail to be associative."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/first_consequences.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 23,
+        "open": 0,
+        "note": "two rounds: round 1 (2026-12-04) read the whole lesson, 13 objections; round 2 (2026-12-05) the 12 units changed after round 1 (all but the note of Exercise 7), 10 objections"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 55,
+      "last": 63,
+      "text": "# First consequences of the axioms\n\nThroughout, a *group* is a set $G$ with an associative binary operation, written $ab$, an identity $e$ with $ea = ae = a$ for all $a \\in G$, and for each $a \\in G$ an inverse $a^{-1}$ with $a a^{-1} = a^{-1} a = e$ ([[grp.foundations.group]]). A *semigroup* is a set with an associative binary operation, and a *monoid* is a semigroup with a two-sided identity; both were introduced in the first lesson of this cluster (`lesson.grp.foundations.binary-operations`). Products of several elements are written without brackets, which associativity permits (`grp.foundations.generalised-associativity` in that lesson). Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$.\n\nThe lesson does two things. It derives from the axioms the rules used in every later computation: uniqueness of the identity and of inverses, the inverse of a product, cancellation, translations, integer powers and the multiplication table. Then it asks how much of the axioms is really needed, and finds three weaker sets of hypotheses that still force a group, with a witness for each nearby set that does not.\n\n## Two cases first"
+    },
+    {
+      "first": 96,
+      "last": 97,
+      "text": "## Statements"
+    },
+    {
+      "first": 175,
+      "last": 176,
+      "text": "## Proofs"
+    },
+    {
+      "first": 427,
+      "last": 428,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 558,
+      "last": 559,
+      "text": "## Exercises"
+    },
+    {
+      "first": 987,
+      "last": 1065,
+      "text": "## Techniques in this lesson\n\n**[[tech.evaluate-a-product-two-ways]]: write one product that contains both candidates and evaluate it twice.** Used in the uniqueness of the identity and of inverses ([[grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways]]), in both proofs of [[grp.foundations.one-sided-axioms]] (the product $(cb)(ab)$ in Proof A, the product $yxx$ in the lemma of Proof B), in Proof B of [[grp.foundations.division-characterisation]] (the products $ef$ and $ybx$), and in Exercises 3 and 8. Where else: the uniqueness of a two-sided identity in a monoid (`grp.foundations.neutral-element-unique`); [[grp.foundations.exponent-two-abelian]], where $ab$ is evaluated as its own inverse and as $b^{-1}a^{-1}$; the proof that a homomorphism sends the identity to the identity ([[grp.homs.homomorphism]]).\n\n**[[tech.compare-sizes-to-force-equality]]: on a finite set, injective is enough.** Used in Proof B of [[grp.foundations.translations-are-bijections]], in Proof A of [[grp.foundations.finite-cancellative-monoid]], in Exercise 11 and in the remark on finite monoids in Exercise 9. Where else: the finite subgroup test under [[grp.foundations.subgroup]]; the proof that the units modulo $n$ form a group by injective multiplication (`grp.foundations.units-mod-n-form-a-group`); recognising an internal direct product by comparing orders ([[grp.products.internal-direct-product]]).\n\n**[[tech.pigeonhole-on-powers]]: two of the powers of an element coincide.** Used in Proof B of [[grp.foundations.finite-cancellative-monoid]] and, adapted to a semigroup with no identity, in Exercise 14. Where else: that every element of a finite group has finite order ([[grp.foundations.order-of-element]], with the proof `grp.foundations.finite-group-is-torsion.proof-two-powers-coincide` in the next lesson).\n\n**[[tech.act-on-itself-by-translation]]: multiplication by a fixed element permutes the group.** This lesson proves the fact behind the technique: [[grp.foundations.translations-are-bijections]], used again for the rows and columns of [[grp.foundations.cayley-table]] and in the pair. Where else: Cayley's theorem ([[grp.permutations.cayley]]); left cosets as orbits of a subgroup acting by translation ([[grp.cosets.coset]]).\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in the false statements [[grp.foundations.false-cancellative-monoid-is-a-group]] (finiteness dropped), [[grp.foundations.false-one-sided-cancellation-suffices]] (the identity dropped from the version with one-sided cancellation), [[grp.foundations.false-one-sided-division]] (half the division hypothesis dropped), [[grp.foundations.false-square-of-product]] (commutativity dropped from statement 4 of the laws of exponents), and in Exercise 13(a) and (c). Where else: the monoid version of orbit–stabiliser ([[grp.actions.false-monoid-orbit-stabiliser]]).\n\n**[[tech.ask-what-the-proof-used]]: reread the proof and keep only what it used.** Used after the proofs of [[grp.foundations.identity-and-inverse-unique]] (a left inverse and a right inverse agree in any monoid), of [[grp.foundations.finite-cancellative-monoid]] (left cancellation suffices), and of [[grp.foundations.division-characterisation]] (Proof A uses only part of the hypothesis), and in Exercise 13(b). Where else: Proof B of [[grp.actions.orbit-stabiliser]], which shows that Lagrange's theorem is not needed there.\n\n**[[tech.dualise-the-statement]]: pass to the mirror image.** Used to get the right-hand version of [[grp.foundations.one-sided-axioms]] from the left-hand one through the operation $a \\circ b = ba$, and in [[grp.foundations.false-left-identity-with-right-inverses]] to see why a mixed hypothesis is not reached that way. Where else: right cosets from left cosets by inversion ([[grp.cosets.coset]]).\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a property across a renaming.** Used in [[grp.foundations.eg-tables-of-order-at-most-four]] to carry associativity from a known group to a table, and in Exercise 12 to carry a relation across conjugation by $a$, using only that conjugation is a bijection respecting powers. Where else: `grp.foundations.transport-of-structure` in the previous lesson; [[grp.homs.inner-automorphisms]].\n\n**[[tech.look-at-the-smallest-case]]: work out the small cases in full first.** Used in [[grp.foundations.eg-tables-of-order-at-most-four]], which shows that the first Latin square with identity that is not a group table cannot have fewer than five symbols. Where else: [[grp.zoo.counterexamples]] collects smallest witnesses.\n\n**[[tech.realise-inside-a-concrete-group]]: compute in a model.** Used in Exercise 10 (associativity borrowed from permutations). Where else: [[grp.permutations.cayley]], which realises every group as a group of permutations; the matrix model of [[grp.zoo.heisenberg-p]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every element into one shape.** Used in Exercise 10, where every element is $a^ic^j$. Where else: [[grp.zoo.dn]]; [[grp.free.metacyclic-by-generators]].\n\n**[[tech.distinguish-by-an-invariant]]: count something a renaming preserves.** Used in the pair and in Exercise 4 (the number of elements whose square is the identity). Where else: telling the cyclic group of order $4$ ([[grp.zoo.cn]] with $n = 4$) from [[grp.zoo.v4]]; [[grp.zoo.d4]] from [[grp.zoo.q8]] by the number of elements of order $2$.\n\n**[[tech.expand-one-plus-nilpotent-binomially]]: expand $(I + N)^k$.** Used in Exercise 6(c) to show that every element of the Heisenberg group over $\\mathbb{F}_3$ has cube $I$. Where else: [[grp.zoo.heisenberg-p]] and the unitriangular groups of the linear-groups cluster.\n\n**[[tech.search-the-small-groups-first]]: try the standard small groups.** Used for the witnesses in $S_3$ to [[grp.foundations.false-inverse-of-product-keeps-the-order]] and [[grp.foundations.false-square-of-product]], and in Exercise 12. Where else: [[grp.zoo.counterexamples]].\n\nExercises 1, 2, 5, 7 and 15 use none of these techniques, and Exercise 9 uses one only in a remark; each says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What the lesson uses.** Only the definition of a group ([[grp.foundations.group]]) and, for semigroups and monoids, the definitions and the recursive definition of powers from the first lesson of the cluster (`lesson.grp.foundations.binary-operations`). The proof of the laws of exponents reproves the non-negative case rather than citing it.\n- **What uses it.** Every later computation in group theory. Specifically: the criterion $g^k = e$ if and only if $|g|$ divides $k$ in [[grp.foundations.order-of-element]] uses the laws of exponents; the finite subgroup test under [[grp.foundations.subgroup]] uses that translations are bijections, as does Cayley's theorem ([[grp.permutations.cayley]]); [[grp.foundations.exponent-two-abelian]] is one line from the inverse of a product; every argument with cosets ([[grp.cosets.coset]]) uses cancellation.\n- **Three routes to a group.** The lesson gives three theorems that produce a group from less than the axioms: one-sided axioms, solvable equations, and finite cancellation. They are linked: the second reduces to the first (Proof A of [[grp.foundations.division-characterisation]]), and the third reduces to the second when no identity is assumed (Exercise 11) or is proved directly when it is (both proofs of [[grp.foundations.finite-cancellative-monoid]]). Proof A of the last theorem is the same idea as Proof B of [[grp.foundations.translations-are-bijections]].\n- **What it is easily confused with.** The sides in the one-sided axioms must match ([[grp.foundations.false-left-identity-with-right-inverses]]). The inverse of a product reverses the order ([[grp.foundations.false-inverse-of-product-keeps-the-order]]), and powers of a product split only for commuting factors ([[grp.foundations.false-square-of-product]]). The row-and-column property of a table is necessary but not sufficient ([[grp.foundations.false-latin-square-is-a-group-table]]). Cancellation gives a group only with finiteness and an identity, or with finiteness and both sides.\n- **What generalises it.** A set with an operation whose table is a Latin square with an identity is called a *loop*, and an associative loop is a group; by [[grp.foundations.eg-tables-of-order-at-most-four]] and the 5 by 5 table above, the smallest loops that are not groups have five elements. No connection was looked for outside algebra.\n\n## Check record\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments and checked finite examples in SageMath, including all Latin squares with an identity on up to four symbols and the matrix inverse calculations. No mathematical corrections were needed.\n\n**State.** Written on 4 December 2026 and attacked in two rounds. *Round 1*, on 4 December 2026: a second agent, given only the lesson file, read the whole lesson, re-derived every proof and solution, and checked in particular that the proofs of [[grp.foundations.one-sided-axioms]], [[grp.foundations.division-characterisation]] and [[grp.foundations.finite-cancellative-monoid]], and Exercises 3, 7, 8, 11, 13(b) and 14(c), use no right identity, right inverse, uniqueness of inverses or cancellation before deriving it from the hypotheses given; it found no circularity. It recomputed the concrete claims (all agreed, including an exhaustive search for Exercise 10(b)) and raised thirteen objections. *Round 2*, on 5 December 2026: a further agent examined the twelve units changed in answer to round 1, namely [[grp.foundations.finite-cancellative-monoid]], [[grp.foundations.false-one-sided-division]], both proofs of [[grp.foundations.one-sided-axioms]], Proof A of [[grp.foundations.division-characterisation]], and Exercises 2, 3, 4, 8, 10, 12 and 13 (the note of Exercise 7, also changed after round 1, was not re-examined). It re-derived each proof and solution, recomputed their concrete claims independently (all agreed, including a search of all Latin squares with identity on six symbols for Exercise 10 and an enumeration of the semigroups on two elements for Exercise 13), checked the infinite witness of the false statement by hand, confirmed that ten of the thirteen first-round fixes resolved their objections, and raised ten objections, three of them completing first-round fixes 8, 10 and 13. All twenty-three objections were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked` (round 1 read them all); units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The fix after round 2 changed these units, which have not been re-attacked since: [[grp.foundations.finite-cancellative-monoid]] (the historical remark), its Proof B `grp.foundations.finite-cancellative-monoid.proof-powers-repeat` (the paragraph \"What the two proofs used\"), Proof B of the characterisation `grp.foundations.division-characterisation.proof-build-an-identity-then-inverses` (the comparison of the proofs), and Exercises 2, 8, 12 and 13; it also changed two entries of the section on techniques, which is not a unit. No third attack is planned.\n\n**Script.** `checks/first_consequences.py` asserts: the two tables of the pair, that both are Latin squares, and that no renaming carries one to the other; the matrix and map computations of [[grp.foundations.eg-reversal-for-matrices-and-maps]]; that the table of [[grp.foundations.eg-table-with-no-identity]] is a Latin square with no left identity and is not associative; that there are exactly $1, 1, 1, 4$ Latin squares with identity on $1, 2, 3, 4$ symbols, all associative, split by the value of $aa$ as in the text; that the 5 by 5 table is a Latin square with identity and $(aa)b \\ne a(ab)$; the properties of the semigroups $x \\ast y = y$ and $x \\ast y = x$ used in three false statements and in Exercises 7 and 13, and the witness of Exercise 13(c); the witnesses in $S_3$ for the two false statements about products, and that in $S_3$ each of the two rules holds for a pair exactly when the pair commutes; the answers to Exercises 1, 2(b) (with $0 \\cdot 1 = 0 \\cdot 2$, and the finite witnesses modulo $2$ and $4$ named after it), 4 and 10 (for Exercise 10, by a search over all Latin squares with identity on six symbols that contain the given entries: exactly one is associative in part (a), none in part (b)); the Heisenberg group of Exercise 6(c) (all $27$ elements, closure, cubes, and the non-commuting pair); the witnesses of Exercise 12 in $S_3$ and the pentagon, and for part (d) the maps $x \\mapsto -x$ and $x \\mapsto x + 1$ of the residues modulo $k$ for $1 \\le k \\le 12$ (the relations $a^2 = e$ and $ab^ma = b^{-m}$ for $-5 \\le m \\le 5$, and that $b$ has order exactly $k$); that on two elements the semigroups that are not groups and have no zero element are exactly $x \\ast y = x$ and $x \\ast y = y$, and that the one-element semigroup is a group (Exercise 13); and the witness of Exercise 15.\n\nIt also asserts instances that do not earn the mark `script`: the conclusion $b^5 = e$ of [[grp.foundations.eg-relation-forces-a-fifth-power]] for every pair in $S_5$ satisfying the relations; the conclusion of Exercise 12(a) for every pair in $S_4$ and $-6 \\le m, n \\le 6$, and for $m = 0$ that the relation gives $b^n = e$; the infinite witness of Exercise 12(d), the maps $x \\mapsto -x$ and $x \\mapsto x + 1$ of the integers, on the window $-50 \\le x \\le 50$ (its relations and infinite order are argued in the text); Exercise 11(b) for one set of eight permutations; Exercise 14(a) for every map of a three-element set to itself; and Exercise 15 for every subset of $S_3$ with more than three elements. The semigroup of injective maps in [[grp.foundations.false-one-sided-division]] is infinite; its properties are argued in the text and not tested by the script.\n\n**Objections from the first attack.**\n\n1. `grp.foundations.finite-cancellative-monoid`, error. The statement said that neither finiteness nor the identity can be dropped, but with both cancellation laws the identity can be dropped (Exercise 11(a)); the cited witness $x \\ast y = y$ drops the identity and right cancellation together. Fixed: the statement now says that finiteness cannot be dropped, that the identity can be dropped only if both cancellation laws are kept (Exercise 11), and that in the one-sided version it cannot be dropped; the Techniques entry for [[tech.drop-a-hypothesis]] now says \"the identity dropped from the version with one-sided cancellation\".\n2. `x.grp.foundations.first-consequences.02`, error. \"Where else\" inferred from Exercise 14 that finiteness cannot repair (b), which does not follow, since in a monoid the identity is always an element with $xx = x$. Fixed: the appeal to Exercise 14 is gone; the note now gives finite witnesses, the residues modulo $2$ and modulo $4$ under multiplication, where $0 \\cdot 0 = 0$; the script asserts both.\n3. `grp.foundations.false-one-sided-division`, gap. \"Where the argument fails\" said that with only $aS = S$ the step that finds $e$ is still available; in general it needs $a \\in Sa$, which $aS = S$ does not supply. Fixed: the text now says the step happens to succeed in this witness, and adds a witness where it fails, the semigroup of injective maps of $\\lbrace 0, 1, 2, \\dots \\rbrace$ whose image leaves out infinitely many numbers, multiplied as \"first $f$, then $g$\", with proofs that $fS = S$ and $f \\notin Sf$ for every $f$.\n4. `grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse`, nit. The theorem claims that every left inverse is a right inverse, but the proof began with one chosen $b$. Fixed: \"let $b$ be any left inverse of $a$ (one exists by hypothesis)\".\n5. `grp.foundations.one-sided-axioms` (comparison of the proofs, in the unit `grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity`), unclear. It said Proof B uses the hypothesis only once, but it also uses it twice. Fixed: the paragraph now says both proofs use the hypothesis twice and that the difference is the element of the second use, $b$ in Proof A and $ab$ in Proof B.\n6. `grp.foundations.one-sided-axioms` (same paragraph), nit. \"Every finite semigroup has an element equal to its own square\" fails for the empty semigroup. Fixed: \"every finite non-empty semigroup\".\n7. `grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms`, nit. \"What the proof used\" said the solvability of $ya = b$ was used for all $a, b$, but only $ya = a$ for the chosen $a$ and $yb = e$ for every $b$ were solved. Fixed: the paragraph now lists exactly $a \\in Sa$ and $aS = S$ for the one chosen $a$, and $e \\in Sb$ for every $b$.\n8. `x.grp.foundations.first-consequences.08`, nit. Distractors D and G were valid once line A was proved, so \"do not belong\" was determinate only by reading A as the end. Fixed: the exercise was rewritten (see 9); the closing line is now given separately, unlettered, and must come last; the statement says the proof has six lines, each used once, and that a line may be used only where its reason is established; one distractor (G) now gives a reason that is wrong at any point, and the solution explains why the other (D) has no place among the six.\n9. `x.grp.foundations.first-consequences.03` and `x.grp.foundations.first-consequences.08`, nit. Both answers stood verbatim earlier in the lesson. Fixed: Exercise 3 now asks for the missing step of the mirror-image lemma, for a right identity with right inverses (answer $x(xy)$); Exercise 8 now orders the mirror image of Proof A, for a right identity with right inverses, so that every product must be reversed, and its note contrasts its line B with the wrong step (1) of Exercise 7. Exercise 7's note was updated to match.\n10. `x.grp.foundations.first-consequences.13`, nit. Part (b) was stated and justified in the text after Proof A of the characterisation. Fixed: that corollary sentence was removed from the proof unit, which now lists only what the proof used (see 7) and leaves the set-level conclusion to the exercise; and a new part (c) asks whether $a_0S = Sa_0 = S$ for one $a_0$ is enough (false: the residues modulo $2$ under multiplication with $a_0 = 1$, asserted by the script).\n11. `x.grp.foundations.first-consequences.10`, nit. Marked `rule`, but parts (a) and (b) asked the reader to \"show\". Fixed: (a) now asks for the thirty-six entries and whether such a group exists, (b) asks whether such a group table exists; the statement says the table and the two verdicts are rule-marked and the reasons are in the solution, and the answer gives both verdicts.\n12. `x.grp.foundations.first-consequences.12`, nit. The tag [[tech.transport-structure-along-an-isomorphism]] was a stretch, since the solution never uses that $\\varphi$ is an isomorphism. Fixed: the tag is kept, since the registry's move includes carrying a statement across conjugation, but the line now says that only \"conjugation by $a$ is a bijection, its own inverse, respecting powers\" is used, not that it respects all products; the Techniques section says the same.\n13. `x.grp.foundations.first-consequences.04`, nit. \"Distinguishes [[grp.zoo.cn]] from [[grp.zoo.v4]] in general\" makes sense only for $n = 4$. Fixed: \"distinguishes the cyclic group of order $4$ ([[grp.zoo.cn]] with $n = 4$) from [[grp.zoo.v4]]\".\n\n**Objections from the second attack.**\n\n1. `grp.foundations.finite-cancellative-monoid`, nit. The historical remark said that for the first groups \"the identity and the inverses were not demanded\", which is broader than can be supported: Cayley's abstract definition of 1854 lists the identity among the elements. Fixed: the remark now speaks only of the groups of permutations studied by Galois and his successors, defined by closure, and says that for such collections the identity and inverses did not have to be asked for, citing Exercise 11(b).\n2. `grp.foundations.finite-cancellative-monoid` (the paragraph \"What the two proofs used\", in the unit `grp.foundations.finite-cancellative-monoid.proof-powers-repeat`), nit. \"It cannot be dropped\" said of the identity was not scoped, and read alone is false when both cancellation laws are kept. Fixed: it now says the identity cannot be dropped from the version with left cancellation alone, and can be dropped when both cancellation laws are kept (Exercise 11).\n3. `x.grp.foundations.first-consequences.02`, nit. Part (b) said cancellation of $0$ fails \"because $0$ has no inverse\"; having no inverse does not by itself make cancellation fail. Fixed: the solution now gives the failing pair $0 \\cdot 1 = 0 \\cdot 2$ with $1 \\ne 2$, and says separately that the group proof used an inverse, which $0$ lacks; the script asserts the pair.\n4. `x.grp.foundations.first-consequences.12`, gap. Part (d) exhibited only the case $m = 1$, $n = -1$, and the $k$-gons give only the orders $k \\ge 3$, while the answer claimed every order. Fixed: the solution now uses Exercise 5(b) to get $ab^ma = b^{-m}$ for every $m$ from $aba = b^{-1}$, and gives for every $k \\ge 1$ the maps $x \\mapsto -x$ and $x \\mapsto x + 1$ of the residues modulo $k$ (the $k$-gon when $k \\ge 3$), with $b$ of order exactly $k$, and the same maps of the integers for infinite order; the answer says \"no bound, for any $m$: every finite order $k \\ge 1$, and infinite order\". The script asserts the finite cases for $1 \\le k \\le 12$ and $-5 \\le m \\le 5$.\n5. `x.grp.foundations.first-consequences.12`, nit. Part (a), \"find a power of $b$ that must equal $e$\", is answered literally by $b^0$, and $n^2 - m^2$ is not always the best exponent (for $m = 0$ the relation gives $b^n = e$). Fixed: (a) now asks for an exponent $N$, given by a formula in $m$ and $n$, with $b^N = e$ always and $N \\ne 0$ whenever $n^2 \\ne m^2$; the solution adds that $n^2 - m^2$ is not always the best, with the case $m = 0$, and that (b) and (c) cannot be improved.\n6. `x.grp.foundations.first-consequences.08`, gap. Under the stated rule (a line may be used only where its reason is established), lines B, F and E could stand in any order between C and H, so the single rule-marked answer was not forced. Fixed: the statement now says that the proof first shows $ba = e$ by one chain of equalities starting from $ba$, each line beginning with the expression on which the previous one ended, and then shows that $e$ is a left identity; the solution derives the unique order from this and notes that without it B, F and E could be permuted.\n7. `x.grp.foundations.first-consequences.08`, nit. The solution called line G \"the slip of Exercise 7 in mirror image\", but that slip used an identity on the wrong side, and its mirror image is line D; G uses a right inverse as a left inverse. Fixed: G is now described as using a right inverse as a left inverse, the counterpart for inverses of the slip of Exercise 7, whose mirror image is line D.\n8. `x.grp.foundations.first-consequences.13`, nit. \"Where else\" called $x \\ast y = x$ and $x \\ast y = y$ the smallest semigroups that are not groups and have no zero element, but the empty semigroup, allowed in this library, is smaller. Fixed: \"the smallest non-empty semigroups\", with a zero element defined in passing; the script asserts the claim by enumerating every operation on one and two elements.\n9. `x.grp.foundations.first-consequences.13`, nit. First-round fix 10 was incomplete: the comparison after Proof B of the characterisation (\"only one left translation $x \\mapsto ax$ has to be onto\") and the Techniques entry for [[tech.ask-what-the-proof-used]] (\"one onto left translation suffices\") still gave away part (b), and read literally next to part (c) they mislead, since the condition $e \\in Sb$ for every $b$ is also needed. Fixed: both now say only that Proof A uses part of the hypothesis, pointing to its \"What the proof used\", and leave the set-level statement to Exercise 13.\n10. `x.grp.foundations.first-consequences.04`, nit. First-round fix 13 was incomplete: the Techniques entry for [[tech.distinguish-by-an-invariant]] still said \"telling [[grp.zoo.cn]] from [[grp.zoo.v4]]\" without restricting to $n = 4$. Fixed: \"telling the cyclic group of order $4$ ([[grp.zoo.cn]] with $n = 4$) from [[grp.zoo.v4]]\"."
+    }
+  ],
+  "units": [
+    "grp.foundations.pair-residues-mod-4-and-rectangle",
+    "grp.foundations.identity-and-inverse-unique",
+    "grp.foundations.inverse-of-product",
+    "grp.foundations.cancellation",
+    "grp.foundations.translations-are-bijections",
+    "grp.foundations.integer-powers",
+    "grp.foundations.laws-of-exponents",
+    "grp.foundations.cayley-table",
+    "grp.foundations.one-sided-axioms",
+    "grp.foundations.division-characterisation",
+    "grp.foundations.finite-cancellative-monoid",
+    "grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways",
+    "grp.foundations.inverse-of-product.proof-check-the-candidate",
+    "grp.foundations.cancellation.proof-multiply-by-the-inverse",
+    "grp.foundations.translations-are-bijections.proof-write-down-the-inverse-map",
+    "grp.foundations.translations-are-bijections.proof-injective-and-count",
+    "grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one",
+    "grp.foundations.cayley-table.proof-rows-are-translations",
+    "grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse",
+    "grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity",
+    "grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms",
+    "grp.foundations.division-characterisation.proof-build-an-identity-then-inverses",
+    "grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto",
+    "grp.foundations.finite-cancellative-monoid.proof-powers-repeat",
+    "grp.foundations.eg-reversal-for-matrices-and-maps",
+    "grp.foundations.eg-table-with-no-identity",
+    "grp.foundations.eg-tables-of-order-at-most-four",
+    "grp.foundations.eg-relation-forces-a-fifth-power",
+    "grp.foundations.false-left-identity-with-right-inverses",
+    "grp.foundations.false-one-sided-division",
+    "grp.foundations.false-one-sided-cancellation-suffices",
+    "grp.foundations.false-cancellative-monoid-is-a-group",
+    "grp.foundations.false-inverse-of-product-keeps-the-order",
+    "grp.foundations.false-square-of-product",
+    "grp.foundations.false-latin-square-is-a-group-table",
+    "x.grp.foundations.first-consequences.01",
+    "x.grp.foundations.first-consequences.02",
+    "x.grp.foundations.first-consequences.03",
+    "x.grp.foundations.first-consequences.04",
+    "x.grp.foundations.first-consequences.05",
+    "x.grp.foundations.first-consequences.06",
+    "x.grp.foundations.first-consequences.07",
+    "x.grp.foundations.first-consequences.08",
+    "x.grp.foundations.first-consequences.09",
+    "x.grp.foundations.first-consequences.10",
+    "x.grp.foundations.first-consequences.11",
+    "x.grp.foundations.first-consequences.12",
+    "x.grp.foundations.first-consequences.13",
+    "x.grp.foundations.first-consequences.14",
+    "x.grp.foundations.first-consequences.15"
+  ]
+}

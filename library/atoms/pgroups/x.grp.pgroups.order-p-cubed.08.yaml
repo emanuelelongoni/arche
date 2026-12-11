@@ -1,0 +1,23 @@
+id: x.grp.pgroups.order-p-cubed.08
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims that every non-abelian group of order $8$ is $D_4$. Exactly one step is wrong. Which, and why?
+
+  1. Let $G$ be non-abelian of order $8$. Then $Z(G)$ has order $2$, and $G/Z(G)$ has order $4$ and is not cyclic, so it is $V_4$: every commutator and every square of $G$ lies in $Z(G)$.
+  2. Since commutators are central, $(xy)^2 = x^2 y^2 [y, x]$, and $[y, x]$ can be dropped; so $x \mapsto x^2$ is a homomorphism from $G$ to $Z(G)$.
+  3. Its kernel $K = \lbrace x : x^2 = e \rbrace$ is therefore a subgroup, and $\lvert K \rvert = 8 / \lvert \text{image} \rvert \ge 8/2 = 4$.
+  4. If $K = G$, every element squares to $e$ and $G$ is abelian, which it is not. So $\lvert K \rvert = 4$, and an element $x \notin K$ has $x^2 \ne e$, so it has order $4$.
+  5. $K \cap \langle x \rangle = \lbrace e, x^2 \rbrace$ has two elements and $K$ has four, so some $y \in K$ lies outside $\langle x \rangle$; it has order $2$.
+  6. $y x y^{-1}$ lies in the normal subgroup $\langle x \rangle$ and has order $4$; it is not $x$, since $G$ is not abelian; so $y x y^{-1} = x^{-1}$.
+  7. So $G = \langle x \rangle \rtimes \langle y \rangle \cong D_4$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 691
+  last: 712
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

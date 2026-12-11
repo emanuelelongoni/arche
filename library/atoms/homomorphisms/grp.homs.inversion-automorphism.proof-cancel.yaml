@@ -1,0 +1,31 @@
+id: grp.homs.inversion-automorphism.proof-cancel
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on inversion and squaring.**
+
+  *Idea.* Each map always satisfies a twisted product rule ($\iota(ab) = \iota(b)\iota(a)$, $(ab)^2 = a(ba)b$), and cancelling shows that the plain product rule holds exactly when $a$ and $b$ commute.
+
+  *1.* $\iota(\iota(x)) = (x^{-1})^{-1} = x$, so $\iota \iota = \mathrm{id}_G$ and $\iota$ is a bijection equal to its own inverse. For $a, b \in G$, $\iota(ab) = (ab)^{-1} = b^{-1} a^{-1}$ ([[grp.foundations.inverse-of-product]]), while $\iota(a)\iota(b) = a^{-1} b^{-1}$. So $\iota$ is a homomorphism exactly when $b^{-1} a^{-1} = a^{-1} b^{-1}$ for all $a, b$. Taking inverses of both sides, this equation says $ab = ba$. So $\iota$ is an automorphism exactly when every two elements commute.
+
+  *2.* $(ab)^2 = abab$ and $a^2 b^2 = aabb$. Cancelling $a$ on the left and $b$ on the right, $abab = aabb$ exactly when $ba = ab$. So $x \mapsto x^2$ preserves every product exactly when every two elements commute. $\blacksquare$
+
+
+  This is one idea in two places. Part 2 is also [[grp.foundations.square-law-abelian]], stated there as a criterion for commutativity.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 342
+  last: 355
+cited_uses:
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.inverse-of-product]], cancellation in a group.'
+legacy_target: grp.homs.inversion-automorphism
+references:
+- grp.foundations.inverse-of-product
+- grp.foundations.square-law-abelian
+annotations:
+  uses_note:
+  - '[[grp.foundations.inverse-of-product]], cancellation in a group.'
+  packaging:
+  - Direct; each part is a chain of equivalences.

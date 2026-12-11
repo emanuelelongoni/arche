@@ -1,0 +1,17 @@
+id: grp.foundations.false-phi-d-elements-in-any-group.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  [[grp.zoo.v4]], the Klein four-group $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$: its three non-identity elements have order $2$, against $\varphi(2) = 1$, and it has no element of order $4$, against $\varphi(4) = 2$. This is the smallest witness: a group of order $1$, $2$ or $3$ is cyclic ([[x.grp.foundations.cyclic-groups.12]]), so the statement holds there. In $S_3$ there are three elements of order $2$ and none of order $6$.
+
+  *Where the argument fails.* Proof A of the theorem uses that there is only one subgroup of order $d$; $V_4$ has three subgroups of order $2$. Proof B writes every element as $g^k$ for one fixed $g$, which needs an element of order $n$. What survives is [[grp.foundations.elements-of-order-d-multiple-of-phi]]: $3 = \varphi(2) \cdot 3$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 401
+  last: 409
+refutes: grp.foundations.false-phi-d-elements-in-any-group
+references:
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.zoo.v4
+- x.grp.foundations.cyclic-groups.12

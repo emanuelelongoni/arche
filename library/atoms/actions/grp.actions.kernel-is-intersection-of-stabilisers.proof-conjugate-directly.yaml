@@ -1,0 +1,36 @@
+id: grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of normality: conjugate and look at one point.**
+
+  *Idea.* The element $g k g^{-1}$ first moves $x$ to $g^{-1} \cdot x$, then lets $k$ act there, then moves back. Since $k$ fixes every point, it fixes $g^{-1} \cdot x$ in particular, and the round trip ends at $x$.
+
+  The equality $K = \bigcap_x G_x$ is the chain of equivalences of Proof A, which uses only definitions. Here normality is proved without homomorphisms.
+
+  *$K$ is a subgroup.* By (A1), $e \in K$. If $g, h \in K$ then for every $x$, $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$ by (A2), so $gh \in K$. If $g \in K$ then for every $x$, $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, where the first step replaces $x$ by $g \cdot x$, which equals $x$; so $g^{-1} \in K$.
+
+  *$K$ contains its conjugates.* Let $k \in K$, $g \in G$ and $x \in X$. Put $y = g^{-1} \cdot x$. By (A2) twice, then because $k$ fixes the point $y$, then by (A2) and (A1):
+
+  $$(g k g^{-1}) \cdot x = g \cdot (k \cdot (g^{-1} \cdot x)) = g \cdot (k \cdot y) = g \cdot y = g \cdot (g^{-1} \cdot x) = (g g^{-1}) \cdot x = x .$$
+
+  So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ for every $g \in G$, which makes $K$ normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 197
+  last: 216
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.actions.kernel-is-intersection-of-stabilisers
+references:
+- grp.actions.action
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

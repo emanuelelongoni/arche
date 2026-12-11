@@ -1,0 +1,48 @@
+id: x.tech.split-with-a-section.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* For odd $p$ the last part says that element orders cannot decide: every element of $H$ has order $1$ or $p$. A section would have to send two commuting elements of $H/Z$ to commuting elements of $H$, and the commutator of two lifts does not change when the lifts are changed by central elements. So measure that failure once, for all choices.
+
+  *The product.* Multiplying out, $h(x, y, z)\, h(x', y', z') = h(x + x', y + y', z + z' + x y')$. So $\varphi(h(x, y, z)) = (x, y)$ is a homomorphism onto $\mathbb{F}_p^2 \cong C_p \times C_p$, with kernel $Z$; hence $Z$ is normal and $H/Z \cong C_p \times C_p$. Each $h(0, 0, z)$ commutes with every $h(x, y, w)$, since both products equal $h(x, y, z + w)$; so $Z$ is central.
+
+  *No complement.* A complement would be the image of a homomorphic section $s$, and $s(1, 0)$ and $s(0, 1)$ would commute, as $(1, 0)$ and $(0, 1)$ do. For any section $s$, write $[g, g'] = g g' g^{-1} g'^{-1}$ for the commutator of $g, g' \in H$. For elements $u, v$ of $H/Z$, the commutator $[s(u), s(v)]$ measures the failure of the relation $uv = vu$ in the lifts, and with the factor set $f(u, v) = s(u) s(v) s(uv)^{-1}$ it is $[s(u), s(v)] = f(u, v) f(v, u)^{-1}$, because $s(uv) = s(vu)$. Compute it once, for the lifts $X = h(1, 0, 0)$ and $Y = h(0, 1, 0)$. By the product formula $XY = h(1, 1, 1)$ and $YX = h(1, 1, 0)$, and the inverse of $h(1, 1, 0)$ is $h(-1, -1, 1)$, since the product of the two is $h(0, 0, 0 + 1 + 1 \cdot (-1)) = I$. So
+
+  $$[X, Y] = (XY)(YX)^{-1} = h(1, 1, 1)\, h(-1, -1, 1) = h(0, 0, 1) \ne I .$$
+
+  Every other lift of $(1, 0)$ is $Xc$ and every other lift of $(0, 1)$ is $Yc'$ with $c, c' \in Z$, and $Z$ is central, so $[Xc, Yc'] = Xc\, Yc'\, c^{-1} X^{-1}\, c'^{-1} Y^{-1} = [X, Y]$ ([[grp.extensions.commutators-depend-on-cosets]]). So the failure is the same element $h(0, 0, 1) \ne I$ for every section, no section is a homomorphism, and $Z$ has no complement.
+
+  *Orders, for odd $p$.* By induction on $n$, $h(x, y, z)^n = h\big(nx, ny, nz + \tfrac{n(n-1)}{2} x y\big)$: multiplying by $h(x, y, z)$ adds $x$, $y$ and $z + (n x) y$, and $\tfrac{n(n-1)}{2} + n = \tfrac{(n+1)n}{2}$. For $n = p$ odd, $\tfrac{p(p-1)}{2}$ is a multiple of $p$, so $h(x, y, z)^p = I$. So every element of $H$ has order $1$ or $p$, and every non-identity element of $H/Z$, of order $p$, has all its lifts of order $p$.
+
+  (For $p = 2$, $H$ is the dihedral group of order $8$, $Z$ its centre, and this is the witness of [[tech.split-with-a-section.false-generators-lift-to-their-orders]].)
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 452
+  last: 477
+solves: x.tech.split-with-a-section.12
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: the commutator of the lifts is the failure
+    of the relation $uv = vu$ in $H/Z$, and it is the same for every section. [[tech.rule-out-a-complement-by-element-orders]]
+    does not work here when $p$ is odd.'
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: the commutator of the lifts is the failure
+    of the relation $uv = vu$ in $H/Z$, and it is the same for every section. [[tech.rule-out-a-complement-by-element-orders]]
+    does not work here when $p$ is odd.'
+references:
+- grp.extensions.commutators-depend-on-cosets
+- grp.extensions.false-free-abelian-quotient-splits
+- grp.zoo.heisenberg-p
+- tech.choose-a-section-and-measure-its-failure
+- tech.rule-out-a-complement-by-element-orders
+- tech.split-with-a-section.false-generators-lift-to-their-orders
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]]: the commutator of the lifts is the failure of
+    the relation $uv = vu$ in $H/Z$, and it is the same for every section. [[tech.rule-out-a-complement-by-element-orders]]
+    does not work here when $p$ is odd.'
+  related_uses:
+  - '[[grp.zoo.heisenberg-p]]; [[grp.extensions.false-free-abelian-quotient-splits]], the same computation
+    over $\mathbb{Z}$; [[grp.extensions.commutators-depend-on-cosets]], the reason the commutator of lifts
+    does not depend on the choice.'

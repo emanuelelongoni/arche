@@ -1,0 +1,30 @@
+id: grp.zoo.q8-multiplication
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the multiplication of $Q_8$).**
+
+  1. $A^2 = B^2 = C^2 = -I$, and $ABC = -I$.
+  2. $AB = C$, $BC = A$, $CA = B$, while $BA = -C$, $CB = -A$, $AC = -B$.
+  3. $-I$ commutes with every $2 \times 2$ matrix, and for all matrices $X, Y$: $(-X)Y = X(-Y) = -(XY)$ and $(-X)(-Y) = XY$.
+  4. $Q_8$ is closed under multiplication and under inverses, so it is a subgroup of $GL_2(\mathbb{C})$ of order $8$. Its identity is $I$; $I$ and $-I$ are their own inverses, and the inverse of each of $\pm A, \pm B, \pm C$ is its negative.
+  5. Its full multiplication table, row times column, is:
+
+  | $\cdot$ | $I$ | $-I$ | $A$ | $-A$ | $B$ | $-B$ | $C$ | $-C$ |
+  |---|---|---|---|---|---|---|---|---|
+  | $I$ | $I$ | $-I$ | $A$ | $-A$ | $B$ | $-B$ | $C$ | $-C$ |
+  | $-I$ | $-I$ | $I$ | $-A$ | $A$ | $-B$ | $B$ | $-C$ | $C$ |
+  | $A$ | $A$ | $-A$ | $-I$ | $I$ | $C$ | $-C$ | $-B$ | $B$ |
+  | $-A$ | $-A$ | $A$ | $I$ | $-I$ | $-C$ | $C$ | $B$ | $-B$ |
+  | $B$ | $B$ | $-B$ | $-C$ | $C$ | $-I$ | $I$ | $A$ | $-A$ |
+  | $-B$ | $-B$ | $B$ | $C$ | $-C$ | $I$ | $-I$ | $-A$ | $A$ |
+  | $C$ | $C$ | $-C$ | $B$ | $-B$ | $-A$ | $A$ | $-I$ | $I$ |
+  | $-C$ | $-C$ | $C$ | $-B$ | $B$ | $A$ | $-A$ | $I$ | $-I$ |
+
+  A rule that remembers item 2: write $A, B, C$ round a circle in that order. The product of two of them taken in the circle's order is the third; taken against it, minus the third.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 131
+  last: 152
+references: []

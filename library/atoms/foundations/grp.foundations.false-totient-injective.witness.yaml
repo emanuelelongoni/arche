@@ -1,0 +1,15 @@
+id: grp.foundations.false-totient-injective.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $\varphi(1) = \varphi(2) = 1$, the smallest. Also $\varphi(3) = \varphi(4) = \varphi(6) = 2$.
+
+  *Where the argument fails.* For every odd $n$, $\gcd(2, n) = 1$ and $\varphi(2) = 1$, so part 1 of [[grp.foundations.totient-multiplicative]] gives $\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)$: every odd number shares its value with its double. Growth "on the whole" does not exclude such coincidences.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 410
+  last: 418
+refutes: grp.foundations.false-totient-injective
+references:
+- grp.foundations.totient-multiplicative

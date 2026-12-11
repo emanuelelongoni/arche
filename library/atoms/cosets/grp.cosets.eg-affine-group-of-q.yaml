@@ -1,0 +1,21 @@
+id: grp.cosets.eg-affine-group-of-q
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (an infinite group in which conjugation shrinks a subgroup).** Let $A$ be the set of maps $\mathbb{Q} \to \mathbb{Q}$ of the form $q \mapsto \alpha q + \beta$ with $\alpha, \beta \in \mathbb{Q}$ and $\alpha \ne 0$, under composition (apply the right-hand map first). It is a group: the composite of $q \mapsto \alpha q + \beta$ after $q \mapsto \alpha' q + \beta'$ is $q \mapsto \alpha\alpha' q + (\alpha \beta' + \beta)$, again of the form, with $\alpha\alpha' \ne 0$; the identity map is $q \mapsto q$; and the inverse of $q \mapsto \alpha q + \beta$ is $q \mapsto \alpha^{-1} q - \alpha^{-1}\beta$.
+
+  Let $a$ be $q \mapsto 2q$ and $t$ be $q \mapsto q + 1$. Then $t^m$ is $q \mapsto q + m$ for every integer $m$, and $a^{-1}$ is $q \mapsto q/2$. Compute:
+
+  $$a t a^{-1} : q \mapsto 2\bigl(\tfrac{q}{2} + 1\bigr) = q + 2, \qquad a^{-1} t a : q \mapsto \tfrac{2q + 1}{2} = q + \tfrac12 .$$
+
+  So $a t a^{-1} = t^2$, while $a^{-1} t a$ is not a power of $t$, since every power of $t$ moves each point by an integer. With $H = \langle t \rangle = \lbrace t^m : m \in \mathbb{Z} \rbrace$:
+
+  $$a H a^{-1} = \lbrace t^{2m} : m \in \mathbb{Z} \rbrace \subsetneq H ,$$
+
+  because $a t^m a^{-1} = (a t a^{-1})^m = t^{2m}$ and $t$ itself is not of the form $t^{2m}$. The conjugate $a H a^{-1}$ is a proper subgroup of $H$, isomorphic to $H$ and of the same (countably infinite) order. The script checks these maps by exact arithmetic.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 407
+  last: 419
+references: []

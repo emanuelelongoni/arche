@@ -1,0 +1,17 @@
+id: grp.order.equivalence-from-subset
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (relations defined by a subset of a group).** Let $G$ be a group and $H$ any subset of $G$. For $x, y \in G$ write $x \sim_H y$ when $x^{-1} y \in H$. Then
+
+  1. $\sim_H$ is reflexive if and only if $e \in H$;
+  2. $\sim_H$ is symmetric if and only if $h^{-1} \in H$ for every $h \in H$;
+  3. $\sim_H$ is transitive if and only if $hk \in H$ for all $h, k \in H$.
+
+  Hence $\sim_H$ is an equivalence relation if and only if $H$ is a subgroup of $G$, and then the class of $x$ is the left coset $xH$. So the left cosets of a subgroup partition $G$, and the subset $H$ can be read back from the relation as the class of $e$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 171
+  last: 179
+references: []

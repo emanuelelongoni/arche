@@ -1,0 +1,40 @@
+id: grp.nilpotent.normaliser-condition.proof-first-upper-term-outside-h
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the normaliser condition: the first term of the upper series outside $H$.**
+
+  *Idea.* Climb the upper central series until it leaves $H$. The first term outside $H$ is central modulo the term before, which lies in $H$, so conjugating $H$ by it only multiplies elements of $H$ by elements of $H$.
+
+  Let $c$ be the class of $G$. Since $Z_0 = 1 \le H$ and $Z_c = G \not\le H$ (because $H \ne G$), there is a largest $i$ with $0 \le i < c$ and $Z_i \le H$; then $Z_{i+1} \not\le H$.
+
+  Let $z \in Z_{i+1}$ and $h \in H$. By the element criterion of [[grp.nilpotent.upper-central-series]], $[h, z] = [z, h]^{-1}$ lies in $Z_i$, hence in $H$. So
+
+  $$h^z = z^{-1} h z = h [h, z] \in H .$$
+
+  Thus $z^{-1} H z \subseteq H$ for every $z \in Z_{i+1}$. Since $Z_{i+1}$ is a subgroup, the same holds for $z^{-1}$, and so $z^{-1} H z = H$ (see the remark before the pair). Hence $Z_{i+1} \le N_G(H)$. As $H \le N_G(H)$ and $Z_{i+1} \not\le H$, the normaliser contains an element outside $H$, and $H < N_G(H)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 204
+  last: 219
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
+    [[grp.cosets.normaliser]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
+    [[grp.cosets.normaliser]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
+    [[grp.cosets.normaliser]].'
+legacy_target: grp.nilpotent.normaliser-condition
+references:
+- grp.cosets.normaliser
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.upper-central-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$), [[grp.cosets.normaliser]].'
+  packaging:
+  - 'Direct, by an extremal choice: the largest $i$ with $Z_i \le H$.'

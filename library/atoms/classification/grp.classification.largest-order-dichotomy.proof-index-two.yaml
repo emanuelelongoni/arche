@@ -1,0 +1,61 @@
+id: grp.classification.largest-order-dichotomy.proof-index-two
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the dichotomy.**
+
+  *Idea.* Part 1 is a count. Part 2 is the rule for groups in which every element squares to $e$, followed by a doubling argument. Part 3 uses that a subgroup of index $2$ is normal and that $b^2$ lies in the cyclic group $\langle a \rangle$, so it commutes with $a$; conjugating by $b$ twice is then conjugating by $b^2$, which does nothing.
+
+  *Part 1.* $\langle a \rangle$ has $m = |G|$ elements and lies in $G$, so it is $G$. A cyclic group of order $n$ is isomorphic to $C_n$ ([[grp.foundations.cyclic-classification]]).
+
+  *Part 2.* Since $|G| > 1$, some element is not $e$, and $m = 2$ means that every element other than $e$ has order at most $2$, hence exactly $2$. So $g^2 = e$ for every $g$, and $G$ is abelian ([[grp.foundations.exponent-two-abelian]]).
+
+  To see that $|G|$ is a power of $2$, let $H$ be a subgroup of $G$ and $g$ an element of $G$ not in $H$. Then $H \cup gH$ is a subgroup with $2|H|$ elements. Indeed, $gH$ is a left coset different from $H$ (it contains $g \notin H$), so it is disjoint from $H$ and has $|H|$ elements ([[grp.cosets.coset]]). The union $H \cup gH$ contains $e$, since $H$ does. It is closed under products: for $h, h' \in H$, using that $G$ is abelian and $g^2 = e$, we have $h \cdot h' \in H$ because $H$ is a subgroup, $h \cdot g h' = g (h h') \in gH$, $gh \cdot h' = g(hh') \in gH$ and $gh \cdot gh' = g^2 h h' = h h' \in H$. It is closed under inverses because every element is its own inverse. Now start from $H_0 = \lbrace e \rbrace$; while $H_k \ne G$, choose $g \notin H_k$ and put $H_{k+1} = H_k \cup g H_k$. Each step doubles the order, and $G$ is finite, so the process stops with $H_k = G$ for some $k$, and then $|G| = 2^k$.
+
+  *Part 3.* Let $A = \langle a \rangle$. It has order $m$, so by Lagrange's theorem its index is $|G|/m = 2$, and so it is normal ([[grp.cosets.index-two-normal]]). Let $b \notin A$. There are two left cosets, $A$ and $bA$. If $b^2$ were in $bA$, then $b = b^{-1} b^2$ would lie in $A$, which it does not; so $b^2 \in A$.
+
+  Since $A$ is normal, $b a b^{-1} \in A$, so $b a b^{-1} = a^t$ for some whole number $t$.
+
+  Now $b^2$ lies in the cyclic group $A$, so it commutes with $a$, and $b^2 a b^{-2} = a$. On the other hand, since conjugation by $b$ is a homomorphism,
+
+  $$b^2 a b^{-2} = b (b a b^{-1}) b^{-1} = b a^t b^{-1} = (b a b^{-1})^t = (a^t)^t = a^{t^2} .$$
+
+  So $a^{t^2} = a$, that is $a^{t^2 - 1} = e$, and since $a$ has order $m$ this means $m$ divides $t^2 - 1$ ([[grp.foundations.order-of-element]]). $\blacksquare$
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 167
+  last: 190
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.exponent-two-abelian
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.classification.largest-order-dichotomy
+references:
+- grp.cosets.coset
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.foundations.exponent-two-abelian
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
+    [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct, in three parts; the count in part 2 is an induction on the number of doubling steps.

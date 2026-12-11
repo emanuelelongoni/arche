@@ -1,0 +1,32 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step 4 is wrong.
+
+  Minimality says that no proper subset of $S$ generates $A$. To conclude that the images are independent, one would need: if a proper subset has image spanning $A/pA$, then that subset generates $A$. That is part 1 of the basis theorem, and it holds when $A$ is a $p$-group, because then $pA = \Phi(A)$ (Exercise 9(c)). For other $A$ it fails. In $A = \mathbb{Z}/6$ with $p = 2$: $pA = 2A = \lbrace 0, 2, 4 \rbrace$, and $A/2A$ has order $2$. The minimal generating set $S = \lbrace 2, 3 \rbrace$ has images $0$ and the non-zero element, which are not independent; the subset $\lbrace 3 \rbrace$ has image spanning $A/2A$, but $\langle 3 \rangle = \lbrace 0, 3 \rbrace$ is not $A$. Indeed the conclusion is false: $\lbrace 1 \rbrace$ is a minimal generating set of size $1$ ([[grp.pgroups.false-minimal-generating-sets-same-size]]).
+
+  Steps 2, 3 and 5 are correct. Step 2 holds for any abelian $A$: $A/pA$ is abelian and $p(x + pA) = px + pA = pA$.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 693
+  last: 716
+solves: x.grp.pgroups.frattini-and-burnside-basis.10
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.rank-well-defined
+- grp.pgroups.false-minimal-generating-sets-same-size
+- tech.do-linear-algebra-over-fp
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The argument becomes correct for finite abelian $p$-groups, where it is the basis theorem; for free
+    abelian groups the same reduction modulo $p$ proves that the rank is well defined ([[grp.abelian.rank-well-defined]]),
+    because there only the dimension, not minimality, is used.

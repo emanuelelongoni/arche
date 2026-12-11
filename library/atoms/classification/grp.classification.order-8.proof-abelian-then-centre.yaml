@@ -1,0 +1,47 @@
+id: grp.classification.order-8.proof-abelian-then-centre
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of the theorem: abelian groups by their structure, the others through the centre.**
+
+  *Idea.* Split by whether the group is abelian, not by element orders. The abelian groups of order 8 are read off the structure theorem for finite abelian groups; the non-abelian ones are the theorem on non-abelian groups, proved through the centre.
+
+  *Abelian groups.* A finite abelian group is a direct product of cyclic groups of prime-power order, and the list of their orders is unique up to the order of the factors ([[grp.abelian.finite-structure]]). For a group of order $8 = 2^3$ the factors have orders $2^{n_1}, 2^{n_2}, \dots$ with $n_1 \ge n_2 \ge \dots \ge 1$ and $n_1 + n_2 + \dots = 3$. The partitions of $3$ are $3$, $2 + 1$ and $1 + 1 + 1$, giving $C_8$, $C_4 \times C_2$ and $C_2^3$, and by the uniqueness no two of these are isomorphic.
+
+  *Non-abelian groups.* By Proof B of [[grp.classification.nonabelian-order-8]], a non-abelian group of order 8 is isomorphic to $D_4$ or to $Q_8$. These two are not isomorphic: $D_4$ has two elements of order $4$ ($r$ and $r^3$), while $Q_8$ has six ($\pm i, \pm j, \pm k$).
+
+  *Existence and the rest of distinctness.* The five groups exist as in Proof A. An abelian group is not isomorphic to a non-abelian one ([[grp.classification.standard-invariants]], part 2). $\blacksquare$
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 265
+  last: 286
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]].'
+- atom: grp.classification.nonabelian-order-8
+  citation: '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]].'
+- atom: grp.classification.standard-invariants
+  citation: '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]].'
+- atom: grp.zoo.q8
+  citation: '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]].'
+legacy_target: grp.classification.order-8
+references:
+- grp.abelian.finite-structure
+- grp.classification.nonabelian-order-8
+- grp.classification.standard-invariants
+- grp.zoo.d4
+- grp.zoo.q8
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]].'
+  packaging:
+  - Direct, by cases on whether the group is abelian.

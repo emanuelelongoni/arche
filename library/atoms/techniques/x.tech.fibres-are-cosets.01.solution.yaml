@@ -1,0 +1,30 @@
+id: x.tech.fibres-are-cosets.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The map $x \mapsto 9x$ is a homomorphism from $\mathbb{Z}/24$ to itself, and each question asks for one of its fibres. So find the kernel and one solution, or show that the value is not in the image.
+
+  **Answer.** $9x = 6$ for $x = 6, 14, 22$; $9x = 5$ for no $x$.
+
+  The map $m(x) = 9x$ is a homomorphism, since $9(x + y) = 9x + 9y$. Its kernel: $24$ divides $9x$ exactly when $8$ divides $3x$, that is, when $8$ divides $x$; so $\ker m = \lbrace 0, 8, 16 \rbrace$. One solution of $9x = 6$ is $x = 6$, since $54 = 2 \times 24 + 6$. By the move the solutions are $6 + \ker m = \lbrace 6, 14, 22 \rbrace$.
+
+  For $9x = 5$: the residue of $9x$ modulo $24$ is $9x - 24t$ for an integer $t$, a multiple of $3$, and $5$ is not. So $5$ is not in the image, and the fibre over it is empty. The image consists of the $24/3 = 8$ multiples of $3$, each hit exactly three times.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 236
+  last: 255
+solves: x.tech.fibres-are-cosets.01
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.homs.fibres-of-homomorphism
+- grp.homs.homs-between-cyclic
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.homs.homs-between-cyclic]]; [[grp.homs.fibres-of-homomorphism]]; Problem 3 above, in a multiplicative
+    group.'

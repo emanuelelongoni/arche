@@ -1,0 +1,14 @@
+id: grp.free.false-remove-all-redundant-relators-at-once.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\langle a \mid a^2,\ a^{-2} \rangle$ is $C_2$. Each relator is a consequence of the other (it is its formal inverse). Removing both gives $\langle a \mid\ \rangle \cong \mathbb{Z}$.
+
+  *Where the argument fails.* (T2) requires the relator to be a consequence of the relators that remain *at the time it is removed*. After $a^{-2}$ has been removed, $a^2$ is the only relator, and it is not a consequence of the empty set: in $\langle a \mid\ \rangle \cong \mathbb{Z}$ it has the value $2 \ne 0$. The second removal is not a move. Exercise 9 hides the same mistake in a longer argument.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 546
+  last: 554
+refutes: grp.free.false-remove-all-redundant-relators-at-once
+references: []

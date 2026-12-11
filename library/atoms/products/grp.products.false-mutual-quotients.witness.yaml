@@ -1,0 +1,15 @@
+id: grp.products.false-mutual-quotients.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_4 = \langle c \rangle$ with $H = K = \langle c^2 \rangle$: both quotients are $C_2$, but $C_4 \not\cong C_2 \times C_2$. With $H \ne K$: $C_8 = \langle c \rangle$, $H = \langle c^2 \rangle \cong C_4$ and $K = \langle c^4 \rangle \cong C_2$. Then $G/H \cong C_2 \cong K$ and $G/K \cong C_4 \cong H$, but $C_8$ has an element of order $8$ and $C_4 \times C_2$ does not ([[grp.products.order-in-product]]).
+
+  *Where the argument fails.* Isomorphisms between quotients and subgroups say nothing about how $H$ and $K$ sit relative to each other: in both witnesses $K \subseteq H$, so $H \cap K \ne \lbrace e \rbrace$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 463
+  last: 471
+refutes: grp.products.false-mutual-quotients
+references:
+- grp.products.order-in-product

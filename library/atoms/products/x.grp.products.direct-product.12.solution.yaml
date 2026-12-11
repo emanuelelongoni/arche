@@ -1,0 +1,40 @@
+id: x.grp.products.direct-product.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *If.* First, each $\varepsilon_i$ fixes every element of its own image. Applying $\varepsilon_1$ to condition 2 gives $\varepsilon_1(x) = \varepsilon_1(\varepsilon_1(x))\, \varepsilon_1(\varepsilon_2(x)) = \varepsilon_1(\varepsilon_1(x))$ by condition 1, and likewise $\varepsilon_2(\varepsilon_2(x)) = \varepsilon_2(x)$.
+
+  Let $\theta : P \to \varepsilon_1(P) \times \varepsilon_2(P)$, $\theta(x) = (\varepsilon_1(x), \varepsilon_2(x))$. It is a homomorphism by [[grp.products.product-universal-property]]. If $\theta(x) = (e, e)$ then $x = \varepsilon_1(x)\varepsilon_2(x) = e$ by condition 2, so $\theta$ is injective. For surjectivity, take $(\varepsilon_1(a), \varepsilon_2(b))$ in the target and put $x = \varepsilon_1(a)\, \varepsilon_2(b)$. Then
+
+  $$\varepsilon_1(x) = \varepsilon_1(\varepsilon_1(a))\, \varepsilon_1(\varepsilon_2(b)) = \varepsilon_1(a)\, e, \qquad \varepsilon_2(x) = \varepsilon_2(\varepsilon_1(a))\, \varepsilon_2(\varepsilon_2(b)) = e\, \varepsilon_2(b),$$
+
+  so $\theta(x) = (\varepsilon_1(a), \varepsilon_2(b))$. So $P \cong \varepsilon_1(P) \times \varepsilon_2(P) \cong G \times H$, the last step by condition 3 and part 4 of [[grp.products.product-commutative-associative]].
+
+  *Only if.* On $G \times H$ itself put $\varepsilon_1(g, h) = (g, e)$ and $\varepsilon_2(g, h) = (e, h)$, homomorphisms by part (a) of the universal property. Then $\varepsilon_1 \varepsilon_2$ and $\varepsilon_2 \varepsilon_1$ send everything to $(e, e)$, $(g, h) = (g, e)(e, h)$, and the images $G \times 1$ and $1 \times H$ are isomorphic to $G$ and $H$ ([[grp.products.factors-in-product]]). If $\lambda : P \to G \times H$ is an isomorphism, put $\varepsilon_i' = \lambda^{-1} \circ \varepsilon_i \circ \lambda$, a homomorphism $P \to P$ as a composite of homomorphisms. Condition 1: $\varepsilon_1'(\varepsilon_2'(x)) = \lambda^{-1}(\varepsilon_1(\varepsilon_2(\lambda(x)))) = \lambda^{-1}(e) = e$, and the same in the other order. Condition 2: $\varepsilon_1'(x)\, \varepsilon_2'(x) = \lambda^{-1}\big(\varepsilon_1(\lambda(x))\big)\, \lambda^{-1}\big(\varepsilon_2(\lambda(x))\big) = \lambda^{-1}\big(\varepsilon_1(\lambda(x))\, \varepsilon_2(\lambda(x))\big) = \lambda^{-1}(\lambda(x)) = x$, because $\lambda^{-1}$ is a homomorphism. Condition 3: $\varepsilon_1'(P) = \lambda^{-1}(\varepsilon_1(G \times H)) = \lambda^{-1}(G \times 1)$, since $\lambda(P) = G \times H$; the isomorphism $\lambda^{-1}$ restricts to an isomorphism from $G \times 1$ onto it, so $\varepsilon_1'(P) \cong G \times 1 \cong G$, and likewise $\varepsilon_2'(P) \cong H$. $\blacksquare$
+
+  A consequence: under conditions 1 and 2 the images of $\varepsilon_1$ and $\varepsilon_2$ commute elementwise, since $\theta$ carries $\varepsilon_1(a)$ and $\varepsilon_2(b)$ to $(\varepsilon_1(a), e)$ and $(e, \varepsilon_2(b))$, which commute, and $\theta$ is injective.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 828
+  last: 855
+solves: x.grp.products.direct-product.12
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.products.factors-in-product
+- grp.products.internal-direct-product
+- grp.products.product-commutative-associative
+- grp.products.product-universal-property
+- grp.products.retraction-gives-direct-factor
+- tech.map-into-a-product-by-components
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]], [[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - A criterion with one map in place of two, for a subgroup $N$ to be a direct factor, is [[grp.products.retraction-gives-direct-factor]];
+    recognising a product from two subgroups instead of two maps is [[grp.products.internal-direct-product]].

@@ -1,0 +1,15 @@
+id: grp.linear.false-unipotent-matrices-have-finite-order.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Over $\mathbb{Q}$, $E_{12}(1)$ has characteristic polynomial $(t - 1)^2$, and $E_{12}(1)^k = E_{12}(k) \ne I$ for every $k \ge 1$.
+
+  *Where the argument fails.* The eigenvalues of $g^k$ are the $k$-th powers of those of $g$, so they are all $1$; but a matrix is not determined by its eigenvalues. Writing $g = I + N$, the part $N$ never dies out in characteristic $0$: part 3 of [[grp.linear.orders-of-unipotent-matrices]].
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 592
+  last: 600
+refutes: grp.linear.false-unipotent-matrices-have-finite-order
+references:
+- grp.linear.orders-of-unipotent-matrices

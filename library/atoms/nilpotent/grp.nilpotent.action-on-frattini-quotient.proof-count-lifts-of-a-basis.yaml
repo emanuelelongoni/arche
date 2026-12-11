@@ -1,0 +1,61 @@
+id: grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the theorem on the Frattini quotient: let the kernel act on lifts of a basis.**
+
+  *Idea.* Fix elements $x_1, \dots, x_d$ whose images form a basis of $P/\Phi$. The kernel $K$ permutes the $|\Phi|^d$ tuples $(y_1, \dots, y_d)$ with $y_k \in x_k \Phi$, each of which generates $P$; an automorphism fixing a generating tuple is the identity, so every orbit has exactly $|K|$ tuples.
+
+  The group $P/\Phi$ is elementary abelian of order $p^d$, a vector space of dimension $d$ over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). Choose a basis and elements $x_1, \dots, x_d$ of $P$ mapping to it. Let
+
+  $$T = \lbrace (y_1, \dots, y_d) : y_k \in x_k \Phi \text{ for each } k \rbrace, \qquad \lvert T \rvert = \lvert \Phi \rvert^d = p^{(n-d)d} .$$
+
+  *Each tuple in $T$ generates $P$.* The images $y_k \Phi = x_k \Phi$ form a basis of $P/\Phi$, so they span it, and by [[grp.pgroups.burnside-basis]] the $y_k$ generate $P$.
+
+  *$K$ acts on $T$.* For $a \in K$ and $(y_k) \in T$, $a(y_k) \Phi = y_k \Phi = x_k \Phi$, since $a$ induces the identity on $P/\Phi$. So $a \cdot (y_1, \dots, y_d) = (a(y_1), \dots, a(y_d))$ lies in $T$, and this is an action of $K$, since the identity acts as the identity and $(ab) \cdot t = a \cdot (b \cdot t)$.
+
+  *Every stabiliser is trivial.* If $a \in K$ fixes $(y_1, \dots, y_d)$, then the set of elements fixed by $a$ is a subgroup of $P$ containing $y_1, \dots, y_d$, which generate $P$; so $a$ fixes every element and is the identity.
+
+  By [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $K$ on $T$ has $|K| / 1 = |K|$ elements. The orbits partition $T$, so $|K|$ divides $|T| = p^{d(n-d)}$. This is part 1.
+
+  For part 3: $a \mapsto \bar a$ is a homomorphism from $\mathrm{Aut}(P)$ to $\mathrm{Aut}(P/\Phi) \cong GL_d(\mathbb{F}_p)$ with kernel $K$, so $|\mathrm{Aut}(P)| = |K| \cdot |I|$, where $I$ is its image. By [[grp.cosets.lagrange]], $|I|$ divides $|GL_d(\mathbb{F}_p)|$ ([[grp.linear.order-of-gl]] gives this order), and $|K|$ divides $p^{d(n-d)}$, so $|\mathrm{Aut}(P)|$ divides $p^{d(n-d)} |GL_d(\mathbb{F}_p)|$.
+
+  For part 2: an automorphism of order prime to $p$ inducing the identity on $P/\Phi$ lies in $K$, so its order divides $|K|$, a power of $p$; so its order is $1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 370
+  last: 393
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+legacy_target: grp.nilpotent.action-on-frattini-quotient
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.linear.order-of-gl
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian
+- grp.pgroups.frattini-of-p-group
+annotations:
+  uses_note:
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
+    [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+  packaging:
+  - 'Direct: a free action, counted.'

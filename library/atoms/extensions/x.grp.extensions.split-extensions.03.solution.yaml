@@ -1,0 +1,41 @@
+id: x.grp.extensions.split-extensions.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** In $D_4$: $\lbrace e \rbrace$ has $1$; the centre $\langle r^2 \rangle$ has $0$; $\langle r \rangle$ has $4$; $\lbrace e, r^2, s, r^2 s \rbrace$ has $2$; $\lbrace e, r^2, rs, r^3 s \rbrace$ has $2$; $D_4$ has $1$. In $Q_8$: $\lbrace 1 \rbrace$ and $Q_8$ have $1$ each; $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$ have $0$.
+
+  The normal subgroups of $D_4$ and of $Q_8$ are those listed ([[grp.zoo.d4]], [[grp.zoo.q8]]). A complement $K$ of $N$ meets $N$ only in $e$ and has $NK = G$, so $|K| = |G|/|N|$ by the product formula. The only complement of $\lbrace e \rbrace$ is $G$, and the only complement of $G$ is $\lbrace e \rbrace$.
+
+  *$D_4$, the centre.* A complement has order $4$. The subgroups of order $4$ are $\langle r \rangle$ and the two Klein four-subgroups listed, and all three contain $r^2$. None.
+
+  *$D_4$, $\langle r \rangle$.* A complement is $\lbrace e, t \rbrace$ with $t$ of order $2$ outside $\langle r \rangle$. All four reflections $s, rs, r^2 s, r^3 s$ have order $2$, since $(r^i s)^2 = r^i (s r^i s^{-1}) = r^i r^{-i} = e$. Four complements.
+
+  *$D_4$, the Klein four-subgroups.* A complement is $\lbrace e, t \rbrace$ with $t$ of order $2$ outside the subgroup. The elements of order $2$ are $r^2$ and the four reflections. For $\lbrace e, r^2, s, r^2 s \rbrace$ this leaves $rs$ and $r^3 s$; for $\lbrace e, r^2, rs, r^3 s \rbrace$ it leaves $s$ and $r^2 s$. Two each.
+
+  *$Q_8$.* Every element other than $\pm 1$ has order $4$ and squares to $-1$, so every subgroup other than $\lbrace 1 \rbrace$ contains $-1$. A proper normal subgroup $N \ne \lbrace 1 \rbrace$ would need a complement $K \ne \lbrace 1 \rbrace$, and then $-1 \in N \cap K$. None.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 356
+  last: 379
+solves: x.grp.extensions.split-extensions.03
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.extensions.false-complement-passes-down
+- grp.extensions.false-complements-are-conjugate
+- grp.products.false-centre-has-complement
+- grp.zoo.d4
+- grp.zoo.q8
+- grp.zoo.sl2-f3
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - The same argument shows the centre of [[grp.zoo.sl2-f3]] has no complement ([[grp.products.false-centre-has-complement]]);
+    [[grp.extensions.false-complement-passes-down]] uses it for the centre of $D_4$. The four complements
+    of $\langle r \rangle$ fall into two conjugacy classes, $\lbrace \langle s \rangle, \langle r^2 s
+    \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle \rbrace$, an instance of [[grp.extensions.false-complements-are-conjugate]]
+    in a non-abelian group.

@@ -1,0 +1,29 @@
+id: x.grp.extensions.central-extensions.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** None exists.
+
+  Since $V_4$ is abelian, $[h, g]$ lies in $\iota(A)$ and is central (item 1 of [[grp.extensions.commutator-pairing]]). So $(gh)^2 = [h, g]\, g^2 h^2$, by the exchange rule and centrality, and with $g^2 = h^2 = (gh)^2 = e$ this gives $[h, g] = e$: $g$ and $h$ commute. The four elements $e$, $\pi(g)$, $\pi(h)$, $\pi(gh)$ are all of $V_4$, so every element of $G$ is $\iota(a)$ times one of $e, g, h, gh$, as two lifts of one element differ by a kernel element. These products commute pairwise, because $\iota(a)$ is central and $g, h$ commute. So $G$ is abelian, against the requirement.
+
+  Without centrality such elements exist. In $G = S_3 \times C_2$, written with $C_2 = \lbrace 0, 1 \rbrace$, the subgroup $A_3 \times \lbrace 0 \rbrace$ is normal, abelian and not central, with quotient $V_4$; the elements $g = ((1\,2), 0)$ and $h = (e, 1)$ map to generators of $V_4$, satisfy $g^2 = h^2 = (gh)^2 = e$, and $G$ is not abelian.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 601
+  last: 618
+solves: x.grp.extensions.central-extensions.08
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.commutator-pairing
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - 'The identity $(gh)^2 = [h, g]\, g^2 h^2$ is Exercise 1, and its consequence $q_E(x + y) = q_E(x)
+    + q_E(y) + c_E(x, y)$ is item 1 of [[grp.extensions.central-extensions-of-c2-by-v4]]: if the squares
+    vanish on generators and on their sum, the pairing vanishes.'

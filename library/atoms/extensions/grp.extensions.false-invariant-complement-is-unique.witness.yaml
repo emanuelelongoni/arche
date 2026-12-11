@@ -1,0 +1,16 @@
+id: grp.extensions.false-invariant-complement-is-unique.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $C_2 = \lbrace e, t \rbrace$ act on $\mathbb{Q}^2$ by $\rho(t) = -I$. Every subspace is invariant. The line $\mathbb{Q}e_1$ has the invariant complements $\mathbb{Q}e_2$ and $\mathbb{Q}(1, 1)$, and infinitely many others.
+
+  *Where the argument fails.* The formula of Proof A depends on the projection $\pi_0$ chosen in Step 1. In the witness every linear map commutes with $\rho(t)$, so $\pi = \pi_0$ whatever $\pi_0$ is, and different choices give different complements.
+
+  *What is true.* Let $U$ be an invariant complement of $W$ in a finite-dimensional representation $V$. For each homomorphism of representations $\varphi : U \to W$ the graph $\lbrace u + \varphi(u) : u \in U \rbrace$ is an invariant complement of $W$, and every invariant complement of $W$ is the graph of exactly one such $\varphi$. So the complement is unique exactly when the only homomorphism of representations $U \to W$ is zero. (Proof. The graph $\Gamma$ of $\varphi$ is a subspace, and it is invariant because $\rho(g)(u + \varphi(u)) = \rho(g)u + \varphi(\rho(g)u)$. If $u + \varphi(u) \in W$ then $u \in W \cap U = 0$, so $\Gamma \cap W = 0$; and $u = (u + \varphi(u)) - \varphi(u)$ shows $W + \Gamma \supseteq W + U = V$. Different $\varphi$ give different graphs, since $u + \varphi(u) = u' + \psi(u')$ forces $u - u' \in U \cap W = 0$. Conversely let $U'$ be an invariant complement of $W$ and $p'$ the projection of $V$ onto $W$ with kernel $U'$, a homomorphism of representations as in Exercise 15. Put $\varphi = -p'|_U$. Then $u + \varphi(u) = u - p'(u) \in U'$ for $u \in U$, so the graph of $\varphi$ lies in $U'$, and it has the same dimension as $U'$, namely $\dim V - \dim W$.) In the pair it is: $W = L$ carries the trivial action, so a homomorphism $\varphi : S \to L$ satisfies $\varphi(g \cdot v) = \varphi(v)$ and kills every vector $v - g \cdot v$ with $v \in S$; in Case 1 these include $(1, -1, 0) - (1\,2) \cdot (1, -1, 0) = (2, -2, 0)$ and $(1, -1, 0) - (1\,3) \cdot (1, -1, 0) = (1, 0, -1)$, which span $S$, and in Case 2 they include $(1, -1) - t \cdot (1, -1) = (2, -2)$, which spans $S$. So $\varphi = 0$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 441
+  last: 451
+refutes: grp.extensions.false-invariant-complement-is-unique
+references: []

@@ -1,0 +1,21 @@
+id: x.grp.actions.subgroups-and-subsets.05
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  **Exercise 5.** The following argument claims that a subgroup $H$ of a finite group $G$ has exactly $[G:H]$ conjugates. Exactly one step is wrong. Which, and why?
+
+  > Let $\mathcal{C}$ be the set of left cosets of $H$ and $\mathcal{K}$ the set of conjugates of $H$. Define $\varphi(aH) = aHa^{-1}$.
+  > (1) $\varphi$ is well defined: if $aH = bH$ then $a = bh$ for some $h \in H$, so $aHa^{-1} = b(hHh^{-1})b^{-1} = bHb^{-1}$.
+  > (2) $\varphi$ is surjective: every conjugate is $aHa^{-1} = \varphi(aH)$ for some $a$.
+  > (3) $\varphi$ is injective: if $aHa^{-1} = bHb^{-1}$ then $(b^{-1}a)H(b^{-1}a)^{-1} = H$, so $b^{-1}a \in H$, so $aH = bH$.
+  > (4) So $|\mathcal{K}| = |\mathcal{C}| = [G:H]$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 516
+  last: 539
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

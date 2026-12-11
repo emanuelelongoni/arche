@@ -1,0 +1,32 @@
+id: grp.cosets.normal-intersection-and-product.proof-conjugate-the-join
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the normality in parts 1 to 3: conjugate the intersection and the join as wholes.**
+
+  *Idea.* Conjugation by $g$ carries intersections to intersections and joins to joins. If it fixes each member of a family, it fixes their intersection and their join, without looking at a single element.
+
+  Let $(N_i)_{i \in I}$ be a non-empty family of normal subgroups and $g \in G$. By [[grp.cosets.conjugation-respects-meets-and-joins]],
+
+  $$g \Bigl(\bigcap_i N_i\Bigr) g^{-1} = \bigcap_i g N_i g^{-1} = \bigcap_i N_i, \qquad g \Bigl\langle \bigcup_i N_i \Bigr\rangle g^{-1} = \Bigl\langle \bigcup_i g N_i g^{-1} \Bigr\rangle = \Bigl\langle \bigcup_i N_i \Bigr\rangle ,$$
+
+  using $g N_i g^{-1} = N_i$ (condition 1 of [[grp.cosets.normal-subgroup]]) in the second step of each. So the intersection and the join satisfy condition 1. The join of two normal subgroups $N$ and $M$ is in particular normal; that this join is the set $NM$ still needs $NM = MN$, as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 276
+  last: 291
+cited_uses:
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  citation: '[[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.normal-intersection-and-product
+references:
+- grp.cosets.conjugation-respects-meets-and-joins
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

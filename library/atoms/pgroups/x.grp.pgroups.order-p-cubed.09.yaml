@@ -1,0 +1,25 @@
+id: x.grp.pgroups.order-p-cubed.09
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 9.** Let $p$ be odd and let $G$ be non-abelian of order $p^3$ with an element of order $p^2$. The lines below, in the right order, prove $G \cong C_{p^2} \rtimes C_p$. Two lines do not belong: one is true only for $p = 2$ and one is false. Put the others in order.
+
+  - **A.** Let $x$ have order $p^2$ and $N = \langle x \rangle$; $N$ has index $p$, so it is normal.
+  - **B.** The map $g \mapsto g^p$ is a homomorphism from $G$ to $Z(G)$; its kernel $K$ is a subgroup, and since $x \notin K$, $\lvert K \rvert = p^2$.
+  - **C.** $K \cap N = \langle x^p \rangle$ has $p$ elements, so some $y_0 \in K$ lies outside $N$, and $y_0$ has order $p$.
+  - **D.** $y_0 x y_0^{-1} = x^r$ for some $r$ prime to $p$, and $y_0^p = e$ gives $r^p \equiv 1 \pmod{p^2}$; by Fermat's theorem $r \equiv 1 \pmod p$.
+  - **E.** Write $r = 1 + kp$; then $k \not\equiv 0 \pmod p$, since otherwise $y_0$ would commute with $x$ and $G = N\langle y_0 \rangle$ would be abelian.
+  - **F.** Choose $m$ with $mk \equiv 1 \pmod p$ and put $y = y_0^m$; then $y x y^{-1} = x^{(1+kp)^m} = x^{1+p}$.
+  - **G.** By the recognition theorem for $C_{p^2} \rtimes C_p$, $G \cong C_{p^2} \rtimes C_p$.
+  - **H.** $y_0 x y_0^{-1}$ has order $p^2$ and lies in $N$, so it equals $x$ or $x^{-1}$.
+  - **I.** Every element of $G$ outside $N$ has order $p^2$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 713
+  last: 738
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

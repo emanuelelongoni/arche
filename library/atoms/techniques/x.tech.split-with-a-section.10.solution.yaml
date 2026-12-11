@@ -1,0 +1,37 @@
+id: x.tech.split-with-a-section.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A map *out of* a free group is wanted, so choose the images of $a$ and $b$; nothing has to be checked. The splitting question goes the other way, into $F$, and $F$ has no elements of finite order to lift to.
+
+  **Answer.** $N = \ker \varphi$ for $\varphi \colon F \to S_3$ with $\varphi(a) = (1\,2)$, $\varphi(b) = (1\,2\,3)$. $N$ has no complement.
+
+  By the universal property of $F$ ([[grp.free.free-group]]), $\varphi$ is a homomorphism. Its image contains a transposition and a $3$-cycle, so its order is divisible by $6$, and $\varphi$ is onto $S_3$. So $F/N \cong S_3$ ([[grp.homs.first-isomorphism]]). A complement of $N$ would be isomorphic to $S_3$, a subgroup of order $6$ of $F$, containing an element of order $2$. But a free group has no element of finite order other than $e$ ([[grp.free.free-groups-torsion-free]]).
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 412
+  last: 429
+solves: x.tech.split-with-a-section.10
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]] to build $\varphi$; [[tech.rule-out-a-complement-by-element-orders]]
+    to see that it does not split.'
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.extend-from-a-free-basis]] to build $\varphi$; [[tech.rule-out-a-complement-by-element-orders]]
+    to see that it does not split.'
+references:
+- grp.free.every-group-a-quotient
+- grp.free.free-group
+- grp.free.free-groups-torsion-free
+- grp.homs.first-isomorphism
+- tech.extend-from-a-free-basis
+- tech.rule-out-a-complement-by-element-orders
+- tech.split-with-a-section.false-elementwise-coprime-kernel-splits
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]] to build $\varphi$; [[tech.rule-out-a-complement-by-element-orders]]
+    to see that it does not split.'
+  related_uses:
+  - '[[tech.split-with-a-section.false-elementwise-coprime-kernel-splits]]; the comparison with [[tech.extend-from-a-free-basis]]
+    above; [[grp.free.every-group-a-quotient]].'

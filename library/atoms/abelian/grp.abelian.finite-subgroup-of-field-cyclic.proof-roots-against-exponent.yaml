@@ -1,0 +1,31 @@
+id: grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A that finite subgroups of $F^\times$ are cyclic: the exponent is the order.**
+
+  *Idea.* Every element of $G$ is a root of $X^E - 1$, where $E$ is the exponent, so $G$ has at most $E$ elements. An element of order $E$ exists by the exponent theorem, and it generates a subgroup with $E$ elements, which must be all of $G$.
+
+  Multiplication in a field is commutative, so $G$ is abelian; it is finite, so it has a finite exponent $E = \exp(G)$ by statement 3 of [[grp.abelian.maximal-order-and-exponent]]. Every $x \in G$ satisfies $x^E = 1$, so every element of $G$ is a root in $F$ of the polynomial $X^E - 1$, which is non-zero of degree $E$. A non-zero polynomial of degree $E$ over a field has at most $E$ roots in the field (a fact from algebra, taken as known). Hence $|G| \le E$. By [[grp.abelian.exponent]] there is $a \in G$ of order $E$, and $\langle a \rangle$ is a subgroup of $G$ with $E$ elements. Since $E \le |G| \le E$, we get $\langle a \rangle = G$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 202
+  last: 211
+cited_uses:
+- atom: grp.abelian.exponent
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.exponent]], and the bound on the
+    number of roots of a polynomial over a field.'
+- atom: grp.abelian.maximal-order-and-exponent
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.exponent]], and the bound on the
+    number of roots of a polynomial over a field.'
+legacy_target: grp.abelian.finite-subgroup-of-field-cyclic
+references:
+- grp.abelian.exponent
+- grp.abelian.maximal-order-and-exponent
+annotations:
+  uses_note:
+  - '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.exponent]], and the bound on the number
+    of roots of a polynomial over a field.'
+  packaging:
+  - 'Direct: a squeeze $E \le |G| \le E$.'

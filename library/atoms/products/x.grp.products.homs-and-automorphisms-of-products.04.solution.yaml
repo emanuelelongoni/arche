@@ -1,0 +1,44 @@
+id: x.grp.products.homs-and-automorphisms-of-products.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $8$; the group is $D_4$.
+
+  Write $C_4 \times C_2$ additively, with generators $a = (1, 0)$ of order $4$ and $b = (0, 1)$ of order $2$. An automorphism $\varphi$ is fixed by $(\varphi(a), \varphi(b))$ ([[grp.homs.determined-on-generators]]).
+
+  *Necessary conditions.* $\varphi(a)$ has order $4$: it is one of $(1, 0)$, $(3, 0)$, $(1, 1)$, $(3, 1)$. $\varphi(b)$ has order $2$ and is not in $\langle \varphi(a) \rangle$, since otherwise the image of $\varphi$ would be inside $\langle \varphi(a) \rangle$, of order $4$. For each of the four choices of $x = \varphi(a)$, $2x = (2, 0)$, so $\langle x \rangle$ contains $(2, 0)$, and $\varphi(b)$ must be $(0, 1)$ or $(2, 1)$. That leaves at most $4 \cdot 2 = 8$ candidates.
+
+  *Each candidate is an automorphism.* Given $x$ of order $4$ and $y \in \lbrace (0, 1), (2, 1) \rbrace$, the rule $(s, t) \mapsto s x + t y$ is a homomorphism: the target is abelian, and $s \mapsto sx$ and $t \mapsto ty$ are homomorphisms from $\mathbb{Z}/4$ and $\mathbb{Z}/2$ because $4x = 0$ and $2y = 0$ ([[grp.products.homs-out-of-product]]). Its image contains $\langle x \rangle$, with $4$ elements, and $y \notin \langle x \rangle$; so it is a subgroup with more than $4$ elements, and its order divides $8$ ([[grp.cosets.lagrange]]); so it is everything. A map from a finite set onto itself is bijective. So $|\operatorname{Aut}(C_4 \times C_2)| = 8$.
+
+  *Which group.* Consider $\psi(s, t) = (s + 2t, t)$, $\chi(s, t) = (-s, t)$ and $\mu(s, t) = (s, s + t)$, three of the eight. Then $\psi \mu (a) = \psi(1, 1) = (3, 1)$ while $\mu \psi (a) = \mu(1, 0) = (1, 1)$, so the group is not abelian. $\psi$ and $\chi$ are different and each has order $2$: $\psi^2(s, t) = (s + 4t, t) = (s, t)$ and $\chi^2(s, t) = (s, t)$. The non-abelian groups of order $8$ are $D_4$ and $Q_8$ ([[grp.classification.order-8]]), and $Q_8$ has only one element of order $2$. So $\operatorname{Aut}(C_4 \times C_2) \cong D_4$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 634
+  last: 655
+solves: x.grp.products.homs-and-automorphisms-of-products.04
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.pin-down-a-map-by-generator-images]] to bound the number of automorphisms by the candidates
+    for $\varphi(a)$ and $\varphi(b)$; [[tech.count-by-successive-choices]] for the count $4 \cdot 2$,
+    where the options for $\varphi(b)$ depend on the choice of $\varphi(a)$.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] to bound the number of automorphisms by the candidates
+    for $\varphi(a)$ and $\varphi(b)$; [[tech.count-by-successive-choices]] for the count $4 \cdot 2$,
+    where the options for $\varphi(b)$ depend on the choice of $\varphi(a)$.'
+references:
+- grp.classification.order-8
+- grp.cosets.lagrange
+- grp.homs.automorphism-group
+- grp.homs.determined-on-generators
+- grp.linear.order-of-gl
+- grp.products.homs-out-of-product
+- tech.count-by-successive-choices
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] to bound the number of automorphisms by the candidates
+    for $\varphi(a)$ and $\varphi(b)$; [[tech.count-by-successive-choices]] for the count $4 \cdot 2$,
+    where the options for $\varphi(b)$ depend on the choice of $\varphi(a)$.'
+  related_uses:
+  - '[[grp.homs.automorphism-group]]; [[grp.linear.order-of-gl]]; Exercise 12 of this lesson.'

@@ -1,0 +1,28 @@
+id: x.grp.cosets.quotient-group.19.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Define $f(x + \mathbb{Z}) = e^{2\pi i x} = \cos 2\pi x + i \sin 2\pi x$. *Well defined:* if $x + \mathbb{Z} = x' + \mathbb{Z}$ then $x' = x + m$ with $m \in \mathbb{Z}$, and $e^{2\pi i x'} = e^{2\pi i x} e^{2\pi i m} = e^{2\pi i x}$. *Respects the operation:* $f((x + y) + \mathbb{Z}) = e^{2\pi i (x + y)} = e^{2\pi i x} e^{2\pi i y}$. *Injective:* $e^{2\pi i x} = e^{2\pi i x'}$ means $e^{2\pi i (x - x')} = 1$, so $x - x' \in \mathbb{Z}$. *Surjective:* every complex number of absolute value $1$ is $\cos\theta + i \sin\theta$ for some real $\theta$, which is $f(\theta/2\pi + \mathbb{Z})$. So $f$ is an isomorphism ([[grp.foundations.isomorphic-groups]]).
+
+  (b) $T$ is a subgroup of the abelian group $\mathbb{C}^\times$, so it is normal. $zT = wT$ exactly when $w/z \in T$, that is when $|w| = |z|$. So $g(zT) = |z|$ is well defined and injective. It respects the operation since $|zw| = |z||w|$, and it is surjective since $g(cT) = c$ for a positive real $c$. So $g$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 899
+  last: 915
+solves: x.grp.cosets.quotient-group.19
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.foundations.isomorphic-groups
+- grp.homs.first-isomorphism
+- grp.zoo.circle
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - Both isomorphisms come at once from the first isomorphism theorem applied to $x \mapsto e^{2\pi i
+    x}$ and $z \mapsto |z|$ ([[grp.homs.first-isomorphism]]), whose proof makes this same check once and
+    for all. The circle is [[grp.zoo.circle]].

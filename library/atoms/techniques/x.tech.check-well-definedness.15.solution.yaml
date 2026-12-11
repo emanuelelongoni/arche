@@ -1,0 +1,44 @@
+id: x.tech.check-well-definedness.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The factor set is built from chosen representatives, and the question asks whether it depends on them: the cue for the move. Two sections are linked by a formula, $s'(x) = s(x)\, c(x)$, so the move's way of comparing them is to write the second through the first and follow the change, which is what lines A to D do. The result is not a proof of independence but a measure of the change, and that measure is what [[tech.choose-a-section-and-measure-its-failure]] then studies.
+
+  **Answer.** A, B, C, D, G. Lines E and F do not belong. The factor set depends on the section for some $G$ and $A$ and not for others: it does for $Q_8$ over $\lbrace 1, -1 \rbrace$, and it does not for $\mathbb{Z}/4$ over $\lbrace 0, 2 \rbrace$.
+
+  *Why this order.* A introduces the function $c$, which B uses when it substitutes $s'(x) = s(x)\, c(x)$ into the definition of $f'$, with $s'(xy)^{-1} = c(xy)^{-1} s(xy)^{-1}$. C rearranges B, moving $c(x)$ past $s(y)$ and then the product of the $c$'s past $s(xy)^{-1}$, which is allowed because they are central. D reads $f(x, y)$ off C; since $A$ is abelian, $c(x)\, c(y)\, c(xy)^{-1} = e$ exactly when $c(xy) = c(x)\, c(y)$. G turns D into a test on $G$ and $A$ alone: by A every second section gives a function $c$, by G every function $c$ gives a second section, and by D the factor set changes exactly when $c$ is not a homomorphism.
+
+  *The two cases.* In $Q_8$, with $\bar\imath = \lbrace \pm i \rbrace$, $\bar\jmath = \lbrace \pm j \rbrace$ and $\bar k = \lbrace \pm k \rbrace$, the function with $c(\bar\imath) = -1$ and $c(\bar 1) = c(\bar\jmath) = c(\bar k) = 1$ is not a homomorphism: $c(\bar\imath)\, c(\bar\jmath) = -1$ while $c(\bar\imath\bar\jmath) = c(\bar k) = 1$. So the factor set depends on the section. Concretely, $s(\bar\imath) = i$, $s(\bar\jmath) = j$, $s(\bar k) = k$ gives $f(\bar\imath, \bar\jmath) = i j k^{-1} = 1$, and $s'$, equal to $s$ except that $s'(\bar\imath) = -i$, gives $f'(\bar\imath, \bar\jmath) = (-i) j k^{-1} = -1$. In $\mathbb{Z}/4$, written additively, $Q$ has the two elements $A$ and $1 + A$, and a function $c$ with $c(A) = 0$ is fixed by $c(1 + A) \in \lbrace 0, 2 \rbrace$. It is a homomorphism: the only sum to test that does not involve $A$ is $(1 + A) + (1 + A) = A$, and $c(1 + A) + c(1 + A) \in \lbrace 0, 4 \rbrace = \lbrace 0 \rbrace = \lbrace c(A) \rbrace$. So the factor set does not depend on the section: both sections, $s(1 + A) = 1$ and $s(1 + A) = 3$, give $f(1 + A, 1 + A) = 2$ (as $1 + 1 - 0 = 2$ and $3 + 3 - 0 = 6 = 2$), and the value $0$ whenever an argument is $A$.
+
+  *Why E does not belong.* It assumes the check instead of making it. The factor set is computed from the chosen elements, not from the cosets, and $s$ and $s'$ choose different elements. E is also false in general: the $Q_8$ sections above give $f'(\bar\imath, \bar\jmath) \ne f(\bar\imath, \bar\jmath)$.
+
+  *Why F does not belong.* $c$ is any function from $Q$ to $A$ with $c(A) = e$, and an abelian target does not make it a homomorphism: the $Q_8$ function above is not one. And D then gives $f'(\bar\imath, \bar\jmath) = 1 \cdot (-1) \cdot 1 \cdot 1^{-1} = -1$, as computed directly.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 584
+  last: 615
+solves: x.tech.check-well-definedness.15
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], in its form for a choice of many representatives at once:
+    write the second choice through the first and follow the change; [[tech.choose-a-section-and-measure-its-failure]],
+    whose object is the change D measures.'
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.check-well-definedness]], in its form for a choice of many representatives at once:
+    write the second choice through the first and follow the change; [[tech.choose-a-section-and-measure-its-failure]],
+    whose object is the change D measures.'
+references:
+- grp.extensions.central-extension
+- grp.extensions.factor-set
+- tech.check-well-definedness
+- tech.check-well-definedness.eg-transfer
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], in its form for a choice of many representatives at once: write
+    the second choice through the first and follow the change; [[tech.choose-a-section-and-measure-its-failure]],
+    whose object is the change D measures.'
+  related_uses:
+  - '[[grp.extensions.factor-set]]; [[grp.extensions.central-extension]]; [[tech.check-well-definedness.eg-transfer]],
+    where the change of transversal is measured in the same way and cancels in the end.'

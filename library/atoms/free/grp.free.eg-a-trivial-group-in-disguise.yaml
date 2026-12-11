@@ -1,0 +1,20 @@
+id: grp.free.eg-a-trivial-group-in-disguise
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Non-example (a presentation that no single obvious move simplifies).** Let $P = \langle a, b \mid aba^{-1} = b^2,\ bab^{-1} = a^2 \rangle$, with relators $r_1 = aba^{-1}b^{-2}$ and $r_2 = bab^{-1}a^{-2}$. Each generator occurs at least twice in each relator, so no generator can be eliminated; neither relator is a consequence of the other, since each one alone presents an infinite group ([[x.grp.free.presentations.05]], part (b), and the same with the letters exchanged), while the two together present a trivial one; and counting homomorphisms to abelian groups shows only that $P$ has no abelian quotient other than the trivial one (the exponent sums give $b = 0$ and $a = 0$). Yet $P$ is trivial ([[x.grp.free.presentations.05]], part (a)). As moves:
+
+  1. (T1): add the relator $ba$. It is a consequence: $r_1$ says $aba^{-1}b^{-1} = b$ and $r_2$ says $bab^{-1}a^{-1} = a$; the two left sides are inverse to each other, so $b = a^{-1}$. As a product of conjugates, in the free group, $ba = \big(b\, r_2^{-1}\, b^{-1}\big)\, r_1^{-1}$.
+  2. In $ba$ the generator $a$ occurs once: $a = b^{-1}$ (statement 3 of [[grp.free.generator-elimination]]). Eliminate $a$: $r_1 \to b^{-1}\,b\,b\,b^{-2}$, with reduced form $b^{-1}$, and $r_2 \to b\,b^{-1}\,b^{-1}\,b^{2}$, with reduced form $b$. Result: $\langle b \mid b^{-1},\ b \rangle$.
+  3. (T2): remove $b^{-1}$, the inverse of the other relator. In the relator $b$ the generator $b$ occurs once, with $u = v = \epsilon$ and $w = \epsilon$: eliminate it. Result: $\langle\ \mid\ \rangle$, the presentation with no generators, of the trivial group.
+
+  The derivation is short once found. What the presentation does not offer is any sign of where to start: the move that unlocks it, step 1, *adds* a relator before anything can be removed. This is the general situation. Tietze's theorem promises a sequence of moves whenever two finite presentations give isomorphic groups, but the sequence may have to make the presentation longer before it gets shorter, and the relator lengths introduced by the proof have no stated bound. A second presentation of the trivial group, in which the first step is harder to see, is [[x.grp.free.tietze.11]].
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 528
+  last: 536
+references:
+- grp.free.generator-elimination
+- x.grp.free.presentations.05
+- x.grp.free.tietze.11

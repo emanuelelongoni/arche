@@ -1,0 +1,31 @@
+id: x.grp.foundations.order-of-element.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) For $0 < m < s$ we have $0 < rm < rs$, so $(a^r)^m = a^{rm} \ne e$, because $rs$ is the least positive exponent of $a$. And $(a^r)^s = a^{rs} = e$. So the least positive exponent of $a^r$ is $s$. $\blacksquare$
+
+  (b) No. The proof uses only that $rs$ is the least positive exponent of $a$ and that $r \ge 1$. The hypothesis $\gcd(r, s) = 1$ is not needed, and the statement holds as written: for example $|a| = 4 = 2 \cdot 2$ gives $|a^2| = 2$. The formula of [[grp.foundations.order-of-power]] agrees: $\gcd(rs, r) = r$, so $|a^r| = rs/r = s$. Where coprimality matters is a different statement: when $\gcd(r, s) = 1$, the element $a$ is a product of commuting powers of orders $r$ and $s$, and this fails for $|a| = 4$, $r = s = 2$ (lesson 10, `grp.foundations.coprime-decomposition`).
+
+  (c) By (a) with $r = 12/d$ and $s = d$, the power $a^{12/d}$ has order $d$: $a^{12} = e$ has order $1$, $a^6$ order $2$, $a^4$ order $3$, $a^3$ order $4$, $a^2$ order $6$, and $a$ order $12$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 577
+  last: 598
+solves: x.grp.foundations.order-of-element.08
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]].'
+references:
+- grp.foundations.eg-conjugation-relation-and-a-congruence
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]].'
+  related_uses:
+  - Part (c) shows that a cyclic group of order $n$ has an element of every order dividing $n$, the existence
+    half of [[grp.foundations.subgroups-of-cyclic]]. Asking which hypothesis a proof used is the move
+    behind the remark after [[grp.foundations.eg-conjugation-relation-and-a-congruence]] that only $a^p
+    = e$ is needed.

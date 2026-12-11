@@ -1,0 +1,37 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  *Only one normal subgroup of order $4$.* The conjugacy classes of $S_4$ are the cycle types ([[grp.permutations.conjugacy-is-cycle-type]]): the identity ($1$ element), transpositions ($6$), double transpositions ($3$), $3$-cycles ($8$) and $4$-cycles ($6$). A normal subgroup is a union of classes and contains the identity. A union of classes of total size $4$ containing the class of size $1$ needs the other classes to add to $3$, and the only class of size at most $3$ is the class of double transpositions. So a normal subgroup of order $4$ is $K$. And $K$ is a subgroup ([[grp.zoo.v4-realisations]]), normal because it is a union of classes.
+
+  *The quotient.* Let $P_1, P_2, P_3$ be the three ways of splitting $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs: $P_1 = 12 \mid 34$, $P_2 = 13 \mid 24$, $P_3 = 14 \mid 23$. A permutation $\sigma$ sends a splitting to a splitting (apply $\sigma$ to each point), and this is an action of $S_4$ on $\lbrace P_1, P_2, P_3 \rbrace$, so it gives a homomorphism $\theta : S_4 \to S_3$.
+
+  $\theta$ is surjective. The transposition $(1\,2)$ fixes $P_1$ and sends $P_2 = 13 \mid 24$ to $23 \mid 14 = P_3$, so $\theta((1\,2))$ is a transposition. The $3$-cycle $(1\,2\,3)$ sends $P_1 = 12 \mid 34$ to $23 \mid 14 = P_3$, $P_3 = 14 \mid 23$ to $24 \mid 31 = P_2$, and $P_2$ to $21 \mid 34 = P_1$, so $\theta((1\,2\,3))$ is a $3$-cycle. The image is a subgroup of $S_3$ whose order is divisible by $2$ and by $3$, so it is $S_3$.
+
+  The kernel has order $24/6 = 4$ by [[grp.homs.first-isomorphism]], and it is normal. By the first part it is $K$. (Directly: $(1\,2)(3\,4)$ sends $13 \mid 24$ to $24 \mid 13$, the same splitting, and fixes $P_1$ and $P_3$ likewise.) So $S_4 / K \cong S_3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 790
+  last: 809
+solves: x.grp.zoo.klein-four-and-elementary-abelian.14
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]], [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.build-normal-subgroups-from-classes]], [[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.first-isomorphism
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.normal-subgroups-of-sn
+- grp.zoo.a4
+- grp.zoo.s4
+- grp.zoo.v4-realisations
+- tech.build-normal-subgroups-from-classes
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]], [[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - The same class-size count finds the normal subgroups of $A_4$ in [[grp.zoo.a4]]; the action on three
+    objects is the start of [[grp.zoo.s4]]; the surjection $S_4 \to S_3$ reappears in [[grp.permutations.normal-subgroups-of-sn]].

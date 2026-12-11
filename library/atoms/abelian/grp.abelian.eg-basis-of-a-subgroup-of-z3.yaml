@@ -1,0 +1,19 @@
+id: grp.abelian.eg-basis-of-a-subgroup-of-z3
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (a basis of a subgroup of $\mathbb{Z}^3$, found by Proof A).** Let $H = \lbrace (x, y, z) \in \mathbb{Z}^3 : x + y + z \text{ is even} \rbrace$, the kernel of the homomorphism $\mathbb{Z}^3 \to \mathbb{Z}/2$ sending $(x, y, z)$ to $x + y + z$ modulo $2$. That homomorphism is onto, so $H$ has index $2$.
+
+  Run [[grp.abelian.subgroups-of-free-abelian.proof-project-and-split]]. The last coordinates of elements of $H$ are all of $\mathbb{Z}$: $(1, 0, 1) \in H$ has last coordinate $1$. So $d = 1$ and $w = (1, 0, 1)$. The elements of $H$ with $z = 0$ form $H_0 = \lbrace (x, y, 0) : x + y \text{ even} \rbrace$. Project $H_0$ onto its second coordinate: $(1, 1, 0) \in H_0$ has second coordinate $1$, so $d' = 1$ and $w' = (1, 1, 0)$. The elements of $H_0$ with $y = 0$ as well are the $(x, 0, 0)$ with $x$ even, which have the basis $(2, 0, 0)$. So
+
+  $$(2, 0, 0), \quad (1, 1, 0), \quad (1, 0, 1)$$
+
+  is a basis of $H$, and $H \cong \mathbb{Z}^3$ has rank $3$ though it is not all of $\mathbb{Z}^3$. The determinant of these three vectors (as columns) is $2$, the index of $H$, as [[grp.abelian.index-is-determinant]] predicts. A direct check that they generate: $(x, y, z) \in H$ equals $\tfrac{x - y - z}{2}(2, 0, 0) + y(1, 1, 0) + z(1, 0, 1)$, and $\tfrac{x - y - z}{2}$ is an integer because $x - y - z = (x + y + z) - 2(y + z)$ is even.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 334
+  last: 342
+references:
+- grp.abelian.index-is-determinant
+- grp.abelian.subgroups-of-free-abelian.proof-project-and-split

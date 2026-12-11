@@ -1,0 +1,20 @@
+id: grp.sylow.eg-order-56-both-ways
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (order $56$: both alternatives happen).** The opening pair showed that a group of order $56$ has $n_7 = 1$ or $n_2 = 1$. Each happens, and in each way.
+
+  - $C_{56}$ has $n_7 = n_2 = 1$.
+  - Let $\mathbb{F}_8$ be the field with $8$ elements, built as $\mathbb{F}_2[t]/(t^3 + t + 1)$, and let $G$ be the group of maps $x \mapsto ax + b$ of $\mathbb{F}_8$ with $a \ne 0$, under composition: $(x \mapsto ax + b)$ after $(x \mapsto cx + d)$ is $x \mapsto acx + (ad + b)$. It has $7 \times 8 = 56$ elements. The translations $x \mapsto x + b$ form a normal subgroup $T$ of order $8$, each of whose elements other than $e$ has order $2$, because $x + b + b = x$ in characteristic $2$; so $n_2 = 1$. A map with $a \ne 1$ fixes exactly one point, $x = b / (a + 1)$, and has order $7$, because $\mathbb{F}_8^\times$ has order $7$ so $a^7 = 1$, and the $7$-th iterate is $x \mapsto a^7 x + b(1 + a + \dots + a^6) = x$, the sum being $(a^7 - 1)/(a - 1) = 0$. The maps fixing a given point $c$ are $x \mapsto a(x - c) + c$, seven of them, a subgroup of order $7$; different points give different subgroups, since a map other than the identity in one of them fixes only its own point. So $n_7 \ge 8$, and $n_7 = 8$. The element orders are: $1$ element of order $1$, $7$ of order $2$ and $48$ of order $7$.
+  - $D_{28}$, of order $56$, has $n_7 = 1$, because its rotations form a cyclic normal subgroup of order $28$ whose one subgroup of order $7$ is characteristic in it, and $n_2 = 7$: by [[grp.sylow.sylow-of-dihedral]], with $28 = 2^2 \cdot 7$, it has $7$ Sylow $2$-subgroups, each dihedral of order $8$.
+
+  So the pairs $(n_2, n_7) = (1, 1)$, $(1, 8)$ and $(7, 1)$ occur, and $(7, 8)$ does not. The same construction with the field of $2^k$ elements gives a group of order $2^k(2^k - 1)$ in which, when $q = 2^k - 1$ is prime, the $2^k$ point stabilisers are the Sylow $q$-subgroups: the alternative $n_q = 2^k$ of [[grp.sylow.mersenne-order]] always happens. For $k = 2$ it is a group of order $12$ with $n_3 = 4$, so it is $A_4$ by [[grp.sylow.order-12]].
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 396
+  last: 404
+references:
+- grp.sylow.mersenne-order
+- grp.sylow.order-12
+- grp.sylow.sylow-of-dihedral

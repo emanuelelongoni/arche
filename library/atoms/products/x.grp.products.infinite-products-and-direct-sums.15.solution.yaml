@@ -1,0 +1,40 @@
+id: x.grp.products.infinite-products-and-direct-sums.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Each $W_J$ is a normal subgroup.* It contains the identity, and supports of products, inverses and conjugates lie in the union of the supports involved ([[grp.products.support]]), so $W_J$ is closed under products and inverses and under conjugation by elements of $W$.
+
+  *Every normal subgroup is some $W_J$.* Let $N \trianglelefteq W$, and let $J$ be the union of the supports of the elements of $N$. Then $N \subseteq W_J$ by the choice of $J$. For the reverse, take $j \in J$ and $f \in N$ with $f(j) \neq e$.
+
+  The centre of $S$ is a normal subgroup and is not all of $S$, since $S$ is not abelian, so $Z(S) = \lbrace e \rbrace$ by simplicity. So there is $s \in S$ with $s f(j) \neq f(j) s$. The element $c = \iota_j(s)\, f\, \iota_j(s)^{-1} f^{-1}$ lies in $N$: the conjugate of $f$ is in $N$ by normality, and so is $f^{-1}$. In a place $i \neq j$, $c(i) = e f(i) e f(i)^{-1} = e$; in place $j$, $c(j) = s f(j) s^{-1} f(j)^{-1} \neq e$. So $\iota_j(t) \in N$ for the element $t = c(j) \neq e$ of $S$.
+
+  Let $M = \lbrace x \in S : \iota_j(x) \in N \rbrace$, the preimage of $N$ under the homomorphism $\iota_j : S \to W$. It is a normal subgroup of $S$, because $\iota_j(y x y^{-1}) = \iota_j(y) \iota_j(x) \iota_j(y)^{-1} \in N$ for $x \in M$, $y \in S$. It contains $t \neq e$, so $M = S$ by simplicity ([[grp.homs.simple-group]]). So $\iota_j(S) \subseteq N$ for every $j \in J$. Every element of $W_J$ is the finite product of its coordinates $\iota_j(f(j))$, $j \in J$ ([[grp.products.direct-sum]], part 2), so $W_J \subseteq N$, and $N = W_J$.
+
+  *Counting.* Different sets $J$ give different subgroups, since the union of the supports of the elements of $W_J$ is $J$ itself ($\iota_j(s) \in W_J$ for every $j \in J$ and $s \neq e$). The subsets of $\mathbb{N}$ are uncountable, so $W$ has uncountably many normal subgroups. For finite $S$, such as $A_5$, $W$ itself is countable ([[grp.products.cardinality-of-products]]).
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 841
+  last: 862
+solves: x.grp.products.infinite-products-and-direct-sums.15
+techniques:
+- atom: tech.commutate-to-shrink-support
+  citation: '[[tech.commutate-to-shrink-support]]: the commutator of $f$ with an element supported in
+    one place keeps only that place of $f$.'
+references:
+- grp.homs.simple-group
+- grp.permutations.an-simple
+- grp.products.cardinality-of-products
+- grp.products.direct-sum
+- grp.products.goursat
+- grp.products.support
+- tech.commutate-to-shrink-support
+annotations:
+  technique_note:
+  - '[[tech.commutate-to-shrink-support]]: the commutator of $f$ with an element supported in one place
+    keeps only that place of $f$.'
+  related_uses:
+  - The same move proves that $A_n$ is simple for $n \ge 5$ ([[grp.permutations.an-simple]]), where commutators
+    with $3$-cycles shrink the set of moved points; for two factors, the normal subgroups of $S \times
+    S$ are found from [[grp.products.goursat]]; in the product $\prod_n S$ the subgroup $W$ is normal
+    and is not of the form $\prod_{n \in J} S$, so the description fails there.

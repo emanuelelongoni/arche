@@ -1,0 +1,32 @@
+id: x.tech.lift-from-a-quotient.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $\Phi$ is defined through maximal subgroups, and the maximal subgroups of $G/N$ are the images of the maximal subgroups of $G$ that contain $N$: the move carries maximality across. Line 8 makes the move; line 2 claims more than the move gives, since a maximal subgroup of $G$ need not contain $N$.
+
+  **Answer.** Any of 4, 3, 8, 6, 1, 5; 3, 4, 8, 6, 1, 5; 3, 8, 4, 6, 1, 5; 3, 8, 6, 4, 1, 5. Lines 2 and 7 are removed, both being false.
+
+  *Why these orders.* Line 3 introduces $\overline{M}$ and $M$, so it comes before lines 8, 6, 1 and 5. Line 8 shows $M$ is maximal, which line 6 needs; line 1 needs $N \le M$ (line 8), $\Phi(G) \le M$ (line 6) and that $\Phi(G)N$ is a subgroup containing $N$ (line 4); line 5 reads off line 1. Line 4 mentions neither $\overline{M}$ nor $M$, so it can stand anywhere before line 1, and these four places give the four orders.
+
+  *Why lines 2 and 7 are false.* Let $G$ be the group of maps $x \mapsto \alpha x + \beta$ of $\mathbb{F}_5$, of order $20$, and $N$ its normal subgroup of translations $x \mapsto x + \beta$, of order $5$. The stabilisers of the five points of $\mathbb{F}_5$ have order $4$ and are maximal subgroups of $G$ that do not contain $N$, against line 7. The intersection of all the maximal subgroups is trivial, so $\Phi(G) = \lbrace e \rbrace$, while $G/N$ is cyclic of order $4$, so $\Phi(G/N)$ has order $2$; against the conclusion of line 2 ([[grp.nilpotent.false-frattini-of-quotient-equality]]). The premise of line 2 is true, by the argument of line 8; the inference is not. $\Phi(G/N)$ is the image of the intersection of the maximal subgroups of $G$ that contain $N$, and that intersection can be larger than $\Phi(G)N$, because the maximal subgroups that do not contain $N$ are left out of it.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 435
+  last: 463
+solves: x.tech.lift-from-a-quotient.11
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.nilpotent.false-frattini-of-quotient-equality
+- grp.nilpotent.frattini-of-quotient
+- grp.pgroups.maximal-subgroups-containing-a-subgroup
+- tech.lift-from-a-quotient
+- tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.nilpotent.frattini-of-quotient]], which is this statement; [[tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group]];
+    [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'

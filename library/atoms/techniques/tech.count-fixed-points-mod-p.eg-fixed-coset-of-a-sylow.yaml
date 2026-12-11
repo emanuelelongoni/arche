@@ -1,0 +1,22 @@
+id: tech.count-fixed-points-mod-p.eg-fixed-coset-of-a-sylow
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A $p$-subgroup fixes a coset of a Sylow subgroup.** *Serves* [[grp.sylow.containment]] and [[grp.sylow.conjugacy]].
+
+  Let $G$ be finite, $P$ a Sylow $p$-subgroup of $G$, so that $p \nmid [G : P]$, and $Q$ any $p$-subgroup. *Then $Q \le g P g^{-1}$ for some $g \in G$.*
+
+  Let $Q$ act on the set $G/P$ of left cosets of $P$ by $x \cdot gP = xgP$. The set has $[G : P]$ elements, which is not a multiple of $p$, so the number of fixed cosets is not a multiple of $p$ either; in particular it is not $0$. Let $gP$ be fixed. Then for every $x \in Q$ we have $xgP = gP$, that is, $g^{-1} x g \in P$, that is, $x \in g P g^{-1}$. So $Q \le g P g^{-1}$. If $Q$ is itself a Sylow $p$-subgroup the two have the same order and $Q = g P g^{-1}$: any two Sylow $p$-subgroups are conjugate.
+
+  *In $S_4$ with $p = 2$.* Take $P = D_4$ from the first instance, the stabiliser of $13|24$; its three cosets correspond to the three pairings, $gP$ to $g(13|24)$. The subgroup $Q = \langle (1\,2) \rangle$ fixes the pairing $12|34 = (2\,3)(13|24)$, so it fixes the coset $(2\,3)P$, and indeed $(1\,2) \in (2\,3) P (2\,3)$, the stabiliser of $12|34$.
+
+  The move found the coset; the containment came from reading what it means for a coset to be fixed ([[grp.actions.cosets-fixed-by-a-subgroup]]).
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 157
+  last: 167
+references:
+- grp.actions.cosets-fixed-by-a-subgroup
+- grp.sylow.conjugacy
+- grp.sylow.containment

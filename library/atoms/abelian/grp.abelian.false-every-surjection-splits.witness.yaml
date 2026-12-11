@@ -1,0 +1,15 @@
+id: grp.abelian.false-every-surjection-splits.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The quotient map $q : \mathbb{Z} \to \mathbb{Z}/2$. A homomorphism $s : \mathbb{Z}/2 \to \mathbb{Z}$ sends the class $\bar 1$ to some $t$ with $2t = s(\bar 1 + \bar 1) = s(\bar 0) = 0$, so $t = 0$, and then $q(s(\bar 1)) = \bar 0 \ne \bar 1$. Another way to see it: a section $s$ would make $\mathbb{Z}$ the internal direct sum of the kernel $2\mathbb{Z}$ and a subgroup $s(\mathbb{Z}/2)$ isomorphic to $\mathbb{Z}/2$, by Part 2 of [[grp.abelian.surjection-onto-free-splits.proof-lift-a-basis]], which does not use that the target is free; but $\mathbb{Z}$ has no element of order $2$.
+
+  *Where the argument fails.* The proof chooses a preimage $a$ of each basis element and extends. Here $\bar 1$ generates $\mathbb{Z}/2$ but is not a basis: it satisfies the relation $2 \cdot \bar 1 = \bar 0$, and a preimage $a$ would have to satisfy $2a = 0$ as well, which no preimage of $\bar 1$ (an odd integer) does.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 401
+  last: 411
+refutes: grp.abelian.false-every-surjection-splits
+references:
+- grp.abelian.surjection-onto-free-splits.proof-lift-a-basis

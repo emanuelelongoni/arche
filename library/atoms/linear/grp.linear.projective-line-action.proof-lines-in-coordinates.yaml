@@ -1,0 +1,32 @@
+id: grp.linear.projective-line-action.proof-lines-in-coordinates
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the definition and proposition.**
+
+  *Idea.* Scale a spanning vector so that its second entry is $1$, if it can be; then read the formula off the product $g (z, 1)$.
+
+  *Coordinates.* Let $\langle (x, y) \rangle$ be a point, so $(x, y) \ne 0$. If $y \ne 0$ it equals $\langle (x/y, 1) \rangle$; if $y = 0$ then $x \ne 0$ and it equals $\langle (1, 0) \rangle$. The vectors $(z, 1)$ and $(z', 1)$ are proportional only if the factor is $1$, by the second entries, so only if $z = z'$; and no $(z, 1)$ is a multiple of $(1, 0)$. So the coordinates are well defined and each point has exactly one, and over $\mathbb{F}_q$ there are $q + 1$ points.
+
+  *The action.* $g (z, 1) = (az + b, cz + d)$. This vector is not $0$, because $g$ is invertible. If $cz + d \ne 0$ it spans the point $(az + b)/(cz + d)$; if $cz + d = 0$ it spans $\infty$. Likewise $g (1, 0) = (a, c)$ spans $a/c$ if $c \ne 0$ and $\infty$ if $c = 0$. So the formula is the action on lines, which is an action of $GL_2(F)$ by [[grp.linear.kernel-on-lines]].
+
+  *Faithfulness.* By [[grp.linear.kernel-on-lines]] a matrix fixes every point exactly when it is scalar, so the kernel of the action is $Z$, and the induced action of $PGL_2(F) = GL_2(F)/Z$ is well defined and faithful ([[grp.actions.kernel-of-action]]). Two matrices $g, h$ give the same Möbius map exactly when $h^{-1} g$ fixes every point, that is, lies in $Z$, that is, $g = \lambda h$ with $\lambda \in F^\ast$. The rule for products is the second axiom of an action, $(gh) \cdot z = g \cdot (h \cdot z)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 189
+  last: 202
+cited_uses:
+- atom: grp.actions.kernel-of-action
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.kernel-of-action]].'
+- atom: grp.linear.kernel-on-lines
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.kernel-of-action]].'
+legacy_target: grp.linear.projective-line-action
+references:
+- grp.actions.kernel-of-action
+- grp.linear.kernel-on-lines
+annotations:
+  uses_note:
+  - '[[grp.linear.kernel-on-lines]], [[grp.actions.kernel-of-action]].'
+  packaging:
+  - Direct.

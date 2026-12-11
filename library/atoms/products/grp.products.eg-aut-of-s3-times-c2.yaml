@@ -1,0 +1,22 @@
+id: grp.products.eg-aut-of-s3-times-c2
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example ($\operatorname{Aut}(S_3 \times C_2)$ has order $12$).** Write $C_2 = \lbrace 0, 1 \rbrace$ additively and $\operatorname{sgn} : S_3 \to C_2$ for the sign, with value $0$ on even and $1$ on odd permutations. Let $W = S_3 \times C_2$.
+
+  *Two kinds of automorphism.* For $\alpha \in \operatorname{Aut}(S_3)$, the map $\alpha \times \mathrm{id}$ is an automorphism ([[grp.products.aut-of-product-factorwise]]); there are $6$ of them, and they form a subgroup isomorphic to $\operatorname{Aut}(S_3) \cong S_3$ (part 1 of that theorem, and [[grp.homs.aut-of-s3]]), while $\operatorname{Aut}(C_2)$ is trivial. And $\operatorname{sgn}$ is a homomorphism $S_3 \to C_2 = Z(C_2)$, so by [[grp.products.central-automorphisms-of-product]] (in its second form) $\psi(g, c) = (g, c + \operatorname{sgn}(g))$ is an automorphism. It carries $S_3 \times 1$ onto the graph $\Gamma = \lbrace (g, \operatorname{sgn} g) : g \in S_3 \rbrace$, so it is not of the form $\alpha \times \mathrm{id}$.
+
+  *There are no others.* Let $\varphi \in \operatorname{Aut}(W)$. The centre is $Z(W) = Z(S_3) \times C_2 = 1 \times C_2$ ([[grp.products.centre-of-product]]), and $\varphi$ carries it onto itself ([[grp.homs.centre-characteristic]]). The subgroup $T = \varphi(S_3 \times 1)$ is isomorphic to $S_3$. The kernel of $p_1$ restricted to $T$ is $T \cap (1 \times C_2)$, a normal subgroup of $T$ of order at most $2$; $S_3$ has no normal subgroup of order $2$, so the kernel is trivial and $p_1$ maps $T$ injectively, hence by orders bijectively, onto $S_3$. So $T = \lbrace (g, f(g)) : g \in S_3 \rbrace$ for the homomorphism $f = p_2 \circ (p_1|_T)^{-1} : S_3 \to C_2$, which is trivial or the sign (the solution of Exercise 2(b) finds these two). So $T = S_3 \times 1$ or $T = \Gamma$. In the second case $\psi \circ \varphi$ carries $S_3 \times 1$ onto $\psi(\Gamma) = S_3 \times 1$, since $\psi$ has order $2$. So in either case $\psi^\epsilon \circ \varphi$ (with $\epsilon$ equal to $0$ or $1$) carries $S_3 \times 1$ onto itself. It also carries $1 \times C_2$ onto itself: $\varphi$ carries $1 \times C_2 = Z(W)$ onto itself, as said above, and $\psi$ fixes $1 \times C_2$ pointwise, since $\psi(e, c) = (e, c + \operatorname{sgn} e) = (e, c)$. So $\psi^\epsilon \circ \varphi$ keeps both factors, and it is $\alpha \times \mathrm{id}$ by part 2 of [[grp.products.aut-of-product-factorwise]].
+
+  So $\operatorname{Aut}(W)$ consists of the $6$ maps $\alpha \times \mathrm{id}$ and the $6$ maps $\psi \circ (\alpha \times \mathrm{id})$, which differ from the first six because they move $S_3 \times 1$: $12$ in all. An automorphism $\alpha$ of $S_3$ keeps the order of every element, and in $S_3$ the odd permutations are exactly the elements of order $2$ (the three transpositions), while the even ones have order $1$ or $3$; so $\operatorname{sgn}(\alpha(g)) = \operatorname{sgn}(g)$ for every $g$. Hence $\psi \circ (\alpha \times \mathrm{id})(g, c) = (\alpha(g), c + \operatorname{sgn} g) = (\alpha \times \mathrm{id}) \circ \psi(g, c)$: $\psi$ commutes with every $\alpha \times \mathrm{id}$, and $\operatorname{Aut}(W)$ is the internal direct product of the subgroup of maps $\alpha \times \mathrm{id}$, a copy of $S_3$ of index $2$, and the central subgroup $\lbrace \mathrm{id}, \psi \rbrace$. So $\operatorname{Aut}(S_3 \times C_2) \cong S_3 \times C_2$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 516
+  last: 524
+references:
+- grp.homs.aut-of-s3
+- grp.homs.centre-characteristic
+- grp.products.aut-of-product-factorwise
+- grp.products.central-automorphisms-of-product
+- grp.products.centre-of-product

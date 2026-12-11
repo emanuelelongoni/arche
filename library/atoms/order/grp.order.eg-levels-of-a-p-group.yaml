@@ -1,0 +1,19 @@
+id: grp.order.eg-levels-of-a-p-group
+kind: example
+cluster: order
+status: draft
+body: '**Example (the levels of a $p$-group).** Let $G$ have order $p^n$ and order its subgroups by inclusion.
+  For a subgroup $H$ of order $p^k$, the chains ending at $H$ are chains of subgroups of $H$, so by [[grp.order.chain-length-bound]]
+  applied to $H$ they have length at most $k$, and since $H$ is itself a group of order $p^k$ one of them
+  has length exactly $k$. So $h(H) = k$: the levels of [[grp.order.height-and-levels]] are the sets of
+  subgroups of each order $1, p, \dots, p^n$. In $D_4$ the levels have $1, 5, 3, 1$ elements; in $Q_8$,
+  $1, 1, 3, 1$; in $C_2 \times C_2 \times C_2$, $1, 7, 7, 1$. In a group whose order is not a prime power
+  this can fail: in $A_4$ the subgroup $\langle (1\,2\,3) \rangle$ has order $3$ and height $1$, the same
+  height as the subgroups of order $2$.'
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 391
+  last: 393
+references:
+- grp.order.chain-length-bound
+- grp.order.height-and-levels

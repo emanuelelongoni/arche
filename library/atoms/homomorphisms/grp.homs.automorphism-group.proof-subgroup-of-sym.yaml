@@ -1,0 +1,42 @@
+id: grp.homs.automorphism-group.proof-subgroup-of-sym
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that $\operatorname{Aut}(G)$ is a group.**
+
+  *Idea.* An automorphism is in particular a bijection of the set $G$, so it is enough to check the three conditions of the subgroup test inside $\operatorname{Sym}(G)$, whose operation is composition.
+
+  Every automorphism is a bijection from $G$ to $G$, so $\operatorname{Aut}(G) \subseteq \operatorname{Sym}(G)$.
+
+  *Identity.* The identity map is a homomorphism, since $\mathrm{id}_G(xy) = xy = \mathrm{id}_G(x)\,\mathrm{id}_G(y)$, and it is a bijection. So $\mathrm{id}_G \in \operatorname{Aut}(G)$.
+
+  *Composites.* If $f, g \in \operatorname{Aut}(G)$, then $fg$ is a homomorphism by [[grp.homs.composite-of-homomorphisms]], and a composite of bijections is a bijection. So $fg \in \operatorname{Aut}(G)$.
+
+  *Inverses.* If $f \in \operatorname{Aut}(G)$, the inverse map $f^{-1}$ is a bijection, and it is a homomorphism by [[grp.homs.inverse-of-isomorphism]]. So $f^{-1} \in \operatorname{Aut}(G)$.
+
+  By the subgroup test, $\operatorname{Aut}(G)$ is a subgroup of $\operatorname{Sym}(G)$, and so a group under composition. $\blacksquare$
+
+
+  The writer knows no second idea for this statement.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 208
+  last: 227
+cited_uses:
+- atom: grp.foundations.symmetric-group-of-set
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.inverse-of-isomorphism]].'
+- atom: grp.homs.composite-of-homomorphisms
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.inverse-of-isomorphism]].'
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.inverse-of-isomorphism]].'
+references:
+- grp.foundations.symmetric-group-of-set
+- grp.homs.composite-of-homomorphisms
+- grp.homs.inverse-of-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.foundations.symmetric-group-of-set]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.inverse-of-isomorphism]].'
+  packaging:
+  - 'Direct: the subgroup test.'
+proves: grp.homs.automorphism-group-closed-under-group-operations

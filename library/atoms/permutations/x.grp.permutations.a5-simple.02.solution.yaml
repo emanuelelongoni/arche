@@ -1,0 +1,42 @@
+id: x.grp.permutations.a5-simple.02.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) Five unions: the identity alone ($1$); identity, double transpositions and five-cycles ($40$); identity, double transpositions, three-cycles and five-cycles ($60$); identity, double transpositions, type $3\,2$ and five-cycles ($60$); everything ($120$). (b) Three of them: the first (the trivial subgroup), the third ($A_5$) and the last ($S_5$).
+
+  (a) A union containing the identity has $1 + s$ elements, where $s$ is a sum of some of $10, 15, 20, 20, 30, 24$. The divisors of $120$ are $1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120$, so $s$ must be one of
+
+  $$0,\ 1,\ 2,\ 3,\ 4,\ 5,\ 7,\ 9,\ 11,\ 14,\ 19,\ 23,\ 29,\ 39,\ 59,\ 119 .$$
+
+  - $s = 0$: the empty sum.
+  - A sum of one number is $10, 15, 20, 24$ or $30$. A sum of two is at least $10 + 15 = 25$; the sums of two are $25, 30, 34, 35, 39, 40, 44, 45, 50, 54$. A sum of three is at least $10 + 15 + 20 = 45$. So none of $1, 2, 3, 4, 5, 7, 9, 11, 14, 19, 23, 29$ occurs, and $39$ occurs only as $15 + 24$.
+  - $s = 59$: no sum of two reaches it (the largest is $54$), and a sum of four is at least $10 + 15 + 20 + 20 = 65$. The sums of three numbers are $45, 49, 50, 54, 55, 55, 59, 60, 64, 64, 65, 69, 70, 74$, with $59 = 15 + 20 + 24$ only; the $20$ may be either of the two classes of size $20$. (In full: $10 + 15 + 20 = 45$ twice over, once for each class of size $20$, $10 + 15 + 24 = 49$, $10 + 20 + 20 = 50$, $10 + 20 + 24 = 54$ twice, $10 + 15 + 30 = 55$, $15 + 20 + 20 = 55$, $15 + 20 + 24 = 59$ twice, $10 + 20 + 30 = 60$ twice, $10 + 24 + 30 = 64$, $20 + 20 + 24 = 64$, $15 + 20 + 30 = 65$ twice, $15 + 24 + 30 = 69$, $20 + 20 + 30 = 70$, $20 + 24 + 30 = 74$ twice. That is $\binom{6}{3} = 20$ sums of three.)
+  - $s = 119$ is the sum of all six numbers.
+
+  That gives the five unions of the answer.
+
+  (b) The trivial subgroup and $S_5$ are subgroups. The union of the identity, the double transpositions, the three-cycles and the five-cycles is the set of even permutations, $A_5$. The union with $40$ elements contains $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$ and not their product $(3\,4)(3\,5) = (3\,5\,4)$. The other union with $60$ elements contains $(1\,2\,3)(4\,5)$ and not its square $(1\,3\,2)$.
+
+  So the arithmetic leaves five candidates, and two of them are not subgroups. The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$, since every normal subgroup is one of the candidates ([[grp.permutations.normal-iff-union-of-classes]]) and each of these three is normal.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 522
+  last: 553
+solves: x.grp.permutations.a5-simple.02
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.permutations.a5-simple.proof-add-up-class-sizes
+- grp.permutations.normal-iff-union-of-classes
+- grp.permutations.normal-subgroups-of-s4
+- grp.permutations.normal-subgroups-of-sn
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - '[[grp.permutations.normal-subgroups-of-s4]], where every candidate turns out to be a subgroup; [[grp.permutations.a5-simple.proof-add-up-class-sizes]],
+    where there is no candidate; [[grp.permutations.normal-subgroups-of-sn]] for all $n \ge 5$, by another
+    method.'

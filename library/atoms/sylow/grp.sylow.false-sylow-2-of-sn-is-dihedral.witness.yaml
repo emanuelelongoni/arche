@@ -1,0 +1,18 @@
+id: grp.sylow.false-sylow-2-of-sn-is-dihedral.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $S_6$. Here $v_2(720) = 4$ and, since $6 = 4 + 2$, a Sylow $2$-subgroup is $W_2 \times W_1$: the symmetries of a square on the points $1, 2, 3, 4$, times $\langle (5\,6) \rangle$, a group of order $16$ isomorphic to $D_4 \times C_2$. A dihedral group of order $16$ contains a rotation of order $8$. An element of $S_6$ of order $8$ would need a cycle of length $8$ ([[grp.permutations.order-from-cycle-type]]), so $S_6$ has none, and its Sylow $2$-subgroups are not dihedral. (Their centre has order $4$, that of the dihedral group of order $16$ has order $2$.) $S_6$ is the least witness, since $S_4$ and $S_5$ satisfy the statement. The same holds for $S_7$, and for $S_8$, where the Sylow $2$-subgroup $W_3$ has order $2^7 = 128$ and a dihedral group of that order has an element of order $64$, while the elements of $S_8$ have order at most $15$.
+
+  *No $n \ge 6$ satisfies the statement.* A dihedral group of order $2^e$ with $e \ge 3$ contains a rotation of order $2^{e-1}$. An element of $S_n$ of order $2^{e-1}$ has cycle lengths that are powers of $2$ with least common multiple $2^{e-1}$, so it has a cycle of length $2^{e-1}$, and $2^{e-1} \le n$. Now let $n \ge 6$, let $2^e$ be the order of a Sylow $2$-subgroup of $S_n$, and write $n = 2^r + s$ with $0 \le s < 2^r$; then $r \ge 2$. Since $(2^r)!$ divides $n!$, part 1 of [[grp.sylow.sylow-of-sn]] gives $e \ge v_2((2^r)!) = 2^r - 1 \ge 3$. If $r \ge 3$, then $2^r \ge r + 3$ (true for $r = 3$, and when $r$ grows by $1$ the left side grows by $2^r \ge 1$ and the right side by $1$), so $e - 1 \ge 2^r - 2 \ge r + 1$ and $2^{e-1} \ge 2^{r+1} > n$. If $r = 2$, then $n$ is $6$ or $7$, $e = 4$ and $2^{e-1} = 8 > n$. Either way $S_n$ has no element of order $2^{e-1}$, so its Sylow $2$-subgroups are not dihedral.
+
+  *Where the argument fails.* $W_2$ is dihedral because the permutations of four points that respect one splitting into two pairs are exactly the symmetries of a square. From six points on, there are two blocks with at least two points each (of sizes $4$ and $2$ for $n = 6, 7$) or there are more than two levels of blocks (a block of size $2^r$ with $r \ge 3$, for $n \ge 8$), and the Sylow subgroup is a product or a deeper iterated wreath product. Its order then grows much faster than $n$, while the orders of its elements stay at most $n$ when they are powers of $2$; a dihedral group of that order would need a rotation of order half the group's order.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 408
+  last: 418
+refutes: grp.sylow.false-sylow-2-of-sn-is-dihedral
+references:
+- grp.permutations.order-from-cycle-type
+- grp.sylow.sylow-of-sn

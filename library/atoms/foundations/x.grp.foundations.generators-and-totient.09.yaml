@@ -1,0 +1,23 @@
+id: x.grp.foundations.generators-and-totient.09
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 9.** The lines below, put in the right order, prove the totient identity $\sum_{d \mid n} \varphi(d) = n$. Two lines do not belong. Give the order, and name the two lines.
+
+  - **A.** Since $f$ is injective, it remains to show that it is onto: for $(d, a) \in P$ the integer $k = a \cdot (n/d)$ satisfies $1 \le k \le n$ and $\gcd(k, n) = (n/d)\gcd(a, d) = n/d$, so $f(k) = (d, a)$.
+  - **B.** For $1 \le k \le n$, the denominator of $k/n$ in lowest terms is $\gcd(k, n)$.
+  - **C.** For $1 \le k \le n$ put $c = \gcd(k, n)$ and $f(k) = (n/c,\ k/c)$. Then $f(k) \in P$, and if $f(k) = (d, a)$ then $a/d = k/n$.
+  - **D.** So $f$ is a bijection from $\lbrace 1, \dots, n \rbrace$ onto $P$, and $n = |P| = \sum_{d \mid n} \varphi(d)$.
+  - **E.** Let $n \ge 1$, and let $P$ be the set of pairs $(d, a)$ of integers with $d$ a divisor of $n$, $1 \le a \le d$ and $\gcd(a, d) = 1$. Counting $P$ by its first entry gives $|P| = \sum_{d \mid n} \varphi(d)$.
+  - **F.** By the totient identity, $|P| = n$.
+  - **G.** The map $f$ is injective, because $f(k) = (d, a)$ gives $k = n \cdot a/d$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 639
+  last: 664
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

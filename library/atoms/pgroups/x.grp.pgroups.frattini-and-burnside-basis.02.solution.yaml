@@ -1,0 +1,41 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $24$. (b) $48$. (c) $432$. (d) $1344$.
+
+  *The general count.* Let $G$ be a finite $p$-group with $d = d(G)$ and $V = G/\Phi(G)$. By part 1 of [[grp.pgroups.burnside-basis]], a $d$-tuple $(x_1, \dots, x_d)$ generates $G$ exactly when $\pi(x_1), \dots, \pi(x_d)$ span $V$, that is, since there are $d$ of them in a space of dimension $d$, exactly when they form an ordered basis. Count ordered bases one vector at a time: the first is any of the $p^d - 1$ non-zero vectors, and the $(i+1)$-th is any of the $p^d - p^i$ vectors outside the span of the first $i$. This gives $(p^d - 1)(p^d - p) \cdots (p^d - p^{d-1}) = |GL_d(\mathbb{F}_p)|$ ordered bases ([[grp.linear.order-of-gl]]). Each vector $v \in V$ has exactly $|\Phi(G)|$ preimages, the elements of one coset. So the number of generating $d$-tuples is
+
+  $$|\Phi(G)|^d \cdot |GL_d(\mathbb{F}_p)| .$$
+
+  (a) $Q_8$: $\Phi = \lbrace \pm 1 \rbrace$, $d = 2$, $|GL_2(\mathbb{F}_2)| = 3 \cdot 2 = 6$: $2^2 \cdot 6 = 24$.
+
+  (b) $C_3 \times C_3$: $\Phi$ is trivial, $d = 2$, $|GL_2(\mathbb{F}_3)| = 8 \cdot 6 = 48$: $48$.
+
+  (c) The Heisenberg group: $|\Phi| = 3$, $d = 2$: $3^2 \cdot 48 = 432$.
+
+  (d) $C_2 \times D_4$: $|\Phi| = 2$, $d = 3$ (Exercise 1), $|GL_3(\mathbb{F}_2)| = 7 \cdot 6 \cdot 4 = 168$: $2^3 \cdot 168 = 1344$.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 512
+  last: 537
+solves: x.grp.pgroups.frattini-and-burnside-basis.02
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]].'
+references:
+- grp.linear.order-of-gl
+- grp.pgroups.burnside-basis
+- grp.pgroups.eg-generating-pairs-of-d4
+- grp.pgroups.elementary-abelian-automorphisms
+- tech.count-by-successive-choices
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]].'
+  related_uses:
+  - The order of $GL_d(\mathbb{F}_p)$ is found the same way in [[grp.linear.order-of-gl]] and [[grp.pgroups.elementary-abelian-automorphisms]];
+    the generating pairs of $D_4$ are [[grp.pgroups.eg-generating-pairs-of-d4]].

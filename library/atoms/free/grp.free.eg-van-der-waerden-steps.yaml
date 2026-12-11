@@ -1,0 +1,17 @@
+id: grp.free.eg-van-der-waerden-steps
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the permutations of Proof A, step by step).** Take $w = b\, a^{-1} a\, b^{-1} a$. Then $\sigma_w = \sigma_b \circ \sigma_{a^{-1}} \circ \sigma_a \circ \sigma_{b^{-1}} \circ \sigma_a$, and $\sigma_w(\epsilon)$ is computed from the right:
+
+  $$\epsilon \xrightarrow{\ \sigma_a\ } a \xrightarrow{\ \sigma_{b^{-1}}\ } b^{-1} a \xrightarrow{\ \sigma_a\ } a\, b^{-1} a \xrightarrow{\ \sigma_{a^{-1}}\ } b^{-1} a \xrightarrow{\ \sigma_b\ } a .$$
+
+  The fourth step cancels: $a\, b^{-1} a$ begins with $a = (a^{-1})^{-1}$, so $\sigma_{a^{-1}}$ deletes it. The fifth also cancels: $b^{-1} a$ begins with $b^{-1}$. So $\rho(w) = a$. Deleting pairs directly agrees: $b\, a^{-1} a\, b^{-1} a \to b\, b^{-1} a \to a$.
+
+  The same five maps applied to a different start show that $\sigma_w$ is not the identity: $\sigma_a(b) = a\, b$, then $\sigma_{b^{-1}}(a\, b) = b^{-1} a\, b$, $\sigma_a(b^{-1} a\, b) = a\, b^{-1} a\, b$, $\sigma_{a^{-1}}(a\, b^{-1} a\, b) = b^{-1} a\, b$ and $\sigma_b(b^{-1} a\, b) = a\, b$. So $\sigma_w(b) = a\, b = \rho(w)\, b$, as it should be: $\sigma_w = \sigma_{\rho(w)} = \sigma_a$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 413
+  last: 421
+references: []

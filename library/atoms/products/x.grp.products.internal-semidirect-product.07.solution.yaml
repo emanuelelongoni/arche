@@ -1,0 +1,35 @@
+id: x.grp.products.internal-semidirect-product.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) True, by a theorem proved in a later lesson.
+
+  (a) $G = C_4$ and $N = \lbrace 0, 2 \rbrace$: the quotient is cyclic of order $2$, and the only subgroup of order $2$ is $N$ itself ([[grp.products.false-quotient-lifts-to-subgroup]]). An infinite witness: $G = \mathbb{Z}$ and $N = 2\mathbb{Z}$; a complement would be a subgroup of order $2$, and $\mathbb{Z}$ has no element of finite order other than $0$.
+
+  (b) $G = Q_8$ and $N = \langle i \rangle$, of index $2$. A complement would be a subgroup of order $2$ not contained in $N$. The only element of order $2$ in $Q_8$ is $-1$, which lies in $N$; the four elements outside $N$, $\pm j$ and $\pm k$, have order $4$.
+
+  (c) Let $gN$ generate $G/N$ and $H = \langle g \rangle$. If $g^k \in N$ then $(gN)^k = N$, so $k = 0$ because $gN$ has infinite order; so $H \cap N = \lbrace e \rbrace$. For $x \in G$, $xN = (gN)^k = g^k N$ for some $k$, so $x \in g^k N \subseteq HN$. So $H$ is a complement.
+
+  (d) This is the existence half of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]), which is proved in a later lesson with the Sylow theorems and is not assumed here; that proof itself uses the recognition theorem of this lesson. The finite criterion reduces it to finding a subgroup: since $|N|$ and $[G:N]$ are coprime, any subgroup $H$ of order $[G:N]$ meets $N$ only in the identity by Lagrange's theorem, and $|N| \cdot |H| = |G|$, so $H$ is a complement. So $N$ has a complement exactly when $G$ has a subgroup of order $[G:N]$, and the content of the theorem is that such a subgroup always exists. One case is within reach here: if $[G:N] = \ell^b$ is a power of a prime $\ell$, then $\ell$ does not divide $|N|$, so $\ell^b$ is the largest power of $\ell$ dividing $|G|$, and a Sylow $\ell$-subgroup ([[grp.sylow.existence]]) has order $[G:N]$. This includes every group of order $pq$ with $p, q$ distinct primes, in both orders of the factors; Exercise 4 is the case $|N| = q > p$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 690
+  last: 716
+solves: x.grp.products.internal-semidirect-product.07
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]], in (a) and (b).'
+references:
+- grp.products.false-cyclic-quotient-splits
+- grp.products.false-quotient-lifts-to-subgroup
+- grp.products.infinite-cyclic-quotient-splits
+- grp.solvable.schur-zassenhaus
+- grp.sylow.existence
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]], in (a) and (b).'
+  related_uses:
+  - Statements (a) and (b) are [[grp.products.false-cyclic-quotient-splits]]; (c) is [[grp.products.infinite-cyclic-quotient-splits]];
+    Exercise 20 rules out a complement by the same count of involutions as (b).

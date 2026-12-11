@@ -1,0 +1,22 @@
+id: grp.free.infinite-dihedral-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (two presentations of the infinite dihedral group).** For an integer $n$ let $\tau_n$ and $\rho_n$ be the maps of $\mathbb{Z}$ to itself
+
+  $$\tau_n(x) = x + n, \qquad \rho_n(x) = n - x .$$
+
+  The set $D_\infty = \lbrace \tau_n, \rho_n : n \in \mathbb{Z} \rbrace$ is a group under composition, the *infinite dihedral group* ([[grp.zoo.infinite-dihedral]]); the maps $\tau_n$ and $\rho_n$, for all $n$, are pairwise different.
+
+  1. $\langle s, t \mid s^2,\ t^2 \rangle \cong D_\infty$, by $s \mapsto \rho_0$, $t \mapsto \rho_1$. Every element of the presented group is the value of exactly one *alternating word*, a word in the letters $s$ and $t$ with no inverse letters in which no two neighbouring letters are equal. The element $st$ has infinite order.
+  2. $\langle r, s \mid s^2,\ s r s r \rangle \cong D_\infty$, by $r \mapsto \tau_1$, $s \mapsto \rho_0$. Every element is $r^k s^j$ for exactly one pair $(k, j)$ with $k \in \mathbb{Z}$ and $j \in \lbrace 0, 1 \rbrace$. The element $r$ has infinite order, and every element $r^k s$ has order $2$.
+
+  These are the presentations of $D_n$ in [[grp.free.dihedral-presentation]] with the relator that bounds the rotation deleted.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 294
+  last: 305
+references:
+- grp.free.dihedral-presentation
+- grp.zoo.infinite-dihedral

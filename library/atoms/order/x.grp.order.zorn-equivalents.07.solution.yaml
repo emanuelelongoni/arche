@@ -1,0 +1,29 @@
+id: x.grp.order.zorn-equivalents.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** B, E, G, D, A, F, I. Lines C and H do not belong.
+
+  This is the only order that respects what each line uses. B defines towers, which E needs. E defines $M$, which G is about. D uses that $M$ is a tower, which G proves, so D follows G. A uses that $M$ is a chain (D) and has the third closure property (G). F uses $m$ (A) and the second closure property (G). I combines F with $m \le f(m)$ and uses $a \in M$. So B, E, G, D, A, F, I is forced, each line needing the one before it. Line C assumes that $f$ is order-preserving, which is not a hypothesis, and is not used. Line H assumes that $P$ is finite, which is not a hypothesis either; for finite $P$ it would give a different, shorter proof.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 743
+  last: 768
+solves: x.grp.order.zorn-equivalents.07
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]]: line E defines $M$ as the smallest tower, the intersection
+    of all of them.'
+references:
+- grp.foundations.generated-subgroup
+- grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+- tech.define-the-smallest-such-object
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]]: line E defines $M$ as the smallest tower, the intersection
+    of all of them.'
+  related_uses:
+  - '[[grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain]], whose Steps 1 and 4 these lines are;
+    [[grp.foundations.generated-subgroup]], where the smallest subgroup containing a set is defined in
+    the same way.'

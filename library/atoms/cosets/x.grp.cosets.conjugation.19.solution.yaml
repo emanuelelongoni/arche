@@ -1,0 +1,30 @@
+id: x.grp.cosets.conjugation.19.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) An element of $HK$ is $hk$ with $h \in H$, $k \in K$, and $g h k g^{-1} = (g h g^{-1})(g k g^{-1})$, inserting $g^{-1} g$ between $h$ and $k$. So $g(HK)g^{-1} \subseteq (gHg^{-1})(gKg^{-1})$; conversely every $(g h g^{-1})(g k g^{-1})$ is $g h k g^{-1}$. This is part 7 of [[grp.cosets.conjugation-preserves-structure]] with $S = H$ and $T = K$.
+
+  (b) If $HK$ is a subgroup, then by (a) $(gHg^{-1})(gKg^{-1})$ is its conjugate $g(HK)g^{-1}$, a subgroup by [[grp.cosets.conjugate-subgroup]]. For the second claim, by (a) applied to $HK$ and to $KH$, the equation $(gHg^{-1})(gKg^{-1}) = (gKg^{-1})(gHg^{-1})$ is $g(HK)g^{-1} = g(KH)g^{-1}$, and conjugation by $g$ is one-to-one on subsets, so it is equivalent to $HK = KH$. (Since $HK$ is a subgroup exactly when $HK = KH$, by [[grp.cosets.product-is-subgroup]], the two claims say the same thing.)
+
+  (c) $(2\,3) H (2\,3)^{-1} = \langle (1\,3) \rangle$ and $(2\,3) K (2\,3)^{-1} = \langle (1\,2) \rangle$. So $(2\,3) HK (2\,3)^{-1} = KH$: conjugating by $(2\,3)$ exchanges the two product sets, both of four elements, and neither is a subgroup.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 915
+  last: 936
+solves: x.grp.cosets.conjugation.19
+techniques: []
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.join-of-permuting-family
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Part (a) inserts $g^{-1} g$ between factors; part (b) carries an equation
+    of sets across the bijection $c_g$.
+  related_uses:
+  - '[[grp.cosets.product-is-subgroup]] and [[grp.cosets.product-formula]]; subgroups with $HK = KH$ are
+    studied in [[grp.cosets.permutable-subgroups]], and families of them in [[grp.cosets.join-of-permuting-family]].'

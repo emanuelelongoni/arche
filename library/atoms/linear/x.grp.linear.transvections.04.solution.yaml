@@ -1,0 +1,30 @@
+id: x.grp.linear.transvections.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F, G; the lines X and Y do not belong.
+
+  B uses the equation of A, and C uses the equation of B. D needs $N^2 = 0$, which C provides. E concludes from D, using part 1 of [[grp.linear.transvection-properties]]. F says "the same characterisation", which names the one used in E, and uses the equation of B; G finishes F. Line X is false: $\det g = 1$ says that the product of the eigenvalues is $1$, not that each is $1$ ($\mathrm{diag}(2, 2^{-1})$ over $\mathbb{Q}$ has determinant $1$ and trace $5/2$). Line Y is false: $E_{12}(1) - I = e_{12}$ is non-zero with square $0$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 547
+  last: 572
+solves: x.grp.linear.transvections.04
+techniques: []
+references:
+- grp.linear.false-unipotent-is-a-transvection
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.transvection-properties
+- x.grp.linear.transvections.02
+annotations:
+  technique_note:
+  - None from the registry. The proof combines the Cayley–Hamilton identity with the characterisation
+    of transvections.
+  related_uses:
+  - The witness of [[grp.linear.false-unipotent-is-a-transvection]] shows that for $3 \times 3$ matrices
+    unipotence (characteristic polynomial $(x - 1)^3$) is weaker than $N^2 = 0$; [[grp.linear.fixed-points-of-mobius-maps]]
+    sorts the elements of $PGL_2(F)$ by their fixed points on the projective line, the eigenlines of a
+    representing matrix, and by this exercise the elements other than the identity with exactly one fixed
+    point are the images of transvections (if $g \ne \lambda I$ has the repeated eigenvalue $\lambda \in
+    F$, then $\lambda^{-1} g$ has determinant $1$ and trace $2$); [[x.grp.linear.transvections.02]].

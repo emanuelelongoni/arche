@@ -1,0 +1,17 @@
+id: grp.abelian.eg-a4-not-clt
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example ($A_4$ is not CLT).** $A_4$ has order $12$ and no subgroup of order $6$.
+
+  Suppose $H \le A_4$ with $|H| = 6$. Then $H$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $A_4 / H$ has order $2$. Hence $(gH)^2 = H$, that is $g^2 \in H$, for every $g \in A_4$. Every $3$-cycle $x$ is a square: $x^3 = e$, so $x = x^4 = (x^2)^2$, and $x^2 \in A_4$. So $H$ contains all eight $3$-cycles and $e$, which is nine elements, more than $6$. This contradiction proves the claim, which is [[grp.permutations.a4-no-subgroup-of-order-6]].
+
+  The orders of subgroups of $A_4$ are $1, 2, 3, 4, 12$ (the table in the opening pair). The centre of $A_4$ is $\lbrace e \rbrace$: the elements commuting with $(1\,2\,3)$ are its three powers, so no double transposition is central, and the elements commuting with $(1\,2)(3\,4)$ are the four elements of $V$, so no $3$-cycle is central. So $[A_4 : Z(A_4)] = 12$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 267
+  last: 273
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6

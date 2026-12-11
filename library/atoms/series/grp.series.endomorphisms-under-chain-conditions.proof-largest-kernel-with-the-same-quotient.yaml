@@ -1,0 +1,35 @@
+id: grp.series.endomorphisms-under-chain-conditions.proof-largest-kernel-with-the-same-quotient
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1: a largest normal subgroup whose quotient is still $G$.**
+
+  *Idea.* Among the normal subgroups $K$ with $G/K \cong G$ take a maximal one. A surjective endomorphism with a non-trivial kernel, moved to $G/K$, would produce a larger one.
+
+  Let $G$ satisfy Max-n and let $f : G \to G$ be a surjective homomorphism with kernel $L$. Let $\mathcal{K}$ be the set of normal subgroups $K$ of $G$ with $G/K \cong G$. It contains $1$. By Max-n in the form (b), $\mathcal{K}$ has a maximal member $K$; let $\theta : G/K \to G$ be an isomorphism and $\pi : G \to G/K$ the projection. The composite
+
+  $$q = f \circ \theta \circ \pi : G \to G$$
+
+  is a surjective homomorphism, as a composite of three. Let $M = \ker q$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/M \cong G$, so $M \in \mathcal{K}$. Also $K = \ker \pi \le M$. As $K$ is a maximal member of $\mathcal{K}$, $M = K$.
+
+  Now let $x \in L$. Since $\theta \circ \pi$ is surjective, $x = \theta(\pi(g))$ for some $g \in G$. Then $q(g) = f(x) = e$, so $g \in M = K$, so $\pi(g)$ is the identity of $G/K$ and $x = \theta(\pi(g)) = e$. So $L = 1$. $\blacksquare$
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 382
+  last: 399
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.series.chain-conditions]] (form (b)).'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.homs.first-isomorphism]], [[grp.series.chain-conditions]] (form (b)).'
+legacy_target: grp.series.endomorphisms-under-chain-conditions
+references:
+- grp.homs.first-isomorphism
+- grp.series.chain-conditions
+- tech.choose-an-extremal-object
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.series.chain-conditions]] (form (b)).'
+  packaging:
+  - 'A maximal member and a contradiction to its maximality, here reached directly as $M = K$: [[tech.choose-an-extremal-object]].'

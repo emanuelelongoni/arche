@@ -1,0 +1,27 @@
+id: x.grp.cosets.poincare.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step 3. Its claim that the product set $HK$ is a subgroup follows from nothing before it and is false in general, so the index $[HK : K]$ has no meaning in general. Step 4 is a valid deduction from step 3, and step 5 from steps 1 to 4. In the witness below their claims are false too, but only because they rest on step 3: they are not where the argument goes wrong.
+
+  Step 2 is [[grp.cosets.index-of-intersection]], and step 1 is the tower law, so both are right. The conclusion is false: in $S_3$, with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, $[S_3 : H \cap K] = 6$ does not divide $9$. Here $HK$ has $4$ elements, two cosets of $K$, and $4$ does not divide $6$, so $HK$ is not a subgroup by Lagrange's theorem. When $HK$ is a subgroup, steps 3 to 5 are correct, and the argument is the proof of [[grp.cosets.index-of-intersection-divides]].
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 578
+  last: 599
+solves: x.grp.cosets.poincare.07
+techniques: []
+references:
+- grp.cosets.false-product-is-subgroup
+- grp.cosets.false-product-size-divides-means-subgroup
+- grp.cosets.index-of-intersection
+- grp.cosets.index-of-intersection-divides
+- grp.cosets.product-is-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by asking where the argument treats a product set as a subgroup,
+    and the witness is taken from [[grp.cosets.false-product-is-subgroup]].
+  related_uses:
+  - '[[grp.cosets.false-product-size-divides-means-subgroup]] and [[grp.cosets.product-is-subgroup]] are
+    about the same gap between a product set and a subgroup.'

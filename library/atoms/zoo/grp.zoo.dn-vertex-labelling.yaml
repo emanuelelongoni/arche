@@ -1,0 +1,23 @@
+id: grp.zoo.dn-vertex-labelling
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the labels modulo $n$).** Let $n \ge 3$. For a symmetry $g$ of $P_n$ let $\pi_g$ be the permutation of $\mathbb{Z}/n$ with $g(v_x) = v_{\pi_g(x)}$.
+
+  1. $g \mapsto \pi_g$ is an injective homomorphism from $D_n$ to the group of permutations of $\mathbb{Z}/n$. Its image is the set of the $2n$ maps $x \mapsto \varepsilon x + b$ with $\varepsilon = \pm 1$ and $b \in \mathbb{Z}/n$, which is therefore a group isomorphic to $D_n$.
+  2. $\pi_\rho(x) = x + 1$ and $\pi_\sigma(x) = -x$. More generally $\pi_{\rho^k}(x) = x + k$ and $\pi_{\sigma\rho^k}(x) = -x - k$.
+  3. Number the vertices $1, 2, \dots, n$ clockwise from the top instead (so vertex $v_x$ gets the number $x + 1$). Then, as elements of $S_n$,
+
+  $$\rho = (1\ 2\ \cdots\ n), \qquad \sigma = \prod_{2 \le j < \frac{n}{2} + 1} (j\ \ \ n + 2 - j),$$
+
+  a product of disjoint transpositions, one for each integer $j$ with $2 \le j < \tfrac{n}{2} + 1$. The first is $(2\ \ n)$ and the last is $\left(\tfrac{n}{2}\ \ \tfrac{n}{2}+2\right)$ for even $n$ and $\left(\tfrac{n+1}{2}\ \ \tfrac{n+3}{2}\right)$ for odd $n$. For $n = 3, 4, 5, 6$ this gives $\sigma = (2\,3)$, $(2\,4)$, $(2\,5)(3\,4)$ and $(2\,6)(3\,5)$.
+
+  For even $n$ the reflection $\sigma$ fixes the numbers $1$ and $\tfrac{n}{2} + 1$ and is a product of $\tfrac{n}{2} - 1$ transpositions; for odd $n$ it fixes only $1$ and is a product of $\tfrac{n-1}{2}$ transpositions.
+
+  With labels in $\mathbb{Z}/n$ adjacency is $x \mapsto x \pm 1$ and no case needs separate treatment at the end of the list of vertices; that is the reason for preferring the labels $0, \dots, n-1$ in proofs.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 179
+  last: 193
+references: []

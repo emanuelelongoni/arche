@@ -1,0 +1,13 @@
+id: grp.order.eg-relation-monoid
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the monoid of relations).** Let $X$ be a set and $\mathrm{Rel}(X)$ the set of relations on $X$. Composition of relations is associative: $(P \circ Q) \circ R$ and $P \circ (Q \circ R)$ both consist of the pairs $(x, w)$ for which there are $y, z$ with $x \mathrel{R} y$, $y \mathrel{Q} z$ and $z \mathrel{P} w$. The identity relation $\Delta_X$ satisfies $\Delta_X \circ R = R = R \circ \Delta_X$. So $\mathrm{Rel}(X)$ is a monoid. Its invertible elements are exactly the graphs of the bijections of $X$, so its group of units is isomorphic to the symmetric group on $X$, through the map sending a bijection to its graph.
+
+  Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is the converse relation. Conversely suppose $Q \circ R = \Delta_X = R \circ Q$. For each $x$, $(x, x) \in Q \circ R$ gives some $y$ with $x \mathrel{R} y$, so $R$ is total. Now let $x \mathrel{R} y$ and $x \mathrel{R} y'$. From $(y, y) \in R \circ Q$ there is $z$ with $y \mathrel{Q} z$ and $z \mathrel{R} y$. Then $x \mathrel{R} y$ and $y \mathrel{Q} z$ put $(x, z)$ in $Q \circ R = \Delta_X$, so $z = x$ and $y \mathrel{Q} x$. Then $y \mathrel{Q} x$ and $x \mathrel{R} y'$ put $(y, y')$ in $R \circ Q = \Delta_X$, so $y = y'$. So $R$ is single-valued, the graph of a map $f$. The same argument with $R$ and $Q$ exchanged makes $Q$ the graph of a map $g$, and then $g \circ f = \mathrm{id}_X = f \circ g$, so $f$ is a bijection. On a set of two elements there are $2^4 = 16$ relations and $2$ of them are invertible; on a set of three elements, $512$ and $6$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 384
+  last: 388
+references: []

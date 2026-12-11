@@ -1,0 +1,15 @@
+id: grp.zoo.eg-dihedral-inside-affine-group
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (the dihedral group inside the affine group).** Take $U = \lbrace 1, -1 \rbrace$, the subgroup of order $2$ of $\mathbb{F}_p^\times$, for an odd prime $p$. Then $G_U$ is the set of $2p$ maps $x \mapsto \pm x + k$. Put $r = t_1$ and $s = m_{-1}$: $r$ has order $p$, $s$ has order $2$, and $s r s^{-1} = t_{-1} = r^{-1}$ by (F3). Label the vertices of a regular $p$-gon $0, 1, \dots, p - 1$ in order round the polygon; then by [[grp.zoo.dn-vertex-labelling]] the symmetries of the polygon act on the labels exactly as the maps $x \mapsto \pm x + k$, so $G_U \cong D_p$. The $p$ maps $x \mapsto -x + k$ are the reflections; each fixes exactly one label, $k/2$, and the line of the reflection passes through that vertex.
+
+  - For $p = 5$ this is the subgroup $D$ of order $10$ of $F_{20}$, with $5$ elements of order $2$ and $4$ of order $5$.
+  - For $p = 7$ it is a subgroup of order $14$ of $\mathrm{Aff}(\mathbb{F}_7)$, which has order $42$. It meets $C_7 \rtimes C_3$ only in the translations, because $-1 \notin \lbrace 1, 2, 4 \rbrace$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 458
+  last: 463
+references:
+- grp.zoo.dn-vertex-labelling

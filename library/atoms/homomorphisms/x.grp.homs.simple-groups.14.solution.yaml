@@ -1,0 +1,32 @@
+id: x.grp.homs.simple-groups.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* $G = V_4 = \lbrace e, a, b, ab \rbrace$ with $M_1 = \langle a \rangle$, $M_2 = \langle b \rangle$, $M_3 = \langle ab \rangle$. Each has index $2$, so each is maximal normal. Their intersection is $D = \lbrace e \rbrace$, so $G/D$ has $4$ elements, while the product of the three quotients has $2^3 = 8$.
+
+  *What is true.* The map is always a well-defined injective homomorphism: $g \mapsto (gM_1, gM_2, gM_3)$ is a homomorphism into the direct product with kernel $M_1 \cap M_2 \cap M_3 = D$, so by the first isomorphism theorem $G/D$ is isomorphic to its image. Only surjectivity fails. For two subgroups it follows from $M_1 M_2 = G$ ([[grp.homs.two-maximal-normal]]); for three it would need $(M_1 \cap M_2) M_3 = G$, and here $M_1 \cap M_2 = \lbrace e \rbrace$, so $(M_1 \cap M_2) M_3 = M_3$. In $C_{30}$ with its subgroups of index $2$, $3$ and $5$ the map is an isomorphism, since $G/D$ then has order $30 = 2 \cdot 3 \cdot 5$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 837
+  last: 854
+solves: x.grp.homs.simple-groups.14
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]]: the map into the product of the three quotients,
+    with kernel the intersection.'
+references:
+- grp.homs.two-maximal-normal
+- grp.pgroups.elementary-abelian
+- grp.products.crt
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]]: the map into the product of the three quotients, with
+    kernel the intersection.'
+  related_uses:
+  - '[[grp.products.crt]] is the case of cyclic groups with coprime indices; [[grp.homs.two-maximal-normal]],
+    part 3. Seen as a plane over $\mathbb{F}_2$, $V_4$ has its three subgroups of index $2$ as its three
+    lines, any two of which already meet in $0$ ([[grp.pgroups.elementary-abelian]]).'

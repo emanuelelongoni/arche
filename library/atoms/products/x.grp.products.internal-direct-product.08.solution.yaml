@@ -1,0 +1,37 @@
+id: x.grp.products.internal-direct-product.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) True. (e) False.
+
+  (a) $N_1$ is a subgroup of $H_1$ and of $H_2$, so $N_1 \subseteq H_1 \cap H_2 = \lbrace e \rbrace$; likewise $N_2 = \lbrace e \rbrace$. Both sides are $H_1 \times H_2$, up to the isomorphisms $H_i \cong H_i/\lbrace e \rbrace$. The statement is true and says nothing.
+
+  (b) With $H = H_1 = H_2$ the two sides are $H/N_1 \times H/N_2$ and $H/N_2 \times H/N_1$, which are isomorphic by swapping the factors ([[grp.products.product-commutative-associative]]).
+
+  (c) With $N_1 = N_2$ the two sides are the same group.
+
+  (d) Each side has order $|H_1/N_1| \cdot |H_2/N_2| = |H_1| \cdot |H_2| / (|N_1| \cdot |N_2|)$, by Lagrange's theorem, and the same holds for the other side. So both sides have the same order, here $1$, $2$ or $3$. Up to isomorphism there is only one group of each of these orders (a group of prime order is cyclic, [[grp.cosets.prime-order-cyclic]]), so the sides are isomorphic.
+
+  (e) The witness of [[grp.products.false-swapping-denominators]] has $N_1 = \lbrace e \rbrace \le N_2$: inside $C_4 = \langle c \rangle$, $H_1 = C_4$, $H_2 = N_2 = \langle c^2 \rangle$, and the two sides are $C_4$ and $C_2 \times C_2$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 655
+  last: 684
+solves: x.grp.products.internal-direct-product.08
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]].'
+references:
+- grp.cosets.prime-order-cyclic
+- grp.products.false-swapping-denominators
+- grp.products.product-commutative-associative
+- grp.products.quotient-of-internal-product
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]].'
+  related_uses:
+  - Part (a) is the setting of [[grp.products.quotient-of-internal-product]], where the true statement
+    has $N_i \trianglelefteq H_i$ only; part (d) is the reason the witness in [[grp.products.false-swapping-denominators]]
+    is the smallest one.

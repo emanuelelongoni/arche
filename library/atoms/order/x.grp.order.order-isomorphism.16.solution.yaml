@@ -1,0 +1,36 @@
+id: x.grp.order.order-isomorphism.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) ${\downarrow} a = \lbrace a \rbrace$, ${\downarrow} b = \lbrace b \rbrace$, ${\downarrow} c = \lbrace a, b, c \rbrace$, ${\downarrow} d = \lbrace b, d \rbrace$. (b) $1, 2, 4, 3, 6, 12 \mapsto \varnothing, \lbrace 2 \rbrace, \lbrace 2, 4 \rbrace, \lbrace 3 \rbrace, \lbrace 2, 3 \rbrace, \lbrace 2, 3, 4 \rbrace$, subsets of $\lbrace 2, 3, 4 \rbrace$. (c) $2^i 3^j \mapsto (i, j) \in \lbrace 0, 1, 2 \rbrace \times \lbrace 0, 1 \rbrace$.
+
+  (a) Among the four down-sets the inclusions between distinct ones are $\lbrace a \rbrace \subseteq \lbrace a, b, c \rbrace$, $\lbrace b \rbrace \subseteq \lbrace a, b, c \rbrace$ and $\lbrace b \rbrace \subseteq \lbrace b, d \rbrace$, and no others ($\lbrace a \rbrace \not\subseteq \lbrace b, d \rbrace$, and the two sets with three and two elements are not nested). These match the three relations $a < c$, $b < c$, $b < d$, as [[grp.order.down-set-embedding]] says they must.
+
+  (b) Send $d$ to the set $S(d)$ of prime powers greater than $1$ that divide $d$ and lie in $\lbrace 2, 3, 4 \rbrace$. If $d \mid d'$, every element of $S(d)$ divides $d'$, so $S(d) \subseteq S(d')$. Conversely $d$ is the product of the largest power of $2$ and the largest power of $3$ dividing it, each of which is $1$ or lies in $S(d)$; if $S(d) \subseteq S(d')$ both divide $d'$, and being coprime their product $d$ divides $d'$. The six sets listed are distinct, so the map is an order embedding onto a family of six subsets of $\lbrace 2, 3, 4 \rbrace$. A two-element set has only four subsets, and an order embedding is injective, so no family of its subsets has six members.
+
+  (c) This is [[grp.order.eg-divisors-as-exponent-vectors]] for $12 = 2^2 \cdot 3$, and it is onto the product.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 883
+  last: 902
+solves: x.grp.order.order-isomorphism.16
+techniques:
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they
+    represent a divisor by the prime powers below it.'
+references:
+- grp.order.distributive-lattice
+- grp.order.down-set-embedding
+- grp.order.eg-divisors-as-exponent-vectors
+- grp.permutations.cayley
+- tech.read-the-hasse-diagram
+annotations:
+  technique_note:
+  - '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they represent
+    a divisor by the prime powers below it.'
+  related_uses:
+  - The prime powers in (b) are the elements of $D(12)$ other than $1$ that are not the supremum of two
+    strictly smaller elements, and every element is the supremum of those below it. For finite distributive
+    lattices ([[grp.order.distributive-lattice]]) this leads to a representation by sets (Birkhoff's theorem),
+    not proved in this library. Representing an abstract structure concretely is also the theme of [[grp.permutations.cayley]].

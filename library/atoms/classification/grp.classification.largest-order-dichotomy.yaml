@@ -1,0 +1,21 @@
+id: grp.classification.largest-order-dichotomy
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (what the largest order of an element says).** Let $G$ be a finite group with $|G| > 1$, let $m$ be the largest order of an element of $G$, and let $a \in G$ have order $m$.
+
+  1. If $m = |G|$, then $G = \langle a \rangle$ is cyclic, and $G \cong C_{|G|}$.
+  2. If $m = 2$, then every element other than $e$ is an involution, $G$ is abelian, and $|G|$ is a power of $2$.
+  3. If $|G| = 2m$, then $\langle a \rangle$ is a normal subgroup of index $2$, and every $b \in G$ outside $\langle a \rangle$ satisfies
+  $b^2 \in \langle a \rangle$ and $b a b^{-1} = a^t$ for some whole number $t$ with $t^2 \equiv 1 \pmod m$.
+
+  Part 3 does not use that $m$ is the *largest* order: it holds for any element of order $|G|/2$. The hypothesis matters when a branch is closed, because an element of order larger than $m$ is then a contradiction.
+
+  The lesson calls this theorem *the dichotomy* for short, after the fork it sets up for orders at most $7$: in every group of such an order, an element of the largest order either generates the group or generates a subgroup of index $2$ (by the theorem on those groups below, each is cyclic, $V_4$ or $S_3$). The fork first fails at order $8$, for $C_2 \times C_2 \times C_2$, where $m = 2$ and $\langle a \rangle$ has index $4$; only part 2 applies to it. The three parts are not a partition of all finite groups. They overlap: a group of order $4$ with $m = 2$ falls under both part 2 and part 3. And they do not cover every group: in $C_3 \times C_3$, of order $9$, every element other than the identity has order $3$, so $m = 3$, which is neither $9$, nor $2$, nor $9/2$, and no part applies. It is the smallest such group: each group of order at most $7$ falls under part 1 or part 3, and each of the five groups of order $8$ ([[grp.classification.order-8]]) has $m = 8$, $m = 4$ or $m = 2$. In $A_4$, of order $12$, also $m = 3$ and no part applies.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 130
+  last: 141
+references:
+- grp.classification.order-8

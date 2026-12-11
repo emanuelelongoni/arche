@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.class-two.07.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** C, F, D, H, A, E. Lines B and G do not belong.
+
+  C defines the word $w$. F refers to "$w$" and gives the replacement rule, so it comes after C. D speaks of "such replacements" and defines $P$, so it follows F. H begins "to find $P$", so it follows D. A says "in the same way", referring to the count of H. E sums the counts of H and A. Line B is false: a replacement exchanges two adjacent letters only. Line G is false: a replacement keeps the length of the word.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 587
+  last: 615
+solves: x.grp.nilpotent.class-two.07
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.class-two-identities.proof-count-the-inversions
+- grp.nilpotent.eg-d8-not-bilinear
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - The case of two letters is [[grp.nilpotent.class-two-identities.proof-count-the-inversions]]. For
+    class $3$ and higher the collected factors are no longer central, and collecting them is the start
+    of P. Hall's collection process; [[grp.nilpotent.eg-d8-not-bilinear]] shows the two-letter formula
+    already failing in class $3$.

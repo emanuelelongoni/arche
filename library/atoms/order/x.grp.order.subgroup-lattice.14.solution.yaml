@@ -1,0 +1,44 @@
+id: x.grp.order.subgroup-lattice.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace 0 \rbrace$; $\mathbb{Z}$. (b) $\mathbb{Q}/\mathbb{Z}$. (c) No coatom exists; the only atom is $P_1$, of order $p$. (d) $\mathbb{Q}$.
+
+  (a) A non-zero integer $x$ is divisible by $3^k$ only for $3^k \le |x|$, so it misses some $3^k\mathbb{Z}$; and $0$ lies in all of them. The join of the $p\mathbb{Z}$ contains $2\mathbb{Z} \vee 3\mathbb{Z} = \gcd(2, 3)\mathbb{Z} = \mathbb{Z}$ ([[grp.order.eg-subgroups-of-z]]).
+
+  (b) Each element $\tfrac{a}{b} + \mathbb{Z}$ with $b \ge 1$ has finite order, dividing $b$, so it lies in the finite cyclic subgroup it generates. The join contains every element, so it is $\mathbb{Q}/\mathbb{Z}$, although each finite subgroup is proper.
+
+  (c) The proper subgroups of $C_{p^\infty}$ are the $P_m$ ([[grp.order.subgroups-form-a-chain]]), and $P_m \subsetneq P_{m+1} \subsetneq C_{p^\infty}$; so no proper subgroup is covered by $C_{p^\infty}$, that is, there is no coatom, and $C_{p^\infty}$ has no maximal subgroup. The subgroups of order $p$ cover $\lbrace 0 \rbrace$, and $P_1$ is the only one.
+
+  (d) Every rational is $\tfrac{a}{n}$ with $n \ge 1$, so it lies in $\tfrac{1}{n}\mathbb{Z}$. The family is directed: $\tfrac{1}{m}\mathbb{Z}$ and $\tfrac{1}{n}\mathbb{Z}$ both lie in $\tfrac{1}{mn}\mathbb{Z}$, so the join is the union ([[grp.order.join-of-subgroups]], statement 5), which is $\mathbb{Q}$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 936
+  last: 962
+solves: x.grp.order.subgroup-lattice.14
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]] in (d), where two members of the family
+    lie in a third, so the join is the union. [[tech.test-against-infinite-groups]]: in (a), (b) and (c)
+    infinite meets and joins behave unlike finite ones.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]] in (d), where two members of the family
+    lie in a third, so the join is the union. [[tech.test-against-infinite-groups]]: in (a), (b) and (c)
+    infinite meets and joins behave unlike finite ones.'
+references:
+- grp.order.eg-subgroups-of-z
+- grp.order.false-every-group-has-maximal-subgroup
+- grp.order.join-of-subgroups
+- grp.order.pair-z-and-prufer
+- grp.order.subgroups-form-a-chain
+- grp.zoo.q-no-minimal-or-maximal-subgroup
+- tech.finitely-many-elements-lie-in-one-member
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.finitely-many-elements-lie-in-one-member]] in (d), where two members of the family lie in
+    a third, so the join is the union. [[tech.test-against-infinite-groups]]: in (a), (b) and (c) infinite
+    meets and joins behave unlike finite ones.'
+  related_uses:
+  - '[[grp.order.pair-z-and-prufer]]; [[grp.order.false-every-group-has-maximal-subgroup]]; [[grp.zoo.q-no-minimal-or-maximal-subgroup]].'

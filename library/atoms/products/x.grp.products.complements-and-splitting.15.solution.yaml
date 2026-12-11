@@ -1,0 +1,38 @@
+id: x.grp.products.complements-and-splitting.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Choose $x \in G$ with $xN$ a generator of $G/N$, and let $a$ be the order of $x$. Since $x^a = e$, $(xN)^a = N$, so the order $m$ of $xN$ divides $a$; write $a = mb$. The element $x^m$ lies in $N$, because $(xN)^m = N$, and it has order $b$, because $(x^m)^j = e$ exactly when $a = mb$ divides $mj$. So $b$ divides $|N|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), and $\gcd(b, m) = 1$.
+
+  Put $y = x^b$. Its order is $a / \gcd(a, b) = mb / b = m$ ([[grp.foundations.order-of-power]]), and $yN = (xN)^b$ generates $G/N$ because $\gcd(b, m) = 1$. If $y^k \in N$ then $(yN)^k = N$, so $m$ divides $k$ and $y^k = e$; so $\langle y \rangle \cap N = \lbrace e \rbrace$. Finally $|\langle y \rangle| \cdot |N| = m |N| = |G|$, so $\langle y \rangle$ is a complement ([[grp.products.semidirect-finite-criterion]]).
+
+  For the second statement: a group of prime order $p$ is cyclic, and $\gcd(p, |N|) = 1$ when $p$ does not divide $|N|$. $\blacksquare$
+
+  *Example.* In $C_{12}$, written additively, with $N = \langle 4 \rangle$ of order $3$: $x = 1$ has order $12$, $xN$ has order $4$, $b = 3$, and $y = 3$ generates the complement $\langle 3 \rangle$ of order $4$.
+
+  The prime index case can also be done with an element of order $p$: by Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has one, and it cannot lie in $N$, so it generates a complement.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 843
+  last: 864
+solves: x.grp.products.complements-and-splitting.15
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.products.false-cyclic-quotient-splits
+- grp.products.infinite-cyclic-quotient-splits
+- grp.products.semidirect-finite-criterion
+- grp.solvable.schur-zassenhaus
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - This is the case of a cyclic quotient of [[grp.solvable.schur-zassenhaus]]. Without the coprimality
+    the statement fails, as $C_4$ shows ([[grp.products.false-cyclic-quotient-splits]]); and for an infinite
+    cyclic quotient no coprimality is needed ([[grp.products.infinite-cyclic-quotient-splits]]).

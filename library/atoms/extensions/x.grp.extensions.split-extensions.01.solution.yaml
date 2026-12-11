@@ -1,0 +1,35 @@
+id: x.grp.extensions.split-extensions.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $4$, $2$, $0$. (b) $9$, $3$, $3$. (c) $16$, $4$, $2$.
+
+  In each case the quotient has order $2$, say $\lbrace e, x \rbrace$, and there are two cosets of $N$, each with $|N|$ elements. A section chooses one element of each coset: $|N|^2$ sections. A normalised one must choose $e$ in $N$: $|N|$ of them. A homomorphic section is normalised, and then the only condition left is $s(x)s(x) = s(x^2) = s(e) = e$; the products involving $e$ hold automatically. So the homomorphic sections correspond to the elements of order $2$ in the coset $\pi^{-1}(x)$.
+
+  (a) $|N| = 2$. The coset is $\lbrace 1, 3 \rbrace$, both of order $4$: no homomorphic section.
+  (b) $|N| = 3$. The coset is the set of three transpositions, each of order $2$: three homomorphic sections.
+  (c) $|N| = 4$. The coset is $\lbrace (0,1), (1,1), (2,1), (3,1) \rbrace$; the elements of order $2$ are $(0, 1)$ and $(2, 1)$, while $(1, 1)$ and $(3, 1)$ have order $4$. Two homomorphic sections.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 314
+  last: 337
+solves: x.grp.extensions.split-extensions.01
+techniques:
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]]: a homomorphic section is found by lifting the generator of
+    the quotient and checking that its one relation, $x^2 = e$, still holds for the lift.'
+references:
+- grp.extensions.factor-set
+- grp.extensions.pair-d4-and-q8-over-c4
+- grp.extensions.split-iff-complement
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]]: a homomorphic section is found by lifting the generator of the quotient
+    and checking that its one relation, $x^2 = e$, still holds for the lift.'
+  related_uses:
+  - The two homomorphic sections in (c) give two complements, $\langle (0, 1) \rangle$ and $\langle (2,
+    1) \rangle$, as [[grp.extensions.split-iff-complement]] predicts; the same count by elements of order
+    $2$ settles [[grp.extensions.pair-d4-and-q8-over-c4]]. Sections that are not homomorphic are measured
+    by their factor sets in [[grp.extensions.factor-set]].

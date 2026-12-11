@@ -1,0 +1,35 @@
+id: x.grp.extensions.burnside-normal-complement.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (c), (e), (h), (a), (d), (g). Lines (b) and (f) do not belong.
+
+  *Why this order is forced.* (c) introduces $u$, $x$ and $c$. (e) splits $u$, which needs $u$. (h) uses $w$ from (e) and rewrites $c$. (a) uses the form of $c$ from (h). (d) concludes $c \in K \cap P$ and needs $c \in K$ from (a). (g) needs $c \in K \cap P$ from (d). The facts used along the way are that $G = KP$ and $K \cap P = \lbrace e \rbrace$, from the proposition in [[grp.extensions.normal-p-complement]].
+
+  *Why (b) and (f) are wrong.* (b) confuses "$P$ is abelian", a statement about pairs of elements of $P$, with "$N_G(P)$ centralises $P$"; $u$ need not lie in $P$. That confusion is the whole content of Burnside's theorem. (f) is true of $c$ but does not make $c$ trivial: it only says $c$ is a $p'$-element. The point of (d) is that $c$ is also in $P$.
+
+  So for abelian $P$, Burnside's theorem has a converse: $G$ has a normal $p$-complement if and only if $P \le Z(N_G(P))$. In line (e), $k = u w^{-1}$ lies in $N_G(P) \cap K$; so $N_G(P) = (N_G(P) \cap K)\, P$, and since its two factors are normal in $N_G(P)$ and meet only in $e$, $N_G(P) = (N_G(P) \cap K) \times P$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 472
+  last: 500
+solves: x.grp.extensions.burnside-normal-complement.02
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie
+    in $K$ and once to lie in $P$. Here only $K$ is normal, and $u$ normalises $P$, which is all that
+    the second bracketing needs.'
+references:
+- grp.extensions.normal-p-complement
+- grp.products.internal-direct-product
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie in $K$
+    and once to lie in $P$. Here only $K$ is normal, and $u$ normalises $P$, which is all that the second
+    bracketing needs.'
+  related_uses:
+  - The same trap gives that two normal subgroups with trivial intersection commute elementwise, used
+    in [[grp.products.internal-direct-product]]; and the converse question is the subject of Exercise
+    3.

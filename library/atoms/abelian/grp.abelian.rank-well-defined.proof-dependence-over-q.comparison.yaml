@@ -1,0 +1,28 @@
+id: grp.abelian.rank-well-defined.proof-dependence-over-q.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** Proof A attaches to $F$ a finite group built without choices, $F/2F$,
+  and counts it; Proof B embeds $\mathbb{Z}^n$ in $\mathbb{Q}^n$ and borrows the dimension theory of vector
+  spaces over a field of characteristic $0$. They are different ideas: A reduces modulo a prime, B passes
+  to fractions. Proof A uses less of linear algebra (only counting) and its Step 1 already handles an
+  infinite second basis; with dimension theory over the field with two elements in place of counting,
+  it is the route to fact (i) of the remark on infinite bases. Proof B proves more about subsets: an independent
+  subset of a free abelian group of rank $n$ has at most $n$ elements, which is what Exercise 10 needs.
+  Proof A does not directly give this. An independent subset of $k$ elements is a basis of the subgroup
+  $H$ it generates, so $|H/2H| = 2^k$ (Step 2 of Proof A, applied to $H$), and one would like to compare
+  this with $|F/2F| = 2^n$ through the homomorphism $H/2H \to F/2F$, $h + 2H \mapsto h + 2F$, induced
+  by the inclusion (well defined since $2H \le 2F$). But that homomorphism need not be injective, because
+  an element of $H$ can lie in $2F$ without lying in $2H$: for $H = 2\mathbb{Z} \le \mathbb{Z}$ it sends
+  $2 + 4\mathbb{Z}$ to $2 + 2\mathbb{Z}$, the zero of $\mathbb{Z}/2\mathbb{Z}$, so it is the zero map.
+  Proof B''s notion of rank, the largest size of an independent subset, also makes sense for abelian groups
+  that are not free: in $\mathbb{Q}$ it is $1$ ([[grp.abelian.eg-q-has-no-basis]]).'
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 231
+  last: 246
+source_proof_group:
+- grp.abelian.rank-well-defined.proof-count-f-mod-2f
+- grp.abelian.rank-well-defined.proof-dependence-over-q
+references:
+- grp.abelian.eg-q-has-no-basis

@@ -1,0 +1,36 @@
+id: x.grp.linear.projective-line.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False: for every odd $q$, $z \mapsto -z$ is a witness. (The statement becomes true if $q$ is even or the order is greater than $2$; see below.)
+
+  *A lemma.* Let $g \ne 1$ fix a point. If $g$ fixes exactly one point, its order is $p$; if it fixes two, its order divides $q - 1$. Proof: conjugating, which changes neither the order nor the number of fixed points ([[grp.actions.stabilisers-conjugate]]), we may assume $g$ fixes $\infty$, so $g : z \mapsto az + b$ ([[grp.linear.stabilisers-on-the-line]]). If $a \ne 1$, $g$ also fixes $b/(1 - a)$, and conjugating by $z \mapsto z - b/(1-a)$ gives $z \mapsto az$, of order equal to the order of $a$ in $\mathbb{F}_q^\ast$, which divides $q - 1$. If $a = 1$, then $b \ne 0$ and $g$ fixes only $\infty$; $g^j : z \mapsto z + jb$ is the identity exactly when $p$ divides $j$, so $g$ has order $p$.
+
+  (a) Let $g$ have order $p$. If $g$ fixed two points its order would divide $q - 1$, which is prime to $p$. If $g$ fixed no point, every orbit of the group $\langle g \rangle$ of order $p$ on $P^1(\mathbb{F}_q)$ would have size dividing $p$ ([[grp.actions.orbit-stabiliser-finite-count]]) and not $1$, so size $p$, and $p$ would divide $q + 1$; but $q + 1 \equiv 1$ modulo $p$. So $g$ fixes exactly one point.
+
+  (b) *Witness.* Let $q$ be odd. Then $g : z \mapsto -z$ has order $2$, which divides $q + 1$, and fixes $0$ and $\infty$.
+
+  *What is true.* Let $g$ have order $d > 1$ dividing $q + 1$, and suppose $g$ fixes a point. By the lemma, $d = p$ or $d$ divides $q - 1$. The first is impossible since $p$ does not divide $q + 1$. In the second, $d$ divides $\gcd(q - 1, q + 1)$, which divides $2$; so $d = 2$ and $q$ is odd. So for $q$ even, or for $d > 2$, the statement holds.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 621
+  last: 645
+solves: x.grp.linear.projective-line.08
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.stabilisers-on-the-line
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - The three kinds of element are the three kinds of conjugacy class of [[grp.linear.conjugacy-classes-of-gl2]];
+    the argument in (a) is the one behind [[grp.actions.fixed-point-congruence]]; orders dividing $q +
+    1$ come from the cyclic group of Exercise 17.

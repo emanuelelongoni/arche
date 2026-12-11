@@ -1,0 +1,22 @@
+id: grp.foundations.generalised-associativity
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (generalised associativity).** Let $S$ be a semigroup, written multiplicatively, let $n \ge 1$ and let $a_1, \dots, a_n \in S$. Define the *bracketed products* of $a_1, \dots, a_n$, in this order, by recursion on $n$:
+
+  - for $n = 1$ the only bracketed product is $a_1$;
+  - for $n \ge 2$ the bracketed products are the elements $xy$ where, for some $k$ with $1 \le k \le n - 1$, $x$ is a bracketed product of $a_1, \dots, a_k$ and $y$ is a bracketed product of $a_{k+1}, \dots, a_n$.
+
+  Then all bracketed products of $a_1, \dots, a_n$ are equal. In particular each equals the *left-normed product* $L(a_1, \dots, a_n)$, defined by $L(a_1) = a_1$ and $L(a_1, \dots, a_n) = L(a_1, \dots, a_{n-1})\, a_n$ for $n \ge 2$, which is itself a bracketed product: by induction on $n$, since for $n \ge 2$ it is $xy$ with $k = n - 1$, $x = L(a_1, \dots, a_{n-1})$ and $y = a_n$.
+
+  So the product may be written $a_1 a_2 \cdots a_n$ with no brackets, and for $1 \le k < n$,
+
+  $$(a_1 \cdots a_k)(a_{k+1} \cdots a_n) = a_1 \cdots a_n .$$
+
+  For $n = 3$ the theorem is the associative law. For $n = 4$ there are five bracketings, $((a_1 a_2) a_3) a_4$, $(a_1 (a_2 a_3)) a_4$, $(a_1 a_2)(a_3 a_4)$, $a_1 ((a_2 a_3) a_4)$ and $a_1 (a_2 (a_3 a_4))$, and the theorem says they are one element. The order of the factors is kept; only the brackets are dropped. In additive notation the product is written $a_1 + \dots + a_n$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 130
+  last: 143
+references: []

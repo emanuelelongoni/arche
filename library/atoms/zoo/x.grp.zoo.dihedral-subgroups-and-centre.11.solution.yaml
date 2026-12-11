@@ -1,0 +1,38 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Write $n = 2m$ and work in $D_n$ with generators $r, s$. Let $Z = \langle r^m \rangle = \lbrace e, r^m \rbrace$, the centre, by [[grp.zoo.dn-centre]] (for $m = 1$, $D_2$ is abelian and $Z$ is still central). Let $K = \langle r^2, s \rangle = H_{2,0}$, of order $n = 2m$ and isomorphic to $D_{n/2} = D_m$ by [[grp.zoo.dn-subgroups]].
+
+  - $Z$ and $K$ are normal: $Z$ is central, and $K$ has index $2$.
+  - $Z \cap K = \lbrace e \rbrace$: the rotations in $K$ are the even powers $r^{2j}$, and $r^m$ is not one of them, since $m$ is odd and $n$ is even (an even exponent stays even modulo the even number $n$).
+  - $|ZK| = |Z|\,|K| / |Z \cap K| = 2 \cdot 2m = |D_n|$, so $ZK = D_n$.
+
+  So $D_n$ is the internal direct product of $Z \cong C_2$ and $K \cong D_m$ ([[grp.products.internal-direct-product]]), and $D_{2m} \cong C_2 \times D_m$.
+
+  For even $m$ the statement fails: then $r^m = (r^2)^{m/2} \in K$, and $D_{2m}$ has an element of order $2m$ while $C_2 \times D_m$ has none ([[grp.zoo.false-dn-splits-off-its-centre]]).
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 643
+  last: 664
+solves: x.grp.zoo.dihedral-subgroups-and-centre.11
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup
+    that meets it only in $e$ and whose product with it is the whole group.'
+references:
+- grp.classification.order-12
+- grp.products.crt
+- grp.products.internal-direct-product
+- grp.zoo.dn-centre
+- grp.zoo.dn-subgroups
+- grp.zoo.false-dn-splits-off-its-centre
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets
+    it only in $e$ and whose product with it is the whole group.'
+  related_uses:
+  - $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]); the group of the regular hexagon, $D_6 \cong C_2
+    \times S_3$; [[grp.classification.order-12]], where this group appears in the list.

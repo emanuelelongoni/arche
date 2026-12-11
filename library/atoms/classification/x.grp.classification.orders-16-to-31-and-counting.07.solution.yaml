@@ -1,0 +1,25 @@
+id: x.grp.classification.orders-16-to-31-and-counting.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Steps (1) to (4) are correct. Step (5) concludes from one ordered pair $(p, q) = (7, 3)$ that no pair works, but the condition must be checked for both orders. With $p = 3$ and $q = 7$, $3$ divides $7 - 1 = 6$, so the hypothesis of (3) fails. The figure in step (2) shows it too: $\gcd(21, 12) = 3$. The conclusion is false: $C_7 \rtimes C_3$, with twist $2$, is a non-abelian group of order $21$ ([[grp.classification.eg-order-21]]).
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 624
+  last: 645
+solves: x.grp.classification.orders-16-to-31-and-counting.07
+techniques: []
+references:
+- grp.classification.eg-order-21
+- grp.classification.twist-congruence
+- grp.sylow.order-pq
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypotheses of the theorem it cites.
+  related_uses:
+  - The order of $p$ and $q$ matters in the same way in [[grp.sylow.order-pq]], where the smaller prime
+    must divide the larger minus $1$ for a non-abelian group to exist, and in [[grp.classification.twist-congruence]],
+    part 4.

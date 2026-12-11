@@ -1,0 +1,55 @@
+id: grp.abelian.primary-decomposition.proof-bezout-idempotents
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the primary decomposition: one Bezout identity for all the primes.**
+
+  *Idea.* The numbers $q_i = n / p_i^{e_i}$ have no common prime factor, so $1 = \sum_i c_i q_i$. Raising $a$ to both sides splits $a$ into the pieces $a^{c_i q_i}$, and the $q_i$-th powers then separate the pieces.
+
+  If $m = 0$, $A$ is trivial: part 1 holds with the empty product and part 2 is vacuous. Assume from now on that $m \ge 1$.
+
+  *The $q_i$ are coprime.* A prime dividing every $q_i$ divides $n$, so it is some $p_j$; but $p_j$ does not divide $q_j$. So the $q_i$ have greatest common divisor $1$. The integer combinations of $q_1, \dots, q_m$ form a subgroup of $\mathbb{Z}$, which is $d \mathbb{Z}$ for its least positive element $d$; $d$ divides each $q_i$, so $d = 1$. Hence there are integers $c_i$ with $c_1 q_1 + \cdots + c_m q_m = 1$.
+
+  *Every element is a product of pieces.* Let $a \in A$. Powers of $a$ commute, so
+
+  $$a = a^{c_1 q_1 + \cdots + c_m q_m} = a^{c_1 q_1} a^{c_2 q_2} \cdots a^{c_m q_m} .$$
+
+  By Lagrange's theorem the order of $a$ divides $n$, so $a^n = e$ ([[grp.foundations.order-of-element]]). Hence
+
+  $$\left(a^{c_i q_i}\right)^{p_i^{e_i}} = a^{c_i n} = (a^n)^{c_i} = e ,$$
+
+  so the order of $a^{c_i q_i}$ divides $p_i^{e_i}$, and $a^{c_i q_i} \in A_{p_i}$. So the multiplication map $\mu$ from $A_{p_1} \times \cdots \times A_{p_m}$ to $A$ is onto.
+
+  *The pieces are unique.* Suppose $a_1 a_2 \cdots a_m = e$ with $a_i \in A_{p_i}$, and fix $j$. For $i \ne j$ the order of $a_i$ is a power of $p_i$ that divides $n$, so it divides $p_i^{e_i}$, which divides $q_j$; so $a_i^{q_j} = e$. Raise $a_1 \cdots a_m = e$ to the power $q_j$; as $A$ is abelian, $a_1^{q_j} \cdots a_m^{q_j} = e$, and every factor except $a_j^{q_j}$ is $e$. So $a_j^{q_j} = e$, and the order of $a_j$ divides $q_j$. It is also a power of $p_j$, and $p_j$ does not divide $q_j$; so the order is $1$ and $a_j = e$. So $\mu$ is injective, which proves part 1.
+
+  *Part 3.* $A_{p_i} = A[p_i^{e_i}]$ by [[grp.abelian.primary-component]]. Every $q_i$-th power lies in $A[p_i^{e_i}]$, since $(a^{q_i})^{p_i^{e_i}} = a^n = e$. Conversely, if $a \in A_{p_i}$, then $a$ written as in part 1 has $a$ in place $i$ and $e$ elsewhere; the pieces found above are another such expression, so by uniqueness $a = a^{c_i q_i} = (a^{c_i})^{q_i} \in A^{q_i}$. So $A_{p_i} = A^{q_i}$, and the same uniqueness shows that the component of any $a$ in $A_{p_i}$ is $a^{c_i q_i}$.
+
+  *Part 2.* By part 1, $\mu$ is a bijection, so $n = |A_{p_1}| \cdots |A_{p_m}|$. Each $|A_{p_i}|$ is a power of $p_i$ by part 2 of [[grp.abelian.primary-component]]. By unique factorisation of $n$, $|A_{p_i}| = p_i^{e_i}$.
+
+  *Part 4.* Let $A$ be abelian with every element of finite order, and let $a \in A$ have order $k = r_1^{f_1} \cdots r_s^{f_s}$, with distinct primes $r_j$ and $f_j \ge 1$. The computation above, with $k$ in place of $n$ and $k_j = k / r_j^{f_j}$ in place of $q_j$, uses only $a^k = e$; it writes $a = a^{d_1 k_1} \cdots a^{d_s k_s}$ with $\sum_j d_j k_j = 1$ and $a^{d_j k_j} \in A_{r_j}$. For uniqueness, suppose $b_1 \cdots b_t = e$ with $b_j \in A_{s_j}$ for distinct primes $s_j$. Put $N = |b_1| \cdots |b_t|$ and $N_j = N / |b_j|$. For $i \ne j$, $|b_i|$ divides $N_j$, so the argument above gives $b_j^{N_j} = e$; the order of $b_j$ is a power of $s_j$ and is prime to $N_j$, so $b_j = e$. Now if an element has two such expressions, $\prod_p a_p = \prod_p a_p'$, with only finitely many factors different from $e$, then $\prod_p a_p a_p'^{-1} = e$ with $a_p a_p'^{-1} \in A_p$, a subgroup; by what was just shown every $a_p a_p'^{-1} = e$, so $a_p = a_p'$ for every $p$. This is part 4. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 223
+  last: 252
+cited_uses:
+- atom: grp.abelian.primary-component
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
+    for part 2 also unique factorisation of integers.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
+    for part 2 also unique factorisation of integers.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
+    for part 2 also unique factorisation of integers.'
+legacy_target: grp.abelian.primary-decomposition
+references:
+- grp.abelian.primary-component
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
+    for part 2 also unique factorisation of integers.'
+  packaging:
+  - Direct; existence and uniqueness separately.

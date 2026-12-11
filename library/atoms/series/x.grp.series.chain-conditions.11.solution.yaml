@@ -1,0 +1,32 @@
+id: x.grp.series.chain-conditions.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) By part 2 of [[grp.series.order-from-factors]], a group with a subnormal series from $G$ to $1$ is finite exactly when every factor is finite, and then $|G|$ is the product of the orders of the factors.
+
+  (b) A finite group has a chief series ([[grp.series.chief-series-exists]]). Conversely, let $A$ be abelian with a chief series. By part 2 of [[grp.series.composition-series-iff-chain-conditions]], $A$ satisfies Max-n and Min-n. Every subgroup of $A$ is normal, hence subnormal, so $A$ satisfies Max-sn and Min-sn, and by part 1 it has a composition series. Each factor is a simple abelian group, so it has prime order ([[grp.homs.simple-abelian]]). By (a), $A$ is finite.
+
+  (c) By part 1 of [[grp.series.composition-series-iff-chain-conditions]], $G$ satisfies Max-sn and Min-sn. A normal subgroup is subnormal, so by part 3 of [[grp.series.chain-conditions-closure]], $N$ satisfies Max-sn and Min-sn. Then $N$ satisfies Max-n and Min-n, which are weaker, and has a chief series by part 2.
+
+  The answer to the question is no. If $G$ only has a chief series, then $G$ satisfies Max-n and Min-n, and these do not pass to normal subgroups (part 4 of the closure theorem). Exercise 16 gives a group with a chief series and an infinite abelian normal subgroup; by (b) that subgroup has no chief series.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 790
+  last: 813
+solves: x.grp.series.chain-conditions.11
+techniques: []
+references:
+- grp.homs.simple-abelian
+- grp.series.abelian-composition-series
+- grp.series.chain-conditions-closure
+- grp.series.chief-series-exists
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.order-from-factors
+- grp.series.refine-to-composition-series
+annotations:
+  technique_note:
+  - None from the registry. Each part applies statements of this lesson and of the lesson on series directly.
+  related_uses:
+  - '[[grp.series.abelian-composition-series]] is (b) for composition series; part 2 of [[grp.series.refine-to-composition-series]]
+    gives the composition series of $N$ in (c) directly.'

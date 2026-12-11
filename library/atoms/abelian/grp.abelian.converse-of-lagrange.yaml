@@ -1,0 +1,15 @@
+id: grp.abelian.converse-of-lagrange
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the converse of Lagrange's theorem for abelian groups).** Let $G$ be a finite abelian group and $d$ a positive divisor of $|G|$. Then $G$ has a subgroup of order $d$. In other words, every finite abelian group is a CLT group.
+
+  Both hypotheses are used. Finiteness: both proofs induct on an order. Commutativity: Proof A needs every subgroup to be normal and every quotient to be abelian again, so that the induction stays among abelian groups; Proof B needs it in each of its three steps: for the elements of prime power order for one prime to form a subgroup (Step 1, through the primary decomposition), for $x \mapsto x^p$ to be a homomorphism, since $(xy)^p = x^p y^p$, and for the sets $S_i$ built from $P[p]$ to be closed under multiplication (Step 2), and for the set of products of the chosen subgroups of the prime parts to be a subgroup (Step 3). Dropping either gives a false statement: [[grp.abelian.false-converse-of-lagrange-nonabelian]] and [[grp.abelian.false-converse-infinite]].
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 142
+  last: 146
+references:
+- grp.abelian.false-converse-infinite
+- grp.abelian.false-converse-of-lagrange-nonabelian

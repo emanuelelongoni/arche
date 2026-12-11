@@ -1,0 +1,20 @@
+id: grp.extensions.eg-standard-representation-of-s3
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (the plane of sum zero is an irreducible representation of $S_3$).** Let $S_3$ permute the coordinates of $F^3$ as in Case 1 of the pair, with $F = \mathbb{Q}$ or $\mathbb{C}$, and let $S$ be the invariant plane of vectors with coordinate sum $0$. In the basis $b_1 = e_1 - e_2$, $b_2 = e_2 - e_3$ of $S$,
+
+  $$(1\,2) \mapsto \begin{pmatrix} -1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad (2\,3) \mapsto \begin{pmatrix} 1 & 0 \\ 1 & -1 \end{pmatrix},$$
+
+  because $(1\,2) \cdot b_1 = -b_1$, $(1\,2) \cdot b_2 = e_1 - e_3 = b_1 + b_2$, $(2\,3) \cdot b_1 = e_1 - e_3 = b_1 + b_2$ and $(2\,3) \cdot b_2 = -b_2$.
+
+  *$S$ is irreducible.* A subspace of the plane $S$ other than $0$ and $S$ is a line, and an invariant line is spanned by a vector that is an eigenvector of every permutation. The eigenvectors of $(1\,2)$ in $S$: a vector $(a, b, c)$ with $a + b + c = 0$ and $(b, a, c) = (a, b, c)$ is a multiple of $(1, 1, -2)$; one with $(b, a, c) = -(a, b, c)$ has $b = -a$ and $c = -c$, so $c = 0$, and is a multiple of $(1, -1, 0)$. Now apply $(2\,3)$: it sends $(1, 1, -2)$ to $(1, -2, 1)$ and $(1, -1, 0)$ to $(1, 0, -1)$, and neither image is a multiple of the vector it came from. So no line of $S$ is invariant.
+
+  Hence $F^3 = L \oplus S$ is a decomposition into irreducible subrepresentations, of dimensions $1$ and $2$: the complement that the pair found by averaging cannot be split further. The group $S_3$ is not abelian, and it has an irreducible complex representation of dimension $2$, as part 2 of [[grp.extensions.irreducibles-of-abelian-groups]] requires of every non-abelian finite group. The same argument works over any field in which $2 \ne 0$ and $3 \ne 0$. Over a field of characteristic $3$ it fails at the last step, since there $(1, -2, 1) = (1, 1, -2)$: the vector $(1, 1, 1)$ lies in $S$ and spans an invariant line (Exercise 3).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 373
+  last: 383
+references:
+- grp.extensions.irreducibles-of-abelian-groups

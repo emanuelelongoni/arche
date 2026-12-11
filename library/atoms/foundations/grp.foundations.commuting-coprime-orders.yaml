@@ -1,0 +1,19 @@
+id: grp.foundations.commuting-coprime-orders
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (commuting elements of coprime orders).** Let $a, b \in G$ with $ab = ba$, of finite orders $m = |a|$ and $n = |b|$, and suppose $\gcd(m, n) = 1$. Then:
+
+  1. $|ab| = mn$;
+  2. $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$;
+  3. $a$ and $b$ are powers of $ab$: if $u, v$ are integers with $um + vn = 1$, then $a = (ab)^{vn}$ and $b = (ab)^{um}$. Consequently $\langle a, b \rangle = \langle ab \rangle$, a cyclic group of order $mn$.
+
+  Both hypotheses are needed. Without $ab = ba$ the conclusion fails in $S_3$ ([[grp.foundations.false-coprime-orders-without-commuting]]); the hypothesis is used at one step of each proof, to write $(ab)^k = a^k b^k$. Without coprimality part 1 always fails: commuting elements whose orders are not coprime never have a product of order $mn$ ([[grp.foundations.false-factorisation-without-coprimality]]). Part 2 is proved inside Proof A and part 3 inside Proof C.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 131
+  last: 139
+references:
+- grp.foundations.false-coprime-orders-without-commuting
+- grp.foundations.false-factorisation-without-coprimality

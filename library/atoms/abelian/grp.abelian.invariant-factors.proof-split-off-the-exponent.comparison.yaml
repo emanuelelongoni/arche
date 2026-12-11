@@ -1,0 +1,37 @@
+id: grp.abelian.invariant-factors.proof-split-off-the-exponent.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** They rest on different ideas. Proof A is bookkeeping on top of the
+  structure theorem: all the work, both existence and uniqueness, was done prime by prime in the lessons
+  on $p$-groups and on uniqueness, and the invariant factors are a regrouping of the elementary divisors.
+  Proof B itself never mentions a prime; the primes are hidden inside the exponent theorem, both of whose
+  proofs in [[lesson.grp.abelian.exponent]] cut element orders into coprime pieces. Its existence half
+  uses only the exponent theorem, by those proofs, and a lemma about one coset. Neither proof of the exponent
+  theorem uses the primary decomposition or the lesson on $p$-groups (they use the order of a power and
+  the order of a product of commuting elements of coprime orders), so Proof B proves the existence half
+  of [[grp.abelian.finite-structure]] again (split each $C_{d_i}$ by [[grp.products.crt]]) without the
+  primary decomposition or the lesson on $p$-groups; it is the method of that lesson ([[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient]])
+  with "largest order in a $p$-group" replaced by "order equal to the exponent", and Exercise 14 of the
+  lesson on $p$-groups ([[x.grp.abelian.p-groups.14]]) reaches the same splitting $G = \langle u \rangle
+  \times X$ one prime at a time instead. Its uniqueness half reads the chain off the sizes $|G[n]|$ by
+  a recursion on the smallest factor, where Proof A reads the elementary divisors off the sizes $|G[p^k]|$
+  prime by prime. What Proof A shows and Proof B hides is the translation of part 3. What Proof B shows
+  and Proof A hides is why the last invariant factor is the exponent: it is where the construction starts.
+  Neither applies as it stands to infinite groups: Proof A rests on the structure theorem for finite groups,
+  and Proof B inducts on $|G|$. For finitely generated groups the chain $d_1 \mid d_2 \mid \cdots$ is
+  reached by a third route, row and column operations on a matrix of relations ([[grp.abelian.smith-normal-form]]).'
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 211
+  last: 241
+source_proof_group:
+- grp.abelian.invariant-factors.proof-collect-prime-powers
+- grp.abelian.invariant-factors.proof-split-off-the-exponent
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient
+- grp.abelian.finite-structure
+- grp.abelian.smith-normal-form
+- grp.products.crt
+- lesson.grp.abelian.exponent
+- x.grp.abelian.p-groups.14

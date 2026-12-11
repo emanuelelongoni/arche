@@ -1,0 +1,22 @@
+id: grp.free.eg-nielsen-moves-on-three-words
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (Nielsen moves on the list $ab$, $aba$, $b^{-1}$).** Let $H = \langle ab,\ aba,\ b^{-1} \rangle \le F(a, b)$. Apply the moves of [[grp.free.nielsen-schreier.proof-nielsen-reduction]], each of which keeps the subgroup generated:
+
+  | list | total length | move made next |
+  |---|---|---|
+  | $ab,\ aba,\ b^{-1}$ | $6$ | replace $aba$ by $(ab)^{-1}(aba) = a$ |
+  | $ab,\ a,\ b^{-1}$ | $4$ | replace $ab$ by $a^{-1}(ab) = b$ |
+  | $b,\ a,\ b^{-1}$ | $3$ | replace $b^{-1}$ by $b \cdot b^{-1} = e$, and delete it |
+  | $b,\ a$ | $2$ | none |
+
+  (The first two moves are "invert, multiply, invert": for instance $u_2 \mapsto u_2^{-1} \mapsto u_2^{-1}u_1 \mapsto (u_2^{-1}u_1)^{-1} = u_1^{-1}u_2$.) So $H = \langle a, b \rangle = F(a, b)$, and $\lbrace a, b \rbrace$ is a free basis of $H$. The three given words generate $F(a, b)$ and are not a free basis of it. Write $u_1 = ab$, $u_2 = aba$, $u_3 = b^{-1}$. Then $u_1^{-1}u_2 = a$ and $u_3^{-1} = b$, so $u_1 = (u_1^{-1}u_2)\,u_3^{-1}$, that is, $u_1^{-1}u_2u_3^{-1}u_1^{-1} = e$: a non-empty reduced word in the three symbols with value $e$. In this example the shortening moves alone reach a basis; that this is not always so is [[grp.free.false-unshortenable-set-is-a-basis]].
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 590
+  last: 601
+references:
+- grp.free.false-unshortenable-set-is-a-basis
+- grp.free.nielsen-schreier.proof-nielsen-reduction

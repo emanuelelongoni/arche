@@ -1,0 +1,57 @@
+id: grp.pgroups.aut-of-small-p-groups.proof-d4-images-of-generators
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of part 4: the eight automorphisms of $D_4$ are the conjugations by $D_8$.**
+
+  *Idea.* An automorphism of $D_4$ sends $r$ to $r^{\pm 1}$ and $s$ to one of four reflections. Put $D_4$ inside $D_8$ as a subgroup of index $2$: conjugation by the sixteen elements of $D_8$ produces all eight candidates, and two elements of $D_8$ give the same automorphism exactly when they differ by the centre of $D_8$.
+
+  *At most eight.* The elements of order $4$ in $D_4$ are $r$ and $r^3$, so an automorphism $f$ has $f(r) = r^i$ with $i \in \lbrace 1, 3 \rbrace$. It maps $\langle r \rangle$ onto itself, hence the complement $\lbrace s, rs, r^2 s, r^3 s \rbrace$ onto itself, so $f(s) = r^j s$ for some $j$ modulo $4$. As $r$ and $s$ generate, there are at most $8$ automorphisms ([[grp.homs.determined-on-generators]]); call the candidate with these images $f_{i,j}$.
+
+  *$D_4$ inside $D_8$.* Let $D_8 = \lbrace \varrho^a t^\varepsilon \rbrace$ with $\varrho^8 = t^2 = e$ and $t\varrho t^{-1} = \varrho^{-1}$, a group of order $16$. Its subgroup $H = \langle \varrho^2, t \rangle = \lbrace \varrho^{2a} t^\varepsilon \rbrace$ has $8$ elements, and $r = \varrho^2$, $s = t$ satisfy $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$; so $r^a s^\varepsilon \mapsto \varrho^{2a} t^\varepsilon$ identifies $D_4$ with $H$. $H$ has index $2$ in $D_8$, so it is normal ([[grp.cosets.index-two-normal]]), and for each $g \in D_8$ the map $\gamma_g \colon h \mapsto g h g^{-1}$ is an automorphism of $H$; $g \mapsto \gamma_g$ is a homomorphism $D_8 \to \operatorname{Aut}(H)$ whose kernel is the centraliser $C_{D_8}(H)$ ([[grp.homs.n-over-c]]).
+
+  *All eight candidates occur.* From $t\varrho^{-1} t^{-1} = \varrho$ we get $t \varrho^{-1} = \varrho t$, so $\varrho t \varrho^{-1} = \varrho^2 t$. Hence
+
+  $$\gamma_\varrho \colon\ r \mapsto r,\ \ s \mapsto rs ; \qquad \gamma_t \colon\ r \mapsto r^{-1},\ \ s \mapsto s .$$
+
+  So $\gamma_\varrho = f_{1,1}$ and $\gamma_t = f_{3,0}$ are automorphisms of $D_4$, and $\gamma_{\varrho^a t^\varepsilon} = \gamma_\varrho^a \gamma_t^\varepsilon$ sends $r \mapsto r^{(-1)^\varepsilon}$ and $s \mapsto r^a s$: it is $f_{i,j}$ with $i = (-1)^\varepsilon$ and $j \equiv a \pmod 4$. As $a$ runs over the integers modulo $8$ and $\varepsilon$ over $\lbrace 0, 1 \rbrace$, every $f_{i,j}$ occurs. So all eight candidates are automorphisms, $\lvert \operatorname{Aut}(D_4) \rvert = 8$, and $g \mapsto \gamma_g$ maps $D_8$ onto $\operatorname{Aut}(D_4)$.
+
+  *The group.* The kernel has order $16/8 = 2$, and it contains $\varrho^4$, since $\gamma_{\varrho^4} = f_{1,4} = f_{1,0}$ is the identity. So $\operatorname{Aut}(D_4) \cong D_8/\langle \varrho^4 \rangle$ by [[grp.homs.first-isomorphism]]. Put $\tau = \gamma_\varrho$ and $\sigma = \gamma_t$. Then $\tau^k = f_{1,k}$, and $\tau$ has order $4$, $\sigma$ has order $2$ and is not a power of $\tau$, and $\sigma\tau\sigma^{-1} = \gamma_{t\varrho t^{-1}} = \tau^{-1}$. So the eight automorphisms are $\tau^a\sigma^\varepsilon$, multiplied by the same rule as the elements $r^a s^\varepsilon$ of $D_4$, and $r^a s^\varepsilon \mapsto \tau^a \sigma^\varepsilon$ is an isomorphism $D_4 \to \operatorname{Aut}(D_4)$.
+
+  *The inner automorphisms.* $\operatorname{Inn}(D_4) \cong D_4/Z(D_4)$ has order $8/2 = 4$ ([[grp.homs.inner-automorphisms]]), so it has index $2$, and $\operatorname{Out}(D_4)$ has order $2$. Since $c_g^2 = c_{g^2}$ and every square in $D_4$ lies in $\lbrace e, r^2 \rbrace = Z(D_4)$, every inner automorphism has order at most $2$; a group of order $4$ with that property is $V_4$. Explicitly $c_r = f_{1,2} = \tau^2$ and $c_s = f_{3,0} = \sigma$, so $\operatorname{Inn}(D_4) = \lbrace \mathrm{id}, \tau^2, \sigma, \tau^2\sigma \rbrace$, the automorphisms $f_{i,j}$ with $j$ even. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 441
+  last: 462
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+legacy_target: grp.pgroups.aut-of-small-p-groups
+references:
+- grp.cosets.index-two-normal
+- grp.homs.determined-on-generators
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.homs.n-over-c
+- tech.realise-inside-a-concrete-group
+annotations:
+  uses_note:
+  - '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.inner-automorphisms]].'
+  packaging:
+  - 'Direct: an upper bound from generator images, then a realisation of every candidate inside a larger
+    group ([[tech.realise-inside-a-concrete-group]]).'

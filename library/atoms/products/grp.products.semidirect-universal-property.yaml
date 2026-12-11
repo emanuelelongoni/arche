@@ -1,0 +1,15 @@
+id: grp.products.semidirect-universal-property
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (homomorphisms out of a semidirect product).** Let $K$ be a group. For every pair of homomorphisms $\alpha : N \to K$ and $\beta : H \to K$ such that
+
+  $$\alpha\bigl(\varphi_h(n)\bigr) = \beta(h)\, \alpha(n)\, \beta(h)^{-1} \qquad \text{for all } n \in N,\ h \in H, \qquad (\ast)$$
+
+  there is exactly one homomorphism $\theta : N \rtimes_\varphi H \to K$ with $\theta(n, e) = \alpha(n)$ and $\theta(e, h) = \beta(h)$, namely $\theta(n, h) = \alpha(n)\,\beta(h)$. Conversely, every homomorphism $\theta : N \rtimes_\varphi H \to K$ arises in this way from the pair $\alpha = \theta \circ \iota_N$, $\beta = \theta \circ \iota_H$, which satisfies $(\ast)$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 247
+  last: 253
+references: []

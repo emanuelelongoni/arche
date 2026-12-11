@@ -1,0 +1,28 @@
+id: x.grp.homs.second-isomorphism.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (2) $\ker \rho = H \cap N$: for $h \in H$, $\rho(h)$ is the identity $N$ of $G/N$ if and only if $hN = N$, that is if and only if $h \in N$; since $h$ is in $H$ already, this says $h \in H \cap N$.
+
+  The marking rule: the answer must state $\ker \rho = H \cap N$ and give the reason that $hN = N$ exactly when $h \in N$. The facts that $HN$ is a subgroup and that $N \trianglelefteq HN$ are given, and are not the missing step.
+
+  Step (4) needs exactly this: the first isomorphism theorem identifies $H/\ker\rho$ with $\operatorname{im}\rho$, so it needs the kernel, found in (2), and the image, found in (3). As a by-product, $H \cap N$ is normal in $H$, being a kernel.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 422
+  last: 445
+solves: x.grp.homs.second-isomorphism.03
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]]: $hN = N$ is rewritten as $h \in N$.'
+references:
+- grp.homs.canonical-projection
+- grp.homs.kernel-normal
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]]: $hN = N$ is rewritten as $h \in N$.'
+  related_uses:
+  - '[[grp.homs.canonical-projection]], whose kernel is found the same way; [[grp.homs.kernel-normal]],
+    which gives the normality of $H \cap N$ for free.'

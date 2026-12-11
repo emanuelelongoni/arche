@@ -1,0 +1,26 @@
+id: x.grp.linear.exceptional-isomorphisms.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Step 3.** A subgroup of index $2$ is normal, and the quotient $S_5/K$ has order $2$. So for every $g \in S_5$ the coset $g^2 K = (gK)^2$ is the identity of the quotient, that is, $g^2 \in K$. Every $3$-cycle is a square: if $c$ is a $3$-cycle then $c = c^4 = (c^2)^2$.
+
+  Any step that shows "$K$ contains every $3$-cycle" from "index $2$" is acceptable; quoting that $A_5$ is the only subgroup of index $2$ of $S_5$ makes step 4 unnecessary and is not what is asked.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 847
+  last: 866
+solves: x.grp.linear.exceptional-isomorphisms.04
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]]: in the quotient of order $2$ every square is trivial.'
+references:
+- grp.permutations.orders-in-a-quotient
+- grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]]: in the quotient of order $2$ every square is trivial.'
+  related_uses:
+  - This is [[grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square]]; the
+    same argument shows that a subgroup of index $2$ of any group contains all elements of odd order ([[grp.permutations.orders-in-a-quotient]]).

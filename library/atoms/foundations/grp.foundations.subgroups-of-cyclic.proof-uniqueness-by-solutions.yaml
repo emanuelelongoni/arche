@@ -1,0 +1,41 @@
+id: grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof C of part 2: a subgroup of order $d$ is trapped in the set of solutions of $x^d = e$.**
+
+  *Idea.* A subgroup of order $d$ is cyclic, so all its elements satisfy $x^d = e$. The whole group has only $\gcd(d, n)$ such elements, at most $d$. A set of $d$ elements inside a set of at most $d$ elements fills it.
+
+  Let $g$ have order $n$, write $S_d = \lbrace x \in G : x^d = e \rbrace$ for each $d \ge 1$, and take part 1 as proved.
+
+  *Every subgroup is trapped.* Let $H \le G$ and $d = |H|$. By part 1, $H = \langle h \rangle$ for some $h$, and $|h| = |H| = d$ ([[grp.foundations.order-of-cyclic-group]]). Each element of $H$ is $h^i$ for some $i$, and $(h^i)^d = (h^d)^i = e$ by the laws of exponents. So $H \subseteq S_d$.
+
+  *Counting $S_d$.* Every element of $G$ is a power of $g$, and among the powers of $g$ exactly $\gcd(d, n)$ satisfy $x^d = e$, namely the powers of $g^{n / \gcd(d, n)}$ ([[grp.foundations.roots-of-identity-among-powers]]). So $|S_d| = \gcd(d, n) \le d$.
+
+  *Conclusions.* From $H \subseteq S_d$, $d = |H| \le |S_d| = \gcd(d, n) \le d$. So $\gcd(d, n) = d$, that is, $d \mid n$: the order of every subgroup divides $n$. And $S_d$ has exactly $d$ elements, as many as its subset $H$, so $H = S_d$. Since $S_d$ was defined without reference to $H$, every subgroup of order $d$ equals $S_d$: there is at most one. For existence, if $d \mid n$ then $S_d$ is the set of powers of $g^{n/d}$, which is the subgroup $\langle g^{n/d} \rangle$, and it has $d$ elements by the count. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 236
+  last: 253
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.roots-of-identity-among-powers]].
+- atom: grp.foundations.order-of-cyclic-group
+  citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.roots-of-identity-among-powers]].
+- atom: grp.foundations.roots-of-identity-among-powers
+  citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.roots-of-identity-among-powers]].
+legacy_target: grp.foundations.subgroups-of-cyclic
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.roots-of-identity-among-powers
+annotations:
+  uses_note:
+  - Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.roots-of-identity-among-powers]].
+  packaging:
+  - 'Direct: an inclusion of finite sets, made an equality by counting.'

@@ -1,0 +1,17 @@
+id: grp.permutations.power-of-a-cycle
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (powers of a cycle).** Let $k \ge 2$ and let $c = (a_0\,a_1\,\dots\,a_{k-1})$ be a $k$-cycle in $S_n$, with indices read modulo $k$.
+
+  1. For every integer $j$, positive, negative or zero, $c^j(a_i) = a_{i+j}$ for each $i$, and $c^j$ fixes every point outside $\lbrace a_0, \dots, a_{k-1} \rbrace$. Hence $c^j = e$ exactly when $k$ divides $j$, and $c$ has order $k$. In particular an $n$-cycle in $S_n$ has order $n$.
+  2. Let $m$ be an integer and $d = \gcd(k, m)$, with $\gcd(k, 0) = k$. Then $c^m$ is the product of $d$ disjoint cycles, each of length $k/d$:
+  $$c^m = \prod_{x=0}^{d-1} \left(a_x\ a_{x+m}\ a_{x+2m}\ \cdots\ a_{x+(k/d - 1)m}\right).$$
+  When $k$ divides $m$ the cycles have length $1$ and $c^m = e$.
+  3. More generally, let $\sigma = c_1 c_2 \cdots c_r \in S_n$ be a product of disjoint cycles $c_i$ of lengths $k_1, \dots, k_r$, fixed points included as cycles of length $1$, and let $m$ be an integer. Then $\sigma^m = c_1^m c_2^m \cdots c_r^m$, and the cycles of $\sigma^m$ are obtained by restricting each $c_i^m$ to the points listed in $c_i$ (the one assigned point when $k_i = 1$). On those points it has $\gcd(k_i, m)$ disjoint cycles of length $k_i / \gcd(k_i, m)$. So the cycle type of $\sigma^m$ is obtained by replacing each $k_i$ with $\gcd(k_i, m)$ copies of $k_i / \gcd(k_i, m)$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 95
+  last: 103
+references: []

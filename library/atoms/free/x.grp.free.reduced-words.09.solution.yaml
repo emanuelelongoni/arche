@@ -1,0 +1,36 @@
+id: x.grp.free.reduced-words.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** E, B, G, D, F, A. Lines C and H do not belong.
+
+  E sets up the set $N$ of bad elements, B picks a bad element all of whose one-step rewrites are good, G gives it two different irreducible forms and the first steps towards them, D joins the two first results, F uses that $u_1$ and $u_2$ are good, and A draws the contradiction. Line C is false: local confluence joins $u_1$ and $u_2$ further on, it does not make them equal (in the removal system, $w = a\, a^{-1} b\, b^{-1}$ has two different one-step rewrites, $b\, b^{-1}$ and $a\, a^{-1}$). Line H does not belong because an abstract rewriting system has no length; the role of an induction on length is played by line B, which needs only termination.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 713
+  last: 737
+solves: x.grp.free.reduced-words.09
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: '[[tech.take-a-minimal-counterexample]]: line B chooses a counterexample all of whose one-step
+    rewrites satisfy the statement, that is, a counterexample that is minimal with respect to the rewriting
+    relation rather than with respect to a size such as the order of a group. The order of the lines is
+    found by following which line introduces each symbol: the set $N$, then $w$, then $t_1, t_2, u_1,
+    u_2$, then $s$ and $t$.'
+references:
+- grp.free.confluence-lemma
+- grp.free.reduced-words.proof-diamond-lemma
+- grp.solvable.hall-existence
+- tech.take-a-minimal-counterexample
+annotations:
+  technique_note:
+  - '[[tech.take-a-minimal-counterexample]]: line B chooses a counterexample all of whose one-step rewrites
+    satisfy the statement, that is, a counterexample that is minimal with respect to the rewriting relation
+    rather than with respect to a size such as the order of a group. The order of the lines is found by
+    following which line introduces each symbol: the set $N$, then $w$, then $t_1, t_2, u_1, u_2$, then
+    $s$ and $t$.'
+  related_uses:
+  - The same argument, with length in place of termination, is Proof B, [[grp.free.reduced-words.proof-diamond-lemma]];
+    the induction principle in the proof of [[grp.free.confluence-lemma]] makes the same choice, and [[grp.solvable.hall-existence]]
+    takes a minimal counterexample by the order of the group.

@@ -1,0 +1,71 @@
+id: grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A: maps between the presentations, a normal form, and a model in $S_3 \times C_4$.**
+
+  *Idea.* Maps defined on generators that respect the relations give the isomorphism. Pushing every $b$ to the right bounds the order above by $12$; a concrete group of order $12$ in which the relations hold bounds it below.
+
+  *Part 1.* By von Dyck's theorem ([[grp.free.von-dyck]]), a choice of images for the generators that satisfies the defining relations extends to a homomorphism. Two facts about $G_1$ are used: $b a^k b^{-1} = (b a b^{-1})^k = a^{5k} = a^{-k}$ for every $k$, because conjugation by $b$ is a homomorphism; and $b^4 = (b^2)^2 = a^6 = e$.
+
+  For $\varphi$, check the relations of $G_2$ on $a^2$ and $b$: $(a^2)^3 = a^6 = e$; $b^4 = e$; and $b a^2 b^{-1} = a^{-2} = a^4 = (a^2)^2$. So $\varphi$ exists.
+
+  For $\psi$, first note a fact about $G_2$: $y^2$ commutes with $x$, because
+
+  $$y^2 x y^{-2} = y\,(y x y^{-1})\,y^{-1} = y x^2 y^{-1} = (y x y^{-1})^2 = x^4 = x .$$
+
+  Put $u = x^2 y^2$. Since $x^2$ and $y^2$ commute, $u^k = x^{2k} y^{2k}$ for every $k \ge 0$. Check the relations of $G_1$ on $u$ and $y$: $u^6 = x^{12} y^{12} = e$; $u^3 = x^6 y^6 = y^2$, using $x^3 = e$ and $y^4 = e$; and
+
+  $$y u y^{-1} = (y x y^{-1})^2 \cdot y y^2 y^{-1} = x^4 y^2 = x y^2 = x^{10} y^{10} = u^5 .$$
+
+  So $\psi$ exists. Now $\psi(\varphi(x)) = \psi(a^2) = u^2 = x^4 y^4 = x$ and $\psi(\varphi(y)) = y$. A homomorphism out of $G_2$ is determined by the images of $x$ and $y$, so $\psi \circ \varphi$ is the identity of $G_2$. Likewise $\varphi(\psi(a)) = \varphi(x^2 y^2) = a^4 b^2 = a^4 a^3 = a^7 = a$ and $\varphi(\psi(b)) = b$, so $\varphi \circ \psi$ is the identity of $G_1$. Hence $\varphi$ and $\psi$ are inverse isomorphisms.
+
+  *Part 2, at most $12$.* Multiplying $b a^k b^{-1} = a^{-k}$ on the right by $b$ gives $b a^k = a^{-k} b$. Since $a^{-1} = a^5$ and $b^{-1} = b^3$, every element of $G_1$ is a product of copies of $a$ and $b$. Moving each $b$ to the right past the powers of $a$ after it, with $b a^k = a^{-k} b$, turns the product into $a^i b^j$ for an integer $i$ and some $j \ge 0$. Writing $j = 2q + j'$ with $j' \in \lbrace 0, 1 \rbrace$ and using $b^2 = a^3$ gives $a^i b^j = a^{i + 3q} b^{j'}$, and $a^6 = e$ lets the exponent of $a$ be reduced modulo $6$. So every element is one of the twelve products $a^i b^j$ with $0 \le i < 6$ and $j \in \lbrace 0, 1 \rbrace$.
+
+  *Part 2, at least $12$.* Let $S_3 \times C_4$ be the direct product ([[grp.products.direct-product]]), with $C_4$ written additively as the integers modulo $4$. The rule $(\sigma, k) \mapsto \operatorname{sgn}(\sigma) \cdot (-1)^k$ is a homomorphism onto $\lbrace 1, -1 \rbrace$, since the sign is one ([[grp.permutations.sign]]) and $k \mapsto (-1)^k$ is well defined modulo $4$. Its kernel
+
+  $$M = \lbrace (\sigma, k) \in S_3 \times C_4 : \operatorname{sgn}(\sigma) = (-1)^k \rbrace$$
+
+  is a subgroup ([[grp.homs.kernel-normal]]) with $24 / 2 = 12$ elements. Put $X = ((1\,2\,3), 0)$ and $Y = ((1\,2), 1)$, both in $M$. Then $X^3$ is the identity; $Y^4 = ((1\,2)^4, 4) = (e, 0)$; and
+
+  $$Y X Y^{-1} = \big( (1\,2)(1\,2\,3)(1\,2),\ 0 \big) = \big( (1\,3\,2),\ 0 \big) = X^2 .$$
+
+  So by von Dyck's theorem there is a homomorphism $G_2 \to M$ with $x \mapsto X$ and $y \mapsto Y$. Its image contains the twelve products $X^i Y^j = ((1\,2\,3)^i (1\,2)^j,\ j)$ for $0 \le i < 3$ and $0 \le j < 4$. These are different: the second coordinate gives $j$, and then the first gives $(1\,2\,3)^i$ and so $i$. So $G_2$ has at least $12$ elements, and by Part 1 so has $G_1$.
+
+  Together, $G_1$ has exactly $12$ elements, and since the twelve products $a^i b^j$ cover it they are all different. In particular $a^0, \dots, a^5$ are different, so $a$ has order $6$; and $b^2 = a^3 \ne e$ while $b^4 = e$, so $b$ has order $4$. Finally, the homomorphism $G_2 \to M$ above sends the twelve products $x^i y^j$ to twelve different elements, so these products are different in $G_2$; and $G_2$ has exactly $12$ elements, since $\varphi$ is a bijection onto $G_1$. So they are all the elements of $G_2$.
+
+  *Part 3.* $b a = a^{-1} b$, and $a^{-1} b \ne a b$ because $a^{-1} \ne a$, so $G_1$ is not abelian. Among the powers of $a$, only $a^3$ has order $2$. For the other six elements, $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^3 = a^3 \ne e$ and $(a^i b)^4 = a^6 = e$, so each has order $4$. So $a^3$ is the only involution. It is central: it commutes with $a$, and $b a^3 b^{-1} = a^{-3} = a^3$. No other element is central: for $i \notin \lbrace 0, 3 \rbrace$, $b a^i b^{-1} = a^{-i} \ne a^i$; and $a (a^i b) a^{-1} = a^{i+1} (b a^{-1}) = a^{i+1} a b = a^{i+2} b \ne a^i b$. So the centre is $\lbrace e, a^3 \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 222
+  last: 259
+cited_uses:
+- atom: grp.free.presentation
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
+    [[grp.homs.kernel-normal]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
+    [[grp.homs.kernel-normal]].'
+legacy_target: grp.classification.dic3-two-presentations
+references:
+- grp.free.presentation
+- grp.free.von-dyck
+- grp.homs.kernel-normal
+- grp.permutations.sign
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
+    [[grp.homs.kernel-normal]].'
+  packaging:
+  - Direct; the order is squeezed between an upper bound from a normal form and a lower bound from a model.

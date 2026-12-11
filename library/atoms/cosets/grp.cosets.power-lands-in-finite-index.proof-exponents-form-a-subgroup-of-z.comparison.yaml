@@ -1,0 +1,26 @@
+id: grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** Proof A is the pigeonhole principle and gives only that some $k \le
+  n$ works. Proof B finds every $k$ that works: $g^k \in H$ exactly when $d$ divides $k$, and the least
+  one, $d$, is the number of distinct cosets $g^j H$, which is the length of the orbit of the coset $H$
+  when the cyclic group $\langle g \rangle$ acts on $G/H$ by left multiplication. Both proofs give the
+  sharper statement that $g^{L} \in H$ for $L$ the least common multiple of $1, 2, \dots, n$: the $k \le
+  n$ that each finds divides $L$, and $g^L = (g^k)^{L/k}$. What Proof B adds is the exact set of good
+  exponents, $d\mathbb{Z}$, with $d$ the number of distinct cosets $g^j H$; this is what explains the
+  answers of Exercise 13 and the failure in [[grp.cosets.false-index-power-lands]]. Both proofs use only
+  that $G/H$ is finite and that left multiplication by $g$ permutes it, so both apply word for word to
+  a permutation $\pi$ of a finite set $X$ and a point $x \in X$: some $k \le |X|$ has $\pi^k(x) = x$,
+  and the $k$ with $\pi^k(x) = x$ are the multiples of the length of the cycle of $\pi$ through $x$. The
+  pigeonhole step of Proof A uses less than that: for any map $f$ from a finite set $X$ to itself, two
+  of $x, f(x), \dots, f^{|X|}(x)$ coincide. It is the cancellation of $g^i$ that needs a bijection.'
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 237
+  last: 255
+source_proof_group:
+- grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets
+- grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z
+references:
+- grp.cosets.false-index-power-lands

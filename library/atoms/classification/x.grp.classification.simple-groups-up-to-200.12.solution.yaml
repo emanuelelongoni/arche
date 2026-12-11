@@ -1,0 +1,53 @@
+id: x.grp.classification.simple-groups-up-to-200.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **(a)** With sixty orders to try, the efficient course is to run cheap general tests over all of them and keep the hard arguments for what survives. The natural tests are the four of [[grp.classification.order-sieve]], which [[grp.classification.simple-order-filters]] shows every order of a non-abelian simple group passes. Only $240$ and $252$ pass them. A reader who used fewer tests has more orders left, each removable by one of the four. Counting the elements of order $p$ in the Sylow $p$-subgroups of prime order removes neither survivor: at $240$ the elements of orders $3$ and $5$ number at most $40 \cdot 2 + 16 \cdot 4 = 144$, and at $252$ the $36 \cdot 6 = 216$ elements of order $7$ leave $36$ others, room for a Sylow $3$-subgroup and a Sylow $2$-subgroup, which together have at most $9 + 4 - 1 = 12$ elements. (The script runs the tests; by hand, most orders fail T2 or T3 at once.) For $240 = 2^4 \cdot 3 \cdot 5$ the values left are $15$ for $n_2$; $10, 16, 40$ for $n_3$; $16$ for $n_5$. For $252 = 2^2 \cdot 3^2 \cdot 7$ they are $7, 9, 21, 63$ for $n_2$; $7, 28$ for $n_3$; $36$ for $n_7$.
+
+  **(b)** Neither order carries a simple group. Suppose $G$ is simple of the order in question.
+
+  *Order 240.* Here $n_5 = 16$, so $N_G(P)$ has order $240/16 = 15$ for each Sylow $5$-subgroup $P$, and a group of order $15$ is cyclic ([[grp.sylow.order-pq]]). An element $g$ of order $15$ generates a cyclic group with exactly one subgroup $P$ of order $5$; $\langle g \rangle$ centralises $P$, so $\langle g \rangle \le N_G(P)$, and by orders $\langle g \rangle = N_G(P)$. So the cyclic subgroups of order $15$ are exactly the normalisers of the Sylow $5$-subgroups. These sixteen normalisers are different: each is cyclic of order $15$ and so has exactly one subgroup of order $5$, which is the $P$ it normalises. A cyclic group of order $15$ has $8$ generators, the powers $g^j$ with $j$ prime to $15$, and two different cyclic subgroups share no generator; so $G$ has $16 \cdot 8 = 128$ elements of order $15$, besides $16 \cdot 4 = 64$ of order $5$.
+
+  Now count the pairs $(X, P)$ with $X$ of order $3$, $P$ a Sylow $5$-subgroup and $X \le N_G(P)$. Each cyclic $N_G(P)$ has one subgroup of order $3$, so there are $16$ pairs. The subgroups of order $3$ are the Sylow $3$-subgroups, all conjugate, and conjugating by $g$ carries the pairs containing $X$ to the pairs containing $gXg^{-1}$; so each lies in the same number $f$ of pairs, and $n_3 \cdot f = 16$. Of $10, 16, 40$ only $16$ divides $16$, so $n_3 = 16$ and $G$ has $32$ elements of order $3$. Then $64 + 128 + 32 = 224$ elements have order $3$, $5$ or $15$, and the other $16$ include every element of every Sylow $2$-subgroup, which has $16$ elements. So there is one Sylow $2$-subgroup, which is normal: a contradiction.
+
+  *Order 252.* Here $n_7 = 36$, so $G$ has $36 \cdot 6 = 216$ elements of order $7$, and the set $Y$ of elements of other orders has $36$ elements, the identity included. Each Sylow $3$-subgroup has order $9$ and $n_3 \ge 7$. If every two met only in $e$, they would hold at least $7 \cdot 8 = 56$ elements other than $e$, all in $Y$, which has only $35$. So two of them, $P \ne Q$, meet in $D$ of order $3$. As at order $144$, $P$ and $Q$ are abelian and normalise $D$, so $N = N_G(D)$ has at least $27$ elements and order a multiple of $9$ dividing $252$: $36$, $63$, $126$ or $252$. It is not $252$, since $D$ is not normal. Indices $4$ and $2$ are excluded because $252$ divides neither $12$ nor $1$. So $|N| = 36$. Then $7$ does not divide $|N|$, so $N$ has no element of order $7$ and $N \subseteq Y$; both have $36$ elements, so $N = Y$. But $Y$ is a union of conjugacy classes, since conjugation preserves orders; so $N$ is a normal subgroup of order $36$, a contradiction.
+
+  *What else a reader might find.* The two arguments are the two moves of the lesson: at $240$ a count of elements, made possible by counting pairs; at $252$ the normaliser of a Sylow intersection, finished by a count of elements. Running the tests further, the orders from $261$ to $360$ that pass are $264$, $280$, $288$, $315$, $336$, $351$ and $360$. Among them, $280$ is the order of [[x.grp.classification.simple-groups-up-to-200.06]], removed there by a count of elements, and $360$ carries the simple group $A_6$. It is a known fact, not proved here, that the orders of non-abelian simple groups below $1000$ are $60$, $168$, $360$, $504$ and $660$.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 622
+  last: 645
+solves: x.grp.classification.simple-groups-up-to-200.12
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.sieve-the-orders
+  citation: '[[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+references:
+- grp.classification.eg-order-144
+- grp.classification.no-simple-of-order-180
+- grp.classification.order-sieve
+- grp.classification.simple-order-filters
+- grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
+- grp.sylow.order-pq
+- tech.count-elements-until-no-room
+- tech.count-two-ways
+- tech.normalise-a-sylow-intersection
+- tech.sieve-the-orders
+- x.grp.classification.simple-groups-up-to-200.06
+annotations:
+  technique_note:
+  - '[[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'
+  related_uses:
+  - The sieve is the first half of [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]];
+    the normaliser of a Sylow intersection removes orders $144$ and $180$ ([[grp.classification.eg-order-144]],
+    [[grp.classification.no-simple-of-order-180]]).

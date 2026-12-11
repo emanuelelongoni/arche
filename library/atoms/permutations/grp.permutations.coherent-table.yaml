@@ -1,0 +1,17 @@
+id: grp.permutations.coherent-table
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (table of arrangements; coherent table).** Let $X$ be a finite set with $k \ge 1$ elements. An *arrangement* of $X$ is a list $(x_1, \dots, x_k)$ in which every element of $X$ appears exactly once; we identify it with the bijection $r : \lbrace 1, \dots, k \rbrace \to X$, $r(t) = x_t$. A *table of arrangements* of $X$ is a list of $n \ge 1$ distinct arrangements $r_1, \dots, r_n$, written as the rows of an array with $n$ rows and $k$ columns.
+
+  For rows $i$ and $j$ there is exactly one permutation $\pi_{ij}$ of $X$ that turns row $i$ into row $j$ when applied to each entry: $\pi_{ij}(r_i(t)) = r_j(t)$ for every column $t$, that is,
+
+  $$\pi_{ij} = r_j\, r_i^{-1}.$$
+
+  The *transition set* of row $i$ is $A_i = \lbrace \pi_{i1}, \pi_{i2}, \dots, \pi_{in} \rbrace \subseteq \mathrm{Sym}(X)$. The table is *coherent* if all its rows have the same transition set: $A_1 = A_2 = \dots = A_n$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 177
+  last: 185
+references: []

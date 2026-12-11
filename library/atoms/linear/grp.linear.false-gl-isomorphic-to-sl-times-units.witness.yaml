@@ -1,0 +1,20 @@
+id: grp.linear.false-gl-isomorphic-to-sl-times-units.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $GL_2(\mathbb{F}_3)$, of order $48$, and $SL_2(\mathbb{F}_3) \times C_2$. Their centres differ. A matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ in the centre of $GL_2(\mathbb{F}_3)$ commutes with $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, which gives
+
+  $$\begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix} = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix},$$
+
+  so $c = 0$ and $a = d$; commuting with $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ gives $b = 0$ in the same way. So the centre consists of the scalar matrices $I$ and $2I$ and has order $2$ (the general fact is [[grp.linear.centre-of-gl]]). The centre of a direct product $H \times K$ is $Z(H) \times Z(K)$, since $(h, k)$ commutes with every $(h', k')$ exactly when $h$ commutes with every $h'$ and $k$ with every $k'$. Here $-I = 2I$ lies in $SL_2(\mathbb{F}_3)$ and is central there, and $C_2$ is abelian, so the centre of $SL_2(\mathbb{F}_3) \times C_2$ has at least $2 \times 2 = 4$ elements. An isomorphism carries the centre onto the centre, so the groups are not isomorphic.
+
+  *Where the argument fails.* A normal subgroup with a complement gives a semidirect product ([[grp.products.internal-semidirect-product]]), and it is a direct product only if the complement is also normal, or some other complement is. Here conjugation by $\mathrm{diag}(2, 1)$ moves some elements of $SL_2(\mathbb{F}_3)$, and the invariant shows that no choice of complement can repair it.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 392
+  last: 404
+refutes: grp.linear.false-gl-isomorphic-to-sl-times-units
+references:
+- grp.linear.centre-of-gl
+- grp.products.internal-semidirect-product

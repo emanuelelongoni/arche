@@ -1,0 +1,40 @@
+id: grp.linear.pair-quarter-turn-and-mirror-off-the-origin
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two rigid motions, taken apart the same way.**
+
+  *Case 1: turn, then shift.* Let $f(x) = \mathrm{Rot}(\pi/2)\,x + (1, 0)$: turn the plane a quarter turn about $0$, then slide it one unit to the right. Its values at three points are
+
+  $$f(0) = (1, 0), \qquad f(e_1) = (0, 1) + (1, 0) = (1, 1), \qquad f(e_2) = (-1, 0) + (1, 0) = (0, 0) .$$
+
+  Subtract the image of $0$ from the other two images: $f(e_1) - f(0) = (0, 1)$ and $f(e_2) - f(0) = (-1, 0)$. These are $\mathrm{Rot}(\pi/2) e_1$ and $\mathrm{Rot}(\pi/2) e_2$. The map moves almost everything, but not the point $(1/2, 1/2)$: $\mathrm{Rot}(\pi/2)(1/2, 1/2) = (-1/2, 1/2)$, and adding $(1, 0)$ gives back $(1/2, 1/2)$. Solving $f(x) = x$, that is $x_1 + x_2 = 1$ and $x_2 - x_1 = 0$, shows that this is the only fixed point.
+
+  *Case 2: the mirror $x = 1$.* Let $g$ be the reflection in the vertical line $x_1 = 1$, so $g(x_1, x_2) = (2 - x_1, x_2)$. Then
+
+  $$g(0) = (2, 0), \qquad g(e_1) = (1, 0), \qquad g(e_2) = (2, 1) .$$
+
+  Subtracting the image of $0$ gives $g(e_1) - g(0) = (-1, 0)$ and $g(e_2) - g(0) = (0, 1)$. These are $\mathrm{Ref}(\pi/2) e_1$ and $\mathrm{Ref}(\pi/2) e_2$, where $\mathrm{Ref}(\pi/2)$, with rows $(-1, 0)$ and $(0, 1)$, is the reflection in the $x_2$-axis. In fact $g(x) - g(0) = (-x_1, x_2) = \mathrm{Ref}(\pi/2)\,x$ for every $x$. The points that $g$ does not move are those of the line $x_1 = 1$.
+
+  **Prompt.** In each case, what kind of map sends $e_1$ and $e_2$ to the differences found, and what point does it fix? Write each of $f$ and $g$ as a composite of that map with a translation. Where, in that composite, is the point $(1/2, 1/2)$ about which $f$ turns, and where is the position of the mirror of $g$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the differences are the images of $e_1$ and $e_2$ under a map that fixes $0$ and preserves distance: a rotation about $0$ in Case 1 and a reflection in a line through $0$ in Case 2. Each map is that map followed by the translation by the image of $0$:
+
+  $$f = t_{(1, 0)}\,\mathrm{Rot}(\pi/2), \qquad g = t_{(2, 0)}\,\mathrm{Ref}(\pi/2) .$$
+
+  The part fixing $0$ records the angle of the turn, or the direction of the mirror. Where the motion happens is recorded in the translation: $f$ is a quarter turn about $(1/2, 1/2)$, not about $0$, and $g$ reflects in a line one unit from $0$, yet their parts fixing $0$ are the turn and the reflection about $0$ with the same angle and the same direction. The centre $c = (1/2, 1/2)$ is read off from the translation $(1, 0)$ as the one solution of $c - \mathrm{Rot}(\pi/2)c = (1, 0)$, the equation $f(c) = c$ solved above; and the translation $(2, 0)$ of $g$ is twice the vector $(1, 0)$ from $0$ to the nearest point of the mirror. [[grp.linear.eg-rotation-about-another-point]] and [[grp.linear.eg-reflection-in-a-line-off-the-origin]] do this for every centre and every mirror. The lesson shows that every distance-preserving map of the plane comes apart in this way, in exactly one way ([[grp.linear.euclidean-group-decomposition]]), and that the part fixing $0$ is always a rotation or a reflection ([[grp.linear.o2-rotations-and-reflections]]). The difference between the cases, a single fixed point against a line of them, is the subject of Exercise 14.
+
+  </details>
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 80
+  last: 107
+references:
+- grp.linear.eg-reflection-in-a-line-off-the-origin
+- grp.linear.eg-rotation-about-another-point
+- grp.linear.euclidean-group-decomposition
+- grp.linear.o2-rotations-and-reflections

@@ -1,0 +1,63 @@
+id: grp.linear.same-order-not-isomorphic.proof-compare-classes-of-involutions
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A that $PSL_3(\mathbb{F}_4) \not\cong A_8$: one class of elements of order $2$ against two.**
+
+  *Idea.* An isomorphism carries conjugacy classes to conjugacy classes and preserves orders, so the number of classes of elements of order $2$ is an invariant ([[tech.distinguish-by-an-invariant]]). In characteristic $2$ an element of order $2$ of $SL_3$ is a transvection, and those are all conjugate.
+
+  *Orders and simplicity.* $|SL_3(\mathbb{F}_4)| = 4^3 (4^3 - 1)(4^2 - 1) = 64 \cdot 63 \cdot 15 = 60480$ ([[grp.linear.order-of-sl]]), and the centre $Z = \lbrace I, wI, w^2 I \rbrace$ has $3$ elements, since every $a \in \mathbb{F}_4^\ast$ has $a^3 = 1$ ([[grp.linear.centre-of-gl]]). So $|PSL_3(\mathbb{F}_4)| = 20160 = 8!/2$. Both groups are simple ([[grp.linear.psl-simple]], [[grp.permutations.an-simple]]).
+
+  *Lemma: the elements of order $2$ of $PSL_3(\mathbb{F}_4)$ are the images of the transvections.* Let $g = AZ$ have order $2$, with $A \in SL_3(\mathbb{F}_4)$. Then $A^2 = cI$ for some $c \in \mathbb{F}_4^\ast$. Replace $A$ by $A' = cA$, which is in the same coset since $cI \in Z$: then $A'^2 = c^2 \cdot cI = I$. Also $A' \ne I$, because $g$ is not the identity. Put $N = A' - I$. In characteristic $2$, $N^2 = A'^2 - 2A' + I = I + I = 0$, and $N \ne 0$. From $N^2 = 0$ the image of $N$ lies in its kernel, so $\operatorname{rank} N \le 3 - \operatorname{rank} N$, and $\operatorname{rank} N = 1$. A matrix $A' \ne I$ with $A' - I$ of rank $1$ and square $0$ is a transvection ([[grp.linear.transvection-properties]], statement 1(c)).
+
+  Conversely a transvection of $SL_3(\mathbb{F}_4)$ has order $2$ (the same theorem, statement 4) and is not in $Z$, so its image has order $2$.
+
+  *One class.* For $n \ge 3$ all transvections are conjugate in $SL_n(F)$ ([[grp.linear.transvections-conjugate]], statement 2). So their images are conjugate in $PSL_3(\mathbb{F}_4)$: the elements of order $2$ form a single conjugacy class.
+
+  *Two classes.* In $A_8$ the permutations $(1\ 2)(3\ 4)$ and $(1\ 2)(3\ 4)(5\ 6)(7\ 8)$ are even and of order $2$. These are the only two nonidentity cycle types of even involutions on eight points. The $S_8$-class of each is also one $A_8$-class: an odd permutation that conjugates a representative to a given element can be made even by composing on the right with one of the transpositions in that representative, which commutes with it. The counts are $\binom{8}{4}\cdot 3=210$ and $7\cdot5\cdot3=105$.
+
+  So the groups are not isomorphic. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 607
+  last: 626
+cited_uses:
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.linear.order-of-sl
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.linear.psl-simple
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.linear.transvection-properties
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.linear.transvections-conjugate
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.an-simple
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+legacy_target: grp.linear.same-order-not-isomorphic
+references:
+- grp.linear.centre-of-gl
+- grp.linear.order-of-sl
+- grp.linear.psl-simple
+- grp.linear.transvection-properties
+- grp.linear.transvections-conjugate
+- grp.permutations.an-simple
+- grp.permutations.conjugacy-is-cycle-type
+- tech.distinguish-by-an-invariant
+annotations:
+  uses_note:
+  - '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
+    [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
+  packaging:
+  - Direct. The counts $315$ and $210 + 105$ of statement 2 are not needed for this proof; the count in
+    $PSL_3(\mathbb F_4)$ is derived in Proof B.

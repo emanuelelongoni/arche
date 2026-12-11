@@ -1,0 +1,40 @@
+id: grp.linear.regular-action-on-bases.proof-matrix-with-given-columns
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $GL_n(F)$ acts simply transitively on ordered bases.**
+
+  *Idea.* The matrix sending $e_1, \dots, e_n$ to $v_1, \dots, v_n$ is the matrix with columns $v_1, \dots, v_n$, and nothing else does it. Every other statement is reduced to this one by extending to a basis.
+
+  *It is an action.* Let $g \in GL_n(F)$ and let $(v_1, \dots, v_n)$ be an ordered basis. The map $v \mapsto gv$ is linear and injective, so it sends linearly independent vectors to linearly independent vectors; $n$ independent vectors in the $n$-dimensional space $F^n$ form a basis (linear algebra). So $(gv_1, \dots, gv_n)$ is an ordered basis. The identity matrix fixes every list, and $(gh)v_j = g(hv_j)$ for each $j$, so the two axioms of an action hold ([[grp.actions.action]]).
+
+  *Statement 1.* For an ordered basis $\mathcal{B} = (v_1, \dots, v_n)$ let $M_{\mathcal{B}}$ be the matrix whose $j$-th column is $v_j$. Column $j$ of any matrix $g$ is $g e_j$, so $M_{\mathcal{B}}$ is the only matrix with $M_{\mathcal{B}} e_j = v_j$ for all $j$, and it is invertible because its columns form a basis (linear algebra). So $M_{\mathcal{B}}$ is the unique element of $GL_n(F)$ carrying the standard basis $(e_1, \dots, e_n)$ to $\mathcal{B}$. Now let $\mathcal{B}'$ be a second ordered basis, and let $h \in GL_n(F)$. For each $j$, $h v_j = h M_{\mathcal{B}} e_j$, so $h$ carries $\mathcal{B}$ to $\mathcal{B}'$ exactly when $h M_{\mathcal{B}} e_j = M_{\mathcal{B}'} e_j$ for every $j$. Two matrices that agree on a basis are equal, so this says $h M_{\mathcal{B}} = M_{\mathcal{B}'}$, that is, $h = M_{\mathcal{B}'} M_{\mathcal{B}}^{-1}$. So exactly one element carries $\mathcal{B}$ to $\mathcal{B}'$. Taking $\mathcal{B}$ to be the standard basis shows that $g \mapsto (ge_1, \dots, ge_n)$ is a bijection onto the set of ordered bases.
+
+  *Statement 2.* A linearly independent $k$-tuple extends to an ordered basis by adding $n - k$ further vectors (linear algebra). Given two independent $k$-tuples, extend each to an ordered basis; by statement 1 some $g$ carries the first basis to the second, and in particular carries the first $k$-tuple to the second.
+
+  *Statement 3.* If $\dim W = k$ then $gW$ is a subspace, and $\dim gW = k$ because $g$ is injective; $IW = W$ and $(gh)W = g(hW)$, so this is an action. For $k = 0$ there is only the zero subspace. For $k \ge 1$, given $k$-dimensional subspaces $W$ and $W'$, choose bases $(w_1, \dots, w_k)$ of $W$ and $(w'_1, \dots, w'_k)$ of $W'$. These are independent $k$-tuples, so by statement 2 some $g$ has $g w_i = w'_i$ for each $i$. Then $gW$ is spanned by the vectors $g w_i = w'_i$, so $gW = W'$. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 173
+  last: 188
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective
+    linear maps preserve independence; independent sets extend to bases; a square matrix is invertible
+    exactly when its columns form a basis.'
+- atom: grp.linear.general-linear-group
+  citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective
+    linear maps preserve independence; independent sets extend to bases; a square matrix is invertible
+    exactly when its columns form a basis.'
+legacy_target: grp.linear.regular-action-on-bases
+references:
+- grp.actions.action
+- grp.linear.general-linear-group
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective linear
+    maps preserve independence; independent sets extend to bases; a square matrix is invertible exactly
+    when its columns form a basis.'
+  packaging:
+  - Direct; statements 2 and 3 are reduced to statement 1.

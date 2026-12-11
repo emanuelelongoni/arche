@@ -1,0 +1,32 @@
+id: grp.solvable.eg-solvable-not-supersolvable-of-order-24
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example ($S_4$ and $SL_2(\mathbb{F}_3)$: two solvable groups of order $24$ that are not supersolvable).**
+
+  *Derived series.* For $S_4$ it is $S_4 > A_4 > V_4 > 1$, of orders $24, 12, 4, 1$ ([[grp.solvable.eg-derived-series-of-s4]]). For $SL_2(\mathbb{F}_3)$ it is $SL_2(\mathbb{F}_3) > Q > \lbrace \pm I \rbrace > 1$, of orders $24, 8, 2, 1$ ([[grp.solvable.eg-sl2-f3-from-q8-and-c3]]). Both groups are solvable of derived length $3$, and they are not isomorphic, since their derived subgroups have different orders.
+
+  *Sylow $2$-subgroups.* $S_4$ has three, each isomorphic to $D_4$, conjugate and not normal ([[grp.zoo.s4-sylow-subgroups]]). $SL_2(\mathbb{F}_3)$ has one, $Q \cong Q_8$, which is normal: its eight elements are exactly those of order $1$, $2$ or $4$, so every $2$-subgroup lies in $Q$ (Lagrange: a $2$-subgroup has elements of order $1$, $2$ or $4$ only, since there is no element of order $8$). $D_4$ has five elements of order $2$ and $Q_8$ has one.
+
+  *No subgroup of order $12$ in $SL_2(\mathbb{F}_3)$.* Suppose $H \le SL_2(\mathbb{F}_3)$ has order $12$. It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and the quotient has order $2$; so $g^2 \in H$ for every $g$. An element $g$ of order $3$ satisfies $g = g^4 = (g^2)^2$, so it is a square, and $H$ contains all eight elements of order $3$. With $e$ that is nine elements. The square $i^2 = -I$ lies in $H$ as well, so for each element $g$ of order $3$ the product $-g = (-I)g$ lies in $H$. Since $-I$ is central of order $2$ and $g$ has order $3$, $(-g)^2 = g^2 \ne e$, $(-g)^3 = -I \ne e$ and $(-g)^6 = e$, so $-g$ has order $6$; and $g \mapsto -g$ is injective. So $H$ also contains eight elements of order $6$, and $|H| \ge 9 + 8 = 17 > 12$: a contradiction. $S_4$, by contrast, has $A_4$ of order $12$, and has a subgroup of every order dividing $24$ ([[grp.solvable.eg-s4-has-subgroups-of-every-order]]).
+
+  *Normal subgroups.* For $S_4$ they are $1$, $V_4$, $A_4$, $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]). For $SL_2(\mathbb{F}_3)$ they are $1$, $\lbrace \pm I \rbrace$, $Q$ and the whole group. Indeed, let $M$ be normal. If $3$ divides $|M|$, then $M$ has an element of order $3$ ([[grp.actions.cauchy]]), so it contains a Sylow $3$-subgroup, hence all four, which are conjugate ([[grp.sylow.conjugacy]]); then $|M| \ge 9$ and $|M|$ divides $24$, so $|M|$ is $12$ or $24$, and $12$ is impossible. If $3$ does not divide $|M|$, then $M$ is a $2$-group, so $M \le Q$; of the six subgroups $1$, $\lbrace \pm I \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q$ of $Q$, the three cyclic ones of order $4$ are moved by $u$.
+
+  *Neither is supersolvable.* Suppose $G = G_0 \ge \dots \ge G_k = 1$ is a series of subgroups normal in $G$ with cyclic factors, and let $G_j$ be its last non-trivial term. Then $G_j = G_j/G_{j+1}$ is a non-trivial cyclic normal subgroup of $G$. In $S_4$ there is none: $V_4$, $A_4$ and $S_4$ are not cyclic. In $SL_2(\mathbb{F}_3)$ the only one is $\lbrace \pm I \rbrace$, so $G_j = \lbrace \pm I \rbrace$. The smallest term of the series that properly contains $\lbrace \pm I \rbrace$ is a normal subgroup, so it is $Q$ or the whole group, and the factor at that step is $Q/\lbrace \pm I \rbrace$ or $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$. Neither is cyclic: every element of $Q$ squares into $\lbrace \pm I \rbrace$, so $Q/\lbrace \pm I \rbrace$ is a Klein four-group; and $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$ is not abelian, since otherwise $SL_2(\mathbb{F}_3)' \le \lbrace \pm I \rbrace$, while $SL_2(\mathbb{F}_3)' = Q$.
+
+  *What tells them apart, and what does not.* Derived series, Sylow $2$-subgroups, centres (trivial for $S_4$, $\lbrace \pm I \rbrace$ for $SL_2(\mathbb{F}_3)$) and the orders of subgroups all differ; solvability, derived length and the failure of supersolvability do not. In both groups a maximal subgroup has index $4$ (a point stabiliser $S_3$ in $S_4$; a cyclic subgroup of order $6$ in $SL_2(\mathbb{F}_3)$, Exercise 16), which gives a third reason why neither is supersolvable once one knows that the maximal subgroups of a finite supersolvable group have prime index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]).
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 190
+  last: 204
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.permutations.normal-subgroups-of-sn
+- grp.solvable.eg-derived-series-of-s4
+- grp.solvable.eg-s4-has-subgroups-of-every-order
+- grp.solvable.eg-sl2-f3-from-q8-and-c3
+- grp.solvable.supersolvable-maximal-subgroups-prime-index
+- grp.sylow.conjugacy
+- grp.zoo.s4-sylow-subgroups

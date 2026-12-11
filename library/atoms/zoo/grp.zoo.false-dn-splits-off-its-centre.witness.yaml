@@ -1,0 +1,16 @@
+id: grp.zoo.false-dn-splits-off-its-centre.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $D_4$ has the element $r$ of order $4$. In $C_2 \times D_2 = C_2 \times V_4$ every element has order at most $2$. So $D_4 \not\cong C_2 \times D_2$. In general, for $n$ divisible by $4$, $D_n$ has an element of order $n$, while every element of $C_2 \times D_{n/2}$ has order dividing the least common multiple of $2$ and an element order of $D_{n/2}$, which is at most $n/2$ since $n/2$ is even ([[tech.distinguish-by-an-invariant]]).
+
+  *Where the argument fails.* A quotient need not be a direct factor. To split, $D_n$ needs a subgroup $K \cong D_{n/2}$ with $K \cap Z = \lbrace e \rbrace$ ([[grp.products.internal-direct-product]]). The natural candidate $K = \langle r^2, s \rangle$ contains $r^{n/2}$ exactly when $n/2$ is even. When $n \equiv 2 \pmod 4$ it meets $Z$ only in $e$, and the statement holds (Exercise 11). When $4 \mid n$ this candidate fails, and the Witness shows that every candidate fails: no subgroup can be a complement, since $D_n$ would then be isomorphic to $C_2 \times D_{n/2}$, whose element orders are all at most $n/2$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 439
+  last: 447
+refutes: grp.zoo.false-dn-splits-off-its-centre
+references:
+- grp.products.internal-direct-product
+- tech.distinguish-by-an-invariant

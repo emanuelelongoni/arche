@@ -1,0 +1,32 @@
+id: x.grp.permutations.generators-of-sn.01.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) $(1\,4\,2\,6) = (1\,6)(1\,2)(1\,4)$, by the first formula of [[grp.permutations.cycle-as-transpositions]]. So $\sigma = (1\,6)(1\,2)(1\,4)(3\,5)$.
+
+  (b) The factor $(3\,5)$ does not move $1$. Conjugating $(1\,5)$ by $(1\,3)$, which sends $1$ to $3$ and fixes $5$, gives $(1\,3)(1\,5)(1\,3) = (3\,5)$. So
+
+  $$\sigma = (1\,6)(1\,2)(1\,4)(1\,3)(1\,5)(1\,3).$$
+
+  (c) $\sigma$ has $c(\sigma) = 2$ cycles and no fixed point, so the least number is $6 - 2 = 4$, by [[grp.permutations.minimal-transposition-length]]; the product in (a) has four factors.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 452
+  last: 475
+solves: x.grp.permutations.generators-of-sn.01
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], in (b).'
+references:
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.generators-of-sn.proof-split-each-cycle
+- grp.permutations.minimal-transposition-length
+- grp.permutations.smaller-generating-sets-of-an
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], in (b).'
+  related_uses:
+  - The same relabelling builds every transposition from the star $(1\,i)$ in [[grp.permutations.generators-of-sn.proof-split-each-cycle]],
+    and every 3-cycle from the 3-cycles $(1\,2\,i)$ in [[grp.permutations.smaller-generating-sets-of-an]].

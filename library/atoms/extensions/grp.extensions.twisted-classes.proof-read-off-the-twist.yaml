@@ -1,0 +1,38 @@
+id: grp.extensions.twisted-classes.proof-read-off-the-twist
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that isomorphisms of pairs are equivalences up to twisting.**
+
+  *Idea.* An isomorphism carrying $\iota(N)$ onto $\iota'(N)$ restricts to an automorphism of $N$ and induces an automorphism of $Q$, once both are read through $\iota, \iota'$ and $\pi, \pi'$. Twisting $E$ by these two automorphisms turns the isomorphism into an equivalence.
+
+  *Part 1.* $\iota \circ \alpha^{-1}$ is an injective homomorphism, as a composite of two, with image $\iota(\alpha^{-1}(N)) = \iota(N)$. Since $\beta$ is injective, $\ker(\beta \circ \pi) = \ker \pi = \iota(N)$, and $\beta \circ \pi$ is surjective as a composite of surjections. So $E^{(\alpha,\beta)}$ is an extension of $N$ by $Q$ with middle group $G$ and image $\iota(N)$. Twisting it by $(\alpha', \beta')$ gives $(G,\ \iota \alpha^{-1} \alpha'^{-1},\ \beta' \beta \pi) = (G,\ \iota (\alpha'\alpha)^{-1},\ (\beta'\beta)\pi) = E^{(\alpha'\alpha,\ \beta'\beta)}$. If $\theta$ is a morphism from $E$ to $E' = (G', \iota', \pi')$, then $\theta \iota \alpha^{-1} = \iota' \alpha^{-1}$ and $\beta \pi' \theta = \beta \pi$, so $\theta$ is also a morphism from $E^{(\alpha,\beta)}$ to $E'^{(\alpha,\beta)}$. Twisting by the identity pair changes nothing. These three facts say that $(\alpha, \beta)$ acting by twisting is an action of $\operatorname{Aut}(N) \times \operatorname{Aut}(Q)$ on the set of equivalence classes.
+
+  *Part 2, "if".* Suppose $\theta$ is a morphism from $E^{(\alpha,\beta)}$ to $E'$ (or from $E'$ to $E^{(\alpha,\beta)}$; by [[grp.extensions.equivalence-is-isomorphism]] each gives the other). By that theorem $\theta \colon G \to G'$ is an isomorphism, and $\theta(\iota(N)) = \theta(\iota(\alpha^{-1}(N))) = \iota'(N)$.
+
+  *Part 2, "only if".* Let $\theta \colon G \to G'$ be an isomorphism with $\theta(\iota(N)) = \iota'(N)$. For $n \in N$, $\theta(\iota(n))$ lies in $\iota'(N)$; define $\alpha(n)$ by $\iota'(\alpha(n)) = \theta(\iota(n))$. Then $\alpha$ is a homomorphism (a composite of homomorphisms, read through the injective $\iota'$), injective (a composite of injective maps), and surjective, because every $\iota'(m)$ is $\theta(\iota(n))$ for some $n$. So $\alpha \in \operatorname{Aut}(N)$ and $\theta \circ \iota = \iota' \circ \alpha$.
+
+  Next define $\beta \colon Q \to Q$ by $\beta(\pi(g)) = \pi'(\theta(g))$. It is well defined: if $\pi(g) = \pi(h)$ then $g^{-1}h \in \iota(N)$, so $\theta(g)^{-1}\theta(h) = \theta(g^{-1}h) \in \iota'(N) = \ker \pi'$, and $\pi'(\theta(g)) = \pi'(\theta(h))$. It is a homomorphism because $\pi$, $\theta$ and $\pi'$ are. It is surjective because $\pi' \circ \theta$ is. It is injective: if $\pi'(\theta(g)) = e$ then $\theta(g) \in \iota'(N) = \theta(\iota(N))$, so $g \in \iota(N) = \ker \pi$ since $\theta$ is injective, and $\pi(g) = e$. So $\beta \in \operatorname{Aut}(Q)$ and $\pi' \circ \theta = \beta \circ \pi$.
+
+  Now $\theta \circ (\iota \circ \alpha^{-1}) = \iota' \circ \alpha \circ \alpha^{-1} = \iota'$ and $\pi' \circ \theta = \beta \circ \pi$, which say that $\theta$ is a morphism from $E^{(\alpha,\beta)}$ to $E'$.
+
+  *Part 3.* Let $q \in Q$ and choose $g \in G$ with $\beta(\pi(g)) = q$, that is $\pi(g) = \beta^{-1}(q)$; this $g$ lifts $q$ in $E^{(\alpha,\beta)}$. The automorphism it defines in $E^{(\alpha,\beta)}$ sends $n$ to the element $n'$ with $\iota(\alpha^{-1}(n')) = g\, \iota(\alpha^{-1}(n))\, g^{-1} = \iota\big(\kappa_g(\alpha^{-1}(n))\big)$, so $n' = \alpha \kappa_g \alpha^{-1}(n)$. Its class in $\operatorname{Out}(N)$ is $\bar\alpha\, \psi_E(\pi(g))\, \bar\alpha^{-1} = \bar\alpha\, \psi_E(\beta^{-1}(q))\, \bar\alpha^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 258
+  last: 277
+cited_uses:
+- atom: grp.extensions.equivalence-is-isomorphism
+  citation: '[[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].'
+- atom: grp.extensions.outer-action
+  citation: '[[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].'
+legacy_target: grp.extensions.twisted-classes
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.outer-action
+annotations:
+  uses_note:
+  - '[[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].'
+  packaging:
+  - Direct.

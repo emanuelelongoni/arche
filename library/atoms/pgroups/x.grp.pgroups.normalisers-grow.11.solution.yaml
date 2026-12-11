@@ -1,0 +1,30 @@
+id: x.grp.pgroups.normalisers-grow.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** A, D, G, B, E, C. Lines F and H do not belong.
+
+  A introduces $Z$, which every other line uses. D and G treat the case $Z \not\subseteq H$: G refers to "that subgroup" $HZ$, which D introduces. B begins "in the remaining case", so it comes after the first case is closed. E needs $H/Z$, which B introduces, and C uses the element $g$ that E produces.
+
+  Line F is a true statement from the other proof, [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]], and plays no part here. Line H is false: $G/Z(G)$ need not be abelian (for $D_8$ it is a copy of $D_4$), and if every $H/Z$ were normal the induction would not be needed.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 716
+  last: 742
+solves: x.grp.pgroups.normalisers-grow.11
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: '[[tech.induct-through-the-centre]].'
+references:
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside
+- grp.pgroups.normalisers-grow.proof-centre-induction
+- grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
+- tech.induct-through-the-centre
+annotations:
+  technique_note:
+  - '[[tech.induct-through-the-centre]].'
+  related_uses:
+  - The proof is [[grp.pgroups.normalisers-grow.proof-centre-induction]]. The same split, "is the centre
+    inside or not", proves [[grp.pgroups.maximal-subgroups]] in [[grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside]].

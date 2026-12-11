@@ -1,0 +1,16 @@
+id: grp.abelian.false-complement-unique.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  In $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$, both $\langle y \rangle$ and $\langle x^2 y \rangle$ are complements of $\langle x \rangle$.
+
+  *What is true.* Every complement is isomorphic to $A / \langle u \rangle$ (Exercise 3), and there are exactly $[A : \langle u \rangle]$ of them (Exercise 16).
+
+  *Where the argument fails.* Every proof makes a choice. In Proof C with $H = \langle x \rangle$ and new element $y$: the least power of $y$ in $H$ is $y^2 = e$, so the image $w$ of $y$ must satisfy $w^2 = e$ in $\langle x \rangle$, and both $w = e$ and $w = x^2$ do. The first gives the kernel $\langle y \rangle$; the second sends $x^2 y$ to $x^2 \cdot x^2 = e$ and gives the kernel $\langle x^2 y \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 444
+  last: 454
+refutes: grp.abelian.false-complement-unique
+references: []

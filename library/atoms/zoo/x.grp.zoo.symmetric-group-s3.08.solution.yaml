@@ -1,0 +1,33 @@
+id: x.grp.zoo.symmetric-group-s3.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines G and H do not belong.
+
+  A names the objects. B reduces $\alpha$ to a pair. C counts the possible pairs, and needs the pair introduced in B. D draws the bound from C. E gives six inner automorphisms, using [[grp.homs.inner-automorphisms]] and [[grp.zoo.s3-classes-and-centre]]. F compares E with D.
+
+  G is false: the inner automorphism by $b$ sends $a$ to $b a b^{-1} = a^2$. H is not an argument: Cayley's theorem embeds a group in a symmetric group and says nothing about automorphisms.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 641
+  last: 667
+solves: x.grp.zoo.symmetric-group-s3.08
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by
+    the possible images of two generators.'
+references:
+- grp.homs.inner-automorphisms
+- grp.zoo.d4
+- grp.zoo.q8
+- grp.zoo.s3-automorphisms.proof-count-generator-images
+- grp.zoo.s3-classes-and-centre
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by the possible
+    images of two generators.'
+  related_uses:
+  - '[[grp.zoo.s3-automorphisms.proof-count-generator-images]], which is this proof; the count of automorphisms
+    of $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]), where the bound is $8$ and $24$ and is attained.'

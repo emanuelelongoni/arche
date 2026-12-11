@@ -1,0 +1,25 @@
+id: grp.cosets.eg-unitriangular
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the upper unitriangular $3 \times 3$ matrices over the field with $p$ elements).** Let $p$ be a prime and let $U$ be the set of matrices
+
+  $$\begin{pmatrix} 1 & a & b \\ 0 & 1 & c \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{F}_p ,$$
+
+  written $(a, b, c)$; this is the group of [[grp.linear.unitriangular-group]] and [[grp.zoo.heisenberg-p]], of order $p^3$. Multiplying matrices gives
+
+  $$(a, b, c)(a', b', c') = (a + a',\ b + b' + a c',\ c + c') .$$
+
+  *The centre.* $(a, b, c)$ commutes with $(a', b', c')$ exactly when $a c' = a' c$. If this holds for all $a', c'$, then taking $(a', c') = (0, 1)$ gives $a = 0$ and taking $(a', c') = (1, 0)$ gives $c = 0$. Conversely $(0, b, 0)$ commutes with everything. So $Z(U) = \lbrace (0, b, 0) : b \in \mathbb{F}_p \rbrace$, of order $p$.
+
+  *The quotient.* The rule $(a, b, c) \mapsto (a, c)$ turns products into sums, by the formula above, and it is onto $\mathbb{F}_p \times \mathbb{F}_p$; two matrices have the same image exactly when they lie in the same coset of $Z(U)$. So $U/Z(U)$ is isomorphic to the additive group $\mathbb{F}_p \times \mathbb{F}_p$, of order $p^2$, in which every element other than $0$ has order $p$. It is not cyclic, as [[grp.cosets.quotient-by-centre-cyclic]] requires, and $[U : Z(U)] = p^2$ is not prime, as [[grp.cosets.central-quotient-not-prime]] requires. For $p = 2$ the group $U$ is a copy of $D_4$. The script checks the multiplication formula, the centre, the quotient and the class count $p^2 + p - 1$ for $p = 2, 3, 5$; these are instances.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 356
+  last: 368
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.quotient-by-centre-cyclic
+- grp.linear.unitriangular-group
+- grp.zoo.heisenberg-p

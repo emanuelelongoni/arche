@@ -1,0 +1,55 @@
+id: x.grp.cosets.dedekind-law.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $\mathbb{Z}/12$: every maximal chain has length $3$ (the subgroups correspond to the divisors of $12$, and each step multiplies the order by a prime, for instance $1, 2, 4, 12$ or $1, 3, 6, 12$). $Q_8$: length $3$, as $\lbrace 1 \rbrace < \lbrace \pm 1 \rbrace < \langle i \rangle < Q_8$, and every subgroup of order $4$ contains $\lbrace \pm 1 \rbrace$. $D_4$: length $3$, since every subgroup of order $2$ lies in one of order $4$. $A_4$: lengths $2$ and $3$, as in $\lbrace e \rbrace < \langle (1\,2\,3) \rangle < A_4$ (a subgroup strictly between would have order $6$ by Lagrange's theorem, and $A_4$ has none, [[grp.permutations.a4-no-subgroup-of-order-6]]) and $\lbrace e \rbrace < \langle (1\,2)(3\,4) \rangle < V_4 < A_4$.
+
+  (b) *Conjecture:* in a finite modular group, all maximal chains from $\lbrace e \rbrace$ to $G$ have the same length. $A_4$ is consistent with it: it is not modular, since $H = \langle (1\,2)(3\,4) \rangle \le L = V_4$ and $K = \langle (1\,2\,3) \rangle$ give $\langle H, K \cap L \rangle = H$, since $K \cap L = \lbrace e \rbrace$, but $\langle H, K \rangle \cap L = A_4 \cap V_4 = V_4$. Here $\langle H, K \rangle = A_4$: the join lies in $A_4$ and contains elements of orders $2$ and $3$, so by Lagrange's theorem its order is a multiple of $6$ dividing $12$, that is $6$ or $12$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). $D_4$ shows the converse is false: all its maximal chains have length $3$, yet it is not modular ([[grp.cosets.false-modular-law-for-joins]]).
+
+  (c) Let $G$ be finite and modular. Write $A \lessdot C$ when $A < C$ and no subgroup lies strictly between them.
+
+  *Lemma.* If $A \lessdot C$, $B \lessdot C$ and $A \ne B$, then $A \cap B \lessdot A$.
+
+  *Proof of the lemma.* $A \not\subseteq B$: otherwise $A < B < C$, since $A \ne B$, against $A \lessdot C$. Let $A \cap B \le X \le A$. By modularity, with $X \le A$ in the roles of $H \le L$ and $B$ as $K$,
+
+  $$\langle X, B \rangle \cap A = \langle X, B \cap A \rangle = X ,$$
+
+  the last step because $B \cap A \subseteq X$. Now $B \le \langle X, B \rangle \le C$, so $\langle X, B \rangle$ is $B$ or $C$. If it is $B$, then $X \le B \cap A$, so $X = A \cap B$. If it is $C$, then $X = C \cap A = A$. So nothing lies strictly between $A \cap B$ and $A$; and $A \cap B \ne A$ because $A \not\subseteq B$. $\square$
+
+  *The theorem, in a stronger form.* For subgroups $X \le Y$, every two maximal chains from $X$ to $Y$ have the same length. Proving it for every pair $X \le Y$ rather than only for $\lbrace e \rbrace \le G$ is what lets the induction pass to smaller intervals. Argue by strong induction on $m$, the least length of a maximal chain from $X$ to $Y$ (maximal chains exist because $G$ is finite): assume the statement for every interval whose least length is less than $m$. If $m = 0$ then $X = Y$ and the only chain has length $0$. If $m = 1$ then $X \lessdot Y$, and a maximal chain $X = B_0 < \dots < B_n = Y$ has $B_1$ with $X < B_1 \le Y$, so $B_1 = Y$ and $n = 1$.
+
+  Let $m \ge 2$, let $X = A_0 \lessdot A_1 \lessdot \dots \lessdot A_m = Y$ be a shortest maximal chain and $X = B_0 \lessdot \dots \lessdot B_n = Y$ any maximal chain; put $A = A_{m-1}$ and $B = B_{n-1}$. The chain $A_0, \dots, A_{m-1}$ is a maximal chain from $X$ to $A$ of length $m - 1$, so the least length for $[X, A]$ is at most $m - 1 < m$, and by the induction hypothesis every maximal chain from $X$ to $A$ has the length of $A_0, \dots, A_{m-1}$, namely $m - 1$.
+
+  If $A = B$, then $B_0, \dots, B_{n-1}$ is a maximal chain from $X$ to $A$, so $n - 1 = m - 1$.
+
+  If $A \ne B$, put $D = A \cap B$, which contains $X$. By the lemma, $D \lessdot A$ and $D \lessdot B$. Take any maximal chain from $X$ to $D$, of length $d$. Followed by $A$, it is a maximal chain from $X$ to $A$, so $d + 1 = m - 1$. Followed by $B$, it is a maximal chain from $X$ to $B$ of length $d + 1 = m - 1 < m$, so the induction hypothesis applies to $[X, B]$, and every maximal chain from $X$ to $B$ has length $m - 1$; in particular $n - 1 = m - 1$. In both cases $n = m$. $\blacksquare$
+
+  *What else a reader might find.* The proof used modularity only in the lemma, and only for the lattice of subgroups, so it proves the same for any finite lattice satisfying the identity; this is the Jordan–Dedekind chain condition of lattice theory. Applied to normal subgroups, whose lattice is modular ([[grp.cosets.normal-lattice-modular]]), it shows that all chief series of a finite group have the same length, the length part of the Jordan–Hölder theorem for chief series ([[grp.series.jordan-holder]]). A reader might also ask whether, in a modular group, the common length is always the number of prime factors of $\lvert G \rvert$ counted with multiplicity; it is in $\mathbb{Z}/12$ and $Q_8$, and in $S_3$, where every maximal chain has length $2$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 649
+  last: 688
+solves: x.grp.cosets.dedekind-law.14
+techniques:
+- atom: tech.strengthen-the-statement-to-induct
+  citation: '[[tech.tabulate-and-guess]], in (a) and (b); [[tech.strengthen-the-statement-to-induct]],
+    in (c), where the statement is proved for every interval $[X, Y]$.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], in (a) and (b); [[tech.strengthen-the-statement-to-induct]],
+    in (c), where the statement is proved for every interval $[X, Y]$.'
+references:
+- grp.cosets.false-modular-law-for-joins
+- grp.cosets.normal-lattice-modular
+- grp.order.modular-lattice
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.series.jordan-holder
+- grp.series.schreier-refinement
+- tech.strengthen-the-statement-to-induct
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], in (a) and (b); [[tech.strengthen-the-statement-to-induct]], in (c),
+    where the statement is proved for every interval $[X, Y]$.'
+  related_uses:
+  - '[[grp.series.jordan-holder]]; [[grp.order.modular-lattice]]; [[grp.series.schreier-refinement]].'

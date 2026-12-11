@@ -1,0 +1,27 @@
+id: grp.series.eg-central-automorphisms-of-small-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (homomorphisms to the centre, and central automorphisms, of some small groups).** For each group the table gives the order of the centre, the number of homomorphisms $z : G \to Z(G)$, and the number of those for which $\mathrm{id} + z$ is an automorphism, which is $|\operatorname{Aut}_c(G)|$.
+
+  | $G$ | order of $Z(G)$ | homomorphisms to $Z(G)$ | central automorphisms |
+  |---|---|---|---|
+  | $C_2$ | $2$ | $2$ | $1$ |
+  | $C_4$ | $4$ | $4$ | $2$ |
+  | $V_4$ | $4$ | $16$ | $6$ |
+  | $C_2 \times C_4$ | $8$ | $32$ | $8$ |
+  | $S_3$ | $1$ | $1$ | $1$ |
+  | $D_4$ | $2$ | $4$ | $4$ |
+  | $Q_8$ | $2$ | $4$ | $4$ |
+  | $S_3 \times C_2 \cong D_6$ | $2$ | $4$ | $2$ |
+
+  For the abelian groups the last column is the order of the automorphism group. For $D_4$ and $Q_8$ every $\mathrm{id} + z$ is an automorphism, because the centre lies in the derived subgroup and $z$ kills the derived subgroup (Exercise 16); the four central automorphisms are $r \mapsto r^{\pm 1}$, $s \mapsto s$ or $s r^2$ in $D_4$, and $i \mapsto \pm i$, $j \mapsto \pm j$ in $Q_8$. In both groups they are exactly the inner automorphisms. For $S_3 \times C_2$ the count was made in [[grp.series.eg-two-decompositions-of-d6]]. Exercise 5 asks for the derivations.
+
+  The number of Remak decompositions is not the number of central automorphisms: $D_4$ is indecomposable and has four central automorphisms, each of which maps $D_4$ to itself.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 585
+  last: 602
+references:
+- grp.series.eg-two-decompositions-of-d6

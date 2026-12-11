@@ -1,0 +1,27 @@
+id: grp.foundations.order-divides-group-order.proof-product-of-all-elements.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A proves $|g| \mid |G|$ first and deduces $g^{|G|} = e$; Proof
+  B proves $g^{|G|} = e$ first and deduces the divisibility. Proof A works in every finite group. Proof
+  B needs commutativity at both marked steps: in $S_3$ the product of the six elements depends on the
+  order in which they are taken, so step (i) has no meaning there, and step (ii) moves factors past one
+  another. The theorem is still true for non-abelian groups; only this argument fails. What each shows:
+  Proof A shows the structure behind the number, a partition of $G$ into cycles of length $|g|$, which
+  are the right cosets of $\langle g \rangle$; that is the argument of Lagrange''s theorem ([[grp.cosets.lagrange]])
+  and of the orbit–stabiliser theorem for a free action ([[grp.actions.orbit-stabiliser-finite-count]]),
+  and it is the proof that generalises. Proof B is the classical number-theoretic proof of Euler''s theorem
+  (Exercise 11, in the units modulo $n$, which form an abelian group), and it also introduces the product
+  of all the elements of an abelian group, a quantity worth knowing for its own sake: Wilson''s theorem
+  ([[grp.foundations.wilson-theorem]]) computes it in the units modulo a prime.'
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 280
+  last: 303
+source_proof_group:
+- grp.foundations.order-divides-group-order.proof-cycles-of-translation
+- grp.foundations.order-divides-group-order.proof-product-of-all-elements
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.foundations.wilson-theorem

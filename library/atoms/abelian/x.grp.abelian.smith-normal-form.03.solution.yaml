@@ -1,0 +1,29 @@
+id: x.grp.abelian.smith-normal-form.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $[\mathbb{Z}^3 : H] = 16$, $\mathbb{Z}^3 / H \cong C_2 \times C_2 \times C_4$, and $7$ elements have order $2$.
+
+  Let $A$ have the three vectors as rows. Subtract row 1 from row 3: rows $(2, 0, 2)$, $(0, 2, 2)$, $(0, 2, -2)$. Subtract column 1 from column 3: rows $(2, 0, 0)$, $(0, 2, 2)$, $(0, 2, -2)$. Subtract row 2 from row 3: last row $(0, 0, -4)$. Subtract column 2 from column 3: rows $(2, 0, 0)$, $(0, 2, 0)$, $(0, 0, -4)$. Multiply row 3 by $-1$. The diagonal $2, 2, 4$ is a divisor chain, so $\mathbb{Z}^3 / H \cong C_2 \times C_2 \times C_4$, of order $16$; and $\lvert \det A \rvert = 16$, as [[grp.abelian.index-is-determinant]] requires.
+
+  The elements $x$ with $2x = 0$ in $C_2 \times C_2 \times C_4$ are those whose last coordinate is $0$ or $2$: there are $2 \cdot 2 \cdot 2 = 8$ of them, and all but $0$ have order $2$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 734
+  last: 751
+solves: x.grp.abelian.smith-normal-form.03
+techniques:
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.diagonalise-the-relation-matrix]].'
+references:
+- grp.abelian.index-is-determinant
+- grp.abelian.size-of-killed-subgroup
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - '[[tech.diagonalise-the-relation-matrix]].'
+  related_uses:
+  - Counting the elements killed by $2$ factor by factor is [[grp.abelian.size-of-killed-subgroup]]; the
+    subgroup $H$ here is the set of vectors with even coordinates and coordinate sum divisible by $4$,
+    since $H$ lies in that set and both have index $16$.

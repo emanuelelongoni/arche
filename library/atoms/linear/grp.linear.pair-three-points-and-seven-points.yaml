@@ -1,0 +1,32 @@
+id: grp.linear.pair-three-points-and-seven-points
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Three points on a line, seven points in a plane.**
+
+  Over the field $\mathbb{F}_2$ a line through $0$ contains exactly one non-zero vector, so the points of $P^{n-1}(\mathbb{F}_2)$ are the non-zero vectors of $\mathbb{F}_2^n$, and a matrix permutes them. Write the vector $(a, b, c)$ as the string $abc$, and $(a, b)$ as $ab$.
+
+  *Case 1: $\mathbb{F}_2^2$, three points.* The points are $10$, $01$, $11$. The group $GL_2(\mathbb{F}_2)$ has $(4 - 1)(4 - 2) = 6$ elements. A matrix is determined by its columns, which are the images of $10$ and $01$, and the columns may be any two different points (two different non-zero vectors of $\mathbb{F}_2^2$ are independent). So for each of the $3 \cdot 2 = 6$ ordered pairs of distinct points there is exactly one matrix carrying $(10, 01)$ to it, and the six matrices give all six permutations of the three points ([[grp.linear.eg-gl2-f2-is-s3]]).
+
+  *Case 2: $\mathbb{F}_2^3$, seven points.* The points are $100, 010, 001, 110, 101, 011, 111$. The group $GL_3(\mathbb{F}_2)$ has $(8 - 1)(8 - 2)(8 - 4) = 168$ elements. There are $7 \cdot 6 \cdot 5 = 210$ ordered triples of distinct points, more than $168$, so not every triple can be reached from $(100, 010, 001)$. Which are missed? The columns of an invertible matrix are independent, and three different non-zero vectors $x, y, z$ of $\mathbb{F}_2^3$ are dependent exactly when $z = x + y$. So the triples reached from $(100, 010, 001)$ are the $7 \cdot 6 \cdot 4 = 168$ triples with $z \ne x + y$, each by exactly one matrix, and the $7 \cdot 6 \cdot 1 = 42$ triples $(x, y, x + y)$ are missed. Yet the group does not ignore those: the matrix with columns $x$, $y$ and any third vector outside $\lbrace 0, x, y, x + y \rbrace$ carries $(100, 010, 110)$ to $(x, y, x + y)$, and there are $4$ such third vectors.
+
+  **Prompt.** In each case, how many matrices carry one ordered pair of distinct points to another? In Case 2, the $210$ triples fall into two kinds. Describe the two kinds without mentioning coordinates, and say why no matrix can carry a triple of one kind to a triple of the other. Why is there only one kind in Case 1?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases any ordered pair of distinct points can be carried to any other: in Case 1 by exactly one matrix, in Case 2 by exactly $168/(7 \cdot 6) = 4$ matrices, because two distinct points are two independent vectors and can be completed to a basis. That is $2$-transitivity, and it holds for every dimension and every field, even for matrices of determinant $1$ ([[grp.linear.sl-two-transitive-on-points]]).
+
+  The two kinds of triple in Case 2 are those whose three points lie in a common two-dimensional subspace (here $\lbrace 0, x, y, x + y \rbrace$), called *collinear*, and those that do not. A matrix carries subspaces to subspaces of the same dimension, so it keeps the kinds apart; within each kind it can do everything: $168$ non-collinear triples form one orbit, and the $42$ collinear ones form another ([[grp.linear.collinear-triples]]). In Case 1 the whole space is two-dimensional, so every triple is collinear and nothing separates them. Being collinear is the first thing a group of matrices cannot change about a set of points, and the seven sets $\lbrace x, y, x + y \rbrace$ are the seven lines of the *Fano plane*; the last theorem of this lesson says that the $168$ matrices are all the permutations of the seven points that respect these lines ([[grp.linear.fano-plane]]).
+
+  </details>
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 126
+  last: 145
+references:
+- grp.linear.collinear-triples
+- grp.linear.eg-gl2-f2-is-s3
+- grp.linear.fano-plane
+- grp.linear.sl-two-transitive-on-points

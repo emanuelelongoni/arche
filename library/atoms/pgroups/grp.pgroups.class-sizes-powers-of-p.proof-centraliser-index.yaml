@@ -1,0 +1,42 @@
+id: grp.pgroups.class-sizes-powers-of-p.proof-centraliser-index
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on class sizes.**
+
+  *Idea.* A class has the size of the index of a centraliser. A non-central centraliser sits strictly between the centre and $G$, and the centre already has at least $p$ elements, so the centraliser has at least $p^2$ elements.
+
+  *Statement 1.* As in Proof A of the centre theorem: the class of $x$ has $[G : C_G(x)]$ elements, a divisor of $p^n$, so it is $p^k$ with $0 \le k \le n$, and it has one element exactly when $x$ commutes with everything.
+
+  *Statement 2.* For $n = 0$ both sides are $1$. For $n \ge 1$, the class equation reduced modulo $p$ gives $|Z(G)| \equiv 0 \equiv |G|$, as in Proof A of [[grp.pgroups.centre-nontrivial]].
+
+  *Statement 3.* Let $x \notin Z(G)$; then $n \ge 1$, since the trivial group has no element outside its centre. The class of $x$ has size $p^k$ with $k \ge 1$, by statement 1. For the upper bound, $C_G(x)$ is a subgroup that contains $Z(G)$, because central elements commute with $x$, and contains $x$, which is not in $Z(G)$. So $Z(G)$ is a proper subgroup of $C_G(x)$. Both have order a power of $p$, and $|Z(G)|$ divides $|C_G(x)|$ by Lagrange's theorem, so $|C_G(x)| \ge p \cdot |Z(G)|$. By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ge p$. So $|C_G(x)| \ge p^2$ and the class of $x$ has size $p^n / |C_G(x)| \le p^{n-2}$. $\blacksquare$
+
+
+  **A remark on $n = 2$.** For $n \le 2$ statement 3 asks for $1 \le k \le n - 2 \le 0$, which no $k$ satisfies. So a group of order $p^2$ has no non-central class: it is abelian. That is the theorem of [[grp.pgroups.order-p-squared]], reached here as a by-product.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 212
+  last: 227
+cited_uses:
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.cosets.centraliser
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
+legacy_target: grp.pgroups.class-sizes-powers-of-p
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.centraliser
+- grp.cosets.lagrange
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
+  packaging:
+  - Direct.

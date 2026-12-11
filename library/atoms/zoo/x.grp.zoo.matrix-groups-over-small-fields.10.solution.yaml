@@ -1,0 +1,39 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Four Sylow $3$-subgroups and three Sylow $2$-subgroups. One Sylow $3$-subgroup is $\lbrace I, u, u^{-1} \rbrace$, the matrices $\begin{pmatrix} 1 & \beta \\ 0 & 1 \end{pmatrix}$. One Sylow $2$-subgroup is the set of the $16$ invertible matrices that have either no zero entry ($8$ of them) or exactly two zero entries (the $8$ monomial matrices, diagonal or anti-diagonal).
+
+  *Order $3$.* $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$. A Sylow $3$-subgroup has order $3$ and holds two elements of order $3$; there are eight such elements ([[grp.zoo.gl2-f3-data-sheet]]), so four subgroups. Each fixes exactly one line pointwise: $\langle u \rangle$ fixes $e_1$, and its elements $I + \beta N$ fix no other vector. The four lines give the four subgroups. (Sylow's theorem alone gives $n_3 \in \lbrace 1, 4, 16 \rbrace$.)
+
+  *Order $16$.* By [[grp.zoo.gl2-f3-acts-on-four-lines]], $\pi$ maps $GL_2(\mathbb{F}_3)$ onto $S_4$ with kernel $\lbrace \pm I \rbrace$. A Sylow $2$-subgroup $P$ of order $16$ contains $-I$: otherwise $P \lbrace \pm I \rbrace$ would be a $2$-subgroup of order $32$. So $\pi(P)$ has order $8$, a Sylow $2$-subgroup of $S_4$, and $P = \pi^{-1}(\pi(P))$. Conversely the preimage of each Sylow $2$-subgroup of $S_4$ has order $16$. So the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ match the three Sylow $2$-subgroups of $S_4$ ([[grp.zoo.s4-sylow-subgroups]]), the stabilisers of the three ways of splitting the four lines into two pairs.
+
+  Take the splitting $\lbrace L_1, L_2 \rbrace$, $\lbrace L_3, L_4 \rbrace$. A matrix preserving $\lbrace L_1, L_2 \rbrace$ sends $e_1$ and $e_2$ to multiples of $e_1$ and $e_2$ in some order: it is diagonal or anti-diagonal, with exactly two zero entries (eight matrices), and these also preserve $\lbrace L_3, L_4 \rbrace$ because they send $(1, \pm 1)$ to $(\pm 1, \pm 1)$. A matrix swapping the two pairs sends $e_1$ and $e_2$ into $L_3 \cup L_4$, so it has no zero entry; a matrix $\begin{pmatrix} x & y \\ \gamma & \epsilon \end{pmatrix}$ with all entries $\pm 1$ has determinant $x\epsilon - y\gamma$, which is non-zero exactly when $x\epsilon = -y\gamma$: half of the $16$ sign patterns, eight matrices. Each of them sends $(1, 1)$ to $(x + y, \gamma + \epsilon)$, where exactly one coordinate is $0$ (if $x = y$ then $\gamma = -\epsilon$, and if $x = -y$ then $\gamma = \epsilon$), so it does swap the two pairs. So this Sylow $2$-subgroup consists of the $8 + 8 = 16$ invertible matrices with two zero entries or none. (Not every such matrix is invertible: of the $16$ sign patterns with no zero entry only $8$ are, and a matrix with both zeros in one row or one column is singular, which leaves $8$ of the $24$ matrices with two zero entries.)
+
+  **Marking.** The two numbers are fixed. Any subgroup of order $3$, and any subgroup of order $16$, is accepted as the example, in any description that determines its elements: a marker checks that the set given is closed under multiplication and has the right order.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 843
+  last: 864
+solves: x.grp.zoo.matrix-groups-over-small-fields.10
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.lift-from-a-quotient]], [[tech.count-elements-by-order]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.count-elements-by-order]].'
+references:
+- grp.homs.correspondence
+- grp.sylow.sylow-of-gl
+- grp.zoo.gl2-f3-acts-on-four-lines
+- grp.zoo.gl2-f3-data-sheet
+- grp.zoo.s4-sylow-subgroups
+- tech.count-elements-by-order
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - The same correspondence through $\pi$ counted the subgroups of $GL_2(\mathbb{F}_3)$ in [[grp.zoo.gl2-f3-data-sheet]],
+    and it is the move of [[grp.homs.correspondence]]. The Sylow $3$-subgroups of $GL_n(\mathbb{F}_p)$
+    for $p = 3$ are the unitriangular groups of [[grp.sylow.sylow-of-gl]].

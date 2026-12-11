@@ -1,0 +1,40 @@
+id: x.grp.order.subgroup-lattice.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Five: $N$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q_8$; the lattice $\operatorname{Sub}(V_4)$; the three of order $4$ are maximal, of index $2$. (b) Two: $V$ and $A_4$, a two-element chain; $V$ is maximal, of index $3$. (c) Six: $d\mathbb{Z}$ for $d = 1, 2, 3, 4, 6, 12$, a copy of $D(12)$ turned upside down; the maximal ones are $2\mathbb{Z}$ and $3\mathbb{Z}$, of index $2$ and $3$. (d) Six: $N$; three subgroups of order $4$, $\langle r^3, s \rangle$, $\langle r^3, rs \rangle$, $\langle r^3, r^2 s \rangle$; $\langle r \rangle$; and $D_6$; the lattice $\operatorname{Sub}(S_3)$; the maximal ones are the three of order $4$, of index $3$, and $\langle r \rangle$, of index $2$.
+
+  In each case [[grp.order.correspondence-lattice-isomorphism]] identifies $[N, G]$ with $\operatorname{Sub}(G/N)$, keeping indices, and the maximal subgroups of $G$ above $N$ are those whose images are maximal in $G/N$, since covers by $G$ are carried to covers by $G/N$.
+
+  (a) $N = Z(Q_8)$, and $Q_8/N$ has order $4$ with every element squaring into $N$ ($i^2 = j^2 = k^2 = -1$), so it is a four-group, with five subgroups. The preimages are the subgroups listed, since $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$ is the preimage of $\lbrace N, iN \rbrace$.
+
+  (b) $A_4/V$ has order $3$, so it is cyclic of prime order, with two subgroups. $V$ has index $3$.
+
+  (c) $\mathbb{Z}/12\mathbb{Z}$ is cyclic of order $12$, with one subgroup of each order dividing $12$ ([[grp.order.subgroups-of-cyclic-as-divisors]]); the preimage of the subgroup of order $12/d$ is $d\mathbb{Z}$. The maximal subgroups of $\mathbb{Z}/12$ have prime index $2$ and $3$.
+
+  (d) $r^3$ commutes with $r$, and $s r^3 s^{-1} = r^{-3} = r^3$, so $N$ is central, hence normal. $D_6/N$ has order $6$ and is not abelian: $(rN)(sN) = (sN)(rN)$ would need $r s r^{-1} s^{-1} = r^2 \in N$, which it is not. A non-abelian group of order $6$ is $S_3$ ([[grp.classification.order-up-to-7]]). The subgroups of $D_6$ containing $r^3$: the rotation subgroups $\langle r \rangle$ and $\langle r^3 \rangle$ (the others, $\lbrace e \rbrace$ and $\langle r^2 \rangle$, miss $r^3$), and the subgroups $\langle r^k, r^i s \rangle$ with $r^3 \in \langle r^k \rangle$, that is $k \in \lbrace 1, 3 \rbrace$: $D_6$ and the three listed ([[grp.zoo.dn-subgroups]]). Six in all, as $\operatorname{Sub}(S_3)$ requires.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 822
+  last: 847
+solves: x.grp.order.subgroup-lattice.09
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: each problem is solved in $G/N$ and the answer pulled back
+    to $[N, G]$.'
+references:
+- grp.classification.order-up-to-7
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.eg-correspondence-in-d4
+- grp.order.eg-correspondence-s4-over-v4
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.zoo.dn-subgroups
+- tech.lift-from-a-quotient
+- x.grp.order.order-isomorphism.09
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: each problem is solved in $G/N$ and the answer pulled back to $[N,
+    G]$.'
+  related_uses:
+  - '[[grp.order.eg-correspondence-s4-over-v4]]; [[grp.order.eg-correspondence-in-d4]]; [[x.grp.order.order-isomorphism.09]].'

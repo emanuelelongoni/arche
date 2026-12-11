@@ -1,0 +1,27 @@
+id: x.grp.order.sets-families-multisets.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) If $a \in A$ then $f(a) \in f(A)$, so $a \in f^{-1}(f(A))$. Suppose $f$ is injective and $x \in f^{-1}(f(A))$: then $f(x) = f(a)$ for some $a \in A$, so $x = a \in A$. Suppose $f$ is not injective, $f(x) = f(x')$ with $x \ne x'$: for $A = \lbrace x \rbrace$, the set $f^{-1}(f(A))$ contains $x'$, which is not in $A$.
+
+  (b) If $y \in f(f^{-1}(B))$ then $y = f(x)$ with $f(x) \in B$, so $y \in B \cap f(X)$. If $y \in B \cap f(X)$, say $y = f(x)$, then $x \in f^{-1}(B)$ because $f(x) = y \in B$, so $y \in f(f^{-1}(B))$. If $f$ is surjective, $B \cap f(X) = B$. If not, pick $y \notin f(X)$; for $B = \lbrace y \rbrace$, $f(f^{-1}(B)) = \varnothing \ne B$.
+
+  (c) Suppose $f$ is bijective. If $y \in f(X \setminus A)$, say $y = f(x)$ with $x \notin A$, then $y \notin f(A)$: otherwise $y = f(a)$ with $a \in A$, and injectivity would give $x = a \in A$. If $y \notin f(A)$, then by surjectivity $y = f(x)$ for some $x$, and $x \notin A$ since $y \notin f(A)$; so $y \in f(X \setminus A)$.
+
+  Conversely suppose the law holds for every $A$. With $A = \varnothing$ it reads $f(X) = Y$, so $f$ is surjective. With $A = \lbrace x \rbrace$ it reads $f(X \setminus \lbrace x \rbrace) = Y \setminus \lbrace f(x) \rbrace$, so no $x' \ne x$ has $f(x') = f(x)$; as $x$ was arbitrary, $f$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 523
+  last: 546
+solves: x.grp.order.sets-families-multisets.04
+techniques: []
+references:
+- grp.order.image-and-preimage
+annotations:
+  technique_note:
+  - None from the registry. Each inclusion is proved by following one element through the definitions,
+    and each converse by a test set with at most one element.
+  related_uses:
+  - The test sets $\varnothing$ and singletons also settle statement 3 of [[grp.order.image-and-preimage]].
+    Part (a) for a homomorphism is Exercise 5, where the union of fibres meeting $H$ is $H \ker f$.

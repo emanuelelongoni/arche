@@ -1,0 +1,32 @@
+id: x.grp.free.nielsen-schreier.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  The word $c = a\,b\,a^{-1}b^{-1}$ is reduced, and its first and last letters $a$ and $b^{-1}$ are not inverse to each other, so it is cyclically reduced ([[grp.free.cyclically-reduced-word]]). By statement 2 of [[grp.free.roots-in-free-groups]], $c$ is a proper power only if its cyclic reduction, which is the word $c$ itself, is a repeated block $t^m$ with $m \ge 2$. The length is $4$, so $m$ would be $2$ or $4$. For $m = 4$ all four letters would be equal; for $m = 2$ the first half $ab$ would equal the second half $a^{-1}b^{-1}$. Neither holds. So $c$ is not a proper power.
+
+  Hence $c = c^1$ is the expression of $c$ as a power of an element that is not a proper power, and the root of $c$ is $c$ (statement 1 of the same theorem). By [[grp.free.centralisers-cyclic]], $C_F(c) = \langle c \rangle$: the elements commuting with $c$ are the powers of $c$.
+
+  Let $g$ not be a power of $c$. Then $g \notin C_F(c)$, so $gc \ne cg$, and by statement 2 of [[grp.free.abelian-subgroups-cyclic]] the subgroup $\langle c, g \rangle$ is free of rank $2$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 962
+  last: 979
+solves: x.grp.free.nielsen-schreier.15
+techniques:
+- atom: tech.cyclically-reduce-first
+  citation: '[[tech.cyclically-reduce-first]] (proposed in the cluster''s `proposals.yaml`): the question
+    about powers is settled on the cyclically reduced word.'
+references:
+- grp.free.abelian-subgroups-cyclic
+- grp.free.centralisers-cyclic
+- grp.free.cyclically-reduced-word
+- grp.free.eg-centralisers
+- grp.free.roots-in-free-groups
+- tech.cyclically-reduce-first
+annotations:
+  technique_note:
+  - '[[tech.cyclically-reduce-first]] (proposed in the cluster''s `proposals.yaml`): the question about
+    powers is settled on the cyclically reduced word.'
+  related_uses:
+  - '[[grp.free.eg-centralisers]]; [[grp.free.roots-in-free-groups]].'

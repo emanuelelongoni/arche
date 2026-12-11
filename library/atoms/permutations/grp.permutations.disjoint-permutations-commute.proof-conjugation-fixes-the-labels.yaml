@@ -1,0 +1,40 @@
+id: grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B that disjoint permutations commute: $\tau$ does not rename anything $\sigma$ uses.**
+
+  *Idea.* $\sigma\tau = \tau\sigma$ is the same as $\tau\sigma\tau^{-1} = \sigma$. Conjugating by $\tau$ renames the points of $\sigma$ by $\tau$, and $\tau$ leaves alone every point that $\sigma$ moves.
+
+  By [[grp.permutations.sym-depends-only-on-cardinality]] with $Y = X$ and $f = \tau$, the permutation $\tau\sigma\tau^{-1}$ sends $\tau(x)$ to $\tau(\sigma(x))$ for every $x \in X$. Check that this equals $\sigma(\tau(x))$ for every $x$; since every point of $X$ has the form $\tau(x)$, that shows $\tau\sigma\tau^{-1} = \sigma$.
+
+  - If $x \in \operatorname{supp}(\sigma)$: $\tau$ fixes $x$, and $\tau$ fixes $\sigma(x)$, which lies in $\operatorname{supp}(\sigma)$ by the lemma in Proof A. So $\tau(\sigma(x)) = \sigma(x) = \sigma(\tau(x))$.
+  - If $x \notin \operatorname{supp}(\sigma)$: then $\tau(x) \notin \operatorname{supp}(\sigma)$ either. Otherwise $\tau(x)$ would be a point moved by $\sigma$, hence fixed by $\tau$, and injectivity of $\tau$ would give $\tau(x) = x$, contradicting $x \notin \operatorname{supp}(\sigma)$. So $\sigma$ fixes both $x$ and $\tau(x)$, and $\tau(\sigma(x)) = \tau(x) = \sigma(\tau(x))$.
+
+  So $\tau\sigma\tau^{-1} = \sigma$, and multiplying on the right by $\tau$ gives $\tau\sigma = \sigma\tau$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 277
+  last: 293
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
+    lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+- atom: grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
+    lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
+    lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+legacy_target: grp.permutations.disjoint-permutations-commute
+references:
+- grp.permutations.cycle
+- grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+- grp.permutations.sym-depends-only-on-cardinality
+annotations:
+  uses_note:
+  - '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the lemma that
+    a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+  packaging:
+  - Direct; a case split on the point.

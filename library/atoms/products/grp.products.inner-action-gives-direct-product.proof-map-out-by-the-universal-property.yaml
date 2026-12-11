@@ -1,0 +1,43 @@
+id: grp.products.inner-action-gives-direct-product.proof-map-out-by-the-universal-property
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 1 of the theorem on inner actions: build the map on the two factors.**
+
+  *Idea.* A homomorphism out of $N \rtimes_\varphi H$ is a pair of homomorphisms on $N$ and on $H$ whose images satisfy the conjugation relation. Send $n$ to $(n, e)$ and $h$ to $(t(h), h)$ in the direct product: the first coordinate of the image of $h$ supplies the conjugation that $\widehat{H}$ performs in the semidirect product.
+
+  Define $a : N \to N \times H$, $a(n) = (n, e)$, and $b : H \to N \times H$, $b(h) = (t(h), h)$. Both are homomorphisms into the direct product because each coordinate is a homomorphism; for $b$ this uses that $t$ is one. In the direct product,
+
+  $$b(h)\, a(n)\, b(h)^{-1} = \bigl(t(h)\, n\, t(h)^{-1},\ h e h^{-1}\bigr) = \bigl(\varphi_h(n),\ e\bigr) = a\bigl(\varphi_h(n)\bigr) ,$$
+
+  which is condition $(\ast)$ of [[grp.products.semidirect-universal-property]]. So there is a homomorphism $\theta : N \rtimes_\varphi H \to N \times H$ with $\theta(n, h) = a(n)\, b(h) = (n\, t(h), h)$. It is a bijection, with inverse $(m, h) \mapsto (m\, t(h)^{-1}, h)$. So $\theta$ is an isomorphism.
+
+  The subgroup $1 \times H$ of $N \times H$ is normal and commutes elementwise with $N \times 1$. Its preimage under the isomorphism $\theta$ is $\lbrace (t(h)^{-1}, h) \rbrace = K$, and the preimage of $N \times 1$ is $\widehat{N}$. So $K$ is a normal complement of $\widehat{N}$ that commutes elementwise with it. $\blacksquare$
+
+
+
+  **The two proofs compared.** These are one idea in two packagings: the complement $K$ of Proof A is the preimage of $1 \times H$ under the map of Proof B, and the element $(t(h), h)$ of Proof B is the image of $(e, h)$. Proof B is shorter, because the universal property does the checking of the homomorphism. Proof A shows why the map exists: it finds a second complement inside the group, and it shows at which step a homomorphism is needed. The map $d(h) = t(h)^{-1}$ of Proof A is a crossed homomorphism in the sense of [[grp.products.crossed-homomorphism]], and $K$ is the complement that [[grp.products.complements-and-crossed-homomorphisms]] attaches to it; Exercise 19 shows that a normal complement of $\widehat{N}$ always arises in this way.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 390
+  last: 408
+cited_uses:
+- atom: grp.products.direct-product
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
+- atom: grp.products.semidirect-universal-property
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
+legacy_target: grp.products.inner-action-gives-direct-product
+references:
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.crossed-homomorphism
+- grp.products.direct-product
+- grp.products.semidirect-universal-property
+- tech.define-on-generators-and-check-relations
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
+  packaging:
+  - Direct.

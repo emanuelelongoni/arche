@@ -1,0 +1,39 @@
+id: grp.foundations.totient-multiplicative.proof-inclusion-exclusion
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the rules for $\varphi$: strike out the multiples of each prime.**
+
+  *Idea.* An integer is coprime to $n$ when none of the primes dividing $n$ divides it. Count those integers in $1, \dots, n$ by inclusion and exclusion; this gives the product formula, and parts 1 and 2 are read off from it.
+
+  *Part 3 first.* Let $n \ge 1$ have distinct prime divisors $p_1, \dots, p_r$. For $1 \le a \le n$, $\gcd(a, n) = 1$ if and only if no $p_i$ divides $a$. For a subset $S$ of $\lbrace 1, \dots, r \rbrace$ let $e_S = \prod_{i \in S} p_i$, with $e_\varnothing = 1$. Then $e_S$ divides $n$, and $a$ is divisible by every $p_i$ with $i \in S$ if and only if $e_S$ divides $a$, because the $p_i$ are distinct primes. The multiples of $e_S$ in $1, \dots, n$ are $e_S, 2e_S, \dots, (n/e_S) e_S$, so there are $n/e_S$ of them. For each $a$ let $T(a)$ be the set of $i$ with $p_i \mid a$, and $t = |T(a)|$. Then
+
+  $$\sum_{S} (-1)^{|S|} \frac{n}{e_S} = \sum_{S} (-1)^{|S|} \cdot \#\lbrace a : 1 \le a \le n,\ e_S \mid a \rbrace = \sum_{a=1}^{n} \ \sum_{S \subseteq T(a)} (-1)^{|S|} .$$
+
+  The inner sum is $\sum_{j=0}^{t} \binom{t}{j} (-1)^j = (1 - 1)^t$, which is $1$ if $t = 0$ and $0$ if $t \ge 1$. So the right-hand side counts the $a$ divisible by none of the $p_i$, and equals $\varphi(n)$. On the other side, multiplying out $\prod_{i=1}^{r} (1 - 1/p_i)$ gives one term $(-1)^{|S|}/e_S$ for each subset $S$. Hence $\varphi(n) = n \prod_{i=1}^{r} (1 - 1/p_i)$, and writing $n = \prod p_i^{k_i}$ gives the other form $\prod p_i^{k_i - 1}(p_i - 1)$. For $n = 1$ the only subset is $\varnothing$ and both sides are $1$.
+
+  *Part 2.* For $n = p^k$ the only prime is $p$, and part 3 gives $\varphi(p^k) = p^k (1 - 1/p) = p^k - p^{k-1}$.
+
+  *Part 1.* Let $\gcd(m, n) = 1$. A prime divides $mn$ if and only if it divides $m$ or $n$ (Euclid's lemma), and no prime divides both. So the primes dividing $mn$ are those dividing $m$ together with those dividing $n$, with no overlap, and
+
+  $$\varphi(mn) = mn \prod_{p \mid mn} \Bigl(1 - \frac{1}{p}\Bigr) = \Bigl( m \prod_{p \mid m} \Bigl(1 - \frac{1}{p}\Bigr) \Bigr) \Bigl( n \prod_{p \mid n} \Bigl(1 - \frac{1}{p}\Bigr) \Bigr) = \varphi(m) \varphi(n),$$
+
+  each product being over primes. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 309
+  last: 332
+cited_uses:
+- atom: grp.foundations.totient
+  citation: '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the
+    totient identity.'
+legacy_target: grp.foundations.totient-multiplicative
+references:
+- grp.foundations.totient
+annotations:
+  uses_note:
+  - '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the totient
+    identity.'
+  packaging:
+  - Direct; inclusion and exclusion, then two corollaries.

@@ -1,0 +1,37 @@
+id: x.grp.sylow.order-60-and-168.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $24$ and $20$. (b) $16$. (c) $16$; there are none. (d) No.
+
+  (a) $5$ and $3$ each divide $60$ exactly once, so the Sylow subgroups for these primes have prime order and meet pairwise in $e$; each contributes $p - 1$ elements of order $p$ ([[grp.sylow.elements-of-order-p]]). So there are $6 \cdot 4 = 24$ elements of order $5$ and $10 \cdot 2 = 20$ of order $3$.
+
+  (b) $60 - 24 - 20 = 16$.
+
+  (c) Five subgroups of order $4$ meeting pairwise in $e$ hold $1 + 5 \cdot 3 = 16$ elements. Each has order $1$, $2$ or $4$, so none of them is among the $44$ elements of orders $3$ and $5$; hence they are exactly the $16$ elements of (b). Every element of $G$ then has order $1$, $2$, $3$, $4$ or $5$, and there is no element of order $6$, $10$ or $15$.
+
+  (d) No: they would hold $15 \cdot 3 = 45$ elements of order $2$ or $4$, but only $16 - 1 = 15$ elements other than $e$ are left. So two of them overlap, which is the first step of ruling out $n_2 = 15$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 380
+  last: 409
+solves: x.grp.sylow.order-60-and-168.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.count-elements-until-no-room]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-by-order]], [[tech.count-elements-until-no-room]].'
+references:
+- grp.sylow.eg-a5
+- grp.sylow.elements-of-order-p
+- grp.sylow.simple-of-order-60.proof-index-five-subgroup
+- lesson.grp.sylow.counting-elements
+- tech.count-elements-by-order
+- tech.count-elements-until-no-room
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The same count is the opening pair of [[lesson.grp.sylow.counting-elements]] for order $30$, and it
+    is the element count at the end of [[grp.sylow.eg-a5]]; part (d) is the first step of Step 2 of [[grp.sylow.simple-of-order-60.proof-index-five-subgroup]].

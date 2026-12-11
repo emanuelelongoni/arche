@@ -1,0 +1,57 @@
+id: x.grp.foundations.mixed-sheet.22.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Step 1: $G$ has an element of order $3$.* The order of every element divides $6$ ([[grp.foundations.order-divides-group-order]]), so it is $1$, $2$, $3$ or $6$. If no element had order $3$ or $6$, every square would be $e$, and by part 3 of [[grp.foundations.exponent-two-order]] the order of $G$ would be a power of $2$; but $6$ is not. If $g$ has order $6$, then $g^2$ has order $3$. So there is an element $a$ of order $3$ in every case.
+
+  *Step 2: a normal form.* Choose $b \in G$ outside $\langle a \rangle = \lbrace e, a, a^2 \rbrace$. The six elements $a^i b^j$ with $0 \le i \le 2$, $0 \le j \le 1$ are different: if $a^i b^j = a^k b^l$ with $j = l$, then $a^i = a^k$ and $i = k$; with $j \ne l$, cancelling gives $b = a^{\pm(i - k)} \in \langle a \rangle$, which is not so. Hence $G = \lbrace a^i b^j \rbrace$.
+
+  *Step 3: $b^2$.* Write $b^2 = a^i b^j$. If $j = 1$, cancelling $b$ gives $b = a^i \in \langle a \rangle$. So $b^2 = a^i$. Suppose $i \ne 0$. Then $b^2$ has order $3$, so $b^6 = e$ and $b^2 \ne e$; the order of $b$ is $3$ or $6$. If it were $3$, then $b = b^4 = (b^2)^2 \in \langle a \rangle$. So $b$ has order $6$ and $G$ is cyclic. Otherwise $b^2 = e$.
+
+  *Step 4: $ba$.* Assume $b^2 = e$. Write $ba = a^i b^j$. If $j = 0$, then $b = a^{i-1} \in \langle a \rangle$. So $ba = a^i b$. If $i = 0$, then $ba = b$ and $a = e$. If $i = 1$, then $a$ and $b$ commute and have the coprime orders $3$ and $2$, so $ab$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]) and $G$ is cyclic. Otherwise $i = 2$: $ba = a^2 b$.
+
+  So if $G$ is not cyclic, the displayed relations hold.
+
+  *Step 5: the relations fix the table.* From $ba = a^2 b$: $ba^2 = (ba)a = a^2 (ba) = a^4 b = ab$. So $b a^k = a^{2k} b$ for $k = 0, 1, 2$, and
+
+  $$(a^i b^j)(a^k b^l) = \begin{cases} a^{i + k}\, b^{l} & j = 0, \\ a^{i + 2k}\, b^{1 + l} & j = 1, \end{cases}$$
+
+  with the exponent of $a$ reduced mod $3$ and that of $b$ mod $2$. The right side depends only on $i, j, k, l$. So if $G$ and $G'$ are groups of order $6$ that are not cyclic, with elements $a, b$ and $a', b'$ as above, the map $a^i b^j \mapsto a'^i b'^j$ is a bijection (Step 2 for both groups) that respects products, that is, an isomorphism.
+
+  Both cases occur: $\mathbb{Z}/6$ is cyclic, and $S_3$ is not, with $a = (1\,2\,3)$ and $b = (1\,2)$. A non-cyclic group of order $6$ is not abelian, since $ba = a^2 b \ne ab$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 1009
+  last: 1042
+solves: x.grp.foundations.mixed-sheet.22
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]:
+    an element outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i
+    b^j$. (The registry states the first for a normal subgroup $\langle a \rangle$; here no normality
+    is assumed, and the counting of Step 2 does its work.)'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]:
+    an element outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i
+    b^j$. (The registry states the first for a normal subgroup $\langle a \rangle$; here no normality
+    is assumed, and the counting of Step 2 does its work.)'
+references:
+- grp.classification.order-up-to-7
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.eg-relation-forces-a-fifth-power
+- grp.foundations.exponent-two-order
+- grp.foundations.order-divides-group-order
+- tech.rewrite-to-a-normal-form
+- tech.take-an-outside-element-and-find-its-relations
+- x.grp.foundations.first-consequences.10
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]: an
+    element outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i b^j$.
+    (The registry states the first for a normal subgroup $\langle a \rangle$; here no normality is assumed,
+    and the counting of Step 2 does its work.)'
+  related_uses:
+  - '[[grp.classification.order-up-to-7]], which classifies the groups of order at most $7$ with Lagrange''s
+    theorem; [[x.grp.foundations.first-consequences.10]], which completes a table of order $6$ from a
+    few entries; [[grp.foundations.eg-relation-forces-a-fifth-power]].'

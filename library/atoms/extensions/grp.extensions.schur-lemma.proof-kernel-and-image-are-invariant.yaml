@@ -1,0 +1,25 @@
+id: grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of part 1 of Schur's lemma: the kernel and the image are invariant.**
+
+  *Idea.* An irreducible representation leaves the kernel and the image of a homomorphism only two possibilities each.
+
+  Let $T : V \to V'$ be a homomorphism of representations with $T \ne 0$. By item 1 of [[grp.extensions.kernel-and-image-invariant]], $\ker T$ is an invariant subspace of $V$. As $V$ is irreducible, $\ker T$ is $0$ or $V$; it is not $V$ because $T \ne 0$; so $\ker T = 0$ and $T$ is injective. By the same item, $\operatorname{im} T$ is an invariant subspace of $V'$. As $V'$ is irreducible, $\operatorname{im} T$ is $0$ or $V'$; it is not $0$ because $T \ne 0$; so $T$ is surjective. A bijective homomorphism of representations is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 301
+  last: 310
+cited_uses:
+- atom: grp.extensions.kernel-and-image-invariant
+  citation: '[[grp.extensions.kernel-and-image-invariant]].'
+legacy_target: grp.extensions.schur-lemma
+references:
+- grp.extensions.kernel-and-image-invariant
+annotations:
+  uses_note:
+  - '[[grp.extensions.kernel-and-image-invariant]].'
+  packaging:
+  - Direct, by cases on $T = 0$ or $T \ne 0$.

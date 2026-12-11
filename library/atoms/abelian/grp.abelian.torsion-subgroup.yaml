@@ -1,0 +1,20 @@
+id: grp.abelian.torsion-subgroup
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Definition and theorem (the torsion subgroup).** Let $A$ be an abelian group. An element $x \in A$ is a *torsion element* if $mx = 0$ for some integer $m \ge 1$, that is, if it has finite order. Write $T(A)$ for the set of torsion elements. $A$ is *torsion-free* if $T(A) = \lbrace 0 \rbrace$, and a *torsion group* if $T(A) = A$.
+
+  1. $T(A)$ is a subgroup of $A$, the *torsion subgroup*.
+  2. $A / T(A)$ is torsion-free.
+  3. If $A$ is finitely generated and torsion-free, then $A$ is free abelian of finite rank.
+  4. Every homomorphism $\varphi : A \to B$ of abelian groups maps $T(A)$ into $T(B)$. If $\varphi$ is an isomorphism, it maps $T(A)$ onto $T(B)$ and induces an isomorphism $A / T(A) \cong B / T(B)$.
+
+  Commutativity is needed for part 1 ([[grp.abelian.false-torsion-elements-form-subgroup-nonabelian]]), and finite generation for part 3 ([[grp.abelian.false-torsion-free-is-free]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 213
+  last: 222
+references:
+- grp.abelian.false-torsion-elements-form-subgroup-nonabelian
+- grp.abelian.false-torsion-free-is-free

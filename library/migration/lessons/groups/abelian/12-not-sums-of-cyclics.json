@@ -1,0 +1,243 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.abelian.not-sums-of-cyclics",
+    "title": "A first look at abelian groups that are not direct sums of cyclic groups",
+    "cluster": "grp.abelian",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "The definition of a direct sum of cyclic groups reads a decomposition as an internal direct sum of a family of subgroups; for finitely many subgroups this is the internal direct product of that theorem, and the notation paragraph says how it is read for an infinite family."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "A decomposition into two summands, used in the definition of an indecomposable group and in every proof that a subgroup is or is not a direct summand, is the internal direct product of two subgroups."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The theorem on the product of the groups of prime order and the Baer-Specker theorem are about direct products of infinitely many groups, added coordinate by coordinate."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "Part 4 of the theorem on direct sums of cyclic groups splits a cyclic group whose order is not a prime power into two cyclic groups of coprime orders."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Part 4 of the same theorem uses that a cyclic group of order a power of p has exactly one subgroup of order p; part 3 of the theorem on subgroups of Q uses that a subgroup of a cyclic group is cyclic."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "A cyclic group is isomorphic to Z or to Z/m; used when a cyclic summand is treated in the two cases \"infinite\" and \"of order m\"."
+      },
+      {
+        "id": "grp.abelian.torsion-subgroup",
+        "reason": "Part 1 of the theorem on direct sums of cyclic groups identifies the torsion subgroup; the theorem on the product of the groups of prime order uses that the quotient by the torsion subgroup is torsion-free (part 2)."
+      },
+      {
+        "id": "grp.abelian.free-abelian-group",
+        "reason": "Bases and free abelian groups are used as defined there, in part 1 of the theorem on direct sums of cyclic groups and in both proofs of the Baer-Specker theorem."
+      },
+      {
+        "id": "grp.abelian.rank-well-defined",
+        "reason": "Proof A of the Baer-Specker theorem uses Step 1 of the first proof of that theorem (distinct basis elements stay distinct modulo 2F); the step is proved again in one line."
+      },
+      {
+        "id": "grp.abelian.rank-of-free-abelian",
+        "reason": "Fact (ii) of the remark on bases of infinite size (a subgroup of a free abelian group is free), stated there without proof, is the one unproved fact on which Proof A of part 3 of the Baer-Specker theorem rests. Proof B does not use it."
+      },
+      {
+        "id": "grp.abelian.divisible-group",
+        "reason": "Divisibility of an element by n, and divisible groups, are used as defined there; Proof B of the theorem on Q and Proof A of the theorem on the torsion subgroup turn on them."
+      },
+      {
+        "id": "grp.abelian.divisible-closure",
+        "reason": "Part 3 of the theorem on direct sums of cyclic groups uses that the image of a divisible group under a homomorphism is divisible (part 1)."
+      },
+      {
+        "id": "grp.abelian.finitely-generated-structure",
+        "reason": "Quoted for the fact that every finitely generated abelian group is a direct sum of cyclic groups and that its torsion subgroup is a direct summand; the solution of Exercise 6(e) uses it."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The solution of Exercise 2 uses the uniqueness of the prime power orders in a decomposition of a finite abelian group."
+      },
+      {
+        "id": "grp.abelian.torsion-primary-decomposition",
+        "reason": "The second case of the opening pair and the solutions of Exercises 5(b) and 5(e) split a torsion group into its primary components."
+      },
+      {
+        "id": "grp.abelian.subgroups-of-prufer",
+        "reason": "The false statement on indecomposable groups and the solutions of Exercises 5 and 6 use that the subgroups of a Prufer group form a chain and that the group is divisible."
+      },
+      {
+        "id": "grp.abelian.torsion-free-divisible-is-rational-vector-space",
+        "reason": "The solution of Exercise 15(d) uses that a torsion-free divisible group is a vector space over Q."
+      },
+      {
+        "id": "grp.abelian.free-abelian-universal-property",
+        "reason": "The solution of Exercise 18 uses the coordinate homomorphism of a basis element."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Used in the example on five subgroups of Q, in the witness of the false statement on quotients, and in the solutions of Exercises 11 and 12, to identify a quotient with the image of a homomorphism."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The data sheet of Q, Q/Z and the Prufer groups. Cited for notation and witnesses; the proofs here do not rest on it."
+      },
+      {
+        "id": "grp.zoo.q-finitely-generated-subgroups-cyclic",
+        "reason": "Part 1 of the theorem on subgroups of Q is the same statement; it is proved again here in a few lines so that the default route does not rest on grp.zoo."
+      }
+    ],
+    "techniques": [
+      "tech.test-against-infinite-groups",
+      "tech.distinguish-by-an-invariant",
+      "tech.work-in-a-quotient",
+      "tech.drop-a-hypothesis",
+      "tech.ask-what-the-proof-used",
+      "tech.study-the-nth-power-map",
+      "tech.project-onto-a-factor",
+      "tech.split-with-a-section",
+      "tech.bezout-on-exponents",
+      "tech.check-well-definedness",
+      "tech.argue-one-prime-at-a-time",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.extend-from-a-free-basis",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.abelian.q-not-sum-of-cyclics",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.finitely-generated-structure",
+        "reason": "Every finitely generated abelian group is a direct sum of cyclic groups; Q is not, although each of its finitely generated subgroups is cyclic."
+      },
+      {
+        "from": "grp.abelian.torsion-need-not-split",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.finitely-generated-structure",
+        "reason": "Part 1 of the structure theorem says that the torsion subgroup of a finitely generated abelian group is a direct summand; in the product of the groups of prime order it is not."
+      },
+      {
+        "from": "grp.abelian.torsion-need-not-split",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.divisible-structure",
+        "reason": "In a divisible group the torsion subgroup is divisible, hence a direct summand; in the product of the groups of prime order the torsion subgroup is a direct sum of cyclic groups and the quotient by it is divisible, the opposite arrangement, and it does not split."
+      },
+      {
+        "from": "grp.abelian.baer-specker",
+        "rel": "uses",
+        "to": "grp.abelian.rank-of-free-abelian",
+        "reason": "Proof A of part 3 passes from the subgroup S to the whole product by fact (ii) of the remark on infinite bases, which is stated there and not proved."
+      },
+      {
+        "from": "grp.abelian.finitely-generated-subgroups-of-q",
+        "rel": "equivalent-to",
+        "to": "grp.zoo.q-finitely-generated-subgroups-cyclic",
+        "reason": "Part 1 here is that theorem, with the same generator (the greatest common divisor of the numerators over a common denominator)."
+      },
+      {
+        "from": "grp.abelian.false-every-abelian-group-sum-of-cyclics",
+        "rel": "generalises",
+        "to": "grp.abelian.false-torsion-free-is-free",
+        "reason": "A torsion-free direct sum of cyclic groups is free abelian (part 1 of the theorem on direct sums of cyclic groups), so \"every torsion-free group is free\" is this false statement restricted to torsion-free groups; both have the witness Q."
+      },
+      {
+        "from": "grp.abelian.properties-of-sums-of-cyclics",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.divisible-group",
+        "reason": "In a divisible group every element is divisible by every n; in a direct sum of cyclic groups only 0 is. A group that is both is 0."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/not_sums_of_cyclics.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 2,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 83,
+      "last": 103,
+      "text": "# A first look at abelian groups that are not direct sums of cyclic groups\n\n**Notation.** As in lessons 09 to 11, abelian groups are written additively: the operation is $+$, the identity is $0$, and $kx$ is the sum of $k$ copies of $x$ for $k > 0$, with $0x = 0$ and $(-k)x = -(kx)$. Every group in this lesson is abelian. We write $0$ for the subgroup $\\lbrace 0 \\rbrace$. The cyclic group of order $n$, written $C_n$ in multiplicative lessons, is written here in its additive form $\\mathbb{Z}/n\\mathbb{Z}$, shortened to $\\mathbb{Z}/n$. For an abelian group $A$ and an integer $n \\ge 1$:\n\n- $nA = \\lbrace nx : x \\in A \\rbrace$ and $A[n] = \\lbrace x \\in A : nx = 0 \\rbrace$ are the image and the kernel of the homomorphism $x \\mapsto nx$ from $A$ to $A$.\n- An element $x \\in A$ is *divisible by $n$ in $A$* if $x \\in nA$, and $A$ is *divisible* if $nA = A$ for every $n \\ge 1$ ([[grp.abelian.divisible-group]]).\n- $T(A)$ is the torsion subgroup, the set of elements of finite order; $A$ is *torsion-free* if $T(A) = 0$ ([[grp.abelian.torsion-subgroup]]).\n\n*Direct sums.* These are read as in lesson 11. Let $(H_i)_{i \\in I}$ be a family of subgroups of $A$, finite or infinite. $A$ is the *internal direct sum* of the family, written $A = \\bigoplus_{i \\in I} H_i$, if the $H_i$ generate $A$ and a finite sum $h_1 + \\cdots + h_k = 0$ with the $h_j$ taken from distinct subgroups of the family forces every $h_j = 0$. Then every element of $A$ is a sum of finitely many non-zero elements taken from distinct $H_i$ in exactly one way, up to the order of the terms. The element of $H_i$ that occurs in the expression of $x$ (or $0$ if none does) is the *component* of $x$ in $H_i$, and the map sending $x$ to its component in $H_i$ is a homomorphism $\\pi_i : A \\to H_i$, the *projection*; it is the identity on $H_i$ and zero on every $H_j$ with $j \\ne i$. For finitely many subgroups this is the internal direct product of [[grp.products.internal-product-of-many]]; for two it says $H_1 + H_2 = A$ and $H_1 \\cap H_2 = 0$ ([[grp.products.internal-direct-product]]), and then each of $H_1$, $H_2$ is a *direct summand* of $A$ and a *complement* of the other. If $I = J \\cup J'$ with $J \\cap J' = \\emptyset$, then $A = \\bigl( \\bigoplus_{i \\in J} H_i \\bigr) \\oplus \\bigl( \\bigoplus_{i \\in J'} H_i \\bigr)$, where each bracket is the subgroup generated by its $H_i$: collect the terms of an expression according to whether their index lies in $J$ or in $J'$.\n\nFor a family of abelian groups $(A_i)_{i \\in I}$, the *direct product* $\\prod_{i \\in I} A_i$ is the group of all families $(x_i)_{i \\in I}$ with $x_i \\in A_i$, added coordinate by coordinate ([[grp.products.direct-product]] for finitely many factors), and the *external direct sum* $\\bigoplus_{i \\in I} A_i$ is its subgroup of families with only finitely many non-zero coordinates. The *support* of a family $(x_i)$ is the set of $i$ with $x_i \\ne 0$.\n\n*Rationals.* $\\mathbb{Q}$ is the additive group of rational numbers and $\\mathbb{Q}/\\mathbb{Z}$ its quotient by the integers; the class of $x$ is written $\\overline{x}$, and $\\overline{a/b}$ has order $b$ when $a/b$ is in lowest terms with $b \\ge 1$ ([[grp.zoo.q-and-q-mod-z]]). For an integer $m \\ge 1$, $\\mathbb{Z}[1/m]$ is the set of rationals $a/m^k$ with $a \\in \\mathbb{Z}$ and $k \\ge 0$; it is a subgroup of $\\mathbb{Q}$, since $a/m^k + a'/m^{k'} = (a m^{k'} + a' m^k)/m^{k + k'}$. For a prime $p$, $\\mathbb{Z}(p^\\infty) = \\mathbb{Z}[1/p]/\\mathbb{Z}$ is the Prüfer group ([[grp.abelian.prufer-group]]). For a prime $p$ and an integer $c \\ne 0$, $v_p(c)$ is the largest $k$ with $p^k \\mid c$.\n\n*Countable sets.* A set is *countable* if it is finite or its elements can be listed as a sequence $s_1, s_2, s_3, \\dots$. The Baer-Specker theorem and Exercise 18 take four facts about countable sets as known; the library has no unit for them. (C1) A subset of a countable set is countable, and so is the image of a countable set under any map. (C2) The union of a sequence of finite sets is countable. (C3) If $X$ is countable, the set of families $(c_x)_{x \\in X}$ of integers with only finitely many $c_x \\ne 0$ is countable. (C4) The set of all sequences $(\\varepsilon_1, \\varepsilon_2, \\dots)$ with every $\\varepsilon_n \\in \\lbrace 0, 1 \\rbrace$ is not countable (the diagonal argument: a sequence that differs from the $n$-th listed sequence in its $n$-th term is not on the list).\n\n*Choice.* No proof in the Proofs section uses Zorn's lemma ([[grp.order.zorn]]). Where a proof makes infinitely many choices at once, its *Uses* line says so.\n\n## Two cases first"
+    },
+    {
+      "first": 132,
+      "last": 133,
+      "text": "## Statements"
+    },
+    {
+      "first": 203,
+      "last": 204,
+      "text": "## Proofs"
+    },
+    {
+      "first": 406,
+      "last": 407,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 506,
+      "last": 507,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1036,
+      "last": 1095,
+      "text": "## Techniques in this lesson\n\n**[[tech.test-against-infinite-groups]]: check a statement that holds for finite or finitely generated groups against $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{Q}/\\mathbb{Z}$, a Prüfer group.** The whole lesson is this move applied to \"every abelian group is a direct sum of cyclic groups\", with two witnesses the registry does not list, $\\prod_p \\mathbb{Z}/p\\mathbb{Z}$ and $\\mathbb{Z}^{\\mathbb{N}}$. Used in the pair, in all six false statements and in Exercises 3, 6 and 11(c). Where else: [[grp.abelian.false-torsion-free-is-free]]; [[grp.abelian.false-subgroup-of-divisible-is-divisible]]; [[grp.zoo.false-torsion-group-is-finite]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves.** Three invariants carry the lesson: the set of elements divisible by every $n$ (Proof B of [[grp.abelian.q-not-sum-of-cyclics]], parts 2 and 5 of [[grp.abelian.torsion-need-not-split]], Proof B of [[grp.abelian.baer-specker]], Exercises 3, 14 and 15); the set of primes $p$ with $pA = A$ and the orders of the quotients $A/pA$ ([[grp.abelian.eg-subgroups-of-q-not-isomorphic]], Exercise 10); the size of $S/2S$ (Proof A of [[grp.abelian.baer-specker]]). Exercise 17 builds a finer invariant. Where else: [[grp.abelian.isomorphism-criterion]]; [[grp.abelian.finitely-generated-invariants-unique]].\n\n**[[tech.work-in-a-quotient]]: pass to $G/N$ so that what lies in $N$ disappears.** In $\\prod_p \\mathbb{Z}/p\\mathbb{Z}$ an element is divisible by $n$ only up to an element of finite support, and in the quotient by $T$ that becomes an equality (part 3 of [[grp.abelian.torsion-need-not-split]], [[grp.abelian.eg-dividing-modulo-finite-support]], Exercises 4 and 14). In Proof B of [[grp.abelian.baer-specker]] the quotient by the countable subgroup $H$ makes $(\\varepsilon_n n!)$ divisible by every $n$. Also Exercise 11(b). Where else: [[grp.abelian.rank-well-defined.proof-count-f-mod-2f]]; [[grp.abelian.cauchy-abelian]].\n\n**[[tech.study-the-nth-power-map]] (proposed in this cluster): multiplication by $n$ is a homomorphism; study its image $nA$ and its kernel $A[n]$.** \"Divisible by $n$\" means lying in the image. Used in part 2 of [[grp.abelian.properties-of-sums-of-cyclics]], in [[grp.abelian.eg-subgroups-of-q-not-isomorphic]], in Proof A of [[grp.abelian.baer-specker]] (the quotient $S/2S$) and in Exercises 2, 10, 12, 14, 17 and 18. Where else: [[grp.abelian.power-and-torsion-subgroups]]; [[grp.abelian.divisible-group]].\n\n**[[tech.project-onto-a-factor]]: study an element of a direct sum through its components.** The proof of [[grp.abelian.properties-of-sums-of-cyclics]] projects onto one cyclic summand and does arithmetic there; Exercise 7 isolates the step; Exercises 5(e) and 11(a) use a projection as a surjective homomorphism. Where else: [[grp.abelian.subgroups-of-free-abelian.proof-project-and-split]]; [[grp.products.direct-product]].\n\n**[[tech.ask-what-the-proof-used]]: reread a proof and state the theorem again with only what was used.** Parts 2 and 3 of [[grp.abelian.q-not-sum-of-cyclics]] are what Proofs A and B of part 1 prove once the special features of $\\mathbb{Q}$ are removed; the comparison of the two proofs does this. Proof A of [[grp.abelian.torsion-need-not-split]] is reread in the same way in its comparison (a torsion subgroup with divisible quotient in a group without elements divisible by all primes). Where else: [[grp.abelian.homomorphisms-into-divisible-extend]], whose part 2 says that divisibility is exactly what the extension proof used.\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** \"Finitely generated\" is dropped from the structure theorem in [[grp.abelian.false-every-abelian-group-sum-of-cyclics]], from the splitting of the torsion subgroup in [[grp.abelian.false-torsion-subgroup-is-a-summand]], and from \"indecomposable implies cyclic\" in [[grp.abelian.false-indecomposable-is-cyclic]]; \"finitely many factors\" is dropped in [[grp.abelian.false-product-of-cyclic-groups-is-sum-of-cyclics]]. Exercise 9 locates the hypothesis a step needed. Where else: [[grp.abelian.false-every-surjection-splits]]; [[grp.abelian.false-every-subgroup-is-a-summand]].\n\n**[[tech.split-with-a-section]]: split a quotient off by building a homomorphism back.** Proof B of [[grp.abelian.torsion-need-not-split]] shows that no map $r : P \\to T$ fixing $T$ exists, and the equivalent form in part 4 says that this is the same as $T$ having no complement; Exercise 16 builds a section of $A \\to A/T$ when $A/T$ is free; [[grp.abelian.false-torsion-subgroup-is-a-summand]] explains why no section exists for $P$. Where else: [[grp.abelian.surjection-onto-free-splits]]; [[grp.abelian.divisible-subgroup-is-summand]].\n\n**[[tech.bezout-on-exponents]]: write $1$ as an integer combination of coprime integers and multiply through.** Used for the greatest common divisor in part 1 of [[grp.abelian.finitely-generated-subgroups-of-q]], for inverses modulo a prime in part 3 of [[grp.abelian.torsion-need-not-split]], and in Exercises 12, 17(c) and 18(a). Where else: [[grp.abelian.coprime-splitting]]; [[grp.abelian.torsion-primary-decomposition]].\n\n**[[tech.argue-one-prime-at-a-time]]** is used in the second case of the pair and in Exercises 2, 4, 5 and 17; where else: [[grp.abelian.primary-decomposition]]. **[[tech.check-well-definedness]]** is the content of Exercise 13; where else: [[grp.order.well-defined-map]]. **[[tech.identify-a-quotient-by-a-surjection]]** is used in [[grp.abelian.eg-subgroups-of-q-not-isomorphic]], in [[grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics]] and in Exercise 12; where else: [[grp.homs.first-isomorphism]]. **[[tech.extend-from-a-free-basis]]** is used in the witness of [[grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics]] and in Exercises 16 and 18(b); where else: [[grp.abelian.free-abelian-universal-property]]. **[[tech.search-the-small-groups-first]]** is used in Exercise 5(d); where else: [[grp.abelian.false-same-order-and-exponent-isomorphic]].\n\nExercises 1 and 8 use none of these techniques; each says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What the lesson uses.** From this cluster: free abelian groups and bases ([[grp.abelian.free-abelian-group]]), the torsion subgroup ([[grp.abelian.torsion-subgroup]]), divisibility ([[grp.abelian.divisible-group]], [[grp.abelian.divisible-closure]]), and for witnesses the Prüfer groups ([[grp.abelian.subgroups-of-prufer]]). From the clusters it depends on: internal direct sums ([[grp.products.internal-product-of-many]]), the Chinese remainder theorem ([[grp.products.crt]]), subgroups of cyclic groups ([[grp.foundations.subgroups-of-cyclic]]). No proof uses Zorn's lemma. One proof, Proof A of part 3 of [[grp.abelian.baer-specker]], rests on a fact that the library states without proof, fact (ii) of [[grp.abelian.rank-of-free-abelian]]; Proof B does not.\n- **What it contrasts with.** The structure theorem for finitely generated abelian groups ([[grp.abelian.finitely-generated-structure]]): every such group is a direct sum of cyclic groups and its torsion subgroup splits off. Both conclusions fail without finite generation ([[grp.abelian.q-not-sum-of-cyclics]], [[grp.abelian.torsion-need-not-split]]). The structure theorem for divisible groups ([[grp.abelian.divisible-structure]]) is the opposite extreme: there the building blocks are $\\mathbb{Q}$ and $\\mathbb{Z}(p^\\infty)$, which are indecomposable and not cyclic, and a group that is both divisible and a direct sum of cyclic groups is $0$ ([[grp.abelian.properties-of-sums-of-cyclics]], part 3).\n- **What it generalises.** [[grp.abelian.false-every-abelian-group-sum-of-cyclics]] contains [[grp.abelian.false-torsion-free-is-free]] as its torsion-free case, with the same witness $\\mathbb{Q}$ and the same common-multiple argument ([[grp.abelian.eg-q-has-no-basis]]).\n- **What it proves again.** Part 1 of [[grp.abelian.finitely-generated-subgroups-of-q]] is [[grp.zoo.q-finitely-generated-subgroups-cyclic]]. The data sheet of the subgroups of $\\mathbb{Q}$ as sets is [[grp.zoo.q-subgroup-classification]]; this lesson asks the different question of when two of them are isomorphic, and answers it only in examples ([[grp.abelian.eg-subgroups-of-q-not-isomorphic]], Exercises 10 and 17).\n- **What it is easily confused with.** A direct product with a direct sum ([[grp.abelian.false-product-of-cyclic-groups-is-sum-of-cyclics]]); \"every finitely generated subgroup is cyclic\" with \"cyclic\" ([[grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic]]); \"indecomposable\" with \"cyclic\" ([[grp.abelian.false-indecomposable-is-cyclic]]); \"no element divisible by every $n$\" with \"direct sum of cyclic groups\" ([[grp.abelian.false-no-divisible-element-means-sum-of-cyclics]]); \"torsion-free quotient\" with \"free quotient\" ([[grp.abelian.false-torsion-subgroup-is-a-summand]]).\n- **Outside this cluster.** Subgroups of prime index and maximal subgroups meet the lesson in Exercise 11 ([[grp.order.abelian-maximal-subgroup-criterion]]). The direct sums of cyclic groups with $pE = 0$ come from Zorn's lemma in [[grp.order.eg-elementary-abelian-is-a-sum]]. The theorems of Prüfer and Baer, Kulikov, Specker and Baer's classification of the subgroups of $\\mathbb{Q}$ up to isomorphism are named and not proved; the library has no unit for any of them, so no connection is recorded. A connection to the Krull-Remak-Schmidt theorem planned in the cluster on series was looked for: that theorem concerns decompositions into indecomposable factors of groups with chain conditions on normal subgroups, and $\\mathbb{Q}$, $\\prod_p \\mathbb{Z}/p\\mathbb{Z}$ and $\\mathbb{Z}^{\\mathbb{N}}$ do not satisfy both conditions; none is recorded.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review examined the 44 units. It re-derived the torsion non-splitting arguments and the two self-contained arguments for nonfreeness of the Baer–Specker group. The SageMath computations in [abelian-12.py](../../audit/cas/sage/abelian-12.py) check rational generators and Bézout combinations, finite invariant factors and modular calculations, and finite instances of the factorial and prime-power constructions.\n\n- The last false-neighbour explanation now specifies the quotient by the span of a subset of a basis. For a general subgroup, the quotient of a free abelian group need not be free.\n- Exercise 15(f) now rules out every positive multiple of a nonzero multiple of the all-ones sequence. Showing the multiple itself is nonzero would only rule out order one.\n\n**What the script asserts** (exact arithmetic with fractions and with integers modulo primes; infinite products are cut off at finitely many coordinates, and the comment at each place says which):\n\n- [[grp.abelian.pair-any-two-rationals-in-one-cyclic-group]]: $\\tfrac23 = 8 \\cdot \\tfrac1{12}$, $\\tfrac54 = 15 \\cdot \\tfrac1{12}$, and the general formula on a sample of fractions; $\\overline{5/12} = \\overline{2/3} + \\overline{3/4}$ with orders $12$, $3$, $4$; for $n$ from $2$ to $30$ and every generator $c$ of the subgroup of order $n$ of $\\mathbb{Q}/\\mathbb{Z}$, the element $y$ of Case 2 satisfies $ny = c$.\n- [[grp.abelian.eg-dividing-modulo-finite-support]]: the five inverses of $6$, and, on the primes below $200$, that $u - 6y$ is $0$ away from $2$ and $3$ and has order $6$.\n- Exercises 1, 2 and 4: every number in the answers, including the Bezout combination in 1(c), the count of $G[2]$ and the comparison of $\\mathbb{Z}/12 \\times \\mathbb{Z}/18 \\times \\mathbb{Z}/20$ with $\\mathbb{Z}/2 \\times \\mathbb{Z}/12 \\times \\mathbb{Z}/180$ by the numbers of elements killed by each divisor of $180$.\n- Without a `script` mark, because the unit also makes general claims the script cannot reach: instances of part 2 of [[grp.abelian.properties-of-sums-of-cyclics]] (in $\\mathbb{Z}/4 \\times \\mathbb{Z}/6 \\times \\mathbb{Z}/9$ every non-zero element fails to be divisible by the order of one of its components); instances of parts 1 and 2 of [[grp.abelian.finitely-generated-subgroups-of-q]] (the gcd rule and the common multiple on a sample); the table of [[grp.abelian.eg-subgroups-of-q-not-isomorphic]] on a finite sample of each group; part 3 of [[grp.abelian.torsion-need-not-split]] for $n \\le 30$ on the primes below $200$, and the coordinate computation of its Proof B for the first primes $q$; the identity $S = \\Sigma + 2S$ of [[grp.abelian.baer-specker]] and Step 4 of its Proof B on sequences cut off at $12$ terms; Exercise 12 (the map $\\rho$ on a sample); Exercise 14 cut off at $n \\le 12$; the four sequences of Exercise 17(b) by search in a finite sample, and the formula $h_p(ma) = h_p(a) + v_p(m)$ in $\\mathbb{Z}$; Step 3 of Exercise 18(a) for $n \\le 12$.\n\n**Departures from the plan.**\n\n1. *Units added.* [[grp.abelian.indecomposable-group]] and [[grp.abelian.properties-of-sums-of-cyclics]] are not in the plan's list; the plan's notes use their content (\"no proper direct summand\", \"no non-zero element is divisible by every $n$\"). Two examples and four false statements were added to the plan's one example and two false statements, and a pair.\n2. *Baer-Specker.* The plan says the proof rests on the infinite-rank subgroup theorem that lesson 09 states without proof, and asks that no more be claimed. Proof A is that proof, and it is marked as resting on the stated fact. What the plan's route proves in full, that the subgroup $S$ is not free, is stated separately as part 2. In addition the lesson gives Proof B of part 3, which does not use the stated fact and which the writer believes complete, and Exercise 18 gives a third. This is more than the plan asked for; the writer's doubts file lists these proofs first. The plan makes Baer-Specker \"level 4\": the theorem is in the Statements with its proofs, and the level 4 exercise is Exercise 18.\n3. *Countable sets.* The Baer-Specker proofs use four facts about countable sets, (C1) to (C4), which are stated in the notation paragraph and taken as known. The library has no unit for them.\n4. *The product of the groups of prime order.* The plan's argument is Proof A. Parts 1 and 5 (the description of $T$; $P$ is not isomorphic to $T \\oplus P/T$ and is not a direct sum of cyclic groups) and Proof B were added. The comparison says that the two proofs are one idea in two forms.\n5. *Subgroups of $\\mathbb{Q}$.* [[grp.abelian.finitely-generated-subgroups-of-q]] overlaps with [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which existed when this lesson was written; the plan id is kept and part 1 is proved again, with parts 2 to 4 added. [[grp.abelian.eg-subgroups-of-q-not-isomorphic]] treats five groups where the plan names two.\n6. *Assumed units.* The plan's `assumes` has three ids. The lesson also assumes units of lessons 09 to 11 of this cluster, [[grp.products.crt]], two units of grp.foundations and [[grp.homs.first-isomorphism]], each with its reason in the front matter. [[grp.order.axiom-of-choice]], [[grp.order.zorn]], [[grp.order.eg-elementary-abelian-is-a-sum]] and [[grp.order.abelian-maximal-subgroup-criterion]] are cited in remarks, in *Uses* lines about choice and in \"Where else\" lines, never as a step of a proof.\n7. *Techniques.* Of the plan's seven, [[tech.count-two-ways]] is not used: Proof A of Baer-Specker compares two sizes of $S/2S$, but the registry's move is a count of one finite set in two ways, and the lesson does not tag it. The other six are used. [[tech.project-onto-a-factor]], [[tech.split-with-a-section]], [[tech.bezout-on-exponents]], [[tech.check-well-definedness]], [[tech.argue-one-prime-at-a-time]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.extend-from-a-free-basis]] and [[tech.search-the-small-groups-first]] were added. No new technique is proposed.\n8. *A name.* \"Cyclic basis\" for a set as in form (iii) of [[grp.abelian.sum-of-cyclic-groups]] is a name used in this lesson only.\n\n**Known weak points, for the attacker.** Proof B of part 3 of [[grp.abelian.baer-specker]] and Exercise 18 claim complete proofs of a theorem that the plan expected to leave resting on a stated fact; they should be re-derived first. The facts (C1) to (C4) and every remark on where choice is or is not used are the writer's reading. The four theorems named as \"stated, not proved\" are quoted from memory of the literature. The writer's doubts are in `notes/12-not-sums-of-cyclics.writer.md`."
+    }
+  ],
+  "units": [
+    "grp.abelian.pair-any-two-rationals-in-one-cyclic-group",
+    "grp.abelian.sum-of-cyclic-groups",
+    "grp.abelian.indecomposable-group",
+    "grp.abelian.properties-of-sums-of-cyclics",
+    "grp.abelian.finitely-generated-subgroups-of-q",
+    "grp.abelian.q-not-sum-of-cyclics",
+    "grp.abelian.torsion-need-not-split",
+    "grp.abelian.baer-specker",
+    "grp.abelian.sum-of-cyclic-groups.proof-match-the-three-forms",
+    "grp.abelian.properties-of-sums-of-cyclics.proof-read-off-one-component",
+    "grp.abelian.finitely-generated-subgroups-of-q.proof-common-denominator-and-common-multiple",
+    "grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands",
+    "grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything",
+    "grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible",
+    "grp.abelian.torsion-need-not-split.proof-follow-one-element-under-a-retraction",
+    "grp.abelian.baer-specker.proof-count-modulo-two",
+    "grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand",
+    "grp.abelian.eg-subgroups-of-q-not-isomorphic",
+    "grp.abelian.eg-dividing-modulo-finite-support",
+    "grp.abelian.eg-infinite-sums-of-cyclics",
+    "grp.abelian.false-every-abelian-group-sum-of-cyclics",
+    "grp.abelian.false-indecomposable-is-cyclic",
+    "grp.abelian.false-torsion-subgroup-is-a-summand",
+    "grp.abelian.false-product-of-cyclic-groups-is-sum-of-cyclics",
+    "grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics",
+    "grp.abelian.false-no-divisible-element-means-sum-of-cyclics",
+    "x.grp.abelian.not-sums-of-cyclics.01",
+    "x.grp.abelian.not-sums-of-cyclics.02",
+    "x.grp.abelian.not-sums-of-cyclics.03",
+    "x.grp.abelian.not-sums-of-cyclics.04",
+    "x.grp.abelian.not-sums-of-cyclics.05",
+    "x.grp.abelian.not-sums-of-cyclics.06",
+    "x.grp.abelian.not-sums-of-cyclics.07",
+    "x.grp.abelian.not-sums-of-cyclics.08",
+    "x.grp.abelian.not-sums-of-cyclics.09",
+    "x.grp.abelian.not-sums-of-cyclics.10",
+    "x.grp.abelian.not-sums-of-cyclics.11",
+    "x.grp.abelian.not-sums-of-cyclics.12",
+    "x.grp.abelian.not-sums-of-cyclics.13",
+    "x.grp.abelian.not-sums-of-cyclics.14",
+    "x.grp.abelian.not-sums-of-cyclics.15",
+    "x.grp.abelian.not-sums-of-cyclics.16",
+    "x.grp.abelian.not-sums-of-cyclics.17",
+    "x.grp.abelian.not-sums-of-cyclics.18"
+  ]
+}

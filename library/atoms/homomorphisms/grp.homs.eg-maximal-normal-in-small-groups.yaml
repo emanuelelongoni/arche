@@ -1,0 +1,24 @@
+id: grp.homs.eg-maximal-normal-in-small-groups
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (maximal normal subgroups of some small groups).** In each group below, the normal subgroups were listed and the maximal ones among the proper ones picked out; by [[grp.homs.maximal-normal-subgroup]] their quotients are the simple quotients of the group.
+
+  | Group | Normal subgroups | Maximal normal subgroups | Simple quotients |
+  |---|---|---|---|
+  | $\mathbb{Z}/12$ | all six subgroups | $\langle \bar 2 \rangle$, $\langle \bar 3 \rangle$ | $C_2$, $C_3$ |
+  | $S_3$ | $\lbrace e \rbrace$, $A_3$, $S_3$ | $A_3$ | $C_2$ |
+  | $D_4$ | $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$ | $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ | $C_2$ three times |
+  | $Q_8$ | $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q_8$ | $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ | $C_2$ three times |
+  | $S_4$ | $\lbrace e \rbrace$, $V_4$, $A_4$, $S_4$ | $A_4$ | $C_2$ |
+  | $A_5$ | $\lbrace e \rbrace$, $A_5$ | $\lbrace e \rbrace$ | $A_5$ |
+
+  Here $D_4 = \langle r, s \rangle$ with $r$ a quarter turn and $s$ a reflection, and $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$. In $\mathbb{Z}/12$ the two maximal normal subgroups meet in $\langle \bar 6 \rangle$, and $(\mathbb{Z}/12)/\langle \bar 6 \rangle$ has order $6 = 2 \times 3$, as part 3 of [[grp.homs.two-maximal-normal]] predicts. In $D_4$ any two of the three meet in $\langle r^2 \rangle$, and $D_4/\langle r^2 \rangle$ has order $4 = 2 \times 2$; it is a copy of $V_4 \cong C_2 \times C_2$, since each of its elements has order at most $2$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 427
+  last: 440
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.homs.two-maximal-normal

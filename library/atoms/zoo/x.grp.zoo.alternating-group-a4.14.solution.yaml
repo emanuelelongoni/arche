@@ -1,0 +1,28 @@
+id: x.grp.zoo.alternating-group-a4.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $n \in \lbrace 1, 3, 4, 6, 12 \rbrace$, with exactly one transitive action for each, up to equivalence. In particular there is none on 2 points.
+
+  A transitive action of $G$ on $n$ points is equivalent to the action by left multiplication on the left cosets of a point stabiliser $H$, which has index $n$; and the actions on the cosets of $H$ and of $H'$ are equivalent exactly when $H$ and $H'$ are conjugate ([[grp.actions.transitive-is-coset-action]], [[grp.actions.equivariant-map]]). So transitive actions up to equivalence correspond to conjugacy classes of subgroups, with $n$ the index. By Exercise 11 the classes are: $\lbrace 1 \rbrace$ (index 12), the subgroups of order 2 (index 6), the subgroups of order 3 (index 4), $\lbrace V \rbrace$ (index 3), $\lbrace A_4 \rbrace$ (index 1). The five indices are distinct, so each $n$ has one action. The action on 4 points is the natural one on $1, 2, 3, 4$ (the stabiliser of a point is a $P_i$), the action on 3 points is through $A_4 / V \cong C_3$ (or, equivalently, conjugation on the three elements $a, b, c$), and the action on 12 points is the regular action.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 818
+  last: 833
+solves: x.grp.zoo.alternating-group-a4.14
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]]: every transitive action is the action on the cosets of a point stabiliser.'
+references:
+- grp.actions.equivariant-map
+- grp.actions.transitive-is-coset-action
+- grp.zoo.a5
+- grp.zoo.s3
+- tech.act-on-cosets
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]]: every transitive action is the action on the cosets of a point stabiliser.'
+  related_uses:
+  - The same correspondence lists the transitive actions of $S_3$ ([[grp.zoo.s3]]) and shows that $A_5$
+    has no transitive action on fewer than 5 points other than the trivial one ([[grp.zoo.a5]]).

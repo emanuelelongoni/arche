@@ -1,0 +1,14 @@
+id: grp.pgroups.false-automorphisms-preserve-factors.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  In $V_4 = \mathbb{F}_2^2$, the map $(x, y) \mapsto (x, x + y)$ (multiplicatively, $(x, y) \mapsto (x, xy)$). It is linear, so a homomorphism, and it is its own inverse, since $(x, x + (x + y)) = (x, y)$. It sends $(1, 0)$ to $(1, 1)$, outside the first factor. In general the pairs give $(p - 1)^2$ automorphisms, the diagonal matrices, out of $(p^2 - 1)(p^2 - p)$: $1$ out of $6$ for $p = 2$, $4$ out of $48$ for $p = 3$.
+
+  *Where the argument fails.* A map *out of* a product is a pair of maps out of the factors, but each of them goes into the whole product; nothing forces the factor $C_p \times \lbrace 0 \rbrace$ to be mapped into itself.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 522
+  last: 530
+refutes: grp.pgroups.false-automorphisms-preserve-factors
+references: []

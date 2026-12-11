@@ -1,0 +1,36 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  $G \times H$ has order $|G| \cdot |H|$, a power of $p$, so [[grp.pgroups.frattini-of-p-group]] applies to it. Powers and commutators in a direct product are taken in each coordinate ([[grp.products.direct-product]]):
+
+  $$(x, y)^p = (x^p, y^p), \qquad [(x, y), (x', y')] = ([x, x'], [y, y']) .$$
+
+  *$\Phi(G \times H) \le \Phi(G) \times \Phi(H)$.* Each generator of $\Phi(G \times H)$ displayed above has first coordinate in $\Phi(G)$ and second in $\Phi(H)$, so lies in the subgroup $\Phi(G) \times \Phi(H)$; hence so does the subgroup they generate.
+
+  *$\Phi(G) \times \Phi(H) \le \Phi(G \times H)$.* Taking $y = y' = e$, the elements $(x^p, e) = (x, e)^p$ and $([x, x'], e) = [(x, e), (x', e)]$ lie in $\Phi(G \times H)$; they generate $\Phi(G) \times \lbrace e \rbrace$. Likewise $\lbrace e \rbrace \times \Phi(H) \le \Phi(G \times H)$. Every element $(u, v)$ of $\Phi(G) \times \Phi(H)$ is $(u, e)(e, v)$, so it lies in $\Phi(G \times H)$.
+
+  *Ranks.* $[G \times H : \Phi(G) \times \Phi(H)] = [G : \Phi(G)] \cdot [H : \Phi(H)] = p^{d(G)} p^{d(H)}$, so $d(G \times H) = d(G) + d(H)$.
+
+  *Different primes.* $C_2 \times C_3 \cong C_6$ is cyclic, so it needs $1$ generator, while $C_2$ and $C_3$ need $1$ each: the least number of generators is not additive there. The formula $\Phi(G \times H) = \Phi(G) \times \Phi(H)$ does survive for finite groups in general ([[grp.nilpotent.frattini-of-product]]), but $G/\Phi$ is then not a vector space over one field, so there is no dimension to add.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 593
+  last: 616
+solves: x.grp.pgroups.frattini-and-burnside-basis.05
+techniques: []
+references:
+- grp.nilpotent.frattini-of-product
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.false-minimal-generating-sets-same-size
+- grp.pgroups.frattini-of-p-group
+- grp.products.crt
+- grp.products.direct-product
+annotations:
+  technique_note:
+  - None from the registry. The proof computes the generating set of $\Phi$ coordinate by coordinate.
+  related_uses:
+  - Rank over $\mathbb{F}_p$ adds over direct sums in [[grp.pgroups.elementary-abelian-classification]];
+    the failure at two primes is the same as in [[grp.pgroups.false-minimal-generating-sets-same-size]]
+    and [[grp.products.crt]].

@@ -1,0 +1,35 @@
+id: x.grp.foundations.coprime-orders.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Since $G$ is abelian, $(xy^{-1})^n = x^n (y^{-1})^n = x^n (y^n)^{-1} = e$ by [[grp.foundations.commuting-powers]]. So $xy^{-1}$ has finite order. As $G$ is torsion-free, $xy^{-1} = e$, that is, $x = y$. $\blacksquare$
+
+  (b) **Answer.** $f^2 = f_{2,0}$ exactly for $f = f_{1,l}$ with $l$ any integer: infinitely many solutions. $f^2 = f_{0,2}$ exactly for $f = f_{0,1}$: one solution.
+
+  By the composition rule, $(f_{k,l})^2 = f_{2k,\, (-1)^k l + l}$. For this to be $f_{2,0}$ we need $2k = 2$, so $k = 1$, and then the second index is $-l + l = 0$ for every $l$. For it to be $f_{0,2}$ we need $k = 0$, and then the second index is $2l = 2$, so $l = 1$. Different pairs $(k, l)$ give different maps, so the lists are complete and without repetition.
+
+  (c) The step $(xy^{-1})^n = x^n (y^{-1})^n$, which needs $xy = yx$. In $K$, $x = f_{1,0}$ and $y = f_{1,1}$ have $x^2 = y^2$, while $xy^{-1} = f_{0,-1}$ and $(xy^{-1})^2 = f_{0,-2} \ne e$. The group $K$ is torsion-free, so the other hypothesis of (a) holds.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 983
+  last: 1004
+solves: x.grp.foundations.coprime-orders.17
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: (a) uses two hypotheses, and (b) is a witness that commutativity
+    cannot be dropped. Part (b) itself is a computation with the composition rule.'
+references:
+- grp.abelian.divisible-group
+- grp.foundations.commuting-powers
+- grp.foundations.false-square-of-product
+- grp.zoo.euclidean-plane
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: (a) uses two hypotheses, and (b) is a witness that commutativity cannot
+    be dropped. Part (b) itself is a computation with the composition rule.'
+  related_uses:
+  - '[[grp.zoo.euclidean-plane]]; [[grp.foundations.false-square-of-product]]; [[grp.abelian.divisible-group]],
+    where division by $n$ in an abelian group is unique exactly when the group has no element of order
+    dividing $n$ other than $e$.'

@@ -1,0 +1,33 @@
+id: x.grp.zoo.symmetric-group-s4.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $H = V$ and $K = \langle v_k \rangle = \lbrace e, v_k \rbrace$ for $k = 1$, $2$ or $3$. These three pairs are the only answers, and each is accepted.
+
+  *Why $(V, \langle v_3 \rangle)$ works.* $V$ is normal in $S_4$ ([[grp.zoo.s4-normal-series]]). $V$ is abelian, since its three involutions multiply as $v_1 v_2 = v_3 = v_2 v_1$ and so on, so every subgroup of $V$ is normal in $V$; in particular $K \trianglelefteq V$. But $(1\,3) v_3 (1\,3)^{-1} = (3\,2)(1\,4) = v_1 \notin K$, by relabelling the entries of $v_3 = (1\,2)(3\,4)$ with $1 \leftrightarrow 3$. So $K$ is not normal in $S_4$. Relabelling gives the same for $\langle v_1 \rangle$ and $\langle v_2 \rangle$, which are the conjugates of $\langle v_3 \rangle$.
+
+  *Why there are no others.* $H$ is normal in $S_4$, so it is $1$, $V$, $A_4$ or $S_4$ ([[grp.zoo.s4-normal-series]]). If $H = 1$, then $K = 1$, which is normal. If $H = S_4$, then $K$ normal in $H$ means normal in $S_4$. Suppose $H = A_4$. By the table of [[grp.zoo.s4-subgroups]], the subgroups of $S_4$ inside $A_4$ (those containing no transposition and no $4$-cycle) are $1$, the three $\langle v_k \rangle$, the four subgroups of order $3$, $V$ and $A_4$. A subgroup $\langle v_k \rangle$ is not normal in $A_4$: conjugating $v_3$ by $(1\,2\,3)$ gives $(2\,3)(1\,4) = v_1$, and relabelling does the same for $v_1$ and $v_2$. A subgroup $\langle c \rangle$ of order $3$ is not normal in $A_4$: if $c$ fixes $x$, then for a double transposition $v$, $v c v^{-1}$ is a $3$-cycle fixing $v(x) \ne x$, so it is not in $\langle c \rangle$. So the normal subgroups of $A_4$ are $1$, $V$ and $A_4$, all normal in $S_4$, and $H = A_4$ gives nothing. So $H = V$, and $K$ is a subgroup of $V$ that is not normal in $S_4$: not $1$ or $V$, so of order $2$, one of the three $\langle v_k \rangle$.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 619
+  last: 636
+solves: x.grp.zoo.symmetric-group-s4.07
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-subgroup
+- grp.zoo.a4-normal-subgroups
+- grp.zoo.d4
+- grp.zoo.s4-normal-series
+- grp.zoo.s4-subgroups
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The smallest example, inside $D_4$ ([[grp.zoo.d4]]); [[grp.cosets.normal-subgroup]]; the normal subgroups
+    of $A_4$ ([[grp.zoo.a4-normal-subgroups]]); [[grp.homs.characteristic-subgroup]], which says what
+    extra hypothesis on $K$ would make it normal in $S_4$.

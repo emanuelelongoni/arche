@@ -1,0 +1,46 @@
+id: x.tech.count-two-ways.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Subgroups of order $p$ and of index $p$ are both unlabelled objects, each described by labelled data: a subgroup of order $p$ by any of its $p - 1$ generators, a subgroup of index $p$ by any of the homomorphisms onto $C_p$ that have it as kernel. Count the labelled data directly and again sorted by the subgroup.
+
+  Write $E = C_p^n$ additively.
+
+  *Subgroups of order $p$.* Count the pairs $(x, L)$ with $L$ a subgroup of order $p$ and $x \ne 0$ in $L$. Sorted by $L$: each $L$ is cyclic of order $p$ with $p - 1$ non-zero elements. Sorted by $x$: each $x \ne 0$ has order $p$ and lies in exactly one such $L$, namely $\langle x \rangle$. So $p^n - 1 = N_1 (p - 1)$, where $N_1$ is the number of subgroups of order $p$.
+
+  *Subgroups of order $p^{n-1}$.* These are the subgroups $H$ of index $p$. For such $H$, the quotient $E/H$ has order $p$, so it is cyclic, and composing $E \to E/H$ with an isomorphism $E/H \to C_p$ gives a homomorphism onto $C_p$ with kernel $H$. Conversely, a non-zero homomorphism $f \colon E \to C_p$ is onto, since its image is a non-trivial subgroup of $C_p$, and its kernel has index $p$ ([[grp.homs.first-isomorphism]]).
+
+  Count the pairs $(f, H)$ with $f \colon E \to C_p$ a non-zero homomorphism and $H = \ker f$. Sorted by $f$: a homomorphism $E \to C_p$ is determined by the images $c_1, \dots, c_n$ of the $n$ standard generators, and every choice of images gives one, namely $(x_1, \dots, x_n) \mapsto x_1 c_1 + \dots + x_n c_n$; so there are $p^n$ homomorphisms and $p^n - 1$ non-zero ones. Sorted by $H$: the homomorphisms with kernel exactly $H$ are the composites of $E \to E/H$ with the injective homomorphisms $E/H \to C_p$ ([[grp.homs.quotient-universal-property]]), and an injective homomorphism between two groups of order $p$ is an isomorphism; there are $p - 1$ of them ([[grp.homs.aut-of-cyclic]]). So $p^n - 1 = N_{n-1}(p - 1)$.
+
+  Hence
+
+  $$N_{n-1} = N_1 = \frac{p^n - 1}{p - 1} = 1 + p + \dots + p^{n-1}.$$
+
+  For $n = 1$ both numbers are $1$: the subgroup of order $p^0 = 1$ is $\lbrace 0 \rbrace$, the subgroup of order $p$ is $E$ itself, and the argument above goes through unchanged. For $n = 3$ and $p = 2$ the number is $7$, the answer to Problem 3.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 568
+  last: 595
+solves: x.tech.count-two-ways.15
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number
+    of homomorphisms.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number
+    of homomorphisms.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.linear.counting-subspaces
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.maximal-subgroup-count
+- tech.count-two-ways
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number of homomorphisms.'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian-subgroup-count]]; [[grp.pgroups.maximal-subgroup-count]]; [[grp.linear.counting-subspaces]].'

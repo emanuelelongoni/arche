@@ -1,0 +1,22 @@
+id: grp.products.holomorph-of-elementary-abelian
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the holomorph of an elementary abelian group).** Let $p$ be a prime, $n \ge 1$, and $V = \mathbb{F}_p^n$ with addition, a copy of $C_p^n$. Inside $\mathrm{Sym}(V)$ the holomorph of $V$ is the affine group
+
+  $$AGL_n(\mathbb{F}_p) = \lbrace v \mapsto Mv + w : M \in GL_n(\mathbb{F}_p),\ w \in V \rbrace$$
+
+  of [[grp.products.affine-group]]. So $\operatorname{Hol}(C_p^n) \cong AGL_n(\mathbb{F}_p)$, of order
+
+  $$p^n\,(p^n - 1)(p^n - p) \cdots (p^n - p^{n-1}) .$$
+
+  For $n = 1$ this is part 2 of [[grp.products.holomorph-of-cyclic]]. For a field $\mathbb{F}_q$ with $q = p^n$ and $n > 1$, the affine group $\operatorname{Aff}(\mathbb{F}_q)$ of the line, of order $q(q-1)$, is a proper subgroup of the holomorph of the additive group of $\mathbb{F}_q$: the multiplications by elements of $\mathbb{F}_q^\times$ are only $q - 1$ of the automorphisms ([[grp.linear.false-affine-line-is-holomorph-for-prime-powers]]).
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 325
+  last: 335
+references:
+- grp.linear.false-affine-line-is-holomorph-for-prime-powers
+- grp.products.affine-group
+- grp.products.holomorph-of-cyclic

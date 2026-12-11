@@ -1,0 +1,32 @@
+id: x.grp.series.chain-conditions.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  If $G$ satisfies Max or Min, so does every subgroup (part 1 of [[grp.series.chain-conditions-closure]]).
+
+  Conversely, suppose $G$ does not satisfy Max, and take subgroups $H_1 < H_2 < H_3 < \cdots$. Choose $x_i \in H_{i+1} \setminus H_i$ for each $i$, and let $K = \langle x_1, x_2, \dots \rangle$. Every element of $K$ is a finite product of the $x_i$ and their inverses ([[grp.foundations.generated-subgroup]]); for each length there are countably many such products, and a countable union of countable sets is countable, so $K$ is countable. The subgroups $K \cap H_i$ of $K$ ascend, and strictly: $x_i \in K \cap H_{i+1}$ and $x_i \notin H_i$. So the countable subgroup $K$ does not satisfy Max.
+
+  For Min, take $H_1 > H_2 > \cdots$, choose $x_i \in H_i \setminus H_{i+1}$, and let $K$ be as before. Then $K \cap H_1 \ge K \cap H_2 \ge \cdots$, strictly, because $x_i \in K \cap H_i$ and $x_i \notin H_{i+1}$. So $K$ does not satisfy Min.
+
+  For Max more is true: by [[grp.series.max-iff-subgroups-finitely-generated]], $G$ satisfies Max as soon as every countable subgroup is finitely generated, since the subgroup $K$ built above is countable and not finitely generated. Indeed, put $K_k = \langle x_1, \dots, x_k \rangle$. The elements $x_1, \dots, x_k$ lie in $H_{k+1}$, so $K_k \le H_{k+1}$, and $x_{k+1} \notin H_{k+1}$; so $K_k \ne K$. A finite subset of $K$ involves only finitely many of the $x_i$, so it lies in some $K_k$ and does not generate $K$. (Failing Max would not be enough for this: a finitely generated group can fail Max.)
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 841
+  last: 860
+solves: x.grp.series.chain-conditions.13
+techniques: []
+references:
+- grp.foundations.false-countable-group-is-finitely-generated
+- grp.foundations.generated-subgroup
+- grp.series.chain-conditions-closure
+- grp.series.max-iff-subgroups-finitely-generated
+- grp.zoo.q-finitely-generated-subgroups-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The argument cuts a given infinite sequence down to a countable subgroup that
+    still separates its terms.
+  related_uses:
+  - '[[grp.foundations.false-countable-group-is-finitely-generated]]: a countable group need not satisfy
+    Max, so the reduction does not make the condition easier to verify, only smaller to state; [[grp.zoo.q-finitely-generated-subgroups-cyclic]],
+    another property tested on small subgroups.'

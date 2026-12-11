@@ -1,0 +1,22 @@
+id: x.tech.build-a-semidirect-product.11
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 11.** The following proof that there is a non-abelian group of order $28$ with exactly one element of order $2$ has one step missing. Supply it.
+
+  1. Let $\iota$ be the inversion $x \mapsto -x$ of $\mathbb{Z}/7$. It is an automorphism, $\iota \ne \mathrm{id}$ because $\iota(1) = 6$, and $\iota^2 = \mathrm{id}$.
+  2. (Missing.)
+  3. Let $G = \mathbb{Z}/7 \rtimes_f C_4$. It has $28$ elements and is not abelian, because $f$ is not trivial.
+  4. $b^2$ acts as $f(b)^2 = \iota^2 = \mathrm{id}$. So $(x, b^2)^2 = (x + x, b^4) = (2x, e)$, which is $e$ only for $x = 0$. Also $(x, e)^2 = (2x, e) \ne e$ when $x \ne 0$.
+  5. For odd $j$, $(x, b^j)^2 = (x + \iota(x), b^{2j}) = (0, b^2) \ne e$.
+  6. So $(0, b^2)$ is the only element of order $2$ in $G$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 500
+  last: 524
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

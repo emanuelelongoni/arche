@@ -1,0 +1,23 @@
+id: x.grp.permutations.a5-simple.06
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 6.** The following argument claims to prove that $A_4$ is simple. Exactly one step is wrong. Which, and why?
+
+  > Let $N \ne \lbrace e \rbrace$ be a normal subgroup of $A_4$, and let $x \in N$ with $x \ne e$.
+  > (1) $x$ is a $3$-cycle or a double transposition, since these are the cycle types of the elements of $A_4$ other than $e$.
+  > (2) Suppose $x = (a\,b)(c\,d)$. The $3$-cycle $g = (a\,b\,c)$ lies in $A_4$, so $g x g^{-1} \in N$.
+  > (3) Applying $g$ to the entries of $x$: $g x g^{-1} = (b\,c)(a\,d)$.
+  > (4) Hence $x \cdot g x g^{-1} = (a\,b)(c\,d)(b\,c)(a\,d) = (a\,c\,b)$, a $3$-cycle in $N$.
+  > (5) So in either case $N$ contains a $3$-cycle $y$. Then $N$ contains $y^{-1} = y^2$. The $3$-cycles $y$ and $y^{-1}$ lie in the two different classes of $3$-cycles of $A_4$, each of four elements, and $N$ contains both classes, so all eight $3$-cycles.
+  > (6) The $3$-cycles generate $A_4$, so $N = A_4$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 637
+  last: 664
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

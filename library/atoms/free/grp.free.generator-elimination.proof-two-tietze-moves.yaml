@@ -1,0 +1,53 @@
+id: grp.free.generator-elimination.proof-two-tietze-moves
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of generator elimination: statements 2 and 4, by Tietze moves (and statement 1 again when $R$ is finite).**
+
+  *Idea.* Substituting $w$ for $x$ in one relator changes it by a consequence of $x^{-1}w$: add the substituted relator, then remove the original. When every relator has been treated, $x$ occurs only in $x^{-1}w$, and the pair can be removed.
+
+  *Statement 2.* Let $r_1, \dots, r_m$ be the relators of $R$, other than $x^{-1}w$, in which $x$ or $x^{-1}$ occurs; $m \le \lvert R \rvert - 1$. Write $r_i^{\ast} = r_i[x := w]$. For a relator $r \ne x^{-1}w$ in which $x$ does not occur, $r[x := w] = r$. Put $R_0 = R$ and, for $i = 1, \dots, m$,
+
+  $$R_i = \big(R_{i-1} \cup \lbrace r_i^{\ast} \rbrace\big) \setminus \lbrace r_i \rbrace .$$
+
+  Every $R_i$ contains $x^{-1}w$: it is not removed, because it is none of the $r_i$. So in each group $\langle X \mid R_{i-1} \rangle$ and $\langle X \mid R_{i-1} \cup \lbrace r_i^{\ast} \rbrace \rangle$ the values of $x$ and $w$ agree, and by (1) of Proof A, applied to the map $y \mapsto \bar y$, the words $r_i$ and $r_i^{\ast}$ have the same value there.
+
+  - *Add $r_i^{\ast}$.* In $\langle X \mid R_{i-1} \rangle$ the relator $r_i$ has value $e$ (it lies in $R_{i-1}$: it is in $R$, it is not one of the removed $r_1, \dots, r_{i-1}$). So $r_i^{\ast}$ has value $e$: it is a consequence of $R_{i-1}$, and (T1) adds it.
+  - *Remove $r_i$.* In $\langle X \mid R_i \rangle$, where $r_i^{\ast}$ is a relator and $x^{-1}w$ is still present, $r_i$ has the same value as $r_i^{\ast}$, namely $e$. So $r_i$ is a consequence of the remaining relators $R_i$, and (T2) removes it. (The word $r_i$ involves $x$ and $r_i^{\ast}$ does not, so they are different words and $r_i \notin R_i$.)
+
+  After these at most $2m$ moves the relators are $R_m = \lbrace x^{-1}w \rbrace \cup R^{\ast}$: the words $r_i$ have been replaced by the $r_i^{\ast}$, and the relators without $x$ are their own substituted forms. Now $x$ occurs in no relator other than $x^{-1}w$, and $w$ is a word in $X \setminus \lbrace x \rbrace$, so (T4) removes $x$ and $x^{-1}w$, leaving $\langle X \setminus \lbrace x \rbrace \mid R^{\ast} \rangle$. The move isomorphisms of the moves (T1) and (T2) are identity maps, and that of (T4) sends $\bar y \mapsto \bar y$ and $\bar x \mapsto \bar w$ ([[grp.free.tietze-moves-preserve-the-group]]). The composite is $\sigma$. This proves statement 2, and statement 1 once more for finite $R$.
+
+  *Statement 4.* Three moves prepare the ground. (T3) adds the generator $x'$ with the relator $x'^{-1}x$. The word $x^{-1}x'$ is the formal inverse of that relator, hence a consequence ([[grp.free.consequence-of-relations]], statement 2 with one factor), and (T1) adds it. Then $x'^{-1}x$, the formal inverse of the relator $x^{-1}x'$, is a consequence of the remaining relators, and (T2) removes it. The presentation is now $\langle X \cup \lbrace x' \rbrace \mid R \cup \lbrace x^{-1}x' \rbrace \rangle$, and the relator $x^{-1}x'$ has the form required in the theorem, with $w = x'$, a word not involving $x$. By statement 1 (Proof A) there is an isomorphism onto $\langle (X \setminus \lbrace x \rbrace) \cup \lbrace x' \rbrace \mid \lbrace r[x := x'] : r \in R \rbrace \rangle$ sending $\bar x \mapsto \bar x'$ and fixing the other generators; composed with the three move isomorphisms, which fix every $\bar y$ with $y \in X$, it is the isomorphism claimed. If $R$ is finite, statement 2 realises it by moves. $\blacksquare$
+
+
+  **The two proofs compared.** They rest on the same observation, equation (1): where $x$ and $w$ have equal values, a word and its substituted form have equal values. Proof A turns it into two homomorphisms, exactly as Proof A of the theorem on moves did for (T3), and so covers infinitely many relators. Proof B turns it into moves, which is what Tietze's theorem needs, but it handles one relator at a time and so covers finite $R$ only. They are two packagings of one idea, not two ideas.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 303
+  last: 325
+cited_uses:
+- atom: grp.free.consequence-of-relations
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.consequence-of-relations]],
+    equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
+- atom: grp.free.tietze-moves-preserve-the-group
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.consequence-of-relations]],
+    equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
+- atom: grp.free.tietze-transformations
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.consequence-of-relations]],
+    equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
+- atom: tech.change-the-presentation
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.consequence-of-relations]],
+    equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
+legacy_target: grp.free.generator-elimination
+references:
+- grp.free.consequence-of-relations
+- grp.free.tietze-moves-preserve-the-group
+- grp.free.tietze-transformations
+- tech.change-the-presentation
+annotations:
+  uses_note:
+  - '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.consequence-of-relations]],
+    equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
+  packaging:
+  - Direct; a finite sequence of moves described step by step.

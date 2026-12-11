@@ -1,0 +1,35 @@
+id: grp.cosets.intersection-of-cosets.proof-translate-a-common-point
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on intersections of cosets.**
+
+  *Idea.* Membership of a coset is membership of the subgroup after translating back; and two cosets with a common point can both be renamed by that point.
+
+  *Part 1.* Let $x \in G$. By [[grp.cosets.coset-equality]], $x \in a(H \cap K)$ if and only if $a^{-1} x \in H \cap K$, that is, if and only if $a^{-1} x \in H$ and $a^{-1} x \in K$, that is, if and only if $x \in aH$ and $x \in aK$.
+
+  *Part 2.* By [[grp.cosets.coset-equality]], $x$ and $y$ lie in the same left coset of $H \cap K$ if and only if $x^{-1} y \in H \cap K$. That holds if and only if $x^{-1} y \in H$ and $x^{-1} y \in K$, which by the same criterion says that $x$ and $y$ lie in the same left coset of $H$ and in the same left coset of $K$.
+
+  *Part 3.* Suppose $c \in aH \cap bK$. Two left cosets of $H$ with a common element are equal ([[grp.cosets.coset]]), and $c \in cH$, so $aH = cH$; in the same way $bK = cK$. By Part 1, $aH \cap bK = cH \cap cK = c(H \cap K)$, a left coset of $H \cap K$. As for when the intersection is non-empty: an element of $aH \cap bK$ is $ah = bk$ with $h \in H$ and $k \in K$, and then $a^{-1} b = h k^{-1} \in HK$. Conversely, if $a^{-1} b = h k'$ with $h \in H$ and $k' \in K$, then $ah = b k'^{-1}$ lies in $aH$ and in $bK$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 164
+  last: 177
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
+legacy_target: grp.cosets.intersection-of-cosets
+references:
+- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.foundations.intersection-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
+  packaging:
+  - Direct; chains of equivalences.

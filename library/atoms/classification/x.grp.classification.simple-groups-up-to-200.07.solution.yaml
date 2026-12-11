@@ -1,0 +1,37 @@
+id: x.grp.classification.simple-groups-up-to-200.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $n_2 = 5$, $n_3 = 10$, $n_5 = 6$. (b) $3$.
+
+  First, $A_5$ itself. Its elements of order $5$ are the $5!/5 = 24$ five-cycles, and each subgroup of order $5$ holds four of them, so $n_5(A_5) = 6$. Its elements of order $3$ are the $\binom{5}{3} \cdot 2 = 20$ three-cycles, two in each subgroup of order $3$, so $n_3(A_5) = 10$. A Sylow $2$-subgroup has order $4$. For each point $i$ of $\lbrace 1, \dots, 5 \rbrace$, the three products of two disjoint transpositions that fix $i$, together with $e$, form a subgroup $V_i$ of order $4$; these five subgroups are different, as $V_i$ moves every point but $i$. Every Sylow $2$-subgroup is conjugate to $V_5$ ([[grp.sylow.conjugacy]]), and $g V_5 g^{-1}$ consists of permutations fixing $g(5)$, so it is $V_{g(5)}$. So the Sylow $2$-subgroups are exactly $V_1, \dots, V_5$, and $n_2(A_5) = 5$. Write $C_3 = \langle c \rangle$.
+
+  (a) If $(a, c^i)$ has order $5$ or a power of $2$, then the order of $c^i$ divides both that order and $3$, so $c^i = e$. So the Sylow $5$-subgroups of $G$ are the subgroups $P \times \lbrace e \rbrace$ with $P \in \mathrm{Syl}_5(A_5)$, and $n_5(G) = 6$; likewise $n_2(G) = 5$. For $p = 3$, a Sylow $3$-subgroup $S$ of $G$ has order $9$. The subgroup $Z = \lbrace e \rbrace \times C_3$ is central, so $SZ$ is a subgroup of order $|S||Z|/|S \cap Z|$, a power of $3$ containing $S$; by maximality $SZ = S$, so $Z \le S$. The projection of $G$ onto $C_3$ maps $S$ onto $C_3$, since already $Z \le S$ maps onto it; its kernel on $S$ is $S \cap (A_5 \times \lbrace e \rbrace)$, which therefore has order $9/3 = 3$. So $S \cap (A_5 \times \lbrace e \rbrace) = P \times \lbrace e \rbrace$ with $P$ of order $3$ in $A_5$, and $S = (P \times \lbrace e \rbrace) Z = P \times C_3$, both sides having $9$ elements. Different $P$ give different $S$, so $n_3(G) = n_3(A_5) = 10$.
+
+  (b) The element $(a, c^i)$ conjugates $P \times \lbrace e \rbrace$ to $aPa^{-1} \times \lbrace e \rbrace$, since $(e, c^i)$ is central in $G$. So the kernel is $K_0 \times C_3$, where $K_0$ is the kernel of $A_5$ acting by conjugation on its six Sylow $5$-subgroups. $K_0$ is normal in $A_5$, and it is not $A_5$ because the Sylow $5$-subgroups are conjugate and there are six of them. As $A_5$ is simple ([[grp.permutations.a5-simple]]), $K_0 = \lbrace e \rbrace$, and the kernel is $\lbrace e \rbrace \times C_3$, of order $3$.
+
+  So the step "$G$ embeds in $A_6$" in the proof for order $180$ fails for this group. The action on its six Sylow $5$-subgroups has kernel $\lbrace e \rbrace \times C_3$, so its image is isomorphic to $G/(\lbrace e \rbrace \times C_3) \cong A_5$ ([[grp.homs.first-isomorphism]]). That image lies in $A_6$: its intersection with $A_6$ has index $1$ or $2$ in it, and a subgroup of index $2$ would be normal ([[grp.cosets.index-two-normal]]), which the simplicity of $A_5$ forbids. So the image is a subgroup of $A_6$ of order $60$, of index $6$, not $2$.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 507
+  last: 531
+solves: x.grp.classification.simple-groups-up-to-200.07
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]].'
+references:
+- grp.classification.no-simple-of-order-120.proof-index-three-in-a6
+- grp.classification.simple-order-filters.proof-from-earlier-results
+- grp.cosets.index-two-normal
+- grp.homs.first-isomorphism
+- grp.permutations.a5-simple
+- grp.sylow.conjugacy
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]].'
+  related_uses:
+  - A homomorphism out of a simple group is injective or trivial in part 4 of [[grp.classification.simple-order-filters.proof-from-earlier-results]]
+    and in [[grp.classification.no-simple-of-order-120.proof-index-three-in-a6]], where it is applied
+    to $A_6$.

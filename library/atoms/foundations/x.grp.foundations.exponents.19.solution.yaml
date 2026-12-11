@@ -1,0 +1,35 @@
+id: x.grp.foundations.exponents.19.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Induction on $n$. For $n = 0$ both sides are $g$. If $g a^n = c^n g$, then
+
+  $$g a^{n+1} = (g a^n) a = c^n (g a) = c^n (c g) = c^{n+1} g ,$$
+
+  by the powers in a monoid ([[grp.foundations.powers-in-a-monoid]]), the induction hypothesis, and the hypothesis $ga = cg$.
+
+  (b) Put $c = g a g^{-1}$. Then $cg = g a g^{-1} g = ga$, so (a) applies: $g a^n = c^n g$ for $n \ge 0$, and multiplying on the right by $g^{-1}$ gives $c^n = g a^n g^{-1}$. For $n = -k$ with $k \ge 1$, by the laws of exponents and the reversal rule, $c^{-k} = (c^k)^{-1} = (g a^k g^{-1})^{-1} = g (a^k)^{-1} g^{-1} = g a^{-k} g^{-1}$.
+
+  (c) Let
+
+  $$g = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad a = \begin{pmatrix} 2 & 0 \\ 5 & 3 \end{pmatrix}, \qquad c = \begin{pmatrix} 2 & 0 \\ 0 & 7 \end{pmatrix}.$$
+
+  Then $ga = \begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix} = cg$, and $g$ has determinant $0$. By (a), $g a^n = c^n g = \begin{pmatrix} 2^n & 0 \\ 0 & 0 \end{pmatrix}$: the first row of $a^n$ is $(2^n, 0)$, whatever the other row is. Here (b) has nothing to say, since $g^{-1}$ does not exist.
+
+  So the identity of (b), proved in [[grp.foundations.order-of-conjugate.proof-conjugate-the-powers]] by cancelling the inner factors $g^{-1} g$, needs no inverse of $g$ at all in the form (a).
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 937
+  last: 968
+solves: x.grp.foundations.exponents.19
+techniques: []
+references:
+- grp.foundations.commuting-powers.proof-move-one-factor-at-a-time
+- grp.foundations.order-of-conjugate.proof-conjugate-the-powers
+- grp.foundations.powers-in-a-monoid
+annotations:
+  technique_note:
+  - None from the registry. The solution moves $g$ one letter to the right at a time, by induction.
+  related_uses:
+  - '[[grp.foundations.order-of-conjugate.proof-conjugate-the-powers]]; [[grp.foundations.commuting-powers.proof-move-one-factor-at-a-time]].'

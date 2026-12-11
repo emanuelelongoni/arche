@@ -1,0 +1,31 @@
+id: grp.nilpotent.maximal-subgroups-normal.proof-supplement-the-derived-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B on maximal subgroups: $M$ must contain $G'$.**
+
+  *Idea.* $M G'$ is a subgroup containing $M$; it cannot be $G$, by the theorem on supplements, so it is $M$. A subgroup containing $G'$ is normal.
+
+  $M G'$ is a subgroup, because $G'$ is normal, and it contains $M$. If $M G' = G$ then $M = G$ by [[grp.nilpotent.no-proper-supplement-of-derived]], which is false. So by maximality $M G' = M$, that is $G' \le M$. Then $M/G'$ is a subgroup of the abelian group $G/G'$, hence normal in it, and so $M$ is normal in $G$ by [[grp.homs.correspondence]]; and $G/M$ is abelian. The argument of Proof A on $Q = G/M$ then gives that $[G : M]$ is prime. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 296
+  last: 307
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.no-proper-supplement-of-derived]], [[grp.homs.correspondence]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.nilpotent.no-proper-supplement-of-derived
+  citation: '[[grp.nilpotent.no-proper-supplement-of-derived]], [[grp.homs.correspondence]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.nilpotent.no-proper-supplement-of-derived]], [[grp.homs.correspondence]], [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.nilpotent.maximal-subgroups-normal
+references:
+- grp.homs.correspondence
+- grp.nilpotent.no-proper-supplement-of-derived
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.no-proper-supplement-of-derived]], [[grp.homs.correspondence]], [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct.

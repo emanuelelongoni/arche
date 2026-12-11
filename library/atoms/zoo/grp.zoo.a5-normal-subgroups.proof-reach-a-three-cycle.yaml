@@ -1,0 +1,47 @@
+id: grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: catch a $3$-cycle.**
+
+  *Idea.* A normal subgroup $N \ne \lbrace e \rbrace$ contains, with any $c$, every conjugate $g c g^{-1}$, hence every product $g c g^{-1} c^{-1}$. Choosing $g$ well makes that product a $3$-cycle. Then $N$ contains all $3$-cycles, which generate $A_5$.
+
+  Let $N$ be a normal subgroup of $A_5$ other than $\lbrace e \rbrace$, and let $c \in N$ with $c \ne e$. By [[grp.zoo.a5-classes]], $c$ is a double transposition, a $3$-cycle or a $5$-cycle.
+
+  *If $c$ is a double transposition,* write $c = (a\,b)(p\,q)$ and let $r$ be the fifth point. Put $g = (a\,b\,r) \in A_5$. Relabelling gives $g c g^{-1} = (b\,r)(p\,q)$, which lies in $N$ because $N$ is normal. So $N$ contains
+
+  $$c \cdot g c g^{-1} = (a\,b)(p\,q)(b\,r)(p\,q) = (a\,b)(b\,r) = (a\,b\,r),$$
+
+  where the middle step uses that $(p\,q)$ commutes with the disjoint $(b\,r)$ and squares to $e$, and the last step follows the points: $(b\,r)$ then $(a\,b)$ send $a \mapsto b$, $b \mapsto r$, $r \mapsto a$.
+
+  *If $c$ is a $5$-cycle,* write $c = (a\,b\,p\,q\,r)$ and put $g = (a\,b\,p)$. Relabelling gives $g c g^{-1} = (b\,p\,a\,q\,r)$, so $N$ contains $y = (g c g^{-1})\, c^{-1}$. Follow the points, applying $c^{-1} = (r\,q\,p\,b\,a)$ first: $a \mapsto r \mapsto b$; $b \mapsto a \mapsto q$; $q \mapsto p \mapsto a$; $p \mapsto b \mapsto p$; $r \mapsto q \mapsto r$. So $y = (a\,b\,q)$, a $3$-cycle. (With $c = (1\,2\,3\,4\,5)$ this is $y = (1\,4\,5\,2\,3)(1\,5\,4\,3\,2) = (1\,2\,4)$.)
+
+  *If $c$ is a $3$-cycle* there is nothing to do.
+
+  *In every case* $N$ contains a $3$-cycle. The $20$ three-cycles form a single class of $A_5$ ([[grp.zoo.a5-classes]]), so the normal subgroup $N$ contains all of them. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so $N = A_5$. The consequences follow as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 359
+  last: 382
+cited_uses:
+- atom: grp.permutations.an-generated-by-3-cycles
+  citation: '[[grp.zoo.a5-classes]] (only that the $3$-cycles form one class, and the list of cycle types),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.an-generated-by-3-cycles]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.zoo.a5-classes]] (only that the $3$-cycles form one class, and the list of cycle types),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.an-generated-by-3-cycles]].'
+- atom: grp.zoo.a5-classes
+  citation: '[[grp.zoo.a5-classes]] (only that the $3$-cycles form one class, and the list of cycle types),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.an-generated-by-3-cycles]].'
+legacy_target: grp.zoo.a5-normal-subgroups
+references:
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.conjugation-relabels
+- grp.zoo.a5-classes
+annotations:
+  uses_note:
+  - '[[grp.zoo.a5-classes]] (only that the $3$-cycles form one class, and the list of cycle types), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.an-generated-by-3-cycles]].'
+  packaging:
+  - 'Direct: a case split on the cycle type of one element.'

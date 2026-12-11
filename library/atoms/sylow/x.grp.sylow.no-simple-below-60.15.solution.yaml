@@ -1,0 +1,37 @@
+id: x.grp.sylow.no-simple-below-60.15.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** True. Of these groups only $C_2$ is simple.
+
+  Let $|G| = 2^a m$ with $a \ge 1$ and $m$ odd, and let $g$ generate a Sylow $2$-subgroup, so $|g| = 2^a$. Let $\lambda_g$ be the permutation $x \mapsto gx$ of the set $G$ ([[grp.permutations.cayley]]). Starting from any $x$, the elements $x, gx, g^2 x, \dots$ are distinct until $g^{2^a} x = x$, since $g^i x = g^j x$ forces $g^{i-j} = e$. So $\lambda_g$ is a product of disjoint cycles, each of length $2^a$, one for each right coset $\langle g \rangle x$, and there are $|G| / 2^a = m$ of them. A cycle of even length $2^a$ is an odd permutation, and $m$ is odd, so $\mathrm{sgn}(\lambda_g) = (-1)^m = -1$ ([[grp.permutations.sign]]). Hence $x \mapsto \mathrm{sgn}(\lambda_x)$ is a homomorphism from $G$ onto $\lbrace 1, -1 \rbrace$, and its kernel is a normal subgroup of index $2$.
+
+  If $|G| > 2$, that subgroup is neither $\lbrace e \rbrace$ nor $G$, so $G$ is not simple; if $|G| = 2$, $G = C_2$, which is simple. The check script confirms the odd translation in $C_5 \rtimes C_4$, the dicyclic group of order $12$, $C_{12}$ and $C_7 \rtimes C_4$.
+
+  The theorem on order twice an odd number is the case $a = 1$. For $a \ge 2$ the hypothesis that the Sylow $2$-subgroup is cyclic cannot be dropped: $A_4$ has Sylow $2$-subgroup $V_4$ and no subgroup of index $2$ ([[grp.sylow.false-even-order-index-two]]).
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 798
+  last: 817
+solves: x.grp.sylow.no-simple-below-60.15
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.sylow.false-even-order-index-two
+- grp.sylow.order-30
+- grp.sylow.twice-odd-order
+- tech.act-on-itself-by-translation
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'
+  related_uses:
+  - Proof A of [[grp.sylow.twice-odd-order]]; Proof B of [[grp.sylow.order-30]]. Proof B of [[grp.sylow.twice-odd-order]]
+    reaches the same conclusion by [[grp.extensions.burnside-normal-complement]].

@@ -1,0 +1,25 @@
+id: x.grp.homs.simple-groups.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 4: *$A/M$ is divisible: given $x + M$, choose $y \in A$ with $x = py$, which exists because $A$ is divisible; then $x + M = py + M = p(y + M)$.*
+
+  The equality $py + M = p(y + M)$ is the rule for multiples of a coset in $A/M$ ([[grp.cosets.quotient-group]]). The point of the step is that divisibility passes to quotients, while a non-trivial group of order $p$ is not divisible by $p$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 693
+  last: 715
+solves: x.grp.homs.simple-groups.08
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.cosets.quotient-group
+- grp.homs.false-every-group-has-maximal-normal
+- grp.order.abelian-maximal-subgroup-criterion
+annotations:
+  technique_note:
+  - None from the registry. The missing step pushes a property of $A$ through the projection onto $A/M$.
+  related_uses:
+  - '[[grp.homs.false-every-group-has-maximal-normal]], which is this argument for $\mathbb{Q}$; [[grp.order.abelian-maximal-subgroup-criterion]];
+    [[grp.abelian.divisible-group]].'

@@ -1,0 +1,37 @@
+id: x.grp.linear.unitriangular-and-heisenberg.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) Both have the identity and $p^3 - 1$ elements of order $p$: for $U_3(\mathbb{F}_p)$ by [[grp.linear.heisenberg-over-prime-fields]], and in $C_p^3$ every non-identity element has order $p$. The groups are not isomorphic, since one is abelian and the other is not; the numbers of elements of each order do not determine a group.
+
+  (b) Let $S \le H = H(\mathbb{F}_p)$ have order $p^2$, and $Z = Z(H) = H'$, of order $p$ ([[grp.linear.heisenberg-group]]). Suppose $Z \not\le S$. Then $S \cap Z$ is a proper subgroup of $Z$, so it is trivial, and $|SZ| = |S|\,|Z| / |S \cap Z| = p^3$, so $SZ = H$. Since $Z$ is central, $[sz, s'z'] = [s, s']$ for $s, s' \in S$ and $z, z' \in Z$, so every commutator of $H$ is a commutator of $S$ and lies in $S$; so $Z = H' \le S$, a contradiction. So $Z \le S$. Then for $g \in H$ and $s \in S$, $gsg^{-1} = [g, s]\, s \in Z S = S$, so $S$ is normal.
+
+  (c) For $p = 3$ every element other than the identity has order $3$ ([[grp.linear.heisenberg-over-prime-fields]]). (For $p = 2$ the statement holds: $(1, 1, 0)$ has order $4$.)
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 967
+  last: 990
+solves: x.grp.linear.unitriangular-and-heisenberg.15
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.translate-into-commutator-language]].'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.translate-into-commutator-language]].'
+references:
+- grp.linear.heisenberg-group
+- grp.linear.heisenberg-over-prime-fields
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.order-p-cubed
+- tech.distinguish-by-an-invariant
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.translate-into-commutator-language]].'
+  related_uses:
+  - The normality in part (b) holds in every group of order $p^3$, abelian or not, since a subgroup of
+    index $p$ in a $p$-group is maximal and hence normal ([[grp.pgroups.maximal-subgroups]]); the argument
+    here uses only that $H' = Z$ has order $p$. The two non-abelian groups of order $p^3$ are compared
+    in [[grp.pgroups.order-p-cubed]].

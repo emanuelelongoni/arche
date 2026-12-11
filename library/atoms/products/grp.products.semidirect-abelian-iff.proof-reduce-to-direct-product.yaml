@@ -1,0 +1,34 @@
+id: grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on abelian semidirect products: reduce to a direct product.**
+
+  *Idea.* An abelian group makes condition (4) of the theorem on direct products hold, so it is a direct product, of abelian groups.
+
+  Suppose $G = N \rtimes_\varphi H$ is abelian. Then $N \cong \widehat{N}$ and $H \cong \widehat{H}$ are isomorphic to subgroups of an abelian group ([[grp.products.semidirect-structure]]), so they are abelian. Every element of $\widehat{H}$ commutes with every element of $\widehat{N}$, so condition (4) of [[grp.products.semidirect-direct-iff-trivial-action]] holds and the action is trivial. Conversely, if $N$ and $H$ are abelian and the action is trivial, then $G$ is the direct product $N \times H$ by the same theorem, which is abelian by [[grp.products.product-abelian-iff]]. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 424
+  last: 433
+cited_uses:
+- atom: grp.products.product-abelian-iff
+  citation: '[[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.product-abelian-iff]].'
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  citation: '[[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.product-abelian-iff]].'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.product-abelian-iff]].'
+legacy_target: grp.products.semidirect-abelian-iff
+references:
+- grp.products.product-abelian-iff
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]], [[grp.products.product-abelian-iff]].'
+  packaging:
+  - Direct, both directions.

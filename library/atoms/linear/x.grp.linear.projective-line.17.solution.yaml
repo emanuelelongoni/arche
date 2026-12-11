@@ -1,0 +1,49 @@
+id: x.grp.linear.projective-line.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *The action is defined.* Two matrices over $\mathbb{F}_q$ that are proportional over $\mathbb{F}_{q^2}$ are proportional over $\mathbb{F}_q$ (compare a non-zero entry), so $PGL_2(\mathbb{F}_q)$ is a subgroup of $PGL_2(\mathbb{F}_{q^2})$ and acts on $P^1(\mathbb{F}_{q^2})$. A matrix over $\mathbb{F}_q$ sends a vector with entries in $\mathbb{F}_q$ to another, so it maps $P^1(\mathbb{F}_q) = \mathbb{F}_q \cup \lbrace \infty \rbrace$ to itself, and hence also its complement $\mathbb{F}_{q^2} \setminus \mathbb{F}_q$, which has $q^2 - q$ points.
+
+  (a) Let $S$ be the stabiliser of $z$. If $A$ represents an element of $S$, then $A (z, 1) = \lambda (z, 1)$ for some $\lambda \in \mathbb{F}_{q^2}^\ast$ ([[grp.linear.fixed-points-of-mobius-maps]]). Replacing $A$ by $\nu A$ with $\nu \in \mathbb{F}_q^\ast$ replaces $\lambda$ by $\nu \lambda$, so $\phi(\pi(A)) = \lambda \mathbb{F}_q^\ast$ is a well-defined map from $S$ to $\mathbb{F}_{q^2}^\ast / \mathbb{F}_q^\ast$, and it is a homomorphism because $AB (z, 1) = \lambda_A \lambda_B (z, 1)$.
+
+  $\phi$ is injective. Suppose $\lambda \in \mathbb{F}_q^\ast$. The first row $(r, s)$ of $A - \lambda I$ has entries in $\mathbb{F}_q$ and $rz + s = 0$; if $r \ne 0$ then $z = -s/r \in \mathbb{F}_q$, which is false, so $r = 0$ and then $s = 0$. The same holds for the second row. So $A = \lambda I$, and $\pi(A) = 1$.
+
+  So $S$ is isomorphic to a subgroup of $\mathbb{F}_{q^2}^\ast/\mathbb{F}_q^\ast$, a quotient of a cyclic group of order $q^2 - 1$ by a subgroup of order $q - 1$, which is cyclic of order $q + 1$ (the image of a generator generates it). A subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]). Hence $S$ is cyclic and $|S| \le q + 1$. On the other hand the orbit of $z$ lies in $\mathbb{F}_{q^2} \setminus \mathbb{F}_q$, so it has at most $q^2 - q$ points, and by [[grp.actions.orbit-stabiliser-finite-count]]
+
+  $$|S| = \frac{|PGL_2(\mathbb{F}_q)|}{|\text{orbit of } z|} \ge \frac{q(q^2 - 1)}{q^2 - q} = q + 1 .$$
+
+  So $|S| = q + 1$. (Also: the orbit is all of $\mathbb{F}_{q^2} \setminus \mathbb{F}_q$.)
+
+  (b) Let $g$ have no fixed point on $P^1(\mathbb{F}_q)$, and let $A$ represent it. $\chi_A$ has no root in $\mathbb{F}_q$: a root $\mu \in \mathbb{F}_q$ would make $\det(A - \mu I) = \chi_A(\mu) = 0$, so $A$ would have an eigenvector with entries in $\mathbb{F}_q$, and $g$ would fix the point it spans (statement 1 of [[grp.linear.fixed-points-of-mobius-maps]]). By the facts taken as known, $\chi_A$ has a root $\lambda \in \mathbb{F}_{q^2}$. Then $A - \lambda I$ is singular over $\mathbb{F}_{q^2}$, so $Av = \lambda v$ for some non-zero $v = (x, y)$ with entries in $\mathbb{F}_{q^2}$. If $y = 0$, then $A e_1 = \lambda e_1$, so the first column of $A$ is $(\lambda, 0)$ and $\lambda \in \mathbb{F}_q$, which is false. So $\langle v \rangle = \langle (z, 1) \rangle$ with $z = x/y$, and $z \notin \mathbb{F}_q$, since otherwise $g$ would fix the point $z$ of $P^1(\mathbb{F}_q)$. So $g$ lies in the stabiliser of $z$, of order $q + 1$ by (a), and its order divides $q + 1$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 870
+  last: 898
+solves: x.grp.linear.projective-line.17
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.classify-matrices-by-canonical-form]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.classify-matrices-by-canonical-form]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.classify-matrices-by-canonical-form]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.linear.element-orders-in-gl2
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.singer-cycle
+- tech.classify-matrices-by-canonical-form
+- tech.compare-sizes-to-force-equality
+- tech.restrict-the-action-to-a-subgroup
+- x.grp.actions.orbit-stabiliser.03
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.classify-matrices-by-canonical-form]].'
+  related_uses:
+  - The cyclic group $S$ is the image of a Singer cycle of $GL_2(\mathbb{F}_q)$ ([[grp.linear.singer-cycle]]);
+    the bound "an injective map to a group of order $q + 1$, an orbit of at most $q^2 - q$ points" is
+    the squeeze of [[x.grp.actions.orbit-stabiliser.03]]; the orders of elements of $GL_2(\mathbb{F}_q)$
+    are found the same way in [[grp.linear.element-orders-in-gl2]].

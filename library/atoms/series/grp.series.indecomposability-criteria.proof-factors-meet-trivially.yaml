@@ -1,0 +1,34 @@
+id: grp.series.indecomposability-criteria.proof-factors-meet-trivially
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the criteria: the factors would meet only in the identity; two maximal normal subgroups from two factors.**
+
+  *Idea.* The two factors of a decomposition are themselves normal subgroups other than $1$ whose intersection is $1$; and each factor of a finite decomposable group contributes a maximal normal subgroup of the whole group.
+
+  *Parts 1 and 2.* Suppose $G = H \times K$ with $H \ne 1$ and $K \ne 1$. Then $H$ and $K$ are normal subgroups other than $1$ with $H \cap K = 1$. Under the hypothesis of part 1 no such pair exists, so $G$ is not decomposable; and $G \ne 1$. Under the hypothesis of part 2, any two normal subgroups other than $1$ both contain $M$, so they have the elements of $M$ in common, and $M \ne 1$: part 1 applies. Also $M$ is a minimal normal subgroup (a normal subgroup $L$ of $G$ with $1 \ne L \le M$ contains $M$, so $L = M$), and any minimal normal subgroup contains $M$ and so equals $M$.
+
+  *Part 3.* Let $G$ be finite, and suppose $G = H \times K$ with $H \ne 1$ and $K \ne 1$. The finite groups $H$ and $K$ have maximal normal subgroups $M_H$ and $M_K$ ([[grp.homs.maximal-normal-subgroup]], part 2). By [[grp.products.quotient-of-internal-product]] (with $N_1 = M_H$ and $N_2 = K$), $M_H K$ is a normal subgroup of $G$ and
+
+  $$G / M_H K \cong H/M_H \times K/K \cong H/M_H ,$$
+
+  which is simple. So $M_H K$ is a maximal normal subgroup of $G$ ([[grp.homs.maximal-normal-subgroup]], part 1). In the same way $H M_K$ is a maximal normal subgroup of $G$. They are different: $K \le M_H K$, but $K \not\le H M_K$. Indeed if $k \in K$ and $k = h m$ with $h \in H$, $m \in M_K$, then $h = k m^{-1} \in H \cap K = 1$ and $k = m \in M_K$; so $K \cap H M_K = M_K \ne K$. So a finite decomposable group has at least two maximal normal subgroups, and a finite group $G \ne 1$ with exactly one is indecomposable. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 369
+  last: 384
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].'
+- atom: grp.products.quotient-of-internal-product
+  citation: '[[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].'
+legacy_target: grp.series.indecomposability-criteria
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.products.quotient-of-internal-product
+annotations:
+  uses_note:
+  - '[[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].'
+  packaging:
+  - Contrapositive in all three parts.

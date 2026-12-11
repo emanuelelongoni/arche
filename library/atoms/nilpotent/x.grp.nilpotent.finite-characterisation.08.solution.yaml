@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.finite-characterisation.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $6$. (b) $2$. (c) $2$. (d) $16$. In fact $Z(G) = C_3 \times \langle r^2 \rangle$ and $G' = \Phi(G) = \lbrace e \rbrace \times \langle r^2 \rangle$.
+
+  (a), (b) By part 4 of [[grp.nilpotent.subgroups-split-over-primes]], $Z(G) = Z(C_3) \times Z(D_4) = C_3 \times \langle r^2 \rangle$ and $G' = C_3' \times D_4' = \lbrace e \rbrace \times \langle r^2 \rangle$. In $D_4$, $[r, s] = r^{-1} s^{-1} r s = r^{-1} r^{-1} = r^{-2}$, so $D_4' \supseteq \langle r^2 \rangle$, and $D_4 / \langle r^2 \rangle$ has order $4$ and is abelian, so $D_4' = \langle r^2 \rangle$.
+
+  (c) Every maximal subgroup $M$ of $G$ is normal of prime index ([[grp.nilpotent.maximal-subgroups-normal]]), and by part 2 of the splitting theorem $M = A \times B$ with $A \le C_3$ and $B \le D_4$, of index $[C_3 : A][D_4 : B]$. This is prime, so exactly one factor is proper, and it is maximal in its group. So the maximal subgroups are $\lbrace e \rbrace \times D_4$ (index $3$) and $C_3 \times B$ for $B$ one of the three subgroups of order $4$ of $D_4$, namely $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ (index $2$). The three subgroups of order $4$ meet in $\langle r^2 \rangle$, so $\Phi(G) = \lbrace e \rbrace \times \langle r^2 \rangle$.
+
+  (d) The subgroup $C_3 \times \lbrace e \rbrace$ is the set of $3$-elements and $\lbrace e \rbrace \times D_4$ the set of $2$-elements, and automorphisms preserve orders, so every automorphism $\alpha$ maps each of the two to itself. So $\alpha$ restricts to automorphisms $\alpha_3$ of $C_3$ and $\alpha_2$ of $D_4$, and $\alpha(c^i, d) = \alpha(c^i, e) \alpha(e, d) = (\alpha_3(c^i), \alpha_2(d))$. The rule $\alpha \mapsto (\alpha_3, \alpha_2)$ is an injective homomorphism $\mathrm{Aut}(G) \to \mathrm{Aut}(C_3) \times \mathrm{Aut}(D_4)$, and it is onto, since for any pair $(\beta, \delta)$ the map $(c^i, d) \mapsto (\beta(c^i), \delta(d))$ is an automorphism. $|\mathrm{Aut}(C_3)| = 2$ ($c \mapsto c$ or $c^2$). An automorphism of $D_4$ sends $r$ to an element of order $4$, that is $r$ or $r^3$, and $s$ to a reflection $r^j s$ (not to $r^2$, which is central while $s$ is not); for each of these $2 \times 4$ choices, $r' = r^{\pm 1}$ and $s' = r^j s$ satisfy $r'^4 = s'^2 = e$ and $s' r' s'^{-1} = r'^{-1}$ and generate $D_4$, so they define an automorphism. So $|\mathrm{Aut}(D_4)| = 8$ and $|\mathrm{Aut}(G)| = 16$.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 631
+  last: 650
+solves: x.grp.nilpotent.finite-characterisation.08
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.nilpotent.frattini-of-product
+- grp.nilpotent.maximal-subgroups-normal
+- grp.nilpotent.subgroups-split-over-primes
+- grp.nilpotent.wielandt-derived-in-frattini
+- grp.products.aut-of-coprime-product
+- tech.argue-one-prime-at-a-time
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - $\mathrm{Aut}(P \times Q) = \mathrm{Aut}(P) \times \mathrm{Aut}(Q)$ for coprime orders is [[grp.products.aut-of-coprime-product]];
+    that $\Phi(G)$ contains $G'$ in a nilpotent group is [[grp.nilpotent.wielandt-derived-in-frattini]],
+    and that $\Phi$ splits over a product is [[grp.nilpotent.frattini-of-product]].

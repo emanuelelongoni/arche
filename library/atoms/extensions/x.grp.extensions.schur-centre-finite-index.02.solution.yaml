@@ -1,0 +1,26 @@
+id: x.grp.extensions.schur-centre-finite-index.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $Z(H_m)$ is the set of $(a, b, c)$ with $m \mid a$ and $m \mid b$; $n = m^2$; the commutators are the $m$ elements $(0, 0, c)$, $c \in \mathbb{Z}/m$; $H_m' = \langle z \rangle$ is cyclic of order $m$, and its exponent $m$ divides $n = m^2$.
+
+  The commutator of $(a, b, c)$ and $(a', b', c')$ is $(0, 0, ab' - a'b)$ with the third coordinate modulo $m$. So $(a, b, c)$ is central exactly when $m \mid ab' - a'b$ for all integers $a', b'$. Taking $(a', b') = (0, 1)$ gives $m \mid a$, and $(1, 0)$ gives $m \mid b$. Conversely, if $m$ divides $a$ and $b$ it divides $ab' - a'b$. The cosets of the centre are determined by $(a \bmod m, b \bmod m)$, so $n = m^2$.
+
+  Every commutator has the form $(0, 0, d)$, and $[(d, 0, 0), (0, 1, 0)] = (0, 0, d)$, so all $m$ of these are commutators. They form the subgroup $\langle z \rangle$, of order $m$, so $H_m' = \langle z \rangle$. Its exponent is $m$, which divides $m^2$, as the exponent theorem requires; here it is much smaller than $n$, and the number of commutators, $m$, is much smaller than $n^2 = m^4$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 364
+  last: 381
+solves: x.grp.extensions.schur-centre-finite-index.02
+techniques: []
+references:
+- grp.solvable.eg-commutators-in-heisenberg
+- grp.zoo.heisenberg-p
+annotations:
+  technique_note:
+  - None from the registry. The centre and commutators are read off the coordinate formula for the commutator.
+  related_uses:
+  - For $m = 2$ this is Case 2 of the pair; reducing $a$ and $b$ modulo $p$ as well gives the Heisenberg
+    group of order $p^3$ ([[grp.zoo.heisenberg-p]]), where the centre and the derived subgroup coincide.
+    The finite-field analogue of the centre computation is [[grp.solvable.eg-commutators-in-heisenberg]].

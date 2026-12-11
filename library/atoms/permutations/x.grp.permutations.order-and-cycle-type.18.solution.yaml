@@ -1,0 +1,38 @@
+id: x.grp.permutations.order-and-cycle-type.18.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $\sigma$ is a cube if and only if, for every $\ell$ divisible by $3$, the number $m_\ell(\sigma)$ of cycles of $\sigma$ of length $\ell$ is divisible by $3$.
+
+  *Cubes of single cycles.* By part 2 of [[grp.permutations.power-of-a-cycle]] with $m = 3$, the cube of a cycle of length $L$ is one cycle of length $L$ if $3 \nmid L$, and three disjoint cycles of length $L/3$ if $3 \mid L$.
+
+  *Necessity.* Suppose $\sigma = \tau^3$. By part 3 of the same theorem, the cycles of $\sigma$ are the cycles of the cubes of the cycles of $\tau$. Let $3 \mid \ell$. A cycle of $\tau$ of length $L$ with $3 \nmid L$ gives a cycle of length $L$, not divisible by $3$, so not of length $\ell$. A cycle with $3 \mid L$ gives three cycles of length $L/3$, which is $\ell$ only when $L = 3\ell$. So $m_\ell(\sigma) = 3\, m_{3\ell}(\tau)$.
+
+  *Sufficiency.* Build $\tau$ cycle by cycle, on disjoint supports.
+
+  - A cycle $c$ of $\sigma$ of length $\ell$ with $3 \nmid \ell$: since $\gcd(3, \ell) = 1$ there is an integer $u$ with $3u \equiv 1 \pmod \ell$. Then $\gcd(u, \ell) = 1$, so $c^u$ is an $\ell$-cycle on the support of $c$ by part 2, and $(c^u)^3 = c^{3u} = c$ because $c^\ell = e$.
+  - For $3 \mid \ell$, sort the $\ell$-cycles of $\sigma$ into triples, possible by hypothesis. For $(a_0\,\dots\,a_{\ell-1})$, $(b_0\,\dots\,b_{\ell-1})$, $(f_0\,\dots\,f_{\ell-1})$, let $\rho = (a_0\,b_0\,f_0\,a_1\,b_1\,f_1\,\dots\,a_{\ell-1}\,b_{\ell-1}\,f_{\ell-1})$. Applying $\rho$ three times moves each entry three places along, so $a_i \mapsto a_{i+1}$, $b_i \mapsto b_{i+1}$, $f_i \mapsto f_{i+1}$, and $\rho^3$ is the product of the three cycles.
+
+  The cycles built have disjoint supports, so they commute, and the cube of their product is the product of their cubes, which is $\sigma$. $\blacksquare$
+
+  The same proof works for any prime $p$ in place of $3$: $\sigma$ is a $p$-th power exactly when $p$ divides $m_\ell(\sigma)$ for every $\ell$ divisible by $p$. For composite exponents the condition is more complicated, because a cycle can be split by a factor of the exponent in several ways.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 817
+  last: 843
+solves: x.grp.permutations.order-and-cycle-type.18
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] (the inverse $u$ of $3$ modulo $\ell$).'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.permutations.power-of-a-cycle
+- grp.permutations.squares-in-sn
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] (the inverse $u$ of $3$ modulo $\ell$).'
+  related_uses:
+  - The same construction with $p = 2$ is [[grp.permutations.squares-in-sn]]; that $k$-th roots exist
+    and are unique in a group of order coprime to $k$ is the general form of the move, used in [[grp.foundations.commuting-coprime-orders]].

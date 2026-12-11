@@ -1,0 +1,18 @@
+id: grp.free.eg-axes-in-the-tree
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (axes in the tree).** The axis of $ab$ ([[grp.free.axis-of-a-cyclically-reduced-word]]) passes through
+
+  $$\dots,\ b^{-1} a^{-1} b^{-1},\ b^{-1} a^{-1},\ b^{-1},\ e,\ a,\ ab,\ aba,\ abab,\ \dots$$
+
+  and reading along it from left to right gives $\cdots a\, b\, a\, b \cdots$. Left multiplication by $ab$ moves each of these vertices two places to the right. The vertex $b$ is not on the axis; it is joined to $e$, so its distance from the axis is $1$, and indeed $b^{-1} (ab)\, b = b^{-1} a b b$ has length $4 = 2 + 2 \cdot 1$. Similarly $a^{-1}$ is off the axis, at distance $1$, and $a (ab) a^{-1} = a a b a^{-1}$ has length $4$. The vertex $b^{-1}$ is on the axis, and $b (ab) b^{-1} = ba$ has length $2$: from there $ab$ is seen as its rotation $ba$.
+
+  The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a distance $3$, and moves exactly the vertices $b a^i$ ($i \in \mathbb{Z}$) a distance $1$, since $(b a^i)^{-1} (b a b^{-1}) (b a^i) = a$. Those vertices form the line $b \mathcal{A}(a)$: conjugating $a$ by $b$ moved the axis of $a$ by $b$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 466
+  last: 474
+references:
+- grp.free.axis-of-a-cyclically-reduced-word

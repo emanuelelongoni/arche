@@ -1,0 +1,27 @@
+id: x.grp.order.poset.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) By induction on $n$. For $n = 0$ the empty list works. Let $n \ge 1$. By consequence 1 of [[grp.order.finite-poset-has-maximal]] applied to the dual, $P$ has a minimal element $m$. By the induction hypothesis $P \setminus \lbrace m \rbrace$, with the induced order, has a linear extension $y_1, \dots, y_{n-1}$. List $P$ as $m, y_1, \dots, y_{n-1}$. If two elements of this list satisfy $u < v$, then $v \ne m$, since nothing lies strictly below $m$; so either $u = m$, which comes first, or both lie in $P \setminus \lbrace m \rbrace$, where the induced order agrees with $P$ and the listing respects it. $\blacksquare$
+
+  (b) **Answer.** $5$. Any linear extension starts with $1$ and ends with $12$, since $1$ is below and $12$ above every other element. The middle four elements $2, 3, 4, 6$ must be listed with $2$ before $4$ and $6$, and $3$ before $6$. If $2$ comes first among them, the other three are $3, 4, 6$ with only $3$ before $6$ required: $3$ of the $6$ orders of three elements. If $3$ comes first, $2$ must come next, since $4$ and $6$ both need $2$ before them, and $4, 6$ follow in either order: $2$ ways. In all $3 + 2 = 5$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 859
+  last: 875
+solves: x.grp.order.poset.15
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]].'
+references:
+- grp.order.finite-poset-has-maximal
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]].'
+  related_uses:
+  - In computing, a linear extension is called a topological sort. A listing of the subgroups of a finite
+    group by increasing order is a linear extension of its subgroup poset, since a subgroup strictly inside
+    another has fewer elements; Exercise 10 counts posets, and this exercise counts the listings of one
+    of them.

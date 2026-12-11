@@ -1,0 +1,29 @@
+id: x.grp.order.chains-and-antichains.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Five antichains: by height, $\lbrace 1 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 4, 6, 9 \rbrace$, $\lbrace 12, 18 \rbrace$, $\lbrace 36 \rbrace$. The height of a divisor $d$ in this poset is $\Omega(d)$: a chain of divisors ending at $d$ is a chain of divisors of $d$, of length at most $\Omega(d)$ because each step multiplies by at least one prime, and dividing out one prime at a time gives a chain of length exactly $\Omega(d)$. Divisors with the same $\Omega$ are incomparable, since a proper divisor has smaller $\Omega$. Fewer will not do: $1 \mid 2 \mid 4 \mid 12 \mid 36$ is a chain of five elements, and an antichain holds at most one of them ([[grp.order.height-and-levels]]).
+
+  (b) This is the consequence in [[grp.order.height-and-levels]]: if every chain has at most $r$ elements and every antichain at most $s$, the poset has at most $rs$ elements. For sharpness take $s$ disjoint chains of $r$ elements each, as a disjoint sum ([[grp.order.disjoint-and-ordinal-sum]]): $rs$ elements; a chain lies in one piece, so has at most $r$ elements; an antichain takes at most one element from each piece, so has at most $s$.
+
+  (c) An antichain meets each chain at most once, so a cover by chains needs at least as many chains as the width. In the divisors of $30$ the width is $3$ and three chains suffice: $\lbrace 1, 2, 6, 30 \rbrace$, $\lbrace 3, 15 \rbrace$, $\lbrace 5, 10 \rbrace$. In the subgroups of $V_4 = \lbrace e, a, b, ab \rbrace$ the width is $3$ and three chains suffice: $\lbrace \lbrace e \rbrace, \langle a \rangle, V_4 \rbrace$, $\lbrace \langle b \rangle \rbrace$, $\lbrace \langle ab \rangle \rbrace$. In both, and in the covers given for $D_4$ and $C_2 \times C_2 \times C_2$ in [[grp.order.eg-height-and-width]], the fewest chains equals the width. The conjecture is that this holds in every finite poset; it is Dilworth's theorem, which is true and is not proved in this lesson. It is the mirror of (a) and (b), where the fewest antichains equals the greatest number of elements of a chain; the mirror is harder to prove, because there is no function like the height that produces the chains.
+
+  What else a reader might find: removing the maximal elements from the top, as in Proof B of [[grp.order.height-and-levels]], gives the same five antichains here, because in a divisor poset every maximal chain from $1$ to $n$ has length $\Omega(n)$; in a poset such as $\lbrace x, y, z \rbrace$ with only $x < y$ the two methods give different covers, so a cover by the fewest antichains need not be unique. Also, the width of the divisors of $p^a q^b$ is $\min(a, b) + 1$, attained at the level whose $\Omega$ is closest to $(a + b)/2$.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 771
+  last: 792
+solves: x.grp.order.chains-and-antichains.13
+techniques: []
+references:
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.eg-height-and-width
+- grp.order.eg-levels-of-a-p-group
+- grp.order.height-and-levels
+annotations:
+  technique_note:
+  - None from the registry. The solution grades by height for (a) and (b) and counts meetings of chains
+    and antichains for (c).
+  related_uses:
+  - Exercise 5, the case $r = s = 2$; [[grp.order.eg-levels-of-a-p-group]].

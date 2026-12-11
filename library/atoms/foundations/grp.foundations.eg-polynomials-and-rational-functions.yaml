@@ -1,0 +1,14 @@
+id: grp.foundations.eg-polynomials-and-rational-functions
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (polynomials and rational functions).** The real polynomials $\mathbb{R}[x]$ form an abelian group under addition: the sum of two polynomials is added coefficient by coefficient, so the laws of addition of real numbers give associativity and commutativity; the zero polynomial is neutral; and $-p$, with every coefficient negated, is the inverse of $p$. Under multiplication $\mathbb{R}[x]$ is not a group: the zero polynomial has no inverse, and neither has $x$, because for a non-zero polynomial $q$ the product $xq$ has degree at least $1$ and so is not the constant $1$.
+
+  A *real rational function* is a quotient $p/q$ of real polynomials with $q \ne 0$, where $p/q = p'/q'$ means $pq' = p'q$, multiplied by $(p/q)(r/s) = (pr)/(qs)$. That this multiplication is well defined and associative is taken as known, exactly as for fractions of integers. The non-zero rational functions form an abelian group under multiplication: if $p/q$ and $r/s$ are non-zero then $p, r \ne 0$, so $pr \ne 0$ (the leading coefficient of $pr$ is the product of the leading coefficients of $p$ and $r$), and the product is non-zero; the identity is $1/1$; and the inverse of $p/q$ with $p \ne 0$ is $q/p$, since $(p/q)(q/p) = pq/(qp) = 1/1$. In the terms of [[grp.foundations.units-of-a-monoid]], this is the unit group of the monoid of all rational functions under multiplication, whose only non-invertible element is $0$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 299
+  last: 303
+references:
+- grp.foundations.units-of-a-monoid

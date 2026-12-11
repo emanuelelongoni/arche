@@ -1,0 +1,15 @@
+id: grp.series.false-every-subgroup-subnormal.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $H = \langle (1\,2) \rangle$ in $S_3$. As in the pair, the normal closure of $H$ in $S_3$ is $S_3$, so the normal closure series stalls at $S_3 \ne H$, and by [[grp.series.normal-closure-series]] $H$ is not subnormal. No smaller group will do: a group of order less than $6$ is abelian.
+
+  *Where the argument fails.* Every chain from $H$ upward ends at a subgroup of $G$, but its last step must be normal in $G$. In $S_3$ the only normal subgroups are $1$, $A_3$ and $S_3$, and the only one containing $(1\,2)$ is $S_3$, so the first step from $S_3$ down towards $H$ cannot be taken.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 285
+  last: 293
+refutes: grp.series.false-every-subgroup-subnormal
+references:
+- grp.series.normal-closure-series

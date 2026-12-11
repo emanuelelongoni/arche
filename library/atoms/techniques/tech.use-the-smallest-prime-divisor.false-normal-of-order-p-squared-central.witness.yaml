@@ -1,0 +1,15 @@
+id: tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $D_4$ the rotation subgroup $\langle r \rangle$ has order $4 = 2^2$ and is normal, and $s r s^{-1} = r^{-1} \ne r$. The smallest witness has order $8$, for the same reason as before; $Q_8$ with $\langle i \rangle$ is another. With $p$ odd: in $\mathbb{Z}/9 \rtimes_4 \mathbb{Z}/3$, of order $27$, the subgroup $\mathbb{Z}/9 \times \lbrace 0 \rbrace$ is normal of order $9$, and $(0, 1)$ conjugates $(1, 0)$ to $(4, 0)$. With a non-cyclic subgroup: $V_4$ is normal in $A_4$ and not central.
+
+  *The step that breaks.* Conjugation maps $G$ into $\operatorname{Aut}(N)$, and the move needs $|\operatorname{Aut}(N)|$ to have no prime factor dividing $|G|$. For $N$ cyclic of order $p^2$, $|\operatorname{Aut}(N)| = p(p-1)$, and $p$ divides $|G|$. In $D_4$ the image is all of $\operatorname{Aut}(C_4)$, of order $2$. For $N = V_4$, $|\operatorname{Aut}(N)| = 6$ ([[grp.homs.aut-of-v4]]), and in $A_4$ the image has order $3$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 195
+  last: 203
+refutes: tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central
+references:
+- grp.homs.aut-of-v4

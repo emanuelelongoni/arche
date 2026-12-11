@@ -1,0 +1,43 @@
+id: grp.permutations.sym-depends-only-on-cardinality.proof-relabel
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that a bijection of sets gives an isomorphism of symmetric groups.**
+
+  *Idea.* $f \sigma f^{-1}$ is "$\sigma$ with the points renamed by $f$": go back from $Y$ to $X$, apply $\sigma$, come forward again.
+
+  *$\Phi_f(\sigma)$ is a permutation of $Y$.* It is a composite of bijections $Y \to X \to X \to Y$.
+
+  *It renames the points.* For $x \in X$, $\Phi_f(\sigma)(f(x)) = f(\sigma(f^{-1}(f(x)))) = f(\sigma(x))$. So if $\sigma$ sends $x$ to $x'$, then $\Phi_f(\sigma)$ sends $f(x)$ to $f(x')$. In particular, for a cycle, $\Phi_f$ sends $(a_1\,a_2\,\dots\,a_k)$ to $(f(a_1)\,f(a_2)\,\dots\,f(a_k))$: the first sends $a_i$ to $a_{i+1}$ (indices modulo $k$) and fixes the other points, so the second sends $f(a_i)$ to $f(a_{i+1})$ and fixes the other points of $Y$, all of which have the form $f(x)$ with $x$ not an entry.
+
+  *$\Phi_f$ is a homomorphism.* $\Phi_f(\sigma)\Phi_f(\tau) = f\sigma f^{-1} f \tau f^{-1} = f \sigma\tau f^{-1} = \Phi_f(\sigma\tau)$, since $f^{-1}f$ is the identity of $X$.
+
+  *$\Phi_f$ is a bijection.* The map $\Psi : \operatorname{Sym}(Y) \to \operatorname{Sym}(X)$, $\Psi(\rho) = f^{-1}\rho f$, satisfies $\Psi(\Phi_f(\sigma)) = f^{-1}f\sigma f^{-1}f = \sigma$ and $\Phi_f(\Psi(\rho)) = \rho$ in the same way. So $\Psi$ is the inverse of $\Phi_f$.
+
+  A bijective homomorphism is an isomorphism ([[grp.homs.homomorphism]]). If $X$ has $n \ge 1$ elements, list them as $x_1, \dots, x_n$ and let $f(x_i) = i$; this is a bijection onto $\lbrace 1, \dots, n \rbrace$, so $\operatorname{Sym}(X) \cong S_n$, and $|\operatorname{Sym}(X)| = n!$ by [[grp.permutations.order-of-sn]]. $\blacksquare$
+
+
+  The formula $\Phi_f((a_1\,\dots\,a_k)) = (f(a_1)\,\dots\,f(a_k))$ with $Y = X$ and $f$ a permutation $\tau$ of $X$ says that conjugating a cycle by $\tau$ applies $\tau$ to its entries. That is the subject of [[grp.permutations.conjugation-relabels]].
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 215
+  last: 234
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
+- atom: grp.permutations.order-of-sn
+  citation: '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
+legacy_target: grp.permutations.sym-depends-only-on-cardinality
+references:
+- grp.homs.homomorphism
+- grp.permutations.conjugation-relabels
+- grp.permutations.order-of-sn
+- grp.permutations.symmetric-group
+annotations:
+  uses_note:
+  - '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
+  packaging:
+  - 'Direct: an explicit isomorphism with an explicit inverse.'

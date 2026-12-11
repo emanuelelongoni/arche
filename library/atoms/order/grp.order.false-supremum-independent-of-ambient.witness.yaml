@@ -1,0 +1,14 @@
+id: grp.order.false-supremum-independent-of-ambient.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $V_4 = \lbrace e, a, b, ab \rbrace$ take $H = \lbrace e, a \rbrace$ and $K = \lbrace e, b \rbrace$. In the poset of all subsets of $V_4$, the supremum of $H$ and $K$ is $H \cup K = \lbrace e, a, b \rbrace$, with three elements. In the poset of subgroups of $V_4$, a subposet, $H \cup K$ is not available: it is not a subgroup, because $ab \notin H \cup K$; and in any case $3 \nmid 4$, so by Lagrange's theorem no subgroup of $V_4$ has three elements. The only subgroup containing both $H$ and $K$ is $V_4$, so the supremum there is $V_4$.
+
+  *Where the argument fails.* The supremum is the least element of the set of upper bounds, and shrinking the ambient poset removes upper bounds. Here the least upper bound $\lbrace e, a, b \rbrace$ was removed, and the least of those that remain is larger. What is true: if $Q \subseteq P$ contains $S$ and $\sup_P S$ exists and lies in $Q$, then it is also $\sup_Q S$, since it is an upper bound in $Q$ and lies below every upper bound in $Q$, these being upper bounds in $P$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 449
+  last: 457
+refutes: grp.order.false-supremum-independent-of-ambient
+references: []

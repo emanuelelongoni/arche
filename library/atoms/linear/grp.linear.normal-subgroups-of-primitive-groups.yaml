@@ -1,0 +1,20 @@
+id: grp.linear.normal-subgroups-of-primitive-groups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (normal subgroups of primitive groups).** Let $N \trianglelefteq G$.
+
+  1. For $g \in G$ and $x \in X$, $g(N \cdot x) = N \cdot (g \cdot x)$: every element of $G$ carries each orbit of $N$ onto an orbit of $N$. If $G$ is transitive on $X$, every orbit of $N$ is a block.
+  2. If the action of $G$ is primitive, then either $N \le K$, so that $N$ fixes every point of $X$, or $N$ is transitive on $X$.
+  3. A $2$-transitive action is primitive.
+
+  Statement 1 does not need primitivity, and its first sentence does not need transitivity ([[grp.actions.normal-subgroup-orbits-equal-size]] has it together with the fact that the orbits of $N$ have one size). Normality of $N$ is needed in statements 1 and 2: in $A_5$ on five points the subgroup $\langle (1\,2\,3) \rangle$ is neither inside $K = \lbrace e \rbrace$ nor transitive. Statement 2 is [[grp.permutations.normal-subgroup-of-primitive-group]] and statement 3 is [[grp.permutations.two-transitive-is-primitive]].
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 217
+  last: 225
+references:
+- grp.actions.normal-subgroup-orbits-equal-size
+- grp.permutations.normal-subgroup-of-primitive-group
+- grp.permutations.two-transitive-is-primitive

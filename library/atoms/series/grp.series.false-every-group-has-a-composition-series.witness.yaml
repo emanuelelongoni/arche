@@ -1,0 +1,15 @@
+id: grp.series.false-every-group-has-a-composition-series.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $\mathbb{Z}$. Suppose $\mathbb{Z} = G_0 > G_1 > \cdots > G_n = 0$ were a composition series. Since $\mathbb{Z} \ne 0$, $n \ge 1$, and $G_{n-1} \cong G_{n-1} / G_n$ is simple. But $G_{n-1}$ is a non-zero subgroup of $\mathbb{Z}$, so it is $m\mathbb{Z}$ for some $m \ge 1$ ([[grp.foundations.subgroups-of-infinite-cyclic]]), and $2m\mathbb{Z}$ is a normal subgroup of it other than $0$ and $m\mathbb{Z}$. So $G_{n-1}$ is not simple, a contradiction.
+
+  *Where the argument fails.* Proof A of existence is an induction on the order, and $\mathbb{Z}$ has no order to induct on: the descent $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$ never stops. Proof B needs a bound on the lengths of series without repeated terms, and $\mathbb{Z}$ has such series of every length.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 405
+  last: 413
+refutes: grp.series.false-every-group-has-a-composition-series
+references:
+- grp.foundations.subgroups-of-infinite-cyclic

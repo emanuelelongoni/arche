@@ -1,0 +1,47 @@
+id: grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem for every $p$: existence, completeness, distinctness.**
+
+  *Idea.* Check the three claims separately: the five groups exist and have order $p^3$; every group of order $p^3$ is one of them, by the abelian case, the odd case and the case $p = 2$; and no two are isomorphic, because commutativity, the exponent and the number of involutions are invariants that separate them.
+
+  *Existence.* Each of the five groups in [[grp.pgroups.order-p-cubed-models]] has $p^3$ elements. The three products of cyclic groups are abelian. $H_p$ is not, since $XY = Z\, YX \ne YX$; $C_{p^2} \rtimes C_p$ is not, since $y x y^{-1} = x^{1+p} \ne x$; and $D_4$, $Q_8$ are not, since $b a b^{-1} = a^{-1} \ne a$ for an element $a$ of order $4$.
+
+  *Completeness.* Let $G$ have order $p^3$. If $G$ is abelian, it is one of the three abelian groups by [[grp.pgroups.abelian-order-p-cubed]]. If $G$ is not abelian and $p$ is odd, it is $H_p$ or $C_{p^2} \rtimes C_p$ by [[grp.pgroups.non-abelian-order-p-cubed-odd]]. If $G$ is not abelian and $p = 2$, it is $D_4$ or $Q_8$ by [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]].
+
+  *Distinctness.* An abelian group is not isomorphic to a non-abelian one. The three abelian groups have exponents $p^3$, $p^2$ and $p$ ([[grp.pgroups.abelian-order-p-cubed]]). For odd $p$, $H_p$ has exponent $p$ and $C_{p^2} \rtimes C_p$ has exponent $p^2$ ([[grp.pgroups.order-p-cubed-invariants]]). For $p = 2$, $D_4$ has five elements of order $2$ and $Q_8$ one. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 414
+  last: 429
+cited_uses:
+- atom: grp.pgroups.abelian-order-p-cubed
+  citation: '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
+    [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd
+  citation: '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
+    [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
+- atom: grp.pgroups.order-p-cubed-invariants
+  citation: '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
+    [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
+- atom: grp.pgroups.order-p-cubed-models
+  citation: '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
+    [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
+- atom: grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+  citation: '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
+    [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
+legacy_target: grp.pgroups.order-p-cubed
+references:
+- grp.pgroups.abelian-order-p-cubed
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.pgroups.order-p-cubed-invariants
+- grp.pgroups.order-p-cubed-models
+- grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+annotations:
+  uses_note:
+  - '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
+    [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
+  packaging:
+  - Three claims, each direct.

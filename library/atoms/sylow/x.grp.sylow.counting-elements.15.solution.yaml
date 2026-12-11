@@ -1,0 +1,148 @@
+id: x.grp.sylow.counting-elements.15.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $n_q$ divides $p^a$, so $n_q = p^j$ with $0 \le j \le a$, and $p^j \equiv 1 \pmod q$ exactly when $d \mid j$, since $d$ is the order of $p$ in the group of units modulo $q$. So the allowed values are $p^j$ with $0 \le j \le a$ and $d \mid j$.
+
+  (b) If $d > a$, only $j = 0$ is allowed and $n_q = 1$. If $d = a$, then $n_q \in \lbrace 1, p^a \rbrace$. In the second case $q$ divides $|G|$ once, $G$ has $p^a (q - 1) = |G| - p^a$ elements of order $q$ ([[grp.sylow.elements-of-order-p]]), and [[grp.sylow.no-room-for-a-second-sylow]] gives $n_p = 1$.
+
+  (c)
+  - $24 = 2^3 \cdot 3$: $d = 2 < 3$, and $n_3 \in \lbrace 1, 4 \rbrace$. In $S_4$, $n_3 = 4$ and $n_2 = 3$: no Sylow subgroup is normal.
+  - $48 = 2^4 \cdot 3$: $d = 2 < 4$, and $n_3 \in \lbrace 1, 4, 16 \rbrace$. In $S_4 \times C_2$ the Sylow subgroups are products of those of the factors ([[grp.sylow.sylow-of-direct-product]]), so $n_3 = 4$ and $n_2 = 3$: again none is normal.
+  - $18 = 3^2 \cdot 2$, with $p = 3$, $q = 2$: $d = 1 < 2$, and $n_2 \in \lbrace 1, 3, 9 \rbrace$. But $n_3$ divides $2$ and is $1$ modulo $3$, so $n_3 = 1$ in every group of order $18$.
+
+  (d) The condition $d \ge a$ is sufficient for a normal Sylow subgroup but not necessary: at $18$ the other prime is forced instead, because $q \not\equiv 1 \pmod p$. The orders $24$ and $48$ have $d < a$ and $q \equiv 1 \pmod p$, and there groups with no normal Sylow subgroup exist. A natural guess is that this happens at every order with $d < a$ and $q \equiv 1 \pmod p$. Cases with $d = a$, where (b) applies: $12$, $56$ and $992$ ([[grp.sylow.mersenne-order]]), $80 = 2^4 \cdot 5$ and $351 = 3^3 \cdot 13$ (Exercise 12).
+
+  (e) **Answer.** Yes: every group of order $112$ has a normal Sylow subgroup, so the guess of (d) is false. The proof takes seven steps.
+
+  *Step 1: the allowed values.* $n_7$ divides $16$ and is $1$ modulo $7$; the divisors $1, 2, 4, 8, 16$ leave remainders $1, 2, 4, 1, 2$, so $n_7 \in \lbrace 1, 8 \rbrace$. $n_2$ divides $7$ and is odd, so $n_2 \in \lbrace 1, 7 \rbrace$. Each large value happens on its own: $\mathrm{AGL}_1(8) \times C_2$, with $\mathrm{AGL}_1(8)$ the group of [[grp.sylow.eg-order-56-both-ways]], has $n_7 = 8$ and $n_2 = 1$, and $D_{28} \times C_2$ has $n_2 = 7$ and $n_7 = 1$: the Sylow subgroups of a direct product are the products of those of the factors ([[grp.sylow.sylow-of-direct-product]]), $C_2$ has one Sylow subgroup for each prime, and $n_2(D_{28}) = 7$ by [[grp.sylow.sylow-of-dihedral]], while $n_7(D_{28}) = 1$ by [[grp.sylow.eg-order-56-both-ways]]. Suppose, for a contradiction, that $G$ has order $112$ with $n_7 = 8$ and $n_2 = 7$.
+
+  *Step 2: an action on seven points.* Let $S$ be a Sylow $2$-subgroup, of order $16$. Since $n_2 = 7 = [G : S]$, $N_G(S) = S$ ([[grp.sylow.self-normalising-sylow]]), and the same holds for every Sylow $2$-subgroup. Conjugation permutes the seven Sylow $2$-subgroups, transitively because they are conjugate; the kernel $L$ of this action is the intersection of their normalisers ([[grp.sylow.sylow-count-factorial]]), that is, the intersection of the Sylow $2$-subgroups themselves. So $L$ is a normal subgroup of $G$ contained in $S$, and $\bar G = G/L$ acts faithfully and transitively on seven points. Numbering them makes $\bar G$ a transitive subgroup of $S_7$, of order $112/|L| = 7 \cdot 2^i$, where $2^i = |S/L|$. Here $i \ge 1$, since $L = S$ would make $S$ normal.
+
+  *Step 3: a transitive subgroup $H$ of $S_7$ has no normal $2$-subgroup other than $\lbrace e \rbrace$.* Let $W$ be a normal $2$-subgroup of $H$. For $h \in H$ and a point $x$, $hW = Wh$, so $h$ carries the $W$-orbit of $x$ onto the $W$-orbit of $h(x)$. As $H$ is transitive, all $W$-orbits have the same size. They partition seven points, so that size divides $7$; it also divides $|W|$ ([[grp.actions.orbit-stabiliser-finite-count]]), a power of $2$. So every $W$-orbit is a single point, and $W = \lbrace e \rbrace$.
+
+  *Step 4: $|\bar G| = 14$.* An element of order $7$ in $S_7$ is a $7$-cycle: the order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), so one cycle length is divisible by the prime $7$, and a cycle of length $7$ uses all seven points. There are $6! = 720$ such cycles, so $720 / 6 = 120$ subgroups of order $7$ in $S_7$; as $7$ divides $5040$ once, these are the Sylow $7$-subgroups of $S_7$, and the normaliser of each has index $120$ and order $42$. Let $\bar P$ be a Sylow $7$-subgroup of $\bar G$. Its number $n_7(\bar G)$ divides $2^i \le 16$ and is $1$ modulo $7$, so it is $1$ or $8$.
+  - If $n_7(\bar G) = 1$, then $\bar G \le N_{S_7}(\bar P)$, so $7 \cdot 2^i$ divides $42$ and $i = 1$.
+  - If $n_7(\bar G) = 8$, then $2^i \ge 8$ and $|\bar G|$ is $56$ or $112$. If it is $56$, the $8 \times 6 = 48$ elements of order $7$ leave $56 - 48 = 8$, so $\bar G$ has a normal Sylow $2$-subgroup of order $8$ ([[grp.sylow.no-room-for-a-second-sylow]]), against Step 3. If it is $112$, then $|A_7| = 2520 = 8 \cdot 315$, so $A_7$ has no subgroup of order $16$ and $\bar G \not\le A_7$. The even permutations in $\bar G$ then form a normal subgroup $E$ of index $2$, the kernel of the sign on $\bar G$ ([[grp.permutations.sign]]), of order $56$. It contains every element of $\bar G$ of odd order ([[grp.cosets.index-two-contains-squares]]); equivalently, each element of order $7$ is a $7$-cycle, a product of six transpositions and so even. So $E$ contains all eight Sylow $7$-subgroups of $\bar G$, and as in the case of order $56$ it has a normal Sylow $2$-subgroup of order $8$. That subgroup is normal in $\bar G$ ([[grp.sylow.normal-sylow-of-normal-subgroup]]), against Step 3.
+
+  So $i = 1$, $|\bar G| = 14$ and $|L| = 8$.
+
+  *Step 5: a normal subgroup of order $56$.* $\bar G$ is not abelian: otherwise $S/L$ would be normal in $\bar G$, and its full preimage $S$ normal in $G$ ([[grp.homs.correspondence]]). Its Sylow $7$-subgroup is normal, since $n_7(\bar G)$ divides $2$ and is $1$ modulo $7$. Let $M$ be the full preimage of that subgroup: a normal subgroup of $G$ of order $7 \cdot 8 = 56$ and index $2$. It contains every element of $G$ of odd order ([[grp.cosets.index-two-contains-squares]]), so all eight Sylow $7$-subgroups of $G$, and $n_7(M) = 8$. The subgroup $L$, of order $8$ and normal in $M$, is the Sylow $2$-subgroup of $M$. By Exercise 4(b) and its solution, every element of $L$ other than $e$ has order $2$, and for every $x \in M$ of order $7$, conjugation by $x$ permutes the seven elements of $L \setminus \lbrace e \rbrace$ in a single orbit.
+
+  *Step 6: an element of order $2$ that inverts an element of order $7$.* Let $x \in G$ have order $7$ and $P = \langle x \rangle$. Then $|N_G(P)| = 112 / n_7 = 14$ and $|N_M(P)| = 56 / n_7(M) = 7$, so $N_M(P) = P$. By Cauchy's theorem ([[grp.actions.cauchy]]) $N_G(P)$ has an element $t$ of order $2$, and $t \notin M$, because $N_G(P) \cap M = N_M(P) = P$ has odd order. In $\bar G$, the image $\bar t$ has order $2$ (as $t \notin M \supseteq L$), $\bar x$ generates the normal subgroup of order $7$, and $\bar G = \langle \bar x, \bar t \rangle$, since this subgroup has order divisible by $2$ and by $7$. Conjugation by $\bar t$ is an automorphism of $\langle \bar x \rangle$, so it is $\bar x \mapsto \bar x^k$ for some $k$ with $1 \le k \le 6$ ([[grp.homs.aut-of-cyclic]]), and applying it twice gives $k^2 \equiv 1 \pmod 7$. So $7$ divides $(k - 1)(k + 1)$ and $k \in \lbrace 1, 6 \rbrace$. If $k = 1$, $\bar x$ and $\bar t$ commute and $\bar G$ is abelian, which Step 5 excluded. So $t x t^{-1} \in x^{-1} L$. Also $t x t^{-1} \in P$, because $t$ normalises $P$. If $x^j \in x^{-1} L$ then $x^{j + 1} \in P \cap L = \lbrace e \rbrace$, as $|P|$ and $|L|$ are coprime. Hence $t x t^{-1} = x^{-1}$.
+
+  *Step 7: the contradiction.* Fix $v \in L$ with $v \ne e$, and for $k$ modulo $7$ put $v_k = x^k v x^{-k}$. By Step 5, $v_0, \dots, v_6$ are the seven elements of $L$ other than $e$, all different, and each is its own inverse. The product $v_0 v_1$ lies in $L$; it is not $e$ (else $v_1 = v_0^{-1} = v_0$), not $v_0$ (else $v_1 = e$) and not $v_1$ (else $v_0 = e$). So $v_0 v_1 = v_m$ for some $m \in \lbrace 2, \dots, 6 \rbrace$, and conjugating by $x^k$ gives $v_k v_{k+1} = v_{k+m}$ for every $k$. Now let $t v t^{-1} = v_c$; this lies in $L \setminus \lbrace e \rbrace$ because $L$ is normal. By Step 6,
+
+  $$t v_k t^{-1} = (t x t^{-1})^k \, (t v t^{-1}) \, (t x t^{-1})^{-k} = x^{-k} v_c x^{k} = v_{c - k} .$$
+
+  Conjugating $v_k v_{k+1} = v_{k+m}$ by $t$ gives $v_{c-k} v_{c-k-1} = v_{c-k-m}$, and taking inverses of both sides, $v_{c-k-1} v_{c-k} = v_{c-k-m}$. With $j = c - k - 1$ this says $v_j v_{j+1} = v_{j+1-m}$, while also $v_j v_{j+1} = v_{j+m}$. So $j + m \equiv j + 1 - m \pmod 7$, that is $2m \equiv 1$, and $m = 4$. Then $v_k v_{k+1} = v_{k+4}$ for every $k$, and multiplying on the left by $v_k$ gives $v_{k+1} = v_k v_{k+4}$; with $k = 4$, $v_5 = v_4 v_1$. But $v_0 v_1 = v_4$ gives $v_0 v_1 v_4 = e$, so $v_1 v_4 = v_0$, and taking inverses $v_4 v_1 = v_0$. So $v_5 = v_0$, although the $v_k$ are all different. This contradiction shows that no group of order $112$ has $n_7 = 8$ and $n_2 = 7$. $\blacksquare$
+
+  So $d < a$ together with $q \equiv 1 \pmod p$ is not enough to guarantee a group without a normal Sylow subgroup: such a group exists at orders $24$ and $48$ but not at $112$. Steps 2 and 3 apply to every order $p^a q$: if neither Sylow subgroup is normal, then $n_p = q$, and $G$ modulo the core of a Sylow $p$-subgroup is a transitive subgroup of $S_q$ of order $q p^i$ with $i \ge 1$ and no normal $p$-subgroup other than $\lbrace e \rbrace$. At $112$ such a subgroup of $S_7$ had to have order $14$, and Steps 5 to 7 then excluded the group by looking at how an element of order $7$ acts on the core. A full answer would need, for each $q$, the transitive subgroups of $S_q$ of this kind and the ways a Sylow $q$-subgroup can act on the core; this lesson does not settle which orders $p^a q$ admit a group with no normal Sylow subgroup.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 786
+  last: 844
+solves: x.grp.sylow.counting-elements.15
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+- atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
+  citation: '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+references:
+- grp.actions.cauchy
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.index-two-contains-squares
+- grp.homs.aut-of-cyclic
+- grp.homs.correspondence
+- grp.permutations.order-from-cycle-type
+- grp.permutations.sign
+- grp.solvable.burnside-paqb
+- grp.sylow.eg-order-56-both-ways
+- grp.sylow.elements-of-order-p
+- grp.sylow.mersenne-order
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.order-p2q
+- grp.sylow.self-normalising-sylow
+- grp.sylow.sylow-count-factorial
+- grp.sylow.sylow-of-dihedral
+- grp.sylow.sylow-of-direct-product
+- lesson.grp.sylow.forcing-a-normal-sylow
+- tech.act-by-conjugation-on-subgroups
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.count-elements-until-no-room
+- tech.lift-from-a-quotient
+- tech.narrow-the-sylow-count
+- tech.orbit-sizes-divide-the-order
+- tech.pass-through-a-characteristic-subgroup
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+- tech.use-orbits-of-a-normal-subgroup-as-blocks
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]
+    in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]]
+    in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]]
+    in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]]
+    in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.'
+  related_uses:
+  - '[[grp.sylow.order-p2q]] is the case $a = 2$; Exercise 16 of [[lesson.grp.sylow.forcing-a-normal-sylow]]
+    answers the question for the Sylow $p$-subgroup alone; [[grp.solvable.burnside-paqb]] concerns the
+    same orders with a much stronger tool.'

@@ -1,0 +1,35 @@
+id: x.grp.pgroups.automorphisms.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step 4 is wrong. The correct number is $8$.
+
+  Steps 1 to 3 are correct: step 1 is $\Phi(G) = 2G$ for an abelian $2$-group, step 2 is [[grp.pgroups.burnside-basis]], and step 3 is [[grp.homs.determined-on-generators]]. Step 5 follows from steps 3 and 4.
+
+  Step 4 fails for the generating pair $(u, v) = (y, x)$. An automorphism preserves the order of every element, $x$ has order $4$, and $y$ has order $2$; so no automorphism sends $x$ to $y$. That $u$ and $v$ generate $G$ shows only that a homomorphism with $x \mapsto u$, $y \mapsto v$ would be onto if it existed. It exists only when $u$ and $v$ satisfy the relations that $x$ and $y$ satisfy, here $4u = 0$, $2v = 0$ (and $u + v = v + u$).
+
+  The correct count is in the proof of part 3 of [[grp.pgroups.aut-of-small-p-groups]]: $u$ must be one of the four elements of order $4$ and $v$ one of the two elements of order $2$ other than $2u$, and all $8$ such pairs occur. The $24$ generating pairs form $3$ orbits of $8$ (Exercise 2).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 792
+  last: 817
+solves: x.grp.pgroups.automorphisms.07
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: list the candidates, then test which candidates
+    work. The flaw is the omission of the test.'
+references:
+- grp.homs.determined-on-generators
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.burnside-basis
+- grp.pgroups.eg-aut-of-heisenberg
+- grp.pgroups.false-aut-maps-onto-gl
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: list the candidates, then test which candidates work.
+    The flaw is the omission of the test.'
+  related_uses:
+  - The same omission is the false statement [[grp.pgroups.false-aut-maps-onto-gl]]. The test is passed
+    by every generating pair in $Q_8$ and in $H_p$ for odd $p$ ([[grp.pgroups.eg-aut-of-heisenberg]]).

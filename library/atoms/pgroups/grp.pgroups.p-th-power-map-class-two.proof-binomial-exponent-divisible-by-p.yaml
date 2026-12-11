@@ -1,0 +1,36 @@
+id: grp.pgroups.p-th-power-map-class-two.proof-binomial-exponent-divisible-by-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: the exponent $p(p-1)/2$ is a multiple of $p$ when $p$ is odd.**
+
+  *Idea.* By the power rule for a product, $(xy)^p$ differs from $x^p y^p$ by $[y, x]^{p(p-1)/2}$. When $p$ is odd, $(p - 1)/2$ is an integer, so the exponent is a multiple of $p$, and $p$-th powers of commutators are trivial.
+
+  *Part 1.* For all $x, y \in G$, part 3 of [[grp.pgroups.class-two-identities]] gives $[x^p, y] = [x, y]^p = e$, since $[x, y] \in G'$. So $x^p$ commutes with every $y$, and $x^p \in Z(G)$.
+
+  *Part 2.* Let $p$ be odd. By part 4 of the identities, $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$. Since $p$ is odd, $(p-1)/2$ is an integer, so $[y, x]^{p(p-1)/2} = \big([y, x]^p\big)^{(p-1)/2} = e$. So $(xy)^p = x^p y^p$, and by part 1 the map $x \mapsto x^p$ takes values in $Z(G)$: it is a homomorphism $G \to Z(G)$. Its kernel is the set of $x$ with $x^p = e$, and the kernel of a homomorphism is a normal subgroup.
+
+  *Part 3.* By [[grp.pgroups.non-abelian-order-p-cubed-shape]], $G' = Z(G)$ has order $p$, so $G' \le Z(G)$ and every element of $G'$ has order dividing $p$. By part 2, $x \mapsto x^p$ is a homomorphism into $Z(G)$, so its image is a subgroup of $Z(G)$, of order $1$ or $p$. By [[grp.homs.first-isomorphism]] the kernel has index $1$ or $p$, that is order $p^3$ or $p^2$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 311
+  last: 324
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.pgroups.p-th-power-map-class-two
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.class-two-identities
+- grp.pgroups.non-abelian-order-p-cubed-shape
+annotations:
+  uses_note:
+  - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - 'Direct. We know no second proof with a different idea: whatever route is taken, the work is the formula
+    for $(xy)^p$.'

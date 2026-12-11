@@ -1,0 +1,16 @@
+id: grp.linear.false-unipotent-is-a-transvection
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "every unipotent matrix is a transvection or the identity."**
+
+  Here $g \in GL_n(F)$ is *unipotent* if $g - I$ is nilpotent, that is, $(g - I)^m = 0$ for some $m \ge 1$ ([[grp.linear.unipotent-matrix]]). By linear algebra this holds exactly when the characteristic polynomial of $g$ is $(x - 1)^n$, that is, when $1$ is the only eigenvalue of $g$ in an algebraically closed field containing $F$.
+
+  *Why it is tempting.* A transvection $I + N$ has $N^2 = 0$, so it is unipotent. For $2 \times 2$ matrices the converse holds: a unipotent $g \in GL_2(F)$ other than $I$ has characteristic polynomial $(x - 1)^2$, so $\det g = 1$ and $\operatorname{tr} g = 2$, and Exercise 4 makes it a transvection.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 431
+  last: 441
+references:
+- grp.linear.unipotent-matrix

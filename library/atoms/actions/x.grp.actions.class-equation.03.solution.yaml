@@ -1,0 +1,31 @@
+id: x.grp.actions.class-equation.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False, for every such $G$. (b) True.
+
+  (a) For every $g$, $g e g^{-1} = e$, so the orbit of $e$ under conjugation is $\lbrace e \rbrace$. $G$ has an element other than $e$, which is not in that orbit. So there are at least two orbits, and the action is not transitive.
+
+  (b) For $x, y \in G$, the element $g = y x^{-1}$ satisfies $g \cdot x = y x^{-1} x = y$. So every point is in the orbit of every other point.
+
+  The two actions have the same set and the same group; they differ in what $e$ is. Under left multiplication $e$ is one point among many; under conjugation it is a fixed point, as is every central element.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 473
+  last: 495
+solves: x.grp.actions.class-equation.03
+techniques: []
+references:
+- grp.actions.orbit-counting
+- grp.permutations.cayley
+- lesson.grp.actions.orbit-stabiliser
+- x.grp.actions.orbit-stabiliser.16
+annotations:
+  technique_note:
+  - None from the registry. Each part computes one orbit from the definition of the action.
+  related_uses:
+  - Left multiplication is the action behind Cayley's theorem ([[grp.permutations.cayley]]). The number
+    of orbits of conjugation, the number of classes, is counted in [[grp.actions.orbit-counting]]; for
+    finite groups of order at least $3$ there are at least three (Exercise 16 of [[lesson.grp.actions.orbit-stabiliser]],
+    [[x.grp.actions.orbit-stabiliser.16]]).

@@ -1,0 +1,28 @@
+id: grp.order.eg-signatures
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (lattices among algebraic structures).** As an algebra a lattice is a set with operations, like a group, and it can be placed beside the other structures of algebra by its *signature*: how many operations of each number of arguments it has. A nullary operation is a chosen element, such as an identity.
+
+  | Structure | Binary | Unary | Nullary |
+  |---|---|---|---|
+  | Monoid | 1: product | none | 1: identity |
+  | Group | 1: product | 1: inverse | 1: identity |
+  | Ring (with identity) | 2: sum, product | 1: negative | 2: zero, one |
+  | Field | as a ring | as a ring, and an inverse defined only on non-zero elements | as a ring |
+  | Lattice | 2: meet, join | none | none |
+  | Lattice with least and greatest element | 2: meet, join | none | 2: least, greatest |
+  | Boolean algebra | 2: meet, join | 1: complement | 2: least, greatest |
+  | Module over a ring $R$, vector space over a field $K$ | 1: sum | the negative, and one unary operation $v \mapsto rv$ for each scalar $r$ | 1: zero |
+
+  In each row except the field the axioms are equations that hold for all elements: associativity, the identity and inverse laws, distributivity, and for lattices (L1) to (L3). A field is the exception, because $x \mapsto x^{-1}$ is not defined at $0$, so it is not an algebra of this kind. For every row with operations defined everywhere, the words *substructure* (a subset closed under the operations) and *homomorphism* (a map preserving them) mean the same thing: a subgroup and a group homomorphism, a sublattice and a lattice homomorphism ([[grp.order.sublattice-and-homomorphism]]). The signature decides what must be preserved. A lattice homomorphism between lattices with least elements need not send the least element to the least element; a homomorphism of lattices with least and greatest elements, in the sense of the sixth row, must. For instance the inclusion of the sublattice $\lbrace 2, 4 \rbrace$ into $D(12)$ is a lattice homomorphism that does not send the least element $2$ of $\lbrace 2, 4 \rbrace$ to $1$.
+
+  The order of a lattice is not in its signature, but by [[grp.order.lattice]] it is recovered from either operation.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 421
+  last: 438
+references:
+- grp.order.lattice
+- grp.order.sublattice-and-homomorphism

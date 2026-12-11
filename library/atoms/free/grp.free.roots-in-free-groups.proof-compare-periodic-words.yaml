@@ -1,0 +1,41 @@
+id: grp.free.roots-in-free-groups.proof-compare-periodic-words
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on roots: compare periodic words.**
+
+  *Idea.* An element $g \ne e$ is a $k$-th power only for $k \le \ell(g)$, because powers are long. After cyclic reduction, an equation $r^k = g$ becomes an equality of words $c = r'\, r' \cdots r'$, and the ways of writing a word as a power of a word are known exactly.
+
+  *A preliminary.* Let $h \in F$, $n \ge 1$, and suppose $h^n = c$ with $c$ a non-empty cyclically reduced word. Then $h$ is cyclically reduced and $c = h^n$ as words. Indeed $h \ne e$, since $c \ne e$. Write $h = b\, d\, b^{-1}$ with $d$ the cyclic reduction of $h$. By [[grp.free.free-groups-torsion-free]], $h^n = b\, d^n b^{-1}$ reduced as written, and this reduced word is $c$. If $b \ne \epsilon$, it begins with the first letter of $b$ and ends with the inverse of that letter, and its length is at least $3$, so it is not cyclically reduced. Hence $b = \epsilon$, $h = d$, and $c = d^n$ as words.
+
+  *Existence in statement 1.* Let $g \ne e$. If $g = h^k$ with $k \ge 1$ then $h \ne e$ and, by [[grp.free.free-groups-torsion-free]], $\ell(g) = \ell(h^k) \ge k$. So the integers $k \ge 1$ for which $g$ is a $k$-th power form a set that contains $1$ and is bounded by $\ell(g)$. Let $K$ be its largest element and $g = h^K$. If $h = s^j$ with $j \ge 2$, then $g = s^{jK}$ with $jK > K$, contradicting the choice of $K$. So $h$ is not a proper power.
+
+  *Uniqueness in statement 1, and statement 2.* Let $g \ne e$ and $g = u c u^{-1}$ with $c$ the cyclic reduction, $c = z^m$ as words with $z$ the primitive root of the word $c$. Suppose $g = r^k$ with $k \ge 1$ and $r$ not a proper power, and put $r' = u^{-1} r u$. Then $r'^k = u^{-1} g u = c$, so by the preliminary $r'$ is cyclically reduced and $c = r'^k$ as words. By statement 2 of [[grp.free.rotations-of-a-word]], $r' = z^i$ as words for some $i \ge 1$; the word $z^i$ is reduced, so $r'$ is the power $z^i$ in $F$. If $i \ge 2$, then $r = u r' u^{-1} = (u z u^{-1})^i$ is a proper power, which it is not. So $i = 1$, $r' = z$ and $r = u z u^{-1}$; and $z^k = c = z^m$ as words, so $k = m$. Thus every pair $(r, k)$ as in statement 1 equals $(u z u^{-1}, m)$: the pair is unique, and statement 2 holds.
+
+  *Statement 3.* If $g = h^n$, then $h \ne e$; let $s$ be the root of $h$ and $j$ its exponent. Then $g = s^{jn}$ with $jn \ge 1$ and $s$ not a proper power, so by uniqueness $s = r$ and $jn = k$. Hence $n \mid k$ and $h = r^{k/n}$. Conversely $(r^{k/n})^n = r^k = g$.
+
+  *Statement 4.* If $n < 0$, replace $u, v, n$ by $u^{-1}, v^{-1}, -n$. If $u^n = e$ then $u = e$ by [[grp.free.free-groups-torsion-free]], and likewise $v = e$. Otherwise statement 3 applied to $g = u^n = v^n$ gives $u = r^{k/n} = v$.
+
+  *The test for proper powers in statement 2.* By statement 3, $g \ne e$ is a proper power exactly when some $n \ge 2$ divides its exponent $k$, that is when $k = m \ge 2$; and by statement 2 of [[grp.free.rotations-of-a-word]], $c$ is $t^{m'}$ as words for some word $t$ and some $m' \ge 2$ exactly when the primitive root $z$ is shorter than $c$, that is when $m \ge 2$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 306
+  last: 325
+cited_uses:
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
+- atom: grp.free.free-groups-torsion-free
+  citation: '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
+- atom: grp.free.rotations-of-a-word
+  citation: '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
+legacy_target: grp.free.roots-in-free-groups
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.free-groups-torsion-free
+- grp.free.rotations-of-a-word
+annotations:
+  uses_note:
+  - '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
+  packaging:
+  - Existence by an extremal choice (the largest exponent); uniqueness direct.

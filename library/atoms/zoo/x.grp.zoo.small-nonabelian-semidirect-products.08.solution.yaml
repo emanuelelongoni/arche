@@ -1,0 +1,23 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $U\!\left((n+1)a,\ (n+1)b,\ nc + \binom{n}{2} ab + c + na \cdot b\right)$.
+
+  The equality before it is (H1), with first factor $U(na, nb, \ldots)$ and second factor $U(a, b, c)$: the corner gains the cross term $(na) \cdot b$, the product of the $(1,2)$ entry of the first factor and the $(2,3)$ entry of the second. The equality after it collects the corner: $nc + c = (n+1)c$, and $\binom{n}{2} + n = \frac{n(n-1) + 2n}{2} = \frac{(n+1)n}{2} = \binom{n+1}{2}$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 668
+  last: 686
+solves: x.grp.zoo.small-nonabelian-semidirect-products.08
+techniques: []
+references:
+- grp.zoo.dic3-power-formula
+- grp.zoo.heisenberg-p-exponent
+annotations:
+  technique_note:
+  - None from the registry. The step is the product rule (H1) followed by Pascal's rule for binomial coefficients.
+  related_uses:
+  - This is a third route to [[grp.zoo.heisenberg-p-exponent]], beside its two proofs. The same induction
+    proves the power formula of [[grp.zoo.dic3-power-formula]].

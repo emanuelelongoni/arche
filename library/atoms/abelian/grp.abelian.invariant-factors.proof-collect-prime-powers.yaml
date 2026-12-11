@@ -1,0 +1,58 @@
+id: grp.abelian.invariant-factors.proof-collect-prime-powers
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the invariant factor theorem: collect one prime power for each prime.**
+
+  *Idea.* Start from a decomposition into cyclic factors of prime power order. Merge the largest factor for each prime into one cyclic factor, then the next largest, and so on; coprime orders make each merged factor cyclic, and the sorting makes each merged order divide the one before. For uniqueness, split any divisor chain back into prime powers and compare with the elementary divisors, which are unique.
+
+  *Existence.* By [[grp.abelian.finite-structure]], $G$ is the internal direct product of cyclic subgroups $Z_{p,j}$, one for each prime $p$ and each $j$ with $1 \le j \le m_p$, where $|Z_{p,j}| = p^{\lambda_{p,j}}$ and $\lambda_{p,1} \ge \cdots \ge \lambda_{p,m_p} \ge 1$; only finitely many primes have $m_p \ge 1$. If $G$ is trivial, take $r = 0$. Otherwise put $r = \max_p m_p \ge 1$, and for $1 \le j \le r$ let $W_j$ be the product of the subgroups $Z_{p,j}$ over the primes $p$ with $m_p \ge j$.
+
+  Each $W_j$ is cyclic of order $\prod_p p^{\lambda_{p,j}}$. Indeed, the factors $Z_{p,j}$ in $W_j$ are among the factors of an internal direct product, so $W_j$ is their internal direct product and is isomorphic to their external product ([[grp.products.internal-product-of-many]]). Their orders are powers of distinct primes, so pairwise coprime, and a product of cyclic groups of pairwise coprime orders is cyclic of the product order ([[grp.products.crt]], applied once for each factor after the first).
+
+  Grouping the factors $Z_{p,j}$ by $j$ shows that $G$ is the internal direct product of $W_1, \dots, W_r$: every element of $G$ is in exactly one way a product of one element from each $Z_{p,j}$, and collecting those with the same $j$ writes it in exactly one way as a product of one element from each $W_j$. Put $d_{r+1-j} = |W_j|$, so that $d_r = |W_1|$ is the largest. Then:
+
+  - $d_{r-j}$ divides $d_{r+1-j}$ for $1 \le j < r$. Every prime $p$ dividing $d_{r-j} = |W_{j+1}|$ has $m_p \ge j + 1$, so it also divides $d_{r+1-j} = |W_j|$, and the exponents compare as $\lambda_{p,j+1} \le \lambda_{p,j}$.
+  - $d_1 > 1$. Some prime $p$ has $m_p = r$, and then $Z_{p,r}$ is a non-trivial factor of $W_r$.
+
+  So $G$ is the internal direct product of the cyclic subgroups $W_r, W_{r-1}, \dots, W_1$, of orders $d_1 \mid d_2 \mid \cdots \mid d_r$, and $d_{r+1-j} = \prod_p p^{\lambda_{p,j}}$, as part 3 says.
+
+  *Uniqueness, and the converse half of part 3.* Let $G$ be the internal direct product of cyclic subgroups $Y_1, \dots, Y_s$ with $|Y_i| = d'_i$, where $1 < d'_1 \mid \cdots \mid d'_s$; if $G$ is merely isomorphic to $C_{d'_1} \times \cdots \times C_{d'_s}$, the images of the coordinate subgroups under an isomorphism are such subgroups. A cyclic group $Y_i$ of order $d'_i$ is the internal direct product of its subgroups of orders $p^{v_p(d'_i)}$, one for each prime $p$ dividing $d'_i$: these subgroups exist and are cyclic ([[grp.foundations.subgroups-of-cyclic]]), and the product statement is [[grp.products.crt]] read inside $Y_i$. Putting these pieces together gives a primary cyclic decomposition of $G$ whose $p$-power factors have the orders $p^{v_p(d'_i)}$, for the $i$ with $p \mid d'_i$. By the uniqueness in [[grp.abelian.finite-structure]], these orders are the $p$-power elementary divisors $p^{\lambda_{p,1}}, \dots, p^{\lambda_{p,m_p}}$, with multiplicity.
+
+  Since $d'_i \mid d'_{i+1}$, the exponents $v_p(d'_1) \le v_p(d'_2) \le \cdots \le v_p(d'_s)$ increase. So the non-zero ones, read from $i = s$ downwards, are the $\lambda_{p,j}$ in decreasing order:
+
+  $$v_p(d'_{s+1-j}) = \lambda_{p,j} \quad \text{for } 1 \le j \le s,$$
+
+  with both sides $0$ for $j > m_p$. In particular $m_p \le s$ for every $p$. Some prime $p$ divides $d'_1 > 1$, and then $p$ divides every $d'_i$, so $m_p = s$. Hence $s = \max_p m_p = r$, and $d'_{r+1-j} = \prod_p p^{\lambda_{p,j}} = d_{r+1-j}$ for every $j$. The same computation, read for the chain $d_1, \dots, d_r$ itself, shows that the elementary divisors are the numbers $p^{v_p(d_i)}$ with $p \mid d_i$.
+
+  *Part 4.* $|G| = d_1 \cdots d_r$ because $G$ is the internal direct product of subgroups of these orders. If $G$ is not trivial, let $G = \langle z_1 \rangle \times \cdots \times \langle z_r \rangle$ with $|z_i| = d_i$. For $g = z_1^{a_1} \cdots z_r^{a_r}$, commutativity gives $g^{d_r} = \prod_i (z_i^{d_i})^{a_i d_r / d_i} = e$, since $d_i \mid d_r$; and $z_r$ has order $d_r$. So $d_r$ is the least positive $m$ with $g^m = e$ for all $g$, that is, $d_r = \exp(G)$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 162
+  last: 190
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
+    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
+    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.crt
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
+    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
+    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.abelian.invariant-factors
+references:
+- grp.abelian.finite-structure
+- grp.foundations.subgroups-of-cyclic
+- grp.products.crt
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its
+    orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct. Existence by construction; uniqueness by reduction to the uniqueness of elementary divisors.

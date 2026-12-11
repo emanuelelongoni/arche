@@ -1,0 +1,31 @@
+id: x.grp.order.mixed-sheet.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) *Reflexive:* each $a \in A$ lies below $a \in A$. *Transitive:* let $A \sqsubseteq B$ and $B \sqsubseteq C$, and $a \in A$. There is $b \in B$ with $a \le b$, and then $c \in C$ with $b \le c$; so $a \le c$ by transitivity of $\le$. Hence $A \sqsubseteq C$.
+
+  (b) In $\mathbb{N}$ with its usual order, $\lbrace 1, 2 \rbrace \sqsubseteq \lbrace 2 \rbrace$, since $1 \le 2$ and $2 \le 2$, and $\lbrace 2 \rbrace \sqsubseteq \lbrace 1, 2 \rbrace$. The two sets are different, so $\sqsubseteq$ is not antisymmetric. In a group: in $\operatorname{Sub}(S_3)$, the set of all subgroups and the set $\lbrace S_3 \rbrace$ dominate each other.
+
+  (c) Let $m \in A \cap M$. As $A \sqsubseteq B$, there is $b \in B$ with $m \le b$. As $m$ is maximal in $P$, $m = b$, so $m \in B$, and $m \in B \cap M$. So $A \cap M \subseteq B \cap M$, and by the same argument with $A$ and $B$ exchanged, using $B \sqsubseteq A$, equality holds. Only the one inclusion $A \sqsubseteq B$ was used for $A \cap M \subseteq B \cap M$.
+
+  (d) Suppose $A \sqsubseteq B$, and let $x \in {\downarrow} A$: $x \le a$ for some $a \in A$, and $a \le b$ for some $b \in B$, so $x \le b$ and $x \in {\downarrow} B$. Conversely suppose ${\downarrow} A \subseteq {\downarrow} B$, and let $a \in A$. Then $a \in {\downarrow} A$, so $a \in {\downarrow} B$: $a \le b$ for some $b \in B$. The second claim follows by applying the first in both directions.
+
+  So by [[grp.order.preorder-quotient]] the classes of $\approx$ are partially ordered, and (d) identifies that poset with the down-sets of $P$ of the form ${\downarrow} A$ under inclusion. Every down-set $D$ is of this form, $D = {\downarrow} D$, so the classes correspond exactly to the down-sets of $P$ ([[grp.order.interval-and-down-set]]). The script checks (c) and (d) for all $64 \times 64$ pairs of subsets of $D(12)$, and that $\sqsubseteq$ is reflexive and not antisymmetric there.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 383
+  last: 409
+solves: x.grp.order.mixed-sheet.02
+techniques: []
+references:
+- grp.order.interval-and-down-set
+- grp.order.maximal-and-greatest
+- grp.order.preorder-quotient
+- x.grp.order.poset.17
+annotations:
+  technique_note:
+  - 'None from the registry. Part (c) uses maximality as a substitute for antisymmetry: an element that
+    is maximal is equal to anything above it.'
+  related_uses:
+  - '[[grp.order.preorder-quotient]]; [[x.grp.order.poset.17]], another preorder on subgroups; [[grp.order.maximal-and-greatest]].'

@@ -1,0 +1,30 @@
+id: grp.free.eg-even-length-subgroup
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the subgroup of words of even length, in full).** Let $E$ be the kernel of $F(a, b) \to C_2$, $a, b \mapsto 1$, as in the pair. Take $T = \lbrace \epsilon, a \rbrace$: the images are $0$ and $1$, and the only proper prefix of $a$ is $\epsilon$, so $T$ is a Schreier transversal. Then $\overline{g}$ is $\epsilon$ if $g$ has even length and $a$ if it has odd length.
+
+  | $t$ | $x$ | $tx$ | $\overline{tx}$ | $\gamma(t, x) = t\,x\,\overline{tx}^{\,-1}$ |
+  |---|---|---|---|---|
+  | $\epsilon$ | $a$ | $a$ | $a$ | $e$ |
+  | $\epsilon$ | $b$ | $b$ | $a$ | $b a^{-1}$ |
+  | $a$ | $a$ | $a^2$ | $\epsilon$ | $a^2$ |
+  | $a$ | $b$ | $ab$ | $\epsilon$ | $ab$ |
+
+  So $P_+$ has three pairs, and by [[grp.free.schreier-basis]] the elements $u = ba^{-1}$, $v = a^2$, $w = ab$ are a free basis of $E$: the group $E$ is free of rank $3$. Each is reduced as written, with the middle letter in the place after $t$: $\epsilon \cdot b \cdot a^{-1}$, $a \cdot a \cdot \epsilon$, $a \cdot b \cdot \epsilon$.
+
+  *The inverse pairs.* The letters $a^{-1}$ and $b^{-1}$ give the three inverses: $\gamma(\epsilon, a^{-1}) = a^{-1} a^{-1} = v^{-1}$, $\gamma(\epsilon, b^{-1}) = b^{-1}a^{-1} = w^{-1}$, $\gamma(a, b^{-1}) = ab^{-1} = u^{-1}$, and $\gamma(a, a^{-1}) = e$. So $P$ has six pairs. In the tree of reduced words, six edges leave the tile $T = \lbrace \epsilon, a \rbrace$ (three at each of its two vertices; the fourth edge at each vertex is the edge $\lbrace \epsilon, a \rbrace$ inside the tile), and they lead to the six neighbouring tiles $u^{\pm 1}T$, $v^{\pm 1}T$, $w^{\pm 1}T$. For instance the edge $\lbrace \epsilon, b \rbrace$ leads to $uT = \lbrace ba^{-1}, b \rbrace$.
+
+  *Rewriting a word.* To write an element of $E$ in the basis, read its letters one at a time; if the prefix read so far has representative $t$ and the next letter is $y$, write down $\gamma(t, y)$ ([[grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix]]). For $g = b\,a\,b^{-1}\,b^{-1}\,a\,b$ the representatives of the prefixes are $\epsilon, a, \epsilon, a, \epsilon, a, \epsilon$, and
+
+  $$g = \gamma(\epsilon, b)\,\gamma(a, a)\,\gamma(\epsilon, b^{-1})\,\gamma(a, b^{-1})\,\gamma(\epsilon, a)\,\gamma(a, b) = u\,v\,w^{-1}\,u^{-1}\,e\,w = u\,v\,w^{-1}\,u^{-1}\,w .$$
+
+  Check: $ba^{-1} \cdot aa \cdot b^{-1}a^{-1} \cdot ab^{-1} \cdot ab = b\,a\,b^{-1}\,b^{-1}\,a\,b$. Since $u, v, w$ are a free basis, this is the only reduced word in $u, v, w$ with value $g$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 523
+  last: 542
+references:
+- grp.free.schreier-basis
+- grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix

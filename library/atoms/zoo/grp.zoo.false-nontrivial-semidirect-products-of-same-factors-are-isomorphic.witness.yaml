@@ -1,0 +1,19 @@
+id: grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $N = C_5$ and $H = C_4$. The generator of $C_4$ may act by multiplication by $2$, giving $F_{20}$, or by multiplication by $4 = -1$, giving $\mathrm{Dic}_5$. Both actions are non-trivial, and the groups are not isomorphic: their centres have orders $1$ and $2$ ([[grp.zoo.f20-not-dicyclic]]).
+
+  *Where the argument fails.* Composing the action with an automorphism of $H$ (for cyclic $H$, relabelling a generator) and conjugating inside $\mathrm{Aut}(N)$ both keep the size of the image of $H$ in $\mathrm{Aut}(N)$; these are the two moves of [[grp.products.semidirect-isomorphism-criterion]]. Multiplication by $2$ has image of order $4$ and inversion has image of order $2$, so no such move carries one to the other. What is true: two actions of a finite cyclic group $H$ with the same image, or with conjugate images, give isomorphic products ([[grp.products.semidirect-cyclic-acting-group]]). The two faithful actions of $C_4$ on $C_5$, by multiplication by $2$ and by $3$, have the same image and both give $F_{20}$.
+
+  Images of the same size are not enough. The automorphisms of $\mathbb{Z}/8$ are the multiplications by $1, 3, 5, 7$, and each of $3$, $5$, $7$ has square $1$ modulo $8$, so $C_2$ can act on $C_8$ in three non-trivial ways, each with an image of order $2$. These images are three different subgroups of the abelian group $\mathrm{Aut}(C_8)$, so they are not conjugate, and the three products are not isomorphic: counting the elements of orders $1, 2, 4, 8$ gives $1, 5, 6, 4$ for the action by $3$, $1, 3, 4, 8$ for the action by $5$, and $1, 9, 2, 4$ for the action by $7$ (inversion, which gives $D_8$).
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 485
+  last: 495
+refutes: grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic
+references:
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-isomorphism-criterion
+- grp.zoo.f20-not-dicyclic

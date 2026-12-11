@@ -1,0 +1,203 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.abelian.converse-of-lagrange",
+    "title": "Cauchy's theorem for abelian groups, the converse of Lagrange, and CLT groups",
+    "cluster": "grp.abelian",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Both proofs of Cauchy's theorem and Proof A of the converse compute the order of a quotient or of a pulled-back subgroup as a product of an index and an order. The definition of a CLT group is phrased against it."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof A of Cauchy's theorem passes to G/<a>, and Proof A of the converse passes to G/N for N of prime order; in an abelian group every subgroup is normal, so these quotients exist."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Proof A of the converse and the proof of the theorem on subgroups between H and K pull a subgroup of a quotient back to a subgroup of the group containing the kernel, with the index preserved."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of Cauchy's theorem reads |G| as |P| / |ker f| for a surjection f from a product of cyclic groups; Proof B of the converse computes the order of the image of the p-th power map in the same way."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The solution of Exercise 10 uses [K:H] = [K:L][L:H] to show that the subgroup it finds is strictly smaller than K."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Both proofs of Cauchy's theorem finish by raising an element of order divisible by p to the power that leaves an element of order exactly p."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Cyclic groups are the first CLT groups (with exactly one subgroup of each order), and the false statement on uniqueness compares abelian groups with them."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The proof that A_4 has no subgroup of order 6, and the solution of Exercise 13, use that a subgroup of index 2 is normal and so contains every square."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The answer to the opening pair explains why HK is a subgroup in C_2 x C_6 and not in A_4."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The example on A_4 proves this again in the form used here; the false statement on non-abelian groups and Exercises 4, 6 and 10 rest on it."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "A_4 is the witness for the false statements and, in the remark on CLT groups, for the sharpness of the cited bound on the index of the centre."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "S_4 is the CLT group with a subgroup that is not CLT."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-every-order",
+        "reason": "Cited, not used in any default proof (grp.pgroups is not a dependency of this cluster). The solution of Exercise 6 uses it for the groups of prime power order, and the Connections section compares it with Proof A."
+      }
+    ],
+    "techniques": [
+      "tech.induct-on-the-order",
+      "tech.work-in-a-quotient",
+      "tech.lift-from-a-quotient",
+      "tech.argue-one-prime-at-a-time",
+      "tech.do-linear-algebra-over-fp",
+      "tech.cover-by-a-product-of-cyclics",
+      "tech.study-the-nth-power-map",
+      "tech.pair-off-with-an-involution",
+      "tech.fibres-are-cosets",
+      "tech.ask-for-the-converse",
+      "tech.search-the-small-groups-first",
+      "tech.choose-an-extremal-object",
+      "tech.count-elements-by-order",
+      "tech.compute-order-as-lcm",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.count-two-ways",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.abelian.converse-of-lagrange",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.lagrange",
+        "reason": "Lagrange's theorem says the order of a subgroup divides |G|; the converse says every divisor of |G| is the order of a subgroup. The converse holds for finite abelian groups and fails for A_4 at the divisor 6."
+      },
+      {
+        "from": "grp.abelian.cauchy-abelian",
+        "rel": "specialises",
+        "to": "grp.actions.cauchy",
+        "reason": "It is Cauchy's theorem for abelian groups. It is proved here without group actions, because grp.actions is not a dependency of this cluster."
+      },
+      {
+        "from": "grp.abelian.converse-of-lagrange",
+        "rel": "uses",
+        "to": "grp.abelian.cauchy-abelian",
+        "reason": "Proof A starts from a subgroup of prime order supplied by Cauchy's theorem; Proof B uses Cauchy's theorem to show that the p-primary part has order a power of p."
+      },
+      {
+        "from": "grp.abelian.converse-of-lagrange",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.subgroups-of-every-order",
+        "reason": "The usual proof for groups of order p^n is Proof A with a central subgroup of order p in place of an arbitrary subgroup of order p; centrality is what makes it normal, as commutativity does here."
+      },
+      {
+        "from": "grp.abelian.intermediate-subgroups",
+        "rel": "generalises",
+        "to": "grp.abelian.converse-of-lagrange",
+        "reason": "Taking H = {e} and K = G in the theorem on subgroups between H and K gives the converse of Lagrange's theorem; in the other direction its proof is the converse applied to K/H."
+      },
+      {
+        "from": "grp.abelian.converse-of-lagrange",
+        "rel": "contrasts-with",
+        "to": "grp.sylow.existence",
+        "reason": "Every finite group has a subgroup of every prime power order dividing its order (a Sylow subgroup, and then subgroups of a p-group). What fails without commuting is putting different primes together, as A_4 shows at the divisor 6 = 2 x 3."
+      },
+      {
+        "from": "grp.abelian.primary-decomposition",
+        "rel": "illuminates",
+        "to": "grp.abelian.converse-of-lagrange",
+        "reason": "Proof B reduces the converse to groups of prime power order through the primary decomposition, and Exercise 14 counts subgroups of a given order the same way."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/converse_of_lagrange.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (1 error, 1 gap, 4 unclear, 6 nits); round 2 the units changed in round 1 and those with an error or gap (1 error, 2 unclear, 6 nits)"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 67,
+      "last": 73,
+      "text": "# Cauchy's theorem for abelian groups, the converse of Lagrange, and CLT groups\n\nThroughout, groups are written multiplicatively with identity $e$. $C_n$ is the cyclic group of order $n$. Lagrange's theorem ([[grp.cosets.lagrange]]) says that the order of a subgroup of a finite group divides the order of the group. This lesson asks for the converse: given a divisor $d$ of $|G|$, is there a subgroup of order $d$? For finite abelian groups the answer is always yes; for finite groups in general it is sometimes no, and nobody knows a usable description of when.\n\n## Two cases first"
+    },
+    {
+      "first": 118,
+      "last": 119,
+      "text": "## Statements"
+    },
+    {
+      "first": 152,
+      "last": 153,
+      "text": "## Proofs"
+    },
+    {
+      "first": 254,
+      "last": 255,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 322,
+      "last": 323,
+      "text": "## Exercises"
+    },
+    {
+      "first": 687,
+      "last": 778,
+      "text": "## Techniques in this lesson\n\n**[[tech.induct-on-the-order]]: prove a statement about all finite groups by strong induction on the order, through a smaller subgroup or quotient.** Used in Proof A of Cauchy's theorem (through $G/\\langle a \\rangle$), Proof A of the converse (through $G/N$), Step 2 of Proof B of the converse (on the exponent $n$, through $P^p$), Exercise 8 (the lines of Proof A) and Exercise 12(c) (through a subgroup of prime index). Where else: [[grp.pgroups.subgroups-of-every-order]]; [[grp.sylow.existence]]; [[grp.abelian.finite-structure]].\n\n**[[tech.work-in-a-quotient]]: replace $G$ by $G/N$ so that $N$ becomes invisible and the group is smaller.** Used in Proof A of Cauchy's theorem and Proof A of the converse, and in Exercise 8. Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take the full preimage.** Used in Proof A of the converse, in the proof of [[grp.abelian.intermediate-subgroups]], in the example in $C_4 \\times C_6$, in Exercise 8 (lines A and D) and in the second argument of Exercise 10(a). Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]]; [[grp.sylow.existence]].\n\n**[[tech.argue-one-prime-at-a-time]]: split a finite abelian group into its $p$-primary parts, work in each, reassemble.** Used in Proof B of the converse and in Exercise 14(c). Where else: [[grp.abelian.finite-structure]]; [[grp.nilpotent.finite-characterisation]].\n\n**[[tech.do-linear-algebra-over-fp]]: see an elementary abelian $p$-group as a vector space over the field with $p$ elements.** Used in Step 2 of Proof B of the converse, for the subgroups of $P[p]$ of small order. (Exercise 2 mentions the same view but solves the count otherwise, and is not tagged.) Where else: [[grp.pgroups.elementary-abelian]]; [[grp.pgroups.burnside-basis]].\n\n**[[tech.ask-for-the-converse]]: state the converse of a theorem, test it, and find the smallest counterexample or the extra hypothesis.** It is the question of the whole lesson: the converse of [[grp.cosets.lagrange]] fails in general ([[grp.abelian.false-converse-of-lagrange-nonabelian]], smallest witness in Exercise 6) and holds under the extra hypothesis that the group is abelian. No exercise is tagged with it, because each exercise starts from a converse already stated. Where else: [[grp.sylow.existence]], a partial converse of Lagrange's theorem that holds for every finite group; [[grp.foundations.subgroups-of-cyclic]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on $C_n$, $V_4$, $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$ in turn.** Used for the witnesses to the false statements ($A_4$, $V_4$, $S_4$) and in Exercises 4(b), 5 and 6. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.choose-an-extremal-object]]: choose an object largest in some measure and show it has the property, since otherwise a larger one could be built.** Used in Exercise 12(b), a largest proper subgroup containing $G^p$. Where else: [[grp.abelian.exponent]]; [[grp.pgroups.maximal-subgroups]].\n\n**[[tech.count-elements-by-order]]: sort elements by order, using that a cyclic subgroup of order $d$ has $\\phi(d)$ generators.** Used in the opening pair and in Exercises 1, 5, 11 and 15. Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.abelian.finite-subgroup-of-field-cyclic]].\n\n**[[tech.compute-order-as-lcm]]: for commuting $x$, $y$ whose cyclic subgroups meet only in $e$, the order of $xy$ is the least common multiple of their orders.** Used in Exercise 3(b) and Exercise 13(a). Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.abelian.exponent]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: the product of a subgroup with a normal subgroup is a subgroup, of order $|H||N| / |H \\cap N|$, and supplies subgroups of new orders.** Used in the answer to the opening pair ($HK$ in $C_2 \\times C_6$ against $A_4$) and in Step 3 of Proof B of the converse. Where else: [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].\n\n**[[tech.count-two-ways]]: count one finite set in two ways.** Used in Exercise 2 (ordered pairs of elements, counted directly and by the subgroup they generate). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]].\n\n**[[tech.tabulate-and-guess]]: compute a run of small cases, tabulate, and conjecture.** Used in Exercise 14(a) and (b). Where else: [[grp.abelian.invariant-factors]], where the number of abelian groups of a given order is tabulated before it is explained.\n\n**[[tech.cover-by-a-product-of-cyclics]] (proposed by this cluster): map a product of cyclic groups onto an abelian group, so that its order divides the product of their orders.** Used in Proof B of Cauchy's theorem, with one cyclic factor for each element of $G$. Where else: [[grp.abelian.torsion-generators-finite.proof-normal-forms]]; [[grp.abelian.order-divides-power-of-exponent.proof-orders-divide-m]].\n\n**[[tech.study-the-nth-power-map]] (proposed by this cluster): in an abelian group $x \\mapsto x^n$ is a homomorphism; study its kernel and its image, whose orders multiply to the order of the group.** Used in Step 2 of Proof B of the converse (the kernel $P[p]$ and image $P^p$), in Exercise 12(a) and in Step 2 of Exercise 14(c). Where else: [[grp.abelian.power-and-torsion-subgroups.proof-power-map]]; [[grp.abelian.coprime-splitting.proof-count-kernel-and-image]].\n\n**[[tech.pair-off-with-an-involution]]: pair each element with its image under a map that is its own inverse; the fixed elements have the parity of the whole set.** Used in Exercise 4(c), pairing $x$ with $x^{-1}$ to find an element of order $2$ in a group of even order. Where else: [[grp.actions.cauchy]]; [[grp.foundations.order-of-element]].\n\n**[[tech.fibres-are-cosets]]: each fibre of a homomorphism is a coset of its kernel, so all fibres have the same size.** Used in the remark closing Exercise 12, to count $|P| = |G| \\cdot |\\ker f|$ without the first isomorphism theorem. Where else: [[grp.homs.first-isomorphism]]; [[grp.actions.orbit-stabiliser]].\n\nExercises 7 and 9 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** Cauchy's theorem for abelian groups uses only Lagrange's theorem, quotient groups (Proof A) or the first isomorphism theorem (Proof B), and the order of a power. The converse uses Cauchy's theorem and the correspondence theorem ([[grp.homs.correspondence]]) in Proof A, and the primary decomposition ([[grp.abelian.primary-decomposition]]) in Proof B. The theorem on subgroups between two subgroups is the converse applied to $K/H$.\n- **What they specialise and generalise.** [[grp.abelian.cauchy-abelian]] is the abelian case of [[grp.actions.cauchy]]. [[grp.abelian.intermediate-subgroups]] contains the converse as the case $H = \\lbrace e \\rbrace$, $K = G$. The converse for groups of prime power order, [[grp.pgroups.subgroups-of-every-order]], has the same proof as Proof A, with a central subgroup of order $p$ in place of an arbitrary one.\n- **What they contrast with.** The converse is the converse of [[grp.cosets.lagrange]], and it fails for finite groups in general, first at $A_4$. What survives in every finite group is the prime power part: Sylow subgroups exist ([[grp.sylow.existence]]), and a group of prime power order has subgroups of every possible order. The failure in $A_4$ is in combining the primes $2$ and $3$.\n- **What uses them.** Cauchy's theorem gives the order of each primary component in the primary decomposition ([[grp.abelian.primary-decomposition]]; the lesson on primary decomposition also proves this without it). The criterion for maximal subgroups (Exercise 10) shows that a composition series of a finite abelian group ([[grp.series.composition-series]]) has all its factors of prime order, and Exercise 14 counts subgroups of a given order through the primary decomposition.\n- **What they are easily confused with.** \"A subgroup of every order\" is not \"exactly one subgroup of every order\" (that characterises cyclic groups, Exercise 11) and not \"an element of every order\" (also only cyclic groups). Abelian CLT groups need not be cyclic, and CLT is not inherited by subgroups or quotients. Each is a false statement above with a witness.\n- **Beyond abelian groups.** The CLT groups lie between the supersolvable groups and the solvable groups, and no usable characterisation is known. The condition $[G : Z(G)] < 12$ is sufficient (cited in the remark in [[grp.abelian.clt-groups]], not proved here, and reduced there to the cited theorem that supersolvable groups are CLT), and $A_4$ and $\\mathrm{SL}_2(\\mathbb{F}_3)$ show that it cannot be weakened to $\\le 12$.\n\nNo connection outside group theory was looked for.\n\n## Check record\n\n**Attack, round 1 (4 December 2026).** A second agent, given only the text, re-derived the proofs and solutions and recomputed every enumerable claim by brute force (the subgroup counts by order of $C_2 \\times C_6$, $C_2 \\times C_4$, $C_2^3$, $C_2 \\times C_4 \\times C_3$, $C_3 \\times C_9$, $C_4 \\times C_6$, $A_4$, $S_4$, $A_4 \\times C_2$, and the element and subgroup orders of $\\mathrm{SL}_2(\\mathbb{F}_3)$); all agreed with the text. The attacker ran on the same model as the writer, because a stronger model was unavailable, so its independence is limited. It examined every unit, and every unit is now marked `attacked`. It raised twelve objections (1 error, 1 gap, 4 unclear, 6 nit). All twelve were re-derived by the writer and fixed; none is open and no unit is disputed.\n\n1. `grp.abelian.eg-chain-in-c4xc6`, error. \"Other choices at each stage give other subgroups of order 8\" is false: $C_4 \\times C_6$ has exactly one subgroup of order $8$. Answer: fixed: the sentence now says other choices give other chains (with $N_1 = \\langle b^3 \\rangle$ or $\\langle a^2 b^3 \\rangle$), all ending at the only subgroup of order $8$, with the reason; the script asserts the uniqueness and the two other chains.\n2. `grp.abelian.cauchy-abelian.proof-product-of-orders` (the comparison after it), unclear. Proof A uses commutativity twice, not once: also to keep $G/\\langle a \\rangle$ abelian for the induction. Answer: fixed: the comparison now names both uses, and says that the repair with a central $a$ must run the induction over all finite groups.\n3. `grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time` (\"What each uses\"), unclear. Proof A of the converse also needs $G/N$ abelian. Answer: fixed there, and in the remark under [[grp.abelian.converse-of-lagrange]] on where the hypotheses are used.\n4. `grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time` (\"Which generalises\"), nit. Step 2 of Proof B does not carry over to non-abelian Sylow subgroups. Answer: fixed: only Steps 1 and 3 carry over to nilpotent groups, and Step 2 is replaced by [[grp.pgroups.subgroups-of-every-order]].\n5. `grp.abelian.false-cyclic-subgroup-of-every-order`, unclear. The letter $m$ stood both for $|a|$ and for the target order. Answer: fixed: the target order is now $q$.\n6. `grp.abelian.false-converse-infinite`, unclear. The statement is a disjunction, and $\\mathbb{Z}$ fails only its first part. Answer: fixed: $\\mathbb{Q}$ is now the witness, shown to fail both parts ($\\mathbb{Q}$ is torsion-free); $\\mathbb{Z}$ is kept as a witness to the first part alone.\n7. `x.grp.abelian.converse-of-lagrange.04` (c), and through it the $2p$ case of Exercise 6, gap. The solution used Cauchy's theorem for all finite groups, which this cluster does not assume. Answer: fixed: (c) now finds an element of order $2$ by pairing $x$ with $x^{-1}$, and one of order $p$ by showing that otherwise $G$ would be abelian of exponent $2$, against [[grp.abelian.cauchy-abelian]]; Exercise 6 now cites Exercise 4(c).\n8. `x.grp.abelian.converse-of-lagrange.12`, nit. \"Without forming any quotient group\" ignores Cauchy's theorem, used in (a), whose proofs form quotients. Answer: fixed: the claim is dropped from the statement; the solution and the comparison of proofs now say \"once Cauchy's theorem is known\", and the solution notes that Proof B of Cauchy's theorem avoids quotients if the first isomorphism theorem is replaced by counting fibres.\n9. `x.grp.abelian.converse-of-lagrange.12` (b), nit. The statement prescribed choosing a subgroup of largest order, which is the technique the part needs. Answer: fixed: (b) now asks only for a subgroup of index $p$ containing $G^p$; the choice is in the solution.\n10. `x.grp.abelian.converse-of-lagrange.14`, nit. Introducing the $p$-primary parts in the statement handed over the method of (c). Answer: fixed: the statement no longer mentions them, and (b) asks for a conjecture in terms of the structure of $G$; the solution introduces $G_p$.\n11. `x.grp.abelian.converse-of-lagrange.14` (solution of (b)), nit. \"Divides $d$ to a power that is neither $1$ nor ...\" could be read as the exponent $1$. Answer: fixed: both places now say \"the power of $p$ in $d$ is neither $p^0 = 1$ nor the full power\".\n12. `grp.abelian.clt-small-central-index`, nit. The cited statement follows in a few lines from the cited theorem that supersolvable groups are CLT. Answer: fixed: the reduction is given, and it is marked as resting on that cited theorem, which is not proved here. At the orchestrating session's request the unit itself was removed, because a theorem unit with no proof drew a warning from the gate: its content is now a remark inside [[grp.abelian.clt-groups]], labelled as cited and not proved, and every reference to the old id in the lesson and its script was replaced (the cluster's `plan.yaml` still lists the old id among the units the lesson owns; it was not edited here).\n\n**Attack, round 2 (5 December 2026).** A second attacker, given only the text, examined every unit changed in round 1 and every unit that had an error or a gap in round 1: it re-derived their proofs and solutions and recomputed their concrete claims by script, and all the computations agreed with the text. The other units were spot-checked. It raised nine objections (1 error, 2 unclear, 6 nit). Each was re-derived by the writer, the mathematical claims of each fix were checked by a throwaway script, and all nine were fixed; none is open and no unit is disputed.\n\n13. `grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time` (\"Which generalises\"), error. It said Step 2 fails for nilpotent groups \"because $x \\mapsto x^p$ is not a homomorphism on a non-abelian group of prime power order\", which is false as a general claim: in the non-abelian group of upper unitriangular $3 \\times 3$ matrices over the field with three elements, of order $27$, every element satisfies $x^3 = e$, so $x \\mapsto x^3$ is the trivial homomorphism. Answer: fixed: the paragraph now says that Step 2 uses commutativity to make the $p$-th power map a homomorphism (and so to get the subgroups $P[p]$, $P^p$ and $L_j$) and again to close each $S_i$ under multiplication; that the map *need not* be a homomorphism, with $Q_8$ as witness ($(ij)^2 = -1$, $i^2 j^2 = 1$); and that it can be one by accident, with the group of order $27$ as example. It also now says that the characterisation of nilpotent groups takes the place of Step 1, rather than that Step 1 carries over. The script asserts both examples under the unit's id; the unit, a proof, stays marked `attacked` only.\n14. `grp.abelian.false-cyclic-subgroup-of-every-order`, unclear. Round 1's objection 5 was only partly resolved: the statement and the witness still used $m$ for the target order, while \"Where the argument fails\" uses $m = |a|$. Answer: fixed: the target order is $q$ throughout the unit, and $m$ is only $|a|$.\n15. `grp.abelian.converse-of-lagrange` (the remark on where the hypotheses are used), unclear. It said Proof B needs commutativity only for the elements of $p$-power order to form a subgroup, but Proof B also uses it in Step 2 and in Step 3. Answer: fixed: the remark now lists the uses in all three steps: Step 1 through the primary decomposition, Step 2 for $(xy)^p = x^p y^p$ and the closure of the $S_i$, Step 3 for the set of products to be a subgroup.\n16. `grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time` (\"What each shows\"), nit. \"Proof B shows that every subgroup of order $d$ can be built from subgroups of the prime parts\" overclaimed: Proof B constructs one. Answer: fixed: it now says that subgroups of order $d$ can be built so, and that every one arises so is Step 1 of the solution of Exercise 14(c).\n17. `grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time` (Step 2), nit. \"Write $|P[p]| = p^s$\" gave no reason why the order is a power of $p$. Answer: fixed: $P[p]$ is a subgroup of $P$, so its order divides $p^n$ by Lagrange's theorem.\n18. `x.grp.abelian.converse-of-lagrange.12` (c), nit. \"Deduce, by induction on $|G|$\" named the technique the solution tags; round 1's objection 9 had removed the prescribed method from (b) only. Answer: fixed: (c) now reads \"Deduce that $G$ has a subgroup of every order dividing $|G|$.\"\n19. `x.grp.abelian.converse-of-lagrange.06` (\"Where else\"), nit. \"The smallest group of order $24$ that is not CLT\" makes no sense, since all groups of order $24$ have the same order. Answer: fixed: it now reads \"a group of order $24$ that is not CLT is the subject of Exercise 13\", with the exercise's id.\n20. `grp.abelian.clt-groups` (the remark, reduction of (iii)), nit. The chain from $\\lbrace e \\rbrace$ up to $Z$ with steps of prime index was attributed to [[grp.abelian.converse-of-lagrange]], which gives a subgroup of each order, not a nested chain. Answer: fixed: the remark now builds the chain downwards by applying the theorem repeatedly (a subgroup of prime index in $Z$, then one of prime index in that, which is again finite abelian, and so on), and names [[grp.abelian.intermediate-subgroups]] as a way to build it upwards.\n21. `grp.abelian.cauchy-abelian.proof-product-of-orders` (the comparison after it), nit. \"Proof B cannot be repaired, since ... $f$ is not a homomorphism\" gave no reason. Answer: fixed: $f$ maps $P$ onto $G$, and a homomorphic image of the abelian group $P$ is abelian, so when $G$ is non-abelian $f$ is never a homomorphism.\n\n**Script.** `checks/converse_of_lagrange.py` builds every group it uses from scratch (products of cyclic groups as tuples, permutation groups as tuples composed right to left, semidirect products, dicyclic groups, $\\mathrm{SL}_2(\\mathbb{F}_3)$ as matrices modulo $3$, $Q_8$ as the quaternion units, the unitriangular group of order $27$ by its three entries above the diagonal), checks the group axioms for the non-abelian ones, and finds subgroups by brute force. It asserts:\n\n- the pair: the element orders and the full lists of subgroups of $C_2 \\times C_6$ and of $A_4$ (ten subgroups each), the sets $HK$ in both groups, and the product $(1\\,2\\,3)(1\\,2)(3\\,4) = (1\\,3\\,4)$;\n- the definition: $C_n$ is CLT for $n \\le 30$ and $A_4$ is not; the instances for its remark are listed below;\n- the converse of Lagrange's theorem and Cauchy's theorem for every abelian group of order at most $32$ (one for each list of cyclic factors of prime power order), the theorem on subgroups between two subgroups for every abelian group of order at most $16$ and every pair $H \\le K$, and that $|G|$ divides the product of its element orders in the same groups. These are instances, which do not earn the mark `script`: the three theorems are proved in the text, not by the script, and their units are marked `attacked` only;\n- the two examples in the comparison after Proof B of the converse: in $Q_8$, built as the quaternion units, $(ij)^2 = k^2 = -1$ and $i^2 j^2 = 1$; and the upper unitriangular $3 \\times 3$ matrices over the field with three elements form a non-abelian group of order $27$ in which $x^3 = e$ for every $x$. The unit is a proof and stays marked `attacked` only;\n- the examples: the chain, the two other chains named, the uniqueness of the subgroup of order $8$, and the subgroups of Proof B in $C_4 \\times C_6$; the facts about $A_4$ (no subgroup of order $6$, every $3$-cycle a square, trivial centre, the two centralisers); the subgroups of $S_4$ named in the text and its trivial centre;\n- the witnesses of the false statements about $A_4$, $V_4$, $S_4$ and $A_4 \\times C_2$, including the two conjugations, the nine elements of $3$-power order in $A_4$, and the image of the subgroup of order $6$ of $A_4 \\times C_2$;\n- the answers to Exercises 1, 2, 3, 4, 5, 6, 7, 10, 13, 14 and 15. For Exercise 4(a) it checks the splitting $d = d_1 d_2$ for all $|A|, |B| \\le 60$; for Exercise 6 it checks every group in the standard list of groups of order below $12$, and that the only non-CLT group among the five of order $12$ is $A_4$; for Exercise 14 it checks the criterion against a brute-force count for every abelian group of order at most $32$ and every divisor; for Exercise 13 it checks the facts the statement takes as known and the absence of a subgroup of order $12$.\n\nThe remark in [[grp.abelian.clt-groups]] quotes three facts (supersolvable groups are CLT, CLT groups are solvable, a central index below $12$ makes a group CLT), none of them proved here; the unit's mark `script` covers its concrete claims only, and of the three facts the script checks instances only. These are the $28$ groups of the standard list of groups of order at most $15$ (the list is taken from the classification and is not itself checked), and $16$ more: $D_n$ for $8 \\le n \\le 12$, the dicyclic groups of orders $16$, $20$ and $24$, $S_4$, $A_4 \\times C_2$, $\\mathrm{SL}_2(\\mathbb{F}_3)$, the non-abelian groups of orders $21$ and $20$ built as $C_7 \\rtimes C_3$ and $C_5 \\rtimes C_4$, $D_4 \\times C_2$, $Q_8 \\times C_3$ and $S_3 \\times C_4$. For each of them the script decides by brute force whether it is CLT, supersolvable (a chain of normal subgroups from $\\lbrace e \\rbrace$ to $G$ with steps of prime index) and solvable (the derived series reaches $\\lbrace e \\rbrace$), and asserts: each supersolvable one is CLT; each CLT one is solvable; each whose centre has index below $12$ is supersolvable and CLT; each of order below $12$ is supersolvable; $S_4$ is CLT and not supersolvable; $A_4$ is solvable and neither supersolvable nor CLT; and the only two that are not CLT are $A_4$ and $\\mathrm{SL}_2(\\mathbb{F}_3)$, both with central index $12$.\n\nThe theorems, the proofs (apart from the two examples in the comparison after Proof B of the converse), the solutions of Exercises 8, 9, 11 and 12, and the false statement about infinite groups have no script check and are marked `attacked` only. A script cannot check a proof."
+    }
+  ],
+  "units": [
+    "grp.abelian.pair-c2xc6-and-a4",
+    "grp.abelian.clt-groups",
+    "grp.abelian.cauchy-abelian",
+    "grp.abelian.converse-of-lagrange",
+    "grp.abelian.intermediate-subgroups",
+    "grp.abelian.cauchy-abelian.proof-induct-through-a-quotient",
+    "grp.abelian.cauchy-abelian.proof-product-of-orders",
+    "grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back",
+    "grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time",
+    "grp.abelian.intermediate-subgroups.proof-converse-in-the-quotient",
+    "grp.abelian.eg-chain-in-c4xc6",
+    "grp.abelian.eg-a4-not-clt",
+    "grp.abelian.eg-s4-is-clt",
+    "grp.abelian.false-converse-of-lagrange-nonabelian",
+    "grp.abelian.false-subgroup-of-given-order-unique",
+    "grp.abelian.false-cyclic-subgroup-of-every-order",
+    "grp.abelian.false-clt-passes-to-subgroups-and-quotients",
+    "grp.abelian.false-converse-infinite",
+    "x.grp.abelian.converse-of-lagrange.01",
+    "x.grp.abelian.converse-of-lagrange.02",
+    "x.grp.abelian.converse-of-lagrange.03",
+    "x.grp.abelian.converse-of-lagrange.04",
+    "x.grp.abelian.converse-of-lagrange.05",
+    "x.grp.abelian.converse-of-lagrange.06",
+    "x.grp.abelian.converse-of-lagrange.07",
+    "x.grp.abelian.converse-of-lagrange.08",
+    "x.grp.abelian.converse-of-lagrange.09",
+    "x.grp.abelian.converse-of-lagrange.10",
+    "x.grp.abelian.converse-of-lagrange.11",
+    "x.grp.abelian.converse-of-lagrange.12",
+    "x.grp.abelian.converse-of-lagrange.13",
+    "x.grp.abelian.converse-of-lagrange.14",
+    "x.grp.abelian.converse-of-lagrange.15"
+  ]
+}

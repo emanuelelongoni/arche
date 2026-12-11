@@ -1,0 +1,26 @@
+id: x.grp.cosets.lagrange.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** The missing step is: $g^p$ has order $p$.
+
+  Reason: by [[grp.foundations.order-of-power]], $|g^p| = p^2 / \gcd(p^2, p) = p^2 / p = p$. Directly: $(g^p)^p = g^{p^2} = e$, so $|g^p|$ divides $p$; and $g^p \ne e$ because $0 < p < p^2 = |g|$; so $|g^p| = p$. Then $\langle g^p \rangle$ has $p$ elements by [[grp.foundations.order-of-cyclic-group]].
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 379
+  last: 396
+solves: x.grp.cosets.lagrange.03
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- x.grp.cosets.lagrange.18
+annotations:
+  technique_note:
+  - None from the registry. The step is the formula for the order of a power.
+  related_uses:
+  - 'The same step shows that a group of order $p^k$ with $k \ge 1$ has an element of order $p$: take
+    $g \ne e$, of order $p^j$ with $j \ge 1$, and then $g^{p^{j-1}}$ has order $p$. It is used in [[x.grp.cosets.lagrange.18]],
+    and its general form, for any group whose order $p$ divides, is [[grp.actions.cauchy]].'

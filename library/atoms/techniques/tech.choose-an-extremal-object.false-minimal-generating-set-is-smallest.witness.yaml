@@ -1,0 +1,16 @@
+id: tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $C_6 = \langle g \rangle$ and $S = \lbrace g^2, g^3 \rbrace$. The subgroups $\langle g^2 \rangle = \lbrace e, g^2, g^4 \rbrace$ and $\langle g^3 \rangle = \lbrace e, g^3 \rbrace$ are proper, so no proper subset of $S$ generates; and $\langle S \rangle$ contains $g^3 (g^2)^{-1} = g$, so $S$ generates. But $\lbrace g \rbrace$ has one element. This is the smallest witness. The groups of order at most $5$ are $C_1, \dots, C_5$ and $V_4$ ([[grp.classification.order-up-to-7]]). In $C_n$ with $2 \le n \le 5$ every generating set contains a single element that generates the whole group: for $n$ prime every non-identity element does, and in $C_4$ a set that avoids $g$ and $g^3$ lies in $\langle g^2 \rangle$. So the minimal generating sets of these groups are single generators; that of $C_1$ is the empty set. In $V_4$ no element generates and any two different non-identity elements do, so every minimal generating set has two elements.
+
+  *The step that breaks.* The improvement step of the fourth worked instance drops a redundant element, so it only shows that the chosen set is *minimal under inclusion*. Turning that into a count needed the linear algebra of $G / \Phi(G)$, which is special to $p$-groups. In $C_6$ the two maximal subgroups $\langle g^2 \rangle$ and $\langle g^3 \rangle$ meet in $\lbrace e \rbrace$, so $\Phi(C_6) = \lbrace e \rbrace$, and $C_6$ is not a vector space over one field. The measure that was minimised (inclusion) is not the measure asked about (the number of elements). One can always choose a generating set of fewest elements directly, but then nothing more is known about it. The plan of the $p$-groups cluster records the same witness as [[grp.pgroups.false-minimal-generating-sets-same-size]].
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 190
+  last: 198
+refutes: tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest
+references:
+- grp.classification.order-up-to-7
+- grp.pgroups.false-minimal-generating-sets-same-size

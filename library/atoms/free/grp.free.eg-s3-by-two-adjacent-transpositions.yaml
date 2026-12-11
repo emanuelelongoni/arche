@@ -1,0 +1,18 @@
+id: grp.free.eg-s3-by-two-adjacent-transpositions
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example ($S_3$ by two adjacent transpositions).** For $n = 3$ the theorem gives $S_3 \cong \langle s, t \mid s^2,\ t^2,\ (st)^3 \rangle$ with $s \mapsto (1\,2)$, $t \mapsto (2\,3)$; there is no pair of generators far enough apart to commute. By statement 3 of [[grp.free.symmetric-group-presentation]] the last relator may be written as the braid relation, so also
+
+  $$S_3 \cong \langle s, t \mid s^2,\ t^2,\ sts = tst \rangle .$$
+
+  The six normal forms of statement 2 are $\rho_{2,k_2}\rho_{3,k_3}$ with $\rho_{2,k_2} \in \lbrace \epsilon, s \rbrace$ and $\rho_{3,k_3} \in \lbrace \epsilon, t, ts \rbrace$: the words $\epsilon$, $t$, $ts$, $s$, $st$, $sts$. The word $tst$ is not among them; the braid relation turns it into $sts$. In $S_3$, $st = (1\,2)(2\,3) = (1\,2\,3)$ and $sts = (1\,2\,3)(1\,2) = (1\,3) = tst$: both sides of the braid relation are the transposition that exchanges the outer two points. This is the second presentation of $D_3$ in [[grp.free.dihedral-presentation]], and it agrees with [[grp.zoo.s3]].
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 653
+  last: 659
+references:
+- grp.free.dihedral-presentation
+- grp.free.symmetric-group-presentation
+- grp.zoo.s3

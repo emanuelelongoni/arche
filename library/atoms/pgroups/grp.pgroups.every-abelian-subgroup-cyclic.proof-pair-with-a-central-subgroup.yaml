@@ -1,0 +1,55 @@
+id: grp.pgroups.every-abelian-subgroup-cyclic.proof-pair-with-a-central-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the four equivalences: pair a second subgroup with a central one.**
+
+  *Idea.* Three of the implications are immediate from the abelian case and the list of groups of order $p^2$. For the fourth, a subgroup of order $p$ in the centre and any other subgroup of order $p$ multiply to a copy of $C_p \times C_p$.
+
+  *(a) implies (b).* Let $H$ be an abelian subgroup of $G$. If $H = \lbrace e \rbrace$ it is cyclic. Otherwise $H$ contains a subgroup of order $p$ ([[grp.actions.cauchy]]), and only one, because a subgroup of $H$ is a subgroup of $G$. So $H$ is cyclic by [[grp.pgroups.abelian-unique-subgroup-of-order-p]].
+
+  *(b) implies (c).* $C_p \times C_p$ is abelian and not cyclic: each of its elements has order $1$ or $p$.
+
+  *(c) and (d) are equivalent.* A group of order $p^2$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$, and not to both ([[grp.pgroups.order-p-squared-classification]]). So "no subgroup is $C_p \times C_p$" and "every subgroup of order $p^2$ is cyclic" say the same.
+
+  *(c) implies (a).* Since $G \ne \lbrace e \rbrace$, the centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]), and it contains a subgroup $P_0$ of order $p$ ([[grp.actions.cauchy]]). So $G$ has at least one subgroup of order $p$. Suppose $P$ is a subgroup of order $p$ with $P \ne P_0$. Then $P \cap P_0 = \lbrace e \rbrace$, as two different subgroups of order $p$ meet only in $e$. Since the elements of $P_0$ commute with everything, $P_0 P = P P_0$, so $P_0 P$ is a subgroup ([[grp.cosets.product-is-subgroup]]), of order $p \cdot p / 1 = p^2$ ([[grp.cosets.product-formula]]). Take two of its elements $ab$ and $a'b'$ with $a, a' \in P_0$ and $b, b' \in P$. As $a, a'$ are central and $b, b'$ lie in the cyclic group $P$, $(ab)(a'b') = a a' b b' = (a'b')(ab)$, and $(ab)^p = a^p b^p = e$. So $P_0 P$ is abelian of order $p^2$ with no element of order $p^2$: it is not cyclic, hence isomorphic to $C_p \times C_p$. This contradicts (c). So $P_0$ is the only subgroup of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 307
+  last: 322
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+legacy_target: grp.pgroups.every-abelian-subgroup-cyclic
+references:
+- grp.actions.cauchy
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared-classification
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
+  packaging:
+  - 'Direct for three implications; contradiction for (c) implies (a). The move in the last step is [[tech.multiply-by-a-normal-subgroup]].
+    No second proof is offered: each implication is a few lines from the definitions.'

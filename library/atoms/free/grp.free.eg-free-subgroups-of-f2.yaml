@@ -1,0 +1,18 @@
+id: grp.free.eg-free-subgroups-of-f2
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (two free subgroups of $F(a, b)$).** By the basis criterion [[grp.free.basis-criterion]], to show that two elements $p, q$ of $F(a, b)$ are a free basis of $\langle p, q \rangle$ it is enough to show that substituting $p$ and $q$ into a non-empty reduced word in two new symbols never gives $e$.
+
+  *$a^2$ and $b^2$.* Let $s, t$ be symbols standing for $a^2$, $b^2$. A non-empty reduced word in $s, t$ can be grouped into maximal blocks of one symbol, $s^{m_1} t^{n_1} s^{m_2} \cdots$ (starting with either symbol), with every exponent non-zero. Substituting gives the concatenation $a^{2m_1} b^{2n_1} a^{2m_2} \cdots$. Each block is a reduced word, and adjacent blocks use different symbols, so no inverse pair appears: the result is a non-empty reduced word, not $e$. So $a^2$ and $b^2$ are a free basis of $\langle a^2, b^2 \rangle$.
+
+  *$ab$ and $ba$.* Let $p = ab$ and $q = ba$, with inverses $p^{-1} = b^{-1} a^{-1}$ and $q^{-1} = a^{-1} b^{-1}$. List the last letter of each of $p, q, p^{-1}, q^{-1}$: $b$, $a$, $a^{-1}$, $b^{-1}$; and the first letter: $a$, $b$, $b^{-1}$, $a^{-1}$. A junction between two of these four words produces an inverse pair only when the last letter of the left one is the inverse of the first letter of the right one, and from the lists this happens only for $p\, p^{-1}$, $p^{-1} p$, $q\, q^{-1}$ and $q^{-1} q$. A reduced word in $p, q$ contains none of these, so substituting gives a reduced word of length twice the number of symbols, never $e$ unless the symbol word is empty. So $ab$ and $ba$ are a free basis of $\langle ab, ba \rangle$.
+
+  Not every pair works, even pairs that do not commute; Exercises 12 and 15 give pairs that are not free bases.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 400
+  last: 408
+references:
+- grp.free.basis-criterion

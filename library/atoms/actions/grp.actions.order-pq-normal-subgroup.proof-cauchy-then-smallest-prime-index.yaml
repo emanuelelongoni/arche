@@ -1,0 +1,36 @@
+id: grp.actions.order-pq-normal-subgroup.proof-cauchy-then-smallest-prime-index
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on groups of order $pq$: Cauchy, then the smallest prime index.**
+
+  *Idea.* Cauchy's theorem gives a subgroup of order $q$. Its index is $p$, the smallest prime dividing $pq$, so it is normal. A second subgroup of order $q$ would make a product set of $q^2 > pq$ elements.
+
+  *Existence and normality.* The prime $q$ divides $|G| = pq$, so by [[grp.actions.cauchy]] there is an element $y$ of order $q$; let $Q = \langle y \rangle$, of order $q$. Its index is $pq / q = p$ by Lagrange's theorem. The primes dividing $pq$ are $p$ and $q$, and $p < q$, so $p$ is the smallest prime dividing $|G|$. By [[grp.actions.smallest-prime-index]], $Q$ is normal in $G$.
+
+  *Uniqueness.* Let $Q'$ be a subgroup of order $q$ with $Q' \ne Q$. The intersection $Q \cap Q'$ is a subgroup of $Q$, so its order divides $q$ (Lagrange's theorem). It is not $q$: otherwise $Q \cap Q' = Q$, so $Q \subseteq Q'$, and two sets of the same finite size with one inside the other are equal, which gives $Q = Q'$. So $Q \cap Q' = \lbrace e \rbrace$. By [[grp.cosets.product-formula]] the set $QQ'$ has $|Q| \cdot |Q'| / |Q \cap Q'| = q^2$ elements. But $QQ' \subseteq G$ and $q^2 > pq = |G|$ because $q > p$. This is impossible, so $Q$ is the only subgroup of order $q$. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 342
+  last: 353
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
+- atom: grp.actions.smallest-prime-index
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
+legacy_target: grp.actions.order-pq-normal-subgroup
+references:
+- grp.actions.cauchy
+- grp.actions.smallest-prime-index
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
+  packaging:
+  - Direct for existence and normality; contradiction for uniqueness.

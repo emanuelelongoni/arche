@@ -1,0 +1,25 @@
+id: grp.homs.characteristic-transitive.proof-restrict-to-the-middle
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that characteristic is transitive.**
+
+  *Idea.* An automorphism of $G$ carries $K$ onto itself, so it restricts to an automorphism of $K$, and automorphisms of $K$ carry $H$ onto itself.
+
+  Let $f \in \operatorname{Aut}(G)$. Since $K$ is characteristic in $G$, form (c) of [[grp.homs.characteristic-equivalent-forms]] says that the restriction $f_K \colon K \to K$, $k \mapsto f(k)$, is an automorphism of $K$. Since $H$ is characteristic in $K$, form (b) of the same proposition, applied in the group $K$ to the automorphism $f_K$, gives $f_K(H) = H$. As $H \subseteq K$, $f(H) = f_K(H) = H$. This holds for every automorphism $f$ of $G$, so $H$ is characteristic in $G$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 277
+  last: 286
+cited_uses:
+- atom: grp.homs.characteristic-equivalent-forms
+  citation: '[[grp.homs.characteristic-equivalent-forms]].'
+legacy_target: grp.homs.characteristic-transitive
+references:
+- grp.homs.characteristic-equivalent-forms
+annotations:
+  uses_note:
+  - '[[grp.homs.characteristic-equivalent-forms]].'
+  packaging:
+  - Direct.

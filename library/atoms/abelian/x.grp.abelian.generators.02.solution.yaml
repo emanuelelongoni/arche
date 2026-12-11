@@ -1,0 +1,35 @@
+id: x.grp.abelian.generators.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Write $X = \langle x \rangle$ and $Y = \langle y \rangle$, of orders $m$ and $n$, and $XY = \lbrace uv : u \in X, v \in Y \rbrace$. Since $G$ is abelian, $XY$ is a subgroup: $(uv)(u'v') = (uu')(vv')$ and $(uv)^{-1} = u^{-1} v^{-1}$. It contains $x$ and $y$ and lies in every subgroup containing them, so $\langle x, y \rangle = XY$.
+
+  The map $\beta : X \times Y \to G$, $\beta(u, v) = uv$, is a homomorphism from the direct product, because $G$ is abelian, and its image is $XY$. Its kernel is $\lbrace (u, v) : uv = e \rbrace = \lbrace (c, c^{-1}) : c \in X \cap Y \rbrace$, which has $|X \cap Y|$ elements. The fibres of a homomorphism are the cosets of its kernel, so every element of $XY$ is $uv$ for exactly $|X \cap Y|$ pairs $(u, v)$, and
+
+  $$|XY| = \frac{|X|\,|Y|}{|X \cap Y|} = \frac{mn}{|\langle x \rangle \cap \langle y \rangle|} .$$
+
+  (b) Let $G = \langle g_1, \dots, g_k \rangle$ and $G_j = \langle g_1, \dots, g_j \rangle$. Part (a) cannot be applied as stated, since $G_{j-1}$ need not be cyclic, but its argument never used that $X$ is cyclic, only that it is a finite subgroup. So let $L$ be any finite subgroup of $G$ and $y \in G$ of finite order. As in (a), $L\langle y \rangle$ is a subgroup, because $G$ is abelian, and it is the smallest subgroup containing $L$ and $y$, so it is $\langle L, y \rangle$. The map $L \times \langle y \rangle \to G$, $(u, v) \mapsto uv$, is a homomorphism with image $L \langle y \rangle$ and kernel $\lbrace (c, c^{-1}) : c \in L \cap \langle y \rangle \rbrace$, so $\langle L, y \rangle$ has $|L| \cdot |y| / |L \cap \langle y \rangle| \le |L| \cdot |y|$ elements. Apply it with $L = G_{j-1}$ and $y = g_j$, for $j = 1, \dots, k$, starting from $|G_0| = 1$: each $G_j$ is finite with $|G_j| \le m_1 \cdots m_j$. For $j = k$ this is the claim.
+
+  (c) $\langle c^4 \rangle = \lbrace e, c^4, c^8 \rbrace$ has order $3$ and $\langle c^6 \rangle = \lbrace e, c^6 \rbrace$ has order $2$. They meet only in $e$, so $|\langle c^4, c^6 \rangle| = 3 \cdot 2 / 1 = 6$; the subgroup is $\langle c^2 \rangle$, since $c^6 (c^4)^{-1} = c^2$.
+
+  This route gives the bound of [[grp.abelian.torsion-generators-finite]] without normal forms and without a quotient group: it counts fibres of a map out of a product of two groups at a time.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 344
+  last: 371
+solves: x.grp.abelian.generators.02
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.abelian.torsion-generators-finite
+- grp.cosets.product-formula
+- grp.homs.first-isomorphism
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - Part (a) is the product formula [[grp.cosets.product-formula]] for two cyclic subgroups of an abelian
+    group. Counting the fibres of a map by its kernel is also the content of [[grp.homs.first-isomorphism]].

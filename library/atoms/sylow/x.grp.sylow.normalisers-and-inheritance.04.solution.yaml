@@ -1,0 +1,32 @@
+id: x.grp.sylow.normalisers-and-inheritance.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Exactly for $p = 2$, whatever $n$ is.
+
+  *$p = 2$.* Write $n = 2^a k$ with $k$ odd. By [[grp.sylow.sylow-of-dihedral]], $D_n$ has $k$ Sylow $2$-subgroups, each of order $2^{a+1}$. Their index is $2n / 2^{a+1} = k$. So $n_2(D_n) = [D_n : S]$, and by [[grp.sylow.self-normalising-sylow]] every Sylow $2$-subgroup is self-normalising. (When $n$ is a power of $2$, $k = 1$ and the Sylow $2$-subgroup is the whole group, which is its own normaliser.)
+
+  *$p$ odd.* Then $p$ divides $n$, and the full power of $p$ in $2n$ is the full power of $p$ in $n$. The rotations form a subgroup $R$ of order $n$ and index $2$, so $R$ is normal in $D_n$ ([[grp.cosets.index-two-normal]]). $R$ is abelian, so a Sylow $p$-subgroup $P$ of $R$ is normal in $R$, and by [[grp.sylow.normal-sylow-of-normal-subgroup]] it is normal in $D_n$. It has the full power of $p$ in $|D_n|$ as its order, so it is a Sylow $p$-subgroup of $D_n$, and $N_{D_n}(P) = D_n \ne P$, since $P$ has odd order and $D_n$ does not.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 643
+  last: 660
+solves: x.grp.sylow.normalisers-and-inheritance.04
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.cosets.index-two-normal
+- grp.sylow.eg-self-normalising-or-not
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.self-normalising-sylow
+- grp.sylow.sylow-of-dihedral
+- tech.pass-through-a-characteristic-subgroup
+- x.grp.sylow.normalisers-and-inheritance.06
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The count for $p = 2$ is the case of the counting criterion seen in $S_3$ and $S_4$ in [[grp.sylow.eg-self-normalising-or-not]];
+    passing normality through the rotation subgroup is [[x.grp.sylow.normalisers-and-inheritance.06]].

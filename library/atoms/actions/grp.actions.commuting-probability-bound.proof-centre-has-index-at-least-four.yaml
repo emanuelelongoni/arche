@@ -1,0 +1,52 @@
+id: grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the bound $5/8$: count classes of size $1$ and classes of size at least $2$.**
+
+  *Idea.* The central elements are the classes of size $1$; every other class has at least $2$ elements. And the centre of a non-abelian group has index at least $4$.
+
+  Let $Z = Z(G)$. The classes with one element are exactly the one-element sets $\lbrace z \rbrace$ with $z \in Z$ ([[grp.actions.conjugacy-class]]); there are $|Z|$ of them. The other classes cover the remaining $|G| - |Z|$ elements and each has at least $2$, so there are at most $(|G| - |Z|)/2$ of them. Hence
+
+  $$k \le |Z| + \frac{|G| - |Z|}{2} = \frac{|G| + |Z|}{2} .$$
+
+  The group $G/Z$ is not cyclic, since otherwise $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]); groups of order $1$, $2$ and $3$ are cyclic; so $[G:Z] \ge 4$ and $|Z| \le |G|/4$. Hence $k \le (|G| + |G|/4)/2 = \frac{5}{8}|G|$.
+
+  *Equality.* If $k = \frac{5}{8}|G|$, both inequalities above are equalities, and in particular $|Z| = |G|/4$. Conversely, let $[G:Z] = 4$ and let $x \notin Z$. Then $Z \le C_G(x) \le G$, with $C_G(x) \ne Z$ because $x \in C_G(x)$, and $C_G(x) \ne G$ because $x$ is not central. From $4 = [G : C_G(x)]\,[C_G(x) : Z]$ ([[grp.cosets.index-multiplicative]]) with both factors greater than $1$, both are $2$. So every class outside $Z$ has exactly $2$ elements ([[grp.actions.class-size-is-centraliser-index]]), and
+
+  $$k = |Z| + \frac{|G| - |Z|}{2} = \frac{|G|}{4} + \frac{3|G|}{8} = \frac{5}{8}|G| . \qquad \blacksquare$$
+
+
+  The same bound comes from the formula $k = \frac{1}{|G|}\sum_{x \in G} |C_G(x)|$ of [[grp.actions.commuting-pairs]]: the term is $|G|$ for $x \in Z$ and at most $|G|/2$ otherwise, since $C_G(x)$ is then a proper subgroup. That is the same idea read through orbit–stabiliser (a class of size at least $2$ is a centraliser of index at least $2$), not a second one.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 432
+  last: 451
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+legacy_target: grp.actions.commuting-probability-bound
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.commuting-pairs
+- grp.actions.conjugacy-class
+- grp.cosets.index-multiplicative
+- grp.cosets.quotient-by-centre-cyclic
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+  packaging:
+  - Direct; the bound $[G:Z] \ge 4$ rules out a cyclic quotient by the centre ([[tech.rule-out-cyclic-central-quotient]]).

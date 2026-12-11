@@ -1,0 +1,32 @@
+id: x.grp.foundations.group-axioms.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** False. A witness is any set with two elements, whichever $u$ is chosen. More precisely, $(S, \ast)$ is a group exactly when $S$ has one element.
+
+  *Associativity holds always.* For all $a, b, c$, both $(a \ast b) \ast c$ and $a \ast (b \ast c)$ equal $u$, because every product equals $u$. The operation is commutative for the same reason.
+
+  *An identity exists only when $S$ has one element.* Suppose $\varepsilon$ is an identity. Then for every $a \in S$, $a = \varepsilon \ast a = u$. So every element equals $u$, and $S$ has the single element $u$.
+
+  *With one element it is a group.* If $S$ has the single element $u$, the operation $u \ast u = u$ is the only operation on $S$, and it makes $S$ the trivial group ([[grp.foundations.eg-trivial-group]]).
+
+  So when $S$ has at least two elements, $\ast$ is an associative, commutative operation on $S$ with no identity: $(S, \ast)$ is a semigroup (a set with an associative operation) that is not a monoid.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 477
+  last: 498
+solves: x.grp.foundations.group-axioms.03
+techniques: []
+references:
+- grp.foundations.eg-trivial-group
+- grp.foundations.false-coprime-residues-below-n-for-every-n
+- grp.foundations.false-units-of-a-structure-without-associativity
+annotations:
+  technique_note:
+  - None from the registry. The solution tests axiom (G2) directly and finds that it forces the set to
+    have one element.
+  related_uses:
+  - The edge case of one element recurs in [[grp.foundations.false-coprime-residues-below-n-for-every-n]]
+    and in Exercise 8(b). An operation with an element that absorbs everything appears again in [[grp.foundations.false-units-of-a-structure-without-associativity]]
+    and in Exercise 14.

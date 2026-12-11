@@ -1,0 +1,20 @@
+id: grp.cosets.index-two-parity
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the parity rule).** Let $[G:H] = 2$. No finiteness is assumed.
+
+  1. For $a \in G$: $a^{-1} \in H$ if and only if $a \in H$.
+  2. For $a, b \in G$: $ab \in H$ if and only if $a$ and $b$ both lie in $H$ or both lie outside $H$.
+  3. More generally, a product $x_1 x_2 \cdots x_n$ of elements of $G$ lies in $H$ if and only if an even number of the factors $x_i$ lie outside $H$.
+  4. Define $\varepsilon_H : G \to \lbrace 1, -1 \rbrace$ by $\varepsilon_H(g) = 1$ if $g \in H$ and $\varepsilon_H(g) = -1$ if $g \notin H$. Then $\varepsilon_H(ab) = \varepsilon_H(a)\, \varepsilon_H(b)$ for all $a, b$: $\varepsilon_H$ is a homomorphism from $G$ onto the multiplicative group $\lbrace 1, -1 \rbrace$ ([[grp.homs.homomorphism]]), and its kernel is $H$.
+  5. Conversely, if $\varphi$ is a homomorphism from $G$ onto $\lbrace 1, -1 \rbrace$, then its kernel $\ker \varphi = \lbrace g \in G : \varphi(g) = 1 \rbrace$ is a subgroup of index $2$, and $\varphi = \varepsilon_{\ker \varphi}$.
+
+  So $H \mapsto \varepsilon_H$ and $\varphi \mapsto \ker \varphi$ are inverse bijections between the subgroups of index $2$ of $G$ and the homomorphisms from $G$ onto $\lbrace 1, -1 \rbrace$. We call $\varepsilon_H$ the *parity map* of $H$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 158
+  last: 168
+references:
+- grp.homs.homomorphism

@@ -1,0 +1,39 @@
+id: x.grp.permutations.alternating-group.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False. (e) False.
+
+  (a) $\lbrace e, (1\,2) \rbrace$ has order $2$ and contains an odd permutation.
+
+  (b) Let $N$ be a normal subgroup of $S_n$ that contains a transposition. All transpositions are conjugate in $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]), so $N$ contains all of them, and they generate $S_n$ ([[grp.permutations.generators-of-sn]]). So $N = S_n$.
+
+  (c) Squares are even, since $\operatorname{sgn}(g^2) = \operatorname{sgn}(g)^2 = 1$, so they generate a subgroup of $A_n$. For $n \ge 3$ every $3$-cycle is a square, $(a\,b\,c) = (a\,c\,b)^2$, so the subgroup is $A_n$. For $n \le 2$, $A_n = \lbrace e \rbrace$, and the squares are all $e$ (in $S_2$, $(1\,2)^2 = e$).
+
+  (d) In $S_4$ let $K = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$, a subgroup of order $4$, and $H = \lbrace e, (1\,2) \rbrace$, of index $2$ in $K$. Then $K \cap A_4 = \lbrace e, (1\,2)(3\,4) \rbrace \ne H$.
+
+  (e) A subgroup of order $30$ would have index $2$ in $A_5$, and $A_5$ has none ([[grp.permutations.an-has-no-subgroup-of-index-two]]).
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 986
+  last: 1015
+solves: x.grp.permutations.alternating-group.19
+techniques:
+- atom: tech.catch-one-generator-and-conjugate
+  citation: '[[tech.catch-one-generator-and-conjugate]] in (b): one transposition in a normal subgroup
+    brings in the whole class, which generates $S_n$.'
+references:
+- grp.permutations.an-has-no-subgroup-of-index-two
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.false-at-most-one-subgroup-of-index-two
+- grp.permutations.generators-of-sn
+- grp.permutations.normal-subgroups-of-sn
+- tech.catch-one-generator-and-conjugate
+annotations:
+  technique_note:
+  - '[[tech.catch-one-generator-and-conjugate]] in (b): one transposition in a normal subgroup brings
+    in the whole class, which generates $S_n$.'
+  related_uses:
+  - '[[grp.permutations.normal-subgroups-of-sn]]; [[grp.permutations.false-at-most-one-subgroup-of-index-two]],
+    which is (d) seen inside $V_4$.'

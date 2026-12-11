@@ -1,0 +1,36 @@
+id: x.grp.cosets.index-two.19.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $g N g^{-1}$ is a subgroup ([[grp.cosets.conjugate-subgroup]]), and it lies in $g H g^{-1} = H$, since $H$ is normal in $G$ ([[grp.cosets.index-two-normal]]). Let $h \in H$ and put $h' = g^{-1} h g$, which lies in $H$ for the same reason. Then
+
+  $$h \,(g N g^{-1})\, h^{-1} = g\, h' N h'^{-1}\, g^{-1} = g N g^{-1},$$
+
+  because $g h' = h g$ and $h'$ normalises $N$ in $H$. So $g N g^{-1}$ is normal in $H$.
+
+  (b) Put $M = N \cap g N g^{-1}$. The conjugates of $N$ by elements of $G$ are exactly $N$ and $g N g^{-1}$: every element of $G$ is $h$ or $g h$ with $h \in H$ ([[grp.cosets.index-two-normal]]), and $h N h^{-1} = N$, $(gh) N (gh)^{-1} = g N g^{-1}$. So $M$ is the intersection of all the conjugates of $N$. For any $x \in G$, conjugation by $x$ is a bijection of $G$ that permutes this set of conjugates (it carries $y N y^{-1}$ to $(xy) N (xy)^{-1}$, and back by $x^{-1}$), so it carries their intersection to itself: $x M x^{-1} = M$. One can also see the step for $g$ directly: $g M g^{-1} = g N g^{-1} \cap g^2 N g^{-2}$, and $g^2 \in H$ ([[grp.cosets.index-two-contains-squares]]), so $g^2 N g^{-2} = N$ and $g M g^{-1} = M$.
+
+  (c) $r s r^{-1} = r^2 s$, so $r N r^{-1} = \lbrace e, r^2 s \rbrace$, which is normal in $H$ (as is every subgroup of the abelian group $H$), and $N \cap r N r^{-1} = \lbrace e \rbrace$. Indeed $N$ is normal in $H$ but not in $D_4$, and the largest normal subgroup of $D_4$ inside $N$ is trivial.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 908
+  last: 933
+solves: x.grp.cosets.index-two.19
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.combine-all-conjugates]]: a subgroup is made normal by intersecting all its conjugates,
+    of which there are only two here.'
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.core
+- grp.cosets.false-normality-transitive
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- tech.combine-all-conjugates
+annotations:
+  technique_note:
+  - '[[tech.combine-all-conjugates]]: a subgroup is made normal by intersecting all its conjugates, of
+    which there are only two here.'
+  related_uses:
+  - The intersection of all conjugates is the core [[grp.cosets.core]]; part (c) is the witness of [[grp.cosets.false-normality-transitive]].

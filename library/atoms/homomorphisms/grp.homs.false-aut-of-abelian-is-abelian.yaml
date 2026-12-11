@@ -1,0 +1,15 @@
+id: grp.homs.false-aut-of-abelian-is-abelian
+kind: refuted-claim
+cluster: homomorphisms
+status: draft
+body: |-
+  **False: "the automorphism group of an abelian group is abelian."**
+
+  *Why it is tempting.* For cyclic groups it holds. An automorphism $f$ of $C_n = \langle g \rangle$ has $f(g) = g^k$ for some $k$, so it agrees on $g$ with the power map $x \mapsto x^k$ and is that map ([[grp.homs.determined-on-generators]]); and power maps compose by multiplying exponents, $(x^l)^k = x^{kl} = (x^k)^l$, so any two commute. ([[grp.homs.aut-of-cyclic]] identifies $\operatorname{Aut}(C_n)$ with the multiplicative group of units modulo $n$.)
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 490
+  last: 498
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.determined-on-generators

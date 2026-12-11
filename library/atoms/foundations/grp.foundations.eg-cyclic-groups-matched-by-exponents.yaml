@@ -1,0 +1,24 @@
+id: grp.foundations.eg-cyclic-groups-matched-by-exponents
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (matching cyclic groups through their exponents).**
+
+  *Two unit groups of order 6.* Modulo $7$ the successive powers of $3$ are $3, 2, 6, 4, 5, 1$ ($9 \equiv 2$, $6$, $18 \equiv 4$, $12 \equiv 5$, $15 \equiv 1$): six different residues, all of $(\mathbb{Z}/7)^\times$. Modulo $9$ the units are $1, 2, 4, 5, 7, 8$, and the successive powers of $2$ are $2, 4, 8, 7, 5, 1$ ($16 \equiv 7$, $14 \equiv 5$, $10 \equiv 1$). So $(\mathbb{Z}/7)^\times = \langle 3 \rangle$ and $(\mathbb{Z}/9)^\times = \langle 2 \rangle$ are cyclic of order $6$, and by part 3 of [[grp.foundations.cyclic-classification]] the maps $[k] \mapsto 3^k \mapsto 2^k$ are isomorphisms $\mathbb{Z}/6 \to (\mathbb{Z}/7)^\times \to (\mathbb{Z}/9)^\times$:
+
+  | $k$ in $\mathbb{Z}/6$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+  |---|---|---|---|---|---|---|
+  | $3^k \bmod 7$ | $1$ | $3$ | $2$ | $6$ | $4$ | $5$ |
+  | $2^k \bmod 9$ | $1$ | $2$ | $4$ | $8$ | $7$ | $5$ |
+
+  A product in one group is read off as a sum of exponents: $2 \cdot 4 = 8 \equiv 1$ modulo $7$ is $3^2 \cdot 3^4 = 3^6$, the sum $2 + 4 \equiv 0$ in $\mathbb{Z}/6$, and its image modulo $9$ is $4 \cdot 7 = 28 \equiv 1$.
+
+  *Orders 3 and 4.* $C_3$ and $C_4$ are not isomorphic: they have different numbers of elements. An invariant also tells them apart: by [[grp.foundations.order-of-power]] the elements of $C_4 = \langle a \rangle$ have orders $4/\gcd(4, k)$, that is $1, 4, 2, 4$ for $k = 0, 1, 2, 3$, so $C_4$ has no element of order $3$, while $C_3$ has two.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 379
+  last: 392
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.order-of-power

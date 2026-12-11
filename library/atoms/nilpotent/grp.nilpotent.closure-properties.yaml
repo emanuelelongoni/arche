@@ -1,0 +1,19 @@
+id: grp.nilpotent.closure-properties
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (subgroups, quotients and finite products).** Let $G$ be nilpotent of class $c$.
+
+  1. Every subgroup $H$ of $G$ is nilpotent, of class at most $c$.
+  2. For every normal subgroup $N$ of $G$, the quotient $G/N$ is nilpotent, of class at most $c$. Equivalently, by [[grp.homs.first-isomorphism]], every homomorphic image of $G$ is nilpotent of class at most $c$.
+  3. If $K_1, \dots, K_k$ are finitely many nilpotent groups of classes $c_1, \dots, c_k$, then $K_1 \times \dots \times K_k$ is nilpotent of class $\max(c_1, \dots, c_k)$.
+
+  No finiteness of the groups is assumed. What part 3 needs is a bound on the classes of the factors, which finitely many factors always have: a product of any number of groups, all of class at most $c$, is nilpotent of class at most $c$ (Exercise 4(b)). Without the bound the conclusion fails: [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] is an infinite direct sum of nilpotent groups, of unbounded classes, that is not nilpotent.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 151
+  last: 159
+references:
+- grp.homs.first-isomorphism
+- grp.nilpotent.eg-direct-sum-of-dihedral-2-groups

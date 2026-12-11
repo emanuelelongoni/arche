@@ -1,0 +1,53 @@
+id: x.grp.sylow.conjugacy-and-counting.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) False.
+
+  (a) By [[grp.sylow.conjugacy]], if $S$ and $T$ are Sylow $p$-subgroups then $T = gSg^{-1}$ for some $g$, and $x \mapsto gxg^{-1}$ is an isomorphism from $S$ to $T$: it is a homomorphism because $g(xy)g^{-1} = (gxg^{-1})(gyg^{-1})$, and it has the inverse $y \mapsto g^{-1}yg$.
+
+  (b) $P$ is a $p$-subgroup of $H$, and a $p$-subgroup of $H$ that contains $P$ is a $p$-subgroup of $G$ that contains $P$, so it equals $P$. Hence $P$ is a Sylow $p$-subgroup of $H$. By [[grp.sylow.conjugacy]] applied to the group $H$, every Sylow $p$-subgroup of $H$ is $hPh^{-1}$ for some $h \in H$, and that is a Sylow $p$-subgroup of $G$ by (F2). So $\operatorname{Syl}_p(H) \subseteq \operatorname{Syl}_p(G)$ and $n_p(H) \le n_p(G)$.
+
+  (c) *Witness.* $D_6$ with $p = 2$: the order $12$ is divisible by $4$ and $n_2 = 3$ (Exercise 1). No group of smaller order is a witness: if $n_p \ne 1$ the order is not a power of $p$, and the least number divisible by the square of a prime without being a prime power is $12$.
+
+  (d) Let $|G| = 99 = 3^2 \cdot 11$. By [[grp.sylow.counting]], $n_3$ divides $11$ and is $1$ modulo $3$; of $1$ and $11$ only $1$ qualifies. And $n_{11}$ divides $9$ and is $1$ modulo $11$; of $1, 3, 9$ only $1$ qualifies. So there are a normal subgroup $P$ of order $9$ and a normal subgroup $Q$ of order $11$ ([[grp.sylow.normal-iff-unique]]). The order of $P \cap Q$ divides $9$ and $11$, so $P \cap Q = \lbrace e \rbrace$, and then $|PQ| = 9 \cdot 11 = 99$ ([[grp.cosets.product-formula]]), so $PQ = G$. Two normal subgroups with trivial intersection and product $G$ make $G$ their internal direct product ([[grp.products.internal-direct-product]]); in particular every element of $P$ commutes with every element of $Q$. $P$ is abelian because its order is the square of a prime ([[grp.pgroups.order-p-squared]]), and $Q$ is cyclic because its order is prime. For $a, a' \in P$ and $b, b' \in Q$,
+
+  $$(ab)(a'b') = aa'bb' = a'ab'b = (a'b')(ab) ,$$
+
+  so $G$ is abelian.
+
+  (e) *Witness.* $D_4$, or $Q_8$: a non-abelian group of order $8$ is its own unique Sylow $2$-subgroup, and for every other prime $q$ the only $q$-subgroup is trivial. No group of smaller order is a witness, because the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), which has $n_2 = 3$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 675
+  last: 708
+solves: x.grp.sylow.conjugacy-and-counting.04
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts
+    (a) and (b) apply [[grp.sylow.conjugacy]] directly.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts
+    (a) and (b) apply [[grp.sylow.conjugacy]] directly.'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.product-formula
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.normaliser-self-normalising
+- tech.narrow-the-sylow-count
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts (a) and
+    (b) apply [[grp.sylow.conjugacy]] directly.'
+  related_uses:
+  - Part (d) is the pattern "all Sylow subgroups normal, so the group is their direct product", which
+    is one of the descriptions of a finite nilpotent group in [[grp.nilpotent.finite-characterisation]];
+    part (e) shows that this pattern does not give commutativity by itself. Part (b) is the first step
+    of the argument that $N_G(P)$ is its own normaliser ([[grp.sylow.normaliser-self-normalising]]).

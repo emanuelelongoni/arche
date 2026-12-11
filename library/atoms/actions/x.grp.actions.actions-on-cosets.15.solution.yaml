@@ -1,0 +1,32 @@
+id: x.grp.actions.actions-on-cosets.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Three on $3$ points; eight on $6$ points.
+
+  By [[grp.actions.eg-transitive-actions-of-s3]], the transitive actions of $S_3$ have $6$, $3$, $2$ and $1$ points, one of each size. By [[grp.actions.decomposition-into-orbits]], an action on $n$ points is determined up to isomorphism by the numbers $a, b, c, d \ge 0$ of orbits of sizes $6, 3, 2, 1$, subject to $6a + 3b + 2c + d = n$, and every solution occurs. The equivalence with homomorphisms is the remark in [[grp.actions.equivariant-map]] on actions on $\lbrace 1, \dots, n \rbrace$.
+
+  *$n = 3$.* $(a, b, c, d) = (0, 1, 0, 0)$, $(0, 0, 1, 1)$, $(0, 0, 0, 3)$: the action on $\lbrace 1, 2, 3 \rbrace$; the sign action on two points plus a fixed point; the trivial action.
+
+  *$n = 6$.* $a = 1$: $(1, 0, 0, 0)$. $a = 0$, $b = 2$: $(0, 2, 0, 0)$. $b = 1$: $2c + d = 3$, so $(0, 1, 1, 1)$, $(0, 1, 0, 3)$. $b = 0$: $2c + d = 6$, so $c = 3, 2, 1, 0$ with $d = 0, 2, 4, 6$. In all $1 + 1 + 2 + 4 = 8$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 920
+  last: 939
+solves: x.grp.actions.actions-on-cosets.15
+techniques:
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.separate-existence-completeness-distinctness]].'
+references:
+- grp.actions.decomposition-into-orbits
+- grp.actions.eg-transitive-actions-of-s3
+- grp.actions.equivariant-map
+- tech.classify-actions-up-to-equivalence
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.separate-existence-completeness-distinctness]].'
+  related_uses:
+  - The same count for a cyclic group of prime order is Exercise 11. Counting homomorphisms up to conjugation
+    is the first step of [[tech.classify-actions-up-to-equivalence]] for semidirect products.

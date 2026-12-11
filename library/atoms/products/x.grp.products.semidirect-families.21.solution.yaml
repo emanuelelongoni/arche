@@ -1,0 +1,60 @@
+id: x.grp.products.semidirect-families.21.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Step 1: match $K$ with $X$.* Define $\beta : K \to X$ by $\beta(k) = k(x_0)$. If $\beta(k) = \beta(k')$ then $k'^{-1}k \in K \cap G_{x_0} = \lbrace e \rbrace$, so $\beta$ is injective. Every point is $g(x_0)$ for some $g = kh$ with $k \in K$ and $h \in G_{x_0}$, hence is $k(x_0)$; so $\beta$ is surjective. Thus $|K| = |X| \ge 2$, and $\beta(e) = x_0$.
+
+  *Step 2: conjugation by the stabiliser.* For $h \in G_{x_0}$ let $\gamma_h$ be conjugation by $h$ restricted to $K$; it is an automorphism of $K$ because $K$ is normal. For $k \in K$,
+
+  $$\beta(\gamma_h(k)) = h k h^{-1}(x_0) = h\bigl(k(x_0)\bigr) = h\bigl(\beta(k)\bigr) .$$
+
+  Let $k, k' \in K$ be two elements other than $e$. Then $\beta(k)$ and $\beta(k')$ are points other than $x_0$, so by hypothesis some $h \in G_{x_0}$ has $h(\beta(k)) = \beta(k')$, and then $\gamma_h(k) = k'$. So any element of $K$ other than $e$ is carried to any other by an automorphism of $K$.
+
+  *Step 3: one prime.* An automorphism preserves the order of an element, so all elements of $K$ other than $e$ have the same order, $m$ say. Let $p$ be a prime dividing $|K|$. By Cauchy's theorem ([[grp.actions.cauchy]]) $K$ has an element of order $p$, so $m = p$. If another prime $q$ divided $|K|$, Cauchy's theorem would give an element of order $q \ne p$. So $|K|$ is a power of $p$, and so is $|X| = |K|$.
+
+  *Step 4: $K$ is abelian.* A group whose order is a power of a prime, with more than one element, has a centre with more than one element ([[grp.pgroups.centre-nontrivial]]). Choose $z \in Z(K)$ with $z \ne e$. An automorphism of $K$ maps the centre to itself ([[grp.homs.centre-characteristic]]). By step 2 every element of $K$ other than $e$ is $\gamma_h(z)$ for some $h$, so it is central. Hence $K$ is abelian.
+
+  So $K$ is an abelian group in which every element other than $e$ has order $p$: an elementary abelian $p$-group ([[grp.pgroups.elementary-abelian]]).
+
+  *Check against the examples.* For $S_n$ acting on $n$ points the hypothesis on the stabiliser holds, so a normal complement can exist only when $n$ is a prime power; this excludes $n = 6, 10, 12, \dots$ but not $n = 5, 7, 8, 9$, which Proof B of [[grp.products.point-stabiliser-normal-complement]] excludes with a finer argument using two fixed elements.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1273
+  last: 1300
+solves: x.grp.products.semidirect-families.21
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.frattini-argument]] in step 1; [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    steps 2 to 4; [[tech.pass-through-a-characteristic-subgroup]] in step 4, with the centre of $K$.'
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]] in step 1; [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    steps 2 to 4; [[tech.pass-through-a-characteristic-subgroup]] in step 4, with the centre of $K$.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.frattini-argument]] in step 1; [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    steps 2 to 4; [[tech.pass-through-a-characteristic-subgroup]] in step 4, with the centre of $K$.'
+references:
+- grp.actions.cauchy
+- grp.homs.centre-characteristic
+- grp.linear.affine-two-transitive
+- grp.permutations.regular-normal-subgroup
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.elementary-abelian
+- grp.products.holomorph-of-elementary-abelian
+- grp.products.point-stabiliser-normal-complement
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.frattini-argument
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]] in step 1; [[tech.act-on-normal-subgroup-by-automorphisms]] in steps 2
+    to 4; [[tech.pass-through-a-characteristic-subgroup]] in step 4, with the centre of $K$.'
+  related_uses:
+  - This is the first half of the planned unit [[grp.permutations.regular-normal-subgroup]]. The affine
+    groups $AGL_n(\mathbb{F}_p)$ acting on $\mathbb{F}_p^n$ show that every elementary abelian group does
+    occur ([[grp.linear.affine-two-transitive]]). The same conclusion, elementary abelian, is reached
+    for a minimal normal subgroup of a finite solvable group in [[grp.solvable.minimal-normal-elementary-abelian]];
+    there the lever is that a characteristic subgroup of a minimal normal subgroup is trivial or everything,
+    and here it is a group of automorphisms that moves any non-identity element to any other. A normal
+    subgroup of order $p$ acted on by the rest of the group is the starting point of [[grp.products.holomorph-of-elementary-abelian]].

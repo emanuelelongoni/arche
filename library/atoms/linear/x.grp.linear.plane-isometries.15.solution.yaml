@@ -1,0 +1,40 @@
+id: x.grp.linear.plane-isometries.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  Let $f \in E_2$ and $p = f(0)$.
+
+  *Step 1: bring $0$ back.* If $p \ne 0$, let $m$ be the line of points equidistant from $0$ and $p$, which is the line $x \cdot p = |p|^2/2$ by Step 2 of [[grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points]]; it is perpendicular to $p$ and passes through $p/2$. Let $\rho$ be the reflection in $m$. In coordinates, $\rho(x) = x - 2\,\dfrac{x \cdot p - |p|^2/2}{|p|^2}\, p$, which is $t_{p/2}\, \mathrm{Ref}(\psi)\, t_{-p/2}$ for the angle $\psi$ of a direction of $m$, as in [[grp.linear.eg-reflection-in-a-line-off-the-origin]]. Then $\rho(p) = p - p = 0$, so $\rho f$ fixes $0$ and lies in $O_2$. If $p = 0$, let $\rho$ be the identity.
+
+  *Step 2: what fixes $0$.* By [[grp.linear.o2-rotations-and-reflections]], $\rho f$ is a reflection $\mathrm{Ref}(\varphi)$, or a rotation $\mathrm{Rot}(\theta)$, which equals $\mathrm{Ref}(\theta/2)\,\mathrm{Ref}(0)$ by (R2). So $\rho f$ is a composite of at most two reflections.
+
+  *Step 3.* $\rho$ is its own inverse, so $f = \rho\,(\rho f)$ is a composite of at most $1 + 2 = 3$ reflections. Since every element of $E_2$ is such a composite, the reflections generate $E_2$. $\blacksquare$
+
+  *Three is needed for a glide reflection.* The linear part of a reflection is a reflection, of determinant $-1$, and the linear part of a composite is the composite of the linear parts ([[grp.linear.translations-normal-in-euclidean-group]]). So a composite of $k$ reflections has linear part of determinant $(-1)^k$. A glide reflection has linear part a reflection, $\mathrm{Ref}(\varphi)$ in the form $t_{\lambda u_\varphi + 2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$ of [[grp.linear.eg-glide-reflection]], so $k$ is odd. It has no fixed point, while a single reflection fixes its mirror; so $k \ne 1$, and $k = 3$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 779
+  last: 800
+solves: x.grp.linear.plane-isometries.15
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.reduce-to-the-identity-by-generators]].'
+references:
+- grp.linear.eg-glide-reflection
+- grp.linear.eg-reflection-in-a-line-off-the-origin
+- grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points
+- grp.linear.o2-rotations-and-reflections
+- grp.linear.reflections-generate-orthogonal-groups
+- grp.linear.translations-normal-in-euclidean-group
+- grp.linear.transvections-generate
+- grp.permutations.generators-of-sn
+- tech.reduce-to-the-identity-by-generators
+annotations:
+  technique_note:
+  - '[[tech.reduce-to-the-identity-by-generators]].'
+  related_uses:
+  - The same reduction, multiplying by generators until the element fixes more, proves that transvections
+    generate the special linear group (row reduction, [[grp.linear.transvections-generate]]) and that
+    transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]); in three dimensions every rotation
+    is a composite of two reflections ([[grp.linear.reflections-generate-orthogonal-groups]]).

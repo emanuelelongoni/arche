@@ -1,0 +1,33 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) By [[grp.pgroups.non-abelian-order-p-cubed-shape]], $G' = Z(G)$ has order $p$. Choose $x, y$ that do not commute; then $[x, y] \ne e$ generates $G'$, and each element of $G'$ is $[x, y]^k = [x^k, y]$ by the power rule, a commutator.
+
+  (b) Take $p = 3$ and $H_3$. Its hypotheses hold by part 3 of [[grp.pgroups.p-th-power-map-class-two]], so by part 2 the cubing map is a homomorphism; it sends the generators $(1, 0, 0)$ and $(0, 1, 0)$ of $H_3$ to $e$ (as $(a, 0, 0)^n = (na, 0, 0)$ and $(0, b, 0)^n = (0, nb, 0)$), so every cube is $e$, while $|Z(H_3)| = 3$. That $(1, 0, 0)$ and $(0, 1, 0)$ generate $H_3$: their commutator is $(0, 0, 1)$, and $(a, 0, 0)(0, b, 0)(0, 0, c - ab) = (a, b, c)$. For $p = 2$ the statement holds: $r^2$ is a square in $D_4$ and $-1 = i^2$ in $Q_8$.
+
+  (c) $G = C_2 \times D_4$. Commutators are computed coordinatewise, so they are $(e, [g, h])$ and $G' = \lbrace e \rbrace \times \lbrace e, r^2 \rbrace$, of order $2$; it is central. But $Z(G) = C_2 \times \lbrace e, r^2 \rbrace$ has order $4$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 510
+  last: 533
+solves: x.grp.pgroups.class-two-and-order-p-cubed.04
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.false-derived-equals-centre-in-class-two
+- grp.pgroups.eg-cubing-maps-of-order-27
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.p-th-power-map-class-two
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - (b) is the reason the two non-abelian groups of order $p^3$ differ for odd $p$ ([[grp.pgroups.eg-cubing-maps-of-order-27]]).
+    (c) is [[grp.nilpotent.false-derived-equals-centre-in-class-two]]; for groups of order $p^3$ the equality
+    does hold.

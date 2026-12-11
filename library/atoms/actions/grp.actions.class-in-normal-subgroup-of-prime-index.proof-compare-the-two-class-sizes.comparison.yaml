@@ -1,0 +1,24 @@
+id: grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: '**Comparing the two proofs.** Proof A factorises $G$ as $H\,C_G(x)$ and shows directly that every
+  conjugating element can be replaced by one in $H$; it needs no finiteness, and it explains *why* the
+  class does not split. Proof B only counts: it learns that the two classes have the same size and concludes
+  that they are equal, so it needs $G$ finite, and in case (b) it borrows the equal-size statement for
+  orbits of a normal subgroup where Proof A uses the general splitting theorem. Proof A, in both cases,
+  and Proof B, in case (a), use that $HC_G(x)$ is a subgroup squeezed between $H$ and $G$; Proof B reaches
+  $|HC_G(x)| = p|H|$ by divisibility, Proof A by the index. What generalises is Proof A''s route through
+  [[grp.actions.class-splitting-in-normal-subgroup]]: for a normal subgroup $N$ of any finite index the
+  number of pieces is $[G : N\,C_G(x)]$. This is a divisor of $[G:N]$, being the index in $G$ of the subgroup
+  $N\,C_G(x)$, which contains $N$; when $[G:N]$ is composite it need not be $1$ or $[G:N]$ ([[grp.actions.false-splitting-is-all-or-nothing]]).'
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 260
+  last: 277
+source_proof_group:
+- grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything
+- grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes
+references:
+- grp.actions.class-splitting-in-normal-subgroup
+- grp.actions.false-splitting-is-all-or-nothing

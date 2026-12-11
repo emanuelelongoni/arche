@@ -1,0 +1,38 @@
+id: grp.series.pair-a-matrix-and-squaring-on-c12
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **A matrix on $\mathbb{R}^3$, and squaring on $C_{12}$.**
+
+  *Case 1: a linear map.* Let $T : \mathbb{R}^3 \to \mathbb{R}^3$ be the linear map with matrix
+
+  $$T = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad\text{so}\qquad T e_1 = 2 e_1, \quad T e_2 = 0, \quad T e_3 = e_2$$
+
+  on the standard basis $e_1, e_2, e_3$. Its image is the plane spanned by $e_1$ and $e_2$, and its kernel is the line spanned by $e_2$. The kernel lies inside the image, so the two do not split the space between them: their sum is only the plane.
+
+  Apply $T$ twice: $T^2 e_1 = 4 e_1$, $T^2 e_2 = 0$, $T^2 e_3 = T e_2 = 0$. The image of $T^2$ is the line spanned by $e_1$, and the kernel of $T^2$ is the plane spanned by $e_2$ and $e_3$. Now the two meet only in $0$ and together span $\mathbb{R}^3$. Applying $T$ a third time changes neither: $T^3$ has the same image and the same kernel as $T^2$. On the line $\mathbb{R} e_1$ the map $T$ is multiplication by $2$, which is invertible. On the plane spanned by $e_2, e_3$ it sends $e_3 \mapsto e_2 \mapsto 0$.
+
+  *Case 2: a map of a group.* Let $C_{12} = \langle g \rangle$ and let $f(x) = x^2$; this is a homomorphism because $C_{12}$ is abelian. Its image is $\langle g^2 \rangle$, of order $6$, and its kernel is $\lbrace e, g^6 \rbrace$. The kernel lies inside the image, so $(\operatorname{im} f)(\ker f) = \langle g^2 \rangle$ is not all of $C_{12}$.
+
+  Apply $f$ twice: $f^2(x) = x^4$. The image of $f^2$ is $\langle g^4 \rangle = \lbrace e, g^4, g^8 \rbrace$, and the kernel of $f^2$ is the set of $x$ with $x^4 = e$, which is $\langle g^3 \rangle = \lbrace e, g^3, g^6, g^9 \rbrace$. These two subgroups have orders $3$ and $4$, they meet only in $e$, and their product has $12$ elements. A third application changes neither: $f^3(x) = x^8$ has image $\langle g^8 \rangle = \langle g^4 \rangle$, and $x^8 = e$ holds for the same four elements as $x^4 = e$. On $\langle g^4 \rangle$ the map $f$ exchanges $g^4$ and $g^8$, so it is a bijection. On $\langle g^3 \rangle$ it sends $g^3 \mapsto g^6 \mapsto e$.
+
+  **Prompt.** In each case, the image and the kernel of the map itself failed to split the whole, and those of its square succeeded. What made the square succeed, and how does the map act on each of the two pieces? Would the cube have done as well?
+
+  <details>
+  <summary>What the cases share</summary>
+
+  In both cases the images of the powers shrink and the kernels grow, for two steps, and then both stop: the third power has the same image and the same kernel as the second. At the step where they have stopped, the image and the kernel meet only in the neutral element and together give everything, so that
+
+  $$\mathbb{R}^3 = \mathbb{R} e_1 \oplus (\mathbb{R} e_2 + \mathbb{R} e_3), \qquad C_{12} = \langle g^4 \rangle \times \langle g^3 \rangle .$$
+
+  On the first piece the map is a bijection of the piece to itself. On the second piece some power of the map sends everything to the neutral element. The cube, and every higher power, gives the same two pieces, since nothing changes after the second step.
+
+  Two things were used without comment. Both sequences did stop; in $\mathbb{R}^3$ that is because dimensions are whole numbers between $0$ and $3$, and in $C_{12}$ because the group is finite. And in $C_{12}$ the images were normal subgroups, because every subgroup of an abelian group is. The lesson replaces the first by the two chain conditions and the second by a condition on the map.
+
+  </details>
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 104
+  last: 133
+references: []

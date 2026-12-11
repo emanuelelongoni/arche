@@ -1,0 +1,15 @@
+id: grp.sylow.false-stabilised-subset-is-a-subgroup.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  In $S_3$ with $p = 2$, let $S = \lbrace (1\,3), (1\,3\,2) \rbrace$. Since $(1\,2)(1\,3) = (1\,3\,2)$ (apply $(1\,3)$ first), $S = H (1\,3)$ with $H = \lbrace e, (1\,2) \rbrace$, and $H$ is the stabiliser of $S$ by part 3 of [[grp.sylow.stabiliser-of-a-subset]]. But $e \notin S$, so $S$ is not a subgroup. More than that, the one subgroup in the orbit of $S$ is not $H$: by part 3 it is $K = (1\,3)^{-1} H (1\,3) = \lbrace e, (2\,3) \rbrace$, and the orbit of $S$ is the set of the three left cosets of $K$. No group of order less than $6$ is a witness: the orders $2, 3, 4, 5$ are prime powers, so for a prime $p$ dividing the order, $p^n$ is the whole order and $S = G = H$.
+
+  *Where the argument fails.* $hS = S$ says that $h$ carries the elements of $S$ into $S$, not that $h$ is an element of $S$. What the lemma proves is $Hs \subseteq S$ for each $s \in S$, so $S$ is a right coset $Hs$; it is $H$ only when $s \in H$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 397
+  last: 405
+refutes: grp.sylow.false-stabilised-subset-is-a-subgroup
+references:
+- grp.sylow.stabiliser-of-a-subset

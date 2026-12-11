@@ -1,0 +1,23 @@
+id: grp.solvable.eg-derived-series-of-s4
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (the derived series of $S_4$).** $S_4 > A_4 > V_4 > 1$ is the derived series of $S_4$, so $S_4$ is solvable of derived length $3$.
+
+  *$S_4' = A_4$.* The sign is a homomorphism from $S_4$ onto the abelian group $\lbrace 1, -1 \rbrace$ with kernel $A_4$, so $S_4/A_4$ is abelian and $S_4' \le A_4$. For distinct $a, b, c$, computing right to left,
+
+  $$[(a\,b), (a\,c)] = (a\,b)(a\,c)(a\,b)(a\,c) = (a\,b\,c),$$
+
+  so every one of the eight $3$-cycles of $S_4$ is a commutator. The $3$-cycles generate $A_4$, so $A_4 \le S_4'$.
+
+  *$A_4' = V_4$.* $V_4$ is normal in $A_4$ (it consists of the identity and the whole conjugacy class of double transpositions), and $A_4/V_4$ has order $3$, so it is cyclic and abelian; hence $A_4' \le V_4$. Also $[(1\,2\,3), (1\,2\,4)] = (1\,2)(3\,4)$, so $A_4'$ contains $(1\,2)(3\,4)$. It is normal in $A_4$, so it also contains the conjugates by $t = (1\,2\,3)$: $t(1\,2)(3\,4)t^{-1} = (1\,4)(2\,3)$ and $t(1\,4)(2\,3)t^{-1} = (1\,3)(2\,4)$. So $A_4' = V_4$.
+
+  *$V_4' = 1$*, as $V_4$ is abelian. The derived subgroups of $S_n$ and $A_n$ in general are [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]], and why the series of $S_n$ never reaches $1$ for $n \ge 5$ is [[grp.solvable.sn-not-solvable]].
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 308
+  last: 320
+references:
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- grp.solvable.sn-not-solvable

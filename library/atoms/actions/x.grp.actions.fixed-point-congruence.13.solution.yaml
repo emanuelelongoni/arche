@@ -1,0 +1,42 @@
+id: x.grp.actions.fixed-point-congruence.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $S = \mathbb{Z}/p^k\mathbb{Z} \times \lbrace 1, \dots, m \rbrace$, a set of $p^k m$ elements set out in $m$ rows of $p^k$, and let $X$ be the set of subsets of $S$ with $p^k$ elements; $|X| = \binom{p^k m}{p^k}$. Let the group $P = \mathbb{Z}/p^k\mathbb{Z}$, of order $p^k$, act on $S$ by $t \cdot (a, j) = (a + t, j)$, turning each row round; it then acts on $X$ by $t \cdot A = \lbrace t \cdot s : s \in A \rbrace$, since $t \cdot A$ again has $p^k$ elements and the axioms hold elementwise.
+
+  *Fixed subsets.* A subset $A$ is fixed by $P$ exactly when $t \cdot s \in A$ for every $s \in A$ and $t \in P$, that is, when $A$ is a union of orbits of $P$ on $S$. Those orbits are the $m$ rows, each of $p^k$ elements. A union of rows with $p^k$ elements is a single row. So exactly $m$ subsets are fixed.
+
+  By [[grp.actions.fixed-point-congruence]], $\binom{p^k m}{p^k} \equiv m \pmod p$. $\blacksquare$
+
+  In particular, if $p$ does not divide $m$, then $p$ does not divide $\binom{p^k m}{p^k}$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 631
+  last: 652
+solves: x.grp.actions.fixed-point-congruence.13
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.lucas-congruence
+- grp.actions.lucas-congruence.proof-rotate-the-columns
+- grp.sylow.existence
+- tech.act-on-subsets-of-fixed-size
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.actions.lucas-congruence]] reaches the same congruence in $k$ steps, each with a group of order
+    $p$. The last remark, that $\binom{p^k m}{p^k}$ is prime to $p$ when $p \nmid m$, is the arithmetic
+    at the heart of Wielandt''s proof of [[grp.sylow.existence]], where a group of order $p^k m$ acts
+    on its subsets of size $p^k$ ([[tech.act-on-subsets-of-fixed-size]]); with $k = 1$ the set and the
+    action here are those of [[grp.actions.lucas-congruence.proof-rotate-the-columns]] with $a = m$ and
+    $b = 1$, the rows here being the columns there; a similar rotation, of strings rather than subsets,
+    is [[x.grp.actions.fixed-point-congruence.06]].'

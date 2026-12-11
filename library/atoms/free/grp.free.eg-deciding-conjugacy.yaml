@@ -1,0 +1,16 @@
+id: grp.free.eg-deciding-conjugacy
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (deciding conjugacy).** By [[grp.free.conjugacy-in-free-groups]].
+
+  - $a b a^{-1} b$ and $b^2$. Both are cyclically reduced ($a b a^{-1} b$ begins with $a$ and ends with $b$), of lengths $4$ and $2$. Rotations have equal lengths, so they are not conjugate. Note that the exponent sums agree: $a$ occurs with total exponent $0$ in both and $b$ with total exponent $2$ in both. So the homomorphisms to $\mathbb{Z}$ given by exponent sums do not separate them.
+  - $a^2 b$ and $a b a$. Both are cyclically reduced, and the rotations of $aab$ are $aab$, $aba$ and $baa$. So they are conjugate. The conjugator from statement 1, with $d = aba = pq$ and $c = aab = qp$, has $p = ab$, $q = a$: $(ab)(aab)(ab)^{-1} = a b a a b b^{-1} a^{-1} = a b a$.
+  - $ab$ and $a b^{-1}$. The rotations of $ab$ are $ab$ and $ba$, so they are not conjugate.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 448
+  last: 454
+references:
+- grp.free.conjugacy-in-free-groups

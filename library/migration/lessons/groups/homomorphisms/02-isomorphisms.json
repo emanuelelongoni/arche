@@ -1,0 +1,226 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.isomorphisms",
+    "title": "Isomorphisms and what they preserve",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Every statement here is about homomorphisms. The proofs use that a homomorphism sends e to e, inverses to inverses and a^k to f(a)^k, and that a homomorphism with trivial kernel is injective."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Both proofs of part 2 of the theorem on invariants use that a^k = e exactly when the order of a divides k, or that the order is the least positive such k."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "The definition of isomorphism classes uses it to justify the name \"the cyclic group of order n\"; Exercises 5 and 13 use it to recognise a cyclic group."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "Part 4 of the theorem on invariants, the false statement about centres and Exercise 8 are about the centre."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Part 5 of the theorem on invariants says that an isomorphism carries normal subgroups to normal subgroups; Exercise 10 compares a normal and a non-normal subgroup."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Exercises 5, 7, 11 and 13 use that the order of an element or subgroup divides the order of a finite group."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "The false statement that groups of equal order are isomorphic uses that a group of prime order is cyclic, to say that no witness has fewer than 4 elements."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The theorem on models of the circle is about the quotient group R/Z, whose elements are the cosets t + Z."
+      },
+      {
+        "id": "grp.order.equivalence-and-partition",
+        "reason": "The theorem that being isomorphic is an equivalence relation is used to split a set of groups into isomorphism classes."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Proof A that D_3 is isomorphic to S_3 uses the normal form s^i r^k of the elements of D_3 and the relation s r s^-1 = r^-1; Proof B uses the normal form to derive the formula of part 1; Exercises 6 and 7 use the same normal form and relation in D_3, and Exercise 11 in D_4."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The example of telling groups apart and the example of conditions that fix a group up to isomorphism compute in Q_8 = {±1, ±i, ±j, ±k}; Exercises 1, 5(c) and 11 count in Q_8, and Exercise 16 uses Q_8 x C_2."
+      },
+      {
+        "id": "grp.zoo.circle",
+        "reason": "The theorem on models of the circle compares the unit circle in the complex plane with SO_2(R) and R/Z."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The example of telling groups apart, the false statement on equal orders and Exercises 4, 5(d), 10 and 13 compare groups with the Klein four-group V_4 = {e, a, b, ab}."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The example of telling groups apart and Exercises 1, 5(c) and 11 count elements and subgroups in D_4, the symmetries of a square; the false statement that D_n is isomorphic to S_n takes D_4 as its witness."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The witness to the false statement on equal counts of elements of each order is the unitriangular group over Z/3."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Exercises 7 and 10 use that conjugating a permutation renames the points in its cycles."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 8(a) uses the sign of a permutation as a surjective homomorphism from S_3 onto {1, -1}."
+      },
+      {
+        "id": "grp.foundations.transport-of-structure",
+        "reason": "The example of R/Z as an interval and the remark on why isomorphism classes are not sets carry a group operation along a bijection."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "A forward reference, used only as a source of concrete groups with the product taken coordinate by coordinate. Exercise 1 counts orders in C_4 x C_2 and C_2 x C_2 x C_2, the false statement on equal counts of orders uses C_3 x C_3 x C_3, Exercise 8(c) computes the centre of C_2 x S_3, and Exercise 16 uses C_4 x C_4, Q_8 x C_2 and C_6 x C_2."
+      }
+    ],
+    "techniques": [
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.distinguish-by-an-invariant",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.compare-sizes-to-force-equality",
+      "tech.count-elements-by-order",
+      "tech.check-well-definedness",
+      "tech.rewrite-to-a-normal-form",
+      "tech.define-on-generators-and-check-relations",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.check-on-generators",
+      "tech.split-cases-by-largest-element-order",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.test-against-infinite-groups"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.isomorphic-groups",
+        "rel": "equivalent-to",
+        "to": "grp.foundations.isomorphic-groups",
+        "reason": "Both define an isomorphism as a bijection f with f(ab) = f(a)f(b). The unit here adds isomorphism classes and the meaning of \"unique up to isomorphism\"."
+      },
+      {
+        "from": "grp.homs.isomorphism-invariants",
+        "rel": "generalises",
+        "to": "grp.foundations.isomorphism-preserves-order",
+        "reason": "Parts 2 and 3 of the theorem here are that statement (orders of elements, commutativity, being cyclic); parts 4, 5 and 6 add the centre, the subgroups with their orders, indices and normality, and the set of squares."
+      },
+      {
+        "from": "grp.homs.d3-is-s3",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.cayley",
+        "reason": "Cayley's theorem embeds D_3 in S_6, through the action of D_3 on its own six elements; the action on the three vertices embeds D_3 in S_3, and that embedding is onto."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "illuminates",
+        "to": "grp.homs.circle-models",
+        "reason": "t -> exp(2 pi i t) is a surjective homomorphism from (R, +) onto the unit circle with kernel Z, so the first isomorphism theorem gives the isomorphism from R/Z to the circle without the separate check, made here, that the rule on cosets is well defined."
+      },
+      {
+        "from": "grp.homs.false-same-order-isomorphic",
+        "rel": "equivalent-to",
+        "to": "grp.foundations.false-same-order-isomorphic",
+        "reason": "The same false statement with the same smallest witness, C_4 against V_4."
+      },
+      {
+        "from": "grp.homs.inverse-of-isomorphism",
+        "rel": "contrasts-with",
+        "to": "grp.order.order-isomorphism",
+        "reason": "The inverse of a bijective homomorphism of groups is a homomorphism, but the inverse of a bijective order-preserving map need not preserve order; the false statement on ordered sets in this lesson gives a two-element witness."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/isomorphisms.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 17,
+        "open": 0,
+        "note": "two rounds: each read the whole lesson"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 75,
+      "last": 81,
+      "text": "# Isomorphisms and what they preserve\n\nThroughout, $G$, $H$ and $K$ are groups, written multiplicatively with identity $e$. A homomorphism $f \\colon G \\to H$ is a map with $f(ab) = f(a) f(b)$ for all $a, b \\in G$ ([[grp.homs.homomorphism]]). From the lesson on homomorphisms we use that such a map sends $e$ to $e$, sends $a^{-1}$ to $f(a)^{-1}$, and sends $a^k$ to $f(a)^k$ for every integer $k$; and that $f$ is injective when the only element it sends to $e$ is $e$. Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$.\n\n## Two cases first"
+    },
+    {
+      "first": 131,
+      "last": 132,
+      "text": "## Statements"
+    },
+    {
+      "first": 186,
+      "last": 187,
+      "text": "## Proofs"
+    },
+    {
+      "first": 332,
+      "last": 333,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 443,
+      "last": 444,
+      "text": "## Exercises"
+    },
+    {
+      "first": 862,
+      "last": 938,
+      "text": "## Techniques in this lesson\n\n**[[tech.distinguish-by-an-invariant]]: to show two groups are not isomorphic, find a feature every isomorphism preserves on which they differ.** The theorem [[grp.homs.isomorphism-invariants]] is the list of features. Used here in the example of telling groups apart, the false statements on equal orders and equal order counts, and Exercises 1, 4, 5, 9, 11, 13, 14, 15, 16 and 17, with these features: the number of elements of each order (1, 4, 5, 9, 13, 14), being abelian (5, 16), being cyclic (15), the number of subgroups (11), squares or doubles (9, 16, 17). Where else: [[grp.classification.order-8]], [[grp.classification.order-12]], [[grp.pgroups.order-p-cubed]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a fact across an isomorphism instead of proving it again.** Used in Proof A of the theorem on invariants (each defining equation carried to $H$), in the example of $\\mathbb{R}/\\mathbb{Z}$ as an interval (the operation carried from cosets to numbers), and in Exercise 14 (rotations of finite order counted through $\\mathbb{R}/\\mathbb{Z}$). Where else: [[grp.foundations.transport-of-structure]]; [[grp.actions.stabilisers-conjugate]], where conjugation is the isomorphism; [[grp.permutations.conjugacy-is-cycle-type]].\n\n**[[tech.count-elements-by-order]]: sort the elements of a finite group by their order.** Used in Exercises 1, 4, 13 and 16. Where else: [[grp.classification.order-8]]; [[grp.foundations.cyclic-by-counting]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove only injectivity (or only surjectivity) and let equal sizes do the rest.** Used in Proof B that $D_3 \\cong S_3$ (an injective map between sets of $6$), in Exercise 7 (a surjective one) and in Exercise 17(a). Where else: [[grp.products.internal-direct-product]]; [[grp.products.crt]]; [[grp.free.von-dyck]].\n\n**[[tech.identify-by-a-faithful-action-and-order]]: embed the group in a symmetric group by an action that only the identity fixes, then compare orders.** Used in Proof B of [[grp.homs.d3-is-s3]]: the action on corners, and $6 = 3!$. Where else: the rotations of a cube form a copy of $S_4$, through their action on the four long diagonals ([[grp.zoo.s4]]); [[grp.linear.exceptional-isomorphisms]]; [[grp.linear.finite-subgroups-of-so3]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every word into one shape, such as $a^i b^j$.** Used in Proof A that $D_3 \\cong S_3$ (the shape $s^i r^k$) and in the example of conditions that fix $Q_8$ (the shape $a^i b^j$, which also gave the product formula). Where else: [[grp.free.dihedral-presentation]]; [[grp.free.dicyclic-presentation]]; [[grp.classification.order-8]].\n\n**[[tech.define-on-generators-and-check-relations]] and [[tech.pin-down-a-map-by-generator-images]].** Used together in Exercise 7: the images of the generators are listed by their orders, which bounds the number of isomorphisms by six, and each candidate is checked against the relation $s r s^{-1} = r^{-1}$; that each candidate is onto then comes from a count, the image having more than $3$ elements and an order dividing $6$. The first is also the core of Proof A that $D_3 \\cong S_3$. Where else: [[grp.free.von-dyck]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.check-on-generators]]: to prove something for every element, show that the elements for which it holds form a subgroup containing a generating set.** Used at the end of Proof A that $D_3 \\cong S_3$: the elements on which $\\varphi$ and $\\psi$ agree form a subgroup containing $r$ and $s$, so $\\varphi = \\psi$. Where else: [[grp.cosets.centraliser]]; showing that a subgroup is normal by conjugating its generators ([[grp.cosets.normal-subgroup]]).\n\n**[[tech.check-well-definedness]]: a rule on cosets must give the same value for two names of one coset.** Used in the proof of [[grp.homs.circle-models]] and in Exercise 12, where two rules fail. Where else: [[grp.cosets.quotient-group]]; [[grp.homs.quotient-universal-property]].\n\n**[[tech.split-cases-by-largest-element-order]].** Used in Exercise 13 (an element of order $4$, or every element of order at most $2$). Where else: [[grp.classification.order-8]]; [[grp.pgroups.order-p-squared]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** The false statements were found by dropping one hypothesis at a time: $n = 3$ in [[grp.homs.false-dn-is-sn]], bijectivity in [[grp.homs.false-hom-carries-centre]], the group structure in [[grp.homs.false-monotone-bijection-inverse-monotone]]; their witnesses, with those of the false statement on equal orders and of Exercise 8, are small: $C_4$ and $V_4$, $D_4$ inside $S_4$, the subgroup $\\lbrace e, (1\\,2) \\rbrace$ inside $S_3$, an ordered set with two elements, and in Exercise 8 the sign map on $S_3$ and the group $C_2 \\times S_3$. Where else: [[grp.cosets.false-same-index-isomorphic]]; [[grp.foundations.false-same-order-isomorphic]].\n\n**[[tech.test-against-infinite-groups]].** Used in Exercise 17, where a fact about finite groups (mutual embeddings force an isomorphism) fails for infinite ones, and in the example of the embedding $n \\mapsto 2n$. Where else: [[grp.foundations.false-not-isomorphic-to-proper-subgroup]]; [[grp.zoo.q-and-q-mod-z]].\n\nExercises 2, 3, 6 and 10 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** Homomorphisms and their basic properties ([[grp.homs.homomorphism]]); the order of an element ([[grp.foundations.order-of-element]]); the centre and normal subgroups ([[grp.cosets.centre]], [[grp.cosets.normal-subgroup]]); quotient groups, for $\\mathbb{R}/\\mathbb{Z}$ ([[grp.cosets.quotient-group]]); equivalence relations ([[grp.order.equivalence-and-partition]]); and, as a forward reference used only for concrete groups such as $C_4 \\times C_2$ and $Q_8 \\times C_2$, direct products ([[grp.products.direct-product]]).\n- **Where it was met before.** The definition of an isomorphism and the fact that it preserves orders of elements were first stated in the foundations cluster ([[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-preserves-order]]). The theorem on invariants here generalises the second: it adds the centre, subgroups with their orders, indices and normality, and squares. The false statement that groups of equal order are isomorphic is [[grp.foundations.false-same-order-isomorphic]], with the same witness.\n- **What uses it.** Every later statement of the form \"$G \\cong H$\" in the cluster: the first isomorphism theorem ([[grp.homs.first-isomorphism]]), which also gives a second proof that $\\mathbb{R}/\\mathbb{Z}$ is isomorphic to the circle, without the check that the map is well defined; and automorphisms ([[grp.homs.automorphism-group]]), which are the isomorphisms of a group with itself; by Exercise 7, the isomorphisms from $D_3$ to $S_3$ are as many as the automorphisms of $S_3$.\n- **What it contrasts with.** Cayley's theorem ([[grp.permutations.cayley]]) embeds $D_3$ in $S_6$ through its action on itself; the action on corners embeds it in $S_3$, onto. For ordered sets, the inverse of a bijection that preserves the order need not preserve it ([[grp.order.order-isomorphism]]), and so an isomorphism of ordered sets is defined differently from an isomorphism of groups.\n- **What it is easily confused with.** Equal order, equal counts of elements by order, and the existence of a bijection fixing $e$ are each weaker than being isomorphic; each is a false statement above with a witness. Being normal is a property of a subgroup's position, not of its isomorphism type (Exercise 10).\n- Conditions that determine a group up to isomorphism, as in the example of $Q_8$, are made systematic by presentations ([[grp.free.presentation]]).\n\n## Check record\n\nWritten on 2026-12-04 and attacked twice, both times on 2026-12-04. In each round a second agent, given only the text, examined every unit and tried to break it. Round 1 recomputed the group $G_3$ of Exercise 16, the unitriangular group over $\\mathbb{Z}/3$ and the permutation products of Case 1 and Exercise 6, checked the rest by hand, found no false mathematics and no wrong answer, and raised 13 objections. Round 2 re-derived every unit added or changed in round 1 and found it sound: the pair with all $36$ table entries, the definition [[grp.homs.isomorphic-groups]] with its remark on classes, both proofs that $D_3 \\cong S_3$ and their comparison, [[grp.homs.false-same-order-isomorphic]], [[grp.homs.false-dn-is-sn]], and Exercises 7, 15 and 17; so each of these was attacked in round 2 as well. It also rechecked Exercises 1, 6, 11 and 16, the unitriangular witness, the example on $Q_8$, parts 2 and 5 of Proof A of the theorem on invariants and the models of the circle, found no error and no gap, and raised 4 small objections. All 17 objections are answered below; none is open, so no unit is marked `disputed`. Every unit is marked `attacked`.\n\n**Objections of round 1 and how they were answered.**\n\n1. `x.grp.homs.isomorphisms.15`, gap. The order of the lines was not unique: the line \"every rational number is an integer multiple of $q$\" only restated the line before it, and the line \"$q \\ne 0$\" followed from either, so two orders were valid and the solution's claim that one needed the other was false. *Fixed:* the restating line was merged into the line it restated, the line \"$q \\ne 0$\" now states that it uses that every rational is a multiple of $q$, and the lines were relettered. The answer is now B, D, E, A, F with C and G left out, and the solution says why each line must follow the ones before it.\n2. `x.grp.homs.isomorphisms.17`, gap. Part (b) concluded \"not isomorphic\" from \"an isomorphism carries doubles to doubles\", which does not stop a non-double going to a double. *Fixed:* the solution now says that $f$ maps the doubles onto the doubles (part 6) and is injective, so $x$ is a double exactly when $f(x)$ is; with part 2 this carries an element of order $2$ that is not a double to one in $H$, and $H$ has none.\n3. `grp.homs.d3-is-s3.proof-faithful-action-and-count`, gap. Titled as a proof of both parts, it did not derive the formula $\\varphi(s^i r^k) = (2\\,3)^i (1\\,2\\,3)^k$ of part 1, and the comparison said it did not produce the formula. *Fixed:* the proof now reads off $\\varphi(r)$ and $\\varphi(s)$ and derives the formula from the normal form and the homomorphism property; [[grp.zoo.dn]] is added to its Uses, and the comparison now says how Proof B gets the formula.\n4. `grp.homs.isomorphic-groups`, gap. The remark on why isomorphism classes are not sets claimed this for any group but argued it only for the trivial group. *Fixed:* the remark now shows, by carrying the operation of $G$ along a bijection that puts a given set $x$ in place of $e$, that every set is an element of some group isomorphic to $G$.\n5. `x.grp.homs.isomorphisms.07` and the techniques section, unclear. The techniques paragraph said the image is all of $S_3$ because it is a subgroup containing a generating set, while the solution used a count; [[tech.check-on-generators]] was tagged but not used. *Fixed:* the paragraph now describes the count; the tag was removed from Exercise 7, whose solution now cites [[grp.cosets.lagrange]] and the proof that an image is a subgroup. The move of [[tech.check-on-generators]] is now made where it belongs, at the end of Proof A that $D_3 \\cong S_3$ (the elements on which $\\varphi$ and $\\psi$ agree form a subgroup containing $r$ and $s$), and it has its own paragraph in the techniques section.\n6. Front matter, nit. Several prerequisites used in the lesson were missing from `assumes`, and the reason for Lagrange's theorem omitted Exercise 7. *Fixed:* added [[grp.cosets.prime-order-cyclic]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign]], [[grp.zoo.v4]], [[grp.zoo.d4]], [[grp.zoo.heisenberg-p]] and [[grp.foundations.transport-of-structure]], each with a reason; Exercise 7 added to the reason for Lagrange's theorem. *Corrected in round 2:* this record first said that each reason lists the units that use the prerequisite. Round 2 showed that several reasons were incomplete and that direct products were used without being assumed (round-2 objection 1).\n7. `grp.homs.false-same-order-isomorphic`, nit. \"A group of prime order is cyclic\" was given as the reason for order $1$, which is not prime. *Fixed:* order $1$ now has its own reason, and the \"no smaller witness\" sentence says that every order below $4$ is $1$ or a prime.\n8. `grp.homs.false-dn-is-sn`, nit. The witness needed the corners labelled in order round the square, and the labelling was not stated. *Fixed:* the labelling, and which corners are neighbours and which opposite, is now stated.\n9. Comparison of the two proofs that $D_3 \\cong S_3$, nit. The claim that Proof A applies to any group of order $6$ with such generators needed the distinctness of the six products $s^i r^k$, which Proof A took from the data sheet on $D_n$. *Fixed:* the comparison now gives the step: the six products are closed under multiplication, so they are the whole group, and there are $6$ elements.\n10. `x.grp.homs.isomorphisms.17`, nit. \"For groups it holds only with finiteness\" could be read as \"never for infinite groups\", which is false. *Fixed:* now \"the hypothesis that $G$ and $H$ are finite cannot be dropped, by part (b)\".\n11. `x.grp.homs.isomorphisms.17`, nit. The form was `example-hunt`, but part (a) is a proof. *Fixed:* the form is now `prove`; part (b) also ends in a proof that the two groups found are not isomorphic. The lesson keeps eight forms, with `example-hunt` in Exercise 10.\n12. Techniques section, paragraph on searching small groups and dropping a hypothesis, nit. The list of witnesses left out the two-element ordered set and $C_2 \\times S_3$. *Fixed:* the list now also names the two-element ordered set and $C_2 \\times S_3$. *Corrected in round 2:* this record first said that the list names every witness of the false statements. It does not: it names the witnesses of the three statements with a dropped hypothesis, of the false statement on equal orders and of Exercise 8, and it leaves out the $27$-element witness of [[grp.homs.false-same-order-profile-isomorphic]], which is not small (round-2 objection 4).\n13. `grp.homs.pair-triangle-and-powers-of-two`, nit. The prompt asked for the multiplication table of the first group, but Case 1 gave only the correspondence with permutations. *Fixed:* Case 1 now gives the full multiplication table of the six symmetries, the prompt says which tables to use, and the answer says what relabelling the table gives.\n\n**Objections of round 2 and how they were answered.** Round 2 judged round-1 objections 1 to 5 and 7 to 13 properly resolved, and objection 6 only partly; the rest of it is round-2 objection 1.\n\n1. Front matter `assumes`, nit. Several reasons were incomplete: [[grp.zoo.dn]] named only Proof A, though Proof B and Exercises 6, 7 and 11 use the normal form; [[grp.zoo.q8]] left out the example of telling groups apart, Exercise 5(c) and Exercise 16; [[grp.zoo.v4]] left out Exercise 5(d); [[grp.zoo.d4]] left out [[grp.homs.false-dn-is-sn]]. Direct products were used (Exercise 8(c), Exercise 16) but neither assumed nor defined. *Fixed:* the four reasons are completed; [[grp.products.direct-product]] is added to `assumes` as a forward reference used only for concrete groups, with every place that uses it; Exercise 8(c) and the statement of Exercise 16 now say that pairs are multiplied coordinate by coordinate and cite it; the Connections line on what the lesson uses names it.\n2. `x.grp.homs.isomorphisms.10`, unclear. More than one answer is right, and the solution gave only one, so a marker following a rule could reject a right answer. *Fixed:* the answer now states the marking rule (the normal subgroup must be $V$; the other may be any of the three Klein four-subgroups $W_{12}$, $W_{13}$, $W_{14}$ that contain a transposition), and a new paragraph proves that no other pair is an answer, from the list of normal subgroups of $S_4$ and from which elements of order $2$ commute. While making this fix, the \"Where else\" line was found to cite [[grp.permutations.normal-subgroups-of-sn]], which is about $n \\ge 5$; it now cites [[grp.permutations.normal-subgroups-of-s4]], and the solution cites the same unit. The script now asserts the full set of answers.\n3. Techniques section and `x.grp.homs.isomorphisms.13`, nit. Exercise 13 tells $C_4$ from $V_4$ by an element of order $4$, but neither its Techniques line nor the paragraph on [[tech.distinguish-by-an-invariant]] listed it. *Fixed:* Exercise 13 is added to both.\n4. Check record, round-1 item 12, nit. It claimed that the techniques paragraph names every witness of the false statements, which is not so. *Fixed:* item 12 is corrected above to say which witnesses the paragraph names; leaving out the $27$-element witness is right for a list of small witnesses.\n\n**The mark `script` after round 2.** A unit is marked `script` only if the script asserts every concrete claim in it. The answer of a find-flaw or order-lines exercise, and a proof of a general statement, are not things a script asserts; instances of them may be, and are listed below as instances. On this rule `script` was removed from the examples [[grp.homs.eg-telling-groups-apart]] (the row on $\\mathbb{Z}$ and $\\mathbb{Q}$), [[grp.homs.eg-quaternion-by-conditions]] (a statement about every group with the conditions), [[grp.homs.eg-embedding-onto-image]] (the infinite group $\\mathbb{Z}$, and the remark on finite groups) and [[grp.homs.eg-r-mod-z-as-interval]] (real numbers); from [[grp.homs.false-same-order-isomorphic]] (that no witness has fewer than $4$ elements is argued for all groups of those orders) and [[grp.homs.false-dn-is-sn]] ($2n < n!$ for every $n \\ge 4$); and from Exercises 5 (part (a) is about every group with $5$ elements), 6 (find-flaw), 8 (proofs), 12 (maps on $\\mathbb{R}/\\mathbb{Z}$) and 16 (part (c) argues about every group of order below $16$). Proof A that $D_3 \\cong S_3$ keeps the mark: it is about two particular groups of six elements, and the script asserts its conclusion and each of its computations.\n\n**Script.** `checks/isomorphisms.py` computes in explicit models (permutations as tuples composed right to left, the symmetries of the triangle and the square as rotation and reflection matrices, $Q_8$ as signed quaternion units, products of cyclic groups as tuples, the unitriangular group over $\\mathbb{Z}/3$ as triples). It asserts every concrete claim of the units marked `script`:\n\n- the pair: the six corner permutations, the product $(1\\,2\\,3)(2\\,3) = (1\\,2)$ and $rs = sr^2$, every entry of the table of the six symmetries and of its relabelling by permutations, and that $k \\mapsto 2^k$ is a bijective homomorphism from $\\mathbb{Z}/4$ to the units modulo $5$ with the tables shown;\n- Proof A that $D_3 \\cong S_3$: $\\sigma^2 = \\rho^3 = e$ and $\\sigma\\rho\\sigma^{-1} = \\rho^{-1}$; the product formula $(\\ast)$ in $S_3$ for all $36$ pairs, and in $D_3$ for all $36$ pairs in the matrix model, with $s r^k s^{-1} = r^{-k}$; the six values, distinct; and that $\\psi$ agrees with the corner map on all six elements;\n- the false statements on equal counts of orders (product rule against matrix multiplication, the power formula for $n \\le 30$, which covers every $n \\ge 1$ because both sides depend only on $n$ modulo $3$, the order counts, and the non-commuting pair), on bijections of $C_4$ (the failing product, and that exactly two of the six bijections fixing $e$ are automorphisms) and on centres ($Z(S_3) = \\lbrace e \\rbrace$ and the two products);\n- Exercises 1 (the five rows of counts), 4 (the three groups of units and the stated isomorphisms), 7 (by testing all $720$ bijections from $D_3$ to $S_3$), 10 (all $30$ subgroups of $S_4$; the normal ones; that the pairs of isomorphic subgroups, one normal and one not, are exactly $V$ with each of $W_{12}$, $W_{13}$, $W_{14}$) and 11 (all subgroups of $D_4$ and $Q_8$, by testing every subset).\n\nIt also asserts instances only, which do not earn the mark: the four rows that tell groups apart, for the finite groups; the three equations in $Q_8$, the product formula against quaternion multiplication, and the $C_2$ witness; the embeddings of $C_2$ in $S_3$ and of $S_3$ in $S_4$, and $n \\mapsto 2n$ on a range of integers; the interval model on rationals with denominator at most $12$; the element orders in $C_4$ and $V_4$, and that $2, 3, 5, 7$ are prime; that $(1\\,2)$ is not in the image of $D_4$ in $S_4$, and $2n < n!$ and the injectivity of the corner map for $4 \\le n \\le 12$; the witnesses of Exercise 5; the products in the steps of Exercise 6, and the product that its wrong step computed; the witnesses of Exercise 8; the witness numbers of Exercise 12; and in Exercise 16, that $G_3$ is a group, the order counts, centres and squares of the three groups, and the order counts of models of the groups of each order from $4$ to $14$ that has more than one group.\n\nThe general proofs, the circle and its matrices, Proof B that $D_3 \\cong S_3$, and Exercises 2, 3, 9, 13, 14, 15 and 17 are not checked by the script."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-triangle-and-powers-of-two",
+    "grp.homs.isomorphic-groups",
+    "grp.homs.inverse-of-isomorphism",
+    "grp.homs.isomorphism-equivalence",
+    "grp.homs.isomorphism-invariants",
+    "grp.homs.d3-is-s3",
+    "grp.homs.circle-models",
+    "grp.homs.inverse-of-isomorphism.proof-pull-back-through-f",
+    "grp.homs.isomorphism-equivalence.proof-identity-inverse-composite",
+    "grp.homs.isomorphism-invariants.proof-transport-each-property",
+    "grp.homs.isomorphism-invariants.proof-divisibility-both-ways",
+    "grp.homs.d3-is-s3.proof-normal-form-and-relation",
+    "grp.homs.d3-is-s3.proof-faithful-action-and-count",
+    "grp.homs.circle-models.proof-explicit-maps",
+    "grp.homs.eg-telling-groups-apart",
+    "grp.homs.eg-quaternion-by-conditions",
+    "grp.homs.eg-embedding-onto-image",
+    "grp.homs.eg-r-mod-z-as-interval",
+    "grp.homs.false-same-order-isomorphic",
+    "grp.homs.false-same-order-profile-isomorphic",
+    "grp.homs.false-bijection-is-isomorphism",
+    "grp.homs.false-dn-is-sn",
+    "grp.homs.false-hom-carries-centre",
+    "grp.homs.false-monotone-bijection-inverse-monotone",
+    "x.grp.homs.isomorphisms.01",
+    "x.grp.homs.isomorphisms.02",
+    "x.grp.homs.isomorphisms.03",
+    "x.grp.homs.isomorphisms.04",
+    "x.grp.homs.isomorphisms.05",
+    "x.grp.homs.isomorphisms.06",
+    "x.grp.homs.isomorphisms.07",
+    "x.grp.homs.isomorphisms.08",
+    "x.grp.homs.isomorphisms.09",
+    "x.grp.homs.isomorphisms.10",
+    "x.grp.homs.isomorphisms.11",
+    "x.grp.homs.isomorphisms.12",
+    "x.grp.homs.isomorphisms.13",
+    "x.grp.homs.isomorphisms.14",
+    "x.grp.homs.isomorphisms.15",
+    "x.grp.homs.isomorphisms.16",
+    "x.grp.homs.isomorphisms.17"
+  ]
+}

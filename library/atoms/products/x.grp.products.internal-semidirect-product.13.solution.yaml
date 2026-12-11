@@ -1,0 +1,27 @@
+id: x.grp.products.internal-semidirect-product.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $G = C_4 \times C_2$, $N_1 = \langle (0, 1) \rangle$, $N_2 = \langle (2, 0) \rangle$. (b) $G = C_4 \times C_2 \times C_2$, $N_1 = H_2 = C_4 \times 0 \times 0$, $N_2 = H_1 = 0 \times C_2 \times C_2$.
+
+  (a) Both subgroups have order $2$ and are normal, $G$ being abelian. $N_1$ has the complement $\langle (1, 0) \rangle$, which has order $4$ and does not contain $(0, 1)$. A complement of $N_2$ would be a subgroup of order $4$ not containing $(2, 0)$. The subgroups of order $4$ are $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$, which contain $2(1, 0) = 2(1, 1) = (2, 0)$, and the set $\lbrace (0,0), (2,0), (0,1), (2,1) \rbrace$ of elements of order at most $2$; all three contain $(2, 0)$. So $N_2$ has no complement.
+
+  (b) In an abelian group every subgroup is normal. $N_1 \cap H_1 = \lbrace 0 \rbrace$ and $N_1 + H_1 = G$, so $G = N_1 \rtimes H_1$ (indeed a direct product), and likewise with the roles exchanged. $N_1 \cong C_4$ and $N_2 \cong V_4$ have order $4$ and are not isomorphic, and the complements are the same two groups the other way round.
+
+  So neither the isomorphism type of a normal subgroup decides whether it has a complement, nor does the order of the normal factor decide the factors.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 840
+  last: 862
+solves: x.grp.products.internal-semidirect-product.13
+techniques: []
+references:
+- grp.products.eg-d4-two-ways
+- grp.products.false-factor-unique-as-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Both parts are found by listing the subgroups of small abelian groups.
+  related_uses:
+  - '[[grp.products.eg-d4-two-ways]] gives two non-isomorphic normal factors with the same complement;
+    [[grp.products.false-factor-unique-as-subgroup]] for direct factors.'

@@ -1,0 +1,39 @@
+id: grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on normal subgroups: translate an orbit.**
+
+  *Idea.* Moving the whole orbit $N \cdot x$ by $g$ gives the orbit of $g \cdot x$ under $g N g^{-1}$, and that subgroup is $N$ again. A transitive group can move any point to any other, so it can move any orbit of $N$ onto any other.
+
+  *Statement 1.* Let $g \in G$ and $x \in X$. For $n \in N$, $g \cdot (n \cdot x) = (gn) \cdot x = (g n g^{-1}) \cdot (g \cdot x)$ by the second axiom. As $n$ runs through $N$, $g n g^{-1}$ runs through $g N g^{-1}$, which is $N$ because $N$ is normal ([[grp.cosets.normal-subgroup]]). Hence
+
+  $$g \cdot (N \cdot x) = \lbrace (g n g^{-1}) \cdot (g \cdot x) : n \in N \rbrace = \lbrace m \cdot (g \cdot x) : m \in N \rbrace = N \cdot (g \cdot x) .$$
+
+  So $g$ sends each orbit of $N$ onto an orbit of $N$. The rule $g \cdot (N \cdot x) = N \cdot (g \cdot x)$ is an action on the set of orbits of $N$: it is the image of a set under the map $y \mapsto g \cdot y$, so it depends only on the orbit and not on the point $x$ naming it, and the two axioms hold because they hold for points. Given two orbits $N \cdot x$ and $N \cdot y$, transitivity gives $g$ with $g \cdot x = y$, so $g$ carries the first orbit to the second; the action on orbits is transitive.
+
+  *Statement 2.* The map $y \mapsto g \cdot y$ is a bijection of $X$, with inverse $y \mapsto g^{-1} \cdot y$, so it restricts to a bijection from $N \cdot x$ onto its image $N \cdot (g \cdot x)$. With $g$ chosen as above, any two orbits of $N$ are in bijection.
+
+  *Statement 3.* By [[grp.actions.orbit-stabiliser-index]] applied to the action of $N$, the orbit $N \cdot x$ has $[N : N_x]$ points, and $N_x$ is the set of elements of $N$ fixing $x$, which is $N \cap G_x$. If $X$ is finite, the orbits of $N$ partition $X$ ([[grp.actions.orbits-partition]]) into, say, $m$ orbits of a common size $k$, so $|X| = mk$ and $k$ divides $|X|$. If $N$ is finite, $k = |N \cdot x|$ divides $|N|$ by the same theorem. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 302
+  last: 319
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]].'
+legacy_target: grp.actions.normal-subgroup-orbits-equal-size
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbits-partition
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]].'
+  packaging:
+  - Direct.

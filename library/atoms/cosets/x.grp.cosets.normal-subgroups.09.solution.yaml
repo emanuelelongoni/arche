@@ -1,0 +1,43 @@
+id: x.grp.cosets.normal-subgroups.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) and (d) are normal; (b), (c) and (e) are not.
+
+  (a) $\lambda I$ commutes with every matrix, so every scalar matrix is central in $GL_n(\mathbb{Q})$, and part 2 of [[grp.cosets.abelian-all-normal]] applies.
+
+  (d) $\det$ is a homomorphism from $GL_n(\mathbb{Q})$ to the non-zero rationals under multiplication, and $SL_n(\mathbb{Q})$ is its kernel; directly, $\det(P A P^{-1}) = \det A$.
+
+  For (b), (c) and (e) it is enough to find, for $n = 2$, a matrix $X$ in the subgroup and $P \in GL_2(\mathbb{Q})$ with $P X P^{-1}$ outside it. For larger $n$, put $X$ and $P$ in the top left corner of an $n \times n$ matrix with the identity in the bottom right corner and zeros elsewhere: such block matrices multiply block by block, so $P X P^{-1}$ is the same $2 \times 2$ block, and the block matrix of $X$ lies in the subgroup.
+
+  (b) $P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $X = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$: $P X P^{-1} = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, not diagonal.
+
+  (c) $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $X = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$: $P X P^{-1} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, not upper triangular.
+
+  (e) $P = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$, $X = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, the quarter turn, with $X X^{\mathsf T} = I$: $P X P^{-1} = \begin{pmatrix} 0 & -2 \\ \tfrac12 & 0 \end{pmatrix}$, whose first column has length $\tfrac12$, so it is not orthogonal.
+
+  The hypotheses matter. For $n = 1$ the group is abelian and every subgroup is normal. Over the field with two elements the only invertible diagonal matrix is $I$, so (b) becomes the trivial subgroup, which is normal.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 605
+  last: 632
+solves: x.grp.cosets.normal-subgroups.09
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]] for (d). The other parts use no registered technique: each
+    non-normal case is settled by one explicit conjugate.'
+references:
+- grp.cosets.abelian-all-normal
+- grp.linear.centre-of-gl
+- grp.linear.sl-normal-in-gl
+- grp.linear.unitriangular-normal-in-triangular
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]] for (d). The other parts use no registered technique: each non-normal
+    case is settled by one explicit conjugate.'
+  related_uses:
+  - That $SL_n$ is normal is [[grp.linear.sl-normal-in-gl]], and that the scalars are the whole centre
+    is [[grp.linear.centre-of-gl]]. The upper triangular group is not normal, but it contains the unitriangular
+    group as a normal subgroup ([[grp.linear.unitriangular-normal-in-triangular]]).

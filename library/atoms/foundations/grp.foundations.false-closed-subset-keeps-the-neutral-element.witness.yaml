@@ -1,0 +1,16 @@
+id: grp.foundations.false-closed-subset-keeps-the-neutral-element.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The positive integers form a subset of the monoid $(\mathbb{Z}, +)$ closed under addition. They do not contain $0$, and they have no neutral element of their own: $1 + e = 1$ forces $e = 0$.
+
+  *Where the argument fails.* [[grp.foundations.closed-subset]] passes on laws that are equations required for all elements. "There is an element $e$ with $e + b = b = b + e$ for all $b$" is a law of another sort: the element it provides for $\mathbb{Z}$ need not lie in the subset. If the neutral element is named as a nullary operation and the subset is required to be closed under it as well, the law becomes a family of equations and is inherited. This is why the definition of a subgroup asks for $e$, or for a non-empty subset closed under inverses as well as products, from which $e = h h^{-1}$ follows ([[grp.foundations.subgroup]]). A closed subset can even be a monoid with a neutral element different from that of the whole (Exercise 12).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 413
+  last: 421
+refutes: grp.foundations.false-closed-subset-keeps-the-neutral-element
+references:
+- grp.foundations.closed-subset
+- grp.foundations.subgroup

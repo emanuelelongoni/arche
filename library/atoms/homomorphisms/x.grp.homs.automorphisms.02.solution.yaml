@@ -1,0 +1,40 @@
+id: x.grp.homs.automorphisms.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) In an abelian group $g x g^{-1} = x g g^{-1} = x$, so every $c_g$ is the identity.
+
+  (b) $C_3$: $\operatorname{Inn}(C_3)$ is trivial by (a), but inversion is an automorphism moving the generator.
+
+  (c) If $G$ is not abelian, $\operatorname{Inn}(G)$ is not trivial and not cyclic ([[grp.homs.inn-not-cyclic]]). A group with $2$ or $3$ elements has prime order and is cyclic ([[grp.cosets.prime-order-cyclic]]). So $\operatorname{Inn}(G)$ has at least $4$ elements, possibly infinitely many. Four is attained, by $D_4$ and $Q_8$.
+
+  (d) $c_{(1\,2)}$ fixes $(1\,2)$, but it sends $(1\,3)$ to $(2\,3)$ by relabelling, so it is not the identity. In fact the automorphisms fixing $(1\,2)$ are exactly the identity and $c_{(1\,2)}$. By [[grp.homs.aut-of-s3]] every automorphism is $c_\sigma$ for exactly one $\sigma \in S_3$, and by relabelling $c_\sigma$ fixes $(1\,2)$ exactly when $(\sigma(1)\,\sigma(2)) = (1\,2)$, that is when $\sigma$ maps $\lbrace 1, 2 \rbrace$ onto itself, so $\sigma = e$ or $\sigma = (1\,2)$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 580
+  last: 606
+solves: x.grp.homs.automorphisms.02
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.rule-out-cyclic-central-quotient]], in (c); [[tech.conjugate-by-relabelling]], in
+    (d).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], in (c); [[tech.conjugate-by-relabelling]], in
+    (d).'
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.prime-order-cyclic
+- grp.homs.aut-of-s3
+- grp.homs.inn-not-cyclic
+- grp.pgroups.order-p-squared
+- tech.conjugate-by-relabelling
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], in (c); [[tech.conjugate-by-relabelling]], in (d).'
+  related_uses:
+  - '[[grp.cosets.central-quotient-not-prime]], the same fact in the language of quotients; [[grp.pgroups.order-p-squared]],
+    where it shows that a group of order $p^2$ is abelian.'

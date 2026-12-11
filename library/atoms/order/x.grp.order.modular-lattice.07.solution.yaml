@@ -1,0 +1,28 @@
+id: x.grp.order.modular-lattice.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 3.
+
+  The product $AB$ is the join of $A$ and $B$ only when $AB = BA$ ([[grp.order.join-of-subgroups]], statement 3); in general the join is the set of all products $a_1 b_1 a_2 b_2 \cdots$ of any length. In $D_4$, $\langle s \rangle \langle rs \rangle = \lbrace e, s, rs, r^3 \rbrace$ is not even a subgroup, while $\langle s \rangle \vee \langle rs \rangle = D_4$. Step 2 is correct ([[grp.cosets.dedekind-law]]), and steps 4 and 5 follow from 2 and 3. The claim is false ([[grp.order.false-subgroup-lattice-modular]]). With "any two of $H$, $K$, $K \cap L$ permute" added to step 1, step 3 becomes correct for the joins used, and the argument is Proof A of [[grp.order.modular-lattice]].
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 932
+  last: 955
+solves: x.grp.order.modular-lattice.07
+techniques: []
+references:
+- grp.cosets.dedekind-law
+- grp.order.false-lattice-complement-is-group-complement
+- grp.order.false-subgroup-lattice-modular
+- grp.order.join-of-subgroups
+- grp.order.modular-lattice
+- x.grp.order.lattice.08
+annotations:
+  technique_note:
+  - None from the registry. Each step is checked against the statement it cites.
+  related_uses:
+  - The same slip, a product of subgroups taken for their join, is the flaw in [[x.grp.order.lattice.08]]
+    with union in place of product, and the witness of [[grp.order.false-lattice-complement-is-group-complement]]
+    turns on it.

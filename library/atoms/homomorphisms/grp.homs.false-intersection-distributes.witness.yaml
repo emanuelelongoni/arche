@@ -1,0 +1,16 @@
+id: grp.homs.false-intersection-distributes.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $V_4 = \lbrace e, a, b, ab \rbrace$ be the Klein four-group, in which $a$, $b$ and $ab$ have order $2$ ([[grp.zoo.v4]]). Take $X = \lbrace e, ab \rbrace$, $Y = \lbrace e, a \rbrace$ and $Z = \lbrace e, b \rbrace$. Then $YZ = \lbrace e, a, b, ab \rbrace = V_4$, so $X \cap YZ = X$, which has two elements; but $X \cap Y = X \cap Z = \lbrace e \rbrace$, so the right side is $\lbrace e \rbrace$.
+
+  *Where the argument fails.* An element $ab$ of $X \cap YZ$ is a product of an element of $Y$ and an element of $Z$, but neither factor need lie in $X$. The rule that is true is Dedekind's law ([[grp.cosets.dedekind-law]]): if $Z \le X$ then $X \cap YZ = (X \cap Y)Z$, since then from $x = yz \in X$ and $z \in X$ one gets $y = xz^{-1} \in X$. In the butterfly the factor $A \cap B_0$ lies inside $C$, which is exactly the containment Dedekind's law asks for.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 410
+  last: 418
+refutes: grp.homs.false-intersection-distributes
+references:
+- grp.cosets.dedekind-law
+- grp.zoo.v4

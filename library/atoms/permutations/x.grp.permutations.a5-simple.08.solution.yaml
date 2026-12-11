@@ -1,0 +1,33 @@
+id: x.grp.permutations.a5-simple.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  The centre $Z(G)$ is a normal subgroup of $G$ ([[grp.cosets.centre]]). By hypothesis it contains an element other than $e$, so $Z(G) \ne \lbrace e \rbrace$, and since $G$ is simple, $Z(G) = G$. So $G$ is abelian.
+
+  In an abelian group every subgroup is normal, because $g h g^{-1} = h$. So $G$, being simple, has no subgroups other than $\lbrace e \rbrace$ and $G$.
+
+  Choose $x \in G$ with $x \ne e$; a simple group is not trivial, so there is one. The subgroup $\langle x \rangle$ is not $\lbrace e \rbrace$, so $\langle x \rangle = G$.
+
+  *$x$ has finite order.* Suppose not. The subgroup $\langle x^2 \rangle$ is not $\lbrace e \rbrace$, because $x^2 \ne e$. It is not $G$ either: if $x \in \langle x^2 \rangle$, then $x = x^{2k}$ for some integer $k$, so $x^{2k - 1} = e$ with $2k - 1 \ne 0$, and $x$ would have finite order. That contradicts the last paragraph. So $x$ has finite order $n$, and $|G| = n > 1$.
+
+  *$n$ is prime.* Suppose $n = ab$ with $1 < a < n$ and $1 < b < n$. The element $x^a$ has order $n / \gcd(n, a) = b$ ([[grp.foundations.order-of-power]]), so $\langle x^a \rangle$ is a subgroup of order $b$, neither $\lbrace e \rbrace$ nor $G$. That is again a contradiction. So $n$ has no such factorisation, and $n$ is prime. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 682
+  last: 703
+solves: x.grp.permutations.a5-simple.08
+techniques: []
+references:
+- grp.cosets.centre
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.simple-abelian
+annotations:
+  technique_note:
+  - 'None from the registry. The definition of a simple group is applied to three normal subgroups in
+    turn: the centre, $\langle x^2 \rangle$ and $\langle x^a \rangle$.'
+  related_uses:
+  - This is [[grp.homs.simple-abelian]] reached from a weaker hypothesis. Read the other way, it says
+    that a simple group whose order is not a prime has trivial centre; for $A_5$ that is checked directly
+    in Proof C and again in Exercise 9. The subgroups of a cyclic group are listed in [[grp.foundations.subgroups-of-cyclic]].

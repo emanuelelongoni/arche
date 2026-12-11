@@ -1,0 +1,31 @@
+id: x.grp.free.cyclic-reduction.03.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Length $2$: $12$ words in $8$ classes. Length $3$: $28$ words in $12$ classes.
+
+  There are $4$ letters. *Length 2.* A word $y_1 y_2$ is reduced when $y_2 \ne y_1^{-1}$ and cyclically reduced under the same condition: $4 \cdot 3 = 12$ words. By [[grp.free.conjugacy-in-free-groups]] two of them are conjugate exactly when one is a rotation of the other. The four words $a^2$, $a^{-2}$, $b^2$, $b^{-2}$ are their own only rotation; each of the other $8$ words $y_1 y_2$ with $y_1 \ne y_2$ has the two rotations $y_1 y_2$ and $y_2 y_1$. So there are $4 + 8/2 = 8$ classes.
+
+  *Length 3.* Reduced words: $4 \cdot 3 \cdot 3 = 36$. Of these, the ones with $y_3 = y_1^{-1}$: choose $y_1$ ($4$ ways), then $y_2 \ne y_1^{-1}$; the word is reduced exactly when also $y_1^{-1} \ne y_2^{-1}$, that is $y_2 \ne y_1$, leaving $2$ choices. So $8$ are not cyclically reduced and $28$ are. By [[grp.free.rotations-of-a-word]] the number of rotations of a word of length $3$ is a divisor $d$ of $3$, with $d = 1$ exactly for $y^3$. So the $4$ words $a^3, a^{-3}, b^3, b^{-3}$ form $4$ classes and the other $24$ fall into classes of $3$: $4 + 8 = 12$ classes.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 587
+  last: 604
+solves: x.grp.free.cyclic-reduction.03
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.actions.orbit-counting
+- grp.free.conjugacy-in-free-groups
+- grp.free.eg-small-free-groups
+- grp.free.rotations-of-a-word
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The count of reduced words of length $k$, $4 \cdot 3^{k-1}$, in [[grp.free.eg-small-free-groups]];
+    counting words up to rotation is counting orbits of a cyclic group, for which [[grp.actions.orbit-counting]]
+    gives a formula.

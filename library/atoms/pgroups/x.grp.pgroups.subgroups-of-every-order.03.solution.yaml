@@ -1,0 +1,27 @@
+id: x.grp.pgroups.subgroups-of-every-order.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $N$ is the union of the cosets of $Z$ that are elements of $\overline{N}$; there are $p^{k-1}$ of them, they are pairwise disjoint, and each has $p$ elements.
+
+  Why $N$ is that union: if $g \in N$ then $g \in gZ$ and $gZ \in \overline{N}$. Conversely, if $gZ \in \overline{N}$ and $h \in gZ$, then $hZ = gZ$, so $h \in N$. Distinct cosets of $Z$ are disjoint, and $x \mapsto gx$ is a bijection from $Z$ onto $gZ$, so each coset has $|Z| = p$ elements ([[grp.cosets.coset]]).
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 403
+  last: 423
+solves: x.grp.pgroups.subgroups-of-every-order.03
+techniques: []
+references:
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.homs.correspondence
+annotations:
+  technique_note:
+  - None from the registry. The step counts a union of disjoint cosets, the same count as in Lagrange's
+    theorem.
+  related_uses:
+  - The count is the clause of [[grp.homs.correspondence]] saying that a preimage has the order of the
+    subgroup of the quotient multiplied by the order of the subgroup divided by (here $|Z|$), and it is
+    used in every proof of this lesson; [[grp.cosets.lagrange]] makes the same count for all the cosets
+    of a subgroup.

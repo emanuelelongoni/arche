@@ -1,0 +1,40 @@
+id: x.grp.actions.fixed-point-congruence.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $y \in Y$, $g \in G$ and $w \in N$. Because $N$ is normal, $g^{-1} w g \in N$, so it fixes $y$. Then $w \cdot (g \cdot y) = g \cdot ((g^{-1} w g) \cdot y) = g \cdot y$, using the second axiom of an action twice. So $g \cdot y$ is fixed by every element of $N$.
+
+  (b) *Well defined.* If $gN = g'N$ then $g' = g w$ with $w \in N$, and $g' \cdot y = g \cdot (w \cdot y) = g \cdot y$. *Lands in $Y$*: by (a). *Axioms.* $eN \cdot y = y$, and $(gN)(hN) \cdot y = (gh) \cdot y = g \cdot (h \cdot y) = gN \cdot (hN \cdot y)$. *Fixed points.* A point $y \in Y$ is fixed by all of $G/N$ exactly when $g \cdot y = y$ for all $g \in G$. Every point fixed by $G$ is fixed by $N$, so lies in $Y$. So $\operatorname{Fix}_{G/N}(Y) = \operatorname{Fix}_G(X)$.
+
+  (c) Given an action of $G$ on $X$, restrict it to $N$: by hypothesis $|Y| \equiv |X| \pmod p$. By (b) and the hypothesis on $G/N$, $|\operatorname{Fix}_G(X)| = |\operatorname{Fix}_{G/N}(Y)| \equiv |Y| \pmod p$. Together, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$. $\blacksquare$
+
+  (d) Proof B used the centrality of $Z$ twice: in step (i), only to conclude that $Z$ is normal, and in step (iii), to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself, where part (a) shows that normality is enough. So normality is all it needed. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$ ([[grp.cosets.lagrange]]), so strong induction on $n$ gives the theorem. The induction runs only if such an $N$ exists whenever $n \ge 2$, and it does: step (i) of Proof B finds a subgroup $Z$ of order $p$ inside the centre, which is normal, and $Z \ne G$ because $p < p^n$. A group of order $p$ (the case $n = 1$) needs no subgroup at all, since its orbits have size $1$ or $p$, and the case $n = 0$ is the base. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 582
+  last: 606
+solves: x.grp.actions.fixed-point-congruence.11
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].'
+references:
+- grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+- grp.actions.quotient-acts-faithfully
+- grp.cosets.lagrange
+- grp.pgroups.subgroups-of-every-order
+- tech.ask-what-the-proof-used
+- tech.induct-through-the-centre
+- tech.restrict-the-action-to-a-subgroup
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].'
+  related_uses:
+  - '[[grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time]], which this exercise takes
+    apart; [[grp.actions.quotient-acts-faithfully]], where a quotient acts because a normal subgroup fixes
+    every point; [[tech.induct-through-the-centre]] in the cluster on $p$-groups ([[grp.pgroups.subgroups-of-every-order]]).'

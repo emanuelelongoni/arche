@@ -1,0 +1,33 @@
+id: grp.series.complete-normal-subgroup-is-a-direct-factor.proof-build-the-retraction
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B: build the projection onto $N$.**
+
+  *Idea.* Send $g$ to the element of $N$ that acts on $N$ as $g$ does. Because $Z(N) = 1$ there is only one such element, and the rule is a homomorphism that fixes $N$ pointwise.
+
+  For $g \in G$ let $\gamma_g$ be the automorphism $x \mapsto g x g^{-1}$ of $N$. It is inner, so $\gamma_g = \gamma_n$ for some $n \in N$. This $n$ is unique: if $\gamma_n = \gamma_{n'}$ with $n, n' \in N$ then $n'^{-1} n$ commutes with every element of $N$, so $n'^{-1}n \in Z(N) = 1$. Define $\rho(g)$ to be this $n$.
+
+  $\rho$ is a homomorphism: $\gamma_{gh} = \gamma_g \gamma_h = \gamma_{\rho(g)}\gamma_{\rho(h)} = \gamma_{\rho(g)\rho(h)}$ and $\rho(g)\rho(h) \in N$, so by uniqueness $\rho(gh) = \rho(g)\rho(h)$. For $n \in N$, $\rho(n) = n$, again by uniqueness. So $\rho : G \to N$ is a retraction onto the normal subgroup $N$, and by [[grp.products.retraction-gives-direct-factor]] $G = N \times \ker \rho$. Finally $\rho(g) = e$ exactly when $\gamma_g$ is the identity of $N$, that is, when $g \in C_G(N)$. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 463
+  last: 476
+cited_uses:
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for
+    $\gamma_{gh} = \gamma_g\gamma_h$.'
+- atom: grp.products.retraction-gives-direct-factor
+  citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for
+    $\gamma_{gh} = \gamma_g\gamma_h$.'
+legacy_target: grp.series.complete-normal-subgroup-is-a-direct-factor
+references:
+- grp.homs.conjugation-automorphism
+- grp.products.retraction-gives-direct-factor
+annotations:
+  uses_note:
+  - '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for $\gamma_{gh}
+    = \gamma_g\gamma_h$.'
+  packaging:
+  - Direct, by exhibiting the map.

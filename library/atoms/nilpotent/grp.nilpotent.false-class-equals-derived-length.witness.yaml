@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-class-equals-derived-length.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $D_8$, of order $16$: class $3$ ([[grp.nilpotent.eg-groups-of-order-8-and-16]]) and derived length $2$, because $D_8' = \langle r^2 \rangle$ is abelian. A witness needs class at least $3$, by the remark above.
+
+  *Where the argument fails.* The inclusion $G^{(i)} \le \gamma_{i+1}(G)$ is far from equality: $G'' = [G', G']$ brackets $G'$ only with itself, while $\gamma_3 = [G', G]$ brackets it with everything. The correct bound is logarithmic in $c$: [[grp.nilpotent.derived-length-bound]].
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 435
+  last: 443
+refutes: grp.nilpotent.false-class-equals-derived-length
+references:
+- grp.nilpotent.derived-length-bound
+- grp.nilpotent.eg-groups-of-order-8-and-16

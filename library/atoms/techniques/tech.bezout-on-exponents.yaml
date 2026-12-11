@@ -1,0 +1,31 @@
+id: tech.bezout-on-exponents
+kind: technique
+cluster: techniques
+status: draft
+body: 'When k is coprime to the order n, write 1 = ak + bn and raise an element to both sides: the element
+  is a power of its own k-th power, so k-th roots exist and are unique, and an element of order mn with
+  m and n coprime splits into commuting parts of orders m and n.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.bezout-on-exponents
+  name: Bezout on exponents
+  move: 'When k is coprime to the order n, write 1 = ak + bn and raise an element to both sides: the element
+    is a power of its own k-th power, so k-th roots exist and are unique, and an element of order mn with
+    m and n coprime splits into commuting parts of orders m and n.'
+  cue: Two coprime integers among the hypotheses, one of them an order and the other an exponent or another
+    order.
+  instances:
+  - grp.foundations.commuting-coprime-orders
+  - grp.foundations.order-of-power
+  - grp.products.crt
+  - grp.abelian.primary-decomposition
+  - grp.solvable.schur-zassenhaus
+  - grp.extensions.burnside-normal-complement
+  near:
+  - tech.squeeze-by-coprime-divisibility
+  - tech.take-least-exponent-and-divide
+  - tech.average-over-the-group
+  - tech.argue-one-prime-at-a-time
+  - tech.compute-order-as-lcm
+references: []

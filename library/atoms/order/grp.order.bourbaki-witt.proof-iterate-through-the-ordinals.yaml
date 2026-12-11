@@ -1,0 +1,33 @@
+id: grp.order.bourbaki-witt.proof-iterate-through-the-ordinals
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the fixed-point theorem (outline): climb through the ordinals.**
+
+  *Idea.* Start at $a$, apply $f$ again and again, and at each limit stage take the supremum of what came before. If $f$ never stopped moving, the climb would inject a well-ordered set too large for $P$ into $P$.
+
+  *Status.* This is an outline: it quotes three facts from the theory of ordinals, which this library has not set up. All three are theorems of ZF, proved without any choice.
+
+  - (O1) The ordinals are well-ordered by $<$; each ordinal $\alpha$ is the set of the ordinals smaller than it; every ordinal $\alpha$ has a successor $\alpha + 1$, the least ordinal above it; an ordinal other than $0$ that is not a successor is a *limit*.
+  - (O2) Transfinite recursion: if $G$ is a rule that assigns a value to every family indexed by an ordinal, then for every ordinal $\gamma$ there is exactly one family $(x_\alpha)_{\alpha < \gamma}$ with $x_\alpha = G\bigl((x_\beta)_{\beta < \alpha}\bigr)$ for every $\alpha < \gamma$.
+  - (O3) Hartogs' lemma: for every set $X$ there is an ordinal $h(X)$ such that no map from $h(X)$ to $X$ is injective.
+
+  *The outline.* Define $x_\alpha$ for $\alpha < h(P)$ by recursion (O2): $x_0 = a$; $x_{\alpha + 1} = f(x_\alpha)$; and, for a limit $\lambda$, $x_\lambda = \sup \lbrace x_\beta : \beta < \lambda \rbrace$ if that set is a chain, and $x_\lambda = a$ otherwise. By induction on $\alpha$ (along the well-ordering of (O1)), $x_\beta \le x_\gamma$ whenever $\beta \le \gamma \le \alpha$: at a successor, $x_{\delta+1} = f(x_\delta) \ge x_\delta$, because $f$ is inflationary; at a limit $\lambda$, the earlier terms form a chain by the induction hypothesis, so $x_\lambda$ is their supremum and lies above each. In particular the second clause at limits is never used, and every $x_\alpha$ lies above $a$.
+
+  Suppose no $x_\alpha$ with $\alpha < h(P)$ were fixed by $f$. Then $x_\alpha < f(x_\alpha)$ for every such $\alpha$, as $f$ is inflationary. For $\beta < \gamma < h(P)$ we have $\beta + 1 \le \gamma$, since $\beta + 1$ is the least ordinal above $\beta$ (O1); so $x_{\beta + 1}$ is defined, and $x_\beta < f(x_\beta) = x_{\beta + 1} \le x_\gamma$. So $\alpha \mapsto x_\alpha$ would be an injective map from $h(P)$ to $P$, against (O3). Hence some $x_\alpha$ is a fixed point, and it lies above $a$. No choice was made: each $x_\alpha$ is determined by the earlier ones. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 255
+  last: 274
+cited_uses:
+- atom: grp.order.supremum
+  citation: (O1), (O2), (O3) as quoted; [[grp.order.supremum]].
+legacy_target: grp.order.bourbaki-witt
+references:
+- grp.order.supremum
+annotations:
+  uses_note:
+  - (O1), (O2), (O3) as quoted; [[grp.order.supremum]].
+  packaging:
+  - Construction by transfinite recursion, then contradiction with Hartogs' lemma.

@@ -1,0 +1,36 @@
+id: grp.order.algebraic-closure-operator.proof-finite-subsets-form-a-directed-family
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on algebraic closure operators.**
+
+  *Idea.* The closures of the finite subsets of $A$ form a directed family whose union contains $A$; conversely, a finite subset of a directed union lies in one member.
+
+  *(a) implies (b).* Let $\mathcal{D}$ be a directed family of closed sets and $U = \bigcup \mathcal{D}$. Let $x \in c(U)$. By (a) there is a finite $F \subseteq U$ with $x \in c(F)$. Each of the finitely many elements of $F$ lies in a member of $\mathcal{D}$, and by directedness, applied once for each further element, all of them lie in one member $D$ (if $F$ is empty, any member will do, since $\mathcal{D}$ is not empty). Then $c(F) \subseteq c(D) = D \subseteq U$ by (C2), so $x \in U$. So $c(U) \subseteq U$, and $U$ is closed by (C1).
+
+  *(b) implies (a).* Let $A \subseteq X$ and $\mathcal{D} = \lbrace c(F) : F \subseteq A \text{ finite} \rbrace$. It is not empty ($F = \varnothing$) and it is directed: $c(F_1)$ and $c(F_2)$ both lie in $c(F_1 \cup F_2)$, by (C2), and $F_1 \cup F_2$ is a finite subset of $A$. Its members are closed, by (C3), so by (b) its union $V$ is closed. Each $a \in A$ lies in $c(\lbrace a \rbrace) \subseteq V$, so $A \subseteq V$ and $c(A) \subseteq c(V) = V$. And $V \subseteq c(A)$, since $c(F) \subseteq c(A)$ for $F \subseteq A$. So $c(A) = V$.
+
+  *(a) implies (c).* Let $\mathcal{R}$ be the set of rules $(F, x)$ with $F$ finite and $x \in c(F)$. A set $B$ is $\mathcal{R}$-closed exactly when $c(F) \subseteq B$ for every finite $F \subseteq B$, that is, when $\bigcup \lbrace c(F) : F \subseteq B \text{ finite} \rbrace \subseteq B$, which by (a) says $c(B) \subseteq B$, that is, $B$ is closed.
+
+  *(c) implies (a).* If the closed sets of $c$ are those of a set of finitary rules, then $c$ is the closure operator of those rules, by statement 3 of [[grp.order.closure-operator]], and statement 3 of [[grp.order.generated-from-below]] gives $c(A) \subseteq \bigcup c(F)$ over finite $F \subseteq A$. The reverse inclusion holds by (C2).
+
+  *(b) implies (d).* A chain is a directed family. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 350
+  last: 367
+cited_uses:
+- atom: grp.order.closure-operator
+  citation: '[[grp.order.closure-operator]], [[grp.order.generated-from-below]].'
+- atom: grp.order.generated-from-below
+  citation: '[[grp.order.closure-operator]], [[grp.order.generated-from-below]].'
+legacy_target: grp.order.algebraic-closure-operator
+references:
+- grp.order.closure-operator
+- grp.order.generated-from-below
+annotations:
+  uses_note:
+  - '[[grp.order.closure-operator]], [[grp.order.generated-from-below]].'
+  packaging:
+  - A cycle of implications, each direct.

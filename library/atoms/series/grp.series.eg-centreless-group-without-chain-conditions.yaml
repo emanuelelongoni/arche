@@ -1,0 +1,20 @@
+id: grp.series.eg-centreless-group-without-chain-conditions
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (a group without Min-n whose factors are unique: $D_\infty \times D_\infty$).** Let $D_\infty = \langle r, s \rangle$ be the infinite dihedral group ([[grp.zoo.infinite-dihedral]]): $r$ has infinite order, $s^2 = e$ and $s r s^{-1} = r^{-1}$. Its elements are the rotations $r^k$ and the reflections $s r^k$.
+
+  - *$D_\infty$ is indecomposable.* Let $N \ne 1$ be a normal subgroup. If $N$ contains a reflection $x = s r^k$, it contains $r x r^{-1} = s r^{k-2}$ and so $x \cdot r x r^{-1} = s r^k s r^{k-2} = r^{-2}$. So $N$ contains a rotation $r^m$ with $m \ne 0$ in every case. Two normal subgroups other than $1$, containing $r^m$ and $r^n$ with $m, n \ne 0$, both contain $r^{mn} \ne e$. By part 1 of [[grp.series.indecomposability-criteria]], $D_\infty$ is indecomposable.
+  - *Its centre is trivial.* A rotation $r^k$ with $k \ne 0$ does not commute with $s$, since $s r^k s^{-1} = r^{-k} \ne r^k$; a reflection $s r^k$ does not commute with $r$, since $r (s r^k) r^{-1} = s r^{k-2}$.
+  - *It does not satisfy Min-n.* The subgroups $\langle r^{2^k} \rangle$, $k \ge 0$, are normal and strictly decreasing.
+
+  So $G = D_\infty \times D_\infty$ has trivial centre and does not satisfy Min-n (its quotient $D_\infty$ does not, and Min-n passes to quotients). Part 2 of the uniqueness theorem and the Krull–Remak–Schmidt theorem do not apply to $G$. Part 1 of [[grp.series.unique-decomposition-without-central-automorphisms]] does: the two coordinate subgroups form the only Remak decomposition of $G$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 610
+  last: 618
+references:
+- grp.series.indecomposability-criteria
+- grp.series.unique-decomposition-without-central-automorphisms
+- grp.zoo.infinite-dihedral

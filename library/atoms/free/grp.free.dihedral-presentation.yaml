@@ -1,0 +1,17 @@
+id: grp.free.dihedral-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (two presentations of the dihedral group).** Let $n \ge 1$, and let $\rho, \sigma$ be the standard generators of $D_n$ ([[grp.zoo.dn]]).
+
+  1. $\langle r, s \mid r^n,\ s^2,\ s r s r \rangle \cong D_n$, by $\bar r \mapsto \rho$, $\bar s \mapsto \sigma$.
+  2. $\langle u, v \mid u^2,\ v^2,\ (uv)^n \rangle \cong D_n$, by $\bar u \mapsto \sigma$, $\bar v \mapsto \sigma\rho$. In this group $\bar u \bar v$ has order exactly $n$.
+
+  The isomorphism of statement 2 followed by the inverse of that of statement 1 sends $\bar u \mapsto \bar s$ and $\bar v \mapsto \bar s \bar r$; its inverse sends $\bar r \mapsto \bar u \bar v$ and $\bar s \mapsto \bar u$. The first presentation describes $D_n$ by a rotation and a reflection, the second by two reflections whose product is a rotation of order $n$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 202
+  last: 209
+references:
+- grp.zoo.dn

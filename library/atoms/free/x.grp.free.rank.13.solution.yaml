@@ -1,0 +1,28 @@
+id: x.grp.free.rank.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** D, F, A, B, E. Lines C and G do not belong.
+
+  D introduces $f$, $f'$, $N$ and $q$, which every other line uses. F needs $N$ and $q$ and introduces $\bar f$ and $\bar f'$; A needs them and introduces $\alpha$; B needs $\alpha$, $\bar f$, $\bar f'$ and $q$ and reaches $\alpha \circ f = f'$; E draws the conclusion from B and adds the converse.
+
+  Line C is false: in [[grp.free.false-epimorphisms-count-normal-subgroups]] two different epimorphisms onto $C_3$ have the same kernel. Line G assumes a hypothesis, that $Q$ is finite, which the statement does not have, and nothing needs it: the theorem holds for every group $Q$, finite or not, since $\bar f$ and $\bar f'$ are isomorphisms by the first isomorphism theorem.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 703
+  last: 728
+solves: x.grp.free.rank.13
+techniques: []
+references:
+- grp.actions.transitive-is-coset-action
+- grp.free.false-epimorphisms-count-normal-subgroups
+- grp.free.normal-subgroups-by-quotient
+- grp.free.normal-subgroups-by-quotient.proof-epimorphisms-modulo-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. Each line is placed after the lines that introduce the objects it uses.
+  related_uses:
+  - This is statement 2 of [[grp.free.normal-subgroups-by-quotient]], proved in [[grp.free.normal-subgroups-by-quotient.proof-epimorphisms-modulo-automorphisms]].
+    The same reasoning, with a point stabiliser in place of a kernel, identifies a transitive action with
+    the action on the cosets of a stabiliser ([[grp.actions.transitive-is-coset-action]]).

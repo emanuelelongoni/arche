@@ -1,0 +1,35 @@
+id: x.grp.free.tietze.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  In each part [[grp.free.generator-elimination]] applies.
+
+  (a) The relator $c^{-1}ab$ has the form $c^{-1}w$ with $w = ab$. Replace $c$ by $ab$: $c^2 \to abab$. Result: $\langle a, b \mid a^2,\ b^2,\ (ab)^2 \rangle$, which is $D_2 \cong V_4$ by statement 2 of [[grp.free.dihedral-presentation]] with $n = 2$. Order $4$.
+
+  (b) $a^{-1}b^2$ has the form $a^{-1}w$ with $w = b^2$. No other relator involves $a$. Result: $\langle b \mid b^6 \rangle \cong C_6$.
+
+  (c) In $ab$ the generator $a$ occurs once, with $u = \epsilon$, $v = b$, so $a = u^{-1}v^{-1} = b^{-1}$ (statement 3). Replace $a$ by $b^{-1}$: $a^3b^5 \to b^{-3}b^5$, with reduced form $b^2$. Result: $\langle b \mid b^2 \rangle \cong C_2$.
+
+  (d) In $xyz$ the generator $z$ occurs once, with $u = xy$, $v = \epsilon$, so $z = y^{-1}x^{-1}$. There is no other relator. Result: $\langle x, y \mid\ \rangle$, the free group of rank $2$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 608
+  last: 634
+solves: x.grp.free.tietze.01
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]].'
+references:
+- grp.free.dihedral-presentation
+- grp.free.eg-three-generators-to-q8
+- grp.free.generator-elimination
+- grp.free.trefoil-two-presentations.proof-substitute-and-eliminate
+- tech.change-the-presentation
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]].'
+  related_uses:
+  - '[[grp.free.eg-three-generators-to-q8]]; step 4 of [[grp.free.trefoil-two-presentations.proof-substitute-and-eliminate]].
+    In (d) any one of the three generators could have been removed; a presentation with one relator in
+    which some generator occurs exactly once always gives a free group.'

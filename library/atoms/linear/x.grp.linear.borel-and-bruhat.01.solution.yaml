@@ -1,0 +1,35 @@
+id: x.grp.linear.borel-and-bruhat.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** $g_2$ is upper triangular, so $g_2 \in B$. The lower left entries of $g_1$ and $g_3$ are $1$ and $3$, not zero, so $g_1, g_3 \in BwB$ by statement 2 of [[grp.linear.bruhat-gl2]].
+
+  **(b)** Use statement 3: for a matrix with rows $(\alpha, \beta)$ and $(\gamma, \delta)$, $u$ has the entry $\alpha/\gamma$ and $b = \begin{pmatrix} \gamma & \delta \\ 0 & -\Delta/\gamma \end{pmatrix}$.
+
+  For $g_1$: $\alpha/\gamma = 2$, $\Delta = 2 \cdot 3 - 3 \cdot 1 = 3$ and $-\Delta/\gamma = -3 = 2$. So
+
+  $$g_1 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} w \begin{pmatrix} 1 & 3 \\ 0 & 2 \end{pmatrix}.$$
+
+  Check: $w \begin{pmatrix} 1 & 3 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 0 & 2 \\ 1 & 3 \end{pmatrix}$, and adding twice the second row to the first gives $\begin{pmatrix} 2 & 8 \\ 1 & 3 \end{pmatrix} = g_1$, since $8 = 3$ in $\mathbb{F}_5$.
+
+  For $g_3$: $\alpha/\gamma = 0$, $\Delta = 0 - 6 = 4$, and $-\Delta/\gamma = -4/3 = 1/3 = 2$, because $3 \cdot 2 = 6 = 1$. So $g_3 = I \cdot w \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$; indeed $w$ exchanges the two rows of $\begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$.
+
+  **(c)** $16$. Fix one expression $g_1 = b_0\,w\,b_0'$. If $b\,w\,b' = b_0\,w\,b_0'$ then $c = b_0^{-1}b$ satisfies $c\,w = w\,b_0'b'^{-1}$, so $c \in B \cap wBw^{-1}$. A matrix in $wBw^{-1}$ is lower triangular (conjugating by $w$ exchanges the two rows and the two columns), so $c$ is diagonal. Conversely every diagonal $t$ gives the expression $(b_0t)\,w\,(w^{-1}t^{-1}w\,b_0')$, and different $t$ give different left factors. So the number of expressions is $|T| = 4 \cdot 4 = 16$. As a check: there are $80 \cdot 80 = 6400$ pairs $(b, b')$ and $|BwB| = 5 \cdot 80 = 400$ matrices, and $6400/400 = 16$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 776
+  last: 809
+solves: x.grp.linear.borel-and-bruhat.01
+techniques: []
+references:
+- grp.cosets.double-coset-size
+- grp.linear.bruhat-gl2
+- grp.linear.false-bruhat-factors-are-unique
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) apply the formula of the theorem; part (c) describes the
+    pairs giving one product as a coset of $B \cap wBw^{-1}$.
+  related_uses:
+  - The same count for every $w$ is in [[grp.linear.false-bruhat-factors-are-unique]]; the formula for
+    the size of a double coset that (c) re-derives is [[grp.cosets.double-coset-size]].

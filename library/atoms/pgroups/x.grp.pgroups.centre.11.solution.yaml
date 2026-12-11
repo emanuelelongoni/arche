@@ -1,0 +1,29 @@
+id: x.grp.pgroups.centre.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** C, E, A, D, G. Lines B and F do not belong.
+
+  C sets up the action. E needs an action to speak of and introduces "the fixed points of this action". A begins "Those fixed points", so it follows E. D combines E (the number is divisible by $p$) with A (the number is $|Z(G)|$). G turns "divisible by $p$" into "at least $p$". Line B is false: a class other than $\lbrace e \rbrace$ does not contain $e$, so it is not a subgroup. Line F is unjustified: Cauchy's theorem gives an element of order $p$, but nothing makes it central; in $D_4$ the reflection $s$ has order $2$ and is not central.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 595
+  last: 618
+solves: x.grp.pgroups.centre.11
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.normal-meets-centre
+- tech.act-by-conjugation-on-elements
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - The same five lines with $G$ acting on a normal subgroup prove [[grp.pgroups.normal-meets-centre]].
+    Congruences of the same kind for numbers of subgroups are in [[grp.pgroups.counting-subgroups]].

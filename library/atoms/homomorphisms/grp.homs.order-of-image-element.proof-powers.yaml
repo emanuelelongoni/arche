@@ -1,0 +1,30 @@
+id: grp.homs.order-of-image-element.proof-powers
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A: push the equation $a^n = e$ forward.**
+
+  *Idea.* Every equation $a^k = e$ in $G$ gives the equation $f(a)^k = e$ in $H$; for injective $f$ the converse holds too.
+
+  *Part 1.* By Part 3 of [[grp.homs.hom-preserves-structure]], $f(a)^n = f(a^n) = f(e) = e$. An element $g$ satisfies $g^k = e$ for some $k \ge 1$ only if it has finite order, and then $g^k = e$ exactly when the order of $g$ divides $k$ ([[grp.foundations.order-of-element]]). So $f(a)$ has finite order dividing $n$.
+
+  *Part 2.* Let $f$ be injective and $k$ an integer. Then $f(a)^k = e \iff f(a^k) = f(e) \iff a^k = e$, the first step by [[grp.homs.hom-preserves-structure]] and the second by injectivity. So $a$ and $f(a)$ satisfy the same equations $x^k = e$. If one of them has finite order, that order is the least $k \ge 1$ with $x^k = e$, and the other has the same least $k$. If neither satisfies any such equation with $k \ge 1$, both have infinite order. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 260
+  last: 271
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.homs.order-of-image-element
+references:
+- grp.foundations.order-of-element
+- grp.homs.hom-preserves-structure
+annotations:
+  uses_note:
+  - '[[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.

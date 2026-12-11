@@ -1,0 +1,53 @@
+id: grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of part 1: separate the abelian groups from the others first.**
+
+  *Idea.* In an abelian group every $s_d$ divides the order. Almost every non-abelian group of the list has some $s_d$ that does not, so its order statistics cannot be those of an abelian group. What is left is a comparison of abelian groups with abelian groups and of non-abelian groups with non-abelian groups, and there are few of each.
+
+  *Non-abelian against abelian.* By [[grp.classification.solutions-of-x-to-the-d-in-abelian]], if $H$ is abelian then $s_d(H)$ divides $|H|$ for every $d$. The numbers $s_d$ are determined by the order statistics, so a group $G$ with some $s_d(G)$ not dividing $|G|$ has order statistics different from those of every abelian group of its order. For seven of the eight non-abelian groups of the list there is such a $d$:
+
+  | Group | Order | $d$ | $s_d$ | Solutions of $x^d = e$ |
+  |---|---|---|---|---|
+  | $S_3$ | $6$ | $2$ | $4$ | $e$ and the three transpositions |
+  | $D_4$ | $8$ | $2$ | $6$ | $e$, $r^2$ and four reflections |
+  | $D_5$ | $10$ | $2$ | $6$ | $e$ and five reflections |
+  | $D_6$ | $12$ | $2$ | $8$ | $e$, $r^3$ and six reflections |
+  | $D_7$ | $14$ | $2$ | $8$ | $e$ and seven reflections |
+  | $A_4$ | $12$ | $3$ | $9$ | $e$ and the eight $3$-cycles |
+  | $\mathrm{Dic}_3$ | $12$ | $4$ | $8$ | $e$, $a^3$ and the six elements $a^i b$ |
+
+  The eighth is $Q_8$, whose values $s_1, s_2, s_4 = 1, 2, 8$ all divide $8$ (and $s_d$ is one of these for every $d$). Treat it directly. An abelian group of order $8$ with $s_2 = 2$, that is with one element of order $2$, is $C_8$: of the three abelian groups of order $8$, $C_8$, $C_4 \times C_2$ and $C_2^3$ have $s_2 = 2, 4, 8$. But $s_4(C_8) = 4$ while $s_4(Q_8) = 8$.
+
+  *Abelian against abelian.* The orders with two or more abelian groups on the list are $4, 8, 9, 12$, and in each the largest order of an element differs: $4$ and $2$ for $C_4, V_4$; $8, 4, 2$ for $C_8, C_4 \times C_2, C_2^3$; $9$ and $3$ for $C_9, C_3 \times C_3$; $12$ and $6$ for $C_{12}, C_6 \times C_2$. The largest order of an element is read off the order statistics.
+
+  *Non-abelian against non-abelian.* Only orders $8$ and $12$ have two or more non-abelian groups. At order $8$, $D_4$ has five elements of order $2$ and $Q_8$ has one. At order $12$, $A_4$, $D_6$, $\mathrm{Dic}_3$ have three, seven and one.
+
+  Every pair of different groups of one order falls under one of the three headings, so part 1 is proved. Part 2 follows from part 1 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 247
+  last: 276
+cited_uses:
+- atom: grp.classification.eg-table-up-to-15
+  citation: '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
+    (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
+- atom: grp.classification.solutions-of-x-to-the-d-in-abelian
+  citation: '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
+    (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
+- atom: grp.classification.standard-invariants
+  citation: '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
+    (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
+legacy_target: grp.classification.order-statistics-complete-up-to-15
+references:
+- grp.classification.eg-table-up-to-15
+- grp.classification.solutions-of-x-to-the-d-in-abelian
+- grp.classification.standard-invariants
+annotations:
+  uses_note:
+  - '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
+    (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
+  packaging:
+  - Direct, by cases on whether each of the two groups is abelian.

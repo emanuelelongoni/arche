@@ -1,0 +1,49 @@
+id: grp.sylow.order-pqr.proof-normal-complement
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on order $pqr$: a normal complement for the smallest prime.**
+
+  *Idea.* A subgroup of order $p$, the smallest prime, can be acted on by its normaliser only through the identity automorphism, because $p - 1$ shares no prime with $|G|$. Burnside's theorem then supplies a normal subgroup of index $p$, and inside it the larger prime is settled.
+
+  Let $P$ be a Sylow $p$-subgroup; it has order $p$, so it is cyclic and abelian, and $P \le C_G(P) \le N_G(P)$. The quotient $N_G(P)/C_G(P)$ is isomorphic to a subgroup of $\mathrm{Aut}(P)$ ([[grp.homs.n-over-c]]), which has order $p - 1$ ([[grp.homs.aut-of-cyclic]]). So $|N_G(P)/C_G(P)|$ divides $p - 1$ and also divides $|G| = pqr$. Every prime factor of $p - 1$ is less than $p$, and every prime factor of $pqr$ is at least $p$, so $\gcd(p - 1, pqr) = 1$, and $N_G(P) = C_G(P)$. Thus $P$ lies in the centre of its normaliser. By Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]), $G$ has a normal subgroup $K$ with $K \cap P = \lbrace e \rbrace$ and $KP = G$, so $|K| = qr$.
+
+  In $K$, the number of Sylow $r$-subgroups divides $q$ and is $1$ modulo $r$, and $2 \le q < r$, so it is $1$: $K$ has exactly one subgroup $R$ of order $r$. As in Proof A, $R$ is normal in $G$ ([[grp.sylow.normal-sylow-of-normal-subgroup]]), and it is a Sylow $r$-subgroup of $G$, so $n_r = 1$. Any Sylow $q$-subgroup $Q$ of $G$ lies in $K$, because $K$ is normal and contains a Sylow $q$-subgroup of $G$ (one of $K$, of order $q$), hence all its conjugates ([[grp.sylow.conjugacy]]). So $QR \le K$, and $|QR| = qr = |K|$ gives $QR = K$, which is normal. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 324
+  last: 337
+cited_uses:
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+legacy_target: grp.sylow.order-pqr
+references:
+- grp.extensions.burnside-normal-complement
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.normal-sylow-of-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
+    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  packaging:
+  - Direct, resting on a theorem from a later cluster.

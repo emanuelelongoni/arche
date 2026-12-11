@@ -1,0 +1,17 @@
+id: grp.abelian.size-of-killed-subgroup
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the size of $G[n]$ and of $G^n$ in a product of cyclic groups).** Let $G$ be an abelian group that is the internal direct product of cyclic subgroups $Z_1, \dots, Z_s$ of finite orders $n_1, \dots, n_s$, and let $n$ be a positive integer. Then $G[n]$ is the internal direct product of the subgroups $Z_i[n]$, $G^n$ is the internal direct product of the subgroups $Z_i^n$, and
+
+  $$|G[n]| = \prod_{i=1}^{s} \gcd(n, n_i), \qquad |G^n| = \prod_{i=1}^{s} \frac{n_i}{\gcd(n, n_i)} .$$
+
+  In particular, if every $n_i$ is a prime power, then for each prime $p$ and each $k \ge 1$
+
+  $$\frac{|G[p^k]|}{|G[p^{k-1}]|} = p^{c_k}, \qquad c_k = \text{the number of } i \text{ such that } p^k \text{ divides } n_i .$$
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 132
+  last: 140
+references: []

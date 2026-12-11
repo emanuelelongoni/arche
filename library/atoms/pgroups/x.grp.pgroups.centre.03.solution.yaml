@@ -1,0 +1,30 @@
+id: x.grp.pgroups.centre.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) $V_4 = C_2 \times C_2$ is an abelian $2$-group, so it is its own centre, and it is not cyclic: each of its elements has order at most $2$. For a non-abelian witness, $C_2 \times D_4$ has a centre of order $4$ in which every element has order at most $2$ (example above).
+
+  (b) $C_3$: every class has size $1 = 2^0$, but $|C_3| = 3$. A non-abelian witness is $C_3 \times D_4$, of order $24$, whose classes have sizes $1$ and $2$, since conjugation acts only on the second factor.
+
+  (c) The classes of size $1$ are the elements of $Z(G)$, and $|Z(G)| \ge p$ by [[grp.pgroups.centre-nontrivial]].
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 415
+  last: 438
+solves: x.grp.pgroups.centre.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.minimal-normal-order-p
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'The centre of a $p$-group can be any finite abelian $p$-group: an abelian group is its own centre.
+    When the centre is cyclic, a $p$-group has only one minimal normal subgroup ([[grp.pgroups.minimal-normal-order-p]]).'

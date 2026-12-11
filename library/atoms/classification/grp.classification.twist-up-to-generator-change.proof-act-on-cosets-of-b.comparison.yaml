@@ -1,0 +1,23 @@
+id: grp.classification.twist-up-to-generator-change.proof-act-on-cosets-of-b.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: '**Comparing the two proofs.** Proof A moves along the group: it keeps $a$, swaps $b$ for $b^k$,
+  and transports the multiplication table. It works for any $m$ and $n$ (part 2), and it gives the isomorphism
+  explicitly, $a \mapsto a''$ and $b^k \mapsto b''$. Proof B moves out of the group into a concrete one:
+  it shows that every such group *is* the group $A_U$ of affine maps, so the isomorphism comes from both
+  being equal to one thing. It needs the action on cosets to be faithful, which here comes from counting;
+  for general $m$ and $n$ the same action has kernel the core of $\langle b \rangle$ and is faithful only
+  when $t$ has order exactly $n$ modulo $m$. Proof B also identifies every such group with the explicit
+  model $A_U$, whose existence as a non-abelian group of order $pq$ comes from [[grp.classification.eg-affine-model]];
+  Proof A only compares two groups given in advance. The ideas are different: Proof A uses a change of
+  generator and the normal form, Proof B an action on cosets.'
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 248
+  last: 271
+source_proof_group:
+- grp.classification.twist-up-to-generator-change.proof-replace-b-by-a-power
+- grp.classification.twist-up-to-generator-change.proof-act-on-cosets-of-b
+references:
+- grp.classification.eg-affine-model

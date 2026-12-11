@@ -1,0 +1,41 @@
+id: x.tech.lift-from-a-quotient.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup and a known quotient invite the move, and $S_3$ has a subgroup of order $6$. But $6$ is not a multiple of $4$, so a subgroup of order $6$ cannot contain $N$, and the subgroups the move produces have orders $4$, $8$, $12$ and $24$. The question has to be settled by another idea: a subgroup of order $6$ contains a Sylow $3$-subgroup, so count those.
+
+  **Answer.** True. The hypothesis on $N$ is not needed: every group of order $24$ has a subgroup of order $6$.
+
+  Let $P$ be a Sylow $3$-subgroup of $G$, of order $3$ ([[grp.sylow.existence]]). The number $n_3$ of Sylow $3$-subgroups divides $8$ and is congruent to $1$ modulo $3$ ([[grp.sylow.counting]]), so $n_3 \in \lbrace 1, 4 \rbrace$.
+
+  - If $n_3 = 4$, then $4 = n_3 = [G : N_G(P)]$, so the normaliser $N_G(P)$ has order $6$.
+  - If $n_3 = 1$, then $P$ is normal ([[grp.sylow.normal-iff-unique]]). By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $t$ of order $2$. Since $P$ is normal, $P\langle t \rangle$ is a subgroup ([[grp.cosets.subgroup-times-normal]]), of order $3 \cdot 2 = 6$, because $P \cap \langle t \rangle = \lbrace e \rbrace$.
+
+  In $S_4$, which satisfies the hypothesis with $N = V_4$, $n_3 = 4$ and the normaliser of $\langle (1\,2\,3) \rangle$ is the stabiliser of the point $4$, a copy of $S_3$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 232
+  last: 254
+solves: x.tech.lift-from-a-quotient.02
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.multiply-by-a-normal-subgroup]] in the second case.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.multiply-by-a-normal-subgroup]] in the second case.'
+references:
+- grp.actions.cauchy
+- grp.cosets.subgroup-times-normal
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-12
+- tech.multiply-by-a-normal-subgroup
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.multiply-by-a-normal-subgroup]] in the second case.'
+  related_uses:
+  - '[[grp.sylow.order-12]]; [[grp.permutations.a4-no-subgroup-of-order-6]], where a group of order $12$
+    has no subgroup of order $6$; [[grp.sylow.counting]].'

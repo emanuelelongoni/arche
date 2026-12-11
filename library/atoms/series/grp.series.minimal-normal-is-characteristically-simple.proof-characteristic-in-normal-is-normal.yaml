@@ -1,0 +1,26 @@
+id: grp.series.minimal-normal-is-characteristically-simple.proof-characteristic-in-normal-is-normal
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof that a minimal normal subgroup is characteristically simple.**
+
+  *Idea.* A characteristic subgroup of $N$ cannot be moved by conjugation by elements of $G$, because conjugation restricts to an automorphism of $N$.
+
+  $N \ne 1$ by definition. Let $C$ be a characteristic subgroup of $N$. Since $N \trianglelefteq G$, $C$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]): for $g \in G$, $c_g$ restricts to an automorphism of $N$, which maps $C$ onto $C$. So $C$ is a normal subgroup of $G$ contained in $N$, and by minimality $C = 1$ or $C = N$. $\blacksquare$
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 318
+  last: 327
+cited_uses:
+- atom: grp.homs.characteristic-in-normal
+  citation: '[[grp.homs.characteristic-in-normal]].'
+legacy_target: grp.series.minimal-normal-is-characteristically-simple
+references:
+- grp.homs.characteristic-in-normal
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.characteristic-in-normal]].'
+  packaging:
+  - Direct. The move is [[tech.pass-through-a-characteristic-subgroup]].

@@ -1,0 +1,36 @@
+id: x.grp.permutations.sign.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $n = 7$, for instance $(1\,2\,3)(4\,5)(6\,7)$. (b) $(1\,2\,3)(4\,5)$. (c) $(1\,2)$ and $(2\,3)$. (d) $n = 6$, for instance $(1\,2\,3\,4)(5\,6)$.
+
+  The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), and the permutation is odd exactly when it has an odd number of cycles of even length ([[grp.permutations.sign-formulas]]).
+
+  (a) Order $6$ needs a cycle of even length, and evenness then needs a second one, so an even permutation of order $6$ has at least two cycles of even length; their lengths divide $6$, so they are $2$ or $6$. It also needs a cycle whose length is divisible by $3$. If one of the even cycles has length $6$, that one serves, and $n \ge 6 + 2 = 8$. Otherwise there are at least two $2$-cycles and a $3$-cycle, and $n \ge 7$. The example $(1\,2\,3)(4\,5)(6\,7)$ has order $6$ and two cycles of even length.
+
+  (b) $(1\,2\,3)(4\,5)$ has order $\operatorname{lcm}(3, 2) = 6$ and one cycle of even length.
+
+  (c) $(1\,2)(2\,3) = (1\,2\,3)$, as in Exercise 3.
+
+  (d) Order $4$ needs a cycle of length divisible by $4$, and every cycle length divides the order $4$, so that cycle is a $4$-cycle; evenness needs a second cycle of even length; so $n \ge 6$. The example $(1\,2\,3\,4)(5\,6)$ has order $4$ and two cycles of even length.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 741
+  last: 764
+solves: x.grp.permutations.sign.09
+techniques:
+- atom: tech.work-cycle-by-cycle
+  citation: '[[tech.work-cycle-by-cycle]].'
+references:
+- grp.permutations.false-every-even-permutation-is-a-square
+- grp.permutations.landau-function
+- grp.permutations.order-from-cycle-type
+- grp.permutations.sign-formulas
+- tech.work-cycle-by-cycle
+annotations:
+  technique_note:
+  - '[[tech.work-cycle-by-cycle]].'
+  related_uses:
+  - Part (a) shows that no even permutation of six points has order $6$; the largest order of an element
+    of $S_n$ is [[grp.permutations.landau-function]]. Part (d) is the witness of [[grp.permutations.false-every-even-permutation-is-a-square]].

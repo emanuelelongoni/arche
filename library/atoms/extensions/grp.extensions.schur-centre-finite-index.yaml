@@ -1,0 +1,23 @@
+id: grp.extensions.schur-centre-finite-index
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Schur).** Suppose the centre $Z(G)$ has finite index $n$ in $G$. Then:
+
+  1. the derived subgroup $G'$ is finite;
+  2. every element of $G'$ is a product of at most $n^3$ commutators;
+  3. $|G'| \le n^{2n^3}$;
+  4. every element of $G'$ has order dividing $n$.
+
+  Clause 4 is [[grp.extensions.derived-exponent-divides-index]], repeated here so that the theorem collects what is known about $G'$. Proof B below proves all four clauses (clause 4 by citing the exponent theorem); Proof A proves clauses 1, 3 and 4, and not clause 2.
+
+  The hypothesis is that the *centre* has finite index. An abelian normal subgroup of finite index is not enough ([[grp.extensions.false-abelian-subgroup-of-finite-index-suffices]]), and the theorem does not say that $G$ splits as a finite group times an abelian one ([[grp.extensions.false-central-by-finite-is-finite-times-abelian]]).
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 141
+  last: 152
+references:
+- grp.extensions.derived-exponent-divides-index
+- grp.extensions.false-abelian-subgroup-of-finite-index-suffices
+- grp.extensions.false-central-by-finite-is-finite-times-abelian

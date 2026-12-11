@@ -1,0 +1,33 @@
+id: x.grp.extensions.all-sylow-cyclic.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) $\langle i \rangle$ is cyclic of order $4$ and of index $2$, so normal, and $Q_8/\langle i \rangle$ has order $2$, so it is cyclic.
+
+  (b) $Q_8$ is a witness. A cyclic normal subgroup $N$ with cyclic quotient cannot be $\lbrace 1 \rbrace$ or $\lbrace \pm 1 \rbrace$, whose quotients $Q_8$ and $V_4$ are not cyclic, nor $Q_8$, which is not cyclic. So $N$ is one of $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, of index $2$. A complement would be a subgroup of order $2$ meeting $N$ only in $1$. But $Q_8$ has only one element of order $2$, namely $-1$ ([[grp.zoo.q8]]), and it lies in $N$.
+
+  (c) This is part 3 of [[grp.extensions.all-sylow-cyclic]].
+
+  (d) $V_4 = C_2 \times C_2$ is metacyclic, with $N = C_2 \times \lbrace e \rbrace$, but it is its own Sylow $2$-subgroup and is not cyclic. So is $Q_8$, by (a).
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 499
+  last: 525
+solves: x.grp.extensions.all-sylow-cyclic.04
+techniques: []
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.false-every-extension-splits
+- grp.zoo.generalised-quaternion-groups
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. Parts (a), (b) and (d) are settled by listing the subgroups of $Q_8$ and $V_4$;
+    part (c) is the structure theorem.
+  related_uses:
+  - A cyclic normal subgroup with no complement already appears in [[grp.extensions.false-every-extension-splits]];
+    the generalised quaternion groups ([[grp.zoo.generalised-quaternion-groups]]) are metacyclic and do
+    not split for the same reason.

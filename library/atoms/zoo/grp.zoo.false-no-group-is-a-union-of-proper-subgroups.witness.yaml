@@ -1,0 +1,15 @@
+id: grp.zoo.false-no-group-is-a-union-of-proper-subgroups.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $V_4 = \langle a \rangle \cup \langle b \rangle \cup \langle ab \rangle$, a union of three subgroups of order $2$ ([[grp.zoo.v4-subgroup-lattice]]).
+
+  *Where the argument fails.* For two subgroups, pick $h \in H \setminus L$ and $l \in L \setminus H$; then $hl$ lies in neither $H$ nor $L$, because $hl \in H$ would give $l \in H$ and $hl \in L$ would give $h \in L$. With three subgroups the product $hl$ may lie in the third: in $V_4$, with $h = a$ and $l = b$, the product $ab$ lies in $\langle ab \rangle$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 450
+  last: 458
+refutes: grp.zoo.false-no-group-is-a-union-of-proper-subgroups
+references:
+- grp.zoo.v4-subgroup-lattice

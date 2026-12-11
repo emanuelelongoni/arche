@@ -1,0 +1,37 @@
+id: grp.cosets.conjugation-respects-meets-and-joins.proof-conjugate-the-words
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: conjugate the words.**
+
+  *Idea.* The elements of $\langle S \rangle$ are the words in elements of $S$ and their inverses, and conjugating a word conjugates each letter.
+
+  The subgroup $\langle S \rangle$ is the set of all products $s_1^{\varepsilon_1} s_2^{\varepsilon_2} \cdots s_m^{\varepsilon_m}$ with $m \ge 0$, each $s_j \in S$ and each $\varepsilon_j = \pm 1$, the empty product being $e$ ([[grp.foundations.generated-subgroup]]). By parts 2 and 3 of [[grp.cosets.conjugation-preserves-structure]],
+
+  $$g\, s_1^{\varepsilon_1} \cdots s_m^{\varepsilon_m}\, g^{-1} = (g s_1 g^{-1})^{\varepsilon_1} \cdots (g s_m g^{-1})^{\varepsilon_m} ,$$
+
+  which is a word in elements of $g S g^{-1}$ and their inverses. So $g \langle S \rangle g^{-1} \subseteq \langle g S g^{-1} \rangle$. Conversely, every word in elements $g s_j g^{-1}$ of $g S g^{-1}$ and their inverses is, read from right to left in the display, $g w g^{-1}$ for the word $w = s_1^{\varepsilon_1} \cdots s_m^{\varepsilon_m}$ in $\langle S \rangle$. So the two sets are equal.
+
+  For intersections: $y \in \bigcap g H_i g^{-1}$ if and only if $g^{-1} y g \in H_i$ for every $i$, if and only if $g^{-1} y g \in \bigcap H_i$, if and only if $y \in g\bigl(\bigcap H_i\bigr) g^{-1}$. Here $y \in g H g^{-1}$ if and only if $g^{-1} y g \in H$, because $y = g h g^{-1}$ and $h = g^{-1} y g$ say the same thing. The formula for joins follows from the one for $\langle S \rangle$ as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 354
+  last: 371
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
+legacy_target: grp.cosets.conjugation-respects-meets-and-joins
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.generated-subgroup
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
+  packaging:
+  - 'Direct: compute with elements.'

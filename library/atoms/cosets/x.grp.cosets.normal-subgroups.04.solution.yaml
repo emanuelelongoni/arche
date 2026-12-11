@@ -1,0 +1,27 @@
+id: x.grp.cosets.normal-subgroups.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Taking $x = g^{-1}$ gives $g^{-1} H (g^{-1})^{-1} = g^{-1} H g \subseteq H$.
+
+  The hypothesis is used twice, once for $g$ and once for $g^{-1}$. The equality $H = g (g^{-1} H g) g^{-1}$ in the next sentence holds because conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], part 7), and the inclusion after it because conjugation by $g$ preserves inclusions: if $A \subseteq B$ then each $g a g^{-1}$ with $a \in A$ lies in $g B g^{-1}$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 503
+  last: 520
+solves: x.grp.cosets.normal-subgroups.04
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.false-generator-test-without-inverses
+- grp.cosets.false-one-sided-containment
+- grp.cosets.normality-on-generators
+annotations:
+  technique_note:
+  - None from the registry. The step applies the hypothesis to the inverse of the element at hand, which
+    is available because the hypothesis is about every element of a group.
+  related_uses:
+  - The same use of $g^{-1}$ closes Proof A of [[grp.cosets.normality-on-generators]] (the set $M$ is
+    closed under inverses), and its absence is what breaks [[grp.cosets.false-one-sided-containment]]
+    and [[grp.cosets.false-generator-test-without-inverses]].

@@ -1,0 +1,19 @@
+id: grp.sylow.conjugacy.proof-fixed-coset.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Comparing the two proofs of conjugacy.** They are different ideas: Proof A lets a $p$-subgroup act on subgroups by conjugation, Proof B lets it act on cosets by multiplication.
+
+  - *What each uses.* Proof A needs the lemma, and through it Cauchy's theorem, but not the existence of a subgroup of order $p^n$. Proof B needs exactly that existence, and nothing about normalisers.
+  - *What each shows on the way.* Proof A shows that the number of conjugates of $S$ is $1$ modulo $p$, which becomes the congruence for $n_p$, and from it the order of $S$ (below). Proof B shows at once that every Sylow $p$-subgroup is a conjugate of $P$ and so has order $p^n$; it says nothing about how many there are.
+  - *Same idea elsewhere.* In the previous lesson, a subgroup $H$ acting on the cosets of $P$ has an orbit of size prime to $p$, and the stabiliser $H \cap gPg^{-1}$ of a point of it has the full $p$-power order of $H$. Proof B is that argument for a $p$-group $H$: an orbit of a $p$-group of size prime to $p$ is a single point, and the stabiliser is then all of $H$. One idea in two packagings.
+  - *Which generalises.* The argument of Proof A works in any group, finite or not, in which a maximal $p$-subgroup has finitely many conjugates, once two of its steps are rewritten (Exercise 19): the lemma's part 1 is proved on elements instead of by counting $|ST|$, and the fixed-point congruence is applied to the finite image of the acting $p$-subgroup in the permutations of $\Omega$. Proof B, run with any subgroup $H$ in place of a $p$-subgroup, is the descent of the previous lesson.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 261
+  last: 289
+source_proof_group:
+- grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+- grp.sylow.conjugacy.proof-fixed-coset
+references: []

@@ -1,0 +1,23 @@
+id: x.grp.abelian.p-groups.09
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  **Exercise 9.** Supply the missing step in this proof.
+
+  *Claim.* An abelian group $A$ of order $p^2$, $p$ prime, that is not cyclic is isomorphic to $C_p \times C_p$.
+
+  *Proof.* Every element other than $e$ has order $p$, since an element of order $p^2$ would generate $A$. Take $u \ne e$ and $v \notin \langle u \rangle$; both have order $p$. Let $\mu : \langle u \rangle \times \langle v \rangle \to A$, $\mu(g, h) = gh$, where the domain is the external direct product, of order $p^2$. Since $A$ is abelian, $\mu(g g', h h') = g g' h h' = (gh)(g'h') = \mu(g, h)\mu(g', h')$, so $\mu$ is a homomorphism.
+
+  **[missing step]**
+
+  Since $\mu$ is onto and both groups have $p^2$ elements, $\mu$ is a bijection, hence an isomorphism, and $A \cong C_p \times C_p$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 691
+  last: 712
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

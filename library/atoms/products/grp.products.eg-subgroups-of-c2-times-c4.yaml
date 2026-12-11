@@ -1,0 +1,26 @@
+id: grp.products.eg-subgroups-of-c2-times-c4
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (the eight subgroups of $\mathbb{Z}/2 \times \mathbb{Z}/4$ by their Goursat data).** Write both groups additively. The subgroups of $\mathbb{Z}/2$ are $0$ and $\mathbb{Z}/2$; those of $\mathbb{Z}/4$ are $0$, $2\mathbb{Z}/4 = \lbrace 0, 2 \rbrace$ and $\mathbb{Z}/4$ ([[grp.foundations.subgroups-of-cyclic]]). By Goursat's lemma the subgroups correspond to pairs of sections, one of each factor, with isomorphic quotients, together with an isomorphism between the quotients (a section $(A, A_0)$, written $A/A_0$, is defined in the statement of [[grp.products.goursat]]). The sections of $\mathbb{Z}/2$ have trivial quotient (two sections: $0/0$ and $(\mathbb{Z}/2)/(\mathbb{Z}/2)$) or quotient of order $2$ (one section, $(\mathbb{Z}/2)/0$); those of $\mathbb{Z}/4$ have trivial quotient (three sections), quotient of order $2$ (two sections: $\lbrace 0, 2 \rbrace/0$ and $(\mathbb{Z}/4)/\lbrace 0, 2 \rbrace$) or quotient of order $4$ (one section, which matches nothing in $\mathbb{Z}/2$). Trivial quotients on both sides give the $2 \times 3 = 6$ products. A quotient of order $2$ on both sides pairs $(\mathbb{Z}/2)/0$ with $\lbrace 0, 2 \rbrace / 0$ or with $(\mathbb{Z}/4)/\lbrace 0, 2 \rbrace$, each with the one isomorphism between groups of order $2$. So there are $8$ subgroups:
+
+  | Subgroup | Elements | $A$ | $A_0$ | $B$ | $B_0$ | $\theta$ |
+  |---|---|---|---|---|---|---|
+  | $0$ | $(0,0)$ | $0$ | $0$ | $0$ | $0$ | trivial |
+  | $\mathbb{Z}/2 \times 0$ | $(0,0), (1,0)$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $0$ | $0$ | trivial |
+  | $0 \times 2\mathbb{Z}/4$ | $(0,0), (0,2)$ | $0$ | $0$ | $\lbrace 0,2 \rbrace$ | $\lbrace 0,2 \rbrace$ | trivial |
+  | $W = \langle (1,2) \rangle$ | $(0,0), (1,2)$ | $\mathbb{Z}/2$ | $0$ | $\lbrace 0,2 \rbrace$ | $0$ | $1 \mapsto 2$ |
+  | $0 \times \mathbb{Z}/4$ | $(0, j)$ for all $j$ | $0$ | $0$ | $\mathbb{Z}/4$ | $\mathbb{Z}/4$ | trivial |
+  | $U = \langle (1,1) \rangle$ | $(0,0), (1,1), (0,2), (1,3)$ | $\mathbb{Z}/2$ | $0$ | $\mathbb{Z}/4$ | $\lbrace 0,2 \rbrace$ | $1 \mapsto 1 + \lbrace 0,2 \rbrace$ |
+  | $\mathbb{Z}/2 \times 2\mathbb{Z}/4$ | $(i, 0), (i, 2)$ for all $i$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\lbrace 0,2 \rbrace$ | $\lbrace 0,2 \rbrace$ | trivial |
+  | everything | all $8$ pairs | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/4$ | $\mathbb{Z}/4$ | trivial |
+
+  In each row the order of the subgroup is the order of $A$ times the order of $B_0$, as part 4 says. The orders are $1, 2, 2, 2, 4, 4, 4, 8$. The number of subgroups is $8$, not the product $2 \times 3 = 6$ of the numbers for the factors.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 400
+  last: 415
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.products.goursat

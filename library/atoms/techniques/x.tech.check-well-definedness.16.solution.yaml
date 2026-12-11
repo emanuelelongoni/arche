@@ -1,0 +1,38 @@
+id: x.tech.check-well-definedness.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each object is attached to the orbit through a point, which is a choice of name for the orbit, and two points of one orbit are linked by a formula: $y = g \cdot x$. So substitute and compare, using $G_{g \cdot x} = g G_x g^{-1}$ ([[grp.actions.stabilisers-conjugate]]).
+
+  **(a) Depends on $x$.** $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$ has one orbit, and $G_1 = \lbrace e, (2\,3) \rbrace$ while $G_2 = \lbrace e, (1\,3) \rbrace$. What does not depend on $x$ is the set $\lbrace G_y : y \in O \rbrace$, which is the set of all conjugates of $G_x$.
+
+  **(b) Does not depend on $x$.** $g G_x g^{-1}$ has the same number of elements as $G_x$. A description with no choice: $\lvert G \rvert / \lvert O \rvert$, by [[grp.actions.orbit-stabiliser-finite-count]].
+
+  **(c) Does not depend on $x$.** Let $y = g \cdot x$. If $z \in O$ is fixed by every $k \in G_x$, then $g \cdot z$ is fixed by every element $g k g^{-1}$ of $G_y$, because $(g k g^{-1}) \cdot (g \cdot z) = g \cdot (k \cdot z) = g \cdot z$. So $z \mapsto g \cdot z$ maps the fixed points of $G_x$ in $O$ into those of $G_y$, and $z \mapsto g^{-1} \cdot z$ maps back; the two numbers are equal. The number is $[N_G(G_x) : G_x]$: a point $k \cdot x$ is fixed by $G_x$ exactly when $G_x \subseteq G_{k \cdot x} = k G_x k^{-1}$, which for finite subgroups of equal order means $G_x = k G_x k^{-1}$, that is, $k \in N_G(G_x)$; and $k \cdot x = k' \cdot x$ exactly when $k G_x = k' G_x$. For $S_4$ acting on the six $2$-element subsets of $\lbrace 1, 2, 3, 4 \rbrace$, the stabiliser of $\lbrace 1, 2 \rbrace$ has $4$ elements and fixes exactly the two subsets $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$, and its normaliser has $8$ elements.
+
+  **(d) Does not depend on $x$.** The largest normal subgroup contained in $G_x$ is its core, the intersection of the conjugates of $G_x$ ([[grp.cosets.core]]). The conjugates of $G_x$ are exactly the $G_y$ for $y \in O$, so the core is $\bigcap_{y \in O} G_y$, a description with no choice: the set of elements that fix every point of $O$, which is the kernel of the action of $G$ on $O$. In the example of (c) it is trivial.
+
+  *What else a reader might find.* Whether $G_x$ is normal does not depend on $x$; nor does the number of orbits of $G_x$ on $O$, by the same transport $z \mapsto g \cdot z$. The subgroup $N_G(G_x)$ is $g N_G(G_x) g^{-1}$ at $g \cdot x$, so its order is the same at every point, but the subgroup itself may change from point to point: for $S_3$ on $\lbrace 1, 2, 3 \rbrace$, $N_G(G_1) = G_1$ and $N_G(G_2) = G_2$, which differ. It is the same at every point when $G_x$ is normal, since then $N_G(G_x) = G$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 616
+  last: 641
+solves: x.tech.check-well-definedness.16
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-is-coset-action
+- grp.cosets.core
+- tech.check-well-definedness
+- tech.check-well-definedness.eg-rank
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - '[[grp.actions.coset-action]], whose kernel is the core of (d); [[grp.actions.transitive-is-coset-action]];
+    [[tech.check-well-definedness.eg-rank]], another comparison through a choice-free description.'

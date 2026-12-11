@@ -1,0 +1,33 @@
+id: x.grp.permutations.order-and-cycle-type.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $1, 2, 3, 4$; not $6, 8, 12, 24$. (b) $4$ of order $3$ and $3$ of order $4$ in $S_4$; $6$ of order $5$ in $S_5$.
+
+  (a) By [[grp.cosets.lagrange]] every element order divides $24$, whose divisors are $1, 2, 3, 4, 6, 8, 12, 24$. By [[grp.permutations.order-from-cycle-type]] the orders that occur are the lcms of the partitions of $4$: $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$ give $4, 3, 2, 2, 1$.
+
+  (b) A cyclic subgroup of order $d$ has exactly $\varphi(d)$ elements of order $d$, its generators ([[grp.foundations.order-of-power]]), and each element $g$ of order $d$ lies in exactly one cyclic subgroup of order $d$, namely $\langle g \rangle$: a subgroup of order $d$ containing $g$ contains $\langle g \rangle$, which already has $d$ elements, so it equals $\langle g \rangle$. So the number of cyclic subgroups of order $d$ is the number of elements of order $d$ divided by $\varphi(d)$. In $S_4$ there are $8$ elements of order $3$ and $6$ of order $4$ ([[grp.permutations.eg-order-census-s4-s5]]), giving $8/2 = 4$ and $6/2 = 3$ subgroups. In $S_5$ there are $24$ elements of order $5$, giving $24/4 = 6$ subgroups.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 798
+  last: 816
+solves: x.grp.permutations.order-and-cycle-type.17
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.permutations.eg-order-census-s4-s5
+- grp.permutations.order-from-cycle-type
+- grp.permutations.subgroups-of-a4
+- grp.sylow.counting
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - 'The same division counts Sylow subgroups of prime order ([[grp.sylow.counting]]): the $6$ subgroups
+    of order $5$ in $S_5$ are its Sylow $5$-subgroups, and $6 \equiv 1 \pmod 5$. The $4$ subgroups of
+    order $3$ in $S_4$ reappear in [[grp.permutations.subgroups-of-a4]].'

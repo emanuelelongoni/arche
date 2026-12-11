@@ -1,0 +1,55 @@
+id: grp.sylow.conjugacy.proof-fixed-coset
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the conjugacy theorem: a $p$-subgroup acting on the cosets of a subgroup of order $p^n$ fixes a coset.**
+
+  *Idea.* The existence theorem gives a subgroup $P$ of order $p^n$. It has $m$ cosets, and $p \nmid m$. A $p$-subgroup $H$ acting on these cosets by left multiplication must fix one, and $H$ fixes the coset $gP$ exactly when $H \le gPg^{-1}$.
+
+  This proof uses the existence theorem of the previous lesson. By [[grp.sylow.existence]] there is a subgroup $P \le G$ of order $p^n$. Let $X$ be the set of left cosets of $P$ in $G$; then $|X| = [G : P] = m$ ([[grp.cosets.lagrange]]).
+
+  Let $H$ be any $p$-subgroup of $G$, and let $H$ act on $X$ by $h \cdot gP = hgP$; this is the action of $G$ on the cosets of $P$ ([[grp.actions.coset-action]]) with only the elements of $H$ acting. By [[grp.actions.fixed-point-congruence]] the number of cosets fixed by $H$ is congruent to $m$ modulo $p$. As $p \nmid m$, that number is not $0$: some coset $gP$ is fixed by $H$. For $h \in H$,
+
+  $$hgP = gP \iff g^{-1}hg \in P \iff h \in gPg^{-1} ,$$
+
+  the first step being the criterion for two left cosets to be equal. So $H \le gPg^{-1}$. This shows:
+
+  $$\text{every } p\text{-subgroup of } G \text{ lies in a conjugate of } P . \qquad (\ast)$$
+
+  Now let $S$ and $T$ be Sylow $p$-subgroups of $G$. By $(\ast)$, $S \le gPg^{-1}$ for some $g$. The subgroup $gPg^{-1}$ has order $p^n$, so it is a $p$-subgroup, and $S$ is contained in no larger $p$-subgroup; hence $S = gPg^{-1}$. In the same way $T = hPh^{-1}$ for some $h$. Then $P = g^{-1}Sg$ and
+
+  $$T = h\,g^{-1}Sg\,h^{-1} = (hg^{-1})\,S\,(hg^{-1})^{-1} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 261
+  last: 289
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.existence]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]]. Not the lemma, and not Cauchy''s theorem beyond what the existence theorem
+    itself used.'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.sylow.existence]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]]. Not the lemma, and not Cauchy''s theorem beyond what the existence theorem
+    itself used.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.existence]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]]. Not the lemma, and not Cauchy''s theorem beyond what the existence theorem
+    itself used.'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]]. Not the lemma, and not Cauchy''s theorem beyond what the existence theorem
+    itself used.'
+legacy_target: grp.sylow.conjugacy
+references:
+- grp.actions.coset-action
+- grp.actions.fixed-point-congruence
+- grp.cosets.lagrange
+- grp.sylow.existence
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].
+    Not the lemma, and not Cauchy''s theorem beyond what the existence theorem itself used.'
+  packaging:
+  - Direct.

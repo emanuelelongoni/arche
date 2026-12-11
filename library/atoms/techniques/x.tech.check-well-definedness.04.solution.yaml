@@ -1,0 +1,30 @@
+id: x.tech.check-well-definedness.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A representative of a coset is picked, and the question asks whether something depends on it, which looks like the cue. But nothing is being defined on the coset: the representative is used once, inside a proof, to produce an element, and the statement to be proved, "$G$ has an element of order $p$", does not mention it. So any representative will do and there is nothing to check; the work is a computation with orders.
+
+  **Answer.** The element is a power of $x$. It may change when the representative changes, and that does not matter.
+
+  Let $k$ be the order of $x$ in $G$, which is finite because $G$ is. Then $x^k = e$, so $(xN)^k = x^k N = N$, the identity of $G/N$. The order of an element divides every exponent that sends it to the identity ([[grp.foundations.order-of-element]]), so $p$ divides $k$. Put $y = x^{k/p}$. By [[grp.foundations.order-of-power]], $y$ has order $k / \gcd(k, k/p) = k / (k/p) = p$.
+
+  *Different representatives can give different elements.* In the additive group $G = \mathbb{Z}/6$ take $N = \lbrace 0, 3 \rbrace$; the coset $1 + N = \lbrace 1, 4 \rbrace$ has order $3$ in $G/N$, because $2 \cdot 1 = 2$ and $1$ do not lie in $N$ while $3 \cdot 1 = 3$ does. With the representative $1$, of order $6$, the recipe gives $2 \cdot 1 = 2$; with the representative $4$, of order $3$, it gives $1 \cdot 4 = 4$. These are different elements, each of order $3$. Each answers the question, because the question asks only that such an element exist.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 324
+  last: 343
+solves: x.tech.check-well-definedness.04
+techniques: []
+references:
+- grp.cosets.order-in-quotient
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- x.tech.check-well-definedness.17
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the formula for the order of a power, $\lvert g^d \rvert
+    = \lvert g \rvert / d$ for $d$ dividing $\lvert g \rvert$, to a representative.
+  related_uses:
+  - '[[grp.cosets.order-in-quotient]], where the order of $xN$ divides the order of $x$; [[grp.foundations.order-of-power]];
+    [[x.tech.check-well-definedness.17]], where a choice is also made inside a proof.'

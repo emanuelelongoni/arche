@@ -1,0 +1,16 @@
+id: grp.order.false-every-group-has-maximal-subgroup.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  The Prüfer $2$-group $P$: its proper subgroups are $P_0 \subsetneq P_1 \subsetneq \cdots$, and $P_n \subsetneq P_{n+1}$, so none is maximal. Also $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{R}$, which are divisible ([[grp.order.eg-groups-without-maximal-subgroups]]).
+
+  *Where the argument fails.* The argument applies Zorn's lemma to the poset of proper subgroups and bounds a chain by its union. The union of the chain $P_0 \subsetneq P_1 \subsetneq \cdots$ is $P$, which is not proper; and since any upper bound contains the union, the chain has no upper bound in the poset. The hypothesis of Zorn's lemma fails. [[grp.order.maximal-subgroup-exists]] repairs it by finite generation, which $P$ lacks.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 456
+  last: 464
+refutes: grp.order.false-every-group-has-maximal-subgroup
+references:
+- grp.order.eg-groups-without-maximal-subgroups
+- grp.order.maximal-subgroup-exists

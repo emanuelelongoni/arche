@@ -1,0 +1,37 @@
+id: x.grp.actions.class-equation.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** For $n$ odd: classes $\lbrace e \rbrace$, the $(n-1)/2$ pairs $\lbrace r^k, r^{-k} \rbrace$ ($1 \le k \le (n-1)/2$), and all $n$ reflections in one class; centre $\lbrace e \rbrace$;
+
+  $$2n = 1 + \underbrace{2 + \dots + 2}_{(n-1)/2} + n ,$$
+
+  with $(n+3)/2$ classes. For $n$ even, $n = 2m$: classes $\lbrace e \rbrace$, $\lbrace r^m \rbrace$, the $m - 1$ pairs $\lbrace r^k, r^{-k} \rbrace$ ($1 \le k \le m - 1$), and two classes of $m$ reflections each, $\lbrace r^{2j} s \rbrace$ and $\lbrace r^{2j+1} s \rbrace$; centre $\lbrace e, r^m \rbrace$;
+
+  $$2n = 1 + 1 + \underbrace{2 + \dots + 2}_{m-1} + m + m ,$$
+
+  with $m + 3 = (n + 6)/2$ classes.
+
+  From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = r^{-k}$ and hence $s r^k = r^{-k} s$ for all $k$; also $s^{-1} = s$, and $(r^j s)^{-1} = r^j s$ because $r^j s r^j s = r^j r^{-j} s s = e$.
+
+  *Rotations.* Conjugating $r^k$ by $r^j$ gives $r^k$, since powers of $r$ commute; conjugating by $r^j s$ gives $r^j s r^k s r^{-j} = r^j r^{-k} r^{-j} = r^{-k}$. So $\mathrm{cl}(r^k) = \lbrace r^k, r^{-k} \rbrace$. This has one element exactly when $r^{2k} = e$, that is when $n$ divides $2k$; for $0 \le k < n$ that means $k = 0$, or $k = n/2$ when $n$ is even. The pairs listed in the answer are distinct: if $1 \le k < k'$ and both are at most $(n-1)/2$ (for $n$ odd) or at most $m - 1$ (for $n = 2m$), then $0 < k' - k < k' + k < n$, so neither $k' - k$ nor $k' + k$ is divisible by $n$, and $r^{k'}$ is neither $r^k$ nor $r^{-k}$. Each listed pair has two elements, since $r^{2k} \ne e$ for those $k$. Together with $e$, and $r^m$ when $n = 2m$, the pairs take up all $n$ rotations: $1 + 2 \cdot \tfrac{n-1}{2} = n$, and $2 + 2(m - 1) = n$.
+
+  *Reflections.* Conjugating $r^k s$ by $r^j$ gives $r^j r^k s r^{-j} = r^{k+2j} s$; by $r^j s$ it gives $(r^j s)(r^k s)(r^j s) = r^j r^{-k} s s r^j s = r^{2j - k} s$. So $\mathrm{cl}(r^k s) = \lbrace r^{k + 2j} s,\ r^{2j - k} s : 0 \le j < n \rbrace$, with exponents taken modulo $n$. If $n$ is odd, $2j$ runs over all residues modulo $n$ as $j$ does ($2$ is invertible modulo $n$), so every reflection is in the class. If $n$ is even, $k + 2j$ and $2j - k$ have the same parity as $k$ and between them run over all exponents of that parity, so there are two classes of $n/2$ reflections, by the parity of the exponent.
+
+  *Centre.* No reflection is central, since its class has more than one element ($n \ge 3$). So the centre consists of the rotations in one-element classes: $\lbrace e \rbrace$ for $n$ odd and $\lbrace e, r^{n/2} \rbrace$ for $n$ even. The equations follow by adding up, and the classes add to $2n$ in both cases.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 568
+  last: 597
+solves: x.grp.actions.class-equation.07
+techniques: []
+references:
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. Each conjugate is computed from the relation $s r^k = r^{-k} s$.
+  related_uses:
+  - For $n = 3$ and $n = 4$ this is the pair at the start of the lesson ($D_3$ is $S_3$). The data sheet
+    is [[grp.zoo.dn]]. The rotations form a normal subgroup of index $2$, and how the classes of $D_n$
+    meet it is the subject of the lesson on classes and subgroups.

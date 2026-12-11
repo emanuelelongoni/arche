@@ -1,0 +1,121 @@
+id: grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the exchange property.**
+
+  *Idea.* Send $H$ into $K_j$ by one projection and back by the other. These round trips are normal endomorphisms of $H$ which add up to the identity, so one of them is an automorphism. For that $j$, the way out $H \to K_j$ is injective and its image is a direct factor of $K_j$; since $K_j$ is indecomposable the image is all of $K_j$. Then $K_j$ can stand where $H$ stood.
+
+  *Part 1 (a).* The composite $\pi \circ p_j$ is a normal endomorphism of $G$, because $\pi$ and $p_j$ are ([[grp.series.direct-factors-and-idempotents]], part 1) and a composite of normal endomorphisms is normal ([[grp.series.normal-endomorphism-properties]], part 1). Its image lies in $\operatorname{im} \pi = H$. So $f_j$, its restriction to $H$, is an endomorphism of $H$. It is a normal endomorphism of $H$: for $g, x \in H$,
+
+  $$f_j(g x g^{-1}) = (\pi \circ p_j)(g x g^{-1}) = g\, (\pi \circ p_j)(x)\, g^{-1} = g\, f_j(x)\, g^{-1} .$$
+
+  Let $j \ne k$ and $x, y \in H$. The elements $p_j(x) \in K_j$ and $p_k(y) \in K_k$ commute, because different members of an internal direct product commute elementwise ([[grp.products.internal-product-of-many]]). Applying the homomorphism $\pi$ shows that $f_j(x)$ and $f_k(y)$ commute. So by part 1 of [[grp.series.sum-of-several-normal-endomorphisms]] the sum $f_1 + \dots + f_s$ is defined. To compute it, let $h \in H$. In the second decomposition $h = p_1(h)\, p_2(h) \cdots p_s(h)$. Apply $\pi$, which is a homomorphism and fixes $h$ because $h \in H$:
+
+  $$h = \pi(h) = \pi(p_1(h))\, \pi(p_2(h)) \cdots \pi(p_s(h)) = f_1(h)\, f_2(h) \cdots f_s(h) .$$
+
+  So $f_1 + \dots + f_s = \mathrm{id}_H$.
+
+  *Part 1 (b).* The identity of $H$ is an automorphism. By (a) and part 2 of [[grp.series.sum-of-several-normal-endomorphisms]], which applies because $H$ is indecomposable with Max-n and Min-n, some $f_j$ is an automorphism of $H$.
+
+  *Part 1 (c).* Let $\alpha : H \to K_j$ be the restriction of $p_j$ to $H$ and $\beta : K_j \to H$ the restriction of $\pi$ to $K_j$. Both are homomorphisms, and $\beta \circ \alpha = f_j$, which is an automorphism of $H$ by hypothesis.
+
+  *Step 1.* $\alpha$ is injective and $\beta$ is surjective, because $\beta \circ \alpha$ is injective and surjective.
+
+  *Step 2: two normal subgroups of $K_j$.* The subgroup $\alpha(H) = p_j(H)$ is normal in $G$: it is the image of the normal subgroup $H$ under the normal endomorphism $p_j$ ([[grp.series.normal-endomorphism-properties]], part 2). The subgroup $\ker \beta = K_j \cap \ker \pi = K_j \cap L$ is normal in $G$, as an intersection of two normal subgroups. Both lie in $K_j$, so both are normal subgroups of $K_j$.
+
+  *Step 3: $K_j = \alpha(H)\, \ker \beta$.* Let $k \in K_j$ and put $h = f_j^{-1}(\beta(k)) \in H$. Then $\beta(\alpha(h)) = f_j(h) = \beta(k)$, so $\alpha(h)^{-1} k \in \ker \beta$, and $k = \alpha(h) \cdot \alpha(h)^{-1} k$.
+
+  *Step 4: $\alpha(H) \cap \ker \beta = 1$.* If $\alpha(h) \in \ker \beta$ then $f_j(h) = \beta(\alpha(h)) = e$, so $h = e$ because $f_j$ is injective.
+
+  *Step 5: $\alpha$ and $\beta$ are isomorphisms.* By Steps 2, 3 and 4 and [[grp.products.internal-direct-product]], $K_j = \alpha(H) \times \ker \beta$. Now $\alpha(H) \cong H \ne 1$ since $\alpha$ is injective, and $K_j$ is indecomposable, so its only direct factors are $1$ and $K_j$. Hence $\ker \beta = 1$ and $\alpha(H) = K_j$. So $\alpha$ is injective and surjective, and $\beta$ is surjective (Step 1) and injective.
+
+  *Step 6: $G = K_j \times L$.* First, $K_j \cap L = \ker \beta = 1$. Next let $g \in G$. Since $\beta$ is surjective there is $k \in K_j$ with $\pi(k) = \pi(g)$. Then $\pi(k^{-1} g) = e$, so $k^{-1} g \in \ker \pi = L$ and $g = k \cdot k^{-1} g \in K_j L$. So $G = K_j L$. Both subgroups are normal in $G$, so $G = K_j \times L$ by [[grp.products.internal-direct-product]]. Finally $K_j \ne 1$, as $K_j \cong H$, and $K_j \cap L = 1$, so $K_j$ is not contained in $L$.
+
+  *Part 2.* For $0 \le i \le r$ let $P(i)$ be the statement: $i \le s$, and after renumbering $K_1, \dots, K_s$,
+
+  $$G = K_1 \times \cdots \times K_i \times H_{i+1} \times \cdots \times H_r ,$$
+
+  and the restriction of $p_k$ to $H_k$ is an isomorphism $H_k \to K_k$ for every $k \le i$. (The projection $p_k$ is renumbered together with $K_k$.) $P(0)$ is the first decomposition. We show that $P(i)$ implies $P(i+1)$ for $i < r$, by a renumbering that moves only indices greater than $i$.
+
+  Assume $P(i)$ with $i < r$. Put $H = H_{i+1}$, and let $L$ be the product of the other members $K_1, \dots, K_i, H_{i+2}, \dots, H_r$ of the decomposition in $P(i)$; if there are no other members, $L = 1$. Then $L$ is a normal subgroup of $G$, as a product of normal subgroups, and it is the join of the other members. By the definition of an internal direct product of a family ([[grp.products.independent-family]]), the members are independent, which says that each member meets the join of the others only in $e$, and together they generate $G$. So $H \cap L = 1$ and $HL = G$, that is, $G = H \times L$. The other members are normal subgroups of $L$ that generate $L$, and each of them meets the join of the remaining ones only in $e$, because that join lies inside the join of all members but itself; so $L$ is the internal direct product of the other members.
+
+  The group $H$ is indecomposable. It satisfies Max-n and Min-n: every normal subgroup of $H$ is normal in $G$ because $H$ is a direct factor of $G$ ([[grp.products.direct-factor-quotient]], part 2), so an ascending or descending sequence of normal subgroups of $H$ is one of normal subgroups of $G$, and is eventually constant.
+
+  Apply part 1 to $G = H \times L$ and $G = K_1 \times \cdots \times K_s$. By (b) there is $j$ such that $f_j$ is an automorphism of $H$. By (c), which applies because $K_j$ is indecomposable and $H \ne 1$, the restriction of $p_j$ to $H_{i+1}$ is an isomorphism onto $K_j$, and $G = K_j \times L$, and $K_j$ is not contained in $L$. Since $K_1, \dots, K_i$ are contained in $L$, this shows $j > i$; in particular $s \ge i + 1$. Exchange the names of $K_j$ and $K_{i+1}$. Then $G = K_{i+1} \times L$, and $L$ is the internal direct product of $K_1, \dots, K_i, H_{i+2}, \dots, H_r$, so $G$ is the internal direct product of $K_1, \dots, K_{i+1}, H_{i+2}, \dots, H_r$ (part 2 of [[grp.series.direct-factors-compose]]; if $L = 1$ there is nothing to assemble). That is $P(i+1)$.
+
+  So $P(r)$ holds: $r \le s$, and $G = K_1 \times \cdots \times K_r$. If $s > r$, then $K_{r+1}$ is contained in $G = K_1 \cdots K_r$, while $(K_1 \cdots K_r) \cap K_{r+1} = 1$ by the criterion for the second decomposition ([[grp.products.internal-product-of-many]], condition (iii)). So $K_{r+1} = 1$, which contradicts that $K_{r+1}$ is indecomposable. Hence $s = r$, and the numbering reached in $P(r)$ is the one claimed. $\blacksquare$
+
+
+  **A second way to finish Step 6, for finite groups only.** Once $K_j \cap L = 1$ and $K_j \cong H$ are known, the product set $K_j L$ has $|K_j|\,|L| = |H|\,|L| = |G|$ elements, so $K_j L = G$. This is the same step with counting in place of the surjectivity of $\beta$; it is not a second idea, and it does not reach infinite groups.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 308
+  last: 357
+cited_uses:
+- atom: grp.products.direct-factor-quotient
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.products.independent-family
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.direct-factors-and-idempotents
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.direct-factors-compose
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.indecomposable-group
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.normal-endomorphism-properties
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.sum-of-several-normal-endomorphisms
+  citation: '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+legacy_target: grp.series.exchange-property
+references:
+- grp.products.direct-factor-quotient
+- grp.products.independent-family
+- grp.products.internal-direct-product
+- grp.products.internal-product-of-many
+- grp.series.direct-factors-and-idempotents
+- grp.series.direct-factors-compose
+- grp.series.indecomposable-group
+- grp.series.normal-endomorphism-properties
+- grp.series.sum-of-several-normal-endomorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
+    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
+    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
+    [[grp.products.direct-factor-quotient]].'
+  packaging:
+  - Part 1 is direct. Part 2 is an induction on the number of factors already exchanged, with a short
+    contradiction at the end to get $s = r$.

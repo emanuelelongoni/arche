@@ -1,0 +1,47 @@
+id: grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 3: is the centre inside $M$ or not?**
+
+  *Idea.* If the centre is not inside $M$, then $M Z(G)$ is larger than $M$, so it is $G$, and a subgroup that together with central elements makes up $G$ is normal. If the centre is inside $M$, pass to $G/Z(G)$.
+
+  We use strong induction on $|G|$. Let $M$ be a maximal subgroup of $G$, and $Z = Z(G)$, a non-trivial normal subgroup ([[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]]).
+
+  *Case 1: $Z \not\subseteq M$.* Then $MZ$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) strictly containing $M$, so $MZ = G$ by maximality. For $g = mz$ with $m \in M$, $z \in Z$, we get $g M g^{-1} = m (z M z^{-1}) m^{-1} = m M m^{-1} = M$. So $M$ is normal. Then $G/M$ has exactly two subgroups, by maximality and the correspondence theorem, and the argument of Proof A gives $|G/M| = p$. (In this case $G/M = MZ/M$ is isomorphic to $Z/(M \cap Z)$ by [[grp.homs.second-isomorphism]], a quotient of an abelian group.)
+
+  *Case 2: $Z \subseteq M$.* By the correspondence theorem, the subgroups of $G/Z$ containing $M/Z$ correspond to the subgroups of $G$ containing $M$, so $M/Z$ is a maximal subgroup of $G/Z$. The group $G/Z$ is a $p$-group of order less than $|G|$, and not trivial, since it has the proper subgroup $M/Z$. By the induction hypothesis $M/Z$ is normal of index $p$ in $G/Z$. By the correspondence theorem $M$ is normal in $G$ and $[G : M] = [G/Z : M/Z] = p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 278
+  last: 293
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+- atom: grp.cosets.subgroup-times-normal
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+legacy_target: grp.pgroups.maximal-subgroups
+references:
+- grp.cosets.centre
+- grp.cosets.subgroup-times-normal
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.homs.correspondence]],
+    [[grp.homs.second-isomorphism]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases.

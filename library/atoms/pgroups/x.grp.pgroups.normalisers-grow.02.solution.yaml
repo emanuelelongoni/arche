@@ -1,0 +1,44 @@
+id: x.grp.pgroups.normalisers-grow.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) False.
+
+  (a) If $H \ne G$ then $H < N_G(H)$ by [[grp.pgroups.normalisers-grow]]. So $N_G(H) = H$ forces $H = G$. In other words, a finite $p$-group has no self-normalising proper subgroup.
+
+  (b) In $D_4$, $\langle s \rangle \ne \langle r^2 s \rangle$, but both have normaliser $\langle s, r^2 \rangle$ (Exercise 1).
+
+  (c) In $D_8$ (order $16$), $N(\langle s \rangle) = \langle s, r^4 \rangle$ (the pair), and $r s r^{-1} = r^2 s \notin \langle s, r^4 \rangle$.
+
+  (d) This is Proof B of the theorem word for word: $H$ acts on the $[G : H]$ left cosets of $H$, the fixed ones are the cosets of $H$ in $N_G(H)$, and the fixed-point congruence gives $[N_G(H) : H] \equiv [G : H] \equiv 0 \pmod p$; the coset $H$ is fixed, so $[N_G(H) : H] \ge p$. Nowhere did the proof use that $G$ is a $p$-group.
+
+  (e) $C_6$ is abelian, so every subgroup is normal and its normaliser is $C_6$; but $6$ is not a prime power.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 495
+  last: 524
+solves: x.grp.pgroups.normalisers-grow.02
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]] for (d); [[tech.search-the-small-groups-first]] for (b),
+    (c) and (e).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.count-fixed-points-mod-p]] for (d); [[tech.search-the-small-groups-first]] for (b),
+    (c) and (e).'
+references:
+- grp.actions.p-subgroup-normaliser-congruence
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.normalisers-grow
+- grp.sylow.existence
+- tech.count-fixed-points-mod-p
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]] for (d); [[tech.search-the-small-groups-first]] for (b), (c) and
+    (e).'
+  related_uses:
+  - 'Part (d) is [[grp.actions.p-subgroup-normaliser-congruence]]; applied to a $p$-subgroup of largest
+    order it is used in [[grp.sylow.existence]]. Part (e) leads to [[grp.nilpotent.finite-characterisation]]:
+    the finite groups in which normalisers grow are exactly the nilpotent ones (Exercise 17 proves one
+    direction from a related hypothesis).'

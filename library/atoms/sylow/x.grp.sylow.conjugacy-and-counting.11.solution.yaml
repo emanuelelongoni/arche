@@ -1,0 +1,38 @@
+id: x.grp.sylow.conjugacy-and-counting.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Let $T$ act on $\operatorname{Syl}_p(G)$ by conjugation, $t \cdot R = tRt^{-1}$; the conjugate is a Sylow $p$-subgroup by (F2). A Sylow $p$-subgroup $R$ is fixed by $T$ exactly when $T \le N_G(R)$. If $T \le N_G(R)$ then $T \le R$ by part 1 of [[grp.sylow.normaliser-p-elements]]; conversely if $T \le R$ then $T \le N_G(R)$, since $R \le N_G(R)$. So the fixed points of $T$ are exactly the Sylow $p$-subgroups that contain $T$.
+
+  $T$ has order a power of $p$ and acts on a finite set of $n_p$ elements, so by [[grp.actions.fixed-point-congruence]] the number of fixed points is congruent to $n_p$ modulo $p$. And $n_p \equiv 1 \pmod p$ by [[grp.sylow.counting]]. $\blacksquare$
+
+  In particular the number is not $0$, which is (F1) again. For $T = \lbrace e \rbrace$ the statement is $n_p \equiv 1$. In $S_4$ the subgroup $\langle (1\,2)(3\,4) \rangle$ lies in all $3$ Sylow $2$-subgroups and $\langle (1\,2) \rangle$ in exactly $1$ ([[grp.sylow.eg-sylow-subgroups-of-s4]]).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 869
+  last: 886
+solves: x.grp.sylow.conjugacy-and-counting.11
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.counting-subgroups
+- grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+- grp.sylow.counting
+- grp.sylow.eg-sylow-subgroups-of-s4
+- grp.sylow.normaliser-p-elements
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - This is step 5 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]] with the count kept instead
+    of only its being non-zero. Counts of subgroups modulo $p$ inside a $p$-group are [[grp.pgroups.counting-subgroups]].

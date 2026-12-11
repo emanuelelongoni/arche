@@ -1,0 +1,16 @@
+id: tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $C_6 = \mathbb{Z}/6$, with $S = \lbrace 1 \rbrace$ and $T = \lbrace 2, 3 \rbrace$. The set $T$ generates, since $3 - 2 = 1$, and neither $\langle 2 \rangle$ (of order $3$) nor $\langle 3 \rangle$ (of order $2$) is everything. It is the smallest witness: the groups of order at most $5$ are $C_1, \dots, C_5$ and $V_4$; in $C_1$ the only irredundant generating set is the empty set; in $C_p$ every non-identity element generates, so an irredundant set has one element; in $C_4$ a generating set contains $1$ or $3$, which alone generates; in $V_4$ no element generates and any two distinct non-identity elements do ([[grp.abelian.false-irredundant-generating-set-is-smallest]] gives the same witness among abelian groups). A non-abelian witness: in $S_4$, $\lbrace (1\,2\,3\,4), (1\,2) \rbrace$ and $\lbrace (1\,2), (2\,3), (3\,4) \rbrace$ are both irredundant. The three transpositions generate $S_4$ ([[grp.permutations.generators-of-sn]]); $(1\,2)$ and $(2\,3)$ fix $4$, $(2\,3)$ and $(3\,4)$ fix $1$, and $(1\,2), (3\,4)$ generate a group of order $4$.
+
+  *The step that breaks.* There is no single vector space. $\Phi(C_6)$ is trivial, since the maximal subgroups $\langle 2 \rangle$ and $\langle 3 \rangle$ meet in $0$, and $C_6 / \Phi(C_6) = C_6$ is not elementary abelian for any one prime: it is a space over $\mathbb{F}_2$ times a space over $\mathbb{F}_3$. Under $C_6 \cong C_2 \times C_3$, $x \mapsto (x \bmod 2, x \bmod 3)$, the element $3$ maps to $(1, 0)$ and spans the $\mathbb{F}_2$ part, and $2$ maps to $(0, 2)$ and spans the $\mathbb{F}_3$ part, while $1$ maps to $(1, 1)$ and does both jobs at once; dimension is counted one prime at a time, and the sizes of irredundant sets are not. In $S_4$ the Frattini subgroup is trivial as well, and $S_4$ is not abelian. What survives: for each prime $p$, every generating set of $G$ maps to a spanning set of $G/G'G^p$, so $d(G) \ge \dim G/G'G^p$; for $S_4$, with $p = 2$, this gives $d(S_4) \ge 1$ only, since $S_4 / S_4' S_4^2$ has order $2$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 200
+  last: 210
+refutes: tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size
+references:
+- grp.abelian.false-irredundant-generating-set-is-smallest
+- grp.permutations.generators-of-sn

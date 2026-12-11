@@ -1,0 +1,69 @@
+id: grp.free.spanning-tree.proof-one-edge-towards-the-base-for-each-vertex
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on spanning trees.**
+
+  *Idea.* For existence, give each vertex one edge leading one step nearer to the base. For the count, each vertex other than the base owns the last edge of its tree walk.
+
+  *Statement 1.* For a vertex $v$ let $d(v)$ be the least length of a walk from $v_0$ to $v$. If $v \ne v_0$, the last step of a shortest walk to $v$ comes from a vertex $p$ with $d(p) = d(v) - 1$: the walk without its last step shows $d(p) \le d(v) - 1$, and one more step shows $d(v) \le d(p) + 1$. For each $v \ne v_0$ choose one step $s_v$ going to $v$ from a vertex $p_v$ with $d(p_v) = d(v) - 1$, and let $e_v$ be its edge. Let $Y = \lbrace e_v : v \ne v_0 \rbrace$. The ends of $e_v$ are $v$ and $p_v$, on which $d$ differs by $1$; so $e_v$ is not a loop, and $e_v \ne e_{v'}$ for $v \ne v'$ (otherwise $v' = p_v$ and $v = p_{v'}$, giving $d(v') = d(v) - 1$ and $d(v) = d(v') - 1$). Call the step $s_v$ *up* and its inverse *down*; every step along an edge of $Y$ is one or the other, for exactly one $v$.
+
+  *A walk to each vertex.* By induction on $d(v)$ define $W_{v_0}$ to be the empty walk and $W_v$ to be $W_{p_v}$ followed by $s_v$. It is a walk from $v_0$ to $v$ along edges of $Y$, of length $d(v)$, all of whose steps are up. It is reduced, because the inverse of an up step is a down step.
+
+  *Only one.* Let $W$ be a reduced walk from $v_0$ along edges of $Y$, with steps $s_1, \dots, s_r$. Suppose some step is down, and let $s_{i+1}$ be the first; it is the inverse of $s_w$ for the vertex $w$ it goes from. Since $w \ne v_0$, we have $i \ge 1$, and $s_i$ goes to $w$. The step $s_i$ is up, so it is $s_{w'}$ for the vertex $w'$ it goes to, which is $w$. Then $s_{i+1}$ is the inverse of $s_i$, and $W$ backtracks. So every step of $W$ is up. Hence the last step of a reduced walk in $Y$ from $v_0$ to $v \ne v_0$ is $s_v$, and what precedes it is a reduced walk in $Y$ from $v_0$ to $p_v$; by induction on the length, the walk is $W_v$. So $Y$ is a spanning tree, with tree walks of length $d(v)$, the least possible.
+
+  *Statement 2.* Let $Y$ be any spanning tree, write $W_v$ for the tree walk to $v$, and let $e \in Y$ with $u = \alpha(e)$, $v = \omega(e)$. Consider $W_u$ followed by the step $(e, 1)$: a walk in $Y$ from $v_0$ to $v$.
+
+  - If it is reduced, it is the tree walk to $v$: the first alternative.
+  - If it is not reduced, the backtrack is at its end: $W_u$ ends with $(e, -1)$. Then $W_u$ without its last step is a reduced walk in $Y$ from $v_0$ to $\omega(e) = v$, so it is $W_v$, and $W_u$ is $W_v$ followed by $(e, -1)$: the second alternative.
+
+  Both cannot hold, since they give $\ell(W_v) = \ell(W_u) + 1$ and $\ell(W_u) = \ell(W_v) + 1$. If $e$ were a loop, $u = v$, the first alternative would say $W_u$ is $W_u$ followed by a step, and the second likewise; both are absurd, and one of them holds. So $e$ is not a loop.
+
+  For $v \ne v_0$ the tree walk $W_v$ is not empty (the empty walk ends at $v_0$); send $v$ to the edge of its last step. By the alternatives every $e \in Y$ is the edge of the last step of $W_{\omega(e)}$ or of $W_{\alpha(e)}$, so the map is onto $Y$. If $e$ were the edge of the last step of both $W_v$ and $W_{v'}$ with $v \ne v'$, these last steps would be $(e, 1)$ and $(e, -1)$, going to $\omega(e)$ and $\alpha(e)$. Removing the last step from $W_{\omega(e)}$ leaves a reduced walk in $Y$ to $\alpha(e)$, which is $W_{\alpha(e)}$, and likewise with the two ends exchanged: both alternatives would hold. So the map is a bijection, and $\lvert Y \rvert = \lvert V \rvert - 1$ when $V$ is finite.
+
+  *Statement 3.* The tree walk is reduced, so its label is a reduced word ([[grp.free.walks-in-folded-graphs]], statement 2). Since $v = v_0 \cdot t_v$, the label determines the vertex. A prefix of $t_v$ is the label of an initial part of $W_v$; that part is a reduced walk in $Y$ from $v_0$ to some vertex $p$, so it is $W_p$, and the prefix is $t_p \in T_Y$.
+
+  *Statement 4.* Let $Y$ be a spanning tree of $\Gamma_H$. The word $t_v$ is read from $H$ to the vertex $v$, and it ends at the coset $Ht_v$ ([[grp.free.coset-graph]], statement 1); so $t_v$ lies in the coset $v$. Thus $T_Y$ contains exactly one element of each right coset, and it is closed under prefixes by statement 3: a Schreier transversal.
+
+  Conversely let $T$ be a Schreier transversal. For $t \in T$ let $W(t)$ be the walk from $H$ with label $t$; it is reduced and ends at $Ht$. Let $Y$ be the set of edges used by the walks $W(t)$, $t \in T$.
+
+  *Each edge of $Y$ is $Hq \xrightarrow{x} Hqx$ for some $q \in T$ with $qx \in T$* (the product in $F$). Indeed, an edge of $Y$ is used by a step of some $W(s)$. If the step reads $x \in X$, it goes from $Hs_1$ to $Hs_1x$ where $s_1$ and the word $s_1x$ are prefixes of $s$; take $q = s_1$. If it reads $x^{-1}$, it goes from $Hs_2$ to $Hs_2x^{-1}$, backwards along the edge from $Hs_2x^{-1}$, where $s_2$ and the word $s_2x^{-1}$ are prefixes of $s$; take $q = s_2x^{-1}$, so that $qx = s_2$. Prefixes of $s$ are in $T$.
+
+  *The label of every reduced walk in $Y$ from $H$ lies in $T$.* By induction on the length; the empty walk has label $\epsilon \in T$. Let the walk have label $w = w'y$, a reduced word, with $w' \in T$ by induction, and let its last step be along the edge $Hq \xrightarrow{x} Hqx$ with $q, qx \in T$. If the step is forwards, it starts at $Hw' = Hq$, so $w' = q$ (two members of $T$ in one coset), $y = x$, and $w$ is the word $q$ followed by $x$. This word is reduced, so it is the reduced form of the element $qx$, which is in $T$. If the step is backwards, it starts at $Hw' = Hqx$, so $w' = qx$, $y = x^{-1}$, and $w = w'x^{-1}$ is a reduced word with value $q$; so $w$ is the word $q \in T$.
+
+  Now let $v$ be a coset with representative $t \in T$. The walk $W(t)$ is a reduced walk in $Y$ from $H$ to $v$. If $W$ is another, with label $w$, then $w \in T$ and $w$ lies in the coset $v$, so $w = t$ and $W = W(t)$ by statement 1 of [[grp.free.walks-in-folded-graphs]]. So $Y$ is a spanning tree and $T_Y = T$.
+
+  *Only one tree.* If $Y'$ is a spanning tree with $T_{Y'} = T$, its tree walks are the walks $W(t)$. They use only edges of $Y'$, and by statement 2 every edge of $Y'$ is used by one of them. So $Y' = Y$. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 380
+  last: 417
+cited_uses:
+- atom: grp.free.coset-graph
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
+    [[grp.free.schreier-transversal]] (the definition).'
+- atom: grp.free.labelled-graph
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
+    [[grp.free.schreier-transversal]] (the definition).'
+- atom: grp.free.schreier-transversal
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
+    [[grp.free.schreier-transversal]] (the definition).'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
+    [[grp.free.schreier-transversal]] (the definition).'
+legacy_target: grp.free.spanning-tree
+references:
+- grp.free.coset-graph
+- grp.free.labelled-graph
+- grp.free.schreier-transversal
+- grp.free.walks-in-folded-graphs
+annotations:
+  uses_note:
+  - '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]]
+    (the definition).'
+  packaging:
+  - Direct, with inductions on the distance from the base vertex and on the length of a walk. The choice
+    of the edges $e_v$ uses the axiom of choice when there are infinitely many vertices; when the edges
+    can be listed (for instance when $X$ is countable and the graph is a coset graph) the first suitable
+    edge in the list can be taken.

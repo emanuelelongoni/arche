@@ -1,0 +1,14 @@
+id: grp.abelian.false-product-of-all-elements-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $Q_8$, whose only element of order $2$ is $-1$. Taking the elements in the order $1, -1, i, -i, j, -j, k, -k$ gives $1 \cdot (-1) \cdot (i(-i)) \cdot (j(-j)) \cdot (k(-k)) = -1$. Taking them in the order $1, i, j, k, -1, -i, -j, -k$ gives $ijk = k^2 = -1$, then $(-1)(-1) = 1$, then $1 \cdot (-i)(-j) = ij = k$, then $k \cdot (-k) = 1$. So one order of the factors gives $-1$, the product of the elements of order $2$, and another gives $1$.
+
+  *Where the argument fails.* The proof regrouped the factors so that each $g$ stands next to $g^{-1}$. Moving a factor past another needs the two to commute. In the second order above, $i$ and $-i$ are separated by $j$ and $k$, which do not commute with $i$.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 297
+  last: 305
+refutes: grp.abelian.false-product-of-all-elements-nonabelian
+references: []

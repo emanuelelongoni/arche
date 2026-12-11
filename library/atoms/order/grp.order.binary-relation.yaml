@@ -1,0 +1,24 @@
+id: grp.order.binary-relation
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (relation).** A *relation from $X$ to $Y$* is a subset $R \subseteq X \times Y$; write $x \mathrel{R} y$ for $(x, y) \in R$. A relation *on* $S$ is a relation from $S$ to $S$.
+
+  - The *converse* of $R$ is $R^{-1} = \lbrace (y, x) : (x, y) \in R \rbrace$, a relation from $Y$ to $X$.
+  - For $R$ from $X$ to $Y$ and $Q$ from $Y$ to $Z$, the *composite* is $Q \circ R = \lbrace (x, z) : x \mathrel{R} y \text{ and } y \mathrel{Q} z \text{ for some } y \in Y \rbrace$, a relation from $X$ to $Z$. As with maps, $R$ is applied first.
+  - The *identity relation* on $S$ is $\Delta_S = \lbrace (s, s) : s \in S \rbrace$.
+
+  A relation $R$ on $S$ is
+  - *reflexive* if $a \mathrel{R} a$ for every $a \in S$, and *irreflexive* if $a \mathrel{R} a$ for no $a \in S$;
+  - *symmetric* if $a \mathrel{R} b$ implies $b \mathrel{R} a$;
+  - *antisymmetric* if $a \mathrel{R} b$ and $b \mathrel{R} a$ imply $a = b$, and *asymmetric* if $a \mathrel{R} b$ implies that $b \mathrel{R} a$ fails;
+  - *transitive* if $a \mathrel{R} b$ and $b \mathrel{R} c$ imply $a \mathrel{R} c$.
+
+  A relation $R$ from $X$ to $Y$ is *total* if every $x \in X$ has at least one $y$ with $x \mathrel{R} y$, and *single-valued* if it has at most one. A map $f \colon X \to Y$ is a total, single-valued relation from $X$ to $Y$, called its *graph*, together with the codomain $Y$; $f(x)$ is the one $y$ with $x \mathrel{f} y$. Two maps are equal when they have the same graph and the same codomain. The graph alone, with no codomain, is a family indexed by $X$ ([[grp.order.family]]). For maps, the composite of graphs is the graph of the composite.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 157
+  last: 171
+references:
+- grp.order.family

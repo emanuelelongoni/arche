@@ -1,0 +1,47 @@
+id: x.grp.series.subnormal-series.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $p_1, \dots, p_k$ be the distinct primes dividing $|G|$.
+
+  *(i) implies (ii).* A Sylow $p$-subgroup has order coprime to its index. If it is subnormal, it is normal by [[grp.series.subnormal-coprime-index-normal]] (or by Exercise 11(c)).
+
+  *(ii) implies (iii).* For each $i$ let $P_i$ be a Sylow $p_i$-subgroup, normal by (ii), and so the only one ([[grp.sylow.normal-iff-unique]]). Products of normal subgroups are normal subgroups. By induction on $j$, the product $P_1 \cdots P_j$ has order $|P_1| \cdots |P_j|$: the intersection $(P_1 \cdots P_j) \cap P_{j+1}$ has order dividing both $|P_1| \cdots |P_j|$ and a power of $p_{j+1}$, which are coprime, so it is trivial, and the product formula gives the order. For $j = k$ the order is $|G|$, so $P_1 \cdots P_k = G$. In the same way $P_i \cap \prod_{l \ne i} P_l = 1$ for each $i$, since the two orders are coprime. A group that is the product of normal subgroups each meeting the product of the others only in $e$ is their internal direct product ([[grp.products.internal-product-of-many]]).
+
+  *(iii) implies (i).* Let $G = P_1 \times \cdots \times P_k$ internally, with $|P_i|$ a power of $p_i$, and let $H \le G$.
+
+  *Step 1: $H$ is the product of the subgroups $H \cap P_i$.* Let $h \in H$ and write $h = h_1 \cdots h_k$ with $h_i \in P_i$; the $h_i$ commute with one another. Let $n$ be the order of $h$, write $n = p_i^{a_i} q_i$ with $q_i$ coprime to $p_i$, and put $u = h^{q_i}$. Then $e = h^n = h_1^n \cdots h_k^n$, because the $h_l$ commute, and each $h_l^n$ lies in $P_l$; since an element of the internal direct product is written in only one way as a product of one element from each factor, $h_l^n = e$ for every $l$, so the order of $h_l$ divides $n$. For $l \ne i$ the order of $h_l$ is a power of $p_l$ dividing $n$, hence divides $q_i$, so $h_l^{q_i} = e$; thus $u = h_i^{q_i}$. Since $q_i$ is coprime to the order of $h_i$, some power of $h_i^{q_i}$ is $h_i$. So $h_i$ is a power of $u \in H$, and $h_i \in H \cap P_i$. Hence $H = (H \cap P_1) \cdots (H \cap P_k)$.
+
+  *Step 2: chains in each factor.* Each $H \cap P_i$ is a subgroup of the $p_i$-group $P_i$, so by Exercise 10 there is a chain $H \cap P_i = A_{i,t} \trianglelefteq A_{i,t-1} \trianglelefteq \cdots \trianglelefteq A_{i,0} = P_i$; repeating the last term of the shorter chains, all $k$ chains can be given the same length $t$.
+
+  *Step 3: multiply the chains.* Put $B_j = A_{1,j} A_{2,j} \cdots A_{k,j}$. Elements of different factors commute, so $B_j$ is a subgroup, and conjugating $a_1 \cdots a_k \in B_{j+1}$ by $b_1 \cdots b_k \in B_j$ (with $a_i \in A_{i,j+1}$ and $b_i \in A_{i,j}$) gives $(b_1 a_1 b_1^{-1}) \cdots (b_k a_k b_k^{-1}) \in B_{j+1}$. So $B_{j+1} \trianglelefteq B_j$, with $B_0 = G$ and $B_t = H$ by Step 1. So $H$ is subnormal. $\blacksquare$
+
+  The groups described are the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]), so this exercise proves one of their descriptions: a finite group is nilpotent if and only if every subgroup is subnormal.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 667
+  last: 698
+solves: x.grp.series.subnormal-series.15
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.abelian.primary-decomposition
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.normaliser-condition
+- grp.products.crt
+- grp.products.internal-product-of-many
+- grp.series.subnormal-coprime-index-normal
+- grp.sylow.normal-iff-unique
+- tech.argue-one-prime-at-a-time
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - Splitting an element of a product of groups of coprime orders into its components by taking powers
+    is also the proof of [[grp.abelian.primary-decomposition]] and of [[grp.products.crt]]; the climb
+    by normalisers is [[grp.nilpotent.normaliser-condition]].

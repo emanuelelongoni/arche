@@ -1,0 +1,27 @@
+id: x.tech.abelianise.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument pushes the question into a quotient that it takes to be abelian. Every such argument must first establish that the subgroup is normal; for index $2$ that is automatic, for index $3$ it is not. So check where normality was used.
+
+  **Answer.** Step 2.
+
+  The cosets of $H$ form a group under $(xH)(yH) = xyH$ only when $H$ is normal. Here no subgroup of index $3$ is normal: a normal subgroup of index $3$ would have quotient $C_3$, abelian, and so would contain $A_4$, which is too big; that is the computation of steps 3 to 5, and it is correct for normal subgroups. A subgroup of order $8$ does exist: $\langle (1\,2\,3\,4), (1\,3) \rangle$, the symmetries of a square with corners labelled $1, 2, 3, 4$ in order, a Sylow $2$-subgroup. It is not normal; conjugating by $(1\,2)$ moves it to $\langle (2\,1\,3\,4), (2\,3) \rangle$, which contains $(2\,3)$ while the first does not. Steps 1, 3 and 5 are true, and step 4 follows from step 2.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 302
+  last: 325
+solves: x.tech.abelianise.03
+techniques: []
+references:
+- grp.permutations.false-small-index-in-s4
+- grp.sylow.sylow-of-sn
+- tech.abelianise.false-subgroups-of-every-index
+annotations:
+  technique_note:
+  - None from the registry. The solution locates the use of normality that the move needs and exhibits
+    a non-normal subgroup of index $3$.
+  related_uses:
+  - '[[tech.abelianise.false-subgroups-of-every-index]]; [[grp.permutations.false-small-index-in-s4]];
+    [[grp.sylow.sylow-of-sn]], where the subgroup of order $8$ comes from.'

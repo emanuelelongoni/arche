@@ -1,0 +1,30 @@
+id: x.tech.use-the-smallest-prime-divisor.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The smallest prime is $2$, but nothing in sight has index $2$, and a Sylow $2$-subgroup has index $9$. A Sylow $3$-subgroup has index $4$, which is small compared with $36$.
+
+  $n_3$ divides $4$ and is $1 \bmod 3$, so $n_3 \in \lbrace 1, 4 \rbrace$. If $n_3 = 1$ the Sylow $3$-subgroup is normal, of order $9$, and $G$ is not simple. If $n_3 = 4$, $G$ acts on its four Sylow $3$-subgroups by conjugation, transitively ([[grp.sylow.conjugacy]]), so the action is a homomorphism $G \to S_4$ that is not trivial. Its kernel is not all of $G$, and it is not $\lbrace e \rbrace$, because $|G| = 36$ does not divide $|S_4| = 24$. So the kernel is a normal subgroup other than $e$ and $G$, and $G$ is not simple.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 555
+  last: 570
+solves: x.tech.use-the-smallest-prime-divisor.16
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]], then [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], then [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.core-nontrivial-criterion
+- grp.sylow.conjugacy
+- grp.sylow.no-simple-below-60
+- grp.sylow.sylow-count-factorial
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], then [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - '[[grp.sylow.no-simple-below-60]]; [[grp.sylow.sylow-count-factorial]]; [[grp.actions.core-nontrivial-criterion]].'

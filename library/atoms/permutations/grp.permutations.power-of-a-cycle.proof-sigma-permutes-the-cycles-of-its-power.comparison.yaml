@@ -1,0 +1,24 @@
+id: grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the two proofs.** They rest on different ideas. Proof A computes: it names the points
+  by $\mathbb{Z}/k$ and writes each cycle of $c^m$ down, so it gives the explicit formula for the cycles
+  and does not need the formula for the order of a power; in fact it reproves that formula in this case:
+  by part 1, $c^{jm}$ is $x \mapsto x + jm$, which is the identity exactly when $k$ divides $jm$, that
+  is, when $k/d$ divides $j(m/d)$, that is (as $k/d$ and $m/d$ are coprime) when $k/d$ divides $j$; so
+  $|c^m| = k/d$. Proof B computes nothing: it uses a symmetry (the cycle commutes with its power and moves
+  round its whole support) to see that all cycles of $c^m$ have the same length, and then borrows the
+  order of $c^m$ from [[grp.foundations.order-of-power]]. Proof B generalises: whenever a permutation
+  $h$ commutes with a permutation that is transitive on a set $A$ preserved by $h$, all cycles of $h$
+  on $A$ have the same length. Proof A does not show that, and Proof B does not tell you which points
+  share a cycle.'
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 154
+  last: 171
+source_proof_group:
+- grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k
+- grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power
+references:
+- grp.foundations.order-of-power

@@ -1,0 +1,27 @@
+id: tech.change-the-generator
+kind: technique
+cluster: techniques
+status: draft
+body: When a cyclic group acts through a generator x, replace x by another generator x^k (k prime to the
+  order); the automorphism attached to the generator changes to its k-th power while the group stays the
+  same, so multipliers generating the same subgroup give isomorphic semidirect products.
+source:
+  path: lessons/groups/products/proposals.yaml
+details:
+  id: tech.change-the-generator
+  name: Change the generator of the acting group
+  move: When a cyclic group acts through a generator x, replace x by another generator x^k (k prime to
+    the order); the automorphism attached to the generator changes to its k-th power while the group stays
+    the same, so multipliers generating the same subgroup give isomorphic semidirect products.
+  instances:
+  - grp.products.semidirect-cyclic-acting-group.proof-change-the-generator
+  - grp.products.pair-c7-by-c3-and-c8-by-c2
+  - grp.products.eg-c5-by-c4-actions
+  - x.grp.products.semidirect-isomorphism-criterion.02
+  - x.grp.products.semidirect-isomorphism-criterion.08
+  near:
+  - tech.classify-actions-up-to-equivalence
+  - tech.pin-down-a-map-by-generator-images
+  note: Named in the blueprint of grp.products for lessons 12 and 13; not in the registry. grp.classification.twist-up-to-generator-change
+    is the same move.
+references: []

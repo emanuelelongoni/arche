@@ -1,0 +1,15 @@
+id: grp.products.false-splitting-without-coprime.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $d = 4$, $d_1 = d_2 = 2$, in $\mathbb{Z}/4$ with $a = 1$. Then $e_1 = e_2 = 2$ and $a_1 = a_2 = 2$, so both subgroups are $\lbrace 0, 2 \rbrace$, and their sum is $\lbrace 0, 2 \rbrace$, not $\mathbb{Z}/4$. No choice of subgroups would do: $\mathbb{Z}/4 \cong C_4$ is not isomorphic to $C_2 \times C_2$ ([[grp.products.false-crt-without-coprime]]).
+
+  *Where the argument fails.* Step 1 of the proof: $\gcd(e_1, e_2) = 2$, so there are no integers $k_1, k_2$ with $k_1 e_1 + k_2 e_2 = 1$, and $a$ cannot be written as a product of powers of $a_1$ and $a_2$. Step 2 survives: each $a_i$ still has order $2$, and $\langle a_1 \rangle \times \langle a_2 \rangle$ still has $4 = d$ elements. Step 3 does not: the map $\phi$ cannot be defined without the $k_i$, and the multiplication map $\mu$ is not injective, since $\mu(2, 2) = 2 + 2 = 0 = \mu(0, 0)$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 518
+  last: 526
+refutes: grp.products.false-splitting-without-coprime
+references:
+- grp.products.false-crt-without-coprime

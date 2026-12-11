@@ -1,0 +1,81 @@
+id: grp.free.tietze.proof-pass-through-the-union-presentation
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of Tietze's theorem.**
+
+  *Idea.* Use the isomorphism to express each set of generators through the other. Starting from the first presentation, add the second set of generators with these expressions as definitions; then every relator of the second presentation, and the expression of each first generator through the second, has become a consequence and can be added. The presentation reached contains both, and it is reached in the same way from the second presentation. Go up from one side and come down on the other.
+
+  *From 2 to 1.* The composite of the move isomorphisms ([[grp.free.tietze-moves-preserve-the-group]]) is an isomorphism.
+
+  *From 1 to 2, when $X \cap Y = \emptyset$.* Let $G = \langle X \mid R \rangle$, $H = \langle Y \mid S \rangle$ and let $\theta \colon G \to H$ be an isomorphism. The elements $\bar x$ generate $G$, so for each $y \in Y$ there is a word $u_y$ in $X$ whose value in $G$ is $\theta^{-1}(\bar y)$; likewise for each $x \in X$ there is a word $v_x$ in $Y$ whose value in $H$ is $\theta(\bar x)$. Put
+
+  $$U = \lbrace y^{-1} u_y : y \in Y \rbrace, \qquad V = \lbrace x^{-1} v_x : x \in X \rbrace .$$
+
+  *Step 1: add the generators $Y$.* Take the elements of $Y$ one at a time and apply (T3), adding $y$ with the relator $y^{-1}u_y$. This is allowed: $y$ is not among the generators present, since $X \cap Y = \emptyset$ and the elements of $Y$ are added once each, and $u_y$ is a word in $X$. After $\lvert Y \rvert$ moves the presentation is
+
+  $$P_1 = \langle X \cup Y \mid R \cup U \rangle .$$
+
+  Let $\alpha \colon G \to P_1$ be the composite of the move isomorphisms. By statement 2 of [[grp.free.tietze-moves-preserve-the-group]], $\alpha(\bar x) = \bar x$ and $\alpha^{-1}(\bar y) = \bar u_y^{\,G} = \theta^{-1}(\bar y)$. So
+
+  $$\kappa = \theta \circ \alpha^{-1} \colon P_1 \to H \quad \text{is an isomorphism with} \quad \kappa(\bar y) = \bar y, \qquad \kappa(\bar x) = \theta(\bar x) = \bar v_x^{\,H} .$$
+
+  *Step 2: add the relators $S$ and $V$.* Let $t$ be a word in $X \cup Y$. Because $\kappa$ is a homomorphism, $\kappa(\bar t)$ is the value of $t$ when each $y$ is replaced by $\bar y^H$ and each $x$ by $\bar v_x^{\,H}$. For $t = s \in S$, a word in $Y$, this is $\bar s^H = e$. For $t = x^{-1}v_x$ it is $(\bar v_x^{\,H})^{-1}\, \bar v_x^{\,H} = e$. Since $\kappa$ is injective, each word of $S \cup V$ has value $e$ in $P_1$: it is a consequence of $R \cup U$. Adding a consequence does not change the group, so the words of $S \cup V$ can be added one after another by (T1), each being a consequence of the relators present at that time. The presentation is now
+
+  $$P_2 = \langle X \cup Y \mid R \cup U \cup S \cup V \rangle ,$$
+
+  the same quotient of $F(X \cup Y)$ as $P_1$. The move isomorphisms of Step 2 are identity maps.
+
+  *Step 3: the same from the other side.* Everything in Steps 1 and 2 is symmetric: exchange $(X, R, U)$ with $(Y, S, V)$ and $\theta$ with $\theta^{-1}$; the words $v_x$ and $u_y$ were chosen so that they play each other's parts. So there is a sequence of moves from $\langle Y \mid S \rangle$, first (T3) adding each $x$ with the relator $x^{-1}v_x$, then (T1) adding the words of $R \cup U$, that ends at the same presentation $P_2$; and the composite $\beta \colon H \to P_2$ of its move isomorphisms satisfies $\beta(\bar y) = \bar y$ and $\beta^{-1}(\bar x) = \bar v_x^{\,H} = \theta(\bar x)$. Leave out the moves of this sequence that change nothing and reverse it. Each reversed move is a move ([[grp.free.tietze-transformations]], the remark on inverse pairs): the reversed sequence removes relators by (T2), then removes the generators $x \in X$ by (T4), and leads from $P_2$ to $\langle Y \mid S \rangle$ with composite move isomorphism $\beta^{-1}$.
+
+  *Step 4: join the two.* The sequence of Steps 1 and 2 followed by the reversed sequence of Step 3 leads from $\langle X \mid R \rangle$ to $\langle Y \mid S \rangle$. It has at most $\lvert Y \rvert + \lvert S \rvert + \lvert X \rvert$ moves on the way up and at most $\lvert R \rvert + \lvert Y \rvert + \lvert X \rvert$ on the way down, a finite number because the four sets are finite. Its composite move isomorphism sends $\bar x \mapsto \alpha(\bar x) = \bar x^{P_2} \mapsto \beta^{-1}(\bar x^{P_2}) = \theta(\bar x)$. It agrees with $\theta$ on the generators of $G$, so it is $\theta$.
+
+  *From 1 to 2 in general.* If $X$ and $Y$ have symbols in common, choose a set $X^{\circ}$ disjoint from $X \cup Y$ with a bijection $x \mapsto x^{\circ}$ from $X$. Rename the elements of $X$ one at a time, $x$ to $x^{\circ}$, by statement 4 of [[grp.free.generator-elimination]]: each renaming is a finite sequence of moves, since the relators are finitely many, and when $x$ is renamed the symbol $x^{\circ}$ is not among the generators present. The result is a finite presentation $\langle X^{\circ} \mid R^{\circ} \rangle$ and an isomorphism $\lambda \colon G \to \langle X^{\circ} \mid R^{\circ} \rangle$, the composite of the move isomorphisms, with $\lambda(\bar x) = \bar x^{\circ}$. Now $X^{\circ} \cap Y = \emptyset$, and the case already proved, applied to the isomorphism $\theta \circ \lambda^{-1}$, gives a finite sequence of moves from $\langle X^{\circ} \mid R^{\circ} \rangle$ to $\langle Y \mid S \rangle$ with composite $\theta \circ \lambda^{-1}$. The whole sequence has composite $\theta \circ \lambda^{-1} \circ \lambda = \theta$. $\blacksquare$
+
+
+  *One proof only.* The writer knows no proof of this theorem with a different idea: every proof passes through a presentation containing both. Where finiteness is used: only to make the number of moves finite. If a move were allowed to add or remove a whole set of relators or of generators at once, the same four steps would join any two presentations of isomorphic groups; this lesson does not use that form.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 326
+  last: 361
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+- atom: grp.free.generator-elimination
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+- atom: grp.free.presentation-is-largest-model
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+- atom: grp.free.tietze-moves-preserve-the-group
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+- atom: grp.free.tietze-transformations
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+- atom: tech.change-the-presentation
+  citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+legacy_target: grp.free.tietze
+references:
+- grp.foundations.check-on-generators
+- grp.free.generator-elimination
+- grp.free.presentation-is-largest-model
+- grp.free.tietze-moves-preserve-the-group
+- grp.free.tietze-transformations
+- tech.change-the-presentation
+annotations:
+  uses_note:
+  - '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
+    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+  packaging:
+  - Direct and constructive, given $\theta$.

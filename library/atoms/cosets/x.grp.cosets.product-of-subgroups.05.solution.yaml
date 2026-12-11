@@ -1,0 +1,37 @@
+id: x.grp.cosets.product-of-subgroups.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $|HK| = 18$; $HK$ is not a subgroup. $HK$ is the set of $\sigma \in S_4$ with $\sigma(1) \ne 4$, and $KH$ the set of $\sigma$ with $\sigma(4) \ne 1$.
+
+  $|H| = |K| = 6$, and $H \cap K$ consists of the permutations fixing both $1$ and $4$, namely $e$ and $(2\,3)$. By [[grp.cosets.product-formula]], $|HK| = 36 / 2 = 18$, which does not divide $24$; so $HK$ is not a subgroup.
+
+  *Description of $HK$.* For $h \in H$ and $k \in K$, $(hk)(1) = h(k(1)) = h(1)$, and $h(1) \ne 4$ because $h$ fixes $4$ and is injective. So every element of $HK$ sends $1$ somewhere other than $4$. There are $24 - 6 = 18$ permutations with $\sigma(1) \ne 4$, since exactly $6$ send $1$ to $4$. The set $HK$ is contained in this set and has the same size, so the two are equal.
+
+  *Description of $KH$.* By the same argument, $(kh)(4) = k(4) \ne 1$ for $k \in K$, $h \in H$, and there are $18$ permutations with $\sigma(4) \ne 1$; so $KH$ is that set.
+
+  The two sets differ: $(1\,2\,4)$ sends $1$ to $2$ and $4$ to $1$, so it lies in $HK$ and not in $KH$. This confirms by [[grp.cosets.product-is-subgroup]] that $HK$ is not a subgroup.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 491
+  last: 512
+solves: x.grp.cosets.product-of-subgroups.05
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.transporter-is-coset
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.products.internal-direct-product
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - 'The same comparison (one inclusion, then equal sizes) proves the factorisations of Exercise 14 and
+    the internal direct product criterion [[grp.products.internal-direct-product]]. The description generalises:
+    if a group acts on a set and $H$, $K$ are the stabilisers of points $x$ and $y$, then $HK$ is the
+    set of elements $g$ with $g \cdot y$ in the orbit $H \cdot y$, by [[grp.actions.transporter-is-coset]].
+    Here $y = 1$ and $H \cdot 1$ is the set with elements $1, 2, 3$.'

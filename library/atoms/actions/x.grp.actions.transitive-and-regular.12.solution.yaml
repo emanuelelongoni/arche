@@ -1,0 +1,43 @@
+id: x.grp.actions.transitive-and-regular.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** There are $24$ vertex–edge pairs, and the action is regular, so transitive.
+
+  *Count.* Each of the $8$ vertices is an end of $3$ edges, so there are $8 \times 3 = 24$ vertex–edge pairs.
+
+  *It is an action on vertex–edge pairs.* A rotation in $G$ sends vertices to vertices and edges to edges, and if $v$ is an end of $E$ then $g(v)$ is an end of $g(E)$; so $g \cdot (v, E)$ is a vertex–edge pair. The two axioms hold in each coordinate.
+
+  *Stabilisers.* Let $(v, E)$ be a vertex–edge pair, and let $g$ fix it. Then $g$ fixes $v$. By the cube example, the stabiliser of $v$ has three elements: the identity and the two rotations by a third of a turn about the long diagonal through $v$. Those two rotations permute the three edges at $v$ cyclically, each edge moving to another, because the three edges are spaced a third of a turn apart round that diagonal. So only the identity fixes $E$ as well, and the stabiliser of $(v, E)$ is trivial. The action is free.
+
+  *Transitive.* By [[grp.actions.orbit-stabiliser-finite-count]] the orbit of any vertex–edge pair has $24 / 1 = 24$ points, which is all the vertex–edge pairs. So the action is transitive, and being free it is regular. Equivalently, $|G| = 24$ is the number of vertex–edge pairs, and part 3 of [[grp.actions.regular-criteria]] applies once transitivity is known; here transitivity itself came from the count.
+
+  So a rotation of the cube is determined by where it sends one vertex–edge pair, and any vertex–edge pair can be sent to any other.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 708
+  last: 731
+solves: x.grp.actions.transitive-and-regular.12
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.eg-cube-rotations
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.regular-criteria
+- grp.linear.finite-subgroups-of-so3
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same squeeze proves that the rotations act transitively on vertices and on edges in [[grp.actions.eg-cube-rotations]].
+    The rotation group of each Platonic solid acts regularly on its vertex–edge pairs; for the other Platonic
+    solids, see the lesson on them in this cluster and [[grp.linear.finite-subgroups-of-so3]]. With faces
+    added, the full group of symmetries, reflections included, acts regularly on the triples (vertex,
+    edge, face) with the vertex on the edge and the edge on the face; such a triple is what is usually
+    called a *flag*. A polyhedron is usually called regular when its symmetry group is transitive on flags;
+    the action on flags is then free automatically, since a symmetry that fixes a flag fixes a vertex,
+    the midpoint of an edge, the centre of a face and the centre of the solid, four points not in one
+    plane, and so is the identity.

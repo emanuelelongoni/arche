@@ -1,0 +1,18 @@
+id: grp.linear.eg-sl2-f3-on-four-points
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($SL_2(\mathbb{F}_3)$ on the four points of the projective line).** $G = SL_2(\mathbb{F}_3)$ has order $24$ and acts $2$-transitively on $P^1(\mathbb{F}_3) = \lbrace \infty, 0, 1, 2 \rbrace$ with kernel $K = \lbrace I, -I \rbrace$ ([[grp.linear.psl2-two-transitive]]). The stabiliser of $\infty$ is the group of upper triangular matrices of determinant $1$, of order $2 \cdot 3 = 6$, and $A = \lbrace E_{12}(b) : b \in \mathbb{F}_3 \rbrace$ is an abelian normal subgroup of it of order $3$, by the computation of Case 2. The conjugates of $A$ contain $E_{12}(b)$ and $E_{21}(b) = wE_{12}(-b)w^{-1}$, where $w$ is the matrix with rows $(0, -1)$ and $(1, 0)$, and these generate $SL_2(\mathbb{F}_3)$ ([[grp.linear.transvections-generate]]). So hypotheses (i), (ii) and (iii) hold.
+
+  Conclusion: every normal subgroup of $SL_2(\mathbb{F}_3)$ lies in $\lbrace I, -I \rbrace$ or contains the derived subgroup, which is the quaternion subgroup $Q$ of order $8$ and index $3$ ([[grp.zoo.sl2-f3-quaternion-subgroup]]). That leaves $\lbrace I \rbrace$, $\lbrace I, -I \rbrace$, $Q$ and $G$, and all four are normal. Here $G \ne G'$, and $G/K = PSL_2(\mathbb{F}_3)$, of order $12$, is not simple: the image of $Q$ is a normal subgroup of order $4$. This is one of the two exceptions in [[grp.linear.psl-simple]], and the criterion shows where the exception comes from: hypotheses (i) to (iii) hold over every field, and only perfectness fails ([[grp.linear.sl-perfect]]).
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 463
+  last: 467
+references:
+- grp.linear.psl-simple
+- grp.linear.psl2-two-transitive
+- grp.linear.sl-perfect
+- grp.linear.transvections-generate
+- grp.zoo.sl2-f3-quaternion-subgroup

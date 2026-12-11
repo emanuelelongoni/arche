@@ -1,0 +1,25 @@
+id: grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B that finite subgroups of $F^\times$ are cyclic: few solutions of $x^d = 1$.**
+
+  *Idea.* A finite group in which $x^d = e$ has at most $d$ solutions for every $d$ is cyclic; in a field the equation $x^d = 1$ has at most $d$ solutions because they are roots of a polynomial of degree $d$.
+
+  Let $d \ge 1$. The elements $x \in G$ with $x^d = 1$ are roots in $F$ of the non-zero polynomial $X^d - 1$ of degree $d$, so there are at most $d$ of them (the same fact from algebra). This holds for every $d \ge 1$, and $G$ is finite, so $G$ is cyclic by [[grp.foundations.cyclic-by-counting]]. $\blacksquare$
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 212
+  last: 223
+cited_uses:
+- atom: grp.foundations.cyclic-by-counting
+  citation: '[[grp.foundations.cyclic-by-counting]] and the bound on the number of roots.'
+legacy_target: grp.abelian.finite-subgroup-of-field-cyclic
+references:
+- grp.foundations.cyclic-by-counting
+annotations:
+  uses_note:
+  - '[[grp.foundations.cyclic-by-counting]] and the bound on the number of roots.'
+  packaging:
+  - 'Direct: the hypotheses of a criterion are checked.'

@@ -1,0 +1,40 @@
+id: grp.foundations.powers-of-a-power.proof-bezout
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A: write each of $g^k$ and $g^d$ as a power of the other.**
+
+  *Idea.* Since $d$ divides $k$, $g^k$ is a power of $g^d$; Bézout's identity $d = un + vk$ makes $g^d = (g^k)^v$ a power of $g^k$. Elements that are powers of each other have the same set of powers.
+
+  *Part 1.* Since $d$ divides $k$, $g^k = (g^d)^{k/d}$ by the laws of exponents, so $g^k \in \langle g^d \rangle$, and a power of a power is a power: $\langle g^k \rangle \subseteq \langle g^d \rangle$. By Bézout's identity there are integers $u, v$ with $d = un + vk$. Then
+
+  $$g^d = g^{un} g^{vk} = (g^n)^u (g^k)^v = e^u (g^k)^v = (g^k)^v ,$$
+
+  so $g^d \in \langle g^k \rangle$ and $\langle g^d \rangle \subseteq \langle g^k \rangle$. Hence $\langle g^k \rangle = \langle g^d \rangle$. Its number of elements is $|g^d|$ by [[grp.foundations.distinct-powers]], and $|g^d| = n / \gcd(n, d) = n/d$ by [[grp.foundations.order-of-power]], since $d$ divides $n$ and so $\gcd(n, d) = d$.
+
+  *Part 2.* If $\gcd(n, j) = \gcd(n, k) = c$, part 1 gives $\langle g^j \rangle = \langle g^c \rangle = \langle g^k \rangle$. Conversely, if $\langle g^j \rangle = \langle g^k \rangle$ the two sets have the same number of elements, so by part 1 $n / \gcd(n, j) = n / \gcd(n, k)$, and the two $\gcd$s are equal. Finally $|g^j| = n/\gcd(n, j)$ and $|g^k| = n / \gcd(n, k)$ by [[grp.foundations.order-of-power]], so equal orders and equal $\gcd$s are the same condition.
+
+  *Part 3.* (a) and (b) are equivalent by [[grp.foundations.order-of-power]]. (a) implies (d) by part 1 with $d = 1$. (d) implies (c) because $g \in \langle g \rangle$. (c) implies (a): if $g$ is a power of $g^k$, then $\langle g \rangle \subseteq \langle g^k \rangle$, and $\langle g^k \rangle \subseteq \langle g \rangle$ always; so the two sets are equal, and counting with part 1 gives $n = n/\gcd(n, k)$, that is, $\gcd(n, k) = 1$.
+
+  *Part 4.* By the laws of exponents $(x^{-1})^m = x^{-m}$ for every integer $m$. As $m$ runs through the integers so does $-m$, so the powers of $x^{-1}$ are exactly the powers of $x$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 180
+  last: 199
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-power]].'
+legacy_target: grp.foundations.powers-of-a-power
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - 'Direct: two inclusions for part 1; the other parts follow by counting.'

@@ -1,0 +1,31 @@
+id: x.tech.abelianise.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Even permutations" is a statement about the image under the sign, a homomorphism to the abelian group $\lbrace 1, -1 \rbrace$. Restrict it to the subgroup and compare orders.
+
+  **Answer.** True.
+
+  Let $H \le S_n$ have odd order. The restriction of the sign to $H$ is a homomorphism $H \to \lbrace 1, -1 \rbrace$. Its image is a subgroup of $\lbrace 1, -1 \rbrace$, and by [[grp.homs.first-isomorphism]] its order divides $\lvert H \rvert$, which is odd. So the image has order $1$, and every element of $H$ is even.
+
+  The hypothesis is needed: $\langle (1\,2) \rangle$ has order $2$ and contains an odd permutation.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 282
+  last: 301
+solves: x.tech.abelianise.02
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]: the question is pushed into the image of the sign.'
+references:
+- grp.homs.first-isomorphism
+- grp.permutations.subgroup-half-even
+- tech.abelianise
+- tech.abelianise.eg-order-twice-odd
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]: the question is pushed into the image of the sign.'
+  related_uses:
+  - '[[grp.permutations.subgroup-half-even]], which says what happens for even order; [[tech.abelianise.eg-order-twice-odd]],
+    where the sign of a single element decides; Exercise 14.'

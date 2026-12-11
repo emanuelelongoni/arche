@@ -1,0 +1,15 @@
+id: grp.actions.false-isomorphism-of-actions-is-unique.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $C_2 = \lbrace e, t \rbrace$ act on itself by left multiplication. The identity and the swap $x \mapsto tx$ are both isomorphisms from this action to itself; the swap is equivariant because $C_2$ is abelian: $t(gx) = g(tx)$.
+
+  *Where the argument fails.* An isomorphism is fixed by the image of one point, but that image can be any point with the same stabiliser. The isomorphisms from $X$ to $Y$, when there is one, are that one composed with each automorphism of $X$, and by [[grp.actions.automorphisms-of-a-coset-space]] there are $[N_G(H):H]$ of these. They are unique exactly when $H$ is its own normaliser.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 538
+  last: 546
+refutes: grp.actions.false-isomorphism-of-actions-is-unique
+references:
+- grp.actions.automorphisms-of-a-coset-space

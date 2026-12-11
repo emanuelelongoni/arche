@@ -1,0 +1,17 @@
+id: grp.homs.false-aut-of-abelian-is-units.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $V_4$. It has six automorphisms ([[grp.homs.aut-of-v4]]), while $(\mathbb{Z}/4)^\times$ has two. On $V_4$ the power maps are only the identity ($k$ odd) and the trivial map ($k$ even), since $x^2 = e$ for every $x$.
+
+  *Where the argument fails.* In Proof B of [[grp.homs.aut-of-cyclic]], an automorphism is recorded by the image of one generator. $V_4$ has no single generator, and an automorphism may send its two generators to any two distinct non-identity elements, $3 \cdot 2 = 6$ choices, while a power map $x \mapsto x^k$ sends both generators to their own $k$-th powers, which leaves only the identity map and the trivial map. The related false statement [[grp.homs.false-aut-of-abelian-is-abelian]] fails for the same reason.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 456
+  last: 464
+refutes: grp.homs.false-aut-of-abelian-is-units
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.aut-of-v4
+- grp.homs.false-aut-of-abelian-is-abelian

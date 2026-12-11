@@ -1,0 +1,34 @@
+id: x.grp.actions.classes-and-subgroups.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) Try the smallest groups. In a group of order $1$, $2$ or $3$ the only sizes dividing the order are $1$ and the order itself, giving $\lbrace e \rbrace$ and $G$. In $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition every subset is a union of classes, since the group is abelian, and $\lbrace 0, 1 \rbrace$ has $2$ elements, $2$ divides $4$, and $1 + 1 = 2 \notin \lbrace 0, 1 \rbrace$. So $C_4$ is a witness, of the smallest possible order. A non-abelian witness: in $D_6$ the three reflections $s, r^2 s, r^4 s$ form a class ([[x.grp.actions.class-equation.07]]), and together with $e$ they make $4$ elements, with $4$ dividing $12$; but $s \cdot r^2 s = s r^2 s^{-1} = r^{-2}$ is not among them.
+
+  (b) If $N$ is a subgroup and a union of classes, then for $n \in N$ and $g \in G$ the element $gng^{-1}$ lies in the class of $n$, which lies in $N$. So $N$ is normal. This is one direction of [[grp.actions.normal-subgroup-is-union-of-classes]].
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 647
+  last: 667
+solves: x.grp.actions.classes-and-subgroups.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: (a) is settled by testing the groups of orders $1$
+    to $4$ in turn.'
+references:
+- grp.actions.few-classes
+- grp.actions.normal-subgroup-is-union-of-classes
+- tech.build-normal-subgroups-from-classes
+- tech.search-the-small-groups-first
+- x.grp.actions.class-equation.06
+- x.grp.actions.class-equation.07
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: (a) is settled by testing the groups of orders $1$ to $4$
+    in turn.'
+  related_uses:
+  - The useful direction, that the order of a normal subgroup is a sum of class sizes including $1$, is
+    [[tech.build-normal-subgroups-from-classes]], used in [[x.grp.actions.class-equation.06]] and in Proof
+    A of [[grp.actions.few-classes]].

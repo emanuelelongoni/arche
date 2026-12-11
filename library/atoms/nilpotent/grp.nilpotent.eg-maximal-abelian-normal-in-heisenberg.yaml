@@ -1,0 +1,28 @@
+id: grp.nilpotent.eg-maximal-abelian-normal-in-heisenberg
+kind: example
+cluster: nilpotent
+status: draft
+body: '**Example (the Heisenberg group of order $p^3$).** Let $U = U_3(\mathbb{F}_p)$, the upper unitriangular
+  $3 \times 3$ matrices over $\mathbb{F}_p$ ([[grp.zoo.heisenberg-p]]). It has order $p^3$, it is not
+  abelian, and its centre $Z$ has order $p$ ([[grp.nilpotent.eg-order-p-cubed]]). The quotient $U/Z$ has
+  order $p^2$ and is not cyclic, since otherwise $U$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]);
+  so $U/Z \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). A subgroup $A$ of order
+  $p^2$ has index $p$, so it is normal (it is maximal, and maximal subgroups of nilpotent groups are normal),
+  and its intersection with $Z$ is not $1$, by [[grp.nilpotent.normal-meets-centre]], so $A \ge Z$. So
+  the subgroups of order $p^2$ correspond to the subgroups of order $p$ of $U/Z \cong C_p \times C_p$,
+  of which there are $p + 1$. Each is abelian, having order $p^2$. An abelian normal subgroup of order
+  $p$ is central (a normal subgroup of order $p$ in a nilpotent group, [[grp.nilpotent.normal-meets-centre]]),
+  so it is $Z$, which lies in each of the others. So $U$ has exactly $p + 1$ maximal abelian normal subgroups,
+  all of order $p^2$, each its own centraliser (its centraliser contains it and is not $U$, since $A$
+  is not central). For $p = 2$, $U \cong D_4$ and this is the previous example. The script confirms the
+  count for $p = 2, 3, 5$; the argument is for every prime.'
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 409
+  last: 411
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.eg-order-p-cubed
+- grp.nilpotent.normal-meets-centre
+- grp.pgroups.order-p-squared-classification
+- grp.zoo.heisenberg-p

@@ -1,0 +1,34 @@
+id: x.grp.sylow.sylow-subgroups.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Step 1: $N \le P$. Without it $P/N$ is not defined, since the correspondence pairs subgroups of $G/N$ with subgroups of $G$ that contain $N$.
+
+  *Reason.* By [[grp.sylow.product-with-normal-p-subgroup]], $NP$ is a $p$-subgroup of $G$, and it contains $P$; by maximality $NP = P$, so $N \le P$. This is part (a) of [[grp.sylow.p-core]].
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 611
+  last: 631
+solves: x.grp.sylow.sylow-subgroups.13
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.multiply-by-a-normal-subgroup]] in step 1, which is the solver''s move; [[tech.lift-from-a-quotient]]
+    in the given steps 3 and 4, which the solver reads and does not supply.'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] in step 1, which is the solver''s move; [[tech.lift-from-a-quotient]]
+    in the given steps 3 and 4, which the solver reads and does not supply.'
+references:
+- grp.sylow.normal-sylow-index
+- grp.sylow.p-core
+- grp.sylow.product-with-normal-p-subgroup
+- tech.lift-from-a-quotient
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] in step 1, which is the solver''s move; [[tech.lift-from-a-quotient]]
+    in the given steps 3 and 4, which the solver reads and does not supply.'
+  related_uses:
+  - Proof A of [[grp.sylow.normal-sylow-index]] lifts from $G/N$ in the same way. When $N$ is any normal
+    subgroup, not a $p$-group, the image $PN/N$ is still a Sylow subgroup of $G/N$, but the proof needs
+    the order of $P$; it is in the lesson on normalisers and inheritance.

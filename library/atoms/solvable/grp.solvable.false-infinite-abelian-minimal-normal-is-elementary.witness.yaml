@@ -1,0 +1,14 @@
+id: grp.solvable.false-infinite-abelian-minimal-normal-is-elementary.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  The group $G$ of affine maps $x \mapsto ax + b$ of $\mathbb{Q}$, with $a \in \mathbb{Q}$, $a \ne 0$, and $b \in \mathbb{Q}$, and its subgroup $T$ of translations $t_b : x \mapsto x + b$, which is isomorphic to the additive group $\mathbb{Q}$. As in Case 2 of the pair, $T$ is the kernel of the homomorphism to $\mathbb{Q}^\times$ that reads off $a$, and conjugation by $x \mapsto ax + b$ sends $t_c$ to $t_{ac}$. So a normal subgroup of $G$ inside $T$ that contains some $t_c$ with $c \ne 0$ contains $t_{ac}$ for every $a \ne 0$, which is every non-identity translation. So $T$ is a minimal normal subgroup, and it is abelian. But $t_b^n = t_{nb} \ne t_0$ for $b \ne 0$ and $n \ge 1$: no non-identity element of $T$ has finite order. $G$ is even solvable: $G/T \cong \mathbb{Q}^\times$ is abelian.
+
+  *Where the argument fails.* Proof A starts by choosing a non-identity element of finite order, and there is none. Proof B needs the $p$-th power map to have a non-trivial kernel; here $x \mapsto px$ is a bijection of $\mathbb{Q}$, so its image is all of $T$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 432
+  last: 440
+refutes: grp.solvable.false-infinite-abelian-minimal-normal-is-elementary
+references: []

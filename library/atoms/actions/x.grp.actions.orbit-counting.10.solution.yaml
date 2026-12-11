@@ -1,0 +1,48 @@
+id: x.grp.actions.orbit-counting.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) One orbit. (b) $3$ orbits: pairs of equal subsets, pairs of subsets with exactly one point in common, and pairs of disjoint subsets.
+
+  A permutation fixes the subset with elements $a, b$ exactly when it fixes both $a$ and $b$ or swaps them, that is, when $a$ and $b$ are both fixed points of it or form one of its $2$-cycles. So the number $f$ of fixed subsets is $\binom{p}{2} + t$, where $p$ is the number of fixed points and $t$ the number of $2$-cycles. The classes of $S_5$ are the cycle types ([[grp.permutations.conjugacy-is-cycle-type]]):
+
+  | Type | Elements | Fixed points | $2$-cycles | $f$ | $f^2$ |
+  |---|---|---|---|---|---|
+  | identity | $1$ | $5$ | $0$ | $10$ | $100$ |
+  | $(1\,2)$ | $10$ | $3$ | $1$ | $4$ | $16$ |
+  | $(1\,2)(3\,4)$ | $15$ | $1$ | $2$ | $2$ | $4$ |
+  | $(1\,2\,3)$ | $20$ | $2$ | $0$ | $1$ | $1$ |
+  | $(1\,2\,3)(4\,5)$ | $20$ | $0$ | $1$ | $1$ | $1$ |
+  | $(1\,2\,3\,4)$ | $30$ | $1$ | $0$ | $0$ | $0$ |
+  | $(1\,2\,3\,4\,5)$ | $24$ | $0$ | $0$ | $0$ | $0$ |
+
+  The class sizes add up to $120$.
+
+  (a) $\sum f = 10 + 40 + 30 + 20 + 20 + 0 + 0 = 120$, so there is $120 / 120 = 1$ orbit.
+
+  (b) By [[grp.actions.orbits-on-pairs]], $\sum f^2 = 100 + 160 + 60 + 20 + 20 = 360$ gives $360 / 120 = 3$ orbits. Two subsets can be equal, share one point, or be disjoint; a permutation preserves which of these holds, so each kind is a union of orbits, and each kind occurs, so with $3$ orbits each kind is one orbit. As a check by part 2 of the same theorem: the stabiliser of $\lbrace 1, 2 \rbrace$ has the $3$ orbits consisting of $\lbrace 1, 2 \rbrace$ itself, the $6$ subsets meeting it in one point, and the $3$ subsets disjoint from it.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 673
+  last: 707
+solves: x.grp.actions.orbit-counting.10
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.build-a-set-to-act-on]].'
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.build-a-set-to-act-on]].'
+references:
+- grp.actions.eg-graphs-on-four-vertices
+- grp.actions.eg-s4-and-a4-class-by-class
+- grp.actions.orbits-on-pairs
+- grp.permutations.conjugacy-is-cycle-type
+- tech.build-a-set-to-act-on
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], [[tech.build-a-set-to-act-on]].'
+  related_uses:
+  - Joining two of these ten subsets when they are disjoint gives the Petersen graph, on which $S_5$ acts
+    with these three orbits on pairs. Class-by-class sums over $S_n$ are [[grp.actions.eg-s4-and-a4-class-by-class]]
+    and [[grp.actions.eg-graphs-on-four-vertices]].

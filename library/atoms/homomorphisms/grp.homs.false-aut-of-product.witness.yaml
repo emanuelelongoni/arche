@@ -1,0 +1,15 @@
+id: grp.homs.false-aut-of-product.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $G = H = C_2$. $\operatorname{Aut}(C_2)$ is trivial, so $\operatorname{Aut}(C_2) \times \operatorname{Aut}(C_2)$ has one element, but $C_2 \times C_2 \cong V_4$ has six automorphisms.
+
+  *Where the argument fails.* The automorphisms built from pairs are exactly those that carry $G \times 1$ to itself and $1 \times H$ to itself ([[grp.products.aut-of-product-factorwise]]). Other automorphisms can mix the factors: in $V_4$ the automorphism exchanging $a = (1, 0)$ and $b = (0, 1)$ swaps the two factors. When $|G|$ and $|H|$ are finite and coprime no mixing is possible and the statement holds, as for $C_6 \cong C_2 \times C_3$ (Exercise 14).
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 535
+  last: 543
+refutes: grp.homs.false-aut-of-product
+references:
+- grp.products.aut-of-product-factorwise

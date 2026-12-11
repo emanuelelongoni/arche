@@ -1,0 +1,26 @@
+id: x.grp.sylow.sylow-in-concrete-groups.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) Orders $2^8 = 256$, $3^4 = 81$, $5^2 = 25$ and $7$. A Sylow $2$-subgroup is $W_3$ on eight points times $\langle (9\ 10) \rangle$; a Sylow $3$-subgroup is $W_2$ on nine points, with the tenth fixed. (b) $2^{97}$ and $3^{48}$.
+
+  (a) Use $e = (n - s_p(n))/(p-1)$ from part 1 of [[grp.sylow.sylow-of-sn]]. In base $2$, $10 = 1010$, so $s_2(10) = 2$ and $e = 8$; the digits say one block of $8$ and one of $2$, giving $W_3 \times W_1$, of order $2^7 \cdot 2$. In base $3$, $10 = 101$ (that is, $9 + 1$), so $e = (10 - 2)/2 = 4$; one block of $9$ and one fixed point, giving $W_2$ of order $3^{1 + 3}$. In base $5$, $10 = 20$, so $e = (10 - 2)/4 = 2$: two disjoint $5$-cycles. In base $7$, $10 = 13$, so $e = (10 - 4)/6 = 1$: one $7$-cycle. As a check, $10! = 3628800 = 2^8 \cdot 3^4 \cdot 5^2 \cdot 7$.
+
+  (b) $100 = 64 + 32 + 4$ has three digits $1$ in base $2$, so $v_2(100!) = 100 - 3 = 97$. In base $3$, $100 = 81 + 2 \cdot 9 + 1$, with digit sum $4$, so $v_3(100!) = (100 - 4)/2 = 48$. The floor sums agree: $50 + 25 + 12 + 6 + 3 + 1 = 97$ and $33 + 11 + 3 + 1 = 48$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 439
+  last: 457
+solves: x.grp.sylow.sylow-in-concrete-groups.01
+techniques: []
+references:
+- grp.sylow.prime-power-factorial-test
+- grp.sylow.sylow-of-sn
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the formula of part 1 and reads the blocks of part 4
+    off the digits.
+  related_uses:
+  - The same digit reading gives the order of a Sylow subgroup of any symmetric group, and it is used
+    in [[grp.sylow.prime-power-factorial-test]] to test whether $|G|$ can divide $n!$.

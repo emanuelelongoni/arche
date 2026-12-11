@@ -1,0 +1,21 @@
+id: grp.series.order-from-factors.proof-normal-form-from-transversals.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** Proof A rests on the formula for two steps and inducts; it says nothing
+  about what the cosets of $G_n$ look like. Proof B reproves the two-step formula on the way (its case
+  $n = 2$ is [[grp.cosets.transversal-product]]) and gives more: a *normal form*, $g = t_0 t_1 \cdots
+  t_{n-1} h$ with each $t_i$ from a fixed list. That normal form is how the order of a group of permutations
+  is found in practice: one takes the chain of stabilisers of the points $1, 2, 3, \dots$, whose indices
+  are orbit sizes, and every element is a product of one coset representative from each level. Proof B
+  also gives the equality of cardinals when some indices are infinite, which Proof A gives only if the
+  two-step formula is known in that form.'
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 220
+  last: 239
+source_proof_group:
+- grp.series.order-from-factors.proof-multiply-indices-down-the-chain
+- grp.series.order-from-factors.proof-normal-form-from-transversals
+references:
+- grp.cosets.transversal-product

@@ -1,0 +1,14 @@
+id: grp.abelian.eg-embedding-cyclic-groups
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (divisible groups around cyclic groups).** $\mathbb{Z}$ is a subgroup of the divisible group $\mathbb{Q}$. The cyclic group $\mathbb{Z}/n$ is isomorphic to the subgroup $\langle \overline{1/n} \rangle$ of $\mathbb{Q}/\mathbb{Z}$, by $k \bmod n \mapsto \overline{k/n}$: the element $\overline{1/n}$ has order $n$. This is Proof A of [[grp.abelian.embeds-in-divisible]] run with one generator in place of all elements: $\mathbb{Z}/n = \mathbb{Z}/n\mathbb{Z}$ sits in $\mathbb{Q}/n\mathbb{Z}$, and $x \mapsto x/n$ induces an isomorphism $\mathbb{Q}/n\mathbb{Z} \cong \mathbb{Q}/\mathbb{Z}$. For $n = 12$ the image $\langle \overline{1/12} \rangle$ is the set of all $12$ elements of $\mathbb{Q}/\mathbb{Z}$ killed by $12$, and it is the internal direct sum of $\langle \overline{1/4} \rangle \le \mathbb{Z}(2^\infty)$ and $\langle \overline{1/3} \rangle \le \mathbb{Z}(3^\infty)$.
+
+  A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exactly one element of order $2$, namely $\overline{1/2}$, so $C_2 \times C_2$, with three, is not isomorphic to a subgroup of $\mathbb{Q}/\mathbb{Z}$. It is isomorphic to a subgroup of $(\mathbb{Q}/\mathbb{Z})^2$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 611
+  last: 615
+references:
+- grp.abelian.embeds-in-divisible

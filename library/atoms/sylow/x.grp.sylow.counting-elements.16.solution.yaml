@@ -1,0 +1,36 @@
+id: x.grp.sylow.counting-elements.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) A subgroup of order $qr$ exists by [[grp.sylow.order-pqr]]. Let $H$ be any subgroup of order $qr$. Its index is $p$, the smallest prime dividing $|G|$, so $H$ is normal ([[grp.actions.smallest-prime-index]]). By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ has subgroups of orders $q$ and $r$; these are Sylow subgroups of $G$, since $q$ and $r$ divide $|G|$ once. As $H$ is normal it contains all their conjugates, so by [[grp.sylow.conjugacy]] it contains every Sylow $q$-subgroup and every Sylow $r$-subgroup of $G$. Now let $H$ and $K$ both have order $qr$, let $R$ be the normal Sylow $r$-subgroup and $Q$ any Sylow $q$-subgroup. Both $H$ and $K$ contain $Q$ and $R$, so both contain the subgroup $QR$, which has order $qr$ (as in [[grp.sylow.order-pqr]]). So $H = QR = K$. $\blacksquare$
+
+  (b) Take $N_1 = R$, of order $r$, and $N_2$ the subgroup of order $qr$ from (a). Both are normal in $G$ by [[grp.sylow.order-pqr]], $N_1 < N_2$, and $|N_2 / N_1| = q$, $|G / N_2| = p$. $\blacksquare$
+
+  A group with such a chain of normal subgroups is solvable, indeed supersolvable ([[grp.solvable.supersolvable-group]]).
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 845
+  last: 866
+solves: x.grp.sylow.counting-elements.16
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.use-the-smallest-prime-divisor]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.cauchy
+- grp.actions.smallest-prime-index
+- grp.solvable.solvable-group
+- grp.solvable.supersolvable-group
+- grp.sylow.conjugacy
+- grp.sylow.order-30
+- grp.sylow.order-pqr
+- tech.compare-sizes-to-force-equality
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - 'The subgroup of order $15$ in a group of order $30$ is unique for a different reason: it contains
+    every element of odd order ([[grp.sylow.order-30]]); [[grp.solvable.solvable-group]].'

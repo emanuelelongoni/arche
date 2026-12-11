@@ -1,0 +1,28 @@
+id: grp.series.dimension-from-jordan-holder.proof-exchange-lemma.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** They rest on different ideas. Proof A never chooses a vector to exchange:
+  it works with the chain of subspaces and lets the Jordan–Hölder theorem, that is the second isomorphism
+  theorem used over and over, do the comparison. Proof B works with vectors and linear combinations and
+  needs no quotients at all. Each shows something the other hides. Proof A says that dimension is a *length*,
+  which is why it is additive along subspaces and quotients (Exercise 5) and why it extends to modules
+  over any ring that have a composition series, such as $\mathbb{Z}/p^2\mathbb{Z}$ over $\mathbb{Z}$,
+  of length $2$ and with no basis at all. Proof B proves more about vectors: with $m \le n$, the lemma
+  completes the independent list $u_1, \dots, u_m$ to a spanning list of $S$ of $n$ vectors by adding
+  $n - m$ of the $v$''s. When $v_1, \dots, v_n$ is a basis of $S$, the completed list is a basis too:
+  if it were dependent, one of its vectors would be a combination of the others, so the remaining $n -
+  1$ vectors would span $S$; then $v_1, \dots, v_n$ would be $n$ independent vectors in $S$, the span
+  of those $n - 1$ vectors, and the lemma would give $n \le n - 1$. Its exchange idea works wherever an
+  exchange property holds without quotients, such as algebraic independence in field extensions. The same
+  move, replacing the members of one decomposition by those of another one at a time, comes back for direct
+  factors in [[grp.series.krull-remak-schmidt]].'
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 362
+  last: 385
+source_proof_group:
+- grp.series.dimension-from-jordan-holder.proof-flag-of-spans
+- grp.series.dimension-from-jordan-holder.proof-exchange-lemma
+references:
+- grp.series.krull-remak-schmidt

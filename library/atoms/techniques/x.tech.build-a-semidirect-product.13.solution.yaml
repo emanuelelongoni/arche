@@ -1,0 +1,38 @@
+id: x.tech.build-a-semidirect-product.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A group with a prescribed normal subgroup and quotient is wanted; build it. $\operatorname{Aut}((\mathbb{Z}/2)^3) = GL_3(\mathbb{F}_2)$ has $(8 - 1)(8 - 2)(8 - 4) = 168 = 7 \cdot 24$ elements ([[grp.linear.order-of-gl]]), so an element of order $7$ exists. The last condition is about the action, and an element of order $7$ that moves the non-zero vectors in a single cycle will give it.
+
+  *An automorphism of order $7$.* Let $e_1, e_2, e_3$ be the standard basis of $N = \mathbb{F}_2^3$ and let $C$ be the linear map with $C e_1 = e_2$, $C e_2 = e_3$, $C e_3 = e_1 + e_2$. Following $e_1$:
+
+  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+
+  (For instance $C(e_1 + e_2 + e_3) = e_2 + e_3 + e_1 + e_2 = e_1 + e_3$.) This orbit has $7$ elements, all the non-zero vectors. So $C$ is a bijection of $N$, hence an automorphism, $C \ne \mathrm{id}$, and $C^7$ fixes $e_1$; since $C^7$ commutes with $C$, it fixes every $C^k e_1$, that is every non-zero vector, so $C^7 = \mathrm{id}$.
+
+  *The group.* $b \mapsto C$ defines a homomorphism $C_7 \to \operatorname{Aut}(N)$, and $G = N \rtimes C_7$ has $56$ elements, a normal subgroup $\hat N \cong (\mathbb{Z}/2)^3$, and $G/\hat N \cong C_7$.
+
+  *Normal subgroups inside $\hat N$.* Let $M \le \hat N$ be normal in $G$. Conjugation by $(0, b)$ sends $(v, e)$ to $(Cv, e)$, so $M$ corresponds to a subgroup of $N$ mapped into itself by $C$. If it contains a non-zero vector, it contains its orbit under $C$, which is every non-zero vector; then $M = \hat N$. Otherwise $M$ is trivial.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 545
+  last: 568
+solves: x.tech.build-a-semidirect-product.13
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] for the automorphism.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] for the automorphism.'
+references:
+- grp.linear.order-of-gl
+- grp.products.holomorph-of-elementary-abelian
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.build-a-semidirect-product
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] for the automorphism.'
+  related_uses:
+  - '[[grp.products.holomorph-of-elementary-abelian]]; [[grp.solvable.minimal-normal-elementary-abelian]],
+    of which $\hat N$ is an instance; [[grp.linear.order-of-gl]], which counts $GL_n(\mathbb{F}_q)$.'

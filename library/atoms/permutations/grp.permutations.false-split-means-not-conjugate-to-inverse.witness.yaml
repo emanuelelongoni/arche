@@ -1,0 +1,16 @@
+id: grp.permutations.false-split-means-not-conjugate-to-inverse.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $x = (1\,2\,3\,4\,5)$ in $A_5$. Its class splits, and $x^{-1}$ is in the same half: $(2\,5)(3\,4)$ is even and carries $x$ to $x^{-1}$ ([[grp.permutations.classes-of-a5]]).
+
+  *Where the argument fails.* The permutation reversing the cycles has sign $(-1)^{(k-1)/2}$ on a cycle of length $k$, which is $-1$ for $k = 3$ and $+1$ for $k = 5$ ([[grp.permutations.conjugate-to-inverse-in-an]]). What separates $x$ from $x^{-1}$ is the number of parts congruent to $3$ modulo $4$, not the splitting alone.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 440
+  last: 448
+refutes: grp.permutations.false-split-means-not-conjugate-to-inverse
+references:
+- grp.permutations.classes-of-a5
+- grp.permutations.conjugate-to-inverse-in-an

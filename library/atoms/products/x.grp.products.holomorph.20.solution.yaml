@@ -1,0 +1,39 @@
+id: x.grp.products.holomorph.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Let $(g, a) \in \operatorname{Hol}(G)$. Since $(g, a) = (g, \mathrm{id})(e, a)$ and $(e, a) \in \widehat{A}$, the element $(g, a)$ normalises $\widehat{A}$ exactly when $(g, \mathrm{id})$ does. For $b \in \operatorname{Aut}(G)$,
+
+  $$(g, \mathrm{id})\,(e, b)\,(g, \mathrm{id})^{-1} = (g, b)\,(g^{-1}, \mathrm{id}) = \bigl(g\, b(g^{-1}),\ b\bigr) .$$
+
+  This lies in $\widehat{A}$ exactly when $g\,b(g^{-1}) = e$, that is, $b(g) = g$. So if $(g, \mathrm{id})$ normalises $\widehat{A}$ then $g \in F$. Conversely, if $g \in F$ then $(g, \mathrm{id})$ is central in $\operatorname{Hol}(G)$ by [[grp.products.centre-of-holomorph]], and a central element normalises every subgroup. So the normaliser is $\lbrace (g, a) : g \in F \rbrace = \widehat{F}\widehat{A}$, where $\widehat{F} = Z(\operatorname{Hol}(G))$. The subgroups $\widehat{F}$ and $\widehat{A}$ are both normal in $\widehat{F}\widehat{A}$ (the first is central, the second is normal in its normaliser), and they meet only in the identity, since $\widehat{G} \cap \widehat{A}$ is trivial. So $\widehat{F}\widehat{A}$ is their internal direct product ([[grp.products.internal-direct-product]]).
+
+  (b) The stabiliser of $e$ is $\widehat{A}$ (part 2 of [[grp.products.holomorph-as-normaliser]]), and $(x, \mathrm{id})$ carries $e$ to $x$. By [[grp.actions.stabilisers-conjugate]] the stabiliser of $x$ is $(x, \mathrm{id})\,\widehat{A}\,(x, \mathrm{id})^{-1}$. So $x$ and $y$ have the same stabiliser exactly when $(x, \mathrm{id})^{-1}(y, \mathrm{id}) = (x^{-1}y, \mathrm{id})$ normalises $\widehat{A}$, which by (a) means $x^{-1}y \in F$.
+
+  So the points with the same stabiliser as $x$ form the coset $xF$, and for finite $G$ the number of different point stabilisers is $[G : F]$. In particular $\widehat{A}$ is its own normaliser, and all $|G|$ point stabilisers are different, exactly when $F$ is trivial, that is, when $\operatorname{Hol}(G)$ has trivial centre.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 1275
+  last: 1299
+solves: x.grp.products.holomorph.20
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.interpret-the-fixed-points]]: normalising $\widehat{A}$ is translated into being fixed
+    by every automorphism.'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.products.centre-of-holomorph
+- grp.products.holomorph-as-normaliser
+- grp.products.internal-direct-product
+- grp.sylow.normaliser-self-normalising
+- grp.zoo.s4-subgroups-of-order-6
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.interpret-the-fixed-points]]: normalising $\widehat{A}$ is translated into being fixed by
+    every automorphism.'
+  related_uses:
+  - Stabilisers along an orbit are conjugate in [[grp.actions.stabilisers-conjugate]]; a point stabiliser
+    that is its own normaliser is the situation of [[grp.sylow.normaliser-self-normalising]]; in $S_4
+    = \operatorname{Hol}(V_4)$ the four point stabilisers are the four subgroups isomorphic to $S_3$ ([[grp.zoo.s4-subgroups-of-order-6]]).

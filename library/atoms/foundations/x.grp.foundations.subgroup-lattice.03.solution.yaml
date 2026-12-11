@@ -1,0 +1,46 @@
+id: x.grp.foundations.subgroup-lattice.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Ten subgroups: $\lbrace e \rbrace$; five of order $2$, namely $\langle r^2 \rangle$, $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle rs \rangle$, $\langle r^3 s \rangle$; three of order $4$, namely $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$, $V_1 = \lbrace e, r^2, s, r^2 s \rbrace$ and $V_2 = \lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$. The maximal subgroups are the three of order $4$; the minimal ones are the five of order $2$.
+
+  *Products.* Products compose right to left. A direct computation gives $s r s = (1\,4\,3\,2) = r^3 = r^{-1}$, so $s r^j s = r^{-j}$ for every $j$, and
+
+  $$(r^i s)(r^j s) = r^i (s r^j s) = r^{i - j} .$$
+
+  In particular each $r^i s$ has order $2$ (take $j = i$), $r^2$ has order $2$, and $r$ and $r^3$ have order $4$.
+
+  *The listed sets are subgroups.* The five sets of order $2$ consist of $e$ and an element of order $2$. $\langle r \rangle$ is the set of powers of $r$. In $V_1$: $r^2$ commutes with $s$ (since $s r^2 s = r^{-2} = r^2$), the product of two different elements among $r^2, s, r^2 s$ is the third, and each squares to $e$; so $V_1$ is closed under products and inverses. The same holds for $V_2$ with $rs$ and $r^3 s = r^2 \cdot rs$.
+
+  *The list is complete.* Let $H$ be a subgroup. If $H$ contains $r$ or $r^3$, it contains $\langle r \rangle$ (as $r^3$ generates the same subgroup as $r$). If it also contains a reflection $r^i s$, it contains $r^j \cdot r^i s = r^{i+j} s$ for every $j$, so all four reflections, and $H = D_4$; otherwise $H = \langle r \rangle$. If $H$ contains neither $r$ nor $r^3$, it lies in $\lbrace e, r^2, s, rs, r^2 s, r^3 s \rbrace$. If $H$ contains two reflections $r^i s$ and $r^j s$ with $i - j$ odd, it contains their product $r^{i - j}$, which is $r$ or $r^3$; that is excluded. So the reflections in $H$ are all among $s, r^2 s$, or all among $rs, r^3 s$, and $H$ lies in $V_1$ or in $V_2$. The subgroups of $V_1$ are $\lbrace e \rbrace$, its three subgroups of order $2$ and $V_1$, since a subgroup containing two of $r^2, s, r^2 s$ contains the third; likewise for $V_2$. That gives the ten.
+
+  *Diagram.* The segments are: $D_4$ above $V_1$, $\langle r \rangle$, $V_2$; $V_1$ above $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle r^2 \rangle$; $\langle r \rangle$ above $\langle r^2 \rangle$; $V_2$ above $\langle r^2 \rangle$, $\langle rs \rangle$, $\langle r^3 s \rangle$; each of the five subgroups of order $2$ above $\lbrace e \rbrace$.
+
+  ```
+                                D4
+                    /           |           \
+                  V1           <r>           V2
+               /   |   \        |        /   |   \
+            <s> <r^2 s>  \      |      /   <rs> <r^3 s>
+                           \    |    /
+                             <r^2>
+        (each of the five subgroups of order 2 lies directly above {e})
+  ```
+
+  Nothing lies strictly between a subgroup of order $4$ and $D_4$, since by the list the only subgroup with more than four elements is $D_4$; and nothing lies strictly between $\lbrace e \rbrace$ and a subgroup with two elements. So the subgroups of order $4$ are maximal and those of order $2$ are minimal, and no others are either.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 622
+  last: 660
+solves: x.grp.foundations.subgroup-lattice.03
+techniques: []
+references:
+- grp.zoo.d4
+annotations:
+  technique_note:
+  - None from the registry. The relation $s r s = r^{-1}$ reduces every product to a normal form, and
+    the completeness argument sorts subgroups by which rotations they contain.
+  related_uses:
+  - '[[grp.zoo.d4]] is the data sheet. A pentagon inside this diagram is used in Exercise 14, the intersection
+    of the maximal subgroups in Exercise 11, and the longest chain in Exercise 19.'

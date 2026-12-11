@@ -1,0 +1,42 @@
+id: x.grp.series.chief-series.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Each $C_G(G_i/G_{i+1})$ is normal in $G$ (part 1 of [[grp.series.chief-factor-centraliser-properties]]), and an intersection of normal subgroups is normal. Let $G = H_0 > \cdots > H_m = 1$ be another chief series. By part 1 of [[grp.series.chief-jordan-holder]], $m = n$ and there is a bijection $\sigma$ with $G_i/G_{i+1} \cong_G H_{\sigma(i)}/H_{\sigma(i)+1}$; by part 4 of the theorem on centralisers, $C_G(G_i/G_{i+1}) = C_G(H_{\sigma(i)}/H_{\sigma(i)+1})$. So the two series give the same collection of centralisers and the same intersection.
+
+  (b) Put $F_i = F \cap G_i$. Then $F = F_0 \ge F_1 \ge \cdots \ge F_n = 1$ is a chain of subgroups of $F$. Let $x \in F_i$ and $f \in F$. Since $f \in C_G(G_i/G_{i+1})$ and $x \in G_i$, the commutator $f x f^{-1} x^{-1}$ lies in $G_{i+1}$; it also lies in $F$. So $f x f^{-1} x^{-1} \in F_{i+1}$ for all $f \in F$ and $x \in F_i$, which is the condition $[F_i, F] \le F_{i+1}$. Read from the bottom, $1 = F_n \le F_{n-1} \le \cdots \le F_0 = F$ is therefore a central series of $F$ ([[grp.nilpotent.central-series-definition]]; repeated terms are allowed there). A group with a central series is nilpotent ([[grp.nilpotent.nilpotent-group]]).
+
+  (c) Use the centralisers found in the examples.
+
+  - $S_3 > A_3 > 1$: the centralisers are $S_3$ and $A_3$, so $F = A_3$.
+  - $A_4 > V_4 > 1$: the centralisers are $A_4$ and $V_4$, so $F = V_4$.
+  - $S_4 > A_4 > V_4 > 1$: the centralisers are $S_4$, $A_4$ and $V_4$, so $F = V_4$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 892
+  last: 919
+solves: x.grp.series.chief-series.15
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]]: the chief series of $G$ is intersected with $F$,
+    and the factors of the resulting series of $F$ are central in $F$ because $F$ acts as the identity
+    on the factors of the original.'
+references:
+- grp.nilpotent.central-series-definition
+- grp.nilpotent.chief-factors-central
+- grp.nilpotent.fitting-centralises-chief-factors
+- grp.nilpotent.nilpotent-group
+- grp.series.chief-factor-centraliser-properties
+- grp.series.chief-jordan-holder
+- grp.series.series-on-subgroups-and-quotients
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]]: the chief series of $G$ is intersected with $F$, and the
+    factors of the resulting series of $F$ are central in $F$ because $F$ acts as the identity on the
+    factors of the original.'
+  related_uses:
+  - $F$ is the largest nilpotent normal subgroup of $G$, the Fitting subgroup; that it equals this intersection
+    is [[grp.nilpotent.fitting-centralises-chief-factors]], and Exercise 16 is a step towards it. [[grp.nilpotent.chief-factors-central]]
+    is the case $F = G$. The same intersection of a series with a subgroup gives [[grp.series.series-on-subgroups-and-quotients]].

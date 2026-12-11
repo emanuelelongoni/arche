@@ -1,0 +1,35 @@
+id: x.grp.actions.classes-and-subgroups.18.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $D_4$ (or $Q_8$). (b) $D_5$. (c) None. (d) None. (e) None. (f) $S_4$.
+
+  In a class equation the number of terms equal to $1$ is $|Z(G)|$, the number of one-element classes. If $G$ is not abelian, $G/Z(G)$ is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]), so $[G:Z(G)]$ is not prime, since a group of prime order is cyclic. A sum with a term greater than $1$ can only belong to a non-abelian group.
+
+  (c) Total $4$, centre of order $2$, index $2$, which is prime. None. (d) Total $6$, centre of order $3$, index $2$. None. (e) Total $8$, centre of order $4$, index $2$. None.
+
+  (a) $D_4$ has the classes $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$ ([[x.grp.actions.class-equation.07]]). (b) $D_5$ has $\lbrace e \rbrace$, $\lbrace r, r^4 \rbrace$, $\lbrace r^2, r^3 \rbrace$ and the five reflections. (f) In $S_4$ the classes are the cycle types ([[grp.permutations.conjugacy-is-cycle-type]]): $e$, three double transpositions, six transpositions, six $4$-cycles and eight $3$-cycles.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 962
+  last: 983
+solves: x.grp.actions.classes-and-subgroups.18
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]]: (c), (d) and (e) each give a centre of prime index.'
+references:
+- grp.actions.eg-class-equation-of-a4
+- grp.actions.false-any-sum-of-divisors-is-a-class-equation
+- grp.cosets.quotient-by-centre-cyclic
+- grp.permutations.conjugacy-is-cycle-type
+- tech.rule-out-cyclic-central-quotient
+- x.grp.actions.class-equation.06
+- x.grp.actions.class-equation.07
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]]: (c), (d) and (e) each give a centre of prime index.'
+  related_uses:
+  - The same test is T1 in Exercise 16 and the reason behind [[grp.actions.false-any-sum-of-divisors-is-a-class-equation]];
+    class equations of standard small groups are computed in [[grp.actions.eg-class-equation-of-a4]] and
+    [[x.grp.actions.class-equation.06]].

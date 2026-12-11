@@ -1,0 +1,45 @@
+id: grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the index theorem: induction through a minimal normal subgroup.**
+
+  *Idea.* Take a minimal normal subgroup $N$. If $N$ lies in $M$, pass to $G/N$, which is smaller. If it does not, $M$ is a complement of $N$ and the index is $|N|$, a prime power.
+
+  *Proof.* By strong induction on $|G|$; suppose the first sentence of the theorem holds for every solvable group of order less than $|G|$. Since $M \ne G$, $G \ne 1$, so $G$ has a minimal normal subgroup $N$, and $N$ is an elementary abelian $p$-group of order $p^d$, $d \ge 1$ ([[grp.solvable.minimal-normal-elementary-abelian]]).
+
+  *Case $N \le M$.* By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of $G/N$ are the groups $L/N$ with $N \le L \le G$, with inclusions preserved. A subgroup strictly between $M/N$ and $G/N$ would come from a subgroup strictly between $M$ and $G$; there is none, and $M/N \ne G/N$, so $M/N$ is a maximal subgroup of $G/N$. The group $G/N$ is solvable ([[grp.solvable.closure-properties]]) and of order $|G|/p^d < |G|$. By the induction hypothesis, $[G/N : M/N]$ is a power of a prime, with exponent at least $1$, and $[G/N : M/N] = (|G|/|N|) / (|M|/|N|) = [G:M]$.
+
+  *Case $N \not\le M$.* By [[grp.solvable.maximal-subgroup-complements-minimal-normal]], $[G:M] = |N| = p^d$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 307
+  last: 320
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
+    [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
+    [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
+    [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
+    [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
+legacy_target: grp.solvable.maximal-subgroup-prime-power-index
+references:
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.minimal-normal-elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
+    [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
+  packaging:
+  - Strong induction on the order of $G$. Written as a minimal counterexample (a solvable group of least
+    order with a maximal subgroup of non-prime-power index; its minimal normal subgroups cannot lie in
+    $M$, by minimality, so one of them is complemented), it is the same idea.

@@ -1,0 +1,16 @@
+id: grp.order.eg-preorders-on-groups
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (preorders from groups).** Two preorders that are not partial orders, and their quotients.
+
+  *Divisibility on $\mathbb{Z}$.* It is reflexive and transitive, by the arguments used for $\mathbb{N}$, but $1 \mid -1$ and $-1 \mid 1$ with $1 \ne -1$. By [[grp.order.preorder-quotient]], $m \approx n$ when each divides the other, which happens exactly when $n = \pm m$: the classes are $\lbrace 0 \rbrace$ and the pairs $\lbrace n, -n \rbrace$ for $n \ge 1$. Picking the representative in $\mathbb{N}$ identifies the quotient with $(\mathbb{N}, \mid)$. Since $m \mid n$ exactly when $n\mathbb{Z} \subseteq m\mathbb{Z}$, the quotient is also the poset of subgroups of $\mathbb{Z}$ with the order reversed, and $\lbrace n, -n \rbrace$ is the set of generators of the subgroup $n\mathbb{Z}$.
+
+  *"Generates a subgroup inside" on a group.* On any group $G$ let $x \preccurlyeq y$ mean $\langle x \rangle \subseteq \langle y \rangle$, that is, $x$ is a power of $y$. This is a preorder because inclusion is reflexive and transitive. Its classes are the sets of elements that generate the same cyclic subgroup, and the quotient is the poset of cyclic subgroups of $G$ under inclusion. In $C_{12} = \langle a \rangle$, the class of an element of order $d$ is the set of the $\varphi(d)$ generators of the subgroup of order $d$, where $\varphi$ is Euler's function: the classes have sizes $\varphi(1), \varphi(2), \varphi(3), \varphi(4), \varphi(6), \varphi(12) = 1, 1, 2, 2, 2, 4$, adding up to $12$, and the quotient is the divisors of $12$ once more.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 401
+  last: 407
+references:
+- grp.order.preorder-quotient

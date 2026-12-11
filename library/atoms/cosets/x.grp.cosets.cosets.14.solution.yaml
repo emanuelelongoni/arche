@@ -1,0 +1,27 @@
+id: x.grp.cosets.cosets.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $S = \lbrace 0, 1 \rbrace$, $T = \lbrace 0, 2 \rbrace$, $U = \lbrace 0, 1 \rbrace$. (b) $T = \lbrace e, (1\,3) \rbrace$, $U = \lbrace (1\,2), (1\,3) \rbrace$. (c) Exactly the sets with one element.
+
+  (a) $T \cap U = \lbrace 0 \rbrace$, so $S + (T \cap U) = \lbrace 0, 1 \rbrace$. But $S + T = \lbrace 0, 1, 2, 3 \rbrace$ and $S + U = \lbrace 0, 1, 2 \rbrace$, whose intersection $\lbrace 0, 1, 2 \rbrace$ also contains $2 = 0 + 2 = 1 + 1$.
+
+  (b) $T \cap U = \lbrace (1\,3) \rbrace$, so $H(T \cap U) = H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$. But $HT = H \cup H(1\,3)$ and $HU = H(1\,2) \cup H(1\,3) = H \cup H(1\,3)$, so $HT \cap HU = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$, which also contains $e$ and $(1\,2)$. The point: $e$ lies in $HT$ via $e \in T$ and in $HU$ via $(1\,2) \in U$, two different elements of $T \cup U$ in the same right coset.
+
+  (c) If $S = \lbrace a \rbrace$, equality holds by Exercise 13(c). If $S$ has two different elements $s$ and $s'$, put $T = \lbrace e \rbrace$ and $U = \lbrace s'^{-1} s \rbrace$. Then $T \cap U$ is empty because $s'^{-1} s \ne e$, so $S(T \cap U)$ is empty; but $s = s e \in ST$ and $s = s' (s'^{-1} s) \in SU$. So equality fails for every $S$ with at least two elements. The empty intersection is essential here: if only $T$ and $U$ with $T \cap U$ non-empty were allowed, $S = G$ would also qualify, since $GX = G$ for every non-empty subset $X$ (each $g \in G$ is $(gx^{-1})x$ for any $x \in X$), so both sides would be $G$.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 800
+  last: 823
+solves: x.grp.cosets.cosets.14
+techniques: []
+references:
+- grp.cosets.false-distributive-law-for-products
+- grp.cosets.product-fibres
+annotations:
+  technique_note:
+  - None from the registry. Each witness is found by making two different products land on the same element.
+  related_uses:
+  - The same phenomenon, two factorisations of one element, is what the product formula counts ([[grp.cosets.product-fibres]]).
+    The distributive law fails for products of subgroups as well ([[grp.cosets.false-distributive-law-for-products]]).

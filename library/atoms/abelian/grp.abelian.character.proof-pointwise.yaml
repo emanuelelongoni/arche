@@ -1,0 +1,32 @@
+id: grp.abelian.character.proof-pointwise
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the proposition on characters.**
+
+  *Idea.* Every property of $\widehat{G}$ is inherited value by value from $\mathbb{C}^\times$, which is abelian.
+
+  *Part 1.* Let $\chi, \psi \in \widehat{G}$ and $g, h \in G$. Then $(\chi\psi)(gh) = \chi(g)\chi(h)\psi(g)\psi(h) = \chi(g)\psi(g) \cdot \chi(h)\psi(h) = (\chi\psi)(g) \cdot (\chi\psi)(h)$, where the middle step reorders four complex numbers. So $\chi\psi$ is a character. The product is associative and commutative because multiplication in $\mathbb{C}^\times$ is, value by value. The trivial character is an identity. The map $g \mapsto \chi(g)^{-1}$ is a homomorphism by the same reordering, and it is an inverse of $\chi$. No property of $G$ was used beyond its being a group.
+
+  *Part 2.* $\chi(g)^n = \chi(g^n) = \chi(e) = 1$ since $\chi$ is a homomorphism. The absolute value is multiplicative, so $|\chi(g)|^n = 1$, and $|\chi(g)|$ is a positive real number, so $|\chi(g)| = 1$. Then $\chi(g) \overline{\chi(g)} = |\chi(g)|^2 = 1$, so $\overline{\chi(g)} = \chi(g)^{-1}$, which is $\chi(g^{-1})$ since $\chi$ is a homomorphism. If $G$ is finite, the order of $g$ divides $|G|$ ([[grp.cosets.lagrange]]), so $\chi(g)^{|G|} = 1$.
+
+  *Part 3.* $\chi^n$ is trivial when $\chi(g)^n = 1$ for every $g$, and $\chi(g)^n = \chi(g^n)$. For $G$ abelian, $G^n$ is the set of all $g^n$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 284
+  last: 297
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.character
+references:
+- grp.cosets.lagrange
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

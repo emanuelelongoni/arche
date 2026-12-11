@@ -1,0 +1,23 @@
+id: x.grp.products.semidirect-isomorphism-criterion.06
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 6.** Let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms, $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ with $\psi_{\beta(h)} \circ \alpha = \alpha \circ \varphi_h$ for all $h \in H$, and $\theta(n, h) = (\alpha(n), \beta(h))$. The lines below, in the right order, prove that $\theta$ is a homomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$. Two lines do not belong. Give the order.
+
+  - A. Because $\alpha$ and $\beta$ are homomorphisms, this equals $\bigl(\alpha(n_1)\, \alpha(\varphi_{h_1}(n_2)),\ \beta(h_1)\beta(h_2)\bigr)$.
+  - B. By the hypothesis with $h = h_1$, evaluated at $n_2$, the first coordinate is $\alpha(n_1)\, \psi_{\beta(h_1)}(\alpha(n_2))$.
+  - C. Let $(n_1, h_1)$ and $(n_2, h_2)$ be elements of $N \rtimes_\varphi H$; their product there is $\bigl(n_1 \varphi_{h_1}(n_2),\ h_1 h_2\bigr)$.
+  - D. By the hypothesis with $h = h_2$, evaluated at $n_1$, the first coordinate is $\psi_{\beta(h_2)}(\alpha(n_1))\, \alpha(n_2)$.
+  - E. That is the product $\bigl(\alpha(n_1), \beta(h_1)\bigr)\bigl(\alpha(n_2), \beta(h_2)\bigr)$ computed in $N \rtimes_\psi H$, which is $\theta(n_1, h_1)\, \theta(n_2, h_2)$.
+  - F. Applying $\theta$ to it gives $\bigl(\alpha(n_1 \varphi_{h_1}(n_2)),\ \beta(h_1 h_2)\bigr)$.
+  - G. Since $\psi_{\beta(h_1)}$ is an automorphism, $\alpha(n_1)\, \psi_{\beta(h_1)}(\alpha(n_2)) = \psi_{\beta(h_1)}\bigl(\alpha(n_1)\alpha(n_2)\bigr)$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 661
+  last: 686
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

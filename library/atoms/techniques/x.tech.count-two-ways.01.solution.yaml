@@ -1,0 +1,27 @@
+id: x.tech.count-two-ways.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Such an element is fixed by a short list of choices: the point it fixes, and how the other four points are split into two pairs. If the pairs are chosen as an unordered split, nothing is counted twice, and multiplying is enough.
+
+  **Answer.** $15$.
+
+  An element of $S_5$ that is a product of two disjoint transpositions fixes exactly one point, and swaps the other four in two pairs. Choose the fixed point: $5$ ways. Split the remaining four points into two pairs: the partner of the smallest of them can be any of the other three, and then the last two form the second pair, so $3$ ways. Different choices give different permutations, and every such permutation arises. So there are $5 \times 3 = 15$.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 239
+  last: 256
+solves: x.tech.count-two-ways.01
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.order-of-gl
+- grp.permutations.count-by-cycle-type
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - '[[grp.permutations.count-by-cycle-type]], which counts every cycle type; [[grp.linear.order-of-gl]].'

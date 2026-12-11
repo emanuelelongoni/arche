@@ -1,0 +1,36 @@
+id: x.grp.order.closure-operator.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $A_1 = \lbrace 0, 4, 8 \rbrace$, after one stage. (b) $A_1 = \lbrace 0, 1, 2, 11 \rbrace$, $A_2 = \lbrace 0, 1, 2, 3, 4, 10, 11 \rbrace$, $A_3 = \mathbb{Z}/12$: three stages. (c) $A_1 = S_3$: one stage. (d) $A_n$ lies in the interval $[-2^n, 2^n]$.
+
+  In $\mathbb{Z}/12$ the operations are $+$, $x \mapsto -x$ and $0$.
+
+  (a) $A_1 = \lbrace 8 \rbrace \cup \lbrace 0, -8, 8 + 8 \rbrace = \lbrace 0, 4, 8 \rbrace$. This is closed: sums of elements of $\lbrace 0, 4, 8 \rbrace$ and their negatives stay in it. So $A_2 = A_1$.
+
+  (b) $A_1 = \lbrace 1 \rbrace \cup \lbrace 0, 11, 2 \rbrace$. For $A_2$, the negatives of $A_1$ are $0, 11, 1, 10$ and the sums of two elements of $A_1$ are $0, 1, 2, 3, 4, 10, 11$ (for instance $2 + 2 = 4$, $1 + 2 = 3$, $11 + 11 = 10$). So $A_2 = \lbrace 0, 1, 2, 3, 4, 10, 11 \rbrace$, which lacks $5, 6, 7, 8, 9$. In $A_3$: $5 = 1 + 4$, $6 = 2 + 4$, $7 = 3 + 4$, $8 = 4 + 4$, $9 = -3$. So $A_3 = \mathbb{Z}/12$.
+
+  (c) $A_1$ contains $(1\,2)$, $(1\,2\,3)$, $e$, the inverse $(1\,3\,2)$, and the products $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2\,3)(1\,2) = (1\,3)$. That is all six elements.
+
+  (d) $A_0 = \lbrace 1 \rbrace \subseteq [-1, 1]$. If $A_n \subseteq [-2^n, 2^n]$, then $0$, negatives of elements of $A_n$ and sums of two of them lie in $[-2^{n+1}, 2^{n+1}]$, so $A_{n+1}$ does. So every stage is finite and is not $\mathbb{Z}$, the closure. The stages still reach every integer: $2^n \in A_n$ by induction ($2^{n} = 2^{n-1} + 2^{n-1}$), and their union is a subgroup containing $1$ by [[grp.order.generated-from-below]], so it is $\mathbb{Z}$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 622
+  last: 645
+solves: x.grp.order.closure-operator.03
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds
+    nothing; (d) shows the chain need not stop.'
+references:
+- grp.order.false-one-stage-is-enough
+- grp.order.generated-from-below
+- grp.order.knaster-tarski.proof-iterate-from-the-bottom
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds nothing;
+    (d) shows the chain need not stop.'
+  related_uses:
+  - '[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]; [[grp.order.false-one-stage-is-enough]].'

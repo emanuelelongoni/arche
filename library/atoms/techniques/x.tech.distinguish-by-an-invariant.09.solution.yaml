@@ -1,0 +1,34 @@
+id: x.tech.distinguish-by-an-invariant.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both groups are countably infinite and abelian, and in both every non-zero element has infinite order, so no count of elements helps. Line D shows the invariant used: the size of $G/2G$, a finite number made from an infinite group.
+
+  **Answer.** A, B, C, D, E. Lines F and G do not belong.
+
+  B needs the map of A, C uses B, D refers to the bijection of C, and E draws the conclusion. Line C is well defined and bijective because $\varphi$ is a bijection carrying $2\mathbb{Z}^2$ onto $2\mathbb{Z}^3$: two elements lie in the same coset exactly when their difference lies in $2\mathbb{Z}^2$, and $\varphi$ preserves that.
+
+  Line F does not belong: a proper subgroup isomorphic to $\mathbb{Z}^2$ says nothing about size, since $\mathbb{Z}^3$ is also isomorphic to a proper subgroup of itself, $(2\mathbb{Z})^3$. Line G assumes that every basis of $\mathbb{Z}^3$ has three elements, which is the statement being proved ([[grp.abelian.rank-well-defined]]).
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 476
+  last: 503
+solves: x.tech.distinguish-by-an-invariant.09
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the order of $G/2G$ is an invariant because $2G$ is
+    defined from the addition.'
+references:
+- grp.abelian.rank-well-defined
+- grp.free.rank.proof-quotient-by-squares-is-a-vector-space
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the order of $G/2G$ is an invariant because $2G$ is defined
+    from the addition.'
+  related_uses:
+  - '[[grp.free.rank.proof-quotient-by-squares-is-a-vector-space]], the same invariant for free groups;
+    [[grp.abelian.rank-well-defined]]; [[tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup]],
+    which line F falls into.'

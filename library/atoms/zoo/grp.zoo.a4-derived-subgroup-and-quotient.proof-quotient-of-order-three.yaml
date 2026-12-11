@@ -1,0 +1,46 @@
+id: grp.zoo.a4-derived-subgroup-and-quotient.proof-quotient-of-order-three
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on the derived subgroup.**
+
+  *Idea.* The quotient by $V$ has order 3, hence is abelian, so the derived subgroup sits inside $V$; it is normal and not trivial, and the list of normal subgroups leaves only $V$.
+
+  *Part 1.* $V$ is normal ([[grp.zoo.a4-normal-subgroups]]) and $A_4 / V$ has order $12 / 4 = 3$. A group of prime order is cyclic, so $A_4 / V \cong C_3$, which is abelian. The derived subgroup $A_4'$ is the smallest normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]), so $A_4' \le V$. $A_4'$ is normal, so by [[grp.zoo.a4-normal-subgroups]] it is $1$ or $V$. It is not $1$, because $A_4$ is not abelian: the commutator $x a x^{-1} a^{-1} = c a = b$ is not $e$. So $A_4' = V$, and the abelianisation is $A_4 / V \cong C_3$.
+
+  *Part 2.* $V \cap P_4 = 1$, because $V$ has no element of order 3. By the product formula ([[grp.cosets.product-formula]]), $|V P_4| = |V| \cdot |P_4| / |V \cap P_4| = 4 \cdot 3 / 1 = 12$, so $V P_4 = A_4$. With $V$ normal, this is the internal criterion for a semidirect product ([[grp.products.internal-semidirect-product]]; the move is [[tech.recognise-a-product-from-inside]]). The action of $x$ on $V$ was computed in Proof A of [[grp.zoo.a4-elements-and-classes]]: $a \mapsto c \mapsto b \mapsto a$. $P_4$ is not normal, so the product is not direct. $\blacksquare$
+
+
+  No proof by a different idea is offered here; Exercise 8 asks for the lines of this one in order, and Exercise 13 uses its conclusion.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 355
+  last: 368
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.zoo.a4-normal-subgroups]], [[grp.solvable.derived-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.zoo.a4-normal-subgroups]], [[grp.solvable.derived-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-semidirect-product]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.zoo.a4-normal-subgroups]], [[grp.solvable.derived-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-semidirect-product]].'
+- atom: grp.zoo.a4-normal-subgroups
+  citation: '[[grp.zoo.a4-normal-subgroups]], [[grp.solvable.derived-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-semidirect-product]].'
+legacy_target: grp.zoo.a4-derived-subgroup-and-quotient
+references:
+- grp.cosets.product-formula
+- grp.products.internal-semidirect-product
+- grp.solvable.derived-subgroup
+- grp.zoo.a4-elements-and-classes
+- grp.zoo.a4-normal-subgroups
+- tech.recognise-a-product-from-inside
+annotations:
+  uses_note:
+  - '[[grp.zoo.a4-normal-subgroups]], [[grp.solvable.derived-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-semidirect-product]].'
+  packaging:
+  - Direct.

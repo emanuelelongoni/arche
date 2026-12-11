@@ -1,0 +1,16 @@
+id: grp.order.eg-class-functions
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (functions on cosets and on conjugacy classes).**
+
+  *The determinant on the cosets of $SL_n$.* Let $F$ be a field, $G = GL_n(F)$ and $N = SL_n(F)$, the matrices of determinant $1$. If $A$ and $B$ lie in one left coset of $N$ then $B = AC$ with $\det C = 1$, so $\det B = \det A$. So $AN \mapsto \det A$ is a well-defined map from $G/N$ to the non-zero elements of $F$; it is injective, since $\det A = \det B$ gives $\det(A^{-1} B) = 1$, and surjective, since the diagonal matrix with entries $\lambda, 1, \dots, 1$ has determinant $\lambda$. It is the bijection of the canonical factorisation of $\det$. For $n = 2$ and $F$ the field with $3$ elements, $GL_2$ has $48$ elements, $SL_2$ has $24$, and the two cosets carry the determinants $1$ and $2$.
+
+  *Cycle type and fixed points on conjugacy classes of $S_n$.* Conjugating a permutation relabels the points in its cycles: $\sigma (a_1\, a_2\, \dots\, a_k) \sigma^{-1} = (\sigma(a_1)\, \sigma(a_2)\, \dots\, \sigma(a_k))$, as can be read off by applying both sides to $\sigma(a_i)$, and noting that both sides fix every other point. Conjugating a product of disjoint cycles gives the product of the conjugated cycles, since $\sigma x y \sigma^{-1} = (\sigma x \sigma^{-1})(\sigma y \sigma^{-1})$, and these are still disjoint, because $\sigma$ is injective and so carries disjoint sets of points to disjoint sets. So the cycle type, and with it the number of fixed points (the number of cycles of length $1$), is constant on each conjugacy class, and each defines a map on the set of conjugacy classes. In $S_4$ there are five classes and five cycle types, so the map "cycle type" on the classes of $S_4$ is injective; that it is injective in every $S_n$ is [[grp.permutations.conjugacy-is-cycle-type]].
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 345
+  last: 351
+references:
+- grp.permutations.conjugacy-is-cycle-type

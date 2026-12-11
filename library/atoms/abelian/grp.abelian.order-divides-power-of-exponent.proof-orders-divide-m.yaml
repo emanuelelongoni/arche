@@ -1,0 +1,44 @@
+id: grp.abelian.order-divides-power-of-exponent.proof-orders-divide-m
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the corollary on the exponent.**
+
+  *Idea.* Each generator's order divides $m$, so the product of the orders divides $m^n$.
+
+  Since $g_i^m = e$, the order $m_i$ of $g_i$ is finite and divides $m$ ([[grp.foundations.order-of-element]]). By [[grp.abelian.torsion-generators-finite]], $G$ is finite and $|G|$ divides $m_1 \cdots m_n$, which divides $m^n$.
+
+  For the second paragraph, let $G$ be finite. The order of each element divides $|G|$ by [[grp.cosets.lagrange]], so $g^{|G|} = e$ for every $g$, and the exponent exists. The set of integers $k$ with $g^k = e$ for every $g \in G$ contains $0$ and is closed under sums and negatives, so it is a subgroup of $\mathbb{Z}$, and every subgroup of $\mathbb{Z}$ consists of the multiples of its least positive element (Step 3 of [[grp.abelian.subgroups-of-n-generated.proof-exponents-of-last-generator]]). Its least positive element is $\exp(G)$ by definition, and $|G|$ lies in it, so $\exp(G)$ divides $|G|$. If $G$ is $n$-generated, apply the first paragraph with $m = \exp(G)$: $|G|$ divides $\exp(G)^n$. So a prime dividing $|G|$ divides $\exp(G)^n$ and hence $\exp(G)$; and a prime dividing $\exp(G)$ divides $|G|$. $\blacksquare$
+
+  The same corollary can be reached by mapping $(\mathbb{Z}/m)^n$ onto $G$ by $(k_1, \dots, k_n) \mapsto g_1^{k_1} \cdots g_n^{k_n}$, which is well defined because $g_i^m = e$. That is the idea of Proof A of the theorem with a larger product of cyclic groups, so it is not a second idea.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 183
+  last: 196
+cited_uses:
+- atom: grp.abelian.exponent-of-a-group
+  citation: '[[grp.abelian.torsion-generators-finite]], [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]],
+    [[grp.abelian.exponent-of-a-group]].'
+- atom: grp.abelian.torsion-generators-finite
+  citation: '[[grp.abelian.torsion-generators-finite]], [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]],
+    [[grp.abelian.exponent-of-a-group]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.torsion-generators-finite]], [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]],
+    [[grp.abelian.exponent-of-a-group]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.abelian.torsion-generators-finite]], [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]],
+    [[grp.abelian.exponent-of-a-group]].'
+legacy_target: grp.abelian.order-divides-power-of-exponent
+references:
+- grp.abelian.exponent-of-a-group
+- grp.abelian.subgroups-of-n-generated.proof-exponents-of-last-generator
+- grp.abelian.torsion-generators-finite
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.abelian.torsion-generators-finite]], [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]],
+    [[grp.abelian.exponent-of-a-group]].'
+  packaging:
+  - Direct.

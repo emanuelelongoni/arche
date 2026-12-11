@@ -1,0 +1,25 @@
+id: x.grp.series.schreier-refinement.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** "The refinement $\mathcal{C}^\ast$ is not proper, because a composition series, which has no repeated terms, has no proper refinement that is a subnormal series."
+
+  That is [[grp.series.composition-iff-unrefinable]]. A refinement is proper exactly when some term of it is not a term of the original ([[grp.series.refinement]]), so "not proper" is the statement that every term of $\mathcal{C}^\ast$ is a term of $\mathcal{C}$, which the next line uses. The hypothesis that $\mathcal{C}^\ast$ is subnormal is needed: $A_5 > 1$ is a composition series, and $A_5 > A_4 > 1$ is a refinement of it by a subgroup, a series that is not subnormal, with a new term.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 698
+  last: 717
+solves: x.grp.series.schreier-refinement.10
+techniques: []
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.jordan-holder
+- grp.series.refine-to-composition-series
+- grp.series.refinement
+annotations:
+  technique_note:
+  - None from the registry. The step is the definition of a proper refinement combined with one theorem.
+  related_uses:
+  - The same step is in the proof of [[grp.series.refine-to-composition-series]] and in the proof of the
+    Jordan–Hölder theorem from the refinement theorem ([[grp.series.jordan-holder]]).

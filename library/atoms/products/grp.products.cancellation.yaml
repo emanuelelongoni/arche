@@ -1,0 +1,19 @@
+id: grp.products.cancellation
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (cancellation and roots for finite groups).** Let $A$, $B$, $G$, $H$ be finite groups.
+
+  1. If $A \times G \cong B \times H$ and $G \cong H$, then $A \cong B$. So every finite group is cancellable among finite groups, and by [[grp.products.cancellation-forms-equivalent]] the internal forms (b) and (c) hold whenever all the groups in them are finite.
+  2. If $n \ge 1$ and $A^n \cong B^n$, then $A \cong B$.
+
+  Proof B below uses that all four groups are finite. Proof A uses less: that $A$ and $B$ are finite, and that $G$ and $H$ receive only finitely many homomorphisms from each finite group, which holds for some infinite groups, such as $\mathbb{Z}$. The conclusion of part 1 can fail when $G$ is infinite: in Exercise 19, $C_2 \times W \cong W \cong 1 \times W$ for an infinite group $W$, with $A = C_2$ and $B = 1$ finite and only $G = H = W$ infinite; and [[grp.products.false-cancellation-for-infinite-groups]] gives a witness with $A$ infinite as well. Whether a finite $G$ is cancellable in the full sense of [[grp.products.cancellable]], with $A$ and $B$ allowed to be infinite, is a different question, which neither proof below reaches. It is not an open question: the answer, yes for every finite $G$, is attributed to R. Hirshon (*On cancellation in groups*, American Mathematical Monthly 76, 1969), by a harder argument that is not given, or checked, here.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 272
+  last: 279
+references:
+- grp.products.cancellable
+- grp.products.cancellation-forms-equivalent
+- grp.products.false-cancellation-for-infinite-groups

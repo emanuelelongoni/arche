@@ -1,0 +1,43 @@
+id: grp.homs.complement-copies-quotient.proof-from-the-diamond
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the corollary: map $H$ into the quotient instead.**
+
+  *Idea.* The map $h \mapsto hK$ on $H$ needs no checking to be a homomorphism. Its kernel is $H \cap K = \lbrace e \rbrace$ and its image is $HK/K$. An injective homomorphism onto $HK/K$ is an isomorphism, and its inverse is $\psi$.
+
+  Let $\rho : H \to G/K$, $\rho(h) = hK$. By [[grp.homs.restriction-of-projection]], $\rho$ is a homomorphism with kernel $H \cap K = \lbrace e \rbrace$ and image $HK/K$. So $\rho$ is injective ([[grp.homs.injective-iff-trivial-kernel]]) and maps $H$ onto $HK/K$: it is an isomorphism $H \to HK/K$. Its inverse sends a coset $C$ of $K$ in $HK$ to the unique $h \in H$ with $hK = C$. An element $h'$ of $H$ lies in $C$ exactly when $h'K = C$: if $h' \in C$, then $h'K$ and $C$ are left cosets of $K$ that meet at $h'$, so they are equal ([[grp.cosets.coset]]), and if $h'K = C$ then $h' = h'e \in C$. Since $\rho$ is a bijection onto $HK/K$, $C$ therefore contains exactly one element of $H$, which is the first clause of part 2, and the inverse of $\rho$ sends $C$ to that element; that is $\psi$. The inverse of an isomorphism is an isomorphism, so $\psi$ is one. Part 1 is the case $H \cap K = \lbrace e \rbrace$ of part 1 of [[grp.homs.diamond-indices]]: there the rule $h\lbrace e \rbrace \mapsto hK$ is injective, so each coset $hK$ comes from a single coset $h\lbrace e \rbrace = \lbrace h \rbrace$. If $x = hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $x$ lies in both $hK$ and $h'K$, so these cosets are equal, being two left cosets of $K$ that meet ([[grp.cosets.coset]]); injectivity then gives $h = h'$, and $k = h^{-1}x = k'$. Part 3 follows as before. Equivalently, part 4 of [[grp.homs.second-isomorphism]] with $H \cap K = \lbrace e \rbrace$ gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$ by $\lbrace h \rbrace \mapsto h$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 266
+  last: 277
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
+    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.diamond-indices
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
+    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
+    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.restriction-of-projection
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
+    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
+    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+legacy_target: grp.homs.complement-copies-quotient
+references:
+- grp.cosets.coset
+- grp.homs.diamond-indices
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.restriction-of-projection
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
+    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+  packaging:
+  - Direct.

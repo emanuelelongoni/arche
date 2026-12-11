@@ -1,0 +1,13 @@
+id: grp.order.chain-length-bound
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (chains of subgroups in a finite group).** Let $G$ be a finite group of order $n$. Every chain of subgroups $H_0 < H_1 < \cdots < H_m$ of $G$ has length $m \le \Omega(n)$. So the poset of subgroups of $G$ has height at most $\Omega(n)$. If $n = p^k$ for a prime $p$, then $G$ has a chain of subgroups of length $k = \Omega(n)$, and the height is exactly $\Omega(n)$.
+
+  A chain has length $\Omega(n)$ exactly when it runs from $\lbrace e \rbrace$ to $G$ and every index $[H_{i+1} : H_i]$ is prime (the proof shows this). Finiteness is needed: $\mathbb{Z} \supsetneq 2\mathbb{Z} \supsetneq 4\mathbb{Z} \supsetneq \cdots$ is an infinite chain.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 182
+  last: 186
+references: []

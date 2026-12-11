@@ -1,0 +1,17 @@
+id: tech.choose-an-extremal-object.false-largest-order-is-exponent.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $S_3$. Its elements have orders $1$, $2$ and $3$, so the largest order is $3$, and $2$ does not divide $3$. This is the smallest witness: a group of order less than $6$ is abelian ([[grp.classification.order-up-to-7]]), and there Problem 1 applies. $A_4$ (orders $1$, $2$, $3$) and $S_4$ (orders $1$ to $4$) are further witnesses.
+
+  *The step that breaks.* The improvement step. With $a = (1\,2\,3)$ and $b = (1\,2)$ the recipe of Problem 1 has $p = 2$, $j = 0$, $u = 3$, $i = 1$, $v = 1$, and asks for an element of order $p^i u = 6$ from $a^{p^j} b^v = (1\,2\,3)(1\,2)$. But that product is $(1\,3)$, of order $2$: the formula for the order of a product needs the factors to commute ([[grp.foundations.commuting-coprime-orders]]). The extreme object exists; what is missing is a way to beat it. Commutativity is more than is needed: in a finite nilpotent group, elements of coprime orders commute, and the statement is true there (Exercise 13). See also [[grp.abelian.false-exponent-attained-without-commuting]].
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 181
+  last: 189
+refutes: tech.choose-an-extremal-object.false-largest-order-is-exponent
+references:
+- grp.abelian.false-exponent-attained-without-commuting
+- grp.classification.order-up-to-7
+- grp.foundations.commuting-coprime-orders

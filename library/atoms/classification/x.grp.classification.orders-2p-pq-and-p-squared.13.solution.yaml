@@ -1,0 +1,39 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) $6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58$.
+
+  (b) Writing each as $pq$ with $p < q$ and running the argument of Exercise 1 on each, the ones with only the cyclic group are $15 = 3 \cdot 5$, $33 = 3 \cdot 11$, $35 = 5 \cdot 7$ and $51 = 3 \cdot 17$. All the even ones fail ($2$ divides $q - 1$ for every odd prime $q$, and $D_q$ exists), and so do $21$, $39$, $55$, $57$.
+
+  (c) *Table and guess.* Set the cases out with $q - 1$ beside them: $15$ ($p = 3$, $q - 1 = 4$), $33$ ($3$, $10$), $35$ ($5$, $6$), $51$ ($3$, $16$) are cyclic only; $21$ ($3$, $6$), $39$ ($3$, $12$), $55$ ($5$, $10$), $57$ ($3$, $18$) are not. The guess: *for primes $p < q$, every group of order $pq$ is cyclic exactly when $p$ does not divide $q - 1$.*
+
+  *Tests.* $65 = 5 \cdot 13$: $5 \nmid 12$, so only cyclic. $77 = 7 \cdot 11$: $7 \nmid 10$, only cyclic. $91 = 7 \cdot 13$: $7 \nmid 12$, only cyclic. $93 = 3 \cdot 31$: $3 \mid 30$, so there should be a non-abelian group; the affine model gives one, $C_{31} \rtimes C_3$.
+
+  *Proof.* If $p \nmid q - 1$: the subgroup $\langle a \rangle$ of order $q$ is normal (Exercise 3(a)); an element $b$ of order $p$ has a twist with $t^p \equiv 1 \pmod q$, so $t \equiv 1$ by part 4 of [[grp.classification.twist-congruence]]; then $a$ and $b$ commute and $ab$ has order $pq$. If $p \mid q - 1$: the group $A_U$ of [[grp.classification.eg-affine-model]] has order $pq$ and is not abelian, so not cyclic. $\blacksquare$
+
+  *What else a reader might find.* The rule can be rewritten as $\gcd(pq, (p-1)(q-1)) = 1$: $q$ divides neither $p - 1$ nor $q - 1$ (both are positive and smaller than $q$), and $p$ does not divide $p - 1$, so the only possible common factor is $p$ dividing $q - 1$. The right side of the gcd is $\varphi(pq)$, Euler's function. A theorem beyond this lesson, stated here without proof, says that for every $n$, every group of order $n$ is cyclic exactly when $\gcd(n, \varphi(n)) = 1$. It agrees with the case of $p^2$, where $\varphi(p^2) = p(p - 1)$ shares the factor $p$ with $p^2$, and $C_p \times C_p$ exists.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 703
+  last: 728
+solves: x.grp.classification.orders-2p-pq-and-p-squared.13
+techniques:
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.tabulate-and-guess]], [[tech.separate-existence-completeness-distinctness]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.separate-existence-completeness-distinctness]].'
+references:
+- grp.classification.eg-affine-model
+- grp.classification.twist-congruence
+- grp.sylow.order-pq
+- tech.separate-existence-completeness-distinctness
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.separate-existence-completeness-distinctness]].'
+  related_uses:
+  - The same table, extended, is set out for every order up to $31$ in the lesson on orders 16 to 31 and
+    the counting of groups; the existence half is [[grp.classification.eg-affine-model]], and the completeness
+    half is [[grp.sylow.order-pq]].

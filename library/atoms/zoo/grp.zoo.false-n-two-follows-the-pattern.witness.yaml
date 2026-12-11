@@ -1,0 +1,14 @@
+id: grp.zoo.false-n-two-follows-the-pattern.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $D_2 = V_4$ is abelian, so $Z(D_2) = D_2$ has order $4$, not $\lbrace e, r \rbrace$ of order $2$. And $\mathrm{Aut}(V_4)$ has order $6$: any permutation of the three involutions $r, s, sr$ is an automorphism, because the product of any two distinct involutions is the third. The formula $n\varphi(n)$ gives $2$.
+
+  *Where the argument fails.* The two proofs break at different steps. In the centre theorem the step is a commutation: a reflection commutes with $r$ iff $r^2 = e$, which is false for $n \ge 3$ and true for $n = 2$, so for $n = 2$ the reflections are central as well. In the automorphism theorem the step is about orders: $\psi(r)$ must have order $n$, and a reflection has order $2$, which for $n \ge 3$ rules reflections out; for $n = 2$ it rules out nothing, so $r$ can go to a reflection.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 448
+  last: 456
+refutes: grp.zoo.false-n-two-follows-the-pattern
+references: []

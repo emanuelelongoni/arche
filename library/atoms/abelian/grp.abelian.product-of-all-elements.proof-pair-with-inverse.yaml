@@ -1,0 +1,25 @@
+id: grp.abelian.product-of-all-elements.proof-pair-with-inverse
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof that the product of all elements is the product of the elements of order $2$.**
+
+  *Idea.* Pair each element with its inverse. A pair multiplies to $e$; the elements left unpaired are those equal to their own inverse.
+
+  The map $\iota(g) = g^{-1}$ is a bijection from $G$ to itself with $\iota(\iota(g)) = g$. Let $T = \lbrace g \in G : g = g^{-1} \rbrace$, the set of elements $g$ with $g^2 = e$; these are $e$ and the elements of order $2$. Every element outside $T$ lies in exactly one set $\lbrace g, g^{-1} \rbrace$ with two distinct members, and these sets partition $G \setminus T$, since $\iota$ is its own inverse and maps $G \setminus T$ to itself. Because $G$ is abelian, the product of all elements of $G$ may be computed by grouping the factors in any way: first the product over $T$, then, for each set $\lbrace g, g^{-1} \rbrace$, the product $g g^{-1} = e$. So the product of all elements equals the product of the elements of $T$, which is $e$ times the product of the elements of order $2$. If there are none, it is $e$. $\blacksquare$
+
+
+  No second proof with a different idea is given here. The mixed sheet at the end of the cluster evaluates the product of the elements of order $2$: it is the unique element of order $2$ if there is exactly one, and $e$ otherwise.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 224
+  last: 235
+cited_uses: []
+legacy_target: grp.abelian.product-of-all-elements
+references: []
+annotations:
+  uses_note:
+  - Only the group axioms and commutativity.
+  packaging:
+  - 'Direct: the factors are paired off by an involution.'

@@ -1,0 +1,45 @@
+id: grp.abelian.orthogonality-relations.proof-invert-the-table
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the orthogonality relations: sum over the image, then invert the table.**
+
+  *Idea.* For relation 1, push the sum forward to the image of $\chi$, a group of roots of unity, whose sum is a geometric series. For relation 2, the row relations say that a square matrix times its conjugate transpose is $|G|$ times the identity; a one-sided inverse of a square matrix is two-sided, which gives the column relations.
+
+  *Relation 1.* The image $\chi(G)$ is a subgroup of $\mathbb{C}^\times$ of some order $m$. Each of its elements $u$ satisfies $u^m = 1$ ([[grp.cosets.lagrange]]), so $\chi(G) \subseteq \mu_m$, and both have $m$ elements by (R), so $\chi(G) = \mu_m$. Each value $u$ is taken on a fibre of $\chi$, which is a coset of $\ker \chi$ and so has $|\ker \chi|$ elements. Hence, with $\zeta = \zeta_m$ generating $\mu_m$,
+
+  $$\sum_{g \in G} \chi(g) = |\ker \chi| \sum_{u \in \mu_m} u = |\ker \chi| \left( 1 + \zeta + \cdots + \zeta^{m-1} \right) .$$
+
+  If $\chi = 1$ then $m = 1$ and the sum is $|G|$. Otherwise $m > 1$, so $\zeta \ne 1$, and $(\zeta - 1)(1 + \zeta + \cdots + \zeta^{m-1}) = \zeta^m - 1 = 0$ gives a sum of $0$.
+
+  *Relation 2 and the second half of relation 3.* Let $n = |G|$, which equals $|\widehat{G}|$ by part 3 of [[grp.abelian.character-extension]]. Let $A$ be the $n \times n$ matrix with rows indexed by $\widehat{G}$ and columns by $G$ (in any fixed orders), with entry $\chi(g)$, and let $A^\ast$ be its conjugate transpose. The entry of $A A^\ast$ in row $\chi$ and column $\psi$ is $\sum_g \chi(g) \overline{\psi(g)}$, which by relation 1 applied to $\chi\psi^{-1}$ (as in Proof A, relation 3) is $n$ if $\chi = \psi$ and $0$ otherwise. So $A \cdot (\tfrac{1}{n} A^\ast) = I$. For square matrices a right inverse is also a left inverse (a fact of linear algebra, taken as known), so $\tfrac{1}{n} A^\ast A = I$. The entry of $A^\ast A$ in row $g$ and column $h$ is $\sum_\chi \overline{\chi(g)} \chi(h)$. So this sum is $n$ if $g = h$ and $0$ otherwise; taking complex conjugates gives the second half of relation 3, and $h = e$ gives relation 2. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 434
+  last: 451
+cited_uses:
+- atom: grp.abelian.character
+  citation: (R), [[grp.abelian.character]], [[grp.abelian.character-extension]] (part 3 only), [[grp.homs.homomorphism]],
+    [[grp.cosets.lagrange]].
+- atom: grp.abelian.character-extension
+  citation: (R), [[grp.abelian.character]], [[grp.abelian.character-extension]] (part 3 only), [[grp.homs.homomorphism]],
+    [[grp.cosets.lagrange]].
+- atom: grp.cosets.lagrange
+  citation: (R), [[grp.abelian.character]], [[grp.abelian.character-extension]] (part 3 only), [[grp.homs.homomorphism]],
+    [[grp.cosets.lagrange]].
+- atom: grp.homs.homomorphism
+  citation: (R), [[grp.abelian.character]], [[grp.abelian.character-extension]] (part 3 only), [[grp.homs.homomorphism]],
+    [[grp.cosets.lagrange]].
+legacy_target: grp.abelian.orthogonality-relations
+references:
+- grp.abelian.character
+- grp.abelian.character-extension
+- grp.cosets.lagrange
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - (R), [[grp.abelian.character]], [[grp.abelian.character-extension]] (part 3 only), [[grp.homs.homomorphism]],
+    [[grp.cosets.lagrange]].
+  packaging:
+  - Direct.

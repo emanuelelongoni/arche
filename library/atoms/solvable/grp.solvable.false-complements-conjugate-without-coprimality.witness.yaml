@@ -1,0 +1,15 @@
+id: grp.solvable.false-complements-conjugate-without-coprimality.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ with $N = \langle a \rangle$. The complements are the subgroups of order $2$ other than $N$: $\langle b \rangle$ and $\langle ab \rangle$. Since $V_4$ is abelian, conjugation fixes every subgroup, so these two complements are not conjugate. Here $N$ is abelian; only coprimality has been dropped ($|N| = 2 = [G:N]$). This is a smallest witness: a witness needs $|N| \ge 2$ and $[G:N] \ge 2$ with a common prime factor, so $|G| \ge 4$, and in $C_4$ the subgroup of order $2$ has no complement. In $D_4$, the rotation subgroup $\langle r \rangle$ has four complements in two classes ([[grp.products.false-complements-conjugate]]).
+
+  *Where the argument fails.* At Step 8 of Proof A. With $H = \langle b \rangle$ and $K = \langle ab \rangle$, the non-identity coset $x = bN$ has $h(x) = b$ and $k(x) = ab$, so $c(x) = ab\,b^{-1} = a$ and $w = a$. A square root $v$ of $a$ in $N$ would be needed, and every element of $N$ squares to $e$.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 496
+  last: 504
+refutes: grp.solvable.false-complements-conjugate-without-coprimality
+references:
+- grp.products.false-complements-conjugate

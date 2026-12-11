@@ -1,0 +1,28 @@
+id: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (an element of largest order generates a direct factor).** Let $A$ be a finite abelian $p$-group and let $u$ be an element of $A$ of the largest order. Then there is a subgroup $X$ of $A$ with
+
+  $$A = \langle u \rangle \times X .$$
+
+  Each hypothesis has a role.
+
+  - *Largest order.* Neither dropping it nor weakening it to "$\langle u \rangle$ lies in no larger cyclic subgroup" keeps the statement true: [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]], [[grp.abelian.false-maximal-cyclic-subgroup-is-a-factor]].
+  - *Commutativity.* Needed: [[grp.abelian.false-maximal-order-factor-nonabelian]].
+  - *$p$-group.* Not needed: in every finite abelian group an element of the largest order generates a direct factor. Exercise 14 derives this from the theorem.
+  - *Finiteness.* Used to have an element of largest order; in Proof A, which inducts on $|A|$; in Proof B, to choose a largest subgroup; and in Step 3 of Proof C, which stops because $A$ is finite. For an infinite abelian group in which every element has order a power of $p$ and these orders are bounded, Proof B below appears to go through once Zorn's lemma ([[grp.order.zorn]]) chooses $X$ and the bound on orders replaces $(\star)$, so no witness is offered for dropping finiteness while keeping an element of largest order. That route is not on this cluster's default path, and nothing more is claimed about it here. Without a bound on the orders there is no element of largest order, and the decomposition below can fail ([[grp.abelian.false-p-group-product-of-cyclics-infinite]]).
+
+  The complement $X$ is not determined by $u$ ([[grp.abelian.false-complement-unique]]); every complement is isomorphic to $A / \langle u \rangle$ (Exercise 3), and there are exactly $[A : \langle u \rangle]$ of them (Exercise 16).
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 153
+  last: 166
+references:
+- grp.abelian.false-complement-unique
+- grp.abelian.false-every-cyclic-subgroup-is-a-factor
+- grp.abelian.false-maximal-cyclic-subgroup-is-a-factor
+- grp.abelian.false-maximal-order-factor-nonabelian
+- grp.abelian.false-p-group-product-of-cyclics-infinite
+- grp.order.zorn

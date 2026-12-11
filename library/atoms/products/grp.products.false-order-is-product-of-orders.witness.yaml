@@ -1,0 +1,15 @@
+id: grp.products.false-order-is-product-of-orders.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  In $C_2 \times C_2$, with the letters of the pair above, $(a, b)$ has order $2$, while $|a| \cdot |b| = 4$.
+
+  *Where the argument fails.* $(g, h)^k$ is the identity as soon as $k$ is a common multiple of $|g|$ and $|h|$, and the least one is $\operatorname{lcm}(|g|, |h|)$ ([[grp.products.order-in-product]]). This equals $|g| \cdot |h|$ exactly when $\gcd(|g|, |h|) = 1$, as in Case 2 of the pair.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 513
+  last: 521
+refutes: grp.products.false-order-is-product-of-orders
+references:
+- grp.products.order-in-product

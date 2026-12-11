@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.p-groups-nilpotent.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) $P$ acts on the finite set $V$, of size $p^N$, through $\rho$. By [[grp.actions.fixed-point-congruence]] the number of fixed vectors is congruent to $p^N \equiv 0$ modulo $p$. The zero vector is fixed, so there are at least $p$ fixed vectors, and one of them, $v_1$, is non-zero.
+
+  (b) Induct on $N$. If $N = 1$, $v_1$ spans $V$ and every $\rho(g)$ is the identity, a $1 \times 1$ unitriangular matrix. Let $N \ge 2$. The line $L = \mathbb{F}_p v_1$ is preserved by every $\rho(g)$, so $P$ acts linearly on $V/L$, of dimension $N - 1$. By induction $V/L$ has a basis $\bar w_2, \dots, \bar w_N$ with $\rho(g)\bar w_j \in \bar w_j + \operatorname{span}(\bar w_2, \dots, \bar w_{j-1})$ for every $g$ and $j$. Choose preimages $w_j \in V$. Then $v_1, w_2, \dots, w_N$ is a basis of $V$, $\rho(g) v_1 = v_1$, and $\rho(g) w_j \in w_j + \operatorname{span}(v_1, w_2, \dots, w_{j-1})$, the extra multiple of $v_1$ coming from $L$. So in this basis the matrix of $\rho(g)$ has $1$ on the diagonal and zeros below it.
+
+  (c) Applied to the regular representation of Proof C, (b) conjugates $P(G)$ into $U_N(\mathbb{F}_p)$ directly, with no appeal to [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]] or [[grp.sylow.conjugacy]]. What remains of Proof C is the fixed-point congruence and the unitriangular theorem; so Proof C, like Proofs A and B, rests on counting fixed points modulo $p$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 877
+  last: 894
+solves: x.grp.nilpotent.p-groups-nilpotent.16
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.p-subgroups-of-gl-are-unitriangular
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.pgroups.p-subgroups-of-gl-are-unitriangular]], which is parts (a) and (b); [[grp.pgroups.centre-nontrivial]]
+    (conjugation on $G$); [[grp.sylow.containment]] (a $p$-group acting on cosets).'

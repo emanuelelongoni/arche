@@ -1,0 +1,39 @@
+id: grp.actions.fixed-points-divisibility.proof-orbit-equation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the divisibility statement.**
+
+  *Idea.* Write $|X|$ as the number of fixed points plus the sizes of the other orbits; by hypothesis $k$ divides each of those sizes.
+
+  Let $R'$ be a set of representatives of the orbits with more than one point ([[grp.actions.orbit-representatives]]). By the orbit equation ([[grp.actions.orbit-equation]]), which is stated for any group acting on a finite set,
+
+  $$|X| = |\operatorname{Fix}_G(X)| + \sum_{x \in R'} [G : G_x] ,$$
+
+  and each index in the sum is greater than $1$. Here $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser-bijection]], whose bijection $g G_x \mapsto g \cdot x$ between the left cosets of $G_x$ and the orbit needs no finiteness of $G$; so the indices are finite even when $G$ is infinite. By hypothesis $k$ divides each of them, so $k$ divides the sum, which is $|X| - |\operatorname{Fix}_G(X)|$. That is the congruence. If also $k$ divides $|X|$, then $k$ divides $|X| - (|X| - |\operatorname{Fix}_G(X)|) = |\operatorname{Fix}_G(X)|$. Nothing forces a fixed point: if every orbit has more than one point, the number of fixed points is $0$, which every $k$ divides. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 162
+  last: 175
+cited_uses:
+- atom: grp.actions.orbit-equation
+  citation: '[[grp.actions.orbit-equation]], [[grp.actions.orbit-stabiliser]] (the bijection between cosets
+    and orbit, for any group), [[grp.actions.orbit-representatives]].'
+- atom: grp.actions.orbit-representatives
+  citation: '[[grp.actions.orbit-equation]], [[grp.actions.orbit-stabiliser]] (the bijection between cosets
+    and orbit, for any group), [[grp.actions.orbit-representatives]].'
+- atom: grp.actions.orbit-stabiliser-bijection
+  citation: '[[grp.actions.orbit-equation]], [[grp.actions.orbit-stabiliser-bijection]] (the bijection
+    between cosets and orbit, for any group), [[grp.actions.orbit-representatives]].'
+legacy_target: grp.actions.fixed-points-divisibility
+references:
+- grp.actions.orbit-equation
+- grp.actions.orbit-representatives
+- grp.actions.orbit-stabiliser-bijection
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-equation]], [[grp.actions.orbit-stabiliser-bijection]] (the bijection between
+    cosets and orbit, for any group), [[grp.actions.orbit-representatives]].'
+  packaging:
+  - 'Direct: a divisibility read off a sum.'

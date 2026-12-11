@@ -1,0 +1,36 @@
+id: x.grp.order.well-defined-map.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) "$x^{-1}y \in H$" is an equivalence relation because $H$ is a subgroup. It is left compatible because $(zx)^{-1}(zy) = x^{-1} z^{-1} z y = x^{-1} y$.
+
+  (b) Let $\sim$ be left compatible and $H = [e]$. If $x \sim y$, multiply on the left by $x^{-1}$: $e \sim x^{-1}y$, so $x^{-1}y \in H$. If $x^{-1}y \in H$, that is $e \sim x^{-1}y$, multiply on the left by $x$: $x \sim y$. So $\sim$ is the relation "$x^{-1}y \in H$". That relation is an equivalence relation, and the relation "$x^{-1}y \in S$" for a subset $S$ is an equivalence relation only when $S$ is a subgroup; so $H$ is a subgroup. It is the only subgroup that works: the relation "$x^{-1}y \in H'$" has class of $e$ equal to $H'$, so $H' = [e] = H$.
+
+  (c) A relation compatible on both sides is a congruence ([[grp.order.well-defined-operation]], (c) implies (b)), and by [[grp.order.congruence-on-group]] its class of $e$ is normal. Conversely, if $H$ is normal then "$x^{-1}y \in H$" is a congruence by the same theorem, so it is compatible on the right. $\blacksquare$
+
+  So the left compatible equivalence relations on $G$ are in bijection with the subgroups of $G$, their classes are the left cosets, and the normal subgroups pick out those compatible on both sides.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 760
+  last: 783
+solves: x.grp.order.well-defined-map.13
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.coset-action
+- grp.order.congruence-on-group
+- grp.order.congruence-on-group.proof-class-of-the-identity
+- grp.order.false-one-sided-compatibility
+- grp.order.well-defined-operation
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - Part (b) is the step "translate to the identity" of [[grp.order.congruence-on-group.proof-class-of-the-identity]]
+    with only one side available. The relations of (a) are the equivalence relations whose classes are
+    permuted by left multiplication; that is the action of $G$ on $G/H$ ([[grp.actions.coset-action]]).
+    The witness [[grp.order.false-one-sided-compatibility]] is the case $G = S_3$, $H = \lbrace e, (1\,2)
+    \rbrace$.

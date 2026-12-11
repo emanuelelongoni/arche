@@ -1,0 +1,51 @@
+id: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of both parts: count the cosets of $K$ inside $HK$.**
+
+  *Idea.* $HK$ is made of whole left cosets $hK$, and two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.
+
+  *Part 1.* For $h \in H$ the coset $hK$ lies in $HK$, since each of its elements $hk$ does. Every element $hk$ of $HK$ lies in $hK$. So $HK$ is the union of the cosets $hK$ with $h \in H$, and a left coset of $K$ is contained in $HK$ exactly when it is one of these: if a coset $C$ of $K$ lies in $HK$, it contains some $hk$, and the left coset of $K$ containing $hk$ is $hK$ ([[grp.cosets.coset]]), so $C = hK$.
+
+  For $h, h' \in H$,
+
+  $$hK = h'K \iff h^{-1} h' \in K \iff h^{-1} h' \in H \cap K \iff h(H \cap K) = h'(H \cap K) .$$
+
+  The first and last steps are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), applied to $K$ in $G$ and to $H \cap K$ in $H$. The middle step holds because $h^{-1} h'$ lies in $H$ in any case. Read from right to left, the chain says that the rule $\varphi(h(H \cap K)) = hK$ does not depend on the element $h$ chosen to name the coset, so $\varphi$ is well defined; read from left to right, it says $\varphi$ is injective. It is onto the cosets of $K$ inside $HK$ by the first paragraph. So $\varphi$ is a bijection, and the number of left cosets of $K$ in $HK$ is the number of left cosets of $H \cap K$ in $H$, which is $[H : H \cap K]$ by definition ([[grp.cosets.index]]).
+
+  *Part 2.* Let $H$ and $K$ be finite. The $[H : H \cap K]$ cosets of $K$ in $HK$ are disjoint ([[grp.cosets.coset]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). By Lagrange's theorem applied to the subgroup $H \cap K$ of the finite group $H$ ([[grp.cosets.lagrange]]), $[H : H \cap K] = |H| / |H \cap K|$. So $|HK| = |K| \cdot |H| / |H \cap K|$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 188
+  last: 207
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+    and for part 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+    and for part 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.cosets-same-size
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+    and for part 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+    and for part 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+    and for part 2 [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.product-formula
+references:
+- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.cosets-same-size
+- grp.cosets.index
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+    and for part 2 [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: an explicit bijection, then a count of equal blocks.'

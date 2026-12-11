@@ -1,0 +1,50 @@
+id: x.tech.distinguish-by-an-invariant.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both have order $48$. The centre is the first structural invariant to try, and it agrees: $Z(GL_2(\mathbb{F}_3)) = \lbrace \pm I \rbrace$ ([[grp.linear.centre-of-gl]]) and $Z(S_4 \times C_2) = \lbrace e \rbrace \times C_2$ ([[grp.products.centre-of-product]], with $Z(S_4)$ trivial by Exercise 3). The quotients by the centres also agree: both are isomorphic to $S_4$ ([[grp.linear.exceptional-isomorphisms]] for $PGL_2(\mathbb{F}_3)$). So the groups are built from the same pieces, as in the third worked instance, and a count is the next thing to try.
+
+  **The number of involutions.**
+
+  *In $S_4 \times C_2$.* $(\sigma, c)^2 = e$ exactly when $\sigma^2 = e$ and $c^2 = e$. In $S_4$ the solutions of $\sigma^2 = e$ are the identity, the $6$ transpositions and the $3$ products of two disjoint transpositions, $10$ in all; in $C_2$ both elements are solutions. So there are $10 \times 2 = 20$ solutions and $19$ involutions.
+
+  *In $GL_2(\mathbb{F}_3)$.* Let $g^2 = I$ with $g \ne I$. Since $t^2 - 1 = (t - 1)(t + 1)$ has distinct roots in $\mathbb{F}_3$, $g$ is diagonalisable with eigenvalues in $\lbrace 1, -1 \rbrace$. If both are $-1$, $g = -I$. Otherwise $g$ has eigenvalues $1$ and $-1$ and is conjugate to $d = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$. The matrices commuting with $d$ satisfy
+
+  $$\begin{pmatrix} p & q \\ r & s \end{pmatrix} d = \begin{pmatrix} p & -q \\ r & -s \end{pmatrix} = \begin{pmatrix} p & q \\ -r & -s \end{pmatrix} = d \begin{pmatrix} p & q \\ r & s \end{pmatrix},$$
+
+  so $q = -q$ and $r = -r$, which in $\mathbb{F}_3$ means $q = r = 0$. The centraliser of $d$ is the $2 \times 2 = 4$ invertible diagonal matrices, and the conjugacy class of $d$ has $48 / 4 = 12$ elements ([[grp.actions.orbit-stabiliser-finite-count]]). So $GL_2(\mathbb{F}_3)$ has $1 + 12 = 13$ involutions.
+
+  Since $13 \ne 19$, the groups are not isomorphic.
+
+  *Another invariant that works.* The abelianisations: the derived subgroup of $GL_2(\mathbb{F}_3)$ is $SL_2(\mathbb{F}_3)$ ([[grp.solvable.eg-derived-series-of-gl2-f3]]), so its abelianisation has order $2$; the abelianisation of $S_4 \times C_2$ is $C_2 \times C_2$, of order $4$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 574
+  last: 601
+solves: x.tech.distinguish-by-an-invariant.13
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count
+    the involutions of $GL_2(\mathbb{F}_3)$.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count
+    the involutions of $GL_2(\mathbb{F}_3)$.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.centre-of-gl
+- grp.linear.exceptional-isomorphisms
+- grp.linear.false-gl-isomorphic-to-sl-times-units
+- grp.products.centre-of-product
+- grp.solvable.eg-derived-series-of-gl2-f3
+- tech.classify-matrices-by-canonical-form
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
+- x.grp.linear.centres-and-projective-groups.15
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count the involutions
+    of $GL_2(\mathbb{F}_3)$.'
+  related_uses:
+  - '[[tech.distinguish-by-an-invariant.eg-three-groups-of-order-24]], the same situation at order $24$;
+    [[x.grp.linear.centres-and-projective-groups.15]]; [[grp.linear.false-gl-isomorphic-to-sl-times-units]].'

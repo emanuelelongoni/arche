@@ -1,0 +1,17 @@
+id: grp.foundations.false-one-exponent-law-forces-abelian.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $S_3$ with $n = 6$: every sixth power in $S_3$ is $e$, so both sides are $e$ ([[grp.foundations.eg-power-laws-in-s3]]). Another is the group of symmetries of a square, [[grp.zoo.d4]], with $n = 4$: its elements have orders $1$, $2$ and $4$, so every fourth power is $e$.
+
+  *Where the argument fails.* By [[grp.foundations.shifted-power-law]] the law at $n$ for the pair $a, b$ is the equation $(ba)^{n-1} = a^{n-1}b^{n-1}$. For $n = 2$ that is $ba = ab$. For larger $n$ cancelling the outer letters leaves a longer equation, which can hold for reasons that have nothing to do with commuting: in $S_3$ with $n = 6$ it reads $(ba)^5 = a^5 b^5$, that is $(ba)^{-1} = a^{-1}b^{-1}$, which is the reversal rule.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 420
+  last: 428
+refutes: grp.foundations.false-one-exponent-law-forces-abelian
+references:
+- grp.foundations.eg-power-laws-in-s3
+- grp.foundations.shifted-power-law
+- grp.zoo.d4

@@ -1,0 +1,27 @@
+id: tech.define-on-generators-and-check-relations.eg-automorphisms-of-q8
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The automorphisms of $Q_8$, counted.** *Serves* [[grp.zoo.q8]].
+
+  *$Q_8$ has exactly $24$ automorphisms.* The count has two halves, and they use different techniques.
+
+  *At most $24$.* An automorphism $\varphi$ is determined by $\varphi(i)$ and $\varphi(j)$, because $i$ and $j$ generate $Q_8$. The element $\varphi(i)$ has order $4$, so it is one of the six elements $\pm i, \pm j, \pm k$. The element $\varphi(j)$ also has order $4$, and it does not lie in $\langle \varphi(i) \rangle$, since otherwise the image of $\varphi$ would lie in that subgroup of order $4$. That leaves four of the six. So there are at most $6 \times 4 = 24$ automorphisms. This half is [[tech.pin-down-a-map-by-generator-images]]; it uses no presentation.
+
+  *At least $24$.* Let $u, v$ be elements of order $4$ with $v \ne \pm u$; there are $24$ such pairs. Check the relators of $Q_8 = \langle a, b \mid a^4,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$ at $a \mapsto u$, $b \mapsto v$.
+
+  - $u^4 = e$, because $u$ has order $4$.
+  - $u^2 = -1 = v^2$, because each of $\pm i, \pm j, \pm k$ has square $-1$.
+  - $u$ and $v$ are, up to sign, two different ones of $i, j, k$, and any two different ones of $i, j, k$ satisfy $vu = -uv$ (for instance $ji = -k = -ij$). So $v u v^{-1} = -u = u^{-1}$.
+
+  So there is a homomorphism $\varphi \colon Q_8 \to Q_8$ with $\varphi(i) = u$ and $\varphi(j) = v$. Its image contains $\langle u \rangle$ and the element $v$ outside it, so the image has more than $4$ elements and is $Q_8$; a map from a finite set onto itself is a bijection. Each of the $24$ pairs gives an automorphism, and different pairs give different automorphisms.
+
+  The second half is the move of this lesson, and it could not be skipped: conjugation supplies only $4$ automorphisms of $Q_8$, because conjugation by $g$ and by $-g$ are the same map.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 160
+  last: 176
+references:
+- grp.zoo.q8
+- tech.pin-down-a-map-by-generator-images

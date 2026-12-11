@@ -1,0 +1,20 @@
+id: grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (a method: divide by a normal subgroup of prime order, solve below, lift).** Many statements about a finite group $G$ can be proved by strong induction on $|G|$ in three moves. Find a normal subgroup $P$ of prime order $p$: Cauchy's theorem ([[grp.actions.cauchy]]) gives a subgroup of order $p$ whenever $p$ divides $|G|$, and one must then see why it is normal. Apply the induction hypothesis to $G/P$, which has smaller order $|G|/p$. Carry the answer back to $G$ through the correspondence theorem, which turns a subgroup $\mathcal{K}$ of $G/P$ into a subgroup $K$ of $G$ containing $P$, with $|K| = p\,|\mathcal{K}|$ and with normality kept.
+
+  *Worked instance.* Claim: a finite abelian group $G$ has a subgroup of every order $d$ dividing $|G|$. This statement belongs to the cluster on abelian groups ([[grp.abelian.converse-of-lagrange]]); the argument is given here as an example of the method. Induct on $|G|$. If $d = 1$, the trivial subgroup has order $d$; this covers $|G| = 1$. Let $d > 1$ and choose a prime $p$ dividing $d$; then $p$ divides $|G|$. By Cauchy's theorem $G$ has an element $x$ of order $p$, and $P = \langle x \rangle$ has order $p$. It is normal because $G$ is abelian. The quotient $G/P$ is abelian ([[grp.cosets.quotient-inherits]]), of order $|G|/p < |G|$, and $d/p$ divides $|G|/p$ because $d$ divides $|G|$. By the induction hypothesis $G/P$ has a subgroup $\mathcal{K}$ of order $d/p$. By part 1 of [[grp.homs.correspondence]], $\mathcal{K} = K/P$ for a subgroup $K$ of $G$ containing $P$, and by part 4, $|K| = |K/P| \cdot |P| = (d/p) \cdot p = d$.
+
+  *Where the abelian hypothesis was used.* Twice: to make $P$ normal, and to keep the quotient inside the class of groups the claim is about. Without it the method can fail at its first move. In $A_4$, of order $12$, no subgroup of order $2$ or $3$ is normal. The elements of order $2$ in $A_4$ are the three products of two disjoint transpositions, and conjugation by $(1\,2\,3)$ permutes them cyclically: it sends $(1\,2)(3\,4)$ to $(1\,4)(2\,3)$, $(1\,4)(2\,3)$ to $(1\,3)(2\,4)$ and $(1\,3)(2\,4)$ to $(1\,2)(3\,4)$, since $\sigma (a\,b)(c\,d) \sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$; so it moves each of the three subgroups of order $2$. A subgroup of order $3$ is $\langle x \rangle$ for a $3$-cycle $x$, and its two non-identity elements fix the same point $i$, the one that $x$ fixes. Conjugation by $g$ sends $\langle x \rangle$ to $\langle gxg^{-1} \rangle$, and $gxg^{-1}$ fixes $g(i)$. For each $j \ne i$, the element of $V_4$ that has $(i\,j)$ as a factor lies in $A_4$ and sends $i$ to $j$; so conjugation moves $\langle x \rangle$ to a subgroup of order $3$ with a different fixed point. For instance $(1\,2)(3\,4)$ conjugates $(1\,2\,3)$ to $(1\,4\,2)$, which fixes $3$ and is not a power of $(1\,2\,3)$. And indeed $A_4$ has no subgroup of order $6$ ([[grp.cosets.false-converse-of-lagrange]]); Exercise 16 locates the failure in an attempted proof. For finite $p$-groups the first move succeeds for another reason, an element of order $p$ in the centre, and Exercise 17 carries the method through.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 449
+  last: 455
+references:
+- grp.abelian.converse-of-lagrange
+- grp.actions.cauchy
+- grp.cosets.false-converse-of-lagrange
+- grp.cosets.quotient-inherits
+- grp.homs.correspondence

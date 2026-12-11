@@ -1,0 +1,38 @@
+id: x.grp.foundations.order-of-element.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *If $s$ is a bijection, $|G|$ is odd.* Suppose $|G|$ were even. By [[grp.foundations.even-order-has-involution]] there is an involution $t$, and then $s(t) = t^2 = e = s(e)$ with $t \ne e$, so $s$ is not injective. Hence if $s$ is a bijection, $|G|$ is odd.
+
+  *If $|G|$ is odd, $s$ is a bijection.* By [[grp.foundations.even-order-has-involution]], $G$ has no involution. Let $x \in G$; its order $m$ is finite by [[grp.foundations.finite-group-is-torsion]]. If $m$ were even, then by [[grp.foundations.order-of-power]] the element $x^{m/2}$ would have order $m / \gcd(m, m/2) = m/(m/2) = 2$, an involution. So $m$ is odd. Then $m + 1$ is even and
+
+  $$x = x^{m+1} = (x^2)^{(m+1)/2} . \qquad (\ast)$$
+
+  Moreover $|x^2| = m/\gcd(m, 2) = m$, so $m = |s(x)|$. Now suppose $s(x) = s(y) = z$. Both $x$ and $y$ have order $|z|$, by what was just shown, so $(\ast)$ gives $x = z^{(|z| + 1)/2} = y$. So $s$ is injective. An injective map from a finite set to itself is a bijection, since its image has as many elements as the set. $\blacksquare$
+
+  The proof also names the inverse map: the unique square root of $z$ is $z^{(|z| + 1)/2}$. In $S_3$, of even order $6$, both $e$ and the transposition $(1\,2)$ square to $e$, so $s$ is not injective.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 708
+  last: 729
+solves: x.grp.foundations.order-of-element.14
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.foundations.even-order-has-involution
+- grp.foundations.finite-group-is-torsion
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - In a group whose exponent of a group is $m$, the map $x \mapsto x^n$ with $\gcd(n, m) = 1$ is a bijection
+    by the same move (`grp.foundations.unique-roots`, lesson 10). Injective self-maps of finite sets being
+    bijective is also the proof that a finite cancellative monoid is a group (`grp.foundations.finite-cancellative-monoid`,
+    lesson 3).

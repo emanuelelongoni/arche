@@ -1,0 +1,32 @@
+id: x.tech.abelianise.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The target is abelian and the question is a count. Every such homomorphism factors through the abelianisation, so only $(S_4 \times C_9)^{\mathrm{ab}}$ matters, and it is computed factor by factor.
+
+  **Answer.** $6$.
+
+  By [[grp.solvable.derived-subgroup-functorial]] (statement 4), $(S_4 \times C_9)' = S_4' \times C_9' = A_4 \times \lbrace e \rbrace$, using $S_4' = A_4$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]) and that $C_9$ is abelian. So $(S_4 \times C_9)^{\mathrm{ab}} \cong C_2 \times C_9$. By [[grp.solvable.abelianisation-universal-property]], the homomorphisms $S_4 \times C_9 \to C_{12}$ correspond to the homomorphisms $C_2 \times C_9 \to C_{12}$. A homomorphism from a direct product to an abelian group is a pair of homomorphisms on the factors, and there are $\gcd(k, m)$ homomorphisms $C_k \to C_m$ ([[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]). So the number is $\gcd(2, 12) \cdot \gcd(9, 12) = 2 \cdot 3 = 6$.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 264
+  last: 281
+solves: x.tech.abelianise.01
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]].'
+references:
+- grp.free.invariants-from-presentations
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.derived-subgroup-functorial
+- grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- tech.abelianise
+- tech.abelianise.eg-subgroups-of-index-two
+annotations:
+  technique_note:
+  - '[[tech.abelianise]].'
+  related_uses:
+  - '[[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]; [[tech.abelianise.eg-subgroups-of-index-two]];
+    [[grp.free.invariants-from-presentations]], where the same counts tell presentations apart.'

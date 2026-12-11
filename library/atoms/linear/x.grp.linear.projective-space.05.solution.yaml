@@ -1,0 +1,46 @@
+id: x.grp.linear.projective-space.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) False. (e) False.
+
+  Since all point stabilisers are conjugate, take $x = \langle e_1 \rangle$, $P_x = P$, $Q_x = Q$ as in [[grp.linear.point-stabiliser-structure]].
+
+  (a) $GL_n(F)$ is $2$-transitive on points ([[grp.linear.sl-two-transitive-on-points]]): for $y, z \ne x$ some $g$ carries $(x, y)$ to $(x, z)$, and this $g$ lies in $P_x$.
+
+  (b) A line through $x$ is the line joining $x$ to some point $y \ne x$. If $m$ joins $x$ to $y$ and $m'$ joins $x$ to $z$, the element $g \in P_x$ of (a) with $g \cdot y = z$ carries $m$ to the line through $g \cdot x = x$ and $z$, which is $m'$.
+
+  (c) Let $W, W'$ be two-dimensional subspaces not containing $e_1$. Choose a basis $w_2, w_3$ of $W$; then $e_1, w_2, w_3$ are independent, and extend to a basis $e_1, w_2, w_3, \dots, w_n$. Do the same for $W'$. The matrix carrying the first basis to the second ([[grp.linear.regular-action-on-bases]]) fixes $e_1$ and carries $W$ to $W'$.
+
+  (d) Let $y = \langle e_2 \rangle$, $z = \langle e_1 + e_2 \rangle$, $z' = \langle e_3 \rangle$. The points $x, y, z$ are collinear and $x, y, z'$ are not, so no matrix carries $(x, y, z)$ to $(x, y, z')$ (statement 1 of [[grp.linear.projective-space-action]]); in particular no element of $P_x$ carries the pair $(y, z)$ to the pair $(y, z')$. In the Fano plane: with $x = 100$, nothing fixing $100$ carries $(010, 110)$ to $(010, 001)$.
+
+  (e) For $v = (v_1, v')$ with $v' \ne 0$, $q_u v = v + (uv')e_1$, and $uv'$ takes every value in $F$ as $u$ varies, because $v' \ne 0$. So the orbit of $\langle v \rangle$ under $Q$ is $\lbrace \langle v + ce_1 \rangle : c \in F \rbrace$, the set of points other than $x$ on the line through $x$ and $\langle v \rangle$. As $n \ge 3$ there is more than one line through $x$, so $Q$ has more than one orbit on the points other than $x$. (For $n = 2$ there is one line and $Q$ is transitive on the other points: the translations $z \mapsto z + b$ on $F$.)
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 620
+  last: 651
+solves: x.grp.linear.projective-space.05
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: each part asks how an orbit of the whole group
+    breaks up under a subgroup.'
+references:
+- grp.linear.collinear-triples
+- grp.linear.point-stabiliser-structure
+- grp.linear.projective-space-action
+- grp.linear.regular-action-on-bases
+- grp.linear.sl-two-transitive-on-points
+- grp.linear.stabilisers-on-the-line
+- grp.permutations.k-transitive-by-stabilisers
+- grp.permutations.orbits-of-a-normal-subgroup
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]]: each part asks how an orbit of the whole group breaks
+    up under a subgroup.'
+  related_uses:
+  - Parts (a) and (d) say that $P_x$ has two orbits on pairs of other points, which is the theorem [[grp.linear.collinear-triples]]
+    seen from the stabiliser ([[grp.permutations.k-transitive-by-stabilisers]]); part (e) for $n = 2$
+    is the group of translations in [[grp.linear.stabilisers-on-the-line]]; orbits of a normal subgroup
+    forming a system of blocks, as the orbits of $Q_x$ do here, is [[grp.permutations.orbits-of-a-normal-subgroup]].

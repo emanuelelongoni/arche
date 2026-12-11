@@ -1,0 +1,24 @@
+id: x.grp.homs.homomorphisms.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  From $f(a^m) = f(e)$ the step concludes $a^m = e$. All the step knows is that $a^m \in \ker f$, and to conclude $a^m = e$ from that it would need $\langle a \rangle \cap \ker f = \lbrace e \rbrace$: no power of $a$ other than $e$ is sent to $e$. Injectivity, equivalently $\ker f = \lbrace e \rbrace$ ([[grp.homs.injective-iff-trivial-kernel]]), is the hypothesis that gives this for every $a$ at once; the argument as stated assumes nothing that gives it. Steps (1) and (2) are the theorem and the hypothesis; (3) is the criterion that $g^k = e$ exactly when the order of $g$ divides $k$; (4) is (1) with $m$ in place of $n$; (6) is the same criterion applied to $a$. The claim is false: for reduction $\mathbb{Z}/4 \to \mathbb{Z}/2$ and $a = 1$, $n = 4$ and $m = 2$, and step (5) would assert $1 + 1 = 0$ in $\mathbb{Z}/4$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 456
+  last: 479
+solves: x.grp.homs.homomorphisms.04
+techniques: []
+references:
+- grp.homs.false-hom-preserves-order
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.order-of-image-element
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated reason.
+  related_uses:
+  - With step (5) justified by injectivity, the argument is Proof A of [[grp.homs.order-of-image-element]].
+    The witness is [[grp.homs.false-hom-preserves-order]].

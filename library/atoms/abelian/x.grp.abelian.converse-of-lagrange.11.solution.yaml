@@ -1,0 +1,37 @@
+id: x.grp.abelian.converse-of-lagrange.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *If $G$ is cyclic*, it has exactly one subgroup of each order dividing $n$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  *Conversely*, suppose $G$ has at most one subgroup of each order. For a divisor $d$ of $n$ let $\psi(d)$ be the number of elements of $G$ of order $d$, and let $\phi$ be Euler's function. If $\psi(d) > 0$, choose $x$ of order $d$. Then $\langle x \rangle$ is a subgroup of order $d$, hence the only one; every element $y$ of order $d$ generates a subgroup $\langle y \rangle$ of order $d$, so $\langle y \rangle = \langle x \rangle$ and $y \in \langle x \rangle$. In the cyclic group $\langle x \rangle$ of order $d$, the element $x^k$ has order $d / \gcd(d, k)$ ([[grp.foundations.order-of-power]]), so exactly $\phi(d)$ of its elements have order $d$. Hence $\psi(d)$ is $0$ or $\phi(d)$, and in either case $\psi(d) \le \phi(d)$.
+
+  Every element of $G$ has order dividing $n$ (Lagrange's theorem), so
+
+  $$n = \sum_{d \mid n} \psi(d) \le \sum_{d \mid n} \phi(d) = n ,$$
+
+  the last equality by [[grp.foundations.totient-sum]]. So equality holds term by term: $\psi(d) = \phi(d)$ for every $d \mid n$. In particular $\psi(n) = \phi(n) \ge 1$, so $G$ has an element of order $n$ and is cyclic. $\blacksquare$
+
+  For a finite abelian group, the converse of Lagrange's theorem turns "at most one" into "exactly one", so a finite abelian group is cyclic exactly when it has a unique subgroup of every order dividing its order.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 550
+  last: 573
+solves: x.grp.abelian.converse-of-lagrange.11
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.cyclic-by-counting
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.totient-sum
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.cyclic-by-counting]] is the same count with solutions of $x^d = e$ in place of
+    subgroups, and it gives [[grp.abelian.finite-subgroup-of-field-cyclic]].'

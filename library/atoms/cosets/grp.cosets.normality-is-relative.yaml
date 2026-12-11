@@ -1,0 +1,18 @@
+id: grp.cosets.normality-is-relative
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (normality is relative to the ambient group).**
+
+  1. If $N \trianglelefteq G$ and $N \le H \le G$, then $N \trianglelefteq H$.
+  2. Equivalently: if $K \le H \le G$ and $K$ is not normal in $H$, then $K$ is not normal in $G$.
+  3. The reverse passage fails: $K \trianglelefteq N$ and $N \trianglelefteq G$ do not give $K \trianglelefteq G$ ([[grp.cosets.false-normality-transitive]]).
+
+  Normality is a relation between a subgroup and a group containing it, not a property of the subgroup alone; part 1 says it can be restricted to an intermediate group, part 3 that it cannot be extended along a chain.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 215
+  last: 223
+references:
+- grp.cosets.false-normality-transitive

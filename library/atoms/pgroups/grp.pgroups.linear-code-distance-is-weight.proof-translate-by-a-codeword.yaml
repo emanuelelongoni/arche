@@ -1,0 +1,28 @@
+id: grp.pgroups.linear-code-distance-is-weight.proof-translate-by-a-codeword
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: translate by a codeword.**
+
+  *Idea.* The distance between two codewords is the weight of their sum, which is again a codeword.
+
+  For codewords $u \ne v$, $d(u, v) = \operatorname{wt}(u + v)$ ([[grp.zoo.binary-words-hamming-weight]], part 2), and $u + v$ is a codeword because $C$ is a subgroup; it is not $0$, because $u + v = 0$ means $u = -v = v$. So every distance between different codewords is the weight of a non-zero codeword. Conversely, for a non-zero codeword $c$, $\operatorname{wt}(c) = d(c, 0)$, and $0 \in C$. So the two sets of numbers are equal, and so are their least elements. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 416
+  last: 425
+cited_uses:
+- atom: grp.pgroups.linear-code
+  citation: '[[grp.zoo.binary-words-hamming-weight]], [[grp.pgroups.linear-code]].'
+- atom: grp.zoo.binary-words-hamming-weight
+  citation: '[[grp.zoo.binary-words-hamming-weight]], [[grp.pgroups.linear-code]].'
+legacy_target: grp.pgroups.linear-code-distance-is-weight
+references:
+- grp.pgroups.linear-code
+- grp.zoo.binary-words-hamming-weight
+annotations:
+  uses_note:
+  - '[[grp.zoo.binary-words-hamming-weight]], [[grp.pgroups.linear-code]].'
+  packaging:
+  - Direct.

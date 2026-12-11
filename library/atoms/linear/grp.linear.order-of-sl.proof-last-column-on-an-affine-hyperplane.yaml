@@ -1,0 +1,31 @@
+id: grp.linear.order-of-sl.proof-last-column-on-an-affine-hyperplane
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the order of $SL_n(\mathbb{F}_q)$: count column by column, with a condition on the last column.**
+
+  *Idea.* Choose the first $n - 1$ columns as for $GL_n$. The determinant is then a non-zero linear function of the last column, and it takes the value $1$ on exactly $q^{n-1}$ vectors.
+
+  A matrix in $SL_n(\mathbb{F}_q)$ is invertible, so its first $n - 1$ columns $c_1, \dots, c_{n-1}$ are linearly independent; by [[grp.linear.count-independent-tuples]] there are $N_q(n, n-1) = \prod_{i=0}^{n-2} (q^n - q^i)$ such lists. Fix one. Let $\lambda(v) = \det(c_1, \dots, c_{n-1}, v)$, the determinant of the matrix with these columns. The determinant is linear in each column (linear algebra), so $\lambda : \mathbb{F}_q^n \to \mathbb{F}_q$ is linear. It is not zero: extend $c_1, \dots, c_{n-1}$ to a basis by a vector $v$, and then $\lambda(v) \ne 0$. A non-zero linear map to the one-dimensional space $\mathbb{F}_q$ is onto, so its kernel has dimension $n - 1$ and $q^{n-1}$ elements. Choose $v_0$ with $\lambda(v_0) = 1$; then $\lambda(v) = 1$ exactly when $\lambda(v - v_0) = 0$, that is, when $v$ lies in the translate $v_0 + \ker \lambda$, which has $q^{n-1}$ elements. Each such $v$ completes $c_1, \dots, c_{n-1}$ to a matrix of determinant $1$. So
+
+  $$|SL_n(\mathbb{F}_q)| = q^{n-1} \prod_{i=0}^{n-2} (q^n - q^i) = \frac{q^{n-1}}{q^n - q^{n-1}} \prod_{i=0}^{n-1} (q^n - q^i) = \frac{|GL_n(\mathbb{F}_q)|}{q - 1}. \qquad \blacksquare$$
+
+  For $n = 1$ the argument reads: there are no earlier columns, $\lambda(v) = v$, and exactly $q^0 = 1$ entry has determinant $1$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 251
+  last: 266
+cited_uses:
+- atom: grp.linear.count-independent-tuples
+  citation: '[[grp.linear.count-independent-tuples]], and from linear algebra: the determinant is linear
+    in each column, and the dimension of the kernel of a linear map.'
+legacy_target: grp.linear.order-of-sl
+references:
+- grp.linear.count-independent-tuples
+annotations:
+  uses_note:
+  - '[[grp.linear.count-independent-tuples]], and from linear algebra: the determinant is linear in each
+    column, and the dimension of the kernel of a linear map.'
+  packaging:
+  - Direct; a count by successive choices.

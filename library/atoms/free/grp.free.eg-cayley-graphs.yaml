@@ -1,0 +1,16 @@
+id: grp.free.eg-cayley-graphs
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (Cayley graphs).**
+
+  - $C_6 = \mathbb{Z}/6\mathbb{Z}$ with $S = \lbrace 1 \rbrace$: a hexagon of arrows $0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 0$. The distance from $0$ to $3$ is $3$, the largest distance.
+  - $C_6$ with $S = \lbrace 2, 3 \rbrace$: the arrows labelled $2$ form two triangles, $0 \to 2 \to 4 \to 0$ and $1 \to 3 \to 5 \to 1$, and the arrows labelled $3$ join each $i$ to $i + 3$ and back. The distances from $0$ are $1$ for $2, 4, 3$ and $2$ for $5 = 2 + 3$ and $1 = 4 + 3$. Compared with $S = \lbrace 1 \rbrace$, the largest distance from $0$ falls from $3$ to $2$ and the sum of the distances from $0$ falls from $9$ to $7$, but the distances from $0$ to $1$ and to $5$ grow from $1$ to $2$: the set $\lbrace 2, 3 \rbrace$ is larger than $\lbrace 1 \rbrace$ without containing it. Adding elements to a generating set can only shorten distances, since every walk in the old graph is still a walk in the new one.
+  - $S_3$ with $S = \lbrace (1\,2), (2\,3) \rbrace$: each generator is its own inverse, so every edge comes with an edge back, and each vertex has two neighbours; the graph is a hexagon. The elements at distance $2$ from $e$ are $(1\,2)(2\,3)$ and $(2\,3)(1\,2)$, and $(1\,3) = (1\,2)(2\,3)(1\,2)$ is at distance $3$.
+  - $S_3$ with $S = \lbrace (1\,2), (1\,2\,3) \rbrace$: the arrows labelled $(1\,2\,3)$ form two triangles, one through the even and one through the odd permutations, and the edges labelled $(1\,2)$ pair them off. The distances from $e$ are $1$ for $(1\,2)$, $(1\,2\,3)$ and $(1\,3\,2)$, and $2$ for the other two transpositions. Without labels and arrows this is the same shape as the second graph of $C_6$; with them the groups can be told apart, since in $C_6$ the two kinds of arrow commute and in $S_3$ they do not.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 430
+  last: 437
+references: []

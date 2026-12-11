@@ -1,0 +1,42 @@
+id: x.grp.foundations.coprime-orders.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  In $\mathbb{Z}/20$ the order of $k$ is $20 / \gcd(20, k)$ ([[grp.foundations.order-of-power]] applied to the generator $1$). In $(\mathbb{Z}/13)^\times$, which has $12$ elements, orders divide $12$ ([[grp.foundations.order-divides-group-order]]) and are found by computing powers.
+
+  | | $m$ | $n$ | product | its order | $L$ | $L / \gcd(m, n)$ | verdict |
+  |---|---|---|---|---|---|---|---|
+  | (a) | $5$ | $4$ | $9$ | $20$ | $20$ | $20$ | both (the bounds agree) |
+  | (b) | $10$ | $10$ | $8$ | $5$ | $10$ | $1$ | strictly between |
+  | (c) | $2$ | $4$ | $15$ | $4$ | $4$ | $2$ | equals $L$ |
+  | (d) | $4$ | $3$ | $2$ | $12$ | $12$ | $12$ | both (the bounds agree) |
+  | (e) | $2$ | $4$ | $8$ | $4$ | $4$ | $2$ | equals $L$ |
+  | (f) | $6$ | $6$ | $1$ | $1$ | $6$ | $1$ | equals $L / \gcd(m, n)$ |
+
+  The powers used mod $13$: $5^2 = 25 = 12$ and $5^4 = 12^2 = 1$, so $|5| = 4$; $3^3 = 27 = 1$, so $|3| = 3$; $12 = -1$ has order $2$; $4^2 = 3$, $4^3 = 12$, $4^6 = 1$, so $|4| = 6$; $10^2 = 9$, $10^3 = 12$, $10^6 = 1$, so $|10| = 6$. Products: $5 \cdot 3 = 15 = 2$, and $2^4 = 3$, $2^6 = 12$, so the order of $2$ divides neither $4$ nor $6$ and is $12$; $12 \cdot 5 = 60 = 8$, with $8^2 = 12$ and $8^4 = 1$; $4 \cdot 10 = 40 = 1$.
+
+  In (a) and (d) the orders are coprime and the product has order $mn$ ([[grp.foundations.commuting-coprime-orders]]). In (f), $10 = 4^{-1}$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 592
+  last: 621
+solves: x.grp.foundations.coprime-orders.01
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located
+    between $L / \gcd(m, n)$ and $L$ and then found by computing.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.eg-sums-in-z12-against-the-bounds
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-power
+- grp.permutations.order-from-cycle-type
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located between
+    $L / \gcd(m, n)$ and $L$ and then found by computing.'
+  related_uses:
+  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]]; [[grp.permutations.order-from-cycle-type]],
+    where the upper bound is always attained; Exercise 10.'

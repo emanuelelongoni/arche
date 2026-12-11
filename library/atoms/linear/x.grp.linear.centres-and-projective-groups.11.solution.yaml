@@ -1,0 +1,27 @@
+id: x.grp.linear.centres-and-projective-groups.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Step (3) passes from all of $GL_n(F)$ to the subgroup $SL_n(F)$, and that passage cannot be reversed: an element that commutes with every element of a subgroup need not commute with the elements outside it. For a general group $G$ and subgroup $H$ the inclusion $Z(H) \subseteq Z(G)$ fails; in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, $Z(H) = H$, while $Z(S_3)$ is trivial. Steps (1) to (4) are correct.
+
+  The claim is true for another reason. An element of $Z(SL_n(F))$ commutes with every $E_{ij}(1)$, since these lie in $SL_n(F)$, so for $n \ge 2$ it is scalar by [[grp.linear.centraliser-of-elementary-matrices]], and a scalar matrix commutes with every element of $GL_n(F)$. For $n = 1$ both sides are $\lbrace 1 \rbrace$. The missing inclusion needs a fact about these particular groups, not a general argument.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 626
+  last: 650
+solves: x.grp.linear.centres-and-projective-groups.11
+techniques: []
+references:
+- grp.linear.centraliser-of-elementary-matrices
+- grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
+- x.grp.actions.orbit-stabiliser.10
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested for whether its warrant goes in the direction used.
+  related_uses:
+  - Commuting with a subgroup was treated as commuting with the whole group; the same kind of unwarranted
+    step, commuting two elements, is the flaw in [[x.grp.actions.orbit-stabiliser.10]]. The correct proof
+    is part of [[grp.linear.centre-of-gl.proof-commute-with-elementary-matrices]].

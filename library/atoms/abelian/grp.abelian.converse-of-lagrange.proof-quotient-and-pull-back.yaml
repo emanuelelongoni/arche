@@ -1,0 +1,44 @@
+id: grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the converse: divide out a subgroup of prime order and pull back.**
+
+  *Idea.* Cauchy's theorem supplies a subgroup $N$ of prime order $p$, normal because $G$ is abelian. In the smaller group $G/N$ ask for a subgroup of order $d/p$, by induction, and take everything in $G$ that lies over it: that has order $p \cdot d/p = d$.
+
+  We prove the statement for all finite abelian groups by strong induction on the order. Let $G$ be finite abelian, let $d$ be a positive divisor of $|G|$, and assume the statement for abelian groups of order less than $|G|$.
+
+  If $d = 1$, the subgroup $\lbrace e \rbrace$ has order $d$. Otherwise choose a prime $p$ dividing $d$. Then $p$ divides $|G|$, so by Cauchy's theorem ([[grp.abelian.cauchy-abelian]]) $G$ has a subgroup $N$ of order $p$. Since $G$ is abelian, $N$ is normal, and $G/N$ is an abelian group of order $|G|/p$ by Lagrange's theorem ([[grp.cosets.quotient-group]], [[grp.cosets.lagrange]]). Write $|G| = dt$; then $|G|/p = (d/p) t$, so $d/p$ is a positive integer dividing $|G/N|$. Since $|G/N| < |G|$, the induction hypothesis gives a subgroup $Q$ of $G/N$ of order $d/p$.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $L = \lbrace g \in G : gN \in Q \rbrace$ is a subgroup of $G$ that contains $N$, and $L/N = Q$. The index $[L:N]$ is the number of cosets of $N$ in $L$, which is $|L/N| = |Q|$. By Lagrange's theorem applied to $N \le L$,
+
+  $$|L| = [L:N] \cdot |N| = \frac{d}{p} \cdot p = d . \qquad \blacksquare$$
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 190
+  last: 205
+cited_uses:
+- atom: grp.abelian.cauchy-abelian
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.converse-of-lagrange
+references:
+- grp.abelian.cauchy-abelian
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+annotations:
+  uses_note:
+  - '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Strong induction on $|G|$.

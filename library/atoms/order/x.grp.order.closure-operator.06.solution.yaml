@@ -1,0 +1,26 @@
+id: x.grp.order.closure-operator.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Suppose $c$ is a closure operator.* If $A \subseteq c(B)$, then $c(A) \subseteq c(c(B)) = c(B)$ by (C2) and (C3). If $c(A) \subseteq c(B)$, then $A \subseteq c(A) \subseteq c(B)$ by (C1).
+
+  *Suppose the equivalence holds for all $A, B$.* (C1): take $B = A$; the right side $c(A) \subseteq c(A)$ holds, so $A \subseteq c(A)$. (C2): if $A \subseteq B$, then $A \subseteq B \subseteq c(B)$ by (C1), so $c(A) \subseteq c(B)$ by the equivalence. (C3): take the pair $(c(A), A)$; the left side $c(A) \subseteq c(A)$ holds, so $c(c(A)) \subseteq c(A)$; and $c(A) \subseteq c(c(A))$ by (C1). $\blacksquare$
+
+  The condition says that $c$, viewed as a map from $\mathcal{P}(X)$ onto the closed sets, is lower adjoint to the inclusion of the closed sets in $\mathcal{P}(X)$: $c(A) \le C$ in the closed sets exactly when $A \subseteq C$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 698
+  last: 717
+solves: x.grp.order.closure-operator.06
+techniques: []
+references:
+- grp.order.eg-adjoint-pairs-of-subgroups
+- grp.order.galois-closure.proof-apply-the-maps-three-times
+annotations:
+  technique_note:
+  - None from the registry. The proof feeds special values into the equivalence, $B = A$ and $A$ replaced
+    by $c(A)$, to extract each axiom.
+  related_uses:
+  - '[[grp.order.galois-closure.proof-apply-the-maps-three-times]], which feeds $y = f(x)$ into an equivalence
+    in the same way; [[grp.order.eg-adjoint-pairs-of-subgroups]].'

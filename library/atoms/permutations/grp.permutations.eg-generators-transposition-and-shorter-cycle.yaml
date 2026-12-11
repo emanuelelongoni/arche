@@ -1,0 +1,14 @@
+id: grp.permutations.eg-generators-transposition-and-shorter-cycle
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **$(1\,2)$ and $(2\,3\,4\,5)$ generate $S_5$.**
+
+  Let $\delta = (2\,3\,4\,5)$. It fixes $1$, so conjugating $(1\,2)$ by its powers moves only the second point: $\delta(1\,2)\delta^{-1} = (1\,3)$, $\delta^2(1\,2)\delta^{-2} = (1\,4)$ and $\delta^3(1\,2)\delta^{-3} = (1\,5)$. So $\langle (1\,2), \delta \rangle$ contains $(1\,2), (1\,3), (1\,4), (1\,5)$, which generate $S_5$ by part (ii) of [[grp.permutations.generators-of-sn]]. This is part (v) with $n = 5$ and $k = 2$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 391
+  last: 395
+references:
+- grp.permutations.generators-of-sn

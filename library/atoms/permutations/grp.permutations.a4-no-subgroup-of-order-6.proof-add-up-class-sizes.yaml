@@ -1,0 +1,35 @@
+id: grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B: no sum of class sizes is $6$.**
+
+  *Idea.* A subgroup of index $2$ is normal, hence a union of classes; the class sizes of $A_4$ do not add up to $6$.
+
+  Suppose $H \le A_4$ and $|H| = 6$. Then $H$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and by [[grp.permutations.normal-iff-union-of-classes]] $|H|$ is $1$ plus a sum of some of the class sizes $3, 4, 4$ of $A_4$ ([[grp.permutations.eg-class-splitting-a4]]). Those sums are $1, 4, 5, 8, 9, 12$, and $6$ is not among them. $\blacksquare$
+
+
+  This is part 2 of [[grp.permutations.normal-subgroups-of-s4]] read for the order $6$: $A_4$ has no normal subgroup of order $6$, and a subgroup of order $6$ would be normal.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 369
+  last: 380
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
+- atom: grp.permutations.eg-class-splitting-a4
+  citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
+- atom: grp.permutations.normal-iff-union-of-classes
+  citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
+legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.normal-iff-union-of-classes
+- grp.permutations.normal-subgroups-of-s4
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
+  packaging:
+  - Contradiction.

@@ -1,0 +1,15 @@
+id: grp.linear.false-double-cosets-multiply.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  In $GL_2(\mathbb{F}_2)$ take $w = w' = s_1$, so $ww' = e$. The product $(BP_sB)(BP_sB)$ contains $P_s \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} P_s = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, which is not in $B$. In fact the product is the whole group of order $6$, while $BP_eB = B$ has order $2$.
+
+  *The step that fails.* $(BP_wB)(BP_{w'}B) = BP_w\,B\,P_{w'}B$, and the tempting argument now moves the middle $B$ past $P_w$ as if $P_wB = BP_w$. That would need $P_w$ to normalise $B$; but $N_G(B) = B$ ([[grp.linear.borel-self-normalising]]), and $P_w \in B$ only for $w = e$. What is true is statement 2 of the multiplication rule: the product of $C(s)$ and $C(w)$ can be a union of two cells.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 720
+  last: 728
+refutes: grp.linear.false-double-cosets-multiply
+references:
+- grp.linear.borel-self-normalising

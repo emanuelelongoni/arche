@@ -1,0 +1,22 @@
+id: grp.products.eg-abelian-groups-of-order-8
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (telling products apart by counting).** The groups $C_8$, $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$ all have order $8$ and are abelian. Count the elements of each order, using [[grp.products.order-in-product]] for the products (write each factor additively as $\mathbb{Z}/n$):
+
+  | group | order 1 | order 2 | order 4 | order 8 |
+  |---|---|---|---|---|
+  | $C_8$ | 1 | 1 | 2 | 4 |
+  | $C_4 \times C_2$ | 1 | 3 | 4 | 0 |
+  | $C_2 \times C_2 \times C_2$ | 1 | 7 | 0 | 0 |
+
+  In $C_4 \times C_2$ a pair $(i, j)$ has order dividing $2$ exactly when $2i = 0$ in $\mathbb{Z}/4$, so $i \in \lbrace 0, 2 \rbrace$, with $j$ arbitrary: $4$ pairs, of which $3$ have order $2$. The other $4$ pairs have order $\operatorname{lcm}(4, |j|) = 4$. In $C_2 \times C_2 \times C_2$ every non-zero triple has order $2$. An isomorphism preserves the order of each element ([[grp.foundations.isomorphism-preserves-order]]), so the numbers of elements of order $2$, namely $1$, $3$ and $7$, show that no two of the three groups are isomorphic. A later result, not used here, shows that every abelian group of order $8$ is isomorphic to one of them: this is a case of [[grp.abelian.finite-structure]].
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 478
+  last: 488
+references:
+- grp.abelian.finite-structure
+- grp.foundations.isomorphism-preserves-order
+- grp.products.order-in-product

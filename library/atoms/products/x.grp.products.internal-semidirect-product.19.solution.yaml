@@ -1,0 +1,42 @@
+id: x.grp.products.internal-semidirect-product.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer to (a).**
+
+  - $C_{12}$: both; $C_3 \times C_4$ and $C_4 \times C_3$, with a cyclic factor.
+  - $C_6 \times C_2$: both; $C_3 \times V_4$ and $V_4 \times C_3$.
+  - $D_6$: $C_3 \rtimes V_4$ only.
+  - $\mathrm{Dic}_3$: $C_3 \rtimes C_4$ only.
+  - $A_4$: $V_4 \rtimes C_3$ only.
+
+  *Finding them.* In the two abelian groups the subgroups of orders $3$ and $4$ are unique and normal, meet only in the identity and have product of order $12$. In $D_6$ (rotation $\rho$ of order $6$, reflection $\sigma$): $\langle \rho^2 \rangle$ is normal, being the only subgroup of order $3$; $\lbrace e, \rho^3, \sigma, \rho^3 \sigma \rbrace \cong V_4$ meets it only in the identity, so $D_6 = C_3 \rtimes V_4$. The subgroups of order $4$ are the three sets $\lbrace e, \rho^3, \rho^i \sigma, \rho^{i+3} \sigma \rbrace$, $i = 0, 1, 2$, so none is normal. In $\mathrm{Dic}_3$: $\langle x \rangle$ is normal, $\langle y \rangle \cong C_4$ meets it only in the identity; but $x y x^{-1} = x \cdot x y = x^2 y$, so $\langle y \rangle$ is not normal, and the three subgroups $\langle y \rangle$, $\langle xy \rangle$, $\langle x^2 y \rangle$ are its conjugates, so no subgroup of order $4$ is normal. In $A_4$: $V_4$ is normal with complement $\langle (1\,2\,3) \rangle$ ([[grp.products.eg-s4-over-klein]]); there are four subgroups of order $3$, so none is normal.
+
+  **(b) Conjecture and proof.** For $|G| = 12$: $G$ is $C_3 \rtimes Q$ exactly when its subgroup of order $3$ is unique (equivalently normal); $G$ is $Q' \rtimes C_3$ exactly when its subgroup of order $4$ is unique (equivalently normal); and both hold exactly when $G$ is abelian.
+
+  The subgroups of order $3$ and of order $4$ are the Sylow subgroups, and a Sylow subgroup is normal exactly when it is the only one of its order, because they are all conjugate. If $G = N \rtimes Q$ with $|N| = 3$, then $N$ is a normal Sylow $3$-subgroup. Conversely, if a Sylow $3$-subgroup $P$ is normal, take a Sylow $2$-subgroup $S$, of order $4$ ([[grp.sylow.existence]]); the orders $3$ and $4$ are coprime with product $12$, so $G = P \rtimes S$ by the finite criterion. The same argument with $2$ and $3$ exchanged gives the second statement. If both Sylow subgroups are normal, they meet only in the identity and their product is $G$, so $G$ is their internal direct product (Exercise 3); groups of order $3$ and $4$ are abelian, so $G$ is abelian. If $G$ is abelian, every subgroup is normal.
+
+  **(c)** Every group of order $12$ has a normal Sylow $2$-subgroup or a normal Sylow $3$-subgroup ([[grp.sylow.order-12]]), so every group of order $12$ is a semidirect product of its two Sylow subgroups in at least one order. In $D_6$ and $\mathrm{Dic}_3$ the factor of order $4$ acts on $C_3$ with a kernel of order $2$, and the two groups are told apart by the type of that factor.
+
+  The table in (a) also shows that the five groups are pairwise non-isomorphic. The factor of order $4$ is a Sylow $2$-subgroup, and all Sylow $2$-subgroups of a group are conjugate, hence isomorphic, so its type (cyclic or Klein) is an invariant of the group; so is the normality of each Sylow subgroup. $C_{12}$ and $C_6 \times C_2$ are the two abelian groups, and their Sylow $2$-subgroups are of different types. Among the non-abelian ones, $A_4$ alone has a normal Sylow $2$-subgroup, and $D_6$ and $\mathrm{Dic}_3$ differ in the type of their Sylow $2$-subgroups. The classification of groups of order $12$ ([[grp.products.semidirect-products-of-order-12]]) says there are no others.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 989
+  last: 1022
+solves: x.grp.products.internal-semidirect-product.19
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.products.eg-s4-over-klein
+- grp.products.semidirect-products-of-order-12
+- grp.sylow.existence
+- grp.sylow.order-12
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.sylow.order-12]]; [[grp.products.semidirect-products-of-order-12]], where the five groups are
+    built from the other side, as external products.'

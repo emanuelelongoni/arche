@@ -1,0 +1,36 @@
+id: grp.order.pair-residues-and-conjugacy
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **Two ways of sorting, one shape.**
+
+  *Case 1: integers modulo $3$.* Call two integers $x, y$ related, $x \equiv y$, when $3$ divides $x - y$. Sort the integers by this relation:
+
+  $$\begin{aligned} &\lbrace \dots, -6, -3, 0, 3, 6, \dots \rbrace, \\ &\lbrace \dots, -5, -2, 1, 4, 7, \dots \rbrace, \\ &\lbrace \dots, -4, -1, 2, 5, 8, \dots \rbrace . \end{aligned}$$
+
+  Two integers are related exactly when they leave the same remainder on division by $3$, because $x - y$ is a multiple of $3$ exactly when the remainders agree. So the three sets are the sets of integers with remainder $0$, $1$ and $2$: the fibres of the map $n \mapsto (\text{remainder of } n \text{ on division by } 3)$.
+
+  *Case 2: conjugacy in $S_3$.* Call two permutations $x, y \in S_3$ related when $y = g x g^{-1}$ for some $g \in S_3$. Computing $g x g^{-1}$ for each of the six elements $g$ of $S_3$ sorts the six elements $x$ into
+
+  $$\lbrace e \rbrace, \qquad \lbrace (1\,2),\ (1\,3),\ (2\,3) \rbrace, \qquad \lbrace (1\,2\,3),\ (1\,3\,2) \rbrace .$$
+
+  The identity is conjugate only to itself, since $g e g^{-1} = e$. For $x = (1\,2)$, the conjugate $g x g^{-1}$ is $(1\,2)$ for $g = e, (1\,2)$; it is $(2\,3)$ for $g = (1\,3), (1\,2\,3)$; and it is $(1\,3)$ for $g = (2\,3), (1\,3\,2)$. For $x = (1\,2\,3)$ it is $(1\,2\,3)$ for $g = e, (1\,2\,3), (1\,3\,2)$, and $(1\,3\,2)$ for the three transpositions; for instance $(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)$. The same computation for $(1\,3)$, $(2\,3)$ and $(1\,3\,2)$ gives the same two sets. In every case $g x g^{-1}$ is $x$ with $g$ applied to each entry of its cycle, a rule that holds in every $S_n$ ([[grp.permutations.conjugation-relabels]]); here it is only observed, since the products have been computed. By the list just made, each of the three sets holds the elements of one cycle type, so the three sets are the fibres of the map sending a permutation to its cycle type.
+
+  **Prompt.** In each case, does every element lie in some set of the list? Can two different sets of the list share an element? How are "related" and "lie in the same set" connected? Then compare the sizes of the sets in the two cases: what is true in Case 1 that fails in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases every element lies in exactly one of the sets, two elements are related exactly when they lie in the same set, and the sets are the fibres of a map: the remainder in Case 1, the cycle type in Case 2. The relation is in each case "has the same value under a map", and that is enough to make it reflexive, symmetric and transitive. The sets of the list are its classes, and they partition the whole set. In Case 2 the sizes add up to the order of the group: $1 + 3 + 2 = 6$.
+
+  The difference: in Case 1 every class is a translate of one class, the subgroup $3\mathbb{Z}$, since $x \equiv y$ exactly when $y - x \in 3\mathbb{Z}$. In Case 2 the classes have sizes $1$, $3$ and $2$, so conjugacy is not of the form "$x^{-1} y \in H$" for any subset $H$ of $S_3$: such a relation has the classes $xH$, which all have $|H|$ elements once the relation is an equivalence relation. This is the theorem [[grp.order.equivalence-from-subset]].
+
+  </details>
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 84
+  last: 109
+references:
+- grp.order.equivalence-from-subset
+- grp.permutations.conjugation-relabels

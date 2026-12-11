@@ -1,0 +1,46 @@
+id: grp.pgroups.abelian-unique-subgroup-of-order-p.proof-p-th-power-map-has-kernel-of-order-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on abelian groups: the $p$-th power map has a kernel of order $p$.**
+
+  *Idea.* In an abelian group $a \mapsto a^p$ is a homomorphism. Its kernel is the one subgroup of order $p$, so its image has index $p$; the image is cyclic by induction, and a $p$-th root of a generator of the image generates everything.
+
+  Let $A$ be abelian of order $p^n$, $n \ge 1$, with exactly one subgroup $P$ of order $p$. We use strong induction on $n$.
+
+  Since $A$ is abelian, $(ab)^p = a^p b^p$, so $\varphi \colon A \to A$, $\varphi(a) = a^p$, is a homomorphism. Its kernel is $K(A) = \lbrace a : a^p = e \rbrace$. Every $a \ne e$ in $K(A)$ has order $p$, so $\langle a \rangle$ is a subgroup of order $p$ and therefore equals $P$; hence $K(A) \subseteq P$. Conversely every element of $P$ has order dividing $p$ ([[grp.cosets.lagrange]]), so $P \subseteq K(A)$. So the kernel of $\varphi$ is $P$, of order $p$, and the image $A^p = \varphi(A)$ has order $p^n / p = p^{n-1}$ ([[grp.homs.first-isomorphism]]).
+
+  If $n = 1$, then $A$ has prime order and is cyclic.
+
+  Let $n \ge 2$. Then $A^p$ is an abelian group of order $p^{n-1} \ge p$. It contains a subgroup of order $p$ ([[grp.actions.cauchy]]), and every subgroup of order $p$ of $A^p$ is a subgroup of order $p$ of $A$, hence is $P$. So $A^p$ has exactly one subgroup of order $p$, and by the induction hypothesis it is cyclic: $A^p = \langle c \rangle$ with $c$ of order $p^{n-1}$. By the definition of $A^p$ there is $b \in A$ with $b^p = c$. The order of $b$ is a power $p^j$ of $p$, and $j \ge 1$ because $c \ne e$. The order of $b^p$ is $p^j / \gcd(p^j, p) = p^{j-1}$ ([[grp.foundations.order-of-power]]). So $p^{j-1} = p^{n-1}$, the element $b$ has order $p^n = \lvert A \rvert$, and $A = \langle b \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 216
+  last: 231
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.abelian-unique-subgroup-of-order-p
+references:
+- grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Strong induction on $n$. The same proof is [[grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers]]
+    in the cluster on abelian groups; it is written out again here in the notation of this lesson.

@@ -1,0 +1,25 @@
+id: grp.series.false-fitting-without-chain-conditions
+kind: refuted-claim
+cluster: series
+status: draft
+body: |-
+  **False: "Fitting's lemma holds for every normal endomorphism of every group", and likewise with only one of Max-n and Min-n.**
+
+  *Why it is tempting.* The two chain conditions enter the proof only through the choice of $n$, and nothing in the statement shows that each of them is needed, or that an endomorphism of an infinite group cannot be handled by some limiting choice of $H$ and $K$.
+
+  *Witness for Max-n alone.* $G = \mathbb{Z}$, written additively, and $f(x) = 2x$. $\mathbb{Z}$ satisfies Max and does not satisfy Min ([[grp.series.max-and-min-are-independent]]). Here $\ker f^n = 0$ and $\operatorname{im} f^n = 2^n \mathbb{Z}$ for every $n$. The kernels are constant, so the half of the conclusion that rests on Max-n holds: $\operatorname{im} f^n \cap \ker f^n = 0$. The images never stop, and $\operatorname{im} f^n + \ker f^n = 2^n\mathbb{Z} \ne \mathbb{Z}$ for $n \ge 1$; for $n = 0$ the sum is $\mathbb{Z}$, but the images are not constant from $0$ on and $f$ is not bijective on $\operatorname{im} f^0 = \mathbb{Z}$.
+
+  *Witness for Min-n alone.* $G = \mathbb{Z}(p^\infty)$, the Prüfer group ([[grp.abelian.prufer-group]]), written additively, and $f(x) = px$. This group satisfies Min and not Max. The map $f$ is surjective, so $\operatorname{im} f^n = G$ for every $n$, and $\ker f^n$ is the subgroup of elements of order dividing $p^n$, which has $p^n$ elements. The images are constant, so the half that rests on Min-n holds: $\operatorname{im} f^n + \ker f^n = G$. The kernels never stop, and $\operatorname{im} f^n \cap \ker f^n = \ker f^n \ne 0$ for $n \ge 1$; for $n = 0$ the intersection is $0$, but $f$ is not injective on $\operatorname{im} f^0 = G$.
+
+  Both groups are abelian, so both maps are normal. Both groups are indecomposable ([[grp.series.indecomposable-cyclic-groups]], part 3), and in each the map is neither nilpotent nor an automorphism; so the dichotomy fails as well when either chain condition is missing. For $p = 2$ these are the two maps of [[grp.series.pair-doubling-on-z-and-on-the-prufer-group]].
+
+  *Where the argument fails.* At the choice of $n$ in Proof A. In $\mathbb{Z}$ there is no $n_2$ with $I_{n_2} = I_{n_2 + 1}$, and part 4 (a) of the theorem on the two chains then says that $G = I_n K_n$ fails for every $n \ge 1$. In $\mathbb{Z}(p^\infty)$ there is no $n_1$ with $K_{n_1} = K_{n_1+1}$, and part 4 (b) says that $I_n \cap K_n = 1$ fails for every $n \ge 1$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 561
+  last: 573
+references:
+- grp.abelian.prufer-group
+- grp.series.indecomposable-cyclic-groups
+- grp.series.max-and-min-are-independent
+- grp.series.pair-doubling-on-z-and-on-the-prufer-group

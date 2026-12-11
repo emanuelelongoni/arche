@@ -1,0 +1,22 @@
+id: tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The real numbers under addition and under multiplication.** *Serves* [[grp.classification.standard-invariants]].
+
+  Let $\mathbb{R}$ be the real numbers under addition, $\mathbb{R}^\times$ the non-zero reals under multiplication, $\mathbb{R}_{>0}$ the positive reals under multiplication, and $\mathbb{C}^\times$ the non-zero complex numbers under multiplication.
+
+  *$\mathbb{R}_{>0} \cong \mathbb{R}$.* The exponential map $\exp \colon \mathbb{R} \to \mathbb{R}_{>0}$ satisfies $\exp(x + y) = \exp(x)\exp(y)$ and is a bijection, with inverse the logarithm. This is a construction, not the move.
+
+  *$\mathbb{R}^\times \not\cong \mathbb{R}$.* The isomorphism just found makes it tempting to think that the sign of a real number is a detail. It is not: $-1$ has order $2$ in $\mathbb{R}^\times$, while in $\mathbb{R}$ the equation $x + x = 0$ has only the solution $x = 0$. So $\mathbb{R}^\times$ has an involution and $\mathbb{R}$ has none. In fact $x \mapsto (|x|, x/|x|)$ is an isomorphism $\mathbb{R}^\times \cong \mathbb{R}_{>0} \times \lbrace 1, -1 \rbrace$, which shows where the involution comes from.
+
+  *$\mathbb{C}^\times \not\cong \mathbb{R}^\times$.* In $\mathbb{C}^\times$ the number $i$ has order $4$. In $\mathbb{R}^\times$, if $x^n = 1$ for some $n \ge 1$, then $|x|^n = 1$. A positive real number above $1$ has every positive power above $1$, and one below $1$ has every positive power below $1$. Thus $|x| = 1$, so $x$ has order $1$ or $2$.
+
+  All four groups have the cardinality of $\mathbb{R}$ and all are abelian, so the order and commutativity do not separate them. What does is the finite part of the order statistics: which finite orders occur.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 167
+  last: 179
+references:
+- grp.classification.standard-invariants

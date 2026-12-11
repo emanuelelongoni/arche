@@ -1,0 +1,58 @@
+id: grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem: the quotient by the centre would be cyclic.**
+
+  *Idea.* The centre has order $p$ or $p^2$. If it had order $p$, the quotient by it would have prime order, hence be cyclic, and a cyclic quotient by the centre forces the group to be abelian, which would make the centre everything.
+
+  Let $Z = Z(G)$. It is a subgroup of $G$ ([[grp.cosets.centre]]), so $\lvert Z \rvert$ is $1$, $p$ or $p^2$ by Lagrange's theorem. It is not $1$, because a group of order $p^2$ is a non-trivial $p$-group and so has non-trivial centre ([[grp.pgroups.centre-nontrivial]]).
+
+  Suppose $\lvert Z \rvert = p$. The subgroup $Z$ is normal: for $z \in Z$ and $g \in G$, $g z g^{-1} = z g g^{-1} = z$. So $G/Z$ is a group ([[grp.cosets.quotient-group]]) of order $p^2 / p = p$. A group of prime order $p$ is cyclic: an element other than the identity generates a subgroup whose order divides $p$ and is more than $1$, so is $p$, and that subgroup is the whole group. So $G/Z$ is cyclic, and by [[grp.cosets.quotient-by-centre-cyclic]] $G$ is abelian. But then every element is central, $Z = G$, and $\lvert Z \rvert = p^2 \ne p$. This contradiction shows $\lvert Z \rvert \ne p$.
+
+  So $\lvert Z \rvert = p^2$, which means $Z = G$: every element of $G$ commutes with every other. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 168
+  last: 181
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+legacy_target: grp.pgroups.order-p-squared
+references:
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+- grp.cosets.quotient-group
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
+    whose case $n = 2$ is this theorem.'
+  packaging:
+  - A case split on $\lvert Z(G) \rvert$, with the middle case refuted by contradiction.

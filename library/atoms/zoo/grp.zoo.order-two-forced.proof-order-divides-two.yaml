@@ -1,0 +1,28 @@
+id: grp.zoo.order-two-forced.proof-order-divides-two
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: the order of $a$ divides $2$.**
+
+  *Idea.* The order of an element divides the order of the group, and $2$ has only the divisors $1$ and $2$.
+
+  The order of $a$ divides $\lvert G \rvert = 2$, by Lagrange's theorem applied to the cyclic subgroup $\langle a \rangle$ ([[grp.cosets.lagrange]]). The order is not $1$, because only $e$ has order $1$. So $a$ has order $2$, which says $a^2 = e$; and then $a^2 \ne a$ since $e \ne a$. The rest of the statement follows from the table as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 275
+  last: 286
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.zoo.order-two-forced
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.

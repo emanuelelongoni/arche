@@ -1,0 +1,23 @@
+id: x.tech.compute-with-central-commutators.11
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 11.** Let $G$ be a group in which every commutator is central, and let $x, y \in G$. Put the lines that prove $[x^m, y] = [x, y]^m$ for every integer $m$ in order. Two lines do not belong.
+
+  - (A) For $m < 0$: $e = [x^{-m} x^m, y] = [x^{-m}, y]\,[x^m, y] = [x, y]^{-m}\,[x^m, y]$, so $[x^m, y] = [x, y]^m$.
+  - (B) For all $a, b, w \in G$, $[ab, w] = (a [b, w] a^{-1})\,[a, w]$.
+  - (C) Since $[x, y]$ is central, $x$ and $y$ commute.
+  - (D) Hence $[x^m, y] = [x, y]^m$ for every integer $m$.
+  - (E) As $[b, w]$ is central, $a [b, w] a^{-1} = [b, w]$; and $[a, w]$ is central too, so $[ab, w] = [a, w]\,[b, w]$.
+  - (F) Since $x$ commutes with $[x, y]$, $x^m y = y x^m$ for every $m$.
+  - (G) For $m \ge 0$, by induction: both sides are $e$ when $m = 0$, and if $[x^m, y] = [x, y]^m$ then $[x^{m+1}, y] = [x \cdot x^m, y] = [x, y]\,[x^m, y] = [x, y]^{m+1}$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 491
+  last: 516
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

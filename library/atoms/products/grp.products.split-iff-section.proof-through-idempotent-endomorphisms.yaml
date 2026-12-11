@@ -1,0 +1,30 @@
+id: grp.products.split-iff-section.proof-through-idempotent-endomorphisms
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of parts 1 and 2: through an idempotent endomorphism.**
+
+  *Idea.* Composing a homomorphic section with $\pi$ gives an endomorphism $r = s \circ \pi$ of $G$ with $r \circ r = r$, kernel $N$ and image $s(G/N)$; the retraction criterion of the previous lesson turns such an endomorphism into a semidirect decomposition, and back.
+
+  *From a section.* Let $s$ be a homomorphic section and $r = s \circ \pi : G \to G$, a homomorphism. Then $r \circ r = s \circ (\pi \circ s) \circ \pi = s \circ \pi = r$. The kernel of $r$ contains $N = \ker \pi$; and if $r(g) = e$ then $\pi(g) = \pi(s(\pi(g))) = \pi(r(g)) = \pi(e) = N$, so $g \in N$. Thus $\ker r = N$. Since $\pi$ is surjective, $r(G) = s(G/N)$. By [[grp.products.semidirect-by-retraction]], $G = N \rtimes s(G/N)$, that is, $s(G/N)$ is a complement of $N$.
+
+  *From a complement.* Let $H$ be a complement. By [[grp.products.semidirect-by-retraction]] there is an endomorphism $r$ of $G$ with $r \circ r = r$, kernel $N$ and image $H$, namely $r(nh) = h$. Since $N \le \ker r$, the universal property of the quotient ([[grp.homs.quotient-universal-property]]) gives a homomorphism $s : G/N \to G$ with $r = s \circ \pi$, and its image is $r(G) = H$. For $g = nh$ we have $\pi(r(g)) = hN = nhN = \pi(g)$, the middle equality because $n \in N$ and $hN = Nh$. So $\pi \circ s \circ \pi = \pi \circ r = \pi$, and since $\pi$ is surjective, $\pi \circ s = \mathrm{id}_{G/N}$. So $s$ is a homomorphic section with image $H$. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 251
+  last: 264
+cited_uses:
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.products.semidirect-by-retraction]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.products.semidirect-by-retraction
+  citation: '[[grp.products.semidirect-by-retraction]], [[grp.homs.quotient-universal-property]].'
+legacy_target: grp.products.split-iff-section
+references:
+- grp.homs.quotient-universal-property
+- grp.products.semidirect-by-retraction
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-by-retraction]], [[grp.homs.quotient-universal-property]].'
+  packaging:
+  - Direct, by translation into an equivalent criterion.

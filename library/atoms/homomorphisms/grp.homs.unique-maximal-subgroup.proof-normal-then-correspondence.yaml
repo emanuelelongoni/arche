@@ -1,0 +1,75 @@
+id: grp.homs.unique-maximal-subgroup.proof-normal-then-correspondence
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on a unique maximal subgroup.**
+
+  *Idea.* An automorphism carries maximal subgroups to maximal subgroups, so the only one is fixed, and in particular normal. Above it there is nothing, so the quotient has no subgroups but two. With finite generation, any element outside $M$ lies in no maximal subgroup, so it generates.
+
+  *Part 1.* Let $f$ be an automorphism of $G$. The image $f(M)$ is a subgroup, and $f(M) \ne G$ because $f$ is a bijection and $M \ne G$. Let $L$ be a subgroup with $f(M) \le L \le G$. Then $f^{-1}(L)$ is a subgroup with $M \le f^{-1}(L) \le G$, so $f^{-1}(L)$ is $M$ or $G$ by maximality, and $L = f(f^{-1}(L))$ is $f(M)$ or $G$. So $f(M)$ is a maximal subgroup, and as $M$ is the only one, $f(M) = M$. For $g \in G$, conjugation $c_g(x) = g x g^{-1}$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]), so $g M g^{-1} = c_g(M) = M$, and $M \trianglelefteq G$ by condition 1 of [[grp.cosets.normal-subgroup]].
+
+  *Part 2.* As $M \trianglelefteq G$, the quotient $G/M$ exists. By parts 1 and 2 of the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of $G/M$ are the $L/M$ for subgroups $L$ of $G$ containing $M$, and by maximality these $L$ are $M$ and $G$ only. So $G/M$ has exactly two subgroups, $M/M$ and $G/M$, and they differ because $M \ne G$. By part 1 of [[grp.homs.simple-abelian]], $G/M$ is cyclic of prime order.
+
+  *Part 3.* Let $G$ be finitely generated, and choose $g \in G$ with $g \notin M$. If $\langle g \rangle \ne G$, then $\langle g \rangle$ is a proper subgroup of a finitely generated group, so it lies in a maximal subgroup ([[grp.order.maximal-subgroup-exists]], statement 1). That maximal subgroup is $M$, so $g \in M$, which is false. Hence $G = \langle g \rangle$ is cyclic.
+
+  A cyclic group is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/n$ ([[grp.foundations.cyclic-classification]]). It is not isomorphic to $\mathbb{Z}$: in $\mathbb{Z}$ the subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have prime index $2$ and $3$, so both are maximal ([[grp.cosets.prime-index-maximal]]), and they are different. So $G$ is finite and cyclic, of order $n \ge 2$, since $G$ has the subgroup $M \ne G$. For each prime $q$ dividing $n$, $G$ has a subgroup of order $n/q$ ([[grp.foundations.subgroups-of-cyclic]]), of index $q$, so maximal by [[grp.cosets.prime-index-maximal]]; different primes give subgroups of different orders. As $G$ has only one maximal subgroup, exactly one prime $p$ divides $n$: $n = p^k$ with $k \ge 1$, and $M$ is the subgroup of order $p^{k-1}$.
+
+  *Converse.* Let $C = \langle c \rangle$ have order $p^k$ with $k \ge 1$. Its subgroups are the $\langle c^{p^{k-j}} \rangle$, of order $p^j$, one for each $j = 0, 1, \dots, k$ ([[grp.foundations.subgroups-of-cyclic]]). For $j \le k - 1$, the generator $c^{p^{k-j}}$ is a power of $c^p$, so the subgroup of order $p^j$ lies in $\langle c^p \rangle$, of order $p^{k-1}$. So every proper subgroup of $C$ lies in $\langle c^p \rangle$, which is therefore the only maximal subgroup. $\blacksquare$
+
+
+  The step in part 3 that needs finite generation is the one that puts $\langle g \rangle$ inside a maximal subgroup; Exercise 9 asks for the place where an argument without that hypothesis breaks. No proof of part 2 by a different idea is known to the writer.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 345
+  last: 364
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.cosets.prime-index-maximal
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.order.maximal-subgroup-exists
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.homs.unique-maximal-subgroup
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.prime-index-maximal
+- grp.foundations.cyclic-classification
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.conjugation-automorphism
+- grp.homs.correspondence
+- grp.homs.simple-abelian
+- grp.order.maximal-subgroup-exists
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Parts 1 and 2 direct; part 3 by contradiction for "$\langle g \rangle = G$", then direct.

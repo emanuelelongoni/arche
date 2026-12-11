@@ -1,0 +1,20 @@
+id: grp.sylow.order-pq-structure
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (structure of a group of order $pq$).** Let $p < q$ be primes and let $G$ be a group of order $pq$.
+
+  1. $G$ has exactly one subgroup $Q$ of order $q$. It is normal in $G$, and it contains every element of $G$ of order $q$.
+  2. $G$ has a subgroup of order $p$. If $P$ is any subgroup of order $p$, then $P \cap Q = \lbrace e \rbrace$ and $G = QP$: every element of $G$ is $xy$ for exactly one $x \in Q$ and exactly one $y \in P$. Consequently, if $a$ generates $Q$ and $b$ generates $P$, then $G = \langle a, b \rangle$, and the elements of $G$ are the $pq$ products $a^i b^j$ with $0 \le i < q$ and $0 \le j < p$, each occurring once.
+  3. The number $n_p$ of subgroups of order $p$ is $1$ or $q$. The following are equivalent: (i) $G$ is cyclic; (ii) $G$ is abelian; (iii) $n_p = 1$. If $n_p = q$, every element of $G$ outside $Q$ has order $p$.
+  4. If $n_p = q$, then $p$ divides $q - 1$. Hence, if $p$ does not divide $q - 1$, then $G$ is cyclic.
+
+  Where the hypotheses are used: $p \ne q$ is needed already in part 1 (see [[grp.sylow.false-order-p-squared-is-cyclic]]), and $p < q$ decides which of the two primes has the forced normal subgroup. Part 4 has no converse: see [[grp.sylow.false-divisibility-forces-non-abelian]].
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 134
+  last: 143
+references:
+- grp.sylow.false-divisibility-forces-non-abelian
+- grp.sylow.false-order-p-squared-is-cyclic

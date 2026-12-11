@@ -1,0 +1,34 @@
+id: x.grp.order.zorn.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  By [[grp.order.inductive-properties-of-subgroups]] (d), the subgroup $0$, which meets $D$ only in $0$, lies in a subgroup $M$ maximal with respect to $M \cap D = 0$. It remains to show $D + M = G$. Suppose not.
+
+  *Step 1: there is $g \notin D + M$ with $pg \in D + M$ for some prime $p$, or else every $g \notin D + M$ has $kg \notin D + M$ for all $k \ne 0$.* If some $g \notin D + M$ has a positive multiple in $D + M$, let $n$ be the least positive integer with $ng \in D + M$; $n > 1$. Let $p$ be a prime dividing $n$ and $g_1 = \tfrac{n}{p} g$. Then $g_1 \notin D + M$ by the minimality of $n$, and $pg_1 = ng \in D + M$.
+
+  *Step 2: the second case is impossible.* Let $g \notin D + M$ with $kg \notin D + M$ for every $k \ne 0$. Then $g \notin M$, so the subgroup $M + \mathbb{Z}g$ strictly contains $M$, and by maximality it meets $D$ in some $d \ne 0$: $d = m + kg$. Then $kg = d - m \in D + M$, so $k = 0$, and $d = m \in M \cap D = 0$, a contradiction.
+
+  *Step 3: the first case is impossible.* Let $g \notin D + M$ with $pg = d + m$, $d \in D$, $m \in M$. As $pD = D$, $d = pd'$ for some $d' \in D$. Put $g' = g - d'$. Then $g' \notin D + M$ (else $g = g' + d' \in D + M$), and $pg' = m \in M$. Since $g' \notin M$, $M + \mathbb{Z}g'$ strictly contains $M$ and meets $D$ in some $d'' \ne 0$: $d'' = m'' + kg'$. As $pg' \in M$, we may change $k$ by a multiple of $p$, adjusting $m''$, and take $0 \le k < p$; and $k \ne 0$, else $d'' = m'' \in M \cap D = 0$. Then $kg' = d'' - m'' \in D + M$. Since $p$ is prime and $0 < k < p$, there are integers $u, v$ with $uk + vp = 1$, so $g' = u(kg') + v(pg') \in D + M$, a contradiction.
+
+  So $D + M = G$, and $G$ is the internal direct sum of $D$ and $M$ ([[grp.products.internal-direct-product]]). For example, $\mathbb{Q}$ is a direct summand of $\mathbb{R}$; [[grp.order.eg-basis-of-r-over-q]] found a complement in another way.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 816
+  last: 837
+solves: x.grp.order.zorn.12
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]].'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.divisible-structure
+- grp.order.eg-basis-of-r-over-q
+- grp.order.inductive-properties-of-subgroups
+- grp.products.internal-direct-product
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]].'
+  related_uses:
+  - '[[grp.abelian.divisible-group]]; [[grp.abelian.divisible-structure]]; Exercise 11.'

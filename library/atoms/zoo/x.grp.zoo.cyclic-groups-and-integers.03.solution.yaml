@@ -1,0 +1,40 @@
+id: x.grp.zoo.cyclic-groups-and-integers.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** True. Every group of order $3$ is isomorphic to $\mathbb{Z}/3$.
+
+  Let $G = \lbrace e, a, b \rbrace$ be a group with identity $e$ and $a \ne b$. In a group, $xy = xz$ implies $y = z$ (multiply on the left by $x^{-1}$), and likewise on the right.
+
+  *The product $ab$.* If $ab = a = ae$, cancelling $a$ on the left gives $b = e$, which is false. If $ab = b = eb$, cancelling $b$ on the right gives $a = e$, which is false. So $ab = e$. The same argument gives $ba = e$.
+
+  *The square $a^2$.* If $a^2 = a = ae$ then $a = e$, false. If $a^2 = e = ab$ then cancelling $a$ gives $a = b$, false. So $a^2 = b$. In the same way $b^2 = a$.
+
+  Every product is now determined, so the table of $G$ is forced:
+
+  | $\cdot$ | $e$ | $a$ | $b$ |
+  |---|---|---|---|
+  | $e$ | $e$ | $a$ | $b$ |
+  | $a$ | $a$ | $b$ | $e$ |
+  | $b$ | $b$ | $e$ | $a$ |
+
+  The bijection $e \mapsto 0$, $a \mapsto 1$, $b \mapsto 2$ carries it to the table of $\mathbb{Z}/3$, in which $1 + 1 = 2$, $2 + 2 = 1$ and $1 + 2 = 2 + 1 = 0$. So every group of order $3$ is isomorphic to $\mathbb{Z}/3$, and any two are isomorphic to each other.
+
+  A second route: $3$ is prime, so the order of $a$ is $3$ by Lagrange's theorem, and $G = \langle a \rangle$ is cyclic of order $3$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 557
+  last: 588
+solves: x.grp.zoo.cyclic-groups-and-integers.03
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.zoo.order-two-forced
+- grp.zoo.order-two-forced.proof-fill-the-table
+annotations:
+  technique_note:
+  - None from the registry. The solution fills the table by cancellation, as in [[grp.zoo.order-two-forced.proof-fill-the-table]].
+  related_uses:
+  - '[[grp.zoo.order-two-forced]]; the classification of small orders, [[grp.classification.order-up-to-7]],
+    where the same uniqueness holds for every prime order.'

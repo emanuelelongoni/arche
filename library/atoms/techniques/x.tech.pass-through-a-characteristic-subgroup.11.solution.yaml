@@ -1,0 +1,33 @@
+id: x.tech.pass-through-a-characteristic-subgroup.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* It looks like a case of the move: $M$ is normal in $G$ and $L$ is a distinguished subgroup of $M$. But "a minimal normal subgroup of $M$" is a choice whenever $M$ has several, and a minimal normal subgroup $M$ has no characteristic subgroups other than $\lbrace e \rbrace$ and $M$, since by the move each would be normal in $G$. So unless $L = M$ the move cannot apply. In fact minimality decides the matter without the move. If $L \ne M$, then $L$ is a normal subgroup of $M$ with $\lbrace e \rbrace \ne L < M$, so by the minimality of $M$ it is not normal in $G$ at all. The statement therefore fails for every $L \ne M$; and $L = M$ is a minimal normal subgroup of $M$ exactly when $M$ is simple. What remains is to find a minimal normal subgroup that is not simple, and the small groups supply one.
+
+  **Answer.** False.
+
+  Take $G = A_4$ and $M = V_4$. The normal subgroups of $A_4$ are $\lbrace e \rbrace$, $V_4$ and $A_4$: a normal subgroup is a union of conjugacy classes of $A_4$, which have sizes $1$, $3$, $4$, $4$, and a union containing $e$ whose size divides $12$ has size $1$, $4$ or $12$; the only class of size $3$ is that of the products of two transpositions. So $V_4$ is a minimal normal subgroup of $A_4$. The subgroup $L = \langle (1\,2)(3\,4) \rangle$ has order $2$, so it is a minimal normal subgroup of the abelian group $V_4$. It is not normal in $A_4$ (Problem 1), so it is not a minimal normal subgroup of $A_4$.
+
+  For a given $M$, the statement holds for every minimal normal subgroup $L$ of $M$ exactly when $M$ is simple: if $M$ is simple its only minimal normal subgroup is $M$ itself, and if $M$ is not simple it has a minimal normal subgroup $L \ne M$, which by the argument above is not normal in $G$. So every minimal normal subgroup that is not simple refutes the statement, as $V_4$ in $A_4$ does.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 470
+  last: 489
+solves: x.tech.pass-through-a-characteristic-subgroup.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.series.characteristically-simple-group
+- grp.series.false-minimal-normal-subgroup-is-simple
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.series.characteristically-simple-group]], where a minimal normal subgroup is shown to have
+    no characteristic subgroups other than $\lbrace e \rbrace$ and itself, the reason given above that
+    the move cannot apply; [[grp.series.false-minimal-normal-subgroup-is-simple]], with the same witness;
+    and the series cluster''s lesson on minimal normal subgroups, which plans this exact statement, with
+    this witness, as one of its false statements.'

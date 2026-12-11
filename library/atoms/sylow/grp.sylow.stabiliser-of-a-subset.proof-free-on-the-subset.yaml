@@ -1,0 +1,34 @@
+id: grp.sylow.stabiliser-of-a-subset.proof-free-on-the-subset
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the lemma.**
+
+  *Idea.* The stabiliser $H$ moves each element of $S$ around inside $S$, and it moves different elements of $S$ in blocks of exactly $|H|$: the right cosets of $H$.
+
+  *Part 1.* The rule $g \cdot S = gS$ is an action of $G$ on the set of its subsets: $eS = S$, and $(gh)S = g(hS)$ because $(gh)s = g(hs)$. The stabiliser of a point of an action is a subgroup ([[grp.actions.stabiliser]]).
+
+  *Part 2.* Let $s \in S$ and $h \in H$. Then $hs \in hS = S$. So $Hs \subseteq S$ for every $s \in S$, and therefore $S = \bigcup_{s \in S} Hs$, since each $s = es$ lies in $Hs$. Two right cosets of $H$ are equal or disjoint, and each has $|H|$ elements, because $h \mapsto hs$ is a bijection from $H$ to $Hs$ ([[grp.cosets.coset]]). So $S$ is the disjoint union of the distinct cosets $Hs$ with $s \in S$, and $|S|$ is $|H|$ times their number.
+
+  *Part 3.* If $|H| = |S|$, then for any $s \in S$ the coset $Hs$ lies in $S$ and has as many elements, so $S = Hs$, a right coset of the subgroup $H$. Conversely, suppose $S = Ls$ for a subgroup $L$. For $l \in L$ we have $lS = lLs = Ls = S$, so $L \le H$. By part 2, $|H| \le |S| = |L|$. So $H = L$ and $|H| = |S|$.
+
+  Now let $S = Hs$ and $K = s^{-1} H s$, a subgroup. Then $sK = s s^{-1} H s = Hs = S$. For $g \in G$, $gS = (gs)K$, and as $g$ runs over $G$ so does $gs$; so the orbit of $S$ is the set of all left cosets $xK$ of $K$. A left coset $xK$ contains $e$ exactly when $x^{-1} \in K$, that is, when $x \in K$, that is, when $xK = K$. So $K$ is the only member of the orbit that contains $e$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 186
+  last: 201
+cited_uses:
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+legacy_target: grp.sylow.stabiliser-of-a-subset
+references:
+- grp.actions.stabiliser
+- grp.cosets.coset
+annotations:
+  uses_note:
+  - '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
+  packaging:
+  - Direct.

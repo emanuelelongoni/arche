@@ -1,0 +1,34 @@
+id: x.grp.homs.automorphisms.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $G = Q_8$, with $\rho$ given by $\pm 1 \mapsto \pm 1$, $\pm i \mapsto \pm j$, $\pm j \mapsto \pm k$, $\pm k \mapsto \pm i$ (signs kept).
+
+  *An automorphism.* $\rho$ is a bijection. The multiplication of $Q_8$ is determined by: $-1$ is central with $(-1)^2 = 1$; $i^2 = j^2 = k^2 = -1$; and $ij = k$, $jk = i$, $ki = j$, $ji = -k$, $kj = -i$, $ik = -j$. Every product of two elements $\pm x$, $\pm y$ with $x, y \in \lbrace 1, i, j, k \rbrace$ is $\pm xy$ with the sign the product of the signs. The list of rules is carried to itself when $i, j, k$ are replaced by $j, k, i$; so for all $x, y$ the rule giving $xy$ becomes the rule giving $\rho(x)\rho(y)$, and $\rho(xy) = \rho(x)\rho(y)$.
+
+  *Order $3$.* $\rho^3$ sends $i \mapsto j \mapsto k \mapsto i$, so $\rho^3 = \mathrm{id}$, and $\rho \ne \mathrm{id}$.
+
+  *Not inner.* By Exercise 1 every inner automorphism sends $i$ to $\pm i$. $\rho(i) = j$. (Equivalently, $\rho$ carries $i$ out of its conjugacy class $\lbrace i, -i \rbrace$.)
+
+  So $\operatorname{Out}(Q_8)$ has an element of order $3$; since $\operatorname{Out}(D_4)$ has order $2$, $D_4$ could not have served.
+
+  *Marking.* Other answers are correct too (for example $Q_8 \times C_3$ with $\rho$ on the first factor and the identity on the second). Accept any non-abelian group $G$ with a map $f$ for which three things are shown: $f$ is an automorphism, $f^3 = \mathrm{id} \ne f$, and $f \ne c_g$ for every $g \in G$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 679
+  last: 702
+solves: x.grp.homs.automorphisms.06
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (the conjugacy class of $i$, preserved by inner automorphisms).'
+references:
+- grp.homs.eg-aut-of-d4
+- grp.pgroups.automorphism-of-order-p
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (the conjugacy class of $i$, preserved by inner automorphisms).'
+  related_uses:
+  - '[[grp.homs.eg-aut-of-d4]], where an outer automorphism of order $2$ modulo inner ones is found the
+    same way; [[grp.pgroups.automorphism-of-order-p]].'

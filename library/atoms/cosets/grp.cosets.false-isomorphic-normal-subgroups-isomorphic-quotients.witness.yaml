@@ -1,0 +1,14 @@
+id: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = \mathbb{Z}/4 \times \mathbb{Z}/2$, written additively, with $N = \lbrace (0,0), (2,0) \rbrace$ and $M = \lbrace (0,0), (0,1) \rbrace$, both cyclic of order $2$. In $G/N$ every coset has order at most $2$, because $2(a, b) = (2a, 0) \in N$; so $G/N$ is a group of order $4$ that is not cyclic, a four-group. In $G/M$ the coset of $(1, 0)$ has order $4$, because $k(1, 0) = (k, 0)$ lies in $M$ only when $4$ divides $k$; so $G/M$ is cyclic of order $4$. No group of order less than $8$ is a witness (a search through the groups of order less than $8$). An infinite witness: $2\mathbb{Z}$ and $3\mathbb{Z}$ are both isomorphic to $\mathbb{Z}$, and $\mathbb{Z}/2\mathbb{Z}$ and $\mathbb{Z}/3\mathbb{Z}$ have different orders.
+
+  *Where the argument fails.* An isomorphism $N \to M$ need not extend to an automorphism of $G$. The quotient depends on how the subgroup sits inside $G$: here $(2, 0)$ is a square ($2 \cdot (1, 0)$) and $(0, 1)$ is not, which no automorphism can change.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 475
+  last: 483
+refutes: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients
+references: []

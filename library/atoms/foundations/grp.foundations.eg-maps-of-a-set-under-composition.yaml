@@ -1,0 +1,19 @@
+id: grp.foundations.eg-maps-of-a-set-under-composition
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the maps of a set to itself; square matrices).** Let $X$ be a set and $\mathrm{Map}(X)$ the set of all maps $X \to X$. Composition is a binary operation on $\mathrm{Map}(X)$. It is associative, because $(f \circ g) \circ h$ and $f \circ (g \circ h)$ both send every $x$ to $f(g(h(x)))$, and the identity map $\mathrm{id}_X$ is neutral. So $(\mathrm{Map}(X), \circ)$ is a monoid.
+
+  It is not commutative once $X$ has two distinct points $u$ and $v$. Let $c_u$ and $c_v$ be the constant maps with values $u$ and $v$. Whatever $c_v$ sends a point to, $c_u$ then sends it to $u$; so $c_u \circ c_v = c_u$, and in the same way $c_v \circ c_u = c_v \ne c_u$. If $X$ has at most one point, $\mathrm{Map}(X)$ has exactly one element and is commutative. Its invertible elements are the bijections (Exercise 11).
+
+  The $n \times n$ real matrices under matrix multiplication also form a monoid, with the identity matrix $I$ as neutral element; multiplication is associative because the product of two matrices is the matrix of the composite of the linear maps they define on column vectors. For $n \ge 2$ it is not commutative. With $n = 2$,
+
+  $$\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} .$$
+
+  For larger $n$, put these two blocks in the top left corner and zeros elsewhere.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 318
+  last: 328
+references: []

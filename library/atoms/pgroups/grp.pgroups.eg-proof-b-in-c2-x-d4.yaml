@@ -1,0 +1,17 @@
+id: grp.pgroups.eg-proof-b-in-c2-x-d4
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (what Proof B finds in $C_2 \times D_4$).** Let $G = C_2 \times D_4$ with $C_2 = \lbrace e, t \rbrace$, a group of order $16$. Its centre is the product of the centres, $Z(G) = C_2 \times \langle r^2 \rangle$, of order $4$, with three elements of order $2$.
+
+  Proof B finds the normal subgroups of orders $2$ and $4$ inside $Z(G)$: the three subgroups of order $2$ of $Z(G)$, and $Z(G)$ itself. It finds those of orders $8$ and $16$ above $Z(G)$: every square $(a, x)^2 = (e, x^2)$ lies in $Z(G)$, so $G/Z(G)$ is a group of order $4$ in which every element squares to the identity, hence abelian ([[grp.foundations.exponent-two-abelian]]) and a copy of $V_4$; its three subgroups of order $2$ pull back to three normal subgroups of order $8$ containing $Z(G)$.
+
+  But $G$ has more normal subgroups than that. By computer, it has $7$ normal subgroups of order $4$ and $7$ of order $8$. For instance $\lbrace e \rbrace \times D_4$ is normal of order $8$ (it is the kernel of the projection onto $C_2$) and does not contain the central element $(t, e)$; and $\lbrace e \rbrace \times \langle r \rangle$ is normal of order $4$ and not inside $Z(G)$. Its normal subgroups of order $2$, on the other hand, are exactly the three that Proof B finds, because a normal subgroup of order $p$ of a $p$-group is central ([[grp.pgroups.normal-of-order-p-central]]).
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 293
+  last: 299
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.normal-of-order-p-central

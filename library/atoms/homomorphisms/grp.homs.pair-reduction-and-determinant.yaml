@@ -1,0 +1,33 @@
+id: grp.homs.pair-reduction-and-determinant
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Two maps that respect an operation.**
+
+  *Case 1: reduction modulo $6$.* Let $\rho$ send an integer $n$ to its residue class modulo $6$, an element of $\mathbb{Z}/6$, the six residues under addition ([[grp.foundations.integers-mod-n]]). Residues are added by adding representatives, so $\rho(m + n) = \rho(m) + \rho(n)$ for all integers $m, n$: the map turns sums of integers into sums of residues. The integers sent to the residue $0$ are the multiples of $6$, the set $6\mathbb{Z}$. The integers sent to the residue $2$ are
+
+  $$\dots,\ -4,\ 2,\ 8,\ 14,\ \dots$$
+
+  that is, $2 + 6\mathbb{Z}$: the set $6\mathbb{Z}$ moved along by $2$. In the same way the integers sent to the residue $r$ form $r + 6\mathbb{Z}$, for each of the six residues.
+
+  *Case 2: the determinant.* Let $\mathrm{GL}_2(\mathbb{R})$ be the group of invertible real $2 \times 2$ matrices under matrix multiplication, and $\mathbb{R}^\times$ the group of non-zero real numbers under multiplication. The determinant is a map $\det$ from the first to the second, and $\det(AB) = \det(A)\det(B)$ for all $A, B$: it turns products of matrices into products of numbers. The matrices sent to the number $1$ form the set $\mathrm{SL}_2(\mathbb{R})$ of matrices of determinant $1$. Fix a non-zero real number $d$ and the matrix
+
+  $$A_d = \begin{pmatrix} d & 0 \\ 0 & 1 \end{pmatrix}, \qquad \det A_d = d .$$
+
+  For any $B \in \mathrm{GL}_2(\mathbb{R})$ we have $\det(A_d^{-1} B) = \det(B) / d$. So $\det B = d$ exactly when $A_d^{-1} B$ has determinant $1$, that is, exactly when $B = A_d M$ for some $M \in \mathrm{SL}_2(\mathbb{R})$. The matrices of determinant $d$ form the set $A_d\, \mathrm{SL}_2(\mathbb{R})$.
+
+  **Prompt.** In each case, which elements are sent to the identity of the target group? Is that set a subgroup of the source? Pick any value the map takes. How is the set of elements sent to that value related to the set of elements sent to the identity?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the map carries the operation of the source to the operation of the target: sums to sums, products to products. The elements sent to the identity ($0$ in $\mathbb{Z}/6$, the number $1$ in $\mathbb{R}^\times$) form a subgroup, $6\mathbb{Z}$ of $\mathbb{Z}$ and $\mathrm{SL}_2(\mathbb{R})$ of $\mathrm{GL}_2(\mathbb{R})$. And each set of elements with a common value is a coset of that subgroup: $r + 6\mathbb{Z}$ in the first case, $A_d\, \mathrm{SL}_2(\mathbb{R})$ in the second. So all those sets are copies of one another. This lesson shows that the same three things happen for every map between groups that respects the operation.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 82
+  last: 105
+references:
+- grp.foundations.integers-mod-n

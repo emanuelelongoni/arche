@@ -1,0 +1,34 @@
+id: x.grp.order.lattice.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $H$ have prime order $p$. By Lagrange's theorem the subgroups of $H$ have order $1$ or $p$, so they are $\lbrace e \rbrace$ and $H$; and $H \ne \lbrace e \rbrace$. So nothing lies strictly between $\lbrace e \rbrace$ and $H$: $H$ is an atom.
+
+  Conversely let $H$ be an atom. Then $H \ne \lbrace e \rbrace$; choose $h \in H$ with $h \ne e$. Then $\lbrace e \rbrace < \langle h \rangle \le H$, so $\langle h \rangle = H$, because $H$ covers $\lbrace e \rbrace$. So $H$ is cyclic, of some finite order $n > 1$. Let $p$ be a prime dividing $n$. $H$ has an element of order $p$ ([[grp.foundations.order-of-power]]: $h^{n/p}$ has order $p$), which generates a subgroup $K$ with $\lbrace e \rbrace < K \le H$. Again $K = H$, so $n = p$, a prime.
+
+  (b) The subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$, $n \in \mathbb{N}$, with least element $\lbrace 0 \rbrace = 0\mathbb{Z}$. Let $n\mathbb{Z} \ne \lbrace 0 \rbrace$, so $n \ge 1$. Then $2n\mathbb{Z}$ is a subgroup with $\lbrace 0 \rbrace < 2n\mathbb{Z} < n\mathbb{Z}$: it contains $2n \ne 0$, and it does not contain $n$, since $n = 2nk$ would need $2k = 1$. So no subgroup covers $\lbrace 0 \rbrace$, and there are no atoms. The coatoms are the subgroups covered by $\mathbb{Z}$, that is, the maximal subgroups, which are the $p\mathbb{Z}$ for $p$ prime ([[grp.order.eg-maximal-subgroups-of-z]]).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 862
+  last: 882
+solves: x.grp.order.lattice.14
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: in (a), an atom is a minimal non-trivial subgroup, and
+    minimality forces it to equal every non-trivial subgroup it contains, first $\langle h \rangle$ and
+    then a subgroup of prime order.'
+references:
+- grp.foundations.order-of-power
+- grp.order.eg-groups-without-maximal-subgroups
+- grp.order.eg-maximal-subgroups-of-z
+- grp.order.eg-minimal-subgroups-of-s3
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: in (a), an atom is a minimal non-trivial subgroup, and minimality
+    forces it to equal every non-trivial subgroup it contains, first $\langle h \rangle$ and then a subgroup
+    of prime order.'
+  related_uses:
+  - '[[grp.order.eg-minimal-subgroups-of-s3]]; [[grp.order.eg-groups-without-maximal-subgroups]], where
+    coatoms are missing instead of atoms.'

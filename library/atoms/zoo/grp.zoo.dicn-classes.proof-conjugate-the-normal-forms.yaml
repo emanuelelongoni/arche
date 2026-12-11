@@ -1,0 +1,29 @@
+id: grp.zoo.dicn-classes.proof-conjugate-the-normal-forms
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the list of conjugacy classes.**
+
+  *Idea.* Conjugate each normal form by the generators $a$ and $b$ and see which normal forms are reached.
+
+  Every element of $G$ is a product of powers of $a$ and $b$, so the class of $x$ is the smallest set containing $x$ that is closed under conjugation by $a$, $a^{-1}$, $b$ and $b^{-1}$. For a power of $a$: $a\,a^k a^{-1} = a^k$ and $b^{\pm 1} a^k b^{\mp 1} = a^{-k}$. So the class of $a^k$ is $\lbrace a^k, a^{-k} \rbrace$, which has one element when $a^{2k} = e$ (that is, for $a^k = e$ and $a^k = a^n$) and two elements otherwise; the $2n - 2$ powers of $a$ other than $e$ and $a^n$ fall into $n - 1$ pairs. For an element outside $\langle a \rangle$, by part 3 of [[grp.zoo.dicn-uniqueness]]:
+
+  $$a^{\pm 1}\,(a^ib)\,a^{\mp 1} = a^{i \pm 2} b, \qquad b\,(a^ib)\,b^{-1} = b a^i = a^{-i} b .$$
+
+  Conjugation by $b^{-1} = b^3$ is conjugation by $b$ three times and gives $a^{-i}b$ again. So the class of $a^ib$ consists of the elements $a^mb$ with $m \equiv \pm i$ modulo $2$, that is, with $m$ of the same parity as $i$ (parity is defined for exponents modulo $2n$ because $2n$ is even); every such $m$ is reached by repeated conjugation by $a$. This gives two classes of size $n$. The count of classes is $2 + (n - 1) + 2 = n + 3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 327
+  last: 340
+cited_uses:
+- atom: grp.zoo.dicn-uniqueness
+  citation: '[[grp.zoo.dicn-uniqueness]].'
+legacy_target: grp.zoo.dicn-classes
+references:
+- grp.zoo.dicn-uniqueness
+annotations:
+  uses_note:
+  - '[[grp.zoo.dicn-uniqueness]].'
+  packaging:
+  - Direct.

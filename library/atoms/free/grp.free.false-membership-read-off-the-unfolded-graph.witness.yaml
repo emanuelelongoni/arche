@@ -1,0 +1,15 @@
+id: grp.free.false-membership-read-off-the-unfolded-graph.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $H = \langle ab,\ b^{-1}a \rangle$ contains $ab \cdot b^{-1}a = a^2$. The wedge has the vertices $1, p, q$ and the edges $1 \xrightarrow{a} p$, $p \xrightarrow{b} 1$, $q \xrightarrow{b} 1$, $q \xrightarrow{a} 1$. Reading $a\,a$ from $1$: the first letter leads to $p$, and no edge labelled $a$ starts at $p$. So the reduced word $a^2$ is not the label of any closed walk at $1$ in the wedge.
+
+  *The step that fails.* The element $a^2$ is the *value* of the label $a\,b\,b^{-1}a$ of a closed walk, $1, p, 1, q, 1$. In a folded graph the two steps reading $b$ and $b^{-1}$ would be inverse to each other and could be deleted (statement 3 of [[grp.free.walks-in-folded-graphs]]). In the wedge they run along two different edges labelled $b$ that end at $1$, so nothing can be deleted. Folding $q \xrightarrow{b} 1$ onto $p \xrightarrow{b} 1$ identifies $q$ with $p$; the folded graph has the edges $1 \xrightarrow{a} p$, $p \xrightarrow{b} 1$, $p \xrightarrow{a} 1$, and $a^2$ is read along $1, p, 1$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 833
+  last: 841
+refutes: grp.free.false-membership-read-off-the-unfolded-graph
+references:
+- grp.free.walks-in-folded-graphs

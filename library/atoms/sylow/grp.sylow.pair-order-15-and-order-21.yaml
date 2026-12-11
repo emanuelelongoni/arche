@@ -1,0 +1,36 @@
+id: grp.sylow.pair-order-15-and-order-21
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Two orders, $15$ and $21$.**
+
+  *Case 1: order $15$.* Let $G$ be any group of order $15 = 3 \cdot 5$. The number $n_5$ of subgroups of order $5$ divides $3$ and is $1$ modulo $5$; of the divisors $1$ and $3$ only $1$ qualifies. The number $n_3$ of subgroups of order $3$ divides $5$ and is $1$ modulo $3$; of the divisors $1$ and $5$ only $1$ qualifies, because $5 \equiv 2 \pmod 3$. So $G$ has exactly one subgroup $Q$ of order $5$ and exactly one subgroup $P$ of order $3$, and both are normal. Their intersection has order dividing $3$ and $5$, so it is $\lbrace e \rbrace$. For $x \in P$ and $y \in Q$ the element $xyx^{-1}y^{-1}$ lies in $Q$, since $xyx^{-1} \in Q$, and in $P$, since $yx^{-1}y^{-1} \in P$; so it is $e$, and $xy = yx$. Take $x$ of order $3$ and $y$ of order $5$. Then $(xy)^k = x^k y^k$, and this is $e$ only when $x^k = y^{-k}$ lies in $P \cap Q$, that is, when $3$ and $5$ both divide $k$. So $xy$ has order $15$ and $G$ is cyclic. There is nothing of order $15$ but the cyclic group.
+
+  *Case 2: order $21$.* Work modulo $7$. For $c \in \lbrace 1, 2, 4 \rbrace$ and $d \in \mathbb{Z}/7$ let $f_{c,d}$ be the map $x \mapsto cx + d$ from $\mathbb{Z}/7$ to itself. There are $3 \cdot 7 = 21$ such maps. The set with elements $1, 2, 4$ is closed under multiplication modulo $7$ ($2 \cdot 2 = 4$, $2 \cdot 4 = 8 \equiv 1$, $4 \cdot 4 = 16 \equiv 2$), and
+
+  $$f_{c,d}\bigl(f_{c',d'}(x)\bigr) = c(c'x + d') + d = cc'\,x + (cd' + d),$$
+
+  so the composite of two of the maps is again one of them. Each is a bijection, with inverse $x \mapsto c^{-1}(x - d)$. So the $21$ maps form a group of permutations of the seven residues. It is not abelian: with $\alpha(x) = x + 1$ and $\beta(x) = 2x$ we get $\beta(\alpha(x)) = 2x + 2$ and $\alpha(\beta(x)) = 2x + 1$.
+
+  The six maps $x \mapsto x + d$ with $d \ne 0$ have order $7$. A map with $c \ne 1$ fixes exactly one residue, $x_0 = d/(1 - c)$, and can be written $x \mapsto c(x - x_0) + x_0$; its $k$-th power is $x \mapsto c^k(x - x_0) + x_0$, so its order is the order of $c$, which is $3$. That accounts for the other $14$ maps. They fall into $7$ subgroups of order $3$, one for each residue $x_0$: the three maps that fix $x_0$. So this group has one subgroup of order $7$ and seven subgroups of order $3$.
+
+  **Prompt.** For each of the orders $15$ and $21$, list the numbers of subgroups of order $3$, and of order $5$ or $7$, that the Sylow theorems allow. Which of them occur in the two cases? Then try to imitate Case 2 modulo $5$: how many maps $x \mapsto cx + d$ on $\mathbb{Z}/5$ are there with $c^3 = 1$, and why?
+
+  <details>
+  <summary>What the two cases share, and where they part</summary>
+
+  For order $15$ the allowed numbers are $n_3 = 1$ and $n_5 = 1$. For order $21$ they are $n_3 \in \lbrace 1, 7 \rbrace$ and $n_7 = 1$; the group of Case 2 has $n_3 = 7$, and the cyclic group of order $21$ has $n_3 = 1$.
+
+  What the cases share: there is exactly one subgroup of order the larger prime $q$, because $n_q$ divides the smaller prime $p$ and $p < q$ leaves no room for $n_q = p \equiv 1 \pmod q$. That subgroup is normal, and the whole group is made of it and one element of order $p$.
+
+  Where they part: the element of order $p$ acts on the subgroup of order $q$ by conjugation, and in Case 2 this is multiplication by a number $c$ with $c^3 = 1$ in $\mathbb{Z}/7$. Modulo $7$ there are such $c$ other than $1$, namely $2$ and $4$, because $3$ divides $7 - 1$. Modulo $5$ there are none: $c^3 = 1$ and $c^4 = 1$ (Fermat's little theorem) give $c = c^4 \cdot (c^3)^{-1} = 1$. So the imitation modulo $5$ produces only the $5$ translations, a group of order $5$, not $15$.
+
+  The lesson proves that this is the whole story for every pair of primes $p < q$: a non-abelian group of order $pq$ exists exactly when $p$ divides $q - 1$, and then there is only one.
+
+  </details>
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 104
+  last: 131
+references: []

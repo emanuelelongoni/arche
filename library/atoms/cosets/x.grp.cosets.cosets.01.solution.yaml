@@ -1,0 +1,27 @@
+id: x.grp.cosets.cosets.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace 0, 4, 8 \rbrace$, $\lbrace 1, 5, 9 \rbrace$, $\lbrace 2, 6, 10 \rbrace$, $\lbrace 3, 7, 11 \rbrace$. (b) $\lbrace 1, 4 \rbrace$, $\lbrace 2, 8 \rbrace$, $\lbrace 7, 13 \rbrace$, $\lbrace 11, 14 \rbrace$; and no, $\lbrace 1, 2, 4, 8 \rbrace$ is not a transversal.
+
+  (a) The multiples of $8$ modulo $12$ are $8$, $16 \equiv 4$ and $24 \equiv 0$, after which they repeat, so the subgroup is $H = \lbrace 0, 4, 8 \rbrace$. Its cosets $a + H$ for $a = 0, 1, 2, 3$ are the four sets listed. They are disjoint and together contain all $12$ residues, so by [[grp.cosets.coset]] there are no others. The group is abelian, so left and right cosets agree.
+
+  (b) The units modulo $15$ are the residues coprime to $15$: $1, 2, 4, 7, 8, 11, 13, 14$. Since $4 \cdot 4 = 16 \equiv 1$, the set $\lbrace 1, 4 \rbrace$ is closed under products and contains the inverse of each element, so it is a subgroup. Its cosets are $2 \lbrace 1, 4 \rbrace = \lbrace 2, 8 \rbrace$, $7 \lbrace 1, 4 \rbrace = \lbrace 7, 28 \rbrace = \lbrace 7, 13 \rbrace$ and $11 \lbrace 1, 4 \rbrace = \lbrace 11, 44 \rbrace = \lbrace 11, 14 \rbrace$, with the subgroup itself; these four cover the eight units. The set $\lbrace 1, 2, 4, 8 \rbrace$ contains two elements, $1$ and $4$, of one coset, and none of $\lbrace 7, 13 \rbrace$, so it is not a transversal.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 464
+  last: 483
+solves: x.grp.cosets.cosets.01
+techniques: []
+references:
+- grp.cosets.coset
+- grp.cosets.eg-residue-classes
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. Each coset is computed from the definition, and the count of elements shows
+    that the list is complete.
+  related_uses:
+  - '[[grp.cosets.eg-residue-classes]] is the same computation in $\mathbb{Z}$. The unit groups are described
+    in [[grp.zoo.units-mod-n]].'

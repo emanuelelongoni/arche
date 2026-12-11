@@ -1,0 +1,24 @@
+id: grp.series.false-maximal-chains-of-subgroups-have-equal-length.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $A_4$, with the chains
+
+  $$A_4 > C_3 > 1 \qquad\text{and}\qquad A_4 > V_4 > C_2 > 1,$$
+
+  where $C_3 = \langle (1\,2\,3) \rangle$ and $C_2 = \langle (1\,2)(3\,4) \rangle$. Neither can be refined. A subgroup strictly between $C_3$ and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]); a subgroup strictly between $V_4$ and $A_4$ would have order a multiple of $4$ dividing $12$ and strictly between $4$ and $12$ (Lagrange's theorem [[grp.cosets.lagrange]] in the subgroup and in $A_4$), and there is no such number; the other steps have prime index. The chains have lengths $2$ and $3$, and indices $4, 3$ and $3, 2, 2$, which are not rearrangements of each other. A refinement of an unrefinable chain only repeats terms, which adds steps of index $1$; so no refinements of the two chains have the same indices, in any order, and both clauses of the statement fail.
+
+  Order $12$ is the least possible, and $A_4$ is the only witness of order $12$, for both clauses. The script checks all $19$ groups of order less than $12$, which by [[grp.classification.order-up-to-15]] are all groups of those orders up to isomorphism, and all five groups of order $12$. In each of them except $A_4$, all unrefinable chains of subgroups have the same length, and also the same multiset of indices. That gives the first clause there as well: refine two chains, each until no subgroup can be inserted between consecutive distinct terms, keeping the repeated terms they already have; repeat a term of the one with fewer steps until the lengths agree. Each refined chain then consists of an unrefinable chain together with some steps of index $1$, so the two have the same length and the same indices up to order. (By a theorem of Iwasawa, not proved in this library, a finite group has all its unrefinable chains of subgroups of the same length exactly when it is supersolvable, [[grp.solvable.supersolvable-group]]; the groups of order less than $12$ all are.)
+
+  *Where the argument fails.* Run the grid on the two chains: $H_{0,2} = C_3 (A_4 \cap C_2) = C_3 C_2$, a set of $6$ elements, which is not a subgroup because $A_4$ has no subgroup of order $6$. The proof that $H_{i+1}(H_i \cap K_j)$ is a subgroup uses that $H_{i+1}$ is normal in $H_i$, and the butterfly lemma needs both normalities.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 434
+  last: 448
+refutes: grp.series.false-maximal-chains-of-subgroups-have-equal-length
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.lagrange
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.supersolvable-group

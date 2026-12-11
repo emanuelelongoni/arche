@@ -1,0 +1,49 @@
+id: x.grp.actions.orbit-counting.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  *Background.* $|G| = (p^2 - 1)(p^2 - p) = p(p - 1)^2 (p + 1)$, and $G$ is transitive on the non-zero vectors ([[x.grp.actions.orbit-stabiliser.14]], parts (a) and (c)). In brief: an invertible matrix is the same as an ordered basis, its two columns, and there are $p^2 - 1$ choices of a non-zero first column and then $p^2 - p$ of a second column off the line of the first; and any non-zero vector $v$ is the first column of an invertible matrix, which sends $e_1$ to $v$. There are $p + 1$ lines: each of the $p^2 - 1$ non-zero vectors spans one, and each line contains $p - 1$ of them.
+
+  (a) *Vectors:* $2$ orbits, the zero vector alone and the non-zero vectors. *Lines:* $1$ orbit, since $G$ carries any non-zero vector to any other. *Pairs of lines:* $2$ orbits. Pairs $(L, L)$ form one orbit, by the previous sentence. If $L \ne M$, choose $u$ spanning $L$ and $v$ spanning $M$; then $u, v$ is a basis, and the matrix with columns $u, v$ is invertible and carries the pair of coordinate lines to $(L, M)$. So the pairs of distinct lines form one orbit too.
+
+  (b) By [[grp.actions.orbit-counting]] and part 1 of [[grp.actions.orbits-on-pairs]]: the average number of vectors fixed by $g$ is $2$; the average of $\ell(g)$ is $1$; and the average of $\ell(g)^2$ is $2$. So $\sum_g \ell(g) = |G|$ and $\sum_g \ell(g)^2 = 2|G|$.
+
+  (c) A line spanned by $v$ is carried to itself by $g$ exactly when $gv = \lambda v$ for some $\lambda$, that is when $v$ is an eigenvector. If $g$ carries three distinct lines to themselves, two of them are spanned by a basis $u, v$ with $gu = \lambda u$, $gv = \mu v$, and the third by $u + cv$ with $c \ne 0$, after scaling. Then $g(u + cv) = \lambda u + c\mu v$ must be a multiple of $u + cv$, which forces $\lambda = \mu$; so $g = \lambda I$, a scalar matrix, and it carries all $p + 1$ lines to themselves. There are $p - 1$ scalar matrices.
+
+  Let $n_0, n_1, n_2$ be the numbers of non-scalar $g$ with $\ell(g) = 0, 1, 2$. Then
+
+  $$\begin{aligned} n_0 + n_1 + n_2 &= |G| - (p - 1), \\ n_1 + 2 n_2 &= |G| - (p - 1)(p + 1), \\ n_1 + 4 n_2 &= 2|G| - (p - 1)(p + 1)^2 . \end{aligned}$$
+
+  Subtracting the second line from the third: $2 n_2 = |G| - (p^2 - 1)p$, so $n_2 = \tfrac{1}{2} p (p^2 - 1)(p - 2)$. Then $n_1 = |G| - (p^2 - 1) - 2 n_2 = (p^2 - 1)(p - 1)$, and finally
+
+  $$n_0 = \frac{p^2 (p - 1)^2}{2} .$$
+
+  For $p = 2$ this is $2$: $GL_2(\mathbb{F}_2)$ permutes the $3$ lines as $S_3$ permutes three points, and the two elements of order $3$ fix no line. For $p = 3$ it is $18$ of the $48$ elements.
+
+  *What else a reader might find.* The elements with $\ell(g) = 0$ are those whose characteristic polynomial has no root in $\mathbb{F}_p$. (For this, take as known that the eigenvalues of $g$ in $\mathbb{F}_p$ are the roots of its characteristic polynomial.) Such a polynomial is monic, quadratic and irreducible, and there are $(p^2 - p)/2$ of them; so the count says that, on average, each is the characteristic polynomial of $p^2 - p$ elements of $G$. In fact each is the characteristic polynomial of exactly $p^2 - p$ elements, as a direct count for $p = 2, 3, 5, 7$ shows; proving that for every $p$ needs a separate argument, for instance that the elements with a given such polynomial form one conjugacy class, with a centraliser of order $p^2 - 1$. Counting $n_1$ and $n_2$ directly, by eigenvalues, gives the same numbers, which is a check.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 775
+  last: 810
+solves: x.grp.actions.orbit-counting.13
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.act-on-lines]], [[tech.count-orbits-by-averaging]].'
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.act-on-lines]], [[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs
+- grp.linear.order-of-gl
+- grp.linear.projective-groups
+- tech.act-on-lines
+- tech.count-orbits-by-averaging
+- x.grp.actions.orbit-stabiliser.14
+annotations:
+  technique_note:
+  - '[[tech.act-on-lines]], [[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - The action on lines is the subject of [[grp.linear.projective-groups]]; its being transitive on ordered
+    pairs of distinct lines is what part 3 of [[grp.actions.orbits-on-pairs]] detects. The order of $G$
+    is [[grp.linear.order-of-gl]].

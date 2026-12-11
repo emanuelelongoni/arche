@@ -1,0 +1,36 @@
+id: x.grp.nilpotent.frattini-subgroup.05.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) $\Phi(G)$ is normal ([[grp.nilpotent.frattini-subgroup-definition]]). By part 2 of [[grp.nilpotent.frattini-supplement]], a normal subgroup has no proper supplement exactly when it lies in $\Phi(G)$. That applies to $\Phi(G)$ itself, and it says that every other such subgroup is inside $\Phi(G)$.
+
+  (b) *Witness.* $G = \mathbb{Z}/8$. Then $\Phi(G) = \langle 2 \rangle$ is cyclic of order $4$, and its Frattini subgroup is $\langle 4 \rangle$, of order $2$.
+
+  (c) *Witness.* $G = S_4$, whose Frattini subgroup is trivial ([[grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3]]), and $H = \langle (1\,2\,3\,4), (1\,3) \rangle$, a copy of $D_4$, whose Frattini subgroup has order $2$. A subgroup $H = \langle (1\,2\,3\,4) \rangle$ of order $4$ works as well.
+
+  (d) By part 2 of [[grp.nilpotent.frattini-of-normal-subgroup]], $\Phi(N) \le \Phi(G) = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 608
+  last: 634
+solves: x.grp.nilpotent.frattini-subgroup.05
+techniques: []
+references:
+- grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+- grp.nilpotent.false-frattini-monotone
+- grp.nilpotent.fitting-of-frattini-free
+- grp.nilpotent.frattini-of-normal-subgroup
+- grp.nilpotent.frattini-subgroup-definition
+- grp.nilpotent.frattini-supplement
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (d) apply two theorems of the lesson; parts (b) and (c) are
+    settled by witnesses.
+  related_uses:
+  - 'The witness of smallest order for (c) is the group of order $20$ in [[grp.nilpotent.false-frattini-monotone]].
+    Solvable groups with trivial Frattini subgroup are studied in [[grp.nilpotent.fitting-of-frattini-free]].
+    For (b): the series $G \ge \Phi(G) \ge \Phi(\Phi(G)) \ge \dots$ of a finite group reaches the trivial
+    group, since each term other than $\lbrace e \rbrace$ is strictly smaller than the one before.'

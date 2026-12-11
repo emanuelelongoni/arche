@@ -1,0 +1,38 @@
+id: x.grp.foundations.binary-operations.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** On $\lbrace p, q, r \rbrace$ let $x \ast y = y$ when $x$ is $p$ or $q$, and $r \ast y = r$:
+
+  | $\ast$ | $p$ | $q$ | $r$ |
+  |---|---|---|---|
+  | $p$ | $p$ | $q$ | $r$ |
+  | $q$ | $p$ | $q$ | $r$ |
+  | $r$ | $r$ | $r$ | $r$ |
+
+  No such operation can have a right neutral element.
+
+  *Associative.* If $x$ is $p$ or $q$, then $(x \ast y) \ast z = y \ast z$ and $x \ast (y \ast z) = y \ast z$. If $x = r$, both sides are $r$, since $r \ast w = r$ for every $w$.
+
+  *Exactly two left neutral elements.* The rows of $p$ and $q$ repeat the column labels; the row of $r$ does not.
+
+  *No right neutral element,* here or in any operation with two different left neutral elements $l \ne l'$: by [[grp.foundations.neutral-element-unique]] a right neutral element $r$ would satisfy $l = r$ and $l' = r$, so $l = l'$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 611
+  last: 638
+solves: x.grp.foundations.binary-operations.05
+techniques: []
+references:
+- grp.foundations.false-left-neutral-element-is-unique
+- grp.foundations.neutral-element-unique
+annotations:
+  technique_note:
+  - None from the registry. The example is built by giving two rows the left-neutral pattern and making
+    the third row constant so that associativity is quick to check; the second part applies the proposition.
+  related_uses:
+  - The operation $a \ast b = b$ ([[grp.foundations.false-left-neutral-element-is-unique]]) has every
+    element left neutral. A semigroup with a left neutral element and right inverses need not be a group
+    (lesson 3, `grp.foundations.false-left-identity-with-right-inverses`), and the witness there is of
+    the same kind.

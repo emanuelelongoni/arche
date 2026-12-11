@@ -1,0 +1,14 @@
+id: grp.abelian.false-irredundant-generating-set-is-smallest.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $C_6 = \langle g \rangle$ and the set $\lbrace g^2, g^3 \rbrace$. It generates, since $g^3 (g^2)^{-1} = g$. Neither element alone generates: $\langle g^2 \rangle$ has order $3$ and $\langle g^3 \rangle$ has order $2$. So no element can be removed, yet $d(C_6) = 1$. No smaller group is a witness: in a cyclic group of order at most $5$ and in $V_4$ every such set has $d(G)$ elements, and also in $S_3$, the only other group of order at most $6$ (checked by the script).
+
+  *Where the argument fails.* In a vector space, a spanning set from which nothing can be removed is linearly independent: a relation $c_1 v_1 + \cdots + c_k v_k = 0$ with $c_1 \ne 0$ can be divided by $c_1$ to express $v_1$ through the others, and then $v_1$ could be removed. Independent spanning sets are bases, and all bases have the same size. In $C_6$, written additively as $\mathbb{Z}/6$ with $g = 1$, the set $\lbrace 2, 3 \rbrace$ satisfies the relation $3 \cdot 2 + 2 \cdot 3 = 0$ with both coefficients non-zero modulo $6$, but neither $3$ nor $2$ is invertible modulo $6$, so the relation cannot be solved for either element. The set is neither independent nor shortenable. Carrying "minimal spanning sets are bases" over from vector spaces fails at this division. It does carry over to $C_p^n$, which is a vector space over the field with $p$ elements.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 313
+  last: 321
+refutes: grp.abelian.false-irredundant-generating-set-is-smallest
+references: []

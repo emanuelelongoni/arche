@@ -1,0 +1,38 @@
+id: x.grp.order.sets-families-multisets.20.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Writing multiplicities as exponents:
+
+  - $C_8$: $\lbrace\!\lbrace 1, 2, 4^2, 8^4 \rbrace\!\rbrace$: in a cyclic group of order $8$ there are $\varphi(d)$ elements of order $d$ for each $d$ dividing $8$.
+  - $C_4 \times C_2$: $\lbrace\!\lbrace 1, 2^3, 4^4 \rbrace\!\rbrace$: the order of a pair is the larger of the orders of its entries, and the pairs with both entries of order at most $2$ are the $2 \cdot 2 = 4$ pairs from $\lbrace 0, 2 \rbrace \times C_2$.
+  - $C_2 \times C_2 \times C_2$: $\lbrace\!\lbrace 1, 2^7 \rbrace\!\rbrace$.
+  - $D_4$: $\lbrace\!\lbrace 1, 2^5, 4^2 \rbrace\!\rbrace$: the quarter turns have order $4$; the half turn and the four reflections have order $2$.
+  - $Q_8$: $\lbrace\!\lbrace 1, 2, 4^6 \rbrace\!\rbrace$: $-1$ has order $2$, and $\pm i, \pm j, \pm k$ have order $4$.
+
+  (b) The five multisets are different. An isomorphism preserves the order of each element, so isomorphic groups have the same $\omega$; hence no two of these five groups are isomorphic. Every group of order $8$ is isomorphic to one of them ([[grp.classification.order-8]]), so among groups of order $8$, $\omega$ determines the group. The set of element orders does not: $C_4 \times C_2$, $D_4$ and $Q_8$ all have the set $\lbrace 1, 2, 4 \rbrace$.
+
+  (c) $C_4 \times C_4$ and $C_2 \times Q_8$. In $C_4 \times C_4$ the elements of order at most $2$ are the $4$ pairs with entries in $\lbrace 0, 2 \rbrace$, and the other $12$ have order $4$: $\omega = \lbrace\!\lbrace 1, 2^3, 4^{12} \rbrace\!\rbrace$. In $C_2 \times Q_8$ the order of $(a, q)$ is the least common multiple of the orders of $a$ and $q$, so it is at most $2$ exactly when $q = \pm 1$: $4$ elements, and the other $12$ have order $4$. The same $\omega$. The first group is abelian and the second is not ($ij \ne ji$ in $Q_8$), so they are not isomorphic.
+
+  (d) *A conjecture to test.* For abelian groups the multiset is enough: two finite abelian groups with the same $\omega$ are isomorphic. This is true, and the proof uses the structure theorem: the number of elements of order dividing $p^k$, for each prime power, determines the invariants ([[grp.abelian.finite-structure]]). *Other pairs.* $C_8 \times C_2$ and the modular group of order $16$, $\langle a, b : a^8 = b^2 = e,\ bab^{-1} = a^5 \rangle$, also share $\omega$. *A sharper invariant.* Counting, for each $d$, the solutions of $x^d = e$ is the same information as $\omega$; a finer invariant is needed to separate the groups in (c) from each other, such as the centre (all of $C_4 \times C_4$, of order $4$ in $C_2 \times Q_8$).
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 901
+  last: 931
+solves: x.grp.order.sets-families-multisets.20
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.finite-structure
+- grp.actions.class-equation
+- grp.classification.order-8
+- grp.foundations.order-invariants
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Counting elements of each order is the method of [[grp.classification.order-8]] and of [[grp.foundations.order-invariants]].
+    The multiset of class sizes plays the same role for conjugacy ([[grp.actions.class-equation]]).

@@ -1,0 +1,40 @@
+id: x.grp.pgroups.elementary-abelian.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False. (e) True. (f) True.
+
+  (a) $C_4 = \mathbb{Z}/4$ is an abelian $2$-group with $2 \cdot 1 \ne 0$; by Exercise 5(a) it carries no such structure.
+
+  (b) $\lbrace (0,0), (2,0) \rbrace$: all three subgroups of order $4$ contain $(2, 0)$ ([[grp.pgroups.eg-c4-times-c2-not-elementary]]).
+
+  (c) A subgroup of an abelian group with $x^p = e$ for all $x$ is abelian with the same property. A quotient $E/W$ is abelian and $(xW)^p = x^p W = W$.
+
+  (d) $G = C_4$ and $N = \lbrace 0, 2 \rbrace$: $N \cong C_2$ and $G/N \cong C_2$, but $C_4$ has an element of order $4$.
+
+  (e) In $E_1 \times E_2$, $(x, y)^p = (x^p, y^p) = (e, e)$, and a product of abelian groups is abelian.
+
+  (f) An elementary abelian $p$-group of order $p^n$ is isomorphic to $C_p^n$ ([[grp.pgroups.elementary-abelian-classification]]), and the order $p^n$ determines both $p$ and $n$ when $n \ge 1$ (for order $1$ both groups are trivial).
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 681
+  last: 713
+solves: x.grp.pgroups.elementary-abelian.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a), (b) and (d): $C_4$ is the smallest abelian
+    $2$-group that is not elementary abelian, and $C_4 \times C_2$ is the smallest non-cyclic one.'
+references:
+- grp.pgroups.eg-c4-times-c2-not-elementary
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.frattini-of-p-group
+- grp.products.complement
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a), (b) and (d): $C_4$ is the smallest abelian $2$-group
+    that is not elementary abelian, and $C_4 \times C_2$ is the smallest non-cyclic one.'
+  related_uses:
+  - 'In (d) an extension of $C_2$ by $C_2$ can be $C_4$: extensions are studied in [[grp.products.complement]].
+    Part (c) is used for the Frattini quotient in [[grp.pgroups.frattini-of-p-group]].'

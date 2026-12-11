@@ -1,0 +1,22 @@
+id: x.grp.products.direct-product.13
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 13.** Here is a "proof" that every normal subgroup $N$ of $G \times H$ is a product $A \times B$ of a normal subgroup $A$ of $G$ and a normal subgroup $B$ of $H$. Exactly one step is wrong. Which, and why? Give a witness to show the claim is false.
+
+  1. Let $A = p_1(N)$ and $B = p_2(N)$.
+  2. $A$ is normal in $G$: if $a = p_1(x)$ with $x \in N$ and $g \in G$, then $g a g^{-1} = p_1\big((g, e)\, x\, (g, e)^{-1}\big)$, and $(g, e)\, x\, (g, e)^{-1} \in N$ because $N$ is normal.
+  3. In the same way $B$ is normal in $H$.
+  4. $N \subseteq A \times B$, since each $x \in N$ equals $(p_1(x), p_2(x))$.
+  5. Conversely, let $(a, b) \in A \times B$. Since $a \in A$, the pair $(a, e)$ lies in $N$; since $b \in B$, the pair $(e, b)$ lies in $N$.
+  6. So $(a, b) = (a, e)(e, b) \in N$, and $N = A \times B$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 856
+  last: 880
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

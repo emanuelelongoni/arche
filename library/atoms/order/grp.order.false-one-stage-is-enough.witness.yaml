@@ -1,0 +1,15 @@
+id: grp.order.false-one-stage-is-enough.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $C_3 = \langle g \rangle$ the map sends $\lbrace g \rbrace$ to $\lbrace g, g^2 \rbrace$, and that to $\lbrace g, g^2, e \rbrace = C_3$. So it is not idempotent. In $S_3$, the product $\langle (1\,2) \rangle \langle (1\,3) \rangle = \lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ has four elements, and the union of the conjugates of $\langle (1\,2) \rangle$ is $\lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, also four; a subgroup of $S_3$ has order dividing $6$ ([[grp.cosets.lagrange]]), so neither is a subgroup.
+
+  *Where the argument fails.* One stage produces products of two elements; the closure needs products of any length. The stages stop only when a stage adds nothing, which may take several steps or infinitely many (Exercise 3).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 509
+  last: 517
+refutes: grp.order.false-one-stage-is-enough
+references:
+- grp.cosets.lagrange

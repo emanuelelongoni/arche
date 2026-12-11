@@ -1,0 +1,258 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.free.free-products",
+    "title": "The free product, its normal form and its universal property",
+    "cluster": "grp.free",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The definition of a free product is a statement about homomorphisms; every proof uses that a homomorphism preserves products, inverses and the identity, and that its image is a subgroup."
+      },
+      {
+        "id": "grp.foundations.check-on-generators",
+        "reason": "Each uniqueness argument (the proof of the universal property of the group of reduced sequences, the proofs about retractions, the solutions of Exercises 4 and 12) uses that two homomorphisms agreeing on a generating set are equal."
+      },
+      {
+        "id": "grp.foundations.symmetric-group-of-set",
+        "reason": "Proof A of the normal form theorem makes each factor act by permutations of the set of reduced sequences and works inside the group of all permutations of that set."
+      },
+      {
+        "id": "grp.free.words-over-an-alphabet",
+        "reason": "Sequences are words over the alphabet of all letters of the factors; length, concatenation and subwords are taken from there."
+      },
+      {
+        "id": "grp.free.rewriting-system",
+        "reason": "The steps \"delete an identity letter\" and \"merge two neighbours of one factor\" are a rewriting system on sequences; the words terminating, locally confluent and irreducible are used as defined there."
+      },
+      {
+        "id": "grp.free.confluence-lemma",
+        "reason": "Proof B of the normal form theorem checks termination and local confluence and then quotes the lemma for the uniqueness of the reduced form."
+      },
+      {
+        "id": "grp.free.reduced-words",
+        "reason": "The normal form theorem is the analogue of the uniqueness of reduced words; its two proofs are compared with the two proofs there, and the example on free groups matches reduced sequences in a free product of infinite cyclic groups with reduced words."
+      },
+      {
+        "id": "grp.free.free-group",
+        "reason": "The corollaries of the presentation theorem and Exercise 12 identify free products of free groups with free groups, using the universal property of a free group."
+      },
+      {
+        "id": "grp.free.presentation",
+        "reason": "The presentation theorem is about groups <X | R>; the notation, the value of a word and the generators of a presented group are taken from there and from grp.free.presentation-is-largest-model."
+      },
+      {
+        "id": "grp.free.von-dyck",
+        "reason": "The proof of the presentation theorem defines every homomorphism out of a presented group by choosing images of generators and checking relators, and uses that the value of a word goes to the value of the word at the images."
+      },
+      {
+        "id": "grp.free.cyclic-and-abelian-presentations",
+        "reason": "Proof A of the theorem on the infinite dihedral group and the corollary on free products of cyclic groups use that <a | a^n> is cyclic of order n and <a | > is infinite cyclic."
+      },
+      {
+        "id": "grp.free.infinite-dihedral-presentation",
+        "reason": "Proof A of the theorem on the infinite dihedral group quotes the presentation <s, t | s^2, t^2> of the group of maps x -> x + n, x -> n - x of the integers; the notation tau_n, rho_n and the composition rules are taken from there."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The group C_2 * C_2 is identified with the infinite dihedral group as defined there."
+      },
+      {
+        "id": "grp.free.cyclically-reduced-word",
+        "reason": "The cyclically reduced sequences of this lesson are modelled on cyclically reduced words; the proof of the theorem on elements of finite order is compared with the proof that free groups are torsion-free."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The theorem on the factors maps G * H onto G x H; the pair, a non-example and two false statements compare the free product with the direct product."
+      },
+      {
+        "id": "grp.cosets.normal-closure",
+        "reason": "The theorem on the factors identifies the kernel of the retraction onto G with the normal closure of the image of H."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Used to pass from a surjective homomorphism with known kernel to an isomorphism of a quotient, in the theorem on the factors, the theorem on the infinite dihedral group and the solutions of Exercises 8, 13 and 17."
+      },
+      {
+        "id": "grp.homs.quotient-universal-property",
+        "reason": "Proof A of the theorem on the factors (statement 3) factors the retraction through the quotient by the normal closure of the other factor."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "Statement 5 of the normal form theorem and Proof B of the theorem on the infinite dihedral group show that a homomorphism is injective by showing that its kernel is trivial."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "Proof A of the normal form theorem is an action of each factor on the reduced sequences; Proof B of the theorem on the infinite dihedral group lets C_2 * C_2 act on the rational numbers."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "The solution of Exercise 13 (parts d and e) counts Sylow 3-subgroups in a group of order 12 or 24; nothing on the default route through the Statements and Proofs uses it."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-normal-forms",
+      "tech.diamond-lemma",
+      "tech.universal-property-uniqueness",
+      "tech.retract-onto-a-factor",
+      "tech.define-on-generators-and-check-relations",
+      "tech.cyclically-reduce-first",
+      "tech.play-ping-pong",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.detect-in-a-concrete-model",
+      "tech.distinguish-by-an-invariant",
+      "tech.abelianise",
+      "tech.rewrite-to-a-normal-form",
+      "tech.narrow-the-sylow-count",
+      "tech.do-linear-algebra-over-fp",
+      "tech.count-elements-by-order",
+      "tech.let-the-group-act",
+      "tech.extend-from-a-free-basis"
+    ],
+    "connections": [
+      {
+        "from": "grp.free.free-product-normal-form",
+        "rel": "generalises",
+        "to": "grp.free.reduced-words",
+        "reason": "For a family of infinite cyclic groups, one for each symbol x, a reduced sequence is a list of non-zero powers of symbols with neighbouring symbols different, which is a reduced word with its runs of equal letters collected; the uniqueness of the reduced sequence is then the uniqueness of the reduced word."
+      },
+      {
+        "from": "grp.free.free-product-normal-form.proof-van-der-waerden-action",
+        "rel": "same-idea-as",
+        "to": "grp.free.reduced-words.proof-van-der-waerden-action",
+        "reason": "Both let the pieces of a word act on the set of normal forms and recover a normal form r as the image of the empty one under the permutation that r spells; here a whole factor acts at once, by multiplying into the first term."
+      },
+      {
+        "from": "grp.free.free-product-normal-form.proof-diamond-lemma",
+        "rel": "same-idea-as",
+        "to": "grp.free.reduced-words.proof-diamond-lemma",
+        "reason": "Both check that two one-step rewrites can be rejoined and conclude by termination; here the overlap of two merges is rejoined by the associative law of a factor, where for free groups the overlapping deletions gave equal words."
+      },
+      {
+        "from": "grp.free.free-product",
+        "rel": "contrasts-with",
+        "to": "grp.products.direct-product",
+        "reason": "A pair of homomorphisms out of G and H combines to one out of G x H only when the two images commute elementwise, and to one out of G * H always; a pair of homomorphisms into G and H always combines to one into G x H."
+      },
+      {
+        "from": "grp.free.free-product-presentation",
+        "rel": "generalises",
+        "to": "grp.free.free-group",
+        "reason": "With no relators the theorem says F(X) * F(Y) is free on the disjoint union of X and Y, so a free group on X is the free product of infinite cyclic groups, one for each element of X."
+      },
+      {
+        "from": "grp.free.infinite-dihedral-as-free-product",
+        "rel": "uses",
+        "to": "grp.free.infinite-dihedral-presentation",
+        "reason": "Proof A is the presentation theorem for C_2 = <s | s^2> twice, followed by the presentation <s, t | s^2, t^2> of the infinite dihedral group."
+      },
+      {
+        "from": "grp.free.torsion-in-free-products",
+        "rel": "generalises",
+        "to": "grp.free.free-groups-torsion-free",
+        "reason": "Both conjugate an element to a cyclically reduced form whose powers are reduced as written; when every factor is infinite cyclic no factor has an element of finite order other than e, and the theorem says the free group is torsion-free."
+      },
+      {
+        "from": "grp.free.ping-pong-for-free-products",
+        "rel": "uses",
+        "to": "grp.free.free-product-normal-form",
+        "reason": "The ping-pong lemma verifies the hypothesis of statement 5 (no non-empty reduced sequence has value e) by following a point through the terms of the sequence."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/free_products.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 5,
+        "open": 0,
+        "note": "Mathematical audit and SageMath checks of finite quotient census and dihedral kernels."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 87,
+      "last": 93,
+      "text": "# The free product, its normal form and its universal property\n\nThroughout, $(G_i)_{i \\in I}$ is a family of groups indexed by a set $I$; the identity of each group is written $e$. Most of the lesson can be read with two groups $G$ and $H$ in place of the family, and the examples have two factors. A homomorphism is as in [[grp.homs.homomorphism]]. The free group $F(X)$, reduced words and their reduced form $\\rho$ are as in [[grp.free.free-group]] and [[grp.free.reduced-words]]; presentations $\\langle X \\mid R \\rangle$ are as in [[grp.free.presentation]].\n\n## Two cases first"
+    },
+    {
+      "first": 114,
+      "last": 115,
+      "text": "## Statements"
+    },
+    {
+      "first": 208,
+      "last": 209,
+      "text": "## Proofs"
+    },
+    {
+      "first": 446,
+      "last": 447,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 583,
+      "last": 586,
+      "text": "## Exercises\n\nIn the exercises $C_2 \\ast C_3$ is written with $C_2 = \\lbrace e, a \\rbrace$ and $C_3 = \\lbrace e, b, b^2 \\rbrace$; $C_2 \\ast C_2$ with $\\lbrace e, s \\rbrace$ and $\\lbrace e, t \\rbrace$; and $\\mathbb{Z} \\ast C_2$ with $\\mathbb{Z} = \\lbrace x^n : n \\in \\mathbb{Z} \\rbrace$ and $C_2 = \\lbrace e, c \\rbrace$. In $G \\ast H$ the elements of $G$ and $H$ are identified with their images, so $g$ also stands for $\\iota_G(g)$."
+    },
+    {
+      "first": 1023,
+      "last": 1091,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-normal-forms]]: let the group act on its normal forms.** To show that different normal forms are different elements, make each generating piece act on the set of normal forms and check that the element spelled by a normal form carries the empty form to that form. Used here in Proof A of the normal form theorem, where a whole factor $G_i$ acts at once and writing a reduced sequence as $\\langle h; r \\rangle$ makes the action a left multiplication. Where else: [[grp.free.reduced-words.proof-van-der-waerden-action]] for free groups; [[grp.free.quaternion-presentation.proof-act-on-the-normal-forms]] for a finite presented group; Cayley's theorem [[grp.permutations.cayley]] is the same action for a group already known.\n\n**[[tech.diamond-lemma]]: join two one-step rewrites.** To show a terminating rewriting system has unique irreducible forms, show that any two single steps on one element can be continued to a common element. Used here in Proof B of the normal form theorem and in Exercise 11. Where else: [[grp.free.reduced-words.proof-diamond-lemma]]; the lemma itself is [[grp.free.confluence-lemma]], and [[grp.free.false-local-confluence-suffices]] shows why termination is needed.\n\n**[[tech.universal-property-uniqueness]]: identify a group by what it receives.** To show that a group is the free product (or free group, or product) one expects, check that it has the universal property; two groups with the same universal property are isomorphic by exactly one isomorphism compatible with the canonical maps. Used here in the proof of [[grp.free.free-product-unique]], in the proof of the presentation theorem, in statement 4 of the normal form theorem and in Exercises 4, 12 and 15. Where else: [[grp.free.free-group-unique]]; [[grp.products.product-universal-property]]; [[grp.homs.quotient-universal-property]]. This technique is proposed in the cluster's `proposals.yaml`.\n\n**[[tech.retract-onto-a-factor]]: map back onto the piece.** To show that a piece embeds in a larger group and to compute modulo the rest, build a homomorphism from the larger group back onto the piece that restricts to the identity on it. Used here in Proof A of the theorem on the factors (injectivity, trivial intersection, the kernel as a normal closure, the map to the direct product) and in Exercise 10(b). Where else: the projections of a direct product restricted to a factor ([[grp.products.direct-product]]); a semidirect product $N \\rtimes H$ retracts onto $H$ ([[grp.products.semidirect-product]]); a free group $F(X \\cup Y)$ retracts onto $F(X)$ by killing $Y$ ([[grp.free.maps-between-free-groups]]). This technique is proposed in the cluster's `proposals.yaml`; its nearest registered neighbour is [[tech.split-with-a-section]], which is the same pair of maps read from the other side.\n\n**[[tech.define-on-generators-and-check-relations]]: von Dyck's theorem as a habit.** Used here in the proof of the presentation theorem (twice: for the maps $j_i$ and for the induced map), in Exercise 13 (order $6$) and in Exercise 17 (the map from $D_m$). Where else: [[grp.free.von-dyck]] and every recognition of a presented group in [[grp.free.presentation-recognition]].\n\n**[[tech.cyclically-reduce-first]]: conjugate until the ends cannot combine.** Before asking about the order of an element, conjugate it to a cyclically reduced form, whose powers are reduced as written. Used here in the proof of [[grp.free.torsion-in-free-products]] and in Exercises 2, 9, 16 and 18. Where else: [[grp.free.free-groups-torsion-free]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.commuting-elements]].\n\n**[[tech.play-ping-pong]]: follow a point through the word.** Find disjoint sets such that each non-identity element of one factor throws the other set into its own; then a non-empty reduced sequence moves a point outside both sets, so it is not the identity. Used here in Proof B of [[grp.free.infinite-dihedral-as-free-product]]. Where else: [[grp.free.ping-pong]], [[grp.free.ping-pong-for-free-products]], [[grp.free.sanov-subgroup]], [[grp.free.psl2z-is-free-product]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is where the generators go.** Used here in Exercises 3, 5, 8 and 13: a homomorphism out of $C_m \\ast C_n$ is a pair $(x, y)$ with $x^m = y^n = e$, and nothing else. Where else: [[grp.homs.homs-from-cyclic]], [[grp.free.homs-out-of-a-presentation]].\n\n**[[tech.rewrite-to-a-normal-form]], used to tell elements apart.** Used here in Exercises 6, 7 and 17: two elements are compared through their reduced sequences, or through the forms $r^k s^\\epsilon$. Where else: [[grp.free.free-group-small-rank]], [[grp.free.dihedral-presentation]].\n\n**[[tech.abelianise]] and [[tech.distinguish-by-an-invariant]].** A homomorphism to $\\mathbb{Z}/2$ separates the two classes of involutions in Exercise 8 and lists the subgroups of index $2$; exponent sums describe the kernel in Exercise 16(b); counts of homomorphisms tell free products apart in Exercise 18. Where else: [[grp.free.rank]], [[grp.free.invariants-from-presentations]].\n\n**[[tech.detect-in-a-concrete-model]].** The examples map $C_2 \\ast C_3$ to $S_3$ and $C_6$ and $C_2 \\ast C_2$ to the symmetries of $\\mathbb{Z}$; the false statement [[grp.free.false-trivial-intersection-and-generation-suffice]] is a model that is too small. Where else: [[grp.free.presentation-recognition]].\n\n**Used once each.** [[tech.narrow-the-sylow-count]] and [[tech.let-the-group-act]] in Exercise 13, where a group of order $12$ or $24$ acts on its Sylow $3$-subgroups (where else: [[grp.sylow.counting]], [[grp.sylow.simple-embeds-in-alternating]]); [[tech.do-linear-algebra-over-fp]] in Exercise 10(d) (where else: [[grp.free.free-group-needs-rank-generators]]); [[tech.count-elements-by-order]] in Exercise 5, for the numbers of solutions of $x^2 = e$ and $y^3 = e$ (where else: [[grp.free.homs-out-of-a-presentation]]); [[tech.extend-from-a-free-basis]] in Exercise 12, for the homomorphisms out of $\\mathbb{Z}$ (where else: [[grp.free.universal-property]]).\n\nExercises 1 and 14 use none of these; each says so in its solution.\n\n## Connections\n\n- **What the lesson uses.** From this cluster: words over an alphabet and rewriting systems ([[grp.free.words-over-an-alphabet]], [[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]) for the normal form; von Dyck's theorem ([[grp.free.von-dyck]]) for the presentation theorem; the presentation of the infinite dihedral group ([[grp.free.infinite-dihedral-presentation]]) for Proof A of the last theorem. From elsewhere: homomorphisms, generation, normal closures, quotients and the first isomorphism theorem.\n- **What it generalises.** The normal form theorem generalises the uniqueness of reduced words ([[grp.free.reduced-words]]), and both of its proofs are the proofs given there, carried from letters to factors. The free group on $X$ is the free product of infinite cyclic groups, one for each element of $X$ ([[grp.free.free-product-presentation]], consequence (a)); the theorem on elements of finite order then specialises to [[grp.free.free-groups-torsion-free]].\n- **What it contrasts with.** The direct product ([[grp.products.direct-product]]). Both have a universal property, with the arrows in opposite directions: pairs of homomorphisms *into* $G$ and $H$ combine to one into $G \\times H$ ([[grp.products.product-universal-property]]); pairs of homomorphisms *out of* $G$ and $H$ combine to one out of $G \\ast H$. The canonical map $G \\ast H \\to G \\times H$ is onto, and its kernel is free ([[grp.free.kernel-of-free-product-to-direct-product]]).\n- **What uses it.** The ping-pong lemma for free products ([[grp.free.ping-pong-for-free-products]]) verifies condition (b) of statement 5 of the normal form theorem; [[grp.free.psl2z-is-free-product]] identifies $C_2 \\ast C_3$ with a group of matrices up to sign; [[grp.free.free-product-contains-free-group]] finds free subgroups of rank $2$ in free products; the mixed sheet returns to the kernel of $G \\ast H \\to G \\times H$.\n- **What it is easily confused with.** A free product of finite groups is not finite; elements of finite order need not lie in the factors, only in their conjugates; subgroups are not free products of subgroups of the factors; generation and trivial intersection do not make a free product; a free product of cyclic groups is not a free group unless the factors are infinite. Each is a false statement above with a witness.\n- **Stated without proof, and not used.** The subgroup theorem of Kurosh (every subgroup of a free product is a free product of a free group and of conjugates of subgroups of the factors), the theorem of Grushko ($d(G \\ast H) = d(G) + d(H)$), and the theorem of Baer and Levi (no group is both a non-trivial free product and a non-trivial direct product). None has a unit in the library at the time of writing.\n- **Outside group theory.** One connection is known to the writer and is not developed: in topology, the fundamental group of two spaces joined at one point is the free product of their fundamental groups. The library has fundamental groups only as a picture, in [[grp.free.eg-fundamental-groups-stated-without-proof]], and this fact is not stated there. No other connection outside group theory was looked for.\n\n## Check record\n\n**Mathematical audit, 10 December 2026.** Re-derived the normal form and torsion arguments and the exercise solutions. Ran the existing Python check and an independent SageMath census of the small quotients and dihedral kernels. The writer's doubts are in `notes/11-free-products.writer.md`.\n\n**What the script checks.** `checks/free_products.py` runs in a few seconds and recomputes concrete claims; it proves no general statement. It implements sequences over a family of small groups, the two kinds of step, an exhaustive search for all irreducible forms of a sequence, the action $\\sigma$ of Proof A, the product, inverse, powers and cyclic reduction of reduced sequences, permutation groups, and an enumeration of the regular permutation actions of $C_2 \\ast C_3$ of a given degree. It asserts:\n\n- [[grp.free.pair-commuting-pairs-and-all-pairs]]: the counts $4$, $16$, $10$ in $S_3$, the products $(1\\,2)(2\\,3)$ and $(2\\,3)(1\\,2)$, and the value of $ststs$.\n- The six examples: every product, inverse and chain of steps shown; the counts of reduced sequences by length; the table of images of alternating words, for all words of length at most $14$, and the path of the point $\\tfrac13$; the values in $S_3$ and $C_6$; the table of orders in $C_2 \\ast C_3$ for all reduced sequences of length at most $8$; that no homomorphism $V_4 \\to S_3$ sends the two generators to $(1\\,2)$ and $(2\\,3)$, by listing all maps.\n- [[grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong]]: for every alternating word of length at most $14$, the position of the point $\\tfrac13$ after each letter (in $A$ after $s$, in $B$ after $t$), and that the images of these words in the group of maps $x \\mapsto \\pm x + c$ are pairwise different.\n- The false statements, except the last: the lengths of $(st)^n$ for $n \\le 11$, $(sts)^2 = e$, the non-commuting pairs, the orders used, and the value of $[a, b, a, b]$ in $S_3$.\n- Exercises 1, 2, 3, 5, 9, 14: every stated answer. Exercise 13: the regular actions of degrees $6, 12, 18, 24$ are enumerated and each is matched with one of $C_6, S_3, A_4, C_3 \\times S_3, S_4, C_2 \\times A_4$ by an explicit isomorphism on generators; the numbers of generating pairs in these six groups; that $D_6$ has no generating pair; that the pair given generates $A_5$. Exercise 18: the four counts of homomorphisms.\n- Instances only, for general statements: the normal form theorem (every sequence of length at most $6$, $7$, $5$, $4$ over the letters of $C_2 \\ast C_3$, $C_2 \\ast C_2$, $C_3 \\ast C_3$ and a window of $\\mathbb{Z} \\ast C_2$ has exactly one irreducible form, equal to $\\sigma_w([\\,])$; $\\sigma_i$ is a homomorphism on all reduced sequences of length at most $4$; associativity on all triples of reduced sequences of length at most $3$); the retraction and the map to the direct product (on balls of radius $4$); the theorem on finite order (ball of radius $8$ in $C_2 \\ast C_3$); the centre and the centralisers of Exercises 6 and 7 (balls of radius $4$ to $7$ in $C_2 \\ast C_3$, $C_2 \\ast C_2$, $C_3 \\ast C_3$, $S_3 \\ast C_2$); Exercises 8, 16 and 17 (words of bounded length: the three kernels of Exercise 8 against the subgroups generated by the stated elements, the kernel of Exercise 16(b), and for Exercise 17 the subgroup generated by $s$ and $r^n s$ for $n \\le 5$, its cosets, and the injectivity of the map from alternating words). Exercises 6, 7, 8, 16 and 17 carry `check=script` for these instances; their general arguments are not checked by the script.\n\n**Units without a `script` mark.** The two definitions, the six theorems and all their proofs except one (Proof B of the theorem on $C_2 \\ast C_2$, the ping-pong proof, whose concrete claims the script asserts on words up to length $14$), the false statement [[grp.free.false-existence-without-uniqueness-defines-the-free-product]], and Exercises 4, 10, 11, 12 and 15: these are general arguments. The theorems are tested on instances as listed, which is not a check of the statements.\n\n**Objections resolved.** Included the empty family in the torsion statement, corrected the centraliser claim and the dihedral normal-form ranges, and distinguished the triangle groups from their quotients. Made the termination hypothesis explicit in the rewriting remark.\n\n**Departures from the plan.**\n\n1. *A theorem added:* [[grp.free.free-product-unique]] (uniqueness up to a unique isomorphism, and generation by the images). The plan has it only as an exercise theme, but the planned proof of the presentation theorem quotes it, so it is a unit with a proof; Exercise 15 (order the lines) is what remains of the theme.\n2. *A definition added:* [[grp.free.cyclically-reduced-sequence]].\n3. *The normal form theorem has five statements.* The plan's gist is statements 1, 2, 3 and 4. Statement 5 (recognising a free product) is added, because Proof A of the last theorem, Exercises 8, 17 and 18 and the later ping-pong lemma need it. A third proof unit, `proof-evaluate-sequences`, proves statements 3 to 5; the two planned proofs prove statements 1 and 2.\n4. *Proof A is not worded as the plan words it.* The plan says \"these are actions of $G$ and of $H$, so every product acts\". Before the theorem there is no group in which to take products, so the proof defines $\\sigma_w$ for a sequence as a composite of permutations, shows that steps do not change it, and obtains the group afterwards as a group of permutations.\n5. *Families.* The definition, the normal form theorem, the presentation theorem and the theorem on finite order are stated for a family of groups; the theorem on the factors is stated for two groups with a remark on families. \"A free group of rank $n$ is a free product of $n$ infinite cyclic groups\" is proved through the family version of the presentation theorem, not by iterating.\n6. *The plan's false statement \"$G \\ast H \\cong G \\times H$ ... holds only when a factor is trivial\".* That no isomorphism exists for any two non-trivial groups is a theorem (Baer and Levi) that the lesson does not prove. The unit proves the cases of finite groups and of a factor with non-trivial centre, proves that the canonical map is never injective for non-trivial factors, and states the general result without proof.\n7. *Proof B of the last theorem* does not show that \"an alternating word moves the point $\\tfrac13$ by a distance growing with its length\", as the plan's idea line says. It shows that the point lands in one of two sets not containing $\\tfrac13$, which is all that is needed; the growth is visible in the example. The maps act on $\\mathbb{Q}$, since on $\\mathbb{Z}$ there is no point between $0$ and $\\tfrac12$, and a paragraph ties the action on $\\mathbb{Q}$ to the group of maps of $\\mathbb{Z}$.\n8. *Units added:* a second proof of the theorem on the factors (`proof-read-off-the-normal-form`); two false statements ([[grp.free.false-trivial-intersection-and-generation-suffice]], [[grp.free.false-existence-without-uniqueness-defines-the-free-product]]).\n9. *Techniques.* The plan lists `tech.universal-property-uniqueness`, `tech.cyclic-reduction`, `tech.define-a-map-on-generators` and `tech.retract-onto-a-factor`, none of which is in the registry. The lesson uses [[tech.cyclically-reduce-first]] (already proposed by this cluster) and the registry's [[tech.define-on-generators-and-check-relations]] for the second and third, and proposes the first and fourth under the plan's ids.\n10. *Exercise themes.* All fifteen themes are covered, with these changes: the theme \"true or false: ... $G \\ast H$ determines the pair\" is not set as a statement to settle, since its proof is out of reach here; Exercise 18 settles two instances and states the general fact without proof. The theme \"the kernel of $G \\ast H \\to G \\times H$ is free\" is set only as \"has no element of finite order\" plus the case $C_2 \\ast C_2$. The explore exercise gives the complete list of quotients of $C_2 \\ast C_3$ of order at most $24$, with a proof by hand and an independent enumeration in the script. Added beyond the themes: Exercise 3 and Exercise 14.\n11. *Assumed units.* The `assumes` list is longer than the plan's; each addition has its reason in the front matter. The plan's `grp.free.reduced-words` and `grp.free.cyclically-reduced-word` are assumed only for comparison: no proof here uses them."
+    }
+  ],
+  "units": [
+    "grp.free.pair-commuting-pairs-and-all-pairs",
+    "grp.free.free-product",
+    "grp.free.free-product-unique",
+    "grp.free.free-product-normal-form",
+    "grp.free.free-product-presentation",
+    "grp.free.free-product-factors-embed",
+    "grp.free.cyclically-reduced-sequence",
+    "grp.free.torsion-in-free-products",
+    "grp.free.infinite-dihedral-as-free-product",
+    "grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity",
+    "grp.free.free-product-normal-form.proof-van-der-waerden-action",
+    "grp.free.free-product-normal-form.proof-diamond-lemma",
+    "grp.free.free-product-normal-form.proof-evaluate-sequences",
+    "grp.free.free-product-presentation.proof-check-the-universal-property-of-the-union",
+    "grp.free.free-product-factors-embed.proof-retract-onto-a-factor",
+    "grp.free.free-product-factors-embed.proof-read-off-the-normal-form",
+    "grp.free.torsion-in-free-products.proof-cyclically-reduce-the-sequence",
+    "grp.free.infinite-dihedral-as-free-product.proof-compare-presentations",
+    "grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong",
+    "grp.free.eg-multiplying-reduced-sequences",
+    "grp.free.eg-alternating-words-and-symmetries-of-the-integers",
+    "grp.free.eg-free-groups-as-free-products",
+    "grp.free.eg-homomorphisms-out-of-c2-c3",
+    "grp.free.eg-finite-order-in-c2-c3",
+    "grp.free.eg-direct-product-is-not-a-free-product",
+    "grp.free.false-free-product-of-finite-groups-is-finite",
+    "grp.free.false-finite-order-elements-lie-in-the-factors",
+    "grp.free.false-free-product-is-direct-product",
+    "grp.free.false-subgroups-of-free-products-are-free-products-of-subgroups",
+    "grp.free.false-free-product-of-cyclic-groups-is-free",
+    "grp.free.false-trivial-intersection-and-generation-suffice",
+    "grp.free.false-existence-without-uniqueness-defines-the-free-product",
+    "x.grp.free.free-products.01",
+    "x.grp.free.free-products.02",
+    "x.grp.free.free-products.03",
+    "x.grp.free.free-products.04",
+    "x.grp.free.free-products.05",
+    "x.grp.free.free-products.06",
+    "x.grp.free.free-products.07",
+    "x.grp.free.free-products.08",
+    "x.grp.free.free-products.09",
+    "x.grp.free.free-products.10",
+    "x.grp.free.free-products.11",
+    "x.grp.free.free-products.12",
+    "x.grp.free.free-products.13",
+    "x.grp.free.free-products.14",
+    "x.grp.free.free-products.15",
+    "x.grp.free.free-products.16",
+    "x.grp.free.free-products.17",
+    "x.grp.free.free-products.18"
+  ]
+}

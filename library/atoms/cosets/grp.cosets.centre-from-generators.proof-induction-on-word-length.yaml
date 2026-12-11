@@ -1,0 +1,29 @@
+id: grp.cosets.centre-from-generators.proof-induction-on-word-length
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of part 2: induction on the length of a word.**
+
+  *Idea.* Every element of $G$ is a product of elements of $S$ and their inverses; push $z$ through such a product one letter at a time.
+
+  Let $z$ commute with every element of $S$. It also commutes with $s^{-1}$ for $s \in S$: multiply $zs = sz$ on the left and on the right by $s^{-1}$. Since $S$ generates $G$, every $g \in G$ can be written $g = t_1 t_2 \cdots t_m$ with $m \ge 0$ and each $t_i$ in $S$ or the inverse of an element of $S$ ([[grp.foundations.generated-subgroup]]); the empty product, $m = 0$, is $e$. We show $zg = gz$ by induction on $m$. For $m = 0$, $ze = z = ez$. For $m \ge 1$, write $g = g' t_m$ with $g' = t_1 \cdots t_{m-1}$; by the induction hypothesis $zg' = g'z$, so
+
+  $$z g = (z g') t_m = g' (z t_m) = g' (t_m z) = g z .$$
+
+  So $z \in Z(G)$. Together with part 1, $C_G(S) = Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 269
+  last: 284
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]].'
+legacy_target: grp.cosets.centre-from-generators
+references:
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Induction on the length $m$ of a word in $S$.

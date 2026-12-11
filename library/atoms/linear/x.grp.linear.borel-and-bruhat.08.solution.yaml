@@ -1,0 +1,31 @@
+id: x.grp.linear.borel-and-bruhat.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Step (2) says that column $j$ of $P_wb'$ is $c\,e_{w(j)} + \sum_{k < j} c_k e_{w(k)}$ with $c \ne 0$. Its lowest non-zero entry is in row $w(j)$ only if no $k < j$ has $c_k \ne 0$ and $w(k) > w(j)$. For $j = 1$ there are no earlier columns, so (4) is correct; for $j \ge 2$ the claim is false. A witness: $n = 2$, $w = 21$, and $g = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, which lies in $BP_wB$ because its lower left entry is not zero. Column $2$ of $g$ is $(0, 1)$, with its lowest non-zero entry in row $2$, while $w(2) = 1$.
+
+  Steps (2) and (3) are correct, and (6) follows correctly from (5). The quantity "row of the lowest non-zero entry of each column" is unchanged by left multiplication by $B$ but not by right multiplication, so it is not an invariant of the double coset. The correct invariants are the ranks of the corner blocks ([[grp.linear.bruhat.proof-ranks-of-corner-submatrices]]): they look at the first $j$ columns together, and so do not notice that earlier columns have been added to column $j$. The algorithm gets the right answer because it first clears each pivot row to the right.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 996
+  last: 1020
+solves: x.grp.linear.borel-and-bruhat.08
+techniques:
+- atom: tech.separate-orbits-by-an-invariant
+  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against
+    both multiplications.'
+references:
+- grp.linear.bruhat.proof-ranks-of-corner-submatrices
+- grp.linear.bruhat.proof-relative-position-of-two-flags
+- tech.separate-orbits-by-an-invariant
+- x.grp.linear.projective-space.11
+annotations:
+  technique_note:
+  - '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against both
+    multiplications.'
+  related_uses:
+  - '[[grp.linear.bruhat.proof-relative-position-of-two-flags]], where the invariant is the dimension
+    of $V_i \cap gV_j$; a wrong step of the same kind about points in general position is [[x.grp.linear.projective-space.11]].'

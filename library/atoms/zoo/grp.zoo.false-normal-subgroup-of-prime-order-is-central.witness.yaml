@@ -1,0 +1,15 @@
+id: grp.zoo.false-normal-subgroup-of-prime-order-is-central.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $\langle a \rangle$ in $C_7 \rtimes C_3$: it is normal of order $7$, and the centre is trivial. Likewise the translations $T$ in $F_{20}$, normal of order $5$.
+
+  *Where the argument fails.* $G$ acts on a normal subgroup $N$ of order $p$ by conjugation, through a homomorphism $G \to \mathrm{Aut}(N)$, and $N$ is central exactly when this homomorphism is trivial. $\mathrm{Aut}(N)$ has order $p - 1$ ([[grp.homs.aut-of-cyclic]]), so the image has order dividing both $|G|$ and $p - 1$. When $p$ is the smallest prime dividing $|G|$ that common divisor is $1$. Here $|G| = 21$ and $p - 1 = 6$ share the factor $3$, and the image is the group of multiplications by $1, 2, 4$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 505
+  last: 513
+refutes: grp.zoo.false-normal-subgroup-of-prime-order-is-central
+references:
+- grp.homs.aut-of-cyclic

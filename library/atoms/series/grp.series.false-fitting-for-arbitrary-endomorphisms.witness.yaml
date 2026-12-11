@@ -1,0 +1,17 @@
+id: grp.series.false-fitting-for-arbitrary-endomorphisms.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The endomorphism $\rho$ of $S_3$ in [[grp.series.eg-retraction-of-s3]]. Its kernels and images are constant from $n = 1$ on and not from $n = 0$ on. For every $n \ge 1$, $\operatorname{im} \rho^n = \langle (1\,2) \rangle$ is not normal in $S_3$, so $S_3$ is not the internal direct product of $\operatorname{im} \rho^n$ and $\ker \rho^n$. $S_3$ is indecomposable, and $\rho$ is neither nilpotent ($\rho^m = \rho \ne 0$) nor an automorphism.
+
+  Order $6$ is the least possible: a group of order less than $6$ is abelian, all its endomorphisms are normal, and Fitting's lemma applies to them.
+
+  *Where the argument fails.* At the last step of Proof A: "$H$ is normal because $f^n$ is a normal endomorphism". What survives without normality is $G = KH$ with $K \trianglelefteq G$ and $K \cap H = 1$, a semidirect product (Exercise 8).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 550
+  last: 560
+refutes: grp.series.false-fitting-for-arbitrary-endomorphisms
+references:
+- grp.series.eg-retraction-of-s3

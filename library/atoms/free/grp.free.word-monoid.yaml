@@ -1,0 +1,19 @@
+id: grp.free.word-monoid
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Proposition (the monoid of words).** Let $A$ be a set.
+
+  1. Concatenation is associative, and $\epsilon u = u \epsilon = u$ for every word $u$. So $A^\ast$ is a monoid ([[grp.foundations.monoid]]) with neutral element $\epsilon$. Moreover $\ell(uv) = \ell(u) + \ell(v)$.
+  2. If $A$ has at least two letters, concatenation is not commutative.
+  3. The only invertible element ([[grp.foundations.invertible-element]]) of $A^\ast$ is $\epsilon$.
+  4. Words can be cancelled: $uv = uv'$ implies $v = v'$, and $vu = v'u$ implies $v = v'$.
+  5. For words over $X^{\pm}$: $(uv)^{-1} = v^{-1} u^{-1}$ and $(w^{-1})^{-1} = w$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 112
+  last: 120
+references:
+- grp.foundations.invertible-element
+- grp.foundations.monoid

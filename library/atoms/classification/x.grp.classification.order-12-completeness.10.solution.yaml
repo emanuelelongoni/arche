@@ -1,0 +1,39 @@
+id: x.grp.classification.order-12-completeness.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $K = \langle (1\,2\,3),\ (1\,2),\ (4\,5) \rangle$ is one, and $K \cong D_6$.
+
+  *Order.* The permutations $(1\,2\,3)$ and $(1\,2)$ generate the group $S$ of all six permutations of the points $1, 2, 3$ that fix $4$ and $5$. The transposition $(4\,5)$ commutes with every element of $S$, because it moves no point that they move, and it is not in $S$. So $K = S \cup S(4\,5)$ is closed under products and has $12$ elements.
+
+  *Not $A_4$.* The element $\rho = (1\,2\,3)(4\,5)$ of $K$ has cycle lengths $3$ and $2$, so its order is $6$ ([[grp.permutations.order-from-cycle-type]]). The elements of $A_4$ have orders $1$, $2$ and $3$. So $K \not\cong A_4$.
+
+  *Which of the five.* Take $\sigma = (1\,2)$, of order $2$. Conjugating relabels the entries of each cycle:
+
+  $$\sigma \rho \sigma^{-1} = (2\,1\,3)(4\,5) = (1\,3\,2)(4\,5) = \rho^{-1} .$$
+
+  $K$ has order $12 = 2 \cdot 6$, so $K \cong D_6$ by part 1 of [[grp.classification.dihedral-from-inverting-involution]].
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 841
+  last: 864
+solves: x.grp.classification.order-12-completeness.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (an element of order $6$), and [[tech.recognise-a-dihedral-group]].'
+- atom: tech.recognise-a-dihedral-group
+  citation: '[[tech.distinguish-by-an-invariant]] (an element of order $6$), and [[tech.recognise-a-dihedral-group]].'
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.permutations.order-from-cycle-type
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-dihedral-group
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (an element of order $6$), and [[tech.recognise-a-dihedral-group]].'
+  related_uses:
+  - '$K$ is $S_3 \times C_2$ in disguise; the lesson on the five groups of order $12$ shows that $S_3
+    \times C_2 \cong D_6$ by the same pair of elements. The orders of elements available in $S_n$ decide
+    which groups can sit inside it: $C_{12}$ first fits in $S_7$, where a $3$-cycle and a disjoint $4$-cycle
+    are available ([[grp.permutations.order-from-cycle-type]]).'

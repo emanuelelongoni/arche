@@ -1,0 +1,24 @@
+id: x.grp.products.internal-semidirect-product.16
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 16.** Let $r$ be an endomorphism of $G$ with $r \circ r = r$. The lines below, in the right order, prove that $G = \ker r \rtimes r(G)$. Two of them do not belong. Give the order of the others.
+
+  - A. For this, let $g \in G$. Since $r$ is a homomorphism and $r(g) \in H$, line B gives $r\bigl(g\, r(g)^{-1}\bigr) = r(g)\, r(g)^{-1} = e$.
+  - B. So $r(x) = x$ for every $x \in H$.
+  - C. Let $x \in H$, say $x = r(y)$ with $y \in G$; then $r(x) = r(r(y)) = r(y) = x$.
+  - D. If $x \in N \cap H$, then $x = r(x) = e$, using line B; so $N \cap H = \lbrace e \rbrace$. It remains to show that $NH = G$.
+  - E. Let $N = \ker r$ and $H = r(G)$. Then $N$ is the kernel of a homomorphism, so $N \trianglelefteq G$; and $H$, an image, is a subgroup.
+  - F. Hence $g\, r(g)^{-1} \in N$ and $g = \bigl(g\, r(g)^{-1}\bigr) r(g) \in NH$; with lines D and E, $G = N \rtimes H$.
+  - G. Since $r \circ r = r$, the map $r$ is injective.
+  - H. Since $r$ is idempotent, $r(g) = g$ for every $g \in G$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 916
+  last: 942
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

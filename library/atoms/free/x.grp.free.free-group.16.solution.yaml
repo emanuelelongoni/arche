@@ -1,0 +1,25 @@
+id: x.grp.free.free-group.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  The missing step is $f(c^{-1}) = f(c)^{-1}$. Write $c = z_1 \cdots z_m$, so $c^{-1} = z_m^{-1} \cdots z_1^{-1}$. For every letter $y$, $\varphi(y^{-1}) = \varphi(y)^{-1}$: for a symbol this is the convention, and for $y = x^{-1}$ it reads $\varphi(x) = (\varphi(x)^{-1})^{-1}$. So
+
+  $$f(c^{-1}) = \varphi(z_m)^{-1} \cdots \varphi(z_1)^{-1} = \big(\varphi(z_1) \cdots \varphi(z_m)\big)^{-1} = f(c)^{-1},$$
+
+  using $(gh)^{-1} = h^{-1} g^{-1}$ in $G$, repeated.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 819
+  last: 837
+solves: x.grp.free.free-group.16
+techniques: []
+references:
+- grp.free.reduced-product-length
+- grp.free.universal-property.proof-evaluate-words
+annotations:
+  technique_note:
+  - None from the registry; the step is the rule for the inverse of a product.
+  related_uses:
+  - '[[grp.free.universal-property.proof-evaluate-words]], which deletes one inverse pair at a time instead
+    of the whole block $c\, c^{-1}$; [[grp.free.reduced-product-length]].'

@@ -1,0 +1,47 @@
+id: grp.classification.order-12-five-distinct.proof-three-questions
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of distinctness: three yes-or-no questions.**
+
+  *Idea.* Ask, in turn: is the group abelian? Does it have an element of order $4$? Does it have a subgroup of order $6$? Each answer is preserved by isomorphisms, and the answers sort the five into five different places.
+
+  *Is it abelian?* $C_{12}$ and $C_6 \times C_2$ are, being cyclic or a product of cyclic groups. $A_4$ is not: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$. $D_6$ is not, since $s r = r^{-1} s \ne r s$. $\mathrm{Dic}_3$ is not, by [[grp.classification.dic3-two-presentations]], part 3.
+
+  *Among the two abelian groups: is there an element of order $4$?* $C_{12}$ has one, the cube of a generator, which has order $12/3 = 4$. In $C_6 \times C_2$ every element $g$ satisfies $g^6 = e$, because $6$ is a multiple of the orders $1, 2, 3, 6$ in $C_6$ and $1, 2$ in $C_2$; so no element has order $4$, since $4$ does not divide $6$.
+
+  *Among the three non-abelian groups: is there an element of order $4$?* $\mathrm{Dic}_3$ has one, $b$. In $A_4$ the elements have orders $1, 2, 3$. In $D_6$ the rotations have orders dividing $6$ and the reflections have order $2$. So $\mathrm{Dic}_3$ is separated from $A_4$ and $D_6$.
+
+  *Between $A_4$ and $D_6$: is there a subgroup of order $6$?* $D_6$ has one, the rotations $\langle r \rangle$; $A_4$ has none. Both facts, and two proofs that $A_4$ has none, are in [[grp.classification.eg-a4-not-d6]] ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  The five groups have five different sequences of answers, and each answer is an isomorphism invariant ([[grp.classification.standard-invariants]]), so no two are isomorphic. $\blacksquare$
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 306
+  last: 325
+cited_uses:
+- atom: grp.classification.dic3-two-presentations
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.eg-a4-not-d6]], [[grp.permutations.a4-no-subgroup-of-order-6]],
+    [[grp.classification.dic3-two-presentations]].'
+- atom: grp.classification.eg-a4-not-d6
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.eg-a4-not-d6]], [[grp.permutations.a4-no-subgroup-of-order-6]],
+    [[grp.classification.dic3-two-presentations]].'
+- atom: grp.classification.standard-invariants
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.eg-a4-not-d6]], [[grp.permutations.a4-no-subgroup-of-order-6]],
+    [[grp.classification.dic3-two-presentations]].'
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.eg-a4-not-d6]], [[grp.permutations.a4-no-subgroup-of-order-6]],
+    [[grp.classification.dic3-two-presentations]].'
+legacy_target: grp.classification.order-12-five-distinct
+references:
+- grp.classification.dic3-two-presentations
+- grp.classification.eg-a4-not-d6
+- grp.classification.standard-invariants
+- grp.permutations.a4-no-subgroup-of-order-6
+annotations:
+  uses_note:
+  - '[[grp.classification.standard-invariants]], [[grp.classification.eg-a4-not-d6]], [[grp.permutations.a4-no-subgroup-of-order-6]],
+    [[grp.classification.dic3-two-presentations]].'
+  packaging:
+  - Direct; a tree of three questions, each splitting the groups still together.

@@ -1,0 +1,50 @@
+id: grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B: count the cosets that $H$ fixes.**
+
+  *Idea.* Let $H$ act on its own left cosets by left multiplication. The cosets it fixes are exactly the cosets of $H$ that lie in $N_G(H)$, so their number is $[N_G(H) : H]$. Since $H$ is a $p$-group, that number is congruent modulo $p$ to the number of all cosets, $[G : H]$, which $p$ divides.
+
+  Let $|G| = p^n$ and $|H| = p^k$ with $k < n$, and let $X$ be the set of left cosets of $H$ in $G$, so $|X| = [G : H] = p^{n-k}$, divisible by $p$. The group $G$ acts on $X$ by $g \cdot aH = gaH$ ([[grp.actions.coset-action]]); restrict this action to $H$. A coset $aH$ is fixed by every $h \in H$ exactly when $h a H = a H$ for all $h \in H$, that is $a^{-1} h a \in H$ for all $h \in H$, that is $a^{-1} H a \subseteq H$. Since $H$ is finite and $a^{-1} H a$ has $|H|$ elements, this says $a^{-1} H a = H$, which holds exactly when $a \in N_G(H)$ ([[grp.actions.cosets-fixed-by-a-subgroup]]). So the fixed cosets are the cosets $aH$ with $a \in N_G(H)$, the left cosets of $H$ in $N_G(H)$, and there are $[N_G(H) : H]$ of them.
+
+  The group $H$ has order a power of $p$ and $X$ is finite, so by the fixed-point congruence ([[grp.actions.fixed-point-congruence]])
+
+  $$[N_G(H) : H] \equiv |X| = [G : H] \equiv 0 \pmod p .$$
+
+  The coset $H$ itself is fixed, so $[N_G(H) : H] \ge 1$; being a positive multiple of $p$, it is at least $p$. Hence $H < N_G(H)$. $\blacksquare$
+
+
+  The lesson [[lesson.grp.actions.fixed-point-congruence]] gives the same proof in two lines, [[grp.pgroups.normalisers-grow.proof-fixed-cosets]], by quoting the congruence for $[N_G(H) : H]$ proved there; by the standard of this library the two are one idea.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 241
+  last: 263
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.cosets-fixed-by-a-subgroup]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  citation: '[[grp.actions.coset-action]], [[grp.actions.cosets-fixed-by-a-subgroup]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.coset-action]], [[grp.actions.cosets-fixed-by-a-subgroup]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.coset-action]], [[grp.actions.cosets-fixed-by-a-subgroup]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.normalisers-grow
+references:
+- grp.actions.coset-action
+- grp.actions.cosets-fixed-by-a-subgroup
+- grp.actions.fixed-point-congruence
+- grp.cosets.lagrange
+- grp.pgroups.normalisers-grow.proof-fixed-cosets
+- lesson.grp.actions.fixed-point-congruence
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.cosets-fixed-by-a-subgroup]], [[grp.actions.fixed-point-congruence]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count modulo $p$.'

@@ -1,0 +1,29 @@
+id: x.tech.do-linear-algebra-over-fp.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group is abelian and every element has order dividing $5$: the move applies to the group itself, and subgroups are subspaces of $\mathbb{F}_5^2$.
+
+  **Answer.** $8$ subgroups, of which $7$ are cyclic.
+
+  The subspaces of $\mathbb{F}_5^2$ have dimension $0$, $1$ or $2$. There is one of dimension $0$ and one of dimension $2$. A line is spanned by any of its $4$ non-zero vectors, and the $24$ non-zero vectors are shared out among the lines, so there are $24/4 = 6$ lines. In all $1 + 6 + 1 = 8$. The trivial subgroup and the $6$ subgroups of order $5$ are cyclic; $C_5 \times C_5$ is not, since every element has order $1$ or $5$. So $7$ are cyclic.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 236
+  last: 253
+solves: x.tech.do-linear-algebra-over-fp.01
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.subgroups-of-order-p-squared-group
+- grp.products.subgroups-of-cp-squared
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-subgroups-of-elementary-abelian
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[tech.do-linear-algebra-over-fp.eg-subgroups-of-elementary-abelian]]; [[grp.products.subgroups-of-cp-squared]];
+    [[grp.pgroups.subgroups-of-order-p-squared-group]].'

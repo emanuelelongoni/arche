@@ -1,0 +1,51 @@
+id: x.grp.nilpotent.commutator-calculus.11.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  By [[grp.nilpotent.eg-jacobi-in-class-three]] the equation holds in every group with $\gamma_4 = 1$, and by Exercise 10 in every group with abelian derived subgroup. So it is enough to show that every group $G$ of order $n < 24$ is of one of these two kinds.
+
+  *$n$ a prime power.* The prime powers below $24$ are $p^m$ with $m \le 4$. A group of order $p^m$ with $m \ge 2$ is nilpotent of class at most $m - 1 \le 3$ ([[grp.nilpotent.class-bound-for-p-groups]]), and a group of order $1$ or $p$ is abelian. So $\gamma_4 = 1$.
+
+  *$n$ not a prime power.* Then $n$ is one of $6, 10, 12, 14, 15, 18, 20, 21, 22$. In each case we find a normal subgroup $P$ such that $P$ and $G/P$ are abelian. Then $G' \le P$, because $G/P$ is abelian ([[grp.solvable.derived-subgroup]]), so $G'$ is abelian. Recall that a group of order $p$ or $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), and that the number $n_p$ of Sylow $p$-subgroups divides the index of one of them and is congruent to $1$ modulo $p$ ([[grp.sylow.counting]]); if $n_p = 1$ the Sylow $p$-subgroup is normal ([[grp.sylow.normal-iff-unique]]).
+
+  - $n = 2p$ with $p \in \lbrace 3, 5, 7, 11 \rbrace$, and $n = 18$: a Sylow subgroup $P$ for the odd prime has index $2$, so it is normal ([[grp.cosets.index-two-normal]]); it has order $p$ or $9$, and $G/P$ has order $2$.
+  - $n = 15$: $n_5$ divides $3$ and is $1$ modulo $5$, so $n_5 = 1$; $P$ has order $5$ and $G/P$ order $3$.
+  - $n = 20$: $n_5$ divides $4$ and is $1$ modulo $5$, so $n_5 = 1$; $P$ has order $5$ and $G/P$ order $4$.
+  - $n = 21$: $n_7$ divides $3$ and is $1$ modulo $7$, so $n_7 = 1$; $P$ has order $7$ and $G/P$ order $3$.
+  - $n = 12$: $n_3$ divides $4$ and is $1$ modulo $3$, so $n_3$ is $1$ or $4$. If $n_3 = 1$, take $P$ the Sylow $3$-subgroup; $G/P$ has order $4$. If $n_3 = 4$, the four subgroups of order $3$ meet pairwise in $e$, so they contain $8$ elements of order $3$. The remaining $4$ elements must be the elements of every Sylow $2$-subgroup, which has order $4$ and contains no element of order $3$. So there is one Sylow $2$-subgroup $P$; it is normal of order $4$, and $G/P$ has order $3$.
+
+  In every case $P$ and $G/P$ have order $p$ or $p^2$ for a prime $p$, so both are abelian. $\blacksquare$
+
+  The bound $24$ is sharp: $S_4$ has order $24$ and contains a triple for which the product is not $e$ ([[grp.nilpotent.false-jacobi-without-conjugates]]).
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 879
+  last: 906
+solves: x.grp.nilpotent.commutator-calculus.11
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]]; for $n = 12$ also [[tech.count-elements-until-no-room]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; for $n = 12$ also [[tech.count-elements-until-no-room]].'
+references:
+- grp.cosets.index-two-normal
+- grp.nilpotent.class-bound-for-p-groups
+- grp.nilpotent.eg-jacobi-in-class-three
+- grp.nilpotent.false-jacobi-without-conjugates
+- grp.pgroups.order-p-squared
+- grp.solvable.derived-subgroup
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-p2q
+- grp.zoo.sl2-f3
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; for $n = 12$ also [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The case $n = 12$ is the argument of [[grp.sylow.order-p2q]]. The same sorting of small orders shows
+    that every group of order less than $24$ is solvable of derived length at most $2$, and the smallest
+    groups of derived length $3$, among them $S_4$ and $SL_2(\mathbb{F}_3)$ ([[grp.zoo.sl2-f3]]), have
+    order $24$.

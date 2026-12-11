@@ -1,0 +1,55 @@
+id: grp.sylow.frattini-argument.proof-transitive-normal-subgroup
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the Frattini argument (a transitive subgroup times a stabiliser).**
+
+  *Idea.* Whenever a subgroup $K$ of $G$ acts transitively on a set that $G$ permutes, $G = K \, G_x$ for every point $x$. The Frattini argument is the case of $N$ acting on its own Sylow subgroups.
+
+  *A lemma.* Let $G$ act on a set $X$, let $K \le G$ be a subgroup whose action on $X$ is transitive, and let $x \in X$. Then $G = K G_x$. Indeed, let $g \in G$. The point $g \cdot x$ lies in $X$, which is the orbit $K \cdot x$, so $g \cdot x = k \cdot x$ for some $k \in K$. Then $(k^{-1} g) \cdot x = k^{-1} \cdot (g \cdot x) = x$, so $k^{-1} g \in G_x$, and $g = k (k^{-1} g) \in K G_x$. The lemma needs no finiteness and no normality: only that $K$ is transitive on a set on which $G$ acts.
+
+  *The theorem.* As in the first step of Proof A, $G$ acts on $X = \operatorname{Syl}_p(N)$ by conjugation, because $N$ is normal. The subgroup $K = N$ acts transitively on $X$, by the conjugacy theorem in $N$. The stabiliser of $P$ is $N_G(P)$. The lemma gives $G = N \, N_G(P)$; taking inverses gives $G = N_G(P) \, N$, which is (a). Part (b) is the orbit–stabiliser theorem for the transitive action of $G$ on $X$, and (c) follows from (a) by the product formula, both exactly as in Proof A.
+
+
+
+  *Comparing the two proofs.* They are one idea in two packagings; they count as one proof. Proof A does the computation inside the group; Proof B isolates what the computation needs, a subgroup transitive on a set that the whole group permutes, and so applies wherever that shape occurs: to a normal subgroup acting on its Hall subgroups in a solvable group ([[grp.solvable.hall-existence]]), to the affine maps $x \mapsto ax + b$ of $\mathbb{Z}/q$, with $q$ prime and $a \ne 0$ (the translations are transitive on $\mathbb{Z}/q$ and the maps fixing $0$ are the multiplications $x \mapsto ax$, so every affine map is a translation times a multiplication), and to the Frattini subgroup ([[grp.nilpotent.frattini-nilpotent]]), the setting from which the argument takes its name. Neither proof uses that $P$ has the full $p$-power order in $N$; both use only that the Sylow $p$-subgroups of $N$ form one conjugacy class under $N$ and are permuted by $G$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 263
+  last: 277
+cited_uses:
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.frattini-argument
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.product-formula
+- grp.nilpotent.frattini-nilpotent
+- grp.solvable.hall-existence
+- grp.sylow.conjugacy
+- grp.sylow.first-facts
+annotations:
+  uses_note:
+  - '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
+    [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, through a lemma about actions.

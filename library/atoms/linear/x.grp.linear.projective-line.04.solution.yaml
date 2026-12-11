@@ -1,0 +1,34 @@
+id: x.grp.linear.projective-line.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $X^{(3)}$ be the set of ordered triples of distinct points of $X$; it has $n(n-1)(n-2)$ elements. $G$ acts on it by $g \cdot (x_1, x_2, x_3) = (g \cdot x_1, g \cdot x_2, g \cdot x_3)$, which is an action because each coordinate is. Sharp $3$-transitivity says two things: the action on $X^{(3)}$ is transitive, and the stabiliser of a triple $T$ is trivial (if $g \cdot T = T$, then both $g$ and $e$ send $T$ to $T$, so $g = e$). By [[grp.actions.orbit-stabiliser-finite-count]], $|G| = |X^{(3)}| \cdot 1 = n(n - 1)(n - 2)$. In the same way a sharply $2$-transitive action on $n \ge 2$ points gives $|G| = n(n - 1)$, from the action on ordered pairs of distinct points.
+
+  (b) Let $G_\infty$ be the stabiliser. It maps $F = P^1(F) \setminus \lbrace \infty \rbrace$ to itself, since its elements are bijections fixing $\infty$. Let $(x_1, x_2)$ and $(y_1, y_2)$ be ordered pairs of distinct points of $F$. By [[grp.linear.pgl2-sharply-three-transitive]] exactly one $g \in PGL_2(F)$ sends $(x_1, x_2, \infty)$ to $(y_1, y_2, \infty)$; it lies in $G_\infty$, and every element of $G_\infty$ sending $(x_1, x_2)$ to $(y_1, y_2)$ also sends $(x_1, x_2, \infty)$ to $(y_1, y_2, \infty)$, so it is $g$.
+
+  (c) By (b) and (a), the stabiliser of $\infty$ in $PGL_2(\mathbb{F}_q)$ has order $q(q - 1)$, and it is the group of maps $z \mapsto az + b$ ([[grp.linear.stabilisers-on-the-line]]). By (a) applied to $PGL_2(\mathbb{F}_q)$ on $q + 1$ points, $|PGL_2(\mathbb{F}_q)| = (q+1)q(q-1)$. On the other hand $|GL_2(\mathbb{F}_q)| = (q^2 - 1)(q^2 - q) = (q - 1) \cdot (q + 1) q (q - 1)$ ([[grp.linear.order-of-gl]]), and dividing by the $q - 1$ scalars gives the same number.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 528
+  last: 549
+solves: x.grp.linear.projective-line.04
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.affine-group-of-the-line
+- grp.linear.order-of-gl
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-frames
+- grp.linear.stabilisers-on-the-line
+- grp.permutations.order-of-k-transitive-group
+- tech.compute-order-by-orbit-and-stabiliser
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]].'
+  related_uses:
+  - Part (a) is the case $k = 3$ of [[grp.permutations.order-of-k-transitive-group]]; the group in (c)
+    is [[grp.linear.affine-group-of-the-line]]; the same count with frames in place of triples gives $|PGL_n(\mathbb{F}_q)|$
+    ([[grp.linear.projective-frames]]).

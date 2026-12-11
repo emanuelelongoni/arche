@@ -1,0 +1,45 @@
+id: x.grp.foundations.generators-and-totient.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) False, smallest witness $n = 3$.
+
+  For $x \ge 1$ write $P(x) = \prod_{p \mid x} (1 - 1/p)$, a product over the primes dividing $x$, so that $\varphi(x) = x P(x)$ by part 3 of [[grp.foundations.totient-multiplicative]].
+
+  (a) Let $c = \gcd(m, n)$. A prime divides $mn$ if and only if it divides $m$ or $n$, and it divides $c$ if and only if it divides both. In $P(m)P(n)$ a prime dividing exactly one of $m, n$ contributes its factor once and a prime dividing both contributes it twice; the same holds in $P(mn)P(c)$. So $P(m)P(n) = P(mn)P(c)$, and multiplying by $mnc$,
+
+  $$\varphi(m)\varphi(n) \cdot c = \varphi(mn)\varphi(c) .$$
+
+  If $\varphi(mn) = \varphi(m)\varphi(n)$, then, since $\varphi(mn) \ge 1$, $\varphi(c) = c$. For $c \ge 2$ the integer $c$ is in $1, \dots, c$ and not coprime to $c$, so $\varphi(c) \le c - 1$. Hence $c = 1$. So multiplicativity holds for exactly the coprime pairs: the hypothesis of part 1 cannot be weakened at all.
+
+  (b) For odd $n$, $\gcd(2, n) = 1$, so $\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)$.
+
+  (c) For even $n$, $2n$ and $n$ have the same prime divisors, so $P(2n) = P(n)$ and $\varphi(2n) = 2n P(n) = 2\varphi(n)$.
+
+  (d) $n = 1$: $\varphi(3) = 2 = 2\varphi(1)$. $n = 2$: $\varphi(6) = 2 = 2\varphi(2)$. $n = 3$: $\varphi(9) = 6$, but $2\varphi(3) = 4$. In general the formula holds exactly when $3 \nmid n$ (then $\varphi(3n) = \varphi(3)\varphi(n)$); when $3 \mid n$, the argument of (c) gives $\varphi(3n) = 3\varphi(n)$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 798
+  last: 830
+solves: x.grp.foundations.generators-and-totient.15
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed,
+    and the identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the
+    conclusion fails for every pair that is not coprime.'
+references:
+- grp.cosets.product-formula
+- grp.foundations.false-totient-injective
+- grp.foundations.false-totient-multiplicative-always
+- grp.foundations.totient-multiplicative
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and
+    the identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion
+    fails for every pair that is not coprime.'
+  related_uses:
+  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.foundations.false-totient-injective]],
+    whose collisions $\varphi(2n) = \varphi(n)$ are (b); [[grp.cosets.product-formula]], an identity of
+    the same shape, $|HK| \cdot |H \cap K| = |H| \cdot |K|$, with an intersection correcting a product.'

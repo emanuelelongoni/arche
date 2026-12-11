@@ -1,0 +1,16 @@
+id: grp.products.eg-gl-and-scalars
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (invertible real matrices).** Let $n \ge 1$. In $G = GL_n(\mathbb{R})$ let $Z$ be the group of scalar matrices $\lambda I$ with $\lambda \ne 0$, and $S = SL_n(\mathbb{R})$, the matrices of determinant $1$. Both are normal: $S$ is the kernel of the determinant, and $Z$ consists of central elements. Since $\det(\lambda I) = \lambda^n$:
+
+  - $Z \cap S$ is the set of $\lambda I$ with $\lambda^n = 1$, that is $\lbrace I \rbrace$ when $n$ is odd and $\lbrace I, -I \rbrace$ when $n$ is even.
+  - A matrix $g$ lies in $ZS$ exactly when $g = \lambda s$ with $\det s = 1$, that is when $\det g = \lambda^n$ for some real $\lambda \ne 0$ (then $s = \lambda^{-1} g$). When $n$ is odd every non-zero real number is an $n$-th power, so $ZS = G$. When $n$ is even, $\lambda^n > 0$, so $ZS$ is the subgroup of matrices with positive determinant, of index $2$.
+
+  So for odd $n$, $GL_n(\mathbb{R})$ is the internal direct product of $Z \cong \mathbb{R}^\ast$ and $SL_n(\mathbb{R})$. For even $n$ both conditions fail for this pair. Exercise 19 asks the same question over other fields.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 413
+  last: 420
+references: []

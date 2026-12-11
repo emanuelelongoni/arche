@@ -1,0 +1,47 @@
+id: x.grp.nilpotent.commutator-calculus.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  All commutators lie in $G'$, and any two elements of $G'$ commute. Two consequences, for $c \in G'$ and $g, g' \in G$:
+
+  - (i) $[c^{-1}, g] = [c, g]^{-1}$. By (C6), $[c^{-1}, g]$ is the inverse of $[c, g]^{c^{-1}}$, and conjugating the element $[c, g]$ of $G'$ by $c^{-1} \in G'$ does nothing.
+  - (ii) $[c, g\,d] = [c, g]$ for $d \in G'$. By (C3), $[c, g d] = [c, d]\,[c, g]^d$; here $[c, d] = e$ and $[c, g]^d = [c, g]$, again because $G'$ is abelian.
+
+  Now fix $x, y, z$ and put $c = [x, y]$. By (C6), $[x, y^{-1}] = \bigl(c^{y^{-1}}\bigr)^{-1} = (c^{-1})^{y^{-1}}$. Conjugation by $y$ is an automorphism, so by (C5)
+
+  $$[x, y^{-1}, z]^y = \bigl[(c^{-1})^{y^{-1}},\ z\bigr]^y = [c^{-1}, z^y] .$$
+
+  By (C4), $z^y = z\,[z, y]$ with $[z, y] \in G'$, so by (ii) and then (i),
+
+  $$[c^{-1}, z^y] = [c^{-1}, z] = [c, z]^{-1} = [x, y, z]^{-1} .$$
+
+  So the first factor of the Hall–Witt identity equals $[x, y, z]^{-1}$. The argument used nothing special about $x, y, z$, so the second factor equals $[y, z, x]^{-1}$ and the third $[z, x, y]^{-1}$. By [[grp.nilpotent.hall-witt]],
+
+  $$[x, y, z]^{-1}\,[y, z, x]^{-1}\,[z, x, y]^{-1} = e .$$
+
+  The three elements lie in the abelian group $G'$, so the inverse of this equation, with the factors reordered, is the claim. $\blacksquare$
+
+  It follows that in any group $G$ the product $[x, y, z][y, z, x][z, x, y]$ lies in $G''$: apply the result to $G/G''$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 844
+  last: 878
+solves: x.grp.nilpotent.commutator-calculus.10
+techniques:
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]].'
+references:
+- grp.nilpotent.eg-jacobi-in-class-three
+- grp.nilpotent.false-jacobi-without-conjugates
+- grp.nilpotent.hall-witt
+- grp.solvable.derived-series
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]].'
+  related_uses:
+  - The same simplification of the Hall–Witt identity, with "central" in place of "in an abelian normal
+    subgroup", is [[grp.nilpotent.eg-jacobi-in-class-three]]. Groups with abelian derived subgroup are
+    the solvable groups of derived length at most $2$ ([[grp.solvable.derived-series]]); the statement
+    fails at derived length $3$ ([[grp.nilpotent.false-jacobi-without-conjugates]]).

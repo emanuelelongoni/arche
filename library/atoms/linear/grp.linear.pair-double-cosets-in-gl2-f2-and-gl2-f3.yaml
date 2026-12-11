@@ -1,0 +1,42 @@
+id: grp.linear.pair-double-cosets-in-gl2-f2-and-gl2-f3
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **The upper triangular matrices inside $GL_2(\mathbb{F}_2)$ and inside $GL_2(\mathbb{F}_3)$.**
+
+  In both cases $B$ is the group of invertible upper triangular $2 \times 2$ matrices and $w = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is the matrix that swaps $e_1$ and $e_2$. The question is what $B$ and $w$ together reach: which matrices have the form $b\,w\,b'$ with $b, b' \in B$?
+
+  *Case 1: $GL_2(\mathbb{F}_2)$, of order $6$.* Here $B = \lbrace I, u \rbrace$ with $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. The four products $b\,w\,b'$ are
+
+  $$w = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad uw = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \qquad wu = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}, \qquad uwu = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}.$$
+
+  They are four different matrices, and they are exactly the four matrices of the group that are not upper triangular. So the group is cut into two pieces, $B$ with $2$ elements and $BwB$ with $4$.
+
+  *Case 2: $GL_2(\mathbb{F}_3)$, of order $48$.* An upper triangular matrix has two non-zero diagonal entries and any entry above them, so $|B| = 2 \cdot 2 \cdot 3 = 12$. There are $12 \cdot 12 = 144$ products $b\,w\,b'$. Writing $b = \begin{pmatrix} x & y \\ 0 & z \end{pmatrix}$ and $b' = \begin{pmatrix} x' & y' \\ 0 & z' \end{pmatrix}$,
+
+  $$b\,w\,b' = \begin{pmatrix} y x' & x z' + y y' \\ z x' & z y' \end{pmatrix},$$
+
+  whose lower left entry $z x'$ is not $0$. There are $48 - 12 = 36$ invertible matrices with a non-zero lower left entry. Every one of them occurs: for $\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix}$ with $\gamma \ne 0$, take $x = x' = 1$, $y = \alpha$, $z = \gamma$, $y' = \delta/\gamma$ and $z' = \beta - \alpha\delta/\gamma$, which is not zero because the determinant $\alpha\delta - \beta\gamma$ is not. A count by the script shows that each occurs exactly $4$ times among the $144$ products. So again there are two pieces: $B$ with $12$ elements and $BwB$ with $36$.
+
+  **Prompt.** In both cases the group is the union of $B$ and one more double coset. Describe that double coset without mentioning $w$. Its size is $2|B|$ in Case 1 and $3|B|$ in Case 2: where does the factor come from? In Case 2 each matrix is $b\,w\,b'$ in four ways; how could the left factor $b$ be restricted so that the way is unique? Finally, the pieces have different sizes, and $36$ does not divide $48$. Which familiar property of cosets has been lost?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The second piece is the set of invertible matrices whose lower left entry is not zero. In geometric terms: a matrix lies in $B$ exactly when it carries the line $\langle e_1 \rangle$ to itself (its first column is a multiple of $e_1$), so the second piece is the set of matrices that move $\langle e_1 \rangle$. That there are only two pieces says that $B$ can carry any line other than $\langle e_1 \rangle$ to any other such line: over $\mathbb{F}_q$ there are $q$ of them, they are permuted transitively by $B$, and this is where the factor $q$ comes from, since the matrices carrying $\langle e_1 \rangle$ to a given line form one left coset of $B$.
+
+  The four ways in Case 2 come from the diagonal matrices: $t\,w = w\,t'$ when $t = \mathrm{diag}(a, d)$ and $t' = \mathrm{diag}(d, a)$, so a diagonal factor can be moved from the left of $w$ to the right, and there are $(3 - 1)^2 = 4$ diagonal matrices. If the left factor is taken from $U = \lbrace \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix} \rbrace$ the expression $u\,w\,b$ is unique ([[grp.linear.bruhat-gl2]]).
+
+  Left cosets of $B$ all have $|B|$ elements; double cosets need not have equal sizes, and their sizes need not divide the order of the group ([[grp.linear.false-double-cosets-equal-size]]). For $n \times n$ matrices there are $n!$ double cosets of $B$, one for each permutation matrix, and over $\mathbb{F}_q$ their sizes are $|B|$ times the powers $q^{\ell(w)}$ ([[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]]).
+
+  </details>
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 138
+  last: 167
+references:
+- grp.linear.bruhat
+- grp.linear.bruhat-cell-size
+- grp.linear.bruhat-gl2
+- grp.linear.false-double-cosets-equal-size

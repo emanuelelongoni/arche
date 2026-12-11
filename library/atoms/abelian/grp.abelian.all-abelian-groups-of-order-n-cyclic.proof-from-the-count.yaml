@@ -1,0 +1,28 @@
+id: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-from-the-count
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on squarefree orders: read it off the count.**
+
+  *Idea.* Every abelian group of order $n$ is cyclic exactly when there is only one class, and the count is $1$ exactly when every exponent in $n$ is $1$.
+
+  Cyclic groups of order $n$ are all isomorphic to $C_n$ ([[grp.foundations.cyclic-classification]]), and $C_n$ is abelian of order $n$. So every abelian group of order $n$ is cyclic if and only if $N(n) = 1$. Write $n = p_1^{a_1} \cdots p_k^{a_k}$. By [[grp.abelian.number-of-abelian-groups]], $N(n) = P(a_1) \cdots P(a_k)$, a product of positive integers, which is $1$ exactly when every $P(a_i) = 1$. Now $P(1) = 1$, while for $a \ge 2$ the sums $a$ and $(a - 1) + 1$ are two different partitions of $a$, so $P(a) \ge 2$. Hence $N(n) = 1$ exactly when every $a_i = 1$, that is, when $n$ is squarefree. (For $n = 1$ there are no primes, the product is empty, and $N(1) = 1$.) $\blacksquare$
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 263
+  last: 272
+cited_uses:
+- atom: grp.abelian.number-of-abelian-groups
+  citation: '[[grp.abelian.number-of-abelian-groups]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.abelian.number-of-abelian-groups]], [[grp.foundations.cyclic-classification]].'
+legacy_target: grp.abelian.all-abelian-groups-of-order-n-cyclic
+references:
+- grp.abelian.number-of-abelian-groups
+- grp.foundations.cyclic-classification
+annotations:
+  uses_note:
+  - '[[grp.abelian.number-of-abelian-groups]], [[grp.foundations.cyclic-classification]].'
+  packaging:
+  - Direct; a chain of equivalences.

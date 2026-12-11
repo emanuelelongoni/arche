@@ -1,0 +1,40 @@
+id: grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof that a central product of extraspecial groups is extraspecial.**
+
+  *Idea.* Because $H$ and $K$ commute, a commutator or a $p$-th power of a product $hk$ splits into its $H$-part and its $K$-part; so the centre, the commutators and the $p$-th powers of $P$ are found one factor at a time.
+
+  Put $Z = H \cap K = Z(H) = Z(K)$, of order $p$. By part 2 of [[grp.pgroups.central-product]], $|P| = |H|\,|K|/p$, so $P$ is a $p$-group, and $Z \le Z(P)$. Every element of $P$ is $hk$ with $h \in H$, $k \in K$.
+
+  *The centre.* Let $hk \in Z(P)$ and $h' \in H$. Then $h k h' = h' h k$. Since $k$ commutes with $h'$, the left side is $h h' k$, so $h h' = h' h$. This holds for every $h' \in H$, so $h \in Z(H) = Z$. In the same way $k \in Z(K) = Z$. So $hk \in Z$, and $Z(P) = Z$.
+
+  *The derived subgroup.* For $h, h' \in H$ and $k, k' \in K$, moving the elements of $K$ past those of $H$,
+
+  $$[hk, h'k'] = h k\, h' k'\, k^{-1} h^{-1}\, k'^{-1} h'^{-1} = (h h' h^{-1} h'^{-1})(k k' k^{-1} k'^{-1}) = [h, h']\,[k, k'] .$$
+
+  Both factors lie in $Z$, because $H' = Z = K'$. So every commutator of $P$ lies in $Z$ and $P' \le Z$; and $P' \ge H' = Z$. Hence $P' = Z$.
+
+  *The Frattini subgroup.* Since $h$ and $k$ commute, $(hk)^p = h^p k^p$, and $h^p \in \Phi(H) = Z$, $k^p \in \Phi(K) = Z$ by part 1 of [[grp.pgroups.frattini-of-p-group]]. So every $p$-th power of $P$ lies in $Z$, and by the same theorem $\Phi(P) = P^p P' = Z$.
+
+  So $Z(P) = P' = \Phi(P) = Z$ has order $p$, and $P$ is extraspecial. For the last sentence of the theorem: by part 1 of [[grp.pgroups.central-product]], $G \circ_\theta H$ is the internal central product of $\bar G \cong G$ and $\bar H \cong H$, and $\bar G \cap \bar H$ is the image of $Z(G)$, which is $Z(\bar G)$, and equally the image of $Z(H)$, which is $Z(\bar H)$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 287
+  last: 308
+cited_uses:
+- atom: grp.pgroups.central-product
+  citation: '[[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].'
+legacy_target: grp.pgroups.central-product-of-extraspecial-groups
+references:
+- grp.pgroups.central-product
+- grp.pgroups.frattini-of-p-group
+annotations:
+  uses_note:
+  - '[[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].'
+  packaging:
+  - Direct.

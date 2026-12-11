@@ -1,0 +1,33 @@
+id: grp.pgroups.eg-frattini-of-small-p-groups
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example ($\Phi$, $d$ and the maximal subgroups of some small $p$-groups).** In each case $\Phi(G)$ is found from $\Phi(G) = G^p G'$, and for $p = 2$ from $\Phi(G) = G^2$; then $d(G)$ from the order of $G/\Phi(G)$, and the number of maximal subgroups from $(p^d - 1)/(p - 1)$.
+
+  | Group | order | $\Phi(G)$ | order of $\Phi(G)$ | $d(G)$ | maximal subgroups |
+  |---|---|---|---|---|---|
+  | $C_8 = \langle a \rangle$ | $8$ | $\langle a^2 \rangle$ | $4$ | $1$ | $1$ |
+  | $C_4 \times C_2$ | $8$ | $\langle a^2 \rangle$ | $2$ | $2$ | $3$ |
+  | $C_2^3$ | $8$ | trivial | $1$ | $3$ | $7$ |
+  | $D_4$ | $8$ | $\langle r^2 \rangle$ | $2$ | $2$ | $3$ |
+  | $Q_8$ | $8$ | $\lbrace \pm 1 \rbrace$ | $2$ | $2$ | $3$ |
+  | $D_8$ | $16$ | $\langle r^2 \rangle$ | $4$ | $2$ | $3$ |
+  | $Q_{16}$ | $16$ | $\langle a^2 \rangle$ | $4$ | $2$ | $3$ |
+  | Heisenberg, $p = 3$ | $27$ | $Z(G) = G'$ | $3$ | $2$ | $4$ |
+
+  - $C_8$: the squares are $\langle a^2 \rangle$, of order $4$ and index $2$; the only maximal subgroup is $\langle a^2 \rangle$ itself.
+  - $C_4 \times C_2$ and $D_4$: as in the pair.
+  - $C_2^3$: every square is trivial, so $\Phi$ is trivial and the seven maximal subgroups are the seven planes of $\mathbb{F}_2^3$.
+  - $Q_8$: $i^2 = j^2 = k^2 = -1$, so $\Phi = \lbrace \pm 1 \rbrace$; the maximal subgroups are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$.
+  - $D_8 = \langle r, s \rangle$ of order $16$, $|r| = 8$: the squares are the $r^{2i}$ (reflections square to $e$), so $\Phi = \langle r^2 \rangle$, of order $4$ and index $4$; the maximal subgroups are $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$.
+  - $Q_{16}$ with standard pair $(a, b)$, $|a| = 8$, $b^2 = a^4$, $b a b^{-1} = a^{-1}$ ([[grp.zoo.dicn]]): the squares are the $a^{2i}$ and $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^4 = a^4$, so $\Phi = \langle a^2 \rangle$; the maximal subgroups are $\langle a \rangle$, $\langle a^2, b \rangle$ and $\langle a^2, ab \rangle$, the last two copies of $Q_8$.
+  - The Heisenberg group: $(a, b, c)^3 = (0, 0, 0)$ for every element, so $G^3$ is trivial; $[(1,0,0), (0,1,0)] = (0, 0, 1)$, and $G' = Z(G) = \lbrace (0, 0, c) \rbrace = \Phi(G)$. The map $(a, b, c) \mapsto (a, b)$ is a homomorphism onto $\mathbb{F}_3^2$ with kernel $\Phi(G)$, and the four maximal subgroups are the preimages of the four lines: $b = 0$, $a = 0$, $b = a$, $b = 2a$.
+
+  Six of the eight groups have $d = 2$ and so exactly $p + 1$ maximal subgroups, whatever their order.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 384
+  last: 407
+references:
+- grp.zoo.dicn

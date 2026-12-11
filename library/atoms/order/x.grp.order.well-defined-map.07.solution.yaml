@@ -1,0 +1,49 @@
+id: x.grp.order.well-defined-map.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) False; well defined exactly when $H$ is normal. (b) True. (c) False; exactly when $H \subseteq K$. (d) False; exactly when $H$ is normal. (e) True. (f) False; exactly when $x^{-1} H x \subseteq H$. (g) True; injective exactly when $N_G(H) = H$.
+
+  The names of the coset $gH$ are the elements $gh$ with $h \in H$. So a rule $gH \mapsto R(g)$ is well defined exactly when $R(gh) = R(g)$ for all $g \in G$ and $h \in H$. Each equality of cosets below is turned into a membership by $aH = bH \iff a^{-1} b \in H$, and $Ha = Hb \iff a b^{-1} \in H$ ([[grp.cosets.coset]]).
+
+  (a) $Hgh = Hg$ exactly when $(gh)g^{-1} = ghg^{-1} \in H$. This holds for all $g$ and $h$ exactly when $gHg^{-1} \subseteq H$ for all $g$, that is when $H$ is normal. Witness that it can fail: [[grp.order.false-left-coset-to-right-coset]].
+
+  (b) $H(gh)^{-1} = Hh^{-1}g^{-1} = Hg^{-1}$, because $Hh^{-1} = H$. In the same way $Hg \mapsto g^{-1}H$ is well defined, and the two rules are inverse to each other, so (b) is a bijection.
+
+  (c) $ghK = gK$ exactly when $g^{-1}gh = h \in K$. For all $h \in H$ this is $H \subseteq K$.
+
+  (d) $(gh)^{-1}H = h^{-1}g^{-1}H$, and $h^{-1}g^{-1}H = g^{-1}H$ exactly when $(h^{-1}g^{-1})^{-1}g^{-1} = g h g^{-1} \in H$. For all $g$ and $h$ this is normality. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$: $(1\,3)H = (1\,2\,3)H$, but $(1\,3)^{-1}H = (1\,3)H$ and $(1\,2\,3)^{-1}H = (1\,3\,2)H = (2\,3)H$.
+
+  (e) $xghH = xgH$ because $hH = H$. This is the action of $G$ on the left cosets of $H$ ([[grp.actions.coset-action]]).
+
+  (f) $ghxH = gxH$ exactly when $(gx)^{-1}ghx = x^{-1}hx \in H$. For all $h \in H$ this is $x^{-1}Hx \subseteq H$. When $H$ is finite this is the same as $x^{-1}Hx = H$, that is $x \in N_G(H)$ ([[grp.cosets.normaliser]]), because conjugation is injective and so $x^{-1}Hx$ has $|H|$ elements. For infinite $H$ the inclusion can be strict. Let $G$ be the group of maps $t \mapsto 2^a t + b$ of the rational numbers, with $a$ an integer and $b$ a rational number whose denominator is a power of $2$; let $H$ be the translations $t \mapsto t + b$ with $b$ an integer; and let $x$ be $t \mapsto t/2$. Then $x^{-1}$ is $t \mapsto 2t$, and $x^{-1}(t \mapsto t + b)x$ is $t \mapsto t + 2b$; so $x^{-1}Hx$ is the translations by even integers, a proper subgroup of $H$. The rule is well defined for this $x$, although $x \notin N_G(H)$.
+
+  (g) $(gh)H(gh)^{-1} = g(hHh^{-1})g^{-1} = gHg^{-1}$, because $hHh^{-1} = H$ for $h \in H$. For injectivity: $gHg^{-1} = g'Hg'^{-1}$ exactly when $g^{-1}g'$ normalises $H$, that is $g^{-1}g' \in N_G(H)$. The induced map is injective exactly when this implies $gH = g'H$, that is $g^{-1}g' \in H$; so exactly when $N_G(H) \subseteq H$. Since $H \subseteq N_G(H)$ always, the condition is $N_G(H) = H$. In general the rule factors through the left cosets of $N_G(H)$, and that induced map is a bijection onto the set of conjugates of $H$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 596
+  last: 633
+solves: x.grp.order.well-defined-map.07
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser
+- grp.actions.transitive-is-coset-action
+- grp.cosets.coset
+- grp.cosets.left-right-bijection
+- grp.cosets.normaliser
+- grp.order.false-left-coset-to-right-coset
+- tech.check-well-definedness
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - 'Part (g) gives the number of conjugates of $H$ as $[G : N_G(H)]$, which is [[grp.actions.orbit-stabiliser]]
+    for the action by conjugation on subgroups. Part (b) is [[grp.cosets.left-right-bijection]]. Part
+    (e) is the action of $G$ on $G/H$ that turns every subgroup into a permutation representation ([[grp.actions.transitive-is-coset-action]]).'

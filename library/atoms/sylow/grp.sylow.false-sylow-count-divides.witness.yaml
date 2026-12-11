@@ -1,0 +1,15 @@
+id: grp.sylow.false-sylow-count-divides.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $G = A_5$, $H$ the copy of $A_4$ fixing the point $5$, $p = 3$. The group $A_4$ has four Sylow $3$-subgroups, one for each point it moves, and $A_5$ has ten, one for each set of three points out of five, each made of $e$ and two $3$-cycles on those points. And $4 \nmid 10$. For $p = 2$ the subgroup $H = \langle (1\,2\,3), (1\,2)(4\,5) \rangle$ of $A_5$, of order $6$, has three Sylow $2$-subgroups, while $n_2(A_5) = 5$ ([[grp.sylow.eg-self-normalising-or-not]]); and $3 \nmid 5$. The script found no witness in the other thirteen groups it tests, all of order at most $36$.
+
+  *Where the argument fails.* The proof for a normal subgroup $N$ gets $n_p(N) = [G : N_G(Q)]$ from the Frattini argument, by letting all of $G$ act on $\operatorname{Syl}_p(N)$. When $H$ is not normal, conjugation by $G$ does not send $\operatorname{Syl}_p(H)$ to itself, and $n_p(H) = [H : N_H(Q)]$ is the index of a subgroup of $H$, not of $G$; there is no reason for it to divide $[G : N_G(P)]$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 540
+  last: 548
+refutes: grp.sylow.false-sylow-count-divides
+references:
+- grp.sylow.eg-self-normalising-or-not

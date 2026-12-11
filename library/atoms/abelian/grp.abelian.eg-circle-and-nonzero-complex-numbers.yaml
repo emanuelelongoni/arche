@@ -1,0 +1,20 @@
+id: grp.abelian.eg-circle-and-nonzero-complex-numbers
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the circle group, and a surprising isomorphism).** The circle group $S = \lbrace z \in \mathbb{C} : |z| = 1 \rbrace$ is isomorphic to $\mathbb{R}/\mathbb{Z}$ by $\overline{t} \mapsto e^{2\pi i t}$ ([[grp.zoo.circle]]). It is divisible, as a quotient of $\mathbb{R}$, which is a vector space over $\mathbb{Q}$.
+
+  *Its invariants.* The torsion subgroup of $\mathbb{R}/\mathbb{Z}$ is $\mathbb{Q}/\mathbb{Z}$: $n\overline{t} = 0$ exactly when $nt$ is an integer. So by the previous example and part 3 of [[grp.abelian.divisible-structure]], $r_p(S) = 1$ for every prime $p$: there are exactly $p$ complex numbers with $z^p = 1$. The quotient of $\mathbb{R}/\mathbb{Z}$ by its torsion subgroup is isomorphic to $\mathbb{R}/\mathbb{Q}$ ([[grp.homs.third-isomorphism]]). This vector space over $\mathbb{Q}$ is not finite-dimensional: a finite-dimensional vector space over $\mathbb{Q}$ is countable, while $\mathbb{R}/\mathbb{Q}$ is uncountable, because $\mathbb{R}$ is uncountable and each coset of $\mathbb{Q}$ is countable. So $S$ is the direct sum of one copy of $\mathbb{Z}(p^\infty)$ for each prime $p$ and infinitely many copies of $\mathbb{Q}$.
+
+  *The same for $\mathbb{C}^\times$.* Every non-zero complex number is $z = (z/|z|) \cdot |z|$, the product of an element of $S$ and a positive real in exactly one way, so $\mathbb{C}^\times = S \times \mathbb{R}_{>0}$ internally. The group $\mathbb{R}_{>0}$ is torsion-free and divisible, and it is not $1$. So $\mathbb{C}^\times$ has the same torsion subgroup as $S$, hence $r_p(\mathbb{C}^\times) = 1$ for every $p$, and infinitely many summands isomorphic to $\mathbb{Q}$.
+
+  *What rests on the unproved remark.* The quotients $S/T(S)$ and $\mathbb{C}^\times / T(\mathbb{C}^\times)$ are vector spaces over $\mathbb{Q}$ of the cardinality of $\mathbb{R}$. An infinite-dimensional vector space over $\mathbb{Q}$ has a basis of the same cardinality as the space; granting this fact of cardinal arithmetic, and the stated remark under [[grp.abelian.divisible-structure]], both groups have $r_0$ equal to the cardinality of $\mathbb{R}$, and therefore $S \cong \mathbb{C}^\times$ as groups. The abstract isomorphism argument uses choices of bases. A continuous isomorphism from $S$ onto $\mathbb{C}^\times$ is impossible: the continuous image of the compact group $S$ is compact, and $\mathbb{C}^\times$ is unbounded.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 599
+  last: 607
+references:
+- grp.abelian.divisible-structure
+- grp.homs.third-isomorphism
+- grp.zoo.circle

@@ -1,0 +1,30 @@
+id: x.grp.zoo.quaternion-group.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $G = Q_8$, $N = Z(Q_8) = \lbrace \pm I \rbrace$, and $H = D_4$, $M = Z(D_4) = \lbrace e, r^2 \rbrace$. Both subgroups are central, of order $2$, and both quotients are Klein four-groups.
+
+  $N$ and $M$ both have order $2$, so both are cyclic of order $2$ and isomorphic. By [[grp.zoo.q8-classes-and-centre]], $Q_8 / N$ is a Klein four-group. In $D_4$, every element squares to $e$ or $r^2$ (rotations $r^m$ square to $r^{2m}$, reflections to $e$), so $D_4/M$ has order $4$ and every element squares to the identity: a Klein four-group too. And $Q_8 \not\cong D_4$ because they have $1$ and $5$ elements of order $2$.
+
+  A simpler answer, in abelian groups: $G = C_4$, $H = C_2 \times C_2$, with $N$ and $M$ of order $2$; both quotients have order $2$, and $C_4$ has an element of order $4$ while $C_2 \times C_2$ has none. Being abelian, these groups have every subgroup central. The pair of the answer shows the phenomenon survives in non-abelian groups with the same centre and central quotient.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 572
+  last: 589
+solves: x.grp.zoo.quaternion-group.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$ separates the two
+    groups.'
+references:
+- grp.classification.order-8
+- grp.products.semidirect-product
+- grp.zoo.q8-classes-and-centre
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$ separates the two groups.'
+  related_uses:
+  - This is why classifying groups needs more than a normal subgroup and a quotient; see [[grp.classification.order-8]],
+    and the extension problem in [[grp.products.semidirect-product]], where $Q_8$ is the non-split case.

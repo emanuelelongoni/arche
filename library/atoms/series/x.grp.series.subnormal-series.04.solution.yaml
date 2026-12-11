@@ -1,0 +1,30 @@
+id: x.grp.series.subnormal-series.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** The smallest order is $8$: $G = D_4$, $K = \langle r^2, s \rangle$, $H = \langle s \rangle$, as in the pair.
+
+  *No smaller group.* A group of order $1$, $2$, $3$, $5$ or $7$ is cyclic, since by Lagrange's theorem any non-identity element generates it. A group of order $4$ is abelian, being of order $p^2$ ([[grp.pgroups.order-p-squared]]). In an abelian group every subgroup is normal, so none of these has the required subgroups. A group of order $6$ is $C_6$ or $S_3$ ([[grp.classification.order-up-to-7]]). $C_6$ is abelian. In $S_3$ the normal subgroups are $1$, $A_3$ and $S_3$. If $K = S_3$ then $H \trianglelefteq G$ already. If $K = A_3$, then $H$ is $1$ or $A_3$, both normal in $S_3$. If $K = 1$ then $H = 1$. So $S_3$ has no such pair either.
+
+  *Order $8$ works.* $V = \langle r^2, s \rangle$ has index $2$ in $D_4$, so it is normal; $\langle s \rangle$ is normal in the abelian group $V$; and $r s r^{-1} = r^2 s \notin \langle s \rangle$. Not every group of order $8$ works: in $Q_8$ every subgroup is normal.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 399
+  last: 416
+solves: x.grp.series.subnormal-series.04
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-7
+- grp.pgroups.order-p-squared
+- grp.series.false-every-subgroup-subnormal
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same search of small groups settles [[grp.series.false-every-subgroup-subnormal]], whose smallest
+    witness has order $6$; its use as a method is described in [[grp.zoo.counterexamples]].

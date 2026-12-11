@@ -1,0 +1,31 @@
+id: x.grp.pgroups.counting-subgroups.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E. Lines F and G do not belong.
+
+  A defines $X$, which B uses; B defines the action of $C$, which C refers to; D counts "these constant tuples", which C describes; E reads off the conclusion from C and D, using that $|X|$ is divisible by $p$ (A). Line F assumes that $G$ is a $p$-group, which is not given, and the group that acts here is $C$, not $G$. Line G is false: $(e, \dots, e)$ is fixed by every rotation, so its orbit has size $1$; it is the fixed point that, together with the others, makes the count divisible by $p$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 529
+  last: 552
+solves: x.grp.pgroups.counting-subgroups.07
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.actions.lucas-congruence
+- grp.pgroups.counting-elements-of-order-p.proof-cyclic-shift-on-p-tuples
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - The proof is [[grp.pgroups.counting-elements-of-order-p.proof-cyclic-shift-on-p-tuples]]; the same
+    set of tuples proves Cauchy's theorem ([[grp.actions.cauchy]]), and rotating a set of columns proves
+    [[grp.actions.lucas-congruence]].

@@ -1,0 +1,22 @@
+id: x.tech.ask-for-the-converse.12
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 12.** The following argument claims to show that a group in which every subgroup is normal is abelian. Exactly one step is wrong. Which one, and why? What does the argument prove if that step is replaced by a hypothesis?
+
+  1. Let $x, y \in G$, and put $c = x y x^{-1} y^{-1}$.
+  2. The subgroup $\langle y \rangle$ is normal, so $x y x^{-1} \in \langle y \rangle$; hence $c = (x y x^{-1})\, y^{-1} \in \langle y \rangle$.
+  3. The subgroup $\langle x \rangle$ is normal, so $y x^{-1} y^{-1} \in \langle x \rangle$; hence $c = x\, (y x^{-1} y^{-1}) \in \langle x \rangle$.
+  4. So $c \in \langle x \rangle \cap \langle y \rangle$.
+  5. Two different cyclic subgroups meet only in the identity, so $\langle x \rangle \cap \langle y \rangle = \lbrace e \rbrace$.
+  6. Hence $c = e$, that is, $xy = yx$.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 477
+  last: 503
+task:
+  level: 2
+  marking: judged
+  form: find-flaw
+references: []

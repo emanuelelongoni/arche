@@ -1,0 +1,32 @@
+id: grp.foundations.generalised-associativity.proof-compose-left-translations.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A works in the semigroup as given. It fixes a normal form,
+  the left-normed product, and its work is in the lemma, which moves one factor at a time across a bracket;
+  read as a procedure, it rewrites any bracketing into the left-normed one by a finite number of uses
+  of the associative law. Proof B needs a neutral element, and adjoins one when there is none. It needs
+  no lemma about where a bracketing is split, because the list of steps $T$ is free of brackets by construction:
+  in its induction step the two halves are joined by carrying out one list of steps after the other. Proof
+  B uses the associative law in Step 1 and in the form $(qr)x = q(rx)$, for all $q$, $r$, $x$, which is
+  the whole law read as "left multiplication by a product is the composite of the two left multiplications".
+  It does not prove more than Proof A: an operation carried faithfully to composition of maps is already
+  associative, since $(xy)z$ and $x(yz)$ are then sent to the same composite. What it points to is where
+  the theorem comes from, in a variant that is not the proof given above. Suppose the elements act as
+  maps on some set $X$, as matrices act on column vectors, with $(qr)x = q(rx)$ for all $x \in X$ because
+  the product is defined as the composite, and suppose an element is determined by its action on $X$ (the
+  action is faithful). Run Step 2 with test elements $x$ from $X$ instead of from $M$; then $(qr)x = q(rx)$
+  is the definition of the product, not the associative law, and every bracketed product has the same
+  action on $X$, so all of them are equal by faithfulness, with no recovery as $pe$. There products need
+  no brackets because composites of maps need none. In Proof B as written the test elements lie in $M$,
+  and the same step is the associative law of $M$. Both proofs are inductions on the number of factors;
+  they differ in what the induction compares a bracketing with, a fixed bracketing in A and a bracket-free
+  list of steps in B.'
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 209
+  last: 232
+source_proof_group:
+- grp.foundations.generalised-associativity.proof-induction-on-the-last-product
+- grp.foundations.generalised-associativity.proof-compose-left-translations
+references: []

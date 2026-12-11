@@ -1,0 +1,54 @@
+id: x.tech.split-with-a-section.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* For $n = 3$ the move worked with the corrected lifts $\mathrm{sgn}(\sigma) P_\sigma$ ([[tech.split-with-a-section.eg-cube-rotations-over-the-axes]]). That suggests trying the same correction for every $n$, and, where it fails, running the relation check of the move against every choice of lifts at once.
+
+  *Set-up.* For a diagonal matrix $E$ with entries $\varepsilon_1, \dots, \varepsilon_n$, write $E^\sigma = P_\sigma E P_\sigma^{-1}$; it is diagonal, with entry $\varepsilon_j$ in position $\sigma(j)$. Then $(D P_\sigma)(E P_\tau) = D E^\sigma P_{\sigma\tau}$, so $\pi$ is a homomorphism; it is onto, since $D$ can be chosen with $\det D = \mathrm{sgn}(\sigma)$; and its kernel is the diagonal matrices of determinant $1$, of order $2^{n-1}$.
+
+  *Experiment.* For $n = 2$, $W_2^+$ is $\lbrace \pm I, \pm R \rbrace$ with $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ the quarter turn, cyclic of order $4$, and the transposition has only the lifts $\pm R$, of order $4$: no section. For $n = 3$ there are sections. Checking the relations $t_i^2 = e$, $(t_i t_{i+1})^3 = e$ and $(t_i t_j)^2 = e$ for $|i - j| \ge 2$ of the presentation of $S_n$ by the transpositions $t_i = (i\ i{+}1)$ ([[grp.free.symmetric-group-presentation]]) against all lifts, a search finds $0, 4, 0, 16$ homomorphic sections for $n = 2, 3, 4, 5$.
+
+  **Conjecture.** $\pi$ splits exactly when $n$ is odd.
+
+  *Odd $n$.* $s(\sigma) = \mathrm{sgn}(\sigma) P_\sigma$ has determinant $\mathrm{sgn}(\sigma)^n \mathrm{sgn}(\sigma) = \mathrm{sgn}(\sigma)^{n+1} = 1$, lies over $\sigma$, and is a homomorphism because $\pm I$ is central and both $\mathrm{sgn}$ and $\sigma \mapsto P_\sigma$ are homomorphisms.
+
+  *Even $n$.* Suppose $s$ is a homomorphic section and write $s(\sigma) = D(\sigma) P_\sigma$.
+
+  - *The determinant.* For each $\sigma$, $1 = \det s(\sigma) = \det D(\sigma)\, \mathrm{sgn}(\sigma)$, so $\det D(\sigma) = \mathrm{sgn}(\sigma)$.
+  - *The relation $t^2 = e$.* Let $t = (1\,2)$ and let $d_1, \dots, d_n$ be the entries of $D(t)$. Then $s(t)^2 = D(t) D(t)^t$, which has entries $d_1 d_2, d_2 d_1, d_3^2, \dots, d_n^2$. So $s(t)^2 = I$ forces $d_1 d_2 = 1$, and then $\det D(t) = d_3 \cdots d_n = \mathrm{sgn}(t) = -1$.
+  - *The relations with disjoint transpositions.* For $3 \le k < l \le n$ let $u = (k\ l)$, which commutes with $t$; so $s(u) s(t) = s(t) s(u)$. With $D(u) = E$, the left side is $E D(t)^u P_{ut}$ and the right side is $D(t) E^t P_{tu}$, and $ut = tu$. Comparing the entries in position $k$, using that $u^{-1}(k) = l$ and $t^{-1}(k) = k$: $\varepsilon_k d_l = d_k \varepsilon_k$, so $d_l = d_k$.
+
+  So $d_3 = \dots = d_n = c$ for some $c = \pm 1$, and $c^{n-2} = -1$. For even $n$, $n - 2$ is even and $c^{n-2} = 1$, a contradiction (for $n = 2$ the product is empty and equals $1$). So $\pi$ does not split. $\blacksquare$
+
+  *What else a reader might find.* The full group $W_n$ of signed permutation matrices, without the condition on the determinant, always splits over its diagonal subgroup, by $\sigma \mapsto P_\sigma$ ([[grp.products.hyperoctahedral]]); so does the subgroup in which $\det D = 1$, for the same reason. The obstruction for $W_n^+$ is that $P_\sigma$ has determinant $\mathrm{sgn}(\sigma)$, and multiplying by $\pm I$ can repair it only when $n$ is odd. For odd $n$, $-I \in W_n$ has determinant $-1$ and $W_n = W_n^+ \times \lbrace \pm I \rbrace$. For $n = 4$, the group $W_4^+$ of order $192$ is the rotation group of the four-dimensional cube, and it is not a semidirect product of its diagonal subgroup by $S_4$.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 527
+  last: 558
+solves: x.tech.split-with-a-section.15
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.split-with-a-section]] for odd $n$, by correcting the lifts $P_\sigma$; for even $n$,
+    the relation check of the same move, run against every choice of lifts at once, with [[tech.look-at-the-smallest-case]]
+    to start.'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]] for odd $n$, by correcting the lifts $P_\sigma$; for even $n$,
+    the relation check of the same move, run against every choice of lifts at once, with [[tech.look-at-the-smallest-case]]
+    to start.'
+references:
+- grp.free.symmetric-group-presentation
+- grp.linear.monomial-group
+- grp.linear.rotation-groups-of-the-solids
+- grp.products.hyperoctahedral
+- tech.look-at-the-smallest-case
+- tech.split-with-a-section
+- tech.split-with-a-section.eg-cube-rotations-over-the-axes
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]] for odd $n$, by correcting the lifts $P_\sigma$; for even $n$, the
+    relation check of the same move, run against every choice of lifts at once, with [[tech.look-at-the-smallest-case]]
+    to start.'
+  related_uses:
+  - '[[tech.split-with-a-section.eg-cube-rotations-over-the-axes]], the case $n = 3$; [[grp.linear.monomial-group]];
+    [[grp.linear.rotation-groups-of-the-solids]].'

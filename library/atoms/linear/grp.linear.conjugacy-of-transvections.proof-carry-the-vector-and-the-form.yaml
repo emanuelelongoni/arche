@@ -1,0 +1,27 @@
+id: grp.linear.conjugacy-of-transvections.proof-carry-the-vector-and-the-form
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the lemma on conjugation: carry the vector and the form.**
+
+  *Idea.* A transvection is described by a vector and a form; conjugating by $g$ transports both. In $SL_2$ a conjugating matrix must keep the line $\langle e_1 \rangle$, and the triangular matrices of determinant $1$ can rescale $E_{12}(c)$ only by squares.
+
+  *Part 1.* For every $v$, $\ g t_{u,f} g^{-1} v = g\big(g^{-1}v + f(g^{-1}v)\, u\big) = v + (f \circ g^{-1})(v)\, gu$. Here $gu \ne 0$, the form $f \circ g^{-1}$ is linear and non-zero (it takes the value $f(w)$ at $gw$), and $(f \circ g^{-1})(gu) = f(u) = 0$. So the right side is the transvection $t_{gu,\, f \circ g^{-1}}$. Its fixed hyperplane is $\ker(f \circ g^{-1}) = g(\ker f)$.
+
+  *Part 2.* Write $E_{12}(c) = t_{e_1,\, c e_2^\ast}$. Suppose first that $c' = a^2 c$ with $a \in F^\ast$, and let $D = \mathrm{diag}(a, a^{-1})$, of determinant $1$. By part 1, $D E_{12}(c) D^{-1} = t_{De_1,\, c e_2^\ast \circ D^{-1}}$. Here $De_1 = a e_1$ and $c e_2^\ast \circ D^{-1} = ca\, e_2^\ast$ (the second coordinate of $D^{-1}v$ is $a v_2$), so this is $t_{ae_1,\, ca e_2^\ast} = t_{e_1,\, a^2 c\, e_2^\ast} = E_{12}(a^2 c)$, by part 2 of [[grp.linear.transvection-properties]] with the scalar $a$. Conversely, suppose $g E_{12}(c) g^{-1} = E_{12}(c')$ with $g \in SL_2(F)$. By part 1 the left side is $t_{ge_1,\, c e_2^\ast \circ g^{-1}}$, and by part 2 of [[grp.linear.transvection-properties]] there is $\lambda \in F^\ast$ with $g e_1 = \lambda e_1$ and $c e_2^\ast \circ g^{-1} = \lambda^{-1} c' e_2^\ast$. The first says that the first column of $g$ is $(\lambda, 0)$, so $g$ has rows $(\lambda, \beta)$ and $(0, \lambda^{-1})$, the second diagonal entry being forced by $\det g = 1$. Then $g^{-1}$ has rows $(\lambda^{-1}, -\beta)$ and $(0, \lambda)$, and $e_2^\ast \circ g^{-1}$ is the second row of $g^{-1}$, which is $\lambda e_2^\ast$. So $c\lambda = \lambda^{-1} c'$, that is $c'/c = \lambda^2 \in (F^\ast)^2$. $\blacksquare$
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 209
+  last: 220
+cited_uses:
+- atom: grp.linear.transvection-properties
+  citation: '[[grp.linear.transvection-properties]], part 2.'
+legacy_target: grp.linear.conjugacy-of-transvections
+references:
+- grp.linear.transvection-properties
+annotations:
+  uses_note:
+  - '[[grp.linear.transvection-properties]], part 2.'
+  packaging:
+  - Direct.

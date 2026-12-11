@@ -1,0 +1,40 @@
+id: grp.zoo.z-subgroups.proof-division-with-remainder
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on subgroups of $\mathbb{Z}$: divide by the least positive element.**
+
+  *Idea.* A non-zero subgroup has a least positive element $n$, and division by $n$ leaves a remainder in the subgroup that is smaller than $n$, hence $0$. Sums and intersections of subgroups are subgroups, so they too are of the form $g\mathbb{Z}$, and reading off what $g$ divides and is divided by gives the gcd and the lcm.
+
+  *Part 1.* $n\mathbb{Z}$ contains $0 = n \cdot 0$, and $nk + nl = n(k + l)$ and $-(nk) = n(-k)$, so it is a subgroup. Let $H$ be a subgroup. If $H = \lbrace 0 \rbrace$ then $H = 0\mathbb{Z}$. Otherwise $H$ contains some $h \ne 0$ and also $-h$, so it contains a positive integer; let $n$ be the least. Being closed under addition and negatives, $H$ contains every multiple of $n$, so $n\mathbb{Z} \subseteq H$. For $h \in H$ write $h = qn + s$ with $0 \le s \le n - 1$. Then $s = h - qn \in H$, and $s < n$, so $s = 0$ by the choice of $n$. Hence $H = n\mathbb{Z}$. The integer $n$ is determined by $H$: for $n \ge 1$ it is the least positive element of $n\mathbb{Z}$, and $n = 0$ exactly when $H = \lbrace 0 \rbrace$.
+
+  *Part 2.* $m\mathbb{Z} \subseteq n\mathbb{Z}$ holds exactly when $m \in n\mathbb{Z}$ (one direction because $m \in m\mathbb{Z}$, the other because $n\mathbb{Z}$ is closed under multiples), that is when $n$ divides $m$.
+
+  *Part 3.* The set $m\mathbb{Z} + n\mathbb{Z} = \lbrace ma + nb : a, b \in \mathbb{Z} \rbrace$ contains $0$ and is closed under addition and negatives, so by part 1 it is $g\mathbb{Z}$ for some $g \ge 0$. It contains $m$ and $n$, so $g$ divides both. It contains $g$, so $g = ma + nb$ for some integers $a, b$, and then every common divisor of $m$ and $n$ divides $g$. So $g = \gcd(m, n)$, and Bezout's identity is the statement $g \in m\mathbb{Z} + n\mathbb{Z}$. The intersection $m\mathbb{Z} \cap n\mathbb{Z}$ is a subgroup, so it is $l\mathbb{Z}$ for some $l \ge 0$. As $l$ lies in both, $l$ is a common multiple of $m$ and $n$; and every common multiple lies in the intersection $l\mathbb{Z}$, so is a multiple of $l$. So $l = \operatorname{lcm}(m, n)$ (which is $0$ when $m$ or $n$ is $0$).
+
+  *Part 4.* Let $n \ge 1$. By division with remainder each integer lies in exactly one of the cosets $r + n\mathbb{Z}$ with $0 \le r \le n - 1$ (two such $r$ differ by less than $n$), so the index is $n$. The map $\pi$ of [[grp.zoo.zn-is-a-group]] is a surjective homomorphism $\mathbb{Z} \to \mathbb{Z}/n$ with kernel $n\mathbb{Z}$, so $\mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/n$ by [[grp.homs.first-isomorphism]]. Finally $a \mapsto na$ is a homomorphism $\mathbb{Z} \to \mathbb{Z}$ with image $n\mathbb{Z}$, and it is injective because $na = 0$ forces $a = 0$; so $\mathbb{Z} \cong n\mathbb{Z}$. For $n = 0$, the identity map $\mathbb{Z} \to \mathbb{Z}$ is a surjective homomorphism with kernel $\lbrace 0 \rbrace$, so $\mathbb{Z}/\lbrace 0 \rbrace \cong \mathbb{Z}$ by [[grp.homs.first-isomorphism]], through $a + \lbrace 0 \rbrace \mapsto a$. $\blacksquare$
+
+
+  Only one idea is given here. The other standard route to part 3, Euclid's algorithm, runs the same division repeatedly and is the same idea made into a procedure.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 401
+  last: 418
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
+- atom: grp.homs.first-isomorphism
+  citation: Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
+- atom: grp.zoo.zn-is-a-group
+  citation: Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
+legacy_target: grp.zoo.z-subgroups
+references:
+- grp.foundations.subgroup
+- grp.homs.first-isomorphism
+- grp.zoo.zn-is-a-group
+annotations:
+  uses_note:
+  - Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
+  packaging:
+  - Direct; the step $s = 0$ is by minimality of $n$.

@@ -1,0 +1,31 @@
+id: x.grp.abelian.primary-decomposition.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $10$ and $20$.
+
+  *Reduction to the components.* Let $A$ be finite abelian. By Exercise 8(a), each subgroup $H$ is the internal direct product of the $H \cap A_p$. Conversely, given a subgroup $K_p \le A_p$ for each $p$ dividing $|A|$, the product $K = \prod_p K_p$ is a subgroup (a product of subgroups of an abelian group), and $K \cap A_p = K_p$: an element of $K$ is uniquely $\prod_p k_p$ with $k_p \in K_p \subseteq A_p$, and it lies in $A_p$ exactly when all the other $k_{p'}$ are $e$, by uniqueness in $A$. So $H \mapsto (H \cap A_p)_p$ is a bijection from the subgroups of $A$ to the families of subgroups of the components, and the number of subgroups of $A$ is the product over $p$ of the number of subgroups of $A_p$.
+
+  *$C_6 \times C_2 = \langle x \rangle \times \langle y \rangle$*, with $|x| = 6$, $|y| = 2$, order $12$. Then $A_2 = A[4] = \langle x^3 \rangle \times \langle y \rangle$, a Klein four-group, and $A_3 = \langle x^2 \rangle$, cyclic of order $3$. The Klein four-group has $5$ subgroups: the trivial one, the whole group, and $\lbrace e, t \rbrace$ for each of its three elements $t$ of order $2$; by Lagrange's theorem there are no others. A group of prime order has $2$. So $5 \cdot 2 = 10$.
+
+  *$C_6 \times C_{10} = \langle x \rangle \times \langle z \rangle$*, with $|x| = 6$, $|z| = 10$, order $60 = 2^2 \cdot 3 \cdot 5$. Then $A_2 = \langle x^3 \rangle \times \langle z^5 \rangle$, a Klein four-group, $A_3 = \langle x^2 \rangle$ of order $3$ and $A_5 = \langle z^2 \rangle$ of order $5$. So $5 \cdot 2 \cdot 2 = 20$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 665
+  last: 684
+solves: x.grp.abelian.primary-decomposition.12
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.elementary-abelian
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The same reduction counts subgroups of every finite nilpotent group; the counts for abelian $p$-groups
+    are in [[grp.pgroups.counting-subgroups]] and [[grp.pgroups.elementary-abelian]] (the subgroups of
+    an elementary abelian group are subspaces).

@@ -1,0 +1,28 @@
+id: grp.order.hausdorff-maximality.proof-zorn-on-the-poset-of-chains
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of Hausdorff's principle: Zorn's lemma on the chains.**
+
+  *Idea.* A union of a chain of chains is a chain, so Zorn's lemma applies to the chains containing $C_0$.
+
+  Let $\mathcal{C}$ be the set of chains of $P$ containing $C_0$. It is a non-empty set of subsets of $P$, and by the first paragraph of Proof A it contains the union of each of its chains. By [[grp.order.zorn-for-set-families]] it has a member $K$ maximal under inclusion. Every chain $L$ of $P$ with $K \subseteq L$ contains $C_0$, so lies in $\mathcal{C}$, and then $L = K$ by maximality. So $K$ is a maximal chain of $P$ containing $C_0$. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 291
+  last: 302
+cited_uses:
+- atom: grp.order.zorn
+  citation: '[[grp.order.zorn-for-set-families]], and through it [[grp.order.zorn]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.zorn-for-set-families]], and through it [[grp.order.zorn]].'
+legacy_target: grp.order.hausdorff-maximality
+references:
+- grp.order.zorn
+- grp.order.zorn-for-set-families
+annotations:
+  uses_note:
+  - '[[grp.order.zorn-for-set-families]], and through it [[grp.order.zorn]].'
+  packaging:
+  - Direct.

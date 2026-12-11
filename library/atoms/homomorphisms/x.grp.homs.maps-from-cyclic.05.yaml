@@ -1,0 +1,22 @@
+id: x.grp.homs.maps-from-cyclic.05
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 5.** The following argument claims to show that for every element $h$ of every group $H$ there is a homomorphism $\varphi$ from $C_n = \langle a \rangle$ to $H$ with $\varphi(a) = h$. Exactly one step is wrong. Which, and why? Give an instance in which the conclusion fails.
+
+  > (1) Every element of $C_n$ can be written as $a^k$ for some integer $k$.
+  > (2) Define $\varphi(a^k) = h^k$.
+  > (3) For all integers $k, l$, $a^k a^l = a^{k+l}$, by the laws of exponents.
+  > (4) So $\varphi(a^k a^l) = \varphi(a^{k+l}) = h^{k+l}$.
+  > (5) And $h^{k+l} = h^k h^l = \varphi(a^k)\varphi(a^l)$, by the laws of exponents in $H$.
+  > (6) Hence $\varphi$ is a homomorphism, and $\varphi(a) = h$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 445
+  last: 469
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

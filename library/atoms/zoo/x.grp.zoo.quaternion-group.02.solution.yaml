@@ -1,0 +1,27 @@
+id: x.grp.zoo.quaternion-group.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $x^2 = I$: $2$ elements ($\pm I$). $x^2 = -I$: $6$ elements ($\pm A, \pm B, \pm C$). $x^4 = I$: all $8$. Orders: one element of order $1$, one of order $2$, six of order $4$.
+
+  From [[grp.zoo.q8-multiplication]], $I^2 = (-I)^2 = I$ and $(\pm X)^2 = X^2 = -I$ for $X \in \lbrace A, B, C \rbrace$. Then $x^4 = (x^2)^2 \in \lbrace I^2, (-I)^2 \rbrace = \lbrace I \rbrace$. So $-I$ has order $2$, and the six others have order $4$ (their square is not $I$, their fourth power is).
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 496
+  last: 511
+solves: x.grp.zoo.quaternion-group.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.classification.order-8
+- grp.zoo.q8-multiplication
+- grp.zoo.q8-versus-d4
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The count $1, 1, 6$ is the invariant that separates $Q_8$ from $D_4$ ([[grp.zoo.q8-versus-d4]]); compare
+    the counts for $C_8$, $C_4 \times C_2$ and $C_2^3$ in [[grp.classification.order-8]].

@@ -1,0 +1,40 @@
+id: grp.sylow.p-core.proof-absorb-and-intersect
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the $p$-core proposition.**
+
+  *Idea.* A normal $p$-subgroup multiplied into a Sylow subgroup gives a $p$-subgroup containing it, which by maximality is the Sylow subgroup itself. Conjugation permutes the Sylow subgroups, so it fixes their intersection.
+
+  *(a)* Let $N$ be a normal $p$-subgroup and $P \in \mathrm{Syl}_p(G)$. By [[grp.sylow.product-with-normal-p-subgroup]], $NP$ is a $p$-subgroup of $G$, and it contains $P$. By maximality of $P$, $NP = P$. Since $N \subseteq NP$ (take the factor from $P$ to be $e$), $N \le P$.
+
+  *(b)* By [[grp.sylow.first-facts]] (a) the family $\mathrm{Syl}_p(G)$ is not empty, so $O_p(G)$ is an intersection of a non-empty family of subgroups, hence a subgroup; it lies inside a $p$-group, so it is a $p$-subgroup (remark 1 of [[grp.sylow.sylow-subgroup]]).
+
+  Let $g \in G$. By [[grp.sylow.first-facts]] (b), $P \mapsto g P g^{-1}$ sends $\mathrm{Syl}_p(G)$ into itself; it is injective because $g P g^{-1} = g Q g^{-1}$ gives $P = Q$ on conjugating by $g^{-1}$, so, the set being finite, it is a bijection of $\mathrm{Syl}_p(G)$ onto itself. The map $x \mapsto g x g^{-1}$ is a bijection of $G$, so it carries an intersection of subsets to the intersection of their images. Hence
+
+  $$g\, O_p(G)\, g^{-1} = \bigcap_{P \in \mathrm{Syl}_p(G)} g P g^{-1} = \bigcap_{Q \in \mathrm{Syl}_p(G)} Q = O_p(G) ,$$
+
+  where the middle step re-indexes by $Q = g P g^{-1}$, which runs over all of $\mathrm{Syl}_p(G)$ as $P$ does. So $O_p(G)$ is normal. By (a), every normal $p$-subgroup lies in every Sylow $p$-subgroup, hence in their intersection $O_p(G)$. Being itself a normal $p$-subgroup, $O_p(G)$ is the largest one. $\blacksquare$
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 234
+  last: 251
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.sylow.product-with-normal-p-subgroup
+  citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.sylow.p-core
+references:
+- grp.cosets.normal-subgroup
+- grp.sylow.first-facts
+- grp.sylow.product-with-normal-p-subgroup
+- grp.sylow.sylow-subgroup
+annotations:
+  uses_note:
+  - '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

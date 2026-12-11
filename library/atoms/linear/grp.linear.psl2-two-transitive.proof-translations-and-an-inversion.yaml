@@ -1,0 +1,36 @@
+id: grp.linear.psl2-two-transitive.proof-translations-and-an-inversion
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 1, and of the count in statement 4: generators, then orbit–stabiliser.**
+
+  *Idea.* $H$ contains the translations and $z \mapsto -1/z$; these already move points enough for $2$-transitivity. Over $\mathbb{F}_q$, counting orbits of a group acting with trivial stabilisers needs only its order.
+
+  *Statement 1.* The matrices with rows $(1, b), (0, 1)$ and with rows $(0, -1), (1, 0)$ have determinant $1$, so $H$ contains the translations $t_b : z \mapsto z + b$ and $j : z \mapsto -1/z$. The map $j$ sends $\infty$ to $0$, and $t_b$ sends $0$ to $b$, so the $H$-orbit of $\infty$ contains every point: $H$ is transitive. The translations fix $\infty$ and act transitively on $F = P^1(F) \setminus \lbrace \infty \rbrace$. Now let $(x_1, x_2)$ and $(y_1, y_2)$ be ordered pairs of distinct points. Choose $h_1, h_2 \in H$ with $h_1 \cdot x_1 = \infty$ and $h_2 \cdot y_1 = \infty$. The points $h_1 \cdot x_2$ and $h_2 \cdot y_2$ lie in $F$, since $h_1$ and $h_2$ are injective, so a translation $t$ carries the first to the second. Then $h_2^{-1} t h_1$ lies in $H$ and sends $x_1 \mapsto \infty \mapsto \infty \mapsto y_1$ and $x_2 \mapsto y_2$. (This is the argument of [[grp.permutations.k-transitive-by-stabilisers]] for $k = 2$.)
+
+  *The count in statement 4.* Let $q$ be odd. $H$ acts on the $(q + 1)q(q - 1)$ ordered triples of distinct points, and the stabiliser in $H$ of a triple is trivial, because that in $PGL_2(\mathbb{F}_q)$ is ([[grp.linear.pgl2-sharply-three-transitive]]). So every $H$-orbit has $|H| = q(q^2 - 1)/2$ triples by [[grp.actions.orbit-stabiliser-finite-count]], and there are $(q + 1)q(q - 1)/|H| = 2$ orbits. For $q$ even, $|H| = q(q^2 - 1) = |PGL_2(\mathbb{F}_q)|$, so $H = PGL_2(\mathbb{F}_q)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 283
+  last: 296
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.permutations.k-transitive-by-stabilisers
+  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]],
+    [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.linear.psl2-two-transitive
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.pgl2-sharply-three-transitive
+- grp.permutations.k-transitive-by-stabilisers
+annotations:
+  uses_note:
+  - '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - Direct.

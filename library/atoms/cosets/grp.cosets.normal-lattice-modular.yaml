@@ -1,0 +1,19 @@
+id: grp.cosets.normal-lattice-modular
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the normal subgroups form a modular lattice).** Let $N$, $M$, $L$ be normal subgroups of $G$ with $N \le L$. Then
+
+  $$N(M \cap L) = NM \cap L .$$
+
+  In the lattice of normal subgroups, where the meet is the intersection and the join is the product (part 2 of [[grp.cosets.normal-intersection-and-product]]), this is the **modular law**: $N \vee (M \wedge L) = (N \vee M) \wedge L$ whenever $N \le L$. As an identity of sets it holds for any subgroups $N \le L$ and any subgroup $M$, by Dedekind's law ([[grp.cosets.dedekind-law]]); when $M$ permutes with $N$, the products $NM$ and $N(M \cap L)$ are subgroups (the second because it equals $NM \cap L$), so they are the joins $N \vee M$ and $N \vee (M \cap L)$, and the identity is the modular law $N \vee (M \wedge L) = (N \vee M) \wedge L$ for this triple in the lattice of all subgroups ([[grp.cosets.modular-identity-for-permuting-subgroups]]). The lattice of normal subgroups need not be **distributive**: in $D_4$, $N \cap (MK) \ne (N \cap M)(N \cap K)$ for some normal $N$, $M$, $K$ ([[grp.cosets.eg-normal-subgroup-lattices]]).
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 208
+  last: 214
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.eg-normal-subgroup-lattices
+- grp.cosets.modular-identity-for-permuting-subgroups
+- grp.cosets.normal-intersection-and-product

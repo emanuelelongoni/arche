@@ -1,0 +1,40 @@
+id: x.grp.series.schreier-refinement.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $A_5 > A_4 > C_3 > 1$ (indices $5, 4, 3$) and $A_5 > D_5 > C_5 > 1$ (indices $6, 2, 5$), with $A_4$ the even permutations fixing $5$, $C_3 = \langle (1\,2\,3) \rangle$, $D_5 = \langle (1\,2\,3\,4\,5), (2\,5)(3\,4) \rangle$ of order $10$ and $C_5 = \langle (1\,2\,3\,4\,5) \rangle$. Any group and pair of chains with the stated properties is a correct answer; marking checks those properties (each step maximal, equal lengths, different multisets of indices), not agreement with this one.
+
+  *$A_4$ is maximal in $A_5$.* A subgroup strictly between them has order a proper multiple of $12$ dividing $60$ ([[grp.cosets.lagrange]]), and there is none other than $60$ itself.
+
+  *$C_3$ is maximal in $A_4$.* A subgroup strictly between would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  *$D_5$ is maximal in $A_5$.* A subgroup strictly between has order $20$ or $30$. A subgroup of order $30$ has index $2$ and is normal, against the simplicity of $A_5$ ([[grp.permutations.a5-simple]]). A subgroup $T$ of order $20$ has index $3$; $A_5$ permutes the three left cosets of $T$, which gives a homomorphism $A_5 \to S_3$ whose kernel, the core of $T$, lies in $T$ ([[grp.actions.coset-action]], part 5), so is not all of $A_5$, and has order at least $60/6 = 10$, so is not trivial: a proper non-trivial normal subgroup, again impossible.
+
+  *The rest.* $C_5$ has index $2$ in $D_5$ and $1$ has prime index in $C_3$ and in $C_5$, so these steps cannot be refined.
+
+  Both chains have length $3$; the index multisets $\lbrace 3, 4, 5 \rbrace$ and $\lbrace 2, 5, 6 \rbrace$ differ. (A third, $A_5 > S_3 > C_3 > 1$ with $S_3 = \langle (1\,2\,3), (1\,2)(4\,5) \rangle$, has indices $10, 2, 3$.) The script lists all $59$ subgroups of $A_5$ and confirms both chains are unrefinable. No smaller example is claimed: the script finds none in $S_4$, $A_4$, $A_4 \times C_2$ or $\mathrm{SL}_2(\mathbb{F}_3)$, but the groups of order less than $60$ were not searched exhaustively.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 781
+  last: 804
+solves: x.grp.series.schreier-refinement.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: $A_4$ and $S_4$, the first places to look, fail,
+    since their unrefinable chains of one length all have the same indices.'
+references:
+- grp.actions.coset-action
+- grp.cosets.lagrange
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.a5-simple
+- grp.series.eg-unrefinable-chains-in-s4
+- grp.series.false-maximal-chains-of-subgroups-have-equal-length
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: $A_4$ and $S_4$, the first places to look, fail, since their
+    unrefinable chains of one length all have the same indices.'
+  related_uses:
+  - '[[grp.series.false-maximal-chains-of-subgroups-have-equal-length]] and [[grp.series.eg-unrefinable-chains-in-s4]],
+    where the lengths already differ.'

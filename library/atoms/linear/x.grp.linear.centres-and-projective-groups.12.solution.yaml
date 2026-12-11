@@ -1,0 +1,23 @@
+id: x.grp.linear.centres-and-projective-groups.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Line G does not belong.
+
+  A sets up the hypothesis and B rewrites it, referring to the equations of A. C describes the two sides of the equation of B and names B, so it comes after B. D compares the two products that C describes, so it comes after C; D and E read off the comparison: D first, because E names "the one position that D leaves out". (The comparison in position $(i, j)$ does not depend on D; only the wording of E places it after D.) F collects the conditions over all pairs; it needs $n \ge 2$ so that for each off-diagonal position $(k, l)$ there is a pair $(i, j) = (l, j)$ with $j \ne l$, and D for that pair kills $a_{kl}$. Line G is not used. Its inference is invalid when $|F| \ge 3$: every product of the $E_{ij}(1)$ has determinant $1$, so these products do not make up all of $GL_n(F)$. (Over $\mathbb{F}_2$ they do, since $SL_n(\mathbb{F}_2) = GL_n(\mathbb{F}_2)$ and the transvections generate $SL_n$ ([[grp.linear.transvections-generate]]), a fact this proof does not need.) Its conclusion, that $A$ commutes with every element of $GL_n(F)$, happens to be true, but only because $A$ is scalar by F; so G cannot stand before F, and after F it adds nothing to what is to be proved.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 651
+  last: 674
+solves: x.grp.linear.centres-and-projective-groups.12
+techniques: []
+references:
+- grp.linear.centraliser-of-elementary-matrices.proof-compare-entries
+- grp.linear.transvections-generate
+annotations:
+  technique_note:
+  - None from the registry. The proof compares entries.
+  related_uses:
+  - This is [[grp.linear.centraliser-of-elementary-matrices.proof-compare-entries]]. Which matrices are
+    products of elementary transvections is the subject of [[grp.linear.transvections-generate]].

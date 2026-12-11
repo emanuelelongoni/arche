@@ -1,0 +1,53 @@
+id: grp.nilpotent.direct-product-of-sylows.proof-normal-subgroups-of-coprime-order-commute
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that normal Sylow subgroups multiply directly.**
+
+  *Idea.* Two normal subgroups that meet only in $e$ commute elementwise, so the multiplication map is a homomorphism. Adding one prime at a time, the partial products meet the next Sylow subgroup only in $e$, because the orders are coprime; so the map is injective, and a count makes it bijective.
+
+  *Part 1.* Let $i \ne j$, $x \in P_i$ and $y \in P_j$. The commutator $[x, y] = x^{-1}(y^{-1} x y)$ lies in $P_i$, because $P_i$ is normal and so $y^{-1} x y \in P_i$; and $[x, y] = (x^{-1} y^{-1} x) y$ lies in $P_j$, because $P_j$ is normal. The order of $P_i \cap P_j$ divides $|P_i|$, a power of $p_i$, and $|P_j|$, a power of $p_j$, by Lagrange's theorem ([[grp.cosets.lagrange]]); so $P_i \cap P_j = \lbrace e \rbrace$, hence $[x, y] = e$ and $xy = yx$. This is [[grp.products.normal-trivial-intersection-commute]].
+
+  *The partial products.* Put $Q_0 = \lbrace e \rbrace$ and $Q_i = P_1 P_2 \cdots P_i$ for $1 \le i \le k$. We show by induction on $i$ that $Q_i$ is a normal subgroup of $G$ of order $|P_1| \cdots |P_i|$. For $i = 0$ this holds. Let $i \ge 1$. $Q_i = Q_{i-1} P_i$ is the product of two normal subgroups, so it is a normal subgroup ([[grp.cosets.normal-intersection-and-product]]). The order of $Q_{i-1} \cap P_i$ divides $|Q_{i-1}| = |P_1| \cdots |P_{i-1}|$, which is not divisible by $p_i$, and divides $|P_i|$, a power of $p_i$; so $Q_{i-1} \cap P_i = \lbrace e \rbrace$. The product formula ([[grp.cosets.product-formula]]) gives $|Q_i| = |Q_{i-1}| \, |P_i|$.
+
+  *Part 2.* Since the $P_i$ commute elementwise (part 1), for tuples $(x_i)$ and $(y_i)$ we can move each $y_i$ to the left past $x_{i+1}, \dots, x_k$:
+
+  $$\mu(x_1, \dots, x_k)\, \mu(y_1, \dots, y_k) = x_1 \cdots x_k \, y_1 \cdots y_k = (x_1 y_1)(x_2 y_2) \cdots (x_k y_k) = \mu(x_1 y_1, \dots, x_k y_k) ,$$
+
+  so $\mu$ is a homomorphism. It is injective: suppose $x_1 \cdots x_k = e$ with not all $x_i = e$, and let $m$ be the largest index with $x_m \ne e$. Then $x_1 \cdots x_m = e$, so $x_m^{-1} = x_1 \cdots x_{m-1}$ lies in $Q_{m-1} \cap P_m = \lbrace e \rbrace$, a contradiction. The domain of $\mu$ has $|P_1| \cdots |P_k| = |G|_{p_1} \cdots |G|_{p_k} = |G|$ elements, by the factorisation of $|G|$ into prime powers. An injective map between finite sets of the same size is bijective, so $\mu$ is an isomorphism.
+
+  *Part 3.* Each $P_i$ is normal by hypothesis. $\mu$ is onto, so $G = P_1 \cdots P_k$. And $(P_1 \cdots P_{i-1}) \cap P_i = Q_{i-1} \cap P_i = \lbrace e \rbrace$ was shown above. These are condition (iii) of [[grp.products.internal-product-of-many]]. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 222
+  last: 241
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
+legacy_target: grp.nilpotent.direct-product-of-sylows
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.product-formula
+- grp.products.internal-product-of-many
+- grp.products.normal-trivial-intersection-commute
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - Direct; an induction on the number of primes, then a count.

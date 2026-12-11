@@ -1,0 +1,47 @@
+id: x.grp.extensions.burnside-normal-complement.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.**
+
+  | Group | $p$ | $P$ | order of $N_G(P)$ | $P$ central in $N_G(P)$ | normal $p$-complement |
+  |---|---|---|---|---|---|
+  | $C_{12}$ | $2$ | $C_4$ | $12$ | yes | yes, of order $3$ |
+  | $C_{12}$ | $3$ | $C_3$ | $12$ | yes | yes, of order $4$ |
+  | $C_2 \times C_6$ | $2$ | $V_4$ | $12$ | yes | yes, of order $3$ |
+  | $C_2 \times C_6$ | $3$ | $C_3$ | $12$ | yes | yes, of order $4$ |
+  | $A_4$ | $2$ | $V_4$ | $12$ | no | no |
+  | $A_4$ | $3$ | $C_3$ | $3$ | yes | yes, $V_4$ |
+  | $D_6$ | $2$ | $V_4$ | $4$ | yes | yes, $\langle r^2 \rangle$ |
+  | $D_6$ | $3$ | $\langle r^2 \rangle$ | $12$ | no | no |
+  | $\mathrm{Dic}_3$ | $2$ | $\langle d \rangle \cong C_4$ | $4$ | yes | yes, $\langle c \rangle$ |
+  | $\mathrm{Dic}_3$ | $3$ | $\langle c \rangle$ | $12$ | no | no |
+
+  *The abelian groups.* Every subgroup is normal, so $N_G(P) = G$, which is abelian, so $P$ is central in it; Burnside's theorem gives the complement, which is the subgroup of elements of order prime to $p$.
+
+  *$A_4$.* This is the pair: at $p = 3$, $N_G(P) = P$ and $V_4$ is the complement; at $p = 2$, $P = V_4$ is normal, $(1\,2\,3)$ moves its involutions, and a complement would be a normal subgroup of order $3$, which does not exist since there are four Sylow $3$-subgroups.
+
+  *$D_6$.* The number of Sylow $2$-subgroups divides $3$, so it is $1$ or $3$ ([[grp.sylow.counting]]). A Sylow $2$-subgroup has order $4$ and no element of order $4$ (rotations have order dividing $6$, reflections order $2$), so it is a Klein group, and the product of any two of its three involutions is the third. The product of two distinct reflections is a non-trivial rotation, so a Sylow $2$-subgroup contains at most two of the six reflections. Every reflection lies in some Sylow $2$-subgroup, so at least three are needed; hence there are $3$, $N_G(P)$ has order $12/3 = 4$ and equals $P$, which is abelian of order $4$ (a Klein group such as $\lbrace e, r^3, s, r^3 s \rbrace$), so $P$ is central in $N_G(P)$. The complement is $\langle r^2 \rangle$, the only subgroup of order $3$ (the only elements of order $3$ are $r^2$ and $r^4$), hence normal. At $p = 3$, $P = \langle r^2 \rangle$ is normal, so $N_G(P) = G$, and $s r^2 s^{-1} = r^{-2}$, so $P$ is not central in it. A normal $3$-complement would be a normal Sylow $2$-subgroup, and there are three.
+
+  *$\mathrm{Dic}_3$.* At $p = 2$, $P = \langle d \rangle$ is not normal: $c d c^{-1} = c\,(d c^{-1} d^{-1})\, d = c \cdot c \cdot d = c^2 d$, which is not a power of $d$ (if $c^2 d = d^k$ then $c^2 = d^{k-1}$ lies in $\langle c \rangle \cap \langle d \rangle = \lbrace e \rbrace$, as the orders $3$ and $4$ are coprime; but $c^2 \ne e$). So the number of Sylow $2$-subgroups is $3$, $N_G(P) = P$, and $P$, cyclic, is central in it. The complement is $\langle c \rangle$, normal because $d$ conjugates $c$ to $c^{-1}$ and $c$ commutes with itself. At $p = 3$, $P = \langle c \rangle$ is normal, $d$ inverts $c$, so $P$ is not central in $N_G(P) = G$; and there is no normal subgroup of order $4$, as there are three Sylow $2$-subgroups.
+
+  In every row, $P$ is abelian, and the last two columns agree. Exercise 2 shows that for abelian $P$ they always do.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 435
+  last: 471
+solves: x.grp.extensions.burnside-normal-complement.01
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], for the number of Sylow $2$-subgroups of $D_6$ and $\mathrm{Dic}_3$.'
+references:
+- grp.classification.order-12
+- grp.sylow.counting
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], for the number of Sylow $2$-subgroups of $D_6$ and $\mathrm{Dic}_3$.'
+  related_uses:
+  - '[[grp.classification.order-12]] finds these five groups; [[grp.sylow.counting]] counts Sylow subgroups
+    in the same way.'

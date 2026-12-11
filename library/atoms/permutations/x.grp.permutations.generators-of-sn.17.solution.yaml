@@ -1,0 +1,39 @@
+id: x.grp.permutations.generators-of-sn.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  The transpositions in $\psi_k$ are disjoint, since $i$ determines $k - i$ and $i < k/2 < k - i$. So $\psi_k$ sends $i$ to $k - i$ for $1 \le i \le k - 1$ (the middle point $i = k/2$, when $k$ is even, is fixed, and $k - k/2 = k/2$). That is, $\psi_k$ reverses the order of the first $k - 1$ points and fixes the rest. All $\psi_k$ with $k \le n$ act on $\lbrace 1, \dots, n-1 \rbrace$.
+
+  *First proof: reach $(1\,2)$ and an $(n-1)$-cycle.* For $3 \le k \le n - 1$, compute $\psi_{k+1}\psi_k$. For $i \le k - 1$: $\psi_k(i) = k - i$, then $\psi_{k+1}(k - i) = (k + 1) - (k - i) = i + 1$. For $i = k$: $\psi_k$ fixes $k$, then $\psi_{k+1}(k) = 1$. Other points are fixed. So $\psi_{k+1}\psi_k = (1\,2\,\cdots\,k)$. If $n = 3$, then $\psi_3 = (1\,2)$ generates $S_2$. If $n \ge 4$, take $k = n - 1 \ge 3$: the group generated contains $\psi_3 = (1\,2)$ and $\psi_n \psi_{n-1} = (1\,2\,\cdots\,n{-}1)$, which generate $S_{n-1}$ by part (iv) of [[grp.permutations.generators-of-sn]].
+
+  *Second proof: sort by reversing initial segments.* Multiplying on the right by $\psi_k$ reverses the first $k - 1$ entries of the row, since $(\pi\psi_k)(i) = \pi(k - i)$ for $i \le k - 1$. Induct on the number $m = n - 1$ of points, the case $m = 2$ being $\psi_3 = (1\,2)$. Given $\pi \in S_m$ with $m \ge 3$, let $p$ be the position of the entry $m$. If $p = m$, do nothing. If $2 \le p \le m - 1$, multiply by $\psi_{p+1}$, which brings $m$ to position $1$; if $p = 1$ this step is skipped. Then multiply by $\psi_{m+1} = \psi_n$, which reverses the whole row and brings $m$ to position $m$. The result fixes $m$, and on the first $m - 1$ points it is sorted by $\psi_3, \dots, \psi_m$, which fix $m$, by the induction hypothesis. As in [[grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps]], reaching $e$ by right multiplications by the $\psi_k$, each its own inverse, writes $\pi$ as a product of them.
+
+  The first proof is shorter and uses a known two-element generating set; the second is an algorithm, which uses at most $2(m - 1) - 1$ reversals.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 828
+  last: 847
+solves: x.grp.permutations.generators-of-sn.17
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.reach-a-known-generating-set]] (first proof); [[tech.reduce-to-the-identity-by-generators]]
+    (second proof).'
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.reach-a-known-generating-set]] (first proof); [[tech.reduce-to-the-identity-by-generators]]
+    (second proof).'
+references:
+- grp.linear.transvections-generate
+- grp.permutations.generators-of-sn
+- grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
+- grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps
+- tech.reach-a-known-generating-set
+- tech.reduce-to-the-identity-by-generators
+annotations:
+  technique_note:
+  - '[[tech.reach-a-known-generating-set]] (first proof); [[tech.reduce-to-the-identity-by-generators]]
+    (second proof).'
+  related_uses:
+  - The first proof is the pattern of [[grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators]];
+    the second, of [[grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps]] and of row reduction
+    in [[grp.linear.transvections-generate]].

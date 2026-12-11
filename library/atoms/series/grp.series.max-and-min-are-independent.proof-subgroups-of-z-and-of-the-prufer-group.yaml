@@ -1,0 +1,44 @@
+id: grp.series.max-and-min-are-independent.proof-subgroups-of-z-and-of-the-prufer-group
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the independence theorem.**
+
+  *Idea.* Both subgroup posets are known completely. In each, all but one element has finitely many elements on one side of it.
+
+  *Part 1.* The subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$ with $n \ge 0$, and $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n \mid m$ ([[grp.zoo.z-subgroups]]). Let $n_1\mathbb{Z} \le n_2\mathbb{Z} \le \cdots$ be an ascending sequence. If every $n_i$ is $0$, the sequence is constant. Otherwise let $k$ be an index with $n_k \ne 0$. For $i \ge k$, $n_{i+1}$ divides $n_i$; so by induction each $n_i$ with $i \ge k$ is non-zero, and $n_k \ge n_{k+1} \ge \cdots \ge 1$, because a positive divisor of a positive integer is at most that integer. A non-increasing sequence of positive integers is eventually constant. So $\mathbb{Z}$ satisfies Max. It does not satisfy Min: $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$, where $2^k \in 2^k\mathbb{Z} \setminus 2^{k+1}\mathbb{Z}$.
+
+  *Part 2.* Let $P = \mathbb{Z}(p^\infty)$ with layers $L_n$, $n \ge 0$. The subgroups of $P$ are the $L_n$ and $P$, with $L_0 < L_1 < L_2 < \cdots$ ([[grp.abelian.subgroups-of-prufer]], parts 1 and 3). That sequence shows that $P$ does not satisfy Max. Let $H_1 \ge H_2 \ge \cdots$ be a descending sequence of subgroups. If every $H_i$ is $P$, it is constant. Otherwise some $H_k = L_{n_k}$, and for $i \ge k$ the subgroup $H_i \le L_{n_k}$ is not $P$, so $H_i = L_{n_i}$ with $n_k \ge n_{k+1} \ge \cdots \ge 0$, since $L_a \le L_b$ exactly when $a \le b$. A non-increasing sequence of non-negative integers is eventually constant. So $P$ satisfies Min.
+
+  *Part 3.* Let $g$ be an element of infinite order in a group $G$. Then $\langle g \rangle \ge \langle g^2 \rangle \ge \langle g^4 \rangle \ge \cdots$, because $g^{2^{k+1}} = (g^{2^k})^2$. Each inclusion is strict: if $g^{2^k} \in \langle g^{2^{k+1}} \rangle$ then $g^{2^k} = g^{2^{k+1} j}$ for some integer $j$, and as the powers of an element of infinite order are distinct, $2^k = 2^{k+1} j$, which no integer $j$ satisfies. So $G$ does not satisfy Min. $\blacksquare$
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 354
+  last: 367
+cited_uses:
+- atom: grp.abelian.subgroups-of-prufer
+  citation: '[[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are
+    in [[grp.order.pair-z-and-prufer]], and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).'
+- atom: grp.order.pair-z-and-prufer
+  citation: '[[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are
+    in [[grp.order.pair-z-and-prufer]], and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).'
+- atom: grp.zoo.z-subgroups
+  citation: '[[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are
+    in [[grp.order.pair-z-and-prufer]], and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).'
+- atom: x.grp.order.chains-and-antichains.15
+  citation: '[[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are
+    in [[grp.order.pair-z-and-prufer]], and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).'
+legacy_target: grp.series.max-and-min-are-independent
+references:
+- grp.abelian.subgroups-of-prufer
+- grp.order.pair-z-and-prufer
+- grp.zoo.z-subgroups
+- x.grp.order.chains-and-antichains.15
+annotations:
+  uses_note:
+  - '[[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are in [[grp.order.pair-z-and-prufer]],
+    and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).'
+  packaging:
+  - Direct for parts 1 and 2; contrapositive for part 3. Part 3 says that the subgroup $\langle g \rangle
+    \cong \mathbb{Z}$ fails Min, and Min passes to subgroups.

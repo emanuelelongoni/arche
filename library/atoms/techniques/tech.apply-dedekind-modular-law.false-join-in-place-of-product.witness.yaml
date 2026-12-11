@@ -1,0 +1,17 @@
+id: tech.apply-dedekind-modular-law.false-join-in-place-of-product.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $D_4$ let $H = \langle s \rangle$, $K = \langle sr \rangle$ and $L = \lbrace e, r^2, s, sr^2 \rbrace$. Then $s \cdot sr = r$, and $r$ and $s$ generate $D_4$, so $\langle H, K \rangle = D_4$. But $sr \notin L$, so $K \cap L = \lbrace e \rbrace$ and $\langle H, K \cap L \rangle = H \ne L$. The five subgroups $\lbrace e \rbrace, H, L, K, D_4$ form a pentagon ([[grp.order.false-subgroup-lattice-modular]], [[grp.cosets.false-modular-law-for-joins]]). No group of order less than $8$ is a witness, since a failure needs a chain $\lbrace e \rbrace < H < L < G$ of three proper inclusions ([[x.grp.cosets.dedekind-law.12]]).
+
+  *The step that breaks.* The move needs $L \subseteq HK$. Here $HK = \lbrace e, s, sr, r \rbrace$ has four elements and is not a subgroup, and $r^2$ and $sr^2$ lie in $L$ but not in $HK$. The move applied correctly says $HK \cap L = H(K \cap L) = H$, which is true and says nothing about the rest of $L$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 205
+  last: 215
+refutes: tech.apply-dedekind-modular-law.false-join-in-place-of-product
+references:
+- grp.cosets.false-modular-law-for-joins
+- grp.order.false-subgroup-lattice-modular
+- x.grp.cosets.dedekind-law.12

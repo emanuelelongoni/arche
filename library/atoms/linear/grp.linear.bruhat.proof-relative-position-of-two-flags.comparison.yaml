@@ -1,0 +1,20 @@
+id: grp.linear.bruhat.proof-relative-position-of-two-flags.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Comparing the proofs.** The two halves of Proof A are one proof, by matrices: the first half produces a representative by an algorithm, and the second separates the double cosets by an invariant. Proof B does both jobs in the language of subspaces: Step 1 is existence, Step 2 is the invariant. The invariants are the same numbers in two notations. Indeed $V_i \cap gV_j$ is the image, under the first $j$ columns of $g$, of the kernel of the block of $g$ in rows $i+1, \dots, n$ and columns $1, \dots, j$, so
+
+  $$\dim(V_i \cap gV_j) = j - r_g(i + 1, j),$$
+
+  with $r_g(n+1, j) = 0$. So for the uniqueness the two proofs share one idea. For existence they differ. The algorithm of Proof A is what one uses to find $w$ and the factors of a given matrix, and it yields more than the theorem asks: the left factor it produces lies in the small group $U_w$ ([[grp.linear.bruhat-normal-form]]). Proof B never chooses coordinates; it shows that the theorem is a statement about pairs of flags (any two flags are in a position described by one permutation), and its Step 1 is the form in which the theorem is used in geometry. Proof B needs nothing about elementary matrices, and it is the one that explains why the answer does not depend on the field.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 463
+  last: 508
+source_proof_group:
+- grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+- grp.linear.bruhat.proof-ranks-of-corner-submatrices
+- grp.linear.bruhat.proof-relative-position-of-two-flags
+references:
+- grp.linear.bruhat-normal-form

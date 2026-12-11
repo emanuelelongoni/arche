@@ -1,0 +1,38 @@
+id: x.grp.pgroups.order-p-cubed.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False, for every $p$. (b) True.
+
+  (a) Witness: $C_{p^3} = \langle g \rangle$. Its subgroups are $\langle g^{p^i} \rangle$ for $i = 0, 1, 2, 3$, one of each order ([[grp.foundations.subgroups-of-cyclic]]), and they form a chain. Any two subgroups other than $\lbrace e \rbrace$ both contain the subgroup $\langle g^{p^2} \rangle$ of order $p$, so they do not meet in $\lbrace e \rbrace$, and no semidirect decomposition with both factors non-trivial exists ([[grp.products.internal-semidirect-product]] requires $N \cap Q = \lbrace e \rbrace$). For $p = 2$ the group $Q_8$ is a second witness ([[grp.pgroups.false-q8-is-split]]). The other groups of order $p^3$ do split: $C_{p^2} \times C_p$ and $C_p^3$ as direct products, and the non-abelian ones for odd $p$ as in [[grp.pgroups.false-odd-analogue-of-q8]].
+
+  (b) A group of order $p^3$ has a subgroup of order $p^2$ ([[grp.pgroups.subgroups-of-every-order]]). Its index is $p$, and a group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]).
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 611
+  last: 630
+solves: x.grp.pgroups.order-p-cubed.04
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a): the cyclic group is the first place to look
+    for a group that does not split. (b) uses no technique from the registry; it combines two theorems.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.false-abelian-subgroup-of-index-p
+- grp.pgroups.false-odd-analogue-of-q8
+- grp.pgroups.false-order-16-all-split
+- grp.pgroups.false-q8-is-split
+- grp.pgroups.order-p-fourth-abelian-subgroup
+- grp.pgroups.order-p-squared
+- grp.pgroups.subgroups-of-every-order
+- grp.products.internal-semidirect-product
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a): the cyclic group is the first place to look for a
+    group that does not split. (b) uses no technique from the registry; it combines two theorems.'
+  related_uses:
+  - '[[grp.pgroups.false-order-16-all-split]], where $Q_{16}$ fails to split for the same reason as $Q_8$;
+    [[grp.pgroups.false-abelian-subgroup-of-index-p]], where (b) fails at higher order; [[grp.pgroups.order-p-fourth-abelian-subgroup]],
+    what survives at order $p^4$.'

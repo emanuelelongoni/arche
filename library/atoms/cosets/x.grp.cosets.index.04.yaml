@@ -1,0 +1,24 @@
+id: x.grp.cosets.index.04
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  **Exercise 4.** Let $K \le H \le G$ with $[G:H] = m$ and $[H:K] = n$ finite. Nothing is assumed about the order of $G$. The lines below, put in the right order, prove that $[G:K] = mn$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $g_1 H, \dots, g_m H$ be the distinct left cosets of $H$ in $G$, and $h_1 K, \dots, h_n K$ the distinct left cosets of $K$ in $H$.
+  - **B.** Cancelling $g_i$ on the left gives $h_j K = h_{j'} K$, so $j = j'$.
+  - **C.** So every left coset of $K$ in $G$ appears in the list of the $mn$ cosets $g_i h_j K$, for $1 \le i \le m$ and $1 \le j \le n$.
+  - **D.** By Lagrange's theorem, $|G| = [G:K]\,|K|$.
+  - **E.** Now suppose two cosets in that list are equal: $g_i h_j K = g_{i'} h_{j'} K$. Each $h_j K$ lies inside $H$, so the left side lies inside $g_i H$ and the right side inside $g_{i'} H$; these two cosets of $H$ share an element, so they are equal, and $i = i'$.
+  - **F.** Let $g \in G$. Then $g \in g_i H$ for some $i$, so $g = g_i h$ with $h \in H$; and $h \in h_j K$ for some $j$, so $h = h_j k$ with $k \in K$. Hence $gK = g_i h_j k K = g_i h_j K$.
+  - **G.** So the $mn$ cosets in the list are pairwise distinct, and they are all the left cosets of $K$ in $G$: $[G:K] = mn$.
+  - **H.** Since $K$ is normal in $H$, $h_j K = K h_j$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 420
+  last: 446
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

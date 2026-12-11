@@ -1,0 +1,17 @@
+id: grp.free.quaternion-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (two presentations of the quaternion group).** Let $A$, $B$ be the complex matrices of [[grp.zoo.q8]], which generate $Q_8$.
+
+  1. $\langle a, b \mid a^4,\ a^2 b^{-2},\ b a b^{-1} a \rangle \cong Q_8$, by $\bar a \mapsto A$, $\bar b \mapsto B$. Every element of this group is $\bar a^i \bar b^j$ for exactly one pair $(i, j)$ with $0 \le i \le 3$ and $0 \le j \le 1$.
+  2. $\langle a, b \mid a^2 = b^2 = (ab)^2 \rangle$, that is $\langle a, b \mid a^2 b^{-2},\ b^2 (ab)^{-2} \rangle$, is isomorphic to $Q_8$, by $\bar a \mapsto A$, $\bar b \mapsto B$.
+
+  The relators of statement 1 say $a^4 = e$, $a^2 = b^2$ and $b a b^{-1} = a^{-1}$. A third presentation, $\langle a, b \mid aba = b,\ bab = a \rangle$, is Exercise 14, and one with three generators is Exercise 13.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 210
+  last: 217
+references:
+- grp.zoo.q8

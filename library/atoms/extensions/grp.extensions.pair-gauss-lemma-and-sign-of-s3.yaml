@@ -1,0 +1,42 @@
+id: grp.extensions.pair-gauss-lemma-and-sign-of-s3
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Two groups, each leaving something behind at every coset.**
+
+  *Case 1: the units modulo $7$.* Let $G$ be the group of the six non-zero remainders $1, 2, \dots, 6$ modulo $7$ under multiplication, and let $H = \lbrace 1, -1 \rbrace$, where $-1$ is the remainder $6$. The three cosets of $H$ are $\lbrace 1, 6 \rbrace$, $\lbrace 2, 5 \rbrace$ and $\lbrace 3, 4 \rbrace$, so $1, 2, 3$ is a transversal: each remainder is $\pm 1$, $\pm 2$ or $\pm 3$. Multiply the transversal by $g = 3$:
+
+  $$3 \cdot 1 = 3 = 3 \cdot 1, \qquad 3 \cdot 2 = 6 = 1 \cdot (-1), \qquad 3 \cdot 3 = 9 \equiv 2 = 2 \cdot 1 .$$
+
+  Each product is a member of the transversal times an element of $H$, and the members $3, 1, 2$ are the transversal again in another order. The elements of $H$ left behind are $1, -1, 1$, with product $-1$. For $g = 2$:
+
+  $$2 \cdot 1 = 2 = 2 \cdot 1, \qquad 2 \cdot 2 = 4 = 3 \cdot (-1), \qquad 2 \cdot 3 = 6 = 1 \cdot (-1),$$
+
+  and the product of what is left behind is $1 \cdot (-1) \cdot (-1) = 1$. Doing the same for every $g$ gives $1$ for $g = 1, 2, 4$ and $-1$ for $g = 3, 5, 6$. The first three are exactly the squares modulo $7$ ($1^2 = 1$, $3^2 \equiv 2$, $2^2 = 4$).
+
+  *Case 2: the symmetric group $S_3$.* Let $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$, and take the transversal $e, (1\,3), (2\,3)$; the three left cosets are $\lbrace e, (1\,2) \rbrace$, $\lbrace (1\,3), (1\,2\,3) \rbrace$ and $\lbrace (2\,3), (1\,3\,2) \rbrace$, because $(1\,3)(1\,2) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$. Multiply the transversal by $g = (1\,2)$:
+
+  $$(1\,2)\, e = e\,(1\,2), \qquad (1\,2)(1\,3) = (1\,3\,2) = (2\,3)(1\,2), \qquad (1\,2)(2\,3) = (1\,2\,3) = (1\,3)(1\,2) .$$
+
+  The elements left behind are $(1\,2)$ three times, with product $(1\,2)$. For $g = (1\,2\,3)$:
+
+  $$(1\,2\,3)\, e = (1\,3)(1\,2), \qquad (1\,2\,3)(1\,3) = (2\,3) = (2\,3)\, e, \qquad (1\,2\,3)(2\,3) = (1\,2) = e\,(1\,2),$$
+
+  and the product of what is left behind is $(1\,2)\, e\, (1\,2) = e$. Doing the same for all six elements gives $(1\,2)$ for the three transpositions and $e$ for the identity and the two $3$-cycles.
+
+  **Prompt.** In each case a group element moves the transversal around and leaves an element of $H$ behind at each place. Write down, for each case, the rule $g \mapsto$ (product of what is left behind) as a function you already know. What kind of map is it? Does it seem to depend on the transversal?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 1 the rule sends $g$ to $1$ if $g$ is a square modulo $7$ and to $-1$ if not: it is the Legendre symbol modulo $7$. In Case 2 it sends $g$ to $(1\,2)$ if $g$ is odd and to $e$ if $g$ is even: it is the sign, with $H$ playing the part of $\lbrace 1, -1 \rbrace$. Both are homomorphisms from $G$ to $H$.
+
+  In both cases $g$ permutes the cosets of $H$ (it sends the coset of $t_i$ to the coset containing $g t_i$), and at each coset it leaves behind one element $h_i$ of $H$, defined by $g t_i = t_j h_i$. The theorem of this lesson says that the product of the $h_i$ is always a homomorphism, provided it is read in $H/H'$, where the order of the factors does not matter; and that it does not depend on the transversal. In both cases here $H$ is abelian, so $H' = \lbrace e \rbrace$ and nothing is lost. Case 1 is the start of Gauss's lemma (Exercise 12); Case 2 is the case $n = 3$ of Exercise 16.
+
+  </details>
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 90
+  last: 123
+references: []

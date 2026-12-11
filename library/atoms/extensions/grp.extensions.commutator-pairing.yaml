@@ -1,0 +1,24 @@
+id: grp.extensions.commutator-pairing
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the commutator pairing).** Let $E = (G, \iota, \pi)$ be a central extension of $A$ by an abelian group $Q$, written multiplicatively. Let $s$ be a normalised section and $f_s$ its factor set.
+
+  1. For $g, h \in G$ the commutator $[g, h]$ lies in $\iota(A)$ and depends only on $\pi(g)$ and $\pi(h)$. So there is a function $c_E \colon Q \times Q \to A$, the *commutator pairing* of $E$, with
+
+     $$\iota\big(c_E(\pi(g), \pi(h))\big) = [g, h] \qquad \text{for all } g, h \in G .$$
+
+  2. $c_E$ is bilinear: $c_E(x x', y) = c_E(x, y) + c_E(x', y)$ and $c_E(x, y y') = c_E(x, y) + c_E(x, y')$.
+  3. $c_E$ is alternating: $c_E(x, x) = 0$, and so $c_E(y, x) = -c_E(x, y)$.
+  4. $c_E(x, y) = f_s(x, y) - f_s(y, x)$, whichever normalised section $s$ is used.
+  5. Equivalent extensions have the same pairing. For every normalised $2$-cocycle $f$, the function $f - f^\tau$, where $f^\tau(x, y) = f(y, x)$, is alternating and bilinear, and $[f] \mapsto f - f^\tau$ is a well-defined homomorphism from $H^2(Q, A)$ to the group $\operatorname{Alt}(Q, A)$ of alternating bilinear maps $Q \times Q \to A$ under pointwise addition. It sends the class of $E$ to $c_E$.
+  6. These are equivalent: $G$ is abelian; $c_E = 0$; $f_s$ is symmetric for some normalised section $s$; $f_s$ is symmetric for every normalised section $s$.
+
+  Both hypotheses are needed for item 1: see [[grp.extensions.false-commutator-of-lifts-without-centrality]].
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 160
+  last: 174
+references:
+- grp.extensions.false-commutator-of-lifts-without-centrality

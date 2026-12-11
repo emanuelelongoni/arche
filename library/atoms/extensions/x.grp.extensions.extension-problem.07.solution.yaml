@@ -1,0 +1,27 @@
+id: x.grp.extensions.extension-problem.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** C, G, A, E, I, B, F. Lines D and H do not belong.
+
+  C introduces $g$ and shows $\pi(g) = e$; G uses that to write $g = \iota(n)$; A uses $n$ and ends the injectivity half. E introduces $g'$ and the auxiliary $g$; I computes the image of $\theta(g)^{-1} g'$ under $\pi'$, which only makes sense once $g$ is chosen; B uses I to produce $m$; F uses $m$. Each line starts from what the previous one produced, so no other order works.
+
+  Line D is false in general (the middle group of an extension need not be abelian) and is not needed: F multiplies in the order $g\, \iota(m)$ without moving anything. Line H uses $|G| = |N|\,|Q|$, which needs $G$ finite; the exercise allows infinite groups, and for those an injective homomorphism between isomorphic groups need not be onto ($x \mapsto 2x$ on $\mathbb{Z}$). For finite groups line H would replace E, I, B and F, which is Proof B of [[grp.extensions.equivalence-is-isomorphism]].
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 548
+  last: 575
+solves: x.grp.extensions.extension-problem.07
+techniques: []
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.twisted-classes
+- grp.homs.injective-iff-trivial-kernel
+annotations:
+  technique_note:
+  - None from the registry. The proof is an element chase through the two kernels and the two images.
+  related_uses:
+  - The same chase proves that a homomorphism inducing isomorphisms on a normal subgroup and on the quotient
+    is an isomorphism, in the form used by [[grp.extensions.twisted-classes]]; the kernel half is the
+    argument of [[grp.homs.injective-iff-trivial-kernel]] that a map with trivial kernel is injective.

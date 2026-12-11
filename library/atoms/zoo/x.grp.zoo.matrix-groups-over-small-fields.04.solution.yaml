@@ -1,0 +1,27 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (2) $g$ sends $(1, 1)$ to $(x, y)$, and $g L_3 = L_3$ means $(x, y)$ is a multiple of $(1, 1)$; so $x = y$.
+
+  Step (1) holds because $g e_1 \in L_1$ and $g e_2 \in L_2$ make $e_1$ and $e_2$ eigenvectors, so the columns of $g$ are $x e_1$ and $y e_2$. Step (3) uses that the non-zero elements of $\mathbb{F}_3$ are $\pm 1$. The line $L_4$ is not needed.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 712
+  last: 732
+solves: x.grp.zoo.matrix-groups-over-small-fields.04
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.act-on-lines]].'
+references:
+- grp.linear.kernel-on-lines
+- grp.zoo.q8-automorphisms
+- tech.act-on-lines
+annotations:
+  technique_note:
+  - '[[tech.act-on-lines]].'
+  related_uses:
+  - The same three lines pin down the scalars in any dimension $2$ over any field ([[grp.linear.kernel-on-lines]]);
+    over $\mathbb{F}_7$ it shows that $PSL_2(\mathbb{F}_7)$ acts faithfully on the eight points of the
+    projective line; in [[grp.zoo.q8-automorphisms]] it identifies $\operatorname{Aut}(Q_8)$ with $S_4$.

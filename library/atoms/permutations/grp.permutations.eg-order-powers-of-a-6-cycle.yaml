@@ -1,0 +1,16 @@
+id: grp.permutations.eg-order-powers-of-a-6-cycle
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the powers of a $6$-cycle).** Let $c = (1\,2\,3\,4\,5\,6)$. By part 2 of [[grp.permutations.power-of-a-cycle]], $c^m$ has $\gcd(6, m)$ cycles of length $6/\gcd(6, m)$:
+
+  $$c^2 = (1\,3\,5)(2\,4\,6), \quad c^3 = (1\,4)(2\,5)(3\,6), \quad c^4 = (1\,5\,3)(2\,6\,4), \quad c^5 = (1\,6\,5\,4\,3\,2), \quad c^6 = e .$$
+
+  The types are $6^1$, $3^2$, $2^3$, $3^2$, $6^1$, $1^6$, following $\gcd(6, m) = 1, 2, 3, 2, 1, 6$. Only $c$ and $c^5 = c^{-1}$ are $6$-cycles, the powers with exponent coprime to $6$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 289
+  last: 295
+references:
+- grp.permutations.power-of-a-cycle

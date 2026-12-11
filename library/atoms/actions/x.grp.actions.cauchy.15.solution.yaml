@@ -1,0 +1,29 @@
+id: x.grp.actions.cauchy.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $S_3$, of order $6$.
+
+  $S_3$ has order $6 = 2 \cdot 3$, and its elements have orders $1$, $2$, $3$ only, so none has order $6$. Any group whose order is divisible by two different primes has order divisible by their product, which is at least $2 \cdot 3 = 6$. So no smaller group will do.
+
+  By Cauchy's theorem the group does have elements of order $p$ and of order $q$; the point is that they do not combine into one of order $pq$, because they need not commute.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 797
+  last: 814
+solves: x.grp.actions.cauchy.15
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.false-element-of-every-divisor-order
+- grp.foundations.commuting-coprime-orders
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - When the elements of orders $p$ and $q$ do commute their product has order $pq$ ([[grp.foundations.commuting-coprime-orders]]);
+    [[grp.actions.false-element-of-every-divisor-order]] gives the smallest witness when $d$ is a prime
+    power.

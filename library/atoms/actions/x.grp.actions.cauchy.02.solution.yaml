@@ -1,0 +1,25 @@
+id: x.grp.actions.cauchy.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing expression is $x_1^{-1} (x_1 x_2 \cdots x_p) x_1$.
+
+  The equality $x_2 \cdots x_p x_1 = x_1^{-1} (x_1 x_2 \cdots x_p) x_1$ holds because $x_1^{-1} x_1 = e$: multiply out the right side and use associativity, and the factor $x_1^{-1} x_1$ at the front disappears. The next equality replaces the bracket by $e$, which is the hypothesis, and the last uses $x_1^{-1} x_1 = e$ again.
+
+  So the rotated product is a conjugate of the original product, and a conjugate of $e$ is $e$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 495
+  last: 514
+solves: x.grp.actions.cauchy.02
+techniques: []
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.conjugacy-class
+annotations:
+  technique_note:
+  - None from the registry. The step rewrites a product as a conjugate.
+  related_uses:
+  - The same rewriting, $ba = a^{-1}(ab)a$, shows that $ab$ and $ba$ are conjugate and so have the same
+    order ([[grp.actions.conjugacy-class]]). The rotation is the map $\rho$ of [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]].

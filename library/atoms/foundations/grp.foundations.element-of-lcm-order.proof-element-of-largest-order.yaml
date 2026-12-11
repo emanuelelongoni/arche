@@ -1,0 +1,42 @@
+id: grp.foundations.element-of-lcm-order.proof-element-of-largest-order
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the existence statement: an element of largest order among the $a^i b^j$.**
+
+  *Idea.* Among the finitely many elements $a^i b^j$ take one of largest order $M$. If the order of some other one did not divide $M$, one prime would show it, and a product of two suitable powers would have order larger than $M$.
+
+  Let $H = \lbrace a^i b^j : i, j \in \mathbb{Z} \rbrace$. Since $a^i$ depends only on $i$ mod $m$ and $b^j$ only on $j$ mod $n$, $H$ has at most $mn$ elements. Any two elements of $H$ commute, and the product of two elements of $H$ is in $H$: $a^i b^j \cdot a^k b^l = a^{i+k} b^{j+l}$, by statement 1 of [[grp.foundations.commuting-powers]]. (By [[grp.foundations.generated-by-commuting]], $H = \langle a, b \rangle$.) Put $L = \operatorname{lcm}(m, n)$. For every $h = a^i b^j \in H$, $h^L = a^{iL} b^{jL} = e$, so $h$ has finite order dividing $L$.
+
+  Choose $h \in H$ of the largest order, $M$; this is possible because $H$ is finite and not empty. *Claim: the order of every $x \in H$ divides $M$.* Suppose not, and let $x \in H$ have order $k$ not dividing $M$. Then there is a prime $p$ with $t = v_p(k) > s = v_p(M)$. Write $M = p^s M_0$ and $k = p^t k_0$, with $p$ dividing neither $M_0$ nor $k_0$. By part 1 of [[grp.foundations.order-of-power]], $h^{p^s}$ has order $M / p^s = M_0$ and $x^{k_0}$ has order $k / k_0 = p^t$. These two elements of $H$ commute and their orders are coprime, so by part 1 of [[grp.foundations.commuting-coprime-orders]] their product, which lies in $H$, has order $p^t M_0 > p^s M_0 = M$. This contradicts the choice of $h$, and proves the claim.
+
+  By the claim, $m = |a|$ and $n = |b|$ divide $M$, so $L$ divides $M$. And $M$ divides $L$, as the order of an element of $H$. So $M = L$, and $h$ is a product of a power of $a$ and a power of $b$ of order $\operatorname{lcm}(m, n)$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 399
+  last: 414
+cited_uses:
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+legacy_target: grp.foundations.element-of-lcm-order
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-powers
+- grp.foundations.generated-by-commuting
+- grp.foundations.order-of-power
+- tech.choose-an-extremal-object
+annotations:
+  uses_note:
+  - '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]];
+    prime factorisation.'
+  packaging:
+  - 'Extremal choice, then contradiction: [[tech.choose-an-extremal-object]]. This proof gives existence
+    only, not the exponents $m/m''$ and $n/n''$.'

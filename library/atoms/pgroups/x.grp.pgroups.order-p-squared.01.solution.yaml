@@ -1,0 +1,33 @@
+id: x.grp.pgroups.order-p-squared.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $C_9$: one element of order $1$, two of order $3$, six of order $9$. $C_3 \times C_3$: one of order $1$, eight of order $3$. $C_{25}$: one of order $1$, four of order $5$, twenty of order $25$. $C_5 \times C_5$: one of order $1$, twenty-four of order $5$. There are two groups of order $9$ and two of order $25$.
+
+  Write $C_{p^2}$ additively as the integers modulo $p^2$. The element $k$ has order $p^2 / \gcd(p^2, k)$ ([[grp.foundations.order-of-power]]): this is $1$ for $k = 0$, $p$ when $p$ divides $k$ and $k \ne 0$ (there are $p - 1$ such $k$), and $p^2$ for the other $p^2 - p$ values. With $p = 3$ and $p = 5$ this gives the counts for $C_9$ and $C_{25}$. In $C_p \times C_p$ every element satisfies $p \cdot (a, b) = (0, 0)$, so each of the $p^2 - 1$ elements other than $(0,0)$ has order $p$.
+
+  By [[grp.pgroups.order-p-squared-classification]] every group of order $p^2$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$, and the counts just found differ, so these two are not isomorphic. So there are exactly two groups of each order.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 343
+  last: 360
+solves: x.grp.pgroups.order-p-squared.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-8
+- grp.foundations.order-of-power
+- grp.foundations.totient-sum
+- grp.pgroups.order-p-squared-classification
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The count of elements of each order in a cyclic group is [[grp.foundations.totient-sum]]; distinguishing
+    groups by these counts is how the five groups of order $8$ are told apart ([[grp.classification.order-8]]).

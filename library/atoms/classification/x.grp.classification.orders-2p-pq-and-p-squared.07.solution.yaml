@@ -1,0 +1,44 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.**
+
+  - $t = 0, 3, 5, 6$: order $3$; $\Gamma_t \cong C_3$.
+  - $t = 1$: order $21$; $\Gamma_1 \cong C_{21}$.
+  - $t = 2, 4$: order $21$; $\Gamma_t \cong C_7 \rtimes C_3$.
+
+  *Collapse.* In $\Gamma_t$, conjugation by $b$ is a homomorphism, so part 1 of [[grp.classification.twist-congruence]] applies, and $b^3 = e$ gives $a = a^{t^3}$, that is $a^{t^3 - 1} = e$. The cubes of $0, \dots, 6$ modulo $7$ are $0, 1, 1, 6, 1, 6, 6$. For $t = 0$, $t^3 - 1 = -1$ and $a^{-1} = e$. For $t = 3, 5, 6$, $t^3 - 1 \equiv 5 \pmod 7$, so $a^5 = e$, and with $a^7 = e$ we get $a = (a^7)^3 (a^5)^{-4} = e$. In each case $a = e$, the relations reduce to $b^3 = e$, and $\Gamma_t$ is cyclic of order $3$: at most $3$ by the relation, and at least $3$ because $a \mapsto 0$, $b \mapsto 1$ respects the relations and so defines a homomorphism onto $\mathbb{Z}/3$ ([[grp.free.von-dyck]]).
+
+  *Upper bound for $t = 1, 2, 4$.* Every element of $\Gamma_t$ is a product of $a$, $b$ and their inverses, and $a^{-1} = a^6$, $b^{-1} = b^2$, so it is a word in $a$ and $b$. The relation $b a = a^t b$ moves each $b$ to the right past an $a$, at the cost of a power of $a$. So every element is $a^i b^j$ with $0 \le i < 7$ and $0 \le j < 3$, and $|\Gamma_t| \le 21$.
+
+  *Lower bound.* For $t = 1$: in $\mathbb{Z}/21$, the elements $3$ and $7$ have orders $7$ and $3$ and commute, so $a \mapsto 3$, $b \mapsto 7$ respects the relations, and the homomorphism it defines ([[grp.free.von-dyck]]) has image containing $3 + 7 = 10$, of order $21$. For $t = 2, 4$: in the group $A_U$ of maps $x \mapsto ux + c$ of $\mathbb{Z}/7$ with $u \in \lbrace 1, 2, 4 \rbrace$, the maps $x \mapsto x + 1$ and $x \mapsto tx$ satisfy the relations ($t^3 \equiv 1$, and conjugating the first by the second gives $x \mapsto x + t$), and they generate $A_U$, which has order $21$ ([[grp.classification.eg-affine-model]]). Either way $\Gamma_t$ maps onto a group of order $21$, so $|\Gamma_t| \ge 21$.
+
+  So $|\Gamma_t| = 21$, and the surjection onto a group of order $21$ is a bijection, hence an isomorphism. $\Gamma_1 \cong C_{21}$ and $\Gamma_2 \cong \Gamma_4 \cong A_U \cong C_7 \rtimes C_3$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 556
+  last: 581
+solves: x.grp.classification.orders-2p-pq-and-p-squared.07
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.classification.eg-affine-model
+- grp.classification.order-8
+- grp.classification.twist-congruence
+- grp.free.metacyclic-by-generators
+- grp.free.presentation
+- grp.free.von-dyck
+- tech.compare-sizes-to-force-equality
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The general statement is [[grp.free.metacyclic-by-generators]]; the same squeeze, an upper bound from
+    a normal form and a lower bound from a model, identifies presentations in [[grp.free.presentation]]
+    and in the lesson on groups of order 8 ([[grp.classification.order-8]]).

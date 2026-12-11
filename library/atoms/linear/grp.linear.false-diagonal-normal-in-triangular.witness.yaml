@@ -1,0 +1,21 @@
+id: grp.linear.false-diagonal-normal-in-triangular.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Let $n \ge 2$ and suppose $F$ has more than two elements, so that $F^\ast$ has two different elements $a \ne d$. In the top left $2 \times 2$ corner, with $1$ elsewhere on the diagonal,
+
+  $$E_{12}(1) \begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix} E_{12}(1)^{-1} = \begin{pmatrix} a & d \\ 0 & d \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} a & d - a \\ 0 & d \end{pmatrix},$$
+
+  which is not diagonal because $d - a \ne 0$. Over $\mathbb{F}_3$ with $a = 1$, $d = 2$ the conjugate is $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$.
+
+  *The exceptions.* For $n = 1$, $T_1(F) = B_1(F) = F^\ast$, so $T_1(F)$ is the whole group and is normal. Over $\mathbb{F}_2$ the group $T_n(\mathbb{F}_2)$ is trivial, because $1$ is the only non-zero element, so it is normal for a reason that says nothing. In every other case, $n \ge 2$ and $F \ne \mathbb{F}_2$, the witness applies.
+
+  *Where the argument fails.* In a semidirect product only the first factor is required to be normal ([[grp.products.internal-semidirect-product]]). The image of a homomorphism is a subgroup of the target, not a normal subgroup of the source, and $T_n(F)$ is normal in $B_n(F)$ exactly when the semidirect product is direct, which the witness rules out.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 371
+  last: 385
+refutes: grp.linear.false-diagonal-normal-in-triangular
+references:
+- grp.products.internal-semidirect-product

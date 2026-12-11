@@ -1,0 +1,263 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.internal-direct-product",
+    "title": "Recognising a direct product inside a group",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Every recognition theorem here compares a group with an external direct product H × K, whose multiplication is componentwise; the maps μ of Proof A and ψ of Proof B are homomorphisms into or out of such products."
+      },
+      {
+        "id": "grp.products.factors-in-product",
+        "reason": "Part 2 of the recognition theorem, and part 2 of the theorem on n factors, use that the coordinate subgroups of an external product are normal, meet only in $e$ and generate."
+      },
+      {
+        "id": "grp.products.product-commutative-associative",
+        "reason": "Proof A of the theorem on n factors identifies H_1 × ... × H_n with (H_1 × ... × H_(n-1)) × H_n, and Proof B of the two-factor theorem swaps the factors of K × H."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Normality is a hypothesis of every recognition theorem, and the proof that normal subgroups with trivial intersection commute uses that a conjugate of an element of a normal subgroup stays in it."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "Proof A of the theorem on n factors uses that a product of normal subgroups is a normal subgroup, so that H_1 ... H_(n-1) is a normal subgroup; the remark after the recognition theorem uses that HK is a subgroup when H and K are normal; the definition of an independent family and Exercise 10 use that the join of two normal subgroups is their product set."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The proof of the coprime criterion computes |HK| = |H||K| / |H ∩ K| to show HK = G."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The definition of elementwise commuting is compared with the weaker condition HK = KH, which is the criterion for HK to be a subgroup."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The proof of the coprime criterion bounds the order of H ∩ K by Lagrange's theorem applied in H and in K."
+      },
+      {
+        "id": "grp.foundations.join-of-subgroups",
+        "reason": "Independence of a family is defined by intersecting each member with the join of the others, which need not be the product set when the members are not normal."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proofs that G/H ≅ K and G/(N_1 N_2) ≅ H_1/N_1 × H_2/N_2 build a surjective homomorphism and read off its kernel."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof B of the recognition theorem identifies G/H = HK/H with K/(H ∩ K) = K, and G/K with H."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "The proofs that commuting subgroups multiply to their join and that unique representation means trivial intersection test HK, and the element h'^-1 h = k' k^-1, against the subgroup axioms."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Proof A of the recognition theorem checks that μ is a homomorphism and, in part 2, that an isomorphism θ carries normal subgroups, product sets and intersections to the same."
+      },
+      {
+        "id": "grp.cosets.dedekind-group",
+        "reason": "The non-example of Q_8 uses that every subgroup of Q_8 is normal, so that normality is not the obstacle."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example of D_6 identifies the subgroup ⟨r^2, s⟩ with D_3 from its generators and relations."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The example of D_6 identifies D_3 with S_3."
+      },
+      {
+        "id": "grp.zoo.z",
+        "reason": "The non-example of Z uses that its non-zero subgroups are the mZ with m ≥ 1."
+      }
+    ],
+    "techniques": [
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.count-elements-by-order",
+      "tech.compare-sizes-to-force-equality",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.map-into-a-product-by-components",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.recognise-a-product-from-inside",
+      "tech.bezout-on-exponents",
+      "tech.apply-dedekind-modular-law",
+      "tech.drop-a-hypothesis",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.internal-direct-product",
+        "rel": "specialises",
+        "to": "grp.products.internal-semidirect-product",
+        "reason": "An internal semidirect product N H with N normal, NH = G and N ∩ H = 1 is an internal direct product exactly when H is normal as well; then the conjugation action of H on N is trivial."
+      },
+      {
+        "from": "grp.products.normal-trivial-intersection-commute",
+        "rel": "equivalent-to",
+        "to": "grp.cosets.disjoint-normals-commute",
+        "reason": "The two units state the same fact, that normal subgroups with trivial intersection commute elementwise; it is planned in both clusters."
+      },
+      {
+        "from": "grp.products.normal-trivial-intersection-commute",
+        "rel": "same-idea-as",
+        "to": "grp.solvable.commutator",
+        "reason": "The proof shows that the commutator h k h^-1 k^-1 lies in H ∩ K, which is the inclusion [H, K] ≤ H ∩ K for normal subgroups H and K."
+      },
+      {
+        "from": "grp.products.unique-representation-iff-trivial-intersection",
+        "rel": "specialises",
+        "to": "grp.cosets.product-fibres",
+        "reason": "Every element of HK is a product hk in exactly |H ∩ K| ways; unique representation is the case where that number is 1."
+      },
+      {
+        "from": "grp.products.unique-representation",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.false-permuting-means-commuting",
+        "reason": "HK = KH as sets does not make H and K commute elementwise; A_3 and a subgroup of order 2 in S_3 permute without commuting."
+      },
+      {
+        "from": "grp.products.internal-direct-product.proof-two-quotients",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "The proof identifies G/H = HK/H with K/(H ∩ K) = K."
+      },
+      {
+        "from": "grp.products.coprime-normal-subgroups",
+        "rel": "uses",
+        "to": "grp.cosets.coprime-orders-meet-trivially",
+        "reason": "The proof re-derives this fact, that subgroups of coprime orders meet only in e, from Lagrange's theorem in two lines, rather than citing it."
+      },
+      {
+        "from": "grp.products.direct-factor-quotient",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.false-normality-transitive",
+        "reason": "A normal subgroup of a direct factor is normal in the whole group, though a normal subgroup of a normal subgroup need not be; D_4 shows the second, and Exercise 15 sets the two side by side."
+      },
+      {
+        "from": "grp.nilpotent.direct-product-of-sylows",
+        "rel": "uses",
+        "to": "grp.products.internal-product-of-many",
+        "reason": "A finite group whose Sylow subgroups are all normal is their internal direct product by the criterion for n factors, with the orders of the factors pairwise coprime; Exercise 18 proves it."
+      },
+      {
+        "from": "grp.products.internal-direct-sum",
+        "rel": "generalises",
+        "to": "grp.products.internal-product-of-many",
+        "reason": "The same criterion (normal, independent, generating) for a family of any size gives the internal direct sum, isomorphic to the restricted product."
+      },
+      {
+        "from": "grp.products.eg-gl-and-scalars",
+        "rel": "same-idea-as",
+        "to": "grp.linear.false-gl-is-sl-times-scalars",
+        "reason": "Both decide whether GL_n(F) is SL_n(F) times the scalar matrices by asking whether λ -> λ^n is a bijection of F^*; over R with n odd it is, over F_3 with n = 2 it is not."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/internal_direct_product.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 15 changed units, the units with an error or gap in round 1, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 91,
+      "last": 99,
+      "text": "# Recognising a direct product inside a group\n\nThroughout, $G$ is a group with identity $e$, and $H$, $K$ are subgroups of $G$. For subgroups $H$ and $K$ the *product set* is $HK = \\lbrace hk : h \\in H,\\ k \\in K \\rbrace$; it need not be a subgroup. The external direct product $H \\times K$ is the set of pairs with componentwise multiplication ([[grp.products.direct-product]]). The question of this lesson is the reverse of the previous one: given a group, when is it a direct product of two of its own subgroups, and how can one tell from inside?\n\nThere are three things one could ask of $H$ and $K$, and the lesson is about how they fit together: that every element of $G$ is a product $hk$; that it is such a product in only one way; and that every element of $H$ commutes with every element of $K$.\n\n## Two cases first"
+    },
+    {
+      "first": 130,
+      "last": 131,
+      "text": "## Statements"
+    },
+    {
+      "first": 220,
+      "last": 221,
+      "text": "## Proofs"
+    },
+    {
+      "first": 392,
+      "last": 393,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 494,
+      "last": 495,
+      "text": "## Exercises"
+    },
+    {
+      "first": 950,
+      "last": 1019,
+      "text": "## Techniques in this lesson\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: bracket $h k h^{-1} k^{-1}$ two ways.** Used in the lemma [[grp.products.normal-trivial-intersection-commute]] and so behind Proof A, the cycle of equivalences and Proof B of the theorem on $n$ factors; set as Exercise 4. Where else: $[H, K] \\le H \\cap K$ for normal subgroups ([[grp.solvable.commutator]]); normal subgroups of coprime orders commute ([[grp.nilpotent.coprime-orders-commute]]); [[grp.cosets.disjoint-normals-commute]].\n\n**[[tech.recognise-a-product-from-inside]]: find the two subgroups and test the three conditions.** Used in Exercises 1, 6, 12, 17, 19 and 20, and in the examples of $D_6$, the unit groups and $GL_n(\\mathbb{R})$. Where else: [[grp.products.internal-semidirect-product]], where one subgroup need not be normal; [[grp.products.dihedral-direct-decomposition]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: an order dividing two coprime numbers is $1$.** Used in the proof of [[grp.products.coprime-normal-subgroups]] and in Exercises 2, 17 and 18. Where else: the proof that subgroups of coprime orders meet only in $e$, in the cluster on cosets; [[grp.products.crt]]; [[grp.foundations.commuting-coprime-orders]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion, let the count give equality.** Used in the proof of [[grp.products.coprime-normal-subgroups]] ($HK \\subseteq G$ with $|HK| = |G|$) and in Exercises 11 and 18. Where else: [[grp.products.crt]]; [[grp.sylow.order-pq]].\n\n**[[tech.map-into-a-product-by-components]]: send $g$ to $(gH, gK)$.** Used in Proof B of the recognition theorem and in Exercise 16. Where else: [[grp.products.crt]]; [[grp.cosets.poincare]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: build a surjection and find its kernel.** Used in the proofs of [[grp.products.direct-factor-quotient]] and [[grp.products.quotient-of-internal-product]], and in Exercise 9. Where else: [[grp.homs.first-isomorphism]]; [[grp.products.factors-in-product]].\n\n**[[tech.bezout-on-exponents]]: write $1 = um + vn$ and apply it to an element.** Used in Exercise 14. Where else: [[grp.foundations.coprime-factorisation]]; [[grp.abelian.primary-decomposition]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup containing one factor.** Used in Exercise 13(b). Where else: [[grp.cosets.dedekind-law]]; [[grp.products.semidirect-intermediate-subgroups]].\n\n**[[tech.count-elements-by-order]]: sort the elements by order.** Used in Exercise 3, where the eight elements of order $3$ in $C_3 \\times C_3$ fall two to a subgroup. Where else: [[grp.products.subgroups-of-cp-squared]]; [[grp.pgroups.counting-subgroups]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in the false statements [[grp.products.false-one-normal-suffices]] (normality of $K$), [[grp.products.false-normal-and-product-suffice]] (trivial intersection), [[grp.products.false-pairwise-trivial-suffices]] (independence weakened) and in Exercise 8. Where else: [[grp.products.false-trivial-intersection-not-needed]]; [[grp.cosets.false-coprime-index-without-normal]].\n\n**[[tech.search-the-small-groups-first]]: try $S_3$, $V_4$, $C_4$, $D_4$, $Q_8$.** Used in Exercises 7 and 20 and for every witness above. Where else: [[grp.cosets.false-converse-of-lagrange]]; [[grp.products.false-product-of-cyclic-is-cyclic]].\n\nOne move of this lesson is not in the registry: when $H$ and $K$ commute elementwise, the multiplication map $(h, k) \\mapsto hk$ is a homomorphism from $H \\times K$, whose kernel $\\lbrace (x, x^{-1}) : x \\in H \\cap K \\rbrace$ and image $HK$ can be read off. It is used in Proof A of the recognition theorem, in the step (b) ⇒ (c) of the three descriptions and in Proof B of the theorem on $n$ factors; the blueprint names it `tech.multiplication-map-is-a-homomorphism`.\n\nExercises 5, 10 and 15 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** Normal subgroups, the product formula and the first and second isomorphism theorems ([[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]]); the external product and its coordinate subgroups from the previous lesson ([[grp.products.direct-product]], [[grp.products.factors-in-product]]).\n- **The same fact in another cluster.** The lemma [[grp.products.normal-trivial-intersection-commute]] is [[grp.cosets.disjoint-normals-commute]]; its proof is the inclusion $[H, K] \\le H \\cap K$ ([[grp.solvable.commutator]]). Unique representation is the case $|H \\cap K| = 1$ of the count [[grp.cosets.product-fibres]].\n- **What it specialises.** An internal direct product is an internal semidirect product in which the complement is normal too ([[grp.products.internal-semidirect-product]]). The finite case generalises to arbitrary families as the internal direct sum ([[grp.products.internal-direct-sum]]), where Proof B of the theorem on $n$ factors still works.\n- **What uses it.** The Chinese remainder theorem seen from inside ([[grp.products.crt]]); a finite group with all Sylow subgroups normal is their product ([[grp.nilpotent.direct-product-of-sylows]], Exercise 18); the decomposition of dihedral groups ([[grp.products.dihedral-direct-decomposition]]); the classification of small groups, which tests the recognition theorem on each candidate.\n- **What it is easily confused with.** $HK = KH$ is not elementwise commuting ([[grp.cosets.false-permuting-means-commuting]]). One normal subgroup is not enough ([[grp.products.false-one-normal-suffices]]). Pairwise trivial intersections are not independence ([[grp.products.false-pairwise-trivial-suffices]]). A quotient isomorphic to $K$ does not make $K$ a direct factor ([[grp.products.false-quotient-recovers-product]], [[grp.products.false-mutual-quotients]]). Normality passes down through direct factors though not through normal subgroups in general ([[grp.cosets.false-normality-transitive]], Exercise 15).\n- **The question over fields.** Whether $GL_n(F)$ is $SL_n(F)$ times the scalars is decided by the map $\\lambda \\mapsto \\lambda^n$ on $F^\\ast$ ([[grp.products.eg-gl-and-scalars]], Exercise 19, [[grp.linear.false-gl-is-sl-times-scalars]]).\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only this file, read the whole lesson, re-derived every proof and solution, and recomputed the concrete claims with its own scripts; it found no wrong computation. It raised 18 objections (1 error, 3 gaps, 5 unclear, 9 nits). All are resolved; none is open.\n\n1. `grp.products.pair-c6-and-s3`, `grp.products.false-one-normal-suffices`; unclear. Case 2 of the pair had $H = \\langle (1\\,2) \\rangle$ and $K = A_3$, while the false statement, which cites that case, needs $H$ normal. Fixed: Case 2 now has $H = A_3$ and $K = \\langle (1\\,2) \\rangle$, with its products, the non-commuting pair and the closing remark redone to match; the false statement says the witness is exactly that case.\n2. `x.grp.products.internal-direct-product.02`; error. \"Where else\" said that the subgroups of a cyclic group form a chain under divisibility, which is false in $\\mathbb{Z}/12$ (and the splitting pair is incomparable). Fixed: it now says the subgroup of order $d$ lies inside that of order $d'$ when $d \\mid d'$, and that the subgroups form a chain only when the order is a prime power.\n3. `grp.products.eg-d6-centre-times-s3`; gap. Only $\\langle r^3 \\rangle \\subseteq Z(D_6)$ was shown. Fixed: the example now shows that no other rotation and no reflection is central.\n4. `grp.products.eg-d6-centre-times-s3`; unclear. \"A copy of $S_3$ (the symmetries of the triangle formed by alternate vertices)\" depended on where the axis of $s$ lies, and $K \\cong S_3$ was not justified. Fixed: $K$ is identified with $D_3 \\cong S_3$ from the generators $r^2$, $s$ and their relation; the triangle is kept only as a parenthesis that states which axis it needs.\n5. `grp.products.eg-d6-centre-times-s3`, $D_4$ paragraph; nit. The centre of $D_4$ was stated without showing $r$ and $r^3$ non-central. Fixed: one clause added.\n6. `grp.products.internal-direct-product`; gap. The remark that without $HK = G$ the subgroup $HK$ is the internal direct product was unproved. Fixed: the reason is given ($HK$ is a subgroup, $H$ and $K$ are normal in it, apply part 1 inside $HK$).\n7. `grp.products.false-quotient-recovers-product`; unclear. \"To get $G \\cong H \\times K$ one needs a normal subgroup isomorphic to $G/H$ meeting $H$ only in $e$\" read as a necessary condition, and it is not one. The attacker's example: in $G = \\mathbb{Z}_2^{(\\infty)} \\oplus \\mathbb{Z}_4^{(\\infty)}$ (countable direct sums) let $H = \\lbrace 0, 2e \\rbrace$ with $e$ a generator of one $\\mathbb{Z}_4$ summand. Then $G/H \\cong G$ and $H \\times G/H \\cong G$, yet $H$ has no direct complement $C$: writing $e = h' + c'$ gives $2e = 2c' \\in H \\cap C$, since $H$ has exponent $2$. Fixed: the sentence now gives the condition as sufficient, says it is not necessary, and points here.\n8. `x.grp.products.internal-direct-product.09`; nit. \"A quotient map followed by a projection\" had the order reversed. Fixed.\n9. `x.grp.products.internal-direct-product.09`; unclear. The closing note reused $H_1$, $H_2$ for both the factors of the proposition and the subgroups of the exercise. Fixed: the specialisation is written out, naming the factors $G_1 \\times \\lbrace e \\rbrace$ and $\\lbrace e \\rbrace \\times G_2$ and giving $N_1 N_2 = H_1 \\times H_2$.\n10. `x.grp.products.internal-direct-product.12`; gap. The second part used Sylow's counting theorem without citing it. Fixed: it is cited at the point of use, as a result of a later cluster. It is not added to `assumes`, which lists what the default route (statements, proofs, examples) takes as known; exercises are meant to draw on other clusters (FORMAT, section 5).\n11. `x.grp.products.internal-direct-product.16`; unclear. Part (b) is a general proof, which a rule cannot mark. Fixed: the exercise is now `form=prove marking=judged`; part (a) stays as the example to be found.\n12. `x.grp.products.internal-direct-product.01`, part (c); nit. \"$H$ is the centre\" where only centrality was used, and the six listed elements of $K$ were not shown closed. Fixed: \"central\", and closure is checked case by case, including $(r^a s)(r^b s) = r^{a-b}$.\n13. Front matter connection from `grp.products.coprime-normal-subgroups` to `grp.cosets.coprime-orders-meet-trivially`; nit. The proof re-derived that fact without citing it. Fixed: the connection's reason now says that the proof re-derives the fact from Lagrange's theorem, and the proof says so in a parenthesis. (Citing the unit by id in the prose was tried and dropped: its id contains a word the gate flags.)\n14. Several units against `assumes`; nit. Fixed in part, answered in part: the units cited by the default route's proofs and examples (`grp.foundations.subgroup`, `grp.homs.homomorphism`, `grp.cosets.dedekind-group`, `grp.zoo.dn`, `grp.zoo.z`) are now in `assumes`. Results used only in exercise solutions (Cauchy, the structure theorem, Sylow counting, exponent two, commuting coprime orders) are not added: `assumes` lists the default route's prerequisites, and FORMAT section 5 asks for exercises that draw on other clusters without saying which. Exercise 20 no longer uses Cauchy's theorem or the structure theorem (item 16).\n15. `x.grp.products.internal-direct-product.19`, case $\\mathbb{Q}$; nit. \"$2$ is not an $n$-th power of a rational\" was unproved. Fixed: a half-line parity argument is given.\n16. `x.grp.products.internal-direct-product.20`; nit. Applying Exercise 14 needed $|A| \\cdot a = 0$, unstated, and the non-cyclic prime-power case leaned on the structure theorem, beyond what the exercise allows. Fixed by a new route: Step 1 now treats only cyclic groups (by [[grp.products.eg-cyclic-coprime-factors]] and the chain of subgroups of prime-power order); Step 2 splits $U(n)$ directly whenever $n$ is not $1, 2, 4, p^k, 2p^k$, as $\\lbrace \\pm 1 \\rbrace$ times the units $\\equiv 1 \\pmod 4$ when $n = 2^k$ with $k \\ge 3$, and through the Chinese remainder theorem for $U(n)$ otherwise; Step 3 uses the permitted list of cyclic $U(n)$. Neither Exercise 14 nor Cauchy's theorem nor the structure theorem is used any more; the structure theorem is mentioned only as another route.\n17. `grp.products.independent-family`; nit. Agreement with the two-subgroup definition was shown only for the independence clause. Fixed: for normal members the join is the product set, so the generating clause agrees too.\n18. `grp.products.false-normal-and-product-suffice`; nit. \"Not a homomorphism, since $ij = k$ and $ji = -k$\" skipped the link. Fixed: $(i, 1)$ and $(1, j)$ commute in $H \\times K$, so a homomorphism would force $ij = ji$.\n\nThe attacker also checked the minimality claims of five false statements and found all five correct, and found no banned wording.\n\n**Attack, round 2 (2026-12-05).** A fresh agent examined the 15 units changed in round 1 (which include every unit with an error or gap in round 1) and the front matter `assumes`, re-derived each proof and solution, and rechecked the $D_6$ and $D_4$ claims and Exercise 20 (by brute force over all pairs of subgroups of $U(n)$ for $n < 130$) with its own scripts. It found all 18 round-1 fixes in place and correct, and agreed with the two answers in items 10 and 14. It raised 3 objections, all nits. All are resolved; none is open.\n\n1. `grp.products.eg-d6-centre-times-s3` and `assumes`; nit. The example cites [[grp.zoo.s3]] for $D_3 \\cong S_3$, but that unit was not in `assumes`, against the policy of round-1 item 14. Fixed: `grp.zoo.s3` is added to `assumes`, and the reason for `grp.zoo.dn` no longer claims the identification with $S_3$.\n2. `grp.products.eg-d6-centre-times-s3`; nit. The six listed elements of $\\langle r^2, s \\rangle$ were not shown closed under products, though Exercise 1(c) does this for the twin subgroup $\\langle r^2, rs \\rangle$. Fixed: closure under products and inverses is checked case by case, and the six are shown to be the subgroup generated by $r^2$ and $s$. The script already asserts that the subgroup generated by $r^2$ and $s$ is exactly these six.\n3. `assumes`, entry `grp.cosets.normal-intersection-and-product`; nit. The reason did not mention the two later uses on the default route (the remark after the recognition theorem, and the definition of an independent family). Fixed: the reason now names them.\n\n**Script.** `checks/internal_direct_product.py` builds the small groups concerned as permutations, residues, quaternions and pairs, and asserts the concrete claims of the units marked `script`: the products, intersections, normality and the failure of the homomorphism property in the pair (with $H = A_3$ and $K = \\langle (1\\,2) \\rangle$ in Case 2); the example of $A_3$ and $\\langle (1\\,2) \\rangle$ in the definition of unique representation; the decompositions of $C_6$, $C_{12}$ and $\\mathbb{Z}/12$ and the general coprime case for $mn \\le 30$; $D_6$ split as its centre times a copy of $S_3$ (that the centre is exactly $\\langle r^3 \\rangle$, the relations making $\\langle r^2, s \\rangle$ a copy of $D_3$, and its faithful action on the alternate vertices $0, 2, 4$ when $s$ fixes a vertex), the centre of $D_4$, the subgroups of order $4$ of $D_4$ and a search of all pairs of subgroups of $D_4$ showing that none splits it; the unit groups modulo $8$ and $15$; the subgroups of $Q_8$ and the absence of a splitting pair; the witnesses of the seven false statements, with the minimality claims checked against the groups of order less than $6$ or less than $8$ (cyclic groups, $C_2 \\times C_2$, $S_3$); and the answers to Exercises 1 (including the closure of the six elements in (c)), 2, 3 (also $p = 2, 5$), 5, 7, 12 (the three congruences), 15(b) and 16(a); part (b) of Exercise 16 is a general proof and has no concrete claim. It also checks instances only, which do not earn the mark `script`: Exercise 9 for one pair of groups, Exercise 13 for $D_6$, Exercise 14 for $\\mathbb{Z}/12$, Exercise 17 for $m = 3, 5, 7$, Exercise 19 by brute force in $GL_2(\\mathbb{F}_3)$, $GL_2(\\mathbb{F}_4)$ and $GL_2(\\mathbb{F}_5)$ and by the gcd criterion for small $n$ and $q$, and Exercise 20 by a search over all subgroups of $U(n)$ for $n \\le 120$, with the split of Step 2 checked for $U(2^k)$, $3 \\le k \\le 10$ (and $K = \\langle 5 \\rangle$ there), and the choice of $m_1$, $m_2$ and the Chinese remainder bijection checked for every $n \\le 120$ off the cyclic list."
+    }
+  ],
+  "units": [
+    "grp.products.pair-c6-and-s3",
+    "grp.products.unique-representation",
+    "grp.products.commuting-subgroups-product",
+    "grp.products.unique-representation-iff-trivial-intersection",
+    "grp.products.direct-factor",
+    "grp.products.normal-trivial-intersection-commute",
+    "grp.products.internal-direct-product",
+    "grp.products.internal-direct-product-equivalents",
+    "grp.products.independent-family",
+    "grp.products.independent-products-nontrivial",
+    "grp.products.internal-product-of-many",
+    "grp.products.direct-factor-quotient",
+    "grp.products.quotient-of-internal-product",
+    "grp.products.coprime-normal-subgroups",
+    "grp.products.commuting-subgroups-product.proof-check-closure",
+    "grp.products.unique-representation-iff-trivial-intersection.proof-move-to-one-side",
+    "grp.products.normal-trivial-intersection-commute.proof-commutator-in-both",
+    "grp.products.internal-direct-product.proof-multiplication-map",
+    "grp.products.internal-direct-product.proof-two-quotients",
+    "grp.products.internal-direct-product-equivalents.proof-cycle-of-implications",
+    "grp.products.independent-products-nontrivial.proof-isolate-one-factor",
+    "grp.products.internal-product-of-many.proof-induction-on-factors",
+    "grp.products.internal-product-of-many.proof-kernel-by-independence",
+    "grp.products.direct-factor-quotient.proof-projection-kernel",
+    "grp.products.quotient-of-internal-product.proof-componentwise-surjection",
+    "grp.products.coprime-normal-subgroups.proof-lagrange-on-intersection",
+    "grp.products.eg-cyclic-coprime-factors",
+    "grp.products.eg-d6-centre-times-s3",
+    "grp.products.eg-units-mod-8-and-15",
+    "grp.products.eg-gl-and-scalars",
+    "grp.products.eg-q8-no-pair",
+    "grp.products.eg-integers-indecomposable",
+    "grp.products.false-one-normal-suffices",
+    "grp.products.false-normal-and-product-suffice",
+    "grp.products.false-pairwise-trivial-suffices",
+    "grp.products.false-quotient-recovers-product",
+    "grp.products.false-mutual-quotients",
+    "grp.products.false-swapping-denominators",
+    "grp.products.false-orders-multiply-without-coprime",
+    "x.grp.products.internal-direct-product.01",
+    "x.grp.products.internal-direct-product.02",
+    "x.grp.products.internal-direct-product.03",
+    "x.grp.products.internal-direct-product.04",
+    "x.grp.products.internal-direct-product.05",
+    "x.grp.products.internal-direct-product.06",
+    "x.grp.products.internal-direct-product.07",
+    "x.grp.products.internal-direct-product.08",
+    "x.grp.products.internal-direct-product.09",
+    "x.grp.products.internal-direct-product.10",
+    "x.grp.products.internal-direct-product.11",
+    "x.grp.products.internal-direct-product.12",
+    "x.grp.products.internal-direct-product.13",
+    "x.grp.products.internal-direct-product.14",
+    "x.grp.products.internal-direct-product.15",
+    "x.grp.products.internal-direct-product.16",
+    "x.grp.products.internal-direct-product.17",
+    "x.grp.products.internal-direct-product.18",
+    "x.grp.products.internal-direct-product.19",
+    "x.grp.products.internal-direct-product.20"
+  ]
+}

@@ -1,0 +1,22 @@
+id: x.grp.permutations.generators-of-sn.12
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 12.** Supply the missing step, with its reason, in this proof that $(a\,b)$ and $\rho = (1\,2\,\cdots\,n)$ do not generate $S_n$ when $1 \le a < b \le n$ and $d = \gcd(b - a, n) > 1$.
+
+  > Let $Q$ be the set of permutations that map each residue class modulo $d$ (within $\lbrace 1, \dots, n \rbrace$) onto a residue class; $Q$ is a subgroup.
+  > (1) $\rho \in Q$, because $\rho$ adds $1$ modulo $n$, hence modulo $d$, as $d$ divides $n$.
+  > (2) $\underline{\qquad\qquad}$
+  > (3) So $\langle (a\,b), \rho \rangle \subseteq Q$.
+  > (4) $(1\,2) \notin Q$, because it maps the class of $1$, which also contains $1 + d$ (a point, since $1 + d \le n$, as $d \le b - a < n$), to a set containing $2$ and $1 + d$, which lie in different classes.
+  > So $\langle (a\,b), \rho \rangle \ne S_n$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 717
+  last: 739
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

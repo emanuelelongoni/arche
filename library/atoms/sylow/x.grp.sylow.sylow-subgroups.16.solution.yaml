@@ -1,0 +1,34 @@
+id: x.grp.sylow.sylow-subgroups.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Since $P \le M \le G$, [[grp.sylow.first-facts]] (d) gives $P \in \mathrm{Syl}_p(M)$, and $P$ is normal in $M$ by the definition of the normaliser.
+
+  (a) Apply [[grp.sylow.normal-iff-unique]] and [[grp.sylow.normal-sylow-index]] to the group $M$ and its normal Sylow $p$-subgroup $P$: $P$ is the only Sylow $p$-subgroup of $M$, it holds every $p$-element of $M$, and $p$ does not divide $[M : P]$.
+
+  (b) Every subgroup lies in its own normaliser, so $M \le N_G(M)$. Let $g \in N_G(M)$, so $g M g^{-1} = M$. Then $g P g^{-1} \le g M g^{-1} = M$. By (b) of the first facts, $g P g^{-1}$ is a Sylow $p$-subgroup of $G$, so by (d) it is a Sylow $p$-subgroup of $M$. But $P$ is the only Sylow $p$-subgroup of $M$, by (a). So $g P g^{-1} = P$, which says $g \in M$. Hence $N_G(M) = M$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 675
+  last: 695
+solves: x.grp.sylow.sylow-subgroups.16
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]] in (b): $P$ is the only subgroup of $M$ with a property
+    that conjugation by elements normalising $M$ preserves, so those elements normalise $P$.'
+references:
+- grp.sylow.first-facts
+- grp.sylow.frattini-argument
+- grp.sylow.normal-iff-unique
+- grp.sylow.normal-sylow-index
+- grp.sylow.normaliser-self-normalising
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]] in (b): $P$ is the only subgroup of $M$ with a property that conjugation
+    by elements normalising $M$ preserves, so those elements normalise $P$.'
+  related_uses:
+  - Part (b) is [[grp.sylow.normaliser-self-normalising]], proved here without conjugacy; part (a) is
+    the step in the lesson on conjugacy and counting that turns a maximal $p$-subgroup into one of full
+    order. The pattern "the only one of its kind is fixed by whatever preserves the kind" returns in [[grp.sylow.frattini-argument]].

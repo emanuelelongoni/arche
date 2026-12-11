@@ -1,0 +1,29 @@
+id: grp.zoo.s3-realisations.proof-act-on-the-nonzero-vectors
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of part 2: act on the non-zero vectors and count.**
+
+  *Idea.* $GL_2(\mathbb{F}_2)$ acts faithfully on the three non-zero vectors, so it embeds in a symmetric group of order $6$; it has order $6$, so the embedding is onto.
+
+  Let $X = \lbrace v_1, v_2, v_3 \rbrace$ be the non-zero vectors of $\mathbb{F}_2^2$. An invertible matrix $M$ sends a non-zero vector to a non-zero vector (if $Mv = 0$ then $v = M^{-1} 0 = 0$), and $v \mapsto Mv$ is injective on $X$, so it is a permutation $\theta(M)$ of $X$. Since $(MN)v = M(Nv)$, $\theta(MN) = \theta(M)\theta(N)$, so $\theta$ is a homomorphism to $\mathrm{Sym}(X)$.
+
+  If $\theta(M)$ is the identity then $M v_1 = v_1$ and $M v_2 = v_2$. These are the two columns of $M$, so $M = I$. So $\theta$ has trivial kernel and is injective.
+
+  By [[grp.linear.order-of-gl]], $|GL_2(\mathbb{F}_2)| = (2^2 - 1)(2^2 - 2) = 6$: there are $3$ choices of a non-zero first column and then $2$ choices of a second column outside the line spanned by the first. $\mathrm{Sym}(X)$ also has $6$ elements. An injective map between finite sets of the same size is surjective, so $\theta$ is an isomorphism. Numbering $v_k$ as $k$ identifies $\mathrm{Sym}(X)$ with $S_3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 227
+  last: 240
+cited_uses:
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.linear.order-of-gl]].'
+legacy_target: grp.zoo.s3-realisations
+references:
+- grp.linear.order-of-gl
+annotations:
+  uses_note:
+  - '[[grp.linear.order-of-gl]].'
+  packaging:
+  - 'Direct: an injective homomorphism and a count.'

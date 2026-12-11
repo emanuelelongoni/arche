@@ -1,0 +1,25 @@
+id: x.grp.permutations.conjugacy.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 2: *$\beta^{-1}$ also commutes with $\alpha$, so by step 1 applied to $\beta^{-1}$ in place of $\beta$, $\beta^{-1}$ maps $F$ into $F$.* The first claim holds because multiplying $\alpha\beta = \beta\alpha$ on the left and on the right by $\beta^{-1}$ gives $\beta^{-1}\alpha = \alpha\beta^{-1}$.
+
+  Step 3 uses exactly this: it needs $\beta^{-1}(y) \in F$ for $y \in F$. For finite $X$ one could instead argue that an injective map from the finite set $F$ to itself is surjective; the step supplied here works for every set. (For an infinite set an injective map into itself need not be onto: $n \mapsto n + 1$ on the natural numbers.)
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 688
+  last: 708
+solves: x.grp.permutations.conjugacy.09
+techniques: []
+references:
+- grp.cosets.centraliser
+- grp.permutations.centraliser-of-n-cycle
+- x.grp.permutations.conjugacy.11
+annotations:
+  technique_note:
+  - None from the registry. The missing step uses that the elements commuting with $\alpha$ form a subgroup,
+    which is closed under inverses.
+  related_uses:
+  - That the centraliser is closed under inverses is part of [[grp.cosets.centraliser]]; the fact proved
+    here is the first step of Proof A of [[grp.permutations.centraliser-of-n-cycle]], part 2, and of [[x.grp.permutations.conjugacy.11]].

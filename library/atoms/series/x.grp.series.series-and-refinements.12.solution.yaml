@@ -1,0 +1,49 @@
+id: x.grp.series.series-and-refinements.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $G_i \cap N$ is a subgroup of $G_i$, and it is normal in $G_i$ because $N$ is normal in $G$. The product of two normal subgroups of $G_i$ is a normal subgroup of $G_i$: for $g \in G_i$, $g\, G_{i+1}(G_i \cap N)\, g^{-1} = (g G_{i+1} g^{-1})(g (G_i \cap N) g^{-1}) = G_{i+1}(G_i \cap N)$, and the product $AB$ of two normal subgroups is a subgroup because $AB = BA$. So $L_i \trianglelefteq G_i$. It contains $G_{i+1}$, and $G_{i+1}$, being normal in $G_i$, is normal in every subgroup of $G_i$ that contains it, in particular in $L_i$.
+
+  (b) Inside $G_i$, apply the second isomorphism theorem ([[grp.homs.second-isomorphism]]) to the subgroup $G_i \cap N$ and the normal subgroup $G_{i+1}$:
+
+  $$\frac{(G_i \cap N) G_{i+1}}{G_{i+1}} \cong \frac{G_i \cap N}{(G_i \cap N) \cap G_{i+1}} = \frac{G_i \cap N}{G_{i+1} \cap N} .$$
+
+  The left side is $L_i / G_{i+1}$, since $(G_i \cap N) G_{i+1} = G_{i+1} (G_i \cap N)$ (both subgroups are normal in $G_i$). The right side is the $i$-th factor of the series $(G_j \cap N)$ of $N$.
+
+  (c) The map $f : G_i \to G_i N / G_{i+1} N$, $g \mapsto g\, G_{i+1} N$, is a homomorphism (the inclusion of $G_i$ in $G_i N$ followed by the quotient map; $G_{i+1} N \trianglelefteq G_i N$ by [[grp.series.series-on-subgroups-and-quotients]], part 2). It is surjective: an element of $G_i N$ is $g m$ with $g \in G_i$ and $m \in N$, and $g m\, G_{i+1} N = g\, G_{i+1} N$ because $m$ lies in the subgroup $G_{i+1} N$. Its kernel is $G_i \cap G_{i+1} N$. Dedekind's law ([[grp.cosets.dedekind-law]]), with $G_{i+1} \le G_i$, gives
+
+  $$G_{i+1} N \cap G_i = G_{i+1} (N \cap G_i) = L_i .$$
+
+  By the first isomorphism theorem, $G_i / L_i \cong G_i N / G_{i+1} N$, and by the third this is isomorphic to $(G_i N / N)/(G_{i+1} N / N)$, the $i$-th factor of the series induced on $G/N$.
+
+  For finite $G$: $|G_i / G_{i+1}| = [G_i : L_i]\,[L_i : G_{i+1}]$ ([[grp.cosets.index-multiplicative]]), and the two indices are the orders of the two factors found in (b) and (c).
+
+  So inserting $L_i$ between each $G_i$ and $G_{i+1}$ refines the series, and in the refinement the factors coming from $N$ and from $G/N$ alternate. Each factor $G_i / G_{i+1}$ has a normal subgroup isomorphic to a factor of the series on $N$, with quotient isomorphic to a factor of the series on $G/N$.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 740
+  last: 775
+solves: x.grp.series.series-and-refinements.12
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.slide-across-the-diamond]].'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.slide-across-the-diamond]].'
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.index-multiplicative
+- grp.homs.butterfly
+- grp.homs.second-isomorphism
+- grp.series.schreier-refinement
+- grp.series.series-on-subgroups-and-quotients
+- grp.series.series-on-subgroups-and-quotients.proof-second-and-third-isomorphism-theorems
+- tech.apply-dedekind-modular-law
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], [[tech.slide-across-the-diamond]].'
+  related_uses:
+  - This is the refinement theorem [[grp.series.schreier-refinement]] in the case where one of the two
+    series is $G \ge N \ge 1$; in general each cell of the refinement is one application of [[grp.homs.butterfly]].
+    Dedekind's law is used the same way in [[grp.series.series-on-subgroups-and-quotients.proof-second-and-third-isomorphism-theorems]].

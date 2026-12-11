@@ -1,0 +1,30 @@
+id: x.grp.sylow.forcing-a-normal-sylow.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** B, F, G, A, E, D. Lines C and H do not belong.
+
+  B introduces $S$ and its cosets; F builds the action on them; G turns its kernel into a divisibility; A starts from the number $m!$ that G ends with; E starts from the non-divisibility that A ends with; D concludes. Line C is false in general ($m = 4$, $p = 7$). Line H is not justified and is false in general: the index of the kernel is $|G/K|$, which divides $m!$ and has nothing to do with $n_p$ in general. In this situation $K = S$, so $[G:K] = m$, while $n_p = 1$; H fails whenever $m > 1$. (When $m = 1$ it holds by accident, since then $K = S = G$ and both numbers are $1$; it is still not a step of the proof.)
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 532
+  last: 556
+solves: x.grp.sylow.forcing-a-normal-sylow.10
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.act-on-cosets]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.n-factorial
+- grp.actions.smallest-prime-index
+- grp.sylow.index-below-p.proof-core-of-the-sylow
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - '[[grp.sylow.index-below-p.proof-core-of-the-sylow]], which is this proof; [[grp.actions.smallest-prime-index]];
+    [[grp.actions.n-factorial]].'

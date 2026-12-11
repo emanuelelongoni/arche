@@ -1,0 +1,44 @@
+id: x.grp.pgroups.order-p-squared.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $Z = Z(G)$.
+
+  *$Z$ is a normal subgroup.* It contains $e$. If $z, w \in Z$ and $g \in G$, then $(z w^{-1}) g = z g w^{-1} = g z w^{-1}$, using that $w^{-1}$ commutes with $g$ (from $wg = gw$, multiply by $w^{-1}$ on both sides) and that $z$ does; so $z w^{-1} \in Z$. For $g \in G$ and $z \in Z$, $g z g^{-1} = z g g^{-1} = z$, so $Z$ is normal and $G/Z$ is a group of order $p^2 / \lvert Z \rvert$.
+
+  *$\lvert Z \rvert$ is $p$ or $p^2$.* By Lagrange's theorem $\lvert Z \rvert$ divides $p^2$, and it is not $1$ because $G$ is a non-trivial $p$-group.
+
+  *If $\lvert Z \rvert = p$, then $G/Z$ is cyclic.* It has order $p$. Take a coset $gZ$ other than $Z$; the subgroup it generates has order dividing $p$ and larger than $1$, so it is all of $G/Z$.
+
+  *If $G/Z = \langle gZ \rangle$, then $G$ is abelian.* For $a, b \in G$, the cosets $aZ$ and $bZ$ are powers of $gZ$, and by the rule $(gZ)(hZ) = ghZ$ applied repeatedly (with $(gZ)^{-1} = g^{-1}Z$ for negative powers) $(gZ)^i = g^i Z$; so $aZ = g^i Z$ and $bZ = g^j Z$ for some integers $i, j$. Since $a = ae \in aZ = g^i Z$, there is $z \in Z$ with $a = g^i z$; likewise $b = g^j w$ with $w \in Z$. Then, since $z$ and $w$ commute with everything,
+
+  $$ab = g^i z g^j w = g^{i+j} zw = g^{j+i} wz = g^j w g^i z = ba .$$
+
+  *Conclusion.* If $\lvert Z \rvert = p$, the last two steps make $G$ abelian, so $Z = G$ and $\lvert Z \rvert = p^2$, a contradiction. Hence $\lvert Z \rvert = p^2$, so $Z = G$ and $G$ is abelian.
+
+  A route without quotients is also open, as in [[grp.pgroups.order-p-squared.proof-centraliser-too-big]]: for $x \notin Z$, the centraliser $C_G(x)$ is a subgroup (it contains $e$, and if $a, b$ commute with $x$ so does $ab^{-1}$) that contains $Z$ and $x$, so its order is more than $\lvert Z \rvert \ge p$ and divides $p^2$; it is $G$, and $x \in Z$ after all.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 441
+  last: 468
+solves: x.grp.pgroups.order-p-squared.05
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.work-in-a-quotient]].'
+references:
+- grp.homs.inner-automorphisms
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared.proof-centraliser-too-big
+- tech.rule-out-cyclic-central-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.centre-index-at-least-p-squared]]; [[grp.pgroups.non-abelian-order-p-cubed-shape]];
+    [[grp.homs.inner-automorphisms]], where $G/Z(G)$ appears as the group of inner automorphisms, which
+    is therefore never cyclic and non-trivial.'

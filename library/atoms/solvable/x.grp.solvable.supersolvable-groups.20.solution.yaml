@@ -1,0 +1,58 @@
+id: x.grp.solvable.supersolvable-groups.20.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *The order.* Every group of order less than $12$ is supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). Of the orders from $13$ to $23$: $13, 17, 19, 23$ are primes and $16$ is a prime power, so those groups are supersolvable ([[grp.solvable.p-groups-supersolvable]]); $14, 15, 21, 22$ are products of two primes, so those groups are supersolvable (Exercise 3(a)). That leaves $18$ and $20$.
+
+  *Order $20$.* $n_5$ divides $4$ and is $1$ modulo $5$, so $n_5 = 1$ ([[grp.sylow.counting]]); the Sylow $5$-subgroup $P$ is normal and cyclic, and $G/P$ has order $4$, so it is supersolvable. By part 4 of [[grp.solvable.supersolvable-closure]] $G$ is supersolvable.
+
+  *Order $18$.* $n_3$ divides $2$ and is $1$ modulo $3$, so the Sylow $3$-subgroup $P$, of order $9$, is normal; it is abelian ([[grp.pgroups.order-p-squared]]). Let $t$ be an element of order $2$ (Cauchy). If $P$ is cyclic, its subgroup $Y$ of order $3$ is the only one of that order in $P$, so it is characteristic in $P$ and normal in $G$ ([[grp.homs.characteristic-subgroup]]). If $P \cong C_3 \times C_3$, regard $P$ as a plane over $\mathbb{F}_3$, written additively; conjugation by $t$ is a linear map $T$ with $T^2 = I$, since $t^2 = e$. Take any $v \ne 0$. If $v + Tv \ne 0$, then $T(v + Tv) = Tv + v$, so $T$ maps the line through $v + Tv$ to itself. If $v + Tv = 0$, then $Tv = -v$, and $T$ maps the line through $v$ to itself. In both cases $P$ has a subgroup $Y$ of order $3$ mapped to itself by $t$; it is normalised by $P$, which is abelian, and by $t$, so by $G = P\langle t \rangle$. Then $G > P > Y > 1$ is a normal series with factors of orders $2, 3, 3$.
+
+  *Order $12$.* So $|G| = 12$, and by Exercise 7 $G$ has no subgroup of order $6$ and its Sylow $3$-subgroups are not normal. So $n_3 = 4$ (it divides $4$ and is $1$ modulo $3$). The four subgroups of order $3$ contain $8$ elements of order $3$; the other $4$ elements must form the only Sylow $2$-subgroup $V$, which is therefore normal.
+
+  *The minimal normal subgroup.* Let $N$ be a minimal normal subgroup. If $3$ divides $|N|$, $N$ contains a subgroup of order $3$ and, being normal, all its conjugates, which are all four Sylow $3$-subgroups ([[grp.sylow.conjugacy]]); so $|N| \ge 9$, $N = G$, and then $V$, normal with $1 < V < G$, contradicts minimality. So $N \le V$ and $|N|$ is $2$ or $4$. Suppose $|N| = 2$. Then $G/N$ has order $6$, and it has a normal subgroup of order $3$ (the number of its Sylow $3$-subgroups divides $2$ and is $1$ modulo $3$), which is $X/N$ with $X$ normal in $G$ of order $6$. That is a subgroup of order $6$, which $G$ does not have. So $|N| = 4$.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 957
+  last: 978
+solves: x.grp.solvable.supersolvable-groups.20
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.pass-through-a-characteristic-subgroup]],
+    [[tech.search-the-small-groups-first]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.pass-through-a-characteristic-subgroup]],
+    [[tech.search-the-small-groups-first]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.pass-through-a-characteristic-subgroup]],
+    [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.pass-through-a-characteristic-subgroup]],
+    [[tech.search-the-small-groups-first]].'
+references:
+- grp.homs.characteristic-subgroup
+- grp.pgroups.order-p-squared
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.false-minimal-normal-prime-order-implies-supersolvable
+- grp.solvable.false-solvable-has-normal-sylow-subgroup
+- grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+- grp.solvable.order-below-60-solvable
+- grp.solvable.p-groups-supersolvable
+- grp.solvable.supersolvable-closure
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.pass-through-a-characteristic-subgroup]],
+    [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same order-by-order sweep shows in [[grp.solvable.false-solvable-has-normal-sylow-subgroup]] that
+    $S_4$ is the smallest solvable group without a normal Sylow subgroup, and in [[grp.solvable.order-below-60-solvable]]
+    that every group of order less than $60$ is solvable. The result is used in [[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]]
+    and [[grp.solvable.false-minimal-normal-prime-order-implies-supersolvable]] to show that their witnesses
+    of order $24$ are of least order.

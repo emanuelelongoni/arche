@@ -1,0 +1,30 @@
+id: x.grp.sylow.no-simple-below-60.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Since $P \le M$, $16$ divides $|M|$, and since $|M|$ divides $48$, $16$ is the largest power of $2$ dividing $|M|$; so $P$ and $Q$ are two different Sylow $2$-subgroups of $M$, so $n_2(M) > 1$. But $n_2(M)$ divides $[M : P]$, which divides $[G : P] = 3$. So $[M : P] = 3$ and $|M| = 48$.
+
+  The step is part 2 of [[grp.sylow.sylow-intersection-normaliser]] at an order where the index of $P$ is a prime: a divisor of $3$ greater than $1$ can only be $3$.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 587
+  last: 604
+solves: x.grp.sylow.no-simple-below-60.05
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.normalise-a-sylow-intersection]], [[tech.narrow-the-sylow-count]] (inside $M$).'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.normalise-a-sylow-intersection]], [[tech.narrow-the-sylow-count]] (inside $M$).'
+references:
+- grp.sylow.no-simple-below-60
+- grp.sylow.sylow-intersection-normaliser
+- tech.narrow-the-sylow-count
+- tech.normalise-a-sylow-intersection
+- x.grp.sylow.conjugacy-and-counting.16
+annotations:
+  technique_note:
+  - '[[tech.normalise-a-sylow-intersection]], [[tech.narrow-the-sylow-count]] (inside $M$).'
+  related_uses:
+  - The same step at orders $24$ and $36$ in Proof B of [[grp.sylow.no-simple-below-60]], and in part
+    (b) of [[x.grp.sylow.conjugacy-and-counting.16]].

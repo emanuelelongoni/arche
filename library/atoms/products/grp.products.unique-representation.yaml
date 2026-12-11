@@ -1,0 +1,17 @@
+id: grp.products.unique-representation
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (unique representation; commuting elementwise).** Let $H$ and $K$ be subgroups of $G$.
+
+  1. The product set $HK$ has *unique representation* if whenever $hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $h = h'$ and $k = k'$.
+  2. $H$ and $K$ *commute elementwise* if $hk = kh$ for every $h \in H$ and every $k \in K$.
+
+  Commuting elementwise is much stronger than the equality of sets $HK = KH$, which only says that each product $hk$ can be written as $k'h'$ for some $k' \in K$, $h' \in H$ ([[grp.cosets.product-is-subgroup]]). In $S_3$ the subgroups $A_3$ and $\langle (1\,2) \rangle$ satisfy $A_3 \langle (1\,2) \rangle = \langle (1\,2) \rangle A_3 = S_3$, yet $(1\,2)$ commutes with neither $3$-cycle.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 132
+  last: 139
+references:
+- grp.cosets.product-is-subgroup

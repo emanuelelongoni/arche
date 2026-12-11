@@ -1,0 +1,22 @@
+id: grp.products.eg-complements-of-an-in-sn
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (the complements of $A_n$ in $S_n$).** Let $n \ge 2$. A complement $H$ of $A_n$ is isomorphic to $S_n / A_n$, of order $2$ ([[grp.products.complements-are-isomorphic]]), so $H = \lbrace e, \tau \rbrace$ with $\tau$ an involution, and $H \cap A_n = \lbrace e \rbrace$ says $\tau$ is odd. Conversely, for an odd involution $\tau$, the subgroup $\langle \tau \rangle$ has order $2$, meets $A_n$ only in $e$, and $|A_n| \cdot 2 = |S_n|$, so it is a complement ([[grp.products.semidirect-finite-criterion]]). Different involutions give different subgroups. So the complements of $A_n$ correspond one to one to the odd involutions.
+
+  An involution is a product of $k \ge 1$ disjoint transpositions, its sign is $(-1)^k$, and the number with exactly $k$ transpositions is $n! / (2^k\, k!\, (n - 2k)!)$. Two complements $\langle \tau \rangle$, $\langle \tau' \rangle$ are conjugate exactly when $\tau$ and $\tau'$ are, since each is the only non-identity element of its subgroup, that is, when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). So the conjugacy classes of complements correspond to the odd numbers $k$ with $2k \le n$.
+
+  - $n = 3$: the $3$ transpositions; one class.
+  - $n = 4$: the $6$ transpositions (a product of two transpositions is even); one class.
+  - $n = 5$: the $10$ transpositions; one class.
+
+  From $n = 6$ on there is a second class, formed by the products of three disjoint transpositions (Exercise 7).
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 407
+  last: 417
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.products.complements-are-isomorphic
+- grp.products.semidirect-finite-criterion

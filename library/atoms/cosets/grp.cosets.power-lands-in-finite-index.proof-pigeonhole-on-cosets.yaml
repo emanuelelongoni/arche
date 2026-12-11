@@ -1,0 +1,30 @@
+id: grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the statement on powers: pigeonhole on cosets.**
+
+  *Idea.* The $n + 1$ cosets $H, gH, \dots, g^n H$ cannot all be different, since there are only $n$ cosets; a repetition gives a power of $g$ in $H$.
+
+  The cosets $g^0 H, g^1 H, \dots, g^n H$ are $n + 1$ elements of $G/H$, a set with $n$ elements, so two of them are equal: $g^i H = g^j H$ for some $0 \le i < j \le n$. By [[grp.cosets.coset-equality]] this means $(g^i)^{-1} g^j = g^{j-i} \in H$. Put $k = j - i$; then $1 \le k \le n$ and $g^k \in H$.
+
+  Since $k \le n$, the number $k$ divides $n!$. A subgroup is closed under products ([[grp.foundations.subgroup]]), so $g^{n!} = (g^k)^{n!/k} \in H$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 225
+  last: 236
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].'
+legacy_target: grp.cosets.power-lands-in-finite-index
+references:
+- grp.cosets.coset-equality
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct; the pigeonhole principle.

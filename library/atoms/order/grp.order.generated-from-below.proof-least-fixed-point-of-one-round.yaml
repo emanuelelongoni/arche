@@ -1,0 +1,33 @@
+id: grp.order.generated-from-below.proof-least-fixed-point-of-one-round
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 2: the closure is the least fixed point of one round.**
+
+  *Idea.* One round of rules, applied to a set and with $A$ added, is an order-preserving map of $\mathcal{P}(X)$. Its pre-fixed points are the closed sets containing $A$, so its least fixed point is $c(A)$; and since rules have finitely many premises, the map preserves unions of increasing sequences, so the least fixed point is reached by iterating from $\varnothing$.
+
+  Define $\Phi \colon \mathcal{P}(X) \to \mathcal{P}(X)$ by $\Phi(B) = A \cup \mathcal{R}(B)$. It is order-preserving, because $\mathcal{R}$ is. A set $B$ satisfies $\Phi(B) \subseteq B$ exactly when $A \subseteq B$ and $\mathcal{R}(B) \subseteq B$, that is, when $B$ is a closed set containing $A$. $\mathcal{P}(X)$ is a complete lattice, so by Proof A of [[grp.order.knaster-tarski]] the least fixed point of $\Phi$ is the intersection of its pre-fixed points, which is $c(A)$ by [[grp.order.closure-operator]].
+
+  $\Phi$ preserves unions of increasing sequences. Let $B_0 \subseteq B_1 \subseteq \cdots$. The inclusion $\bigcup_n \Phi(B_n) \subseteq \Phi(\bigcup_n B_n)$ holds because $\Phi$ is order-preserving. Conversely, if $x \in \mathcal{R}(\bigcup_n B_n)$, take a rule $(F, x)$ with $F \subseteq \bigcup_n B_n$; the finite set $F$ lies in some $B_N$, so $x \in \mathcal{R}(B_N) \subseteq \Phi(B_N)$. By Case 2 of Proof B of [[grp.order.knaster-tarski]], the least fixed point is $\bigcup_n \Phi^n(\varnothing)$.
+
+  It remains to compare the iterates with the stages: $A_n \subseteq \Phi^{n+1}(\varnothing) \subseteq A_{n+1}$ for all $n$. For $n = 0$: $\Phi(\varnothing) = A \cup \mathcal{R}(\varnothing)$ contains $A = A_0$ and lies in $A_0 \cup \mathcal{R}(A_0) = A_1$. Suppose it holds for $n$. The iterates increase (Proof B of the fixed-point theorem), so $A_n \subseteq \Phi^{n+1}(\varnothing) \subseteq \Phi^{n+2}(\varnothing)$, and $\mathcal{R}(A_n) \subseteq \mathcal{R}(\Phi^{n+1}(\varnothing)) \subseteq \Phi^{n+2}(\varnothing)$; so $A_{n+1} \subseteq \Phi^{n+2}(\varnothing)$. And $\Phi^{n+2}(\varnothing) = A \cup \mathcal{R}(\Phi^{n+1}(\varnothing)) \subseteq A \cup \mathcal{R}(A_{n+1}) \subseteq A_{n+2}$. So the two increasing sequences have the same union, and $c(A) = \bigcup_n A_n$. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 334
+  last: 349
+cited_uses:
+- atom: grp.order.closure-operator
+  citation: '[[grp.order.knaster-tarski]], [[grp.order.closure-operator]].'
+- atom: grp.order.knaster-tarski
+  citation: '[[grp.order.knaster-tarski]], [[grp.order.closure-operator]].'
+legacy_target: grp.order.generated-from-below
+references:
+- grp.order.closure-operator
+- grp.order.knaster-tarski
+annotations:
+  uses_note:
+  - '[[grp.order.knaster-tarski]], [[grp.order.closure-operator]].'
+  packaging:
+  - Direct; the closure is recognised as a least fixed point, then the iterates are compared with the
+    stages by induction on $n$.

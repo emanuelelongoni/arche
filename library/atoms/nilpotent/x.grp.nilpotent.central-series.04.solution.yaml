@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.central-series.04.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $G = S_3$ and $N = A_3$. (b) $G = D_4$ and $N = Z(D_4) = \langle r^2 \rangle$; the least order is $8$.
+
+  Try the small groups in order. In an abelian group, $Z(G) N/N = G/N = Z(G/N)$, so no abelian group works; the first non-abelian group is $S_3$.
+
+  (a) $Z(S_3) = 1$, so its image in $S_3/A_3$ is trivial; but $S_3 / A_3$ has order $2$, so its centre is all of it.
+
+  (b) If $N \le Z(G)$ in $S_3$ then $N = 1$, and the image of $Z(G)$ is $Z(G)$ itself; so $S_3$ fails, and all groups of order at most $7$ fail ([[grp.classification.order-up-to-7]]). In $D_4$ take $N = \langle r^2 \rangle = Z(D_4)$: the image of $Z(D_4)$ in $D_4/N$ is trivial, while $D_4/N$ is abelian of order $4$, so its centre has order $4$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 518
+  last: 540
+solves: x.grp.nilpotent.central-series.04
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-7
+- grp.nilpotent.eg-image-of-the-upper-series
+- grp.pgroups.false-central-quotient-centreless
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Part (b) is the strict inclusion of [[grp.nilpotent.eg-image-of-the-upper-series]]; the gap it measures
+    is exactly what the upper series climbs into, $Z_2/Z_1 = Z(G/Z_1)$. The same search finds the witness
+    to [[grp.pgroups.false-central-quotient-centreless]].

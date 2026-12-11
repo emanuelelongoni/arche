@@ -1,0 +1,33 @@
+id: grp.classification.pair-d4-and-q8
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Two non-abelian groups of order 8, each with a cyclic subgroup of index 2.**
+
+  *Case 1: $D_4$, with $a = r$ and $b = s$.* The subgroup $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$ of rotations has index $2$. Conjugating a permutation renames the points in its cycles, so
+  $s r s^{-1} = (s(1)\,s(2)\,s(3)\,s(4)) = (1\,4\,3\,2) = r^3$. And $s^2 = e$. The four elements outside $\langle r \rangle$ are the reflections $s$, $rs$, $r^2 s$, $r^3 s$, and each squares to $e$: for instance
+
+  $$(rs)^2 = r\,(s r s^{-1})\,s^2 = r \cdot r^3 \cdot e = e .$$
+
+  *Case 2: $Q_8$, with $a = i$ and $b = j$.* The subgroup $\langle i \rangle = \lbrace 1, i, -1, -i \rbrace$ has index $2$. Since $j^{-1} = -j$,
+
+  $$j i j^{-1} = (ji)(-j) = (-k)(-j) = kj = -i = i^3 .$$
+
+  And $j^2 = -1 = i^2$. The four elements outside $\langle i \rangle$ are $\pm j$ and $\pm k$, and each squares to $-1$.
+
+  **Prompt.** In both groups $\langle a \rangle$ is a normal cyclic subgroup of order $4$ and $b$ inverts $a$: $b a b^{-1} = a^3 = a^{-1}$. Which single piece of data differs between the two cases? What does it decide about the elements outside $\langle a \rangle$?
+
+  <details>
+  <summary>What the two cases share, and what differs</summary>
+
+  They share $a^4 = e$, the index $2$ of $\langle a \rangle$, and the twist $t = 3$. They differ only in where $b^2$ lands inside $\langle a \rangle$: $b^2 = e$ in $D_4$ and $b^2 = a^2$ in $Q_8$.
+
+  That one datum decides everything else. With the twist $t = 3$, every element outside $\langle a \rangle$ has the same square as $b$ (the computation above for $rs$ works for every $a^i b$, as Proof A shows). So in $D_4$ all four elements outside $\langle r \rangle$ are involutions, and $D_4$ has five involutions ($r^2$ and the four reflections); in $Q_8$ all four have order $4$, and $-1$ is the only involution. The lesson shows that these two are the only possibilities for a non-abelian group of order 8, and that, together with the three abelian groups, they give every group of order 8.
+
+  </details>
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 117
+  last: 141
+references: []

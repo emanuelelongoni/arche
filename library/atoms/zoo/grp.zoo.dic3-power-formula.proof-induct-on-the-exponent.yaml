@@ -1,0 +1,43 @@
+id: grp.zoo.dic3-power-formula.proof-induct-on-the-exponent
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the power formula.**
+
+  *Idea.* Moving $b^j$ past a power of $c$ raises that power to the exponent $2^j$. In $(c^ib^j)^m$ the $t$-th copy of $c^i$ has $t - 1$ copies of $b^j$ to its left, so it contributes $c^{\,i \cdot 2^{(t-1)j}}$; the exponents add up to a geometric sum.
+
+  *The normal form.* Since $bc = c^2b$ and $c^2 = c^{-1}$, we have $bcb^{-1} = c^{-1}$. The orders $3$ and $4$ are coprime, so $\langle c \rangle \cap \langle b \rangle = \lbrace e \rbrace$, and the $12$ products $c^ib^j$ with $0 \le i < 3$, $0 \le j < 4$ are distinct (if $c^ib^j = c^kb^l$ then $c^{i-k} = b^{l-j}$ lies in the intersection). As $|G| = 12$, each element is one of them exactly once.
+
+  *Moving $b^j$ past $c^k$.* Conjugation by $b$ is the map $x \mapsto x^{-1} = x^2$ on $\langle c \rangle$. Applying it $j$ times gives $b^j x b^{-j} = x^{2^j}$ for $x \in \langle c \rangle$ and $j \ge 0$, by induction on $j$: the case $j = 0$ is $x = x^{1}$, and $b^{j+1}xb^{-(j+1)} = b\,x^{2^j}\,b^{-1} = (x^{2^j})^2 = x^{2^{j+1}}$. So
+
+  $$b^j c^k = c^{\,2^j k}\, b^j \qquad (j \ge 0,\ k \in \mathbb{Z}). \tag{2}$$
+
+  *Induction on $m$.* Write $S_m = 1 + 2^j + \dots + 2^{(m-1)j}$. For $m = 1$, $S_1 = 1$ and the formula reads $c^ib^j = c^ib^j$. Suppose $(c^ib^j)^m = c^{\,iS_m} b^{\,mj}$. Then, by (2) with $mj$ in place of $j$ and $i$ in place of $k$,
+
+  $$(c^ib^j)^{m+1} = c^{\,iS_m}\, b^{\,mj}\, c^i\, b^j = c^{\,iS_m}\, c^{\,2^{mj} i}\, b^{\,mj}\, b^j = c^{\,i(S_m + 2^{mj})}\, b^{\,(m+1)j},$$
+
+  and $S_m + 2^{mj} = S_{m+1}$. Exponents of $c$ may be reduced modulo $3$ and exponents of $b$ modulo $4$ because of the orders of $c$ and $b$.
+
+  *The reduced form.* Modulo $3$, $2^j \equiv (-1)^j$. If $j$ is even, every term of $S_m$ is $\equiv 1$ and $S_m \equiv m$. If $j$ is odd, the terms alternate $1, -1, 1, \dots$, so $S_m \equiv 0$ for even $m$ and $S_m \equiv 1$ for odd $m$.
+
+  *In terms of $(a, b)$.* Let $(a, b)$ be a standard pair of a dicyclic group of order $4n$. Then $(a^i)^m = a^{im}$; by part 1 of [[grp.zoo.dicn-element-orders]], $(a^ib)^2 = a^n$, so $(a^ib)^{2k} = a^{nk}$ and $(a^ib)^{2k+1} = a^{nk}a^ib = a^{i+nk}b$. With $n = 3$ this is the last statement. The group of the theorem is dicyclic of order $12$, with standard pair $(a, b) = (c^2b^2, b)$ and $a^2 = c$, by part 3 of [[grp.zoo.dicn-small-and-odd-cases]] with $n = 3$; this is the dictionary $c = a^2$ of [[grp.zoo.dic3]]. $\blacksquare$
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 389
+  last: 412
+cited_uses:
+- atom: grp.zoo.dicn-element-orders
+  citation: '[[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].'
+- atom: grp.zoo.dicn-small-and-odd-cases
+  citation: '[[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].'
+legacy_target: grp.zoo.dic3-power-formula
+references:
+- grp.zoo.dic3
+- grp.zoo.dicn-element-orders
+- grp.zoo.dicn-small-and-odd-cases
+annotations:
+  uses_note:
+  - '[[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].'
+  packaging:
+  - Induction on the exponent $m$, with an inner induction on $j$ for (2).

@@ -1,0 +1,17 @@
+id: grp.cosets.order-in-quotient
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the order of a coset).** Let $N \trianglelefteq G$ and $g \in G$.
+
+  1. For every integer $k$, $(gN)^k = N$ if and only if $g^k \in N$. So the order of $gN$ in $G/N$ is the least $k \ge 1$ with $g^k \in N$, and it is infinite if there is no such $k$. When it is finite, $g^m \in N$ exactly when $|gN|$ divides $m$.
+  2. If $g$ has finite order, then $|gN|$ divides $|g|$.
+  3. If $[G:N] = n$ is finite, then $|gN|$ divides $n$, and so $g^n \in N$ for every $g \in G$. Only the index needs to be finite: $G$ and $N$ may be infinite.
+
+  The coset $gN$ may have finite order while $g$ has infinite order (in $\mathbb{Z}/n\mathbb{Z}$, every coset). Normality cannot be dropped from part 3: a subgroup of index $n$ that is not normal need not contain $g^n$ (Exercise 8).
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 200
+  last: 208
+references: []

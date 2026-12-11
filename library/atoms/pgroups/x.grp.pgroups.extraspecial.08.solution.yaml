@@ -1,0 +1,44 @@
+id: x.grp.pgroups.extraspecial.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Step 2 is wrong**: it takes for granted that every automorphism of $Z(G)$ extends to an automorphism of $G$. The other steps are correct (given $\sigma$).
+
+  *Witness.* Let $G = H = C_2 \times D_4$, let $c$ generate the factor $C_2$ and $z = r^2$. Then $Z(G) = \lbrace e, c, z, cz \rbrace$ and $G' = \lbrace e, z \rbrace$. Let $\theta$ be the identity of $Z(G)$ and let $\theta'$ exchange $c$ and $z$ (and fix $cz$). Then $\alpha$ exchanges $c$ and $z$. No automorphism of $G$ does this, because every automorphism maps $G'$ to itself, and $z \in G'$, $c \notin G'$.
+
+  The two central products are not isomorphic. In a quotient $(G \times H)/D$ the derived subgroup is the image of $(G \times H)' = G' \times H' = \lbrace (e,e), (z,e), (e,z), (z,z) \rbrace$, which has order $4/|(G' \times H') \cap D|$.
+
+  - $D_\theta = \lbrace (a, a^{-1}) \rbrace = \lbrace (e,e), (c,c), (z,z), (cz,cz) \rbrace$ meets $G' \times H'$ in $\lbrace (e,e), (z,z) \rbrace$. So $G \circ_\theta H$ has derived subgroup of order $2$.
+  - $D_{\theta'} = \lbrace (a, \theta'(a)^{-1}) \rbrace = \lbrace (e,e), (c,z), (z,c), (cz,cz) \rbrace$ meets $G' \times H'$ in $\lbrace (e,e) \rbrace$. So $G \circ_{\theta'} H$ has derived subgroup of order $4$.
+
+  Both groups have order $16 \cdot 16/4 = 64$.
+
+  *When the argument is sound.* If $Z(G)$ has order $2$, there is only one $\theta$. If $G$ is $H_p$, the map $(a, b, c) \mapsto (ka, b, kc)$ is an automorphism for each $k \not\equiv 0$, and it acts on the centre by $c \mapsto kc$; so for $G = H_p$ step 2 can be carried out and the proof is correct. For extraspecial groups in general the lesson reaches the conclusion another way, from the classification.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 802
+  last: 838
+solves: x.grp.pgroups.extraspecial.08
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (the order of the derived subgroup) for the witness;
+    [[tech.drop-a-hypothesis]]: the claim is true for centres of order $2$ and for extraspecial groups,
+    and the exercise removes that hypothesis.'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.distinguish-by-an-invariant]] (the order of the derived subgroup) for the witness;
+    [[tech.drop-a-hypothesis]]: the claim is true for centres of order $2$ and for extraspecial groups,
+    and the exercise removes that hypothesis.'
+references:
+- grp.pgroups.false-derived-of-order-p-extraspecial
+- grp.products.central-product-depends-on-amalgam
+- tech.distinguish-by-an-invariant
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (the order of the derived subgroup) for the witness; [[tech.drop-a-hypothesis]]:
+    the claim is true for centres of order $2$ and for extraspecial groups, and the exercise removes that
+    hypothesis.'
+  related_uses:
+  - '[[grp.products.central-product-depends-on-amalgam]]; [[grp.pgroups.false-derived-of-order-p-extraspecial]],
+    the same group as witness.'

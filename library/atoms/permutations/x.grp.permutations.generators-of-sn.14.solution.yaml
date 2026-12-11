@@ -1,0 +1,38 @@
+id: x.grp.permutations.generators-of-sn.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Let $(a\,b)$ be a transposition. Choose $g \in S_n$ with $g(1) = a$ and $g(2) = b$; for instance the permutation with row $a\ b$ followed by the other points in increasing order. By [[grp.permutations.conjugation-relabels]], $g (1\,2) g^{-1} = (a\,b)$. Since $\varphi$ is a homomorphism ([[grp.homs.homomorphism]]) and $A$ is abelian,
+
+  $$\varphi((a\,b)) = \varphi(g)\,\varphi((1\,2))\,\varphi(g)^{-1} = \varphi((1\,2)).$$
+
+  Call this value $u$. Then $u^2 = \varphi((1\,2)^2) = \varphi(e) = e$. Every $\sigma \in S_n$ is a product $\tau_1 \cdots \tau_m$ of transpositions (part (i) of [[grp.permutations.generators-of-sn]]), so $\varphi(\sigma) = u^m$, which is $e$ or $u$ because $u^2 = e$. So the image is contained in $\lbrace e, u \rbrace$, and it contains both: $e = \varphi(e)$ and $u = \varphi((1\,2))$. The value of $\varphi$ at every element is fixed by $u$ and a factorisation, so $\varphi$ is determined by $u = \varphi((1\,2))$.
+
+  This does not say which choice of $u$ gives a homomorphism, nor that $\varphi(\sigma)$ is independent of the factorisation chosen; when $u \ne e$, that independence is exactly the existence of the sign, proved in the next lesson.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 756
+  last: 775
+solves: x.grp.permutations.generators-of-sn.14
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.conjugate-by-relabelling]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.homomorphism
+- grp.permutations.conjugation-relabels
+- grp.permutations.generators-of-sn
+- grp.permutations.sign-is-unique
+- tech.abelianise
+- tech.conjugate-by-relabelling
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - This is the proof of uniqueness in [[grp.permutations.sign-is-unique]]; the same two moves show that
+    the abelianisation of $S_n$ has order at most $2$ ([[tech.abelianise]]), and pin down the automorphisms
+    of a cyclic group in [[grp.homs.aut-of-cyclic]].

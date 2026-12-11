@@ -1,0 +1,22 @@
+id: grp.series.special-cases-of-operators
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the standard choices of operators).** Let $G$ be a group. Call a subgroup $H$ *fully invariant* if $f(H) \subseteq H$ for every endomorphism $f$ of $G$.
+
+  1. *No operators.* With $W$ empty, the $W$-subgroups are all subgroups and the $W$-composition series are the composition series.
+  2. *Conjugation.* Let $W = G$, with $g$ acting as $c_g$. The $W$-subgroups of $G$ are its normal subgroups. A $W$-series is a normal series, and the $W$-composition series of $G$ are the normal series without repeated terms into which no normal subgroup of $G$ can be inserted. Such a series is called a *chief series* of $G$ (they are studied in [[grp.series.chief-series]]). A *chief factor* of $G$ is a quotient $H/K$ of normal subgroups $K < H$ of $G$ with no normal subgroup of $G$ strictly between them; the factors of a chief series are chief factors. If $N \trianglelefteq G$, then $N$ is a $W$-group with the conjugations restricted to it, and its $W$-subgroups, and also its normal $W$-subgroups, are the normal subgroups of $G$ contained in $N$.
+  3. *Inner automorphisms.* With $W = \operatorname{Inn}(G)$, each automorphism acting as itself, the $W$-subgroups are again the normal subgroups.
+  4. *Automorphisms.* With $W = \operatorname{Aut}(G)$ the $W$-subgroups are the characteristic subgroups ([[grp.homs.characteristic-subgroup]]).
+  5. *Endomorphisms.* With $W = \operatorname{End}(G)$ the $W$-subgroups are the fully invariant subgroups. Since $\operatorname{Inn}(G) \subseteq \operatorname{Aut}(G) \subseteq \operatorname{End}(G)$, a fully invariant subgroup is characteristic and a characteristic subgroup is normal.
+  6. *Modules.* Let $R$ be a ring and $M$ a left $R$-module. With $W = R$, the element $r$ acting on the abelian group $(M, +)$ as $m \mapsto rm$, the $W$-subgroups of $M$ are its submodules, the $W$-homomorphisms between $R$-modules are the $R$-linear maps, and the quotient of $M$ by a $W$-subgroup $N$, with its operators, is the quotient module $M/N$. In particular, for a vector space over a field $K$ with $W = K$, the $W$-subgroups are the subspaces and the $W$-homomorphisms are the linear maps.
+
+  In 6 the operator structure forgets the module axioms $(rs)m = r(sm)$, $(r + s)m = rm + sm$ and $1m = m$. None of submodule, quotient module or linear map refers to them, so nothing listed in 6 is lost.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 198
+  last: 209
+references:
+- grp.homs.characteristic-subgroup
+- grp.series.chief-series

@@ -1,0 +1,16 @@
+id: grp.free.false-every-free-product-contains-a-free-group-of-rank-2.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $P = C_2 \ast C_2 = \langle s \rangle \ast \langle t \rangle$. By statement 2 of [[grp.free.infinite-dihedral-as-free-product]], $N = \langle st \rangle$ is a cyclic normal subgroup of index $2$. So $P/N$ has order $2$, and $z^2 \in N$ for every $z \in P$. Suppose $u, v \in P$ were a free basis of $\langle u, v \rangle$, with $u \ne v$. Then $u^2$ and $v^2$ lie in the cyclic group $N$, so they commute: $u^2 v^2 u^{-2} v^{-2} = e$. But $x^2 y^2 x^{-2} y^{-2}$ is a non-empty reduced word, so its value at a free basis is not $e$ ([[grp.free.basis-criterion]]). Contradiction. So $C_2 \ast C_2$ has no free subgroup of rank $2$; its free subgroups are trivial or infinite cyclic.
+
+  *The step that fails.* The theorem needs two different non-identity elements $g_1 \ne g_2$ in one factor, to make $g_1^{-1} g_2 \ne e$ in cases (iii) and (iv). With both factors of order $2$ there is only one commutator to form, $stst = (st)^2$, and $C_2 \ast C_2$ is the only free product of two non-trivial groups for which the theorem gives nothing.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 730
+  last: 738
+refutes: grp.free.false-every-free-product-contains-a-free-group-of-rank-2
+references:
+- grp.free.basis-criterion
+- grp.free.infinite-dihedral-as-free-product

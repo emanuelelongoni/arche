@@ -1,0 +1,27 @@
+id: tech.count-elements-until-no-room
+kind: technique
+cluster: techniques
+status: draft
+body: Assume that no Sylow subgroup is normal, count the elements of prime power order that so many Sylow
+  subgroups must contain (distinct subgroups of prime order share only the identity), and show that the
+  total exceeds the order of the group.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.count-elements-until-no-room
+  name: Count elements until there is no room
+  move: Assume that no Sylow subgroup is normal, count the elements of prime power order that so many
+    Sylow subgroups must contain (distinct subgroups of prime order share only the identity), and show
+    that the total exceeds the order of the group.
+  cue: An order for which some Sylow subgroups have prime order and the possible values of n_p are large.
+  instances:
+  - grp.sylow.order-pqr
+  - grp.sylow.order-p2q
+  - grp.sylow.no-simple-below-60
+  - grp.classification.order-30
+  - grp.classification.order-12
+  near:
+  - tech.count-elements-by-order
+  - tech.narrow-the-sylow-count
+  - tech.normalise-a-sylow-intersection
+references: []

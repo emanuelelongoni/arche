@@ -1,0 +1,50 @@
+id: grp.cosets.subgroup-times-normal.proof-move-n-across-h
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on a subgroup times a normal subgroup.**
+
+  *Idea.* An element of $N$ can be moved across $h$ at the price of conjugating it: $hn = (h n h^{-1}) h$. So $HN = NH$, and the rest is restriction of conjugators.
+
+  *Part 1.* Let $h \in H$ and $n \in N$. By [[grp.cosets.move-past-normal]], $hn = n' h$ with $n' = h n h^{-1} \in N$, so $hN \subseteq Nh$; and $nh = h n''$ with $n'' = h^{-1} n h \in N$, so $Nh \subseteq hN$. Taking the union over $h \in H$, $HN = \bigcup_h hN = \bigcup_h Nh = NH$. By [[grp.cosets.product-is-subgroup]], $HN$ is a subgroup and the join of $H$ and $N$.
+
+  *Part 2.* $N \le HN \le G$ and $N \trianglelefteq G$, so $N \trianglelefteq HN$ by part 1 of [[grp.cosets.normality-is-relative]].
+
+  *Part 3.* $H \cap N$ is a subgroup of $H$. Let $h \in H$ and $x \in H \cap N$. Then $h x h^{-1} \in H$, because $H$ is a subgroup containing $h$ and $x$, and $h x h^{-1} \in N$, because $N \trianglelefteq G$. So $h x h^{-1} \in H \cap N$, which is condition 2 of [[grp.cosets.normal-subgroup]] inside the group $H$.
+
+  *Part 4* is part 2 of [[grp.cosets.normal-intersection-and-product]]. $\blacksquare$
+
+
+  Part 1 is also the case "$K \trianglelefteq G$" of part 1 of [[grp.cosets.permutable-subgroups]], with the roles of the letters changed; the proof below of that theorem uses the same union of cosets.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 292
+  last: 309
+cited_uses:
+- atom: grp.cosets.move-past-normal
+  citation: '[[grp.cosets.move-past-normal]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normality-is-relative]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.move-past-normal]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normality-is-relative]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normality-is-relative
+  citation: '[[grp.cosets.move-past-normal]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normality-is-relative]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.move-past-normal]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normality-is-relative]],
+    [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.subgroup-times-normal
+references:
+- grp.cosets.move-past-normal
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.normal-subgroup
+- grp.cosets.normality-is-relative
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-is-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.move-past-normal]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normality-is-relative]],
+    [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

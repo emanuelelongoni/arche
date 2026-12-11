@@ -1,0 +1,39 @@
+id: grp.products.crt-general-gcd.proof-count-then-regroup
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of Theorem 7: count the image, then regroup the primes.**
+
+  *Idea.* The image of $\pi$ lies in $D$, and both have $l$ elements. For the isomorphism, split $m$ and $n$ prime by prime into the part where each has the larger power and the part where it has the smaller, and recombine by Theorem 1.
+
+  *Part 1.* The image of $\pi$ is the set of multiples of $\pi(1) = (1, 1)$, a cyclic subgroup; by [[grp.products.order-in-product]] its order is $\operatorname{lcm}(m, n) = l$. Every value $\pi(k) = (k \bmod m, k \bmod n)$ has both entries congruent to $k$ modulo $g$, so lies in $D$. Count $D$: for each of the $m$ residues $a$ modulo $m$, the residues $b$ modulo $n$ with $b \equiv a \pmod g$ form one class modulo $g$, which contains $n / g$ residues modulo $n$. So $|D| = m \cdot n/g = l$. The image is contained in $D$ and has the same number of elements, so it equals $D$.
+
+  *Part 2.* For each prime $p$ let $p^{\alpha_p}$ and $p^{\beta_p}$ be the exact powers of $p$ dividing $m$ and $n$ ($\alpha_p, \beta_p \ge 0$). Let $S$ be the set of primes with $\alpha_p \ge \beta_p$ and $T$ the set of primes with $\alpha_p < \beta_p$, and put
+
+  $$m' = \prod_{p \in S} p^{\alpha_p}, \quad m'' = \prod_{p \in T} p^{\alpha_p}, \quad n' = \prod_{p \in T} p^{\beta_p}, \quad n'' = \prod_{p \in S} p^{\beta_p}$$
+
+  (finite products, since only finitely many exponents are non-zero). Then $m = m' m''$ and $n = n' n''$. The numbers in each of the pairs $(m', m'')$, $(n', n'')$, $(m', n')$ and $(m'', n'')$ involve disjoint sets of primes, so each pair is coprime. Moreover $m' n' = \prod_p p^{\max(\alpha_p, \beta_p)} = l$ and $m'' n'' = \prod_p p^{\min(\alpha_p, \beta_p)} = g$. By Theorem 1 applied four times, and by regrouping factors ([[grp.products.product-commutative-associative]]),
+
+  $$\mathbb{Z}/m \times \mathbb{Z}/n \cong (\mathbb{Z}/m' \times \mathbb{Z}/m'') \times (\mathbb{Z}/n' \times \mathbb{Z}/n'') \cong (\mathbb{Z}/m' \times \mathbb{Z}/n') \times (\mathbb{Z}/m'' \times \mathbb{Z}/n'') \cong \mathbb{Z}/l \times \mathbb{Z}/g . \qquad \blacksquare$$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 399
+  last: 416
+cited_uses:
+- atom: grp.products.crt
+  citation: '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
+- atom: grp.products.order-in-product
+  citation: '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
+- atom: grp.products.product-commutative-associative
+  citation: '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
+legacy_target: grp.products.crt-general-gcd
+references:
+- grp.products.crt
+- grp.products.order-in-product
+- grp.products.product-commutative-associative
+annotations:
+  uses_note:
+  - '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
+  packaging:
+  - Direct; Part 1 compares sizes, Part 2 regroups.

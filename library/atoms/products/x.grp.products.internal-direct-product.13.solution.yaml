@@ -1,0 +1,36 @@
+id: x.grp.products.internal-direct-product.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Recall that elements of $H$ commute with elements of $K$ ([[grp.products.normal-trivial-intersection-commute]]) and that each $g \in G$ is $hk$ in exactly one way.
+
+  (a) *$Z(G) \subseteq Z(H) Z(K)$.* Let $z = hk \in Z(G)$. For $h' \in H$, $z h' = h' z$ reads $h k h' = h' h k$; since $k h' = h' k$, the left side is $h h' k$, and cancelling $k$ gives $h h' = h' h$. So $h \in Z(H)$. In the same way $k \in Z(K)$.
+
+  *$Z(H) Z(K) \subseteq Z(G)$.* Let $h_0 \in Z(H)$ and $g = hk \in G$. Then $h_0 h k = h h_0 k = h k h_0$, using $h_0 \in Z(H)$ and then that $h_0$ commutes with $k$. So $h_0 \in Z(G)$; likewise $Z(K) \subseteq Z(G)$, and $Z(G)$, being a subgroup, contains their products.
+
+  So $Z(G) = Z(H) Z(K)$. Both factors are normal in the abelian group $Z(G)$, and $Z(H) \cap Z(K) \subseteq H \cap K = \lbrace e \rbrace$.
+
+  (b) *$L = H(L \cap K)$.* Let $l \in L$ and write $l = hk$. Then $k = h^{-1} l$, and $h^{-1} \in H \subseteq L$, so $k \in L \cap K$. The reverse inclusion holds because $H$ and $L \cap K$ lie in $L$.
+
+  *The other conditions.* $H$ is normal in $G$, hence in $L$. $L \cap K$ is normal in $L$: for $l \in L$, $l (L \cap K) l^{-1} \subseteq L \cap l K l^{-1} = L \cap K$. And $H \cap (L \cap K) \subseteq H \cap K = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 757
+  last: 783
+solves: x.grp.products.internal-direct-product.13
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]].'
+references:
+- grp.cosets.dedekind-law
+- grp.products.centre-of-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.semidirect-intermediate-subgroups
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]].'
+  related_uses:
+  - Part (b) is the modular law [[grp.cosets.dedekind-law]] for $H \le L$; the same move gives [[grp.products.semidirect-intermediate-subgroups]].
+    Part (a) for external products is [[grp.products.centre-of-product]].

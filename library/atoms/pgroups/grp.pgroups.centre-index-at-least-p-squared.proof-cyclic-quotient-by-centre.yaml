@@ -1,0 +1,35 @@
+id: grp.pgroups.centre-index-at-least-p-squared.proof-cyclic-quotient-by-centre
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the index theorem: a quotient of prime order is cyclic.**
+
+  *Idea.* If $G/Z(G)$ had prime order it would be cyclic, and a group whose quotient by its centre is cyclic is abelian.
+
+  Let $G$ be any group, and suppose $[G : Z(G)] = q$ for a prime $q$. The centre is normal, so $G/Z(G)$ is a group of order $q$. A group of prime order is cyclic: any element other than the identity generates a subgroup whose order divides $q$ by Lagrange's theorem and is not $1$, so it is $q$. By [[grp.cosets.quotient-by-centre-cyclic]], $G$ is abelian. Then $Z(G) = G$ and $[G : Z(G)] = 1$, not $q$. So the index of the centre of a group is never a prime.
+
+  Now let $G$ be a finite $p$-group that is not abelian. Then $[G : Z(G)]$ divides $|G|$, so it is a power of $p$; it is not $1$, since $Z(G) \ne G$; and it is not $p$, by the paragraph above. So it is at least $p^2$.
+
+  For the consequence, let $|G| = p^n$ with $n \ge 1$. If $G$ is abelian then $|Z(G)| = p^n \ne p^{n-1}$. If not, $|Z(G)| = p^n / [G : Z(G)] \le p^{n-2}$. Either way $|Z(G)| \ne p^{n-1}$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 228
+  last: 241
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.pgroups.centre-index-at-least-p-squared
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-by-centre-cyclic
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Contradiction, then a case split.

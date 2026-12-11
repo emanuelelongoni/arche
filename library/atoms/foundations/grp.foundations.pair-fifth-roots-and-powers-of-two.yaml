@@ -1,0 +1,31 @@
+id: grp.foundations.pair-fifth-roots-and-powers-of-two
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Pair (the fifth roots of unity beside the residues modulo $5$; the powers of $2$ beside the integers).**
+
+  *First case.* Let $\zeta = \cos(2\pi/5) + i \sin(2\pi/5)$, a complex number with $\zeta^5 = 1$ (by de Moivre's formula, $\zeta^k = \cos(2\pi k/5) + i \sin(2\pi k/5)$, which is $1$ for $k = 5$). Its powers $1, \zeta, \zeta^2, \zeta^3, \zeta^4$ are five different points of the unit circle, at the angles $0, 2\pi/5, 4\pi/5, 6\pi/5, 8\pi/5$. Every power of $\zeta$ is one of them: $\zeta^k = \zeta^{k \bmod 5}$, since $\zeta^k = \zeta^{5q + r} = (\zeta^5)^q \zeta^r = \zeta^r$. Multiplying two of them adds exponents, $\zeta^j \zeta^k = \zeta^{j + k} = \zeta^{(j+k) \bmod 5}$. So the five numbers form a group under multiplication, $\mu_5$, and if each $\zeta^k$ is renamed $k$, its table becomes the addition table of $\mathbb{Z}/5$. For instance $\zeta^3 \zeta^4 = \zeta^7 = \zeta^2$ is renamed $3 + 4 = 7 \equiv 2$, and $\zeta^2 \zeta^3 = \zeta^5 = 1$ is renamed $2 + 3 \equiv 0$.
+
+  *Second case.* In $\mathbb{Q}^\times$ take the powers of $2$:
+
+  $$P = \lbrace 2^k : k \in \mathbb{Z} \rbrace = \lbrace \dots, \tfrac14, \tfrac12, 1, 2, 4, 8, \dots \rbrace .$$
+
+  The element $2$ has infinite order, so its powers are pairwise different ([[grp.foundations.eg-powers-of-two-in-the-rationals]], [[grp.foundations.distinct-powers]]). Multiplying two of them adds exponents, $2^j 2^k = 2^{j+k}$, and now no exponent is ever reduced. If each $2^k$ is renamed $k$, the multiplication of $P$ becomes the addition of $\mathbb{Z}$: $\tfrac18 \cdot 32 = 4$ is renamed $(-3) + 5 = 2$.
+
+  *What do the two cases share? What decided, in each case, which table the renaming produced?*
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the group is the set of powers of one element, and multiplying powers adds exponents. So the whole table is known once one knows which exponents name the same element. For $\zeta$, exponents that differ by a multiple of $5$ name the same element, because $\zeta$ has order $5$, and the table is that of addition modulo $5$. For $2$, different exponents name different elements, because $2$ has infinite order, and the table is that of addition of integers. The order of the generating element is the only thing that differs, and the lesson shows that it is the only thing that can differ: a group of powers of one element is a copy of $\mathbb{Z}$ or of some $\mathbb{Z}/n$ ([[grp.foundations.cyclic-classification]]).
+
+  </details>
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 106
+  last: 125
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.distinct-powers
+- grp.foundations.eg-powers-of-two-in-the-rationals

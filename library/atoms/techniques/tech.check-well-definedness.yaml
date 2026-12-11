@@ -1,0 +1,28 @@
+id: tech.check-well-definedness
+kind: technique
+cluster: techniques
+status: draft
+body: When a map or an operation is defined by choosing a representative (of a coset, of a word, of a
+  factorisation), take two representatives of the same object and show that the outputs agree.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.check-well-definedness
+  name: Check that the definition does not depend on the choice
+  move: When a map or an operation is defined by choosing a representative (of a coset, of a word, of
+    a factorisation), take two representatives of the same object and show that the outputs agree.
+  cue: A definition that begins 'pick an element of the coset', 'write the element as a product' or 'choose
+    a transversal'.
+  instances:
+  - grp.cosets.quotient-group
+  - grp.permutations.sign
+  - grp.extensions.transfer
+  - grp.homs.first-isomorphism
+  - grp.abelian.rank-well-defined
+  - grp.order.well-defined-map
+  near:
+  - tech.factor-through-the-quotient
+  - tech.turn-coset-equality-into-membership
+  - tech.choose-a-section-and-measure-its-failure
+  - tech.track-a-parity-invariant
+references: []

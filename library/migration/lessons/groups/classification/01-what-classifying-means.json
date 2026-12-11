@@ -1,0 +1,244 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.classification.what-classifying-means",
+    "title": "What it means to classify, and how invariants tell groups apart",
+    "cluster": "grp.classification",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "An isomorphism is a bijective homomorphism. The proof of the five standard invariants uses that its inverse is again a homomorphism, and Proof B for cyclic groups uses the kernel of a homomorphism out of the integers."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Proof A that the order is complete on cyclic groups uses that g^k = g^l exactly when the order of g divides k - l (or k = l, for an element of infinite order). The proof that an isomorphism preserves the order of each element uses the definition of the order as the least positive k with g^k = e."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "Part 4 of the five standard invariants checks that the image of a subgroup under an isomorphism is a subgroup."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solutions of Exercises 1, 13 and 16 count the elements of each order in a cyclic group through its unique subgroup of each order."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B that the order is complete on cyclic groups identifies a cyclic group with a quotient of the integers."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The order of the centre is one of the five standard invariants, and its proof shows that an isomorphism carries the centre onto the centre."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof B that A_4 has no subgroup of order 6 bounds |H ∩ V| and |P ∩ Q| by Lagrange's theorem, and Proof A and Exercise 4(ii) use it to get index 2 from the orders. The remark on groups of prime order uses it, and so do the solutions of Exercises 8, 11 and 15, where an element of a group of order 9 cannot have order 2 and an element of a group of order p^2 has order 1, p or p^2."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Proof A that A_4 has no subgroup of order 6 uses that a subgroup of index 2 is normal, so that the quotient by it is a group of order 2. The solution of Exercise 4(ii) uses the same fact for subgroups of order 6 of S_3 x C_2, and that of Exercise 5 uses it to see that the copy of S_3 in D_6 is normal."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B that A_4 has no subgroup of order 6 counts the set HV, and the same proof counts PQ for two subgroups of order 3. The solutions of Exercises 5 and 15 count a product of two subgroups meeting in e to see that it is the whole group."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The groups C_2 x C_3, C_4 x C_2, S_3 x C_2, C_4 x C_4 and C_2 x Q_8 are external direct products, and their element orders are computed componentwise."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The elements of A_4 and their orders, used in the example separating A_4 from D_6 and in Exercise 4."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The rotations and reflections of D_6, used in the example separating A_4 from D_6 and in Exercises 5 and 8."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The element orders, subgroups and centre of D_4, used in the table of invariants, the false statements and Exercise 2."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The element orders and centre of Q_8, used in the false statements and in Exercises 2 and 12."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The element orders, subgroups and centre of S_3, used in the table of invariants and in Exercises 4, 5 and 8."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The Klein four-group, used in the opening pair, the false statement on groups of the same order and Exercise 14."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The solution of Exercise 5 recognises D_6 as an internal direct product, and the solution of Exercise 15 recognises a group of order p^2 without elements of order p^2 as one."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The solution of Exercise 15 starts from the fact that a group of order p^2 is abelian."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The solution of Exercise 13 starts from the decomposition of a finite abelian group into cyclic groups of prime power order."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "The order statistics of the dicyclic group of order 12, used in Exercise 16(d)."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Exercise 14 treats Aut(G), the automorphisms of G under composition, as a group, and compares Aut(C_4) and Aut(V_4) as groups."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "The solution of Exercise 4(ii) builds a subgroup of order 6 of S_3 x C_2 as the kernel of a homomorphism made from the sign map on S_3, which needs the sign map to be a homomorphism."
+      }
+    ],
+    "techniques": [
+      "tech.distinguish-by-an-invariant",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.count-elements-by-order",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.recognise-a-product-from-inside",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.argue-one-prime-at-a-time",
+      "tech.tabulate-and-guess",
+      "tech.check-well-definedness",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.work-in-a-quotient"
+    ],
+    "connections": [
+      {
+        "from": "grp.classification.order-complete-on-cyclic",
+        "rel": "equivalent-to",
+        "to": "grp.foundations.cyclic-classification",
+        "reason": "The statement that every cyclic group of order n is isomorphic to Z/n (or to Z if infinite) is equivalent to the statement that the order is complete on cyclic groups and takes every value; the theorem here is the second form, a fact about an invariant."
+      },
+      {
+        "from": "grp.classification.order-complete-on-cyclic",
+        "rel": "same-idea-as",
+        "to": "grp.free.rank",
+        "reason": "Both say that one cardinal number is a complete invariant on a family of groups, the order on cyclic groups and the rank on free groups, and in both the direction \"equal numbers give isomorphic groups\" is proved by an isomorphism built from a map on generators."
+      },
+      {
+        "from": "grp.classification.order-8",
+        "rel": "uses",
+        "to": "grp.classification.standard-invariants",
+        "reason": "The five groups of order 8 are shown to be pairwise non-isomorphic by counting their elements of each order and their centres."
+      },
+      {
+        "from": "grp.abelian.finite-structure",
+        "rel": "illuminates",
+        "to": "grp.classification.classification-problem",
+        "reason": "The structure theorem solves the classification problem for finite abelian groups. Its existence part gives the list, products of cyclic groups of prime power order, and its uniqueness part gives the complete invariant, the multiset of those prime powers."
+      },
+      {
+        "from": "grp.classification.false-order-statistics-complete",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.finite-structure",
+        "reason": "The number of elements of each order is a complete invariant on finite abelian groups (Exercise 13, which uses the structure theorem) but not on finite groups in general (C_4 x C_4 and C_2 x Q_8)."
+      },
+      {
+        "from": "grp.classification.order-up-to-7",
+        "rel": "illuminates",
+        "to": "grp.classification.false-agreeing-invariants-isomorphic",
+        "reason": "Forward reference. The list of the groups of order at most 7 has S_3 as its only non-abelian group, which is why the statement holds below order 8 and why order 8 is the smallest order of a witness."
+      },
+      {
+        "from": "grp.classification.order-8",
+        "rel": "illuminates",
+        "to": "grp.classification.false-involutions-complete-on-order-8",
+        "reason": "Forward reference. The list of the five groups of order 8 is what makes the count of elements of order 2 settle every pair of groups of order 8 except those with value 1, and it is the list run through in Exercise 11 and in the remark after Exercise 16(b)."
+      },
+      {
+        "from": "grp.classification.order-up-to-15",
+        "rel": "illuminates",
+        "to": "grp.classification.false-order-statistics-complete",
+        "reason": "Forward reference. The list of the 28 groups of order at most 15 shows that the order statistics separate any two groups of the same order below 16, so that no witness is smaller than C_4 x C_4 and C_2 x Q_8."
+      },
+      {
+        "from": "grp.classification.order-up-to-15",
+        "rel": "illuminates",
+        "to": "grp.classification.eg-a4-not-d6",
+        "reason": "Forward reference. Running through the list of the 28 groups of order at most 15 shows that A_4 is the only one without a subgroup of some order dividing its order, so it is the smallest witness that the converse of Lagrange's theorem fails."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/invariants.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 17,
+        "open": 0
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 93,
+      "last": 99,
+      "text": "# What it means to classify, and how invariants tell groups apart\n\nThroughout, groups are written multiplicatively with identity $e$, except that $\\mathbb{Z}$, $\\mathbb{Q}$ and the integers modulo $n$, written $\\mathbb{Z}/n$, are written additively. $C_n$ is the cyclic group of order $n$, $D_n$ the dihedral group of order $2n$, and $G \\cong H$ means that $G$ and $H$ are isomorphic: there is a bijective homomorphism from $G$ to $H$ ([[grp.homs.homomorphism]]).\n\n## Two cases first"
+    },
+    {
+      "first": 126,
+      "last": 127,
+      "text": "## Statements"
+    },
+    {
+      "first": 163,
+      "last": 164,
+      "text": "## Proofs"
+    },
+    {
+      "first": 221,
+      "last": 222,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 318,
+      "last": 319,
+      "text": "## Exercises"
+    },
+    {
+      "first": 714,
+      "last": 780,
+      "text": "## Techniques in this lesson\n\n**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves, and find a difference.** This is the method of the lesson. Used in the opening pair (Case 2), in [[grp.classification.eg-invariant-table]] and [[grp.classification.eg-a4-not-d6]], and in Exercises 1, 2, 4, 6, 7 and 14. Where else: [[grp.classification.order-8]], [[grp.products.crt]], [[grp.free.rank]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: whatever is defined from the multiplication alone is carried across.** Used in [[grp.classification.standard-invariants.proof-carry-across]], which is the source of every invariant used here, and in Exercises 3, 9 and 10. Where else: [[grp.actions.stabilisers-conjugate]], [[grp.homs.characteristic-subgroup]], [[grp.sylow.conjugacy]].\n\n**[[tech.count-elements-by-order]]: sort the elements by their order.** Used in Exercises 1, 12, 13 and 16, where the counts are made through the cyclic subgroups and the solutions of $x^d = e$. Where else: [[grp.foundations.totient-sum]], [[grp.foundations.cyclic-by-counting]], [[grp.abelian.finite-subgroup-of-field-cyclic]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on the standard small groups in turn.** Used in Exercises 11 and 12, and behind the smallest witnesses of the four false statements. Where else: [[grp.zoo.counterexamples]], [[grp.permutations.a4-no-subgroup-of-order-6]].\n\n**[[tech.test-against-infinite-groups]]: check whether a statement proved by counting survives in infinite groups.** Used in Exercise 7, where every counting invariant agrees on $\\mathbb{Q}$ and $\\mathbb{Q} \\times \\mathbb{Q}$. Where else: [[grp.zoo.q-and-q-mod-z]], [[grp.products.cancellation]].\n\n**[[tech.separate-existence-completeness-distinctness]]: split a classification into three claims.** Named in [[grp.classification.classification-problem]] and used in Exercise 15. Where else: [[grp.classification.order-8]], [[grp.classification.order-12]], [[grp.sylow.order-pq]].\n\n**[[tech.recognise-a-product-from-inside]]: find two subgroups that make up the group.** Used in Exercise 5. Where else: [[grp.products.internal-direct-product]], [[grp.classification.order-30]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators.** Used in Exercise 14 to count the automorphisms of $C_4$. Where else: [[grp.homs.aut-of-cyclic]], [[grp.classification.order-8]].\n\n**[[tech.argue-one-prime-at-a-time]]: split a finite abelian group into its primary parts.** Used in Exercise 13. Where else: [[grp.abelian.primary-decomposition]], [[grp.abelian.finite-structure]].\n\n**[[tech.tabulate-and-guess]]: compute for a run of cases, then look for the pattern.** Used in Exercise 16. Where else: [[grp.foundations.totient-sum]], [[grp.classification.order-up-to-15]].\n\n**[[tech.check-well-definedness]]: two names for one element must give one value.** Used in [[grp.classification.order-complete-on-cyclic.proof-map-the-generator]], where $g^k \\mapsto h^k$ is defined on powers that can be written in many ways. Where else: [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: build a surjection and find its kernel.** Used in [[grp.classification.order-complete-on-cyclic.proof-quotient-of-the-integers]]. Where else: [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].\n\n**[[tech.work-in-a-quotient]]: pass to $G/N$ so that what lies in $N$ disappears.** Used in Proof A of [[grp.classification.eg-a4-not-d6]], where every square becomes the identity in a group of order $2$. Where else: [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.correspondence]].\n\nExercise 8 uses none of these techniques; its solution says so and says what it uses instead.\n\n## Connections\n\n- **What the lesson's results use.** The definition of an isomorphism ([[grp.homs.homomorphism]]), the order of an element ([[grp.foundations.order-of-element]]), subgroups ([[grp.foundations.subgroup]], in part 4 of the five standard invariants) and the centre ([[grp.cosets.centre]]); Proof B for cyclic groups also uses the first isomorphism theorem ([[grp.homs.first-isomorphism]]). The example separating $A_4$ from $D_6$ also uses Lagrange's theorem, the normality of subgroups of index $2$ and the product formula.\n- **What it is equivalent to.** The completeness of the order on cyclic groups is [[grp.foundations.cyclic-classification]] restated as a fact about an invariant, and Proof B is the usual proof of that theorem.\n- **What it is the same idea as.** The rank of a free group is a complete invariant on free groups ([[grp.free.rank]]), as the order is on cyclic groups; in both cases one number determines the group.\n- **What uses it.** Every classification in this cluster proves distinctness with the invariants of [[grp.classification.standard-invariants]]: the five groups of order $8$ ([[grp.classification.order-8]]), the five of order $12$ ([[grp.classification.order-12]]), the full list up to order $15$ ([[grp.classification.order-up-to-15]]) and the four of order $30$ ([[grp.classification.order-30]]).\n- **What illuminates the classification problem.** The structure theorem for finite abelian groups ([[grp.abelian.finite-structure]]) solves it for finite abelian groups, with the multiset of prime power orders of the cyclic factors as complete invariant; Exercise 13 shows that the order statistics are an equivalent complete invariant there.\n- **Forward references.** This is the first lesson of the route, so the lists of small groups come later. The remarks that a witness is the smallest possible rest on them and are marked in the text as forward references; no result or required answer depends on them. They appear conditionally in the optional \"nothing smaller\" paragraph of Exercise 11, in the remark after Exercise 16(b) and in the \"Smallest\" paragraph of Exercise 12. The list of the groups of order at most $7$ ([[grp.classification.order-up-to-7]]) shows that order $8$ is the smallest order for [[grp.classification.false-agreeing-invariants-isomorphic]]; the list of order $8$ ([[grp.classification.order-8]]) is the family of [[grp.classification.false-involutions-complete-on-order-8]] and is run through in Exercise 11 and the remark after Exercise 16(b); the list up to order $15$ ([[grp.classification.order-up-to-15]]) shows that order $16$ is the smallest order for [[grp.classification.false-order-statistics-complete]] and that $A_4$ is the smallest group without a subgroup of some order dividing its order.\n- **What it is easily confused with.** \"Equal invariants\" and \"isomorphic\". Each of the four false statements is a version of that confusion, and the last one, [[grp.classification.false-order-statistics-complete]], contrasts with Exercise 13: the order statistics are complete on finite abelian groups and not on finite groups.\n\n## Check record\n\n**Attack, round 1 (2026-12-04).** A second agent examined every unit, recomputed every concrete claim (all correct, including the census table and the figures of the Small Groups Library) and raised eight objections: one error, two gaps, one unclear point and four nits. All eight were accepted after re-deriving the mathematics, and all are resolved; every unit is now marked `attacked`.\n\n1. [[grp.classification.false-involutions-complete-on-order-8]], *error.* \"A count that is almost complete on a family proves isomorphism for no pair\" is false: once the list of the groups of order $8$ is known, two groups of order $8$ with $3$, $5$ or $7$ elements of order $2$ are isomorphic. *Fixed:* the sentence now says that equal values prove isomorphism only for values no two classes share, and only once the list of the family is known, and gives the values $3$, $5$, $7$ as the case where they do.\n2. Front matter `assumes`; [[grp.classification.false-agreeing-invariants-isomorphic]], [[grp.classification.false-involutions-complete-on-order-8]], Exercises 11 and 16, *gap.* Exercise 11 and two false statements cite [[grp.classification.order-up-to-7]] and [[grp.classification.order-8]], which were not assumed; the reason given for assuming [[grp.classification.order-up-to-15]] did not match the solution of Exercise 11; Exercise 16(d) uses [[grp.zoo.dic3]], not assumed; and the assumed classification lessons themselves use [[grp.classification.standard-invariants]], a prerequisite cycle. *Fixed* by the second remedy offered: since this is the first lesson of the route, every remark that a witness is the smallest possible, and every claim that a list of groups of one order is complete, is now marked in the text as a forward reference that the lesson does not use, and recorded as an `illuminates` connection from the later lesson to the unit concerned. [[grp.classification.order-up-to-15]] is removed from `assumes`, and [[grp.zoo.dic3]] is added. Exercise 11 now asks for the minimality argument only from a reader who knows the lists of the groups of order at most $8$; Exercise 16(b) says that completeness on order $8$ needs the list; Exercise 16(d) notes that its answer needs only one pair. The same treatment is given to the remark that $A_4$ is the smallest witness against the converse of Lagrange's theorem in [[grp.classification.eg-a4-not-d6]], and the Connections section has a new item on forward references.\n3. [[grp.classification.false-agreeing-invariants-isomorphic]], *nit.* \"Below order $8$ it holds vacuously\" is wrong, since pairs of non-abelian groups of order $6$ exist. *Fixed:* below order $8$ the statement holds because any two non-abelian groups of order less than $8$ have order $6$ and are both isomorphic to $S_3$ (a forward reference).\n4. [[x.grp.classification.what-classifying-means.06]], *gap.* The proof that being cyclic is an invariant uses $\\varphi(g^k) = \\varphi(g)^k$ for all integers $k$, but the proof of the standard invariants gives it only for $k \\ge 1$. *Fixed:* the solution now proves the cases $k = 0$ and $k < 0$ from $\\varphi(e) = e$ and $\\varphi(g^{-1}) = \\varphi(g)^{-1}$.\n5. [[grp.classification.eg-a4-not-d6]], Proof B, *nit.* \"The four elements of order $3$ in $H$ form two subgroups\" needs that each lies in $H$ with its inverse. *Fixed:* the proof now says that an element $x$ of order $3$ in $H$ gives $\\langle x \\rangle = \\lbrace e, x, x^{-1} \\rbrace \\subseteq H$, so the four elements fall into two inverse pairs, each making a subgroup of order $3$ inside $H$.\n6. [[x.grp.classification.what-classifying-means.04]], part (i), *nit.* \"By relabelling\" is vague. *Fixed:* the solution shows that conjugation by $(1\\,2\\,3)$ permutes the three products of two disjoint transpositions cyclically, and that a $3$-cycle commuting with such a product $t$ would fix $t(i)$ as well as its fixed point $i$. The script asserts both facts.\n7. [[x.grp.classification.what-classifying-means.12]], *unclear.* The exercise is marked by rule but its answer is not unique. *Fixed:* the solution states the marking rule (accept any pair shown to have equal order statistics and shown not to be isomorphic) and lists the three classes of groups of order $16$ with equal order statistics, seven pairs in all. The script builds fourteen pairwise non-isomorphic groups of order $16$ and asserts these classes.\n8. Check record against front matter, *nit.* *Fixed* by this update: `checks.attack` records eight objections, none open, and the unit markers say `attacked`.\n\n**Attack, round 2 (2026-12-04).** A further agent confirmed that all eight objections of round 1 are resolved, rebuilt all fourteen groups of order $16$ and confirmed the three classes in Exercise 12, and raised nine new objections: one error (in the front matter), one gap, one unclear point and six nits. All nine were accepted after re-deriving the mathematics and are resolved. Over both rounds seventeen objections were raised and none is open.\n\n9. [[x.grp.classification.what-classifying-means.16]], statement, *gap.* Part (b) said \"the five groups of order $8$\" and part (d) \"the groups of order $12$\", treating lists proved later as given. *Fixed:* (b) names $C_8$, $C_4 \\times C_2$, $C_2 \\times C_2 \\times C_2$, $D_4$ and $Q_8$ without saying they are all the groups of order $8$ and asks whether $c$ separates them; (d) names $C_{12}$, $C_6 \\times C_2$, $A_4$, $D_6$ and $\\mathrm{Dic}_3$. Completeness on order $8$ is now a remark after the solution of (b), marked as a forward reference.\n10. Front matter, `assumes` [[grp.cosets.lagrange]], *error (metadata).* The reason said that both proofs that $A_4$ has no subgroup of order $6$ bound an intersection by Lagrange's theorem; Proof A does not. It also left out Exercises 8, 11 and 15. *Fixed:* the reason now says that Proof B bounds $|H \\cap V|$ and $|P \\cap Q|$, that Proof A and Exercise 4(ii) use the theorem only to get index $2$ from the orders, and that the solutions of Exercises 8, 11 and 15 use it.\n11. Front matter, `assumes`, *nit.* [[grp.cosets.product-formula]] is also used in Exercises 5 and 15, and [[grp.cosets.index-two-normal]] in Exercises 4(ii) and 5; Exercise 14 uses $\\mathrm{Aut}(G)$ as a group; Exercise 4(ii) uses that the sign map on $S_3$ is a homomorphism. *Fixed:* the two reasons are extended, and [[grp.homs.automorphism-group]] and [[grp.permutations.sign]] are added with reasons.\n12. Front matter, connection from [[grp.classification.order-up-to-15]] to [[grp.classification.false-order-statistics-complete]], *nit.* Its reason also claimed that $A_4$ is the smallest group lacking a subgroup of some order dividing its order, which belongs to another unit. *Fixed:* that claim is now its own `illuminates` connection from [[grp.classification.order-up-to-15]] to [[grp.classification.eg-a4-not-d6]].\n13. Front matter, connection `equivalent-to` [[grp.foundations.cyclic-classification]], *unclear.* The biconditional in the reason was garbled. *Fixed:* the reason now says that the statement \"every cyclic group of order $n$ is isomorphic to $\\mathbb{Z}/n$, or to $\\mathbb{Z}$ if infinite\" is equivalent to the statement that the order is complete on cyclic groups and takes every value.\n14. Connections section, first item, *nit.* It said the results use \"only\" isomorphisms, element orders and the centre, but part 4 of the standard invariants uses [[grp.foundations.subgroup]] and Proof B uses [[grp.homs.first-isomorphism]]. *Fixed:* both are listed, and \"only\" is dropped.\n15. Connections section, forward references, *nit.* \"No proof or solution on this lesson's route uses them\" overstated, since Exercise 11 and Exercise 16(b) used the later lists conditionally. *Fixed:* the item now says that no result or required answer depends on them, and names the three places where they appear conditionally.\n16. [[x.grp.classification.what-classifying-means.11]], \"Where else\", *nit.* \"With all element orders, it is $16$\" dropped the centre condition of Exercise 11, and the pair of Exercise 12 has centres of different orders. *Fixed:* the sentence now says that with all element orders and the centres as well the smallest order is still $16$, witnessed by $C_2 \\times Q_8$ and $C_4 \\rtimes C_4$, both with centre of order $4$. The script asserts this pair in the block for Exercise 11.\n17. [[x.grp.classification.what-classifying-means.12]], marking rule, *nit.* \"Shows not to be isomorphic\" needed judgement in a rule-marked exercise. *Fixed:* the rule now requires the answer to name an isomorphism invariant (being abelian, the order of the centre, the number of subgroups of order $8$, for instance) and to compute its two values, which must differ.\n\n**Script.** `checks/invariants.py` builds each group it needs as a multiplication table (cyclic groups, direct products, dihedral and dicyclic groups by their normal forms, $S_3$, $S_4$ and $A_4$ as permutations, $C_4 \\rtimes C_4$), checks that each table is a group, and computes every invariant from the table. It asserts: the map and the counts of the opening pair; that $V_4$ is not cyclic; every entry of the table of invariants, and the kinds of the subgroups of order $4$; for $A_4$ and $D_6$ the order statistics, the subgroups of order $6$ (none in $A_4$, three in $D_6$, the rotations among them), the facts used in both proofs that $A_4$ has none, the centres, and that $A_4$ is the only group of order at most $15$ lacking a subgroup of some order dividing its order; the witnesses of the four false statements, including that the order statistics separate any two of the $28$ groups of order at most $15$ that have the same order; the answers to Exercises 1, 2, 3 (the witnesses in (b) and (d) and the counts in (e)), 4 (with the conjugation by $(1\\,2\\,3)$ and the failure of every $3$-cycle to commute with every product of two disjoint transpositions), 5 (by an explicit search for an isomorphism, and the subgroups $H$ and $K$), 8 (the counts in steps (3) and (4), and the witness $C_9$, $C_3 \\times C_3$), 11 (over every order up to $15$), 12 (with the centres and the subgroups of order $8$ of $C_2 \\times Q_8$ and $C_4 \\rtimes C_4$, and, for the marking rule, fourteen pairwise non-isomorphic groups of order $16$, built as products, as metacyclic groups by normal forms, as $(C_2 \\times C_2) \\rtimes C_4$ and as the Pauli matrices, with their three classes of equal order statistics and the one abelian group in each), 14 and 16. It asserts instances only, which do not earn the mark `script`: Exercise 13 for the five abelian groups of order $16$, Exercise 15 for $p = 2, 3$. For the census it asserts that the table in this file equals the list it holds, that the list agrees with each theorem named in the unit (prime orders, $p^2$, $pq$, $p^3$, $2p$), the totals $28$ and $93$, and the arithmetic relating the published and corrected counts of the Small Groups Library (the difference $1{,}867$ and the share above $99$ per cent on both counts). The values themselves are reported from the library and not checked, so the census unit is not marked `script`."
+    }
+  ],
+  "units": [
+    "grp.classification.pair-same-and-different",
+    "grp.classification.isomorphism-invariant",
+    "grp.classification.classification-problem",
+    "grp.classification.order-complete-on-cyclic",
+    "grp.classification.standard-invariants",
+    "grp.classification.order-complete-on-cyclic.proof-map-the-generator",
+    "grp.classification.order-complete-on-cyclic.proof-quotient-of-the-integers",
+    "grp.classification.standard-invariants.proof-carry-across",
+    "grp.classification.eg-invariant-table",
+    "grp.classification.eg-a4-not-d6",
+    "grp.classification.false-same-order-isomorphic",
+    "grp.classification.false-agreeing-invariants-isomorphic",
+    "grp.classification.false-involutions-complete-on-order-8",
+    "grp.classification.false-order-statistics-complete",
+    "grp.classification.eg-census-of-small-groups",
+    "x.grp.classification.what-classifying-means.01",
+    "x.grp.classification.what-classifying-means.02",
+    "x.grp.classification.what-classifying-means.03",
+    "x.grp.classification.what-classifying-means.04",
+    "x.grp.classification.what-classifying-means.05",
+    "x.grp.classification.what-classifying-means.06",
+    "x.grp.classification.what-classifying-means.07",
+    "x.grp.classification.what-classifying-means.08",
+    "x.grp.classification.what-classifying-means.09",
+    "x.grp.classification.what-classifying-means.10",
+    "x.grp.classification.what-classifying-means.11",
+    "x.grp.classification.what-classifying-means.12",
+    "x.grp.classification.what-classifying-means.13",
+    "x.grp.classification.what-classifying-means.14",
+    "x.grp.classification.what-classifying-means.15",
+    "x.grp.classification.what-classifying-means.16"
+  ]
+}

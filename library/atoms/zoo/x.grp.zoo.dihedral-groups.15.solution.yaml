@@ -1,0 +1,42 @@
+id: x.grp.zoo.dihedral-groups.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $r$ of order $p$ and an element $s$ of order $2$. The subgroup $N = \langle r \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Since $s$ has order $2$ and $|N| = p$ is odd, $s \notin N$. So $\langle r, s \rangle$ contains $N$ properly; its order is a multiple of $p$, greater than $p$, dividing $2p$ ([[grp.cosets.lagrange]]); so $G = \langle r, s \rangle$.
+
+  As $N$ is normal, $srs^{-1} = srs \in N$, say $srs = r^j$ with $0 \le j < p$. Conjugating twice by $s$:
+
+  $$r = s^2 r s^2 = s(srs)s = s r^j s = (srs)^j = r^{j^2},$$
+
+  so $j^2 \equiv 1 \pmod p$, that is $p$ divides $(j - 1)(j + 1)$, and $j \equiv 1$ or $j \equiv -1 \pmod p$ because $p$ is prime.
+
+  *If $j \equiv 1$:* $s$ and $r$ commute. Then $(rs)^k = r^k s^k$, which is $e$ only when $r^k = s^{-k}$ lies in $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$, that is when $p$ and $2$ both divide $k$. So $rs$ has order $2p$ and $G$ is cyclic, contrary to hypothesis.
+
+  *So $j \equiv -1$:* $srs = r^{-1}$, with $r^p = e$, $s^2 = e$, $G = \langle r, s \rangle$ and $|G| = 2p$. By part 3 of [[grp.zoo.dn-presentation-rotation-reflection]], $G \cong D_p$. $\blacksquare$
+
+  The hypothesis that $p$ is odd is used for $s \notin N$. For $p = 2$ the statement is still true ($D_2 = V_4$ is the only non-cyclic group of order $4$), by a different argument.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 857
+  last: 882
+solves: x.grp.zoo.dihedral-groups.15
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]].'
+references:
+- grp.actions.cauchy
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.sylow.order-pq
+- grp.zoo.dn-presentation-rotation-reflection
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]].'
+  related_uses:
+  - '[[grp.classification.order-2p]] is this statement; the same move with a cyclic normal subgroup of
+    index $2$ in a group of order $8$ gives $D_4$ and $Q_8$ ([[grp.classification.order-8]]), and with
+    index $q$ gives the groups of order $pq$ ([[grp.sylow.order-pq]]).'

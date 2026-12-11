@@ -1,0 +1,42 @@
+id: grp.free.free-group-acts-freely-on-its-tree.proof-left-multiplication-moves-every-word
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that a free group acts freely on its tree.**
+
+  *Idea.* If $gr = r$ then $g = e$ by cancellation. If $g$ exchanged the ends $r$ and $ry$ of an edge, then $g$ would equal both $r y r^{-1}$ and $r y^{-1} r^{-1}$, so $y^2 = e$, which is false for a letter.
+
+  *Statement 1.* By statement 2 of [[grp.free.tree-of-reduced-words]], for a reduced word $r$ and a letter $y$ the product $ry = \rho(ry)$ in $F$ is the neighbour of $r$ along the edge that reads $y$. Every neighbour of $r$ arises so: by the definition of $\mathcal{T}$ a neighbour of $r$ is either $ry$ with $ry$ reduced, or the word $r'$ with $r = r'y'$, and then $r' = r y'^{-1}$ in $F$. If $ry = ry'$ in $F$ then $y = y'$ by cancellation. So the neighbours of $r$ are the products $ry$, $y \in X^{\pm}$, without repetition. An edge is therefore a set $\lbrace g, gy \rbrace$ with $y \in X^{\pm}$; if $y = x^{-1}$ with $x \in X$, it is $\lbrace g', g'x \rbrace$ with $g' = gx^{-1}$. So the edges are the sets $\lbrace g, gx \rbrace$ with $g \in F$, $x \in X$, which are the edges of the Cayley graph of $F$ for $X$. Suppose $\lbrace g, gx \rbrace = \lbrace g', g'x' \rbrace$ with $x, x' \in X$. If $g = g'$ then $gx = gx'$ and $x = x'$. Otherwise $g = g'x'$ and $gx = g'$, so $g'x'x = g'$ and $x'x = e$ in $F$; but $x'x$ is a reduced word of length $2$, since both letters lie in $X$, and a non-empty reduced word is not the identity ([[grp.free.reduced-words]]). So different pairs give different edges.
+
+  *Statement 2.* That $g \cdot r = gr$ is an action of $F$ on the vertices by automorphisms of $\mathcal{T}$ is statement 1 of [[grp.free.paths-in-the-tree]]. Let $g \in F$. If $g r = r$ for some vertex $r$, multiplying on the right by $r^{-1}$ gives $g = e$. If $g$ exchanges the ends of an edge $\lbrace r, ry \rbrace$, then $gr = ry$ and $g(ry) = r$. The first gives $g = r y r^{-1}$; the second gives $g = r (ry)^{-1} = r y^{-1} r^{-1}$. So $y = y^{-1}$, that is, $y^2 = e$ in $F$. But the word $yy$ is reduced and not empty, so it is not the identity. Hence no element of $F$ exchanges the ends of an edge, and the only element that fixes a vertex is $e$: the action is free.
+
+  *Statement 3.* The restriction of an action of $F$ to a subgroup $H$ is an action of $H$ (the two axioms hold for the elements of $H$ in particular), each element still acts as an automorphism, and conditions 1 and 2 of freeness hold for every $g \ne e$ in $F$, so for every $g \ne e$ in $H$. The orbit of $r$ is $\lbrace hr : h \in H \rbrace = Hr$. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 270
+  last: 284
+cited_uses:
+- atom: grp.free.cayley-graph
+  citation: '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]];
+    [[grp.free.cayley-graph]].'
+- atom: grp.free.paths-in-the-tree
+  citation: '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]];
+    [[grp.free.cayley-graph]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]];
+    [[grp.free.cayley-graph]].'
+- atom: grp.free.tree-of-reduced-words
+  citation: '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]];
+    [[grp.free.cayley-graph]].'
+legacy_target: grp.free.free-group-acts-freely-on-its-tree
+references:
+- grp.free.cayley-graph
+- grp.free.paths-in-the-tree
+- grp.free.reduced-words
+- grp.free.tree-of-reduced-words
+annotations:
+  uses_note:
+  - '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]]; [[grp.free.cayley-graph]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,44 @@
+id: x.tech.compare-sizes-to-force-equality.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $G = KI$ is an equality of sets with one inclusion free, and the first isomorphism theorem links $|K|$ and $|I|$ to $|G|$. So if $K \cap I$ is trivial, the product formula and the move finish. There is also a direct route, given at the end.
+
+  *Trivial intersection.* Let $x \in K \cap I$, say $x = \varphi(y)$. Then $\varphi(x) = \varphi(\varphi(y)) = \varphi(y) = x$, and $\varphi(x) = e$ because $x \in K$. So $x = e$.
+
+  *The product.* $K$ is normal, being a kernel, so $KI$ is a subgroup ([[grp.cosets.product-is-subgroup]]) and $|KI| = |K||I|/|K \cap I| = |K||I|$ ([[grp.cosets.product-formula]]). By [[grp.homs.first-isomorphism]], $|I| = |G|/|K|$. So $|KI| = |G|$, and $KI \subseteq G$ gives $KI = G$.
+
+  *The direct route.* For any $g$, write $g = \big(g\,\varphi(g)^{-1}\big)\,\varphi(g)$. The second factor lies in $I$, and the first lies in $K$, because $\varphi\big(g\,\varphi(g)^{-1}\big) = \varphi(g)\,\varphi(\varphi(g))^{-1} = \varphi(g)\varphi(g)^{-1} = e$. This proves $G = KI$ for every group, finite or not, and it names the factors. The count was quicker to think of; the explicit factorisation proves more.
+
+  For instance, on $S_3$ the map sending even permutations to $e$ and odd ones to $(1\,2)$ satisfies $\varphi \circ \varphi = \varphi$, and it splits $S_3$ as $A_3 \cdot \lbrace e, (1\,2) \rbrace$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 397
+  last: 418
+solves: x.tech.compare-sizes-to-force-equality.09
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]; the direct route is [[tech.split-with-a-section]],
+    since $\varphi$ restricted to $I$ is the identity, so the inclusion of $I$ in $G$ is a section of
+    $\varphi \colon G \to I$.'
+- atom: tech.split-with-a-section
+  citation: '[[tech.compare-sizes-to-force-equality]]; the direct route is [[tech.split-with-a-section]],
+    since $\varphi$ restricted to $I$ is the identity, so the inclusion of $I$ in $G$ is a section of
+    $\varphi \colon G \to I$.'
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.extensions.retraction-gives-direct-product
+- grp.homs.first-isomorphism
+- grp.products.internal-semidirect-product
+- tech.compare-sizes-to-force-equality
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]; the direct route is [[tech.split-with-a-section]], since
+    $\varphi$ restricted to $I$ is the identity, so the inclusion of $I$ in $G$ is a section of $\varphi
+    \colon G \to I$.'
+  related_uses:
+  - '[[grp.products.internal-semidirect-product]]; [[grp.extensions.retraction-gives-direct-product]],
+    the case in which $K$ is required to commute with $I$.'

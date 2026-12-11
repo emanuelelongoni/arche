@@ -1,0 +1,33 @@
+id: x.grp.linear.psl-simple.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Step 4 is wrong.**
+
+  The commutator identity is correct, but in $\mathbb{F}_3$ the element $3$ is $0$. So $E_{12}(3b) = I$ for every $b$: the commutators computed are all the identity, and nothing has been shown about $E_{12}(c)$. The only other choice is $a = 1$, which gives $a^2 - 1 = 0$ as well. In fact $S$ is not perfect: its derived subgroup is the quaternion subgroup of order $8$ ([[grp.zoo.sl2-f3-quaternion-subgroup]]).
+
+  Steps 1, 2 and 3 are true ([[grp.linear.eg-where-the-proofs-stop-for-f2-and-f3]]), and step 5 would follow from steps 1 to 4. The claim itself is false: $PSL_2(\mathbb{F}_3)$ has a normal subgroup of order $4$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 726
+  last: 750
+solves: x.grp.linear.psl-simple.05
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: the step is checked against what it needs, an element $a$
+    with $a^2 \ne 1$.'
+references:
+- grp.linear.eg-where-the-proofs-stop-for-f2-and-f3
+- grp.linear.false-psl-always-simple
+- grp.linear.false-sl2-always-perfect
+- grp.linear.sl-perfect
+- grp.zoo.sl2-f3-quaternion-subgroup
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: the step is checked against what it needs, an element $a$ with
+    $a^2 \ne 1$.'
+  related_uses:
+  - '[[grp.linear.false-sl2-always-perfect]]; [[grp.linear.false-psl-always-simple]]; the line of the
+    true proof that this step imitates is in [[grp.linear.sl-perfect]].'

@@ -1,0 +1,18 @@
+id: grp.foundations.integer-powers
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (integer powers and multiples).** Let $G$ be a group and $a \in G$. For integers $n \ge 0$ define $a^n$ as in a monoid, by $a^0 = e$ and $a^{n+1} = a^n a$; so $a^n$ is the product of $n$ copies of $a$. For integers $n \ge 1$ define
+
+  $$a^{-n} = (a^{-1})^n ,$$
+
+  the product of $n$ copies of $a^{-1}$. For $n = 1$ this gives $(a^{-1})^1 = e\,a^{-1} = a^{-1}$, so the new notation agrees with the notation for the inverse. By [[grp.foundations.laws-of-exponents]], $a^{-n}$ is also the inverse of $a^n$.
+
+  In additive notation, which is kept for abelian groups (`grp.foundations.additive-and-multiplicative-notation` in the previous lesson), the same definition reads: $0a = 0$, $(n+1)a = na + a$ for $n \ge 0$, and $(-n)a = n(-a)$ for $n \ge 1$. These are the *multiples* of $a$; the laws below become $ma + na = (m+n)a$, $n(ma) = (nm)a$, $-(na) = (-n)a = n(-a)$, and $n(a + b) = na + nb$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 124
+  last: 132
+references:
+- grp.foundations.laws-of-exponents

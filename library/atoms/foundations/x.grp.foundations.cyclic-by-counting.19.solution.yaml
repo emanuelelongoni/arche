@@ -1,0 +1,55 @@
+id: x.grp.foundations.cyclic-by-counting.19.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Strong induction on $n = |G|$. If $n = 1$, $G$ is cyclic. Let $n > 1$ and suppose the statement holds for all groups of smaller order.
+
+  *An element of prime order.* Take $g \ne e$ and a prime $p$ dividing $|g|$. Then $c = g^{|g|/p}$ has order $p$ ([[grp.foundations.order-of-power]]). Let $K = R_p(G)$. It contains the $p$ powers of $c$, and by hypothesis it has at most $p$ elements, so $K = \langle c \rangle$ and $|K| = p$.
+
+  *The $p$-th power map.* Let $f(x) = x^p$ for $x \in G$, and let $P = \lbrace x^p : x \in G \rbrace$ be its set of values. Because $G$ is abelian, $(xy)^p = x^p y^p$ ([[grp.foundations.commuting-powers]]). So $P$ is a subgroup: it contains $e = e^p$, the product $x^p y^p = (xy)^p$ and the inverse $(x^p)^{-1} = (x^{-1})^p$. Moreover $f(x) = f(y)$ exactly when $(x y^{-1})^p = x^p (y^p)^{-1} = e$, that is, when $x y^{-1} \in K$, that is, when $x \in Ky$. The set $Ky = \lbrace zy : z \in K \rbrace$ has $|K| = p$ elements, by cancellation. So each value of $f$ is taken by exactly $p$ elements of $G$, and $n = p \cdot |P|$: the subgroup $P$ has order $n/p < n$.
+
+  *Induction.* $P$ is abelian, and for each prime $q$ the solutions of $x^q = e$ in $P$ are among those in $G$, so there are at most $q$. By the induction hypothesis $P$ is cyclic. Let $w$ be a generator of $P$; then $|w| = n/p$, and $w = b^p$ for some $b \in G$.
+
+  *A generator of $G$.* By [[grp.foundations.order-of-power]], $n/p = |b^p| = |b| / \gcd(|b|, p)$.
+
+  - If $p$ divides $|b|$, then $|b| = p \cdot n/p = n$, and $b$ generates $G$.
+  - If $p$ does not divide $|b|$, then $|b| = n/p$ is coprime to $p$. The elements $b$ and $c$ commute and have coprime orders $n/p$ and $p$, so $|bc| = n$ by [[grp.foundations.commuting-coprime-orders]], and $bc$ generates $G$.
+
+  In both cases $G$ has an element of order $n$ and is cyclic ([[grp.foundations.order-of-cyclic-group]]). $\blacksquare$
+
+  (b) The first step that fails is $(xy)^p = x^p y^p$, for $p = 2$: in $Q_8$, $(ij)^2 = k^2 = -1$ while $i^2 j^2 = (-1)(-1) = 1$. The argument for equal-sized fibres then fails: $i^2 = j^2$ although $i j^{-1} = -k$ does not lie in $K = \lbrace 1, -1 \rbrace$, so a value of $f$ is not taken exactly $|K|$ times. Indeed $f$ takes the value $1$ twice and the value $-1$ six times, and $8 \ne 2 \cdot 2$. The step before it, that $K$ is a cyclic group of order $2$, holds in $Q_8$.
+
+  Without commutativity one must ask for more than the primes ([[grp.foundations.false-prime-exponents-suffice]]). With it, the primes suffice; the abelian cluster reaches the same conclusion from its decomposition theorems ([[grp.abelian.primary-decomposition]], [[grp.abelian.unique-subgroup-of-order-p-cyclic]]).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 949
+  last: 980
+solves: x.grp.foundations.cyclic-by-counting.19
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]]
+    for the count $n = p \cdot |P|$.'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]]
+    for the count $n = p \cdot |P|$.'
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.primary-decomposition
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-powers
+- grp.foundations.false-prime-exponents-suffice
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- tech.fibres-are-cosets
+- tech.induct-on-the-order
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]] for
+    the count $n = p \cdot |P|$.'
+  related_uses:
+  - '[[grp.homs.first-isomorphism]], of which the count $|G| = |K| \cdot |P|$ is the instance for $x \mapsto
+    x^p$; [[grp.abelian.cauchy-abelian]], another induction on the order of a finite abelian group; Exercise
+    12(b).'

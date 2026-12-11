@@ -1,0 +1,26 @@
+id: x.grp.foundations.order-of-element.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $5$, $6$, $30$, $5$, $1$. (b) Order $6$: $k = 3, 15$. Order $18$: $k = 1, 5, 7, 11, 13, 17$.
+
+  (a) By [[grp.foundations.order-of-power]], $|g^k| = 30/\gcd(30, k)$. The greatest common divisors are $\gcd(30, 12) = 6$, $\gcd(30, 25) = 5$, $\gcd(30, 7) = 1$, $\gcd(30, -18) = 6$ and $\gcd(30, 30) = 30$, giving $5, 6, 30, 5, 1$.
+
+  (b) $|h^k| = 18/\gcd(18, k)$. This is $6$ exactly when $\gcd(18, k) = 3$: $k$ is a multiple of $3$ but not of $2$ or of $9$, which among $0, \dots, 17$ leaves $3$ and $15$. It is $18$ exactly when $\gcd(18, k) = 1$: $k$ is odd and not a multiple of $3$, which leaves $1, 5, 7, 11, 13, 17$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 411
+  last: 429
+solves: x.grp.foundations.order-of-element.01
+techniques: []
+references:
+- grp.foundations.order-of-power
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the formula for the order of a power and computes greatest
+    common divisors.
+  related_uses:
+  - The count in (b), six exponents giving order $18$, is $\varphi(18)$, the number of integers between
+    $1$ and $18$ coprime to $18$; it is also the number of generators of a cyclic group of order $18$
+    (`grp.foundations.generators-of-finite-cyclic` in lesson 9).

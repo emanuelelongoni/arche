@@ -1,0 +1,37 @@
+id: x.grp.pgroups.counting-subgroups.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $p^2 - 1$ elements of order $p$ and $p + 1$ subgroups of order $p$. (b) $p^3 - 1$ elements and $p^2 + p + 1$ subgroups. (c) For $p = 2$ both groups are isomorphic to $D_4$, with $5$ elements and $5$ subgroups of order $2$.
+
+  (a) Conjugation by $y$ is an automorphism sending $x$ to $x^{1+p}$, so conjugation by $y^b$ sends $x$ to $x^{(1+p)^b}$, and $(1+p)^b \equiv 1 + bp \pmod{p^2}$ by the binomial theorem. Since $x$ has order $p^2$, $y^b x^a y^{-b} = x^{a(1+bp)}$, that is $y^b x^a = x^{a(1 + bp)} y^b$. By induction on $m \ge 1$,
+
+  $$(x^a y^b)^m = x^{a S_m} y^{bm}, \qquad S_m = m + bp \cdot \frac{m(m-1)}{2} :$$
+
+  for the step, $(x^a y^b)^{m+1} = x^{a S_m} y^{bm} x^a y^b = x^{a S_m} x^{a(1 + bmp)} y^{bm} y^b$, and $S_m + 1 + bmp = S_{m+1}$. For $m = p$, $S_p = p + b p^2 (p-1)/2$, and $(p-1)/2$ is a whole number because $p$ is odd, so $S_p \equiv p \pmod{p^2}$. Hence $(x^a y^b)^p = x^{ap} y^{bp} = x^{ap}$, which is $e$ exactly when $p^2$ divides $ap$, that is when $p$ divides $a$. So the solutions of $g^p = e$ are the $p \cdot p = p^2$ elements $x^a y^b$ with $p \mid a$; $p^2 - 1$ of them have order $p$, and dividing by $p - 1$ gives $p + 1$ subgroups.
+
+  (b) By induction on $m$, $(a, b, c)^m = (ma, mb, mc + ab\, m(m-1)/2)$: the step multiplies by $(a, b, c)$ and adds $ma \cdot b$ to the last entry, and $m(m-1)/2 + m = (m+1)m/2$. For $m = p$ odd, $p$ divides $p(p-1)/2$, so $(a, b, c)^p = e$ for every element. Hence all $p^3 - 1$ elements other than $e$ have order $p$, and there are $(p^3 - 1)/(p - 1) = p^2 + p + 1$ subgroups of order $p$.
+
+  (c) For $p = 2$ both formulas fail at the same step: $(p - 1)/2$ and $p(p-1)/2$ are $1/2$ and $1$, not a whole number and not a multiple of $p$. In $M_8$, $y x y^{-1} = x^3 = x^{-1}$ with $x$ of order $4$ and $y$ of order $2$: that is $D_4$, with $5$ elements of order $2$ ($x^2$ and the four $x^a y$). In $\mathrm{He}_2$, $(1, 1, 0)^2 = (0, 0, 1) \ne e$, and $\mathrm{He}_2$ is also isomorphic to $D_4$. The answer $5$ is $1$ modulo $2$, while the formulas would give $3$ and $7$. In every case the number of subgroups of order $p$ is $1$ modulo $p$, as it must be.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 501
+  last: 528
+solves: x.grp.pgroups.counting-subgroups.06
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.pgroups.false-heisenberg-exponent-p-for-all-p
+- grp.pgroups.modular-group
+- grp.pgroups.p-th-power-map-class-two
+- grp.zoo.heisenberg-p
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The groups are [[grp.pgroups.modular-group]] and [[grp.zoo.heisenberg-p]]; the $p$-th power map in
+    groups like these is studied in [[grp.pgroups.p-th-power-map-class-two]], and the same exponent $p(p-1)/2$
+    separates $p = 2$ from odd $p$ in [[grp.pgroups.false-heisenberg-exponent-p-for-all-p]].

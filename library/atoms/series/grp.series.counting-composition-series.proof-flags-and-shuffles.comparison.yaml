@@ -1,0 +1,22 @@
+id: grp.series.counting-composition-series.proof-flags-and-shuffles.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** Proof A is local: it only ever looks one step down, and part 1 works
+  in every finite group, which is why it is the tool for $D_n$, $S_n \times C_2$ and every group in the
+  exercises. Proof B is global and needs structure: a vector space with its linear group, or a lattice
+  of subgroups that splits as a product. In return it shows more. For $C_p^n$ every composition series
+  is carried to every other by an automorphism of the group, since $\mathrm{Aut}(C_p^n) = GL_n(\mathbb{F}_p)$;
+  and Proof B is the case $q = p$ of [[grp.linear.flag-action]]. For $A \times B$ it lists the series:
+  they are shuffles, and the binomial coefficient counts the ways to interleave. The two proofs of part
+  2 are the two standard ways to count flags, from the top by hyperplanes and all at once by a group action;
+  counting from the bottom by lines is a third, with the same recursion as Proof A read upwards.'
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 349
+  last: 364
+source_proof_group:
+- grp.series.counting-composition-series.proof-sum-over-maximal-normal-subgroups
+- grp.series.counting-composition-series.proof-flags-and-shuffles
+references:
+- grp.linear.flag-action

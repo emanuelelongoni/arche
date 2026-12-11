@@ -1,0 +1,17 @@
+id: grp.cosets.eg-familiar-indices
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (indices of familiar subgroups).**
+
+  - $[\mathbb{Z} : n\mathbb{Z}] = n$ for $n \ge 1$: the cosets are the residue classes $r + n\mathbb{Z}$, and $0, 1, \dots, n-1$ is a transversal, by division with remainder.
+  - $[\mathbb{R}^\times : \mathbb{R}_{>0}] = 2$, where $\mathbb{R}^\times$ is the group of non-zero real numbers under multiplication and $\mathbb{R}_{>0}$ the subgroup of positive ones. The cosets are $\mathbb{R}_{>0}$ and $(-1)\mathbb{R}_{>0}$, the negative numbers.
+  - $[GL_n(\mathbb{F}_q) : SL_n(\mathbb{F}_q)] = q - 1$, for $n \ge 1$, where $\mathbb{F}_q$ is a finite field with $q$ elements, $GL_n$ the invertible $n \times n$ matrices and $SL_n$ those of determinant $1$. For invertible $A$ and $B$, the determinant is multiplicative, so $\det(A^{-1} B) = \det(B)/\det(A)$, and $B \in A \cdot SL_n(\mathbb{F}_q)$ exactly when $\det B = \det A$. So the left cosets of $SL_n(\mathbb{F}_q)$ are the sets of matrices with a given determinant. Every non-zero $d \in \mathbb{F}_q$ is a determinant, of the diagonal matrix with entries $d, 1, \dots, 1$. So there is one coset for each of the $q - 1$ non-zero elements of $\mathbb{F}_q$. For $n = 2$ and $q = 3$: $|GL_2(\mathbb{F}_3)| = 48$ and $|SL_2(\mathbb{F}_3)| = 24$.
+
+  The same argument over any field $F$ gives $[GL_n(F) : SL_n(F)] = |F^\times|$, which is infinite for $F = \mathbb{R}$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 258
+  last: 266
+references: []

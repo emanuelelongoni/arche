@@ -1,0 +1,17 @@
+id: grp.pgroups.unique-subgroup-of-order-p.proof-normal-rank-two-for-odd-p.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Comparing the proofs of the main theorem.** Proof A works for every prime and finds the exceptional groups. It rests on the classification of the lesson before this one and on the units modulo $2^m$: the action of $G$ on a cyclic subgroup $A$ is so restricted that $G$ can be at most twice as large as $A$. Proof B is for odd $p$ only. It uses neither that classification nor the units; its inputs are the centre, the groups of order $p^3$ and the correspondence theorem. It shows something Proof A does not: for odd $p$ a non-cyclic group has a *normal* subgroup $C_p \times C_p$. It also shows where the prime $2$ is special: the one step that needs $p$ odd is that the elements with $g^p = e$ of a group of order $p^3$ form a subgroup of order at least $p^2$, and this fails for $D_4$ (six such elements, not a subgroup) and for $Q_8$ (two such elements). Correspondingly the conclusion of Proof B fails for $p = 2$ in two ways: $Q_8$ has no Klein subgroup at all, and $D_8$ has Klein subgroups but no normal one ([[grp.pgroups.false-non-cyclic-has-normal-klein]]).
+
+  For $p = 2$ this lesson has one proof of the main theorem only. A proof by induction through a maximal subgroup $M$ (which is cyclic or generalised quaternion by induction) can be written, but when $M$ is quaternion it has to find a cyclic normal subgroup of index $4$ and study the action on it, and it ends with the computation of Step 5; it is Proof A in other packaging, not a second idea. The method of Proof A is the one that goes further: with "every normal abelian subgroup is cyclic" in place of "one involution" it classifies the $2$-groups with no normal Klein subgroup (Exercise 15).
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 384
+  last: 397
+source_proof_group:
+- grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup
+- grp.pgroups.unique-subgroup-of-order-p.proof-normal-rank-two-for-odd-p
+references:
+- grp.pgroups.false-non-cyclic-has-normal-klein

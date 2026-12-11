@@ -1,0 +1,31 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) $h = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ has order $8$: by Cayley–Hamilton $h^2 = h + I$, and then $h^4 = -I$ as in Exercise 1.
+
+  (b) Every element of $SL_2(\mathbb{F}_3)$ has trace $0$, $1$ or $-1$, and Cayley–Hamilton gives $g^4 = I$, $g^6 = I$ or $g^3 = I$ respectively (data sheet of $SL_2(\mathbb{F}_3)$). In each case the order divides $4$ or $6$, so it is not $8$.
+
+  (c) If $g$ has order $4$ then $g^2$ has order $2$; by the data sheet of $GL_2(\mathbb{F}_3)$ the elements of order $2$ are $-I$ and the twelve conjugates of $d$, which have determinant $-1$. Since $\det(g^2) = (\det g)^2 = 1$, $g^2 = -I$, so $g^2 + I = 0$. If $g$ is scalar, $g = \pm I$ and $g^2 = I$; so $g$ is not scalar and its characteristic polynomial is the polynomial it satisfies, $x^2 + 1$ (part 1 of [[grp.zoo.two-by-two-normal-form]]: in the basis $v, gv$ the second column records $g^2 v = -v$). So $\det g = 1$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 688
+  last: 711
+solves: x.grp.zoo.matrix-groups-over-small-fields.03
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]].'
+references:
+- grp.zoo.gl2-f3-not-a-direct-product
+- grp.zoo.sl2-f3-quaternion-subgroup
+- grp.zoo.two-by-two-normal-form
+- tech.classify-matrices-by-canonical-form
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]].'
+  related_uses:
+  - Part (b) shows that the Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ is not cyclic, which [[grp.zoo.sl2-f3-quaternion-subgroup]]
+    makes precise; part (a) is item 2 of [[grp.zoo.gl2-f3-not-a-direct-product]].

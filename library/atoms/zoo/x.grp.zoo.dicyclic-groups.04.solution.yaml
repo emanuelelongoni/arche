@@ -1,0 +1,26 @@
+id: x.grp.zoo.dicyclic-groups.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Step 3.** Let $T$ be the set of elements $a^{2i}b^j$ with $0 \le i < n$ and $j \in \lbrace 0, 1 \rbrace$. By part 2 of [[grp.zoo.dicn-uniqueness]] these are $2n$ different elements of $\mathrm{Dic}_n$. The set $T$ is closed under multiplication: by part 3 of the same theorem, $(a^{2i}b^j)(a^{2k}b^l)$ is $a^{2i \pm 2k}b^{j+l}$, or $a^{2i - 2k + n}$ when $j = l = 1$, and all these exponents of $a$ are even because $n$ is even. A finite non-empty set closed under multiplication is a subgroup. $T$ contains $a^2$ and $b$, and each of its elements is a product of powers of $a^2$ and $b$, so $T = H$.
+
+  Beyond making $\tfrac n2$ an integer in steps 1 and 4, the evenness of $n$ is used once, in step 3, to keep the exponent $2i - 2k + n$ even. For odd $n$ the subgroup $\langle a^2, b \rangle$ contains $b^2a^{-(n-1)} = a$ and is the whole group.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 550
+  last: 570
+solves: x.grp.zoo.dicyclic-groups.04
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.zoo.dicn-uniqueness
+- grp.zoo.dn
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - The rotations of even index together with one reflection form a dihedral subgroup of index $2$ in
+    $D_{2m}$ in the same way ([[grp.zoo.dn]]); Exercise 16 lists all subgroups of this kind.

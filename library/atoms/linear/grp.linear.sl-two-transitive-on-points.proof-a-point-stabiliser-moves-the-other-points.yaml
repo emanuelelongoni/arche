@@ -1,0 +1,35 @@
+id: grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 1: clear a column, then work inside the stabiliser of a point.**
+
+  *Idea.* Elementary transvections clear the coordinates of a vector one at a time, as in row reduction, so they move any point to $\langle e_1 \rangle$. The matrices of determinant $1$ that fix $\langle e_1 \rangle$ still move every other point to $\langle e_2 \rangle$. A transitive action whose point stabiliser is transitive on the remaining points is $2$-transitive.
+
+  *Step 1: every point can be moved to $\langle e_1 \rangle$, for every $n \ge 2$.* Let $v = (v_1, \dots, v_n) \ne 0$. Left multiplication by $E_{ij}(c)$ adds $c$ times coordinate $j$ to coordinate $i$. If $v_1 = 0$, choose $j$ with $v_j \ne 0$ and replace $v$ by $E_{1j}(1)v$, whose first coordinate is $v_j \ne 0$. Then for each $i \ge 2$ in turn apply $E_{i1}(-v_i/v_1)$, which makes coordinate $i$ zero and changes no other coordinate. The result is $v_1 e_1$. So some product $h$ of elementary transvections has $h \cdot \langle v \rangle = \langle e_1 \rangle$, and $h \in SL_n(F)$ because each $E_{ij}(c)$ has determinant $1$.
+
+  *Step 2: the stabiliser $S$ of $\langle e_1 \rangle$ in $SL_n(F)$ moves every other point to $\langle e_2 \rangle$.* Let $\langle v \rangle \ne \langle e_1 \rangle$ and write $v = (v_1, v')$ with $v'$ the column of the last $n - 1$ coordinates; $v' \ne 0$, since otherwise $v \in \langle e_1 \rangle$. Use the block notation of [[grp.linear.point-stabiliser-structure]]. First bring $v'$ to a multiple $c\,e'_1$ of the first basis vector of $F^{n-1}$, with $c \ne 0$. If $n = 2$, $v' = (c)$ already. If $n \ge 3$, Step 1 in $F^{n-1}$ gives $A \in SL_{n-1}(F)$ with $Av' = c\,e'_1$, and the block matrix with $a = 1$, $u = 0$ and this $A$ lies in $S$ and sends $v$ to $(v_1, c, 0, \dots, 0)$. Next, the matrix $q_u$ with $u = (-v_1/c, 0, \dots, 0)$ lies in $S$ and sends $(v_1, c, 0, \dots, 0)$ to $(v_1 - v_1, c, 0, \dots, 0) = c\,e_2$. So some $s \in S$ has $s \cdot \langle v \rangle = \langle e_2 \rangle$.
+
+  *Step 3.* Let $(x_1, x_2)$ be an ordered pair of distinct points. By Step 1 some $h \in SL_n(F)$ has $h \cdot x_1 = \langle e_1 \rangle$; then $h \cdot x_2 \ne \langle e_1 \rangle$, and by Step 2 some $s \in S$ has $sh \cdot x_2 = \langle e_2 \rangle$, while $sh \cdot x_1 = s \cdot \langle e_1 \rangle = \langle e_1 \rangle$. So $g_1 = sh$ carries $(x_1, x_2)$ to $(\langle e_1 \rangle, \langle e_2 \rangle)$. Likewise some $g_2 \in SL_n(F)$ carries $(y_1, y_2)$ to $(\langle e_1 \rangle, \langle e_2 \rangle)$, and $g_2^{-1} g_1$ carries $(x_1, x_2)$ to $(y_1, y_2)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 247
+  last: 262
+cited_uses:
+- atom: grp.linear.point-stabiliser-structure
+  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
+    $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
+- atom: grp.permutations.k-transitive-by-stabilisers
+  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
+    $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
+legacy_target: grp.linear.sl-two-transitive-on-points
+references:
+- grp.linear.point-stabiliser-structure
+- grp.permutations.k-transitive-by-stabilisers
+annotations:
+  uses_note:
+  - '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of $S$), [[grp.permutations.k-transitive-by-stabilisers]]
+    (Step 3 is its case $k = 2$, proved inline).'
+  packaging:
+  - Direct; Step 2 calls Step 1 in dimension $n - 1$.

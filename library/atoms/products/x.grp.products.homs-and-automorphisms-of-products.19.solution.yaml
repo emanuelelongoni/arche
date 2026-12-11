@@ -1,0 +1,39 @@
+id: x.grp.products.homs-and-automorphisms-of-products.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $W$ is abelian, so all four subgroups are normal. $A \cap G = \lbrace 0 \rbrace$, since the only non-zero element of $A$ is $a_1$, whose first entry is $1$. Every $x \in W$ is $x_1 a_1 + (x - x_1 a_1)$, with $x_1 a_1 \in A$ and $x - x_1 a_1 \in G$; so $A + G = W$. Likewise $B \cap H = \lbrace 0 \rbrace$, since a sequence that is $0$ in every odd place and every even place is $0$; and every $x$ is the sum of the sequence $x^{\mathrm{ev}}$ that agrees with $x$ in even places and is $0$ in odd places and the sequence $x^{\mathrm{od}}$ defined the other way round. Both have only finitely many entries $1$, so they lie in $B$ and $H$. So $B + H = W$. By the definition of an internal direct product ([[grp.products.direct-factor]]), $W = A \oplus G = B \oplus H$.
+
+  (b) The map $G \to W$, $(0, x_2, x_3, \dots) \mapsto (x_2, x_3, \dots)$, adds entry by entry, is bijective, and keeps the number of entries $1$ unchanged; so it is an isomorphism. The map $H \to W$ that keeps the odd-placed entries in order, $(x_1, 0, x_3, 0, x_5, \dots) \mapsto (x_1, x_3, x_5, \dots)$, is an isomorphism for the same reasons. So $G \cong W \cong H$. By part 1 of [[grp.products.internal-direct-product]], $A \times G \cong W \cong B \times H$ as external products.
+
+  (c) $A$ has $2$ elements. $B$ contains the different elements $a_2, a_4, a_6, \dots$, so it is infinite. So $A \not\cong B$.
+
+  (d) Every step goes through with "only finitely many entries equal to $1$" removed: the decomposition $x = x_1 a_1 + (x - x_1 a_1)$ and the split into $x^{\mathrm{ev}}$ and $x^{\mathrm{od}}$ need no finiteness, and the two re-indexing maps are bijections between the groups of all sequences. $A$ still has $2$ elements and $B$ is still infinite.
+
+  So $G$ is not cancellable, and the witness is of the internal form (c) of [[grp.products.cancellation-forms-equivalent]]: two decompositions of the one group $W$ with isomorphic but different subgroups $G$ and $H$. Since $B \cong W$ by the same re-indexing, the isomorphism of (b) also reads $C_2 \times W \cong W \times W$; and $C_2 \times W \cong W$, so $W$ absorbs a factor $C_2$. Proof A of [[grp.products.cancellation]] fails at once here: every element of $G$ satisfies $2x = 0$, so there are infinitely many homomorphisms $C_2 \to G$, and an equation between infinite counts cannot be divided.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 960
+  last: 988
+solves: x.grp.products.homs-and-automorphisms-of-products.19
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: a statement proved by counting, cancellation, is tested
+    against an infinite group, and the step where the count breaks is located.'
+references:
+- grp.products.cancellation
+- grp.products.cancellation-forms-equivalent
+- grp.products.cardinality-of-products
+- grp.products.direct-factor
+- grp.products.false-cancellation-for-infinite-groups
+- grp.products.internal-direct-product
+- grp.series.false-cancellation-in-all-groups
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: a statement proved by counting, cancellation, is tested against
+    an infinite group, and the step where the count breaks is located.'
+  related_uses:
+  - '[[grp.products.false-cancellation-for-infinite-groups]]; [[grp.series.false-cancellation-in-all-groups]];
+    [[grp.products.cardinality-of-products]].'

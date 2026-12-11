@@ -1,0 +1,40 @@
+id: x.grp.products.semidirect-families.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** C, E, H, A, G, D, F. Lines B and I do not belong.
+
+  C sets up the action and the homomorphism $\theta$. E computes $\theta$ on the permutations fixing $4$, and H draws from E that $\theta$ is onto a group with six elements. A then counts the kernel. G finds four elements in the kernel, and refers to the count in A; D concludes that the kernel is $V$, and a kernel is a normal subgroup. F applies the first isomorphism theorem to $\theta$, now that its kernel and image are known.
+
+  The order is forced: each of H, A, D, F begins with "Hence" and draws on the line placed before it, and G quotes the count made in A.
+
+  Line B is false: $S_4/V \cong S_3$ is not abelian. A quotient by an abelian subgroup need not be abelian. Line I is false: $(1\,2)$ carries $\Pi_1 = 14 \mid 23$ to $24 \mid 13 = \Pi_2$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1002
+  last: 1031
+solves: x.grp.products.semidirect-families.12
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.let-the-group-act]]; [[tech.show-normal-as-a-kernel]]; [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]; [[tech.show-normal-as-a-kernel]]; [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.let-the-group-act]]; [[tech.show-normal-as-a-kernel]]; [[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.actions.coset-action
+- grp.homs.inner-automorphisms
+- grp.permutations.s4-modulo-v4
+- grp.products.sn-as-semidirect
+- tech.identify-a-quotient-by-a-surjection
+- tech.let-the-group-act
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]; [[tech.show-normal-as-a-kernel]]; [[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - This is Proof B of part 3 of [[grp.products.sn-as-semidirect]], and it is [[grp.permutations.s4-modulo-v4]]
+    in the cluster on permutations. The same three moves identify $G/Z(G)$ with the group of inner automorphisms
+    ([[grp.homs.inner-automorphisms]]), and the action of a group on the cosets of a subgroup gives a
+    normal subgroup as a kernel in [[grp.actions.coset-action]].

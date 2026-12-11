@@ -1,0 +1,29 @@
+id: x.grp.zoo.alternating-group-a4.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) $(1\,2\,3)$ and $(1\,2\,4)$. They lie in different subgroups of order 3 ($P_4$ and $P_3$), so the subgroup they generate properly contains $P_4$; its order is divisible by 3 and larger than 3, so it is 6 or 12, and there is no subgroup of order 6. So it is $A_4$.
+
+  (b) $(1\,2\,3)$ and $(1\,2)(3\,4)$: the subgroup they generate has order divisible by 2 and by 3, so 6 or 12, hence 12.
+
+  (c) None. The elements of order 2 are $a, b, c$, all in the subgroup $V$, so any two of them generate a subgroup of $V$.
+
+  (d) $(1\,2\,3)$ and $(1\,3\,2)$ generate only $P_4$ of order 3.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 662
+  last: 681
+solves: x.grp.zoo.alternating-group-a4.07
+techniques: []
+references:
+- grp.zoo.a5
+- grp.zoo.dn
+- grp.zoo.s4
+annotations:
+  technique_note:
+  - None from the registry. Each part bounds the generated subgroup by Lagrange's theorem and the list
+    of subgroups.
+  related_uses:
+  - The same reasoning finds generating pairs of $S_4$ ([[grp.zoo.s4]]) and of $A_5$ ([[grp.zoo.a5]]);
+    in a dihedral group, by contrast, two elements of order 2 can generate everything ([[grp.zoo.dn]]).

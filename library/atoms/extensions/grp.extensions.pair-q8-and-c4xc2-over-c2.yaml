@@ -1,0 +1,30 @@
+id: grp.extensions.pair-q8-and-c4xc2-over-c2
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Two extensions with kernel $C_2$ and quotient $V_4$.**
+
+  *Case 1: $C_4 \times C_2$ over a subgroup of order $2$.* Write $G = C_4 \times C_2$ additively, with elements $(a, b)$, $a$ taken modulo $4$ and $b$ modulo $2$. Let $K = \lbrace (0,0), (2,0) \rbrace$. The quotient $G/K$ has four elements, the cosets of $(0,0)$, $(1,0)$, $(0,1)$ and $(1,1)$, and each has order at most $2$ because $2(a, b) = (2a, 0)$ lies in $K$. So $G/K \cong V_4$. Since $G$ is abelian, $K$ is central and any two lifts of any two elements of $V_4$ commute. Doubling a lift gives an element of $K$ that depends only on the coset: the lifts $(1,0)$, $(3,0)$, $(1,1)$, $(3,1)$ of the cosets of $(1,0)$ and $(1,1)$ double to $(2,0) \ne (0,0)$, and the lifts $(0,1)$, $(2,1)$ of the coset of $(0,1)$ double to $(0,0)$. So doubling separates the coset of $(0,1)$ from the other two non-zero cosets, though not those two from each other. There is no subgroup $H$ with $H \cap K = \lbrace (0,0) \rbrace$ and $H + K = G$: such an $H$ would have order $4$ and be isomorphic to $G/K \cong V_4$, so it would contain three elements of order $2$ outside $K$, and $G$ has only two, $(0,1)$ and $(2,1)$.
+
+  *Case 2: $Q_8$ over $\lbrace \pm 1 \rbrace$.* In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ we have $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$. The subgroup $\lbrace \pm 1 \rbrace$ is the centre. The quotient has the four cosets $\lbrace \pm 1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$, and each element squares into $\lbrace \pm 1 \rbrace$, so the quotient is $V_4$. Now
+
+  $$[i, j] = i\, j\, i^{-1} j^{-1} = i\, j\, (-i)(-j) = (ij)(ij) = k^2 = -1 .$$
+
+  Changing the lifts changes nothing: $-1$ is central, so $[-i, j] = (-1)\, i\, j\, (-1)^{-1} i^{-1} j^{-1} = [i, j]$, and likewise for $-j$. The same computation for the pairs $j, k$ and $k, i$ gives $[j,k] = i^2 = -1$ and $[k,i] = j^2 = -1$, while two lifts of the same coset, such as $i$ and $-i$, commute. So the commutator of lifts of two different non-identity elements of $V_4$ is always $-1$. The only element of order $2$ in $Q_8$ is $-1$, so no subgroup of order $4$ meets $\lbrace \pm 1 \rbrace$ only in $1$.
+
+  **Prompt.** In each case: is the kernel central, does it have a complement, and for two elements $x, y$ of the quotient with lifts $g, h$, where does $[g, h]$ lie and does it change when other lifts are chosen? What do the two cases share, and where do they differ?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both are central extensions with kernel $C_2$ and quotient $V_4$, and neither splits. In both, the commutator of two lifts lies in the kernel, because the quotient is abelian, and it does not depend on which lifts are taken, because changing a lift multiplies it by a central element, which cancels out of a commutator. So each extension carries a function $c(x, y)$ on $V_4 \times V_4$ with values in $C_2$. In Case 1 it is identically $0$. In Case 2 it is the non-identity element exactly when $x$ and $y$ are different and non-identity. This function measures how far the middle group is from abelian; it is the commutator pairing [[grp.extensions.commutator-pairing]]. It does not tell the extensions with abelian middle group apart: those are told apart by the squares of lifts, which in Case 1 are non-trivial over two of the three non-identity cosets. The squares of lifts determine everything when the kernel is $C_2$ and the quotient is $V_4$ ([[grp.extensions.central-extensions-of-c2-by-v4]]).
+
+  </details>
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 106
+  last: 125
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.commutator-pairing

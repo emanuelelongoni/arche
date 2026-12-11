@@ -1,0 +1,32 @@
+id: x.grp.homs.first-isomorphism.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** C, E, A, G, B. Lines D and F do not belong.
+
+  C defines the homomorphism $F$ on $G$ to which the universal property will be applied. E computes $F$ on $N$, which needs $F$; A states what E has shown; G applies parts 1 and 2 of [[grp.homs.quotient-universal-property]] to $F$, which needs A; and B translates the conclusion back from $F$ to $f$.
+
+  Line D is false in general: if $aN = bN$ then $f(a)$ and $f(b)$ differ by an element of $f(N)$, so they lie in one coset of $M$, but they need not be equal. For instance, with $G = H = \mathbb{Z}$, $f$ the identity and $N = M = 2\mathbb{Z}$, the integers $0$ and $2$ lie in one coset and $f(0) \ne f(2)$. Line F assumes that $f$ is surjective, which is not given, and its conclusion is not used.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 746
+  last: 771
+solves: x.grp.homs.first-isomorphism.08
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]].'
+references:
+- grp.homs.characteristic-subgroup
+- grp.homs.quotient-universal-property
+- grp.homs.third-isomorphism
+- grp.order.map-between-quotients
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]].'
+  related_uses:
+  - The statement is the group case of [[grp.order.map-between-quotients]]. With $H = G$, $f$ the identity
+    and $N \subseteq M$ it gives the map $aN \mapsto aM$ behind [[grp.homs.third-isomorphism]]. With $H
+    = G$, $M = N$ and $f$ an automorphism carrying $N$ into itself it gives the automorphism induced on
+    a quotient by a characteristic subgroup ([[grp.homs.characteristic-subgroup]]).

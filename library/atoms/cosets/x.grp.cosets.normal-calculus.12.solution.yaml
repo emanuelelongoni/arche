@@ -1,0 +1,36 @@
+id: x.grp.cosets.normal-calculus.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) Part 2 of [[grp.cosets.permutable-subgroups]].
+
+  (b) $\langle s \rangle \langle rs \rangle = \lbrace e, s, rs, s \cdot rs \rbrace$ with $s \cdot rs = s r s = r^{-1} = r^3$, while $\langle rs \rangle \langle s \rangle = \lbrace e, rs, s, rs \cdot s \rbrace$ with $rs \cdot s = r$. The two sets differ.
+
+  (c) Every subgroup of $Q_8$ is normal ([[grp.cosets.dedekind-group]]), hence permutable by (a).
+
+  (d) A subgroup of prime index is maximal ([[grp.cosets.prime-index-maximal]]), and a maximal permutable subgroup is normal ([[grp.cosets.maximal-permutable-normal]]).
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 768
+  last: 794
+solves: x.grp.cosets.normal-calculus.12
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (b).'
+references:
+- grp.cosets.dedekind-group
+- grp.cosets.false-permutable-is-normal
+- grp.cosets.maximal-permutable-normal
+- grp.cosets.permutable-subgroups
+- grp.cosets.prime-index-maximal
+- tech.search-the-small-groups-first
+- x.grp.cosets.product-of-subgroups.15
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (b).'
+  related_uses:
+  - 'The pairs of reflection subgroups of $D_4$ that do not permute are listed in [[x.grp.cosets.product-of-subgroups.15]].
+    Without the prime index, (d) fails: [[grp.cosets.false-permutable-is-normal]].'

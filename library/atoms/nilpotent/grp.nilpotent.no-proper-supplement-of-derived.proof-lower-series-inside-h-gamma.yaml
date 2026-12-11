@@ -1,0 +1,34 @@
+id: grp.nilpotent.no-proper-supplement-of-derived.proof-lower-series-inside-h-gamma
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A on supplements: push the factorisation down the lower series.**
+
+  *Idea.* If $G = H\gamma_i$, then every commutator of $G$ is, modulo $\gamma_{i+1}$, a commutator of elements of $H$; so $G = H \gamma_{i+1}$. Walk down until $\gamma_{c+1} = 1$.
+
+  We show $G = H \gamma_i$ for every $i \ge 2$, by induction on $i$. For $i = 2$ this is the hypothesis, as $\gamma_2 = G'$. Suppose $G = H \gamma_i$ for some $i \ge 2$. Each $\gamma_j$ is normal, so $H \gamma_{i+1}$ is a subgroup. Let $a, b \in H$ and $u, v \in \gamma_i$. In $\bar G = G/\gamma_{i+1}$ the images of $u$ and $v$ are central, because $\gamma_i/\gamma_{i+1} \le Z(G/\gamma_{i+1})$ ([[grp.nilpotent.lower-central-series]]). So the images satisfy $[\bar a \bar u, \bar b \bar v] = [\bar a, \bar b]$: the commutator is a product of $\bar a^{-1}, \bar b^{-1}, \bar a, \bar b$ and of central factors $\bar u^{\pm 1}, \bar v^{\pm 1}$, and moving the central factors together they cancel. Hence
+
+  $$[a u, b v] \in [a, b]\, \gamma_{i+1} \subseteq H \gamma_{i+1} .$$
+
+  Every element of $G$ has the form $a u$ with $a \in H$, $u \in \gamma_i$, by the induction hypothesis. So every commutator of two elements of $G$ lies in the subgroup $H \gamma_{i+1}$, and therefore $G' \le H \gamma_{i+1}$. Then $G = H G' \le H \cdot H \gamma_{i+1} = H \gamma_{i+1}$. This completes the induction.
+
+  If $c$ is the class, then for $i = c + 1 \ge 2$ (taking $c \ge 1$; a group of class $0$ is trivial and has nothing to prove) we get $G = H \gamma_{c+1} = H$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 308
+  last: 323
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.no-proper-supplement-of-derived
+references:
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - Induction on $i$ along the lower central series.

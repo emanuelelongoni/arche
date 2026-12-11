@@ -1,0 +1,15 @@
+id: grp.cosets.false-left-transversal-is-right-transversal.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, the set $T = \lbrace e, (1\,3), (1\,3\,2) \rbrace$ meets each left coset $H$, $\lbrace (1\,3), (1\,2\,3) \rbrace$, $\lbrace (2\,3), (1\,3\,2) \rbrace$ once. But $(1\,3)$ and $(1\,3\,2)$ both lie in the right coset $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$, and $T$ misses the right coset $\lbrace (2\,3), (1\,2\,3) \rbrace$.
+
+  *Where the argument fails.* Equal numbers of cosets do not make the two families equal. What is true is that inversion carries left cosets to right cosets ([[grp.cosets.left-right-bijection]]), so the set of inverses $T^{-1}$ of a left transversal is a right transversal; here $T^{-1} = \lbrace e, (1\,3), (1\,2\,3) \rbrace$. Some sets are left and right transversals at once, and for a finite group every subgroup has one (Exercise 19).
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 417
+  last: 425
+refutes: grp.cosets.false-left-transversal-is-right-transversal
+references:
+- grp.cosets.left-right-bijection

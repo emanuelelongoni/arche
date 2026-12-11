@@ -1,0 +1,54 @@
+id: grp.free.ping-pong-for-free-products.proof-conjugate-to-start-and-end-in-the-larger-group
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the ping-pong lemma for free products.**
+
+  *Idea.* The same game with the terms of a reduced sequence in place of blocks. A sequence that begins and ends in $H$ throws $B$ into $A$. To bring another sequence to that shape one conjugates by an element of $H$ that is neither $e$ nor the element that would cancel the first term; this is where a third element of $H$ is needed.
+
+  Let $[x_1, \dots, x_k]$, $k \ge 1$, be a non-empty reduced sequence of $H \ast K$: each $x_r$ is a non-identity element of $H$ or of $K$, and neighbours come from different subgroups. Put $g = f([x_1, \dots, x_k]) = x_1 x_2 \cdots x_k$ and $g_r = x_r \cdots x_k$. We show $g \ne e$; then $f$ has trivial kernel and is injective.
+
+  *Statement 1.* The hypotheses are unchanged when $(H, A)$ and $(K, B)$ are exchanged, so we may assume that $H$ has at least three elements.
+
+  *Case (i): $x_1$ and $x_k$ both lie in $H$.* We claim: $g_r \cdot B \subseteq A$ if $x_r \in H$, and $g_r \cdot B \subseteq B$ if $x_r \in K$, for $r = k, \dots, 1$. For $r = k$: $x_k \in H$, $x_k \ne e$, so $x_k \cdot B \subseteq A$. For $r < k$: if $x_r \in H$ then $x_{r+1} \in K$, so $g_{r+1} \cdot B \subseteq B$ and $g_r \cdot B = x_r \cdot (g_{r+1} \cdot B) \subseteq x_r \cdot B \subseteq A$; if $x_r \in K$ then $x_{r+1} \in H$, so $g_{r+1} \cdot B \subseteq A$ and $g_r \cdot B \subseteq x_r \cdot A \subseteq B$. For $r = 1$: $g \cdot B \subseteq A$. Pick $q \in B$ ($B$ is non-empty). Then $g \cdot q \in A$ and $q \notin A$ ($A$ and $B$ are disjoint), so $g \ne e$.
+
+  *Case (ii): $x_1$ and $x_k$ both lie in $K$.* Pick $h \in H$ with $h \ne e$. Then $[h, x_1, \dots, x_k, h^{-1}]$ is a reduced sequence that begins and ends in $H$, and its image under $f$ is $h g h^{-1}$. By case (i), $h g h^{-1} \ne e$, so $g \ne e$.
+
+  *Case (iii): $x_1 \in H$ and $x_k \in K$.* Since $H$ has at least three elements, there is $h \in H$ with $h \ne e$ and $h \ne x_1^{-1}$. Then $h x_1$ is a non-identity element of $H$, and $[h x_1, x_2, \dots, x_k, h^{-1}]$ is a reduced sequence that begins and ends in $H$ (for $k \ge 2$, as here, its neighbours still alternate). Its image under $f$ is $(h x_1) x_2 \cdots x_k h^{-1} = h g h^{-1}$. By case (i) it is not $e$, so $g \ne e$.
+
+  *Case (iv): $x_1 \in K$ and $x_k \in H$.* Choose $h \in H$ with $h \ne e$ and $h \ne x_k$. Then $x_k h^{-1} \ne e$, the sequence $[h, x_1, \dots, x_{k-1}, x_k h^{-1}]$ is reduced and begins and ends in $H$, and its image is $h g h^{-1}$. By case (i), $g \ne e$.
+
+  *Statement 2.* Claim: $g_r \cdot p \in A$ if $x_r \in H$ and $g_r \cdot p \in B$ if $x_r \in K$. For $r = k$ this is $h \cdot p \in A$ and $k \cdot p \in B$ for non-identity $h$ and $k$. For $r < k$ it follows as in case (i), from $h \cdot B \subseteq A$ and $k \cdot A \subseteq B$. So $g \cdot p \in A \cup B$, and $p \notin A \cup B$; hence $g \ne e$.
+
+  *Statement 3.* Let the reduced sequence have $x_r \in H_{i_r}$, with $i_r \ne i_{r+1}$. As in step 1 of the proof of [[grp.free.ping-pong]], with the term $x_r$ in place of the block $a_{i_r}^{n_r}$: for $j \ne i_k$, $g \cdot X_j \subseteq X_{i_1}$; and with a point $p$ as in the second alternative, $g \cdot p \in X_{i_1}$. In the first alternative choose $j$ different from $i_1$ and $i_k$, which is possible because $I$ has at least three members, and a point $q \in X_j$; then $g \cdot q \in X_{i_1}$ and $q \notin X_{i_1}$. In the second, $p \notin X_{i_1}$. Either way $g \ne e$.
+
+  *The conclusions.* Let $P = \langle H \cup K \rangle$. The images of $H$ and $K$ generate $P$, and we have shown that no non-empty reduced sequence has value $e$. These are conditions (a) and (b) of statement 5 of [[grp.free.free-product-normal-form]], so $P$ with the two inclusions is a free product of $H$ and $K$. If $x \in H \cap K$ and $x \ne e$, the reduced sequence with first term $x$ (as an element of $H$) and second term $x^{-1}$ (as an element of $K$) would have value $e$; so $H \cap K = \lbrace e \rbrace$. The same for families. $\blacksquare$
+
+
+  **The two lemmas compared.** The lemma for elements is the lemma for subgroups applied to the cyclic groups $\langle a_i \rangle$. Under the hypotheses each $a_i$ has infinite order, since a non-zero power moves a point out of its set, or moves the point outside the sets. Thus the hypothesis "for every $n \ne 0$" is the hypothesis "for every non-identity element", an infinite cyclic group has more than three elements, and a free product of infinite cyclic groups is free on their generators ([[grp.free.free-product-presentation]], consequence (a)). So one could prove the second lemma and deduce the first. They are stated separately because the first is the one met most often, and because its hypothesis hides the point that the second makes visible: the conjugation in case (iii) needs room in the group, and for two groups of order $2$ there is none.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 320
+  last: 347
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
+legacy_target: grp.free.ping-pong-for-free-products
+references:
+- grp.actions.action
+- grp.free.free-product-normal-form
+- grp.free.free-product-presentation
+- grp.free.ping-pong
+- grp.homs.injective-iff-trivial-kernel
+- tech.conjugate-to-a-convenient-form
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
+  packaging:
+  - Direct; cases by the subgroups of the first and last terms, three of them reduced to the first by
+    a conjugation ([[tech.conjugate-to-a-convenient-form]]).

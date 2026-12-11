@@ -1,0 +1,33 @@
+id: x.tech.bezout-on-exponents.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Lines 1, 2 and 6 are the move of this lesson. It is valid only for an element that $n$ kills, so the step to test is the one that claims $y^n = e$.
+
+  **Answer.** Step 5.
+
+  From $y^{kn} = e$ it follows only that $|y|$ divides $kn$ ([[grp.foundations.order-of-element]]), not that it divides $n$: the order of $y$ may contain factors of $k$. Steps 1 to 4 and the computation in 6 are correct.
+
+  *Counterexample.* Let $\langle h \rangle$ be cyclic of order $6$, $g = h^2$ of order $n = 3$, and $k = 2$. Then $h^2 = g$ and $(h^4)^2 = h^8 = h^2 = g$, so $g$ has two square roots, $h$ and $h^4$. The proof's root is $g^a$ with $a = 2$ ($2 \cdot 2 - 3 = 1$), which is $h^4$; the other root $h$ has order $6$, and $h^3 \ne e$, so step 5 fails for $y = h$. (The smallest counterexample is the group of order $2$ with $g = e$, $n = 1$ and $k = 2$: both elements are square roots of $e$.)
+
+  *What is true.* The root is unique among the powers of $g$ (or among the elements killed by $n$); and it is unique in all of $G$ when $G$ is finite and $k$ is coprime to $|G|$, by the same proof with $|G|$ in place of $n$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 479
+  last: 509
+solves: x.tech.bezout-on-exponents.12
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.foundations.false-order-of-root
+- grp.foundations.order-of-element
+- tech.bezout-on-exponents
+- x.grp.cosets.lagrange.12
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - '[[x.grp.cosets.lagrange.12]] proves the correct statement for $k$ coprime to $|G|$; [[grp.foundations.false-order-of-root]]
+    is another way in which the order of a root escapes control.'

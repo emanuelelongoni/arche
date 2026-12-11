@@ -1,0 +1,43 @@
+id: grp.homs.third-isomorphism.proof-compose-projections
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the third isomorphism theorem: compose the two projections.**
+
+  *Idea.* Go from $G$ to $G/N$ and on to $(G/N)/(M/N)$. The composite is onto and kills exactly $M$, so its source divided by $M$ is its target: the map $aM \mapsto (aN)(M/N)$.
+
+  *Part 1.* The subgroup $M/N = \pi_N(M)$ is the image of the normal subgroup $M$ under the surjective homomorphism $\pi_N : G \to G/N$, so it is normal in $G/N$ ([[grp.homs.image-of-normal-subgroup]], part 3).
+
+  *Part 2.* By part 1 there is a projection $\rho : G/N \to (G/N)/(M/N)$, surjective with kernel $M/N$ ([[grp.homs.canonical-projection]]). Let $\psi = \rho \circ \pi_N$, so $\psi(a) = (aN)(M/N)$. A composite of homomorphisms is a homomorphism ([[grp.homs.composite-of-homomorphisms]]), and a composite of surjective maps is surjective, so $\psi$ is a surjective homomorphism. Its kernel: $a \in \ker \psi$ if and only if $aN \in \ker \rho = M/N$, that is, $aN = mN$ for some $m \in M$. If $a \in M$, take $m = a$. Conversely, if $aN = mN$ with $m \in M$, then $a \in mN \subseteq M$, because $N \subseteq M$ and $M$ is closed under products. So $\ker \psi = M$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives the isomorphism $G/M \to (G/N)/(M/N)$, $aM \mapsto \psi(a) = (aN)(M/N)$, whose inverse is $(aN)(M/N) \mapsto aM$.
+
+  *Parts 3 and 4.* As in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 400
+  last: 415
+cited_uses:
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]],
+    [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
+- atom: grp.homs.composite-of-homomorphisms
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]],
+    [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]],
+    [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]],
+    [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
+legacy_target: grp.homs.third-isomorphism
+references:
+- grp.homs.canonical-projection
+- grp.homs.composite-of-homomorphisms
+- grp.homs.first-isomorphism
+- grp.homs.image-of-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]],
+    [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
+  packaging:
+  - 'Direct: a surjection out of $G$, then the first isomorphism theorem.'

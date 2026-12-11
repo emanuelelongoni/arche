@@ -1,0 +1,43 @@
+id: x.grp.cosets.normal-subgroups.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *From the classes.* Conjugation preserves cycle type, and in $S_4$ two permutations are conjugate exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). The permutations with two cycles of length $2$ are exactly the three non-identity elements of $V$: choosing the partner of $1$ ($3$ ways) fixes the other pair. So $V$ is the union of the classes $\lbrace e \rbrace$ and $\lbrace (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and it is a subgroup, so $V \trianglelefteq S_4$ by condition 5 of [[grp.cosets.normal-subgroup]].
+
+  *On generators.* $S_4 = \langle (1\,2), (1\,2\,3\,4) \rangle$ and $V = \langle (1\,2)(3\,4), (1\,3)(2\,4) \rangle$, since the product of the two named elements is the third. Conjugating a permutation by $\sigma$ renames each entry $i$ of its cycles as $\sigma(i)$. So
+
+  $$\begin{aligned}
+  (1\,2)\,(1\,2)(3\,4)\,(1\,2)^{-1} &= (2\,1)(3\,4) = (1\,2)(3\,4), \\
+  (1\,2)\,(1\,3)(2\,4)\,(1\,2)^{-1} &= (2\,3)(1\,4), \\
+  (1\,2\,3\,4)\,(1\,2)(3\,4)\,(1\,2\,3\,4)^{-1} &= (2\,3)(4\,1), \\
+  (1\,2\,3\,4)\,(1\,3)(2\,4)\,(1\,2\,3\,4)^{-1} &= (2\,4)(3\,1),
+  \end{aligned}$$
+
+  and all four lie in $V$. Since $S_4$ is finite, part 2 of [[grp.cosets.normality-on-generators]] says these four checks suffice: no conjugation by an inverse of a generator is needed.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 546
+  last: 570
+solves: x.grp.cosets.normal-subgroups.06
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]], [[tech.check-on-generators]].'
+- atom: tech.check-on-generators
+  citation: '[[tech.build-normal-subgroups-from-classes]], [[tech.check-on-generators]].'
+references:
+- grp.cosets.eg-normal-subgroups
+- grp.cosets.eg-normal-subgroups-of-s4
+- grp.cosets.normal-subgroup
+- grp.cosets.normality-on-generators
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.s4-quotient-by-v4
+- tech.build-normal-subgroups-from-classes
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]], [[tech.check-on-generators]].'
+  related_uses:
+  - The class argument is the first step of [[grp.cosets.eg-normal-subgroups-of-s4]]; the generator check
+    is made again in Exercise 13 and in [[grp.cosets.eg-normal-subgroups]] for the rotations of $D_n$.
+    The quotient $S_4 / V$ is [[grp.zoo.s4-quotient-by-v4]].

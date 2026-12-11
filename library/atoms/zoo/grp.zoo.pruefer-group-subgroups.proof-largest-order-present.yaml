@@ -1,0 +1,35 @@
+id: grp.zoo.pruefer-group-subgroups.proof-largest-order-present
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of [[grp.zoo.pruefer-group-subgroups]] (the largest order present).**
+
+  *Idea.* An element of order $p^m$ generates the whole layer $L_m$. So a subgroup is known once the orders of its elements are: either they are unbounded, or there is a largest.
+
+  *Part 1.* By [[grp.zoo.q-mod-z-torsion]], $P$ is the union of the $L_n$ and $L_n$ has order $p^n$. Since $\overline{1/p^n} = p \cdot \overline{1/p^{n+1}}$, we have $L_n \le L_{n+1}$, properly because the orders differ. So $P$ contains subgroups of every order $p^n$ and is infinite. Each element of $P$ lies in some $L_n$, so its order divides $p^n$. By Part 1 of [[grp.zoo.q-mod-z-torsion]] the elements of order $p^m$ are the classes of reduced fractions with denominator $p^m$; with representatives in $0 \le x < 1$ these are the $a/p^m$ with $0 < a < p^m$ and $p \nmid a$. Of the $p^m$ integers $0 \le a < p^m$, exactly $p^{m-1}$ are multiples of $p$, which leaves $p^m - p^{m-1}$. Such an element lies in $L_m$ and has order $p^m = |L_m|$, so it generates $L_m$. Under $e$ the elements of $L_m$ outside $L_{m-1}$ become the elements of $\mu_{p^m}$ outside $\mu_{p^{m-1}}$.
+
+  *Part 2.* Each $L_n$ and $P$ are subgroups. Let $H$ be any subgroup of $P$. *Case 1: the orders of the elements of $H$ are unbounded.* Given $n$, some $h \in H$ has order $p^m$ with $m \ge n$, and then $H \supseteq \langle h \rangle = L_m \supseteq L_n$ by Part 1. So $H$ contains every layer, and $H = P$. *Case 2: they are bounded.* Let $p^n$ be the largest order of an element of $H$, attained by $h$. Then $L_n = \langle h \rangle \le H$. Every element of $H$ has order $p^k$ with $k \le n$, so it lies in $L_k \le L_n$. So $H = L_n$.
+
+  *Part 3.* Finitely many elements of $P$ lie in finitely many layers, hence in the largest of them, which is a proper subgroup; so they do not generate $P$. A proper subgroup is some $L_n$ by Part 2, and it is properly contained in the proper subgroup $L_{n+1}$, so it is not maximal. By Part 2 the non-zero subgroups are $L_1 < L_2 < \cdots$ and $P$, and $L_1$ lies in all of them.
+
+  *Part 4.* Since $P$ is abelian, $f(x) = p^n x$ is a homomorphism $P \to P$. It is surjective, because $\overline{a/p^k} = p^n \cdot \overline{a/p^{k+n}}$. Its kernel is the set of $x \in P$ with $p^n x = 0$, which is $L_n$ by Part 2 of [[grp.zoo.q-mod-z-torsion]]. By [[grp.homs.first-isomorphism]], $P/L_n \cong P$. Surjectivity for $n = 1$ is the statement $pP = P$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 409
+  last: 425
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.q-mod-z-torsion]], [[grp.homs.first-isomorphism]].'
+- atom: grp.zoo.q-mod-z-torsion
+  citation: '[[grp.zoo.q-mod-z-torsion]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.pruefer-group-subgroups
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.pruefer-group-subgroups
+- grp.zoo.q-mod-z-torsion
+annotations:
+  uses_note:
+  - '[[grp.zoo.q-mod-z-torsion]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct, with two cases in Part 2; in Case 2 an element of largest order is chosen.

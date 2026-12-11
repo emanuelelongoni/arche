@@ -1,0 +1,18 @@
+id: grp.foundations.eg-powers-of-an-element-of-order-100
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (an element of order 100).** Let $|g| = 100$.
+
+  - $g^{35}$: $\gcd(100, 35) = 5$, so $|g^{35}| = 100/5 = 20$, and $\langle g^{35} \rangle = \langle g^5 \rangle$ by [[grp.foundations.powers-of-a-power]]. Explicitly, $5 = 3 \cdot 35 - 100$, so $g^5 = (g^{35})^3 (g^{100})^{-1} = (g^{35})^3$.
+  - The $k$ with $0 \le k \le 99$ and $|g^k| = 10$: we need $\gcd(100, k) = 10$, that is $k = 10r$ with $0 \le r \le 9$ and $\gcd(10r, 100) = 10 \gcd(r, 10) = 10$ by (S), so $\gcd(r, 10) = 1$: $r = 1, 3, 7, 9$, and $k = 10, 30, 70, 90$. All four have the same set of powers, $\langle g^{10} \rangle$, with $10$ elements.
+  - The powers $x$ of $g$ with $x^{15} = e$: $\gcd(15, 100) = 5$, so by [[grp.foundations.roots-of-identity-among-powers]] they are the five powers of $g^{20}$: $e, g^{20}, g^{40}, g^{60}, g^{80}$.
+  - The $k$ with $0 \le k \le 99$ for which $g$ is a power of $g^k$: those coprime to $100$, that is, odd and not divisible by $5$. Among $0, \dots, 99$ there are $50$ odd numbers, of which $10$ are divisible by $5$, so there are $40$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 318
+  last: 325
+references:
+- grp.foundations.powers-of-a-power
+- grp.foundations.roots-of-identity-among-powers

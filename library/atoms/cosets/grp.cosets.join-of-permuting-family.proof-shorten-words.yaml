@@ -1,0 +1,37 @@
+id: grp.cosets.join-of-permuting-family.proof-shorten-words
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: start from all words and shorten them.**
+
+  *Idea.* The join consists of all finite products of elements of the $H_i$, with repetitions allowed. A repeated subgroup can be moved next to its earlier occurrence and absorbed, because $H_i H_i = H_i$. So every product shortens to one with factors from distinct members.
+
+  Statement 1 is proved as in Proof A. By [[grp.foundations.generated-subgroup]], the join $J$ of the family is the set of all finite products of elements of the union of the $H_i$ and their inverses. Each $H_i$ contains the inverses of its elements and contains $e$, so $J$ is the set of all products $y_1 \cdots y_n$ with $n \ge 1$ and each $y_k$ in some $H_{i_k}$, the indices $i_k$ not necessarily distinct.
+
+  *Claim.* Such a product lies in $H_F$, where $F$ is the set of indices $i_1, \dots, i_n$ with repetitions removed. The proof is by induction on $n$. For $n = 1$ there is nothing to prove. Let $n \ge 2$, and let $F'$ be the set of indices $i_2, \dots, i_n$. By the induction hypothesis $y_2 \cdots y_n \in H_{F'}$.
+
+  - If $i_1 \notin F'$, then $y_1 y_2 \cdots y_n \in H_{i_1} H_{F'} = H_F$, listing $i_1$ first.
+  - If $i_1 \in F'$, then $F = F'$. If $F' = \lbrace i_1 \rbrace$ then $H_{F'} = H_{i_1}$; otherwise, by statement 1, $H_{F'} = H_{i_1} H_{F' \setminus \lbrace i_1 \rbrace}$. Either way, since $H_{i_1} H_{i_1} = H_{i_1}$ ([[grp.cosets.product-set]]), $y_1 y_2 \cdots y_n \in H_{i_1} H_{F'} = H_{F'} = H_F$.
+
+  This proves the claim. So $J$ is contained in the union of the sets $H_F$. Conversely every $H_F$ lies in $J$, since $J$ contains each $H_i$ and is closed under products. So $J$ is the union of the $H_F$, and, as at the end of Proof A, this is the set of products with factors from distinct members: statement 3.
+
+  For statement 2, apply statement 3 to the family $(H_j)_{j \in F}$, which also permutes in pairs: its join is the union of the sets $H_{F''}$ over non-empty $F'' \subseteq F$. Each such $H_{F''}$ lies in $H_F$ (list $F''$ first and take the identity from the remaining factors). So the join of $(H_j)_{j \in F}$ is $H_F$, which is therefore a subgroup. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 312
+  last: 332
+cited_uses:
+- atom: grp.cosets.product-set
+  citation: '[[grp.cosets.product-set]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.product-set]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.cosets.join-of-permuting-family
+references:
+- grp.cosets.product-set
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-set]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Induction on the length of a word.

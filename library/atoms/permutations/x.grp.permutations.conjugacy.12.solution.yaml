@@ -1,0 +1,33 @@
+id: x.grp.permutations.conjugacy.12.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) $\sigma = (1\,2)$ in $S_2$: $\sigma^2 = e$, which is conjugate only to itself.
+
+  (b) Let $m$ be the order of $\sigma$ and $d = \gcd(k, m)$. The order of $\sigma^k$ is $m/d$ ([[grp.foundations.order-of-power]]). Conjugate elements have the same order ([[grp.cosets.conjugation-preserves-structure]]), so $m/d = m$ and $d = 1$.
+
+  (c) If $m$ is odd, $\gcd(2, m) = 1$ and $\sigma$ is conjugate to $\sigma^2$ by [[grp.permutations.conjugate-to-coprime-powers]]. If $m$ is even, $\gcd(2, m) = 2$, so by (b) $\sigma$ is not conjugate to $\sigma^2$. Equivalently, by [[grp.permutations.power-of-a-cycle]], squaring keeps every cycle of odd length a cycle and splits a cycle of even length $2l$ into two cycles of length $l$, which changes the cycle type exactly when some cycle has even length.
+
+  (d) $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ commute (both lie in the abelian group $V$ of Exercise 6), are different, and have the same cycle type, so they are conjugate; $(2\,3)$ conjugates the first to the second.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 758
+  last: 784
+solves: x.grp.permutations.conjugacy.12
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.order-of-power
+- grp.permutations.classes-of-a5
+- grp.permutations.conjugate-to-coprime-powers
+- grp.permutations.conjugate-to-inverse-in-an
+- grp.permutations.power-of-a-cycle
+annotations:
+  technique_note:
+  - None from the registry. Each part applies a known statement or gives a witness.
+  related_uses:
+  - In $A_n$ the answer to "is $\sigma$ conjugate to $\sigma^{-1}$" changes ([[grp.permutations.conjugate-to-inverse-in-an]]),
+    and in $A_5$ a $5$-cycle is not conjugate to its square ([[grp.permutations.classes-of-a5]]).

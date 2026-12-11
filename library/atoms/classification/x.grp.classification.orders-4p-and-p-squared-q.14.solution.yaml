@@ -1,0 +1,37 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *(a)* Let $P$ be the normal subgroup of order $p$ ([[grp.classification.order-4p]], part 1) and $Q$ a Sylow $2$-subgroup, of order $4$. As $P \cap Q = \lbrace e \rbrace$ by the orders, the map $Q \to G/P$, $q \mapsto qP$, is an injective homomorphism between groups of order $4$, so $G/P \cong Q$.
+
+  A subgroup $H$ of index $2$ contains $P$. Indeed $H$ is normal ([[grp.cosets.index-two-normal]]) and $G/H$ has order $2$, so $g^2 \in H$ for every $g \in G$. Every element of $P$ is a square, because $p$ is odd: for $v \in P$, $v = v^{p+1} = (v^{(p+1)/2})^2$. So $P \le H$.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $H \mapsto H/P$ is a bijection from the subgroups of $G$ containing $P$ to the subgroups of $G/P$, and $[G : H] = [G/P : H/P]$. So the subgroups of index $2$ of $G$ match the subgroups of index $2$, that is of order $2$, of $G/P \cong Q$. If $Q \cong C_4$ there is one, its only subgroup of order $2$; if $Q \cong V_4$ there are three. For the groups of [[grp.classification.order-4p]]: $C_{4p}$, $\mathrm{Dic}_p$ and $F_{4p}$ have one subgroup of index $2$, and $C_{2p} \times C_2$ and $D_{2p}$ have three.
+
+  *(b)* $A_4$ has no subgroup of index $2$. Suppose $H \le A_4$ has index $2$. Then, as in (a), $H$ contains the square of every element. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, since $c^3 = e$; so $H$ contains all eight $3$-cycles and the identity, at least $9$ elements, more than $6$. This is a contradiction. The step of (a) that fails for $A_4$ is the first: its subgroup of order $3$ is not normal, so there is no quotient $G/P$ of order $4$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 853
+  last: 872
+solves: x.grp.classification.orders-4p-and-p-squared-q.14
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+references:
+- grp.classification.order-4p
+- grp.classification.twice-odd-index-two
+- grp.cosets.index-two-normal
+- grp.homs.correspondence
+- grp.permutations.a4-no-subgroup-of-order-6
+- tech.lift-from-a-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - Lifting a subgroup of order $2$ from $G/P$ is Exercise 2(c); that $A_4$ has no subgroup of order $6$
+    is [[grp.permutations.a4-no-subgroup-of-order-6]]; groups of order twice an odd number have a subgroup
+    of index $2$ by [[grp.classification.twice-odd-index-two]].

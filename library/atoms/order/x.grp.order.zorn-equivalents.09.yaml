@@ -1,0 +1,23 @@
+id: x.grp.order.zorn-equivalents.09
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 9.** The following argument claims to prove Zorn's lemma. The axiom of choice is assumed throughout, so the choices in step (2) may all be made. Exactly one step is wrong. Which, and why? Give a poset and a sequence for which the conclusion of that step fails.
+
+  > Let $P$ be a non-empty poset in which every chain has an upper bound.
+  > (1) Choose $x_0 \in P$.
+  > (2) Whenever $x_n$ has been chosen and is not maximal, choose $x_{n+1} \in P$ with $x_n < x_{n+1}$.
+  > (3) If some $x_n$ is maximal, we are done. Otherwise $x_0 < x_1 < x_2 < \cdots$, and $C = \lbrace x_n : n \in \mathbb{N} \rbrace$ is a chain.
+  > (4) By hypothesis $C$ has an upper bound $u$.
+  > (5) The element $u$ is maximal: an element $y$ with $u < y$ would lie above every $x_n$, and so would be an element larger than everything the construction chose; since each $x_{n+1}$ was an arbitrary element above $x_n$, no such element can exist.
+  > So $P$ has a maximal element.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 789
+  last: 814
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,15 @@
+id: grp.solvable.false-commutator-is-multiplicative.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  In $S_3$ let $a = b = (1\,2)$ and $c = (1\,2\,3)$. Then $ab = e$, so $[ab, c] = e$. But $[a,c] = [b,c] = (1\,2\,3)$, computed in the pair, so $[a,c]\,[b,c] = (1\,3\,2) \ne e$.
+
+  *Where the argument fails.* The correct rule is $[ab,c] = (a[b,c]a^{-1})\,[a,c]$ ([[grp.solvable.commutator-identities]]). Replacing $a[b,c]a^{-1}$ by $[b,c]$ needs $a$ to commute with $[b,c]$; here $a = (1\,2)$ conjugates $(1\,2\,3)$ to $(1\,3\,2)$. When $[b,c]$ is central, $[ab,c] = [b,c]\,[a,c] = [a,c]\,[b,c]$ and the statement holds.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 342
+  last: 350
+refutes: grp.solvable.false-commutator-is-multiplicative
+references:
+- grp.solvable.commutator-identities

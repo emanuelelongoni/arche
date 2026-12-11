@@ -1,0 +1,31 @@
+id: grp.actions.eg-cube-rotations
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the rotations of a cube).** Let $G$ be the set of rotations of space that carry a cube to itself, the identity included. How many are there?
+
+  *$G$ is a group, and its elements fix the centre.* Three facts of geometry are taken as known: a rotation of space other than the identity fixes exactly the points of its axis; the composite of two rotations about axes through one point is the identity or a rotation about an axis through that point; and a rotation carries the centroid of a finite set of points to the centroid of their images. A rotation in $G$ permutes the eight vertices of the cube, so it fixes their centroid, the centre $O$ of the cube; likewise, if it carries a face to itself, it fixes the centroid of the four corners of that face, which is the centre of the face. So every element of $G$ other than the identity is a rotation about an axis through $O$. By the second fact, the composite of two elements of $G$ is a rotation or the identity, and it carries the cube to itself. The inverse of an element of $G$ is the rotation about the same axis through the opposite angle, and it also carries the cube to itself. So $G$ is a group under composition. Let $G$ act on the set of the six faces.
+
+  Place the cube with its vertices at the eight points $(\pm 1, \pm 1, \pm 1)$ of space, written $(a, b, c)$, so that $O$ is the origin and the top face lies in the plane $c = 1$, with centre $C = (0, 0, 1)$.
+
+  *The orbit of a face.* The quarter turn about the vertical axis, the line $OC$, is the map $(a, b, c) \mapsto (-b, a, c)$. The quarter turn about the horizontal axis through the centres of the faces in the planes $a = 1$ and $a = -1$ is the map $(a, b, c) \mapsto (a, -c, b)$. Each permutes the eight vertices, so each carries the cube to itself. The second carries the top face to the side face in the plane $b = -1$, and applying it twice carries the top face to the bottom face, in the plane $c = -1$. Applying the first once, twice and three times carries the face in the plane $b = -1$ to the faces in the planes $a = 1$, $b = 1$ and $a = -1$. So the orbit of the top face is all six faces.
+
+  *The stabiliser of a face.* A rotation in $G$ fixes the centre $O$ of the cube. If it also carries the top face to itself, it fixes the centre $C$ of that face. Both were shown above. A rotation of space other than the identity fixes exactly the points of its axis, so a rotation fixing the two points $O$ and $C$ is the identity or a rotation about the line $OC$. Such a rotation carries the top face, a square in a plane perpendicular to $OC$ with centre $C$, to itself, so its angle is a multiple of a quarter turn. These four rotations are the powers of the quarter turn $(a, b, c) \mapsto (-b, a, c)$, which carries the cube to itself, so all four lie in $G$. So the stabiliser of the top face has exactly $4$ elements.
+
+  By [[grp.actions.orbit-stabiliser-finite-count]], $|G| = 6 \times 4 = 24$.
+
+  The same group acts on the $8$ vertices and on the $12$ edges. Now that $|G| = 24$ is known, the theorem gives the size of an orbit from the size of a stabiliser, and that shows each of these two actions is transitive. The coordinates are those placed above.
+
+  *Vertices.* Let $v$ be the vertex $(1, 1, 1)$. A rotation in $G$ fixing $v$ fixes $O$ and $v$, so it is the identity or a rotation about the line $Ov$, a long diagonal of the cube. It carries edges of the cube to edges, so it permutes the three edges that meet at $v$. These are spaced a third of a turn apart round the line $Ov$: their other ends $(-1, 1, 1)$, $(1, -1, 1)$ and $(1, 1, -1)$ lie in the plane $a + b + c = 1$, which is perpendicular to $Ov$, and they are the corners of an equilateral triangle with sides of length $2\sqrt{2}$ whose centre $(1/3, 1/3, 1/3)$ lies on $Ov$. So its angle is a multiple of a third of a turn. A third of a turn about $Ov$ in one direction is the map $(a, b, c) \mapsto (c, a, b)$, which permutes the eight vertices and so carries the cube to itself; applying it twice gives the third of a turn in the other direction. So the stabiliser of $v$ has $3$ elements, and by [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $v$ has $24 / 3 = 8$ elements: all the vertices.
+
+  *Edges.* Let $E$ be the edge joining $(1, 1, 1)$ to $(1, 1, -1)$, and let $M = (1, 1, 0)$ be its midpoint. A rotation in $G$ carrying $E$ to itself permutes the two ends of $E$, so it fixes $M$ as well as $O$, and it is the identity or a rotation about the line $OM$. The edge $E$ is a segment through $M$ perpendicular to $OM$, and a rotation about $OM$ carries such a segment to itself only when its angle is a multiple of a half turn. The half turn about $OM$ is the map $(a, b, c) \mapsto (b, a, -c)$, which permutes the eight vertices and so carries the cube to itself. So the stabiliser of $E$ has $2$ elements, and the orbit of $E$ has $24 / 2 = 12$ elements: all the edges.
+
+  Both actions are transitive, then, and by [[grp.actions.stabilisers-conjugate]] every vertex has a stabiliser of $3$ elements and every edge a stabiliser of $2$ elements.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 241
+  last: 261
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate

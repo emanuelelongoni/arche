@@ -1,0 +1,34 @@
+id: grp.products.complements-in-intermediate-and-quotient.proof-dedekind-on-the-factorisation
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on subgroups and quotients: intersect the factorisation.**
+
+  *Idea.* Dedekind's law lets the factorisation $G = NH$ pass to any subgroup that contains one of the two factors.
+
+  Dedekind's law ([[grp.cosets.dedekind-law]]) says: if $A \le C$ then $A(B \cap C) = AB \cap C$ for subgroups $A, B, C$.
+
+  *Part 1.* With $A = N$, $B = H$, $C = K$: $N(H \cap K) = NH \cap K = G \cap K = K$. Also $N \cap (K \cap H) \subseteq N \cap H = \lbrace e \rbrace$, and $N \trianglelefteq K$ because $N$ is normal in $G$. So $K \cap H$ is a complement of $N$ in $K$. This is part 1 of [[grp.products.semidirect-intermediate-subgroups]].
+
+  *Part 2.* With $A = H$, $B = N$, $C = L$: $H(N \cap L) = HN \cap L = L$, using $HN = NH = G$, which holds because $N$ is normal. The subgroup $L \cap N$ is normal in $L$: for $l \in L$, $l(L \cap N)l^{-1} \subseteq L \cap lNl^{-1} = L \cap N$. So $(L \cap N)H = H(L \cap N) = L$, the first equality because the product of a normal subgroup and a subgroup does not depend on the order. Finally $(L \cap N) \cap H \subseteq N \cap H = \lbrace e \rbrace$.
+
+  *Part 3.* This is part 2 of [[grp.products.semidirect-intermediate-subgroups]]. Directly: $N/M$ is the image of the normal subgroup $N$ under the surjection $G \to G/M$, so it is normal. The products are $(N/M)(HM/M) = NHM/M = G/M$. If a coset $xM$ lies in both $N/M$ and $HM/M$, then $xM = nM = hM$ with $n \in N$ and $h \in H$; so $h \in nM \subseteq N$, because $M \le N$, hence $h \in N \cap H = \lbrace e \rbrace$ and $xM = M$. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 389
+  last: 404
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.products.semidirect-intermediate-subgroups]].'
+- atom: grp.products.semidirect-intermediate-subgroups
+  citation: '[[grp.cosets.dedekind-law]], [[grp.products.semidirect-intermediate-subgroups]].'
+legacy_target: grp.products.complements-in-intermediate-and-quotient
+references:
+- grp.cosets.dedekind-law
+- grp.products.semidirect-intermediate-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]], [[grp.products.semidirect-intermediate-subgroups]].'
+  packaging:
+  - Direct.

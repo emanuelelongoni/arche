@@ -1,0 +1,35 @@
+id: x.tech.build-a-semidirect-product.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both groups are given; nothing is to be built. The question is whether two named groups differ, so look for a property that every isomorphism preserves and compute it on both sides.
+
+  **Answer.** False.
+
+  Count the elements of order $2$. Since $b^2$ acts as inversion twice, that is, as the identity, the power formula gives:
+
+  - $(x, e)^2 = (2x, e)$, which is $e$ only for $x = 0$;
+  - $(x, b^2)^2 = (x + x, b^4) = (2x, e)$, which is $e$ only for $x = 0$;
+  - for odd $j$, $(x, b^j)^2 = (x - x, b^{2j}) = (0, b^2) \ne e$.
+
+  So $G$ has exactly one element of order $2$, namely $(0, b^2)$. In $D_6$, with $r$ of order $6$ and the reflections $r^k s$, the rotation $r^3$ and all six reflections have order $2$: seven elements. An isomorphism would carry elements of order $2$ to elements of order $2$ bijectively, so there is none.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 293
+  last: 316
+solves: x.tech.build-a-semidirect-product.02
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-12-five-distinct
+- grp.classification.pair-d6-and-dic3
+- grp.zoo.f20-not-dicyclic
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.classification.order-12-five-distinct]]; [[grp.zoo.f20-not-dicyclic]], the same comparison
+    at order $20$; [[grp.classification.pair-d6-and-dic3]].'

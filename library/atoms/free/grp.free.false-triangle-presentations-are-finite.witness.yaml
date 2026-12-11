@@ -1,0 +1,16 @@
+id: grp.free.false-triangle-presentations-are-finite.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $l = m = n = 3$. In the complex plane take $\alpha(z) = \omega z$ and $\beta(z) = \omega z + 1$, rotations through a third of a turn about two different points. Each has order $3$ by (P1). Their product is $\alpha\beta(z) = \omega(\omega z + 1) = \omega^2 z + \omega$, of order $3$ by (P1) again, since $\omega^2 \ne 1$ has order $3$. So the relators of $T(3, 3, 3)$ hold, and [[grp.free.von-dyck]] gives a homomorphism from $T(3, 3, 3)$ to the bijections of the plane. Now $\beta^{-1}(z) = \omega^2(z - 1)$, so $\alpha\beta^{-1}(z) = \omega \cdot \omega^2 (z - 1) = z - 1$, a translation, of infinite order (P2). So $a b^{-1}$ has infinite order in $T(3, 3, 3)$.
+
+  *Where the tempting argument fails.* A relator bounds the order of one element. The orders of $a$, $b$ and $ab$ say nothing about the order of $ab^{-1}$. In a finite group every element has finite order, but a group in which a generating set and one product have finite order can be infinite. Statement 5 of [[grp.free.polyhedral-presentations]] is a second witness, $(2, 3, 6)$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 753
+  last: 761
+refutes: grp.free.false-triangle-presentations-are-finite
+references:
+- grp.free.polyhedral-presentations
+- grp.free.von-dyck

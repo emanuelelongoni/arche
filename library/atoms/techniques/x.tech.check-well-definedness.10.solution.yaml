@@ -1,0 +1,29 @@
+id: x.tech.check-well-definedness.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Nothing is defined here, so no output depends on a name. The question is an equation between cosets, and the way to settle such an equation is to turn it into a statement about elements.
+
+  **Answer.** There is none.
+
+  Suppose $gH = Hk$. Then $g = ge \in gH = Hk$, so $g = hk$ for some $h \in H$, and $Hg = Hhk = Hk$. Hence $gH = Hk = Hg$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 470
+  last: 487
+solves: x.tech.check-well-definedness.10
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.false-left-coset-is-right-coset
+- grp.cosets.normal-subgroup
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - '[[grp.cosets.normal-subgroup]], where "every left coset is a right coset" is one of the equivalent
+    forms of normality for this reason; [[grp.cosets.false-left-coset-is-right-coset]]; [[grp.cosets.coset-equality]].'

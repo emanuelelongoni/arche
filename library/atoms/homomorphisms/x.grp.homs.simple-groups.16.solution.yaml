@@ -1,0 +1,56 @@
+id: x.grp.homs.simple-groups.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **(a)** The counts, for $n = 1, \dots, 8$, are $1, 3, 1, 3, 1, 3, 1, 3$ (the script computes them for $n \le 12$).
+
+  **(b)** *Conjecture.* $D_n$ has one maximal normal subgroup when $n$ is odd and three when $n$ is even, and every simple quotient of $D_n$ is $C_2$.
+
+  **(c)** *Every simple quotient has order $2$.* Let $M$ be a maximal normal subgroup, $Q = D_n/M$, which is simple, and $\pi : D_n \to Q$ the projection. The rotation subgroup $R = \langle r \rangle$ has index $2$, so it is normal, and its image $\pi(R)$ is normal in $Q$ ([[grp.homs.image-of-normal-subgroup]], part 3). So $\pi(R)$ is trivial or all of $Q$.
+
+  - If $\pi(R) = Q$, then $Q = \langle \pi(r) \rangle$ is cyclic, so abelian. Applying $\pi$ to $s r s^{-1} = r^{-1}$ gives $\pi(r) = \pi(r)^{-1}$ in the abelian group $Q$, so $\pi(r)^2$ is the identity, and $Q$ has order at most $2$; being simple, it has order $2$.
+  - If $\pi(R)$ is trivial, then $R \le M$; as $R$ has index $2$ and $M \ne D_n$, $M = R$, and $Q$ has order $2$.
+
+  So every maximal normal subgroup has index $2$. Conversely every subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]) with quotient $C_2$, which is simple, so it is maximal normal ([[grp.homs.maximal-normal-subgroup]]). The maximal normal subgroups are therefore exactly the subgroups of index $2$.
+
+  *Counting the subgroups of index $2$.* Each is the kernel of exactly one surjective homomorphism $D_n \to C_2$, where $C_2 = \lbrace 0, 1 \rbrace$ is written additively: the projection onto the quotient, followed by the only isomorphism onto $C_2$; and different surjections have different kernels, since a surjection to $C_2$ is determined by its kernel. By the presentation $\langle r, s \mid r^n, s^2, srsr \rangle$ of $D_n$ ([[grp.free.dihedral-presentation]]), a homomorphism $D_n \to C_2$ is given by any choice of images $\rho$ of $r$ and $\sigma$ of $s$ satisfying the relations: $n\rho = 0$, $2\sigma = 0$ and $2\sigma + 2\rho = 0$. The last two hold always in $C_2$. The first forces $\rho = 0$ when $n$ is odd and holds always when $n$ is even. Removing the trivial choice $\rho = \sigma = 0$: for odd $n$ there is $1$ surjection ($\rho = 0$, $\sigma = 1$), and for even $n$ there are $3$. This proves the conjecture. For even $n$ the three kernels are $\langle r \rangle$ ($\rho = 0, \sigma = 1$), $\langle r^2, s \rangle$ ($\rho = 1, \sigma = 0$) and $\langle r^2, rs \rangle$ ($\rho = 1, \sigma = 1$).
+
+  *What else a reader might find.* The symmetric groups behave differently: $S_n$ has exactly one maximal normal subgroup for every $n \ge 2$ (namely $\lbrace e \rbrace$, $A_3$, $A_4$, and $A_n$ for $n \ge 5$), because every simple quotient of $S_n$ has order $2$ and $S_n$ has only one subgroup of index $2$, the kernel of the sign. The count for $D_n$ is the number of non-zero homomorphisms to $C_2$, which is $2^d - 1$ where $2^d$ is the number of homomorphisms; the same count gives $2^k - 1$ maximal subgroups in an elementary abelian group of order $2^k$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 887
+  last: 917
+solves: x.grp.homs.simple-groups.16
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.define-on-generators-and-check-relations]]
+    in the count. [[tech.list-the-possible-kernels]] in the first step, applied to the projection restricted
+    to the normal subgroup $R$.'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.define-on-generators-and-check-relations]]
+    in the count. [[tech.list-the-possible-kernels]] in the first step, applied to the projection restricted
+    to the normal subgroup $R$.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.define-on-generators-and-check-relations]]
+    in the count. [[tech.list-the-possible-kernels]] in the first step, applied to the projection restricted
+    to the normal subgroup $R$.'
+references:
+- grp.cosets.index-two-normal
+- grp.free.dihedral-presentation
+- grp.homs.image-of-normal-subgroup
+- grp.homs.maximal-normal-subgroup
+- grp.solvable.derived-subgroup
+- grp.zoo.dn
+- tech.define-on-generators-and-check-relations
+- tech.list-the-possible-kernels
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.define-on-generators-and-check-relations]] in
+    the count. [[tech.list-the-possible-kernels]] in the first step, applied to the projection restricted
+    to the normal subgroup $R$.'
+  related_uses:
+  - '[[grp.zoo.dn]], the data sheet of the dihedral groups; a homomorphism to $C_2$ factors through the
+    abelianisation ([[grp.solvable.derived-subgroup]]), which for $D_n$ has order $2$ or $4$ as $n$ is
+    odd or even; Exercise 2(b), the case $n = 6$.'

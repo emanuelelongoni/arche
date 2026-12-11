@@ -1,0 +1,57 @@
+id: grp.foundations.primary-factorisation-of-element.proof-exponents-then-peel-off-one-factor
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the corollary on factors of prime power order.**
+
+  *Idea.* Existence: write down the exponents $e_i$ and check them. Uniqueness: split off $x_1$ from the product of the others, which has order $N / q_1$, and use the uniqueness for two factors.
+
+  Here $|g| = N = q_1 \cdots q_r$ with the $q_i$ coprime in pairs. For each $i$ put $N_i = N / q_i$, the product of the $q_j$ with $j \ne i$. Then $\gcd(q_i, N_i) = 1$, since a prime dividing $N_i$ divides some $q_j$ with $j \ne i$ and so does not divide $q_i$.
+
+  *The exponents exist.* By Bézout's identity there are integers $u_i, v_i$ with $u_i q_i + v_i N_i = 1$. Then $e_i = v_i N_i$ satisfies $e_i \equiv 0 \pmod{N_i}$ and $e_i = 1 - u_i q_i \equiv 1 \pmod{q_i}$.
+
+  *Existence of the factorisation.* Let $e_1, \dots, e_r$ be any integers with $e_i \equiv 1 \pmod{q_i}$ and $e_i \equiv 0 \pmod{N_i}$, and put $x_i = g^{e_i}$. The $x_i$ are powers of $g$, so they commute in pairs. Their product is $g^{s}$ with $s = e_1 + \dots + e_r$. Fix $j$. For $i \ne j$, $q_j$ divides $N_i$, which divides $e_i$; so $s \equiv e_j \equiv 1 \pmod{q_j}$. Thus every $q_j$ divides $s - 1$, and since the $q_j$ are coprime in pairs, $N$ divides $s - 1$. By the criterion of [[grp.foundations.order-of-element]], $g^{s-1} = e$, so $x_1 \cdots x_r = g^s = g$.
+
+  For the orders, write $e_i = w_i N_i$. By [[grp.foundations.order-of-power]], $|x_i| = N / \gcd(N, e_i)$, and $\gcd(N, e_i) = \gcd(N_i q_i, N_i w_i) = N_i \gcd(q_i, w_i)$. A common divisor of $q_i$ and $w_i$ divides $q_i$ and $e_i$, hence divides $1$, because $e_i \equiv 1 \pmod{q_i}$. So $\gcd(N, e_i) = N_i$ and $|x_i| = N / N_i = q_i$.
+
+  *Uniqueness,* by induction on $r$. For $r = 1$ the only tuple is $(g)$. Let $r \ge 2$, suppose uniqueness holds for $r - 1$ factors (for every element and every list of $r - 1$ pairwise coprime numbers whose product is its order), and let $g = x'_1 x'_2 \cdots x'_r$ with the $x'_i$ commuting in pairs and $|x'_i| = q_i$. Put $y' = x'_2 \cdots x'_r$. By [[grp.foundations.pairwise-coprime-orders-product]], $|y'| = q_2 \cdots q_r = N_1$. The element $x'_1$ commutes with each of $x'_2, \dots, x'_r$, hence with $y'$, and $g = x'_1 y'$ with $|x'_1| = q_1$, $|y'| = N_1$ and $\gcd(q_1, N_1) = 1$. The same applies to the tuple $(x_1, \dots, x_r)$ constructed above, with $y = x_2 \cdots x_r$. By the uniqueness in [[grp.foundations.coprime-factorisation]], $x'_1 = x_1$ and $y' = y$. Now $y$ has order $N_1 = q_2 \cdots q_r$ and has the two factorisations $x_2 \cdots x_r$ and $x'_2 \cdots x'_r$ into pairwise commuting elements of orders $q_2, \dots, q_r$; by the induction hypothesis $x'_i = x_i$ for $i = 2, \dots, r$.
+
+  In particular $g^{e_i}$ does not depend on the choice of $e_i$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 362
+  last: 381
+cited_uses:
+- atom: grp.foundations.coprime-factorisation
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
+    multiply.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
+    multiply.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
+    multiply.'
+- atom: grp.foundations.pairwise-coprime-orders-product
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
+    multiply.'
+legacy_target: grp.foundations.primary-factorisation-of-element
+references:
+- grp.foundations.coprime-factorisation
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- grp.foundations.pairwise-coprime-orders-product
+- tech.argue-one-prime-at-a-time
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
+    multiply.'
+  packaging:
+  - Existence direct; uniqueness by induction on the number $r$ of factors. Splitting an element into
+    its parts of prime power order is the move of [[tech.argue-one-prime-at-a-time]], made on one element
+    instead of on a whole abelian group.

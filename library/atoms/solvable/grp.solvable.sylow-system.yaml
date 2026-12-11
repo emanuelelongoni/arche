@@ -1,0 +1,20 @@
+id: grp.solvable.sylow-system
+kind: definition
+cluster: solvable
+status: draft
+body: '**Definition (Sylow system).** Let $G$ be a finite group and $P$ the set of primes dividing $|G|$.
+  A **Sylow system** of $G$ is a family $(S_p)_{p \in P}$ in which $S_p$ is a Sylow $p$-subgroup of $G$
+  for each $p$, and $S_p S_q = S_q S_p$ for all $p, q \in P$. Two subgroups $A, B$ with $AB = BA$ are
+  said to **permute**; then $AB$ is a subgroup ([[grp.cosets.product-is-subgroup]], [[grp.cosets.permutable-subgroups]]).
+  A **complement family** of $G$ is a family $(H_p)_{p \in P}$ in which $H_p$ is a $p$-complement of $G$
+  for each $p$. The group $G$ acts on both kinds of family by conjugating every member: $g \cdot (S_p)
+  = (gS_pg^{-1})$, since a conjugate of a Sylow $p$-subgroup or of a $p$-complement is another one of
+  the same order, and conjugation preserves the relation $S_pS_q = S_qS_p$. Two families are **conjugate**
+  if one element $g$ carries the one to the other.'
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 169
+  last: 171
+references:
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-is-subgroup

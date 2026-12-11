@@ -1,0 +1,23 @@
+id: grp.extensions.derivation
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition and proposition (derivations, $Z^1$, $B^1$ and $H^1$).** Let $A$ be a $Q$-module.
+
+  1. A *derivation*, also called a *crossed homomorphism* or a *$1$-cocycle*, is a function $d : Q \to A$ with
+
+     $$d(xy) = d(x) + x \cdot d(y) \qquad \text{for all } x, y \in Q .$$
+
+     The derivations form a subgroup $Z^1(Q, A)$ of the group of all functions $Q \to A$ under pointwise addition. Every derivation has $d(e) = 0$ and $d(x^{-1}) = -x^{-1} \cdot d(x)$. In the notation of [[grp.extensions.two-cocycle]], the derivations are exactly the normalised $1$-cochains $c$ with $dc = 0$: $Z^1(Q, A)$ is the kernel of the coboundary map $d : C^1(Q, A) \to Z^2(Q, A)$.
+  2. For $a \in A$, the function $d_a(x) = a - x \cdot a$ is a derivation, the *principal derivation* of $a$. The map $a \mapsto d_a$ is a homomorphism $A \to Z^1(Q, A)$ with kernel $A^Q$. Its image $B^1(Q, A)$ is the group of principal derivations, and $B^1(Q, A) \cong A / A^Q$.
+  3. The *first cohomology group* is $H^1(Q, A) = Z^1(Q, A) / B^1(Q, A)$. Two derivations in the same coset are *cohomologous*; the coset of $d$ is its class $[d]$. If $Q$ and $A$ are finite, $|Z^1(Q, A)| = |H^1(Q, A)| \cdot [A : A^Q]$.
+  4. For the trivial action ($x \cdot a = a$ for all $x$, $a$), the derivations are the homomorphisms $Q \to A$, every principal derivation is $0$, and $H^1(Q, A) = Z^1(Q, A) = \operatorname{Hom}(Q, A)$.
+
+  Like $H^2$, the group $H^1$ depends on the action, which the notation hides.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 162
+  last: 175
+references:
+- grp.extensions.two-cocycle

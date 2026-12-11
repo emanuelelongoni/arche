@@ -1,0 +1,39 @@
+id: x.grp.permutations.s4-and-a4.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  *$c_\sigma$ is an automorphism of $V$.* $V$ is normal ([[grp.permutations.klein-four-in-s4]]), so $c_\sigma$ maps $V$ to $V$. It respects products, $\sigma v w \sigma^{-1} = (\sigma v \sigma^{-1})(\sigma w \sigma^{-1})$, and it has inverse $c_{\sigma^{-1}}$. So $c_\sigma \in \operatorname{Aut}(V)$ ([[grp.homs.automorphism-group]]). Also $c_{\sigma\tau}(v) = \sigma\tau v \tau^{-1}\sigma^{-1} = c_\sigma(c_\tau(v))$, so $\sigma \mapsto c_\sigma$ is a homomorphism.
+
+  *$\operatorname{Aut}(V) \cong S_3$.* An automorphism fixes $e$ and permutes the three elements $d_1, d_2, d_3$ of order $2$, and it is determined by that permutation. Conversely every permutation $\alpha$ of $\lbrace d_1, d_2, d_3 \rbrace$, extended by $\alpha(e) = e$, is an automorphism: the multiplication of $V$ is described by "$d_i^2 = e$, and the product of two different $d_i$ is the third" ([[grp.permutations.klein-four-in-s4]]), a rule that does not change when the three are renamed. So $\operatorname{Aut}(V)$ is the symmetric group of $\lbrace d_1, d_2, d_3 \rbrace$, of order $6$.
+
+  *Onto.* $c_{(1\,2)}$ fixes $d_1$ and swaps $d_2, d_3$, an element of order $2$; $c_{(1\,2\,3)}$ sends $d_1 \mapsto d_3 \mapsto d_2 \mapsto d_1$, an element of order $3$ (the pair, Case 2). The image is a subgroup of a group of order $6$ whose order is divisible by $2$ and $3$, so it is all of $\operatorname{Aut}(V)$.
+
+  *Kernel.* By the first isomorphism theorem the kernel has order $24/6 = 4$. It contains $V$, since $V$ is abelian and so each $v \in V$ commutes with every element of $V$. So the kernel is $V$, which is therefore the centraliser of $V$ in $S_4$, and $S_4 / V \cong \operatorname{Aut}(V) \cong S_3$ ([[grp.homs.first-isomorphism]]). $\blacksquare$
+
+  This is the action of the pair, Case 2, written as a map into $\operatorname{Aut}(V)$, and the homomorphism is the same as $\varphi$ of [[grp.permutations.s4-modulo-v4]] once $\pi_i$ is matched with $d_i$.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 842
+  last: 863
+solves: x.grp.permutations.s4-and-a4.14
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.automorphism-group
+- grp.homs.first-isomorphism
+- grp.permutations.klein-four-in-s4
+- grp.permutations.s4-modulo-v4
+- grp.zoo.a4-automorphisms
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - Conjugation into $\operatorname{Aut}(N)$ with kernel the centraliser is the general [[grp.homs.automorphism-group]]
+    fact behind $N_G(H)/C_G(H)$ embedding in $\operatorname{Aut}(H)$; that $\operatorname{Aut}(A_4) \cong
+    S_4$, by conjugation in $S_4$, is [[grp.zoo.a4-automorphisms]].

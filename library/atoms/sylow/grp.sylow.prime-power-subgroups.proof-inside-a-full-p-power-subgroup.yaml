@@ -1,0 +1,28 @@
+id: grp.sylow.prime-power-subgroups.proof-inside-a-full-p-power-subgroup
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the subgroups of prime power order: look inside a subgroup of order $p^n$.**
+
+  *Idea.* A group of prime power order has subgroups of every order dividing its order.
+
+  Let $P$ be a subgroup of $G$ of order $p^n$; one exists by [[grp.sylow.existence]]. Then $P$ is a group of order $p^n$, and by [[grp.pgroups.subgroups-of-every-order]] it has a subgroup, indeed a normal subgroup of $P$, of order $p^k$ for every $k \le n$. These are subgroups of $G$. This proves both sentences of the theorem. $\blacksquare$
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 345
+  last: 356
+cited_uses:
+- atom: grp.pgroups.subgroups-of-every-order
+  citation: '[[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].'
+legacy_target: grp.sylow.prime-power-subgroups
+references:
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.existence
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].'
+  packaging:
+  - Direct.

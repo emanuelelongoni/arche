@@ -1,0 +1,53 @@
+id: x.grp.products.holomorph.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Write $N = \Theta(\operatorname{Hol}(G)) = L\operatorname{Aut}(G)$; the action is the action of the permutation group $N$ on $G$ ([[grp.products.holomorph-as-normaliser]]).
+
+  (a) (ii) $\Rightarrow$ (i). Let $x \ne y$ and $x' \ne y'$. Then $g = x^{-1}y$ and $g' = x'^{-1}y'$ are not $e$; choose $a \in \operatorname{Aut}(G)$ with $a(g) = g'$ and put $\sigma = \lambda(x')\,a\,\lambda(x^{-1}) \in N$. Then $\sigma(x) = x'\,a(e) = x'$ and $\sigma(y) = x'\,a(x^{-1}y) = x'g' = y'$.
+
+  (i) $\Rightarrow$ (ii). Let $g, g' \ne e$. By (i) there is $\sigma \in N$ with $\sigma(e) = e$ and $\sigma(g) = g'$. An element of $N$ that fixes $e$ is an automorphism of $G$, by part 3 of the normaliser theorem.
+
+  (b) Automorphisms preserve orders, so by (ii) all non-identity elements of $G$ have the same order. $G$ is finite with more than one element, so some prime $p$ divides $|G|$ and $G$ has an element of order $p$ ([[grp.actions.cauchy]]). Hence every non-identity element has order $p$. If another prime $q$ divided $|G|$ there would be an element of order $q$; so $|G|$ is a power of $p$. A non-trivial finite $p$-group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]); let $z \ne e$ be central. Every automorphism carries $Z(G)$ to itself ([[grp.homs.centre-characteristic]]), and by (ii) every $g \ne e$ is $a(z)$ for some automorphism $a$; so every element is central. Thus $G$ is abelian with $x^p = e$ for all $x$, an elementary abelian $p$-group, and $G \cong C_p^n$ ([[grp.pgroups.elementary-abelian]]).
+
+  Finiteness was used twice: for the element of prime order, and for the non-trivial centre.
+
+  (c) Write $C_p^n$ as $V = \mathbb{F}_p^n$, with $e_1 = (1, 0, \dots, 0)$. Let $v \in V$ be non-zero. Choose $v_1 = v$ and then, for $k = 2, \dots, n$ in turn, some $v_k \notin \langle v_1, \dots, v_{k-1} \rangle$; this is possible because that subgroup has at most $p^{k-1} < p^n$ elements. By part 3 of [[grp.products.aut-of-elementary-abelian]] there is an automorphism $\varphi$ of $V$ with $\varphi(e_1) = v$. In the same way there is an automorphism $\varphi'$ with $\varphi'(e_1) = v'$ for any other non-zero $v'$, and $\varphi'\varphi^{-1}$ carries $v$ to $v'$.
+
+  (d) $G = (\mathbb{Q}, +)$. For non-zero rationals $g, g'$, multiplication by $g'/g$ is an automorphism of $\mathbb{Q}$ carrying $g$ to $g'$. But $\mathbb{Q}$ is not $C_p^n$: it is infinite and its non-zero elements have infinite order.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 940
+  last: 970
+solves: x.grp.products.holomorph.09
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]] (two-point transitivity is read as transitivity of a point stabiliser
+    on the remaining points); [[tech.pass-through-a-characteristic-subgroup]] (the centre) in (b).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.let-the-group-act]] (two-point transitivity is read as transitivity of a point stabiliser
+    on the remaining points); [[tech.pass-through-a-characteristic-subgroup]] (the centre) in (b).'
+references:
+- grp.actions.cauchy
+- grp.homs.centre-characteristic
+- grp.linear.affine-two-transitive
+- grp.permutations.k-transitive-by-stabilisers
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.elementary-abelian
+- grp.products.aut-of-elementary-abelian
+- grp.products.holomorph-as-normaliser
+- grp.solvable.minimal-normal-elementary-abelian
+- lesson.grp.products.semidirect-families
+- tech.let-the-group-act
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]] (two-point transitivity is read as transitivity of a point stabiliser
+    on the remaining points); [[tech.pass-through-a-characteristic-subgroup]] (the centre) in (b).'
+  related_uses:
+  - The reduction of $2$-transitivity to a point stabiliser is [[grp.permutations.k-transitive-by-stabilisers]];
+    the affine groups are $2$-transitive by [[grp.linear.affine-two-transitive]]; the same argument, all
+    non-identity elements conjugate under a larger group, shows that a minimal normal subgroup of a finite
+    solvable group is elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]) and is step
+    4 of Exercise 21 of [[lesson.grp.products.semidirect-families]].

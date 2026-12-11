@@ -1,0 +1,21 @@
+id: grp.homs.two-maximal-normal
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (two maximal normal subgroups).** Let $M$ and $N$ be two different maximal normal subgroups of $G$. Then:
+
+  1. $MN = G$.
+  2. $M \cap N \trianglelefteq G$, and
+  $$G/M \cong N/(M \cap N), \qquad G/N \cong M/(M \cap N) .$$
+  So $M \cap N$ is a maximal normal subgroup of $N$ and of $M$.
+  3. The rule $g(M \cap N) \mapsto (gM, gN)$ is an isomorphism
+  $$G/(M \cap N) \cong G/M \times G/N .$$
+
+  The isomorphisms of part 2 and all of part 3 use only that $M$ and $N$ are normal with $MN = G$; maximality is used for part 1 and for the last sentence of part 2, which needs $G/M$ and $G/N$ to be simple. Without maximality that sentence fails: in $G = C_4 \times C_3$ the subgroups $M = C_4 \times \lbrace e \rbrace$ and $N = \lbrace e \rbrace \times C_3$ are normal with $MN = G$, but $M \cap N = \lbrace e \rbrace$ is not a maximal normal subgroup of $M \cong C_4$. Part 3 does not extend to three maximal normal subgroups (Exercise 14), and part 1 fails for maximal subgroups that are not normal ([[grp.homs.false-two-maximal-subgroups-product]]).
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 205
+  last: 216
+references:
+- grp.homs.false-two-maximal-subgroups-product

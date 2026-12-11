@@ -1,0 +1,29 @@
+id: x.grp.order.equivalence-and-partition.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (2): an equivalence relation on $G$ need not be preserved by multiplying both sides on the left by the same element.
+
+  An equivalence relation on $G$ is a relation on the set $G$, and nothing in the hypotheses ties it to the multiplication. Step (2) assumes that $x \sim y$ implies $g x \sim g y$, here with $g = x^{-1}$. The other steps are correct: (3) is the definition of the class of $e$, $\lbrace z : e \sim z \rbrace$, together with the hypothesis that it is $H$; (4) holds because $x^{-1} y = h \in H$ gives $y = xh$; and (5) restates (4).
+
+  *Witness.* $C_3 = \lbrace e, a, a^2 \rbrace$ with the partition into the blocks $\lbrace e \rbrace$ and $\lbrace a, a^2 \rbrace$. The class of $e$ is $\lbrace e \rbrace$, a subgroup $H$, whose left cosets are the three single elements. But $a \sim a^2$, and the class $\lbrace a, a^2 \rbrace$ lies in no left coset of $H$. Here step (2) fails at $x = a$, $y = a^2$: it would give $e \sim a$, which is false.
+
+  *A condition that repairs step (2).* Compatibility with left multiplication: $x \sim y$ implies $g x \sim g y$ for every $g \in G$. Under it, (2) is a case of the condition, and the argument shows that every class $[x]$ lies in $xH$. The condition also gives the reverse inclusion: for $h \in H$ we have $e \sim h$, and multiplying on the left by $x$ gives $x \sim xh$. So the classes are then exactly the left cosets of $H$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 480
+  last: 505
+solves: x.grp.order.equivalence-and-partition.03
+techniques: []
+references:
+- grp.order.congruence-on-group
+- grp.order.false-class-of-identity-is-subgroup
+annotations:
+  technique_note:
+  - 'None from the registry. Each step is tested against what the hypotheses provide: the definition of
+    the class of $e$, and nothing about how $\sim$ meets the multiplication.'
+  related_uses:
+  - The class of $e$ need not be a subgroup at all ([[grp.order.false-class-of-identity-is-subgroup]]);
+    with compatibility on one side the relation is $\sim_H$, and on both sides $H$ is normal ([[grp.order.congruence-on-group]]).
+    Exercise 17 asks for the smallest group with a partition into equal blocks that is not a coset partition.

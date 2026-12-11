@@ -1,0 +1,17 @@
+id: grp.order.false-union-of-equivalences.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  On the set with elements $1, 2, 3$, take the relation with blocks $\lbrace 1, 2 \rbrace, \lbrace 3 \rbrace$ and the relation with blocks $\lbrace 1 \rbrace, \lbrace 2, 3 \rbrace$. Their union relates $1$ to $2$ and $2$ to $3$, but not $1$ to $3$. On a set with at most two elements the statement is true: the only equivalence relations there are equality and the full relation, and the union of two of these is one of them.
+
+  *Where the argument fails.* Transitivity: a pair from the first relation followed by a pair from the second is a chain of two steps from different relations, and neither relation contains its result. The smallest equivalence relation containing the union is the one it generates, made of zigzags ([[grp.order.generated-equivalence]]). For subgroups $H$, $K$ of a group, the union of $\sim_H$ and $\sim_K$ is $\sim_{H \cup K}$, which by [[grp.order.equivalence-from-subset]] is an equivalence relation exactly when $H \cup K$ is a subgroup, that is when one of $H$, $K$ contains the other ([[grp.foundations.union-of-two-subgroups]]).
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 379
+  last: 387
+refutes: grp.order.false-union-of-equivalences
+references:
+- grp.foundations.union-of-two-subgroups
+- grp.order.equivalence-from-subset
+- grp.order.generated-equivalence

@@ -1,0 +1,23 @@
+id: grp.series.characteristically-simple-group
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Definition and theorem (characteristically simple groups).** A group $G$ is *characteristically simple* if $G \ne 1$ and the only characteristic subgroups of $G$ are $1$ and $G$.
+
+  Let $G$ be a finite group. The following are equivalent.
+
+  - (i) $G$ is characteristically simple.
+  - (ii) $G$ is the internal direct product of subgroups $S_1, \dots, S_k$, $k \ge 1$, that are simple groups isomorphic to one another. Equivalently, $G \cong S \times \cdots \times S$ ($k$ factors) for some simple group $S$.
+
+  In (ii) there are two kinds. If $S$ is abelian, then $S \cong C_p$ for a prime $p$ and $G$ is an elementary abelian $p$-group of order $p^k$. If $S$ is not abelian, the factors $S_1, \dots, S_k$ are determined by $G$ ([[grp.series.normal-subgroups-of-products-of-simple-groups]]).
+
+  A simple group is characteristically simple, since characteristic subgroups are normal. The trivial group is excluded by convention, as it is from the simple groups ([[grp.homs.simple-group]]). Finiteness is needed for (i) $\Rightarrow$ (ii) ([[grp.series.false-characteristically-simple-is-a-product-of-simple-groups]]); the proof of (ii) $\Rightarrow$ (i) does not use it, except that $k$ is finite.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 227
+  last: 238
+references:
+- grp.homs.simple-group
+- grp.series.false-characteristically-simple-is-a-product-of-simple-groups
+- grp.series.normal-subgroups-of-products-of-simple-groups

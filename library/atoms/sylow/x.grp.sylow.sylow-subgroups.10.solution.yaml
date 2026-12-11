@@ -1,0 +1,28 @@
+id: x.grp.sylow.sylow-subgroups.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Since $p$ is the full power of $p$ in $|G|$, every subgroup of order $p$ is Sylow by [[grp.sylow.first-facts]] (c). Conversely let $P$ be a Sylow $p$-subgroup. By Lagrange's theorem $|P|$ is $1$ or $p$. By Cauchy's theorem $G$ has an element $g$ of order $p$, and $\langle g \rangle$ is a $p$-subgroup of order $p$ containing $\lbrace e \rbrace$, so $\lbrace e \rbrace$ is not maximal. So $|P| = p$.
+
+  (b) Let $P \ne Q$ be Sylow $p$-subgroups. $P \cap Q$ is a subgroup of $P$, so its order is $1$ or $p$; if it were $p$ then $P = P \cap Q = Q$. So $P \cap Q = \lbrace e \rbrace$.
+
+  (c) Every element $g$ of order $p$ lies in the subgroup $\langle g \rangle$ of order $p$, a Sylow $p$-subgroup by (a), and by (b) in no other. A group of order $p$ is cyclic and its $p - 1$ non-identity elements all have order $p$. So the elements of order $p$ are partitioned into $n_p(G)$ sets of $p - 1$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 536
+  last: 557
+solves: x.grp.sylow.sylow-subgroups.10
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.sylow.first-facts
+- grp.sylow.no-simple-below-60
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Exercise 2 applies it. Counts of this kind, added over several primes until they exceed $|G|$, settle
+    many orders in [[grp.sylow.no-simple-below-60]].

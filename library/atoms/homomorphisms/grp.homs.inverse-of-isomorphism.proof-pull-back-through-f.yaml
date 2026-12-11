@@ -1,0 +1,31 @@
+id: grp.homs.inverse-of-isomorphism.proof-pull-back-through-f
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the proposition on inverses and embeddings.**
+
+  *Idea.* To compare two elements of $G$, compare their images under $f$: an injective map loses nothing.
+
+  *Part 1.* Write $g = f^{-1}$; it exists because $f$ is a bijection, and it is a bijection from $H$ to $G$. Let $x, y \in H$. Since $f$ is a homomorphism,
+
+  $$f\big(g(x)\, g(y)\big) = f(g(x))\, f(g(y)) = xy = f\big(g(xy)\big).$$
+
+  So $g(x) g(y)$ and $g(xy)$ have the same image under $f$, and as $f$ is injective they are equal. So $g$ is a homomorphism, and being a bijection it is an isomorphism.
+
+  *Part 2.* The image $f(G)$ contains $e = f(e)$. If $f(a), f(b) \in f(G)$ then $f(a) f(b) = f(ab) \in f(G)$ and $f(a)^{-1} = f(a^{-1}) \in f(G)$. So $f(G)$ is a subgroup of $H$. The map $f_0$ satisfies $f_0(ab) = f(ab) = f(a) f(b) = f_0(a) f_0(b)$, so it is a homomorphism; it is injective because $f$ is, and surjective onto $f(G)$ by the definition of $f(G)$. So $f_0$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 188
+  last: 203
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]].'
+legacy_target: grp.homs.inverse-of-isomorphism
+references:
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,29 @@
+id: x.grp.sylow.order-60-and-168.07
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 7.** Here is a proof that a group $G$ of order $120$ with exactly six Sylow $5$-subgroups is isomorphic to $S_5$. Exactly one step is wrong. Which, and why?
+
+  (a) Conjugation permutes the six Sylow $5$-subgroups; numbering them gives a homomorphism $\varphi : G \to S_6$.
+
+  (b) The Sylow $5$-subgroups are conjugate, so the action is transitive and the kernel $K$ of $\varphi$ is not all of $G$.
+
+  (c) $K$ is the intersection of the six normalisers $N_G(P)$, and each has order $120/6 = 20$.
+
+  (d) So $K$ is a normal subgroup of $G$ contained in the proper subgroup $N_G(P)$. A normal subgroup contained in a proper subgroup is trivial, so $K = \lbrace e \rbrace$.
+
+  (e) So $\varphi$ is injective, and $\varphi(G)$ is a subgroup of $S_6$ of order $120$ and index $6$.
+
+  (f) $S_6$ acts on the six left cosets of $\varphi(G)$. The kernel is a normal subgroup of $S_6$ inside $\varphi(G)$; the normal subgroups of $S_6$ are $\lbrace e \rbrace$, $A_6$ and $S_6$, and $|\varphi(G)| < 360$, so the kernel is $\lbrace e \rbrace$.
+
+  (g) So this action is an isomorphism of $S_6$ onto $S_6$ that carries $\varphi(G)$ onto the stabiliser of a point, which is isomorphic to $S_5$; so $G \cong S_5$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 530
+  last: 559
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

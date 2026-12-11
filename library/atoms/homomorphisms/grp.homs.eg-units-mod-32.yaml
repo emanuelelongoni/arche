@@ -1,0 +1,16 @@
+id: grp.homs.eg-units-mod-32
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the units modulo $32$).** By [[grp.homs.units-mod-power-of-two]], $5$ has order $2^{5-2} = 8$ modulo $32$. Its powers are
+
+  $$1,\ 5,\ 25,\ 29,\ 17,\ 21,\ 9,\ 13 ,$$
+
+  all congruent to $1$ modulo $4$, and their negatives $31, 27, 7, 3, 15, 11, 23, 19$ are the other eight units, all congruent to $3$ modulo $4$. So $(\mathbb{Z}/32)^\times = \langle -1 \rangle \times \langle 5 \rangle \cong C_2 \times C_8$. The solutions of $x^2 \equiv 1 \pmod{32}$ are $1$, $31$, $17 = 5^4$ and $15 = -17$, that is $\pm 1$ and $2^4 \pm 1$. The unit $3 = -29 = -5^3$ has order $8$, not $16$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 440
+  last: 446
+references:
+- grp.homs.units-mod-power-of-two

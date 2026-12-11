@@ -1,0 +1,37 @@
+id: grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **A third proof that a finite subgroup of the multiplicative group of a field is cyclic: two invariant factors give too many roots.**
+
+  *Idea.* If $G$ had two or more invariant factors, then the equation $x^{d_1} = 1$ would have $d_1^r > d_1$ solutions in $G$, more than a polynomial of degree $d_1$ can have in a field.
+
+  Let $F$ be a field and $G$ a finite subgroup of $F^\times$; it is abelian, since multiplication in $F$ is commutative. Let $d_1 \mid \cdots \mid d_r$ be its invariant factors ([[grp.abelian.invariant-factors]], either proof; neither, nor anything they rest on, uses the theorem proved here), and suppose $r \ge 2$. By [[grp.abelian.size-of-killed-subgroup]], $|G[d_1]| = \prod_i \gcd(d_1, d_i) = d_1^r$, because $d_1$ divides every $d_i$. Since $d_1 > 1$ and $r \ge 2$, $d_1^r \ge d_1^2 > d_1$. So the polynomial $X^{d_1} - 1$, of degree $d_1$, has more than $d_1$ roots in $F$, against the fact from algebra quoted in [[grp.abelian.finite-subgroup-of-field-cyclic]]. Hence $r \le 1$, and $G$, which is $C_{d_1}$ or trivial, is cyclic. $\blacksquare$
+
+
+  This is the third proof mentioned in [[lesson.grp.abelian.exponent]]. Compare [[grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent]], which counts the roots of $X^E - 1$ with $E = \exp(G)$. By part 4, $E = d_r$ and $|G[d_r]| = |G| = d_1 \cdots d_r$, so that proof sees the failure at the largest invariant factor, and this one sees it at the smallest. Both count roots of one polynomial against its degree, so they are one idea with different polynomials. That proof needs only the exponent theorem; this one needs the invariant factors, and in return shows how many roots $X^{d_1} - 1$ would have.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 347
+  last: 358
+cited_uses:
+- atom: grp.abelian.invariant-factors
+  citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.size-of-killed-subgroup]], and the bound
+    on the number of roots of a polynomial over a field.'
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.size-of-killed-subgroup]], and the bound
+    on the number of roots of a polynomial over a field.'
+legacy_target: grp.abelian.finite-subgroup-of-field-cyclic
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+- grp.abelian.invariant-factors
+- grp.abelian.size-of-killed-subgroup
+- lesson.grp.abelian.exponent
+annotations:
+  uses_note:
+  - '[[grp.abelian.invariant-factors]], [[grp.abelian.size-of-killed-subgroup]], and the bound on the
+    number of roots of a polynomial over a field.'
+  packaging:
+  - Contradiction.

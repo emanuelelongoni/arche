@@ -1,0 +1,19 @@
+id: grp.abelian.surjection-onto-free-splits
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (a surjection onto a free abelian group splits).** Let $A$ be an abelian group, let $F$ be a free abelian group with a finite basis $b_1, \dots, b_n$, let $f : A \to F$ be a surjective homomorphism, and let $K = \ker f$. Then:
+
+  1. there is a homomorphism $s : F \to A$ with $f(s(y)) = y$ for every $y \in F$ (a *section* of $f$);
+  2. for any such $s$, $s$ is injective and $A$ is the internal direct sum of $K$ and $s(F)$; so $A \cong K \times F$.
+
+  In particular, if $H \le A$ and $A/H$ is free abelian of finite rank, then $H$ has a complement in $A$, isomorphic to $A/H$: apply the theorem to the quotient map $A \to A/H$.
+
+  The hypothesis that $F$ is free is needed: the quotient map $\mathbb{Z} \to \mathbb{Z}/2$ has no section ([[grp.abelian.false-every-surjection-splits]]). The proof works word for word for a basis of any size, except that it chooses one preimage of each basis element; for an infinite basis, making infinitely many such choices at once is an instance of the axiom of choice, which is equivalent to Zorn's lemma. The finite case is all this lesson uses.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 174
+  last: 183
+references:
+- grp.abelian.false-every-surjection-splits

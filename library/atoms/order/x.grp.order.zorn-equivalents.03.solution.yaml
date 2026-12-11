@@ -1,0 +1,33 @@
+id: x.grp.order.zorn-equivalents.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $d$ takes the values $0$ and $6$; $d(a, b) = 6$ for exactly $15$ pairs. For general $n$ the values are $0$ and $n$, and $d \ne 0$ for $n(n-1)/2$ pairs. (b) $2^n$. (c) No.
+
+  (a) Identify each class with its least non-negative element, so $a, b \in \lbrace 0, \dots, n-1 \rbrace$. If $a + b \le n - 1$ then $s(a + b) = a + b$ and $d = 0$. If $a + b \ge n$ then the class of $a + b$ has least non-negative element $a + b - n$, as $0 \le a + b - n \le n - 2$, so $d = n$. The pairs with $a + b \ge n$: for $a = 0$ there are none, and for $a \ge 1$ the values $b = n - a, \dots, n - 1$, that is, $a$ of them. The total is $1 + 2 + \cdots + (n - 1) = n(n-1)/2$, which is $15$ for $n = 6$. The function $d$ records the "carry" of addition modulo $n$.
+
+  (b) Each class contains exactly two integers in $\lbrace 0, \dots, 2n - 1 \rbrace$, namely $c$ and $c + n$ for its least non-negative element $c$. A right inverse with values there chooses one of the two for each of the $n$ classes, independently: $2^n$ maps.
+
+  (c) Let $\phi \colon \mathbb{Z}/n \to \mathbb{Z}$ be a homomorphism ([[grp.homs.homomorphism]]). Then $n \phi([1]) = \phi(n[1]) = \phi([0]) = 0$, so $\phi([1]) = 0$, as $\mathbb{Z}$ has no non-zero element of finite order; and then $\phi([k]) = k\phi([1]) = 0$ for every $k$. So $\phi = 0$, and $\pi(\phi([1])) = [0] \ne [1]$ because $n \ge 2$. So no homomorphism is a right inverse. Right inverses that are maps exist, and by a rule; the obstruction to a homomorphic one is the non-zero carry in (a), which no choice of representatives removes.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 643
+  last: 666
+solves: x.grp.order.zorn-equivalents.03
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: part (a) chooses representatives and records
+    how far they are from adding up.'
+references:
+- grp.extensions.factor-set
+- grp.homs.homomorphism
+- grp.order.eg-least-residues
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]]: part (a) chooses representatives and records how
+    far they are from adding up.'
+  related_uses:
+  - '[[grp.extensions.factor-set]], where the same measurement for a general extension is the factor set;
+    [[grp.order.eg-least-residues]].'

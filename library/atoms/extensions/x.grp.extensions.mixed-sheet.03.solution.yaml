@@ -1,0 +1,37 @@
+id: x.grp.extensions.mixed-sheet.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $C_{20}$: one complement. $F_{20}$: five complements, in one class. $G(5, 4, 4)$: five complements, in one class.
+
+  In $G(5, 4, r)$ the subgroup $\langle b \rangle$ is a complement of $A = \langle a \rangle$, so the extension of $A$ by $Q = \langle t \rangle$ of order $4$ splits, and $t$ acts on $A = \mathbb{Z}/5$ by $t \cdot x = rx$. By [[grp.extensions.complements-and-h1]] the complements correspond to the derivations $Q \to A$ and their conjugacy classes to the elements of $H^1(Q, A)$. By [[grp.extensions.h1-of-cyclic]], with $N(x) = (1 + r + r^2 + r^3)x$,
+
+  $$|Z^1(Q, A)| = |\ker N|, \qquad |H^1(Q, A)| = |\ker N| \,/\, |(1 - t)A|, \qquad (1 - t)A = \lbrace (1 - r)x : x \in A \rbrace .$$
+
+  - $r = 1$: $N(x) = 4x$, which is $0$ only for $x = 0$. One derivation, one complement.
+  - $r = 2$: $1 + 2 + 4 + 8 = 15 \equiv 0 \pmod 5$, so $N = 0$ and $\ker N = A$: five complements. $(1 - t)A = \lbrace -x \rbrace = A$, so $H^1$ is trivial: one class.
+  - $r = 4$: $1 + 4 + 16 + 64 = 85 \equiv 0 \pmod 5$, so again five complements, and $(1 - t)A = \lbrace -3x \rbrace = A$: one class.
+
+  *A second way to see it.* The orders $5$ and $4$ are coprime, so by [[grp.extensions.schur-zassenhaus-abelian-kernel]] the complements of $A$ are exactly the subgroups of order $4$, that is the Sylow $2$-subgroups, and they are conjugate. Their number is the index of the normaliser of $\langle b \rangle$. In $C_{20}$ that is $1$. In the other two groups $\langle b \rangle$ is not normal, since $a b a^{-1} = a \cdot a^{-r} b = a^{1 - r} b \notin \langle b \rangle$ for $r = 2, 4$ (every element is $a^i b^j$ in exactly one way); the index divides $5$, so it is $5$. In $F_{20}$ the five complements are the stabilisers of the five points of $\mathbb{F}_5$ ([[grp.zoo.f20-data-sheet]]).
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 261
+  last: 284
+solves: x.grp.extensions.mixed-sheet.03
+techniques: []
+references:
+- grp.extensions.complements-and-h1
+- grp.extensions.false-m-and-n-determine-the-group
+- grp.extensions.h1-of-cyclic
+- grp.extensions.pair-reflections-in-d3-and-d4
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.zoo.f20-data-sheet
+- x.grp.extensions.derivations-and-schur-zassenhaus.01
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the description of $H^1$ of a cyclic group directly.
+  related_uses:
+  - '[[grp.extensions.pair-reflections-in-d3-and-d4]], where the same count gives the classes of reflections;
+    [[x.grp.extensions.derivations-and-schur-zassenhaus.01]]; [[grp.extensions.false-m-and-n-determine-the-group]],
+    which tells $F_{20}$ and $G(5, 4, 4)$ apart.'

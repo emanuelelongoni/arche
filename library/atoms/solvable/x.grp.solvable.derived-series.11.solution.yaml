@@ -1,0 +1,33 @@
+id: x.grp.solvable.derived-series.11.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  A cyclic group is abelian, so $G'' = 1$ and $G$ is metabelian.
+
+  Write $G' = \langle c \rangle$. Every subgroup $K$ of $G'$ has the form $\langle c^m \rangle$ for some integer $m \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]). This subgroup is the set of $m$-th powers of elements of $G'$: an element $x = c^k$ of $G'$ has $x^m = (c^m)^k \in \langle c^m \rangle$, and conversely $(c^m)^k = (c^k)^m$ is an $m$-th power. Every automorphism $\beta$ of $G'$ maps $m$-th powers to $m$-th powers, $\beta(x^m) = \beta(x)^m$, so $\beta(K) \le K$, and the same for $\beta^{-1}$ gives $\beta(K) = K$. So $K$ is characteristic in $G'$.
+
+  Now $G'$ is normal in $G$, and a characteristic subgroup of a normal subgroup is normal ([[grp.homs.characteristic-subgroup]]): for $g \in G$, conjugation by $g$ maps $G'$ onto itself, so it restricts to an automorphism of $G'$, which maps $K$ onto $K$. So $K \trianglelefteq G$. $\blacksquare$
+
+  The hypothesis "cyclic" cannot be weakened to "abelian": in $A_4$, $A_4' = V_4$ is abelian, but its subgroup $\lbrace e, (1\,2)(3\,4) \rbrace$ is not normal in $A_4$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 619
+  last: 638
+solves: x.grp.solvable.derived-series.11
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.characteristic-subgroup
+- grp.solvable.derived-series-functorial
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The same move gives that each $G^{(i)}$ is normal in [[grp.solvable.derived-series-functorial]], and
+    it is the first step in proving that a minimal normal subgroup of a solvable group is abelian ([[grp.solvable.minimal-normal-elementary-abelian]]).
+    Groups with $G'$ cyclic include the dihedral groups, where $D_n' = \langle r^2 \rangle$.

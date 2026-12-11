@@ -1,0 +1,32 @@
+id: x.grp.cosets.lagrange.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $1, 2, 3, 5, 6, 10, 15, 30$. (b) No. (c) Yes: $\mathbb{Z}/30$.
+
+  (a) By [[grp.cosets.lagrange]], the order of a subgroup divides $30$, and the divisors of $30$ are the eight numbers listed. Lagrange's theorem allows these and no others; it does not say that each of them occurs in $G$. In the cyclic group $\mathbb{Z}/30$ each of them does occur, since a cyclic group has a subgroup of every order dividing its order ([[grp.foundations.subgroups-of-cyclic]]). Whether every group of order $30$ has subgroups of all eight orders is a further question, which Lagrange's theorem does not settle; it is taken up in [[grp.classification.order-30]].
+
+  (b) The order of an element divides $30$ ([[grp.cosets.order-of-element-divides]]), and $4$ does not divide $30$, so no group of order $30$ has an element of order $4$.
+
+  (c) In the cyclic group $\mathbb{Z}/30$, the residue $2$ has order $30 / \gcd(30, 2) = 15$ ([[grp.foundations.order-of-power]]).
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 334
+  last: 356
+solves: x.grp.cosets.lagrange.01
+techniques: []
+references:
+- grp.classification.order-30
+- grp.classification.order-up-to-15
+- grp.cosets.lagrange
+- grp.cosets.order-of-element-divides
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the divisors of $30$ off Lagrange's theorem and its corollary,
+    and gives one example for the last part.
+  related_uses:
+  - Listing the orders that Lagrange's theorem allows and then deciding which occur is the first step
+    of [[grp.classification.order-30]] and of every classification of groups of a given order ([[grp.classification.order-up-to-15]]).

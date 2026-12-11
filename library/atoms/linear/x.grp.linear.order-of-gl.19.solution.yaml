@@ -1,0 +1,44 @@
+id: x.grp.linear.order-of-gl.19.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *Reduced row echelon form.* A $k \times n$ matrix $R$ of rank $k$ is in reduced row echelon form when there are columns $j_1 < j_2 < \dots < j_k$ (the pivots) such that row $i$ has a $1$ in column $j_i$ and zeros in all columns before $j_i$, and each pivot column has zeros in every row but its own. By the fact quoted, the $k$-dimensional subspaces correspond one to one with such matrices. Sort them by their pivot set $J = \lbrace j_1 < \dots < j_k \rbrace$.
+
+  *Counting one pivot set.* In row $i$ the entries are forced in columns $j < j_i$ (zero), in column $j_i$ (one) and in the pivot columns $j_{i+1}, \dots, j_k$ (zero). The remaining entries of row $i$, in the non-pivot columns after $j_i$, are free, and there are
+
+  $$\lambda_i = (n - j_i) - (k - i)$$
+
+  of them: $n - j_i$ columns after $j_i$, of which $k - i$ are pivot columns. Every choice of the free entries gives a matrix in reduced row echelon form with pivot set $J$, so there are $q^{\lambda_1 + \dots + \lambda_k}$ of them.
+
+  *Pivot sets and sequences.* Since $j_{i+1} \ge j_i + 1$, $\lambda_i - \lambda_{i+1} = j_{i+1} - j_i - 1 \ge 0$. Also $\lambda_1 = n - k - (j_1 - 1) \le n - k$, since $j_1 \ge 1$, and $\lambda_k = n - j_k \ge 0$. Conversely, given $n - k \ge \lambda_1 \ge \dots \ge \lambda_k \ge 0$, put $j_i = n - k + i - \lambda_i$; then $j_{i+1} - j_i = 1 + \lambda_i - \lambda_{i+1} \ge 1$, $j_1 \ge 1$ and $j_k \le n$, and this inverts the previous rule. So pivot sets correspond one to one with the sequences $\lambda$, and summing over pivot sets gives the formula.
+
+  *Consequences.* The right side is a sum of powers of $q$, so a polynomial with non-negative integer coefficients: the coefficient of $q^m$ is the number of sequences $\lambda$ with $\lambda_1 + \dots + \lambda_k = m$. At $q = 1$ every term is $1$, and the number of terms is the number of pivot sets, the $k$-element subsets of $\lbrace 1, \dots, n \rbrace$, which is $\binom{n}{k}$. The largest exponent is $k(n-k)$, reached only by $\lambda_1 = \dots = \lambda_k = n - k$, so the leading term is $q^{k(n-k)}$. $\blacksquare$
+
+  The leading term comes from the pivot set $J = \lbrace 1, \dots, k \rbrace$, the row spaces of the matrices $(I \mid X)$ with $X$ any $k \times (n-k)$ matrix: these are exactly the complements of $\langle e_{k+1}, \dots, e_n \rangle$, and Exercise 12 counted $q^{k(n-k)}$ of them. For $n = 4$, $k = 2$ the sequences give $1 + q + 2q^2 + q^3 + q^4$, which is $(q^2 + 1)(q^2 + q + 1)$ from Exercise 7.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 899
+  last: 928
+solves: x.grp.linear.order-of-gl.19
+techniques: []
+references:
+- grp.linear.bruhat
+- grp.linear.bruhat-cell-size
+annotations:
+  technique_note:
+  - None from the registry. Each subspace is given one normal form, and the normal forms are counted by
+    their shape.
+  related_uses:
+  - 'The pieces of this sum, the sets of subspaces with a given pivot set, are the orbits on $k$-dimensional
+    subspaces of the lower triangular group $B_n^-(\mathbb{F}_q)$, not of $B_n(\mathbb{F}_q)$: the pivot
+    set records the dimensions of $W \cap \langle e_j, \dots, e_n \rangle$, and $B_n^-(\mathbb{F}_q)$
+    is the stabiliser of the flag of these subspaces. It is the conjugate of $B_n(\mathbb{F}_q)$ by the
+    permutation matrix that reverses $e_1, \dots, e_n$, so its orbits are the $B_n(\mathbb{F}_q)$-orbits
+    after the coordinates are read in reverse order, and they have the same sizes. For $n = 2$, $k = 1$,
+    $q = 2$ the pieces are $\lbrace \langle e_1 \rangle, \langle e_1 + e_2 \rangle \rbrace$ and $\lbrace
+    \langle e_2 \rangle \rbrace$, while the $B_2(\mathbb{F}_2)$-orbits are $\lbrace \langle e_1 \rangle
+    \rbrace$ and $\lbrace \langle e_2 \rangle, \langle e_1 + e_2 \rangle \rbrace$. This is a case of the
+    Bruhat decomposition [[grp.linear.bruhat]] with the cell sizes of [[grp.linear.bruhat-cell-size]];
+    the symmetry of Exercise 8 is the reflection of a $k \times (n-k)$ box of squares to an $(n-k) \times
+    k$ one.'

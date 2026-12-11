@@ -1,0 +1,37 @@
+id: grp.abelian.primary-decomposition.proof-split-off-one-prime
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof C of parts 1 and 2: split off one prime at a time.**
+
+  *Idea.* Coprime splitting, applied to the coprime pair of exponents $p_1^{e_1}$ and $q_1$, separates the $p_1$-part from the rest, which is a smaller group with one prime fewer.
+
+  Induction on the number $m$ of distinct primes dividing $|A|$. If $m = 0$, $A$ is trivial and there is nothing to prove. If $m = 1$, every element of $A$ has order dividing $n = p_1^{e_1}$ by Lagrange's theorem, so $A = A_{p_1}$, of order $p_1^{e_1}$.
+
+  Let $m \ge 2$ and write $p = p_1$, $e = e_1$, $q = q_1$. Every element satisfies $a^{p^e q} = a^n = e$, and $p^e$, $q$ are coprime. By [[grp.abelian.coprime-splitting]], applied with $p^e$ and $q$ in place of the two coprime integers named $m$ and $n$ in that theorem (here $m$ and $n$ keep their meaning in the present theorem), $A$ is the internal direct product of $A[p^e]$ and $B = A[q]$, of orders $p^e$ and $q$. Here $A[p^e] = A_p$ by [[grp.abelian.primary-component]].
+
+  $B$ is abelian of order $q = p_2^{e_2} \cdots p_m^{e_m}$, with $m - 1$ distinct primes, so by the induction hypothesis $B$ is the internal direct product of $B_{p_2}, \dots, B_{p_m}$ with $|B_{p_i}| = p_i^{e_i}$. Now $B_{p_i} = A_{p_i}$ for $i \ge 2$: the inclusion $B_{p_i} \subseteq A_{p_i}$ holds because $B \subseteq A$, and if $a \in A_{p_i}$ then its order is a power of $p_i$ dividing $n$, so it divides $p_i^{e_i}$, which divides $q$; so $a \in A[q] = B$ and $a \in B_{p_i}$.
+
+  Every $a \in A$ is uniquely $a_1 b$ with $a_1 \in A_{p_1}$ and $b \in B$, and every $b \in B$ is uniquely $a_2 \cdots a_m$ with $a_i \in B_{p_i} = A_{p_i}$. So every $a$ is $a_1 a_2 \cdots a_m$ with $a_i \in A_{p_i}$. For uniqueness, let $a_1 a_2 \cdots a_m = a_1' a_2' \cdots a_m'$ with $a_i, a_i' \in A_{p_i}$. For $i \ge 2$, $A_{p_i} = B_{p_i}$ lies in $B$, so $a_2 \cdots a_m$ and $a_2' \cdots a_m'$ both lie in $B$. Uniqueness of the expression $a_1 b$ gives $a_1 = a_1'$ and $a_2 \cdots a_m = a_2' \cdots a_m'$, and uniqueness in $B$ then gives $a_i = a_i'$ for every $i \ge 2$. This is part 1; part 2 was found along the way. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 269
+  last: 292
+cited_uses:
+- atom: grp.abelian.coprime-splitting
+  citation: '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
+- atom: grp.abelian.primary-component
+  citation: '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.primary-decomposition
+references:
+- grp.abelian.coprime-splitting
+- grp.abelian.primary-component
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Induction on the number of distinct primes dividing $|A|$.

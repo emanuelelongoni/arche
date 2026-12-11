@@ -1,0 +1,25 @@
+id: grp.abelian.finitely-generated-structure
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (structure of finitely generated abelian groups).** Let $G$ be a finitely generated abelian group.
+
+  1. The torsion subgroup $T(G)$ is finite, and $G$ has a subgroup $F$, free abelian of finite rank, with $G = T(G) \oplus F$ (internal direct sum). Every such $F$ is isomorphic to $G / T(G)$.
+  2. There are integers $s \ge 0$ and $r \ge 0$ and integers $1 < d_1 \mid d_2 \mid \cdots \mid d_r$ such that
+
+  $$G \;\cong\; \mathbb{Z}^s \times C_{d_1} \times C_{d_2} \times \cdots \times C_{d_r} .$$
+
+  The number $s$ is the rank of the free abelian group $G / T(G)$, called the *rank* of $G$, and $d_1, \dots, d_r$ are the invariant factors of the finite group $T(G)$ ([[grp.abelian.invariant-factors]]); both are determined by $G$ ([[grp.abelian.finitely-generated-invariants-unique]]).
+
+  *Hypotheses.* Finite generation is needed. $\mathbb{Q}$ is torsion-free and not free ([[grp.abelian.false-torsion-free-is-free]]), so it is not of this form; $\mathbb{Q}/\mathbb{Z}$ is a torsion group that is not finite. Without finite generation the torsion subgroup need not even be a direct summand: lesson 12 shows this for the product of the groups $C_p$ over all primes $p$ ([[grp.abelian.torsion-need-not-split]]). The subgroup $T(G)$ is determined by $G$; the complement $F$ is not ([[grp.abelian.false-complement-of-torsion-unique]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 223
+  last: 234
+references:
+- grp.abelian.false-complement-of-torsion-unique
+- grp.abelian.false-torsion-free-is-free
+- grp.abelian.finitely-generated-invariants-unique
+- grp.abelian.invariant-factors
+- grp.abelian.torsion-need-not-split

@@ -1,0 +1,26 @@
+id: x.grp.free.ping-pong.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** There are such words; one is $x\, y^{-1} x\, y\, x^{-1} y$ (six letters), another is $(x\, y^{-1} x)^4$ (twelve letters).
+
+  Compute $T L^{-1} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}$ and $T L^{-1} T = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = J$. Then $J^2 = -I$ and $J^4 = I$, so $(x\,y^{-1}x)^4$ has value $I$; written out it is $x\,y^{-1}x^2y^{-1}x^2y^{-1}x^2y^{-1}x$, which is reduced.
+
+  Also $L^{-1} T = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$ and $L^{-1} T L^{-1} = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = J$ as well. So $T L^{-1} T = L^{-1} T L^{-1}$, and $T L^{-1} T \cdot (L^{-1} T L^{-1})^{-1} = T L^{-1} T\, L\, T^{-1} L = I$: the word $x\,y^{-1}x\,y\,x^{-1}y$ is reduced and has value $I$. (A search by machine finds no shorter one.)
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 776
+  last: 793
+solves: x.grp.free.ping-pong.02
+techniques: []
+references:
+- grp.free.false-unipotent-pair-is-free
+- grp.free.sanov-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution multiplies matrices and reads off the order of a product.
+  related_uses:
+  - 'This is the witness of [[grp.free.false-unipotent-pair-is-free]]. A third relation, $(T L^{-1})^6
+    = I$, comes from the trace of $T L^{-1}$ (Exercise 18). For the squares $T^2, L^2$ no such word exists:
+    [[grp.free.sanov-subgroup]].'

@@ -1,0 +1,18 @@
+id: grp.foundations.generators-of-cyclic
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the generators of a cyclic group).** Let $G = \langle g \rangle$ be a cyclic group with generator $g$.
+
+  1. *Finite order.* Suppose $g$ has finite order $n$, so that $G$ has $n$ elements. For every integer $k$, the element $g^k$ generates $G$ if and only if $\gcd(k, n) = 1$. The generators of $G$ are the elements $g^k$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$; these are pairwise different, so $G$ has exactly $\varphi(n)$ generators. In the language of generating sets: the one-element subsets of $G$ that generate $G$ are exactly the sets $\lbrace g^k \rbrace$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$, and there are $\varphi(n)$ of them.
+  2. *Infinite order.* Suppose $g$ has infinite order. Then $g^k$ generates $G$ if and only if $k = 1$ or $k = -1$. So $G$ has exactly two generators, $g$ and $g^{-1}$, and exactly two one-element generating sets, $\lbrace g \rbrace$ and $\lbrace g^{-1} \rbrace$.
+
+  Every element of $G$ is a power of $g$, so the lists in parts 1 and 2 are lists of all the generators, not only of those among some powers. For $n = 1$, part 1 says that $C_1 = \lbrace e \rbrace$ has the one generator $e = g^0$, and indeed $\gcd(0, 1) = 1$ and $\varphi(1) = 1$. For $n = 2$ the one generator is $g$, since $g^{-1} = g$. Part 2 is [[x.grp.foundations.cyclic-groups.04]] and part 3 of [[grp.foundations.order-of-power-infinite]], restated so that one theorem covers both cases; Proof B below proves both parts by one argument.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 119
+  last: 126
+references:
+- grp.foundations.order-of-power-infinite
+- x.grp.foundations.cyclic-groups.04

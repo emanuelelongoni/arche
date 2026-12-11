@@ -1,0 +1,44 @@
+id: x.grp.homs.first-isomorphism.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $F(r) = (-1, -1)$, $F(s) = (1, -1)$, $F(r^2) = (1, 1)$, $F(rs) = (-1, 1)$. (b) $\ker F = \lbrace e, r^2 \rbrace$ and $F$ is surjective. (c) $V_4$.
+
+  (a) The diagonals join corners $1, 3$ and corners $2, 4$. One pair of opposite sides consists of the sides $12$ and $34$, the other of the sides $23$ and $41$.
+
+  - $r$ sends the diagonal $13$ to $24$, and the side $12$ to the side $23$: it exchanges the diagonals and exchanges the pairs. $F(r) = (-1, -1)$.
+  - $s = (2\,4)$ fixes corners $1$ and $3$ and swaps $2$ and $4$, so it sends each diagonal to itself; it sends the side $12$ to the side $14$, so it exchanges the pairs. $F(s) = (1, -1)$.
+  - $r^2 = (1\,3)(2\,4)$ sends each diagonal to itself and sends the side $12$ to the side $34$, which is in the same pair. $F(r^2) = (1, 1)$.
+  - $rs = (1\,2)(3\,4)$ (apply $s$ first) sends the diagonal $13$ to $24$ and sends the side $12$ to itself. $F(rs) = (-1, 1)$.
+
+  (b) A symmetry of the square permutes the two diagonals, and the symmetry $gh$ exchanges them exactly when one of $g$, $h$ does and the other does not. That is the statement $\delta(gh) = \delta(g)\delta(h)$. The same holds for $\mu$ and the two pairs of sides. A map into a direct product whose two components are homomorphisms is a homomorphism, so $F$ is one. By (a) the four values $(1,1)$, $(-1,-1)$, $(1,-1)$, $(-1,1)$ are all taken, so $F$ is surjective. By [[grp.homs.order-of-image]] the kernel has $8/4 = 2$ elements; it contains $e$ and, by (a), $r^2$. So $\ker F = \lbrace e, r^2 \rbrace$.
+
+  (c) The centre of $D_4$ is $\lbrace e, r^2 \rbrace$ ([[grp.zoo.d4]]), which is the kernel of $F$. By [[grp.homs.first-isomorphism]], $D_4/Z(D_4) \cong \lbrace 1, -1 \rbrace \times \lbrace 1, -1 \rbrace$, a group of order $4$ in which every square is the identity: the Klein four-group $V_4$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 657
+  last: 687
+solves: x.grp.homs.first-isomorphism.05
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.homs.order-of-image
+- grp.products.subdirect-product
+- grp.zoo.d4
+- tech.identify-a-quotient-by-a-surjection
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - The same quotient appears as the group of inner automorphisms of $D_4$ ([[grp.homs.inner-automorphisms]]).
+    It could not have been cyclic, by [[grp.cosets.quotient-by-centre-cyclic]]. Mapping a group to a product
+    of small groups, one factor for each thing it permutes, and reading the kernel as an intersection,
+    is the method of [[grp.products.subdirect-product]].

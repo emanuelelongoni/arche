@@ -1,0 +1,30 @@
+id: grp.free.rows-closed-test.proof-evaluate-at-the-identity
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the rows test.**
+
+  *Idea.* If the composite of rows $a$ and $b$ is some row $c$, apply both to $e$ to find $c = ab$; the equation $\lambda_a \circ \lambda_b = \lambda_{ab}$ is the associative law with the third element free.
+
+  Suppose the operation is associative. For $a, b, x \in M$, $(\lambda_a \circ \lambda_b)(x) = a(bx) = (ab)x = \lambda_{ab}(x)$, so $\lambda_a \circ \lambda_b = \lambda_{ab}$.
+
+  Conversely, let $a, b \in M$ and suppose $\lambda_a \circ \lambda_b = \lambda_c$. Apply both sides to $e$: on the left, $a(be) = ab$, because $e$ is a right identity; on the right, $ce = c$. So $c = ab$, and $\lambda_a \circ \lambda_b = \lambda_{ab}$ says $a(bx) = (ab)x$ for every $x \in M$. As $a$ and $b$ were arbitrary, the operation is associative. $\blacksquare$
+
+
+  The test only needs $e$ to be a right identity. It is not a quicker check than testing all triples, since composing $n^2$ pairs of rows costs $n^3$ look-ups. Its use is the picture it gives. That a set of maps closed under composition is associative is nothing more than the associativity of composition, and Proof A below relies on exactly that. The rows test is the converse: an operation with an identity is associative only if it is composition of maps in disguise, the row of $ab$ being the composite of the rows of $a$ and $b$.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 291
+  last: 304
+cited_uses:
+- atom: grp.foundations.binary-operation
+  citation: '[[grp.foundations.binary-operation]].'
+legacy_target: grp.free.rows-closed-test
+references:
+- grp.foundations.binary-operation
+annotations:
+  uses_note:
+  - '[[grp.foundations.binary-operation]].'
+  packaging:
+  - Direct, in both directions.

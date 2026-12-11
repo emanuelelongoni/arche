@@ -1,0 +1,27 @@
+id: x.grp.linear.projective-line.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) Not for $\mathbb{F}_5$. Yes for $\mathbb{F}_7$, by the matrix with rows $(3, 0), (0, 5)$ or by its negative, with rows $(4, 0), (0, 2)$; these are the only two matrices of determinant $1$ that act as $z \mapsto 2z$. (b) $q = 4$: one orbit of $60$ triples. $q = 5$: two orbits of $60$. $q = 7$: two orbits of $168$.
+
+  (a) The only element of $PGL_2(F)$ sending $(0, 1, \infty)$ to $(0, 2, \infty)$ is $z \mapsto 2z$ (it does, and there is only one by [[grp.linear.pgl2-sharply-three-transitive]]), with matrix rows $(2, 0), (0, 1)$ and determinant $2$. By [[grp.linear.psl2-two-transitive]] the triples share a $PSL_2$-orbit exactly when $2$ is a square. The squares of $\mathbb{F}_5^\ast$ are $1, 4$, so not over $\mathbb{F}_5$. In $\mathbb{F}_7$, $3^2 = 9 = 2$, so yes: dividing the matrix by $3$ (that is, multiplying by $3^{-1} = 5$) gives rows $(10, 0), (0, 5) = (3, 0), (0, 5)$, of determinant $15 = 1$, and it acts by $z \mapsto 3z/5 = 3 \cdot 3 z = 2z$. The matrices representing $z \mapsto 2z$ are $\nu$ times rows $(2, 0), (0, 1)$, of determinant $2\nu^2$, which is $1$ exactly when $\nu^2 = 4$, that is $\nu = 2$ or $\nu = 5$; $\nu = 5$ gives the matrix above and $\nu = 2$ its negative.
+
+  (b) The number of ordered triples is $(q+1)q(q-1)$: $60$, $120$, $336$. By [[grp.linear.psl2-two-transitive]], for $q$ even $PSL_2(\mathbb{F}_q) = PGL_2(\mathbb{F}_q)$ is transitive on them, and for $q$ odd there are two orbits of $(q+1)q(q-1)/2$ triples each.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 550
+  last: 570
+solves: x.grp.linear.projective-line.05
+techniques: []
+references:
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.psl-inside-pgl
+- grp.linear.psl2-two-transitive
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies the determinant test of [[grp.linear.psl2-two-transitive]];
+    part (b) reads the counts off its statement 4.
+  related_uses:
+  - The same group $F^\ast/(F^\ast)^2$ is the quotient of $PGL_2(F)$ by $PSL_2(F)$ in [[grp.linear.psl-inside-pgl]];
+    Exercise 13 is an argument that forgets the test.

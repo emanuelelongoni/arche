@@ -1,0 +1,43 @@
+id: grp.abelian.free-abelian-universal-property.proof-coordinates
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the theorem on homomorphisms: read off the coordinates.**
+
+  *Idea.* Every element of $F$ has unique coordinates with respect to $B$, so the formula for $f$ defines a map; commutativity of $A$ makes it additive; and a homomorphism is fixed by its values on a generating set.
+
+  *Existence.* Let $x \in F$. Since $B$ is a basis, $x = \sum_{b} c_b\, b$ for exactly one family of integers $c_b$, all but finitely many $0$ ([[grp.abelian.free-abelian-group]], equivalent form). So $f(x) = \sum_b c_b\, \varphi(b)$ is a well-defined element of $A$; the sum is finite. If also $y = \sum_b d_b\, b$, then $x + y = \sum_b (c_b + d_b)\, b$, since $F$ is abelian and the terms can be collected; by uniqueness this is *the* expression of $x + y$. Hence
+
+  $$f(x + y) = \sum_b (c_b + d_b)\, \varphi(b) = \sum_b c_b\, \varphi(b) + \sum_b d_b\, \varphi(b) = f(x) + f(y),$$
+
+  where the middle step regroups a finite sum in $A$, which is allowed because $A$ is abelian. So $f$ is a homomorphism, and $f(b) = \varphi(b)$ because the expression of $b$ has coefficient $1$ at $b$ and $0$ elsewhere.
+
+  *Uniqueness.* Let $g : F \to A$ be a homomorphism with $g(b) = \varphi(b)$ for all $b \in B$. The set of $x \in F$ with $f(x) = g(x)$ is a subgroup of $F$, since both are homomorphisms, and it contains $B$, which generates $F$. So it is all of $F$ ([[tech.check-on-generators]]), and $g = f$.
+
+  *Consequence 1.* $\theta$ is the homomorphism given by the theorem for the basis $e_1, \dots, e_n$ of $\mathbb{Z}^n$ and $\varphi(e_i) = b_i$. It is onto because $b_1, \dots, b_n$ generate $F$, and its kernel is $\lbrace 0 \rbrace$ because $k_1 b_1 + \cdots + k_n b_n = 0$ forces every $k_i = 0$ by independence.
+
+  *Consequence 2.* Let $f : F \to F'$ be the homomorphism extending $\beta$ and $f' : F' \to F$ the one extending $\beta^{-1}$. Then $f' \circ f : F \to F$ is a homomorphism that fixes every $b \in B$, and so is the identity of $F$; by the uniqueness just proved, with $A = F$ and $\varphi$ the inclusion of $B$, they are equal. In the same way $f \circ f'$ is the identity of $F'$. So $f$ is an isomorphism. $\blacksquare$
+
+
+  This lesson gives one proof of this theorem. It is the definition of a basis put to work, and every proof of it reads off coordinates in some form; a proof through $\mathbb{Z}^n$ and part 3 of [[grp.abelian.product-of-cyclics-covers]] would first need consequence 1, which is proved from the theorem.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 191
+  last: 212
+cited_uses:
+- atom: grp.abelian.free-abelian-group
+  citation: '[[grp.abelian.free-abelian-group]] (the equivalent form), [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.abelian.free-abelian-group]] (the equivalent form), [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.abelian.free-abelian-universal-property
+references:
+- grp.abelian.free-abelian-group
+- grp.abelian.product-of-cyclics-covers
+- grp.foundations.generated-subgroup
+- tech.check-on-generators
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-group]] (the equivalent form), [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct construction, then uniqueness by agreement on a generating set.

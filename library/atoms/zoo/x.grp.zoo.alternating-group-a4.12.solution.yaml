@@ -1,0 +1,28 @@
+id: x.grp.zoo.alternating-group-a4.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) **True.** Let $\varphi$ be an automorphism. If $h = g k g^{-1}$ then $\varphi(h) = \varphi(g) \varphi(k) \varphi(g)^{-1}$, so $\varphi$ maps the class of $k$ into the class of $\varphi(k)$. The same holds for $\varphi^{-1}$, so $\varphi$ maps the class of $k$ onto the class of $\varphi(k)$.
+
+  (b) **False.** Conjugation by the odd permutation $(1\,2)$ maps $A_4$ to itself (it is normal in $S_4$), so it is an automorphism of $A_4$. By relabelling it sends $(1\,2\,3)$ to $(2\,1\,3) = (1\,3\,2)$. These two lie in different classes of $A_4$: the class of $(1\,2\,3)$ has 4 elements, $(1\,2\,3)$ and its conjugates by $a, b, c$, which are $(1\,4\,2), (1\,3\,4), (2\,4\,3)$, and $(1\,3\,2)$ is not among them. So this automorphism moves a class to a different class, and in particular it is not inner.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 780
+  last: 795
+solves: x.grp.zoo.alternating-group-a4.12
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]]: the conjugate of a cycle is found by applying the conjugating
+    permutation to its entries.'
+references:
+- grp.zoo.a5
+- grp.zoo.dn
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]]: the conjugate of a cycle is found by applying the conjugating
+    permutation to its entries.'
+  related_uses:
+  - Relabelling also produces the outer automorphisms of the dihedral groups ([[grp.zoo.dn]]) and shows
+    that conjugation by a transposition is an automorphism of $A_5$ that is not inner ([[grp.zoo.a5]]).

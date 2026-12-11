@@ -1,0 +1,43 @@
+id: grp.nilpotent.central-series.proof-squeeze-any-central-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the theorem: squeeze an arbitrary central series.**
+
+  *Idea.* The upper series climbs as fast as any central series can, and the lower series descends as fast as any can. One induction upwards and one downwards put an arbitrary central series between them; then each of the two series is fed to the other as the arbitrary one.
+
+  *Part 1, upwards.* Induct on $i$. For $i = 0$, $G_0 = 1 = Z_0$. Suppose $G_i \le Z_i$ for some $i < n$, and let $x \in G_{i+1}$ and $g \in G$. Then $[x, g] \in [G_{i+1}, G] \le G_i \le Z_i$, so $x \in Z_{i+1}$ by the element criterion ([[grp.nilpotent.upper-central-series]], part 2). Hence $G_{i+1} \le Z_{i+1}$.
+
+  *Part 1, downwards.* Induct on $i$. For $i = 0$, $\gamma_1 = G = G_n$. Suppose $\gamma_{i+1} \le G_{n-i}$ for some $i < n$. Then, by (C5) and the defining condition of a central series at the index $n - i - 1$,
+
+  $$\gamma_{i+2} = [\gamma_{i+1}, G] \le [G_{n-i}, G] \le G_{n-i-1} .$$
+
+  *Part 2.* Suppose $Z_c = G$. By parts 1 and 2 of [[grp.nilpotent.upper-central-series]], $1 = Z_0 \le Z_1 \le \cdots \le Z_c = G$ is a chain of subgroups with $[Z_{i+1}, G] \le Z_i$, that is a central series of length $c$. The downward half of part 1, applied to it with $n = c$ and $i = c$, gives $\gamma_{c+1} \le Z_0 = 1$. Conversely, suppose $\gamma_{c+1} = 1$, and put $G_i = \gamma_{c+1-i}$ for $0 \le i \le c$. Then $G_0 = \gamma_{c+1} = 1$, $G_c = \gamma_1 = G$, $G_i \le G_{i+1}$ because the lower series descends ([[grp.nilpotent.lower-central-series]], part 1), and $[G_{i+1}, G] = [\gamma_{c-i}, G] = \gamma_{c+1-i} = G_i$. So this is a central series of length $c$, and the upward half of part 1 gives $G = G_c \le Z_c$.
+
+  *Part 3.* If $G$ has a central series of length $n$, the upward half of part 1 with $i = n$ gives $G = G_n \le Z_n$. Together with part 2 this proves the three conditions equivalent, and part 2 shows that the least $c$ with $Z_c = G$ is the least $c$ with $\gamma_{c+1} = 1$. A central series of length $n$ forces $Z_n = G$, so $n \ge c$; and the upper series is a central series of length $c$, as shown in part 2; so $c$ is the least length. Both series of length $c$ are central series, by part 2. Finally, for a central series $(G_i)$ of length $c$, the upward half gives $G_i \le Z_i$, and the downward half with $n = c$, applied at the index $c - i$, gives $\gamma_{c-i+1} \le G_i$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 220
+  last: 237
+cited_uses:
+- atom: grp.nilpotent.central-series-definition
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    (C5).'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    (C5).'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    (C5).'
+legacy_target: grp.nilpotent.central-series
+references:
+- grp.nilpotent.central-series-definition
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.upper-central-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    (C5).'
+  packaging:
+  - Two inductions on $i$, one up and one down; the rest is direct.

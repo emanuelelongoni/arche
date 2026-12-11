@@ -1,0 +1,31 @@
+id: x.grp.sylow.counting-elements.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $24$ elements of order $5$; $n_5 = 6$. (b) $20$ elements of order $3$; $n_3 = 10$. (c) The Sylow $2$-subgroups have order $8$, not a prime, and they overlap.
+
+  (a) The order of a permutation is the least common multiple of its cycle lengths, so the elements of order $5$ in $S_5$ are the $5$-cycles. A $5$-cycle can be written starting from the point $1$, and the other four points then follow in any of $4! = 24$ orders, so there are $24$. Since $|S_5| = 120 = 5 \cdot 24$, the prime $5$ divides the order once, and [[grp.sylow.elements-of-order-p]] gives $24 = 4 n_5$, so $n_5 = 6$.
+
+  (b) An element of order $3$ has cycle lengths with least common multiple $3$, so it is a $3$-cycle; a permutation of type $3 + 2$ has order $6$. There are $\binom{5}{3} = 10$ ways to choose the three points and $2$ cyclic orders on them, so $20$ elements of order $3$. Since $120 = 3 \cdot 40$ with $3 \nmid 40$, $20 = 2 n_3$ and $n_3 = 10$.
+
+  (c) Here $|S_5| = 2^3 \cdot 15$. If different Sylow $2$-subgroups met only in $e$, the $55$ elements would split into blocks of $7$, but $7 \nmid 55$. They do not split that way because two subgroups of order $8$ can share a subgroup of order $2$ or $4$ (the false statement on overlapping Sylow subgroups, above). In fact $n_2(S_5) = 15$, and $15 \times 7 = 105$ is far more than $55$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 463
+  last: 488
+solves: x.grp.sylow.counting-elements.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.sylow.eg-a5
+- grp.sylow.elements-of-order-p
+- grp.sylow.sylow-of-sp
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The same division gives $n_5(A_5) = 6$ and $n_3(A_5) = 10$ in [[grp.sylow.eg-a5]], and $n_p(S_p) =
+    (p - 2)!$ in [[grp.sylow.sylow-of-sp]].

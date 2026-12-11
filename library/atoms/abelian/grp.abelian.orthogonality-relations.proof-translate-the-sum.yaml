@@ -1,0 +1,32 @@
+id: grp.abelian.orthogonality-relations.proof-translate-the-sum
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the orthogonality relations: translate the sum.**
+
+  *Idea.* Multiplying a sum over a group by one non-trivial value permutes its terms, so the sum equals a multiple of itself different from itself, and is $0$.
+
+  *Relation 1.* If $\chi = 1$, each term is $1$ and the sum is $|G|$. Otherwise choose $h \in G$ with $\chi(h) \ne 1$, and let $S = \sum_{g \in G} \chi(g)$. The map $g \mapsto hg$ is a bijection of $G$ onto itself, with inverse $g \mapsto h^{-1} g$, so $S = \sum_{g \in G} \chi(hg) = \chi(h) \sum_{g \in G} \chi(g) = \chi(h) S$. Hence $(\chi(h) - 1) S = 0$, and $S = 0$. Commutativity was not used.
+
+  *Relation 2.* If $g = e$, each term is $1$ and there are $|\widehat{G}| = |G|$ terms (part 3 of [[grp.abelian.character-extension]]). Otherwise, by part 4 of that theorem, some $\psi \in \widehat{G}$ has $\psi(g) \ne 1$. The map $\chi \mapsto \psi\chi$ is a bijection of $\widehat{G}$ onto itself, so $T = \sum_{\chi} \chi(g)$ satisfies $T = \sum_\chi (\psi\chi)(g) = \psi(g) T$, and $T = 0$.
+
+  *Relation 3.* By part 2 of [[grp.abelian.character]], $\chi(g)\overline{\psi(g)} = \chi(g)\psi(g)^{-1} = (\chi\psi^{-1})(g)$, and $\chi\psi^{-1} = 1$ exactly when $\chi = \psi$; apply relation 1 to $\chi\psi^{-1}$. Likewise $\chi(g)\overline{\chi(h)} = \chi(g)\chi(h^{-1}) = \chi(g h^{-1})$, and $g h^{-1} = e$ exactly when $g = h$; apply relation 2 to $g h^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 420
+  last: 433
+cited_uses:
+- atom: grp.abelian.character
+  citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]] (parts 3 and 4).'
+- atom: grp.abelian.character-extension
+  citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]] (parts 3 and 4).'
+legacy_target: grp.abelian.orthogonality-relations
+references:
+- grp.abelian.character
+- grp.abelian.character-extension
+annotations:
+  uses_note:
+  - '[[grp.abelian.character]], [[grp.abelian.character-extension]] (parts 3 and 4).'
+  packaging:
+  - Direct.

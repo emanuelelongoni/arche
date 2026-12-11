@@ -1,0 +1,13 @@
+id: grp.cosets.eg-lattice-index
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (a subgroup of $\mathbb{Z} \times \mathbb{Z}$).** Let $L$ be the subgroup of $\mathbb{Z}^2$, under addition, consisting of the integer combinations $a(2, 1) + b(1, 3)$. Solving $x = 2a + b$, $y = a + 3b$ gives $a = (3x - y)/5$ and $b = (2y - x)/5$, and when $y \equiv 3x \pmod 5$ both are integers, because then $2y - x \equiv 5x \equiv 0$. Conversely, if $(x, y) \in L$ then $a = (3x - y)/5$ is an integer, since this solution of the two equations is the only one, so $y \equiv 3x \pmod 5$. (Or: both spanning vectors satisfy the congruence, $1 \equiv 6$ and $3 \equiv 3$, and the pairs satisfying it form a subgroup.) So
+  $$L = \lbrace (x, y) \in \mathbb{Z}^2 : y \equiv 3x \pmod 5 \rbrace ,$$
+  and $(x, y) + L = (x', y') + L$ exactly when $y - 3x \equiv y' - 3x' \pmod 5$. There are five cosets, one for each residue of $y - 3x$, and the points $(0,0), (1,0), (2,0), (3,0), (4,0)$ form a transversal, since $y - 3x$ takes the residues $0, 2, 4, 1, 3$ on them. So $[\mathbb{Z}^2 : L] = 5 = |2 \cdot 3 - 1 \cdot 1|$. Exercise 18 shows that the index is always the absolute value of this determinant when it is not $0$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 273
+  last: 277
+references: []

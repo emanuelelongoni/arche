@@ -1,0 +1,47 @@
+id: grp.extensions.count-classes-on-a-middle-group.proof-free-action-and-cosets
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the count of classes on one middle group.**
+
+  *Idea.* The extensions on a fixed $(G, K)$ are the ways of naming $K$ as $N$ and $G/K$ as $Q$. The group $\operatorname{Aut}(K) \times \operatorname{Aut}(G/K)$ moves these names around freely and transitively, and an equivalence is an automorphism of $G$ acting on the names through $\rho$. So classes are orbits of a subgroup of a group acting on itself, that is cosets.
+
+  Let $X$ be the set of extensions $(G, \iota, \pi)$ of $N$ by $Q$ with middle group $G$ and $\iota(N) = K$. Let $q_K \colon G \to G/K$ be the quotient map and $P = \operatorname{Aut}(K) \times \operatorname{Aut}(G/K)$.
+
+  *Step 1: what an element of $X$ is.* For $(G, \iota, \pi) \in X$, $\iota$ is an isomorphism from $N$ onto $K$ (followed by the inclusion), and $\pi$ is a surjection with kernel $K$, so $\pi = \bar\pi \circ q_K$ for exactly one isomorphism $\bar\pi \colon G/K \to Q$ ([[grp.homs.first-isomorphism]]). Conversely an isomorphism $j \colon N \to K$ and an isomorphism $b \colon G/K \to Q$ give the element $(G, j, b \circ q_K)$ of $X$. As $N \cong K$ and $Q \cong G/K$, $X$ is not empty.
+
+  *Step 2: $P$ acts on $X$ freely and transitively.* Define $(a, b) \cdot (G, \iota, \pi) = (G,\ a \circ \iota,\ \bar\pi \circ b^{-1} \circ q_K)$. By Step 1 this lies in $X$. The identity of $P$ fixes every element of $X$, and $(a, b) \cdot ((a', b') \cdot E) = (aa', bb') \cdot E$ by composing, so this is an action. Given $E_1 = (G, \iota_1, \bar\pi_1 q_K)$ and $E_2 = (G, \iota_2, \bar\pi_2 q_K)$ in $X$, the equation $(a, b) \cdot E_1 = E_2$ says $a \iota_1 = \iota_2$ and $\bar\pi_1 b^{-1} = \bar\pi_2$, which hold for exactly one pair: $a = \iota_2 \iota_1^{-1}$ (with $\iota_1, \iota_2$ read as isomorphisms $N \to K$) and $b = \bar\pi_2^{-1} \bar\pi_1$.
+
+  *Step 3: equivalences are the action of $\rho(\operatorname{Aut}(G)_K)$.* The map $\rho$ is a homomorphism, since restricting to $K$ and inducing on $G/K$ both respect composition; so $H = \rho(\operatorname{Aut}(G)_K)$ is a subgroup of $P$. Let $E_1, E_2 \in X$ and let $\theta$ be a morphism from $E_1$ to $E_2$. By [[grp.extensions.equivalence-is-isomorphism]] $\theta$ is an automorphism of $G$, and $\theta(K) = \theta(\iota_1(N)) = \iota_2(N) = K$, so $\theta \in \operatorname{Aut}(G)_K$. The condition $\theta \iota_1 = \iota_2$ reads $\theta|_K \circ \iota_1 = \iota_2$. Since $q_K \circ \theta = \bar\theta \circ q_K$, the condition $\pi_2 \theta = \pi_1$ reads $\bar\pi_2 \bar\theta q_K = \bar\pi_1 q_K$, and as $q_K$ is surjective this is $\bar\pi_2 = \bar\pi_1 \bar\theta^{-1}$. Together: $E_2 = \rho(\theta) \cdot E_1$. Read backwards, the same computation shows that every $\theta \in \operatorname{Aut}(G)_K$ with $\rho(\theta) \cdot E_1 = E_2$ is a morphism from $E_1$ to $E_2$. So the equivalence classes in $X$ are the orbits of $H$ on $X$.
+
+  *Step 4: count.* Fix $E_0 \in X$. By Step 2, $x \mapsto x \cdot E_0$ is a bijection $P \to X$, and it carries left multiplication by $h \in H$ on $P$ to the action of $h$ on $X$. The orbits of $H$ acting on $P$ by left multiplication are the right cosets $Hx$, so there are $[P : H]$ classes. The isomorphisms $N \cong K$ and $Q \cong G/K$ give $|P| = |\operatorname{Aut}(N)|\,|\operatorname{Aut}(Q)|$ for finite groups, which is part 1.
+
+  *Part 2.* A self-equivalence of $E_0$ is, by Step 3, an element $\theta \in \operatorname{Aut}(G)_K$ with $\rho(\theta) \cdot E_0 = E_0$; the action is free, so this says $\rho(\theta) = 1$, that is $\theta \in \ker \rho$. Conversely every $\theta \in \ker \rho$ fixes $K$ pointwise and induces the identity on $G/K$, so it is a self-equivalence.
+
+  *Part 3.* Let $E' = (G', \iota', \pi')$ be an extension of $N$ by $Q$ and $\sigma \colon G' \to G$ an isomorphism with $\sigma(\iota'(N)) = K$. Then $E'' = (G, \sigma \iota', \pi' \sigma^{-1})$ lies in $X$: $\sigma\iota'$ is injective with image $K$, and $\pi'\sigma^{-1}$ is surjective with kernel $\sigma(\ker \pi') = K$. And $\sigma$ is a morphism from $E'$ to $E''$, since $\sigma \circ \iota' = \sigma\iota'$ and $(\pi' \sigma^{-1}) \circ \sigma = \pi'$. Next, a morphism between extensions on $G$ with images $K$ and $K'$ is, by [[grp.extensions.equivalence-is-isomorphism]], an automorphism of $G$ carrying $K$ onto $K'$. Finally, if $\varphi \in \operatorname{Aut}(G)$ carries $K$ to $K'$, it is (by the first sentence of this paragraph with $\sigma = \varphi$) an equivalence from each extension with image $K$ to one with image $K'$. So each class with middle group isomorphic to $G$ has a representative whose image of $N$ is the chosen subgroup in its $\operatorname{Aut}(G)$-orbit, and classes with images in different orbits are distinct. Summing part 1 over the chosen subgroups counts them all. $\blacksquare$
+
+
+  The parallel with [[grp.actions.orbit-stabiliser-finite-count]] is close: $P$ acts on $X$ simply transitively, the subgroup $\operatorname{Aut}(G)_K$ acts on $X$ through $\rho$, the orbits are the classes, and the stabiliser of every point is $\ker \rho$. Read as an orbit–stabiliser count for the finite group $\operatorname{Aut}(G)_K$, each class has $|\operatorname{Aut}(G)_K| / |\ker \rho| = |H|$ elements of $X$, and $X$ has $|P|$ elements, which gives $[P : H]$ again.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 278
+  last: 301
+cited_uses:
+- atom: grp.extensions.equivalence-is-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
+legacy_target: grp.extensions.count-classes-on-a-middle-group
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.extensions.equivalence-is-isomorphism
+- grp.homs.automorphism-group
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.homs.automorphism-group]].'
+  packaging:
+  - 'Direct: a bijection with a set of cosets.'

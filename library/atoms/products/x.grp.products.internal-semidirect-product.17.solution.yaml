@@ -1,0 +1,34 @@
+id: x.grp.products.internal-semidirect-product.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $C_4$: $2$. $V_4$: $8$. $S_3$: $5$. $Q_8$: $2$.
+
+  By the retraction criterion [[grp.products.semidirect-by-retraction]], idempotent endomorphisms correspond one to one to pairs $(N, H)$ with $G = N \rtimes H$. Two pairs, $(\lbrace e \rbrace, G)$ and $(G, \lbrace e \rbrace)$, exist in every group and give the identity and the trivial map. The others are the decompositions with both factors non-trivial.
+
+  - $C_4$ and $Q_8$ have none ([[grp.products.eg-no-decomposition]]): $0 + 2 = 2$.
+  - $V_4$: each of its three subgroups of order $2$ is normal and has the other two as complements: $6 + 2 = 8$.
+  - $S_3$: $A_3$ with three complements (Exercise 5): $3 + 2 = 5$. Concretely, for the complement $\langle t \rangle$ with $t$ a transposition, $r$ sends even permutations to $e$ and odd ones to $t$.
+
+  A direct check for $C_4$: an endomorphism is $x \mapsto kx$ for $k \in \lbrace 0, 1, 2, 3 \rbrace$, and it is idempotent when $k^2 \equiv k \pmod 4$, that is $k \in \lbrace 0, 1 \rbrace$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 943
+  last: 964
+solves: x.grp.products.internal-semidirect-product.17
+techniques: []
+references:
+- grp.products.aut-of-elementary-abelian
+- grp.products.eg-affine-maps
+- grp.products.eg-no-decomposition
+- grp.products.eg-triangular-by-diagonal
+- grp.products.semidirect-by-retraction
+annotations:
+  technique_note:
+  - None from the registry. The count is read off the bijection of [[grp.products.semidirect-by-retraction]].
+  related_uses:
+  - For $V_4$, viewed as a plane over $\mathbb{F}_2$, the six non-trivial idempotents are the projections
+    onto a line along another line, as in [[grp.products.aut-of-elementary-abelian]]; the triangular and
+    affine examples [[grp.products.eg-triangular-by-diagonal]], [[grp.products.eg-affine-maps]] were found
+    by writing down such an $r$.

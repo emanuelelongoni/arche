@@ -1,0 +1,34 @@
+id: x.grp.sylow.order-60-and-168.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** None exists.
+
+  Let $|G| = 60$ and suppose $G \not\cong A_5$. Then $G$ is not simple ([[grp.sylow.simple-of-order-60]]), so it has a normal subgroup $P$ of order $5$ ([[grp.sylow.order-60-several-sylow-5]]). Let $T$ be a subgroup of order $3$. Since $P$ is normal, each $t \in T$ gives an automorphism $x \mapsto txt^{-1}$ of $P$, and this is a homomorphism from $T$ to $\mathrm{Aut}(P)$. The group $\mathrm{Aut}(P)$ has order $4$ ([[grp.homs.aut-of-cyclic]]), and the image of $T$ has order dividing both $3$ and $4$, so it is trivial: every element of $T$ commutes with every element of $P$. So $P \le N_G(T)$, and $T \le N_G(T)$, so $15$ divides $|N_G(T)|$ and $n_3 = [G : N_G(T)]$ divides $4$. Hence $n_3 \in \lbrace 1, 4 \rbrace$, not $10$.
+
+  So a group of order $60$ is isomorphic to $A_5$ exactly when $n_3 = 10$, exactly when $n_5 = 6$. Both other values occur: $C_{60}$ has $n_3 = 1$ and $A_4 \times C_5$ has $n_3 = 4$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 482
+  last: 499
+solves: x.grp.sylow.order-60-and-168.05
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.narrow-the-sylow-count]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.narrow-the-sylow-count]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.sylow.order-60-several-sylow-5
+- grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
+- grp.sylow.order-pqr
+- grp.sylow.simple-of-order-60
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - The same move, conjugation on a normal subgroup of prime order with a small automorphism group, is
+    Proof B of [[grp.sylow.order-pqr]] and the semidirect-product proof [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]].

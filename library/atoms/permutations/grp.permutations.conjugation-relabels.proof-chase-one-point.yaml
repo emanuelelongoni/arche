@@ -1,0 +1,46 @@
+id: grp.permutations.conjugation-relabels.proof-chase-one-point
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that conjugation relabels.**
+
+  *Idea.* $\sigma\tau\sigma^{-1}$ undoes $\sigma$, applies $\tau$, and redoes $\sigma$. So it does to $\sigma(a)$ what $\tau$ does to $a$, with the answer renamed by $\sigma$.
+
+  *Part 1.* Let $c = (a_1\,\dots\,a_k)$, with indices read modulo $k$, so $c(a_i) = a_{i+1}$ and $c$ fixes every point outside $\lbrace a_1, \dots, a_k \rbrace$. Let $y$ be a point. If $y = \sigma(a_i)$ for some $i$, then $\sigma^{-1}(y) = a_i$, so
+
+  $$\sigma c \sigma^{-1}(y) = \sigma(c(a_i)) = \sigma(a_{i+1}).$$
+
+  If $y$ is not of the form $\sigma(a_i)$, then $\sigma^{-1}(y)$ is not one of $a_1, \dots, a_k$, so $c$ fixes it and $\sigma c \sigma^{-1}(y) = \sigma(\sigma^{-1}(y)) = y$. The points $\sigma(a_1), \dots, \sigma(a_k)$ are distinct because $\sigma$ is injective. So $\sigma c \sigma^{-1}$ sends $\sigma(a_i)$ to $\sigma(a_{i+1})$ for each $i$ and fixes every other point: it is the $k$-cycle $(\sigma(a_1)\,\dots\,\sigma(a_k))$.
+
+  *Part 2.* Conjugation by $\sigma$ respects products ([[grp.cosets.conjugation-preserves-structure]]): inserting $\sigma^{-1}\sigma = e$ between the factors,
+
+  $$\sigma c_1 c_2 \cdots c_r \sigma^{-1} = (\sigma c_1 \sigma^{-1})(\sigma c_2 \sigma^{-1}) \cdots (\sigma c_r \sigma^{-1}),$$
+
+  and each factor on the right is given by part 1.
+
+  *Part 3.* The support of the relabelled cycle $\sigma c_j \sigma^{-1}$ is $\sigma(\operatorname{supp} c_j)$. Since $\sigma$ is injective, disjoint sets have disjoint images, so the relabelled cycles are disjoint. They have the same lengths as $c_1, \dots, c_r$, and both $\tau$ and $\sigma\tau\sigma^{-1}$ fix the remaining points, of which there are equally many. By the uniqueness of the disjoint cycle decomposition ([[grp.permutations.cycle-decomposition]]), this product is the decomposition of $\sigma\tau\sigma^{-1}$, which therefore has the cycle type of $\tau$. $\blacksquare$
+
+
+  The writer knows no second proof with a different idea. Writing $\tau$ in two-line notation and applying $\sigma$ to both rows gives the two-line notation of $\sigma\tau\sigma^{-1}$; that is the same idea (if $\tau(a) = b$ then $\sigma\tau\sigma^{-1}(\sigma(a)) = \sigma(b)$) in another packaging.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 180
+  last: 203
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
+legacy_target: grp.permutations.conjugation-relabels
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.permutations.cycle
+- grp.permutations.cycle-decomposition
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
+  packaging:
+  - 'Direct: evaluate at every point.'

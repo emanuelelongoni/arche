@@ -1,0 +1,15 @@
+id: grp.homs.false-image-of-intersection.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $V_4 = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$, and let $f : V_4 \to C_2 = \lbrace e, c \rbrace$ send $e, ab \mapsto e$ and $a, b \mapsto c$. It is a homomorphism with kernel $\langle ab \rangle$ (it is the projection of $V_4$ onto $V_4/\langle ab \rangle$, followed by the isomorphism of that quotient with $C_2$). Take $A = \langle a \rangle$ and $B = \langle b \rangle$. Then $A \cap B = \lbrace e \rbrace$, so $f(A \cap B) = \lbrace e \rbrace$, while $f(A) = f(B) = C_2$.
+
+  *Where the argument fails.* An element $t$ of $f(A) \cap f(B)$ is $f(x)$ for some $x \in A$ and $f(y)$ for some $y \in B$, and nothing makes $x = y$. Here $t = c$, $x = a$, $y = b$. The step goes through when $A$ is a union of fibres, as in part 4 of [[grp.homs.image-preimage-set-rules]]: then $y$ itself lies in $A$. Here $A$ does not contain the kernel. Surjectivity does not help: this $f$ is onto.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 346
+  last: 354
+refutes: grp.homs.false-image-of-intersection
+references:
+- grp.homs.image-preimage-set-rules

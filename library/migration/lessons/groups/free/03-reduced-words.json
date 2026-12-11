@@ -1,0 +1,197 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.free.reduced-words",
+    "title": "Reduced words and why the reduced form is unique",
+    "cluster": "grp.free",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.free.word",
+        "reason": "Letters, formal inverses of letters and of words, and the value of a word in a group are taken from there; the solutions of Exercises 14 and 16 compare values of words in S_3 and in a matrix group."
+      },
+      {
+        "id": "grp.free.normal-form-set",
+        "reason": "Free equivalence is the relation \"joined by moves\" of that definition for an empty set of relations, and the connection between reduced words and sets of normal forms is drawn in the definition of free equivalence and in Connections."
+      },
+      {
+        "id": "grp.foundations.monoid",
+        "reason": "The theorem on the word monoid says that words under concatenation form a monoid, and Exercise 17 builds a monoid that is not a group from a rewriting rule."
+      },
+      {
+        "id": "grp.foundations.invertible-element",
+        "reason": "Statement 3 of the theorem on the word monoid says which words are invertible; the solution of Exercise 17 finds an element with a right inverse and no left inverse."
+      },
+      {
+        "id": "grp.foundations.symmetric-group-of-set",
+        "reason": "The action proof of uniqueness makes each letter a permutation of the set of reduced words and composes these permutations; the solution of Exercise 14 computes in S_3."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "Proof A remarks that its permutations of the set of reduced words become an action in the sense of that unit once the free group is available; the solution of Exercise 15 reads them so and shows that each of them preserves the tree of reduced words."
+      },
+      {
+        "id": "grp.foundations.group",
+        "reason": "The solutions of Exercises 14 and 16 compute values of words in a group, using only the group axioms."
+      },
+      {
+        "id": "grp.foundations.general-linear-group",
+        "reason": "Exercise 16 works with 2 x 2 integer matrices of determinant 1 under multiplication, and uses that they are invertible."
+      },
+      {
+        "id": "grp.free.cayley-graph",
+        "reason": "The theorem on the tree of reduced words and its proof use walks in a graph in the sense of that unit, traversed along labelled edges; the walk proof of uniqueness defines the walk of a word directly and draws it in that tree."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-normal-forms",
+      "tech.induct-on-word-length",
+      "tech.strengthen-the-statement-to-induct",
+      "tech.choose-an-extremal-object",
+      "tech.count-by-successive-choices",
+      "tech.detect-in-a-concrete-model",
+      "tech.play-ping-pong",
+      "tech.track-a-parity-invariant",
+      "tech.take-a-minimal-counterexample"
+    ],
+    "connections": [
+      {
+        "from": "grp.free.free-equivalence",
+        "rel": "specialises",
+        "to": "grp.free.normal-form-set",
+        "reason": "For an empty set of relations the only moves of that definition are insertions and deletions of a factor x x^-1 or x^-1 x, so \"u can be turned into v by moves\" is free equivalence; reduced words are then a set of normal forms in that sense, and the theorem on reduced forms adds that each word reaches only one of them."
+      },
+      {
+        "from": "grp.free.confluence-lemma",
+        "rel": "generalises",
+        "to": "grp.free.reduced-words",
+        "reason": "The removal system terminates, because every step shortens a word by two letters, and it is locally confluent by the diamond of the second proof; the lemma then gives the uniqueness of reduced forms, and it gives the normal forms a^m b^n of the sorting system and b^m a^n of Exercise 17 in the same way."
+      },
+      {
+        "from": "grp.free.reduced-words.proof-walk-in-the-tree",
+        "rel": "same-idea-as",
+        "to": "grp.free.reduced-words.proof-van-der-waerden-action",
+        "reason": "The walk proof lets each letter move a reduced word by appending at the right or cancelling the last letter, which is the action proof with the letters acting on the other side; the tree only draws it."
+      },
+      {
+        "from": "grp.free.reduced-words",
+        "rel": "same-idea-as",
+        "to": "grp.free.model-gives-lower-bound",
+        "reason": "Both show that different normal forms are different by finding a model in which they differ; in the action proof the model is the set of permutations of the reduced words, and in Exercise 16 it is a group of matrices."
+      },
+      {
+        "from": "grp.free.reduced-words-form-a-group",
+        "rel": "uses",
+        "to": "grp.free.reduced-words",
+        "reason": "Both bracketings of a product of three reduced words under concatenate-then-reduce are reduced forms of the one concatenation u v w, so they are equal by the uniqueness of reduced forms."
+      },
+      {
+        "from": "grp.free.cyclically-reduced-word",
+        "rel": "uses",
+        "to": "grp.free.reduced-product-length",
+        "reason": "Writing a reduced word as u c u^-1 with c cyclically reduced, and computing the length of its powers, is the cancellation at the junction applied to w times w."
+      },
+      {
+        "from": "grp.free.free-group-acts-freely-on-its-tree",
+        "rel": "uses",
+        "to": "grp.free.tree-of-reduced-words",
+        "reason": "The tree on which the free group acts by left multiplication is the tree of reduced words, and Exercise 15 shows that left multiplication by one letter is a graph automorphism of it with no fixed vertex."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/reduced_words.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 14 units changed by the first fix or with an error or gap in round 1"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 59,
+      "last": 67,
+      "text": "# Reduced words and why the reduced form is unique\n\nIn any group, $x x^{-1} = e$, so a word containing the letters $x\\, x^{-1}$ side by side can be shortened without changing its value. Deleting such pairs until none is left produces a *reduced* word. The free group of the next lesson is built on one fact: the reduced word at the end does not depend on which pairs were deleted first. This lesson proves that fact in four ways, and asks in general when rewriting a word by rules leads to one end result whatever choices are made.\n\nThroughout, $X$ is a set. For each $x \\in X$ take a new symbol $x^{-1}$, so that $X^{-1} = \\lbrace x^{-1} : x \\in X \\rbrace$ is disjoint from $X$, and write $X^{\\pm}$ for the union $X \\cup X^{-1}$. Its members are the *letters* of [[grp.free.word]]. For a letter $y$, its formal inverse $y^{-1}$ is $x^{-1}$ if $y = x \\in X$ and $x$ if $y = x^{-1}$; so $(y^{-1})^{-1} = y$, and no letter is its own formal inverse. In examples $X$ has the members $a$ and $b$ (and sometimes $c$).\n\n## Two cases first"
+    },
+    {
+      "first": 100,
+      "last": 101,
+      "text": "## Statements"
+    },
+    {
+      "first": 189,
+      "last": 190,
+      "text": "## Proofs"
+    },
+    {
+      "first": 404,
+      "last": 405,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 509,
+      "last": 510,
+      "text": "## Exercises"
+    },
+    {
+      "first": 950,
+      "last": 1017,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-normal-forms]]: let the letters act on the normal forms.** To show that different reduced words are different, give each letter a permutation of the set of reduced words and check that a reduced word carries $\\epsilon$ to itself. Used here in Proof A ([[grp.free.reduced-words.proof-van-der-waerden-action]]), in its right-handed form Proof D ([[grp.free.reduced-words.proof-walk-in-the-tree]]), and in Exercise 15, where the same action is shown to respect the tree. Where else: [[grp.free.reduced-words-form-a-group]], where the action gives associativity; [[grp.free.free-product-normal-form]].\n\n**[[tech.induct-on-word-length]]: induct on the length of a word.** Used here in Proof A (a reduced word carries $\\epsilon$ to itself, by adding one letter at a time) and in Proof B (strong induction on the length of the word being reduced). Where else: [[grp.free.free-product]]; [[grp.free.ping-pong]].\n\n**[[tech.strengthen-the-statement-to-induct]]: prove more, so that the induction carries.** Proof C ([[grp.free.reduced-words.proof-cancel-the-last-insertion]]) proves that a word freely equivalent to a reduced word reduces to it, a statement about chains with insertions, because the induction on the number of insertions needs that generality; uniqueness follows. Where else: [[grp.free.commuting-elements]], whose proof by induction on total length must allow both words to change.\n\n**[[tech.choose-an-extremal-object]]: choose the largest or smallest, and show nothing else is possible.** Used here for the longest cancelling block $c$ in [[grp.free.reduced-product-length.proof-cancel-at-the-junction]], and for a vertex of greatest length on a supposed cycle in [[grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour]]. Where else: [[grp.free.cyclically-reduced-word]], where the conjugating part is taken as long as possible.\n\n**[[tech.count-by-successive-choices]]: build the object one piece at a time and multiply the options.** Used here for the number $2n(2n-1)^{k-1}$ of reduced words of length $k$ ([[grp.free.eg-tree-on-two-letters]], Exercise 2). Where else: [[grp.free.rank]], where the count of homomorphisms from a free group to a finite group is a product of choices.\n\n**[[tech.detect-in-a-concrete-model]]: map to a concrete group and compute.** Used here in Exercise 14 (values in $S_3$ and in the integers) and Exercise 16 (values in a group of matrices). Where else: [[grp.free.von-dyck]]; [[grp.free.presentation]].\n\n**[[tech.play-ping-pong]]: find regions that each power throws into the other.** Used here in Exercise 16. Where else: [[grp.free.ping-pong]]; [[grp.free.sanov-subgroup]].\n\n**[[tech.track-a-parity-invariant]]: track a parity that every step preserves or flips.** Used here in Exercise 13, where the parity of the length of a reduced word is carried through the product, and in Exercise 6(b). Where else: [[grp.permutations.sign]]; [[grp.permutations.alternating-group]].\n\n**[[tech.take-a-minimal-counterexample]]: suppose the statement fails and take a smallest failure.** Used here in Exercise 9 (line B) and in the induction principle of the proof of [[grp.free.confluence-lemma]], where \"smallest\" means that every one-step rewrite satisfies the statement. Where else: [[grp.solvable.hall-existence]]; [[grp.sylow.existence]].\n\nThree further moves of this lesson have no entry in the technique registry yet. *Rejoin two one-step results* (the diamond, or local confluence): check that any two single steps on one object can be brought back together, and conclude with termination that end results are unique; used in Proof B, in [[grp.free.confluence-lemma]], in the sorting system and in Exercises 7, 9, 10 and 17. *Cancel at the junction*: in a product of two reduced words all cancellation happens where they meet; used in [[grp.free.reduced-product-length]] and Exercises 4, 5(c), 6, 13, 15(c) and 16. *Read a word as a walk in a tree*: used in Proof D, in [[grp.free.tree-of-reduced-words]] and in Exercise 2(b).\n\nExercises 1, 3, 4, 5, 7, 8, 10, 11, 12 and 17 use none of the registered techniques above. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What this lesson uses.** Only words and the definition of a removal step. The four proofs of uniqueness use, respectively, permutations of a set ([[grp.foundations.symmetric-group-of-set]]), induction on length, induction on the number of insertions, and the tree of reduced words. Free equivalence is the relation of [[grp.free.normal-form-set]] for an empty set of relations, and the reduced words are a set of normal forms in that sense with the extra property, proved here, that each word reaches only one of them.\n- **What uses it.** The free group of the next lesson is the set of reduced words with the product $u, v \\mapsto \\rho(uv)$: Exercise 11 shows this computes the reduced form of any concatenation, and associativity follows from uniqueness ([[grp.free.reduced-words-form-a-group]]), or from the permutations of Proof A. The rule for cancellation at the junction ([[grp.free.reduced-product-length]]) is the tool of every later computation in a free group: cyclic reduction, conjugacy and roots ([[grp.free.cyclically-reduced-word]]). The tree of reduced words is the tree on which the free group acts ([[grp.free.free-group-acts-freely-on-its-tree]]), the start of the proof that subgroups of free groups are free ([[grp.free.nielsen-schreier]]).\n- **What generalises it.** The confluence lemma ([[grp.free.confluence-lemma]]) is a statement about any rewriting system; deleting inverse pairs is one instance, sorting letters and the rule $a\\, b \\to \\epsilon$ of Exercise 17 are others. Proof A is the model for the normal form of free products ([[grp.free.free-product-normal-form]]), where the letters come from two groups.\n- **What it is the same idea as.** Proof A and Exercise 16 show that different normal forms are different by finding a model in which they differ, as [[grp.free.model-gives-lower-bound]] does for groups given by relations; in Proof A the model is built from the normal forms themselves.\n- **What it is easily confused with.** A rewriting procedure that always stops need not have unique results, and one whose single steps can always be rejoined need not either; the two false statements on rewriting give witnesses. Lengths of reduced words are not additive, and powers can be shorter than expected; the false statements on lengths give witnesses.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined every unit: it re-derived each proof and solution and recomputed the pair, both worked examples, the witnesses of all seven false statements, Exercises 1, 2 (the count $28$), 4(a) to (c), 6(c) (no counterexample to length $7$), the values in $S_3$ of Exercise 14, Exercise 16(e) with its matrices and (c) to length $8$, and Exercise 17(c). It found no false mathematical statement. It raised fifteen objections; all fifteen were fixed, none was rejected, and none is open. Every unit is therefore marked `attacked`.\n\n1. *Check record*, error. The record counted sixteen units marked `script`; there were fifteen. Fixed: after objection 2 the count is twelve, and the paragraph below says so.\n2. *Exercises 5, 6, 13 and 14*, overclaim. They carried `script` while their general claims were checked only on instances or not at all, and the instance check of 6(c) was not recorded. Fixed: Exercises 5, 6 and 13, whose answers are general verdicts, lose `script` and are listed below among the instance checks, with 6(c) named. Exercise 14 keeps `script`: its concrete claims are the values in $S_3$ and the values $2$ and $-2$ of (c), now also asserted; its lemma that freely equivalent words have equal values and its remark on abelian groups are proofs, and the record says so.\n3. *x.grp.free.reduced-words.15*, gap. In (c) the step from $y\\, y\\, r\\, r^{-1} \\sim r\\, r^{-1}$ to $y\\, y \\sim \\epsilon$ lacked the link $y\\, y\\, r\\, r^{-1} \\sim y\\, y$. Fixed: it is derived from $r\\, r^{-1} \\sim \\epsilon$ by Exercise 11, and the chain is written out.\n4. *x.grp.free.reduced-words.16*, gap (minor). (d) used without warrant that $\\mu_2^{-1}$ is reduced and that $M(\\mu_2^{-1}) = M(\\mu_2)^{-1}$. Fixed: the first cites the argument of Exercise 5(b), and the second is computed from $(g_1 \\cdots g_n)^{-1} = g_n^{-1} \\cdots g_1^{-1}$.\n5. *x.grp.free.reduced-words.16*, unclear. (e) said that the already reduced word $(a\\, b^{-1} a)^4$ \"reduces to\" its written-out form. Fixed: \"which written out is\".\n6. *x.grp.free.reduced-words.13*, unclear. \"For lengths divisible by $3$ it fails\" did not say that only closure under the product fails. Fixed: closure under inverses is shown to hold, and the counterexample is for the product.\n7. *x.grp.free.reduced-words.06, .09, .13*, nit. Their Techniques lines said \"None from the registry\" though registered moves were named in their Where else lines. Fixed: Exercises 6 and 13 are tagged [[tech.track-a-parity-invariant]] and Exercise 9 [[tech.take-a-minimal-counterexample]], with a sentence saying how the move is made; both techniques are added to the front matter and to the section on techniques, and the list of exercises that use no registered technique is corrected.\n8. *x.grp.free.reduced-words.04*, nit. It was tagged [[tech.choose-an-extremal-object]], but the solution only compares letters at the junction; the extremal choice is made in the proof of the theorem it applies. Fixed: the tag is removed and the line says that the solution applies [[grp.free.reduced-product-length]]; the section on techniques no longer lists Exercise 4 there.\n9. *x.grp.free.reduced-words.02*, gap (minor). (b) showed only that different words give different walks; the count needs a bijection. Fixed: every closed walk of four steps is shown to be the walk of exactly one word, by statement 2 of [[grp.free.tree-of-reduced-words]].\n10. *x.grp.free.reduced-words.03*, unclear. Its Where else line said that sorting a permutation by adjacent transpositions takes a fixed number of steps, which holds only if each step puts one pair in order. Fixed: that condition is added.\n11. *grp.free.false-terminating-rewriting-has-unique-normal-forms*, nit. \"The property that is easy to see\" is close to a forbidden phrase. Fixed: \"the property one checks first\".\n12. *grp.free.false-length-is-additive*, nit. The account of where the argument fails omitted the case of an empty $u$ or $v$. Fixed.\n13. *grp.free.tree-of-reduced-words*, nit. Statement 3 and its proof used \"moves away from $\\epsilon$\" as \"the length increases\" without showing that distance from $\\epsilon$ is length. Fixed: statement 1 now says that the distance from $\\epsilon$ to $r$ is $\\ell(r)$, the proof (unit [[grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour]]) proves it, and statement 3 says $\\ell(v_i) = i$ explicitly. This also supports the distances in [[grp.free.eg-tree-on-two-letters]].\n14. *Front matter*, nit. The reason for [[grp.actions.action]] said that Proof A is an action, while Proof A's Uses line says only that its maps become one once the free group is available; the reason for [[grp.free.cayley-graph]] said that Proof D uses its walks, while Proof D defines its walk itself. Fixed: both reasons are reworded to match the proofs; no unit changed.\n15. *Section on techniques*, nit. The list of exercises that cancel at the junction omitted Exercises 5(c) and 15(c). Fixed.\n\n**Script.** `checks/reduced_words.py` represents a word as a string of letters, with upper case for formal inverses, and prints one line per unit. Twelve units are marked `script`, and the script asserts every concrete claim of each: the pair (the two places in $a\\, b\\, b^{-1} a^{-1} a\\, b$, the four removal sequences ending at $a\\, b$, and the two irreducible forms $a\\, a$ and $a$ of $a\\, b\\, a$); the example of every removal sequence (the five words besides $w$, the seven steps, the three sequences of three steps ending at $a$); the example of the permutations of Proof A (both traces, and $\\sigma_w = \\sigma_a$ on the reduced words of length at most $5$); the witnesses of the seven false statements, including the local confluence of the four-letter system on all words of length at most $3$ and the two irreducible forms of $a$; the answers of Exercise 1; and the values of Exercise 14 (in $S_3$ and in the integers). The mark covers concrete claims only. General claims made inside these units are proved in the text and are at most checked on instances: the length $n + 2$ of the powers of $a\\, b\\, a^{-1}$ (to $n = 6$), the truth of the statement on overlapping reduced words for non-empty $v$ (words of length at most $3$), and the lemma of Exercise 14 that a removal step keeps the value (to length $4$).\n\nIt also checks instances of general claims in units not marked `script`: the uniqueness theorem (every removal sequence, on all words of length at most $6$ in two symbols, and invariance of the reduced form under each removal step to length $8$); the formula of [[grp.free.reduced-product-length]] on all pairs of reduced words of length at most $4$; the maps of Proof A on reduced words of length at most $5$ and $\\sigma_w(\\epsilon) = \\rho(w)$ to length $6$; the counts and the walk of [[grp.free.eg-tree-on-two-letters]], with the formula $2n(2n-1)^{k-1}$ for $n \\le 3$; statement 3 of [[grp.free.tree-of-reduced-words]] to length $6$; the swapping system and the sorting system of the examples; the formula of Exercise 2 for $n \\le 3$ and the count $28$; Exercise 4 with part (c) for $n \\le 8$; Exercise 5 (the witnesses of (e) and (f), and (a), (b), (c) on instances; (d) is not checked); Exercise 6 (the witness of (a), (b) for two symbols, and (c) on all reduced words of length at most $6$ in two symbols); the overlaps of Exercise 10 and the irreducible forms of its system (i) to length $6$; Exercise 13 (the counterexample, closure for even lengths to $4$ and under inverses for lengths divisible by $3$ to $6$); Exercise 16 (powers for $\\lvert k \\rvert \\le 6$, every non-empty reduced word of length at most $8$, and part (e)); and Exercise 17 (irreducible forms to length $7$, the product formula for exponents up to $4$, and the system with both rules).\n\n### Round 2\n\n**Attack, round 2 (2026-12-05).** A second agent examined the fourteen units changed by the first fix or with an error or gap in round 1: [[grp.free.tree-of-reduced-words]] and its proof [[grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour]], [[grp.free.false-terminating-rewriting-has-unique-normal-forms]], [[grp.free.false-length-is-additive]], and Exercises 2, 3, 4, 5, 6, 9, 13, 14 (with its script), 15 and 16. It re-derived every proof and solution in scope by hand and confirmed by its own brute force the formula of Exercise 2(a) for $n \\le 3$ and $k \\le 5$ and the count $28$; Exercise 4(a) to (c) for $n \\le 11$; Exercise 6(a), and 6(c) on all reduced words of length at most $9$ in two symbols; the counterexample of Exercise 13; Exercise 15(a) to (c) on the ball of radius $4$; and Exercise 16(c) on all non-empty reduced words of length at most $10$, with the matrices of (e). It found no false mathematical statement, and found round-1 objections 3 to 13 resolved without new errors. It raised seven objections; all seven were fixed, none was rejected, and none is open. No unit is disputed, and every unit stays marked `attacked`; the `script` marks are unchanged, since no concrete claim changed.\n\n16. *x.grp.free.reduced-words.09*, unclear. The set of bad elements was called $B$, the name of one of the lettered lines, so \"line B\" and \"the set $B$\" could not be told apart. Fixed: the set is renamed $N$ in lines A, B, E and F, in the solution and in the Techniques line.\n17. *x.grp.free.reduced-words.15*, gap. The Where else line said that the exercise shows the free group acting on its tree freely and without inverting an edge; the exercise proves this only for the map of one letter, and freeness and the absence of inversions for the whole group do not follow from the generators. Fixed: the line now says that this is the case of a single letter, that only \"by automorphisms\" follows by composition, and that the general case needs (c) for every non-empty reduced word $w$, whose argument carries over once $\\rho(w\\, w) \\ne \\epsilon$ is known; it gives the reason for that (a non-empty reduced word is not its own formal inverse).\n18. *grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour*, nit. The proof of statement 2 did not say why $ry$ is reduced in the second case, and did not show that the edge reading $y$ is the only one, which statement 2 asserts and Exercise 2(b) uses. Fixed: the reason is given ($r$ is empty or does not end with $y^{-1}$), and a paragraph shows that exactly one edge at $r$ reads $y$, in each of the two cases.\n19. *x.grp.free.reduced-words.16*, nit. Part (d) asked for \"a second proof\", though the lesson already has four. Fixed: \"another proof\".\n20. *x.grp.free.reduced-words.03*, nit. The Where else line said that the sorting example shows that every way of sorting takes the same number of swaps; the example states only an upper bound. Fixed: the line says that the count of this exercise, applied to that example (each step lowers the number of pairs out of order by exactly one, and $a^m b^n$ has none), shows it, and notes that the example itself gives only the bound.\n21. *x.grp.free.reduced-words.13*, nit. The Where else line said that the words of even length form a subgroup of index $2$, which needs $X$ non-empty. Fixed: the condition is added, with the index $1$ for empty $X$.\n22. *x.grp.free.reduced-words.09*, nit. The Techniques line compared line B to \"a minimal counterexample for the rewriting relation in place of the order of a group\", though no group is involved. Fixed: it now says that the counterexample is minimal with respect to the rewriting relation rather than with respect to a size such as the order of a group."
+    }
+  ],
+  "units": [
+    "grp.free.pair-two-orders-of-cancelling",
+    "grp.free.words-over-an-alphabet",
+    "grp.free.word-monoid",
+    "grp.free.elementary-reduction",
+    "grp.free.free-equivalence",
+    "grp.free.reduction-order",
+    "grp.free.reduced-words",
+    "grp.free.free-equivalence-by-reduced-form",
+    "grp.free.reduced-product-length",
+    "grp.free.rewriting-system",
+    "grp.free.confluence-lemma",
+    "grp.free.tree-of-reduced-words",
+    "grp.free.word-monoid.proof-compare-letters",
+    "grp.free.reduction-order.proof-length-drops-by-two",
+    "grp.free.reduced-words.proof-van-der-waerden-action",
+    "grp.free.reduced-words.proof-diamond-lemma",
+    "grp.free.reduced-words.proof-cancel-the-last-insertion",
+    "grp.free.reduced-words.proof-walk-in-the-tree",
+    "grp.free.confluence-lemma.proof-induction-along-rewriting",
+    "grp.free.free-equivalence-by-reduced-form.proof-insertion-is-undone-by-reduction",
+    "grp.free.reduced-product-length.proof-cancel-at-the-junction",
+    "grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour",
+    "grp.free.eg-all-removal-sequences",
+    "grp.free.eg-van-der-waerden-steps",
+    "grp.free.eg-tree-on-two-letters",
+    "grp.free.eg-systems-without-unique-forms",
+    "grp.free.eg-sorting-system",
+    "grp.free.false-terminating-rewriting-has-unique-normal-forms",
+    "grp.free.false-local-confluence-suffices",
+    "grp.free.false-length-is-additive",
+    "grp.free.false-length-of-a-power",
+    "grp.free.false-substitution-preserves-reducedness",
+    "grp.free.false-overlapping-reduced-words",
+    "grp.free.false-junction-rule-for-any-words",
+    "x.grp.free.reduced-words.01",
+    "x.grp.free.reduced-words.02",
+    "x.grp.free.reduced-words.03",
+    "x.grp.free.reduced-words.04",
+    "x.grp.free.reduced-words.05",
+    "x.grp.free.reduced-words.06",
+    "x.grp.free.reduced-words.07",
+    "x.grp.free.reduced-words.08",
+    "x.grp.free.reduced-words.09",
+    "x.grp.free.reduced-words.10",
+    "x.grp.free.reduced-words.11",
+    "x.grp.free.reduced-words.12",
+    "x.grp.free.reduced-words.13",
+    "x.grp.free.reduced-words.14",
+    "x.grp.free.reduced-words.15",
+    "x.grp.free.reduced-words.16",
+    "x.grp.free.reduced-words.17"
+  ]
+}

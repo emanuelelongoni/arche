@@ -1,0 +1,34 @@
+id: grp.nilpotent.class-bound-for-p-groups.proof-abelianisation-is-not-cyclic
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Second proof of $c \le n - 1$: the abelianisation is not cyclic.**
+
+  *What it proves.* Only the consequence $c \le n - 1$ of the theorem. The main claim, $[G : Z_{c-1}] \ge p^2$, is proved by the first proof alone.
+
+  *Idea.* Count down the lower series instead of up the upper one. Every step has index at least $p$, and the first step, $G/G'$, has index at least $p^2$ when $G$ is not abelian.
+
+  Let $G$ have order $p^n$ with $n \ge 2$ and class $c$. If $G$ is abelian then $c \le 1 \le n - 1$. Otherwise $c \ge 2$, and the lower series $G = \gamma_1 \ge \gamma_2 \ge \dots \ge \gamma_{c+1} = 1$ strictly decreases: if $\gamma_i = \gamma_{i+1}$ for some $i \le c$, then every later term equals $\gamma_i$, since each term is computed from the one before, so $\gamma_{c+1} = \gamma_i \ge \gamma_c \neq 1$, which is false. Each index $[\gamma_i : \gamma_{i+1}]$ is therefore a power of $p$ greater than $1$. A finite $p$-group with cyclic abelianisation $G/G'$ is cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]); $G$ is not abelian, so not cyclic, so $G/G'$ is not cyclic and $[G : G'] \ge p^2$. So
+
+  $$p^n = [G : \gamma_2] \prod_{i=2}^{c} [\gamma_i : \gamma_{i+1}] \ge p^2 \cdot p^{c-1} = p^{c+1},$$
+
+  and $c \le n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 278
+  last: 295
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.pgroups.cyclic-iff-one-maximal]], [[grp.nilpotent.lower-central-series]].'
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  citation: '[[grp.pgroups.cyclic-iff-one-maximal]], [[grp.nilpotent.lower-central-series]].'
+legacy_target: grp.nilpotent.class-bound-for-p-groups
+references:
+- grp.nilpotent.lower-central-series
+- grp.pgroups.cyclic-iff-one-maximal
+annotations:
+  uses_note:
+  - '[[grp.pgroups.cyclic-iff-one-maximal]], [[grp.nilpotent.lower-central-series]].'
+  packaging:
+  - 'Direct: a count of indices down the lower series.'

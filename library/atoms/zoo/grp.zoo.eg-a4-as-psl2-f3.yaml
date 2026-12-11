@@ -1,0 +1,25 @@
+id: grp.zoo.eg-a4-as-psl2-f3
+kind: example
+cluster: zoo
+status: draft
+body: '**Example ($A_4$ as $\mathrm{PSL}_2(\mathbb F_3)$).** Let $\mathrm{SL}_2(\mathbb F_3)$ be the $2
+  \times 2$ matrices of determinant 1 over the field with three elements ([[grp.zoo.sl2-f3]]). There are
+  $(9 - 1)(9 - 3) = 48$ invertible matrices, and the determinant maps them onto the two non-zero elements
+  of $\mathbb F_3$ with fibres of equal size, so $|\mathrm{SL}_2(\mathbb F_3)| = 24$. The plane $\mathbb
+  F_3^2$ has $8$ non-zero vectors and each line through $0$ holds two of them, so there are four lines,
+  spanned by $(1, 0)$, $(0, 1)$, $(1, 1)$, $(1, 2)$. A matrix maps lines to lines, so $\mathrm{SL}_2(\mathbb
+  F_3)$ acts on the four lines. A matrix fixing every line has $(1, 0)$, $(0, 1)$ and $(1, 1)$ as eigenvectors,
+  so it is a scalar $\lambda I$, and $\lambda^2 = 1$ gives $\lambda = \pm 1$. So the kernel of the action
+  is $\lbrace I, -I \rbrace$, and the image is a subgroup of $S_4$ of order $24 / 2 = 12$, which is $A_4$
+  by [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]),
+  $\mathrm{PSL}_2(\mathbb F_3) = \mathrm{SL}_2(\mathbb F_3) / \lbrace \pm I \rbrace \cong A_4$. This is
+  the method of [[tech.identify-by-a-faithful-action-and-order]] once more.'
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 483
+  last: 485
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+- grp.zoo.sl2-f3
+- tech.identify-by-a-faithful-action-and-order

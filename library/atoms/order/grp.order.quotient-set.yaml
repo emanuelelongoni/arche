@@ -1,0 +1,17 @@
+id: grp.order.quotient-set
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (quotient set, projection, representative).** The *quotient set* of $X$ by $\sim$ is the set of classes,
+
+  $$X/{\sim} = \lbrace [x] : x \in X \rbrace ,$$
+
+  and the *projection* is the map $\pi : X \to X/{\sim}$, $\pi(x) = [x]$. An element $x$ of a class $C$ is a *representative* of $C$. The projection is surjective, because every class is the class of one of its elements, and $\pi(x) = \pi(y)$ exactly when $x \sim y$, by [[grp.order.classes-equal-or-disjoint]]; so the kernel of $\pi$ ([[grp.order.kernel-of-a-map]]) is $\sim$ itself. Examples: $\mathbb{Z}/n$ is the quotient set of $\mathbb{Z}$ by congruence modulo $n$; for a subgroup $H$ of a group $G$, the set of left cosets of $H$ is the quotient set of $G$ by "$x^{-1} y \in H$", written $G/H$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 102
+  last: 108
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.kernel-of-a-map

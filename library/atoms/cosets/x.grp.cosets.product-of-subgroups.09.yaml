@@ -1,0 +1,23 @@
+id: x.grp.cosets.product-of-subgroups.09
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  **Exercise 9.** The lines below, put in the right order, prove that for any subgroups $H$ and $K$ of any group, the left cosets of $H \cap K$ in $H$ are in one-to-one correspondence with the set $X$ of left cosets of $K$ contained in $HK$. Two lines do not belong to the proof. Give the order and name the lines that do not belong.
+
+  - **A.** To compare two values of $\varphi$, let $h, h' \in H$. Then $hK = h'K$ if and only if $h^{-1} h' \in K$.
+  - **B.** Since $h^{-1} h'$ lies in $H$ in any case, the condition of the line before holds if and only if $h^{-1} h' \in H \cap K$, that is, if and only if $h(H \cap K) = h'(H \cap K)$.
+  - **C.** Read from right to left, the equivalence just obtained says that $\varphi$ is well defined; read from left to right, it says that $\varphi$ is injective.
+  - **D.** Define $\varphi$ on the left cosets of $H \cap K$ in $H$ by the rule $\varphi(h(H \cap K)) = hK$. For $h \in H$ the coset $hK$ lies in $HK$, because each of its elements $hk$ does; so every value the rule gives lies in $X$.
+  - **E.** Finally, let $C \in X$. It contains some element $hk$ of $HK$, and the left coset of $K$ containing $hk$ is $hK$, so $C = \varphi(h(H \cap K))$. So $\varphi$, already shown to be injective, is onto $X$.
+  - **F.** Since $HK$ is a subgroup containing $K$, the left cosets of $K$ in $HK$ partition it.
+  - **G.** $hK = h'K$ if and only if $h h'^{-1} \in K$.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 590
+  last: 613
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

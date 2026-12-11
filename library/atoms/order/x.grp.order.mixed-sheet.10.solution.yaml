@@ -1,0 +1,28 @@
+id: x.grp.order.mixed-sheet.10.solution
+kind: solution
+cluster: order
+status: draft
+body: Let $M_1$ and $M_2$ be the maximal subgroups. No group is the union of two proper subgroups, so
+  there is $x \in G \setminus (M_1 \cup M_2)$. If $\langle x \rangle$ were proper, it would lie in a maximal
+  subgroup, by the climb in the finite poset of proper subgroups ([[grp.order.finite-poset-has-maximal]]),
+  so in $M_1$ or $M_2$; it does not. So $G = \langle x \rangle$ is cyclic, of order $n$, and $C_n$ has
+  $\omega(n)$ maximal subgroups ([[grp.order.one-maximal-subgroup]]). So $\omega(n) = 2$, which is the
+  form stated. Conversely $C_{p^a q^b}$ has the two maximal subgroups of indices $p$ and $q$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 614
+  last: 627
+solves: x.grp.order.mixed-sheet.10
+techniques: []
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.one-maximal-subgroup
+- grp.order.one-maximal-subgroup.proof-an-element-outside-generates
+- x.grp.order.zorn.09
+annotations:
+  technique_note:
+  - None from the registry. The solution covers the group by its maximal subgroups and uses that two proper
+    subgroups never cover it.
+  related_uses:
+  - '[[grp.order.one-maximal-subgroup.proof-an-element-outside-generates]], the same argument with one
+    maximal subgroup; Exercise 9; [[x.grp.order.zorn.09]].'

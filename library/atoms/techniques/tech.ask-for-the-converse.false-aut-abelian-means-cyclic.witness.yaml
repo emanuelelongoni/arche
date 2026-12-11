@@ -1,0 +1,18 @@
+id: tech.ask-for-the-converse.false-aut-abelian-means-cyclic.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  The additive group $\mathbb{Q}$. An automorphism $f$ of $\mathbb{Q}$ satisfies $k \, f(m/k) = f(m) = m f(1)$ for integers $m$ and $k \ne 0$, so $f(x) = c x$ with $c = f(1)$, and $c \ne 0$ because $f$ is injective. Conversely, multiplication by any non-zero rational $c$ is an automorphism. Composing multiplication by $c$ with multiplication by $c'$ gives multiplication by $cc'$, so $\operatorname{Aut}(\mathbb{Q})$ is isomorphic to the multiplicative group of non-zero rationals, which is abelian. But $\mathbb{Q}$ is not cyclic: if every rational were an integer multiple of a fixed $u \ne 0$, then $u/2 = tu$ for an integer $t$, so $t = 1/2$, which is absurd.
+
+  Finite witnesses also exist: a non-abelian group of order $64$ with abelian automorphism group is known from the literature. That is cited, not proved or checked here, and no claim is made that $64$ is the least order.
+
+  *The step that breaks.* The step from "no witness among the small groups" to "no witness". The search is a biased sample here. If $\operatorname{Aut}(G)$ is abelian, so is its subgroup of inner automorphisms, which is isomorphic to $G / Z(G)$ ([[grp.homs.inner-automorphisms]]); so a non-abelian witness needs $G/Z(G)$ abelian, a strong condition that few small groups meet, and a witness must also have every automorphism commute with every other. The search should have gone on to an infinite group, which is [[tech.test-against-infinite-groups]].
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 194
+  last: 206
+refutes: tech.ask-for-the-converse.false-aut-abelian-means-cyclic
+references:
+- grp.homs.inner-automorphisms
+- tech.test-against-infinite-groups

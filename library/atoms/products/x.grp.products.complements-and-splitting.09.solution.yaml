@@ -1,0 +1,34 @@
+id: x.grp.products.complements-and-splitting.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) Order $12$: $D_6$ with $N = \langle r^2, s \rangle$, a copy of $S_3$; its complements form the classes $\lbrace \langle r^3 \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle, \langle r^5 s \rangle \rbrace$. (b) Order $16$: $C_4 \rtimes_{-1} C_4$, with $N$ the first factor and $H$ the second.
+
+  (a) *The example* is Exercise 2(a). *No smaller group.* In an abelian group each conjugacy class of subgroups has one member, so all classes have the same size. The non-abelian groups of order below $12$ are $S_3$, $D_4$, $Q_8$ and $D_5$ ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-2p]]). In each, the normal subgroups and their complements are: $S_3$: $A_3$ with one class of three. $D_4$: $\langle r \rangle$ with two classes of two; $\lbrace e, r^2, s, r^2 s \rbrace$ with complements $\langle rs \rangle$, $\langle r^3 s \rangle$, conjugate by $r$, one class; $\lbrace e, r^2, rs, r^3 s \rbrace$ likewise; the centre with none. $Q_8$: no complements (Exercise 1). $D_5$: $\langle r \rangle$ with one class of five (Exercise 6). In all of these, and for the trivial subgroup and the whole group, which have one complement each, the classes of complements all have the same size.
+
+  (b) *The example.* In $G = C_4 \rtimes_{-1} C_4$, of order $16$, the subgroups $\widehat{N}$ and $\widehat{H}$ are both cyclic of order $4$, $\widehat{H}$ is a complement of $\widehat{N}$ ([[grp.products.semidirect-structure]]), and $\widehat{H}$ is not normal because the action is not trivial ([[grp.products.semidirect-direct-iff-trivial-action]]). *No smaller group.* If $H \cong N$ is a complement then $|G| = |N|\,|H| = |N|^2$. For $|N| = 1, 2, 3$ this is $1$, $4$ or $9$, and a group of order $1$ or $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), so every subgroup is normal. The next square is $16$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 720
+  last: 739
+solves: x.grp.products.complements-and-splitting.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.pgroups.order-p-squared
+- grp.products.false-complements-conjugate
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-structure
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Small groups as witnesses also settle [[grp.products.false-complements-conjugate]] and Exercise 8.
+    Part (b) contrasts with $S_3 \times S_3$, where the diagonal subgroup is a non-normal complement of
+    $S_3 \times 1$ isomorphic to it, at order $36$.

@@ -1,0 +1,15 @@
+id: grp.cosets.false-conjugate-into-is-equal.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The affine group of [[grp.cosets.eg-affine-group-of-q]], with $g = a : q \mapsto 2q$ and $H = \langle t \rangle$, $t : q \mapsto q + 1$. There $a H a^{-1}$ is the set of translations by even integers, a proper subset of $H$.
+
+  *Where the argument fails.* "Same order" means "there is a bijection", and an infinite set has bijections onto proper subsets of itself, as $m \mapsto 2m$ maps $\mathbb{Z}$ onto the even integers. In this witness the reverse inclusion fails as well: $a^{-1} t a$ is $q \mapsto q + \tfrac12$, which is not in $H$, so $a^{-1} H a \not\subseteq H$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 465
+  last: 473
+refutes: grp.cosets.false-conjugate-into-is-equal
+references:
+- grp.cosets.eg-affine-group-of-q

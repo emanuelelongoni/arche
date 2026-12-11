@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.p-groups-nilpotent.02.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** As (centre, derived subgroup, class): $M_{16}$: $(4, 2, 2)$. $C_4 \rtimes C_4$: $(4, 2, 2)$. $Q_8 \times C_2$: $(4, 2, 2)$. $SD_{16}$: $(2, 4, 3)$. $Q_{16}$: $(2, 4, 3)$. The matrix group: $(4, 2, 2)$.
+
+  1. Let $r(x) = x + 1$ and $s(x) = 5x$. Then $s^{-1} r s (x) = 5^{-1}(5x + 1) = x + 5$, since $5 \cdot 5 = 25 \equiv 1$, so $s^{-1} r s = r^5$ and $[r, s] = r^{-1} r^5 = r^4$. Modulo $\langle r^4 \rangle$ the images of $r$ and $s$ commute, so $G' = \langle r^4 \rangle$, of order $2$. A map $f(x) = ux + b$ commutes with $r$ exactly when $u + b = b + 1$, that is $u = 1$, and $x \mapsto x + b$ commutes with $s$ exactly when $5b = b$, that is $b$ is even. So $Z = \langle r^2 \rangle$, of order $4$; $G/Z$ has order $4$, hence is abelian, and the class is $2$.
+  2. $[a, b] = a^{-1} (b^{-1} a b) = a^{-2}$, and modulo $\langle a^2 \rangle$ the generators commute, so $G' = \langle a^2 \rangle$, of order $2$. Every element is $a^i b^j$. It commutes with $b$ exactly when $a^{-i} = a^i$, that is $i$ is even, and with $a$ exactly when $b^j$ commutes with $a$, that is $j$ is even. So $Z = \langle a^2, b^2 \rangle$, of order $4$, and $G/Z$ has order $4$: class $2$.
+  3. The centre and the derived subgroup of a direct product are the products of those of the factors, and its class is the larger of the two classes ([[grp.nilpotent.series-of-products]]): centre $\lbrace \pm 1 \rbrace \times C_2$ of order $4$, derived subgroup $\lbrace \pm 1 \rbrace \times 1$ of order $2$, class $2$.
+  4. and 5. Both have a cyclic subgroup $\langle r \rangle$ of index $2$ and an element $s$ outside it with $s^{-1} r s = r^u$, $u \equiv 3 \pmod 4$ ($u = 3$ for $SD_{16}$, where $s(x) = 3x$, and $u = -1$ for $Q_{16}$). By [[grp.nilpotent.dihedral-nilpotent]] they have maximal class $3$, and by [[grp.nilpotent.maximal-class-series]] the centre has order $2$ and $G' = \gamma_2$ has order $4$.
+  6. $XZ = -ZX$, so $[X, Z] = X^{-1} Z^{-1} X Z = XZXZ = -X^2 Z^2 = -I$. The images of the three generators commute modulo $\lbrace \pm I \rbrace$, so $G' = \lbrace \pm I \rbrace$. The group consists of the matrices $\lambda P$ with $\lambda \in \lbrace \pm 1, \pm i \rbrace$ and $P \in \lbrace I, X, Z, XZ \rbrace$; such a matrix commutes with $X$ only if $P \in \lbrace I, X \rbrace$, since $Z$ and $XZ$ anticommute with $X$, and with $Z$ only if $P \in \lbrace I, Z \rbrace$, since $X$ and $XZ$ anticommute with $Z$. So $Z(G) = \lbrace \pm I, \pm iI \rbrace$, of order $4$, and the class is $2$. This is $C_4 \circ D_4$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 540
+  last: 566
+solves: x.grp.nilpotent.p-groups-nilpotent.02
+techniques: []
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup
+- grp.nilpotent.eg-order-sixteen-by-class
+- grp.nilpotent.maximal-class-series
+- grp.nilpotent.series-of-products
+annotations:
+  technique_note:
+  - None from the registry. Each part computes commutators of generators and the centre directly.
+  related_uses:
+  - The same computations, organised by the class, give [[grp.nilpotent.eg-order-sixteen-by-class]]; the
+    commutator $[r, s] = r^{u-1}$ is the first step of [[grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup]].

@@ -1,0 +1,38 @@
+id: grp.cosets.pair-reflection-in-d4-and-double-transposition-in-a4
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **Two towers of three subgroups.**
+
+  *Case 1: a reflection in $D_4$.* Let $V = \lbrace e, r^2, s, r^2 s \rbrace = \lbrace e, (1\,3)(2\,4), (2\,4), (1\,3) \rbrace$ and $K = \langle s \rangle = \lbrace e, (2\,4) \rbrace$. The group $V$ is abelian (each element is its own inverse and $r^2$ is central), so every subgroup of $V$ is normal in $V$ ([[grp.cosets.abelian-all-normal]]); in particular $K \trianglelefteq V$. The classes of $D_4$ are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$ ([[grp.cosets.eg-classes-of-small-groups]]), and $V$ is the union of the first, second and fourth, so $V \trianglelefteq D_4$. But
+
+  $$r s r^{-1} = r (s r^{-1}) = r (r s) = r^2 s = (1\,3) \notin K ,$$
+
+  using $s r^{-1} = r s$, which is $s r s^{-1} = r^{-1}$ inverted and rearranged. So $K \trianglelefteq V \trianglelefteq D_4$, and $K$ is not normal in $D_4$.
+
+  *Case 2: a product of two transpositions in $A_4$.* Let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and $K = \lbrace e, (1\,2)(3\,4) \rbrace$. Again $V_4$ is abelian, so $K \trianglelefteq V_4$, and $V_4 \trianglelefteq A_4$ ([[x.grp.cosets.normal-subgroups.07]]). Conjugating by $(1\,2\,3)$ renames each entry $i$ of a cycle as its image under $(1\,2\,3)$:
+
+  $$(1\,2\,3)\,(1\,2)(3\,4)\,(1\,2\,3)^{-1} = (2\,3)(1\,4) \notin K .$$
+
+  So $K \trianglelefteq V_4 \trianglelefteq A_4$, and $K$ is not normal in $A_4$.
+
+  **Prompt.** In each case, $K$ is normal in the middle group and the middle group is normal in the whole group, and still $K$ is not normal in the whole group. Which conjugations does "$K$ is normal in the middle group" control, and which conjugation broke the tower? What does the middle group have that lets this happen?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  "$K \trianglelefteq V$" says only that conjugating by elements *of $V$* leaves $K$ in place. The conjugation that broke each tower was by an element outside the middle group: $r \notin V$ and $(1\,2\,3) \notin V_4$. Normality of $V$ in the whole group says that such a conjugation carries $V$ onto itself, but it may move the subgroups *inside* $V$ around: it carried $\langle s \rangle$ to $\langle r^2 s \rangle$, and $\langle (1\,2)(3\,4) \rangle$ to $\langle (1\,4)(2\,3) \rangle$, other subgroups of $V$ of the same order.
+
+  That is possible because in both cases the middle group has several subgroups of order $2$, all normal in it, which conjugation by the larger group can permute. When the small subgroup is the only one of its kind inside the middle group, for instance any subgroup of a cyclic middle group, conjugation has nowhere else to send it, and normality does pass up ([[grp.cosets.subgroup-of-normal-cyclic]]). The lesson collects the rules for combining normal subgroups that do hold, and the witnesses for those that fail.
+
+  </details>
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 146
+  last: 171
+references:
+- grp.cosets.abelian-all-normal
+- grp.cosets.eg-classes-of-small-groups
+- grp.cosets.subgroup-of-normal-cyclic
+- x.grp.cosets.normal-subgroups.07

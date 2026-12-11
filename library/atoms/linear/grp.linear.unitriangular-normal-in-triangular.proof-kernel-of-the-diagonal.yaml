@@ -1,0 +1,45 @@
+id: grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B: $U_n$ is the kernel of the diagonal.**
+
+  *Idea.* The diagonal of a product of upper triangular matrices is the product of the diagonals. So reading off the diagonal is a homomorphism to the abelian group $(F^\ast)^n$; its kernel is $U_n(F)$, and the diagonal matrices give a section.
+
+  *$\delta$ is a homomorphism.* Let $b, c \in B_n(F)$. For each $i$, $(bc)_{ii} = \sum_k b_{ik} c_{ki}$. If $k < i$ then $b_{ik} = 0$, because $b$ is upper triangular; if $k > i$ then $c_{ki} = 0$, because $c$ is. So $(bc)_{ii} = b_{ii}c_{ii}$, that is $\delta(bc) = \delta(b)\delta(c)$, with the product in $(F^\ast)^n$ taken entry by entry. The entries $b_{ii}$ are non-zero because $b$ is invertible and $\det b = b_{11} \cdots b_{nn}$, so $\delta$ does land in $(F^\ast)^n$.
+
+  *Kernel and image.* $\delta(b) = (1, \dots, 1)$ exactly when every diagonal entry is $1$, that is $b \in U_n(F)$. For $(t_1, \dots, t_n) \in (F^\ast)^n$ the matrix $\tau(t_1, \dots, t_n) = \mathrm{diag}(t_1, \dots, t_n)$ lies in $B_n(F)$ and $\delta(\tau(t)) = t$. So $\delta$ is surjective, and $\tau$ is a homomorphism with $\delta \circ \tau$ the identity: a section, with image $T_n(F)$.
+
+  *Statement 1.* $U_n(F) = \ker \delta$ is normal in $B_n(F)$ ([[grp.homs.kernel-normal]]), and $B_n(F)/U_n(F) \cong (F^\ast)^n$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]).
+
+  *Statement 2.* $U_n(F) \cap T_n(F) = \lbrace I \rbrace$, since a diagonal matrix with diagonal entries $1$ is $I$. For $b \in B_n(F)$ put $t = \tau(\delta(b)) \in T_n(F)$ and $u = bt^{-1}$; then $\delta(u) = \delta(b)\delta(b)^{-1} = (1, \dots, 1)$, so $u \in U_n(F)$ and $b = ut$. By [[grp.products.internal-semidirect-product]], $B_n(F)$ is the semidirect product of $U_n(F)$ by $T_n(F)$, and the factorisation $b = ut$ is unique. $\blacksquare$
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 309
+  last: 326
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
+    the determinant of a triangular matrix.'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
+    the determinant of a triangular matrix.'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
+    the determinant of a triangular matrix.'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
+    the determinant of a triangular matrix.'
+legacy_target: grp.linear.unitriangular-normal-in-triangular
+references:
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+- grp.homs.kernel-normal
+- grp.products.internal-semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
+    the determinant of a triangular matrix.'
+  packaging:
+  - Direct.

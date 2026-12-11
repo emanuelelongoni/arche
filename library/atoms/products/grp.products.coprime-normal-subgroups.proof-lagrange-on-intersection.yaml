@@ -1,0 +1,28 @@
+id: grp.products.coprime-normal-subgroups.proof-lagrange-on-intersection
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the coprime criterion.**
+
+  *Idea.* The order of $H \cap K$ divides two coprime numbers, so the intersection is trivial; then a count shows that $HK$ fills $G$.
+
+  $H \cap K$ is a subgroup of $H$ and of $K$, so by [[grp.cosets.lagrange]] its order divides $|H|$ and $|K|$. These are coprime, so $|H \cap K| = 1$. (This re-derives the fact, proved in the cluster on cosets, that subgroups of coprime orders meet only in $e$.) By the product formula [[grp.cosets.product-formula]], $|HK| = |H| \cdot |K| / |H \cap K| = |G|$. The set $HK$ is contained in the finite set $G$ and has the same size, so $HK = G$. With $H$ and $K$ normal by hypothesis, $G$ is the internal direct product of $H$ and $K$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 382
+  last: 391
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
+legacy_target: grp.products.coprime-normal-subgroups
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
+  packaging:
+  - Direct.

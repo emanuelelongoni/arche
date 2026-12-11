@@ -1,0 +1,45 @@
+id: grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
+kind: comparison
+cluster: solvable
+status: draft
+body: |-
+  **Subgroups whose order is coprime to their index, in two groups of order divisible by three primes.**
+
+  *Case 1: $D_{15}$, of order $30 = 2 \cdot 3 \cdot 5$.* Let $r$ be a rotation of order $15$ and $s$ a reflection, so that $D_{15} = \lbrace r^k, r^k s : 0 \le k < 15 \rbrace$ and $srs^{-1} = r^{-1}$. Write $R = \langle r \rangle$. Each $r^k s$ has order $2$, because $(r^k s)^2 = r^k (s r^k s^{-1}) = r^k r^{-k} = e$. The divisors $d$ of $30$ with $d$ coprime to $30/d$ are $1, 2, 3, 5, 6, 10, 15, 30$; look at $6$, $10$ and $15$.
+
+  *Order $15$.* A subgroup of order $15$ has odd order, so it contains no element of order $2$, so no reflection; it lies in $R$, which has order $15$. So $R$ is the only one.
+
+  *Order $6$.* Let $H$ have order $6$. The map $D_{15} \to D_{15}/R$, a group of order $2$, restricts to a homomorphism on $H$ with kernel $H \cap R$, so $H \cap R$ has index $1$ or $2$ in $H$, order $6$ or $3$. It cannot be $6$, since $H \cap R \le R$ and $6$ does not divide $15$. So $H \cap R$ is the subgroup of order $3$ of the cyclic group $R$, namely $\langle r^5 \rangle$, and $H$ contains some reflection $r^i s$; then $H = \langle r^5 \rangle \cup \langle r^5 \rangle\, r^i s = \lbrace e, r^5, r^{10}, r^i s, r^{i+5} s, r^{i+10} s \rbrace$. This set depends only on $i$ modulo $5$, and it is a subgroup, because $r^a s \cdot r^b s = r^{a-b}$. So there are exactly five subgroups of order $6$, $H_i = \langle r^5, r^i s \rangle$ for $i = 0, \dots, 4$. Conjugation by $r$ sends $r^i s$ to $r^{i+1} s r^{-1} = r^{i+1} \cdot r s = r^{i+2} s$ (from $srs^{-1} = r^{-1}$ we get $sr^{-1} = rs$), so $rH_ir^{-1} = H_{i+2}$, indices modulo $5$. Since $2$ is invertible modulo $5$, repeated conjugation by $r$ carries $H_0$ through $H_2, H_4, H_1, H_3$: the five form one conjugacy class.
+
+  *Order $10$.* In the same way a subgroup of order $10$ meets $R$ in its subgroup of order $5$, $\langle r^3 \rangle$, and is $\langle r^3, r^i s \rangle$ for $i$ modulo $3$: three subgroups, and conjugation by $r$ sends the one for $i$ to the one for $i + 2$, so they form one class.
+
+  *Case 2: $A_4 \times C_5$, of order $60 = 2^2 \cdot 3 \cdot 5$.* Write $C_5 = \langle c \rangle$ and the elements as pairs $(a, c^k)$ with $a \in A_4$. The order of $(a, c^k)$ is the least common multiple of $|a| \in \lbrace 1, 2, 3 \rbrace$ and $|c^k| \in \lbrace 1, 5 \rbrace$. The orders coprime to their index are $1, 3, 4, 5, 12, 15, 20, 60$; look at $12$, $15$ and $20$.
+
+  *Order $12$.* Every element of a subgroup of order $12$ has order dividing $12$ (Lagrange), so it is $(a, e)$; the subgroup lies in $A_4 \times 1$, which has $12$ elements. So $A_4 \times 1$ is the only one.
+
+  *Order $20$.* Likewise every element has order dividing $20$, so it is $(a, c^k)$ with $|a| \in \lbrace 1, 2 \rbrace$, that is, $a \in V_4$, the subgroup of $A_4$ formed by $e$ and the three double transpositions. So the subgroup lies in $V_4 \times C_5$, which has $20$ elements: it is the only one.
+
+  *Order $15$.* The elements of order $5$ are exactly the $(e, c^k)$ with $k \ne 0$, so $1 \times C_5$ is the only subgroup of order $5$. Let $H$ have order $15$. By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ has a subgroup of order $5$, which must be $1 \times C_5$. The projection $H \to A_4$, $(a, c^k) \mapsto a$, has kernel $H \cap (1 \times C_5) = 1 \times C_5$, so its image $P$ has order $3$, and $H \le P \times C_5$, which has $15$ elements: $H = P \times C_5$. Conversely each of the four subgroups $P$ of order $3$ of $A_4$ (its eight $3$-cycles fall into four pairs $\lbrace x, x^{-1} \rbrace$) gives one. Conjugating by $(g, e)$ sends $P \times C_5$ to $gPg^{-1} \times C_5$, and the four subgroups of order $3$ of $A_4$ are its Sylow $3$-subgroups, conjugate by Sylow's theorem ([[grp.sylow.conjugacy]]). So the four form one class.
+
+  Set beside this the alternating group $A_5$, which also has order $60$: it has five subgroups of order $12$, all conjugate, but none of order $15$ and none of order $20$ ([[grp.solvable.eg-hall-subgroups-of-a5]]).
+
+  **Prompt.** In each group, take the orders $d$ dividing $|G|$ with $d$ coprime to $|G|/d$. Is there always a subgroup of order $d$? How are the subgroups of one such order related to each other, and how does their number compare with their index? Why might $A_5$ behave differently from $A_4 \times C_5$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both groups there is, for every such $d$, at least one subgroup of order $d$; these are the Hall subgroups. The subgroups of one order form a single conjugacy class: five, three and one in $D_{15}$; one, four and one in $A_4 \times C_5$. Their number divides their index ($5$ divides $5$, $3$ divides $3$, $1$ divides $2$; $1$ divides $5$, $4$ divides $4$, $1$ divides $3$), which is what one expects of a single conjugacy class: the number of conjugates of $H$ is $[G : N_G(H)]$, a divisor of $[G:H]$.
+
+  This is Sylow's theorem with a single prime replaced by a set of primes. It holds in both groups because both are solvable; [[grp.solvable.hall-existence]] proves it for every finite solvable group. It fails in $A_5$, which is not solvable: one family is missing altogether. Hall's converse ([[grp.solvable.hall-converse]]) says that this failure is typical: a finite group that has a Hall subgroup of every order allowed is solvable.
+
+  </details>
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 100
+  last: 131
+references:
+- grp.actions.cauchy
+- grp.solvable.eg-hall-subgroups-of-a5
+- grp.solvable.hall-converse
+- grp.solvable.hall-existence
+- grp.sylow.conjugacy

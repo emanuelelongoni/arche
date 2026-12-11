@@ -1,0 +1,32 @@
+id: grp.homs.centre-characteristic.proof-kernel-of-conjugation
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 1: the centre is the kernel of a map that automorphisms respect.**
+
+  *Idea.* $Z(G)$ is the kernel of $g \mapsto c_g$, and an automorphism $f$ turns $c_z$ into $c_{f(z)}$ by conjugating inside $\operatorname{Aut}(G)$; conjugating the identity gives the identity.
+
+  Let $c \colon G \to \operatorname{Aut}(G)$ be $g \mapsto c_g$. Its kernel is $Z(G)$ (part 3 of [[grp.homs.conjugation-automorphism]]). Let $f \in \operatorname{Aut}(G)$ and $z \in Z(G)$. By part 2 of [[grp.homs.inner-automorphisms]],
+
+  $$c_{f(z)} = f\, c_z\, f^{-1} = f\, \mathrm{id}_G\, f^{-1} = \mathrm{id}_G ,$$
+
+  where $c_z = \mathrm{id}_G$ because $z$ lies in the kernel. So $f(z)$ lies in the kernel of $c$, which is $Z(G)$. Hence $f(Z(G)) \subseteq Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 321
+  last: 336
+cited_uses:
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.inner-automorphisms]].'
+legacy_target: grp.homs.centre-characteristic
+references:
+- grp.homs.conjugation-automorphism
+- grp.homs.inner-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.homs.inner-automorphisms]].'
+  packaging:
+  - Direct.

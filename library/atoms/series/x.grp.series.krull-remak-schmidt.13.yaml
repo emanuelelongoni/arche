@@ -1,0 +1,24 @@
+id: x.grp.series.krull-remak-schmidt.13
+kind: problem
+cluster: series
+status: draft
+body: |-
+  **Exercise 13.** The following argument claims to prove that the two members of a Remak decomposition of a finite group are unique as subgroups. Exactly one step is wrong. Which, and why?
+
+  *Claim.* Let $G$ be a finite group with Remak decompositions $G = H_1 \times H_2 = K_1 \times K_2$. Then $\lbrace H_1, H_2 \rbrace = \lbrace K_1, K_2 \rbrace$.
+
+  1. Let $\pi_i$ be the projection onto $H_i$ belonging to the first decomposition and $p_j$ the projection onto $K_j$ belonging to the second. Each is a normal idempotent endomorphism of $G$.
+  2. Since $\pi_i$ and $p_j$ are both normal endomorphisms, $\pi_i \circ p_j = p_j \circ \pi_i$.
+  3. Hence $\varepsilon = \pi_i \circ p_j$ is idempotent, because $\varepsilon \circ \varepsilon = \pi_i \circ \pi_i \circ p_j \circ p_j = \varepsilon$ by step 2; and it is normal, as a composite of normal endomorphisms.
+  4. The image of $\varepsilon$ is $H_i \cap K_j$: it lies in $\operatorname{im} \pi_i = H_i$ and, by step 2, in $\operatorname{im} p_j = K_j$; and $\varepsilon$ fixes every element of $H_i \cap K_j$.
+  5. By the theorem on normal idempotent endomorphisms, $G = \operatorname{im} \varepsilon \times \ker \varepsilon$. By Dedekind's law, $H_i = (H_i \cap K_j) \times (H_i \cap \ker \varepsilon)$ and $K_j = (H_i \cap K_j) \times (K_j \cap \ker \varepsilon)$. As $H_i$ and $K_j$ are indecomposable, either $H_i \cap K_j = 1$ or $H_i = H_i \cap K_j = K_j$.
+  6. If $H_1 \cap K_1 = 1$ and $H_1 \cap K_2 = 1$, then $\pi_1 \circ p_1$ and $\pi_1 \circ p_2$ are trivial by step 4, so $\pi_1(x) = \pi_1(p_1(x))\, \pi_1(p_2(x)) = e$ for all $x$, which is impossible as $H_1 \ne 1$. So $H_1$ is $K_1$ or $K_2$; likewise each $H_i$ is some $K_j$ and each $K_j$ is some $H_i$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1021
+  last: 1047
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

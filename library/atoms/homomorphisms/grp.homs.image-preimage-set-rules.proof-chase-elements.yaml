@@ -1,0 +1,30 @@
+id: grp.homs.image-preimage-set-rules.proof-chase-elements
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the set rules: chase one element.**
+
+  *Idea.* Membership of $x$ in a preimage is a statement about the single point $f(x)$, so preimages pass through every set operation. Membership of $t$ in an image says that some point is sent to $t$, and "some point of $A$" and "some point of $B$" need not be the same point.
+
+  1. $x \in f^{-1}\big(\bigcup_i Y_i\big)$ iff $f(x) \in Y_i$ for some $i$ iff $x \in f^{-1}(Y_i)$ for some $i$. The same with "for every $i$" gives intersections. And $x \in f^{-1}(T \setminus Y)$ iff $f(x) \notin Y$ iff $x \notin f^{-1}(Y)$.
+  2. $t \in f\big(\bigcup_i X_i\big)$ iff $t = f(x)$ for some $x$ lying in some $X_i$ iff $t \in f(X_i)$ for some $i$. If $t \in f\big(\bigcap_i X_i\big)$ then $t = f(x)$ with $x$ in every $X_i$, so $t$ lies in every $f(X_i)$. The converse step would need one $x$ that serves for all $i$ at once, and nothing provides it.
+  3. If $a \in A$ then $f(a) \in f(A)$, so $a \in f^{-1}(f(A))$. If $t \in f(f^{-1}(Y))$ then $t = f(x)$ with $f(x) \in Y$, so $t \in Y \cap f(S)$; conversely if $t \in Y \cap f(S)$ then $t = f(x)$ for some $x \in S$, and $x \in f^{-1}(Y)$ because $f(x) = t \in Y$, so $t \in f(f^{-1}(Y))$.
+  4. The inclusion $f(A \cap B) \subseteq f(A) \cap f(B)$ is part 2. Conversely, let $t \in f(A) \cap f(B)$, and choose $b \in B$ with $f(b) = t$. Since $t \in f(A)$, the point $b$ lies in $f^{-1}(f(A))$, which is $A$ because $A$ is a union of fibres. So $b \in A \cap B$ and $t = f(b) \in f(A \cap B)$. If $f$ is injective, each fibre has at most one point, so $f^{-1}(f(A)) = A$ for every $A$.
+
+  Preserving inclusion: if $X \subseteq X'$ then each $f(x)$ with $x \in X$ lies in $f(X')$; if $Y \subseteq Y'$ then $f(x) \in Y$ implies $f(x) \in Y'$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 221
+  last: 235
+cited_uses:
+- atom: grp.homs.image-and-preimage
+  citation: '[[grp.homs.image-and-preimage]].'
+legacy_target: grp.homs.image-preimage-set-rules
+references:
+- grp.homs.image-and-preimage
+annotations:
+  uses_note:
+  - '[[grp.homs.image-and-preimage]].'
+  packaging:
+  - Direct; chains of equivalences. One idea throughout.

@@ -1,0 +1,29 @@
+id: grp.sylow.eg-sylow-numbers-of-orders-12-and-30
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (the Sylow numbers in orders $12$ and $30$).** The groups below are, by [[grp.classification.order-12]] and [[grp.classification.order-30]], all the groups of these orders up to isomorphism; that classification is not proved here, and the table is only a computation in the groups listed. $D_n$ has order $2n$, and $\mathrm{Dic}_3$ ([[grp.zoo.dic3]]) is the set of pairs $(i, j)$ with $i$ modulo $3$ and $j$ modulo $4$, multiplied by $(i, j)(i', j') = (i + (-1)^j i', j + j')$.
+
+  | Order $12$ | $C_{12}$ | $C_2 \times C_6$ | $A_4$ | $D_6$ | $\mathrm{Dic}_3$ |
+  |---|---|---|---|---|---|
+  | $n_2$ | $1$ | $1$ | $1$ | $3$ | $3$ |
+  | $n_3$ | $1$ | $1$ | $4$ | $1$ | $1$ |
+
+  | Order $30$ | $C_{30}$ | $D_{15}$ | $S_3 \times C_5$ | $D_5 \times C_3$ |
+  |---|---|---|---|---|
+  | $n_2$ | $1$ | $15$ | $3$ | $5$ |
+  | $n_3$ | $1$ | $1$ | $1$ | $1$ |
+  | $n_5$ | $1$ | $1$ | $1$ | $1$ |
+
+  At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rbrace$, $n_3 \in \lbrace 1, 4 \rbrace$) happens, but never both large values together, as [[grp.sylow.order-12]] says. At order $30$ every allowed value of $n_2$ happens, and the allowed values $n_3 = 10$ and $n_5 = 6$ never do, as [[grp.sylow.order-30]] says.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 405
+  last: 420
+references:
+- grp.classification.order-12
+- grp.classification.order-30
+- grp.sylow.order-12
+- grp.sylow.order-30
+- grp.zoo.dic3

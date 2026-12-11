@@ -1,0 +1,39 @@
+id: x.grp.extensions.factor-sets.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Three groups: $\mathbb{Z}$ (with $A = 2\mathbb{Z}$), $\mathbb{Z} \times C_2$, and the infinite dihedral group $D_\infty = \mathbb{Z} \rtimes C_2$ with $C_2$ acting by $a \mapsto -a$.
+
+  Such a $G$ is the middle group of an extension of $A = \mathbb{Z}$ by $Q = C_2 = \langle t \rangle$, and conversely. The action of $t$ is an automorphism of $\mathbb{Z}$ whose square is the identity; an automorphism of $\mathbb{Z}$ is determined by the image of $1$, which must generate $\mathbb{Z}$ and so is $1$ or $-1$; so the automorphisms are $a \mapsto a$ and $a \mapsto -a$, and both square to the identity. By [[grp.extensions.factor-set]] and [[grp.extensions.h2-of-cyclic]], for each action the middle groups are those of the classes in $A^Q / N(A)$, and every middle group is isomorphic to one of the groups built from a representative.
+
+  *Trivial action.* $A^Q = \mathbb{Z}$ and $N(a) = 2a$, so $H^2 \cong \mathbb{Z}/2$, with classes $a = 0$ and $a = 1$. For $a = 0$ the extension splits with trivial action, and the semidirect product with trivial action is the direct product $\mathbb{Z} \times C_2$. For $a = 1$ there is a lift $u$ of $t$ with $u^2 = 1$, the generator of $A$; then $A = \langle u^2 \rangle$ and $G = A \cup uA = \langle u \rangle$. The powers $u^{2k} = k \in A$ are non-zero for $k \neq 0$, and odd powers lie outside $A$, so $u$ has infinite order and $G \cong \mathbb{Z}$, with $A$ the subgroup of index $2$.
+
+  *Sign action.* $A^Q = \lbrace a : -a = a \rbrace = \lbrace 0 \rbrace$, so $H^2 = 0$ and the only middle group is $\mathbb{Z} \rtimes C_2 = D_\infty$.
+
+  The three are pairwise non-isomorphic: $\mathbb{Z}$ has no element of finite order other than $e$, $\mathbb{Z} \times C_2$ is abelian with an element of order $2$, and $D_\infty$ is not abelian.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 467
+  last: 488
+solves: x.grp.extensions.factor-sets.03
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: an element $u$ outside $A$ is described
+    by $u^2 \in A$ and its action on $A$; [[tech.distinguish-by-an-invariant]] for the last paragraph.'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: an element $u$ outside $A$ is described
+    by $u^2 \in A$ and its action on $A$; [[tech.distinguish-by-an-invariant]] for the last paragraph.'
+references:
+- grp.extensions.factor-set
+- grp.extensions.h2-of-cyclic
+- grp.zoo.infinite-dihedral
+- tech.distinguish-by-an-invariant
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: an element $u$ outside $A$ is described
+    by $u^2 \in A$ and its action on $A$; [[tech.distinguish-by-an-invariant]] for the last paragraph.'
+  related_uses:
+  - The same list appears when an infinite group is recognised from a subgroup of index $2$ ([[grp.zoo.infinite-dihedral]]);
+    the method is that of Exercise 2 with an infinite kernel.

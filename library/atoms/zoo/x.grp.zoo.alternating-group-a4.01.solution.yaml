@@ -1,0 +1,23 @@
+id: x.grp.zoo.alternating-group-a4.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** One element of order 1, three of order 2 (the double transpositions), eight of order 3 (the 3-cycles). The exponent is 6. No element has order 6.
+
+  The elements are listed by cycle type in Case 1. A double transposition is a product of two disjoint transpositions, which commute, so its square is $e$; it is not $e$, so its order is 2. A 3-cycle returns each of its three points after three steps and not before, so its order is 3. The exponent is the least common multiple of the element orders, $\mathrm{lcm}(1, 2, 3) = 6$, and no element has order 6 because the orders present are 1, 2 and 3.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 555
+  last: 570
+solves: x.grp.zoo.alternating-group-a4.01
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.zoo.s3
+annotations:
+  technique_note:
+  - None from the registry. The solution reads orders off cycle types.
+  related_uses:
+  - The same gap between the exponent and the element orders appears in $S_3$ ([[grp.zoo.s3]]); for finite
+    abelian groups it cannot occur ([[grp.abelian.exponent]]).

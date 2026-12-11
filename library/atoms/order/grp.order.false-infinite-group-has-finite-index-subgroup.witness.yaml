@@ -1,0 +1,15 @@
+id: grp.order.false-infinite-group-has-finite-index-subgroup.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $(\mathbb{Q}, +)$. Let $H \le \mathbb{Q}$ have finite index $n$. $\mathbb{Q}/H$ is a group of order $n$, so $n(x + H) = H$ for every $x$, by Lagrange's theorem; that is, $nx \in H$ for every $x \in \mathbb{Q}$. Every rational $y$ is $n \cdot \tfrac{y}{n}$, so $H = \mathbb{Q}$. The Prüfer groups are further witnesses: their proper subgroups are finite, hence of infinite index.
+
+  *Where the argument fails.* There is no argument: having infinitely many subgroups says nothing about their indices. For such a group the sublattice $\mathcal{F}$ of [[grp.order.finite-index-sublattice]] is just $\lbrace G \rbrace$, and statement 4 there is empty.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 350
+  last: 358
+refutes: grp.order.false-infinite-group-has-finite-index-subgroup
+references:
+- grp.order.finite-index-sublattice

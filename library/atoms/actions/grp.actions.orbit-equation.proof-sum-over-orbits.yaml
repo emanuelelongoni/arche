@@ -1,0 +1,41 @@
+id: grp.actions.orbit-equation.proof-sum-over-orbits
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the orbit equation.**
+
+  *Idea.* Add up the sizes of the orbits, naming each orbit by its representative; then put the orbits of size one, the fixed points, in a sum of their own.
+
+  The orbits partition $X$ ([[grp.actions.orbits-partition]]), and $X$ is finite, so $|X|$ is the sum of the sizes of the orbits. Each orbit contains exactly one point of $R$, so $x \mapsto G \cdot x$ is a bijection from $R$ to the set of orbits. Hence
+
+  $$|X| = \sum_{x \in R} |G \cdot x| = \sum_{x \in R} [G : G_x] ,$$
+
+  where the second equality is [[grp.actions.orbit-stabiliser-index]] for each $x$. The orbits of size one are exactly the sets $\lbrace x \rbrace$ with $x$ a fixed point ([[grp.actions.orbit-representatives]]), and each contributes $[G : G] = 1$; there are $|X^G|$ of them. The other orbits have at least two points each, and $x \mapsto G \cdot x$ is a bijection from $R'$ to the set of them. So
+
+  $$|X| = |X^G| + \sum_{x \in R'} |G \cdot x| = |X^G| + \sum_{x \in R'} [G : G_x] ,$$
+
+  and each index in the last sum is the size of an orbit with at least two points. If $G$ is finite, each index $[G : G_x] = |G| / |G_x|$ divides $|G|$, by statement 2 of [[grp.actions.orbit-stabiliser-finite-count]]. The value of each sum does not depend on which representatives were chosen, since each term is the size of an orbit. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 238
+  last: 255
+cited_uses:
+- atom: grp.actions.orbit-representatives
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
+legacy_target: grp.actions.orbit-equation
+references:
+- grp.actions.orbit-representatives
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbits-partition
+annotations:
+  uses_note:
+  - '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
+  packaging:
+  - 'Direct: one finite set, counted orbit by orbit.'

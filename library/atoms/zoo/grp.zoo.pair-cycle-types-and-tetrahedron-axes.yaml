@@ -1,0 +1,41 @@
+id: grp.zoo.pair-cycle-types-and-tetrahedron-axes
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Twelve permutations and twelve rotations.**
+
+  *Case 1: the even permutations of four points.* A permutation of four points has one of five cycle types: the identity, a transposition, a double transposition, a 3-cycle, a 4-cycle. A $k$-cycle is a product of $k - 1$ transpositions, so transpositions and 4-cycles are odd, and the identity, double transpositions and 3-cycles are even. Sorting the even ones:
+
+  | Cycle type | Elements | How many |
+  |---|---|---|
+  | identity | $e$ | 1 |
+  | double transposition | $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ | 3 |
+  | 3-cycle | $(1\,2\,3)$, $(1\,3\,2)$, $(1\,2\,4)$, $(1\,4\,2)$, $(1\,3\,4)$, $(1\,4\,3)$, $(2\,3\,4)$, $(2\,4\,3)$ | 8 |
+
+  There are three double transpositions because there are three ways to split four points into two pairs, and eight 3-cycles because a 3-cycle is determined by choosing the point it leaves alone ($4$ ways) and one of two cyclic orders of the other three.
+
+  *Case 2: the rotations of a regular tetrahedron.* Put the vertices at $v_1 = (1, 1, 1)$, $v_2 = (1, -1, -1)$, $v_3 = (-1, 1, -1)$, $v_4 = (-1, -1, 1)$. Every two of them are at distance $\sqrt 8$, so they are the corners of a regular tetrahedron with centre at the origin $O$. Here are twelve rotations about axes through $O$ that carry the four vertices to themselves.
+
+  | Axis | Rotations | How many | Effect on the vertices |
+  |---|---|---|---|
+  | none | the identity | 1 | fixes all four |
+  | a coordinate axis, which joins the midpoints of two opposite edges | the half turn about it | 3 | swaps the ends of each of those two edges |
+  | the line through $O$ and a vertex | a third of a turn about it, either way | 8 | fixes that vertex, cycles the other three |
+
+  For example, the half turn about the $x$-axis is $(x, y, z) \mapsto (x, -y, -z)$; it swaps $v_1$ with $v_2$ and $v_3$ with $v_4$. The map $(x, y, z) \mapsto (z, x, y)$ is a third of a turn about the line through $O$ and $v_1$; it fixes $v_1$ and sends $v_2 \mapsto v_3 \mapsto v_4 \mapsto v_2$.
+
+  **Prompt.** Record each rotation of Case 2 by the permutation it makes of the indices $1, 2, 3, 4$ of the vertices. Which permutations appear? How do the rows of the two tables match?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The half turn about the $x$-axis gives $(1\,2)(3\,4)$; the half turns about the $y$- and $z$-axes give $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. A third of a turn about the axis through $v_i$ fixes $i$ and moves the other three indices round a cycle, so it gives a 3-cycle fixing $i$, and the two turns about the same axis give a 3-cycle and its inverse. So the twelve rotations give exactly the twelve even permutations, row by row: $1 + 3 + 8$ in both. Composing rotations composes the permutations they make, so the two tables describe one group twice. The theorem [[grp.zoo.a4-tetrahedron]] proves that these twelve are all the rotations of the tetrahedron, and so that no rotation of the tetrahedron gives an odd permutation.
+
+  </details>
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 110
+  last: 141
+references:
+- grp.zoo.a4-tetrahedron

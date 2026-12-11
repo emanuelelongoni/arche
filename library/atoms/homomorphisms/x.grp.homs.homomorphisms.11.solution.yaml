@@ -1,0 +1,37 @@
+id: x.grp.homs.homomorphisms.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) *First proof, by words.* The subgroup $\langle S \rangle$ is the set of all products $s_1^{\epsilon_1} s_2^{\epsilon_2} \cdots s_k^{\epsilon_k}$ with $k \ge 0$, each $s_i \in S$ and each $\epsilon_i = \pm 1$ ([[grp.foundations.generated-subgroup]]). By the product rule and [[grp.homs.hom-preserves-structure]],
+
+  $$f\big(s_1^{\epsilon_1} \cdots s_k^{\epsilon_k}\big) = f(s_1)^{\epsilon_1} \cdots f(s_k)^{\epsilon_k} ,$$
+
+  and the right-hand sides, over all choices, are exactly the products of elements of $f(S)$ and their inverses, that is, the elements of $\langle f(S) \rangle$.
+
+  *Second proof, by subgroups.* $f(\langle S \rangle)$ is a subgroup of $H$ ([[grp.homs.kernel-image-subgroups]]) containing $f(S)$, so it contains $\langle f(S) \rangle$, the smallest such subgroup. For the reverse inclusion let $P = \lbrace a \in G : f(a) \in \langle f(S) \rangle \rbrace$. It contains $e$, since $f(e) = e$; if $a, b \in P$ then $f(ab) = f(a) f(b)$ and $f(a^{-1}) = f(a)^{-1}$ lie in $\langle f(S) \rangle$, so $ab, a^{-1} \in P$. So $P$ is a subgroup, and it contains $S$. Hence $P \supseteq \langle S \rangle$, which says $f(\langle S \rangle) \subseteq \langle f(S) \rangle$.
+
+  (b) If $G = \langle g \rangle$ then $\operatorname{im} f = f(\langle g \rangle) = \langle f(g) \rangle$, which is cyclic. If $G = \langle g_1, \dots, g_n \rangle$ then $\operatorname{im} f = \langle f(g_1), \dots, f(g_n) \rangle$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 622
+  last: 646
+solves: x.grp.homs.homomorphisms.11
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]], in the second proof: the elements sent into $\langle f(S) \rangle$
+    form a subgroup, and it contains $S$.'
+references:
+- grp.cosets.normality-on-generators
+- grp.foundations.generated-subgroup
+- grp.homs.hom-preserves-structure
+- grp.homs.kernel-image-subgroups
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]], in the second proof: the elements sent into $\langle f(S) \rangle$
+    form a subgroup, and it contains $S$.'
+  related_uses:
+  - Two homomorphisms that agree on $S$ agree on $\langle S \rangle$, by the same move applied to the
+    set where they agree; that is the starting point of the lesson on homomorphisms out of cyclic groups
+    of this cluster. The check of normality on generators is [[grp.cosets.normality-on-generators]].

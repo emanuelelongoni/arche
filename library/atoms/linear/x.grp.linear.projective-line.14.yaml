@@ -1,0 +1,25 @@
+id: x.grp.linear.projective-line.14
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 14.** The lines below, put in the right order, prove that for two ordered triples $(L_1, L_2, L_3)$ and $(M_1, M_2, M_3)$ of distinct lines of $F^2$ some invertible matrix sends $L_i$ to $M_i$ for each $i$. Two lines do not belong. Give the order, and name the two lines that do not belong.
+
+  - **A.** Since $L_1 \ne L_2$, the vectors $v_1$ and $v_2$ are not proportional, so they form a basis of $F^2$.
+  - **B.** Choose non-zero vectors $v_1 \in L_1$, $v_2 \in L_2$ and $w \in L_3$.
+  - **C.** In that basis write $w = \alpha v_1 + \beta v_2$ with $\alpha, \beta \in F$.
+  - **D.** Then $\beta \ne 0$, since otherwise $w = \alpha v_1$ would lie in $L_1$, and $L_3 \ne L_1$; in the same way $\alpha \ne 0$.
+  - **E.** Replace $v_1$ by $\alpha v_1$ and $v_2$ by $\beta v_2$: they still span $L_1$ and $L_2$, and now $v_1 + v_2 = w$ spans $L_3$.
+  - **F.** Doing the same for $(M_1, M_2, M_3)$ gives $u_1, u_2$ spanning $M_1, M_2$ with $u_1 + u_2$ spanning $M_3$.
+  - **G.** The matrix $A$ with $A v_1 = u_1$ and $A v_2 = u_2$ is invertible and sends $L_1, L_2, L_3$ to $M_1, M_2, M_3$, the last because $A(v_1 + v_2) = u_1 + u_2$.
+  - **H.** Since $\det A$ need not be $1$, divide $A$ by a square root of $\det A$.
+  - **I.** Since $L_3 \ne L_1$ and $L_3 \ne L_2$, already $w = v_1 + v_2$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 781
+  last: 806
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

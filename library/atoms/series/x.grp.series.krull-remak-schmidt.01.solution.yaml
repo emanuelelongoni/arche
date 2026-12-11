@@ -1,0 +1,37 @@
+id: x.grp.series.krull-remak-schmidt.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Three, four and three:
+
+  - $V_4$: $\lbrace \langle a \rangle, \langle b \rangle \rbrace$, $\lbrace \langle a \rangle, \langle ab \rangle \rbrace$, $\lbrace \langle b \rangle, \langle ab \rangle \rbrace$.
+  - $C_2 \times C_4$: $\lbrace \langle a \rangle, \langle b \rangle \rbrace$, $\lbrace \langle a \rangle, \langle ab \rangle \rbrace$, $\lbrace \langle ab^2 \rangle, \langle b \rangle \rbrace$, $\lbrace \langle ab^2 \rangle, \langle ab \rangle \rbrace$.
+  - $C_6 \times C_2$: $\lbrace \langle c^2 \rangle, \langle c^3 \rangle, \langle d \rangle \rbrace$, $\lbrace \langle c^2 \rangle, \langle c^3 \rangle, \langle c^3 d \rangle \rbrace$, $\lbrace \langle c^2 \rangle, \langle d \rangle, \langle c^3 d \rangle \rbrace$.
+
+  All three groups are finite, so by [[grp.series.krull-remak-schmidt]] every Remak decomposition of one of them has the same number of factors, of the same isomorphism types, as the one decomposition we know.
+
+  *$V_4$.* The known decomposition has two factors of order $2$. $V_4$ has three subgroups of order $2$; any two of them meet only in $e$ and have a product of order $4$. So the decompositions are the three pairs.
+
+  *$C_2 \times C_4$.* The known decomposition has types $C_2$ and $C_4$. The elements of order $4$ are $b, b^3, ab, ab^3$, so the cyclic subgroups of order $4$ are $\langle b \rangle = \lbrace e, b, b^2, b^3 \rbrace$ and $\langle ab \rangle = \lbrace e, ab, b^2, ab^3 \rbrace$. The elements of order $2$ are $a$, $b^2$, $ab^2$. A subgroup $U$ of order $2$ and a cyclic subgroup $W$ of order $4$ give a decomposition exactly when $U \cap W = 1$, since then $|UW| = 8$. Both choices of $W$ contain $b^2$ and neither contains $a$ or $ab^2$. So $U$ is $\langle a \rangle$ or $\langle ab^2 \rangle$, $W$ is $\langle b \rangle$ or $\langle ab \rangle$, and all four combinations occur.
+
+  *$C_6 \times C_2$.* Since $C_6 = \langle c^3 \rangle \times \langle c^2 \rangle \cong C_2 \times C_3$, the group has the Remak decomposition $\langle c^3 \rangle \times \langle c^2 \rangle \times \langle d \rangle$, of types $C_2, C_3, C_2$. The elements of order $3$ are $c^2$ and $c^4$, so the factor of order $3$ is always $\langle c^2 \rangle$. The elements $x$ with $x^2 = e$ form the subgroup $V = \lbrace e, c^3, d, c^3 d \rbrace$. The two factors of order $2$ lie in $V$ and their product has order $4$, so it is $V$; they are two of the three subgroups of order $2$ of $V$. Conversely any two of those have product $V$, and $V \cap \langle c^2 \rangle = 1$ with $|V|\,|\langle c^2 \rangle| = 12$, so each of the three choices gives a decomposition.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 700
+  last: 729
+solves: x.grp.series.krull-remak-schmidt.01
+techniques: []
+references:
+- grp.products.eg-aut-of-c4-times-c2
+- grp.series.eg-decomposable-in-more-than-one-way
+- grp.series.eg-remak-decompositions-of-small-groups
+- grp.series.krull-remak-schmidt
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off the possible factors from the element orders, after
+    the main theorem has fixed their types.
+  related_uses:
+  - '[[grp.series.eg-remak-decompositions-of-small-groups]]; [[grp.series.eg-decomposable-in-more-than-one-way]];
+    [[grp.products.eg-aut-of-c4-times-c2]], where the same elements of order $4$ and $2$ are listed to
+    find the automorphisms.'

@@ -1,0 +1,27 @@
+id: grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of parts 1 and 3, and of "even order gives an involution": pair each element with its inverse.**
+
+  *Idea.* Inversion $g \mapsto g^{-1}$ undoes itself, so it splits $G$ into pairs $\lbrace g, g^{-1} \rbrace$ and single elements; the single elements are the $g$ with $g = g^{-1}$, and there are as many of them, modulo $2$, as there are elements of $G$.
+
+  Let $F = \lbrace g \in G : g = g^{-1} \rbrace$, which by [[grp.foundations.involution]] is the set of $g$ with $g^2 = e$; it contains $e$, and $F \setminus \lbrace e \rbrace$ is the set of involutions. For $g \notin F$, the set $\lbrace g, g^{-1} \rbrace$ has two elements, and $g^{-1} \notin F$ because $(g^{-1})^{-1} = g \ne g^{-1}$. Two such sets are equal or disjoint: if $h$ lies in $\lbrace g, g^{-1} \rbrace$, then that set is $\lbrace h, h^{-1} \rbrace$, because $(g^{-1})^{-1} = g$. So $G \setminus F$ is a disjoint union of two-element sets, and $|G \setminus F|$ is even. Hence $|F| = |G| - |G \setminus F|$ has the parity of $|G|$, which is part 1.
+
+  If $|G|$ is even, then $|F|$ is even, so the number of involutions, $|F| - 1$, is odd. That is part 3, and an odd number is at least $1$, so $G$ has an involution. $\blacksquare$
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 274
+  last: 285
+cited_uses:
+- atom: grp.foundations.involution
+  citation: '[[grp.foundations.involution]], and that $(g^{-1})^{-1} = g$ (`grp.foundations.inverse-of-product`).'
+legacy_target: grp.foundations.even-order-has-involution
+references:
+- grp.foundations.involution
+annotations:
+  uses_note:
+  - '[[grp.foundations.involution]], and that $(g^{-1})^{-1} = g$ (`grp.foundations.inverse-of-product`).'
+  packaging:
+  - Direct; a count modulo $2$.

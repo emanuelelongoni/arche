@@ -1,0 +1,44 @@
+id: grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Two normal subgroups with nothing normal inside them.**
+
+  *Case 1: $V_4$ inside $A_4$.* The subgroup $V_4 = \lbrace e, a, b, c \rbrace$ is normal in $A_4$, because it consists of $e$ and all the permutations of cycle type $2 + 2$, and conjugation keeps the cycle type. It is not a simple group: it is abelian, so its subgroups $\langle a \rangle$, $\langle b \rangle$, $\langle c \rangle$ of order $2$ are normal in $V_4$, and $V_4 = \langle a \rangle \times \langle b \rangle$ since $ab = c$. But none of the three is normal in $A_4$. Conjugating by $t = (1\,2\,3)$ replaces each entry of a cycle by its image under $t$, so
+
+  $$t a t^{-1} = (2\,3)(1\,4) = c, \qquad t c t^{-1} = (2\,4)(3\,1) = b, \qquad t b t^{-1} = (2\,1)(3\,4) = a .$$
+
+  So conjugation by $t$ moves $\langle a \rangle$ to $\langle c \rangle$, $\langle c \rangle$ to $\langle b \rangle$ and $\langle b \rangle$ to $\langle a \rangle$. The subgroups of $V_4$ are $1$, the three of order $2$, and $V_4$; so the only normal subgroups of $A_4$ contained in $V_4$ are $1$ and $V_4$.
+
+  *Case 2: two copies of $A_5$, and a swap.* Inside $S_{10}$ let $A$ be the group of even permutations of $\lbrace 1, \dots, 5 \rbrace$ (fixing $6, \dots, 10$) and $A^\ast$ the group of even permutations of $\lbrace 6, \dots, 10 \rbrace$ (fixing $1, \dots, 5$). Both are copies of $A_5$, which is simple ([[grp.zoo.a5-normal-subgroups]]). Elements of $A$ commute with elements of $A^\ast$, because they move different points, and $A \cap A^\ast = 1$; so $B = A A^\ast$ is a subgroup of order $60 \cdot 60 = 3600$, the internal direct product $A \times A^\ast$. Let
+
+  $$\tau = (1\,6)(2\,7)(3\,8)(4\,9)(5\,10) .$$
+
+  Conjugation by $\tau$ replaces each of $1, \dots, 5$ by the point five places further on, so $\tau A \tau^{-1} = A^\ast$ and $\tau A^\ast \tau^{-1} = A$; hence $\tau B \tau^{-1} = B$. Since $\tau^2 = e$, the set $W = B \cup \tau B$ is a subgroup of order $7200$, and $B \trianglelefteq W$ because its index is $2$. The subgroup $B$ is not simple: $A$ and $A^\ast$ are normal in $B$. But neither is normal in $W$, since $\tau$ exchanges them.
+
+  In fact no normal subgroup of $W$ lies strictly between $1$ and $B$. Let $K \trianglelefteq W$ with $1 \ne K \le B$, and pick $x \in K$, $x \ne e$; write $x = y y^\ast$ with $y \in A$ and $y^\ast \in A^\ast$. Replacing $x$ by $\tau x \tau^{-1}$ if necessary, we may take $y \ne e$. The centre of $A$ is a normal subgroup of the simple group $A$ and is not $A$, so it is trivial, and there is $s \in A$ with $s y \ne y s$. Then $s x s^{-1} x^{-1}$ lies in $K$, because $K$ is normal and contains $x$. As $s$ commutes with $y^\ast$,
+
+  $$s x s^{-1} x^{-1} = s y y^\ast s^{-1} (y^\ast)^{-1} y^{-1} = s y s^{-1} y^{-1} \in A, \qquad s y s^{-1} y^{-1} \ne e .$$
+
+  (For instance $x = (1\,2\,3)(6\,7)(8\,9)$ and $s = (1\,2)(3\,4)$ give $s x s^{-1} x^{-1} = (1\,3)(2\,4)$.) So $K \cap A$ is a non-trivial subgroup of $A$, normal in $A$ because $K$ is normal in $W$. As $A$ is simple, $A \le K$. Conjugating by $\tau$, $A^\ast \le K$. So $K = B$.
+
+  **Prompt.** In each case there is a normal subgroup $N$ ($V_4$; $B$) such that the only normal subgroups of the whole group inside $N$ are $1$ and $N$. Is $N$ simple? What is $N$ built from, and how are the building blocks related to one another inside the whole group? In which of the two cases could the building blocks have been chosen differently?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Neither $N$ is simple, but each is a direct product of two copies of one simple group: $V_4 = \langle a \rangle \times \langle b \rangle$ with both factors cyclic of order $2$, and $B = A \times A^\ast$ with both factors isomorphic to $A_5$. In each case the factors are conjugate in the whole group ($t^{-1} \langle a \rangle t = \langle b \rangle$; $\tau A \tau^{-1} = A^\ast$), which is why no factor is normal there, and why the factors are isomorphic. This is the general shape: a minimal normal subgroup of a finite group is a direct product of conjugates of one simple subgroup ([[grp.series.minimal-normal-subgroup]]).
+
+  The cases differ in how much choice there is. In $V_4$ any two of the three subgroups of order $2$ will do as factors, and conjugation by $t$ carries the pair $\langle a \rangle, \langle b \rangle$ to the pair $\langle c \rangle, \langle a \rangle$, a different decomposition. In $B$ the only normal subgroups are $1$, $A$, $A^\ast$ and $B$, so $A$ and $A^\ast$ are the only possible factors, and conjugation by any element of $W$ permutes them. The difference is between abelian and non-abelian simple factors ([[grp.series.abelian-or-centreless-minimal-normal]], [[grp.series.normal-subgroups-of-products-of-simple-groups]]).
+
+  </details>
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 156
+  last: 187
+references:
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.minimal-normal-subgroup
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.zoo.a5-normal-subgroups

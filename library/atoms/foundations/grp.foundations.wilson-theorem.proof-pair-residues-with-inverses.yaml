@@ -1,0 +1,33 @@
+id: grp.foundations.wilson-theorem.proof-pair-residues-with-inverses
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of Wilson's theorem: the product theorem in the group of units.**
+
+  *Idea.* The numbers $1, \dots, p - 1$ represent the elements of the abelian group $(\mathbb{Z}/p)^\times$, and the only one of them of order $2$ is $-1$.
+
+  For $p = 2$ the claim is $1! = 1 \equiv -1 \pmod 2$, which holds. Let $p$ be odd. An integer $a$ with $1 \le a \le p - 1$ has $\gcd(a, p) = 1$, since $p$ is prime; so by part 1 of [[grp.foundations.units-mod-n-form-a-group]] the classes of $1, \dots, p - 1$ are exactly the elements of the abelian group $(\mathbb{Z}/p)^\times$, each once. Hence the class of $(p - 1)!$ is the product $P$ of all the elements of this group.
+
+  Which elements have order $2$? If $x^2 \equiv 1 \pmod p$, then $p$ divides $x^2 - 1 = (x - 1)(x + 1)$, and a prime that divides a product divides one of the factors; so $x \equiv 1$ or $x \equiv -1 \pmod p$. Conversely $(-1)^2 = 1$, and $-1 \not\equiv 1 \pmod p$ because $p > 2$. So the class of $-1$ is the only element of order $2$. By part 1 of [[grp.foundations.product-of-all-elements]], $P$ is the class of $-1$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 201
+  last: 213
+cited_uses:
+- atom: grp.foundations.product-of-all-elements
+  citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]];
+    that a prime dividing a product of two integers divides one of them.'
+- atom: grp.foundations.units-mod-n-form-a-group
+  citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]];
+    that a prime dividing a product of two integers divides one of them.'
+legacy_target: grp.foundations.wilson-theorem
+references:
+- grp.foundations.product-of-all-elements
+- grp.foundations.units-mod-n-form-a-group
+annotations:
+  uses_note:
+  - '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]]; that a
+    prime dividing a product of two integers divides one of them.'
+  packaging:
+  - Direct; the prime $2$ is treated separately.

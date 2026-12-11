@@ -1,0 +1,21 @@
+id: x.tech.do-linear-algebra-over-fp.09
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 9.** Let $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega + 1 \rbrace$ be the field with four elements, where $\omega^2 = \omega + 1$ and $1 + 1 = 0$. The following argument claims to show that the additive group $(\mathbb{F}_4, +)$ has exactly $3$ automorphisms. Exactly one step is wrong. Which one, and why? What is the right number?
+
+  1. Every element $x$ of $\mathbb{F}_4$ satisfies $x + x = (1 + 1) x = 0$, and addition is commutative.
+  2. So $(\mathbb{F}_4, +)$ is an elementary abelian $2$-group, and its automorphisms are the bijections $f$ with $f(x + y) = f(x) + f(y)$.
+  3. $\mathbb{F}_4$ is a vector space of dimension $1$ over the field $\mathbb{F}_4$.
+  4. An additive bijection of an elementary abelian group is linear, so every automorphism of $(\mathbb{F}_4, +)$ is an $\mathbb{F}_4$-linear bijection $\mathbb{F}_4 \to \mathbb{F}_4$.
+  5. An $\mathbb{F}_4$-linear map $\mathbb{F}_4 \to \mathbb{F}_4$ is $x \mapsto cx$ for some $c \in \mathbb{F}_4$, and it is a bijection exactly when $c \ne 0$. So there are exactly $3$ automorphisms.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 404
+  last: 429
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

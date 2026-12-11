@@ -1,0 +1,15 @@
+id: grp.extensions.false-abelian-subgroup-of-finite-index-suffices.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  The infinite dihedral group $D_\infty$, with $r(k) = k + 1$ and $s(k) = -k$. The subgroup $\langle r \rangle$ is abelian and has index $2$ (every element is $r^t$ or $r^t s$). Since $s r^t s^{-1} = r^{-t}$, the commutator $[s, r^t] = s r^t s^{-1} r^{-t} = r^{-2t}$, so $G'$ contains $r^{-2t}$ for every integer $t$, an infinite set. (In fact $G' = \langle r^2 \rangle$.) The centre is trivial: a map $k \mapsto \varepsilon k + t$ commuting with $r$ must have $\varepsilon = 1$, since $\varepsilon(k + 1) + t = \varepsilon k + t + 1$ for all $k$; and $k \mapsto k + t$ commuting with $s$ must have $-k + t = -k - t$, so $t = 0$. So the centre has infinite index.
+
+  *Where the argument fails.* At the first step, [[grp.extensions.commutators-depend-on-cosets]]: its proof cancels $w$ against $w^{-1}$ by moving $w$ past $b$, which needs $w$ to commute with $b$, not just with the other elements of the abelian subgroup. Here $r$ and $r^2$ lie in the same coset of $\langle r \rangle$, but $[s, r] = r^{-2}$ and $[s, r^2] = r^{-4}$ differ, so there are infinitely many commutators. The exponent theorem fails too: the transfer into $\langle r \rangle$ is not the squaring map, and $r^2 \in G'$ has infinite order.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 288
+  last: 296
+refutes: grp.extensions.false-abelian-subgroup-of-finite-index-suffices
+references:
+- grp.extensions.commutators-depend-on-cosets

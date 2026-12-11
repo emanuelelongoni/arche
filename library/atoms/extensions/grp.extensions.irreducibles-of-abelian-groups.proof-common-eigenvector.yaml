@@ -1,0 +1,30 @@
+id: grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of part 1: a common eigenvector spans an invariant line.**
+
+  *Idea.* The operators of an abelian group commute, so they have a common eigenvector; the line through it is invariant, and an irreducible representation that contains an invariant line is that line.
+
+  Let $G$ be abelian and $(V, \rho)$ an irreducible representation over $\mathbb{C}$, finite-dimensional as noted after the statement, and non-zero. Any two of the maps $\rho(g)$, $g \in G$, commute, because $\rho(g)\rho(h) = \rho(gh) = \rho(hg) = \rho(h)\rho(g)$. By [[grp.extensions.commuting-maps-common-eigenvector]] there is $v \ne 0$ with $\rho(g)v \in \mathbb{C}v$ for every $g$. So the line $\mathbb{C}v$ is a non-zero invariant subspace, and as $V$ is irreducible, $V = \mathbb{C}v$. $\blacksquare$
+
+  Part 2 is not proved again; Proof A's argument for it uses neither Schur's lemma nor the lemma on commuting maps.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 349
+  last: 365
+cited_uses:
+- atom: grp.extensions.commuting-maps-common-eigenvector
+  citation: '[[grp.extensions.commuting-maps-common-eigenvector]]. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: '[[grp.extensions.commuting-maps-common-eigenvector]]. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+legacy_target: grp.extensions.irreducibles-of-abelian-groups
+references:
+- grp.extensions.commuting-maps-common-eigenvector
+- tech.eigenspaces-of-commuting-maps-are-invariant
+annotations:
+  uses_note:
+  - '[[grp.extensions.commuting-maps-common-eigenvector]]. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+  packaging:
+  - Direct.

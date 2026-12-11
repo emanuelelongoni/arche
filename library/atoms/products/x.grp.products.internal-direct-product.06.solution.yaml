@@ -1,0 +1,27 @@
+id: x.grp.products.internal-direct-product.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** B, G, A, C, D, E. Line F does not belong.
+
+  B is the base case and G the inductive hypothesis, which begins "now" and so follows B. A needs $n \ge 2$, from G, to define $M$. C uses $M$; D uses $\mu'$, which C defines; E uses $\nu$ from D. Line F is not used, and it is false in general: [[grp.products.false-pairwise-trivial-suffices]].
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 613
+  last: 636
+solves: x.grp.products.internal-direct-product.06
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.products.false-pairwise-trivial-suffices
+- grp.products.internal-product-of-many.proof-induction-on-factors
+- grp.products.semidirect-iterated
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - This is [[grp.products.internal-product-of-many.proof-induction-on-factors]]. The same reduction,
+    one factor at a time, builds an iterated semidirect product in [[grp.products.semidirect-iterated]].

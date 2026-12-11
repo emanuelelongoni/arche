@@ -1,0 +1,26 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **The missing step.** *$S$ has exactly one involution.* The group $S$ is a non-trivial $2$-group, so it contains an involution ([[grp.actions.cauchy]]). An involution of $S$ is an involution of $G$, so it is $t$. Hence $t \in S$ and $t$ is the only involution of $S$; so $S$ has exactly one subgroup of order $2$, and step 4 applies.
+
+  Without this step, step 4 has no hypothesis to work with: the theorem is about a $p$-group with one subgroup of order $p$, and steps 1 and 2 say nothing yet about the involutions of $S$. Once $t \in S$ is established, uniqueness in $G$ gives uniqueness in $S$.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 565
+  last: 585
+solves: x.grp.pgroups.unique-subgroup-of-order-p.04
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.foundations.unique-involution-central
+- grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The step restricts the hypothesis from $G$ to a subgroup, as Step 1 of Proof
+    A does.
+  related_uses:
+  - '[[grp.foundations.unique-involution-central]], which is step 1; Exercise 13, where the group is $SL_2(\mathbb{F}_p)$;
+    [[grp.pgroups.false-unique-subgroups-of-prime-order-cyclic]], which shows that the conclusion cannot
+    be improved to "$G$ is cyclic or quaternion".'

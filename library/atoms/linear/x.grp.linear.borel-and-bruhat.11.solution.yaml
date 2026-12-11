@@ -1,0 +1,27 @@
+id: x.grp.linear.borel-and-bruhat.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** Fix $x \in C$. Then $xy \in B$ if and only if $y \in x^{-1}B$. Now $x^{-1} \in C$, since the inverse of a matrix with non-zero lower left entry has non-zero lower left entry (Exercise 3(c)), and $x^{-1}B \subseteq CB = C$. So all $|B|$ elements $y$ of the coset $x^{-1}B$ lie in $C$, and they are exactly the $y \in C$ with $xy \in B$. The number of pairs is $|C|\,|B| = q\,|B|^2 = q^3(q-1)^4$.
+
+  **(b)** $|C|\,|B| / |C|^2 = |B|/|C| = 1/q$.
+
+  **(c)** Yes. The set $CC$ of products satisfies $B(CC)B = CC$, so it is a union of double cosets, that is, it is $B$, $C$ or the whole group. By (a) it contains elements of $B$. Among the $|C|^2 = q^2|B|^2$ pairs only $q|B|^2$ have product in $B$, and $q^2 > q$; so some product lies in $C$. Hence $CC = B \cup C = GL_2(\mathbb{F}_q)$. This is statement 3 of [[grp.linear.bn-pair-of-gl]] for $n = 2$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1077
+  last: 1100
+solves: x.grp.linear.borel-and-bruhat.11
+techniques: []
+references:
+- grp.cosets.index-two-parity
+- grp.linear.bn-pair-of-gl
+- grp.linear.false-double-cosets-multiply
+annotations:
+  technique_note:
+  - None from the registry. Part (a) counts the solutions $y$ of $xy \in B$ as a coset; part (c) uses
+    that a set stable under $B$ on both sides is a union of double cosets.
+  related_uses:
+  - '[[grp.linear.false-double-cosets-multiply]]; the same computation for a subgroup $H$ of index $2$
+    in place of $B$, where the product of two elements outside $H$ always lies in $H$, is [[grp.cosets.index-two-parity]].'

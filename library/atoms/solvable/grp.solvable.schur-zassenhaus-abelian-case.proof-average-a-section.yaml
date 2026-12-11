@@ -1,0 +1,94 @@
+id: grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the abelian case: average the failure of a section.**
+
+  *Idea.* Choose one element $s(x)$ in each coset $x$. The elements $f(x,y) = s(x)s(y)s(xy)^{-1}$ of $N$ measure how far $s$ is from a homomorphism. Multiplying them over all of $Q$ and taking an $m$-th root gives a correction $u(x) \in N$ such that $x \mapsto u(x)^{-1} s(x)$ is a homomorphism, whose image is a complement. The same averaging, applied to two complements, produces an element of $N$ conjugating one to the other.
+
+  Write $Q = G/N$ and $m = |Q| = [G:N]$. The group $N$ is abelian, so products of elements of $N$ do not depend on the order of the factors; this is used throughout without further mention.
+
+  *Step 0: $m$-th roots in $N$.* Since $\gcd(m, |N|) = 1$, there are integers $a, b$ with $am + b|N| = 1$. For $n \in N$, $n^{|N|} = e$ by Lagrange's theorem, so $n = n^{am + b|N|} = (n^a)^m$. So the map $\rho : N \to N$, $\rho(n) = n^m$, is onto, hence one-to-one because $N$ is finite. **This is the line at which coprimality is used; it is used nowhere else in the proof.** Write $n^{1/m}$ for the unique element of $N$ whose $m$-th power is $n$. Because $N$ is abelian, $\rho$ is a homomorphism, so $(n n')^{1/m} = n^{1/m} n'^{1/m}$; and if $\alpha$ is an automorphism of $N$, then $\alpha(n^{1/m})^m = \alpha(n)$, so $\alpha(n^{1/m}) = \alpha(n)^{1/m}$.
+
+  *Step 1: $Q$ acts on $N$.* For $x \in Q$ and $n \in N$ put $x \cdot n = g n g^{-1}$ for any $g \in x$. This does not depend on $g$: another element of $x$ is $gk$ with $k \in N$, and $(gk) n (gk)^{-1} = g (k n k^{-1}) g^{-1} = g n g^{-1}$ because $N$ is abelian. Since $N$ is normal, $n \mapsto x \cdot n$ is an automorphism of $N$, the restriction of conjugation by $g$.
+
+  *Step 2: a section and its failure.* For each $x \in Q$ choose an element $s(x) \in x$. Then $s(x)s(y)$ lies in the coset $(s(x)N)(s(y)N) = xy$, as does $s(xy)$, so
+
+  $$f(x,y) = s(x)\,s(y)\,s(xy)^{-1} \in N, \qquad s(x)\,s(y) = f(x,y)\,s(xy) .$$
+
+  The map $s : Q \to G$ is a homomorphism exactly when every $f(x,y)$ is $e$.
+
+  *Step 3: the identity satisfied by $f$.* For $x, y, z \in Q$, evaluate $s(x)s(y)s(z)$ in two ways. Grouping the first two factors:
+
+  $$s(x)s(y)s(z) = f(x,y)\,s(xy)\,s(z) = f(x,y)\,f(xy,z)\,s(xyz) .$$
+
+  Grouping the last two, and moving $f(y,z)$ to the left past $s(x)$ by $s(x) f(y,z) = (s(x) f(y,z) s(x)^{-1})\, s(x)$:
+
+  $$s(x)s(y)s(z) = s(x)\,f(y,z)\,s(yz) = (x \cdot f(y,z))\, s(x)\, s(yz) = (x \cdot f(y,z))\, f(x,yz)\, s(xyz) .$$
+
+  Cancelling $s(xyz)$ on the right:
+
+  $$f(x,y)\, f(xy,z) = (x \cdot f(y,z))\, f(x,yz) \qquad \text{for all } x, y, z \in Q. \qquad (\ast)$$
+
+  *Step 4: average over $Q$.* Put $d(x) = \prod_{z \in Q} f(x,z) \in N$. Fix $x$ and $y$ and multiply the equations $(\ast)$ over all $z \in Q$. On the left the factor $f(x,y)$ occurs $m$ times, and the other factors give $d(xy)$. On the right, $\prod_z x \cdot f(y,z) = x \cdot d(y)$ because $n \mapsto x \cdot n$ is a homomorphism, and $\prod_z f(x, yz) = d(x)$ because $z \mapsto yz$ is a bijection of $Q$. So
+
+  $$f(x,y)^m\, d(xy) = (x \cdot d(y))\, d(x), \qquad\text{that is}\qquad f(x,y)^m = (x \cdot d(y))\, d(x)\, d(xy)^{-1} . \qquad (\ast\ast)$$
+
+  *Step 5: divide by $m$.* Put $u(x) = d(x)^{1/m}$. By Step 0, the $m$-th power of $(x \cdot u(y))\, u(x)\, u(xy)^{-1}$ is $(x \cdot d(y))\, d(x)\, d(xy)^{-1}$, which is $f(x,y)^m$ by $(\ast\ast)$. Since $\rho$ is one-to-one (Step 0, where coprimality entered),
+
+  $$f(x,y) = (x \cdot u(y))\, u(x)\, u(xy)^{-1} .$$
+
+  *Step 6: the corrected section is a homomorphism.* Put $t(x) = u(x)^{-1} s(x)$. It lies in $x$, since $u(x) \in N$ and $x = N s(x)$. Using $s(x)\, u(y)^{-1} = (x \cdot u(y))^{-1} s(x)$ (Step 1), then Step 2, then Step 5:
+
+  $$\begin{aligned}
+  t(x)\,t(y) &= u(x)^{-1}\, s(x)\, u(y)^{-1}\, s(y) = u(x)^{-1}\, (x \cdot u(y))^{-1}\, s(x)\, s(y) \\
+  &= u(x)^{-1}\, (x \cdot u(y))^{-1}\, f(x,y)\, s(xy) \\
+  &= u(x)^{-1}\, (x \cdot u(y))^{-1}\, (x \cdot u(y))\, u(x)\, u(xy)^{-1}\, s(xy) = u(xy)^{-1} s(xy) = t(xy).
+  \end{aligned}$$
+
+  *Step 7: the complement.* Let $H = t(Q)$, a subgroup because $t$ is a homomorphism. If $x \ne y$ then $t(x)$ and $t(y)$ lie in the distinct, hence disjoint, cosets $x$ and $y$, so $t$ is one-to-one and $|H| = m$. An element $t(x)$ of $H$ lies in $N$ only if $x$ is the coset $N$, the identity of $Q$, and then $t(x) = e$ because $t$ is a homomorphism; so $N \cap H = 1$. By the product formula $|NH| = |N| m = |G|$, so $NH = G$, and $H$ is a complement of $N$. This proves part 1.
+
+  *Step 8: conjugacy.* Let $H$ and $K$ be complements of $N$. Each meets every coset $x$ in exactly one element: in at most one, since two elements $h, h'$ of $H$ in one coset have $h^{-1}h' \in H \cap N = 1$; and in at least one, since $G = NH$ gives $x = Nh$ for some $h \in H$. Write $h(x)$ and $k(x)$ for the elements of $H$ and $K$ in $x$. Then $x \mapsto h(x)$ is a homomorphism, since $h(x)h(y)$ is an element of $H$ in the coset $xy$, so it is $h(xy)$; likewise for $k$. Use $h$ as the section in Step 1, so $x \cdot n = h(x)\, n\, h(x)^{-1}$, and put $c(x) = k(x)\, h(x)^{-1} \in N$. Then
+
+  $$c(xy)\, h(xy) = k(xy) = k(x)\, k(y) = c(x)\, h(x)\, c(y)\, h(y) = c(x)\, (x \cdot c(y))\, h(x)\, h(y) = c(x)\, (x \cdot c(y))\, h(xy),$$
+
+  so $c(xy) = c(x)\,(x \cdot c(y))$. Fix $x$ and multiply over all $y \in Q$; with $w = \prod_{y \in Q} c(y)$, and $y \mapsto xy$ a bijection of $Q$, this gives $w = c(x)^m\, (x \cdot w)$, that is $c(x)^m = w\, (x \cdot w)^{-1}$. Put $v = w^{1/m}$. The $m$-th power of $v\,(x \cdot v)^{-1}$ is $w\,(x \cdot w)^{-1} = c(x)^m$, so, $\rho$ being one-to-one (coprimality again, through Step 0), $c(x) = v\, (x \cdot v)^{-1}$. Therefore
+
+  $$k(x) = c(x)\, h(x) = v\, h(x)\, v^{-1}\, h(x)^{-1}\, h(x) = v\, h(x)\, v^{-1} .$$
+
+  As $x$ runs over $Q$, $h(x)$ runs over $H$ and $k(x)$ over $K$, so $K = v H v^{-1}$ with $v \in N$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 253
+  last: 312
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
+    [[grp.products.complement]]; Bezout''s identity for coprime integers.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
+    [[grp.products.complement]]; Bezout''s identity for coprime integers.'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
+    [[grp.products.complement]]; Bezout''s identity for coprime integers.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
+    [[grp.products.complement]]; Bezout''s identity for coprime integers.'
+- atom: grp.products.complement
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
+    [[grp.products.complement]]; Bezout''s identity for coprime integers.'
+legacy_target: grp.solvable.schur-zassenhaus-abelian-case
+references:
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.quotient-group
+- grp.products.complement
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
+    [[grp.products.complement]]; Bezout''s identity for coprime integers.'
+  packaging:
+  - 'Direct and constructive: from any section it computes a complement, and from any two complements
+    an element of $N$ conjugating one to the other.'

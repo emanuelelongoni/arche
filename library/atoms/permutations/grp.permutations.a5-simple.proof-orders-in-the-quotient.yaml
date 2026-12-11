@@ -1,0 +1,62 @@
+id: grp.permutations.a5-simple.proof-orders-in-the-quotient
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof C that $A_5$ is simple: count elements of orders $5$, $3$ and $2$.**
+
+  *Idea.* For each prime $p$, a normal subgroup $N$ either has index divisible by $p$ or contains every element of order $p$. There are $24$, $20$ and $15$ elements of orders $5$, $3$ and $2$, too many to fit into a small subgroup, and the index cannot be divisible by too much.
+
+  Let $N$ be a normal subgroup of $A_5$, let $m = |N|$ and let $d = 60 / m$ be its index. By [[grp.permutations.orders-in-a-quotient]] and part 1 of [[grp.permutations.a5-census]]:
+
+  - if $5$ does not divide $d$, then $N$ contains all $24$ elements of order $5$;
+  - if $3$ does not divide $d$, then $N$ contains all $20$ elements of order $3$;
+  - if $2$ does not divide $d$, then $N$ contains all $15$ elements of order $2$.
+
+  *Case 1: $5$ does not divide $d$.* Then $N$ contains $e$ and $24$ elements of order $5$, so $m \ge 25$. The divisors of $60$ that are at least $25$ are $30$ and $60$, so $d$ is $2$ or $1$. In either case $3$ does not divide $d$, so $N$ also contains the $20$ elements of order $3$, and $m \ge 1 + 24 + 20 = 45$. Hence $m = 60$ and $N = A_5$.
+
+  *Case 2: $5$ divides $d$ and $3$ does not divide $d$.* Since $5$ divides $d$ and $m \cdot d = 60$, $m$ divides $12$. But $N$ contains $e$ and the $20$ elements of order $3$, so $m \ge 21$. This case does not occur.
+
+  *Case 3: $5$ and $3$ both divide $d$.* Then $15$ divides $d$, so $m$ divides $4$: $m$ is $1$, $2$ or $4$.
+
+  If $m = 4$, then $d = 15$ is odd, so $N$ contains all $15$ elements of order $2$, and $m \ge 16$. That is impossible.
+
+  If $m = 2$, write $N = \lbrace e, z \rbrace$ with $z \ne e$. For every $g \in A_5$ the conjugate $g z g^{-1}$ lies in $N$ and is not $e$, so $g z g^{-1} = z$: the element $z$ commutes with every element of $A_5$. That is impossible, by the following argument. Since $z \ne e$, there is a point $a$ with $z(a) = b \ne a$. Choose two points $u, v$ different from $a$ and $b$ and from each other, which is possible because there are five points, and let $g = (b\,u\,v)$, an element of $A_5$ that fixes $a$. Then $g^{-1}(a) = a$, so
+
+  $$(g z g^{-1})(a) = g(z(a)) = g(b) = u \ne b = z(a) ,$$
+
+  and $g z g^{-1} \ne z$.
+
+  So $m = 1$ in Case 3, and $N = \lbrace e \rbrace$. The three cases cover all possibilities, and in each $N$ is $\lbrace e \rbrace$ or $A_5$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 310
+  last: 347
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.orders-in-a-quotient]], part 1 of [[grp.permutations.a5-census]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.permutations.orders-in-a-quotient]], part 1 of [[grp.permutations.a5-census]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.a5-census
+  citation: '[[grp.permutations.orders-in-a-quotient]], part 1 of [[grp.permutations.a5-census]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.orders-in-a-quotient
+  citation: '[[grp.permutations.orders-in-a-quotient]], part 1 of [[grp.permutations.a5-census]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.permutations.a5-simple
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.permutations.a5-census
+- grp.permutations.orders-in-a-quotient
+- tech.catch-elements-of-coprime-order
+- tech.count-elements-by-order
+annotations:
+  uses_note:
+  - '[[grp.permutations.orders-in-a-quotient]], part 1 of [[grp.permutations.a5-census]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, by cases on which of the primes $3$ and $5$ divide the index. The move is [[tech.catch-elements-of-coprime-order]],
+    with the counts supplied by [[tech.count-elements-by-order]].

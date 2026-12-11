@@ -1,0 +1,33 @@
+id: x.grp.cosets.normal-subgroups.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (3); the claim is true, for instance, when $G$ is finite. Step (3) reverses an inclusion: from $N \subseteq g^{-1} N g$ it concludes $g^{-1} N g \subseteq N$, but what follows is that $g^{-1} N g$ *contains* $N$, not that it lies inside $N$.
+
+  The claim is false in general: in $G = \langle a, b \rangle$ with $a : q \mapsto 2q$ and $b : q \mapsto q + 1$, $N = \langle b \rangle$ and $T = \lbrace a, b \rbrace$, the hypotheses hold ($a b a^{-1} = b^2$, $b b b^{-1} = b$) but $a^{-1} b a$ is $q \mapsto q + \tfrac12$, which is not in $N$ ([[grp.cosets.false-generator-test-without-inverses]]). Steps (1) and (2) are true. Steps (4) and (5) follow correctly from the steps before them, although the conclusion of (4) is false in this witness ($a \in M'$ but $a^{-1} \notin M'$); the falsehood enters at (3). So the only invalid inference is in step (3).
+
+  The claim is true when each $t^{-1}$ with $t \in T$ is a product of elements of $T$ (for instance when every element of $T$ has finite order, in particular when $G$ is finite, or when $T$ is closed under inverses), when $N$ is finite, or when $[G:N]$ is finite: these are the three cases of part 2 of [[grp.cosets.normality-on-generators]]. In the first case steps (3) and (4) can be replaced by this: $M'$ contains $T$ by (1), and it is closed under products by (2), so it contains every product of elements of $T$, and so every $t^{-1}$ with $t \in T$; for $t$ of finite order $k$, such a product is $t^{k-1}$ when $k \ge 2$, and $t$ itself when $k = 1$. Every element of $\langle T \rangle$ is a product of elements of $T$ and their inverses, so $M' = G$. Step (5) then goes through unchanged.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 730
+  last: 753
+solves: x.grp.cosets.normal-subgroups.15
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.check-on-generators]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.cosets.false-generator-test-without-inverses
+- grp.cosets.false-one-sided-normaliser
+- grp.cosets.normality-on-generators
+- tech.check-on-generators
+- tech.test-against-infinite-groups
+- x.grp.cosets.conjugation.10
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - Lesson 7 has a find-the-flaw exercise with the same reversed inclusion, for a single conjugate ([[x.grp.cosets.conjugation.10]]).
+    The one-sided set $M'$ is the subject of [[grp.cosets.false-one-sided-normaliser]].

@@ -1,0 +1,31 @@
+id: x.grp.order.well-defined-map.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) If $x \sim x'$ then $f(x) \approx f(x')$, because $f$ induces $\tilde f$ ([[grp.order.map-between-quotients]]), and then $g(f(x)) \equiv g(f(x'))$, because $g$ induces $\tilde g$. So $g \circ f$ induces a map, and it is the only map $h$ with $h([x]) = [g(f(x))]$. Since $\tilde g(\tilde f([x])) = \tilde g([f(x)]) = [g(f(x))]$, that map is $\tilde g \circ \tilde f$.
+
+  (b) If $x \sim y$ then $f(x) = f(y)$, so $x = y$ by injectivity.
+
+  (c) Let $f = \pi : \mathbb{Z} \to \mathbb{Z}/2$ and $\sim$ congruence modulo $2$. The induced map is the identity of $\mathbb{Z}/2$, which is injective, but $\pi(0) = \pi(2)$. What is true is that $\bar f$ is injective exactly when $\sim$ equals the kernel of $f$ ([[grp.order.well-defined-map]], statement 3); $f$ itself is injective only when, in addition, every class has one element.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 837
+  last: 860
+solves: x.grp.order.well-defined-map.16
+techniques: []
+references:
+- grp.homs.correspondence
+- grp.order.false-well-defined-so-injective
+- grp.order.map-between-quotients
+- grp.order.well-defined-map
+annotations:
+  technique_note:
+  - 'None from the registry. Each part applies the definition of an induced map: (a) and (b) directly,
+    and (c) to the projection, the simplest map constant on classes.'
+  related_uses:
+  - Part (a) is what makes "taking the quotient" compatible with composition, which is used whenever a
+    chain of homomorphisms is passed to quotients, as in [[grp.homs.correspondence]]. Part (c) is [[grp.order.false-well-defined-so-injective]]
+    from the other side.

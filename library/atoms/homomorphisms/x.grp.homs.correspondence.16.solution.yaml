@@ -1,0 +1,29 @@
+id: x.grp.homs.correspondence.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 4; and $d = 6$ only. Having prime order, or being cyclic, says nothing about normality.
+
+  *Where the claim fails in $A_4$.* $A_4$ has subgroups of orders $1$, $2$, $3$, $4$ and $12$: the trivial subgroup, $\langle (1\,2)(3\,4) \rangle$, $\langle (1\,2\,3) \rangle$, $V_4$ and $A_4$. It has no subgroup of order $6$ ([[grp.cosets.false-converse-of-lagrange]]). Following the "proof" with $d = 6$: $p = 2$ or $p = 3$. If $p = 2$, then $x$ is one of the three products of two disjoint transpositions, and $P = \langle x \rangle$ is not normal: conjugation by $(1\,2\,3)$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, and in general it permutes the three products cyclically, so it fixes none of the three subgroups of order $2$. If $p = 3$, then $x$ is one of the eight $3$-cycles, and $P$ is not normal: the two non-identity elements of $P$ fix the same point $i$; for any $j \ne i$, the element $g$ of $V_4$ that has $(i\,j)$ as a factor lies in $A_4$, and $gxg^{-1}$ fixes $g(i) = j$, so $gxg^{-1} \notin P$. For instance $(1\,2)(3\,4)(1\,2\,3)\big((1\,2)(3\,4)\big)^{-1} = (2\,1\,4) = (1\,4\,2)$, which is not $(1\,2\,3)$ or its inverse $(1\,3\,2)$. So step 4 fails for every choice the proof can make, and $G/P$ is not even a group.
+
+  Steps 1, 2, 3, 5 and 6 are correct whenever $P$ is normal. The argument with step 4 replaced by "$P$ is normal because $G$ is abelian" is a correct proof for finite abelian groups ([[grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order]]).
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 839
+  last: 867
+solves: x.grp.homs.correspondence.16
+techniques: []
+references:
+- grp.abelian.converse-of-lagrange
+- grp.cosets.false-converse-of-lagrange
+- grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order
+annotations:
+  technique_note:
+  - None from the registry. The wrong step is found by asking what each step needs, and it is confirmed
+    on the named group $A_4$, for both primes the proof can choose; $A_4$ is the smallest group for which
+    the claim fails ([[grp.cosets.false-converse-of-lagrange]]).
+  related_uses:
+  - Every group of order less than $12$ has a subgroup of each order dividing its order ([[grp.cosets.false-converse-of-lagrange]]).
+    Finite $p$-groups and finite abelian groups satisfy the claim, by the same induction with a correct
+    reason for step 4 (Exercise 17, [[grp.abelian.converse-of-lagrange]]).

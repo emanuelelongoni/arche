@@ -1,0 +1,64 @@
+id: x.grp.linear.exceptional-isomorphisms.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  One line of development.
+
+  (a) The orders are $6, 12, 60, 60, 168, 504, 360, 660, 1092$.
+
+  | $q$ | $2$ | $3$ | $4$ | $5$ | $7$ | $8$ | $9$ | $11$ | $13$ |
+  |---|---|---|---|---|---|---|---|---|---|
+  | order | $6$ | $12$ | $60$ | $60$ | $168$ | $504$ | $360$ | $660$ | $1092$ |
+  | divisible by $12$ | no | yes | yes | yes | yes | yes | yes | yes | yes |
+  | divisible by $24$ | no | no | no | no | yes | yes | yes | no | no |
+  | divisible by $60$ | no | no | yes | yes | no | no | yes | yes | no |
+
+  By Lagrange's theorem a "no" settles the case.
+
+  (b) *A way to recognise the three groups.* For $n = 3, 4, 5$ the group $\langle \alpha, \beta \mid \alpha^2, \beta^3, (\alpha\beta)^n \rangle$ is $A_4$, $S_4$, $A_5$ ([[grp.free.polyhedral-presentations]]). So if $a, b$ in some group have $a^2 = b^3 = (ab)^n = e$, then $\langle a, b \rangle$ is a quotient of $A_4$, $S_4$ or $A_5$. If moreover $a$, $b$ and $ab$ have orders exactly $2$, $3$ and $n$, the quotient map is injective: its kernel is a normal subgroup containing none of the elements $\alpha$, $\beta$, $(\alpha\beta)^k$ with $0 < k < n$, and in $A_4$ (normal subgroups $1, V, A_4$, with $\alpha \in V$), in $S_4$ (normal subgroups $1, V, A_4, S_4$, with $(\alpha\beta)^2 \in V$) and in $A_5$ (simple) this leaves the trivial subgroup. Conversely each of the three groups has such a pair. So:
+
+  *$PSL_2(\mathbb{F}_q)$ has a subgroup isomorphic to $A_4$, $S_4$, $A_5$ exactly when it has elements $a, b$ of orders $2$ and $3$ whose product has order $3$, $4$, $5$ respectively.*
+
+  This turns a search for subgroups into a search for pairs of elements, which a program does at once, and which can be done by hand for small $q$ (the three examples in this lesson: $a = t$, $b : z \mapsto z + 1 + i$ for $q = 9$; Exercise 3 for $q = 11$; for $q = 5$, $a = t$ and $b : z \mapsto 1/(1 - z)$, with $ab : z \mapsto z - 1$ of order $5$).
+
+  The script's result:
+
+  | $q$ | $2$ | $3$ | $4$ | $5$ | $7$ | $8$ | $9$ | $11$ | $13$ |
+  |---|---|---|---|---|---|---|---|---|---|
+  | contains $A_4$ | no | yes | yes | yes | yes | **no** | yes | yes | yes |
+  | contains $S_4$ | no | no | no | no | yes | **no** | yes | no | no |
+  | contains $A_5$ | no | no | yes | yes | no | no | yes | yes | no |
+
+  (c) *Conjecture.* For odd $q$, the necessary condition is also sufficient: $PSL_2(\mathbb{F}_q)$ contains $A_4$ always, $S_4$ exactly when $24$ divides its order, and $A_5$ exactly when $60$ divides its order. For $q = 17$ the order is $17 \cdot 288/2 = 2448 = 24 \cdot 102$, not divisible by $5$: the conjecture predicts $A_4$ and $S_4$ but not $A_5$. The script confirms this for $q = 17$.
+
+  *$q = 8$.* The order $504$ is divisible by $12$ and by $24$, but there is no subgroup $A_4$ or $S_4$. Reason: $504 = 8 \cdot 63$, so a subgroup of order $4$ lies in a Sylow $2$-subgroup, of order $8$; one Sylow $2$-subgroup is the group $\lbrace z \mapsto z + b \rbrace$ of translations, in which every element has order at most $2$, so there is no element of order $4$ and no $S_4$. In a subgroup $A_4$ an element $g$ of order $3$ would normalise a group $V$ of order $4$; after conjugation $V$ consists of translations, so every element of $V$ other than $e$ has $\infty$ as its only fixed point, and then $g$ fixes $\infty$, being in the normaliser: $g$ is $z \mapsto cz + d$ with $c^3 = 1$. But $\mathbb{F}_8^\ast$ has order $7$, so $c = 1$, and $g$ would be a translation, of order at most $2$. So for even $q$ divisibility is not enough.
+
+  *What else a reader might find.* For odd $q$, $24 \mid |PSL_2(\mathbb{F}_q)|$ is the same as $q \equiv \pm 1 \pmod 8$, and $60 \mid |PSL_2(\mathbb{F}_q)|$ the same as $q \equiv 0, \pm 1 \pmod 5$; the first says that $2$ is a square in $\mathbb{F}_q$ and the second, for $q \ne 5^k$, that $5$ is. The conjecture for odd $q$ is true; it is part of Dickson's list of the subgroups of $PSL_2(\mathbb{F}_q)$, which is quoted here and not proved. The data here support it only for $q \le 17$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 1031
+  last: 1080
+solves: x.grp.linear.exceptional-isomorphisms.12
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.tabulate-and-guess]]; [[tech.define-on-generators-and-check-relations]] for the criterion
+    in (b).'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.define-on-generators-and-check-relations]] for the criterion
+    in (b).'
+references:
+- grp.free.polyhedral-presentations
+- grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six
+- grp.zoo.psl2-f7-presentation
+- tech.define-on-generators-and-check-relations
+- tech.tabulate-and-guess
+- x.grp.linear.psl-simple.20
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.define-on-generators-and-check-relations]] for the criterion
+    in (b).'
+  related_uses:
+  - '[[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]]; [[grp.zoo.psl2-f7-presentation]];
+    Exercise 20 of the previous lesson, [[x.grp.linear.psl-simple.20]], asks for subgroups of small index
+    in the same groups.'

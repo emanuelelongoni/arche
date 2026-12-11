@@ -1,0 +1,32 @@
+id: x.grp.linear.iwasawa.18.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Order: E, C, G, A, H, D.** Lines B and F do not belong.
+
+  - (B) assumes that $N$ is transitive, which is one of the two alternatives to be proved; and its conclusion is not needed, since (C) produces the two cases without it.
+  - (F) is false in general: a point stabiliser of a primitive group is normal only when it equals the kernel. For instance the stabiliser $A_4$ of a point in $A_5$ is not normal. The subgroup property of $NG_x$ comes from the normality of $N$, as in (E).
+
+  The order is forced: (C) needs the subgroup of (E); (G), (A), (H) are the first case, each using the line before; (D) is the second case.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 1017
+  last: 1043
+solves: x.grp.linear.iwasawa.18
+techniques:
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]].'
+references:
+- grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+- grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal
+- grp.nilpotent.frattini-nilpotent
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]].'
+  related_uses:
+  - This is [[grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal]]; a normal
+    subgroup set against a maximal subgroup is also the move in [[grp.nilpotent.frattini-nilpotent]];
+    step 2 of [[grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser]] uses the outcome of
+    line (D).

@@ -1,0 +1,38 @@
+id: x.grp.pgroups.order-p-cubed.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $\langle x \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and $b x b^{-1}$ is an element of order $4$ in it: $x$ or $x^3 = x^{-1}$. If it were $x$, $b$ would commute with $x$, and $G = \langle x, b \rangle$ (the subgroup generated strictly contains $\langle x \rangle$, of index $2$) would be abelian. So $b x b^{-1} = x^{-1}$, and $x^{-1} = x^3 = x^{1+2}$. Then $b x^s b^{-1} = x^{-s}$, and
+
+  $$(x^s b)^2 = x^s (b x^s b^{-1}) b^2 = x^s x^{-s} b^2 = b^2 .$$
+
+  (b) The elements outside $\langle x \rangle$ are the $x^s b$, $0 \le s < 4$, for one fixed $b$, and by (a) they all have square $b^2$. Also $b^2 \in \langle x \rangle$ (the quotient has order $2$) and $b^2$ commutes with $b$ while $b$ inverts $\langle x \rangle$, so $b^2 = b^{-2}$ and $b^2 \in \lbrace e, x^2 \rbrace$. If $b^2 = e$, all four have order $2$; if $b^2 = x^2$, all four have square $x^2 \ne e$ and order $4$. In the first case $G = \langle x \rangle \rtimes \langle b \rangle$ with $b$ inverting $x$, which is $D_4$; in the second, $G$ has the rules of $Q_8$: $x$ of order $4$, $b^2 = x^2$, $b x b^{-1} = x^{-1}$. In each case every element is $x^i b^j$ in one way, multiplied by $(x^i b^j)(x^k b^l) = x^{i + (-1)^j k} b^{j+l}$ with $b^2$ rewritten, and the same holds for $r, s$ in $D_4$ and $A, B$ in $Q_8$; matching normal forms gives the isomorphism.
+
+  (c) For $p = 2$, $r = 3$ and $1 + r = 4 \equiv 0 \pmod 4$. So $(x^s b)^2 = x^{4s} b^2 = b^2$ for every $s$: multiplying $b$ by a power of $x$ never changes its square. For odd $p$ the sum is $p$ modulo $p^2$, and $x^{sp}$ can cancel $b^p = x^{pj}$ by taking $s = -j$. At $p = 2$, if $b^2 = x^2$ the square cannot be removed, and the group is $Q_8$, which has no element of order $2$ outside $\langle x \rangle$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 841
+  last: 863
+solves: x.grp.pgroups.order-p-cubed.15
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]; [[tech.rewrite-to-a-normal-form]]
+    in (b).'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]; [[tech.rewrite-to-a-normal-form]]
+    in (b).'
+references:
+- grp.cosets.index-two-normal
+- grp.pgroups.dihedral-quaternion-semidihedral
+- grp.pgroups.false-q8-is-split
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- tech.rewrite-to-a-normal-form
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]]; [[tech.rewrite-to-a-normal-form]] in (b).'
+  related_uses:
+  - Case 1 of Proof B of [[grp.pgroups.non-abelian-order-p-cubed-odd]], which this exercise runs at $p
+    = 2$; [[grp.pgroups.false-q8-is-split]]; [[grp.pgroups.dihedral-quaternion-semidihedral]], where the
+    same alternative $y^2 = e$ or $y^2 = x^{2^{n-2}}$ appears at every order $2^n$.

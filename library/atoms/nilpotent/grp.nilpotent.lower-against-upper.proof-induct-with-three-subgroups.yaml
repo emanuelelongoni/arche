@@ -1,0 +1,51 @@
+id: grp.nilpotent.lower-against-upper.proof-induct-with-three-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that $[\gamma_i, Z_j] \le Z_{j-i}$: induction on $i$ with the three subgroups lemma.**
+
+  *Idea.* The same rotation as before, with $Z_j$ in place of $\gamma_j$: each commutator with $G$ lowers the index of a term $Z_m$ by one.
+
+  Recall that $x \in Z_{m}$ if and only if $[x, g] \in Z_{m-1}$ for every $g \in G$ ([[grp.nilpotent.upper-central-series]]); so $[Z_m, G] \le Z_{m-1}$ for $m \ge 1$, and with the convention $Z_m = 1$ for $m \le 0$ this inclusion holds for every integer $m$. All the terms $Z_m$ and $\gamma_m$ are normal in $G$. The statement to prove by induction on $i$ is: for every integer $j$, $[\gamma_i, Z_j] \le Z_{j-i}$. For $j \ge 0$ this is the theorem, and for $j < 0$ it says $1 \le 1$.
+
+  *The case $i = 1$.* $[\gamma_1, Z_j] = [G, Z_j] = [Z_j, G] \le Z_{j-1}$.
+
+  *The step.* Assume the statement for $i$ and every $j$. Fix $j$. Then $[\gamma_{i+1}, Z_j] = [\gamma_i, G, Z_j]$, and the form of [[grp.nilpotent.three-subgroups-lemma]] for the normal subgroups $\gamma_i$, $G$, $Z_j$ gives
+
+  $$[\gamma_i, G, Z_j] \le [G, Z_j, \gamma_i]\,[Z_j, \gamma_i, G] .$$
+
+  For the first factor: $[G, Z_j] \le Z_{j-1}$, and $[Z_{j-1}, \gamma_i] \le Z_{j-1-i}$ by the induction hypothesis for the index $j - 1$. For the second: $[Z_j, \gamma_i] \le Z_{j-i}$ by the induction hypothesis, and $[Z_{j-i}, G] \le Z_{j-i-1}$. Both factors lie in $Z_{j-(i+1)}$. $\blacksquare$
+
+
+  *A second proof, by the method of Proof B above.* Induct on $i$ in the same way. For the step fix $j$ and $z \in Z_j$, and define $\varphi \colon \gamma_i \to Z_{j-i}/Z_{j-i-1}$ by $\varphi(a) = [a, z]\,Z_{j-i-1}$. It is a homomorphism because $[[a, z], a'] \in [Z_{j-i}, G] \le Z_{j-i-1}$. It is constant on conjugacy classes because $z^{g^{-1}} = z\,t$ with $t = [z, g^{-1}] \in Z_{j-1}$, and $[a, t] \in [\gamma_i, Z_{j-1}] \le Z_{j-i-1}$ by the induction hypothesis for $(i, j-1)$, while $[[a, z], t]$ and $[[a, z], g]$ lie in $[Z_{j-i}, G] \le Z_{j-i-1}$. So $\varphi$ sends every $[a, g]$ to the identity and hence all of $\gamma_{i+1}$, which gives $[\gamma_{i+1}, z] \subseteq Z_{j-i-1}$. The two proofs compare as the two proofs of the previous theorem do.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 411
+  last: 430
+cited_uses:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.commutator-subgroup-basics]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.commutator-subgroup-basics]].'
+- atom: grp.nilpotent.three-subgroups-lemma
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.commutator-subgroup-basics]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.commutator-subgroup-basics]].'
+legacy_target: grp.nilpotent.lower-against-upper
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.three-subgroups-lemma
+- grp.nilpotent.upper-central-series
+- tech.rotate-with-three-subgroups-lemma
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.commutator-subgroup-basics]].'
+  packaging:
+  - 'Induction on $i$, with the statement quantified over all $j$. Technique: [[tech.rotate-with-three-subgroups-lemma]].'

@@ -1,0 +1,18 @@
+id: grp.cosets.false-even-order-has-index-two.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $A_4$, of order $12$. A subgroup of index $2$ would have $6$ elements and would contain every square ([[grp.cosets.index-two-contains-squares]]). But every $3$-cycle is a square, for instance $(1\,2\,3) = (1\,3\,2)^2$, and $A_4$ has eight $3$-cycles; with $e$ that is $9 > 6$ elements that would have to lie in it. So $A_4$ has no subgroup of index $2$, which is also [[grp.permutations.a4-no-subgroup-of-order-6]]. It is the smallest witness: every group of even order less than $12$ has a subgroup of index $2$ (the script checks the list [[grp.classification.order-up-to-15]]).
+
+  *Where the argument fails.* An even order gives an element of order $2$, that is, a subgroup of order $2$, not one of index $2$; and a divisor of $|G|$ need not be the order of a subgroup ([[grp.cosets.false-converse-of-lagrange]], with the same witness).
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 433
+  last: 441
+refutes: grp.cosets.false-even-order-has-index-two
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.false-converse-of-lagrange
+- grp.cosets.index-two-contains-squares
+- grp.permutations.a4-no-subgroup-of-order-6

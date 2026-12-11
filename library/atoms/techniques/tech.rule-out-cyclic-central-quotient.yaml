@@ -1,0 +1,25 @@
+id: tech.rule-out-cyclic-central-quotient
+kind: technique
+cluster: techniques
+status: draft
+body: Use that a group whose quotient by a central subgroup is cyclic must be abelian, either to bound
+  the centre of a non-abelian group from above or to conclude that a group is abelian.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.rule-out-cyclic-central-quotient
+  name: The quotient by the centre is never cyclic and non-trivial
+  move: Use that a group whose quotient by a central subgroup is cyclic must be abelian, either to bound
+    the centre of a non-abelian group from above or to conclude that a group is abelian.
+  cue: A non-abelian group whose centre has small index, or a group whose order leaves its central quotient
+    no choice but to be cyclic.
+  instances:
+  - grp.cosets.quotient-by-centre-cyclic
+  - grp.pgroups.order-p-squared
+  - grp.pgroups.order-p-cubed
+  - grp.classification.order-8
+  - grp.homs.inner-automorphisms
+  near:
+  - tech.work-in-a-quotient
+  - tech.act-by-conjugation-on-elements
+references: []

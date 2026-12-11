@@ -1,0 +1,36 @@
+id: grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on endomorphisms: the kernels of the powers increase, the images decrease.**
+
+  *Idea.* The kernels of $f, f^2, f^3, \dots$ form an ascending sequence of normal subgroups, and the images a descending sequence of subgroups. At the step where the sequence stops, surjectivity (for kernels) or injectivity (for images) of a power of $f$ transfers the equality back to $f$ itself.
+
+  Write $f^k$ for the composite of $k$ copies of $f$, with $f^0$ the identity map. Each $f^k$ is a homomorphism $G \to G$.
+
+  *Part 1.* Let $K_k = \ker f^k$. Each $K_k$ is a normal subgroup of $G$ ([[grp.homs.kernel-normal]]), and $K_k \le K_{k+1}$: if $f^k(x) = e$ then $f^{k+1}(x) = f(f^k(x)) = f(e) = e$. By Max-n there is $n$ with $K_n = K_{n+1}$. Let $x \in \ker f$. A composite of surjective maps is surjective, so $f^n$ is surjective and $x = f^n(y)$ for some $y \in G$. Then $f^{n+1}(y) = f(f^n(y)) = f(x) = e$, so $y \in K_{n+1} = K_n$, and $x = f^n(y) = e$. So $\ker f = 1$ and $f$ is injective.
+
+  *Part 2.* Let $I_k = f^k(G)$. Each $I_k$ is a subgroup of $G$, and $I_{k+1} = f^k(f(G)) \le f^k(G) = I_k$. By Min there is $n$ with $I_n = I_{n+1}$. Let $g \in G$. Then $f^n(g) \in I_n = I_{n+1}$, so $f^n(g) = f^{n+1}(h) = f^n(f(h))$ for some $h \in G$. A composite of injective maps is injective, so $f^n$ is injective and $g = f(h)$. So $f$ is surjective. $\blacksquare$
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 368
+  last: 381
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].'
+legacy_target: grp.series.endomorphisms-under-chain-conditions
+references:
+- grp.homs.kernel-normal
+- grp.series.chain-conditions
+- tech.dualise-the-statement
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].'
+  packaging:
+  - Direct; the move is [[tech.iterate-until-the-chain-stabilises]]. Part 2 is part 1 with kernels and
+    images, injective and surjective, ascending and descending exchanged ([[tech.dualise-the-statement]]);
+    the one thing that does not survive the exchange is normality, since images are not normal.

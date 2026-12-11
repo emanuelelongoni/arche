@@ -1,0 +1,20 @@
+id: grp.sylow.normaliser-p-elements
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Lemma (what the normaliser of a Sylow subgroup can contain).** Let $S$ be a Sylow $p$-subgroup of the finite group $G$, that is, a maximal $p$-subgroup, and let $N = N_G(S)$. Then:
+
+  1. every $p$-subgroup $T$ of $G$ with $T \le N$ satisfies $T \le S$;
+  2. every $p$-element of $N$ lies in $S$;
+  3. $p$ does not divide the index $[N : S]$;
+  4. $S$ is the only Sylow $p$-subgroup of $G$ contained in $N$, and the only Sylow $p$-subgroup of the group $N$.
+
+  The hypothesis $T \le N$ in part 1 says that $T$ *normalises* $S$: $tSt^{-1} = S$ for every $t \in T$. Parts 2 and 3 were set as an exercise in the first lesson of the cluster ([[x.grp.sylow.sylow-subgroups.16]]); they are proved here because everything below rests on them. Maximality of $S$ is used in every part; without it parts 1, 2 and 3 are false ([[grp.sylow.false-normalising-p-subgroup-lies-inside]]).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 124
+  last: 133
+references:
+- grp.sylow.false-normalising-p-subgroup-lies-inside
+- x.grp.sylow.sylow-subgroups.16

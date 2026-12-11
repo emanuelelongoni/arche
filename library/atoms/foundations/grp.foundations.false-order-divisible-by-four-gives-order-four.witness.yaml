@@ -1,0 +1,19 @@
+id: grp.foundations.false-order-divisible-by-four-gives-order-four.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The four symmetries of a rectangle that is not a square: the identity, the half turn about the centre, and the two reflections in the lines through the midpoints of opposite sides ([[grp.zoo.v4]]). Each of the three non-identity symmetries, done twice, is the identity, so each has order $2$, and there is no element of order $4$ in a group of order $4$.
+
+  The same pattern fails for $8$ as well: the units modulo $15$ ([[grp.foundations.eg-orders-of-units-mod-15]]) form a group of order $8$ with no element of order $8$.
+
+  *Where the argument fails.* Proof A of the theorem counts the solutions of $g^2 = e$ modulo $2$, using the map $g \mapsto g^{-1}$, whose fixed points are exactly those solutions. Nothing in the argument concerns elements of order $4$. Even an exact count of the solutions of $g^4 = e$ would not help: such a solution has order $1$, $2$ or $4$, and in the symmetries of the rectangle all four elements are solutions, of orders $1, 2, 2, 2$. (Frobenius proved that when $4$ divides $|G|$ the number of solutions of $g^4 = e$ is a multiple of $4$; that is not proved here, and the rectangle shows that it still gives no element of order $4$.) The true generalisation is Cauchy's theorem ([[grp.actions.cauchy]]), and it is about primes: $4$ is not prime.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 398
+  last: 408
+refutes: grp.foundations.false-order-divisible-by-four-gives-order-four
+references:
+- grp.actions.cauchy
+- grp.foundations.eg-orders-of-units-mod-15
+- grp.zoo.v4

@@ -1,0 +1,45 @@
+id: grp.abelian.unique-subgroup-of-order-p-cyclic.proof-element-of-order-p-outside
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the cyclicity criterion: an element of order $p$ outside.**
+
+  *Idea.* If an element of largest order did not generate $A$, part 3 of the lemma would give an element of order $p$ outside the cyclic subgroup it generates, and with it a second subgroup of order $p$.
+
+  *A subgroup of order $p$ exists.* A non-trivial finite $p$-group has a subgroup of order $p$: take $g \ne e$, of order $p^j$ with $j \ge 1$; then $g^{p^{j-1}}$ has order $p$ ([[grp.foundations.order-of-power]]).
+
+  *(a) implies (b).* A cyclic group of order $p^n$ has exactly one subgroup of each order dividing $p^n$ ([[grp.foundations.subgroups-of-cyclic]]), and $n \ge 1$ because $A$ is not trivial.
+
+  *(b) and (c) are equivalent.* Every element $g \ne e$ of $A[p]$ has order $p$, so $\langle g \rangle$ is a subgroup of order $p$; and every subgroup of order $p$ lies in $A[p]$, since its elements have order dividing $p$ ([[grp.cosets.lagrange]]). If (b) holds with $P$ the subgroup of order $p$, every $g \ne e$ in $A[p]$ has $\langle g \rangle = P$, so $A[p] = P$ and $|A[p]| = p$. If (c) holds, a subgroup of order $p$ lies in $A[p]$ and has the same size, so it is $A[p]$; there is one, by the first paragraph, and only one.
+
+  *(b) implies (a).* Let $u$ have the largest order, $|u| = p^n$, with $n \ge 1$ since $A$ is not trivial. The subgroup $P = \langle u^{p^{n-1}} \rangle$ of $\langle u \rangle$ has order $p$. If $\langle u \rangle \ne A$, part 3 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] gives an element $a$ of order $p$ outside $\langle u \rangle$. Then $\langle a \rangle$ is a subgroup of order $p$ different from $P$, because $a \notin \langle u \rangle \supseteq P$. That is two subgroups of order $p$, against (b). So $A = \langle u \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 305
+  last: 320
+cited_uses:
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.unique-subgroup-of-order-p-cyclic
+references:
+- grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  uses_note:
+  - '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct for the easy implications; contradiction for (b) implies (a).

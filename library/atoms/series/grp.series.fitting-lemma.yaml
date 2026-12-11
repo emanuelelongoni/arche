@@ -1,0 +1,31 @@
+id: grp.series.fitting-lemma
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Fitting's lemma).** Let $G$ be a group that satisfies Max-n and Min-n, and let $f$ be a normal endomorphism of $G$. Then there is an integer $n \ge 0$ such that $\ker f^m = \ker f^n$ and $\operatorname{im} f^m = \operatorname{im} f^n$ for all $m \ge n$. For any such $n$, put
+
+  $$H = \operatorname{im} f^n, \qquad K = \ker f^n .$$
+
+  1. $G = H \times K$.
+  2. $f(H) = H$, and the restriction of $f$ to $H$ is an automorphism of $H$. $f(K) \le K$, and the restriction of $f$ to $K$ is nilpotent: its $n$-th power is $0$.
+  3. $H$ and $K$ do not depend on the choice of $n$: $H = \bigcap_{k \ge 0} \operatorname{im} f^k$ and $K = \bigcup_{k \ge 0} \ker f^k$. Moreover they are the only pair of this kind: if $G = H' \times K'$ with $f(H') \le H'$, $f(K') \le K'$, the restriction of $f$ to $H'$ bijective and the restriction of $f$ to $K'$ nilpotent, then $H' = H$ and $K' = K$.
+
+  We call $H$ the *stable image* and $K$ the *stable kernel* of $f$, and $G = H \times K$ the *Fitting decomposition* of $G$ for $f$.
+
+  Where each hypothesis is used:
+
+  - **Min-n** stops the images, and that gives $G = HK$.
+  - **Max-n** stops the kernels, and that gives $H \cap K = 1$.
+  - **Normality of $f$** is used twice. It makes the images $\operatorname{im} f^k$ normal subgroups, without which Min-n says nothing about them. And it makes $H$ a normal subgroup, without which $HK = G$ and $H \cap K = 1$ give a semidirect product and not a direct one (Exercise 8).
+
+  Every finite group satisfies both chain conditions, and so does every group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]). None of the three hypotheses can be dropped: see [[grp.series.false-fitting-for-arbitrary-endomorphisms]] and [[grp.series.false-fitting-without-chain-conditions]]. The first power does not always do ([[grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor]]).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 180
+  last: 198
+references:
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.false-fitting-for-arbitrary-endomorphisms
+- grp.series.false-fitting-without-chain-conditions
+- grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor

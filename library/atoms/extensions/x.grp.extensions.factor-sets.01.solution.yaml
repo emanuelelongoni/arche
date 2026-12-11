@@ -1,0 +1,34 @@
+id: x.grp.extensions.factor-sets.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  $G$ is abelian, so the action is trivial and the factor set is $f(x, y) = s(x) + s(y) - s(x + y)$, computed in $\mathbb{Z}/9$.
+
+  **(a)** $f_s(x, y) = 0$ when $x$ or $y$ is $\bar 0$, and $f_s(\bar 1, \bar 1) = 1 + 1 - 2 = 0$, $f_s(\bar 1, \bar 2) = f_s(\bar 2, \bar 1) = 1 + 2 - 0 = 3$, $f_s(\bar 2, \bar 2) = 2 + 2 - 1 = 3$. It is the carry of adding digits in base $3$, times $3$.
+
+  **(b)** $f_{s'}(\bar 1, \bar 1) = 4 + 4 - 2 = 6$, $f_{s'}(\bar 1, \bar 2) = f_{s'}(\bar 2, \bar 1) = 4 + 2 - 0 = 6$, $f_{s'}(\bar 2, \bar 2) = 2 + 2 - 4 = 0$, and $0$ when an argument is $\bar 0$.
+
+  **(c)** $c = s' - s$: $c(\bar 0) = 0$, $c(\bar 1) = 3$, $c(\bar 2) = 0$. Check: $(dc)(\bar 1, \bar 1) = 3 + 3 - 0 = 6$, $(dc)(\bar 1, \bar 2) = (dc)(\bar 2, \bar 1) = 3 + 0 - 0 = 3$, $(dc)(\bar 2, \bar 2) = 0 + 0 - 3 = 6$; adding these to $f_s$ gives $6, 6, 6, 0$, which is $f_{s'}$.
+
+  **(d)** For $f_s$: $f_s(\bar 1, \bar 1) + f_s(\bar 2, \bar 1) = 0 + 3 = 3$. For $f_{s'}$: $6 + 6 = 12 = 3$. Both are $3$, as [[grp.extensions.h2-of-cyclic]] requires: the sum is $u^3$ for the lift $u = s(t)$, and $1 + 1 + 1 = 3$, $4 + 4 + 4 = 12 = 3$. Here $N(b) = 3b = 0$ for every $b \in A$, so $H^2(Q, A) \cong A$ and the extension $\mathbb{Z}/9$ has the class of $3$, a generator.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 409
+  last: 438
+solves: x.grp.extensions.factor-sets.01
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: two sections are chosen and their failures
+    compared.'
+references:
+- grp.extensions.central-extension
+- grp.extensions.h2-of-cyclic
+- grp.extensions.transfer
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]]: two sections are chosen and their failures compared.'
+  related_uses:
+  - The same comparison of two sections underlies the proof that the transfer does not depend on the transversal
+    ([[grp.extensions.transfer]]) and the classification of central extensions ([[grp.extensions.central-extension]]).

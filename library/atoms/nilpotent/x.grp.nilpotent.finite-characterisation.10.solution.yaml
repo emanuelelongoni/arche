@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.finite-characterisation.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** B, E, G, H, D, A, F. Line C does not belong.
+
+  B sets up $P$ and the assumption to be contradicted. E needs that assumption (a maximal subgroup containing $N_G(P)$ exists only because $N_G(P)$ is proper) and introduces $M$. G uses $M$ and the inclusion $N_G(P) \le M$. H uses that $M$ is normal (from E) and the conclusion of G. D conjugates inside $M$, which needs H. A uses the $m$ of D and the inclusion of E. F concludes from A. Line C does not follow from what precedes it: a normal subgroup $M$ need not have its Sylow subgroups normal in it (in $S_4$, the normal subgroup $A_4$ has four Sylow $3$-subgroups). The proof never uses it.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 678
+  last: 702
+solves: x.grp.nilpotent.finite-characterisation.10
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.frattini-argument]], [[tech.choose-an-extremal-object]].'
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]], [[tech.choose-an-extremal-object]].'
+references:
+- grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup
+- grp.sylow.frattini-argument
+- tech.choose-an-extremal-object
+- tech.frattini-argument
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]], [[tech.choose-an-extremal-object]].'
+  related_uses:
+  - Lines G to A are the proof of the Frattini argument, [[grp.sylow.frattini-argument]], and the whole
+    is Proof B, [[grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup]].
+    The same lines with $M$ replaced by a subgroup containing $N_G(P)$ and $g$ by an element normalising
+    it prove the lemma of Proof A.

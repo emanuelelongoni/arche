@@ -1,0 +1,36 @@
+id: x.grp.free.nielsen-schreier.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  We may take $F = F(X)$ with $x, y \in X$.
+
+  (a) A subgroup isomorphic to $\mathbb{Z} \times \mathbb{Z}$ would be abelian, hence cyclic by statement 1 of [[grp.free.abelian-subgroups-cyclic]]. But $\mathbb{Z} \times \mathbb{Z}$ is not cyclic: if $(m, n)$ generated it, then $k(m, n) = (1, 0)$ for some $k$ would give $kn = 0$ with $k \ne 0$, so $n = 0$, and then $(0, 1)$ would not be a multiple of $(m, 0)$.
+
+  (b) Let $N \ne \lbrace e \rbrace$ be an abelian normal subgroup. By statement 1 of [[grp.free.abelian-subgroups-cyclic]], $N = \langle r \rangle$ with $r \ne e$, and $r$ has infinite order ([[grp.free.free-groups-torsion-free]]). Let $g \in F$. Since $N$ is normal, $grg^{-1} = r^k$ and $g^{-1}rg = r^m$ for some integers $k, m$. Then $r = g(g^{-1}rg)g^{-1} = g r^m g^{-1} = (grg^{-1})^m = r^{km}$, so $km = 1$ and $k = \pm 1$. Hence $g^2 r g^{-2} = g r^{k} g^{-1} = r^{k^2} = r$: the element $g^2$ commutes with $r$. So $x^2$ and $y^2$ both lie in the centraliser $C_F(r)$, which is cyclic ([[grp.free.centralisers-cyclic]]), in particular abelian. Then $x^2y^2 = y^2x^2$. But $xxyy$ and $yyxx$ are different reduced words, so they are different elements of $F$. This contradiction shows that $N$ is not abelian.
+
+  (c) Let $H$ have finite index in $F$. The cosets $H, Hx, Hx^2, \dots$ are not all different, so $Hx^i = Hx^j$ for some $i < j$, and then $x^{j-i} \in H$. So $x^k \in H$ for some $k \ge 1$, and likewise $y^m \in H$ for some $m \ge 1$. The words $x^ky^m$ and $y^mx^k$ are reduced and different, so $x^k$ and $y^m$ do not commute, and $H$ is not abelian.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 936
+  last: 961
+solves: x.grp.free.nielsen-schreier.14
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: '[[tech.pigeonhole-on-powers]] in (c). Parts (a) and (b) apply the theorem on abelian subgroups
+    and the description of centralisers; no registry technique beyond that.'
+references:
+- grp.free.abelian-subgroups-cyclic
+- grp.free.centralisers-cyclic
+- grp.free.false-z-squared-is-free
+- grp.free.fg-normal-subgroup-finite-index
+- grp.free.free-groups-torsion-free
+- tech.pigeonhole-on-powers
+- x.grp.free.cyclic-reduction.18
+annotations:
+  technique_note:
+  - '[[tech.pigeonhole-on-powers]] in (c). Parts (a) and (b) apply the theorem on abelian subgroups and
+    the description of centralisers; no registry technique beyond that.'
+  related_uses:
+  - '[[grp.free.centralisers-cyclic]] and [[x.grp.free.cyclic-reduction.18]] for commuting elements; [[grp.free.fg-normal-subgroup-finite-index]],
+    a much stronger statement about normal subgroups; [[grp.free.false-z-squared-is-free]].'

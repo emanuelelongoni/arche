@@ -1,0 +1,35 @@
+id: grp.series.normal-subgroups-of-products-of-simple-groups.proof-centralisers-of-the-missing-factors
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1: centralisers of the factors that are missed.**
+
+  *Idea.* A normal subgroup $K$ either contains a factor $S_i$ or meets it only in $e$, and in the second case $K$ centralises $S_i$. The centraliser of $S_i$ is the product of the other factors.
+
+  Let $K \trianglelefteq G$. For each $i$, $K \cap S_i$ is a normal subgroup of the simple group $S_i$, so it is $S_i$ or $1$. Let $J$ be the set of $i$ with $S_i \le K$; then $S_J \le K$. Let $i \notin J$. Then $K$ and $S_i$ are normal subgroups of $G$ with $K \cap S_i = 1$, so every element of $K$ commutes with every element of $S_i$ ([[grp.cosets.disjoint-normals-commute]]): $K \le C_G(S_i)$. By part 4 of [[grp.series.direct-factors-and-normality]], $C_G(S_i)$ is the set of $x$ with $x_i \in Z(S_i)$, and $Z(S_i) = 1$ as in Proof A. So every $x \in K$ has $x_i = e$ for every $i \notin J$, which says $K \le S_J$. Hence $K = S_J$. $\blacksquare$
+
+
+  *Comparing the two proofs.* Both rest on $Z(S_i) = 1$ and on a commutator of an element of $K$ with an element of $S_i$, so they are close relatives. Proof A works element by element: it starts from the coordinates that occur in $K$ and manufactures an element of $K \cap S_i$. Proof B works subgroup by subgroup: it starts from the factors contained in $K$ and shows that $K$ has no coordinates elsewhere. Proof A shows the computation that makes the theorem true and is the one that adapts to other settings, such as the simplicity of $A_n$, where a commutator is chosen to cancel most of a permutation ([[grp.permutations.an-simple]]). Proof B shows where "non-abelian" enters most plainly: for abelian $S_i$ the centraliser $C_G(S_i)$ is all of $G$, and the inclusion $K \le C_G(S_i)$ says nothing. That is exactly the room the diagonal subgroup of $C_2 \times C_2$ lives in.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 370
+  last: 381
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
+- atom: grp.cosets.disjoint-normals-commute
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
+legacy_target: grp.series.normal-subgroups-of-products-of-simple-groups
+references:
+- grp.cosets.centraliser
+- grp.cosets.disjoint-normals-commute
+- grp.permutations.an-simple
+- grp.series.direct-factors-and-normality
+annotations:
+  uses_note:
+  - '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
+  packaging:
+  - Direct.

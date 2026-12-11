@@ -1,0 +1,34 @@
+id: grp.foundations.division-characterisation.proof-build-an-identity-then-inverses
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B: build a left and a right identity, show they agree, then solve for inverses.**
+
+  *Idea.* Do on both sides what Proof A did on the left, so that nothing one-sided is needed afterwards.
+
+  Assume statement 3 and choose $a \in S$.
+
+  *A left identity.* As in Proof A: solve $ea = a$; every $b$ is $ax$ for some $x$, so $eb = (ea)x = ax = b$.
+
+  *A right identity.* Solve $af = a$ for $f$. Every $b \in S$ is $ya$ for some $y$, by solvability of $ya = b$, so $bf = (ya)f = y(af) = ya = b$. So $bf = b$ for every $b$.
+
+  *They agree.* Evaluate $ef$ in two ways: $ef = f$ because $e$ is a left identity, and $ef = e$ because $f$ is a right identity. So $e = f$, and $e$ is a two-sided identity.
+
+  *Inverses.* Let $b \in S$. Solve $bx = e$ and $yb = e$. Then
+
+  $$y = ye = y(bx) = (yb)x = ex = x ,$$
+
+  so $x = y$ satisfies $bx = xb = e$, and $x$ is an inverse of $b$. So $S$ is a group. $\blacksquare$
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 371
+  last: 394
+cited_uses: []
+legacy_target: grp.foundations.division-characterisation
+references: []
+annotations:
+  uses_note:
+  - Associativity and statement 3.
+  packaging:
+  - Direct.

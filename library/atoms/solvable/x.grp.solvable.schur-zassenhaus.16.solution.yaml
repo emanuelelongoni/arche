@@ -1,0 +1,40 @@
+id: x.grp.solvable.schur-zassenhaus.16.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $m = |H| = [G:N]$. Since $\gcd(m, |N|) = 1$, choose $a$ with $am \equiv 1$ modulo $|N|$; then $n = (n^a)^m = (n^m)^a$ for every $n \in N$, as $n^{|N|} = e$.
+
+  *An averaging map.* Define $\pi : N \to N$ by $\pi(n) = \prod_{h \in H} h n h^{-1}$, a product in the abelian group $N$, so its order does not matter. Each map $n \mapsto h n h^{-1}$ is a homomorphism of $N$, and $N$ is abelian, so $\pi$ is a homomorphism. For $k \in H$, $k\,\pi(n)\,k^{-1} = \prod_h (kh) n (kh)^{-1} = \pi(n)$, since $h \mapsto kh$ is a bijection of $H$; so $\pi(N) \le C_N(H)$. For $c \in C_N(H)$, $\pi(c) = c^m$.
+
+  *$N = C_N(H) \times \ker \pi$.* If $c \in C_N(H) \cap \ker \pi$, then $c^m = \pi(c) = e$, so $c = (c^m)^a = e$. For $n \in N$, put $c = \pi(n)^a \in C_N(H)$; then $\pi(c) = c^m = \pi(n)^{am} = \pi(n)$, so $n c^{-1} \in \ker \pi$, and $n = (nc^{-1})\, c$. Both subgroups are normal in the abelian group $N$, so $N$ is their internal direct product.
+
+  *$\ker \pi = [N,H]$.* For $n \in N$, $h \in H$: $[n,h] = n\,(h n h^{-1})^{-1}$ lies in $N$, and $\pi(h n h^{-1}) = \prod_k (kh) n (kh)^{-1} = \pi(n)$, so $\pi([n,h]) = \pi(n)\pi(n)^{-1} = e$. So every generator of $[N,H]$ lies in the subgroup $\ker \pi$, and $[N,H] \le \ker \pi$. Conversely, if $\pi(n) = e$, then
+
+  $$\prod_{h \in H} [n,h] = \prod_{h \in H} n\, (h n h^{-1})^{-1} = n^m\, \pi(n)^{-1} = n^m,$$
+
+  so $n^m \in [N,H]$, and $n = (n^m)^a \in [N,H]$.
+
+  *The count.* The complements of $N$ are all conjugate (abelian case), so by Exercise 6 their number is $[N : C_N(H)] = |[N,H]|$, using $|N| = |C_N(H)|\,|[N,H]|$.
+
+  For example, in $S_3 \times C_3$ with $N = A_3 \times C_3$ and $H = \langle ((1\,2), 0) \rangle$: $C_N(H) = 1 \times C_3$ and $[N,H] = A_3 \times 1$, so there are $3$ complements (Exercise 1(b)).
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 871
+  last: 902
+solves: x.grp.solvable.schur-zassenhaus.16
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]], [[tech.bezout-on-exponents]].'
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.average-over-the-group]], [[tech.bezout-on-exponents]].'
+references:
+- grp.extensions.maschke
+- grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+- tech.average-over-the-group
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]], [[tech.bezout-on-exponents]].'
+  related_uses:
+  - '[[grp.extensions.maschke]], where the same averaging splits off an invariant complement; [[grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section]].'

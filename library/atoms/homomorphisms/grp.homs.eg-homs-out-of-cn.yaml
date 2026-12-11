@@ -1,0 +1,14 @@
+id: grp.homs.eg-homs-out-of-cn
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (counting homomorphisms out of a finite cyclic group).** Let $C_n = \langle a \rangle$ be cyclic of order $n$ and let $H$ be a group. By [[grp.homs.homs-from-cyclic]], proved above by factoring $k \mapsto h^k$ through $\mathbb{Z}/n\mathbb{Z}$, sending a homomorphism $\varphi : C_n \to H$ to $\varphi(a)$ is a bijection from the set of homomorphisms $C_n \to H$ to the set of elements $h \in H$ with $h^n = e$. So counting homomorphisms out of $C_n$ is counting solutions of $h^n = e$ in the target.
+
+  *Two counts.* There are $4$ homomorphisms from $C_4$ to $S_3$, because the elements $h \in S_3$ with $h^4 = e$ are $e$ and the three transpositions: the two $3$-cycles have order $3$, which does not divide $4$. There are $2$ homomorphisms from $C_6$ to $C_4$, because in $C_4 = \langle c \rangle$ the condition $h^6 = e$ is the condition $h^2 = e$ (as $h^4 = e$ always), which $e$ and $c^2$ satisfy.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 473
+  last: 477
+references:
+- grp.homs.homs-from-cyclic

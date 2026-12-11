@@ -1,0 +1,32 @@
+id: x.grp.order.well-defined-map.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) By [[grp.order.well-defined-map]], $q$ induces $\varphi : X/{\sim} \to Q$ with $\varphi \circ \pi = q$; it is unique, surjective because $q$ is, and injective because $\sim$ is the kernel of $q$. So $\varphi$ is the one bijection with $\varphi \circ \pi = q$. Now let $f : X \to Y$ be constant on classes. The theorem gives a unique $\bar f$ with $\bar f \circ \pi = f$. Put $g = \bar f \circ \varphi^{-1}$; then $g \circ q = \bar f \circ \varphi^{-1} \circ \varphi \circ \pi = f$. If also $g' \circ q = g \circ q$, then $g' = g$ because $q$ is surjective: every element of $Q$ is $q(x)$ for some $x$.
+
+  (b) *Surjective.* Let $Y = \lbrace 0, 1 \rbrace$ and $f$ the constant map $0$, which is constant on classes. Both the constant map $g_1 = 0$ on $Q$ and the map $g_2$ that is $0$ on $q(X)$ and $1$ elsewhere satisfy $g \circ q = f$. By uniqueness $g_1 = g_2$, so nothing lies outside $q(X)$.
+
+  *Kernel.* $q$ is constant on classes, so $x \sim y$ implies $q(x) = q(y)$. For the converse take $f = \pi$, which is constant on classes. The universal property gives $g : Q \to X/{\sim}$ with $g \circ q = \pi$. If $q(x) = q(y)$ then $\pi(x) = g(q(x)) = g(q(y)) = \pi(y)$, so $x \sim y$. $\blacksquare$
+
+  So the quotient set is determined, up to one bijection compatible with the projections, by the universal property; a reader may use any surjection with kernel $\sim$ in its place, such as the residues $0, \dots, n - 1$ with "remainder on division by $n$" for $\mathbb{Z}/n$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 814
+  last: 836
+solves: x.grp.order.well-defined-map.15
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]].'
+references:
+- grp.homs.first-isomorphism
+- grp.order.well-defined-map
+- grp.products.direct-product
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]].'
+  related_uses:
+  - The same argument identifies a quotient group with any group onto which a surjective homomorphism
+    with the right kernel is given ([[grp.homs.first-isomorphism]]), and the same pattern of proof characterises
+    a direct product by its universal property ([[grp.products.direct-product]]).

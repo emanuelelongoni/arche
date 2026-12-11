@@ -1,0 +1,26 @@
+id: grp.linear.point-stabiliser-structure
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the stabiliser of a point).** Let $n \ge 2$ and let $P$ be the stabiliser of the point $\langle e_1 \rangle$ in $GL_n(F)$. Write a matrix in blocks, with a first row and first column split off from an $(n-1) \times (n-1)$ block.
+
+  1. $P$ is the group of matrices
+
+  $$\begin{pmatrix} a & u \\ 0 & A \end{pmatrix}, \qquad a \in F^\ast,\quad u \text{ a row of length } n - 1,\quad A \in GL_{n-1}(F).$$
+
+  2. The map $P \to F^\ast \times GL_{n-1}(F)$ sending this matrix to $(a, A)$ is a surjective homomorphism. Its kernel is
+
+  $$Q = \left\lbrace q_u = \begin{pmatrix} 1 & u \\ 0 & I \end{pmatrix} : u \in F^{n-1} \right\rbrace ,$$
+
+  and $u \mapsto q_u$ is an isomorphism from the additive group of rows of length $n - 1$ to $Q$. So $Q$ is an abelian normal subgroup of $P$ with $Q \cong (F^{n-1}, +)$ and $P/Q \cong F^\ast \times GL_{n-1}(F)$. The matrices of $P$ with $u = 0$ form a complement to $Q$ in $P$.
+  3. For $g \in P$ with blocks $a, u, A$ and any row $w$: $\ g\, q_w\, g^{-1} = q_{\,a w A^{-1}}$.
+  4. The elements of $Q$ other than $I$ are exactly the transvections with direction $\langle e_1 \rangle$, that is, the maps $v \mapsto v + f(v)\,e_1$ with $f$ a non-zero linear form vanishing at $e_1$ ([[grp.linear.transvection]]). In particular $Q \le SL_n(F)$.
+  5. For any point $x = g \cdot \langle e_1 \rangle$, $g \in GL_n(F)$, the stabiliser of $x$ is $gPg^{-1}$, and $Q_x = gQg^{-1}$ is an abelian normal subgroup of it that consists of $I$ and the transvections with direction $x$; it does not depend on the choice of $g$.
+  6. Over $\mathbb{F}_q$: $|P| = q^{n-1}(q - 1)\,|GL_{n-1}(\mathbb{F}_q)|$ and $|Q| = q^{n-1}$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 164
+  last: 180
+references:
+- grp.linear.transvection

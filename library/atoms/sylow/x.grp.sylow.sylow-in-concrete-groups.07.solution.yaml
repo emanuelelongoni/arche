@@ -1,0 +1,29 @@
+id: x.grp.sylow.sylow-in-concrete-groups.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** C, B, D, A, E, F. Lines G and H do not belong.
+
+  C fixes the order of the subgroups, which B refers to as "such a subgroup". B produces the $p$-cycles, and D shares them out among the subgroups. A divides. E applies $n_p \equiv 1 \pmod p$ ([[grp.sylow.counting]]) to the number found in A, and F finishes.
+
+  G is false for every $p \ge 3$: the normaliser has order $p(p-1)$, by [[grp.sylow.sylow-of-sp]], which is more than $p$, and $(p-1)!$ counts $p$-cycles, not subgroups. For $p = 2$ both halves of G happen to hold, since $p(p-1) = 2 = p$ and $(p-1)! = 1 = (p-2)!$; but a line that holds only for $p = 2$ cannot be a step of a proof for every prime, and the proof does not need it. H is true but plays no part.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 563
+  last: 589
+solves: x.grp.sylow.sylow-in-concrete-groups.07
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.foundations.wilson-theorem
+- grp.sylow.counting
+- grp.sylow.sylow-of-sp
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - This is Proof A of [[grp.sylow.sylow-of-sp]]. Another proof of Wilson's theorem pairs each unit modulo
+    $p$ with its inverse ([[grp.foundations.wilson-theorem]]).

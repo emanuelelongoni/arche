@@ -1,0 +1,36 @@
+id: x.grp.cosets.quotient-by-centre.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $|Z(G)| = 1$; $|C_G(x)|$ is $2$ or $3$ for $x \ne e$; the classes have sizes $1$, $2$ and $3$, one of each.
+
+  *Centre.* $6 = 2 \cdot 3$, so $Z(G) = \lbrace e \rbrace$ by part 3 of [[grp.cosets.central-quotient-not-prime]].
+
+  *Centralisers.* Let $x \ne e$. Then $x$ is not central, so $Z(G) \subsetneq C_G(x) \subsetneq G$ ([[grp.cosets.centraliser-sandwich]]). By Lagrange's theorem $|C_G(x)|$ is a divisor of $6$ strictly between $1$ and $6$: $2$ or $3$.
+
+  *Classes.* By [[grp.cosets.class-size-is-index]] the class of $x \ne e$ has $6/2 = 3$ or $6/3 = 2$ elements, and the class of $e$ has one. The classes partition $G$, so the sizes of the classes other than $\lbrace e \rbrace$ add up to $5$: $5 = 2a + 3b$ with $a$ classes of size $2$ and $b$ of size $3$. The only solution in whole numbers is $a = b = 1$ ($b = 0$ gives $2a = 5$; $b \ge 2$ is too large). So the class sizes are $1, 2, 3$. In $S_3$ these are $\lbrace e \rbrace$, the two 3-cycles and the three transpositions.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 621
+  last: 640
+solves: x.grp.cosets.quotient-by-centre.10
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.act-by-conjugation-on-elements]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.actions.class-equation
+- grp.classification.order-up-to-7
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.centraliser-sandwich
+- grp.cosets.class-size-is-index
+- tech.act-by-conjugation-on-elements
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], [[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - '[[grp.classification.order-up-to-7]] identifies $G$ as $S_3$; [[grp.actions.class-equation]] is the
+    general form of the sum used here.'

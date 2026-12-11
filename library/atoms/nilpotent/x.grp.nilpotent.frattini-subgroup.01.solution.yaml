@@ -1,0 +1,25 @@
+id: x.grp.nilpotent.frattini-subgroup.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $\Phi(\mathbb{Z}/8) = \langle 2 \rangle$, of order $4$. $\Phi(\mathbb{Z}/12) = \langle 6 \rangle$, of order $2$. $\Phi(\mathbb{Z}/30) = \lbrace 0 \rbrace$. $\Phi(\mathbb{Z}/72) = \langle 6 \rangle$, of order $12$.
+
+  The maximal subgroups of $\mathbb{Z}/n$ are the $\langle p \rangle$ with $p$ a prime dividing $n$, because $\langle d \rangle \le \langle d' \rangle$ exactly when $d'$ divides $d$. Their intersection consists of the residues divisible by every such prime, that is, of the multiples of $\operatorname{rad}(n)$; it has $n / \operatorname{rad}(n)$ elements. The radicals are $\operatorname{rad}(8) = 2$, $\operatorname{rad}(12) = 6$, $\operatorname{rad}(30) = 30$ and $\operatorname{rad}(72) = 6$, which give the orders $4$, $2$, $1$ and $12$.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 527
+  last: 542
+solves: x.grp.nilpotent.frattini-subgroup.01
+techniques: []
+references:
+- grp.nilpotent.eg-frattini-of-dihedral-groups
+- grp.nilpotent.eg-frattini-of-standard-groups
+- grp.nilpotent.eg-frattini-of-z-q-and-pruefer
+annotations:
+  technique_note:
+  - None from the registry. The maximal subgroups are read off from the list of subgroups of a cyclic
+    group and intersected.
+  related_uses:
+  - The same computation in [[grp.nilpotent.eg-frattini-of-standard-groups]]; for the infinite cyclic
+    group in [[grp.nilpotent.eg-frattini-of-z-q-and-pruefer]]; and it is the lower bound in [[grp.nilpotent.eg-frattini-of-dihedral-groups]].

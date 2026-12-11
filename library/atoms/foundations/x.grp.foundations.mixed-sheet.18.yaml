@@ -1,0 +1,20 @@
+id: x.grp.foundations.mixed-sheet.18
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 18.** The following argument claims: *if $H$ is a subgroup of a group $G$, then $K = \lbrace x \in G : x^2 \in H \rbrace$ is a subgroup of $G$.* Exactly one step is wrong. Which, and why? Give a witness against the claim, and a condition on $G$ under which the claim holds.
+
+  1. $e^2 = e \in H$, so $e \in K$.
+  2. If $x \in K$, then $(x^{-1})^2 = (x^2)^{-1} \in H$, because $H$ contains the inverses of its elements. So $x^{-1} \in K$.
+  3. If $x, y \in K$, then $(xy)^2 = x^2 y^2 \in H$, because $H$ is closed under products. So $xy \in K$.
+  4. By steps 1 to 3 and the subgroup test, $K \le G$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 870
+  last: 894
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,26 @@
+id: x.grp.permutations.cayley.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) Let $g$ have order $m$. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is a product of $n/m$ cycles of length $m$. Since $m$ divides $n$ and $n$ is odd, $m$ is odd, so each cycle is even, and so is their product.
+
+  (b) Take $G = C_8 = \langle a \rangle$. Then $\lambda(a)$ is a single cycle of length $8$, hence an odd permutation ([[grp.permutations.sign-of-a-cycle]]). Exercise 2 and [[grp.permutations.eg-cayley-quaternion]] show that for $D_4$ and $Q_8$ the statement is true, so the witness has to be chosen among the groups of order $8$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 544
+  last: 564
+solves: x.grp.permutations.cayley.03
+techniques: []
+references:
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.eg-cayley-quaternion
+- grp.permutations.order-twice-odd
+- grp.permutations.sign-of-a-cycle
+annotations:
+  technique_note:
+  - None from the registry. Both parts read the sign off the cycle type given by [[grp.permutations.cycle-type-of-a-translation]].
+  related_uses:
+  - Exercise 4 finds the exact condition; [[grp.permutations.order-twice-odd]] uses the odd case.

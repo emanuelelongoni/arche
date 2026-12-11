@@ -1,0 +1,50 @@
+id: grp.series.characteristic-series.proof-operators-are-all-automorphisms
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof.**
+
+  *Idea.* Let all automorphisms of $G$ act as operators. Then the admissible subgroups are the characteristic subgroups, and the Jordan–Hölder theorem for groups with operators does the work.
+
+  Let $W = \operatorname{Aut}(G)$, each automorphism acting as itself. The $W$-subgroups of $G$ are the characteristic subgroups (part 4 of [[grp.series.special-cases-of-operators]]), and they are normal in $G$. So a $W$-series of $G$ is a series of characteristic subgroups. Its factor $G_i/G_{i+1}$ is $W$-simple exactly when it is not trivial and no normal $W$-subgroup of the $W$-group $G_i$ lies strictly between $G_{i+1}$ and $G_i$; the normal $W$-subgroups of $G_i$ are the characteristic subgroups of $G$ contained in $G_i$, since those are normal in $G$. So the characteristic series of the definition are exactly the $W$-composition series of $G$.
+
+  *Part 1.* A series of characteristic subgroups without repeated terms has length at most $\log_2 |G|$, because each index is at least $2$. So among the refinements of a given such series by characteristic subgroups, without repeated terms, there is one of greatest length. It has no proper refinement of the same kind, so it is a characteristic series. Starting from the series $G > 1$ (or from the series of length $0$ if $G = 1$) shows that one exists.
+
+  *Part 2.* This is part 3 of [[grp.series.operator-jordan-holder]] for the set $W$: any two $W$-composition series are $W$-equivalent, which means equal length and a matching of the factors by $W$-isomorphisms.
+
+  *Part 3.* Let $H/K$ be a factor of a characteristic series, and let $X/K$ be a characteristic subgroup of the group $H/K$, with $K \le X \le H$. Take any automorphism $\alpha$ of $G$. Since $\alpha(H) = H$ and $\alpha(K) = K$, the rule $hK \mapsto \alpha(h)K$ is an automorphism of $H/K$. It maps $X/K$ onto itself, so $\alpha(X) = X$. Hence $X$ is a characteristic subgroup of $G$ between $K$ and $H$, and so $X = K$ or $X = H$. As $H/K \ne 1$, the group $H/K$ is characteristically simple, and the description of such groups is (i) $\Rightarrow$ (ii) of [[grp.series.characteristically-simple-group]].
+
+  *Part 4.* A characteristic series is a normal series without repeated terms, so its length is at most $\operatorname{cl}(G)$ and it can be refined to a chief series (part 2 of [[grp.series.chief-jordan-holder]]). If $\operatorname{ch}(G) = \operatorname{cl}(G)$, that refinement has the same length, so it adds nothing: the characteristic series is itself a chief series, and its terms are characteristic. Conversely, let a chief series consist of characteristic subgroups. No normal subgroup of $G$ can be inserted in it, so no characteristic subgroup can; it is a characteristic series, and $\operatorname{ch}(G) = \operatorname{cl}(G)$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 237
+  last: 255
+cited_uses:
+- atom: grp.series.characteristically-simple-group
+  citation: '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
+    [[grp.series.chief-jordan-holder]].'
+- atom: grp.series.chief-jordan-holder
+  citation: '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
+    [[grp.series.chief-jordan-holder]].'
+- atom: grp.series.operator-jordan-holder
+  citation: '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
+    [[grp.series.chief-jordan-holder]].'
+- atom: grp.series.special-cases-of-operators
+  citation: '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
+    [[grp.series.chief-jordan-holder]].'
+legacy_target: grp.series.characteristic-series
+references:
+- grp.series.characteristically-simple-group
+- grp.series.chief-jordan-holder
+- grp.series.operator-jordan-holder
+- grp.series.special-cases-of-operators
+annotations:
+  uses_note:
+  - '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
+    [[grp.series.chief-jordan-holder]].'
+  packaging:
+  - 'No new argument is needed for existence, refinement or uniqueness: the choice $W = \operatorname{Aut}(G)$
+    turns the operator theorems into statements about characteristic subgroups, as the choice $W = \operatorname{Inn}(G)$
+    turned them into statements about chief series. The only step special to this case is part 3, where
+    an automorphism of $G$ is pushed down to a factor.'

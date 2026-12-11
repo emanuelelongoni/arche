@@ -1,0 +1,33 @@
+id: grp.foundations.product-of-all-elements.proof-count-the-subsets-containing-a-generator
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the product theorem: write the elements with square $e$ as products of subsets of generators.**
+
+  *Idea.* After the pairing with inverses, what is left is a group $T$ in which every square is $e$. Its elements are the products of the subsets of $k$ generators, and each generator lies in exactly half of the subsets.
+
+  As in Steps 1 and 2 of Proof A, $P = P_T$, where $T = \lbrace x \in G : x^2 = e \rbrace$ is a subgroup. $T$ is a finite group in which every square is the identity, so by parts 2 and 3 of [[grp.foundations.exponent-two-order]] there are $a_1, \dots, a_k \in T$ such that the elements of $T$ are the products $a_I$, $I \subseteq \lbrace 1, \dots, k \rbrace$, each once, and $|T| = 2^k$. Multiply them all together and collect equal factors, which is allowed because $G$ is abelian:
+
+  $$P_T = \prod_{I} \prod_{i \in I} a_i = \prod_{i = 1}^{k} a_i^{\,c_i} ,$$
+
+  where $c_i$ is the number of subsets $I$ that contain $i$. A subset containing $i$ is $\lbrace i \rbrace$ together with any subset of the other $k - 1$ indices, so $c_i = 2^{k-1}$.
+
+  - $k = 0$: $T = \lbrace e \rbrace$, there is no element of order $2$, and $P = e$.
+  - $k = 1$: $T = \lbrace e, a_1 \rbrace$, the element $a_1$ is the only one of order $2$, and $P = a_1^{1} = a_1$.
+  - $k \ge 2$: $T$ has $2^k - 1 \ge 3$ elements of order $2$; each exponent $2^{k-1}$ is even, so $a_i^{2^{k-1}} = e$ and $P = e$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 264
+  last: 284
+cited_uses:
+- atom: grp.foundations.exponent-two-order
+  citation: Steps 1 and 2 of Proof A; [[grp.foundations.exponent-two-order]].
+legacy_target: grp.foundations.product-of-all-elements
+references:
+- grp.foundations.exponent-two-order
+annotations:
+  uses_note:
+  - Steps 1 and 2 of Proof A; [[grp.foundations.exponent-two-order]].
+  packaging:
+  - Direct, by cases on $k$.

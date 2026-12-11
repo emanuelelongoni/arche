@@ -1,0 +1,15 @@
+id: grp.order.false-divisibility-on-integers.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $1 \mid -1$ and $-1 \mid 1$, with $1 \ne -1$.
+
+  *Where the argument fails.* In the proof of antisymmetry on $\mathbb{N}$, $kl = 1$ forced $k = l = 1$ because $k = b/a$ and $l = a/b$ are positive, as quotients of positive numbers. In $\mathbb{Z}$ also $k = l = -1$ is possible. Divisibility on $\mathbb{Z}$ is a preorder, and its quotient is described in [[grp.order.eg-preorders-on-groups]]: the classes are the pairs $\lbrace n, -n \rbrace$ and $\lbrace 0 \rbrace$, and the quotient is containment of the subgroups $n\mathbb{Z}$, read backwards.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 458
+  last: 466
+refutes: grp.order.false-divisibility-on-integers
+references:
+- grp.order.eg-preorders-on-groups

@@ -1,0 +1,28 @@
+id: x.grp.series.composition-factors-in-practice.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (3) For each composition series $N = N_0 > N_1 > \cdots > N_m = 1$ of $N$, the chain $G = G_0 > \cdots > G_k = N_0 > N_1 > \cdots > N_m = 1$ is a composition series of $G$, since every term is normal in the one before and every factor is simple. This gives a map from the composition series of $N$ to those of $G$.
+
+  **Marking.** The answer is right when it has three parts: it starts from an arbitrary composition series of $N$; it appends that series below $G_k = N$; and it says why the result is a composition series of $G$, namely that each term is normal in the one before and every factor is simple (the top factors by step (2), the bottom ones because the series of $N$ is a composition series). The wording does not matter; an answer missing any of the three parts is marked wrong.
+
+  Step (4) then says the map is injective. Applied along a subnormal series, the claim gives $c(H) \le c(G)$ for every subnormal subgroup $H$; Exercise 5 (b) shows that it fails for other subgroups. Equality can hold: $V_4 \trianglelefteq A_4$ and $c(V_4) = c(A_4) = 3$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 724
+  last: 749
+solves: x.grp.series.composition-factors-in-practice.11
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: the top of the series is pulled back from $G/N$.'
+references:
+- grp.series.length-additive
+- grp.series.splicing-series
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: the top of the series is pulled back from $G/N$.'
+  related_uses:
+  - The same splicing of a series of $G/N$ with a series of $N$ is [[grp.series.splicing-series]] and
+    the proof of [[grp.series.length-additive]] through $N$.

@@ -1,0 +1,33 @@
+id: x.grp.extensions.burnside-normal-complement.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $G$ have order $396$ and let $P$ be a Sylow $11$-subgroup, of order $11$. The number $n_{11}$ of Sylow $11$-subgroups divides $36$ and is $1$ modulo $11$ ([[grp.sylow.counting]]); the divisors of $36$ are $1, 2, 3, 4, 6, 9, 12, 18, 36$, and of these only $1$ and $12$ are $1$ modulo $11$.
+
+  If $n_{11} = 1$, then $P$ is normal, and it is neither trivial nor all of $G$, so $G$ is not simple.
+
+  If $n_{11} = 12$, then $N_G(P)$ has index $12$, so order $33 = 3 \cdot 11$. Since $3$ does not divide $11 - 1 = 10$, every group of order $33$ is cyclic ([[grp.sylow.order-pq]]). So $N_G(P)$ is abelian, and $P$ lies in its centre. By Burnside's theorem ([[grp.extensions.burnside-normal-complement]]), $G$ has a normal $11$-complement, a normal subgroup of order $36$, which is neither trivial nor all of $G$. So $G$ is not simple. $\blacksquare$
+
+  The restriction on the orders of simple groups does not settle $396$, since $12$ divides it.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 631
+  last: 650
+solves: x.grp.extensions.burnside-normal-complement.09
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], then Burnside''s theorem applied to the normaliser found.'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.sylow.counting
+- grp.sylow.normal-subgroup-toolkit
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], then Burnside''s theorem applied to the normaliser found.'
+  related_uses:
+  - '[[grp.sylow.normal-subgroup-toolkit]] collects the Sylow arguments for showing a group is not simple;
+    the move from a small normaliser to a normal complement is used again in Exercise 15 for $A_5$, where
+    it must fail.'

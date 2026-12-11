@@ -1,0 +1,40 @@
+id: grp.order.join-of-subgroups.proof-alternating-words-collapse
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on joins: alternating words collapse.**
+
+  *Idea.* Every product of elements of $H$ and $K$ can be grouped into blocks that alternate between $H$ and $K$. If $HK = KH$, each $kh$ in the middle of such a word can be rewritten as $h'k'$, which merges two blocks; the word shrinks to a single $hk$.
+
+  *Statement 1.* This is Proof B of [[grp.order.subgroup-lattice]]: the join is the set $W$ of finite products of elements of $\bigcup_i H_i$.
+
+  *Statement 2.* By statement 1 with the family $H, K$, every element of $H \vee K$ is a product $x_1 \cdots x_n$ with each $x_j$ in $H$ or in $K$. Multiply together any run of consecutive factors from the same subgroup; a run from $H$ gives one element of $H$, and a run from $K$ one element of $K$. If a factor lies in both, assign it to either. The result alternates between $H$ and $K$. Put $e \in H$ in front if it starts in $K$, and $e \in K$ at the end if it ends in $H$; the empty product is $e = e \cdot e$. So the element is $h_1 k_1 \cdots h_n k_n$ for some $n \ge 1$. Conversely each such product lies in $H \vee K$.
+
+  *Statement 3.* Suppose $HK = KH$. By induction on $n \ge 1$, every alternating product $h_1 k_1 \cdots h_n k_n$ lies in $HK$. For $n = 1$ this is the definition. For $n \ge 2$, $k_1 h_2 \in KH = HK$, so $k_1 h_2 = h' k'$ for some $h' \in H$, $k' \in K$, and
+
+  $$h_1 k_1 h_2 k_2 \cdots h_n k_n = (h_1 h') (k' k_2) h_3 k_3 \cdots h_n k_n ,$$
+
+  an alternating product of length $n - 1$, which lies in $HK$ by the induction hypothesis. So $H \vee K \subseteq HK$ by statement 2; the reverse inclusion holds because $H \vee K$ contains $H$ and $K$ and is closed under products. Conversely, suppose $H \vee K = HK$. Then $HK$ is a subgroup, so it equals the set of inverses of its elements, and the inverse of $hk$ is $k^{-1} h^{-1}$; as $h$ and $k$ run through $H$ and $K$, so do $h^{-1}$ and $k^{-1}$, and the set of inverses of $HK$ is $KH$. So $HK = KH$. The order formula is the count of $HK$ ([[grp.cosets.product-formula]]).
+
+  *Statement 4.* Let $H$ normalise $K$, and let $h \in H$, $k \in K$. Then $hk = (h k h^{-1}) h$ with $hkh^{-1} \in hKh^{-1} = K$, so $hk \in KH$. And $kh = h (h^{-1} k h)$ with $h^{-1} k h \in h^{-1} K h = K$, since $h^{-1} \in H$ normalises $K$ too; so $kh \in HK$. So $HK = KH$, and statement 3 applies. If $K$ is normal in $G$, every subgroup normalises it; if $H$ is normal, $K$ normalises $H$, and the same argument with $H$ and $K$ exchanged gives $KH = HK$.
+
+  *Statement 5.* Let $(H_i)$ be directed and $U = \bigcup_i H_i$. The family is non-empty, so $e \in U$. Let $x, y \in U$, say $x \in H_i$ and $y \in H_j$. Some member $H_k$ contains both $H_i$ and $H_j$, so $x, y \in H_k$ and $xy^{-1} \in H_k \subseteq U$. So $U$ is a subgroup. It contains each $H_i$, and every subgroup containing each $H_i$ contains $U$; so $U$ is the join. A chain $\mathcal{C}$ of subgroups is directed: it is non-empty, and of two members one contains the other, so the larger is a member containing both. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 290
+  last: 311
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.order.subgroup-lattice]] (Proof B), [[grp.cosets.product-formula]].'
+- atom: grp.order.subgroup-lattice
+  citation: '[[grp.order.subgroup-lattice]] (Proof B), [[grp.cosets.product-formula]].'
+legacy_target: grp.order.join-of-subgroups
+references:
+- grp.cosets.product-formula
+- grp.order.subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.order.subgroup-lattice]] (Proof B), [[grp.cosets.product-formula]].'
+  packaging:
+  - Statement 3 by induction on the length of the word; the rest direct.

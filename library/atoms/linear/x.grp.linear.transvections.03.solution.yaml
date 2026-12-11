@@ -1,0 +1,35 @@
+id: x.grp.linear.transvections.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) By [[grp.linear.eg-counting-transvections]], $(q^n - 1)(q^{n-1} - 1)/(q - 1)$: for $SL_2(\mathbb{F}_4)$, $15 \cdot 3 / 3 = 15$; for $SL_2(\mathbb{F}_5)$, $24 \cdot 4 / 4 = 24$; for $SL_3(\mathbb{F}_3)$, $26 \cdot 8 / 2 = 104$; for $SL_4(\mathbb{F}_2)$, $15 \cdot 7 / 1 = 105$.
+
+  (b) Let $g$ have rows $(a, b)$, $(c, d)$. It commutes with $E_{12}(1) = I + e_{12}$ exactly when $g e_{12} = e_{12} g$. Here $g e_{12}$ has rows $(0, a)$, $(0, c)$ and $e_{12} g$ has rows $(c, d)$, $(0, 0)$; so the condition is $c = 0$ and $a = d$. Then $\det g = a^2 = 1$, so $(a - 1)(a + 1) = 0$ and $a = \pm 1$. The centraliser is $\lbrace \pm E_{12}(b) : b \in \mathbb{F}_q \rbrace$, of order $2q$ when $q$ is odd and $q$ when $q$ is even (then $-1 = 1$).
+
+  (c) The conjugates of $E_{12}(1)$ form its orbit under conjugation, whose size is the index of the centraliser, the stabiliser ([[grp.actions.orbit-stabiliser-index]]). $\lvert SL_2(\mathbb{F}_q) \rvert = q(q^2 - 1)$ ([[grp.linear.order-of-sl]]), so the class has $(q^2 - 1)/2$ elements when $q$ is odd and $q^2 - 1$ when $q$ is even. There are $q^2 - 1$ transvections: for $q$ even all of them are conjugate to $E_{12}(1)$, and for $q$ odd exactly half are, as [[grp.linear.transvections-conjugate]] says.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 525
+  last: 546
+solves: x.grp.linear.transvections.03
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], run backwards: the order of the group and
+    of the stabiliser give the size of the orbit.'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-index
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.eg-counting-transvections
+- grp.linear.order-of-sl
+- grp.linear.transvections-conjugate
+- tech.compute-order-by-orbit-and-stabiliser
+- x.grp.linear.centres-and-projective-groups.06
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]], run backwards: the order of the group and of the
+    stabiliser give the size of the orbit.'
+  related_uses:
+  - '[[grp.actions.class-equation]]; [[x.grp.linear.centres-and-projective-groups.06]], where the centraliser
+    of $E_{12}(1)$ in $GL_2(\mathbb{F}_q)$ is found; [[grp.linear.conjugacy-classes-of-gl2]].'

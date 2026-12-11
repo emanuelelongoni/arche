@@ -1,0 +1,17 @@
+id: grp.order.congruence-on-group
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (congruences on a group).** Let $G$ be a group.
+
+  1. If $\sim$ is a congruence on $G$, then the class $N = [e]$ of the identity is a normal subgroup of $G$, and $x \sim y$ if and only if $x^{-1} y \in N$. The classes are the cosets $xN = Nx$.
+  2. Conversely, if $N \trianglelefteq G$, then "$x \sim_N y$ when $x^{-1} y \in N$" is a congruence on $G$ whose class of $e$ is $N$.
+
+  So $N \mapsto {\sim_N}$ is a bijection from the normal subgroups of $G$ to the congruences on $G$, with inverse ${\sim} \mapsto [e]$, and the group $G/{\sim_N}$ given by the theorem on operations is the quotient group $G/N$ ([[grp.cosets.quotient-group]]).
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 138
+  last: 145
+references:
+- grp.cosets.quotient-group

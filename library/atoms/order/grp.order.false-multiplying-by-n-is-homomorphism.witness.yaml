@@ -1,0 +1,16 @@
+id: grp.order.false-multiplying-by-n-is-homomorphism.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ and $N = \langle ab \rangle$. Then $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, so the image of the meet is $\lbrace e \rbrace N = N$. But $\langle a \rangle N = \lbrace e, a, ab, b \rbrace = V_4$ and $\langle b \rangle N = V_4$, so the meet of the images is $V_4 \ne N$.
+
+  *Where the argument fails.* Only an inclusion holds for meets: $(H \cap K)N \subseteq HN \cap KN$, since $H \cap K$ lies in both $H$ and $K$. The reverse inclusion would need every element of $HN \cap KN$, written once as $hn$ and once as $kn'$, to have a third form with a factor in $H \cap K$. In the witness $a = a \cdot e = b \cdot ab$ lies in both $HN$ and $KN$, and not in $(H \cap K)N = N$. The map $H \mapsto HN$ is a closure operator on $\operatorname{Sub}(G)$, whose closed elements are the subgroups containing $N$ ([[grp.order.closure-operator]]); closure operators preserve joins in the sense above and need not preserve meets ([[grp.order.false-closure-of-intersection]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 545
+  last: 553
+refutes: grp.order.false-multiplying-by-n-is-homomorphism
+references:
+- grp.order.closure-operator
+- grp.order.false-closure-of-intersection

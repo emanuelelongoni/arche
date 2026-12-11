@@ -1,0 +1,17 @@
+id: grp.order.eg-subsets-as-squarefree-divisors
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (squarefree divisors are subsets).** Let $n = p_1 p_2 \cdots p_k$ be a product of $k$ distinct primes. Send $d \in D(n)$ to the set $\lbrace p_i : p_i \mid d \rbrace$. By unique factorisation, $d$ is the product of the primes in its set, so the map is a bijection from $D(n)$ onto $\mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$ with inverse $S \mapsto \prod_{p \in S} p$; and $d \mid d'$ iff every prime dividing $d$ divides $d'$, iff the set of $d$ lies in the set of $d'$. So $D(n) \cong \mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$, and with Exercise 3, $D(n) \cong \lbrace 0, 1 \rbrace^k$.
+
+  For $n = 15$ and the labels $a = 3$, $b = 5$ this is the matching of Case 2 of the pair: $\varnothing \mapsto 1$, $\lbrace a \rbrace \mapsto 3$, $\lbrace b \rbrace \mapsto 5$, $\lbrace a, b \rbrace \mapsto 15$. The script checks all sixteen pairs. For $n$ not squarefree no such isomorphism exists. An order isomorphism sends the least element to the least element and the elements covering it, the *atoms*, to the atoms (statements 2 and 3 of [[grp.order.isomorphism-invariants]]), so it keeps the number of atoms as well as the number of elements. $\mathcal{P}(X)$ has $|X|$ atoms, the singletons, and $2^{|X|}$ elements. If $n = p_1^{a_1} \cdots p_k^{a_k}$ with distinct primes $p_i$ and each $a_i \ge 1$, then $D(n)$ has $k$ atoms, the primes $p_i$, and $(a_1 + 1) \cdots (a_k + 1)$ elements, one for each choice of exponents ([[grp.order.eg-divisors-as-exponent-vectors]]). So $D(n) \cong \mathcal{P}(X)$ forces $|X| = k$ and $(a_1 + 1) \cdots (a_k + 1) = 2^k$; as each of the $k$ factors is at least $2$, this happens only when every $a_i = 1$. The number of elements alone would not settle it: $D(8)$, a chain of four, has as many elements as the square $\mathcal{P}(\lbrace a, b \rbrace)$, and $D(24)$ as many as the subsets of a three-element set. Combined with [[grp.order.subgroups-of-cyclic-as-divisors]], the subgroup poset of $C_n$ has the shape of all subsets of a set when $n$ is squarefree; [[grp.order.boolean-subgroup-lattice]] shows that no other finite group has a subgroup poset of that shape.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 396
+  last: 400
+references:
+- grp.order.boolean-subgroup-lattice
+- grp.order.eg-divisors-as-exponent-vectors
+- grp.order.isomorphism-invariants
+- grp.order.subgroups-of-cyclic-as-divisors

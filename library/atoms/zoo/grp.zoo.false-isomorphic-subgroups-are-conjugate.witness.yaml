@@ -1,0 +1,15 @@
+id: grp.zoo.false-isomorphic-subgroups-are-conjugate.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $V = \lbrace e, v_1, v_2, v_3 \rbrace$ and $K = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ are both isomorphic to $V_4$. $V$ is normal, so its only conjugate is $V$, and $K \ne V$. A smaller witness in the same group: $\langle (1\,2) \rangle$ and $\langle (1\,2)(3\,4) \rangle$, both $C_2$, not conjugate since their generators are not.
+
+  *Where the argument fails.* An isomorphism $V \to K$ exists, but it is not the restriction of any inner automorphism of $S_4$; and since every automorphism of $S_4$ is inner ([[grp.permutations.aut-of-sn]]), no automorphism of $S_4$ at all carries $V$ to $K$. Being normal is preserved by automorphisms; $V$ has it and $K$ does not.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 455
+  last: 463
+refutes: grp.zoo.false-isomorphic-subgroups-are-conjugate
+references:
+- grp.permutations.aut-of-sn

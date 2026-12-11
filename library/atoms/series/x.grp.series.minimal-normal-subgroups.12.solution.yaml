@@ -1,0 +1,39 @@
+id: x.grp.series.minimal-normal-subgroups.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Order: S, P, T, Q.** Lines R and U do not belong.
+
+  (S) is [[grp.series.minimal-normal-subgroups-commute]], part 2, applied to each of the three pairs. (P) uses $M_3 \cap M_2 = 1$ from (S). (T) uses the element $x$ and its factors from (P) and the commuting from (S): $x \in M_3$ commutes with $y \in M_1$, and $m_2 \in M_2$ commutes with $y \in M_1$. (Q) uses $m_1 \in Z(M_1)$ from (T) and $m_1 \ne e$ from (P), and concludes that $M_1$ is abelian. Each line needs the one before it, so the order is forced.
+
+  (R) is false: $M_1 M_2$ is not a minimal normal subgroup, since it contains $M_1$ properly. (U) is false as a deduction: minimality of $M_3$ compares $M_3$ with the normal subgroups *inside* it, and says nothing about which subgroups contain it. Indeed $M_3 \le M_1$ would force $M_3 = M_1$.
+
+  By symmetry $M_2$ is abelian too, and then so is $M_3 \le M_1 M_2$. The example to keep in mind is $V_4$ with $M_1 = \langle a \rangle$, $M_2 = \langle b \rangle$, $M_3 = \langle c \rangle$. The contrapositive is useful: if $M_1$ is a non-abelian minimal normal subgroup, then no third minimal normal subgroup hides inside $M_1 M_2$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 867
+  last: 893
+solves: x.grp.series.minimal-normal-subgroups.12
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] (line S); [[tech.pass-through-a-characteristic-subgroup]]
+    (line Q).'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] (line S); [[tech.pass-through-a-characteristic-subgroup]]
+    (line Q).'
+references:
+- grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups
+- grp.series.minimal-normal-subgroups-commute
+- grp.series.socle
+- tech.pass-through-a-characteristic-subgroup
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]] (line S); [[tech.pass-through-a-characteristic-subgroup]]
+    (line Q).'
+  related_uses:
+  - '[[grp.series.socle]], part 2: a minimal normal subgroup that is left out of the direct product lies
+    in a product of others, commutes with each of them by line S, and so commutes with itself; so only
+    abelian ones can be left out. [[grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups]]
+    is the smallest case.'

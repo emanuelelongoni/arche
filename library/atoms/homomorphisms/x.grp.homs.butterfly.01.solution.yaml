@@ -1,0 +1,24 @@
+id: x.grp.homs.butterfly.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $C = 30\mathbb{Z}$, $K = 60\mathbb{Z}$, $L = 6\mathbb{Z}$, $L_0 = 12\mathbb{Z}$, $R = 10\mathbb{Z}$, $R_0 = 20\mathbb{Z}$. The three quotients $6\mathbb{Z}/12\mathbb{Z}$, $30\mathbb{Z}/60\mathbb{Z}$ and $10\mathbb{Z}/20\mathbb{Z}$ have order $2$; $A/A_0$ has order $12$ and $B/B_0$ has order $4$.
+
+  Use $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$. Then $C = \operatorname{lcm}(3, 10)\mathbb{Z} = 30\mathbb{Z}$; $A_0 \cap B = \operatorname{lcm}(36, 10)\mathbb{Z} = 180\mathbb{Z}$; $A \cap B_0 = \operatorname{lcm}(3, 40)\mathbb{Z} = 120\mathbb{Z}$; $K = \gcd(180, 120)\mathbb{Z} = 60\mathbb{Z}$; $L = \gcd(36, 30)\mathbb{Z} = 6\mathbb{Z}$; $L_0 = \gcd(36, 120)\mathbb{Z} = 12\mathbb{Z}$; $R = \gcd(40, 30)\mathbb{Z} = 10\mathbb{Z}$; $R_0 = \gcd(40, 180)\mathbb{Z} = 20\mathbb{Z}$. For positive $m \mid n$, $m\mathbb{Z}/n\mathbb{Z}$ has order $n/m$: so the orders are $12/6 = 60/30 = 20/10 = 2$, while $36/3 = 12$ and $40/10 = 4$. Here $R = B$ but $R_0 = 20\mathbb{Z} \ne B_0 = 40\mathbb{Z}$, so each wing is a proper slice: of order $2$ in $A/A_0$, of order $12$, and of order $2$ in $B/B_0$, of order $4$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 448
+  last: 463
+solves: x.grp.homs.butterfly.01
+techniques: []
+references:
+- grp.foundations.lattice-of-z
+- grp.homs.eg-butterfly-gcd-lcm
+annotations:
+  technique_note:
+  - None from the registry. The six subgroups are read off from the gcd and lcm rules for subgroups of
+    $\mathbb{Z}$.
+  related_uses:
+  - The same computation in general is [[grp.homs.eg-butterfly-gcd-lcm]], and the pattern behind the answer
+    is found in Exercise 15. The lattice of subgroups of $\mathbb{Z}$ is [[grp.foundations.lattice-of-z]].

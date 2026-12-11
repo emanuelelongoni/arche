@@ -1,0 +1,17 @@
+id: grp.zoo.two-by-two-normal-form
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Lemma (a non-scalar $2 \times 2$ matrix).** Let $F$ be a field and $g$ a $2 \times 2$ matrix over $F$ that is not scalar, with trace $s$ and determinant $\delta$.
+
+  1. There is a vector $v$ such that $v, gv$ is a basis of $F^2$. In that basis $g$ has the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$. Hence two non-scalar matrices in $GL_2(F)$ with the same trace and the same determinant are conjugate in $GL_2(F)$.
+  2. The matrices commuting with $g$ are exactly the matrices $\alpha I + \beta g$ with $\alpha, \beta \in F$, and these are distinct for distinct pairs $(\alpha, \beta)$.
+  3. $\det(\alpha I + \beta g) = \alpha^2 + s \alpha \beta + \delta \beta^2$.
+
+  So for $F = \mathbb{F}_p$ the centraliser of $g$ in $GL_2(\mathbb{F}_p)$ has as many elements as there are pairs $(\alpha, \beta)$ with $\alpha^2 + s\alpha\beta + \delta\beta^2 \ne 0$, and, when $\delta = 1$, its centraliser in $SL_2(\mathbb{F}_p)$ has as many elements as there are pairs with $\alpha^2 + s\alpha\beta + \beta^2 = 1$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 183
+  last: 191
+references: []

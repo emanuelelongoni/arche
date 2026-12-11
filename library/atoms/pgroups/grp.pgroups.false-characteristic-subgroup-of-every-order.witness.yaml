@@ -1,0 +1,14 @@
+id: grp.pgroups.false-characteristic-subgroup-of-every-order.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $V_4$ has no characteristic subgroup of order $2$. In $V_4$ the product of two distinct non-identity elements is the third, so every permutation of the three non-identity elements that fixes $e$ is an automorphism, and these permutations move each subgroup of order $2$ to each other one. Likewise $Q_8$ has no characteristic subgroup of order $4$: the rule $\pm i \mapsto \pm j$, $\pm j \mapsto \pm k$, $\pm k \mapsto \pm i$, $\pm 1 \mapsto \pm 1$ (signs kept) is an automorphism, because the relations $ij = k$, $jk = i$, $ki = j$ and $i^2 = j^2 = k^2 = -1$ are carried to relations of the same list; it carries $\langle i \rangle$ to $\langle j \rangle$ to $\langle k \rangle$ to $\langle i \rangle$.
+
+  *Where the argument fails.* The centre is characteristic, but Proof A then *chooses* a subgroup of order $p$ inside it, and at each later level a subgroup in a quotient, and an automorphism may move a choice to a different one. In $V_4$ the choice that moves is the first, made in the centre, which is all of $V_4$. In $Q_8$ the first choice is forced, since the centre $\lbrace 1, -1 \rbrace$ has one subgroup of order $2$, and it is characteristic; the choice that moves is made in $Q_8 / \lbrace 1, -1 \rbrace$, a copy of $V_4$, whose three subgroups of order $2$ the automorphism above permutes, as it permutes their preimages $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$. Normality survives at every level for this reason: if $Z$ is central and $\overline{N}$ is normal in $G/Z$, then conjugation by $g \in G$ acts on $G/Z$ as conjugation by $gZ$, which keeps $\overline{N}$, so it keeps the preimage of $\overline{N}$. An automorphism of $G$ that is not a conjugation induces on $G/Z$ (when it keeps $Z$) an automorphism that need not be a conjugation, and that need not keep $\overline{N}$.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 346
+  last: 356
+refutes: grp.pgroups.false-characteristic-subgroup-of-every-order
+references: []

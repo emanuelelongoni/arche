@@ -1,0 +1,46 @@
+id: grp.free.rank.proof-count-homs-to-c2
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the rank theorem: count the homomorphisms to $C_2$.**
+
+  *Idea.* Isomorphic groups have equally many homomorphisms to $C_2$, and $F(X)$ has $2^{\lvert X \rvert}$ of them. That settles finite ranks. Infinite ranks are told apart by the size of the group itself.
+
+  *Equal cardinalities give isomorphic groups.* If $\lvert X \rvert = \lvert Y \rvert$, choose a bijection $\alpha \colon X \to Y$; then $\alpha_\ast \colon F(X) \to F(Y)$ is an isomorphism by item 4 of [[grp.free.eg-maps-of-sets-induce-homomorphisms]].
+
+  *Isomorphic groups come from sets of equal cardinality.* Let $\theta \colon F(X) \to F(Y)$ be an isomorphism. The rule $f \mapsto f \circ \theta$ is a bijection from $\mathrm{Hom}(F(Y), C_2)$ to $\mathrm{Hom}(F(X), C_2)$, with inverse $f \mapsto f \circ \theta^{-1}$, since composites of homomorphisms are homomorphisms. By statement 1 of [[grp.free.homs-from-a-free-group]], $\mathrm{Hom}(F(X), C_2)$ is in bijection with the set of maps $X \to C_2$, which has $2^{\lvert X \rvert}$ elements when $X$ is finite and is infinite when $X$ is infinite (the maps that are $1$ at a single point are already infinitely many). Likewise for $Y$.
+
+  - If $X$ is finite, $\mathrm{Hom}(F(Y), C_2)$ is finite, so $Y$ is finite, and $2^{\lvert X \rvert} = 2^{\lvert Y \rvert}$ gives $\lvert X \rvert = \lvert Y \rvert$. The case $Y$ finite is the same with the roles exchanged.
+  - If $X$ and $Y$ are both infinite, $\theta$ is in particular a bijection of sets, so $\lvert X \rvert = \lvert F(X) \rvert = \lvert F(Y) \rvert = \lvert Y \rvert$ by [[grp.free.cardinality-of-free-group]].
+
+  *The consequence.* If $G$ is free on subsets $B$ and $B'$, with the inclusions, then $G$ and $F(B)$ are both free on $B$, so $G \cong F(B)$ by statement 2 of [[grp.free.free-group-unique]]; likewise $G \cong F(B')$. So $F(B) \cong F(B')$ and $\lvert B \rvert = \lvert B' \rvert$. If $G$ is free on $X$ by a map $i$, then $i$ is injective by statement 1 of [[grp.free.free-group-unique]], so it is a bijection onto $i(X)$, and composing with it shows that $G$ is free on the subset $i(X)$. $\blacksquare$
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 225
+  last: 241
+cited_uses:
+- atom: grp.free.cardinality-of-free-group
+  citation: '[[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]], [[grp.free.eg-maps-of-sets-induce-homomorphisms]],
+    [[grp.free.free-group-unique]].'
+- atom: grp.free.eg-maps-of-sets-induce-homomorphisms
+  citation: '[[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]], [[grp.free.eg-maps-of-sets-induce-homomorphisms]],
+    [[grp.free.free-group-unique]].'
+- atom: grp.free.free-group-unique
+  citation: '[[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]], [[grp.free.eg-maps-of-sets-induce-homomorphisms]],
+    [[grp.free.free-group-unique]].'
+- atom: grp.free.homs-from-a-free-group
+  citation: '[[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]], [[grp.free.eg-maps-of-sets-induce-homomorphisms]],
+    [[grp.free.free-group-unique]].'
+legacy_target: grp.free.rank
+references:
+- grp.free.cardinality-of-free-group
+- grp.free.eg-maps-of-sets-induce-homomorphisms
+- grp.free.free-group-unique
+- grp.free.homs-from-a-free-group
+annotations:
+  uses_note:
+  - '[[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]], [[grp.free.eg-maps-of-sets-induce-homomorphisms]],
+    [[grp.free.free-group-unique]].'
+  packaging:
+  - Direct, by cases on whether the sets are finite.

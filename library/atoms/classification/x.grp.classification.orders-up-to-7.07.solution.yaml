@@ -1,0 +1,44 @@
+id: x.grp.classification.orders-up-to-7.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** The group is $S_3$, and its table is as follows (row times column).
+
+  | | $e$ | $a$ | $b$ | $c$ | $d$ | $f$ |
+  |---|---|---|---|---|---|---|
+  | $e$ | $e$ | $a$ | $b$ | $c$ | $d$ | $f$ |
+  | $a$ | $a$ | $b$ | $e$ | $d$ | $f$ | $c$ |
+  | $b$ | $b$ | $e$ | $a$ | $f$ | $c$ | $d$ |
+  | $c$ | $c$ | $f$ | $d$ | $e$ | $b$ | $a$ |
+  | $d$ | $d$ | $c$ | $f$ | $a$ | $e$ | $b$ |
+  | $f$ | $f$ | $d$ | $c$ | $b$ | $a$ | $e$ |
+
+  *Which group.* $ac = d$ and $ca = f$ are different, so the group is not abelian, and by [[grp.classification.order-6]] it is $S_3$. In $S_3$ the orders of elements are $1$, $2$, $3$; since $a^2 = b \ne e$, the element $a$ has order $3$, so $a^3 = e$ and $b = a^2 = a^{-1}$. The element $c$ has order $2$ and lies outside $\langle a \rangle = \lbrace e, a, b \rbrace$, so by the same theorem $c a c^{-1} = a^{-1}$, that is $c a = a^2 c$, and more generally $c a^k = a^{-k} c$.
+
+  *The other elements in normal form.* $d = ac$ and $f = ca = a^2 c$. So the six elements are $a^i c^j$, and products follow the rule $a^i c^j \cdot a^k c^l = a^{i + (-1)^j k} c^{j + l}$.
+
+  *Two rows, as samples.* Row $c$: $c \cdot a = a^2 c = f$; $c \cdot b = c a^2 = a c = d$; $c \cdot c = e$; $c \cdot d = c a c = a^{-1} c c = a^2 = b$; $c \cdot f = c a^2 c = a c c = a$. Row $d$: $d \cdot a = a c a = a a^2 c = c$; $d \cdot b = a c a^2 = a \cdot a c = a^2 c = f$; $d \cdot c = a c c = a$; $d \cdot d = a c a c = a a^{-1} = e$; $d \cdot f = a c a^2 c = a \cdot a c \cdot c = a^2 = b$. The other rows are found the same way.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 547
+  last: 579
+solves: x.grp.classification.orders-up-to-7.07
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: the whole table follows from the
+    relations of $c$ with $a$.'
+references:
+- grp.classification.order-12
+- grp.classification.order-6
+- grp.classification.order-8
+- grp.free.von-dyck
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: the whole table follows from the relations
+    of $c$ with $a$.'
+  related_uses:
+  - Reading the table of a group off a presentation is the step that names each group in [[grp.classification.order-8]]
+    and [[grp.classification.order-12]]; that the relations $a^3 = c^2 = e$, $c a c^{-1} = a^{-1}$ allow
+    at most six elements is a case of [[grp.free.von-dyck]].

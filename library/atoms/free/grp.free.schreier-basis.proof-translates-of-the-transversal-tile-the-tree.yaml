@@ -1,0 +1,43 @@
+id: grp.free.schreier-basis.proof-translates-of-the-transversal-tile-the-tree
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of the theorem on the Schreier basis (statements 1, 3 and 4): the translates of the transversal tile the tree.**
+
+  *Idea.* $H$ acts freely on the tree of reduced words, and a Schreier transversal is a subtree meeting each orbit once. The theorem on free actions gives a basis; one only has to see that it is the set of Schreier generators.
+
+  By [[grp.free.free-group-acts-freely-on-its-tree]], $H$ acts freely on $\mathcal{T}$, and by statement 2 of [[grp.free.schreier-transversal]], $T$ is a subtree with exactly one vertex in each orbit. So [[grp.free.free-action-implies-free]] applies with $G = H$, $\Gamma = \mathcal{T}$, $D = T$. It remains to find the set $S$ of that theorem.
+
+  The edges with an end $t$ in $T$ are the sets $\lbrace t, ty \rbrace$ with $y \in X^{\pm}$, one for each letter ([[grp.free.free-group-acts-freely-on-its-tree]], statement 1). For $h \in H$, the vertex $ty$ lies in the translate $hT$ exactly when $h^{-1}ty \in T$, that is, when $h^{-1}ty$ is the representative $\overline{ty}$ of its coset $Hty$, that is, when $h = ty\,\overline{ty}^{\,-1} = \gamma(t, y)$. So the edge $\lbrace t, ty \rbrace$ joins $T$ to the translate $\gamma(t, y)T$, and this translate is $T$ itself exactly when $ty \in T$: statement 1. Hence
+
+  $$S = \lbrace \gamma(t, y) : (t, y) \in P \rbrace .$$
+
+  By statement 2 of [[grp.free.free-action-implies-free]] exactly one edge joins $T$ to $gT$ for each $g \in S$. If $\gamma(t, y) = \gamma(t', y') = g$ with both pairs in $P$, then $\lbrace t, ty \rbrace$ and $\lbrace t', t'y' \rbrace$ both join $T$ to $gT$, so they are the same edge; $t$ and $t'$ are its ends in $T$, and it has only one end in $T$ because $T$ and $gT$ are disjoint; so $t = t'$ and then $y = y'$. This is statement 3.
+
+  Let $g = \gamma(t, y)$ with $(t, y) \in P$, and $s = \overline{ty}$, so that $g = tys^{-1}$. The element $g^{-1}$ carries the edge $\lbrace t, ty \rbrace$ to $\lbrace g^{-1}t, s \rbrace = \lbrace sy^{-1}, s \rbrace$, which joins $s \in T$ to $sy^{-1} \in g^{-1}T$. So $g^{-1} = \gamma(s, y^{-1})$, with $(s, y^{-1}) \in P$. Exactly one of the letters $y$, $y^{-1}$ lies in $X$. Hence each pair $\lbrace g, g^{-1} \rbrace \subseteq S$ contains exactly one element $\gamma(t, x)$ with $(t, x) \in P_+$: the set $A$ contains exactly one element of each pair. By statement 3 of [[grp.free.free-action-implies-free]], $A$ is a free basis of $H$. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 421
+  last: 441
+cited_uses:
+- atom: grp.free.free-action-implies-free
+  citation: '[[grp.free.free-action-implies-free]]; [[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.schreier-transversal]],
+    statement 2.'
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  citation: '[[grp.free.free-action-implies-free]]; [[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.schreier-transversal]],
+    statement 2.'
+- atom: grp.free.schreier-transversal
+  citation: '[[grp.free.free-action-implies-free]]; [[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.schreier-transversal]],
+    statement 2.'
+legacy_target: grp.free.schreier-basis
+references:
+- grp.free.free-action-implies-free
+- grp.free.free-group-acts-freely-on-its-tree
+- grp.free.schreier-transversal
+annotations:
+  uses_note:
+  - '[[grp.free.free-action-implies-free]]; [[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.schreier-transversal]],
+    statement 2.'
+  packaging:
+  - 'Direct: an identification of the data of one theorem with the data of another.'

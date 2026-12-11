@@ -1,0 +1,58 @@
+id: grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the conjugacy theorem: peel the conjugator one letter at a time.**
+
+  *Idea.* If $g c g^{-1}$ is to be cyclically reduced, something must cancel at one end of $g c g^{-1}$. Then the last letter of $g$ either undoes the first letter of $c$ or repeats its last letter, and removing it from $g$ replaces $c$ by a rotation of $c$. Induct on the length of $g$.
+
+  *Statement 1, "if".* If $d = pq$, $c = qp$ and $g = d^k p$, then in $F$
+
+  $$g c g^{-1} = d^k\, p\, q\, p\, p^{-1} d^{-k} = d^k (pq) d^{-k} = d^k\, d\, d^{-k} = d .$$
+
+  *Statement 1, "only if".* If $c = \epsilon$ then $d = g g^{-1} = e$, and if $d = \epsilon$ then $c = g^{-1} g = e$; so both are empty or neither is. We prove, by induction on $m \ge 0$: whenever $c, d$ are non-empty cyclically reduced words and $g \in F$ has $\ell(g) = m$ and $g c g^{-1} = d$, there are $p, q, k$ as in statement 1.
+
+  If $m = 0$ then $g = e$ and $c = d$; take $k = 0$, $p = \epsilon$, $q = d$.
+
+  Let $m \ge 1$, let $g = y_1 \cdots y_m$ as a reduced word, and let $\alpha$ and $\omega$ be the first and last letters of $c$. The junctions of the concatenation $g\, c\, g^{-1}$ are $y_m \alpha$ and $\omega\, y_m^{-1}$. If neither were an inverse pair, $g\, c\, g^{-1}$ would be reduced as written, so it would be the reduced word $d$; but it begins with $y_1$, ends with $y_1^{-1}$ and has length at least $3$, so it is not cyclically reduced. Hence $y_m = \alpha^{-1}$ or $y_m = \omega$. Write $g' = y_1 \cdots y_{m-1}$, a reduced word of length $m - 1$, with $g = g' y_m$.
+
+  *Case $y_m = \alpha^{-1}$.* Write $c = \alpha c_1$ as words. In $F$, $\alpha^{-1} c\, \alpha = c_1 \alpha$, and the word $c_1 \alpha = \mathrm{rot}_1(c)$ is cyclically reduced (statement 1 of [[grp.free.cyclically-reduced-word]]). Then $g' (c_1 \alpha) g'^{-1} = g' \alpha^{-1} c\, \alpha\, g'^{-1} = g c g^{-1} = d$. By the induction hypothesis there are $p', q', k$ with $d = p' q'$, $c_1 \alpha = q' p'$ as words and $g' = d^k p'$; so $g = d^k p' \alpha^{-1}$.
+
+  - If $p' \ne \epsilon$: the word $q' p' = c_1 \alpha$ ends with $\alpha$, so $p' = p\, \alpha$ for a word $p$. Then $g = d^k p$. Put $q = \alpha q'$. Then $pq = p\, \alpha\, q' = p' q' = d$, and from $q' p\, \alpha = c_1 \alpha$ we get $c_1 = q' p$, so $c = \alpha\, c_1 = \alpha\, q' p = qp$.
+  - If $p' = \epsilon$: then $q' = d$ and $c_1 \alpha = d$, so $d = c_1 \alpha$ ends with $\alpha$. Put $p = c_1$ and $q = \alpha$: $pq = d$, $qp = \alpha c_1 = c$, and $g = d^k \alpha^{-1} = d^{k-1} d\, \alpha^{-1} = d^{k-1} c_1 \alpha\, \alpha^{-1} = d^{k-1} p$.
+
+  *Case $y_m = \omega$.* Write $c = c_2\, \omega$ as words. In $F$, $\omega\, c\, \omega^{-1} = \omega\, c_2$, and the word $\omega c_2 = \mathrm{rot}_{-1}(c)$ is cyclically reduced. Then $g' (\omega c_2) g'^{-1} = g c g^{-1} = d$, and by the induction hypothesis $d = p' q'$, $\omega c_2 = q' p'$ as words and $g' = d^k p'$; so $g = d^k p'\, \omega$.
+
+  - If $q' \ne \epsilon$: the word $q' p' = \omega c_2$ begins with $\omega$, so $q' = \omega\, q$ for a word $q$. Put $p = p'\omega$. Then $pq = p' \omega\, q = p' q' = d$; from $\omega\, q\, p' = \omega c_2$ we get $c_2 = q p'$, so $c = c_2\, \omega = q\, p' \omega = qp$; and $g = d^k p$.
+  - If $q' = \epsilon$: then $p' = d$ and $\omega c_2 = d$. Put $p = \omega$ and $q = c_2$: $pq = d$, $qp = c_2 \omega = c$, and $g = d^k d\, \omega = d^{k+1} p$.
+
+  This completes the induction. The rotations of $d$ are exactly the words $qp$ with $d = pq$, so $c$ and $d$ are conjugate exactly when $c$ is a rotation of $d$, and then they have the same length.
+
+  *Statement 2.* Write $g = u c u^{-1}$ and $h = v d v^{-1}$ with $c, d$ the cyclic reductions. Then $g$ is conjugate to $c$ and $h$ to $d$, and conjugacy is an equivalence relation ([[grp.cosets.conjugate]]). So $g$ and $h$ are conjugate exactly when $c$ and $d$ are, which by statement 1 (and its remark on the empty word) is exactly when $d$ is a rotation of $c$.
+
+  *Statement 3.* Let $K$ be a conjugacy class and $c$ the cyclic reduction of one of its elements. By statement 2 every element $g \in K$ has a cyclic reduction that is a rotation of $c$, of length $\ell(c)$, so $\ell(g) = 2\ell(u_g) + \ell(c) \ge \ell(c)$, where $u_g$ is the conjugating part of $g$, with equality exactly when $u_g = \epsilon$, that is when $g$ is cyclically reduced. A cyclically reduced element is its own cyclic reduction, so the cyclically reduced elements of $K$ are rotations of $c$, and every rotation of $c$ lies in $K$ by statement 1. They are the rotations of any one of them: if $c \ne \epsilon$ and $c' = \mathrm{rot}_k(c)$, then $\mathrm{rot}_j(c') = \mathrm{rot}_{j+k}(c)$ by statement 1 of [[grp.free.rotations-of-a-word]], so as $j$ runs through $\mathbb{Z}$ the rotations of $c'$ run through all the rotations of $c$; if $c = \epsilon$ the class is $\lbrace e \rbrace$.
+
+  *Statement 4.* Reducing a word, stripping matching first and last letters, and listing the rotations of a word are finite procedures, and by statement 2 they decide conjugacy. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 254
+  last: 289
+cited_uses:
+- atom: grp.cosets.conjugate
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
+- atom: grp.free.rotations-of-a-word
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
+legacy_target: grp.free.conjugacy-in-free-groups
+references:
+- grp.cosets.conjugate
+- grp.free.cyclically-reduced-word
+- grp.free.rotations-of-a-word
+annotations:
+  uses_note:
+  - '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
+  packaging:
+  - Induction on the length of the conjugator, with a case split on which end cancels; statements 2 to
+    4 are direct consequences.

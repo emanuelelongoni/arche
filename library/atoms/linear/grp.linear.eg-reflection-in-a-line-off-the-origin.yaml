@@ -1,0 +1,15 @@
+id: grp.linear.eg-reflection-in-a-line-off-the-origin
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the reflection in a line not through $0$).** The reflection in the vertical line $x_1 = 1$ moves the point $c = (1, 0)$ of the line to $0$, reflects in the vertical line through $0$, and moves back:
+
+  $$t_{(1, 0)}\, \mathrm{Ref}(\pi/2)\, t_{(-1, 0)} = t_{(1,0) - \mathrm{Ref}(\pi/2)(1, 0)}\; \mathrm{Ref}(\pi/2) = t_{(2, 0)}\, \mathrm{Ref}(\pi/2) ,$$
+
+  since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In general, the reflection in the line through $c$ in the direction $u_\varphi = (\cos\varphi, \sin\varphi)$ is $t_c\, \mathrm{Ref}(\varphi)\, t_{-c} = t_{c - \mathrm{Ref}(\varphi)c}\, \mathrm{Ref}(\varphi)$. Writing $c = \alpha u_\varphi + \beta v_\varphi$ with $v_\varphi = (-\sin\varphi, \cos\varphi)$, the vector $c - \mathrm{Ref}(\varphi)c = 2\beta v_\varphi$ is twice the step from the parallel line through $0$ to the mirror. Choosing another point $c + \mu u_\varphi$ of the same line changes nothing, since $\mathrm{Ref}(\varphi)$ fixes $\mu u_\varphi$. The linear part records the direction of the mirror, and the translation part its position.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 364
+  last: 370
+references: []

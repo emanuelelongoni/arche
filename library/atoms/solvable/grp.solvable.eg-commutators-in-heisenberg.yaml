@@ -1,0 +1,28 @@
+id: grp.solvable.eg-commutators-in-heisenberg
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (the Heisenberg group: the power rules read off the matrices).** Let $p$ be a prime and let $U$ be the group of $3 \times 3$ matrices over $\mathbb{F}_p$ with $1$ on the diagonal, $a, z$ and $b$ above it as below, and $0$ under it ([[grp.zoo.heisenberg-p]]). Write $(a, b, z)$ for the matrix
+
+  $$ \begin{pmatrix} 1 & a & z \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix} . $$
+
+  Multiplying matrices gives $(a,b,z)(a',b',z') = (a+a',\ b+b',\ z+z'+ab')$, so $U$ has $p^3$ elements, the identity is $(0,0,0)$ and $(a,b,z)^{-1} = (-a, -b, -z + ab)$. Multiplying out,
+
+  $$ [(a,b,z), (a',b',z')] = (0,\ 0,\ ab' - a'b) . $$
+
+  An element $(0,0,w)$ commutes with everything, by the product formula. Conversely, if $(a,b,z)$ commutes with everything then $ab' - a'b = 0$ for all $a', b'$, so $a = b = 0$. So the centre is $\lbrace (0,0,w) : w \in \mathbb{F}_p \rbrace$, and every commutator lies in it.
+
+  Let $x = (1,0,0)$ and $y = (0,1,0)$, so $c = [x,y] = (0,0,1)$. Then $x^m = (m,0,0)$ and $y^n = (0,n,0)$ by the product formula, and the commutator formula gives $[x^m, y^n] = (0, 0, mn) = c^{mn}$: the expression $ab' - a'b$ is additive in each of the two arguments, which is the theorem [[grp.solvable.central-commutator-powers]] made visible. For the rule for $(xy)^n$: the product formula gives, by induction on $n \ge 0$,
+
+  $$ (a,b,z)^n = \big(na,\ nb,\ nz + ab\,n(n-1)/2\big) , $$
+
+  and the same holds for $n = -k < 0$: applying the case $k$ to the inverse $(-a,-b,-z+ab)$ gives $\big({-ka},\ {-kb},\ -kz + ab\,k(k+1)/2\big)$, which is the formula at $n = -k$, since $(-k)(-k-1)/2 = k(k+1)/2$. Now $xy = (1,1,1)$, so $(xy)^n = (n,\ n,\ n(n+1)/2)$ for every integer $n$; on the other side $x^n y^n = (n, n, n^2)$ and $[y,x]^{n(n-1)/2} = (0,0,-n(n-1)/2)$, with product $(n,\ n,\ n^2 - n(n-1)/2) = (n,\ n,\ n(n+1)/2)$. This agrees with [[grp.solvable.power-of-product-with-central-commutator]] for every integer $n$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 316
+  last: 332
+references:
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- grp.zoo.heisenberg-p

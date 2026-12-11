@@ -1,0 +1,16 @@
+id: grp.nilpotent.eg-image-of-the-upper-series
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (images of the upper series: surjectivity is needed, and the inclusion can be strict).**
+
+  *Not surjective.* Let $f : C_2 \to S_3$ send the generator to $(1\,2)$. Then $f(Z(C_2)) = \lbrace e, (1\,2) \rbrace$, which is not inside $Z(S_3) = 1$. Part 2 of [[grp.nilpotent.series-terms-characteristic]] fails without surjectivity, at the step that chooses $g$ with $f(g) = h$: there is no such $g$ for $h = (1\,3)$.
+
+  *Strict.* Let $f : D_4 \to D_4 / \langle r^2 \rangle$ be the quotient map. Then $f(Z(D_4)) = f(\langle r^2 \rangle)$ is trivial, while the target is abelian of order $4$, so its centre is all of it. Elements that become central only after the quotient are invisible to $f(Z_i(G))$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 363
+  last: 369
+references:
+- grp.nilpotent.series-terms-characteristic

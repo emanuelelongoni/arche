@@ -1,0 +1,43 @@
+id: x.grp.cosets.quotient-group.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *$D_4$.* The normal subgroups are $\lbrace e \rbrace$, $Z = \lbrace e, r^2 \rbrace$, $\langle r \rangle$, $\lbrace e, r^2, s, r^2s \rbrace$, $\lbrace e, r^2, rs, r^3s \rbrace$ and $D_4$: the subgroups of index $2$ are normal ([[grp.cosets.index-two-normal]]), $Z$ is central, and the four subgroups $\lbrace e, r^ks \rbrace$ are not normal because $r(r^ks)r^{-1} = r^{k+2}s$. The quotients are $D_4$, $V_4$ ([[grp.cosets.eg-quotients-by-centre-d4-q8]]), $C_2$ three times, and the trivial group. Each is isomorphic to a subgroup: $V_4 \cong \lbrace e, r^2, s, r^2 s \rbrace$ and $C_2 \cong \langle s \rangle$.
+
+  *$Q_8$.* All six subgroups $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q_8$ are normal (each of the middle three has index $2$, and $\lbrace \pm 1 \rbrace$ is central). The quotients are $Q_8$, $V_4$, $C_2$ three times, and the trivial group. $V_4$ is not isomorphic to any subgroup: [[grp.cosets.false-quotient-is-a-subgroup]].
+
+  *$\mathbb{Z}/12$.* Every subgroup is normal; there is one of each order $d$ dividing $12$, and the quotient by it is cyclic of order $12/d$ ([[grp.cosets.quotient-of-cyclic]]). The quotients are $C_{12}, C_6, C_4, C_3, C_2, C_1$, which are also the subgroups.
+
+  *$S_4$.* The normal subgroups are $\lbrace e \rbrace$, $V$, $A_4$, $S_4$ ([[grp.zoo.s4-normal-series]]). The quotients are $S_4$, $S_3$ ([[grp.cosets.eg-a4-s4-mod-v4]]), $C_2$ and the trivial group. Each is a subgroup: $S_3$ as the stabiliser of the point $4$, $C_2$ as $\langle (1\,2) \rangle$.
+
+  *Pattern and conjecture.* Only $Q_8$ has a quotient that is not isomorphic to a subgroup. In $\mathbb{Z}/12$ the list of quotients equals the list of subgroups. Conjecture: in a finite abelian group $A$, for every subgroup $B$ the quotient $A/B$ is isomorphic to a subgroup of $A$, and the two lists (of quotients and of subgroups, up to isomorphism, with multiplicity) agree. This is true; the proof uses duality ([[grp.abelian.dual-group]]) and is beyond this lesson. A reader might also notice that the number of normal subgroups of $D_4$ and of $Q_8$ is the same (six) while the numbers of subgroups differ (ten and six).
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 858
+  last: 879
+solves: x.grp.cosets.quotient-group.17
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.tabulate-and-guess]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.dual-group
+- grp.cosets.eg-a4-s4-mod-v4
+- grp.cosets.eg-quotients-by-centre-d4-q8
+- grp.cosets.false-quotient-is-a-subgroup
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-of-cyclic
+- grp.zoo.d4-subgroup-lattice
+- grp.zoo.q8-subgroup-lattice
+- grp.zoo.q8-versus-d4
+- grp.zoo.s4-normal-series
+- tech.distinguish-by-an-invariant
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The tables of subgroups are in [[grp.zoo.d4-subgroup-lattice]] and [[grp.zoo.q8-subgroup-lattice]];
+    the comparison of $D_4$ with $Q_8$ continues in [[grp.zoo.q8-versus-d4]].

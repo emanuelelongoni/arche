@@ -1,0 +1,17 @@
+id: grp.permutations.false-a5-has-a-subgroup-of-order-30.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  There is no subgroup of order $30$. Such a subgroup would have index $2$, so it would be normal ([[grp.cosets.index-two-normal]]), and $A_5$ has no normal subgroup of order $30$ because it is simple.
+
+  *Where the argument fails.* Lagrange's theorem goes in one direction only: the order of a subgroup divides the order of the group, and nothing says that every divisor occurs. $A_4$, with no subgroup of order $6$, is the smallest group in which a divisor is missed ([[grp.permutations.a4-no-subgroup-of-order-6]]). In $A_5$ the divisors $15$ and $20$ are missed as well; that needs other tools and is proved in [[grp.permutations.subgroups-of-a5]]. The check script lists all $59$ subgroups of $A_5$ and finds exactly the orders $1, 2, 3, 4, 5, 6, 10, 12, 60$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 449
+  last: 457
+refutes: grp.permutations.false-a5-has-a-subgroup-of-order-30
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.subgroups-of-a5

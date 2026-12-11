@@ -1,0 +1,27 @@
+id: x.tech.ask-for-the-converse.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup satisfies $gH = Hg$ for every $g$, so every left coset is a right coset ([[grp.cosets.normal-subgroup]]). The statement is its converse, with a hypothesis that looks weaker. But the weaker hypothesis gives the stronger one at once, because two right cosets that have an element in common are equal ([[grp.cosets.coset]]). So, as in Exercises 3 and 13, the converse is one line from a known fact: recognising that settles it, and there is nothing to search for and nothing to repair.
+
+  **Answer.** True.
+
+  Let $g \in G$ and suppose $gH = Hk$. Then $g = ge \in gH = Hk$, and also $g \in Hg$. Two right cosets of $H$ that have an element in common are equal ([[grp.cosets.coset]]), so $Hk = Hg$. Hence $gH = Hg$ for every $g \in G$, and $H$ is normal.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 263
+  last: 280
+solves: x.tech.ask-for-the-converse.02
+techniques: []
+references:
+- grp.cosets.coset
+- grp.cosets.false-left-coset-is-right-coset
+- grp.cosets.normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off the fact that two right cosets with an element in common
+    are equal.
+  related_uses:
+  - '[[grp.cosets.false-left-coset-is-right-coset]], where the hypothesis fails; [[grp.cosets.normal-subgroup]],
+    whose equivalent descriptions include this one.'

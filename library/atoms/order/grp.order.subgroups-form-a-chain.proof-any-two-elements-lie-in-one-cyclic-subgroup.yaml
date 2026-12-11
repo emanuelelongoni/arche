@@ -1,0 +1,62 @@
+id: grp.order.subgroups-form-a-chain.proof-any-two-elements-lie-in-one-cyclic-subgroup
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on chains: any two elements lie in one cyclic subgroup.**
+
+  *Idea.* If subgroups are always comparable, then of $\langle x \rangle$ and $\langle y \rangle$ one contains the other, so every finitely generated subgroup is cyclic. Comparing $\langle g^2 \rangle$ with $\langle g^3 \rangle$ rules out elements of infinite order, and comparing subgroups of two different prime orders rules out two primes. What is left is a union of a chain of cyclic $p$-groups, which is finite and cyclic or the Prüfer group.
+
+  *2 implies 1.* The subgroups of a cyclic group of order $p^k$ are one of each order $p^i$, $0 \le i \le k$, and the one of order $p^i$ lies in the one of order $p^j$ when $i \le j$ ([[grp.order.subgroups-of-cyclic-as-divisors]]): a chain. The subgroups of $C_{p^\infty}$ are $P_0 \subsetneq P_1 \subsetneq \cdots$ and $C_{p^\infty}$ itself, a chain. An isomorphism of groups induces an isomorphism of subgroup posets ([[grp.order.maps-induced-on-subgroups]], statement 3), so a group isomorphic to $C_{p^\infty}$ has its subgroups in a chain too.
+
+  *1 implies 2.* Suppose any two subgroups of $G$ are comparable.
+
+  Step 1: every finitely generated subgroup is cyclic. For $x, y \in G$, one of $\langle x \rangle$, $\langle y \rangle$ contains the other, and then $\langle x, y \rangle$ is the larger. By induction on the number of generators, $\langle x_1, \dots, x_n \rangle = \langle x_j \rangle$ for the $j$ with $\langle x_j \rangle$ largest.
+
+  Step 2: every element has finite order. If $g$ had infinite order, then $g^2 \in \langle g^3 \rangle$ would give $g^2 = g^{3t}$, so $g^{3t - 2} = e$ with $3t - 2 \ne 0$ (it is not a multiple of $3$); and $g^3 \in \langle g^2 \rangle$ would give $g^{2t - 3} = e$ with $2t - 3 \ne 0$ (it is odd). Both are impossible, so $\langle g^2 \rangle$ and $\langle g^3 \rangle$ would be incomparable.
+
+  Step 3: if $G \ne \lbrace e \rbrace$, there is one prime $p$ such that every element has order a power of $p$. A subgroup of prime order $q$ and a subgroup of prime order $q' \ne q$ are incomparable, by Lagrange's theorem ([[grp.cosets.lagrange]]). If some $g$ had order $n$ divisible by two primes $q \ne q'$, then $g^{n/q}$ and $g^{n/q'}$ would have orders $q$ and $q'$ ([[grp.foundations.order-of-power]]) and generate incomparable subgroups. So every element has prime power order. If $x$ had order a power of $q$ and $y$ a power of $q' \ne q$, both orders greater than $1$, suitable powers of $x$ and $y$ would have orders $q$ and $q'$, again incomparable. So one prime $p$ serves for all elements. (If $G = \lbrace e \rbrace$, $G$ is cyclic of order $p^0$.)
+
+  Step 4: for each $k$, $G$ has at most one subgroup of order $p^k$, since two subgroups of the same finite order that are comparable are equal.
+
+  *If $G$ is finite*, it is finitely generated, so cyclic by Step 1, of order a power of $p$ by Step 3.
+
+  *If $G$ is infinite*, the orders of its elements are unbounded. Otherwise every element would lie in a cyclic subgroup of order at most $p^k$, for one $k$; by Step 4 there are at most $k + 1$ such subgroups, and $G$, their union, would be finite. Let $C_k$ be the subgroup of order $p^k$. It exists for every $k$: some element $g$ has order $p^m \ge p^k$, and $g^{p^{m-k}}$ has order $p^k$ ([[grp.foundations.order-of-power]]), so it generates a cyclic subgroup of order $p^k$; by Step 4 that subgroup is $C_k$, and $C_k$ is cyclic. $C_k \subseteq C_{k+1}$, because the cyclic group $C_{k+1}$ has a subgroup of order $p^k$, which is $C_k$ by Step 4. And $G = \bigcup_k C_k$, because each element generates a cyclic subgroup of order some $p^j$, which is $C_j$.
+
+  Now choose generators $c_k$ of $C_k$ with $c_{k+1}^p = c_k$ for every $k$. Put $c_0 = e$. Given $c_k$, let $h$ generate $C_{k+1}$. Then $h^p$ has order $p^k$ and generates $C_k$, so $c_k = h^{pu}$ for some integer $u$, and $u$ is prime to $p$ when $k \ge 1$, since $c_k$ also generates $C_k$; for $k = 0$ take $u = 1$. Put $c_{k+1} = h^u$. Its order is $p^{k+1}$, because $u$ is prime to $p$, so it generates $C_{k+1}$, and $c_{k+1}^p = h^{pu} = c_k$. (This makes one choice at each of countably many steps, which uses the axiom of dependent choice of [[lesson.grp.order.zorn-equivalents]].)
+
+  Define $\varphi \colon C_{p^\infty} \to G$ by $\varphi(\tfrac{a}{p^k} + \mathbb{Z}) = c_k^a$. It is well defined: the same class written as $\tfrac{b}{p^l} + \mathbb{Z}$ with $l \ge k$ has $b - a p^{l-k} \in p^l \mathbb{Z}$, and $c_l^{p^{l-k}} = c_k$ with $c_l^{p^l} = e$, so $c_l^b = c_l^{a p^{l-k}} = c_k^a$; any two expressions can be compared through a common denominator $p^l$. It is a homomorphism, since with a common denominator $\varphi(\tfrac{a}{p^l} + \tfrac{b}{p^l} + \mathbb{Z}) = c_l^{a + b} = c_l^a c_l^b$. It is injective: $c_l^a = e$ iff $p^l \mid a$ iff $\tfrac{a}{p^l} \in \mathbb{Z}$. It is onto, since $G = \bigcup_k \langle c_k \rangle$. So $G \cong C_{p^\infty}$. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 400
+  last: 427
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.order.maps-induced-on-subgroups
+  citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.order.pair-z-and-prufer
+  citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.order.subgroups-form-a-chain
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.order.maps-induced-on-subgroups
+- grp.order.pair-z-and-prufer
+- grp.order.subgroups-of-cyclic-as-divisors
+- lesson.grp.order.zorn-equivalents
+annotations:
+  uses_note:
+  - '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct, in steps; the isomorphism is built by recursion on $k$.

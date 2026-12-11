@@ -1,0 +1,26 @@
+id: tech.adjoin-elements-and-count-the-growth
+kind: technique
+cluster: techniques
+status: draft
+body: Build a generating set by adding, one at a time, an element outside the subgroup generated so far;
+  by Lagrange each addition multiplies the order by at least the smallest prime dividing |G|, so the number
+  of additions is bounded, and starting from a large subgroup saves generators.
+source:
+  path: lessons/groups/pgroups/proposals.yaml
+details:
+  id: tech.adjoin-elements-and-count-the-growth
+  name: Adjoin generators one at a time and count the growth
+  move: Build a generating set by adding, one at a time, an element outside the subgroup generated so
+    far; by Lagrange each addition multiplies the order by at least the smallest prime dividing |G|, so
+    the number of additions is bounded, and starting from a large subgroup saves generators.
+  instances:
+  - grp.pgroups.quotients-of-every-order.proof-adjoin-outside-elements
+  - x.grp.pgroups.subgroups-of-every-order.15
+  near:
+  - tech.do-linear-algebra-over-fp
+  - tech.discard-non-generators
+  - tech.count-by-successive-choices
+  from: lesson.grp.pgroups.subgroups-of-every-order
+  note: Two instances so far, both in this lesson, so it does not yet meet the three-instance rule; recorded
+    so that later lessons can add instances or the orchestrator can decline it.
+references: []

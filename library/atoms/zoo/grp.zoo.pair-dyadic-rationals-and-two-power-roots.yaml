@@ -1,0 +1,29 @@
+id: grp.zoo.pair-dyadic-rationals-and-two-power-roots
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two groups built from halving.**
+
+  *Case 1: fractions whose denominator is a power of $2$.* Let $A_k = \langle 1/2^k \rangle$ be the set of integer multiples of $1/2^k$, for $k = 0, 1, 2, \dots$; so $A_0 = \mathbb{Z}$, $A_1$ is the set of half-integers together with the integers, and so on. Since $1/2^k = 2 \cdot 1/2^{k+1}$, each $A_k$ lies in $A_{k+1}$. It is a proper subgroup, because $1/2^{k+1}$ is not an integer multiple of $1/2^k$. A multiple $j/2^{k+1}$ lies in $A_k$ when $j$ is even and in $1/2^{k+1} + A_k$ when $j$ is odd, so $A_k$ has exactly two cosets in $A_{k+1}$. Let $A$ be the union of all the $A_k$. To add two elements of $A$, move to a layer containing both: $3/8 \in A_3$ and $5/16 \in A_4$, both lie in $A_4$, and $3/8 + 5/16 = 6/16 + 5/16 = 11/16$.
+
+  *Case 2: complex numbers that become $1$ after repeated squaring.* Let $W_k$ be the set of complex numbers $w$ with $w^{2^k} = 1$. Then $W_0 = \lbrace 1 \rbrace$, $W_1 = \lbrace 1, -1 \rbrace$, $W_2 = \lbrace 1, i, -1, -i \rbrace$, and $W_3$ consists of these four and the four numbers $(\pm 1 \pm i)/\sqrt{2}$. If $w^{2^k} = 1$ then $w^{2^{k+1}} = (w^{2^k})^2 = 1$, so $W_k$ lies in $W_{k+1}$; and the square of every element of $W_{k+1}$ lies in $W_k$. Let $W$ be the union of all the $W_k$. To multiply two elements of $W$, move to a layer containing both: $i \in W_2$ and $(1 + i)/\sqrt{2} \in W_3$, and their product $(-1 + i)/\sqrt{2}$ is in $W_3$.
+
+  **Prompt.** In each case, how many elements does a layer have, and how is a layer placed inside the next? Is the union a group? Can finitely many elements of the union generate all of it? What is the largest proper subgroup of the union? Finally, find a map from $A$ to $W$ that explains the resemblance.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Each is the union of a chain of cyclic groups, $A_0 < A_1 < A_2 < \cdots$ and $W_0 < W_1 < W_2 < \cdots$, in which each group has index $2$ in the next. In Case 2 this is a count: $W_k$ has $2^k$ elements (the theorem [[grp.zoo.roots-of-unity-cyclic]]). The union of a chain of subgroups is a subgroup, because any two of its elements lie in one layer and are added or multiplied there. No finite set generates the union: finitely many elements lie in one layer, and that layer is not everything. Neither union has a largest proper subgroup: such a subgroup would contain every proper subgroup, so every layer, so the whole union, and it would not be proper. The two cases part company over *maximal* proper subgroups (those with no subgroup strictly between them and the whole group). $W$ has none, by Part 3 of [[grp.zoo.pruefer-group-subgroups]]. $A$ has some: $3A = \lbrace 3a/2^k : a \in \mathbb{Z},\ k \ge 0 \rbrace$ has exactly three cosets in $A$, those of $0$, $1$ and $2$. Indeed $a/2^k$ differs from the integer $2^k a$ by $a(4^k - 1)/2^k$, which lies in $3A$ because $3$ divides $4^k - 1$; an integer differs from its remainder modulo $3$ by an element of $3\mathbb{Z} \subseteq 3A$; and the differences $1$ and $2$ of $0, 1, 2$ are not in $3A$, since an integer $3a/2^k$ has $2^k \mid a$ and so is a multiple of $3$. A subgroup strictly between $3A$ and $A$ would give a subgroup strictly between $\lbrace 0 \rbrace$ and the group $A/3A$ of order $3$ ([[grp.homs.correspondence]]), which Lagrange's theorem forbids. So $3A$ is maximal in $A$.
+
+  The cases differ in that each $A_k$ is infinite and each $W_k$ is finite. The map $x \mapsto e^{2 \pi i x}$ joins them: it turns addition into multiplication, sends $A_k$ onto $W_k$, and sends exactly the integers $A_0$ to $1$. So $W$ is $A$ with the integers made invisible, $W \cong A / \mathbb{Z}$. In this lesson $A$ is called $\mathbb{Z}[1/2]$ and $W$ is the Prüfer $2$-group.
+
+  </details>
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 74
+  last: 91
+references:
+- grp.homs.correspondence
+- grp.zoo.pruefer-group-subgroups
+- grp.zoo.roots-of-unity-cyclic

@@ -1,0 +1,30 @@
+id: x.tech.lift-from-a-quotient.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument passes to a quotient and brings something back from it; what it brings back is an element, and the move lifts subgroups, not elements. The step where an element of $A/N$ is turned into an element of $A$ of the same order is the step to suspect.
+
+  **Answer.** Step 5. The order of $bN$ divides the order of $b$ ([[grp.cosets.order-in-quotient]]); it need not equal it.
+
+  For instance, take $A = C_{12} = \lbrace 0, \dots, 11 \rbrace$ under addition, $p = 2$ and $a = 4$, of order $3$, so $N = \lbrace 0, 4, 8 \rbrace$ and $A/N$ has order $4$. The coset $2 + N = \lbrace 2, 6, 10 \rbrace$ has order $2$ in $A/N$, and its representative $b = 2$ has order $6$. Steps 1 to 4 and 6 are correct. The repair is to replace step 5 by: $p$ divides the order of $bN$, which divides the order of $b$, so $p$ divides $\lvert b \rvert$, and step 2 applied to $b$ gives an element $b^{\lvert b \rvert / p}$ of order $p$. Here $b^{\lvert b \rvert/p}$ is $3 \cdot 2 = 6$, of order $2$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 410
+  last: 434
+solves: x.tech.lift-from-a-quotient.10
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]] is the frame of the argument; the repair takes a power, as in
+    step 2.'
+references:
+- grp.abelian.cauchy-abelian
+- grp.cosets.order-in-quotient
+- tech.induct-on-the-order
+- tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]] is the frame of the argument; the repair takes a power, as in step 2.'
+  related_uses:
+  - '[[grp.abelian.cauchy-abelian]], which is this statement; [[tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order]];
+    [[grp.cosets.order-in-quotient]].'

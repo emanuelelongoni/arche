@@ -1,0 +1,37 @@
+id: grp.solvable.products-of-solvable-groups.proof-componentwise-commutators
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the product theorem: compute commutators coordinate by coordinate.**
+
+  *Idea.* In a direct product, products, inverses and therefore commutators are computed in each coordinate separately, so the derived series of a product is the product of the derived series.
+
+  *Part 1.* Write $P = G_1 \times \dots \times G_n$ ([[grp.products.direct-product]]). For $x = (x_1, \dots, x_n)$ and $y = (y_1, \dots, y_n)$ in $P$, the commutator is $[x,y] = ([x_1,y_1], \dots, [x_n,y_n])$, since multiplication and inversion are done coordinatewise. So every commutator of $P$ lies in $G_1' \times \dots \times G_n'$, which is a subgroup, and so $P' \le G_1' \times \dots \times G_n'$. Conversely, the element with $[x_j, y_j]$ in coordinate $j$ and $e$ elsewhere is the commutator of the elements with $x_j$, respectively $y_j$, in coordinate $j$ and $e$ elsewhere, so $P'$ contains $1 \times \dots \times G_j' \times \dots \times 1$ for each $j$, and these generate $G_1' \times \dots \times G_n'$. Hence $P' = G_1' \times \dots \times G_n'$, and by induction on $i$,
+
+  $$P^{(i)} = G_1^{(i)} \times \dots \times G_n^{(i)} .$$
+
+  The right side is trivial exactly when every $G_j^{(i)}$ is trivial, that is when $i \ge \operatorname{dl}(G_j)$ for every $j$. So $\operatorname{dl}(P) = \max_j \operatorname{dl}(G_j)$.
+
+  *Part 2.* Since $K \trianglelefteq G$, the set $HK$ is a subgroup and $K \trianglelefteq HK$, and the second isomorphism theorem gives $HK/K \cong H/(H \cap K)$ ([[grp.homs.second-isomorphism]]). This is a quotient of $H$, so it is solvable with derived length at most $\operatorname{dl}(H)$ by part 2 of [[grp.solvable.closure-properties]]. Now $HK$ has the solvable normal subgroup $K$ with solvable quotient, so part 3 of that theorem makes $HK$ solvable, with $\operatorname{dl}(HK) \le \operatorname{dl}(H) + \operatorname{dl}(K)$. If $H$ is normal too, then for $g \in G$ we have $g(hk)g^{-1} = (ghg^{-1})(gkg^{-1}) \in HK$, so $HK$ is normal. $\blacksquare$
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 232
+  last: 247
+cited_uses:
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
+legacy_target: grp.solvable.products-of-solvable-groups
+references:
+- grp.homs.second-isomorphism
+- grp.products.direct-product
+- grp.solvable.closure-properties
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
+  packaging:
+  - Direct; induction on $i$ in part 1.

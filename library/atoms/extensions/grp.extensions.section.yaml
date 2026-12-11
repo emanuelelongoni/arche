@@ -1,0 +1,15 @@
+id: grp.extensions.section
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition (section).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. A *section* is a function $s : Q \to G$ with $\pi(s(x)) = x$ for every $x \in Q$. It is *normalised* if $s(e) = e$.
+
+  A section is the same thing as a *transversal* of $i(N)$: a subset of $G$ containing exactly one element of each coset of $i(N)$. The cosets of $i(N)$ are the fibres $\pi^{-1}(x)$, so choosing $s(x)$ in the fibre over each $x$ is choosing one element of each coset, and $s \mapsto s(Q)$ is a bijection from sections to transversals. (Left and right cosets of $i(N)$ coincide, since $i(N)$ is normal.) A section always exists; when $Q$ is infinite, choosing one element from each fibre uses the axiom of choice. If $N$ and $Q$ are finite, each fibre has $|N|$ elements, so there are $|N|^{|Q|}$ sections, of which $|N|^{|Q| - 1}$ are normalised.
+
+  A section is not required to be a homomorphism, and in general none is.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 122
+  last: 128
+references: []

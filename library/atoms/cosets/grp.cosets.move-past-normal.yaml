@@ -1,0 +1,16 @@
+id: grp.cosets.move-past-normal
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (moving an element past a normal subgroup).** Let $N \trianglelefteq G$, $a \in G$ and $n \in N$. Then
+
+  $$a n = n' a \quad \text{with } n' = a n a^{-1} \in N, \qquad n a = a n'' \quad \text{with } n'' = a^{-1} n a \in N .$$
+
+  So an element of $G$ can be carried from one side of an element of $N$ to the other, at the price of replacing that element of $N$ by a conjugate of it, which is again in $N$. In general $n' \ne n$ ([[grp.cosets.false-normal-means-elementwise-commuting]]). This is the elementwise form of condition 3, and it is the step used whenever a product of elements has to be rearranged modulo $N$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 166
+  last: 172
+references:
+- grp.cosets.false-normal-means-elementwise-commuting

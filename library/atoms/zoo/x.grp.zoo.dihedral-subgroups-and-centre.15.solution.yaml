@@ -1,0 +1,30 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **True.** Let $N$ be normal. By [[grp.zoo.dn-normal-subgroups]], $N$ is one of:
+
+  - $R_d = \langle r^d \rangle$ for $d \mid n$: then $D_n / N \cong D_d$ by [[grp.zoo.dn-derived-subgroup-and-quotients]];
+  - $D_n$: the quotient is trivial;
+  - for even $n$, $H_{2,0}$ or $H_{2,1}$, of index $2$: the quotient has order $2$, so it is cyclic of order $2$.
+
+  (The cases overlap: $D_1$ is cyclic of order $2$, and it is the quotient by $\langle r \rangle$.) A homomorphic image of $D_n$ is therefore trivial, $C_2$, or dihedral of order $2d$ with $d \mid n$. For example the images of $D_6$ have orders $1, 2, 4, 6, 12$, namely $1$, $C_2$, $V_4$, $D_3$ and $D_6$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 721
+  last: 740
+solves: x.grp.zoo.dihedral-subgroups-and-centre.15
+techniques: []
+references:
+- grp.homs.first-isomorphism
+- grp.permutations.normal-subgroups-of-sn
+- grp.zoo.dn-derived-subgroup-and-quotients
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.false-dn-splits-off-its-centre
+annotations:
+  technique_note:
+  - None from the registry. The answer runs through the list of normal subgroups and names each quotient.
+  related_uses:
+  - '[[grp.homs.first-isomorphism]], which turns this into a list of homomorphic images; [[grp.zoo.false-dn-splits-off-its-centre]];
+    the quotients of $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]).'

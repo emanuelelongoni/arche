@@ -1,0 +1,23 @@
+id: x.grp.classification.simple-groups-up-to-200.02
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  **Exercise 2.** Here is a proof that no group of order $56$ is simple. Exactly one step is wrong. Which, and why? Then repair the proof.
+
+  1. Let $G$ be simple of order $56 = 2^3 \cdot 7$.
+  2. The number $n_7$ divides $8$ and is $1$ modulo $7$, so it is $1$ or $8$; simplicity excludes $1$, so $n_7 = 8$.
+  3. Two distinct subgroups of order $7$ meet only in $e$, so $G$ has $8 \cdot 6 = 48$ elements of order $7$.
+  4. The number $n_2$ divides $7$ and is odd, so it is $1$ or $7$; simplicity excludes $1$, so $n_2 = 7$.
+  5. Two distinct Sylow $2$-subgroups meet only in $e$, since an element lying in both would lie in two different subgroups of the same order.
+  6. So the seven Sylow $2$-subgroups hold $7 \cdot 7 = 49$ elements other than $e$, none of order $7$.
+  7. With the $48$ elements of order $7$ and the identity, that makes $98 > 56$ elements, a contradiction.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 385
+  last: 410
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

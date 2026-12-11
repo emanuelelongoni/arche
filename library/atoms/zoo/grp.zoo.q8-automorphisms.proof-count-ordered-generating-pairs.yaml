@@ -1,0 +1,64 @@
+id: grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the automorphism theorem: count generating pairs, then rotate a cube.**
+
+  *Idea.* An automorphism is fixed by the images of $A$ and $B$; those images must be a pair of elements of order $4$ that are not $\pm$ each other, and every such pair satisfies the defining relations. That gives $24$. To recognise the group, attach to $\pm A, \pm B, \pm C$ the six unit vectors $\pm e_1, \pm e_2, \pm e_3$ of space: multiplication of two non-parallel ones becomes the cross product, and the automorphisms become the rotations of a cube.
+
+  *Item 1, at most $24$.* An automorphism $\varphi$ is determined by $\varphi(A)$ and $\varphi(B)$, since $A$ and $B$ generate ([[grp.zoo.q8-generators]]) and a homomorphism is determined on generators. $\varphi$ preserves orders, so $\varphi(A)$ is one of the $6$ elements of order $4$. $\varphi(B)$ has order $4$ and is not in $\langle \varphi(A) \rangle = \lbrace \pm I, \pm \varphi(A) \rbrace$, because $B \notin \langle A \rangle$ and $\varphi$ is injective; that leaves $4$ choices. So there are at most $6 \times 4 = 24$ automorphisms.
+
+  *Item 1, each of the $24$ pairs occurs.* Let $x, y$ have order $4$ with $y \ne \pm x$. Then $x^4 = I$; $x^2 = -I = y^2$; and $x, y$ anticommute (Proof B of [[grp.zoo.q8-hamiltonian]]), so $y x y^{-1} = -x = x^{-1}$. These are the relations of the presentation in [[grp.zoo.q8-generators]], so there is a homomorphism $Q_8 \to Q_8$ sending $A \mapsto x$ and $B \mapsto y$ ([[grp.free.presentation]]). Its image contains $x$ and $y$, so it is $Q_8$ by item 1 of [[grp.zoo.q8-generators]]. A surjective map from a set of $8$ elements to itself is a bijection, so this homomorphism is an automorphism. Hence $|\operatorname{Aut}(Q_8)| = 24$.
+
+  *Item 2.* Conjugation by $g$, the map $x \mapsto g x g^{-1}$, is the identity exactly when $g \in Z(Q_8) = \lbrace \pm I \rbrace$, and $g, -g$ give the same map. So there are $4$ inner automorphisms, given by $g = I, A, B, C$, and $\operatorname{Inn}(Q_8) \cong Q_8 / Z(Q_8)$, a Klein four-group by [[grp.zoo.q8-classes-and-centre]] ([[grp.homs.inner-automorphisms]]). Conjugation by $A$ fixes $A$ and sends $B \mapsto -B$, $C \mapsto -C$, since $A$ anticommutes with $B$ and $C$; likewise for $B$ and $C$.
+
+  *Item 3.* An automorphism $\varphi$ sends a subgroup of order $4$ to a subgroup of order $4$, so it permutes the three of [[grp.zoo.q8-subgroup-lattice]], and composing automorphisms composes the permutations. The kernel consists of the $\varphi$ with $\varphi(A) = \pm A$ and $\varphi(B) = \pm B$ (then $\varphi(C) = \varphi(A)\varphi(B) = \pm C$ automatically): four choices of signs, and these are the four inner automorphisms of item 2. The image has $24 / 4 = 6$ elements, so it is all of $S_3$.
+
+  *Item 4.* Assign to each element of order $4$ a vector in $\mathbb{R}^3$: $v(\pm A) = \pm e_1$, $v(\pm B) = \pm e_2$, $v(\pm C) = \pm e_3$, where $e_1, e_2, e_3$ is the standard basis. For $x, y$ of order $4$ with $y \ne \pm x$,
+
+  $$v(xy) = v(x) \times v(y) ,$$
+
+  the cross product. For $x = A$, $y = B$ this reads $v(C) = e_1 \times e_2 = e_3$; the cases $BC = A$ and $CA = B$ are $e_2 \times e_3 = e_1$ and $e_3 \times e_1 = e_2$; reversing the order negates both sides ($BA = -C$ and $e_2 \times e_1 = -e_3$); and putting a sign on $x$ or $y$ negates both sides again.
+
+  For $\varphi \in \operatorname{Aut}(Q_8)$, let $M_\varphi$ be the linear map with $M_\varphi e_1 = v(\varphi(A))$, $M_\varphi e_2 = v(\varphi(B))$ and $M_\varphi e_3 = v(\varphi(C))$. Because $\varphi(C) = \varphi(A)\varphi(B)$, the displayed rule gives $M_\varphi e_3 = M_\varphi e_1 \times M_\varphi e_2$. So $M_\varphi$ sends the standard basis to an orthonormal basis $u, w, u \times w$ whose vectors are among $\pm e_1, \pm e_2, \pm e_3$: it is a signed permutation matrix of determinant $1$, a rotation carrying the cube $[-1, 1]^3$ to itself. Since $-I$ is the only element of order $2$, $\varphi(-I) = -I$, so $\varphi(-x) = \varphi(-I)\varphi(x) = -\varphi(x)$; with $v(-x) = -v(x)$ and linearity this gives $M_\varphi v(x) = v(\varphi(x))$ for all six $x$ of order $4$. Hence $M_{\varphi\psi} v(x) = v(\varphi\psi(x)) = M_\varphi M_\psi v(x)$, so $\varphi \mapsto M_\varphi$ is a homomorphism; it is injective because $M_\varphi$ determines $\varphi(A)$ and $\varphi(B)$. Signed permutation matrices number $3! \cdot 2^3 = 48$, and negating one column changes the sign of the determinant, so $24$ have determinant $1$; the image has $24$ elements, so it is all of them.
+
+  These $24$ rotations permute the four long diagonals of the cube, the lines through $d_1 = (1,1,1)$, $d_2 = (1,1,-1)$, $d_3 = (1,-1,1)$, $d_4 = (-1,1,1)$. Suppose a rotation $M$ fixes each of the four lines, so $M d_t = \varepsilon_t d_t$ with $\varepsilon_t = \pm 1$. Since $d_1 = d_2 + d_3 + d_4$, applying $M$ gives $\varepsilon_1 (d_2 + d_3 + d_4) = \varepsilon_2 d_2 + \varepsilon_3 d_3 + \varepsilon_4 d_4$, and $d_2, d_3, d_4$ are linearly independent, so all $\varepsilon_t$ are equal to $\varepsilon_1$ and $M = \varepsilon_1 I$; determinant $1$ forces $M = I$. So the action on the four diagonals is faithful, embedding a group of order $24$ in $S_4$, which has order $24$; the embedding is onto. Therefore $\operatorname{Aut}(Q_8) \cong S_4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 321
+  last: 346
+cited_uses:
+- atom: grp.free.presentation
+  citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.q8-classes-and-centre
+  citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.q8-hamiltonian
+  citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.q8-subgroup-lattice
+  citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+legacy_target: grp.zoo.q8-automorphisms
+references:
+- grp.free.presentation
+- grp.homs.inner-automorphisms
+- grp.zoo.q8-classes-and-centre
+- grp.zoo.q8-generators
+- grp.zoo.q8-hamiltonian
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
+    [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
+  packaging:
+  - Direct. Item 1 is an upper bound by counting candidates, then existence for each candidate; item 4
+    builds an injective homomorphism and compares sizes twice.

@@ -1,0 +1,16 @@
+id: grp.actions.orbits-on-cosets-are-double-cosets
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the orbits of a subgroup on a coset space).** Let $H, K \le G$ and let $H$ act on $G/K$ by $h \cdot gK = hgK$.
+
+  1. The orbit of $gK$ is $\lbrace hgK : h \in H \rbrace$, and the union of the cosets in it is the double coset $HgK = \lbrace hgk : h \in H, k \in K \rbrace$. So $\mathcal{O} \mapsto \bigcup \mathcal{O}$ is a bijection from the orbits of $H$ on $G/K$ to the double cosets $HgK$, which partition $G$ ([[grp.cosets.double-coset]]).
+  2. The stabiliser of $gK$ in $H$ is $H \cap gKg^{-1}$, so the orbit of $gK$ has $[H : H \cap gKg^{-1}]$ points.
+  3. If $H$ and $K$ are finite, $|HgK| = |H|\,|K| / |H \cap gKg^{-1}|$. If $[G:K]$ is finite and $g_1, \dots, g_m$ represent the double cosets, $[G:K] = \sum_{i=1}^{m} [H : H \cap g_i K g_i^{-1}]$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 239
+  last: 245
+references:
+- grp.cosets.double-coset

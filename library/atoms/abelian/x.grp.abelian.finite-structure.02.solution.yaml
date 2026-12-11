@@ -1,0 +1,30 @@
+id: x.grp.abelian.finite-structure.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $7$, $24$ and $32$ elements; $7$ subgroups of order $2$; $12$ cyclic subgroups of order $4$.
+
+  By [[grp.abelian.size-of-killed-subgroup]], $|G[2]| = 2 \cdot 2 \cdot 2 = 8$, $|G[4]| = 2 \cdot 4 \cdot 4 = 32$ and $|G[8]| = 2 \cdot 4 \cdot 8 = 64$. An element has order exactly $2^k$ when it lies in $G[2^k]$ and not in $G[2^{k-1}]$. So there are $8 - 1 = 7$ elements of order $2$, $32 - 8 = 24$ of order $4$, and $64 - 32 = 32$ of order $8$; with the identity, $1 + 7 + 24 + 32 = 64 = |G|$.
+
+  A subgroup of order $2$ is $\lbrace e, t \rbrace$ with $t$ of order $2$, and different $t$ give different subgroups: $7$. A cyclic subgroup of order $4$ contains exactly $2$ elements of order $4$, its two generators, and each element of order $4$ generates exactly one such subgroup; so there are $24 / 2 = 12$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 454
+  last: 471
+solves: x.grp.abelian.finite-structure.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.size-of-killed-subgroup
+- grp.foundations.totient-sum
+- tech.count-elements-by-order
+- x.grp.abelian.primary-decomposition.07
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.totient-sum]] is the same count in a cyclic group; Exercise 7 of the lesson on
+    the primary decomposition ([[x.grp.abelian.primary-decomposition.07]]) counts elements of a given
+    order in a group with several primes.'

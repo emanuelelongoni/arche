@@ -1,0 +1,28 @@
+id: x.grp.abelian.invariant-factors.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  A direct product of two cyclic groups of coprime orders is cyclic ([[grp.products.crt]]). Witness: $n = 12$, $p = 2$, $m = 3$; then $G = C_4 \times C_3 \cong C_{12}$ is cyclic, and the argument produces no non-cyclic group. When $m = 1$ the group $C_{p^2} \times C_1$ is cyclic as well.
+
+  *Repair.* Replace $G$ by $C_p \times C_{n/p}$. Since $p \mid n/p$, every element $(x, y)$ satisfies $(x, y)^{n/p} = (e, e)$, so no element has order $n$ and the group is not cyclic. This is the converse half of [[grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order]].
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 570
+  last: 593
+solves: x.grp.abelian.invariant-factors.06
+techniques: []
+references:
+- grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
+- grp.abelian.false-different-lists-different-groups
+- grp.products.crt
+annotations:
+  technique_note:
+  - None from the registry. The step is tested against a small case, $n = 12$.
+  related_uses:
+  - 'A product of cyclic groups is cyclic exactly when the orders are pairwise coprime; the case of two
+    factors is Exercise 9''s $\gcd(m, n) = 1$. The mistake in step (4) is an instance of [[grp.abelian.false-different-lists-different-groups]]:
+    when $m > 1$ is prime to $p$, it says that the different lists $(p^2, m)$ and $(p^2 m)$ give non-isomorphic
+    groups.'

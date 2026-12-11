@@ -1,0 +1,57 @@
+id: grp.extensions.commutator-pairing.proof-read-off-the-factor-set
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of the commutator pairing: read it off the factor set.**
+
+  *Idea.* Define the pairing as $f - f^\tau$ from one factor set. Coboundaries are symmetric when $Q$ is abelian and the action trivial, so the definition does not depend on the section; and the cocycle identity, used three times, makes it bilinear. No commutator identity is needed.
+
+  Fix a normalised section $s$, write $f = f_s$, and put $c(x, y) = f(x, y) - f(y, x)$.
+
+  *The commutator of two section values.* As in item 4 of Proof A, $[s(x), s(y)] = \iota(c(x, y))$; that computation uses only the definition of $f$ and $xy = yx$.
+
+  *Independence of the section.* Another normalised section is $s'(x) = \iota(b(x))\, s(x)$ for a normalised $1$-cochain $b$, and $f_{s'} = f + db$ ([[grp.extensions.factor-set]], item 2). Here $db(x, y) = b(x) + b(y) - b(xy)$ is symmetric in $x$ and $y$, as $xy = yx$. So $f_{s'}(x, y) - f_{s'}(y, x) = c(x, y)$.
+
+  *Item 1.* Let $g, h$ be lifts of $x, y$. If $x = e$, then $g \in \iota(A)$ is central, so $[g, h] = e$, and $c(e, y) = f(e, y) - f(y, e) = 0$ by normalisation; the case $y = e$ is the same. If $x = y \ne e$, then $h = \iota(a)\, g$ for some $a \in A$, and $[g, h] = g\, \iota(a)\, g\, g^{-1} g^{-1} \iota(a)^{-1} = e$ because $\iota(a)$ is central, while $c(x, x) = 0$. If $x \ne y$ and both differ from $e$, there is a normalised section $s'$ with $s'(x) = g$ and $s'(y) = h$, since a section may choose its value in each fibre freely. Then $[g, h] = \iota(f_{s'}(x, y) - f_{s'}(y, x)) = \iota(c(x, y))$ by the two paragraphs above. In every case $[g, h] = \iota(c(x, y))$, which gives item 1 and item 4 with $c_E = c$.
+
+  *Item 2.* Write the cocycle identity at three triples:
+
+  $$\begin{aligned} f(xy, z) &= f(y, z) + f(x, yz) - f(x, y) && \text{at } (x, y, z),\\ f(z, xy) &= f(z, x) + f(zx, y) - f(x, y) && \text{at } (z, x, y),\\ f(xz, y) &= f(z, y) + f(x, zy) - f(x, z) && \text{at } (x, z, y). \end{aligned}$$
+
+  Subtracting the second from the first,
+
+  $$c(xy, z) = f(xy, z) - f(z, xy) = f(y, z) + f(x, yz) - f(z, x) - f(zx, y) .$$
+
+  Since $zx = xz$, the third line can be substituted for $f(zx, y)$:
+
+  $$c(xy, z) = \big(f(x, z) - f(z, x)\big) + \big(f(y, z) - f(z, y)\big) + \big(f(x, yz) - f(x, zy)\big) = c(x, z) + c(y, z),$$
+
+  the last bracket being $0$ because $yz = zy$. Since $c(u, v) = -c(v, u)$ by the definition of $c$, linearity in the second variable follows: $c(x, yz) = -c(yz, x) = -c(y, x) - c(z, x) = c(x, y) + c(x, z)$.
+
+  *Item 3.* $c(x, x) = f(x, x) - f(x, x) = 0$.
+
+  *Item 5.* Equivalent extensions have the same class ([[grp.extensions.factor-set]], item 3), and cohomologous cocycles have the same $f - f^\tau$ by the symmetry of coboundaries shown above. The computation of item 2 used only the cocycle identity and the commutativity of $Q$, so $f - f^\tau$ is bilinear and alternating for every normalised cocycle $f$; the map is additive.
+
+  *Item 6.* As in Proof A: $G$ is abelian exactly when all commutators vanish, which by item 1 is $c = 0$, which is the symmetry of $f$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 294
+  last: 331
+cited_uses:
+- atom: grp.extensions.factor-set
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
+- atom: grp.extensions.section
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
+legacy_target: grp.extensions.commutator-pairing
+references:
+- grp.extensions.factor-set
+- grp.extensions.section
+- grp.extensions.two-cocycle
+annotations:
+  uses_note:
+  - '[[grp.extensions.factor-set]], [[grp.extensions.two-cocycle]], [[grp.extensions.section]].'
+  packaging:
+  - Direct; item 2 is a calculation with three instances of one identity.

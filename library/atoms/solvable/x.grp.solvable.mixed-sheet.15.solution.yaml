@@ -1,0 +1,42 @@
+id: x.grp.solvable.mixed-sheet.15.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *Solution A: embed in a product.* The map $\psi : G \to G/M \times G/N$, $g \mapsto (gM, gN)$, is a homomorphism, with kernel $M \cap N$. So $G/(M \cap N)$ is isomorphic to a subgroup of $G/M \times G/N$ ([[grp.homs.first-isomorphism]]). The product is solvable, of derived length $\max(\operatorname{dl}(G/M), \operatorname{dl}(G/N))$ ([[grp.solvable.products-of-solvable-groups]]), and a subgroup has derived length at most that of the group (part 1 of [[grp.solvable.closure-properties]]).
+
+  *Solution B: an extension.* In $\bar G = G/(M \cap N)$, the subgroup $\bar M = M/(M \cap N)$ is normal, and $\bar G/\bar M \cong G/M$ is solvable (third isomorphism theorem). Also $M/(M \cap N) \cong MN/N$ ([[grp.homs.second-isomorphism]]), a subgroup of the solvable group $G/N$, so it is solvable. By part 3 of [[grp.solvable.closure-properties]], $\bar G$ is solvable, with derived length at most $\operatorname{dl}(G/M) + \operatorname{dl}(G/N)$.
+
+  *Comparison.* Solution A gives the better bound and uses that solvability passes to finite products and subgroups; Solution B uses extensions and gives only the sum. For finite $G$ the statement says that there is a smallest normal subgroup with solvable quotient, the solvable residual ([[grp.solvable.solvable-residual]]).
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 608
+  last: 625
+solves: x.grp.solvable.mixed-sheet.15
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.map-into-a-product-by-components]] in Solution A; [[tech.slide-across-the-diamond]]
+    and [[tech.assemble-from-normal-subgroup-and-quotient]] in Solution B.'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]] in Solution A; [[tech.slide-across-the-diamond]]
+    and [[tech.assemble-from-normal-subgroup-and-quotient]] in Solution B.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.map-into-a-product-by-components]] in Solution A; [[tech.slide-across-the-diamond]]
+    and [[tech.assemble-from-normal-subgroup-and-quotient]] in Solution B.'
+references:
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels
+- grp.solvable.closure-properties
+- grp.solvable.products-of-solvable-groups
+- grp.solvable.solvable-radical
+- grp.solvable.solvable-residual
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.map-into-a-product-by-components
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]] in Solution A; [[tech.slide-across-the-diamond]] and [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in Solution B.'
+  related_uses:
+  - '[[grp.solvable.solvable-radical]]; [[grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels]].'

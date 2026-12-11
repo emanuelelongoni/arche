@@ -1,0 +1,35 @@
+id: x.grp.actions.class-equation.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) If $[G : Z(G)]$ were $1$, $G$ would equal its centre and be abelian. If it were a prime $q$ (in particular $2$ or $3$), then $G / Z(G)$, which is a group because $Z(G)$ is normal (Exercise 2), would have prime order and so be cyclic, and $G$ would be abelian by [[grp.cosets.quotient-by-centre-cyclic]]. Both contradict the hypothesis. So $[G : Z(G)]$ is neither $1$ nor prime, and in particular is at least $4$.
+
+  (b) Let $a \in G$. If $a \in Z(G)$ its class has $1$ element, and $1 \le 4/2 \le [G : Z(G)]/2$ by (a). If $a \notin Z(G)$: the centraliser $C_G(a)$ contains $Z(G)$ (central elements commute with $a$) and also contains $a$, which is not in $Z(G)$. So $Z(G)$ is a proper subgroup of $C_G(a)$, and $[C_G(a) : Z(G)] \ge 2$. By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.index-multiplicative]],
+
+  $$|\mathrm{cl}(a)| = [G : C_G(a)] = \frac{[G : Z(G)]}{[C_G(a) : Z(G)]} \le \frac{[G : Z(G)]}{2} . \qquad \blacksquare$$
+
+  (c) $S_3$: the centre is trivial, so $[G : Z(G)]/2 = 3$, and the class of transpositions has $3$ elements. The bound is attained exactly when some non-central $a$ has $[C_G(a) : Z(G)] = 2$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 747
+  last: 770
+solves: x.grp.actions.class-equation.14
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], in (a). Part (b) applies the class-size theorem
+    directly and sets up no action.'
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.index-multiplicative
+- grp.cosets.quotient-by-centre-cyclic
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], in (a). Part (b) applies the class-size theorem directly
+    and sets up no action.'
+  related_uses:
+  - Part (a) also shows that $|Z(G)| \le |G|/4$ in a non-abelian group, which is the first step of the
+    bound on the number of classes of a non-abelian group in the lesson on classes and subgroups. The
+    fact that $Z(G) \le C_G(a)$, with equality impossible for non-central $a$, is the second route of
+    Exercise 8.

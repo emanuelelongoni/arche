@@ -1,0 +1,15 @@
+id: grp.products.false-sum-is-coproduct-of-groups
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "for any groups, every family of homomorphisms $\varphi_i : G_i \to K$ comes from a homomorphism $\bigoplus_i G_i \to K$", that is, the direct sum is the coproduct among all groups.**
+
+  *Why it is tempting.* It is true when $K$ is abelian, whatever the $G_i$: the images of the $\varphi_i$ then commute, and part 2 of [[grp.products.homs-from-sum-commuting-images]] applies ([[grp.products.coproduct-of-abelian-groups]] is the case where every $G_i$ is abelian as well). And the formula $\varphi(f) = \prod_{i \in \operatorname{supp} f} \varphi_i(f(i))$ seems to need nothing more.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 457
+  last: 469
+references:
+- grp.products.coproduct-of-abelian-groups
+- grp.products.homs-from-sum-commuting-images

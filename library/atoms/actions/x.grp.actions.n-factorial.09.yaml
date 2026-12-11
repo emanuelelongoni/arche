@@ -1,0 +1,24 @@
+id: x.grp.actions.n-factorial.09
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  **Exercise 9.** Let $p < q$ be primes, and let $G$ be a group of order $pq$ that has a subgroup $H$ of order $q$. The lines below, put in the right order, prove that $H$ is normal in $G$ and that $H$ is the only subgroup of $G$ of order $q$. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
+
+  - **A.** If that order were $1$, the set $HK$ would have $|H|\,|K| / |H \cap K| = q^2$ elements, which is more than $pq = |G|$.
+  - **B.** That index is the smallest prime dividing $|G|$, because the primes dividing $pq$ are $p$ and $q$, and $p < q$.
+  - **C.** Since $q$ does not divide $p - 1$, the group $G$ is abelian.
+  - **D.** So $H \cap K$ has order $q$, the order of both $H$ and $K$; hence $H = H \cap K = K$.
+  - **E.** By Lagrange's theorem the index of $H$ in $G$ is $pq/q = p$.
+  - **F.** It remains to show that $H$ is the only subgroup of order $q$. Let $K$ be a subgroup of $G$ of order $q$. Then $H \cap K$ is a subgroup of $H$, so its order is $1$ or $q$, because $q$ is prime.
+  - **G.** So $H$ is normal in $G$, since a subgroup whose index is the smallest prime dividing the order of the group is normal.
+  - **H.** Since $p$ is a prime, every subgroup of index $p$ is normal.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 604
+  last: 630
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

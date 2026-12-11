@@ -1,0 +1,25 @@
+id: x.grp.foundations.exponents.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Split the other factor:
+
+  $$a^m a^{-k} = a^m (a^{-1})^m (a^{-1})^{k-m} = \big(a^m (a^{-1})^m\big)(a^{-1})^{k-m} = (a^{-1})^{k-m} = a^{-(k-m)} = a^{m-k} .$$
+
+  The first step writes $(a^{-1})^k = (a^{-1})^m (a^{-1})^{k-m}$, a law for non-negative exponents in a monoid, since $m \ge 0$ and $k - m \ge 1$. The second is associativity. The third is the pairing shown in Case 1, with $m$ in place of $k$: $a^m (a^{-1})^m = e$. The fourth is the definition of a negative power, which applies because $k - m \ge 1$. The last rewrites the exponent.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 527
+  last: 550
+solves: x.grp.foundations.exponents.03
+techniques: []
+references:
+- grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
+- grp.foundations.powers-in-a-monoid
+annotations:
+  technique_note:
+  - None from the registry. The missing case reuses the pairing of Case 1 on the other factor.
+  related_uses:
+  - '[[grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]], which avoids the cases altogether;
+    [[grp.foundations.powers-in-a-monoid]].'

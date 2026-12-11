@@ -1,0 +1,51 @@
+id: grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statements 2 and 3, over $\mathbb{F}_q$ only: a trivial stabiliser and a count.**
+
+  *Idea.* Only the identity of $PGL_n(\mathbb{F}_q)$ fixes the standard frame, so its orbit has $|PGL_n(\mathbb{F}_q)|$ frames. Counting all frames directly gives the same number, so the orbit is everything.
+
+  *The stabiliser of the standard frame.* If $g \in GL_n(F)$ fixes each $\langle e_i \rangle$ then $ge_i = d_i e_i$, so $g$ is diagonal. If it also fixes $\langle e_1 + \dots + e_n \rangle$ then $\sum_i d_i e_i = \lambda \sum_i e_i$ for some $\lambda$, so every $d_i = \lambda$ and $g = \lambda I$. So the stabiliser of the standard frame in $PGL_n(F)$ is trivial, and over $\mathbb{F}_q$ the orbit of the standard frame has exactly $|PGL_n(\mathbb{F}_q)|$ elements ([[grp.actions.orbit-stabiliser-finite-count]]), all of them frames.
+
+  *The number of frames.* A frame is built in two steps. First choose $(x_1, \dots, x_n)$ spanning $\mathbb{F}_q^n$. Each such list of points comes from exactly $(q - 1)^n$ ordered bases $(v_1, \dots, v_n)$, one for each choice of a spanning vector in each point, so there are $|GL_n(\mathbb{F}_q)|/(q - 1)^n$ lists ([[grp.linear.regular-action-on-bases]] counts the ordered bases). Then choose $x_{n+1} = \langle w \rangle$ with $w = \sum_i \alpha_i v_i$. For each $j$, the vectors $v_i$ ($i \ne j$) together with $w$ form a basis exactly when $\alpha_j \ne 0$. So $(x_1, \dots, x_{n+1})$ is a frame exactly when every $\alpha_i \ne 0$: that is $(q - 1)^n$ vectors $w$, hence $(q - 1)^{n-1}$ points. Altogether there are
+
+  $$\frac{|GL_n(\mathbb{F}_q)|}{(q - 1)^n} \cdot (q - 1)^{n-1} = \frac{|GL_n(\mathbb{F}_q)|}{q - 1} = |PGL_n(\mathbb{F}_q)|$$
+
+  frames. This is statement 3.
+
+  *Conclusion.* The orbit of the standard frame is a set of $|PGL_n(\mathbb{F}_q)|$ frames inside a set of $|PGL_n(\mathbb{F}_q)|$ frames, so it is the set of all frames: the action on frames is transitive. The stabiliser of any frame is then conjugate to the stabiliser of the standard frame ([[grp.actions.stabilisers-conjugate]]), so it is trivial. A transitive action with trivial stabilisers has exactly one group element carrying any given point to any other, which is statement 2. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 321
+  last: 340
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
+    [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
+    [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
+    [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
+    [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
+    [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
+legacy_target: grp.linear.projective-frames
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.linear.order-of-gl
+- grp.linear.regular-action-on-bases
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
+    [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
+  packaging:
+  - Direct; an inclusion of finite sets of equal size.

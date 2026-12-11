@@ -1,0 +1,15 @@
+id: grp.order.false-join-of-normal-abelian.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $D_4$, $\langle r \rangle$ is cyclic, so abelian, and normal, having index $2$; $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ is abelian, each of its elements other than $e$ having order $2$, and normal, having index $2$. Their join contains $r$ and $s$, so it is $D_4$, which is not abelian: $rs \ne sr$, since $sr = r^{-1} s$ and $r^{-1} \ne r$. No group of order less than $8$ is a witness: such a group is cyclic, $V_4$ or $S_3$ ([[grp.classification.order-up-to-7]]); the first two are abelian, and the abelian normal subgroups of $S_3$ are $\lbrace e \rbrace$ and $A_3$, whose join $A_3$ is abelian.
+
+  *Where the argument fails.* $MN$ is abelian when every element of $M$ commutes with every element of $N$ as well as within each, and nothing forces that: in $D_4$, $r \in \langle r \rangle$ and $s \in K_1$ do not commute. Normality says only that $mnm^{-1}n^{-1}$ lies in $M \cap N$; here $M \cap N = Z$, and $rsr^{-1}s^{-1} = r^2 \ne e$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 536
+  last: 544
+refutes: grp.order.false-join-of-normal-abelian
+references:
+- grp.classification.order-up-to-7

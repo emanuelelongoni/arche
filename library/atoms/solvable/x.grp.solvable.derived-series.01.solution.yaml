@@ -1,0 +1,27 @@
+id: x.grp.solvable.derived-series.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $C_6$: $1$. $S_3$: $2$. $D_4$: $2$. $Q_8$: $2$. $A_4$: $2$. $S_4$: $3$. All but $S_4$ are metabelian.
+
+  $C_6$ is abelian and non-trivial, so its derived length is $1$. $S_3 = D_3$ and $D_4$ have derived length $2$ by [[grp.solvable.eg-derived-series-of-dihedral-groups]]. $Q_8$ is not abelian and $Q_8' = \lbrace \pm 1 \rbrace$ is abelian (the subgroup $Q$ of [[grp.solvable.eg-derived-series-of-gl2-f3]] is a copy of $Q_8$), so its length is $2$. $A_4$ is not abelian and $A_4' = V_4$ is abelian, by [[grp.solvable.eg-derived-series-of-s4]]; length $2$. $S_4$ has length $3$ by the same example. A group is metabelian when its derived length is at most $2$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 404
+  last: 419
+solves: x.grp.solvable.derived-series.01
+techniques: []
+references:
+- grp.solvable.eg-derived-series-of-dihedral-groups
+- grp.solvable.eg-derived-series-of-gl2-f3
+- grp.solvable.eg-derived-series-of-s4
+- grp.zoo.q8
+- grp.zoo.s4
+- lesson.grp.solvable.derived-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each answer is read off a computed derived series.
+  related_uses:
+  - The derived subgroups used here are computed in [[lesson.grp.solvable.derived-subgroup]]; the standard
+    groups have their own data sheets, [[grp.zoo.s4]] and [[grp.zoo.q8]].

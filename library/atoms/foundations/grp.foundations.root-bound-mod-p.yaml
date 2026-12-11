@@ -1,0 +1,19 @@
+id: grp.foundations.root-bound-mod-p
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the root bound mod a prime).** Let $p$ be a prime and let $f(X) = c_d X^d + c_{d-1} X^{d-1} + \dots + c_0$ be a polynomial with integer coefficients, where $d \ge 0$ and $p$ does not divide $c_d$. Then at most $d$ residue classes $x$ mod $p$ satisfy $f(x) \equiv 0 \pmod p$.
+
+  In particular, for every $d \ge 1$ at most $d$ classes $x$ mod $p$ satisfy $x^d \equiv 1 \pmod p$: they are the roots of $X^d - 1$.
+
+  Whether $f(x) \equiv 0$ depends only on the class of $x$, because sums and products of classes are well defined ([[grp.foundations.eg-residues-under-addition]]). The proof uses two properties of the residues mod $p$: multiplication is commutative, and a product of two classes is zero only if one of the factors is zero (Euclid's lemma for the prime $p$). Any system of numbers with addition, subtraction and a commutative multiplication obeying the usual laws, in which a product is zero only if a factor is zero, satisfies the same bound with the same proof. This covers every field: the rational, real and complex numbers, and the finite fields of Exercise 13 and of [[grp.foundations.eg-units-of-the-field-with-nine-elements]]. Each of the two properties is needed: the bound fails mod $8$ ([[grp.foundations.false-units-mod-n-cyclic]]) and in the quaternions ([[grp.foundations.false-finite-subgroup-of-division-ring]]).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 174
+  last: 180
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.eg-units-of-the-field-with-nine-elements
+- grp.foundations.false-finite-subgroup-of-division-ring
+- grp.foundations.false-units-mod-n-cyclic

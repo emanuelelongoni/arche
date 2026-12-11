@@ -1,0 +1,48 @@
+id: grp.foundations.pair-residues-by-order-and-fractions-by-denominator
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Twelve residues and twelve fractions.**
+
+  *Case 1: the residues mod $12$, sorted by their order under addition.* The residue $k$ has order $12 / \gcd(12, k)$ ([[grp.foundations.eg-orders-of-residues-mod-12]]). Sorting the twelve residues $0, 1, \dots, 11$ by order:
+
+  | order | residues of that order | how many |
+  |---|---|---|
+  | $1$ | $0$ | $1$ |
+  | $2$ | $6$ | $1$ |
+  | $3$ | $4,\ 8$ | $2$ |
+  | $4$ | $3,\ 9$ | $2$ |
+  | $6$ | $2,\ 10$ | $2$ |
+  | $12$ | $1,\ 5,\ 7,\ 11$ | $4$ |
+
+  *Case 2: the fractions $k/12$, sorted by their denominator in lowest terms.* Write each of the twelve fractions $\frac{1}{12}, \frac{2}{12}, \dots, \frac{12}{12}$ in lowest terms, as $a/d$ with $d \ge 1$, $1 \le a \le d$ and $\gcd(a, d) = 1$, and sort by $d$:
+
+  | denominator | fractions with that denominator | how many |
+  |---|---|---|
+  | $1$ | $\frac{12}{12} = \frac{1}{1}$ | $1$ |
+  | $2$ | $\frac{6}{12} = \frac{1}{2}$ | $1$ |
+  | $3$ | $\frac{4}{12} = \frac{1}{3},\ \frac{8}{12} = \frac{2}{3}$ | $2$ |
+  | $4$ | $\frac{3}{12} = \frac{1}{4},\ \frac{9}{12} = \frac{3}{4}$ | $2$ |
+  | $6$ | $\frac{2}{12} = \frac{1}{6},\ \frac{10}{12} = \frac{5}{6}$ | $2$ |
+  | $12$ | $\frac{1}{12},\ \frac{5}{12},\ \frac{7}{12},\ \frac{11}{12}$ | $4$ |
+
+  **Prompt.** Which labels occur in the two tables, and how large is each class? In Case 2, which numerators $a$ occur with denominator $d$? Why does the residue $k$ land in the row with the same label as the fraction $k/12$ (with the residue $0$ matched to the fraction $12/12$)?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both tables the labels are the divisors $1, 2, 3, 4, 6, 12$ of $12$, the classes have sizes $1, 1, 2, 2, 2, 4$, and the sizes add up to $12$.
+
+  In Case 2 the fractions with denominator $d$ are the $a/d$ with $1 \le a \le d$ and $\gcd(a, d) = 1$, so their number is the number of integers in $1, \dots, d$ coprime to $d$. That number is Euler's function $\varphi(d)$, defined below: $\varphi(1), \varphi(2), \varphi(3), \varphi(4), \varphi(6), \varphi(12)$ are $1, 1, 2, 2, 2, 4$. In Case 1 the residues of order $d$ are the multiples $r \cdot (12/d)$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$; for $d = 4$ they are $1 \cdot 3$ and $3 \cdot 3$. Again there are $\varphi(d)$ of them.
+
+  The rows match because both labels are the same number. The residue $k$ has order $12 / \gcd(12, k)$, and dividing the top and bottom of $k/12$ by $\gcd(k, 12)$ puts it in lowest terms with denominator $12 / \gcd(k, 12)$. For $k = 0$ and for $k = 12$ that number is $1$. The general fact behind both tables is the identity $\sum_{d \mid n} \varphi(d) = n$ ([[grp.foundations.totient-sum]]), and the two cases are two of its proofs.
+
+  </details>
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 64
+  last: 101
+references:
+- grp.foundations.eg-orders-of-residues-mod-12
+- grp.foundations.totient-sum

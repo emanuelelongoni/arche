@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.commutator-calculus.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** For all $x, y, z$ in a group,
+
+  $${}^{y}(y^{-1}, x, z)\cdot{}^{z}(z^{-1}, y, x)\cdot{}^{x}(x^{-1}, z, y) = e .$$
+
+  *Translation between the notations.* For all $a, b$: $(a, b) = a b a^{-1} b^{-1} = [a^{-1}, b^{-1}]$, and ${}^{g}a = a^{g^{-1}}$. Also $(a, b)^{-1} = b a b^{-1} a^{-1} = (b, a)$.
+
+  *Proof.* Apply [[grp.nilpotent.hall-witt]] to the elements $x^{-1}, y^{-1}, z^{-1}$:
+
+  $$[x^{-1}, y, z^{-1}]^{y^{-1}}\,[y^{-1}, z, x^{-1}]^{z^{-1}}\,[z^{-1}, x, y^{-1}]^{x^{-1}} = e .$$
+
+  Translate the first factor. Inside, $[x^{-1}, y] = (x, y^{-1})$. Then $[c, z^{-1}] = (c^{-1}, z)$ with $c = (x, y^{-1})$, and $c^{-1} = (y^{-1}, x)$. So $[x^{-1}, y, z^{-1}] = ((y^{-1}, x), z) = (y^{-1}, x, z)$, and conjugating by $y^{-1}$ in the first notation is ${}^{y}(\ )$ in the second. The first factor is ${}^{y}(y^{-1}, x, z)$. The other two factors come from the first by the substitution $x \to y \to z \to x$, in both notations. $\blacksquare$
+
+  *What is accepted.* An answer is correct if it is an identity of the stated shape, proved: three factors, each a conjugate of a triple commutator $(a, b, c) = ((a, b), c)$ whose entries $a, b, c$ are $x, y, z$ in some order, each entry being the letter or its inverse, and each factor obtained from the one before by $x \to y \to z \to x$. The answer above meets this: its first triple commutator has entries $y^{-1}, x, z$. The condition on the entries rules out identities that hold factor by factor. For instance ${}^{y}(x, x, z)\cdot{}^{z}(y, y, x)\cdot{}^{x}(z, z, y) = e$ holds in every group only because $(x, x) = e$, so that each factor is $e$; it is not an answer. A triple commutator whose entries meet the condition is never $e$ in the free group on $x, y, z$, since $(a, b)$ is then a non-trivial word in two of the letters and does not commute with the third, so no factor of an accepted answer is $e$ there. A first test of a candidate is to try it on three transpositions of $S_4$.
+
+  *A true identity that is not an answer.* Reading the Hall–Witt identity in the group with the opposite multiplication gives ${}^{x}(y, (x^{-1}, z))\cdot{}^{z}(x, (z^{-1}, y))\cdot{}^{y}(z, (y^{-1}, x)) = e$. It holds in every group, but it does not have the stated shape: since $(a, b)^{-1} = (b, a)$, its factors are conjugates of the inverses $(y, (x^{-1}, z)) = (x^{-1}, z, y)^{-1}$ of triple commutators, and each factor comes from the one before by $x \to z \to y \to x$, the substitution run the other way round. Inverting both sides gives exactly the answer above: the inverse of ${}^{x}(y, (x^{-1}, z))$ is ${}^{x}(x^{-1}, z, y)$, likewise for the other two factors, and the order of the three factors is reversed. So the shape is a condition on how the identity is written, not on what it says. An answer that stops at this form is not accepted as it stands, because the exercise asks for the stated shape; an answer that goes on to invert both sides, a step of one line, has written the identity above and is accepted.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 648
+  last: 675
+solves: x.grp.nilpotent.commutator-calculus.03
+techniques: []
+references:
+- grp.nilpotent.hall-witt
+- grp.solvable.commutator
+annotations:
+  technique_note:
+  - None from the registry. The known identity is applied to the inverses of the three elements and the
+    result is rewritten.
+  related_uses:
+  - 'The two conventions also give the two forms of rule (C2): here $[xy, z] = [x, z]^y [y, z]$, there
+    $(xy, z) = {}^{x}(y, z)\,(x, z)$. Sources differ, so a formula from [[grp.solvable.commutator]] should
+    be checked against the convention before it is quoted.'

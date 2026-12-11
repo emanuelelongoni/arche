@@ -1,0 +1,24 @@
+id: grp.foundations.even-order-has-involution.proof-pair-x-with-ax.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Both pair off the elements of $G$ with a map that undoes itself;
+  they differ in which map. Inversion has fixed points, namely the solutions of $g^2 = e$, and Proof A
+  reads information off their number; left multiplication by $a$ has none, and Proof B reads off that
+  $|G|$ is even. Neither proof gives the whole theorem alone: Proof A cannot show that a group of odd
+  order has no involution, and Proof B starts from an involution. The sets $\lbrace x, ax \rbrace$ of
+  Proof B are the right cosets of the subgroup $\lbrace e, a \rbrace$, so Proof B is Lagrange''s theorem
+  ([[grp.cosets.lagrange]]) for a subgroup of order $2$, proved on the spot. Proof A generalises in another
+  direction: Cauchy''s theorem ([[grp.actions.cauchy]]) replaces $2$ by any prime $p$ dividing $|G|$,
+  and its usual proof lets the cyclic group of order $p$ act on the $p$-tuples of elements with product
+  $e$, counting fixed points modulo $p$ as Proof A counts them modulo $2$.'
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 286
+  last: 297
+source_proof_group:
+- grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse
+- grp.foundations.even-order-has-involution.proof-pair-x-with-ax
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange

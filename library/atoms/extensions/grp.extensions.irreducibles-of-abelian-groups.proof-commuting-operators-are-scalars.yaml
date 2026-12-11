@@ -1,0 +1,69 @@
+id: grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the theorem on abelian groups: commuting operators are scalars.**
+
+  *Idea.* In an abelian group each $\rho(g)$ commutes with the whole action, so Schur's lemma makes it a scalar; then every subspace is invariant. For the converse, let the group act on its own regular representation, which is faithful and falls apart into lines.
+
+  *Part 1.* Let $G$ be abelian and $(V, \rho)$ an irreducible representation over $\mathbb{C}$; it is finite-dimensional, as noted after the statement. Fix $g \in G$. For every $h \in G$, $\rho(g)\rho(h) = \rho(gh) = \rho(hg) = \rho(h)\rho(g)$, so the linear map $\rho(g)$ is a homomorphism of representations $V \to V$. The field $\mathbb{C}$ is algebraically closed, so by part 2 of [[grp.extensions.schur-lemma]], $\rho(g) = \lambda(g)\,\mathrm{id}$ for some $\lambda(g) \in \mathbb{C}$. Hence every subspace of $V$ is invariant. If $\dim V \ge 2$, the line spanned by a non-zero vector is an invariant subspace other than $0$ and $V$, against irreducibility. As $V \ne 0$, $\dim V = 1$.
+
+  *Part 2.* Suppose every irreducible representation of $G$ over $\mathbb{C}$ has dimension $1$. Let $\rho$ be the regular representation on $\mathbb{C}[G]$. Since $|G|$ is invertible in $\mathbb{C}$, [[grp.extensions.complete-reducibility]] gives $\mathbb{C}[G] = U_1 \oplus \dots \oplus U_n$ with each $U_i$ an irreducible invariant subspace, so a line by hypothesis (and $n = |G|$). Choose $u_i \ne 0$ in $U_i$; then $u_1, \dots, u_n$ is a basis, and each $\rho(g)$ maps each $u_i$ to a multiple of itself, because $U_i$ is invariant. So in this basis every $\rho(g)$ is a diagonal matrix. Diagonal matrices commute, so for $g, h \in G$, $\rho(gh) = \rho(g)\rho(h) = \rho(h)\rho(g) = \rho(hg)$. The regular representation is faithful (item 8 of [[grp.extensions.linear-representation]], [[grp.permutations.cayley]]), so $gh = hg$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 337
+  last: 348
+cited_uses:
+- atom: grp.extensions.complete-reducibility
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+- atom: grp.extensions.schur-lemma
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+- atom: grp.permutations.cayley
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+- atom: tech.act-on-itself-by-translation
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+- atom: tech.let-the-group-act
+  citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+legacy_target: grp.extensions.irreducibles-of-abelian-groups
+references:
+- grp.extensions.complete-reducibility
+- grp.extensions.linear-representation
+- grp.extensions.schur-lemma
+- grp.permutations.cayley
+- tech.act-on-itself-by-translation
+- tech.commute-with-an-irreducible-action
+- tech.let-the-group-act
+annotations:
+  uses_note:
+  - '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
+    [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
+    and the action is faithful).'
+  packaging:
+  - Part 1 direct, with a contradiction for the dimension; part 2 direct.

@@ -1,0 +1,49 @@
+id: grp.homs.cyclic-unit-groups.proof-coprime-cyclic-factors
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the converse: compare the orders of the cyclic factors.**
+
+  *Idea.* If the product of the unit groups of the prime powers is cyclic, every factor is cyclic and any two factors have coprime orders. But $\varphi(q)$ is even for every prime power $q > 2$, so at most one such factor can occur.
+
+  That the listed $n$ give cyclic groups is shown in Proof A. Conversely suppose $(\mathbb{Z}/n)^\times$ is cyclic, and let $q_1, \dots, q_r$ be the prime powers exactly dividing $n$, so that $(\mathbb{Z}/n)^\times \cong P = \prod_i (\mathbb{Z}/q_i)^\times$ by [[grp.homs.units-mod-n-decomposition]].
+
+  *Each factor is cyclic.* The projection of $P$ onto one factor, or onto the product of two factors, is a surjective homomorphism, and the image of a cyclic group $\langle c \rangle$ under a homomorphism $f$ is $\langle f(c) \rangle$, again cyclic ([[grp.homs.hom-preserves-structure]]). So every $(\mathbb{Z}/q_i)^\times$ is cyclic, and by part 3 of [[grp.homs.units-mod-power-of-two]] no $q_i$ is $2^e$ with $e \ge 3$. Each factor is then cyclic of order $\varphi(q_i)$.
+
+  *Two factors have coprime orders.* For $i \ne j$, the product $(\mathbb{Z}/q_i)^\times \times (\mathbb{Z}/q_j)^\times \cong C_{\varphi(q_i)} \times C_{\varphi(q_j)}$ is cyclic, so $\gcd(\varphi(q_i), \varphi(q_j)) = 1$ ([[grp.products.crt]]).
+
+  *Parity.* For an odd prime power $q = p^a$, $\varphi(q) = p^{a-1}(p-1)$ is even since $p - 1$ is; $\varphi(4) = 2$; $\varphi(2) = 1$. So at most one $q_i$ lies in the set of odd prime powers and $4$, and apart from it only $q = 2$ can occur. As $2$ and $4$ are powers of the same prime, they cannot both occur. The possibilities are: no $q_i$ ($n = 1$); only $2$; only $4$; only $p^a$; or $2$ and $p^a$. These are the listed $n$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 386
+  last: 403
+cited_uses:
+- atom: grp.cosets.euler-phi
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
+    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
+    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+- atom: grp.homs.units-mod-n-decomposition
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
+    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+- atom: grp.homs.units-mod-power-of-two
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
+    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+- atom: grp.products.crt
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
+    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+legacy_target: grp.homs.cyclic-unit-groups
+references:
+- grp.cosets.euler-phi
+- grp.homs.hom-preserves-structure
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-power-of-two
+- grp.products.crt
+annotations:
+  uses_note:
+  - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
+    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+  packaging:
+  - Direct, through the decomposition.

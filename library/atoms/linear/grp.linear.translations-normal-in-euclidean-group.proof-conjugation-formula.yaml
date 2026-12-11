@@ -1,0 +1,59 @@
+id: grp.linear.translations-normal-in-euclidean-group.proof-conjugation-formula
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on translations: compute the conjugate.**
+
+  *Idea.* An element $s$ of $O_2$ is linear, so it carries a shift by $a$ to a shift by $s(a)$: $s(y + a) = s(y) + s(a)$.
+
+  *Part 1.* Let $s \in O_2$, $a \in \mathbb{R}^2$ and $x \in \mathbb{R}^2$. Since $s$ is linear ([[grp.linear.o2-rotations-and-reflections]]),
+
+  $$(s\, t_a\, s^{-1})(x) = s\bigl(s^{-1}(x) + a\bigr) = s(s^{-1}(x)) + s(a) = x + s(a) = t_{s(a)}(x) .$$
+
+  *Part 2.* Let $g \in E_2$ and write $g = t_b s$ with $s \in O_2$ ([[grp.linear.euclidean-group-decomposition]]). Then $g^{-1} = s^{-1} t_{-b}$, and by part 1 and $t_b t_c = t_{b + c}$,
+
+  $$g\, t_a\, g^{-1} = t_b\, (s\, t_a\, s^{-1})\, t_{-b} = t_b\, t_{s(a)}\, t_{-b} = t_{s(a)} .$$
+
+  So every conjugate of a translation is a translation, $g\, \mathrm{Trans}_2\, g^{-1} \subseteq \mathrm{Trans}_2$ for every $g$, and $\mathrm{Trans}_2$ is normal ([[grp.cosets.normal-subgroup]]).
+
+  *Part 3.* $\mathrm{Trans}_2$ is a normal subgroup, $O_2$ is a subgroup, they meet only in the identity and their product is $E_2$, by part 2 and [[grp.linear.euclidean-group-decomposition]]. These are the conditions of [[grp.products.internal-semidirect-product]].
+
+  *Part 4.* $L$ is well defined by the uniqueness in [[grp.linear.euclidean-group-decomposition]]. For $f = t_a s$ and $g = t_b r$, part 1 in the form $s\, t_b = t_{s(b)}\, s$ gives
+
+  $$fg = t_a\, s\, t_b\, r = t_a\, t_{s(b)}\, s\, r = t_{a + s(b)}\, (sr) ,$$
+
+  so $L(fg) = sr = L(f) L(g)$. $L$ is surjective since $L(s) = s$ for $s \in O_2$, and $L(t_a s) = s$ is the identity exactly when $t_a s = t_a$ is a translation. By [[grp.homs.first-isomorphism]], $E_2 / \mathrm{Trans}_2$ is isomorphic to $O_2$. $\blacksquare$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 309
+  last: 334
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
+    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
+    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.linear.euclidean-group-decomposition
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
+    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.linear.o2-rotations-and-reflections
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
+    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
+    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.linear.translations-normal-in-euclidean-group
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.first-isomorphism
+- grp.linear.euclidean-group-decomposition
+- grp.linear.o2-rotations-and-reflections
+- grp.products.internal-semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]],
+    [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct computation.

@@ -1,0 +1,25 @@
+id: x.grp.homs.simple-groups.08
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 8.** An abelian group $A$, written additively, is *divisible* if for every $x \in A$ and every integer $n \ge 1$ there is $y \in A$ with $x = ny$. Examples are $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$ ([[grp.zoo.q-and-q-mod-z]]). The proof below that a non-trivial divisible abelian group has no maximal normal subgroup has one step missing. Supply it.
+
+  1. Suppose $M$ is a maximal normal subgroup of $A$.
+  2. Then $A/M$ is simple, by part 1 of [[grp.homs.maximal-normal-subgroup]].
+  3. $A/M$ is abelian, so it is cyclic of some prime order $p$, by [[grp.homs.simple-abelian]].
+  4. *(missing)*
+  5. In a group of order $p$, every element $z$ satisfies $pz = 0$. So every element $x + M$ of $A/M$ equals $p(y + M) = 0$, for the $y$ given by step 4.
+  6. So $A/M$ is trivial, which contradicts step 3.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 693
+  last: 715
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian
+- grp.zoo.q-and-q-mod-z

@@ -1,0 +1,44 @@
+id: x.grp.foundations.group-axioms.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The formula is symmetric in $x$ and $y$, so $\ast$ is commutative. Expanding, $(x \ast y) \ast z = x + y + z + c(xy + xz + yz) + c^2 xyz$, which is unchanged by any rearrangement of $x, y, z$; by commutativity $x \ast (y \ast z) = (y \ast z) \ast x$, and the same expansion gives the same expression. So $\ast$ is associative. The element $0$ is neutral: $0 \ast x = x = x \ast 0$. So $(\mathbb{R}, \ast)$ is a commutative monoid.
+
+  For $c = 0$ it is the reals under addition, a group. For $c \ne 0$ it is not a group: put $z = -1/c$; then $z \ast y = -\frac{1}{c} + y - y = z$ for every $y$, so $z \ast y$ is never $0$, and $z$ has no inverse. (The neutral element of a monoid is unique, so an inverse would have to be taken with respect to $0$.) So $(\mathbb{R}, \ast)$ is a group exactly when $c = 0$.
+
+  (b) Let $c \ne 0$. Solving $x \ast y = 0$ gives $y(1 + cx) = -x$. If $x \ne -1/c$ this has the solution $y = -x/(1 + cx)$, which is an inverse on both sides by commutativity; if $x = -1/c$ it has none, as in (a). So the invertible elements are all reals other than $-1/c$, and by [[grp.foundations.units-of-a-monoid]] they form an abelian group under $\ast$.
+
+  (c) Yes: it is the non-zero reals under multiplication, with the elements renamed. Let $c \ne 0$ and $f : \mathbb{R}^\times \to \mathbb{R} \setminus \lbrace -1/c \rbrace$, $f(t) = (t - 1)/c$. It is a bijection, with inverse $x \mapsto 1 + cx$, which is non-zero exactly when $x \ne -1/c$. And
+
+  $$f(s) \ast f(t) = \frac{(s - 1) + (t - 1)}{c} + c \cdot \frac{(s-1)(t-1)}{c^2} = \frac{(s - 1) + (t - 1) + (s - 1)(t - 1)}{c} = \frac{st - 1}{c} = f(st) .$$
+
+  So the group of (b) is the non-zero reals under multiplication carried across $f$ ([[grp.foundations.transport-of-structure]], statement 4). For $c = 1$ this is [[grp.foundations.eg-circle-operation]]. In words: for $c \ne 0$, the substitution $t = 1 + cx$ turns $\ast$ into multiplication.
+
+  (d) Let $c \ne 0$. Any subset $H$ that is a group under $\ast$ with identity $0$ lies inside the units of the monoid (each of its elements has an inverse with respect to $0$), so inside $\mathbb{R} \setminus \lbrace -1/c \rbrace$, the codomain of $f$. Through $f$, subsets of the non-zero reals that are groups under multiplication with identity $1$ give subsets that are groups under $\ast$ with identity $f(1) = 0$: if $K \subseteq \mathbb{R}^\times$ is such a group, then $f$ restricted to $K$ is a bijection onto $f(K)$, and by (c) the operation it carries across is $\ast$ restricted to $f(K)$, so [[grp.foundations.transport-of-structure]] applies. Conversely, if $H$ is such a group under $\ast$, then $f^{-1}$ restricted to $H$ is a bijection onto $K = f^{-1}(H)$, and the operation it carries across from $(H, \ast)$ is $(s, t) \mapsto f^{-1}(f(s) \ast f(t)) = f^{-1}(f(st)) = st$, ordinary multiplication; so $K$ is a group under multiplication, with identity $f^{-1}(0) = 1$, and $H = f(K)$. So the subsets asked for are exactly the images under $f$ of the subsets of $\mathbb{R}^\times$ that are groups under multiplication with identity $1$. Two examples: the image of the positive reals, $f((0, \infty)) = \lbrace x : 1 + cx > 0 \rbrace$; and the image of the set with elements $1$ and $-1$, which is the set with elements $0$ and $-2/c$, where indeed $(-2/c) \ast (-2/c) = -4/c + 4/c = 0$. A third: the image of the non-zero rationals, the set of rationals other than $-1/c$ when $c$ is rational.
+
+  For $c = 0$, where the question is not asked, $\ast$ is addition and $(\mathbb{R}, \ast)$ is itself the group; the subsets containing $0$ that are groups under addition with identity $0$ include $\lbrace 0 \rbrace$, the integers and the rationals.
+
+  *What else a reader might find.* The set with the single element $-1/c$ is also a group under $\ast$, a trivial one, with identity $-1/c$ rather than $0$: an absorbing element is neutral for itself. Every operation on $\mathbb{R}$ of the form $x \ast y = \alpha + \beta(x + y) + \gamma xy$ that is associative and has a neutral element comes from addition or multiplication by an affine change of variable. The operation is associative exactly when $\alpha\gamma = \beta^2 - \beta$. If $\gamma \ne 0$, the substitution $t = \gamma x + \beta$ then turns it into multiplication, which has the neutral element $1$. If $\gamma = 0$, associativity forces $\beta = 0$ or $\beta = 1$. For $\beta = 1$ the operation is $x + y + \alpha$, addition carried across $x \mapsto x - \alpha$, with neutral element $-\alpha$. For $\beta = 0$ it is the constant operation $\alpha$ of Exercise 3, which is associative but has no neutral element, since $\mathbb{R}$ has more than one element; so it is not among the operations described.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 778
+  last: 812
+solves: x.grp.foundations.group-axioms.14
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (c) and (d).'
+references:
+- grp.foundations.eg-circle-operation
+- grp.foundations.subgroup
+- grp.foundations.transport-of-structure
+- grp.foundations.units-of-a-monoid
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] in (c) and (d).'
+  related_uses:
+  - The same substitution solves [[grp.foundations.eg-circle-operation]] and Exercise 13. Subsets that
+    are groups under the restricted operation with the same identity are the subgroups of [[grp.foundations.subgroup]],
+    and transport carries subgroups to subgroups. A group with a different identity inside a monoid is
+    the theme of Exercise 15.

@@ -1,0 +1,112 @@
+id: grp.classification.order-27.proof-centre-and-cube-map
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on order 27: through the centre, and the cube map.**
+
+  *Idea.* A non-abelian group of order $27$ has a centre of order $3$ with quotient $C_3 \times C_3$, so all its commutators are central. Then cubing is a homomorphism, and its kernel decides between the two non-abelian groups.
+
+  *Existence.* The five groups exist: the abelian ones as products of cyclic groups ([[grp.products.direct-product]]), $C_9 \rtimes C_3$ as stated, and $H_3$ because the product rule is associative (both ways of bracketing $(a, b, c)(a', b', c')(a'', b'', c'')$ give third coordinate $c + c' + c'' + a b' + a b'' + a' b''$), has identity $(0, 0, 0)$, and gives $(a, b, c)$ the inverse $(-a, -b, -c + ab)$.
+
+  *Abelian groups.* By [[grp.abelian.finite-structure]] an abelian group of order $27$ is a product of cyclic $3$-groups whose orders multiply to $27$, in exactly one way up to order: $27$, $9 \cdot 3$ or $3 \cdot 3 \cdot 3$. So it is $C_{27}$, $C_9 \times C_3$ or $C_3^3$, and these three are different.
+
+  *The centre of a non-abelian group.* Let $G$ be non-abelian of order $27$ and $Z = Z(G)$. Then $Z \ne \lbrace e \rbrace$ ([[grp.pgroups.centre-nontrivial]]) and $Z \ne G$. If $|Z| = 9$, then $G/Z$ has order $3$, so it is cyclic and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), which is false. So $|Z| = 3$ and $G/Z$ has order $9$; it is abelian ([[grp.pgroups.order-p-squared]]) and not cyclic, by the same theorem, so $G/Z \cong C_3 \times C_3$ ([[grp.classification.eg-order-9]]). Two consequences: every commutator $y^{-1} x^{-1} y x$ lies in $Z$, because its image in the abelian group $G/Z$ is trivial; and $x^3 \in Z$ for every $x$, because $G/Z$ has exponent $3$.
+
+  *Cubing is a homomorphism.* Let $x, y \in G$ and $w = y^{-1} x^{-1} y x$, so $yx = xyw$ with $w$ central and $w^3 = e$ (as $|Z| = 3$). Then
+
+  $$(xy)^3 = x (yx)(yx) y = x (xyw)(xyw) y = w^2 x^2 (yx) y^2 = w^2 x^2 (xyw) y^2 = w^3 x^3 y^3 = x^3 y^3 .$$
+
+  So $\kappa(x) = x^3$ is a homomorphism from $G$ to $Z$. Its kernel $K = \lbrace x : x^3 = e \rbrace$ has order $27 / |\kappa(G)|$, which is $27$ or $9$.
+
+  *Exponent 3: $K = G$.* Choose $x, y$ with $c = x y x^{-1} y^{-1} \ne e$; then $c \in Z$ generates $Z$. The cosets $xZ$, $yZ$ generate $G/Z$: if $yZ$ were a power of $xZ$, then $y = x^i z$ with $z \in Z$ would commute with $x$. So every element of $G$ is $x^a y^b c^k$ for some $a, b, k$, and the $27$ choices with $a, b, k \in \lbrace 0, 1, 2 \rbrace$ give $27$ different elements: if $x^a y^b c^k = x^{a'} y^{b'} c^{k'}$ then, in $G/Z$, $(xZ)^{a - a'} (yZ)^{b - b'} = Z$, so $a = a'$ and $b = b'$, and then $c^k = c^{k'}$. From $xy = c\, yx$ we get $yx = c^{-1} xy$, and moving each of $b$ factors $y$ past each of $d$ factors $x$ gives $y^b x^d = x^d y^b c^{-bd}$, since $c$ is central. Hence
+
+  $$(x^a y^b c^k)(x^d y^f c^l) = x^{a + d}\, y^{b + f}\, c^{\,k + l - bd} ,$$
+
+  with exponents read modulo $3$, since $x^3 = y^3 = c^3 = e$. This rule does not depend on $G$. So if $G'$ is another non-abelian group of order $27$ and exponent $3$, with $x', y', c'$ chosen the same way, then $x^a y^b c^k \mapsto x'^a y'^b c'^k$ is an isomorphism. The group $H_3$ is one such: it is not abelian, as $(1, 0, 0)(0, 1, 0) = (1, 1, 1)$ and $(0, 1, 0)(1, 0, 0) = (1, 1, 0)$, and it has exponent $3$, as $(a, b, c)^2 = (2a, 2b, 2c + ab)$ and $(a, b, c)^3 = (3a, 3b, 3c + 3ab) = (0, 0, 0)$. So $G \cong H_3$.
+
+  *Exponent 9: $|K| = 9$.* Choose $a$ with $a^3 \ne e$; it has order $9$. Then $a^3$ is a non-trivial element of $Z$, so $Z = \langle a^3 \rangle \le A = \langle a \rangle$. The subgroup $A/Z$ of the abelian group $G/Z$ is normal, so $A$ is normal in $G$ ([[grp.homs.correspondence]]). The elements of $A$ in $K$ are the $a^i$ with $3i \equiv 0 \pmod 9$, three of them, and $K$ has nine, so some $b \in K$ lies outside $A$; it has order $3$. Then $A \cap \langle b \rangle = \lbrace e \rbrace$ and $|A \langle b \rangle| = 9 \cdot 3 = 27$ ([[grp.cosets.product-formula]]), so $G = A \langle b \rangle$. The twist $t$ of $b$ on $a$ exists ([[grp.classification.twist-congruence]], part 3) and satisfies $t^3 \equiv 1 \pmod 9$ (part 2, as $b^3 = e$), so $t \in \lbrace 1, 4, 7 \rbrace$; $t \ne 1$ because $G$ is not abelian. If $t = 7$, replace $b$ by $b^2$, whose twist is $7^2 = 49 \equiv 4$ ([[grp.classification.twist-up-to-generator-change]]). With twist $4$, [[grp.classification.twist-determines-the-group]] gives $G \cong C_9 \rtimes C_3$.
+
+  *Distinct.* The three abelian groups are different from each other and from the two others; $H_3$ has exponent $3$ and $C_9 \rtimes C_3$ has an element of order $9$. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 242
+  last: 271
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.classification.eg-order-9
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.classification.twist-congruence
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.classification.twist-up-to-generator-change
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.free.metacyclic-by-generators
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+legacy_target: grp.classification.order-27
+references:
+- grp.abelian.finite-structure
+- grp.classification.eg-order-9
+- grp.classification.twist-congruence
+- grp.classification.twist-determines-the-group
+- grp.classification.twist-up-to-generator-change
+- grp.cosets.product-formula
+- grp.cosets.quotient-by-centre-cyclic
+- grp.free.metacyclic-by-generators
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
+    [[grp.free.metacyclic-by-generators]].'
+  packaging:
+  - Existence, completeness, distinctness; completeness by cases, first abelian or not, then by the exponent.

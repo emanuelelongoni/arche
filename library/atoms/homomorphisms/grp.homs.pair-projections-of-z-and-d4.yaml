@@ -1,0 +1,30 @@
+id: grp.homs.pair-projections-of-z-and-d4
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Two projections onto a quotient.**
+
+  *Case 1: the integers modulo $6$.* The group $\mathbb{Z}$ is written additively, and $6\mathbb{Z}$ is a normal subgroup because $\mathbb{Z}$ is abelian. Send each integer $a$ to its coset $a + 6\mathbb{Z}$ in $\mathbb{Z}/6\mathbb{Z}$. Adding two integers and then taking the coset gives the same as taking the cosets and adding them, so this rule is a homomorphism. The integers sent to the zero coset $6\mathbb{Z}$ are exactly the multiples of $6$: the kernel is $6\mathbb{Z}$ itself. Now take the subgroup of $\mathbb{Z}/6\mathbb{Z}$ consisting of the three cosets $6\mathbb{Z}$, $2 + 6\mathbb{Z}$, $4 + 6\mathbb{Z}$, and collect every integer sent into it. These are the integers whose remainder on division by $6$ is $0$, $2$ or $4$, that is the even integers: the set collected is the subgroup $2\mathbb{Z}$, and it is the union of the three cosets that were chosen.
+
+  *Case 2: the symmetries of a square modulo the half turn.* Let $D_4$ act on the corners $1, 2, 3, 4$ of a square, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$ and $s r s^{-1} = r^{-1}$. The half turn $r^2$ commutes with every element, so $N = \lbrace e, r^2 \rbrace$ is normal. The quotient $D_4/N$ has four elements:
+
+  $$N = \lbrace e, r^2 \rbrace, \quad rN = \lbrace r, r^3 \rbrace, \quad sN = \lbrace s, r^2 s \rbrace, \quad rsN = \lbrace rs, r^3 s \rbrace .$$
+
+  Send each $g \in D_4$ to its coset $gN$. The elements sent to the identity coset $N$ are exactly $e$ and $r^2$: the kernel is $N$. The two cosets $N$ and $rN$ form a subgroup of $D_4/N$, since $(rN)(rN) = r^2 N = N$. The elements of $D_4$ sent into it are $e, r^2, r, r^3$: the rotation subgroup $\langle r \rangle$, the union of the two cosets chosen.
+
+  **Prompt.** In each case a group is sent to its quotient by a normal subgroup. What is the kernel, compared with the subgroup used to form the quotient? When a subgroup of the quotient is pulled back, what kind of subset of the original group comes out, and how is it built from cosets?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the kernel of the map $a \mapsto$ (coset of $a$) is the very subgroup used to form the quotient. So every normal subgroup turns up as a kernel; the lesson shows that, conversely, every kernel is a normal subgroup.
+
+  In both cases pulling back a subgroup of the quotient gives a subgroup of the original group ($2\mathbb{Z}$, and $\langle r \rangle$). It contains the kernel, and it is a union of cosets of the kernel, one coset for each element of the subgroup of the quotient that was pulled back: three cosets of $6\mathbb{Z}$, two cosets of $N$. Pulling back along any homomorphism gives a subgroup in the same way; that and its companions for images are the second half of the lesson.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 78
+  last: 99
+references: []

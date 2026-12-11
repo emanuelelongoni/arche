@@ -1,0 +1,31 @@
+id: x.tech.define-the-smallest-such-object.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* (b) says that a largest subgroup avoiding $x$ need not exist, so (a) cannot be proved by the move; the family is not closed under joins. What is asked for in (a) is a maximal member, in a group that may be infinite, so the tool is Zorn's lemma.
+
+  **(a)** Let $\mathcal{A}$ be the set of subgroups of $G$ that do not contain $x$, ordered by inclusion. It is not empty: $\lbrace e \rbrace \in \mathcal{A}$, since $x \ne e$. Let $\mathcal{C}$ be a non-empty chain in $\mathcal{A}$ and $U$ its union. If $a, b \in U$, then $a \in K_1$ and $b \in K_2$ for members $K_1, K_2$ of $\mathcal{C}$, one of which contains the other, so $ab^{-1}$ lies in the larger; hence $U$ is a subgroup. It does not contain $x$, because no member does. So $U \in \mathcal{A}$ is an upper bound of $\mathcal{C}$. By Zorn's lemma ([[grp.order.zorn]]), $\mathcal{A}$ has a maximal element $M$, which is what (a) asks.
+
+  **(b)** $G = V_4 = \lbrace e, a, b, ab \rbrace$ and $x = ab$. The subgroups not containing $ab$ are $\lbrace e \rbrace$, $\langle a \rangle$ and $\langle b \rangle$. Both $\langle a \rangle$ and $\langle b \rangle$ are maximal among them, and any subgroup containing both contains $ab$. So there is no largest. No group of order less than $4$ is an example, since a group of order $2$ or $3$ has only $\lbrace e \rbrace$ as a subgroup avoiding a non-identity element.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 500
+  last: 517
+solves: x.tech.define-the-smallest-such-object.13
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]].'
+references:
+- grp.nilpotent.frattini-subgroup
+- grp.order.false-maximal-avoiding-unique
+- grp.order.inductive-properties-of-subgroups
+- grp.order.zorn
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]].'
+  related_uses:
+  - '[[grp.order.inductive-properties-of-subgroups]]; [[grp.order.false-maximal-avoiding-unique]], the
+    example of (b); [[grp.nilpotent.frattini-subgroup]], whose proof uses a subgroup maximal with respect
+    to avoiding an element.'

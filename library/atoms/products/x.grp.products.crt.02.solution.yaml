@@ -1,0 +1,27 @@
+id: x.grp.products.crt.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Cyclic: $\mathbb{Z}/2 \times \mathbb{Z}/9$ (generator $(1, 1)$, order $18$), $\mathbb{Z}/4 \times \mathbb{Z}/15$ (generator $(1, 1)$, order $60$), $\mathbb{Z}/2 \times \mathbb{Z}/3 \times \mathbb{Z}/5$ (generator $(1, 1, 1)$, order $30$). Not cyclic: $\mathbb{Z}/3 \times \mathbb{Z}/9$ (largest order $9$) and $\mathbb{Z}/6 \times \mathbb{Z}/10$ (largest order $30$).
+
+  The orders $2, 9$, the orders $4, 15$ and the orders $2, 3, 5$ are pairwise coprime, so these products are cyclic by [[grp.products.product-of-cyclics-cyclic-iff]], and the element with every entry $1$ has order equal to the lcm of the orders, which is their product ([[grp.products.order-in-product]]). In $\mathbb{Z}/3 \times \mathbb{Z}/9$ and $\mathbb{Z}/6 \times \mathbb{Z}/10$ the orders share the primes $3$ and $2$. Every element has order dividing the lcm of the factors' orders, $9$ and $30$ respectively, and $(1, 1)$ attains it; these are less than $27$ and $60$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 560
+  last: 576
+solves: x.grp.products.crt.02
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]].'
+references:
+- grp.permutations.order-from-cycle-type
+- grp.products.eg-four-factors
+- grp.products.order-in-product
+- grp.products.product-of-cyclics-cyclic-iff
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]].'
+  related_uses:
+  - '[[grp.products.eg-four-factors]]; Exercise 7; [[grp.permutations.order-from-cycle-type]].'

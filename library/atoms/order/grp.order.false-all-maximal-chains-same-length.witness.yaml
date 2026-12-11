@@ -1,0 +1,21 @@
+id: grp.order.false-all-maximal-chains-same-length.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $A_4$, the chain $\lbrace e \rbrace < \langle (1\,2\,3) \rangle < A_4$ is maximal. Nothing lies strictly between $\lbrace e \rbrace$ and a subgroup of prime order, by Lagrange's theorem. A subgroup strictly between $\langle (1\,2\,3) \rangle$ and $A_4$ would have order divisible by $3$, dividing $12$, and strictly between $3$ and $12$, so of order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). Its length is $2$. The chain $\lbrace e \rbrace < \langle (1\,2)(3\,4) \rangle < V_4 < A_4$, with $V_4$ the Klein four-group in $A_4$, has indices $2, 2, 3$, all prime, so no subgroup fits strictly between consecutive terms (by [[grp.cosets.index-multiplicative]], an intermediate subgroup would split a prime index into two factors greater than $1$); it is maximal, of length $3$.
+
+  No smaller group is a witness. A maximal chain of subgroups of a finite group runs from $\lbrace e \rbrace$ to $G$ through covers, so its length is $\Omega(|G|)$ exactly when every cover in it has prime index, by the equality case of [[grp.order.chain-length-bound]]. The orders below $12$ are $1$, prime powers, $6$ and $10$. In a group of prime power order every cover $H \lessdot K$ has prime index, because $H$ is then a maximal subgroup of the $p$-group $K$ and has index $p$ ([[grp.pgroups.maximal-subgroups]]). In a group of order $2p$, with $p$ an odd prime, a proper non-trivial subgroup has order $2$ or $p$, so a cover has index $2$ or $p$ (from $\lbrace e \rbrace$ to a subgroup of prime order, or from such a subgroup to $G$), or would be $\lbrace e \rbrace \lessdot G$, which cannot happen since $G$ has a subgroup of order $2$ ([[grp.actions.cauchy]]). So every maximal chain in a group of order below $12$ has length $\Omega(|G|)$.
+
+  *Where the argument fails.* The tempting argument copies the theory of composition series, where every step is normal and Jordan–Hölder applies. A maximal chain of subgroups needs no normality, and $\langle (1\,2\,3) \rangle$ is maximal in $A_4$ with index $4$, which is not prime: one step of the chain uses up two prime factors.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 437
+  last: 447
+refutes: grp.order.false-all-maximal-chains-same-length
+references:
+- grp.actions.cauchy
+- grp.cosets.index-multiplicative
+- grp.order.chain-length-bound
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.pgroups.maximal-subgroups

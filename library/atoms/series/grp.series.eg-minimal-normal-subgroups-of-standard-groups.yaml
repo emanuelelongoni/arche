@@ -1,0 +1,30 @@
+id: grp.series.eg-minimal-normal-subgroups-of-standard-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (minimal normal subgroups and socles of eight groups).** By part 3 of [[grp.series.minimal-normal-subgroup-exists]], the minimal normal subgroups of a finite group are found among the normal closures of single elements: they are the non-trivial normal subgroups with no smaller non-trivial normal subgroup inside.
+
+  | Group | Normal subgroups | Minimal normal subgroups | Socle |
+  |---|---|---|---|
+  | $C_{12} = \langle x \rangle$ | one of each order $1, 2, 3, 4, 6, 12$ | $\langle x^6 \rangle$ of order $2$, $\langle x^4 \rangle$ of order $3$ | $\langle x^2 \rangle$, of order $6$ |
+  | $D_4$ | $1$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$ | $\langle r^2 \rangle$ | $\langle r^2 \rangle$ |
+  | $Q_8$ | $1$, $\langle -1 \rangle$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q_8$ | $\langle -1 \rangle$ | $\langle -1 \rangle$ |
+  | $D_6$ | $1$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_6$ | $\langle r^3 \rangle$ of order $2$, $\langle r^2 \rangle$ of order $3$ | $\langle r \rangle$, cyclic of order $6$ |
+  | $A_4$ | $1$, $V_4$, $A_4$ | $V_4$ | $V_4$ |
+  | $S_4$ | $1$, $V_4$, $A_4$, $S_4$ | $V_4$ | $V_4$ |
+  | $S_5$ | $1$, $A_5$, $S_5$ | $A_5$ | $A_5$ |
+  | $A_5 \times C_2$ | $1$, $A_5 \times 1$, $1 \times C_2$, the whole group | $A_5 \times 1$ and $1 \times C_2$ | the whole group |
+
+  In $C_{12}$ every subgroup is normal, and there is one of each order dividing $12$ ([[grp.foundations.subgroups-of-cyclic]]); the minimal ones are those of prime order, and the socle is their product $\langle x^6 \rangle \langle x^4 \rangle = \langle x^2 \rangle$. The lists for $D_4$ and $D_6$ are in [[grp.zoo.dn-normal-subgroups]]; in $D_6$ the socle $\langle r^3 \rangle \times \langle r^2 \rangle$ is the rotation subgroup. In $D_4$, $Q_8$, $A_4$, $S_4$ and $S_5$ there is one minimal normal subgroup and it is the socle. In $A_5 \times C_2$ there are two, of different kinds: $A_5 \times 1$ is non-abelian simple and $1 \times C_2$ is central of order $2$; the socle is their direct product, the whole group. That the four listed subgroups are all the normal subgroups of $A_5 \times C_2$ is a case of Exercise 6.
+
+  The table shows both kinds of [[grp.series.abelian-or-centreless-minimal-normal]]: elementary abelian of rank $1$ (in $C_{12}$, $D_4$, $Q_8$, $D_6$, and $1 \times C_2$), elementary abelian of rank $2$ ($V_4$ in $A_4$ and $S_4$), and non-abelian simple with $k = 1$ ($A_5$).
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 480
+  last: 497
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.minimal-normal-subgroup-exists
+- grp.zoo.dn-normal-subgroups

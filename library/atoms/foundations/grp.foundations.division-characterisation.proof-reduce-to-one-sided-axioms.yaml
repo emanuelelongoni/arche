@@ -1,0 +1,39 @@
+id: grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the characterisation: build a left identity and left inverses, then apply the one-sided theorem.**
+
+  *Idea.* Solve $ya = a$ for one element $a$; the solution is a left identity *for $a$*. Then show it serves every element before calling it a left identity.
+
+  *Statement 1 implies statement 3.* In a group, $x = a^{-1}b$ and $y = ba^{-1}$ solve the two equations, by [[grp.foundations.cancellation]].
+
+  *Statement 3 implies statement 1.* $S$ is not empty, so choose $a \in S$. The equation $ya = a$ has a solution; call it $e$, so $ea = a$. So far $e$ is known to fix only $a$.
+
+  *$e$ is a left identity.* Let $b \in S$. The equation $ax = b$ has a solution $x$, so $b = ax$. Then $eb = e(ax) = (ea)x = ax = b$. So $eb = b$ for every $b \in S$.
+
+  *Left inverses.* For each $b \in S$ the equation $yb = e$ has a solution $y$, which is a left inverse of $b$ with respect to $e$.
+
+  So $S$ is a semigroup with a left identity with respect to which every element has a left inverse, and by [[grp.foundations.one-sided-axioms]] it is a group. $\blacksquare$
+
+
+  *What the proof used.* Besides associativity, three things: that $ya = a$ has a solution for the one chosen $a$, that is $a \in Sa$; that $ax = b$ has a solution for that same $a$ and every $b$, that is $aS = S$; and that $yb = e$ has a solution for every $b$, that is $e \in Sb$. No other instance of statement 3 was used. Exercise 13 asks which conditions on the sets $aS$ and $Sa$ this leaves, and whether they can be weakened further.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 351
+  last: 370
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.one-sided-axioms]], and for the easy direction [[grp.foundations.cancellation]].'
+- atom: grp.foundations.one-sided-axioms
+  citation: '[[grp.foundations.one-sided-axioms]], and for the easy direction [[grp.foundations.cancellation]].'
+legacy_target: grp.foundations.division-characterisation
+references:
+- grp.foundations.cancellation
+- grp.foundations.one-sided-axioms
+annotations:
+  uses_note:
+  - '[[grp.foundations.one-sided-axioms]], and for the easy direction [[grp.foundations.cancellation]].'
+  packaging:
+  - Direct.

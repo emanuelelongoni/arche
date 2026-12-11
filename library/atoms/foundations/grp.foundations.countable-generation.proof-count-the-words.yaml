@@ -1,0 +1,35 @@
+id: grp.foundations.countable-generation.proof-count-the-words
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that a countably generated group is countable: count the words.**
+
+  *Idea.* There are only countably many finite sequences of letters from a countable alphabet, and every element of $\langle S \rangle$ is the value of one of them.
+
+  The set of letters $A = S \times \lbrace 1, -1 \rbrace$ is countable (a letter is a formal pair, [[grp.foundations.word-in-a-set]]): choose an injective map $j$ from $S$ to the positive integers (possible because $S$ is countable) and send the letter $(x, 1)$ to $2j(x)$ and the letter $(x, -1)$ to $2j(x) - 1$. This is an injective map $\iota$ from $A$ to the positive integers: an even value $2j(x)$ comes only from $(x, 1)$ and an odd value $2j(x) - 1$ only from $(x, -1)$, and $j(x)$ determines $x$ since $j$ is injective. Send a word $(a_1, \dots, a_n)$ to the positive integer
+
+  $$p_1^{\iota(a_1)} p_2^{\iota(a_2)} \cdots p_n^{\iota(a_n)} ,$$
+
+  where $p_1 = 2, p_2 = 3, p_3 = 5, \dots$ are the primes in increasing order, and the empty word to $1$. By uniqueness of factorisation into primes this map is injective: the integer determines its exponent at each prime, the length $n$ is the number of primes with a positive exponent (every $\iota(a_i)$ is at least $1$), and the exponents give back the letters, since $\iota$ is injective. So the set of words is countable. By part 2 of [[grp.foundations.generated-subgroup]], the map sending a word to its value is a map from this countable set onto $\langle S \rangle$, so $\langle S \rangle$ is countable. A finitely generated group is $\langle S \rangle$ for a finite set $S$, so it is countable. $\blacksquare$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 346
+  last: 359
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique
+    factorisation of positive integers.'
+- atom: grp.foundations.word-in-a-set
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique
+    factorisation of positive integers.'
+legacy_target: grp.foundations.countable-generation
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.word-in-a-set
+annotations:
+  uses_note:
+  - '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique factorisation
+    of positive integers.'
+  packaging:
+  - 'Direct: an injection into the positive integers.'

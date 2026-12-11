@@ -1,0 +1,37 @@
+id: grp.products.semidirect-universal-property.proof-define-on-the-two-factors
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the universal property.**
+
+  *Idea.* Every element is $(n, e)(e, h)$, so a homomorphism is fixed by what it does on the two factors; and the only relation between the factors is that conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$, which is condition $(\ast)$.
+
+  *A homomorphism gives a pair satisfying $(\ast)$, and is fixed by it.* Let $\theta : N \rtimes_\varphi H \to K$ be a homomorphism and put $\alpha = \theta \circ \iota_N$, $\beta = \theta \circ \iota_H$, homomorphisms as composites of homomorphisms. Applying $\theta$ to the identity $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$ of part 5 of [[grp.products.semidirect-structure]] gives $\beta(h)\, \alpha(n)\, \beta(h)^{-1} = \alpha(\varphi_h(n))$, which is $(\ast)$. And $\theta(n, h) = \theta\bigl((n, e)(e, h)\bigr) = \alpha(n)\, \beta(h)$, so $\theta$ is determined by $\alpha$ and $\beta$.
+
+  *A pair satisfying $(\ast)$ gives a homomorphism.* Given $\alpha$ and $\beta$ with $(\ast)$, define $\theta(n, h) = \alpha(n)\, \beta(h)$. Then
+
+  $$\begin{aligned}
+  \theta\bigl((n_1, h_1)(n_2, h_2)\bigr) &= \theta\bigl(n_1 \varphi_{h_1}(n_2),\ h_1 h_2\bigr) = \alpha(n_1)\, \alpha\bigl(\varphi_{h_1}(n_2)\bigr)\, \beta(h_1)\, \beta(h_2) \\
+  &= \alpha(n_1)\, \beta(h_1)\, \alpha(n_2)\, \beta(h_1)^{-1}\, \beta(h_1)\, \beta(h_2) = \bigl(\alpha(n_1)\beta(h_1)\bigr)\bigl(\alpha(n_2)\beta(h_2)\bigr) ,
+  \end{aligned}$$
+
+  using that $\alpha$ and $\beta$ are homomorphisms in the first line and $(\ast)$ in the second. So $\theta$ is a homomorphism, with $\theta(n, e) = \alpha(n)\beta(e) = \alpha(n)$ and $\theta(e, h) = \alpha(e)\beta(h) = \beta(h)$. It is the only one, by the first paragraph. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 464
+  last: 482
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'
+legacy_target: grp.products.semidirect-universal-property
+references:
+- grp.homs.homomorphism
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: existence and uniqueness.'

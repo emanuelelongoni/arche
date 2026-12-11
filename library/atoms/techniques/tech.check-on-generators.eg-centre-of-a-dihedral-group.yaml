@@ -1,0 +1,19 @@
+id: tech.check-on-generators.eg-centre-of-a-dihedral-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The centre of a dihedral group.** *Serves* [[grp.zoo.dn-centre]].
+
+  Let $n \ge 3$. Since $r$ and $s$ generate $D_n$, an element $z$ is central exactly when it commutes with $r$ and with $s$: if it does, its centraliser is a subgroup containing $r$ and $s$, so it is $D_n$; the converse is the definition of the centre. So the centre is found by testing the $2n$ elements $r^k$ and $r^k s$ ($0 \le k < n$) against two elements only.
+
+  - $r^k$ commutes with $r$. It commutes with $s$ exactly when $s r^k s^{-1} = r^k$, that is $r^{-k} = r^k$, that is $r^{2k} = e$, that is $n$ divides $2k$.
+  - $r^k s$ never commutes with $r$: $r \cdot r^k s = r^{k+1} s$, while $r^k s \cdot r = r^k (s r s^{-1}) s = r^{k-1} s$, and $r^{k+1} \ne r^{k-1}$ because $r^2 \ne e$ when $n \ge 3$.
+
+  So $Z(D_n) = \lbrace e \rbrace$ when $n$ is odd and $Z(D_n) = \lbrace e, r^{n/2} \rbrace$ when $n$ is even. Without the move, showing that $r^{n/2}$ is central would mean testing it against all $2n$ elements.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 145
+  last: 154
+references:
+- grp.zoo.dn-centre

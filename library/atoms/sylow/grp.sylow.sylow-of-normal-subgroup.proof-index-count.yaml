@@ -1,0 +1,59 @@
+id: grp.sylow.sylow-of-normal-subgroup.proof-index-count
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on normal subgroups (count the index).**
+
+  *Idea.* $[N : P \cap N] = [PN : P]$, and $[PN : P]$ divides $[G : P]$, which is prime to $p$; so $P \cap N$ has the full $p$-power order in $|N|$.
+
+  *(a).* Because $N$ is normal, $PN$ is a subgroup of $G$ ([[grp.cosets.permutable-subgroups]]). By the product formula, $|PN| = |P| \, |N| / |P \cap N|$, so
+
+  $$[N : P \cap N] = \frac{|N|}{|P \cap N|} = \frac{|PN|}{|P|} = [PN : P] .$$
+
+  Since $P \le PN \le G$, the index is multiplicative: $[G : P] = [G : PN] \, [PN : P]$ ([[grp.cosets.index-multiplicative]]). So $[PN : P]$ divides $[G : P] = m$, which is prime to $p$. Now $P \cap N$ is a subgroup of $P$, so a $p$-subgroup, of order $p^a$ say, and $|N| = p^a \, [N : P \cap N]$ with $p \nmid [N : P \cap N]$. So $p^a$ is the full power of $p$ in $|N|$, and $P \cap N \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (c) in $N$.
+
+  *(b).* Let $Q \in \operatorname{Syl}_p(N)$. Then $Q$ is a $p$-subgroup of $G$, so it lies in some $P' \in \operatorname{Syl}_p(G)$ ([[grp.sylow.first-facts]] (a)). Let $P'$ be any Sylow $p$-subgroup of $G$ with $Q \le P'$. Then $Q \le P' \cap N$. By (a) applied to $P'$, $P' \cap N$ is a Sylow $p$-subgroup of $N$, so it has the same order as $Q$, and $Q = P' \cap N$.
+
+  *(c).* Put $Q = P \cap N$, a Sylow $p$-subgroup of $N$ by (a). By part (b) of the Frattini argument ([[grp.sylow.frattini-argument]]), $n_p(N) = [G : N_G(Q)]$. If $g \in N_G(P)$, then $g Q g^{-1} = gPg^{-1} \cap gNg^{-1} = P \cap N = Q$, because conjugation by $g$ is a bijection of $G$ and so respects intersections. So $N_G(P) \le N_G(Q)$, and by multiplicativity of the index
+
+  $$n_p(G) = [G : N_G(P)] = [G : N_G(Q)] \, [N_G(Q) : N_G(P)] = n_p(N) \, [N_G(Q) : N_G(P)] ,$$
+
+  using $n_p(G) = [G : N_G(P)]$ from the counting theorem.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 325
+  last: 347
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+legacy_target: grp.sylow.sylow-of-normal-subgroup
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.sylow.counting
+- grp.sylow.first-facts
+- grp.sylow.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+  packaging:
+  - Direct.

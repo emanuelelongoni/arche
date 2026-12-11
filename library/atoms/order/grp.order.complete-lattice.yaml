@@ -1,0 +1,23 @@
+id: grp.order.complete-lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (complete lattices).** Let $P$ be a poset. For $t \in P$ and $S \subseteq P$ write $t \le S$ when $t \le s$ for every $s \in S$, that is, when $t$ is a lower bound of $S$. This is the other side of the notation $S \le u$ of [[grp.order.supremum]]. In this notation the infimum of $S$ is the element $m$ with $m \le S$ such that $t \le S$ implies $t \le m$.
+
+  $P$ is a *complete lattice* if every subset $S \subseteq P$, the empty subset and infinite subsets included, has a supremum $\bigvee S$ and an infimum $\bigwedge S$.
+
+  1. If every subset of $P$ has an infimum, then $P$ is a complete lattice, and for every $S \subseteq P$
+  $$\bigvee S = \bigwedge U(S), \qquad U(S) = \lbrace u \in P : S \le u \rbrace ,$$
+  the infimum of the set of upper bounds of $S$.
+  2. Dually, if every subset of $P$ has a supremum, then $P$ is a complete lattice, and $\bigwedge S$ is the supremum of the set of lower bounds of $S$.
+  3. A complete lattice is a lattice. It has a least element, $\bigvee \varnothing = \bigwedge P$, and a greatest element, $\bigwedge \varnothing = \bigvee P$. In particular it is not empty.
+
+  The empty subset cannot be left out of the hypothesis of statement 1 ([[grp.order.false-nonempty-infima-suffice]]).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 183
+  last: 195
+references:
+- grp.order.false-nonempty-infima-suffice
+- grp.order.supremum

@@ -1,0 +1,33 @@
+id: x.grp.series.chain-conditions.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  For each $u \in G$, the map $X \mapsto uXu^{-1}$ sends subgroups to subgroups and preserves inclusions, and $X \mapsto u^{-1}Xu$ is its inverse.
+
+  (a) Put $H_k = g^{-k} H g^k$ for $k \ge 0$. Conjugating $gHg^{-1} \le H$ by $g^{-(k+1)}$ gives $g^{-k}Hg^{k} \le g^{-(k+1)}Hg^{k+1}$, that is, $H_k \le H_{k+1}$. By Max there is $n$ with $H_n = H_{n+1}$. Conjugating this equality by $g^{n+1}$ gives $gHg^{-1} = H$.
+
+  (b) Put $H_k = g^k H g^{-k}$. Conjugating $gHg^{-1} \le H$ by $g^k$ gives $H_{k+1} \le H_k$. By Min there is $n$ with $H_{n+1} = H_n$, and conjugating by $g^{-n}$ gives $gHg^{-1} = H$.
+
+  (c) $H = \langle b \rangle = \tau_{\mathbb{Z}}$ and $g = a$: by point 3 of [[grp.series.eg-two-generator-group-of-maps-of-q]], $a \tau_s a^{-1} = \tau_{2s}$, so $aHa^{-1} = \tau_{2\mathbb{Z}}$, which is properly contained in $H$ since it does not contain $\tau_1$. This is consistent with (a) and (b): $G$ satisfies neither Max nor Min. It does satisfy Max-n, so Max-n is not enough in (a). The sequences of the solution are here $\tau_{\mathbb{Z}} < \tau_{\frac12\mathbb{Z}} < \tau_{\frac14\mathbb{Z}} < \cdots$ and $\tau_{\mathbb{Z}} > \tau_{2\mathbb{Z}} > \tau_{4\mathbb{Z}} > \cdots$.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 766
+  last: 789
+solves: x.grp.series.chain-conditions.10
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]].'
+references:
+- grp.order.conjugates-form-antichain
+- grp.order.false-conjugate-inside-is-equal
+- grp.series.eg-two-generator-group-of-maps-of-q
+- grp.series.endomorphisms-under-chain-conditions
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]].'
+  related_uses:
+  - '[[grp.order.conjugates-form-antichain]] reaches the same conclusion when $H$ is finite, or of finite
+    index, or $g$ has finite order; [[grp.order.false-conjugate-inside-is-equal]]; Proof A of [[grp.series.endomorphisms-under-chain-conditions]],
+    which is (b) and its mirror for an arbitrary endomorphism in place of conjugation.'

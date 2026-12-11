@@ -1,0 +1,29 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  A map $x \mapsto cx + k$ does what is asked exactly when $c x_1 + k = y_1$ and $c x_2 + k = y_2$. Subtracting, $c(x_1 - x_2) = y_1 - y_2$. Since $x_1 \ne x_2$, the element $x_1 - x_2$ is invertible in $\mathbb{F}_5$, so $c = (y_1 - y_2)(x_1 - x_2)^{-1}$ is the only possibility, and it is not $0$ because $y_1 \ne y_2$. Then $k = y_1 - c x_1$ is forced, and with these values both equations hold. So exactly one element of $F_{20}$ works.
+
+  Let $F_{20}$ act on the set of ordered pairs of distinct elements of $\mathbb{F}_5$, by $f \cdot (x_1, x_2) = (f(x_1), f(x_2))$. There are $5 \times 4 = 20$ such pairs. What was just shown says that the action is transitive and that the stabiliser of a pair is trivial (only the identity sends a pair to itself). By [[grp.actions.orbit-stabiliser-finite-count]], $|F_{20}| = 20 \times 1 = 20$. $\blacksquare$
+
+  The same argument works over every $\mathbb{F}_p$, and shows that $\mathrm{Aff}(\mathbb{F}_p)$ has order $p(p - 1)$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 761
+  last: 778
+solves: x.grp.zoo.small-nonabelian-semidirect-products.12
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.order-of-gl
+- tech.compute-order-by-orbit-and-stabiliser
+- x.grp.actions.orbit-stabiliser.01
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]].'
+  related_uses:
+  - The order of $S_n$ and of $GL_n(\mathbb{F}_p)$ come from the same count on ordered tuples ([[x.grp.actions.orbit-stabiliser.01]],
+    [[grp.linear.order-of-gl]]).

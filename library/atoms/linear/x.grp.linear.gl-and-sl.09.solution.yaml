@@ -1,0 +1,40 @@
+id: x.grp.linear.gl-and-sl.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $A \mapsto \begin{pmatrix} A & 0 \\ 0 & 1 \end{pmatrix}$. (b) $A \mapsto \begin{pmatrix} A & 0 \\ 0 & (\det A)^{-1} \end{pmatrix}$.
+
+  **Marking.** Many maps are correct, and the rule checks properties, not agreement with the answer above: a proposed map earns the mark if it lands in the stated group, is a homomorphism and has trivial kernel. Other correct answers include $A \mapsto A \oplus c(A)$ in (a) for any homomorphism $c : GL_n(F) \to F^\ast$ (in the notation below), the map $A \mapsto \begin{pmatrix} (\det A)^{-1} & 0 \\ 0 & A \end{pmatrix}$ in (b), and any conjugate of a correct map by a fixed element of the target group.
+
+  Write $A \oplus c$ for the $(n+1) \times (n+1)$ matrix with $A$ in the top left block, $c$ in the bottom right corner and $0$ elsewhere. Block multiplication gives $(A \oplus c)(A' \oplus c') = AA' \oplus cc'$, and $\det(A \oplus c) = c \det A$ (expand along the last row).
+
+  (a) $\iota(A) = A \oplus 1$ has determinant $\det A \ne 0$, so it lies in $GL_{n+1}(F)$; $\iota(AA') = AA' \oplus 1 = \iota(A)\iota(A')$; and $\iota(A) = I$ only for $A = I$, since $A$ is the top left block. So $\iota$ is an injective homomorphism.
+
+  (b) $\kappa(A) = A \oplus (\det A)^{-1}$ has determinant $\det A \cdot (\det A)^{-1} = 1$, so it lies in $SL_{n+1}(F)$. It is a homomorphism because $\kappa(A)\kappa(A') = AA' \oplus (\det A)^{-1}(\det A')^{-1} = AA' \oplus (\det AA')^{-1} = \kappa(AA')$, using the multiplicativity of the determinant and that $F^\ast$ is commutative. It is injective for the same reason as $\iota$.
+
+  So $GL_n(F)$ is isomorphic to a subgroup of $SL_{n+1}(F)$: a statement about $SL_{n+1}(F)$ alone (that it contains a non-abelian subgroup, an element of some order) can be tested on $GL_n(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 612
+  last: 636
+solves: x.grp.linear.gl-and-sl.09
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.linear.false-diagonal-normal-in-triangular
+- grp.linear.false-triangular-group-always-non-abelian
+- grp.linear.sl-normal-in-gl.proof-kernel-of-determinant
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - '[[grp.linear.false-diagonal-normal-in-triangular]], [[grp.linear.false-triangular-group-always-non-abelian]]
+    and the proof of statement 3 in [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]] place a
+    $2 \times 2$ matrix in the top left corner of an $n \times n$ matrix, with $1$ elsewhere on the diagonal
+    and $0$ off it; that is the map of (a), applied $n - 2$ times. The affine group `grp.linear.affine-group`
+    sits in $GL_{n+1}(F)$ in a similar way, as the matrices with an invertible $A$ in the top left $n
+    \times n$ block, a column $b \in F^n$ in the last column above the bottom right entry, and last row
+    $(0, \dots, 0, 1)$.'

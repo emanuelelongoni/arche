@@ -1,0 +1,17 @@
+id: grp.order.false-finitely-many-normal-subgroups.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $A$ be the group of even permutations of $\mathbb{N}$ that move only finitely many points: the union of the chain $A_3 \le A_4 \le A_5 \le \cdots$, where $A_n$ acts on $\lbrace 0, 1, \dots, n - 1 \rbrace$ and fixes every larger number. It is a subgroup by statement 5 of [[grp.order.join-of-subgroups]], and it is infinite, since it contains the $3$-cycles $(0\,1\,k)$ for every $k \ge 2$. It is simple ([[grp.permutations.finitary-alternating-group-simple]]), so it has exactly two normal subgroups.
+
+  *Where the argument fails.* The proof for subgroups uses the cyclic subgroups $\langle g \rangle$, one for each element, which cover the group. Cyclic subgroups need not be normal, and the normal subgroups of a simple group are too few to cover it. This is [[tech.test-against-infinite-groups]]: a finiteness statement about subgroups is tested against an infinite simple group.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 563
+  last: 571
+refutes: grp.order.false-finitely-many-normal-subgroups
+references:
+- grp.order.join-of-subgroups
+- grp.permutations.finitary-alternating-group-simple
+- tech.test-against-infinite-groups

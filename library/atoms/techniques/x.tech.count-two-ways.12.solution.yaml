@@ -1,0 +1,30 @@
+id: x.tech.count-two-ways.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The groups may be infinite, so their elements cannot be counted and no equation between orders is available. What is finite is the number of cosets. The left cosets of $K$ in $G$ fall into blocks, one for each coset of $H$, and the blocks can be matched with one another.
+
+  Let $g_1 H, \dots, g_m H$ be the left cosets of $H$ in $G$. Each left coset $gK$ of $K$ lies inside the coset $gH$, because $K \le H$, and so inside exactly one of the $g_i H$, since these are disjoint. So the left cosets of $K$ in $G$ are split into $m$ blocks: the block $B_i$ consists of the cosets of $K$ contained in $g_i H$.
+
+  Each block has $n$ cosets. The map $hK \mapsto g_i hK$, from the left cosets of $K$ in $H$ to $B_i$, is well defined and injective, because $g_i h K = g_i h' K$ exactly when $hK = h'K$. It is onto: a coset $gK$ in $B_i$ has $g \in g_i H$, so $g = g_i h$ with $h \in H$, and $gK$ is the image of $hK$. So each $B_i$ has $[H : K] = n$ elements, and $[G : K] = mn$.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 481
+  last: 498
+solves: x.tech.count-two-ways.12
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: '[[tech.partition-and-compare-sizes]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+- grp.order.equivalence-and-partition
+- tech.partition-and-compare-sizes
+annotations:
+  technique_note:
+  - '[[tech.partition-and-compare-sizes]].'
+  related_uses:
+  - '[[grp.cosets.lagrange]]; [[grp.cosets.product-formula]], whose second proof ([[grp.cosets.product-formula.proof-count-cosets-of-k-in-hk]])
+    writes $HK$ as the disjoint union of $[H : H \cap K]$ left cosets of $K$; [[grp.order.equivalence-and-partition]].'

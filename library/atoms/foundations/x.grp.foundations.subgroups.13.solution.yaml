@@ -1,0 +1,40 @@
+id: x.grp.foundations.subgroups.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) $e = g e g^{-1} \in gHg^{-1}$. For $h, k \in H$,
+
+  $$(g h g^{-1})(g k g^{-1})^{-1} = g h g^{-1} \, g k^{-1} g^{-1} = g (h k^{-1}) g^{-1} ,$$
+
+  using $(g k g^{-1})^{-1} = g k^{-1} g^{-1}$ (the inverse of a product is the product of the inverses in reverse order). Since $h k^{-1} \in H$, this lies in $gHg^{-1}$. By the one-step test, $gHg^{-1} \le G$.
+
+  (b) The map is onto by the definition of $gHg^{-1}$. If $g h g^{-1} = g k g^{-1}$, cancelling $g$ on the left and $g^{-1}$ on the right gives $h = k$.
+
+  (c) For every integer $k$, $(g a g^{-1})^k = g a^k g^{-1}$. So the powers of $g a g^{-1}$ are exactly the elements $g a^k g^{-1}$, $k \in \mathbb{Z}$, which make up $g \langle a \rangle g^{-1}$. $\blacksquare$
+
+  In particular $|g a g^{-1}| = |a|$, by (b), (c) and statement 3 of [[grp.foundations.powers-form-a-subgroup]].
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 879
+  last: 906
+solves: x.grp.foundations.subgroups.13
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $g$ respects products and
+    inverses, so it carries the subgroup $H$ to a subgroup and $\langle a \rangle$ to $\langle gag^{-1}
+    \rangle$.'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.cosets.conjugate-subgroup
+- grp.cosets.normal-subgroup
+- grp.foundations.powers-form-a-subgroup
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $g$ respects products and inverses,
+    so it carries the subgroup $H$ to a subgroup and $\langle a \rangle$ to $\langle gag^{-1} \rangle$.'
+  related_uses:
+  - Conjugate subgroups are [[grp.cosets.conjugate-subgroup]], and the subgroups equal to all their conjugates
+    are the normal subgroups, [[grp.cosets.normal-subgroup]]. Stabilisers of points in one orbit are conjugate,
+    [[grp.actions.stabilisers-conjugate]].

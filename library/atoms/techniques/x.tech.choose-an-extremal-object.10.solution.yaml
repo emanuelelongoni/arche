@@ -1,0 +1,32 @@
+id: x.tech.choose-an-extremal-object.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An abelian subgroup always lies inside its centraliser; the claim is that for a good choice nothing else does. An element of the centraliser outside $H$ would enlarge $H$ to a larger abelian subgroup, so the good choice is one that cannot be enlarged.
+
+  (a) The abelian subgroups of $G$ form a finite family containing $\lbrace e \rbrace$. Choose a member $H$ of largest order. As $H$ is abelian, $H \le C_G(H)$. If $x \in C_G(H)$ and $x \notin H$, then $H$ and $x$ generate an abelian subgroup, since its generators commute with one another ([[grp.foundations.generated-by-commuting]]), and it is larger than $H$. That contradicts the choice of $H$; so $C_G(H) = H$.
+
+  The argument shows that every *maximal* abelian subgroup satisfies $C_G(H) = H$, and the converse holds: if $C_G(H) = H$ and $K \ge H$ is abelian, then $K \le C_G(H) = H$. So the subgroups asked for are exactly the maximal abelian subgroups.
+
+  (b) The abelian subgroups of $S_3$ are $\lbrace e \rbrace$, the three subgroups of order $2$ and $A_3$. The subgroup $\lbrace e \rbrace$ has centraliser $S_3$. The centraliser of $(1\,2)$ is $\langle (1\,2) \rangle$, since $(1\,3)$, $(2\,3)$ and the $3$-cycles do not commute with $(1\,2)$; the same holds for the other two transpositions. The centraliser of $A_3$ is $A_3$, since no transposition commutes with $(1\,2\,3)$. **Answer:** $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$ and $A_3$. They have different orders, so "maximal" here does not mean "of largest order".
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 426
+  last: 445
+solves: x.tech.choose-an-extremal-object.10
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]].'
+references:
+- grp.cosets.centraliser
+- grp.foundations.generated-by-commuting
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.sylow.false-maximal-means-largest
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]].'
+  related_uses:
+  - '[[grp.pgroups.maximal-normal-abelian-self-centralising]], the same improvement step among normal
+    abelian subgroups; [[grp.sylow.false-maximal-means-largest]]; [[grp.cosets.centraliser]].'

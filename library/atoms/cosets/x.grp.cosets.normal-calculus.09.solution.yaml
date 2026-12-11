@@ -1,0 +1,30 @@
+id: x.grp.cosets.normal-calculus.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $HN$ is a subgroup ([[grp.cosets.subgroup-times-normal]]). By part 1 of [[grp.cosets.product-formula]], the rule $h(H \cap N) \mapsto hN$ is a bijection from the left cosets of $H \cap N$ in $H$ to the left cosets of $N$ contained in $HN$. Since $HN$ is a subgroup containing $N$, the left cosets of $N$ contained in $HN$ are exactly the left cosets of $N$ in $HN$, and their number is $[HN : N]$. So $[HN : N] = [H : H \cap N]$.
+
+  (b) By (a), $[HN : N] = [H : H \cap N]$, which divides $|H|$ by Lagrange's theorem in $H$. By the tower law for $N \le HN \le G$ ([[grp.cosets.index-multiplicative]]), $[G : N] = [G : HN]\,[HN : N]$, so $[HN : N]$ divides $[G : N]$. Being a common divisor of two coprime numbers, $[HN : N] = 1$, so $HN = N$, and $H \subseteq HN = N$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 706
+  last: 724
+solves: x.grp.cosets.normal-calculus.09
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.normal-coprime-index-unique
+- grp.cosets.product-formula
+- grp.cosets.subgroup-times-normal
+- grp.homs.second-isomorphism
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - 'Part (a) is the count behind [[grp.homs.second-isomorphism]]. Applied to a subgroup $H$ of order
+    $|N|$ when $|N|$ is coprime to $[G : N]$, part (b) gives $H = N$: such an $N$ is the only subgroup
+    of its order, as in [[grp.cosets.normal-coprime-index-unique]].'

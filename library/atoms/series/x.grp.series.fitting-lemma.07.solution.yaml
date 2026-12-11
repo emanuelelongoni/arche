@@ -1,0 +1,34 @@
+id: x.grp.series.fitting-lemma.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step 4, in its second sentence.
+
+  A homomorphism $\varphi : G \to G'$ carries a normal subgroup of $G$ to a normal subgroup of $\varphi(G)$, not of $G'$ ([[grp.homs.image-of-normal-subgroup]]). Applied to $N = G$ this says only that $H$ is normal in $H$. The claim is false: for the endomorphism $\rho$ of $S_3$ with kernel $A_3$ and image $\langle (1\,2) \rangle$ ([[grp.series.eg-retraction-of-s3]]), $n = 1$ serves in step 1 and $H = \langle (1\,2) \rangle$ is not normal in $S_3$.
+
+  Steps 1, 2 and 3 are correct for every endomorphism of a finite group, and step 5 would follow from step 4. The argument never uses that $f$ is normal, and step 4 is where that hypothesis is needed: if $f$ is normal then so is $f^n$, and the image of a normal endomorphism is a normal subgroup.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 791
+  last: 814
+solves: x.grp.series.fitting-lemma.07
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: a proof of Fitting''s lemma that does not mention normality
+    of $f$ must be wrong, and the place to look is the one step where the hypothesis enters the true proof.'
+references:
+- grp.homs.false-image-of-normal-is-normal
+- grp.homs.image-of-normal-subgroup
+- grp.series.eg-retraction-of-s3
+- grp.series.false-fitting-for-arbitrary-endomorphisms
+- tech.ask-what-the-proof-used
+- x.grp.series.indecomposable-groups.07
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: a proof of Fitting''s lemma that does not mention normality of
+    $f$ must be wrong, and the place to look is the one step where the hypothesis enters the true proof.'
+  related_uses:
+  - '[[grp.series.false-fitting-for-arbitrary-endomorphisms]]; [[grp.homs.false-image-of-normal-is-normal]];
+    Exercise 7 of the previous lesson, [[x.grp.series.indecomposable-groups.07]], where a complement is
+    likewise mistaken for a direct factor.'

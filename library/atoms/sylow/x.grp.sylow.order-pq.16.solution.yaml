@@ -1,0 +1,54 @@
+id: x.grp.sylow.order-pq.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Isomorphic groups have isomorphic automorphism groups, and $G \cong \mathrm{Aff}_p(q)$ by [[grp.sylow.nonabelian-order-pq-is-affine]]. So we may take $G = \mathrm{Aff}_p(q)$, a subgroup of $A$. Write $f_{c,d}$ for $x \mapsto cx + d$, $R$ for the group of $c$ with $c^p = 1$, $\alpha = f_{1,1}$, and $\beta = f_{u,0}$ for a fixed $u \in R$ with $u \ne 1$; $\alpha$ and $\beta$ generate $G$ and $\beta \alpha \beta^{-1} = \alpha^u$ ([[grp.sylow.affine-group-of-order-pq]]). Two computations will be used. For $g = f_{c,d} \in A$ and any integer $r$,
+
+  $$g\, \alpha^r g^{-1}(x) = c\bigl(c^{-1}(x - d) + r\bigr) + d = x + cr, \qquad \text{so } g\, \alpha^r g^{-1} = \alpha^{cr}; \tag{1}$$
+
+  and the multiplier of $g\, f_{c',d'}\, g^{-1}$ is $c\, c'\, c^{-1} = c'$, by the composition formula.
+
+  *Step 1: $A$ acts on $G$ by conjugation.* By the second computation, if $h \in G$ (multiplier in $R$) and $g \in A$, then $g h g^{-1}$ has the same multiplier, so it lies in $G$. So $G$ is normal in $A$, and $\kappa \colon A \to \mathrm{Aut}(G)$, $\kappa(g)(h) = g h g^{-1}$, is a homomorphism.
+
+  *Step 2: $\kappa$ is injective.* Let $g = f_{c,d}$ be in the kernel, so $g$ commutes with $\alpha$ and with $\beta$. By (1) with $r = 1$, $\alpha = g \alpha g^{-1} = \alpha^c$, so $c = 1$ and $g = \alpha^d$. Then $\beta g \beta^{-1} = \alpha^{ud}$ by (1) applied to $\beta$, and this equals $g = \alpha^d$, so $(u - 1) d = 0$ in $\mathbb{Z}/q$. As $u \ne 1$ and $\mathbb{Z}/q$ is a field, $d = 0$. So $g$ is the identity. Hence $|\mathrm{Aut}(G)| \ge |A| = q(q-1)$.
+
+  *Step 3: $|\mathrm{Aut}(G)| \le q(q-1)$.* An automorphism $\varphi$ of $G$ is determined by $\varphi(\alpha)$ and $\varphi(\beta)$, because $\alpha$ and $\beta$ generate $G$. The element $\varphi(\alpha)$ has order $q$, so it lies in the only subgroup of order $q$ of $G$, the translations: $\varphi(\alpha) = \alpha^r$ with $r \ne 0$ in $\mathbb{Z}/q$. That leaves $q - 1$ possibilities. Write $\varphi(\beta) = f_{c,d}$ with $c \in R$. Applying $\varphi$ to $\beta \alpha \beta^{-1} = \alpha^u$ gives $f_{c,d}\, \alpha^r f_{c,d}^{-1} = \alpha^{ur}$, and the left side is $\alpha^{cr}$ by (1). So $cr = ur$, and $c = u$ because $r \ne 0$. So $\varphi(\beta)$ is one of the $q$ maps $f_{u,d}$. Altogether there are at most $(q - 1) q$ automorphisms.
+
+  By Steps 2 and 3, $|\mathrm{Aut}(G)| = q(q-1)$, and the injective homomorphism $\kappa$ between groups of the same finite order is an isomorphism $A \cong \mathrm{Aut}(G)$.
+
+  A consequence: every automorphism of $\mathrm{Aff}_p(q)$ is conjugation by an affine map. The inner ones are the conjugations by elements of $G$ itself; since the centre of $G$ is trivial (Exercise 12) there are $pq$ of them, so the inner automorphisms have index $(q-1)/p$ in $\mathrm{Aut}(G)$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 961
+  last: 988
+solves: x.grp.sylow.order-pq.16
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in Steps 1 and 2; [[tech.pin-down-a-map-by-generator-images]]
+    in Step 3; [[tech.compare-sizes-to-force-equality]] at the end.'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in Steps 1 and 2; [[tech.pin-down-a-map-by-generator-images]]
+    in Step 3; [[tech.compare-sizes-to-force-equality]] at the end.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in Steps 1 and 2; [[tech.pin-down-a-map-by-generator-images]]
+    in Step 3; [[tech.compare-sizes-to-force-equality]] at the end.'
+references:
+- grp.homs.inner-automorphisms
+- grp.homs.n-over-c
+- grp.permutations.aut-of-sn
+- grp.products.holomorph
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.nonabelian-order-pq-is-affine
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.compare-sizes-to-force-equality
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]] in Steps 1 and 2; [[tech.pin-down-a-map-by-generator-images]]
+    in Step 3; [[tech.compare-sizes-to-force-equality]] at the end.'
+  related_uses:
+  - For $p = 2$, $q = 3$ this says $\mathrm{Aut}(S_3) \cong S_3$, the first case of [[grp.permutations.aut-of-sn]].
+    The group $A$ is the holomorph of $C_q$ ([[grp.products.holomorph]]). The homomorphism $\kappa$ is
+    the map of [[grp.homs.n-over-c]] for the normal subgroup $G$ of $A$, and the count of inner automorphisms
+    is [[grp.homs.inner-automorphisms]].

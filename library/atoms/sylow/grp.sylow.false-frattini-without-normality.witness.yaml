@@ -1,0 +1,14 @@
+id: grp.sylow.false-frattini-without-normality.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $G = S_3$, $H = P = \langle (1\,2) \rangle$, $p = 2$. The normaliser of $P$ in $S_3$ is $P$ itself (conjugating $(1\,2)$ by $(1\,3)$ gives $(3\,2)$), so $H \, N_G(P) = P$, of order $2$, not $S_3$.
+
+  *Where the argument fails.* At its first step: $gPg^{-1}$ need not lie in $H$ when $H$ is not normal, so it need not be a Sylow subgroup of $H$, and the conjugacy theorem in $H$ cannot be applied to it. Here $(1\,3) P (1\,3)^{-1} = \langle (2\,3) \rangle$ is not in $H$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 558
+  last: 566
+refutes: grp.sylow.false-frattini-without-normality
+references: []

@@ -1,0 +1,14 @@
+id: grp.products.false-crt-without-coprime.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $m = n = 2$: $\mathbb{Z}/2 \times \mathbb{Z}/2$ has no element of order $4$ (every element added to itself gives $0$), while $1 \in \mathbb{Z}/4$ has order $4$. It is the smallest witness: a witness needs $\gcd(m, n) > 1$, hence $m, n \ge 2$ and $mn \ge 4$, and $(2, 2)$ is the only pair with $mn = 4$ and $\gcd(m, n) > 1$.
+
+  *Where the argument fails.* $\theta$ is a homomorphism between groups of equal order, but its kernel is $l\mathbb{Z}/mn\mathbb{Z}$ with $l = \operatorname{lcm}(m, n)$, which has $mn/l = \gcd(m, n)$ elements (Proof B). Here $\theta(2) = (0, 0)$. Equivalently, in Proof A, $(1, 1)$ has order $\operatorname{lcm}(2, 2) = 2$, not $4$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 482
+  last: 490
+refutes: grp.products.false-crt-without-coprime
+references: []

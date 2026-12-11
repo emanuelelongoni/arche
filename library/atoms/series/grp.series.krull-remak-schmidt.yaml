@@ -1,0 +1,34 @@
+id: grp.series.krull-remak-schmidt
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Krull–Remak–Schmidt).** Let $G \ne 1$ be a group that satisfies Max-n and Min-n. Then $G$ has a Remak decomposition, and if
+
+  $$G = H_1 \times \cdots \times H_r = K_1 \times \cdots \times K_s$$
+
+  are two Remak decompositions of $G$, then $r = s$ and there is a permutation $\sigma$ of $\lbrace 1, \dots, r \rbrace$ with $H_i \cong K_{\sigma(i)}$ for every $i$.
+
+  So the number of factors of a Remak decomposition and the isomorphism types of the factors, counted with multiplicity, depend only on $G$. In particular this holds for every non-trivial finite group and for every non-trivial group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
+
+  What the theorem does not say:
+
+  - It does not say that $H_i = K_{\sigma(i)}$ as subgroups ([[grp.series.false-factors-are-unique-as-subgroups]]). When that is true is the subject of [[grp.series.unique-decomposition-without-central-automorphisms]].
+  - It does not say that every direct factor of $G$ is a product of some of the $H_i$ ([[grp.series.false-direct-factor-is-a-product-of-given-factors]]); a direct factor is only isomorphic to such a product (Exercise 18).
+  - It says nothing without the chain conditions. A group with neither may have no Remak decomposition at all ([[grp.series.eg-infinite-direct-sum-has-no-remak-decomposition]]), and the consequences drawn from the theorem below fail for such groups ([[grp.series.false-cancellation-in-all-groups]]).
+
+  Where the hypotheses are used. Existence needs one chain condition ([[grp.series.direct-decomposition-exists]]). In the comparison, both chain conditions are used for one purpose only: each $H_i$ inherits them, so that [[grp.series.sum-of-several-normal-endomorphisms]] applies to the normal endomorphisms of $H_i$. Normality of the subgroups is what makes the projections normal endomorphisms; for decompositions as a semidirect product there is no such theorem ([[grp.series.false-semidirect-decompositions-are-unique]]).
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 209
+  last: 225
+references:
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.direct-decomposition-exists
+- grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+- grp.series.false-cancellation-in-all-groups
+- grp.series.false-direct-factor-is-a-product-of-given-factors
+- grp.series.false-factors-are-unique-as-subgroups
+- grp.series.false-semidirect-decompositions-are-unique
+- grp.series.sum-of-several-normal-endomorphisms
+- grp.series.unique-decomposition-without-central-automorphisms

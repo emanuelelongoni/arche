@@ -1,0 +1,27 @@
+id: x.grp.permutations.cycles.22.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* $X = \emptyset$ and $Y = \lbrace 1 \rbrace$. Each has exactly one permutation (the empty map, and the identity), so both symmetric groups are the group with one element.
+
+  *What is true.* If $X$ and $Y$ are both non-empty, the statement holds. With $|X| = n$ and $|Y| = n'$, the groups have $n!$ and $n'!$ elements ([[grp.permutations.sym-depends-only-on-cardinality]]), and isomorphic groups have the same order. For $n \ge 1$, $(n+1)! = (n+1)\,n! > n!$, so $n \mapsto n!$ is strictly increasing on $n \ge 1$ and $n! = n'!$ forces $n = n'$. The only coincidence is $0! = 1!$, which is the witness.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 1029
+  last: 1046
+solves: x.grp.permutations.cycles.22
+techniques: []
+references:
+- grp.classification.order-8
+- grp.permutations.sym-depends-only-on-cardinality
+annotations:
+  technique_note:
+  - None from the registry. The statement is settled by comparing orders, after checking the smallest
+    cases.
+  related_uses:
+  - 'Comparing orders is the crudest invariant for telling groups apart; finer ones are used in [[grp.classification.order-8]].
+    Equal orders do not give isomorphic groups: $S_3$ and the cyclic group of order $6$ both have six
+    elements.'

@@ -1,0 +1,26 @@
+id: x.grp.sylow.normalisers-and-inheritance.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $M = N_G(P)$. If $M$ is normal in $G$ then $N_G(M) = G$. By [[grp.sylow.normaliser-self-normalising]] (a), $N_G(M) = M$. So $M = G$, that is, every element of $G$ normalises $P$, and $P$ is normal in $G$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 709
+  last: 724
+solves: x.grp.sylow.normalisers-and-inheritance.07
+techniques: []
+references:
+- grp.pgroups.normalisers-grow
+- grp.sylow.normaliser-self-normalising
+- x.grp.sylow.normalisers-and-inheritance.16
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the normaliser theorem once and compares two descriptions
+    of $N_G(M)$.
+  related_uses:
+  - The same comparison shows that a maximal subgroup containing $N_G(P)$ is not normal unless it is $G$,
+    part of [[x.grp.sylow.normalisers-and-inheritance.16]]; the contrast with $p$-groups, where proper
+    subgroups are never self-normalising, is [[grp.pgroups.normalisers-grow]].

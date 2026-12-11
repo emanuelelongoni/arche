@@ -1,0 +1,17 @@
+id: grp.abelian.false-torsion-subgroup-is-a-summand.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $P = \prod_p \mathbb{Z}/p\mathbb{Z}$, by part 4 of [[grp.abelian.torsion-need-not-split]]. Exercise 14 gives a second witness, $\prod_{n \ge 1} \mathbb{Z}/2^n\mathbb{Z}$, in which every torsion element has order a power of $2$.
+
+  *Where the tempting argument fails.* For a finitely generated group the complement of $T(G)$ is the image of a section $s : G/T(G) \to G$ of the quotient map, and the section exists because $G/T(G)$ is free: one lifts a basis ([[grp.abelian.surjection-onto-free-splits]]). That step uses "finitely generated and torsion-free implies free" (part 3 of [[grp.abelian.torsion-subgroup]]). For $P$ the quotient $P/T$ is torsion-free and as far from free as possible: it is divisible. A section $s : P/T \to P$ would be an injective homomorphism from a non-zero divisible group to $P$; its image would be a non-zero divisible subgroup of $P$, and $P$ has no element other than $0$ divisible by every prime.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 470
+  last: 478
+refutes: grp.abelian.false-torsion-subgroup-is-a-summand
+references:
+- grp.abelian.surjection-onto-free-splits
+- grp.abelian.torsion-need-not-split
+- grp.abelian.torsion-subgroup

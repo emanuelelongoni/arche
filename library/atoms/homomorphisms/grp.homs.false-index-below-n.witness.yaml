@@ -1,0 +1,16 @@
+id: grp.homs.false-index-below-n.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $G = C_4 = \langle a \rangle$, $N = \langle a^2 \rangle$ of order $2$, $H = \lbrace e \rbrace$. Then $[G : H] = 4$, while $HN/N$ is trivial and $[G/N : HN/N] = 2$. The smallest witness is $G = N = C_2$ with $H$ trivial: $2$ against $1$.
+
+  *Where the argument fails.* Part 4 applies to $HN$, which contains $N$: $[G : HN] = [G/N : HN/N]$. Then $[G:H] = [G:HN]\,[HN:H]$ ([[grp.cosets.index-multiplicative]]), and $[HN : H] = [N : H \cap N]$ ([[grp.homs.diamond-indices]], part 3, with the two subgroups exchanged, since $HN = NH$). So $[G : H] = [G/N : HN/N]\,[N : H \cap N]$. The factor $[N : H \cap N]$ is $1$ exactly when $N \le H$; for infinite indices, multiplication by a factor greater than $1$ can leave the cardinal unchanged.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 465
+  last: 473
+refutes: grp.homs.false-index-below-n
+references:
+- grp.cosets.index-multiplicative
+- grp.homs.diamond-indices

@@ -1,0 +1,50 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Extend $v_p$ to non-zero rationals by $v_p(a/b) = v_p(a) - v_p(b)$; the reduced denominator of $y$ has exponent $\max(0, -v_p(y))$ at $p$. Hence, for a rational $x \ne 0$,
+
+  $$x \in S' = z' S_{1,M'} \iff \text{the reduced denominator of } x/z' \text{ lies in } D_{M'} \iff v_p(x) - v_p(z') \ge -m'_p \text{ for every prime } p .$$
+
+  (c) **Criterion.** $S \subseteq S'$ if and only if, for every prime $p$,
+
+  $$m_p + v_p(z') \le m'_p + v_p(z),$$
+
+  with the usual conventions: (a finite number) $\le \infty$ and $\infty \le \infty$ count as true, and $\infty \le$ (a finite number) as false.
+
+  *Proof.* Every element of $S$ is an integer multiple of some $z/d$ with $d \in D_M$, and these lie in $S$; so, $S'$ being a subgroup, $S \subseteq S'$ exactly when every $z/d$ with $d \in D_M$ lies in $S'$. By the display, that says $v_p(d) + v_p(z') \le m'_p + v_p(z)$ for every $d \in D_M$ and every $p$. For fixed $p$, the values $v_p(d)$ for $d \in D_M$ are all the integers from $0$ to $m_p$ (all non-negative integers if $m_p = \infty$). So the condition holds for all $d$ exactly when it holds with $m_p$ in place of $v_p(d)$, with the stated conventions.
+
+  (a) For $z = z'$ the criterion is $m_p \le m'_p$ for all $p$. (b) For $M = M'$: at a prime with $m_p$ finite it reads $v_p(z') \le v_p(z)$; at a prime with $m_p = \infty$ it holds, and admissibility gives $v_p(z) = v_p(z') = 0$ there. So $S \subseteq S'$ exactly when $z'$ divides $z$.
+
+  *Test.* $2\mathbb{Z} = S_{2,0}$ and $\langle 1/2 \rangle = S_{1,M'}$ with $m'_2 = 1$. For $2\mathbb{Z} \subseteq \langle 1/2 \rangle$ at $p = 2$: $0 + 0 \le 1 + 1$, true, and at other primes $0 \le 0$. For the reverse inclusion at $p = 2$: $1 + 1 \le 0 + 0$, false.
+
+  *What else a reader might find.* The criterion compares one number per prime, $h_p = v_p(z) - m_p$ (read as $-\infty$ when $m_p = \infty$): $S \subseteq S'$ exactly when $h_p \ge h'_p$ for all $p$. Indeed the display shows that $S$ is the set of $x$ with $v_p(x) \ge h_p$ for all $p$, together with $0$. In these terms the intersection $S \cap S'$ has the numbers $\max(h_p, h'_p)$, and $S + S'$, the smallest subgroup containing both, has $\min(h_p, h'_p)$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 634
+  last: 663
+solves: x.grp.zoo.rationals-and-pruefer-groups.06
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The
+    condition is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
+    is not tagged.)'
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The
+    condition is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
+    is not tagged.)'
+references:
+- grp.zoo.cn
+- grp.zoo.z
+- tech.argue-one-prime-at-a-time
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The condition
+    is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
+    is not tagged.)'
+  related_uses:
+  - For subgroups of [[grp.zoo.z]] the criterion is "$n\mathbb{Z} \subseteq n'\mathbb{Z}$ exactly when
+    $n'$ divides $n$", the case $M = M' = 0$; the subgroup lattice of [[grp.zoo.cn]] is the lattice of
+    divisors for the same reason.

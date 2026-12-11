@@ -1,0 +1,38 @@
+id: x.grp.actions.colourings.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $20$, $315$ and $51$.
+
+  The number of beads is a prime $p$ in each case. The identity has $p$ cycles and fixes all $k^p$ colourings. Each of the other $p - 1$ rotations has order $p$, so it moves every bead, and its cycles all have length $p$: it has one cycle and fixes the $k$ one-colour colourings. By [[grp.actions.colouring-count]] the count is $(k^p + (p-1)k)/p = (k^p - k)/p + k$, the case $n = p$ of [[grp.actions.necklace-count]]:
+
+  - $p = 7$, $k = 2$: $(128 - 2)/7 + 2 = 18 + 2 = 20$;
+  - $p = 7$, $k = 3$: $(2187 - 3)/7 + 3 = 312 + 3 = 315$;
+  - $p = 5$, $k = 3$: $(243 - 3)/5 + 3 = 48 + 3 = 51$.
+
+  The term $k$ counts the one-colour necklaces. Each of the other $k^p - k$ colourings is fixed by no rotation but the identity, since each other rotation fixes only the one-colour colourings; so its stabiliser is trivial and its orbit has $p$ colourings, by [[grp.actions.orbit-stabiliser-finite-count]].
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 435
+  last: 456
+solves: x.grp.actions.colourings.01
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the
+    number of colourings each fixes, found from the cycles of a rotation of prime order.'
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.colouring-count
+- grp.actions.necklace-count
+- grp.actions.orbit-stabiliser-finite-count
+- tech.count-orbits-by-averaging
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the number of
+    colourings each fixes, found from the cycles of a rotation of prime order.'
+  related_uses:
+  - The same division of non-constant colourings into orbits of size $p$ proves $k^p \equiv k \pmod p$
+    in [[x.grp.actions.fixed-point-congruence.06]]; the same cycle structure, all cycles of length $p$,
+    appears in [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]].

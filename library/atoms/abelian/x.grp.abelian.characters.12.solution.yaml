@@ -1,0 +1,50 @@
+id: x.grp.abelian.characters.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (b) No: $A_4$ has at most one subgroup of each prime index and is not cyclic.
+
+  (a) *If $G$ is cyclic*, it has exactly one subgroup of each order dividing $|G|$ ([[grp.foundations.subgroups-of-cyclic]]). A subgroup of index $p$ is a subgroup of order $|G|/p$ ([[grp.cosets.lagrange]]), so there is at most one.
+
+  *Conversely*, suppose that for every prime $p$ dividing $|G|$, $G$ has at most one subgroup of index $p$. By consequence 3 of [[grp.abelian.subgroups-and-quotients-match]], $G$ has as many subgroups of order $p$ as of index $p$, so it has at most one subgroup of order $p$. Let $G_p$ be the $p$-primary component. It is non-trivial: $G$ has an element of order $p$ ([[grp.abelian.cauchy-abelian]]), and that element has $p$-power order, so lies in $G_p$. So $G_p$ has at least one subgroup of order $p$; every subgroup of order $p$ of $G_p$ is a subgroup of order $p$ of $G$, so $G_p$ has exactly one, and by [[grp.abelian.unique-subgroup-of-order-p-cyclic]] $G_p$ is cyclic. $G$ is the internal direct product of its primary components ([[grp.abelian.primary-decomposition]]), which are cyclic of pairwise coprime orders, so $G$ is cyclic ([[grp.products.crt]]). If $|G| = 1$ there are no primes to check and $G$ is cyclic. $\blacksquare$
+
+  (b) $A_4$ ([[grp.zoo.a4]]) has order $12$, so the primes are $2$ and $3$. Its elements are $e$, the three products of two disjoint transpositions, which have order $2$, and the eight $3$-cycles, which have order $3$.
+
+  - *Index $3$.* A subgroup of order $4$ has no element of order $3$, by Lagrange's theorem, so it lies in the set $V$ of $e$ and the three elements of order $2$, which has $4$ elements; so it is $V$. And $V$ is a subgroup: $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$, and likewise the product of any two distinct elements of order $2$ in $V$ is the third. So $A_4$ has exactly one subgroup of index $3$.
+  - *Index $2$.* Let $H$ have index $2$. If $g \in H$ then $g^2 \in H$. If $g \notin H$, the left cosets of $H$ are $H$ and $gH$; and $g^2 \in gH$ would give $g \in H$; so $g^2 \in H$. Hence $H$ contains the square of every element. A $3$-cycle $\sigma$ satisfies $\sigma = \sigma^4 = (\sigma^2)^2$, so it is a square, and $H$ contains all eight $3$-cycles, which is too many for a subgroup of order $6$. So $A_4$ has no subgroup of index $2$ (this is also [[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  $A_4$ has no element of order $12$, so it is not cyclic. The step of (a) that fails is consequence 3: $A_4$ has three subgroups of order $2$ and none of index $2$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 898
+  last: 923
+solves: x.grp.abelian.characters.12
+techniques: []
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.false-unique-subgroup-of-order-p-nonabelian
+- grp.abelian.primary-decomposition
+- grp.abelian.subgroups-and-quotients-match
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.cosets.lagrange
+- grp.foundations.cyclic-by-counting
+- grp.foundations.subgroups-of-cyclic
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.products.crt
+- grp.zoo.a4
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies consequence 3 of [[grp.abelian.subgroups-and-quotients-match]]
+    to turn index $p$ into order $p$, then the theorem on cyclic $p$-groups and the primary decomposition;
+    part (b) lists the elements of $A_4$ by order.
+  related_uses:
+  - 'Turning subgroups of index $d$ into subgroups of order $d$ is used in Exercise 9. With every divisor
+    $d$ in place of every prime $p$, no matching is needed and commutativity is not: a subgroup of index
+    $d$ is one of order $|G|/d$ by Lagrange''s theorem, and a finite group with at most one subgroup of
+    each order is cyclic. Indeed, each element of order $k$ generates the only subgroup of order $k$,
+    so there are at most as many elements of order $k$ as a cyclic group of order $k$ has generators;
+    these numbers of generators, summed over the $k$ dividing $d$, add up to $d$ (sort the elements of
+    a cyclic group of order $d$ by their orders), so there are at most $d$ solutions of $x^d = e$, and
+    [[grp.foundations.cyclic-by-counting]] applies. With prime orders in place of prime indices commutativity
+    is needed as well: [[grp.abelian.false-unique-subgroup-of-order-p-nonabelian]].'

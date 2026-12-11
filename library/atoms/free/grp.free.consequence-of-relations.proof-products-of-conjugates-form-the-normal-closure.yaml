@@ -1,0 +1,75 @@
+id: grp.free.consequence-of-relations.proof-products-of-conjugates-form-the-normal-closure
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on consequences: products of conjugates form the normal closure.**
+
+  *Idea.* The products of conjugates of relators and their inverses already form a normal subgroup, and every normal subgroup containing the relators contains them. Inserting a relator into the middle of a word is multiplying by a conjugate of it.
+
+  *Moves do not change the value.* Let $p, q$ be words. Deleting or inserting an inverse pair: $p\, y\, y^{-1} q$ has value $\bar p\, \bar y\, \bar y^{-1} \bar q = \bar p \bar q$. Deleting or inserting $r^{\pm 1}$ with $r \in R$: $p\, r^{\pm 1} q$ has value $\bar p\, \bar r^{\pm 1} \bar q = \bar p \bar q$, because $\bar r = e$ ([[grp.free.presentation-is-largest-model]], statement 2). So (3) implies (1): a chain of moves from $w$ to $\epsilon$ gives $\bar w = \bar \epsilon = e$.
+
+  *(1) is equivalent to (2).* Let $C$ be the set of all products, in $F(X)$, of $k \ge 0$ elements of the form $g\, \rho(r)^{\varepsilon} g^{-1}$ with $g \in F(X)$, $r \in R$, $\varepsilon = \pm 1$. The product in $F(X)$ is $u \ast v = \rho(uv)$ ([[grp.free.free-group]]). For all words $p, q$, $\rho(\rho(p) q) = \rho(pq) = \rho(p\, \rho(q))$: since $\rho(\rho(p)) = \rho(p)$, the words $p$ and $\rho(p)$ are freely equivalent ([[grp.free.free-equivalence-by-reduced-form]], statement 2, the "if" direction); the steps joining them, made inside the prefix $p$ of $pq$, join $pq$ to $\rho(p) q$; so these two have the same reduced form (statement 2 again, the "only if" direction). The same argument on the suffix gives the other equality. Together the two facts say that the reduced form of a concatenation of words is the product in $F(X)$ of their reduced forms. Also $\rho(u^{-1}) = \rho(u)^{-1}$ in the group $F(X)$ ([[grp.free.reduced-words-form-a-group]], statement 1) for every word $u$: by the same two facts $\rho(u^{-1}) \ast \rho(u) = \rho(u^{-1} u)$, and $u^{-1} u$ is carried to $\epsilon$ by deleting inverse pairs from the middle out, so $\rho(u^{-1} u) = \epsilon$ (statement 2 once more). Applying this to the $u_i$, and to the $r_i$ with $\varepsilon_i = -1$, the reduced form of a word $u_1 r_1^{\varepsilon_1} u_1^{-1} \cdots u_k r_k^{\varepsilon_k} u_k^{-1}$ is the product in $F(X)$ of the elements $\rho(u_i)\, \rho(r_i)^{\varepsilon_i} \rho(u_i)^{-1}$. So (2) says exactly that $\rho(w) \in C$, and (1) says that $\rho(w) \in \langle\!\langle R \rangle\!\rangle$. It remains to show $C = \langle\!\langle R \rangle\!\rangle$.
+
+  - $C$ contains $e$ (take $k = 0$) and is closed under products (write two products side by side).
+  - $C$ is closed under inverses: $(c_1 \cdots c_k)^{-1} = c_k^{-1} \cdots c_1^{-1}$, and $(g \rho(r)^{\varepsilon} g^{-1})^{-1} = g \rho(r)^{-\varepsilon} g^{-1}$. So $C$ is a subgroup.
+  - $C$ is normal: for $h \in F(X)$, $h (c_1 \cdots c_k) h^{-1} = (h c_1 h^{-1}) \cdots (h c_k h^{-1})$, and $h\, g \rho(r)^{\varepsilon} g^{-1} h^{-1} = (hg) \rho(r)^{\varepsilon} (hg)^{-1}$.
+  - $C$ contains each $\rho(r)$ (take $k = 1$, $g = e$, $\varepsilon = 1$).
+  - If $M$ is a normal subgroup containing every $\rho(r)$, then $M$ contains $\rho(r)^{-1}$, hence every conjugate $g \rho(r)^{\pm 1} g^{-1}$, hence every product of them: $C \subseteq M$.
+
+  So $C$ is the smallest normal subgroup containing the $\rho(r)$, which is $\langle\!\langle R \rangle\!\rangle$. This also proves consequence (a).
+
+  *(2) implies (3).* Let $V = u_1 r_1^{\varepsilon_1} u_1^{-1} \cdots u_k r_k^{\varepsilon_k} u_k^{-1}$, a word, with $\rho(V) = \rho(w)$. Build $V$ from $\epsilon$ by moves, one block at a time, appending at the right: for $u_i = y_1 \cdots y_p$, insert $y_1 y_1^{-1}$, then $y_2 y_2^{-1}$ between $y_1$ and $y_1^{-1}$, and so on, which produces $u_i u_i^{-1}$ by moves (M1); then insert $r_i^{\varepsilon_i}$ between $u_i$ and $u_i^{-1}$ by a move (M2). So moves carry $\epsilon$ to $V$. Since $\rho(V) = \rho(w)$, the words $V$ and $w$ are freely equivalent ([[grp.free.free-equivalence-by-reduced-form]], statement 2), so moves (M1) carry $V$ to $w$. Every move can be undone by a move of the same kind, so reading the chain $\epsilon \to V \to w$ backwards carries $w$ to $\epsilon$.
+
+  *Consequence (b).* $\bar u = \bar v$ exactly when $u v^{-1}$ is a consequence. If moves carry $u v^{-1}$ to $\epsilon$, then moves carry $u$ to $v$: first $u \to u v^{-1} v$ by inserting inverse pairs, then apply the chain to the prefix $u v^{-1}$. Conversely, if moves carry $u$ to $v$ then $\bar u = \bar v$, since moves do not change the value.
+
+  *Consequence (c).* The moves of [[grp.free.normal-form-set]] are (M1), together with: for a relation $u = v$, replace a factor $u$ by $v$ or $v$ by $u$; for a relator $r$ alone (the relation $r = \epsilon$), insert or delete $r$. Read every relation $u = v$ as the relator $u v^{-1}$. Replacing $u$ by $v$ is a chain of our moves: $p\,u\,q \to p\, u v^{-1} v\, q$ by (M1), then delete $u v^{-1}$ by (M2). Inserting $r^{-1}$ is a chain of the moves of that definition: $pq \to p\, r^{-1} r\, q$ by (M1), then delete $r$; and inserting $r = u v^{-1}$ is $pq \to p\, v v^{-1} q \to p\, u v^{-1} q$, replacing $v$ by $u$. Moves of either system are reversible, so the two systems carry the same words to each other. By (b), a relation is derived exactly when it holds in $P$; and $W$ is a set of normal forms exactly when every word is carried by moves to a member of $W$, that is, when every value $\bar w$, which is to say every element of $P$ (statement 1 of [[grp.free.presentation-is-largest-model]] and [[grp.foundations.generated-subgroup]]), is the value of a member of $W$. $\blacksquare$
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 225
+  last: 250
+cited_uses:
+- atom: grp.cosets.normal-closure
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.free-equivalence-by-reduced-form
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.free-group
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.normal-form-set
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.presentation-is-largest-model
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.free.consequence-of-relations
+references:
+- grp.cosets.normal-closure
+- grp.foundations.generated-subgroup
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.free-group
+- grp.free.normal-form-set
+- grp.free.presentation-is-largest-model
+- grp.free.reduced-words-form-a-group
+annotations:
+  uses_note:
+  - '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
+    [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
+    [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct; a cycle of implications together with the identification of $C$.

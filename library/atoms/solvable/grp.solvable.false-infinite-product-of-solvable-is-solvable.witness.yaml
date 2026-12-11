@@ -1,0 +1,21 @@
+id: grp.solvable.false-infinite-product-of-solvable-is-solvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  Build finite $2$-groups $P_1, P_2, \dots$ as permutation groups. $P_1 = \langle (1\,2) \rangle$, acting on $\lbrace 1, 2 \rbrace$. Given $P_n$ acting on $\lbrace 1, \dots, 2^n \rbrace$, let $P_n^\ast$ be its copy acting on $\lbrace 2^n + 1, \dots, 2^{n+1} \rbrace$ (relabel each point $i$ as $i + 2^n$), let $t$ be the permutation swapping $i$ and $i + 2^n$ for each $i \le 2^n$, and put $P_{n+1} = \langle P_n, P_n^\ast, t \rangle$.
+
+  - *Each $P_n$ is solvable.* $P_n$ and $P_n^\ast$ move disjoint sets of points, so they commute elementwise and their intersection is $1$, and $B = P_n P_n^\ast \cong P_n \times P_n$. Conjugation by $t$ swaps $P_n$ and $P_n^\ast$, and $t^2 = e$, so $B$ is normal in $P_{n+1}$ and $P_{n+1} = B \cup Bt$; as $t$ moves the point $1$ out of $\lbrace 1, \dots, 2^n \rbrace$ and $B$ does not, $t \notin B$, so $P_{n+1}/B$ has order $2$. By induction, the product theorem and part 3 of [[grp.solvable.closure-properties]], every $P_n$ is solvable.
+  - *$\operatorname{dl}(P_n) \ge n$.* For $a \in P_n$ write $a^\ast = t a t^{-1}$ for its copy in $P_n^\ast$. Then $[a, t] = a \cdot t a^{-1} t^{-1} = a (a^\ast)^{-1}$. Let $\rho : B \to P_n$ be the projection that keeps what an element does on $\lbrace 1, \dots, 2^n \rbrace$; it is a homomorphism with $\rho(a (a^\ast)^{-1}) = a$. Now $P_{n+1}' \le B$ by (F1), and $\rho(P_{n+1}')$ contains every $a \in P_n$, so $\rho(P_{n+1}') = P_n$. By fact (ii) of Proof A of the closure theorem, applied to $\rho$ restricted to $P_{n+1}'$, $\rho(P_{n+1}^{(k+1)}) = P_n^{(k)}$ for every $k$. So if $P_n^{(k)} \ne 1$ then $P_{n+1}^{(k+1)} \ne 1$, which gives $\operatorname{dl}(P_{n+1}) \ge \operatorname{dl}(P_n) + 1$, and from $\operatorname{dl}(P_1) = 1$, $\operatorname{dl}(P_n) \ge n$.
+
+  Let $P = P_1 \times P_2 \times P_3 \times \cdots$, the set of all sequences $(x_1, x_2, \dots)$ with $x_n \in P_n$, multiplied coordinatewise. The projection $\pi_n : P \to P_n$ is a surjective homomorphism, so fact (ii) gives $\pi_n(P^{(k)}) = P_n^{(k)}$, which is not trivial when $n > k$. So $P^{(k)} \ne 1$ for every $k$, and $P$ is not solvable. The same holds for the subgroup of sequences with only finitely many coordinates different from $e$, since $\pi_n$ restricted to that subgroup is still onto $P_n$ (it contains the sequences with a single coordinate different from $e$), so fact (ii) applies to it in the same way.
+
+  *Where the argument fails.* Proof B of the product theorem inducts on the number of factors and so reaches every finite product, never the infinite one. Proof A gives $\operatorname{dl}$ of a finite product as the largest $\operatorname{dl}$ of a factor, and here the derived lengths have no largest value. With bounded derived lengths, say all at most $d$, the statement is true: every commutator of $P$ is computed coordinatewise, so by induction on $i$, $P^{(i)} \le P_1^{(i)} \times P_2^{(i)} \times \cdots$, and $P^{(d)} = 1$. The derived series of $P$ here never stops falling: $\pi_n(P^{(k)}) = P_n^{(k)}$ and $P_n^{(k+1)} \ne P_n^{(k)}$ for $n > k$, because a non-trivial solvable group is not perfect. So part 1 of [[grp.solvable.solvable-residual]] fails for infinite groups too.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 374
+  last: 387
+refutes: grp.solvable.false-infinite-product-of-solvable-is-solvable
+references:
+- grp.solvable.closure-properties
+- grp.solvable.solvable-residual

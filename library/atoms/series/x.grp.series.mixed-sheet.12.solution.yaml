@@ -1,0 +1,33 @@
+id: x.grp.series.mixed-sheet.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** T, V, P, R, U. Any order is accepted in which T and V come before P, and P and R come before U. The lines Q and S do not belong.
+
+  (T) is the second isomorphism theorem ([[grp.homs.second-isomorphism]]); (V) and (R) are [[grp.series.length-additive]] for $H \cap N \trianglelefteq H$ and $N \trianglelefteq G$; (P) combines (T) and (V); (U) puts (P) into (R).
+
+  (Q) is false in general: $A_4 \le A_5$ and $m_{C_2}(A_4) = 2 > 0 = m_{C_2}(A_5)$. It holds for subnormal $H$, and $H$ is not assumed subnormal. (S) assumes $H \cap N = 1$, which is not given.
+
+  Two instances. $S_4 = S_3 V_4$ with $S_3 \cap V_4 = 1$: the factors $C_2, C_3$ of $S_3$ and $C_2, C_2$ of $V_4$ together are those of $S_4$. $S_4 = D A_4$ with $D$ a subgroup of order $8$: $m_{C_2}(S_4) = 3 \le 3 + 2$, with strict inequality because $D \cap A_4 = V_4 \ne 1$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 745
+  last: 772
+solves: x.grp.series.mixed-sheet.12
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: the quotient $G/N$ at the top of the diamond is replaced
+    by $H/(H \cap N)$ at the side.'
+references:
+- grp.homs.second-isomorphism
+- grp.series.false-subgroup-factors-among-group-factors
+- grp.series.length-additive
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: the quotient $G/N$ at the top of the diamond is replaced by $H/(H
+    \cap N)$ at the side.'
+  related_uses:
+  - '[[grp.series.length-additive]]; [[grp.series.false-subgroup-factors-among-group-factors]] is line
+    (Q); Exercise 1(e) is the case in which $H$ is normal too.'

@@ -1,0 +1,17 @@
+id: grp.linear.eg-heisenberg-over-f3
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($U_3(\mathbb{F}_3)$, the non-abelian group of order $27$ and exponent $3$).** $H(\mathbb{F}_3)$ has $27$ elements, every one other than the identity of order $3$ ([[grp.linear.heisenberg-over-prime-fields]]), and it is not abelian, since $(1, 0, 0)(0, 1, 0) = (1, 1, 1)$ while $(0, 1, 0)(1, 0, 0) = (1, 1, 0)$. These two facts separate it from the other groups of order $27$: the abelian ones, and the non-abelian group $C_9 \rtimes C_3$, which has an element of order $9$ ([[grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed]]).
+
+  Its subgroups of order $9$ are easy to list. Let $S$ be a subgroup of order $9$ and $Z = \lbrace (0, 0, c) \rbrace$ the centre, of order $3$. First, $S$ contains $Z$. Otherwise $S \cap Z$ is a subgroup of $Z$ other than $Z$, so it is trivial by Lagrange's theorem ([[grp.cosets.lagrange]]); then the homomorphism $(a, b, c) \mapsto (a, b)$ of [[grp.linear.heisenberg-group]], restricted to $S$, has trivial kernel, so it is injective and its image has $9$ elements, which is all of $\mathbb{F}_3^2$. So $S$ contains some $s = (1, 0, c)$ and some $s' = (0, 1, c')$, and then also $[s, s'] = (0, 0, 1 \cdot 1 - 0 \cdot 0) = (0, 0, 1)$, which lies in $Z$ and is not $e$: a contradiction. So $Z \le S$, and $S$ is the full preimage of its image in $H(\mathbb{F}_3)/Z \cong \mathbb{F}_3^2$, an additive subgroup of order $3$, that is, a line through $0$. There are four lines, spanned by $(1, 0)$, $(0, 1)$, $(1, 1)$ and $(1, 2)$, so there are exactly four subgroups of order $9$. Each is abelian, because the commutator of $(a, b, c)$ and $(a', b', c')$ is $(0, 0, ab' - a'b)$ and two vectors on one line have determinant $0$; with exponent $3$, each is $C_3 \times C_3$. The check script finds the four subgroups by brute force.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 542
+  last: 546
+references:
+- grp.cosets.lagrange
+- grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed
+- grp.linear.heisenberg-group
+- grp.linear.heisenberg-over-prime-fields

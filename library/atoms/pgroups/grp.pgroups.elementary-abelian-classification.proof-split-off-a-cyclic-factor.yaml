@@ -1,0 +1,33 @@
+id: grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the classification: split off a cyclic factor.**
+
+  *Idea.* No linear algebra. Take $x \ne e$ and, among the subgroups that meet $\langle x \rangle$ only in $e$, one $H$ of largest order. Then $\langle x \rangle H$ is all of $E$, so $E = \langle x \rangle \times H$, and induction finishes.
+
+  Write $E$ multiplicatively and use strong induction on $|E|$. If $E = \lbrace e \rbrace$, then $E \cong C_p^0$. Otherwise choose $x \ne e$. Since $x^p = e$ and $p$ is prime, $x$ has order $p$ and $\langle x \rangle \cong C_p$. Among the subgroups $H$ of $E$ with $H \cap \langle x \rangle = \lbrace e \rbrace$ (the trivial subgroup is one) choose one of largest order.
+
+  *Claim: $\langle x \rangle H = E$.* Suppose not, and take $y \in E$ outside $\langle x \rangle H$. Since $E$ is abelian and $y^p = e$, the set $H' = \lbrace h y^b : h \in H,\ 0 \le b < p \rbrace$ is a subgroup; it contains $H$ and $y$, and $y \notin H$, so $|H'| > |H|$. By the choice of $H$, the subgroup $H'$ meets $\langle x \rangle$ in more than $e$: there are $a, b, h$ with $x^a = h y^b \ne e$. If $b = 0$ then $x^a = h \in H \cap \langle x \rangle = \lbrace e \rbrace$, a contradiction. So $1 \le b \le p - 1$, and $b$ has an inverse $c$ modulo $p$. Then $y^b = h^{-1} x^a$, and
+
+  $$y = y^{bc} = (y^b)^c = (h^{-1} x^a)^c = x^{ac} h^{-c} \in \langle x \rangle H ,$$
+
+  which contradicts the choice of $y$. So $\langle x \rangle H = E$.
+
+  Both $\langle x \rangle$ and $H$ are normal, as $E$ is abelian; they meet in $e$; their product is $E$. So $E$ is their internal direct product ([[grp.products.internal-direct-product]]) and $|E| = p |H|$. The group $H$ is elementary abelian of smaller order, so by induction $H \cong C_p^m$ for some $m$, and $E \cong C_p \times C_p^m = C_p^{m+1}$, of order $p^{m+1}$. That $n$ is determined by $E$ follows from the order, as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 259
+  last: 278
+cited_uses:
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]].'
+legacy_target: grp.pgroups.elementary-abelian-classification
+references:
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]].'
+  packaging:
+  - Strong induction on $|E|$; inside it, an extremal choice and a contradiction.

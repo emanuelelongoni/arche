@@ -1,0 +1,26 @@
+id: x.grp.free.schreier-index-formula.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Step 3 is wrong. Step 2 is the index formula, and it speaks of subgroups of *finite* index $k$. Step 3 applies it to $H$ without knowing that the index of $H$ is finite. Steps 1 and 2 are correct ([[grp.free.conjugates-free-of-infinite-rank]], [[grp.free.schreier-index-formula]]), and steps 4 and 5 are correct deductions from step 3.
+
+  The conclusion is false. $H$ lies in the kernel of $F(a, b) \to \mathbb{Z}$, $a \mapsto 0$, $b \mapsto 1$, so $b^n \notin H$ for $n \ne 0$ and the cosets $Hb^n$ are different: the index is infinite. And $H$ is not normal: by [[grp.free.fg-normal-subgroup-finite-index]] a non-trivial finitely generated normal subgroup has finite index. Directly: the core of $H$ has the edges $1 \xrightarrow{b} 2$, $2 \xrightarrow{b} 3$ and a loop labelled $a$ at each vertex; reading $b^3ab^{-3}$ from $1$ stops at the vertex $3$, where no $b$-edge starts, so the conjugate $b^3ab^{-3}$ of $a$ is not in $H$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1292
+  last: 1313
+solves: x.grp.free.schreier-index-formula.17
+techniques: []
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.false-finitely-generated-subgroups-have-finite-index
+- grp.free.fg-normal-subgroup-finite-index
+- grp.free.schreier-index-formula
+- x.grp.free.nielsen-schreier.11
+annotations:
+  technique_note:
+  - None from the registry. The solution checks each hypothesis of the theorem quoted against the data.
+  related_uses:
+  - '[[grp.free.false-finitely-generated-subgroups-have-finite-index]]; [[x.grp.free.nielsen-schreier.11]],
+    a flaw of the same kind in the use of the theorem on the Schreier basis.'

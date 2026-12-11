@@ -1,0 +1,30 @@
+id: x.grp.abelian.exponent.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) For $p = 2$: $1! = 1 \equiv -1 \pmod 2$. Let $p$ be odd. The classes $1, 2, \dots, p - 1$ modulo $p$ are the elements of the group $(\mathbb{Z}/p)^\times$, which is abelian, so $(p-1)!$ is congruent to the product of all its elements. Pair each class $x$ with its inverse $x^{-1}$. The classes paired with themselves are those with $x^2 \equiv 1$, that is $p \mid (x - 1)(x + 1)$; since $p$ is prime it divides $x - 1$ or $x + 1$, so $x \equiv 1$ or $x \equiv -1$, and these are distinct since $p > 2$. Each pair $\lbrace x, x^{-1} \rbrace$ with $x \ne x^{-1}$ multiplies to $1$. So the product of all elements is $1 \cdot (-1) = -1$. This is [[grp.abelian.product-of-all-elements]] for $(\mathbb{Z}/p)^\times$, whose only element of order $2$ is $-1$. $\blacksquare$
+
+  (b) Let $n > 1$ be composite, with a divisor $d$, $1 < d < n$. Then $d \le n - 1$, so $d$ divides $(n - 1)!$. If $n$ divided $(n-1)! + 1$, so would $d$, and then $d$ would divide $(n - 1)! + 1 - (n - 1)! = 1$, which is false. $\blacksquare$
+
+  So $(n-1)! \equiv -1 \pmod n$ holds exactly when $n$ is prime.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 511
+  last: 529
+solves: x.grp.abelian.exponent.10
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.product-of-all-elements
+- grp.abelian.product-of-all-elements.proof-pair-with-inverse
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - '[[grp.abelian.product-of-all-elements.proof-pair-with-inverse]] is the same pairing in any finite
+    abelian group; Exercise 14 pairs exponents $k$ with $n - k$. The fact that $x^2 = 1$ has only the
+    solutions $\pm 1$ is the case $d = 2$ of the root count used in [[grp.abelian.finite-subgroup-of-field-cyclic]].'

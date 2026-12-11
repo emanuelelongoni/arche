@@ -1,0 +1,21 @@
+id: x.grp.solvable.commutators.08
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims that $[ab, c] = [b,c]\,[a,c]$ for all elements $a, b, c$ of any group. Exactly one step is wrong. Which, and why?
+
+  > (1) $[ab, c] = ab\,c\,(ab)^{-1} c^{-1} = a b c b^{-1} a^{-1} c^{-1}$, because $(ab)^{-1} = b^{-1} a^{-1}$.
+  > (2) Inserting $c^{-1} c$ after $b^{-1}$, this equals $a\,(b c b^{-1} c^{-1})\,c a^{-1} c^{-1} = a\,[b,c]\,c a^{-1} c^{-1}$.
+  > (3) Inserting $a^{-1} a$ after $[b,c]$, this equals $(a [b,c] a^{-1})\,(a c a^{-1} c^{-1}) = (a [b,c] a^{-1})\,[a,c]$.
+  > (4) The commutators of the group generate a subgroup that is normal, since a conjugate of a commutator is a commutator; so $a [b,c] a^{-1} = [b,c]$.
+  > (5) Hence $[ab, c] = [b,c]\,[a,c]$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 532
+  last: 555
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

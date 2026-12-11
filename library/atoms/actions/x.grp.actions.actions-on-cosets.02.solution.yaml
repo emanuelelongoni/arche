@@ -1,0 +1,33 @@
+id: x.grp.actions.actions-on-cosets.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) For $h \in H$, $hH = H$, because $hH \subseteq H$ by closure and every $h' \in H$ is $h(h^{-1}h')$ with $h^{-1}h' \in H$.
+
+  (b) In $S_3$ with $H = \langle (1\,2) \rangle$: $(1\,2)(1\,3) = (1\,3\,2)$, so $(1\,2) \cdot (1\,3)H = (1\,3\,2)H = (2\,3)H$, which is not $(1\,3)H$ (the pair lists the three cosets). In general $h$ fixes $aH$ only when $a^{-1}ha \in H$.
+
+  (c) The kernel is the core of $H$ ([[grp.actions.coset-action]], part 5). If $H$ is normal, all its conjugates equal $H$, so the core is $H$.
+
+  (d) The same $S_3$ and $H$: the action is faithful (Case 1 of the pair), and $H$ has order $2$. Faithfulness says that the core is trivial, not that $H$ is.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 609
+  last: 635
+solves: x.grp.actions.actions-on-cosets.02
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.coset-action
+- grp.actions.false-kernel-of-coset-action-is-h
+- grp.actions.n-factorial
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Part (b) and (d) are [[grp.actions.false-kernel-of-coset-action-is-h]] seen from two sides. Part (c)
+    is used in Exercise 1 and in [[grp.actions.n-factorial]] when $H$ is normal.

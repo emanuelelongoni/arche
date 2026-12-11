@@ -1,0 +1,25 @@
+id: grp.cosets.eg-standard-index-two
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the standard subgroups of index 2, and why they are normal).** In each case below the subgroup is the kernel of a homomorphism onto $\lbrace 1, -1 \rbrace$, so it has index $2$ by part 5 of [[grp.cosets.index-two-parity]], and it is normal by [[grp.cosets.index-two-normal]], without a single conjugate being computed.
+
+  1. *$A_n$ in $S_n$, for $n \ge 2$.* The sign is a homomorphism from $S_n$ onto $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]); it is onto because a transposition has sign $-1$. Its kernel is $A_n$, the even permutations ([[grp.permutations.alternating-group]]). So $A_n$ has index $2$ and is normal in $S_n$, and the parity rule is the familiar rule for signs: odd times odd is even.
+  2. *The rotations in $D_n$, for $n \ge 3$.* The map $r^k s^f \mapsto (-1)^f$, for $0 \le k < n$ and $f \in \lbrace 0, 1 \rbrace$, is a homomorphism from $D_n$ onto $\lbrace 1, -1 \rbrace$, because $(r^a s^f)(r^b s^g) = r^{a \pm b} s^{f + g}$ (using $s r^b = r^{-b} s$) and the exponent of $s$ is added modulo $2$. Its kernel is the rotation subgroup $\langle r \rangle$, and the other coset is the set of $n$ reflections. (Lagrange's theorem gives the index as well: $2n / n = 2$.) So $\langle r \rangle$ is normal in $D_n$, and the parity rule says that the product of two reflections is a rotation and the product of a rotation and a reflection, in either order, is a reflection.
+  3. *$SO_2$ in $O_2$, and $SO_n$ in $O_n$ for $n \ge 1$.* The determinant is a homomorphism from the orthogonal group $O_n$ onto $\lbrace 1, -1 \rbrace$ (a reflection has determinant $-1$), and its kernel is $SO_n$ ([[grp.linear.orthogonal-group]]). For $n = 2$ the other coset is the set of reflections in lines through $0$ ([[grp.linear.rotation-reflection-rules]]).
+  4. *The positive reals in the non-zero reals.* $x \mapsto x / |x|$ is a homomorphism from $\mathbb{R}^\times$ (the non-zero reals under multiplication) onto $\lbrace 1, -1 \rbrace$ with kernel $\mathbb{R}_{>0}$; the other coset is the set of negative reals. In the same way $g \mapsto \det g / |\det g|$ shows that the invertible real $n \times n$ matrices of positive determinant form a subgroup $GL_n^+(\mathbb{R})$ of index $2$ in $GL_n(\mathbb{R})$ for $n \ge 1$.
+  5. *$2\mathbb{Z}$ in $\mathbb{Z}$.* Written additively, the parity map is $n \mapsto (-1)^n$, a homomorphism from $(\mathbb{Z}, +)$ onto $\lbrace 1, -1 \rbrace$ with kernel $2\mathbb{Z}$; the parity rule is "odd plus odd is even".
+
+  In case 5, and for $\mathbb{R}^\times = GL_1(\mathbb{R})$ in case 4, normality says nothing new, since those groups are abelian, and the same holds for $n = 2$ in case 1 ($S_2$ has two elements) and for $n = 1$ in case 3 ($O_1 = \lbrace 1, -1 \rbrace$). In cases 1 (for $n \ge 3$), 2, 3 (for $n \ge 2$) and for $GL_n(\mathbb{R})$ with $n \ge 2$ in case 4 it does, since those groups are not abelian: for instance $\sigma A_n \sigma^{-1} = A_n$ for every permutation $\sigma$, $s \langle r \rangle s^{-1} = \langle r \rangle$, and $g\, GL_n^+(\mathbb{R})\, g^{-1} = GL_n^+(\mathbb{R})$ for every invertible $g$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 385
+  last: 395
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.index-two-parity
+- grp.linear.orthogonal-group
+- grp.linear.rotation-reflection-rules
+- grp.permutations.alternating-group
+- grp.permutations.sign

@@ -1,0 +1,29 @@
+id: x.grp.permutations.class-splitting.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) The class of $r^k$ in $D_n$ is $\lbrace r^k, r^{-k} \rbrace$. It splits, into $\lbrace r^k \rbrace$ and $\lbrace r^{-k} \rbrace$, exactly when $r^{2k} \ne e$, that is, when $n$ does not divide $2k$. (b) The classes $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$ and $\lbrace i, -i \rbrace$ lie in $H$; only $\lbrace i, -i \rbrace$ splits, into $\lbrace i \rbrace$ and $\lbrace -i \rbrace$.
+
+  (a) Every reflection has the form $r^j s$, and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). So $(r^j s) r^k (r^j s)^{-1} = r^j (s r^k s^{-1}) r^{-j} = r^j r^{-k} r^{-j} = r^{-k}$, while every rotation commutes with $r^k$. So the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$, inside $R$, and a reflection commutes with $r^k$ exactly when $r^{-k} = r^k$. $R$ has index $2$. If $r^{2k} \ne e$, no element outside $R$ commutes with $r^k$, so the class splits into two classes of $R$; $R$ is abelian, so these are $\lbrace r^k \rbrace$ and $\lbrace r^{-k} \rbrace$. If $r^{2k} = e$ the class is the single element $r^k$, and nothing splits. For instance in $D_4$ the class $\lbrace r, r^3 \rbrace$ splits and $\lbrace r^2 \rbrace$ does not.
+
+  (b) The classes of $Q_8$ are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ ([[grp.zoo.q8]]): for instance $j i j^{-1} = j i (-j) = -i$. The subgroup $H = \lbrace 1, i, -1, -i \rbrace$ has index $2$ and contains the first three. The elements commuting with $i$ are $\pm 1$ and $\pm i$, all in $H$, so $\lbrace \pm i \rbrace$ splits into two classes of the abelian group $H$. The central elements $\pm 1$ have one-element classes.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 788
+  last: 806
+solves: x.grp.permutations.class-splitting.15
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.permutations.splitting-by-centraliser
+- grp.zoo.dn
+- grp.zoo.q8
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - '[[grp.permutations.splitting-by-centraliser]] is the same computation for $A_n$ in $S_n$; the classes
+    of $D_n$ and of $Q_8$ are in the zoo, [[grp.zoo.dn]] and [[grp.zoo.q8]].'

@@ -1,0 +1,28 @@
+id: grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: '**Comparing the two proofs.** Proof A rests on the theorem on normalisers directly. Proof B rests
+  on [[grp.pgroups.maximal-subgroups]], which follows from the theorem on normalisers by Proof A of that
+  theorem, or from the non-trivial centre by its Proof B, without normalisers. They build different chains.
+  Proof A starts at $H$ and chooses $H_1$ inside $N_G(H)$, so the first step is controlled. Proof B starts
+  at $G$ and chooses $H_{n-k-1}$ normal in $G$, so the last step is controlled. A third route, used for
+  all nilpotent groups, multiplies $H$ by the terms $Z_i$ of the upper central series: each $H Z_i$ is
+  normal in $H Z_{i+1}$ ([[grp.nilpotent.subgroups-subnormal]]). It gives a chain with at most $c$ strict
+  steps, where $c$ is the nilpotency class, and never more than $n - k$, since each strict step multiplies
+  the order by a power of $p$ greater than $1$. It can be shorter than the chains above: for $H = \lbrace
+  e \rbrace$ in an abelian group of order $p^n$ with $n \ge 2$ it is $\lbrace e \rbrace < G$, one step
+  instead of $n$. It need not be: for $H = \langle s, r^2 \rangle$ in $D_8$, of class $3$, the upper central
+  series is $\lbrace e \rbrace < \langle r^4 \rangle < \langle r^2 \rangle < D_8$, so $H Z_0 = H Z_1 =
+  H Z_2 = H < H Z_3 = D_8$, one strict step, as for the chains above. Its steps need not have index $p$,
+  and some may be equalities.'
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 304
+  last: 315
+source_proof_group:
+- grp.pgroups.subgroups-subnormal.proof-climb-inside-the-normaliser
+- grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup
+references:
+- grp.nilpotent.subgroups-subnormal
+- grp.pgroups.maximal-subgroups

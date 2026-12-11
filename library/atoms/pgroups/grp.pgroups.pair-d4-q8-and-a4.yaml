@@ -1,0 +1,39 @@
+id: grp.pgroups.pair-d4-q8-and-a4
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Two groups of order 8, and one of order 12.**
+
+  *Case 1: $D_4$.* The centre of $D_4$ is $\lbrace e, r^2 \rbrace$. The subgroups
+
+  $$\lbrace e \rbrace \ <\ \langle r^2 \rangle \ <\ \langle r \rangle \ <\ D_4$$
+
+  have orders $1, 2, 4, 8$, and each is normal in $D_4$: $\langle r^2 \rangle$ is central; $\langle r \rangle$ has index $2$. The subgroup $\langle r^2 \rangle$ is the only normal subgroup of order $2$: the other four subgroups of order $2$ are $\langle r^i s \rangle$, and $r (r^i s) r^{-1} = r^{i+2} s$, so none of them is normal. The other two normal subgroups of order $4$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$, also contain $r^2$.
+
+  *Case 2: $Q_8$.* The centre is $\lbrace 1, -1 \rbrace$, and
+
+  $$\lbrace 1 \rbrace \ <\ \langle -1 \rangle \ <\ \langle i \rangle \ <\ Q_8$$
+
+  are normal subgroups of orders $1, 2, 4, 8$: the first two are central and $\langle i \rangle$ has index $2$. Here every subgroup happens to be normal.
+
+  *And a group that is not a $p$-group.* The alternating group $A_4$ has order $12$, with divisors $1, 2, 3, 4, 6, 12$. Its centre is trivial. It has subgroups of orders $2$, $3$ and $4$, but its only normal subgroups are $\lbrace e \rbrace$, the subgroup $V$ of order $4$ consisting of $e$ and the three products of two disjoint transpositions, and $A_4$ itself. It has no subgroup of order $6$ at all.
+
+  **Prompt.** In $D_4$ and in $Q_8$, where does each chain start, and what is the index of each term in the next? Divide $D_4$ by the first non-trivial term of its chain: what group of order $4$ do you get, and where are the remaining terms of the chain inside it? Why can the same construction not even begin in $A_4$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both groups the chain starts at the trivial subgroup, its first non-trivial term is the centre, of order $2$, and each term has index $2$ in the next. In $D_4$ the only normal subgroup of order $2$ is the centre; the same holds in $Q_8$, whose only element of order $2$ is $-1$.
+
+  Dividing $D_4$ by $\langle r^2 \rangle$ gives a group of order $4$ in which every element squares to the identity, since $x^2 \in \lbrace e, r^2 \rbrace$ for every $x \in D_4$. It is the Klein four-group. A group in which every element squares to the identity is abelian ([[grp.foundations.exponent-two-abelian]]); so if $a$ and $b$ are distinct non-identity elements of the quotient, then $ab$ is neither $e$ (else $b = a^{-1} = a$), nor $a$, nor $b$, and the quotient is $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = (ab)^2 = e$, which is $V_4$. The rest of the chain, $\langle r \rangle$ and $D_4$, is the preimage of a chain $\lbrace \bar e \rbrace < \langle \bar r \rangle < D_4 / \langle r^2 \rangle$ in that smaller group. So the chain is built by taking one central subgroup of order $p$, solving the same problem in a group of order $p^{n-1}$, and pulling the answer back. That is Proof A below.
+
+  In $A_4$ the construction has nowhere to start: the centre is trivial, and no subgroup of order $2$ or $3$ is normal, so there is no smaller quotient to pass to. The missing subgroup of order $6$ shows that something real is lost.
+
+  </details>
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 92
+  last: 121
+references:
+- grp.foundations.exponent-two-abelian

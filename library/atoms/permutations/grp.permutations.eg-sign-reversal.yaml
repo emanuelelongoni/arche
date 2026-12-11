@@ -1,0 +1,20 @@
+id: grp.permutations.eg-sign-reversal
+kind: example
+cluster: permutations
+status: draft
+body: '**Example (the reversal).** Let $\omega_n \in S_n$ be the reversal $i \mapsto n + 1 - i$, with
+  row $n\ \,n{-}1\ \cdots\ 1$. Every pair of positions is an inversion, so $\mathrm{inv}(\omega_n) = n(n-1)/2$.
+  Its cycles are the transpositions $(i\;\,n{+}1{-}i)$ for $i < (n+1)/2$, together with the fixed point
+  $(n+1)/2$ when $n$ is odd, so $\omega_n$ is a product of $\lfloor n/2 \rfloor$ disjoint transpositions
+  and $n - c(\omega_n) = \lfloor n/2 \rfloor$. Both formulas of [[grp.permutations.sign-formulas]] must
+  give the same parity, and they do: $n(n-1)/2$ and $\lfloor n/2 \rfloor$ are both even when $n \equiv
+  0$ or $1 \pmod 4$ and both odd when $n \equiv 2$ or $3 \pmod 4$. (Write $n = 4q + r$ with $0 \le r \le
+  3$; then $n(n-1)/2$ is $2q(4q-1)$, $2q(4q+1)$, $(4q+1)(2q+1)$ or $(2q+1)(4q+3)$, and $\lfloor n/2 \rfloor$
+  is $2q$, $2q$, $2q+1$ or $2q+1$.) So $\omega_n$ is even exactly when $n \equiv 0$ or $1 \pmod 4$: the
+  reversals of $4$ and $5$ points are even, those of $6$ and $7$ points are odd.'
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 466
+  last: 468
+references:
+- grp.permutations.sign-formulas

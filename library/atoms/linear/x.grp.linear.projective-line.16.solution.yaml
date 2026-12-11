@@ -1,0 +1,44 @@
+id: x.grp.linear.projective-line.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Writing $1^2 2^3$ for two fixed points and three $2$-cycles:
+
+  | order | cycle type | number | fixed points |
+  |---|---|---|---|
+  | $1$ | $1^8$ | $1$ | $8$ |
+  | $2$ | $1^2\, 2^3$ | $28$ | $2$ |
+  | $2$ | $2^4$ | $21$ | $0$ |
+  | $3$ | $1^2\, 3^2$ | $56$ | $2$ |
+  | $4$ | $4^2$ | $42$ | $0$ |
+  | $6$ | $1^2\, 6$ | $56$ | $2$ |
+  | $7$ | $1\, 7$ | $48$ | $1$ |
+  | $8$ | $8$ | $84$ | $0$ |
+
+  The counts can be found without a computer. Elements with two fixed points: for each of the $28$ pairs of points, the $5$ non-identity maps conjugate to $z \mapsto az$; for $a$ of order $d$ in $\mathbb{F}_7^\ast$ the map $z \mapsto az$ splits $\mathbb{F}_7^\ast$ into $6/d$ cycles of length $d$, and there are one, two, two values of $a$ of order $2, 3, 6$. Elements with one fixed point: $8 \cdot 6 = 48$ conjugates of translations, of order $7$ (Exercise 9). Elements with no fixed point: $336 - 1 - 140 - 48 = 147$. By the proof of Exercise 17(b) each lies in the stabiliser $S_z$ of a point $z \in \mathbb{F}_{49} \setminus \mathbb{F}_7$, which is cyclic of order $8$ by Exercise 17(a). Each element of $S_z$ also fixes $z^7$: if $A$ has entries in $\mathbb{F}_7$ and $A(z, 1) = \lambda (z, 1)$, raising every entry to the $7$th power, which is a ring homomorphism of $\mathbb{F}_{49}$ fixing $\mathbb{F}_7$, gives $A(z^7, 1) = \lambda^7 (z^7, 1)$; and $z^7 \ne z$, since the roots of $x^7 - x$ in $\mathbb{F}_{49}$ are the seven elements of $\mathbb{F}_7$. So $S_z$ fixes $z$ and $z^7$, and $S_z = S_{z^7}$ (the same argument applied to $z^7$, whose $7$th power is $z^{49} = z$). A non-identity element of $S_z$ fixes no point of $P^1(\mathbb{F}_7)$: it already fixes $z$ and $z^7$, and a non-identity element of $PGL_2(\mathbb{F}_{49})$ fixes at most two points of $P^1(\mathbb{F}_{49})$ ([[grp.linear.fixed-points-of-mobius-maps]]). For the same reason two different groups $S_z \ne S_{z'}$ meet only in the identity: then $z' \notin \lbrace z, z^7 \rbrace$, and a common non-identity element would fix the three points $z, z^7, z'$. So the $147$ elements fall into groups of $7$ non-identity elements each, there are $147/7 = 21$ groups, and each, being cyclic of order $8$, has one element of order $2$, two of order $4$ and four of order $8$.
+
+  (b) Apart from fixed points, all cycles of an element have the same length, equal to its order. Conjecture: for every field $F$ and every $g \in PGL_2(F)$ of finite order $d$, every point not fixed by $g$ lies in a cycle of length exactly $d$.
+
+  (c) Let $g$ have order $d$, and suppose a point $x$ lies in a cycle of length $m$ with $1 < m < d$. Then $h = g^m \ne 1$ fixes the $m$ points of that cycle, and a non-identity element fixes at most two points ([[grp.linear.fixed-points-of-mobius-maps]]), so $m = 2$: the cycle is $\lbrace x, y \rbrace$, with $g$ swapping $x$ and $y$ and $h = g^2$ fixing them. Conjugate so that $x = 0$ and $y = \infty$ ([[grp.actions.stabilisers-conjugate]]). A map with rows $(a, b), (c, d')$ sending $\infty$ to $0$ has $a/c = 0$, so $a = 0$ and $c \ne 0$; sending $0$ to $\infty$ forces $d' = 0$. So $g : z \mapsto b/(cz)$, and then $g^2 : z \mapsto b/(c \cdot b/(cz)) = z$. So $g^2 = 1$ and $d \le 2 = m$, a contradiction. Hence $m = 1$ or $m = d$ for every cycle. A reader might go on to show that the orders occurring in $PGL_2(\mathbb{F}_q)$ are the divisors of $q - 1$, of $q + 1$, and $p$, and nothing else.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 835
+  last: 869
+solves: x.grp.linear.projective-line.16
+techniques: []
+references:
+- grp.actions.free-orbits
+- grp.actions.stabilisers-conjugate
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.psl2-f7-is-gl3-f2
+annotations:
+  technique_note:
+  - None from the registry. The table is a computation, and the proof bounds a cycle by the number of
+    fixed points of a power.
+  related_uses:
+  - That a cyclic group acting with no fixed points other than those of the whole group has all its orbits
+    of the same size is the semiregularity used in [[grp.actions.free-orbits]]; the classes behind the
+    table are [[grp.linear.conjugacy-classes-of-gl2]]; for $q = 7$ the group $PSL_2(\mathbb{F}_7)$ inside
+    this one is [[grp.linear.psl2-f7-is-gl3-f2]].

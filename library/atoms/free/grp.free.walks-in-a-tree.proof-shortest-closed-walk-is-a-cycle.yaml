@@ -1,0 +1,37 @@
+id: grp.free.walks-in-a-tree.proof-shortest-closed-walk-is-a-cycle
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on walks in a tree.**
+
+  *Idea.* A shortest closed walk without backtracking would have no repeated vertex, so it would be a cycle. Everything else is obtained by joining two walks end to end and cutting away what they have in common.
+
+  *Statement 1.* Suppose some walk of length at least $1$ that does not backtrack is closed, and let $v_0, \dots, v_n = v_0$ be one of least length $n$. Then $n \ne 1$, since $v_0$ and $v_1$ are adjacent and therefore different; and $n \ne 2$, since $v_0, v_1, v_0$ backtracks at $v_1$. So $n \ge 3$. If $v_i = v_j$ for some $0 \le i < j \le n - 1$, then $v_i, v_{i+1}, \dots, v_j$ is a closed walk of length $j - i$ with $1 \le j - i < n$, and it does not backtrack, because its inner vertices are inner vertices of the original walk with the same neighbours. That contradicts the choice of $n$. So $v_0, \dots, v_{n-1}$ are different and the walk is a cycle, which a tree does not have.
+
+  *Statement 2, existence.* $\Gamma$ is connected, so there is a walk from $u$ to $v$; take one of least length, $v_0, \dots, v_n$. If it backtracked at $v_i$, then $v_{i-1} = v_{i+1}$ and $v_0, \dots, v_{i-1}, v_{i+2}, \dots, v_n$ would be a shorter walk from $u$ to $v$ (its consecutive vertices are adjacent, as $v_{i-1} = v_{i+1}$ is adjacent to $v_{i+2}$). So a walk of least length does not backtrack. Once uniqueness is proved, this shows that the geodesic has length $d(u, v)$.
+
+  *Statement 2, uniqueness.* Let $p_0, \dots, p_m$ and $q_0, \dots, q_n$ be walks from $u$ to $v$ that do not backtrack. Let $k \ge 0$ be the largest number such that $k \le m$, $k \le n$ and the last $k$ steps agree: $p_{m-i} = q_{n-i}$ for $0 \le i \le k$. Consider the walk
+
+  $$p_0, p_1, \dots, p_{m-k} = q_{n-k}, q_{n-k-1}, \dots, q_0 ,$$
+
+  which goes from $u$ to $u$ and has length $(m - k) + (n - k)$. It does not backtrack at an inner vertex of either part, since the two given walks do not. At the vertex $p_{m-k} = q_{n-k}$, if this is an inner vertex (that is, if $m - k \ge 1$ and $n - k \ge 1$), the vertices before and after are $p_{m-k-1}$ and $q_{n-k-1}$, which are different by the choice of $k$. So the walk does not backtrack, and it is closed; by statement 1 its length is $0$. Hence $m = k = n$ and the two walks are equal.
+
+  *Statement 3.* Let $u, v \in D$. Among the walks from $u$ to $v$ all of whose vertices lie in $D$ (there is one, since $D$ is a subtree) take one of least length. As in the proof of existence, it does not backtrack, since removing a backtrack leaves a walk whose vertices are still in $D$. By uniqueness it is the geodesic from $u$ to $v$.
+
+  *Statement 4.* Suppose $\lbrace p, q \rbrace$ and $\lbrace p', q' \rbrace$ are two different edges with $p, p' \in D$ and $q, q' \in D'$. Follow the geodesic from $p$ to $p'$, which lies in $D$ by statement 3; step to $q'$; follow the geodesic from $q'$ to $q$, which lies in $D'$; step back to $p$. This is a closed walk of length at least $2$. It does not backtrack inside either geodesic. At $p'$, if $p' \ne p$, it arrives from a vertex of $D$ and leaves to $q' \notin D$. At $q'$ it arrives from $p' \in D$ and leaves either to a vertex of $D'$, which is not $p'$, or, if $q' = q$, to $p$; and $p \ne p'$ in that case because the two edges are different. At $q$, if $q \ne q'$, it arrives from a vertex of $D'$ and leaves to $p \notin D'$. So it does not backtrack, which contradicts statement 1. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 232
+  last: 254
+cited_uses:
+- atom: grp.free.free-action-on-a-tree
+  citation: Only the definition of a tree in [[grp.free.free-action-on-a-tree]].
+legacy_target: grp.free.walks-in-a-tree
+references:
+- grp.free.free-action-on-a-tree
+annotations:
+  uses_note:
+  - Only the definition of a tree in [[grp.free.free-action-on-a-tree]].
+  packaging:
+  - Statement 1 by a shortest counterexample; the rest by contradiction with statement 1.

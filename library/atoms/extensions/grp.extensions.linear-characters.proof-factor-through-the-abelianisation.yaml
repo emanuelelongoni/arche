@@ -1,0 +1,56 @@
+id: grp.extensions.linear-characters.proof-factor-through-the-abelianisation
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the theorem on characters of degree 1.**
+
+  *Idea.* A one-dimensional representation is a homomorphism to the abelian group $\mathbb{C}^\times$, so it does not see the derived subgroup; the count is then the count of characters of the finite abelian group $G/G'$.
+
+  *Part 1.* A character of degree $1$ is a homomorphism $G \to \mathbb{C}^\times$ by property 5 of [[grp.extensions.character]]. Conversely, a homomorphism $\lambda : G \to \mathbb{C}^\times$ is a representation of $G$ on $\mathbb{C}$, with $g$ acting as multiplication by $\lambda(g)$, and its character is $\lambda$. A one-dimensional representation is irreducible, because a space of dimension $1$ has no subspaces other than $0$ and itself. If two one-dimensional representations are isomorphic they have the same character, that is, the same homomorphism. If $V$ and $V'$ are one-dimensional and both given by $\lambda$, then any linear bijection $T : V \to V'$ satisfies $T(\lambda(g)v) = \lambda(g)Tv$, so it is an isomorphism of representations.
+
+  *Part 2.* The group $\mathbb{C}^\times$ is abelian. So by [[grp.solvable.abelianisation-universal-property]] every homomorphism $\lambda : G \to \mathbb{C}^\times$ is $\bar\lambda \circ q$ for exactly one homomorphism $\bar\lambda : G/G' \to \mathbb{C}^\times$, where $q : G \to G/G'$ is the quotient map, and every $\bar\lambda$ arises. In particular $\lambda(gx) = \bar\lambda(gxG') = \bar\lambda(gG') = \lambda(g)$ for $x \in G'$. The group $G/G'$ is finite and abelian, so it has exactly $|G/G'| = [G : G']$ homomorphisms to $\mathbb{C}^\times$ ([[grp.abelian.dual-group]]). $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 529
+  last: 540
+cited_uses:
+- atom: grp.abelian.dual-group
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
+    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
+    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+- atom: grp.extensions.character
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
+    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
+    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+- atom: grp.solvable.abelianisation-universal-property
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
+    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
+    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+- atom: tech.abelianise
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
+    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
+    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+- atom: tech.pass-to-the-character-group
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
+    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
+    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+- atom: x.grp.extensions.representations-and-maschke.09
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
+    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
+    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+legacy_target: grp.extensions.linear-characters
+references:
+- grp.abelian.dual-group
+- grp.extensions.character
+- grp.solvable.abelianisation-universal-property
+- tech.abelianise
+- tech.pass-to-the-character-group
+- x.grp.extensions.representations-and-maschke.09
+annotations:
+  uses_note:
+  - '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that
+    of [[x.grp.extensions.representations-and-maschke.09]].'
+  packaging:
+  - Direct.

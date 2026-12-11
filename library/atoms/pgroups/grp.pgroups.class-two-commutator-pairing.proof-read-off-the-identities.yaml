@@ -1,0 +1,32 @@
+id: grp.pgroups.class-two-commutator-pairing.proof-read-off-the-identities
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof that the pairing is well defined, multiplicative and alternating.**
+
+  *Idea.* Every property is one of the identities, read in $V$; the only thing to check is that a commutator does not change when its entries are moved inside their cosets of $Z$.
+
+  *Well defined.* Let $xZ = x'Z$ and $yZ = y'Z$, say $x' = xu$ and $y' = yv$ with $u, v \in Z$. By part 2 of [[grp.pgroups.class-two-identities]], $[xu, yv] = [x, yv]\,[u, yv]$. Here $[u, yv] = e$ because $u$ is central, and $[x, yv] = [x, y]\,[x, v] = [x, y]$ because $v$ is central. So $[x', y'] = [x, y]$.
+
+  *Part 1* is part 2 of the identities. *Part 2*: $\beta(xZ, xZ) = [x, x] = e$, and $\beta(yZ, xZ) = [y, x] = [x, y]^{-1}$ by part 1 of the identities. *Part 3*: if $[x, y] = e$ for every $y$, then $x$ commutes with every element, so $x \in Z$ and $xZ = Z$. *Part 4*: the values of $\beta$ are all the commutators, which generate $G'$ by definition.
+
+  *The last paragraph.* If $V$ is elementary abelian it is a vector space over $\mathbb{F}_p$ with $n \cdot u = u^n$ ([[grp.pgroups.elementary-abelian]]). If $G' = \langle z \rangle$ has order $p$, then $\beta(u, v) = z^{f(u, v)}$ for a unique $f(u, v) \in \mathbb{F}_p$, part 1 says that $f$ is additive in each variable, and so $f(nu, v) = n f(u, v)$; parts 2 and 3 say it is alternating with trivial radical. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 245
+  last: 258
+cited_uses:
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.pgroups.class-two-commutator-pairing
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - 'Direct. No second proof with a different idea is known to us: the theorem is a rereading of the identities.'

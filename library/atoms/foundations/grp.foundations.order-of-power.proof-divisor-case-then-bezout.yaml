@@ -1,0 +1,35 @@
+id: grp.foundations.order-of-power.proof-divisor-case-then-bezout
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of part 1: first a divisor, then compare $g^k$ with $g^{\gcd(n, k)}$.**
+
+  *Idea.* For a divisor $d$ of $n$, the powers of $g^d$ walk through $g^d, g^{2d}, \dots$ and first reach $e$ at $g^n$. For general $k$, Bézout's identity makes $g^k$ and $g^{\gcd(n,k)}$ powers of each other, and two elements that are powers of each other have the same order.
+
+  *Step 1: a divisor.* Let $d$ be a positive divisor of $n$. For $0 < m < n/d$ we have $0 < dm < n$, so $(g^d)^m = g^{dm} \ne e$ because $n$ is the least positive exponent of $g$. And $(g^d)^{n/d} = g^n = e$. So $|g^d| = n/d$.
+
+  *Step 2: mutual powers.* Let $x, y \in G$ with $x$ of finite order, and suppose $y = x^u$ for some integer $u$. Then $y^{|x|} = x^{u|x|} = (x^{|x|})^u = e$, so $y$ has the positive exponent $|x|$; hence $|y|$ is finite and $|y| \le |x|$. If also $x = y^w$ for some integer $w$, the same argument with $x$ and $y$ exchanged gives $|x| \le |y|$, so $|x| = |y|$.
+
+  *Step 3.* Let $k$ be any integer and $d = \gcd(n, k)$, which divides $n$. Then $g^k = (g^d)^{k/d}$ is a power of $g^d$. By Bézout's identity $d = un + vk$ for some integers $u, v$, so
+
+  $$g^d = (g^n)^u \, (g^k)^v = (g^k)^v ,$$
+
+  a power of $g^k$. Apply Step 2 with $x = g^d$, which has finite order $n/d$ by Step 1, with $y = g^k$, $u = k/d$ and $w = v$: it gives $|g^k| = |g^d| = n/d$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 216
+  last: 235
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, and the definition of $|g|$ as a
+    least positive exponent. Not the criterion of [[grp.foundations.order-of-element]].'
+legacy_target: grp.foundations.order-of-power
+references:
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '`grp.foundations.laws-of-exponents`, Bézout''s identity, and the definition of $|g|$ as a least positive
+    exponent. Not the criterion of [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct, in three steps.

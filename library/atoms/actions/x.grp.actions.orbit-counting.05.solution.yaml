@@ -1,0 +1,30 @@
+id: x.grp.actions.orbit-counting.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  From $(h^{-1} g) \cdot x = x$ one may conclude only that $h^{-1} g$ lies in the stabiliser $G_x$, not that it is the identity. Step (3) is correct exactly when $G_x = \lbrace e \rbrace$. Steps (1), (2), (4) and (5) are correct, given what precedes them: (2) uses both axioms of an action, and (5) uses that the orbits partition $X$ ([[grp.actions.orbits-partition]]).
+
+  The conclusion is false in general: $\langle (1\,2) \rangle$ acting on three points has $2$ orbits, not $3/2$ ([[grp.actions.false-orbits-number-size-over-order]]). Corrected, step (3) reads $h^{-1} g \in G_x$, step (4) becomes [[grp.actions.orbit-stabiliser-finite-count]], and the orbits have sizes $|G| / |G_x|$ that differ from orbit to orbit; [[grp.actions.orbit-counting]] is the correct count. The argument is right for free actions.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 542
+  last: 566
+solves: x.grp.actions.orbit-counting.05
+techniques: []
+references:
+- grp.actions.false-divide-by-the-order-of-the-group
+- grp.actions.false-faithful-moves-every-point
+- grp.actions.false-orbits-number-size-over-order
+- grp.actions.orbit-counting
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the axioms of an action and the definition of
+    the stabiliser.
+  related_uses:
+  - The same slip, treating "fixes $x$" as "is the identity", is the false statement [[grp.actions.false-faithful-moves-every-point]].
+    In [[grp.actions.false-divide-by-the-order-of-the-group]] it appears in the count of colourings.

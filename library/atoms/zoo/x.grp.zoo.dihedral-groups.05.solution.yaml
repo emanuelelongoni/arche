@@ -1,0 +1,34 @@
+id: x.grp.zoo.dihedral-groups.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Evaluate at $0$ and at $1$. The map $x \mapsto x + k$ sends $0 \mapsto k$ and $1 \mapsto k + 1$; the map $x \mapsto -x - k$ sends $0 \mapsto -k$ and $1 \mapsto -k - 1$. For any of these maps $f$, the difference $f(1) - f(0)$ is $1$ for the first kind and $-1$ for the second. Since $n \ge 3$, $1 \ne -1$ in $\mathbb{Z}/n$, so no map of the first kind equals a map of the second kind. Two maps of the first kind with parameters $k, k'$ have values $k, k'$ at $0$, so they are equal only if $k = k'$ in $\mathbb{Z}/n$, that is $k = k'$ as both lie in $\lbrace 0, \dots, n-1 \rbrace$. Likewise two maps of the second kind have values $-k, -k'$ at $0$. So the $2n$ maps are distinct.
+
+  For a symmetry $g$ let $\pi_g$ be the map of labels with $g(v_x) = v_{\pi_g(x)}$. For symmetries $g, h$ we have $(gh)(v_x) = g(v_{\pi_h(x)}) = v_{\pi_g(\pi_h(x))}$, so $\pi_{gh} = \pi_g \pi_h$. By the definition [[grp.zoo.dn]], $\rho(v_x) = v_{x+1}$ and $\sigma(v_x) = v_{-x}$. So $\pi_{\rho^k}$ is $x \mapsto x + 1$ applied $k$ times, which is $x \mapsto x + k$, and $\pi_{\sigma\rho^k}(x) = \pi_\sigma(x + k) = -x - k$. None of this uses the order of $D_n$. Elements of $D_n$ that induce different maps on the labels are different, so the $2n$ elements are distinct.
+
+  For $n = 2$ the step "$1 \ne -1$" fails: $x \mapsto -x$ is the identity map of $\mathbb{Z}/2$, and the list of four maps contains only two different ones, $x \mapsto x$ and $x \mapsto x + 1$. The group $D_2$ still has four elements, but it does not act faithfully on two labels.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 613
+  last: 634
+solves: x.grp.zoo.dihedral-groups.05
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing
+    their images in a group of permutations.'
+references:
+- grp.free.free-group
+- grp.zoo.dn
+- grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group
+- grp.zoo.q8
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing their images
+    in a group of permutations.'
+  related_uses:
+  - The lower bound in [[grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group]];
+    the proof that the eight elements of the quaternion group are distinct, by matrices ([[grp.zoo.q8]]);
+    the proof that a free group on two letters is not abelian, by mapping it onto a non-abelian group
+    ([[grp.free.free-group]]).

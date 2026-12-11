@@ -1,0 +1,14 @@
+id: grp.order.false-minimal-generating-set.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $\mathbb{Z}$ the sets $S_n = \lbrace k \in \mathbb{Z} : k \ge n \rbrace$, $n \in \mathbb{N}$, form a chain under reverse inclusion, and each generates $\mathbb{Z}$, since $(n + 1) - n = 1$. Their intersection is empty and generates $\lbrace 0 \rbrace$. So the intersection of a chain of generating sets need not generate. ($\mathbb{Z}$ does have minimal generating sets, such as $\lbrace 1 \rbrace$ and $\lbrace 2, 3 \rbrace$; this witness refutes the argument.) The statement itself fails in the Prüfer group $P$, which has no minimal generating set at all. Let $S$ generate $P$ and $s \in S$, and let $K = \langle S \setminus \lbrace s \rbrace \rangle$. If $K \ne P$, then $K = P_n$ for some $n$. Also $\langle s \rangle$ is finite, since $s$ has order a power of $2$, so it is proper and equals some $P_m$. Then $S \subseteq K \cup \langle s \rangle \subseteq P_{\max(m, n)}$, which is proper, against $\langle S \rangle = P$. So $K = P$: every element of every generating set of $P$ can be removed, and no generating set is minimal. $S$ is never empty here, since $P$ is not trivial.
+
+  *Where the argument fails.* "$x$ lies in $\langle S \rangle$" is witnessed by a finite expression in elements of $S$, and as $S$ shrinks along a chain the elements used may all disappear. Unions of chains preserve properties tested on finitely many elements; intersections of chains preserve properties that hold for each element separately, and generation is neither.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 474
+  last: 482
+refutes: grp.order.false-minimal-generating-set
+references: []

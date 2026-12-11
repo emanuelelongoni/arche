@@ -1,0 +1,18 @@
+id: grp.extensions.false-cyclic-derived-and-quotient-suffice.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = C_3 \times S_3$, of order $18$. Its derived subgroup is $\lbrace e \rbrace \times A_3 \cong C_3$, and $G/G' \cong C_3 \times C_2 \cong C_6$; both are cyclic. But the Sylow $3$-subgroup $C_3 \times A_3$ has order $9$ and exponent $3$, so it is not cyclic. In the notation of the lesson, $G \cong G(3, 6, 2)$: $m = 3$ and $n = 6$ are not coprime.
+
+  *Least order.* A group with a non-cyclic Sylow subgroup has order divisible by $p^2$ for some prime $p$; below $18$ that leaves the orders $4, 8, 9, 12, 16$. For a group of prime power order, a cyclic $G/G'$ forces $G$ to be cyclic ([[grp.pgroups.cyclic-iff-one-maximal]], (e) implies (a)). Of the five groups of order $12$ ([[grp.classification.order-12]]), $C_{12}$ and the dicyclic group are Z-groups, $C_2 \times C_6$ has $G/G' = G$ not cyclic, $A_4$ has $G' = V_4$ not cyclic, and $D_6$ has $G/G' \cong V_4$ not cyclic.
+
+  *Where the argument fails.* In the converse, the Sylow $p$-subgroup was found inside $\langle a \rangle$ or inside $\langle b \rangle$ because the full power of $p$ divides one of $m$ and $n$. Here $3$ divides both, and the Sylow $3$-subgroup $\langle a, b^2 \rangle$ is spread across the two.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 377
+  last: 387
+refutes: grp.extensions.false-cyclic-derived-and-quotient-suffice
+references:
+- grp.classification.order-12
+- grp.pgroups.cyclic-iff-one-maximal

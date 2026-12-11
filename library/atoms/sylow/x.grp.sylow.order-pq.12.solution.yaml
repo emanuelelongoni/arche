@@ -1,0 +1,45 @@
+id: x.grp.sylow.order-pq.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) The centre $Z(G)$ is a subgroup, and it is not $G$ because $G$ is not abelian. So its order is $1$, $p$ or $q$. If it were $p$ or $q$, the quotient $G/Z(G)$ would have prime order and so be cyclic, and then $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $Z(G) = \lbrace e \rbrace$.
+
+  (b) The conjugacy class of $x$ has $[G : C_G(x)]$ elements, where $C_G(x)$ is the centraliser of $x$: this is [[grp.actions.orbit-stabiliser-index]] for the action of $G$ on itself by conjugation.
+
+  Let $x \in Q$, $x \ne e$. Since $Q$ is cyclic, hence abelian, $Q \le C_G(x)$. Since $Z(G)$ is trivial, $x$ is not central, so $C_G(x) \ne G$. The order of $C_G(x)$ is a multiple of $q$ that divides $pq$ and is not $pq$; so it is $q$, and the class of $x$ has $p$ elements. The class lies in $Q$, because $Q$ is normal. So $Q \setminus \lbrace e \rbrace$, which has $q - 1$ elements, is a union of classes of size $p$, and there are $(q-1)/p$ of them.
+
+  Let $y \in G \setminus Q$. Since $G$ is not abelian, $y$ has order $p$ ([[grp.sylow.order-pq-structure]], part 3). So $\langle y \rangle \le C_G(y)$, and $C_G(y) \ne G$ as before. The order of $C_G(y)$ is a multiple of $p$ that divides $pq$ and is not $pq$; so it is $p$, and the class of $y$ has $q$ elements. The class lies outside $Q$, because a conjugate of an element outside the normal subgroup $Q$ is outside $Q$. So $G \setminus Q$, which has $pq - q$ elements, is a union of classes of size $q$, and there are $(pq - q)/q = p - 1$ of them.
+
+  Together with the class of $e$ this gives $1 + (q-1)/p + (p - 1) = p + (q-1)/p$ classes. (For order $21$: $3 + 2 = 5$ classes, of sizes $1, 3, 3, 7, 7$.)
+
+  (c) The quotient $G/Q$ has order $p$, so it is abelian. Hence the image of a commutator $xyx^{-1}y^{-1}$ in $G/Q$ is the identity, that is, every commutator lies in $Q$, and the subgroup $G'$ they generate is contained in $Q$. Since $G$ is not abelian, some commutator is not $e$, so $G' \ne \lbrace e \rbrace$. As $Q$ has prime order, $G' = Q$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 840
+  last: 867
+solves: x.grp.sylow.order-pq.12
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.rule-out-cyclic-central-quotient]] in (a); [[tech.act-by-conjugation-on-elements]]
+    in (b).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]] in (a); [[tech.act-by-conjugation-on-elements]]
+    in (b).'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.quotient-by-centre-cyclic
+- grp.solvable.derived-subgroup
+- grp.sylow.order-pq-structure
+- grp.zoo.dn
+- tech.act-by-conjugation-on-elements
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]] in (a); [[tech.act-by-conjugation-on-elements]] in (b).'
+  related_uses:
+  - 'The class sizes add up as in [[grp.actions.class-equation]]: $pq = 1 + \frac{q-1}{p} \cdot p + (p-1)
+    \cdot q$. For $p = 2$ the count is $2 + (q-1)/2$, the number of classes of the dihedral group $D_q$
+    with $q$ odd ([[grp.zoo.dn]]). Part (c) says that the abelianisation of $G$ is cyclic of order $p$
+    ([[grp.solvable.derived-subgroup]]).'

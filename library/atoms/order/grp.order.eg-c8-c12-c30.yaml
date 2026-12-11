@@ -1,0 +1,21 @@
+id: grp.order.eg-c8-c12-c30
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example ($C_8$, $C_{12}$ and $C_{30}$).** By [[grp.order.subgroups-of-cyclic-as-divisors]] and [[grp.order.eg-divisors-as-exponent-vectors]], $\operatorname{Sub}(C_n)$ has the shape of a product of chains, one for each prime dividing $n$, the chain for $p$ having one more element than the exponent of $p$ in $n$.
+
+  | Group | Shape | Subgroups | Maximal subgroups | Lattice of subsets? |
+  |---|---|---|---|---|
+  | $C_8$ | chain of $4$ | $4$ | $1$, of order $4$ | no |
+  | $C_{12}$ | chain of $3$ times chain of $2$ | $6$ | $2$, of orders $6$ and $4$ | no |
+  | $C_{30}$ | three chains of $2$ | $8$ | $3$, of orders $15, 10, 6$ | yes |
+
+  $C_{12}$ shows the in-between case. Its lattice is not a chain, since the subgroups of orders $4$ and $6$ are incomparable, and it is not a lattice of subsets, since $6$ is not a power of $2$. Its subgroups of orders $2$ and $6$ have no complement: a subgroup $K$ with $K \cap H = \lbrace e \rbrace$ for $|H| = 2$ has odd order, $1$ or $3$, and then $H \vee K$ has order $2$ or $6$, not $12$; for $|H| = 6$ the same holds with $K$ of order $1$ (the only order prime to $6$), giving order $6$. The subgroups of orders $3$ and $4$ are complements of each other.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 288
+  last: 298
+references:
+- grp.order.eg-divisors-as-exponent-vectors
+- grp.order.subgroups-of-cyclic-as-divisors

@@ -1,0 +1,43 @@
+id: x.grp.free.reduced-words.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.**
+
+  | System | Terminating | Locally confluent | Irreducible words |
+  |---|---|---|---|
+  | (i) | yes | yes | $b^m a^n$, $m, n \ge 0$ |
+  | (ii) | yes | no | the words with no two equal neighbouring letters |
+  | (iii) | no | yes | $a^m$ and $b^m$, $m \ge 0$ |
+  | (iv) | yes | no | the words with no subword $a\, b\, a$ |
+
+  In (i) "$\to^\ast$" is a partial order; in (iii) it is not.
+
+  (i) Each step moves a $b$ one place to the left past an $a$. The number of pairs of places $i < j$ with $a$ in place $i$ and $b$ in place $j$ drops by exactly $1$ at each step, as in [[grp.free.eg-sorting-system]] with the letters exchanged, so the system terminates. Two occurrences of $a\, b$ cannot share a place (the shared place would hold both $b$ and $a$), so two different steps act on disjoint places and commute: locally confluent. A word with no subword $a\, b$ has every $b$ before every $a$: it is $b^m a^n$. "$\to^\ast$" is reflexive and transitive by definition, and antisymmetric: if $u \to^\ast v$ and $v \to^\ast u$ then the count is at least as large at $v$ as at $u$ and conversely, so both chains have $0$ steps and $u = v$.
+
+  (ii) Each step shortens the word, so the system terminates. The word $a\, a\, a$ rewrites to $b\, a$ (first two letters) and to $a\, b$ (last two). Both are irreducible and different, so no $s$ joins them: not locally confluent. The irreducible words are those containing neither $a\, a$ nor $b\, b$: $\epsilon$ and the alternating words $a\, b\, a \cdots$ and $b\, a\, b \cdots$.
+
+  (iii) $a\, b \to b\, a \to a\, b \to \cdots$ is an infinite chain: not terminating. Every step swaps two neighbouring different letters, and adjacent swaps reach every rearrangement of a word's letters. Two one-step rewrites of $w$ are rearrangements of $w$, so each reaches the other: locally confluent. The irreducible words have no $a$ next to $b$: $a^m$ and $b^m$. "$\to^\ast$" is not antisymmetric: $a\, b \to^\ast b\, a$ and $b\, a \to^\ast a\, b$ with $a\, b \ne b\, a$. So it is not a partial order.
+
+  (iv) Each step shortens the word by $2$: terminating. The word $a\, b\, a\, b\, a$ rewrites to $b\, b\, a$ (first three letters) and to $a\, b\, b$ (last three). Neither contains $a\, b\, a$, so both are irreducible, and they are different: not locally confluent. The irreducible words are by definition those with no subword $a\, b\, a$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 738
+  last: 770
+solves: x.grp.free.reduced-words.10
+techniques: []
+references:
+- grp.free.confluence-lemma
+- grp.free.eg-sorting-system
+- grp.free.reduced-words.proof-diamond-lemma
+- grp.free.word-problem
+annotations:
+  technique_note:
+  - 'None from the registry. Each part checks the two hypotheses of [[grp.free.confluence-lemma]] directly:
+    a measure that drops at every step for termination, and the overlaps of the left-hand sides for local
+    confluence.'
+  related_uses:
+  - Overlaps of left-hand sides are where confluence was checked for the removal system in [[grp.free.reduced-words.proof-diamond-lemma]];
+    for a group given by a presentation, the word problem ([[grp.free.word-problem]]) asks for a procedure
+    of this kind that decides which words have value $e$.

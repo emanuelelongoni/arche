@@ -1,0 +1,42 @@
+id: x.grp.solvable.commutators.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) In $D_4$: $[r, s] = r^2$ with orders $4, 2, 2$. In $Q_8$: $[i,j] = -1$ with orders $4, 4, 2$. In the Heisenberg group over $\mathbb{Z}/4$, with the notation of [[grp.solvable.eg-commutators-in-heisenberg]], $x = (1,0,0)$ and $y = (0,1,0)$ have order $4$ and $[x,y] = (0,0,1)$ has order $4$; $x = (1,0,0)$ and $y = (0,2,0)$ have orders $4$ and $2$, and $[x,y] = (0,0,2)$ has order $2$.
+
+  (b) *Conjecture.* The order of $[x,y]$ divides the greatest common divisor of the orders of $x$ and $y$.
+
+  *Proof.* Let $c = [x,y]$ and let $m$ be the order of $x$. By [[grp.solvable.central-commutator-powers]], $c^m = [x^m, y] = [e, y] = e$, so the order of $c$ divides $m$. In the same way $c^n = [x, y^n] = e$ for $n$ the order of $y$, so the order of $c$ divides $n$. Hence it divides $\gcd(m, n)$. $\blacksquare$
+
+  (c) Yes. In $S_3$, $x = (1\,2)$ and $y = (1\,2\,3)$ have $[x,y] = (1\,2\,3)$ by the pair, of order $3$, which does not divide $2$. Here $[x,y]$ commutes with $y$ but not with $x$, and the half of the proof that needs $c$ to commute with $x$ is the one that fails.
+
+  (d) If the orders of $x$ and $y$ are coprime then $[x,y] = e$: such $x$ and $y$ commute. So two elements of coprime orders whose commutator commutes with both of them must commute.
+
+  *What else a reader might find.* The order of $[x,y]$ can be smaller than the gcd, for instance $1$ when $x = y$. Part (a) shows that it can equal the gcd. When every commutator of a finite group is central, the conjecture applies to every pair.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 630
+  last: 658
+solves: x.grp.solvable.commutators.12
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.nilpotent.nilpotent-group
+- grp.solvable.central-commutator-powers
+- grp.solvable.eg-commutators-in-heisenberg
+- tech.compute-with-central-commutators
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'
+  related_uses:
+  - 'Part (d) gives a condition under which elements of coprime orders commute; what follows once they
+    do is [[grp.foundations.commuting-coprime-orders]]. In a group in which every commutator is central
+    the same argument shows more: if $x^m$ is central then $[x,y]^m = [x^m, y] = e$ for every $y$, so
+    the orders of commutators are controlled by the group modulo its centre, as in the groups of class
+    $2$ of [[grp.nilpotent.nilpotent-group]].'

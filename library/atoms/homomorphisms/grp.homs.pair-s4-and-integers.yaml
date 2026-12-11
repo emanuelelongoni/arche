@@ -1,0 +1,33 @@
+id: grp.homs.pair-s4-and-integers
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Dividing by a normal subgroup, seen from a subgroup.**
+
+  *Case 1: $S_3$ inside $S_4$, modulo $V_4$.* In $S_4$ let $N = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which is normal because conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]) and $V_4$ consists of the identity and all three permutations of type $2+2$. Let $H$ be the six permutations that fix the point $4$, a copy of $S_3$. The only element of $V_4$ that fixes $4$ is $e$, so $H \cap N = \lbrace e \rbrace$. The products $hn$ with $h \in H$ and $n \in N$ are all different: $hn = h'n'$ gives $h'^{-1}h = n'n^{-1} \in H \cap N$, so $h = h'$ and $n = n'$. There are $6 \cdot 4 = 24$ of them, so $HN = S_4$. Each of the six cosets of $V_4$ therefore contains exactly one element of $H$. For instance
+
+  $$(1\,2\,3\,4)\,V_4 = \lbrace (1\,2\,3\,4),\ (1\,3),\ (2\,4),\ (1\,4\,3\,2) \rbrace ,$$
+
+  and its one element fixing $4$ is $(1\,3)$. Sending each coset to its element of $H$ is a bijection $S_4/V_4 \to H$, and it respects products: the six cosets multiply exactly as the six permutations of $\lbrace 1, 2, 3 \rbrace$ do. So $S_4/V_4$ is a copy of $S_3$.
+
+  *Case 2: $4\mathbb{Z}$ in $\mathbb{Z}$, modulo $6\mathbb{Z}$.* Write $\mathbb{Z}$ additively, so that the product $HN$ is the sum $H + N$. Take $H = 4\mathbb{Z}$ and $N = 6\mathbb{Z}$. Then $4\mathbb{Z} + 6\mathbb{Z} = 2\mathbb{Z}$: every $4x + 6y$ is even, and $2 = 4 \cdot 2 + 6 \cdot (-1)$. And $4\mathbb{Z} \cap 6\mathbb{Z} = 12\mathbb{Z}$, the common multiples of $4$ and $6$. Now look at the two quotients
+
+  $$2\mathbb{Z}/6\mathbb{Z} = \lbrace 6\mathbb{Z},\ 2 + 6\mathbb{Z},\ 4 + 6\mathbb{Z} \rbrace, \qquad 4\mathbb{Z}/12\mathbb{Z} = \lbrace 12\mathbb{Z},\ 4 + 12\mathbb{Z},\ 8 + 12\mathbb{Z} \rbrace .$$
+
+  Both are cyclic of order $3$. Send $4k + 12\mathbb{Z}$ to $4k + 6\mathbb{Z}$: this gives $0 \mapsto 0$, $4 \mapsto 4$, $8 \mapsto 2$ (modulo $6$), a bijection that respects addition.
+
+  **Prompt.** In each case there is a subgroup $H$, a normal subgroup $N$, the subgroups $HN$ and $H \cap N$, and two quotient groups that turn out to be isomorphic. Which two quotients? What does the isomorphism do to an element $h$ of $H$, and why can it not tell apart two elements of $H$ that differ by an element of $H \cap N$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases $HN/N$ is isomorphic to $H/(H \cap N)$, by the rule $h(H \cap N) \mapsto hN$. In Case 1, $HN = S_4$ and $H \cap N = \lbrace e \rbrace$, so the statement reads $S_4/V_4 \cong S_3$. In Case 2, it reads $2\mathbb{Z}/6\mathbb{Z} \cong 4\mathbb{Z}/12\mathbb{Z}$. The rule sends $h$ to the coset of $N$ that contains it. Two elements $h, h'$ of $H$ go to the same coset exactly when $h^{-1}h' \in N$, and since $h^{-1}h'$ already lies in $H$, that means $h^{-1}h' \in H \cap N$. So dividing $G$ by $N$ collapses inside $H$ exactly the part $H \cap N$ that $H$ shares with $N$, and the image of $H$ in $G/N$ is a copy of $H/(H \cap N)$. In Case 1 nothing is collapsed, because $H$ and $N$ meet only in $e$.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 102
+  last: 125
+references:
+- grp.permutations.conjugacy-is-cycle-type

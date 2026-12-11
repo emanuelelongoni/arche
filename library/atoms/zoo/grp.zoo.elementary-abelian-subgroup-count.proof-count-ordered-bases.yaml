@@ -1,0 +1,38 @@
+id: grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the subgroup count, for every order: count bases two ways.**
+
+  *Idea.* Count the pairs (subspace of dimension $k$, ordered basis of it) once by choosing the basis vectors in $E$ one at a time, and once subspace by subspace.
+
+  Let $E = \mathbb{F}_p^n$ and $0 \le k \le n$. By [[grp.zoo.elementary-abelian-subgroups-are-subspaces]], the subgroups of order $p^k$ are the subspaces of dimension $k$; let $N$ be their number. Let $T$ be the set of ordered $k$-tuples $(v_1, \dots, v_k)$ of linearly independent vectors of $E$.
+
+  *First count.* Choose $v_1, v_2, \dots$ in turn. The tuple stays linearly independent exactly when each $v_{i+1}$ lies outside the span of $v_1, \dots, v_i$, a subspace of dimension $i$ with $p^i$ elements. So there are $p^n - p^i$ choices for $v_{i+1}$, whatever the earlier choices, and
+
+  $$|T| = (p^n - 1)(p^n - p) \cdots (p^n - p^{k-1}) .$$
+
+  *Second count.* Each tuple in $T$ spans exactly one subspace of dimension $k$, of which it is an ordered basis. A subspace $U$ of dimension $k$ is isomorphic to $\mathbb{F}_p^k$, so by the first count with $n$ replaced by $k$ it has $(p^k - 1)(p^k - p) \cdots (p^k - p^{k-1})$ ordered bases, the same number for every $U$. So
+
+  $$|T| = N \cdot (p^k - 1)(p^k - p) \cdots (p^k - p^{k-1}) .$$
+
+  Setting the two counts equal and dividing gives $N = \prod_{i=0}^{k-1} (p^n - p^i)/(p^k - p^i)$. Dividing the $i$-th factor above and below by $p^i$ gives the second form, $\prod_{i=0}^{k-1} (p^{n-i} - 1)/(p^{k-i} - 1)$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 347
+  last: 368
+cited_uses:
+- atom: grp.zoo.elementary-abelian
+  citation: '[[grp.zoo.elementary-abelian-subgroups-are-subspaces]], [[grp.zoo.elementary-abelian]].'
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  citation: '[[grp.zoo.elementary-abelian-subgroups-are-subspaces]], [[grp.zoo.elementary-abelian]].'
+legacy_target: grp.zoo.elementary-abelian-subgroup-count
+references:
+- grp.zoo.elementary-abelian
+- grp.zoo.elementary-abelian-subgroups-are-subspaces
+annotations:
+  uses_note:
+  - '[[grp.zoo.elementary-abelian-subgroups-are-subspaces]], [[grp.zoo.elementary-abelian]].'
+  packaging:
+  - Direct; one set counted two ways, the first count by successive choices.

@@ -1,0 +1,33 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $6$, $20$, $12$, $32$, $48$.
+
+  By [[grp.zoo.dn-automorphisms]], $|\mathrm{Aut}(D_n)| = n\varphi(n)$ for $n \ge 3$: $3 \cdot 2$, $5 \cdot 4$, $6 \cdot 2$, $8 \cdot 4$, $12 \cdot 4$.
+
+  By the same theorem $\mathrm{Aut}(D_5)$ is isomorphic to the group of affine maps $x \mapsto ax + b$ of $\mathbb{Z}/5$ with $a \ne 0$, and this group acts on $\mathbb{Z}/5$. Given distinct $u, v$ and distinct $u', v'$, the conditions $au + b = u'$ and $av + b = v'$ give $a(u - v) = u' - v'$, so $a = (u' - v')(u - v)^{-1}$, which exists and is non-zero because $\mathbb{Z}/5$ is a field and both differences are non-zero; then $b = u' - au$. So exactly one map works. The number of ordered pairs of distinct residues is $5 \cdot 4 = 20$, matching the order. This group of order $20$ is the Frobenius group $F_{20}$ ([[grp.zoo.f20]]).
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 703
+  last: 720
+solves: x.grp.zoo.dihedral-subgroups-and-centre.14
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: the count $n\varphi(n)$ is the number of admissible
+    images of $r$ times that of $s$.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.semidirect-product
+- grp.zoo.d4
+- grp.zoo.dn-automorphisms
+- grp.zoo.f20
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: the count $n\varphi(n)$ is the number of admissible
+    images of $r$ times that of $s$.'
+  related_uses:
+  - '[[grp.homs.aut-of-cyclic]]; $\mathrm{Aut}(D_4)$ of order $8$ ([[grp.zoo.d4]]); the affine group of
+    $\mathbb{Z}/p$ as a semidirect product ([[grp.products.semidirect-product]]).'

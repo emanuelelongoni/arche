@@ -1,0 +1,36 @@
+id: x.grp.sylow.sylow-subgroups.03.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False; for instance $Q_8$.
+
+  *Not required for the mark:* no witness to (b) has order below $8$; this is shown at the end of the solution.
+
+  (a) In an abelian group every subgroup is normal, since $g H g^{-1} = H$ when $g$ commutes with everything. So any Sylow $p$-subgroup is normal, and [[grp.sylow.normal-iff-unique]] gives $n_p(G) = 1$.
+
+  (b) Let $G = Q_8$, of order $8$, with $ij = k$ and $ji = -k$, so $G$ is not abelian. For $p = 2$, $G$ is itself a $2$-subgroup of $G$ and contains every $2$-subgroup, so it is the only maximal one: $n_2(G) = 1$. For an odd prime $p$ the only $p$-subgroup is $\lbrace e \rbrace$, so $n_p(G) = 1$. The dihedral group $D_4$ of order $8$ works the same way.
+
+  *No smaller witness.* Groups of order $1$, $2$, $3$, $5$ or $7$ are trivial or of prime order, hence cyclic; groups of order $4$ are abelian ([[grp.pgroups.order-p-squared]]). Let $G$ have order $6$ with $n_2(G) = n_3(G) = 1$. Its Sylow $2$-subgroup $P$ and Sylow $3$-subgroup $R$ are normal, so by [[grp.sylow.normal-sylow-index]] they have orders $2$ and $3$. Write $P = \lbrace e, x \rbrace$; for $g \in G$, $g x g^{-1}$ lies in $P$ and is not $e$, so it is $x$: $x$ commutes with every element. $P \cap R = \lbrace e \rbrace$, so the product formula gives $|PR| = 6$ and $G = PR$. Every element of $G$ is then $x^i y^j$ with $R = \langle y \rangle$, and two such elements commute because $x$ is central and powers of $y$ commute. So $G$ is abelian, and no group of order $6$ is a witness.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 391
+  last: 415
+solves: x.grp.sylow.sylow-subgroups.03
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]], in the passage from $n_p = 1$ to a normal Sylow subgroup
+    in the minimality argument.'
+references:
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.order-p-squared
+- grp.sylow.normal-iff-unique
+- grp.sylow.normal-sylow-index
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]], in the passage from $n_p = 1$ to a normal Sylow subgroup in the
+    minimality argument.'
+  related_uses:
+  - Exercise 19 shows that $n_p(G) = 1$ for all $p$ makes $G$ a direct product of $p$-groups, which is
+    the right replacement for "abelian"; such groups are the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]).

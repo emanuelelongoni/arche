@@ -1,0 +1,16 @@
+id: grp.actions.false-no-common-fixed-point-gives-a-derangement.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $S_3$ acting on five points: the three points $1, 2, 3$ in the usual way, and the two left cosets of $A_3$ by left multiplication. Each orbit has more than one point, so no point is fixed by all of $S_3$. But each transposition fixes one of the points $1, 2, 3$, and each element of $A_3$ fixes both cosets of $A_3$, since $A_3$ is normal: $g a A_3 = a (a^{-1} g a) A_3 = a A_3$ for $g \in A_3$. So every element fixes a point. The Klein four-group gives another witness, on six points ([[grp.actions.false-equal-fixed-point-counts-isomorphic]]): $V_4 = \lbrace e, a, b, c \rbrace$ acting on the cosets of $\langle a \rangle$, of $\langle b \rangle$ and of $\langle c \rangle$, where each element fixes at least two points. Exercise 14 shows that five points is the least possible.
+
+  *Where the argument fails.* The proof of [[grp.actions.derangement-exists]] uses that the average number of fixed points is $1$, which is transitivity. With $N$ orbits the average is $N$; here it is $2$ for $S_3$ (the counts are $5$; $1$, $1$, $1$; $2$, $2$) and $3$ for $V_4$ (the counts are $6$; $2$, $2$, $2$), and there is room for every element to fix something.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 415
+  last: 423
+refutes: grp.actions.false-no-common-fixed-point-gives-a-derangement
+references:
+- grp.actions.derangement-exists
+- grp.actions.false-equal-fixed-point-counts-isomorphic

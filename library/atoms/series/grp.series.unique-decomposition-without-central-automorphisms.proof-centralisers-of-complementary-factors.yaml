@@ -1,0 +1,53 @@
+id: grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the uniqueness theorem (part 1): each factor is the centraliser of its complement.**
+
+  *Idea.* In a group with trivial centre, a direct factor $K$ is recovered from its complement $M$ as the centraliser $C_G(M)$. The components of an element of $K$ in any other decomposition $A \times B$ still commute with $M$, so they lie in $K$. Hence $K$ splits along $A \times B$, and an indecomposable $K$ falls entirely into $A$ or into $B$.
+
+  Let $Z(G) = 1$, $G = A \times B$ and $G = K \times M$, and let $\pi_A$, $\pi_B$ be the projections onto $A$ and $B$ belonging to the first decomposition.
+
+  *Step 1: $C_G(M) = K$.* Elements of $K$ commute with elements of $M$, so $K \le C_G(M)$. Conversely let $g = km$ ($k \in K$, $m \in M$) commute with every element of $M$. Since $k$ does, so does $m = k^{-1} g$. So $m$ commutes with every element of $M$ and, being in $M$, with every element of $K$. Hence $m$ commutes with every element of $KM = G$, that is, $m \in Z(G) = 1$. So $g = k \in K$.
+
+  *Step 2: the components of an element of $K$ lie in $K$.* Let $k \in K$ and $m \in M$, and write $m = \pi_A(m)\, \pi_B(m)$. The element $\pi_A(k)$ commutes with $\pi_A(m)$, because $k$ commutes with $m$ and $\pi_A$ is a homomorphism. It commutes with $\pi_B(m)$, because $\pi_A(k) \in A$ and $\pi_B(m) \in B$. So $\pi_A(k)$ commutes with $m$. As $m \in M$ was arbitrary, $\pi_A(k) \in C_G(M) = K$ by Step 1. So $\pi_A(k) \in K \cap A$, and in the same way $\pi_B(k) \in K \cap B$.
+
+  *Step 3: $K = (K \cap A) \times (K \cap B)$.* By Step 2 every $k \in K$ is $k = \pi_A(k)\, \pi_B(k) \in (K \cap A)(K \cap B)$. The subgroups $K \cap A$ and $K \cap B$ are normal in $G$, hence in $K$, and their intersection lies in $A \cap B = 1$. So $K$ is their internal direct product ([[grp.products.internal-direct-product]]).
+
+  *The consequence.* Let $G = H_1 \times \cdots \times H_r$ be a Remak decomposition and let $K$ be an indecomposable direct factor of $G$, say $G = K \times M$. For each $i$ let $B_i$ be the product of the $H_k$ with $k \ne i$, so that $G = H_i \times B_i$ (for $r = 1$, $B_1 = 1$). By Step 3, $K = (K \cap H_i) \times (K \cap B_i)$, and $K$ is indecomposable, so one of the two factors is $1$ and the other is $K$: for each $i$, either $K \le H_i$ or $K \le B_i$.
+
+  Suppose $K \le B_i$ for every $i$. An element of $B_i$ has component $e$ in $H_i$. So every $x \in K$ has all its components equal to $e$, and $x = e$. This contradicts $K \ne 1$. So $K \le H_i$ for some $i$.
+
+  For that $i$, [[grp.cosets.dedekind-law]] applied to $K \le H_i \le G = KM$ gives $H_i = K (H_i \cap M)$. Both $K$ and $H_i \cap M$ are normal in $G$ and $K \cap (H_i \cap M) \le K \cap M = 1$, so $H_i = K \times (H_i \cap M)$. As $H_i$ is indecomposable and $K \ne 1$, we get $H_i = K$.
+
+  So every indecomposable direct factor of $G$ is one of the $H_i$. If $K_1, \dots, K_s$ is a second Remak decomposition, each $K_j$ is an indecomposable direct factor of $G$, so $\lbrace K_1, \dots, K_s \rbrace \subseteq \lbrace H_1, \dots, H_r \rbrace$; exchanging the roles of the two decompositions gives the other inclusion. $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 450
+  last: 475
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.cosets.dedekind-law]],
+    [[grp.series.indecomposable-group]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.cosets.dedekind-law]],
+    [[grp.series.indecomposable-group]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.cosets.dedekind-law]],
+    [[grp.series.indecomposable-group]].'
+- atom: grp.series.indecomposable-group
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.cosets.dedekind-law]],
+    [[grp.series.indecomposable-group]].'
+legacy_target: grp.series.unique-decomposition-without-central-automorphisms
+references:
+- grp.cosets.dedekind-law
+- grp.products.internal-direct-product
+- grp.products.internal-product-of-many
+- grp.series.indecomposable-group
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.cosets.dedekind-law]],
+    [[grp.series.indecomposable-group]].'
+  packaging:
+  - Direct, with one short contradiction.

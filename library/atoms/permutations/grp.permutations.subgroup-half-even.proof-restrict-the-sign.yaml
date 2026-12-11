@@ -1,0 +1,34 @@
+id: grp.permutations.subgroup-half-even.proof-restrict-the-sign
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the half-even theorem: restrict the sign.**
+
+  *Idea.* The restriction of $\operatorname{sgn}$ to $H$ is a homomorphism whose image is a subgroup of a group of order $2$.
+
+  Restrict $\operatorname{sgn}$ to $H$: this is a homomorphism $H \to \lbrace 1, -1 \rbrace$, since the restriction of a homomorphism to a subgroup is a homomorphism. Its kernel is $H \cap A_n$. Its image is a subgroup of $\lbrace 1, -1 \rbrace$, so it is $\lbrace 1 \rbrace$ or all of $\lbrace 1, -1 \rbrace$, these being the only subgroups of a group of order $2$ by Lagrange's theorem. If the image is $\lbrace 1 \rbrace$, every element of $H$ is even and $H \le A_n$. Otherwise some $h \in H$ is odd; the kernel $H \cap A_n$ is normal in $H$ ([[grp.homs.kernel-normal]]) and $H / (H \cap A_n)$ is isomorphic to the image, of order $2$ ([[grp.homs.first-isomorphism]]). So $H \cap A_n$ has index $2$ in $H$, its two cosets are $H \cap A_n$ (the even elements of $H$) and $h(H \cap A_n)$ (the odd ones), and each has $|H|/2$ elements by Lagrange's theorem ([[grp.cosets.lagrange]]). The two cases exclude each other because in the second $H$ has an odd element.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 230
+  last: 240
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.permutations.subgroup-half-even
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, by cases on the image.

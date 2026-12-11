@@ -1,0 +1,15 @@
+id: tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = C_4 = \langle a \rangle$ and $N = \langle a^2 \rangle$. The coset $aN = \lbrace a, a^3 \rbrace$ has order $2$ in $G/N$, and both its elements have order $4$. No group of order at most $4$ can give a witness with $N$ trivial or $N = G$: each coset then contains an element of the coset's order (the element itself, or $e$). The remaining cases have $\lvert G \rvert = 4$ and $\lvert N \rvert = 2$. The alternative to $C_4$ is $V_4$, in which every coset of order $2$ in a quotient consists of elements of order at most $2$, one of them of order exactly $2$. So $C_4$ is the smallest witness. In $Q_8$ with $N = \lbrace \pm 1 \rbrace$, each of the three cosets of order $2$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$ and $\lbrace \pm k \rbrace$, contains only elements of order $4$.
+
+  *The step that breaks.* The move lifts $\langle gN \rangle$ to its preimage, a subgroup of order $k \lvert N \rvert$ that contains $N$; here the preimage of $\lbrace N, aN \rbrace$ is $C_4$ itself. Nothing in the move produces an element, and a subgroup of order $k$ inside the preimage, if there is one, need not meet the coset $gN$ in an element of order $k$. The order of $gN$ divides the order of $g$ ([[grp.cosets.order-in-quotient]]); it need not equal it.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 163
+  last: 173
+refutes: tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+references:
+- grp.cosets.order-in-quotient

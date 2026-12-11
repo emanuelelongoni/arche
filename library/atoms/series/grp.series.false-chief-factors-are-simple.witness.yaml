@@ -1,0 +1,18 @@
+id: grp.series.false-chief-factors-are-simple.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $A_4 > V_4 > 1$: the chief factor $V_4/1$ is not simple.
+
+  *Where the argument fails.* At "so $X$ is $K$ or $H$". A normal subgroup of the group $H/K$ is $X/K$ with $X$ normal in $H$; the definition of a chief factor excludes only those $X$ that are normal in $G$. Here $X = \langle a \rangle$ is normal in $V_4$ and not in $A_4$. What is true is [[grp.series.chief-factor-structure]]: a finite chief factor is a direct product of copies of one simple group.
+
+  *$12$ is the least order of a witness.* If $H/K$ is a chief factor of $G$ that is not simple, then $H/K$ is a minimal normal subgroup of $G/K$ that is not simple, and such a group has order at least $12$ ([[grp.series.false-minimal-normal-subgroup-is-simple]]). So $|G| \ge |G/K| \ge 12$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 487
+  last: 497
+refutes: grp.series.false-chief-factors-are-simple
+references:
+- grp.series.chief-factor-structure
+- grp.series.false-minimal-normal-subgroup-is-simple

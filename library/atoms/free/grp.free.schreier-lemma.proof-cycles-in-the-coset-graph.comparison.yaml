@@ -1,0 +1,19 @@
+id: grp.free.schreier-lemma.proof-cycles-in-the-coset-graph.comparison
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Comparing the three proofs.** All three are one idea, rewriting along a transversal, in three packagings. Proof C is Proof A drawn: the coset $Hp_i$ of the prefix $p_i$ of Proof A is the vertex reached after $i$ steps of the walk, and the pairing of $s$ with $s^{-1}$ is an edge walked backwards. Proof B is Proof A in a mirror. It uses left cosets in place of right cosets and pushes representatives from right to left, where Proof A reads prefixes from left to right. It writes every element as a product of letters of $W = S \cup S^{-1}$ with no inverses, and that is why its own count is $2kn$. To reach $kn$ it needs the same pairing as Proof A: right multiplication by $s^{-1}$ permutes the cosets by the inverse of the permutation induced by $s$, so the element for $(t, s^{-1})$ is the inverse of the element for $(\overline{ts^{-1}}, s)$. In the bound $2kn$ each generator is counted twice, once as $\gamma(u, s)$ and once as its inverse.
+
+  Each packaging shows something the others hide. Proof B isolates a covering lemma: if $H_0 \le H$ and the translates $\ell H_0$, one for each coset of $H$, cover $G$, then $H_0 = H$. None of the three proofs needs $e \in T$; in each it only tidies the ends of the rewriting. Without it, Proof A (see the remark after it) and Proof C show that $t_H\, H\, t_H^{-1} \subseteq H_0$, where $t_H$ is the element of $T$ in $H$, and Proof B, started from $\underline{e}$ in place of $e$, shows $H = \underline{e}\, H_0\, \underline{e}^{-1}$; since the conjugating element lies in $H$, in each case $H_0 = H$. Proof C shows where the generators come from: one for each edge of a finite graph. Choosing $T$ along a spanning tree of the graph makes the generators attached to the tree's edges equal to $e$, which improves the bound to $k(n-1) + 1$ (Exercise 13); for free groups this count is exact ([[grp.free.schreier-index-formula]]), and the remaining generators form a free basis ([[grp.free.nielsen-schreier]]).
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 331
+  last: 350
+source_proof_group:
+- grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix
+- grp.free.schreier-lemma.proof-move-representatives-to-the-left
+- grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
+references:
+- grp.free.nielsen-schreier
+- grp.free.schreier-index-formula

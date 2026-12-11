@@ -1,0 +1,19 @@
+id: grp.abelian.finitely-generated-subgroups-of-q
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (subgroups of $\mathbb{Q}$: finitely generated ones are cyclic, and none splits).**
+
+  1. Every finitely generated subgroup of $\mathbb{Q}$ is cyclic. If $x_i = a_i/b$ for $i = 1, \dots, k$, with integers $a_i$ and a common denominator $b \ge 1$, then $\langle x_1, \dots, x_k \rangle = \langle g/b \rangle$ with $g = \gcd(a_1, \dots, a_k)$ (and $g = 0$ if every $a_i = 0$).
+  2. Any two subgroups of $\mathbb{Q}$ other than $0$ have an element other than $0$ in common. So every subgroup of $\mathbb{Q}$ other than $0$ is indecomposable.
+  3. For a subgroup $S$ of $\mathbb{Q}$ the following are equivalent: $S$ is a direct sum of cyclic groups; $S$ is cyclic; $S$ is finitely generated.
+  4. Let $S \ne 0$ be a subgroup of $\mathbb{Q}$ with $pS = S$ for some prime $p$. Then $S$ is not cyclic. In particular $\mathbb{Q}$ is not cyclic, and $\mathbb{Z}[1/m]$ is not cyclic for $m \ge 2$.
+
+  Part 1 is [[grp.zoo.q-finitely-generated-subgroups-cyclic]], proved here again. The converse of part 4 is false: the group of rationals with square-free denominator is not cyclic, although no prime divides all its elements (Exercise 17).
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 160
+  last: 169
+references:
+- grp.zoo.q-finitely-generated-subgroups-cyclic

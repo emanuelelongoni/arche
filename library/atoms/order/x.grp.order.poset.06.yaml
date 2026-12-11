@@ -1,0 +1,26 @@
+id: x.grp.order.poset.06
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 6.** Here is a proof of a false claim. Exactly one step is wrong. Which, and why?
+
+  *Claim.* If a poset $P$ has exactly one maximal element $m$, then $m$ is the greatest element of $P$.
+
+  *Proof.*
+  (1) Let $x \in P$.
+  (2) Let $U = \lbrace y \in P : x \le y \rbrace$. It is not empty, since $x \in U$.
+  (3) Let $y$ be a maximal element of $U$, with the induced order.
+  (4) Then $y$ is maximal in $P$: if $y < z$ for some $z \in P$, then $x \le y < z$, so $z \in U$, against the maximality of $y$ in $U$.
+  (5) Since $m$ is the only maximal element of $P$, $y = m$.
+  (6) Since $y \in U$, $x \le y = m$.
+  (7) As $x$ was arbitrary, $m$ is greatest.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 640
+  last: 666
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

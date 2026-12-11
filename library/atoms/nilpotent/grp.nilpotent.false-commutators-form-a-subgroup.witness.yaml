@@ -1,0 +1,14 @@
+id: grp.nilpotent.false-commutators-form-a-subgroup.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  In $S_3$ let $H = \langle (1\,2) \rangle$ and $K = \langle (1\,3) \rangle$. The only commutators $[h, k]$ are $e$ and $[(1\,2), (1\,3)] = (1\,2\,3)$. The set $\lbrace e, (1\,2\,3) \rbrace$ is not a subgroup, and $[H, K] = A_3$ contains $(1\,3\,2)$, which is $[(1\,3), (1\,2)]$ but is not $[h, k]$ for any $h \in H$ and $k \in K$. No group of smaller order is a witness, since a group of order less than $6$ is abelian. A witness in $S_4$ where even the product of two commutators is not a commutator: $H = \langle (1\,2)(3\,4) \rangle$, $K = \langle (1\,2\,3) \rangle$, with set of commutators $\lbrace e, (1\,4)(2\,3), (1\,3)(2\,4) \rbrace$ and $[H, K] = V_4$.
+
+  *Where the argument fails.* Rules (C2) and (C3) express $[h h', k]$ and $[h, k k']$ through conjugates of commutators, not the product $[h, k][h', k']$ as a commutator. An argument about $[H, K]$ must be made on the generators and then carried to the subgroup, as in the last step of both proofs of the three subgroups lemma (Exercises 5 and 7).
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 523
+  last: 531
+refutes: grp.nilpotent.false-commutators-form-a-subgroup
+references: []

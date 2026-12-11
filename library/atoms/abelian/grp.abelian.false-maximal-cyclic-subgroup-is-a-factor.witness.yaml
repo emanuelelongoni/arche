@@ -1,0 +1,19 @@
+id: grp.abelian.false-maximal-cyclic-subgroup-is-a-factor.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $A = C_8 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $|x| = 8$, $|y| = 2$, and $u = x^2 y$, of order $4$, with $\langle u \rangle = \lbrace e, x^2 y, x^4, x^6 y \rbrace$.
+
+  - *$\langle u \rangle$ lies in no larger cyclic subgroup.* A larger one would be $\langle g \rangle$ with $|g| = 8$ and $u$ a power of $g$; an element of order $4$ in a cyclic group of order $8$ is a square of an element of that group. But $(x^a y^b)^2 = x^{2a}$, so the squares in $A$ are the powers of $x^2$, and $u = x^2 y$ is not one.
+  - *$\langle u \rangle$ has no complement.* A complement would have order $4$. The elements of order $4$ in $A$ are $x^2, x^6, x^2 y, x^6 y$, each with square $x^4$; so a cyclic subgroup of order $4$ contains $x^4$. The only subgroup of order $4$ in which every element has square $e$ is $\lbrace e, x^4, y, x^4 y \rbrace$, which also contains $x^4$. And $x^4 = u^2 \in \langle u \rangle$.
+
+  The script confirms that no abelian $p$-group of order below $16$ is a witness.
+
+  *Where the argument fails.* At $(\star)$ again: $u$ has order $4$, but $x$ has order $8$. The coset $x \langle u \rangle$ has order $4$, since $x^k \in \langle u \rangle$ exactly when $x^k \in \lbrace e, x^4 \rbrace$, and $x^4 = u^2 \in \langle u \rangle$; but every $c \in \langle u \rangle$ has $c^4 = e \ne x^4$. The lemma needs $x^{|u|} = e$, and "maximal among cyclic subgroups" does not give it.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 421
+  last: 434
+refutes: grp.abelian.false-maximal-cyclic-subgroup-is-a-factor
+references: []

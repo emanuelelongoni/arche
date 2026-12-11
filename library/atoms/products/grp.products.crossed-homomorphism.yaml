@@ -1,0 +1,22 @@
+id: grp.products.crossed-homomorphism
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (crossed homomorphism).** Let $H$ and $N$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism, $h \mapsto \varphi_h$. A *crossed homomorphism* from $H$ to $N$ is a map $d : H \to N$ with
+
+  $$d(hk) = d(h)\, \varphi_h\bigl(d(k)\bigr) \qquad \text{for all } h, k \in H .$$
+
+  Write $Z^1(H, N)$ for the set of them (not to be confused with a centre). Every crossed homomorphism has $d(e) = e$, since $d(e) = d(e \cdot e) = d(e)\, \varphi_e(d(e)) = d(e)^2$. For $n \in N$ the map
+
+  $$\delta_n : H \to N, \qquad \delta_n(h) = n\, \varphi_h(n)^{-1}$$
+
+  is a crossed homomorphism, because $\delta_n(h)\, \varphi_h(\delta_n(k)) = n\, \varphi_h(n)^{-1}\, \varphi_h(n)\, \varphi_h(\varphi_k(n))^{-1} = n\, \varphi_{hk}(n)^{-1} = \delta_n(hk)$, using that $\varphi_h$ is a homomorphism and $\varphi_h \circ \varphi_k = \varphi_{hk}$. These are the *principal* crossed homomorphisms; write $B^1(H, N)$ for the set of them. When the action is trivial, a crossed homomorphism is a homomorphism and every principal one is trivial. Crossed homomorphisms are also called derivations or $1$-cocycles ([[grp.extensions.derivation]]).
+
+  In this lesson the action is always conjugation inside a group $G$ containing $N$ as a normal subgroup and $H$ as a subgroup: $\varphi_h(n) = h n h^{-1}$. Then $\delta_n(h) = n h n^{-1} h^{-1}$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 171
+  last: 183
+references:
+- grp.extensions.derivation

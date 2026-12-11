@@ -1,0 +1,57 @@
+id: grp.cosets.conjugation-preserves-structure.proof-inner-factors-cancel
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on what conjugation preserves: the inner factors cancel.**
+
+  *Idea.* In $(g x g^{-1})(g y g^{-1})$ the middle $g^{-1} g$ is $e$. Everything else follows from this and from the formula for the inverse of a product.
+
+  *Part 6, then part 1.* For $x \in G$, $c_h(c_g(x)) = h g x g^{-1} h^{-1} = (hg) x (hg)^{-1}$, using $(hg)^{-1} = g^{-1} h^{-1}$ ([[grp.foundations.inverse-of-product]]). So $c_h \circ c_g = c_{hg}$. Also $c_e(x) = e x e^{-1} = x$, since $e^{-1} = e$. Hence $c_{g^{-1}} \circ c_g = c_{g^{-1} g} = c_e$ and $c_g \circ c_{g^{-1}} = c_e$, both the identity map; so $c_g$ is a bijection with inverse $c_{g^{-1}}$.
+
+  *Part 2.* $(g x g^{-1})(g y g^{-1}) = g x (g^{-1} g) y g^{-1} = g (xy) g^{-1}$, by associativity. Next, $c_g(e) = g e g^{-1} = g g^{-1} = e$. Then $c_g(x)\, c_g(x^{-1}) = c_g(x x^{-1}) = c_g(e) = e$, and an element whose product with $c_g(x)$ is $e$ is the inverse of $c_g(x)$ ([[grp.foundations.group]]); so $c_g(x^{-1}) = c_g(x)^{-1}$.
+
+  *Part 3.* For $k = 0$ both sides are $e$. If the formula holds for some $k \ge 0$, then by part 2
+
+  $$(g x g^{-1})^{k+1} = (g x g^{-1})^k (g x g^{-1}) = (g x^k g^{-1})(g x g^{-1}) = g x^{k+1} g^{-1} ,$$
+
+  so by induction it holds for every $k \ge 0$. For $k = -m$ with $m > 0$: $(g x g^{-1})^{-m} = \bigl((g x g^{-1})^{-1}\bigr)^m = (g x^{-1} g^{-1})^m = g (x^{-1})^m g^{-1} = g x^{-m} g^{-1}$, using part 2 for the inverse, the case $k = m \ge 0$ applied to $x^{-1}$, and the laws of exponents ([[grp.foundations.laws-of-exponents]]) at both ends.
+
+  *Part 4.* By part 3, $(g x g^{-1})^k = e$ if and only if $g x^k g^{-1} = e$, and multiplying by $g^{-1}$ on the left and $g$ on the right, if and only if $x^k = e$. So the positive integers $k$ with $(g x g^{-1})^k = e$ are exactly those with $x^k = e$. If there are none, both orders are infinite; otherwise both orders are the least such $k$ ([[grp.foundations.order-of-element]]).
+
+  *Part 5.* If $xy = yx$ then, by part 2, $c_g(x) c_g(y) = c_g(xy) = c_g(yx) = c_g(y) c_g(x)$.
+
+  *Part 7.* An element of $g(ST)g^{-1}$ is $g s t g^{-1} = (g s g^{-1})(g t g^{-1})$ with $s \in S$, $t \in T$, by part 2, and every element of $(g S g^{-1})(g T g^{-1})$ has this form; so the two sets are equal. The set $h(g S g^{-1})h^{-1}$ is the image of $S$ under $c_h \circ c_g = c_{hg}$, which is $(hg) S (hg)^{-1}$. Finally, $g S g^{-1}$ is the image of $S$ under the bijection $c_g$; if $g S g^{-1} = g T g^{-1}$, apply $c_{g^{-1}}$ to both sides and use $c_{g^{-1}} \circ c_g = c_e$ to get $S = T$. The converse is immediate. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 244
+  last: 267
+cited_uses:
+- atom: grp.cosets.set-product
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+legacy_target: grp.cosets.conjugation-preserves-structure
+references:
+- grp.cosets.set-product
+- grp.foundations.group
+- grp.foundations.inverse-of-product
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+  packaging:
+  - Direct; induction on $k \ge 0$ in part 3.

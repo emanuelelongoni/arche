@@ -1,0 +1,27 @@
+id: x.grp.foundations.generated-subgroup.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The residues coprime to $15$ are $1, 2, 4, 7, 8, 11, 13, 14$. Orders, from successive powers modulo $15$: $1$ has order $1$; $4$, $11$ and $14$ have order $2$ ($16$, $121$ and $196$ are all $\equiv 1$); $2$ has powers $2, 4, 8, 1$, order $4$; $7$ has powers $7, 4, 13, 1$, order $4$; $8$ has powers $8, 4, 2, 1$, order $4$; $13$ has powers $13, 4, 7, 1$, order $4$.
+
+  (b) $\langle 2 \rangle = \lbrace 1, 2, 4, 8 \rbrace$, the powers of $2$. The group is abelian, so by [[grp.foundations.generated-by-commuting]] $\langle 4, 11 \rangle = \lbrace 4^i 11^j \rbrace$ with $i, j \in \lbrace 0, 1 \rbrace$, since both have order $2$: this is $\lbrace 1, 4, 11, 44 \equiv 14 \rbrace$. Similarly $\langle 2, 14 \rangle = \lbrace 2^i 14^j : 0 \le i \le 3,\ 0 \le j \le 1 \rbrace$, which contains $1, 2, 4, 8$ and $14, 28 \equiv 13, 56 \equiv 11, 112 \equiv 7$: **all of $G$**.
+
+  (c) **Not cyclic; $d(G) = 2$.** A generator of a cyclic group of order $8$ would have $8$ different powers, but every element has order at most $4$, so it has at most $4$ powers ([[grp.foundations.distinct-powers]]). By (b), $G = \langle 2, 14 \rangle$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 534
+  last: 555
+solves: x.grp.foundations.generated-subgroup.02
+techniques: []
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.eg-units-mod-8
+- grp.foundations.generated-by-commuting
+- lesson.grp.foundations.cyclic-by-counting
+annotations:
+  technique_note:
+  - None from the registry. The solution lists powers and applies [[grp.foundations.generated-by-commuting]].
+  related_uses:
+  - '[[grp.foundations.eg-units-mod-8]]; the question of which units groups are cyclic is taken up in
+    [[lesson.grp.foundations.cyclic-by-counting]].'

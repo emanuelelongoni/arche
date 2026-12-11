@@ -1,0 +1,56 @@
+id: x.grp.foundations.exponents.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Cubing as a map.* Let $f(x) = x^3$. By the hypothesis $f(xy) = f(x)f(y)$, and $f(x^{-1}) = f(x)^{-1}$ by the laws of exponents. By statement 3 of [[grp.foundations.cube-law]], every value of $f$ lies in the centre $Z = Z(G)$. The image $f(G)$ contains $e = f(e)$ and is closed under products and inverses, so it is a subgroup, and $f(G) \le Z$.
+
+  *The fibres of $f$.* Let $T = \lbrace x \in G : x^3 = e \rbrace$. It contains $e$, and it is closed under products and inverses because $f$ respects both, so it is a subgroup. For $x, y \in G$, $f(x) = f(y)$ holds exactly when $f(xy^{-1}) = e$, that is $xy^{-1} \in T$, that is $x \in Ty$. So the elements with a given value of $f$ form a right coset of $T$, and each has $|T|$ elements. There is one such coset for each value, so
+
+  $$|G| = |T| \cdot |f(G)| .$$
+
+  *$T$ has order a power of $3$, at least $3$.* Every element of $T$ other than $e$ has order $3$. If a prime $p \ne 3$ divided $|T|$, then $T$ would have an element of order $p$ by Cauchy's theorem ([[grp.actions.cauchy]]); so $|T| = 3^k$. $G$ is not abelian, so by statement 4 of [[grp.foundations.cube-law]] it has an element of order $3$; so $k \ge 1$.
+
+  *The centre has index at least $9$.* By Lagrange's theorem ([[grp.cosets.lagrange]]) applied to $f(G) \le Z \le G$, $[G : f(G)] = [G : Z]\,[Z : f(G)]$, and $[G : f(G)] = |G| / |f(G)| = |T| = 3^k$. So $[G : Z]$ divides $3^k$. The quotient $G/Z$ is not cyclic, since otherwise $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). A group of order $1$ or $3$ is cyclic. So $[G : Z]$ is a power of $3$ that is at least $9$, and $|T| = 3^k \ge [G : Z] \ge 9$.
+
+  *Ruling out $9$ and $18$.* Now $|G| = 3^k \, |f(G)|$ with $3^k \ge 9$. Suppose $|G| < 27$. Then $3^k = 9$ and $|f(G)| \in \lbrace 1, 2 \rbrace$.
+
+  If $|f(G)| = 1$ then $|G| = 9$, and a group of order $9$ is abelian ([[grp.pgroups.order-p-squared]]), a contradiction.
+
+  If $|f(G)| = 2$ then $|G| = 18$ and $f(G) = \lbrace e, z \rbrace$ with $z$ central of order $2$. Since $z^3 = z \ne e$, $z \notin T$. The $18$ products $t z^i$ with $t \in T$ and $i \in \lbrace 0, 1 \rbrace$ are distinct: if $t z^i = t' z^{i'}$ then $t'^{-1} t = z^{i' - i}$ lies in $T$ and in $\lbrace e, z \rbrace$, so it is $e$, and then $i = i'$ and $t = t'$. So they are all of $G$. $T$ has order $9$, so it is abelian ([[grp.pgroups.order-p-squared]]), and $z$ is central; so $(t z^i)(t' z^{i'}) = t t' z^{i + i'} = t' t z^{i' + i} = (t' z^{i'})(t z^i)$, and $G$ is abelian, a contradiction.
+
+  So $|G| \ge 27$. The Heisenberg group over $\mathbb{F}_3$ ([[grp.foundations.false-cube-law-abelian]]) has exactly $27$ elements, so the bound is attained.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 886
+  last: 915
+solves: x.grp.foundations.exponents.17
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose
+    cube is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index
+    of the centre cannot be $1$ or $3$.'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose
+    cube is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index
+    of the centre cannot be $1$ or $3$.'
+references:
+- grp.actions.cauchy
+- grp.actions.orbit-stabiliser
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+- grp.foundations.cube-law
+- grp.foundations.false-cube-law-abelian
+- grp.foundations.false-exponent-three-abelian
+- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+- tech.fibres-are-cosets
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose cube
+    is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index of
+    the centre cannot be $1$ or $3$.'
+  related_uses:
+  - '[[grp.foundations.false-exponent-three-abelian]]; [[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]];
+    [[grp.actions.orbit-stabiliser]].'

@@ -1,0 +1,39 @@
+id: grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of refining: insert terms until no more fit.**
+
+  *Idea.* While some factor is not simple, insert one term. Each insertion makes the series longer, and the lengths are bounded, so the insertions stop, and they stop at a composition series.
+
+  Let $S_0$ be the given series. Suppose $S_j$ has been built: a subnormal series of $G$ without repeated terms that refines $S_0$. If $S_j$ is a composition series, stop. If not, the first half of the proof of [[grp.series.composition-iff-unrefinable]] inserts a single subgroup $K$ strictly between two consecutive terms of $S_j$, with $K$ normal in the term above it and containing the term below it as a normal subgroup. Call the result $S_{j+1}$. It is a subnormal series without repeated terms, it refines $S_j$ and so refines $S_0$, and its length is one more than that of $S_j$.
+
+  By the length bound in Proof B of [[grp.series.composition-series-exists]], every $S_j$ has length at most $\log_2 |G|$. So, if $S_0$ has length $n$, the process stops after at most $\log_2 |G| - n$ insertions, and it can stop only at a composition series that refines $S_0$.
+
+  *The second sentence.* Let $H$ be a subnormal subgroup of $G$. By [[grp.series.subnormal-subgroup]], $H$ is a term of some subnormal series of $G$: a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_0 = G$ followed by $1 \trianglelefteq H$. Delete repeated terms as in Proof B of existence; $H$ is still a term. By the first sentence this series refines to a composition series, of which $H$ is a term. A normal subgroup is subnormal. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 287
+  last: 300
+cited_uses:
+- atom: grp.series.composition-iff-unrefinable
+  citation: '[[grp.series.composition-iff-unrefinable]] and its proof, [[grp.series.composition-series-exists]]
+    (only its length bound), [[grp.series.subnormal-subgroup]].'
+- atom: grp.series.composition-series-exists
+  citation: '[[grp.series.composition-iff-unrefinable]] and its proof, [[grp.series.composition-series-exists]]
+    (only its length bound), [[grp.series.subnormal-subgroup]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.series.composition-iff-unrefinable]] and its proof, [[grp.series.composition-series-exists]]
+    (only its length bound), [[grp.series.subnormal-subgroup]].'
+legacy_target: grp.series.composition-series-through-a-normal-subgroup
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.composition-series-exists
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.composition-iff-unrefinable]] and its proof, [[grp.series.composition-series-exists]]
+    (only its length bound), [[grp.series.subnormal-subgroup]].'
+  packaging:
+  - 'An iteration that must stop: induction on $\log_2 |G|$ minus the length.'

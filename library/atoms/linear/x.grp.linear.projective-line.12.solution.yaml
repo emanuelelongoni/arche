@@ -1,0 +1,29 @@
+id: x.grp.linear.projective-line.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $n$ send $(z_1, z_2, z_3)$ to $(\infty, 0, 1)$, and let $\lambda = n \cdot z_4$, the cross-ratio, which lies in $F \setminus \lbrace 0, 1 \rbrace$. The map $k : z \mapsto \lambda/z$ (matrix rows $(0, \lambda), (1, 0)$, determinant $-\lambda \ne 0$) sends $\infty \mapsto 0$, $0 \mapsto \infty$, $1 \mapsto \lambda$, $\lambda \mapsto 1$, and $k^2 : z \mapsto \lambda/(\lambda/z) = z$. Put $g = n^{-1} k n$. Then $g$ sends $z_1 \mapsto \infty \mapsto 0 \mapsto z_2$, and in the same way $z_2 \mapsto z_1$, $z_3 \mapsto z_4$, $z_4 \mapsto z_3$; and $g^2 = n^{-1} k^2 n = 1$. Any element swapping the points in this way sends $(z_1, z_2, z_3)$ to $(z_2, z_1, z_4)$, so it is $g$ by [[grp.linear.pgl2-sharply-three-transitive]].
+
+  (b) By (a), $g \cdot (z_1, z_2, z_3, z_4) = (z_2, z_1, z_4, z_3)$, so the two quadruples have the same cross-ratio ([[grp.linear.cross-ratio]], statement 1). Applying (a) to the quadruple $(z_1, z_3, z_2, z_4)$ gives an element swapping $z_1 \leftrightarrow z_3$ and $z_2 \leftrightarrow z_4$; it carries $(z_1, z_2, z_3, z_4)$ to $(z_3, z_4, z_1, z_2)$. Applying (a) to $(z_1, z_4, z_2, z_3)$ gives an element swapping $z_1 \leftrightarrow z_4$ and $z_2 \leftrightarrow z_3$, which carries $(z_1, z_2, z_3, z_4)$ to $(z_4, z_3, z_2, z_1)$.
+
+  So the reorderings by the three double transpositions keep the cross-ratio: the Klein four-group of $S_4$ lies in the kernel of the homomorphism of [[grp.linear.eg-six-values-of-the-cross-ratio]].
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 733
+  last: 753
+solves: x.grp.linear.projective-line.12
+techniques: []
+references:
+- grp.linear.cross-ratio
+- grp.linear.eg-six-values-of-the-cross-ratio
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.stabilisers-on-the-line
+- grp.permutations.s4-modulo-v4
+annotations:
+  technique_note:
+  - None from the registry. The proof moves three points to $\infty, 0, 1$, writes down the swap there,
+    and conjugates it back.
+  related_uses:
+  - Moving a configuration to a standard one and conjugating back is Proof A of [[grp.linear.pgl2-sharply-three-transitive]]
+    and of [[grp.linear.stabilisers-on-the-line]]; the Klein four-group as a kernel onto $S_3$ is [[grp.permutations.s4-modulo-v4]].

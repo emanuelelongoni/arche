@@ -1,0 +1,41 @@
+id: grp.classification.faithful-c4-on-cp-unique.proof-replace-b-by-b-cubed
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the uniqueness of the faithful group: take $b^3$ in place of $b$.**
+
+  *Idea.* The twist belongs to the chosen generator. The element $b^3$ generates the same subgroup as $b$ and has twist $i^3 = -i$.
+
+  In $G$, the subgroups $\langle a \rangle$ and $\langle b \rangle$ have coprime orders $p$ and $4$, so they meet only in $e$ ([[grp.cosets.lagrange]]), and $|G| = 4p$; so $G$, $a$, $b$ satisfy the hypotheses of [[grp.classification.twist-determines-the-group]] with $m = p$ and $n = 4$, and so do $G'$, $a'$, $b'$. Since $3$ is coprime to $4$, the element $b^3$ has order $4$, and conjugating by $b$ three times gives $b^3 a b^{-3} = a^{i^3}$: the pair $a$, $b^3$ satisfies the same hypotheses with twist $i^3$ ([[grp.classification.twist-up-to-generator-change]], part 1, which holds for any $m$ and $n$). Now $i^3 = i^2 \cdot i \equiv -i = i' \pmod p$. So $G'$ has twist $i' \equiv i^3$, and by part 2 of [[grp.classification.twist-up-to-generator-change]] (with $n = 4$ and $k = 3$), $G \cong G'$. Explicitly, part 3 of [[grp.classification.twist-determines-the-group]], applied to the pair $a$, $b^3$ in $G$ and the pair $a'$, $b'$ in $G'$, both with twist $i'$, gives the isomorphism $a^k b^{3j} \mapsto a'^k b'^j$.
+
+  The group $F_{4p}$ of [[grp.classification.f4p]], with $a$, $b$ as there, satisfies the hypotheses with twist $i$; so $G \cong F_{4p}$ by part 3 of [[grp.classification.twist-determines-the-group]]. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 274
+  last: 285
+cited_uses:
+- atom: grp.classification.f4p
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]], [[grp.classification.twist-up-to-generator-change]],
+    [[grp.classification.f4p]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]], [[grp.classification.twist-up-to-generator-change]],
+    [[grp.classification.f4p]].'
+- atom: grp.classification.twist-up-to-generator-change
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]], [[grp.classification.twist-up-to-generator-change]],
+    [[grp.classification.f4p]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]], [[grp.classification.twist-up-to-generator-change]],
+    [[grp.classification.f4p]].'
+legacy_target: grp.classification.faithful-c4-on-cp-unique
+references:
+- grp.classification.f4p
+- grp.classification.twist-determines-the-group
+- grp.classification.twist-up-to-generator-change
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]], [[grp.classification.twist-up-to-generator-change]],
+    [[grp.classification.f4p]].'
+  packaging:
+  - Direct.

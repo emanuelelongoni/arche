@@ -1,0 +1,32 @@
+id: grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: '**Comparing the two proofs.** They have different ideas. Proof A uses the vector space structure
+  and the fact that a finite spanning set contains a basis; it is the proof to remember, and it extends
+  to infinite elementary abelian groups once one knows that every vector space has a basis (which needs
+  Zorn''s lemma). Proof B uses only the group: the extremal choice of $H$ and the fact that every non-zero
+  residue modulo $p$ is invertible. It shows something Proof A hides: *any* non-identity element generates
+  a direct factor. The same argument with any subgroup $W$ in place of $\langle x \rangle$ is Proof B
+  of [[grp.pgroups.elementary-abelian-complements]]. The proof uses $y^p = e$ in two places: to make $H''
+  = \lbrace h y^b : 0 \le b < p \rbrace$ a subgroup, and to get $y = y^{bc}$ from $bc \equiv 1 \pmod p$.
+  In a finite abelian $p$-group that is not elementary abelian both can fail. The extremal choice of $H$
+  still works if $x$ is chosen of largest order ([[grp.abelian.cyclic-of-maximal-order-is-direct-factor]]),
+  but the contradiction step must be redone: one takes $y$ outside $\langle x \rangle H$ with $y^p \in
+  \langle x \rangle H$ (for any $z$ outside, the last power $z^{p^j}$ outside will do), uses that no element
+  has order larger than that of $x$ to write $y^p = x^{pa} h$ with $h \in H$, and replaces $y$ by $y x^{-a}$,
+  which is still outside $\langle x \rangle H$ and has $p$-th power in $H$. Then $H''$ is a subgroup as
+  before, and $y^{bc}$ is $y$ times an element of $H$, which is enough for the contradiction. For $x$
+  not of largest order the claim itself can fail: in $C_4 \times C_2$, with $x$ the element $(2, 0)$ of
+  order $2$, no subgroup meeting $\langle x \rangle$ only in the identity is a complement ([[grp.pgroups.eg-c4-times-c2-not-elementary]]).'
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 259
+  last: 278
+source_proof_group:
+- grp.pgroups.elementary-abelian-classification.proof-choose-a-basis
+- grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.pgroups.eg-c4-times-c2-not-elementary
+- grp.pgroups.elementary-abelian-complements

@@ -1,0 +1,38 @@
+id: x.grp.series.schreier-refinement.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *Subgroups.* $H_i \cap K_j$ and $H_i \cap K_{j-1}$ are subgroups of $H_i$, and $H_{i+1}$ is normal in $H_i$, so each element of them normalises $H_{i+1}$. So $H_{i+1}(H_i \cap K_j) = (H_i \cap K_j) H_{i+1}$, and a product of two subgroups that permute is a subgroup ([[grp.cosets.product-is-subgroup]]). The same for $Q$. Also $P \le Q$, since $K_j \le K_{j-1}$.
+
+  *Normality.* Every element of $Q$ is a product $hx$ with $h \in H_{i+1}$ and $x \in H_i \cap K_{j-1}$, and conjugation by $hx$ is conjugation by $x$ followed by conjugation by $h$. So it is enough to show that conjugation by such $x$ and by such $h$ maps $P$ into $P$.
+
+  - Let $x \in H_i \cap K_{j-1}$. Then $x H_{i+1} x^{-1} = H_{i+1}$, because $x \in H_i$. And $x (H_i \cap K_j) x^{-1} = H_i \cap K_j$: it lies in $H_i$ because $x \in H_i$, and in $K_j$ because $x \in K_{j-1}$ and $K_j \trianglelefteq K_{j-1}$. So $x P x^{-1} = (x H_{i+1} x^{-1})(x (H_i \cap K_j) x^{-1}) = P$.
+  - Let $h \in H_{i+1}$ and let $h'y \in P$, with $h' \in H_{i+1}$ and $y \in H_i \cap K_j$. Then
+
+  $$h\,(h' y)\,h^{-1} = (h h')\,(y h^{-1} y^{-1})\, y ,$$
+
+  and $y h^{-1} y^{-1} \in H_{i+1}$ because $y \in H_i$ normalises $H_{i+1}$. So $h (h' y) h^{-1} \in H_{i+1}(H_i \cap K_j) = P$.
+
+  Hence $P \trianglelefteq Q$. Both normality hypotheses were used: $H_{i+1} \trianglelefteq H_i$ for the subgroups and for conjugation by $h$, $K_j \trianglelefteq K_{j-1}$ for conjugation by $x$.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 554
+  last: 578
+solves: x.grp.series.schreier-refinement.04
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]]: each product is a subgroup because one factor normalises
+    the other.'
+references:
+- grp.cosets.product-is-subgroup
+- grp.homs.butterfly
+- tech.multiply-by-a-normal-subgroup
+- x.grp.series.series-and-refinements.12
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]]: each product is a subgroup because one factor normalises
+    the other.'
+  related_uses:
+  - The normality part of [[grp.homs.butterfly]]; part (a) of [[x.grp.series.series-and-refinements.12]],
+    the case $K_{j-1} = G$, $K_j = N$.

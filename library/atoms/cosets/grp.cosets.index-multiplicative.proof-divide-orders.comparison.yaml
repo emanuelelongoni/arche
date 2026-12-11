@@ -1,0 +1,24 @@
+id: grp.cosets.index-multiplicative.proof-divide-orders.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** Proof B is shorter, but its idea is hidden inside Lagrange''s theorem,
+  which was itself proved by cutting $G$ into cosets of equal size. Proof A makes the cutting visible:
+  it cuts each coset of $H$ into cosets of $K$, so it is the proof of Lagrange''s theorem carried out
+  one level up, and Lagrange''s theorem is its case $K = \lbrace e \rbrace$ (statement 3). Proof B needs
+  $G$ finite and says nothing about Case 1 of the pair, where $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$
+  has finite indices and infinite orders; Proof A covers every group, and also infinite indices. Proof
+  A needs a choice of representatives, which Proof B does not. [[grp.cosets.transversal-product]] is Proof
+  A with the representatives kept: the coset $\Phi(C, hK)$ is named by $\sigma(C) t$, where $t$ is the
+  representative of $hK$ in a transversal of $K$ in $H$. By the standard of this library that is the same
+  idea in other packaging, so the lesson has two ideas for the tower law, not three. Exercise 4 asks for
+  Proof A again with the cosets listed, for finite indices, where no axiom of choice is needed.'
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 184
+  last: 196
+source_proof_group:
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.index-multiplicative.proof-divide-orders
+references:
+- grp.cosets.transversal-product

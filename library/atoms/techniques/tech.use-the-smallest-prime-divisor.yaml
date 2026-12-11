@@ -1,0 +1,29 @@
+id: tech.use-the-smallest-prime-divisor
+kind: technique
+cluster: techniques
+status: draft
+body: 'Let p be the smallest prime dividing the order: no prime factor of the order is smaller than p
+  or divides p - 1, so a subgroup of index p is normal, a normal subgroup of order p is central, and a
+  cyclic Sylow p-subgroup has a normal complement.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.use-the-smallest-prime-divisor
+  name: Use the smallest prime divisor
+  move: 'Let p be the smallest prime dividing the order: no prime factor of the order is smaller than
+    p or divides p - 1, so a subgroup of index p is normal, a normal subgroup of order p is central, and
+    a cyclic Sylow p-subgroup has a normal complement.'
+  cue: A hypothesis phrased with 'the smallest prime dividing the order', or a subgroup whose index or
+    order is that prime.
+  instances:
+  - grp.actions.smallest-prime-index
+  - grp.cosets.index-two-normal
+  - grp.sylow.order-pq
+  - grp.sylow.order-pqr
+  - grp.extensions.burnside-normal-complement
+  - grp.extensions.all-sylow-cyclic
+  near:
+  - tech.act-on-normal-subgroup-by-automorphisms
+  - tech.compare-the-order-with-n-factorial
+  - tech.narrow-the-sylow-count
+references: []

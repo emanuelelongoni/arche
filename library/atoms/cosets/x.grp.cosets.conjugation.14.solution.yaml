@@ -1,0 +1,31 @@
+id: x.grp.cosets.conjugation.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $z \in G$. By part 5 of [[grp.cosets.conjugation-preserves-structure]], applied to $c_g$ and to its inverse $c_{g^{-1}}$: $z$ commutes with $y = c_g(x)$ if and only if $c_{g^{-1}}(z)$ commutes with $c_{g^{-1}}(y) = x$, that is, if and only if $g^{-1} z g \in C$, that is, if and only if $z \in g C g^{-1}$.
+
+  (b) $c_g$ is a bijection of $G$ with $c_g(z)^2 = c_g(z^2)$. So $z^2 = x$ implies $c_g(z)^2 = c_g(x) = y$, and $w^2 = y$ implies $c_{g^{-1}}(w)^2 = x$. Hence $c_g$ maps the set of square roots of $x$ one-to-one onto the set of square roots of $y$ (its inverse being $c_{g^{-1}}$), and the two sets have the same size, finite or not.
+
+  (c) One each. If $z^2 = (1\,2\,3)$ then $z^6 = e$ and $z^2 \ne e$, so $|z|$ is $3$ or $6$. No element of $S_4$ has order $6$ (an element of $S_4$ is a single cycle of length at most $4$, or a product of two disjoint transpositions, of orders $1, 2, 3, 4, 2$). So $z$ is a 3-cycle with $z^2 = z^{-1} = (1\,2\,3)$, and $z = (1\,3\,2)$. By (b), with $g = (1\,2\,3\,4)$, which conjugates $(1\,2\,3)$ to $(2\,3\,4)$, the element $(2\,3\,4)$ also has exactly one square root, namely $g(1\,3\,2)g^{-1} = (2\,4\,3)$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 794
+  last: 815
+solves: x.grp.cosets.conjugation.14
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.classification.order-8
+- grp.cosets.centraliser-of-conjugate
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.order-invariants
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - Part (a) is [[grp.cosets.centraliser-of-conjugate]]. Counting square roots, or solutions of any equation
+    in the group, is a standard way to tell elements or groups apart; compare [[grp.foundations.order-invariants]]
+    and [[grp.classification.order-8]].

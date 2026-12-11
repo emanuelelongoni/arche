@@ -1,0 +1,22 @@
+id: grp.pgroups.eg-groups-of-order-27
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the five groups of order $27$).** With $p = 3$ the table of invariants, together with the number of conjugacy classes ($27$ for an abelian group, $p^2 + p - 1 = 11$ for a non-abelian one by [[grp.pgroups.non-abelian-order-p-cubed-shape]]), reads:
+
+  | group | exponent | order of centre | order $3$ | order $9$ | order $27$ | subgroups of order $3$ | subgroups of order $9$ (cyclic) | classes |
+  |---|---|---|---|---|---|---|---|---|
+  | $C_{27}$ | $27$ | $27$ | $2$ | $6$ | $18$ | $1$ | $1$ ($1$) | $27$ |
+  | $C_9 \times C_3$ | $9$ | $27$ | $8$ | $18$ | $0$ | $4$ | $4$ ($3$) | $27$ |
+  | $C_3^3$ | $3$ | $27$ | $26$ | $0$ | $0$ | $13$ | $13$ ($0$) | $27$ |
+  | $H_3$ | $3$ | $3$ | $26$ | $0$ | $0$ | $13$ | $4$ ($0$) | $11$ |
+  | $C_9 \rtimes C_3$ | $9$ | $3$ | $8$ | $18$ | $0$ | $4$ | $4$ ($3$) | $11$ |
+
+  The columns "order $3$", "order $9$", "order $27$" count elements. Two pairs agree in every column about elements: $H_3$ and $C_3^3$, and $C_9 \rtimes C_3$ and $C_9 \times C_3$. The second pair agrees even in the numbers of subgroups of orders $3$ and $9$, and of cyclic subgroups of order $9$; only commutativity (the centre, the classes) separates them.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 454
+  last: 466
+references:
+- grp.pgroups.non-abelian-order-p-cubed-shape

@@ -1,0 +1,37 @@
+id: grp.actions.self-inverse-classes.proof-pair-off-inside-the-class
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on self-inverse classes: pair each element with its inverse.**
+
+  *Idea.* Inversion is a map that undoes itself. On a self-inverse class it has no fixed point when $|G|$ is odd, so the class has even size; on the whole group it must have a fixed point other than $e$ when $|G|$ is even.
+
+  *Statement 2.* The map $g \mapsto g^{-1}$ is a bijection of $G$ that is its own inverse, so $G$ splits into the sets $\lbrace g, g^{-1} \rbrace$, each with one or two elements; it has one element exactly when $g^2 = e$. So the number of $g$ with $g^2 = e$ has the same parity as $|G|$, which is even. That number counts $e$, so there is $t \ne e$ with $t^2 = e$, that is $t = t^{-1}$. The class of $t$ contains $t$ and $t^{-1}$, so it is self-inverse, and it is not $\lbrace e \rbrace$.
+
+  *Statement 1.* Let $|G|$ be odd and let $K$ be a self-inverse class other than $\lbrace e \rbrace$. Then $e \notin K$, because $\lbrace e \rbrace$ is a class and classes are disjoint. Inversion maps $K$ onto $K^{-1} = K$ and is its own inverse. It has no fixed point in $K$: if $z = z^{-1}$ then $z^2 = e$, so the order of $z$ divides $2$; it also divides $|G|$, which is odd (Lagrange's theorem), so it is $1$ and $z = e \notin K$. So $K$ splits into pairs $\lbrace z, z^{-1} \rbrace$ and $|K|$ is even. But $|K|$ divides $|G|$ ([[grp.actions.class-size-is-centraliser-index]]), which is odd. This contradiction shows that no such $K$ exists. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 310
+  last: 321
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.actions.inverse-of-class-is-class
+  citation: '[[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.self-inverse-classes
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.inverse-of-class-is-class
+- grp.cosets.lagrange
+- tech.pair-off-with-an-involution
+annotations:
+  uses_note:
+  - '[[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Statement 2 direct; Statement 1 by contradiction. Both pair off with an involution ([[tech.pair-off-with-an-involution]]).

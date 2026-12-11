@@ -1,0 +1,21 @@
+id: grp.order.eg-cycle-types-of-s4
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (cycle types are multisets).** The *cycle type* of a permutation in $S_n$ is the multiset of the lengths of its cycles, fixed points counted as cycles of length $1$. Its entries, counted with multiplicity, add up to $n$, because the cycles partition $[n]$; its size is the number of cycles. So a cycle type is a finite multiset of positive whole numbers whose entries add up to $n$: a *partition* of $n$. Written in decreasing order it is in the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]] for the reverse of the usual order on whole numbers. In $S_4$ there are five, one for each partition of $4$, and the number of permutations of each type ([[grp.permutations.count-by-cycle-type]]) is:
+
+  - $\lbrace\!\lbrace 1, 1, 1, 1 \rbrace\!\rbrace$: the identity, $1$ permutation;
+  - $\lbrace\!\lbrace 2, 1, 1 \rbrace\!\rbrace$: the transpositions, $6$;
+  - $\lbrace\!\lbrace 2, 2 \rbrace\!\rbrace$: the products of two disjoint transpositions, $3$;
+  - $\lbrace\!\lbrace 3, 1 \rbrace\!\rbrace$: the $3$-cycles, $8$;
+  - $\lbrace\!\lbrace 4 \rbrace\!\rbrace$: the $4$-cycles, $6$.
+
+  The counts add up to $24 = |S_4|$, because every permutation has exactly one cycle type.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 350
+  last: 360
+references:
+- grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
+- grp.permutations.count-by-cycle-type

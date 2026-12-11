@@ -1,0 +1,31 @@
+id: x.grp.abelian.invariant-factors.17.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Under the bijection of [[grp.abelian.number-of-abelian-groups]], a class corresponds to a $t$-tuple of partitions, the $i$-th of $a_i$, namely the types of the primary components. By [[grp.abelian.generators-and-invariant-factors]], $d(G) = \max_p m_p$, the largest number of parts among these partitions. So $d(G) \le k$ exactly when every partition has at most $k$ parts, and the number of classes with $d(G) \le k$ is $\prod_i P_{\le k}(a_i)$, by choosing each partition in turn. The classes with $d(G) = k$ are those with $d(G) \le k$ minus those with $d(G) \le k - 1$, and the second set is contained in the first, which gives the formula. (For $k = 1$ the subtracted product is $1$ if $n = 1$ and $0$ otherwise, since $P_{\le 0}(a) = 0$ for $a \ge 1$; in both cases the formula is right.) $\blacksquare$
+
+  (b) For $1000 = 2^3 \cdot 5^3$: $P_{\le 1}(3) = 1$, $P_{\le 2}(3) = 2$ (namely $3$ and $2 + 1$) and $P_{\le 3}(3) = 3$. So the numbers needing exactly $1, 2, 3$ generators are $1$, $2^2 - 1 = 3$ and $3^2 - 2^2 = 5$, in total $9 = N(1000)$.
+
+  For $72 = 2^3 \cdot 3^2$: $P_{\le 1}(2) = 1$ and $P_{\le 2}(2) = P_{\le 3}(2) = 2$. So the numbers are $1$, $2 \cdot 2 - 1 = 3$ and $3 \cdot 2 - 2 \cdot 2 = 2$, in total $6$. The table in [[grp.abelian.eg-order-72]] has $d(G) = 1$ once, $2$ three times and $3$ twice.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 836
+  last: 859
+solves: x.grp.abelian.invariant-factors.17
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.abelian.eg-order-72
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.type-of-p-group-unique
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - Counting "exactly $k$" as "at most $k$" minus "at most $k - 1$" is how the elementary divisors are
+    recovered from the counts $r_{p,k}$ in [[grp.abelian.type-of-p-group-unique]]. Exercise 13(b) is the
+    case $n = 1000$, $k = 3$.

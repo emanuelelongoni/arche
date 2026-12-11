@@ -1,0 +1,51 @@
+id: grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on finitely generated normal subgroups: every vertex of the coset graph lies on a circuit.**
+
+  *Idea.* For a normal subgroup the coset graph looks the same from every vertex: a word of $N$ is read as a closed walk at each vertex. A cyclically reduced word of $N$ therefore gives a circuit through every vertex, circuits lie in the core, and the core of a finitely generated subgroup is finite.
+
+  Let $w \in N$, $w \ne e$. Write the reduced word $w$ as $u\,c\,u^{-1}$ with $c$ cyclically reduced and not empty ([[grp.free.cyclically-reduced-word]]). Then $c = u^{-1}wu \in N$, because $N$ is normal. For every $g \in F$, $gcg^{-1} \in N$, so in the coset graph $\Gamma_N$
+
+  $$(Ng) \cdot c = Ngc = N\,(gcg^{-1})\,g = Ng .$$
+
+  So $c$ is read along a closed walk at every vertex $Ng$. That walk is cyclically reduced: its label $c$ is a reduced word, so the walk is reduced; and if its first step were the inverse of its last, the first letter of $c$ would be the inverse of the last, which is not so. By statement 2 of [[grp.free.core-graph]] every vertex of $\Gamma_N$ lies in $\mathrm{Core}(N)$. Since $N$ is finitely generated the core is finite (statement 3 there). So $\Gamma_N$ has finitely many vertices, that is, $[F : N]$ is finite.
+
+  Then $\mathrm{Core}(N) = \Gamma_N$ by statement 4 of [[grp.free.core-graph]], so $\Gamma_N$ has finitely many edges; it has one for each pair of a vertex and an element of $X$; so $X$ is finite. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 614
+  last: 630
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.free.core-graph
+  citation: '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.free.coset-graph
+  citation: '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
+    [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.free.fg-normal-subgroup-finite-index
+references:
+- grp.cosets.normal-subgroup
+- grp.free.core-graph
+- grp.free.coset-graph
+- grp.free.cyclically-reduced-word
+- tech.cyclically-reduce-first
+annotations:
+  uses_note:
+  - '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
+    [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct. The technique is [[tech.cyclically-reduce-first]]. The plan of the cluster describes this
+    proof by saying that the coset graph of a normal subgroup is a Cayley graph of the quotient and so
+    all its vertices look alike; the argument above uses only that the subgroup at every vertex is $N$
+    ([[grp.free.coset-graph]], statement 2), and it needs statement 2 of the theorem on the core to pass
+    from "a circuit at the vertex" to "in the core", because the core is defined by walks from the base
+    vertex.

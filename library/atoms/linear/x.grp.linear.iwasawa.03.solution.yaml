@@ -1,0 +1,32 @@
+id: x.grp.linear.iwasawa.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **False.**
+
+  Let $G = A_5$ and $P = \langle c \rangle$ with $c = (1\,2\,3\,4\,5)$. $G$ acts transitively by left multiplication on the $12$ left cosets of $P$, and the stabiliser of the coset $P$ is $P$ itself ([[grp.actions.coset-action]]). The element $t = (2\,5)(3\,4)$ satisfies $tct^{-1} = (1\,5\,4\,3\,2) = c^{-1}$, so $t$ normalises $P$, and $D = P \cup tP$ is a subgroup of order $10$. So $P \le D \le G$ with all three different: the stabiliser is not maximal, and by statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]] the action is not primitive. The block that statement 1 of that theorem attaches to $D$ is $D \cdot P = \lbrace P, tP \rbrace$.
+
+  A shorter witness: any simple group whose order is not a prime acts on itself by left multiplication with trivial stabilisers, and the trivial subgroup is not maximal.
+
+  What is true is the converse direction of Exercise 9: the primitive actions of a simple group are its actions on the cosets of its maximal subgroups.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 608
+  last: 626
+solves: x.grp.linear.iwasawa.03
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]].'
+references:
+- grp.actions.coset-action
+- grp.actions.transitive-is-coset-action
+- grp.linear.primitive-iff-maximal-stabiliser
+- grp.permutations.primitive-iff-stabiliser-maximal
+- tech.act-on-cosets
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]].'
+  related_uses:
+  - The dictionary between blocks and subgroups above the stabiliser is [[grp.permutations.primitive-iff-stabiliser-maximal]];
+    coset actions as the general transitive action are [[grp.actions.transitive-is-coset-action]].

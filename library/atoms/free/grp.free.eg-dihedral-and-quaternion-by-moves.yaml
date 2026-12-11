@@ -1,0 +1,25 @@
+id: grp.free.eg-dihedral-and-quaternion-by-moves
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the two presentations of $D_n$, and two of $Q_8$, joined by moves).**
+
+  *$D_n$.* Join $\langle r, s \mid r^n,\ s^2,\ srsr \rangle$ to $\langle u, v \mid u^2,\ v^2,\ (uv)^n \rangle$ ([[grp.free.dihedral-presentation]]), $n \ge 1$.
+
+  1. (T3), twice: add $u$ with $u^{-1}s$ and $v$ with $v^{-1}sr$. So $u = s$ and $v = sr$.
+  2. (T1), five times: add $u^2$ (it is $s^2$), $v^2$ (it is $(sr)^2 = srsr$), $(uv)^n$ (since $uv = s\,sr = r$, it is $r^n$), $r^{-1}uv$ and $s^{-1}u$.
+  3. (T2), twice: remove $u^{-1}s$, the formal inverse of the relator $s^{-1}u$; and remove $v^{-1}sr$, a consequence of the rest: from $s = u$, $r = uv$ and $u^2 = e$, $sr = u\,uv = v$.
+  4. Eliminate $r$ by $r^{-1}uv$ and $s$ by $s^{-1}u$. The old relators $r^n$, $s^2$, $srsr$ become $(uv)^n$, $u^2$ and $u\,uv\,u\,uv = uuvuuv$.
+  5. (T2): remove $uuvuuv$, which is $u^2 \cdot v u^2 v^{-1} \cdot v^2$ in the free group, a product of conjugates of the relators $u^2$ and $v^2$. Result: $\langle u, v \mid u^2,\ v^2,\ (uv)^n \rangle$.
+
+  The composite sends $\bar r \mapsto \bar u \bar v$, $\bar s \mapsto \bar u$, the isomorphism named after [[grp.free.dihedral-presentation]]. The proof by mutually inverse homomorphisms given there (its Proof B) makes the same computations.
+
+  *$Q_8$, same generators.* $\langle a, b \mid a^4,\ a^2b^{-2},\ bab^{-1}a \rangle$ and $\langle a, b \mid a^2b^{-2},\ b^2(ab)^{-2} \rangle$ ([[grp.free.quaternion-presentation]]) have the same generators, so only (T1) and (T2) are needed: the two sets of relators have the same normal closure. From the first set: $a^2 = b^2$ and $bab^{-1} = a^{-1}$ give $(ab)^2 = a\,(bab^{-1})\,b^2 = a\,a^{-1}\,b^2 = b^2$; so $b^2(ab)^{-2}$ is a consequence, and (T1) adds it. From the second set, $a^2 = b^2 = abab$: cancelling $b$ on the right in $b^2 = abab$ gives $b = aba$, so $bab^{-1} = a^{-1}$; and $a^2 = b^2$ commutes with $b$, so $a^2 = b a^2 b^{-1} = (bab^{-1})^2 = a^{-2}$ and $a^4 = e$. So $bab^{-1}a$ and $a^4$ are consequences of $\lbrace a^2b^{-2},\ b^2(ab)^{-2} \rbrace$, and two moves (T2) remove them. Three moves in all.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 492
+  last: 506
+references:
+- grp.free.dihedral-presentation
+- grp.free.quaternion-presentation

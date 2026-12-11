@@ -1,0 +1,60 @@
+id: grp.free.pair-index-two-and-index-three
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **The subgroups of index 2 and of index 3 in $F(a, b)$, drawn.**
+
+  For a subgroup $H$ of finite index in $F(a, b)$, draw one point for each right coset of $H$ and, for each point $Hg$, an arrow labelled $a$ from $Hg$ to $Hga$ and an arrow labelled $b$ from $Hg$ to $Hgb$. Number the points, with $H$ itself numbered $1$. A drawing is given below by saying where the arrows labelled $a$ and those labelled $b$ lead.
+
+  *Case 1: index 2.* There are three subgroups of index $2$ ([[grp.free.eg-index-two-subgroups-of-f2]]), the kernels of the three homomorphisms onto $C_2$. Their drawings have two points and four arrows:
+
+  | subgroup | arrows $a$ | arrows $b$ | free basis |
+  |---|---|---|---|
+  | $a \mapsto 1$, $b \mapsto 0$ | $1 \to 2$, $2 \to 1$ | $1 \to 1$, $2 \to 2$ | $a^2,\ b,\ aba^{-1}$ |
+  | $a \mapsto 0$, $b \mapsto 1$ | $1 \to 1$, $2 \to 2$ | $1 \to 2$, $2 \to 1$ | $b^2,\ a,\ bab^{-1}$ |
+  | $a \mapsto 1$, $b \mapsto 1$ | $1 \to 2$, $2 \to 1$ | $1 \to 2$, $2 \to 1$ | $a^2,\ ba^{-1},\ ab$ |
+
+  The bases are Schreier bases ([[grp.free.schreier-basis]]). In the first row the transversal is $\lbrace \epsilon, a \rbrace$: it uses the arrow $a$ from $1$ to $2$ to reach the second point. Each of the other three arrows gives one basis element, a round trip from point $1$ that crosses that arrow once and otherwise uses only the chosen arrow: the arrow $a$ from $2$ to $1$ gives $a \cdot a$; the arrow $b$ from $1$ to $1$ gives $b$; the arrow $b$ from $2$ to $2$ gives $a \cdot b \cdot a^{-1}$.
+
+  *Case 2: index 3.* There are thirteen subgroups of index $3$; they are found, with a basis of each kind, in [[x.grp.free.nielsen-schreier.19]]. Each drawing has three points and six arrows. Up to renaming the three points there are seven drawings:
+
+  | arrows $a$ | arrows $b$ | subgroups with this drawing | free basis of one of them |
+  |---|---|---|---|
+  | $1 \to 1$, $2 \to 2$, $3 \to 3$ | $1 \to 2 \to 3 \to 1$ | $1$ | $a,\ bab^{-1},\ b^{-1}ab,\ b^3$ |
+  | $1 \to 2 \to 3 \to 1$ | $1 \to 1$, $2 \to 2$, $3 \to 3$ | $1$ | $b,\ aba^{-1},\ a^{-1}ba,\ a^3$ |
+  | $1 \to 2 \to 3 \to 1$ | $1 \to 2 \to 3 \to 1$ | $1$ | $a^{-1}b,\ ba^{-1},\ a^3,\ aba$ |
+  | $1 \to 2 \to 3 \to 1$ | $1 \to 3 \to 2 \to 1$ | $1$ | $ab,\ ba,\ a^{-1}ba^{-1},\ a^3$ |
+  | $1 \to 1$, $2 \to 3$, $3 \to 2$ | $1 \to 2$, $2 \to 1$, $3 \to 3$ | $3$ | $a,\ b^2,\ ba^2b^{-1},\ bab\,a^{-1}b^{-1}$ |
+  | $1 \to 1$, $2 \to 3$, $3 \to 2$ | $1 \to 2 \to 3 \to 1$ | $3$ | $a,\ b^{-1}ab^{-1},\ bab,\ b^3$ |
+  | $1 \to 2 \to 3 \to 1$ | $1 \to 1$, $2 \to 3$, $3 \to 2$ | $3$ | $b,\ a^{-1}ba^{-1},\ a^3,\ aba$ |
+
+  A drawing with a point marked as number $1$ determines the subgroup: it is the set of words that lead from point $1$ back to point $1$. In the first four rows the drawing looks the same from each of its three points, and it gives one subgroup. In the last three rows the three points look different, and marking each in turn gives three subgroups; $4 + 9 = 13$. In the fifth row, for instance, the transversal is $\lbrace \epsilon, b, ba \rbrace$: it uses the arrow $b$ from $1$ to $2$ and the arrow $a$ from $2$ to $3$. The other four arrows give $a$ (the arrow $a$ at $1$), $b \cdot b$ (the arrow $b$ from $2$ to $1$), $ba \cdot a \cdot b^{-1}$ (the arrow $a$ from $3$ to $2$) and $ba \cdot b \cdot (ba)^{-1}$ (the arrow $b$ at $3$).
+
+  **Prompt.** In each case count the points, the arrows, and the arrows that are *not* used to reach the points. Compare with the number of elements of the bases. All three subgroups of index $2$ have rank $3$ and all thirteen of index $3$ have rank $4$, although they are different subgroups and not even all of one shape. What would the counts be for a subgroup of index $k$ in a free group on $n$ letters? And why should the number of arrows needed to reach all points be the same for every drawing with the same number of points?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  With $k$ points and $n$ letters there are $kn$ arrows, since each letter leaves each point once. To reach $k$ points from point $1$ without ever arriving at a point twice takes $k - 1$ arrows, one arriving at each point other than the first. Each remaining arrow gives one basis element. So the count is
+
+  $$kn - (k - 1) = k(n - 1) + 1 :$$
+
+  for $n = 2$ this is $k + 1$, which is $3$ for $k = 2$ and $4$ for $k = 3$. The rank depends only on the index, not on the subgroup, because it is a count of arrows against points and every subgroup of index $k$ has a drawing with $k$ points and $kn$ arrows.
+
+  Two things in this account need proof. That the round trips through the unused arrows are a free basis is the theorem on the Schreier basis of the previous lesson, read off the drawing; here it is [[grp.free.basis-from-spanning-tree]]. That the number of basis elements is $kn - (k-1)$ is [[grp.free.schreier-index-formula]]. The drawing is the coset graph of [[grp.free.coset-graph]], the set of arrows used to reach the points is a spanning tree ([[grp.free.spanning-tree]]), and the number of drawings is counted in [[grp.free.counting-finite-index-subgroups]]. The formula says that the number "rank minus $1$" is multiplied by $k$ on passing to a subgroup of index $k$.
+
+  </details>
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 128
+  last: 171
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.coset-graph
+- grp.free.counting-finite-index-subgroups
+- grp.free.eg-index-two-subgroups-of-f2
+- grp.free.schreier-basis
+- grp.free.schreier-index-formula
+- grp.free.spanning-tree
+- x.grp.free.nielsen-schreier.19

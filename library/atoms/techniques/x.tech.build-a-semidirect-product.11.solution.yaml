@@ -1,0 +1,33 @@
+id: x.tech.build-a-semidirect-product.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 3 uses a homomorphism $f$ from $C_4$ to $\operatorname{Aut}(\mathbb{Z}/7)$ that is not trivial, and step 4 uses $f(b) = \iota$. So step 2 must produce that homomorphism from the automorphism of step 1.
+
+  **The missing step.** Write $C_4 = \langle b \mid b^4 \rangle$. Since $\iota^4 = (\iota^2)^2 = \mathrm{id}$, the one relator holds at $b \mapsto \iota$, so there is a homomorphism $f \colon C_4 \to \operatorname{Aut}(\mathbb{Z}/7)$ with $f(b) = \iota$ ([[grp.free.von-dyck]]); it is not trivial because $\iota \ne \mathrm{id}$.
+
+  The group is $\mathrm{Dic}_7$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 500
+  last: 524
+solves: x.tech.build-a-semidirect-product.11
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.define-on-generators-and-check-relations]] for the missing step, inside [[tech.build-a-semidirect-product]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]] for the missing step, inside [[tech.build-a-semidirect-product]].'
+references:
+- grp.classification.order-4p
+- grp.free.von-dyck
+- grp.zoo.dicn-existence
+- grp.zoo.dicn-small-and-odd-cases
+- tech.build-a-semidirect-product
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]] for the missing step, inside [[tech.build-a-semidirect-product]].'
+  related_uses:
+  - '[[grp.zoo.dicn-small-and-odd-cases]], where for odd $n$ the dicyclic group is $\mathbb{Z}/n \rtimes
+    C_4$ with inversion; [[grp.zoo.dicn-existence]]; [[grp.classification.order-4p]].'

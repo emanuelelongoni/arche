@@ -1,0 +1,18 @@
+id: grp.classification.twist-up-to-generator-change
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (changing $b$ changes the twist to a power).** Let $G$, $a$, $b$, $m$, $n$ and $t$ be as in [[grp.classification.twist-determines-the-group]], and let $k \ge 1$ be an integer coprime to $n$. (Any integer coprime to $n$ may be replaced by a positive one congruent to it modulo $n$: this changes neither $b^k$, as $b^n = e$, nor $t^k$ modulo $m$, as $t^n \equiv 1 \pmod m$.)
+
+  1. The element $b^k$ has order $n$, generates the same subgroup as $b$, and has twist $t^k$ on $a$. So the pair $a, b^k$ satisfies the hypotheses of [[grp.classification.twist-determines-the-group]], with twist $t^k$.
+  2. Consequently, if $G'$ with $a', b'$ satisfies the same hypotheses with the same $m$ and $n$, and its twist is $t' \equiv t^k \pmod m$, then $G \cong G'$.
+  3. In particular, suppose $p$ divides $q - 1$. Let $G$ and $G'$ be groups of order $pq$; let $a \in G$ and $a' \in G'$ have order $q$ and generate normal subgroups; let $b \in G$ and $b' \in G'$ have order $p$; and let their twists $t$ and $t'$ both be $\not\equiv 1 \pmod q$. Then $G \cong G'$.
+
+  Part 3 says that all the non-trivial solutions of $t^p \equiv 1 \pmod q$ give one and the same group. What the group remembers is not the twist but the subgroup of $(\mathbb{Z}/q)^\times$ that the twist generates.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 164
+  last: 172
+references:
+- grp.classification.twist-determines-the-group

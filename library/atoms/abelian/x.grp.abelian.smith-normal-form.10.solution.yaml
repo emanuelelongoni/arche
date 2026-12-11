@@ -1,0 +1,29 @@
+id: x.grp.abelian.smith-normal-form.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) $\mathbb{Z}^n / H$ is a finite group of order $m$, so the order of each of its elements divides $m$ ([[grp.cosets.lagrange]]). For $v \in \mathbb{Z}^n$ this gives $m(v + H) = H$, that is, $mv \in H$.
+
+  (b) By (a), every subgroup $H$ of index $m$ contains $m\mathbb{Z}^n$, so it is the full preimage of its image $H / m\mathbb{Z}^n$ in the quotient $\mathbb{Z}^n / m\mathbb{Z}^n$: if $v + m\mathbb{Z}^n = h + m\mathbb{Z}^n$ with $h \in H$, then $v \in h + m\mathbb{Z}^n \subseteq H$. So $H \mapsto H / m\mathbb{Z}^n$ is injective on subgroups of index $m$. The quotient $\mathbb{Z}^n / m\mathbb{Z}^n \cong C_m^n$ is finite, with $m^n$ elements, so it has only finitely many subsets, and hence only finitely many subgroups. $\blacksquare$
+
+  A second route to (a), when $H = R(A)$ with $A$ square and $\lvert \det A \rvert = m$ ([[grp.abelian.index-is-determinant]]): the adjugate gives $\operatorname{adj}(A) A = (\det A) I$, so $m e_i$ is an integer combination of the rows of $A$ for each $i$. The multiple $m$ is usually not the least that works: the least $k \ge 1$ with $k\mathbb{Z}^n \subseteq H$ is the exponent of $\mathbb{Z}^n / H$, its largest invariant factor, which is smaller than $m$ unless the quotient is cyclic.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 889
+  last: 909
+solves: x.grp.abelian.smith-normal-form.10
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.abelian.index-is-determinant
+- grp.cosets.lagrange
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - Exercise 16 counts the subgroups of $\mathbb{Z}^2$ of index $m$ exactly. Passing to a finite quotient
+    in which the subgroups of interest become visible is the method of [[grp.abelian.converse-of-lagrange]].

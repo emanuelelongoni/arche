@@ -1,0 +1,17 @@
+id: grp.actions.false-there-is-always-an-equivariant-map.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $C_2 = \lbrace e, t \rbrace$, let $X$ be one point and $Y = C_2$ with left multiplication. An equivariant $f \colon X \to Y$ would send the point, which is fixed by $C_2$, to a point fixed by $C_2$ ([[grp.actions.stabilisers-under-equivariant-maps]], part 2), and $t$ fixes no point of $Y$. So there is none, although there is one from $Y$ to $X$. The vertices and faces of the cube give a geometric witness ([[grp.actions.eg-cube-and-its-coset-spaces]]).
+
+  *Where the argument fails.* $gH \mapsto gK$ is well defined only if $H \le K$, and in general a map $G/H \to G/K$ needs a conjugate of $H$ inside $K$ ([[grp.actions.maps-between-coset-spaces]]). Here $H = C_2$ and $K = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 560
+  last: 568
+refutes: grp.actions.false-there-is-always-an-equivariant-map
+references:
+- grp.actions.eg-cube-and-its-coset-spaces
+- grp.actions.maps-between-coset-spaces
+- grp.actions.stabilisers-under-equivariant-maps

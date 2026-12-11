@@ -1,0 +1,39 @@
+id: x.grp.products.complements-and-splitting.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (b) $\langle f_{1, 0} \rangle$, the maps $x \mapsto 2^k x$; conjugation by $f_{1,0}$ sends the translation by $b$ to the translation by $2b$, so $G \cong D \rtimes \mathbb{Z}$ with $1 \in \mathbb{Z}$ acting by doubling. (c) The complements are $\langle f_{1, b} \rangle$, one for each $b \in D$, and they form a single conjugacy class.
+
+  (a) Composition gives $f_{k, b} \circ f_{l, c} = f_{k + l,\ 2^k c + b}$, so $\lambda : f_{k, b} \mapsto k$ is a homomorphism $G \to \mathbb{Z}$. It is surjective, and its kernel is $N$. So $N$ is normal, being a kernel, and $G/N \cong \mathbb{Z}$ ([[grp.homs.first-isomorphism]]).
+
+  (b) $\lambda(f_{1, 0}) = 1$ generates $\mathbb{Z}$, so $\langle f_{1, 0} \rangle$ is a complement by [[grp.products.infinite-cyclic-quotient-splits]]. And $f_{1, 0} \circ f_{0, b} \circ f_{1, 0}^{-1}$ sends $x$ to $2(x/2 + b) = x + 2b$.
+
+  (c) By the same theorem, the complements are the subgroups $\langle y \rangle$ with $\lambda(y) = \pm 1$. Replacing $y$ by $y^{-1}$ if needed, $y = f_{1, b}$ for some $b \in D$. A complement maps isomorphically onto $\mathbb{Z}$ under $\lambda$, so it contains exactly one element with $\lambda = 1$; hence different $b$ give different complements. Conjugating by a translation: $f_{0, c} \circ f_{1, 0} \circ f_{0, -c}$ sends $x$ to $2(x - c) + c = 2x - c$, that is, it is $f_{1, -c}$. Taking $c = -b$ shows that $\langle f_{1, b} \rangle$ is conjugate to $\langle f_{1, 0} \rangle$. So there is one class.
+
+  Geometrically, $f_{1, b}$ fixes exactly the point $-b$, and $\langle f_{1, b} \rangle$ is the set of maps $x \mapsto 2^k (x + b) - b$, the scalings centred at $-b$; the translations move the centre anywhere in $D$. In the language of crossed homomorphisms, a crossed homomorphism from $\mathbb{Z}$ is fixed by its value on $1$, which may be anything, and the principal ones have values $c - 2c = -c$, also anything; so $Z^1 = B^1$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 865
+  last: 890
+solves: x.grp.products.complements-and-splitting.16
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]].'
+references:
+- grp.free.presentation
+- grp.homs.first-isomorphism
+- grp.products.eg-infinite-dihedral-complements
+- grp.products.infinite-cyclic-quotient-splits
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - The same group is the Baumslag–Solitar group with one relation $t a t^{-1} = a^2$, a standard example
+    in [[grp.free.presentation]]; the single class here is not forced by the quotient being infinite cyclic.
+    In $G = \mathbb{Z} \times C_2$ with $N = \lbrace 0 \rbrace \times C_2$, so that $G/N \cong \mathbb{Z}$,
+    the subgroups $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$ are both complements of $N$, by
+    [[grp.products.infinite-cyclic-quotient-splits]], and they are different subgroups of an abelian group,
+    so they are not conjugate. (In [[grp.products.eg-infinite-dihedral-complements]] there are also two
+    classes, but there the infinite cyclic group is the normal subgroup and the quotient has order $2$.)

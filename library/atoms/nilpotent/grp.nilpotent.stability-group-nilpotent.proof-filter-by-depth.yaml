@@ -1,0 +1,65 @@
+id: grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the nilpotence theorem: filter the automorphisms by how far they move each term.**
+
+  *Idea.* Sort the stabilising automorphisms by depth: $a$ has depth at least $j$ if it moves each element of $G_i$ only within its coset of $G_{i+j}$. Then compare $ab(x)$ with $ba(x)$ element by element: a commutator of automorphisms of depths $j$ and $k$ has depth at least $j + k$. This is the filtration of the unitriangular group by superdiagonals, without matrices.
+
+  Write $A = \mathrm{St}(\mathcal{G})$, with $G_m = 1$ for $m \ge n$. For $j \ge 1$ let
+
+  $$A_j = \lbrace a \in A : x^{-1} a(x) \in G_{i+j} \text{ for all } i \ge 0 \text{ and all } x \in G_i \rbrace .$$
+
+  Then $A_1 = A$, and $A_n = 1$, because for $a \in A_n$ and $x \in G_0 = G$ we get $x^{-1} a(x) \in G_n = 1$.
+
+  *Each $A_j$ is a subgroup.* The computation of part 2 of [[grp.nilpotent.stability-group]] applies with $G_{i+j}$ in place of $G_{i+1}$: for $a, b \in A_j$ and $x \in G_i$, $x^{-1}(ab)(x) = x^{-1}b(x) \cdot b(x)^{-1} a(b(x))$, where $b(x) \in G_i$ because $b \in A$; and $y = a^{-1}(x) \in G_i$ gives $x^{-1}a^{-1}(x) = (y^{-1}a(y))^{-1} \in G_{i+j}$.
+
+  *Lemma.* Let $a \in A_j$, $x \in G$ and $m \ge 0$, and put $u = x^{-1} a(x)$. Then $[y, u] \in G_{m+j}$ for every $y \in G_m$.
+
+  Work in $\bar G = G / G_{m+j}$, which is a group because $G_{m+j}$ is normal, and write bars for images. Since $a \in A_j$, $\overline{a(t)} = \bar t$ for every $t \in G_m$. Let $y \in G_m$ and $t = x^{-1} y x$, which lies in $G_m$ because $G_m$ is normal. Then $a(t) = a(x)^{-1} a(y)\, a(x)$, and $\overline{a(y)} = \bar y$, so
+
+  $$\overline{a(x)}^{\,-1}\, \bar y\, \overline{a(x)} = \overline{a(t)} = \bar t = \bar x^{-1} \bar y \bar x .$$
+
+  Multiplying on the left by $\overline{a(x)}$ and on the right by $\bar x^{-1}$ shows that $\bar y$ commutes with $\bar w$, where $w = a(x) x^{-1}$. This holds for every $y \in G_m$, so in particular for $x y x^{-1} \in G_m$ in place of $y$; conjugating by $\bar x$, $\bar y$ commutes with $\bar x^{-1} \bar w \bar x = \bar u$. So $[y, u] \in G_{m+j}$.
+
+  *Claim: $[a, b] \in A_{j+k}$ for $a \in A_j$ and $b \in A_k$.* Fix $i$ and $x \in G_i$, let $M = G_{i+j+k}$, and write bars for images in $G/M$. Put $u = x^{-1}a(x) \in G_{i+j}$ and $v = x^{-1}b(x) \in G_{i+k}$. Then $ab(x) = a(xv) = x u\, a(v)$, and $\overline{a(v)} = \bar v$ because $v \in G_{i+k}$ and $a \in A_j$. Likewise $ba(x) = b(xu) = x v\, b(u)$ and $\overline{b(u)} = \bar u$. So
+
+  $$\overline{ab(x)} = \bar x \bar u \bar v, \qquad \overline{ba(x)} = \bar x \bar v \bar u ,$$
+
+  and these are equal by the lemma, applied with $m = i + k$ and $y = v$. So $ab(x) = ba(x)\, t$ with $t \in M$. Applying $(ba)^{-1}$, which lies in $A$ and so maps $M$ onto itself by part 1 of [[grp.nilpotent.stability-group]],
+
+  $$[a, b](x) = (ba)^{-1}\bigl(ab(x)\bigr) = x \cdot (ba)^{-1}(t) \in x M .$$
+
+  So $x^{-1}[a, b](x) \in G_{i+j+k}$ for every $i$ and every $x \in G_i$: $[a, b] \in A_{j+k}$. Since $A_{j+k}$ is a subgroup, $[A_j, A_k] \le A_{j+k}$.
+
+  *Conclusion.* By induction on $j$, $\gamma_j(A) \le A_j$: for $j = 1$ both are $A$, and if $\gamma_j(A) \le A_j$ then $\gamma_{j+1}(A) = [\gamma_j(A), A] \le [A_j, A_1] \le A_{j+1}$ by part 6 of [[grp.nilpotent.commutator-subgroup-basics]]. So $\gamma_n(A) \le A_n = 1$, and $A$ has class at most $n - 1$. For $n = 2$ the claim with $j = k = 1$ already says $[A, A] \le A_2 = 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 250
+  last: 287
+cited_uses:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.stability-group]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.stability-group]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.stability-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.stability-group-nilpotent
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.stability-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.stability-group]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.lower-central-series]],
+    [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - A direct computation with elements, then induction on $j$.

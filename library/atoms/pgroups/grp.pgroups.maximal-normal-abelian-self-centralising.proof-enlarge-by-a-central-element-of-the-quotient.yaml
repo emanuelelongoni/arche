@@ -1,0 +1,64 @@
+id: grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on maximal normal abelian subgroups.**
+
+  *Idea.* If $C_G(A)$ were larger than $A$, then $C_G(A)/A$ would be a non-trivial normal subgroup of the $p$-group $G/A$, so it would contain a non-identity central element $xA$. Adjoining $x$ to $A$ gives a larger normal abelian subgroup.
+
+  Write $C = C_G(A)$. Since $A$ is abelian, $A \le C$.
+
+  *$C$ is normal in $G$.* Let $c \in C$, $g \in G$ and $a \in A$. Then $g^{-1} a g \in A$ because $A$ is normal, so it commutes with $c$, and
+
+  $$(g c g^{-1})\, a\, (g c g^{-1})^{-1} = g\, c\, (g^{-1} a g)\, c^{-1}\, g^{-1} = g\, (g^{-1} a g)\, g^{-1} = a .$$
+
+  So $g c g^{-1} \in C$.
+
+  *Statement 1.* Suppose $C \ne A$. Then $C/A$ is a non-trivial subgroup of $G/A$, and it is normal there, as the image of the normal subgroup $C$ ([[grp.homs.correspondence]]). $G/A$ is a $p$-group, so by [[grp.pgroups.normal-meets-centre]] there is an element of $(C/A) \cap Z(G/A)$ other than the identity coset; write it $xA$ with $x \in C$, so $x \notin A$. Let $B = A \langle x \rangle = \lbrace a x^k : a \in A,\ k \in \mathbb{Z} \rbrace$. It is a subgroup, because $x$ commutes with every element of $A$, so a product of two elements of this form is again of this form, and so is an inverse.
+
+  - $B$ is abelian: $A$ is abelian, $x$ commutes with every element of $A$ because $x \in C$, and $x$ commutes with itself.
+  - $B$ is normal in $G$: let $g \in G$. Since $xA$ is central in $G/A$, $(g x g^{-1}) A = (gA)(xA)(gA)^{-1} = xA$, so $g x g^{-1} \in xA \subseteq B$. Also $g A g^{-1} = A \subseteq B$. So $g a x^k g^{-1} = (g a g^{-1})(g x g^{-1})^k \in B$ for all $a \in A$ and $k$.
+  - $B$ contains $A$ strictly, as $x \in B$ and $x \notin A$.
+
+  This contradicts the choice of $A$. So $C = A$.
+
+  *Statement 2.* By [[grp.homs.n-over-c]], with $N_G(A) = G$ because $A$ is normal, $G / C_G(A) = G/A$ is isomorphic to a subgroup of $\mathrm{Aut}(A)$.
+
+  *Statement 3.* If $B$ is abelian and $A \le B$, every element of $B$ commutes with every element of $A$, so $B \le C_G(A) = A$, and $B = A$.
+
+  *The converse.* Let $A$ be normal in a group $G$ with $C_G(A) = A$. Then $A \le C_G(A)$, which says that any two elements of $A$ commute: $A$ is abelian. If $B$ is a normal abelian subgroup containing $A$, then as in statement 3, $B \le C_G(A) = A$. So $A$ is a maximal normal abelian subgroup. $\blacksquare$
+
+
+  No second proof by a different idea is known to the writer of this lesson. A variant first finds a normal subgroup $M$ of $G$ with $A < M \le C$ and $[M : A] = p$ (possible by [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]]), notes that $M/A$ is central in $G/A$ by [[grp.pgroups.normal-of-order-p-central]], and adjoins a generator. It is the same idea: a central element of $G/A$ inside $C/A$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 288
+  last: 319
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+legacy_target: grp.pgroups.maximal-normal-abelian-self-centralising
+references:
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.homs.n-over-c
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.homs.n-over-c]].'
+  packaging:
+  - 'Statement 1 by contradiction: an extremal choice that could be improved otherwise. The rest direct.'

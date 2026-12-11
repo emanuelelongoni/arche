@@ -1,0 +1,21 @@
+id: grp.abelian.quotient-from-the-diagonal
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (reading the quotient off a diagonal).** Let $A$ be an $m \times n$ integer matrix, and let $P \in GL_m(\mathbb{Z})$ and $Q \in GL_n(\mathbb{Z})$ be such that $D = PAQ$ has non-zero entries $d_1, \dots, d_r$ in positions $(1, 1), \dots, (r, r)$ and zeros elsewhere (no divisibility is assumed). Let $f_i$ be the $i$-th row of $Q^{-1}$, and for $v \in \mathbb{Z}^n$ write $vQ = (w_1, \dots, w_n)$. Then:
+
+  1. $f_1, \dots, f_n$ is a basis of $\mathbb{Z}^n$, and $R(A)$ has the basis $d_1 f_1, \dots, d_r f_r$;
+  2. the map
+
+  $$\psi : \mathbb{Z}^n \to C_{\lvert d_1 \rvert} \times \cdots \times C_{\lvert d_r \rvert} \times \mathbb{Z}^{n-r}, \qquad v \mapsto (w_1 \bmod d_1, \dots, w_r \bmod d_r, w_{r+1}, \dots, w_n)$$
+
+  is a surjective homomorphism with kernel $R(A)$, so $\mathbb{Z}^n / R(A) \cong C_{\lvert d_1 \rvert} \times \cdots \times C_{\lvert d_r \rvert} \times \mathbb{Z}^{n-r}$.
+
+  The basis $f_1, \dots, f_n$ of $\mathbb{Z}^n$, whose first $r$ members have multiples forming a basis of $R(A)$, is given by the rows of $Q^{-1}$, not of $Q$. It is aligned with $R(A)$ in the sense of [[grp.abelian.aligned-bases]] only when the $d_i$ are positive and each divides the next.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 192
+  last: 203
+references:
+- grp.abelian.aligned-bases

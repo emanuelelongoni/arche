@@ -1,0 +1,28 @@
+id: x.grp.extensions.factor-sets.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** E, C, H, F, A, D. Lines B and G do not belong.
+
+  E names the coboundary; C defines the corrected section and checks that it is one; H applies item 2 of [[grp.extensions.factor-set]]; F computes the new factor set; A reads off that $s'$ is multiplicative from $(\ast)$; D concludes with the definition of a split extension.
+
+  Line B is false in general: conjugation by $s'(x)$ acts on $\iota(A)$ as $x$ does, which is the identity only for the trivial action. Line G is false too: $(dc)(x, y) = c(x) + x \cdot c(y) - c(xy)$ need not equal $(dc)(y, x)$ when the action is not trivial or $Q$ is not abelian (Exercise 11 has an example). Neither is needed.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 614
+  last: 640
+solves: x.grp.extensions.factor-sets.09
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]].'
+references:
+- grp.extensions.factor-set
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]].'
+  related_uses:
+  - The same correction of a section by a cochain, with $c$ chosen so that the failure vanishes, is the
+    existence half of [[grp.extensions.schur-zassenhaus-abelian-kernel]], where $c$ is produced by averaging.

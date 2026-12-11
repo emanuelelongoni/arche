@@ -1,0 +1,24 @@
+id: x.grp.homs.automorphisms.07
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 7.** Put the lines in order to prove that $\operatorname{Aut}(\mathbb{Q})$, the automorphism group of the additive group of rationals, is isomorphic to the multiplicative group $\mathbb{Q}^\times$ of non-zero rationals. Two lines do not belong.
+
+  - **A.** Then $f(nx) = n f(x)$ for every integer $n$ and every $x \in \mathbb{Q}$, because a homomorphism preserves sums, $0$ and negatives; in particular $f(n) = nc$ for every integer $n$.
+  - **B.** Let $f$ be an automorphism of $(\mathbb{Q}, +)$, and put $c = f(1)$.
+  - **C.** For integers $n$ and $m \ge 1$, the previous line gives $m f(n/m) = f(n) = nc$, so $f(n/m) = (n/m)c$. Thus $f(x) = cx$ for every $x \in \mathbb{Q}$.
+  - **D.** If $c$ were $0$, then $f(x) = cx$ would send every $x$ to $0$, which is not injective; so $c \ne 0$. Hence every automorphism is $\mu_c \colon x \mapsto cx$ for a non-zero rational $c$.
+  - **E.** Conversely, for each non-zero rational $c$ the map $\mu_c$ is additive, $c(x + y) = cx + cy$, and has inverse $\mu_{1/c}$, so it is an automorphism.
+  - **F.** Since $\mu_c \mu_d = \mu_{cd}$ and $\mu_c(1) = c$, the rule $c \mapsto \mu_c$ is an injective homomorphism from $\mathbb{Q}^\times$ to $\operatorname{Aut}(\mathbb{Q})$, and it is surjective by line D.
+  - **G.** Since $f$ is surjective, $f(1)$ generates $\mathbb{Q}$, and so $c = \pm 1$.
+  - **H.** $f(n/m) = f(n)/f(m)$ for all integers $n, m$ with $m \ne 0$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 703
+  last: 729
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

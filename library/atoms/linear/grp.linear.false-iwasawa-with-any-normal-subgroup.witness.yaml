@@ -1,0 +1,16 @@
+id: grp.linear.false-iwasawa-with-any-normal-subgroup.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The same action of $G = A_5 \times A_5$ on $A_5$ as in [[grp.linear.false-iwasawa-without-generation]], with $A = D$, the whole stabiliser of $e$. It is normal in itself. Its conjugates generate a normal subgroup $M$ containing the maximal subgroup $D$, and $D$ is not normal in $G$: for $g, s \in A_5$ that do not commute, $(g, e)(s, s)(g, e)^{-1} = (gsg^{-1}, s) \notin D$. So $M = G$. All the hypotheses of the statement hold, and $G$ is not simple.
+
+  *The step that fails.* Step 5. With $N = A_5 \times \lbrace e \rbrace$ one has $G = ND$ and $G/N \cong D/(D \cap N) \cong A_5$, which is not abelian, so nothing puts $G'$ inside $N$. The stabiliser $D \cong A_5$ is not solvable either, in agreement with [[grp.linear.iwasawa-with-solvable-subgroup]].
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 511
+  last: 519
+refutes: grp.linear.false-iwasawa-with-any-normal-subgroup
+references:
+- grp.linear.false-iwasawa-without-generation
+- grp.linear.iwasawa-with-solvable-subgroup

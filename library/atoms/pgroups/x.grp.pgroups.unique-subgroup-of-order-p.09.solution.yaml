@@ -1,0 +1,38 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** D, I, A, F, H, E, B. Lines C and G do not belong.
+
+  Line C is false: in $Q_8$ the centre has order $2$ and a maximal normal abelian subgroup has order $4$. Line G is false for $p = 2$: the units modulo $2^m$ are not a cyclic group when $m \ge 3$ ([[grp.pgroups.false-units-mod-2-power-cyclic]]); and no line needs it.
+
+  The order is forced. D introduces $A$ and $x$. I needs $x$, and uses that $A$ is its own centraliser for the kernel. A needs the image of $G$ in the units, from I, and introduces $B$. F is about $B$ and yields $p = 2$. H speaks of $\lvert A \rvert / 2$, so it comes after $p = 2$ is known. E refutes the possibility raised by H. B draws the conclusion from "not $[G:A] \ge 4$" and from F.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 679
+  last: 706
+solves: x.grp.pgroups.unique-subgroup-of-order-p.09
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]] (line D) and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (lines I, A and H): the proof is the passage from a self-centralising cyclic subgroup to a subgroup
+    of its automorphism group.'
+- atom: tech.take-a-self-centralising-normal-subgroup
+  citation: '[[tech.take-a-self-centralising-normal-subgroup]] (line D) and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (lines I, A and H): the proof is the passage from a self-centralising cyclic subgroup to a subgroup
+    of its automorphism group.'
+references:
+- grp.pgroups.false-units-mod-2-power-cyclic
+- grp.pgroups.normal-abelian-subgroup-bound
+- grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.take-a-self-centralising-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-self-centralising-normal-subgroup]] (line D) and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (lines I, A and H): the proof is the passage from a self-centralising cyclic subgroup to a subgroup
+    of its automorphism group.'
+  related_uses:
+  - '[[grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup]], which these lines
+    are; Exercise 15, where the same lines with a different line E classify another family; [[grp.pgroups.normal-abelian-subgroup-bound]].'

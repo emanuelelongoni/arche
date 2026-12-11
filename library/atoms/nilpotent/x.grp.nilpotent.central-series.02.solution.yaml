@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.central-series.02.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (b) and (e) are central series; (a), (c), (d) and (f) are not.
+
+  For each chain test $[G_{i+1}, G] \le G_i$ at each step.
+
+  (a) $[\langle r \rangle, D_4]$ contains $[r, s] = r^2 \ne e$, so it does not lie in $1$.
+  (b) $r^2$ is central, so $[\langle r^2 \rangle, D_4] = 1$. Next, $[\langle r^2, s \rangle, D_4] \le [D_4, D_4] = \langle r^2 \rangle$. Last, $[D_4, D_4] = \langle r^2 \rangle \le \langle r^2, s \rangle$. All three steps hold. This is a central series of length $3$, longer than the least length $2$; it lies between the two series of $D_4$ as the theorem says ($\langle r^2, s \rangle \le Z_2 = D_4$).
+  (c) $[s, r] = [r, s]^{-1} = r^2$, so $[\langle s \rangle, D_4] \not\le 1$. (Also $\langle s \rangle$ is not normal.)
+  (d) $[i, j] = -1$, so $[\langle i \rangle, Q_8] \not\le \lbrace 1 \rbrace$.
+  (e) $-1$ is central; $[\langle i \rangle, Q_8] \le Q_8' = \langle -1 \rangle$; $[Q_8, Q_8] = \langle -1 \rangle \le \langle i \rangle$. All three hold.
+  (f) $[V_4, S_4]$ contains $[(1\,2)(3\,4), (1\,2\,3)] \ne e$, so it does not lie in $1$. Every term is normal and every factor is abelian ($V_4$, then $A_4/V_4$ of order $3$, then $S_4/A_4$ of order $2$), but the bottom step is not central.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 462
+  last: 491
+solves: x.grp.nilpotent.central-series.02
+techniques:
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]].'
+references:
+- grp.nilpotent.normal-meets-centre
+- grp.solvable.derived-subgroup
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]].'
+  related_uses:
+  - The same translation, "$N$ is central exactly when $[N, G] = 1$", runs through [[grp.nilpotent.normal-meets-centre]]
+    and the definition of [[grp.solvable.derived-subgroup]] ("$G/N$ is abelian exactly when $G' \le N$").

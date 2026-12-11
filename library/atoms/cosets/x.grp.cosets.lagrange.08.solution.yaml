@@ -1,0 +1,30 @@
+id: x.grp.cosets.lagrange.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  An element of order $n = |G|$ exists only when $G$ is cyclic ([[grp.foundations.order-of-cyclic-group]]). In $A_4$ no element has order $12$, and in $V_4$ none has order $4$. Every other step is correct: (4) is [[grp.foundations.order-of-power]] with $\gcd(n, k) = k$ because $k$ divides $n$, and (5) is [[grp.foundations.order-of-cyclic-group]]. So the argument proves a true statement for cyclic groups ([[grp.foundations.subgroups-of-cyclic]]). The claim itself is false: $A_4$ has no subgroup of order $6$ ([[grp.cosets.false-converse-of-lagrange]]).
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 482
+  last: 503
+solves: x.grp.cosets.lagrange.08
+techniques: []
+references:
+- grp.abelian.converse-of-lagrange
+- grp.cosets.false-converse-of-lagrange
+- grp.foundations.false-element-of-order-exponent
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.subgroups-of-every-order
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypotheses; the one that assumes more than
+    is given is found.
+  related_uses:
+  - 'The same unearned step, "choose an element whose order is the order of the group", is the flaw in
+    [[grp.foundations.false-element-of-order-exponent]]. Proofs that do build subgroups of prescribed
+    orders need more than one element: [[grp.pgroups.subgroups-of-every-order]] and [[grp.abelian.converse-of-lagrange]].'

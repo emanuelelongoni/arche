@@ -1,0 +1,30 @@
+id: grp.foundations.join-is-products-from-the-union.proof-inverses-stay-in-the-union
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that the join is the set of products from the union.**
+
+  *Idea.* The union $U$ of subgroups is closed under inverses, so in a word in $U$ every letter $u^{-1}$ is already an element of $U$.
+
+  By the definition of the join and part 2 of [[grp.foundations.generated-subgroup]], $\bigvee_i H_i$ is the set of values of words in $U$. If $u \in U$, say $u \in H_i$, then $u^{-1} \in H_i \subseteq U$, because $H_i$ is a subgroup. So the value of each letter $u^{\pm 1}$ of a word in $U$ is an element of $U$, and the value of the word is a product $u_1 \cdots u_n$ of elements of $U$. Conversely such a product is the value of the word $u_1^{1} \cdots u_n^{1}$. This proves the first statement.
+
+  For two subgroups $H$ and $K$, take a product $u_1 \cdots u_n$ of elements of $H \cup K$. Merge each run of adjacent factors that lie in $H$ into their product, which lies in $H$, and likewise for $K$ (an element of $H \cap K$ may be counted in either). The result is a product whose factors lie alternately in $H$ and in $K$. Inserting $e$, which lies in both, at the start or at the end if needed, it has the form $h_1 k_1 \cdots h_m k_m$. Conversely every such product is a product of elements of $H \cup K$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 300
+  last: 311
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.join-of-subgroups]], [[grp.foundations.generated-subgroup]] (part 2).'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.foundations.join-of-subgroups]], [[grp.foundations.generated-subgroup]] (part 2).'
+legacy_target: grp.foundations.join-is-products-from-the-union
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.foundations.join-of-subgroups]], [[grp.foundations.generated-subgroup]] (part 2).'
+  packaging:
+  - Direct.

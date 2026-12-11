@@ -1,0 +1,14 @@
+id: grp.cosets.euler-phi
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (Euler's function).** For a positive integer $n$, $\varphi(n)$ is the number of integers $k$ with $1 \le k \le n$ and $\gcd(k, n) = 1$. A residue $a$ modulo $n$ has an inverse modulo $n$ exactly when $\gcd(a, n) = 1$, so the invertible residues modulo $n$ form a group $(\mathbb{Z}/n)^\times$ under multiplication with exactly $\varphi(n)$ elements ([[grp.foundations.units-mod-n]], where the function is first met; it is recalled here because Euler's theorem below is about it).
+
+  For example $\varphi(1) = 1$, $\varphi(12) = 4$ (the integers $1, 5, 7, 11$), $\varphi(p) = p - 1$ for a prime $p$, and $\varphi(p^k) = p^k - p^{k-1}$ for $k \ge 1$, because the integers from $1$ to $p^k$ that are not coprime to $p^k$ are the $p^{k-1}$ multiples of $p$.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 124
+  last: 128
+references:
+- grp.foundations.units-mod-n

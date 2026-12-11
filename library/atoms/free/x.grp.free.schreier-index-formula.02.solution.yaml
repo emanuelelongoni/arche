@@ -1,0 +1,30 @@
+id: x.grp.free.schreier-index-formula.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) False. $\langle a \rangle \le F(a, b)$ has rank $1$. Its index is infinite: the cosets $\langle a \rangle b^n$, $n \ge 0$, are different, because $b^n b^{-m} = b^{n-m}$ is not a power of $a$ for $n \ne m$. (Its core is one loop, which is not complete.)
+
+  (b) True. Both are free of rank $7 \cdot 2 + 1 = 15$ by [[grp.free.schreier-index-formula]], and free groups of the same rank are isomorphic ([[grp.free.rank]]).
+
+  (c) False. Let $H$ be a subgroup of index $2$, free of rank $3$, and $K = \langle a, bab^{-1}, b^2ab^{-2} \rangle$, free of rank $3$ and of infinite index ([[grp.free.false-finitely-generated-subgroups-have-finite-index]]). What is true: if $K$ also has finite index, the indices agree, since the index is then $\operatorname{rank} - 1$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 879
+  last: 902
+solves: x.grp.free.schreier-index-formula.02
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]] in (a) and (c): the formula without "finite index".'
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.false-finitely-generated-subgroups-have-finite-index
+- grp.free.false-subgroups-of-equal-index-are-conjugate
+- grp.free.rank
+- grp.free.schreier-index-formula
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]] in (a) and (c): the formula without "finite index".'
+  related_uses:
+  - '[[grp.free.false-subgroups-of-equal-index-are-conjugate]]; [[grp.free.conjugates-free-of-infinite-rank]].'

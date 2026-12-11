@@ -1,0 +1,17 @@
+id: grp.extensions.z-group-converse
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the converse).** Let $m, n \ge 1$ and let $r$ be an integer with $r^n \equiv 1 \pmod m$ and $\gcd(m, n(r - 1)) = 1$. Then $G = G(m, n, r)$ has order $mn$, all its Sylow subgroups are cyclic, $G' = \langle a \rangle$ has order $m$, and $G/G'$ is cyclic of order $n$.
+
+  Consequently, a finite group is a Z-group if and only if $G'$ and $G/G'$ are cyclic of coprime orders.
+
+  The two halves of the condition do different work. $\gcd(m, n) = 1$ makes the Sylow subgroups cyclic; without it they need not be ([[grp.extensions.false-cyclic-derived-and-quotient-suffice]]). $\gcd(m, r - 1) = 1$ only makes $\langle a \rangle$ the whole of $G'$; without it $G$ is still a Z-group, but with a smaller derived subgroup ([[grp.extensions.false-converse-without-fixed-point-condition]]).
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 179
+  last: 185
+references:
+- grp.extensions.false-converse-without-fixed-point-condition
+- grp.extensions.false-cyclic-derived-and-quotient-suffice

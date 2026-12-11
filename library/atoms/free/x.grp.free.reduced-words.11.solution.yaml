@@ -1,0 +1,30 @@
+id: x.grp.free.reduced-words.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *A step on one factor is a step on the product.* If $u'$ comes from $u$ by a removal step, $u = p\, y\, y^{-1} q$ and $u' = pq$, then $uv = p\, y\, y^{-1} (qv)$ and $u'v = p\, (qv)$, so $u'v$ comes from $uv$ by a removal step. Likewise for an insertion step, and likewise for steps on the right-hand factor: if $v = p\, y\, y^{-1} q$ and $v' = pq$, then $uv = (up)\, y\, y^{-1} q$ and $uv' = (up)\, q$.
+
+  *The congruence.* Take a list of steps from $u_1$ to $u_2$ and apply each step to the left-hand factor of $u_1 v_1$: this is a list of steps from $u_1 v_1$ to $u_2 v_1$, so $u_1 v_1 \sim u_2 v_1$. In the same way a list from $v_1$ to $v_2$, applied to the right-hand factor, gives $u_2 v_1 \sim u_2 v_2$. By transitivity ([[grp.free.free-equivalence]]), $u_1 v_1 \sim u_2 v_2$.
+
+  *The formula.* $u \sim \rho(u)$ and $v \sim \rho(v)$, so $uv \sim \rho(u)\, \rho(v)$, and by [[grp.free.free-equivalence-by-reduced-form]] the two words have the same reduced form. $\blacksquare$
+
+  The formula says that "concatenate, then reduce" on reduced words computes the reduced form of the concatenation of any words representing them. That is the operation of the free group.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 771
+  last: 790
+solves: x.grp.free.reduced-words.11
+techniques: []
+references:
+- grp.free.free-equivalence
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.presentation
+- grp.free.reduced-words-form-a-group
+annotations:
+  technique_note:
+  - None from the registry. The proof checks that each kind of step is compatible with concatenation and
+    then chains the steps.
+  related_uses:
+  - The formula is what makes the product of [[grp.free.reduced-words-form-a-group]] well defined on classes,
+    and the same compatibility of moves with concatenation lets a presentation define a group in [[grp.free.presentation]].

@@ -1,0 +1,25 @@
+id: grp.cosets.conjugation-preserves-structure.proof-carry-the-cyclic-subgroup
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of part 4: carry the cyclic subgroup across.**
+
+  *Idea.* The order of $x$ is the number of elements of $\langle x \rangle$, and $c_g$ maps $\langle x \rangle$ one-to-one onto $\langle g x g^{-1} \rangle$.
+
+  The order of an element is the number of elements of the cyclic subgroup it generates, finite or infinite ([[grp.foundations.order-of-element]]). The elements of $\langle x \rangle$ are the powers $x^k$, $k \in \mathbb{Z}$, and by part 3 the image of $x^k$ under $c_g$ is $(g x g^{-1})^k$. So $c_g$ maps $\langle x \rangle$ onto the set of powers of $g x g^{-1}$, which is $\langle g x g^{-1} \rangle$. It is one-to-one there because $c_g$ is a bijection of $G$ (part 1). So the two cyclic subgroups have the same number of elements, and $x$ and $g x g^{-1}$ have the same order. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 268
+  last: 279
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: Parts 1 and 3 of the theorem, [[grp.foundations.order-of-element]].
+legacy_target: grp.cosets.conjugation-preserves-structure
+references:
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - Parts 1 and 3 of the theorem, [[grp.foundations.order-of-element]].
+  packaging:
+  - 'Direct: a bijection between two sets whose sizes are the orders.'

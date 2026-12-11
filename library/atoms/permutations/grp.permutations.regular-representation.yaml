@@ -1,0 +1,18 @@
+id: grp.permutations.regular-representation
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (left and right regular representations).** For $g \in G$ define maps $G \to G$ by
+
+  $$\lambda(g)(x) = gx, \qquad \rho(g)(x) = x g^{-1} \qquad (x \in G).$$
+
+  $\lambda(g)$ is *left translation by $g$*, and $\rho(g)$ is *right translation by $g^{-1}$*. Each is a permutation of $G$: $\lambda(g^{-1})$ is inverse to $\lambda(g)$ and $\rho(g^{-1})$ is inverse to $\rho(g)$. The maps $\lambda : G \to \mathrm{Sym}(G)$ and $\rho : G \to \mathrm{Sym}(G)$ are the *left* and *right regular representations* of $G$. The element $g$ can be read off from $\lambda(g)$, because $\lambda(g)(e) = g$.
+
+  The inverse in $\rho$ is needed: without it the map reverses products ([[grp.permutations.false-right-multiplication-is-a-homomorphism]]).
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 125
+  last: 133
+references:
+- grp.permutations.false-right-multiplication-is-a-homomorphism

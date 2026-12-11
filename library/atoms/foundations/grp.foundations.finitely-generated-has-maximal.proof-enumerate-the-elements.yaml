@@ -1,0 +1,39 @@
+id: grp.foundations.finitely-generated-has-maximal.proof-enumerate-the-elements
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B: list the elements and add them one at a time.**
+
+  *Idea.* A finitely generated group is countable. Go through its elements in a list, adding each one to the subgroup built so far unless that would give the whole group. The union of what is built is proper for the same reason as in Proof A, and it is maximal because every element outside it was refused.
+
+  By [[grp.foundations.countable-generation]], $G$ is countable, so its elements can be listed as $g_1, g_2, g_3, \dots$ (a finite list if $G$ is finite; then read "for every $k$" below as "for $k$ up to the length of the list"). Let $H_0 = H$ and, for $k \ge 1$,
+
+  $$H_k = \begin{cases} \langle H_{k-1} \cup \lbrace g_k \rbrace \rangle & \text{if this subgroup is not } G, \\ H_{k-1} & \text{otherwise.} \end{cases}$$
+
+  By induction on $k$, each $H_k$ is a proper subgroup of $G$ containing $H$, and $H_{k-1} \subseteq H_k$. Let $M = \bigcup_k H_k$; it is a subgroup containing $H$ by [[grp.foundations.union-of-chain]].
+
+  *$M$ is proper.* Let $G = \langle s_1, \dots, s_n \rangle$. If $M = G$, each $s_j$ lies in some $H_{k_j}$, so all lie in $H_k$ for $k$ the largest $k_j$, and then $H_k = G$ by part 1 of [[grp.foundations.generated-subgroup]]. That contradicts the properness of $H_k$.
+
+  *$M$ is maximal.* Let $K$ be a subgroup with $M \subsetneq K$. Choose $g \in K$ with $g \notin M$, and let $k$ be its place in the list, $g = g_k$. Since $g_k \notin M \supseteq H_k$, the first case did not apply at step $k$; so $\langle H_{k-1} \cup \lbrace g_k \rbrace \rangle = G$. But $H_{k-1} \subseteq M \subseteq K$ and $g_k \in K$, so $G = \langle H_{k-1} \cup \lbrace g_k \rbrace \rangle \subseteq K$. Hence $K = G$, and no subgroup lies strictly between $M$ and $G$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 385
+  last: 404
+cited_uses:
+- atom: grp.foundations.countable-generation
+  citation: '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.union-of-chain
+  citation: '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.foundations.finitely-generated-has-maximal
+references:
+- grp.foundations.countable-generation
+- grp.foundations.generated-subgroup
+- grp.foundations.union-of-chain
+annotations:
+  uses_note:
+  - '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - A construction by recursion along a list; properness by contradiction.

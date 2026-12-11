@@ -1,0 +1,23 @@
+id: grp.solvable.false-prime-power-indices-imply-solvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = GL_3(\mathbb{F}_2)$, the invertible $3 \times 3$ matrices over $\mathbb{F}_2$, of order $(8-1)(8-2)(8-4) = 168$; it is the simple group of order $168$ ([[grp.zoo.psl2-f7]]). It acts faithfully on the seven non-zero vectors of $\mathbb{F}_2^3$ (a matrix that fixes $e_1, e_2, e_3$ is the identity). Its maximal subgroups are twenty-two, in three conjugacy classes:
+
+  - the seven stabilisers of a non-zero vector, of order $24$ and index $7$;
+  - the seven stabilisers of a plane (a subspace of dimension $2$), of order $24$ and index $7$;
+  - the eight normalisers of the subgroups of order $7$, of order $21$ and index $8$.
+
+  The indices $7$ and $8 = 2^3$ are prime powers. $G$ is simple: the script checks that its only normal subgroups are $1$ and $G$, and that $G' = G$, so $G$ is not solvable. Every maximal subgroup is solvable. The order $168$ is not divisible by $5$, so $G$ has no subgroup isomorphic to $A_5$.
+
+  The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitive on the seven non-zero vectors and on the seven planes, so each stabiliser has order $168/7 = 24$; and it has eight subgroups of order $7$, so each normaliser has order $168/8 = 21$. That these are all the maximal subgroups is checked by the script, which lists all $179$ subgroups of $G$.
+
+  *Where the argument fails.* The index theorem goes from solvable to prime power index through an abelian minimal normal subgroup. In the converse direction there is no such subgroup to start from: a simple group's only minimal normal subgroup is itself. Prime power indices are compatible with simplicity; the solvability of a group is not determined by the indices of its maximal subgroups alone.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 406
+  last: 422
+refutes: grp.solvable.false-prime-power-indices-imply-solvable
+references:
+- grp.zoo.psl2-f7

@@ -1,0 +1,16 @@
+id: grp.permutations.eg-cycles-out-shuffle-of-8
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the perfect out-shuffle of eight cards).** Number the positions in a deck of eight cards $0, 1, \dots, 7$ from the top. A perfect out-shuffle cuts the deck into the top four and the bottom four and interleaves them exactly, the top card staying on top. The new order, by old positions, is $0, 4, 1, 5, 2, 6, 3, 7$. So the card in position $i$ moves to position $2i$ if $i \le 3$, and to position $2(i - 4) + 1$ if $i \ge 4$. Both formulas say $i \mapsto 2i$ modulo $7$ for $0 \le i \le 6$, and the bottom card stays at $7$. As a permutation of positions,
+
+  $$(1\,2\,4)(3\,6\,5), \quad \text{with } 0 \text{ and } 7 \text{ fixed}.$$
+
+  On the positions $0, \dots, 6$ it is doubling modulo $7$, the second case of [[grp.permutations.pair-cycles-two-loop-pictures]]. Every cycle has length $3$ or $1$, so after three shuffles each card has gone round its cycle and is back in place, and after one or two shuffles the cards in positions $1$ to $6$ are not. Three out-shuffles restore the deck, and no fewer do.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 408
+  last: 414
+references:
+- grp.permutations.pair-cycles-two-loop-pictures

@@ -1,0 +1,29 @@
+id: x.grp.actions.colourings.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $Z = \frac{1}{10}\big(a_1^5 + 4a_5 + 5a_1 a_2^2\big)$; $39$ colourings in $3$ colours; $1, 1, 2, 2, 1, 1$ with $m = 0, \dots, 5$ black corners.
+
+  *Cycle index.* The identity has five $1$-cycles. The four rotations other than $e$ have order $5$ and fix no corner, so each is one $5$-cycle. Each of the five reflections passes through one corner and the midpoint of the opposite side (as $5$ is odd), fixing that corner and swapping the other four in two pairs.
+
+  *Three colours.* $(3^5 + 4 \cdot 3 + 5 \cdot 3^3)/10 = (243 + 12 + 135)/10 = 39$.
+
+  *By number of black corners.* Replace $a_i$ by $b^i + w^i$ and read the coefficient of $b^m w^{5-m}$. For $m = 1$: $(5 + 0 + 5 \cdot 1)/10 = 1$, the last term taking $b$ from $a_1$. For $m = 2$: $(10 + 0 + 5 \cdot 2)/10 = 2$, the last term taking $w$ from $a_1 = b + w$ and $b^2 w^2$ from $(b^2 + w^2)^2$, coefficient $2$. The counts for $m$ and $5 - m$ agree by exchanging the colours, and $m = 0, 5$ give $1$ each. The two with two black corners have them adjacent or not.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 610
+  last: 629
+solves: x.grp.actions.colourings.08
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.eg-six-bead-inventory
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.eg-six-bead-inventory]], the same computation for $C_6$; Exercise 2(b), the same restriction
+    to a fixed number of one colour done by hand.'

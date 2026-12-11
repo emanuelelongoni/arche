@@ -1,0 +1,19 @@
+id: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Lemma (roots inside a cyclic subgroup of largest order).** Let $A$ be a finite abelian $p$-group, and let $u \in A$ have the largest order of any element of $A$, say $|u| = p^n$.
+
+  1. Let $0 \le k \le n$. If $z \in \langle u \rangle$ and $z^{p^{n-k}} = e$, then $z = c^{p^k}$ for some $c \in \langle u \rangle$. Consequently, for every $b \in A$ and every $k \ge 0$: if $b^{p^k} \in \langle u \rangle$, then $b^{p^k} = c^{p^k}$ for some $c \in \langle u \rangle$.
+  2. If a coset $b \langle u \rangle$ has order $p^k$ in $A / \langle u \rangle$, then it contains an element of $A$ of order $p^k$.
+  3. If $\langle u \rangle \ne A$, then some element of order $p$ lies outside $\langle u \rangle$.
+
+  The first sentence of part 1 is a fact about cyclic groups. The second sentence is where the largest order of $u$ is used, through $(\star)$; part 2 also uses commutativity. Both uses can fail, and the false neighbours below show the failures: [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]] and [[grp.abelian.false-maximal-order-factor-nonabelian]].
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 144
+  last: 152
+references:
+- grp.abelian.false-every-cyclic-subgroup-is-a-factor
+- grp.abelian.false-maximal-order-factor-nonabelian

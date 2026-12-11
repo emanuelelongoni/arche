@@ -1,0 +1,39 @@
+id: x.grp.cosets.index-two.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True. (e) False.
+
+  (a) In a finite group every element has finite order. If $g \notin H$ had odd order, it would lie in $H$ by part 2 of [[grp.cosets.index-two-contains-squares]]. So its order is even.
+
+  (b) In $\mathbb{Z}$ with $H = 2\mathbb{Z}$, the element $1$ is outside $H$ and has infinite order: $n \cdot 1 = n \ne 0$ for $n \ge 1$. The correct statement for any group is that an element outside $H$ has even order *or infinite order*.
+
+  (c) Let $[G:H] = 2$ and $a \notin H$. Then $G = H \cup aH$ ([[grp.cosets.index-two-normal]]), and $h \mapsto ah$ is a bijection from $H$ to $aH$. If $H$ were finite, $G$ would have $2|H|$ elements and be finite.
+
+  (d) Let $K$ have odd order. If $K \not\subseteq H$, then $[K : K \cap H] = 2$ by [[grp.cosets.index-two-meets-subgroup]], and since $K$ is finite, Lagrange's theorem in $K$ gives $|K| = 2\,|K \cap H|$, which is even, a contradiction. (Or: every element of $K$ has order dividing $|K|$, which is odd, so it lies in $H$ by part 2 of [[grp.cosets.index-two-contains-squares]].) Neither argument uses that $G$ is finite: the statement holds in every group.
+
+  (e) In $S_3$ the transposition $(1\,2)$ has order $2$ and is not in $A_3$, which has index $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 518
+  last: 547
+solves: x.grp.cosets.index-two.03
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], in (b) and (c): (b) is the infinite cyclic group defeating
+    a statement proved by orders, and (c) checks that a statement about sizes survives in infinite groups.'
+references:
+- grp.cosets.eg-cut-in-half-without-counting
+- grp.cosets.false-proper-subgroup-infinite-index
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-meets-subgroup
+- grp.cosets.index-two-normal
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], in (b) and (c): (b) is the infinite cyclic group defeating
+    a statement proved by orders, and (c) checks that a statement about sizes survives in infinite groups.'
+  related_uses:
+  - '[[grp.cosets.eg-cut-in-half-without-counting]] tests the theorem on subgroups meeting $H$ in $\mathbb{Z}$;
+    [[grp.cosets.false-proper-subgroup-infinite-index]] is another statement about index in infinite groups.'

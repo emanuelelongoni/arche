@@ -1,0 +1,26 @@
+id: grp.foundations.finite-cancellative-monoid.proof-powers-repeat
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B: the powers of an element repeat.**
+
+  *Idea.* The powers $a, a^2, a^3, \dots$ cannot all be different in a finite monoid. Cancel the shorter power from an equation between two of them, and a power of $a$ equals $e$; one power lower is then an inverse.
+
+  Let $a \in M$ and let $M$ have $N$ elements. The $N + 1$ powers $a^1, a^2, \dots, a^{N+1}$ lie in $M$, so two are equal: $a^i = a^j$ with $1 \le j < i$. By the law $a^m a^n = a^{m+n}$ for non-negative exponents in a monoid (`grp.foundations.powers-in-a-monoid`),
+
+  $$a^j a^{i-j} = a^i = a^j = a^j e .$$
+
+  Left cancellation of the element $a^j$ gives $a^{i-j} = e$. Put $k = i - j \ge 1$ and $b = a^{k-1}$ (with $a^0 = e$). Then $ab = a^k = e$ and $ba = a^k = e$, again by the law of exponents. So $b$ is an inverse of $a$, and $M$ is a group. $\blacksquare$
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 409
+  last: 426
+cited_uses: []
+legacy_target: grp.foundations.finite-cancellative-monoid
+references: []
+annotations:
+  uses_note:
+  - Left cancellation, finiteness, and the laws of exponents in a monoid.
+  packaging:
+  - Direct; the pigeonhole principle on the list of powers.

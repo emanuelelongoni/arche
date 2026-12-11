@@ -1,0 +1,29 @@
+id: x.grp.products.semidirect-product.01.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $(6, 0)$; $(3, 0)$; $(2, 2)$; orders $3$ and $7$. (b) $(0, 1)$; $(2, 1)$; $(3, 0)$; $(1, 1)$.
+
+  (a) $(3, 1)(5, 2) = (3 + 2 \cdot 5,\ 1 + 2) = (13, 3) = (6, 0)$, reducing modulo $7$ and modulo $3$. In the other order, $(5, 2)(3, 1) = (5 + 4 \cdot 3,\ 0) = (17, 0) = (3, 0)$: a different answer. By [[grp.products.semidirect-product-is-a-group]], $(3, 1)^{-1} = (\varphi_{2}(-3), 2) = (4 \cdot (-3), 2) = (-12, 2) = (2, 2)$, using $1^{-1} = 2$ in $\mathbb{Z}/3$ and $\varphi_2$ = multiplication by $2^2 = 4$. Check: $(3, 1)(2, 2) = (3 + 2 \cdot 2,\ 0) = (7, 0) = (0, 0)$. By the power formula [[grp.products.semidirect-inverse-and-powers]], $(3, 1)^3 = (3 + 2 \cdot 3 + 4 \cdot 3,\ 3) = (21, 0) = (0, 0)$, and $(3, 1) \ne (0, 0)$, so its order is the prime $3$. The element $(3, 0)$ lies in $\widehat{N}$, where the product is that of $\mathbb{Z}/7$, so its order is that of $3$ in $\mathbb{Z}/7$, which is $7$.
+
+  (b) Here $\varphi_1(x) = -x$. $(1, 1)(1, 0) = (1 - 1,\ 1) = (0, 1)$ and $(1, 0)(1, 1) = (1 + 1,\ 1) = (2, 1)$. $(1, 0)^{-1} = (\varphi_0(-1), 0) = (3, 0)$, and $(1, 1)^{-1} = (\varphi_1(-1), 1) = (1, 1)$: the element $(1, 1)$ is its own inverse, as every element with second coordinate $1$ is here, since $(x, 1)(x, 1) = (x - x, 0) = (0, 0)$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 574
+  last: 593
+solves: x.grp.products.semidirect-product.01
+techniques: []
+references:
+- grp.products.eg-dihedral
+- grp.products.semidirect-inverse-and-powers
+- grp.products.semidirect-product-is-a-group
+- grp.zoo.d4
+annotations:
+  technique_note:
+  - None from the registry. Each answer is read off from the product rule, the inverse formula or the
+    power formula.
+  related_uses:
+  - Every element of $C_7 \rtimes_2 C_3$ outside $\widehat{N}$ has order $3$, by the same computation,
+    since $1 + 2 + 4 = 7$; Exercise 16 proves the general case. Part (b) is the group $D_4$ ([[grp.products.eg-dihedral]],
+    [[grp.zoo.d4]]).

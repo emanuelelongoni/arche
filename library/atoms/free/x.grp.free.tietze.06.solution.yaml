@@ -1,0 +1,53 @@
+id: x.grp.free.tietze.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answers.** (a) No. (b) Yes. (c) No.
+
+  (a) Count homomorphisms to $C_2$, written additively. For the first group a solution is a pair $(x, y)$ with $2x + y = x + 2y$, that is $x = y$: $2$ solutions. For the second, the relation reads $2x + 2y = 2x + 2y$, which always holds: $4$ solutions. By [[grp.free.invariants-from-presentations]] the groups are not isomorphic. (Their largest abelian quotients are $\mathbb{Z}$ and $\mathbb{Z} \times \mathbb{Z}$: in the second, the relator has exponent sums $(0, 0)$, so adding the commutator leaves $\langle x, y \mid xyx^{-1}y^{-1} \rangle$.)
+
+  (b) Both are $D_3$, by [[grp.free.dihedral-presentation]] with $n = 3$. The first is the presentation of its statement 1, with $a, b$ in the parts of $r, s$, once the relator $abab$ is replaced by its conjugate $baba = b\,(abab)\,b^{-1}$, which has the same normal closure. The second is the presentation of its statement 2, with $s, t$ in the parts of $u, v$. An isomorphism from the first group to the second is $\bar a \mapsto \bar s\bar t$, $\bar b \mapsto \bar s$.
+
+  (c) The largest abelian quotients do not help: both are $\mathbb{Z}$. For the first this is [[x.grp.free.tietze.03]]. For the second the same moves work with $c = ab^{-2}$: when $a$ and $b$ commute and $a^2 = b^5$, $c^2 = a^2b^{-4} = b$ and $c^5 = a^5b^{-10} = a\,(a^2)^2\,b^{-10} = a$. Accordingly each group has exactly $p$ homomorphisms to $C_p$ for every prime $p$: the rows $(2, -3)$ and $(2, -5)$ are non-zero modulo every prime. Count homomorphisms to $S_3$ instead. In $S_3$: the identity and the three transpositions $t$ satisfy $t^2 = e$; the two $3$-cycles $c$ satisfy $c^2 = c^{-1}$, $c^3 = e$, $c^5 = c^{-1}$. So the squares are $e$ (the square of four elements) and the two $3$-cycles (each the square of exactly one element, the other $3$-cycle); a transposition is not a square.
+
+  - $a^2 = b^3$. The cube $b^3$ is $e$ for $b$ the identity or a $3$-cycle, and is $b$ itself for $b$ a transposition. A transposition is not a square, so $b$ is one of $3$ elements with $b^3 = e$, and then $a^2 = e$ has $4$ solutions: $12$ homomorphisms.
+  - $a^2 = b^5$. For $b = e$: $a^2 = e$, $4$ solutions. For $b$ a $3$-cycle: $a^2 = b^{-1}$, a $3$-cycle, $1$ solution; two such $b$. For $b$ a transposition: $b^5 = b$ is not a square, no solution. Total $4 + 2 = 6$ homomorphisms.
+
+  $12 \ne 6$, so the groups are not isomorphic.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 737
+  last: 765
+solves: x.grp.free.tietze.06
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.abelianise]] in (a); [[tech.change-the-presentation]]
+    in (b); [[tech.distinguish-by-an-invariant]] and [[tech.pin-down-a-map-by-generator-images]] in (c).'
+- atom: tech.change-the-presentation
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.abelianise]] in (a); [[tech.change-the-presentation]]
+    in (b); [[tech.distinguish-by-an-invariant]] and [[tech.pin-down-a-map-by-generator-images]] in (c).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.abelianise]] in (a); [[tech.change-the-presentation]]
+    in (b); [[tech.distinguish-by-an-invariant]] and [[tech.pin-down-a-map-by-generator-images]] in (c).'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.abelianise]] in (a); [[tech.change-the-presentation]]
+    in (b); [[tech.distinguish-by-an-invariant]] and [[tech.pin-down-a-map-by-generator-images]] in (c).'
+references:
+- grp.free.dihedral-presentation
+- grp.free.eg-telling-apart-by-counting
+- grp.free.false-abelianisation-z-means-infinite-cyclic
+- grp.free.invariants-from-presentations
+- grp.free.rank.proof-count-homs-to-c2
+- tech.abelianise
+- tech.change-the-presentation
+- tech.distinguish-by-an-invariant
+- tech.pin-down-a-map-by-generator-images
+- x.grp.free.tietze.03
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.abelianise]] in (a); [[tech.change-the-presentation]]
+    in (b); [[tech.distinguish-by-an-invariant]] and [[tech.pin-down-a-map-by-generator-images]] in (c).'
+  related_uses:
+  - '[[grp.free.eg-telling-apart-by-counting]]; [[grp.free.false-abelianisation-z-means-infinite-cyclic]],
+    on why (c) needs a non-abelian target; [[grp.free.rank.proof-count-homs-to-c2]].'

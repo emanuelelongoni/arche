@@ -1,0 +1,45 @@
+id: grp.permutations.centre-of-sn.proof-classes-of-size-one
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B: a central element is alone in its class.**
+
+  *Idea.* $\sigma$ is central exactly when its class has one element, that is, when its centraliser has order $n!$. The formula for the order of the centraliser equals $n!$ only for the identity once $n \ge 3$.
+
+  By [[grp.cosets.class-of-central-element]], $\sigma$ is central exactly when its class is $\lbrace\sigma\rbrace$, which by [[grp.cosets.class-size-is-index]] and Lagrange's theorem happens exactly when $|C_{S_n}(\sigma)| = n!$. Let $\sigma$ have $m_i$ cycles of length $i$, so $|C_{S_n}(\sigma)| = \prod_i i^{m_i} m_i!$ by [[grp.permutations.centraliser-of-permutation]]. Two inequalities bound this product.
+
+  *First, $i^m m! \le (im)!$ for $i, m \ge 1$, with equality only when $i = 1$, or when $i = 2$ and $m = 1$.* Split the factors $1, 2, \dots, im$ of $(im)!$ into $m$ blocks of $i$ consecutive integers, the $t$-th block ending at $it$. The product of the $t$-th block is at least its largest factor $it$, so $(im)! \ge \prod_{t=1}^{m} it = i^m m!$. Equality needs every block to have product equal to its largest factor. For $i = 1$ each block is a single factor. For $i \ge 2$ the $t$-th block contains $it - 1$, which must then be $1$, so $it = 2$: this forces $i = 2$ and $t = 1$, and since it must hold for every $t \le m$, also $m = 1$.
+
+  *Second, $\prod_i (i m_i)! \le n!$, with equality exactly when at most one $i$ has $m_i \ne 0$.* The numbers $n_i = i m_i$ add up to $n$. For two numbers, $(a + b)!/(a!\,b!)$ is the binomial coefficient $\binom{a+b}{a}$, a whole number, and it is at least $a + b \ge 2$ when $a, b \ge 1$. Combining the blocks two at a time gives the inequality, strict as soon as two of the $n_i$ are non-zero.
+
+  So $\prod_i i^{m_i} m_i! \le \prod_i (i m_i)! \le n!$. For $n \ge 1$, equality throughout forces $\sigma$ to have cycles of a single length $i$ with $i = 1$ (so $\sigma = e$) or with $i = 2$ and $m_2 = 1$ (so $n = 2$ and $\sigma$ is a transposition). For $n \ge 3$ only the identity is left. For $n \le 2$ the equality case shows that every element is central: the identity always, and in $S_2$ the transposition $(1\,2)$ as well. $\blacksquare$
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 332
+  last: 349
+cited_uses:
+- atom: grp.cosets.class-of-central-element
+  citation: '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]],
+    [[grp.permutations.centraliser-of-permutation]].'
+- atom: grp.cosets.class-size-is-index
+  citation: '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]],
+    [[grp.permutations.centraliser-of-permutation]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]],
+    [[grp.permutations.centraliser-of-permutation]].'
+- atom: grp.permutations.centraliser-of-permutation
+  citation: '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]],
+    [[grp.permutations.centraliser-of-permutation]].'
+legacy_target: grp.permutations.centre-of-sn
+references:
+- grp.cosets.class-of-central-element
+- grp.cosets.class-size-is-index
+- grp.cosets.lagrange
+- grp.permutations.centraliser-of-permutation
+annotations:
+  uses_note:
+  - '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]],
+    [[grp.permutations.centraliser-of-permutation]].'
+  packaging:
+  - 'Direct: an inequality with its case of equality.'

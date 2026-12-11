@@ -1,0 +1,17 @@
+id: grp.foundations.false-join-of-finite-subgroups-finite.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In the group of all bijections of $\mathbb{R}$ under composition ([[grp.foundations.eg-bijections-of-a-set]]) let $\sigma(x) = -x$ and $\tau(x) = 1 - x$, the reflections of the line in $0$ and in $\tfrac{1}{2}$. Each is its own inverse, so $\langle \sigma \rangle = \lbrace \mathrm{id}, \sigma \rbrace$ and $\langle \tau \rangle = \lbrace \mathrm{id}, \tau \rbrace$ are subgroups of order $2$. Their join contains $\tau \sigma$, and $(\tau\sigma)(x) = \tau(-x) = 1 + x$: the translation by $1$. Its powers are the translations $x \mapsto x + n$ for all integers $n$, which are pairwise different. So $\langle \sigma \rangle \vee \langle \tau \rangle$ is infinite. (It is the infinite dihedral group, [[grp.zoo.infinite-dihedral]].)
+
+  *Where the argument fails.* The join is the set of all finite products of elements of $H \cup K$ ([[grp.foundations.join-is-products-from-the-union]]). When $H$ and $K$ do not commute with each other, alternating products $hkhk\cdots$ need not collapse to a single product $hk$, and there are infinitely many lengths.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 511
+  last: 519
+refutes: grp.foundations.false-join-of-finite-subgroups-finite
+references:
+- grp.foundations.eg-bijections-of-a-set
+- grp.foundations.join-is-products-from-the-union
+- grp.zoo.infinite-dihedral

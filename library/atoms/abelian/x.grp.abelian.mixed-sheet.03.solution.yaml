@@ -1,0 +1,31 @@
+id: x.grp.abelian.mixed-sheet.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** C, G, A, D, E. Lines B and F do not belong.
+
+  C names the subgroup and an element. G turns "$x$ lies in a group of order $n$" into the statement that $nr$ is an integer $k$ ([[grp.cosets.lagrange]]). A uses that $k$ to place $x$, and so all of $H$, inside $\langle \overline{1/n} \rangle$. D counts that subgroup, and refers to the line before it. E compares sizes.
+
+  Line B is false: $nx = 0$ says that the order of $x$ divides $n$, not that it equals $n$; the element $0$ of $H$ has order $1$. Line F is false: $\mathbb{Q}/\mathbb{Z}$ is infinite, because the classes $\overline{1/n}$ have different orders for different $n$; a group in which every element has finite order need not be finite.
+
+  The proof shows that the elements of $\mathbb{Q}/\mathbb{Z}$ killed by $n$ are exactly the $n$ multiples of $\overline{1/n}$. Existence of a subgroup of each order $n$ is line D.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 296
+  last: 323
+solves: x.grp.abelian.mixed-sheet.03
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], in line E.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.subgroups-of-prufer
+- grp.cosets.lagrange
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], in line E.'
+  related_uses:
+  - Part 1 of [[grp.abelian.subgroups-of-prufer]] does the same for the layers of a Prüfer group; the
+    roots of unity in a field are counted the same way in [[grp.abelian.finite-subgroup-of-field-cyclic]].

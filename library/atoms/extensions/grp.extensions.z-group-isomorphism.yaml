@@ -1,0 +1,15 @@
+id: grp.extensions.z-group-isomorphism
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (when two of these groups are isomorphic).** Let $(m, n, r)$ and $(m', n', r')$ both satisfy the conditions of [[grp.extensions.z-group-converse]]. Then $G(m, n, r) \cong G(m', n', r')$ if and only if $m = m'$, $n = n'$, and $r$ and $r'$ generate the same subgroup of the group of units $(\mathbb{Z}/m)^\times$.
+
+  Consequently, with [[grp.extensions.all-sylow-cyclic]], the Z-groups of order $N$ up to isomorphism correspond one to one to the triples $(m, n, H)$ with $mn = N$, $\gcd(m, n) = 1$, and $H$ a cyclic subgroup of $(\mathbb{Z}/m)^\times$ whose order divides $n$ and one (equivalently, every) generator $r$ of which has $\gcd(m, r - 1) = 1$; that is, $H$ maps onto a non-trivial subgroup of $(\mathbb{Z}/p)^\times$ for every prime $p$ dividing $m$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 186
+  last: 190
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.z-group-converse

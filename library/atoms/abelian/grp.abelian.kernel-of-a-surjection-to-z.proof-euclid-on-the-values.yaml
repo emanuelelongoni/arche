@@ -1,0 +1,34 @@
+id: grp.abelian.kernel-of-a-surjection-to-z.proof-euclid-on-the-values
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the lemma on the kernel of a homomorphism onto $\mathbb{Z}$.**
+
+  *Idea.* Change the basis of $F$ by steps of Euclid's algorithm applied to the values of $f$ on the basis, until only one value is non-zero. That value generates the image of $f$, which contains $1$.
+
+  *A change of basis.* Let $b_1, \dots, b_n$ be a basis of $F$, let $i \ne j$ and $q \in \mathbb{Z}$, and replace $b_j$ by $b_j' = b_j - q b_i$, keeping the other vectors. The new list is again a basis. It generates $F$, since $b_j = b_j' + q b_i$. It is independent: if $\sum_{l \ne j} x_l b_l + x_j b_j' = 0$, then $\sum_{l \ne i, j} x_l b_l + (x_i - q x_j) b_i + x_j b_j = 0$, so all these coefficients are $0$ because $b_1, \dots, b_n$ is a basis; hence $x_l = 0$ for $l \ne i$, and then $x_i = q x_j = 0$. Replacing $b_1$ by $-b_1$ also gives a basis. The value of $f$ on the new vector is $f(b_j') = f(b_j) - q f(b_i)$.
+
+  *Part 1.* Since $f(u) = 1$, $f$ is not zero, so $F \ne \lbrace 0 \rbrace$ and $n \ge 1$. Among all bases of $F$ with $n$ elements choose one, $b_1, \dots, b_n$, for which $S = \lvert f(b_1) \rvert + \cdots + \lvert f(b_n) \rvert$ is as small as possible. Suppose two of the values, $f(b_i)$ and $f(b_j)$ with $i \ne j$, were both non-zero, with $\lvert f(b_i) \rvert \le \lvert f(b_j) \rvert$. Take $q = 1$ if they have the same sign and $q = -1$ otherwise. Then $\lvert f(b_j) - q f(b_i) \rvert = \lvert f(b_j) \rvert - \lvert f(b_i) \rvert < \lvert f(b_j) \rvert$, so replacing $b_j$ by $b_j - q b_i$ gives a basis with a smaller $S$, against the choice. So at most one value is non-zero; renumber so that it is $f(b_1) = c$. Every $x \in F$ is $x = \sum_l y_l b_l$ with integers $y_l$, and then $f(x) = c\, y_1$. So $f(F) = c\mathbb{Z}$, and since $1 = f(u) \in c\mathbb{Z}$, $c = \pm 1$. Replacing $b_1$ by $-b_1$ if necessary, $c = 1$. Put $u_l = b_l$ for every $l$. Now $f(x) = y_1$, so $x \in \ker f$ exactly when $y_1 = 0$, that is, when $x$ is an integer combination of $u_2, \dots, u_n$. These vectors therefore generate $\ker f$, and they are independent, being part of a basis. So they form a basis of $\ker f$.
+
+  *Part 2.* For $x \in F$, $x = f(x)\, u + (x - f(x)\, u)$, and $f(x - f(x)\, u) = f(x) - f(x) f(u) = 0$. So $F = \langle u \rangle + \ker f$. If $cu \in \ker f$, then $0 = f(cu) = c$, so $\langle u \rangle \cap \ker f = \lbrace 0 \rbrace$, and $F = \langle u \rangle \oplus \ker f$. The same computation shows that $cu = 0$ only for $c = 0$, so $\langle u \rangle$ is infinite cyclic. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 276
+  last: 289
+cited_uses:
+- atom: grp.abelian.free-abelian-group
+  citation: '[[grp.abelian.free-abelian-group]] (bases), [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.abelian.free-abelian-group]] (bases), [[grp.products.internal-direct-product]].'
+legacy_target: grp.abelian.kernel-of-a-surjection-to-z
+references:
+- grp.abelian.free-abelian-group
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-group]] (bases), [[grp.products.internal-direct-product]].'
+  packaging:
+  - An extremal choice (a basis minimising $S$), then a direct computation. Read as an algorithm, it is
+    Euclid's algorithm on the list $f(b_1), \dots, f(b_n)$, which is Proof A of the Smith normal form
+    for a matrix with one row; it is applied to the homomorphism $f$, never to a subgroup.

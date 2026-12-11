@@ -1,0 +1,83 @@
+id: x.grp.foundations.mixed-sheet.24.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  One line of development follows.
+
+  (a) *Yes for $n = 1$ and for primes.* If $|G| = p$ is prime and $x \ne e$, the order of $x$ divides $p$ and is not $1$, so it is $p$, and $G = \langle x \rangle$ ([[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]]). This settles $1, 2, 3, 5, 7, 11, 13$.
+
+  *No for $4, 6, 8, 9, 10, 12, 14$*, by a group of that order with no element of that order:
+
+  | $n$ | a group of order $n$ that is not cyclic |
+  |---|---|
+  | $4$ | $(\mathbb{Z}/8)^\times$ |
+  | $6$ | $S_3$ |
+  | $8$ | $(\mathbb{Z}/24)^\times$ |
+  | $9$ | $\mathbb{Z}/3 \times \mathbb{Z}/3$ |
+  | $10$ | the maps $x \mapsto \pm x + c$ of $\mathbb{Z}/5$ |
+  | $12$ | $\mathbb{Z}/2 \times \mathbb{Z}/6$ |
+  | $14$ | the maps $x \mapsto \pm x + c$ of $\mathbb{Z}/7$ |
+
+  For $q = 5, 7$ the $2q$ maps $x \mapsto \pm x + c$ of $\mathbb{Z}/q$ form a group under composition (the general construction is in (c)) that is not abelian: $x \mapsto -x$ followed by $x \mapsto x + 1$ is $x \mapsto -x + 1$, and in the other order $x \mapsto -x - 1$.
+
+  *$n = 15$ is cyclic-only.* Let $G$ have order $15$. To find an element of order $5$, count the $5$-tuples $(x_1,\dots,x_5)$ with $x_1\cdots x_5=e$. There are $15^4$ such tuples, since the first four entries determine the last. Cyclic rotation preserves the condition, since $x_2\cdots x_5 x_1=x_1^{-1}(x_1\cdots x_5)x_1$. The tuples partition into rotation classes of size $1$ or $5$. The size-$1$ classes are the constant tuples $(x,x,x,x,x)$ with $x^5=e$, so their number is a multiple of $5$. The identity gives one, so there is also an $x$ of order $5$.
+
+  There is only one subgroup $H$ of order $5$. Two distinct subgroups of that order would meet only in $e$, and their $25$ pairwise products would be distinct: $hk=h'k'$ gives $h'^{-1}h=k'k^{-1}$ in the intersection. Therefore conjugation preserves $H$. If there is no element of order $15$, an element $y$ outside $H$ has order $3$ by the divisibility of orders and the uniqueness of $H$. Conjugation by $y$ sends the generator $x$ of $H$ to $x^u$ for a unit $u$ mod $5$. As $y^3=e$ we have $u^3\equiv 1\pmod 5$. The unit group has order $4$, so $u=1$. Then $x$ and $y$ commute and their product has order $15$ by [[grp.foundations.commuting-coprime-orders]]. Thus $G$ is cyclic.
+
+  (b) The cyclic-only numbers up to $15$ are $1, 2, 3, 5, 7, 11, 13, 15$. The values of $\varphi$ at the others share a factor with $n$: $\gcd(4, 2)$, $\gcd(6, 2)$, $\gcd(8, 4)$, $\gcd(9, 6)$, $\gcd(10, 4)$, $\gcd(12, 4)$, $\gcd(14, 6)$ are all greater than $1$, while $\gcd(15, 8) = 1$ and $\gcd(p, p - 1) = 1$. *Guess:* $n$ is cyclic-only if and only if $\gcd(n, \varphi(n)) = 1$.
+
+  (c) *"Only if" can be proved here.* Suppose $\gcd(n, \varphi(n)) > 1$, and let $p$ be a prime dividing both. Write $n = q_1^{k_1} \cdots q_r^{k_r}$ with different primes $q_i$; then $\varphi(n) = \prod q_i^{k_i - 1}(q_i - 1)$ ([[grp.foundations.totient-multiplicative]]). So $p$ divides some $q_i^{k_i - 1}$, or some $q_i - 1$.
+
+  *Case 1: $p$ divides $q_i^{k_i - 1}$.* Then $p = q_i$ and $p^2$ divides $n$. Let $G = \mathbb{Z}/p \times \mathbb{Z}/(n/p)$, of order $n$. An element $(u, v)$ satisfies $p(u, v) = 0$ exactly when $pv = 0$ in $\mathbb{Z}/(n/p)$, which has $\gcd(p, n/p) = p$ solutions $v$; with the $p$ choices of $u$ that is $p^2$ elements. A cyclic group of order $n$ has only $\gcd(p, n) = p$ elements with $px = 0$ ([[grp.foundations.roots-of-identity-among-powers]]). So $G$ is not cyclic.
+
+  *Case 2: $p$ divides $q - 1$ for a prime $q$ dividing $n$.* Then $p \ne q$. The group $(\mathbb{Z}/q)^\times$ is cyclic of order $q - 1$ ([[grp.foundations.primitive-root-mod-p]]), so it has a subgroup $M$ of order $p$ ([[grp.foundations.subgroups-of-cyclic]]). Let $A$ be the set of maps $\alpha_{m, c} : x \mapsto mx + c$ of $\mathbb{Z}/q$ with $m \in M$ and $c \in \mathbb{Z}/q$. Composition gives $\alpha_{m, c} \circ \alpha_{m', c'} = \alpha_{mm',\, mc' + c}$, again in $A$; $\alpha_{1, 0}$ is the identity map; and $\alpha_{m, c}$ has the inverse $\alpha_{m^{-1},\, -m^{-1}c}$. So $A$ is a group of bijections of $\mathbb{Z}/q$. Different pairs $(m, c)$ give different maps (the value at $0$ is $c$, and then the value at $1$ gives $m$), so $|A| = pq$. $A$ is not abelian: for $m \in M$ with $m \ne 1$, $\alpha_{m, 0} \circ \alpha_{1, 1} = \alpha_{m, m}$ and $\alpha_{1, 1} \circ \alpha_{m, 0} = \alpha_{m, 1}$. Now $G = A \times \mathbb{Z}/(n/pq)$, with the product taken in each coordinate, is a group of order $n$ that is not abelian, hence not cyclic ([[grp.foundations.cyclic-is-abelian]]).
+
+  In both cases $n$ is not cyclic-only. For $n = 10$ and $n = 14$ this is the construction of (a), with $p = 2$ and $M = \lbrace \pm 1 \rbrace$; the first odd example is $n = 21$, with $p = 3$, $q = 7$ and $M = \lbrace 1, 2, 4 \rbrace$.
+
+  *"If" cannot be proved here.* A number $n$ with $\gcd(n, \varphi(n)) = 1$ is a product of different primes, no one of which divides another minus $1$. That every group of such an order is cyclic is [[grp.classification.cyclic-orders]]; part (a) proves the case $n=15$ by direct counting.
+
+  *What else a reader might find.* For abelian groups the answer is different and can be reached here in part: every abelian group of order $pq$, with primes $p \ne q$, is cyclic ([[x.grp.foundations.coprime-orders.16]]), so the non-cyclic groups of order $21$ are all non-abelian.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 1075
+  last: 1126
+solves: x.grp.foundations.mixed-sheet.24
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
+    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
+    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
+    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
+    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+references:
+- grp.classification.cyclic-orders
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.cyclic-is-abelian
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.primitive-root-mod-p
+- grp.foundations.roots-of-identity-among-powers
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.totient-multiplicative
+- grp.sylow.order-pq-structure
+- grp.zoo.dn
+- tech.ask-for-the-converse
+- tech.count-elements-by-order
+- tech.realise-inside-a-concrete-group
+- tech.tabulate-and-guess
+- x.grp.foundations.coprime-orders.16
+- x.grp.foundations.cyclic-groups.19
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups
+    of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+  related_uses:
+  - '[[grp.sylow.order-pq-structure]]; [[grp.zoo.dn]], the maps $x \mapsto \pm x + c$ as symmetries of
+    a polygon; [[x.grp.foundations.cyclic-groups.19]], the same kind of question for the unit groups.'

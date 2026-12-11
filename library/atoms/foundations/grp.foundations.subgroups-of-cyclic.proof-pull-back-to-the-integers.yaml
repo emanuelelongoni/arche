@@ -1,0 +1,45 @@
+id: grp.foundations.subgroups-of-cyclic.proof-pull-back-to-the-integers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on subgroups: pull the subgroup back to the integers.**
+
+  *Idea.* The exponents $k$ with $g^k \in H$ form a subgroup of $\mathbb{Z}$, which is known to be $m\mathbb{Z}$ for one $m \ge 0$. Pushing $m\mathbb{Z}$ forward again through $k \mapsto g^k$ gives $H = \langle g^m \rangle$.
+
+  Let $H \le G$ and let $E_H = \lbrace k \in \mathbb{Z} : g^k \in H \rbrace$.
+
+  *$E_H$ is a subgroup of $\mathbb{Z}$.* It contains $0$, since $g^0 = e \in H$. If $k, l \in E_H$, then $g^{k - l} = g^k (g^l)^{-1}$ lies in $H$, by the laws of exponents and because $H$ is closed under products and inverses; so $k - l \in E_H$. By the one-step test ([[grp.foundations.subgroup-tests]]), $E_H \le \mathbb{Z}$.
+
+  *Part 1.* By [[grp.foundations.subgroups-of-z]], $E_H = m\mathbb{Z}$ for exactly one $m \ge 0$, and if $E_H \ne \lbrace 0 \rbrace$ then $m$ is the least positive element of $E_H$, that is, the least positive integer with $g^m \in H$. Every element of $H$ is a power $g^k$ of $g$, and then $k \in E_H$ by definition. So
+
+  $$H = \lbrace g^k : k \in E_H \rbrace = \lbrace g^{mt} : t \in \mathbb{Z} \rbrace = \lbrace (g^m)^t : t \in \mathbb{Z} \rbrace = \langle g^m \rangle .$$
+
+  So $H$ is cyclic, and if $H \ne \lbrace e \rbrace$ then $E_H \ne \lbrace 0 \rbrace$ and $m$ is the least positive exponent, as stated.
+
+  *Part 2.* Let $g$ have order $n$. Then $g^n = e \in H$, so $n \in E_H = m\mathbb{Z}$; as $n \ge 1$, $m \ne 0$, and $m \mid n$. From here the computation $|H| = |g^m| = n/m$, the existence of $\langle g^{n/d} \rangle$, the uniqueness (the order $d$ forces $m = n/d$) and the description by the equation $x^d = e$ are as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 216
+  last: 235
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.laws-of-exponents]],
+    and for part 2 the same units as Proof A.'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.laws-of-exponents]],
+    and for part 2 the same units as Proof A.'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.laws-of-exponents]],
+    and for part 2 the same units as Proof A.'
+legacy_target: grp.foundations.subgroups-of-cyclic
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.subgroup-tests
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.laws-of-exponents]],
+    and for part 2 the same units as Proof A.'
+  packaging:
+  - 'Direct: pull back along $k \mapsto g^k$, apply a known theorem, push forward.'

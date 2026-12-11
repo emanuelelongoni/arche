@@ -1,0 +1,49 @@
+id: x.grp.foundations.coprime-orders.19.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) *Abelian groups* have (P) because all elements commute. *$S_3$ does not*: $(1\,2)$ and $(1\,2\,3)$ have orders $2$ and $3$ and do not commute ([[grp.foundations.pair-sums-mod-12-and-a-product-in-s3]]). *$Q_8$ does*: its element orders are $1, 2, 4$ ([[grp.foundations.eg-exponents-of-small-groups]]), and two of these numbers are coprime only if one of them is $1$; an element of order $1$ is $e$, which commutes with everything. *$A_4$ does not*: $t = (1\,2)(3\,4)$ has order $2$, $c = (1\,2\,3)$ has order $3$, and $ct$ sends $1 \mapsto c(2) = 3$ while $tc$ sends $1 \mapsto t(2) = 1$.
+
+  (b) $\rho_c$ is the $c$-fold composite of $\rho_1$, so its order is the order of $c$ in $\mathbb{Z}/n$, namely $n / \gcd(n, c)$. For $\sigma_c$: $\sigma_c(\sigma_c(x)) = -(-x + c) + c = x$, and $\sigma_c$ is not the identity, since $\sigma_c(x) = x$ for all $x$ would give $c = 0$ (at $x = 0$) and then $2 = 0$ in $\mathbb{Z}/n$ (at $x = 1$), impossible for $n \ge 3$. So $|\sigma_c| = 2$ and $\sigma_c^{-1} = \sigma_c$. Finally
+
+  $$\sigma_c \rho_b \sigma_c^{-1}(x) = \sigma_c\left( (-x + c) + b \right) = x - c - b + c = x - b , \qquad \text{so} \qquad \sigma_c \rho_b \sigma_c^{-1} = \rho_{-b} .$$
+
+  Hence $\sigma_c$ commutes with $\rho_b$ exactly when $\rho_{-b} = \rho_b$, that is, when $2b = 0$ in $\mathbb{Z}/n$.
+
+  (c) **Answer.** (P) holds for $n = 4$ and $n = 8$ and fails for $n = 3, 5, 6, 7$. *Conjecture:* $D_n$ has (P) exactly when $n$ is a power of $2$.
+
+  For $n = 3, 5, 7$: $\rho_1$ has order $n$, odd, and $\sigma_0$ has order $2$; they commute only if $2 = 0$ in $\mathbb{Z}/n$, which is false. For $n = 6$: $\rho_2$ has order $3$ and $\sigma_0$ order $2$, and $2 \cdot 2 = 4 \ne 0$ in $\mathbb{Z}/6$. For $n = 4$ and $n = 8$: the orders of the $\rho_c$ divide $n$ and the $\sigma_c$ have order $2$, so all element orders are powers of $2$, and as for $Q_8$ in (a), (P) holds.
+
+  (d) *The conjecture is true.* Suppose $n = 2^k$. Every element of $D_n$ is some $\rho_c$, of order dividing $2^k$, or some $\sigma_c$, of order $2$. So every element order is a power of $2$; two powers of $2$ are coprime only if one of them is $1$; and $e$ commutes with every element. So (P) holds.
+
+  Suppose $n$ is not a power of $2$. Then an odd prime $p$ divides $n$. Put $b = n/p$ in $\mathbb{Z}/n$. Then $\rho_b$ has order $n / \gcd(n, n/p) = p$, and $\sigma_0$ has order $2$, coprime to $p$. By (b) they commute only if $2n/p \equiv 0 \pmod n$, that is, only if $p$ divides $2$, which is false for an odd prime. So (P) fails. $\blacksquare$
+
+  *What else a reader might find.* Any group whose order is a power of a prime has (P), by the argument for $Q_8$, since element orders divide the order of the group. If $G$ and $H$ have (P), so does the group of pairs $G \times H$ (the order of a pair is the least common multiple of the two orders, so pairs of coprime orders have entries of coprime orders). So products of groups of prime power order have (P). The converse, that a finite group with (P) is such a product, is true and is one of the characterisations of finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]); it needs the Sylow theorems. In a group with (P), the theorem on coprime orders applies to every pair of elements of coprime orders, with no further hypothesis.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 1032
+  last: 1066
+solves: x.grp.foundations.coprime-orders.19
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (a) and [[tech.tabulate-and-guess]] in (c). The
+    proof in (d) uses the conjugation rule of (b) and no technique from the registry.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.search-the-small-groups-first]] in (a) and [[tech.tabulate-and-guess]] in (c). The
+    proof in (d) uses the conjugation rule of (b) and no technique from the registry.'
+references:
+- grp.foundations.eg-exponents-of-small-groups
+- grp.foundations.false-coprime-orders-without-commuting
+- grp.foundations.pair-sums-mod-12-and-a-product-in-s3
+- grp.nilpotent.finite-characterisation
+- grp.zoo.dn
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (a) and [[tech.tabulate-and-guess]] in (c). The proof in
+    (d) uses the conjugation rule of (b) and no technique from the registry.'
+  related_uses:
+  - '[[grp.zoo.dn]], where $\sigma \rho \sigma^{-1} = \rho^{-1}$ is the defining relation; [[grp.nilpotent.finite-characterisation]];
+    [[grp.foundations.false-coprime-orders-without-commuting]].'

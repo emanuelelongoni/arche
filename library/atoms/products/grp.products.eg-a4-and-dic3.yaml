@@ -1,0 +1,17 @@
+id: grp.products.eg-a4-and-dic3
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (one non-trivial form: $V_4 \rtimes C_3$ and $C_3 \rtimes C_4$).** $\operatorname{Aut}(V_4) \cong S_3$ ([[grp.homs.aut-of-v4]]) has exactly one subgroup of order $3$. By [[grp.products.unique-nontrivial-action-of-prime]] all non-trivial products $V_4 \rtimes C_3$ are isomorphic; the group is $A_4$ ([[grp.products.eg-a4]]). There are two non-trivial homomorphisms $C_3 \to S_3$, sending the generator to one $3$-cycle or to the other, and they differ by the inversion of $C_3$. With the trivial action there is also $V_4 \times C_3 \cong C_6 \times C_2$; so there are two groups $V_4 \rtimes C_3$.
+
+  $\operatorname{Aut}(C_3) = \lbrace \pm 1 \rbrace$, and a homomorphism $C_4 \to \lbrace \pm 1 \rbrace$ sends the generator to $1$ or to $-1$. So there is one non-trivial product $C_3 \rtimes_{-1} C_4$. Here the action is not injective: its kernel is the subgroup of order $2$ of $C_4$. The element $a = (1, 2)$ has order $6$, and $b = (0, 1)$ has $b^2 = (0, 2) = a^3$ and $b a b^{-1} = a^{-1}$, so this is the dicyclic group of order $12$ ([[grp.zoo.dicn-uniqueness]]); it has one involution and six elements of order $4$. With the trivial action there is $C_{12}$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 469
+  last: 473
+references:
+- grp.homs.aut-of-v4
+- grp.products.eg-a4
+- grp.products.unique-nontrivial-action-of-prime
+- grp.zoo.dicn-uniqueness

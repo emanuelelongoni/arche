@@ -1,0 +1,205 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.cosets.dedekind-law",
+    "title": "Dedekind's modular law",
+    "cluster": "grp.cosets",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "Proof A of Dedekind's law uses that L is closed under products and inverses, to move h^{-1} and x of L into the product h^{-1}x."
+      },
+      {
+        "id": "grp.foundations.intersection-of-subgroups",
+        "reason": "Every statement is about K ∩ L and H ∩ K, which are subgroups by this result; the proof of the modular identity uses that HK ∩ L is a subgroup when HK is one."
+      },
+      {
+        "id": "grp.foundations.join-of-subgroups",
+        "reason": "The modular identity and the false statement about joins are stated with the join of two subgroups, the smallest subgroup containing both."
+      },
+      {
+        "id": "grp.cosets.eg-lcm-and-gcd-in-z",
+        "reason": "Case 1 of the pair, the example of the law in Z and the solution of Exercise 1 compute sums and intersections of subgroups of Z by mZ + nZ = gcd(m, n)Z and mZ ∩ nZ = lcm(m, n)Z."
+      },
+      {
+        "id": "grp.cosets.product-set",
+        "reason": "The products of subsets HK and H(K ∩ L), and the rules (ST)^{-1} = T^{-1} S^{-1} and HH = H, are used in every proof."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "Proof B of Dedekind's law splits HK ∩ L into right cosets of H, which partition G."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "Proof B of Dedekind's law counts right cosets with the criterion Hk = Hk' if and only if k' k^{-1} lies in H."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "Proof B of Dedekind's law counts right cosets and uses that their number is the index, which counts left cosets."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Proof B of the index formula applies the tower law to two towers from H ∩ K to L, and the comparison after it to H ≤ HK ∩ L ≤ L; the solution of Exercise 10 applies it to H ≤ NH ≤ G."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The proof of the modular identity uses that HK is the join of H and K when HK = KH."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B of the cancellation theorem and both proofs of the index formula count |HK| and the cosets of K in HK; so do the example restricting a factorisation of S_4 (|VT| = 24) and the solutions of Exercises 7, 9, 10, 11 and 13."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof A of the index formula turns orders into indices, as do the solutions of Exercises 7 and 12; the solutions of Exercises 9, 10 and 11 bound orders of subgroups by divisibility, and the solution of Exercise 14 does the same for the subgroups of D_4 and of A_4, among them the join of two subgroups of A_4."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The solution of Exercise 3 (c) cites it beside a direct check; the solution of Exercise 14 uses it in (a) for the maximal chain through a subgroup of order 3, and in (b) to show that the join of subgroups of orders 2 and 3 in A_4 is A_4."
+      }
+    ],
+    "techniques": [
+      "tech.apply-dedekind-modular-law",
+      "tech.compare-sizes-to-force-equality",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.turn-coset-equality-into-membership",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.look-at-the-smallest-case",
+      "tech.tabulate-and-guess",
+      "tech.strengthen-the-statement-to-induct",
+      "tech.ask-what-the-proof-used",
+      "tech.ask-for-the-converse"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.modular-identity-for-permuting-subgroups",
+        "rel": "uses",
+        "to": "grp.cosets.product-is-subgroup",
+        "reason": "Its proof needs HK to be a subgroup, and the join of H and K, exactly when HK = KH."
+      },
+      {
+        "from": "grp.cosets.normal-lattice-modular",
+        "rel": "uses",
+        "to": "grp.cosets.modular-identity-for-permuting-subgroups",
+        "reason": "Normal subgroups permute with every subgroup, so the modular identity holds for every triple of normal subgroups, which is what modularity of their lattice means."
+      },
+      {
+        "from": "grp.cosets.modular-identity-for-permuting-subgroups",
+        "rel": "specialises",
+        "to": "grp.order.modular-lattice",
+        "reason": "For a family of subgroups that permute in pairs and is closed under products and intersections, the identity is the modular law of lattice theory for that family."
+      },
+      {
+        "from": "grp.cosets.dedekind-law",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.false-modular-law-for-joins",
+        "reason": "The law is an identity of sets with the product set HK; replacing HK by the join of H and K, as lattice theory would, breaks it in D_4."
+      },
+      {
+        "from": "grp.cosets.dedekind-law",
+        "rel": "illuminates",
+        "to": "grp.cosets.eg-gcd-lcm-law-in-z",
+        "reason": "For subgroups of Z the law is the identity gcd(a, lcm(b, c)) = lcm(gcd(a, b), c) for c dividing a."
+      },
+      {
+        "from": "grp.products.complement",
+        "rel": "uses",
+        "to": "grp.cosets.dedekind-intermediate",
+        "reason": "If K is a complement of H in G and H ≤ L, then L ∩ K is a complement of H in L, by the intermediate form of the law (Exercise 9)."
+      },
+      {
+        "from": "grp.homs.butterfly",
+        "rel": "uses",
+        "to": "grp.cosets.dedekind-law",
+        "reason": "The butterfly lemma rewrites products of the form A(B ∩ C), with A inside C, as AB ∩ C at each wing."
+      },
+      {
+        "from": "grp.cosets.index-splits-across-a-subgroup",
+        "rel": "uses",
+        "to": "grp.cosets.product-formula",
+        "reason": "Proof A divides the product formula for L and K by the one for H and K; Proof B uses its count of the cosets of K in HK."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/dedekind_law.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 25,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (13 objections: 2 error, 4 unclear, 7 nit); round 2 the units changed in round 1 (the law and the comparison after its proofs, the corollary and cancellation theorem with their proofs and comparison, the index formula and the comparison after its proofs, the false statement without containment, Exercises 1, 2, 5, 6, 11 and 14), the front matter and the comparison paragraphs (12 objections: 1 gap, 3 unclear, 8 nit); all 25 fixed; nothing disputed"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 71,
+      "last": 79,
+      "text": "# Dedekind's modular law\n\nThroughout, $G$ is a group with identity $e$, and $H$, $K$, $L$ are subgroups of $G$; when a statement allows subsets, it says so. For subsets $S$ and $T$ of $G$, $ST$ is the set of products $st$ with $s \\in S$ and $t \\in T$ ([[grp.cosets.product-set]]). The product set $HK$ of two subgroups need not be a subgroup ([[grp.cosets.false-product-is-subgroup]]); the join $\\langle H, K \\rangle$ is the smallest subgroup containing both ([[grp.foundations.join-of-subgroups]]), and $HK \\subseteq \\langle H, K \\rangle$. Subgroups of $\\mathbb{Z}$ are written additively, so that $HK$ becomes $H + K$; recall from [[grp.cosets.eg-lcm-and-gcd-in-z]] that $m\\mathbb{Z} + n\\mathbb{Z} = \\gcd(m, n)\\mathbb{Z}$ and $m\\mathbb{Z} \\cap n\\mathbb{Z} = \\mathrm{lcm}(m, n)\\mathbb{Z}$. Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$.\n\nThe question of the lesson: given $H \\le L$, how does the product set $HK$ meet $L$?\n\n## Two cases first"
+    },
+    {
+      "first": 116,
+      "last": 117,
+      "text": "## Statements"
+    },
+    {
+      "first": 153,
+      "last": 154,
+      "text": "## Proofs"
+    },
+    {
+      "first": 269,
+      "last": 270,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 333,
+      "last": 334,
+      "text": "## Exercises"
+    },
+    {
+      "first": 689,
+      "last": 759,
+      "text": "## Techniques in this lesson\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup that contains one factor.** The move in this lesson's name. Used in the proof of [[grp.cosets.dedekind-intermediate]], in Proof A of [[grp.cosets.dedekind-cancellation]], in [[grp.cosets.eg-restrict-a-factorisation-of-s4]], and in Exercises 5, 9 and 11 (where the product $KN$ is intersected with the subgroup $HK$). Where else: [[grp.products.complement]]; [[grp.solvable.schur-zassenhaus]]; [[grp.homs.butterfly]].\n\n**[[tech.compare-sizes-to-force-equality]]: an inclusion between finite sets of the same size is an equality.** Proof B of [[grp.cosets.dedekind-cancellation]] shows $\\lvert H \\rvert = \\lvert L \\rvert$ and concludes from $H \\subseteq L$; the second finish in Exercise 11(a) does the same. Where else: [[grp.cosets.index-of-intersection-equality]]; [[grp.products.internal-direct-product]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used for $[NH : H]$ in Exercise 10, for $\\lvert N \\cap HK \\rvert$ in Exercise 11, and for $C \\cap D$ in Exercise 9. Where else: [[grp.cosets.coprime-indices]]; [[grp.products.crt]]; [[grp.sylow.order-pq]].\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $Hk = Hk'$ as $k'k^{-1} \\in H$.** Used in the count that comes with Proof B of [[grp.cosets.dedekind-law]], which identifies the right cosets of $H$ in $HK \\cap L$ with those of $H \\cap K$ in $K \\cap L$. Where else: [[grp.cosets.coset]]; [[grp.cosets.index-of-intersection]].\n\n**[[tech.drop-a-hypothesis]] and [[tech.search-the-small-groups-first]].** Each hypothesis of the law and of the cancellation theorem was dropped in turn, and $S_3$, $V_4$, $C_2$ and $D_4$ supplied the witnesses ([[grp.cosets.false-dedekind-without-containment]], [[grp.cosets.false-cancellation-without-containment]], [[grp.cosets.false-modular-law-for-joins]]). Used in Exercises 4, 11, 12 and 13. Where else: [[grp.cosets.false-product-is-subgroup]]; [[grp.cosets.false-left-coset-is-right-coset]].\n\n**[[tech.look-at-the-smallest-case]] and [[tech.ask-for-the-converse]].** Exercise 12 clears the degenerate cases and finds the first group with room for a witness; Exercise 13(c) asks whether modularity forces permuting subgroups, and $S_3$ says no. Where else: [[grp.pgroups.order-p-squared]]; [[grp.cosets.dedekind-group]].\n\n**[[tech.tabulate-and-guess]] and [[tech.strengthen-the-statement-to-induct]].** Exercise 14 tabulates chain lengths in four groups, guesses the chain condition, and proves it for every interval $[X, Y]$ so that the induction can pass to smaller intervals. Where else: [[grp.solvable.hall-existence]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.ask-what-the-proof-used]].** Exercise 8 rereads Proof A of the law and finds that only $L$ must be a subgroup. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.sylow.frattini-argument]].\n\nExercises 1, 2, 3, 6 and 7 use none of these techniques. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** Only the closure of $L$ under products and inverses, for the law itself; the product formula and the tower law ([[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]]) for the cancellation theorem by counting and for the index formula; and the criterion for $HK$ to be a subgroup ([[grp.cosets.product-is-subgroup]]) for the identity between joins.\n- **What uses them.** The intermediate form of the law passes factorisations to subgroups, which is how complements are restricted ([[grp.products.complement]], Exercise 9) and how the Schur–Zassenhaus theorem reduces to smaller groups ([[grp.solvable.schur-zassenhaus]]). The butterfly lemma ([[grp.homs.butterfly]]) and Schreier's refinement theorem ([[grp.series.schreier-refinement]]) rewrite products such as $A(B \\cap C)$ with the law. The Frattini argument ([[grp.sylow.frattini-argument]]) produces a factorisation $G = N\\,N_G(P)$ that is then intersected with subgroups in the same way.\n- **What they specialise and generalise.** For subgroups of $\\mathbb{Z}$ the law is an identity between $\\gcd$ and $\\mathrm{lcm}$ ([[grp.cosets.eg-gcd-lcm-law-in-z]]). For subgroups that permute in pairs the law becomes the modular law of lattice theory ([[grp.order.modular-lattice]]); normal subgroups permute with all subgroups, so their lattice is modular ([[grp.cosets.normal-lattice-modular]]). The chain condition of Exercise 14, applied to the lattice of normal subgroups, gives the length part of the Jordan–Hölder theorem for chief series ([[grp.series.jordan-holder]]).\n- **What they are easily confused with.** Dedekind's law is about the product *set* $HK$, and it holds for every triple with $H \\le L$. The modular identity is about the *join* $\\langle H, K \\rangle$, and it can fail ([[grp.cosets.false-modular-law-for-joins]]). Neither is the distributive law $H(K \\cap L) = HK \\cap HL$, which fails even in $V_4$ ([[grp.cosets.false-distributive-law-for-products]]); one inclusion of it always holds, as does the modular inequality $\\langle H, K \\cap L \\rangle \\le \\langle H, K \\rangle \\cap L$ ([[grp.order.lattice-inequalities]]).\n- No connection was looked for outside group theory, beyond the arithmetic of $\\gcd$ and $\\mathrm{lcm}$.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the lesson text, read the whole lesson, re-derived every unit, and recomputed every concrete claim with its own scripts (both cases of the pair, the pentagon in $D_4$, the factorisations of $S_4$, every witness, Exercises 1, 3, 7, 9, 10(b) and 11(b), the searches of Exercises 11, 13 and 14, and the count of 7626 triples); all were confirmed. Every unit is now marked `attacked`. It raised thirteen objections: 2 errors, 4 unclear points and 7 nits. All are fixed; none is open.\n\n1. *Error*, grp.cosets.false-dedekind-without-containment. \"Why it is tempting\" said that in $\\mathbb{Z}$ with $K$ large the two sides can agree by accident; they never can, in any group, since $e \\in K \\cap L$ puts $H$ inside the left side and the right side lies in $L$. Fixed: \"Why it is tempting\" now says only that the law is quoted without its hypothesis and that $H(K \\cap L) \\subseteq HK$ always holds; the witness now opens with the argument that the sides agree only when $H \\subseteq L$, for every $K$, and then gives $K = \\lbrace e \\rbrace$ as an instance. The script asserts, on all triples of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$ and $S_4$, that $H \\subseteq H(K \\cap L)$, $HK \\cap L \\subseteq L$, and that the sides differ whenever $H \\not\\subseteq L$.\n2. *Error*, x.grp.cosets.dedekind-law.05. The answer (F and G do not belong) was right but the reason given for G was wrong: it blamed $HK \\cap LK = (H \\cap L)K$, which is true under the exercise's hypotheses. Fixed: the solution now locates the error at the first equality of G, which replaces $L$ by the generally larger $LK$ and so asserts $HK \\subseteq L$; it says the second equality is the mirror of the false distributive law and invalid in general, though here both sides are $HK$.\n3. *Unclear*, grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula and the comparison after the cancellation proofs. The comparison said Proof A uses $H \\le L$ twice (the absorption $H(K \\cap H) = H$ holds for any subgroups) and that Proof B uses it only in its last sentence (its first sentence uses it to make $H$ finite). Fixed as proposed; the comparison now says that for finite $H$, $K$, $L$ the hypotheses force $\\lvert H \\rvert = \\lvert L \\rvert$ without containment, which was re-derived: the two product formulas of Proof B hold for any finite subgroups.\n4. *Unclear*, x.grp.cosets.dedekind-law.11. The preamble made $\\lvert N \\rvert$ coprime to $\\lvert H \\rvert$ and $\\lvert K \\rvert$ for all parts, which part (c) and its witness contradict. Fixed: the preamble now only says $H$, $K$, $N$ are finite subgroups; (a) and (b) each state both coprimality conditions, and (b) no longer mentions $HK$. (c) is unchanged.\n5. *Unclear*, x.grp.cosets.dedekind-law.01. Part (b) said \"compare the two results of (b)\" without saying which. Fixed: \"compare $H + (K \\cap L')$ with $(H + K) \\cap L'$\".\n6. *Unclear*, grp.cosets.index-splits-across-a-subgroup (comparison after its proofs). It said the law enters only when $HK$ is a subgroup; the index $[HK \\cap L : H]$ needs only $HK \\cap L$ to be a subgroup, as in Case 2 of the pair. Fixed: \"only when $HK \\cap L$ is a subgroup (for instance when $HK$ is)\", with Case 2 as the instance ($[HK \\cap L : H] = 2 = [K \\cap L : H \\cap K]$, asserted by the script).\n7. *Nit*, x.grp.cosets.dedekind-law.06. \"The conclusion is false\" was followed by a count showing that step (2) fails. Fixed: the solution now says step (2) fails there ($8$ against $4$ elements) and so does the conclusion ($\\langle H, K \\cap L \\rangle = H$ with $2$ elements, $\\langle H, K \\rangle \\cap L = L$ with $4$); both counts are asserted by the script.\n8. *Nit*, grp.cosets.dedekind-law. \"Since $H \\le L$ the same statement can be written ...\" used only commutativity of $\\cap$; and the remark on subsets cited Exercise 8, which proves only the first equality, while the inversion in Proof A needs $H^{-1} = H$, $K^{-1} = K$. Fixed: \"The first equality can also be written ...\"; the subset remark now says Exercise 8 gives the first equality and the mirror argument of Exercise 2 the second. That argument was checked to use only that $L$ is a subgroup containing $H$; the script asserts the second equality for all subsets $H \\subseteq L$ and $K$ in $S_3$. The comparison after the proofs of the law now says the same.\n9. *Nit*, grp.cosets.dedekind-intermediate and grp.cosets.dedekind-cancellation. The hypotheses were not the weakest. Fixed: after the corollary, \"Here $K$ may be any subset of $G$ (Exercise 8)\"; after the cancellation theorem, that by Proof A $K$ may be any subset containing $e$, with where $e \\in K$ is used. Both were re-derived, and the script asserts both for all subsets $K$ of $S_3$ and subgroups $H \\le L$.\n10. *Nit*, grp.cosets.index-splits-across-a-subgroup. The cancellation theorem is a case of the formula only under its finiteness hypothesis. Fixed: \"Under this finiteness hypothesis, the cancellation theorem is the case where both parts are $1$.\"\n11. *Nit*, x.grp.cosets.dedekind-law.14. (i) Part (c) applied the hypothesis to intervals whose least length is only known to be at most $m - 1$. Fixed: \"strong induction on $m$\", with the hypothesis stated. (ii) \"it is in every example above\" also covered $A_4$, which is not modular and has chains of length $2 < 3$. Fixed: \"it is in $\\mathbb{Z}/12$ and $Q_8$, and in $S_3$, where every maximal chain has length $2$\"; the script now asserts the chain lengths of $S_3$.\n12. *Nit*, x.grp.cosets.dedekind-law.02. \"Where else\" called $k = h^{-1}x$ the same rearrangement as this exercise's $k = xh^{-1}$. Fixed: \"the mirror rearrangement $k = h^{-1}x$ (Proof A)\".\n13. *Nit*, front matter. (a) `techniques` lacked [[tech.ask-for-the-converse]]: added. (b) `assumes` lacked [[grp.cosets.eg-lcm-and-gcd-in-z]], used in Case 1, the example in $\\mathbb{Z}$ and Exercise 1: added with that reason (the id resolves to a unit in the lesson on Poincaré's theorem). (c) The reason for [[grp.cosets.lagrange]] named Proof B of the cancellation theorem, which uses no Lagrange. Fixed: it now names Proof A of the index formula and the solutions of Exercises 7 and 12 (orders into indices) and of Exercises 9, 10 and 11 (divisibility). (d) The reason for [[grp.cosets.product-formula]] listed Exercise 3, whose solution counts $HK$ directly. Fixed: Exercise 3 replaced by [[grp.cosets.eg-restrict-a-factorisation-of-s4]] ($\\lvert VT \\rvert = 24$), and Exercise 13, whose solution counts a product in $Q_8$ by the formula, added.\n\nUnits changed in substance in round 1, for a second attack: grp.cosets.false-dedekind-without-containment; x.grp.cosets.dedekind-law.05, .11; grp.cosets.dedekind-intermediate and grp.cosets.dedekind-cancellation (the subset remarks); grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula (the comparison paragraph); grp.cosets.index-splits-across-a-subgroup.proof-two-towers (the comparison paragraph). Changed in wording only: grp.cosets.dedekind-law (and the comparison after its proofs); grp.cosets.index-splits-across-a-subgroup; x.grp.cosets.dedekind-law.01, .02, .06, .14; the front matter `techniques` and `assumes`.\n\n**Attack, round 2 (5 December 2026).** A second agent reread the units changed in round 1, the front matter and the comparison paragraphs, and raised twelve objections: 1 gap, 3 unclear points and 8 nits. Each was re-derived before it was accepted. All are fixed; none is open.\n\n14. *Unclear*, x.grp.cosets.dedekind-law.02. The solution said $H \\le L$ is used \"exactly\" in step (3), but step (1) also uses it, to get $h \\in L$. Fixed: \"used here, to get $h^{-1} \\in L$, and in step (1), to get $h \\in L$.\"\n15. *Gap*, x.grp.cosets.dedekind-law.14. Part (b) took $\\langle (1\\,2)(3\\,4), (1\\,2\\,3) \\rangle = A_4$ without proof, and part (a) said \"no subgroup of order $6$ exists\" without a citation. Fixed: (b) now says that the join lies in $A_4$ and contains elements of orders $2$ and $3$, so its order is $6$ or $12$ by Lagrange's theorem, and cites [[grp.permutations.a4-no-subgroup-of-order-6]] to exclude $6$; it also says why $K \\cap L = \\lbrace e \\rbrace$. (a) now says a subgroup strictly between $\\langle (1\\,2\\,3) \\rangle$ and $A_4$ would have order $6$, and cites the same unit. The script now asserts $K \\cap L = \\lbrace e \\rbrace$, that the join is $A_4$, and that nothing lies strictly between $\\langle (1\\,2\\,3) \\rangle$ and $A_4$.\n16. *Nit*, front matter `assumes`. [[grp.permutations.a4-no-subgroup-of-order-6]] was used in Exercises 3 and 14 but not listed, and the reason for [[grp.cosets.lagrange]] did not mention Exercise 14. Fixed: the first is added with a reason naming Exercise 3 (c) and Exercise 14 (a), (b); the reason for Lagrange's theorem now names Exercise 14 (the subgroups of $D_4$ and $A_4$, and the join in $A_4$). The reason for [[grp.cosets.index-multiplicative]] also names the comparison after the index formula, which now uses the tower law (objection 21).\n17. *Nit*, x.grp.cosets.dedekind-law.14. In the lemma's proof the sentence \"$A < \\langle A, B \\rangle \\le C$, and $\\langle A, B \\rangle = C$\" was never used: the case split needs only $B \\le \\langle X, B \\rangle \\le C$. Fixed: the sentence is deleted. Instead of keeping $B \\not\\subseteq A$ and deriving $A \\not\\subseteq B$ \"by the same argument\", the proof now states the one fact it uses, $A \\not\\subseteq B$ (otherwise $A < B < C$, against $A \\lessdot C$), and uses it at the end for $A \\cap B \\ne A$.\n18. *Nit*, x.grp.cosets.dedekind-law.14. The induction step argued the long way that every maximal chain from $X$ to $A$ has length $m - 1$. Fixed: $A_0, \\dots, A_{m-1}$ is itself such a chain, so by the induction hypothesis every maximal chain from $X$ to $A$ has its length, $m - 1$.\n19. *Nit*, x.grp.cosets.dedekind-law.14 (\"What else\") and the Connections section. \"The lattice-theoretic core of the Jordan–Hölder theorem\" was loose: that theorem is usually stated for composition series, which are not chains in the lattice of normal subgroups of $G$. Fixed: applied to normal subgroups, the chain condition shows that all chief series of a finite group have the same length, the length part of the Jordan–Hölder theorem for chief series. The id [[grp.series.jordan-holder]] resolves (it is planned in the blueprint). The sentence in Connections is changed to match.\n20. *Unclear*, the comparison after the proofs of the law (it sits in the unit grp.cosets.dedekind-law.proof-unions-of-right-cosets). \"That count is what the index formula refines\" clashed with \"Neither proof uses Dedekind's law\" after the index formula. Fixed: \"The same index $[K \\cap L : H \\cap K]$ is the second factor of the index formula, and when $HK \\cap L$ is a subgroup it equals $[HK \\cap L : H]$.\"\n21. *Unclear*, grp.cosets.index-splits-across-a-subgroup.proof-two-towers (the comparison after it). (i) \"The ratio of the two ways of reaching $L$ through $K$-cosets\" had no clear meaning. Fixed: $\\lvert HK/K \\rvert$ is the step $[H : H \\cap K]$ of the tower through $H$, and $\\lvert LK/K \\rvert$ the step $[L : L \\cap K]$ of the tower through $L \\cap K$, each read as a number of left cosets of $K$; this was checked against the two towers in Proof B. (ii) The consequence of the law was left implicit. Fixed: when $HK \\cap L$ is a subgroup, the tower law for $H \\le HK \\cap L \\le L$ and the formula give $[L : HK \\cap L] = \\lvert LK/K \\rvert / \\lvert HK/K \\rvert$, while $[HK \\cap L : H] = [K \\cap L : H \\cap K]$, so the two factors are the indices in that chain. Re-derived: the first factor is $[L : HK \\cap L]$ and the second $[HK \\cap L : H]$. Case 2 of the pair now also gives $[L : HK \\cap L] = 2 = 24/12$, with $LK = S_4$; the script asserts these, and $[L : H] = 4 = 2 \\cdot 2$.\n22. *Nit*, the same comparison and grp.cosets.index-splits-across-a-subgroup. Proof A needs only $L$ and $K$ finite, since $H \\le L$; and \"it holds for subgroups of $\\mathbb{Z}$\" was too broad, since $[L : H \\cap K]$ is infinite when $H$ or $K$ is $0$ and $L$ is not. Fixed: the theorem's finite form, the heading of Proof A and the comparison now say \"$L$ and $K$ finite\", and the example is \"non-zero subgroups $H$, $K$ of $\\mathbb{Z}$\".\n23. *Nit*, grp.cosets.index-splits-across-a-subgroup. \"Under this finiteness hypothesis\" followed the display for finite groups, so \"this\" was ambiguous. Fixed: \"When $[L : H \\cap K]$ is finite, the cancellation theorem is the case where both parts are $1$.\" Re-derived: under the cancellation hypotheses $\\lvert HK/K \\rvert = \\lvert LK/K \\rvert$, finite because it is at most $[L : H \\cap K]$, and $[L \\cap K : H \\cap K] = 1$, so $[L : H] = 1$.\n24. *Nit*, grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula (the comparison after the cancellation proofs). The remark on witnesses was argued only for finite groups but stated without that qualification, and \"Proof A is the special case of the move\" read oddly. Fixed: \"any finite witness ... must consist of two different subgroups $H$, $L$ of the same order\"; \"Proof A is an instance of the move [[tech.apply-dedekind-modular-law]]\".\n25. *Nit*, grp.cosets.dedekind-intermediate.proof-intersect-the-factorisation. \"$H \\cap (K \\cap L) \\subseteq H \\cap K$, which is $\\lbrace e \\rbrace$\" proved only an inclusion. Fixed: it now adds that $e$ lies in $H$, $K$ and $L$ ($e \\in K$ because $H \\cap K = \\lbrace e \\rbrace$, which matters since $K$ may be a subset), so equality holds. The same gap in the solution of Exercise 9 (a) is closed in the same way.\n\nUnits changed in substance in round 2: x.grp.cosets.dedekind-law.14 (part (b) now proves that the join is $A_4$); grp.cosets.index-splits-across-a-subgroup (finite form now for finite $L$ and $K$); grp.cosets.index-splits-across-a-subgroup.proof-two-towers (the comparison paragraph: the meaning of the factors, the chain $H \\le HK \\cap L \\le L$, and $[L : HK \\cap L]$ in Case 2); the front matter `assumes`. Changed in wording only: x.grp.cosets.dedekind-law.02 and .09; the lemma, the induction step and \"What else\" of x.grp.cosets.dedekind-law.14; grp.cosets.dedekind-law.proof-unions-of-right-cosets (the comparison paragraph); grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice (its heading); grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula (the comparison paragraph); grp.cosets.dedekind-intermediate.proof-intersect-the-factorisation; the Connections section.\n\n**Script.** `checks/dedekind_law.py` (plain Python, permutations composed right to left) asserts the concrete claims of: the pair (both cases: the subgroups of $\\mathbb{Z}$, the rule for $24x + 18y$ on a range, the eight elements of the symmetry group of the square and where each sends $1$, the description and size of $HK$ in $S_4$, and both sides of the law); the example in $\\mathbb{Z}$ (the $\\gcd$–$\\mathrm{lcm}$ identity for all $a, b, c \\le 60$ with $c$ dividing $a$, and the failure for $2, 1, 3$); the pentagon in $D_4$ (every product and intersection quoted, and the inclusions among the five subgroups); the factorisations of $S_4$; the witnesses to the four false statements, including that the groups of orders $1$ to $7$ have no witness to the failure of the identity for joins, and (after round 1) that the two sides of the law differ whenever $H \\not\\subseteq L$, on all triples of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$ and $S_4$; and the answers to Exercises 1, 3, 4, 6, 7, 8 (the witness in $\\mathbb{Z}$, and the law for all subsets $H \\subseteq L$ and $K$ in $S_3$), 9, 10 (the witness, and the statement on all pairs of subgroups of the test groups), 11 (a search of all triples of subgroups of ten groups of order at most $24$, and the witnesses for (b) and (c)), 12, 13 (the five groups of order $8$ and $S_3$) and 14 (the chain lengths and modularity of $\\mathbb{Z}/12$, $Q_8$, $D_4$, $A_4$ and $S_3$). After round 2 it also asserts, for the pair, $[L : HK \\cap L] = 2 = \\lvert LK \\rvert / \\lvert HK \\rvert$ with $LK = S_4$, and, for Exercise 14, that the join of $\\langle (1\\,2)(3\\,4) \\rangle$ and $\\langle (1\\,2\\,3) \\rangle$ is $A_4$ and that nothing lies strictly between $\\langle (1\\,2\\,3) \\rangle$ and $A_4$. After round 1 it also asserts, as instances only, the second equality of the law for all subsets $H \\subseteq L$ and $K$ in $S_3$, the corollary for every subset $K$ and the cancellation theorem for every subset $K$ containing $e$, with $H \\le L$ subgroups of $S_3$. The script also tests, without earning the mark `script` for any unit, the five theorems of the Statements section and the count in Proof B of the law on all 7626 triples $H \\le L$, $K$ of subgroups of $S_3$, $D_4$, $Q_8$, $C_4 \\times C_2$, $C_2^3$, $A_4$, $D_6$ and $S_4$.\n\n**Not checked by script.** The proofs; Exercises 2 and 5, which have no concrete claim; the proofs in the solutions of Exercises 8 to 14.\n\n**Independent mathematics review, 10 December 2026.** Re-derived both modular-law proofs, the cancellation and index formulas, and the equal-length maximal-chain argument. SageMath independently checked the subgroup product and index identities through $S_4$ and the maximal-chain lengths in the four named groups. The lesson's computation script passed."
+    }
+  ],
+  "units": [
+    "grp.cosets.pair-multiples-and-dihedral-in-s4",
+    "grp.cosets.dedekind-law",
+    "grp.cosets.dedekind-intermediate",
+    "grp.cosets.dedekind-cancellation",
+    "grp.cosets.modular-identity-for-permuting-subgroups",
+    "grp.cosets.index-splits-across-a-subgroup",
+    "grp.cosets.dedekind-law.proof-chase-an-element",
+    "grp.cosets.dedekind-law.proof-unions-of-right-cosets",
+    "grp.cosets.dedekind-intermediate.proof-intersect-the-factorisation",
+    "grp.cosets.dedekind-cancellation.proof-apply-the-law",
+    "grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula",
+    "grp.cosets.modular-identity-for-permuting-subgroups.proof-products-are-joins",
+    "grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice",
+    "grp.cosets.index-splits-across-a-subgroup.proof-two-towers",
+    "grp.cosets.eg-gcd-lcm-law-in-z",
+    "grp.cosets.eg-pentagon-in-d4",
+    "grp.cosets.eg-restrict-a-factorisation-of-s4",
+    "grp.cosets.false-dedekind-without-containment",
+    "grp.cosets.false-distributive-law-for-products",
+    "grp.cosets.false-cancellation-without-containment",
+    "grp.cosets.false-modular-law-for-joins",
+    "x.grp.cosets.dedekind-law.01",
+    "x.grp.cosets.dedekind-law.02",
+    "x.grp.cosets.dedekind-law.03",
+    "x.grp.cosets.dedekind-law.04",
+    "x.grp.cosets.dedekind-law.05",
+    "x.grp.cosets.dedekind-law.06",
+    "x.grp.cosets.dedekind-law.07",
+    "x.grp.cosets.dedekind-law.08",
+    "x.grp.cosets.dedekind-law.09",
+    "x.grp.cosets.dedekind-law.10",
+    "x.grp.cosets.dedekind-law.11",
+    "x.grp.cosets.dedekind-law.12",
+    "x.grp.cosets.dedekind-law.13",
+    "x.grp.cosets.dedekind-law.14"
+  ]
+}

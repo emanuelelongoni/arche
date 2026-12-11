@@ -1,0 +1,160 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.foundations.group-axioms",
+    "title": "Groups: the definition and the first examples",
+    "cluster": "grp.foundations",
+    "state": "draft",
+    "assumes": [],
+    "techniques": [
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.compare-sizes-to-force-equality",
+      "tech.realise-inside-a-concrete-group",
+      "tech.drop-a-hypothesis",
+      "tech.look-at-the-smallest-case",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.foundations.units-mod-n-form-a-group",
+        "rel": "uses",
+        "to": "grp.foundations.units-of-a-monoid",
+        "reason": "Both proofs show which residues are invertible and then obtain the group structure from the theorem that the invertible elements of a monoid form a group."
+      },
+      {
+        "from": "grp.foundations.eg-bijections-of-a-set",
+        "rel": "specialises",
+        "to": "grp.foundations.units-of-a-monoid",
+        "reason": "The bijections of a set are the invertible elements of the monoid of all maps from the set to itself under composition."
+      },
+      {
+        "from": "grp.foundations.eg-invertible-matrices",
+        "rel": "specialises",
+        "to": "grp.foundations.units-of-a-monoid",
+        "reason": "GL_n(R) is the set of invertible elements of the monoid of n by n real matrices under multiplication."
+      },
+      {
+        "from": "grp.foundations.eg-circle-operation",
+        "rel": "uses",
+        "to": "grp.foundations.transport-of-structure",
+        "reason": "The second verification carries multiplication of non-zero reals across the bijection t -> t - 1 and reads off every axiom from the theorem."
+      },
+      {
+        "from": "grp.foundations.subgroup",
+        "rel": "uses",
+        "to": "grp.foundations.group",
+        "reason": "The subgroup test asks for closure under the three operations of formulation (b) of the definition, the binary operation, the identity and inversion."
+      },
+      {
+        "from": "grp.foundations.transport-of-structure",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.cayley",
+        "reason": "Transport makes a bare set into a group by a bijection from a group onto it; Cayley's theorem goes the other way and finds a given group inside the group of bijections of its own set."
+      },
+      {
+        "from": "grp.foundations.eg-symmetric-difference",
+        "rel": "illuminates",
+        "to": "grp.foundations.exponent-two-abelian",
+        "reason": "In the subsets of a set under symmetric difference every element is its own inverse, and the group is abelian, as that theorem says every such group must be."
+      },
+      {
+        "from": "grp.zoo.units-mod-n",
+        "rel": "uses",
+        "to": "grp.foundations.units-mod-n-form-a-group",
+        "reason": "The zoo entry studies the structure of the groups whose existence and order this theorem establishes."
+      },
+      {
+        "from": "grp.homs.aut-of-cyclic",
+        "rel": "uses",
+        "to": "grp.foundations.units-mod-n-form-a-group",
+        "reason": "The automorphisms of the residues mod n under addition are matched with the invertible residues, and the group structure on the latter is the one constructed here."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/group_axioms.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 19,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 7 units changed in round 1"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 49,
+      "last": 57,
+      "text": "# Groups: the definition and the first examples\n\nThis lesson defines a group and builds the first stock of examples. It takes from lesson 1 of this cluster the language of binary operations and monoids. In particular it uses these planned units of lesson 1, named here in plain text because that lesson is written separately: `grp.foundations.monoid` (a set with an associative binary operation and a two-sided neutral element), `grp.foundations.neutral-element-unique` (a monoid has only one two-sided neutral element), `grp.foundations.inverse-in-a-monoid-unique` (in a monoid an element has at most one two-sided inverse, and a product of invertible elements is invertible) and `grp.foundations.generalised-associativity` (in an associative operation a product of several factors does not depend on the brackets, so from here on brackets are dropped). Three further units of lesson 1 are cited in single places: `grp.foundations.powers-in-a-monoid` (the laws of powers in a monoid, in Exercise 16), `grp.foundations.eg-maps-of-a-set-under-composition` (the maps of a set to itself form a monoid under composition, in the example on bijections) and `grp.foundations.eg-subsets-of-a-monoid` (the subsets of a monoid form a monoid under the product of subsets, in Exercise 8).\n\nFacts of arithmetic are stated where they are used: division with remainder, the greatest common divisor $\\gcd(a, n)$, the unique factorisation of integers into primes, and Bézout's identity, which says that for integers $a$ and $n$, not both zero, there are integers $u, v$ with $ua + vn = \\gcd(a, n)$.\n\n## Two cases first"
+    },
+    {
+      "first": 86,
+      "last": 87,
+      "text": "## Statements"
+    },
+    {
+      "first": 164,
+      "last": 165,
+      "text": "## Proofs"
+    },
+    {
+      "first": 248,
+      "last": 259,
+      "text": "## Examples and false neighbours\n\n**How to build a group from nothing.** Every example below follows the same procedure, and the steps are marked in the first few.\n\n1. *The set.* Say exactly which elements there are.\n2. *The operation.* Give a rule for combining two elements, and check that it is a binary operation on that set: defined for every ordered pair, with its value in the set. This is where closure is checked.\n3. *Associativity.* Check (G1) for all triples.\n4. *Identity.* Find an element $e$ with $ea = a = ae$ for all $a$.\n5. *Inverses.* For each $a$, find an element $b$ in the set with $ab = e = ba$.\n\nTwo shortcuts recur. If the set is the set of invertible elements of a known monoid, steps 2 to 5 are done by [[grp.foundations.units-of-a-monoid]]. If the operation is carried across a bijection from a known group, they are done by [[grp.foundations.transport-of-structure]]."
+    },
+    {
+      "first": 411,
+      "last": 412,
+      "text": "## Exercises"
+    },
+    {
+      "first": 894,
+      "last": 952,
+      "text": "## Techniques in this lesson\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a structure, or a statement, across a bijection instead of checking it again.** Here the move is used in its first form: carry the operation of a known group across a bijection, and every axiom comes with it. Used in [[grp.foundations.transport-of-structure.proof-pull-each-axiom-back]], in the second verification of [[grp.foundations.eg-circle-operation]], in [[grp.foundations.eg-symmetric-difference]] (indicator functions), and in Exercises 4, 6, 10, 12, 13 and 14. Where else: [[grp.actions.stabilisers-conjugate]], where a statement about one stabiliser is carried by conjugation to another; [[grp.permutations.conjugacy-is-cycle-type]]; the cyclic group construction of lesson 8 (`grp.foundations.cyclic-group-construction`).\n\n**[[tech.compare-sizes-to-force-equality]]: on finite sets of the same size, injective is enough.** Used in [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]], where multiplication by a coprime residue is shown injective and the count gives surjectivity. The flawed proof in Exercise 9 makes the same move, correctly, in its step (6); that exercise is not tagged with it, because its solution does not make the move. Where else: [[grp.foundations.subgroup]] (the finite subgroup test); [[grp.products.crt]]; [[grp.products.internal-direct-product]].\n\n**[[tech.realise-inside-a-concrete-group]]: borrow associativity from matrices, maps or a known group.** Used in Exercise 7, where the table is matched with the powers of a quarter-turn matrix, and in Exercise 16, where the two tables of order $4$ are matched with symmetric difference and with addition mod $4$. Where else: [[grp.permutations.cayley]]; [[grp.zoo.dn]]; [[grp.zoo.f20]].\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in [[grp.foundations.false-units-of-a-structure-without-associativity]] (associativity dropped from the theorem on units), in the remark after the proof of transport (the bijection weakened to an injection or a surjection), and in Exercise 12 (the hypothesis $n \\ge 2$). Where else: [[grp.cosets.lagrange]]; [[grp.zoo.counterexamples]].\n\n**[[tech.look-at-the-smallest-case]]: work out the smallest case in full.** Used in [[grp.foundations.false-coprime-residues-below-n-for-every-n]] ($n = 1$), in Exercise 9 ($n = 4$, the first composite) and in Exercise 16 (sets of $1$, $2$, $3$ elements before $4$). Where else: [[grp.classification.order-up-to-7]]; [[grp.pgroups.order-p-squared]].\n\n**[[tech.tabulate-and-guess]]: compute small cases, then conjecture.** Used in Exercise 15, where the groups inside $\\mathbb{Z}/10$ and $\\mathbb{Z}/15$ suggest the general description. Where else: [[grp.foundations.totient-sum]], guessed from a table of small $n$; [[grp.classification.order-up-to-15]]; [[grp.pgroups.counting-subgroups]].\n\nExercises 1, 2, 3, 5, 8 and 11 use none of these techniques. Each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** From lesson 1 of this cluster: monoids, the uniqueness of a two-sided neutral element and of two-sided inverses, and generalised associativity; and, in single places, the laws of powers in a monoid, the monoid of maps of a set to itself, and the monoid of subsets of a monoid (all named in the introduction). From arithmetic: division with remainder, Bézout's identity, and unique factorisation into primes, with the fact on divisors of a product that follows from it. The examples take from linear algebra that a square matrix is invertible exactly when its determinant is not zero.\n- **What uses it.** Everything later in group theory. Most directly: the first consequences of the axioms in lesson 3 (`grp.foundations.cancellation`, `grp.foundations.cayley-table`), the subgroup test [[grp.foundations.subgroup]], which is closure under the three operations of formulation (b), and the structure of the unit groups mod $n$ in [[grp.zoo.units-mod-n]] and [[grp.homs.aut-of-cyclic]].\n- **What it specialises and generalises.** The theorem on units of a monoid has as special cases the symmetric groups ([[grp.foundations.eg-bijections-of-a-set]]), the general linear groups ([[grp.foundations.eg-invertible-matrices]]), the non-zero numbers and rational functions, and the unit groups mod $n$. Transport of structure is the first appearance of isomorphism ([[grp.homs.homomorphism]]); statement 2 says that the bijection is an isomorphism.\n- **What it contrasts with.** Cayley's theorem ([[grp.permutations.cayley]]) goes the other way from transport: transport starts with a group and a bare set and moves the group onto the set; Cayley's theorem starts with a group and finds it inside the bijections of its own set.\n- **What it is easily confused with.** A monoid with a group (the integers under multiplication); a set with a group (Exercise 4 and [[grp.foundations.false-a-finite-set-is-a-group]]); the classes mod $n$ with their representatives ([[grp.foundations.false-coprime-residues-below-n-for-every-n]]); the unit group of a monoid with any group sitting inside it, which may have another identity (Exercise 15).\n- **What it illuminates.** [[grp.foundations.eg-symmetric-difference]] is a first example of a group in which every element is its own inverse; [[grp.foundations.exponent-two-abelian]] shows every such group is abelian.\n- No connection outside group theory was looked for, beyond the remarks on rings in the comparison of the two proofs of [[grp.foundations.units-mod-n-form-a-group]] and on special relativity in Exercise 13.\n\n## Check record\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments and checked finite examples in SageMath. In Exercise 15 the full prime power divides the factor divisible by its prime. The non-associative table fails closure of the invertible elements.\n\n**State.** Written on 4 December 2026 by one agent. Attacked twice on 5 December 2026, each time by a second agent given only the lesson file. Round 1 read the whole lesson; it re-derived the three agreement arguments of the definition, the proof of the theorem on units of a monoid, Proofs A and B of the theorem on units mod $n$, the proof of transport of structure and its consequence, every example, the four false statements and the solutions of all sixteen exercises, and recomputed their concrete claims by hand and with sympy (all agreed). It raised ten objections, all resolved by a fix to the text. Round 2 examined only the seven units changed in that fix, [[grp.foundations.pair-two-equations]], [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]], [[grp.foundations.eg-circle-operation]] and Exercises 3, 8, 12 and 14, reading the rest only for context; it worked each proof and solution again and recomputed their concrete claims in Python and sympy (all agreed, and all nine round-1 fixes to these units were confirmed). It found no error and raised nine objections: one gap, two unclear passages and six nits, all resolved by a fix to the text. So there have been nineteen objections in all; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. There will be no third round. The units changed in the round-2 fix have not been re-attacked since: [[grp.foundations.pair-two-equations]] (the existence check and the second reason for two-sided axioms), [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]] (the cases $m = 0$ and $n = 1$ and unique factorisation in the fact on divisors of a product; the comparison of the two proofs now speaks of residues), [[grp.foundations.eg-circle-operation]] (commutativity stated before it is used), and Exercises 3 (one sentence), 8 (one sentence of the answer), 12 (the statement, the warrant in surjectivity, and which use of $n \\ge 2$ is essential) and 14 (commutativity stated first in (a)). The introduction and the Connections section now name unique factorisation among the facts of arithmetic.\n\n**Script.** `checks/group_axioms.py` asserts the concrete claims of the units marked `script`: the two equations of the pair (in $\\mathbb{Q}$ and in $S_3$, both sides, with both sides of the partner and the check that $f^{-1} \\circ g$ is a solution); the addition table mod $4$ and the well-definedness of the operations on residues for small $n$; the $27$ maps and $6$ bijections of a three-point set and the non-commuting pair in $S_3$; the matrices of the example on $GL_n(\\mathbb{R})$ and of the example on abstract and concrete groups; the identities behind both verifications of the circle operation; the group of subsets of a three-point set under symmetric difference and the parity description; the table of the witness without associativity; the count of $16$ operations and $2$ group operations on a two-point set; the case $n = 1$ of the false statement on representatives. For the exercises it asserts the witnesses and answers of Exercises 1, 2, 4, 6, 7 (that the completion is unique among tables with each element once per row and column, and the matrix model), 8 (for the cyclic groups of orders $1$ to $4$, and the units of the subsets of $S_3$), 9, 11, 13 and 14 (the algebraic identities, with sympy, including that for $\\gamma = 0$ associativity forces $\\beta \\in \\lbrace 0, 1 \\rbrace$, the neutral element $-\\alpha$ for $\\beta = 1$, and that $c = 0$ gives addition), 15 (the table for $n = 10$, the examples for $n = 15$, and every subset of $\\mathbb{Z}/n$ for $n \\le 12$) and 16 (the counts $1, 2, 3, 16, 30$ by exhaustive search). It also checks instances that do not earn the mark: the theorem on units mod $n$ for $n < 40$, the representatives of Exercise 12 for $2 \\le n < 40$ and the empty $U$ for $n = 1$, the step of Exercise 5 for $n < 30$, and the constant operation of Exercise 3 on sets of up to four elements.\n\n**Objections from the first attack.**\n\n1. `x.grp.foundations.group-axioms.14`, error. *What else a reader might find* listed the constant operation $\\alpha$ among the associative operations with a neutral element, but a constant operation on $\\mathbb{R}$ has none (Exercise 3). Fixed: the remark now says that for $\\gamma = 0$ associativity forces $\\beta \\in \\lbrace 0, 1 \\rbrace$, that $\\beta = 1$ gives $x + y + \\alpha$ with neutral element $-\\alpha$, and that $\\beta = 0$ gives the constant operation, which is associative with no neutral element and so is not among the operations described; the script asserts the case split.\n2. `x.grp.foundations.group-axioms.14`, gap. Part (d) was posed for every real $c$ but answered only for $c \\ne 0$ (\"besides the one in (b)\" has no referent when $c = 0$), and \"which subsets\" was answered in one direction only. Fixed: part (d) now begins \"Let $c \\ne 0$\"; the solution proves the converse by transporting back along $f^{-1}$ restricted to the subset, so the subsets asked for are exactly the images under $f$ of the multiplicative subgroups of $\\mathbb{R}^\\times$; and a sentence on $c = 0$ gives $\\lbrace 0 \\rbrace$, the integers and the rationals.\n3. `x.grp.foundations.group-axioms.12`, gap. The solution wrote $\\rho(a \\odot b)$ before showing that $a \\odot b$ lies in $U$, the domain of $\\rho$, and then inferred that it does from an unstated argument. Fixed: a new first paragraph proves closure directly ($\\gcd(r, n) = \\gcd(ab, n) = 1$ for the remainder $r$ of $ab$, and $r \\ne 0$ since $n \\ge 2$), and only then computes $\\rho(a \\odot b) = [a][b]$.\n4. `x.grp.foundations.group-axioms.12`, nit. \"This is the one place where $n \\ge 2$ is used\" was not accurate: the identity $1$ needs $1 \\in U$, and the closure step uses $n \\ge 2$ again. Fixed: the sentence is gone; a paragraph *Where $n \\ge 2$ was used* lists the three places (closure, surjectivity, the identity), each the fact that $0$ is not coprime to $n$; the statement now asks for \"the places\".\n5. `x.grp.foundations.group-axioms.03`, unclear. The true-false statement had no definite verdict, since for a given set $S$ it is true when $S$ has one element; the solution read in a quantifier the statement did not contain. Exercise 8(b) had the same shape. Fixed: Exercise 3 now asks about every non-empty set $S$ and every $u \\in S$ (answer: false, witness any two-element set); Exercise 8 no longer fixes $G$ in its lead-in, and (a), (b), (c) now say \"for some group\", \"for every group\" and \"for a group\" (answers unchanged in substance: (a) false for every group, (b) false with a group of order $2$ as witness).\n6. `grp.foundations.pair-two-equations`, unclear. The answer said both calculations used exactly four facts and then that Case 1 \"used\" commutativity, which the displayed calculation does not. Fixed: \"Case 1 has a further property that the calculation did not use: fractions commute\".\n7. `grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication`, nit. The justification of \"if $n$ divides $am$ and $\\gcd(a, n) = 1$ then $n$ divides $m$\" stopped at each prime power dividing $m$. Fixed: it now concludes that for every prime the exponent in $m$ is at least that in $n$, and therefore $n$ divides $m$.\n8. `grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication`, nit. The comparison of the two proofs spoke of \"non-zero\" elements of a structure with no zero. Fixed: it now says that in a finite commutative monoid every element that can be cancelled is invertible, and in particular that in a finite commutative ring with no zero divisors every non-zero element is invertible.\n9. `x.grp.foundations.group-axioms.14`, nit. Part (c), \"compare your answer with the non-zero reals under multiplication\", pointed at the group to transport from; and [[grp.foundations.eg-circle-operation]] said Exercise 14 transports for every real $c$, false for $c = 0$. Fixed: (c) now asks whether the group of (b) is a group met earlier in the lesson, in disguise, and the solution opens with the answer; the example now says \"any real $c \\ne 0$\".\n10. `x.grp.foundations.group-axioms.16`, nit. Exercise 16, Exercise 8 and the example on bijections cite the lesson-1 units `grp.foundations.powers-in-a-monoid`, `grp.foundations.eg-subsets-of-a-monoid` and `grp.foundations.eg-maps-of-a-set-under-composition`, which the introduction and Connections did not list. Fixed: the introduction now names all three with where each is used, and *What the lesson uses* in Connections mentions them.\n\n**Objections from the second attack.**\n\n1. `grp.foundations.pair-two-equations`, gap. The answer said the four displayed lines \"solve $ax = b$\" in any system with the four properties, but they show only that a solution must be $a^{-1}b$; that it is one needs $aa^{-1} = e$, the partner on the other side, which the calculation never used, so the second equation was not the only reason for two-sided axioms. Fixed: the lines now \"find the only possible solution\"; a new passage gives the check $a(a^{-1}b) = (aa^{-1})b = eb = b$, notes that in Case 1 the two sides of the partner coincide because fractions commute, and names both reasons for asking for both sides; the script asserts $f \\circ f^{-1} = \\mathrm{id}$ and $f \\circ (f^{-1} \\circ g) = g$.\n2. `grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication`, nit. The argument for the fact on divisors of a product spoke of the exponent of $p$ in $m$, undefined for $m = 0$, factored a possibly negative $m$ tacitly, and used uniqueness of prime factorisation without naming it; unique factorisation was also missing from the introduction, *Uses* and Connections. Fixed: the parenthesis now disposes of $m = 0$ and $n = 1$, notes $a \\ne 0$, factors $|am| = |a| \\cdot |m|$ and appeals to uniqueness; the fact is said to follow from unique factorisation, which is now named in *Uses*, in the introduction and under *What the lesson uses*.\n3. `grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication`, unclear. *Comparing the two proofs* said Proof A works \"in the integers, in polynomials over a field\", and that it generalises to \"infinite rings with a Bézout identity\", which could be read as producing inverses in those rings themselves. Fixed: it now says Proof A works for residues of integers mod $n$, residues of polynomials over a field modulo a polynomial, and residues modulo an element in any ring with Bézout's identity, notes that $2$ and $x$ have no inverses in the rings themselves, and ends \"Proof A generalises to residues in rings with a Bézout identity, which may be infinite (for instance real polynomials modulo $x^2 + 1$)\".\n4. `grp.foundations.eg-circle-operation`, nit. Step (3) of the first verification used commutativity, which was stated only at the end of step (5). Fixed: step (2) now states that $\\ast$ is commutative because the formula is symmetric, and step (5) cites it instead of restating it.\n5. `x.grp.foundations.group-axioms.03`, nit. The last sentence called the pair $(S, \\ast)$ an operation and used \"semigroup\" without defining it. Fixed: \"$\\ast$ is an associative, commutative operation on $S$ with no identity: $(S, \\ast)$ is a semigroup (a set with an associative operation) that is not a monoid.\"\n6. `x.grp.foundations.group-axioms.08`, nit. The answer to (b) said \"the statement holds only for the trivial group\", though the statement quantifies over every group. Fixed: \"the non-empty subsets of $G$ form a group only when $G$ is trivial.\"\n7. `x.grp.foundations.group-axioms.12`, nit. In surjectivity, \"$\\gcd(r, n) = \\gcd(c, n) = 1$\" had no warrant for either equality. Fixed: $\\gcd(c, n) = 1$ is now cited to statement 1 of [[grp.foundations.units-mod-n-form-a-group]], and $\\gcd(r, n) = \\gcd(c, n)$ is justified because $r$ and $c$ differ by a multiple of $n$, as in the closure step.\n8. `x.grp.foundations.group-axioms.12`, unclear. Asking for \"the places where $n \\ge 2$ is needed\" and listing three suggested that closure fails for $n = 1$, though there $U$ is empty and closure holds with nothing to check; only surjectivity actually fails. Fixed: the statement now asks for \"the places where the proof uses $n \\ge 2$\", and the solution adds that only the use in surjectivity is essential, since for $n = 1$ closure holds vacuously and $1 \\notin U$ follows from $U$ being empty; the script asserts that $U$ is empty for $n = 1$.\n9. `x.grp.foundations.group-axioms.14`, nit. In (a), commutativity was used in the associativity argument before it was stated. Fixed: (a) now opens with \"The formula is symmetric in $x$ and $y$, so $\\ast$ is commutative\", then gives the expansion."
+    }
+  ],
+  "units": [
+    "grp.foundations.pair-two-equations",
+    "grp.foundations.group",
+    "grp.foundations.abelian-group",
+    "grp.foundations.order-of-group",
+    "grp.foundations.additive-and-multiplicative-notation",
+    "grp.foundations.units-of-a-monoid",
+    "grp.foundations.units-mod-n-form-a-group",
+    "grp.foundations.transport-of-structure",
+    "grp.foundations.units-of-a-monoid.proof-invertibles-are-closed",
+    "grp.foundations.units-mod-n-form-a-group.proof-bezout",
+    "grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication",
+    "grp.foundations.transport-of-structure.proof-pull-each-axiom-back",
+    "grp.foundations.eg-number-systems",
+    "grp.foundations.eg-integers-under-multiplication",
+    "grp.foundations.eg-trivial-group",
+    "grp.foundations.eg-residues-under-addition",
+    "grp.foundations.eg-polynomials-and-rational-functions",
+    "grp.foundations.eg-bijections-of-a-set",
+    "grp.foundations.eg-invertible-matrices",
+    "grp.foundations.eg-circle-operation",
+    "grp.foundations.eg-symmetric-difference",
+    "grp.foundations.eg-abstract-and-concrete",
+    "grp.foundations.false-every-monoid-is-a-group",
+    "grp.foundations.false-a-finite-set-is-a-group",
+    "grp.foundations.false-coprime-residues-below-n-for-every-n",
+    "grp.foundations.false-units-of-a-structure-without-associativity",
+    "x.grp.foundations.group-axioms.01",
+    "x.grp.foundations.group-axioms.02",
+    "x.grp.foundations.group-axioms.03",
+    "x.grp.foundations.group-axioms.04",
+    "x.grp.foundations.group-axioms.05",
+    "x.grp.foundations.group-axioms.06",
+    "x.grp.foundations.group-axioms.07",
+    "x.grp.foundations.group-axioms.08",
+    "x.grp.foundations.group-axioms.09",
+    "x.grp.foundations.group-axioms.10",
+    "x.grp.foundations.group-axioms.11",
+    "x.grp.foundations.group-axioms.12",
+    "x.grp.foundations.group-axioms.13",
+    "x.grp.foundations.group-axioms.14",
+    "x.grp.foundations.group-axioms.15",
+    "x.grp.foundations.group-axioms.16"
+  ]
+}

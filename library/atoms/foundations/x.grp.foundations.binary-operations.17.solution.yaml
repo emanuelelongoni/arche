@@ -1,0 +1,58 @@
+id: x.grp.foundations.binary-operations.17.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Expanding both sides,
+
+  $$\begin{aligned} (a \ast b) \ast c &= r + pr + p^2 a + pq\, b + qc + psab + rs\, c + ps\, ac + qs\, bc + s^2 abc, \\ a \ast (b \ast c) &= r + qr + pa + pq\, b + q^2 c + rs\, a + ps\, ab + qs\, ac + qs\, bc + s^2 abc . \end{aligned}$$
+
+  Their difference is
+
+  $$r(p - q) + (p^2 - p - rs)\, a + (q - q^2 + rs)\, c + s(p - q)\, ac .$$
+
+  A polynomial in $a, b, c$ with real coefficients that is zero at every real point has all its coefficients zero (a fact of algebra, taken as known). So $\ast$ is associative exactly when
+
+  $$r(p - q) = 0, \qquad p^2 - p = rs, \qquad q^2 - q = rs, \qquad s(p - q) = 0 .$$
+
+  *Case $s \ne 0$.* The last equation gives $p = q$; then the first holds, the middle two say the same thing, and $r = (q^2 - q)/s$. So the associative operations with $s \ne 0$ are
+
+  $$a \ast b = \frac{q^2 - q}{s} + q(a + b) + s ab, \qquad q \text{ any real}, \ s \ne 0 .$$
+
+  *Case $s = 0$.* Then $p^2 = p$ and $q^2 = q$, so $p, q \in \lbrace 0, 1 \rbrace$, and $r(p - q) = 0$. If $p = q = 0$: $a \ast b = r$, constant, for any $r$. If $p = q = 1$: $a \ast b = a + b + r$, for any $r$. If $p \ne q$ then $r = 0$: $a \ast b = a$ or $a \ast b = b$.
+
+  (b) *Constant $r$:* no neutral element, since $e \ast b = r \ne b$ for $b \ne r$. *Projections:* $a \ast b = a$ has every element right neutral and none left neutral, and $a \ast b = b$ the reverse; no two-sided neutral element. *$a + b + r$:* the neutral element is $-r$, since $-r + b + r = b$. *$s \ne 0$:* the neutral element is $(1 - q)/s$; see (c).
+
+  (c) *Where the idea comes from.* With $r = (q^2 - q)/s$, multiply $a \ast b$ by $s$ and add $q$: the result $s^2 ab + sq\,a + sq\,b + q^2$ factors as $(sa + q)(sb + q)$. So the affine map $x \mapsto sx + q$ turns $\ast$ into multiplication of reals. Let $\varphi(x) = sx + q$, a bijection of $\mathbb{R}$ since $s \ne 0$. Then
+
+  $$\varphi(a)\varphi(b) = s^2 ab + sq\, a + sq\, b + q^2 = s\Bigl( sab + qa + qb + \frac{q^2 - q}{s} \Bigr) + q = s (a \ast b) + q = \varphi(a \ast b) .$$
+
+  So $\varphi$ carries $\ast$ to multiplication of reals, and every statement about $(\mathbb{R}, \cdot)$ made from the operation alone carries back. The neutral element of $\ast$ is the element sent to $1$, namely $(1 - q)/s$. An element $a$ is invertible for $\ast$ exactly when $\varphi(a)$ is invertible for multiplication, that is, $\varphi(a) \ne 0$, that is, $a \ne -q/s$; the inverse is $\varphi^{-1}(1/\varphi(a))$. The element $-q/s$ is absorbing: $\varphi((-q/s) \ast b) = 0 \cdot \varphi(b) = 0$. So $\mathbb{R} \setminus \lbrace -q/s \rbrace$ is closed under $\ast$ and every element of it is invertible. For $a + b + r$ every element is invertible, with inverse $-a - 2r$.
+
+  (d) No. Suppose $e$ is a two-sided neutral element. Then $e \ast b = (r + pe) + (q + se) b$ equals $b$ for all $b$, so $r + pe = 0$ and $q + se = 1$; and $b \ast e = (r + qe) + (p + se) b = b$ for all $b$, so $r + qe = 0$ and $p + se = 1$. Hence $p = q = 1 - se$. If $s \ne 0$, then $e = (1 - q)/s$ and $r = -qe = (q^2 - q)/s$, which is the associative family of (a). If $s = 0$, then $p = q = 1$ and $r = -e$, the associative operation $a + b + r$. So within this family a two-sided neutral element forces associativity. Exercise 16(c) shows that this fails for operations in general.
+
+  *What else a reader might find.* With $p = q = s = 1$ and $r = 0$ the operation is $a + b + ab$, carried by $\varphi(x) = x + 1$ to multiplication; it is studied in lesson 2 (`grp.foundations.eg-circle-operation`). Every associative member of the family with a neutral element is either addition or multiplication of reals, carried across an affine bijection: $x \mapsto x + r$ carries $a + b + r$ to addition.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 912
+  last: 960
+solves: x.grp.foundations.binary-operations.17
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by
+    the factorisation, as multiplication carried across $\varphi$, and the neutral and invertible elements
+    are carried back instead of being found again.'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.zoo.f20
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by the factorisation,
+    as multiplication carried across $\varphi$, and the neutral and invertible elements are carried back
+    instead of being found again.'
+  related_uses:
+  - Building a group by carrying an operation across a bijection is lesson 2's `grp.foundations.transport-of-structure`;
+    conjugate stabilisers are found the same way in [[grp.actions.stabilisers-conjugate]]. The matrices
+    $\bigl(\begin{smallmatrix} s & q \\ 0 & 1 \end{smallmatrix}\bigr)$ that represent $\varphi$ belong
+    to the affine group of the line, [[grp.zoo.f20]] being a finite relative.

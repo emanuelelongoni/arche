@@ -1,0 +1,16 @@
+id: grp.pgroups.eg-gl-over-f2
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example ($\operatorname{Aut}(V_4) \cong S_3$ and $|\operatorname{Aut}(C_2^3)| = 168$).** By [[grp.pgroups.elementary-abelian-automorphisms]], $\operatorname{Aut}(V_4) \cong GL_2(\mathbb{F}_2)$, of order $(4 - 1)(4 - 2) = 6$. It permutes the three non-zero vectors; only the identity fixes all three, since they contain a basis; so it embeds in the group of permutations of three objects, which also has order $6$. Hence $\operatorname{Aut}(V_4) \cong S_3$, as [[grp.zoo.v4-automorphisms]] found by hand.
+
+  $\operatorname{Aut}(C_2^3) \cong GL_3(\mathbb{F}_2)$ has order $(8 - 1)(8 - 2)(8 - 4) = 168$. It acts faithfully on the seven non-zero vectors, but $168 < 7! = 5040$: a permutation of the non-zero vectors is an automorphism only if it maps each triple $\lbrace u, v, u + v \rbrace$ to a triple of the same kind, that is, preserves the lines of the Fano plane of the previous example ([[grp.linear.fano-plane]]).
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 459
+  last: 463
+references:
+- grp.linear.fano-plane
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.zoo.v4-automorphisms

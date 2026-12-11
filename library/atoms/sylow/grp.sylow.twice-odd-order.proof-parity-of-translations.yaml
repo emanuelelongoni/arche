@@ -1,0 +1,55 @@
+id: grp.sylow.twice-odd-order.proof-parity-of-translations
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on order twice an odd number: the parity of a translation.**
+
+  *Idea.* Let $G$ permute its own elements by left multiplication. An element of order $2$ swaps the $2k$ elements in $k$ pairs, an odd number of transpositions; so the sign of the permutation is a homomorphism onto $\lbrace 1, -1 \rbrace$, and its kernel has index $2$.
+
+  By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $t$ of order $2$. For $g \in G$ let $\lambda_g$ be the permutation $x \mapsto gx$ of the set $G$; the map $g \mapsto \lambda_g$ is an injective homomorphism into the group of permutations of $G$ ([[grp.permutations.cayley]]). The permutation $\lambda_t$ fixes no element, since $tx = x$ forces $t = e$, and $\lambda_t \lambda_t = \lambda_{t^2}$ is the identity. So the $2k$ elements of $G$ fall into $k$ pairs $\lbrace x, tx \rbrace$, and $\lambda_t$ is the product of the $k$ disjoint transpositions that swap each pair. Its sign is $(-1)^k = -1$, because $k$ is odd ([[grp.permutations.sign]]).
+
+  So $\varepsilon(g) = \mathrm{sgn}(\lambda_g)$ defines a homomorphism $\varepsilon : G \to \lbrace 1, -1 \rbrace$ that takes the value $-1$, and its kernel $H$ is a normal subgroup ([[grp.homs.kernel-normal]]) of index $2$ ([[grp.homs.first-isomorphism]]).
+
+  *The elements of $H$.* $H$ has order $k$, which is odd, so every element of $H$ has odd order by [[grp.cosets.lagrange]]. Conversely let $g$ have odd order $r$. Then $\varepsilon(g)^r = \varepsilon(g^r) = 1$, and since $\varepsilon(g) = \pm 1$ and $r$ is odd, $\varepsilon(g) = 1$. So $H$ is exactly the set of elements of odd order.
+
+  *Uniqueness.* Let $L$ be any subgroup of index $2$. It has order $k$, so its elements have odd order, so $L \subseteq H$; as $|L| = |H|$, $L = H$.
+
+  Finally, if $k > 1$ then $H$ has order $k$, strictly between $1$ and $2k$, so it is a normal subgroup other than $\lbrace e \rbrace$ and $G$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 247
+  last: 264
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.twice-odd-order
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.permutations.cayley
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

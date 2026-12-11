@@ -1,0 +1,74 @@
+id: grp.free.tietze-moves-preserve-the-group.proof-same-normal-closure-or-inverse-homs
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A that the moves preserve the group (equal normal closures; two homomorphisms that undo each other).**
+
+  *Idea.* Adding or removing a consequence does not change the normal closure, so the group is literally the same. For a new generator $z = w$, von Dyck's theorem gives a homomorphism in each direction, one forgetting nothing and one sending $z$ to $w$, and they undo each other.
+
+  *(T1).* Let $N = \langle\!\langle R \rangle\!\rangle$ and let $s$ be a consequence of $R$, so that $\rho(s) \in N$ ([[grp.free.presentation]]). The normal closure $\langle\!\langle R \cup \lbrace s \rbrace \rangle\!\rangle$ is the smallest normal subgroup of $F(X)$ containing the reduced forms of the words of $R$ and $\rho(s)$ ([[grp.cosets.normal-closure]]). $N$ is a normal subgroup containing all of these, so $\langle\!\langle R \cup \lbrace s \rbrace \rangle\!\rangle \subseteq N$; and $N \subseteq \langle\!\langle R \cup \lbrace s \rbrace \rangle\!\rangle$ because the right side is a normal subgroup containing the reduced forms of the words of $R$. So the two normal closures are equal, the two presented groups are the same quotient $F(X)/N$, and the identity map sends each $\bar x$ to $\bar x$.
+
+  *(T2).* Here $R = R' \cup \lbrace r \rbrace$ with $r$ a consequence of $R'$. By the case (T1) applied to $R'$ and $s = r$, $\langle\!\langle R \rangle\!\rangle = \langle\!\langle R' \rangle\!\rangle$.
+
+  *(T3).* Let $P = \langle X \mid R \rangle$ and $Q = \langle X \cup \lbrace z \rbrace \mid R \cup \lbrace z^{-1}w \rbrace \rangle$, with $z \notin X$ and $w$ a word in $X$. Write $\bar u^P$ and $\bar u^Q$ for values in the two groups.
+
+  Define $\varphi \colon X \to Q$ by $\varphi(x) = \bar x^Q$. For $r \in R$, the value $r(\varphi)$ is $\bar r^Q$, which is $e$ because $r$ is a relator of $Q$. By [[grp.free.von-dyck]] there is a homomorphism $\alpha \colon P \to Q$ with $\alpha(\bar x^P) = \bar x^Q$ for $x \in X$, and $\alpha(\bar u^P) = \bar u^Q$ for every word $u$ in $X$.
+
+  Define $\psi \colon X \cup \lbrace z \rbrace \to P$ by $\psi(x) = \bar x^P$ and $\psi(z) = \bar w^P$. For $r \in R$, $r(\psi) = \bar r^P = e$. For the relator $z^{-1}w$: since $w$ is a word in $X$, its value under $\psi$ is $\bar w^P$, so $(z^{-1}w)(\psi) = (\bar w^P)^{-1}\, \bar w^P = e$. By [[grp.free.von-dyck]] there is a homomorphism $\beta \colon Q \to P$ with $\beta(\bar x^Q) = \bar x^P$ and $\beta(\bar z^Q) = \bar w^P$.
+
+  The composite $\beta \circ \alpha$ fixes each $\bar x^P$, and these generate $P$ ([[grp.free.presentation-is-largest-model]], statement 1), so $\beta \circ \alpha$ is the identity of $P$ ([[grp.foundations.check-on-generators]]). The composite $\alpha \circ \beta$ fixes each $\bar x^Q$, and it sends $\bar z^Q$ to $\alpha(\bar w^P) = \bar w^Q$. Now $z^{-1}w$ is a relator of $Q$, so $(\bar z^Q)^{-1}\, \bar w^Q = e$, that is $\bar w^Q = \bar z^Q$. So $\alpha \circ \beta$ fixes every generator of $Q$ and is the identity of $Q$. Hence $\tau = \alpha$ is an isomorphism with inverse $\beta$, as stated in 2.
+
+  *(T4).* The presentation $\langle X \mid R \rangle$ is obtained from $\langle X' \mid R' \rangle$ by the move (T3) that adds $z$ with the relator $z^{-1}w$ ([[grp.free.tietze-transformations]], the remark on inverse pairs). By the case (T3), with the two presentations exchanged, there is an isomorphism $\beta \colon \langle X \mid R \rangle \to \langle X' \mid R' \rangle$ with $\beta(\bar x) = \bar x$ for $x \ne z$ and $\beta(\bar z) = \bar w$. Take $\tau = \beta$.
+
+  *Uniqueness.* In every case the elements $\bar x$, $x \in X \cap X'$, generate $\langle X \mid R \rangle$: for (T1), (T2), (T3) these are all the generators, and for (T4) the relator $z^{-1}w$ gives $\bar z = \bar w$, a product of the others and their inverses. A homomorphism is determined by its values on a generating set ([[grp.foundations.check-on-generators]]). $\blacksquare$
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 225
+  last: 248
+cited_uses:
+- atom: grp.cosets.normal-closure
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+- atom: grp.free.presentation
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+- atom: grp.free.presentation-is-largest-model
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+- atom: tech.mutually-inverse-homs
+  citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+legacy_target: grp.free.tietze-moves-preserve-the-group
+references:
+- grp.cosets.normal-closure
+- grp.foundations.check-on-generators
+- grp.free.presentation
+- grp.free.presentation-is-largest-model
+- grp.free.tietze-transformations
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+- tech.mutually-inverse-homs
+annotations:
+  uses_note:
+  - '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
+    [[tech.mutually-inverse-homs]].'
+  packaging:
+  - Direct.

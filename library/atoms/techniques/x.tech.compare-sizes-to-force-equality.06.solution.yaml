@@ -1,0 +1,29 @@
+id: x.tech.compare-sizes-to-force-equality.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Only an upper bound is asked for, about a group given by a presentation with a rule for moving $b$ past $a$. That is rewriting to a normal form. A comparison of sizes would need a second set and a lower bound, and neither is asked for.
+
+  From $b a b^{-1} = a^3$ we get $b a = a^3 b$, and by induction on $i$, $b a^i = a^{3i} b$ for $i \ge 0$: if $b a^i = a^{3i} b$ then $b a^{i+1} = a^{3i} b a = a^{3i} a^3 b$. Since $a^{-1} = a^{12}$ and $b^{-1} = b^2$, every element of $G$ is a product of letters $a$ and $b$. Using $b a^i = a^{3i} b$ to move each $b$ to the right of every $a$, every element becomes $a^i b^j$ with $i, j \ge 0$, and then, reducing exponents, $0 \le i < 13$ and $0 \le j < 3$. There are $13 \times 3 = 39$ such words, so $|G| \le 39$ ([[grp.free.normal-forms-bound-order]]).
+
+  In fact $|G| = 39$. The maps $t \mapsto t + 1$ and $t \mapsto 3t$ of $\mathbb{Z}/13$ satisfy the relations, since $3^3 = 27 \equiv 1 \pmod{13}$, and they generate a group of order $39$; a surjection from a group of at most $39$ elements onto it is then a bijection. That last step is the move of this lesson, and it was not asked for.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 327
+  last: 344
+solves: x.tech.compare-sizes-to-force-equality.06
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.free.metacyclic-by-generators
+- grp.free.normal-forms-bound-order
+- grp.sylow.order-pq
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - '[[grp.free.metacyclic-by-generators]]; [[grp.sylow.order-pq]], where the same bound is the first
+    step.'

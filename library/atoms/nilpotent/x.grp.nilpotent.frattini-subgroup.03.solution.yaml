@@ -1,0 +1,25 @@
+id: x.grp.nilpotent.frattini-subgroup.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Write $C_4 = \langle c \rangle$. Then $\Phi(A_4 \times C_4) = 1 \times \langle c^2 \rangle$ and $\Phi(C_4 \times S_3) = \langle c^2 \rangle \times 1$, both of order $2$; $\Phi(C_2 \times S_3)$ is trivial; $\Phi(D_4 \times C_3) = \langle r^2 \rangle \times 1$, of order $2$.
+
+  By [[grp.nilpotent.frattini-of-product]] the Frattini subgroup of a direct product of finite groups is the product of the Frattini subgroups of the factors. The factors: $\Phi(A_4)$ and $\Phi(S_3)$ are trivial ([[grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3]]); $\Phi(C_4) = \langle c^2 \rangle$, $\Phi(C_2)$ and $\Phi(C_3)$ are trivial, and $\Phi(D_4) = \langle r^2 \rangle$ ([[grp.nilpotent.eg-frattini-of-standard-groups]]).
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 567
+  last: 582
+solves: x.grp.nilpotent.frattini-subgroup.03
+techniques: []
+references:
+- grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+- grp.nilpotent.eg-frattini-of-standard-groups
+- grp.nilpotent.frattini-of-nilpotent
+- grp.nilpotent.frattini-of-product
+annotations:
+  technique_note:
+  - None from the registry. The product theorem is applied to factors whose Frattini subgroups are known.
+  related_uses:
+  - For a finite nilpotent group the same computation, with the Sylow subgroups as factors, is [[grp.nilpotent.frattini-of-nilpotent]].
+    Exercise 14 is another instance.

@@ -1,0 +1,51 @@
+id: grp.foundations.coprime-factorisation.proof-bezout-split
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the coprime factorisation: split the exponent $1$ as $vn + um$.**
+
+  *Idea.* With $um + vn = 1$, $g = g^{vn} g^{um}$. The first factor has order $m$ and the second order $n$; and any commuting factorisation $g = x'y'$ with these orders satisfies $g^{vn} = x'$ and $g^{um} = y'$, by the computation of Proof C above.
+
+  Here $|g| = mn$ with $\gcd(m, n) = 1$. By Bézout's identity choose integers $u, v$ with $um + vn = 1$.
+
+  *Existence.* Put $x = g^{vn}$ and $y = g^{um}$. Then $xy = g^{vn + um} = g$ and $yx = g^{um + vn} = g$ ([[grp.foundations.laws-of-exponents]]), so $x$ and $y$ commute and have product $g$. By [[grp.foundations.order-of-power]],
+
+  $$|x| = \frac{mn}{\gcd(mn, vn)} = \frac{mn}{n \gcd(m, v)} = \frac{m}{\gcd(m, v)} ,$$
+
+  using $\gcd(nm, nv) = n \gcd(m, v)$. A common divisor of $m$ and $v$ divides $um + vn = 1$, so $\gcd(m, v) = 1$ and $|x| = m$. (If $v = 0$ then $um = 1$ forces $m = 1$, and $x = e$ has order $1$; the formula agrees, since $\gcd(m, 0) = m = 1$.) In the same way $|y| = mn / \gcd(mn, um) = n / \gcd(n, u) = n$.
+
+  *Uniqueness.* Let $x', y' \in G$ with $g = x'y'$, $x'y' = y'x'$, $|x'| = m$ and $|y'| = n$. Since $x'$ and $y'$ commute, statement 2 of [[grp.foundations.commuting-powers]] gives
+
+  $$g^{vn} = (x'y')^{vn} = x'^{\,vn}\, y'^{\,vn} = x'^{\,vn} \left( y'^{\,n} \right)^{v} = x'^{\,vn} = x'^{\,1 - um} = x' \left( x'^{\,m} \right)^{-u} = x' ,$$
+
+  and likewise $g^{um} = x'^{\,um} y'^{\,um} = y'^{\,um} = y'^{\,1 - vn} = y'$. So $x' = g^{vn} = x$ and $y' = g^{um} = y$.
+
+  *The formula for every Bézout pair.* The existence argument works for any $u, v$ with $um + vn = 1$ and produces a pair with the required properties; by uniqueness all these pairs are the same. So $x = g^{vn}$ and $y = g^{um}$ whichever pair $u, v$ is used. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 316
+  last: 339
+cited_uses:
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]];
+    Bézout''s identity.'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]];
+    Bézout''s identity.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]];
+    Bézout''s identity.'
+legacy_target: grp.foundations.coprime-factorisation
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]];
+    Bézout''s identity.'
+  packaging:
+  - 'Direct: a construction, then uniqueness by computing the constructed elements from any competitor.
+    The technique is [[tech.bezout-on-exponents]].'

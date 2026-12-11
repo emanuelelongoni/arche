@@ -1,0 +1,14 @@
+id: grp.foundations.false-left-identity-with-right-inverses.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  Let $S$ have two elements $p, q$, with $x \ast y = y$ for all $x, y$. It is associative: $(x \ast y) \ast z = z$ and $x \ast (y \ast z) = y \ast z = z$. Every element is a left identity, since $e \ast y = y$. Take $e = p$; for every $a$, $a \ast p = p$, so $p$ is a right inverse of every element with respect to $p$. But $S$ is not a group: an identity $f$ would need $x \ast f = x$, that is $f = x$, for both $x = p$ and $x = q$.
+
+  *Where the argument fails.* The right-hand version of the theorem came from the left-hand version through the operation $a \circ b = ba$, which turns a left identity into a right identity and left inverses into right inverses at the same time. A mixed hypothesis goes to a mixed hypothesis, so it is never reached that way. Directly: Proof A needs to compute $(cb)(ab) = c\,((ba)\,b)$ and replace $ba$ by $e$; with right inverses the known equation is $ab = e$, and the product that would collapse needs $e$ to act on the right. Exercise 7 shows exactly where a "proof" goes wrong.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 483
+  last: 491
+refutes: grp.foundations.false-left-identity-with-right-inverses
+references: []

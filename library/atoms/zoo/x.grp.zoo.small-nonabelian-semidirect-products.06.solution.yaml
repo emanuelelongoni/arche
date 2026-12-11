@@ -1,0 +1,29 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) The ten maps $x \mapsto \pm x + k$ form a subgroup isomorphic to $D_5$ ([[grp.zoo.eg-dihedral-inside-affine-group]]).
+
+  (b) $C_{10}$ has an element of order $10$, and the element orders in $F_{20}$ are $1, 2, 4, 5$ ([[grp.zoo.f20-data-sheet]]).
+
+  (c) $V_4$ consists of $e$ and three elements of order $2$, the product of any two of which is the third. The elements of order $2$ in $F_{20}$ are the maps $f_{4,k} : x \mapsto -x + k$, and by (F1) the product of two of them is $f_{4,k} f_{4,k'} = f_{1,\ k - k'}$, a translation. If $k \ne k'$ that translation has order $5$, not $2$. So no two different elements of order $2$ lie in a subgroup of order $4$. (Also: every subgroup of order $4$ of $F_{20}$ is cyclic, by the data sheet.)
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 622
+  last: 643
+solves: x.grp.zoo.small-nonabelian-semidirect-products.06
+techniques: []
+references:
+- grp.zoo.dn-two-involutions
+- grp.zoo.eg-dihedral-inside-affine-group
+- grp.zoo.f20-data-sheet
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) are read off the data sheet and the example; part (c) multiplies
+    two involutions.
+  related_uses:
+  - Two reflections multiply to a rotation in every dihedral group ([[grp.zoo.dn-two-involutions]]), here
+    to a translation of $\mathbb{Z}/5$; that is why the subgroup of order $10$ is dihedral.

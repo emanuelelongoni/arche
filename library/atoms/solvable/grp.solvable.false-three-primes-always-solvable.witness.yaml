@@ -1,0 +1,16 @@
+id: grp.solvable.false-three-primes-always-solvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $A_5$, of order $60 = 2^2 \cdot 3 \cdot 5$, which has exactly three distinct prime divisors, is not solvable ([[grp.solvable.sn-not-solvable]]). (Counted with multiplicity, $60$ has four prime factors; read that way the statement is a different one, and true: the orders with at most three prime factors so counted are $1$, $p$, $p^2$, $p^3$, $pq$, $p^2q$ and $pqr$, all settled in this lesson.)
+
+  *Where the tempting argument fails.* The proof for $pqr$ counts Sylow subgroups and uses that the order is a product of three distinct primes, with no bound on their size. $60 = 2^2 \cdot 3 \cdot 5$ is not of that form, since $2$ occurs twice, and at $60$ the count allows $n_5 = 6$, which $A_5$ realises. Burnside's argument needs a conjugacy class whose size is a power of a single prime, larger than $1$ (Exercise 18). With two primes, a central element of a Sylow subgroup for one prime has class size a power of the other. With three primes no such class need exist: the classes of $A_5$ have sizes $1, 12, 12, 15, 20$ ([[grp.zoo.a5-classes]]), and none of $12 = 2^2 \cdot 3$, $15 = 3 \cdot 5$, $20 = 2^2 \cdot 5$ is a prime power.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 396
+  last: 404
+refutes: grp.solvable.false-three-primes-always-solvable
+references:
+- grp.solvable.sn-not-solvable
+- grp.zoo.a5-classes

@@ -1,0 +1,33 @@
+id: x.grp.actions.subgroups-and-subsets.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** D, E, A, B, C. Lines F and G do not belong.
+
+  D opens with "First" and C with "Finally". E uses "the line before" for $H \le N_G(H)$, which is D, so E follows D directly. A opens with "Next" and introduces $K$ and $k$; B uses "the $k$ of the line before", so it follows A directly; C uses the equation of B and finishes. So D, E come first and A, B, C after.
+
+  Line F is false in general: $N_G(H)$ need not be normal ([[grp.actions.false-normaliser-is-normal]]). Line G is irrelevant, and nothing in the statement makes any index finite.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 590
+  last: 615
+solves: x.grp.actions.subgroups-and-subsets.08
+techniques:
+- atom: tech.measure-the-failure-with-a-subgroup
+  citation: '[[tech.measure-the-failure-with-a-subgroup]].'
+references:
+- grp.actions.false-normaliser-is-normal
+- grp.cosets.core
+- grp.cosets.normal-closure
+- grp.pgroups.normalisers-grow
+- grp.sylow.normaliser-self-normalising
+- tech.measure-the-failure-with-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.measure-the-failure-with-a-subgroup]].'
+  related_uses:
+  - The normaliser as the largest subgroup in which $H$ is normal is how it enters [[grp.sylow.normaliser-self-normalising]]
+    and [[grp.pgroups.normalisers-grow]]. The same kind of extremal description holds for the core, the
+    largest normal subgroup of $G$ inside $H$ ([[grp.cosets.core]]), and the normal closure, the smallest
+    normal subgroup containing $H$ ([[grp.cosets.normal-closure]]).

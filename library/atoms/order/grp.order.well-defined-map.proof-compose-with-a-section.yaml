@@ -1,0 +1,47 @@
+id: grp.order.well-defined-map.proof-compose-with-a-section
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on maps on classes: go through a transversal.**
+
+  *Idea.* Choose one representative of each class, define $\bar f$ as $f$ of the chosen representative, and then show that the answer does not depend on the choice. This is the way the induced map is computed in practice, and it costs a choice that Proof A avoids.
+
+  The projection $\pi$ is surjective, so it has a right inverse $s : X/{\sim} \to X$, with $\pi(s(C)) = C$ for every class $C$ ([[grp.order.one-sided-inverses]]). For an arbitrary set $X$ the existence of $s$ is an instance of the axiom of choice ([[grp.order.choice-formulations]]). Its image is a transversal ([[grp.order.transversal]]). Put $g = f \circ s : X/{\sim} \to Y$.
+
+  *If $f$ is constant on classes, then $g \circ \pi = f$.* Let $x \in X$. Then $\pi(s([x])) = [x] = \pi(x)$, so $s([x]) \sim x$, and $g([x]) = f(s([x])) = f(x)$ because $f$ is constant on classes.
+
+  *If some $\bar f$ satisfies $\bar f \circ \pi = f$, then $f$ is constant on classes.* If $x \sim y$ then $\pi(x) = \pi(y)$, so $f(x) = \bar f(\pi(x)) = \bar f(\pi(y)) = f(y)$.
+
+  *Uniqueness, and independence of the choice.* If $\bar f \circ \pi = \bar f' \circ \pi$ then $\bar f(C) = \bar f'(C)$ for every class $C$, since each $C$ is $\pi(x)$ for some $x$: a surjection can be cancelled on the right. In particular, if $s'$ is another right inverse of $\pi$ then $f \circ s$ and $f \circ s'$ both satisfy the equation, so they are equal. Directly: $s(C)$ and $s'(C)$ both lie in $C$, so they are related, and $f$ takes the same value at both.
+
+  The image and the criterion for injectivity are read off from $\bar f([x]) = f(x)$ exactly as in the last two paragraphs of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 185
+  last: 204
+cited_uses:
+- atom: grp.order.choice-formulations
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
+    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+- atom: grp.order.one-sided-inverses
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
+    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+- atom: grp.order.quotient-set
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
+    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+- atom: grp.order.transversal
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
+    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+legacy_target: grp.order.well-defined-map
+references:
+- grp.order.choice-formulations
+- grp.order.one-sided-inverses
+- grp.order.quotient-set
+- grp.order.transversal
+annotations:
+  uses_note:
+  - '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for
+    an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+  packaging:
+  - 'Direct: a construction, then a check that it does not depend on the choices made.'

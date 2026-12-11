@@ -1,0 +1,34 @@
+id: x.grp.products.semidirect-isomorphism-criterion.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $5^2 = 25 \equiv -1 \pmod{13}$, so $5$ has order $4$, and its powers are $5, 12, 8, 1$. The unit group modulo $13$ is cyclic of order $12$ and so has exactly four elements of order dividing $4$. So $t \in \lbrace 1, 5, 8, 12 \rbrace$.
+
+  (b) The subgroups generated are $\lbrace 1 \rbrace$, $\lbrace 1, 12 \rbrace$, and $\lbrace 1, 5, 12, 8 \rbrace$ for both $5$ and $8$. By part 3 of [[grp.products.count-semidirect-products]] there are three equivalence classes of actions: $\lbrace 1 \rbrace$, $\lbrace 12 \rbrace$, $\lbrace 5, 8 \rbrace$. The orders $13$ and $4$ are coprime and $4$ is a prime power, so by part 2 there are exactly three groups. (By hand: for $t = 1$ the group is abelian; by [[grp.products.semidirect-centre]] the centre has order $2$ for $t = 12$, namely $\lbrace (0, 0), (0, 2) \rbrace$, and order $1$ for $t = 5$.)
+
+  (c) $5 \cdot 8 = 40 \equiv 1$, so $8 = 5^{-1}$. Take $\alpha = \mathrm{id}$ and $\beta(j) = -j$. With $\varphi$ of multiplier $5$ and $\psi$ of multiplier $8$, $\psi_{\beta(j)} = 8^{-j} = 5^{j} = \varphi_j$, which is $(\mathrm{E})$. So $(x, j) \mapsto (x, -j)$ is an isomorphism $C_{13} \rtimes_5 C_4 \to C_{13} \rtimes_8 C_4$, by part 1 of [[grp.products.semidirect-isomorphism-criterion]].
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 569
+  last: 586
+solves: x.grp.products.semidirect-isomorphism-criterion.02
+techniques:
+- atom: tech.change-the-generator
+  citation: '[[tech.classify-actions-up-to-equivalence]], [[tech.change-the-generator]].'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.classify-actions-up-to-equivalence]], [[tech.change-the-generator]].'
+references:
+- grp.classification.order-4p
+- grp.products.count-semidirect-products
+- grp.products.eg-c5-by-c4-actions
+- grp.products.semidirect-centre
+- grp.products.semidirect-isomorphism-criterion
+- tech.change-the-generator
+- tech.classify-actions-up-to-equivalence
+annotations:
+  technique_note:
+  - '[[tech.classify-actions-up-to-equivalence]], [[tech.change-the-generator]].'
+  related_uses:
+  - The same three-way split for $C_5 \rtimes C_4$ is [[grp.products.eg-c5-by-c4-actions]]; for $C_p \rtimes
+    C_4$ in general see [[grp.classification.order-4p]].

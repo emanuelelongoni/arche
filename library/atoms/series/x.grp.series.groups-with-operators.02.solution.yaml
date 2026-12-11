@@ -1,0 +1,35 @@
+id: x.grp.series.groups-with-operators.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) One series, $V_4 > 1$, with one factor $V_4$; each element of $V_4$ acts on it as the identity, and $A_4$ permutes $a, b, c$ only cyclically, the $3$-cycles giving the two cyclic permutations. (b) One series, $V_4 > 1$, with one factor $V_4$; each element of $V_4$ acts on it as the identity, and $S_4$ induces all six permutations of $\lbrace a, b, c \rbrace$, a transposition such as $(1\,2)$ fixing one of them and exchanging the other two. (c) One series, $N > \langle r^2 \rangle > 1$, factors $C_2, C_2$, with every element of $D_4$ acting as the identity on both. (d) Two series, $\langle r \rangle > \langle r^2 \rangle > 1$ and $\langle r \rangle > \langle r^3 \rangle > 1$; in both, one factor is $C_2$ with every element of $D_6$ acting as the identity and the other is $C_3$ with $s$ acting as inversion and $r$ as the identity.
+
+  The series in (a), (b) and (c) are found in the pair and in [[grp.series.eg-v4-under-conjugation]]. For the actions in (a) and (b): $V_4$ is abelian, so conjugation by its elements is the identity on it. Each $c_g$ restricts to an automorphism of $V_4$ and so permutes the three elements of order $2$, giving a homomorphism from $S_4$ to the permutations of $\lbrace a, b, c \rbrace$ whose kernel contains $V_4$. Restricted to $A_4$, the kernel contains $V_4$, of index $3$ in $A_4$, so the image has at most $3$ elements; the $3$-cycle $(1\,2\,3)$ permutes $a, b, c$ cyclically (the pair); so $A_4$ gives exactly the three cyclic permutations. In $S_4$ also the transposition $(1\,2)$ occurs: it fixes $a = (1\,2)(3\,4)$, and it sends $b = (1\,3)(2\,4)$ to $(2\,3)(1\,4) = c$, so it exchanges $b$ and $c$. Composing this exchange of $b$ and $c$ with the two cyclic permutations of $\lbrace a, b, c \rbrace$ gives the other two transpositions of $\lbrace a, b, c \rbrace$, so $S_4$ induces all six permutations, and the kernel, of index $6$ in $S_4$, is exactly $V_4$. So $V_4$ is the same group in (a) and (b), but $S_4$ moves its elements in more ways than $A_4$ does.
+
+  (d) $\langle r \rangle \cong C_6$ is cyclic, so it has exactly one subgroup of each order $1, 2, 3, 6$ ([[grp.foundations.subgroups-of-cyclic]]). Conjugation by any $g \in D_6$ maps $\langle r \rangle$ onto itself, because it is normal, and maps a subgroup of order $d$ to a subgroup of order $d$; so every subgroup of $\langle r \rangle$ is a $G$-subgroup. Hence the $G$-composition series are the composition series of $C_6$: $\langle r \rangle > \langle r^2 \rangle > 1$ (factors of orders $2$ and $3$) and $\langle r \rangle > \langle r^3 \rangle > 1$ (factors of orders $3$ and $2$). Since $s r s^{-1} = r^{-1}$, $s$ acts on $\langle r^2 \rangle$ and on $\langle r \rangle / \langle r^3 \rangle$ by inversion, which is not the identity on a group of order $3$; on a group of order $2$ inversion is the identity. The rotations act as the identity, since $\langle r \rangle$ is abelian. So the two series have $G$-isomorphic factors matched crosswise, as the Jordan–Hölder theorem with operators requires.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 490
+  last: 509
+solves: x.grp.series.groups-with-operators.02
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (part (d): each subgroup of the cyclic group
+    $\langle r \rangle$ is the only one of its order, so it is characteristic in $\langle r \rangle$ and
+    therefore normal in $D_6$).'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.characteristic-subgroup
+- grp.series.eg-v4-under-conjugation
+- grp.sylow.counting
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] (part (d): each subgroup of the cyclic group $\langle
+    r \rangle$ is the only one of its order, so it is characteristic in $\langle r \rangle$ and therefore
+    normal in $D_6$).'
+  related_uses:
+  - The same step shows that the Sylow subgroup of a normal subgroup, when it is the only one, is normal
+    in the whole group ([[grp.sylow.counting]]); the centre and the derived subgroup of a normal subgroup
+    are normal for the same reason ([[grp.homs.characteristic-subgroup]]).

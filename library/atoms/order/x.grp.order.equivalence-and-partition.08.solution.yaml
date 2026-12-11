@@ -1,0 +1,33 @@
+id: x.grp.order.equivalence-and-partition.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Write $x \approx y$ for $x y^{-1} \in H$ and $\iota(x) = x^{-1}$. Since $x y^{-1} = (x^{-1})^{-1} (y^{-1})$, we have $x \approx y$ exactly when $\iota(x) \sim_H \iota(y)$. The three axioms for $\sim_H$, which hold by [[grp.order.equivalence-from-subset]], therefore hold for $\approx$: for instance, if $x \approx y$ and $y \approx z$ then $\iota(x) \sim_H \iota(y) \sim_H \iota(z)$, so $\iota(x) \sim_H \iota(z)$ and $x \approx z$. The class of $x$ is $\lbrace y : x y^{-1} \in H \rbrace$. As $H$ is closed under inverses, $x y^{-1} \in H$ exactly when $y x^{-1} \in H$, that is when $y = hx$ for some $h \in H$. So the class is $Hx$.
+
+  (b) By [[grp.order.equivalence-and-partition]], two partitions are equal exactly when the relations are equal, that is when every element has the same class under both: $xH = Hx$ for every $x$. If $xH = Hx$ for every $x$, multiplying on the right by $x^{-1}$ gives $xHx^{-1} = H$. Conversely, if $xHx^{-1} = H$ for every $x$, multiplying on the right by $x$ gives $xH = Hx$. So the partitions agree exactly when $H$ is normal ([[grp.cosets.normal-subgroup]]).
+
+  (c) Inversion $\iota$ is a bijection of $G$, and it carries the left coset $xH$ onto the right coset $Hx^{-1}$: $(xh)^{-1} = h^{-1} x^{-1}$, and $h^{-1}$ runs over $H$ as $h$ does. So $xH \mapsto Hx^{-1}$ sends the blocks of the first partition to blocks of the second; it is injective and surjective because $\iota$ is a bijection and carries the blocks of one partition onto the blocks of the other.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 622
+  last: 643
+solves: x.grp.order.equivalence-and-partition.08
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.left-right-bijection
+- grp.cosets.normal-subgroup
+- grp.order.eg-left-and-right-cosets-in-s3
+- grp.order.equivalence-and-partition
+- grp.order.equivalence-from-subset
+- grp.order.false-left-coset-to-right-coset
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - Part (c) is [[grp.cosets.left-right-bijection]], and the rule $xH \mapsto Hx$, which is not well defined,
+    is [[grp.order.false-left-coset-to-right-coset]]. The example [[grp.order.eg-left-and-right-cosets-in-s3]]
+    shows (b) failing for a subgroup of order $2$ in $S_3$.

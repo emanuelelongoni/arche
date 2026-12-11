@@ -1,0 +1,23 @@
+id: grp.free.generator-elimination
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (eliminating a generator).** Let $X$ be a set, $R$ a set of words in $X$, $x \in X$, and $w$ a word in $X \setminus \lbrace x \rbrace$ with $x^{-1} w \in R$. Put
+
+  $$R^{\ast} = \lbrace\, r[x := w] : r \in R,\ r \ne x^{-1}w \,\rbrace ,$$
+
+  a set of words in $X \setminus \lbrace x \rbrace$.
+
+  1. There is an isomorphism $\sigma \colon \langle X \mid R \rangle \to \langle X \setminus \lbrace x \rbrace \mid R^{\ast} \rangle$ with $\sigma(\bar y) = \bar y$ for $y \in X \setminus \lbrace x \rbrace$ and $\sigma(\bar x) = \bar w$. Its inverse sends $\bar y \mapsto \bar y$.
+  2. If $R$ is finite, then $\langle X \setminus \lbrace x \rbrace \mid R^{\ast} \rangle$ is obtained from $\langle X \mid R \rangle$ by at most $2(\lvert R \rvert - 1) + 1$ Tietze moves, and the composite of their move isomorphisms is $\sigma$.
+  3. *(A relator in which $x$ occurs exactly once.)* Suppose instead that some $r_0 \in R$ has the form $u\, x^{\varepsilon} v$ with $\varepsilon \in \lbrace 1, -1 \rbrace$ and $u$, $v$ words in $X \setminus \lbrace x \rbrace$. Put $w = u^{-1} v^{-1}$ if $\varepsilon = 1$, and $w = v u$ if $\varepsilon = -1$. Then $x^{-1} w$ is a consequence of $\lbrace r_0 \rbrace$ and $r_0$ is a consequence of $\lbrace x^{-1} w \rbrace$. So $\langle X \mid R \rangle = \langle X \mid (R \setminus \lbrace r_0 \rbrace) \cup \lbrace x^{-1} w \rbrace \rangle$ as quotients of $F(X)$, and statements 1 and 2 apply to the second presentation.
+  4. *(Renaming.)* Let $x'$ be a symbol not in $X$. Then there is an isomorphism from $\langle X \mid R \rangle$ to $\langle (X \setminus \lbrace x \rbrace) \cup \lbrace x' \rbrace \mid \lbrace r[x := x'] : r \in R \rbrace \rangle$ with $\bar x \mapsto \bar x'$ and $\bar y \mapsto \bar y$ for $y \ne x$; if $R$ is finite it is the composite of the move isomorphisms of a finite sequence of Tietze moves.
+
+  In words: a generator that some relator expresses through the others may be struck out, provided it is replaced by that expression in every other relator. A generator that occurs twice or more in every relator in which it occurs cannot be removed in this way ([[grp.free.false-any-generator-in-a-relator-can-be-eliminated]]).
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 171
+  last: 184
+references:
+- grp.free.false-any-generator-in-a-relator-can-be-eliminated

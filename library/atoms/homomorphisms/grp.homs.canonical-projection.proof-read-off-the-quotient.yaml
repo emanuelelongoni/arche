@@ -1,0 +1,35 @@
+id: grp.homs.canonical-projection.proof-read-off-the-quotient
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that the projection is a surjective homomorphism with kernel $N$.**
+
+  *Idea.* The product in $G/N$ was defined so that this map preserves products; the kernel is read off the criterion for a coset to equal $N$.
+
+  *Homomorphism.* For $a, b \in G$, $\pi(a)\pi(b) = (aN)(bN) = abN = \pi(ab)$, by the definition of the product in $G/N$ ([[grp.cosets.quotient-group]]).
+
+  *Surjective.* Every element of $G/N$ is a coset $aN$ for some $a \in G$, and $aN = \pi(a)$.
+
+  *Kernel.* The identity of $G/N$ is the coset $eN = N$. For $a \in G$, $aN = N$ holds if and only if $a \in N$, by the criterion for equality of cosets ([[grp.cosets.coset-equality]]): $aN = eN$ if and only if $e^{-1}a = a \in N$. So $\ker \pi = N$.
+
+  *Fibres.* For $a, b \in G$, $\pi(b) = \pi(a)$ means $bN = aN$, which holds if and only if $b \in aN$, again by [[grp.cosets.coset-equality]]. So the fibre over $aN$ is $aN$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 168
+  last: 183
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.homs.canonical-projection
+references:
+- grp.cosets.coset-equality
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - Direct. There is one idea here; no second proof is offered, since every step is a definition read
+    off.

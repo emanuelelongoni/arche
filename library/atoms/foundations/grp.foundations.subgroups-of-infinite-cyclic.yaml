@@ -1,0 +1,19 @@
+id: grp.foundations.subgroups-of-infinite-cyclic
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the subgroups of an infinite cyclic group).** Let $G = \langle g \rangle$ with $g$ of infinite order.
+
+  1. The subgroups of $G$ are the $\langle g^m \rangle$ for integers $m \ge 0$, and they are pairwise different: for $j, k \ge 0$, $\langle g^j \rangle = \langle g^k \rangle$ only if $j = k$. The subgroup $\langle g^0 \rangle$ is $\lbrace e \rbrace$; for $m \ge 1$, $\langle g^m \rangle$ is infinite cyclic, and so isomorphic to $G$.
+  2. For all integers $j, k$: $\langle g^j \rangle \subseteq \langle g^k \rangle$ if and only if $k \mid j$.
+  3. For $j, k \ge 0$:
+  $$\langle g^j \rangle \cap \langle g^k \rangle = \langle g^{\operatorname{lcm}(j, k)} \rangle, \qquad \langle g^j \rangle \vee \langle g^k \rangle = \langle g^{\gcd(j, k)} \rangle .$$
+  4. $m \mapsto \langle g^m \rangle$ is an order isomorphism from the non-negative integers ordered by divisibility onto $\operatorname{Sub}(G)$ ordered by reverse inclusion. Restricted to $m \ge 1$, it matches the positive integers under divisibility with the non-trivial subgroups under reverse inclusion. The trivial subgroup, the least element of $\operatorname{Sub}(G)$, corresponds to $0$, the greatest element for divisibility, since every integer divides $0$.
+
+  So the lattice of subgroups of an infinite cyclic group is the positive integers under divisibility, turned upside down, with one more element, the trivial subgroup, placed below all the others.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 163
+  last: 173
+references: []

@@ -1,0 +1,49 @@
+id: grp.classification.no-simple-of-order-120.proof-too-many-five-cycles
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B for order 120: a subgroup of index 3 holds every element of order 5.**
+
+  *Idea.* An element of order $5$ cannot move three points, so it fixes every coset of a subgroup of index $3$ and lies in that subgroup; but $A_6$ has more elements of order $5$ than $120$.
+
+  As in Proof A, a simple group of order $120$ gives a subgroup $G'$ of $A_6$ of index $3$, and $A_6$ acts on its three left cosets through a homomorphism $\theta : A_6 \to S_3$. Let $g \in A_6$ have order $5$. Then $\theta(g)^5 = \theta(g^5)$ is the identity, so the order of $\theta(g)$ divides $5$. Every element of $S_3$ has order $1$, $2$ or $3$, so $\theta(g)$ is the identity, and in particular $g$ fixes the coset $G'$: $g G' = G'$, so $g \in G'$. Thus $G'$ contains every element of order $5$ of $A_6$.
+
+  A permutation of six points has order $5$ exactly when it is a $5$-cycle, since the lengths of its cycles must have least common multiple $5$ and add up to $6$. There are $6 \cdot 4! = 144$ of them: $6$ choices of the fixed point and $4! = 24$ cyclic orders of the other five. A $5$-cycle is a product of four transpositions, so it is even ([[grp.permutations.sign]]), and all $144$ lie in $A_6$. But $|G'| = 120 < 144$. $\blacksquare$
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 224
+  last: 237
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+- atom: grp.classification.simple-order-filters
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+references:
+- grp.actions.coset-action
+- grp.classification.simple-order-filters
+- grp.cosets.lagrange
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- grp.sylow.counting
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.sign]].'
+  packaging:
+  - Contradiction.
+proves: grp.classification.no-simple-of-order-120

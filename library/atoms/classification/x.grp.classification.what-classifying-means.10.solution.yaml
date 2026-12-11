@@ -1,0 +1,27 @@
+id: x.grp.classification.what-classifying-means.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** "Since $\varphi$ is surjective, there is $g \in G$ with $\varphi(g) = h$."
+
+  The next line uses an element $g$ with $\varphi(g) = h$, and nothing so far provides one. The middle equality $\varphi(zg) = \varphi(gz)$ uses $z \in Z(G)$, and the two outer pairs use that $\varphi$ is a homomorphism. Surjectivity is the only property of $\varphi$ beyond being a homomorphism that the argument uses: for a homomorphism that is not surjective the conclusion can fail. The inclusion of $C_2$ into $S_3$ as $\lbrace e, (1\,2) \rbrace$ sends the centre of $C_2$, which is all of $C_2$, to a set that is not inside $Z(S_3) = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 541
+  last: 558
+solves: x.grp.classification.what-classifying-means.10
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.classification.standard-invariants.proof-carry-across
+- grp.homs.correspondence
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - This is part 5 of [[grp.classification.standard-invariants.proof-carry-across]]. The same step, choosing
+    a preimage because the map is onto, is used to show that the image of a normal subgroup under a surjective
+    homomorphism is normal ([[grp.homs.correspondence]]).

@@ -1,0 +1,36 @@
+id: x.grp.free.nielsen-schreier.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Twelve, and each gives a basis of four elements.
+
+  A Schreier transversal is $\lbrace \epsilon, t_1, t_2 \rbrace$ with $t_1$ of exponent sum $1$ and $t_2$ of exponent sum $2$ modulo $3$, closed under prefixes. The prefix of length $1$ of a non-empty member is a member, so at least one of $t_1, t_2$ is a single letter. The letters with exponent sum $1$ are $a, b$; those with exponent sum $-1$, which is $2$ modulo $3$, are $a^{-1}, b^{-1}$.
+
+  - *Both have length $1$:* $t_1 \in \lbrace a, b \rbrace$ and $t_2 \in \lbrace a^{-1}, b^{-1} \rbrace$, four transversals.
+  - *$t_1$ is a letter and $t_2$ is longer:* the proper prefixes of $t_2$ other than $\epsilon$ must equal $t_1$, so $t_2 = t_1 y$ with $y$ a letter of exponent sum $1$: $\lbrace \epsilon, a, a^2 \rbrace$, $\lbrace \epsilon, a, ab \rbrace$, $\lbrace \epsilon, b, ba \rbrace$, $\lbrace \epsilon, b, b^2 \rbrace$, four transversals.
+  - *$t_2$ is a letter and $t_1$ is longer:* $t_1 = t_2 y$ with $y$ a letter of exponent sum $-1$: $\lbrace \epsilon, a^{-1}, a^{-2} \rbrace$, $\lbrace \epsilon, a^{-1}, a^{-1}b^{-1} \rbrace$, $\lbrace \epsilon, b^{-1}, b^{-1}a^{-1} \rbrace$, $\lbrace \epsilon, b^{-1}, b^{-2} \rbrace$, four transversals.
+
+  For the size of the basis, count the pairs $(t, x)$ with $t \in T$ and $x \in \lbrace a, b \rbrace$: there are $6$. The basis consists of the $\gamma(t, x)$ with $tx \notin T$. A pair has $tx \in T$ in two ways: either the word $tx$ is reduced and is a member $t'$ of $T$, whose last letter is then $x$; or $t$ ends with $x^{-1}$, and $tx$ is the prefix of $t$ of length $\ell(t) - 1$. So each non-empty member $t'$ of $T$ accounts for exactly one such pair: the pair (longest proper prefix of $t'$, last letter of $t'$) if that last letter is $a$ or $b$, and the pair ($t'$, inverse of its last letter) if the last letter is $a^{-1}$ or $b^{-1}$. That is $2$ pairs, and $6 - 2 = 4$ basis elements, whichever transversal is used. This agrees with [[grp.free.rank]]: all free bases of $K$ have the same size.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 765
+  last: 786
+solves: x.grp.free.nielsen-schreier.06
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]; [[tech.rewrite-along-a-transversal]].'
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.count-by-successive-choices]]; [[tech.rewrite-along-a-transversal]].'
+references:
+- grp.free.false-schreier-transversal-has-shortest-representatives
+- grp.free.rank
+- grp.free.schreier-index-formula
+- tech.count-by-successive-choices
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]; [[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - The same count of pairs for any finite index is [[grp.free.schreier-index-formula]]; [[grp.free.false-schreier-transversal-has-shortest-representatives]]
+    uses one of the twelve.

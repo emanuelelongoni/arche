@@ -1,0 +1,18 @@
+id: grp.free.intersection-of-fg-subgroups
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the intersection of two finitely generated subgroups).** Let $(\Delta_1, v_1)$ and $(\Delta_2, v_2)$ be connected folded based $X$-graphs with subgroups $H_1$ and $H_2$. Their *product* $\Delta_1 \times \Delta_2$ is the $X$-graph whose vertices are the pairs $(u_1, u_2)$ of a vertex of each, and whose edges are the pairs $(e_1, e_2)$ of an edge of each with the same label $x$; the edge $(e_1, e_2)$ has label $x$, start $(\alpha(e_1), \alpha(e_2))$ and end $(\omega(e_1), \omega(e_2))$. Let $\Pi$ be the part of the product that can be reached from $(v_1, v_2)$: the vertices joined to $(v_1, v_2)$ by walks, and the edges between them.
+
+  1. $\Pi$ is a connected folded graph, and $L(\Pi, (v_1, v_2)) = H_1 \cap H_2$.
+  2. Hence if $H_1$ and $H_2$ are finitely generated subgroups of a free group, $H_1 \cap H_2$ is finitely generated; taking the cores for $\Delta_1$ and $\Delta_2$, its rank is $\lvert E(\Pi) \rvert - \lvert V(\Pi) \rvert + 1$, and $\Pi$ has at most $\lvert V(\Delta_1) \rvert \cdot \lvert V(\Delta_2) \rvert$ vertices.
+
+  The whole product need not be connected, and $\Pi$ need not be the core of $H_1 \cap H_2$: it can have edges that lie on no reduced closed walk at the base ([[grp.free.eg-fibre-product]], Exercise 9). Neither matters for statement 1. In groups that are not free the theorem fails ([[grp.free.false-intersections-of-fg-subgroups-in-any-group]]).
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 311
+  last: 318
+references:
+- grp.free.eg-fibre-product
+- grp.free.false-intersections-of-fg-subgroups-in-any-group

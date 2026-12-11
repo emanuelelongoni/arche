@@ -1,0 +1,44 @@
+id: grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B: fix a point and induct.**
+
+  *Idea.* One $3$-cycle brings the point $n$ back home; what is left is an even permutation of $n - 1$ points.
+
+  We prove, by induction on $n \ge 1$, that every even permutation of $\lbrace 1, \dots, n \rbrace$ is a product of at most $\max(n-2, 0)$ $3$-cycles.
+
+  *Base, $n \le 2$.* $S_1 = \lbrace e \rbrace$, and $S_2 = \lbrace e, (1\,2) \rbrace$ with $(1\,2)$ odd. So $A_1 = A_2 = \lbrace e \rbrace$, and $e$ is the empty product.
+
+  *Step.* Let $n \ge 3$ and $\sigma \in A_n$, and suppose the statement holds for $n - 1$. If $\sigma(n) = n$, put $\rho = e$. Otherwise let $m = \sigma(n) \ne n$, choose a point $k$ different from $m$ and $n$ (possible since $n \ge 3$), and put $\rho = (m\,n\,k)$, so that $\rho(m) = n$. In both cases $\tau = \rho\sigma$ satisfies $\tau(n) = \rho(\sigma(n)) = n$, and $\tau$ is even, as a product of two even permutations.
+
+  Let $\tau'$ be the permutation of $\lbrace 1, \dots, n-1 \rbrace$ that agrees with $\tau$ there; it is a permutation because $\tau$ maps $\lbrace 1, \dots, n-1 \rbrace$ onto itself, having fixed $n$. No pair $(i, n)$ with $i < n$ is an inversion of $\tau$ ([[grp.permutations.inversions]]), because $\tau(i) < n = \tau(n)$. So $\tau$ and $\tau'$ have the same inversions, and $\operatorname{sgn}(\tau') = \operatorname{sgn}(\tau) = 1$ by [[grp.permutations.sign-formulas]]. By the induction hypothesis $\tau'$ is a product of at most $\max(n-3, 0)$ $3$-cycles of $\lbrace 1, \dots, n-1 \rbrace$; extend each of them to $\lbrace 1, \dots, n \rbrace$ by fixing $n$, and the same product equals $\tau$. Finally $\sigma = \rho^{-1}\tau$, and $\rho^{-1}$ is $e$ or the $3$-cycle $(m\,k\,n)$. So $\sigma$ is a product of at most $\max(n - 3, 0) + 1 = n - 2$ $3$-cycles.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 277
+  last: 295
+cited_uses:
+- atom: grp.permutations.inversions
+  citation: '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]],
+    [[grp.permutations.sign-of-a-cycle]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]],
+    [[grp.permutations.sign-of-a-cycle]].'
+- atom: grp.permutations.sign-formulas
+  citation: '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]],
+    [[grp.permutations.sign-of-a-cycle]].'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]],
+    [[grp.permutations.sign-of-a-cycle]].'
+legacy_target: grp.permutations.an-generated-by-3-cycles
+references:
+- grp.permutations.inversions
+- grp.permutations.sign
+- grp.permutations.sign-formulas
+- grp.permutations.sign-of-a-cycle
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]], [[grp.permutations.sign-of-a-cycle]].'
+  packaging:
+  - Induction on $n$.

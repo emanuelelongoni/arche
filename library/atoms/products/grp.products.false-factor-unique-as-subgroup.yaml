@@ -1,0 +1,14 @@
+id: grp.products.false-factor-unique-as-subgroup
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "the second factor is determined as a subgroup by the first": if $L \le G \times H$ and the map $\mu : G \times L \to G \times H$, $\mu(g, l) = (g, e)\, l$, is an isomorphism, then $L = 1 \times H$.**
+
+  *Why it is tempting.* $L = 1 \times H$ does have this property, by part 3 of [[grp.products.factors-in-product]], and $L$ is forced up to isomorphism. Since $\mu$ is injective, $L$ meets $G \times 1$ only in $(e, e)$ (if $(x, e) \in L$ then $\mu(x^{-1}, (x, e)) = (e, e) = \mu(e, (e, e))$); since $\mu$ is onto, every $(e, h)$ is $(g, e)\, l$ for some $l \in L$, so $p_2(L) = H$. So $p_2$ restricted to $L$ is a bijective homomorphism onto $H$, and $L \cong H$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 540
+  last: 552
+references:
+- grp.products.factors-in-product

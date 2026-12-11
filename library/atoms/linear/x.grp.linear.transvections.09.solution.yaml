@@ -1,0 +1,33 @@
+id: x.grp.linear.transvections.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) All of $SL_2(\mathbb{F}_p)$. By part 1 of [[grp.linear.elementary-matrix-relations]], $E_{12}(1)^k = E_{12}(k)$, and as $k$ runs over $0, 1, \dots, p - 1$ the element $k \cdot 1$ runs over $\mathbb{F}_p$; so the subgroup contains every $E_{12}(c)$, and likewise every $E_{21}(c)$, which generate $SL_2(\mathbb{F}_p)$ ([[grp.linear.transvections-generate]]).
+
+  (b) The subgroup is $SL_2(\mathbb{F}_2)$ inside $SL_2(\mathbb{F}_4)$, and $SL_2(\mathbb{F}_3)$ inside $SL_2(\mathbb{F}_9)$. In $\mathbb{F}_{p^2}$ the matrices of determinant $1$ with entries in the prime field form a subgroup, closed under products and under inverses (the inverse has rows $(d, -b)$, $(-c, a)$); it contains the two generators, so it contains the subgroup they generate, and by (a) it is equal to it. The orders are $6$ in $60$ (index $10$) and $24$ in $9 \cdot 80 = 720$ (index $30$). In general the index is $p^2(p^4 - 1)/(p(p^2 - 1)) = p(p^2 + 1)$.
+
+  (c) The subgroup is $SL_2(\mathbb{Z})$: it is contained in $SL_2(\mathbb{Z})$, the matrices with integer entries, and contains it by [[grp.linear.sl2-over-the-integers]]. It has infinite index, since the matrices $E_{12}(1/k)$, $k \ge 1$, lie in distinct cosets: $E_{12}(1/k)^{-1} E_{12}(1/l) = E_{12}(1/l - 1/k)$ is not an integer matrix for $k \ne l$, as $0 < \lvert 1/l - 1/k \rvert < 1$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 658
+  last: 675
+solves: x.grp.linear.transvections.09
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] in (b) and (c): a subgroup that contains the generators contains
+    what they generate.'
+references:
+- grp.foundations.generated-subgroup
+- grp.free.psl2z-is-free-product
+- grp.linear.elementary-matrix-relations
+- grp.linear.false-two-transvections-generate-sl2
+- grp.linear.sl2-over-the-integers
+- grp.linear.transvections-generate
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] in (b) and (c): a subgroup that contains the generators contains what
+    they generate.'
+  related_uses:
+  - '[[grp.linear.false-two-transvections-generate-sl2]]; [[grp.foundations.generated-subgroup]]; [[grp.free.psl2z-is-free-product]].'

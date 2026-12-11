@@ -1,0 +1,41 @@
+id: x.grp.nilpotent.nilpotent-groups.02.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $C_2 \times D_8$, with the subgroup $\lbrace e \rbrace \times D_8$ and the quotient by $C_2 \times \lbrace e \rbrace$. (b) No and no: every proper subgroup and every proper quotient of $D_8$ has class at most $2$. (c) $\langle r \rangle$ and $D_8 / \langle r^2 \rangle$.
+
+  *What a marker accepts.* (a) Any group $G$ with a subgroup $H \ne G$ and a normal subgroup $N \ne \lbrace e \rbrace$ such that $G$, $H$ and $G/N$ all have class exactly $3$; the marker checks the three classes. For instance $C_3 \times D_8$ with $\lbrace e \rbrace \times D_8$ and the quotient by $C_3 \times \lbrace e \rbrace$ is accepted, by the same argument as below. (b) The two verdicts, both "no"; the reason is given below. (c) Any non-trivial abelian subgroup of $D_8$ other than $D_8$, together with any quotient $D_8/N$ with $N \ne D_8$ and $D_8/N$ abelian. These $N$ are exactly the normal subgroups containing $\gamma_2(D_8) = \langle r^2 \rangle$ other than $D_8$: $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. Each is non-trivial, so each quotient has class exactly $1$.
+
+  (a) $G = C_2 \times D_8$ has class $\max(1, 3) = 3$ by [[grp.nilpotent.closure-properties]]. The subgroup $\lbrace e \rbrace \times D_8$ is a copy of $D_8$, of class $3$. The map $(a, g) \mapsto g$ is a surjective homomorphism onto $D_8$ with kernel $C_2 \times \lbrace e \rbrace$, so the quotient by that kernel is isomorphic to $D_8$ ([[grp.homs.first-isomorphism]]), of class $3$.
+
+  (b) *Subgroups.* A proper subgroup of $D_8$ has order $1$, $2$, $4$ or $8$, by Lagrange's theorem ([[grp.cosets.lagrange]]). Groups of order $1$, $2$ and $4$ are abelian, and a group of order $8$ is abelian or isomorphic to $D_4$ or $Q_8$ ([[grp.classification.order-8]]), which have class $2$. So every proper subgroup has class at most $2$.
+
+  *Quotients.* Let $N$ be a non-trivial normal subgroup. By [[grp.nilpotent.normal-meets-centre]], $N \cap Z(D_8) \ne \lbrace e \rbrace$. The centre is $\langle r^4 \rangle$, of order $2$, so $r^4 \in N$. By [[grp.homs.third-isomorphism]], $D_8/N$ is isomorphic to a quotient of $D_8/\langle r^4 \rangle$, which has order $8$ and so class at most $2$, as just shown. By [[grp.nilpotent.closure-properties]], part 2, $D_8/N$ has class at most $2$.
+
+  (c) $\langle r \rangle$ is cyclic of order $8$, so of class $1$. $D_8/\langle r^2 \rangle$ has order $4$, so is abelian, and it is not trivial; its class is $1$.
+
+  So a group can have the same class as some proper subgroup and some proper quotient, but need not. In $D_8$ the whole of the third step of the lower series, $\gamma_3 = \langle r^4 \rangle$, sits in every non-trivial normal subgroup, and every proper subgroup is too small to contain a group of class $3$.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 488
+  last: 515
+solves: x.grp.nilpotent.nilpotent-groups.02
+techniques: []
+references:
+- grp.classification.order-8
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.third-isomorphism
+- grp.nilpotent.class-bound-for-p-groups
+- grp.nilpotent.closure-properties
+- grp.nilpotent.maximal-class
+- grp.nilpotent.normal-meets-centre
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies the closure theorem; part (b) bounds subgroups by their order
+    and sends every quotient through the quotient by the centre, using [[grp.nilpotent.normal-meets-centre]].
+  related_uses:
+  - That the class of a group of order $p^n$, for $n \ge 2$, is at most $n - 1$ is [[grp.nilpotent.class-bound-for-p-groups]];
+    it explains (b) at once, since a proper subgroup or quotient of $D_8$ has order at most $8$. Groups
+    of order $p^n$ and class $n - 1$ are [[grp.nilpotent.maximal-class]].

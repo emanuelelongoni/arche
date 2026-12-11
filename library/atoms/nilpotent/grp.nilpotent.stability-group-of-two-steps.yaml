@@ -1,0 +1,24 @@
+id: grp.nilpotent.stability-group-of-two-steps
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the stability group of two steps).** Let $N$ be a normal subgroup of a group $G$, and let $A = \mathrm{St}(G \ge N \ge 1)$: the automorphisms $a$ of $G$ with $a(m) = m$ for every $m \in N$ and $a(g) \in gN$ for every $g \in G$.
+
+  The centre $Z(N)$ is normal in $G$, and $N$ commutes with it elementwise, so $G/N$ acts on $Z(N)$ by $(gN) \cdot z = g z g^{-1}$. A *crossed homomorphism* from $G/N$ to $Z(N)$ is a map $d$ with
+
+  $$d(xy) = d(x) \cdot \bigl(x \cdot d(y)\bigr) \qquad \text{for all } x, y \in G/N .$$
+
+  The crossed homomorphisms form an abelian group $\mathrm{Cr}(G/N, Z(N))$ under pointwise multiplication. Then:
+
+  1. For $a \in A$ the rule $d_a(gN) = a(g) g^{-1}$ is well defined, takes values in $Z(N)$ and is a crossed homomorphism.
+  2. The map $a \mapsto d_a$ is an isomorphism of groups from $A$ onto $\mathrm{Cr}(G/N, Z(N))$; its inverse sends $d$ to the automorphism $g \mapsto d(gN)\, g$. In particular $A$ is abelian.
+  3. If $N \le Z(G)$, the action is trivial, the crossed homomorphisms are the homomorphisms, and $A \cong \mathrm{Hom}(G/N, N)$.
+
+  Without $N \le Z(G)$ part 3 fails ([[grp.nilpotent.false-two-steps-are-homomorphisms]]).
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 152
+  last: 166
+references:
+- grp.nilpotent.false-two-steps-are-homomorphisms

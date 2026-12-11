@@ -1,0 +1,16 @@
+id: grp.free.false-terminating-rewriting-has-unique-normal-forms.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  The rules $a\, b \to a$ and $b\, a \to b$ terminate, and $a\, b\, a$ has the two irreducible forms $a\, a$ and $a$ ([[grp.free.eg-systems-without-unique-forms]]).
+
+  *Where the argument fails.* In the proof of [[grp.free.confluence-lemma]], at the step that joins the two first results $u_1 = a\, a$ and $u_2 = a\, b$ to a common $s$. No such $s$ exists. In Proof B of uniqueness the corresponding step is the overlap case, where $y\, y^{-1} y$ gives the same word whichever pair is deleted; here the overlap $a\, b\, a$ gives two different words.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 446
+  last: 454
+refutes: grp.free.false-terminating-rewriting-has-unique-normal-forms
+references:
+- grp.free.confluence-lemma
+- grp.free.eg-systems-without-unique-forms

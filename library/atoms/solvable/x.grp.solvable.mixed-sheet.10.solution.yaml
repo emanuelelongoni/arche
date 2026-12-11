@@ -1,0 +1,31 @@
+id: x.grp.solvable.mixed-sheet.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** d, g, b, h, e, a. Lines c and f do not belong.
+
+  Line d lists the cases; g settles the first, and b opens the second with "Otherwise", so it follows g. Line h defines $K$, which e and a use; e computes $|K|$, and a concludes. Line c is false: every divisor of $27$ is odd, so every one is congruent to $1$ modulo $2$, and the count says nothing. Line f assumes what is not known: nothing says $G$ is simple, and the point of h is that $K \ne 1$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 470
+  last: 494
+solves: x.grp.solvable.mixed-sheet.10
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.sylow.no-simple-below-60
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+- x.grp.solvable.mixed-sheet.05
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[x.grp.solvable.mixed-sheet.05]]; [[grp.sylow.no-simple-below-60]].'

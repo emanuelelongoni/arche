@@ -1,0 +1,31 @@
+id: x.grp.cosets.product-of-subgroups.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Suppose $H \cap K = \lbrace e \rbrace$ and $hk = h'k'$ with $h, h' \in H$, $k, k' \in K$. Multiplying on the left by $h'^{-1}$ and on the right by $k^{-1}$ gives $h'^{-1} h = k' k^{-1}$. The left side lies in $H$ and the right side in $K$, so both lie in $H \cap K = \lbrace e \rbrace$. Hence $h = h'$ and $k = k'$.
+
+  Conversely, suppose $x \in H \cap K$ with $x \ne e$. Then $e = e \cdot e$ and $e = x \cdot x^{-1}$, with $x \in H$ and $x^{-1} \in K$, are two different factorisations of $e$, since their first factors $e$ and $x$ differ. So the factorisation is not unique.
+
+  (b) The map $(h, k) \mapsto hk$ from $H \times K$ to $HK$ is onto. Unique factorisation says it is injective, so it holds exactly when the map is a bijection. For finite sets, an onto map is a bijection exactly when the two sets have the same size, here when $|HK| = |H \times K| = |H| \cdot |K|$. $\blacksquare$
+
+  Both parts can also be read off [[grp.cosets.product-fibres]]: each element of $HK$ has exactly $|H \cap K|$ factorisations.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 614
+  last: 636
+solves: x.grp.cosets.product-of-subgroups.10
+techniques: []
+references:
+- grp.cosets.product-fibres
+- grp.cosets.product-set
+- grp.products.internal-direct-product
+- grp.products.internal-semidirect-product
+annotations:
+  technique_note:
+  - None from the registry. Part (a) moves the two factorisations to one side, and part (b) compares the
+    sizes of the two ends of an onto map.
+  related_uses:
+  - Unique factorisation with $G = HK$ is the "exact factorisation" of [[grp.cosets.product-set]]; with
+    both factors normal it is the internal direct product [[grp.products.internal-direct-product]], and
+    with one factor normal the internal semidirect product [[grp.products.internal-semidirect-product]].

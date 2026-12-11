@@ -1,0 +1,31 @@
+id: x.grp.actions.orbit-counting.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $|X| = 5$. One example: $S_3$ acting on the three points $1, 2, 3$ and, separately, on the two left cosets of $A_3$ by left multiplication.
+
+  *The example works.* Each orbit has more than one point, so no point is fixed by all of $S_3$. Each transposition fixes one of $1, 2, 3$. The identity fixes everything. A $3$-cycle $g$ lies in the normal subgroup $A_3$, so $g a A_3 = a (a^{-1} g a) A_3 = a A_3$ for every $a$: it fixes both cosets.
+
+  *No smaller set will do.* Suppose $G$ acts on $X$ with both properties. Then $X$ is not empty, since $e$ fixes a point. If the action were transitive, then $|X| \ge 2$ (a single point is fixed by the whole group) and [[grp.actions.derangement-exists]] would give an element with no fixed point. So there are at least two orbits, and none of them is a single point, else that point would be fixed by all of $G$. Hence $|X| \ge 4$, and if $|X| = 4$ there are exactly two orbits $O_1, O_2$, each with two points.
+
+  Suppose $|X| = 4$. For $i = 1, 2$ let $K_i$ be the set of elements that fix both points of $O_i$. Each element permutes $O_i$ ([[grp.actions.decomposition-into-transitive-actions]]), so it either fixes both its points or swaps them; and an element that fixes one point of $O_i$ fixes the other too. So $K_i$ is the kernel of the homomorphism from $G$ to the permutations of $O_i$, a subgroup, and $K_i \ne G$ because $O_i$ is an orbit with two points. Every element fixes some point, so $G = K_1 \cup K_2$. But a group is never the union of two proper subgroups: choose $a \in K_1$ outside $K_2$ and $b \in K_2$ outside $K_1$ (if $K_1 \subseteq K_2$, then $G = K_2$, which is false, and likewise the other way). If $ab \in K_1$ then $b = a^{-1}(ab) \in K_1$; if $ab \in K_2$ then $a = (ab) b^{-1} \in K_2$; both are false, so $ab$ lies in neither. This contradiction shows $|X| \ge 5$.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 811
+  last: 830
+solves: x.grp.actions.orbit-counting.14
+techniques: []
+references:
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.derangement-exists
+- grp.actions.false-equal-fixed-point-counts-isomorphic
+- grp.actions.false-no-common-fixed-point-gives-a-derangement
+annotations:
+  technique_note:
+  - None from the registry. The example is built from two coset actions, and the bound combines [[grp.actions.derangement-exists]]
+    with the fact that a group is not the union of two proper subgroups.
+  related_uses:
+  - '[[grp.actions.false-no-common-fixed-point-gives-a-derangement]], where the Klein four-group needs
+    six points ([[grp.actions.false-equal-fixed-point-counts-isomorphic]]); the cyclic case, where no
+    such action exists because a generator fixing a point means the whole group fixes it.'

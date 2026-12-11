@@ -1,0 +1,24 @@
+id: x.grp.solvable.schur-zassenhaus.11
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 11.** Here is a "proof" of a false claim. Find the one wrong step and say why it is wrong.
+
+  *Claim.* Every abelian normal subgroup $N$ of a finite group $G$ has a complement.
+
+  1. Let $Q = G/N$ and $m = |Q|$. For each $x \in Q$ choose $s(x) \in x$, put $f(x,y) = s(x)s(y)s(xy)^{-1} \in N$, and for $n \in N$ put $x \cdot n = s(x)\, n\, s(x)^{-1}$.
+  2. Evaluating $s(x)s(y)s(z)$ in two ways gives $f(x,y)\, f(xy,z) = (x \cdot f(y,z))\, f(x,yz)$ for all $x, y, z \in Q$.
+  3. Put $d(x) = \prod_{z \in Q} f(x,z)$. Multiplying the identity of step 2 over all $z \in Q$ gives $f(x,y)^m = (x \cdot d(y))\, d(x)\, d(xy)^{-1}$.
+  4. In a finite abelian group every element has exactly one $m$-th root; let $u(x)$ be the $m$-th root of $d(x)$ in $N$.
+  5. Then $f(x,y) = (x \cdot u(y))\, u(x)\, u(xy)^{-1}$, because both sides have the same $m$-th power.
+  6. So $t(x) = u(x)^{-1} s(x)$ satisfies $t(x)t(y) = t(xy)$, and $t(Q)$ is a complement of $N$.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 750
+  last: 776
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

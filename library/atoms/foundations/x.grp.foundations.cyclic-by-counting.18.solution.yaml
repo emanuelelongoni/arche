@@ -1,0 +1,43 @@
+id: x.grp.foundations.cyclic-by-counting.18.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $s(8) = 4$: $1, 3, 5, 7$. $s(12) = 4$: $1, 5, 7, 11$. $s(15) = 4$: $1, 4, 11, 14$. $s(24) = 8$: $1, 5, 7, 11, 13, 17, 19, 23$.
+  (b) $s(p^k) = 2$ for $p$ odd. $s(2) = 1$, $s(4) = 2$, and $s(2^k) = 4$ for $k \ge 3$.
+  (c) If $n = 2^a m$ with $m$ odd and $r$ distinct primes dividing $m$, then $s(n) = 2^r \cdot s(2^a)$, with $s(1) = 1$.
+  (d) Exactly for $n = 1, 2, 4$, $n = p^k$ and $n = 2p^k$ with $p$ an odd prime. For every other $n$ the unit group is not cyclic.
+
+  (b) *Odd $p$.* Let $p^k$ divide $(x - 1)(x + 1)$. The two factors differ by $2$, and $p$ is odd, so $p$ does not divide both. Hence all $k$ factors $p$ of the product lie in one of them: $p^k$ divides $x - 1$ or $x + 1$, and $x \equiv \pm 1$. These two classes are different because $p^k > 2$, and both are solutions.
+
+  *$p = 2$.* Mod $2$ the only unit is $1$. Mod $4$ both $1$ and $3$ are solutions. Let $k \ge 3$ and let $x$ be odd (an even $x$ is not a solution). Then $x - 1$ and $x + 1$ are consecutive even numbers, so exactly one of them is divisible by $4$ and the other is $2$ times an odd number. Therefore $2^k$ divides $(x - 1)(x + 1)$ exactly when $2^{k-1}$ divides the factor that is divisible by $4$; and since $2^{k-1} \ge 4$, this happens exactly when $2^{k-1}$ divides $x - 1$ or $x + 1$. So the solutions are the $x$ with $x \equiv \pm 1 \pmod{2^{k-1}}$, which mod $2^k$ are the four classes $1$, $2^{k-1} + 1$, $-1$, $2^{k-1} - 1$. They are different because $2^{k-1} \ge 4$.
+
+  (c) Let $n = n_1 n_2$ with $\gcd(n_1, n_2) = 1$. Then $n$ divides $x^2 - 1$ exactly when $n_1$ and $n_2$ both do (coprime divisors multiply). The classes mod $n$ correspond one to one to the pairs (class mod $n_1$, class mod $n_2$) ([[grp.products.crt]]), so the solutions mod $n$ correspond to the pairs of a solution mod $n_1$ and a solution mod $n_2$: $s(n) = s(n_1)\, s(n_2)$. Splitting $n$ into its prime powers and using (b) gives the formula. Check: $s(24) = s(8)\, s(3) = 4 \cdot 2$ and $s(15) = s(3)\, s(5) = 4$.
+
+  (d) $s(n) = 2^r s(2^a) \le 2$ exactly when $r = 0$ and $a \le 2$, or $r = 1$ and $a \le 1$: that is, $n = 1, 2, 4$, $p^k$ or $2p^k$. A solution of $x^2 \equiv 1$ is a unit, so $s(n) = |R_2((\mathbb{Z}/n)^\times)|$. If $s(n) > 2$ the unit group is not cyclic, by the implication from 1 to 3 of [[grp.foundations.cyclic-by-counting]]. The count for $d = 2$ alone does not prove the converse ([[grp.foundations.false-prime-exponents-suffice]]); that the unit group is cyclic for the listed $n$ is true, and is proved for $p^k$ in Exercise 21 and in general in [[grp.homs.cyclic-unit-groups]].
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 919
+  last: 948
+solves: x.grp.foundations.cyclic-by-counting.18
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into
+    its parts for each prime; here it is the modulus that is split, and the count is made for each prime
+    power and the results multiplied.'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.false-prime-exponents-suffice
+- grp.foundations.totient-multiplicative.proof-residue-pairs
+- grp.homs.cyclic-unit-groups
+- grp.products.crt
+- grp.products.crt-units
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts
+    for each prime; here it is the modulus that is split, and the count is made for each prime power and
+    the results multiplied.'
+  related_uses:
+  - '[[grp.products.crt-units]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]], where
+    the same correspondence counts the units; Exercise 6.'

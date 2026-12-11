@@ -1,0 +1,32 @@
+id: x.grp.free.ping-pong.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **The missing step.** Choose an integer $t$ with $t \ne 0$ and $t \ne -n_1$ (for instance $t = 1$ if $n_1 \ne -1$, and $t = -1$ if $n_1 = -1$). The word
+
+  $$w' = x^{t + n_1}\, y^{m_1} \cdots x^{n_k}\, y^{m_k}\, x^{-t}$$
+
+  has all exponents non-zero and alternating symbols, so it is reduced, and it begins and ends with a power of $x$. As elements of the free group, $w' = x^t w x^{-t}$, so the value of $w'$ is $g^t\, \underline{w}\, g^{-t}$. By Case 1 the value of $w'$ is not $e$. If $\underline{w}$ were $e$, then $g^t \underline{w} g^{-t} = e$.
+
+  Both conditions on $t$ are needed. With $t = 0$ nothing changes. With $t = -n_1$ the first block disappears and the new word $y^{m_1} \cdots y^{m_k} x^{n_1}$ begins with a power of $y$ and ends with a power of $x$: still not Case 1. Conjugating by a power of $h$ instead leads to the mirror image of the same difficulty. Case 4 is correct as it stands: the inverse of a reduced word is reduced, with the blocks in the opposite order.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 870
+  last: 895
+solves: x.grp.free.ping-pong.06
+techniques:
+- atom: tech.conjugate-to-a-convenient-form
+  citation: '[[tech.conjugate-to-a-convenient-form]].'
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.ping-pong
+- grp.free.ping-pong-for-free-products
+- tech.conjugate-to-a-convenient-form
+annotations:
+  technique_note:
+  - '[[tech.conjugate-to-a-convenient-form]].'
+  related_uses:
+  - Step 3 of the proof of [[grp.free.ping-pong]]; case (iii) of the proof of [[grp.free.ping-pong-for-free-products]],
+    where the element to conjugate by must avoid $e$ and $x_1^{-1}$ and may not exist; and [[grp.free.cyclically-reduced-word]],
+    where conjugation is used in the opposite direction, to make the two ends of a word differ.

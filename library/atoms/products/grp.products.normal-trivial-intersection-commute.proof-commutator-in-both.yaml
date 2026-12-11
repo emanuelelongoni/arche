@@ -1,0 +1,31 @@
+id: grp.products.normal-trivial-intersection-commute.proof-commutator-in-both
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that normal subgroups meeting only in $e$ commute.**
+
+  *Idea.* The commutator $h k h^{-1} k^{-1}$ can be bracketed in two ways, one showing that it lies in $H$ and the other that it lies in $K$.
+
+  Let $h \in H$, $k \in K$, and put $c = h k h^{-1} k^{-1}$.
+
+  Bracket it as $c = h \cdot (k h^{-1} k^{-1})$. The element $k h^{-1} k^{-1}$ is a conjugate of $h^{-1} \in H$, and $H$ is normal, so $k h^{-1} k^{-1} \in H$. So $c$ is a product of two elements of $H$, and $c \in H$.
+
+  Bracket it as $c = (h k h^{-1}) \cdot k^{-1}$. The element $h k h^{-1}$ is a conjugate of $k \in K$, and $K$ is normal, so $h k h^{-1} \in K$. So $c$ is a product of two elements of $K$, and $c \in K$.
+
+  Hence $c \in H \cap K = \lbrace e \rbrace$, so $h k h^{-1} k^{-1} = e$; multiplying on the right by $k h$ gives $hk = kh$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 244
+  last: 259
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]].'
+legacy_target: grp.products.normal-trivial-intersection-commute
+references:
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

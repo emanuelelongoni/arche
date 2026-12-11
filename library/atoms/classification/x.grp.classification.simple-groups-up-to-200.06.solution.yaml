@@ -1,0 +1,31 @@
+id: x.grp.classification.simple-groups-up-to-200.06.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** E, C, L, A, F, J, D. Lines B and H do not belong.
+
+  E sets up the contradiction and must come first. L says "in the same way", so it follows the line it copies, C. A uses the numbers $8$ and $56$ from C and L. F subtracts the counts of A. J uses the $8$ elements of F, and D draws the conclusion from J. So the order is forced.
+
+  B is false: every divisor of $35$ is odd, so $5$, $7$ and $35$ are all congruent to $1$ modulo $2$, and the Sylow theorems allow $n_2 \in \lbrace 1, 5, 7, 35 \rbrace$. The proof shows $n_2 = 1$ only at the end, by counting. H is false: $8!/2 = 20160 = 72 \cdot 280$, so $280$ does divide $8!/2$, and the action on the eight Sylow $7$-subgroups could be faithful as far as orders go.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 479
+  last: 506
+solves: x.grp.classification.simple-groups-up-to-200.06
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+references:
+- grp.classification.order-30.proof-by-counting
+- grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The same two moves remove orders $105$ and $132$ in [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]],
+    and order $30$ in [[grp.classification.order-30.proof-by-counting]].

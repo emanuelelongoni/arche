@@ -1,0 +1,38 @@
+id: x.grp.products.homs-and-automorphisms-of-products.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $8$. (b) $4$. (c) $10$.
+
+  All three use [[grp.products.homs-out-of-product]]: a homomorphism out of a product is a pair of homomorphisms out of the factors with commuting images.
+
+  (a) The target is abelian, so every pair counts. A homomorphism $C_4 \to C_4$ sends a generator to any of the $4$ elements, and a homomorphism $C_2 \to C_4$ sends a generator to an element $v$ with $2v = 0$, that is $v \in \lbrace 0, 2 \rbrace$ ([[grp.homs.homs-between-cyclic]]). So there are $4 \cdot 2 = 8$, namely $(s, t) \mapsto su + tv$ with $u \in \mathbb{Z}/4$ and $v \in \lbrace 0, 2 \rbrace$.
+
+  (b) Again every pair counts. There are two homomorphisms $S_3 \to C_2$, the trivial one and the sign. Indeed a homomorphism $f : S_3 \to C_2$ sends each $3$-cycle, of order $3$, to an element whose order divides both $3$ and $2$, so to $0$; and $f$ is fixed by its values on the generators $(1\,2)$ and $(1\,2\,3)$ ([[grp.homs.determined-on-generators]]), so by $f((1\,2)) \in \lbrace 0, 1 \rbrace$. Both values occur: $0$ gives the trivial map and $1$ the sign. There are also two homomorphisms $C_2 \to C_2$. So there are $4$: $(g, c) \mapsto \epsilon \operatorname{sgn}(g) + \delta c$ with $\epsilon, \delta \in \lbrace 0, 1 \rbrace$, written additively in $C_2$.
+
+  (c) A homomorphism $C_2 \to S_3$ is fixed by the image $x$ of the generator, which must satisfy $x^2 = e$: $x$ is $e$ or one of the three transpositions. So pairs of homomorphisms are pairs $(x, y)$ of such elements, and the condition is $xy = yx$. If $x = e$ or $y = e$ the pair commutes: $4 + 4 - 1 = 7$ pairs. If both are transpositions, they commute only when equal, because two different transpositions share exactly one point and their product is a $3$-cycle in one order and its inverse in the other; for example $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$. That gives $3$ more. Total $10$: the trivial homomorphism, and for each transposition $t$ the three homomorphisms onto $\lbrace e, t \rbrace$, given by $(x, y) = (t, e)$, $(e, t)$ and $(t, t)$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 594
+  last: 615
+solves: x.grp.products.homs-and-automorphisms-of-products.02
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: in (a) and (c) each homomorphism out of a cyclic
+    factor was listed by the possible images of its generator, and in (b) the homomorphisms $S_3 \to C_2$
+    were fixed by the images of two generators.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.determined-on-generators
+- grp.homs.homs-between-cyclic
+- grp.products.homs-out-of-product
+- grp.zoo.q8
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: in (a) and (c) each homomorphism out of a cyclic factor
+    was listed by the possible images of its generator, and in (b) the homomorphisms $S_3 \to C_2$ were
+    fixed by the images of two generators.'
+  related_uses:
+  - '[[grp.homs.aut-of-cyclic]]; [[grp.zoo.q8]]; Exercise 4 of this lesson.'

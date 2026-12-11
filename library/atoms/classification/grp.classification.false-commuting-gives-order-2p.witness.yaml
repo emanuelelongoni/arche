@@ -1,0 +1,15 @@
+id: grp.classification.false-commuting-gives-order-2p.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $p = 2$, in $V_4 = C_2 \times C_2$: $a = (1, 0)$ and $b = (0, 1)$ commute and both have order $2$, but $ab = (1, 1)$ has order $2$, not $4$.
+
+  *Where the argument fails.* The order of a product of commuting elements is the product of their orders only when the orders are coprime ([[grp.foundations.commuting-coprime-orders]]); $2$ and $2$ are not. For $p = 2$ the dichotomy $t \equiv \pm 1$ also collapses, because $1 \equiv -1 \pmod 2$. The conclusion of the theorem happens to survive, since the groups of order $4$ are $C_4$ and $V_4$, and $V_4$ is what the dihedral construction gives for $n = 2$; but the proof does not reach it.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 406
+  last: 414
+refutes: grp.classification.false-commuting-gives-order-2p
+references:
+- grp.foundations.commuting-coprime-orders

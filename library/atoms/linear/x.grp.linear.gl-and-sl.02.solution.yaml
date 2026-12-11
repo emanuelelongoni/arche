@@ -1,0 +1,34 @@
+id: x.grp.linear.gl-and-sl.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Yes. Sums and negatives of lower triangular matrices are lower triangular and $0$ is lower triangular, so $\mathcal{L}_n$ is a subgroup of $(M_n(\mathbb{R}), +)$. Listing the $n(n+1)/2$ entries on or below the diagonal shows $(\mathcal{L}_n, +) \cong (\mathbb{R}^{n(n+1)/2}, +)$.
+
+  (b) No. $\mathcal{L}_n$ is closed under multiplication: a matrix is lower triangular exactly when its transpose is upper triangular, and $(AA')^T = A'^TA^T$ is a product of upper triangular matrices, hence upper triangular (multiply out: $(CC')_{ij} = \sum_k c_{ik}c'_{kj}$ and for $i > j$ every term has $k < i$ or $k > j$, so it vanishes). It contains $I$, and multiplication is associative. But the zero matrix lies in $\mathcal{L}_n$ and has no inverse.
+
+  (c) The invertible members are, by definition, $G = B_n^-(\mathbb{R})$, a subgroup of $GL_n(\mathbb{R})$ by [[grp.linear.triangular-and-diagonal-groups]]. It is not equal to $B_n(\mathbb{R})$: for $n \ge 2$, $E_{21}(1)$ lies in $G$ and not in $B_n(\mathbb{R})$. Their intersection is $T_n(\mathbb{R})$.
+
+  It is isomorphic to $B_n(\mathbb{R})$, and in fact conjugate to it inside $GL_n(\mathbb{R})$. Let $w_0$ be the permutation matrix with $w_0 e_j = e_{n+1-j}$; it satisfies $w_0^2 = I$. The $(i, j)$ entry of $w_0 A w_0^{-1}$ is $a_{n+1-i,\,n+1-j}$, because $w_0 A w_0^{-1} e_j = w_0 A e_{n+1-j}$ is column $n + 1 - j$ of $A$ read from the bottom up. If $A$ is lower triangular then $a_{n+1-i,\,n+1-j} = 0$ whenever $n + 1 - i < n + 1 - j$, that is whenever $i > j$; so $w_0 A w_0^{-1}$ is upper triangular. Hence $\varphi(A) = w_0 A w_0^{-1}$ maps $G$ into $B_n(\mathbb{R})$, and the same argument with the roles of upper and lower exchanged shows it maps $B_n(\mathbb{R})$ into $G$. Conjugation by $w_0$ is a homomorphism, $\varphi(AA') = w_0 A w_0^{-1} w_0 A' w_0^{-1} = \varphi(A)\varphi(A')$, and it is its own inverse. So $\varphi : G \to B_n(\mathbb{R})$ is an isomorphism, and $w_0 B_n^-(\mathbb{R}) w_0^{-1} = B_n(\mathbb{R})$.
+
+  So every statement proved in this lesson for $B_n$ and $U_n$ holds for the lower triangular versions, carried across by $\varphi$: for instance the lower unitriangular matrices form a normal subgroup of $B_n^-(\mathbb{R})$ with quotient $(\mathbb{R}^\ast)^n$. A second isomorphism is $A \mapsto (A^T)^{-1}$ (Exercise 14); it is not conjugation by an element of $GL_n(\mathbb{R})$, since it inverts determinants and conjugation keeps them. $\blacksquare$
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 444
+  last: 469
+solves: x.grp.linear.gl-and-sl.02
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.linear.bruhat
+- grp.linear.false-triangular-normal-in-gl
+- grp.linear.triangular-and-diagonal-groups
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same conjugation by $w_0$ is the witness of [[grp.linear.false-triangular-normal-in-gl]]. Exercise
+    8 reaches the conjugacy of $B_n$ and $B_n^-$ again by reading each as the stabiliser of a flag. In
+    [[grp.linear.bruhat]], $w_0$ is the longest element of the copy of $S_n$ inside $GL_n(F)$.

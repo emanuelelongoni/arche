@@ -1,0 +1,14 @@
+id: grp.order.false-maximal-is-greatest.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  The smallest witness is a set with two elements $p, q$ and the partial order in which only $p \le p$ and $q \le q$ hold. Both elements are maximal and neither is greatest. Among groups: the proper subgroups of $V_4 = \lbrace e, a, b, ab \rbrace$ are $\lbrace e \rbrace$, $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$. The last three are maximal, since the only subgroup strictly containing any of them is $V_4$, which has order $4$ while proper subgroups have order $1$ or $2$ by Lagrange's theorem; none contains another, so none is greatest. No other group of order at most $4$ will do. A group of order $1$, $2$ or $3$ has at most one proper subgroup, the trivial one, by Lagrange's theorem. A group of order $4$ with an element $c$ of order $4$ is $C_4 = \langle c \rangle$, and its proper subgroups form a chain, $\lbrace e \rbrace \subseteq \langle c^2 \rangle$. A group of order $4$ with no element of order $4$ is a copy of $V_4$. Each of its elements has order dividing $4$, by Lagrange's theorem, so each element other than $e$ has order $2$ and is its own inverse; then for any two elements $x, y$, $xy = (xy)^{-1} = y^{-1} x^{-1} = yx$, so the group is abelian. Take distinct elements $a, b$ other than $e$. Then $ab$ is not $e$ (else $b = a^{-1} = a$), not $a$ (else $b = e$) and not $b$ (else $a = e$), so the group is $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = (ab)^2 = e$ and $ab = ba$, which is the multiplication of $V_4$.
+
+  *Where the argument fails.* The tempting argument says: "let $m$ be maximal and $x$ any element; $m < x$ is impossible, so $x \le m$." The last step assumes that $x$ and $m$ are comparable. That holds in a total order and fails for $m = \langle a \rangle$ and $x = \langle b \rangle$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 425
+  last: 433
+refutes: grp.order.false-maximal-is-greatest
+references: []

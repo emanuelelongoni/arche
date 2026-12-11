@@ -1,0 +1,16 @@
+id: grp.pgroups.false-normality-transitive.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  In $D_4$, $\langle s \rangle$ has index $2$ in $\langle s, r^2 \rangle$, so it is normal there; $\langle s, r^2 \rangle$ has index $2$ in $D_4$, so it is normal there; but $\langle s \rangle$ is not normal in $D_4$. This is the witness of [[grp.cosets.false-normality-transitive]], and no group of order less than $8$ is a witness: the script checks the nine groups of those orders.
+
+  *Where the argument fails.* For $K \trianglelefteq N \trianglelefteq G$ and $g \in G$, conjugation by $g$ carries $N$ to itself and so carries $K$ to a subgroup $g K g^{-1}$ of $N$, of the same order; but nothing makes it $K$ unless $g \in N$. What does pass down is a subgroup of $N$ that every automorphism of $N$ keeps ([[grp.homs.characteristic-subgroup]]).
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 427
+  last: 435
+refutes: grp.pgroups.false-normality-transitive
+references:
+- grp.cosets.false-normality-transitive
+- grp.homs.characteristic-subgroup

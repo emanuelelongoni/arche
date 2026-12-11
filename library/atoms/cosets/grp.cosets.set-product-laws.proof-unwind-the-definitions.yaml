@@ -1,0 +1,39 @@
+id: grp.cosets.set-product-laws.proof-unwind-the-definitions
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the rules for products of subsets.**
+
+  *Idea.* Each rule is the corresponding rule for elements, applied to every element of the sets at once.
+
+  *1.* An element of $(ST)U$ is $xu$ with $x \in ST$ and $u \in U$, and $x = st$ with $s \in S$, $t \in T$; so it is $(st)u$. An element of $S(TU)$ is $s(tu)$ with $s, t, u$ in $S, T, U$. By associativity in $G$, $(st)u = s(tu)$, so both sets are the set of all products $stu$. Taking $S = \lbrace a \rbrace$ and $T = \lbrace b \rbrace$ gives $(ab)U = a(bU)$; the other two special cases are taken in the same way.
+
+  *2.* $eS = \lbrace es : s \in S \rbrace = \lbrace s : s \in S \rbrace = S$, and likewise $Se = S$.
+
+  *3.* $(ST)^{-1} = \lbrace (st)^{-1} \rbrace = \lbrace t^{-1} s^{-1} \rbrace$, by the rule for the inverse of a product ([[grp.foundations.inverse-of-product]]), and this is $T^{-1} S^{-1}$. Also $(s^{-1})^{-1} = s$, so $(S^{-1})^{-1} = S$.
+
+  *4.* By 1 and 2, $a^{-1}(aS) = (a^{-1}a)S = eS = S$. If $aS = aT$, multiplying both sets by $a^{-1}$ on the left gives $S = T$. If $S \subseteq T$ then $aS \subseteq aT$, because each $as$ with $s \in S$ is $at$ with $t = s \in T$. Applying this to $a^{-1}$ turns $aS \subseteq aT$ into $S \subseteq T$. The case with $a$ on the right is the mirror image.
+
+  *5.* Let $h \in H$. Every element $hk$ of $hH$ lies in $H$, since $H$ is closed under products. Conversely every $k \in H$ is $h(h^{-1}k)$ with $h^{-1}k \in H$, since $H$ contains inverses and products, so $k \in hH$. Hence $hH = H$; the proof of $Hh = H$ is the mirror image. Next, $HH \subseteq H$ by closure, and $H = eH \subseteq HH$ because $e \in H$. Finally $H^{-1} \subseteq H$ because $H$ contains inverses, and every $k \in H$ is $(k^{-1})^{-1}$ with $k^{-1} \in H$, so $H \subseteq H^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 173
+  last: 190
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
+legacy_target: grp.cosets.set-product-laws
+references:
+- grp.foundations.group
+- grp.foundations.inverse-of-product
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct; each identity of sets is shown by comparing elements.

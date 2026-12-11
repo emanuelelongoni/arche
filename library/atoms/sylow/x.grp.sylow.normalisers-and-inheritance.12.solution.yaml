@@ -1,0 +1,26 @@
+id: x.grp.sylow.normalisers-and-inheritance.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** B, E, G, A, D. Lines C and F do not belong.
+
+  B introduces $g$. E is needed before G, because the conjugacy theorem in $N$ applies only to Sylow subgroups of $N$, and E shows $gPg^{-1}$ is one. G produces $x$, which A uses, and D draws the conclusion from $y$. Line C assumes that $P$ is normal in $G$, which is not given (and if it were, there would be nothing to prove). Line F is wrong as stated: conjugacy in $G$ would give an element of $G$, not of $N$, and $P$ need not even be a Sylow subgroup of $G$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 801
+  last: 824
+solves: x.grp.sylow.normalisers-and-inheritance.12
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]].'
+references:
+- grp.sylow.normaliser-self-normalising
+- tech.frattini-argument
+- x.grp.sylow.normalisers-and-inheritance.05
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]].'
+  related_uses:
+  - The same lines, with $N$ replaced by a subgroup containing $N_G(P)$, prove [[grp.sylow.normaliser-self-normalising]]
+    (b); with Sylow subgroups described by order they are [[x.grp.sylow.normalisers-and-inheritance.05]].

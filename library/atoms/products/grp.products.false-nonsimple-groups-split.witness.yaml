@@ -1,0 +1,15 @@
+id: grp.products.false-nonsimple-groups-split.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_4$, with normal subgroup $\lbrace 0, 2 \rbrace$; it is a smallest witness, because a group with a normal subgroup other than $\lbrace e \rbrace$ and itself has order at least $4$. More generally, the subgroups of a cyclic group of order $p^k$, $p$ prime, form a chain (there is one of each order $p^i$, and each contains the smaller ones), so for $k \ge 2$ any two non-trivial subgroups share the subgroup of order $p$. Among non-abelian groups, $Q_8$ is a smallest witness: every non-trivial subgroup contains $-1$; and the only non-abelian group of order less than $8$ is $S_3$ ([[grp.zoo.smallest-nonabelian-group]]), which is $A_3 \rtimes \langle (1\,2) \rangle$.
+
+  *Where the argument fails.* Normality of $N$ is one of three conditions. The other two ask for a subgroup that fills out $G$ together with $N$ and meets $N$ only in the identity, and nothing about $N$ alone guarantees one.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 521
+  last: 529
+refutes: grp.products.false-nonsimple-groups-split
+references:
+- grp.zoo.smallest-nonabelian-group

@@ -1,0 +1,26 @@
+id: grp.zoo.q-not-finitely-generated.proof-halve-the-generator
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of [[grp.zoo.q-not-finitely-generated]] (halve the generator).**
+
+  *Idea.* A finitely generated subgroup is cyclic, and a cyclic subgroup of $\mathbb{Q}$ does not contain half of its generator.
+
+  Suppose a finite set generates $\mathbb{Q}$. By [[grp.zoo.q-finitely-generated-subgroups-cyclic]], $\mathbb{Q} = \langle g \rangle$ for some rational $g$, and $g \ne 0$ because $\mathbb{Q} \ne \lbrace 0 \rbrace$. Then $g/2 = kg$ for some integer $k$, so $(2k - 1)g = 0$, so $2k = 1$, which no integer satisfies. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 299
+  last: 311
+cited_uses:
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic
+  citation: '[[grp.zoo.q-finitely-generated-subgroups-cyclic]].'
+legacy_target: grp.zoo.q-not-finitely-generated
+references:
+- grp.zoo.q-finitely-generated-subgroups-cyclic
+- grp.zoo.q-not-finitely-generated
+annotations:
+  uses_note:
+  - '[[grp.zoo.q-finitely-generated-subgroups-cyclic]].'
+  packaging:
+  - Contradiction.

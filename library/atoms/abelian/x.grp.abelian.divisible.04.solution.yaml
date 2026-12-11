@@ -1,0 +1,36 @@
+id: x.grp.abelian.divisible.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) $\overline{1/n}$ has order $n$, so $\langle \overline{1/n} \rangle$ is cyclic of order $n$.
+
+  (b) *Witness:* $C_2 \times C_2$ has three elements of order $2$. An element of order $2$ in $\mathbb{Q}/\mathbb{Z}$ is $\overline{a/2}$ with $a$ odd, which is $\overline{1/2}$; there is only one. More generally the elements of $\mathbb{Q}/\mathbb{Z}$ killed by $n$ are the $n$ elements $\overline{a/n}$, forming a cyclic group, so every finite subgroup of $\mathbb{Q}/\mathbb{Z}$, being killed by its order, is a subgroup of a cyclic group and is cyclic.
+
+  (c) A finite abelian group $G$ is isomorphic to a product $C_{n_1} \times \cdots \times C_{n_k}$ of cyclic groups ([[grp.abelian.finite-structure]]). By (a) each $C_{n_i}$ is isomorphic to a subgroup $H_i$ of $\mathbb{Q}/\mathbb{Z}$, and $H_1 \times \cdots \times H_k$ is a subgroup of $(\mathbb{Q}/\mathbb{Z})^k$ isomorphic to $G$.
+
+  (d) A quotient of a divisible group is divisible, and $C_2$ is not.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 760
+  last: 786
+solves: x.grp.abelian.divisible.04
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (b), where the number of elements of order $2$ is
+    compared; (c) reads off the structure theorem.'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (b), where the number of elements of order $2$ is compared;
+    (c) reads off the structure theorem.'
+  related_uses:
+  - 'The least $k$ in (c) is the number of invariant factors of $G$, the least number of generators ([[grp.abelian.generators-and-invariant-factors]]):
+    a subgroup of $(\mathbb{Q}/\mathbb{Z})^k$ has at most $p^k$ elements killed by $p$. The count in (b)
+    is [[grp.abelian.unique-subgroup-of-order-p-cyclic]] in an infinite setting.'

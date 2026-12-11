@@ -1,0 +1,36 @@
+id: x.tech.bezout-on-exponents.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An automorphism preserves any subgroup that can be described without choices, for instance as the set of elements satisfying an equation. Two coprime integers are given, $n = |N|$, which kills the elements of $N$, and $m = [G : N]$, which kills the elements of $G/N$; this suggests describing $N$ as the set of elements killed by $n$. Proving that description needs either the move or the squeeze; both work.
+
+  Let $n = |N|$ and $m = [G : N]$. *Claim:* $N = \lbrace g \in G : g^n = e \rbrace$. Every $g \in N$ has $g^n = e$ by [[grp.cosets.lagrange]]. Conversely let $g^n = e$. In $G/N$, a group of order $m$, $(gN)^m = N$, so $g^m \in N$. Write $un + vm = 1$; then $g = (g^n)^u (g^m)^v = (g^m)^v \in N$.
+
+  (The squeeze does the converse as well: the order of $gN$ divides $m$, and it divides $|g|$, which divides $n$; so $gN = N$.)
+
+  Now let $\alpha$ be an automorphism and $g \in N$. Then $\alpha(g)^n = \alpha(g^n) = e$, so $\alpha(g) \in N$ by the claim. So $\alpha(N) \subseteq N$, and the two have the same number of elements, so $\alpha(N) = N$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 510
+  last: 529
+solves: x.tech.bezout-on-exponents.13
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] or [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.bezout-on-exponents]] or [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.cosets.lagrange
+- grp.extensions.normal-p-complement
+- grp.homs.characteristic-subgroup
+- grp.solvable.normal-hall-subgroup-unique
+- tech.bezout-on-exponents
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] or [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - '[[grp.solvable.normal-hall-subgroup-unique]] states the claim; [[grp.homs.characteristic-subgroup]]
+    names the conclusion; [[grp.extensions.normal-p-complement]] uses it to see that a normal $p$-complement
+    is unique.'

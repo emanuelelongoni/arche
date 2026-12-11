@@ -1,0 +1,33 @@
+id: x.grp.solvable.schur-zassenhaus.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Order $24$; for example $G = SL_2(\mathbb{F}_3)$ with $N = Q_8$ ([[grp.solvable.eg-sl2-f3-complement-of-q8]]), whose four complements of order $3$ are not normal.
+
+  *No smaller order works.* A non-normal complement is non-trivial, so $m = [G:N] \ge 2$. A non-abelian group has order at least $6$ and is not of prime order or of order $p^2$ (those are abelian). If $|N|$ is even, $m$ is odd, so $m \ge 3$, and $|G| = |N| m < 24$ forces $|N| \le 7$, so $|N| = 6$; but then $m$ is coprime to $6$, so $m \ge 5$ and $|G| \ge 30$. If $|N|$ is odd and $|G| < 24$, then $|N| \le 11$, so $|N| \in \lbrace 7, 9, 11 \rbrace$, and these groups are abelian. So $|G| \ge 24$.
+
+  *At order $24$.* Then $|N| = 8$ and $m = 3$, so $N$ is $D_4$ or $Q_8$, and a complement $H$ has order $3$. A complement is normal exactly when it centralises $N$ ([[grp.solvable.false-complement-of-normal-hall-subgroup-is-normal]]), that is, when conjugation by a generator of $H$ is the identity automorphism of $N$. That automorphism has order dividing $3$. The automorphism group of $D_4$ has order $8$ ([[grp.zoo.d4-automorphisms]]), so it has no element of order $3$, and for $N = D_4$ every complement is normal. So $N = Q_8$, with a complement acting by an automorphism of order $3$; $SL_2(\mathbb{F}_3)$ is such a group.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 821
+  last: 838
+solves: x.grp.solvable.schur-zassenhaus.14
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.search-the-small-groups-first]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.solvable.eg-sl2-f3-complement-of-q8
+- grp.solvable.false-complement-of-normal-hall-subgroup-is-normal
+- grp.zoo.d4-automorphisms
+- grp.zoo.q8-automorphisms
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - '[[grp.zoo.q8-automorphisms]], which supplies automorphisms of order $3$ of $Q_8$; [[grp.products.semidirect-direct-iff-trivial-action]].'

@@ -1,0 +1,33 @@
+id: x.grp.solvable.closure-properties.08.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step (1).
+
+  Nothing in the hypotheses makes $K$ normal in $L$: $H$ need not normalise $K$. Every later step is correct once (1) is granted: (2) because a product of a subgroup with a normal subgroup is a subgroup, (3) by [[grp.homs.second-isomorphism]], (4) by part 2 and (5) by part 3 of [[grp.solvable.closure-properties]]. The conclusion is false: in $A_5$ the subgroups $\langle (1\,2\,3) \rangle$ and $\langle (1\,2\,3\,4\,5) \rangle$ are solvable and generate $A_5$ ([[grp.solvable.false-join-of-solvable-subgroups-is-solvable]]).
+
+  What the argument does prove: if $H$ normalises $K$, then $\langle H, K \rangle = HK$ is solvable. That is part 2 of [[grp.solvable.products-of-solvable-groups]] with $G$ replaced by $HK$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 554
+  last: 578
+solves: x.grp.solvable.closure-properties.08
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.second-isomorphism
+- grp.solvable.closure-properties
+- grp.solvable.false-join-of-solvable-subgroups-is-solvable
+- grp.solvable.products-of-solvable-groups
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - The step that would follow from (1), treating the product $HK$ as a subgroup, is exactly what fails
+    without normality; see [[grp.cosets.product-is-subgroup]]. Were it granted, the product formula [[grp.cosets.product-formula]]
+    would make $HK$ a subgroup of order $15$ in $A_5$, which has none.

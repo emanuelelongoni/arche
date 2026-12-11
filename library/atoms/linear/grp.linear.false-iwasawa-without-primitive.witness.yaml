@@ -1,0 +1,16 @@
+id: grp.linear.false-iwasawa-without-primitive.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $G = SL_2(\mathbb{F}_5)$ acting on the $24$ non-zero vectors of $\mathbb{F}_5^2$. The action is faithful, since a matrix fixing $e_1$ and $e_2$ is $I$. It is transitive: for $v \ne 0$ choose $u$ with $\det(v \mid u) = 1$ (take any $u'$ not a multiple of $v$ and divide it by $\det(v \mid u')$); the matrix with columns $v, u$ lies in $G$ and sends $e_1$ to $v$. The stabiliser of $e_1$ consists of the matrices of determinant $1$ with first column $e_1$: it is $A = \lbrace E_{12}(b) : b \in \mathbb{F}_5 \rbrace$, abelian, and normal in itself. Its conjugates generate $G$, as in the example on $SL_2(\mathbb{F}_3)$. $G$ is perfect, because $\mathbb{F}_5$ has more than three elements ([[grp.linear.sl-perfect]]). But $\lbrace I, -I \rbrace$ is a normal subgroup of order $2$, so $G$ is not simple.
+
+  *The step that fails.* Step 1. The normal subgroup $N = \lbrace I, -I \rbrace$ is not contained in $K = \lbrace I \rbrace$ and is not transitive: its orbits are the $12$ pairs $\lbrace v, -v \rbrace$. These pairs are blocks, as statement 1 of [[grp.linear.normal-subgroups-of-primitive-groups]] says they must be. The four non-zero multiples of a vector form a larger block. On the side of subgroups: the stabiliser $A$ of $e_1$, of order $5$, lies strictly inside the stabiliser of the point $\langle e_1 \rangle$, of order $20$, so it is not maximal. Passing from the vectors to the blocks $\langle v \rangle$ gives the action on $P^1(\mathbb{F}_5)$ of Case 2, which is primitive.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 482
+  last: 490
+refutes: grp.linear.false-iwasawa-without-primitive
+references:
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.linear.sl-perfect

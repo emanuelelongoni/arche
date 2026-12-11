@@ -1,0 +1,15 @@
+id: grp.actions.false-monoid-orbit-stabiliser.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $X$ have three elements $p, q, r$, and let $M$ consist of three maps from $X$ to $X$: the identity map, the constant map $c_q$ with value $q$, and the constant map $c_r$ with value $r$. A composite of two of these is again one of them, so $M$ is a monoid under composition, with three elements, acting on $X$. The orbit of $q$ is the set with elements $q$ and $r$, of size $2$. The elements of $M$ fixing $q$ are the identity and $c_q$, so the stabiliser has size $2$. But $2 \times 2 = 4 \ne 3$, and $2$ does not even divide $3$.
+
+  *Where the argument fails.* At both places where Proof B uses an inverse. Write $\mathrm{id}$ for the identity map and $M_q = \lbrace \mathrm{id}, c_q \rbrace$ for the stabiliser of $q$. The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$, and its conclusion fails here for $h = c_q$: the identity carries $q$ to $c_q \cdot q = q$ but does not lie in $c_q M_q = \lbrace c_q \circ \mathrm{id},\ c_q \circ c_q \rbrace = \lbrace c_q \rbrace$. Proof B then cancels $h$ from $hk = hk'$, and that fails here for $h = c_r$: $c_r \circ \mathrm{id} = c_r \circ c_q = c_r$, so the translate $c_r M_q = \lbrace c_r \rbrace$ has one element although $M_q$ has two. Proof B is free to choose $h$ for each pile, though, and with $h = \mathrm{id}$ for the pile over $q$ and $h = c_r$ (the only choice) for the pile over $r$ the lemma's conclusion does hold: the elements carrying $q$ to $q$ are $\mathrm{id}\, M_q = M_q$, and the element carrying $q$ to $r$ is the one element of $c_r M_q$. With these choices the cancellation alone breaks the count. The piles are unequal: two elements carry $q$ to $q$ and one carries $q$ to $r$.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 307
+  last: 315
+refutes: grp.actions.false-monoid-orbit-stabiliser
+references:
+- grp.actions.transporter-is-coset

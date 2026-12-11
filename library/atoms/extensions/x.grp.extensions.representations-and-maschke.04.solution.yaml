@@ -1,0 +1,35 @@
+id: x.grp.extensions.representations-and-maschke.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** True.
+
+  *If $\rho$ is reducible, $\rho(G)$ is abelian.* A reducible representation on $\mathbb{C}^2$ has an invariant subspace other than $0$ and $\mathbb{C}^2$, which is a line $W$. Since $G$ is finite and $|G|$ is invertible in $\mathbb{C}$, [[grp.extensions.maschke]] gives an invariant complement $U$, also a line. Choose $w \ne 0$ in $W$ and $u \ne 0$ in $U$. In the basis $w, u$ every $\rho(g)$ is diagonal, and diagonal matrices commute. So $\rho(G)$ is abelian.
+
+  *If $\rho(G)$ is abelian, $\rho$ is reducible.* The maps $\rho(g)$ commute with one another, so by [[grp.extensions.commuting-maps-common-eigenvector]] they have a common eigenvector $v \ne 0$. The line $\mathbb{C}v$ is invariant, and it is neither $0$ nor $\mathbb{C}^2$.
+
+  The second half does not use that $G$ is finite. The first half does: the group of all matrices $\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$ with $a \ne 0$ acts reducibly on $\mathbb{C}^2$, fixing the line $\mathbb{C}e_1$, and is not abelian.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 556
+  last: 575
+solves: x.grp.extensions.representations-and-maschke.04
+techniques:
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half
+    applies Maschke''s theorem directly.'
+references:
+- grp.extensions.commuting-maps-common-eigenvector
+- grp.extensions.false-maschke-for-infinite-groups
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.maschke
+- tech.eigenspaces-of-commuting-maps-are-invariant
+annotations:
+  technique_note:
+  - '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half applies
+    Maschke''s theorem directly.'
+  related_uses:
+  - Proof B of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 13, where the same common eigenvector
+    is taken for an abelian subgroup. For the first half compare [[grp.extensions.false-maschke-for-infinite-groups]],
+    an infinite abelian group whose invariant line has no invariant complement.

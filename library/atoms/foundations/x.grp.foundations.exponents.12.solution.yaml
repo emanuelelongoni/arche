@@ -1,0 +1,35 @@
+id: x.grp.foundations.exponents.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $x \in G$ and let $k$ be the order of $x$. The order of an element of a finite group divides the order of the group ([[grp.cosets.lagrange]], applied to the subgroup of powers of $x$, which has exactly $k$ elements by [[grp.foundations.distinct-powers]]; this is also [[grp.foundations.order-divides-group-order]]). The order of $G$ is odd, so $k$ is odd: $k = 2j + 1$ for some $j \ge 0$. Then, by the laws of exponents,
+
+  $$(x^{j+1})^2 = x^{2j+2} = x^{k} x = x .$$
+
+  So every $x$ is a square, namely of $x^{(k+1)/2}$, and the map $x \mapsto x^2$ is surjective. A surjective map from a finite set to itself is injective: if two elements had the same image, the $|G|$ elements would have at most $|G| - 1$ images, and the map could not be onto. So the map is a bijection, and the square root of $x$ is unique: it is $x^{(k+1)/2}$, where $k$ is the order of $x$.
+
+  For a group of even order the statement fails: such a group has an involution $t$ ([[grp.foundations.even-order-has-involution]]), and $t^2 = e = e^2$ with $t \ne e$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 761
+  last: 780
+solves: x.grp.foundations.exponents.12
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: only surjectivity is proved, and the finite count
+    gives injectivity.'
+references:
+- grp.cosets.lagrange
+- grp.foundations.distinct-powers
+- grp.foundations.even-order-has-involution
+- grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
+- grp.foundations.order-divides-group-order
+- grp.foundations.translations-are-bijections.proof-injective-and-count
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: only surjectivity is proved, and the finite count gives
+    injectivity.'
+  related_uses:
+  - '[[grp.foundations.translations-are-bijections.proof-injective-and-count]]; [[grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto]].'

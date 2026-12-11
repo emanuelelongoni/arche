@@ -1,0 +1,35 @@
+id: grp.free.free-product-factors-embed.proof-read-off-the-normal-form
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statements 1 to 3 of the theorem on the factors, in $G \ast H$: read them off the reduced sequences.**
+
+  *Idea.* In the group of reduced sequences the factors are the sequences of length at most $1$, and a sequence determines its terms. So injectivity and trivial intersection are visible, and the kernel of $r_G$ can be found by moving the terms from $G$ to the front.
+
+  By [[grp.free.free-product-unique]] it is enough to treat $P = G \ast H$. *Statements 1 and 2.* $\iota_G(g) = [g]$ for $g \ne e$: different elements give different sequences, none of them empty, so $\iota_G$ is injective. A sequence of length $1$ whose letter belongs to $G$ is not a sequence whose letter belongs to $H$, so $\iota_G(G) \cap \iota_H(H) = \lbrace [\,] \rbrace$. The map $r_G$, "multiply the terms from $G$", is a homomorphism by statement 3 of the normal form theorem.
+
+  *Statement 3.* Let $N$ be the normal closure of $\iota_H(H)$; as before $N \subseteq \ker r_G$. We show by induction on the length $k$ of a reduced sequence $z$ that $z \in \iota_G(r_G(z)) \cdot N$. For $k = 0$: $z = [\,] = \iota_G(e) \cdot e$ and $r_G(z) = e$. Let $z = [x]\, z'$ with $z'$ reduced of length $k - 1$, so $z = [x] \cdot z'$ and, by induction, $z' = \iota_G(g') \cdot n'$ with $g' = r_G(z')$ and $n' \in N$. If $x$ is a letter of $G$, then $z = \iota_G(x g') \cdot n'$ and $r_G(z) = x g'$. If $x$ is a letter of $H$, then
+
+  $$z = [x] \cdot \iota_G(g') \cdot n' = \iota_G(g') \cdot \big(\iota_G(g')^{-1} \cdot [x] \cdot \iota_G(g')\big) \cdot n',$$
+
+  the bracket is a conjugate of an element of $\iota_H(H)$, so it lies in $N$, and $r_G(z) = g'$. This proves the claim. If now $r_G(z) = e$ then $z \in \iota_G(e) \cdot N = N$. So $\ker r_G = N$. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 367
+  last: 384
+cited_uses:
+- atom: grp.cosets.normal-closure
+  citation: '[[grp.free.free-product-normal-form]], [[grp.cosets.normal-closure]].'
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.free-product-normal-form]], [[grp.cosets.normal-closure]].'
+legacy_target: grp.free.free-product-factors-embed
+references:
+- grp.cosets.normal-closure
+- grp.free.free-product-normal-form
+- grp.free.free-product-unique
+annotations:
+  uses_note:
+  - '[[grp.free.free-product-normal-form]], [[grp.cosets.normal-closure]].'
+  packaging:
+  - Direct, with an induction on the length of a reduced sequence for statement 3.

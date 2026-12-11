@@ -1,0 +1,63 @@
+id: x.grp.series.mixed-sheet.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $p : G \to H$ and $q : G \to K$ be the projections, and put $A = U \cap H$, $B = U \cap K$. Both are normal in $U$, since $H$ and $K$ are normal in $G$. The image $p(U)$ is subnormal in $H$ (part 4 of [[grp.series.subnormal-closure-properties]]), and $A = p(A)$ is normal in $p(U)$.
+
+  Consider the homomorphism $U \to p(U)/A$, $u \mapsto p(u)A$. It is surjective. Its kernel consists of the $u = hk$ ($h \in H$, $k \in K$) with $h \in A$; then $h \in U$, so $k = h^{-1}u \in U \cap K = B$. So the kernel is $AB = A \times B$, and
+
+  $$U/(A \times B) \cong p(U)/A, \qquad \text{and in the same way} \qquad U/(A \times B) \cong q(U)/B .$$
+
+  Now $p(U)$ is subnormal in $H$, so the composition factors of $p(U)$, and hence those of its quotient $p(U)/A$, are among those of $H$ ([[grp.series.length-additive]]). Likewise those of $q(U)/B$ are among those of $K$. If $U/(A \times B)$ were not trivial it would have a composition factor, and that would be a composition factor of both $H$ and $K$. So $U = A \times B$.
+
+  (b) Let $a = l(H)$, $b = l(K)$; then $l(G) = a + b$. Let $G = U_0 > U_1 > \cdots > U_{a+b} = 1$ be a composition series, and write $U_i = A_i \times B_i$ by (a), with $A_i = U_i \cap H$ and $B_i = U_i \cap K$. Then $A_{i+1} = U_{i+1} \cap A_i$ is normal in $A_i$, likewise $B_{i+1}$ in $B_i$, and
+
+  $$U_i/U_{i+1} \cong A_i/A_{i+1} \times B_i/B_{i+1}$$
+
+  is simple. So at each step exactly one of $A_i > A_{i+1}$, $B_i > B_{i+1}$ is a proper inclusion, with simple quotient, and the other is an equality. Deleting repetitions, the $A_i$ form a composition series of $H$ and the $B_i$ one of $K$; the first moves at $a$ of the $a + b$ steps. Conversely, a composition series of $H$, one of $K$, and a choice of the $a$ steps at which the first one moves define a composition series of $G$, and different data give different series. Hence the formula.
+
+  (c) $c(A_5 \times C_2) = \binom{2}{1} \cdot 1 \cdot 1 = 2$ and $c(A_5 \times S_3) = \binom{3}{1} \cdot 1 \cdot 1 = 3$, as $A_5$, $C_2$ and $S_3$ each have one composition series.
+
+  (d) $S_3$ and $C_2 = \langle z \rangle$ share the factor $C_2$. Let $D$ be the set of pairs $(\sigma, z^{\varepsilon})$ where $\varepsilon = 0$ for even $\sigma$ and $1$ for odd $\sigma$. It is a subgroup of index $2$, so normal, and $D \cap H = A_3 \times 1$, $D \cap K = 1$: the product has order $3$, not $6$. For the count: a maximal normal subgroup of $S_3 \times C_2$ has index $2$ (a quotient of order $3$ would be abelian, and the largest abelian quotient has order $4$), and there are three: $S_3 \times 1$, $A_3 \times C_2$ and $D \cong S_3$. So $c = 1 + 2 + 1 = 4$, while the formula would give $\binom{3}{1} = 3$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 850
+  last: 884
+solves: x.grp.series.mixed-sheet.16
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]:
+    a subgroup of a product is compared with the product of its intersections through its projections.
+    [[tech.count-by-successive-choices]] in (b).'
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]:
+    a subgroup of a product is compared with the product of its intersections through its projections.
+    [[tech.count-by-successive-choices]] in (b).'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]:
+    a subgroup of a product is compared with the product of its intersections through its projections.
+    [[tech.count-by-successive-choices]] in (b).'
+references:
+- grp.products.goursat
+- grp.series.counting-composition-series
+- grp.series.false-count-multiplies-over-direct-products
+- grp.series.length-additive
+- grp.series.subnormal-closure-properties
+- tech.count-by-successive-choices
+- tech.intersection-and-image-determine-the-subgroup
+- tech.project-onto-a-factor
+- x.grp.series.composition-factors-in-practice.10
+- x.grp.series.composition-factors-in-practice.13
+- x.grp.series.indecomposable-groups.16
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup
+    of a product is compared with the product of its intersections through its projections. [[tech.count-by-successive-choices]]
+    in (b).'
+  related_uses:
+  - Part 3 of [[grp.series.counting-composition-series]] is the case of coprime orders, where (a) holds
+    for all subgroups ([[x.grp.series.composition-factors-in-practice.10]], [[x.grp.series.indecomposable-groups.16]]);
+    here the orders $60$ and $2$ are not coprime, and (a) holds only for subnormal subgroups. [[grp.series.false-count-multiplies-over-direct-products]];
+    [[grp.products.goursat]] describes all subgroups of a product; [[x.grp.series.composition-factors-in-practice.13]]
+    finds four series for $S_n \times C_2$.

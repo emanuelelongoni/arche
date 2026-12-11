@@ -1,0 +1,26 @@
+id: x.grp.actions.cauchy.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  The induction hypothesis applies only to groups of order less than $|G|$. For the element chosen in (2), $a = e$, the centraliser is $G$ itself, and the step assumes what is to be proved. The same happens for every central $a$. Steps (2) and (3) are true, since $e$ is such an element; the error is to apply the hypothesis to it.
+
+  The repair is Proof B ([[grp.actions.cauchy.proof-induction-with-the-class-equation]]): choose $a$ outside the centre, so that $C_G(a) \ne G$, and deal separately, through the class equation, with the case where no such $a$ has $p$ dividing $|C_G(a)|$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 625
+  last: 649
+solves: x.grp.actions.cauchy.07
+techniques: []
+references:
+- grp.abelian.converse-of-lagrange
+- grp.actions.cauchy.proof-induction-with-the-class-equation
+- grp.sylow.existence
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypothesis of the induction.
+  related_uses:
+  - 'The same care is needed in the inductive proofs of [[grp.sylow.existence]] and of [[grp.abelian.converse-of-lagrange]]:
+    the subgroup or quotient to which the hypothesis is applied must be proper.'

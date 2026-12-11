@@ -1,0 +1,54 @@
+id: grp.order.normal-subgroup-lattice.proof-conjugate-each-factor
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on invariant subgroups: apply the endomorphism factor by factor.**
+
+  *Idea.* An endomorphism sends an intersection into the intersection of the images, and sends a product of elements to the product of their images; so a family whose members are carried into themselves has its intersection and its join carried into themselves.
+
+  *Statement 1.* Let $(H_i)_{i \in I}$ be $E$-invariant subgroups and $\alpha \in E$. If $I$ is empty, the meet is $G$ and the join is $\lbrace e \rbrace$, and $\alpha(G) \subseteq G$, $\alpha(\lbrace e \rbrace) = \lbrace e \rbrace$. Let $I$ be non-empty.
+
+  Meet: if $x \in \bigcap_i H_i$ then for each $i$, $\alpha(x) \in \alpha(H_i) \subseteq H_i$; so $\alpha(x) \in \bigcap_i H_i$.
+
+  Join: let $J = \bigvee_i H_i$ and $S = \bigcup_i H_i$. The preimage $\alpha^{-1}(J) = \lbrace x \in G : \alpha(x) \in J \rbrace$ is a subgroup of $G$, because $\alpha$ is a homomorphism and $J$ a subgroup ([[grp.homs.preimage-of-subgroup]]). It contains $S$: if $x \in H_i$ then $\alpha(x) \in H_i \subseteq J$. So it contains the smallest subgroup containing $S$, which is $J$. That is, $\alpha(J) \subseteq J$.
+
+  *Statement 2.* By [[grp.cosets.normal-subgroup]], $H$ is normal exactly when $g H g^{-1} \subseteq H$ for every $g \in G$, which says $c_g(H) \subseteq H$ for every inner automorphism $c_g$. Statement 1 applies, and $\lbrace e \rbrace$ and $G$ are normal.
+
+  *Statement 3.* Let $M, N$ be normal. $N$ is normal, so by statement 4 of [[grp.order.join-of-subgroups]], $M \vee N = MN$ and $MN = NM$. It is normal by statement 2, and also directly: for $g \in G$, $m \in M$, $n \in N$,
+
+  $$g (mn) g^{-1} = (g m g^{-1}) (g n g^{-1}) \in MN .$$
+
+  For finitely many normal subgroups, induction on $r$: $N_1 \cdots N_{r-1}$ is a normal subgroup by the induction hypothesis, and its join with $N_r$ is $(N_1 \cdots N_{r-1}) N_r$ by the case of two. For any family, the description of the join is statement 1 of [[grp.order.join-of-subgroups]].
+
+  *Statement 4.* Statement 1 with $E = \operatorname{Aut}(G)$ and with $E$ the set of all endomorphisms; the remark after the theorem shows that "$\alpha(H) \subseteq H$ for every automorphism" is the definition of characteristic. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 312
+  last: 335
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.preimage-of-subgroup]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]],
+    [[grp.order.join-of-subgroups]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.homs.preimage-of-subgroup]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]],
+    [[grp.order.join-of-subgroups]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.preimage-of-subgroup]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]],
+    [[grp.order.join-of-subgroups]].'
+- atom: grp.order.join-of-subgroups
+  citation: '[[grp.homs.preimage-of-subgroup]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]],
+    [[grp.order.join-of-subgroups]].'
+legacy_target: grp.order.normal-subgroup-lattice
+references:
+- grp.cosets.normal-subgroup
+- grp.foundations.generated-subgroup
+- grp.homs.preimage-of-subgroup
+- grp.order.join-of-subgroups
+- tech.check-on-generators
+annotations:
+  uses_note:
+  - '[[grp.homs.preimage-of-subgroup]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]],
+    [[grp.order.join-of-subgroups]].'
+  packaging:
+  - Direct. The step for joins checks the condition on the generators only ([[tech.check-on-generators]]).

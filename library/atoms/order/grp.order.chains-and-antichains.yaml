@@ -1,0 +1,28 @@
+id: grp.order.chains-and-antichains
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (chain, antichain, length, height, width).** Let $P$ be a poset.
+
+  - A *chain* in $P$ is a non-empty subset $C$ in which every two elements are comparable. With the induced order, $C$ is totally ordered.
+  - An *antichain* in $P$ is a non-empty subset $A$ in which no two distinct elements are comparable.
+  - A single element is both a chain and an antichain. A chain and an antichain have at most one element in common, since two distinct common elements would be both comparable and incomparable.
+  - A finite chain $C$ with $n$ elements can be listed as $c_1 < c_2 < \cdots < c_n$: by [[grp.order.finite-poset-has-maximal]] and [[grp.order.maximal-and-greatest]] a finite non-empty total order has a least element; call it $c_1$ and repeat with $C \setminus \lbrace c_1 \rbrace$. Its *length* is $n - 1$, the number of steps $c_i < c_{i+1}$.
+  - A *chain from $a$ to $b$* is a chain whose least element is $a$ and whose greatest element is $b$. Then $a \le b$, and the chain lies in the interval $[a, b]$ ([[grp.order.interval-and-down-set]]).
+  - A *maximal chain* of $P$ is a chain not strictly contained in another chain of $P$. A chain from $a$ to $b$ is *maximal among chains from $a$ to $b$* if no other chain from $a$ to $b$ strictly contains it. Exercise 4 shows that these are the maximal chains of the poset $[a, b]$, and that they need not be maximal chains of $P$.
+  - The *height* of a non-empty poset $P$ is the supremum of the lengths of its finite chains, and its *width* is the supremum of the numbers of elements of its finite antichains; either may be $\infty$. So a finite poset of height $h$ has a chain with $h + 1$ elements and none with more.
+
+  *The empty set.* The empty subset satisfies both conditions with nothing to check. Here it is neither a chain nor an antichain, so that a chain always has elements, a finite chain has a length, and a chain from $a$ to $b$ makes sense. [[grp.order.poset]] already defines chains as non-empty; its sentence on antichains admits the empty set, and this lesson's convention replaces it. Nothing is lost. In [[grp.order.zorn]] the hypothesis "every chain, including the empty one, has an upper bound" is the same as "$P$ is non-empty and every non-empty chain has an upper bound", because every element of $P$ is an upper bound of the empty set.
+
+  In the divisors of $12$ under divisibility, $\lbrace 1, 2, 4, 12 \rbrace$ is a chain from $1$ to $12$ of length $3$, and $\lbrace 4, 6 \rbrace$ is an antichain.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 122
+  last: 136
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.interval-and-down-set
+- grp.order.maximal-and-greatest
+- grp.order.poset
+- grp.order.zorn

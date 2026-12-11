@@ -1,0 +1,22 @@
+id: grp.classification.twice-odd-with-cyclic-half
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (groups of order $2m$ with a cyclic subgroup of order $m$).** Let $m \ge 3$ be odd and let $k$ be the number of different primes dividing $m$.
+
+  1. *The twist.* Let $G$ be a group of order $2m$ with an element $a$ of order $m$. Then $\langle a \rangle$ is normal in $G$, and there is one residue $t$ modulo $m$ such that $b a b^{-1} = a^t$ for every $b \in G$ outside $\langle a \rangle$. It satisfies $t^2 \equiv 1 \pmod m$, and it does not change if $a$ is replaced by another element of order $m$. Call it the *twist of $G$*.
+  2. *The solutions.* For each residue $t$ with $t^2 \equiv 1 \pmod m$ put $m_1 = \gcd(t - 1, m)$ and $m_2 = \gcd(t + 1, m)$. Then $m_1$ and $m_2$ are coprime and $m_1 m_2 = m$, and $t \mapsto (m_1, m_2)$ is a bijection from the solutions to the ordered pairs of coprime positive integers with product $m$. So there are exactly $2^k$ solutions.
+  3. *Existence and completeness.* For each solution $t$ there is a group of order $2m$ with twist $t$: the cyclic group $C_{2m}$ when $t \equiv 1$, and $C_{m_1} \times D_{m_2}$ otherwise, where $C_1 \times D_m$ is read as $D_m$. Every group of order $2m$ with twist $t$ is isomorphic to it.
+  4. *Distinctness.* A group of order $2m$ with twist $t$ has a centre of order $2m$ if $t \equiv 1$ and of order $m_1$ otherwise, and it has exactly $m_2$ involutions. Groups with different twists are not isomorphic.
+
+  So there are exactly $2^k$ groups of order $2m$ that have a cyclic subgroup of order $m$, one for each way of sorting the primes dividing $m$ into those whose part $b$ fixes and those whose part $b$ inverts.
+
+  Whether every group of order $2m$ is on this list depends only on $m$: by [[grp.classification.twice-odd-index-two]] the group has a subgroup of order $m$, and the list is complete exactly when every group of order $m$ is cyclic. If every group of order $m$ is cyclic, that subgroup is cyclic and the group is on the list. If some group $H$ of order $m$ is not cyclic, then $H \times C_2$ has order $2m$, its elements of odd order are those of $H \times \lbrace e \rbrace$, and by part 2 of [[grp.classification.twice-odd-index-two]] this is its only subgroup of order $m$; so $H \times C_2$ has no cyclic subgroup of order $m$ and is not on the list. For $m = 9$ it is not ([[grp.classification.false-twice-odd-cyclic-half]]).
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 176
+  last: 187
+references:
+- grp.classification.false-twice-odd-cyclic-half
+- grp.classification.twice-odd-index-two

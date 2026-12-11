@@ -1,0 +1,21 @@
+id: x.grp.free.nielsen-schreier.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Step 4 is wrong. The theorem on the Schreier basis requires a Schreier transversal, that is, a transversal closed under prefixes, and $T$ is not: the prefixes $a$ and $a^2$ of $a^3$ are not in $T$. Steps 1, 2 and 3 are correct (Schreier's lemma needs only a right transversal containing $e$), and step 5 follows from step 4.
+
+  The conclusion is false: $a^4 \cdot a^{-2} \cdot a^{-2} = e$, so the first and third elements satisfy a relation and the four are not a free basis. The failure can be seen in step 2 already: the word $\epsilon \cdot a \cdot (a^3)^{-1}$ is not reduced as written, so the middle letter of $\gamma(\epsilon, a)$ does not survive even inside that one generator.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 869
+  last: 890
+solves: x.grp.free.nielsen-schreier.11
+techniques: []
+references:
+- grp.free.false-any-transversal-gives-a-basis
+annotations:
+  technique_note:
+  - None from the registry. The solution checks each hypothesis of the theorem quoted against the data.
+  related_uses:
+  - '[[grp.free.false-any-transversal-gives-a-basis]]; Exercise 2.'

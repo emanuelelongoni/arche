@@ -1,0 +1,53 @@
+id: grp.linear.heisenberg-over-prime-fields.proof-power-formula-by-induction
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on powers: induction on the exponent.**
+
+  *Idea.* Multiply $(a, b, c)^k$ by one more $(a, b, c)$; the corner picks up $ka \cdot b$ each time, and $0 + 1 + \cdots + (k-1) = \binom{k}{2}$.
+
+  *1.* By induction on $k$. For $k = 0$ both sides are $(0, 0, 0)$. If the formula holds for $k$, the product rule of [[grp.linear.heisenberg-group]] gives
+
+  $$(a, b, c)^{k+1} = \Bigl(ka,\ kb,\ kc + \binom{k}{2} ab\Bigr)(a, b, c) = \Bigl((k+1)a,\ (k+1)b,\ (k+1)c + \Bigl(\binom{k}{2} + k\Bigr) ab\Bigr),$$
+
+  and $\binom{k}{2} + k = \binom{k+1}{2}$.
+
+  *2.* An element is a triple of elements of $\mathbb{F}_p$, so $|H(\mathbb{F}_p)| = p^3$. The centre is $\lbrace (0, 0, c) \rbrace$, of order $p$, by [[grp.linear.heisenberg-group]]. The group is not abelian, since $[(1, 0, 0), (0, 1, 0)] = (0, 0, 1)$.
+
+  *3.* Let $p$ be odd. By part 1, $(a, b, c)^p = (pa, pb, pc + \binom{p}{2} ab)$. In $\mathbb{F}_p$, $pa = pb = pc = 0$, and $\binom{p}{2} = p \cdot \frac{p-1}{2}$ with $\frac{p-1}{2}$ a whole number, so $\binom{p}{2} ab = 0$ too. So $g^p = e$ for every $g$, the order of every element divides $p$ ([[grp.foundations.order-of-element]]), and every element other than $e$ has order $p$.
+
+  *4.* Let $p = 2$. By part 1, $(a, b, c)^2 = (0, 0, ab)$. So $g^2 = e$ exactly when $ab = 0$: the six elements with $(a, b) \in \lbrace (0,0), (1,0), (0,1) \rbrace$, which are $e$ and five elements of order $2$. The two elements $(1, 1, c)$ have square $(0, 0, 1) \ne e$ and fourth power $(0, 0, 1)^2 = (0, 0, 0)$, so they have order $4$. Let $r = (1, 1, 0)$ and $s = (1, 0, 0)$. Then $r^4 = s^2 = e$, and by the product rule $sr = (0, 1, 1)$, $srs = (0, 1, 1)(1, 0, 0) = (1, 1, 1)$, while $r^{-1} = (-1, -1, 0 + 1) = (1, 1, 1)$. So $s r s^{-1} = srs = r^{-1}$. By von Dyck's theorem ([[grp.free.von-dyck]]) and the presentation of $D_4$ ([[grp.zoo.d4]]), there is a homomorphism $\varphi : D_4 \to H(\mathbb{F}_2)$ sending the generators $r, s$ of $D_4$ to these $r, s$. Its image contains $\langle r \rangle = \lbrace (0,0,0), (1,1,0), (0,0,1), (1,1,1) \rbrace$, of order $4$, and also $s \notin \langle r \rangle$; so the image is a subgroup of $H(\mathbb{F}_2)$ of order greater than $4$ and, by Lagrange's theorem ([[grp.cosets.lagrange]]), dividing $8$; so it has order $8$ and is all of $H(\mathbb{F}_2)$. A surjection between two sets of $8$ elements is a bijection, so $\varphi$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 379
+  last: 398
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
+    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
+    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
+    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+- atom: grp.linear.heisenberg-group
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
+    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
+    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+legacy_target: grp.linear.heisenberg-over-prime-fields
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- grp.free.von-dyck
+- grp.linear.heisenberg-group
+- grp.zoo.d4
+annotations:
+  uses_note:
+  - '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]], [[grp.zoo.d4]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Induction on $k$ for part 1; direct for the rest.

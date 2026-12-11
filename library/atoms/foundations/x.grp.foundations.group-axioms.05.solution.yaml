@@ -1,0 +1,25 @@
+id: x.grp.foundations.group-axioms.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Let $d$ be a positive common divisor of $a$ and $n$. Then $d$ divides $ab$ and $qn$, so it divides their difference $ab - qn$, which is $1$; hence $d = 1$.
+
+  The step turns the equation $ab - qn = 1$ into a statement about divisors: any number dividing both $a$ and $n$ divides every combination $ab - qn$ of them with integer coefficients, and the combination at hand is $1$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 526
+  last: 545
+solves: x.grp.foundations.group-axioms.05
+techniques: []
+references:
+- grp.foundations.order-of-power
+- grp.foundations.units-mod-n-form-a-group.proof-bezout
+annotations:
+  technique_note:
+  - 'None from the registry. The step is an argument from divisibility: a common divisor divides every
+    integer combination.'
+  related_uses:
+  - It is the second half of [[grp.foundations.units-mod-n-form-a-group.proof-bezout]]. The converse of
+    the same observation, that $\gcd(a, n)$ is itself such a combination, is Bézout's identity, used in
+    the first half; the same pair of facts gives the orders of elements of cyclic groups in [[grp.foundations.order-of-power]].

@@ -1,0 +1,25 @@
+id: grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** The ideas differ. Proof A guesses the answer from two values and
+  confirms it by the uniqueness theorem [[grp.linear.isometry-determined-by-three-points]], a fact of
+  plane geometry about three points not on a line; it never shows directly that $s$ is linear, which comes
+  out only because the answer is a matrix. Proof B shows linearity first, from the preservation of dot
+  products, and needs no uniqueness theorem. Proof B generalises at once to $\mathbb{R}^n$: an isometry
+  of $\mathbb{R}^n$ fixing $0$ preserves dot products, so it is the linear map with orthonormal columns
+  $s(e_1), \dots, s(e_n)$; that is the route to the orthogonal groups ([[grp.linear.orthogonal-group]]).
+  Proof A generalises too, with $n + 1$ points in general position, but each step needs more geometry.
+  Both end with the same small computation, the list of perpendicular pairs of unit vectors in the plane,
+  which is what makes $O_2$ special: in the plane there are only two choices for the second vector once
+  the first is fixed.'
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 231
+  last: 252
+source_proof_group:
+- grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors
+- grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved
+references:
+- grp.linear.isometry-determined-by-three-points
+- grp.linear.orthogonal-group

@@ -1,0 +1,17 @@
+id: grp.actions.eg-rotation-proof-in-s3
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (Proof A run on $S_3$).**
+
+  *$p = 2$.* The pairs $(x, y)$ with $xy = e$ are the pairs $(x, x^{-1})$: there are $6$, one for each $x$. The rotation sends $(x, x^{-1})$ to $(x^{-1}, x)$. The fixed pairs are those with $x = x^{-1}$, that is $x^2 = e$: the four pairs $(x, x)$ for $x = e$, $(1\,2)$, $(1\,3)$, $(2\,3)$. The remaining two pairs, $((1\,2\,3), (1\,3\,2))$ and $((1\,3\,2), (1\,2\,3))$, form one orbit of size $2$. So $6 = 4 + 2$, and $4$ is even.
+
+  *$p = 3$.* There are $6^2 = 36$ triples with product $e$. The fixed triples are $(a, a, a)$ with $a^3 = e$: $a = e$, $(1\,2\,3)$ or $(1\,3\,2)$, three in all. The other $33$ triples fall into $11$ orbits of size $3$. For instance $(1\,2)(1\,3) = (1\,3\,2)$, composing from right to left as throughout this lesson, so the triple $((1\,2), (1\,3), (1\,2\,3))$ has product $e$, and its orbit is
+
+  $$\lbrace ((1\,2), (1\,3), (1\,2\,3)),\ ((1\,3), (1\,2\,3), (1\,2)),\ ((1\,2\,3), (1\,2), (1\,3)) \rbrace .$$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 368
+  last: 376
+references: []

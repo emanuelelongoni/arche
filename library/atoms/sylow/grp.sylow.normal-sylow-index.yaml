@@ -1,0 +1,15 @@
+id: grp.sylow.normal-sylow-index
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (a normal Sylow subgroup has the full order).** Let $G$ be a finite group with $|G| = p^n m$, $p$ prime and $p$ not dividing $m$. If $N$ is a Sylow $p$-subgroup of $G$ and $N$ is normal in $G$, then $p$ does not divide $[G : N]$, and so $|N| = p^n$.
+
+  The step from the first conclusion to the second: $|N| = p^k$ for some $k$, and $p^n m = |G| = p^k [G:N]$ by Lagrange's theorem; since $p$ divides neither $m$ nor $[G:N]$, comparing the powers of $p$ on the two sides gives $k = n$.
+
+  The theorem stays true when "normal" is dropped, but the proofs below do not survive it: they work in the quotient group $G/N$. The general case is the theorem that every maximal $p$-subgroup has order $p^n$, in the lesson on conjugacy and counting, and its proof applies the present theorem inside the normaliser of a Sylow subgroup.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 171
+  last: 177
+references: []

@@ -1,0 +1,31 @@
+id: x.grp.products.complements-and-splitting.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $n = 6$: $30$ complements in $2$ classes. $n = 7$: $126$ in $2$ classes. $n = 8$: $448$ in $2$ classes.
+
+  By [[grp.products.eg-complements-of-an-in-sn]] the complements are the subgroups $\langle \tau \rangle$ with $\tau$ an odd involution, one for each $\tau$, and two are conjugate exactly when the involutions have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). An odd involution is a product of $k$ disjoint transpositions with $k$ odd and $2k \le n$. For $6 \le n \le 9$ that allows $k = 1$ and $k = 3$, so two classes. The number with $k$ transpositions is $n! / (2^k\, k!\, (n - 2k)!)$: choose the $2k$ points, then pair them up.
+
+  - $n = 6$: $15$ transpositions and $720 / (8 \cdot 6 \cdot 1) = 15$ products of three; total $30$.
+  - $n = 7$: $21$ and $5040 / (8 \cdot 6 \cdot 1) = 105$; total $126$.
+  - $n = 8$: $28$ and $40320 / (8 \cdot 6 \cdot 2) = 420$; total $448$.
+
+  In each case all complements are isomorphic to $C_2$, yet they fall into two classes, so being conjugate is a strictly finer relation than being isomorphic here.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 674
+  last: 695
+solves: x.grp.products.complements-and-splitting.07
+techniques: []
+references:
+- grp.permutations.aut-of-sn
+- grp.permutations.conjugacy-is-cycle-type
+- grp.products.eg-complements-of-an-in-sn
+annotations:
+  technique_note:
+  - None from the registry. The answer is read off from the description of the complements in the example
+    and the count of permutations of a given cycle type.
+  related_uses:
+  - The two classes for $n = 6$ are exchanged by an automorphism of $S_6$ that is not inner ([[grp.permutations.aut-of-sn]]);
+    for $n = 7, 8$ the classes have different sizes, so no automorphism exchanges them.

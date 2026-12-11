@@ -1,0 +1,44 @@
+id: x.grp.cosets.dedekind-law.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) False.
+
+  (a) This is the second half of [[grp.cosets.dedekind-law]]: take inverses of $H(K \cap L) = HK \cap L$, or run Exercise 2.
+
+  (b) With $K = \lbrace e \rbrace$ the two sides are $H$ and $H \cap L$; in $S_3$ take $H = \langle (1\,2) \rangle$ and $L = \langle (1\,3) \rangle$ ([[grp.cosets.false-dedekind-without-containment]]).
+
+  (c) In $V_4 = \lbrace e, a, b, c \rbrace$ with $H = \langle a \rangle$, $K = \langle b \rangle$, $L = \langle c \rangle$, the left side is $H$ and the right side is $V_4$ ([[grp.cosets.false-distributive-law-for-products]]).
+
+  (d) If $x = hk$ with $h \in H$ and $k \in K \cap L$, then $x \in HK$ because $k \in K$, and $x \in HL$ because $k \in L$.
+
+  (e) Take $L = G = D_4$, $H = \langle s \rangle$, $K = \langle sr \rangle$ as in [[grp.cosets.eg-pentagon-in-d4]]. Then $H(K \cap L) = HK = \lbrace e, s, sr, r \rbrace$, which contains $r$ but not $r^2$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 401
+  last: 430
+solves: x.grp.cosets.dedekind-law.04
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses
+    in $S_3$, $V_4$ and $D_4$.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses
+    in $S_3$, $V_4$ and $D_4$.'
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.eg-pentagon-in-d4
+- grp.cosets.false-dedekind-without-containment
+- grp.cosets.false-distributive-law-for-products
+- grp.cosets.false-product-is-subgroup
+- grp.order.lattice-inequalities
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses in
+    $S_3$, $V_4$ and $D_4$.'
+  related_uses:
+  - '[[grp.cosets.false-product-is-subgroup]], which (e) extends; [[grp.order.lattice-inequalities]],
+    where (d) appears as the distributive inequality for lattices.'

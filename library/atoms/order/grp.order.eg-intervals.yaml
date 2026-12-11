@@ -1,0 +1,18 @@
+id: grp.order.eg-intervals
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (intervals).** In the divisors of $12$, the interval $[2, 12]$ is $\lbrace 2, 4, 6, 12 \rbrace$, with $2 \lessdot 4 \lessdot 12$ and $2 \lessdot 6 \lessdot 12$, and $4 \parallel 6$. Dividing by $2$ matches it with the divisors $\lbrace 1, 2, 3, 6 \rbrace$ of $6$, preserving divisibility in both directions; Exercise 16 proves the general form.
+
+  In the subgroups of $D_4 = \langle r, s \rangle$, the dihedral group of order $8$ with $r$ of order $4$, $s$ of order $2$ and $s r s = r^{-1}$, the centre is $Z(D_4) = \lbrace e, r^2 \rbrace$. The interval $[Z(D_4), D_4]$ consists of the subgroups containing $r^2$:
+
+  $$\lbrace e, r^2 \rbrace,\quad \langle r \rangle,\quad \lbrace e, r^2, s, r^2 s \rbrace,\quad \lbrace e, r^2, rs, r^3 s \rbrace,\quad D_4 .$$
+
+  The three of order $4$ are pairwise incomparable, so the interval has the shape of the subgroups of $V_4$. This is the correspondence theorem at work ([[grp.homs.correspondence]]): $D_4 / Z(D_4)$ has order $4$ and every element of it squares to the identity, because $g^2 \in \lbrace e, r^2 \rbrace$ for every $g \in D_4$, so it is a copy of $V_4$, and the subgroups between $Z(D_4)$ and $D_4$ match the subgroups of $V_4$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 413
+  last: 421
+references:
+- grp.homs.correspondence

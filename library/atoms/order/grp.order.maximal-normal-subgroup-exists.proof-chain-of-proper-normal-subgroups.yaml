@@ -1,0 +1,72 @@
+id: grp.order.maximal-normal-subgroup-exists.proof-chain-of-proper-normal-subgroups
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof (a chain of proper normal subgroups).**
+
+  *Idea.* The union of a chain of normal subgroups is normal, and it is proper by the finite-generation argument of Proof A for maximal subgroups. A maximal normal subgroup has a simple quotient, because normal subgroups of the quotient pull back to normal subgroups between it and the group.
+
+  Let $G = \langle y_1, \dots, y_m \rangle$. Since $N$ is proper, $G$ is non-trivial and so $m \ge 1$ (the empty set generates $\lbrace e \rbrace$). Let $\mathcal{F}$ be the set of proper normal subgroups of $G$ containing $N$; $N \in \mathcal{F}$. Let $\mathcal{C}$ be a chain in $\mathcal{F}$ and $U = \bigcup \mathcal{C}$. $U$ is a normal subgroup of $G$ ([[grp.order.union-of-chain-of-subgroups]], statements 1 and 2), and contains $N$. If $U = G$, each $y_j$ lies in a member $K_j$ of $\mathcal{C}$, the greatest $K$ of $K_1, \dots, K_m$ ([[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]]) contains $y_1, \dots, y_m$, and so $K = G$, against $K$ being proper. So $U \in \mathcal{F}$, and by [[grp.order.zorn-for-set-families]] there is $M \in \mathcal{F}$, containing $N$ and maximal in $\mathcal{F}$. By the definition of $\mathcal{F}$, $M$ is a maximal normal subgroup: a normal subgroup strictly between $M$ and $G$ would lie in $\mathcal{F}$.
+
+  $G/M$ is simple. It is non-trivial because $M \ne G$. Let $\bar{L}$ be a normal subgroup of $G/M$, let $\pi : G \to G/M$ be the quotient map ([[grp.cosets.quotient-group]]) and $L = \pi^{-1}(\bar{L})$. Then $L$ is a subgroup containing $M$ with $L/M = \bar{L}$ ([[grp.homs.correspondence]]). It is normal in $G$: for $g \in G$ and $l \in L$, $\pi(g l g^{-1}) = \pi(g)\pi(l)\pi(g)^{-1} \in \bar{L}$ because $\bar{L}$ is normal, so $g l g^{-1} \in L$. By the maximality of $M$, $L = M$ or $L = G$, that is, $\bar{L}$ is trivial or $\bar{L} = G/M$. So the only normal subgroups of $G/M$ are the trivial one and $G/M$.
+
+  For the last sentence of the theorem, apply this to $N = \lbrace e \rbrace$, which is a proper normal subgroup of a non-trivial group.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 293
+  last: 307
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.order.finite-poset-has-maximal
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.order.maximal-and-greatest
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.order.union-of-chain-of-subgroups
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+- atom: grp.order.zorn-for-set-families
+  citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+legacy_target: grp.order.maximal-normal-subgroup-exists
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.homs.simple-group
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- grp.order.union-of-chain-of-subgroups
+- grp.order.zorn-for-set-families
+- tech.finitely-many-elements-lie-in-one-member
+- tech.lift-from-a-quotient
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
+  packaging:
+  - 'Direct. Techniques: [[tech.take-a-maximal-object-by-zorn]], [[tech.finitely-many-elements-lie-in-one-member]],
+    and [[tech.lift-from-a-quotient]] for simplicity of $G/M$.'

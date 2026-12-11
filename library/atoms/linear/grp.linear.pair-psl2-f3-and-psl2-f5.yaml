@@ -1,0 +1,73 @@
+id: grp.linear.pair-psl2-f3-and-psl2-f5
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two cases: $PSL_2(\mathbb{F}_3)$, of order $12$, and $PSL_2(\mathbb{F}_5)$, of order $60$.**
+
+  *Case 1.* $SL_2(\mathbb{F}_3)$ has $3 \cdot (3^2 - 1) = 24$ elements and its centre is $\lbrace I, -I \rbrace$, so $PSL_2(\mathbb{F}_3)$ has $12$ elements. Each is a pair $\lbrace A, -A \rbrace$ and acts on the four points $\infty, 0, 1, 2$ of $P^1(\mathbb{F}_3)$. Six matrices of determinant $1$ have trace $0$: they are $\pm$ the matrices with rows
+
+  $$(0, 1), (2, 0); \qquad (1, 1), (1, 2); \qquad (2, 1), (1, 1).$$
+
+  Each has square $-I$ (for a $2 \times 2$ matrix $A$ of determinant $1$ and trace $0$, the Cayley–Hamilton theorem gives $A^2 = -I$). So they give three elements of order $2$ in $PSL_2(\mathbb{F}_3)$, the Möbius maps
+
+  $$z \mapsto -\frac{1}{z}, \qquad z \mapsto \frac{z + 1}{z - 1}, \qquad z \mapsto \frac{1 - z}{1 + z},$$
+
+  which act on the four points as $(\infty\ 0)(1\ 2)$, $(\infty\ 1)(0\ 2)$ and $(\infty\ 2)(0\ 1)$. Together with the identity they form a subgroup $V$ of order $4$: the product of any two distinct permutations from the three is the third. Conjugate matrices have the same trace, so conjugation permutes the three elements among themselves, and $V$ is normal. The $12$ elements fall into conjugacy classes of sizes $1, 3, 4, 4$: the identity, the three elements of $V$, and two classes of elements of order $3$. So $PSL_2(\mathbb{F}_3)$ is not simple.
+
+  *Case 2.* $SL_2(\mathbb{F}_5)$ has $5 \cdot 24 = 120$ elements and centre $\lbrace I, -I \rbrace$, so $PSL_2(\mathbb{F}_5)$ has $60$ elements, acting on the six points $\infty, 0, 1, 2, 3, 4$ of $P^1(\mathbb{F}_5)$. Sorting the elements by the number of points they fix (Proof C below does this by hand):
+
+  | fixed points | number of elements | order | conjugacy classes |
+  |---|---|---|---|
+  | all six | $1$ | $1$ | one class |
+  | exactly one | $24$ | $5$ | two classes of $12$ |
+  | exactly two | $15$ | $2$ | one class of $15$ |
+  | none | $20$ | $3$ | one class of $20$ |
+
+  A normal subgroup is a union of classes that contains the identity, and its order divides $60$. The sums of $1$ and some of $15, 20, 12, 12$ are
+
+  $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60,$$
+
+  and of these only $1$ and $60$ divide $60$. So $PSL_2(\mathbb{F}_5)$ is simple. (In Case 1 the same test does not exclude $1 + 3 = 4$, which divides $12$.)
+
+  Now set the two groups $SL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_5)$ side by side, each acting on its projective line, with $A = \lbrace E_{12}(b) \rbrace$ inside the stabiliser of $\infty$:
+
+  | | $SL_2(\mathbb{F}_3)$ | $SL_2(\mathbb{F}_5)$ |
+  |---|---|---|
+  | order | $24$ | $120$ |
+  | acts on | $4$ points, $2$-transitively | $6$ points, $2$-transitively |
+  | kernel of the action | $\lbrace I, -I \rbrace$ | $\lbrace I, -I \rbrace$ |
+  | stabiliser of $\infty$ | upper triangular, order $6$ | upper triangular, order $20$ |
+  | $A$: abelian, normal in the stabiliser | order $3$ | order $5$ |
+  | conjugates of $A$ | $4$, one for each point | $6$, one for each point |
+  | their union | $I$ and the $8$ transvections | $I$ and the $24$ transvections |
+  | the conjugates generate | $SL_2(\mathbb{F}_3)$ | $SL_2(\mathbb{F}_5)$ |
+  | normal subgroups, by order | $1, 2, 8, 24$ | $1, 2, 120$ |
+
+  **What do the two cases share, and where do they part?** Eight rows of the table agree in kind. Something not in the table must account for the normal subgroup of order $8$ on the left. What would you compute next?
+
+  <details><summary>Answer</summary>
+
+  The eight rows are the first three hypotheses of Iwasawa's criterion ([[grp.linear.iwasawa]]): a primitive action, an abelian normal subgroup $A$ of a point stabiliser, and the conjugates of $A$ generating the group. They hold in both cases, and statement 1 of the criterion then says, in both cases, that every normal subgroup lies in the kernel $\lbrace I, -I \rbrace$ or contains the derived subgroup. The row that is missing is the derived subgroup:
+
+  | | $SL_2(\mathbb{F}_3)$ | $SL_2(\mathbb{F}_5)$ |
+  |---|---|---|
+  | derived subgroup | order $8$, index $3$ | the whole group |
+
+  On the right the group is perfect, so "contains the derived subgroup" means "is everything", and $PSL_2(\mathbb{F}_5)$ is simple. On the left the derived subgroup is the quaternion subgroup of order $8$ ([[grp.zoo.sl2-f3-quaternion-subgroup]]): it consists of $\pm I$ and the six matrices of trace $0$, and its image in $PSL_2(\mathbb{F}_3)$ is $V$.
+
+  The difference can be traced to one line of arithmetic. In $SL_2(F)$,
+
+  $$\left[ \begin{pmatrix} a & 0 \\ 0 & a^{-1} \end{pmatrix},\ E_{12}(b) \right] = E_{12}\big((a^2 - 1)\,b\big),$$
+
+  so a transvection is a commutator as soon as some $a \in F^\ast$ has $a^2 \ne 1$. In $\mathbb{F}_5$, $a = 2$ gives $a^2 - 1 = 3$. In $\mathbb{F}_3$ the only non-zero elements are $1$ and $-1$, and $a^2 = 1$ for both. The main theorem below, [[grp.linear.psl-simple]], says that this is the whole story for every $n$ and every field: the first three hypotheses always hold, and the fourth fails only for $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_3)$.
+
+  </details>
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 171
+  last: 232
+references:
+- grp.linear.iwasawa
+- grp.linear.psl-simple
+- grp.zoo.sl2-f3-quaternion-subgroup

@@ -1,0 +1,29 @@
+id: grp.extensions.kernel-and-image-invariant.proof-move-the-map-past-the-action
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the lemma on kernels and images.**
+
+  *Idea.* The defining equation $T\rho(g) = \rho'(g)T$ lets $T$ be moved past the action, in either direction.
+
+  *Item 1.* Let $v \in \ker T$ and $g \in G$. Then $T(\rho(g)v) = \rho'(g)(Tv) = \rho'(g)0 = 0$, so $\rho(g)v \in \ker T$. Let $v' = Tv \in \operatorname{im} T$ and $g \in G$. Then $\rho'(g)v' = \rho'(g)Tv = T(\rho(g)v) \in \operatorname{im} T$. The kernel and the image of a linear map are subspaces, so both are invariant subspaces.
+
+  *Item 2.* Let $T$ be bijective and $g \in G$. Apply $T^{-1}$ on the left and on the right of $T\rho(g) = \rho'(g)T$: this gives $\rho(g)T^{-1} = T^{-1}\rho'(g)$, which is the defining equation for $T^{-1}$. The inverse of a bijective linear map is linear.
+
+  *Item 3.* For $g \in G$, $(T - \lambda\,\mathrm{id})\rho(g) = T\rho(g) - \lambda\rho(g) = \rho(g)T - \lambda\rho(g) = \rho(g)(T - \lambda\,\mathrm{id})$, using that $\rho(g)$ is linear. So $T - \lambda\,\mathrm{id}$ is a homomorphism of representations, and its kernel is invariant by item 1. $\blacksquare$
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 197
+  last: 210
+cited_uses:
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]].'
+legacy_target: grp.extensions.kernel-and-image-invariant
+references:
+- grp.extensions.linear-representation
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]].'
+  packaging:
+  - Direct.

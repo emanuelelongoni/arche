@@ -1,0 +1,15 @@
+id: grp.linear.false-derived-subgroup-of-triangular-always-unitriangular.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Over $\mathbb{F}_2$ every invertible triangular matrix has $1$ on the diagonal, so $B_3(\mathbb{F}_2) = U_3(\mathbb{F}_2) = H(\mathbb{F}_2)$, of order $8$. Its derived subgroup is its centre $\lbrace (0, 0, c) \rbrace$, of order $2$ ([[grp.linear.heisenberg-group]]), not $U_3(\mathbb{F}_2)$. For $n = 2$, $B_2(\mathbb{F}_2) = U_2(\mathbb{F}_2)$ has order $2$ and trivial derived subgroup.
+
+  *Where the argument fails.* The proof needs $\lambda \in F$ with $\lambda \ne 0, 1$, to make $[t, E_{ij}(c)] = E_{ij}((\lambda - 1)c)$ non-trivial. In $\mathbb{F}_2$ there is none, and $T_n(\mathbb{F}_2) = \lbrace I \rbrace$: there are no diagonal matrices to commute with.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 612
+  last: 620
+refutes: grp.linear.false-derived-subgroup-of-triangular-always-unitriangular
+references:
+- grp.linear.heisenberg-group

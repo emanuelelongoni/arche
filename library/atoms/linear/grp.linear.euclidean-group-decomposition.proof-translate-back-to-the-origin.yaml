@@ -1,0 +1,56 @@
+id: grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the decomposition: translate back to the origin.**
+
+  *Idea, and a method.* To understand an isometry $f$, first undo where it sends $0$: follow $f$ by the translation that brings $f(0)$ back to $0$. What is left fixes $0$, so it is pinned down by where it sends $e_1$ and $e_2$, and it is a rotation or a reflection. In this way every question about $E_2$ is reduced to one about $O_2$, which is a group of $2 \times 2$ matrices. The same two moves, bring one point back to a standard place and then use that a few points determine the map, recur for affine maps and for Möbius maps in later lessons of this cluster.
+
+  *Existence.* Let $a = f(0)$ and $s = t_{-a} f$. The translation $t_{-a}$ is an isometry and a composite of isometries is an isometry ([[grp.linear.plane-isometry]]), so $s$ is an isometry, and $s(0) = f(0) - a = 0$. So $s \in O_2$. Since $t_a t_{-a}$ is the identity, $t_a s = t_a t_{-a} f = f$.
+
+  *Uniqueness.* Suppose $t_a s = t_b r$ with $s, r \in O_2$. Evaluating at $0$ gives $a + s(0) = b + r(0)$, that is $a = b$. Then for every $x$, $s(x) + a = r(x) + a$, so $s = r$.
+
+  *Part 1.* $t_a$ is a bijection with inverse $t_{-a}$, and $s$ is a bijection with inverse $s^{-1} \in O_2$ by part 4 of [[grp.linear.o2-rotations-and-reflections]]. So $f = t_a s$ is a bijection with inverse $s^{-1} t_{-a}$, a composite of two isometries and so an isometry.
+
+  *Part 2.* Composition is associative; the identity is an isometry; the composite of two isometries is an isometry; and by part 1 every isometry has an inverse in $E_2$. So $E_2$ is a group ([[grp.foundations.group]]).
+
+  *Part 3.* $\mathrm{Trans}_2$ contains the identity $t_0$, and $t_a t_b = t_{a + b}$ and $t_a^{-1} = t_{-a}$ lie in it, so it is a subgroup by the subgroup test ([[grp.foundations.subgroup]]). $O_2$ is a subgroup because it is a group under the same operation ([[grp.linear.rotation-reflection-rules]]). They meet only in the identity ([[grp.linear.plane-isometry]]), and the existence of the decomposition says that $E_2 = \mathrm{Trans}_2\, O_2$.
+
+  *Part 4.* By part 1 of [[grp.linear.o2-rotations-and-reflections]], $s$ is given by a matrix $A$ that is some $\mathrm{Rot}(\theta)$ or $\mathrm{Ref}(\varphi)$, and $f(x) = t_a(s(x)) = Ax + a$. $\blacksquare$
+
+
+  This is the only proof offered, and the writer knows no proof of the decomposition by a different idea. Proof B of [[grp.linear.o2-rotations-and-reflections]] gives part 4 without the decomposition, by applying polarisation to $x \mapsto f(x) - f(0)$, but that is the same move, subtracting the image of $0$, in other words.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 287
+  last: 308
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
+    [[grp.foundations.group]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
+    [[grp.foundations.group]], [[grp.foundations.subgroup]].'
+- atom: grp.linear.o2-rotations-and-reflections
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
+    [[grp.foundations.group]], [[grp.foundations.subgroup]].'
+- atom: grp.linear.plane-isometry
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
+    [[grp.foundations.group]], [[grp.foundations.subgroup]].'
+- atom: grp.linear.rotation-reflection-rules
+  citation: '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
+    [[grp.foundations.group]], [[grp.foundations.subgroup]].'
+legacy_target: grp.linear.euclidean-group-decomposition
+references:
+- grp.foundations.group
+- grp.foundations.subgroup
+- grp.linear.o2-rotations-and-reflections
+- grp.linear.plane-isometry
+- grp.linear.rotation-reflection-rules
+annotations:
+  uses_note:
+  - '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
+    [[grp.foundations.group]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct.

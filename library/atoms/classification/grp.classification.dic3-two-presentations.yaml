@@ -1,0 +1,24 @@
+id: grp.classification.dic3-two-presentations
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the dicyclic group of order 12 and its two presentations).** Let $G_1$ and $G_2$ be the groups given by the presentations ([[grp.free.presentation]])
+
+  $$G_1 = \langle a, b \mid a^6 = e,\ b^2 = a^3,\ b a b^{-1} = a^5 \rangle, \qquad G_2 = \langle x, y \mid x^3 = e,\ y^4 = e,\ y x y^{-1} = x^2 \rangle .$$
+
+  1. There is an isomorphism $\varphi : G_2 \to G_1$ with $\varphi(x) = a^2$ and $\varphi(y) = b$. Its inverse $\psi$ has $\psi(a) = x^2 y^2$ and $\psi(b) = y$.
+  2. $G_1$ has exactly $12$ elements. They are $a^i b^j$ with $0 \le i < 6$ and $j \in \lbrace 0, 1 \rbrace$, and these twelve are different from one another. The element $a$ has order $6$ and $b$ has order $4$. Likewise the elements of $G_2$ are the twelve different products $x^i y^j$ with $0 \le i < 3$ and $0 \le j < 4$.
+  3. $G_1$ is not abelian. Its only involution is $a^3 = b^2$, and its centre is $\lbrace e, a^3 \rbrace$.
+
+  This group is the *dicyclic group of order $12$*, written $\mathrm{Dic}_3$ ([[grp.zoo.dic3]]). Since $a^5 = a^{-1}$, the third relation of $G_1$ says that $b$ inverts $a$. In the language of [[lesson.grp.classification.orders-2p-pq-and-p-squared]], $G_2$ is a group with $x$ of order $3$, $y$ of order $4$ and twist $t = 2$.
+
+  Part 2 has two halves. "At most $12$ elements" uses only the relations of $G_1$. "At least $12$" cannot come from the relations alone, since relations only ever make a group smaller; it needs a group in which the relations hold and which visibly has $12$ elements.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 202
+  last: 214
+references:
+- grp.free.presentation
+- grp.zoo.dic3
+- lesson.grp.classification.orders-2p-pq-and-p-squared

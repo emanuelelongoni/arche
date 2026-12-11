@@ -1,0 +1,18 @@
+id: grp.products.product-commutative-associative
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the product is commutative and associative up to isomorphism).**
+
+  1. $\sigma : G \times H \to H \times G$, $\sigma(g, h) = (h, g)$, is an isomorphism.
+  2. $((g, h), k) \mapsto (g, (h, k))$ and $((g, h), k) \mapsto (g, h, k)$ are isomorphisms $(G \times H) \times K \to G \times (H \times K)$ and $(G \times H) \times K \to G \times H \times K$.
+  3. If $1$ is a group with one element, then $g \mapsto (g, e)$ is an isomorphism $G \to G \times 1$.
+  4. If $\lambda : G \to G_0$ and $\mu : H \to H_0$ are isomorphisms, then $(g, h) \mapsto (\lambda(g), \mu(h))$ is an isomorphism $G \times H \to G_0 \times H_0$.
+
+  When $G = H$, the map $\sigma$ is a map from $G \times G$ to itself, and it is not the identity map as soon as $G$ has more than one element: it moves every pair $(g, h)$ with $g \ne h$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 215
+  last: 224
+references: []

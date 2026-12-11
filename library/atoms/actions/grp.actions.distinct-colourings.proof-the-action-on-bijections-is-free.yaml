@@ -1,0 +1,41 @@
+id: grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on colourings with all colours different: the action is free.**
+
+  *Idea.* An injective colouring remembers every point by its colour, so an element fixing it fixes every point, and faithfulness makes that element the identity. Then every orbit has $|G|$ colourings.
+
+  Let $I$ be the set of injective colourings. It is carried to itself by $G$: $g \cdot f = f \circ \rho(g)^{-1}$, where $\rho(g)$ is the permutation $x \mapsto g \cdot x$, and a composite of an injective map with a bijection is injective. There are $k(k-1)\cdots(k-n+1)$ injective colourings, choosing the colours of the $n$ points one at a time.
+
+  Let $f \in I$ and $g \cdot f = f$. Then $f(g^{-1} \cdot x) = f(x)$ for every $x$, and since $f$ is injective, $g^{-1} \cdot x = x$ for every $x$. So $g^{-1}$ lies in the kernel of the action ([[grp.actions.permutation-representation]]), which is trivial because the action is faithful; so $g = e$. So the stabiliser of every $f \in I$ is trivial, that is, $G$ acts freely on $I$. By [[grp.actions.orbit-stabiliser-finite-count]] every orbit in $I$ has $|G|$ elements, and the orbits partition $I$ ([[grp.actions.orbits-partition]]), so there are $|I| / |G|$ of them. $\blacksquare$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 287
+  last: 298
+cited_uses:
+- atom: grp.actions.free-action
+  citation: '[[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.orbits-partition]].'
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.orbits-partition]].'
+legacy_target: grp.actions.distinct-colourings
+references:
+- grp.actions.free-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.actions.permutation-representation
+annotations:
+  uses_note:
+  - '[[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.orbits-partition]].'
+  packaging:
+  - Direct.

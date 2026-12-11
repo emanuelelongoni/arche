@@ -1,0 +1,24 @@
+id: x.grp.order.lattice.07
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 7.** The lines below, put in the right order, prove: *if every subset of a poset $P$ has an infimum, then every subset $S$ of $P$ has a supremum.* Two lines do not belong. Give the order of the others.
+
+  - (A) Let $U$ be the set of upper bounds of $S$, and let $s$ be the infimum of $U$, which exists by hypothesis.
+  - (B) Let $x \in S$. By the definition of an upper bound, $x \le u$ for every $u \in U$; that is, $x$ is a lower bound of $U$.
+  - (C) Since $s$ is the greatest lower bound of $U$, $x \le s$ for this $x$, and so for every $x \in S$.
+  - (D) Hence $s$ is an upper bound of $S$; that is, $s \in U$.
+  - (E) As $s$ is the infimum of $U$, it lies below every element of $U$; being itself in $U$, it is the least element of $U$.
+  - (F) The least element of the set of upper bounds of $S$ is by definition the supremum of $S$; so $s = \bigvee S$.
+  - (G) Since $S \subseteq U$, the infimum $s$ of $U$ lies below every element of $S$.
+  - (H) Since $s$ is the infimum of $U$, it lies above every element of $U$.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 678
+  last: 704
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

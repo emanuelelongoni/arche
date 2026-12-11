@@ -1,0 +1,31 @@
+id: x.grp.cosets.lagrange.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $G = V_4$, $d = 4$; no smaller group will do. (b) There is none.
+
+  (a) $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is a subgroup of order $4$ of itself, and has no element of order $4$. No smaller example exists. For $d = 1$ the identity has order $1$. If $d$ is a prime $p$, a subgroup of order $p$ is cyclic ([[grp.cosets.prime-order-cyclic]]), so a generator of it has order $p$. So $d$ is composite, hence $d \ge 4$, and $|G| \ge d \ge 4$. Another example, of order $6$: $S_3$ is a subgroup of order $6$ of itself and has no element of order $6$.
+
+  (b) An element of order $|G|$ generates a subgroup with $|G|$ elements ([[grp.foundations.order-of-cyclic-group]]), which is $G$; so $G$ would be cyclic.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 445
+  last: 463
+solves: x.grp.cosets.lagrange.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.cosets.prime-order-cyclic
+- grp.foundations.order-of-cyclic-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The argument that $d$ must be composite is [[grp.cosets.prime-order-cyclic]] used as a filter. The
+    groups in which every divisor of the order is the order of some element are exactly the cyclic groups,
+    by (b); the groups in which every divisor is the order of some subgroup are much larger, and include
+    all finite abelian groups ([[grp.abelian.converse-of-lagrange]]).

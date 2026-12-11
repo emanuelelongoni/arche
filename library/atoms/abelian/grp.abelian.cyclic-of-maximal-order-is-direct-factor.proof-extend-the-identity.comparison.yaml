@@ -1,0 +1,23 @@
+id: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the three proofs.** In all three the hypothesis does the same piece of arithmetic: by $(\star)$, a $p^k$-th power that lands in $\langle u \rangle$, with $k \le n$, is killed by $p^{n-k}$, and so, by the first sentence of part 1 of the lemma, a fact about cyclic groups, it is the $p^k$-th power of something in $\langle u \rangle$. The proofs reach it by different paths. Proof A uses the hypothesis, apart from the case $n = 0$, only inside part 2 of the lemma, to lift a coset to an element of the same order. Proof B uses $(\star)$ once directly, to see that $\bar u$ has the largest order in $A / X$, and then part 3 of the lemma in $A / X$, to find an element of order $p$ outside a cyclic subgroup. Proof C uses $(\star)$ directly in Step 2, to get $k \le n$ and $f(h)^{p^{n-k}} = e$, and then only the first sentence of part 1, to choose the image of a new element. So they are not three different uses of the hypothesis; they differ in how the construction is organised.
+
+  - *Proof A* inducts on the order through the quotient $A / \langle u \rangle$ and lifts a whole decomposition at once. It needs the product theorem for smaller groups, so it proves the two theorems together. In return it gives the complement with explicit generators, one lift for each cyclic factor of the quotient, and shows that the complement is a copy of $A / \langle u \rangle$.
+  - *Proof B* makes one extremal choice and argues by contradiction. It needs nothing about smaller groups, and it shows that every subgroup maximal among those missing $\langle u \rangle$ is a complement, so complements can be grown greedily from any subgroup that misses $\langle u \rangle$.
+  - *Proof C* builds a homomorphism. It shows what the other two hide: the complements of $\langle u \rangle$ are exactly the kernels of homomorphisms $A \to \langle u \rangle$ that fix $u$, and different such homomorphisms have different kernels. Step 1 shows that each kernel is a complement. Conversely, if $A = \langle u \rangle \times L$, sending $zg$ to $z$, for $z \in \langle u \rangle$ and $g \in L$, is a homomorphism (as $A$ is abelian) that fixes $u$ and has kernel $L$. And a homomorphism $f$ that fixes $u$ is determined by its kernel $L$: it is the identity on $\langle u \rangle$ and trivial on $L$, so $f(zg) = z$. Exercise 16 counts the complements through an equivalent bijection: once one complement $X$ is fixed, such an $f$ is determined by its restriction $\varphi : X \to \langle u \rangle$, any homomorphism $\varphi$ occurs, and $\ker f$ is the subgroup $K_\psi$ of Exercise 16(a), with $K = X$ and $\psi(x) = \varphi(x)^{-1}$.
+
+  Proofs B and C are the ones that generalise beyond finite groups. With Zorn's lemma choosing the largest subgroup, or the largest partial homomorphism, they become the two standard proofs that a divisible subgroup is a direct summand ([[grp.abelian.divisible-group]], [[grp.abelian.homomorphisms-into-divisible-extend]]); there divisibility supplies the roots that part 1 of the lemma supplies here. Proof A does not generalise in that direction, since it inducts on the order.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 253
+  last: 288
+source_proof_group:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity
+references:
+- grp.abelian.divisible-group
+- grp.abelian.homomorphisms-into-divisible-extend

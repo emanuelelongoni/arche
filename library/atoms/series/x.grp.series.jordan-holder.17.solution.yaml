@@ -1,0 +1,50 @@
+id: x.grp.series.jordan-holder.17.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **One line of development.** Every group with these factors has order $n = p_1 \cdots p_k$, and $C_n$ is always one of them. The question is when there is no other.
+
+  *Repeated prime.* If two of the primes are equal, say to $p$, then $p$ divides $n/p$. The groups $C_n$ and $C_p \times C_{n/p}$ both have the factors $C_{p_1}, \dots, C_{p_k}$ ([[grp.series.composition-series-of-cyclic-groups]], [[grp.series.composition-factors-of-products]]), and they are not isomorphic: $C_n$ has an element of order $n$, while in $C_p \times C_{n/p}$ the order of $(a, b)$ is the least common multiple of the orders of $a$ and $b$, which divide $p$ and $n/p$, so it divides $n/p$, as $p$ divides $n/p$. So the primes must be distinct, $n$ squarefree.
+
+  *A prime dividing another prime minus one.* If $p$ and $q$ are among the primes and $p$ divides $q - 1$, there is a non-abelian group $F$ of order $pq$, the maps $x \mapsto ax + b$ of $\mathbb{Z}/q$ with $a^p = 1$ ([[grp.products.order-pq-inside-affine-group]]). Then $F \times C_{n/(pq)}$ is non-abelian with the factors $C_{p_1}, \dots, C_{p_k}$, so it is a second group.
+
+  *Conjecture.* Exactly one group has the factors $C_{p_1}, \dots, C_{p_k}$ if and only if the $p_i$ are distinct and no $p_i$ divides $p_j - 1$; equivalently, $\gcd(n, \varphi(n)) = 1$, where $\varphi$ is Euler's function ([[grp.cosets.euler-phi]]). The two forms agree because $\varphi(u v) = \varphi(u) \varphi(v)$ for coprime $u$ and $v$ ([[grp.products.crt-units]]) and $\varphi(p^a) = p^{a-1}(p - 1)$, so $\varphi(n)$ is the product of the numbers $p^{a-1}(p - 1)$ over the prime powers $p^a$ that divide $n$ exactly. If $p^2$ divides $n$, then $p$ divides $\varphi(n)$, so $\gcd(n, \varphi(n)) = 1$ forces $n$ to be squarefree; and for squarefree $n$, $\varphi(n) = \prod (p_i - 1)$, which has no prime factor in common with $n$ exactly when no $p_i$ divides any $p_j - 1$. The numbers below $60$ with this property are $1, 2, 3, 5, 7, 11, 13, 15, 17, 19, 23, 29, 31, 33, 35, 37, 41, 43, 47, 51, 53, 59$.
+
+  *Proof of the converse.* Suppose $\gcd(n, \varphi(n)) = 1$ and $G$ has the factors $C_{p_1}, \dots, C_{p_k}$; we show $G$ is cyclic, by induction on $k$. For $k \le 1$, $G$ has order $1$ or a prime. For $k \ge 2$, let $M$ be the second term of a composition series, so $G/M \cong C_p$ for one of the primes $p$, and $M$ has the remaining factors. As $n$ is squarefree, $\varphi(n) = \varphi(n/p)(p - 1)$, so $\varphi(n/p)$ divides $\varphi(n)$ and $n/p$ also satisfies $\gcd(n/p, \varphi(n/p)) = 1$; so $M$ is cyclic of order $n/p$ by induction. $G$ acts on $M$ by conjugation, and $G/C_G(M)$ embeds in $\operatorname{Aut}(M)$ ([[grp.homs.n-over-c]]), which has order $\varphi(n/p)$ ([[grp.zoo.cn-automorphisms]]). As $M$ is abelian, $M \le C_G(M)$, so $[G : C_G(M)]$ divides $[G : M] = p$. And $p$ does not divide $\varphi(n/p)$, which divides $\varphi(n)$. So $C_G(M) = G$, and $M$ lies in the centre $Z(G)$. Then $G/Z(G)$ is a quotient of $G/M \cong C_p$, so cyclic, and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). An abelian group of squarefree order $n$ has an element of each prime order dividing $n$ (Cauchy's theorem, [[grp.actions.cauchy]]), and the product of these commuting elements of coprime orders has order $n$; so $G$ is cyclic. For the order of the product: if $a$ and $b$ commute and have coprime orders $r$ and $s$, then $(ab)^{rs} = a^{rs} b^{rs} = e$; and if $(ab)^t = e$, then $a^t = b^{-t}$ lies in $\langle a \rangle \cap \langle b \rangle$, which is trivial because the orders of the two subgroups are coprime (`grp.cosets.coprime-orders-meet-trivially`), so $a^t = b^t = e$, $r$ and $s$ divide $t$, and $rs$ divides $t$. So $ab$ has order $rs$, and multiplying in the elements of prime order one at a time gives an element of order $n$.
+
+  **What else a reader might find.** The condition $\gcd(n, \varphi(n)) = 1$ is known to characterise the $n$ for which every group of order $n$ is cyclic; the step from "every group with these composition factors" to "every group of this order" needs that every group of such an order has cyclic composition factors, which is a harder theorem. The case $k = 2$ is [[grp.sylow.order-pq]].
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 855
+  last: 878
+solves: x.grp.series.jordan-holder.17
+techniques:
+- atom: tech.induct-along-a-series
+  citation: '[[tech.induct-along-a-series]]: induction on the number of composition factors, removing
+    the top one. [[tech.search-the-small-groups-first]] to find the pattern.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.induct-along-a-series]]: induction on the number of composition factors, removing
+    the top one. [[tech.search-the-small-groups-first]] to find the pattern.'
+references:
+- grp.actions.cauchy
+- grp.cosets.euler-phi
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.n-over-c
+- grp.pgroups.order-p-squared
+- grp.products.crt-units
+- grp.products.order-pq-inside-affine-group
+- grp.series.composition-factors-of-products
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.groups-with-given-small-factors
+- grp.sylow.order-pq
+- grp.zoo.cn-automorphisms
+- tech.induct-along-a-series
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.induct-along-a-series]]: induction on the number of composition factors, removing the top
+    one. [[tech.search-the-small-groups-first]] to find the pattern.'
+  related_uses:
+  - '[[grp.sylow.order-pq]]; [[grp.series.groups-with-given-small-factors]]; [[grp.cosets.quotient-by-centre-cyclic]]
+    is used the same way in [[grp.pgroups.order-p-squared]].'

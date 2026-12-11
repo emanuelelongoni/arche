@@ -1,0 +1,280 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.counting-subgroups",
+    "title": "Counting subgroups modulo p",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.p-group",
+        "reason": "Every theorem except the one on solutions of x^p = e is about a group of order p^n; the example on infinite 2-groups uses the element-wise definition."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "The lemma on maximal subgroups containing a subgroup uses that the maximal subgroups are the subgroups of index p and that they are normal; Exercise 10(b) uses that every proper subgroup lies in a maximal one."
+      },
+      {
+        "id": "grp.nilpotent.frattini-subgroup",
+        "reason": "The lemma and Proof A use the Frattini subgroup, the intersection of the maximal subgroups, and that every maximal subgroup contains it."
+      },
+      {
+        "id": "grp.pgroups.burnside-basis",
+        "reason": "The lemma uses that G/Phi(G) is elementary abelian of order p^d and that a subset of G whose image generates G/Phi(G) generates G."
+      },
+      {
+        "id": "grp.pgroups.rank-of-p-group",
+        "reason": "The lemma, Proof A and Exercises 8, 9 and 16 write d(G) for the dimension of G/Phi(G)."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroup-count",
+        "reason": "Proof A uses that G has (p^d - 1)/(p - 1) maximal subgroups; it is the case H = e of the lemma. Exercise 15 sums over the maximal subgroups and uses that their number is 1 modulo p; Exercise 16 reads the number modulo p^2."
+      },
+      {
+        "id": "grp.pgroups.cyclic-iff-one-maximal",
+        "reason": "Exercises 11 and 16 use that a p-group with d(G) = 1, equivalently with one maximal subgroup, is cyclic."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian-classification",
+        "reason": "The lemma and the proof of the theorem on normal subgroups identify an elementary abelian group of order p^e with C_p^e."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian-subgroup-count",
+        "reason": "The lemma counts the subgroups of index p of C_p^e, and the proof on normal subgroups the subgroups of order p of C_p^a, by the Gaussian binomial coefficients; the example on C_p^n quotes the theorem in full."
+      },
+      {
+        "id": "grp.pgroups.omega-and-p-th-powers",
+        "reason": "The proof on normal subgroups uses that the elements x with x^p = e of a finite abelian p-group form an elementary abelian subgroup."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "The proof on normal subgroups starts from a non-trivial centre."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "Exercise 10(a) uses that every group of order p^2 is abelian, so that for k <= 2 the abelian subgroups of order p^k are all the subgroups of order p^k."
+      },
+      {
+        "id": "grp.pgroups.normal-meets-centre",
+        "reason": "The proof on normal subgroups uses that a non-trivial normal subgroup meets the centre in more than e; Exercise 1 uses it for the Heisenberg group."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-every-order",
+        "reason": "The lesson gives a further proof of it, from the count of subgroups by Proof A, which does not depend on it; the theorem on normal subgroups and the Connections compare the two."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "The proof on solutions of x^p = e lets a group of order p act on tuples; Proof B, the further proof of the theorem on subgroups of every order and Exercises 14 and 15 let G act on subgroups by conjugation; all read the number of fixed points modulo p."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The further proof of the theorem on subgroups of every order reads the size of a conjugation orbit as the index of a normaliser."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The lemma, the proof on normal subgroups and Exercises 1, 8, 13 and 14 match subgroups (and normal subgroups) of G containing N with subgroups of G/N."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The proof on solutions of x^p = e uses that each element other than e of a group of order p has order p, and the remark under that theorem that no element other than e has x^p = e when p does not divide |G|; the lemma gets |M/Phi| = |M|/|Phi|; Exercise 4 uses that every subgroup of G has order p^k with k <= n; Exercise 12 uses that the order of an element of a cyclic group of order p^k divides p^k."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The proof on normal subgroups finds an element of order p as a power of any element other than e."
+      },
+      {
+        "id": "grp.zoo.cn-subgroup-lattice",
+        "reason": "The example on groups of order 8 and Exercises 12 and 17 use that a cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.zoo.index-two-subgroup-contains-squares",
+        "reason": "Exercise 1 finds the subgroups of index 2 of D_8, Q_16 and C_4 x C_4 as the subgroups containing all squares."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The pair, the example of the double count and several exercises work in D_4 = <r, s>."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The pair and the false statement on a unique subgroup of order p work in Q_8."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "Exercises 1, 6 and 16 use the Heisenberg group of upper unitriangular 3 x 3 matrices over F_p."
+      },
+      {
+        "id": "grp.zoo.s4-subgroups",
+        "reason": "The example on orders that are not prime powers and Exercise 18 quote the numbers of subgroups of S_4 of each order."
+      },
+      {
+        "id": "grp.zoo.a4-subgroup-lattice",
+        "reason": "The example on orders that are not prime powers and Exercise 18 quote the subgroups of A_4."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Exercises 2 and 18 count the elements of S_4 and A_4 of orders 2 and 3 by cycle type."
+      },
+      {
+        "id": "grp.pgroups.unique-subgroup-of-order-p",
+        "reason": "Exercises 11 and 17 use that a p-group with a unique subgroup of order p is cyclic or generalised quaternion."
+      },
+      {
+        "id": "grp.pgroups.generalised-quaternion-properties",
+        "reason": "Exercise 17 uses that a generalised quaternion group has a cyclic subgroup of index 2 and an element of order 4 outside it."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The example on infinite 2-groups uses the group of complex roots of unity of 2-power order."
+      }
+    ],
+    "techniques": [
+      "tech.count-two-ways",
+      "tech.count-fixed-points-mod-p",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.interpret-the-fixed-points",
+      "tech.induct-on-the-order",
+      "tech.induct-through-the-centre",
+      "tech.do-linear-algebra-over-fp",
+      "tech.lift-from-a-quotient",
+      "tech.build-a-set-to-act-on",
+      "tech.pair-off-with-an-involution",
+      "tech.count-elements-by-order",
+      "tech.tabulate-and-guess",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.counting-subgroups",
+        "rel": "generalises",
+        "to": "grp.pgroups.elementary-abelian-subgroup-count",
+        "reason": "For G = C_p^n the subgroups of order p^k are the k-dimensional subspaces of F_p^n, so the theorem gives the congruence of the Gaussian binomial coefficient to 1 modulo p."
+      },
+      {
+        "from": "grp.pgroups.counting-subgroups-containing",
+        "rel": "generalises",
+        "to": "grp.pgroups.counting-subgroups",
+        "reason": "The theorem on subgroups of order p^k is the case H = e of the theorem on subgroups of order p^k containing H, and the proof of the second is the proof of the first restricted to pairs above H."
+      },
+      {
+        "from": "grp.pgroups.counting-elements-of-order-p",
+        "rel": "equivalent-to",
+        "to": "grp.actions.solutions-of-x-to-the-p",
+        "reason": "Both state that, when p divides |G|, the number of solutions of x^p = e is divisible by p, with the same consequences for elements and subgroups of order p; both are proved by rotating the p-tuples with product e."
+      },
+      {
+        "from": "grp.pgroups.counting-subgroups",
+        "rel": "uses",
+        "to": "grp.pgroups.maximal-subgroup-count",
+        "reason": "Proof A counts pairs (H, M) by M and needs the number of maximal subgroups, (p^d - 1)/(p - 1), modulo p."
+      },
+      {
+        "from": "grp.pgroups.counting-subgroups",
+        "rel": "uses",
+        "to": "grp.actions.fixed-point-congruence",
+        "reason": "Proof B lets G act by conjugation on its subgroups of order p^k; the fixed points are the normal ones, so the two counts agree modulo p."
+      },
+      {
+        "from": "grp.pgroups.counting-subgroups",
+        "rel": "same-idea-as",
+        "to": "grp.sylow.counting",
+        "reason": "In both, a p-group acts by conjugation on a set of subgroups and the count is read modulo p through the fixed points; for Sylow subgroups the acting group is one Sylow subgroup and it fixes only itself."
+      },
+      {
+        "from": "grp.pgroups.counting-normal-subgroups",
+        "rel": "generalises",
+        "to": "grp.pgroups.subgroups-of-every-order",
+        "reason": "A number congruent to 1 modulo p is not 0, so the count of normal subgroups of order p^k shows that one exists."
+      },
+      {
+        "from": "grp.pgroups.false-unique-subgroup-of-order-p-cyclic",
+        "rel": "contrasts-with",
+        "to": "grp.pgroups.unique-subgroup-of-order-p",
+        "reason": "A unique subgroup of order p does not force a p-group to be cyclic, and the theorem names the only other groups that can occur, the generalised quaternion groups."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/counting_subgroups.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 changed units, the front matter, Techniques and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 105,
+      "last": 111,
+      "text": "# Counting subgroups modulo p\n\nThroughout, $p$ is a prime and $G$ is a group of order $p^n$ with $n \\ge 0$, unless a statement says otherwise. For $0 \\le k \\le n$ write $s_k(G)$ for the number of subgroups of $G$ of order $p^k$ and $\\nu_k(G)$ for the number of those that are normal in $G$. The Frattini subgroup $\\Phi(G)$ is the intersection of the maximal subgroups of $G$ ([[grp.nilpotent.frattini-subgroup]]), and $d(G)$ is the number with $|G / \\Phi(G)| = p^{d(G)}$ ([[grp.pgroups.rank-of-p-group]]). $D_4 = \\langle r, s \\rangle$ is the group of symmetries of a square, with $r$ a quarter turn, $s$ a reflection and $s r s^{-1} = r^{-1}$.\n\n## Two cases first"
+    },
+    {
+      "first": 138,
+      "last": 139,
+      "text": "## Statements"
+    },
+    {
+      "first": 169,
+      "last": 170,
+      "text": "## Proofs"
+    },
+    {
+      "first": 310,
+      "last": 311,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 387,
+      "last": 388,
+      "text": "## Exercises"
+    },
+    {
+      "first": 808,
+      "last": 893,
+      "text": "## Techniques in this lesson\n\n**[[tech.count-two-ways]]: count one set in two ways, here modulo $p$.** Used in Proof A (pairs $(H, M)$ with $M$ maximal), in the proof on normal subgroups (pairs $(N, Z)$ with $Z$ central of order $p$), in the proof on subgroups containing $H$, in the example of the double count in $D_4$, and in Exercises 9 and 15. Where else: [[grp.actions.orbit-counting]], [[grp.cosets.product-formula]], [[grp.pgroups.elementary-abelian-subgroup-count.proof-count-independent-tuples]].\n\n**[[tech.count-fixed-points-mod-p]]: a $p$-group acting on a finite set fixes as many points as the set has, modulo $p$.** Used in the proof on solutions of $x^p = e$ (a group of order $p$ rotating tuples), in Proof B and the further proof of the theorem on subgroups of every order (conjugation on subgroups), and in Exercises 7, 14 and 15. Where else: [[grp.actions.cauchy]], [[grp.sylow.counting]], [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]].\n\n**[[tech.act-by-conjugation-on-subgroups]].** Used in Proof B, in the further proof of the theorem on subgroups of every order, and in Exercises 14 and 15. Where else: [[grp.sylow.counting]], [[grp.actions.number-of-conjugates]], [[x.grp.pgroups.normalisers-grow.15]].\n\n**[[tech.interpret-the-fixed-points]]: a subgroup fixed by conjugation is normal.** Used in Proof B, in the further proof of the theorem on subgroups of every order and in Exercises 14 and 15 (in Exercise 15 the fixed points of $G$ on the normal subgroups of $M$ are the subgroups normal in $G$). Where else: [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]], [[grp.actions.cosets-fixed-by-a-subgroup]].\n\n**[[tech.build-a-set-to-act-on]]: tuples with product $e$.** Used in the proof on solutions of $x^p = e$ and in Exercise 7. Where else: [[grp.actions.cauchy]], [[grp.actions.lucas-congruence]].\n\n**[[tech.induct-on-the-order]].** Used in Proof A, the proof on subgroups containing $H$, and Exercise 15, each by induction on $n$ through the maximal subgroups. Where else: [[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.induct-through-the-centre]].** Used in the proof on normal subgroups, which passes to $G/Z$ for each central subgroup $Z$ of order $p$. Where else: [[grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element]], [[grp.pgroups.normalisers-grow]].\n\n**[[tech.do-linear-algebra-over-fp]]: read $G/\\Phi(G)$ as a vector space.** Used in the proof of the lemma on maximal subgroups containing a subgroup (hyperplanes containing a subspace), and in Exercises 8 and 16(c). Where else: [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]].\n\n**[[tech.lift-from-a-quotient]].** Used in the lemma (subgroups of $G$ containing $\\Phi$, and of $V$ containing $W$), in the proof on normal subgroups (normal subgroups of $G$ containing $Z$), and in Exercises 1, 8 and 13. Where else: [[grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside]], [[grp.sylow.existence]].\n\n**[[tech.pair-off-with-an-involution]].** Used in Exercise 5, pairing $x$ with $x^{-1}$. Where else: [[grp.actions.cauchy]] for $p = 2$, [[grp.zoo.dn-subgroup-count]].\n\n**[[tech.count-elements-by-order]].** Used in the last part of the proof on solutions of $x^p = e$ ($p - 1$ elements of order $p$ in each subgroup of order $p$), and in Exercises 1, 2, 6, 12 and 18. Where else: [[grp.zoo.dn-subgroup-count]], [[grp.pgroups.subgroups-of-order-p-squared-group]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercises 16 and 18. Where else: [[grp.foundations.totient-sum]], [[x.grp.pgroups.subgroups-of-every-order.13]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 3 and 10, where the smallest groups ($C_p \\times C_p$, $V_4$, $Q_8$, $C_4 \\times C_2$ and $D_4$) settle the parts that ask for a witness, 3(a), 3(b), 3(d) and 10(a), the last together with a constructed group of order $32$ for $k < n$; 3(c) and 10(b) are proofs. Where else: [[grp.pgroups.false-converse-of-lagrange]], [[grp.pgroups.false-unique-subgroup-of-order-p-cyclic]].\n\nExercises 4, 11 and 17 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the theorems use.** Proof A uses the structure of maximal subgroups ([[grp.pgroups.maximal-subgroups]]) and the Frattini quotient ([[grp.pgroups.burnside-basis]], [[grp.pgroups.maximal-subgroup-count]]); Proof B uses the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) and, through the theorem on normal subgroups, the centre ([[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]]). Both use the count of subgroups of $C_p^n$ ([[grp.pgroups.elementary-abelian-subgroup-count]]).\n- **What they generalise.** For $C_p^n$ the theorem is the congruence $\\binom{n}{k}_p \\equiv 1 \\pmod p$. The theorem on subgroups containing a given subgroup contains the theorem on subgroups as the case $H = \\lbrace e \\rbrace$. The theorem on normal subgroups strengthens [[grp.pgroups.subgroups-of-every-order]], which the lesson proves again by counting.\n- **What it is the same idea as.** The conjugation step of Proof B is the argument of [[grp.sylow.counting]]. The theorem on solutions of $x^p = e$ is [[grp.actions.solutions-of-x-to-the-p]] of the cluster on actions, by the same proof, the rotation proof of [[grp.actions.cauchy]].\n- **What uses it.** Exercises 11 and 17 combine it with [[grp.pgroups.cyclic-iff-one-maximal]] and [[grp.pgroups.unique-subgroup-of-order-p]]; the count of subgroups of order $p$ is the first step in recognising the groups with a unique subgroup of order $p$.\n- **What it is easily confused with.** The congruence is about all subgroups of a given order, or all normal ones. It fails for cyclic subgroups, for subgroups of a given isomorphism type, for abelian subgroups, modulo $p^2$, and for orders that are not prime powers; and it does not say that one subgroup of order $p$ forces a cyclic group. Each of these is a false statement or an exercise above, with a witness.\n- **Beyond this library.** The congruence holds for subgroups of order $p^k$ in any finite group whose order $p^k$ divides (a theorem of Frobenius, not proved here), and for odd $p$ it improves to $1 + p$ modulo $p^2$ for non-cyclic $p$-groups and $0 < k < n$ (Exercise 16 proves the case $k = n - 1$).\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined all 40 units, which are now marked `attacked`, and re-derived every proof and solution by hand. Its own brute-force scripts confirmed the pair (element orders, counts $1, 5, 3, 1$ and $1, 1, 3, 1$, the normal subgroups and the orbits), the table of the groups of order $8$, the double count in $D_4$, the Gaussian counts for $C_2^4$, $C_3^4$ and $C_5^3$, the counts for $S_4$, $A_4$ and $S_3$, the witnesses of the four false statements, and the answers to Exercises 1, 2, 4, 6, 10 and 16, as well as the lemma and the theorem on subgroups containing a given subgroup for every subgroup of twenty groups of order $8$, $16$ and $27$. It found no false mathematical claim. It raised nine objections, about remarks, wording, the front matter and the Techniques section; none is open and no unit is disputed.\n\n1. [[grp.pgroups.counting-subgroups]], the remark after the theorem (unclear): it said that Proof B uses the hypothesis that $|G|$ is a power of $p$ only to make the orbits of conjugation other than fixed points have size divisible by $p$; Proof B also uses it through the theorem on normal subgroups, for a non-trivial centre that every non-trivial normal subgroup meets. Fixed: the remark now names both uses and points to $S_3$, where both fail.\n2. [[grp.pgroups.eg-infinite-abelian-2-groups]] (nit): it called both proofs inductions on the order, while Proof B is direct given the theorem on normal subgroups. Fixed: Proof A is an induction on the order; Proof B counts the fixed points of a finite $p$-group on a finite set of subgroups and rests on the theorem on normal subgroups, which is proved by induction on the order.\n3. [[grp.pgroups.false-count-mod-p-squared]], \"where the argument fails\" (nit): the guess $1 + p$ modulo $p^2$ was stated without the range of $k$. Fixed: it now says $0 < k < n$, and that the count is $1$ for $k = 0$ and $k = n$.\n4. [[x.grp.pgroups.counting-subgroups.10]] (nit): part (a) cited [[grp.pgroups.order-p-squared]], which was missing from `assumes`, and the witness of order $32$ rested only on a computer search. Fixed: the entry is added to `assumes`, and the solution now proves that the group has no abelian subgroup of order $16$: commutators lie in the centre $Z$ of order $2$, so $y \\mapsto [x, y]$ is a homomorphism onto $Z$ with kernel $A$ for every $x$ in an abelian $A$ of order $16$ outside $Z$, which forces the $14$ elements of $A$ outside $Z$ into one coset of $Z$. The remark on groups of order $16$ now says it concerns $k < n$ (for $k = n$ every non-abelian group of order $16$ is a witness). The script asserts the centre, that commutators lie in it, the two commutator identities, and that the group is not abelian.\n5. [[x.grp.pgroups.counting-subgroups.14]] (unclear): \"use counting, not the centre\" seemed met only on the surface, since the quoted counting theorems rest on [[grp.pgroups.maximal-subgroups]]. Answered, and the wording sharpened: [[grp.pgroups.maximal-subgroups]] has a proof that never uses the centre (by [[grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup]] with [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]]), and the Frattini quotient and the counts in $C_p^e$ are built on it and on linear algebra, so the restriction can be met all the way down. The statement now reads \"Do not pass to the centre of $G$ or of any quotient of $G$\" (the attacker's wording, \"use the counting theorems of this lesson\", would point the reader at the theorem to use, which section 5 of the format forbids), and the solution ends with a paragraph saying this.\n6. Front matter `assumes` (nit): three reasons disagreed with the body. Fixed: [[grp.pgroups.minimal-normal-order-p]] is dropped, since nothing in the lesson uses it; the reason for [[grp.pgroups.subgroups-of-every-order]] no longer claims a use in Exercise 17, which uses [[grp.zoo.cn-subgroup-lattice]] for the cyclic subgroup $\\langle x \\rangle$; the reason for [[grp.homs.correspondence]] now names Exercises 1, 8 and 13, not 15.\n7. Techniques section (nit). (a) The \"where else\" of [[tech.count-two-ways]] named [[grp.zoo.elementary-abelian-subgroup-count]], which exists, but the lesson elsewhere cites the count in this cluster. Fixed: it now names the proof in lesson 06 that counts independent tuples in two ways, [[grp.pgroups.elementary-abelian-subgroup-count.proof-count-independent-tuples]]. (b) The entry for [[tech.do-linear-algebra-over-fp]] held an authoring note about the blueprint. Fixed: removed. (c) Exercise 15 reads the fixed points of $G$ on the normal subgroups of $M$ as the subgroups normal in $G$, but was not listed under [[tech.interpret-the-fixed-points]]. Fixed: added to the entry and to the Techniques line of Exercise 15.\n8. [[x.grp.pgroups.counting-subgroups.01]] (nit): the \"two facts\" paragraph formed $G/Q$ without saying that $Q$ is normal, and stated as a hypothesis that every element of $G/Q$ squares to the identity, which is automatic; level 1 seemed light for four groups. Fixed: the paragraph proves both ($g x^2 g^{-1} = (g x g^{-1})^2$; $(gQ)^2 = g^2 Q = Q$), and the exercise is now level 2. The script asserts that $Q$ is normal in $D_8$, $Q_{16}$ and $C_4 \\times C_4$.\n9. [[x.grp.pgroups.counting-subgroups.12]], part (b) (nit): it said for every $p$ that the number of cyclic subgroups of order $p^2$ obeys no congruence modulo $p$, with an example only for $p = 2$. Fixed: the solution adds $C_{p^2}$, with $c_2 = 1$, and $C_{p^2} \\times C_p$, with $c_2 = p$, for every prime $p$. The script asserts both for $p = 2, 3, 5$.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the eight units changed in round 1 ([[grp.pgroups.counting-subgroups]], [[grp.pgroups.eg-infinite-abelian-2-groups]], [[grp.pgroups.false-count-mod-p-squared]] and Exercises 1, 10, 12, 14 and 15), together with the front matter, the Techniques section and this Check record. It found no error or gap in the mathematics and re-derived the hand proof of Exercise 10(a) step by step. Its own scripts confirmed the group of order $32$ (centre $\\lbrace e, z \\rbrace$, commutators in it, the two identities, not abelian, the kernel of $y \\mapsto [x, y]$ of order $16$, no abelian subgroup of order $16$, and $1, 19, 39, 15$ abelian subgroups of orders $1, 2, 4, 8$), that each of the fourteen groups of order $16$ has $1$, $3$, $7$ or $15$ abelian subgroups of order $8$, the counts of Exercise 1, Exercise 12 for $p = 2, 3, 5, 7$, the $p + 1$ subgroups of order $p$ of $C_p \\times C_p$ for $p = 2, 3, 5, 7$, instances of Exercise 14 in $D_8$, $Q_{16}$, $\\mathrm{He}_3$, $C_9 \\rtimes C_3$ and the group of order $32$, Exercise 15, and items 1 to 9 above; and it noted that the $1 + p$ modulo $p^2$ statement agrees with Kulakoff's theorem. It raised six objections, about a remark, wording, the front matter and the Techniques section; none is open and no unit is disputed. The units changed in this round are [[grp.pgroups.counting-subgroups]], [[x.grp.pgroups.counting-subgroups.10]], [[x.grp.pgroups.counting-subgroups.14]] and [[x.grp.pgroups.counting-subgroups.15]].\n\n10. [[grp.pgroups.counting-subgroups]], the remark after the theorem (unclear): \"neither use can be dropped\" was followed only by $S_3$, which showed the two uses in Proof B and nothing about Proof A, and $S_3$ does not show that the conclusion needs the hypothesis, since it has $3$ subgroups of order $2$, an odd number. Fixed: the remark now says that the steps of the proofs fail without the hypothesis, not the conclusion for $S_3$; it adds that the maximal subgroups of $S_3$ have indices $2$ and $3$ and that $S_3/\\Phi(S_3) = S_3$ is not a vector space (for Proof A), keeps the orbit of size $3$ with no normal member (for Proof B), and notes that $3$ is odd, as the theorem on solutions of $x^p = e$ predicts for every finite group. The script checks the indices, $\\Phi(S_3) = \\lbrace e \\rbrace$ and the count, as an instance.\n11. [[x.grp.pgroups.counting-subgroups.14]], closing paragraph (unclear): \"a proof that went through [[grp.pgroups.counting-normal-subgroups]] would use the centre, through its proof\" was false, since Exercise 15 proves that theorem without the centre; and the restriction in the statement did not say whether quoted results may rest on the centre. Fixed: the statement now adds \"and quote a result only if it has a proof that does not either\"; the paragraph says the centre enters only through the proof in the main text, [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]], not through the proof of Exercise 15, and gives the second route to the first part that the attacker found (the normal subgroups of $G$ of order $p^k$ containing $N$ match the normal subgroups of $G/N$ of order $p^{k-j}$, counted by Exercise 15). [[grp.homs.correspondence]] now names Exercise 14 in `assumes`.\n12. [[x.grp.pgroups.counting-subgroups.14]] and [[x.grp.pgroups.counting-subgroups.15]] (nit): \"the number of fixed points is $|\\mathcal{T}| \\equiv 1 \\pmod p$\" read as an equality with $|\\mathcal{T}|$. Fixed in all three places (both parts of Exercise 14 and the count by $M$ in Exercise 15): the number is congruent to the size of the set modulo $p$, hence to $1$.\n13. [[x.grp.pgroups.counting-subgroups.10]] (nit): \"$G$ is not abelian, since $D_4$ is not\" skipped that $D_4$ embeds in $G$. Fixed: the solution computes $[r, s] = r^2$ in $D_4$, so the images of $(r, e)$ and $(s, e)$ have commutator $z \\ne e$. The script asserts $s r^{-1} s^{-1} = r$, $[r, s] = r^2$ and that commutator in $G$.\n14. Techniques section, [[tech.search-the-small-groups-first]] (nit): it said that $V_4$, $Q_8$ and $D_4$ settle each part of Exercises 3 and 10, while 3(c) and 10(b) are proofs and 10(a) also needs the group of order $32$. Fixed: the entry now says the small groups settle the parts that ask for a witness, 3(a), 3(b), 3(d) and 10(a), the last with the constructed group of order $32$, and that 3(c) and 10(b) are proofs.\n15. Front matter `assumes` (nit): the reason for [[grp.cosets.lagrange]] gave Exercise 12 the wrong use, and the reason for [[grp.pgroups.maximal-subgroup-count]] omitted Exercise 15. Fixed: the first now says that Exercise 12 uses that the order of an element of a cyclic group of order $p^k$ divides $p^k$, and also names the remark under the theorem on solutions of $x^p = e$ and Exercise 4; the second adds that Exercise 15 sums over the maximal subgroups and uses that their number is $1$ modulo $p$.\n\n**Script.** `checks/counting_subgroups.py` builds every group it uses explicitly (permutation groups as tuples of images, abelian groups as tuples of residues, $Q_8$ by its multiplication table, $Q_{16}$, $M_{p^3}$ and $C_9 \\rtimes C_3$ as pairs $x^a y^b$, the Heisenberg groups as triples, $C_3 \\wr C_3$ as pairs (vector, rotation), and the group of order $32$ as a quotient of $D_4 \\times D_4$), checks the group axioms for each group of order at most $32$, and finds all subgroups of a $p$-group level by level, each subgroup of order $p^{i+1}$ as $H \\langle g \\rangle$ for a subgroup $H$ of order $p^i$ and an element $g$ outside $H$ that normalises $H$ and has $g^p \\in H$. A general proof is not a concrete claim. For a claim about a family indexed by $p$ or $n$, the script asserts the members listed below and the rest rests on the proof; that is what `script` means on such a unit. It asserts:\n\n- [[grp.pgroups.pair-subgroup-counts-of-d4-and-q8]]: the orders of the elements of $D_4$ and $Q_8$, the lists of subgroups of orders $2$ and $4$ given, the counts $1, 5, 3, 1$ and $1, 1, 3, 1$, the normal ones, the conjugations by $r$, and that the non-normal subgroups of $D_4$ form two orbits of size $2$;\n- [[grp.pgroups.eg-subgroup-counts-of-order-8]]: the whole table, and the named elements and subgroups of $C_4 \\times C_2$;\n- [[grp.pgroups.eg-double-count-in-d4]]: the maximal subgroups, $\\Phi(D_4) = \\langle r^2 \\rangle$, $d = 2$, both counts of the pairs ($7$), and $c(H)$ for each $H$, with $w$;\n- [[grp.pgroups.eg-gaussian-binomial-congruence]]: the counts for $C_2^4$, $C_3^4$, $C_5^3$ by enumeration, their agreement with the Gaussian binomial coefficients, and the residues;\n- [[grp.pgroups.eg-orders-that-are-not-prime-powers]]: the counts for $S_4$ and $A_4$ by order (including $4$ and $0$ subgroups of order $6$), the three subgroups of order $2$ of $S_3$, that none is normal, and the conjugation of $(1\\,2)$ by $(1\\,3)$;\n- [[grp.pgroups.false-count-mod-p-squared]]: $V_4$; and $p + 1$ subgroups of order $p$ in $C_p \\times C_p$ for $p = 3, 5, 7$;\n- [[grp.pgroups.false-cyclic-subgroup-count]]: the elements of order $4$ and the two cyclic subgroups of $C_4 \\times C_2$, and the counts $1, 1, 0$ over its maximal subgroups;\n- [[grp.pgroups.false-subgroups-of-given-type-count]]: the two subgroups of $D_4$ isomorphic to $V_4$ (non-cyclic, of order $4$), that both are normal, and that $\\langle r \\rangle$ contains neither;\n- [[grp.pgroups.false-unique-subgroup-of-order-p-cyclic]]: $Q_8$ has one element of order $2$, no element of order $8$, $j^2 = i^2$, and $j i^{-1} = k$ has order $4$;\n- Exercise 1: all the counts for $D_8$, $Q_{16}$, $C_4 \\times C_4$ and $\\mathrm{He}_3$, the elements of orders $2$ and $4$, the named subgroups of index $2$, the squares, that the subgroup they generate is normal and that conjugates of squares are squares, the centre of $\\mathrm{He}_3$, and that every subgroup of order $9$ contains it;\n- Exercise 2: the counts for $D_n$ for $3 \\le n \\le 12$, for $Q_8$, $S_4$ and $A_4$, and the numbers of elements and subgroups of order $p$ quoted;\n- Exercise 3: the counts for $C_p \\times C_p$ ($p = 2, 3, 5$), $Q_8$, $V_4$ and $C_4 \\times C_2$, and that no group of order $2^n$, $n \\le 4$, or $3^n$, $n \\le 3$, built here has exactly two subgroups of order $p$ (an instance of the argument, which is general);\n- Exercise 4: the totals for $D_4$, $Q_8$ and $\\mathrm{He}_3$, and the congruence with $n + 1$ for every group of order $8$, $16$, $27$ and $81$ built here;\n- Exercise 6: for $p = 3, 5, 7$, that $M_{p^3}$ and $\\mathrm{He}_p$ have order $p^3$ and the stated numbers of elements and subgroups of order $p$, that the solutions of $g^p = e$ in $M_{p^3}$ are the $x^a y^b$ with $p \\mid a$, and the power formulas for all elements; for $p = 2$, that both groups have $5$ elements of order $2$, that $(1, 1, 0)^2 = (0, 0, 1)$ in $\\mathrm{He}_2$, and that both are isomorphic to $D_4$ (by an explicit isomorphism);\n- Exercise 9: the counts in $D_4$ ($1, 3, 3$; the formula's $7$ against $5$);\n- Exercise 10: $0$ abelian subgroups of order $8$ in $D_4$; that the group of order $32$ has $0$ abelian subgroups of order $16$, and the facts its reason uses (the images of $(r^2, e)$ and $(e, r^2)$ agree, the centre is $\\lbrace e, z \\rbrace$, every commutator of $D_4$ lies in $\\lbrace e, r^2 \\rbrace$ and every commutator of the group in its centre, the two commutator identities, $[r, s] = r^2$ in $D_4$, and that the images of $(r, e)$ and $(s, e)$ have commutator $z$, so the group is not abelian); that every group of order $16$ built here (all fourteen) has an odd number of abelian subgroups of order $8$;\n- Exercise 12: the elements of order $4$ and $c_2 = 2$ in $C_4 \\times C_2$, its three subgroups of order $4$, $c_2 = 1$ in $C_{p^2}$ and $c_2 = p$ in $C_{p^2} \\times C_p$ with $p^3 - p^2$ elements of order $p^2$ for $p = 2, 3, 5$, and the formula $(p^k - p^{k-1}) c_k$ for every group of order $8$, $16$ and $27$ built here and every $k$;\n- Exercise 16: the table, for the eight groups named;\n- Exercise 18: the counts for $S_4$ and $A_4$ and their residues.\n\nIt also checks instances of general theorems, which do not earn the mark and whose units are marked `attacked` without `script`: the theorem on subgroups, the theorem on normal subgroups and the theorem on subgroups containing a given subgroup on every group of order $8$, $16$, $27$ and $81$ built here (for the last, every subgroup $H$ and every $k$, for the groups of order at most $27$); the lemma on maximal subgroups containing a subgroup, with its formula through $w$, on the same groups of order at most $27$; the theorem on solutions of $x^p = e$ on $S_3$, $S_4$, $A_4$, $D_5$, $D_6$ and the $p$-groups above; for the remark after the theorem on subgroups, that the maximal subgroups of $S_3$ have indices $2, 3, 3, 3$, that $\\Phi(S_3) = \\lbrace e \\rbrace$ and that $S_3$ has $3$ subgroups of order $2$; and that each conjugation orbit on subgroups has size a power of $p$."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-subgroup-counts-of-d4-and-q8",
+    "grp.pgroups.counting-subgroups",
+    "grp.pgroups.counting-normal-subgroups",
+    "grp.pgroups.counting-elements-of-order-p",
+    "grp.pgroups.maximal-subgroups-containing-a-subgroup",
+    "grp.pgroups.counting-subgroups-containing",
+    "grp.pgroups.counting-elements-of-order-p.proof-cyclic-shift-on-p-tuples",
+    "grp.pgroups.maximal-subgroups-containing-a-subgroup.proof-hyperplanes-containing-the-image",
+    "grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups",
+    "grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p",
+    "grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre",
+    "grp.pgroups.counting-subgroups-containing.proof-pairs-with-maximal-subgroups-containing-h",
+    "grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup",
+    "grp.pgroups.eg-subgroup-counts-of-order-8",
+    "grp.pgroups.eg-double-count-in-d4",
+    "grp.pgroups.eg-gaussian-binomial-congruence",
+    "grp.pgroups.eg-orders-that-are-not-prime-powers",
+    "grp.pgroups.eg-infinite-abelian-2-groups",
+    "grp.pgroups.false-count-mod-p-squared",
+    "grp.pgroups.false-cyclic-subgroup-count",
+    "grp.pgroups.false-subgroups-of-given-type-count",
+    "grp.pgroups.false-unique-subgroup-of-order-p-cyclic",
+    "x.grp.pgroups.counting-subgroups.01",
+    "x.grp.pgroups.counting-subgroups.02",
+    "x.grp.pgroups.counting-subgroups.03",
+    "x.grp.pgroups.counting-subgroups.04",
+    "x.grp.pgroups.counting-subgroups.05",
+    "x.grp.pgroups.counting-subgroups.06",
+    "x.grp.pgroups.counting-subgroups.07",
+    "x.grp.pgroups.counting-subgroups.08",
+    "x.grp.pgroups.counting-subgroups.09",
+    "x.grp.pgroups.counting-subgroups.10",
+    "x.grp.pgroups.counting-subgroups.11",
+    "x.grp.pgroups.counting-subgroups.12",
+    "x.grp.pgroups.counting-subgroups.13",
+    "x.grp.pgroups.counting-subgroups.14",
+    "x.grp.pgroups.counting-subgroups.15",
+    "x.grp.pgroups.counting-subgroups.16",
+    "x.grp.pgroups.counting-subgroups.17",
+    "x.grp.pgroups.counting-subgroups.18"
+  ]
+}

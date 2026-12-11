@@ -1,0 +1,36 @@
+id: x.grp.homs.simple-groups.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *Suppose $G$ has exactly one maximal normal subgroup $U$.* Let $M, N \trianglelefteq G$ with $M \ne G$ and $N \ne G$. By part 2 of [[grp.homs.maximal-normal-subgroup]], each lies in a maximal normal subgroup, and that is $U$. So $M \le U$ and $N \le U$, and as $U$ is a subgroup, $MN \subseteq U \ne G$. So $G \ne MN$.
+
+  *Suppose $G$ is not such a product.* $G$ is non-trivial and finite, so it has at least one maximal normal subgroup (part 2 of the same theorem). If it had two different ones, $M$ and $N$, then $MN = G$ by part 1 of [[grp.homs.two-maximal-normal]], with $M \ne G$ and $N \ne G$, against the hypothesis. So it has exactly one.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 794
+  last: 809
+solves: x.grp.homs.simple-groups.12
+techniques: []
+references:
+- grp.homs.false-two-maximal-subgroups-product
+- grp.homs.maximal-normal-subgroup
+- grp.homs.two-maximal-normal
+- grp.homs.unique-maximal-subgroup
+- grp.order.maximal-normal-subgroup-exists
+- grp.order.maximal-subgroup-exists
+annotations:
+  technique_note:
+  - None from the registry. The solution combines the existence of maximal normal subgroups above a given
+    one with the fact that two different maximal normal subgroups multiply to the whole group.
+  related_uses:
+  - '$S_4$ is an example: its proper normal subgroups $\lbrace e \rbrace$, $V_4$, $A_4$ all lie in $A_4$.
+    The finiteness can be replaced by finite generation, using [[grp.order.maximal-normal-subgroup-exists]].
+    For maximal subgroups only the first half of the argument carries over. A finite group with exactly
+    one maximal subgroup $M$ has every proper subgroup inside $M$ ([[grp.order.maximal-subgroup-exists]]),
+    so it is not the product of two proper subgroups ([[grp.homs.unique-maximal-subgroup]] describes these
+    groups). For the second half nothing replaces part 1 of [[grp.homs.two-maximal-normal]], since two
+    different maximal subgroups need not multiply to the whole group ([[grp.homs.false-two-maximal-subgroups-product]]).
+    For infinite groups even the first half fails: $\mathbb{Q} \times C_2$ has exactly one maximal subgroup
+    (Exercise 9) and is the product of its proper subgroups $\mathbb{Q} \times \lbrace 0 \rbrace$ and
+    $\lbrace 0 \rbrace \times C_2$.'

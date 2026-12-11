@@ -1,0 +1,15 @@
+id: grp.abelian.smith-normal-form
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (Smith normal form).** Let $A$ be an $m \times n$ integer matrix. There are $P \in GL_m(\mathbb{Z})$ and $Q \in GL_n(\mathbb{Z})$, each a product of elementary matrices, such that $D = PAQ$ is in Smith normal form. Its number $r$ of non-zero entries is the rank of $A$ over $\mathbb{Q}$.
+
+  The rank statement holds because multiplying by invertible matrices does not change the rank, and the rank of $D$ is $r$. The matrix $D$ is determined by $A$ ([[grp.abelian.smith-normal-form-unique]]); $P$ and $Q$ are not. Without the divisibility condition the diagonal is not determined at all ([[grp.abelian.false-diagonal-entries-are-invariants]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 156
+  last: 160
+references:
+- grp.abelian.false-diagonal-entries-are-invariants
+- grp.abelian.smith-normal-form-unique

@@ -1,0 +1,29 @@
+id: grp.cosets.transversal-product.proof-unique-factorisation
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that the products of transversals form a transversal.**
+
+  *Idea.* Factor $g = sh$ along $S$, then $h = tk$ along $T$; each factorisation is unique.
+
+  By [[grp.cosets.transversal]], every $g \in G$ is $g = sh$ for exactly one pair $s \in S$, $h \in H$, and every $h \in H$ is $h = tk$ for exactly one pair $t \in T$, $k \in K$. So every $g \in G$ can be written $g = stk$ with $s \in S$, $t \in T$, $k \in K$. This expression is unique: if $stk = s't'k'$, then $tk$ and $t'k'$ lie in $H$, so uniqueness of the first factorisation gives $s = s'$ and $tk = t'k'$, and uniqueness of the second gives $t = t'$ and $k = k'$.
+
+  *The products are distinct.* If $st = s't'$, apply uniqueness to the element $st = st e = s't' e$: then $s = s'$ and $t = t'$.
+
+  *Each left coset of $K$ contains exactly one product.* Let $gK$ be a left coset and write $g = stk$. Then $gK = stkK = stK$, which contains $st$. If $s't' \in gK = stK$ as well, then $s't' = st k''$ for some $k'' \in K$, so the element $s't'$ has the two expressions $s' t' e$ and $s t k''$; by uniqueness $s' = s$ and $t' = t$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 197
+  last: 210
+cited_uses:
+- atom: grp.cosets.transversal
+  citation: '[[grp.cosets.transversal]].'
+legacy_target: grp.cosets.transversal-product
+references:
+- grp.cosets.transversal
+annotations:
+  uses_note:
+  - '[[grp.cosets.transversal]].'
+  packaging:
+  - Direct.

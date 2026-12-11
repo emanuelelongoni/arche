@@ -1,0 +1,36 @@
+id: x.grp.series.mixed-sheet.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Orders of $H_{i,j}$ (rows $i = 0, 1, 2$; columns $j = 0, 1, 2, 3$) and of $K_{j,i}$ (rows $j = 0, 1, 2$; columns $i = 0, 1, 2, 3$):
+
+  $$\begin{pmatrix} 24 & 24 & 24 & 12 \\ 12 & 4 & 4 & 4 \\ 4 & 4 & 1 & 1 \end{pmatrix} \qquad \begin{pmatrix} 24 & 24 & 8 & 8 \\ 8 & 8 & 8 & 2 \\ 2 & 1 & 1 & 1 \end{pmatrix}$$
+
+  The non-trivial factors are $H_{0,2}/H_{0,3} = G/A$ of order $2$, $H_{1,0}/H_{1,1} = A/V$ of order $3$ and $H_{2,1}/H_{2,2} = V$ of order $4$. They are matched with $K_{2,0}/K_{2,1} = Z$, $K_{0,1}/K_{0,2} = G/ZV$ and $K_{1,2}/K_{1,3} = ZV/Z$.
+
+  *First grid.* Row $0$: $H_{0,j} = A K_j$, which is $G$ for $K_j = G, ZV, Z$ (each contains $Z$, and $AZ = G$) and $A$ for $K_3 = 1$. Row $1$: $H_{1,j} = V (A \cap K_j)$; $A \cap G = A$, $A \cap ZV = V$, $A \cap Z = 1$, so the row is $A, V, V, V$. Row $2$: $H_{2,j} = V \cap K_j$, which is $V, V, 1, 1$.
+
+  *Second grid.* Row $0$: $K_{0,i} = ZV \cdot H_i$, which is $G, G, ZV, ZV$. Row $1$: $K_{1,i} = Z (ZV \cap H_i)$; $ZV \cap A = V$, so the row is $ZV, ZV, ZV, Z$. Row $2$: $K_{2,i} = Z \cap H_i$, which is $Z, 1, 1, 1$.
+
+  *Matching.* The theorem matches the factor at $(i, j)$ of the first grid with the factor at $(j, i)$ of the second. At $(0,2)$: $G/A$ against $Z/1$. At $(1,0)$: $A/V$ against $G/ZV$. At $(2,1)$: $V/1$ against $ZV/Z$. In each pair the two factors have the same order, and all other factors are trivial in both grids.
+
+  Each series is its own refinement once repeated terms are deleted, as it must be for two series that cannot be refined. The isomorphisms are those of the second isomorphism theorem, for instance $v \mapsto vZ$ from $V$ to $ZV/Z$, and they commute with conjugation by $G$: this is the Jordan–Hölder theorem for chief series seen in one grid.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 520
+  last: 549
+solves: x.grp.series.mixed-sheet.04
+techniques: []
+references:
+- grp.series.butterfly-grid
+- grp.series.schreier-refinement
+- x.grp.series.chief-series.03
+annotations:
+  technique_note:
+  - None from the registry beyond computing intersections and products; the grid itself is the method
+    of [[grp.series.schreier-refinement]].
+  related_uses:
+  - '[[grp.series.butterfly-grid]] has the same computation for composition series; [[x.grp.series.chief-series.03]]
+    lists the three chief series of this group; the third chief series $G > ZV > V > 1$ gives two more
+    grids to try.'

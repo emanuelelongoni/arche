@@ -1,0 +1,31 @@
+id: x.tech.use-the-smallest-prime-divisor.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Steps 2 and 3 both turn an index into normality, and only one of them names the smallest prime.
+
+  **Answer.** Step 3.
+
+  A subgroup of prime index need not be normal; the prime must be the smallest dividing $|G|$, and $7$ is not. A witness: in $F_{21}$, the maps $x \mapsto ux + v$ of $\mathbb{Z}/7$ with $u \in \lbrace 1, 2, 4 \rbrace$, the map $x \mapsto 2x$ has order $3$ and fixes $0$; its conjugate by $x \mapsto x + 1$ is $x \mapsto 2x - 1$, which fixes $1$ and so is not a power of $x \mapsto 2x$. So $\langle x \mapsto 2x \rangle$ is not normal, and $F_{21}$ has $7$ subgroups of order $3$. $F_{21}$ is not abelian, so the conclusion is false too. Steps 1, 2 and 4 are correct, and step 5 is correct when both subgroups are normal.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 327
+  last: 350
+solves: x.tech.use-the-smallest-prime-divisor.06
+techniques:
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]]: the correct use in step 2 and the misuse in step
+    3 differ exactly in whether the prime is the smallest.'
+references:
+- grp.actions.false-largest-prime-index-is-normal
+- grp.classification.eg-order-21
+- grp.sylow.false-index-a-prime-not-smallest
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]]: the correct use in step 2 and the misuse in step 3 differ
+    exactly in whether the prime is the smallest.'
+  related_uses:
+  - '[[grp.actions.false-largest-prime-index-is-normal]]; [[grp.sylow.false-index-a-prime-not-smallest]];
+    [[grp.classification.eg-order-21]].'

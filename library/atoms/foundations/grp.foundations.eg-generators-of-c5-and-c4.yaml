@@ -1,0 +1,18 @@
+id: grp.foundations.eg-generators-of-c5-and-c4
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (which elements generate $C_5$ and $C_4$).** Let $C_5 = \langle a \rangle$ with $|a| = 5$. The powers of $a^2$ are $a^2, a^4, a^6 = a, a^8 = a^3, a^{10} = e$, all five elements, so $a^2$ generates $C_5$. The same holds for every $a^k$ with $1 \le k \le 4$: $\gcd(k, 5) = 1$, so $\langle a^k \rangle = \langle a \rangle$ by part 3 of [[grp.foundations.powers-of-a-power]]. In $C_5$ every element except $e$ is a generator.
+
+  Let $C_4 = \langle a \rangle$ with $|a| = 4$. The powers of $a^2$ are $a^2, a^4 = e$, so $\langle a^2 \rangle = \lbrace e, a^2 \rbrace$ and $a^2$ does not generate. The powers of $a^3$ are $a^3, a^6 = a^2, a^9 = a, a^{12} = e$, so $a^3$ generates. The generators of $C_4$ are $a$ and $a^3$, the $a^k$ with $\gcd(k, 4) = 1$.
+
+  The general rule, read off [[grp.foundations.powers-of-a-power]]: the generators of $C_n = \langle a \rangle$ are the $a^k$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$. Lesson [[lesson.grp.foundations.generators-and-totient]] counts them ([[grp.foundations.generators-of-cyclic]]).
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 399
+  last: 405
+references:
+- grp.foundations.generators-of-cyclic
+- grp.foundations.powers-of-a-power
+- lesson.grp.foundations.generators-and-totient

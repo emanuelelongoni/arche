@@ -1,0 +1,23 @@
+id: grp.products.internal-semidirect-product.proof-by-universal-property.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Both rest on the identity $hm = (hmh^{-1})h$: Proof A uses it in
+  the open, and Proof B uses it inside the proof of the universal property, where the homomorphism $(n,
+  h) \mapsto \alpha(n)\beta(h)$ is checked by the same computation. By the standard of this library they
+  are one idea in two packagings. What Proof B adds is a view of the general situation: for any homomorphisms
+  $\alpha : N_0 \to G$ and $\beta : H_0 \to G$ that satisfy the condition, the induced map has image $\alpha(N_0)\beta(H_0)$,
+  and it is injective exactly when $\alpha$ and $\beta$ are injective and their images meet only in $e$.
+  Proof A shows where the normality of $N$ enters: only in part 1, to make $\varphi_h$ a map from $N$
+  to $N$. In part 2 the homomorphism property and surjectivity need no hypothesis beyond $NH = G$, and
+  injectivity needs only $N \cap H = \lbrace e \rbrace$; the false statement [[grp.products.false-trivial-intersection-not-needed]]
+  shows what is left when that is dropped.'
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 283
+  last: 298
+source_proof_group:
+- grp.products.internal-semidirect-product.proof-move-h-past-n
+- grp.products.internal-semidirect-product.proof-by-universal-property
+references:
+- grp.products.false-trivial-intersection-not-needed

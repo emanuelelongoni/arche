@@ -1,0 +1,42 @@
+id: grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the tetrahedron theorem: the determinant is the sign.**
+
+  *Idea.* Allow reflections too. Every transposition of two vertices is made by a reflection, so the orthogonal maps permuting the vertices form a copy of $S_4$, and on it the determinant and the sign are two homomorphisms to $\lbrace 1, -1 \rbrace$ that agree on the reflections. Rotations, of determinant 1, are then the even permutations.
+
+  Let $\widehat T$ be the set of orthogonal linear maps of $\mathbb R^3$, of either determinant, that permute $v_1, \dots, v_4$. It is a group, $T$ is the subset of elements of determinant 1 (a subgroup, the kernel of the determinant on $\widehat T$), and $\rho$ is defined on $\widehat T$ by the same rule; as in Proof A, $\rho$ is an injective homomorphism, because $v_1, v_2, v_3$ form a basis.
+
+  *Reflections.* Distinct vertices satisfy $v_i \cdot v_j = -1$, and $v_i \cdot v_i = 3$. For $i \ne j$ put $w = v_i - v_j$, so $w \cdot w = 3 + 3 + 2 = 8$, and let $s_{ij}$ be the reflection $s_{ij}(u) = u - \tfrac{2 (u \cdot w)}{w \cdot w} w$ in the plane through $O$ orthogonal to $w$. It is orthogonal with determinant $-1$ (it fixes that plane and negates $w$). Since $v_i \cdot w = 3 + 1 = 4$, $s_{ij}(v_i) = v_i - w = v_j$, and likewise $s_{ij}(v_j) = v_i$. For $k \ne i, j$, $v_k \cdot w = -1 - (-1) = 0$, so $s_{ij}(v_k) = v_k$. So $s_{ij} \in \widehat T$ and $\rho(s_{ij})$ is the transposition $(i\,j)$.
+
+  *$\rho$ is an isomorphism onto $S_4$.* The transpositions generate $S_4$, and they all lie in the image, so $\rho(\widehat T) = S_4$. With injectivity, $\rho : \widehat T \to S_4$ is an isomorphism, and the reflections $s_{ij}$ generate $\widehat T$.
+
+  *Determinant and sign.* The maps $g \mapsto \det g$ and $g \mapsto \operatorname{sgn} \rho(g)$ are homomorphisms from $\widehat T$ to $\lbrace 1, -1 \rbrace$. They agree on each $s_{ij}$: both give $-1$. The elements on which two homomorphisms agree form a subgroup, and it contains a generating set, so the two agree on all of $\widehat T$ ([[tech.check-on-generators]]). Hence $g \in T$, that is $\det g = 1$, exactly when $\rho(g)$ is even, and $\rho$ maps $T$ onto $A_4$. As $\rho$ is injective, it is an isomorphism from $T$ onto $A_4$, and $|T| = 12$. The twelve rotations of Case 2 are orthogonal, have determinant 1 and permute the vertices, so they lie in $T$; they make twelve different permutations of the vertices, so they are twelve different maps, and so they are all of $T$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 401
+  last: 418
+cited_uses:
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions
+    generate $S_4$ ([[grp.permutations.generators-of-sn]]).'
+- atom: grp.permutations.generators-of-sn
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions
+    generate $S_4$ ([[grp.permutations.generators-of-sn]]).'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions
+    generate $S_4$ ([[grp.permutations.generators-of-sn]]).'
+legacy_target: grp.zoo.a4-tetrahedron
+references:
+- grp.permutations.alternating-group
+- grp.permutations.generators-of-sn
+- grp.permutations.sign
+- tech.check-on-generators
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions generate
+    $S_4$ ([[grp.permutations.generators-of-sn]]).'
+  packaging:
+  - Direct.

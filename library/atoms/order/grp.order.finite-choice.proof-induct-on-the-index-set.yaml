@@ -1,0 +1,29 @@
+id: grp.order.finite-choice.proof-induct-on-the-index-set
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof that finitely many choices need no axiom.**
+
+  *Idea.* Choose one element at a time; a proof may make one choice per step, and an induction has finitely many steps.
+
+  The proof is by induction on the number $n$ of elements of $I$. If $n = 0$, the product has exactly one element, the empty family ([[grp.order.product-empty-cases]]), so it is non-empty. Let $n \ge 1$, suppose the statement holds for index sets with $n - 1$ elements, and let $I$ have $n$ elements. Pick $k \in I$ and put $J = I \setminus \lbrace k \rbrace$, a set with $n - 1$ elements. By the induction hypothesis there is a family $x = (x_j)_{j \in J}$ with $x_j \in X_j$. The set $X_k$ is non-empty; let $y \in X_k$. Then $x \cup \lbrace (k, y) \rbrace$ is a set of pairs in which every $i \in I$ is the first entry of exactly one pair, the pair for $i$ having its second entry in $X_i$: it is an element of $\prod_{i \in I} X_i$. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 185
+  last: 194
+cited_uses:
+- atom: grp.order.cartesian-product
+  citation: '[[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].'
+- atom: grp.order.product-empty-cases
+  citation: '[[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].'
+legacy_target: grp.order.finite-choice
+references:
+- grp.order.cartesian-product
+- grp.order.product-empty-cases
+annotations:
+  uses_note:
+  - '[[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].'
+  packaging:
+  - Induction on the number of indices. The two uses of "pick" (an index $k$, an element $y$) are single
+    choices from non-empty sets, which logic allows.

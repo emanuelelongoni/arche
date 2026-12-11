@@ -1,0 +1,62 @@
+id: x.grp.abelian.free-abelian.17.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $\sigma(n)$, the sum of the positive divisors of $n$: $1, 3, 4, 7, 6, 12$ for $n = 1, \dots, 6$.
+
+  (a) The quotient $\mathbb{Z}^2 / H$ has $n$ elements, so $n(x + H) = H$ for every $x$, by [[grp.cosets.lagrange]]: $nx \in H$. So $n\mathbb{Z}^2 \le H$. Subgroups of $\mathbb{Z}^2$ containing $n\mathbb{Z}^2$ correspond to subgroups of the finite group $\mathbb{Z}^2 / n\mathbb{Z}^2 \cong (\mathbb{Z}/n)^2$ ([[grp.homs.correspondence]]), so there are finitely many, and those of index $n$ correspond to the subgroups of order $n$ of $(\mathbb{Z}/n)^2$.
+
+  (b) One way to count: list the subgroups of order $n$ in $(\mathbb{Z}/n)^2$.
+
+  - $n = 1$: only $\mathbb{Z}^2$.
+  - $n = p$ prime ($2$, $3$, $5$): the subgroups of order $p$ of $(\mathbb{Z}/p)^2$ are the lines through $0$ in the plane $\mathbb{F}_p^2$, and there are $p + 1$ of them: each is spanned by any of its $p - 1$ non-zero vectors, and the plane has $p^2 - 1$ non-zero vectors ([[tech.do-linear-algebra-over-fp]]). That gives $3$, $4$ and $6$.
+  - $n = 4$: a subgroup of order $4$ of $(\mathbb{Z}/4)^2$ is cyclic or has every non-zero element of order $2$. The elements of order $4$ are the $16 - 4 = 12$ outside $(\mathbb{Z}/4)^2[2] = \lbrace 0, 2 \rbrace^2$, and each cyclic subgroup of order $4$ contains exactly two of them, its two generators; so there are $6$ cyclic ones. A subgroup with every non-zero element of order $2$ lies in $\lbrace 0, 2 \rbrace^2$, which has order $4$, so there is exactly one. Total $7$.
+  - $n = 6$: a subgroup $K$ of order $6$ of $(\mathbb{Z}/6)^2$ is the internal direct sum of its elements of order dividing $2$, a subgroup of order $2$, and those of order dividing $3$, a subgroup of order $3$ ([[grp.abelian.primary-decomposition]], parts 1 and 2, applied to $K$). The first is one of the $3$ lines of $(\mathbb{Z}/6)^2[2] = \lbrace 0, 3 \rbrace^2 \cong \mathbb{F}_2^2$, the second one of the $4$ lines of $(\mathbb{Z}/6)^2[3] = \lbrace 0, 2, 4 \rbrace^2 \cong \mathbb{F}_3^2$; conversely each of the $3 \cdot 4$ choices gives a subgroup of order $6$, and different choices give different subgroups, since the two parts are read off from $K$. Total $12$.
+
+  The table $1, 3, 4, 7, 6, 12$ matches $\sigma(n)$ ([[tech.tabulate-and-guess]]). In the normal form of (c) the subgroups of index $4$ are $\langle (1, 0), (0, 4) \rangle$, $\langle (2, 0), (b, 2) \rangle$ for $b = 0, 1$, and $\langle (4, 0), (b, 1) \rangle$ for $b = 0, 1, 2, 3$; those of index $6$ are $\langle (1, 0), (0, 6) \rangle$, $\langle (2, 0), (b, 3) \rangle$ for $b = 0, 1$, $\langle (3, 0), (b, 2) \rangle$ for $b = 0, 1, 2$, and $\langle (6, 0), (b, 1) \rangle$ for $b = 0, \dots, 5$.
+
+  (c) *A normal form.* Let $H$ have index $n$. Its intersection with the first axis, $\lbrace (x, 0) \rbrace \cap H$, is $a\mathbb{Z} \times \lbrace 0 \rbrace$ for some $a \ge 0$, and $a > 0$ because $(n, 0) \in H$. The second coordinates of elements of $H$ form $d\mathbb{Z}$ with $d > 0$, because $(0, n) \in H$. Choose $(b, d) \in H$. Adding a multiple of $(a, 0)$ changes $b$ by a multiple of $a$, so $b$ can be taken with $0 \le b < a$, and then it is unique: if $(b, d)$ and $(b', d)$ both lie in $H$ with $0 \le b, b' < a$, then $(b - b', 0) \in H$, so $a$ divides $b - b'$ and $b = b'$. As in Proof A of the subgroup theorem, projecting onto the second coordinate ([[tech.project-onto-a-factor]]) shows $H = \langle (a, 0), (b, d) \rangle$.
+
+  *The index is $ad$.* Every $(x, y)$ is congruent modulo $H$ to exactly one $(r, t)$ with $0 \le r < a$ and $0 \le t < d$. Existence: divide $y$ by $d$ to subtract a multiple of $(b, d)$ and bring the second coordinate into $[0, d)$, then subtract a multiple of $(a, 0)$ to bring the first into $[0, a)$ ([[tech.take-least-exponent-and-divide]]). Uniqueness: if $(r - r', t - t') = u(a, 0) + v(b, d)$, then $vd = t - t'$ lies strictly between $-d$ and $d$, so $v = 0$, and then $ua = r - r'$ lies strictly between $-a$ and $a$, so $u = 0$. So the index is $ad$, and $ad = n$.
+
+  *The count.* Conversely, for each factorisation $n = ad$ with $a, d > 0$ and each $b$ with $0 \le b < a$, the subgroup $\langle (a, 0), (b, d) \rangle$ has index $ad = n$ by the same argument, and different triples $(a, b, d)$ give different subgroups, because the recipe above, applied to $H = \langle (a, 0), (b, d) \rangle$, returns $(a, b, d)$. The elements of $H$ are $u(a, 0) + v(b, d) = (ua + vb, vd)$ with $u, v \in \mathbb{Z}$. Since $d > 0$, such an element has second coordinate $0$ exactly when $v = 0$; so $H$ meets the first axis in $a\mathbb{Z} \times \lbrace 0 \rbrace$, and the recipe returns $a$. The second coordinates are the multiples $vd$, so the recipe returns $d$. Finally $(b, d) \in H$ with $0 \le b < a$, and the uniqueness of such a $b$, shown above, returns $b$. So the number of subgroups of index $n$ is the number of such triples, $\sum_{a \mid n} a = \sigma(n)$. $\blacksquare$
+
+  *What else a reader might find.* The formula $\sigma(n)$ is multiplicative in $n$, which matches the splitting of $(\mathbb{Z}/n)^2$ into its primary parts ([[grp.abelian.primary-decomposition]]). For $n = p$ the $p + 1$ subgroups are one with $a = 1$ (that is $\mathbb{Z} \times p\mathbb{Z}$) and $p$ with $a = p$. The same triangular normal form exists in $\mathbb{Z}^k$ for every $k$ and leads to a count of the subgroups of index $n$ there; this lesson does not work it out.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 814
+  last: 850
+solves: x.grp.abelian.free-abelian.17
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.tabulate-and-guess]]; [[tech.project-onto-a-factor]]; [[tech.take-least-exponent-and-divide]];
+    [[tech.do-linear-algebra-over-fp]] (the prime case).'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.tabulate-and-guess]]; [[tech.project-onto-a-factor]]; [[tech.take-least-exponent-and-divide]];
+    [[tech.do-linear-algebra-over-fp]] (the prime case).'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.project-onto-a-factor]]; [[tech.take-least-exponent-and-divide]];
+    [[tech.do-linear-algebra-over-fp]] (the prime case).'
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.tabulate-and-guess]]; [[tech.project-onto-a-factor]]; [[tech.take-least-exponent-and-divide]];
+    [[tech.do-linear-algebra-over-fp]] (the prime case).'
+references:
+- grp.abelian.index-is-determinant
+- grp.abelian.primary-decomposition
+- grp.abelian.smith-normal-form
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- tech.do-linear-algebra-over-fp
+- tech.project-onto-a-factor
+- tech.tabulate-and-guess
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.project-onto-a-factor]]; [[tech.take-least-exponent-and-divide]];
+    [[tech.do-linear-algebra-over-fp]] (the prime case).'
+  related_uses:
+  - The triangular basis $(a, 0), (b, d)$ is the Hermite form of the subgroup, a half-way stage of [[grp.abelian.smith-normal-form]];
+    the index $ad$ is the determinant, as in [[grp.abelian.index-is-determinant]]; and part (a) turns
+    the count into one inside the finite group $(\mathbb{Z}/n)^2$, where subgroups of order $n$ are also
+    the subgroups of index $n$.

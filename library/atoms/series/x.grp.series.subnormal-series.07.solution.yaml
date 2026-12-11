@@ -1,0 +1,29 @@
+id: x.grp.series.subnormal-series.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) Intersect a chain $H = H_d \trianglelefteq \cdots \trianglelefteq H_0 = G$ with $K$: the subgroups $H_i \cap K$ form a chain from $H \cap K = H$ up to $G \cap K = K$, each normal in the one before. This is part 2 of [[grp.series.subnormal-closure-properties]].
+
+  (b) In $S_4$ let $K = \langle (1\,2), (3\,4) \rangle$, a Klein four-group, and $H = \langle (1\,2) \rangle$. Then $H$ is normal in the abelian group $K$, hence subnormal in $K$. But $H$ is not subnormal in $S_4$: its normal closure contains all six transpositions and so is $S_4$, and the closure series stalls there. The hypothesis missing is that $K$ be subnormal in $G$; with it, the statement is part 1 of the theorem.
+
+  (c) Conjugation by $g$ is an automorphism of $G$; it carries the chain $H_i$ to the chain $g H_i g^{-1}$, each term still normal in the one before. So $gHg^{-1}$ has defect at most $d$, and conjugating back by $g^{-1}$ gives the reverse inequality. This is part 4 of the theorem.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 463
+  last: 486
+solves: x.grp.series.subnormal-series.07
+techniques: []
+references:
+- grp.cosets.normal-subgroup
+- grp.series.subnormal-closure-properties
+annotations:
+  technique_note:
+  - None from the registry. Each part applies [[grp.series.subnormal-closure-properties]] or produces
+    a witness from the list in Exercise 5.
+  related_uses:
+  - 'Part (b) is the same gap as the failure of transitivity for normal subgroups ([[grp.cosets.normal-subgroup]]):
+    a chain inside $K$ says nothing about how $K$ sits in $G$. Part (c) for normal subgroups is the statement
+    that a conjugate of a normal subgroup is itself.'

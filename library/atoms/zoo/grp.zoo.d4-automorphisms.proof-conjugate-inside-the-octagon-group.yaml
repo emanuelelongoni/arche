@@ -1,0 +1,49 @@
+id: grp.zoo.d4-automorphisms.proof-conjugate-inside-the-octagon-group
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of $\mathrm{Aut}(D_4) \cong D_4$: conjugate inside the octagon group.**
+
+  *Idea.* A square sits inside a regular octagon (every other vertex), and the eighth turn of the octagon, which is not a symmetry of the square, conjugates the square's group onto itself. Conjugation by the octagon group gives every automorphism, and the octagon group modulo its centre is again $D_4$.
+
+  Let $D_8$ be the symmetry group of a regular octagon, of order $16$ ([[grp.zoo.dn]]), with vertices $v_0, \dots, v_7$, $\rho$ the eighth turn $v_k \mapsto v_{k+1}$ and $\sigma$ the reflection $v_k \mapsto v_{-k}$; then $\sigma \rho \sigma^{-1} = \rho^{-1}$ and every element is $\rho^k \sigma^j$. Let $H = \langle \rho^2, \sigma \rangle$, the symmetries of the octagon that map the square $v_0 v_2 v_4 v_6$ to itself. $\rho^2$ has order $4$, $\sigma \notin \langle \rho^2 \rangle$ (it is not a rotation), $\sigma^2 = e$ and $\sigma \rho^2 \sigma^{-1} = \rho^{-2}$. The set of the elements $\rho^{2i}\sigma^j$ ($0 \le i \le 3$, $j \in \lbrace 0, 1 \rbrace$) is all of $H$: it contains $\rho^2$ and $\sigma$ and lies in $H$, and it is closed under products, since $\sigma \rho^{2i} = \rho^{-2i}\sigma$ moves each $\sigma$ to the right and $\sigma^2 = e$; a non-empty finite set closed under products is a subgroup. Its eight elements are distinct: the four rotations $\rho^{2i}$ because $\rho$ has order $8$, the four $\rho^{2i}\sigma$ because right multiplication by $\sigma$ is injective, and no rotation is a reflection. So $|H| = 8$, and $H \cong D_4$ by [[grp.zoo.d4-recognition]]. $H$ has index $2$ in $D_8$, so it is normal ([[grp.cosets.index-two-normal]]).
+
+  So each $g \in D_8$ gives an automorphism $h \mapsto g h g^{-1}$ of $H$, and $g \mapsto (h \mapsto ghg^{-1})$ is a homomorphism $\gamma \colon D_8 \to \mathrm{Aut}(H)$. Its kernel is the set of $g$ commuting with $\rho^2$ and $\sigma$. A reflection $\rho^k \sigma$ conjugates $\rho^2$ to $\rho^{-2} \ne \rho^2$; a rotation $\rho^k$ commutes with $\sigma$ exactly when $\rho^{-k} = \rho^k$, that is $8 \mid 2k$, so $k \in \lbrace 0, 4 \rbrace$. So $\ker \gamma = \lbrace e, \rho^4 \rbrace$, and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image of $\gamma$ has order $16/2 = 8$. By the first paragraph of Proof A, $|\mathrm{Aut}(H)| \le 8$. So $\gamma$ is onto and $\mathrm{Aut}(H) \cong D_8 / \lbrace e, \rho^4 \rbrace$.
+
+  In $D_8/\lbrace e, \rho^4 \rbrace$ the coset $\bar\rho$ of $\rho$ has order $4$ ($\rho^2 \notin \lbrace e, \rho^4 \rbrace$, $\rho^4 \in$ it), $\bar\sigma$ has order $2$ and is not a power of $\bar\rho$ (its coset contains no rotation), and $\bar\sigma\bar\rho\bar\sigma^{-1} = \bar\rho^{-1}$. By [[grp.zoo.d4-recognition]] the quotient is $D_4$. So $\mathrm{Aut}(D_4) \cong D_4$.
+
+  The outer automorphisms are visible: conjugation by $\rho$ fixes $\rho^2$ and sends $\sigma$ to $\rho\sigma\rho^{-1} = \rho^2 \sigma$, which is not conjugate to $\sigma$ inside $H$ (in $H$ the reflections $\sigma, \rho^4\sigma$ form one class and $\rho^2\sigma, \rho^6\sigma$ the other). Geometrically, the eighth turn carries the diagonals of the square to its mid-lines. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 397
+  last: 414
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
+    and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
+    and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
+- atom: grp.zoo.d4-automorphisms.proof-count-generator-images
+  citation: '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
+    and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
+- atom: grp.zoo.d4-recognition
+  citation: '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
+    and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
+    and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
+legacy_target: grp.zoo.d4-automorphisms
+references:
+- grp.cosets.index-two-normal
+- grp.homs.first-isomorphism
+- grp.zoo.d4-automorphisms.proof-count-generator-images
+- grp.zoo.d4-recognition
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
+    and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
+  packaging:
+  - 'Direct: a homomorphism whose image is counted.'

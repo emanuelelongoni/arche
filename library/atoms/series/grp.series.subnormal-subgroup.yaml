@@ -1,0 +1,30 @@
+id: grp.series.subnormal-subgroup
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (series; subnormal and normal series; subnormal subgroups and their defect).**
+
+  A *series* of a group $G$ is a finite chain of subgroups
+
+  $$G = G_0 \ge G_1 \ge \cdots \ge G_n = 1 .$$
+
+  Its *length* is $n$. Terms may repeat; a series *without repetition* has $G_i \ne G_{i+1}$ for every $i$.
+
+  - The series is *subnormal* if $G_{i+1} \trianglelefteq G_i$ for each $i$. Its *factors* are then the quotient groups $G_i / G_{i+1}$, for $i = 0, \dots, n-1$, listed with multiplicity; a repeated term gives a trivial factor.
+  - The series is *normal* if every term is normal in $G$: $G_i \trianglelefteq G$ for each $i$. A normal series is subnormal, since a normal subgroup of $G$ inside $G_i$ is normal in $G_i$.
+
+  *Warning on names.* Many books call a subnormal series a "normal series" and call a normal series an "invariant series". In this library "normal series" always means that every term is normal in $G$.
+
+  A subgroup $H$ of $G$ is *subnormal* in $G$, written $H \mathrel{\trianglelefteq\trianglelefteq} G$, if there is a finite chain of subgroups
+
+  $$H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_1 \trianglelefteq H_0 = G ,$$
+
+  each normal in the one before. The *defect* of $H$ in $G$ is the least $d$ for which such a chain exists. So $H$ has defect $0$ exactly when $H = G$, and defect at most $1$ exactly when $H \trianglelefteq G$.
+
+  A subgroup is subnormal exactly when it is a term of some subnormal series of $G$: a term $G_i$ of a subnormal series is joined to $G$ by the chain $G_i \trianglelefteq G_{i-1} \trianglelefteq \cdots \trianglelefteq G_0$; conversely a chain from $H$ to $G$ followed by the step $1 \trianglelefteq H$ is a subnormal series with $H$ as a term.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 100
+  last: 121
+references: []

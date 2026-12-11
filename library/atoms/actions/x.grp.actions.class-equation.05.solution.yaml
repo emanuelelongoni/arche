@@ -1,0 +1,29 @@
+id: x.grp.actions.class-equation.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) *Witness.* Let $C_3 = \lbrace e, g, g^2 \rbrace$ with $g^3 = e$. Then $g^{-1} = g^2 \ne g$. The group is abelian, so the class of $g$ is $\lbrace g \rbrace$, and $g^{-1}$ is not in it.
+
+  (b) *Proof.* $x^{-1} (xy) x = (x^{-1} x) y x = yx$. So $yx$ is the conjugate of $xy$ by $x^{-1}$: in the notation $g \cdot z = g z g^{-1}$, take $g = x^{-1}$. $\blacksquare$
+
+  In (a), the classes of $x$ and $x^{-1}$ always have the same size ([[grp.actions.inverse-of-class-is-class]]), but they need not be the same class. In a symmetric group they always are: $x$ and $x^{-1}$ have the same cycle type.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 520
+  last: 542
+solves: x.grp.actions.class-equation.05
+techniques: []
+references:
+- grp.actions.conjugacy-class
+- grp.actions.inverse-of-class-is-class
+annotations:
+  technique_note:
+  - None from the registry. (a) is settled by the smallest group with an element different from its inverse;
+    (b) by one line of algebra.
+  related_uses:
+  - Which elements are conjugate to their inverses is studied in the lesson on classes and subgroups;
+    the smallest non-abelian group with an element not conjugate to its inverse is found in Exercise 13.
+    Part (b) shows that $xy$ and $yx$ always have the same order, by [[grp.actions.conjugacy-class]].

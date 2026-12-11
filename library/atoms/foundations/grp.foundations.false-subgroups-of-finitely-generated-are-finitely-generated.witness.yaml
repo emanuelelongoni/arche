@@ -1,0 +1,19 @@
+id: grp.foundations.false-subgroups-of-finitely-generated-are-finitely-generated.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  Work in the group of all bijections of $\mathbb{Z}$ under composition. Let $t(n) = n + 1$, and let $s$ be the transposition that swaps $0$ and $1$ and fixes every other integer. Let $G = \langle s, t \rangle$, which is $2$-generated. For each integer $k$ the element $t^k s t^{-k}$ lies in $G$; applied to $n$, it subtracts $k$, then swaps $0$ and $1$, then adds $k$, so it is the transposition $\tau_k$ that swaps $k$ and $k + 1$. Let $N = \langle \tau_k : k \in \mathbb{Z} \rangle \le G$. Then $N$ is not finitely generated:
+
+  - Say a bijection *moves* $n$ if it does not send $n$ to itself. For each $M \ge 0$, the bijections that move no integer $n$ with $|n| > M$ form a subgroup $P_M$: the identity moves nothing; if $f$ and $g$ fix $n$ then so do $fg$ and $f^{-1}$.
+  - Each $\tau_k$ moves only $k$ and $k + 1$, so each lies in $P_M$ for $M = |k| + 1$. The elements of $N$ are products of the $\tau_k$ (each is its own inverse), and a product of finitely many elements, each lying in some $P_{M_j}$, lies in $P_M$ for $M$ the largest $M_j$, because the $P_M$ increase with $M$. So every element of $N$ lies in some $P_M$.
+  - If $F$ is a finite subset of $N$, then $F \subseteq P_M$ for $M$ the largest of the finitely many values needed (or $M = 0$ if $F$ is empty), so $\langle F \rangle \le P_M$ by part 1 of [[grp.foundations.check-on-generators]]. But $\tau_{M+1} \in N$ moves $M + 1$, so $\tau_{M+1} \notin P_M$. Hence $\langle F \rangle \ne N$.
+
+  *Where the argument fails.* Generators of $G$ need not lie in the subgroup, and words in them that do lie in the subgroup need not be built from finitely many words that also lie in it. Here $s = \tau_0$ lies in $N$, but $t$ does not: $t$ moves every integer, while every element of $N$ lies in some $P_M$ and so moves only finitely many. The subgroup $N$ needs all the conjugates $t^k s t^{-k}$, and by the argument above no finitely many of its elements generate them all. By Exercise 19, $N$ has infinitely many cosets in $G$, and the dropped hypothesis is exactly "finite index". A second witness, inside a group of maps of the real line, is Exercise 18.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 462
+  last: 474
+refutes: grp.foundations.false-subgroups-of-finitely-generated-are-finitely-generated
+references:
+- grp.foundations.check-on-generators

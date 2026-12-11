@@ -1,0 +1,31 @@
+id: x.grp.actions.colourings.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $6$ and $102$.
+
+  *The $2 \times 2$ board.* The four cells are permuted as the four corners of a square, so the count is the number of $2$-coloured bracelets of $4$ beads: $6$, from the pair at the start of this lesson.
+
+  *The $3 \times 3$ board.* Count cycles on the nine cells. The identity has $9$. A quarter turn fixes the centre and moves the four corners in one cycle and the four edge cells in another: $3$ cycles, for each of the $2$ quarter turns. The half turn fixes the centre and swaps opposite cells: $1 + 4 = 5$ cycles. A reflection in the middle row or column fixes its $3$ cells and swaps the other $6$ in pairs: $6$ cycles; the same holds for a reflection in a diagonal. By [[grp.actions.colouring-count]],
+
+  $$\frac{1}{8}\big(2^9 + 2 \cdot 2^3 + 2^5 + 4 \cdot 2^6\big) = \frac{512 + 16 + 32 + 256}{8} = \frac{816}{8} = 102 .$$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 630
+  last: 649
+solves: x.grp.actions.colourings.09
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.bracelet-count
+- grp.actions.colouring-count
+- grp.actions.eg-grid-under-quarter-turns
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.eg-grid-under-quarter-turns]] finds the orbits of $C_4$ on the cells of the same board;
+    [[grp.actions.bracelet-count]] for the $2 \times 2$ case.'

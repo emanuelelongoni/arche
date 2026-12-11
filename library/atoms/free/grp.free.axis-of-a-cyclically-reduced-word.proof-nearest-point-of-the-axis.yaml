@@ -1,0 +1,46 @@
+id: grp.free.axis-of-a-cyclically-reduced-word.proof-nearest-point-of-the-axis
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on the axis: look from the nearest point of the axis.**
+
+  *Idea.* From a vertex $r$, walk to the nearest point $s$ of the axis. Seen from $s$, the element $c$ is a rotation of $c$, and the walk from $s$ to $r$ leaves the axis at once, so nothing cancels when $r^{-1} c r$ is written out.
+
+  *Statement 1.* $a_0 = c^0 = e$. Let $i = kn + j$. If $j + 1 < n$ then $a_{i+1} = c^k y_1 \cdots y_{j+1} = a_i y_{j+1}$; if $j + 1 = n$ then $a_{i+1} = c^{k+1} = c^k\, y_1 \cdots y_n = a_i y_n$. So the walk $a_i, a_{i+1}, \dots, a_{i'}$ ($i < i'$) reads $i' - i$ consecutive letters of the endless repetition $y_1 \cdots y_n y_1 \cdots y_n \cdots$, which form a block of the word $c^M$ for $M$ large. That word is reduced (statement 1 of [[grp.free.cyclically-reduced-word]]), so the walk does not backtrack, and by statement 3 of [[grp.free.paths-in-the-tree]] $\operatorname{dist}(a_i, a_{i'}) = i' - i$. In particular the $a_i$ are different. Finally $c\, a_i = c^{k+1} y_1 \cdots y_j = a_{i+n}$.
+
+  *Statement 2.* The first equality is statement 3 of [[grp.free.paths-in-the-tree]]. Distances are non-negative integers, so some $a_i$ is at the least distance $m = \operatorname{dist}(r, \mathcal{A}(c))$ from $r$; call it $s$, with $i = kn + j$, $0 \le j < n$. Put $p = y_1 \cdots y_j$ and $q = y_{j+1} \cdots y_n$, so $c = pq$ and $s = c^k p$. In $F$,
+
+  $$s^{-1} c\, s = p^{-1} c^{-k}\, c\, c^k p = p^{-1} (pq)\, p = qp ,$$
+
+  and the word $c' = qp = \mathrm{rot}_j(c)$ is cyclically reduced of length $n$; its first letter is $y_{j+1}$ (as $q \ne \epsilon$), and its last letter is $y_j$ if $j \ge 1$ and $y_n$ if $j = 0$. Write $y_0$ for $y_n$. By statement 1 the neighbours of $s$ on the axis are $a_{i+1} = s\, y_{j+1}$ and $a_{i-1} = s\, y_j^{-1}$: for $j \ge 1$ this is the formula for $a_i$, and for $j = 0$, $a_{i-1} = c^{k-1} y_1 \cdots y_{n-1} = c^k y_n^{-1}$.
+
+  Let $t = s^{-1} r$, a reduced word of length $m$ (statement 3 of [[grp.free.paths-in-the-tree]]). Then $r^{-1} c\, r = t^{-1} (s^{-1} c\, s)\, t = t^{-1} c'\, t$. If $m = 0$ this is $c'$, of length $n$. If $m \ge 1$, let $x$ be the first letter of $t$. The walk from $s$ reading $t$ does not backtrack and ends at $r$; its second vertex $sx$ is joined to $r$ by the rest of the walk, which does not backtrack and has $m - 1$ steps, so $\operatorname{dist}(sx, r) = m - 1$. By the choice of $m$, $sx$ is not on the axis. In particular $sx \ne s\, y_{j+1}$ and $sx \ne s\, y_j^{-1}$, so $x \ne y_{j+1}$ and $x \ne y_j^{-1}$. Now look at the concatenation $t^{-1} c'\, t$. Its first junction is $x^{-1}$ followed by $y_{j+1}$, an inverse pair only if $x = y_{j+1}$; its second is $y_j$ followed by $x$, an inverse pair only if $x = y_j^{-1}$. Neither happens, so $t^{-1} c'\, t$ is reduced as written, of length $2m + n$. In both cases $\ell(r^{-1} c r) = n + 2m$.
+
+  *Statement 3.* $S(c)$ is the set of elements that map the set $\mathcal{A}(c)$ onto itself under the action of statement 1 of [[grp.free.paths-in-the-tree]], so it is a subgroup. By statement 1, $c\, a_i = a_{i+n}$, so $c \in S(c)$ and $\tau(c) = n$ once $\tau$ is defined. Let $h \in S(c)$. Since the $a_i$ are different and $h$ permutes them, there is a bijection $\sigma$ of $\mathbb{Z}$ with $h a_i = a_{\sigma(i)}$, and $|\sigma(i) - \sigma(i')| = \operatorname{dist}(h a_i, h a_{i'}) = \operatorname{dist}(a_i, a_{i'}) = |i - i'|$. Let $\varepsilon = \sigma(1) - \sigma(0)$, which is $1$ or $-1$. For each $i$, $\sigma(i)$ is at distance $|i|$ from $\sigma(0)$, so it is $\sigma(0) + i$ or $\sigma(0) - i$; the value $\sigma(0) - \varepsilon i$ is at distance $|i + 1|$ from $\sigma(1) = \sigma(0) + \varepsilon$, which equals $|i - 1|$ only for $i = 0$. So $\sigma(i) = \sigma(0) + \varepsilon i$ for every $i$.
+
+  Suppose $\varepsilon = -1$, so $\sigma(i) = M - i$ with $M = \sigma(0)$. If $M = 2l$ is even, then $h a_l = a_l$, so $h = e$; but then $\sigma(1) = 1 = \sigma(0) + 1$, contradicting $\varepsilon = -1$. If $M = 2l + 1$ is odd, then $h a_l = a_{l+1}$ and $h a_{l+1} = a_l$. By statement 1, $a_{l+1} = a_l y$ for a letter $y$, so $h = a_l y\, a_l^{-1}$ and $h a_{l+1} = a_l\, y\, y$. The word $yy$ is reduced, so $\operatorname{dist}(a_l, a_l y y) = \ell(yy) = 2$ and $h a_{l+1} \ne a_l$, a contradiction. Hence $\varepsilon = 1$ and $h a_i = a_{i + \tau(h)}$ with $\tau(h) = \sigma(0)$.
+
+  For $h, h' \in S(c)$, $(h h') a_i = h\, a_{i + \tau(h')} = a_{i + \tau(h') + \tau(h)}$, so $\tau(hh') = \tau(h) + \tau(h')$. If $\tau(h) = 0$ then $h a_0 = a_0 = e$, so $h = e$: $\tau$ is injective. So $S(c)$ is isomorphic to its image, a subgroup of $\mathbb{Z}$ containing $n \ne 0$, which is infinite cyclic ([[grp.zoo.z-subgroups]]). $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 356
+  last: 379
+cited_uses:
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
+- atom: grp.free.paths-in-the-tree
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
+- atom: grp.zoo.z-subgroups
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
+legacy_target: grp.free.axis-of-a-cyclically-reduced-word
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.paths-in-the-tree
+- grp.zoo.z-subgroups
+annotations:
+  uses_note:
+  - '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
+  packaging:
+  - 'Statement 2: an extremal choice (the nearest point of the axis), then direct. Statement 3: direct,
+    with a contradiction to exclude reflections.'

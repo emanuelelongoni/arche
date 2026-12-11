@@ -1,0 +1,33 @@
+id: x.grp.series.chief-series.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $H/K$ be a chief factor of $G$. Then $G/K$ is a non-trivial finite $p$-group and $H/K$ is a minimal normal subgroup of it (part 1 of [[grp.series.chief-iff-minimal-normal-factors]]). By part 1 of [[grp.pgroups.minimal-normal-order-p]], the minimal normal subgroups of a non-trivial finite $p$-group are the subgroups of order $p$ of its centre. So $|H/K| = p$ and $H/K \le Z(G/K)$: the factor is central of order $p$.
+
+  Let $G = G_0 > G_1 > \cdots > G_m = 1$ be a chief series; one exists by [[grp.series.chief-series-exists]]. Each factor has order $p$, so $p^n = |G| = p^m$ ([[grp.series.order-from-factors]]) and $m = n$. Each factor is simple, being of prime order, and each term is normal in the one above, so the series is a composition series. Finally $|G_i| = p^{n-i}$, and $G_i \trianglelefteq G$; as $i$ runs from $0$ to $n$ these are normal subgroups of every order $p^0, \dots, p^n$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 709
+  last: 724
+solves: x.grp.series.chief-series.07
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]]: a statement about the factor $H/K$ becomes a statement about
+    a minimal normal subgroup of the $p$-group $G/K$.'
+references:
+- grp.nilpotent.chief-factors-central
+- grp.pgroups.minimal-normal-order-p
+- grp.pgroups.subgroups-of-every-order
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series-exists
+- grp.series.order-from-factors
+- grp.solvable.p-groups-supersolvable
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]]: a statement about the factor $H/K$ becomes a statement about a minimal
+    normal subgroup of the $p$-group $G/K$.'
+  related_uses:
+  - '[[grp.nilpotent.chief-factors-central]] proves the same for nilpotent groups; [[grp.solvable.p-groups-supersolvable]];
+    [[grp.pgroups.subgroups-of-every-order]].'

@@ -1,0 +1,32 @@
+id: grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof C of the count of classes: count the commuting pairs.**
+
+  *Idea.* The number of orbits of a finite group acting on a finite set is the average number of points fixed by an element. For conjugation the orbits are the classes and the points fixed by $g$ form $C_G(g)$, so the number of classes is the average order of a centraliser.
+
+  *Proof.* Let $G$ act on itself by conjugation. By [[grp.actions.orbit-counting]] the number $k(G)$ of orbits, the conjugacy classes, is
+
+  $$k(G) = \frac{1}{|G|} \sum_{g \in G} \lvert \lbrace x : g x g^{-1} = x \rbrace \rvert = \frac{1}{|G|} \sum_{g \in G} |C_G(g)| .$$
+
+  By the first sentence of part 4 (proved in Proof B, or [[grp.pgroups.centraliser-sandwich]]), $|C_G(g)| = p^3$ for the $p$ central elements and $p^2$ for the other $p^3 - p$. So
+
+  $$k(G) = \frac{p \cdot p^3 + (p^3 - p) \cdot p^2}{p^3} = p + (p^2 - 1) = p^2 + p - 1 . \qquad \blacksquare$$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 293
+  last: 310
+cited_uses:
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.orbit-counting]], the centraliser orders of part 4.'
+legacy_target: grp.pgroups.non-abelian-order-p-cubed-shape
+references:
+- grp.actions.orbit-counting
+- grp.pgroups.centraliser-sandwich
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-counting]], the centraliser orders of part 4.'
+  packaging:
+  - Direct.

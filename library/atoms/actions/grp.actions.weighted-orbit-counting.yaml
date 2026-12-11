@@ -1,0 +1,16 @@
+id: grp.actions.weighted-orbit-counting
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (orbit counting with weights).** Let a finite group $G$ act on a finite set $X$, and let $w$ be a function from $X$ to an abelian group $A$, written additively (numbers, polynomials), that is constant on each orbit: $w(g \cdot x) = w(x)$ for all $g$ and $x$. Write $w(O)$ for the value of $w$ on an orbit $O$. Then
+
+  $$|G| \sum_{O} w(O) = \sum_{g \in G} \ \sum_{x \in \mathrm{Fix}(g)} w(x) ,$$
+
+  the first sum over the orbits. If $A$ is the rational numbers, dividing by $|G|$ gives the sum of $w$ over the orbits as an average over $G$. With $w = 1$ this is [[grp.actions.orbit-counting]].
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 159
+  last: 165
+references:
+- grp.actions.orbit-counting

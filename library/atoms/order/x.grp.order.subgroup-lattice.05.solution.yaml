@@ -1,0 +1,30 @@
+id: x.grp.order.subgroup-lattice.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 5. Subgroups cannot be cancelled from a set product: $HN = KN$ does not give $H = K$. In $V_4 = \lbrace e, a, b, ab \rbrace$ with $N = \langle ab \rangle$, $\langle a \rangle N = V_4 = \langle b \rangle N$ while $\langle a \rangle \ne \langle b \rangle$. Steps 1 to 4 are correct: step 1 is statement 4 of [[grp.order.join-of-subgroups]], and step 4 is the injectivity of $H \mapsto H/N$ on $[N, G]$ ([[grp.order.correspondence-lattice-isomorphism]]).
+
+  What is true: the map is a bijection from $[N, G]$ onto $\operatorname{Sub}(G/N)$, and on all of $\operatorname{Sub}(G)$ it is onto, join-preserving and, in general, far from injective: it sends the five subgroups of $V_4$ to the two subgroups of $V_4/N$.
+
+  A smaller witness, with comparable subgroups, is $G = N = C_2$, $H = \lbrace e \rbrace$ and $K = C_2$: $HN = C_2 = KN$ and $H \ne K$. The witness in $V_4$ is the smallest with $H$ and $K$ incomparable: in a group of order $1$, $2$ or $3$, and in $C_4$, the subgroups form a chain, and $V_4$ is the only other group of order at most $4$ ([[grp.classification.order-up-to-7]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 700
+  last: 725
+solves: x.grp.order.subgroup-lattice.05
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.false-cancellation-without-comparability
+- grp.order.false-lattice-from-kernel-and-quotient
+- grp.order.false-multiplying-by-n-is-homomorphism
+- grp.order.join-of-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The solution locates the step that uses cancellation, which holds for elements
+    of a group and not for subgroups in a set product, and gives witnesses in $V_4$ and $C_2$.
+  related_uses:
+  - '[[grp.order.false-multiplying-by-n-is-homomorphism]], the same witness; [[grp.order.false-cancellation-without-comparability]],
+    where cancelling fails even with $H \cap N = K \cap N$; [[grp.order.false-lattice-from-kernel-and-quotient]].'

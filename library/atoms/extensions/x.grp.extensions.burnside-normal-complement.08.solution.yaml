@@ -1,0 +1,32 @@
+id: x.grp.extensions.burnside-normal-complement.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (3) By (2) and Lagrange's theorem, $[N_G(P) : C_G(P)]$ divides $|\mathrm{Aut}(P)| = 2$. It also divides $|N_G(P)|$, which divides $|G|$, an odd number. A number dividing both $2$ and an odd number is $1$, so $[N_G(P) : C_G(P)] = 1$.
+
+  Step (2) uses [[grp.homs.n-over-c]] and [[grp.homs.aut-of-cyclic]] ($C_3$ has two automorphisms). Step (5) is Burnside's theorem. The whole argument is the case $p = 3$, $a = 1$ of [[grp.extensions.cyclic-sylow-smallest-prime]]: in a group of odd order, $3$ is the smallest prime if it divides the order at all. For example, in the non-abelian group of order $21$ the Sylow $3$-subgroups are self-normalising and the normal $3$-complement is the Sylow $7$-subgroup.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 609
+  last: 630
+solves: x.grp.extensions.burnside-normal-complement.08
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - The same squeeze appears in Proof A of [[grp.extensions.cyclic-sylow-smallest-prime]], with $p - 1$
+    in place of $2$, and in [[grp.sylow.order-pq]], where a group of order $pq$ with $p \nmid q - 1$ is
+    cyclic.

@@ -1,0 +1,19 @@
+id: grp.extensions.eg-averaging-a-projection
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (Proof A at work: a complement that is not invariant is corrected).** Let $S_3$ permute the coordinates of $\mathbb{Q}^3$ and let $W = S$ be the plane of coordinate sum $0$. The line $\mathbb{Q}e_3$ is a complement of $S$ as a vector space, but it is not invariant. The projection onto $S$ that kills $e_3$ is
+
+  $$\pi_0(v) = v - (v_1 + v_2 + v_3)\, e_3 ,$$
+
+  since $v - (v_1 + v_2 + v_3)e_3$ has coordinate sum $0$, and $\pi_0$ fixes the vectors of sum $0$. It does not commute with $(2\,3)$: $\pi_0\big((2\,3) \cdot e_2\big) = \pi_0(e_3) = 0$, while $(2\,3) \cdot \pi_0(e_2) = (2\,3) \cdot (e_2 - e_3) = e_3 - e_2$. Now average. A permutation $\sigma$ does not change the coordinate sum, so $\sigma\, \pi_0\, \sigma^{-1}(v) = v - (v_1 + v_2 + v_3)\, e_{\sigma(3)}$, and each of $e_1, e_2, e_3$ occurs as $e_{\sigma(3)}$ for two of the six permutations. So
+
+  $$\pi(v) = \frac{1}{6} \sum_{\sigma \in S_3} \sigma\, \pi_0\, \sigma^{-1}(v) = v - \frac{v_1 + v_2 + v_3}{3}\,(1, 1, 1) .$$
+
+  The kernel of $\pi$ is the line $L$ of constant vectors. Averaging has replaced the complement $\mathbb{Q}e_3$, which the group moves, by the complement $L$, which it does not.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 384
+  last: 394
+references: []

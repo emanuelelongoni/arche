@@ -1,0 +1,17 @@
+id: grp.classification.eg-recognise-from-class-equation
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (two class equations).**
+
+  *$10 = 1 + 2 + 2 + 5$.* A group with this class equation has order $10$ and a centre of order $1$ (one class of size $1$), so it is not abelian. The groups of order $10$ are $C_{10}$ and $D_5$, and only $D_5$ is not abelian. So the group is $D_5$. The class equation of $D_5$ in the table agrees, as it must.
+
+  *$12 = 1 + 1 + 2 + 2 + 3 + 3$.* The group has order $12$ and a centre of order $2$. Among the groups of order $12$ the abelian ones have a centre of order $12$ and $A_4$ has a centre of order $1$; both $D_6$ and $\mathrm{Dic}_3$ have exactly this class equation (see the table). So the class equation leaves two candidates, and one more datum is needed. Look inside the two classes of size $3$. In $D_6$ they are the two classes of three reflections, all of order $2$. In $\mathrm{Dic}_3$ they are $\lbrace b, a^2 b, a^4 b \rbrace$ and $\lbrace ab, a^3 b, a^5 b \rbrace$, all of order $4$. So "what is the order of an element in a class of size $3$?" decides, and so does the number of elements of order $2$ ($7$ against $1$).
+
+  The class equation also limits the normal subgroups, since a normal subgroup is a union of classes containing $\lbrace e \rbrace$, with order dividing the order of the group. For $1 + 3 + 4 + 4$ the possible sums containing the $1$ are $1, 4, 5, 8, 9, 12$, and of these only $1, 4, 12$ divide $12$. So a group with that class equation has no normal subgroup of order $6$, hence no subgroup of index $2$; that alone rules out $C_{12}$, $C_6 \times C_2$, $D_6$ and $\mathrm{Dic}_3$, which all have one.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 336
+  last: 344
+references: []

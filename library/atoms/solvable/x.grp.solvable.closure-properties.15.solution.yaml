@@ -1,0 +1,38 @@
+id: x.grp.solvable.closure-properties.15.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *Only if.* Let $G$ be solvable and $H \le G$ non-trivial. Then $H$ is solvable (part 1 of [[grp.solvable.closure-properties]]). If $H' = H$ then $H^{(i)} = H \ne 1$ for every $i$, which contradicts solvability. So $H' \ne H$.
+
+  *If.* Suppose $G$ is not solvable. By [[grp.solvable.solvable-residual]] its residual $G^{(\infty)}$ is not trivial (part 4) and is perfect (part 2). So $H = G^{(\infty)}$ is a non-trivial subgroup with $H' = H$. $\blacksquare$
+
+  For infinite groups the "if" direction fails: the infinite product $P$ of [[grp.solvable.false-infinite-product-of-solvable-is-solvable]] has no non-trivial perfect subgroup, since any subgroup $H$ with $H' = H$ satisfies $\pi_n(H) = \pi_n(H)'$, a perfect subgroup of the solvable group $P_n$, hence trivial, for every $n$; but $P$ is not solvable.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 708
+  last: 725
+solves: x.grp.solvable.closure-properties.15
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]], [[tech.test-against-infinite-groups]] (the last
+    paragraph tries the statement on an infinite product).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.iterate-until-the-chain-stabilises]], [[tech.test-against-infinite-groups]] (the last
+    paragraph tries the statement on an infinite product).'
+references:
+- grp.series.fitting-lemma
+- grp.solvable.closure-properties
+- grp.solvable.false-infinite-product-of-solvable-is-solvable
+- grp.solvable.sn-not-solvable
+- grp.solvable.solvable-residual
+- tech.iterate-until-the-chain-stabilises
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]], [[tech.test-against-infinite-groups]] (the last paragraph
+    tries the statement on an infinite product).'
+  related_uses:
+  - 'Finding a perfect subgroup at the bottom of the derived series is how [[grp.solvable.sn-not-solvable]]
+    is usually phrased: $A_n$ is perfect for $n \ge 5$. A descending chain that must stop in a finite
+    group also gives the Fitting decomposition of an endomorphism ([[grp.series.fitting-lemma]]).'

@@ -1,0 +1,36 @@
+id: grp.permutations.pair-order-powers-return
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Two permutations, powered until they return.**
+
+  *Case 1.* Let $\sigma = (1\,2\,3)(4\,5)$ in $S_5$. Its powers, each computed from the one before by applying $\sigma$ once more, are
+
+  $$\sigma^2 = (1\,3\,2), \quad \sigma^3 = (4\,5), \quad \sigma^4 = (1\,2\,3), \quad \sigma^5 = (1\,3\,2)(4\,5), \quad \sigma^6 = e .$$
+
+  So $\sigma$ first returns to the identity at the sixth power. Watch the points separately: the points $1, 2, 3$ are back in place at every third power, and the points $4, 5$ at every second power. At $\sigma^3$ the first group is home and the second is not; at $\sigma^4$ the second is home and the first is not.
+
+  *Case 2.* Let $\tau = (1\,2\,3\,4)(5\,6)$ in $S_6$. Its powers are
+
+  $$\tau^2 = (1\,3)(2\,4), \quad \tau^3 = (1\,4\,3\,2)(5\,6), \quad \tau^4 = e .$$
+
+  The cycle lengths are $4$ and $2$, and their product is $8$, but $\tau$ returns at the fourth power. The points $5, 6$ are home at every second power, and so they are already home at $\tau^4$.
+
+  **Prompt.** In each case, for each point, find the first positive power that fixes it. How do these numbers decide the first power that is the identity? Why is the answer the product $3 \cdot 2 = 6$ in the first case, but not the product $4 \cdot 2 = 8$ in the second? Look also at $\tau^2$: what has happened to the $4$-cycle?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  A power $\sigma^m$ fixes a point in a cycle of length $k$ exactly when $k$ divides $m$. So $\sigma^m$ is the identity exactly when $m$ is a common multiple of all the cycle lengths, and the first such $m$ is their least common multiple: $\operatorname{lcm}(3, 2) = 6$ and $\operatorname{lcm}(4, 2) = 4$. The product of the lengths is the right answer only when the lengths are pairwise coprime, as $3$ and $2$ are and $4$ and $2$ are not. This is [[grp.permutations.order-from-cycle-type]].
+
+  The square of the $4$-cycle is not a $4$-cycle: $(1\,2\,3\,4)^2 = (1\,3)(2\,4)$. Powering a cycle can break it into several shorter cycles of equal length; how many is decided by a greatest common divisor, which is [[grp.permutations.power-of-a-cycle]].
+
+  </details>
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 60
+  last: 85
+references:
+- grp.permutations.order-from-cycle-type
+- grp.permutations.power-of-a-cycle

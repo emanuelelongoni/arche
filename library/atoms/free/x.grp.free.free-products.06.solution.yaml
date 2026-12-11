@@ -1,0 +1,32 @@
+id: x.grp.free.free-products.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *If both are non-trivial.* Choose $g \in G$ and $h \in H$ other than $e$. Then $g \cdot h = [g, h]$ and $h \cdot g = [h, g]$ are different reduced sequences, so $G \ast H$ is not abelian. And $[g, h]$ has infinite order, since $[g, h]^n$ is the reduced sequence $[g, h, g, h, \dots, g, h]$ of length $2n$ ([[grp.free.torsion-in-free-products]], statements 2 and 4); so $G \ast H$ is not finite.
+
+  *If one is trivial*, say $H = \lbrace e \rbrace$. Then there are no non-identity letters of $H$, so a reduced sequence has only letters of $G$, and since neighbours belong to different factors its length is at most $1$. So $\iota_G \colon G \to G \ast H$ is onto, and it is an injective homomorphism by [[grp.free.free-product-normal-form]], statement 2. Hence $G \ast H \cong G$, which is abelian exactly when $G$ is and finite exactly when $G$ is.
+
+  Together: $G \ast H$ is abelian (finite) exactly when one group is trivial and the other is abelian (finite); this includes the case that both are trivial.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 705
+  last: 722
+solves: x.grp.free.free-products.06
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], used to tell elements apart: two elements are different
+    because their reduced sequences are.'
+references:
+- grp.free.false-free-product-of-finite-groups-is-finite
+- grp.free.free-group-small-rank
+- grp.free.free-product-normal-form
+- grp.free.torsion-in-free-products
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], used to tell elements apart: two elements are different because
+    their reduced sequences are.'
+  related_uses:
+  - The same reading of the normal form shows that a free group of rank at least $2$ is not abelian ([[grp.free.free-group-small-rank]]).
+    Part (b) is the reason behind [[grp.free.false-free-product-of-finite-groups-is-finite]].

@@ -1,0 +1,21 @@
+id: x.grp.foundations.exponents.03
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 3.** Here is part of a proof by cases of $a^m a^n = a^{m+n}$, for $m \ge 0$ and $n = -k$ with $k \ge 1$. Powers with non-negative exponents are those of a monoid, so $x^{i+j} = x^i x^j$ for $i, j \ge 0$, and $a^{-k}$ is $(a^{-1})^k$ by definition. One case is missing. Supply it.
+
+  *Case 1: $m \ge k$.* Split $a^m = a^{m-k} a^k$. Then $a^m a^{-k} = a^{m-k} \, a^k (a^{-1})^k$. The product $a^k (a^{-1})^k$ is $e$, by induction on $k$: it is $e$ for $k = 0$, and $a^{k}(a^{-1})^{k} = a^{k-1}(a a^{-1})(a^{-1})^{k-1} = a^{k-1}(a^{-1})^{k-1}$. So $a^m a^{-k} = a^{m-k}$.
+
+  *Case 2: $k > m$.* $\quad\ldots\ldots$
+
+  In both cases $a^m a^{-k} = a^{m-k}$, which is $a^{m+n}$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 527
+  last: 550
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

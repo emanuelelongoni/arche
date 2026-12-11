@@ -1,0 +1,55 @@
+id: grp.products.cyclic-coprime-splitting.proof-bezout-map
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of Theorem 5: a map built from Bezout coefficients.**
+
+  *Idea.* The integers $e_1, \dots, e_n$ have no common prime factor, so $1 = \sum k_i e_i$ for some integers $k_i$. Then $a = \prod a_i^{k_i}$, which shows how to split any power of $a$ into components, and gives a homomorphism with trivial kernel between groups of the same order.
+
+  *Step 1: $\gcd(e_1, \dots, e_n) = 1$.* Suppose a prime $p$ divides every $e_i$. Then $p$ divides $e_1$, which divides $d = d_1 \cdots d_n$, so $p$ divides some $d_j$, by Euclid's lemma. The $d_i$ are pairwise coprime, so $p$ divides no $d_i$ with $i \ne j$, and then $p$ does not divide their product $e_j = \prod_{i \ne j} d_i$, again by Euclid's lemma. This contradicts the choice of $p$. (Exercise 5 asks for this fact and its converse.) By Bezout's identity for several integers, which follows from the case of two by induction ([[grp.foundations.lattice-of-z]]), there are integers $k_1, \dots, k_n$ with
+
+  $$k_1 e_1 + k_2 e_2 + \cdots + k_n e_n = 1 .$$
+
+  *Step 2: orders.* Since $e_i$ divides $d$, $\gcd(d, e_i) = e_i$, and by [[grp.foundations.order-of-power]], $|a_i| = |a^{e_i}| = d / e_i = d_i$. So $\langle a_i \rangle$ has $d_i$ elements, and the product $Q = \langle a_1 \rangle \times \cdots \times \langle a_n \rangle$ has $d_1 \cdots d_n = d$ elements, as many as $\langle a \rangle$.
+
+  *Step 3: a homomorphism with trivial kernel.* Define $\phi : \langle a \rangle \to Q$ by
+
+  $$\phi(a^j) = \big(a_1^{j k_1},\ a_2^{j k_2},\ \dots,\ a_n^{j k_n}\big) .$$
+
+  It is well defined: if $a^j = a^{j'}$ then $d$ divides $j - j'$, so $a_i^{(j - j')k_i} = a^{(j - j') e_i k_i} = e$. It is a homomorphism because the exponents add: $\phi(a^j a^{j'}) = \phi(a^{j + j'})$, and in each entry $a_i^{(j + j')k_i} = a_i^{j k_i} a_i^{j' k_i}$. If $\phi(a^j) = (e, \dots, e)$, multiply the entries together (they all lie in the abelian group $\langle a \rangle$):
+
+  $$e = \prod_{i=1}^{n} a^{e_i k_i j} = a^{j(k_1 e_1 + \cdots + k_n e_n)} = a^j .$$
+
+  So the kernel is trivial and $\phi$ is injective. Both groups have $d$ elements, so $\phi$ is bijective.
+
+  *Step 4: the multiplication map is the inverse.* The map $\mu$ of part 3 is a homomorphism, because the $\langle a_i \rangle$ lie in the abelian group $\langle a \rangle$, so the factors of a product can be reordered. For every $j$, $\mu(\phi(a^j)) = \prod_i a^{e_i k_i j} = a^j$, by the display above. So $\mu \circ \phi$ is the identity; since $\phi$ is a bijection, $\mu = \phi^{-1}$ is an isomorphism. This is part 3, and part 2 is the surjectivity of $\mu$. The last claim follows because $\langle a \rangle \cong C_d$ and $\langle a_i \rangle \cong C_{d_i}$. $\blacksquare$
+
+
+  *Remark.* For $n = 2$ this is [[grp.foundations.coprime-factorisation]]: with $k_1 e_1 + k_2 e_2 = 1$, $a = a_1^{k_1} a_2^{k_2}$ splits $a$ into commuting powers of coprime orders $d_1$ and $d_2$. Another route is induction on $n$ from that case; the map above does all the factors at once.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 345
+  last: 372
+cited_uses:
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.lattice-of-z]], [[grp.foundations.order-of-power]], [[grp.products.internal-product-of-many]]
+    (for the name only).'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.lattice-of-z]], [[grp.foundations.order-of-power]], [[grp.products.internal-product-of-many]]
+    (for the name only).'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.foundations.lattice-of-z]], [[grp.foundations.order-of-power]], [[grp.products.internal-product-of-many]]
+    (for the name only).'
+legacy_target: grp.products.cyclic-coprime-splitting
+references:
+- grp.foundations.coprime-factorisation
+- grp.foundations.lattice-of-z
+- grp.foundations.order-of-power
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.foundations.lattice-of-z]], [[grp.foundations.order-of-power]], [[grp.products.internal-product-of-many]]
+    (for the name only).'
+  packaging:
+  - 'Direct: an injective homomorphism between groups of equal order, and then its inverse.'

@@ -1,0 +1,14 @@
+id: grp.cosets.false-dedekind-without-containment.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The hypothesis cannot be dropped for any $K$: since $e \in K \cap L$, the left side contains $H = He$, and the right side lies in $L$, so the two sides agree only when $H \subseteq L$. So they differ for every $K$ whenever $H \not\subseteq L$. For instance, take $K = \lbrace e \rbrace$: then the left side is $H$ and the right side is $H \cap L$; in $S_3$, with $H = \lbrace e, (1\,2) \rbrace$ and $L = \lbrace e, (1\,3) \rbrace$, the left side is $H$ and the right side is $\lbrace e \rbrace$. The other inclusion fails too: in $V_4 = \lbrace e, a, b, c \rbrace$, with $c = ab$ and each of $a, b, c$ of order $2$, take $H = \langle a \rangle$, $K = \langle b \rangle$, $L = \langle c \rangle$. Then $HK = V_4$, so $HK \cap L = L$, while $K \cap L = \lbrace e \rbrace$ and $H(K \cap L) = H$. So without $H \subseteq L$ neither inclusion survives.
+
+  *Where the argument fails.* In Proof A, the step "$k = h^{-1}x$ lies in $L$" needs $h^{-1} \in L$; and the inclusion $H(K \cap L) \subseteq L$ needs $h \in L$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 295
+  last: 303
+refutes: grp.cosets.false-dedekind-without-containment
+references: []

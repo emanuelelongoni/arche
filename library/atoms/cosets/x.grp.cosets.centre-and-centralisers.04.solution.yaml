@@ -1,0 +1,36 @@
+id: x.grp.cosets.centre-and-centralisers.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $Z(GL_2(F))$ is the set of scalar matrices $aI$ with $a \ne 0$. $Z(SL_2(F)) = \lbrace I, -I \rbrace$, which has one element when $F$ has characteristic $2$ and two otherwise.
+
+  Let $U = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $L = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, both of determinant $1$. For $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$,
+
+  $$AU = \begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix}, \quad UA = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix}, \quad AL = \begin{pmatrix} a + b & b \\ c + d & d \end{pmatrix}, \quad LA = \begin{pmatrix} a & b \\ a + c & b + d \end{pmatrix} .$$
+
+  So $AU = UA$ exactly when $c = 0$ and $a = d$, and $AL = LA$ exactly when $b = 0$ and $a = d$. A matrix commuting with both is $aI$.
+
+  *$GL_2(F)$.* A central element commutes with $U$ and $L$, so it is a scalar matrix $aI$, with $a \ne 0$ since it is invertible. Conversely $aI$ commutes with every matrix, since $(aI)B = aB = B(aI)$. So the centre is the non-zero scalar matrices. Here $U$ and $L$ were used only to bound the centre from above, as in part 1 of [[grp.cosets.centre-from-generators]]; whether they generate $GL_2(F)$ does not matter, because the candidates that survive were then shown to be central directly.
+
+  *$SL_2(F)$.* $U$ and $L$ lie in $SL_2(F)$, so the same computation shows that a central element of $SL_2(F)$ is a scalar matrix $aI$, and $\det(aI) = a^2 = 1$. In a field $a^2 = 1$ means $(a - 1)(a + 1) = 0$, so $a = \pm 1$; and $\pm I$ are central. In characteristic $2$, $-I = I$.
+
+  The script checks both answers over the fields with $2, 3, 5, 7$ elements, which are instances only.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 562
+  last: 587
+solves: x.grp.cosets.centre-and-centralisers.04
+techniques: []
+references:
+- grp.cosets.centre-from-generators
+- grp.linear.centre-of-gl
+- grp.linear.projective-groups-centreless
+annotations:
+  technique_note:
+  - None from the registry. The solution brackets the centre between the centraliser of two chosen elements
+    and a set of elements that commute with everything.
+  related_uses:
+  - For every $n$ the centre of $GL_n(F)$ is the scalars ([[grp.linear.centre-of-gl]]), by the same method
+    with the elementary matrices in place of $U$ and $L$. Dividing out these centres gives the projective
+    groups of [[grp.linear.projective-groups-centreless]].

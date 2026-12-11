@@ -1,0 +1,42 @@
+id: grp.pgroups.pair-gluing-two-groups-of-order-8
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Two groups of order $8$, and three ways of gluing two of them.**
+
+  *Case 1: $D_4$ and $Q_8$.* Each has a centre of order $2$; write $z$ for its non-identity element ($z = r^2$ in $D_4$, $z = -1$ in $Q_8$). In each, the square of every element lies in $\lbrace e, z \rbrace$, and so does every commutator. Sort the eight elements by their square:
+
+  | group | elements $g$ with $g^2 = e$ | elements $g$ with $g^2 = z$ |
+  |---|---|---|
+  | $D_4$ | $e,\ r^2,\ s,\ rs,\ r^2 s,\ r^3 s$ (six) | $r,\ r^3$ (two) |
+  | $Q_8$ | $1,\ -1$ (two) | $\pm i,\ \pm j,\ \pm k$ (six) |
+
+  *Case 2: gluing along the centres.* Let $A$ and $B$ each be $D_4$ or $Q_8$, with central elements $z_A$ and $z_B$. In the direct product $A \times B$ the element $(z_A, z_B)$ is central of order $2$, and we pass to the quotient by $\lbrace (e, e), (z_A, z_B) \rbrace$. So an element of the new group is a pair $(g, h)$, where $(g, h)$ and $(g z_A, h z_B)$ count as the same element. The new group has $64 / 2 = 32$ elements, and in it $(z_A, e)$ and $(e, z_B)$ have become one element: the two centres have been glued together.
+
+  The element given by $(g, h)$ has square given by $(g^2, h^2)$, and this is the identity of the new group exactly when $(g^2, h^2)$ is $(e, e)$ or $(z_A, z_B)$. So we count the pairs $(g, h)$ whose two squares are "the same" (both trivial, or both the central element), using the table:
+
+  | glued groups | pairs with $g^2 = e = h^2$ | pairs with $g^2 = z_A$, $h^2 = z_B$ | elements of the new group with square $e$ | of order $2$ |
+  |---|---|---|---|---|
+  | $D_4$ and $D_4$ | $6 \cdot 6 = 36$ | $2 \cdot 2 = 4$ | $40 / 2 = 20$ | $19$ |
+  | $D_4$ and $Q_8$ | $6 \cdot 2 = 12$ | $2 \cdot 6 = 12$ | $24 / 2 = 12$ | $11$ |
+  | $Q_8$ and $Q_8$ | $2 \cdot 2 = 4$ | $6 \cdot 6 = 36$ | $40 / 2 = 20$ | $19$ |
+
+  (Each element of the new group is given by exactly two pairs, which is why the counts are halved; the last column leaves out the identity.)
+
+  **Prompt.** $D_4$ and $Q_8$ are not isomorphic, and yet gluing two copies of $D_4$ and gluing two copies of $Q_8$ give groups with the same number of elements of each order. Are those two groups of order $32$ isomorphic? In the count, what was actually used about $D_4$ and $Q_8$? And in all five groups (the two of order $8$, the three of order $32$), which subgroup contains every square and every commutator?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In all five groups there is one central subgroup $Z$ of order $2$ which is the whole centre, contains every commutator and contains every square. The quotient by it has every square trivial, so it is a vector space over $\mathbb{F}_2$, of dimension $2$ for the groups of order $8$ and $4$ for those of order $32$. The count used only the function "is $g^2$ equal to $e$ or to $z$", which depends only on the coset $gZ$: a function from that vector space to $\mathbb{F}_2$. For $D_4$ it takes the value $0$ three times and $1$ once; for $Q_8$ it is the other way round. What matters for the glued group is the difference (number of zeros) $-$ (number of ones), which is $2$ for $D_4$ and $-2$ for $Q_8$, and these differences multiply under gluing: $2 \cdot 2 = (-2)(-2) = 4$ and $2 \cdot (-2) = -4$.
+
+  The two groups with $19$ involutions are isomorphic ([[grp.pgroups.false-central-products-of-different-factors-differ]]): inside $D_4$ glued to $D_4$ there are two quaternion subgroups that commute with each other. The lesson shows that for every $n$ there are exactly two groups of order $2^{1+2n}$ of this kind, and exactly two of order $p^{1+2n}$ for every odd prime $p$.
+
+  </details>
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 113
+  last: 145
+references:
+- grp.pgroups.false-central-products-of-different-factors-differ

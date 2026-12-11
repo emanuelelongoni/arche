@@ -1,0 +1,74 @@
+id: grp.sylow.existence.proof-class-equation-induction
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of existence: induction on $|G|$ through the class equation.**
+
+  *Idea.* The class equation writes $|G|$ as $|Z(G)|$ plus the indices of the centralisers of non-central elements. Either one of those indices is prime to $p$, and the centraliser is a smaller group with the same $p^n$; or $p$ divides them all, hence divides $|Z(G)|$, and a central subgroup of order $p$ can be divided out and the answer lifted back.
+
+  We prove, by strong induction on $|G|$, that for every prime $p$ a finite group $G$ of order $p^n m$ with $p \nmid m$ has a subgroup of order $p^n$. Fix $p$. If $n = 0$, the subgroup $\lbrace e \rbrace$ has order $p^0$. Let $n \ge 1$ and suppose the statement holds for every group of order less than $|G|$.
+
+  Let $x_1, \dots, x_r$ be representatives of the conjugacy classes of $G$ with more than one element ($r = 0$ is allowed). By the class equation ([[grp.actions.class-equation]]),
+
+  $$|G| = |Z(G)| + \sum_{i=1}^{r} [G : C_G(x_i)] ,$$
+
+  and each $[G : C_G(x_i)]$ is the size of a class with more than one element, so it is greater than $1$ and $C_G(x_i) \ne G$.
+
+  *Case 1: $p \nmid [G : C_G(x_i)]$ for some $i$.* Put $C = C_G(x_i)$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $p^n m = [G : C] \cdot |C|$. The factor $[G : C]$ is prime to $p$, so $p^n$ divides $|C|$; and $|C|$ divides $|G|$, so the power of $p$ in $|C|$ is at most $p^n$. So $|C| = p^n m'$ with $p \nmid m'$. Since $[G : C] > 1$, $|C| < |G|$. By the induction hypothesis $C$ has a subgroup of order $p^n$, and it is a subgroup of $G$.
+
+  *Case 2: $p$ divides $[G : C_G(x_i)]$ for every $i$.* Then $p$ divides $|G| - \sum_i [G : C_G(x_i)] = |Z(G)|$. The centre is an abelian subgroup of $G$ ([[grp.cosets.centre]]), so by Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]) it has an element $z$ of order $p$. Let $Z = \langle z \rangle$, of order $p$. It is normal in $G$, since $g z^j g^{-1} = z^j$ for every $g \in G$. The quotient group $G/Z$ ([[grp.cosets.quotient-group]]) has order $p^{n-1} m < |G|$, and $p \nmid m$, so by the induction hypothesis it has a subgroup $\bar Q$ of order $p^{n-1}$. By the correspondence theorem ([[grp.homs.correspondence]]) $\bar Q = Q/Z$ for a subgroup $Q$ of $G$ containing $Z$, and $|Q| = |\bar Q| \cdot |Z| = p^{n-1} \cdot p = p^n$.
+
+  In both cases $G$ has a subgroup of order $p^n$. $\blacksquare$
+
+  If $G$ is abelian, then $r = 0$, $Z(G) = G$ and Case 2 applies. If $G$ is a $p$-group, then every index $[G : C_G(x_i)]$ is a power of $p$ greater than $1$, so Case 2 always applies. The proof then returns $G$ itself, since the subgroup of $G/Z$ of order $p^{n-1}$ is all of $G/Z$; but Case 2, run with $p^k$ in place of $p^n$ in the statement being proved, is the inductive step of the proof that a $p$-group has subgroups of every order ([[grp.pgroups.subgroups-of-every-order]]).
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 260
+  last: 283
+cited_uses:
+- atom: grp.abelian.cauchy-abelian
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+- atom: grp.actions.class-equation
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+- atom: grp.cosets.centre
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+legacy_target: grp.sylow.existence
+references:
+- grp.abelian.cauchy-abelian
+- grp.actions.cauchy
+- grp.actions.class-equation
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.pgroups.subgroups-of-every-order
+annotations:
+  uses_note:
+  - '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
+    not [[grp.actions.cauchy]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases.

@@ -1,0 +1,29 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** B, A, C, D, E. Lines F and G do not belong.
+
+  B gives the form of the elements of the quotient, A lifts it to $G$, C names two elements in that form, D computes their commutator, E concludes. D uses parts 2 and 3 of [[grp.pgroups.class-two-identities]]: $[g, h] = [x, h]^a [y, h]^b$, with $[x, h] = [x, y]^d$ and $[y, h] = [y, x]^c$.
+
+  Line F is false: in $C_2 \times D_4$, with $x = (e, r)$ and $y = (e, s)$, the cosets of $x$ and $y$ generate $G/Z(G)$, which has order $4$, but $x$ and $y$ generate only $\lbrace e \rbrace \times D_4$. Nothing in the proof needs $G = \langle x, y \rangle$. Line G does not follow, and if $G/Z(G)$ were cyclic, $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 642
+  last: 667
+solves: x.grp.pgroups.class-two-and-order-p-cubed.10
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.class-two-identities
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - Proof A of [[grp.pgroups.central-quotient-of-order-p-squared]] is this argument with $G/Z(G) \cong
+    C_p \times C_p$; Exercise 7 uses the formula of line D to count.

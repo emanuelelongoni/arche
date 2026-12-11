@@ -1,0 +1,77 @@
+id: grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on dihedral groups: the rotations and one reflection.**
+
+  *Idea.* Work inside $D_n$. The rotations are a subgroup of index $2$, so they are normal; one reflection generates a subgroup of order $2$ that misses them; and the orders multiply to $2n$.
+
+  Compute with the labels in $\mathbb{Z}/n$; a symmetry is determined by its permutation of the labels ([[grp.zoo.dn-vertex-labelling]]).
+
+  *Part 1.* The power $r^i$ is $x \mapsto x + i$, which is the identity exactly when $n$ divides $i$. So $r$ has order $n$ and $\langle r \rangle$ has $n$ elements. The map $s \circ s$ is $x \mapsto -(-x) = x$, and $s$ is not the identity because it sends $1$ to $-1$, and $-1 \ne 1$ in $\mathbb{Z}/n$ when $n \ge 3$; so $s$ has order $2$. The symmetry $s$ fixes the label $0$ and is not the identity, while the only power of $r$ fixing $0$ is the identity; so $s \notin \langle r \rangle$. Next, $s r s^{-1}$ sends $x$ first to $-x$ (by $s^{-1} = s$), then to $-x + 1$, then to $x - 1$; that is the map $r^{-1}$. Finally $|D_n| = 2n$ ([[grp.zoo.dn-order]]), so $\langle r \rangle$ has index $2n / n = 2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]).
+
+  *Part 2.* Since $s \notin \langle r \rangle$ and $\langle s \rangle = \lbrace e, s \rbrace$, we have $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$. Also $|\langle r \rangle| \cdot |\langle s \rangle| = 2n = |D_n|$. By the finite criterion ([[grp.products.semidirect-finite-criterion]]), $D_n = \langle r \rangle \rtimes \langle s \rangle$. By unique factorisation ([[grp.products.semidirect-unique-factorisation]]), every element is $xy$ for exactly one $x \in \langle r \rangle$ and one $y \in \langle s \rangle$, that is, $r^i s^j$ for exactly one pair with $0 \le i < n$ and $j \in \lbrace 0, 1 \rbrace$. From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$, so $s^j r^k s^{-j} = r^{(-1)^j k}$ for $j = 0, 1$, and
+
+  $$(r^i s^j)(r^k s^l) = r^i \,(s^j r^k s^{-j})\, s^{j} s^{l} = r^{\,i + (-1)^j k}\, s^{\,j + l} .$$
+
+  *Part 3.* By the recognition theorem ([[grp.products.internal-semidirect-product]]), $(x, y) \mapsto xy$ is an isomorphism $\langle r \rangle \rtimes_\varphi \langle s \rangle \to D_n$, where $\varphi$ is the conjugation action: $\varphi_{s^j}(r^k) = r^{(-1)^j k}$. Relabel $\langle r \rangle$ as $\mathbb{Z}/n$ by $r^i \mapsto i$ and $\langle s \rangle$ as $\mathbb{Z}/2$ by $s^j \mapsto j$ ([[grp.products.semidirect-relabel-factors]]); the action becomes $j : k \mapsto (-1)^j k$, which is the action of $C_n \rtimes_{-1} C_2$. The composite isomorphism $C_n \rtimes_{-1} C_2 \to D_n$ is $(i, j) \mapsto r^i s^j$.
+
+  *Part 4.* The order of $r^i$ is $n / \gcd(i, n)$ because $r$ has order $n$ ([[grp.foundations.order-of-power]]). By the product rule $(r^i s)(r^i s) = r^{i - i} s^2 = e$, and $r^i s \ne e$ because $r^i s \notin \langle r \rangle$; so $r^i s$ has order $2$.
+
+  *The infinite dihedral group.* The same steps apply. The map sending $x \mapsto \varepsilon x + k$ to $\varepsilon \in \lbrace 1, -1 \rbrace$ is a homomorphism, since composing two such maps multiplies the coefficients of $x$; its kernel is $\langle r \rangle$, the group of translations $x \mapsto x + k$, which is therefore normal, and it is infinite cyclic. The map $s$ has order $2$, is not a translation, and $s r s^{-1} : x \mapsto -(-x + 1) = x - 1$ is $r^{-1}$. Every element is $r^k$ or $r^k s : x \mapsto -x + k$. So $\langle r \rangle \langle s \rangle = D_\infty$ and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$, which is the definition of $D_\infty = \langle r \rangle \rtimes \langle s \rangle$ ([[grp.products.semidirect-decomposition]]); the product rule and the isomorphism with $\mathbb{Z} \rtimes_{-1} C_2$ follow as in parts 2 and 3. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 336
+  last: 357
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.products.semidirect-finite-criterion
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.products.semidirect-relabel-factors
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-order
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-vertex-labelling
+  citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+legacy_target: grp.products.dihedral-as-semidirect
+references:
+- grp.cosets.index-two-normal
+- grp.foundations.order-of-power
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-decomposition
+- grp.products.semidirect-finite-criterion
+- grp.products.semidirect-relabel-factors
+- grp.products.semidirect-unique-factorisation
+- grp.zoo.dn-order
+- grp.zoo.dn-vertex-labelling
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
+    [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct.

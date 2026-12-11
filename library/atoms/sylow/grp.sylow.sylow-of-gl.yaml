@@ -1,0 +1,20 @@
+id: grp.sylow.sylow-of-gl
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (Sylow $p$-subgroups of $GL_n(\mathbb{F}_q)$ for $q$ a power of $p$).** Let $q$ be a power of $p$, $n \ge 1$ and $G = GL_n(\mathbb{F}_q)$. Let $B = B_n(\mathbb{F}_q)$ be the group of invertible upper triangular matrices and $U = U_n(\mathbb{F}_q)$ the group of upper unitriangular ones ([[grp.linear.triangular-and-diagonal-groups]]). A *complete flag* is a chain $W_1 \subset W_2 \subset \dots \subset W_{n-1}$ of subspaces of $\mathbb{F}_q^n$ with $\dim W_j = j$; a matrix $g$ *fixes* it if $gW_j = W_j$ for every $j$. The *standard flag* is $V_1 \subset \dots \subset V_{n-1}$ with $V_j = \langle e_1, \dots, e_j \rangle$.
+
+  1. $|G| = q^{n(n-1)/2} \prod_{i=1}^{n} (q^i - 1)$, the product is not divisible by $p$, and $|U| = q^{n(n-1)/2}$. So $U$ is a Sylow $p$-subgroup of $G$. This part rests on counting alone and uses no Sylow theorem.
+  2. $N_G(U) = B$.
+  3. Every Sylow $p$-subgroup of $G$ fixes exactly one complete flag; $U$ fixes the standard flag. Sending a Sylow $p$-subgroup to the flag it fixes is a bijection from $\operatorname{Syl}_p(G)$ onto the set of complete flags, and it carries $gPg^{-1}$ to $g$ applied to the flag of $P$. Hence
+
+  $$n_p(G) = \prod_{i=1}^{n} \frac{q^i - 1}{q - 1} = 1 \cdot (1 + q)(1 + q + q^2) \cdots (1 + q + \dots + q^{n-1}) ,$$
+
+  the number of complete flags in $\mathbb{F}_q^n$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 161
+  last: 171
+references:
+- grp.linear.triangular-and-diagonal-groups

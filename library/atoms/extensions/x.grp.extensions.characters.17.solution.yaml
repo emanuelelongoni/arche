@@ -1,0 +1,53 @@
+id: x.grp.extensions.characters.17.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) An element $g$ fixes the pair $(x, y)$ exactly when it fixes $x$ and fixes $y$, so $g$ fixes $\pi(g)^2$ points of $X \times X$ ([[grp.extensions.permutation-character]], part 1). The values of $\pi$ are real, so
+
+  $$\langle \pi, \pi \rangle = \frac{1}{|G|}\sum_{g \in G}\pi(g)^2 ,$$
+
+  the average number of fixed points on $X \times X$, which is the number of orbits there ([[grp.actions.orbit-counting]]).
+
+  (b) The diagonal $\Delta = \lbrace (x, x) : x \in X \rbrace$ and its complement $\Delta'$ in $X \times X$ are each carried to themselves by $G$, since $g \cdot x = g \cdot y$ exactly when $x = y$. Both are non-empty because $|X| \ge 2$. So each is a union of orbits. The map $x \mapsto (x, x)$ is a bijection $X \to \Delta$ with $g \cdot (x, x) = (g \cdot x, g \cdot x)$, and $X$ is a single orbit because the action is transitive; so $\Delta$ is a single orbit. Hence the number $t$ of orbits on $X \times X$ is $1$ plus the number of orbits on $\Delta'$. The property in the statement says exactly that $\Delta'$ is a single orbit, that is, $t = 2$.
+
+  By part 3 of [[grp.extensions.permutation-character]], $\pi - 1_G$ is a character, that of the vectors of coefficient sum $0$. By part 2 of the same theorem $\langle \pi, 1_G \rangle$ is the number of orbits on $X$, which is $1$; so also $\langle 1_G, \pi \rangle = \overline{\langle \pi, 1_G \rangle} = 1$. With (a),
+
+  $$\langle \pi - 1_G, \pi - 1_G \rangle = \langle \pi, \pi \rangle - \langle \pi, 1_G \rangle - \langle 1_G, \pi \rangle + \langle 1_G, 1_G \rangle = t - 1 - 1 + 1 = t - 1 .$$
+
+  A character is irreducible exactly when its inner product with itself is $1$ ([[grp.extensions.character-determines-representation]], part 3). So $\pi - 1_G$ is irreducible exactly when $t = 2$, which is the property.
+
+  *Transitivity is needed for "only if".* Let any group $G$ act on a set $X$ of two points with every element fixing both. Then $\pi = 2 \cdot 1_G$ and $\pi - 1_G = 1_G$ is irreducible, but no element carries the pair $(x, y)$ to $(y, x)$. ("If" needs no hypothesis: the property implies that the action is transitive, because for $x, x' \in X$ one can choose $y \ne x$ and $y' \ne x'$ and apply the property.)
+
+  (c) Number the corners $1, 2, 3, 4$ in order round the square, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$. The orbits on ordered pairs are: the $4$ pairs $(x, x)$; the $8$ pairs of adjacent corners; the $4$ pairs of opposite corners. A symmetry preserves adjacency, so these three sets are carried to themselves, and each is one orbit because the rotations carry corner $1$ to every corner and $s$ fixes $1$ and exchanges its two neighbours. So $\langle \pi, \pi \rangle = 3$.
+
+  A sum of squares of positive integers equal to $3$ is $1 + 1 + 1$, so $\pi$ is the sum of three different irreducible characters, of degrees adding up to $4$: two of degree $1$ and the one of degree $2$. To find them, use the table of Exercise 2. The values of $\pi$ on the classes of $e, r^2, r, s, rs$ are $4, 0, 0, 2, 0$ (the reflection $s$ fixes corners $1$ and $3$; $rs = (1\,2)(3\,4)$ fixes none), and the classes have $1, 1, 2, 2, 2$ elements. Then
+
+  $$\langle \pi, \lambda_1 \rangle = \tfrac18(4 + 2 \cdot 2) = 1, \quad \langle \pi, \lambda_2 \rangle = \tfrac18(4 - 4) = 0, \quad \langle \pi, \lambda_3 \rangle = \tfrac18(4 + 4) = 1, \quad \langle \pi, \lambda_4 \rangle = \tfrac18(4 - 4) = 0, \quad \langle \pi, \chi \rangle = \tfrac18(8) = 1 .$$
+
+  So $\pi = \lambda_1 + \lambda_3 + \chi$, where $\lambda_3$ is the linear character with $\lambda_3(r) = -1$ and $\lambda_3(s) = 1$.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1237
+  last: 1276
+solves: x.grp.extensions.characters.17
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: tech.take-inner-products-with-the-irreducible-characters
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'
+references:
+- grp.actions.orbit-counting
+- grp.extensions.character-determines-representation
+- grp.extensions.eg-decomposing-by-inner-products
+- grp.extensions.permutation-character
+- grp.permutations.k-transitive
+- tech.count-orbits-by-averaging
+- tech.take-inner-products-with-the-irreducible-characters
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'
+  related_uses:
+  - Exercise 4 is the case of $S_4$ on four points; [[grp.permutations.k-transitive]] names the property
+    in (b) as $2$-transitivity; [[grp.extensions.eg-decomposing-by-inner-products]] counts the orbits
+    of $S_3$ on pairs as the multiplicity of the trivial character in $\pi^2$.

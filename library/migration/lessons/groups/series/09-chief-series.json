@@ -1,0 +1,398 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.chief-series",
+    "title": "Chief series and chief factors",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.subnormal-subgroup",
+        "reason": "The definition of a chief series uses series, normal series, length and \"without repetition\" as defined there."
+      },
+      {
+        "id": "grp.series.refinement",
+        "reason": "A chief series is defined by having no proper refinement that is a normal series; \"refinement\", \"proper\" and \"equivalent\" are used as defined there."
+      },
+      {
+        "id": "grp.series.composition-series",
+        "reason": "Part 2 of the theorem on the structure of chief factors refines a chief series to a composition series, and several false statements compare the two kinds of series."
+      },
+      {
+        "id": "grp.series.composition-iff-unrefinable",
+        "reason": "The opening paragraph and Exercise 6(c) use that the composition series are the subnormal series without repeated terms that have no proper subnormal refinement."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The pair, Exercise 1(e) and the false statements use that a step of prime index has no subgroup strictly inside it."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Part 2 of the proof of the structure theorem uses the defining condition of an internal direct product of several subgroups, that the product of the first j - 1 factors meets the j-th only in e."
+      },
+      {
+        "id": "grp.series.jordan-holder",
+        "reason": "Part 3 of the theorem on the structure of chief factors reads the composition factors of G off one composition series; the chief form of the theorem is its analogue."
+      },
+      {
+        "id": "grp.series.composition-factors",
+        "reason": "Part 3 of the structure theorem and Exercise 17 use the composition length l(G) and the composition factors counted with multiplicity."
+      },
+      {
+        "id": "grp.series.butterfly-grid",
+        "reason": "Proof B of the chief Jordan–Hölder theorem uses the refinement grid of two series and the perspectivities of its part 3."
+      },
+      {
+        "id": "grp.series.refinement-of-normal-series",
+        "reason": "Proof B uses that every term of the refinement grid of two normal series is normal in G."
+      },
+      {
+        "id": "grp.series.perspective-factors",
+        "reason": "Proof B shows that the isomorphism between perspective quotients of normal subgroups commutes with conjugation."
+      },
+      {
+        "id": "grp.series.operator-group",
+        "reason": "A G-isomorphism of chief factors is a W-isomorphism for W = G acting by conjugation; Proof A uses this language."
+      },
+      {
+        "id": "grp.series.operator-composition-series",
+        "reason": "Proof A reads a chief series as a W-composition series."
+      },
+      {
+        "id": "grp.series.operator-jordan-holder",
+        "reason": "Proof A quotes its parts 3 and 4 for W = G acting by conjugation."
+      },
+      {
+        "id": "grp.series.special-cases-of-operators",
+        "reason": "Its part 2 says that the W-composition series for W = G acting by conjugation are the normal series without repeated terms into which no normal subgroup can be inserted; it also introduced the words chief series and chief factor."
+      },
+      {
+        "id": "grp.series.order-from-factors",
+        "reason": "The length bound in the existence theorem and the argument that 18 is a least order multiply the orders of the factors of a series."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroup",
+        "reason": "Part 2 of the structure theorem uses that a finite minimal normal subgroup is an internal direct product of simple groups."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroup-exists",
+        "reason": "The inductive proof of existence chooses a minimal normal subgroup of G inside a given normal subgroup."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroups-commute",
+        "reason": "Proof C uses that two different minimal normal subgroups meet only in e and commute elementwise; Exercise 18 uses it throughout."
+      },
+      {
+        "id": "grp.series.abelian-or-centreless-minimal-normal",
+        "reason": "Part 1 of the structure theorem is that dichotomy applied to the minimal normal subgroup H/K of G/K."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The characterisation of chief series passes between normal subgroups of G containing K and normal subgroups of G/K."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The theorem on centralisers of chief factors gets the embedding of G/C_G(H/K) into Aut(H/K) from the homomorphism of G into Aut(H/K)."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proofs B and C and Exercises 9 and 13 use the isomorphism from A/(A ∩ B) to AB/B."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Proof C and part 2 of the structure theorem identify a factor of a series of G/M with the corresponding factor of the series of G."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Conjugation by g induces an automorphism of H/K, and the centraliser of a chief factor is the kernel of the resulting homomorphism into Aut(H/K)."
+      },
+      {
+        "id": "grp.homs.centre-characteristic",
+        "reason": "Part 2 of the theorem on centralisers uses that the centre of H/K is a characteristic subgroup."
+      },
+      {
+        "id": "grp.homs.characteristic-in-normal",
+        "reason": "The same part uses that a characteristic subgroup of the normal subgroup H/K of G/K is normal in G/K."
+      },
+      {
+        "id": "grp.homs.simple-abelian",
+        "reason": "Part 3 of the theorem on centralisers uses that a non-trivial group without proper non-trivial subgroups is cyclic of prime order."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Every term of a normal series is a normal subgroup of G."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "Products and intersections of normal subgroups are normal; used for MN in Proof C and in Exercises 9, 15, 16 and 18."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The centraliser of a chief factor K/1 is the ordinary centraliser of K, used in the examples for S_4, S_3 and A_4."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "Exercise 9 intersects the product KN with H."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The examples use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.disjoint-normals-commute",
+        "reason": "Several solutions use that two normal subgroups meeting only in e commute elementwise."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The chief series of C_12 are read off the subgroups of a cyclic group; Exercise 8 uses that subgroups of cyclic groups are cyclic."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The examples and Exercises 3 and 10 use the centre and the derived subgroup of a direct product."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The pair and several witnesses use V_4 inside A_4 with the conjugation of a, b, c by (1 2 3)."
+      },
+      {
+        "id": "grp.zoo.a4-normal-subgroups",
+        "reason": "The pair uses that the normal subgroups of A_4 are 1, V_4 and A_4."
+      },
+      {
+        "id": "grp.zoo.s4-normal-series",
+        "reason": "The example on S_4 uses that its normal subgroups are 1, V_4, A_4 and S_4."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The pair and the first false statement use D_4."
+      },
+      {
+        "id": "grp.zoo.dn-normal-subgroups",
+        "reason": "The chief series of D_4, D_5 and D_6 are read off the list of normal subgroups of D_n."
+      },
+      {
+        "id": "grp.zoo.q8-subgroup-lattice",
+        "reason": "The chief series of Q_8 are read off its six subgroups."
+      },
+      {
+        "id": "grp.zoo.a5-normal-subgroups",
+        "reason": "The examples S_5 and A_5 × C_2 use that A_5 is simple."
+      },
+      {
+        "id": "grp.zoo.s5-normal-subgroups-and-subgroups",
+        "reason": "The example S_5 uses that its normal subgroups are 1, A_5 and S_5."
+      },
+      {
+        "id": "grp.zoo.z-subgroups",
+        "reason": "The example of a group with no chief series uses that the subgroups of Z are the nZ."
+      },
+      {
+        "id": "grp.zoo.cn-automorphisms",
+        "reason": "Exercise 5 and the argument that 18 is a least order use that Aut(C_p) has order p - 1."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Exercise 5 uses that the group of units modulo a prime is cyclic."
+      },
+      {
+        "id": "grp.zoo.elementary-abelian-subgroup-count",
+        "reason": "Exercise 10 counts the subgroups of order p of C_p × C_p and the lines and planes of C_2^3."
+      },
+      {
+        "id": "grp.pgroups.minimal-normal-order-p",
+        "reason": "Exercise 7 and the argument that 18 is a least order use that a minimal normal subgroup of a finite p-group is a subgroup of order p of the centre."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The argument that 8 is a least order uses that groups of order p^2 are abelian."
+      },
+      {
+        "id": "grp.classification.order-6",
+        "reason": "The same argument uses that a group of order 6 is cyclic or isomorphic to S_3."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Exercise 16 counts the fixed points of a p-group acting on a chief factor of p-power order."
+      },
+      {
+        "id": "grp.nilpotent.central-series-definition",
+        "reason": "Exercise 15 exhibits a central series of the intersection of the centralisers of the chief factors."
+      },
+      {
+        "id": "grp.nilpotent.nilpotent-group",
+        "reason": "Exercise 15 concludes that this intersection is nilpotent."
+      },
+      {
+        "id": "grp.zoo.f20",
+        "reason": "Exercise 4 computes the chief factors of the Frobenius group of order 20 and their centralisers."
+      }
+    ],
+    "techniques": [
+      "tech.carry-over-by-analogy",
+      "tech.lift-from-a-quotient",
+      "tech.work-in-a-quotient",
+      "tech.take-a-minimal-normal-subgroup",
+      "tech.induct-on-the-order",
+      "tech.slide-across-the-diamond",
+      "tech.choose-an-extremal-object",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.apply-dedekind-modular-law",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.count-fixed-points-mod-p",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.count-by-successive-choices",
+      "tech.do-linear-algebra-over-fp",
+      "tech.restrict-and-project-a-series",
+      "tech.project-onto-a-factor",
+      "tech.build-a-semidirect-product",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.chief-jordan-holder",
+        "rel": "specialises",
+        "to": "grp.series.operator-jordan-holder",
+        "reason": "A chief series is a W-composition series for W = G acting on itself by conjugation, and W-isomorphism of factors is isomorphism commuting with conjugation (Proof A)."
+      },
+      {
+        "from": "grp.series.chief-jordan-holder",
+        "rel": "same-idea-as",
+        "to": "grp.series.jordan-holder",
+        "reason": "Proof C is the diamond induction for composition series turned upside down, with two minimal normal subgroups M, N and their product MN in place of two maximal normal subgroups and their intersection."
+      },
+      {
+        "from": "grp.series.chief-iff-minimal-normal-factors",
+        "rel": "uses",
+        "to": "grp.homs.correspondence",
+        "reason": "A normal subgroup of G strictly between K and H is a normal subgroup of G/K strictly inside H/K."
+      },
+      {
+        "from": "grp.series.chief-factor-structure",
+        "rel": "uses",
+        "to": "grp.series.abelian-or-centreless-minimal-normal",
+        "reason": "A chief factor H/K is a minimal normal subgroup of G/K, so the dichotomy for finite minimal normal subgroups describes it."
+      },
+      {
+        "from": "grp.series.chief-series",
+        "rel": "contrasts-with",
+        "to": "grp.series.composition-series",
+        "reason": "Both are series that cannot be refined, but a chief series may only be refined by normal subgroups of G; its factors need not be simple and its length can be smaller (A_4 has chief length 2 and composition length 3)."
+      },
+      {
+        "from": "grp.solvable.chief-factors-elementary-abelian",
+        "rel": "specialises",
+        "to": "grp.series.chief-factor-structure",
+        "reason": "In a finite solvable group only case (A) of the structure theorem occurs, since a non-abelian simple group is not solvable."
+      },
+      {
+        "from": "grp.solvable.supersolvable-chief-factors",
+        "rel": "uses",
+        "to": "grp.series.chief-jordan-holder",
+        "reason": "Step (c) to (d) of its Proof B (refine and compare) quotes the chief Jordan–Hölder theorem, to pass from one chief series with factors of prime order to every chief series."
+      },
+      {
+        "from": "grp.nilpotent.chief-factors-central",
+        "rel": "uses",
+        "to": "grp.series.centraliser-of-a-chief-factor",
+        "reason": "A finite group is nilpotent exactly when the centraliser of every chief factor is the whole group."
+      },
+      {
+        "from": "grp.series.chief-series-exists",
+        "rel": "uses",
+        "to": "grp.series.minimal-normal-subgroup-exists",
+        "reason": "The inductive proof takes a minimal normal subgroup inside the last non-trivial term of the given normal series."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/chief_series.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 2,
+        "open": 0,
+        "note": "Mathematical review with SageMath."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 159,
+      "last": 167,
+      "text": "# Chief series and chief factors\n\nThroughout, $G$ is a group with identity $e$, and $1$ denotes the trivial subgroup $\\lbrace e \\rbrace$. Series are written from the top, $G = G_0 \\ge G_1 \\ge \\cdots \\ge G_n = 1$, and a *normal series* is one in which every term is normal in $G$ ([[grp.series.subnormal-subgroup]]). For $g \\in G$, $c_g$ is conjugation by $g$, the automorphism $x \\mapsto g x g^{-1}$ of $G$. Inside $A_4$ and $S_4$, $V_4 = \\lbrace e, a, b, c \\rbrace$ with $a = (1\\,2)(3\\,4)$, $b = (1\\,3)(2\\,4)$, $c = (1\\,4)(2\\,3)$. $D_n$ is the dihedral group of order $2n$, generated by a rotation $r$ of order $n$ and a reflection $s$ with $s r s^{-1} = r^{-1}$. $Q_8 = \\lbrace \\pm 1, \\pm i, \\pm j, \\pm k \\rbrace$.\n\nA composition series is a subnormal series that cannot be refined ([[grp.series.composition-iff-unrefinable]]). This lesson asks the same of a *normal* series, where only normal subgroups of the whole group may be inserted. The answer is a coarser series, with factors that need not be simple, but that carry one more piece of structure: the whole group acts on each of them by conjugation.\n\n## Two cases first"
+    },
+    {
+      "first": 192,
+      "last": 193,
+      "text": "## Statements"
+    },
+    {
+      "first": 275,
+      "last": 276,
+      "text": "## Proofs"
+    },
+    {
+      "first": 431,
+      "last": 432,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 540,
+      "last": 541,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1007,
+      "last": 1082,
+      "text": "## Techniques in this lesson\n\n**[[tech.carry-over-by-analogy]]: replace \"subgroup\" by \"normal subgroup of $G$\" throughout.** A chief series is to normal subgroups what a composition series is to subnormal ones, and each theorem of this lesson is the analogue of one for composition series: existence, the characterisation by factors, Jordan–Hölder. Proof A of [[grp.series.chief-jordan-holder]] makes the replacement once and for all by letting $G$ act on itself as a set of operators. Where the analogy breaks is recorded in the false statements: the factors are not simple, and the lengths differ. Where else: [[grp.series.operator-jordan-holder]]; [[grp.series.dimension-from-jordan-holder]], the same replacement with scalars as operators.\n\n**[[tech.lift-from-a-quotient]] and [[tech.work-in-a-quotient]].** A chief factor $H/K$ of $G$ is a minimal normal subgroup of $G/K$: used in [[grp.series.chief-iff-minimal-normal-factors]], to obtain the structure of chief factors from that of minimal normal subgroups ([[grp.series.chief-factor-structure]]), and in Exercises 3, 7 and 10. Chief series of $G/N$ are pulled back to $G$ in Proof B of existence and in Proof C. Where else: [[grp.homs.correspondence]]; [[grp.solvable.chief-factors-elementary-abelian]].\n\n**[[tech.take-a-minimal-normal-subgroup]] and [[tech.induct-on-the-order]].** Proof B of [[grp.series.chief-series-exists]] and Proof C of [[grp.series.chief-jordan-holder]] put a minimal normal subgroup at the bottom and apply induction to the quotient. Where else: [[grp.solvable.maximal-subgroup-prime-power-index]]; [[grp.series.composition-series-exists]], which inducts from the top through a maximal normal subgroup.\n\n**[[tech.slide-across-the-diamond]].** $M \\cong_G MN/N$ for two minimal normal subgroups (Proof C, Exercise 13); the $G$-isomorphism of perspective quotients (Step 1 of Proof B); $H/K \\cong_G HN/KN$ when $N$ avoids $H/K$ (Exercise 9). In each case the new point is that the isomorphism of the second isomorphism theorem commutes with conjugation when the subgroups are normal in $G$. Where else: [[grp.homs.second-isomorphism]]; [[grp.series.two-maximal-normal-subgroups]]; [[grp.series.butterfly-grid]].\n\n**[[tech.choose-an-extremal-object]].** A normal refinement of greatest length is a chief series (Proof A of existence, and part 2 of the chief Jordan–Hölder theorem). Where else: [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.composition-series-exists]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]].** $G \\to \\operatorname{Aut}(H/K)$ with kernel $C_G(H/K)$: part 1 of [[grp.series.chief-factor-centraliser-properties]], the examples for $S_4$, $S_3$ and $A_4$, Exercises 4 and 5, and the argument that $18$ is a least order. Where else: [[grp.homs.n-over-c]]; [[grp.solvable.minimal-normal-irreducible-action]].\n\n**[[tech.pass-through-a-characteristic-subgroup]].** The centre of a chief factor is normal in $G/K$, so it is everything or trivial (part 2 of the theorem on centralisers, Exercise 14); every subgroup of a cyclic chief factor is normal in $G/K$ (Exercise 8). Where else: [[grp.series.minimal-normal-is-characteristically-simple]]; [[grp.homs.characteristic-in-normal]].\n\n**[[tech.transport-structure-along-an-isomorphism]].** A $G$-isomorphism carries the action on one factor to the action on the other, so $G$-isomorphic factors have the same centraliser (part 4). Where else: [[grp.cosets.conjugation-preserves-structure]].\n\n**[[tech.apply-dedekind-modular-law]].** Exercise 9: $H \\cap KN = K(H \\cap N)$ and $X = N(X \\cap H)$. Where else: [[grp.cosets.dedekind-law]]; [[x.grp.series.minimal-normal-subgroups.04]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]].** A normal subgroup meeting a direct factor, or the derived subgroup, only in $e$ is pushed into a centraliser: the example $A_5 \\times C_2$, Exercises 3 and 10, and the first case of Exercise 16. Where else: [[grp.cosets.disjoint-normals-commute]]; [[grp.series.minimal-normal-subgroups-commute]].\n\n**[[tech.count-fixed-points-mod-p]].** Exercise 16: a normal $p$-subgroup acting on a chief factor of $p$-power order fixes a non-trivial subgroup, which is then everything. Where else: [[grp.pgroups.centre-nontrivial]]; [[grp.pgroups.normal-meets-centre]].\n\n**[[tech.use-the-smallest-prime-divisor]].** Exercise 5(c). Where else: [[grp.pgroups.normal-of-order-p-central]].\n\n**[[tech.count-by-successive-choices]] and [[tech.do-linear-algebra-over-fp]].** Exercise 10 counts chains of normal subgroups of $D_4 \\times C_2$ as lines inside planes of $C_2^3$; Exercise 11 uses a linear map of $\\mathbb{F}_2^3$ with no invariant subspace. Where else: [[grp.zoo.elementary-abelian-subgroup-count]]; [[grp.series.counting-composition-series]].\n\n**[[tech.restrict-and-project-a-series]].** Exercise 15 intersects a chief series with $F$; Exercise 12 cuts a chief series through $N$ into a series of $N$ and a series of $G/N$. Where else: [[grp.series.series-on-subgroups-and-quotients]]; [[grp.solvable.supersolvable-closure]].\n\n**[[tech.project-onto-a-factor]].** Exercise 3, and Exercise 18, where a minimal normal subgroup of $M \\times N$ is the graph of a map $M \\to N$. Where else: [[x.grp.series.minimal-normal-subgroups.15]]; [[grp.products.goursat]].\n\n**[[tech.build-a-semidirect-product]].** Exercise 11(a), and the group of order $100$ in [[grp.series.false-equal-centralisers-means-g-isomorphic]]. Where else: [[grp.zoo.affine-group-of-fp]]; [[grp.zoo.f20]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** The witnesses are $D_4$, $A_4$, $V_4$, $S_3 \\times C_3$ and $\\mathbb{Z}$; the non-example $\\mathbb{Z}$ drops finiteness from the existence theorem. Where else: [[grp.zoo.counterexamples]]; [[grp.series.false-every-group-has-a-minimal-normal-subgroup]].\n\nExercises 1, 2 and 17 use no registry technique.\n\n## Connections\n\n- **What the results use.** The characterisation of chief series is the correspondence theorem ([[grp.homs.correspondence]]). Everything about the shape of a chief factor is inherited from the lesson before this one: a chief factor is a minimal normal subgroup of a quotient, so [[grp.series.minimal-normal-subgroup]] and [[grp.series.abelian-or-centreless-minimal-normal]] describe it. The chief Jordan–Hölder theorem is a special case of the theorem for groups with operators ([[grp.series.operator-jordan-holder]]), and can also be read off the refinement grid of two normal series ([[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]]).\n- **Against composition series.** A chief series is coarser than a composition series and refines to one ([[grp.series.chief-factor-structure]]); the composition factors are the simple factors of the chief factors. The two kinds of series coincide for abelian groups, and a finite group has a series that is both exactly when its chief factors are simple (Exercise 17). Proof C is the diamond argument of [[grp.series.jordan-holder]] turned upside down ([[grp.series.two-maximal-normal-subgroups]]).\n- **What uses them.** Three classes of finite groups are read off the chief factors. $G$ is solvable exactly when every chief factor is abelian ([[grp.solvable.chief-factors-elementary-abelian]]); supersolvable exactly when every chief factor has prime order ([[grp.solvable.supersolvable-chief-factors]], and Exercise 8); nilpotent exactly when every chief factor is central ([[grp.nilpotent.chief-factors-central]]). The intersection of the centralisers of the chief factors is the Fitting subgroup ([[grp.nilpotent.fitting-centralises-chief-factors]]; Exercises 15 and 16 prove the part of this that needs no theory of nilpotent groups).\n- **Which groups have a chief series.** Finite groups do; $\\mathbb{Z}$ does not. The general answer is in terms of the chain conditions on normal subgroups ([[grp.series.chain-conditions]]); this lesson proves only that a bound on the length of normal series is enough.\n- **Easily confused.** A composition series with all terms normal in $G$ is a chief series. A chief series can have nonsimple factors, and a composition series with a term that is not normal in $G$ is not a chief series ([[grp.series.false-every-composition-series-is-a-chief-series]]); a chief factor is not simple in general; two chief factors can be isomorphic without being $G$-isomorphic, and can have the same centraliser without being $G$-isomorphic; the chief factors of a normal subgroup $N$ as a group are not the chief factors of $G$ below $N$ (Exercises 6(a) and 12).\n- **Looked for and not found.** No second idea was found for the structure of chief factors beyond passing to the quotient $G/K$.\n\n## Check record\n\nWritten 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked finite examples with SageMath/GAP in `lessons/audit/cas/sage/chief_series.py`. Corrected the order dependence of the centralisers and the relation between chief series and composition series with normal terms.\n\n**Script.** `checks/chief_series.py` is plain Python with its own permutation arithmetic (products composed right to left, as in the lesson). It finds all normal subgroups of a permutation group as joins of normal closures of single elements, the chief factors as the pairs $K < H$ of normal subgroups with none strictly between, and the chief series as the longest chains. It tests $G$-isomorphism by searching for a bijective homomorphism between the two factor groups that commutes with conjugation by the generators of $G$. It asserts:\n\n- for the pair: the normal subgroups of $A_4$ and $D_4$ by order, the one chief series of $A_4$, that no subgroup of order $2$ of $V_4$ is normal in $A_4$, and the factors of the two series;\n- for the examples: the number of chief series and the factors of each, for all eight groups of the first example, with the orders of the normal subgroups of $C_{12}$, $Q_8$, $S_4$, $D_6$, $S_5$, $A_5 \\times C_2$; the three centralisers in $S_4$ and the conjugations by $(1\\,2\\,3)$ and $(1\\,2)$; that all chief factors of $D_4$, $Q_8$ and $D_4 \\times C_2$ are central; the centralisers in $S_3$ and $A_4$;\n- for the false statements: the witness in $D_4$; that $V_4$ is a chief factor of $A_4$; in $S_3 \\times C_3$ the two minimal normal subgroups, that they are not $G$-isomorphic, their centralisers and the three chief series; that in $S_3$, $D_5$, $A_4$, $D_6$, the dicyclic group of order $12$ and $D_7$ any two chief factors that are isomorphic as groups are $G$-isomorphic; the chief lengths of $A_4$ and $S_4$; the three chief series of $V_4$; in the group of order $100$, the order, the two minimal normal subgroups, their common centraliser of order $25$, and that they are not $G$-isomorphic;\n- for the theorems, on instances only: that all chief series of each of ten groups are $G$-equivalent; parts 1 to 3 of the theorem on centralisers, and the divisibility of Exercise 5(a), for every chief factor of seventeen groups;\n- for the exercises: every verdict of Exercise 1; the series of Exercise 2; the normal subgroups, chief series and factors of Exercise 3; the centralisers of Exercise 4; the witnesses of Exercise 6, including the $G$-isomorphism in 6(e); the counts $p + 1$ for $p = 2, 3, 5$ and $27$ in Exercise 10, with the split $21 + 3 + 3$ and the orders of all normal subgroups of $D_4 \\times C_2$; in Exercise 11 the order of $T$, its single cycle on the non-zero vectors, the order $56$, the normal subgroups of the group of order $56$ and of $W$; the lengths used in Exercise 12; in Exercise 15 the subgroup $F$ for $S_3$, $A_4$, $S_4$, that it is the same for every chief series of eleven groups, and the central series of $F$; in Exercise 18 the three answers of part (a), the equivalence and the count $1 + |\\lbrace G\\text{-homomorphisms} \\rbrace|$ for every pair of minimal normal subgroups of ten groups.\n\n**Tested on instances, and not marked `script`.** Exercises 7, 9, 16 and 17 are general proofs with no concrete claim of their own, so they carry no `script` check. The script nevertheless tests their statements: Exercise 7 on $D_4$, $Q_8$ and $D_4 \\times C_2$; the alternative of Exercise 9(a) for every chief factor and every normal subgroup of six groups; Exercise 16 for every normal subgroup of prime power order and every chief factor of ten groups; Exercise 17 for thirteen solvable groups. Exercises 15 and 18 keep the mark for their computed parts (c) and (a); their general parts are tested on instances only.\n\n**What the script does not check.** No proof is checked by it. The general theorems are tested only on the groups listed, all of order at most $7200$. The \"least order\" claims ($8$, $12$, $18$) are proofs in the text; the script checks $18$ only on six of the groups of smaller order and does not check that these are all the non-nilpotent ones. The statements about $\\mathbb{Z}$ and about infinite simple groups are argued in the text only. Exercises 5, 8, 13 and 14 have no concrete claims and are not touched by the script, apart from the divisibility in 5(a).\n\n**Departures from the plan.**\n\n- The plan's example \"central and non-central chief factors in $A_4$ (neither factor)\" is wrong as stated: the top factor $A_4/V_4$ is central, because $A_4/V_4$ is abelian. The example says so, and only the factor $V_4$ is non-central.\n- The plan gives [[grp.series.centraliser-of-a-chief-factor]] as a definition that also carries a claim (a central chief factor has prime order). The definition is kept under that id, and the claims are in a new theorem unit, [[grp.series.chief-factor-centraliser-properties]], with its own proof.\n- The plan's first two proofs of the chief Jordan–Hölder theorem are presented as one idea (Schreier refinement) in two packagings; the third proof is said to cover finite groups and part 1 only.\n- The theorem [[grp.series.chief-jordan-holder]] has a second part (bound on the length of normal series, refinement to a chief series) that the plan places only in the existence theorem for finite groups; it is stated for every group with a chief series.\n- Part 1 of [[grp.series.chief-factor-structure]] is stated for a finite chief factor of any group, not only for finite groups.\n- Added false statements: [[grp.series.false-characteristically-simple-factors-make-a-chief-series]] and [[grp.series.false-equal-centralisers-means-g-isomorphic]]. Added examples of exercises beyond the plan's themes: cover and avoid (Exercise 9), normal $p$-subgroups centralise every chief factor (Exercise 16), a third minimal normal subgroup (Exercise 18).\n- The exercise theme \"prove the chief Jordan–Hölder theorem in two ways for a group with two minimal normal subgroups\" is not set as such; Exercises 13 and 18 cover the two-minimal-normal-subgroups step and what happens inside $MN$. The theme \"prove: a normal series is chief iff each factor is minimal normal in the quotient\" is proved as a theorem in the lesson and not set again. The theme on the intersection of the centralisers asks for \"every chief factor below it is central\"; Exercise 15 proves instead that the intersection is nilpotent, which is the same fact in the language of central series.\n- The plan's exercise theme lists $D_n$ and $S_3 \\times C_2$ among the groups whose chief series are to be found; only $D_4$, $D_5$ and $D_6 \\cong S_3 \\times C_2$ are done.\n- The plan assumes `grp.series.subnormal-series`, which is not a unit; the lesson cites [[grp.series.subnormal-subgroup]], where series are defined.\n- The plan's five technique ids are not in the registry. Registry ids are used in their place and no technique is proposed."
+    }
+  ],
+  "units": [
+    "grp.series.pair-a4-and-d4",
+    "grp.series.chief-series",
+    "grp.series.chief-iff-minimal-normal-factors",
+    "grp.series.chief-series-exists",
+    "grp.series.chief-jordan-holder",
+    "grp.series.chief-factor-structure",
+    "grp.series.centraliser-of-a-chief-factor",
+    "grp.series.chief-factor-centraliser-properties",
+    "grp.series.chief-iff-minimal-normal-factors.proof-correspondence-of-normal-subgroups",
+    "grp.series.chief-series-exists.proof-refine-until-the-length-bound",
+    "grp.series.chief-series-exists.proof-minimal-normal-subgroup-and-induction",
+    "grp.series.chief-jordan-holder.proof-operator-groups-under-conjugation",
+    "grp.series.chief-jordan-holder.proof-refinement-of-normal-series",
+    "grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups",
+    "grp.series.chief-factor-structure.proof-minimal-normal-subgroup-of-a-quotient",
+    "grp.series.chief-factor-centraliser-properties.proof-kernel-of-the-action-on-the-factor",
+    "grp.series.eg-chief-series-of-standard-groups",
+    "grp.series.eg-chief-factors-of-s4",
+    "grp.series.eg-central-and-non-central-chief-factors",
+    "grp.series.eg-integers-have-no-chief-series",
+    "grp.series.false-every-composition-series-is-a-chief-series",
+    "grp.series.false-chief-factors-are-simple",
+    "grp.series.false-isomorphic-chief-factors-are-g-isomorphic",
+    "grp.series.false-chief-length-equals-composition-length",
+    "grp.series.false-characteristically-simple-factors-make-a-chief-series",
+    "grp.series.false-equal-centralisers-means-g-isomorphic",
+    "x.grp.series.chief-series.01",
+    "x.grp.series.chief-series.02",
+    "x.grp.series.chief-series.03",
+    "x.grp.series.chief-series.04",
+    "x.grp.series.chief-series.05",
+    "x.grp.series.chief-series.06",
+    "x.grp.series.chief-series.07",
+    "x.grp.series.chief-series.08",
+    "x.grp.series.chief-series.09",
+    "x.grp.series.chief-series.10",
+    "x.grp.series.chief-series.11",
+    "x.grp.series.chief-series.12",
+    "x.grp.series.chief-series.13",
+    "x.grp.series.chief-series.14",
+    "x.grp.series.chief-series.15",
+    "x.grp.series.chief-series.16",
+    "x.grp.series.chief-series.17",
+    "x.grp.series.chief-series.18"
+  ]
+}

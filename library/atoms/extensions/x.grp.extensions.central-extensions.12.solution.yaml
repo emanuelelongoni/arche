@@ -1,0 +1,33 @@
+id: x.grp.extensions.central-extensions.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By [[grp.pgroups.centre-nontrivial]], $Z(G) \ne \lbrace e \rbrace$, and $Z(G) \ne G$ since $G$ is not abelian; so $|Z(G)|$ is $p$ or $p^2$. If it were $p^2$, then $G/Z(G)$ would have order $p$ and be cyclic, and [[grp.cosets.quotient-by-centre-cyclic]] would make $G$ abelian. So $|Z(G)| = p$, and $G/Z(G)$ has order $p^2$. It is not cyclic, by the same theorem; a group of order $p^2$ is $C_{p^2}$ or $C_p \times C_p$ ([[grp.pgroups.order-p-squared]]), so it is $C_p \times C_p$.
+
+  Since $G / Z(G)$ is abelian, the image of each commutator $[g, h]$ in it is $[gZ(G), hZ(G)] = e$, so every commutator lies in $Z(G)$, and $G' \le Z(G)$. Since $G$ is not abelian, some commutator is not $e$, so $G' \ne \lbrace e \rbrace$. As $|Z(G)| = p$ is prime, $G' = Z(G)$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 682
+  last: 697
+solves: x.grp.extensions.central-extensions.12
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.translate-into-commutator-language]].'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.translate-into-commutator-language]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.eg-groups-over-their-centres
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+- tech.rule-out-cyclic-central-quotient
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], [[tech.translate-into-commutator-language]].'
+  related_uses:
+  - In the language of this lesson, $G$ is a central extension of $C_p$ by $C_p \times C_p$ with non-zero
+    pairing; Exercise 15 sorts all of them. The bound by the cyclic quotient is used again in [[grp.extensions.eg-groups-over-their-centres]]
+    and in [[grp.pgroups.order-p-cubed]].

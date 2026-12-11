@@ -1,0 +1,45 @@
+id: x.tech.fibres-are-cosets.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The question is about the image of a subgroup under a homomorphism. The size of that image is the order of the subgroup divided by the size of each fibre, and the fibres of $\pi$ on $SL_2(\mathbb{F}_p)$ are cosets of $SL_2(\mathbb{F}_p) \cap \ker \pi$.
+
+  *Orders.* $|GL_2(\mathbb{F}_p)| = (p^2 - 1)(p^2 - p) = p(p - 1)(p^2 - 1)$ ([[grp.linear.order-of-gl]]). The fibres of $\det$ are the $p - 1$ cosets of $SL_2(\mathbb{F}_p)$, so $|SL_2(\mathbb{F}_p)| = p(p^2 - 1)$. The kernel of $\pi$ is the group $Z$ of the $p - 1$ scalar matrices ([[grp.linear.centre-of-gl]]), so $|PGL_2(\mathbb{F}_p)| = p(p^2 - 1)$ as well.
+
+  *The kernel on $SL_2$.* $SL_2(\mathbb{F}_p) \cap Z$ consists of the scalar matrices $aI$ with $a^2 = 1$, that is, $a = \pm 1$, because $(a - 1)(a + 1) = 0$ in a field. For $p = 2$ this is $\lbrace I \rbrace$, since $-1 = 1$; for odd $p$ it is $\lbrace I, -I \rbrace$. By the move, $|\pi(SL_2(\mathbb{F}_p))| = |SL_2(\mathbb{F}_p)| / |SL_2(\mathbb{F}_p) \cap Z|$.
+
+  **(a)**
+
+  - $p = 2$: $|SL_2| = 6$, the image has order $6$, $|PGL_2| = 6$, index $1$.
+  - $p = 3$: $|SL_2| = 24$, the image has order $12$, $|PGL_2| = 24$, index $2$.
+  - $p = 5$: $|SL_2| = 120$, the image has order $60$, $|PGL_2| = 120$, index $2$.
+  - $p = 11$: $|SL_2| = 1320$, the image has order $660$, $|PGL_2| = 1320$, index $2$.
+
+  **(b)** *The index of $\pi(SL_2(\mathbb{F}_p))$ in $PGL_2(\mathbb{F}_p)$ is $1$ for $p = 2$ and $2$ for every odd prime $p$.* The index is $|PGL_2(\mathbb{F}_p)| / |\pi(SL_2(\mathbb{F}_p))| = |SL_2(\mathbb{F}_p) \cap Z|$, since $|PGL_2(\mathbb{F}_p)| = |SL_2(\mathbb{F}_p)|$, and that intersection was found above.
+
+  **(c)** *$\pi(A)$ lies in $\pi(SL_2(\mathbb{F}_p))$ exactly when $\det A$ is a square in $\mathbb{F}_p^\times$.* The coset $\pi(A)$ is the set of matrices $aA$ with $a \in \mathbb{F}_p^\times$, and $\det(aA) = a^2 \det A$. So $\pi(A)$ contains a matrix of determinant $1$ exactly when $a^2 \det A = 1$ for some $a$, that is, when $\det A = (a^{-1})^2$ is a square. This depends only on $\pi(A)$, since multiplying $A$ by a scalar multiplies $\det A$ by a square.
+
+  This agrees with (b). For odd $p$ the squaring map on $\mathbb{F}_p^\times$ is a homomorphism with kernel $\lbrace 1, -1 \rbrace$, so by the move again exactly $(p - 1)/2$ elements of $\mathbb{F}_p^\times$ are squares, half of them, which matches an image of index $2$.
+
+  *What else a reader might find.* The image $\pi(SL_2(\mathbb{F}_p))$ is isomorphic to $SL_2(\mathbb{F}_p) / (SL_2(\mathbb{F}_p) \cap Z)$, which is $PSL_2(\mathbb{F}_p)$, so $PSL_2$ sits inside $PGL_2$ with index $1$ or $2$ ([[grp.linear.psl-inside-pgl]]). Over a general finite field $\mathbb{F}_q$ and in dimension $n$, the same argument gives the index $\gcd(n, q - 1)$, the number of solutions of $a^n = 1$ in $\mathbb{F}_q^\times$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 544
+  last: 582
+solves: x.tech.fibres-are-cosets.16
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]], for the order of the image and again for the number of squares.'
+references:
+- grp.homs.second-isomorphism
+- grp.linear.centre-of-gl
+- grp.linear.order-of-gl
+- grp.linear.projective-groups
+- grp.linear.psl-inside-pgl
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]], for the order of the image and again for the number of squares.'
+  related_uses:
+  - '[[grp.linear.psl-inside-pgl]]; [[grp.linear.projective-groups]]; [[grp.homs.second-isomorphism]].'

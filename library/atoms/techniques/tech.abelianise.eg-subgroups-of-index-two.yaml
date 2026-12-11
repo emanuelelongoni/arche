@@ -1,0 +1,32 @@
+id: tech.abelianise.eg-subgroups-of-index-two
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Counting subgroups of index $2$.** *Serves* [[grp.solvable.abelianisation]] and [[grp.zoo.dn]].
+
+  *Claim.* The number of subgroups of index $2$ in a group $G$ equals the number in $G^{\mathrm{ab}}$. If $G^{\mathrm{ab}}$ is finite and is a direct product of cyclic groups $C_{m_1} \times \dots \times C_{m_k}$, that number is $2^d - 1$, where $d$ is the number of even $m_i$.
+
+  *Proof.* A subgroup of index $2$ is normal with quotient of order $2$, so it contains $G'$, and [[grp.homs.correspondence]] matches the subgroups of $G$ containing $G'$ with the subgroups of $G^{\mathrm{ab}}$, preserving the index. In a finite abelian group $B$, a subgroup $K$ of index $2$ is the kernel of exactly one homomorphism onto $C_2$ (there is one isomorphism $B/K \to C_2$), and each homomorphism onto $C_2$ has a kernel of index $2$; so the subgroups of index $2$ are as many as the homomorphisms $B \to C_2$ minus the trivial one. A homomorphism from a direct product to an abelian group is a choice of homomorphism on each factor, and $C_m$ has $\gcd(m, 2)$ homomorphisms to $C_2$. So there are $\prod_i \gcd(m_i, 2) - 1 = 2^d - 1$.
+
+  *Instances.*
+
+  - $D_5$: $D_5^{\mathrm{ab}} \cong C_2$, so one subgroup of index $2$, the rotations $\langle r \rangle$.
+  - $D_6$: $D_6^{\mathrm{ab}} \cong C_2 \times C_2$, so three: $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. (By [[grp.solvable.eg-derived-subgroup-of-dihedral-groups]] the pattern holds for all $n$: one for $n$ odd, three for $n$ even.)
+  - $Q_8$: $Q_8^{\mathrm{ab}} \cong C_2 \times C_2$, so three: $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$.
+  - $A_4$: $A_4^{\mathrm{ab}} \cong C_3$, so none ([[grp.zoo.a4-derived-subgroup-and-quotient]]). This is [[grp.permutations.a4-no-subgroup-of-order-6]], in one line.
+  - $GL_2(\mathbb{F}_3)$, of order $48$: its derived subgroup is $SL_2(\mathbb{F}_3)$, because [[grp.linear.sl-perfect]] gives $GL_n(F)' = SL_n(F)$ except for $GL_2(\mathbb{F}_2)$. That $SL_2(\mathbb{F}_3)$ is not perfect is a different matter. So $GL_2(\mathbb{F}_3)^{\mathrm{ab}} \cong \mathbb{F}_3^{\ast} \cong C_2$, through the determinant, and $SL_2(\mathbb{F}_3)$ is the only subgroup of index $2$.
+
+  The determinant shows at once that $SL_2(\mathbb{F}_3)$ has index $2$; what the move adds is that it is the only such subgroup. Without the move, every other subset of $24$ elements would have to be ruled out.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 129
+  last: 145
+references:
+- grp.homs.correspondence
+- grp.linear.sl-perfect
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.abelianisation
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups
+- grp.zoo.a4-derived-subgroup-and-quotient
+- grp.zoo.dn

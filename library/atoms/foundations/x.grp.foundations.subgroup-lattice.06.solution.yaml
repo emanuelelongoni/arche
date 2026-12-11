@@ -1,0 +1,34 @@
+id: x.grp.foundations.subgroup-lattice.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answers.** (a) False. (b) True. (c) False. (d) True.
+
+  (a) Let $P$ be the set of subsets of $\lbrace 1, 2 \rbrace$ under inclusion, with elements $0 = \varnothing$, $a = \lbrace 1 \rbrace$, $b = \lbrace 2 \rbrace$, $1 = \lbrace 1, 2 \rbrace$; it is a lattice in which $a$ and $b$ are not comparable. Let $Q$ be the chain $0 < a < b < 1$, a lattice with max and min. The map sending each element of $P$ to the element of $Q$ with the same name is a bijection, and it preserves the order: the relations of $P$ are $0 \le x$, $x \le 1$ and $x \le x$, and all hold in $Q$. It is not an order isomorphism, because $a \le b$ in $Q$ and not in $P$. It does not preserve joins either: $a \vee b = 1$ in $P$ and $a \vee b = b$ in $Q$. The same happens with subgroups: list the five subgroups of $V_4$ in any order and send them, in that order, to the five subgroups of $\mathbb{Z}/16$, which form a chain; if $\lbrace e \rbrace$ goes first and $V_4$ last, the map is an order-preserving bijection and not an order isomorphism.
+
+  (b) Let $P$ be a finite lattice (non-empty, by definition). Every non-empty subset is finite and so has a join and a meet ([[grp.foundations.lattice]]). For the empty subset: $P$ itself is a non-empty finite subset, so it has a meet $m$, which lies below every element; $m$ is the least element of $P$, and the least element is the join of $\varnothing$ ([[grp.foundations.meet-and-join]], remark 1). Dually the join of $P$ is the greatest element, which is the meet of $\varnothing$.
+
+  (c) In the poset of proper subgroups of $S_3$, the subgroup $\lbrace e, (1\,2) \rbrace$ is maximal, since only $S_3$ lies above it, but it is not greatest: it does not contain $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$.
+
+  (d) Let $g$ be greatest. It is maximal: if $g \le x$ then also $x \le g$, so $x = g$. If $m$ is any maximal element, then $m \le g$, and maximality forbids $m < g$, so $m = g$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 714
+  last: 740
+solves: x.grp.foundations.subgroup-lattice.06
+techniques: []
+references:
+- grp.foundations.lattice
+- grp.foundations.maximal-subgroup
+- grp.foundations.meet-and-join
+- grp.foundations.order-isomorphism
+- grp.order.poset
+annotations:
+  technique_note:
+  - None from the registry. (a) and (c) are settled by small witnesses written down from the definitions;
+    (b) and (d) are read off the definitions.
+  related_uses:
+  - The distinction in (c) and (d) is why a group can have many maximal subgroups ([[grp.foundations.maximal-subgroup]]);
+    the converse of (a) for lattices, that a bijection preserving joins is an order isomorphism, is proved
+    in [[grp.foundations.order-isomorphism]]; posets in general are [[grp.order.poset]].

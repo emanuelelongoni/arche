@@ -1,0 +1,55 @@
+id: x.grp.abelian.mixed-sheet.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) *Solution A: the kernels of the powers of $f$ stop growing.* Let $K_n = \ker(f^n)$, where $f^n$ is $f$ applied $n$ times. If $f^n(x) = 0$ then $f^{n+1}(x) = f(0) = 0$, so $K_1 \le K_2 \le \cdots$. The union $U$ of this increasing sequence is a subgroup of $G$, so it is finitely generated ([[grp.abelian.subgroups-of-n-generated]]), say by $u_1, \dots, u_m$. Each $u_i$ lies in some $K_{n_i}$; with $N = \max(\lbrace 1 \rbrace \cup \lbrace n_i : 1 \le i \le m \rbrace)$, all of them lie in $K_N$, so $U = K_N$ and in particular $K_{N+1} = K_N$.
+
+  Now let $x \in \ker f$. Since $f$ is onto, so is $f^N$; choose $y$ with $f^N(y) = x$. Then $f^{N+1}(y) = f(x) = 0$, so $y \in K_{N+1} = K_N$, and $x = f^N(y) = 0$. So $\ker f = 0$.
+
+  *Solution B: the free part, then the torsion part.* Let $T = T(G)$, which is finite, and recall that $G/T$ is free abelian of finite rank $s$ ([[grp.abelian.finitely-generated-structure]], part 1). Since $f(T) \le T$ ([[grp.abelian.torsion-subgroup]], part 4), $\bar f(x + T) = f(x) + T$ is a well-defined homomorphism $G/T \to G/T$, and it is onto because $f$ is.
+
+  *$\bar f$ is injective.* Write $F = G/T$. A surjection onto a free abelian group splits ([[grp.abelian.surjection-onto-free-splits]]): there is a homomorphism $g : F \to F$ with $\bar f \circ g = \mathrm{id}$, and $F$ is the internal direct sum of $\ker \bar f$ and $g(F)$. Here $g$ is injective, so $g(F) \cong F$ is free of rank $s$; and $\ker \bar f$ is free of some rank $r$ ([[grp.abelian.subgroups-of-free-abelian]]). A basis of $\ker \bar f$ together with a basis of $g(F)$ is a basis of $F$, with $r + s$ elements; so $r + s = s$ ([[grp.abelian.rank-well-defined]]), $r = 0$ and $\ker \bar f = 0$.
+
+  *Conclusion.* Injectivity of $\bar f$ says: if $f(x) \in T$ then $x \in T$. So $\ker f \le T$; and for $t \in T$, any $x$ with $f(x) = t$ lies in $T$, so $f$ maps $T$ onto $T$. A surjective map from a finite set to itself is injective. So $\ker f = \ker f \cap T = 0$.
+
+  *Comparison.* The two ideas differ. Solution A uses one property of $G$: every increasing sequence of subgroups stops ([[x.grp.abelian.generators.15]]). It never looks inside $G$, and it proves the same statement for any group with that property, abelian or not, with normal subgroups in place of subgroups. Solution B uses the structure theorem and shows where injectivity comes from in each part: from the rank on the free part, and from counting on the torsion part.
+
+  (b) $x \mapsto 2x$ on $\mathbb{Z}$ is injective, and $1$ is not in its image.
+
+  (c) $x \mapsto px$ on $\mathbb{Z}(p^\infty)$ is onto, because the group is divisible, and its kernel is the layer $L_1$, of order $p$ ([[grp.abelian.subgroups-of-prufer]], parts 1 and 2). In $\mathbb{Z}(p^\infty)$ it is the other implication that holds: an injective homomorphism from $\mathbb{Z}(p^\infty)$ to itself has an infinite image, and the only infinite subgroup is the whole group.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 601
+  last: 632
+solves: x.grp.abelian.mixed-sheet.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.work-in-a-quotient]] and [[tech.compare-sizes-to-force-equality]] in Solution B; [[tech.test-against-infinite-groups]]
+    in (b) and (c). The chain argument of Solution A is not in the registry.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.work-in-a-quotient]] and [[tech.compare-sizes-to-force-equality]] in Solution B; [[tech.test-against-infinite-groups]]
+    in (b) and (c). The chain argument of Solution A is not in the registry.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] and [[tech.compare-sizes-to-force-equality]] in Solution B; [[tech.test-against-infinite-groups]]
+    in (b) and (c). The chain argument of Solution A is not in the registry.'
+references:
+- grp.abelian.finitely-generated-structure
+- grp.abelian.rank-well-defined
+- grp.abelian.subgroups-of-free-abelian
+- grp.abelian.subgroups-of-n-generated
+- grp.abelian.subgroups-of-prufer
+- grp.abelian.surjection-onto-free-splits
+- grp.abelian.torsion-subgroup
+- tech.compare-sizes-to-force-equality
+- tech.test-against-infinite-groups
+- tech.work-in-a-quotient
+- x.grp.abelian.generators.15
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] and [[tech.compare-sizes-to-force-equality]] in Solution B; [[tech.test-against-infinite-groups]]
+    in (b) and (c). The chain argument of Solution A is not in the registry.'
+  related_uses:
+  - '[[x.grp.abelian.generators.15]] proves the chain condition; Exercise 13 (a), (b) is the same pair
+    of questions for $\mathbb{Q}/\mathbb{Z}$; for a finite group, injective and surjective are equivalent
+    by counting.'

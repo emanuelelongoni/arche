@@ -1,0 +1,26 @@
+id: grp.zoo.eg-q8-hasse-diagram
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (the subgroup lattice, drawn).** Writing $1$ for $\lbrace I \rbrace$ and $Z$ for $\lbrace \pm I \rbrace$, the Hasse diagram of [[grp.zoo.q8-subgroup-lattice]], each line joining a subgroup to one just above it, is
+
+  ```
+                Q8
+             /  |  \
+         <A>   <B>   <C>
+             \  |  /
+                 Z
+                 |
+                 1
+  ```
+
+  Every subgroup is normal ([[grp.zoo.q8-hamiltonian]]), so the lattice of normal subgroups is the same picture. The part of the diagram from $Z$ upwards is the lattice of $V_4$, one bottom, three middles, one top: that is the correspondence between subgroups of $Q_8$ containing $Z$ and subgroups of $Q_8 / Z \cong V_4$ ([[grp.homs.correspondence]]). The extra bottom step happens because every non-trivial subgroup contains $Z$.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 392
+  last: 406
+references:
+- grp.homs.correspondence
+- grp.zoo.q8-hamiltonian
+- grp.zoo.q8-subgroup-lattice

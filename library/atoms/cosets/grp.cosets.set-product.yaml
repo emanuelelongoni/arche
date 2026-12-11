@@ -1,0 +1,18 @@
+id: grp.cosets.set-product
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (products and inverses of subsets).** For subsets $S$ and $T$ of $G$ and an element $a \in G$, put
+
+  $$ST = \lbrace st : s \in S,\ t \in T \rbrace, \qquad aS = \lbrace as : s \in S \rbrace, \qquad Sa = \lbrace sa : s \in S \rbrace, \qquad S^{-1} = \lbrace s^{-1} : s \in S \rbrace .$$
+
+  So $aS = \lbrace a \rbrace S$ and $Sa = S \lbrace a \rbrace$. More generally, for subsets $S_1, \dots, S_n$, the set $S_1 S_2 \cdots S_n$ consists of all products $s_1 s_2 \cdots s_n$ with $s_i \in S_i$. If $S$ or $T$ is empty, so is $ST$. In additive notation these are $S + T$, $a + S$ and $-S$.
+
+  *A warning on notation.* The set $SS$ contains every product $st$ of two elements of $S$, equal or not, so it is in general larger than the set $\lbrace s^2 : s \in S \rbrace$ of squares ([[grp.cosets.false-squares-are-the-product-set]]). Some authors write $S^2$ for one and some for the other. This library does not write $S^k$ for a subset $S$ at all: it writes $SS$, $SSS$ and so on for set products, and $\lbrace s^k : s \in S \rbrace$ for the set of powers. Likewise $S^{-1}$ is the set of inverses, not an inverse for the product of sets: $S S^{-1}$ is usually not $\lbrace e \rbrace$.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 104
+  last: 112
+references:
+- grp.cosets.false-squares-are-the-product-set

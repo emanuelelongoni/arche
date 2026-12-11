@@ -1,0 +1,47 @@
+id: grp.homs.two-maximal-normal.proof-solve-for-an-element
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on two maximal normal subgroups: solve for one element.**
+
+  *Idea.* $MN$ is a normal subgroup above $M$ and not inside $M$, so it is $G$. Then the second isomorphism theorem gives part 2, and part 3 comes down to finding one element in a given coset of $M$ and a given coset of $N$, as in the Chinese remainder theorem.
+
+  *Part 1.* By the second isomorphism theorem ([[grp.homs.second-isomorphism]], part 1), $MN$ is a subgroup of $G$. It is normal: for $g \in G$, $g(MN)g^{-1} = (gMg^{-1})(gNg^{-1}) = MN$, since $g m n g^{-1} = (g m g^{-1})(g n g^{-1})$ and both $M$ and $N$ are normal. It contains $M$. As $M$ is a maximal normal subgroup, $MN = M$ or $MN = G$. Suppose $MN = M$. Then $N \le M$, and $M$ is a normal subgroup other than $G$ containing $N$; since no normal subgroup lies strictly between $N$ and $G$, $M = N$, which is false. So $MN = G$.
+
+  *Part 2.* $M \cap N$ is normal in $G$, because for $x \in M \cap N$ and $g \in G$ the element $g x g^{-1}$ lies in $M$ and in $N$. The second isomorphism theorem with the subgroup $N$ and the normal subgroup $M$ gives $NM/M \cong N/(N \cap M)$, and $NM = MN = G$ by part 1 of that theorem and part 1 here; so $G/M \cong N/(M \cap N)$. Exchanging $M$ and $N$ gives $G/N \cong M/(M \cap N)$. Since $G/M$ is simple ([[grp.homs.maximal-normal-subgroup]], part 1), so is the isomorphic group $N/(M \cap N)$, and by the same part 1, applied inside $N$, $M \cap N$ is a maximal normal subgroup of $N$; likewise of $M$.
+
+  *Part 3.* Define $\varphi : G \to G/M \times G/N$ by $\varphi(g) = (gM, gN)$. Each component is a projection, a homomorphism, and products in $G/M \times G/N$ are taken component by component ([[grp.products.direct-product]]), so $\varphi$ is a homomorphism. Its kernel is the set of $g$ with $gM = M$ and $gN = N$, that is $M \cap N$. It is surjective: let $(aM, bN)$ be given. Since $a^{-1} b \in G = MN$, write $a^{-1} b = mn$ with $m \in M$ and $n \in N$, and put $g = am$. Then $g = am = a m n n^{-1} = b n^{-1}$, so $gM = amM = aM$ and $gN = bn^{-1}N = bN$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $g(M \cap N) \mapsto (gM, gN)$ is an isomorphism $G/(M \cap N) \cong G/M \times G/N$. $\blacksquare$
+
+
+  Part 1 is also the case of [[x.grp.homs.correspondence.14]] in which $M$ is maximal normal too.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 317
+  last: 332
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.homs.two-maximal-normal
+references:
+- grp.homs.first-isomorphism
+- grp.homs.maximal-normal-subgroup
+- grp.homs.second-isomorphism
+- grp.products.direct-product
+- x.grp.homs.correspondence.14
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
+    [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Part 1 by contradiction; parts 2 and 3 direct.

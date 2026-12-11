@@ -1,0 +1,50 @@
+id: grp.actions.cauchy-abelian.proof-quotient-by-a-cyclic-subgroup
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the abelian case: pass to a quotient by a cyclic subgroup.**
+
+  *Idea.* Take any $x \ne e$. If $p$ divides $|x|$, a power of $x$ has order $p$. If not, the quotient by $\langle x \rangle$ is a smaller abelian group whose order is still divisible by $p$; it has an element of order $p$ by induction, and any element of $G$ mapping to it has order a multiple of $p$.
+
+  Strong induction on $|G|$. Let $G$ be abelian, $p$ dividing $|G|$, and assume the statement for abelian groups of smaller order. Since $p \ge 2$ divides $|G|$, $G$ has an element $x \ne e$; let $n = |x| \ge 2$.
+
+  *If $p$ divides $n$:* by [[grp.foundations.order-of-power]], $x^{n/p}$ has order $n / \gcd(n, n/p) = n / (n/p) = p$.
+
+  *If $p$ does not divide $n$:* let $N = \langle x \rangle$, of order $n$. Every subgroup of an abelian group is normal, since $g y g^{-1} = y$ for all $g, y$ ([[grp.cosets.normal-subgroup]]); so the quotient group $G/N$ exists ([[grp.cosets.quotient-group]]), and it is abelian, since $(gN)(hN) = ghN = hgN = (hN)(gN)$. By Lagrange's theorem $|G| = n \cdot |G/N|$. The prime $p$ divides $|G|$ and not $n$, so it divides $|G/N|$; and $|G/N| = |G|/n < |G|$ because $n \ge 2$. By the induction hypothesis $G/N$ has an element $yN$ of order $p$. Let $m = |y|$. Then $(yN)^m = y^m N = eN = N$, so the order $p$ of $yN$ divides $m$. By [[grp.foundations.order-of-power]], $y^{m/p}$ has order $p$. $\blacksquare$
+
+  The element $y$ itself need not have order $p$ ([[grp.actions.false-lift-has-order-p]]); only its order is known to be a multiple of $p$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 266
+  last: 281
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.cauchy-abelian
+references:
+- grp.actions.false-lift-has-order-p
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases.

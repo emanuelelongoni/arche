@@ -1,0 +1,17 @@
+id: grp.pgroups.eg-double-count-in-d4
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (Proof A, run in $D_4$ for $k = 1$).** The maximal subgroups of $D_4$ are $\langle r \rangle$, $V = \lbrace e, r^2, s, r^2 s \rbrace$ and $V' = \lbrace e, r^2, rs, r^3 s \rbrace$, the three subgroups of order $4$. Their intersection is $\Phi(D_4) = \langle r^2 \rangle$, so $d(D_4) = 2$, and indeed $(2^2 - 1)/(2 - 1) = 3$.
+
+  *Pairs counted by $M$.* $\langle r \rangle$ has $1$ subgroup of order $2$, and $V$ and $V'$ have $3$ each: $|P| = 1 + 3 + 3 = 7$.
+
+  *Pairs counted by $H$.* $\langle r^2 \rangle = \Phi(D_4)$ has trivial image in $D_4/\Phi(D_4)$, so $w = 0$ and it lies in $(2^2 - 1)/(2 - 1) = 3$ maximal subgroups: all of them. Each of the four reflection subgroups $\langle r^i s \rangle$ has image of order $2$, so $w = 1$ and it lies in $(2^1 - 1)/(2 - 1) = 1$ maximal subgroup: $\langle s \rangle$ and $\langle r^2 s \rangle$ only in $V$, $\langle rs \rangle$ and $\langle r^3 s \rangle$ only in $V'$. So $|P| = 3 + 1 + 1 + 1 + 1 = 7$.
+
+  The two counts agree, and modulo $2$ they read $1 \equiv s_1(D_4) = 5$. The numbers $c(H)$ are $3$ and $1$: different, with the same residue.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 325
+  last: 333
+references: []

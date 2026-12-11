@@ -1,0 +1,24 @@
+id: x.grp.free.cyclic-reduction.10
+kind: problem
+cluster: free
+status: draft
+body: |-
+  **Exercise 10.** The lines below, put in the right order, prove that if $u, v \in F$ and $u^n = v^n$ for some $n \ge 1$, then $u = v$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Then $c^n = v'^n = d^n$ as words. Comparing lengths, $\ell(c) = \ell(d)$, so $c$ and $d$ are both the prefix of length $\ell(c)$ of one word, and $c = d$.
+  - **B.** Write $u = a c a^{-1}$ with $c$ the cyclic reduction of $u$; then $u^n = a\, c^n a^{-1}$ reduced as written, and $c^n$ is a non-empty cyclically reduced word.
+  - **C.** Then $(u v^{-1})^n = u^n v^{-n} = e$, so $u v^{-1} = e$, because a free group has no element of finite order other than $e$.
+  - **D.** If $u^n = e$ then $u = e$, because a free group has no element of finite order other than $e$; likewise $v = e$. So assume $u \ne e$.
+  - **E.** Hence $v' = c$, and $v = a v' a^{-1} = a c a^{-1} = u$.
+  - **F.** Put $v' = a^{-1} v a$. Then $v'^n = a^{-1} v^n a = a^{-1} u^n a = c^n$; in particular $v' \ne e$.
+  - **G.** Since $c^n$ and $d^n$ are conjugate, $c$ is a rotation of $d$, so $c = d$.
+  - **H.** Write $v' = b d b^{-1}$ with $d$ the cyclic reduction of $v'$. Then $v'^n = b\, d^n b^{-1}$ reduced as written. That word is the cyclically reduced word $c^n$, and if $b$ were non-empty it would begin with a letter and end with its inverse. So $b = \epsilon$ and $v' = d$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 744
+  last: 768
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,28 @@
+id: x.grp.homs.maps-from-cyclic.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $16$ homomorphisms, $6$ injective, $13$ different images.
+
+  By [[grp.homs.counting-homs-from-cyclic]] the homomorphisms correspond to the $x \in S_4$ with $x^4 = e$, that is with order $1$, $2$ or $4$. The order of a permutation is the least common multiple of its cycle lengths. Sorting $S_4$ by cycle shape: the identity ($1$ element, order $1$), transpositions ($6$, order $2$), products of two disjoint transpositions ($3$, order $2$), $3$-cycles ($8$, order $3$), $4$-cycles ($6$, order $4$). The $3$-cycles are excluded, leaving $1 + 6 + 3 + 6 = 16$. The injective ones correspond to the $6$ elements of order $4$.
+
+  The image of the homomorphism attached to $x$ is $\langle x \rangle$. The identity gives $\lbrace e \rbrace$. Each of the $9$ elements of order $2$ gives its own subgroup of order $2$. A $4$-cycle and its inverse generate the same subgroup of order $4$, and the $6$ four-cycles fall into $3$ such pairs, giving $3$ subgroups. In all $1 + 9 + 3 = 13$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 427
+  last: 444
+solves: x.grp.homs.maps-from-cyclic.04
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.homs.counting-homs-from-cyclic
+- grp.homs.eg-c4-into-q8
+- grp.permutations.order-from-cycle-type
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.homs.eg-c4-into-q8]]; Exercise 10; [[grp.permutations.order-from-cycle-type]].'

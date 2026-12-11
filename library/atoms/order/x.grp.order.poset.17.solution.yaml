@@ -1,0 +1,29 @@
+id: x.grp.order.poset.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) *Reflexive*: take $g = e$. *Transitive*: if $gHg^{-1} \subseteq K$ and $kKk^{-1} \subseteq L$, then $(kg)H(kg)^{-1} = k(gHg^{-1})k^{-1} \subseteq kKk^{-1} \subseteq L$.
+
+  *Classes.* If $K = gHg^{-1}$, then $H \preccurlyeq K$, and $K \preccurlyeq H$ because $g^{-1}Kg = H$. Conversely let $gHg^{-1} \subseteq K$ and $kKk^{-1} \subseteq H$. Conjugation by an element is a bijection of $G$, so $|gHg^{-1}| = |H|$ and $|kKk^{-1}| = |K|$. Then $|H| \le |K|$ and $|K| \le |H|$, so $|H| = |K|$. Now $gHg^{-1}$ is a subset of $K$ with as many elements as $K$, and $K$ is finite, so $gHg^{-1} = K$. Finiteness is used exactly here: a subset of a finite set with the same number of elements is the whole set.
+
+  In an infinite group this step fails. In the group of all permutations of $\mathbb{N}$, let $H$ be the permutations that fix every even number, and $K$ the permutations that fix every even number other than $0$ and $2$ and map $\lbrace 0, 2 \rbrace$ to itself. Then $H \subseteq K$. A bijection $g$ of $\mathbb{N}$ that maps the odd numbers together with $0$ and $2$ into the odd numbers conjugates $K$ into a subgroup of $H$: $gKg^{-1}$ consists of permutations moving only numbers in the image, all of them odd. But $H$ and $K$ are not conjugate, because they are not even isomorphic: $K$ has a non-identity element commuting with all of $K$ (the transposition of $0$ and $2$), and $H$ has none.
+
+  (b) The subgroups of $S_3$ fall into four conjugacy classes: $\lbrace e \rbrace$; the three subgroups of order $2$; $A_3$; $S_3$. Since every subgroup of order $2$ lies in $S_3$ and none lies in $A_3$ (orders $2 \nmid 3$), the classes are ordered as: the class of $\lbrace e \rbrace$ at the bottom, covered by the class of order-$2$ subgroups and by the class of $A_3$, which are incomparable and both covered by the class of $S_3$. It has the shape of the divisors of $6$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 898
+  last: 920
+solves: x.grp.order.poset.17
+techniques: []
+references:
+- grp.order.preorder-quotient
+- grp.sylow.conjugacy
+annotations:
+  technique_note:
+  - None from the registry. The solution checks the two axioms of a preorder and then compares orders
+    of subgroups to identify the classes.
+  related_uses:
+  - The theorem [[grp.order.preorder-quotient]] is what makes the classes into a poset; the same preorder
+    is used to compare Sylow subgroups ([[grp.sylow.conjugacy]]) and in the table of marks of a finite
+    group. For $S_4$ the poset of conjugacy classes of subgroups has eleven elements.

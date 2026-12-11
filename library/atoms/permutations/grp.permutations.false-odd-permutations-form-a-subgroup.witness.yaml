@@ -1,0 +1,14 @@
+id: grp.permutations.false-odd-permutations-form-a-subgroup.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  In $S_2$ the only odd permutation is $(1\,2)$, and $(1\,2)(1\,2) = e$ is even. In every $S_n$ with $n \ge 2$ the identity is even, so the odd permutations never contain the identity element; and the product of two odd permutations is always even.
+
+  *Where the argument fails.* The bijection $\sigma \mapsto (1\,2)\sigma$ is not a homomorphism: $(1\,2)\sigma \cdot (1\,2)\tau$ is not $(1\,2)\sigma\tau$ in general. It carries the set $A_n$ to the set of odd permutations without carrying products to products. The odd permutations form a coset of $A_n$ other than $A_n$, and such a coset never contains $e$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 431
+  last: 439
+refutes: grp.permutations.false-odd-permutations-form-a-subgroup
+references: []

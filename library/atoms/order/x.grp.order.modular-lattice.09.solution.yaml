@@ -1,0 +1,34 @@
+id: x.grp.order.modular-lattice.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $[2, 20] = \lbrace 2, 4, 10, 20 \rbrace$ and $[6, 60] = \lbrace 6, 12, 30, 60 \rbrace$; $2 \mapsto 6$, $4 \mapsto 12$, $10 \mapsto 30$, $20 \mapsto 60$, and back. (b) $[Z, \langle r \rangle] = \lbrace Z, \langle r \rangle \rbrace$ and $[K_1, D_4] = \lbrace K_1, D_4 \rbrace$; $Z \mapsto K_1$, $\langle r \rangle \mapsto D_4$, and back. (c) $[0, c] = \lbrace 0, a, c \rbrace$ and $[b, 1] = \lbrace b, 1 \rbrace$; $0 \mapsto b$, $a \mapsto 1$, $c \mapsto 1$; $b \mapsto 0$, $1 \mapsto c$. The first map is not injective.
+
+  (a) $\gcd(20, 6) = 2$ and $\operatorname{lcm}(20, 6) = 60$. The divisors of $20$ that are multiples of $2$ are $2, 4, 10, 20$; the divisors of $60$ that are multiples of $6$ are $6, 12, 30, 60$. Then $\operatorname{lcm}(2, 6) = 6$, $\operatorname{lcm}(4, 6) = 12$, $\operatorname{lcm}(10, 6) = 30$, $\operatorname{lcm}(20, 6) = 60$, and $\gcd(6, 20) = 2$, $\gcd(12, 20) = 4$, $\gcd(30, 20) = 10$, $\gcd(60, 20) = 20$.
+
+  (b) $\langle r \rangle \cap K_1 = \lbrace e, r^2 \rbrace = Z$ and $\langle r \rangle K_1 = D_4$, having $4 \cdot 4 / 2$ elements. A normal subgroup strictly between $Z$ and $\langle r \rangle$, or between $K_1$ and $D_4$, would have order strictly between $2$ and $4$, or $4$ and $8$; there is none. $Z K_1 = K_1$, $\langle r \rangle K_1 = D_4$, $K_1 \cap \langle r \rangle = Z$, $D_4 \cap \langle r \rangle = \langle r \rangle$.
+
+  (c) $c \wedge b = 0$ and $c \vee b = 1$. Then $0 \vee b = b$, $a \vee b = 1$, $c \vee b = 1$, and $b \wedge c = 0$, $1 \wedge c = c$. The intervals have three and two elements, so no bijection exists, and $\psi \varphi(a) = 1 \wedge c = c \ne a$. The step of [[grp.order.diamond-isomorphism.proof-modular-law-twice]] that fails is $(x \vee b) \wedge c = x \vee (b \wedge c)$ at $x = a$: the left side is $c$ and the right side is $a$. That is (M) at the triple where $N_5$ breaks it.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 980
+  last: 1003
+solves: x.grp.order.modular-lattice.09
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: part (c) removes modularity from the diamond isomorphism and
+    finds what breaks.'
+references:
+- grp.homs.second-isomorphism
+- grp.order.diamond-isomorphism
+- grp.order.diamond-isomorphism.proof-modular-law-twice
+- grp.order.eg-diamond-isomorphism-in-divisors-and-s4
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: part (c) removes modularity from the diamond isomorphism and finds what
+    breaks.'
+  related_uses:
+  - '[[grp.order.eg-diamond-isomorphism-in-divisors-and-s4]] for $a = 12$, $b = 10$ and for $S_4$; [[grp.order.diamond-isomorphism]]
+    statement 2 is (b) read as $K \mapsto K K_1$; [[grp.homs.second-isomorphism]].'

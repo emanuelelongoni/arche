@@ -1,0 +1,17 @@
+id: grp.order.eg-residues-between-moduli
+kind: example
+cluster: order
+status: draft
+body: '**Example (reducing residues to a smaller modulus, and the other way).** The rule $[x]_6 \mapsto
+  [x]_3$ is a map $\mathbb{Z}/6 \to \mathbb{Z}/3$: if $x \equiv x'' \pmod 6$ then $6$ divides $x - x''$,
+  so $3$ does. The induced map is surjective and not injective ($[0]_6$ and $[3]_6$ both go to $[0]_3$).
+  The rule $[x]_3 \mapsto [x]_6$ is not a map $\mathbb{Z}/3 \to \mathbb{Z}/6$: $[0]_3 = [3]_3$, but $[0]_6
+  \ne [3]_6$. The rule $[x]_3 \mapsto [2x]_6$ is a map: if $x'' = x + 3a$ then $2x'' = 2x + 6a$. It is
+  injective, with image $\lbrace [0]_6, [2]_6, [4]_6 \rbrace$, and it is a homomorphism of additive groups,
+  because it is induced by the homomorphism $x \mapsto 2x$ of $\mathbb{Z}$. Exercise 6 settles every rule
+  $[x]_m \mapsto [kx]_n$.'
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 339
+  last: 341
+references: []

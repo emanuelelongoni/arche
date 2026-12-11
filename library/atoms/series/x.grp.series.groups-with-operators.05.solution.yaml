@@ -1,0 +1,27 @@
+id: x.grp.series.groups-with-operators.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $V$ is a $K$-group with the $K$-composition series of [[grp.series.dimension-from-jordan-holder]], and $U$ is a normal $K$-subgroup (a subspace, in an abelian group). By [[grp.series.operator-normal-subgroup-and-quotient]], $U$ and $V/U$ have $K$-composition series and $l_K(U) + l_K(V/U) = l_K(V) = n$.
+
+  A $K$-composition series of a space $X$ gives a basis. Let $X = X_0 > X_1 > \cdots > X_k = 0$ be one. Each factor $X_{i-1}/X_i$ is $K$-simple; any non-zero vector of it spans a non-zero subspace, which must be the whole factor. Choose $x_i \in X_{i-1}$ outside $X_i$. We show by downward induction on $i$ that $x_{i+1}, \dots, x_k$ is a basis of $X_i$. For $i = k$ the list is empty and $X_k = 0$. If $x_{i+1}, \dots, x_k$ is a basis of $X_i$, then every $y \in X_{i-1}$ satisfies $y + X_i = c(x_i + X_i)$ for some $c \in K$, so $y - c x_i \in X_i$, and $x_i, \dots, x_k$ span $X_{i-1}$; if $c x_i + \sum_{j > i} c_j x_j = 0$, then $c x_i \in X_i$, so $c = 0$ (otherwise $x_i \in X_i$), and then all $c_j = 0$. So $X$ has a basis of $k = l_K(X)$ elements, and by the dimension theorem every basis of $X$ has $l_K(X)$ elements. Applied to $U$ and $V/U$, this gives finite bases and $\dim U + \dim V/U = n$.
+
+  (b) Let $b_1, \dots, b_m$ be vectors of $V$ whose cosets $b_j + U$ form a basis of $V/U$, and let $C$ be the span of the $b_j$. If $\sum a_j b_j \in U$, with scalars $a_j \in K$, then $\sum a_j (b_j + U) = 0$, so all $a_j = 0$; this shows both that $U \cap C = 0$ and that $b_1, \dots, b_m$ are linearly independent. For $v \in V$, write $v + U = \sum a_j (b_j + U)$; then $v - \sum a_j b_j \in U$, so $v \in U + C$. Hence $C$ is a complement. Now let $C$ be any complement of $U$. The map $C \to V/U$, $c \mapsto c + U$, is linear, so a $K$-homomorphism; it is injective because $C \cap U = 0$, and onto because every $v = u + c$ with $u \in U$, $c \in C$ has $v + U = c + U$. So this map, call it $\varphi$, is a $K$-isomorphism $C \to V/U$. By (a), applied to the subspace $C$, $C$ has a finite basis $d_1, \dots, d_k$. Its image $\varphi(d_1), \dots, \varphi(d_k)$ is a basis of $V/U$: it spans, because $\varphi$ is linear and onto, and it is independent, because $\sum a_i \varphi(d_i) = 0$ gives $\varphi(\sum a_i d_i) = 0$, so $\sum a_i d_i = 0$ as $\varphi$ is injective, and all $a_i = 0$. By the dimension theorem every basis of $V/U$ has $\dim V/U$ elements, so $\dim C = k = \dim V/U = \dim V - \dim U$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 555
+  last: 575
+solves: x.grp.series.groups-with-operators.05
+techniques: []
+references:
+- grp.series.dimension-from-jordan-holder
+- grp.series.length-additive
+- grp.series.operator-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - None from the registry. The solution reads dimension as a composition length and applies additivity
+    of length; the construction in (b) only lifts a basis of the quotient.
+  related_uses:
+  - Additivity of composition length without operators is [[grp.series.length-additive]]; the adapted
+    bases of Exercise 10 are built as in this solution.

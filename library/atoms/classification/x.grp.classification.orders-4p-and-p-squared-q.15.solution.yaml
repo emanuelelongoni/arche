@@ -1,0 +1,47 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.15.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  Existence is in [[grp.classification.eg-order-45-and-75]]: the matrix $M$ of order $3$ there gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$. Uniqueness follows.
+
+  Let $G$ be non-abelian of order $75$. Its subgroup $N$ of order $25$ is normal (the number of them divides $3$ and is $1$ modulo $5$), and with $H = \langle c \rangle$ of order $3$, $G \cong N \rtimes_\varphi H$ ([[grp.classification.order-p-squared-q-scheme]], part 1). As $G$ is not abelian, $\varphi$ is not trivial. If $N$ were $C_{25}$, $\varphi(c)$ would be an element of order $3$ in $\mathrm{Aut}(C_{25})$, which has order $20$; there is none. So $N = C_5 \times C_5$, $\mathrm{Aut}(N) = GL_2(\mathbb{F}_5)$, and $\varphi(H)$ is a subgroup of order $3$ of $GL_2(\mathbb{F}_5)$.
+
+  The order of $GL_2(\mathbb{F}_5)$ is $480 = 2^5 \cdot 3 \cdot 5$ ([[grp.linear.order-of-gl]]), so its subgroups of order $3$ are its Sylow $3$-subgroups, and any two are conjugate ([[grp.sylow.conjugacy]]). Let $\psi$ be a second non-trivial homomorphism $H \to GL_2(\mathbb{F}_5)$. Then $\alpha \varphi(H) \alpha^{-1} = \psi(H)$ for some $\alpha \in GL_2(\mathbb{F}_5)$. So $\alpha \varphi(c) \alpha^{-1}$ is a generator of $\psi(H)$: it is $\psi(c)$ or $\psi(c)^2 = \psi(c^2)$. Let $\beta$ be the identity of $H$ in the first case and $c \mapsto c^2$ in the second. Then $\alpha \varphi(c) \alpha^{-1} = \psi(\beta(c))$, and since both sides are homomorphisms of $c$, $\alpha \varphi(h) \alpha^{-1} = \psi(\beta(h))$ for all $h \in H$. By part 2 of [[grp.classification.order-p-squared-q-scheme]], $N \rtimes_\varphi H \cong N \rtimes_\psi H$. So all non-abelian groups of order $75$ are isomorphic.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 873
+  last: 890
+solves: x.grp.classification.orders-4p-and-p-squared-q.15
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]], [[tech.build-a-semidirect-product]],
+    [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]], [[tech.build-a-semidirect-product]],
+    [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]], [[tech.build-a-semidirect-product]],
+    [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]], [[tech.build-a-semidirect-product]],
+    [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.classification.eg-order-45-and-75
+- grp.classification.order-p-squared-q-scheme
+- grp.linear.order-of-gl
+- grp.products.unique-nontrivial-action-of-prime
+- grp.sylow.conjugacy
+- grp.sylow.sylow-of-gl
+- tech.build-a-semidirect-product
+- tech.classify-actions-up-to-equivalence
+- tech.do-linear-algebra-over-fp
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]], [[tech.build-a-semidirect-product]],
+    [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The same use of Sylow's theorem inside an automorphism group, to make all subgroups of order $q$ conjugate,
+    is [[grp.products.unique-nontrivial-action-of-prime]]; Sylow subgroups of $GL_n(\mathbb{F}_p)$ are
+    [[grp.sylow.sylow-of-gl]].

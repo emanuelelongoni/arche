@@ -1,0 +1,24 @@
+id: grp.classification.classification-problem
+kind: definition
+cluster: classification
+status: draft
+body: |-
+  **Definition (the classification problem).** To *classify* a family $\mathcal{F}$ of groups is to give
+
+  1. a list of groups in $\mathcal{F}$ such that every group in $\mathcal{F}$ is isomorphic to exactly one group on the list, and
+  2. a method that, given a group in $\mathcal{F}$ (by a multiplication table, by permutations, by matrices, by generators and relations), decides which group on the list it is isomorphic to.
+
+  Equivalently: a complete invariant on $\mathcal{F}$, together with the set of values it takes, a group realising each value, and a way to compute the value of a given group. Item 1 alone splits into three claims: each group on the list lies in $\mathcal{F}$, every group of $\mathcal{F}$ is isomorphic to one on the list, and no two on the list are isomorphic.
+
+  The problem is solved for some families and open for others. It is solved for cyclic groups (the theorem below), for finite abelian groups ([[grp.abelian.finite-structure]]), for groups of order $p$, $p^2$ and $pq$ with $p, q$ primes ([[grp.sylow.order-pq]]), and for each small order taken one at a time, which is what this cluster does. For finite groups in general no usable list is known, and the census below shows why none is expected: the number of groups of order $2^n$ grows far faster than anything a list could describe one by one. For groups given by finitely many generators and relations it is a theorem, proved by Adian and by Rabin in the 1950s, that there is no general method even to decide whether such a group is trivial; that statement is reported here and not proved in this library.
+
+  *History, as reported and not checked here.* In 1854 Cayley, in the paper that first defined a group abstractly, found the groups of order at most $6$. Determining the groups of each order became a long project; the groups of every order up to $100$ were known by about 1980. Some orders cost nothing: a group of order $1$ is trivial, and a group of prime order $p$ is cyclic, because any element other than $e$ generates a subgroup whose order divides $p$ by [[grp.cosets.lagrange]] and is not $1$. That settles the orders $1, 2, 3, 5, 7, 11, 13$ among those up to $15$. Other orders take real work: there are exactly five groups of order $12$ ([[grp.classification.order-12]]), and proving that there are no others occupies two lessons of this cluster.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 137
+  last: 148
+references:
+- grp.abelian.finite-structure
+- grp.classification.order-12
+- grp.cosets.lagrange
+- grp.sylow.order-pq

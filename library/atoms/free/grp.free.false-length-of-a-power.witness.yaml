@@ -1,0 +1,15 @@
+id: grp.free.false-length-of-a-power.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $w = a\, b\, a^{-1}$. Then $w^2 = a\, b\, a^{-1} a\, b\, a^{-1} \to a\, b\, b\, a^{-1}$, which is reduced, of length $4$, not $6$.
+
+  *Where the argument fails.* $w$ ends with $a^{-1}$ and begins with $a$, so the junction between consecutive copies of $w$ cancels. Writing $w = u\, c\, u^{-1}$ with the middle $c$ as in [[grp.free.cyclically-reduced-word]], the reduced form of $w^n$ is $u\, c^n u^{-1}$, here $a\, b^n a^{-1}$, of length $n + 2$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 473
+  last: 481
+refutes: grp.free.false-length-of-a-power
+references:
+- grp.free.cyclically-reduced-word

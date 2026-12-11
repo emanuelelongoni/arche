@@ -1,0 +1,41 @@
+id: grp.foundations.pair-subgroups-of-z12-and-z
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Pair (the subgroups of $\mathbb{Z}/12$ beside the subgroups of $\mathbb{Z}$).**
+
+  *First case: $\mathbb{Z}/12$.* A subgroup contains all multiples of each of its members, so start from the sets of multiples of single residues:
+
+  | Residue $r$ | Multiples of $r$ modulo $12$ | Least positive member |
+  |---|---|---|
+  | $1, 5, 7, 11$ | all twelve residues | $1$ |
+  | $2, 10$ | $0, 2, 4, 6, 8, 10$ | $2$ |
+  | $3, 9$ | $0, 3, 6, 9$ | $3$ |
+  | $4, 8$ | $0, 4, 8$ | $4$ |
+  | $6$ | $0, 6$ | $6$ |
+  | $0$ | $0$ | none |
+
+  Now let $H$ be any subgroup other than $\lbrace 0 \rbrace$, and let $m$ be its least positive member, with $1 \le m \le 11$. If $h \in H$ with $0 \le h \le 11$, divide: $h = qm + r$ with $0 \le r < m$. Then $r = h - qm$ is in $H$, because $H$ contains $h$ and the multiple $qm$ of $m$ and is closed under differences; and $r < m$ forces $r = 0$. So every member of $H$ is a multiple of $m$, and $H$ is the set of multiples of $m$. The same division applied to $12$ gives $12 = qm + r$ with $0 \le r < m$, and the residue of $r = 12 - qm$ modulo $12$ is that of $-qm$, which lies in $H$; so $r = 0$ and $m$ divides $12$. So $H$ is one of the five sets of multiples of $1, 2, 3, 4, 6$. The subgroup $\lbrace 0 \rbrace$ has no positive member, but it is labelled $12$ by the same rule read slightly more widely: the label of a subgroup $H$ is the least positive integer whose residue lies in $H$. For $H \ne \lbrace 0 \rbrace$ that is its least positive member, and for $\lbrace 0 \rbrace$ it is $12$, since $12 \equiv 0$ and no smaller positive integer is. So there are six subgroups, one for each divisor of $12$. Reading the table: the multiples of $4$ lie inside the multiples of $2$, and $2 \mid 4$; the multiples of $4$ do not lie inside the multiples of $6$, and $6 \nmid 4$.
+
+  *Second case: $\mathbb{Z}$.* The subgroups of $(\mathbb{Z}, +)$ are the sets $m\mathbb{Z}$ of multiples of $m$, one for each $m \ge 0$, and when $m \ge 1$ it is the least positive member ([[grp.foundations.subgroups-of-z]]). Moreover $m\mathbb{Z} \subseteq k\mathbb{Z}$ exactly when $k \mid m$ (part 1 of [[grp.foundations.lattice-of-z]]): $4\mathbb{Z} \subseteq 2\mathbb{Z}$, while $4\mathbb{Z} \not\subseteq 6\mathbb{Z}$.
+
+  *What do the two cases share? Which integers occur as labels in each case, and why only those?*
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases a subgroup other than the trivial one is the set of multiples of one of its members, its least positive member $m$, and $m$ labels it. The trivial subgroups are labelled by the rule the division argument actually uses, the least positive integer whose residue, or whose value, lies in the subgroup: in $\mathbb{Z}/12$ that is $12$, because $12 \equiv 0$; in $\mathbb{Z}$ there is no such integer, since $\lbrace 0 \rbrace$ contains no positive integer at all, and $\lbrace 0 \rbrace = 0\mathbb{Z}$ is labelled $0$. In both, one subgroup lies inside another exactly when the label of the larger divides the label of the smaller: containment is divisibility, turned upside down. The argument was the same each time, division by $m$.
+
+  The labels differ. In $\mathbb{Z}$ every $m \ge 0$ occurs. In $\mathbb{Z}/12$ only the divisors of $12$ occur, because $12$ is $0$ there and so lies in every subgroup, and division of $12$ by $m$ then shows $m \mid 12$. The lesson proves this for every cyclic group: a cyclic group of order $n$ has one subgroup for each divisor of $n$ ([[grp.foundations.subgroups-of-cyclic]]), and an infinite cyclic group one for each $m \ge 0$ ([[grp.foundations.subgroups-of-infinite-cyclic]]). Indeed $\mathbb{Z}/12$ is an image of $\mathbb{Z}$, and its subgroups match the subgroups $m\mathbb{Z}$ that contain $12\mathbb{Z}$; that is Proof B below.
+
+  </details>
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 110
+  last: 138
+references:
+- grp.foundations.lattice-of-z
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-infinite-cyclic
+- grp.foundations.subgroups-of-z

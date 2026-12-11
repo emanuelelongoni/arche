@@ -1,0 +1,36 @@
+id: x.grp.solvable.closure-properties.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) False.
+
+  (a) and (b) are the bounds $\operatorname{dl}(H) \le \operatorname{dl}(G)$ and $\operatorname{dl}(G/N) \le \operatorname{dl}(G)$ of [[grp.solvable.closure-properties]].
+
+  (c) $G = S_4$ and $N = V_4$. $V_4$ is abelian and $S_4/V_4 \cong S_3$ is metabelian ([[grp.solvable.eg-s4-from-v4-and-s3]]), but $\operatorname{dl}(S_4) = 3$.
+
+  (d) $G = S_4$ and $N = A_4$. $A_4$ is metabelian ($A_4' = V_4$ and $V_4' = 1$), and $S_4/A_4$ has order $2$, but $\operatorname{dl}(S_4) = 3$.
+
+  So the class of metabelian groups is closed under subgroups and quotients but not under extensions; the part 3 bound gives only $\operatorname{dl}(G) \le 1 + 2 = 3$ in both (c) and (d), and $S_4$ reaches it.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 423
+  last: 449
+solves: x.grp.solvable.closure-properties.02
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]].'
+references:
+- grp.nilpotent.nilpotent-group
+- grp.solvable.closure-properties
+- grp.solvable.eg-s4-from-v4-and-s3
+- grp.solvable.false-extension-of-abelian-is-abelian
+- grp.solvable.supersolvable-group
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]].'
+  related_uses:
+  - The same pattern, closed under subgroups and quotients but not extensions, holds for abelian groups
+    ([[grp.solvable.false-extension-of-abelian-is-abelian]]), for nilpotent groups ([[grp.nilpotent.nilpotent-group]])
+    and for supersolvable groups ([[grp.solvable.supersolvable-group]]).

@@ -1,0 +1,27 @@
+id: x.grp.foundations.binary-operations.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** The missing expression is $(a a')^n$.
+
+  The equality $a^n (a')^n = (a a')^n$ is law 3 of [[grp.foundations.powers-in-a-monoid]], read from right to left; it applies because $a$ and $a'$ commute, which the proof has just shown. The equality after the gap holds because $a a' = e$. Finally $e^n = e$ by induction on $n$: $e^0 = e$, and $e^{n+1} = e^n e = e e = e$. The word "the" in the last sentence is justified by [[grp.foundations.inverse-in-a-monoid-unique]].
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 665
+  last: 682
+solves: x.grp.foundations.binary-operations.07
+techniques: []
+references:
+- grp.foundations.cyclic-group
+- grp.foundations.inverse-in-a-monoid-unique
+- grp.foundations.powers-in-a-monoid
+annotations:
+  technique_note:
+  - None from the registry. The step is law 3 of the powers theorem, applied to a commuting pair that
+    the proof has just exhibited.
+  related_uses:
+  - In a group this lets $a^{-n}$ be defined as $(a^{-1})^n = (a^n)^{-1}$, which is the start of the laws
+    of exponents for all integers (lesson 3, `grp.foundations.laws-of-exponents`). An element and its
+    inverse always commute; so do two powers of one element (law 1), which is used throughout the study
+    of cyclic groups ([[grp.foundations.cyclic-group]]).

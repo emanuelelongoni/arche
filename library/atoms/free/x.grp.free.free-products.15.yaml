@@ -1,0 +1,25 @@
+id: x.grp.free.free-products.15
+kind: problem
+cluster: free
+status: draft
+body: |-
+  **Exercise 15.** Let $(P, j_G, j_H)$ and $(P', j'_G, j'_H)$ both be free products of the groups $G$ and $H$. The lines below, put in the right order, prove that $P \cong P'$. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
+
+  - **A.** By the same reasoning with the two free products exchanged, there is a homomorphism $\theta' \colon P' \to P$ with $\theta' \circ j'_G = j_G$ and $\theta' \circ j'_H = j_H$.
+  - **B.** Hence $\theta$ is a bijection with inverse $\theta'$, and a bijective homomorphism is an isomorphism.
+  - **C.** Since $j_G$ and $j_H$ are injective, $\theta$ is injective on $j_G(G) \cup j_H(H)$, and therefore on all of $P$.
+  - **D.** The identity map of $P$ has the same two properties as the composite of the previous line: $\mathrm{id}_P \circ j_G = j_G$ and $\mathrm{id}_P \circ j_H = j_H$.
+  - **E.** Because $(P, j_G, j_H)$ is a free product, the pair $j'_G, j'_H$ of homomorphisms into $P'$ factors through $P$: there is a homomorphism $\theta \colon P \to P'$ with $\theta \circ j_G = j'_G$ and $\theta \circ j_H = j'_H$.
+  - **F.** The composite $\theta' \circ \theta \colon P \to P$ satisfies $(\theta' \circ \theta) \circ j_G = \theta' \circ j'_G = j_G$, and likewise $(\theta' \circ \theta) \circ j_H = j_H$.
+  - **G.** In the same way, comparing $\theta \circ \theta'$ with the identity map of $P'$, we get $\theta \circ \theta' = \mathrm{id}_{P'}$.
+  - **H.** Since $P$ and $P'$ have the same number of elements, the surjective map $\theta$ is a bijection.
+  - **I.** By the uniqueness half of the universal property of $P$, applied to the pair $j_G, j_H$ of homomorphisms into $P$ itself, only one homomorphism $P \to P$ has these two properties. So $\theta' \circ \theta = \mathrm{id}_P$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 918
+  last: 945
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

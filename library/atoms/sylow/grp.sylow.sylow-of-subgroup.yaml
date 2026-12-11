@@ -1,0 +1,21 @@
+id: grp.sylow.sylow-of-subgroup
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (Sylow subgroups of an arbitrary subgroup).** Let $H$ be any subgroup of the finite group $G$.
+
+  (a) Every Sylow $p$-subgroup $Q$ of $H$ lies in a Sylow $p$-subgroup of $G$, and $Q = H \cap P$ for every $P \in \operatorname{Syl}_p(G)$ with $Q \le P$.
+
+  (b) For every $P \in \operatorname{Syl}_p(G)$ there is $g \in G$ such that $H \cap gPg^{-1}$ is a Sylow $p$-subgroup of $H$.
+
+  (c) $n_p(H) \le n_p(G)$.
+
+  For a given $P$, the intersection $H \cap P$ itself need not be a Sylow subgroup of $H$ ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]), and $n_p(H)$ need not divide $n_p(G)$ ([[grp.sylow.false-sylow-count-divides]]).
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 201
+  last: 211
+references:
+- grp.sylow.false-intersection-with-subgroup-is-sylow
+- grp.sylow.false-sylow-count-divides

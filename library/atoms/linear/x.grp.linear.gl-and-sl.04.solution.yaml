@@ -1,0 +1,23 @@
+id: x.grp.linear.gl-and-sl.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $gu = \begin{pmatrix} a & ax + b \\ 0 & d \end{pmatrix}$.
+
+  Row $1$ of $g$ times the columns of $u$ gives $a \cdot 1 + b \cdot 0 = a$ and $a \cdot x + b \cdot 1 = ax + b$; row $2$ gives $0$ and $0 \cdot x + d \cdot 1 = d$. The final step then multiplies by $g^{-1}$: the corner entry is $a \cdot (-b/(ad)) + (ax + b)(1/d) = -b/d + ax/d + b/d = ax/d$, and the diagonal entries are $a \cdot (1/a) = 1$ and $d \cdot (1/d) = 1$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 496
+  last: 513
+solves: x.grp.linear.gl-and-sl.04
+techniques: []
+references:
+- grp.linear.unitriangular-normal-in-triangular
+annotations:
+  technique_note:
+  - None from the registry. The missing step is one matrix product.
+  related_uses:
+  - The formula is statement 3 of [[grp.linear.unitriangular-normal-in-triangular]] and is used in Exercises
+    3 and 5. The same computation with $g$ an affine map $z \mapsto az + b$ of the line gives the conjugation
+    formula of `grp.linear.affine-group-structure`.

@@ -1,0 +1,55 @@
+id: grp.cosets.class-size-is-index.proof-coset-bijection
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on class sizes: cosets of the centraliser.**
+
+  *Idea.* Two elements conjugate $x$ to the same element exactly when they lie in the same left coset of $C_G(x)$: $g x g^{-1} = h x h^{-1}$ if and only if $h^{-1} g$ commutes with $x$.
+
+  Let $C = C_G(x)$, a subgroup by [[grp.cosets.centraliser]], and let $g, h \in G$. Conjugating both sides of $g x g^{-1} = h x h^{-1}$ by $h^{-1}$ gives $(h^{-1} g) x (h^{-1} g)^{-1} = x$, using $h^{-1} (g x g^{-1}) h = (h^{-1} g) x (g^{-1} h)$ and $(h^{-1} g)^{-1} = g^{-1} h$; conjugating back by $h$ reverses the step. By the remark after the definition of the centraliser, $(h^{-1} g) x (h^{-1} g)^{-1} = x$ holds exactly when $h^{-1} g \in C$, and $h^{-1} g \in C$ holds exactly when $gC = hC$ ([[grp.cosets.coset-equality]]). So
+
+  $$g x g^{-1} = h x h^{-1} \iff gC = hC . \qquad (\ast)$$
+
+  Define $\varphi(gC) = g x g^{-1}$ on the set of left cosets of $C$.
+
+  *$\varphi$ is well defined.* If $gC = hC$ then $g x g^{-1} = h x h^{-1}$ by $(\ast)$ read from right to left, so the value does not depend on the element chosen to name the coset.
+
+  *$\varphi$ is injective.* If $g x g^{-1} = h x h^{-1}$ then $gC = hC$ by $(\ast)$ read from left to right.
+
+  *$\varphi$ is surjective.* Every element of $\operatorname{Cl}_G(x)$ is $g x g^{-1}$ for some $g$, which is $\varphi(gC)$.
+
+  So $\varphi$ is a bijection, and the number of left cosets is by definition $[G : C]$ ([[grp.cosets.index]]); this is statement 1. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$; this is statement 2. $\blacksquare$
+
+
+  This is the argument of [[x.grp.cosets.conjugation.15]], stated here for every group and with the bijection named.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 285
+  last: 308
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for
+    statement 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for
+    statement 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for
+    statement 2 [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for
+    statement 2 [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.class-size-is-index
+references:
+- grp.cosets.centraliser
+- grp.cosets.coset-equality
+- grp.cosets.index
+- grp.cosets.lagrange
+- x.grp.cosets.conjugation.15
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for statement
+    2 [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: an explicit bijection.'

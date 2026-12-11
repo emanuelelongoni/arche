@@ -1,0 +1,31 @@
+id: x.grp.products.semidirect-product.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) True.
+
+  (a) In $C_3 \rtimes_{-1} C_2$, $(1, 0)(0, 1) = (1, 1)$ and $(0, 1)(1, 0) = (-1, 1) = (2, 1)$.
+
+  (b) In the same group, $(1, 0)(0, 1)(1, 0)^{-1} = (1, 1)(2, 0) = (1 - 2, 1) = (2, 1)$, which is not in $\widehat{H} = \lbrace (0, 0), (0, 1) \rbrace$. By [[grp.products.semidirect-direct-iff-trivial-action]], $\widehat{H}$ is normal only when the action is trivial.
+
+  (c) $(n, e)(e, h) = (n\, \varphi_e(e), h) = (n, h)$, so the element $(n, h)$ is such a product, and the factors are read off from it.
+
+  (d) $(e, h)(n, e) = (\varphi_h(n), h)$. Given $(m, k) \in G$, this equals $(m, k)$ exactly when $h = k$ and $\varphi_k(n) = m$, and since $\varphi_k$ is a bijection there is exactly one such $n$, namely $\varphi_{k^{-1}}(m)$. So the factors are again unique, but $n$ is not the first coordinate of the element.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 622
+  last: 648
+solves: x.grp.products.semidirect-product.03
+techniques: []
+references:
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-structure
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) are settled by one computation in the smallest example;
+    parts (c) and (d) read off the product rule.
+  related_uses:
+  - Part (c) is part 3 of [[grp.products.semidirect-structure]]; together with (d) it says that $\widehat{N}$
+    is a complement of $\widehat{H}$ on both sides, which is the recognition criterion of [[grp.products.internal-semidirect-product]].

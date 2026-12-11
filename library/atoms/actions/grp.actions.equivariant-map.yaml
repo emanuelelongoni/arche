@@ -1,0 +1,19 @@
+id: grp.actions.equivariant-map
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition (equivariant map, isomorphism of actions).** Let $G$ act on sets $X$ and $Y$.
+
+  - A map $f \colon X \to Y$ is *equivariant* (or a *$G$-map*) if $f(g \cdot x) = g \cdot f(x)$ for every $g \in G$ and $x \in X$. In words: moving a point and then applying $f$ gives the same as applying $f$ and then moving.
+  - An *isomorphism of actions* is an equivariant bijection. The actions on $X$ and $Y$ are *isomorphic* (also called *equivalent*), written $X \cong Y$, if there is one. An isomorphism from $X$ to itself is an *automorphism* of the action; the automorphisms form the set $\mathrm{Aut}_G(X)$.
+  - For the permutation representations $\rho_X \colon G \to \mathrm{Sym}(X)$ and $\rho_Y \colon G \to \mathrm{Sym}(Y)$, the condition on $f$ reads $f \circ \rho_X(g) = \rho_Y(g) \circ f$ for every $g$. So a bijection $f$ is an isomorphism exactly when $\rho_Y(g) = f \circ \rho_X(g) \circ f^{-1}$ for every $g$: the two actions are the same up to renaming the points by $f$. When $X = Y = \lbrace 1, \dots, n \rbrace$, two homomorphisms $G \to S_n$ give isomorphic actions exactly when one is the other followed by conjugation by a single permutation $\sigma \in S_n$.
+  - If $G$ acts on sets $X_i$ ($i \in I$), the *disjoint union* $\bigsqcup_i X_i$ is the set of pairs $(i, x)$ with $x \in X_i$, with $g \cdot (i, x) = (i, g \cdot x)$. For a whole number $m$, $m \cdot X$ is the disjoint union of $m$ copies of $X$.
+
+  A coset space $G/H$ always means the action of [[grp.actions.coset-action]] on it.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 176
+  last: 185
+references:
+- grp.actions.coset-action

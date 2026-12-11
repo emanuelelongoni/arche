@@ -1,0 +1,40 @@
+id: x.grp.series.mixed-sheet.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $C = C_G(N)$. It is a normal subgroup of $G$, as the centraliser of a normal subgroup. Since $Z(N) = 1$, $C \cap N = 1$. So $C \cong CN/N \le G/N$, and $|C|$ is $1$ or $2$.
+
+  *If $|C| = 2$.* Then $C$ and $N$ are normal, $C \cap N = 1$ and $|CN| = 120 = |G|$. So $G = N \times C \cong A_5 \times C_2$.
+
+  *If $C = 1$.* Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$ with kernel $C_G(N) = 1$ ([[grp.homs.n-over-c]]). So $G$ is isomorphic to a subgroup of order $120$ of $\operatorname{Aut}(A_5)$, which is isomorphic to $S_5$ and has order $120$ ([[grp.zoo.a5-automorphisms]]). Hence $G \cong S_5$.
+
+  *Not isomorphic.* $Z(S_5) = 1$, and $A_5 \times C_2$ has a centre of order $2$. In the terms of this cluster: $S_5$ is indecomposable with socle $A_5$, while $A_5 \times C_2$ is its own socle.
+
+  *The last question.* No. A group with composition factors $C_2, A_5$ has a composition series $G > M > 1$, and the hypothesis of the exercise is the case $M \cong A_5$. The other case is $M \cong C_2$ with $G/M \cong A_5$, and it contains a third group, $SL_2(\mathbb{F}_5)$ ([[grp.series.eg-three-groups-with-factors-c2-and-a5]]). That these three are all the groups with these factors is true, but the case $M \cong C_2$ needs more than this cluster has, and it is not proved here.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 600
+  last: 621
+solves: x.grp.series.mixed-sheet.07
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]: the group is compared with $\operatorname{Aut}(N)$
+    through its action on $N$, and the centraliser measures what the comparison loses.'
+references:
+- grp.homs.n-over-c
+- grp.series.eg-three-groups-with-factors-c2-and-a5
+- grp.zoo.a5-automorphisms
+- tech.act-on-normal-subgroup-by-automorphisms
+- x.grp.series.composition-factors-in-practice.14
+- x.grp.series.indecomposable-groups.08
+- x.grp.series.minimal-normal-subgroups.08
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the group is compared with $\operatorname{Aut}(N)$
+    through its action on $N$, and the centraliser measures what the comparison loses.'
+  related_uses:
+  - '[[x.grp.series.indecomposable-groups.08]] is the case in which every automorphism of $N$ is inner,
+    where $G = N \times C$ always; [[x.grp.series.minimal-normal-subgroups.08]] embeds a group with one
+    non-abelian minimal normal subgroup in its automorphism group; [[x.grp.series.composition-factors-in-practice.14]]
+    treats the factors $A_5, A_5$.'

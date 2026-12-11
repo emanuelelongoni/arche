@@ -1,0 +1,40 @@
+id: x.grp.actions.fixed-point-congruence.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Exactly $1$, $4$, $7$ and $10$.
+
+  *Nothing else.* The fixed count $f$ satisfies $f \equiv 10 \equiv 1 \pmod 3$ by [[grp.actions.fixed-point-congruence]], and $0 \le f \le 10$. The integers in that range congruent to $1$ modulo $3$ are $1, 4, 7, 10$.
+
+  *Each occurs.* Let $C_{27} = \mathbb{Z}/27\mathbb{Z}$ act on the points $1, \dots, 10$ through $k \mapsto g^k$ for a permutation $g$ whose order divides $27$; then $g^{27} = e$, so this is a well-defined homomorphism to $S_{10}$ ([[grp.foundations.order-of-element]]), hence an action ([[grp.actions.two-forms-agree]]), and its orbits are the cycles of $g$ (with fixed points of $g$ as orbits of size $1$).
+
+  - $g = e$: all $10$ points are fixed.
+  - $g = (1\,2\,3)$, of order $3$: $7$ points are fixed.
+  - $g = (1\,2\,3)(4\,5\,6)$, of order $\operatorname{lcm}(3, 3) = 3$ ([[grp.permutations.order-from-cycle-type]]): $4$ points are fixed.
+  - $g = (1\,2\,3\,4\,5\,6\,7\,8\,9)$, of order $9$: $1$ point, the point $10$, is fixed. (So is $g = (1\,2\,3)(4\,5\,6)(7\,8\,9)$.)
+
+  *Any group of order $27$.* The cyclic group was used because one permutation describes each of its actions; the answer is the same whichever group of order $27$ is meant. Let $G$ have order $27$. It has a subgroup $K$ of order $3$ inside its centre, found as in step (i) of Proof B. It has a subgroup $M$ of order $9$: if some element has order $9$ or $27$, a power of it has order $9$ ([[grp.foundations.order-of-power]]) and generates one; otherwise every element other than $e$ has order $3$, and for $g \notin K$ the subgroups $\langle g \rangle$ and $K$ meet only in $e$ (a proper subgroup of a group of order $3$ is trivial), so the products $g^i w$ with $0 \le i \le 2$ and $w \in K$ are nine distinct elements, and they form a subgroup because the elements of $K$ commute with $g$. Now $G$ acts by left multiplication on the left cosets of a proper subgroup $L$ with no fixed coset: if $hgL = gL$ for every $h \in G$, then $g^{-1} h g \in L$ for every $h$ ([[grp.cosets.coset-equality]]), and these are $27$ distinct elements, since $h \mapsto g^{-1} h g$ is injective, while $L$ has at most $9$. The $9$ cosets of $K$ together with one point fixed by everything give $1$ fixed point; the $3$ cosets of $M$ with $7$ fixed points added give $7$; two disjoint copies of the $3$ cosets of $M$ with $4$ fixed points added give $4$; and the trivial action gives $10$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 435
+  last: 459
+solves: x.grp.actions.fixed-point-congruence.05
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.two-forms-agree
+- grp.cosets.coset-equality
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- grp.permutations.order-from-cycle-type
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.02
+- x.grp.actions.orbit-stabiliser.06
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[x.grp.actions.orbit-stabiliser.06]], building an action with prescribed orbit sizes; [[x.grp.actions.fixed-point-congruence.02]].'

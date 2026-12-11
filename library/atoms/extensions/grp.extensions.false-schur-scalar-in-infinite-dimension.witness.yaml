@@ -1,0 +1,15 @@
+id: grp.extensions.false-schur-scalar-in-infinite-dimension.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $K = \mathbb{C}(t)$ be the field of rational functions in one variable $t$ with complex coefficients, let $V = K$ as a vector space over $\mathbb{C}$, and let $G = K^\times$, the multiplicative group of non-zero rational functions, act by multiplication: $\rho(f)v = fv$. Each $\rho(f)$ is $\mathbb{C}$-linear with inverse $\rho(f^{-1})$, and $\rho(fg) = \rho(f)\rho(g)$. The representation is irreducible: if $U$ is a non-zero invariant subspace and $u \ne 0$ lies in $U$, then every $v \ne 0$ in $V$ equals $\rho(v/u)u$, so $v \in U$, and $U = V$. Let $T$ be multiplication by $t$. It is $\mathbb{C}$-linear and commutes with every $\rho(f)$, because multiplication in $K$ is commutative. It is not a scalar: $T(1) = t$ is not a complex multiple of $1$.
+
+  *Where the argument fails.* At the eigenvalue again: $(t - \lambda)v = 0$ forces $v = 0$ in the field $K$, so $T$ has no eigenvalue. The space $V$ has infinite dimension over $\mathbb{C}$ (the powers $1, t, t^2, \dots$ are linearly independent), and the characteristic polynomial that produced an eigenvalue does not exist. A witness must use an infinite group, since an irreducible representation of a finite group is finite-dimensional (the remark after [[grp.extensions.irreducibles-of-abelian-groups]]).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 463
+  last: 471
+refutes: grp.extensions.false-schur-scalar-in-infinite-dimension
+references:
+- grp.extensions.irreducibles-of-abelian-groups

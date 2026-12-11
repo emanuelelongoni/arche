@@ -1,0 +1,42 @@
+id: grp.cosets.two-subgroups-of-index-two.proof-parity-in-each
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on two subgroups of index 2: record the parity in each.**
+
+  *Idea.* Attach to each element the pair $(\varepsilon_H(g), \varepsilon_K(g))$ of signs. The product $\varepsilon_H \varepsilon_K$ is again a homomorphism onto $\lbrace 1, -1 \rbrace$, and its kernel is the set of elements on which the two signs agree.
+
+  1. If $H \subseteq K$, the tower law ([[grp.cosets.index-multiplicative]]) gives $2 = [G:H] = [G:K]\,[K:H] = 2\,[K:H]$, so $[K:H] = 1$ and $H = K$, against the hypothesis. So $H \not\subseteq K$, and in the same way $K \not\subseteq H$. By [[grp.cosets.index-two-meets-subgroup]], applied to $H$ and the subgroup $K \not\subseteq H$, $[K : D] = 2$, and in the same way $[H : D] = 2$. By the tower law, $[G : D] = [G:K]\,[K:D] = 4$. (This is also Exercise 10 of the lesson on Poincaré's theorem, [[x.grp.cosets.poincare.10]].)
+
+  2. Write $\varepsilon_H$ and $\varepsilon_K$ for the two parity maps. For $g \in G$ and $d \in D$, $\varepsilon_H(gd) = \varepsilon_H(g)\varepsilon_H(d) = \varepsilon_H(g)$, and the same for $\varepsilon_K$. So the pair $(\varepsilon_H(g), \varepsilon_K(g))$ is constant on each left coset $gD$. The four sets $D$, $H \setminus K$, $K \setminus H$ and $G \setminus (H \cup K)$ are the sets of elements on which this pair is $(1, 1)$, $(1, -1)$, $(-1, 1)$ and $(-1, -1)$ respectively, so each of them is a union of left cosets of $D$. All four are non-empty: $e \in D$; there is some $y \in H \setminus K$ and some $x \in K \setminus H$ by 1; and $\varepsilon_H(xy) = (-1)(1) = -1$ and $\varepsilon_K(xy) = (1)(-1) = -1$, so $xy \in G \setminus (H \cup K)$. Four disjoint non-empty unions of left cosets of $D$ that together make up $G$, which has only four left cosets of $D$, must each be a single coset.
+
+  3. Put $\lambda(g) = \varepsilon_H(g)\, \varepsilon_K(g)$. Since $\lbrace 1, -1 \rbrace$ is abelian, $\lambda(ab) = \varepsilon_H(a)\varepsilon_H(b)\varepsilon_K(a)\varepsilon_K(b) = \lambda(a)\lambda(b)$, so $\lambda$ is a homomorphism. $\lambda(g) = 1$ exactly when the two signs agree, so $\ker \lambda = L$. With $y \in H \setminus K$ from 2, $\lambda(y) = -1$, so $\lambda$ is onto, and by part 5 of [[grp.cosets.index-two-parity]], $L$ is a subgroup of index $2$ with $\varepsilon_L = \lambda$. Also $y \in H$ but $y \notin L$, so $L \ne H$; and $x \in K$ but $x \notin L$, so $L \ne K$.
+
+  4. Let $M$ be a subgroup of index $2$ with $D \subseteq M$. For $m \in M$ the whole coset $mD$ lies in $M$, so $M$ is a union of left cosets of $D$, and by the tower law $[M : D] = [G:D] / [G:M] = 2$. So $M$ is $D$ together with exactly one of the three other cosets of $D$ listed in 2. The three choices give $D \cup (H \setminus K) = H$, $D \cup (K \setminus H) = K$ and $D \cup (G \setminus (H \cup K)) = L$. So $M$ is one of $H$, $K$, $L$. An element outside $D$ lies in exactly one of the three cosets $H \setminus K$, $K \setminus H$, $G \setminus (H \cup K)$, and so in exactly one of $H$, $K$, $L$. $\blacksquare$
+
+
+  The same theorem can be read in the quotient: $D$ is normal (an intersection of two normal subgroups) and $G/D$ is a group of order $4$ in which every element squares to the identity, a copy of $V_4$; its three subgroups of order $2$ are the images of $H$, $K$ and $L$ ([[grp.homs.correspondence]]). The proof above avoids the quotient and uses only the parity maps. A different proof that $L$ is closed under products, element by element from part 2 of the parity rule, is the same idea without the notation.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 365
+  last: 382
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
+- atom: grp.cosets.index-two-meets-subgroup
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
+- atom: grp.cosets.index-two-parity
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
+legacy_target: grp.cosets.two-subgroups-of-index-two
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.index-two-meets-subgroup
+- grp.cosets.index-two-parity
+- grp.homs.correspondence
+- x.grp.cosets.poincare.10
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
+  packaging:
+  - Direct.

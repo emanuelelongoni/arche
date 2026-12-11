@@ -1,0 +1,33 @@
+id: grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that $A_4$ has no subgroup of order $6$: every $3$-cycle is a square.**
+
+  *Idea.* A subgroup of index $2$ contains every square. In $A_4$ every $3$-cycle is a square, and there are eight $3$-cycles, which do not fit in six places.
+
+  Suppose $H \le A_4$ and $|H| = 6$. Then $[A_4 : H] = 12/6 = 2$, so $H$ is normal ([[grp.cosets.index-two-normal]]) and the quotient $A_4 / H$ has order $2$. In a group of order $2$ the square of every element is the identity, so for every $g \in A_4$ we have $(gH)^2 = g^2 H = H$, that is, $g^2 \in H$ ([[grp.cosets.index-two-contains-squares]]).
+
+  Let $a, b, c$ be distinct. Squaring the $3$-cycle $(a\,c\,b)$ moves each entry two places along it: $a \mapsto b$, $b \mapsto c$ and $c \mapsto a$. So $(a\,b\,c) = (a\,c\,b)^2$, and $(a\,c\,b)$ is a $3$-cycle, hence even, hence in $A_4$. So every $3$-cycle is the square of an element of $A_4$ and lies in $H$. There are eight $3$-cycles in $A_4$, and with $e$ they give nine elements of $H$. That contradicts $|H| = 6$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 357
+  last: 368
+cited_uses:
+- atom: grp.cosets.index-two-contains-squares
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Contradiction.

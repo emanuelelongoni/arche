@@ -1,0 +1,23 @@
+id: grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** Proof A is short once the adjugate formula is known, and it works
+  over any commutative ring: a square matrix is invertible exactly when its determinant is a unit, and
+  the units of $\mathbb{Z}$ are $\pm 1$. It hides how $e_j$ is expressed. Proof B looks at one prime at
+  a time in one direction, and it is an algorithm in the other: the column operations write each $e_j$
+  as an explicit combination of the $v_i$. The two proofs use different ideas. Proof B is the one that
+  generalises: allowing row operations as well brings any integer matrix to diagonal form, the Smith normal
+  form of the next lesson ([[grp.abelian.smith-normal-form]]), and from it the index of the subgroup generated
+  by $n$ independent vectors is the absolute value of their determinant ([[grp.abelian.index-is-determinant]]),
+  of which this theorem is the case of index $1$.'
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 259
+  last: 278
+source_proof_group:
+- grp.abelian.bases-and-unimodular-matrices.proof-integer-inverse
+- grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations
+references:
+- grp.abelian.index-is-determinant
+- grp.abelian.smith-normal-form

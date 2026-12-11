@@ -1,0 +1,23 @@
+id: grp.products.factors-in-product.proof-cosets-are-rows.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Proof A never computes a coset: it finds a surjective homomorphism
+  with the right kernel and lets the first isomorphism theorem do the rest. That move, [[tech.identify-a-quotient-by-a-surjection]]
+  together with [[tech.show-normal-as-a-kernel]], works for any quotient that is the image of a known
+  map. Proof B computes the cosets and so shows what the quotient looks like: collapsing each row of the
+  grid to a point. It needs no theorem beyond the definition of the quotient group. In Case 1 of the pair
+  the elements are listed in the order $(e,e), (a,e), (e,b), (a,b)$, so the first two labels and the last
+  two are the two cosets $G \times 1$ and $G \times \lbrace b \rbrace$ (here $G = \lbrace e, a \rbrace$).
+  The table accordingly splits into four $2 \times 2$ blocks, each filled by the elements of one coset,
+  and the pattern of the blocks is the table of the quotient, a group of order $2$.'
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 346
+  last: 363
+source_proof_group:
+- grp.products.factors-in-product.proof-kernel-of-projection
+- grp.products.factors-in-product.proof-cosets-are-rows
+references:
+- tech.identify-a-quotient-by-a-surjection
+- tech.show-normal-as-a-kernel

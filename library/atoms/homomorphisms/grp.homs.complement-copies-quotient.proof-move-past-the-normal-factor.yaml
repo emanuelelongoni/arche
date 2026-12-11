@@ -1,0 +1,51 @@
+id: grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the corollary: define the map on the quotient and check it.**
+
+  *Idea.* A coset $hkK$ forgets $k$ and remembers $h$, and it remembers $h$ exactly because $H$ and $K$ share only $e$. To multiply two cosets, push the middle factor $k_0$ past $h_1$ using the normality of $K$.
+
+  *Part 1.* If $hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $h'^{-1}h = k'k^{-1}$. The left side lies in $H$ and the right side in $K$, so both equal $e$, since $H \cap K = \lbrace e \rbrace$. Hence $h = h'$ and $k = k'$.
+
+  *Part 2.* $HK$ is a subgroup and $K \trianglelefteq HK$ (parts 1 and 2 of [[grp.homs.second-isomorphism]]). A coset of $K$ in $HK$ is $xK$ with $x = hk$, and $xK = h(kK) = hK$, so it contains the element $h$ of $H$. If it contains $h, h' \in H$, then $hK = h'K$, so $h^{-1}h' \in H \cap K = \lbrace e \rbrace$ ([[grp.cosets.coset-equality]]) and $h = h'$. So each coset contains exactly one element of $H$; this makes $\psi$ a well-defined map, and $\psi(hkK) = h$.
+
+  $\psi$ is a homomorphism. Take two cosets $h_0k_0K$ and $h_1k_1K$. Their product is $h_0k_0h_1k_1K$. Since $K \trianglelefteq G$, the element $k_0' = h_1^{-1}k_0h_1$ lies in $K$, and $k_0h_1 = h_1k_0'$. So
+
+  $$h_0k_0h_1k_1 = (h_0h_1)(k_0'k_1), \qquad h_0h_1 \in H,\ \ k_0'k_1 \in K ,$$
+
+  and therefore $\psi(h_0k_0h_1k_1K) = h_0h_1 = \psi(h_0k_0K)\,\psi(h_1k_1K)$.
+
+  $\psi$ has trivial kernel: if $\psi(hkK) = e$ then $h = e$ and the coset is $kK = K$, the identity of $HK/K$. So $\psi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). It is onto, since $h = \psi(hK)$ for each $h \in H$.
+
+  *Part 3.* If $HK = G$ then $HK/K$ is $G/K$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 244
+  last: 265
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.injective-iff-trivial-kernel]].'
+legacy_target: grp.homs.complement-copies-quotient
+references:
+- grp.cosets.coset-equality
+- grp.cosets.normal-subgroup
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.injective-iff-trivial-kernel]].'
+  packaging:
+  - Direct.

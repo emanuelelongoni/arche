@@ -1,0 +1,19 @@
+id: grp.cosets.eg-classes-of-dn
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (conjugating in $D_n$).** Let $n \ge 3$, let $r$ be the rotation by $2\pi/n$ and $s$ a reflection, so that $D_n = \lbrace r^k, r^k s : 0 \le k < n \rbrace$, with $r^n = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). By part 3 of [[grp.cosets.conjugation-preserves-structure]], $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$, which gives $s r^k = r^{-k} s$. Hence:
+
+  - *Rotations.* Conjugating $r^k$ by a rotation gives $r^k$, since rotations commute; by $r^j s$ it gives $r^j (s r^k s^{-1}) r^{-j} = r^j r^{-k} r^{-j} = r^{-k}$. So $\operatorname{Cl}(r^k) = \lbrace r^k, r^{-k} \rbrace$.
+  - *Reflections conjugated by rotations.* $r^j (r^k s) r^{-j} = r^{j+k} (s r^{-j}) = r^{j+k} r^{j} s = r^{k + 2j} s$.
+  - *Reflections conjugated by $s$.* $s (r^k s) s^{-1} = s r^k = r^{-k} s$.
+
+  Exercise 2 assembles these into the classes of $D_n$. The script checks all three rules for $3 \le n \le 12$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 398
+  last: 406
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.zoo.dn

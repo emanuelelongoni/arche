@@ -1,0 +1,22 @@
+id: x.grp.foundations.subgroup-lattice.10
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 10.** The following argument claims that every non-trivial group $G$ has a maximal subgroup. Exactly one step is wrong. Which, and why? Give a group for which the conclusion fails.
+
+  > (1) Let $\mathcal{P}$ be the set of subgroups of $G$ other than $G$, ordered by inclusion. It is not empty, since $\lbrace e \rbrace \in \mathcal{P}$.
+  > (2) Let $\mathcal{C}$ be a non-empty chain in $\mathcal{P}$, and $U$ the union of its members.
+  > (3) $U$ is a subgroup of $G$, by the theorem on unions of chains of subgroups.
+  > (4) Each member of $\mathcal{C}$ is a proper subgroup, so it misses some element of $G$; hence $U$ misses some element of $G$, and $U \in \mathcal{P}$.
+  > (5) So every chain in $\mathcal{P}$ has an upper bound in $\mathcal{P}$ (the empty chain has $\lbrace e \rbrace$), and by Zorn's lemma $\mathcal{P}$ has a maximal element $M$.
+  > (6) $M$ is a maximal subgroup of $G$: it is proper, and a subgroup strictly between $M$ and $G$ would be a member of $\mathcal{P}$ above $M$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 803
+  last: 827
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,37 @@
+id: x.grp.extensions.factor-sets.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  $N(A) \le A^Q$ always ([[grp.extensions.h2-of-cyclic]]). For the reverse inclusion let $a \in A^Q$. Every $t^k$ fixes $a$, so $N(a) = a + a + \cdots + a = na$. Since $\gcd(n, |A|) = 1$, there are integers $\alpha, \beta$ with $\alpha n + \beta |A| = 1$. The order of every element of $A$ divides $|A|$ (Lagrange's theorem in the group $A$), so $|A|\, a = 0$, and
+
+  $$a = \alpha n a + \beta |A| a = n (\alpha a) .$$
+
+  $A^Q$ is a subgroup, so $\alpha a \in A^Q$, and then $N(\alpha a) = n (\alpha a) = a$. So $a \in N(A)$.
+
+  Hence $H^2(Q, A) \cong A^Q / N(A) = 0$ by [[grp.extensions.h2-of-cyclic]], so every extension with any action has class $0$ and splits by [[grp.extensions.split-iff-class-zero]].
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 513
+  last: 532
+solves: x.grp.extensions.factor-sets.05
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]]: from $1 = \alpha n + \beta |A|$, the element $a$ is $n$ times
+    an element of $A^Q$.'
+references:
+- grp.extensions.h2-of-cyclic
+- grp.extensions.order-kills-cohomology
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.extensions.split-iff-class-zero
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]]: from $1 = \alpha n + \beta |A|$, the element $a$ is $n$ times an element
+    of $A^Q$.'
+  related_uses:
+  - The same Bezout step, with the averaging map in place of the norm, gives $|Q|\, H^2(Q, A) = 0$ for
+    every finite $Q$ and so the abelian case of the Schur–Zassenhaus theorem ([[grp.extensions.order-kills-cohomology]],
+    [[grp.extensions.schur-zassenhaus-abelian-kernel]]); it also gives $k$-th roots in groups of order
+    prime to $k$ ([[grp.foundations.order-of-power]]).

@@ -1,0 +1,15 @@
+id: grp.linear.false-product-of-transvections-is-a-transvection.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $E_{12}(1) E_{21}(1)$ over $\mathbb{F}_2$, which is $r$ with rows $(0, 1)$, $(1, 1)$. It is not $I$, and $r^2 \ne I$ while $r^3 = I$, so it has order $3$; every transvection over $\mathbb{F}_2$ has order $2$ (part 4 of [[grp.linear.transvection-properties]]). Over any field the product has rows $(2, 1)$, $(1, 1)$ and trace $3$, while a transvection of $SL_2$ has trace $2$ (Exercise 4); $3 \ne 2$ in every field.
+
+  *Where the argument fails.* A product of two transvections fixes the vectors of the intersection of their two hyperplanes, which has dimension $n - 2$ when the hyperplanes differ; nothing forces it to fix a whole hyperplane. For $n = 2$ and distinct hyperplanes the intersection is only $\lbrace 0 \rbrace$, and the product above fixes no non-zero vector over $\mathbb{Q}$, where its eigenvalues are $(3 \pm \sqrt 5)/2$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 422
+  last: 430
+refutes: grp.linear.false-product-of-transvections-is-a-transvection
+references:
+- grp.linear.transvection-properties

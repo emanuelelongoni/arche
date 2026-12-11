@@ -1,0 +1,35 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $M_{16}$. (b) $D_4$, or $SD_{16}$. (c) None.
+
+  *(a)* $M_{16}$ is not abelian, $x$ has order $8$, and its involutions are $z = x^4$, $y$ and $zy$ ([[grp.pgroups.two-groups-of-maximal-class-data]] with $n = 4$). More generally every $M_{2^n}$ with $n \ge 4$ is an example. (The abelian group $C_8 \times C_2$ also has $3$ involutions, which is why "non-abelian" is part of the question.)
+
+  *(b)* $D_4$ has the involutions $x^2$ and the four reflections, and centre $\lbrace e, x^2 \rbrace$. $SD_{16}$ has $2^{n-2} + 1 = 5$ involutions and centre $\lbrace e, z \rbrace$. (For $n \ge 5$ the semidihedral group has $2^{n-2} + 1 \ge 9$ involutions.)
+
+  *(c)* A non-abelian group of order $16$ with an element of order $8$ has a cyclic subgroup of index $2$, so by [[grp.pgroups.cyclic-maximal-subgroup]] it is $D_8$, $Q_{16}$, $SD_{16}$ or $M_{16}$, with $9$, $1$, $5$ or $3$ involutions. None has $7$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 829
+  last: 852
+solves: x.grp.pgroups.cyclic-maximal-subgroup.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (b). For (c), none from the registry:
+    the solution quotes the classification and reads off the four counts.'
+references:
+- grp.classification.eg-order-16-families
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.order-16-invariants
+- grp.pgroups.two-groups-of-maximal-class-data
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (b). For (c), none from the registry: the solution
+    quotes the classification and reads off the four counts.'
+  related_uses:
+  - '[[grp.pgroups.order-16-invariants]]; [[grp.pgroups.counting-elements-of-order-p]], which explains
+    why every count here is odd; [[grp.classification.eg-order-16-families]].'

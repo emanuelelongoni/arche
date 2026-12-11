@@ -1,0 +1,36 @@
+id: x.grp.foundations.subgroup-lattice.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Facts about $\mu_{2^k}$.* The number $\zeta_k = \cos(2\pi/2^k) + i \sin(2\pi/2^k)$ has order $2^k$ ([[grp.foundations.eg-chain-of-roots-of-unity]]), so its powers $\zeta_k^0, \dots, \zeta_k^{2^k - 1}$ are $2^k$ different elements ([[grp.foundations.distinct-powers]]), all in $\mu_{2^k}$. The polynomial $z^{2^k} - 1$ has at most $2^k$ complex roots, so $\mu_{2^k}$ has exactly $2^k$ elements and equals $\langle \zeta_k \rangle$. Every element $z$ of $\mu_{2^\infty}$ satisfies $z^{2^k} = 1$ for some $k$, so its order divides $2^k$ and is a power of $2$. If $z$ has order $2^j$, then $z \in \mu_{2^j}$ and $\langle z \rangle$ has $2^j$ elements, so $\langle z \rangle = \mu_{2^j}$.
+
+  (a) Let $H$ be a subgroup. The orders of its elements are powers of $2$.
+
+  *If these orders are unbounded,* then for each $k$ there is $h \in H$ of order $2^j \ge 2^k$, and $H \supseteq \langle h \rangle = \mu_{2^j} \supseteq \mu_{2^k}$. So $H$ contains every $\mu_{2^k}$, and $H = \mu_{2^\infty}$.
+
+  *If they are bounded,* let $2^K$ be the largest order of an element of $H$, attained by $h$. Then $H \supseteq \langle h \rangle = \mu_{2^K}$. Every element of $H$ has order $2^j$ with $j \le K$, so it lies in $\mu_{2^j} \subseteq \mu_{2^K}$. So $H = \mu_{2^K}$.
+
+  (b) The $\mu_{2^k}$ increase with $k$, so all subgroups form the chain $\mu_1 \subsetneq \mu_2 \subsetneq \mu_4 \subsetneq \cdots \subsetneq \mu_{2^\infty}$; the inclusions are strict since $\mu_{2^k}$ has $2^k$ elements. Every proper subgroup is some $\mu_{2^k}$, which is finite. And no proper subgroup is maximal: $\mu_{2^k} \subsetneq \mu_{2^{k+1}} \subsetneq \mu_{2^\infty}$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 979
+  last: 1003
+solves: x.grp.foundations.subgroup-lattice.16
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: in the bounded case, an element of largest order.'
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.eg-chain-of-roots-of-unity
+- grp.foundations.false-every-group-has-maximal-subgroup
+- grp.foundations.false-infinite-group-infinite-proper-subgroup
+- grp.zoo.q-and-q-mod-z
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: in the bounded case, an element of largest order.'
+  related_uses:
+  - This is the Prüfer $2$-group of [[grp.zoo.q-and-q-mod-z]]; it is a second witness for [[grp.foundations.false-every-group-has-maximal-subgroup]]
+    and the witness of [[grp.foundations.false-infinite-group-infinite-proper-subgroup]]; Exercise 13(b)
+    uses (a).

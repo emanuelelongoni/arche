@@ -1,0 +1,27 @@
+id: x.grp.cosets.product-of-subgroups.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $g \in G$; we find $s \in S$ and $t \in T$ with $g = st$. Consider the set $g T^{-1} = \lbrace g t^{-1} : t \in T \rbrace$. The map $t \mapsto g t^{-1}$ is injective, because $g t^{-1} = g u^{-1}$ gives $t^{-1} = u^{-1}$ and so $t = u$; hence $|g T^{-1}| = |T|$. Now $S$ and $g T^{-1}$ are subsets of $G$ with $|S| + |gT^{-1}| > |G|$. If they were disjoint, their union would have $|S| + |T| > |G|$ elements, which is impossible. So some $s \in S$ equals $g t^{-1}$ for some $t \in T$, and then $g = st$. $\blacksquare$
+
+  (b) In $S_3$ take $S = T = A_3$, of order $3$. Then $|S| + |T| = 6 = |S_3|$, but $ST = A_3 A_3 = A_3 \ne S_3$. In general any subgroup $H$ of index $2$ gives $|H| + |H| = |G|$ and $HH = H \ne G$.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 637
+  last: 655
+solves: x.grp.cosets.product-of-subgroups.11
+techniques: []
+references:
+- grp.cosets.factorisation-criterion
+- grp.cosets.intersection-lower-bound
+- grp.cosets.lagrange
+annotations:
+  technique_note:
+  - None from the registry. The proof translates $T$ so that two large subsets of $G$ must overlap, a
+    pigeonhole count.
+  related_uses:
+  - 'For subgroups the hypothesis is very strong: if $|H| + |K| > |G|$ then one of them has more than
+    $|G|/2$ elements, and a subgroup with more than half the elements is the whole group by [[grp.cosets.lagrange]].
+    The useful forms for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.factorisation-criterion]],
+    which compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'

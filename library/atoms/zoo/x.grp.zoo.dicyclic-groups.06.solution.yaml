@@ -1,0 +1,26 @@
+id: x.grp.zoo.dicyclic-groups.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** S, Q, V, P, T. Lines R and U do not belong.
+
+  S gives the quotient of order $2$; Q uses it (in a group of order $2$ every square is the identity); V computes the order of the element $a^k$ that Q introduced; P translates V into divisibility, using $|a| = 2n$; T concludes. Each of Q, V, P, T refers to what the line before it produced, so no other order works.
+
+  Line R is false: the proof shows $b^2 \in \langle a \rangle \cap \langle b \rangle$ and $b^2 \ne e$. Line U assumes a relation that is not among the hypotheses, and even where it holds it is not needed: the conclusion $b^2 = a^n$ follows from the three orders alone.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 589
+  last: 614
+solves: x.grp.zoo.dicyclic-groups.06
+techniques: []
+references:
+- grp.classification.order-2p
+- grp.classification.order-8
+annotations:
+  technique_note:
+  - None from the registry. The proof is the fact that an index-$2$ subgroup contains all squares, followed
+    by the description of the elements of order $2$ in a cyclic group.
+  related_uses:
+  - The same first step (an outside element has a power inside a normal cyclic subgroup, and the possibilities
+    for that power are few) organises [[grp.classification.order-8]] and [[grp.classification.order-2p]].

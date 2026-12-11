@@ -1,0 +1,24 @@
+id: x.grp.homs.aut-of-cyclic.11
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 11.** Put the lines in order to prove: *if $n$ is divisible by two different odd primes $p$ and $q$, then $(\mathbb{Z}/n)^\times$ is not cyclic.* Two lines do not belong.
+
+  - (A) Write $n = p^a q^b m$ with $a, b \ge 1$ and $m$ coprime to $pq$.
+  - (B) By the decomposition theorem, $(\mathbb{Z}/n)^\times \cong (\mathbb{Z}/p^a)^\times \times (\mathbb{Z}/q^b)^\times \times (\mathbb{Z}/m)^\times$.
+  - (C) In each of the first two factors of the product in (B), the class of $-1$ has order $2$, since $p^a \ge 3$ and $q^b \ge 3$.
+  - (D) So $(-1, 1, 1)$ and $(1, -1, 1)$ are two different elements of order $2$ in the product in (B).
+  - (E) The isomorphism of (B) carries them back to two different elements of order $2$ in $(\mathbb{Z}/n)^\times$, while a cyclic group has at most one element of order $2$.
+  - (F) So $(\mathbb{Z}/n)^\times$ is not cyclic.
+  - (X) Since $p - 1$ and $q - 1$ are even, the orders of the first two factors are even, so $4$ divides $\varphi(n)$.
+  - (Y) A cyclic group of even order has no element of order $2$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 701
+  last: 725
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

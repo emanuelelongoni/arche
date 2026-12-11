@@ -1,0 +1,41 @@
+id: grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the fixed-point theorem: the meet of the pre-fixed points.**
+
+  *Idea.* Every fixed point is pre-fixed, so the least fixed point, if any, is the least pre-fixed point. The pre-fixed points are closed under infima, so their infimum is pre-fixed, and applying $f$ to it gives another pre-fixed point, below which it must lie.
+
+  *Statement 1.* $\mathrm{Pre}(f)$ is a subset of the complete lattice $L$, so $m = \bigwedge \mathrm{Pre}(f)$ exists. Let $x \in \mathrm{Pre}(f)$. Then $m \le x$, and $f$ is order-preserving, so $f(m) \le f(x) \le x$. So $f(m)$ is a lower bound of $\mathrm{Pre}(f)$, and therefore $f(m) \le m$. Applying $f$ gives $f(f(m)) \le f(m)$, which says $f(m) \in \mathrm{Pre}(f)$; since $m$ is a lower bound of $\mathrm{Pre}(f)$, $m \le f(m)$. With $f(m) \le m$, antisymmetry gives $f(m) = m$. Every fixed point $q$ satisfies $f(q) \le q$, so lies in $\mathrm{Pre}(f)$, and therefore $m \le q$.
+
+  *Statement 2.* The dual lattice $L^{\mathrm{op}}$ is complete, since suprema and infima exchange places, and $f$ is order-preserving on it, since $x \ge y$ implies $f(x) \ge f(y)$. The pre-fixed points of $f$ in $L^{\mathrm{op}}$ are the $x$ with $f(x) \ge x$, the post-fixed points in $L$, and the infimum in $L^{\mathrm{op}}$ is the supremum in $L$. So statement 1 for $L^{\mathrm{op}}$ is statement 2 for $L$.
+
+  *Statement 3.* Let $S \subseteq \mathrm{Fix}(f)$ and $s = \bigvee S$ in $L$. For $x \in S$, $x \le s$ gives $x = f(x) \le f(s)$; so $f(s)$ is an upper bound of $S$, and $s \le f(s)$.
+
+  Let $I = \lbrace y \in L : s \le y \rbrace$, with the order induced from $L$. Then $f$ maps $I$ into itself: if $s \le y$ then $s \le f(s) \le f(y)$. And $I$ is a complete lattice. By statement 1 of [[grp.order.complete-lattice]] it is enough that every subset $T$ of $I$ has an infimum in $I$. If $T = \varnothing$, the greatest element $\bigwedge \varnothing$ of $L$ lies in $I$ and is greatest in $I$. If $T \ne \varnothing$, then $s$ is a lower bound of $T$, so $s \le \bigwedge T$ (infimum in $L$), and $\bigwedge T \in I$; an infimum in $L$ that lies in $I$ is the infimum in $I$ ([[grp.order.false-supremum-independent-of-ambient]], dualised).
+
+  Apply statement 1 to $f$ restricted to $I$, an order-preserving map of the complete lattice $I$ to itself. It has a least fixed point $p$. Then $p \in \mathrm{Fix}(f)$ and $s \le p$, so $p$ is an upper bound of $S$ in $\mathrm{Fix}(f)$. If $q \in \mathrm{Fix}(f)$ is an upper bound of $S$, then $s \le q$, because $s$ is the least upper bound of $S$ in $L$; so $q$ is a fixed point of $f$ in $I$, and $p \le q$. So $p$ is the supremum of $S$ in $\mathrm{Fix}(f)$.
+
+  Every subset of $\mathrm{Fix}(f)$ therefore has a supremum in $\mathrm{Fix}(f)$, and by statement 2 of [[grp.order.complete-lattice]], $\mathrm{Fix}(f)$ is a complete lattice. $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 308
+  last: 327
+cited_uses:
+- atom: grp.order.complete-lattice
+  citation: '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
+- atom: grp.order.false-supremum-independent-of-ambient
+  citation: '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
+- atom: grp.order.order-preserving-map
+  citation: '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
+legacy_target: grp.order.knaster-tarski
+references:
+- grp.order.complete-lattice
+- grp.order.false-supremum-independent-of-ambient
+- grp.order.order-preserving-map
+annotations:
+  uses_note:
+  - '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
+  packaging:
+  - Direct; the fixed point is defined as an infimum and then shown to be fixed.

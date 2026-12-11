@@ -1,0 +1,50 @@
+id: x.grp.series.series-and-refinements.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $30$. (b) For instance $C_{30}$, $D_{15}$ and $S_3 \times C_5$; a fourth is $D_5 \times C_3$.
+
+  (a) By [[grp.series.order-from-factors]], $|G| = 2 \cdot 3 \cdot 5 = 30$.
+
+  (b) Each needs a series $G \ge G_1 \ge G_2 \ge 1$ with $|G_1| = 15$ and $|G_2| = 5$, each term normal in the one before.
+
+  Here $D_n$, for $n \ge 3$, is the group of the $2n$ symmetries of a regular $n$-gon ([[grp.zoo.dn]]): with $r$ the rotation by $2\pi/n$, of order $n$, and $s$ a reflection, its elements are the rotations $r^k$ and the reflections $r^j s$ for $0 \le j, k < n$, and $s r s^{-1} = r^{-1}$. The symmetric group $S_3$ is $D_3$, acting on the corners of a triangle. For groups $A$ and $B$, $A \times B$ is their direct product.
+
+  - $C_{30} = \langle x \rangle \ge \langle x^2 \rangle \ge \langle x^6 \rangle \ge 1$: the terms have orders $30, 15, 5, 1$, every subgroup is normal, and the factors are cyclic of orders $2, 3, 5$.
+  - $D_{15} \ge \langle r \rangle \ge \langle r^3 \rangle \ge 1$, where $r$ is a rotation of order $15$: $\langle r \rangle$ has index $2$, and $\langle r^3 \rangle$, of order $5$, is normal in the abelian group $\langle r \rangle$. Factors of orders $2, 3, 5$.
+  - $S_3 \times C_5 \ge A_3 \times C_5 \ge 1 \times C_5 \ge 1$: $A_3 \times C_5$ has index $2$; $1 \times C_5$ is normal in the abelian group $A_3 \times C_5$. Factors of orders $2, 3, 5$.
+  - $D_5 \times C_3 \ge \langle r \rangle \times C_3 \ge \langle r \rangle \times 1 \ge 1$, where $r$ is a rotation of order $5$: index $2$, then a subgroup of an abelian group, with factors of orders $2, 3, 5$.
+
+  All factors have prime order, so they are $C_2, C_3, C_5$ in that order.
+
+  To tell them apart, compute the centres. $C_{30}$ is abelian, with centre of order $30$.
+
+  *$Z(D_n) = 1$ for odd $n \ge 3$.* From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = r^{-k}$, and so $r (r^j s) r^{-1} = r^{j+1} (s r^{-1} s^{-1}) s = r^{j+1} r s = r^{j+2} s$. A rotation $r^k$ commutes with $s$ only if $r^k = s r^k s^{-1} = r^{-k}$, that is $r^{2k} = e$; then $n$ divides $2k$, and since $n$ is odd it divides $k$, so $r^k = e$. A reflection $r^j s$ does not commute with $r$, because $r (r^j s) r^{-1} = r^{j+2} s$, and $r^{j+2} s = r^j s$ would give $r^2 = e$, which is false since $r$ has order $n \ge 3$. So no element other than $e$ is central. This gives $Z(D_{15}) = Z(D_5) = 1$, and $Z(S_3) = Z(D_3) = 1$.
+
+  *The centre of a direct product.* An element $(a, b)$ of $A \times B$ is central exactly when it commutes with every $(x, e)$ and every $(e, y)$, since these generate $A \times B$, that is exactly when $a \in Z(A)$ and $b \in Z(B)$; so $Z(A \times B) = Z(A) \times Z(B)$ ([[grp.products.centre-of-product]]). Hence $Z(S_3 \times C_5) = 1 \times C_5$ has order $5$, and $Z(D_5 \times C_3) = 1 \times C_3$ has order $3$.
+
+  The centres have orders $30$, $1$, $5$ and $3$. An isomorphism carries centre onto centre, so the four groups are pairwise non-isomorphic.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 533
+  last: 570
+solves: x.grp.series.series-and-refinements.04
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-30
+- grp.classification.order-8
+- grp.products.centre-of-product
+- grp.series.order-from-factors
+- grp.zoo.dn
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - 'A remark looking ahead, not used here: there are exactly four groups of order $30$ ([[grp.classification.order-30]]),
+    and these are they; so every group of order $30$ has such a series. Telling groups apart by an invariant
+    such as the centre or the orders of elements is the last step of every small classification, for instance
+    [[grp.classification.order-8]].'

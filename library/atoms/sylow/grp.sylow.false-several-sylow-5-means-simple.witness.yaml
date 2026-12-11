@@ -1,0 +1,17 @@
+id: grp.sylow.false-several-sylow-5-means-simple.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  The smallest is of order $55$. Let $G$ be the group of maps $x \mapsto ax + b$ of $\mathbb{Z}/11$ with $a \in \lbrace 1, 3, 4, 5, 9 \rbrace$, the squares modulo $11$, which form a subgroup of order $5$ of the units. It has order $55$. A map with $a \ne 1$ fixes exactly one residue and has order $5$, so the subgroups of order $5$ are the eleven stabilisers of points and $n_5 = 11$. But the translations $x \mapsto x + b$ form a normal subgroup of order $11$, so $G$ is not simple. Another witness is $S_5$, with $n_5 = 6$ and the normal subgroup $A_5$.
+
+  No smaller order works: if $5$ divides $|G| < 55$ and $|G| \ne 30$, then the divisors of $|G|/5^a$ that are $1$ modulo $5$ reduce to $1$, and for $|G| = 30$ the theorem on order $30$ gives $n_5 = 1$ ([[grp.sylow.order-30]]).
+
+  *Where the argument fails.* In order $55$ the normal subgroup $N$ of order $11$ has order prime to $5$, and Step 3 of the proof for order $60$ lifts the subgroup of order $5$ of $G/N$ to a subgroup of order $5 \cdot 11 = 55$, which is all of $G$ and gives no contradiction. In order $60$ this could not happen because the only normal subgroup of order prime to $5$ with quotient of order $5$ would have order $12$, and Step 2 replaced it by a smaller one; a group of order $11$ has no smaller normal subgroup to pass to.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 352
+  last: 362
+refutes: grp.sylow.false-several-sylow-5-means-simple
+references:
+- grp.sylow.order-30

@@ -1,0 +1,23 @@
+id: grp.abelian.eg-q-has-no-basis
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the rationals have no basis, though every finitely generated subgroup has one).** Let $\mathbb{Q}$ be the additive group of rational numbers ([[grp.zoo.q-and-q-mod-z]]). It has no element of finite order other than $0$, and still it is not free abelian. Suppose $B$ were a basis. Sort by its size.
+
+  - *$B$ empty.* Then $B$ generates only $\lbrace 0 \rbrace \ne \mathbb{Q}$.
+  - *$B = \lbrace x \rbrace$ with $x = a/b$, $a \ne 0$, $b > 0$.* Then $B$ generates $\lbrace kx : k \in \mathbb{Z} \rbrace$. The rational $x/2$ is not in it: $kx = x/2$ with $x \ne 0$ forces $k = \tfrac12$.
+  - *$B$ has two distinct elements $x = a/b$ and $y = c/d$*, both non-zero since a basis does not contain $0$, with $b, d > 0$. Then $(bc)x - (ad)y = ac - ac = 0$, and $bc \ne 0 \ne ad$, so $B$ is not independent.
+
+  So $\mathbb{Q}$ has no basis. In the language of Proof B of the rank theorem, the largest independent subsets of $\mathbb{Q}$ have one element, and none of them generates.
+
+  On the other hand, every finitely generated subgroup of $\mathbb{Q}$ is free abelian of rank at most $1$. Let $x_1 = a_1/b_1, \dots, x_k = a_k/b_k$ with $b_i > 0$ and put $N = b_1 b_2 \cdots b_k$. Each $x_i$ is an integer multiple of $1/N$, so $\langle x_1, \dots, x_k \rangle$ is a subgroup of the cyclic group $\langle 1/N \rangle$, hence cyclic ([[grp.foundations.subgroups-of-cyclic]]); a cyclic subgroup of $\mathbb{Q}$ is $\lbrace 0 \rbrace$ or infinite cyclic, so it is free of rank $0$ or $1$. For instance $\tfrac23 = \tfrac{8}{12}$ and $\tfrac54 = \tfrac{15}{12}$, and $2 \cdot \tfrac23 - \tfrac54 = \tfrac{1}{12}$, so $\langle \tfrac23, \tfrac54 \rangle = \langle \tfrac{1}{12} \rangle$. So "every finitely generated subgroup is free" does not make a group free; this is the theme of [[grp.abelian.false-torsion-free-is-free]] and of the lesson on groups that are not sums of cyclic groups ([[grp.abelian.q-not-sum-of-cyclics]]).
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 323
+  last: 333
+references:
+- grp.abelian.false-torsion-free-is-free
+- grp.abelian.q-not-sum-of-cyclics
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.q-and-q-mod-z

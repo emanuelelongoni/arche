@@ -1,0 +1,17 @@
+id: grp.foundations.false-maximal-subgroups-same-order.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ of order $2$ and the subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of order $3$ are both maximal: by the list of subgroups of $S_3$ ([[grp.foundations.eg-subgroups-of-small-groups]]), the only subgroup properly containing either of them is $S_3$. In $\mathbb{Z}/6$ the subgroups $\lbrace 0, 3 \rbrace$ and $\lbrace 0, 2, 4 \rbrace$ are both maximal, by the list of subgroups of $\mathbb{Z}/6$ given there.
+
+  No group of order less than $6$ is a witness. A group of prime order $p$ ($2$, $3$ or $5$) has only the subgroups $\lbrace e \rbrace$ and itself, as in the previous false statement, so its only maximal subgroup is $\lbrace e \rbrace$. A group of order $4$ is cyclic, with the single maximal subgroup of order $2$ found in the pair, or is $V_4$, whose maximal subgroups all have order $2$ (previous false statement). The trivial group has none.
+
+  *Where the argument fails.* Maximality says that nothing lies between $M$ and $G$, which is a statement about the lattice above $M$, not about the size of $M$. Different maximal subgroups can sit under $G$ in different ways.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 531
+  last: 541
+refutes: grp.foundations.false-maximal-subgroups-same-order
+references:
+- grp.foundations.eg-subgroups-of-small-groups

@@ -1,0 +1,19 @@
+id: grp.cosets.permutable-subgroups
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Definition and theorem (permuting and permutable subgroups).** Let $H, K \le G$.
+
+  1. If $hK = Kh$ for every $h \in H$, then $H$ and $K$ permute. The hypothesis $hK = Kh$ holds when every element of $H$ commutes with every element of $K$, and when $K \trianglelefteq G$. When instead $H \trianglelefteq G$, the hypothesis may fail, but the same argument with the letters exchanged ($kH = Hk$ for every $k \in K$) still gives $HK = KH$.
+  2. A subgroup $H$ of $G$ is **permutable** in $G$ (some authors say *quasinormal*) if it permutes with every subgroup of $G$. By part 1, every normal subgroup is permutable. The converse is false ([[grp.cosets.false-permutable-is-normal]]).
+  3. To test whether $H$ is permutable it is enough to test the cyclic subgroups: if $H \langle k \rangle = \langle k \rangle H$ for every $k \in G$, then $HK = KH$ for every $K \le G$.
+
+  The condition in part 1 is sufficient and not necessary, in either direction. In $S_4$ let $D$ be the symmetries of the square with corners $1, 2, 3, 4$ in order, of order $8$, and $S$ the permutations fixing $4$; then $S_4 = DS = SD$ ([[grp.cosets.eg-factorisations-of-s4]]), so $D$ and $S$ permute. But $(1\,2\,3\,4) S$ is the set of permutations sending $4$ to $1$, while $S (1\,2\,3\,4)$ is the set of those sending $3$ to $4$; and $(1\,2) D \ne D (1\,2)$, since $(1\,2)(1\,3)(1\,2)^{-1} = (2\,3) \notin D$ shows $(1\,2) D (1\,2)^{-1} \ne D$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 194
+  last: 202
+references:
+- grp.cosets.eg-factorisations-of-s4
+- grp.cosets.false-permutable-is-normal

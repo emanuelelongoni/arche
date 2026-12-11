@@ -1,0 +1,25 @@
+id: grp.series.indecomposability-criteria.proof-both-factors-lie-in-the-one-maximal-normal-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 3: both factors would lie in the one maximal normal subgroup.**
+
+  *Idea.* In a finite group every normal subgroup other than the whole group lies in a maximal normal subgroup. If there is only one of those, it contains every such normal subgroup, so two of them cannot multiply to the whole group.
+
+  Let $G$ be finite with exactly one maximal normal subgroup $M$, and suppose $G = HK$ with $H$ and $K$ normal subgroups of $G$, both different from $G$. By part 2 of [[grp.homs.maximal-normal-subgroup]], $H$ lies in a maximal normal subgroup of $G$, which can only be $M$; likewise $K \le M$. Then $G = HK \le M \ne G$, a contradiction. In a decomposition $G = H \times K$ with $H \ne 1 \ne K$, neither factor is $G$ (if $H = G$ then $K = K \cap H = 1$), so no such decomposition exists. A group with a maximal normal subgroup is not trivial. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 385
+  last: 396
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.maximal-normal-subgroup]], part 2.'
+legacy_target: grp.series.indecomposability-criteria
+references:
+- grp.homs.maximal-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.maximal-normal-subgroup]], part 2.'
+  packaging:
+  - Contradiction.

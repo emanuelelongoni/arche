@@ -1,0 +1,29 @@
+id: grp.products.crt.proof-bezout-idempotents
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof C of (1) implies (2): an explicit inverse.**
+
+  *Idea.* From $um + vn = 1$, the integer $vn$ is $1$ modulo $m$ and $0$ modulo $n$, and $um$ is the other way round. These two integers let one build a residue with any prescribed pair of reductions.
+
+  Let $\gcd(m, n) = 1$ and choose integers $u, v$ with $um + vn = 1$ (Bezout). Put $\varepsilon_1 = vn$ and $\varepsilon_2 = um$. Then $\varepsilon_1 = 1 - um \equiv 1 \pmod m$ and $\varepsilon_1 \equiv 0 \pmod n$; likewise $\varepsilon_2 \equiv 0 \pmod m$ and $\varepsilon_2 = 1 - vn \equiv 1 \pmod n$.
+
+  Define $\psi : \mathbb{Z}/m \times \mathbb{Z}/n \to \mathbb{Z}/mn$ by $\psi(a \bmod m,\ b \bmod n) = (a \varepsilon_1 + b \varepsilon_2) \bmod mn$. It is well defined: replacing $a$ by $a + m$ adds $m \varepsilon_1 = mvn$, a multiple of $mn$, and replacing $b$ by $b + n$ adds $n \varepsilon_2 = num$, also a multiple of $mn$.
+
+  Then $\theta(\psi(a, b)) = (a \varepsilon_1 + b \varepsilon_2 \bmod m,\ a \varepsilon_1 + b \varepsilon_2 \bmod n) = (a \bmod m,\ b \bmod n)$ by the congruences for $\varepsilon_1, \varepsilon_2$. And $\psi(\theta(x)) = x \varepsilon_1 + x \varepsilon_2 = x(vn + um) = x$ modulo $mn$. So $\psi$ is a two-sided inverse of $\theta$, and the homomorphism $\theta$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 240
+  last: 253
+cited_uses:
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.lattice-of-z]] (Bezout''s identity) and part (a).'
+legacy_target: grp.products.crt
+references:
+- grp.foundations.lattice-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.lattice-of-z]] (Bezout''s identity) and part (a).'
+  packaging:
+  - 'Direct: an explicit inverse.'

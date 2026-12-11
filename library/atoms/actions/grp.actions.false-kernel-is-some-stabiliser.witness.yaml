@@ -1,0 +1,18 @@
+id: grp.actions.false-kernel-is-some-stabiliser.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The group $W = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ (a different subgroup of $S_4$ from the one called $V$ in Exercise 9), acting on the set with elements $1, 2, 3, 4$. The stabilisers of $1$ and $2$ are $\lbrace e, (3\,4) \rbrace$, those of $3$ and $4$ are $\lbrace e, (1\,2) \rbrace$, and the kernel, their intersection, is $\lbrace e \rbrace$, which is neither.
+
+  No smaller group will do, and this group needs four points (a larger group can need fewer: $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$ is a witness, since its stabilisers are its three subgroups of order $2$, none inside another, and its kernel is $\lbrace e \rbrace$). The kernel is the stabiliser of some point exactly when one stabiliser lies inside all the others: if $G_x \subseteq G_y$ for every $y$, the intersection of the stabilisers is $G_x$; conversely, if the kernel is $G_x$, then $G_x$ lies inside every $G_y$, because the kernel does. So a witness needs stabilisers no one of which lies inside all the others. In particular no stabiliser is $\lbrace e \rbrace$, which lies inside every subgroup, and not every stabiliser is $G$. A group of order $1$, $2$ or $3$ has no subgroups other than itself and $\lbrace e \rbrace$, by Lagrange's theorem ([[grp.cosets.lagrange]]), so it has no witness. In a group of order $4$, every stabiliser of a witness has order $2$ or $4$; if only one subgroup of order $2$ occurred among them, it would lie inside every stabiliser. So a witness needs two different stabilisers of order $2$. The cyclic group of order $4$ has only one subgroup of order $2$, so the group is not cyclic. By Lagrange's theorem the order of each element divides $4$, and no element has order $4$, since the group is not cyclic; so every element other than $e$ has order $2$. Then every element is its own inverse, and the group is abelian: $gh = (gh)^{-1} = h^{-1} g^{-1} = hg$. (It is the Klein four-group, [[grp.zoo.v4]].) Now let a point $x$ have stabiliser $S$ of order $2$, and take $g \notin S$, so that $g \cdot x \ne x$. Since the group is abelian, for every $h$ we have $h \cdot (g \cdot x) = (hg) \cdot x = (gh) \cdot x = g \cdot (h \cdot x)$, and acting by $g^{-1}$ shows that this equals $g \cdot x$ exactly when $h \cdot x = x$. So $g \cdot x$ also has stabiliser $S$. Each of the two different stabilisers of order $2$ therefore belongs to at least two points, the four points are different because a point has only one stabiliser, and the set has at least $4$ points.
+
+  *Where the argument fails.* An intersection of subgroups is one of them only when one of them lies inside all the others. Here the two stabilisers $\lbrace e, (3\,4) \rbrace$ and $\lbrace e, (1\,2) \rbrace$ are not nested.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 294
+  last: 304
+refutes: grp.actions.false-kernel-is-some-stabiliser
+references:
+- grp.cosets.lagrange
+- grp.zoo.v4

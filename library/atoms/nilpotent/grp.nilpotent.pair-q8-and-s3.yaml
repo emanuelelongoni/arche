@@ -1,0 +1,34 @@
+id: grp.nilpotent.pair-q8-and-s3
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Two non-abelian groups, each with an abelian normal subgroup and an abelian quotient.**
+
+  *Case 1: the quaternion group.* $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and $-1$ commuting with everything. The centre is $Z(Q_8) = \lbrace \pm 1 \rbrace$: each of $\pm i, \pm j, \pm k$ fails to commute with one of $i, j$. The quotient $Q_8 / \lbrace \pm 1 \rbrace$ has four elements, the cosets $\lbrace \pm 1 \rbrace, \lbrace \pm i \rbrace, \lbrace \pm j \rbrace, \lbrace \pm k \rbrace$, and each squares to the identity coset, so it is the Klein four-group $V_4$, which is abelian.
+
+  - *Climbing up.* $Z_1 = \lbrace \pm 1 \rbrace$. The quotient $Q_8/Z_1$ is abelian, so its centre is all of it, and $Z_2 = Q_8$.
+  - *Coming down.* $[i, j] = i^{-1} j^{-1} i j = (-i)(-j)(ij) = (ij)(ij) = k^2 = -1$. Every commutator lies in $\lbrace \pm 1 \rbrace$, because the quotient by it is abelian; so $\gamma_2 = \lbrace \pm 1 \rbrace$. Then $\gamma_3 = [\lbrace \pm 1 \rbrace, Q_8] = \lbrace 1 \rbrace$, because $-1$ is central.
+
+  So $\lbrace 1 \rbrace < \lbrace \pm 1 \rbrace < Q_8$ is a central series of length $2$, and it is both the upper and the lower series.
+
+  *Case 2: the symmetric group on three points.* $S_3$ has the normal subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, which is abelian, and $S_3/A_3$ has order $2$, so it is abelian. The centre is trivial: a transposition commutes only with $e$ and itself, and a $3$-cycle only with its powers.
+
+  - *Climbing up.* $Z_1 = Z(S_3) = \lbrace e \rbrace$, so $Z_2/Z_1 = Z(S_3/\lbrace e \rbrace)$ is trivial again, and the upper series never leaves $\lbrace e \rbrace$. In fact no central series starts: if $G_0 = \lbrace e \rbrace$ and $[G_1, S_3] \le G_0$ then every element of $G_1$ is central, so $G_1 = \lbrace e \rbrace$; the same argument gives $G_2 = \lbrace e \rbrace$, and so on.
+  - *Coming down.* $[(1\,2), (1\,2\,3)] = (1\,2)(1\,3\,2)(1\,2)(1\,2\,3) = (1\,3\,2)$, so $\gamma_2$ contains a $3$-cycle, and $\gamma_2 \le A_3$ because $S_3/A_3$ is abelian; so $\gamma_2 = A_3$. Then $\gamma_3 = [A_3, S_3]$ contains $[(1\,2\,3), (1\,2)] = (1\,2\,3)$, so $\gamma_3 = A_3$, and the lower series stays at $A_3$ for ever.
+
+  **Prompt.** Both groups have an abelian normal subgroup with abelian quotient: $\lbrace \pm 1 \rbrace$ in $Q_8$, $A_3$ in $S_3$. Yet in one the two series meet in two steps and in the other they never move past $\lbrace e \rbrace$ and $A_3$. What does $\lbrace \pm 1 \rbrace$ have, as a subgroup of $Q_8$, that $A_3$ lacks as a subgroup of $S_3$? What does that suggest a definition should ask of each layer of a series?
+
+  <details>
+  <summary>What the two cases share, and where they part</summary>
+
+  Both groups are built from two abelian layers, so both are solvable. The difference is the position of the lower layer. In $Q_8$ the subgroup $\lbrace \pm 1 \rbrace$ is *central*: it commutes with the whole group, so commutators with it vanish, and both series pass through it in one step. In $S_3$ the subgroup $A_3$ is abelian but not central: commuting it with $S_3$ gives $A_3$ back, and the centre, where an upper series must start, is trivial.
+
+  So the useful demand on a layer $G_{i+1}/G_i$ is not that it be abelian but that it be central in $G/G_i$, which is the definition of a central series. A group with such a series is called nilpotent. $Q_8$ is nilpotent of class $2$; $S_3$ is solvable and not nilpotent.
+
+  </details>
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 112
+  last: 137
+references: []

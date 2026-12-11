@@ -1,0 +1,43 @@
+id: grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the size of $G[n]$ and $G^n$.**
+
+  *Idea.* The $n$-th power map acts on each factor separately, and in a cyclic group of order $N$ the equation $x^n = e$ has $\gcd(n, N)$ solutions.
+
+  *One cyclic factor.* Let $Z = \langle z \rangle$ have order $N$, and put $d = \gcd(n, N)$, $N = d N'$ and $n = d n'$, so that $N'$ and $n'$ are coprime. The elements of $Z$ are $z^a$ with $0 \le a < N$. By [[grp.foundations.order-of-element]], $(z^a)^n = z^{an} = e$ exactly when $N$ divides $an$, that is when $N'$ divides $a n'$, that is when $N'$ divides $a$, because $N'$ is coprime to $n'$. The multiples of $N'$ in the range $0 \le a < N$ are $0, N', 2N', \dots, (d-1)N'$. So $|Z[n]| = d$. By [[grp.abelian.power-and-torsion-subgroups]], $|Z^n| = |Z| / |Z[n]| = N / d$.
+
+  *The product.* Each $g \in G$ is $z_1 \cdots z_s$ with $z_i \in Z_i$, in exactly one way. Since $G$ is abelian, $g^n = z_1^n \cdots z_s^n$ with $z_i^n \in Z_i$. The identity is $e \cdots e$, and expressions are unique, so $g^n = e$ exactly when every $z_i^n = e$. Hence $G[n]$ is the set of products $z_1 \cdots z_s$ with $z_i \in Z_i[n]$. Such a product determines its factors, because it determines them as an element of $G$; so $G[n]$ is the internal direct product of the $Z_i[n]$ and $|G[n]| = \prod_i |Z_i[n]| = \prod_i \gcd(n, n_i)$. In the same way, $G^n$ is the set of products $z_1^n \cdots z_s^n$, that is the set of products of one element from each $Z_i^n$; these subgroups lie in the $Z_i$, so the expressions are unique, and $|G^n| = \prod_i n_i / \gcd(n, n_i)$.
+
+  *The quotient of consecutive counts.* Let every $n_i$ be a prime power. If $n_i = p^{f}$ then $\gcd(p^k, n_i) = p^{\min(k, f)}$, and if $n_i$ is a power of a prime other than $p$ then $\gcd(p^k, n_i) = 1$. So
+
+  $$\frac{|G[p^k]|}{|G[p^{k-1}]|} = p^{\sum (\min(k, f_i) - \min(k - 1, f_i))},$$
+
+  the sum running over the $i$ with $n_i = p^{f_i}$. A term is $1$ if $f_i \ge k$, since then the two minima are $k$ and $k - 1$, and $0$ if $f_i \le k - 1$, since then both minima are $f_i$. So the exponent is $c_k$. $\blacksquare$
+
+
+  No proof by a different idea is given. The count in one cyclic factor can also be had from [[grp.foundations.subgroups-of-cyclic]], since $Z[n]$ is the subgroup of order $\gcd(n, N)$, but that is the same computation.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 183
+  last: 202
+cited_uses:
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
+legacy_target: grp.abelian.size-of-killed-subgroup
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.foundations.order-of-element
+- grp.foundations.subgroups-of-cyclic
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - 'Direct: compute in one factor, then multiply.'

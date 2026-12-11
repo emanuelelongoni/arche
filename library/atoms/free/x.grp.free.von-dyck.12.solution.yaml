@@ -1,0 +1,43 @@
+id: x.grp.free.von-dyck.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $G_1 / G_1' \cong V_4$ and $G_2 / G_2' \cong C_4$. (b) No.
+
+  By statement 3 of [[grp.free.homs-out-of-a-presentation]], add the commutator $a b a^{-1} b^{-1}$ to each set of relators; in the resulting groups $ab = ba$.
+
+  (a) *$G_1$.* With $ab = ba$: $baba = a^2 b^2 = a^2$, so $a^2 = e$; and $b^2 = e$. The four words $a^i b^j$, $i, j \in \lbrace 0, 1 \rbrace$, are normal forms. In $C_2 \times C_2$, with $C_2 = \langle y \rangle$, the assignment $a \mapsto (y, e)$, $b \mapsto (e, y)$ satisfies all four relators and gives the four words different values, so the quotient is $C_2 \times C_2 \cong V_4$ ([[grp.free.presentation-recognition]]).
+
+  *$G_2$.* With $ab = ba$: $b a b^{-1} a = a^2$, so $a^2 = e$; then $a^3 b^{-2} = a b^{-2}$, so $a = b^2$. Every word therefore becomes a power of $b$, and $b^4 = a^2 = e$, so the four words $b^k$, $0 \le k < 4$, are normal forms. In $C_4 = \langle z \rangle$ put $a \mapsto z^2$, $b \mapsto z$: then $a^6 \mapsto z^{12} = e$, $a^3 b^{-2} \mapsto z^6 z^{-2} = e$, $b a b^{-1} a \mapsto z^4 = e$, and the commutator goes to $e$; the four values $z^k$ are different. So the quotient is $C_4$.
+
+  (b) An isomorphism $G_1 \to G_2$ would carry $G_1'$ onto $G_2'$ (it carries commutators to commutators) and so induce an isomorphism $G_1/G_1' \cong G_2/G_2'$. But $V_4 \not\cong C_4$: $C_4$ has an element of order $4$ and $V_4$ has none. So $G_1 \not\cong G_2$.
+
+  Both groups have $12$ elements, $G_1 \cong D_6$ by [[grp.free.dihedral-presentation]] and $G_2$ is the dicyclic group of order $12$ ([[grp.free.dicyclic-presentation]]); the count of normal forms $a^i b^j$ is $12$ for each, so counting alone could not separate them.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 801
+  last: 828
+solves: x.grp.free.von-dyck.12
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.abelianise]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.free.dicyclic-presentation
+- grp.free.dihedral-presentation
+- grp.free.eg-largest-abelian-quotients
+- grp.free.homs-out-of-a-presentation
+- grp.free.positive-deficiency-infinite
+- grp.free.presentation-recognition
+- grp.free.tietze
+- tech.abelianise
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.free.eg-largest-abelian-quotients]]; the largest abelian quotient is the first invariant computed
+    in [[grp.free.tietze]] to tell presentations apart, and [[grp.free.positive-deficiency-infinite]]
+    uses the same linear system over $\mathbb{Q}$.'

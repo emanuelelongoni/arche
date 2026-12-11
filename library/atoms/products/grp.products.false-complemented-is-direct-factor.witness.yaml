@@ -1,0 +1,15 @@
+id: grp.products.false-complemented-is-direct-factor.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $A_3$ in $S_3$ is complemented by $\langle (1\,2) \rangle$. It is not a direct factor: if $S_3$ were the internal direct product of $A_3$ and a subgroup $K$, then $S_3 \cong C_3 \times C_2$ would be abelian, which it is not. Equivalently, none of the three complements is normal, since they are conjugate to one another.
+
+  *Where the argument fails.* From $G = N \rtimes H$ one wants the coordinate $nh \mapsto n$ to be a homomorphism; it is one exactly when every element of $H$ commutes with every element of $N$ (Exercise 18). By [[grp.products.retraction-gives-direct-factor]] what is needed is a retraction onto $N$, and $S_3$ has none onto $A_3$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 484
+  last: 492
+refutes: grp.products.false-complemented-is-direct-factor
+references:
+- grp.products.retraction-gives-direct-factor

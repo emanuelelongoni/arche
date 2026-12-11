@@ -1,0 +1,38 @@
+id: x.grp.linear.centres-and-projective-groups.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) The matrices with rows $(a, b)$ and $(0, a)$ with $a \ne 0$; order $q(q - 1)$. (b) The matrices $aI + bJ$, where $J$ is the matrix with every entry $1$, $a, b \in F$, $a \ne 0$ and $a + nb \ne 0$ (with $n$ read as the element $n \cdot 1$ of $F$). (c) $(q - 1)^2$ if $p$ does not divide $n$, and $q(q - 1)$ if $p$ divides $n$; for $GL_3(\mathbb{F}_2)$ the set is $\lbrace I \rbrace$, and for $GL_3(\mathbb{F}_3)$ it has $6$ elements.
+
+  **Marking.** The answers to (a) and (b) are sets, and the rule accepts any description of the same set, not only the one above: for example $\lbrace aI + b\, e_{12} : a \ne 0 \rbrace$ in (a), or in (b) the matrices with every diagonal entry $s$ and every other entry $b$, with $s \ne b$ and $s + (n - 1)b \ne 0$, or $sI + b(J - I)$ with the same conditions. A description is tested by rewriting each matrix it allows in the form $aI + bJ$ (in (a), in the form with rows $(a, b)$ and $(0, a)$) and comparing the conditions; for small $q$ the two sets can also be listed and compared. The formula in (c) may be given in any equivalent form, and the two values must be $1$ and $6$.
+
+  (a) The computation of $Au$ and $uA$ in the pair, which holds over any field, shows that $A$ commutes with $E_{12}(1)$ exactly when its $(2,1)$ entry is $0$ and its two diagonal entries are equal. Such a matrix has determinant $a^2$, so it is invertible exactly when $a \ne 0$: $q - 1$ choices of $a$ and $q$ of $b$.
+
+  (b) For any matrix $A = (a_{ij})$, $P_w A P_w^{-1} e_{w(j)} = P_w A e_j = P_w \sum_i a_{ij} e_i = \sum_i a_{ij} e_{w(i)}$, so the entry of $P_w A P_w^{-1}$ in position $(w(i), w(j))$ is $a_{ij}$. So $A$ commutes with every $P_w$ exactly when $a_{w(i)w(j)} = a_{ij}$ for all $w$, $i$, $j$. For any $i$ and $k$ some permutation sends $i$ to $k$, so all diagonal entries are equal, say to $s$; for any two ordered pairs $(i, j)$ and $(k, l)$ of distinct indices some permutation sends $i$ to $k$ and $j$ to $l$, so all off-diagonal entries are equal, say to $b$. Then $A = (s - b)I + bJ$; put $a = s - b$. Conversely every $aI + bJ$ satisfies the condition. It remains to see which are invertible. Add rows $2, \dots, n$ to row $1$: row $1$ becomes $a + nb$ times the row of ones. Take out the factor $a + nb$, then subtract $b$ times the new row $1$ from each other row; row $k$ becomes $a$ times the $k$-th standard row. The result is triangular with diagonal $1, a, \dots, a$, so
+
+  $$\det(aI + bJ) = (a + nb)\,a^{n-1},$$
+
+  since the determinant is linear in each row (which allows the factor $a + nb$ to be taken out of row $1$) and is unchanged by adding a multiple of one row to another. So $aI + bJ$ is invertible exactly when $a \ne 0$ and $a + nb \ne 0$.
+
+  (c) Different pairs $(a, b)$ give different matrices, since $b$ is the $(1, 2)$ entry and $a + b$ the $(1, 1)$ entry. Choose $a \ne 0$ in $q - 1$ ways. If $p$ divides $n$, then $n = 0$ in $\mathbb{F}_q$ and $a + nb = a \ne 0$ for all $q$ values of $b$. Otherwise $a + nb = 0$ for exactly one $b$, leaving $q - 1$. For $n = 3$, $q = 2$: $3 = 1$ in $\mathbb{F}_2$, so $(2 - 1)^2 = 1$, and the only element is $I$ (indeed $I + J$, with zeros on the diagonal and ones elsewhere, has determinant $(1 + 3)\cdot 1 = 0$ in $\mathbb{F}_2$). For $n = 3$, $q = 3$: $3 = 0$, so $3 \cdot 2 = 6$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 508
+  last: 535
+solves: x.grp.linear.centres-and-projective-groups.06
+techniques: []
+references:
+- grp.linear.conjugacy-classes-of-gl2
+- x.grp.linear.gl-and-sl.06
+annotations:
+  technique_note:
+  - None from the registry. Both centralisers are computed from the definition, entry by entry.
+  related_uses:
+  - 'The order in (a) gives the size $|GL_2(\mathbb{F}_q)|/(q(q - 1)) = q^2 - 1$ of the conjugacy class
+    of a transvection in [[grp.linear.conjugacy-classes-of-gl2]]. The centraliser of one diagonal matrix
+    with pairwise distinct entries, which is $T_n(F)$, was found in [[x.grp.linear.gl-and-sl.06]]. Part
+    (b) is a first case of a general rule: the matrices commuting with a group of permutation matrices
+    are the combinations of the $0$-$1$ matrices of its orbits on ordered pairs of indices. $S_n$ has
+    two such orbits, the pairs $(i, i)$ and the pairs $(i, j)$ with $i \ne j$, whose matrices are $I$
+    and $J - I$.'

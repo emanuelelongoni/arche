@@ -1,0 +1,42 @@
+id: grp.foundations.pair-adding-and-composing
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Adding integers; composing maps of a three-point set.**
+
+  *Case 1: adding integers.* Combine three integers in the two possible groupings:
+
+  $$(2 + 3) + 4 = 5 + 4 = 9, \qquad 2 + (3 + 4) = 2 + 7 = 9 .$$
+
+  The same holds for all integers $a, b, c$: $(a + b) + c = a + (b + c)$, a law of arithmetic taken as known. Adding $0$ changes nothing, $a + 0 = 0 + a = a$, and the order of the two terms does not matter, $a + b = b + a$.
+
+  *Case 2: composing maps of a three-point set.* Write a map $f$ from the set $\lbrace 1, 2, 3 \rbrace$ to itself as the list of its values $[f(1), f(2), f(3)]$. There are $3^3 = 27$ such maps. Take
+
+  $$f = [2, 3, 1], \qquad g = [1, 1, 3], \qquad h = [3, 2, 2] .$$
+
+  Then $g \circ h = [g(3), g(2), g(2)] = [3, 1, 1]$, and so $f \circ (g \circ h) = [f(3), f(1), f(1)] = [1, 2, 2]$. In the other grouping, $f \circ g = [f(1), f(1), f(3)] = [2, 2, 1]$, and so $(f \circ g) \circ h = [(f \circ g)(3), (f \circ g)(2), (f \circ g)(2)] = [1, 2, 2]$. The two groupings agree. The identity map $[1, 2, 3]$ changes nothing when composed on either side. But the order matters:
+
+  $$g \circ f = [g(2), g(3), g(1)] = [1, 3, 1] \ne [2, 2, 1] = f \circ g .$$
+
+  **Prompt.** In each case, does combining three things depend on how they are grouped? Is there an element that changes nothing? Does the order of two things matter? Can every element be undone by combining it with another one?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  *Grouping does not matter in either case.* For maps there is a reason that has nothing to do with the three maps chosen: $((f \circ g) \circ h)(x) = (f \circ g)(h(x)) = f(g(h(x)))$ and $(f \circ (g \circ h))(x) = f((g \circ h)(x)) = f(g(h(x)))$, so both groupings send every $x$ to $f(g(h(x)))$.
+
+  *Both have an element that changes nothing:* $0$ for addition, the identity map for composition.
+
+  *Order matters only for maps.* Addition is commutative; composition is not.
+
+  *Undoing.* Every integer $a$ is undone by $-a$. Among the $27$ maps only the six bijections can be undone: a map that sends two points to one point has lost the information needed to tell them apart, and no map composed after it can recover it.
+
+  These four observations are the definitions of this lesson: grouping that does not matter is associativity, an element that changes nothing is a neutral element, order that does not matter is commutativity, and an element that can be undone is an invertible element. A set with an associative operation is a semigroup; with a neutral element as well, a monoid. Both cases are monoids. Only the first is commutative, and only in the first is every element invertible.
+
+  </details>
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 44
+  last: 77
+references: []

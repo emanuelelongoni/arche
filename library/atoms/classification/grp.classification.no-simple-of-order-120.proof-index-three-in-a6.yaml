@@ -1,0 +1,49 @@
+id: grp.classification.no-simple-of-order-120.proof-index-three-in-a6
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A for order 120: a subgroup of index 3 in $A_6$.**
+
+  *Idea.* Six Sylow $5$-subgroups place $G$ inside $A_6$ as a subgroup of index $3$; then $A_6$ acting on three cosets has a kernel, which a simple $A_6$ cannot have.
+
+  Suppose $G$ is simple of order $120 = 2^3 \cdot 3 \cdot 5$. Since $120$ is not prime, $G$ is not abelian. The values allowed for $n_5$ are the divisors of $24$ that are $1$ modulo $5$, namely $1$ and $6$. By part 3 of [[grp.classification.simple-order-filters]], $n_5(G) = 6$, and by parts 4 and 5, $G$ is isomorphic to a subgroup $G'$ of $A_6$. Then $[A_6 : G'] = 360/120 = 3$.
+
+  Let $A_6$ act on the three left cosets of $G'$ ([[grp.actions.coset-action]]). This gives a homomorphism $\theta : A_6 \to S_3$. Its kernel is normal in $A_6$. It is not $A_6$, because an element outside $G'$ moves the coset $G'$. It is not $\lbrace e \rbrace$, because $|A_6| = 360 > 6 = |S_3|$, so $\theta$ is not injective. This contradicts the simplicity of $A_6$ ([[grp.permutations.an-simple]]). $\blacksquare$
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 212
+  last: 223
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.classification.simple-order-filters
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.permutations.an-simple
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+references:
+- grp.actions.coset-action
+- grp.classification.simple-order-filters
+- grp.cosets.lagrange
+- grp.permutations.alternating-group
+- grp.permutations.an-simple
+- grp.sylow.counting
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+  packaging:
+  - Contradiction.
+proves: grp.classification.no-simple-of-order-120

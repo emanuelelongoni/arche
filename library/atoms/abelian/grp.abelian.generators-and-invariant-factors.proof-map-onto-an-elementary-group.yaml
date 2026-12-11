@@ -1,0 +1,39 @@
+id: grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on generators: map onto $(\mathbb{Z}/p)^r$.**
+
+  *Idea.* The $r$ cyclic factors give $r$ generators. A prime dividing $d_1$ divides every $d_i$, so reducing each exponent modulo $p$ maps $G$ onto a group that needs $r$ generators.
+
+  Write $G$ as the internal direct product $\langle z_1 \rangle \times \cdots \times \langle z_r \rangle$ with $|z_i| = d_i$ ([[grp.abelian.invariant-factors]]). Then $z_1, \dots, z_r$ generate $G$, so $d(G) \le r$. If $r = 0$ there is nothing more to prove.
+
+  Let $r \ge 1$ and let $p$ be a prime dividing $d_1$; then $p \mid d_i$ for every $i$, since $d_1 \mid d_i$. Every $g \in G$ is $z_1^{a_1} \cdots z_r^{a_r}$, with each $a_i$ determined modulo $d_i$ by the uniqueness in an internal direct product. Define $\varphi : G \to (\mathbb{Z}/p)^r$, written additively, by
+
+  $$\varphi(z_1^{a_1} \cdots z_r^{a_r}) = (a_1 \bmod p, \dots, a_r \bmod p) .$$
+
+  It is well defined, since $a_i$ is determined modulo $d_i$ and $p \mid d_i$. It is a homomorphism, since by commutativity the product of $z_1^{a_1} \cdots z_r^{a_r}$ and $z_1^{b_1} \cdots z_r^{b_r}$ is $z_1^{a_1 + b_1} \cdots z_r^{a_r + b_r}$. It is onto, since $\varphi(z_i)$ is the $i$-th standard vector. If $g_1, \dots, g_k$ generate $G$, then $\varphi(g_1), \dots, \varphi(g_k)$ generate the image of $\varphi$, which is $(\mathbb{Z}/p)^r \cong C_p^r$. By [[grp.abelian.eg-bound-attained]], $d(C_p^r) = r$, so $k \ge r$. Hence $d(G) = r$.
+
+  *Part 2.* By [[grp.abelian.size-of-killed-subgroup]], $|G[p]| = \prod_i \gcd(p, d_i) = p^{c_p}$ with $c_p$ the number of $i$ with $p \mid d_i$. By part 3 of [[grp.abelian.invariant-factors]], $p \mid d_{r+1-j}$ exactly when $\lambda_{p,j} \ge 1$, that is, when $j \le m_p$; so $c_p = m_p$. Next, $c_p \le r$, because $c_p$ counts some of the $r$ indices $1, \dots, r$. If $p \mid d_1$ then $p$ divides every $d_i$ and $c_p = r$; if $p \nmid d_1$ then $c_p \le r - 1$. When $r \ge 1$, $d_1 > 1$ has a prime factor, so the largest $c_p$ is $r$; when $r = 0$ every $c_p$ is $0 = r$. Finally, $G$ is cyclic exactly when $d(G) \le 1$, that is, when every $c_p \le 1$, that is, when $|G[p]| \le p$ for every prime $p$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 287
+  last: 304
+cited_uses:
+- atom: grp.abelian.eg-bound-attained
+  citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
+- atom: grp.abelian.invariant-factors
+  citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
+legacy_target: grp.abelian.generators-and-invariant-factors
+references:
+- grp.abelian.eg-bound-attained
+- grp.abelian.invariant-factors
+- grp.abelian.size-of-killed-subgroup
+annotations:
+  uses_note:
+  - '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
+  packaging:
+  - 'Two inequalities. The lower bound is direct: a surjection onto a group known to need $r$ generators.'

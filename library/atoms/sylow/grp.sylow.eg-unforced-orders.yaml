@@ -1,0 +1,17 @@
+id: grp.sylow.eg-unforced-orders
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (orders forced at no prime).** Call $n > 1$ *unforced* if $n$ is not a prime power and $n$ is forced at no prime dividing it. (A prime power $p^a$ is forced at $p$, with $m = 1$.) A search over $2 \le n \le 10000$ by the check script gives:
+
+  - the unforced orders begin $12, 24, 30, 36, 48, 56, 60, 72, 80, 90, 96, 105$; the first eleven are all the unforced orders up to $100$;
+  - the smallest odd one is $105 = 3 \cdot 5 \cdot 7$, where $7 \equiv 1 \pmod 3$, $21 \equiv 1 \pmod 5$ and $15 \equiv 1 \pmod 7$;
+  - there are exactly $569$ unforced orders $n$ with $n \le 10000$, and $568$ with $n < 10000$, because $10000 = 2^4 \cdot 5^4$ is itself unforced ($5 \equiv 1 \pmod 2$, and $16 \equiv 1 \pmod 5$).
+
+  For every other order up to $10000$ that is not a prime power, the arithmetic alone produces a normal Sylow subgroup in every group of that order. For the $569$ unforced orders it produces nothing, and another tool is needed. The list is a list of orders at which the test is silent, not of orders at which some group lacks a normal Sylow subgroup: order $30$ is on it, and the false statement below shows that every group of order $30$ has a normal Sylow subgroup.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 282
+  last: 290
+references: []

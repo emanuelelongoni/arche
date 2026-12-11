@@ -1,0 +1,37 @@
+id: x.grp.cosets.centre-and-centralisers.22.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $p$. (b) $p^2$. (c) $p^2 + p - 1$; for $p = 2$ this is $5$, the number of classes of $D_4$ and of $Q_8$.
+
+  (a) By Exercise 18, $Z(G) \ne \lbrace e \rbrace$. Since $G$ is not abelian, $Z(G) \ne G$. By Lagrange's theorem $|Z(G)|$ divides $p^3$, so it is $p$ or $p^2$. If it were $p^2$, the index $[G : Z(G)]$ would be the prime $p$, which Exercise 14 rules out. So $|Z(G)| = p$.
+
+  (b) Let $x \notin Z(G)$. By [[grp.cosets.centraliser-sandwich]], $Z(G) \subsetneq C_G(x) \subsetneq G$, so $p < |C_G(x)| < p^3$, and $|C_G(x)|$ divides $p^3$. Hence $|C_G(x)| = p^2$.
+
+  (c) The $p$ central elements form $p$ classes of size $1$. Every other element has a class of size $p^3 / p^2 = p$ by [[grp.cosets.class-size-is-index]]. The remaining $p^3 - p$ elements therefore fall into $(p^3 - p)/p = p^2 - 1$ classes. In total, $p + p^2 - 1$ classes. For $p = 2$: $5$, matching [[grp.cosets.eg-classes-of-small-groups]] for $D_4$ and $Q_8$. For $p = 3$ the group of Exercise 3 over the field with three elements has $11$ classes, which the script confirms.
+
+  By Exercise 17, the probability that two elements of such a group commute is $(p^2 + p - 1)/p^3$, which is $5/8$ for $p = 2$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 973
+  last: 998
+solves: x.grp.cosets.centre-and-centralisers.22
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.cosets.centraliser-sandwich
+- grp.cosets.class-size-is-index
+- grp.cosets.eg-classes-of-small-groups
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - The groups of order $p^3$ are classified in [[grp.pgroups.order-p-cubed]]; this exercise is the first
+    step. The central quotient $G/Z(G)$ has order $p^2$ and is not cyclic, as [[grp.cosets.quotient-by-centre-cyclic]]
+    requires, so it is a product of two cyclic groups of order $p$ ([[grp.pgroups.order-p-squared]]).

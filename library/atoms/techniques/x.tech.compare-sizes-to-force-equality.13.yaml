@@ -1,0 +1,25 @@
+id: x.tech.compare-sizes-to-force-equality.13
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 13.** Let $p$ be a prime, $G = GL_2(\mathbb{F}_p)$, $B$ the subgroup of invertible upper triangular matrices and $U$ the subgroup of upper triangular matrices with both diagonal entries $1$. The lines below, in the right order, prove that $N_G(U) = B$. Two lines do not belong. Give the order, and say why the two lines do not belong.
+
+  (a) Since $B \le N_G(U) \le G$, the index $[G : N_G(U)]$ divides $[G : B] = p + 1$.
+  (b) The lower triangular matrices with both diagonal entries $1$ form a second subgroup of order $p$, so $n_p \ne 1$; hence $n_p = p + 1$.
+  (c) Every matrix that commutes with every element of $U$ is upper triangular, so $N_G(U) \subseteq B$.
+  (d) $|G| = (p^2 - 1)(p^2 - p) = p(p - 1)^2(p + 1)$ and $|B| = p(p - 1)^2$, so $[G : B] = p + 1$.
+  (e) So $[G : N_G(U)] = [G : B]$, that is, $|N_G(U)| = |B|$; together with $B \subseteq N_G(U)$ this gives $N_G(U) = B$.
+  (f) $U$ is normal in $B$, so $B \subseteq N_G(U)$.
+  (g) $n_p \equiv 1 \pmod p$, and the only divisors of $p + 1$ that are congruent to $1$ modulo $p$ are $1$ and $p + 1$.
+  (h) Since $U$ is abelian, $N_G(U) = C_G(U)$.
+  (i) $U$ has order $p$, the largest power of $p$ dividing $|G|$, so $U$ is a Sylow $p$-subgroup, and the number $n_p$ of Sylow $p$-subgroups of $G$ is $[G : N_G(U)]$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 479
+  last: 510
+task:
+  level: 3
+  marking: rule
+  form: order-lines
+references: []

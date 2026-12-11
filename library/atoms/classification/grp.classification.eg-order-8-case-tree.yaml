@@ -1,0 +1,30 @@
+id: grp.classification.eg-order-8-case-tree
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the tree of cases for order 8).** The forks of Proof A, the datum chosen at each, and how each branch ends.
+
+  | Largest order $m$ | Twist $t$ | Common square of the elements outside $\langle a \rangle$ | End of the branch |
+  |---|---|---|---|
+  | $8$ | | | $C_8$ |
+  | $2$ | | | every square is $e$: $C_2^3$ |
+  | $4$ | $1$ | not common: $e$ for some, $a^2$ for others | an involution outside $\langle a \rangle$ exists: $C_4 \times C_2$ |
+  | $4$ | $3$ | $e$ | $D_4$ |
+  | $4$ | $3$ | $a^2$ | $Q_8$ |
+  | $4$ | $1$ or $3$ | $a$ or $a^3$ | dead end: an element of order $8 > m$ |
+  | $1$ | | | dead end: $G$ has elements other than $e$ |
+
+  Three features are worth seeing.
+
+  First, each group lands on exactly one leaf, whatever choices of $a$ and $b$ are made. The parameter $m$ belongs to the group. The twist $t$ is $1$ exactly when the group is abelian. In $D_4$ the only elements of order $4$ are $r$ and $r^3$, so $\langle a \rangle = \langle r \rangle$ is forced, and the elements outside it are the four reflections; in $Q_8$ each of the three choices $\langle i \rangle, \langle j \rangle, \langle k \rangle$ leaves four elements of order $4$ outside. So the common square is also forced.
+
+  Second, the branch $t = 1$ does not split by the square, although the squares of outside elements vary there. In $C_4 \times C_2$ with $a = (1, 0)$, the outside elements $(0, 1)$ and $(2, 1)$ square to $e$, and $(1, 1)$ and $(3, 1)$ square to $(2, 0) = a^2$. With the twist $t = 1$ the square of $a^i b$ is $a^{2i} b^2$, which depends on $i$; with $t = 3$ it is $b^2$ for every $i$. That is why the fork on the square appears only under $t = 3$.
+
+  Third, compare the tree for order 6 ([[grp.classification.eg-plan-run-on-order-6]]). There the branch "$b$ commutes with $a$" was a dead end, because an involution commuting with an element of order 3 makes an element of order 6. At order 8 the same branch is a leaf: an involution commuting with an element of order $4$ makes only an element of order $4$, and $C_4 \times C_2$ survives.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 289
+  last: 309
+references:
+- grp.classification.eg-plan-run-on-order-6

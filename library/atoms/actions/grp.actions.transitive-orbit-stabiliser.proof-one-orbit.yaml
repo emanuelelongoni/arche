@@ -1,0 +1,47 @@
+id: grp.actions.transitive-orbit-stabiliser.proof-one-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the proposition on transitive actions.**
+
+  *Idea.* A transitive action has one orbit, the whole of $X$, so the orbit–stabiliser theorem and the conjugacy of stabilisers along an orbit say everything at once.
+
+  Fix $x \in X$. By transitivity $G \cdot x = X$.
+
+  *Statement 1.* By [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], $|X| = |G \cdot x| = [G : G_x]$, and if $G$ is finite, $|G| = |G \cdot x| \cdot |G_x| = |X| \cdot |G_x|$. Then $|X| \le |G|$ is finite and divides $|G|$.
+
+  *Statement 2.* Let $y \in X$. By transitivity $y = g \cdot x$ for some $g \in G$, and by [[grp.actions.stabilisers-conjugate]] $G_y = g G_x g^{-1}$. So every stabiliser is a conjugate of $G_x$. Conversely, for $g \in G$ the same proposition gives $g G_x g^{-1} = G_{g \cdot x}$, a stabiliser. The map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ to $g G_x g^{-1}$, with inverse $m \mapsto g^{-1} m g$, so all stabilisers have the same order.
+
+  *Statement 3.* $X$ is the only orbit, so $\lbrace x \rbrace$ is a set of orbit representatives and the first sum in [[grp.actions.orbit-equation]] has the single term $[G : G_x]$. A fixed point $y$ would form an orbit $\lbrace y \rbrace$; the only orbit is $X$, so this happens only when $X = \lbrace y \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 184
+  last: 199
+cited_uses:
+- atom: grp.actions.orbit-equation
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]],
+    [[grp.actions.orbit-equation]].'
+- atom: grp.actions.orbit-representatives
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]],
+    [[grp.actions.orbit-equation]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]],
+    [[grp.actions.orbit-equation]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]],
+    [[grp.actions.orbit-equation]].'
+legacy_target: grp.actions.transitive-orbit-stabiliser
+references:
+- grp.actions.orbit-equation
+- grp.actions.orbit-representatives
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+- grp.actions.stabilisers-conjugate
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]],
+    [[grp.actions.orbit-equation]].'
+  packaging:
+  - Direct.

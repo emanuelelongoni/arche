@@ -1,0 +1,27 @@
+id: x.grp.series.subnormal-series.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** "Since $x \in H_i$, $y \in H_{i+1}$ and $H_{i+1} \trianglelefteq H_i$, the element $x y x^{-1}$ lies in $H_{i+1}$; since $x$ and $y$ both lie in the subgroup $K$, it also lies in $K$."
+
+  Both halves are needed: the first uses the chain, the second only that $K$ is closed under products and inverses. Having $x L_{i+1} x^{-1} \subseteq L_{i+1}$ for every $x \in L_i$ is enough for normality, because applying it to $x^{-1}$ gives the reverse inclusion.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 381
+  last: 398
+solves: x.grp.series.subnormal-series.03
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]].'
+references:
+- grp.series.composition-series
+- grp.solvable.closure-properties
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]].'
+  related_uses:
+  - The same intersection, with the derived series in place of a chain, shows that subgroups of solvable
+    groups are solvable ([[grp.solvable.closure-properties]]); with a composition series it turns a composition
+    series of $G$ into a subnormal series of any subgroup ([[grp.series.composition-series]]).

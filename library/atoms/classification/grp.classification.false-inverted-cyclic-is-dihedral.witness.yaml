@@ -1,0 +1,17 @@
+id: grp.classification.false-inverted-cyclic-is-dihedral.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $\mathrm{Dic}_3$ with $n = 6$: $\langle a \rangle$ has order $6$ and index $2$, so it is normal, and $b$ inverts $a$. But $\mathrm{Dic}_3$ has one involution and $D_6$ has seven, so they are not isomorphic. Smaller witnesses: $C_4 = \langle c \rangle$ with $n = 2$, $a = c^2$ and $b = c$ (here $a = a^{-1}$, so $b$ inverts $a$; but $C_4$ is not $D_2 \cong V_4$); and $Q_8$ with $n = 4$ ([[grp.zoo.q8]]). For $n$ odd the statement is true: $b^2$ lies in $\langle a \rangle$, which has index $2$, and $b^2$ commutes with $b$ while $b$ inverts it, so $b^2 = (b^2)^{-1}$; a cyclic group of odd order has no involution, so $b^2 = e$. Then the rule $r^i s^j \mapsto a^i b^j$ is an isomorphism from $D_n$, by the argument of [[grp.classification.eg-s3-times-c2-is-d6]]. So $n = 2$ is the smallest witness and every witness has $n$ even.
+
+  *Where the argument fails.* The multiplication rule needs one more fact: what $b^2$ is. $(a^i b)(a^k b) = a^{i-k} b^2$, and this is $a^{i-k}$ in $D_n$ but $a^{i-k+n/2}$ when $b^2 = a^{n/2}$. The recognition lemma [[grp.classification.dihedral-from-inverting-involution]] asks for $b$ of order $2$, and that is the hypothesis the statement leaves out.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 400
+  last: 408
+refutes: grp.classification.false-inverted-cyclic-is-dihedral
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.eg-s3-times-c2-is-d6
+- grp.zoo.q8

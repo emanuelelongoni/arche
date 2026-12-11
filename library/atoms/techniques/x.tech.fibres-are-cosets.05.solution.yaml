@@ -1,0 +1,30 @@
+id: x.tech.fibres-are-cosets.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The hypothesis is about the fibres of $x \mapsto x^2$, which is not a homomorphism unless $G$ is abelian, so the move does not apply. But the question is only whether some fibre has two elements, and two elements with square $e$ would do. The elements of order $2$ can be found by pairing each element with its inverse.
+
+  **Answer.** True.
+
+  Suppose the order of $G$ is even; we find two different elements with the same square. Pair each element $x$ with $x^{-1}$. The elements with $x \ne x^{-1}$ fall into pairs $\lbrace x, x^{-1} \rbrace$, so there is an even number of them. Hence the number of elements with $x = x^{-1}$ is $|G|$ minus an even number, which is even. It includes $e$, so it is at least $2$, and there is an $x \ne e$ with $x = x^{-1}$, that is, $x^2 = e = e^2$. So $x$ and $e$ are two different elements with the same square.
+
+  The converse also holds: if $|G| = 2m + 1$ then $x = x^{2m+2} = (x^2)^{m+1}$, so $x$ is determined by $x^2$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 314
+  last: 333
+solves: x.tech.fibres-are-cosets.05
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.actions.cauchy
+- tech.fibres-are-cosets.false-squaring-has-equal-fibres
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - '[[grp.actions.cauchy]], whose case $p = 2$ is this argument; [[tech.fibres-are-cosets.false-squaring-has-equal-fibres]],
+    which shows that the fibres of squaring need not be cosets.'

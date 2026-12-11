@@ -1,0 +1,37 @@
+id: x.grp.order.lattice.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Name each subgroup by its order: $\langle 12/d \rangle$ has order $d$. Fixed points of $\varphi$: the subgroups of orders $1$ and $3$; least $\lbrace 0 \rbrace$, greatest $\lbrace 0, 4, 8 \rbrace$. Fixed points of $\psi$: the subgroups of orders $4$ and $12$; least $\lbrace 0, 3, 6, 9 \rbrace$, greatest $C_{12}$.
+
+  $f$ is a homomorphism, so $\varphi$ and $\psi$ are order-preserving maps of $\operatorname{Sub}(C_{12})$ to itself ([[grp.order.maps-induced-on-subgroups]]), and $\operatorname{Sub}(C_{12})$ is a finite lattice, a copy of $D(12)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). So the least fixed point is reached by applying the map repeatedly from $\lbrace 0 \rbrace$, and the greatest from $C_{12}$ ([[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]).
+
+  $\varphi$ on each subgroup, by orders: $1 \mapsto 1$; $\lbrace 0, 6 \rbrace \mapsto \lbrace 0 \rbrace$, so $2 \mapsto 1$; $\lbrace 0, 4, 8 \rbrace \mapsto \lbrace 0, 8, 4 \rbrace$, so $3 \mapsto 3$; $\lbrace 0, 3, 6, 9 \rbrace \mapsto \lbrace 0, 6 \rbrace$, so $4 \mapsto 2$; the even residues go to $\lbrace 0, 4, 8 \rbrace$, so $6 \mapsto 3$; $C_{12}$ goes to the even residues, so $12 \mapsto 6$. The fixed points are the orders $1$ and $3$. Iterating from the top: $C_{12} \mapsto$ order $6 \mapsto$ order $3$, which is fixed; from the bottom, $\lbrace 0 \rbrace$ is already fixed.
+
+  $\psi$, by orders: $\lbrace x : 2x = 0 \rbrace = \lbrace 0, 6 \rbrace$, so $1 \mapsto 2$; $\lbrace x : 2x \in \lbrace 0, 6 \rbrace \rbrace = \lbrace 0, 3, 6, 9 \rbrace$, so $2 \mapsto 4$; $2x \in \lbrace 0, 4, 8 \rbrace$ means that $2x$ is a multiple of $4$ modulo $12$, that is, $x$ is even, so $\psi(\lbrace 0, 4, 8 \rbrace) = \lbrace 0, 2, 4, 6, 8, 10 \rbrace$ and $3 \mapsto 6$; $2x$ is even, and the even elements of $\lbrace 0, 3, 6, 9 \rbrace$ are $0, 6$, so $\psi(\lbrace 0, 3, 6, 9 \rbrace) = \psi(\lbrace 0, 6 \rbrace) = \lbrace 0, 3, 6, 9 \rbrace$ and $4 \mapsto 4$; the even residues contain every $2x$, so $6 \mapsto 12$; and $12 \mapsto 12$. The fixed points are the orders $4$ and $12$. Iterating from the bottom: $\lbrace 0 \rbrace \mapsto \lbrace 0, 6 \rbrace \mapsto \lbrace 0, 3, 6, 9 \rbrace$, which is fixed.
+
+  The fixed points of $\varphi$ are the subgroups on which doubling is onto, those of odd order; the greatest is the image of the powers of $f$ once they stop shrinking. The least fixed point of $\psi$ is the union of the kernels of the powers of $f$, the elements killed by some power of $2$.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 786
+  last: 807
+solves: x.grp.order.lattice.11
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]]: the least and greatest fixed points are found
+    by iterating from the bottom and from the top of a finite lattice until the values stop changing.'
+references:
+- grp.order.knaster-tarski.proof-iterate-from-the-bottom
+- grp.order.maps-induced-on-subgroups
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.series.fitting-lemma
+- tech.iterate-until-the-chain-stabilises
+- x.grp.order.lattice.12
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]]: the least and greatest fixed points are found by iterating
+    from the bottom and from the top of a finite lattice until the values stop changing.'
+  related_uses:
+  - '[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]; [[x.grp.order.lattice.12]]; [[grp.series.fitting-lemma]],
+    where the kernels and images of the powers of an endomorphism are iterated until they stop changing.'

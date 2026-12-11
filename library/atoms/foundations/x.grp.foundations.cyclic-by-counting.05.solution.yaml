@@ -1,0 +1,34 @@
+id: x.grp.foundations.cyclic-by-counting.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** C, F, A, E, B, G. Lines D and H do not belong. Line A may also stand first: the order A, C, F, E, B, G is equally right. What the rule requires is C immediately before F, both F and A before E, then B, then G. (A cannot stand between C and F, because F begins with "so" and draws its conclusion from C.)
+
+  C and F prove $N_d \le \varphi(d)$ for one divisor $d$: F starts with "so" and uses the conclusion of C. A counts $G$ by orders and is independent of C and F. E needs the equality of A and the inequality of F. B draws the conclusion from E, and G turns the element of order $n$ into a generator.
+
+  D is false: $\varphi(d) \le d$, with $d \le \varphi(d)$ only for $d = 1$; and "at most $d$ elements of order $d$" would not be enough for E. H is false as an inference: the bound at $d = n$ holds in every finite group, and C and F say only that the number of elements of order $n$ is $0$ or $\varphi(n)$; in $V_4$ it is $0$ ([[grp.foundations.false-few-solutions-give-an-element]]).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 568
+  last: 594
+solves: x.grp.foundations.cyclic-by-counting.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] in C and F; [[tech.squeeze-a-sum]] in E and B.'
+- atom: tech.squeeze-a-sum
+  citation: '[[tech.count-elements-by-order]] in C and F; [[tech.squeeze-a-sum]] in E and B.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.cyclic-by-counting
+- grp.foundations.false-few-solutions-give-an-element
+- grp.foundations.totient-sum.proof-sort-elements-by-order
+- tech.count-elements-by-order
+- tech.squeeze-a-sum
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] in C and F; [[tech.squeeze-a-sum]] in E and B.'
+  related_uses:
+  - These lines are Proof A of [[grp.foundations.cyclic-by-counting]] with its two lemmas written out;
+    [[grp.foundations.totient-sum.proof-sort-elements-by-order]], where the same sorting proves the identity
+    that is used here; Proof B of [[grp.abelian.finite-subgroup-of-field-cyclic]].

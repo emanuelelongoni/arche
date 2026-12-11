@@ -1,0 +1,20 @@
+id: grp.extensions.false-isomorphic-kernels-isomorphic-quotients.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = C_4 \times C_2$, written additively. $N = \langle (2, 0) \rangle$ and $M = \langle (0, 1) \rangle$ both have order $2$. Every element of $G$ doubled lies in $N$, since $2(a, b) = (2a, 0)$, so $G/N$ has exponent $2$ and is $V_4$. Modulo $M$, the element $(1, 0)$ has order $4$, since $(2, 0) \notin M$, so $G/M \cong C_4$. The same group refutes the dual statement, "normal subgroups with isomorphic quotients are isomorphic": $\langle (1, 0) \rangle \cong C_4$ and $\lbrace (0,0), (2, 0), (0, 1), (2, 1) \rbrace \cong V_4$ both have index $2$ and quotient $C_2$.
+
+  *Order $8$ is least, for both.* Let $|G| \le 7$. Isomorphic normal subgroups have equal order, so their quotients have equal order $k$. If $k \in \lbrace 4, 6 \rbrace$ then $|N| = 1$ and both quotients are $G$ itself; otherwise $k$ is $1$ or a prime and there is one group of order $k$. Dually, normal subgroups with quotients of equal order $k$ have equal order $|G|/k$; this is $1$, $2$ or $3$ unless $k = 1$, when both subgroups are $G$.
+
+  The same witness appears as [[grp.homs.false-iso-subgroups-iso-quotients]] and [[grp.homs.false-iso-quotients-iso-kernels]], among the facts about quotients; here it is read as a statement about extensions: one group is the middle group of extensions with kernel $C_2$ and two different quotients.
+
+  *Where the argument fails.* The isomorphism type of $N$ does not say how $N$ sits in $G$: here $N$ is the set of doubles $2g$, and $M$ is not contained in it. An automorphism of $G$ carrying $N$ to $M$ would give $G/N \cong G/M$, and there is none.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 364
+  last: 376
+refutes: grp.extensions.false-isomorphic-kernels-isomorphic-quotients
+references:
+- grp.homs.false-iso-quotients-iso-kernels
+- grp.homs.false-iso-subgroups-iso-quotients

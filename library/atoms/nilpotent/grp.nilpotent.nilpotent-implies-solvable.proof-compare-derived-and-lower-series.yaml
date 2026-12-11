@@ -1,0 +1,35 @@
+id: grp.nilpotent.nilpotent-implies-solvable.proof-compare-derived-and-lower-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B: compare the two series term by term.**
+
+  *Idea.* The derived series brackets a term with itself; the lower central series brackets it with all of $G$. The second bracket is larger, so the lower series falls more slowly.
+
+  Let $G$ be any group. For $i = 0$, $G^{(0)} = G = \gamma_1(G)$. Suppose $G^{(i)} \le \gamma_{i+1}(G)$. Since also $G^{(i)} \le G$,
+
+  $$G^{(i+1)} = [G^{(i)}, G^{(i)}] \le [\gamma_{i+1}(G), G] = \gamma_{i+2}(G) .$$
+
+  So $G^{(i)} \le \gamma_{i+1}(G)$ for every $i \ge 0$, in every group. If $G$ is nilpotent of class $c$, then $G^{(c)} \le \gamma_{c+1}(G) = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 314
+  last: 329
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.derived-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+legacy_target: grp.nilpotent.nilpotent-implies-solvable
+references:
+- grp.nilpotent.lower-central-series
+- grp.solvable.derived-series
+- grp.solvable.solvable-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
+  packaging:
+  - Induction on $i$.

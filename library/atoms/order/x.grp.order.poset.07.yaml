@@ -1,0 +1,24 @@
+id: x.grp.order.poset.07
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 7.** The lines below, put in the right order, prove that no group is the union of two proper subgroups. Two of them do not belong. Give the order.
+
+  A. Suppose, for a contradiction, that $G = H \cup K$ with $H$ and $K$ proper subgroups of $G$.
+  B. If $H \subseteq K$ then $G = H \cup K = K$, which is not proper; so $H \not\subseteq K$, and in the same way $K \not\subseteq H$.
+  C. So we may choose $h \in H$ with $h \notin K$, and $k \in K$ with $k \notin H$.
+  D. Then $hk \in G = H \cup K$, so $hk \in H$ or $hk \in K$.
+  E. If $hk \in H$, then $k = h^{-1}(hk) \in H$, because $H$ is closed under inverses and products; this contradicts the choice of $k$.
+  F. In the remaining case $hk \in K$, and then $h = (hk)k^{-1} \in K$; this contradicts the choice of $h$.
+  G. For any two subgroups of a group, their union is their supremum among subgroups, and so it is a subgroup.
+  H. Since $H$ and $K$ are proper, neither contains the identity.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 667
+  last: 693
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

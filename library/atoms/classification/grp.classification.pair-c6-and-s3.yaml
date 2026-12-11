@@ -1,0 +1,34 @@
+id: grp.classification.pair-c6-and-s3
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Two groups of order 6.**
+
+  *Case 1: the cyclic group $C_6$.* Take the rotations of a regular hexagon, and let $r$ be the rotation by a sixth of a turn. The six rotations are $e, r, r^2, r^3, r^4, r^5$, and their orders are
+
+  $$|e| = 1,\quad |r| = |r^5| = 6,\quad |r^2| = |r^4| = 3,\quad |r^3| = 2 .$$
+
+  The largest order of an element is $6$, and an element of that order, $r$, generates the whole group.
+
+  *Case 2: the symmetric group $S_3$.* Its six elements are $e$, the two $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$, and the three transpositions $(1\,2)$, $(1\,3)$, $(2\,3)$. The largest order of an element is $3$. Let $\rho = (1\,2\,3)$ and $A = \langle \rho \rangle = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. Then $A$ has index $2$. The three elements outside $A$ are the transpositions; each squares to $e$, and each turns $\rho$ into its inverse under conjugation. For example, with $\sigma = (1\,2)$,
+
+  $$\sigma \rho \sigma^{-1} = (1\,2)(1\,2\,3)(1\,2) = (1\,3\,2) = \rho^{-1} ,$$
+
+  and the same holds for $(1\,3)$ and $(2\,3)$.
+
+  **Prompt.** In each group take an element $a$ of the largest order. What can be said about the subgroup $\langle a \rangle$, and about the elements outside it?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In $C_6$ there are no elements outside $\langle r \rangle$: the element of the largest order generates everything. In $S_3$ the subgroup $\langle \rho \rangle$ has index $2$, so it is normal, and every element $b$ outside it obeys two rules: $b^2$ lies in $\langle \rho \rangle$ (here $b^2 = e$), and $b$ conjugates $\rho$ to a power of $\rho$ (here $\rho^{-1}$). Those two rules, $b^2 = e$ and $b \rho b^{-1} = \rho^{-1}$, together with $\rho^3 = e$, fix the whole multiplication table of $S_3$.
+
+  So in both cases the element of the largest order generates a subgroup of index $1$ or $2$, and when the index is $2$ an element outside is described by where its square lands and how it conjugates. That is the whole method of this lesson.
+
+  </details>
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 92
+  last: 117
+references: []

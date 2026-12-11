@@ -1,0 +1,32 @@
+id: grp.order.product-empty-cases.proof-count-the-choice-functions
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the proposition on empty and finite products.**
+
+  *Idea.* An element of the product is a family indexed by $I$ with a constraint at each index; count such families.
+
+  *Statement 1.* If $I$ is empty, an element of the product is a subset of $\varnothing \times \bigcup_i X_i = \varnothing$. The only such subset is $\varnothing$ itself, and it is a family indexed by $\varnothing$: it has no pairs, and there is no index that would need exactly one ([[grp.order.family]]). The condition "$x_i \in X_i$ for every $i \in I$" holds for the same reason. So the product has exactly one element.
+
+  *Statement 2.* An element $x$ of the product would have $x_j \in X_j = \varnothing$, which is impossible.
+
+  *Statement 3.* By induction on the number $n$ of indices. For $n = 0$ statement 1 gives one element, and the empty product of numbers is $1$. Let $n \ge 1$, pick $j \in I$ and put $J = I \setminus \lbrace j \rbrace$. Sending $x$ to the pair (restriction of $x$ to $J$, $x_j$) is a bijection from $\prod_{i \in I} X_i$ to $\bigl(\prod_{i \in J} X_i\bigr) \times X_j$. Here the restriction is the set of pairs of $x$ whose first entry lies in $J$: a family indexed by $J$ with $x_i \in X_i$ for every $i \in J$, so an element of $\prod_{i \in J} X_i$ ([[grp.order.family]]). The inverse sends a pair $(x', s)$ to $x' \cup \lbrace (j, s) \rbrace$, which rebuilds $x$ from its restriction and $x_j$. For finite sets $|P \times Q| = |P| \cdot |Q|$, since $P \times Q$ is the disjoint union of the sets $P \times \lbrace q \rbrace$ over $q \in Q$, each of size $|P|$. With the induction hypothesis for $J$ this gives $\prod_{i \in I} |X_i|$. For $Y^X$ take every factor equal to $Y$ and $I = X$. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 201
+  last: 214
+cited_uses:
+- atom: grp.order.cartesian-product
+  citation: '[[grp.order.family]], [[grp.order.cartesian-product]].'
+- atom: grp.order.family
+  citation: '[[grp.order.family]], [[grp.order.cartesian-product]].'
+legacy_target: grp.order.product-empty-cases
+references:
+- grp.order.cartesian-product
+- grp.order.family
+annotations:
+  uses_note:
+  - '[[grp.order.family]], [[grp.order.cartesian-product]].'
+  packaging:
+  - Statements 1 and 2 direct; statement 3 by induction on the number of indices.

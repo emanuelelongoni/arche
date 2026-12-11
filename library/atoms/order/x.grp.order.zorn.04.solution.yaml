@@ -1,0 +1,30 @@
+id: x.grp.order.zorn.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** C, D, A, E, F, B, G, H, with line D allowed anywhere between C and B. So exactly four orders are accepted: C D A E F B G H, C A D E F B G H, C A E D F B G H and C A E F D B G H. Lines X and Y do not belong.
+
+  The order follows the shape of every Zorn argument: the poset (C), its non-emptiness (D), an arbitrary chain (A), its union and why the union keeps the property (E), membership and the bound (F), the maximal element (B), and the use of maximality to get the conclusion in $G$ (G, H). Each line can stand only after the lines it refers to: A and D speak of $\mathcal{F}$, so come after C; E speaks of $U$, so after A; F after E; B needs both that $\mathcal{F}$ is non-empty (D) and that chains are bounded (F); G needs $M$ from B; H needs G. Line D depends only on C, and only B depends on D, so D may stand anywhere between them; every other line has one place. The script lists the orders that respect these dependencies and finds exactly the four above.
+
+  Line X brings in a hypothesis the statement does not have, and nothing needs it: $U$ may well be all of $G$, when $G$ is abelian, and then $U \in \mathcal{F}$ still. Line Y is false: it reads "maximal" as "greatest". In $S_3$ with $A = \lbrace e \rbrace$ the maximal abelian subgroups are $A_3$ and the three subgroups of order $2$ ([[grp.order.eg-maximal-abelian-subgroups]]), and none contains the others.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 623
+  last: 651
+solves: x.grp.order.zorn.04
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]].'
+references:
+- grp.abelian.divisible-group
+- grp.order.basis-exists.proof-maximal-independent-set
+- grp.order.eg-maximal-abelian-subgroups
+- grp.order.inductive-properties-of-subgroups.proof-zorn-on-subgroups-with-the-property
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]].'
+  related_uses:
+  - '[[grp.order.inductive-properties-of-subgroups.proof-zorn-on-subgroups-with-the-property]]; [[grp.order.basis-exists.proof-maximal-independent-set]];
+    [[grp.abelian.divisible-group]].'

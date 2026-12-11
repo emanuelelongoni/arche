@@ -1,0 +1,38 @@
+id: x.grp.permutations.cycles.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) $\lambda_{g^{-1}}$ undoes it on both sides: $g^{-1}(gx) = x$ and $g(g^{-1}x) = x$.
+
+  (b) By induction on $k$, $\lambda_g^k(x) = g^k x$ for $k \ge 0$, and $\lambda_g^{-1} = \lambda_{g^{-1}}$, so the formula holds for every integer $k$. Hence the orbit of $x$ under $\lambda_g$ is $\lbrace g^k x : k \in \mathbb{Z} \rbrace = \langle g \rangle x$, a right coset of the cyclic subgroup $\langle g \rangle$. Now $\lambda_g^k(x) = x$ means $g^k x = x$, which after multiplying on the right by $x^{-1}$ means $g^k = e$. The least $k \ge 1$ with this property is $m$, the order of $g$, and it does not depend on $x$. By Part 2 of [[grp.permutations.orbits-of-a-permutation]] every orbit has exactly $m$ points, and by Part 3 the permutation acts on it as an $m$-cycle, $(x\ \ gx\ \ g^2x\ \dots\ g^{m-1}x)$. If $m \ge 2$, the decomposition [[grp.permutations.cycle-decomposition]] writes $\lambda_g$ as the product of these cycles, one for each orbit; the orbits partition $G$ into sets of $m$ points, so there are $|G|/m$ of them. If $m = 1$, $g = e$, $\lambda_g$ is the identity, and the statement holds with $1$-cycles.
+
+  (c) $G$ is the disjoint union of $|G|/m$ orbits of $m$ points each, so $|G| = m \cdot (\text{number of orbits})$, and $m$ divides $|G|$.
+
+  For example, in $S_3$ with $g = (1\,2\,3)$, $\lambda_g$ has the two $3$-cycles $(e\ \ g\ \ g^2)$ and $(t\ \ gt\ \ g^2 t)$ for any transposition $t$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 892
+  last: 915
+solves: x.grp.permutations.cycles.17
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]]: the orbits of the subgroup $\langle g \rangle$ acting
+    by left multiplication are its right cosets.'
+references:
+- grp.cosets.lagrange
+- grp.permutations.cayley
+- grp.permutations.cycle-decomposition
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.orbits-of-a-permutation
+- grp.permutations.regular-representation
+- tech.act-on-itself-by-translation
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]]: the orbits of the subgroup $\langle g \rangle$ acting by left
+    multiplication are its right cosets.'
+  related_uses:
+  - Part (b) is [[grp.permutations.cycle-type-of-a-translation]], and part (c) is Lagrange's theorem for
+    cyclic subgroups ([[grp.cosets.lagrange]]), proved without cosets of an arbitrary subgroup. The map
+    $g \mapsto \lambda_g$ is the left regular representation ([[grp.permutations.regular-representation]])
+    of Cayley's theorem ([[grp.permutations.cayley]]).

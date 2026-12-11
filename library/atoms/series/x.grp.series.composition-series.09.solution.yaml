@@ -1,0 +1,28 @@
+id: x.grp.series.composition-series.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** B, E, A, F, D. Lines C and G do not belong.
+
+  B sets up the series; E says each factor is a simple abelian group; A applies [[grp.homs.simple-abelian]]; F is the inductive step; D, which refers back to the step just made, applies it down the series and concludes. Line C is false: a group whose composition factors are cyclic need not be cyclic ($V_4$). Line G is false: an abelian group in which every subgroup is normal is simple only if it has no subgroups other than $1$ and itself, which fails for $V_4$ and for $\mathbb{Z}$.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 656
+  last: 679
+solves: x.grp.series.composition-series.09
+techniques:
+- atom: tech.induct-along-a-series
+  citation: '[[tech.induct-along-a-series]].'
+references:
+- grp.homs.simple-abelian
+- grp.series.abelian-composition-series
+- grp.series.order-from-factors
+- tech.induct-along-a-series
+annotations:
+  technique_note:
+  - '[[tech.induct-along-a-series]].'
+  related_uses:
+  - This is the proof of part 1 of [[grp.series.abelian-composition-series]]. The same downward induction
+    proves the order formula [[grp.series.order-from-factors]]; with "finite" replaced by "finitely generated"
+    it shows that a group with a series whose factors are finitely generated is finitely generated.

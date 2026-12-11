@@ -1,0 +1,42 @@
+id: grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A that kernels are exactly the normal subgroups: conjugate an element of the kernel.**
+
+  *Idea.* A homomorphism sends a conjugate $g k g^{-1}$ to the conjugate $f(g) f(k) f(g)^{-1}$; if $f(k) = e$, that conjugate is $f(g) f(g)^{-1} = e$.
+
+  *Part 1.* Write $K = \ker f$. It is a subgroup of $G$ ([[grp.homs.homomorphism]]); the proof is also the case $L = \lbrace e \rbrace$ of [[grp.homs.preimage-of-subgroup]], whose proof does not use this theorem for the subgroup part. Let $g \in G$ and $k \in K$. Since $f$ is a homomorphism, applied twice,
+
+  $$f(g k g^{-1}) = f(g)\, f(k)\, f(g^{-1}) = f(g)\, e\, f(g)^{-1} = e ,$$
+
+  where the middle step uses $f(k) = e$ and $f(g^{-1}) = f(g)^{-1}$, which holds because $f(g) f(g^{-1}) = f(g g^{-1}) = f(e) = e$. So $g k g^{-1} \in K$. Since $g$ and $k$ were arbitrary, $g K g^{-1} \subseteq K$ for every $g \in G$, and this is one of the descriptions of a normal subgroup in [[grp.cosets.normal-subgroup]]. (Applying it with $g^{-1}$ in place of $g$ gives $g^{-1} K g \subseteq K$, that is $K \subseteq g K g^{-1}$, so in fact $g K g^{-1} = K$.)
+
+  *Part 2.* Let $N \trianglelefteq G$. By [[grp.homs.canonical-projection]], $\pi : G \to G/N$ is a homomorphism with kernel $N$.
+
+  *Part 3.* Let $a, x \in G$. Multiplying $f(x) = f(a)$ on the left by $f(a)^{-1}$, and the result on the left by $f(a)$ for the converse, shows that $f(x) = f(a)$ if and only if $f(a)^{-1} f(x) = e$. Since $f(a)^{-1} f(x) = f(a^{-1}) f(x) = f(a^{-1} x)$, this says $a^{-1} x \in K$, that is $x \in aK$. By part 1, $K$ is normal, so $aK = Ka$.
+
+  *The final sentence.* Part 1 says every kernel of a homomorphism on $G$ is normal, and part 2 that every normal subgroup is such a kernel. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 184
+  last: 203
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
+legacy_target: grp.homs.kernel-normal
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.canonical-projection
+- grp.homs.homomorphism
+- grp.homs.preimage-of-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
+  packaging:
+  - Direct, in both parts.

@@ -1,0 +1,28 @@
+id: x.grp.cosets.lagrange.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E. Lines F and G do not belong.
+
+  A names the cosets. B is about "these $m$ sets", so it follows A; C draws the sum from B; D speaks of "each set in that sum", so it follows C; E puts D into C. Line F is not needed, and it is false in general: a subgroup need not be normal (in $S_3$, the subgroup $\lbrace e, (1\,2) \rbrace$ has $(1\,3)H \ne H(1\,3)$). Line G is false: a coset $gH$ with $g \notin H$ does not contain $e$, so it is not a subgroup ([[grp.cosets.cosets-characterised]]); its size comes from the bijection in D, not from being a subgroup.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 421
+  last: 444
+solves: x.grp.cosets.lagrange.05
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: '[[tech.partition-and-compare-sizes]].'
+references:
+- grp.cosets.cosets-characterised
+- grp.cosets.index-multiplicative
+- grp.homs.first-isomorphism
+- tech.partition-and-compare-sizes
+annotations:
+  technique_note:
+  - '[[tech.partition-and-compare-sizes]].'
+  related_uses:
+  - The same five lines, with the cosets of $K$ inside one coset of $H$, prove the tower law [[grp.cosets.index-multiplicative]];
+    with the fibres of a homomorphism in place of cosets they give $|G| = |\ker f| \cdot |\mathrm{im}
+    f|$ ([[grp.homs.first-isomorphism]]).

@@ -1,0 +1,35 @@
+id: x.tech.abelianise.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The target is abelian, so the answer depends only on $G^{\mathrm{ab}}$. Nothing about $G$ is given beyond its order, so $G'$ has to be located first; Sylow's theorems give a normal subgroup with a small quotient.
+
+  **Answer.** $3$.
+
+  The number $n_7$ of Sylow $7$-subgroups divides $3$ and is congruent to $1$ modulo $7$, so $n_7 = 1$ ([[grp.sylow.counting]]), and the Sylow $7$-subgroup $P$ is normal ([[grp.sylow.normal-iff-unique]]). The quotient $G/P$ has order $3$, so it is abelian, and $G' \le P$ ([[grp.solvable.abelian-quotient-criterion]]). As $G$ is not abelian, $G' \ne \lbrace e \rbrace$, and $P$ has prime order, so $G' = P$. Hence $G^{\mathrm{ab}} \cong C_3$, and the homomorphisms $G \to C_{21}$ correspond to those $C_3 \to C_{21}$, of which there are $\gcd(3, 21) = 3$ ([[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]).
+source:
+  path: lessons/techniques/abelianise.md
+  first: 426
+  last: 443
+solves: x.tech.abelianise.09
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.narrow-the-sylow-count]] to find $P$; [[tech.abelianise]] for the count.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] to find $P$; [[tech.abelianise]] for the count.'
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- grp.zoo.c7-c3
+- tech.abelianise
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] to find $P$; [[tech.abelianise]] for the count.'
+  related_uses:
+  - '[[grp.zoo.c7-c3]]; [[grp.sylow.order-pq]], where the same Sylow count and the same derived subgroup
+    appear for all orders $pq$; Exercise 1.'

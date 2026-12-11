@@ -1,0 +1,37 @@
+id: grp.sylow.sylow-of-subgroup.proof-containment-and-maximality
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on arbitrary subgroups (containment, then maximality in $H$).**
+
+  *Idea.* A Sylow subgroup $Q$ of $H$ lies in a Sylow subgroup $P$ of $G$; then $H \cap P$ is a $p$-subgroup of $H$ containing $Q$, so it is $Q$. A subgroup is recovered from the Sylow subgroup of $G$ chosen above it, so there are at least as many of the latter.
+
+  *(a).* Here a Sylow $p$-subgroup of $H$ is used in formulation A. Let $Q \in \operatorname{Syl}_p(H)$. It is a $p$-subgroup of $G$, so it lies in some $P \in \operatorname{Syl}_p(G)$ ([[grp.sylow.first-facts]] (a)). For any such $P$, $H \cap P$ is a subgroup of $P$, so a $p$-subgroup, it lies in $H$, and it contains $Q$. By maximality of $Q$ among the $p$-subgroups of $H$, $Q = H \cap P$.
+
+  *(b).* Let $P \in \operatorname{Syl}_p(G)$. Choose any $Q \in \operatorname{Syl}_p(H)$. By [[grp.sylow.containment]], $Q \le gPg^{-1}$ for some $g \in G$, and $gPg^{-1} \in \operatorname{Syl}_p(G)$. By (a), $Q = H \cap gPg^{-1}$.
+
+  *(c).* For each $Q \in \operatorname{Syl}_p(H)$ choose, by (a), some $P_Q \in \operatorname{Syl}_p(G)$ with $Q \le P_Q$. The rule $Q \mapsto P_Q$ is injective: by (a), $Q = H \cap P_Q$, so $Q$ is determined by $P_Q$. An injective map from $\operatorname{Syl}_p(H)$ to $\operatorname{Syl}_p(G)$ gives $n_p(H) \le n_p(G)$.
+
+
+
+  Only one proof is given here. The lesson on existence reaches (b) differently, by counting orders ([[grp.sylow.sylow-descends-to-subgroup]]); that proof gives the subgroup of the full $p$-power order of $H$ directly, without maximality.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 394
+  last: 410
+cited_uses:
+- atom: grp.sylow.containment
+  citation: '[[grp.sylow.first-facts]] (a), [[grp.sylow.containment]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.first-facts]] (a), [[grp.sylow.containment]].'
+legacy_target: grp.sylow.sylow-of-subgroup
+references:
+- grp.sylow.containment
+- grp.sylow.first-facts
+- grp.sylow.sylow-descends-to-subgroup
+annotations:
+  uses_note:
+  - '[[grp.sylow.first-facts]] (a), [[grp.sylow.containment]].'
+  packaging:
+  - Direct.

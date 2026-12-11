@@ -1,0 +1,45 @@
+id: grp.solvable.commutator-identities.proof-expand-the-definition
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the identities.**
+
+  *Idea.* Write each side out from the definition and cancel. In 3 and 4, expand the right side; the factors $a^{-1}a$ and $c^{-1}c$ (in 3), and $b^{-1}b$ and $a^{-1}a$ (in 4), cancel.
+
+  1. $[a,b]^{-1} = (a b a^{-1} b^{-1})^{-1} = b a b^{-1} a^{-1} = [b,a]$, since the inverse of a product is the product of the inverses in the opposite order.
+
+  2. This is [[grp.solvable.commutator-trivial-iff-commute]].
+
+  3. The left side is $[ab, c] = (ab)\,c\,(ab)^{-1} c^{-1} = a b c b^{-1} a^{-1} c^{-1}$. The right side is
+  $$ (a [b,c] a^{-1})\,[a,c] = a\, b c b^{-1} c^{-1}\, a^{-1} \cdot a c a^{-1} c^{-1} = a b c b^{-1} c^{-1} c a^{-1} c^{-1} = a b c b^{-1} a^{-1} c^{-1},$$
+  cancelling $a^{-1} a$ and then $c^{-1} c$.
+
+  4. The left side is $[a, bc] = a\,(bc)\,a^{-1}\,(bc)^{-1} = a b c a^{-1} c^{-1} b^{-1}$. The right side is
+  $$ [a,b]\,(b [a,c] b^{-1}) = a b a^{-1} b^{-1} \cdot b\, a c a^{-1} c^{-1}\, b^{-1} = a b a^{-1} a c a^{-1} c^{-1} b^{-1} = a b c a^{-1} c^{-1} b^{-1},$$
+  cancelling $b^{-1} b$ and then $a^{-1} a$.
+
+  5. Conjugation by $g$, the map $z \mapsto g z g^{-1}$, is a homomorphism from $G$ to $G$: $(g z g^{-1})(g w g^{-1}) = g z w g^{-1}$. So 5 is the case of 6 in which $f$ is conjugation by $g$.
+
+  6. A homomorphism carries products to products and inverses to inverses, so $f(a b a^{-1} b^{-1}) = f(a) f(b) f(a)^{-1} f(b)^{-1} = [f(a), f(b)]$.
+
+  For the closing sentence: by 1 the inverse of a commutator is a commutator, by 5 so is every conjugate of one, and by 6 a homomorphism carries a commutator to a commutator. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 182
+  last: 207
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+legacy_target: grp.solvable.commutator-identities
+references:
+- grp.foundations.group
+- grp.homs.homomorphism
+- grp.solvable.commutator-trivial-iff-commute
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct computation.

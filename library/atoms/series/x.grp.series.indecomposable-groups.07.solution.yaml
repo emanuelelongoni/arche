@@ -1,0 +1,32 @@
+id: x.grp.series.indecomposable-groups.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step 5. The map is bijective, by step 4, but it is not a homomorphism.
+
+  For it to be a homomorphism one needs $(aa')(kk') = (ak)(a'k')$ for all $a, a' \in A_3$ and $k, k' \in K$, that is, $a'k = ka'$: every element of $K$ must commute with every element of $A_3$. That holds when $K$ is normal as well ([[grp.products.internal-direct-product-equivalents]]), and $K$ is not normal. Explicitly, with permutations composed from right to left, $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2\,3)(1\,2) = (1\,3)$.
+
+  Steps 1 to 4 are correct: they say that $K$ is a complement of the normal subgroup $A_3$, so that $S_3$ is the semidirect product of $A_3$ by $K$. Step 6 would follow from step 5. The conclusion is false in any case, because $C_3 \times C_2$ is abelian.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 831
+  last: 855
+solves: x.grp.series.indecomposable-groups.07
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a complement give a semidirect
+    product, and a direct one only if the complement is normal too.'
+references:
+- grp.products.false-complemented-is-direct-factor
+- grp.products.false-sn-is-an-times-c2
+- grp.products.internal-direct-product-equivalents
+- grp.series.false-complemented-normal-subgroup-is-a-direct-factor
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a complement give a semidirect product,
+    and a direct one only if the complement is normal too.'
+  related_uses:
+  - '[[grp.series.false-complemented-normal-subgroup-is-a-direct-factor]]; [[grp.products.false-complemented-is-direct-factor]];
+    [[grp.products.false-sn-is-an-times-c2]].'

@@ -1,0 +1,39 @@
+id: x.grp.classification.order-12-completeness.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  Since $3$ divides $12$, $G$ has an element of order $3$ ([[grp.actions.cauchy]]), so a subgroup $H$ of order $3$. Its index is $4$.
+
+  Let $G$ act on the set of the four left cosets of $H$ by left multiplication, $g \cdot kH = gkH$. This gives a homomorphism $\pi : G \to S_4$, once the cosets are numbered. Its kernel $K$ is the intersection of the conjugates of $H$ ([[grp.actions.coset-action]]): indeed $g$ fixes the coset $kH$ exactly when $k^{-1} g k \in H$, that is, $g \in kHk^{-1}$. In particular $K \subseteq H$, so $K$ has order $1$ or $3$ ([[grp.cosets.lagrange]]), and $K$ is normal in $G$, being a kernel.
+
+  If $K$ had order $3$ then $K = H$ would be a normal subgroup of order $3$, which $G$ does not have. So $K$ is trivial, $\pi$ is injective, and its image is a subgroup of $S_4$ of order $12$. By [[grp.classification.s4-index-two-is-a4]] the image is $A_4$. So $G \cong A_4$. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 769
+  last: 786
+solves: x.grp.classification.order-12-completeness.07
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], then [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.act-on-cosets]], then [[tech.identify-by-a-faithful-action-and-order]].'
+references:
+- grp.actions.cauchy
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.classification.s4-index-two-is-a4
+- grp.cosets.lagrange
+- grp.sylow.simple-of-order-60
+- tech.act-on-cosets
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], then [[tech.identify-by-a-faithful-action-and-order]].'
+  related_uses:
+  - The general statement is [[grp.actions.n-factorial]]. With a subgroup of index $5$ in a simple group
+    of order $60$ the same two moves give $A_5$ ([[grp.sylow.simple-of-order-60]]). Compared with Proof
+    A of the theorem on the normal Sylow subgroup, the set acted on has changed (cosets of one subgroup
+    of order $3$, in place of the four subgroups of order $3$) and the count of Sylow subgroups is no
+    longer needed; in return this argument does not show that there are four subgroups of order $3$ until
+    $G$ has been identified.

@@ -1,0 +1,33 @@
+id: x.grp.products.semidirect-families.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $|G| = 18$; one element of order $1$, eight of order $3$, nine of order $2$; trivial centre; class sizes $1, 2, 2, 2, 2, 9$. (b) $|D_9| = 18$; one element of order $1$, two of order $3$, six of order $9$, nine of order $2$; trivial centre; class sizes $1, 2, 2, 2, 2, 9$. (c) No.
+
+  (a) Put $A = C_3 \times C_3$, so $|G| = 2 \cdot 9 = 18$. The eight elements of $A$ other than $e$ have order $3$. The nine elements outside $A$ have order $2$ (part 1 of [[grp.products.generalised-dihedral]]). No element of $A$ other than $e$ has square $e$, so $A[2]$ is trivial and the centre is trivial (part 3). Squaring is a bijection of $A$, with inverse itself, since $a^4 = a$; so $A^2 = A$, and by part 4 the nine elements outside $A$ form one class. Inside $A$, conjugation by elements of $A$ does nothing and conjugation by elements outside $A$ inverts, so the class of $a \ne e$ is $\lbrace a, a^{-1} \rbrace$, of size $2$ because $a \ne a^{-1}$. That gives $1 + 2 + 2 + 2 + 2 + 9 = 18$.
+
+  (b) In $D_9$ the rotations $r^i$ have order $9/\gcd(i, 9)$: order $3$ for $i = 3, 6$ and order $9$ for $i = 1, 2, 4, 5, 7, 8$. The nine elements $r^i s$ have order $2$. By Exercise 4, with $n = 9$ odd, the centre is trivial and the classes are $\lbrace e \rbrace$, four pairs $\lbrace r^i, r^{-i} \rbrace$ and the nine reflections.
+
+  (c) $D_9$ has elements of order $9$ and $G$ has none, so they are not isomorphic. The two groups have the same order, the same class sizes, trivial centres and the same number of elements of order $2$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 898
+  last: 921
+solves: x.grp.products.semidirect-families.08
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.dih-cp-cp
+- grp.classification.order-18
+- grp.classification.order-statistics
+- grp.products.generalised-dihedral
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Both groups are on the list of groups of order $18$ ([[grp.classification.order-18]]), and $\operatorname{Dih}(C_p
+    \times C_p)$ for a prime $p$ is [[grp.classification.dih-cp-cp]]. Counting elements of each order
+    as the first invariant to try is [[grp.classification.order-statistics]].

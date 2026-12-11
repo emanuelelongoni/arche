@@ -1,0 +1,40 @@
+id: grp.series.exchange-property
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the exchange property).**
+
+  *Part 1: one factor.* Let $G$ be a group with two direct decompositions
+
+  $$G = H \times L, \qquad G = K_1 \times K_2 \times \cdots \times K_s \quad (s \ge 1) .$$
+
+  Let $\pi$ be the projection onto $H$ belonging to the first (its kernel is $L$) and $p_j$ the projection onto $K_j$ belonging to the second. For $j = 1, \dots, s$ let $f_j : H \to H$ be the map $f_j(h) = \pi(p_j(h))$.
+
+  - (a) Each $f_j$ is a normal endomorphism of $H$; for $j \ne k$ every element of $\operatorname{im} f_j$ commutes with every element of $\operatorname{im} f_k$; and $f_1 + \dots + f_s = \mathrm{id}_H$.
+  - (b) If $H$ is indecomposable and satisfies Max-n and Min-n, then at least one $f_j$ is an automorphism of $H$.
+  - (c) Let $j$ be an index such that $f_j$ is an automorphism of $H$, and suppose that $H \ne 1$ and that $K_j$ is indecomposable. Then the restriction of $p_j$ to $H$ is an isomorphism $H \to K_j$, the restriction of $\pi$ to $K_j$ is an isomorphism $K_j \to H$, and
+
+  $$G = K_j \times L .$$
+
+    In particular $K_j \cap L = 1$, so $K_j$ is not contained in $L$.
+
+  *Part 2: all factors in turn.* Let $G$ be a group that satisfies Max-n and Min-n, and let
+
+  $$G = H_1 \times \cdots \times H_r = K_1 \times \cdots \times K_s \qquad (r, s \ge 1)$$
+
+  be two Remak decompositions of $G$, with $p_j$ the projection onto $K_j$ belonging to the second. Then $r = s$, and the $K_j$ can be numbered so that, for every $i$ with $0 \le i \le r$,
+
+  $$G = K_1 \times \cdots \times K_i \times H_{i+1} \times \cdots \times H_r ,$$
+
+  and so that for every $i$ with $1 \le i \le r$ the restriction of $p_i$ to $H_i$ is an isomorphism $H_i \to K_i$.
+
+  Where the hypotheses enter in part 1: (a) needs nothing. (b) needs that $H$ is indecomposable with both chain conditions, and nothing about the $K_j$. (c) needs that $K_j$ is indecomposable and $H \ne 1$, and no chain condition. In (c) the conclusion is about the particular $K_j$ singled out by the automorphism $f_j$: another factor isomorphic to $H$ need not do ([[grp.series.false-any-isomorphic-factor-can-be-exchanged]]).
+
+  In part 2 the decomposition in the display is the first decomposition for $i = 0$ and the second for $i = r$; each step replaces one $H_i$ by one $K_i$ and keeps the product direct.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 178
+  last: 208
+references:
+- grp.series.false-any-isomorphic-factor-can-be-exchanged

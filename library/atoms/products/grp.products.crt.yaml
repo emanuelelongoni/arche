@@ -1,0 +1,20 @@
+id: grp.products.crt
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem 1 (Chinese remainder theorem for two cyclic groups).** Let $m, n \ge 1$.
+
+  (a) The rule $\theta(x \bmod mn) = (x \bmod m,\ x \bmod n)$ is a well-defined homomorphism $\theta : \mathbb{Z}/mn \to \mathbb{Z}/m \times \mathbb{Z}/n$.
+
+  (b) The following are equivalent:
+    1. $\gcd(m, n) = 1$;
+    2. $\theta$ is an isomorphism;
+    3. $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic.
+
+  So $C_m \times C_n \cong C_{mn}$ exactly when $m$ and $n$ are coprime. In the language of congruences, (1) implies (2) says: if $\gcd(m, n) = 1$, then for all integers $a$ and $b$ there is an integer $x$ with $x \equiv a \pmod m$ and $x \equiv b \pmod n$, and the solutions form a single residue class modulo $mn$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 143
+  last: 154
+references: []

@@ -1,0 +1,31 @@
+id: grp.pgroups.automorphism-of-order-p.proof-shear-along-a-maximal-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 1: one shear for every $p$-group of order at least $p^2$.**
+
+  *Idea.* Take a maximal subgroup $M$ and an element $z$ of order $p$ in $Z(G) \cap M$. Multiplying the elements of the $k$-th coset of $M$ by $z^k$ is an automorphism of order $p$. The hypothesis $\lvert G \rvert \ge p^2$ is used once, to make $M$ non-trivial.
+
+  Since $G$ is not trivial it has a maximal subgroup $M$, and $M$ is normal of index $p$ ([[grp.pgroups.maximal-subgroups]]). So $G/M$ is cyclic of order $p$, and there is a surjective homomorphism $\lambda \colon G \to \mathbb{Z}/p$ with kernel $M$. Since $\lvert G \rvert \ge p^2$, $M$ is a non-trivial normal subgroup of $G$, so $Z(G) \cap M$ contains an element $z$ of order $p$ ([[grp.pgroups.normal-meets-centre]], and a power of a non-identity element). Then $z \in Z(G)$, $z^p = e$, and $\lambda(z) = 0$ because $z \in M$. By part 1 of [[grp.pgroups.central-shear-automorphisms]], $\sigma_\lambda \colon g \mapsto g z^{\lambda(g)}$ is an automorphism, of order $p$ because $z \ne e$ and $\lambda \ne 0$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 401
+  last: 412
+cited_uses:
+- atom: grp.pgroups.central-shear-automorphisms
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
+legacy_target: grp.pgroups.automorphism-of-order-p
+references:
+- grp.pgroups.central-shear-automorphisms
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.normal-meets-centre
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
+  packaging:
+  - Direct construction.

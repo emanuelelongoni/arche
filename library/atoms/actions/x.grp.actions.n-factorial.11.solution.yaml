@@ -1,0 +1,43 @@
+id: x.grp.actions.n-factorial.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $n = [G : H]$ and let $N$ be the core of $H$. By part 1 of [[grp.actions.n-factorial]], $N$ is a normal subgroup of $G$ contained in $H$, so $N \ne G$. By part 2, $[G : N]$ is finite (it divides $n!$). If $N$ were $\lbrace e \rbrace$, then $G$ would have $[G : \lbrace e \rbrace] = |G|$ finite, which it is not. So $N$ is a normal subgroup other than $\lbrace e \rbrace$ and $G$, and $G$ is not simple; and $N$ is a normal subgroup of finite index other than $G$.
+
+  (b) Write $\mathbb{Q}$ additively and let $H$ be a subgroup of finite index $n$. The group $\mathbb{Q}$ is abelian, so $H$ is normal and the quotient $\mathbb{Q}/H$ is a group with $n$ elements. By Lagrange's theorem in $\mathbb{Q}/H$, the order of every element divides $n$, so $n(x + H) = H$, that is, $nx \in H$, for every $x \in \mathbb{Q}$. Now let $y \in \mathbb{Q}$. Then $y/n$ is rational and $y = n \cdot (y/n) \in H$. So $H = \mathbb{Q}$. $\blacksquare$
+
+  So part (a) has nothing to say about $\mathbb{Q}$: the hypothesis "a proper subgroup of finite index" can fail in an infinite group. ($\mathbb{Q}$ is not simple for another reason: it is abelian and the integers form a normal subgroup other than $\lbrace 0 \rbrace$ and $\mathbb{Q}$.) Infinite simple groups exist, and by (a) none of them has a proper subgroup of finite index.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 661
+  last: 681
+solves: x.grp.actions.n-factorial.11
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]] in (a), through the theorem. [[tech.work-in-a-quotient]] in (b): the
+    statement "$nx$ differs from $0$ by an element of $H$" becomes the equation $n(x + H) = H$ in $\mathbb{Q}/H$,
+    where Lagrange''s theorem applies.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.act-on-cosets]] in (a), through the theorem. [[tech.work-in-a-quotient]] in (b): the
+    statement "$nx$ differs from $0$ by an element of $H$" becomes the equation $n(x + H) = H$ in $\mathbb{Q}/H$,
+    where Lagrange''s theorem applies.'
+references:
+- grp.abelian.divisible-group
+- grp.actions.finite-index-contains-normal-finite-index
+- grp.actions.n-factorial
+- grp.cosets.poincare
+- grp.zoo.q-and-q-mod-z
+- tech.act-on-cosets
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]] in (a), through the theorem. [[tech.work-in-a-quotient]] in (b): the statement
+    "$nx$ differs from $0$ by an element of $H$" becomes the equation $n(x + H) = H$ in $\mathbb{Q}/H$,
+    where Lagrange''s theorem applies.'
+  related_uses:
+  - 'The argument of (b) works for every divisible abelian group ([[grp.abelian.divisible-group]]), for
+    instance $\mathbb{Q}/\mathbb{Z}$ ([[grp.zoo.q-and-q-mod-z]]). The second claim of (a) holds in every
+    group: a subgroup of finite index contains a normal subgroup of finite index ([[grp.actions.finite-index-contains-normal-finite-index]]).
+    The normal subgroup of (a) is also reached by [[grp.cosets.poincare]], which bounds the index of the
+    core by $n^n$ instead of $n!$.'

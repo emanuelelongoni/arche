@@ -1,0 +1,30 @@
+id: x.grp.solvable.commutators.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  By Exercise 6, $[x^m, y] = c^m$. Put $u = x^m$ and $v = y$, and let $d = [u, v] = c^m$. Since $c$ commutes with $x$ and $y$, the element $d = c^m$ commutes with $u = x^m$ and with $v = y$. So the pair $(u, v)$ satisfies the hypothesis of Exercise 6, and its first equality, applied with exponent $n$, gives $[u, v^n] = d^n$, that is,
+
+  $$ [x^m, y^n] = (c^m)^n = c^{mn} . $$
+
+  Written out, $c^{mn} = x^m y^n x^{-m} y^{-n}$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 514
+  last: 531
+solves: x.grp.solvable.commutators.07
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.nilpotent-group
+- grp.pgroups.order-p-cubed
+- grp.solvable.central-commutator-powers
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - This is [[grp.solvable.central-commutator-powers]] for positive exponents, reached by applying a one-variable
+    rule to a new pair, as in the second half of Proof B. The same bookkeeping in groups of class $2$
+    appears in [[grp.nilpotent.nilpotent-group]] and in the groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]).

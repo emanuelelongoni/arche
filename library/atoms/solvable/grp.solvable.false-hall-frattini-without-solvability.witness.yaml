@@ -1,0 +1,17 @@
+id: grp.solvable.false-hall-frattini-without-solvability.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  Let $N = GL_3(\mathbb{F}_2)$ and let $\tau$ be the map $A \mapsto (A^{T})^{-1}$, the inverse of the transpose. It is an automorphism of $N$, since $((AB)^T)^{-1} = (B^TA^T)^{-1} = (A^T)^{-1}(B^T)^{-1}$, and $\tau^2$ is the identity. Let $G = N \rtimes \langle \tau \rangle$, the set of pairs $(A, \varepsilon)$ with $A \in N$ and $\varepsilon \in \lbrace 0, 1 \rbrace$, with $(A, \varepsilon)(B, \delta) = (A\,\tau^\varepsilon(B), \varepsilon + \delta)$; it has order $336$, and $N$ (the pairs with $\varepsilon = 0$) is normal of index $2$. Let $H = \lbrace (A, 0) : Ae_1 = e_1 \rbrace$, the stabiliser of $e_1$, a Hall $\lbrace 2, 3 \rbrace$-subgroup of $N$.
+
+  Write $t = (I, 1)$. Then $t(A, 0)t^{-1} = (\tau(A), 0)$, so $tHt^{-1} = \lbrace (\tau(A), 0) : Ae_1 = e_1 \rbrace$. For $Y = \tau(A)$ we have $A = \tau(Y)$, and $\tau(Y)e_1 = e_1$ says $(Y^T)^{-1}e_1 = e_1$, that is $Y^Te_1 = e_1$, that is, the first row of $Y$ is $(1, 0, 0)$. Such a $Y$ preserves the plane $W = \lbrace w : w_1 = 0 \rbrace$ (the first coordinate of $Yw$ is $w_1$). So $tHt^{-1}$ lies in the stabiliser of the plane $W$, and as both have order $24$, it is that stabiliser. Every element of $G$ outside $N$ is $(A, 0)\,t$, and conjugation by it carries $H$ to the conjugate by $A$ of a plane stabiliser, again a plane stabiliser, which is not $H$ ([[grp.solvable.false-hall-subgroups-conjugate-in-every-group]]). So no element outside $N$ normalises $H$. Inside $N$, the normaliser of $H$ is $H$: it lies between $H$ and $N$, the only subgroups of $N$ of order divisible by $24$ are of order $24$ or $168$, and $H$ is not normal in the simple group $N$. So $N_G(H) = H$ and $N\,N_G(H) = N \ne G$.
+
+  *Where the argument fails.* The proof corrects $g$ by an element of $N$ that conjugates $gHg^{-1}$ back to $H$; this needs $gHg^{-1}$ to be conjugate to $H$ inside $N$. Here $tHt^{-1}$ is a Hall $\lbrace 2, 3 \rbrace$-subgroup of $N$ in the other conjugacy class, and no element of $N$ brings it back.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 456
+  last: 466
+refutes: grp.solvable.false-hall-frattini-without-solvability
+references:
+- grp.solvable.false-hall-subgroups-conjugate-in-every-group

@@ -1,0 +1,54 @@
+id: grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on normal subgroups around $N$.**
+
+  *Idea.* For part 1, do Proof A, but take the central element of order $p$ inside $N$; normal subgroups always meet the centre, so there is one. For part 2, work in $G/N$. For part 3, apply parts 1 and 2 repeatedly, and get centrality for free.
+
+  *Part 1.* We prove, by induction on $n$, that for every group $G$ of order $p^n$, every normal subgroup $N$ of order $p^k$ and every $0 \le j \le k$, there is a normal subgroup $M$ of $G$ with $M \subseteq N$ and $|M| = p^j$. If $j = 0$, take $M = \lbrace e \rbrace$; this covers $n = 0$. Let $j \ge 1$; then $k \ge 1$, so $N$ is a non-trivial normal subgroup and $n \ge 1$. By [[grp.pgroups.normal-meets-centre]], $N \cap Z(G)$ is not trivial. It is a subgroup, so a power of one of its non-identity elements is an element $z \in N \cap Z(G)$ of order $p$ ([[grp.foundations.order-of-power]]). The subgroup $Z = \langle z \rangle$ has order $p$, is normal in $G$ because $z$ is central, and lies in $N$.
+
+  In $G/Z$, of order $p^{n-1}$, the subgroup $N/Z$ is normal of order $p^{k-1}$, by the correspondence theorem ([[grp.homs.correspondence]]). Since $0 \le j - 1 \le k - 1$, the induction hypothesis gives a normal subgroup $\overline{M}$ of $G/Z$ with $\overline{M} \subseteq N/Z$ and $|\overline{M}| = p^{j-1}$. Its preimage $M$ in $G$ is normal, has order $p^j$, and lies in the preimage of $N/Z$, which is $N$, because the correspondence keeps inclusions.
+
+  *Part 2.* The quotient $G/N$ has order $p^{n-k}$, and $0 \le j - k \le n - k$. By [[grp.pgroups.subgroups-of-every-order]] it has a normal subgroup of order $p^{j-k}$. Its preimage in $G$ is normal, contains $N$, and has order $p^{j-k} \cdot p^k = p^j$.
+
+  *Part 3.* Put $G_k = N$. For $i = k, k-1, \dots, 1$ in turn, apply part 1 to the normal subgroup $G_i$, of order $p^i$, with $j = i - 1$: it gives a normal subgroup $G_{i-1}$ of $G$ of order $p^{i-1}$ inside $G_i$. For $i = k, k+1, \dots, n-1$ in turn, apply part 2 to the normal subgroup $G_i$ with $j = i + 1$: it gives a normal subgroup $G_{i+1}$ of $G$ of order $p^{i+1}$ containing $G_i$. This gives a chain of normal subgroups $\lbrace e \rbrace = G_0 < G_1 < \cdots < G_n = G$ with $|G_i| = p^i$ and $G_k = N$.
+
+  It remains to see that each step is central. Fix $i < n$. The subgroup $G_{i+1}/G_i$ of $G/G_i$ is normal, since $G_{i+1}$ is normal in $G$ (correspondence theorem), and it has order $p$. The group $G/G_i$ is a $p$-group, and a normal subgroup of order $p$ of a $p$-group lies in its centre ([[grp.pgroups.normal-of-order-p-central]]). $\blacksquare$
+
+
+  The last paragraph proves something worth keeping: **every chain of normal subgroups of $G$ whose steps have index $p$ is automatically a central chain.** Exercise 9 asks for a proof of this that does not quote [[grp.pgroups.normal-of-order-p-central]].
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 226
+  last: 245
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
+    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
+    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
+    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+- atom: grp.pgroups.normal-of-order-p-central
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
+    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+- atom: grp.pgroups.subgroups-of-every-order
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
+    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+legacy_target: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+references:
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.subgroups-of-every-order
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
+    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+  packaging:
+  - Part 1 by induction on $n$; part 2 directly; part 3 by iterating parts 1 and 2.

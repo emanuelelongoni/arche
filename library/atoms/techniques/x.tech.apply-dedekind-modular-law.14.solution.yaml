@@ -1,0 +1,33 @@
+id: x.tech.apply-dedekind-modular-law.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The data are the cue of this lesson: a factorisation $G = N \, N_G(P)$ and a subgroup $L$ above one factor; line 2 makes the move, correctly. But the question is about $X = N_G(L)$, a group that contains $L$, and a factorisation of $L$ says nothing about elements outside $L$. The move does factorise $X$ too: $X$ contains $N_G(P)$, so $X = (N \cap X) N_G(P)$. But its first factor $N \cap X$ is not known to lie in $L$, and showing that it does needs the conjugacy of Sylow subgroups inside $N \cap L$, which is the content of the Frattini argument. Line 6 gives a factorisation of $X$ whose first factor, $N \cap L$, does lie in $L$; that is the one the proof needs.
+
+  **Answer.** Any of 3, 7, 4, 6, 1; 3, 4, 7, 6, 1; 4, 3, 7, 6, 1. Lines 2 and 5 are removed: line 5 is false, and line 2 is true but not used.
+
+  *Why these orders.* Line 3 names $X$, so it comes before lines 7, 6 and 1, which mention $X$. Line 6 needs $N \cap L$ normal in $X$ (line 7) and $P$ a Sylow subgroup of $N \cap L$ (line 4). Line 1 reads off the factors of line 6. Line 4 does not mention $X$, so it may stand anywhere before line 6, even before line 3; these three orders are the only ones that respect these needs.
+
+  *Why line 2 is removed.* It is true, being the move, but no other line uses it: it describes $L$, and the proof needs $X$. A proof that keeps it, such as 2, 3, 7, 4, 6, 1, is still a proof, with a line that is not used; the statement asks for such lines to be removed.
+
+  *Why line 5 is removed.* Its inference is invalid: $P$ need not be normal in $L$, and normality is not transitive. Its conclusion can be false: with $N = G = S_4$ and $p = 3$, $P = \langle (1\,2\,3) \rangle$ and $L = S_4$ contains $N_G(P)$, $X = S_4$, and $P$ is not normal in $S_4$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 518
+  last: 547
+solves: x.tech.apply-dedekind-modular-law.14
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]].'
+references:
+- grp.solvable.hall-frattini-argument
+- grp.sylow.normaliser-self-normalising
+- tech.apply-dedekind-modular-law.eg-normaliser-of-a-sylow-of-a-normal-subgroup
+- tech.frattini-argument
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]].'
+  related_uses:
+  - '[[grp.sylow.normaliser-self-normalising]], the case $N = G$; [[tech.apply-dedekind-modular-law.eg-normaliser-of-a-sylow-of-a-normal-subgroup]],
+    where the move does serve, because the question there is about subgroups lying above $N_G(P)$; [[grp.solvable.hall-frattini-argument]].'

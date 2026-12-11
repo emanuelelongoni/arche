@@ -1,0 +1,26 @@
+id: x.grp.foundations.subgroups-of-cyclic.04.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $g^r \in H$, because $g^r = g^k (g^m)^{-q}$.
+
+  By the laws of exponents $g^r = g^{k - qm} = g^k g^{-qm} = g^k (g^m)^{-q}$ ([[grp.foundations.laws-of-exponents]]). Here $g^k = x \in H$, and $(g^m)^{-q} \in H$ because $H$ contains $g^m$ and is closed under products and inverses. So the product $g^r$ lies in $H$. Without this step the next sentence has nothing to contradict: minimality of $m$ says something only about exponents $r$ with $g^r \in H$.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 580
+  last: 597
+solves: x.grp.foundations.subgroups-of-cyclic.04
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.take-least-exponent-and-divide]].'
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element.proof-divide-by-the-least-exponent
+- grp.foundations.subgroups-of-z.proof-least-positive-element
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.take-least-exponent-and-divide]].'
+  related_uses:
+  - '[[grp.foundations.subgroups-of-z.proof-least-positive-element]]; [[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]].'

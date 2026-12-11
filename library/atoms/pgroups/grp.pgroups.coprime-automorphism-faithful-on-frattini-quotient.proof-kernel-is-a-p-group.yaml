@@ -1,0 +1,30 @@
+id: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-kernel-is-a-p-group
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on automorphisms of order prime to $p$: the kernel is a $p$-group.**
+
+  *Idea.* The hypothesis says $\alpha \in K$, and the order of an element of $K$ is a power of $p$.
+
+  By hypothesis $\alpha$ lies in the kernel $K$ of $\rho$. By part 2 of [[grp.pgroups.aut-acts-on-frattini-quotient]], $\lvert K \rvert$ is a power of $p$, so by [[grp.cosets.lagrange]] the order of $\alpha$ is a power of $p$. It is also prime to $p$. So it is $1$ and $\alpha$ is the identity.
+
+  For the second form: the kernel of the restriction of $\rho$ to $A$ is $A \cap K$, whose order divides both $\lvert A \rvert$, which is prime to $p$, and $\lvert K \rvert$, a power of $p$. So $A \cap K$ is trivial, $\rho$ is injective on $A$, and $A \cong \rho(A) \le \operatorname{Aut}(V) \cong GL_d(\mathbb{F}_p)$. Conversely the second form gives the first on taking $A = \langle \alpha \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 333
+  last: 344
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+references:
+- grp.cosets.lagrange
+- grp.pgroups.aut-acts-on-frattini-quotient
+annotations:
+  uses_note:
+  - '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

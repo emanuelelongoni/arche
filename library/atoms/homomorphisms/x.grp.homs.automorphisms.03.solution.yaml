@@ -1,0 +1,44 @@
+id: x.grp.homs.automorphisms.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Write $\Psi(f) = \psi f \psi^{-1}$ for $f \in \operatorname{Aut}(G)$. It is a composite of three isomorphisms $H \to G \to G \to H$, so it is a bijective homomorphism from $H$ to $H$ ([[grp.homs.composite-of-homomorphisms]], [[grp.homs.inverse-of-isomorphism]]), that is $\Psi(f) \in \operatorname{Aut}(H)$.
+
+  *A homomorphism.* $\Psi(f)\Psi(g) = \psi f \psi^{-1} \psi g \psi^{-1} = \psi f g \psi^{-1} = \Psi(fg)$.
+
+  *A bijection.* The rule $k \mapsto \psi^{-1} k \psi$ from $\operatorname{Aut}(H)$ to $\operatorname{Aut}(G)$ is, by the same argument with $\psi^{-1}$ in place of $\psi$, well defined, and composing it with $\Psi$ either way gives the identity. So $\Psi$ is an isomorphism.
+
+  *Inner to inner.* For $g \in G$ and $y \in H$, with $x = \psi^{-1}(y)$,
+  $$\Psi(c_g)(y) = \psi(g x g^{-1}) = \psi(g)\, y\, \psi(g)^{-1} = c_{\psi(g)}(y).$$
+  So $\Psi(c_g) = c_{\psi(g)}$, and since $\psi$ is onto, every $c_h$ with $h \in H$ is of this form. So $\Psi(\operatorname{Inn}(G)) = \operatorname{Inn}(H)$.
+
+  *In consequence $\operatorname{Out}(G) \cong \operatorname{Out}(H)$.* Let $\pi \colon \operatorname{Aut}(H) \to \operatorname{Out}(H)$ be the projection onto the quotient. The composite $\pi \Psi$ is a homomorphism, and it is surjective because $\Psi$ and $\pi$ are. Its kernel is the set of $f$ with $\Psi(f) \in \operatorname{Inn}(H)$; since $\Psi$ is a bijection carrying $\operatorname{Inn}(G)$ onto $\operatorname{Inn}(H)$, that set is $\operatorname{Inn}(G)$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G) \cong \operatorname{Out}(H)$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 607
+  last: 630
+solves: x.grp.homs.automorphisms.03
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.transport-structure-along-an-isomorphism]]; [[tech.identify-a-quotient-by-a-surjection]]
+    for $\operatorname{Out}(G) \cong \operatorname{Out}(H)$.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]; [[tech.identify-a-quotient-by-a-surjection]]
+    for $\operatorname{Out}(G) \cong \operatorname{Out}(H)$.'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.homs.composite-of-homomorphisms
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.homs.inverse-of-isomorphism
+- grp.permutations.conjugacy-is-cycle-type
+- tech.identify-a-quotient-by-a-surjection
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]; [[tech.identify-a-quotient-by-a-surjection]] for
+    $\operatorname{Out}(G) \cong \operatorname{Out}(H)$.'
+  related_uses:
+  - The computation for inner automorphisms is part 2 of [[grp.homs.inner-automorphisms]] with $\psi$
+    in place of $f$; [[grp.actions.stabilisers-conjugate]]; [[grp.permutations.conjugacy-is-cycle-type]].

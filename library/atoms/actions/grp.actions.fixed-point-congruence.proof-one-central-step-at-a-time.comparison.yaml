@@ -1,0 +1,17 @@
+id: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Comparing the two proofs.** They make the same count. Proof A removes every non-trivial orbit at once and needs to know that every divisor of $p^n$ other than $1$ is a multiple of $p$. Proof B removes the non-trivial orbits of a subgroup of order $p$, where the only possible sizes are $1$ and $p$, and passes the rest of the work to a smaller group. So by the standard of this library they are one idea, not two.
+
+  They differ in what they need and in what they show. Proof A needs nothing about the structure of $G$, and it generalises at once: the divisibility statement [[grp.actions.fixed-points-divisibility]] is Proof A with any $k$ in place of $p$, and the group need not be a $p$-group. Proof B needs a central subgroup of order $p$, which comes from the non-trivial centre, itself proved by the same count applied to conjugation; and it shows a structural fact that Proof A hides: for a normal subgroup $N$, the points fixed by $G$ are the points of $\operatorname{Fix}_N(X)$ fixed by $G/N$. Read for what it uses, Proof B never needs $Z$ to be central, only normal. For a subgroup of order $p$ that gains nothing, since in a $p$-group a normal subgroup of order $p$ is central (Exercise 8). The gain comes with a larger normal subgroup: if the induction is made strong, so that the congruence is known for all smaller $p$-groups, any normal subgroup other than $\lbrace e \rbrace$ and $G$ will do in place of one of order $p$ (Exercise 11 makes this exact). That form generalises along any chain of normal subgroups, and it is the form in which fixed-point arguments are run one layer at a time.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 220
+  last: 249
+source_proof_group:
+- grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+- grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+references:
+- grp.actions.fixed-points-divisibility

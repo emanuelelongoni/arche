@@ -1,0 +1,25 @@
+id: grp.pgroups.extraspecial-central-product-decomposition
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (decomposition into groups of order $p^3$).** Let $G$ be an extraspecial group of order $p^{1+2n}$, $Z = Z(G)$ and $z$ a generator of $Z$. Call elements $x_1, y_1, \dots, x_n, y_n$ of $G$ a *symplectic family for $z$* if
+
+  $$[x_i, y_i] = z \ \text{ for every } i, \qquad\text{and}\qquad [x_i, x_j] = [y_i, y_j] = e \ \text{ for all } i, j, \qquad [x_i, y_j] = e \ \text{ for } i \ne j .$$
+
+  1. $G$ has a symplectic family for $z$.
+  2. For every symplectic family, the cosets $\bar x_1, \bar y_1, \dots, \bar x_n, \bar y_n$ form a symplectic basis of $G/Z$, and the subgroups $H_i = \langle x_i, y_i \rangle$ satisfy:
+     - each $H_i$ is a non-abelian group of order $p^3$ with $Z(H_i) = Z$;
+     - $H_i$ and $H_j$ commute elementwise for $i \ne j$;
+     - $G = H_1 H_2 \cdots H_n$;
+     - for $n \ge 2$ and each $i$, the intersection of $H_i$ with the product of the other $H_j$ is $Z$.
+
+  So $G$ is the internal central product of $n$ non-abelian subgroups of order $p^3$, any two of which meet in their common centre $Z$. By part 2 of [[grp.pgroups.central-product]], applied $n - 1$ times, $G \cong (\cdots((H_1 \circ H_2) \circ H_3) \cdots) \circ H_n$, with the centres identified at each step.
+
+  For $n = 1$ the theorem says that $G = \langle x, y \rangle$ for any two elements with $[x, y] = z$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 205
+  last: 220
+references:
+- grp.pgroups.central-product

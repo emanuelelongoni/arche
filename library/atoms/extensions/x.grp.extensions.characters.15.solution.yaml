@@ -1,0 +1,42 @@
+id: x.grp.extensions.characters.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $C_1, \dots, C_r$ be the conjugacy classes, with representatives $g_1, \dots, g_r$, and let $U$ be the $r \times r$ matrix with entries
+
+  $$u_{ij} = \sqrt{\frac{|C_j|}{|G|}}\ \chi_i(g_j) .$$
+
+  By the formula for the inner product of class functions as a sum over classes ([[grp.extensions.character]]) and by [[grp.extensions.character-orthogonality]],
+
+  $$\sum_{j=1}^{r}u_{ij}\,\overline{u_{lj}} = \frac{1}{|G|}\sum_{j}|C_j|\,\chi_i(g_j)\overline{\chi_l(g_j)} = \langle \chi_i, \chi_l \rangle = \begin{cases} 1 & i = l, \\ 0 & i \ne l. \end{cases}$$
+
+  In matrix form, $UU^\ast = I$, where $U^\ast$ is the conjugate transpose of $U$. The matrix $U$ is square, because the number of rows equals the number of columns; this is where the hypothesis is used. For square matrices, $UU^\ast = I$ implies $U^\ast U = I$: a square matrix with a right inverse is invertible, and its right inverse is its inverse. Writing out the entry of $U^\ast U$ in row $j$, column $m$:
+
+  $$\sum_{i=1}^{r}\overline{u_{ij}}\,u_{im} = \frac{\sqrt{|C_j|\,|C_m|}}{|G|}\sum_{i}\overline{\chi_i(g_j)}\,\chi_i(g_m) = \begin{cases} 1 & j = m, \\ 0 & j \ne m. \end{cases}$$
+
+  So $\sum_i \chi_i(g_m)\overline{\chi_i(g_j)}$ is $0$ for $j \ne m$ and is $|G|/|C_j|$ for $j = m$. And $|G|/|C_j| = |C_G(g_j)|$, because the class of $g_j$ has $[G : C_G(g_j)]$ elements ([[grp.actions.class-size-is-centraliser-index]]).
+
+  For arbitrary $g$ and $h$: let $g$ lie in $C_m$ and $h$ in $C_j$. Characters are class functions, so $\chi_i(g) = \chi_i(g_m)$ and $\chi_i(h) = \chi_i(g_j)$, and conjugate elements have centralisers of the same order. The elements $g$ and $h$ are conjugate exactly when $j = m$. This gives the statement.
+
+  *Two special cases.* With $g = h = e$ the formula reads $\sum_i \chi_i(e)^2 = |G|$, and with $h = e \ne g$ it reads $\sum_i \chi_i(e)\chi_i(g) = 0$: the two formulas of part 4 of [[grp.extensions.permutation-character]], which were proved there without the hypothesis $r = k$.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1150
+  last: 1181
+solves: x.grp.extensions.characters.15
+techniques: []
+references:
+- grp.abelian.orthogonality-relations.proof-invert-the-table
+- grp.actions.class-size-is-centraliser-index
+- grp.extensions.character
+- grp.extensions.character-orthogonality
+- grp.extensions.permutation-character
+annotations:
+  technique_note:
+  - None from the registry. The solution writes the orthogonality of the rows as a matrix equation and
+    uses that a one-sided inverse of a square matrix is two-sided.
+  related_uses:
+  - '[[grp.abelian.orthogonality-relations.proof-invert-the-table]] obtains the column relations of an
+    abelian group from the row relations by the same matrix argument; Exercise 18 uses the case $g = h$
+    summed over $g$ implicitly, since $\sum_g |C_G(g)|$ is $|G|$ times the number of classes.'

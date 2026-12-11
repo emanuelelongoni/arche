@@ -1,0 +1,39 @@
+id: x.grp.cosets.lagrange.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $P \ne Q$ have order $p$. $P \cap Q$ is a subgroup of $P$ ([[grp.foundations.intersection-of-subgroups]]), so its order divides $p$ ([[grp.cosets.lagrange]]). If it were $p$, then $P \cap Q$ would be a subset of $P$ with as many elements as $P$, so $P \cap Q = P$, and likewise $P \cap Q = Q$, giving $P = Q$. So $|P \cap Q| = 1$ and $P \cap Q = \lbrace e \rbrace$.
+
+  (b) Let $x$ have order $p$. Then $\langle x \rangle$ is a subgroup of order $p$ containing $x$ ([[grp.foundations.order-of-cyclic-group]]). It is the only one: if $x \in P$ with $|P| = p$, then $\langle x \rangle \subseteq P$ and both have $p$ elements, so they are equal. Conversely, each subgroup $P$ of order $p$ is cyclic and each of its $p - 1$ elements other than $e$ generates it ([[grp.cosets.prime-order-cyclic]]), so each has order $|P| = p$. So the elements of order $p$ fall into disjoint sets, one for each subgroup of order $p$, each with exactly $p - 1$ elements, and the count follows.
+
+  (c) With $p = 3$, the number of elements of order $3$ is $2$ times the number of subgroups of order $3$, which is even. In $A_4$ there are eight $3$-cycles, the elements of order $3$, lying in four subgroups of order $3$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 546
+  last: 569
+solves: x.grp.cosets.lagrange.11
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.prime-order-cyclic
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.order-of-cyclic-group
+- grp.sylow.counting
+- grp.sylow.no-simple-below-60
+- tech.compare-sizes-to-force-equality
+- tech.count-elements-by-order
+annotations:
+  packaging:
+  - 'Direct: a partition of a set of elements into equal pieces.'
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The count is [[grp.foundations.elements-of-order-d-multiple-of-phi]] for $d = p$, where a cyclic subgroup
+    of order $d$ holds $\varphi(d)$ elements of order $d$. It is how Sylow counts become counts of elements
+    in [[grp.sylow.counting]] and in the arguments of [[grp.sylow.no-simple-below-60]].

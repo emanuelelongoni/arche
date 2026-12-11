@@ -1,0 +1,56 @@
+id: x.grp.abelian.not-sums-of-cyclics.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) True.
+
+  (a) Part 2 of [[grp.abelian.finitely-generated-subgroups-of-q]].
+
+  (b) $\mathbb{Q}/\mathbb{Z}$ is the internal direct sum of its primary components $\mathbb{Z}(p^\infty)$ ([[grp.abelian.torsion-primary-decomposition]], [[grp.abelian.eg-q-mod-z-into-prufer-groups]]). Splitting the primes into $\lbrace 2 \rbrace$ and the odd primes gives $\mathbb{Q}/\mathbb{Z} = \mathbb{Z}(2^\infty) \oplus \bigoplus_{p \text{ odd}} \mathbb{Z}(p^\infty)$, and both summands are not $0$: they contain $\overline{1/2}$ and $\overline{1/3}$.
+
+  (c) The subgroups of $\mathbb{Z}(p^\infty)$ form a chain (part 3 of [[grp.abelian.subgroups-of-prufer]]). Of two subgroups other than $0$ one contains the other, so their intersection is the smaller one, not $0$. The sufficient condition of [[grp.abelian.indecomposable-group]] applies.
+
+  (d) $A = \mathbb{Z}/2 \times \mathbb{Z}/2$: its proper subgroups have order $1$ or $2$ and are cyclic, and $A$ is the direct sum of two subgroups of order $2$. (Also $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$.)
+
+  (e) Let $D$ be an indecomposable direct summand of $\mathbb{Q}/\mathbb{Z}$.
+
+  *$D$ is divisible.* Let $\pi : \mathbb{Q}/\mathbb{Z} \to D$ be the projection belonging to a decomposition $\mathbb{Q}/\mathbb{Z} = D \oplus K$. It is a surjective homomorphism from a divisible group, so $D$ is divisible (part 1 of [[grp.abelian.divisible-closure]]).
+
+  *$D$ lies in one primary component.* $D$ is a torsion group, so it is the internal direct sum of its primary components $D_p = D \cap \mathbb{Z}(p^\infty)$ (parts 1 and 2 of [[grp.abelian.torsion-primary-decomposition]]). $D \ne 0$, so $D_p \ne 0$ for some $p$; then $D = D_p \oplus \bigoplus_{q \ne p} D_q$, and since $D$ is indecomposable the second summand is $0$. So $D = D_p \le \mathbb{Z}(p^\infty)$.
+
+  *$D$ is all of it.* $D$ is a divisible subgroup of $\mathbb{Z}(p^\infty)$ other than $0$, and the only divisible subgroups of $\mathbb{Z}(p^\infty)$ are $0$ and the whole group (part 3 of [[grp.abelian.subgroups-of-prufer]]). So $D = \mathbb{Z}(p^\infty)$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 617
+  last: 652
+solves: x.grp.abelian.not-sums-of-cyclics.05
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]] in (b) and (e); [[tech.project-onto-a-factor]] in (e);
+    [[tech.search-the-small-groups-first]] in (d).'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.argue-one-prime-at-a-time]] in (b) and (e); [[tech.project-onto-a-factor]] in (e);
+    [[tech.search-the-small-groups-first]] in (d).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.argue-one-prime-at-a-time]] in (b) and (e); [[tech.project-onto-a-factor]] in (e);
+    [[tech.search-the-small-groups-first]] in (d).'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.divisible-structure
+- grp.abelian.eg-q-mod-z-into-prufer-groups
+- grp.abelian.false-indecomposable-is-cyclic
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.abelian.indecomposable-group
+- grp.abelian.subgroups-of-prufer
+- grp.abelian.torsion-primary-decomposition
+- tech.argue-one-prime-at-a-time
+- tech.project-onto-a-factor
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]] in (b) and (e); [[tech.project-onto-a-factor]] in (e); [[tech.search-the-small-groups-first]]
+    in (d).'
+  related_uses:
+  - '[[grp.abelian.divisible-structure]], where the summands $\mathbb{Z}(p^\infty)$ of a divisible torsion
+    group are produced; [[grp.abelian.false-indecomposable-is-cyclic]].'

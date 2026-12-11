@@ -1,0 +1,21 @@
+id: grp.homs.injective-iff-trivial-kernel.proof-fibre-size.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** Both rest on the equivalence $f(a) = f(b) \iff a^{-1} b \in \ker
+  f$, so by the standard of this library they are one idea in two packagings. Proof A uses it once, element
+  by element. Proof B uses it in the stronger form that all fibres look alike, which is what makes the
+  kernel a *measure* of non-injectivity: the kernel does not only detect a failure of injectivity, it
+  says how large every fibre is. That form is the one that generalises, to the count $|G| = |\ker f| \cdot
+  |\operatorname{im} f|$ for finite $G$ (Exercise 13) and to the first isomorphism theorem ([[grp.homs.first-isomorphism]]).
+  Neither proof survives without inverses in the source: see [[grp.homs.false-trivial-kernel-monoid]].'
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 248
+  last: 259
+source_proof_group:
+- grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+- grp.homs.injective-iff-trivial-kernel.proof-fibre-size
+references:
+- grp.homs.false-trivial-kernel-monoid
+- grp.homs.first-isomorphism

@@ -1,0 +1,34 @@
+id: x.grp.abelian.exponent.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $S_3$, of order $6$.
+
+  *$S_3$ works.* Its largest element order is $3$ and its exponent is $6$.
+
+  *No group of order at most $5$ works.* By [[grp.abelian.exponent]] it is enough to show that every group of order at most $5$ is abelian. A group of order $1$ is trivial. A group $G$ of prime order $2$, $3$ or $5$ is cyclic: a non-identity element $g$ has order dividing $|G|$ by [[grp.cosets.lagrange]], not $1$, so $|g| = |G|$ and $\langle g \rangle = G$; cyclic groups are abelian. Let $|G| = 4$. If some element has order $4$, $G$ is cyclic. Otherwise every non-identity element has order $2$, since orders divide $4$; so $x^2 = e$ for every $x$, and then $G$ is abelian by [[grp.foundations.exponent-two-abelian]].
+
+  *Order $6$ is the least, and $S_3$ is the only group of that order that works*, since the other group of order $6$, $C_6$, is abelian; this last remark uses the classification of groups of order $6$ and is not needed for the answer.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 401
+  last: 420
+solves: x.grp.abelian.exponent.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.exponent
+- grp.abelian.false-exponent-attained-without-commuting
+- grp.cosets.lagrange
+- grp.foundations.exponent-two-abelian
+- grp.zoo.counterexamples
+- grp.zoo.s3
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same search finds $S_3$ as the smallest witness for [[grp.abelian.false-exponent-attained-without-commuting]],
+    and the smallest non-abelian group generally ([[grp.zoo.s3]], [[grp.zoo.counterexamples]]).

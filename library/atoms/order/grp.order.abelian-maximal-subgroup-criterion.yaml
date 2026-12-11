@@ -1,0 +1,18 @@
+id: grp.order.abelian-maximal-subgroup-criterion
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (maximal subgroups of abelian groups).** Let $G$ be an abelian group, written additively.
+
+  1. A subgroup $M$ of $G$ is maximal if and only if its index $[G:M]$ is a prime. In that case $pG \subseteq M$, where $p = [G:M]$.
+  2. $G$ has a maximal subgroup if and only if $pG \ne G$ for some prime $p$.
+  3. In particular, a *divisible* abelian group, one with $nG = G$ for every positive integer $n$, has no maximal subgroup.
+
+  The "if" direction of statement 2 uses [[grp.order.basis-exists]] for the vector space $G/pG$, and so uses Zorn's lemma; when $G/pG$ is finite, as for a finitely generated $G$, a finite basis is found by finite steps and no choice is needed.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 212
+  last: 220
+references:
+- grp.order.basis-exists

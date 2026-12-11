@@ -1,0 +1,43 @@
+id: grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof: three independent vectors, or two vectors and their sum.**
+
+  *Idea.* A non-collinear triple is three independent vectors, which extend to a basis. A collinear triple of distinct points is, after rescaling, two independent vectors and their sum, which also extend to a basis. In both cases a matrix carrying one basis to the other carries the triple, and a basis vector not needed for the triple is rescaled to make the determinant $1$.
+
+  *Collinear means dependent.* For non-zero $v_1, v_2, v_3 \in F^n$: the points $\langle v_i \rangle$ lie in a common two-dimensional subspace exactly when $v_1, v_2, v_3$ are linearly dependent. (If they lie in a two-dimensional subspace, three vectors in it are dependent. If they are dependent, they span a subspace of dimension at most $2$, which lies in a two-dimensional subspace because $n \ge 2$.) So $(\langle e_1 \rangle, \langle e_2 \rangle, \langle e_3 \rangle)$ is non-collinear, using $n \ge 3$, and $(\langle e_1 \rangle, \langle e_2 \rangle, \langle e_1 + e_2 \rangle)$ is a collinear triple of distinct points. By statement 1 of [[grp.linear.projective-space-action]] no element of $GL_n(F)$ carries a collinear triple to a non-collinear one or back.
+
+  *Non-collinear triples.* Let $(\langle v_1 \rangle, \langle v_2 \rangle, \langle v_3 \rangle)$ and $(\langle u_1 \rangle, \langle u_2 \rangle, \langle u_3 \rangle)$ be non-collinear. Then $v_1, v_2, v_3$ are independent; extend to a basis $v_1, \dots, v_n$, and likewise $u_1, \dots, u_n$. Let $A$ be the matrix with $Av_i = u_i$ ([[grp.linear.regular-action-on-bases]]) and $\delta = \det A$. As in Proof A of [[grp.linear.sl-two-transitive-on-points]], the matrix $A'$ with $A'v_1 = \delta^{-1}u_1$ and $A'v_i = u_i$ for $i \ge 2$ has determinant $1$, and it carries $\langle v_i \rangle$ to $\langle u_i \rangle$ for $i = 1, 2, 3$.
+
+  *Collinear triples.* Let $(x_1, x_2, x_3)$ be a collinear triple of distinct points. Choose $v_1, v_2$ spanning $x_1, x_2$ and $w$ spanning $x_3$. The line containing the three points is $\langle v_1, v_2 \rangle$ (statement 1 of the definition), so $w = \alpha v_1 + \beta v_2$. If $\beta = 0$ then $x_3 = x_1$, and if $\alpha = 0$ then $x_3 = x_2$; so $\alpha, \beta \ne 0$. Replace $v_1$ by $\alpha v_1$ and $v_2$ by $\beta v_2$: now $x_1 = \langle v_1 \rangle$, $x_2 = \langle v_2 \rangle$, $x_3 = \langle v_1 + v_2 \rangle$. Extend $v_1, v_2$ to a basis $v_1, v_2, v_3, \dots, v_n$; here $n \ge 3$ guarantees that there is a $v_3$. Do the same for a second such triple $(y_1, y_2, y_3)$, obtaining a basis $u_1, \dots, u_n$ with $y_1 = \langle u_1 \rangle$, $y_2 = \langle u_2 \rangle$, $y_3 = \langle u_1 + u_2 \rangle$. Let $Av_i = u_i$ for all $i$ and $\delta = \det A$, and let $A'$ be the matrix with $A'v_3 = \delta^{-1}u_3$ and $A'v_i = u_i$ for $i \ne 3$. As before $\det A' = 1$. Since $A'$ agrees with $A$ on $v_1$ and $v_2$, it sends $x_1 \mapsto y_1$, $x_2 \mapsto y_2$ and $x_3 = \langle v_1 + v_2 \rangle \mapsto \langle u_1 + u_2 \rangle = y_3$.
+
+  *Statement 2.* Each of the two sets is carried to itself by $GL_n(F)$ and is a single orbit of the subgroup $SL_n(F)$, hence a single orbit of $GL_n(F)$. $PSL_n(F)$ and $PGL_n(F)$ have the same orbits as $SL_n(F)$ and $GL_n(F)$. Two orbits on triples of distinct points means that the action is not $3$-transitive.
+
+  *Statement 3.* Choose $x_1$ in $N$ ways and $x_2 \ne x_1$ in $N - 1$ ways. The line through them has $q + 1$ points, so $x_3$ can be chosen on it in $q - 1$ ways and off it in $N - (q + 1)$ ways. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 287
+  last: 304
+cited_uses:
+- atom: grp.linear.projective-space-action
+  citation: '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+- atom: grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+  citation: '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+legacy_target: grp.linear.collinear-triples
+references:
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-space-action
+- grp.linear.regular-action-on-bases
+- grp.linear.sl-two-transitive-on-points
+- grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+annotations:
+  uses_note:
+  - '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+  packaging:
+  - 'Direct, in two cases. One proof is given: the collinear case is the adapted-pair argument of Proof
+    B of [[grp.linear.pgl2-sharply-three-transitive]] carried out on a line of the larger space, and the
+    non-collinear case is Proof A above with three vectors; no second idea was found.'

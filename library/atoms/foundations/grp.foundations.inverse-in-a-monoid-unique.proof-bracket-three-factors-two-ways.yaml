@@ -1,0 +1,45 @@
+id: grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the proposition on inverses.**
+
+  *Idea.* A left inverse $b$ and a right inverse $c$ of $a$ both occur in the product $bac$; evaluate it once by multiplying $b$ and $a$ first and once by multiplying $a$ and $c$ first.
+
+  *Statement 1.* Let $ba = e$ and $ac = e$. Then
+
+  $$b = be = b(ac) = (ba)c = ec = c,$$
+
+  using that $e$ is neutral, the hypothesis $ac = e$, the associative law, the hypothesis $ba = e$, and that $e$ is neutral. If $b$ and $b'$ are both inverses of $a$, then $b$ is a left inverse and $b'$ a right inverse, so $b = b'$.
+
+  *Statement 2.* $ee = e$, so $e$ is an inverse of itself. If $a$ is invertible, the equations $a a^{-1} = e = a^{-1} a$ say also that $a$ is an inverse of $a^{-1}$; so $a^{-1}$ is invertible and, by statement 1, $(a^{-1})^{-1} = a$. If $a$ and $b$ are invertible, then, writing products without brackets by [[grp.foundations.generalised-associativity]],
+
+  $$(ab)(b^{-1} a^{-1}) = a (b b^{-1}) a^{-1} = a e a^{-1} = a a^{-1} = e, \qquad (b^{-1} a^{-1})(ab) = b^{-1} (a^{-1} a) b = b^{-1} e b = b^{-1} b = e .$$
+
+  So $b^{-1} a^{-1}$ is an inverse of $ab$, and by statement 1 it is the inverse. $\blacksquare$
+
+
+  No proof of statement 1 by a different idea is offered. Seen through left multiplications, as in Proof B of generalised associativity, it becomes the statement that a map with a left inverse and a right inverse has them equal, and the proof of that is the same computation with maps. Without the associative law statement 1 fails ([[grp.foundations.false-inverses-agree-without-associativity]]).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 277
+  last: 298
+cited_uses:
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
+- atom: grp.foundations.invertible-element
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
+- atom: grp.foundations.monoid
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
+legacy_target: grp.foundations.inverse-in-a-monoid-unique
+references:
+- grp.foundations.false-inverses-agree-without-associativity
+- grp.foundations.generalised-associativity
+- grp.foundations.invertible-element
+- grp.foundations.monoid
+annotations:
+  uses_note:
+  - '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
+  packaging:
+  - Direct.

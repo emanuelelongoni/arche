@@ -1,0 +1,85 @@
+id: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of statement 2: peel off one factor of $p$ at a time.**
+
+  *Idea.* A central subgroup $Z$ of order $p$ has orbits of size $1$ or $p$, so the points it fixes are congruent in number to $|X|$. The whole group carries those points among themselves, every element of $Z$ fixes each of them, and $G/Z$, of order $p^{n-1}$, acts on them; induction finishes.
+
+  The proof is by induction on $n$, the claim for $n$ being: for every group of order $p^n$ and every action of it on a finite set $X$, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$.
+
+  *Base, $n = 0$.* Then $G = \lbrace e \rbrace$, every point is fixed, and $\operatorname{Fix}_G(X) = X$.
+
+  *Step.* Let $n \ge 1$, let $|G| = p^n$, and assume the claim for groups of order $p^{n-1}$.
+
+  (i) *A central subgroup of order $p$.* By [[grp.pgroups.centre-nontrivial]] the centre $Z(G)$ contains an element $z_0 \ne e$. Its order divides $p^n$ by [[grp.cosets.lagrange]] and [[grp.foundations.order-of-element]], so it is $p^j$ with $j \ge 1$. The element $z = z_0^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p$ by [[grp.foundations.order-of-power]], and it is central because it is a power of a central element. Let $Z = \langle z \rangle$, a subgroup of order $p$ all of whose elements are central. Since $g w g^{-1} = w$ for every $g \in G$ and $w \in Z$, the subgroup $Z$ is normal in $G$ ([[grp.cosets.normal-subgroup]]), so the cosets of $Z$ form the quotient group $G/Z$ ([[grp.cosets.quotient-group]]).
+
+  (ii) *The points fixed by $Z$.* Let $Z$ act on $X$ by the same rule. Each orbit of $Z$ has size dividing $p$ ([[grp.actions.orbit-stabiliser-finite-count]]), so size $1$ or $p$. Let $Y = \operatorname{Fix}_Z(X)$, the union of the orbits of $Z$ of size $1$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so $|X| = |Y| + p \cdot (\text{number of orbits of } Z \text{ of size } p)$, and $|Y| \equiv |X| \pmod p$.
+
+  (iii) *$G$ carries $Y$ to itself.* Let $y \in Y$, $g \in G$ and $w \in Z$. Since $w$ is central, $w \cdot (g \cdot y) = (wg) \cdot y = (gw) \cdot y = g \cdot (w \cdot y) = g \cdot y$. So $g \cdot y \in Y$.
+
+  (iv) *$G/Z$ acts on $Y$.* Define $gZ \cdot y = g \cdot y$ for $y \in Y$. If $gZ = g'Z$ then $g' = g w$ for some $w \in Z$, and $g' \cdot y = g \cdot (w \cdot y) = g \cdot y$; so the rule is well defined. It lands in $Y$ by (iii). The two axioms of an action hold for $G/Z$ because they hold for $G$: $eZ \cdot y = e \cdot y = y$, and $(gZ)(hZ) \cdot y = ghZ \cdot y = (gh) \cdot y = g \cdot (h \cdot y) = gZ \cdot (hZ \cdot y)$. The group $G/Z$ has order $p^n / p = p^{n-1}$ by [[grp.cosets.lagrange]].
+
+  (v) *The same fixed points.* A point $y \in Y$ is fixed by every $gZ$ exactly when $g \cdot y = y$ for every $g \in G$. And every point fixed by $G$ is fixed by $Z \subseteq G$, so lies in $Y$. Hence $\operatorname{Fix}_{G/Z}(Y) = \operatorname{Fix}_G(X)$.
+
+  By the induction hypothesis applied to $G/Z$ acting on $Y$, $|\operatorname{Fix}_{G/Z}(Y)| \equiv |Y| \pmod p$. Combining with (ii) and (v), $|\operatorname{Fix}_G(X)| \equiv |Y| \equiv |X| \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 220
+  last: 249
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser-finite-count]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.cosets.centre
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+legacy_target: grp.actions.fixed-point-congruence
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.actions.orbit-stabiliser-finite-count]]
+    (only for a group of order $p$), [[grp.actions.orbits-partition]].'
+  packaging:
+  - Induction on $n$, the exponent of $|G|$, for all actions at once.

@@ -1,0 +1,25 @@
+id: x.grp.classification.list-up-to-15.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $15$ cyclic, $20$ abelian, $8$ not abelian.
+
+  There is exactly one cyclic group of each order $1, \dots, 15$, which makes $15$. The abelian groups that are not cyclic are $V_4$; $C_4 \times C_2$ and $C_2^3$; $C_3 \times C_3$; $C_6 \times C_2$: five more, so $20$ abelian. The remaining $28 - 20 = 8$ are $S_3$, $D_4$, $Q_8$, $D_5$, $A_4$, $D_6$, $\mathrm{Dic}_3$, $D_7$.
+
+  As a check, the abelian groups of each order agree with the structure theorem ([[grp.abelian.finite-structure]]): order $8$ has the three partitions $3$, $2 + 1$, $1 + 1 + 1$ of the exponent, giving $C_8$, $C_4 \times C_2$, $C_2^3$; order $12 = 2^2 \cdot 3$ has two, from the two abelian groups of order $4$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 432
+  last: 449
+solves: x.grp.classification.list-up-to-15.02
+techniques: []
+references:
+- grp.abelian.finite-structure
+- grp.classification.eg-census-of-small-groups
+- grp.classification.order-up-to-15
+annotations:
+  technique_note:
+  - None from the registry. The answer is read off the statement of [[grp.classification.order-up-to-15]].
+  related_uses:
+  - The census of [[grp.classification.eg-census-of-small-groups]], which counts much further.

@@ -1,0 +1,37 @@
+id: x.grp.cosets.quotient-group.22.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $G = \mathbb{Q}/\mathbb{Z}$ and $N = C_n = \lbrace k/n + \mathbb{Z} \rbrace$ for any $n \ge 2$. No finite group will do.
+
+  Define $\varphi$ on $G/N$ by $\varphi((x + \mathbb{Z}) + N) = nx + \mathbb{Z}$.
+
+  *Well defined.* The cosets $x + \mathbb{Z}$ and $x' + \mathbb{Z}$ lie in the same coset of $N$ exactly when $x' - x \in \frac{1}{n}\mathbb{Z}$ (the elements of $N$ are the cosets of the multiples of $1/n$). Then $nx' - nx \in \mathbb{Z}$, so $nx' + \mathbb{Z} = nx + \mathbb{Z}$.
+  *Respects addition.* $\varphi$ of the sum of the cosets of $x + \mathbb{Z}$ and $y + \mathbb{Z}$ is $n(x + y) + \mathbb{Z} = (nx + \mathbb{Z}) + (ny + \mathbb{Z})$.
+  *Injective.* If $nx + \mathbb{Z} = nx' + \mathbb{Z}$, then $n(x - x') \in \mathbb{Z}$, so $x - x' \in \frac{1}{n}\mathbb{Z}$. As shown under *Well defined*, that is exactly the condition for $x + \mathbb{Z}$ and $x' + \mathbb{Z}$ to lie in the same coset of $N$.
+  *Surjective.* $y + \mathbb{Z} = \varphi((y/n + \mathbb{Z}) + N)$.
+
+  So $G/N \cong G$. A finite $G$ cannot do this, because $|G/N| = |G|/|N| < |G|$ when $|N| > 1$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 958
+  last: 980
+solves: x.grp.cosets.quotient-group.22
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.check-well-definedness]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.free.hopfian
+- grp.homs.first-isomorphism
+- tech.check-well-definedness
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - A finitely generated group that is residually finite is never isomorphic to a proper quotient of itself
+    ([[grp.free.hopfian]]); $\mathbb{Q}/\mathbb{Z}$ is not finitely generated. The first isomorphism theorem
+    gives the same result from $x + \mathbb{Z} \mapsto nx + \mathbb{Z}$ ([[grp.homs.first-isomorphism]]).

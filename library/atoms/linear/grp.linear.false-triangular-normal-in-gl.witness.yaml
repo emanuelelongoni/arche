@@ -1,0 +1,19 @@
+id: grp.linear.false-triangular-normal-in-gl.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Let $w_0$ be the permutation matrix that reverses the basis, $w_0 e_j = e_{n+1-j}$. It is its own inverse, and $(w_0 A w_0^{-1})_{ij} = a_{n+1-i,\, n+1-j}$: conjugating by $w_0$ turns the matrix upside down and back to front. So it carries upper triangular matrices to lower triangular ones. For $n = 2$,
+
+  $$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix},$$
+
+  that is $w_0 E_{12}(1) w_0^{-1} = E_{21}(1) \notin B_2(F)$, over every field.
+
+  *Where the argument fails.* "Upper triangular" is not a condition that conjugation preserves; "determinant $1$" is, because the determinant is a homomorphism to an abelian group. Seen through the flag, $B_n(F)$ is the stabiliser of the standard flag, and a conjugate $gB_n(F)g^{-1}$ is the stabiliser of the flag $gV_1 \subset gV_2 \subset \cdots$ ([[grp.actions.stabilisers-conjugate]]). For $g = w_0$ that is the opposite flag, with stabiliser $B_n^-(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 386
+  last: 398
+refutes: grp.linear.false-triangular-normal-in-gl
+references:
+- grp.actions.stabilisers-conjugate

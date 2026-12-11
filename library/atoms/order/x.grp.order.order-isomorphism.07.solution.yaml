@@ -1,0 +1,25 @@
+id: x.grp.order.order-isomorphism.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** The missing expression is $g(f(x)) \le g(f(y))$. The first equivalence holds because $f$ is an order embedding. The second holds because $g$ is an order embedding, applied to the two elements $f(x)$ and $f(y)$ of $Q$. The last line then reads $x \le y \iff (g \circ f)(x) \le (g \circ f)(y)$, the definition.
+
+  The composite of two anti-isomorphisms $f \colon P \to Q$ and $g \colon Q \to R$ is an order isomorphism: it is a bijection, and $x \le y \iff f(y) \le f(x) \iff g(f(x)) \le g(f(y))$, the inequality being turned over twice.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 652
+  last: 673
+solves: x.grp.order.order-isomorphism.07
+techniques: []
+references:
+- grp.order.order-isomorphism
+- grp.order.subgroups-of-cyclic-as-divisors
+annotations:
+  technique_note:
+  - None from the registry. The step applies the definition of an order embedding to $g$ at the points
+    $f(x)$ and $f(y)$.
+  related_uses:
+  - Composing two order-reversing bijections is how Proof B of [[grp.order.subgroups-of-cyclic-as-divisors]]
+    gets an order isomorphism from $d \mapsto n/d$ and $m \mapsto m\mathbb{Z}$; and composites of isomorphisms
+    are statement 2 of [[grp.order.order-isomorphism]].

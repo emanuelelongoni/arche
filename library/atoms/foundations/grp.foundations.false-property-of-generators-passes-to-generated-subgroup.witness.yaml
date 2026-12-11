@@ -1,0 +1,15 @@
+id: grp.foundations.false-property-of-generators-passes-to-generated-subgroup.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $S = \lbrace (1\,2), (2\,3) \rbrace$ in $S_3$: both have order $2$, and their product $(1\,2\,3)$ has order $3$.
+
+  *Where the argument fails.* The proof of part 2 used that the elements commuting with $x$ form a subgroup. The elements of $S_3$ of order at most $2$ are $e$ and the three transpositions, and they do not form a subgroup: the product of two transpositions is a $3$-cycle. In an abelian group the statement is true, because there the elements with $x^2 = e$ form a subgroup: $(xy)^2 = x^2 y^2 = e$ when $xy = yx$ ([[grp.foundations.commuting-powers]]).
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 453
+  last: 461
+refutes: grp.foundations.false-property-of-generators-passes-to-generated-subgroup
+references:
+- grp.foundations.commuting-powers

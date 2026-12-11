@@ -1,0 +1,23 @@
+id: grp.series.composition-series
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (composition series).** A *composition series* of a group $G$ is a subnormal series
+
+  $$G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$$
+
+  every factor $G_i / G_{i+1}$ of which is a simple group. The *factors* of the composition series are these $n$ simple groups, listed in order.
+
+  - A simple group is not trivial, so a composition series has no repeated terms: $G_i \ne G_{i+1}$ for every $i$, and the inclusions are strict. Its length $n$ is therefore also its number of non-trivial factors.
+  - The trivial group has exactly one composition series, the series $1 = G_0$ of length $0$, which has no factors. A simple group $S$ has the composition series $S > 1$ of length $1$.
+  - A group *has a composition series* if at least one exists. Not every group has one ([[grp.series.false-every-group-has-a-composition-series]]); every finite group has one ([[grp.series.composition-series-exists]]).
+  - A group may have several composition series. That any two of them have the same length and the same factors up to order and isomorphism is the Jordan–Hölder theorem, [[grp.series.jordan-holder]], proved in a later lesson. Nothing in this lesson uses it.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 160
+  last: 171
+references:
+- grp.series.composition-series-exists
+- grp.series.false-every-group-has-a-composition-series
+- grp.series.jordan-holder

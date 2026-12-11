@@ -1,0 +1,14 @@
+id: grp.order.false-closure-of-intersection.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $C_3 = \langle g \rangle$ with $A = \lbrace g \rbrace$ and $B = \lbrace g^2 \rbrace$. Then $A \cap B = \varnothing$ generates $\lbrace e \rbrace$, while $\langle g \rangle = \langle g^2 \rangle = C_3$, so $\langle A \rangle \cap \langle B \rangle = C_3$. No group of order $1$ or $2$ gives a witness: the script checks every pair of subsets.
+
+  *Where the argument fails.* An element of $c(A) \cap c(B)$ can be reached from $A$ and from $B$ by different routes, with no route starting inside $A \cap B$: here $g^2 = g \cdot g$ is reached from $A$, and $g = g^2 \cdot g^2$ from $B$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 500
+  last: 508
+refutes: grp.order.false-closure-of-intersection
+references: []

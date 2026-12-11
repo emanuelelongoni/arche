@@ -1,0 +1,26 @@
+id: x.grp.sylow.sylow-subgroups.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False; for instance $C_2 \times C_2 \times C_2$, of order $8$.
+
+  *Not required for the mark:* no witness to (b) has order below $8$; this is shown in the second paragraph below.
+
+  (a) Let $q$ be a prime dividing $|G|$. By Cauchy's theorem $G$ has an element of order $q$. That order is a power of $p$, so $q = p$. Hence $p$ is the only prime dividing $|G|$, and $|G|$ is a power of $p$.
+
+  (b) In $C_2 \times C_2 \times C_2$ every element other than the identity has order $2$, which divides $4$, but the group has order $8$. (Not required for the mark.) By (a) any witness is a $2$-group, and its order must exceed $4$, so $8$ is the smallest order; $D_4$ and $Q_8$, whose elements have orders $1$, $2$ and $4$, are witnesses too. What (a) gives is that the order is a power of $2$; it gives no bound on which power.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 416
+  last: 438
+solves: x.grp.sylow.sylow-subgroups.04
+techniques: []
+references:
+- grp.zoo.q-and-q-mod-z
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies Cauchy's theorem once, to each prime divisor of $|G|$.
+  related_uses:
+  - Part (a) is used in Exercise 15. It is the finite case of the definition of a $p$-group by element
+    orders, used for infinite groups in [[grp.zoo.q-and-q-mod-z]].

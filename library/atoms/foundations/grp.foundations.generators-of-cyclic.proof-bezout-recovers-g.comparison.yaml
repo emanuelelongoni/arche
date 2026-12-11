@@ -1,0 +1,27 @@
+id: grp.foundations.generators-of-cyclic.proof-bezout-recovers-g.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A rests on the formula for the order of a power and on the
+  fact that in a finite cyclic group the generators are the elements of largest order; it needs finiteness,
+  and the infinite case has to be taken from another theorem. Proof B rests on Bézout''s identity: it
+  never computes an order, it treats the finite and the infinite case with the same criterion $(\ast)$,
+  and it produces the exponent $u$ with $(g^k)^u = g$, so it says how to get back from the new generator
+  to the old one ([[tech.bezout-on-exponents]]). At the bottom the two are close, since one of the proofs
+  of [[grp.foundations.order-of-power]] is itself a Bézout argument ([[grp.foundations.order-of-power.proof-divisor-case-then-bezout]]);
+  as written they use different facts. Proof A''s form, "generators are the elements of order $n$", is
+  the one the counting criterion [[grp.foundations.cyclic-by-counting]] needs. Proof B''s form, "$g^k$
+  generates when $g$ is a power of it", is the one that counts the automorphisms of a cyclic group ([[grp.homs.aut-of-cyclic]]).'
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 175
+  last: 192
+source_proof_group:
+- grp.foundations.generators-of-cyclic.proof-order-of-power
+- grp.foundations.generators-of-cyclic.proof-bezout-recovers-g
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.order-of-power
+- grp.foundations.order-of-power.proof-divisor-case-then-bezout
+- grp.homs.aut-of-cyclic
+- tech.bezout-on-exponents

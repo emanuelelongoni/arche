@@ -1,0 +1,57 @@
+id: grp.sylow.normal-subgroup-toolkit.proof-assemble
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the four sources of normal subgroups.**
+
+  *Idea.* Tools 1, 2 and 4 are statements already proved; tool 3 follows from tool 4's factorial bound and the arithmetic of the smallest prime.
+
+  *Tool 1.* This is [[grp.homs.kernel-normal]]. An action of $G$ on a set $X$ is a homomorphism from $G$ to the group of permutations of $X$, and its kernel is the set of elements fixing every point.
+
+  *Tool 2.* This is [[grp.sylow.normal-iff-unique]], together with [[grp.sylow.forced-means-normal]] for forced orders.
+
+  *Tool 4.* Let $G$ act on the $k$ left cosets of $H$ by left multiplication. By [[grp.actions.coset-action]] its kernel is the core of $H$; it is normal by tool 1 and lies in $H$, because $H$ is one of the conjugates intersected. By [[grp.homs.first-isomorphism]] the quotient by the core embeds in $S_k$, so its order divides $k!$. If the core were $\lbrace e \rbrace$ then $|G|$ would divide $k!$; so when $|G| \nmid k!$ the core is not $\lbrace e \rbrace$. When $k > 1$, $H \ne G$, so the core, lying in $H$, is not $G$.
+
+  *Tool 3.* Let $K$ be the core of $H$, with $k = [G : H] = p$. By tool 4, $|G/K|$ divides $p!$, and it divides $|G|$ by [[grp.cosets.lagrange]]. Write $p! = p \cdot (p-1)!$. Every prime factor of $(p-1)!$ is less than $p$, and no prime less than $p$ divides $|G|$, so $\gcd(|G|, (p-1)!) = 1$; and $p^2 \nmid p!$. Hence $\gcd(|G|, p!)$ divides $p$, and so does $|G/K|$. On the other hand $K \le H$, so $|G/K| = [G : K] \ge [G : H] = p$. Therefore $[G : K] = p = [G : H]$, which with $K \le H$ gives $K = H$. So $H$ is its own core, hence normal. This is [[grp.actions.smallest-prime-index]], proved here again. $\blacksquare$
+
+
+  **How the tools relate.** Tools 3 and 4 produce their normal subgroup as the kernel of the action on the cosets of $H$, so they are tool 1 applied to a well-chosen action. Tool 2 works differently: conjugation carries a Sylow $p$-subgroup to a Sylow $p$-subgroup, so when there is only one it is carried to itself. It is the only tool that needs the Sylow theorems. Tool 4 is the most widely applicable and the least precise: it gives a normal subgroup inside $H$ without saying which. Tool 3 is tool 4 at the one index where the factorial bound pins the core down exactly.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 244
+  last: 261
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
+    [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
+    [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
+    [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
+    [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.forced-means-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
+    [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
+    [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.normal-subgroup-toolkit
+references:
+- grp.actions.coset-action
+- grp.actions.smallest-prime-index
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.sylow.forced-means-normal
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]], [[grp.actions.coset-action]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, tool by tool.

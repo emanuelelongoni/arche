@@ -1,0 +1,25 @@
+id: x.grp.sylow.sylow-subgroups.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) Let $G = S_3$, $H = A_3$ and $p = 2$. Since $|A_3| = 3$ is odd, the only $2$-subgroup of $A_3$ is $\lbrace e \rbrace$, so $\mathrm{Syl}_2(A_3) = \lbrace \lbrace e \rbrace \rbrace$. But $\lbrace e \rbrace$ lies in $\langle (1\,2) \rangle$, so it is not a Sylow $2$-subgroup of $S_3$. (The smallest witness is $G = C_2$, $H = \lbrace e \rbrace$.)
+
+  (b) If $P \in \mathrm{Syl}_p(G)$ then $P \le H$ by hypothesis, so $P \in \mathrm{Syl}_p(H)$ by [[grp.sylow.first-facts]] (d). Conversely let $Q \in \mathrm{Syl}_p(H)$. It is a $p$-subgroup of $G$, so by (a) of the first facts it lies in some $P \in \mathrm{Syl}_p(G)$. By hypothesis $P \le H$, so $P$ is a $p$-subgroup of $H$ containing $Q$, and maximality of $Q$ in $H$ gives $Q = P \in \mathrm{Syl}_p(G)$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 477
+  last: 497
+solves: x.grp.sylow.sylow-subgroups.07
+techniques: []
+references:
+- grp.sylow.first-facts
+annotations:
+  technique_note:
+  - None from the registry. Part (b) passes between maximality in $H$ and in $G$ using the first facts.
+  related_uses:
+  - Part (a) fails because a Sylow subgroup of a small $H$ can be too small for $G$; how the Sylow subgroups
+    of $G$ meet a subgroup is the subject of the lesson on normalisers and inheritance. Exercise 14 gives
+    a hypothesis on $H$ that makes (b) apply.

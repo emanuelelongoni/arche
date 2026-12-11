@@ -1,0 +1,21 @@
+id: grp.order.eg-finite-character-families
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (families of finite character, and one that is not).** In each case the condition on $S$ is a condition on finitely many elements of $S$ at a time, so $S$ satisfies it exactly when all its finite subsets do ([[grp.order.finite-character]]).
+
+  - *Linearly independent subsets* of a vector space $V$. A set is independent when no non-trivial finite linear combination of its elements is $0$; such a combination involves finitely many elements.
+  - *Sets of pairwise comparable elements* of a poset $P$ (the chains of $P$, and the empty set). Comparability is a condition on two elements at a time.
+  - *Sets of pairwise commuting elements* of a group $G$.
+  - *Subsets $S$ of a group $G$ with $x \notin \langle S \rangle$*, for a fixed $x \in G$. An element of $\langle S \rangle$ is a product of finitely many elements of $S$ and their inverses ([[grp.foundations.generated-subgroup]]); so if $x \in \langle S \rangle$ then $x \in \langle F \rangle$ for a finite $F \subseteq S$. Conversely $\langle F \rangle \subseteq \langle S \rangle$. So $x \notin \langle S \rangle$ exactly when $x \notin \langle F \rangle$ for every finite $F \subseteq S$.
+
+  *Non-examples.* The subgroups of a group, as subsets, are not of finite character: the empty set is a finite subset of every subgroup, and it is never a subgroup, since a subgroup contains $e$ ([[grp.order.false-chain-unions-give-finite-character]]). The finite subsets of an infinite set $X$ are not of finite character either: every finite subset of $X$ belongs, and $X$ does not.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 482
+  last: 491
+references:
+- grp.foundations.generated-subgroup
+- grp.order.false-chain-unions-give-finite-character
+- grp.order.finite-character

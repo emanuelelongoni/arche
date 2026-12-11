@@ -1,0 +1,45 @@
+id: grp.foundations.generators-of-cyclic.proof-bezout-recovers-g
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on generators: recover $g$ from $g^k$.**
+
+  *Idea.* The element $g^k$ generates $G$ exactly when $g$ itself is a power of $g^k$, that is, when $g = g^{ku}$ for some integer $u$. That is a congruence $ku \equiv 1 \pmod n$ when $|g| = n$, and the equation $ku = 1$ when $g$ has infinite order.
+
+  Let $k$ be an integer. The subgroup $\langle g^k \rangle$ is the smallest subgroup of $G$ containing $g^k$ ([[grp.foundations.generated-subgroup]]), and $G$ is a subgroup containing $g^k$, so $\langle g^k \rangle \subseteq G$. If $g \in \langle g^k \rangle$, the same minimality gives $G = \langle g \rangle \subseteq \langle g^k \rangle$, so $\langle g^k \rangle = G$. Conversely, if $\langle g^k \rangle = G$ then $g \in \langle g^k \rangle$. The elements of $\langle g^k \rangle$ are the powers $(g^k)^u = g^{ku}$, $u \in \mathbb{Z}$ (part 4 of [[grp.foundations.generated-subgroup]] and [[grp.foundations.laws-of-exponents]]). Hence
+
+  $$g^k \text{ generates } G \iff g^1 = g^{ku} \text{ for some integer } u . \qquad (\ast)$$
+
+  *Finite order.* Let $|g| = n$. By part 1 of [[grp.foundations.distinct-powers]], $g^1 = g^{ku}$ if and only if $n$ divides $ku - 1$, that is, $ku + nv = 1$ for some integer $v$. Integers $u, v$ with $ku + nv = 1$ exist if and only if $\gcd(k, n) = 1$: if they exist, every common divisor of $k$ and $n$ divides $ku + nv = 1$; if $\gcd(k, n) = 1$, Bézout's identity for integers supplies them. So $g^k$ generates $G$ if and only if $\gcd(k, n) = 1$, and then $(g^k)^u = g$ for the $u$ found. Part 1 of [[grp.foundations.distinct-powers]] also says that $e, g, \dots, g^{n-1}$ are $n$ different elements and that every power of $g$ is one of them, so the generators are listed once each by the exponents $0 \le k \le n - 1$ coprime to $n$, and there are $\varphi(n)$ of them by count 1 of [[grp.foundations.totient]]. The statement about one-element generating sets follows as in Proof A.
+
+  *Infinite order.* By part 2 of [[grp.foundations.distinct-powers]], $g^1 = g^{ku}$ if and only if $ku = 1$. The only integers with $ku = 1$ are $k = u = 1$ and $k = u = -1$. So by $(\ast)$ the generators are $g$ and $g^{-1}$, and they differ because $g$ has infinite order. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 175
+  last: 192
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.totient]], and Bézout''s identity for integers.'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.totient]], and Bézout''s identity for integers.'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.totient]], and Bézout''s identity for integers.'
+- atom: grp.foundations.totient
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.totient]], and Bézout''s identity for integers.'
+legacy_target: grp.foundations.generators-of-cyclic
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.generated-subgroup
+- grp.foundations.laws-of-exponents
+- grp.foundations.totient
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.totient]], and Bézout''s identity for integers.'
+  packaging:
+  - Direct; one criterion $(\ast)$, then two cases of arithmetic.

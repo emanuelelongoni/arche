@@ -1,0 +1,23 @@
+id: grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: '**Comparing the two proofs.** Proof A counts and gives the exact bound $p^{d(n-d)}$, hence part
+  3; it uses nothing about the order of an automorphism, only that $K$ acts freely on lifted generating
+  tuples. Proof B gives only that $K$ is a $p$-group and so does not prove part 3. Its virtue is that
+  it is the argument of Proof B of [[grp.nilpotent.stability-group-coprime]] in a setting with no chain:
+  there a fixed point in each coset of $G_{i+1}$ was spread by induction, here a fixed point in each coset
+  of $\Phi$ is enough because $\Phi$ consists of elements that can be dropped from any generating set.
+  After the fact the two theorems meet: $K$ is a $p$-group acting on the $p$-group $P$, so $P \rtimes
+  K$ is a $p$-group, hence nilpotent ([[grp.nilpotent.p-groups-nilpotent]]), and the chain $P \ge [P,
+  K] \ge [P, K, K] \ge \dots$ reaches $1$; $K$ stabilises that chain.'
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 394
+  last: 407
+source_proof_group:
+- grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis
+- grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi
+references:
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.stability-group-coprime

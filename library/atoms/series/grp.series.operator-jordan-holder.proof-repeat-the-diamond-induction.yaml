@@ -1,0 +1,66 @@
+id: grp.series.operator-jordan-holder.proof-repeat-the-diamond-induction
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 3 of the operator Jordan–Hölder theorem: the diamond, by induction on length.**
+
+  *Idea.* The second terms $M$ and $N$ of two $W$-composition series are maximal normal $W$-subgroups. If $M \ne N$, then $MN = G$, and the two opposite sides of the diamond $G, M, N, M \cap N$ give $W$-isomorphic quotients. This is [[grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups]] with every subgroup checked to be a $W$-subgroup.
+
+  The induction is on the length of a series, not on the order of the group, because the theorem is wanted for infinite $W$-groups such as vector spaces over infinite fields. We prove by strong induction on $n \ge 0$:
+
+  > $P(n)$: if a $W$-group has a $W$-composition series $S$ of length $n$, then every $W$-composition series of it is $W$-equivalent to $S$.
+
+  *Base.* If $n = 0$ the group is trivial, and its only $W$-series without repeated terms is the series of length $0$.
+
+  *The diamond with operators.* Let $M \ne N$ be maximal normal $W$-subgroups of a $W$-group $G$ and $D = M \cap N$. (i) $MN$ is a normal subgroup ([[grp.cosets.normal-intersection-and-product]]) and a $W$-subgroup (part 1 of [[grp.series.operator-isomorphism-theorems]]). If $N \le M$, then $N \le M < G$, and the maximality of $N$ forces $N = M$; so $N \not\le M$, $M < MN$, and the maximality of $M$ gives $MN = G$. (ii) By part 4, with $A = N$ and $B = M$, $G/M = NM/M \cong_W N/D$; likewise $G/N \cong_W M/D$. (iii) $D$ is a normal $W$-subgroup of $G$, hence of $M$; $M/D \cong_W G/N$ is $W$-simple by part 6, since $N$ is a maximal normal $W$-subgroup; so $D$ is a maximal normal $W$-subgroup of $M$, and likewise of $N$.
+
+  *Step.* Let $n \ge 1$, assume $P(k)$ for all $k < n$, and let $S : G = G_0 > G_1 > \cdots > G_n = 1$ and $T : G = H_0 > H_1 > \cdots > H_m = 1$ be $W$-composition series. As $G \ne 1$, $m \ge 1$. Put $M = G_1$ and $N = H_1$; by part 6 they are maximal normal $W$-subgroups, since $G/M$ and $G/N$ are $W$-simple.
+
+  If $M = N$, the parts of $S$ and $T$ below $M$ are $W$-composition series of the $W$-group $M$, the first of length $n - 1$; by $P(n-1)$ they are $W$-equivalent, and matching the common top factor $G/M$ finishes.
+
+  If $M \ne N$ (so $n \ge 2$, since for $n = 1$ the only maximal normal $W$-subgroup of the $W$-simple group $G$ is $1$), put $D = M \cap N$. $M$ has the $W$-composition series $M = G_1 > \cdots > G_n = 1$ and $D$ is a normal $W$-subgroup of $M$, so $D$ has a $W$-composition series $D = D_0 > D_1 > \cdots > D_k = 1$ by [[grp.series.operator-normal-subgroup-and-quotient]], whose proof of existence does not use the Jordan–Hölder theorem. By the diamond,
+
+  $$S' : G > M > D > D_1 > \cdots > D_k = 1 \qquad \text{and} \qquad T' : G > N > D > D_1 > \cdots > D_k = 1$$
+
+  are $W$-composition series. In $M$, the series $M > G_2 > \cdots > G_n$ and $M > D > \cdots > D_k$ are $W$-composition series, the first of length $n-1$, so by $P(n-1)$ they are $W$-equivalent and $k + 1 = n - 1$; hence $S$ is $W$-equivalent to $S'$. $S'$ and $T'$ are $W$-equivalent by swapping their top two factors, by (ii). In $N$, the series $N > D > \cdots > D_k$ has length $k + 1 = n - 1$, so by $P(n-1)$ the series $N = H_1 > \cdots > H_m$ is $W$-equivalent to it; hence $T'$ is $W$-equivalent to $T$. Composing the bijections, $S$ is $W$-equivalent to $T$. $\blacksquare$
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 302
+  last: 329
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
+    (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
+    (whose proof is repeated here), [[grp.series.refinement]].'
+- atom: grp.series.operator-isomorphism-theorems
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
+    (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
+    (whose proof is repeated here), [[grp.series.refinement]].'
+- atom: grp.series.operator-normal-subgroup-and-quotient
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
+    (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
+    (whose proof is repeated here), [[grp.series.refinement]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
+    (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
+    (whose proof is repeated here), [[grp.series.refinement]].'
+- atom: grp.series.two-maximal-normal-subgroups
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
+    (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
+    (whose proof is repeated here), [[grp.series.refinement]].'
+legacy_target: grp.series.operator-jordan-holder
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups
+- grp.series.operator-isomorphism-theorems
+- grp.series.operator-normal-subgroup-and-quotient
+- grp.series.refinement
+- grp.series.two-maximal-normal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
+    (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
+    (whose proof is repeated here), [[grp.series.refinement]].'
+  packaging:
+  - Strong induction on the length of one series, the statement quantified over all $W$-groups.

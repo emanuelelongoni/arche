@@ -1,0 +1,21 @@
+id: grp.linear.eg-orders-of-small-projective-groups
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (orders of small projective groups).** For $n = 2$ the formulas in [[grp.linear.projective-groups]] give $|PGL_2(\mathbb{F}_q)| = (q^2 - 1)(q^2 - q)/(q - 1) = q(q^2 - 1)$ and $|PSL_2(\mathbb{F}_q)| = q(q^2 - 1)/\gcd(2, q - 1)$:
+
+  | $q$ | $2$ | $3$ | $4$ | $5$ | $7$ | $8$ | $9$ | $11$ |
+  |---|---|---|---|---|---|---|---|---|
+  | order of $PGL_2(\mathbb{F}_q)$ | $6$ | $24$ | $60$ | $120$ | $336$ | $504$ | $720$ | $1320$ |
+  | order of $PSL_2(\mathbb{F}_q)$ | $6$ | $12$ | $60$ | $60$ | $168$ | $504$ | $360$ | $660$ |
+
+  For $q$ even the two groups have the same order, and by [[grp.linear.psl-inside-pgl]] they coincide. Also $|PSL_3(\mathbb{F}_2)| = |PGL_3(\mathbb{F}_2)| = |GL_3(\mathbb{F}_2)| = 168$, since $\mathbb{F}_2^\ast$ is trivial. The repeated orders $60$ and $168$ are not accidents; they are explained in [[grp.linear.exceptional-isomorphisms]].
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 308
+  last: 317
+references:
+- grp.linear.exceptional-isomorphisms
+- grp.linear.projective-groups
+- grp.linear.psl-inside-pgl

@@ -1,0 +1,33 @@
+id: x.grp.abelian.converse-of-lagrange.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Let $n = [K:H]$. Since $n > 1$, it has a prime divisor $p$, and since $n$ is not prime, $p < n$. By [[grp.abelian.intermediate-subgroups]] there is $L$ with $H \le L \le K$ and $[L:H] = p$. Then $L \ne H$, because $[L:H] = p > 1$. By [[grp.cosets.index-multiplicative]], $[K:H] = [K:L][L:H]$, so $[K:L] = n/p > 1$ and $L \ne K$.
+
+  The same can be done without quoting the theorem: $K/H$ is abelian of order $n$, Cauchy's theorem gives a subgroup of order $p$ in it, and its preimage in $K$ is $L$.
+
+  (b) If $H \le L \le K$ then $[K:H] = [K:L][L:H]$, so $[L:H]$ divides $[K:H]$. If $[K:H] = q$ is prime, then $[L:H]$ is $1$, giving $L = H$, or $q$, giving $[K:L] = 1$ and $L = K$. If $[K:H] = 1$ then $H = K$, and no $L$ satisfies $H < L < K$.
+
+  (c) $G = A_4$ and $H = \langle (1\,2\,3) \rangle$, so $[G:H] = 12/3 = 4$. A subgroup $L$ with $H < L < A_4$ has order divisible by $3$ (since $H \le L$) and dividing $12$, strictly between $3$ and $12$: so $|L| = 6$. There is no such subgroup ([[grp.abelian.eg-a4-not-clt]]).
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 526
+  last: 549
+solves: x.grp.abelian.converse-of-lagrange.10
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], in the second argument for (a).'
+references:
+- grp.abelian.eg-a4-not-clt
+- grp.abelian.intermediate-subgroups
+- grp.cosets.index-multiplicative
+- grp.pgroups.maximal-subgroups
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], in the second argument for (a).'
+  related_uses:
+  - In the language of maximal subgroups, (a) and (b) say that a subgroup of a finite abelian group is
+    maximal exactly when its index is prime; for groups of prime power order the same holds by [[grp.pgroups.maximal-subgroups]],
+    and (c) shows it fails in general.

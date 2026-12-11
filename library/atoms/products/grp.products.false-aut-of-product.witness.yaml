@@ -1,0 +1,14 @@
+id: grp.products.false-aut-of-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = H = C_2$. $\operatorname{Aut}(C_2)$ is trivial, so $\operatorname{Aut}(C_2) \times \operatorname{Aut}(C_2)$ has one element. But $C_2 \times C_2$ has six automorphisms: writing it as $\mathbb{Z}/2 \times \mathbb{Z}/2$, any two distinct non-zero elements $x, y$ generate it and satisfy the same relations as $(1, 0), (0, 1)$, so $(s, t) \mapsto sx + ty$ is an automorphism for each of the $3 \cdot 2 = 6$ ordered choices of $(x, y)$. There are no others: every element is $s(1, 0) + t(0, 1)$, so an automorphism is determined by the images of $(1, 0)$ and $(0, 1)$, and these must be non-zero (only $0$ maps to $0$) and distinct (an automorphism is injective), which allows at most $3 \cdot 2 = 6$ choices. They permute the three non-zero elements in all $3! = 6$ ways, and $\operatorname{Aut}(C_2 \times C_2) \cong S_3$. The swap $(s, t) \mapsto (t, s)$ is one that is not of the form $\alpha \times \beta$.
+
+  *Where the argument fails.* Part 1 of Theorem 9: $G \times 1$ is no longer the set of elements killed by $|G| = 2$, since every element of $C_2 \times C_2$ is killed by $2$. So automorphisms need not preserve $G \times 1$, and the swap moves it to $1 \times H$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 500
+  last: 508
+refutes: grp.products.false-aut-of-product
+references: []

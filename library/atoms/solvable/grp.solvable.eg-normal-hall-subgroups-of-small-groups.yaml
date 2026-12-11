@@ -1,0 +1,26 @@
+id: grp.solvable.eg-normal-hall-subgroups-of-small-groups
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: the normal Hall subgroups of $S_3$, $A_4$, $D_n$ and $S_4$, with their complements.** In each group, $1$ and the group itself are normal Hall subgroups, with complements the whole group and $1$; only the others are listed.
+
+  - *$S_3$.* The normal subgroups are $1$, $A_3$ and $S_3$. $A_3$ has order $3$ and index $2$, so it is a normal Hall subgroup. Its complements are the subgroups of order $2$: $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, one conjugacy class.
+  - *$A_4$.* The normal subgroups are $1$, $V_4$ and $A_4$ ([[grp.zoo.a4-normal-subgroups]]). $V_4$ is a normal Hall subgroup ($\gcd(4,3) = 1$), with the four subgroups of order $3$ as complements, one conjugacy class (Case 2 of the pair).
+  - *$S_4$.* The normal subgroups are $1$, $V_4$, $A_4$ and $S_4$ ([[grp.zoo.s4-normal-series]]). Since $\gcd(4, 6) = 2$ and $\gcd(12, 2) = 2$, neither $V_4$ nor $A_4$ is a Hall subgroup. **$S_4$ has no normal Hall subgroup other than $1$ and $S_4$**, so the theorem of this lesson says nothing about it. (Both $V_4$ and $A_4$ do have complements, $S_3$ and $\langle (1\,2) \rangle$; coprimality is sufficient, not necessary.)
+  - *$D_n$, $n \ge 3$*, with rotation $r$ of order $n$ and reflection $s$. By [[grp.zoo.dn-normal-subgroups]] the normal subgroups are the rotation subgroups $\langle r^{n/k} \rangle$, of order $k$ for each divisor $k$ of $n$; $D_n$ itself; and, for $n$ even, two subgroups of order $n$ and index $2$, which are not Hall because $n$ is even. The rotation subgroup of order $k$ has index $2n/k$. Writing $d = n/k$, it is a Hall subgroup exactly when $\gcd(k, 2d) = 1$, that is, **when $k$ is odd and $\gcd(k, n/k) = 1$**.
+
+    For such $k > 1$, put $N_k = \langle r^{d} \rangle$. A complement has order $2d$. It cannot consist of rotations: the rotations form a cyclic group of order $n$, which has a subgroup of order $2d$ only if $2d$ divides $n = dk$, and $k$ is odd. So it contains a reflection, and by [[grp.zoo.dn-subgroups]] the subgroups of order $2d$ containing a reflection are $\langle r^{k}, s r^i \rangle$, for $0 \le i < k$. Each meets $N_k$ only in $e$: its rotations form $\langle r^k \rangle$, of order $d$, and a rotation in both $\langle r^k \rangle$ and $\langle r^d \rangle$ has order dividing $\gcd(d, k) = 1$. So **$N_k$ has exactly $k$ complements, $\langle r^k, s r^i \rangle$ for $0 \le i < k$**. They are conjugate, as the abelian case predicts: $r^j s = s r^{-j}$ gives $r^j (s r^i) r^{-j} = s r^{i - 2j}$, so conjugation by $r^j$ carries $\langle r^k, s r^i \rangle$ to $\langle r^k, s r^{i-2j} \rangle$, and $i - 2j$ runs through all residues modulo $k$ as $j$ does, $2$ being invertible modulo the odd number $k$.
+
+    For example: $D_5$ has $N_5$, the rotations, with $5$ complements (Case 1 of the pair); $D_6$ has $N_3 = \langle r^2 \rangle$, with the $3$ complements $\langle r^3, s r^i \rangle \cong V_4$; $D_4$ has none; $D_9$ has only $N_9$ ($k = 3$ fails, as $\gcd(3,3) = 3$); $D_{15}$ has $N_3$, $N_5$ and $N_{15}$, with $3$, $5$ and $15$ complements.
+
+  The script lists the normal subgroups and complements of $S_3$, $A_4$ and $S_4$, and of $D_n$ for $3 \le n \le 15$, and checks every count and the single conjugacy class in each case.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 412
+  last: 425
+references:
+- grp.zoo.a4-normal-subgroups
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.dn-subgroups
+- grp.zoo.s4-normal-series

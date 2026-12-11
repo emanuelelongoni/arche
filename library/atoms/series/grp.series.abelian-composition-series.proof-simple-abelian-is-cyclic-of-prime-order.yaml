@@ -1,0 +1,41 @@
+id: grp.series.abelian-composition-series.proof-simple-abelian-is-cyclic-of-prime-order
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof for abelian groups: the factors have prime order.**
+
+  *Idea.* Every factor of a composition series of an abelian group is a simple abelian group, so it has prime order. Then the order formula, read from the bottom of the series up, makes the group finite and fixes the factors.
+
+  Part 1. If $A$ is finite, it has a composition series by [[grp.series.composition-series-exists]]. Conversely, let $A = A_0 > A_1 > \cdots > A_n = 1$ be a composition series. Each $A_i$ is a subgroup of an abelian group, so abelian, and each factor $A_i / A_{i+1}$ is a quotient of an abelian group, so abelian. It is simple, so by [[grp.homs.simple-abelian]] it has prime order $q_{i+1}$. Show by downward induction on $i$ that $A_i$ is finite of order $q_{i+1} q_{i+2} \cdots q_n$. For $i = n$, $A_n = 1$ and the product is empty. If $A_{i+1}$ is finite, then $A_i$ is the union of the $q_{i+1}$ cosets of $A_{i+1}$ in $A_i$; these are disjoint and each has $|A_{i+1}|$ elements, so $|A_i| = q_{i+1} |A_{i+1}|$. At $i = 0$: $A$ is finite and $|A| = q_1 q_2 \cdots q_n$.
+
+  Part 2. Let $A$ be finite of order $p_1^{a_1} \cdots p_k^{a_k}$ and take any composition series. By Part 1 its factors are cyclic of prime orders $q_1, \dots, q_n$ with $q_1 \cdots q_n = |A|$. By uniqueness of prime factorisation, $n = a_1 + \cdots + a_k$ and each $p_j$ occurs exactly $a_j$ times among the $q_i$. $\blacksquare$
+
+
+  Part 2 is the Jordan–Hölder theorem for finite abelian groups, obtained here from the arithmetic of the integers. In the other direction, [[grp.series.arithmetic-from-jordan-holder]] obtains the uniqueness of prime factorisation from the Jordan–Hölder theorem for $C_n$. Only one proof is given: the argument for Part 1 is the order formula, and no proof by a different idea is known to the writer.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 357
+  last: 370
+cited_uses:
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]]
+    (the downward induction is its proof, written out for a group not yet known to be finite).'
+- atom: grp.series.composition-series-exists
+  citation: '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]]
+    (the downward induction is its proof, written out for a group not yet known to be finite).'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]]
+    (the downward induction is its proof, written out for a group not yet known to be finite).'
+legacy_target: grp.series.abelian-composition-series
+references:
+- grp.homs.simple-abelian
+- grp.series.arithmetic-from-jordan-holder
+- grp.series.composition-series-exists
+- grp.series.order-from-factors
+annotations:
+  uses_note:
+  - '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]]
+    (the downward induction is its proof, written out for a group not yet known to be finite).'
+  packaging:
+  - Direct; induction down the series.

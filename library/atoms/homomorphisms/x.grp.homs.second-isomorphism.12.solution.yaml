@@ -1,0 +1,43 @@
+id: x.grp.homs.second-isomorphism.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  The group $G/N$ has prime order $p$, so its only subgroups are $\lbrace N \rbrace$ and $G/N$ itself ([[grp.cosets.prime-order-cyclic]]). The set $HN/N$ is the image $\rho(H)$ of the homomorphism $\rho : H \to G/N$, $\rho(h) = hN$ (part 3 of [[grp.homs.restriction-of-projection]]), so it is a subgroup of $G/N$ ([[grp.homs.kernel-image-subgroups]]). It is not trivial: choose $h \in H$ with $h \notin N$; then $hN \ne N$ and $hN \in HN/N$. So $HN/N = G/N$.
+
+  Now $HN = G$: for $g \in G$, the coset $gN$ lies in $HN/N$, so $gN = xN$ for some $x \in HN$, and $g \in xN \subseteq HN$ because $HN$ is a subgroup containing $x$ and $N$. Finally, by [[grp.homs.second-isomorphism]] the cosets of $H \cap N$ in $H$ correspond to the elements of $HN/N = G/N$, so $[H : H \cap N] = p$.
+
+  For the deduction, $A_n$ is the kernel of the sign and has index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]). If $H \le S_n$ contains an odd permutation, then $H \not\subseteq A_n$, so $[H : H \cap A_n] = 2$. That means $|H \cap A_n| = |H|/2$: half the elements of $H$ are even, and the other half odd.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 620
+  last: 637
+solves: x.grp.homs.second-isomorphism.12
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.slide-across-the-diamond]]: the size of $H$ modulo $H \cap N$ is read off from its
+    image in $G/N$. [[tech.lift-from-a-quotient]]: the equality $HN/N = G/N$ in the quotient is lifted
+    to $HN = G$.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: the size of $H$ modulo $H \cap N$ is read off from its
+    image in $G/N$. [[tech.lift-from-a-quotient]]: the equality $HN/N = G/N$ in the quotient is lifted
+    to $HN = G$.'
+references:
+- grp.cosets.prime-order-cyclic
+- grp.homs.correspondence
+- grp.homs.kernel-image-subgroups
+- grp.homs.restriction-of-projection
+- grp.homs.second-isomorphism
+- grp.permutations.alternating-group
+- tech.lift-from-a-quotient
+- tech.slide-across-the-diamond
+- x.grp.homs.second-isomorphism.08
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: the size of $H$ modulo $H \cap N$ is read off from its image in
+    $G/N$. [[tech.lift-from-a-quotient]]: the equality $HN/N = G/N$ in the quotient is lifted to $HN =
+    G$.'
+  related_uses:
+  - '[[grp.homs.correspondence]], of which the lift is a special case; [[grp.permutations.alternating-group]];
+    [[x.grp.homs.second-isomorphism.08]], where the image of $H$ in $G/N$ is forced to be trivial instead
+    of everything.'

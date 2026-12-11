@@ -1,0 +1,24 @@
+id: x.grp.foundations.first-consequences.08
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 8.** Let $S$ be a semigroup with an element $e$ such that $xe = x$ for every $x \in S$, and such that every $a \in S$ has some $b \in S$ with $ab = e$. A proof that $S$ is a group consists of six of the eight lettered lines below, each used once, followed by the closing line *So $e$ is a two-sided identity, each $a$ has some $b$ with $ab = ba = e$, and $S$ is a group*, which is not lettered and comes last. A line may be used only where the reason it gives is already established. The proof first shows $ba = e$ by one chain of equalities starting from $ba$, written over several lines, each beginning with the expression on which the previous line ended; then it shows that $e$ is also a left identity. Give the order of the six lines and name the two that do not belong.
+
+  - **A.** Then $ea = (ab)a = a(ba) = ae = a$, so $e$ is also a left identity.
+  - **B.** Since $e$ is a right identity, $ba = (ba)e$.
+  - **C.** Let $a \in S$. Choose $b$ with $ab = e$, and then $c$ with $bc = e$.
+  - **D.** Since $e$ is a left identity, $ba = e(ba)$.
+  - **E.** By associativity, then $ab = e$, then $be = b$: $(ba)(bc) = (b(ab))c = (be)c = bc$.
+  - **F.** Since $bc = e$, $(ba)e = (ba)(bc)$.
+  - **G.** By the choice of $c$, $cb = e$; so $c(ba) = (cb)a = ea$.
+  - **H.** And $bc = e$. So $ba = e$: the right inverse $b$ is also a left inverse of $a$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 747
+  last: 773
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

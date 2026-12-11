@@ -1,0 +1,31 @@
+id: x.grp.abelian.mixed-sheet.17.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $C_3 \times C_6 \cong C_2 \times C_3 \times C_3$, of order $18$. The product of all its elements is its element of order $2$.
+
+  Let $G$ be abelian, not cyclic, with exactly one element of order $2$. Then $G_2$, the $2$-primary component, is not trivial and has exactly one subgroup of order $2$, so it is cyclic ([[grp.abelian.unique-subgroup-of-order-p-cyclic]]). A finite abelian group with all primary components cyclic is cyclic ([[x.grp.abelian.primary-decomposition.11]]), so $G_p$ is not cyclic for some odd prime $p$; then $|G_p| \ge p^2 \ge 9$, since groups of order $1$ and $p$ are cyclic. So $|G| \ge |G_2| \cdot |G_p| \ge 2 \cdot 9 = 18$.
+
+  $C_2 \times C_3 \times C_3$ has order $18$; it is not cyclic, since its $3$-primary component $C_3 \times C_3$ has no element of order $9$; and its only element of order $2$ is the generator $t$ of the factor $C_2$, since an element $(x, y)$ with $x \in C_2$, $y \in C_3 \times C_3$ has square $(e, y^2)$, which is $e$ only if $y = e$. By case 2 of [[grp.abelian.product-of-all-elements-sharp]], the product of all eighteen elements is $t$. (Directly: the elements are the pairs $(x, y)$; the product of the nine with $x = e$ is $(e, \prod y)$, the product of the nine with $x = t$ is $(t^9, \prod y) = (t, \prod y)$, and $\prod y = e$ because $C_3 \times C_3$ has no element of order $2$.)
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 695
+  last: 712
+solves: x.grp.abelian.mixed-sheet.17
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.product-of-all-elements-sharp
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- tech.argue-one-prime-at-a-time
+- x.grp.abelian.exponent.05
+- x.grp.abelian.primary-decomposition.03
+- x.grp.abelian.primary-decomposition.11
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - '[[x.grp.abelian.exponent.05]] is another search for a smallest group; [[x.grp.abelian.primary-decomposition.03]]
+    has the neighbouring facts about groups of order $2m$ and $4m$ with $m$ odd.'

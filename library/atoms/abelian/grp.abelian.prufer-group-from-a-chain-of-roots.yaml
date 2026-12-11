@@ -1,0 +1,17 @@
+id: grp.abelian.prufer-group-from-a-chain-of-roots
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (recognising a Prüfer group).** Let $A$ be an abelian group and $p$ a prime. Suppose $c_1, c_2, c_3, \dots$ are elements of $A$ with
+
+  $$c_1 \ne 0, \qquad p c_1 = 0, \qquad p c_{n+1} = c_n \ \text{ for every } n \ge 1 .$$
+
+  Then there is an isomorphism from $\mathbb{Z}(p^\infty)$ onto the subgroup $C = \langle c_1, c_2, \dots \rangle$ of $A$ that sends $\overline{1/p^n}$ to $c_n$ for every $n \ge 1$. In particular $C[p] = \langle c_1 \rangle = \lbrace 0, c_1, 2c_1, \dots, (p-1)c_1 \rbrace$.
+
+  Such a sequence is a *chain of $p$-th roots above $c_1$*. In a divisible group there is one above every element of order $p$: choose $c_2$ with $pc_2 = c_1$, then $c_3$ with $pc_3 = c_2$, and so on.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 187
+  last: 195
+references: []

@@ -1,0 +1,36 @@
+id: grp.cosets.commutator-powers.proof-conjugate-a-power
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the lemma on commutators.**
+
+  *Idea.* Conjugating $y^k$ by $x$ gives the $k$-th power of $x y x^{-1} = c y$, and when $c$ commutes with $y$ that power is $c^k y^k$.
+
+  *Part 1.* $xy = yx$ holds exactly when $xy (yx)^{-1} = e$, and $xy(yx)^{-1} = x y x^{-1} y^{-1} = [x, y]$. The inverse of a product is the product of the inverses in the reverse order, so $[x, y]^{-1} = y x y^{-1} x^{-1} = [y, x]$.
+
+  *Part 2.* $[x, y]\, y = x y x^{-1} y^{-1} y = x y x^{-1}$.
+
+  *Part 3.* Conjugation by $x$ preserves products and inverses ([[grp.cosets.conjugation-preserves-structure]]), so $x y^k x^{-1} = (x y x^{-1})^k$ for every integer $k$. By part 2 this is $(cy)^k$. If $c$ commutes with $y$, then $(cy)^k = c^k y^k$ for every integer $k$: for $k \ge 0$ by moving each copy of $c$ to the left, and for $k < 0$ by the same argument applied to $c^{-1}$ and $y^{-1}$, which also commute ([[grp.foundations.laws-of-exponents]]). Hence
+
+  $$[x, y^k] = (x y^k x^{-1})\, y^{-k} = c^k y^k y^{-k} = c^k .$$
+
+  For the second statement, suppose $c$ commutes with $x$. Then so does $c^{-1} = [y, x]$. Apply the first statement to the pair $(y, x)$, whose commutator $[y, x] = c^{-1}$ commutes with $x$: it gives $[y, x^k] = c^{-k}$. By part 1, $[x^k, y] = [y, x^k]^{-1} = c^k$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 282
+  last: 299
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.cosets.commutator-powers
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct.

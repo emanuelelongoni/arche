@@ -1,0 +1,38 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Write $E = \mathbb{F}_p^n$.
+
+  *Subgroups of index $p$ are kernels.* Let $H$ have index $p$. Then $E/H$ has order $p$, so it is cyclic of order $p$ and there is an isomorphism $\iota : E/H \to \mathbb{F}_p$. The composite $\varphi$ of the quotient map with $\iota$ is a surjective homomorphism $E \to \mathbb{F}_p$ with kernel $H$. Conversely the kernel of a surjective homomorphism $E \to \mathbb{F}_p$ has index $p$, by [[grp.homs.first-isomorphism]].
+
+  *Counting the homomorphisms.* A homomorphism $E \to \mathbb{F}_p$ is linear, by the argument of [[grp.zoo.elementary-abelian-automorphisms]] (only additivity was used there). A linear map is fixed by its values on the $n$ standard basis vectors, and every choice of values gives one, so there are $p^n$ homomorphisms. A non-zero one has a non-zero image, a subgroup of $\mathbb{F}_p$ of order dividing $p$ and greater than $1$, so it is surjective. There are $p^n - 1$ of them.
+
+  *How many give the same kernel.* If $\varphi$ is surjective and $\lambda \in \mathbb{F}_p$ is non-zero, $\lambda \varphi$ is surjective with the same kernel. Conversely let $\varphi, \psi$ be surjective with the same kernel $H$. Pick $v_0$ with $\varphi(v_0) = 1$ and put $\lambda = \psi(v_0) \ne 0$ (non-zero because $v_0 \notin H$). For any $v$, the vector $v - \varphi(v) v_0$ lies in $H$, since $\varphi$ of it is $\varphi(v) - \varphi(v) \cdot 1 = 0$ (both maps are linear); so $\psi$ of it is $0$ too, and $\psi(v) = \varphi(v) \psi(v_0) = \lambda \varphi(v)$. The $p - 1$ maps $\lambda \varphi$ are different from one another, since $(\lambda \varphi)(v_0) = \lambda$. So each subgroup of index $p$ is the kernel of exactly $p - 1$ surjective homomorphisms.
+
+  Sharing out the $p^n - 1$ surjective homomorphisms by their kernels, $p - 1$ to each, gives $(p^n - 1)/(p - 1)$ subgroups of index $p$. By [[grp.zoo.elementary-abelian-subgroup-count]] this is also the number of subgroups of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 810
+  last: 831
+solves: x.grp.zoo.klein-four-and-elementary-abelian.15
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.partition-and-compare-sizes]].'
+- atom: tech.partition-and-compare-sizes
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.partition-and-compare-sizes]].'
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.burnside-basis
+- grp.pgroups.maximal-subgroups
+- grp.zoo.elementary-abelian-automorphisms
+- grp.zoo.elementary-abelian-subgroup-count
+- tech.do-linear-algebra-over-fp
+- tech.partition-and-compare-sizes
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.partition-and-compare-sizes]].'
+  related_uses:
+  - The equality of the two counts is the case $k = 1$ of the symmetry in Exercise 16; maximal subgroups
+    of a $p$-group are counted this way in [[grp.pgroups.maximal-subgroups]] and [[grp.pgroups.burnside-basis]].

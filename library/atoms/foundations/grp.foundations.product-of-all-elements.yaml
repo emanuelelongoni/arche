@@ -1,0 +1,21 @@
+id: grp.foundations.product-of-all-elements
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the product of all the elements of a finite abelian group).** Let $G$ be a finite abelian group and let $P$ be the product of all the elements of $G$, each taken once.
+
+  1. If $G$ has exactly one element $t$ of order $2$, then $P = t$.
+  2. Otherwise, that is, if $G$ has no element of order $2$ or more than one, then $P = e$.
+
+  In both cases $P^2 = e$.
+
+  *Hypotheses.* Because $G$ is abelian, the product of finitely many elements does not depend on the order of the factors ([[x.grp.foundations.binary-operations.15]]), so $P$ is one element of $G$; without commutativity there is no such element ([[grp.foundations.eg-product-in-s3-depends-on-the-order]]). Finiteness is needed for the product to exist. The same theorem, split into three cases, is [[grp.abelian.product-of-all-elements-sharp]].
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 136
+  last: 145
+references:
+- grp.abelian.product-of-all-elements-sharp
+- grp.foundations.eg-product-in-s3-depends-on-the-order
+- x.grp.foundations.binary-operations.15

@@ -1,0 +1,335 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.semidirect-product",
+    "title": "The external semidirect product",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The semidirect product is built on the set of pairs of the direct product, and the theorem on when it is direct compares the two multiplications."
+      },
+      {
+        "id": "grp.products.product-abelian-iff",
+        "reason": "Proof A of the theorem on abelian semidirect products uses that a direct product of abelian groups is abelian."
+      },
+      {
+        "id": "grp.products.normal-trivial-intersection-commute",
+        "reason": "Proof A of the theorem on when the product is direct uses that two normal subgroups meeting only in the identity commute elementwise."
+      },
+      {
+        "id": "grp.products.homs-out-of-product",
+        "reason": "The Connections section compares the universal property here with the description of homomorphisms out of a direct product."
+      },
+      {
+        "id": "grp.foundations.symmetric-group-of-set",
+        "reason": "Proof B that the semidirect product is a group works inside Sym(N), the group of all bijections of N under composition."
+      },
+      {
+        "id": "grp.foundations.conjugate-power",
+        "reason": "The proof of the theorem on powers under a commutation rule uses (g a g^-1)^k = g a^k g^-1 for every integer k."
+      },
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "The proofs of the two theorems on commutation rules and the solutions of Exercises 2 and 19 combine powers of one element by the laws of exponents."
+      },
+      {
+        "id": "grp.foundations.check-on-generators",
+        "reason": "The proof of the theorem on the centre tests commuting only against the elements (m, e) and (e, k), which generate the group."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The definition asks for a homomorphism from H to Aut(N); the inclusions, the projection and the universal property are statements about homomorphisms."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "The definition uses the group Aut(N) of automorphisms of N under composition."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Every example with N cyclic writes an automorphism of Z/n as multiplication by a unit modulo n."
+      },
+      {
+        "id": "grp.homs.homs-from-cyclic",
+        "reason": "The statement on cyclic factors, the example of A_4 and the solutions of Exercises 6 and 11 use that a homomorphism from C_m is fixed by the image of a generator, which may be any element whose order divides m."
+      },
+      {
+        "id": "grp.homs.conjugation-automorphism",
+        "reason": "Proof B of the theorem on moving powers, the example of A_4 and the solution of Exercise 10 use that conjugation by an element is an automorphism and that g -> (conjugation by g) is a homomorphism."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof of the structure theorem shows that N x 1 is normal by exhibiting it as a kernel."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof of the structure theorem identifies the quotient by N x 1 with H; the example on when only the trivial action exists and the solution of Exercise 12 use that the image of a homomorphism from H has order dividing |H|."
+      },
+      {
+        "id": "grp.homs.aut-of-v4",
+        "reason": "The solution of Exercise 6(d) uses that Aut(V_4) is isomorphic to S_3."
+      },
+      {
+        "id": "grp.products.aut-of-elementary-abelian",
+        "reason": "The solution of Exercise 6(e) uses that Aut(C_3 x C_3) is GL_2(F_3), of order 48."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The structure theorem and several exercises decide whether a subgroup is normal."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The structure theorem is about the quotient of the semidirect product by N x 1."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The theorem on the centre, the false statement on centres and Exercise 8 are about the centre."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The solution of Exercise 14 computes the centraliser of N x 1."
+      },
+      {
+        "id": "grp.actions.class-size-is-centraliser-index",
+        "reason": "The solution of Exercise 13 checks that each class size divides the order of the group, being the index of a centraliser."
+      },
+      {
+        "id": "grp.actions.class-equation",
+        "reason": "The solution of Exercise 13 checks its classes against the class equation."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "The solution of Exercise 15 computes commutators in a semidirect product."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The solution of Exercise 15 uses the definition of the derived subgroup as the subgroup generated by the commutators."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The solution of Exercise 18(b) splits Z/12 and Z/15 as products of cyclic groups of coprime orders."
+      },
+      {
+        "id": "grp.products.crt-congruences",
+        "reason": "The solution of Exercise 18(c) splits the congruence t^2 = 1 modulo n into congruences modulo prime powers."
+      },
+      {
+        "id": "grp.products.order-in-product",
+        "reason": "The false statement on coordinatewise powers contrasts with the order of an element of a direct product."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The false statement on centres contrasts with the centre of a direct product, and the solution of Exercise 18(b) computes the centres of direct products."
+      },
+      {
+        "id": "grp.foundations.transport-of-structure",
+        "reason": "Proof B that the semidirect product is a group carries the group laws back along an injective map."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-z",
+        "reason": "The solution of Exercise 20 uses that every non-trivial subgroup of Z is dZ for some d >= 1."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The example on when only the trivial action exists and the solutions of Exercises 11 and 12 bound the order of an image by Lagrange's theorem."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "The solutions of Exercises 11 and 15 use that a group of prime order is cyclic, and the solution of Exercise 16 that every non-identity element of a group of prime order generates it."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The solution of Exercise 15 uses that a group of order 4 is abelian."
+      },
+      {
+        "id": "grp.solvable.abelian-quotient-criterion",
+        "reason": "The solution of Exercise 15 uses that a normal subgroup with abelian quotient contains the derived subgroup."
+      },
+      {
+        "id": "grp.homs.units-mod-p-cyclic",
+        "reason": "The solution of Exercise 11 uses that the units modulo a prime p form a cyclic group of order p - 1, and the solution of Exercise 16 that they are therefore all p - 1 non-zero residues, so that a non-zero residue can be cancelled."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "The example on when only the trivial action exists uses that A_5 is simple to show that a common factor of the orders is not enough."
+      },
+      {
+        "id": "grp.zoo.smallest-nonabelian-group",
+        "reason": "The false statement that a semidirect product of abelian groups is abelian names S_3 as the smallest witness."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The pair and several examples identify C_3 x| C_2 with S_3, the symmetries of a triangle."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example of the dihedral groups and the solution of Exercise 18(a) use that D_n is the group of the 2n symmetries of a regular n-gon, of which those outside the rotations are reflections, of order 2."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The example of A_4 uses its three double transpositions and its 3-cycles."
+      }
+    ],
+    "techniques": [
+      "tech.build-a-semidirect-product",
+      "tech.realise-inside-a-concrete-group",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.check-on-generators",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.show-normal-as-a-kernel",
+      "tech.rewrite-to-a-normal-form",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.count-elements-by-order",
+      "tech.define-on-generators-and-check-relations",
+      "tech.drop-a-hypothesis",
+      "tech.distinguish-by-an-invariant",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.semidirect-product",
+        "rel": "generalises",
+        "to": "grp.products.direct-product",
+        "reason": "When phi is the trivial homomorphism the twisted product (n1 phi_h1(n2), h1 h2) is the componentwise product (n1 n2, h1 h2)."
+      },
+      {
+        "from": "grp.products.inner-action-gives-direct-product",
+        "rel": "contrasts-with",
+        "to": "grp.products.semidirect-direct-iff-trivial-action",
+        "reason": "The copy 1 x H makes the product direct only if the action is trivial, yet an action by inner automorphisms that factors through a homomorphism psi from H to N (phi_h = conjugation by psi(h)) gives a group isomorphic to N x H through a different complement, as Exercise 10(b) shows for S_3 x| C_2. Without such a psi it can fail; for instance Q_8 x| C_2 with C_2 acting as conjugation by i is not isomorphic to Q_8 x C_2."
+      },
+      {
+        "from": "grp.products.semidirect-universal-property",
+        "rel": "generalises",
+        "to": "grp.products.homs-out-of-product",
+        "reason": "For the trivial action the condition alpha(phi_h(n)) = beta(h) alpha(n) beta(h)^-1 says that every alpha(n) commutes with every beta(h), which is the description of homomorphisms out of N x H."
+      },
+      {
+        "from": "grp.products.semidirect-centre",
+        "rel": "generalises",
+        "to": "grp.products.centre-of-product",
+        "reason": "For the trivial action the three conditions reduce to h central in H and n central in N, giving Z(N x H) = Z(N) x Z(H)."
+      },
+      {
+        "from": "grp.products.internal-semidirect-product",
+        "rel": "uses",
+        "to": "grp.products.semidirect-structure",
+        "reason": "Recognising a group as a semidirect product from inside is the converse of the structure theorem, which finds N x 1 and 1 x H inside the external product."
+      },
+      {
+        "from": "grp.classification.twist-congruence",
+        "rel": "uses",
+        "to": "grp.products.commutation-rule-powers",
+        "reason": "Taking j equal to the order of b in b^j a b^-j = a^(t^j) gives a = a^(t^m), which is the congruence t^m = 1 modulo the order of a (Exercise 19)."
+      },
+      {
+        "from": "grp.products.semidirect-product-is-a-group.proof-realise-as-permutations",
+        "rel": "illuminates",
+        "to": "grp.products.holomorph-as-normaliser",
+        "reason": "Proof B places N x| H inside Sym(N) x H through the maps x -> n phi_h(x); for H = Aut(N) these maps form the normaliser of the left translations."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/semidirect_product.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 changed units, the units with an error or gap in round 1, and the assumes and connections"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 123,
+      "last": 129,
+      "text": "# The external semidirect product\n\nThroughout, $N$ and $H$ are groups, each written multiplicatively with identity $e$; which group $e$ belongs to is fixed by its position in a pair. $\\operatorname{Aut}(N)$ is the group of automorphisms of $N$ under composition ([[grp.homs.automorphism-group]]). Where a cyclic group is written additively as $\\mathbb{Z}/n$, this is said, and its identity is $0$. Every automorphism of $\\mathbb{Z}/n$ is multiplication by a unit modulo $n$ ([[grp.homs.aut-of-cyclic]]).\n\n## Two cases first"
+    },
+    {
+      "first": 164,
+      "last": 165,
+      "text": "## Statements"
+    },
+    {
+      "first": 254,
+      "last": 255,
+      "text": "## Proofs"
+    },
+    {
+      "first": 483,
+      "last": 484,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 572,
+      "last": 573,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1083,
+      "last": 1149,
+      "text": "## Techniques in this lesson\n\n**[[tech.build-a-semidirect-product]]: to make a non-abelian group of a given order, choose two factors and a non-trivial action.** The lesson's main construction; used here for the groups of orders $21$ and $20$ ([[grp.products.eg-order-21]], [[grp.products.eg-order-20-affine]]) and in Exercise 11 (orders $55$, $39$, $57$, and the impossibility for $15$). Where else: the non-abelian group of order $pq$ ([[grp.products.nonabelian-group-of-order-pq]]); the groups of order $p^3$ ([[grp.products.order-p-cubed-as-semidirect]]); the holomorph ([[grp.products.holomorph]]).\n\n**[[tech.realise-inside-a-concrete-group]]: model the group by maps you can compute with.** Used in Case 2 of the pair and in Exercise 5, where pairs are read as affine maps $x \\mapsto ax + b$; in Proof B of [[grp.products.semidirect-product-is-a-group]], where pairs are read as permutations $x \\mapsto n \\varphi_h(x)$ of $N$; and in Exercise 17 (dihedral and affine groups inside $S_n$ and $S_p$). Where else: the matrix model of the affine group ([[grp.products.affine-group]]); the infinite dihedral group as maps of $\\mathbb{Z}$ ([[grp.zoo.infinite-dihedral-models]]).\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry the group laws across a bijection.** Used in Proof B of [[grp.products.semidirect-product-is-a-group]]: the group laws of the image $S$ are carried back to $N \\times H$ along $R$. Where else: [[grp.foundations.transport-of-structure]]; [[grp.products.product-commutative-associative]].\n\n**[[tech.check-on-generators]]: test a property on a generating set.** Used in the proof of [[grp.products.semidirect-centre]], where an element is tested for commuting only with the elements $(m, e)$ and $(e, k)$. Where else: [[grp.products.centre-of-product]]; [[grp.cosets.normality-on-generators]].\n\n**[[tech.show-normal-as-a-kernel]] and [[tech.identify-a-quotient-by-a-surjection]]: get normality and the quotient from one homomorphism.** Used in the proof of [[grp.products.semidirect-structure]]: $\\widehat{N}$ is the kernel of the projection onto $H$, which is surjective, so $\\widehat{N}$ is normal and $G / \\widehat{N} \\cong H$. Exercise 9 proves the normality by direct conjugation instead. Where else: [[grp.products.factors-in-product]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every product into a fixed shape.** Used in [[grp.products.commutation-rule-product]] and Exercise 2, where a commutation rule moves every product into the shape $a^i b^j$ (or $b^x a^y$). Only the rewriting half of the move is used here; counting the shapes to bound the order of a group given by relations is done in [[grp.products.metacyclic-construction]]. Where else: [[grp.zoo.dn-normal-form]]; [[grp.free.normal-forms-bound-order]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism from a cyclic group is the choice of one element.** Used in Exercise 6, where each homomorphism $C_m \\to \\operatorname{Aut}(N)$ is the choice of an automorphism $x$ with $x^m = \\mathrm{id}$, and in the definition of $C_n \\rtimes_t C_m$. Where else: [[grp.homs.homs-from-cyclic]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.define-on-generators-and-check-relations]]: define a map out of the product on its two factors and check the one relation.** The universal property [[grp.products.semidirect-universal-property]] turns this move into a theorem: a pair $(\\alpha, \\beta)$ satisfying $(\\ast)$ is all that is needed. Used in [[grp.products.eg-dihedral]], [[grp.products.eg-a4]], and Exercises 10 and 17. Where else: [[grp.free.von-dyck]]; [[grp.zoo.dn]].\n\n**[[tech.count-elements-by-order]]: sort the elements by their orders.** Used in Exercises 7 and 16, where the power formula gives the order of each $(x, j)$. Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.abelian.finite-structure]].\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in the false statements [[grp.products.false-semidirect-needs-only-a-map]] and [[grp.products.false-semidirect-twist-by-bijections]], which drop the two halves of \"$\\varphi$ is a homomorphism into $\\operatorname{Aut}(N)$\", and in Exercise 14. Where else: [[grp.cosets.lagrange]]; [[grp.zoo.counterexamples]].\n\n**[[tech.distinguish-by-an-invariant]]: tell groups apart by something isomorphisms preserve.** Used in Exercise 18, by the order of an element outside a cyclic subgroup of index $2$ and by the number of involutions. Where else: [[grp.products.eg-abelian-groups-of-order-8]]; [[grp.classification.order-8]].\n\n**[[tech.tabulate-and-guess]]: compute small cases and look for the pattern.** Used in Exercise 18(c). Where else: [[grp.abelian.converse-of-lagrange]]; [[grp.zoo.counterexamples]].\n\nExercises 1, 3, 4, 8, 9, 12, 13, 15, 19 and 20 use no technique from the registry; each says so in its solution, with what it does in its place.\n\n## Connections\n\n- **What it generalises.** The direct product ([[grp.products.direct-product]]) is the semidirect product with the trivial action, and [[grp.products.semidirect-direct-iff-trivial-action]] says exactly when a semidirect product is direct in this sense. The theorems on the centre and on homomorphisms out of the product reduce, for the trivial action, to [[grp.products.centre-of-product]] and [[grp.products.homs-out-of-product]].\n- **What it is easily confused with.** \"Isomorphic to a direct product\" is weaker than \"direct with respect to the given factors\": an action by inner automorphisms that factors through a homomorphism $\\psi : H \\to N$, so that $\\varphi_h$ is conjugation by $\\psi(h)$, gives a group isomorphic to $N \\times H$ through a different complement ([[grp.products.inner-action-gives-direct-product]], Exercise 10). Inner automorphisms alone are not enough: with $C_2$ acting on $Q_8$ as conjugation by $i$, no such $\\psi$ exists, since both elements $\\pm i$ that induce this conjugation have order $4$, and $Q_8 \\rtimes C_2$ has seven involutions while $Q_8 \\times C_2$ has three, so the two are not isomorphic. The false statements above record four more confusions: abelian factors, coordinatewise powers, the symmetry of the two roles, and the centre.\n- **What uses it.** Recognising a semidirect product inside a group ([[grp.products.internal-semidirect-product]]) is the converse of [[grp.products.semidirect-structure]]: a normal subgroup and a complement meeting it only in the identity rebuild the group as $N \\rtimes H$ with $H$ acting by conjugation. The families of the later lessons are built here: dihedral and affine groups ([[grp.products.dihedral-as-semidirect]], [[grp.products.affine-group]]), the holomorph ([[grp.products.holomorph]]), the groups of order $pq$ and the cyclic-by-cyclic groups ([[grp.products.nonabelian-group-of-order-pq]], [[grp.products.metacyclic-construction]]) and the wreath product ([[grp.products.wreath-product]]). When two semidirect products are isomorphic is [[grp.products.semidirect-isomorphism-criterion]].\n- **The commutation rule.** [[grp.products.commutation-rule-powers]] is the computation behind [[grp.classification.twist-congruence]] (Exercise 19), and the rule $b a = a^t b$ with the product formula [[grp.products.commutation-rule-product]] is how every group of the form $C_n \\rtimes_t C_m$ is multiplied in practice.\n- **What it is the same idea as.** Proof B of [[grp.products.semidirect-product-is-a-group]] realises $N \\rtimes H$ as maps $x \\mapsto n \\varphi_h(x)$ of $N$; with $H = \\operatorname{Aut}(N)$ these maps form the normaliser of the left translations of $N$ in $\\operatorname{Sym}(N)$ ([[grp.products.holomorph-as-normaliser]]). Proof A is the case with zero correction term of the construction of a group from a factor set ([[grp.extensions.group-from-cocycle]]), and a semidirect product is the same as a split extension ([[grp.products.complement]]).\n\n## Check record\n\n**Script.** `checks/semidirect_product.py` builds each finite semidirect product named in the lesson from its definition and asserts:\n\n- every concrete claim of the pair ([[grp.products.pair-triangle-and-affine-maps]]): the normal form $r^i s^j$, the twisted rule for all $36$ products of two of the six pairs, the sample products, and composition of the $20$ affine maps of $\\mathbb{Z}/5$;\n- every concrete claim of the examples [[grp.products.eg-order-21]], [[grp.products.eg-order-20-affine]], [[grp.products.eg-a4]] (including an explicit isomorphism onto $A_4$) and [[grp.products.eg-c4-by-c4]], and of the six false statements, with their witnesses;\n- the answers to Exercises 1, 4, 5 (symbolically, with sympy, for all real values), 6 (automorphism groups found by brute force), 7, 11, 12 (all homomorphisms to $C_7$ and $C_3$ found by brute force) and 13.\n\nIt also checks instances only, which do not earn the mark `script`: the group axioms, the inverse and power formulas, the structure theorem, the theorems on directness, abelianness and the centre, and Proof B's embedding, in ten groups $C_n \\rtimes_t C_m$ and one $S_3 \\rtimes C_2$; the two theorems on commutation rules in eight groups; the isomorphisms $C_n \\rtimes_{-1} C_2 \\cong D_n$ for $3 \\le n \\le 10$ and the composition rule of the infinite dihedral group on samples ([[grp.products.eg-dihedral]]); the coprime cases of [[grp.products.eg-only-the-trivial-action]]; Exercise 2 in $C_7 \\rtimes_2 C_3$; Exercise 3's witnesses; Exercise 8 for $1 \\le n \\le 30$; the falsity of line (e) of Exercise 9 in one group; Exercise 10 for $S_3 \\rtimes C_2$; Exercises 14 to 17 in several groups; Exercise 18's isomorphisms, involution counts and centres for $n = 8, 12, 15$, its table, and its criterion for $3 \\le n \\le 300$; Exercise 19 in five groups; and Exercise 20 on samples. Since round 1 it also asserts the new concrete claims of [[grp.products.eg-a4]] (that $c$ has order $3$ and that conjugation by each $c^j$ maps $V$ onto itself) and of [[grp.products.false-semidirect-centre-is-product]] (that $(1, 0)$ is not central in $C_3 \\rtimes_{-1} C_2$, and that $(\\tau, c)$ is central in $S_3 \\rtimes C_2$ with $c$ acting as conjugation by $\\tau = (1\\,2)$, while $Z(S_3)$ is trivial; and, on four groups, that a central $(n, e)$ has $n \\in Z(N)$), and the claims about $Q_8 \\rtimes C_2$ in the Connections section (only $\\pm i$ induce conjugation by $i$, both of order $4$; seven involutions against three in $Q_8 \\times C_2$). Since round 2 it also asserts that the values of $t$ listed in the answer to Exercise 11 are exactly the elements of order $q$ modulo $p$, and that each gives a non-abelian group. The theorems themselves, and Exercises 2, 3, 8, 9, 10, 14 to 20, carry no `script` mark.\n\n**Attack, round 1 (2026-12-05).** A second agent, given only this file, read the whole lesson, re-derived every proof and solution, and recomputed with its own script the orders, centres and conjugacy classes, Exercise 1, Exercise 6(e) (by brute force), both order tables of Exercise 7, the table, involution counts and centres of Exercise 18, and $Q_8 \\rtimes C_2$ against $Q_8 \\times C_2$; all the concrete claims it recomputed were correct. So every unit is marked `attacked`. It raised 9 objections (2 errors, 2 unclear, 5 nits). All were accepted and fixed; none is open, and no unit is disputed.\n\n1. [[grp.products.false-semidirect-centre-is-product]], \"Where the argument fails\"; error. It said that being central in $N$ is neither necessary nor sufficient for $(n, e)$ to be central. It is necessary: condition 3 of [[grp.products.semidirect-centre]] with $h = e$ says that $\\mathrm{id}_N$ is conjugation by $n^{-1}$. It is not necessary for $(n, h)$ with $h \\ne e$. Fixed: the paragraph now says necessary but not sufficient for $(n, e)$, with the reason, and gives the witness $(\\tau, c)$ in $S_3 \\rtimes C_2$ (with $c$ acting as conjugation by $\\tau = (1\\,2)$) of a central element whose first coordinate is not central in $N$; the script asserts the new claims.\n2. Front matter, the `connections` entry from [[grp.products.inner-action-gives-direct-product]], and the Connections bullet \"What it is easily confused with\"; error. Both said without qualification that an action by inner automorphisms gives a group isomorphic to $N \\times H$. That needs the action to factor through a homomorphism $\\psi : H \\to N$; with $C_2$ acting on $Q_8$ as conjugation by $i$, no such $\\psi$ exists and $Q_8 \\rtimes C_2$ (seven involutions) is not isomorphic to $Q_8 \\times C_2$ (three). Fixed: both now state the hypothesis on $\\psi$, as Exercise 10 and the blueprint statement do, and give the $Q_8$ witness; the script asserts it.\n3. [[grp.products.eg-a4]]; nit. It did not say why $\\gamma^j \\mapsto c^j$ is well defined, nor that conjugation by $c^2$ maps $V$ to itself. Fixed: the example now says that $c$ has order $3$, so the map is well defined ([[grp.homs.homs-from-cyclic]]); that conjugation by $c^j$ is the $j$-th power of conjugation by $c$, so it maps $V$ onto itself; and that $\\varphi$ is the composite of $\\beta$, conjugation and restriction to $V$.\n4. [[grp.products.eg-only-the-trivial-action]]; nit. \"$C_2 \\rtimes H$ for any $H$\" was presented as a case of the coprime-orders argument, which assumes $H$ finite. Fixed: it is now a separate sentence, for every $H$, finite or not, with the reason that $\\operatorname{Aut}(C_2)$ is trivial.\n5. [[x.grp.products.semidirect-product.09]], solution; unclear. It read as if line (g) used the inverse formula. Fixed: line (g) computes $gx$ by the product rule, and line (b), which multiplies it by $g^{-1}$, is the line that writes out $g^{-1}$ by the inverse formula.\n6. [[x.grp.products.semidirect-product.11]]; nit. Its second half asked for a proof, which a rule cannot mark, in an exercise marked `marking=rule`. Fixed: the second half now asks to find such a non-abelian product of order $15$ or show that none exists, the wording of the `example-hunt` form; the answer gives the verdict \"none\", which the rule marks, and the solution gives the reason.\n7. [[x.grp.products.semidirect-product.18]], part (b); unclear. For $n = 12$ and $15$ the solution identified the groups but never showed in (b) that they differ; \"What else a reader might find\" only said that their centres tell them apart. Fixed: (b) now computes the centres from [[grp.products.centre-of-product]] and Exercise 8(a): orders $24, 4, 6, 2$ for $t = 1, 5, 7, 11$ when $n = 12$, and $30, 3, 5, 1$ for $t = 1, 4, 11, 14$ when $n = 15$, so the four groups for each $n$ are pairwise non-isomorphic; the script already asserted these centres.\n8. Front matter, `assumes`; nit. Some reasons were incomplete or inaccurate. Fixed: the reason for `grp.homs.first-isomorphism` now names [[grp.products.eg-only-the-trivial-action]] and Exercise 12; that for `grp.homs.conjugation-automorphism` names Proof B of [[grp.products.commutation-rule-powers]] in place of the universal property, which does not use it; that for `grp.cosets.prime-order-cyclic` names Exercise 16, whose solution now cites it. The cancellation of $u - 1$ in Exercise 16 no longer appeals to $\\mathbb{Z}/p$ being a field: the solution says that $u - 1$ is a non-zero residue and so a unit, because the $p - 1$ units modulo $p$ ([[grp.homs.units-mod-p-cyclic]]) are all the non-zero residues, and the reason for that entry names Exercise 16.\n9. [[grp.products.semidirect-structure]], part 3; nit. \"For exactly one pair $(n, h)$, namely $(n, h) = (n, e)(e, h)$\" used the same symbols for the element and the pair. Fixed: part 3 now says that every $g \\in G$ is $(n, e)(e, h)$ for exactly one pair, namely the pair of coordinates of $g$.\n\n**Attack, round 2 (2026-12-05).** A fresh agent examined the eight units changed in round 1 ([[grp.products.semidirect-structure]], [[grp.products.eg-a4]], [[grp.products.eg-only-the-trivial-action]], [[grp.products.false-semidirect-centre-is-product]], and Exercises 9, 11, 16 and 18), which include the one unit with an error in round 1, together with the front-matter `assumes` and `connections`, the Connections bullet changed in round 1, and this record. It recomputed with its own script the table, solutions, involution counts and centres of Exercise 18, the orders of $t$ in Exercise 11, the order counts of Exercise 16 in five groups, the conjugations of the example of $A_4$ and the centre of $S_3 \\rtimes C_2$; all were correct, and it confirmed that the nine round-1 fixes were made and are right. It raised 6 objections (1 unclear, 5 nits). All were accepted and fixed; none is open, and no unit is disputed.\n\n1. Front matter, the `connections` entry from [[grp.products.inner-action-gives-direct-product]]; unclear. \"Without such a $\\psi$ this fails\" reads as a general claim that the product is then never isomorphic to $N \\times H$, which is false: for $N$ a direct sum of countably many copies each of $Q_8$, $Q_8 \\rtimes C_2$ (conjugation by $i$) and $C_2$, with $C_2$ acting as conjugation by $i$ in one copy of $Q_8$, no $\\psi$ exists, yet $N \\rtimes C_2$ and $N \\times C_2$ are both isomorphic to $N$. Fixed: the entry now says \"Without such a $\\psi$ it can fail; for instance ...\" before the $Q_8$ witness, as the Connections bullet already did.\n2. Front matter, `assumes` reason for `grp.zoo.dn`; nit. It named Exercises 15 and 17, whose solutions do not use the description of $D_n$ by rotations and reflections. Fixed: it names the example of the dihedral groups and the solution of Exercise 18(a) only.\n3. Front matter, `assumes` reason for `grp.products.centre-of-product`; nit. It did not name Exercise 18(b), which since round 1 computes centres of direct products with it. Fixed: added.\n4. Front matter, `assumes` reason for `grp.homs.homs-from-cyclic`; nit. It did not name the example of $A_4$, which since round 1 cites it. Fixed: added.\n5. Front matter, `assumes` reason for `grp.actions.class-size-is-centraliser-index`; nit. It said that Exercise 13 finds class sizes as indices of centralisers; the solution finds the classes directly and uses the unit only to check that each class size divides the order. Fixed: the reason now says that.\n6. [[x.grp.products.semidirect-product.11]], Answer; nit. With `marking=rule`, naming one $t$ per order could be read as accepting only those three groups. Fixed: the Answer now says that the rule accepts any correctly constructed non-abelian group of each order and lists every admissible $t$: $3, 4, 5, 9$ modulo $11$, $3, 9$ modulo $13$, $7, 11$ modulo $19$; the script asserts the lists."
+    }
+  ],
+  "units": [
+    "grp.products.pair-triangle-and-affine-maps",
+    "grp.products.semidirect-product",
+    "grp.products.semidirect-product-is-a-group",
+    "grp.products.semidirect-inverse-and-powers",
+    "grp.products.semidirect-structure",
+    "grp.products.commutation-rule",
+    "grp.products.commutation-rule-powers",
+    "grp.products.commutation-rule-product",
+    "grp.products.semidirect-direct-iff-trivial-action",
+    "grp.products.semidirect-abelian-iff",
+    "grp.products.semidirect-centre",
+    "grp.products.semidirect-universal-property",
+    "grp.products.semidirect-product-is-a-group.proof-check-the-axioms",
+    "grp.products.semidirect-product-is-a-group.proof-realise-as-permutations",
+    "grp.products.semidirect-structure.proof-projection-and-inclusions",
+    "grp.products.semidirect-inverse-and-powers.proof-induct-on-the-exponent",
+    "grp.products.commutation-rule-powers.proof-conjugate-repeatedly",
+    "grp.products.commutation-rule-powers.proof-compose-power-maps",
+    "grp.products.commutation-rule-product.proof-move-b-to-the-right",
+    "grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes",
+    "grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement",
+    "grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product",
+    "grp.products.semidirect-abelian-iff.proof-from-the-centre",
+    "grp.products.semidirect-centre.proof-test-on-two-kinds-of-generator",
+    "grp.products.semidirect-universal-property.proof-define-on-the-two-factors",
+    "grp.products.eg-dihedral",
+    "grp.products.eg-order-21",
+    "grp.products.eg-order-20-affine",
+    "grp.products.eg-a4",
+    "grp.products.eg-only-the-trivial-action",
+    "grp.products.eg-c4-by-c4",
+    "grp.products.false-semidirect-of-abelian-is-abelian",
+    "grp.products.false-semidirect-powers-coordinatewise",
+    "grp.products.false-semidirect-symmetric",
+    "grp.products.false-semidirect-centre-is-product",
+    "grp.products.false-semidirect-needs-only-a-map",
+    "grp.products.false-semidirect-twist-by-bijections",
+    "x.grp.products.semidirect-product.01",
+    "x.grp.products.semidirect-product.02",
+    "x.grp.products.semidirect-product.03",
+    "x.grp.products.semidirect-product.04",
+    "x.grp.products.semidirect-product.05",
+    "x.grp.products.semidirect-product.06",
+    "x.grp.products.semidirect-product.07",
+    "x.grp.products.semidirect-product.08",
+    "x.grp.products.semidirect-product.09",
+    "x.grp.products.semidirect-product.10",
+    "x.grp.products.semidirect-product.11",
+    "x.grp.products.semidirect-product.12",
+    "x.grp.products.semidirect-product.13",
+    "x.grp.products.semidirect-product.14",
+    "x.grp.products.semidirect-product.15",
+    "x.grp.products.semidirect-product.16",
+    "x.grp.products.semidirect-product.17",
+    "x.grp.products.semidirect-product.18",
+    "x.grp.products.semidirect-product.19",
+    "x.grp.products.semidirect-product.20"
+  ]
+}

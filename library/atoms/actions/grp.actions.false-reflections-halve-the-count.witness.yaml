@@ -1,0 +1,20 @@
+id: grp.actions.false-reflections-halve-the-count.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Three beads, two colours: $4$ necklaces and $4$ bracelets. Each necklace (all white, one black, two black, all black) equals its mirror image.
+
+  *Where the argument fails.* Halving would need each bracelet to consist of two necklaces, a necklace and a different mirror image. A bracelet is a necklace together with its mirror image (the solution of [[x.grp.actions.colourings.10]]), so a necklace equal to its mirror image is a bracelet by itself. If $S$ of the $N$ necklaces equal their mirror images, the other $N - S$ pair off, and
+
+  $$B = S + \tfrac12 (N - S) = \tfrac12 (N + S) .$$
+
+  Comparing with [[grp.actions.bracelet-count]], $S = 2B - N$ is $k^{(n+1)/2}$ for odd $n$ and $\frac12\big(k^{n/2} + k^{n/2+1}\big)$ for even $n$: the term added to $\frac12 N$ in the bracelet formula is half the number of necklaces equal to their mirror images. It is never $0$, since the $k$ one-colour necklaces are among them, so the count is never halved. In the witness $S = 2^2 = 4$: every necklace.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 393
+  last: 405
+refutes: grp.actions.false-reflections-halve-the-count
+references:
+- grp.actions.bracelet-count
+- x.grp.actions.colourings.10

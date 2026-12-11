@@ -1,0 +1,14 @@
+id: grp.permutations.eg-sign-quarter-turn
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (a quarter turn of a face of a Rubik's cube).** The cube has $8$ corner pieces and $12$ edge pieces that move; the centres of the faces stay where they are. Ignore which way round a piece sits and record only where each piece is. A quarter turn of one face moves the four corners of that face round a $4$-cycle and the four edges of that face round another $4$-cycle, and leaves the other pieces in place. Signs of permutations of these sets of positions are read from their cycles ([[grp.permutations.sign-on-a-finite-set]]). On the $8$ corner positions it is a $4$-cycle, so it is odd; on the $12$ edge positions it is a $4$-cycle, so it is odd; on all $20$ positions it is a product of two $4$-cycles, so it is even.
+
+  So after any sequence of face turns the permutation of the corners and the permutation of the edges have the same sign. A half turn is two quarter turns, and a quarter turn in either direction moves the corners and the edges of its face round $4$-cycles, so it is odd on both sets by part 4 of [[grp.permutations.sign-on-a-finite-set]]. The permutation of the corners after a sequence of turns is the product of the permutations made by the turns, and so is that of the edges; by part 3 of that theorem each sign is the product of the signs of the quarter turns, so both are $(-1)^q$, where $q$ is the number of quarter turns. A position reached from the solved cube by exchanging two corners, with every other piece in its place, has corner sign $-1$ and edge sign $1$, so no sequence of face turns reaches it.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 469
+  last: 473
+references:
+- grp.permutations.sign-on-a-finite-set

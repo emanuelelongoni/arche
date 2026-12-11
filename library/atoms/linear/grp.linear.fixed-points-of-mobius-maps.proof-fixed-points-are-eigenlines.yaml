@@ -1,0 +1,29 @@
+id: grp.linear.fixed-points-of-mobius-maps.proof-fixed-points-are-eigenlines
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on fixed points: fixed points are eigenlines.**
+
+  *Idea.* $g$ fixes the line $\langle v \rangle$ exactly when $Av$ is a multiple of $v$. So counting fixed points is counting eigenlines, and the characteristic polynomial controls those.
+
+  *Statement 1.* $g \cdot \langle v \rangle = \langle Av \rangle$, and $\langle Av \rangle = \langle v \rangle$ exactly when $Av = \lambda v$ for some $\lambda \in F$; $\lambda \ne 0$ because $A$ is invertible. That is the definition of an eigenvector.
+
+  *Statement 3.* Let $g \ne 1$, so $A$ is not scalar ([[grp.linear.projective-line-action]]). The eigenvalues of $A$ in $F$ are the roots of $\chi_A$ in $F$. The three cases below are all the cases: if $\lambda \in F$ is a root of $\chi_A(x) = x^2 - tx + \delta$, then dividing by $x - \lambda$ gives $\chi_A(x) = (x - \lambda)(x - (t - \lambda))$, so the other root $t - \lambda$ also lies in $F$, and $\chi_A$ has two distinct roots in $F$, a repeated root in $F$, or no root in $F$. If $\chi_A$ has two distinct roots $\lambda \ne \mu$, each eigenspace $\ker(A - \lambda I)$ and $\ker(A - \mu I)$ is non-zero, because its determinant $\chi_A(\lambda)$ or $\chi_A(\mu)$ vanishes, and is not all of $F^2$, because then $A$ would be scalar. So each is a line. An eigenvector lies in one of them, so these two lines are all the eigenlines: two fixed points. If $\chi_A$ has one root $\lambda$, repeated, every eigenvector lies in $\ker(A - \lambda I)$, which is a line by the same argument: one fixed point. A matrix representing $g$ is $\nu A$ with $\nu \in F^\ast$, it has the single eigenvalue $\nu \lambda$ and is not scalar; if it were diagonalisable it would be conjugate to $\nu \lambda I$, hence equal to $\nu \lambda I$, which is scalar. If $\chi_A$ has no root in $F$, $A$ has no eigenvector over $F$: no fixed point.
+
+  *Statement 2.* The three cases of statement 3 are all the cases, as shown at its start, and in each there are at most two fixed points. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 317
+  last: 330
+cited_uses:
+- atom: grp.linear.projective-line-action
+  citation: '[[grp.linear.projective-line-action]].'
+legacy_target: grp.linear.fixed-points-of-mobius-maps
+references:
+- grp.linear.projective-line-action
+annotations:
+  uses_note:
+  - '[[grp.linear.projective-line-action]].'
+  packaging:
+  - Direct; three cases by the roots of $\chi_A$.

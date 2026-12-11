@@ -1,0 +1,43 @@
+id: grp.solvable.solvable-orders-reduce-to-simple.proof-induct-on-the-order
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the reduction lemma: induct on the order.**
+
+  *Idea.* A group that is not simple splits into a normal subgroup and a quotient, both of smaller order dividing the original; a set closed under divisors contains their orders. So the only groups that can block solvability are simple ones.
+
+  *1 implies 2.* A non-abelian simple group is not solvable ([[grp.solvable.solvable-simple-is-prime-order]]: a simple solvable group is cyclic of prime order, so abelian). If one had order in $S$, statement 1 would fail.
+
+  *2 implies 1.* We show by strong induction on $m$ that every group of order $m \in S$ is solvable. Let $G$ have order $m \in S$ and suppose every group whose order is a member of $S$ smaller than $m$ is solvable. If $G = 1$ it is solvable. If $G$ is simple, statement 2 says it is not non-abelian, so it is abelian and therefore solvable. Otherwise $G$ is non-trivial and not simple, so it has a normal subgroup $N$ with $1 < N < G$. By Lagrange's theorem $|N|$ and $|G/N| = |G|/|N|$ divide $m$, so they lie in $S$ by the hypothesis on $S$, and both are smaller than $m$ because $N \ne 1$ and $N \ne G$. By the induction hypothesis $N$ and $G/N$ are solvable, and by part 3 of [[grp.solvable.closure-properties]] so is $G$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 245
+  last: 256
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-group]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-group]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-group]].'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  citation: '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-group]].'
+legacy_target: grp.solvable.solvable-orders-reduce-to-simple
+references:
+- grp.cosets.lagrange
+- grp.homs.simple-group
+- grp.solvable.closure-properties
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  uses_note:
+  - '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-group]].'
+  packaging:
+  - The first implication by contraposition; the second by strong induction on the order. The same induction
+    is often written as a minimal counterexample (a non-solvable group of least order in $S$ must be simple);
+    that is the same idea in other packaging.

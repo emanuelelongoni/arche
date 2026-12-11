@@ -1,0 +1,32 @@
+id: x.grp.series.composition-series.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step 3.
+
+  Being maximal among all subgroups says nothing about conjugates. In $S_3$ the subgroup $M_1 = \langle (1\,2) \rangle$ has index $3$, a prime, so by Lagrange's theorem no subgroup lies strictly between it and $S_3$: it is a maximal subgroup. But $(1\,3)(1\,2)(1\,3) = (2\,3) \notin M_1$, so it is not normal. Following the argument gives $S_3 > \langle (1\,2) \rangle > 1$, which is not even a subnormal series.
+
+  Step 4 is correct once $M_1$ is known to be normal. The repair is to choose $M_1$ maximal among the normal subgroups different from $G$, which is Proof A of [[grp.series.composition-series-exists]].
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 559
+  last: 582
+solves: x.grp.series.composition-series.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.homs.false-maximal-subgroup-is-normal
+- grp.nilpotent.finite-characterisation
+- grp.series.composition-series-exists
+- grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - That a maximal subgroup need not be normal is [[grp.homs.false-maximal-subgroup-is-normal]]. In a
+    finite $p$-group, and more generally in a finite nilpotent group, every maximal subgroup is normal
+    ([[grp.nilpotent.finite-characterisation]]), so there the argument works. The reverse confusion is
+    [[grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup]].

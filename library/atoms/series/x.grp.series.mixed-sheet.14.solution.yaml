@@ -1,0 +1,35 @@
+id: x.grp.series.mixed-sheet.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  If $G = 1$ there is nothing to prove. Otherwise $G$ has a Remak decomposition $G = G_1 \times \cdots \times G_r$ ([[grp.series.direct-decomposition-exists]]). We show that each $G_i$ is simple.
+
+  Let $L \trianglelefteq G_i$. Then $L \trianglelefteq G$ (part 3 of [[grp.series.direct-factors-and-normality]]), so by hypothesis $G = L \times L'$ for some $L' \trianglelefteq G$. Since $L \le G_i$, Dedekind's law gives $G_i = G_i \cap L L' = L\,(G_i \cap L')$ ([[grp.cosets.dedekind-law]]), and $G_i \cap L'$ is normal in $G_i$ and meets $L$ only in the identity. So $G_i = L \times (G_i \cap L')$. As $G_i$ is indecomposable, $L = 1$ or $G_i \cap L' = 1$, and in the second case $L = G_i$. Since $G_i \ne 1$, it is simple.
+
+  *The chain condition is needed.* Let $E$ be the group of all sequences $(x_1, x_2, \dots)$ of elements of $C_2$ with only finitely many $x_i \ne e$. It is an abelian group in which every element has square $e$, so a vector space over $\mathbb{F}_2$, and its subgroups are its subspaces. It is countable; list its elements as $v_1, v_2, \dots$. Given a subgroup $U$, put $W_0 = 0$ and let $W_n = W_{n-1} + \langle v_n \rangle$ if $v_n \notin U + W_{n-1}$, and $W_n = W_{n-1}$ otherwise; let $W$ be the union of the $W_n$. Then $U \cap W_n = 0$ for all $n$ by induction: if $u = w + v_n$ with $u \in U$, $w \in W_{n-1}$, then $v_n \in U + W_{n-1}$. And $v_n \in U + W_n$ for every $n$. So $E = U \times W$: every subgroup of $E$ is a direct factor. But $E$ is infinite and abelian, and a direct product of finitely many simple abelian groups is finite. ($E$ satisfies neither Max-n nor Min-n.)
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 806
+  last: 823
+solves: x.grp.series.mixed-sheet.14
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]]; [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.apply-dedekind-modular-law]]; [[tech.test-against-infinite-groups]].'
+references:
+- grp.cosets.dedekind-law
+- grp.series.completely-reducible-groups
+- grp.series.direct-decomposition-exists
+- grp.series.direct-factors-and-normality
+- grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+- tech.apply-dedekind-modular-law
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]]; [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - (ii) $\Rightarrow$ (i) of [[grp.series.completely-reducible-groups]] is the finite case, proved there
+    in two other ways; [[grp.series.eg-infinite-direct-sum-has-no-remak-decomposition]] is a relative
+    of $E$; Exercise 17(f) asks whether "finitely many simple groups" can be improved to "finite".

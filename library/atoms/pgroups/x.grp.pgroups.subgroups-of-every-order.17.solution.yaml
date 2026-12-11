@@ -1,0 +1,29 @@
+id: x.grp.pgroups.subgroups-of-every-order.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  Normality is not transitive. In $D_4$ let $N = \lbrace e, r^2, s, r^2 s \rbrace$, which has index $2$ and so is normal, and let $M = \langle s \rangle$. Then $M$ has index $2$ in $N$, so it is normal in $N$, but it is not normal in $D_4$ because $r s r^{-1} = r^2 s$. Step (2) may well produce this $M$.
+
+  The statement is true, and the proof of [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]] avoids the flaw by choosing the subgroup of order $p$ inside $N \cap Z(G)$, which is normal in $G$, and working in $G/Z$.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 730
+  last: 753
+solves: x.grp.pgroups.subgroups-of-every-order.17
+techniques: []
+references:
+- grp.homs.characteristic-subgroup
+- grp.pgroups.false-characteristic-subgroup-of-every-order
+- grp.pgroups.false-normality-transitive
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated reason.
+  related_uses:
+  - 'The witness is [[grp.pgroups.false-normality-transitive]]. What does pass down is being characteristic:
+    a characteristic subgroup of a normal subgroup is normal ([[grp.homs.characteristic-subgroup]]), but
+    by [[grp.pgroups.false-characteristic-subgroup-of-every-order]] step (2) cannot in general be made
+    to produce one.'

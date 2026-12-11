@@ -1,0 +1,32 @@
+id: x.grp.abelian.p-groups.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Order $8$. For instance $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $|x| = 4$, $|y| = 2$, which is also $\langle xy \rangle \times \langle x^2 y \rangle$.
+
+  *The example.* $\langle xy \rangle = \lbrace e, xy, x^2, x^3 y \rbrace$ has order $4$ and does not contain $x^2 y$, so it meets $\langle x^2 y \rangle$ only in $e$; as $4 \cdot 2 = 8$, $A = \langle xy \rangle \times \langle x^2 y \rangle$. Neither $\langle xy \rangle$ nor $\langle x^2 y \rangle$ is $\langle x \rangle$ or $\langle y \rangle$.
+
+  *Nothing smaller.* Let $A$ be abelian of order below $8$. If every primary component $A_q$ of $A$ is cyclic, $A$ has only one decomposition into non-trivial cyclic subgroups of prime power order, namely the primary decomposition itself ([[grp.abelian.primary-decomposition-unique]], the paragraph on the cyclic case), so two decompositions share every factor. That covers every order up to $7$ except $4$: orders $2, 3, 5, 7$ are prime, order $6$ has components of orders $2$ and $3$, both prime, and the trivial group has only the empty decomposition. A group of order $4$ is $C_4$, which is cyclic, or $C_2 \times C_2$ ([[grp.abelian.order-p-squared]]). In $C_2 \times C_2$ there is no element of order $4$, so every decomposition uses two of its three subgroups of order $2$; two different choices of two out of three share one.
+
+  $C_2 \times C_2 \times C_2$ is another answer of order $8$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 739
+  last: 758
+solves: x.grp.abelian.p-groups.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.eg-decompositions-of-c4-x-c4
+- grp.abelian.false-cyclic-decomposition-unique
+- grp.abelian.order-p-squared
+- grp.abelian.primary-decomposition-unique
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.abelian.false-cyclic-decomposition-unique]] gives the decompositions of $C_2 \times C_2$ and
+    $C_4 \times C_2$; [[grp.abelian.eg-decompositions-of-c4-x-c4]] counts all twelve of $C_4 \times C_4$.'

@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.class-two.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $p^{n+1}$: that is $p^2$ for $n = 1$ and $p^3$ for $n = 2$.
+
+  *Attained.* $L = \lbrace (u, 0, w) \rbrace$ is a subgroup of order $p^{n+1}$, and it is abelian because the commutator $(0, 0, u \cdot 0 - u' \cdot 0)$ is trivial.
+
+  *Bound.* Let $H$ be an abelian subgroup. $HZ$ is abelian, so we may assume $Z \le H$. Then $V_H = H/Z$ is a subgroup of the elementary abelian group $G/Z = \mathbb{F}_p^{2n}$, hence a subspace ([[grp.pgroups.elementary-abelian]]), and the form $\omega$ vanishes on it: $V_H \subseteq V_H^\perp$. As $\omega$ is non-degenerate, $v \mapsto \omega(\cdot, v)$ is an injective linear map from $\mathbb{F}_p^{2n}$ to its dual, hence bijective; $V_H^\perp$ is the preimage of the linear forms vanishing on $V_H$, so $\dim V_H^\perp = 2n - \dim V_H$. From $\dim V_H \le 2n - \dim V_H$ we get $\dim V_H \le n$, and $\lvert H \rvert \le p \cdot p^n$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 769
+  last: 786
+solves: x.grp.nilpotent.class-two.15
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.nilpotent.centre-index-square
+- grp.pgroups.elementary-abelian
+- grp.pgroups.extraspecial-classes
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - Proof B of [[grp.nilpotent.centre-index-square]] shows the same for maximal abelian subgroups by duality
+    of finite abelian groups; [[grp.pgroups.extraspecial-classes]] states the result for all extraspecial
+    groups.

@@ -1,0 +1,48 @@
+id: grp.abelian.rank-well-defined.proof-count-f-mod-2f
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the rank theorem: count $F/2F$.**
+
+  *Idea.* The quotient $F/2F$ is defined without choosing a basis, and a basis with $k$ elements makes it a product of $k$ copies of $\mathbb{Z}/2$. So its size, $2^k$, is an invariant that reads off $k$.
+
+  Here $2F = \lbrace 2x : x \in F \rbrace$ is the image of the doubling map $x \mapsto 2x$, which is a homomorphism because $F$ is abelian ([[grp.abelian.power-and-torsion-subgroups]], in additive notation). So $2F$ is a subgroup and $F/2F$ is a group.
+
+  *Step 1: distinct basis elements stay distinct in $F/2F$.* Let $B$ be a basis of $F$ and let $b \ne b'$ be elements of $B$. If $b - b' \in 2F$, then $b - b' = 2x$ for some $x = \sum_c d_c\, c$, so $b - b' = \sum_c 2 d_c\, c$. The left side is an integer combination of $B$ with coefficient $1$ at $b$; the right side has an even coefficient at $b$. By uniqueness of expressions these coefficients are equal, and $1$ is not even. So $b + 2F \ne b' + 2F$. In particular, if $B$ is infinite, $F/2F$ is infinite.
+
+  *Step 2: a basis of $k$ elements gives $|F/2F| = 2^k$.* Let $B = \lbrace b_1, \dots, b_k \rbrace$ and let $\theta : \mathbb{Z}^k \to F$ be the isomorphism of consequence 1 of [[grp.abelian.free-abelian-universal-property]]. Since $\theta(2z) = 2\theta(z)$ and $\theta$ is a bijection, $\theta$ maps $2\mathbb{Z}^k$ onto $2F$ and nothing outside $2\mathbb{Z}^k$ into $2F$. So the composite of $\theta$ with the quotient map $F \to F/2F$ is a surjective homomorphism $\mathbb{Z}^k \to F/2F$ with kernel $2\mathbb{Z}^k$, and $F/2F \cong \mathbb{Z}^k/2\mathbb{Z}^k$ ([[grp.homs.first-isomorphism]]). Reducing each coordinate modulo $2$ is a homomorphism of $\mathbb{Z}^k$ onto $(\mathbb{Z}/2)^k$ whose kernel is the set of vectors with every coordinate even, which is $2\mathbb{Z}^k$; so $\mathbb{Z}^k/2\mathbb{Z}^k \cong (\mathbb{Z}/2)^k$, again by [[grp.homs.first-isomorphism]], and it has $2^k$ elements.
+
+  *Conclusion.* $F$ has a basis of $n$ elements, so $|F/2F| = 2^n$ is finite by Step 2. Let $B'$ be any basis of $F$. By Step 1, $B'$ is finite, since $F/2F$ is. If $B'$ has $m$ elements, Step 2 gives $2^m = |F/2F| = 2^n$, so $m = n$. Finally, an isomorphism $\psi : \mathbb{Z}^n \to \mathbb{Z}^m$ carries the basis $e_1, \dots, e_n$ to a basis of $\mathbb{Z}^m$ with $n$ elements. Indeed $\psi$ carries an integer combination $\sum c_i x_i$ to $\sum c_i \psi(x_i)$, with the same coefficients. Since $\psi$ is onto, it carries generating sets to generating sets; since only $0$ goes to $0$, a relation among the images $\psi(x_i)$ would come from a relation among the $x_i$ with the same coefficients, so it carries independent sets to independent sets; and being injective, it keeps distinct elements distinct. $\mathbb{Z}^m$ also has the basis $e_1, \dots, e_m$, so $n = m$. $\blacksquare$
+
+
+  The same count can be phrased with homomorphisms, with no quotient in sight. By the theorem on homomorphisms there are exactly $2^n$ homomorphisms from $F$ to $C_2$ (written additively, like every abelian group in this lesson, as $\lbrace 0, 1 \rbrace$ with $1 + 1 = 0$), one for each choice of images of the $n$ basis elements. The set of these homomorphisms is defined without choosing a basis, so a second basis of $m$ elements gives $2^m = 2^n$, and $m = n$ directly. (A second basis $B'$ that was infinite would give infinitely many: for each $b \in B'$, the one sending $b$ to $1$ and the rest of $B'$ to $0$.) This is Proof A in another form, not a new idea: each such homomorphism kills $2F$, because $2y = y + y = 0$ for every $y$ in $C_2$, and so factors through $F/2F$ ([[grp.homs.quotient-universal-property]]); the homomorphisms counted are those from $F/2F \cong (\mathbb{Z}/2)^n$ to $C_2$. Replacing $2$ by any prime $p$ gives $|F/pF| = p^n$, and $F/pF$ is a vector space of dimension $n$ over the field with $p$ elements ([[tech.do-linear-algebra-over-fp]]).
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 213
+  last: 230
+cited_uses:
+- atom: grp.abelian.free-abelian-universal-property
+  citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1), [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1), [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1), [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.abelian.rank-well-defined
+references:
+- grp.abelian.free-abelian-universal-property
+- grp.abelian.power-and-torsion-subgroups
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- tech.distinguish-by-an-invariant
+- tech.do-linear-algebra-over-fp
+- tech.study-the-nth-power-map
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-universal-property]] (consequence 1), [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
+  packaging:
+  - 'Direct: an invariant is computed in two ways. [[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]].'

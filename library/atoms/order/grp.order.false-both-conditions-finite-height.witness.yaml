@@ -1,0 +1,16 @@
+id: grp.order.false-both-conditions-finite-height.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  For each $n \ge 1$ let $K_n$ be a chain of $n$ elements, the $K_n$ pairwise disjoint, and let $P$ be the disjoint sum of all the $K_n$ ([[grp.order.disjoint-and-ordinal-sum]]). Elements of different $K_n$ are incomparable, so every chain of $P$ lies in one $K_n$ and is finite. The terms of a strictly monotone sequence form a chain with as many elements as the sequence has terms, so both conditions hold. But $K_n$ is a chain of length $n - 1$, so $P$ has infinite height.
+
+  *Where the argument fails.* "Every chain is finite" bounds each chain separately; a bound on all lengths at once is a different statement, and it needs something more, such as finiteness of $P$. For subgroup posets of groups the same gap appears in [[grp.order.chain-length-bound]], which needs the group to be finite to give a bound.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 457
+  last: 465
+refutes: grp.order.false-both-conditions-finite-height
+references:
+- grp.order.chain-length-bound
+- grp.order.disjoint-and-ordinal-sum

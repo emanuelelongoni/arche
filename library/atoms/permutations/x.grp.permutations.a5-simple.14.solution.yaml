@@ -1,0 +1,33 @@
+id: x.grp.permutations.a5-simple.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Let $h \in H$. Its order divides $|H|$ ([[grp.cosets.lagrange]]), so it is coprime to $d$. By [[grp.permutations.orders-in-a-quotient]], $h \in N$. So $H \subseteq N$. $\blacksquare$
+
+  (b) For $n \ge 2$, $A_n$ is a normal subgroup of $S_n$ of index $2$ ([[grp.permutations.alternating-group]]). If $|H|$ is odd then $\gcd(|H|, 2) = 1$, and (a) gives $H \le A_n$. For $n = 1$ the only permutation is the identity, which is even. $\blacksquare$
+
+  (c) Let $K$ be a subgroup with $|K| = |N|$. Then $\gcd(|K|, d) = 1$, so $K \le N$ by (a). Two finite sets of the same size, one inside the other, are equal: $K = N$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 861
+  last: 882
+solves: x.grp.permutations.a5-simple.14
+techniques:
+- atom: tech.catch-elements-of-coprime-order
+  citation: '[[tech.catch-elements-of-coprime-order]].'
+references:
+- grp.cosets.lagrange
+- grp.homs.normal-hall-characteristic
+- grp.permutations.alternating-group
+- grp.permutations.orders-in-a-quotient
+- grp.permutations.subgroup-half-even
+- grp.sylow.normal-iff-unique
+- tech.catch-elements-of-coprime-order
+annotations:
+  technique_note:
+  - '[[tech.catch-elements-of-coprime-order]].'
+  related_uses:
+  - 'Part (b) is also a consequence of [[grp.permutations.subgroup-half-even]]: a subgroup containing
+    an odd permutation has even order. Part (c) is part 2 of [[grp.homs.normal-hall-characteristic]],
+    proved there by another route. Applied to a normal Sylow $p$-subgroup, (c) is one half of [[grp.sylow.normal-iff-unique]].'

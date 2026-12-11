@@ -1,0 +1,32 @@
+id: x.tech.lift-from-a-quotient.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The question is about elements and their orders, and about which elements a single coset holds. The move would lift the subgroup $\langle gN \rangle$ to a subgroup of order $12$ containing $N$, and that says nothing about the elements of the coset $gN$. What is needed is arithmetic with the exponents of $g$.
+
+  **Answer.** (a) $3$, $6$ or $12$. (b) Yes: $g^4$ is such an element.
+
+  (a) The order of $gN$ is the least $k \ge 1$ with $g^k \in N$ ([[grp.cosets.order-in-quotient]]), and it divides the order of $g$; so $3$ divides $\lvert g \rvert$. Also $g^3 \in N$, and every element of $N$ has order dividing $4$, so $g^{12} = (g^3)^4 = e$ and $\lvert g \rvert$ divides $12$. The multiples of $3$ that divide $12$ are $3$, $6$ and $12$. All occur in $G = C_{12} = \lbrace 0, 1, \dots, 11 \rbrace$ under addition, with $N = \lbrace 0, 3, 6, 9 \rbrace$: the elements $4$, $10$ and $1$ have orders $3$, $6$ and $12$, and none lies in $N$, so each of their cosets has order $3$ in $G/N$, a group of order $3$.
+
+  (b) Let $h = g^4 = g \cdot g^3$. Since $g^3 \in N$, $h$ lies in the coset $gN$. Then $h^3 = (g^3)^4 = e$, again because $g^3 \in N$. And $h \ne e$, since $hN = gN \ne N$. So $h$ has order $3$. The exponent $4$ was chosen to be $1$ more than a multiple of $3$, so that $g^4 \in gN$, and a multiple of $\lvert N \rvert$, so that $(g^4)^3 = (g^3)^4$ is $e$; such an exponent exists because $3$ and $4$ are coprime. In the example, $g = 1$ gives $h = 4$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 278
+  last: 301
+solves: x.tech.lift-from-a-quotient.04
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.cosets.coprime-order-lifting
+- grp.cosets.false-order-lifting-without-coprime
+- grp.cosets.order-in-quotient
+- tech.bezout-on-exponents
+- tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - '[[grp.cosets.coprime-order-lifting]], the general statement; [[tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order]],
+    where the orders are not coprime and the answer to (b) is no; [[grp.cosets.false-order-lifting-without-coprime]].'

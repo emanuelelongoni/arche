@@ -1,0 +1,41 @@
+id: grp.pgroups.omega-of-order-p-cubed.proof-kernel-of-a-homomorphism-into-the-centre
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on the elements of order dividing $p$.**
+
+  *Idea.* For odd $p$ the $p$-th power map is a homomorphism into the centre, which has order $p$; a kernel is a normal subgroup, and its index is the order of the image.
+
+  Let $\pi(g) = g^p$. Since $p$ is odd and $G$ is non-abelian of order $p^3$, $\pi$ is a homomorphism from $G$ to $Z(G)$ ([[grp.pgroups.p-th-power-map-class-two]]). Its kernel is $K$, so $K$ is a normal subgroup. The centre has order $p$ ([[grp.pgroups.centraliser-sandwich]]), so every central element $z$ has $z^p = e$ and $Z(G) \le K$. The image of $\pi$ is a subgroup of $Z(G)$, of order $1$ or $p$, and $\lvert G \rvert = \lvert K \rvert \cdot \lvert \pi(G) \rvert$ ([[grp.homs.first-isomorphism]]), so $\lvert K \rvert$ is $p^3$ or $p^2$.
+
+  $G$ is not cyclic, since it is not abelian, so no element has order $p^3$ and the exponent is $p$ or $p^2$. If $\lvert K \rvert = p^3$, every element satisfies $g^p = e$ and the exponent is $p$. If $\lvert K \rvert = p^2$, some element lies outside $K$ and has order $p^2$, so the exponent is $p^2$; and $K$ is a group of order $p^2$ in which every element satisfies $g^p = e$, so $K \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 316
+  last: 327
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]],
+    [[grp.pgroups.order-p-squared-classification]].'
+- atom: grp.pgroups.centraliser-sandwich
+  citation: '[[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]],
+    [[grp.pgroups.order-p-squared-classification]].'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]],
+    [[grp.pgroups.order-p-squared-classification]].'
+- atom: grp.pgroups.p-th-power-map-class-two
+  citation: '[[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]],
+    [[grp.pgroups.order-p-squared-classification]].'
+legacy_target: grp.pgroups.omega-of-order-p-cubed
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.p-th-power-map-class-two
+annotations:
+  uses_note:
+  - '[[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]],
+    [[grp.pgroups.order-p-squared-classification]].'
+  packaging:
+  - Direct.

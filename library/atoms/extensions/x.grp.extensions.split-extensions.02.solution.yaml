@@ -1,0 +1,25 @@
+id: x.grp.extensions.split-extensions.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $\pi(g\, s(x)^{-1}) = e$.
+
+  Reason: $\pi$ is a homomorphism, so $\pi(g\, s(x)^{-1}) = \pi(g)\, \pi(s(x))^{-1}$; and $\pi(s(x)) = x$ because $s$ is a section, so this is $x x^{-1} = e$. An element mapped to $e$ by $\pi$ lies in its kernel $N$. Note that this step does not use that $s$ is a homomorphism: every element of $G$ is $n\, s(\pi(g))$ for any section $s$. The homomorphism property is needed for the other half, that $s(Q)$ is a subgroup.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 338
+  last: 355
+solves: x.grp.extensions.split-extensions.02
+techniques: []
+references:
+- grp.extensions.factor-set
+- grp.extensions.transfer
+annotations:
+  technique_note:
+  - None from the registry. The step applies the homomorphism property of $\pi$ and the definition of
+    a section.
+  related_uses:
+  - Writing $g = n\, s(\pi(g))$ for an arbitrary section is the first line of the construction of the
+    factor set in [[grp.extensions.factor-set]] and of the transfer in [[grp.extensions.transfer]], where
+    the section is a transversal.

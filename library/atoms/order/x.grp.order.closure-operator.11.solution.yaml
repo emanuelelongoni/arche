@@ -1,0 +1,33 @@
+id: x.grp.order.closure-operator.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Seven on each side. With $\lambda$-closed sets on the left and their images under $\rho$ on the right:
+
+  $$\begin{aligned}
+  \lbrace 1 \rbrace &\leftrightarrow N_6, & \lbrace 1, 2 \rbrace &\leftrightarrow \lbrace 2, 4, 6 \rbrace, & \lbrace 1, 3 \rbrace &\leftrightarrow \lbrace 3, 6 \rbrace, & \lbrace 1, 2, 4 \rbrace &\leftrightarrow \lbrace 4 \rbrace, \\
+  \lbrace 1, 5 \rbrace &\leftrightarrow \lbrace 5 \rbrace, & \lbrace 1, 2, 3, 6 \rbrace &\leftrightarrow \lbrace 6 \rbrace, & N_6 &\leftrightarrow \varnothing . & &
+  \end{aligned}$$
+
+  The closed sets on the left are the sets $\lambda(B)$ (statement 4 of [[grp.order.galois-closure]]). For $B = \varnothing$, $\lambda(B) = N_6$. For $B$ non-empty, the common divisors of $B$ are the divisors of $d = \gcd(B)$, and all of them lie in $N_6$ because $d$ divides an element of $N_6$. So $\lambda(B)$ is the set of divisors of $d$, and $d$ runs through all of $N_6$ (take $B = \lbrace d \rbrace$). This gives the seven sets on the left.
+
+  The closed sets on the right are the sets $\rho(A)$. For $A = \varnothing$, $\rho(A) = N_6$. For $A$ non-empty with $m = \operatorname{lcm}(A)$, the common multiples of $A$ in $N_6$ are the multiples of $m$ in $N_6$: none if $m > 6$ (for instance $A = \lbrace 4, 6 \rbrace$, $m = 12$), and otherwise $\lbrace m, 2m, \dots \rbrace \cap N_6$, with $m$ any element of $N_6$. This gives $N_6$, $\lbrace 2, 4, 6 \rbrace$, $\lbrace 3, 6 \rbrace$, $\lbrace 4 \rbrace$, $\lbrace 5 \rbrace$, $\lbrace 6 \rbrace$ and $\varnothing$.
+
+  The bijection is $\rho$: the divisors of $d$ go to the multiples of $d$ in $N_6$, since a common multiple of all divisors of $d$ is a multiple of $d$, and $N_6$ goes to $\varnothing$. It reverses inclusion.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 821
+  last: 845
+solves: x.grp.order.closure-operator.11
+techniques: []
+references:
+- grp.order.eg-divisibility-complete
+- grp.order.eg-fixed-points-and-stabilisers
+- grp.order.galois-closure
+annotations:
+  technique_note:
+  - None from the registry. Each closed set is computed as the image of a set on the other side, using
+    $\gcd$ and $\operatorname{lcm}$.
+  related_uses:
+  - '[[grp.order.eg-divisibility-complete]]; [[grp.order.eg-fixed-points-and-stabilisers]].'

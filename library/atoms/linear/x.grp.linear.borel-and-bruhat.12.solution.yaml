@@ -1,0 +1,35 @@
+id: x.grp.linear.borel-and-bruhat.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** $T$ is abelian, so $T \le C_G(T)$. Let $g$ commute with every element of $T$. Fix $i$, choose $a \in F^\ast$ with $a \ne 1$, and let $t$ be the diagonal matrix with $a$ in place $i$ and $1$ elsewhere. Multiplying $g$ on the right by $t$ multiplies column $i$ by $a$; multiplying on the left by $t$ multiplies row $i$ by $a$. For $k \ne i$ the entry in place $(k, i)$ of $gt$ is $a\,g_{ki}$ and that of $tg$ is $g_{ki}$. From $gt = tg$ and $a \ne 1$ we get $g_{ki} = 0$. This holds for all $k \ne i$ and all $i$, so $g$ is diagonal. Hence $C_G(T) = T$.
+
+  By statement 3 of [[grp.linear.monomial-group]], $N_G(T) = N$, and by statement 1, $N/T \cong W \cong S_n$.
+
+  **(b)** Over $\mathbb{F}_2$, $T = \lbrace I \rbrace$, so $C_G(T) = N_G(T) = G$ and the quotient is trivial ([[grp.linear.false-normaliser-of-torus-over-f2]]).
+
+  **(c)** The matrix $P_{s_1}$ is monomial. Conjugate it by $E_{12}(1)$: in the upper left $2 \times 2$ corner,
+
+  $$\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 1 & -1 \end{pmatrix},$$
+
+  and outside this corner the conjugate agrees with the identity matrix. Its second row has two non-zero entries, $1$ and $-1$, in every field. So $E_{12}(1)\,P_{s_1}\,E_{12}(1)^{-1} \notin N$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1101
+  last: 1130
+solves: x.grp.linear.borel-and-bruhat.12
+techniques: []
+references:
+- grp.linear.centraliser-of-elementary-matrices
+- grp.linear.centre-of-gl
+- grp.linear.false-diagonal-normal-in-triangular
+- grp.linear.false-normaliser-of-torus-over-f2
+- grp.linear.monomial-group
+annotations:
+  technique_note:
+  - None from the registry. Part (a) tests commutation against one well-chosen diagonal matrix for each
+    coordinate and compares entries; part (c) is one conjugation.
+  related_uses:
+  - The same comparison of entries, against elementary matrices, finds the centre in [[grp.linear.centraliser-of-elementary-matrices]]
+    and [[grp.linear.centre-of-gl]]; a diagonal subgroup that is not normal in $B$ is [[grp.linear.false-diagonal-normal-in-triangular]].

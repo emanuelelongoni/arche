@@ -1,0 +1,40 @@
+id: x.grp.permutations.cayley.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) Label $(1,1), (a,1), (1,b), (a,b)$ as $1, 2, 3, 4$. (b) Only $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and every labelling gives it.
+
+  (a) With this labelling, left multiplication by $(a,1)$ swaps $(1,1) \leftrightarrow (a,1)$ and $(1,b) \leftrightarrow (a,b)$: that is $(1\,2)(3\,4)$. Multiplication by $(1,b)$ swaps $(1,1) \leftrightarrow (1,b)$ and $(a,1) \leftrightarrow (a,b)$: $(1\,3)(2\,4)$. Multiplication by $(a,b)$ gives $(1\,4)(2\,3)$. These are the values of $f$. So $f$ is what one gets by writing down the multiplication table and reading its rows, and it is a homomorphism by Cayley's theorem, with no products to check.
+
+  (b) A subgroup of $S_4$ isomorphic to $C_2 \times C_2$ consists of $e$ and three commuting elements of order $2$. If it contains a transposition $(p\,q)$, the elements of order $2$ commuting with $(p\,q)$ are $(p\,q)$, $(r\,s)$ and $(p\,q)(r\,s)$, where $\lbrace r, s \rbrace$ is the complement of $\lbrace p, q \rbrace$, so the subgroup is $\lbrace e, (p\,q), (r\,s), (p\,q)(r\,s) \rbrace$; there are three of these, one for each way of splitting the four points into two pairs. If it contains no transposition, it consists of $e$ and the three products of two disjoint transpositions, which is $V$. So there are four.
+
+  The non-identity elements of $\lambda(C_2 \times C_2)$ have no fixed points ([[grp.permutations.cycle-type-of-a-translation]]), and each of the three subgroups other than $V$ contains a transposition, which fixes two points. So only $V$ can occur. A different labelling $\beta'$ in place of $\beta$ conjugates the image by the permutation $\beta' \beta^{-1}$ of $\lbrace 1, 2, 3, 4 \rbrace$ ([[grp.permutations.sym-depends-only-on-cardinality]]), and $V$ is normal in $S_4$ ([[grp.permutations.klein-four-in-s4]]), so every labelling gives $V$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 859
+  last: 881
+solves: x.grp.permutations.cayley.17
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]] in (a); [[tech.conjugate-by-relabelling]] in (b), where
+    a change of labelling is a conjugation.'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.act-on-itself-by-translation]] in (a); [[tech.conjugate-by-relabelling]] in (b), where
+    a change of labelling is a conjugation.'
+references:
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.false-regular-image-is-normal
+- grp.permutations.klein-four-in-s4
+- grp.permutations.normal-subgroups-of-s4
+- grp.permutations.sym-depends-only-on-cardinality
+- grp.zoo.v4
+- tech.act-on-itself-by-translation
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]] in (a); [[tech.conjugate-by-relabelling]] in (b), where a change
+    of labelling is a conjugation.'
+  related_uses:
+  - '[[grp.permutations.false-regular-image-is-normal]], where for $C_4$ different labellings give different
+    images; [[grp.permutations.normal-subgroups-of-s4]]; [[grp.zoo.v4]].'

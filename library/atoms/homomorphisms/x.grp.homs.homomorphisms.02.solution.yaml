@@ -1,0 +1,32 @@
+id: x.grp.homs.homomorphisms.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) In $S_3$ take $a = (1\,2)$ and $b = (1\,3)$. Then $(ab)^{-1} = b^{-1} a^{-1} = ba$, while $a^{-1} b^{-1} = ab$, and $ab = (1\,3\,2) \ne (1\,2\,3) = ba$. More precisely, inversion is a homomorphism exactly when $G$ is abelian: $(ab)^{-1} = a^{-1} b^{-1}$ says $b^{-1} a^{-1} = a^{-1} b^{-1}$, and as $a$ and $b$ run over $G$ so do $x = a^{-1}$ and $y = b^{-1}$, so the condition for all $a, b$ is $yx = xy$ for all $x, y$.
+
+  (b) A homomorphism sends $e$ to $e$ ([[grp.homs.hom-preserves-structure]]), and $x \mapsto gx$ sends $e$ to $g$. So it can be a homomorphism only if $g = e$, and for $g = e$ it is the identity map.
+
+  (c) Every element of $\operatorname{im} f$ is $f(a)$ for some $a \in G$. For $a, b \in G$, $f(a) f(b) = f(ab) = f(ba) = f(b) f(a)$.
+
+  (d) The sign $S_3 \to \lbrace 1, -1 \rbrace$ has kernel $A_3$, which is cyclic and so abelian, and image $\lbrace 1, -1 \rbrace$, which is abelian. But $S_3$ is not abelian, as (a) showed.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 409
+  last: 435
+solves: x.grp.homs.homomorphisms.02
+techniques: []
+references:
+- grp.homs.hom-preserves-structure
+- grp.permutations.false-right-multiplication-is-a-homomorphism
+- grp.products.false-quotient-recovers-product
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (d) are settled by witnesses in $S_3$; (b) and (c) apply the
+    definition and [[grp.homs.hom-preserves-structure]].
+  related_uses:
+  - 'Part (b) for $S_n$ acting on itself, and the map $x \mapsto x g$, are taken up in [[grp.permutations.false-right-multiplication-is-a-homomorphism]].
+    Part (d) is the first sign that a group is not determined by a normal subgroup and its quotient: compare
+    [[grp.products.false-quotient-recovers-product]]. Part (a) is used in Exercise 16.'

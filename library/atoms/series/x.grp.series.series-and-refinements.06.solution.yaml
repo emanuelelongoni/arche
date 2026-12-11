@@ -1,0 +1,33 @@
+id: x.grp.series.series-and-refinements.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) Equivalent series have the same length $n$, and a bijection $\sigma$ of the positions with $G_i / G_{i+1} \cong H_{\sigma(i)} / H_{\sigma(i)+1}$ ([[grp.series.refinement]]). An isomorphism carries a trivial group only to a trivial group, so $\sigma$ carries the positions of trivial factors to positions of trivial factors, and the positions of non-trivial factors to positions of non-trivial factors. So the numbers of non-trivial factors agree.
+
+  (b) Every term of the new chain is normal in $G$: the old ones by hypothesis, and $N$ by hypothesis. A chain of subgroups each normal in $G$ is a normal series, since a normal subgroup of $G$ lying in a subgroup is normal in that subgroup.
+
+  (c) *Witness.* $D_4 \ge \langle s, r^2 \rangle \ge 1$ is a normal series of $D_4$ (with $r$ and $s$ as in Exercise 1). Insert $\langle s \rangle$, which satisfies $1 \trianglelefteq \langle s \rangle \trianglelefteq \langle s, r^2 \rangle$. The result, $D_4 \ge \langle s, r^2 \rangle \ge \langle s \rangle \ge 1$, is a subnormal series but not a normal one, because $r s r^{-1} = r^2 s \notin \langle s \rangle$.
+
+  (d) Let the refinement insert $G_i = K_0 \ge K_1 \ge \cdots \ge K_r = G_{i+1}$ between $G_i$ and $G_{i+1}$, with each $K_{j+1}$ normal in $K_j$. Since $G_{i+1} \trianglelefteq G_i$ and $G_{i+1} \le K_j \le G_i$, the subgroup $G_{i+1}$ is normal in each $K_j$. By [[grp.homs.third-isomorphism]], $K_j / K_{j+1} \cong (K_j / G_{i+1}) / (K_{j+1} / G_{i+1})$, a quotient of the subgroup $K_j / G_{i+1}$ of the abelian group $G_i / G_{i+1}$. Subgroups and quotients of abelian groups are abelian.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 601
+  last: 627
+solves: x.grp.series.series-and-refinements.06
+techniques: []
+references:
+- grp.homs.third-isomorphism
+- grp.series.false-subnormal-series-is-normal-series
+- grp.series.refinement
+- grp.series.schreier-refinement
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off a definition or applies an isomorphism theorem once; the
+    witness in (c) is the standard non-transitivity of normality.
+  related_uses:
+  - Part (d), with "abelian" replaced by any class closed under subgroups and quotients, is the reason
+    the refinement theorem [[grp.series.schreier-refinement]] keeps a series of a solvable group solvable.
+    Part (c) is [[grp.series.false-subnormal-series-is-normal-series]] in another form.

@@ -1,0 +1,36 @@
+id: x.grp.order.equivalence-and-partition.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) True.
+
+  (a) This is the case of two relations in statement 1 of [[grp.order.generated-equivalence]]. Its classes are the non-empty sets $[x]_\sim \cap [x]_\approx$.
+
+  (b) On the set with elements $1, 2, 3$, take the relations with blocks $\lbrace 1, 2 \rbrace, \lbrace 3 \rbrace$ and $\lbrace 1 \rbrace, \lbrace 2, 3 \rbrace$: the union relates $1$ to $2$ and $2$ to $3$ but not $1$ to $3$ ([[grp.order.false-union-of-equivalences]]).
+
+  (c) The same two relations, first $\sim$ with blocks $\lbrace 1, 2 \rbrace, \lbrace 3 \rbrace$ and then $\approx$ with blocks $\lbrace 1 \rbrace, \lbrace 2, 3 \rbrace$. Then $1 \sim 2 \approx 3$, so $1$ is related to $3$ by the composite. But $3$ is not related to $1$: the only $y$ with $3 \sim y$ is $3$, and $3 \not\approx 1$. So the composite is not symmetric.
+
+  (d) The three axioms hold for pairs in $Y$ because they hold for all pairs in $X$. The class of $y \in Y$ in $Y$ is $\lbrace y' \in Y : y \sim y' \rbrace = [y] \cap Y$, which is non-empty because it contains $y$. Conversely, let $x \in X$ with $[x] \cap Y$ non-empty, and let $y \in [x] \cap Y$. Then $x \sim y$, so $[x] = [y]$ by [[grp.order.classes-equal-or-disjoint]], and $[x] \cap Y = [y] \cap Y$, the class of $y$ in $Y$. So the classes in $Y$ are exactly the non-empty sets $[x] \cap Y$ with $x \in X$.
+
+  (e) Each axiom for $\equiv$ is the same axiom for $\sim$ in the first coordinate together with the same axiom for $\approx$ in the second. The class of $(x, w)$ is the set of $(x', w')$ with $x' \in [x]_\sim$ and $w' \in [w]_\approx$, which is $[x]_\sim \times [w]_\approx$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 684
+  last: 713
+solves: x.grp.order.equivalence-and-partition.11
+techniques: []
+references:
+- grp.cosets.intersection-of-cosets
+- grp.order.classes-equal-or-disjoint
+- grp.order.false-union-of-equivalences
+- grp.order.generated-equivalence
+- grp.products.direct-product
+annotations:
+  technique_note:
+  - None from the registry. Parts (a), (d) and (e) check the axioms one at a time, and (b) and (c) are
+    settled by one witness.
+  related_uses:
+  - In a group, $\sim_H \cap \sim_K = \sim_{H \cap K}$, so (a) says that $xH \cap xK = x(H \cap K)$ ([[grp.cosets.intersection-of-cosets]]).
+    Part (e) is the partition of a direct product $G \times G'$ into cosets of $H \times H'$ ([[grp.products.direct-product]]).
+    Exercise 12 says when the composite in (c) is an equivalence relation.

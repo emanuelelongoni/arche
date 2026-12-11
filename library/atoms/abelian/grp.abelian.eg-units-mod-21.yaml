@@ -1,0 +1,31 @@
+id: grp.abelian.eg-units-mod-21
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the units modulo $21$).** Let $A$ be the group of units modulo $21$ under multiplication, of order $12 = 2^2 \cdot 3$. Here $q_2 = 3$ and $q_3 = 4$, and $1 = 3 \cdot 3 + 4 \cdot (-2)$. By part 3 of [[grp.abelian.primary-decomposition]], the component of $x$ in $A_2$ is $x^{9}$, and its component in $A_3$ is $x^{-8}$, which equals $x^{4}$ because $x^{12} = 1$.
+
+  | $x$ | order of $x$ | $x^9$, in $A_2$ | $x^4$, in $A_3$ |
+  |---|---|---|---|
+  | $1$ | $1$ | $1$ | $1$ |
+  | $2$ | $6$ | $8$ | $16$ |
+  | $4$ | $3$ | $1$ | $4$ |
+  | $5$ | $6$ | $20$ | $16$ |
+  | $8$ | $2$ | $8$ | $1$ |
+  | $10$ | $6$ | $13$ | $4$ |
+  | $11$ | $6$ | $8$ | $4$ |
+  | $13$ | $2$ | $13$ | $1$ |
+  | $16$ | $3$ | $1$ | $16$ |
+  | $17$ | $6$ | $20$ | $4$ |
+  | $19$ | $6$ | $13$ | $16$ |
+  | $20$ | $2$ | $20$ | $1$ |
+
+  So $A_2 = \lbrace 1, 8, 13, 20 \rbrace$, of order $4$, and $A_3 = \lbrace 1, 4, 16 \rbrace$, of order $3$, as part 2 requires. Every element of $A_2$ squares to $1$, so $A_2$ is not cyclic; it is a Klein four-group ([[grp.zoo.v4]]). By part 1 of [[grp.abelian.primary-decomposition]], $A$ is the internal direct product of $A_2$ and $A_3$, so $A \cong A_2 \times A_3 \cong C_2 \times C_2 \times C_3$. In particular $A$ is not cyclic: no element in the table has order $12$. This agrees with the ring isomorphism of the Chinese remainder theorem, $x \mapsto (x \bmod 3, x \bmod 7)$, which carries $A$ isomorphically onto the product of the unit groups modulo $3$ and modulo $7$, of orders $2$ and $6$; both of those are cyclic, and their product $C_2 \times C_6$ has $2$-part $C_2 \times C_2$. More unit groups are in [[grp.zoo.units-mod-n]].
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 321
+  last: 340
+references:
+- grp.abelian.primary-decomposition
+- grp.zoo.units-mod-n
+- grp.zoo.v4

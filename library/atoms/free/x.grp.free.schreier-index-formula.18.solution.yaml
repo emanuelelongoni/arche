@@ -1,0 +1,30 @@
+id: x.grp.free.schreier-index-formula.18.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  S, W, T, Q, V, P. The lines R and U do not belong.
+
+  (S) turns the equality of cosets into a membership. (W) uses that an element of the subgroup of a folded graph has a reduced word that is read along a closed walk at the base. (T) reads $r$ and then $q$. (Q) and (V) reduce the word $rq$, which gives $\rho(p)$, and (P) compares with the vertex that $p$ itself leads to.
+
+  (R) assumes what is to be proved: the walk reading $p$ ends at $u$, and the walk reading $q^{-1}$ that returns to $v_0$ starts at $v$; they can be joined only if $u = v$. This is why the proof passes through the *reduced form* of $pq^{-1}$, which is known to be readable for a different reason. (U) is false: $Hp = Hq$ says that $pq^{-1} \in H$, not that $p$ and $q$ have the same value.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1314
+  last: 1340
+solves: x.grp.free.schreier-index-formula.18
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]] in line S. The rest is determinism of reading
+    in a folded graph.'
+references:
+- grp.actions.transitive-is-coset-action
+- grp.free.folded-graph-embeds.proof-send-a-vertex-to-the-coset-of-a-word-reaching-it
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]] in line S. The rest is determinism of reading in a folded
+    graph.'
+  related_uses:
+  - '[[grp.free.folded-graph-embeds.proof-send-a-vertex-to-the-coset-of-a-word-reaching-it]]; [[grp.actions.transitive-is-coset-action]],
+    where points of an orbit are matched with cosets of a stabiliser by the same rule.'

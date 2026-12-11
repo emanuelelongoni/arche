@@ -1,0 +1,14 @@
+id: grp.homs.false-closed-class-without-quotients.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $\mathfrak{X}$ be the class of torsion-free groups: groups in which every element other than $e$ has infinite order. It is closed under isomorphism. It is closed under extensions: let $K \trianglelefteq A$ with $K$ and $A/K$ torsion-free, and let $g^m = e$ with $m \ge 1$; then $(gK)^m = K$, so $gK = K$ because $A/K$ is torsion-free, so $g \in K$, and then $g = e$ because $K$ is torsion-free. Now let $G = \mathbb{Z} \times C_2$, written additively with $C_2 = \lbrace 0, 1 \rbrace$, and let $H = \langle (1, 0) \rangle$ and $N = \langle (1, 1) \rangle$. Both are infinite cyclic, so both lie in $\mathfrak{X}$, and $N$ is normal because $G$ is abelian. But $H + N$ contains $(1, 1) - (1, 0) = (0, 1)$, of order $2$, so $H + N \notin \mathfrak{X}$.
+
+  *Where the argument fails.* At the step of Proof A that uses (ii): $H \cap N = \lbrace (2k, 0) : k \in \mathbb{Z} \rbrace$, so $H/(H \cap N)$ has order $2$ and is not torsion-free. The class is not closed under quotients: $\mathbb{Z}/2\mathbb{Z}$ is a quotient of $\mathbb{Z}$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 497
+  last: 505
+refutes: grp.homs.false-closed-class-without-quotients
+references: []

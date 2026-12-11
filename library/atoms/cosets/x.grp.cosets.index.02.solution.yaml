@@ -1,0 +1,30 @@
+id: x.grp.cosets.index.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $5$. (b) $10$. (c) Infinite. (d) $1, 5, 7, 35$.
+
+  (a) By statement 1 of [[grp.cosets.index-multiplicative]], $[G:H]$ is finite, since $[G:K] = 60$ is; and $60 = [G:H] \times 12$, so $[G:H] = 5$.
+
+  (b) The permutations of $1, \dots, 5$ fixing $5$ form a copy of $S_4$, of order $24$, so its index in $S_5$ is $120/24 = 5$; and $[S_4 : A_4] = 2$. By the tower law $[S_5 : A_4] = 5 \times 2 = 10$, which agrees with $120/12$.
+
+  (c) Infinite, by statement 1 of the tower law.
+
+  (d) By statement 1 both factors are finite, and $35 = [G:H]\,[H:K]$, so $[G:H]$ divides $35$: it is $1, 5, 7$ or $35$. Each occurs with $G = \mathbb{Z}$, $K = 35\mathbb{Z}$ and $H = d\mathbb{Z}$ for $d = 1, 5, 7, 35$: here $35\mathbb{Z} \le d\mathbb{Z}$ because $d$ divides $35$, and $[\mathbb{Z} : d\mathbb{Z}] = d$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 364
+  last: 390
+solves: x.grp.cosets.index.02
+techniques: []
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.poincare
+- grp.sylow.counting
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the tower law directly.
+  related_uses:
+  - The same bookkeeping along a chain of subgroups is used in [[grp.cosets.poincare]] and in the counting
+    of [[grp.sylow.counting]].

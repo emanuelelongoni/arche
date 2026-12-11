@@ -1,0 +1,24 @@
+id: x.grp.homs.correspondence.08
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  **Exercise 8.** Here is a "proof" of a false claim. Find the one wrong step and say why it is wrong.
+
+  *Claim.* If $N$ and $M$ are normal subgroups of $G$, then $(G/N)/(MN/N) \cong G/M$.
+
+  1. $MN$ is a normal subgroup of $G$ that contains $N$, since a product of two normal subgroups is a normal subgroup.
+  2. Define $\varphi : G/N \to G/M$ by $\varphi(aN) = aM$.
+  3. $\varphi$ is a homomorphism: $\varphi\big((aN)(bN)\big) = \varphi(abN) = abM = (aM)(bM) = \varphi(aN)\varphi(bN)$.
+  4. $\varphi$ is surjective, since every coset $aM$ equals $\varphi(aN)$.
+  5. $\varphi(aN) = M$ exactly when $a \in M$, so $\ker \varphi = \lbrace aN : a \in M \rbrace = MN/N$.
+  6. By the first isomorphism theorem, $(G/N)/(MN/N) \cong G/M$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 667
+  last: 693
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

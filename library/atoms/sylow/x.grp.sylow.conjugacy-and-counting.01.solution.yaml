@@ -1,0 +1,37 @@
+id: x.grp.sylow.conjugacy-and-counting.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $n_2 = 3$; the Sylow $2$-subgroups are $S_i = \lbrace e, r^3, sr^i, sr^{i+3} \rbrace$ for $i = 0, 1, 2$. (b) $N(S_i) = S_i$. (c) $n_3 = 1$; the only Sylow $3$-subgroup is $\lbrace e, r^2, r^4 \rbrace$. (d) No: $n_2 = 3$.
+
+  (a) $|D_6| = 12 = 2^2 \cdot 3$, so by [[grp.sylow.maximal-has-full-order]] the Sylow $2$-subgroups are the subgroups of order $4$. The element $r^3$ commutes with $r$, and $s r^3 s^{-1} = r^{-3} = r^3$, so $r^3$ commutes with every element. Each reflection $sr^i$ has order $2$. So $\langle r^3 \rangle$ and $\langle sr^i \rangle$ are subgroups of order $2$ whose elements commute, and their product $S_i = \lbrace e, r^3, sr^i, sr^i r^3 = sr^{i+3} \rbrace$ is a subgroup of order $4$ ([[grp.cosets.product-is-subgroup]]). The exponents are read modulo $6$, and $i = 0, 1, 2$ give three different subgroups. By [[grp.sylow.counting]], $n_2$ divides $3$, so $n_2 \le 3$. Three have been found, so $n_2 = 3$ and there are no others.
+
+  (b) By part 1 of [[grp.sylow.counting]], $[D_6 : N(S_i)] = 3$, so $|N(S_i)| = 4$. Since $S_i \le N(S_i)$ and both have order $4$, $N(S_i) = S_i$.
+
+  (c) $n_3$ divides $4$ and is $1$ modulo $3$, so it is $1$ or $4$. A Sylow $3$-subgroup has order $3$ and contains two elements of order $3$. The reflections have order $2$; $r$ and $r^5$ have order $6$; $r^3$ has order $2$; so the only elements of order $3$ are $r^2$ and $r^4$. Hence there is one subgroup of order $3$, namely $\lbrace e, r^2, r^4 \rbrace$, and $n_3 = 1$.
+
+  (d) $3 \not\equiv 1 \pmod 4$. Two different $S_i$ meet in $\lbrace e, r^3 \rbrace$, of index $2$, so part 2 of [[grp.sylow.counting-mod-higher-power]] gives nothing beyond $n_2 \equiv 1 \pmod 2$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 574
+  last: 600
+solves: x.grp.sylow.conjugacy-and-counting.01
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.cosets.product-is-subgroup
+- grp.sylow.counting
+- grp.sylow.counting-mod-higher-power
+- grp.sylow.maximal-has-full-order
+- grp.sylow.order-pq
+- grp.zoo.dn
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - The same two steps, a short list of allowed values and then enough subgroups found by hand to decide,
+    settle the Sylow numbers of every dihedral group ([[grp.zoo.dn]]) and of the groups of order $pq$
+    ([[grp.sylow.order-pq]]).

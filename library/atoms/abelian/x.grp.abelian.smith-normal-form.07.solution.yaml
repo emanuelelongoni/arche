@@ -1,0 +1,27 @@
+id: x.grp.abelian.smith-normal-form.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines G and H do not belong.
+
+  A introduces $x$, $y$, $m$ and $n$, which B and C use. C refers to "the line before" for closure under addition, so it follows B. D needs $T$ to be a subgroup, so that $A / T$ is defined, so it comes after C, and E and F each start from the condition the line before reaches. Line G is false algebra: $(m + n)(x + y) = mx + nx + my + ny$, and the cross terms $nx$ and $my$ need not be $0$ (in $C_2 \times C_3$, with $x$ of order $2$ and $y$ of order $3$, $5(x + y) = x + 2y \ne 0$). Line H is false in general ($A / T$ can be infinite, as for $A = \mathbb{Z}$, where $T = \lbrace 0 \rbrace$) and would prove the wrong thing: that every element of $A / T$ has finite order is the opposite of being torsion-free.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 818
+  last: 842
+solves: x.grp.abelian.smith-normal-form.07
+techniques: []
+references:
+- grp.abelian.false-order-of-product-is-lcm
+- grp.abelian.false-torsion-elements-form-subgroup-nonabelian
+- grp.abelian.torsion-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The proof checks the subgroup conditions directly and reads off the definition
+    of a quotient.
+  related_uses:
+  - This is the proof of parts 1 and 2 of [[grp.abelian.torsion-subgroup]]; the step in B is exactly what
+    fails in the infinite dihedral group ([[grp.abelian.false-torsion-elements-form-subgroup-nonabelian]]).
+    The computation in B shows that the order of $x + y$ divides $mn$, indeed $\operatorname{lcm}(m, n)$;
+    it need not equal $\operatorname{lcm}(m, n)$ ([[grp.abelian.false-order-of-product-is-lcm]]).

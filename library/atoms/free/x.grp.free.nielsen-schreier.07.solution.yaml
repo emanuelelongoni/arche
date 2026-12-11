@@ -1,0 +1,42 @@
+id: x.grp.free.nielsen-schreier.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  In $S_3$ we have $\sigma^2 = \tau^2 = e$ and $\sigma\tau\sigma = \tau\sigma\tau = (1\,3)$, and the six elements are $e, \sigma, \tau, \sigma\tau, \tau\sigma, \sigma\tau\sigma$. So
+
+  $$T = \lbrace \epsilon,\ a,\ b,\ ab,\ ba,\ aba \rbrace$$
+
+  has one word for each element, and it is closed under prefixes. Using only the three relations to find the image of each $tx$:
+
+  | $t$ | image of $ta$ | $\gamma(t, a)$ | image of $tb$ | $\gamma(t, b)$ |
+  |---|---|---|---|---|
+  | $\epsilon$ | $\sigma$ | $e$ | $\tau$ | $e$ |
+  | $a$ | $\sigma^2 = e$ | $a^2$ | $\sigma\tau$ | $e$ |
+  | $b$ | $\tau\sigma$ | $e$ | $\tau^2 = e$ | $b^2$ |
+  | $ab$ | $\sigma\tau\sigma$ | $e$ | $\sigma\tau^2 = \sigma$ | $ab^2a^{-1}$ |
+  | $ba$ | $\tau\sigma^2 = \tau$ | $ba^2b^{-1}$ | $\tau\sigma\tau = \sigma\tau\sigma$ | $bab\,(aba)^{-1}$ |
+  | $aba$ | $\sigma\tau\sigma^2 = \sigma\tau$ | $aba^2\,(ab)^{-1}$ | $\sigma\tau\sigma\tau = \tau\sigma\tau^2 = \tau\sigma$ | $abab\,(ba)^{-1}$ |
+
+  The kernel is free on the seven elements
+
+  $$a^2,\quad b^2,\quad ab^2a^{-1},\quad ba^2b^{-1},\quad bab\,a^{-1}b^{-1}a^{-1},\quad aba^2b^{-1}a^{-1},\quad abab\,a^{-1}b^{-1} .$$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 787
+  last: 817
+solves: x.grp.free.nielsen-schreier.07
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]].'
+references:
+- grp.free.eg-kernel-onto-s3
+- grp.free.symmetric-group-presentation
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - '[[grp.free.eg-kernel-onto-s3]], the same group $S_3$ reached by another pair of generators, with
+    a different kernel and again seven basis elements; [[grp.free.symmetric-group-presentation]], whose
+    relators $a^2$, $b^2$, $(ab)^3$ lie in this kernel.'

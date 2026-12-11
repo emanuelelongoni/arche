@@ -1,0 +1,48 @@
+id: grp.foundations.transport-of-structure.proof-pull-each-axiom-back
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of transport of structure.**
+
+  *Idea.* Computing in $X$ is computing in $G$ after translating with $f^{-1}$, and translating back with $f$. Each law for $\ast$ is the image under $f$ of the same law in $G$.
+
+  Applying $f^{-1}$ to the definition of $\ast$, and using $f^{-1}(f(g)) = g$ for every $g \in G$, gives the rule
+
+  $$f^{-1}(x \ast y) = f^{-1}(x)\, f^{-1}(y) \quad \text{for all } x, y \in X. \qquad (\dagger)$$
+
+  *$\ast$ is a binary operation on $X$.* For $x, y \in X$ the elements $f^{-1}(x), f^{-1}(y)$ lie in $G$, their product lies in $G$, and $f$ of it lies in $X$.
+
+  *(G1).* Let $x, y, z \in X$, and put $a = f^{-1}(x)$, $b = f^{-1}(y)$, $c = f^{-1}(z)$. By $(\dagger)$, $f^{-1}(x \ast y) = ab$, so by the definition of $\ast$, $(x \ast y) \ast z = f\big((ab)c\big)$. In the same way $f^{-1}(y \ast z) = bc$ and $x \ast (y \ast z) = f\big(a(bc)\big)$. Since $(ab)c = a(bc)$ in $G$, the two agree.
+
+  *(G2).* Put $\varepsilon = f(e)$. For $x \in X$ with $a = f^{-1}(x)$, rule $(\dagger)$ gives $f^{-1}(\varepsilon \ast x) = ea = a = f^{-1}(x)$, and $f^{-1}$ is injective, so $\varepsilon \ast x = x$. Likewise $x \ast \varepsilon = x$.
+
+  *(G3).* For $x \in X$ with $a = f^{-1}(x)$, put $x' = f(a^{-1})$. Then $f^{-1}(x \ast x') = a a^{-1} = e = f^{-1}(\varepsilon)$, so $x \ast x' = \varepsilon$; likewise $x' \ast x = \varepsilon$. This proves statement 1.
+
+  *Statement 2.* For $a, b \in G$, the definition with $x = f(a)$ and $y = f(b)$ gives $f(a) \ast f(b) = f\big(f^{-1}(f(a))\, f^{-1}(f(b))\big) = f(ab)$.
+
+  *Statement 3.* For $x = f(a)$ and $y = f(b)$, statement 2 gives $x \ast y = f(ab)$ and $y \ast x = f(ba)$, and $f$ is injective, so $x \ast y = y \ast x$ exactly when $ab = ba$. As $x$ and $y$ run over $X$, the elements $a$ and $b$ run over all of $G$, because $f$ is a bijection.
+
+  *Statement 4.* Suppose $\star$ is a binary operation on $X$ with $f(a) \star f(b) = f(ab)$ for all $a, b$. For $x, y \in X$, take $a = f^{-1}(x)$, $b = f^{-1}(y)$: then $x \star y = f(a) \star f(b) = f(ab) = x \ast y$.
+
+  *The consequence.* Let $X$ be a finite set with $n \ge 1$ elements and $x_0 \in X$. List $X$ as $x_0, x_1, \dots, x_{n-1}$. The residues $\mathbb{Z}/n$ form a group under addition ([[grp.foundations.eg-residues-under-addition]]), and $[i] \mapsto x_i$ for $0 \le i \le n - 1$ is a bijection from $\mathbb{Z}/n$ to $X$. Transporting addition along it makes $X$ a group with identity the image of $[0]$, which is $x_0$. $\blacksquare$
+
+  *Where the bijection was used.* The whole construction rests on $f^{-1}$ being a map from $X$ to $G$. If $f$ is not onto, $f^{-1}(x)$ is undefined for $x$ outside the image and $x \ast y$ has no value; if $f$ is not injective, $f^{-1}(x)$ is ambiguous. Statement 3 also used that $f$ is onto.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 218
+  last: 247
+cited_uses:
+- atom: grp.foundations.eg-residues-under-addition
+  citation: '[[grp.foundations.group]], and for the consequence [[grp.foundations.eg-residues-under-addition]].'
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], and for the consequence [[grp.foundations.eg-residues-under-addition]].'
+legacy_target: grp.foundations.transport-of-structure
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], and for the consequence [[grp.foundations.eg-residues-under-addition]].'
+  packaging:
+  - 'Direct: each axiom checked in turn.'

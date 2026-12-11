@@ -1,0 +1,15 @@
+id: grp.cosets.false-equality-criterion-infinite-index.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = \mathbb{Z}$ and $H = K = \lbrace 0 \rbrace$. Then $H \cap K = \lbrace 0 \rbrace$, and $G/\lbrace 0 \rbrace$ is in bijection with $\mathbb{Z}$, which is countably infinite; the set of pairs $\mathbb{Z} \times \mathbb{Z}$ is countably infinite too, so $[G : H \cap K] = [G:H][G:K]$ as cardinals. But $H + K = \lbrace 0 \rbrace \ne \mathbb{Z}$.
+
+  *Where the argument fails.* Both proofs of [[grp.cosets.index-of-intersection-equality]] use that an injective map between two finite sets of the same size is onto. For infinite sets this fails: here $\psi$ is the map $n \mapsto (n, n)$ from $\mathbb{Z}$ to $\mathbb{Z} \times \mathbb{Z}$, injective, between sets of the same cardinality, and not onto.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 369
+  last: 377
+refutes: grp.cosets.false-equality-criterion-infinite-index
+references:
+- grp.cosets.index-of-intersection-equality

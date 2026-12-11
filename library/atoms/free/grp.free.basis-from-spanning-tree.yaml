@@ -1,0 +1,23 @@
+id: grp.free.basis-from-spanning-tree
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a free basis from a spanning tree).** Let $\Delta$ be a connected folded $X$-graph with base vertex $v_0$, let $H = L(\Delta, v_0)$, and let $Y$ be a spanning tree with tree labels $t_v$. For each edge $e$ of $\Delta$, with $u = \alpha(e)$, $v = \omega(e)$ and $x = \lambda(e)$, put
+
+  $$g_e = t_u\, x\, t_v^{-1} \in F(X) .$$
+
+  1. $g_e \in H$ for every edge, and $g_e = e$ if $e \in Y$.
+  2. If $e \notin Y$, the word $t_u\, x\, t_v^{-1}$ is reduced as written; in particular $g_e \ne e$.
+  3. The elements $g_e$ with $e \notin Y$ are pairwise different, and they are a free basis of $H$.
+  4. If $\Delta$ has finitely many vertices and edges, $H$ is free of rank
+
+  $$\lvert E \rvert - \lvert V \rvert + 1 .$$
+
+  In particular this number is not negative, and it depends only on the graph, not on the tree. For $\Delta = \Gamma_H$ the elements $g_e$ are the Schreier generators $\gamma(t, x)$ of the transversal $T_Y$, and the theorem is [[grp.free.schreier-basis]]. Here it is proved for graphs that need not be complete, which is what the later theorems use.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 225
+  last: 238
+references:
+- grp.free.schreier-basis

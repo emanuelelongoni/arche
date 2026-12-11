@@ -1,0 +1,18 @@
+id: grp.actions.false-equal-centraliser-orders-conjugate.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $C_2$ the two elements both have centraliser $C_2$ and are not conjugate. With non-central elements: in $D_4$, $C_{D_4}(r) = \langle r \rangle$ and $C_{D_4}(s) = \lbrace e, s, r^2, r^2 s \rbrace$ both have order $4$, but $r$ is a rotation and $s$ a reflection, in different classes. In $Q_8$, $i$ and $j$ behave the same way.
+
+  *No smaller group will do, for non-central elements.* A group of order less than $8$ with a non-central element is non-abelian, so it has order $6$ (groups of prime order are cyclic and groups of order $4$ are abelian, [[x.grp.actions.class-equation.08]]). Its centre has index at least $4$ (its quotient by the centre is not cyclic, [[grp.cosets.quotient-by-centre-cyclic]]) and dividing $6$, so the centre is $\lbrace e \rbrace$; the other $5$ elements fall into classes whose sizes divide $6$ and exceed $1$, so of sizes $2$ and $3$. So the centralisers of its non-central elements have orders $3$ and $2$, one order for each class.
+
+  *Where the argument fails.* The centraliser order fixes the size of the class, not the class: several classes can have the same size.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 540
+  last: 550
+refutes: grp.actions.false-equal-centraliser-orders-conjugate
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- x.grp.actions.class-equation.08

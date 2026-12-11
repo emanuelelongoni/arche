@@ -1,0 +1,31 @@
+id: x.grp.cosets.normal-calculus.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) Orders $1, 2, 3, 6, 6, 6, 12$. Inclusions (besides $\lbrace e \rbrace$ in all and all in $D_6$): $A \le R$; $B \le R$, $B \le P$, $B \le P'$. (b) Both sides are $B$. (c) $X = R$, $Y = P$, $W = P'$.
+
+  (a) $A = \lbrace e, r^3 \rbrace$ and $B = \lbrace e, r^2, r^4 \rbrace$ lie in $R$, of order $6$. $P = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$ and $P' = \lbrace e, r^2, r^4, rs, r^3 s, r^5 s \rbrace$ have order $6$; their rotations are those of $B$, so each contains $B$ and neither contains $r^3$, hence neither contains $A$. Subgroups of the same order are not contained in one another unless equal, so there are no other inclusions.
+
+  (b) $M \cap L = A \cap P = \lbrace e \rbrace$, since $r^3 \notin P$; so $N(M \cap L) = B$. And $NM = BA$ has $3 \cdot 2 = 6$ elements, all rotations, so $BA = R$, and $R \cap P = B$, the rotations of $P$. Both sides are $B$.
+
+  (c) $P P'$ has $6 \cdot 6 / 3 = 12$ elements, so $P P' = D_6$ and $R \cap (P P') = R$. But $R \cap P = R \cap P' = B$, so $(R \cap P)(R \cap P') = B \ne R$. The lattice is modular ([[grp.cosets.normal-lattice-modular]]) and not distributive.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 575
+  last: 598
+solves: x.grp.cosets.normal-calculus.03
+techniques: []
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.eg-normal-subgroup-lattices
+- grp.cosets.normal-lattice-modular
+- grp.order.modular-lattice
+- x.grp.cosets.normal-subgroups.18
+annotations:
+  technique_note:
+  - None from the registry. The solution computes meets and joins from the element lists and the product
+    formula, and reads the distributive failure off three subgroups above a common one, as in [[grp.cosets.eg-normal-subgroup-lattices]].
+  related_uses:
+  - The list of normal subgroups is [[x.grp.cosets.normal-subgroups.18]]. The modular law for subgroups
+    is [[grp.cosets.dedekind-law]], and lattices in general are in [[grp.order.modular-lattice]].

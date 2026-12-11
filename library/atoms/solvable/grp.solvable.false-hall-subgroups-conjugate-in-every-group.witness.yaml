@@ -1,0 +1,21 @@
+id: grp.solvable.false-hall-subgroups-conjugate-in-every-group.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = GL_3(\mathbb{F}_2)$, the invertible $3 \times 3$ matrices over $\mathbb{F}_2$, of order $(8-1)(8-2)(8-4) = 168 = 2^3 \cdot 3 \cdot 7$; it is the simple group of order $168$ ([[grp.zoo.psl2-f7]]). Take $\pi = \lbrace 2, 3 \rbrace$: a Hall $\pi$-subgroup has order $24$ and index $7$.
+
+  - *Stabilisers of vectors.* $G$ is transitive on the seven non-zero vectors of $\mathbb{F}_2^3$ (any non-zero $v$ is the first vector of some basis, and the matrix with that basis as columns sends $e_1$ to $v$). So the stabiliser $G_v$ of a non-zero vector has order $168/7 = 24$ (orbit–stabiliser).
+  - *Stabilisers of planes.* $G$ is transitive on the seven planes (two-dimensional subspaces): a plane has a basis $u, w$, which extends to a basis $u, w, z$ of $\mathbb{F}_2^3$, and the matrix with columns $u, w, z$ sends the plane spanned by $e_1, e_2$ to it. So the stabiliser $G_W$ of a plane $W$ has order $24$.
+  - *Fourteen distinct subgroups.* $G_v$ is transitive on the six non-zero vectors other than $v$: fix a basis $v, u_0, z_0$; for any non-zero $u \ne v$ the vectors $v, u$ are linearly independent (over $\mathbb{F}_2$ two distinct non-zero vectors are), so they extend to a basis $v, u, z$, and the matrix sending $v, u_0, z_0$ to $v, u, z$ lies in $G_v$ and sends $u_0$ to $u$. So $G_v$ fixes no non-zero vector but $v$, and the seven $G_v$ are distinct. $G_v$ fixes no plane: if it fixed a plane $W$, it would permute among themselves the non-zero vectors of $W$ other than $v$, a set of two or three vectors, whereas it carries any one of the six non-zero vectors other than $v$ to all six. Hence no $G_v$ equals any $G_W$. Finally the seven $G_W$ are distinct: if $G_W = G_{W'}$ with $W \ne W'$, then $G_W$ fixes the line $W \cap W'$ (two distinct planes of $\mathbb{F}_2^3$ meet in a line $\lbrace 0, u \rbrace$), so $G_W \le G_u$, equal orders give $G_W = G_u$, and $G_u$ would fix a plane.
+  - *Two conjugacy classes.* $gG_vg^{-1} = G_{gv}$ ([[grp.actions.stabilisers-conjugate]]), so the conjugates of a vector stabiliser are vector stabilisers, never plane stabilisers. So $G$ has at least two conjugacy classes of Hall $\lbrace 2, 3 \rbrace$-subgroups, each of seven subgroups. The script lists all subgroups of $G$ and finds that these fourteen are all the subgroups of order $24$.
+
+  *Where the argument fails.* The proof of Sylow's conjugacy theorem lets a Sylow $p$-subgroup $P$ act on the cosets of another, $Q$, and finds a fixed point because the number of cosets is prime to $p$ and every orbit of a $p$-group has $p$-power size. For a set of primes this fails: a $\pi$-group acting on a set of size prime to all of $\pi$ may still have no fixed point. Here $G_v$ acts on the seven cosets of $G_W$, which correspond to the seven planes, and has no fixed point (its orbits have sizes $3$ and $4$: the planes through $v$, and the others). Both proofs of Hall's theorem replace that count by an induction through minimal normal subgroups of prime-power order; the only minimal normal subgroup of the simple group $GL_3(\mathbb{F}_2)$ is the whole group, of order $168$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 406
+  last: 419
+refutes: grp.solvable.false-hall-subgroups-conjugate-in-every-group
+references:
+- grp.actions.stabilisers-conjugate
+- grp.zoo.psl2-f7

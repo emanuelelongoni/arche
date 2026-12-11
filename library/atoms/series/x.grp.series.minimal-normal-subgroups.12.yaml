@@ -1,0 +1,22 @@
+id: x.grp.series.minimal-normal-subgroups.12
+kind: problem
+cluster: series
+status: draft
+body: |-
+  **Exercise 12.** Let $M_1$, $M_2$, $M_3$ be three different minimal normal subgroups of a group $G$ with $M_3 \le M_1 M_2$. The lines below, in a suitable order, prove that $M_1$ is abelian. Two of the lines do not belong to the proof. Give an order for the others.
+
+  - (P) Choose $x \in M_3$ with $x \ne e$. As $M_3 \le M_1 M_2$, $x = m_1 m_2$ with $m_1 \in M_1$ and $m_2 \in M_2$; and $m_1 \ne e$, since otherwise $x = m_2$ would lie in $M_3 \cap M_2$, which has just been shown to be $1$.
+  - (Q) The centre $Z(M_1)$ is characteristic in $M_1$, so it is normal in $G$; it contains $m_1 \ne e$; so $Z(M_1) = M_1$ by minimality.
+  - (R) Since $M_1 M_2$ is a minimal normal subgroup of $G$ containing $M_3$, $M_3 = M_1 M_2$.
+  - (S) Any two different minimal normal subgroups meet only in $e$ and commute elementwise. So $M_3 \cap M_1 = M_3 \cap M_2 = M_1 \cap M_2 = 1$, and every element of $M_3$ commutes with every element of $M_1$ and of $M_2$.
+  - (T) Let $y \in M_1$. Then $x$ commutes with $y$, and $m_2$ commutes with $y$; so $m_1 = x m_2^{-1}$ commutes with $y$. Hence $m_1 \in Z(M_1)$.
+  - (U) Since $M_3 \le M_1 M_2$ and $M_3$ is minimal, $M_3 \le M_1$ or $M_3 \le M_2$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 867
+  last: 893
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

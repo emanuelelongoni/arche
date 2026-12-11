@@ -1,0 +1,40 @@
+id: x.grp.free.rank.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $x_1, \dots, x_n$ be the free basis and let $V = F_n / \mathrm{Sq}$, with quotient map $q$. By Proof B of [[grp.free.rank]] ([[grp.free.rank.proof-quotient-by-squares-is-a-vector-space]]), $\mathrm{Sq}$ is normal, $V$ is a vector space over $\mathbb{F}_2$, and the images $q(x_1), \dots, q(x_n)$ are a basis of $V$. A vector space of dimension $n$ over $\mathbb{F}_2$ is isomorphic, as a group, to $C_2^n$, by taking coordinates in a basis; so $F_n / \mathrm{Sq} \cong C_2^n$ and $[F_n : \mathrm{Sq}] = \lvert V \rvert = 2^n$.
+
+  Let $K$ be the intersection of all subgroups of index $2$. Each subgroup of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), hence contains $\mathrm{Sq}$; so $\mathrm{Sq} \subseteq K$.
+
+  Conversely, let $g \notin \mathrm{Sq}$. Then $v = q(g)$ is not zero, so it is part of a basis of $V$. Let $\lambda \colon V \to \mathbb{F}_2$ be the linear map with $\lambda(v) = 1$ and $\lambda = 0$ on the other vectors of that basis. Then $\lambda \circ q \colon F_n \to C_2$ is a homomorphism with $\lambda(q(g)) = 1$, so it is onto, and its kernel is a subgroup of index $2$ ([[grp.homs.first-isomorphism]]) not containing $g$. So $g \notin K$. Hence $K \subseteq \mathrm{Sq}$, and the two are equal. $\blacksquare$
+
+  The count matches: the subgroups of index $2$ correspond to the non-zero linear maps $V \to \mathbb{F}_2$, of which there are $2^n - 1$ (Exercise 6(a)).
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 766
+  last: 785
+solves: x.grp.free.rank.15
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is a vector space over $\mathbb{F}_2$,
+    and a non-zero vector is detected by a linear functional.'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.free.free-group-needs-rank-generators
+- grp.free.rank
+- grp.free.rank.proof-quotient-by-squares-is-a-vector-space
+- grp.homs.first-isomorphism
+- grp.pgroups.burnside-basis
+- grp.pgroups.frattini-of-p-group
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is a vector space over $\mathbb{F}_2$,
+    and a non-zero vector is detected by a linear functional.'
+  related_uses:
+  - For a finite $2$-group, the intersection of the maximal subgroups is the Frattini subgroup, generated
+    by the squares and the commutators, and the quotient by it is elementary abelian ([[grp.pgroups.burnside-basis]],
+    [[grp.pgroups.frattini-of-p-group]]); in $F_n$ the commutators lie in $\mathrm{Sq}$, since $V$ is
+    abelian. Proof B of [[grp.free.free-group-needs-rank-generators]] also works with the homomorphisms
+    $F_n \to C_2$, the functionals on $V$, but counts them instead of using one to separate a vector.

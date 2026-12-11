@@ -1,0 +1,44 @@
+id: grp.abelian.surjection-onto-free-splits.proof-lift-a-basis
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the splitting theorem: lift a basis.**
+
+  *Idea.* Choose one preimage of each basis element; the universal property turns the choice into a homomorphism back, and every element of $A$ is its own image under $s \circ f$ plus something in the kernel.
+
+  *Part 1.* Since $f$ is onto, choose $a_i \in A$ with $f(a_i) = b_i$ for $i = 1, \dots, n$. By [[grp.abelian.free-abelian-universal-property]] there is a homomorphism $s : F \to A$ with $s(b_i) = a_i$ ([[tech.extend-from-a-free-basis]]). The homomorphisms $f \circ s$ and the identity of $F$ agree on each $b_i$, since $f(s(b_i)) = f(a_i) = b_i$; by the uniqueness in the same theorem they are equal.
+
+  *Part 2.* Let $s$ be any homomorphism with $f \circ s$ the identity of $F$ ([[tech.split-with-a-section]]). If $s(y) = 0$ then $y = f(s(y)) = f(0) = 0$, so $s$ is injective and $s(F) \cong F$. Every $a \in A$ is
+
+  $$a = \bigl(a - s(f(a))\bigr) + s(f(a)),$$
+
+  where $s(f(a)) \in s(F)$ and $f\bigl(a - s(f(a))\bigr) = f(a) - f(s(f(a))) = f(a) - f(a) = 0$, so the first term lies in $K$. So $A = K + s(F)$. If $x \in K \cap s(F)$, say $x = s(y)$, then $y = f(s(y)) = f(x) = 0$ and $x = 0$; so $K \cap s(F) = \lbrace 0 \rbrace$. Hence $A$ is the internal direct sum of $K$ and $s(F)$ ([[grp.products.internal-product-of-many]], for two subgroups; [[tech.recognise-a-product-from-inside]]), and $A \cong K \times s(F) \cong K \times F$.
+
+  For the last sentence of the theorem, the quotient map $q : A \to A/H$ is onto and has kernel $H$; a section $s$ gives $A = H \oplus s(A/H)$ with $s(A/H) \cong A/H$. $\blacksquare$
+
+
+  One idea is given. The theorem is the universal property read backwards, and any proof has to say where the basis elements go; the variants found in textbooks differ in packaging only. What the proof needs from $F$ is exactly that maps out of $F$ can be defined by choosing images of generators with no condition; the example [[grp.abelian.eg-splitting-a-map-onto-z2]] runs it on a concrete map.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 279
+  last: 298
+cited_uses:
+- atom: grp.abelian.free-abelian-universal-property
+  citation: '[[grp.abelian.free-abelian-universal-property]], [[grp.products.internal-product-of-many]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.abelian.free-abelian-universal-property]], [[grp.products.internal-product-of-many]].'
+legacy_target: grp.abelian.surjection-onto-free-splits
+references:
+- grp.abelian.eg-splitting-a-map-onto-z2
+- grp.abelian.free-abelian-universal-property
+- grp.products.internal-product-of-many
+- tech.extend-from-a-free-basis
+- tech.recognise-a-product-from-inside
+- tech.split-with-a-section
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-universal-property]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - Construction (part 1), then a direct check of the two conditions for an internal direct sum (part
+    2).

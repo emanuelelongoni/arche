@@ -1,0 +1,28 @@
+id: grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the list of involutions modulo $2^m$: solve $r^2 \equiv 1$ directly.**
+
+  *Idea.* $r^2 - 1 = (r - 1)(r + 1)$ is a product of two consecutive even numbers. Only one of them can be divisible by $4$, so that one must carry almost all of the power of $2$.
+
+  This proves the last sentence of part 3, and that $U(2^m)$ is not cyclic, without the congruence for powers of $5$; it does not give the decomposition $\langle -1 \rangle \times \langle 5 \rangle$.
+
+  Let $m \ge 3$ and let $r$ be an integer with $r^2 \equiv 1 \pmod{2^m}$. Then $r$ is odd, and $2^m$ divides $(r-1)(r+1)$. The even numbers $r - 1$ and $r + 1$ differ by $2$, so one of them is congruent to $2$ modulo $4$: it is divisible by $2$ and not by $4$. Then the other is divisible by $2^{m-1}$. So $r \equiv 1$ or $r \equiv -1 \pmod{2^{m-1}}$, which gives four residues modulo $2^m$:
+
+  $$1, \qquad 1 + 2^{m-1}, \qquad -1, \qquad -1 + 2^{m-1} .$$
+
+  Conversely each is a solution: $(\pm 1 + 2^{m-1})^2 = 1 \pm 2^m + 2^{2m-2}$, and $2m - 2 \ge m$. They are different modulo $2^m$ because $m \ge 3$ (for $m = 2$ the list collapses to $1, -1$). So $U(2^m)$ has exactly three involutions and is not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 346
+  last: 363
+cited_uses: []
+legacy_target: grp.pgroups.units-mod-prime-power
+references: []
+annotations:
+  uses_note:
+  - Arithmetic of integers only.
+  packaging:
+  - Direct.

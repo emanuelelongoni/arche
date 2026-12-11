@@ -1,0 +1,33 @@
+id: grp.homs.isomorphism-invariants.proof-divisibility-both-ways
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 2: the order of an image divides the order, in both directions.**
+
+  *Idea.* A homomorphism can only shrink the order of an element, to a divisor. An isomorphism has a homomorphism going back, so the order cannot shrink either way.
+
+  Let $a \in G$ have finite order $n$. Then $f(a)^n = f(a^n) = f(e) = e$, so $f(a)$ has finite order dividing $n$ ([[grp.foundations.order-of-element]]). The inverse $f^{-1}$ is a homomorphism by [[grp.homs.inverse-of-isomorphism]], so the same argument applied to $f^{-1}$ and the element $f(a)$ shows that $a = f^{-1}(f(a))$ has order dividing the order of $f(a)$. Two positive integers that divide each other are equal.
+
+  If $a$ has infinite order, so does $f(a)$: otherwise the previous paragraph, applied to $f^{-1}$ and $f(a)$, would give $a$ finite order. The count of elements of each order then follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 248
+  last: 261
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.homs.isomorphism-invariants
+references:
+- grp.foundations.order-of-element
+- grp.homs.homomorphism
+- grp.homs.inverse-of-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct, with the infinite case by contradiction.

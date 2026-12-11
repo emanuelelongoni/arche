@@ -1,0 +1,34 @@
+id: x.grp.order.mixed-sheet.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $6$, $3$, $6$, $6$. (b) $8$ and $4$. (c) $4$, $3$, $7$, $3$.
+
+  (a) A compatible equivalence relation on a group is the relation "$x^{-1}y \in N$" for exactly one normal subgroup $N$ ([[grp.order.congruence-on-group]]), so the count is the number of normal subgroups. $C_{12}$ is abelian with $d(12) = 6$ subgroups. $S_3$ has $\lbrace e \rbrace$, $A_3$, $S_3$. $D_4$ has $\lbrace e \rbrace$, $Z(D_4)$, the three subgroups of order $4$, and $D_4$. Every subgroup of $Q_8$ is normal, and there are six. The script also counts the compatible equivalence relations on $S_3$, $D_4$ and $Q_8$ directly, through all partitions of the group.
+
+  (b) The left cosets are $\lbrace e, (1\,2) \rbrace$, $\lbrace (1\,3), (1\,2\,3) \rbrace$, $\lbrace (2\,3), (1\,3\,2) \rbrace$. A left transversal chooses one element from each, in $2 \cdot 2 \cdot 2 = 8$ ways. The right cosets are $\lbrace e, (1\,2) \rbrace$, $\lbrace (1\,3), (1\,3\,2) \rbrace$, $\lbrace (2\,3), (1\,2\,3) \rbrace$. The choice from the first left coset is free, as it is also a right coset. If $(1\,3)$ is chosen from the second left coset, the third choice must avoid the right coset of $(1\,3)$, so it is $(2\,3)$; if $(1\,2\,3)$ is chosen, the third must avoid $\lbrace (2\,3), (1\,2\,3) \rbrace$, so it is $(1\,3\,2)$. That gives $2 \cdot 2 = 4$.
+
+  (c) A maximal chain runs from $\lbrace e \rbrace$ to $G$ through covers. $S_3$: through one of its four non-trivial proper subgroups. $C_{12}$: $D(12)$ is a $3 \times 2$ grid of exponent pairs, and a maximal chain raises the exponent of $2$ twice and that of $3$ once, in any order: $3$ chains. $D_4$: $\lbrace e \rbrace < Z < $ one of three subgroups of order $4$ $< D_4$, or $\lbrace e \rbrace < \langle r^i s \rangle <$ the one subgroup of order $4$ containing it $< D_4$; that is $3 + 4 = 7$. $Q_8$: $\lbrace e \rbrace < \lbrace \pm 1 \rbrace < $ one of three $< Q_8$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 563
+  last: 584
+solves: x.grp.order.mixed-sheet.08
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]] in (b); [[tech.read-the-hasse-diagram]] in (c).'
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.count-by-successive-choices]] in (b); [[tech.read-the-hasse-diagram]] in (c).'
+references:
+- grp.order.congruence-on-group
+- grp.order.normal-subgroup-lattice
+- grp.order.transversal
+- tech.count-by-successive-choices
+- tech.read-the-hasse-diagram
+- x.grp.order.chains-and-antichains.06
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]] in (b); [[tech.read-the-hasse-diagram]] in (c).'
+  related_uses:
+  - '[[grp.order.transversal]]; [[x.grp.order.chains-and-antichains.06]]; [[grp.order.normal-subgroup-lattice]].'

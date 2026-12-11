@@ -1,0 +1,35 @@
+id: x.grp.sylow.counting-elements.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (c) $n_{13}$ divides $27$ and is $1$ modulo $13$: the divisors $1, 3, 9, 27$ leave remainders $1, 3, 9, 1$, so $n_{13} \in \lbrace 1, 27 \rbrace$. If $n_{13} = 27$, there are $27 \times 12 = 324$ elements of order $13$ ([[grp.sylow.elements-of-order-p]]), and $351 - 324 = 27$; by [[grp.sylow.no-room-for-a-second-sylow]], $n_3 = 1$.
+
+  (a) Let $\mathbb{F}_{27} = \mathbb{F}_3[t]/(t^3 - t + 1)$, a field because the cubic has no root in $\mathbb{F}_3$ (its values at $0, 1, 2$ are $1, 1, 1$). Its multiplicative group is cyclic of order $26$, so it has a subgroup $A$ of order $13$. The maps $x \mapsto ax + b$ with $a \in A$, $b \in \mathbb{F}_{27}$ form a group of order $13 \times 27 = 351$. A map with $a \ne 1$ fixes exactly one point, and for each point $c$ the maps $x \mapsto a(x - c) + c$ with $a \in A$ form a subgroup of order $13$; different points give different subgroups. So $n_{13} = 27$.
+
+  (b) Let $F_{39}$ be the group of maps $x \mapsto ax + b$ modulo $13$ with $a \in \lbrace 1, 3, 9 \rbrace$ (these are the residues whose cube is $1$ modulo $13$: $3^3 = 27 \equiv 1$ and $9^3 = 729 \equiv 1$). By the same argument about fixed points, $F_{39}$ has $13$ subgroups of order $3$. In $F_{39} \times C_9$, of order $351$, the Sylow $3$-subgroups are the products $S \times C_9$ with $S$ a Sylow $3$-subgroup of $F_{39}$ ([[grp.sylow.sylow-of-direct-product]]), so $n_3 = 13$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 716
+  last: 741
+solves: x.grp.sylow.counting-elements.12
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.count-elements-until-no-room]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.sylow-of-direct-product
+- lesson.grp.sylow.forcing-a-normal-sylow
+- tech.count-elements-until-no-room
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The witness in (a) is the construction of Exercise 16 of [[lesson.grp.sylow.forcing-a-normal-sylow]];
+    order $351$ is a case of Exercise 15, since $3$ has order $3$ modulo $13$.

@@ -1,0 +1,48 @@
+id: x.grp.zoo.dihedral-groups.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Write $n = 2m$ and let $\rho, \sigma$ be the standard generators of $D_n$, so $\rho$ has order $2m$.
+
+  (a) Let $H = \langle \rho^2, \sigma \rangle$ and $Z = \langle \rho^m \rangle = \lbrace e, \rho^m \rbrace$.
+
+  *$H \cong D_m$, of order $2m$.* The element $\rho^2$ has order $m$, $\sigma$ has order $2$, and $\sigma\rho^2\sigma = \rho^{-2}$. Also $\sigma \notin \langle \rho^2 \rangle \subseteq \langle \rho \rangle$. By condition (iii) of [[grp.zoo.dn-presentation-rotation-reflection]], $H \cong D_m$ and $|H| = 2m$. Its elements are the $\rho^{2k}$ and the $\sigma\rho^{2k}$.
+
+  *$H$ and $Z$ are normal.* $H$ has index $4m/2m = 2$ ([[grp.cosets.lagrange]]), so it is normal ([[grp.cosets.index-two-normal]]). $\rho^m$ commutes with $\rho$, and $\sigma\rho^m\sigma = \rho^{-m} = \rho^m$ because $\rho^{2m} = e$; so $\rho^m$ commutes with both generators, hence with every element, and $Z$ is normal.
+
+  *$H \cap Z = \lbrace e \rbrace$.* $\rho^m$ is a rotation, so if it lay in $H$ it would be $\rho^{2k}$ with $2k \equiv m \pmod{2m}$; then $m - 2k$ would be even, but $m$ is odd.
+
+  *Conclusion.* $HZ$ is a subgroup containing $H$ properly, and $H$ has index $2$, so $HZ = D_n$. By the criterion for an internal direct product ([[grp.products.internal-direct-product]]), $D_{2m} \cong H \times Z \cong D_m \times C_2$.
+
+  (b) $D_{2m}$ has an element of order $2m$, namely $\rho$. In $D_m \times C_2$ the order of $(g, c)$ is the least common multiple of the orders of $g$ and $c$ ([[grp.products.order-in-product]]). The order of $g$ divides $m$ or equals $2$, and the order of $c$ divides $2$; since $m$ is even, the least common multiple divides $m$ in every case. So $D_m \times C_2$ has no element of order $2m$, and the groups are not isomorphic.
+
+  For $m = 1$ part (a) reads $D_2 \cong C_2 \times C_2$, and for $m = 3$ it reads $D_6 \cong S_3 \times C_2$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 781
+  last: 808
+solves: x.grp.zoo.dihedral-groups.12
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '(a) None from the registry: it finds two normal subgroups with trivial intersection whose
+    orders multiply to the order of the group, and applies the criterion [[grp.products.internal-direct-product]]
+    directly. (b) [[tech.distinguish-by-an-invariant]]: the largest order of an element.'
+references:
+- grp.classification.order-8
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.products.crt
+- grp.products.internal-direct-product
+- grp.products.order-in-product
+- grp.zoo.dn-presentation-rotation-reflection
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '(a) None from the registry: it finds two normal subgroups with trivial intersection whose orders
+    multiply to the order of the group, and applies the criterion [[grp.products.internal-direct-product]]
+    directly. (b) [[tech.distinguish-by-an-invariant]]: the largest order of an element.'
+  related_uses:
+  - '(b): telling $C_4 \times C_2$ from $C_2 \times C_2 \times C_2$ and $Q_8$ from $D_4$ by counting elements
+    of each order ([[grp.classification.order-8]]). (a): the splitting $C_{2m} \cong C_m \times C_2$ for
+    odd $m$ ([[grp.products.crt]]) is the same decomposition inside the rotations.'

@@ -1,0 +1,34 @@
+id: x.grp.products.direct-product.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) order $1$: $1$; order $2$: $3$; order $4$: $12$. (b) order $1$: $1$; order $2$: $7$; order $4$: $8$. (c) order $1$: $1$; order $2$: $3$; order $3$: $8$; order $6$: $24$.
+
+  Write each factor additively as $\mathbb{Z}/n$. Multiples of a tuple are computed entry by entry, by the definition of the operation in [[grp.products.direct-product]], so a tuple satisfies $d x = 0$ exactly when each entry does, so the number of solutions of $d x = 0$ in a product is the product of the numbers in the factors. In $\mathbb{Z}/n$ there are $\gcd(d, n)$ solutions of $d x = 0$. Write $m = \gcd(d, n)$. Then $d x = 0$ in $\mathbb{Z}/n$ means that $n$ divides $d x$, that is, that $n/m$ divides $(d/m) x$; since $n/m$ and $d/m$ have no common factor, this holds exactly when $n/m$ divides $x$. The residues $0, n/m, 2n/m, \dots, (m-1)n/m$ are the $m$ such residues.
+
+  (a) Every element has order dividing $4$. The solutions of $2x = 0$ number $2 \cdot 2 = 4$: the identity and $3$ elements of order $2$. The other $16 - 4 = 12$ have order $4$.
+
+  (b) Every element has order dividing $4$, since $4$ times every element of each factor is $0$. The solutions of $2x = 0$ number $2 \cdot 2 \cdot 2 = 8$: the identity and $7$ elements of order $2$. The other $8$ have order $4$.
+
+  (c) Every order divides $6$. The solutions of $2x = 0$ number $2 \cdot 2 = 4$, so $3$ elements have order $2$. The solutions of $3x = 0$ number $3 \cdot 3 = 9$, so $8$ elements have order $3$. The remaining $36 - 1 - 3 - 8 = 24$ have order $6$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 616
+  last: 637
+solves: x.grp.products.direct-product.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.invariant-factors
+- grp.foundations.cyclic-by-counting
+- grp.products.direct-product
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Counts of this kind tell the abelian groups of a given order apart ([[grp.abelian.invariant-factors]]);
+    counting solutions of $x^d = e$ is also how [[grp.foundations.cyclic-by-counting]] recognises a cyclic
+    group.

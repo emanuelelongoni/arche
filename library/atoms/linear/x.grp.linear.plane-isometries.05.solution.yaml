@@ -1,0 +1,36 @@
+id: x.grp.linear.plane-isometries.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $a \ne 0$ and $h = t_a\, \mathrm{Rot}(\pi)\, t_{-a}$. Then $h(0) = a + \mathrm{Rot}(\pi)(-a) = a + a = 2a \ne 0$, so $h \notin O_2$, although $h$ is the conjugate of $\mathrm{Rot}(\pi) \in O_2$ by $t_a$. So $t_a\, O_2\, t_a^{-1} \ne O_2$.
+
+  (b) $E_2$ acts on the plane by $g \cdot x = g(x)$: the identity map fixes every point, and $(gh)(x) = g(h(x))$. The stabiliser of $0$ is $O_2$. By [[grp.actions.stabilisers-conjugate]] the stabiliser of $g(0)$ is $g\, O_2\, g^{-1}$. So $g\, O_2\, g^{-1}$ is the set of isometries fixing the point $g(0)$. Directly: $h$ fixes $g(0)$ exactly when $g^{-1} h g$ fixes $0$, that is when $g^{-1} h g \in O_2$, that is when $h \in g\, O_2\, g^{-1}$.
+
+  (c) Let $g$ normalise $O_2$ and put $b = g(0)$. By (b), every isometry fixing $b$ fixes $0$. If $b \ne 0$, the half turn about $b$, which is $t_b\, \mathrm{Rot}(\pi)\, t_{-b}$, fixes $b$ and sends $0$ to $2b \ne 0$ by the computation in (a). So $b = 0$ and $g \in O_2$. Conversely $O_2$ normalises itself, being a subgroup. The normaliser is $O_2$.
+
+  In words: the conjugates of $O_2$ are the stabilisers of the points of the plane, one for each point, so $O_2$ has as many conjugates as there are points, and conjugating by $g$ moves the fixed point $0$ to $g(0)$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 548
+  last: 569
+solves: x.grp.linear.plane-isometries.05
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.let-the-group-act]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.point-stabiliser-structure
+- tech.interpret-the-fixed-points
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - The point stabilisers of a transitive action are conjugate ([[grp.actions.stabilisers-conjugate]]),
+    so a point stabiliser of a transitive action is normal only if it equals every other point stabiliser,
+    that is only if it fixes every point and lies in the kernel of the action; the same reading of a stabiliser
+    is made for linear groups acting on the points of projective space ([[grp.linear.point-stabiliser-structure]]),
+    and in Exercises 14 and 16.

@@ -1,0 +1,45 @@
+id: grp.free.basis-criterion.proof-kernel-of-evaluation
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the basis criterion: the kernel of evaluation.**
+
+  *Idea.* The evaluation map $F(X) \to G$ is onto exactly when $X$ generates $G$, and it is one to one exactly when its kernel, the set of reduced words with value $e$, is trivial.
+
+  By [[grp.free.universal-property]], $\mathrm{ev}$ exists, sends a reduced word in $X$ to its value in $G$, and has image $\langle X \rangle$. Its kernel is the set of reduced words with value $e$.
+
+  *2 and 3 are equivalent.* $\mathrm{ev}$ is onto exactly when $\langle X \rangle = G$, and it is injective exactly when its kernel is $\lbrace \epsilon \rbrace$ ([[grp.homs.injective-iff-trivial-kernel]]), that is, when no non-empty reduced word has value $e$.
+
+  *2 implies 1.* Let $H$ be a group and $\varphi \colon X \to H$. Let $f \colon F(X) \to H$ be the homomorphism with $f(x) = \varphi(x)$. Then $f \circ \mathrm{ev}^{-1} \colon G \to H$ is a homomorphism, and it sends $x \in X$ to $f(x) = \varphi(x)$, because $\mathrm{ev}(x) = x$. It is the only one, since $X$ generates $G$ (the image of $\mathrm{ev}$ is all of $G$) and [[grp.foundations.check-on-generators]] applies.
+
+  *1 implies 2.* If $G$ is free on $X$ with the inclusion, statement 2 of [[grp.free.free-group-unique]], applied to $F(X)$ and $G$, gives an isomorphism $\theta \colon F(X) \to G$ that is the identity on $X$. By the uniqueness half of the universal property of $F(X)$, $\theta = \mathrm{ev}$. $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 306
+  last: 321
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.foundations.check-on-generators]].'
+- atom: grp.free.free-group-unique
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.foundations.check-on-generators]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.foundations.check-on-generators]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.foundations.check-on-generators]].'
+legacy_target: grp.free.basis-criterion
+references:
+- grp.foundations.check-on-generators
+- grp.free.free-group-unique
+- grp.free.universal-property
+- grp.homs.injective-iff-trivial-kernel
+annotations:
+  uses_note:
+  - '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.foundations.check-on-generators]].'
+  packaging:
+  - Direct; a cycle of implications.

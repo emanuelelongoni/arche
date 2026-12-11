@@ -1,0 +1,26 @@
+id: grp.classification.order-12
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the groups of order 12).** Every group of order $12$ is isomorphic to exactly one of
+
+  $$C_{12}, \qquad C_6 \times C_2, \qquad A_4, \qquad D_6, \qquad \mathrm{Dic}_3 .$$
+
+  More precisely, let $G$ be a group of order $12$ and let $P$ be a Sylow $2$-subgroup of $G$. The Sylow $2$-subgroups of $G$ are conjugate ([[grp.sylow.conjugacy]]), so whether $P$ is cyclic does not depend on the choice of $P$. Then $G$ falls under exactly one row of this table, and is isomorphic to the group named in it.
+
+  | Subgroups of order $3$ | Sylow $2$-subgroup | Abelian? | $G$ is isomorphic to |
+  |---|---|---|---|
+  | four | $V_4$ | no | $A_4$ |
+  | one | $C_4$ | yes | $C_{12}$ |
+  | one | $C_4$ | no | $\mathrm{Dic}_3$ |
+  | one | $V_4$ | yes | $C_6 \times C_2$ |
+  | one | $V_4$ | no | $D_6$ |
+
+  The statement has two halves. That $G$ is isomorphic to *at least* one of the five is the work of this lesson. That it is isomorphic to *at most* one is the statement that the five are pairwise non-isomorphic; the lesson before this one proves that from the numbers of elements of each order, and the proof below gives a second reason in a few lines, from the table.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 221
+  last: 237
+references:
+- grp.sylow.conjugacy

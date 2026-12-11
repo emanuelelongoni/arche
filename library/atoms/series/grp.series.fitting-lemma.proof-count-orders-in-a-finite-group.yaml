@@ -1,0 +1,57 @@
+id: grp.series.fitting-lemma.proof-count-orders-in-a-finite-group
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1 of Fitting's lemma, for a finite group: count.**
+
+  *Idea.* In a finite group only the images need to be followed. Once $f^n$ maps its image onto itself, it is injective there because the image is a finite set; and then the orders of the image and the kernel multiply to $|G|$, which leaves no room for their product to be smaller than $G$.
+
+  Let $G$ be finite and $f$ a normal endomorphism. The orders $|I_0| \ge |I_1| \ge \cdots$ are positive integers, so there is $n$ with $|I_n| = |I_{n+1}|$; since $I_{n+1} \le I_n$, this gives $I_n = I_{n+1}$, and then $I_{2n} = I_n$ by part 2 of [[grp.series.endomorphism-chains-stabilise]]. Put $H = I_n$ and $K = K_n$.
+
+  The map $f^n$ sends $H = I_n$ onto $f^n(I_n) = I_{2n} = H$. A surjective map from a finite set to itself is injective. So the restriction of $f^n$ to $H$ is injective, which says $H \cap K = 1$.
+
+  By the first isomorphism theorem applied to $f^n$ ([[grp.homs.first-isomorphism]]), $G/K \cong H$, so $|G| = |K|\,|H|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). By the product formula ([[grp.cosets.product-formula]]),
+
+  $$|HK| = \frac{|H|\,|K|}{|H \cap K|} = |H|\,|K| = |G| ,$$
+
+  so $HK = G$. Finally $K$ is normal as a kernel and $H$ is normal because $f^n$ is a normal endomorphism. So $G = H \times K$. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 311
+  last: 330
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+- atom: grp.series.endomorphism-chains-stabilise
+  citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+- atom: grp.series.normal-endomorphism-properties
+  citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+legacy_target: grp.series.fitting-lemma
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.homs.first-isomorphism
+- grp.products.internal-direct-product
+- grp.series.endomorphism-chains-stabilise
+- grp.series.normal-endomorphism-properties
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
+    [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
+  packaging:
+  - 'Direct, by counting: [[tech.compare-sizes-to-force-equality]], twice (a surjection of a finite set
+    to itself is a bijection; a subset with $|G|$ elements is $G$).'

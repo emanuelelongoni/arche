@@ -1,0 +1,35 @@
+id: x.grp.sylow.no-simple-below-60.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $120 = 2^3 \cdot 3 \cdot 5$. Suppose $G$ is simple; it is not abelian. The number $n_5$ divides $24$ and is $1$ modulo $5$: of $1, 2, 3, 4, 6, 8, 12, 24$ only $1$ and $6$ qualify, and simplicity excludes $1$. So $n_5 = 6$, and by [[grp.sylow.simple-embeds-in-alternating]] $G$ is isomorphic to a subgroup $H$ of $A_6$, of order $120$ and index $360/120 = 3$.
+
+  Let $A_6$ act on the three left cosets of $H$. The kernel of this action is a normal subgroup of $A_6$, and it is not $A_6$ because the action is transitive on three points. Since $A_6$ is simple ([[grp.permutations.an-simple]]), the kernel is $\lbrace e \rbrace$, and $A_6$ embeds in $S_3$. But $|A_6| = 360 > 6 = |S_3|$. This contradiction proves the claim. $\blacksquare$
+
+  Groups of order $120$ exist in which every $n_p$ is greater than $1$, for instance $S_5$ ($n_5 = 6$, $n_3 = 10$, $n_2 = 15$), so no argument from Sylow numbers alone can work here; the simplicity of $A_6$ is what settles it.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 758
+  last: 775
+solves: x.grp.sylow.no-simple-below-60.13
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.permutations.an-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.sylow.simple-embeds-in-alternating
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - '[[grp.permutations.normal-subgroups-of-sn]] makes the same use of the simplicity of $A_n$; Exercise
+    11 uses it at index $2$.'

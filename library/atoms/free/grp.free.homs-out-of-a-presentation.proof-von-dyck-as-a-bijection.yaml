@@ -1,0 +1,47 @@
+id: grp.free.homs-out-of-a-presentation.proof-von-dyck-as-a-bijection
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on homomorphisms out of a presentation.**
+
+  *Idea.* Statement 1 is von Dyck's theorem read as a bijection. In an abelian group the order of the letters of a word does not matter, so its value depends only on the exponent sums. And adding the commutators of the generators is exactly what it takes to make the group abelian.
+
+  *Statement 1.* If $f \in \mathrm{Hom}(G, H)$, then $x \mapsto f(\bar x)$ is a solution of $R$, by the "only if" part of [[grp.free.von-dyck]]. The rule is injective, because two homomorphisms that agree on the generators $\bar x$ are equal ([[grp.foundations.check-on-generators]]). It is onto the set of solutions, by the "if" part of von Dyck's theorem. By statement 3 of that theorem, $f$ is onto $H$ exactly when the values $f(\bar x)$ generate $H$.
+
+  *Statement 2.* Write $H$ additively, so that $\varphi(x_i^{-1}) = -\varphi(x_i)$ and the value of a word $y_1 \cdots y_l$ is $\varphi(y_1) + \cdots + \varphi(y_l)$. Since addition in $H$ is commutative, this sum can be regrouped by the letter: each letter $x_i$ contributes $\varphi(x_i)$ and each letter $x_i^{-1}$ contributes $-\varphi(x_i)$, so the sum is $\sum_i \varepsilon_i(w)\, \varphi(x_i)$. The condition $r(\varphi) = 0$ for every $r \in R$ is therefore the stated system.
+
+  *Statement 3.* *$A$ is abelian.* In $A$ the generators commute pairwise, since $\bar x \bar y \bar x^{-1} \bar y^{-1} = e$ for $x, y \in X$. Then their inverses commute with them and with each other (from $xy = yx$ follows $x^{-1} y = y x^{-1}$ on multiplying by $x^{-1}$ on both sides), so all the elements $\bar x^{\pm 1}$ commute pairwise, and so do all products of them, which are all the elements of $A$.
+
+  *The map $p$.* The relators $R$ are among those of $A$, so the map $x \mapsto \bar x \in A$ is a solution of $R$ in $A$, and von Dyck's theorem gives $p \colon G \to A$ with $p(\bar x) = \bar x$, onto because the $\bar x$ generate $A$.
+
+  *Its kernel is $G'$.* $A$ is abelian, so $G/\ker p \cong A$ is abelian, and the derived subgroup $G'$, the smallest normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]), lies in $\ker p$. Hence $p$ induces a homomorphism $\bar p \colon G/G' \to A$ with $\bar p(\bar x G') = \bar x$ ([[grp.homs.quotient-universal-property]]). In the other direction, the map $x \mapsto \bar x G'$ into the abelian group $G/G'$ is a solution of $R$, since each $r \in R$ has value $\bar r G' = G'$, and of $C$, since $G/G'$ is abelian. So von Dyck's theorem gives $q \colon A \to G/G'$ with $q(\bar x) = \bar x G'$. The composite $q \circ \bar p$ fixes each generator $\bar x G'$ of $G/G'$ and $\bar p \circ q$ fixes each generator $\bar x$ of $A$, so both are identity maps ([[grp.foundations.check-on-generators]]). Thus $\bar p$ is an isomorphism, so its kernel $\ker p / G'$ is trivial and $\ker p = G'$. $\blacksquare$
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 376
+  last: 393
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
+    [[grp.homs.quotient-universal-property]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
+    [[grp.homs.quotient-universal-property]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
+    [[grp.homs.quotient-universal-property]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
+    [[grp.homs.quotient-universal-property]].'
+legacy_target: grp.free.homs-out-of-a-presentation
+references:
+- grp.foundations.check-on-generators
+- grp.free.von-dyck
+- grp.homs.quotient-universal-property
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
+    [[grp.homs.quotient-universal-property]].'
+  packaging:
+  - Direct; statement 3 by mutually inverse homomorphisms.

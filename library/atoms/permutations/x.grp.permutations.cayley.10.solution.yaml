@@ -1,0 +1,49 @@
+id: x.grp.permutations.cayley.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $C_4$: $4$. $V_4$: $4$. $S_3$: $3$. $D_4$: $4$. $C_6$: $5$. $C_2^3$: $6$.
+
+  *$C_4$.* A cyclic group of order $2^2$: [[grp.permutations.minimal-degree]] gives $4$. Send a generator to $(1\,2\,3\,4)$, of order $4$.
+
+  *$V_4$ and $D_4$.* Both embed in $S_4$: $V_4$ by its regular representation, $D_4$ as the symmetries of a square acting on the corners ([[grp.permutations.eg-cayley-minimal-degrees]]). Neither embeds in $S_3$, since $4$ and $8$ do not divide $6$ ([[grp.cosets.lagrange]]); nor in $S_1$ or $S_2$, which are smaller still.
+
+  *$S_3$.* It is $S_3$; and $S_2$ has only $2$ elements.
+
+  *$C_6$.* $(1\,2)(3\,4\,5) \in S_5$ has order $\mathrm{lcm}(2, 3) = 6$ ([[grp.permutations.order-from-cycle-type]]), so it generates a copy of $C_6$. In $S_4$ the cycle types are $1^4$, $2\,1^2$, $2^2$, $3\,1$ and $4$, with orders $1, 2, 2, 3, 4$; no element has order $6$, so no subgroup of $S_4$ is cyclic of order $6$.
+
+  *$C_2^3$.* In $S_6$ the transpositions $(1\,2)$, $(3\,4)$, $(5\,6)$ commute, having disjoint supports, and the eight products $(1\,2)^{\epsilon_1}(3\,4)^{\epsilon_2}(5\,6)^{\epsilon_3}$ with $\epsilon_i \in \lbrace 0, 1 \rbrace$ are distinct (they move different sets of points) and form a group isomorphic to $C_2^3$.
+
+  Now suppose $E \le S_n$ with $n \le 5$ and $E \cong C_2^3$. The orbits of $E$ on $\lbrace 1, \dots, n \rbrace$ have sizes dividing $|E| = 8$ ([[grp.actions.orbit-stabiliser-finite-count]]), hence sizes $1$, $2$ or $4$. Let $O$ be an orbit and $x \in O$. For $y = gx \in O$ the stabiliser is $E_y = g E_x g^{-1} = E_x$, because $E$ is abelian ([[grp.actions.stabilisers-conjugate]]). So $E_x$ fixes every point of $O$, and the homomorphism from $E$ to $\mathrm{Sym}(O)$ given by restriction has $E_x$ in its kernel; its image therefore has order at most $[E : E_x] = |O|$. An element of $E$ that fixes every point of every orbit fixes every point, so it is the identity, so $E$ embeds in the product of these images, and $|E| \le \prod_O |O|$. The orbit sizes are powers of $2$ with sum $n \le 5$; the largest possible product is $4$ (from $4 + 1$ or $2 + 2 + 1$). So $8 \le 4$, a contradiction. Hence the minimal degree of $C_2^3$ is $6$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 694
+  last: 719
+solves: x.grp.permutations.cayley.10
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$,
+    where the orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$,
+    where the orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-is-coset-action
+- grp.cosets.lagrange
+- grp.permutations.eg-cayley-minimal-degrees
+- grp.permutations.landau-function
+- grp.permutations.minimal-degree
+- grp.permutations.order-from-cycle-type
+- tech.compute-order-as-lcm
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$, where
+    the orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
+  related_uses:
+  - '[[grp.permutations.eg-cayley-minimal-degrees]], where the same orbit argument shows that $Q_8$ needs
+    $8$ points; [[grp.permutations.landau-function]], the largest element order in $S_n$; [[grp.actions.transitive-is-coset-action]],
+    which turns a faithful transitive action into a subgroup with trivial core.'

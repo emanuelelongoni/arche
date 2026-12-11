@@ -1,0 +1,14 @@
+id: grp.order.false-translation-invariant-well-order.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $C_2 = \lbrace e, a \rbrace$ with $a^2 = e$. There are two total orders. If $e < a$, multiplying on the right by $a$ gives $a < a^2 = e$, a contradiction. If $a < e$, multiplying by $a$ gives $e = a^2 < a$, a contradiction. So $C_2$ has no right-invariant total order at all, let alone a well-ordering. The witness was found by trying the smallest non-trivial group.
+
+  *Where it fails.* Invariance under right multiplication by $a$ turns $e < a$ into $a < a^2$; in a group with an element of finite order the inequalities climb back to the start. Exercise 18 shows that no non-trivial group has a right-invariant well-ordering, and that a right-invariant total order rules out elements of finite order other than $e$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 550
+  last: 558
+refutes: grp.order.false-translation-invariant-well-order
+references: []

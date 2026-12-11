@@ -1,0 +1,15 @@
+id: grp.abelian.false-every-cyclic-subgroup-is-a-factor.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $C_4 = \langle x \rangle$ and its subgroup $\langle x^2 \rangle$. A complement would have order $2$ and meet $\langle x^2 \rangle$ only in $e$, but $\langle x^2 \rangle$ is the only subgroup of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). This is the smallest witness: in a group of order $1$, $2$ or $3$ every subgroup is trivial or the whole group. A witness with more room is $\langle x^2 \rangle$ in $C_4 \times C_2$, from the pair at the start.
+
+  *Where the argument fails.* At $(\star)$, inside part 1 of the lemma, with $u$ replaced by $x^2$, of order $2$. In $C_4 / \langle x^2 \rangle$ the coset $x \langle x^2 \rangle = \lbrace x, x^3 \rbrace$ has order $2$ and $x^2 \in \langle x^2 \rangle$, but no $c \in \langle x^2 \rangle$ has $c^2 = x^2$, since $e^2 = (x^2)^2 = e$: the step used $x^{2} = e$, which would need $|x|$ to be at most $|x^2|$. Each proof breaks there. In Proof A the coset of order $2$ has only elements of order $4$, so no lift of the right order exists; in Proof B the largest subgroup missing $\langle x^2 \rangle$ is $\lbrace e \rbrace$, and no element of order $2$ lies outside $\langle x^2 \rangle$; in Proof C no $w$ with $w^2 = x^2$ exists in $\langle x^2 \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 412
+  last: 420
+refutes: grp.abelian.false-every-cyclic-subgroup-is-a-factor
+references:
+- grp.foundations.subgroups-of-cyclic

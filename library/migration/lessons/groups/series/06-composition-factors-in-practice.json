@@ -1,0 +1,351 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.composition-factors-in-practice",
+    "title": "Composition factors of the standard groups, and what they do not determine",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.composition-series",
+        "reason": "Every statement is about composition series; that a composition series has no repeated terms and that its length is its number of factors are used throughout."
+      },
+      {
+        "id": "grp.homs.maximal-normal-subgroup",
+        "reason": "A normal subgroup M is a maximal normal subgroup exactly when G/M is simple; so the second term of a composition series is a maximal normal subgroup, which drives the count of series and every proof that a series is unique."
+      },
+      {
+        "id": "grp.series.maximal-normal-subgroup",
+        "reason": "Every non-trivial finite group has a maximal normal subgroup; used in the recursion for the number of series and in the proof that a unique series forces a unique maximal normal subgroup."
+      },
+      {
+        "id": "grp.series.composition-series-through-a-normal-subgroup",
+        "reason": "Proof A for abelian factors refines a series with abelian factors to a composition series, and Proof B of the criterion for a unique series uses that every subnormal subgroup is a term of some composition series."
+      },
+      {
+        "id": "grp.series.jordan-holder",
+        "reason": "The composition factors of a group are read off one composition series, which is legitimate because every composition series has the same factors."
+      },
+      {
+        "id": "grp.series.composition-factors",
+        "reason": "The multiplicities m_S(G) and the composition length l(G) are used in the statements on products and in the exercises."
+      },
+      {
+        "id": "grp.series.length-additive",
+        "reason": "Proof B for abelian factors adds multiplicities along a series; part 3 of Proof A of the counting theorem uses it for the lengths of M x B and A x N; the false statement on groups of equal order uses it for a group of order 60 that is not simple."
+      },
+      {
+        "id": "grp.series.composition-factors-of-products",
+        "reason": "The factors of direct products in Exercises 1, 2 and 13."
+      },
+      {
+        "id": "grp.series.order-from-factors",
+        "reason": "The orders of the factors multiply to the order of the group; used in every identification of factors by arithmetic."
+      },
+      {
+        "id": "grp.series.composition-series-of-cyclic-groups",
+        "reason": "The number of composition series of C_n, used in Exercises 3, 4 and 12 and in the false statement on the number of series."
+      },
+      {
+        "id": "grp.series.abelian-composition-series",
+        "reason": "The composition factors of a finite abelian group; part 1 of the theorem on abelian and dihedral groups restates it, and Proof B starts from it."
+      },
+      {
+        "id": "grp.series.subnormal-closure-properties",
+        "reason": "Proof B of the criterion for a unique series intersects a subnormal subgroup with a term and takes its image in a factor (parts 2 and 4); Exercise 5 (c) uses transitivity (part 1)."
+      },
+      {
+        "id": "grp.homs.simple-abelian",
+        "reason": "A simple abelian group has prime order; used for every abelian factor."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "Both proofs of the theorem on symmetric groups use that A_n is simple for n >= 5."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "Proof A of the theorem on symmetric groups reads the maximal normal subgroup of S_n off the list of its normal subgroups; Exercise 13 uses it to show that the centraliser of A_n in S_n is trivial."
+      },
+      {
+        "id": "grp.permutations.centre-of-sn",
+        "reason": "Proof B of the theorem on symmetric groups uses that the centre of S_n is trivial for n >= 3."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "A subgroup of index 2 is normal, and so contains every square and every element of odd order. A_n is normal in S_n in both proofs of the theorem on symmetric groups; the rotations are normal in D_n in Proof A for abelian pieces and in Exercises 6 (b) and 12; <a> is normal in Dic_3 in Exercise 1 (a); the squares are used in the pair (Case 2) and in Exercises 3 (Dic_3) and 13; and Exercise 14 rules out a subgroup of order 30 of A_5."
+      },
+      {
+        "id": "grp.order.product-of-coprime-lattices",
+        "reason": "Both proofs of the count for a direct product of groups of coprime orders use that every subgroup of such a product is a product of subgroups."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Proof B of the count for C_p^n divides the order of GL_n(F_p) by the order of the triangular group, and the example of the flags in C_2^3 uses |GL_3(F_2)| = 168; Exercise 1 (b) and Exercise 2 find the orders of GL_2(F_2) and GL_2(F_4)."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B of the count for C_p^n counts the complete flags as one orbit of GL_n(F_p)."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "Proof A of the theorem on groups with given small factors reads the groups of order pq off their classification; Exercise 14 uses that a group of order 15 is cyclic."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "The groups with composition factors C_2, C_2, C_3 are the five groups of order 12."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Proof B of the theorem on small factors and Exercise 8 use that Aut(C_p) is the unit group of Z/p, of order p - 1."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Proof B of the theorem on small factors, and Exercises 8 and 14, embed G/C_G(N) in Aut(N) for a normal subgroup N."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Proof B of the theorem on small factors and Exercise 8 conclude that a group which is cyclic modulo a central subgroup is abelian."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "Proof B of the theorem on small factors recognises a group with a normal C_q and a complement C_p as a semidirect product."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "A simple group of order less than 60 is abelian, so of prime order. Used for the minimality of order 60 in the false statement on groups of equal order; in Case 2 of the pair, to see that the maximal normal subgroups of SL_2(F_3) have prime index; in part 2 of Proof A of the theorem on small factors, for the factors of a group of order 12; and in Exercises 1 (b) and 6 (b)."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Proof A for abelian factors identifies a factor of the refined series with a quotient of a subgroup of an old factor."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 4 finds the subgroups of index p through a quotient, and Exercise 11 pulls a composition series of G/N back to G."
+      },
+      {
+        "id": "grp.series.eg-s3-a4-s4",
+        "reason": "The series of S_3, A_4 and S_4, used in the pair, in the theorem on symmetric groups and in several exercises."
+      },
+      {
+        "id": "grp.series.eg-composition-factors-of-standard-groups",
+        "reason": "Lesson 05 lists the normal subgroups of A_5 x C_2, used in the example of the three groups with factors C_2 and A_5, and finds the factors of D_n, which part 3 of the theorem on abelian pieces restates."
+      },
+      {
+        "id": "grp.series.eg-s5",
+        "reason": "The single composition series of S_5, in the example of the three groups with factors C_2 and A_5."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-s4",
+        "reason": "Exercise 7 reads the normal subgroups of A_4 off it."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The witness in Exercise 5 (a)."
+      },
+      {
+        "id": "grp.permutations.an-generated-by-3-cycles",
+        "reason": "Exercise 13 shows that a subgroup of index 2 of S_n x C_2 contains A_n x 1 because it contains every 3-cycle."
+      },
+      {
+        "id": "grp.permutations.aut-of-an",
+        "reason": "Exercise 14 compares its bound on the automorphisms of A_5 with the exact order 120; the Connections section uses it for one half of the groups with factors C_2, A_5."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The example of the three groups with factors C_2 and A_5 (for SL_2(F_5)) and Exercises 2, 8 and 14 recognise a group as the internal direct product of two normal subgroups that meet only in the identity."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "Proof B of the theorem on small factors builds the non-abelian group of order pq as a semidirect product."
+      },
+      {
+        "id": "grp.products.subgroups-of-cp-squared",
+        "reason": "Exercise 4 counts the subgroups of order p of C_p x C_p."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "Exercise 15 splits C_10 as C_2 x C_5."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Proof B of the theorem on small factors uses that the units modulo q form a cyclic group, so they have one subgroup of order p."
+      },
+      {
+        "id": "grp.linear.centre-of-gl",
+        "reason": "The centre of GL_2(F_4) is the group of non-zero scalar matrices, in Exercise 2. For SL_2(F_5) and SL_2(F_4) the lesson also proves directly that a 2 x 2 matrix commuting with the two transvections I + E_12 and I + E_21 is scalar, so it does not rely on the part of this theorem about SL_n."
+      },
+      {
+        "id": "grp.linear.psl-simple",
+        "reason": "PSL_2(F_5) and PSL_2(F_4) are simple, in the example of the three groups and in Exercise 2."
+      },
+      {
+        "id": "grp.sylow.simple-of-order-60",
+        "reason": "A simple group of order 60 is A_5; used to name the factor of SL_2(F_5) and of GL_2(F_4), and in the false statement on groups of equal order."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The minimal witnesses of the false statements on uniqueness and on the number of series run through the groups of order less than 6."
+      },
+      {
+        "id": "grp.classification.order-up-to-15",
+        "reason": "Exercise 6 compares all the groups of each order up to 12; Exercise 3 names the groups of orders 8 and 12."
+      },
+      {
+        "id": "grp.classification.order-18",
+        "reason": "Exercise 6 (b) names the other non-abelian groups of order 18."
+      }
+    ],
+    "techniques": [
+      "tech.take-a-maximal-normal-subgroup",
+      "tech.stabilise-a-flag",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.lift-from-a-quotient",
+      "tech.bezout-on-exponents",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.distinguish-by-an-invariant",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.counting-composition-series",
+        "rel": "generalises",
+        "to": "grp.series.composition-series-of-cyclic-groups",
+        "reason": "The recursion c(G) = sum of c(M) over the maximal normal subgroups M holds in every finite group; for C_n the maximal normal subgroups are the subgroups of prime index, and the recursion becomes Proof B of the count for cyclic groups."
+      },
+      {
+        "from": "grp.series.counting-composition-series",
+        "rel": "same-idea-as",
+        "to": "grp.linear.flag-action",
+        "reason": "The composition series of C_p^n are the complete flags of subspaces of F_p^n, and Proof B counts them as one orbit of GL_n(F_p) with the triangular group as stabiliser."
+      },
+      {
+        "from": "grp.series.composition-factors-of-symmetric-groups",
+        "rel": "uses",
+        "to": "grp.permutations.an-simple",
+        "reason": "A_n is a composition factor of S_n for n >= 5 because it is simple; both proofs of uniqueness use it."
+      },
+      {
+        "from": "grp.series.composition-factors-of-symmetric-groups",
+        "rel": "uses",
+        "to": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "Proof A of uniqueness of the composition series of S_n reads off that A_n is the only proper non-trivial normal subgroup; Proof B avoids it."
+      },
+      {
+        "from": "grp.series.groups-with-given-small-factors",
+        "rel": "illuminates",
+        "to": "grp.classification.order-12",
+        "reason": "The five groups of order 12 are exactly the groups with composition factors C_2, C_2, C_3."
+      },
+      {
+        "from": "grp.series.groups-with-given-small-factors",
+        "rel": "equivalent-to",
+        "to": "grp.sylow.order-pq",
+        "reason": "A group has composition factors C_p, C_q exactly when it has order pq, so part 1 of the theorem is the classification of the groups of order pq; Proof B proves it from the bottom term of a composition series."
+      },
+      {
+        "from": "grp.series.extension-problem",
+        "rel": "illuminates",
+        "to": "grp.extensions.extension",
+        "reason": "Jordan-Hölder reduces the classification of finite groups to the simple groups and to the question of which groups have a given normal subgroup and quotient."
+      },
+      {
+        "from": "grp.series.composition-factors-of-abelian-and-dihedral-groups",
+        "rel": "illuminates",
+        "to": "grp.solvable.solvable-group",
+        "reason": "Part 2 says that a finite group with a subnormal series with abelian factors has only composition factors of prime order, which is one half of the description of finite solvable groups by their composition factors."
+      },
+      {
+        "from": "grp.series.unique-composition-series",
+        "rel": "contrasts-with",
+        "to": "grp.homs.unique-maximal-subgroup",
+        "reason": "A finite group with exactly one maximal subgroup is cyclic of prime power order, but a finite group with exactly one maximal normal subgroup at every step of its composition series need not be cyclic or abelian (S_3, S_5, D_9)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/composition_factors_in_practice.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 changed units and units with an error or gap, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 143,
+      "last": 151,
+      "text": "# Composition factors of the standard groups, and what they do not determine\n\nThroughout, groups are finite unless a unit says otherwise. Series are written downwards, $G = G_0 > G_1 > \\cdots > G_n = 1$, as in [[grp.series.subnormal-subgroup]]. For a finite group $G$ write $c(G)$ for the number of composition series of $G$; $c(1) = 1$, counting the series of length $0$. The composition factors of $G$, its composition length $l(G)$ and the multiplicities $m_S(G)$ are as in [[grp.series.composition-factors]]. $D_n$ is the dihedral group of order $2n$, with $D_1 = C_2$ and $D_2 = V_4$.\n\nLessons 03 and 05 found the composition series of $C_n$, $V_4$, $D_4$, $Q_8$, $D_6$, $S_3$, $A_4$, $S_4$ and $S_5$, and the factors of $GL_2(\\mathbb{F}_3)$ ([[grp.series.eg-s3-a4-s4]], [[grp.series.eg-s5]], [[grp.series.eg-composition-factors-of-standard-groups]], [[x.grp.series.composition-series.02]], [[x.grp.series.jordan-holder.04]]). This lesson does three new things: it counts composition series in general, it says when a group has only one, and it asks which groups share a given list of factors.\n\n## Two cases first"
+    },
+    {
+      "first": 193,
+      "last": 194,
+      "text": "## Statements"
+    },
+    {
+      "first": 263,
+      "last": 264,
+      "text": "## Proofs"
+    },
+    {
+      "first": 419,
+      "last": 420,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 480,
+      "last": 481,
+      "text": "## Exercises"
+    },
+    {
+      "first": 848,
+      "last": 920,
+      "text": "## Techniques in this lesson\n\n**[[tech.take-a-maximal-normal-subgroup]]: choose a maximal normal subgroup and continue inside it.** Here it is turned into a count: the composition series of $G$ are the pairs (maximal normal subgroup $M$, composition series of $M$). Used in Proof A of [[grp.series.counting-composition-series]], in Proof A of [[grp.series.unique-composition-series]], in both proofs for symmetric groups, in the pair, and in Exercises 3, 4, 12 and 13. Where else: [[grp.series.composition-series]] (existence by descent), [[grp.series.jordan-holder]] (the proof through two maximal normal subgroups), [[grp.solvable.solvable-group]].\n\n**[[tech.stabilise-a-flag]]: read the triangular matrices as the stabiliser of a flag.** Used in Proof B of part 2 of [[grp.series.counting-composition-series]], which counts the composition series of $C_p^n$ as the index of the triangular group in $GL_n(\\mathbb{F}_p)$, and in [[grp.series.eg-flags-in-c2-cubed]]. Where else: [[grp.linear.order-of-gl]], [[grp.sylow.sylow-of-gl]], [[grp.linear.bruhat]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: let the group act on a normal subgroup by conjugation and bound the image by the automorphism group.** Used in Proof B of [[grp.series.groups-with-given-small-factors]] (on the bottom term of a composition series), in Exercise 8 (factors $C_p, C_p$) and in Exercise 14 (factors $A_5, A_5$, with the bound $|\\mathrm{Aut}(A_5)| \\le 480$). Where else: [[grp.homs.n-over-c]], [[grp.sylow.order-pq]], [[grp.extensions.burnside-normal-complement]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: two normal subgroups that meet only in the identity commute elementwise.** Used in Exercises 2 and 13 to show that a small normal subgroup centralises a simple one, and in the comparison after the proofs for symmetric groups. Where else: [[grp.products.internal-direct-product]], [[grp.series.minimal-normal-subgroup]], [[grp.sylow.order-pq]].\n\n**[[tech.lift-from-a-quotient]]: solve in $G/N$ and take preimages.** Used in Exercise 4 (the subgroups of index $p$ of $C_{p^2} \\times C_p$, from the quotient by $pG$) and Exercise 11 (the top of a composition series, from $G/N$). Where else: [[grp.homs.correspondence]], [[grp.pgroups.maximal-subgroups]], [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.bezout-on-exponents]]: split an element by a power chosen with the Chinese remainder theorem.** Used in Exercise 10, which proves that the subgroups of a product of groups of coprime orders are products. Where else: [[grp.foundations.commuting-coprime-orders]], [[grp.products.crt]], [[grp.abelian.primary-decomposition]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators, whose orders are constrained.** Used in Exercise 14 to bound $|\\mathrm{Aut}(A_5)|$. Where else: [[grp.homs.aut-of-cyclic]], [[grp.homs.automorphism-group]], [[grp.products.semidirect-isomorphism-criterion]].\n\n**[[tech.distinguish-by-an-invariant]]: separate two groups by something isomorphisms preserve.** Used in the pair (the number of elements of order $2$ in $S_4$ and $SL_2(\\mathbb{F}_3)$), in [[grp.series.eg-three-groups-with-factors-c2-and-a5]] (centres and elements of order $2$) and in Exercise 8 (an element of order $p^2$). Where else: [[grp.classification.order-8]], [[grp.classification.order-12]], [[grp.abelian.finite-structure]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on the standard small groups in turn.** Used for the minimal witnesses of the false statements (of orders $4$, $6$ and $60$) and in Exercises 5 and 6. Where else: [[grp.zoo.counterexamples]], [[grp.permutations.a4-no-subgroup-of-order-6]], [[x.grp.series.composition-series.07]].\n\n**[[tech.tabulate-and-guess]]: compute a run of cases and look for the pattern.** Used in Exercise 12, where the table of $c(D_n)$ for $n \\le 8$ suggests the recursion. Where else: [[grp.pgroups.counting-subgroups]], [[grp.classification.order-up-to-15]], [[x.grp.series.series-and-refinements.15]].\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in [[grp.series.false-count-multiplies-over-direct-products]], which drops the coprimality of part 3 of the counting theorem. Where else: [[grp.cosets.lagrange]], [[grp.abelian.converse-of-lagrange]], [[grp.actions.smallest-prime-index]].\n\nExercises 1, 7, 9 and 15 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** The definitions of composition series and composition factors and the Jordan–Hölder theorem ([[grp.series.composition-series]], [[grp.series.composition-factors]], [[grp.series.jordan-holder]]); additivity of the factors along a normal subgroup ([[grp.series.length-additive]]); and, from other clusters, the simplicity of $A_n$ and the normal subgroups and centre of $S_n$ ([[grp.permutations.an-simple]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.centre-of-sn]]), the order of $GL_n(\\mathbb{F}_p)$ ([[grp.linear.order-of-gl]]), the subgroups of a product of coprime order ([[grp.order.product-of-coprime-lattices]]), and the classification of groups of order $pq$ and $12$ ([[grp.sylow.order-pq]], [[grp.classification.order-12]]).\n- **What it generalises and specialises.** The recursion for $c(G)$ generalises the count for cyclic groups ([[grp.series.composition-series-of-cyclic-groups]]), where the maximal normal subgroups are the subgroups of prime index. The count for $C_p^n$ is the count of complete flags, [[grp.linear.flag-action]] for $q = p$. Part 1 of [[grp.series.groups-with-given-small-factors]] is the classification of groups of order $pq$ restated, since the groups with factors $C_p, C_q$ are exactly the groups of order $pq$; Proof B reproves it without Sylow's theorems.\n- **What it illuminates.** [[grp.series.extension-problem]] is the second half of Hölder's programme; the extension problem itself is studied in [[grp.extensions.extension-problem]]. The five groups of order $12$ are exactly the groups with factors $C_2, C_2, C_3$ ([[grp.classification.order-12]]). Part 2 of [[grp.series.composition-factors-of-abelian-and-dihedral-groups]] is one half of the description of finite solvable groups as the finite groups whose composition factors all have prime order ([[grp.solvable.solvable-group]]).\n- **What it is easily confused with.** A unique maximal normal subgroup at every step does not make a group cyclic ($S_3$, $S_5$, $D_9$), while a unique maximal subgroup does ([[grp.homs.unique-maximal-subgroup]]). Equal factors do not give equal numbers of series, and equal factors with equal numbers of series do not give isomorphic groups; the pair and the false statements give witnesses.\n- **What is stated and not proved here.** It is known that $A_5 \\times C_2$, $S_5$ and $SL_2(\\mathbb{F}_5)$ are, up to isomorphism, all the groups with composition factors $C_2$ and $A_5$. The half with a normal subgroup isomorphic to $A_5$ follows as in Exercise 14 from $\\mathrm{Aut}(A_5) \\cong S_5$ ([[grp.permutations.aut-of-an]]); the half with a central $C_2$ needs a fact about the central extensions of $A_5$ that no unit of the library supplies yet. That $A_8$ and $PSL_3(\\mathbb{F}_4)$ are not isomorphic is used only as a remark. No connection outside group theory was looked for.\n\n## Check record\n\n**Attack.** Two rounds. In round 1 a second agent read the whole lesson, re-derived every proof and solution, and checked every count and list of factors with its own permutation-group code; it found no false claim and no broken proof, and raised the eleven objections below. In round 2 a further agent read the eight units changed in round 1 or carrying an objection of kind `error` or `gap` (Proof B for symmetric groups with the comparison after it, Proof B of the theorem on small factors, the example of the three groups with factors $C_2$ and $A_5$, and Exercises 2, 4, 7, 11 and 12), the `assumes` list, and the round-1 record and Script paragraph as they concern these. It recomputed $c(D_n)$ for $n \\le 16$, $c(C_{p^2} \\times C_p)$ for $p = 5, 7, 11$, the normal subgroups of $GL_2(\\mathbb{F}_4)$, $SL_2(\\mathbb{F}_5)$, $A_5 \\times C_2$, $S_5$ and $S_5 \\times C_2$, and found every round-1 fix present and correct and no false claim or broken proof; it raised the ten objections of round 2, all nits or unclear wording. All twenty-one are answered, so every unit is marked `attacked` and none is disputed.\n\n### Round 1 (attack of the whole lesson)\n\n1. *[x.grp.series.composition-factors-in-practice.07], unclear.* \"Where else\" said that $A_4$ is the smallest group where checking only the top goes wrong, but $\\mathrm{Dic}_3$, also of order $12$, has one maximal normal subgroup and two composition series. **Fixed.** The sentence now names $A_4$ and $\\mathrm{Dic}_3$ as the smallest such groups, says that every group of order less than $12$ with one maximal normal subgroup has one composition series, and says that $A_4$ is the smallest that also has one minimal normal subgroup ($\\mathrm{Dic}_3$ has two). The script now asserts all of this over the $24$ groups of order at most $12$.\n2. *[grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre], comparison paragraph, unclear.* \"Nothing at all lies between $1$ and $S_n$ apart from $A_n$\" is false of subgroups. **Fixed:** \"no normal subgroup lies strictly between $1$ and $S_n$ apart from $A_n$\".\n3. *[grp.series.eg-three-groups-with-factors-c2-and-a5], gap.* The centre of $SL_2(\\mathbb{F}_5)$ was justified by the centre of $GL$, and the centre of a subgroup is not in general its intersection with the centre of the larger group; and $SL_2(\\mathbb{F}_5)/Z = PSL_2(\\mathbb{F}_5)$ depends on how $PSL$ is defined. **Fixed.** The example now proves that a matrix commuting with the two transvections $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ and $\\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$ is scalar, finds the scalar matrices of determinant $1$, and says that $PSL_2$ is the quotient of $SL_2$ by its scalar matrices. The same gap was in [x.grp.series.composition-factors-in-practice.02] (the centre of $SL_2(\\mathbb{F}_4)$), fixed the same way, and the reason for `grp.linear.centre-of-gl` in the front matter is rewritten. The script now asserts that the centraliser of the two transvections in $SL_2(\\mathbb{F}_5)$ is $\\lbrace \\pm I \\rbrace$ and that the centre of $SL_2(\\mathbb{F}_4)$ is trivial.\n4. *[grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-prime-order-factors-and-the-order-formula], [grp.series.unique-composition-series.proof-subnormal-subgroups-form-a-chain], gap (conditional).* Both cite `grp.series.composition-series-through-a-normal-subgroup` for refining a whole subnormal series, and for placing a subnormal subgroup on a composition series. **Answered.** That unit, in lesson 03, states both: every subnormal series of a finite group without repeated terms has a refinement that is a composition series, and every subnormal subgroup is a term of some composition series. Proof A deletes repeated terms before citing it. No change.\n5. *[x.grp.series.composition-factors-in-practice.04], gap.* \"$G/pG$ has order $p^2$ and exponent $p$, so it is $C_p \\times C_p$\" had no reason. **Fixed.** The solution now gives an explicit isomorphism $\\mathbb{Z}/p \\times \\mathbb{Z}/p \\to G/pG$, checking that it is well defined and onto.\n6. *[x.grp.series.composition-factors-in-practice.02], nit.* \"Where else\" said the commutator argument recognises a direct product in Exercise 14, which uses the centraliser instead. **Fixed.** The second place is now the comparison after the proofs for symmetric groups, which the Techniques section already lists.\n7. *[x.grp.series.composition-factors-in-practice.11], nit.* The missing step is free prose but the exercise is marked `rule`. **Fixed.** A **Marking.** paragraph lists the three parts a right answer must contain, so the mark `rule` stands.\n8. *Front matter `assumes`, nit.* Four reasons left out uses. **Fixed:** `grp.sylow.order-pq` now names Exercise 14, `grp.permutations.normal-subgroups-of-sn` Exercise 13, `grp.products.internal-direct-product` the example with $SL_2(\\mathbb{F}_5)$, and `grp.series.subnormal-closure-properties` part 1 in Exercise 5 (c).\n9. *[x.grp.series.composition-factors-in-practice.12], nit.* Part (c) asked for a formula in the factorisation of $n$ and the answer left $c(C_m)$ unevaluated; and the list of dihedral groups with a unique series skipped $D_5$ and $D_7$. **Fixed.** The answer now writes $c(C_m) = k!/(e_1! \\cdots e_r!)$, and the list now begins with $D_p$ for every odd prime $p$, naming $D_5$ and $D_7$.\n10. *[grp.series.groups-with-given-small-factors.proof-act-on-the-bottom-term], nit.* In the case $|N| = p$, \"any element outside $N$, raised to the power $p$ if needed\" did not say why it has order $q$ or $pq$. **Fixed.** The proof now says that its image in $G/N$ has order $q$, so $q$ divides its order, which divides $pq$.\n11. *[grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-add-up-along-the-series], nit.* That the orders $n_i$ multiply to $|G|$ for an arbitrary subnormal series needs a citation that says so. **Answered.** Part 2 of `grp.series.order-from-factors`, in lesson 02, states exactly this for every subnormal series of $G$, repeated terms allowed. No change.\n\nUnits with an objection of kind `gap`: [grp.series.eg-three-groups-with-factors-c2-and-a5] and, by the same gap, [x.grp.series.composition-factors-in-practice.02]; [x.grp.series.composition-factors-in-practice.04]; and, conditionally, the two proofs of objection 4, where the condition was not met.\n\n### Round 2 (second attack: changed units and units with an error or gap)\n\n1. *[grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre], comparison paragraph, unclear.* The paragraph said that Proof A shows that no normal subgroup lies strictly between $1$ and $S_n$ apart from $A_n$, but Proof A takes that list as input, and Proof B's case analysis re-derives it. **Fixed.** The paragraph now says that Proof A takes the full list of normal subgroups as input, and that Proof B's case analysis, which uses maximality only to exclude $M = 1$ and $M = S_n$, re-derives it when applied to any normal subgroup $K \\ne 1$, with the three steps written out; the sentence claiming more for Proof A is removed.\n2. *[same comparison paragraph], nit.* \"Word for word with $2$ replaced by a prime $p$\" was inaccurate: the step \"$g t g^{-1}$ lies in $M$ and is not $e$, so it is $t$\" uses $|M| = 2$. **Fixed.** The paragraph now says the argument holds \"with the last step of the second case replaced as follows\", gives the replacement (why $|M| = p$, why $M$ commutes with $N$, why $G = NM$), and names the step it replaces.\n3. *[grp.series.eg-three-groups-with-factors-c2-and-a5], nit.* The body proved $SL_2(\\mathbb{F}_5)/Z$ simple of order $60$ without saying it is $A_5$, while the `assumes` reason for `grp.sylow.simple-of-order-60` said it names that factor. **Fixed.** The body now says \"so isomorphic to $A_5$ ([[grp.sylow.simple-of-order-60]])\" and names the factors $A_5$ and $C_2$ of the series.\n4. *[grp.series.eg-three-groups-with-factors-c2-and-a5], nit (small gap).* \"It is the only one\" was followed by the list of normal subgroups without the step to uniqueness. **Fixed.** After the list the example now says that the second term of a composition series is a maximal normal subgroup, that $1$ is not one because $Z$ is a normal subgroup other than $1$ and the whole group, so the second term is $Z$, and that the series then ends $Z > 1$.\n5. *Front matter `assumes`, nit.* `grp.series.eg-composition-factors-of-standard-groups` was cited in the body but not listed. **Fixed.** It is listed, with the reason that it gives the normal subgroups of $A_5 \\times C_2$ and the factors of $D_n$.\n6. *Front matter `assumes`, nit.* Three reasons under-listed uses, and `grp.cosets.index-two-normal` was never cited in the body. **Fixed.** The reason for `grp.linear.order-of-gl` now names Exercises 1 (b) and 2 and the example of the flags in $C_2^3$; that for `grp.sylow.no-simple-below-60` names Case 2 of the pair, part 2 of Proof A of the theorem on small factors and Exercises 1 (b) and 6 (b); that for `grp.cosets.index-two-normal` names both proofs for symmetric groups, Proof A for abelian pieces, the pair and Exercises 1, 3, 6, 12, 13 and 14. The unit is now cited in Proof B for symmetric groups (where $A_n$ is used as a normal subgroup) and in Exercise 12 (where $\\langle r \\rangle$ is), and added to the Uses of that proof.\n7. *[grp.series.groups-with-given-small-factors.proof-act-on-the-bottom-term], nit.* Existence of the non-abelian group was asserted inside the branch that starts from a given non-abelian $G$, while the theorem claims existence whenever $p \\mid q - 1$. **Fixed.** A separate paragraph *Existence* now takes $p \\mid q - 1$, finds $r_0$ of order $p$ in the cyclic group of units modulo $q$ ([[grp.abelian.finite-subgroup-of-field-cyclic]], which resolves to the unit planned in the cluster on abelian groups), checks that $a^i \\mapsto a^{i r_0}$ is an automorphism of order $p$, and shows that the semidirect product built from it has order $pq$, a normal $C_q$ with quotient $C_p$, and is not abelian. The uniqueness branch now only fixes $r_0$ and replaces $x$ by a power; it also says why $x' = x^k$ still has order $p$.\n8. *[same proof], nit.* The Uses omitted `grp.series.order-from-factors`, which gives $|G| = pq$. **Fixed.** It is cited at that step and added to the Uses.\n9. *[x.grp.series.composition-factors-in-practice.11], nit, low confidence.* `marking=rule` for a free-prose answer with a checklist. **Answered.** Section 5 of `lessons/FORMAT.md` lists `fill-step` among the forms that a fixed rule can mark, and the **Marking.** paragraph added in round 1 is that rule: three named parts, each present or absent. No change.\n10. *Check record, round-1 entry 1 against the Script paragraph, nit.* Entry 1 said that the script asserts all the claims of the \"Where else\" of Exercise 7 over the $24$ groups of order at most $12$, but the Script paragraph listed only one of them. **Fixed** in the Script paragraph, which now lists what the script asserts: that among the $24$ groups of order at most $12$ exactly $A_4$ and $\\mathrm{Dic}_3$ have one maximal normal subgroup and more than one composition series (so every group of order less than $12$ with one maximal normal subgroup has one series), that $A_4$ has exactly one minimal normal subgroup, and that $\\mathrm{Dic}_3$ has two, of orders $2$ and $3$. Entry 1 is then accurate and is left as it was.\n\nUnits changed in round 2: the Proof B for symmetric groups and the comparison after it; Proof B of the theorem on small factors; the example of the three groups with factors $C_2$ and $A_5$; Exercise 12 (a citation only); the front matter; this record and the Script paragraph. No objection of round 2 was of kind `error` or `gap`; objection 4 was a nit describing a small gap in [grp.series.eg-three-groups-with-factors-c2-and-a5].\n\n**Script.** `checks/composition_factors_in_practice.py` (plain Python, no libraries) builds every group as a permutation group: symmetric, alternating, cyclic and dihedral groups directly, $Q_8$, $SL_2(\\mathbb{F}_3)$, $SL_2(\\mathbb{F}_5)$, $GL_2(\\mathbb{F}_2)$, $GL_2(\\mathbb{F}_4)$ and $SL_2(\\mathbb{F}_4)$ through their action on non-zero vectors, the groups $C_a \\rtimes C_b$ through their regular action, and direct products on disjoint sets of points. It finds normal subgroups as joins of normal closures of elements, maximal normal subgroups by inclusion, and the number of composition series by the recursion of [[grp.series.counting-composition-series]]. For seven groups it also counts, by a second routine, the chains with simple factors built from all normal subgroups; that routine uses the same function for normal subgroups, so it checks the recursion and not that function, which is tested only through the lists of normal subgroups and the counts it reproduces. Units marked `script`, with every concrete claim asserted: the pair (element orders by trace in $SL_2(\\mathbb{F}_3)$, its normal subgroups and three series, the series of $S_4$); the two examples; the false statements on $S_n > A_n > 1$, on uniqueness and cyclicity (with all groups of order less than $6$), on the number of series, and on products; Exercises 1, 2, 3, 6 and 15. In Exercise 6 the search covers every group of order at most $12$ (all $24$, from the classification) and the three non-abelian groups of order $18$; that $D_9$ is least uses, in addition, the argument in the solution that a group of length $3$ and order less than $60$ has order with three prime factors. In Exercise 2 the script checks that $SL_2(\\mathbb{F}_4)$ is simple, non-abelian, of order $60$ and with trivial centre; in the example with $SL_2(\\mathbb{F}_5)$ it checks that the matrices commuting with the two transvections are $\\pm I$; its identification with $A_5$ is cited, not computed.\n\nThe script also checks instances only, which do not earn the mark `script`: the theorem on symmetric and alternating groups for $n \\le 6$; the theorem on abelian pieces for $D_n$ with $n \\le 15$ and for several groups $C_a \\rtimes C_b$ and abelian groups; the counting theorem for $C_p^n$ with $(p, n)$ among $(2, 1), \\dots, (2, 5), (3, 2), (3, 3), (5, 2), (7, 2)$, the ratio $|GL_n(\\mathbb{F}_p)| / |B|$ for five pairs, and the coprime product formula for eight pairs; the equivalence of (a), (b) and (c) of the uniqueness theorem on $32$ groups; the theorem on small factors for seven pairs of primes; Exercise 4 for $p = 2, 3, 5$; Exercise 5 (a), (b), and instances of (c) and (d); Exercise 7 (b), and the claims in its \"Where else\": that among the $24$ groups of order at most $12$ exactly $A_4$ and $\\mathrm{Dic}_3$ have one maximal normal subgroup and more than one composition series, so every group of order less than $12$ with one maximal normal subgroup has one composition series; that $A_4$ has exactly one minimal normal subgroup; and that $\\mathrm{Dic}_3$ has two, of orders $2$ and $3$; Exercise 8 for $p = 2, 3$; Exercise 9 (the witness $S_3$); Exercise 12 for $n \\le 20$, both the recursion and the closed formula; Exercise 13 for $n = 5$; and in Exercise 14 the facts about $A_5$ (element counts, generation by $(1\\,2\\,3\\,4\\,5)$ and $(1\\,2\\,3)$, trivial centre, no element of order $15$). The minimality of order $60$ in [[grp.series.false-same-order-same-composition-factors]] rests on an argument, not on the script, so that unit is marked `attacked` but not `script`."
+    }
+  ],
+  "units": [
+    "grp.series.pair-s4-and-sl2-f3",
+    "grp.series.composition-factors-of-symmetric-groups",
+    "grp.series.composition-factors-of-abelian-and-dihedral-groups",
+    "grp.series.counting-composition-series",
+    "grp.series.unique-composition-series",
+    "grp.series.extension-problem",
+    "grp.series.groups-with-given-small-factors",
+    "grp.series.composition-factors-of-symmetric-groups.proof-normal-subgroups-of-sn",
+    "grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre",
+    "grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-prime-order-factors-and-the-order-formula",
+    "grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-add-up-along-the-series",
+    "grp.series.counting-composition-series.proof-sum-over-maximal-normal-subgroups",
+    "grp.series.counting-composition-series.proof-flags-and-shuffles",
+    "grp.series.unique-composition-series.proof-first-step-is-forced",
+    "grp.series.unique-composition-series.proof-subnormal-subgroups-form-a-chain",
+    "grp.series.groups-with-given-small-factors.proof-order-and-a-normal-subgroup-of-prime-index",
+    "grp.series.groups-with-given-small-factors.proof-act-on-the-bottom-term",
+    "grp.series.eg-flags-in-c2-cubed",
+    "grp.series.eg-three-groups-with-factors-c2-and-a5",
+    "grp.series.false-sn-an-is-always-a-composition-series",
+    "grp.series.false-same-order-same-composition-factors",
+    "grp.series.false-unique-composition-series-implies-cyclic",
+    "grp.series.false-same-factors-same-number-of-series",
+    "grp.series.false-count-multiplies-over-direct-products",
+    "x.grp.series.composition-factors-in-practice.01",
+    "x.grp.series.composition-factors-in-practice.02",
+    "x.grp.series.composition-factors-in-practice.03",
+    "x.grp.series.composition-factors-in-practice.04",
+    "x.grp.series.composition-factors-in-practice.05",
+    "x.grp.series.composition-factors-in-practice.06",
+    "x.grp.series.composition-factors-in-practice.07",
+    "x.grp.series.composition-factors-in-practice.08",
+    "x.grp.series.composition-factors-in-practice.09",
+    "x.grp.series.composition-factors-in-practice.10",
+    "x.grp.series.composition-factors-in-practice.11",
+    "x.grp.series.composition-factors-in-practice.12",
+    "x.grp.series.composition-factors-in-practice.13",
+    "x.grp.series.composition-factors-in-practice.14",
+    "x.grp.series.composition-factors-in-practice.15"
+  ]
+}

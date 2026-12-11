@@ -1,0 +1,29 @@
+id: x.tech.pass-through-a-characteristic-subgroup.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup and a subgroup inside it: the shape of the move. But $P$ is one of possibly several Sylow $p$-subgroups of $N$, so it is a choice and need not be normal in $G$. What does not depend on the choice is that $G$ permutes the Sylow $p$-subgroups of $N$ and that $N$ alone already moves $P$ to each of them.
+
+  Let $g \in G$. Because $N$ is normal, $g P g^{-1} \le g N g^{-1} = N$, and it has the order of $P$, so it is a Sylow $p$-subgroup of $N$. The Sylow $p$-subgroups of $N$ are conjugate in $N$ ([[grp.sylow.conjugacy]]), so $g P g^{-1} = n P n^{-1}$ for some $n \in N$. Then $(n^{-1} g) P (n^{-1} g)^{-1} = P$, that is, $n^{-1} g \in N_G(P)$, and $g = n \cdot n^{-1} g \in N \cdot N_G(P)$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 369
+  last: 384
+solves: x.tech.pass-through-a-characteristic-subgroup.07
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]].'
+references:
+- grp.nilpotent.frattini-nilpotent
+- grp.sylow.conjugacy
+- grp.sylow.frattini-argument
+- tech.frattini-argument
+- tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]].'
+  related_uses:
+  - '[[grp.sylow.frattini-argument]] is this statement; [[grp.nilpotent.frattini-nilpotent]] uses it;
+    [[tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do]] shows why the move
+    of this lesson cannot replace it.'

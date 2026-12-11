@@ -1,0 +1,21 @@
+id: grp.linear.false-triangular-group-always-non-abelian.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $B_2(\mathbb{F}_2) = \lbrace I, u \rbrace$ has order $2$, so it is abelian.
+
+  *It is the only exception.* Let $n \ge 2$. If $F$ has more than two elements, take $a \in F^\ast$ with $a \ne 1$; in the top left corner,
+
+  $$\mathrm{diag}(a, 1)\, E_{12}(1) = \begin{pmatrix} a & a \\ 0 & 1 \end{pmatrix} \ne \begin{pmatrix} a & 1 \\ 0 & 1 \end{pmatrix} = E_{12}(1)\, \mathrm{diag}(a, 1).$$
+
+  If $F = \mathbb{F}_2$ and $n \ge 3$, then $E_{12}(1)E_{23}(1) - E_{23}(1)E_{12}(1) = e_{12}e_{23} - e_{23}e_{12} = e_{13} \ne 0$.
+
+  *Where the argument fails.* The proof [[grp.linear.gl-non-abelian.proof-two-transvections]] uses $E_{21}(1)$, which is lower triangular and so not in $B_n(F)$. Inside $B_2(F)$ the only room for non-commutativity is the diagonal acting on the corner, by multiplication by $a/d$; over $\mathbb{F}_2$ that ratio is always $1$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 399
+  last: 413
+refutes: grp.linear.false-triangular-group-always-non-abelian
+references:
+- grp.linear.gl-non-abelian.proof-two-transvections

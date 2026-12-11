@@ -1,0 +1,36 @@
+id: x.grp.order.order-isomorphism.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) $a\mathbb{Z} + b\mathbb{Z}$ is a subgroup: it contains $0 = a \cdot 0 + b \cdot 0$, and $(ax + by) - (ax' + by') = a(x - x') + b(y - y')$ lies in it. It contains $a\mathbb{Z}$ (take $y = 0$) and $b\mathbb{Z}$ (take $x = 0$), so it is an upper bound. A subgroup containing $a\mathbb{Z}$ and $b\mathbb{Z}$ contains every $ax$ and every $by$, and so every sum $ax + by$; so $a\mathbb{Z} + b\mathbb{Z}$ lies below every upper bound, and it is the supremum. The intersection of two subgroups is a subgroup, it lies in both, and any subgroup lying in both lies in the intersection; so it is the infimum.
+
+  (b) By [[grp.order.subgroups-of-cyclic-as-divisors]], statement 2, $\varphi \colon m \mapsto m\mathbb{Z}$ is an anti-isomorphism from $(\mathbb{N}, \mid)$ to $\operatorname{Sub}(\mathbb{Z})$, so $\varphi^{-1}$ is an anti-isomorphism back. By statement 1′ of [[grp.order.isomorphism-invariants]], the form of statement 1 for anti-isomorphisms, $\varphi^{-1}$ carries the supremum of $\lbrace a\mathbb{Z}, b\mathbb{Z} \rbrace$, which exists by (a), to the infimum of $\lbrace a, b \rbrace$ in $(\mathbb{N}, \mid)$, which therefore exists. Call it $d$; then $\varphi(d) = a\mathbb{Z} + b\mathbb{Z}$. In the same way the infimum $a\mathbb{Z} \cap b\mathbb{Z}$ is carried to the supremum $m$ of $\lbrace a, b \rbrace$, and $m\mathbb{Z} = a\mathbb{Z} \cap b\mathbb{Z}$.
+
+  (c) $d$ is a lower bound of $\lbrace a, b \rbrace$, so $d \mid a$ and $d \mid b$; and every lower bound lies below $d$, so every $c \in \mathbb{N}$ dividing $a$ and $b$ divides $d$. If $a, b$ are not both $0$ then $d \ne 0$, since $0$ divides only $0$. A common divisor $c \in \mathbb{Z}$ has $|c|$ dividing $a$ and $b$, hence dividing $d$, and a divisor of a positive integer is at most it: $c \le |c| \le d$. So $d$ is the largest common divisor, $\gcd(a, b)$. Similarly $a \mid m$ and $b \mid m$, and every common multiple in $\mathbb{N}$ is a multiple of $m$. If $a, b > 0$ then $ab$ is a positive common multiple, so $m \ne 0$, and every positive common multiple is a positive multiple of $m$, hence at least $m$. So $m = \operatorname{lcm}(a, b)$.
+
+  For $a = 12$, $b = 18$: $d = 6$ and $m = 36$. Indeed $12\mathbb{Z} + 18\mathbb{Z}$ contains $18 - 12 = 6$ and lies in $6\mathbb{Z}$, so equals $6\mathbb{Z}$; and $12\mathbb{Z} \cap 18\mathbb{Z} = 36\mathbb{Z}$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 674
+  last: 699
+solves: x.grp.order.order-isomorphism.08
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: the supremum is carried along an anti-isomorphism
+    of posets, where it becomes an infimum.'
+references:
+- grp.foundations.lattice-of-z
+- grp.homs.eg-gcd-and-lcm
+- grp.order.isomorphism-invariants
+- grp.order.lattice
+- grp.order.subgroups-of-cyclic-as-divisors
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: the supremum is carried along an anti-isomorphism
+    of posets, where it becomes an infimum.'
+  related_uses:
+  - The same identities are proved inside the integers in [[grp.foundations.lattice-of-z]] and used with
+    the second isomorphism theorem in [[grp.homs.eg-gcd-and-lcm]]. That every pair has a supremum and
+    an infimum makes $(\mathbb{N}, \mid)$ a lattice ([[grp.order.lattice]]).

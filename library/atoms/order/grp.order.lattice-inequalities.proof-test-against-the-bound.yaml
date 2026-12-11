@@ -1,0 +1,29 @@
+id: grp.order.lattice-inequalities.proof-test-against-the-bound
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the inequalities.**
+
+  *Idea.* To show that a join lies below something, show that each of the two joined elements does; to show that something lies below a meet, show that it lies below each of the two elements met. Every inequality here is a few such tests.
+
+  *Statement 1.* Let $x \le y$. Then $x \wedge z \le x \le y$ and $x \wedge z \le z$, so $x \wedge z$ is a lower bound of $\lbrace y, z \rbrace$, and therefore $x \wedge z \le y \wedge z$. The statement for joins is the dual. For the consequence, apply the first part twice, with (L1) to reorder: $x \wedge y \le x' \wedge y \le x' \wedge y'$, and the same for joins.
+
+  *Statement 2.* $x \wedge y \le x$, and $x \wedge y \le y \le y \vee z$; so $x \wedge y$ lies below both $x$ and $y \vee z$, and hence below their meet $x \wedge (y \vee z)$. The same argument with $y$ and $z$ exchanged gives $x \wedge z \le x \wedge (y \vee z)$. So $x \wedge (y \vee z)$ is an upper bound of $x \wedge y$ and $x \wedge z$, and lies above their join. The second inequality is the first in the dual lattice $L^{\mathrm{op}}$, where $\le$ is reversed and $\wedge$ and $\vee$ exchange places.
+
+  *Statement 3.* Let $x \le z$. Then $x \le x \vee y$ and $x \le z$, so $x \le (x \vee y) \wedge z$. Also $y \wedge z \le y \le x \vee y$ and $y \wedge z \le z$, so $y \wedge z \le (x \vee y) \wedge z$. So $(x \vee y) \wedge z$ is an upper bound of $x$ and $y \wedge z$, and lies above their join $x \vee (y \wedge z)$. (Statement 3 also follows from the second inequality of statement 2: $x \le z$ gives $x \vee z = z$ by [[grp.order.lattice]], so the right side $(x \vee y) \wedge (x \vee z)$ is $(x \vee y) \wedge z$.) $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 250
+  last: 263
+cited_uses:
+- atom: grp.order.lattice
+  citation: '[[grp.order.lattice]].'
+legacy_target: grp.order.lattice-inequalities
+references:
+- grp.order.lattice
+annotations:
+  uses_note:
+  - '[[grp.order.lattice]].'
+  packaging:
+  - Direct.

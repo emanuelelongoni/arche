@@ -1,0 +1,19 @@
+id: grp.cosets.eg-classes-of-small-groups
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the conjugacy classes of four small groups).**
+
+  - $S_3$: three classes, $\lbrace e \rbrace$, the three transpositions $\lbrace (1\,2), (1\,3), (2\,3) \rbrace$, and the two 3-cycles $\lbrace (1\,2\,3), (1\,3\,2) \rbrace$. Sizes $1, 3, 2$.
+  - $D_4$, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$ as in the pair: five classes, $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$. Sizes $1, 1, 2, 2, 2$. The two reflection classes are the two diagonals ($s = (2\,4)$, $r^2 s = (1\,3)$) and the two lines through midpoints of opposite edges ($rs = (1\,2)(3\,4)$, $r^3 s = (1\,4)(2\,3)$): no symmetry of the square carries a diagonal to a line through edge midpoints.
+  - $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, with $i^2 = j^2 = k^2 = -1$ and $ij = k$, $jk = i$, $ki = j$: five classes, $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$, $\lbrace k, -k \rbrace$. Sizes $1, 1, 2, 2, 2$, the same as $D_4$.
+  - $A_4$: four classes, $\lbrace e \rbrace$; the three products of two disjoint transpositions; $\lbrace (1\,2\,3), (1\,3\,4), (1\,4\,2), (2\,4\,3) \rbrace$; and $\lbrace (1\,3\,2), (1\,4\,3), (1\,2\,4), (2\,3\,4) \rbrace$. Sizes $1, 3, 4, 4$. The eight 3-cycles, which form one class in $S_4$, split into two classes in $A_4$, and each 3-cycle lies in the class opposite to its inverse.
+
+  The one-element classes are those of $e$ and, in $D_4$ and $Q_8$, of $r^2$ and of $-1$: these are the elements that commute with everything ([[grp.cosets.class-of-central-element]]). The script computes every class by conjugating by every element.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 374
+  last: 383
+references:
+- grp.cosets.class-of-central-element

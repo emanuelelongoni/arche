@@ -1,0 +1,39 @@
+id: x.grp.nilpotent.central-series.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) If $Z_i \ne Z_{i+1}$ then $Z_i$ is a proper subgroup of $Z_{i+1}$, so $\lvert Z_{i+1} \rvert \ge 2 \lvert Z_i \rvert$ by Lagrange's theorem. Since $\lvert Z_i \rvert \le \lvert G \rvert$, there are at most $\log_2 \lvert G \rvert$ such steps, so $Z_k = Z_{k+1}$ for some $k$, and then $Z_i = Z_k$ for all $i \ge k$ by stalling ([[grp.nilpotent.upper-central-series]], part 4). The same argument, with orders halving at least at each strict step, works for the lower series ([[grp.nilpotent.lower-central-series]], part 3).
+
+  (b) $Z(G/Z_k) = Z_{k+1}/Z_k = Z_k/Z_k$, which is trivial.
+
+  (c) $[\gamma_l, G] = \gamma_{l+1} = \gamma_l$. In $\bar G = G/\gamma_l$, $\gamma_l(\bar G) = \gamma_l \gamma_l / \gamma_l$ is trivial ([[grp.nilpotent.series-terms-characteristic]], part 3), so $Z_{l-1}(\bar G) = \bar G$ by statement 2 of [[grp.nilpotent.central-series]].
+
+  (d) If $Z_\infty = G$ then $Z_c = G$ for some $c$, so $\gamma_{c+1} = 1$ by statement 2 of the theorem, and $\gamma_\infty = \gamma_{\max(l, c+1)} \le \gamma_{c+1} = 1$. Conversely, if $\gamma_\infty = \gamma_l = 1$ then $Z_{l-1} = G$, so $Z_\infty = G$.
+
+  (e) Part (a) can fail: the lower series of the infinite dihedral group, and the upper series of $\bigoplus_k D_{2^k}$, never stop changing ([[grp.nilpotent.eg-series-that-never-stop]]). Only (a) uses finiteness. The proof of (b) uses only an index $k$ with $Z_k = Z_{k+1}$, so it holds whenever the upper series stops changing. The proof of (c) uses only an index $l$ with $\gamma_l = \gamma_{l+1}$, and part 3 of [[grp.nilpotent.series-terms-characteristic]] and statement 2 of [[grp.nilpotent.central-series]], which hold for all groups; so it holds whenever the lower series stops changing. The proof of (d) uses both indices $k$ and $l$ and statement 2, so it holds whenever both series stop changing. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 783
+  last: 810
+solves: x.grp.nilpotent.central-series.15
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]].'
+references:
+- grp.nilpotent.central-series
+- grp.nilpotent.eg-series-that-never-stop
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.series-terms-characteristic
+- grp.nilpotent.upper-central-series
+- grp.solvable.derived-series
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]].'
+  related_uses:
+  - The same stabilisation defines the last term of the derived series of a finite group, which is $1$
+    exactly when the group is solvable ([[grp.solvable.derived-series]]). The nilpotent residual is the
+    least normal subgroup with a quotient whose upper series reaches it; it reappears beside the Fitting
+    subgroup ([[grp.nilpotent.fitting-subgroup]]).

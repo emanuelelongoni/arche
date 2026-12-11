@@ -1,0 +1,19 @@
+id: grp.extensions.character-values
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (the values of a character).** Let $(V, \rho)$ be a representation of $G$ with character $\chi$ and degree $d = \chi(e)$, and let $g \in G$ have order $n$.
+
+  1. $V$ has a basis of eigenvectors of $\rho(g)$, and every eigenvalue $\lambda$ of $\rho(g)$ satisfies $\lambda^n = 1$. So $\chi(g)$ is a sum of $d$ complex numbers, each an $n$-th root of unity.
+  2. $\chi(g^{-1}) = \overline{\chi(g)}$.
+  3. $|\chi(g)| \le d$, and $|\chi(g)| = d$ if and only if $\rho(g)$ is a scalar: $\rho(g) = \lambda\,\mathrm{id}$ for some $\lambda \in \mathbb{C}$.
+  4. $\chi(g) = d$ if and only if $\rho(g) = \mathrm{id}$, that is, $g \in \ker \rho$.
+
+  Part 1 uses that $G$ is finite (only that $g$ has finite order) and that the field is $\mathbb{C}$. In part 3 the conclusion is that $g$ acts as a scalar, not that $g = e$ ([[grp.extensions.false-full-value-only-at-identity]]).
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 234
+  last: 243
+references:
+- grp.extensions.false-full-value-only-at-identity

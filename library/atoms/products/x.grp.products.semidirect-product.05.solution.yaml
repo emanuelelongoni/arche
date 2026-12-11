@@ -1,0 +1,42 @@
+id: x.grp.products.semidirect-product.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True. (e) False.
+
+  The key observation: the pair $(a, b)$ records the map $f_{a,b} : x \mapsto ax + b$ of $\mathbb{R}$, and $f_{a, b} \circ f_{c, d}(x) = a(cx + d) + b = (ac)x + (ad + b)$, which is $f_{(a,b)(c,d)}$. Different pairs give different maps (the map determines $b = f(0)$ and $a = f(1) - f(0)$), so the multiplication is composition of maps in disguise, and it is associative.
+
+  (a) $(1, 0)$ is a two-sided identity: $(1, 0)(c, d) = (c, d)$ and $(c, d)(1, 0) = (c, c \cdot 0 + d) = (c, d)$. But for any $b$, $(0, b)(c, d) = (0, b)$ has first coordinate $0 \ne 1$, so $(0, b)$ has no inverse. So $\mathbb{R} \times \mathbb{R}$ is a monoid, not a group; its invertible elements are exactly the pairs with $a \ne 0$.
+
+  (b) If $a, c \ne 0$ then $ac \ne 0$, so $\mathbb{R}^\times \times \mathbb{R}$ is closed. It contains $(1, 0)$, and associativity was shown above. The inverse of $(a, b)$ is $(a^{-1}, -a^{-1} b)$: $(a, b)(a^{-1}, -a^{-1}b) = (1, -b + b) = (1, 0)$ and $(a^{-1}, -a^{-1}b)(a, b) = (1, a^{-1} b - a^{-1} b) = (1, 0)$.
+
+  (c) The rule is not the componentwise rule $(ac, b + d)$, so it is not the direct product. Nor is it isomorphic to $\mathbb{R}^\times \times \mathbb{R}$, which is abelian: here $(2, 0)(1, 1) = (2, 2)$ while $(1, 1)(2, 0) = (2, 1)$.
+
+  (d) Write the pair the other way round. Let $\varphi : \mathbb{R}^\times \to \operatorname{Aut}(\mathbb{R})$ send $a$ to multiplication by $a$, an automorphism of the additive group; $\varphi_{ac} = \varphi_a \circ \varphi_c$, so $\varphi$ is a homomorphism. In $\mathbb{R} \rtimes_\varphi \mathbb{R}^\times$ the product is $(b, a)(d, c) = (b + ad,\ ac)$. The map $(b, a) \mapsto (a, b)$ is a bijection onto $\mathbb{R}^\times \times \mathbb{R}$ and sends this product to $(ac, ad + b) = (a, b)(c, d)$. So the group of (b) is isomorphic to $\mathbb{R} \rtimes_\varphi \mathbb{R}^\times$, with $\widehat{N}$ going to $T$ and $\widehat{H}$ to $A$. In particular $T$ is normal, as [[grp.products.semidirect-structure]] says; directly, $(a, b)(1, x)(a, b)^{-1} = (1, ax)$. The only thing that hides the semidirect product is the order of the coordinates: the acting coordinate is written first.
+
+  (e) $(1, 1)(a, 0)(1, 1)^{-1} = (a, 1)(1, -1) = (a, 1 - a)$, which is not in $A$ when $a \ne 1$. So $A$ is not normal, and by [[grp.products.semidirect-direct-iff-trivial-action]] it could not be, since the action of $A$ on $T$ is not trivial.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 671
+  last: 702
+solves: x.grp.products.semidirect-product.05
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]]: reading the pairs as maps $x \mapsto ax + b$ gives
+    associativity at once.'
+references:
+- grp.foundations.units-of-a-monoid
+- grp.linear.affine-group-of-the-line
+- grp.products.affine-group
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-structure
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]]: reading the pairs as maps $x \mapsto ax + b$ gives associativity
+    at once.'
+  related_uses:
+  - This is the affine group of the real line ([[grp.products.affine-group]], [[grp.linear.affine-group-of-the-line]]);
+    over $\mathbb{Z}/5$ it is Case 2 of the pair. The monoid of (a) is an instance of a monoid whose units
+    form a group ([[grp.foundations.units-of-a-monoid]]).

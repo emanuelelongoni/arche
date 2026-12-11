@@ -1,0 +1,26 @@
+id: x.grp.linear.projective-line.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (6).
+
+  $\langle \delta^{-1} u_1 + u_2 \rangle = \langle u_1 + u_2 \rangle$ would need $\delta^{-1} u_1 + u_2 = \mu(u_1 + u_2)$ for some $\mu$; comparing coefficients in the basis $u_1, u_2$ gives $\mu = 1$ and $\delta^{-1} = 1$. So the step holds only when $\det A = 1$ already. Step (4) is correct: $A' = A D$ where $D$ multiplies $v_1$ by $\delta^{-1}$ and fixes $v_2$, and $\det D = \delta^{-1}$.
+
+  Rescaling both $u_1$ and $u_2$ by $\mu$ would keep $M_3$ and multiply the determinant by $\mu^2$; that brings it to $1$ exactly when $\delta$ is a square, which is the test of [[grp.linear.psl2-two-transitive]]. The conclusion is false for every odd $q$ ([[grp.linear.false-psl2-three-transitive]]).
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 754
+  last: 780
+solves: x.grp.linear.projective-line.13
+techniques: []
+references:
+- grp.linear.false-psl2-three-transitive
+- grp.linear.psl2-two-transitive
+- grp.linear.sl-two-transitive-on-points
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the requirement that the third line be kept.
+  related_uses:
+  - The same rescaling does work when only two points are prescribed, and gives $2$-transitivity of $SL_n(F)$
+    ([[grp.linear.sl-two-transitive-on-points]]); Exercise 14 orders the correct argument.

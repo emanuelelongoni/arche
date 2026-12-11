@@ -1,0 +1,15 @@
+id: grp.free.false-free-on-image-of-a-non-injective-map.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $X = \lbrace x \rbrace$, $G = \mathbb{Z} \times C_2$ with $C_2 = \lbrace 0, 1 \rbrace$ (additive), and $i(x) = (1, 0)$. For any group $H$ and $h \in H$, the map $(m, c) \mapsto h^m$ is a homomorphism (project onto $\mathbb{Z}$, then $m \mapsto h^m$) sending $(1, 0)$ to $h$; so every map extends. But not uniquely: for $H = C_2$ and $h = 0$, both $(m, c) \mapsto 0$ and $(m, c) \mapsto c$ are homomorphisms sending $(1, 0)$ to $0$, and they differ at $(0, 1)$. And $G$ is not free on $X$, nor on the one-element set $i(X)$: by [[grp.free.free-group-unique]] it would be isomorphic to $F(x) \cong \mathbb{Z}$, which has no element of order $2$, while $(0, 1)$ has order $2$.
+
+  *Where it fails.* In statement 1 of [[grp.free.free-group-unique]], injectivity of $i$ uses only existence, and indeed $i$ is injective here; generation uses uniqueness, and here $i(X)$ generates only $\mathbb{Z} \times \lbrace 0 \rbrace$. With "and $i(X)$ generates $G$" added, existence alone would suffice.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 464
+  last: 474
+refutes: grp.free.false-free-on-image-of-a-non-injective-map
+references:
+- grp.free.free-group-unique

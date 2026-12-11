@@ -1,0 +1,49 @@
+id: x.grp.actions.n-factorial.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  *First solution.* The only prime dividing $|G| = p^k$ is $p$, so $p$ is the smallest prime dividing $|G|$, and [[grp.actions.smallest-prime-index]] says that a subgroup of index $p$ is normal.
+
+  *Second solution, from the action alone.* Let $H$ have index $p$ and let $G$ act on the $p$ left cosets of $H$. This gives a homomorphism $G \to S_p$ whose kernel $N$ is contained in $H$ ([[grp.actions.n-factorial]], part 1). The index $[G : N]$ divides $|G| = p^k$, so it is a power of $p$, and it divides $p!$ by part 2. Now $p^2$ does not divide $p! = p \cdot (p-1)!$, because the prime $p$ divides none of the factors $1, 2, \dots, p-1$ and hence does not divide $(p-1)!$. So $[G : N]$ is $1$ or $p$. Since $N \le H$, $[G : N] \ge [G : H] = p$. Hence $[G : N] = p = [G : H]$, so $|N| = |H|$; together with $N \le H$ this gives $N = H$. So $H$ is the kernel of a homomorphism, and is normal.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 502
+  last: 517
+solves: x.grp.actions.n-factorial.04
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first solution. [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
+    and [[tech.compare-sizes-to-force-equality]] (an inclusion $N \le H$ between sets of equal size) in
+    the second.'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first solution. [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
+    and [[tech.compare-sizes-to-force-equality]] (an inclusion $N \le H$ between sets of equal size) in
+    the second.'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first solution. [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
+    and [[tech.compare-sizes-to-force-equality]] (an inclusion $N \le H$ between sets of equal size) in
+    the second.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first solution. [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
+    and [[tech.compare-sizes-to-force-equality]] (an inclusion $N \le H$ between sets of equal size) in
+    the second.'
+references:
+- grp.actions.n-factorial
+- grp.actions.smallest-prime-index
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.normalisers-grow
+- tech.act-on-cosets
+- tech.compare-sizes-to-force-equality
+- tech.show-normal-as-a-kernel
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]] in the first solution. [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
+    and [[tech.compare-sizes-to-force-equality]] (an inclusion $N \le H$ between sets of equal size) in
+    the second.'
+  related_uses:
+  - 'This is half of [[grp.pgroups.maximal-subgroups]]; the other half is that a maximal subgroup of a
+    group of order $p^k$ has index $p$. A different proof goes through [[grp.pgroups.normalisers-grow]]:
+    the normaliser of $H$ is larger than $H$, and nothing lies strictly between a subgroup of index $p$
+    and $G$.'

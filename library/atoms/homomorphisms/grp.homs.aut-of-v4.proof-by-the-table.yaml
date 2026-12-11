@@ -1,0 +1,32 @@
+id: grp.homs.aut-of-v4.proof-by-the-table
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on $\operatorname{Aut}(V_4)$: check the table.**
+
+  *Idea.* The multiplication of $V_4$ is described entirely by "equal non-identity elements multiply to $e$; two different ones multiply to the third". A permutation of $a, b, c$ preserves that description.
+
+  *Every permutation gives an automorphism.* Let $\pi$ be a permutation of $\lbrace a, b, c \rbrace$ and put $\pi(e) = e$; then $\pi$ is a bijection of $V_4$. Let $x, y \in V_4$. If $x = e$ then $\pi(xy) = \pi(y) = \pi(x)\pi(y)$, and likewise if $y = e$. If $x = y \ne e$ then $xy = e$, and $\pi(x)\pi(x) = e$ because $\pi(x)$ is a non-identity element and those have order $2$. If $x \ne y$ and neither is $e$, then $xy = z$, the third non-identity element; $\pi(x)$ and $\pi(y)$ are two different non-identity elements, so their product is the third one, which is $\pi(z)$ because $\pi$ is a bijection of $\lbrace a, b, c \rbrace$. In every case $\pi(xy) = \pi(x)\pi(y)$.
+
+  *Every automorphism arises once.* An automorphism $f$ fixes $e$ and is a bijection, so it permutes $\lbrace a, b, c \rbrace$, and $f$ is the extension of that permutation. Different permutations give different maps.
+
+  *The isomorphism.* Let $\rho(f)$ be the restriction of $f$ to $\lbrace a, b, c \rbrace$. Then $\rho(fg) = \rho(f)\rho(g)$, since both sides send $x$ to $f(g(x))$. By the two previous paragraphs $\rho$ is a bijection onto the symmetric group on $\lbrace a, b, c \rbrace$, which is a copy of $S_3$. $V_4$ is abelian, so $\operatorname{Inn}(V_4)$ is trivial by [[grp.homs.inn-not-cyclic]]. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 356
+  last: 369
+cited_uses:
+- atom: grp.homs.inn-not-cyclic
+  citation: '[[grp.zoo.v4]], [[grp.homs.inn-not-cyclic]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.v4]], [[grp.homs.inn-not-cyclic]].'
+legacy_target: grp.homs.aut-of-v4
+references:
+- grp.homs.inn-not-cyclic
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.zoo.v4]], [[grp.homs.inn-not-cyclic]].'
+  packaging:
+  - 'Direct: a check of cases.'

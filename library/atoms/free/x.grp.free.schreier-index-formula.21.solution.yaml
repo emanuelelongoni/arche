@@ -1,0 +1,49 @@
+id: x.grp.free.schreier-index-formula.21.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $M = E \cap K$. Its index in $G$ is at most $6k$ ([[grp.cosets.poincare]]), so the indices $i = [E : M]$ and $j = [K : M]$ are finite, and
+
+  $$[G : M] = k\,i = 6\,j$$
+
+  ([[grp.cosets.index-multiplicative]]). $M$ has index $j$ in $K$, which is free of rank $2$; so $M$ is free of rank $j + 1$ ([[grp.free.schreier-index-formula]]). $M$ has index $i$ in the free group $E$. If the rank $r$ of $E$ were infinite, $M$ would have infinite rank (statement 2 of the index formula); so $r$ is finite and $M$ has rank $i(r - 1) + 1$. A free group has one rank ([[grp.free.rank]]), so
+
+  $$j = i\,(r - 1) .$$
+
+  Then $k\,i = 6\,j = 6\,i\,(r-1)$, and $k = 6(r - 1)$. So $6$ divides $k$ and $r = k/6 + 1$.
+
+  *An example.* $G = C_2 \ast C_3$, which is isomorphic to $PSL_2(\mathbb{Z})$ ([[grp.free.psl2z-is-free-product]]), has a normal subgroup of index $6$ that is free of rank $2$ ([[x.grp.free.ping-pong.16]]). So every free subgroup of finite index in $PSL_2(\mathbb{Z})$ has index divisible by $6$, the free subgroups of index $6$ have rank $2$, and those of index $12$ have rank $3$. A subgroup of $C_2 \ast C_3$ with no element of finite order other than $e$ is free ([[x.grp.free.nielsen-schreier.20]]), so this describes all the subgroups of finite index of $PSL_2(\mathbb{Z})$ without elements of finite order.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1395
+  last: 1418
+solves: x.grp.free.schreier-index-formula.21
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]] makes the intersection available. Then the index
+    of $E \cap K$ in $G$, and the rank of $E \cap K$, are each computed through $E$ and through $K$; this
+    is in the spirit of [[tech.count-two-ways]], with an index and a rank in place of a finite set.'
+- atom: tech.count-two-ways
+  citation: '[[tech.bound-the-index-of-an-intersection]] makes the intersection available. Then the index
+    of $E \cap K$ in $G$, and the rank of $E \cap K$, are each computed through $E$ and through $K$; this
+    is in the spirit of [[tech.count-two-ways]], with an index and a rank in place of a finite set.'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.poincare
+- grp.free.psl2z-is-free-product
+- grp.free.rank
+- grp.free.sanov-subgroup
+- grp.free.schreier-index-formula
+- tech.bound-the-index-of-an-intersection
+- tech.count-two-ways
+- x.grp.free.nielsen-schreier.20
+- x.grp.free.ping-pong.16
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]] makes the intersection available. Then the index of $E
+    \cap K$ in $G$, and the rank of $E \cap K$, are each computed through $E$ and through $K$; this is
+    in the spirit of [[tech.count-two-ways]], with an index and a rank in place of a finite set.'
+  related_uses:
+  - Exercise 13(b), the same comparison for a group that is itself free; [[grp.cosets.index-multiplicative]];
+    [[grp.free.sanov-subgroup]], a free group of rank $2$ made of integer matrices of determinant $1$.

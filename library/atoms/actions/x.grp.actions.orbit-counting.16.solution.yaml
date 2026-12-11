@@ -1,0 +1,42 @@
+id: x.grp.actions.orbit-counting.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Write $f(g)$ for the number of points fixed by $g$, and $r$ for the number of orbits of $G$ on $X \times X$. By [[grp.actions.orbit-counting]] and [[grp.actions.orbits-on-pairs]],
+
+  $$\sum_{g \in G} f(g) = |G|, \qquad \sum_{g \in G} f(g)^2 = r|G|, \qquad r \ge 2 .$$
+
+  Consider the sum
+
+  $$S = \sum_{g \in G} \big( f(g) - 1 \big) \big( f(g) - n \big) = \sum_g f(g)^2 - (n + 1) \sum_g f(g) + n |G| = |G| \big( r - (n + 1) + n \big) = (r - 1)|G| .$$
+
+  Now bound each term. If $g$ fixes at least one point, then $1 \le f(g) \le n$, so the first factor is at least $0$ and the second at most $0$: the term is at most $0$. If $g$ fixes no point, the term is $(-1)(-n) = n$. So, with $D$ the number of elements fixing no point,
+
+  $$(r - 1)|G| = S \le nD ,$$
+
+  and $D \ge (r - 1)|G| / n \ge |G| / n$, since $r \ge 2$. $\blacksquare$
+
+  *Equality.* $D = |G|/n$ holds exactly when both inequalities are equalities: $r = 2$, that is, $G$ is transitive on ordered pairs of distinct points; and every element with a fixed point fixes exactly $1$ or exactly $n$ points. $A_4$ on four points is an example: $r = 2$ (Exercise 7(b)), every element other than $e$ fixes $0$ or $1$ point, and $D = 3 = 12 / 4$. So is the group of maps $x \mapsto ax + b$ on $\mathbb{F}_5$, with $D = 4 = 20/5$. For $S_4$ on four points the bound is $24/4 = 6$, while $D = 9$ ([[grp.actions.eg-s4-and-a4-class-by-class]]).
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 851
+  last: 878
+solves: x.grp.actions.orbit-counting.16
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.derangement-exists
+- grp.actions.eg-s4-and-a4-class-by-class
+- grp.actions.false-orbits-on-pairs-is-a-square
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - Combining the first two moments of $f$ in one sum with a known sign is the method of [[grp.actions.false-orbits-on-pairs-is-a-square]],
+    where the sign of a variance gives a bound; Exercise 15 finds $D$ exactly under a stronger hypothesis;
+    [[grp.actions.derangement-exists]] is the case $D \ge 1$.

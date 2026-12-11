@@ -1,0 +1,49 @@
+id: grp.homs.quotient-of-product.proof-map-on-cosets
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Second proof: the map on cosets, checked by hand.**
+
+  *Idea.* The same isomorphism, with each thing the first isomorphism theorem supplied now verified directly.
+
+  Write $P = H_1 \times H_2$ and $N = N_1 \times N_2$.
+
+  *$N$ is a normal subgroup.* It contains $(e, e)$ and is closed under products and inverses, because each of these is computed coordinate by coordinate and $N_1$, $N_2$ are subgroups. For $(h_1, h_2) \in P$ and $(n_1, n_2) \in N$, the conjugate $(h_1, h_2)(n_1, n_2)(h_1, h_2)^{-1} = (h_1 n_1 h_1^{-1},\ h_2 n_2 h_2^{-1})$ lies in $N$, because $N_1$ and $N_2$ are normal ([[grp.cosets.normal-subgroup]]).
+
+  *The rule is well defined and injective.* For pairs $(h_1, h_2)$ and $(h_1', h_2')$,
+
+  $$(h_1, h_2)N = (h_1', h_2')N \iff (h_1^{-1} h_1',\ h_2^{-1} h_2') \in N_1 \times N_2 \iff h_1 N_1 = h_1' N_1 \ \text{and}\ h_2 N_2 = h_2' N_2 ,$$
+
+  by [[grp.cosets.coset-equality]] in $P$ and then in $H_1$ and $H_2$. Read from left to right, this says that $\Phi\big((h_1, h_2)N\big) = (h_1 N_1, h_2 N_2)$ does not depend on the pair chosen to name the coset ([[tech.check-well-definedness]]). Read from right to left, it says that $\Phi$ is injective.
+
+  *$\Phi$ is a homomorphism and is surjective.* $\Phi\big((h_1, h_2)N \cdot (h_1', h_2')N\big) = \Phi\big((h_1 h_1', h_2 h_2')N\big) = (h_1 h_1' N_1, h_2 h_2' N_2) = \Phi\big((h_1, h_2)N\big)\, \Phi\big((h_1', h_2')N\big)$, and $(h_1 N_1, h_2 N_2) = \Phi\big((h_1, h_2)N\big)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 353
+  last: 374
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
+legacy_target: grp.homs.quotient-of-product
+references:
+- grp.cosets.coset-equality
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.products.direct-product
+- tech.check-well-definedness
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  packaging:
+  - Direct.

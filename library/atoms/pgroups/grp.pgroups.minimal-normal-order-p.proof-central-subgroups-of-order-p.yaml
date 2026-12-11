@@ -1,0 +1,45 @@
+id: grp.pgroups.minimal-normal-order-p.proof-central-subgroups-of-order-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on minimal normal subgroups.**
+
+  *Idea.* A subgroup of order $p$ of the centre is normal and has no room inside it. Conversely, a minimal normal subgroup meets the centre, and a central element of order $p$ inside it generates a normal subgroup, which by minimality is all of it.
+
+  *Statement 1, one direction.* Let $M \le Z(G)$ with $|M| = p$. For $m \in M$ and $g \in G$ we have $g m g^{-1} = m$, so $M$ is normal. By Lagrange's theorem its only subgroups are $1$ and $M$, so the only normal subgroups of $G$ inside $M$ are $1$ and $M$. So $M$ is minimal normal.
+
+  *Statement 1, the other direction.* Let $M$ be a minimal normal subgroup. By [[grp.pgroups.normal-meets-centre]] there is $w \in M \cap Z(G)$ with $w \ne e$. Its order is $p^k$ with $k \ge 1$, so $z = w^{p^{k-1}}$ has order $p$, and $z$ lies in the subgroup $M \cap Z(G)$. The subgroup $\langle z \rangle$ is central, hence normal in $G$, it is not trivial, and it lies in $M$. By minimality, $M = \langle z \rangle$: a subgroup of order $p$ of $Z(G)$.
+
+  *Statement 2.* Let $N \ne 1$ be normal. As in the last paragraph, $N \cap Z(G)$ contains an element $z$ of order $p$, and $\langle z \rangle$ is a subgroup of order $p$ of $Z(G)$ inside $N$. By statement 1 it is minimal normal.
+
+  *Statement 3.* $Z(G) \ne 1$ by [[grp.pgroups.centre-nontrivial]], so its order is a power of $p$ greater than $1$, and a cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]). So $Z(G)$ has exactly one subgroup of order $p$, and by statement 1 that subgroup is the only minimal normal subgroup of $G$. By statement 2, every normal subgroup $N \ne 1$ contains a minimal normal subgroup, which can only be this one. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 243
+  last: 258
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.centre-nontrivial]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.centre-nontrivial]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.centre-nontrivial]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.centre-nontrivial]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.minimal-normal-order-p
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.normal-meets-centre
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.centre-nontrivial]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, in three parts.

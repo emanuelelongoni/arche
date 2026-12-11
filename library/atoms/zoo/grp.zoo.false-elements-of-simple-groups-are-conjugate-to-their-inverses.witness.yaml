@@ -1,0 +1,15 @@
+id: grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $t$ in $PSL_2(\mathbb{F}_7)$. By [[grp.zoo.psl2-f7-classes-and-simplicity]] the elements of order $7$ form two classes, and $t$ and $t^{-1}$ lie in different ones.
+
+  *Where the argument fails.* Conjugating $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ to its inverse in $SL_2(F)$ needs a matrix $\begin{pmatrix} \alpha & \beta \\ 0 & -\alpha \end{pmatrix}$ of determinant $-\alpha^2 = 1$, that is a square root of $-1$ in $F$; over $\mathbb{F}_7$ there is none. Passing to $PSL_2$ does not help, since the negative of the inverse has trace $-2$. For $PSL_2(\mathbb{F}_p)$ with $p \equiv 1 \pmod 4$, such as $PSL_2(\mathbb{F}_5) \cong A_5$, there is a square root of $-1$ and the argument for $A_5$ is not contradicted.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 625
+  last: 633
+refutes: grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses
+references:
+- grp.zoo.psl2-f7-classes-and-simplicity

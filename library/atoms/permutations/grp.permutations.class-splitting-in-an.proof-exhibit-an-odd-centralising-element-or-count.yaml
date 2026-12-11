@@ -1,0 +1,58 @@
+id: grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the cycle-type criterion.**
+
+  *Idea.* By the splitting criterion, the class splits exactly when no odd permutation commutes with $x$. A cycle of even length, or a swap of two cycles of the same odd length, is an odd permutation commuting with $x$. With distinct odd parts the centraliser consists of products of powers of the cycles, which are all even.
+
+  Let $x = \gamma_1 \gamma_2 \cdots \gamma_m$ be the disjoint cycle decomposition of $x$, every point lying in exactly one $\gamma_j$, with $\gamma_j$ of length $k_j$. By [[grp.permutations.splitting-by-centraliser]] the $S_n$-class of $x$ splits exactly when no odd permutation commutes with $x$.
+
+  *If some $k_j$ is even.* The cycle $c = \gamma_j$ is odd by [[grp.permutations.sign-of-a-cycle]]. It commutes with each $\gamma_i$, $i \ne j$, since these are disjoint from it ([[grp.permutations.disjoint-permutations-commute]]), and with itself, so it commutes with their product $x$. The class does not split.
+
+  *If all $k_j$ are odd but two are equal,* say $\gamma_i = (a_1\,\dots\,a_k)$ and $\gamma_j = (b_1\,\dots\,b_k)$ with $i \ne j$ and $k$ odd. Let $w = (a_1\,b_1)(a_2\,b_2)\cdots(a_k\,b_k)$, a product of $k$ disjoint transpositions, so $\operatorname{sgn}(w) = (-1)^k = -1$. By [[grp.permutations.conjugation-relabels]], $w x w^{-1}$ is obtained from $x$ by applying $w$ to every entry: $\gamma_i$ becomes $(b_1\,\dots\,b_k) = \gamma_j$, $\gamma_j$ becomes $\gamma_i$, and every other cycle is unchanged, since $w$ fixes its entries. Disjoint cycles commute, so the product is again $x$: $w x w^{-1} = x$. The class does not split.
+
+  *If the $k_j$ are odd and pairwise distinct.* By [[grp.permutations.centraliser-distinct-cycle-lengths]], parts 1 and 3, $C_{S_n}(x)$ is the set of products $\gamma_1^{e_1} \cdots \gamma_m^{e_m}$, and it lies in $A_n$: each $\gamma_j$ is even by [[grp.permutations.sign-of-a-cycle]], so each power of it is even, and so is each product. No odd permutation commutes with $x$, and the class splits. By part 2 of the same corollary the class has $n!/(k_1 \cdots k_m)$ elements, so each half has $n!/(2 k_1 \cdots k_m)$.
+
+  The three cases cover every type: either some part is even, or all are odd and then either two coincide or none do. $\blacksquare$
+
+
+  No proof by a different idea is offered: every proof known to the writer goes through a criterion on the centraliser, in one of the two forms above.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 275
+  last: 294
+cited_uses:
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+- atom: grp.permutations.splitting-by-centraliser
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+legacy_target: grp.permutations.class-splitting-in-an
+references:
+- grp.permutations.centraliser-distinct-cycle-lengths
+- grp.permutations.conjugation-relabels
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.sign
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.splitting-by-centraliser
+annotations:
+  uses_note:
+  - '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
+  packaging:
+  - Direct, by cases on the cycle type.

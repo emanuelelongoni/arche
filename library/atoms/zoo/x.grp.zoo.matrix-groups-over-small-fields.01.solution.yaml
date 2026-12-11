@@ -1,0 +1,33 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $A_1$: order $8$, determinant $-1$. $A_2$: order $2$, determinant $-1$. $A_3$: order $6$, determinant $1$. $A_4$: order $8$, determinant $-1$.
+
+  Use $g^2 = (\operatorname{tr} g)\, g - (\det g) I$.
+
+  - $A_1$: trace $1$, determinant $-1$, so $A_1^2 = A_1 + I$ and $A_1^4 = (A_1 + I)^2 = A_1^2 + 2A_1 + I = 3A_1 + 2I = -I$. So $A_1^8 = I$ and $A_1^4 \ne I$: order $8$.
+  - $A_2$: trace $0$, determinant $-1$, so $A_2^2 = I$; $A_2 \ne I$, order $2$.
+  - $A_3$: trace $-2 = 1$, determinant $1$, so $A_3^2 = A_3 - I$ and $A_3^3 = A_3^2 - A_3 = -I$; $A_3^2 \ne \pm I$ because $A_3$ is not scalar. Order $6$.
+  - $A_4$: trace $2 = -1$, determinant $1 + 1 = 2 = -1$, so $A_4^2 = -A_4 + I$ and $A_4^4 = (I - A_4)^2 = I - 2A_4 + A_4^2 = 2I - 3A_4 = -I$. Order $8$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 645
+  last: 667
+solves: x.grp.zoo.matrix-groups-over-small-fields.01
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]].'
+references:
+- grp.linear.finite-subgroups-of-so3
+- grp.zoo.gl2-f3-data-sheet
+- grp.zoo.psl2-f7-classes-and-simplicity
+- tech.classify-matrices-by-canonical-form
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]].'
+  related_uses:
+  - The same reading of the order off the characteristic polynomial is the proof of [[grp.zoo.gl2-f3-data-sheet]]
+    and of the orders in [[grp.zoo.psl2-f7-classes-and-simplicity]]; for rotations it is the angle read
+    off the trace, as in [[grp.linear.finite-subgroups-of-so3]].

@@ -1,0 +1,27 @@
+id: grp.abelian.subgroups-and-quotients-match
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (subgroups and quotients match).** Let $G$ be a finite abelian group. Choose an isomorphism $\varphi : G \to \widehat{G}$ ([[grp.abelian.dual-group]]) and put $\sigma(H) = \varphi^{-1}(H^\perp)$ for each subgroup $H$ of $G$. Then $\sigma$ is a bijection from the set of subgroups of $G$ to itself, it reverses inclusion, and for every $H \le G$
+
+  $$\sigma(H) \cong G/H \qquad \text{and} \qquad G/\sigma(H) \cong H .$$
+
+  Consequently:
+
+  1. every quotient group of $G$ is isomorphic to a subgroup of $G$, and every subgroup of $G$ is isomorphic to a quotient group of $G$;
+  2. for every group $A$, the number of subgroups of $G$ isomorphic to $A$ equals the number of subgroups $K$ of $G$ with $G/K \cong A$;
+  3. for every $d$ dividing $|G|$, $G$ has as many subgroups of order $d$ as of index $d$.
+
+  The bijection $\sigma$ depends on $\varphi$ ([[grp.abelian.eg-characters-of-v4]]). The subgroup $\sigma(H)$ is isomorphic to $G/H$ but need not meet $H$ only in $e$ ([[grp.abelian.false-quotient-is-a-complementary-subgroup]]). Commutativity is needed ([[grp.abelian.false-quotient-is-a-subgroup-nonabelian]], [[grp.abelian.false-as-many-subgroups-of-order-as-index-nonabelian]]), and so is finiteness ([[grp.abelian.false-quotient-is-a-subgroup-infinite]]).
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 269
+  last: 281
+references:
+- grp.abelian.dual-group
+- grp.abelian.eg-characters-of-v4
+- grp.abelian.false-as-many-subgroups-of-order-as-index-nonabelian
+- grp.abelian.false-quotient-is-a-complementary-subgroup
+- grp.abelian.false-quotient-is-a-subgroup-infinite
+- grp.abelian.false-quotient-is-a-subgroup-nonabelian

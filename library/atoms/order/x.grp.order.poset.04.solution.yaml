@@ -1,0 +1,38 @@
+id: x.grp.order.poset.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) True. (f) True.
+
+  (a) Let $m \ne m'$ be maximal. If $m \le m'$, then $m < m'$, against the maximality of $m$. If $m' \le m$, then $m' < m$, against the maximality of $m'$. So they are incomparable: the maximal elements form an antichain.
+
+  (b) The subsets of $\lbrace 1, 2 \rbrace$ under inclusion have greatest element $\lbrace 1, 2 \rbrace$, but $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ are incomparable.
+
+  (c) $\mathbb{Z}$ in its usual order: $n - 1 < n$ for every $n$.
+
+  (d) Consequence 1 of [[grp.order.finite-poset-has-maximal]], applied to the dual poset.
+
+  (e) Each axiom is a statement about one, two or three elements, and holds for elements of the subset because they are elements of the poset ([[grp.order.poset]]).
+
+  (f) Let $P$ be finite and dualise: $P^{\mathrm{op}}$ is finite, its maximal elements are the minimal elements of $P$, and its greatest element, if any, is the least element of $P$. Consequence 2 of [[grp.order.finite-poset-has-maximal]] for $P^{\mathrm{op}}$ is the statement.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 585
+  last: 617
+solves: x.grp.order.poset.04
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]].'
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- grp.order.poset
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]].'
+  related_uses:
+  - Statement 4 of [[grp.order.maximal-and-greatest]]; the minimal non-trivial subgroups in Exercise 12;
+    the existence of minimal normal subgroups in finite groups, used in [[grp.solvable.minimal-normal-elementary-abelian]].

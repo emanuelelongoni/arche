@@ -1,0 +1,14 @@
+id: grp.pgroups.eg-self-centralising-not-normal-in-d8
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Non-example (a self-centralising abelian subgroup that is not normal).** In $D_8$ (notation of the first example), let $A = \langle s, r^4 \rangle = \lbrace e, r^4, s, r^4 s \rbrace \cong V_4$. The centraliser of $s$ is exactly $A$: a rotation $r^k$ commutes with $s$ only if $r^k = r^{-k}$, that is $k \in \lbrace 0, 4 \rbrace$, and a reflection $r^k s$ commutes with $s$ only if $r^k s \cdot s = s \cdot r^k s$, that is $r^k = r^{-k}$ again. So $C_{D_8}(A) = A$, and by the argument of statement 3 of the theorem no abelian subgroup contains $A$ strictly. But $A$ is not normal, since $r s r^{-1} = r^2 s \notin A$, and it is not of largest order among the maximal abelian subgroups: $\langle r \rangle$ is abelian of order $8$.
+
+  Two lessons come from this. First, being its own centraliser does not make a subgroup normal; the converse in the theorem needs normality as a hypothesis. Second, without normality the bound of [[grp.pgroups.normal-of-order-p-squared]] fails: $A$ has order $p^2 = 4$ and $[D_8 : C_{D_8}(A)] = 4 > p$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 348
+  last: 352
+references:
+- grp.pgroups.normal-of-order-p-squared

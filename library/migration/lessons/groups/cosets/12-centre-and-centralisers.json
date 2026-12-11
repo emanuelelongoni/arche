@@ -1,0 +1,277 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.cosets.centre-and-centralisers",
+    "title": "The centre and centralisers",
+    "cluster": "grp.cosets",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "The proofs that a centraliser and the centre are subgroups check the conditions of the subgroup test."
+      },
+      {
+        "id": "grp.foundations.intersection-of-subgroups",
+        "reason": "C_G(S) is the intersection of the centralisers of the elements of S, and Z(G) the intersection of all centralisers; that these are subgroups uses that an intersection of subgroups is a subgroup."
+      },
+      {
+        "id": "grp.foundations.generated-subgroup",
+        "reason": "Proof A that C_G(S) = C_G(<S>), and Proof A of the test on generators, use that <S> is the smallest subgroup containing S; Proof B of the test on generators uses that <S> is the set of finite products of elements of S and their inverses; the proof on maximal abelian subgroups uses that the subgroup C_G(B) contains B = <T> once it contains T."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Orders of elements are used in the pair (r^2 is not e), Exercise 1(a) (<a> has order 3 and a^4 = a), Exercises 2 and 10 (elements of order 2 and 3), Exercises 8(d) and 9(b) (x^n = e for x of order n), Exercise 9(c) (x^m = e forces m = 0 when x has infinite order), Exercise 11 (no element of order 4) and Exercise 21 (an element of order 6), among other places."
+      },
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "Exercises 8 and 9 write x as a power of x^k, using x^{ak + bn} = (x^k)^a (x^n)^b."
+      },
+      {
+        "id": "grp.foundations.general-linear-group",
+        "reason": "The example of a diagonal matrix and Exercises 4 and 5 compute in GL_n(F) and GL_2(F)."
+      },
+      {
+        "id": "grp.cosets.conjugate",
+        "reason": "The theorem on class sizes counts the conjugacy class Cl_G(x); the examples and Exercises 1, 2, 16, 17, 18 and 22 use conjugacy classes and the fact that they partition G."
+      },
+      {
+        "id": "grp.cosets.conjugation-preserves-structure",
+        "reason": "Proof B that a centraliser is a subgroup uses part 6 (conjugating by g and then by h is conjugating by hg); the proof on centralisers of conjugates uses parts 1 (c_{g^{-1}} is the inverse of c_g) and 5 (conjugation preserves commuting); Exercises 2 and 10 use part 4 (conjugation preserves orders)."
+      },
+      {
+        "id": "grp.cosets.eg-classes-of-small-groups",
+        "reason": "Exercise 1(a) takes from it that the class of (1 2 3) in A_4 has 4 elements; Exercises 17 and 22 take the numbers of classes of S_3, A_4, D_4 and Q_8."
+      },
+      {
+        "id": "grp.cosets.class-of-central-element",
+        "reason": "The definition of the centre describes Z(G) as the union of the one-element conjugacy classes; Exercises 18 and 22 count central elements as one-element classes."
+      },
+      {
+        "id": "grp.cosets.conjugate-subgroup",
+        "reason": "The proposition on centralisers of conjugates concludes that conjugate centralisers are isomorphic and have the same index."
+      },
+      {
+        "id": "grp.cosets.conjugation-respects-meets-and-joins",
+        "reason": "The proof on centralisers of conjugates, for a subset S, uses that the conjugate of an intersection of subgroups is the intersection of the conjugates."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The proposition on the centre shows that Z(G) and each of its subgroups is normal, using the condition g N g^{-1} = N for every g; Exercises 10 and 15 use normal subgroups."
+      },
+      {
+        "id": "grp.cosets.abelian-all-normal",
+        "reason": "Part 2 of that proposition (a subgroup of central elements is normal) is the normality half of the proposition on the centre, proved again here in two lines."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "Proof A of the theorem on class sizes rewrites gC = hC as h^{-1} g in C."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "The theorem on class sizes is stated with the index [G : C_G(x)], the number of left cosets, finite or not."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "For finite G the theorem on class sizes turns the index into |G| / |C_G(x)|; the example of the centres of small groups and Exercises 1, 10, 18, 21 and 22 use Lagrange's theorem for orders of subgroups."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The solution of Exercise 14 (the index of the centre is never a prime) writes [G : Z(G)] = [G : C_G(x)][C_G(x) : Z(G)]."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The false statement on the centre of a quotient compares Z(G/N) with the image of Z(G)."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "Proof B of the theorem on class sizes, an extra proof, lets G act on itself by conjugation; the default route does not need it."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B of the theorem on class sizes, an extra proof, is the orbit–stabiliser theorem for the action by conjugation."
+      },
+      {
+        "id": "grp.permutations.cycle-decomposition",
+        "reason": "Cycle notation is used in the pair, the examples, the false statements and many exercises; the false statement on abelian centralisers and Exercise 1(b) use that disjoint cycles commute, and Exercise 21 that a product of disjoint cycles has order the lcm of their lengths. No proof of a general statement uses it."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Exercises 1, 17 and 21 and the false statement on abelian centralisers count conjugacy classes in S_4 and S_5 by cycle type; Exercise 2, the example of the centres of small groups (sigma (1 2) sigma^{-1} = (sigma(1) sigma(2))) and the false statement on normal centralisers ((1 3)(1 2)(1 3)^{-1} = (2 3)) conjugate a permutation by applying the conjugating permutation to its entries."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "A_3 and A_4 appear in the examples, the false statements and Exercises 1, 2, 7, 9, 10 and 20; the false statements on abelian normal subgroups and on the centre of a quotient use that A_3 is normal in S_3, of index 2; A_5 appears in the Where else of Exercise 21."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "D_n = {r^k, r^k s : 0 <= k < n} with r^n = s^2 = e and s r s^{-1} = r^{-1}, used in the pair, the examples on D_4 and D_n, and Exercises 8 and 16."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Q_8 and its multiplication are used in the examples and in Exercises 10, 11, 20 and 22."
+      },
+      {
+        "id": "grp.zoo.smallest-nonabelian-group",
+        "reason": "The claims that S_3 is a smallest witness to several false statements, the second witness to the false statement on the centre of a quotient (D_4 modulo its centre has order 4), and the minimality in Exercise 20, use that every group of order at most 5 is abelian."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Exercise 11 computes the centre of a direct product; Exercises 9 and 10 use the groups Z × S_3 and C_3 × S_3."
+      }
+    ],
+    "techniques": [
+      "tech.check-on-generators",
+      "tech.fibres-are-cosets",
+      "tech.turn-coset-equality-into-membership",
+      "tech.act-by-conjugation-on-elements",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.measure-the-failure-with-a-subgroup",
+      "tech.count-two-ways",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.bezout-on-exponents",
+      "tech.conjugate-by-relabelling",
+      "tech.compare-sizes-to-force-equality"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.class-size-is-index",
+        "rel": "specialises",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "For G acting on itself by g · x = g x g^{-1}, the orbit of x is Cl_G(x) and its stabiliser is C_G(x); the theorem on class sizes is the orbit–stabiliser theorem for this action, and Proof B says so."
+      },
+      {
+        "from": "grp.cosets.centraliser",
+        "rel": "specialises",
+        "to": "grp.actions.stabiliser",
+        "reason": "C_G(x) is the stabiliser of x under conjugation, and C_G(S) the intersection of the stabilisers of the points of S; Proof B that C_G(x) is a subgroup is the stabiliser proof in this case."
+      },
+      {
+        "from": "grp.cosets.centraliser-of-conjugate",
+        "rel": "specialises",
+        "to": "grp.actions.stabilisers-conjugate",
+        "reason": "The formula C_G(g x g^{-1}) = g C_G(x) g^{-1} is the formula G_{g·x} = g G_x g^{-1} for the action by conjugation."
+      },
+      {
+        "from": "grp.actions.class-equation",
+        "rel": "uses",
+        "to": "grp.cosets.class-size-is-index",
+        "reason": "The class equation adds the sizes of the conjugacy classes, each written as [G : C_G(x)], with the classes of the central elements gathered into |Z(G)|."
+      },
+      {
+        "from": "grp.pgroups.centre-nontrivial",
+        "rel": "uses",
+        "to": "grp.cosets.class-size-is-index",
+        "reason": "Each class of a group of order p^n has size a power of p because it is the index of a centraliser; Exercise 18 gives the argument."
+      },
+      {
+        "from": "grp.cosets.quotient-by-centre-cyclic",
+        "rel": "uses",
+        "to": "grp.cosets.centraliser-sandwich",
+        "reason": "One proof that G/Z(G) cyclic forces G abelian notes that C_G(g) contains Z(G) and g, which together generate G."
+      },
+      {
+        "from": "grp.cosets.centre-from-generators",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.normality-on-generators",
+        "reason": "Both test a property on a generating set after showing that the elements with the property form a subgroup: commuting with z here, normalising H there."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/centre_and_centralisers.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 23,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (11 objections: 3 gap, 3 unclear, 5 nit); round 2 the changed units, the Techniques section and the assumes (12 objections: 1 gap, 2 unclear, 9 nit); all 23 fixed; no error of mathematics found; nothing disputed"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 97,
+      "last": 105,
+      "text": "# The centre and centralisers\n\nThroughout, $G$ is a group with identity $e$. Elements $x, y \\in G$ *commute* if $xy = yx$. An element is *central* in $G$ if it commutes with every element of $G$; by [[grp.cosets.class-of-central-element]] this happens exactly when its conjugacy class has one element. Conjugates are written out in full, $g x g^{-1}$, and $\\operatorname{Cl}_G(x)$ is the conjugacy class of $x$ ([[grp.cosets.conjugate]]).\n\nThis lesson measures how far a group is from being abelian, element by element (the centraliser of $x$: everything that commutes with $x$) and all at once (the centre: everything that commutes with everything).\n\n## Two cases first"
+    },
+    {
+      "first": 142,
+      "last": 143,
+      "text": "## Statements"
+    },
+    {
+      "first": 211,
+      "last": 212,
+      "text": "## Proofs"
+    },
+    {
+      "first": 371,
+      "last": 372,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 479,
+      "last": 480,
+      "text": "## Exercises"
+    },
+    {
+      "first": 999,
+      "last": 1078,
+      "text": "## Techniques in this lesson\n\n**[[tech.check-on-generators]]: show that the elements with a property form a subgroup, then test the property on generators.** Used in Proof A of part 2 of [[grp.cosets.centraliser]] (the elements commuting with $g$ form the subgroup $C_G(g)$, so it contains $\\langle S \\rangle$ once it contains $S$), in both proofs of [[grp.cosets.centre-from-generators]], in the proof of [[grp.cosets.maximal-abelian-self-centralising]] (the subgroup generated by $A$ and $y$ is abelian because its generators commute), in [[grp.cosets.eg-centres-of-small-groups]] and [[grp.cosets.eg-centre-of-dn]], and in Exercise 9 (a subgroup containing $x$ contains $x^k$). Where else: [[grp.cosets.normality-on-generators]]; a homomorphism is determined by the images of generators ([[tech.pin-down-a-map-by-generator-images]]).\n\n**[[tech.fibres-are-cosets]] and [[tech.turn-coset-equality-into-membership]]: the elements conjugating $x$ to a given element form a coset of $C_G(x)$.** Used in Proof A of [[grp.cosets.class-size-is-index]] and in Exercise 13, which puts that proof in order: $g x g^{-1} = h x h^{-1}$ is rewritten as $h^{-1} g \\in C_G(x)$, which is $gC_G(x) = hC_G(x)$. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.cosets.conjugates-of-subgroup-count]], with the normaliser in place of the centraliser; [[grp.homs.first-isomorphism]], with the kernel.\n\n**[[tech.act-by-conjugation-on-elements]]: let $G$ act on itself by conjugation, with the classes as orbits and the centralisers as stabilisers.** Used in Proof B of [[grp.cosets.class-size-is-index]], and in Exercises 10(b), 16, 18 and 22, where a class size is read as the index of a centraliser and turned into information. Where else: [[grp.actions.class-equation]]; [[grp.pgroups.centre-nontrivial]]; [[x.grp.actions.orbit-stabiliser.13]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across conjugation.** Used in the proof of [[grp.cosets.centraliser-of-conjugate]] (conjugation carries commuting pairs to commuting pairs), in Exercise 10(a) (it carries an element of order $2$ to one) and in Exercise 15(b) (it carries the centraliser of $H$ to the centraliser of $g H g^{-1}$). Where else: [[grp.cosets.conjugate-subgroup]]; [[grp.actions.stabilisers-conjugate]].\n\n**[[tech.measure-the-failure-with-a-subgroup]]: define the object that records how far a property fails.** The centre measures how far $G$ is from abelian ($Z(G) = G$ exactly when $G$ is abelian, and [[grp.cosets.centraliser-sandwich]] shows how it sits inside every centraliser), and $C_G(x)$ measures how far $x$ is from central. This move is made by the definitions in the Statements section, not by any exercise solution. Where else: [[grp.cosets.normaliser]] and [[grp.cosets.core]] for normality; the derived subgroup [[grp.solvable.derived-subgroup]] for commutativity, from the other side.\n\n**[[tech.count-two-ways]]: count one finite set in two ways.** Used in Exercise 17 (commuting pairs, by the first coordinate and then class by class). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]].\n\n**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of $|G|$.** Used in Exercise 18 (the class sizes of a group of order $p^n$ are powers of $p$, so the number of central elements is a multiple of $p$). Where else: [[grp.actions.fixed-point-congruence]]; [[x.grp.actions.orbit-stabiliser.04]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$ in turn.** Used for the witnesses of the false statements, and in Exercises 7 and 20. Where else: [[grp.cosets.false-every-subgroup-normal]]; [[grp.actions.false-same-orbit-same-stabiliser]].\n\n**[[tech.test-against-infinite-groups]]: check whether a statement survives in an infinite group.** Used in Exercise 9(c), where $\\mathbb{Z} \\times S_3$ shows that the coprimality statement needs an element of finite order. Where else: [[grp.cosets.eg-affine-group-of-q]]; [[grp.zoo.counterexamples]].\n\n**[[tech.bezout-on-exponents]]: when $k$ is coprime to the order of $x$, $x$ is a power of $x^k$.** Used in Exercises 8(d) and 9(b). Where else: [[grp.foundations.order-of-power]]; [[grp.foundations.commuting-coprime-orders]].\n\n**[[tech.conjugate-by-relabelling]]: conjugate a cycle by applying the permutation to its entries.** Used in Exercise 2 (the conjugates of $(1\\,2)(3\\,4)$ in $A_4$, and the fixed point of a conjugate of a 3-cycle), in Exercise 19 (a central permutation must fix every pair of points) and in Exercise 21, through the count of a class by cycle type. Where else: [[grp.cosets.pair-square-reflection-and-relabelled-cycle]]; [[grp.permutations.conjugacy-is-cycle-type]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion between finite sets of the same size.** Used in Exercises 1 and 21: a known subgroup inside a centraliser whose order the class size gives; in [[grp.cosets.false-centraliser-is-abelian]], where the eight listed permutations are all of $C_{S_4}((1\\,2)(3\\,4))$ by the same count; and in Exercise 2, where twelve distinct products fill $A_4$. Where else: [[grp.cosets.index-two-normal]]; [[grp.products.internal-direct-product]].\n\nExercises 3, 4, 5, 6, 11, 12 and 14 use none of these techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the results use.** Only the subgroup test, the description of a generated subgroup, conjugation ([[grp.cosets.conjugate]], [[grp.cosets.conjugation-preserves-structure]]) and the basic facts about cosets and indices ([[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.lagrange]]). The normality of the centre is part 2 of [[grp.cosets.abelian-all-normal]], restated with its proof.\n- **What they specialise.** A centraliser is a stabiliser and a conjugacy class is an orbit, for the action of $G$ on itself by conjugation. So [[grp.cosets.class-size-is-index]] is [[grp.actions.orbit-stabiliser]] for that action, [[grp.cosets.centraliser-of-conjugate]] is [[grp.actions.stabilisers-conjugate]], and Proof B of the proposition on centralisers is the proof that a stabiliser is a subgroup ([[grp.actions.stabiliser]]).\n- **What uses them.** The next lesson, on the quotient by the centre ([[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.commuting-probability]]), uses the sandwich and the class sizes throughout; Exercises 14 and 17 meet two of its results early. The lesson after that compares centralisers with normalisers ([[grp.cosets.centraliser-normal-in-normaliser]]). Beyond the cluster: the class equation ([[grp.actions.class-equation]]), the non-trivial centre of a $p$-group ([[grp.pgroups.centre-nontrivial]], Exercise 18), the embedding of $N_G(H)/C_G(H)$ in the automorphisms of $H$ ([[grp.homs.n-over-c]]) and the upper central series ([[grp.nilpotent.central-series]]).\n- **Same idea.** The test on generators is the same idea as [[grp.cosets.normality-on-generators]]: show that the elements with a property form a subgroup, then check the generators.\n- **Easily confused with.** A centraliser need not be normal or abelian; an abelian normal subgroup need not be central; the centre of a subgroup need not lie in the centre; the centre of a quotient can be larger than the image of the centre. Each is a false statement above with a witness. The centraliser $C_G(H)$ is also easily confused with the normaliser $N_G(H)$ of the lesson after next: $C_G(H) \\subseteq N_G(H)$, with equality in general false (for $H = A_3$ in $S_3$, $C = A_3$ and $N = S_3$).\n- No connection was looked for outside group theory beyond the matrix examples, which are linear algebra: the centraliser of a matrix is the set of invertible matrices commuting with it, and for a $2 \\times 2$ matrix that is not scalar it consists of the invertible polynomials in that matrix ([[grp.linear.tori-of-gl2]]).\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text of the lesson, read every unit and re-derived the proofs and solutions, checking the list of $C_{S_4}((1\\,2)(3\\,4))$ by brute force. It found no error of mathematics and raised eleven objections: three gaps, three unclear passages and five nits. Each was re-derived before it was accepted. All eleven are fixed; none is open. Every unit is now marked `attacked`.\n\n1. *gap*, x.grp.cosets.centre-and-centralisers.02. The solution got $|C(x)|$ from the class size by [[grp.cosets.class-size-is-index]] and then \"checked\" $|\\operatorname{Cl}(x)| \\cdot |C(x)| = 12$, which is the theorem it had used; the class sizes were taken from a cited example. **fixed:** the statement now asks for $C(x)$ and $\\operatorname{Cl}(x)$ each without using the other (level raised from 1 to 2), and the solution finds both from the permutations. For a 3-cycle $x$ fixing $d$, an element commuting with $x$ must fix $d$, so $C(x) = \\langle x \\rangle$; the twelve products $v x^j$ ($v \\in V$) fill $A_4$, so the class is $\\lbrace v x v^{-1} \\rbrace$, four 3-cycles with four different fixed points. For $x \\in V$, $x \\ne e$, a 3-cycle in $C(x)$ would put $x$ in $\\langle y \\rangle$, so $C(x) = V$; conjugation preserves orders, and two explicit conjugations give the class $V \\setminus \\lbrace e \\rbrace$. The attacker's route for 3-cycles used \"an abelian group of order $6$ is cyclic\", which the lesson does not assume, so the fixed-point argument replaces it. The *Techniques* and *Where else* of Exercise 2, the *Where else* of Exercise 21 and the Techniques section are updated to match. The script asserts every new claim.\n2. *gap*, grp.cosets.false-centraliser-is-abelian. The witness listed the eight elements of $C_{S_4}((1\\,2)(3\\,4))$ without showing that they commute with $x$. **fixed:** the reason for each is given (the two disjoint factors; the abelian four-group; $(1\\,3\\,2\\,4)^2 = x$ and its inverse), and the count then gives equality. The script asserts each reason.\n3. *gap*, grp.cosets.eg-maximal-abelian-subgroups-of-d4. \"There are no others\" did not treat an abelian subgroup inside the centre, and did not use maximality to get equality with a centraliser. **fixed:** the argument now takes a maximal abelian $M$: if $M \\subseteq Z(D_4)$ it lies properly in $R$, which is impossible; otherwise $M \\subseteq C(x)$ for some non-central $x$, $C(x)$ is one of $R, V_1, V_2$ and abelian, and maximality gives $M = C(x)$. The script asserts $Z(D_4) \\subsetneq R$ and that each such $C(x)$ is one of the three.\n4. *unclear*, grp.cosets.pair-d4-commuting-with-r-and-with-s. The body never said that permutations compose right to left, and several products depend on it. **fixed:** a sentence after the list of the eight permutations states the convention, with $rs$ worked on one point.\n5. *unclear*, x.grp.cosets.centre-and-centralisers.06. The blank has several correct fillings, but the solution gave one as \"the\" answer. **fixed:** the solution states the rule for marking (any equation that follows from $zg = gz$ by multiplying by $z^{-1}$ and gives the next line by one more multiplication or by simplifying, with matching reasons), and gives three accepted answers, $z^{-1}(zg)z^{-1} = z^{-1}(gz)z^{-1}$, $g = z^{-1} g z$ and $z g z^{-1} = g$, each with the reasons for the two steps.\n6. *unclear*, grp.cosets.centraliser. \"In particular $C_G(H) = \\bigcap_{h \\in H} C_G(h)$\" was the definition, not a consequence of part 2. **fixed:** the corollary now reads: if $H = \\langle S \\rangle$ then $C_G(H) = \\bigcap_{s \\in S} C_G(s)$, so it is enough to centralise a generating set; the last sentence of Proof A, part 2, now derives it.\n7. *nit*, grp.cosets.maximal-abelian-self-centralising. Part 2 assumed $A$ abelian, which $C_G(A) = A$ already gives by part 1. **fixed:** part 2 is stated for every subgroup, with \"abelian\" written into the definition of a maximal abelian subgroup; the proof of the backward direction opens with part 1, the forward direction notes that a maximal abelian subgroup is abelian by definition, and *Packaging* matches.\n8. *nit*, x.grp.cosets.centre-and-centralisers.09. *Where else* called the step \"a subgroup containing $x$ contains its powers\" part 2 of [[grp.cosets.centraliser]]; that step is closure. **fixed:** *Where else* now says that (a) is, equivalently, part 2 with $S = \\lbrace x \\rbrace$: $C_G(x) = C_G(\\langle x \\rangle) \\subseteq C_G(x^k)$.\n9. *nit*, grp.cosets.false-centre-of-quotient. The second witness cited [[grp.cosets.eg-quotients-by-centre-d4-q8]] (in the previous lesson), which is not in `assumes`. **fixed:** $D_4/N$ has order $4$, so it is abelian by [[grp.zoo.smallest-nonabelian-group]]; that entry's reason in `assumes` now names this use.\n10. *nit*, front matter `assumes`. Several uses were not covered. **fixed:** [[grp.cosets.eg-classes-of-small-groups]] is added (Exercise 1(a), and the class counts in Exercises 17 and 22); the reason for [[grp.cosets.conjugate]] names Exercise 1; the reason for [[grp.permutations.conjugacy-is-cycle-type]] names the false statement on abelian centralisers and, after fix 1, the conjugations in Exercise 2; the reason for [[grp.cosets.conjugation-preserves-structure]] names part 1 in the proof on centralisers of conjugates, and part 4 in Exercise 2. The fact that a normal subgroup of order $2$ is central, used in the false statement on abelian normal subgroups, is now proved there in one line, with [[x.grp.cosets.normal-subgroups.03]] kept as a pointer. After fix 1, Exercise 2 no longer uses Lagrange's theorem and now uses orders of elements, and those two reasons are corrected; the reason for Lagrange's theorem also names the example of the centres of small groups, which uses it.\n11. *nit*, x.grp.cosets.centre-and-centralisers.03, .04, .05. The letter $U$ named the unitriangular group in Exercise 3 and the shear in Exercises 4 and 5. **fixed:** the group of Exercise 3 is now $\\mathrm{UT}_3(F)$; the shear keeps the name $U$.\n\nUnits changed in substance in round 1, for a second attack: x.grp.cosets.centre-and-centralisers.02 (statement, level and solution rewritten); grp.cosets.eg-maximal-abelian-subgroups-of-d4 (the argument that there are no others); grp.cosets.false-centraliser-is-abelian (why the eight elements commute with $x$); grp.cosets.centraliser (the corollary in part 2) and its proof grp.cosets.centraliser.proof-subgroup-test (last sentence of part 2); grp.cosets.maximal-abelian-self-centralising (part 2 restated for every subgroup) and its proof grp.cosets.maximal-abelian-self-centralising.proof-adjoin-a-commuting-element (part 2 and *Packaging*); x.grp.cosets.centre-and-centralisers.06 (the solution and the rule for marking). Changed in wording only: grp.cosets.pair-d4-commuting-with-r-and-with-s (the convention); grp.cosets.false-centre-of-quotient (a citation); grp.cosets.false-normal-abelian-is-central (a one-line proof in place of a citation); x.grp.cosets.centre-and-centralisers.03 (the name of the group); x.grp.cosets.centre-and-centralisers.09 and .21 (*Where else*); the Techniques section (the entries for conjugating by relabelling and comparing sizes); the front matter `assumes`. No new unit ids were created. No unit is disputed.\n\n**Attack, round 2 (2026-12-05).** A second agent read the units changed in round 1, the Techniques section and the front matter `assumes`, re-derived the proofs and solutions in that scope, and recomputed every concrete claim in it by brute force. It found no error of mathematics and confirmed that the round-1 fixes hold, apart from the leftovers below. It raised twelve objections: one gap, two unclear passages and nine nits. Each was re-derived before it was accepted. All twelve are fixed; none is open; nothing is disputed.\n\n12. *gap*, grp.cosets.eg-maximal-abelian-subgroups-of-d4. \"Abelian, as the pair showed for $s$ and $r^2$\" gave no reason for $V_2$, and $C(V_1) = C(s) \\cap C(r^2 s)$ was asserted without saying why the other elements of $V_1$ drop out. **fixed:** each $V_i$ is shown abelian directly ($e$ and $r^2$ are central, and the two reflections in it commute, by the products $s(r^2 s) = r^2 = (r^2 s)s$ and $(rs)(r^3 s) = r^2 = (r^3 s)(rs)$). Self-centralising now goes by the squeeze the attacker offered as a simpler route: $A \\subseteq C(A)$ because $A$ is abelian, and $C(A) \\subseteq C(a) = A$ by part 3 of [[grp.cosets.centraliser]] for $a = r, s, rs$. The script asserts the products and the squeeze.\n13. *unclear*, x.grp.cosets.centre-and-centralisers.06. The marking rule did not admit two of its own three answers (they multiply and then simplify), and it was unclear whether an equation with its sides swapped counted. **fixed:** the blank is made unambiguous. The proof now says that the missing line comes from multiplying both sides of $zg = gz$ on the left by $z^{-1}$ and simplifying, so exactly one answer, $g = z^{-1} g z$, is expected; the rule accepts it with its sides in either order and any bracketing, and the reader gives the reasons for the simplification and for the next step.\n14. *unclear*, x.grp.cosets.centre-and-centralisers.09. Part (c) had the trivial answer $k = 0$, since $C_G(x^0) = G$ for every $x$. Also $C_{S_3}(c) = A_3$ had no citation. **fixed:** (c) now asks for $k \\ne 0$, and the solution says why $k = 0$ is excluded; the witness $k = 3$ is unchanged; the citation of [[grp.cosets.eg-centres-of-small-groups]] is added.\n15. *nit*, x.grp.cosets.centre-and-centralisers.09. *Where else* called the inclusion $C_G(\\langle x \\rangle) \\subseteq C_G(x^k)$ part 2 of [[grp.cosets.centraliser]]; it is part 3. **fixed:** \"parts 2 and 3\", with each step named.\n16. *nit*, x.grp.cosets.centre-and-centralisers.02. The two classes of 3-cycles were not listed, and \"the four conjugates are different\" needed each conjugate to fix exactly one point. **fixed:** the answer lists both classes and notes that inverses lie in different classes; the solution says that $v x v^{-1}$ has order $3$, so it is a 3-cycle with $v(d)$ as its only fixed point, and computes the three conjugates of $(1\\,2\\,3)$ by $V$. The script asserts both classes, the inverses and the three conjugates.\n17. *nit*, x.grp.cosets.centre-and-centralisers.03. \"$F$ has $p$ elements\" did not say that $p$ is prime, which the *Where else* needs. **fixed:** \"the field with $p$ elements, $p$ a prime\".\n18. *nit*, grp.cosets.false-centraliser-is-abelian. The reason \"disjoint cycles commute\" did not fit $(1\\,2)$, which is a factor of $x$; $V$ was called abelian without a reason; the class of $x$ had no citation. **fixed:** $(1\\,2)$ commutes with itself and with the disjoint $(3\\,4)$, hence with $x$; the reason $V$ is abelian is given; [[grp.permutations.conjugacy-is-cycle-type]] is cited. The script asserts the products in $V$.\n19. *nit*, grp.cosets.false-normal-abelian-is-central. The normality of $A_3$ had no reason, and \"a smallest witness\" needed that groups of order less than $6$ are abelian. **fixed:** $A_3$ is the kernel of the sign map, of index $2$ ([[grp.permutations.alternating-group]]); [[grp.zoo.smallest-nonabelian-group]] is cited.\n20. *nit*, grp.cosets.false-centre-of-quotient. The false statement did not say that $N$ is normal, and the normality of $A_3$ had no reason. **fixed:** the statement now begins \"if $N$ is a normal subgroup of $G$\", and the witness cites [[grp.permutations.alternating-group]] for $A_3$.\n21. *nit*, grp.cosets.pair-d4-commuting-with-r-and-with-s. Case 2 got $r^2 s \\in C(s)$ from closure under products, which the Prompt then asks the reader to judge. **fixed:** the case checks $s(r^2 s) = r^2 = (r^2 s)s$ directly. The script asserts it.\n22. *nit*, Techniques section. (i) The entry for [[tech.compare-sizes-to-force-equality]] listed a unit of this lesson under *Where else*. (ii) The entry for [[tech.act-by-conjugation-on-elements]] said \"wherever\", but listed only some of the places. (iii) The entry for [[tech.check-on-generators]] omitted the example on maximal abelian subgroups of $D_4$. **fixed:** (i) the false statement on abelian centralisers moves to *Used in*, and *Where else* now names [[grp.cosets.index-two-normal]] and [[grp.products.internal-direct-product]], a listed instance in the registry; (ii) \"wherever\" becomes \"in\". **answered**, (iii): after fix 12 that example no longer tests on generators (it squeezes $C(A)$ between $A$ and $C(a)$), so the entry stays as it is.\n23. *nit*, front matter `assumes`. Several reasons did not match their use. **fixed:** the reason for [[grp.foundations.generated-subgroup]] names the proof on maximal abelian subgroups; the reason for [[grp.foundations.order-of-element]] now names the facts used and the main places (the pair, Exercises 1(a), 2, 8(d), 9(b), 9(c), 10, 11 and 21), without claiming to be complete; the reason for [[grp.permutations.cycle-decomposition]] names the facts that disjoint cycles commute and that the order of a product of disjoint cycles is the lcm of their lengths; the reason for [[grp.permutations.alternating-group]] names the normality of $A_3$ and moves $A_5$ to the *Where else* of Exercise 21; the reason for [[grp.permutations.conjugacy-is-cycle-type]] names the relabellings in the example of the centres of small groups and in the false statement on normal centralisers.\n\nUnits changed in substance in round 2: grp.cosets.eg-maximal-abelian-subgroups-of-d4 (why $V_1$, $V_2$ are abelian; the squeeze for self-centralising); x.grp.cosets.centre-and-centralisers.06 (statement, answer and rule for marking); x.grp.cosets.centre-and-centralisers.09 (part (c) asks for $k \\ne 0$); x.grp.cosets.centre-and-centralisers.02 (both classes of 3-cycles listed; why the four conjugates differ). Changed in wording only: grp.cosets.pair-d4-commuting-with-r-and-with-s (a direct check in place of closure); grp.cosets.false-centraliser-is-abelian, grp.cosets.false-normal-abelian-is-central and grp.cosets.false-centre-of-quotient (reasons and citations; the hypothesis that $N$ is normal written out); x.grp.cosets.centre-and-centralisers.03 ($p$ prime); the *Where else* of x.grp.cosets.centre-and-centralisers.09; the Techniques section; the front matter `assumes`. No new unit ids were created. No unit is disputed.\n\n**Script.** `checks/centre_and_centralisers.py` is plain Python. It builds every group it uses from its elements ($S_3$, $S_4$, $S_5$, $A_4$, $D_4$ in the labelling of the pair, $D_n$ for $3 \\le n \\le 20$, $Q_8$, $GL_2$ and $SL_2$ over small prime fields, the unitriangular groups over the fields with $2$, $3$ and $5$ elements, and direct products), computes centralisers, centres and classes by brute force, and composes permutations right to left as the lesson does. It asserts every concrete claim of the units marked `script`: the pair (the eight permutations, both centralisers, both classes, the cosets, the intersection), the centres and centralisers in $S_3$, $D_4$ and $Q_8$, the maximal abelian subgroups of $D_4$, the witnesses of all six false statements (including every product of permutations written in them, and the reasons why the eight listed permutations commute with $(1\\,2)(3\\,4)$), the case analysis showing that $D_4$ has no other maximal abelian subgroups and the products and squeeze showing that $R$, $V_1$, $V_2$ are abelian and self-centralising, the direct check that $r^2 s$ commutes with $s$ in the pair, and the answers to Exercises 1, 2 (with the fixed points, the twelve products $v x^j$, the conjugates by $V$, the two classes of 3-cycles and their inverses, and the two conjugations of $(1\\,2)(3\\,4)$ used in the solution), 7, 8, 11, 12, 17, 20 and 21.\n\nIt also asserts instances only, which do not earn the mark `script`: the general statements on centralisers, the test on generators, class sizes, centralisers of conjugates, the sandwich and maximal abelian subgroups, each in several of the groups above; the centre of $D_n$ for $3 \\le n \\le 12$; the centraliser of a diagonal matrix for $n = 2$ over the fields with $3$, $5$ and $7$ elements and the linear computation for $n = 3$ over the field with $5$ elements; Exercises 3, 4 and 5 over small prime fields, including the count $16$ over the field with $5$ elements; Exercise 9 in six finite groups, with the witness of part (c) modelled in $C_{12} \\times S_3$; Exercise 10 in $Q_8$, $S_3$ and $C_3 \\times S_3$; Exercise 16 for $3 \\le n \\le 20$; Exercise 18 in five groups of prime power order; Exercise 19 for $n = 3, 4, 5$; and Exercise 22 for $D_4$, $Q_8$ and the unitriangular group over the field with three elements.\n\n**Not checked by the script.** The proofs, the solutions of Exercises 6, 13, 14 and 15, and every claim about all groups, all fields or all $n$.\n\n**Independent mathematics review, 10 December 2026.** SageMath independently checked centralisers, conjugacy class sizes and the characterisation of maximal abelian subgroups in seven finite groups. The lesson’s computation script passed."
+    }
+  ],
+  "units": [
+    "grp.cosets.pair-d4-commuting-with-r-and-with-s",
+    "grp.cosets.centraliser",
+    "grp.cosets.centre",
+    "grp.cosets.centre-from-generators",
+    "grp.cosets.class-size-is-index",
+    "grp.cosets.centraliser-of-conjugate",
+    "grp.cosets.centraliser-sandwich",
+    "grp.cosets.maximal-abelian-self-centralising",
+    "grp.cosets.centraliser.proof-subgroup-test",
+    "grp.cosets.centraliser.proof-fixed-points-of-conjugation",
+    "grp.cosets.centre.proof-subgroup-test-then-conjugate",
+    "grp.cosets.centre-from-generators.proof-centraliser-of-generated-subgroup",
+    "grp.cosets.centre-from-generators.proof-induction-on-word-length",
+    "grp.cosets.class-size-is-index.proof-coset-bijection",
+    "grp.cosets.class-size-is-index.proof-orbit-stabiliser",
+    "grp.cosets.centraliser-of-conjugate.proof-conjugate-the-condition",
+    "grp.cosets.centraliser-sandwich.proof-x-commutes-with-itself",
+    "grp.cosets.maximal-abelian-self-centralising.proof-adjoin-a-commuting-element",
+    "grp.cosets.eg-centres-of-small-groups",
+    "grp.cosets.eg-centre-of-dn",
+    "grp.cosets.eg-centralisers-in-s3-d4-q8",
+    "grp.cosets.eg-centraliser-of-diagonal-matrix",
+    "grp.cosets.eg-maximal-abelian-subgroups-of-d4",
+    "grp.cosets.false-centraliser-is-normal",
+    "grp.cosets.false-centraliser-is-abelian",
+    "grp.cosets.false-normal-abelian-is-central",
+    "grp.cosets.false-centre-of-subgroup-in-centre",
+    "grp.cosets.false-centre-of-quotient",
+    "grp.cosets.false-commuting-with-a-non-generating-set",
+    "x.grp.cosets.centre-and-centralisers.01",
+    "x.grp.cosets.centre-and-centralisers.02",
+    "x.grp.cosets.centre-and-centralisers.03",
+    "x.grp.cosets.centre-and-centralisers.04",
+    "x.grp.cosets.centre-and-centralisers.05",
+    "x.grp.cosets.centre-and-centralisers.06",
+    "x.grp.cosets.centre-and-centralisers.07",
+    "x.grp.cosets.centre-and-centralisers.08",
+    "x.grp.cosets.centre-and-centralisers.09",
+    "x.grp.cosets.centre-and-centralisers.10",
+    "x.grp.cosets.centre-and-centralisers.11",
+    "x.grp.cosets.centre-and-centralisers.12",
+    "x.grp.cosets.centre-and-centralisers.13",
+    "x.grp.cosets.centre-and-centralisers.14",
+    "x.grp.cosets.centre-and-centralisers.15",
+    "x.grp.cosets.centre-and-centralisers.16",
+    "x.grp.cosets.centre-and-centralisers.17",
+    "x.grp.cosets.centre-and-centralisers.18",
+    "x.grp.cosets.centre-and-centralisers.19",
+    "x.grp.cosets.centre-and-centralisers.20",
+    "x.grp.cosets.centre-and-centralisers.21",
+    "x.grp.cosets.centre-and-centralisers.22"
+  ]
+}

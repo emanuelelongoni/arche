@@ -1,0 +1,30 @@
+id: x.grp.homs.simple-groups.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) The centre is a normal subgroup: for $z \in Z(G)$ and $g \in G$, $g z g^{-1} = z g g^{-1} = z \in Z(G)$ ([[grp.cosets.centre]]). As $G$ is simple and $Z(G) \ne \lbrace e \rbrace$, $Z(G) = G$, so $G$ is abelian. By [[grp.homs.simple-abelian]], $G$ is cyclic of prime order.
+
+  (b) Let $|G| = p^k$ with $k \ge 2$. A non-trivial finite $p$-group has non-trivial centre ([[grp.pgroups.centre-nontrivial]]). If $G$ were simple, part (a) would make $|G|$ a prime, but $p^k$ with $k \ge 2$ is not prime. So $G$ is not simple.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 580
+  last: 596
+solves: x.grp.homs.simple-groups.03
+techniques: []
+references:
+- grp.cosets.centre
+- grp.homs.inner-automorphisms
+- grp.homs.simple-abelian
+- grp.pgroups.centre-nontrivial
+- grp.products.aut-of-power
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies the definition of simplicity to one named normal subgroup,
+    the centre; part (b) supplies a non-trivial centre from the theory of $p$-groups.
+  related_uses:
+  - A non-abelian simple group has trivial centre, which is used in [[grp.products.aut-of-power]] and
+    in [[grp.homs.inner-automorphisms]] to embed such a group in its automorphism group; the same argument
+    with the derived subgroup in place of the centre shows that a solvable simple group has prime order
+    ([[grp.solvable.solvable-simple-is-prime-order]]).

@@ -1,0 +1,40 @@
+id: x.grp.zoo.symmetric-group-s4.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Four: for each point $x$, the stabiliser $G_x$, which consists of $e$, the two $3$-cycles fixing $x$ and the three transpositions fixing $x$. For $x = 4$: $\lbrace e, (1\,2\,3), (1\,3\,2), (1\,2), (1\,3), (2\,3) \rbrace$.
+
+  Let $H \le S_4$ with $|H| = 6$.
+
+  *Step 1: the elements of $H$.* Element orders divide $6$ (Lagrange's theorem applied to cyclic subgroups), and $S_4$ has elements of orders $1, 2, 3, 4$ only, so elements of $H$ have order $1$, $2$ or $3$. By Cauchy's theorem $H$ has an element $c$ of order $3$, a $3$-cycle; let $x$ be its fixed point. $N = \langle c \rangle = \lbrace e, c, c^{-1} \rbrace$ has index $2$ in $H$, so it is normal in $H$, and $H/N$ has order $2$. An element $h$ of order $3$ maps to an element of $H/N$ whose order divides both $3$ and $2$, so $h \in N$. So $c$ and $c^{-1}$ are the only elements of order $3$ in $H$, and the other three non-identity elements are involutions.
+
+  *Step 2: no double transposition.* Suppose $s = (p\,q)(r\,w) \in H$, a double transposition. Then $s c s^{-1} \in N$ and has order $3$, so it is $c$ or $c^{-1}$, which both fix only $x$. But $s c s^{-1}$ fixes $s(x)$, and $s(x) \ne x$ since a double transposition moves every point. Contradiction.
+
+  *Step 3: which transpositions.* So the three involutions of $H$ are transpositions. Let $t = (y\,z) \in H$. If $t$ moved $x$, say $y = x$, then $t c t^{-1}$ would be a $3$-cycle fixing $t(x) = z \ne x$, and again not in $N$. So each transposition in $H$ fixes $x$. There are exactly three transpositions fixing $x$, so all three are in $H$, and
+
+  $$H = \lbrace e, c, c^{-1} \rbrace \cup \lbrace \text{the three transpositions fixing } x \rbrace = G_x .$$
+
+  *Step 4: these are subgroups.* $G_x$ is a stabiliser, hence a subgroup, of order $3! = 6$. The four points give four different subgroups. So there are exactly four.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 593
+  last: 618
+solves: x.grp.zoo.symmetric-group-s4.06
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]] in Steps 2 and 3: the conjugate of a $3$-cycle fixes the
+    image of its fixed point.'
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.zoo.a5
+- grp.zoo.s4-subgroups-of-order-6
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]] in Steps 2 and 3: the conjugate of a $3$-cycle fixes the image
+    of its fixed point.'
+  related_uses:
+  - Proof A of [[grp.zoo.s4-subgroups-of-order-6]], which is the same argument with the elements hidden;
+    [[grp.permutations.a4-no-subgroup-of-order-6]], where Step 3 finds no transposition at all; [[grp.zoo.a5]],
+    where the subgroups of $A_5$ of order $6$ are found the same way.

@@ -1,0 +1,29 @@
+id: x.grp.order.modular-lattice.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $x$ and $V$: they differ. (b) $\langle -1 \rangle$ and $\langle -1 \rangle$: they agree. (c) $6$ and $6$: they agree.
+
+  (a) $y \cap z$ is a subgroup of both, so its order divides $3$ and $4$; it is $\lbrace e \rbrace$, and $x \vee (y \wedge z) = x$. The join $x \vee y$ contains elements of orders $2$ and $3$, so its order is divisible by $6$; $A_4$ has no subgroup of order $6$, so $x \vee y = A_4$, and $(x \vee y) \wedge z = V$, which has four elements.
+
+  (b) $\langle i \rangle \cap \langle j \rangle = \lbrace \pm 1 \rbrace = \langle -1 \rangle$, so the left side is $\langle -1 \rangle \vee \langle -1 \rangle = \langle -1 \rangle$. Since $-1 = i^2$, $x \vee y = \langle i \rangle$, and $\langle i \rangle \cap \langle j \rangle = \langle -1 \rangle$.
+
+  (c) $2 \mid 6$. $y \wedge z = \gcd(15, 6) = 3$, and $x \vee 3 = \operatorname{lcm}(2, 3) = 6$. $x \vee y = \operatorname{lcm}(2, 15) = 30$, and $30 \wedge 6 = 6$.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 780
+  last: 803
+solves: x.grp.order.modular-lattice.01
+techniques: []
+references:
+- grp.order.distributive-lattice
+- grp.order.eg-chains-in-a4
+- grp.order.modular-lattice
+annotations:
+  technique_note:
+  - None from the registry. Each part computes meets and joins from their definitions; part (a) bounds
+    an order by divisibility.
+  related_uses:
+  - The triple of (a) is the pentagon of [[grp.order.eg-chains-in-a4]]; (b) agrees because $\operatorname{Sub}(Q_8)$
+    is modular ([[grp.order.modular-lattice]]); (c) because $D(30)$ is distributive ([[grp.order.distributive-lattice]]).

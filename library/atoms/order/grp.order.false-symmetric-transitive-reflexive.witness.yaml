@@ -1,0 +1,15 @@
+id: grp.order.false-symmetric-transitive-reflexive.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  The empty relation on a set with one element $a$. It is symmetric and transitive because there are no related pairs to test, and it is not reflexive because $a \not\sim a$. No smaller witness exists: on the empty set every relation is reflexive. A witness on a familiar set: $xy > 0$ on $\mathbb{Z}$ is symmetric and transitive (if $xy > 0$ and $yz > 0$ then $x$, $y$, $z$ are non-zero of one sign), and $0 \cdot 0 = 0$.
+
+  *Where the argument fails.* At its first word: it needs some $y$ with $x \sim y$, and there may be none. What the argument does prove is that a symmetric and transitive relation is reflexive at every $x$ that is related to something; it is an equivalence relation on that subset. For the relation $\sim_H$ of [[grp.order.equivalence-from-subset]] with $H$ empty, nothing is related to anything, and indeed that relation is symmetric and transitive and not reflexive.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 361
+  last: 369
+refutes: grp.order.false-symmetric-transitive-reflexive
+references:
+- grp.order.equivalence-from-subset

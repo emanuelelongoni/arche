@@ -1,0 +1,45 @@
+id: x.grp.series.indecomposable-groups.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $D_4$. (b) $A_4$ and $\mathrm{Dic}_3$. (c) $S_3 \times C_3$.
+
+  (a) $D_4$ is indecomposable. Its normal subgroup $\langle r^2, s \rangle$ is a copy of $V_4$. Its quotient by the centre $\langle r^2 \rangle$ has order $4$, and every element of $D_4$ has its square in $\langle r^2 \rangle$ (rotations square to $e$ or $r^2$, reflections to $e$), so the quotient is a copy of $V_4$ too.
+
+  (b) $A_4$ is indecomposable by part 3 of [[grp.series.decomposition-of-dihedral-groups]], and $\mathrm{Dic}_3$ by [[grp.series.false-indecomposable-means-normal-subgroups-meet]]. They are not isomorphic: $\mathrm{Dic}_3$ has elements of order $4$ and $A_4$ has none. By the classification of the groups of order $12$ ([[grp.classification.order-12]]) there is no third: the other three groups are $C_{12} \cong C_4 \times C_3$, $C_6 \times C_2$ and $D_6 \cong S_3 \times C_2$, all decomposable.
+
+  (c) $G = S_3 \times C_3$ is decomposable and not abelian. A direct factor of order $2$ would be a normal subgroup of order $2$, so it would lie in the centre. But $Z(G) = Z(S_3) \times Z(C_3) = 1 \times C_3$ ([[grp.products.centre-of-product]], part 3), which has no element of order $2$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 807
+  last: 830
+solves: x.grp.series.indecomposable-groups.06
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.search-the-small-groups-first]]; in (b) [[tech.distinguish-by-an-invariant]] (element
+    orders); in (c) [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+- atom: tech.read-invariants-of-a-product-factorwise
+  citation: '[[tech.search-the-small-groups-first]]; in (b) [[tech.distinguish-by-an-invariant]] (element
+    orders); in (c) [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]; in (b) [[tech.distinguish-by-an-invariant]] (element
+    orders); in (c) [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+references:
+- grp.classification.order-12
+- grp.classification.order-12-five-distinct
+- grp.products.centre-of-product
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.false-indecomposable-means-normal-subgroups-meet
+- grp.series.false-quotients-of-indecomposable-groups-are-indecomposable
+- grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable
+- tech.distinguish-by-an-invariant
+- tech.read-invariants-of-a-product-factorwise
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]; in (b) [[tech.distinguish-by-an-invariant]] (element orders);
+    in (c) [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+  related_uses:
+  - '[[grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable]]; [[grp.series.false-quotients-of-indecomposable-groups-are-indecomposable]];
+    [[grp.classification.order-12-five-distinct]].'

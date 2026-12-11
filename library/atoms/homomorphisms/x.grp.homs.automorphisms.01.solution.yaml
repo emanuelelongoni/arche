@@ -1,0 +1,26 @@
+id: x.grp.homs.automorphisms.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $c_{\pm 1} = \mathrm{id}$; $c_{\pm i}$ fixes $i$ and sends $j \mapsto -j$, $k \mapsto -k$; $c_{\pm j}$ fixes $j$ and sends $i \mapsto -i$, $k \mapsto -k$; $c_{\pm k}$ fixes $k$ and sends $i \mapsto -i$, $j \mapsto -j$. The kernel is $\lbrace \pm 1 \rbrace$; $\operatorname{Inn}(Q_8)$ has order $4$, and each of its non-identity elements has order $2$, so it is a copy of $V_4$.
+
+  $-1$ is central, so $c_{-g}(x) = (-1)g x g^{-1}(-1)^{-1} = c_g(x)$ and only $g = 1, i, j, k$ need be done. Each of $i, j, k$ has inverse its negative. $c_i(i) = i$; $c_i(j) = i j (-i) = -(ij)i = -ki = -j$; $c_i(k) = i k (-i) = -(ik)i = -(-j)i = ji = -k$. The other two are the same computation with $i, j, k$ shifted cyclically, which preserves the multiplication rules. So $c_g = \mathrm{id}$ exactly for $g = \pm 1$, which is the kernel, and it equals $Z(Q_8)$ as [[grp.homs.conjugation-automorphism]] says. $\operatorname{Inn}(Q_8) = \lbrace \mathrm{id}, c_i, c_j, c_k \rbrace$, of order $8/2 = 4$ by [[grp.homs.inner-automorphisms]]. Each $c_g$ applied twice multiplies each of $i, j, k$ by $(\pm 1)^2 = 1$, so $c_g^2 = \mathrm{id}$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 564
+  last: 579
+solves: x.grp.homs.automorphisms.01
+techniques: []
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.conjugation-automorphism
+- grp.homs.eg-aut-of-d4
+- grp.homs.inner-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. The conjugations are computed from the multiplication rules, and the theorem
+    on inner automorphisms is applied directly.
+  related_uses:
+  - '[[grp.homs.eg-aut-of-d4]], where $\operatorname{Inn}(D_4)$ also has order $4$; [[grp.cosets.quotient-by-centre-cyclic]],
+    which explains why $Q_8 / Z(Q_8)$ could not have been cyclic.'

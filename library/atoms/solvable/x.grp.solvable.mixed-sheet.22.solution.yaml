@@ -1,0 +1,61 @@
+id: x.grp.solvable.mixed-sheet.22.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer to (a).**
+
+  | | subgroups | quotients | products of two | extensions |
+  |---|---|---|---|---|
+  | abelian | yes | yes | yes | no: $S_3$ |
+  | supersolvable | yes | yes | yes | no: $A_4$ |
+  | solvable | yes | yes | yes | yes |
+
+  *Abelian.* Subgroups, quotients and products of abelian groups are abelian, by computing with elements. $S_3$ has the abelian normal subgroup $A_3$ with abelian quotient, and is not abelian ([[grp.solvable.false-extension-of-abelian-is-abelian]]).
+
+  *Solvable.* All four survive ([[grp.solvable.closure-properties]], [[grp.solvable.products-of-solvable-groups]]).
+
+  *Supersolvable,* from the definition. Let $G = G_0 \ge \dots \ge G_k = 1$ be a series of subgroups normal in $G$ with cyclic factors.
+
+  - Subgroups: for $H \le G$, the subgroups $H \cap G_i$ are normal in $H$, and $(H \cap G_i)/(H \cap G_{i+1})$ embeds in $G_i/G_{i+1}$, by $x(H \cap G_{i+1}) \mapsto xG_{i+1}$, which is injective because $H \cap G_i \cap G_{i+1} = H \cap G_{i+1}$; a subgroup of a cyclic group is cyclic.
+  - Quotients: for $N$ normal in $G$, the images $G_iN/N$, as in Step 1 of Exercise 21.
+  - Products: if $H = H_0 \ge \dots \ge H_l = 1$ is such a series of $H$, then $G \times H \ge G_1 \times H \ge \dots \ge 1 \times H \ge 1 \times H_1 \ge \dots \ge 1$ consists of subgroups normal in $G \times H$, with factors isomorphic to the $G_i/G_{i+1}$ and the $H_j/H_{j+1}$.
+  - Extensions fail: $A_4$, with $N = V_4$ (Exercise 18).
+
+  **Answer to (b).** For abelian groups: if $N$ is central and $G/N$ is cyclic, then $G$ is abelian. Indeed $N \le Z(G)$, so $G/Z(G)$ is a quotient of $G/N$, hence cyclic, and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). "Central" alone is not enough ($Q_8$ over its centre, with quotient a Klein four-group), nor "cyclic quotient" alone ($S_3$ over $A_3$). For supersolvable groups: if $N$ is cyclic and $G/N$ is supersolvable, then $G$ is supersolvable, because the preimages of a series of $G/N$ end at $N$, and $N \ge 1$ has the cyclic factor $N$; this repairs step 4 of Exercise 18.
+
+  *What else a reader might find.* Infinite direct products separate abelian from the other two: a product of abelian groups is abelian, while a product of infinitely many copies of $C_2$ is abelian and not supersolvable, since a group with a finite series with cyclic factors is finitely generated (lift one generator from each factor), and a product of solvable groups of unbounded derived length is not solvable ([[grp.solvable.false-infinite-product-of-solvable-is-solvable]]). Infinite powers of a single group separate supersolvable from solvable: $C_2$ is supersolvable and its infinite power is not, while an infinite power $G^I$ of a solvable group $G$ is solvable, because each projection $G^I \to G$ maps $(G^I)^{(i)}$ into $G^{(i)}$ ([[grp.solvable.derived-series-functorial]]), so $(G^I)^{(\operatorname{dl}(G))}$ is trivial in every coordinate. Nilpotent groups, which sit between abelian and supersolvable among finite groups, are the subject of [[grp.nilpotent.nilpotent-group]].
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 774
+  last: 811
+solves: x.grp.solvable.mixed-sheet.22
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.restrict-and-project-a-series]] for subgroups and quotients; [[tech.induct-along-a-series]]
+    for products and for (b); [[tech.drop-a-hypothesis]] in (b).'
+- atom: tech.induct-along-a-series
+  citation: '[[tech.restrict-and-project-a-series]] for subgroups and quotients; [[tech.induct-along-a-series]]
+    for products and for (b); [[tech.drop-a-hypothesis]] in (b).'
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]] for subgroups and quotients; [[tech.induct-along-a-series]]
+    for products and for (b); [[tech.drop-a-hypothesis]] in (b).'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.nilpotent-group
+- grp.solvable.closure-properties
+- grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series
+- grp.solvable.derived-series-functorial
+- grp.solvable.false-extension-of-abelian-is-abelian
+- grp.solvable.false-infinite-product-of-solvable-is-solvable
+- grp.solvable.products-of-solvable-groups
+- grp.solvable.supersolvable-closure
+- tech.drop-a-hypothesis
+- tech.induct-along-a-series
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]] for subgroups and quotients; [[tech.induct-along-a-series]]
+    for products and for (b); [[tech.drop-a-hypothesis]] in (b).'
+  related_uses:
+  - '[[grp.solvable.supersolvable-closure]]; [[grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series]].'

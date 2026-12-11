@@ -1,0 +1,21 @@
+id: grp.series.chief-jordan-holder
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Jordan–Hölder for chief series).** Let $G$ be a group that has a chief series, finite or not.
+
+  1. Any two chief series
+
+  $$G = G_0 > G_1 > \cdots > G_n = 1 \qquad \text{and} \qquad G = H_0 > H_1 > \cdots > H_m = 1$$
+
+     of $G$ are $G$-equivalent: $n = m$, and there is a bijection $\sigma$ of $\lbrace 0, \dots, n - 1 \rbrace$ with $G_i / G_{i+1} \cong_G H_{\sigma(i)} / H_{\sigma(i)+1}$ for every $i$.
+  2. Let $n$ be the chief length of $G$. Every normal series of $G$ without repeated terms has length at most $n$ and has a refinement that is a chief series. Consequently every normal subgroup of $G$ is a term of a chief series, and every chief factor of $G$ is $G$-isomorphic to a factor of any given chief series of $G$.
+
+  Part 1 says more than the Jordan–Hölder theorem for composition series ([[grp.series.jordan-holder]]) would say for these series: the matched factors are isomorphic by isomorphisms that commute with conjugation by $G$. So a chief series determines, up to order, not only the groups $G_i/G_{i+1}$ but the way $G$ acts on each of them. Proof A below proves both parts for every group with a chief series; Proof B proves part 1 in the same generality; Proof C proves part 1 for finite groups.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 231
+  last: 242
+references:
+- grp.series.jordan-holder

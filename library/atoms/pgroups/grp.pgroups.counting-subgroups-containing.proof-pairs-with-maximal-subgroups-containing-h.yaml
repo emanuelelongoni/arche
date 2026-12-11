@@ -1,0 +1,36 @@
+id: grp.pgroups.counting-subgroups-containing.proof-pairs-with-maximal-subgroups-containing-h
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on subgroups containing $H$: the same double count, above $H$.**
+
+  *Idea.* Count the pairs $(K, M)$ with $H \le K \le M$, $|K| = p^k$ and $M$ maximal. Every maximal subgroup that occurs contains $H$; there are $1$ modulo $p$ of those, and by induction each holds $1$ modulo $p$ subgroups $K$. Every $K$ lies in $1$ modulo $p$ maximal subgroups.
+
+  The proof is by induction on $n$, for all subgroups $H$ and all $k$ at once. For a subgroup $H$ of order $p^j$ and $j \le k \le n$, write $t_k(G, H)$ for the number of subgroups of order $p^k$ containing $H$. If $n = 0$ then $H = G$ and $t_0(G, H) = 1$. Let $n \ge 1$ and suppose the statement holds for groups of order $p^{n-1}$. If $k = n$, the only candidate is $G$, so $t_n(G, H) = 1$. Let $j \le k \le n - 1$; then $H \ne G$. Let
+
+  $$P = \lbrace (K, M) : M \text{ maximal in } G,\ H \le K \le M,\ |K| = p^k \rbrace .$$
+
+  *Counted by $M$.* Only maximal subgroups containing $H$ occur. By the lemma [[grp.pgroups.maximal-subgroups-containing-a-subgroup]] there are $c(H) \equiv 1 \pmod p$ of them. Each such $M$ has order $p^{n-1}$, contains $H$, and $j \le k \le n - 1$, so by the induction hypothesis applied to $M$ and $H$ it has $t_k(M, H) \equiv 1 \pmod p$ subgroups of order $p^k$ containing $H$. So $|P| \equiv c(H) \equiv 1 \pmod p$.
+
+  *Counted by $K$.* Each $K$ of order $p^k$ containing $H$ is not $G$, since $k < n$, so by the lemma it lies in $c(K) \equiv 1 \pmod p$ maximal subgroups. So $|P| \equiv t_k(G, H) \pmod p$.
+
+  Comparing, $t_k(G, H) \equiv 1 \pmod p$. $\blacksquare$
+
+  With $H = \lbrace e \rbrace$ this is Proof A of [[grp.pgroups.counting-subgroups]] again.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 278
+  last: 297
+cited_uses:
+- atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
+  citation: '[[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
+legacy_target: grp.pgroups.counting-subgroups-containing
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.maximal-subgroups-containing-a-subgroup
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
+  packaging:
+  - Induction on $n$, with a double count modulo $p$ in the step.

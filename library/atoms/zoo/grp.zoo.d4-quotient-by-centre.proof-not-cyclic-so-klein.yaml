@@ -1,0 +1,31 @@
+id: grp.zoo.d4-quotient-by-centre.proof-not-cyclic-so-klein
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of part 1: the central quotient cannot be cyclic.**
+
+  *Idea.* Of the two groups of order $4$, the cyclic one is excluded by a general theorem, so no element of the quotient needs to be squared.
+
+  $|D_4/Z| = 8/2 = 4$ by Lagrange's theorem, so $D_4/Z$ is $C_4$ or $V_4$ ([[grp.zoo.v4]]). If $G/Z(G)$ is cyclic then $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). $D_4$ is not abelian, since $rs = (1\,3)$ and $sr = (2\,4)$. So $D_4 / Z$ is not cyclic and is $V_4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 355
+  last: 366
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.zoo.v4]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.zoo.v4]], [[grp.cosets.lagrange]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.zoo.v4]], [[grp.cosets.lagrange]].'
+legacy_target: grp.zoo.d4-quotient-by-centre
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.zoo.v4]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Contradiction, through a general theorem.

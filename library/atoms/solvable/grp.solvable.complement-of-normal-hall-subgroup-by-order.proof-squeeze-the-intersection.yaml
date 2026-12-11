@@ -1,0 +1,30 @@
+id: grp.solvable.complement-of-normal-hall-subgroup-by-order.proof-squeeze-the-intersection
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the lemma on complements by order.**
+
+  *Idea.* Coprimality squeezes $N \cap H$ to $1$, and the product formula then fills $G$.
+
+  Suppose first that $H$ is a complement of $N$, for any normal subgroup $N$. By the product formula ([[grp.cosets.product-formula]]), $|G| = |NH| = |N||H|/|N \cap H| = |N||H|$, so $|H| = |G|/|N| = m$.
+
+  Conversely, let $N$ be a normal Hall subgroup and $|H| = m$. The subgroup $N \cap H$ lies in both $N$ and $H$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $|N|$ and divides $|H| = m$. These are coprime, so $|N \cap H| = 1$. Then the product formula gives $|NH| = |N||H| = |N|m = |G|$, and since $NH \subseteq G$, the set $NH$ is all of $G$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 205
+  last: 216
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+legacy_target: grp.solvable.complement-of-normal-hall-subgroup-by-order
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, in both directions.

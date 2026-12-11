@@ -1,0 +1,28 @@
+id: x.grp.cosets.normal-subgroups.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** The subgroups are $\lbrace e \rbrace$, $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, $A_3 = \langle (1\,2\,3) \rangle$ and $S_3$. The normal ones are $\lbrace e \rbrace$, $A_3$ and $S_3$.
+
+  The classes of $S_3$ are $\lbrace e \rbrace$, the three transpositions and the two $3$-cycles ([[grp.cosets.eg-classes-of-small-groups]]). By condition 5 of [[grp.cosets.normal-subgroup]], a subgroup is normal exactly when it is a union of classes. $A_3 = \lbrace e \rbrace \cup \lbrace (1\,2\,3), (1\,3\,2) \rbrace$ is one; so are $\lbrace e \rbrace$ and $S_3$. A subgroup of order $2$ contains exactly one transposition, while the class of a transposition has three elements, so it is not a union of classes. For instance $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin \langle (1\,2) \rangle$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 440
+  last: 455
+solves: x.grp.cosets.normal-subgroups.01
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.cosets.eg-classes-of-small-groups
+- grp.cosets.eg-normal-subgroups-of-s4
+- grp.cosets.normal-subgroup
+- grp.zoo.dn-normal-subgroups
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - The same reading of subgroups against classes is made in [[grp.cosets.eg-normal-subgroups-of-s4]],
+    in Exercise 7 for $A_4$ and in [[grp.zoo.dn-normal-subgroups]].

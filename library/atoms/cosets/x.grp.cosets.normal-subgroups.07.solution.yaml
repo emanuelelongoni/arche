@@ -1,0 +1,30 @@
+id: x.grp.cosets.normal-subgroups.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $\lbrace e \rbrace$, $V_4$ and $A_4$.
+
+  By [[grp.cosets.normal-union-of-classes]], a normal subgroup has order $1$ plus a sum of some of $3, 4, 4$, dividing $12$. The sums are $1, 4, 5, 8, 9, 12$, and those dividing $12$ are $1, 4, 12$. The sum $4$ arises only as $1 + 3$: the candidate is $\lbrace e \rbrace$ with the three products of two transpositions, which is $V_4$, a subgroup, hence normal by condition 5. The sum $12$ is all of $A_4$. So the normal subgroups are $\lbrace e \rbrace$, $V_4$, $A_4$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 571
+  last: 586
+solves: x.grp.cosets.normal-subgroups.07
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.cosets.eg-normal-subgroups-of-s4
+- grp.cosets.index-two-normal
+- grp.cosets.normal-union-of-classes
+- grp.permutations.a4-no-subgroup-of-order-6
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - The count rules out a normal subgroup of order $6$; since a subgroup of index $2$ is always normal
+    ([[grp.cosets.index-two-normal]]), it follows that $A_4$ has no subgroup of order $6$ at all, which
+    is [[grp.permutations.a4-no-subgroup-of-order-6]]. The same method gives the normal subgroups of $S_4$
+    in [[grp.cosets.eg-normal-subgroups-of-s4]].

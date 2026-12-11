@@ -1,0 +1,42 @@
+id: x.grp.cosets.dedekind-law.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** The order is $8$: $D_4$, with the subgroups of [[grp.cosets.eg-pentagon-in-d4]].
+
+  *$D_4$ works.* There $K \cap L = \lbrace e \rbrace$, so the left side is $H$, of order $2$, while $\langle H, K \rangle = D_4$ and the right side is $L$, of order $4$.
+
+  *No smaller group works.* Let $H \le L$ and $K$ be subgroups of any group $G$. In three cases the two sides are equal.
+
+  - If $H = L$: the left side is $\langle H, K \cap H \rangle = H$, since $K \cap H \subseteq H$; the right side is $\langle H, K \rangle \cap H = H$, since $H \subseteq \langle H, K \rangle$.
+  - If $L = G$: both sides are $\langle H, K \rangle$.
+  - If $H = \lbrace e \rbrace$: both sides are $K \cap L$.
+
+  So a witness needs $\lbrace e \rbrace < H < L < G$. By Lagrange's theorem $\lvert G \rvert = [G : L]\,[L : H]\,\lvert H \rvert$, a product of three whole numbers each at least $2$; so $\lvert G \rvert \ge 8$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 599
+  last: 622
+solves: x.grp.cosets.dedekind-law.12
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate
+    cases are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate
+    cases are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
+references:
+- grp.cosets.eg-pentagon-in-d4
+- grp.cosets.false-modular-law-for-joins
+- grp.order.modular-lattice
+- grp.zoo.d4
+- tech.look-at-the-smallest-case
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate cases
+    are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
+  related_uses:
+  - '[[grp.cosets.false-modular-law-for-joins]]; [[grp.order.modular-lattice]]; [[grp.zoo.d4]], the smallest
+    witness to several other false statements.'

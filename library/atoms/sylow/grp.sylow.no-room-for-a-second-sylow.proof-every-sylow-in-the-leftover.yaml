@@ -1,0 +1,37 @@
+id: grp.sylow.no-room-for-a-second-sylow.proof-every-sylow-in-the-leftover
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the lemma on room for one Sylow subgroup.**
+
+  *Idea.* Every Sylow $p$-subgroup lies inside the set of elements of $p$-power order, and that set is no larger than one Sylow subgroup.
+
+  Let $X$ be the set of elements of $G$ whose order is a power of $p$. By hypothesis at least $|G| - p^a$ elements lie outside $X$, so $|X| \le p^a$. Let $S$ be any Sylow $p$-subgroup of $G$. It has order $p^a$ ([[grp.sylow.sylow-theorems]], part 1), and the order of each of its elements divides $p^a$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so is a power of $p$. Hence $S \subseteq X$, and
+
+  $$p^a = |S| \le |X| \le p^a .$$
+
+  So $S = X$. Every Sylow $p$-subgroup equals the one set $X$, so $n_p = 1$, and $X$ is a normal subgroup by [[grp.sylow.normal-iff-unique]]. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 233
+  last: 246
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.no-room-for-a-second-sylow
+references:
+- grp.cosets.lagrange
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-theorems
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - 'Direct: an inclusion between two finite sets, and a bound on the larger, force equality. The move
+    is [[tech.compare-sizes-to-force-equality]].'

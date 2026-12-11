@@ -1,0 +1,63 @@
+id: x.grp.products.semidirect-families.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Note first that $C = \lbrace \tau^b \rbrace = \lbrace t_b : b \in \mathbb{F}_p \rbrace = T$, the group of translations.
+
+  *$\operatorname{Aff}(\mathbb{F}_p) \le N_{S_p}(C)$.* The translations are a normal subgroup of $\operatorname{Aff}(\mathbb{F}_p)$ ([[grp.products.affine-group]]), so every affine map normalises $T = C$.
+
+  *$N_{S_p}(C) \le \operatorname{Aff}(\mathbb{F}_p)$, first solution.* Let $g \in S_p$ with $g C g^{-1} = C$. Then $g \tau g^{-1}$ is an element of $C$ other than $e$, so $g \tau g^{-1} = \tau^a$ for some $a \in \mathbb{F}_p^\times$; that is, $g \circ \tau = \tau^a \circ g$. Applied to a point $x$ this says
+
+  $$g(x + 1) = g(x) + a .$$
+
+  By induction $g(k \cdot 1) = g(0) + ka$ for $k = 0, 1, \dots, p - 1$, and every element of $\mathbb{F}_p$ is $k \cdot 1$ for such a $k$. So $g(x) = ax + g(0)$: $g = f_{a, g(0)}$ is affine.
+
+  *Second solution, by counting.* An element of order $p$ in $S_p$ is a $p$-cycle, because its order is the least common multiple of its cycle lengths, which are at most $p$ ([[grp.permutations.order-from-cycle-type]]). There are $(p-1)!$ different $p$-cycles: write the cycle starting from a fixed point, and arrange the other $p - 1$ points after it. Each subgroup of order $p$ contains $p - 1$ of them, and two different subgroups of order $p$ share only $e$. So $S_p$ has $(p-1)!/(p-1) = (p-2)!$ subgroups of order $p$. Any two $p$-cycles are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]), so these subgroups form one orbit under conjugation, and the stabiliser of $C$ in this action is $N_{S_p}(C)$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]),
+
+  $$|N_{S_p}(C)| = \frac{p!}{(p-2)!} = p(p - 1) = |\operatorname{Aff}(\mathbb{F}_p)| .$$
+
+  With the inclusion proved first, the two groups are equal.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1203
+  last: 1230
+solves: x.grp.products.semidirect-families.19
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: 'First solution: [[tech.act-on-normal-subgroup-by-automorphisms]], in that $g$ is pinned down
+    by the automorphism $\tau \mapsto \tau^a$ it induces on $C$. Second solution: [[tech.act-by-conjugation-on-subgroups]]
+    and [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: 'First solution: [[tech.act-on-normal-subgroup-by-automorphisms]], in that $g$ is pinned down
+    by the automorphism $\tau \mapsto \tau^a$ it induces on $C$. Second solution: [[tech.act-by-conjugation-on-subgroups]]
+    and [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: 'First solution: [[tech.act-on-normal-subgroup-by-automorphisms]], in that $g$ is pinned down
+    by the automorphism $\tau \mapsto \tau^a$ it induces on $C$. Second solution: [[tech.act-by-conjugation-on-subgroups]]
+    and [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.homs.n-over-c
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.order-from-cycle-type
+- grp.products.affine-group
+- grp.products.holomorph-as-normaliser
+- grp.sylow.counting
+- grp.sylow.sylow-of-sn
+- tech.act-by-conjugation-on-subgroups
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - 'First solution: [[tech.act-on-normal-subgroup-by-automorphisms]], in that $g$ is pinned down by the
+    automorphism $\tau \mapsto \tau^a$ it induces on $C$. Second solution: [[tech.act-by-conjugation-on-subgroups]]
+    and [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - $C$ is a Sylow $p$-subgroup of $S_p$, so the count $(p-2)!$ is the number of Sylow $p$-subgroups,
+    and $(p-2)! \equiv 1 \pmod p$ is Wilson's theorem ([[grp.sylow.sylow-of-sn]], [[grp.sylow.counting]]).
+    The group $\operatorname{Aff}(\mathbb{F}_p)$ as the normaliser of the translations inside the group
+    of all permutations is the case $G = C_p$ of [[grp.products.holomorph-as-normaliser]]. The centraliser
+    of $\tau$ is $C$ itself ([[grp.permutations.centraliser-of-n-cycle]]), and $N/C \cong \mathbb{F}_p^\times$
+    is an instance of [[grp.homs.n-over-c]].

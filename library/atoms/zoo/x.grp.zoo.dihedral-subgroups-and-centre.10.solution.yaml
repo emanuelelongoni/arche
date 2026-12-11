@@ -1,0 +1,28 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: 'Let $H \le D_n$ have odd order. Every element of $H$ has order dividing $|H|$ by Lagrange''s theorem
+  ([[grp.cosets.lagrange]]), so $H$ has no element of order $2$. Every reflection $s r^k$ has order $2$.
+  So $H$ consists of rotations: $H \le \langle r \rangle$. A subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]).
+  It is normal: conjugating $r^k$ by a rotation gives $r^k$ and by a reflection gives $r^{-k}$, which
+  lies in $H$ since $H$ is a subgroup.'
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 629
+  last: 642
+solves: x.grp.zoo.dihedral-subgroups-and-centre.10
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.normal-iff-unique
+annotations:
+  technique_note:
+  - None from the registry. Lagrange's theorem excludes the reflections, and normality is checked on the
+    two kinds of conjugate.
+  related_uses:
+  - Odd-order subgroups of a group with a normal subgroup of index $2$ always lie in it, by the same Lagrange
+    argument applied to the image in $C_2$; [[grp.sylow.normal-iff-unique]], since by this exercise a
+    Sylow $p$-subgroup of $D_n$ with $p$ odd is normal, hence the only one; [[grp.cosets.index-two-normal]].

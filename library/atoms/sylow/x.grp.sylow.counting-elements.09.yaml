@@ -1,0 +1,24 @@
+id: x.grp.sylow.counting-elements.09
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  **Exercise 9.** Find the step that is wrong, and say why.
+
+  *Claim.* No group of order $24$ has both $n_2 = 3$ and $n_3 = 4$.
+
+  *Proof.*
+  (1) A Sylow $3$-subgroup has order $3$, and two different ones meet only in $e$; so $n_3 = 4$ gives $8$ elements of order $3$.
+  (2) A Sylow $2$-subgroup has order $8$, so it contains $7$ elements other than $e$, each of order $2$, $4$ or $8$.
+  (3) Two different Sylow $2$-subgroups meet only in $e$, so $n_2 = 3$ gives $3 \times 7 = 21$ elements of order $2$, $4$ or $8$.
+  (4) No element has order $3$ and also order $2$, $4$ or $8$, so $G$ has at least $1 + 8 + 21 = 30$ elements.
+  (5) That is more than $24$, so no such group exists.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 651
+  last: 677
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

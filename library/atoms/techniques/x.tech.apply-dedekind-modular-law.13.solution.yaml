@@ -1,0 +1,42 @@
+id: x.tech.apply-dedekind-modular-law.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The hypothesis $A \cap \Phi(G) = \lbrace e \rbrace$ says that every non-trivial subgroup of $A$ is missed by some maximal subgroup; for a normal one, that maximal subgroup supplements it. A supplement of a non-trivial normal subgroup by a maximal subgroup, and a subgroup lying above that normal subgroup, would be the cue. They appear as follows. A complement is a smallest subgroup $H$ with $AH = G$, provided it meets $A$ only in $e$; so take $H$ as small as possible and show $A \cap H = \lbrace e \rbrace$. If not, $A \cap H$ is a non-trivial normal subgroup outside $\Phi(G)$, so some maximal subgroup $M$ supplements it, $G = (A \cap H)M$; and $H$ lies above the factor $A \cap H$: the cue.
+
+  Among the subgroups $H$ with $AH = G$ (there is at least one, $G$ itself) choose one of least order.
+
+  *$A \cap H$ is normal in $G$.* It is normalised by $H$, since $A$ is normal in $G$. It is normalised by $A$, since $A$ is abelian: $a y a^{-1} = y$ for $a \in A$ and $y \in A \cap H$. So it is normalised by every $g = ah$ in $AH = G$.
+
+  *$A \cap H = \lbrace e \rbrace$.* Suppose not. Since $A \cap H \subseteq A$ and $A \cap \Phi(G) = \lbrace e \rbrace$, $A \cap H \not\le \Phi(G)$, so some maximal subgroup $M$ of $G$ does not contain $A \cap H$. The set $(A \cap H)M$ is a subgroup, as $A \cap H$ is normal, and it contains $M$ strictly; so $G = (A \cap H)M$. Now $H$ contains the factor $A \cap H$, so the move gives $H = (A \cap H)(M \cap H)$. Hence
+
+  $$G = AH = A(A \cap H)(M \cap H) = A(M \cap H).$$
+
+  And $M \cap H \ne H$, for otherwise $A \cap H \le H \le M$. So $M \cap H$ is a smaller subgroup with $A(M \cap H) = G$, against the choice of $H$. Therefore $A \cap H = \lbrace e \rbrace$ and $H$ is a complement of $A$.
+
+  *The hypothesis is needed.* In $C_4$ the subgroup $A$ of order $2$ is $\Phi(C_4)$, the only maximal subgroup, and it has no complement: a complement would have order $2$ and meet $A$ only in $e$, but $A$ is the only subgroup of order $2$. A positive example: in $S_4$, $\Phi(S_4) = \lbrace e \rbrace$ and $V_4$ has the complement $S_3$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 492
+  last: 517
+solves: x.tech.apply-dedekind-modular-law.13
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]], then [[tech.apply-dedekind-modular-law]].'
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]], then [[tech.apply-dedekind-modular-law]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]], then [[tech.apply-dedekind-modular-law]].'
+references:
+- grp.nilpotent.abelian-normal-complemented
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- tech.apply-dedekind-modular-law
+- tech.choose-an-extremal-object
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]], then [[tech.apply-dedekind-modular-law]].'
+  related_uses:
+  - '[[grp.nilpotent.abelian-normal-complemented]], which is this statement; Problem 3 of this lesson,
+    with the same three moves; [[grp.solvable.maximal-subgroup-complements-minimal-normal]].'

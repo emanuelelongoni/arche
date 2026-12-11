@@ -1,0 +1,32 @@
+id: x.grp.extensions.transfer.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $V(\pm 1) = V(\pm i) = 1$ and $V(\pm j) = V(\pm k) = -1$. The image is $\lbrace 1, -1 \rbrace$ and the kernel is $\langle i \rangle$. The transfer from $Q_8$ to $Z(Q_8) = \lbrace 1, -1 \rbrace$ is trivial.
+
+  $H = \lbrace 1, i, -1, -i \rbrace$ is cyclic, hence abelian, so $H' = \lbrace 1 \rbrace$ and $V$ takes values in $H$. It has index $2$; take the transversal $1, j$.
+
+  *$V(i)$.* $i \cdot 1 = 1 \cdot i$, factor $i$. $i \cdot j = k$, and $k = j \cdot (j^{-1} k) = j \cdot (-jk) = j \cdot (-i)$, factor $-i$. So $V(i) = i \cdot (-i) = -i^2 = 1$.
+
+  *$V(j)$.* $j \cdot 1 = j \cdot 1$, factor $1$. $j \cdot j = -1 = 1 \cdot (-1)$, factor $-1$. So $V(j) = -1$.
+
+  Since $V$ is a homomorphism, $V(k) = V(ij) = V(i)V(j) = -1$, $V(-1) = V(i)^2 = 1$, and $V(-g) = V(-1)V(g) = V(g)$ for every $g$. The kernel contains $\pm 1, \pm i$ and nothing else.
+
+  *Into the centre.* $Z(Q_8) = \lbrace 1, -1 \rbrace$ has index $4$, so $V(g) = g^4$ by the theorem on central subgroups, and every element of $Q_8$ has order dividing $4$. So the transfer is trivial.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 319
+  last: 342
+solves: x.grp.extensions.transfer.01
+techniques: []
+references:
+- grp.extensions.derived-exponent-divides-index
+annotations:
+  technique_note:
+  - 'None from the registry. The statement names the transfer, so nothing has to be chosen: its values
+    on the generators $i$ and $j$ are computed from the definition, the rest follow from the homomorphism
+    property, and the second part reads off the power-map form.'
+  related_uses:
+  - The same computation for the dihedral group of order $8$ is Exercise 3. The power-map form for a central
+    subgroup is used in [[grp.extensions.derived-exponent-divides-index]] and in Exercise 14.

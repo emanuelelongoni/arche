@@ -1,0 +1,44 @@
+id: grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A for orders below 60: look at all composition factors at once.**
+
+  *Idea.* A composition factor of $G$ is a simple group whose order divides $|G|$. Below $60$ the only simple groups are the groups of prime order.
+
+  *Proof.* Let $|G| < 60$. $G$ is finite, so it has a composition series $G = G_0 > G_1 > \dots > G_k = 1$ ([[grp.series.composition-series]]), each factor $G_i/G_{i+1}$ simple. The order of $G_i/G_{i+1}$ divides $|G_i|$, which divides $|G|$, by Lagrange's theorem; so it is less than $60$. By [[grp.sylow.no-simple-below-60]] no non-abelian simple group has order less than $60$, so each factor is an abelian simple group, and an abelian simple group has prime order ([[grp.solvable.solvable-simple-is-prime-order]]). So $G$ has a composition series whose factors all have prime order, which is definition (c) of [[grp.solvable.solvable-group]]. $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 257
+  last: 266
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
+    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.series.composition-series
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
+    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.solvable.solvable-equivalent-definitions
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
+    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
+    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.sylow.no-simple-below-60
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
+    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+references:
+- grp.cosets.lagrange
+- grp.series.composition-series
+- grp.solvable.solvable-equivalent-definitions
+- grp.solvable.solvable-group
+- grp.solvable.solvable-simple-is-prime-order
+- grp.sylow.no-simple-below-60
+annotations:
+  uses_note:
+  - '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+  packaging:
+  - Direct.
+proves: grp.solvable.order-below-60-solvable

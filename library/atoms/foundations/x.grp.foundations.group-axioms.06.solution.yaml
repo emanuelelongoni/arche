@@ -1,0 +1,43 @@
+id: x.grp.foundations.group-axioms.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  In each part a bijection $f$ from a known group onto the set is chosen, and the operation is $x \ast y = f\big(f^{-1}(x) f^{-1}(y)\big)$, written in the known group's notation. By [[grp.foundations.transport-of-structure]] this is a group operation with identity $f(e)$.
+
+  (a) Take $f : \mathbb{Z} \to \mathbb{Z}$, $f(t) = t + 5$, a bijection with inverse $x \mapsto x - 5$, and carry addition across:
+
+  $$a \ast b = f\big((a - 5) + (b - 5)\big) = a + b - 5 .$$
+
+  The identity is $f(0) = 5$: $5 \ast b = b$. The inverse of $a$ is $f(-(a - 5)) = 10 - a$: $a \ast (10 - a) = 5$. Associativity, checked directly: both bracketings of $a \ast b \ast c$ give $a + b + c - 10$.
+
+  (b) Take $h : \mathbb{Z} \to \lbrace 0, 1, 2, \dots \rbrace$ with $h(k) = 2k$ for $k \ge 0$ and $h(k) = -2k - 1$ for $k < 0$. It sends $0, 1, 2, \dots$ to the even numbers $0, 2, 4, \dots$ and $-1, -2, -3, \dots$ to the odd numbers $1, 3, 5, \dots$, so it is a bijection, with inverse $h^{-1}(m) = m/2$ for $m$ even and $h^{-1}(m) = -(m+1)/2$ for $m$ odd. Carry addition across:
+
+  $$m \ast m' = h\big(h^{-1}(m) + h^{-1}(m')\big) .$$
+
+  The identity is $h(0) = 0$. For instance $1 = h(-1)$ and $2 = h(1)$, so $1 \ast 2 = h(0) = 0$: the inverse of $1$ is $2$. And $3 \ast 3 = h(-2 + (-2)) = h(-4) = 7$. No formula without cases is needed; the rule above is explicit.
+
+  (c) Take $F : (0, \infty) \to (0, 1)$, $F(t) = t/(1 + t)$, from the positive reals under multiplication. It is a bijection, with inverse $x \mapsto x/(1 - x)$: for $0 < x < 1$, $t = x/(1-x)$ is positive and $F(t) = x$, and $F(t)$ lies in $(0, 1)$ for every $t > 0$. Carry multiplication across:
+
+  $$x \ast y = F\!\left(\frac{x}{1 - x} \cdot \frac{y}{1 - y}\right) = \frac{xy}{(1 - x)(1 - y) + xy} = \frac{xy}{1 - x - y + 2xy} .$$
+
+  The denominator $(1-x)(1-y) + xy$ is positive on $(0,1)$, as both terms are. The identity is $F(1) = \frac{1}{2}$, and indeed $\frac{1}{2} \ast y = \frac{y/2}{1/2} = y$. The inverse of $x$ is $F\big((1-x)/x\big) = 1 - x$, and one checks $x \ast (1 - x) = \frac{x(1-x)}{2x(1-x)} = \frac{1}{2}$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 546
+  last: 581
+solves: x.grp.foundations.group-axioms.06
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.foundations.eg-circle-operation
+- grp.foundations.transport-of-structure
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same move is made in [[grp.foundations.eg-circle-operation]], Exercise 13 and Exercise 14. Part
+    (b) shows that the shape of the formula does not matter, only the bijection; the bijection used there
+    between the integers and the natural numbers is the one behind every enumeration of $\mathbb{Z}$.

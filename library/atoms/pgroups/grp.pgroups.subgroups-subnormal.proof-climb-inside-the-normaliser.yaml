@@ -1,0 +1,31 @@
+id: grp.pgroups.subgroups-subnormal.proof-climb-inside-the-normaliser
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on chains: climb inside the normaliser.**
+
+  *Idea.* $H$ is normal in $N_G(H)$, and $N_G(H)/H$ is a non-trivial $p$-group. A subgroup of order $p$ of that quotient pulls back to a subgroup in which $H$ is normal of index $p$. Repeat.
+
+  We use induction on $n - k$. If $k = n$, then $H = G$ and the chain $H_0 = G$ will do. Let $k < n$ and put $N = N_G(H)$. By [[grp.pgroups.normalisers-grow]], $H < N$, and $H$ is normal in $N$. So $N/H$ is a group of order $p^j$ with $j \ge 1$. Choose a non-identity element of $N/H$; a power of it has order $p$ ([[grp.foundations.order-of-power]]) and generates a subgroup $C$ of order $p$. Let $H_1 = \lbrace g \in N : gH \in C \rbrace$. By the correspondence theorem ([[grp.homs.correspondence]]), $H_1$ is a subgroup of $N$ containing $H$, of order $p \cdot p^k = p^{k+1}$. And $H$ is normal in $H_1$, because it is normal in $N$ and $H_1 \le N$. Now $H_1$ has order $p^{k+1}$ and $n - (k+1) < n - k$, so by the induction hypothesis there is a chain $H_1 < H_2 < \cdots < H_{n-k} = G$ with each term normal of index $p$ in the next. Put $H_0 = H$ in front. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 294
+  last: 303
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+- atom: grp.pgroups.normalisers-grow
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+legacy_target: grp.pgroups.subgroups-subnormal
+references:
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.pgroups.normalisers-grow
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+  packaging:
+  - Induction on $n - k$, building the chain from the bottom.

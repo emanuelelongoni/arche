@@ -1,0 +1,34 @@
+id: x.grp.free.presentations-of-standard-groups.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** One family does all three: $E_n = \langle a, b \mid a^n b^{-2},\ b a b^{-1} a \rangle$ for $n = 2, 3, 6$, of orders $8$, $12$, $24$. It is $Q_8$, $\mathrm{Dic}_3$ and $\mathrm{Dic}_6$.
+
+  *The order is $4n$.* The dicyclic presentation of [[grp.free.dicyclic-presentation]] has the two relators of $E_n$ and the third relator $a^{2n}$. That relator is a consequence of the other two: in $E_n$, $b$ commutes with $b^2 = a^n$, while $b a^n b^{-1} = (b a b^{-1})^n = a^{-n}$; so $a^n = a^{-n}$ and $a^{2n} = e$. (The argument is set out line by line in [[x.grp.free.presentations-of-standard-groups.13]].) A relator that already holds may be added without changing the group. So $E_n$ is the group of the dicyclic presentation and has order $4n$.
+
+  *Not cyclic.* For $n \ge 2$ the element $a$ has order $2n \ge 4$, so $a \ne a^{-1}$ and $b a = a^{-1} b \ne a b$. The group is not abelian.
+
+  Other answers exist. A marker should accept any two-generator, two-relator presentation with a correct proof of the order; for instance $\langle a, b \mid a^4 = b^2,\ bab^{-1} = a^{-1} \rangle$ has order $16$, not $8$, and would be wrong for $N = 8$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 950
+  last: 969
+solves: x.grp.free.presentations-of-standard-groups.06
+techniques:
+- atom: tech.conjugate-to-a-power-and-collapse
+  citation: '[[tech.conjugate-to-a-power-and-collapse]].'
+references:
+- grp.free.dicyclic-presentation
+- grp.free.false-order-is-the-product-of-exponents
+- grp.free.positive-deficiency-infinite
+- grp.free.quaternion-presentation
+- tech.conjugate-to-a-power-and-collapse
+- x.grp.free.presentations-of-standard-groups.13
+annotations:
+  technique_note:
+  - '[[tech.conjugate-to-a-power-and-collapse]].'
+  related_uses:
+  - That a group needing two generators needs at least two relators to be finite is [[grp.free.positive-deficiency-infinite]].
+    The second presentation of $Q_8$ in [[grp.free.quaternion-presentation]] also has two relators. The
+    collapse of a relator from a conjugation relation is the mechanism of [[grp.free.false-order-is-the-product-of-exponents]].

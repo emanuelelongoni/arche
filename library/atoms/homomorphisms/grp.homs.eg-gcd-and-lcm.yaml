@@ -1,0 +1,25 @@
+id: grp.homs.eg-gcd-and-lcm
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the diamond in $\mathbb{Z}$ gives $\gcd \cdot \operatorname{lcm} = ab$).** Let $a, b$ be positive integers. Every subgroup of $\mathbb{Z}$ is $c\mathbb{Z}$ for a unique $c \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  - $a\mathbb{Z} + b\mathbb{Z}$ is a subgroup, say $d\mathbb{Z}$ with $d > 0$. It contains $a$ and $b$, so $d$ divides both. Any common divisor of $a$ and $b$ divides every $ax + by$, in particular $d$. So $d = \gcd(a, b)$.
+  - $a\mathbb{Z} \cap b\mathbb{Z}$ is a subgroup, say $m\mathbb{Z}$ with $m > 0$ (it contains $ab$). Its elements are the common multiples of $a$ and $b$, and each of them is a multiple of $m$. So $m = \operatorname{lcm}(a, b)$.
+
+  Every subgroup of $\mathbb{Z}$ is normal, so the theorem applies with $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$:
+
+  $$d\mathbb{Z}/b\mathbb{Z} \;\cong\; a\mathbb{Z}/m\mathbb{Z} .$$
+
+  The left side has $b/d$ elements (the cosets of $0, d, 2d, \dots, b - d$), and the right side has $m/a$. So $b/d = m/a$, that is
+
+  $$\gcd(a, b)\cdot \operatorname{lcm}(a, b) = ab ,$$
+
+  proved without factorising into primes. For $a = 12$, $b = 18$: $d = 6$, $m = 36$, and $18/6 = 3 = 36/12$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 328
+  last: 343
+references:
+- grp.foundations.subgroups-of-cyclic

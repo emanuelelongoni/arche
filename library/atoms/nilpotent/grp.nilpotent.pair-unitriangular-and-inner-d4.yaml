@@ -1,0 +1,40 @@
+id: grp.nilpotent.pair-unitriangular-and-inner-d4
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Two groups of automorphisms that move each element only within its coset.**
+
+  *Case 1: unitriangular matrices on $\mathbb{F}_p^3$.* Let $p$ be a prime and $V = \mathbb{F}_p^3$, written as columns, with standard basis $e_1, e_2, e_3$. As a group under addition $V$ is elementary abelian, and its automorphisms are the invertible $3 \times 3$ matrices over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). Take the chain
+
+  $$V = W_0 \ge W_1 = \langle e_1, e_2 \rangle \ge W_2 = \langle e_1 \rangle \ge W_3 = 0 .$$
+
+  Ask which matrices $g$ satisfy $g(v) - v \in W_{i+1}$ for every $v \in W_i$ and every $i$. Taking $v = e_1 \in W_2$ gives $g(e_1) - e_1 \in W_3 = 0$; taking $v = e_2 \in W_1$ gives $g(e_2) - e_2 \in \langle e_1 \rangle$; taking $v = e_3 \in W_0$ gives $g(e_3) - e_3 \in \langle e_1, e_2 \rangle$. Reading the columns of $g$, these say exactly that
+
+  $$g = \begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{F}_p .$$
+
+  Conversely every such matrix satisfies the condition for every $v$, because $g - 1$ is linear and sends $W_0$ into $W_1$, $W_1$ into $W_2$ and $W_2$ to $0$. So these automorphisms form the upper unitriangular group $U_3(\mathbb{F}_p)$, of order $p^3$. It is not abelian, but it has class $2$ ([[grp.nilpotent.unitriangular-nilpotent]]): its commutators all lie in the subgroup of matrices with $a = b = 0$, which is its centre.
+
+  *Case 2: inner automorphisms of $D_4$.* Let $Z = Z(D_4) = \lbrace e, r^2 \rbrace$ and take the chain $D_4 \ge Z \ge 1$. Ask which automorphisms $a$ of $D_4$ satisfy $x^{-1} a(x) \in Z$ for all $x \in D_4$ and $a(z) = z$ for $z \in Z$. The second condition holds for every automorphism, since $r^2$ is the only central element other than $e$. The first forces $a(r) \in rZ = \lbrace r, r^3 \rbrace$ and $a(s) \in sZ = \lbrace s, r^2 s \rbrace$: four possibilities, and each is an automorphism, since $r^{\pm 1}$ has order $4$, $s$ and $r^2 s$ have order $2$, and conjugating $r^{\pm 1}$ by either gives its inverse. Conversely, each of the four satisfies the first condition for every $x$, not only for $r$ and $s$: $Z$ is normal and $a(Z) = Z$, so $a$ induces an automorphism $xZ \mapsto a(x)Z$ of $D_4/Z$; it fixes the generators $rZ$ and $sZ$, so it is the identity, and $a(x) Z = xZ$ says $x^{-1} a(x) \in Z$. The inner automorphisms provide all four: $c_e$; $c_r$, which fixes $r$ and sends $s$ to $r s r^{-1} = r^2 s$; $c_s$, which sends $r$ to $r^{-1}$ and fixes $s$; and $c_{rs}$, which sends $r$ to $r^{-1}$ and $s$ to $r^2 s$. They form $\mathrm{Inn}(D_4) \cong D_4 / Z \cong V_4$, an abelian group.
+
+  **Prompt.** In each case there is a chain of normal subgroups ending at the trivial subgroup, and a group of automorphisms each of which moves every element of a term only within its coset of the next term. Count the steps of each chain. What group do the automorphisms form, and how far is it from being abelian? Compare the orders of the groups of automorphisms with the orders of the groups they act on.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The chain of Case 1 has three steps, and the automorphisms form a group of class $2$: not abelian, but every commutator is central. The chain of Case 2 has two steps, and the automorphisms form an abelian group, of class $1$. In both, the class is one less than the number of steps; that is the first theorem of this lesson ([[grp.nilpotent.stability-group-nilpotent]]), and the unitriangular groups of every degree show that one less is the best possible.
+
+  The orders also match a pattern: $p^3$ for automorphisms of a group of order $p^3$, and $4$ for automorphisms of a group of order $8$. In both cases the only primes dividing the order of the group of automorphisms are primes dividing the order of the group acted on; that is the second theorem ([[grp.nilpotent.stability-group-coprime]]).
+
+  The reason in both cases is the same. An automorphism $a$ of this kind changes an element $x$ by a factor $x^{-1} a(x)$ that lies one step further down the chain. Composing two such automorphisms in either order changes $x$ by the same factors to first order, and the commutator of the two moves $x$ only by something two steps further down. For a chain of $n$ steps, a commutator of $n$ such automorphisms, $[a_1, a_2, \dots, a_n]$ with $n - 1$ brackets, moves nothing: in Case 2 a single commutator $[a_1, a_2]$ is already the identity, and in Case 1 it takes $[a_1, a_2, a_3]$.
+
+  </details>
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 104
+  last: 131
+references:
+- grp.nilpotent.stability-group-coprime
+- grp.nilpotent.stability-group-nilpotent
+- grp.nilpotent.unitriangular-nilpotent
+- grp.pgroups.elementary-abelian

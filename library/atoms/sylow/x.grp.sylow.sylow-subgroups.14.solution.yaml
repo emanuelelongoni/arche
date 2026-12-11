@@ -1,0 +1,31 @@
+id: x.grp.sylow.sylow-subgroups.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Let $g$ be a $p$-element, of order $p^k$. In $G/N$, $(gN)^{p^k} = g^{p^k} N = N$, so the order of $gN$ divides $p^k$. By Lagrange's theorem in $G/N$ it also divides $|G/N| = [G:N]$, which is prime to $p$. So the order of $gN$ is $1$: $gN = N$, that is $g \in N$.
+
+  Every element of a $p$-subgroup is a $p$-element, so every $p$-subgroup of $G$ lies in $N$; in particular every Sylow $p$-subgroup of $G$ does. Now compare the two sets. If $P \in \mathrm{Syl}_p(G)$ then $P \le N$, so $P \in \mathrm{Syl}_p(N)$ by [[grp.sylow.first-facts]] (d). If $Q \in \mathrm{Syl}_p(N)$, then $Q$ is a $p$-subgroup of $G$, so it lies in some $P \in \mathrm{Syl}_p(G)$ by (a) of the first facts; $P \le N$, so $P$ is a $p$-subgroup of $N$ containing $Q$, and maximality of $Q$ in $N$ gives $Q = P$. So the two sets are equal.
+
+  For instance, with $G = S_4$, $N = A_4$ and $p = 3$, the four Sylow $3$-subgroups of $A_4$ are all the Sylow $3$-subgroups of $S_4$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 632
+  last: 649
+solves: x.grp.sylow.sylow-subgroups.14
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], for the first step.'
+references:
+- grp.sylow.first-facts
+- grp.sylow.normal-sylow-index
+- tech.work-in-a-quotient
+- x.grp.sylow.sylow-subgroups.07
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], for the first step.'
+  related_uses:
+  - '[[x.grp.sylow.sylow-subgroups.07]] (b) is the second half in general form. How the Sylow subgroups
+    of an arbitrary normal subgroup sit inside those of $G$ is the subject of the lesson on normalisers
+    and inheritance, and the first step, following an element into $G/N$ and comparing orders there, is
+    also the first step of Proof B of [[grp.sylow.normal-sylow-index]].'

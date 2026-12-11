@@ -1,0 +1,27 @@
+id: grp.classification.eg-order-24-families
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the fifteen groups of order 24, by how they arise).**
+
+  1. *Abelian, three:* $C_{24}$, $C_{12} \times C_2$ and $C_6 \times C_2 \times C_2$ ($24 = 2^3 \cdot 3$, and $3$ is written as a sum in three ways; [[grp.abelian.finite-structure]]). The last is also written $C_3 \times C_2^3$.
+  2. *Direct products of non-abelian groups with smaller ones, six:* $C_2 \times A_4$, $C_2 \times D_6$, $C_2 \times \mathrm{Dic}_3$, $C_3 \times D_4$, $C_3 \times Q_8$, $C_4 \times S_3$. Since $D_6 \cong S_3 \times C_2$ ([[grp.classification.eg-s3-times-c2-is-d6]]), the second is also $C_2 \times C_2 \times S_3$.
+  3. *Not the direct product of two proper subgroups, six:*
+     - $S_4$ ([[grp.zoo.s4]]) and $SL_2(\mathbb{F}_3)$ ([[grp.zoo.sl2-f3]]);
+     - $D_{12}$ and $\mathrm{Dic}_6$ ($a^{12} = e$, $b^2 = a^6$, $b a b^{-1} = a^{-1}$);
+     - $C_3 \rtimes C_8$: $a^3 = b^8 = e$, $b a b^{-1} = a^{-1}$;
+     - $C_3 \rtimes D_4$: with $D_4 = \langle r, s \rangle$, $r^4 = s^2 = e$, $s r s^{-1} = r^{-1}$, acting on $C_3 = \langle a \rangle$ by $r a r^{-1} = a^{-1}$ and $s a s^{-1} = a$. The kernel of this action is $\langle r^2, s \rangle$, a Klein four-group. (With the cyclic kernel $\langle r \rangle$ instead, that is $r a r^{-1} = a$ and $s a s^{-1} = a^{-1}$, the same construction gives $D_{12}$, not a new group.)
+
+  *Facts about these models, each checked by the script.* All fifteen have order $24$, the twelve groups of families 2 and 3 are not abelian, and none of the six of family 3 is the direct product of two proper subgroups. The fifteen are pairwise non-isomorphic; indeed, their order statistics are fifteen different lists, so the order statistics alone tell any two groups of order $24$ apart. The search of the script finds exactly fifteen classes, each isomorphic to one of them.
+
+  *What is not proved here.* That every group of order $24$ is one of these fifteen. No lesson of this library proves it; a proof by hand would start from the Sylow subgroups (one or three of order $8$, one or four of order $3$) and run to many cases.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 417
+  last: 431
+references:
+- grp.abelian.finite-structure
+- grp.classification.eg-s3-times-c2-is-d6
+- grp.zoo.s4
+- grp.zoo.sl2-f3

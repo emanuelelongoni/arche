@@ -1,0 +1,28 @@
+id: x.grp.foundations.order-of-element.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $T_d$ be the set of elements of order $d$. If $g \in T_d$ then $g^{-1} \in T_d$, because $|g^{-1}| = |g|$ ([[grp.foundations.order-of-conjugate]]). And $g \ne g^{-1}$: otherwise $g^2 = e$ and $|g|$ would divide $2$, but $d \ge 3$. Two sets $\lbrace g, g^{-1} \rbrace$ are equal or disjoint, since the set is determined by any one of its elements. So $T_d$ is a disjoint union of two-element sets, and $|T_d|$ is even. $\blacksquare$
+
+  For $d = 2$ it fails. The residues modulo $2$ under addition have exactly one involution, the residue $1$, since $1 + 1 \equiv 0$; so do the residues modulo $4$, with the residue $2$. And it fails in a very definite way: by [[grp.foundations.even-order-has-involution]] the number of involutions of a finite group is $0$ when the order is odd and odd when the order is even, so it is never a positive even number.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 671
+  last: 686
+solves: x.grp.foundations.order-of-element.12
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.foundations.even-order-has-involution
+- grp.foundations.order-of-conjugate
+- tech.count-elements-by-order
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - 'More is true: the number of elements of order $d$ is a multiple of $\varphi(d)$, the number of integers
+    between $1$ and $d$ coprime to $d$, which is even for $d \ge 3$ ([[tech.count-elements-by-order]],
+    and `grp.foundations.elements-of-each-order` in lesson 9). Exercise 9 is the same pairing.'

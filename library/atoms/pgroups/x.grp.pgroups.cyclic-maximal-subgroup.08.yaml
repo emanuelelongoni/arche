@@ -1,0 +1,22 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.08
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims that for $n \ge 3$ a group $G$ of order $2^n$ with an element $x$ of order $2^{n-1}$ and an element $y \notin \langle x \rangle$ with $y x y^{-1} = x^{-1}$ is always dihedral. Exactly one step is wrong. Which, and why?
+
+  1. $y^2$ lies in $\langle x \rangle$, say $y^2 = x^s$. Since $y$ commutes with $y^2$ and inverts every element of $\langle x \rangle$, $x^s = x^{-s}$, so $s \equiv 0$ or $s \equiv 2^{n-2} \pmod{2^{n-1}}$.
+  2. If $s \equiv 0$, then $y^2 = e$ and $G$ is dihedral. Suppose $s \equiv 2^{n-2}$.
+  3. For every integer $c$, the element $x^c y$ lies outside $\langle x \rangle$ and conjugates $x$ to $x^{-1}$.
+  4. For every integer $c$, $(x^c y)^2 = x^c\,(y x^c y^{-1})\,y^2 = x^c \cdot x^c \cdot x^s = x^{2c + s}$.
+  5. Take $c = 2^{n-3}$. Then $2c + s = 2^{n-1} \equiv 0$, so $y' = x^c y$ satisfies $y'^2 = e$.
+  6. By steps 3 and 5, $x$ and $y'$ satisfy the dihedral relations, so $G$ is dihedral.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 778
+  last: 800
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

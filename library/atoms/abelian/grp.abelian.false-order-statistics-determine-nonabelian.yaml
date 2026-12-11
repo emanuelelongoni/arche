@@ -1,0 +1,23 @@
+id: grp.abelian.false-order-statistics-determine-nonabelian
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False: "two finite groups with the same number of elements of each order are isomorphic"** (the hypothesis that the groups are abelian, dropped).
+
+  *Why it is tempting.* It is statement (e) of [[grp.abelian.isomorphism-criterion]] without the word "abelian", and nothing in (e) mentions commutativity.
+
+  *Witness, order 27.* $C_3 \times C_3 \times C_3$ and the Heisenberg group of order $27$ ([[grp.zoo.heisenberg-p]]), the group of $3 \times 3$ upper triangular matrices over the field with $3$ elements with every diagonal entry $1$. Such a matrix is $I + N$ with $N$ strictly upper triangular, so $N^3 = 0$, and $(I + N)^3 = I + 3N + 3N^2 + N^3 = I$ because $3 = 0$ in the field. So in both groups the $26$ elements other than the identity have order $3$. The Heisenberg group is not abelian: the two matrices with a single entry $1$ above the diagonal, one in position $(1, 2)$ and the other in position $(2, 3)$, give products in the two orders that differ in position $(1, 3)$.
+
+  *Witness, order 16, one group abelian.* $C_4 \times C_4$, the group $Q_8 \times C_2$ ([[grp.zoo.q8]]), and the group of pairs $(a, b)$ of integers modulo $4$ with $(a, b)(c, d) = (a + (-1)^b c,\ b + d)$, which is $C_4$ with a second $C_4$ acting by inversion. In $Q_8 \times C_2$, $(q, t)^2 = (q^2, e)$, which is the identity exactly when $q = \pm 1$, and $q^4 = 1$ for every $q$; so it has $3$ elements of order $2$ and $12$ of order $4$, as $C_4 \times C_4$ has. It is not abelian: in $Q_8$, $ij = k$ and $ji = -k$, so $(i, e)(j, e) \ne (j, e)(i, e)$. A computer count gives the same numbers for the third group, and checks that it is not abelian.
+
+  *Where the argument fails.* In the proof of the criterion, (e) implies (c) for any two finite groups. The step to (b) and (a) uses a decomposition into cyclic subgroups, which a non-abelian group does not have; there the sets $G[n]$ need not even be subgroups ([[grp.abelian.false-power-map-homomorphism-nonabelian]]).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 380
+  last: 390
+references:
+- grp.abelian.false-power-map-homomorphism-nonabelian
+- grp.abelian.isomorphism-criterion
+- grp.zoo.heisenberg-p
+- grp.zoo.q8

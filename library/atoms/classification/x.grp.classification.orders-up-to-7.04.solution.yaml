@@ -1,0 +1,31 @@
+id: x.grp.classification.orders-up-to-7.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Missing step 1.** *$b^2 \in H$, because $H$ has index $2$: its two left cosets are $H$ and $bH$, and if $b^2$ were in $bH$ then $b = b^{-1} b^2$ would be in $H$.*
+
+  Step 2 needs exactly this: it treats $b^2$ as an element of $H$. The index is $6 / 3 = 2$ by Lagrange's theorem, and the left cosets of $H$ partition $G$ ([[grp.cosets.coset]]). Normality of $H$ is not needed for this step, only that there are two cosets.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 470
+  last: 495
+solves: x.grp.classification.orders-up-to-7.04
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: the step places the square of an
+    element outside a subgroup of index $2$.'
+references:
+- grp.classification.largest-order-dichotomy
+- grp.classification.order-8
+- grp.cosets.coset
+- grp.zoo.dicn
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: the step places the square of an element
+    outside a subgroup of index $2$.'
+  related_uses:
+  - The same step is part 3 of [[grp.classification.largest-order-dichotomy]], and it opens the analysis
+    of every group with a cyclic subgroup of index $2$, such as those of order $8$ ([[grp.classification.order-8]])
+    and the dicyclic groups ([[grp.zoo.dicn]]).

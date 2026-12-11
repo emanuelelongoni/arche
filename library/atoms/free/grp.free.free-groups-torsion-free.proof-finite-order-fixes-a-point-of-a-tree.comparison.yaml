@@ -1,0 +1,21 @@
+id: grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the two proofs of torsion-freeness.** Proof A computes: it gives the length of every
+  power, which is what the theorem on roots needs, and it uses nothing but the cancellation of reduced
+  words. Proof B computes nothing about $g$; it uses only that $F$ acts on a tree so that no element other
+  than $e$ fixes a vertex or turns an edge round. Step 1 holds for any finite group acting on any tree
+  (the proof used only that walks without backtracking are shortest), so Proof B shows that every group
+  acting on a tree with no element other than $e$ fixing a vertex or turning an edge round is torsion-free.
+  That is a consequence of [[grp.free.free-action-implies-free]] which can be seen directly. The two ideas
+  are different: one is an estimate of length, the other a fixed point.'
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 402
+  last: 424
+source_proof_group:
+- grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word
+- grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree
+references:
+- grp.free.free-action-implies-free

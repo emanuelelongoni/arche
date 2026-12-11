@@ -1,0 +1,45 @@
+id: x.grp.series.indecomposable-groups.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *A reduction.* $U(n)$ is a finite abelian group. A finite abelian group is indecomposable exactly when it is cyclic of prime power order greater than $1$: one direction is [[grp.series.indecomposable-cyclic-groups]], the other is Exercise 4 (e). So the question is for which $n$ the group $U(n)$ is cyclic of prime power order.
+
+  (a) The orders are $\varphi(n)$, and $U(n)$ is cyclic exactly for $n = 1, 2, 4, p^e, 2p^e$ with $p$ an odd prime ([[grp.homs.cyclic-unit-groups]]).
+
+  | $n$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | $U(n)$ | $C_2$ | $C_2$ | $C_4$ | $C_2$ | $C_6$ | $V_4$ | $C_6$ | $C_4$ | $C_{10}$ | $V_4$ |
+  | indecomposable | yes | yes | yes | yes | no | no | no | yes | no | no |
+
+  (b) The indecomposable cases so far are $n = 3, 4, 5, 6, 10$: the number $4$, and the numbers $p$ and $2p$ for $p = 3$ and $p = 5$, primes with $p - 1$ a power of $2$. The primes $7$ and $11$ fail because $6$ and $10$ are not prime powers. Guess: $U(n)$ is indecomposable exactly when $n = 4$, or $n = p$ or $n = 2p$ for an odd prime $p$ such that $p - 1$ is a power of $2$. Tests: $U(16)$ is not cyclic, so decomposable, and $16$ is not on the list. $17$ is prime and $16 = 2^4$, and $U(17) \cong C_{16}$ is indecomposable. $34 = 2 \cdot 17$ and $U(34) \cong U(2) \times U(17) \cong C_{16}$.
+
+  (c) **Claim.** $U(n)$ is indecomposable if and only if $n = 4$, or $n = p$ or $n = 2p$ where $p$ is an odd prime with $p - 1$ a power of $2$.
+
+  *Proof.* By the reduction, $U(n)$ must be cyclic, so $n \in \lbrace 1, 2, 4 \rbrace$ or $n = p^e$ or $n = 2p^e$ with $p$ an odd prime and $e \ge 1$. $U(1)$ and $U(2)$ are trivial, so not indecomposable. $U(4)$ has order $2$: indecomposable. For $n = p^e$ or $2p^e$ the group is cyclic of order $\varphi(n) = p^{e-1}(p-1)$. If $e \ge 2$, this is divisible by the odd prime $p$ and by $2$ (as $p - 1$ is even), so it is not a prime power. If $e = 1$, the order is $p - 1$, which is even; it is a prime power exactly when it is a power of $2$. Conversely, for such $p$ the groups $U(p)$ and $U(2p)$ are cyclic of order $p - 1 = 2^m$ with $m \ge 1$, so indecomposable. $\blacksquare$
+
+  The odd primes $p$ with $p - 1$ a power of $2$ are called Fermat primes; $3, 5, 17, 257, 65537$ are the known ones. So the values of $n$ up to $120$ are $3, 4, 5, 6, 10, 17, 34$, which the script confirms by brute force, and the next are $257$ and $514$.
+
+  *What else a reader might find.* The number of factors in a Remak decomposition of $U(n)$ when it is decomposable: $U(8) \cong C_2 \times C_2$ has two and $U(24) \cong U(8) \times U(3) \cong C_2 \times C_2 \times C_2$ has three ([[grp.homs.units-mod-n-decomposition]]). A reader might also ask for which $n$ the group $U(n)$ is a product of exactly two indecomposable groups; that is not pursued here.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 1034
+  last: 1068
+solves: x.grp.series.indecomposable-groups.15
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]. The proof in (c) uses no registry technique: it goes through
+    the known list of $n$ with $U(n)$ cyclic.'
+references:
+- grp.abelian.eg-units-mod-20-and-24
+- grp.homs.cyclic-unit-groups
+- grp.homs.units-mod-n-decomposition
+- grp.series.indecomposable-cyclic-groups
+- grp.zoo.units-mod-n-product-decomposition
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]. The proof in (c) uses no registry technique: it goes through the known
+    list of $n$ with $U(n)$ cyclic.'
+  related_uses:
+  - '[[grp.homs.cyclic-unit-groups]]; [[grp.abelian.eg-units-mod-20-and-24]]; [[grp.zoo.units-mod-n-product-decomposition]].'

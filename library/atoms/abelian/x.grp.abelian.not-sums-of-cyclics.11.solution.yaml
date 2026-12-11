@@ -1,0 +1,46 @@
+id: x.grp.abelian.not-sums-of-cyclics.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Let $A = \bigoplus_{x \in X} \langle x \rangle$ with $X$ a cyclic basis, not empty because $A \ne 0$. Fix $x \in X$; the projection $\pi_x : A \to \langle x \rangle$ is a surjective homomorphism. The cyclic group $\langle x \rangle$ is not $0$, so it is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/m$ with $m > 1$ ([[grp.foundations.cyclic-classification]]). Choose a prime $p$: any prime in the first case, a prime dividing $m$ in the second. Reduction modulo $p$ is a surjective homomorphism from $\mathbb{Z}$, or from $\mathbb{Z}/m$ when $p \mid m$, onto $\mathbb{Z}/p$. The composite $g : A \to \mathbb{Z}/p$ is a surjective homomorphism, so $A/\ker g \cong \mathbb{Z}/p$ ([[grp.homs.first-isomorphism]]) and $\ker g$ has index $p$.
+
+  (b) Let $D$ be divisible and suppose $M \le D$ has prime index $p$. Then $D/M$ is a group of order $p$, so $p(D/M) = 0$. But $D/M$ is divisible, as a quotient of a divisible group (part 1 of [[grp.abelian.divisible-closure]]), so $p(D/M) = D/M \ne 0$. Contradiction.
+
+  Together: a divisible group other than $0$ is not a direct sum of cyclic groups. This proves again that $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$ are not, by an argument that looks at quotients of the group where Proof B of [[grp.abelian.q-not-sum-of-cyclics]] looked at elements.
+
+  (c) Yes. Let $A = \mathbb{Z}[1/2]$. By [[grp.abelian.eg-subgroups-of-q-not-isomorphic]], $A/3A \cong \mathbb{Z}/3$, so $3A$ is a subgroup of index $3$. But $A$ is not a direct sum of cyclic groups (part 2 of [[grp.abelian.q-not-sum-of-cyclics]]). So having a subgroup of prime index is necessary for a non-zero group to be a direct sum of cyclic groups and is not sufficient. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 784
+  last: 807
+solves: x.grp.abelian.not-sums-of-cyclics.11
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]] in (a); [[tech.work-in-a-quotient]] in (b); [[tech.test-against-infinite-groups]]
+    in (c).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.project-onto-a-factor]] in (a); [[tech.work-in-a-quotient]] in (b); [[tech.test-against-infinite-groups]]
+    in (c).'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.project-onto-a-factor]] in (a); [[tech.work-in-a-quotient]] in (b); [[tech.test-against-infinite-groups]]
+    in (c).'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.abelian.q-not-sum-of-cyclics
+- grp.foundations.cyclic-classification
+- grp.homs.first-isomorphism
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.zoo.q-divisibility-consequences
+- tech.project-onto-a-factor
+- tech.test-against-infinite-groups
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]] in (a); [[tech.work-in-a-quotient]] in (b); [[tech.test-against-infinite-groups]]
+    in (c).'
+  related_uses:
+  - 'A subgroup of prime index in an abelian group is a maximal subgroup, and an abelian group has one
+    exactly when $pG \ne G$ for some prime $p$: [[grp.order.abelian-maximal-subgroup-criterion]]. [[grp.zoo.q-divisibility-consequences]]
+    (part 2) is (b) for $\mathbb{Q}$.'

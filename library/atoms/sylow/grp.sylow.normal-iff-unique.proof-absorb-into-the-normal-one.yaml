@@ -1,0 +1,44 @@
+id: grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the uniqueness theorem: absorb every $p$-subgroup into the normal one.**
+
+  *Idea.* If $S$ is normal, then $ST$ is a $p$-subgroup containing $S$ for every $p$-subgroup $T$, so $ST = S$ and $T$ lies in $S$. Conversely, if $S$ is the only Sylow $p$-subgroup, its conjugates, which are Sylow, must all be $S$.
+
+  *(i) ⇒ (iii).* Suppose $S$ is normal and let $T$ be a $p$-subgroup of $G$. By [[grp.sylow.product-with-normal-p-subgroup]] with $N = S$, the set $ST$ is a $p$-subgroup of $G$, and it contains $S$. By maximality of $S$, $ST = S$. Since $T \subseteq ST$, we get $T \le S$.
+
+  *(iii) ⇒ (ii).* Let $Q \in \mathrm{Syl}_p(G)$. By (iii), $Q \le S$. Since $S$ is a $p$-subgroup and $Q$ is maximal, $Q = S$. So $S$ is the only Sylow $p$-subgroup.
+
+  *(ii) ⇒ (i).* Let $g \in G$. By [[grp.sylow.first-facts]] (b), $g S g^{-1}$ is a Sylow $p$-subgroup, and $S$ is the only one, so $g S g^{-1} = S$. This holds for every $g$, so $S$ is normal.
+
+  So (i), (ii), (iii) are equivalent, and (iii) holds whenever (i) or (ii) does.
+
+  *(iv).* Assume (i). If $a$ is a $p$-element, then $\langle a \rangle$ is a $p$-subgroup (remark 2 of [[grp.sylow.sylow-subgroup]]), so $\langle a \rangle \le S$ by (iii) and $a \in S$. Conversely, every element of $S$ is a $p$-element by remark 3. $\blacksquare$
+
+
+  A second route to (i) ⇒ (ii) passes through [[grp.sylow.p-core]] (a): a normal $S$ lies in every Sylow $p$-subgroup $Q$, and then $S = Q$ by maximality of $S$. It rests on the same product step, so it is the same idea. A proof by a different idea, using that all Sylow $p$-subgroups are conjugate, is given in the lesson on conjugacy and counting.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 252
+  last: 271
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.sylow.product-with-normal-p-subgroup
+  citation: '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.sylow.normal-iff-unique
+references:
+- grp.cosets.normal-subgroup
+- grp.sylow.first-facts
+- grp.sylow.p-core
+- grp.sylow.product-with-normal-p-subgroup
+- grp.sylow.sylow-subgroup
+annotations:
+  uses_note:
+  - '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - A cycle of implications, each direct.

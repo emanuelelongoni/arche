@@ -1,0 +1,26 @@
+id: x.grp.foundations.exponents.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $ma + na = (m+n)a$. (b) $n(ma) = (nm)a$. (c) $-(a + b) = (-b) + (-a) = -a - b$. (d) $b + a - b = 2a$, which simplifies to $a = 0$. (e) Only $a = 0$.
+
+  (a) and (b) translate the power $a^k$ as the multiple $ka$ ([[grp.foundations.integer-powers]]); $(a^m)^n$ is the $n$-th multiple of $ma$. (c) The inverse of $a + b$ is $-(a+b)$, and the reversal rule reads $(-b) + (-a)$; in an abelian group the order does not matter, so this is $-a - b$. (d) Conjugation $b a b^{-1}$ reads $b + a + (-b)$, which in an abelian group is $a$. So the relation reads $a = 2a$, and adding $-a$ to both sides gives $0 = a$. (e) By (d), the relation forces $a = 0$, and for $a = 0$ any $b$ will do. In $\mathbb{Z}/12$ one can also see it directly: $2a \equiv a$ means $a \equiv 0$.
+
+  A relation such as $b a b^{-1} = a^2$ carries information only in a group that is not abelian, as in [[grp.foundations.eg-relation-forces-b-to-the-31]]. That is one reason additive notation is kept for abelian groups ([[grp.foundations.additive-and-multiplicative-notation]]).
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 506
+  last: 526
+solves: x.grp.foundations.exponents.02
+techniques: []
+references:
+- grp.foundations.additive-and-multiplicative-notation
+- grp.foundations.eg-multiples-in-z12
+- grp.foundations.eg-relation-forces-b-to-the-31
+- grp.foundations.integer-powers
+annotations:
+  technique_note:
+  - None from the registry. The solution is a translation between notations followed by cancellation.
+  related_uses:
+  - '[[grp.foundations.additive-and-multiplicative-notation]]; [[grp.foundations.eg-multiples-in-z12]].'

@@ -1,0 +1,31 @@
+id: x.grp.free.cyclic-reduction.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Two routes that differ from the comparison of first letters: a central element other than $e$ would have the whole group as its centraliser, which cannot be cyclic; or make a central element longer by conjugating it with one well-chosen letter.
+
+  *First proof.* Let $x \ne y$ be symbols, and suppose $w \ne e$ is central ([[grp.cosets.centre]]). Then every element commutes with $w$, so $C_F(w) = F$. By [[grp.free.centralisers-cyclic]], $C_F(w)$ is cyclic, so $F$ is abelian. But $xy$ and $yx$ are different reduced words, so they are different elements of $F$ (statement 2 of [[grp.free.reduced-words-form-a-group]]), and $xy \ne yx$. So $w = e$. The same argument in the words of consequence 2 of [[grp.free.centralisers-cyclic]]: $x$ commutes with $w$ and $w$ with $y$, all three other than $e$, so $x$ would commute with $y$.
+
+  *Second proof.* Suppose $w \ne e$ is central. Then $w = u c u^{-1}$ with $c$ its cyclic reduction, and $c = u^{-1} w u = w$ because $w$ is central; so $w$ is cyclically reduced. Let $\alpha$ and $\omega$ be its first and last letters. There are at least four letters, so there is a letter $x$ with $x \ne \alpha^{-1}$ and $x \ne \omega$. The concatenation $x\, w\, x^{-1}$ has junctions $x\, \alpha$, not an inverse pair as $x \ne \alpha^{-1}$, and $\omega\, x^{-1}$, not an inverse pair as $x \ne \omega$; so $x w x^{-1}$ is reduced as written, of length $\ell(w) + 2$. Hence $x w x^{-1} \ne w$, contradicting that $w$ is central. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 807
+  last: 824
+solves: x.grp.free.cyclic-reduction.13
+techniques: []
+references:
+- grp.actions.conjugation-action
+- grp.cosets.centre
+- grp.free.centralisers-cyclic
+- grp.free.free-group-small-rank
+- grp.free.reduced-words-form-a-group
+- grp.free.torsion-in-free-products
+annotations:
+  technique_note:
+  - None from the registry. The first proof notes that a central element other than $e$ would have all
+    of $F$ as its centraliser, which is cyclic only if $F$ is abelian; the second makes a conjugate longer
+    by choosing a letter that cancels at neither end.
+  related_uses:
+  - '[[grp.free.free-group-small-rank]], statement 4; for free products, [[grp.free.torsion-in-free-products]]
+    contains the same conclusion; the centre is the kernel of the action by conjugation ([[grp.actions.conjugation-action]]).'

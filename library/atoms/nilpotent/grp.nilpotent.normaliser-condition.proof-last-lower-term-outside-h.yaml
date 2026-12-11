@@ -1,0 +1,37 @@
+id: grp.nilpotent.normaliser-condition.proof-last-lower-term-outside-h
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the normaliser condition: the last term of the lower series outside $H$.**
+
+  *Idea.* Walk down the lower central series until it enters $H$. The last term outside $H$ commutes with everything modulo the next term, which lies in $H$.
+
+  Let $c$ be the class, so $\gamma_{c+1} = 1 \le H$ and $\gamma_1 = G \not\le H$. Let $i$ be the least index with $\gamma_i \le H$; then $2 \le i \le c + 1$ and $\gamma_{i-1} \not\le H$.
+
+  Let $g \in \gamma_{i-1}$ and $h \in H$. Then $[h, g] \in [G, \gamma_{i-1}] = [\gamma_{i-1}, G] = \gamma_i \le H$ by [[grp.nilpotent.lower-central-series]], so $h^g = h[h, g] \in H$. As in Proof A, $\gamma_{i-1}$ is a subgroup, so $g^{-1} H g = H$ for every $g \in \gamma_{i-1}$, and $\gamma_{i-1} \le N_G(H)$ with $\gamma_{i-1} \not\le H$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 220
+  last: 231
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
+    = 1$), [[grp.cosets.normaliser]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
+    = 1$), [[grp.cosets.normaliser]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
+    = 1$), [[grp.cosets.normaliser]].'
+legacy_target: grp.nilpotent.normaliser-condition
+references:
+- grp.cosets.normaliser
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1} = 1$),
+    [[grp.cosets.normaliser]].'
+  packaging:
+  - 'Direct, by an extremal choice: the least $i$ with $\gamma_i \le H$.'

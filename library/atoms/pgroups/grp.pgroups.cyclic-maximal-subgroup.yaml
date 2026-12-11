@@ -1,0 +1,27 @@
+id: grp.pgroups.cyclic-maximal-subgroup
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem ($p$-groups with a cyclic subgroup of index $p$).** Let $G$ be a non-abelian group of order $p^n$ that has a cyclic subgroup of index $p$. Then $n \ge 3$, and:
+
+  - if $p$ is odd, $G \cong M_{p^n}$;
+  - if $p = 2$ and $n = 3$, $G$ is isomorphic to exactly one of $D_4$ and $Q_8$;
+  - if $p = 2$ and $n \ge 4$, $G$ is isomorphic to exactly one of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$ and $M_{2^n}$.
+
+  Conversely, each group named is a non-abelian group of order $p^n$ with a cyclic subgroup of index $p$. In terms of data $(r, s)$ modulo $N = p^{n-1}$:
+
+  | group | defined for | $r$ | $s$ |
+  |---|---|---|---|
+  | $M_{p^n}$ | $n \ge 3$ ($n \ge 4$ if $p = 2$) | $1 + p^{n-2}$ | $0$ |
+  | $D_{2^{n-1}}$ | $n \ge 3$ | $-1$ | $0$ |
+  | $Q_{2^n}$ | $n \ge 3$ | $-1$ | $2^{n-2}$ |
+  | $SD_{2^n}$ | $n \ge 4$ | $-1 + 2^{n-2}$ | $0$ |
+
+  Where the hypotheses are used: that $\lvert G \rvert$ is a prime power makes the cyclic subgroup normal and brings in the units modulo a prime power, whose short list of elements of order $p$ is the heart of the proof; without it the list is longer ([[grp.pgroups.false-index-two-cyclic-outside-2-groups]]). The abelian groups with a cyclic subgroup of index $p$ are $C_{p^n}$ and $C_{p^{n-1}} \times C_p$ (Exercise 14).
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 226
+  last: 243
+references:
+- grp.pgroups.false-index-two-cyclic-outside-2-groups

@@ -1,0 +1,210 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.zoo.klein-four-and-elementary-abelian",
+    "title": "The Klein four-group and the elementary abelian groups",
+    "cluster": "grp.zoo",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "Proof B of the characterisation of V_4, the remark after the definition of an elementary abelian group (for p = 2 the word abelian is redundant) and the solution of Exercise 12 use that a group in which every square is the identity is abelian."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "V_4 is introduced as C_2 x C_2 and C_p^n as a product of n copies of C_p; the binary words of length n are the product of n copies of the group with two elements."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof B of the characterisation of V_4 recognises a group of order 4 as the internal direct product of two subgroups of order 2."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof A of the characterisation of V_4 and the proof of the subgroup lattice use that the order of an element or a subgroup divides the order of the group; so does the solution of Exercise 2."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B of the characterisation of V_4 counts the set HK of products as |H||K|/|H ∩ K|."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "The definition of an elementary abelian group quotes that such a group is a vector space over F_p, and every statement about C_p^n here is proved with that structure."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "The two theorems on automorphisms and the false statement on abelian automorphism groups need the definition of Aut(G) as a group under composition."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The false statement that every subgroup of an abelian group is characteristic needs the definition of a characteristic subgroup."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof that the even-weight words have index 2, and the solutions of Exercises 14 and 15, identify a quotient or count cosets through the image of a homomorphism."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The order of Aut(C_p^n) is the order of GL_n(F_p); it is quoted from there and derived again here by counting ordered bases."
+      },
+      {
+        "id": "grp.permutations.cycle-decomposition",
+        "reason": "The model of V_4 inside S_4 is described by double transpositions, and products of permutations are computed from cycles."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The example of V_4 as a normal subgroup of S_4 and the solutions of Exercises 13 and 14 use that conjugacy classes of S_4 are the cycle types."
+      }
+    ],
+    "techniques": [
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.do-linear-algebra-over-fp",
+      "tech.partition-and-compare-sizes",
+      "tech.count-by-successive-choices",
+      "tech.count-two-ways",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.distinguish-by-an-invariant",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.zoo.elementary-abelian",
+        "rel": "generalises",
+        "to": "grp.zoo.v4",
+        "reason": "V_4 is C_2 x C_2, the elementary abelian group with p = 2 and n = 2."
+      },
+      {
+        "from": "grp.zoo.v4-automorphisms",
+        "rel": "specialises",
+        "to": "grp.zoo.elementary-abelian-automorphisms",
+        "reason": "For p = 2 and n = 2 the theorem Aut(C_p^n) = GL_n(F_p) reads Aut(V_4) = GL_2(F_2), a group of order 6, and Proof B of the theorem on V_4 is that argument."
+      },
+      {
+        "from": "grp.zoo.elementary-abelian-automorphisms",
+        "rel": "uses",
+        "to": "grp.linear.order-of-gl",
+        "reason": "The order of Aut(C_p^n) is the order of GL_n(F_p), counted by ordered bases."
+      },
+      {
+        "from": "grp.zoo.elementary-abelian-subgroup-count",
+        "rel": "same-idea-as",
+        "to": "grp.linear.order-of-gl",
+        "reason": "Proof B of the subgroup count counts ordered linearly independent k-tuples by successive choices, which for k = n is the count of ordered bases giving the order of GL_n(F_p)."
+      },
+      {
+        "from": "grp.zoo.false-abelian-group-has-abelian-automorphism-group",
+        "rel": "contrasts-with",
+        "to": "grp.homs.aut-of-cyclic",
+        "reason": "The automorphism group of a cyclic group is the abelian group of units modulo n, while V_4, abelian but not cyclic, has the non-abelian automorphism group S_3."
+      },
+      {
+        "from": "grp.zoo.s4",
+        "rel": "uses",
+        "to": "grp.zoo.v4",
+        "reason": "The copy of V_4 made of the identity and the three double transpositions is a normal subgroup of S_4 with quotient S_3 (Exercise 14)."
+      },
+      {
+        "from": "grp.zoo.v4-characterisation",
+        "rel": "illuminates",
+        "to": "grp.classification.order-up-to-7",
+        "reason": "The characterisation settles order 4 in the list of groups of small order, since every group of order 4 is C_4 or V_4."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/klein_elementary.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 17,
+        "open": 0,
+        "note": "Two rounds. Round 1, one attacker who read the whole lesson: 1 error (the row sums of Exercise 16 do satisfy a recurrence), 1 gap (no witness for every odd p), 1 unclear (what script means on general exercises), 8 nits; all 11 fixed or answered. Round 2, a second attacker on the units changed in round 1: 1 gap (the row-sum recurrence has a short proof from part (c)), 5 nits; all 6 fixed. None open."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 65,
+      "last": 71,
+      "text": "# The Klein four-group and the elementary abelian groups\n\nThis lesson is a data sheet for the smallest non-cyclic group, the Klein four-group $V_4$, and for the family it starts, the elementary abelian groups $C_p^n$. $V_4$ is written multiplicatively with identity $e$. The groups $C_p^n$ are written additively, as $\\mathbb{F}_p^n$ with identity $0$, because their subgroups and automorphisms are those of a vector space and additive notation makes that visible.\n\n## Two cases first"
+    },
+    {
+      "first": 106,
+      "last": 107,
+      "text": "## Statements"
+    },
+    {
+      "first": 211,
+      "last": 212,
+      "text": "## Proofs"
+    },
+    {
+      "first": 425,
+      "last": 426,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 497,
+      "last": 498,
+      "text": "## Exercises"
+    },
+    {
+      "first": 884,
+      "last": 952,
+      "text": "## Techniques in this lesson\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by where it sends generators.** Used in Proof A of [[grp.zoo.v4-automorphisms]], to bound $|\\operatorname{Aut}(V_4)|$ by $3 \\times 2 = 6$ from the images of $a$ and $b$. Where else: [[grp.homs.aut-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.q8]].\n\n**[[tech.identify-by-a-faithful-action-and-order]]: embed in a symmetric group by a faithful action and compare orders.** Used in Proof B of [[grp.zoo.v4-automorphisms]], where $GL_2(\\mathbb{F}_2)$ acts faithfully on three non-zero vectors and has order $6$. Where else: [[grp.zoo.s4]], [[grp.zoo.a4]], [[grp.sylow.simple-of-order-60]].\n\n**[[tech.do-linear-algebra-over-fp]]: treat an elementary abelian $p$-group as a vector space.** Used in Proof B of [[grp.zoo.v4-automorphisms]], in the proofs on subgroups and automorphisms of $C_p^n$, in Proof B of part 4 of [[grp.zoo.binary-words-hamming-weight]], and in Exercises 12 and 15. Where else: [[grp.pgroups.burnside-basis]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.abelian.rank-well-defined]].\n\n**[[tech.partition-and-compare-sizes]]: split a set into pieces of equal size.** Used in Proof A of [[grp.zoo.elementary-abelian-subgroup-count]] and Exercise 2 (non-zero vectors shared out among subgroups of order $p$), in Exercise 15 (surjections shared out by kernel) and in Exercise 16 (the vectors outside a hyperplane shared out among subspaces). Where else: [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]].\n\n**[[tech.count-by-successive-choices]]: build an object step by step and multiply the options.** Used in the first count of Proof B of [[grp.zoo.elementary-abelian-subgroup-count]], in [[grp.zoo.elementary-abelian-automorphisms]], in Proof B of [[grp.zoo.v4-automorphisms]] and in Exercise 9. Where else: [[grp.linear.order-of-gl]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.sylow.sylow-of-gl]].\n\n**[[tech.count-two-ways]]: count one set twice.** Used in Proof B of [[grp.zoo.elementary-abelian-subgroup-count]] (pairs of a subspace and an ordered basis). Where else: [[grp.actions.orbit-counting]], [[grp.cosets.product-formula]], [[grp.pgroups.counting-subgroups]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry facts across an isomorphism.** Used after the proof of [[grp.zoo.v4-realisations]]: the data sheet of $V_4$ holds in each model without being checked again. Where else: [[grp.actions.stabilisers-conjugate]], [[grp.homs.characteristic-subgroup]], [[grp.sylow.conjugacy]].\n\n**[[tech.distinguish-by-an-invariant]]: tell groups apart by something isomorphisms preserve.** Used at the end of Proof A of [[grp.zoo.v4-characterisation]] ($C_4$ has an element of order $4$, $V_4$ none) and in Exercise 1. Where else: [[grp.classification.order-8]], [[grp.classification.order-up-to-15]], [[grp.abelian.finite-structure]].\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes.** Used in Exercise 14 to show that $K$ is the only normal subgroup of order $4$ in $S_4$. Where else: [[grp.zoo.a4]], [[grp.permutations.a5-simple]], [[grp.permutations.normal-subgroups-of-sn]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: name a quotient by a surjective homomorphism with the right kernel.** Used in Exercise 14 for $S_4/K \\cong S_3$, and in part 4 of [[grp.zoo.binary-words-hamming-weight]], where the even-weight words are the kernel of parity. Where else: [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].\n\n**[[tech.tabulate-and-guess]]: compute small cases, tabulate, conjecture.** Used in Exercise 16. Where else: [[grp.foundations.totient-sum]], [[grp.classification.order-up-to-15]].\n\nExercises 3, 4, 5, 6, 7, 8, 10, 11 and 13 use no registered technique; each says what it uses instead.\n\n## Connections\n\n- **What this lesson uses.** The direct product ([[grp.products.direct-product]]) to build $V_4$ and $C_p^n$; Lagrange's theorem ([[grp.cosets.lagrange]]) for the characterisation and the subgroup list; the vector space structure on an elementary abelian group ([[grp.pgroups.elementary-abelian]]) for everything about $C_p^n$; and the definition of $\\operatorname{Aut}(G)$ ([[grp.homs.automorphism-group]]).\n- **What uses it.** The classification of groups of small order begins with the characterisation: every group of order $4$ is $C_4$ or $V_4$ ([[grp.classification.order-up-to-7]]). The copy $K$ of $V_4$ in $S_4$ is normal with quotient $S_3$, and it is the start of the data sheets of [[grp.zoo.a4]] and [[grp.zoo.s4]]. Elementary abelian groups are where linear algebra enters group theory: Frattini quotients of $p$-groups ([[grp.pgroups.burnside-basis]]) and minimal normal subgroups of solvable groups ([[grp.solvable.minimal-normal-elementary-abelian]]).\n- **What it generalises or specialises.** $V_4 = C_2^2$ is the smallest elementary abelian group that is not cyclic, and $\\operatorname{Aut}(V_4) = GL_2(\\mathbb{F}_2) \\cong S_3$ is the smallest case of $\\operatorname{Aut}(C_p^n) = GL_n(\\mathbb{F}_p)$ ([[grp.zoo.elementary-abelian-automorphisms]]). The count of ordered bases behind the subgroup count is the same count as for the order of $GL_n(\\mathbb{F}_p)$ ([[grp.linear.order-of-gl]]).\n- **What it contrasts with.** $\\operatorname{Aut}(C_n)$ is abelian ([[grp.homs.aut-of-cyclic]]) while $\\operatorname{Aut}(V_4)$ is not; in a cyclic group every subgroup is characteristic, in $V_4$ only $\\lbrace e \\rbrace$ and $V_4$ are. $V_4$ is the smallest witness for several false statements: a group that is a union of three proper subgroups, a non-cyclic group all of whose proper subgroups are cyclic, a subgroup chain $H \\trianglelefteq K \\trianglelefteq G$ with $H$ not normal in $G$ ([[grp.zoo.eg-v4-normal-in-s4]]). The collection of such witnesses is [[grp.zoo.counterexamples]].\n- **Outside group theory.** Binary words under $\\oplus$ are the setting of error-detecting and error-correcting codes: the weight of $u \\oplus v$ is the Hamming distance, and a linear code is a subgroup of $B_n$. No connection was looked for beyond that.\n\n## Check record\n\n### Round 1 (4 December 2026)\n\n**Attack.** One attacker read the whole lesson, so every unit is marked `attacked`. The attacker recomputed the Gaussian binomials for $p = 2$ and $n \\le 5$, the row sums, brute-force subgroup counts of $\\mathbb{F}_2^3$, $\\mathbb{F}_2^4$, $\\mathbb{F}_3^2$ and $\\mathbb{F}_3^3$, the automorphism counts $48$, $168$ and $480$, Exercise 11 for $n \\le 10$, the four copies of $V_4$ in $S_4$ and the Sylow $2$-subgroups that hold them, and the exponent of the Heisenberg group over $\\mathbb{F}_p$ for $p = 3, 5, 7$. By hand the attacker checked the tables of the pair and the renaming, the products of double transpositions, the witnesses of the false statements, the transmission-error example, the action in Exercise 14, the Pascal rule and its proof, and the answer to Exercise 7. No mathematical statement was found false. Eleven objections were raised; all are resolved.\n\n1. **x.grp.zoo.klein-four-and-elementary-abelian.16**, `error`. Part (c) said the row sums $s_n$ satisfy \"no equally simple rule\"; they satisfy $s_{n+1} = 2 s_n + (p^n - 1) s_{n-1}$. *Fixed:* the remark now states this recurrence as a further conjecture, shows it on the table for $p = 2$, says it is a known theorem whose proof is not given here, and tells the reader who finds it that the pattern is true. The script asserts it for $p = 2, 3, 5$ and $n \\le 7$.\n2. **x.…02, x.…03, x.…11, x.…15, x.…16**, `unclear`. Some exercises with general content carried `script` though the script tests only instances. *Fixed and answered.* The rule used in this lesson is now stated below under **Script**: `script` covers concrete claims (numbers, lists, witnesses, finite tables); a claim about every $p$ or every $n$, and any proof, is never covered by it, only tested at the instances named. Exercise 15 has no concrete claim of its own (it is a proof of a general count), so like the general theorems it is no longer marked `script`. Exercises 2, 3, 11 and 16 keep the mark for their concrete answers (the list for $p = 3$; the five subgroups and six lines of $V_4$; the witness for $n = 5$ and the cases $n \\le 4$; the table for $n \\le 5$); their general parts are tested only at the instances listed below, and the constraint \"without Lagrange\" in Exercise 3 is not something a script can check.\n3. **grp.zoo.elementary-abelian**, **grp.zoo.false-exponent-p-implies-abelian**, `gap`. The definition says \"for odd $p$\" the word abelian may not be dropped, but the witness covered only $p = 3$. *Fixed:* the false statement now shows that the unitriangular group over $\\mathbb{F}_p$ works for every odd prime, since $(I + N)^p = I + pN + \\binom{p}{2} N^2 = I$, and notes why the argument stops at $p = 2$. The script asserts exponent $p$ and $xy \\ne yx$ for $p = 3, 5, 7$ and the failure at $p = 2$.\n4. **grp.zoo.v4.proof-read-the-table**, `nit`. The isomorphism $D_2 \\cong V_4$ was asserted without saying why the four elements $r^i s^j$ are distinct or why products are preserved. *Fixed:* both are now argued. The script asserts that the map $r^i s^j \\mapsto a^i b^j$ is a bijection preserving products.\n5. **grp.zoo.v4-realisations.proof-check-the-characterisation**, item 2, `nit`. Only one of the six products of different double transpositions was computed. *Fixed:* all six are now listed, with a second one worked point by point. The script asserts all six.\n6. **grp.zoo.v4-realisations.proof-check-the-characterisation**, item 5, `nit`. \"the three reflections or half turns\" miscounted. *Fixed:* \"the two reflections $h$, $v$ and the half turn $t$\".\n7. **grp.zoo.v4-subgroup-lattice.proof-sort-by-order**, `nit`. The proof did not say that $\\lbrace e \\rbrace < V_4$ is not a covering relation. *Fixed:* one sentence added. The script asserts it.\n8. **grp.zoo.false-subgroups-of-abelian-groups-are-characteristic**, `nit`. \"Only one subgroup of each order\" holds for finite cyclic groups only. *Fixed:* both sentences now say \"finite cyclic\".\n9. **Connections section**, `nit`. \"only the trivial subgroups\" included $V_4$ among the trivial ones. *Fixed:* \"only $\\lbrace e \\rbrace$ and $V_4$ are\".\n10. **grp.zoo.binary-words-hamming-weight.proof-count-overlapping-ones**, `nit`. \"exactly when one of $u_i, v_i$ is $1$\" could be read as \"at least one\". *Fixed:* \"exactly when exactly one\".\n11. **x.grp.zoo.klein-four-and-elementary-abelian.16**, Pascal-rule proof, `nit`. A sentence about when two vectors give the same $U$ was unused and unproved. *Fixed:* replaced by the statement the count does use, with its proof: each vector outside $W$ lies in exactly one $k$-dimensional $U$ with $U \\cap W = D$, namely $D + \\langle x \\rangle$. The script asserts this for $(p, n) = (2, 3), (2, 4), (3, 3)$.\n\n**Script.** `checks/klein_elementary.py` asserts, with permutations composed right to left as in the lesson: the two tables of the pair and the renaming between them; the data sheet of $V_4$ (order, element orders, centre, classes, generation by two involutions, the map to $\\mathbb{F}_2^2$, the isomorphism $D_2 \\cong V_4$); the five models of $V_4$, each of order $4$ and exponent $2$, with all six products of different double transpositions and the listed isomorphisms preserving products; the five subgroups of $V_4$, their normality, intersections, union, quotients and covering relations; that the six permutations of $\\lbrace a, b, ab \\rbrace$ are exactly the automorphisms of $V_4$ and form a non-abelian group, and that $|GL_2(\\mathbb{F}_2)| = 6$; the examples on transmission errors, symmetric differences, the subgroups of $C_2^3$ and $V_4$ in $S_4$; every witness of the false statements (including the unitriangular groups over $\\mathbb{F}_p$ for $p = 3, 5, 7$); and the concrete answers to Exercises 1, 2, 3, 4, 5, 6, 9, 10, 11, 13, 14 and 16.\n\nWhat `script` covers here: concrete claims only. A claim about every prime $p$ or every $n$, and every proof, is never covered by the mark; the script only tests it at instances. Those instances are: Exercise 2 for $p = 2, 3, 5, 7$; Exercise 11 for $n \\le 8$; Exercise 15 for $p^n \\le 27$; Exercise 16's symmetry and Pascal rule for $p = 2, 3, 5$ and $n \\le 7$, its partition step for $(p, n) = (2, 3), (2, 4), (3, 3)$, and the row-sum recurrence with each step of its proof (the absorption identity, the Pascal rule with its two end values, the two rewritings of the sum) for $p = 2, 3, 5, 7$ and $n \\le 8$; the general formulas of [[grp.zoo.elementary-abelian-subgroup-count]], [[grp.zoo.elementary-abelian-automorphisms]] and [[grp.zoo.binary-words-hamming-weight]] on small cases. For that reason the general theorems and Exercise 15, which have no concrete claim of their own, are not marked `script`.\n\n### Round 2 (4 December 2026)\n\n**Attack.** A second attacker read the units changed in round 1 and recomputed the six products of double transpositions, the isomorphisms to the units modulo $8$ and $12$, the Gaussian binomials for $p = 2$ and $n \\le 5$ with their row sums, the Pascal rule, symmetry, absorption identity and row-sum recurrence for $p = 2, 3, 5, 7, 11$ and $n \\le 10$, the unitriangular groups over $\\mathbb{F}_p$, the weight formula and even-weight count for $n \\le 6$, and the subgroups of index $p$ in $\\mathbb{F}_p^n$ by brute force. Every number was right and the round-1 objections were found resolved. Six objections were raised; all are fixed.\n\n1. **x.grp.zoo.klein-four-and-elementary-abelian.16**, `gap`. The row-sum recurrence was left unproved with the words \"its proof needs more than the Pascal rule\", though it follows quickly from part (c), and the range $n \\ge 1$ was missing. *Fixed:* the recurrence is now stated for $n \\ge 1$ and proved from the Pascal rule (extended to $k = 0$ and $k = n + 1$), the symmetry and the absorption identity $\\binom{n}{k}_p (p^k - 1) = (p^n - 1) \\binom{n-1}{k-1}_p$, which is read off the factorial form. The script asserts each step for $p = 2, 3, 5, 7$ and $n \\le 8$.\n2. **x.grp.zoo.klein-four-and-elementary-abelian.16**, `nit`. \"As $p$ tends to $1$\" made no sense for a prime. *Fixed:* $p$ is replaced by a variable $q$, and the remark is about the value at $q = 1$.\n3. **grp.zoo.false-subgroups-of-abelian-groups-are-characteristic**, `nit`. No blank line between \"*Why it is tempting.*\" and \"*Witness.*\". *Fixed.*\n4. **grp.zoo.false-subgroups-of-abelian-groups-are-characteristic**, `nit`. The automorphism $\\alpha$ fixes $ab$, so it does not move $\\langle ab \\rangle$. *Fixed:* $\\langle b \\rangle$ is moved by $\\alpha$, and $\\langle ab \\rangle$ by the automorphism swapping $a$ and $ab$ and fixing $b$. The script asserts both.\n5. **grp.zoo.v4-realisations.proof-check-the-characterisation**, `nit`. The explicit isomorphisms were named without saying why they preserve products; for the units modulo $12$ no product of two different non-identity elements was computed. *Fixed:* the proof now says that by Proof A of [[grp.zoo.v4-characterisation]] the table is forced, so any bijection from $V_4$ sending $e$ to the identity is an isomorphism, and gives the three products modulo $12$. The script asserts them.\n6. **x.grp.zoo.klein-four-and-elementary-abelian.15**, `nit`. The count \"exactly $p - 1$\" needed the maps $\\lambda \\varphi$ to be different. *Fixed:* they differ at $v_0$, since $(\\lambda \\varphi)(v_0) = \\lambda$. The script asserts this at the instances of Exercise 15.\n\n**Found sound in round 2.** grp.zoo.v4.proof-read-the-table; grp.zoo.v4-realisations.proof-check-the-characterisation (apart from objection 5); grp.zoo.v4-subgroup-lattice.proof-sort-by-order; grp.zoo.false-subgroups-of-abelian-groups-are-characteristic (apart from objections 3 and 4); grp.zoo.false-exponent-p-implies-abelian; grp.zoo.binary-words-hamming-weight.proof-count-overlapping-ones; x.grp.zoo.klein-four-and-elementary-abelian.16 (table, symmetry and Pascal-rule proof; apart from objections 1 and 2); x.grp.zoo.klein-four-and-elementary-abelian.15 (apart from objection 6); grp.zoo.elementary-abelian. The attacker also found the Connections sentence on characteristic subgroups of $V_4$ correct."
+    }
+  ],
+  "units": [
+    "grp.zoo.pair-rectangle-and-units-mod-8",
+    "grp.zoo.v4",
+    "grp.zoo.elementary-abelian",
+    "grp.zoo.v4-realisations",
+    "grp.zoo.v4-characterisation",
+    "grp.zoo.v4-subgroup-lattice",
+    "grp.zoo.v4-automorphisms",
+    "grp.zoo.elementary-abelian-subgroups-are-subspaces",
+    "grp.zoo.elementary-abelian-subgroup-count",
+    "grp.zoo.elementary-abelian-automorphisms",
+    "grp.zoo.binary-words-hamming-weight",
+    "grp.zoo.v4.proof-read-the-table",
+    "grp.zoo.v4-characterisation.proof-fill-the-table",
+    "grp.zoo.v4-characterisation.proof-internal-direct-product",
+    "grp.zoo.v4-realisations.proof-check-the-characterisation",
+    "grp.zoo.v4-subgroup-lattice.proof-sort-by-order",
+    "grp.zoo.v4-automorphisms.proof-permute-the-involutions",
+    "grp.zoo.v4-automorphisms.proof-change-of-basis-over-f2",
+    "grp.zoo.elementary-abelian-subgroups-are-subspaces.proof-multiples-are-sums",
+    "grp.zoo.elementary-abelian-subgroup-count.proof-count-lines-by-nonzero-vectors",
+    "grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases",
+    "grp.zoo.elementary-abelian-automorphisms.proof-additive-maps-are-linear",
+    "grp.zoo.binary-words-hamming-weight.proof-count-overlapping-ones",
+    "grp.zoo.binary-words-hamming-weight.proof-sum-of-coordinates-is-linear",
+    "grp.zoo.eg-binary-words-errors",
+    "grp.zoo.eg-subsets-under-symmetric-difference",
+    "grp.zoo.eg-subgroups-of-c2-cubed",
+    "grp.zoo.eg-v4-normal-in-s4",
+    "grp.zoo.false-abelian-group-has-abelian-automorphism-group",
+    "grp.zoo.false-no-group-is-a-union-of-proper-subgroups",
+    "grp.zoo.false-all-proper-subgroups-cyclic-means-cyclic",
+    "grp.zoo.false-subgroups-of-abelian-groups-are-characteristic",
+    "grp.zoo.false-hamming-weight-is-a-homomorphism",
+    "grp.zoo.false-exponent-p-implies-abelian",
+    "x.grp.zoo.klein-four-and-elementary-abelian.01",
+    "x.grp.zoo.klein-four-and-elementary-abelian.02",
+    "x.grp.zoo.klein-four-and-elementary-abelian.03",
+    "x.grp.zoo.klein-four-and-elementary-abelian.04",
+    "x.grp.zoo.klein-four-and-elementary-abelian.05",
+    "x.grp.zoo.klein-four-and-elementary-abelian.06",
+    "x.grp.zoo.klein-four-and-elementary-abelian.07",
+    "x.grp.zoo.klein-four-and-elementary-abelian.08",
+    "x.grp.zoo.klein-four-and-elementary-abelian.09",
+    "x.grp.zoo.klein-four-and-elementary-abelian.10",
+    "x.grp.zoo.klein-four-and-elementary-abelian.11",
+    "x.grp.zoo.klein-four-and-elementary-abelian.12",
+    "x.grp.zoo.klein-four-and-elementary-abelian.13",
+    "x.grp.zoo.klein-four-and-elementary-abelian.14",
+    "x.grp.zoo.klein-four-and-elementary-abelian.15",
+    "x.grp.zoo.klein-four-and-elementary-abelian.16"
+  ]
+}

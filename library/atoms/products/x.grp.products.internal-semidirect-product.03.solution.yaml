@@ -1,0 +1,35 @@
+id: x.grp.products.internal-semidirect-product.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *(i) implies (ii).* Let $h \in H$, $n \in N$ and $x = h n h^{-1} n^{-1}$. Bracketing as $(h n h^{-1}) n^{-1}$ shows $x \in N$, since $N$ is normal. Bracketing as $h (n h^{-1} n^{-1})$ shows $x \in H$, since $H$ is normal. So $x \in N \cap H = \lbrace e \rbrace$ and $hn = nh$.
+
+  *(ii) and (iii) are the same statement,* since $\varphi_h(n) = n$ means $hnh^{-1} = n$, that is $hn = nh$.
+
+  *(ii) implies (i).* Every element of $G$ is $nh$ with $n \in N$, $h \in H$. For $x \in H$, $(nh)\, x\, (nh)^{-1} = n\, (h x h^{-1})\, n^{-1} = h x h^{-1} \in H$, because $hxh^{-1} \in H$ commutes with $n$ by (ii).
+
+  *(i) and (iv) are the same statement,* since the internal direct product asks for both subgroups normal, product $G$ and trivial intersection ([[grp.products.direct-factor]]), and the last two hold already.
+
+  Through the isomorphism $\mu$ of [[grp.products.internal-semidirect-product]] this is the theorem [[grp.products.semidirect-direct-iff-trivial-action]] for external products.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 598
+  last: 619
+solves: x.grp.products.internal-semidirect-product.03
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], in (i) implies (ii).'
+references:
+- grp.products.coprime-normal-subgroups
+- grp.products.direct-factor
+- grp.products.internal-semidirect-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.semidirect-direct-iff-trivial-action
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], in (i) implies (ii).'
+  related_uses:
+  - The same commutator argument proves [[grp.products.normal-trivial-intersection-commute]] and is used
+    in [[grp.products.coprime-normal-subgroups]].

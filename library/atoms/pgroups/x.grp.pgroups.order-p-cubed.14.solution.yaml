@@ -1,0 +1,34 @@
+id: x.grp.pgroups.order-p-cubed.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $N = \lbrace (0, b, c) : b, c \in \mathbb{F}_p \rbrace$. The rule $(0, b, c)(0, b', c') = (0, b + b', c + c' + 0 \cdot b') = (0, b + b', c + c')$ shows that $N$ is a subgroup, and that $(0, b, c) \mapsto (b, c)$ is an isomorphism from $N$ to $\mathbb{F}_p^2$ under addition; so $N \cong C_p \times C_p$. It has index $p$, so it is normal ([[grp.pgroups.maximal-subgroups]]).
+
+  $X^k = (k, 0, 0)$, so $X$ has order $p$ and $\langle X \rangle \cap N = \lbrace e \rbrace$. Then $N \langle X \rangle$ has $p^2 \cdot p = p^3$ elements, so it is $H_p$, and $H_p = N \rtimes \langle X \rangle$ ([[grp.products.internal-semidirect-product]]).
+
+  The action: $X (0, b, c) = (1, b, c + b)$, and $(1, b, c + b) X^{-1} = (1, b, b + c)(-1, 0, 0) = (0, b, b + c)$. So conjugation by $X$ sends $(b, c)$ to $(b, b + c)$: a shear, fixing the line $b = 0$ (the centre) pointwise.
+
+  For $p = 2$ this gives $H_2 \cong C_2^2 \rtimes C_2$ with a shear; by the pair, $H_2 \cong D_4$. In $D_4$ this is the decomposition with $N$ one of the two Klein four-subgroups and $X$ a reflection outside it.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 821
+  last: 840
+solves: x.grp.pgroups.order-p-cubed.14
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.linear.unitriangular-group
+- grp.pgroups.false-odd-analogue-of-q8
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.products.internal-semidirect-product
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - Case 2 of Proof B of [[grp.pgroups.non-abelian-order-p-cubed-odd]], which finds this shear in an arbitrary
+    group of exponent $p$; [[grp.pgroups.false-odd-analogue-of-q8]]; [[grp.linear.unitriangular-group]],
+    where the same subgroups appear for $n \times n$ matrices.

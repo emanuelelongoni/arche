@@ -1,0 +1,43 @@
+id: x.grp.permutations.alternating-group.02.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.**
+
+  | type | number |
+  |---|---|
+  | identity | $1$ |
+  | two disjoint transpositions | $45$ |
+  | a $3$-cycle | $40$ |
+  | two disjoint $3$-cycles | $40$ |
+  | a $4$-cycle and a disjoint transposition | $90$ |
+  | a $5$-cycle | $144$ |
+
+  The total is $1 + 45 + 40 + 40 + 90 + 144 = 360 = 6!/2$.
+
+  *Which types are even.* The partitions of $6$ are eleven; a type is even when it has an even number of parts of even size. That leaves $1^6$, $2^2 1^2$, $3\,1^3$, $3^2$, $4\,2$ and $5\,1$. The other five, $2\,1^4$, $2^3$, $3\,2\,1$, $4\,1^2$ and $6$, have one or three even parts.
+
+  *Counts.* By [[grp.permutations.count-by-cycle-type]] the number of permutations of a type with $m_i$ cycles of length $i$ is $6! / \prod i^{m_i} m_i!$:
+
+  - $2^2 1^2$: $720 / (2^2 \cdot 2! \cdot 1^2 \cdot 2!) = 720/16 = 45$;
+  - $3\,1^3$: $720 / (3 \cdot 3!) = 40$;
+  - $3^2$: $720 / (3^2 \cdot 2!) = 40$;
+  - $4\,2$: $720 / (4 \cdot 2) = 90$;
+  - $5\,1$: $720 / 5 = 144$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 519
+  last: 553
+solves: x.grp.permutations.alternating-group.02
+techniques: []
+references:
+- grp.permutations.classes-of-small-an
+- grp.permutations.count-by-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The parity of each type is read off from the cycle lengths and the counts
+    come from a formula of another lesson.
+  related_uses:
+  - The same table with the classes that split is the class equation of $A_6$ in [[grp.permutations.classes-of-small-an]];
+    the table for $S_5$ is the example of $A_5$ by type above.

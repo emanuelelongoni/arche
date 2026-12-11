@@ -1,0 +1,64 @@
+id: x.grp.abelian.mixed-sheet.20.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The cyclic groups; the groups $C_p \times C_p$ for a prime $p$; and the Prüfer groups $\mathbb{Z}(p^\infty)$ for a prime $p$.
+
+  Groups are written additively. Call an abelian group *good* if every proper subgroup is cyclic.
+
+  *The groups listed are good.* Subgroups of cyclic groups are cyclic. For $C_p \times C_p$ see Exercise 6. The proper subgroups of $\mathbb{Z}(p^\infty)$ are finite and cyclic ([[grp.abelian.subgroups-of-prufer]], part 3).
+
+  Now let $A$ be good and not cyclic. Two facts are used several times: a cyclic group is either finite or isomorphic to $\mathbb{Z}$, so it does not contain both an element of infinite order and a non-zero element of finite order; and a cyclic group is finitely generated.
+
+  *Case 1: $A$ is finitely generated.* Then $A \cong \mathbb{Z}^s \times T$ with $T$ finite ([[grp.abelian.finitely-generated-structure]]). If $s = 0$, $A$ is finite and Exercise 6 gives $A \cong C_p \times C_p$. Let $s \ge 1$. Then $A = \langle z \rangle \oplus B$ with $z$ of infinite order, and $B \ne 0$ because $A$ is not cyclic. Put $C = \langle 2z \rangle \oplus B$. It is a proper subgroup: if $z \in C$ then $z = 2mz + b$ with $b \in B$, so $(1 - 2m)z = b \in \langle z \rangle \cap B = 0$, which is impossible since $z$ has infinite order and $1 - 2m \ne 0$. And $C$ is not cyclic: it contains $2z$, of infinite order, so if it were cyclic it would be isomorphic to $\mathbb{Z}$, in which any two non-zero subgroups $m\mathbb{Z}$ and $n\mathbb{Z}$ have the non-zero element $mn$ in common; but $\langle 2z \rangle$ and $B$ are non-zero subgroups of $C$ that meet in $0$. So no good group arises with $s \ge 1$.
+
+  *Case 2: $A$ is not finitely generated.* Then every finitely generated subgroup of $A$ is proper, hence cyclic.
+
+  *Step 2a: $A$ is torsion-free or a torsion group.* If $x \in A$ has infinite order and $y \ne 0$ has finite order, then $\langle x, y \rangle$ is finitely generated, hence cyclic, and contains both: impossible.
+
+  *Step 2b: $A$ is not torsion-free.* Suppose it is. For a prime $p$, the map $x \mapsto px$ is an injective homomorphism, so $pA \cong A$ is not finitely generated, hence not cyclic, hence not a proper subgroup: $pA = A$. This holds for every prime, so every element can be divided by every prime, and then by every integer $n \ge 1$, one prime factor at a time: $A$ is divisible ([[grp.abelian.divisible-group]]). Fix $x \ne 0$ in $A$ and let
+
+  $$B = \lbrace y \in A : 2^k y \in \langle x \rangle \text{ for some } k \ge 0 \rbrace .$$
+
+  $B$ is a subgroup: if $2^k y = mx$ and $2^l y' = m'x$ then $2^{k+l}(y - y') = (2^l m - 2^k m')x$. $B$ is not cyclic: if $B = \langle b \rangle$, choose $c \in A$ with $2c = b$; then $2^{k+1} c = 2^k b \in \langle x \rangle$ for suitable $k$, so $c \in B$, say $c = mb$; then $b = 2mb$, so $(2m - 1)b = 0$ and $b = 0$ because $A$ is torsion-free; but $x \in B$ and $x \ne 0$. And $B \ne A$: choose $z \in A$ with $3z = x$, so $z \ne 0$; if $z \in B$ then $2^k z = mx = 3mz$ for some $k, m$, so $(2^k - 3m)z = 0$, and $2^k \ne 3m$, which contradicts torsion-freeness. So $B$ is a proper subgroup that is not cyclic: a contradiction.
+
+  *Step 2c: $A$ is a torsion group with one prime.* By Steps 2a and 2b, $A$ is a torsion group, so it is the direct sum of its primary components $A_p$ ([[grp.abelian.torsion-primary-decomposition]]). Suppose $A_p \ne A$ for every prime $p$. Then every $A_p$ is cyclic, and being a torsion group it is finite. If only finitely many $A_p$ were non-zero, $A$ would be finite, hence finitely generated. So infinitely many are non-zero. Choose $p_0$ with $A_{p_0} \ne 0$ and let $B$ be the sum of the $A_p$ with $p \ne p_0$. Then $B$ is proper, since $A_{p_0} \cap B = 0$, and $B$ is an infinite torsion group, so it is not cyclic: a contradiction. Hence $A = A_p$ for one prime $p$.
+
+  *Step 2d.* $A$ is infinite, since it is not finitely generated, and each of its proper subgroups is cyclic and a torsion group, so finite. An infinite abelian group all of whose proper subgroups are finite is isomorphic to $\mathbb{Z}(q^\infty)$ for some prime $q$ ([[x.grp.abelian.divisible.17]]). $\blacksquare$
+
+  *Remark.* The two families of groups that are not cyclic answer to two ways in which a group can fail to be cyclic while all its proper subgroups are cyclic: it has two independent elements of the same prime order ($C_p \times C_p$), or it is a union of an increasing sequence of cyclic groups and is not finitely generated ($\mathbb{Z}(p^\infty)$). The group $\mathbb{Q}$ is also such a union, and Step 2b is the reason it is not on the list: it has room for the proper subgroup $\mathbb{Z}[1/2]$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 792
+  last: 829
+solves: x.grp.abelian.mixed-sheet.20
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]] in Step 2b, through
+    $pA$; [[tech.argue-one-prime-at-a-time]] in Step 2c.'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]] in Step 2b, through
+    $pA$; [[tech.argue-one-prime-at-a-time]] in Step 2c.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]] in Step 2b, through
+    $pA$; [[tech.argue-one-prime-at-a-time]] in Step 2c.'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.finitely-generated-structure
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.abelian.subgroups-of-prufer
+- grp.abelian.torsion-primary-decomposition
+- tech.argue-one-prime-at-a-time
+- tech.study-the-nth-power-map
+- tech.test-against-infinite-groups
+- x.grp.abelian.divisible.17
+- x.grp.abelian.not-sums-of-cyclics.13
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]] in Step 2b, through $pA$;
+    [[tech.argue-one-prime-at-a-time]] in Step 2c.'
+  related_uses:
+  - '[[x.grp.abelian.divisible.17]], on which Step 2d rests; [[x.grp.abelian.not-sums-of-cyclics.13]],
+    where a torsion-free group whose two-generated subgroups are cyclic is placed inside $\mathbb{Q}$;
+    [[grp.abelian.finitely-generated-subgroups-of-q]].'

@@ -1,0 +1,24 @@
+id: grp.extensions.character-table-facts
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (four facts about the character table). Stated; what is and is not proved here is said fact by fact.** Let $\chi_1, \dots, \chi_r$ be the irreducible characters of the finite group $G$, with degrees $d_i = \chi_i(e)$, and let $k$ be the number of conjugacy classes of $G$.
+
+  1. *As many rows as columns.* $r = k$. Equivalently, the irreducible characters are a basis of the space of class functions.
+  2. *The squares of the degrees.* $d_1^2 + \dots + d_r^2 = |G|$.
+  3. *The columns are orthogonal.* For $g, h \in G$,
+
+  $$\sum_{i=1}^{r} \chi_i(g)\, \overline{\chi_i(h)} = \begin{cases} |C_G(g)| & \text{if } g \text{ and } h \text{ are conjugate}, \\ 0 & \text{otherwise}. \end{cases}$$
+
+  4. *The degrees divide the order.* Every $d_i$ divides $|G|$.
+
+  *What is proved in this lesson, and where.* Fact 2 is proved: it is part 4 of [[grp.extensions.permutation-character]]. Fact 1 is not proved in the Proofs section; Exercise 14 proves it. Fact 3 follows from fact 1 and the orthogonality of the rows by a fact of linear algebra; Exercise 15 does this. Its case $h = e$, $g \ne e$ is the second formula in part 4 of [[grp.extensions.permutation-character]] and is proved without fact 1. **Fact 4 is quoted and not proved anywhere in this library.** Its proof needs the algebraic integers, the complex numbers that are roots of polynomials with integer coefficients and leading coefficient $1$: one shows that $|G|/d_i$ is such a number, and a rational number of that kind is an integer.
+
+  *How the facts are used here.* No proof in the Proofs section uses fact 1, 3 or 4. Where an example or a solution uses one of them, it says which. The script checks all four on every table that appears in this lesson.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 317
+  last: 331
+references:
+- grp.extensions.permutation-character

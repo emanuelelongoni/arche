@@ -1,0 +1,31 @@
+id: x.grp.foundations.binary-operations.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) If $u$ is invertible in $M$, then $\lbrace u \rbrace \lbrace u^{-1} \rbrace = \lbrace u u^{-1} \rbrace = \lbrace e \rbrace$ and likewise in the other order; so $\lbrace u \rbrace$ is invertible.
+
+  Conversely, let $AB = \lbrace e \rbrace = BA$. Neither $A$ nor $B$ is empty, since a product with an empty factor is empty. For every $a \in A$ and $b \in B$, the element $ab$ lies in $AB = \lbrace e \rbrace$ and $ba$ lies in $BA = \lbrace e \rbrace$, so $ab = ba = e$: every element of $B$ is an inverse of every element of $A$. Fix $a \in A$. By [[grp.foundations.inverse-in-a-monoid-unique]], $a$ has only one inverse, so $B$ has only one element, say $B = \lbrace b \rbrace$. Every element of $A$ is an inverse of $b$, so in the same way $A$ has only one element, $A = \lbrace u \rbrace$, and $u$ is invertible with inverse $b$.
+
+  (b) $\emptyset$ is an element of $\mathcal{P}(M)$ and is not a one-element set, so by (a) it is not invertible; indeed $\emptyset B = \emptyset \ne \lbrace e \rbrace$ for every $B$. A group is a monoid in which every element is invertible ([[grp.foundations.group]]), so $\mathcal{P}(M)$ is not a group, whatever $M$ is.
+
+  (c) In a group every element is invertible, so by (a) the invertible elements of $\mathcal{P}(G)$ are the $n$ one-element subsets. $\blacksquare$
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 817
+  last: 840
+solves: x.grp.foundations.binary-operations.14
+techniques: []
+references:
+- grp.cosets.coset
+- grp.cosets.product-formula
+- grp.foundations.group
+- grp.foundations.inverse-in-a-monoid-unique
+annotations:
+  technique_note:
+  - None from the registry. The solution turns two equations between sets into equations between elements
+    and applies the uniqueness of inverses.
+  related_uses:
+  - 'Products of subsets of a group are used throughout the study of cosets: a coset $gH$ is the product
+    $\lbrace g \rbrace H$ ([[grp.cosets.coset]]), and the size of a product $HK$ of two subgroups is [[grp.cosets.product-formula]].
+    That the subsets of a group are not a group is one of the witnesses in lesson 2 (`grp.foundations.false-every-monoid-is-a-group`).'

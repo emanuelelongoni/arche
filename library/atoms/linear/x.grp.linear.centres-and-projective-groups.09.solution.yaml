@@ -1,0 +1,31 @@
+id: x.grp.linear.centres-and-projective-groups.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  If $n = 1$ every matrix is scalar. Let $n \ge 2$ and let $L = \langle v \rangle$ be any point. Extend $v$ to a basis $v_1 = v, v_2, \dots, v_n$ of $F^n$, and for $k = 2, \dots, n$ let $H_k$ be the span of all the $v_j$ except $v_k$, a hyperplane containing $v$. A vector $\sum_j c_j v_j$ lies in $H_k$ exactly when $c_k = 0$, so it lies in every $H_k$ exactly when $c_2 = \cdots = c_n = 0$:
+
+  $$H_2 \cap H_3 \cap \cdots \cap H_n = L .$$
+
+  Since $g$ is a bijection of $F^n$, it carries an intersection of subsets to the intersection of their images, so $gL = gH_2 \cap \cdots \cap gH_n = H_2 \cap \cdots \cap H_n = L$. So $g$ fixes every point of $P^{n-1}(F)$, and by [[grp.linear.kernel-on-lines]] it is scalar. Conversely a non-zero scalar matrix carries every subspace to itself. $\blacksquare$
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 583
+  last: 600
+solves: x.grp.linear.centres-and-projective-groups.09
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.act-on-lines]].'
+references:
+- grp.linear.kernel-on-lines
+- grp.linear.points-and-hyperplanes
+- tech.act-on-lines
+- x.grp.linear.gl-and-sl.14
+annotations:
+  technique_note:
+  - '[[tech.act-on-lines]].'
+  related_uses:
+  - 'The transpose-inverse map exchanges the stabilisers of lines with the stabilisers of hyperplanes
+    ([[x.grp.linear.gl-and-sl.14]]), which gives a second proof: $g$ fixes every hyperplane exactly when
+    $(g^{-1})^{T}$ fixes every line. Points and hyperplanes are compared as two sets on which $GL_n(F)$
+    acts in [[grp.linear.points-and-hyperplanes]].'

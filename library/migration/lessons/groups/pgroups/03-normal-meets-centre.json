@@ -1,0 +1,284 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.normal-meets-centre",
+    "title": "Normal subgroups meet the centre",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.p-group",
+        "reason": "Every statement is about a finite group whose order is a power of the prime p."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Proof B of the main theorem starts from a central element of order p in every non-trivial p-group; statement 3 of the theorem on minimal normal subgroups and the solutions of Exercises 5, 8, 11 and 16 use that the centre is not trivial."
+      },
+      {
+        "id": "grp.pgroups.class-sizes-powers-of-p",
+        "reason": "Proof A of the main theorem uses that every conjugacy class of a p-group has p-power size, and size 1 exactly for central elements; the solution of Exercise 17(b) uses the p-power sizes to read the class count modulo p - 1."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "Proof A of the theorem on normal subgroups of order p^2 uses that such a subgroup is abelian, and so do the solutions of Exercises 2(b) and 11(a) and the second proof in Exercise 5."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared-classification",
+        "reason": "Proof A of the theorem on normal subgroups of order p^2 treats the two groups of order p^2 separately."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "The remark after Proof A of the main theorem repackages the count as a fixed-point congruence."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B of the theorem on normal subgroups of order p^2 turns the size of a conjugacy class into the index of a centraliser, and the solution of Exercise 15(c) finds the size of an orbit from its stabiliser."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Used throughout to say that a subgroup of a p-group has p-power order, and that a subgroup of prime order has no proper non-trivial subgroup."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Proof A of the main theorem uses that a normal subgroup contains every conjugate of each of its elements."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The centre is the subject of every statement."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The theorems on normal subgroups of order p^2 and on maximal normal abelian subgroups are about the centraliser of a subgroup."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof B of the main theorem, Proof B of the theorem on normal subgroups of order p^2, the proof on maximal normal abelian subgroups and the solutions of Exercises 4, 11(a) and 14 all pass to a quotient group."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The image of a normal subgroup in a quotient is normal, and a subgroup or normal subgroup of a quotient pulls back to one of G; used in Proof B of the main theorem, Proof B of the theorem on normal subgroups of order p^2, the proof on maximal normal abelian subgroups and the solutions of Exercises 4, 11(a) and 14."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Proof B on normal subgroups of order p, Proof A on normal subgroups of order p^2, the theorem on maximal normal abelian subgroups and the solutions of Exercises 7, 12 and 13(d) embed a quotient G/C_G(N) in Aut(N)."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Proof B on normal subgroups of order p uses |Aut(C_p)| = p - 1, Proof A on normal subgroups of order p^2 uses |Aut(C_(p^2))| = p(p - 1), and the solutions of Exercises 7, 11(b), 13(d) and 18 use the order of the automorphism group of a cyclic group."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The theorem on minimal normal subgroups uses that a cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.actions.smallest-prime-index",
+        "reason": "The solutions of Exercise 4 and of the first proof in Exercise 5 use that a subgroup whose index is the smallest prime dividing the order is normal."
+      },
+      {
+        "id": "grp.pgroups.centre-index-at-least-p-squared",
+        "reason": "The solutions of Exercises 5 and 16(a) use that G/Z(G) is not of order p, to find the order of the centre of a non-abelian group of order p^3."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The second proof in Exercise 5 uses that HZ(G) is a subgroup because Z(G) is central."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The second proof in Exercise 5 uses the formula for the order of a product HK of two subgroups to find the order of HZ(G)."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-order-p-squared-group",
+        "reason": "The solution of Exercise 4 uses that C_p x C_p has exactly p + 1 subgroups of order p."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The solutions of Exercises 13(b) and 18 write a finite abelian p-group as a product of cyclic groups."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The solution of Exercise 16 uses that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "The solution of Exercise 15(b) uses that the kernel of the action on the left cosets of H is the intersection of the conjugates of H."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The solution of Exercise 18 counts the automorphisms of C_p^3 as the invertible 3 x 3 matrices over F_p."
+      },
+      {
+        "id": "grp.classification.order-up-to-15",
+        "reason": "The false statement on finite groups in general uses the list of groups of order less than 12 to say that no smaller witness exists."
+      },
+      {
+        "id": "grp.nilpotent.finite-characterisation",
+        "reason": "Only the paragraph comparing the two proofs of the main theorem uses it, to say that every non-trivial quotient of a finite nilpotent group has non-trivial centre."
+      }
+    ],
+    "techniques": [
+      "tech.build-normal-subgroups-from-classes",
+      "tech.act-by-conjugation-on-elements",
+      "tech.count-fixed-points-mod-p",
+      "tech.interpret-the-fixed-points",
+      "tech.induct-through-the-centre",
+      "tech.work-in-a-quotient",
+      "tech.lift-from-a-quotient",
+      "tech.translate-into-commutator-language",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.count-by-successive-choices",
+      "tech.choose-an-extremal-object",
+      "tech.take-a-self-centralising-normal-subgroup",
+      "tech.find-a-central-element-in-a-normal-subgroup",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.count-elements-by-order",
+      "tech.do-linear-algebra-over-fp",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.act-on-cosets",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.normal-meets-centre",
+        "rel": "generalises",
+        "to": "grp.pgroups.centre-nontrivial",
+        "reason": "Taking N = G in the theorem gives that a non-trivial finite p-group has non-trivial centre."
+      },
+      {
+        "from": "grp.pgroups.normal-meets-centre.proof-union-of-classes",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.centre-nontrivial.proof-class-equation",
+        "reason": "Both write a set (N, or G) as a union of conjugacy classes of G, note that the non-central classes have sizes divisible by p, and read off that p divides the number of central elements in the set."
+      },
+      {
+        "from": "grp.pgroups.normal-meets-centre.proof-induction-through-central-quotient",
+        "rel": "uses",
+        "to": "grp.pgroups.centre-nontrivial",
+        "reason": "The proof needs a central element of order p in every non-trivial p-group, including the quotients met in the induction."
+      },
+      {
+        "from": "grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p",
+        "rel": "same-idea-as",
+        "to": "grp.actions.smallest-prime-index",
+        "reason": "Both bound the image of a homomorphism out of G by the order of a target group (Aut(C_p), of order p - 1, here; S_p there) that shares too few prime factors with |G| for the image to be large."
+      },
+      {
+        "from": "grp.pgroups.maximal-normal-abelian-self-centralising",
+        "rel": "uses",
+        "to": "grp.pgroups.normal-meets-centre",
+        "reason": "The proof applies the main theorem to the normal subgroup C_G(A)/A of G/A."
+      },
+      {
+        "from": "grp.pgroups.maximal-normal-abelian-self-centralising",
+        "rel": "same-idea-as",
+        "to": "grp.nilpotent.fitting-self-centralising",
+        "reason": "Both produce a normal subgroup that contains its own centraliser, so that the quotient by it acts faithfully on it by conjugation."
+      },
+      {
+        "from": "grp.pgroups.normal-subgroups-around-a-normal-subgroup",
+        "rel": "uses",
+        "to": "grp.pgroups.normal-meets-centre",
+        "reason": "Its proof chooses the central element of order p inside the given normal subgroup, which the main theorem provides."
+      },
+      {
+        "from": "grp.pgroups.order-p-fourth-abelian-subgroup",
+        "rel": "uses",
+        "to": "grp.pgroups.normal-of-order-p-squared",
+        "reason": "Its proof adjoins to a normal subgroup of order p^2 an element of its centraliser, which has index at most p."
+      },
+      {
+        "from": "grp.pgroups.normal-abelian-subgroup-bound",
+        "rel": "uses",
+        "to": "grp.pgroups.maximal-normal-abelian-self-centralising",
+        "reason": "The bound comes from embedding G/A in Aut(A) for a maximal normal abelian subgroup A."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/normal_meets_centre.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 14,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 3 changed units, the front matter, the Techniques entry on quotients and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 103,
+      "last": 109,
+      "text": "# Normal subgroups meet the centre\n\nThroughout, $p$ is a prime and a *$p$-group* is a finite group whose order is a power of $p$ ([[grp.pgroups.p-group]]). For a subset $S$ of a group $G$, the centraliser $C_G(S)$ is the set of elements of $G$ that commute with every element of $S$ ([[grp.cosets.centraliser]]). The commutator of $x$ and $y$ is $[x, y] = x^{-1} y^{-1} x y$; it is $e$ exactly when $x$ and $y$ commute.\n\n## Two cases first"
+    },
+    {
+      "first": 143,
+      "last": 144,
+      "text": "## Statements"
+    },
+    {
+      "first": 174,
+      "last": 175,
+      "text": "## Proofs"
+    },
+    {
+      "first": 320,
+      "last": 321,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 425,
+      "last": 426,
+      "text": "## Exercises"
+    },
+    {
+      "first": 854,
+      "last": 939,
+      "text": "## Techniques in this lesson\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of conjugacy classes.** Used in Proof A of the main theorem (the classes inside $N$, counted), in the example of $D_8$ (which unions of classes can be subgroups of order $4$) and in Exercise 17. Where else: [[grp.permutations.a5-simple]]; [[grp.permutations.normal-subgroups-of-sn]]; [[grp.zoo.a4]].\n\n**[[tech.act-by-conjugation-on-elements]] and [[tech.count-fixed-points-mod-p]]: let $G$ act on $N$ by conjugation and count fixed points modulo $p$.** The fixed-point form of Proof A. Where else: [[grp.pgroups.centre-nontrivial]]; [[grp.actions.cauchy]]; [[grp.sylow.counting]].\n\n**[[tech.interpret-the-fixed-points]]: say what a fixed point means.** In the fixed-point form of Proof A, an element of $N$ fixed under conjugation by all of $G$ is an element of $N \\cap Z(G)$. Where else: [[grp.sylow.conjugacy]]; [[grp.pgroups.normalisers-grow]].\n\n**[[tech.induct-through-the-centre]]: quotient by a central subgroup of order $p$ and induct.** Proof B of the main theorem, and Exercise 6, which orders its lines. Where else: [[grp.pgroups.subgroups-of-every-order]]; [[grp.pgroups.order-p-squared]].\n\n**[[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]].** In Proof B of the main theorem and Proof B on normal subgroups of order $p^2$, a fact is proved in $G/Z_0$ and brought back to $G$ (in Proof B of the main theorem, that $xZ_0$ is central in $G/Z_0$; in Proof B on order $p^2$, that $N/Z_0$, being normal of order $p$, is central in $G/Z_0$, so the class of $y$ lies in $yZ_0$). The proof on maximal normal abelian subgroups works in $G/A$ and adjoins a lift of a central element. Exercise 14 works in $G/(N \\cap Z(G))$. Exercise 4 lifts subgroups from $H_p / Z(H_p)$, and Exercise 11(a) from $G/\\langle z \\rangle$, where $z$ is central of order $p$. Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.subgroups-of-every-order]]; [[grp.sylow.existence]].\n\n**[[tech.translate-into-commutator-language]]: restate centrality with commutators.** Proof B of the main theorem turns \"$xZ_0$ is central in $G/Z_0$\" into \"$[x, g] \\in Z_0$ for all $g$\" and \"$x$ is central\" into \"$[x, g] = e$\". Where else: [[grp.solvable.derived-subgroup]]; [[grp.nilpotent.central-series]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: the $N/C$ habit.** Proof B of the corollary, Proof A on normal subgroups of order $p^2$, statement 2 of the theorem on maximal normal abelian subgroups, and Exercises 7, 11(b), 12 and 13(d). Where else: [[grp.homs.inner-automorphisms]]; [[grp.sylow.order-pq]]; [[grp.extensions.burnside-normal-complement]].\n\n**[[tech.count-by-successive-choices]] and [[tech.pin-down-a-map-by-generator-images]].** Counting $\\mathrm{Aut}(C_p \\times C_p)$ in Proof A on normal subgroups of order $p^2$; $\\mathrm{Aut}(D_4)$ in Exercise 7; $\\mathrm{Aut}(C_{p^2} \\times C_p)$ in Exercise 18. Where else: [[grp.pgroups.aut-of-small-p-groups]]; [[grp.linear.order-of-gl]].\n\n**[[tech.choose-an-extremal-object]] and [[tech.take-a-self-centralising-normal-subgroup]].** The theorem on maximal normal abelian subgroups chooses $A$ maximal and shows that otherwise a larger one could be built; Exercises 12 and 18 then bound $|G|$ by the $p$-part of $|\\mathrm{Aut}(A)|$. Where else: [[grp.pgroups.normal-abelian-subgroup-bound]]; [[grp.nilpotent.fitting-self-centralising]]; [[grp.pgroups.order-p-cubed]].\n\n**[[tech.find-a-central-element-in-a-normal-subgroup]] (proposed in this cluster's `proposals.yaml`).** Apply the main theorem to a non-trivial normal subgroup of $G$, or of a quotient $G/A$, to get an element of order $p$ that is central (or central modulo $A$) inside it, then divide by it or adjoin it. Used in the proof on minimal normal subgroups, in Proof B on normal subgroups of order $p^2$ (through the corollary in $G/Z_0$), in the proof on maximal normal abelian subgroups and in Exercise 14. Where else: [[grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n]].\n\n**[[tech.use-the-smallest-prime-divisor]].** Exercise 4 and the first proof of Exercise 5 (a subgroup of index $p$ is normal); Exercise 13(d) (a normal subgroup of order the smallest prime is central). Where else: [[grp.actions.smallest-prime-index]]; [[grp.sylow.order-pq]].\n\n**[[tech.count-elements-by-order]] and [[tech.do-linear-algebra-over-fp]].** Exercise 8 counts subgroups of order $p$ by their non-identity elements, and sees them as lines in a vector space over $\\mathbb{F}_p$. Exercise 18 sees $C_p^3$ as a vector space of dimension $3$ over $\\mathbb{F}_p$ and counts its automorphisms as invertible linear maps. Where else: [[grp.pgroups.elementary-abelian-subgroup-count]]; [[grp.foundations.totient-sum]].\n\n**[[tech.act-on-cosets]].** Exercise 15 reads faithfulness of the action on cosets as triviality of the core. Where else: [[grp.actions.n-factorial]]; [[grp.actions.coset-action]].\n\n**[[tech.search-the-small-groups-first]].** Exercises 10, 13(c) and 16 are settled by $D_4$, $D_8$, $C_2 \\times D_4$, $Q_{16}$ and $S_4$. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.tabulate-and-guess]].** Exercise 17. Where else: [[grp.pgroups.counting-subgroups]].\n\nExercises 1, 2, 3, 9 and the second proof of Exercise 5 use no technique from the registry; each says what it uses instead.\n\n## Connections\n\n- **What the main theorem generalises.** With $N = G$ it is [[grp.pgroups.centre-nontrivial]]. Proof A is the class-equation proof of that theorem ([[grp.pgroups.centre-nontrivial.proof-class-equation]]) carried out inside $N$; Proof B shows that the general case follows from the case $N = G$ applied to quotients.\n- **What it uses.** Proof A uses that a normal subgroup is a union of classes and that class sizes are powers of $p$ ([[grp.pgroups.class-sizes-powers-of-p]]). Proof B uses [[grp.pgroups.centre-nontrivial]] and quotients. The corollary's Proof B uses only the $N/C$ theorem ([[grp.homs.n-over-c]]) and the order of $\\mathrm{Aut}(C_p)$, and in that form it is the same idea as [[grp.actions.smallest-prime-index]]: in both, a homomorphism out of $G$ has a target too small, in the relevant primes, for a non-trivial image.\n- **What uses it.** The next lesson builds normal subgroups of every order, through a given normal subgroup, by choosing the central element of order $p$ inside it ([[grp.pgroups.normal-subgroups-around-a-normal-subgroup]]). The centraliser bound for normal subgroups of order $p^2$ gives an abelian subgroup of order $p^3$ in every group of order $p^4$ ([[grp.pgroups.order-p-fourth-abelian-subgroup]]). Self-centralising normal abelian subgroups bound $|G|$ in terms of $|A|$ ([[grp.pgroups.normal-abelian-subgroup-bound]]).\n- **What it is the same idea as.** The theorem on maximal normal abelian subgroups and [[grp.nilpotent.fitting-self-centralising]] both find a normal subgroup that contains its own centraliser, so that the quotient acts faithfully on it. Proof B of the main theorem works in every finite nilpotent group, where every non-trivial normal subgroup also meets the centre.\n- **What it is easily confused with.** Every subgroup meets the centre (false without normality); every normal subgroup contains the centre (false once $|Z(G)| > p$); every normal subgroup of order $p^2$ is central (false); the same holds in every finite group with a centre (false). Each is a false statement above with a witness, and each witness is the smallest or close to it.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson: all 43 units, the front matter, the Techniques section, the Connections and this record. It re-derived every theorem, proof and solution and found no false step in any of them. Its own brute-force scripts confirmed every concrete claim it recomputed: the classes, normal subgroups and centralisers of $D_4$, $H_3$, $Q_8$ and $D_8$; the maximal normal abelian subgroups of $D_4$ and $D_8$; the orders of the automorphism groups of $C_4$, $C_8$, $C_{27}$, $V_4$, $C_3^2$, $C_2^3$, $C_3^3$, $C_9 \\times C_3$, $C_4 \\times C_2$ and $D_4$; the witnesses $C_2 \\times D_4$, $C_3 \\times H_3$, $S_3 \\times C_2$, $A_4$, $SL_2(\\mathbb{F}_3)$, $S_4$ and $Q_{16}$ (against $D_8$); the class counts $k_G(N)$ in $H_5$, $H_3$ and $D_4$; Exercise 12 in $H_p$ for $p = 2, 3, 5$; the class sizes of $D_4 \\times H_3$; and the order $p^6$ in Exercise 18 for $p = 2, 3$. All 43 units are now marked `attacked`. It raised seven objections; all are fixed or answered, none is open and no unit is disputed.\n\n1. [[grp.pgroups.false-normal-meets-centre-in-general]] (error, notation): \"where the argument fails\" wrote the class inside $A_3 \\times 1$ as $\\lbrace (c, 1), (c^2, 1) \\rbrace$, with $1$ the identity of $C_2$, and then called $(e, 1)$ the central element of order $2$, with $1$ a generator. Fixed: $C_2 = \\lbrace e, t \\rbrace$ is named in the witness; the class is $\\lbrace (c, e), (c^2, e) \\rbrace$, the centre is $\\lbrace (e, e), (e, t) \\rbrace$ and the central element is $(e, t)$.\n2. `x.grp.pgroups.normal-meets-centre.18` (gap, ill-posed for `marking=rule`): \"find an upper bound for $|G|$\" has no unique answer, and the solution said the bound $p^6$ was not claimed to be attained, though it is attained for every $p$. Fixed: the exercise now asks for the largest possible order, the answer is $p^6$, and the solution proves that the group of upper unitriangular $4 \\times 4$ matrices over $\\mathbb{F}_p$, with $A$ its last column, attains it ($A$ is normal and abelian of order $p^3$ with $C_G(A) = A$, so it is maximal normal abelian by the converse in [[grp.pgroups.maximal-normal-abelian-self-centralising]]). The script builds this group for $p = 2, 3$ and asserts the order $p^6$, that $A$ is a normal elementary abelian subgroup of order $p^3$, that $C_G(A) = A$, and the block product rule's homomorphism onto the upper left block.\n3. Front matter `checks.attack` (error): it recorded an attack dated 2026-12-04 with no objections, while this record said the lesson had not been attacked. Fixed: both now record this round.\n4. The mark `script` on Exercises 2, 8, 13, 15 and 17 (unclear): the old record said that instances do not earn `script` and marked Exercises 5, 11 and 14 `none` for that reason, while these five exercises, whose parts are partly general proofs that the script tests only on instances, kept `script`. Answered, and the record made explicit. By section 8 of the format, `script` requires that every concrete claim of the unit be asserted; a general statement or proof is not a concrete claim. Each of these five exercises makes concrete claims (witnesses, tables, counts in named groups), and the script asserts every one; their general parts are checked by the attack only, and the Script paragraph below now says part by part what the script verifies. (Round 2, objection 3, made precise how claims about a family of groups indexed by $p$ or $n$ are treated.) Exercises 5, 11 and 14 make no claim about a particular group, only general ones, so they have nothing for the script to assert and are not marked `script`, although the script tests instances of them.\n5. [[grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset]] (unclear, in the paragraph comparing the two proofs): \"Proof B also shows that when $N$ is not central the index is exactly $p$\" was misleading, since the theorem already states this and Proof A proves it. Fixed: the extra content of Proof B is now only that $C_G(N)$ is the centraliser of any one element of $N$ outside the centre, with a note that the exact index is part of the theorem and that Proof A gives it too.\n6. Front matter `assumes` (nit): eleven results used in solutions, a false statement and a comparison paragraph were not listed. Fixed: [[grp.actions.smallest-prime-index]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.pgroups.subgroups-of-order-p-squared-group]], [[grp.abelian.finite-structure]], [[grp.cosets.index-two-normal]], [[grp.actions.coset-action]], [[grp.linear.order-of-gl]], [[grp.classification.order-up-to-15]] and [[grp.nilpotent.finite-characterisation]] are added, each with the place it is used.\n7. Techniques section, the entry on [[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]] (nit): it said Exercises 4 and 11 lift subgroups from $G/Z$, but Exercise 11 lifts from $G/\\langle z \\rangle$ with $z$ central of order $p$, which need not be the whole centre. Fixed: Exercise 4 lifts from $H_p / Z(H_p)$ and Exercise 11(a) from $G / \\langle z \\rangle$.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the three units changed in round 1 ([[grp.pgroups.false-normal-meets-centre-in-general]], `x.grp.pgroups.normal-meets-centre.18` and [[grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset]] with the paragraph comparing the two proofs), the front matter, the entry on [[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]] in the Techniques section, and this record. It found no error and no gap, and the round-1 fixes hold. Its own scripts confirmed the witness $S_3 \\times C_2$ and that no smaller group is a witness; the group of upper unitriangular $4 \\times 4$ matrices over $\\mathbb{F}_p$ for $p = 2, 3$ (order $p^6$, the last column $A$ normal and elementary abelian of order $p^3$, $C_G(A) = A$, the block product rule, and for $p = 2$ that no normal abelian subgroup contains $A$ strictly); the automorphism counts of Exercise 18 and their $p$-parts for $p = 2, 3$; the bound $p^{a(a+1)/2}$ of \"Where else\" for abelian groups of order $p^a$ with $a \\le 12$; Proof B on normal subgroups of order $p^2$ on eleven groups ($D_4$, $Q_8$, $D_8$, $Q_{16}$, $C_2 \\times D_4$, $C_2 \\times Q_8$, $H_3$, $H_5$, $C_3 \\times H_3$, the unitriangular $4 \\times 4$ matrices over $\\mathbb{F}_2$, $D_4 \\times C_4$); the class sizes $1, 2, 3, 6$ of $D_4 \\times H_3$; and equality in the bound of Exercise 17(c) for every normal subgroup of $D_4$. It raised seven objections, all unclear points or nits; all are fixed, none is open and no unit is disputed. The units changed in this round are [[grp.pgroups.false-normal-meets-centre-in-general]], [[grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset]], `x.grp.pgroups.normal-meets-centre.18` and, for objection 5, the *Uses* line of [[grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient]].\n\n1. [[grp.pgroups.false-normal-meets-centre-in-general]] (unclear): \"where the argument fails\" said the non-central class \"has size $2$, which does not divide $|N| = 3$\", which is the wrong condition: Proof A needs the prime dividing $|N|$ to divide every non-central class size. Fixed: the class size $2$ is not divisible by $3$, the only prime dividing $|N| = 3$, and read modulo $3$ or modulo $2$ the sum gives only $|N \\cap Z(G)| \\equiv 1$. For Proof B, \"the image of $N$ there is $A_3$, which misses it\" now reads that $A_3$ meets the trivial centre of $S_3$ only in the identity. The script now asserts the arithmetic of the sum and that $A_3$ is normal in $S_3$ and meets its centre only in the identity.\n2. The Script paragraph, Exercise 17 (unclear): the solution of 17(c) says equality in the bound happens in $D_4$ too, but the script asserted equality only in $H_3$ and $H_5$. Fixed: the script now asserts equality for every normal subgroup of $D_4$, and the Exercise 17 bullet says so.\n3. Round-1 item 4 against the Exercise 8 bullet (unclear): Exercise 8(c) gives a formula for every $p$ and $n$, asserted for four instances only, so \"the script asserts every one\" was not literally true; likewise \"in $H_p$\" in 17(c), and Exercises 12 and 18. Fixed: the Script paragraph now states the convention for claims about a family of groups indexed by $p$ or $n$ (asserted for the members listed; for the others they rest on the solution's proof), item 4 points to it, and the bullets for Exercises 8, 12, 17 and 18 say which members are asserted and that the general formula rests on the proof.\n4. The Techniques entry on [[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]] (nit): its parenthesis named the hypothesis used in $G/Z_0$ rather than what is proved there. Fixed: it now says that Proof B of the main theorem proves in $G/Z_0$ that $xZ_0$ is central, and that Proof B on order $p^2$ proves that $N/Z_0$, being normal of order $p$, is central in $G/Z_0$, so that the class of $y$ lies in $yZ_0$; and it adds that the proof on maximal normal abelian subgroups works in $G/A$ and adjoins a lift of a central element.\n5. [[grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset]] and the front matter (nit): the proof forms $G/Z_0$ but its *Uses* line omitted [[grp.cosets.quotient-group]], which the front matter cites for it; and the reason for [[grp.homs.correspondence]] omitted this proof and Exercises 4, 11(a) and 14. Fixed: the proof cites [[grp.cosets.quotient-group]] where it forms $G/Z_0$ and lists it under *Uses*; the same omission in the *Uses* line of the proof on maximal normal abelian subgroups is mended too. The reasons for [[grp.homs.correspondence]] and [[grp.cosets.quotient-group]] now list the proof and Exercises 4, 11(a) and 14.\n6. Front matter `assumes` (nit): some reasons listed only some of the places of use. Fixed after checking every reference to every assumed id: [[grp.actions.orbit-stabiliser]] now adds Exercise 15(c); [[grp.pgroups.order-p-squared]] adds Exercises 2(b), 11(a) and the second proof in Exercise 5; [[grp.homs.n-over-c]] adds Exercises 7, 12 and 13(d); [[grp.homs.aut-of-cyclic]] adds Exercises 7, 11(b), 13(d) and 18; and [[grp.pgroups.class-sizes-powers-of-p]], which the attacker did not name, adds Exercise 17(b).\n7. `x.grp.pgroups.normal-meets-centre.18` (nit): the solution sees $C_p^3$ as a vector space over $\\mathbb{F}_p$ and counts its automorphisms as invertible linear maps, but neither its Techniques line nor the Techniques entry on [[tech.do-linear-algebra-over-fp]] said so; and the exercise asked \"prove that no such $G$ is larger\" under `marking=rule`, while Exercise 12, of the same shape, asks for no proof. Fixed: [[tech.do-linear-algebra-over-fp]] is added to the exercise's Techniques line and the entry now names Exercise 18. The proof demand is dropped, so that Exercise 18, like Exercise 12, is a `compute` exercise whose rule-marked answer is the order and a group attaining it, as section 5 of the format describes; the solution still proves the bound.\n\n**Script.** `checks/normal_meets_centre.py` builds every group it uses from an explicit multiplication rule ($D_4$, $D_5$, $D_8$, $Q_8$, $Q_{16}$, $H_2$, $H_3$, $H_5$, $C_2 \\times D_4$, $C_2 \\times Q_8$, $C_3 \\times H_3$, $S_3$, $S_3 \\times C_2$, the dihedral and dicyclic groups of order $12$, $S_4$, $A_4$, $SL_2(\\mathbb{F}_3)$, the upper unitriangular $4 \\times 4$ matrices over $\\mathbb{F}_2$ and $\\mathbb{F}_3$, small abelian groups and two finite wreath products) and finds subgroups, normal subgroups, centres, centralisers and classes by brute force. A claim about a family of groups indexed by a prime $p$ or an integer $n$ ($H_p$, $C_p^n$, $C_{p^2} \\times C_p$, the unitriangular $4 \\times 4$ matrices over $\\mathbb{F}_p$) counts as a concrete claim for the members of the family that the bullets below list, and the script asserts it for those; for the other members it rests on the solution's proof. The mark `script` on Exercises 4, 8, 12, 17 and 18 means this. It asserts:\n\n- for the pair: the five classes and the normal subgroups of $D_4$; the centre, class equation, conjugation formula, squares and exponent of $H_3$, its thirteen subgroups of order $3$ (one normal) and that its subgroups of order $9$ are exactly the four $K_\\ell$;\n- for the examples: the classes and subgroups of $Q_8$; the classes, centre and normal subgroups of $D_8$; the three maximal normal abelian subgroups of $D_4$, their centralisers, the conjugation actions on them and the orders of $\\mathrm{Aut}(C_4)$ and $\\mathrm{Aut}(V_4)$; the centraliser, non-normality and maximality of $\\langle s, r^4 \\rangle$ in $D_8$;\n- for the false statements: every finite witness, with the facts the \"where it fails\" paragraphs use (the class of $s$ in $D_4$; the centre of $S_3 \\times C_2$ and the class sizes inside $A_3 \\times \\lbrace e \\rbrace$; the arithmetic of the sum $3 = 1 + 2$ modulo $3$ and $2$, and that $A_3$ meets the trivial centre of $S_3$ only in the identity; the centres of $S_3$ and $D_5$; that the normal subgroup of order $8$ of $SL_2(\\mathbb{F}_3)$ has one involution and six elements of order $4$, and that the quotient by the centre has order $12$ and trivial centre; that none of the five groups of order $8$, nor $H_3$, is a witness to the comparability statement). For the infinite witness it asserts only the finite analogues described in that unit, so that unit is not marked `script`;\n- for the exercises, part by part:\n  - Exercise 1: the centre and the three minimal normal subgroups of $C_2 \\times D_4$.\n  - Exercise 2: the witnesses for (a) and (d). Parts (b) and (c) are general proofs, tested on $D_4$, $Q_8$, $D_8$, $H_3$ and $C_2 \\times D_4$.\n  - Exercise 4: the answer for $p = 2, 3, 5$, including that the subgroups of order $p^2$ are exactly the $K_\\ell$ and that $(a, b, c) \\mapsto (a, b)$ is a homomorphism with kernel $Z$. The formula $p + 4$ for other primes rests on the solution's proof.\n  - Exercise 7: every centraliser, the orders of $\\mathrm{Aut}(C_4)$, $\\mathrm{Aut}(C_8)$ and $\\mathrm{Aut}(D_4)$, and the induced groups.\n  - Exercise 8: (a) and (b) are general proofs, tested on seven groups (the order of $\\Omega$ and the number of minimal normal subgroups); (c) is asserted for $C_2^3$, $C_3^2$, $C_4 \\times C_2$ and $C_9 \\times C_3$; the formulas for general $p$ and $n$ rest on the solution's proof.\n  - Exercise 9: that conjugation does not map $\\langle s \\rangle$ into itself in $D_4$.\n  - Exercise 10: both examples and their centralisers; (d) is a general proof, tested on five groups of order $16$.\n  - Exercise 12: the witnesses in $H_p$ for $p = 2, 3, 5$ and in $D_4$, the automorphism counts for $C_4$, $C_9$, $V_4$ and $C_3^2$, and the arithmetic of the $p$-parts for every prime below $50$. The answer $p^3$ and the witness $H_p$ for other primes rest on the solution's proof.\n  - Exercise 13: the witness $S_4$ for (c). Parts (a) and (b) are general proofs and are not tested; (d) is a general proof, tested on $S_3 \\times C_2$, the dicyclic and dihedral groups of order $12$, and $SL_2(\\mathbb{F}_3)$.\n  - Exercise 15: part (c), that every non-trivial subgroup of $Q_8$ contains $-1$ and that only the trivial subgroup has trivial core, and the faithful action of $D_4$ on four corners with stabilisers of order $2$ missing $r^2$. Parts (a) and (b) are general proofs and are not tested.\n  - Exercise 16: (a) for the five groups of order $8$; the witness $Q_{16}$ for (b), with the elements of order $2$ in $Q_{16}$ and $D_8$; (c) for the two groups of order $16$ with centre of order $4$ that the script builds ($C_2 \\times D_4$ and $C_2 \\times Q_8$), while the solution's proof covers all of them.\n  - Exercise 17: the table of (a) for $H_3$ and $D_4$, the test on $H_5$ in (b), the congruence and the equality case of the bound for every normal subgroup of $H_3$ and $H_5$, equality in the bound for every normal subgroup of $D_4$, and the bound in $D_8$, $Q_{16}$ and $C_2 \\times D_4$. The proofs of (b) and (c) are general, and equality in $H_p$ for other primes rests on the solution's proof.\n  - Exercise 18: the automorphism counts by brute force for $p = 2, 3$, the order of $GL_3(\\mathbb{F}_p)$ for $p = 2, 3$, the $p$-parts for primes up to $13$, and the witness of order $p^6$ for $p = 2, 3$. The answer $p^6$ and the witness for other primes rest on the solution's proof.\n\nIt also tests instances of Exercises 5, 11 and 14 in several groups. Those exercises make only general claims, so they are not marked `script`. The theorems and proofs are general and are not marked `script`; every unit not marked `script` has been checked by the attacker's re-derivation only. Claims made in proofs and comparison paragraphs (for example the class sizes of $D_4 \\times H_3$) are not asserted by the script; the attacker recomputed that one."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-normal-subgroups-of-d4-and-heisenberg",
+    "grp.pgroups.normal-meets-centre",
+    "grp.pgroups.normal-of-order-p-central",
+    "grp.pgroups.minimal-normal-order-p",
+    "grp.pgroups.normal-of-order-p-squared",
+    "grp.pgroups.maximal-normal-abelian-self-centralising",
+    "grp.pgroups.normal-meets-centre.proof-union-of-classes",
+    "grp.pgroups.normal-meets-centre.proof-induction-through-central-quotient",
+    "grp.pgroups.normal-of-order-p-central.proof-intersection-is-everything",
+    "grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p",
+    "grp.pgroups.minimal-normal-order-p.proof-central-subgroups-of-order-p",
+    "grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group",
+    "grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset",
+    "grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient",
+    "grp.pgroups.eg-normal-subgroups-of-q8-and-d8",
+    "grp.pgroups.eg-maximal-normal-abelian-subgroups-of-d4",
+    "grp.pgroups.eg-self-centralising-not-normal-in-d8",
+    "grp.pgroups.false-every-subgroup-meets-centre",
+    "grp.pgroups.false-normal-comparable-with-centre",
+    "grp.pgroups.false-normal-of-order-p-squared-central",
+    "grp.pgroups.false-normal-meets-centre-in-general",
+    "grp.pgroups.false-normal-of-prime-order-central",
+    "grp.pgroups.false-centraliser-index-in-general",
+    "grp.pgroups.false-maximal-normal-abelian-self-centralising-in-general",
+    "grp.pgroups.false-normal-meets-centre-infinite",
+    "x.grp.pgroups.normal-meets-centre.01",
+    "x.grp.pgroups.normal-meets-centre.02",
+    "x.grp.pgroups.normal-meets-centre.03",
+    "x.grp.pgroups.normal-meets-centre.04",
+    "x.grp.pgroups.normal-meets-centre.05",
+    "x.grp.pgroups.normal-meets-centre.06",
+    "x.grp.pgroups.normal-meets-centre.07",
+    "x.grp.pgroups.normal-meets-centre.08",
+    "x.grp.pgroups.normal-meets-centre.09",
+    "x.grp.pgroups.normal-meets-centre.10",
+    "x.grp.pgroups.normal-meets-centre.11",
+    "x.grp.pgroups.normal-meets-centre.12",
+    "x.grp.pgroups.normal-meets-centre.13",
+    "x.grp.pgroups.normal-meets-centre.14",
+    "x.grp.pgroups.normal-meets-centre.15",
+    "x.grp.pgroups.normal-meets-centre.16",
+    "x.grp.pgroups.normal-meets-centre.17",
+    "x.grp.pgroups.normal-meets-centre.18"
+  ]
+}

@@ -1,0 +1,35 @@
+id: x.grp.pgroups.subgroups-of-every-order.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  We use strong induction on $|A|$. Let $d$ divide $|A|$. If $d = 1$, take the trivial subgroup. Otherwise let $q$ be a prime dividing $d$. Then $q$ divides $|A|$, so $A$ has an element $a$ of order $q$ by Cauchy's theorem ([[grp.actions.cauchy]]). The subgroup $Q = \langle a \rangle$ has order $q$ and is normal because $A$ is abelian. The quotient $A/Q$ is abelian of order $|A|/q < |A|$, and $d/q$ divides $|A|/q$. By the induction hypothesis $A/Q$ has a subgroup of order $d/q$, and its preimage in $A$ is a subgroup of order $(d/q) \cdot q = d$ by the correspondence theorem. $\blacksquare$
+
+  *Another route.* Write $A$ as the direct product of its Sylow subgroups $A_q$, one for each prime $q$ dividing $|A|$ ([[grp.abelian.primary-decomposition]]). If $d = \prod q^{d_q}$, choose a subgroup $H_q$ of $A_q$ of order $q^{d_q}$ by [[grp.pgroups.abelian-subgroups-of-every-order]]. The product of the $H_q$ is a subgroup, since $A$ is abelian, and the map sending a tuple $(h_q)_q$ to the product of its entries is injective on the product of the $H_q$, because it is the restriction of the isomorphism from the product of the $A_q$ onto $A$. So the subgroup has order $\prod q^{d_q} = d$.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 605
+  last: 620
+solves: x.grp.pgroups.subgroups-of-every-order.12
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]]; the second route is [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]]; the second route is [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]]; the second route is [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.abelian.primary-decomposition
+- grp.actions.cauchy
+- grp.pgroups.abelian-subgroups-of-every-order
+- tech.argue-one-prime-at-a-time
+- tech.induct-on-the-order
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]]; the second route is [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - This is [[grp.abelian.converse-of-lagrange]]. The first argument is the proof of the lemma of this
+    lesson with a prime $q$ that varies, and it fails for non-abelian groups exactly at the claim that
+    $Q$ is normal (Exercise 7).

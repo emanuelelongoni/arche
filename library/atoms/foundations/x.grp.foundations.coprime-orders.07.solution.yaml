@@ -1,0 +1,30 @@
+id: x.grp.foundations.coprime-orders.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** B, A, C, D, E, F. Lines G and H do not belong.
+
+  B gives the identity $(ab)^k = a^k b^k$ and the upper bound, and F refers to it as "the first step". A introduces $u, v$, which C and D use; C must precede D, since D continues the computation of $(ab)^{vn}$ begun in C; E needs the conclusion of D, that $a$ and $b$ are powers of $ab$; F needs E.
+
+  G is false: the order of $c^k$ is $|c| / \gcd(|c|, k)$, not $|c| / k$ ([[grp.foundations.false-order-of-power-is-n-over-k]]); with $m = 4$, $n = 3$, $v = -1$ it would give a negative number. H is false: $um + vn = 1$ shows $\gcd(m, vn) = 1$, so $m$ divides $vn$ only when $m = 1$; and $a^{vn} = e$ would give $a = e$ by D.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 743
+  last: 769
+solves: x.grp.foundations.coprime-orders.07
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.false-order-of-power-is-n-over-k
+- grp.foundations.generators-of-cyclic
+- grp.products.crt
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - Proof C of [[grp.foundations.commuting-coprime-orders]], which these lines are; Proof B of [[grp.foundations.generators-of-cyclic]];
+    [[grp.products.crt]].

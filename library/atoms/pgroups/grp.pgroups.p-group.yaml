@@ -1,0 +1,19 @@
+id: grp.pgroups.p-group
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition ($p$-element, $p$-group, $p$-subgroup).** Let $p$ be a prime.
+
+  1. A *$p$-element* of a group is an element of finite order $p^k$ with $k \ge 1$. The identity, of order $p^0 = 1$, is not a $p$-element.
+  2. *(Element-wise formulation.)* A group $G$ is a *$p$-group* if every element of $G$ other than $e$ is a $p$-element; equivalently, every element of $G$ has finite order, and that order is a power of $p$. This formulation is the definition for every group, finite or infinite.
+  3. *(Formulation by order, for finite groups.)* A finite group $G$ is a $p$-group if $|G| = p^n$ for some integer $n \ge 0$. For finite groups the two formulations agree, by [[grp.pgroups.p-group-iff-prime-power-order]]; for infinite groups only the element-wise one makes sense.
+  4. A *$p$-subgroup* of a group is a subgroup that is a $p$-group.
+
+  A *finite $p$-group* is a finite group that is a $p$-group. The trivial group is a $p$-group for every prime $p$. A non-trivial $p$-group is a $p$-group for one prime only, because an element of order $p^k$ with $k \ge 1$ does not also have order $q^j$ for a prime $q \ne p$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 108
+  last: 117
+references:
+- grp.pgroups.p-group-iff-prime-power-order

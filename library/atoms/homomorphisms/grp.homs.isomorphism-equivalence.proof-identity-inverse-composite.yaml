@@ -1,0 +1,38 @@
+id: grp.homs.isomorphism-equivalence.proof-identity-inverse-composite
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that being isomorphic is an equivalence relation.**
+
+  *Idea.* Each property of an equivalence relation comes from one kind of isomorphism: the identity map, the inverse map and the composite.
+
+  *Reflexive.* The identity map of $G$ is a bijection and $\mathrm{id}(ab) = ab = \mathrm{id}(a)\,\mathrm{id}(b)$.
+
+  *Symmetric.* If $f \colon G \to H$ is an isomorphism, then $f^{-1} \colon H \to G$ is an isomorphism by part 1 of [[grp.homs.inverse-of-isomorphism]].
+
+  *Transitive.* Let $f \colon G \to H$ and $h \colon H \to K$ be isomorphisms. The composite $h \circ f$ is a bijection, as a composite of bijections, and for $a, b \in G$
+
+  $$(h \circ f)(ab) = h\big(f(a) f(b)\big) = h(f(a))\, h(f(b)),$$
+
+  using first that $f$ and then that $h$ is a homomorphism. So $h \circ f$ is an isomorphism from $G$ to $K$.
+
+  On a set of groups the relation is therefore reflexive, symmetric and transitive, and its classes partition the set. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 204
+  last: 223
+cited_uses:
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].'
+- atom: grp.order.equivalence-and-partition
+  citation: '[[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].'
+legacy_target: grp.homs.isomorphism-equivalence
+references:
+- grp.homs.inverse-of-isomorphism
+- grp.order.equivalence-and-partition
+annotations:
+  uses_note:
+  - '[[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].'
+  packaging:
+  - Direct, one property at a time.

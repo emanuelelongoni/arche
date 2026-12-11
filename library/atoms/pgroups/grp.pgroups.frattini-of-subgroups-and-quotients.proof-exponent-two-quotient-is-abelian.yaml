@@ -1,0 +1,31 @@
+id: grp.pgroups.frattini-of-subgroups-and-quotients.proof-exponent-two-quotient-is-abelian
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 3: a group of exponent $2$ is abelian.**
+
+  *Idea.* Divide by the squares; what is left has every element of order at most $2$, so it is abelian, so the commutators were already among the squares.
+
+  Let $p = 2$. The subgroup $G^2$ is normal, because conjugation carries squares to squares: $g x^2 g^{-1} = (g x g^{-1})^2$. In $G/G^2$ every element squares to the identity, since $(xG^2)^2 = x^2 G^2 = G^2$. A group in which every square is the identity is abelian ([[grp.foundations.exponent-two-abelian]]), so $G/G^2$ is abelian, and therefore $G' \le G^2$ ([[grp.solvable.derived-subgroup]]: $G'$ lies in every normal subgroup with abelian quotient). Hence $\Phi(G) = G^2 G' = G^2$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 370
+  last: 381
+cited_uses:
+- atom: grp.foundations.exponent-two-abelian
+  citation: '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
+legacy_target: grp.pgroups.frattini-of-subgroups-and-quotients
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.frattini-of-p-group
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
+  packaging:
+  - Direct, through a quotient.

@@ -1,0 +1,21 @@
+id: grp.homs.false-product-of-subgroups-is-subgroup.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  In $S_3$ let $H = \langle (1\,2) \rangle$ and $N = \langle (1\,3) \rangle$. Then
+
+  $$HN = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,2)(1\,3) \rbrace = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,3\,2) \rbrace ,$$
+
+  which has $4$ elements. Since $4$ does not divide $6$, it is not a subgroup ([[grp.cosets.lagrange]]); concretely, $(1\,3)(1\,2) = (1\,2\,3) \notin HN$. No smaller group is a witness, because groups of order less than $6$ are abelian. (This is the same witness as [[grp.cosets.false-product-is-subgroup]], read against the second isomorphism theorem.)
+
+  *Where the argument fails.* Part 1 of Proof B rewrites $(hn)(h'n') = (hh')(h'^{-1}nh')n'$ and needs $h'^{-1}nh' \in N$. With $h' = (1\,2)$ and $n = (1\,3)$ the conjugate is $(2\,3)$, which is not in $N$. What survives is [[grp.homs.diamond-indices]]: $HN$ is still the union of $[H : H \cap N] = 2$ cosets of $N$, namely $N$ and $(1\,2)N$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 357
+  last: 369
+refutes: grp.homs.false-product-of-subgroups-is-subgroup
+references:
+- grp.cosets.false-product-is-subgroup
+- grp.cosets.lagrange
+- grp.homs.diamond-indices

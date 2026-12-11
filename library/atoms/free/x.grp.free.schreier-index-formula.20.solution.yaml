@@ -1,0 +1,50 @@
+id: x.grp.free.schreier-index-formula.20.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Take $w \ne e$ in $N$ and write its reduced word as $u\,c\,u^{-1}$ with $c$ cyclically reduced and not empty ([[grp.free.cyclically-reduced-word]]); $c = u^{-1}wu \in N$. For every $g \in F$ we have $gcg^{-1} \in N \le H$, so in the coset graph $\Gamma_H$
+
+  $$(Hg) \cdot c = Hgc = H\,(gcg^{-1})\,g = Hg .$$
+
+  So $c$ is read along a closed walk at every vertex, and that walk is cyclically reduced because the word $c$ is. By statement 2 of [[grp.free.core-graph]] every vertex of $\Gamma_H$ lies in the core of $H$, which is finite by statement 3. So $H$ has finitely many cosets.
+
+  (b) Suppose the index is infinite. By statements 3 and 4 of [[grp.free.core-graph]] the core of $H$ is finite and not complete. So there are a vertex $v$ of the core and an $x \in X$ such that the core has no edge labelled $x$ starting at $v$, or none ending at $v$. Let $p$ be a word read in $\Gamma_H$ from the base vertex to $v$, so that $v = Hp$.
+
+  *First case: no edge labelled $x$ of the core starts at $v$.* Let $g = p\,x\,p^{-1}$ and $n \ge 1$; then $g^n = p\,x^n\,p^{-1}$. In $\Gamma_H$, which is complete,
+
+  $$H \cdot g^n = (v \cdot x^n) \cdot p^{-1}, \qquad H = v \cdot p^{-1} .$$
+
+  So $g^n \in H$ would give $(v \cdot x^n) \cdot p^{-1} = v \cdot p^{-1}$ and hence $v \cdot x^n = v$ (statement 1 of [[grp.free.walks-in-folded-graphs]]). Then the closed walk at $v$ reading $x^n$ would be cyclically reduced, being made of forward steps, so its first edge, the edge of $\Gamma_H$ labelled $x$ that starts at $v$, would lie in the core (statement 2 of [[grp.free.core-graph]]). It does not. So $g^n \notin H$ for every $n \ge 1$, against the hypothesis.
+
+  *Second case: no edge labelled $x$ of the core ends at $v$.* Take $g = p\,x^{-1}p^{-1}$. As before $g^n \in H$ gives $v \cdot x^{-n} = v$, and the closed walk at $v$ reading $x^{-n}$, made of backward steps, is cyclically reduced; its first step runs backwards along the edge labelled $x$ that ends at $v$, which would then be in the core.
+
+  In both cases the hypothesis fails. So the index is finite.
+
+  *An instance.* In the core of $\langle ab, a^2b^{-1} \rangle$ ([[grp.free.eg-folding-two-loops]]) no $a$-edge starts at the vertex $r = 1 \cdot a^2$. The argument gives $g = a^2 \cdot a \cdot a^{-2} = a$: no positive power of $a$ lies in $\langle ab, a^2b^{-1} \rangle$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1359
+  last: 1394
+solves: x.grp.free.schreier-index-formula.20
+techniques:
+- atom: tech.cyclically-reduce-first
+  citation: '[[tech.cyclically-reduce-first]] (proposed in this cluster) in (a); in (b) no technique from
+    the registry: a missing edge of the core at a vertex $v$ is turned into an element with no power in
+    $H$, the conjugate of the missing letter by a word leading to $v$.'
+references:
+- grp.free.core-graph
+- grp.free.cyclically-reduced-word
+- grp.free.eg-folding-two-loops
+- grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph
+- grp.free.roots-in-free-groups
+- grp.free.walks-in-folded-graphs
+- tech.cyclically-reduce-first
+annotations:
+  technique_note:
+  - '[[tech.cyclically-reduce-first]] (proposed in this cluster) in (a); in (b) no technique from the
+    registry: a missing edge of the core at a vertex $v$ is turned into an element with no power in $H$,
+    the conjugate of the missing letter by a word leading to $v$.'
+  related_uses:
+  - '[[grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph]], the case $H
+    = N$ of (a); [[grp.free.roots-in-free-groups]], another statement about which powers lie where.'

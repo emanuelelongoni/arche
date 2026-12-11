@@ -1,0 +1,46 @@
+id: grp.abelian.cauchy-abelian.proof-product-of-orders
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of Cauchy's theorem: $|G|$ divides the product of the orders of its elements.**
+
+  *Idea.* A finite abelian group is the image of a product of cyclic groups, one for each of its elements, so its order divides the product of their orders. A prime dividing that product divides one of the factors.
+
+  Let $g_1, \dots, g_n$ be the elements of $G$ and $m_i = |g_i|$. Let $P = C_{m_1} \times \cdots \times C_{m_n}$ ([[grp.products.direct-product]]), and let $c_i$ generate the $i$-th factor, so that every element of $P$ is $c_1^{k_1} c_2^{k_2} \cdots c_n^{k_n}$ for exactly one choice of $0 \le k_i < m_i$, and $|P| = m_1 m_2 \cdots m_n$. Define
+
+  $$f(c_1^{k_1} \cdots c_n^{k_n}) = g_1^{k_1} \cdots g_n^{k_n} .$$
+
+  *$f$ is a homomorphism.* The product of $c_1^{k_1} \cdots c_n^{k_n}$ and $c_1^{l_1} \cdots c_n^{l_n}$ is $c_1^{k_1 + l_1} \cdots c_n^{k_n + l_n}$, with each exponent reduced modulo $m_i$; since $g_i^{m_i} = e$, reducing the exponent of $g_i$ modulo $m_i$ does not change $g_i^{k_i + l_i}$. So $f$ of the product is $g_1^{k_1 + l_1} \cdots g_n^{k_n + l_n}$, and because $G$ is abelian the factors can be regrouped as $(g_1^{k_1} \cdots g_n^{k_n})(g_1^{l_1} \cdots g_n^{l_n})$.
+
+  *$f$ is surjective.* $f(c_i) = g_i$.
+
+  By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G$ is isomorphic to $P / \ker f$, so $|G| \cdot |\ker f| = |P| = m_1 \cdots m_n$ by Lagrange's theorem. So $p$ divides $m_1 \cdots m_n$, and since $p$ is prime it divides some $m_i$. Then $g_i^{m_i/p}$ has order $p$ by [[grp.foundations.order-of-power]]. $\blacksquare$
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 170
+  last: 189
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+legacy_target: grp.abelian.cauchy-abelian
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - 'Direct: one homomorphism and a divisibility.'

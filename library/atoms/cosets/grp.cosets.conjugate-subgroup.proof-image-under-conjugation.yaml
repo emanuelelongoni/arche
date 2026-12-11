@@ -1,0 +1,45 @@
+id: grp.cosets.conjugate-subgroup.proof-image-under-conjugation
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on conjugate subgroups: transport along $c_g$.**
+
+  *Idea.* $c_g$ is a bijection of $G$ that preserves products and inverses, so it carries a subgroup to a subgroup and a coset to a coset; its inverse $c_{g^{-1}}$ carries them back.
+
+  *Part 1.* $g H g^{-1}$ is the image $c_g(H)$. It contains $c_g(e) = e$. If $c_g(x), c_g(y)$ are two of its elements, with $x, y \in H$, then $c_g(x)\, c_g(y) = c_g(xy)$ and $c_g(x)^{-1} = c_g(x^{-1})$ ([[grp.cosets.conjugation-preserves-structure]], part 2), and $xy, x^{-1} \in H$ because $H$ is a subgroup ([[grp.foundations.subgroup]]). So $c_g(H)$ is closed under products and inverses and is a subgroup.
+
+  *Part 2.* $c_g$ is injective on $G$ (part 1 of [[grp.cosets.conjugation-preserves-structure]]), hence on $H$, and maps $H$ onto $c_g(H)$ by definition. It preserves products, so it is an isomorphism from $H$ to $g H g^{-1}$, and the two have the same order.
+
+  *Part 3.* Write $K = g H g^{-1}$ and $\Phi(X) = g X g^{-1}$ for subsets $X$ of $G$. By [[grp.cosets.conjugate-of-coset]], $\Phi(aH) = (g a g^{-1}) K$, a left coset of $K$. $\Phi$ is injective on subsets (part 7 of [[grp.cosets.conjugation-preserves-structure]]), so distinct cosets of $H$ go to distinct cosets of $K$. Every left coset $bK$ of $K$ is reached: $\Phi\bigl((g^{-1} b g) H\bigr) = (g g^{-1} b g g^{-1}) K = bK$. So $\Phi$ is a bijection between the two sets of left cosets, which gives $[G : K] = [G : H]$ ([[grp.cosets.index]]), finite or not, and the statement about $a_1 H, \dots, a_n H$. Since $\Phi$ is defined on sets, not on representatives, nothing has to be checked about the choice of $a$.
+
+  *Part 4.* $H = e H e^{-1}$. If $K = g H g^{-1}$ then $H = g^{-1} K (g^{-1})^{-1}$ by part 7 of [[grp.cosets.conjugation-preserves-structure]] with $h = g^{-1}$, and part 6 ($c_{g^{-1}} \circ c_g = c_e$ is the identity). If $K = g H g^{-1}$ and $L = h K h^{-1}$, then $L = (hg) H (hg)^{-1}$ by part 7. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 308
+  last: 323
+cited_uses:
+- atom: grp.cosets.conjugate-of-coset
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-of-coset]], [[grp.foundations.subgroup]],
+    [[grp.cosets.index]].'
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-of-coset]], [[grp.foundations.subgroup]],
+    [[grp.cosets.index]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-of-coset]], [[grp.foundations.subgroup]],
+    [[grp.cosets.index]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-of-coset]], [[grp.foundations.subgroup]],
+    [[grp.cosets.index]].'
+legacy_target: grp.cosets.conjugate-subgroup
+references:
+- grp.cosets.conjugate-of-coset
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.index
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-of-coset]], [[grp.foundations.subgroup]],
+    [[grp.cosets.index]].'
+  packaging:
+  - Direct.

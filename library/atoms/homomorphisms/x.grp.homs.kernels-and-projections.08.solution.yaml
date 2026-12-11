@@ -1,0 +1,35 @@
+id: x.grp.homs.kernels-and-projections.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $G = S_3$, $f(\sigma) = e$ for even $\sigma$ and $f(\sigma) = (1\,2)$ for odd $\sigma$, and $N = S_3$. (b) The inclusion of $V = \lbrace e, r^2, s, r^2 s \rbrace$ in $D_4$, with $N = \lbrace e, s \rbrace$.
+
+  (a) $f$ is the sign $S_3 \to \lbrace 1, -1 \rbrace$ followed by the map $\lbrace 1, -1 \rbrace \to S_3$ sending $1 \mapsto e$ and $-1 \mapsto (1\,2)$. The second map is a homomorphism because $(1\,2)^2 = e$, and a composite of homomorphisms is a homomorphism. The whole group $N = S_3$ is normal in itself, and $f(S_3) = \lbrace e, (1\,2) \rbrace$, which is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. So even the image of a group need not be normal in the codomain.
+
+  (b) $V$ has index $2$ in $D_4$, so it is normal ([[grp.cosets.index-two-normal]]). $V$ is abelian, so its subgroup $N = \lbrace e, s \rbrace$ is normal in $V$. But in $D_4$, $r s r^{-1} = r \cdot s r^3 = r \cdot r s = r^2 s \notin N$, using $s r^3 = r^{-3} s = r s$. So $N = f(N)$ is normal in the normal subgroup $f(G) = V$ and not normal in $D_4$.
+
+  (c) If $f$ is surjective then $f(N) \trianglelefteq H$ for every $N \trianglelefteq G$, by part 3 of [[grp.homs.image-of-normal-subgroup]]: an element $y$ of $H$ is $f(g)$ for some $g$, and $y f(n) y^{-1} = f(g n g^{-1}) \in f(N)$. In both examples $f$ misses elements of the codomain, $(1\,3)$ in (a) and $r$ in (b), and conjugating by those is what moves $f(N)$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 541
+  last: 560
+solves: x.grp.homs.kernels-and-projections.08
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]].'
+references:
+- grp.cosets.false-normality-transitive
+- grp.cosets.index-two-normal
+- grp.homs.characteristic-subgroup
+- grp.homs.false-image-of-normal-is-normal
+- grp.homs.image-of-normal-subgroup
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]].'
+  related_uses:
+  - Part (b) is the failure of transitivity of normality ([[grp.cosets.false-normality-transitive]]) seen
+    through an inclusion; it is repaired by characteristic subgroups ([[grp.homs.characteristic-subgroup]]).
+    Part (a) shows that images of homomorphisms are not the same thing as normal subgroups, the asymmetry
+    recorded in [[grp.homs.false-image-of-normal-is-normal]].

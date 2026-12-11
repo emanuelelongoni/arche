@@ -1,0 +1,36 @@
+id: grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the number of classes: the average order of a centraliser.**
+
+  *Idea.* The number of conjugacy classes of a finite group is the average of $|C_G(x)|$ over $x \in G$. Here a centraliser is the preimage of the subspace $\bar x^\perp$, which is a hyperplane when $\bar x \ne 0$.
+
+  This proves only the count $p^{2n} + p - 1$ of part 1, not that the classes are cosets.
+
+  The classes of $G$ are the orbits of $G$ acting on itself by conjugation, and the elements fixed by $x$ in this action are those of $C_G(x)$. By the orbit-counting formula ([[grp.actions.orbit-counting]]), the number of classes is
+
+  $$k = \frac{1}{|G|} \sum_{x \in G} |C_G(x)| .$$
+
+  For $x \in Z$, $C_G(x) = G$. For $x \notin Z$: $g$ commutes with $x$ exactly when $f(\bar x, \bar g) = 0$, so $C_G(x)$ is the preimage in $G$ of the kernel of the linear map $f(\bar x, \,\cdot\,) : V \to \mathbb{F}_p$. This map is not zero, by non-degeneracy, as $\bar x \ne 0$; so it is onto and its kernel has dimension $2n - 1$. So $|C_G(x)| = p \cdot p^{2n-1} = p^{2n}$. Therefore
+
+  $$k = \frac{p \cdot p^{2n+1} + (p^{2n+1} - p)\, p^{2n}}{p^{2n+1}} = p + p^{2n} - 1 . \qquad\blacksquare$$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 533
+  last: 552
+cited_uses:
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].'
+- atom: grp.pgroups.extraspecial-symplectic-form
+  citation: '[[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].'
+legacy_target: grp.pgroups.extraspecial-classes
+references:
+- grp.actions.orbit-counting
+- grp.pgroups.extraspecial-symplectic-form
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].'
+  packaging:
+  - Direct; a count of the commuting pairs.

@@ -1,0 +1,39 @@
+id: grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the order theorem: power the cycles separately.**
+
+  *Idea.* Disjoint cycles commute, so the $m$-th power of $\sigma$ is the product of the $m$-th powers of its cycles. These have disjoint supports, and a product of permutations with disjoint supports is the identity only when every factor is.
+
+  Write $\sigma = c_1 \cdots c_r$ with the $c_i$ disjoint cycles of lengths $k_i$; a cycle of length $1$ is the identity and may be dropped or kept. The $c_i$ commute pairwise ([[grp.permutations.disjoint-permutations-commute]]), so $\sigma^m = c_1^m \cdots c_r^m$ for every integer $m$, as in part 3 of [[grp.permutations.power-of-a-cycle]].
+
+  Let $A_i$ be the support of $c_i$. By part 1 of [[grp.permutations.power-of-a-cycle]], $c_i^m$ maps $A_i$ to itself and fixes every point outside $A_i$. Take a point $y \in A_i$. Every factor $c_j^m$ with $j \ne i$ fixes $y$ and every point of $A_i$, since $A_j$ and $A_i$ are disjoint. So $\sigma^m(y) = c_i^m(y)$. Hence $\sigma^m = e$ if and only if $c_i^m$ fixes every point of $A_i$ for every $i$, that is, if and only if $c_i^m = e$ for every $i$. By part 1 again, $c_i^m = e$ exactly when $k_i$ divides $m$.
+
+  So $\sigma^m = e$ exactly when $m$ is a common multiple of $k_1, \dots, k_r$. The positive common multiples are the positive multiples of $\operatorname{lcm}(k_1, \dots, k_r)$, so the least positive $m$ with $\sigma^m = e$, which is $|\sigma|$, equals that lcm. $\blacksquare$
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 172
+  last: 185
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]],
+    [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]],
+    [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
+- atom: grp.permutations.power-of-a-cycle
+  citation: '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]],
+    [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
+legacy_target: grp.permutations.order-from-cycle-type
+references:
+- grp.foundations.order-of-element
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.power-of-a-cycle
+annotations:
+  uses_note:
+  - '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]],
+    [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
+  packaging:
+  - Direct.

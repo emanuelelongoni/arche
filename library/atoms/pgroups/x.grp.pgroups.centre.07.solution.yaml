@@ -1,0 +1,30 @@
+id: x.grp.pgroups.centre.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of points fixed by every element is congruent to $|X|$ modulo $p$. Since $p$ does not divide $|X|$, that number is not divisible by $p$, so it is not $0$. Equivalently: each orbit has size dividing $p^n$ by [[grp.actions.orbit-stabiliser-finite-count]], so each has size $1$ or a multiple of $p$; if there were no orbit of size $1$, $|X|$ would be a sum of multiples of $p$.
+
+  The hypothesis is needed: $C_p$ acting on itself by left multiplication has $p$ points and no fixed point, since $g h = h$ forces $g = e$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 504
+  last: 519
+solves: x.grp.pgroups.centre.07
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.pgroups.normalisers-grow
+- grp.sylow.counting
+- tech.count-fixed-points-mod-p
+- x.grp.pgroups.centre.08
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - With $X$ the set of Sylow $p$-subgroups this argument proves the congruence in [[grp.sylow.counting]];
+    with $X$ a vector space it is [[x.grp.pgroups.centre.08]]; with $X$ the cosets of a subgroup it is
+    the proof in [[grp.pgroups.normalisers-grow]].

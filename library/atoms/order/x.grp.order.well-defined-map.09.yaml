@@ -1,0 +1,22 @@
+id: x.grp.order.well-defined-map.09
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 9.** Let $N \trianglelefteq G$ and let $\varphi : G \to K$ be a homomorphism. The following argument claims that there is always a homomorphism $\psi : G/N \to K$ with $\psi(gN) = \varphi(c)$ for some $c \in gN$. Exactly one step is wrong. Which, and why? Give an example in which the conclusion fails.
+
+  > (1) For each coset $C$ of $N$ choose an element $c_C \in C$.
+  > (2) Put $\psi(C) = \varphi(c_C)$.
+  > (3) Each coset has exactly one chosen element, so $\psi$ is a map from $G/N$ to $K$.
+  > (4) Let $C$ and $D$ be cosets. Then $c_C c_D \in CD$, because $CD$ is the coset $c_C c_D N$.
+  > (5) Hence $\psi(CD) = \varphi(c_C c_D)$.
+  > (6) $\varphi(c_C c_D) = \varphi(c_C)\varphi(c_D) = \psi(C)\psi(D)$, since $\varphi$ is a homomorphism. So $\psi$ is a homomorphism.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 657
+  last: 683
+task:
+  level: 3
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,31 @@
+id: x.tech.define-on-generators-and-check-relations.11
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 11.** $Q_8$ has the presentation $\langle a, b \mid a^4 = e,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$, with $a = i$ and $b = j$. The lines below, put in the right order and with the lines that do not belong removed, prove:
+
+  *there is an automorphism $\varphi$ of $Q_8$ with $\varphi(a) = b$ and $\varphi(b) = ab$, and $\varphi$ has order $3$ in $\operatorname{Aut}(Q_8)$.*
+
+  The proof checks the relations in the order in which the presentation lists them. Give the order of the lines, and say which lines do not belong.
+
+  > **Disputed.** One sentence in the solution is false; the answer is not affected. See the Check record and `lessons/audit/cas/techniques-b-findings.md`.
+
+  - **A.** The image of $\varphi$ contains $b$ and $ab$, hence also $a = (ab) b^{-1}$, so $\varphi$ is onto. A map from a finite set onto itself is a bijection, so $\varphi$ is an automorphism.
+  - **B.** The elements $b$ and $ab$ have order $4$, as $a$ and $b$ do, and so there is a homomorphism $\varphi \colon Q_8 \to Q_8$ with $\varphi(a) = b$ and $\varphi(b) = ab$.
+  - **C.** Put $c = ab$. The relation $b a b^{-1} = a^{-1}$ gives $ba = a^{-1} b$, and so $aba = a a^{-1} b = b$.
+  - **D.** So $\varphi^3$ and the identity are homomorphisms that agree on the generators $a$ and $b$, and hence $\varphi^3$ is the identity. Since $\varphi(a) = b \ne a$ and $\varphi^2(a) = ab \ne a$, neither $\varphi$ nor $\varphi^2$ is the identity, and $\varphi$ has order $3$.
+  - **E.** For the third relation: $c b c^{-1} = ab \cdot b \cdot b^{-1} a^{-1} = a b a^{-1} = (aba) a^{-2} = b a^{-2} = b b^{-2} = b^{-1}$.
+  - **F.** The three defining relations hold with $b$ in place of $a$ and $c$ in place of $b$, so there is a homomorphism $\varphi \colon Q_8 \to Q_8$ with $\varphi(a) = b$ and $\varphi(b) = c = ab$.
+  - **G.** For the first and second relations: $b^4 = (b^2)^2 = (a^2)^2 = a^4 = e$, and $c^2 = (aba) b = b \cdot b = b^2$.
+  - **H.** The homomorphism $\varphi$ is injective, because $\varphi(a) \ne \varphi(b)$.
+  - **I.** To find the order of the automorphism $\varphi$, compute: $\varphi^2(a) = \varphi(b) = ab$ and $\varphi^3(a) = \varphi(a)\varphi(b) = b \cdot ab = a^{-1} b \cdot b = a^{-1} a^2 = a$; then $\varphi^2(b) = \varphi(a)\varphi(b) = a$ and $\varphi^3(b) = \varphi(a) = b$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 487
+  last: 524
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

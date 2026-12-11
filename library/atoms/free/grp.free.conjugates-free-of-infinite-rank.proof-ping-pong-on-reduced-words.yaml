@@ -1,0 +1,67 @@
+id: grp.free.conjugates-free-of-infinite-rank.proof-ping-pong-on-reduced-words
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on conjugates: ping-pong on the reduced words.**
+
+  *Idea.* Let $F$ act on itself by left multiplication, and let $X_n$ be the set of reduced words that begin with $b^n$ followed by $a$ or $a^{-1}$. A non-zero power of $c_n = b^n a b^{-n}$, applied to a word of $X_m$ with $m \ne n$, undoes $b^m$ only in part and leaves a word that begins $b^n a^{\pm 1}$.
+
+  *The action and the sets.* $F$ acts on the set $\Omega = F$ of reduced words by $g \cdot r = gr$, the product in $F$ ([[grp.free.paths-in-the-tree]], statement 1). For $n \in \mathbb{Z}$ let $X_n$ be the set of reduced words of the form $b^n a^{\epsilon} r'$, with $\epsilon \in \lbrace 1, -1 \rbrace$, where for $n = 0$ the block $b^0$ is empty. So a reduced word lies in $X_n$ exactly when it contains a letter $a^{\pm 1}$ and the letters before the first such letter form the block $b^n$. That block is determined by the word, so the sets $X_n$ are pairwise disjoint. They are non-empty: $b^n a \in X_n$.
+
+  *Powers.* $c_n^k = b^n a^k b^{-n}$ for every integer $k$, since $(g x g^{-1})^k = g x^k g^{-1}$.
+
+  *The hypothesis of the lemma.* Let $m \ne n$, $k \ne 0$ and $r = b^m a^\epsilon r' \in X_m$. In $F$,
+
+  $$c_n^k \cdot r = b^n a^k b^{-n}\, b^m a^\epsilon r' = b^n\, a^k\, b^{m - n}\, a^\epsilon r' .$$
+
+  The word on the right is reduced: $b^n$ (possibly empty), then the block $a^k$ with $k \ne 0$, then the block $b^{m-n}$ with $m - n \ne 0$, then $a^\epsilon r'$, which is a subword of the reduced word $r$ and begins with $a^{\pm 1}$; at each junction a letter $a^{\pm 1}$ meets a letter $b^{\pm 1}$, so no inverse pair appears. By the uniqueness of the reduced form ([[grp.free.reduced-words]]) this word is the element $c_n^k \cdot r$. It begins with $b^n$ followed by $a^{\pm 1}$, so it lies in $X_n$. Hence $c_n^k \cdot X_m \subseteq X_n$ for all $m \ne n$ and all $k \ne 0$.
+
+  *Statement 1.* By statement 2 of [[grp.free.ping-pong]], with $I = \mathbb{Z}$, the $c_n$ are pairwise different and are a free basis of $C$.
+
+  *Statement 2.* A non-empty reduced word in the elements $c_n$, $n \in N$, is in particular a non-empty reduced word in all the $c_n$, so its value is not $e$ by statement 1; by [[grp.free.basis-criterion]] the $c_n$ with $n \in N$ are a free basis of the subgroup they generate. That subgroup is free of rank $|N|$. Taking $N = \lbrace 1, \dots, k \rbrace$ and $N = \mathbb{Z}$ gives the ranks claimed (rank $0$ is the trivial subgroup, free on the empty set).
+
+  *Statement 3.* The normal closure $\langle\!\langle a \rangle\!\rangle$ of $a$ is the smallest normal subgroup containing $a$. Each $c_n$ is a conjugate of $a$, so $C \subseteq \langle\!\langle a \rangle\!\rangle$. Conversely $C$ contains $a = c_0$, and $C$ is normal: $b\, c_n b^{-1} = c_{n+1}$ and $b^{-1} c_n b = c_{n-1}$ lie in $C$, and $a^{\pm 1} c_n a^{\mp 1} \in C$ because $a \in C$; so conjugation by each generator of $F$ and by its inverse maps the generating set of $C$ into $C$, hence $C$ into $C$. Therefore $\langle\!\langle a \rangle\!\rangle \subseteq C$. Finally let $\eta \colon F \to \mathbb{Z}$ be the homomorphism with $\eta(a) = 0$, $\eta(b) = 1$. Its kernel is normal and contains $a$, so it contains $C$. Conversely let $g \in \ker \eta$, a reduced word in which the exponents of $b$ add up to $0$. Modulo the normal subgroup $C$ the letter $a$ is trivial, so $gC = b^{\eta(g)} C = C$; that is, $g \in C$. $\blacksquare$
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 527
+  last: 550
+cited_uses:
+- atom: grp.cosets.normal-closure
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.paths-in-the-tree
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.ping-pong
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.rank
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.free.conjugates-free-of-infinite-rank
+references:
+- grp.cosets.normal-closure
+- grp.cosets.quotient-group
+- grp.free.basis-criterion
+- grp.free.paths-in-the-tree
+- grp.free.ping-pong
+- grp.free.rank
+- grp.free.reduced-words
+- tech.let-the-group-act
+- tech.play-ping-pong
+annotations:
+  uses_note:
+  - '[[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]],
+    [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - 'Direct: verify the hypotheses of the lemma ([[tech.play-ping-pong]], [[tech.let-the-group-act]]).'

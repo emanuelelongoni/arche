@@ -1,0 +1,14 @@
+id: grp.abelian.false-cyclic-subgroup-of-every-order.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $V_4$, of order $4$, has no element of order $4$: each of its three elements other than $e$ has order $2$. Taking $q = |G|$ shows that the statement would make every finite abelian group cyclic. So a CLT abelian group need not be cyclic: $V_4$ is CLT (orders $1, 2, 4$ all occur) and not cyclic.
+
+  *Where the argument fails.* In Proof A of Cauchy's theorem, Case 2 uses that $p$ is prime: with $n = |G|$ and $m = |a|$ there, from "$p$ divides $n$ and not $m$" it concludes "$p$ divides $n/m$". Run the same step with a target order $q = 4$ in place of the prime $p$, in $V_4 = \langle u \rangle \times \langle v \rangle$ with $a = u$: $q$ does not divide $|u| = 2$, and $q$ does not divide $|V_4 / \langle u \rangle| = 2$ either, so the induction has nowhere to go. In Proof A of the converse, the subgroup $L$ is pulled back from a cyclic subgroup $Q$ of $G/N$ with $N$ cyclic, and $L$ need not be cyclic: in $V_4$ with $N = \langle u \rangle$ and $Q = G/N$, the subgroup $L$ is $V_4$ itself.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 295
+  last: 303
+refutes: grp.abelian.false-cyclic-subgroup-of-every-order
+references: []

@@ -1,0 +1,27 @@
+id: x.grp.actions.class-equation.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $\mathrm{cl}(a)$ have two elements. By [[grp.actions.class-size-is-centraliser-index]], which needs no finiteness, $[G : C_G(a)] = |\mathrm{cl}(a)| = 2$. The centraliser $C_G(a)$ is a subgroup ([[grp.cosets.centraliser]]), and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). So $C_G(a)$ is a normal subgroup of index $2$. $\blacksquare$
+
+  For example, in $S_3$ the class $\lbrace (1\,2\,3), (1\,3\,2) \rbrace$ gives the centraliser $A_3$, and in $D_4$ the class $\lbrace r, r^3 \rbrace$ gives the rotations $\langle r \rangle$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 618
+  last: 633
+solves: x.grp.actions.class-equation.09
+techniques: []
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.centraliser
+- grp.cosets.index-two-normal
+- grp.sylow.counting
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the class-size theorem to turn the class into a subgroup
+    of index $2$, then the fact that a subgroup of index $2$ is normal.
+  related_uses:
+  - 'The same step, from a class size to the index of a centraliser and then to a subgroup of known index,
+    recurs in [[grp.sylow.counting]] (with normalisers in place of centralisers). A group with a class
+    of exactly $2$ elements need not have a centre of index $2$: in $S_3$ the centre is trivial.'

@@ -1,0 +1,61 @@
+id: grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **A fourth proof of the theorem on homomorphisms out of a cyclic group ([[grp.homs.homs-from-cyclic]]): factor $k \mapsto h^k$ through $\mathbb{Z}/n\mathbb{Z}$.**
+
+  *The statement.* The theorem is proved in the lesson on maps from cyclic groups; it says the following. Let $a$ be an element of a group, let $A = \langle a \rangle$, and let $h$ be an element of a group $H$.
+
+  1. If $a$ has infinite order, there is exactly one homomorphism $\varphi : A \to H$ with $\varphi(a) = h$, and $\varphi(a^k) = h^k$ for every integer $k$.
+  2. If $a$ has finite order $n$, there is a homomorphism $\varphi : A \to H$ with $\varphi(a) = h$ if and only if $h^n = e$. When it exists it is unique, and $\varphi(a^k) = h^k$ for every integer $k$.
+  3. Every homomorphism $\varphi : A \to H$ arises in this way from exactly one $h$, namely $h = \varphi(a)$.
+
+  *Idea.* The rule $k \mapsto h^k$ is a homomorphism on $\mathbb{Z}$ with no condition on $h$ at all. A cyclic group is a copy of a quotient $\mathbb{Z}/n\mathbb{Z}$, and the rule passes to that quotient exactly when $n\mathbb{Z}$ lies in its kernel, that is, when $h^n = e$.
+
+  Fix $a$, $A = \langle a \rangle$, $H$ and $h \in H$ as in the statement. Write $n$ for the order of $a$ if it is finite, and $n = 0$ if $a$ has infinite order, so that $n\mathbb{Z} = \lbrace 0 \rbrace$ in that case. By [[grp.homs.eg-cyclic-groups-as-quotients-of-z]], a worked case of the first isomorphism theorem that reaches [[grp.foundations.cyclic-classification]], the map $\theta : \mathbb{Z} \to A$, $\theta(k) = a^k$, is a surjective homomorphism with kernel $n\mathbb{Z}$, and $\bar\theta : \mathbb{Z}/n\mathbb{Z} \to A$, $\bar\theta(k + n\mathbb{Z}) = a^k$, is an isomorphism. That example uses only the first isomorphism theorem, the laws of exponents and the subgroups of $\mathbb{Z}$, not the theorem proved here. Let $p : \mathbb{Z} \to H$, $p(k) = h^k$; it is a homomorphism because $h^{k + l} = h^k h^l$ ([[grp.foundations.laws-of-exponents]]).
+
+  *Existence, in parts 1 and 2.* Suppose that $a$ has infinite order, or that it has finite order $n$ and $h^n = e$. In either case $n\mathbb{Z} \subseteq \ker p$: for $n = 0$ because $p(0) = e$, and otherwise because $p(nq) = (h^n)^q = e$. By parts 1 and 2 of [[grp.homs.quotient-universal-property]] there is a homomorphism $\bar p : \mathbb{Z}/n\mathbb{Z} \to H$ with $\bar p(k + n\mathbb{Z}) = h^k$ ([[tech.factor-through-the-quotient]]). The composite $\varphi = \bar p \circ \bar\theta^{-1} : A \to H$ is a homomorphism, as a composite of two, and $\varphi(a^k) = \bar p(k + n\mathbb{Z}) = h^k$ for every integer $k$; in particular $\varphi(a) = h$.
+
+  *The condition $h^n = e$ is necessary, in part 2.* If $a$ has finite order $n$ and $\varphi : A \to H$ is a homomorphism with $\varphi(a) = h$, then $h^n = \varphi(a^n) = \varphi(e) = e$.
+
+  *Uniqueness and the formula, in parts 1 and 2.* A homomorphism $\psi$ with $\psi(a) = h$ sends $k$-th powers to $k$-th powers ([[grp.homs.hom-preserves-structure]]), so $\psi(a^k) = h^k$ for every integer $k$; every element of $A$ is a power of $a$, so $\psi$ is determined by $h$ ([[tech.pin-down-a-map-by-generator-images]]).
+
+  *Part 3.* Let $\varphi : A \to H$ be a homomorphism and put $h = \varphi(a)$. By the uniqueness just proved, $\varphi$ is the homomorphism attached to $h$ in part 1 or part 2 (when $a$ has finite order $n$, $h^n = e$ by the necessity just shown, so part 2 applies). It is attached to no other element $h'$, because the homomorphism attached to $h'$ takes the value $h' \ne h$ at $a$. $\blacksquare$
+
+
+  Compared with the proof that checks exponents ([[grp.homs.homs-from-cyclic.proof-exponents-agree]]), the check that $a^k \mapsto h^k$ does not depend on the exponent $k$ chosen for an element has become the single check $n \in \ker p$, and the universal property has done the rest. The arithmetic fact spent is the same, that $h^n = e$ absorbs every multiple of $n$ in an exponent, so by the standard of this library this is the same idea in the language of quotients. What it adds is the pattern: to map out of a group given as a quotient, map out of the bigger group and check the kernel.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 375
+  last: 400
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]
+    (for the isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
+- atom: grp.homs.eg-cyclic-groups-as-quotients-of-z
+  citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]
+    (for the isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]
+    (for the isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]
+    (for the isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
+legacy_target: grp.homs.homs-from-cyclic
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.laws-of-exponents
+- grp.homs.eg-cyclic-groups-as-quotients-of-z
+- grp.homs.hom-preserves-structure
+- grp.homs.homs-from-cyclic
+- grp.homs.homs-from-cyclic.proof-exponents-agree
+- grp.homs.quotient-universal-property
+- tech.factor-through-the-quotient
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  uses_note:
+  - '[[grp.homs.quotient-universal-property]], [[grp.homs.eg-cyclic-groups-as-quotients-of-z]] (for the
+    isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
+  packaging:
+  - Direct.

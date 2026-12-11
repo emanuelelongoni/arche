@@ -1,0 +1,26 @@
+id: tech.do-linear-algebra-over-fp.eg-subgroups-of-elementary-abelian
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Subgroups of $C_p^n$.** *Serves* [[grp.pgroups.elementary-abelian-subgroup-count]] and [[grp.zoo.elementary-abelian-subgroup-count]].
+
+  *Claim.* For $0 \le k \le n$ the group $E = C_p^n$ has exactly
+
+  $$\frac{(p^n - 1)(p^n - p) \cdots (p^n - p^{k-1})}{(p^k - 1)(p^k - p) \cdots (p^k - p^{k-1})}$$
+
+  subgroups of order $p^k$.
+
+  $E$ is a vector space of dimension $n$ over $\mathbb{F}_p$, and its subgroups of order $p^k$ are its subspaces of dimension $k$, as in The move above. An ordered basis $(v_1, \dots, v_k)$ of such a subspace is a list of linearly independent vectors, and such lists are counted by successive choices: $v_i$ must avoid the span of $v_1, \dots, v_{i-1}$, which has $p^{i-1}$ elements, so there are $p^n - p^{i-1}$ choices for it ([[grp.linear.count-independent-tuples]]). That gives the numerator. Each subspace of dimension $k$ is spanned by exactly as many ordered lists as it has ordered bases, which is the same count inside a space of dimension $k$: the denominator. Divide.
+
+  Values. $C_p \times C_p$ has $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$. $C_2^3$ has $7$ subgroups of order $2$ and $(7 \cdot 6)/(3 \cdot 2) = 7$ of order $4$. $C_2^4$ has $35$ of order $4$, as in Problem 1.
+
+  There is no disguise. The only step is to notice that "subgroup" may be read as "subspace", and that is what makes the count a count of bases.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 118
+  last: 132
+references:
+- grp.linear.count-independent-tuples
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.zoo.elementary-abelian-subgroup-count

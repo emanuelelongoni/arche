@@ -1,0 +1,35 @@
+id: grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of parts 1 and 2: inspect the normal subgroups.**
+
+  *Idea.* The factors of a decomposition are normal. The list of normal subgroups of $D_n$ is short, and only one kind of pair on it can work.
+
+  Let $n \ge 3$ and $G = D_n$. By [[grp.zoo.dn-normal-subgroups]] the normal subgroups of $G$ are: the subgroups $\langle r^d \rangle$ of the rotation subgroup $\langle r \rangle$, for $d$ dividing $n$; $G$; and, when $n$ is even, $\langle r^2, s \rangle$ and $\langle r^2, sr \rangle$, both of order $n$.
+
+  Suppose $G = H \times K$ with $H \ne 1$ and $K \ne 1$. Then neither is $G$. They are not both inside $\langle r \rangle$, since then $HK \le \langle r \rangle \ne G$. So one of them, say $H$, is $\langle r^2, s \rangle$ or $\langle r^2, sr \rangle$, and $n$ is even. Since $|H||K| = |G| = 2n$ and $|H| = n$, $|K| = 2$. The normal subgroups of order $2$ on the list are: $\langle r^d \rangle$ with $n/d = 2$, which is $\langle r^{n/2} \rangle$; and no other, since the two subgroups of order $n$ have order at least $3$. So $K = \langle r^{n/2} \rangle$. By [[grp.zoo.dn-subgroups]], part 1, the rotations in $H$ are the elements of $\langle r^2 \rangle$. So $H \cap K = 1$ forces $r^{n/2} \notin \langle r^2 \rangle$. Now $r^{n/2} = r^{2j}$ for some $j$ exactly when $n$ divides $n/2 - 2j$ for some $j$; as $n$ is even, that requires $n/2$ to be even, and if $n/2$ is even then $j = n/4$ works. So $n/2$ is odd: $n \equiv 2 \pmod 4$.
+
+  Conversely let $n = 2m$ with $m$ odd, and let $H$ be $\langle r^2, s \rangle$ or $\langle r^2, sr \rangle$ and $K = \langle r^m \rangle$. Both are normal. The only element of $K$ other than $e$ is the rotation $r^m$, which is not in $\langle r^2 \rangle$ because $m$ is odd; so $H \cap K = 1$. Then $|HK| = |H||K| = 2n$, so $HK = G$ and $G = H \times K$. The argument above shows that these two are the only decompositions with two factors other than $1$. By [[grp.zoo.dn-subgroups]], part 1, $H$ is isomorphic to $D_{n/2} = D_m$. By [[grp.zoo.dn-centre]], $K = \langle r^{n/2} \rangle = Z(G)$. Finally $D_m$ with $m \ge 3$ odd is indecomposable by the first half of this proof, and a group of order $2$ is indecomposable, so both are Remak decompositions. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 477
+  last: 490
+cited_uses:
+- atom: grp.zoo.dn-centre
+  citation: '[[grp.zoo.dn-normal-subgroups]]; [[grp.zoo.dn-subgroups]]; [[grp.zoo.dn-centre]].'
+- atom: grp.zoo.dn-normal-subgroups
+  citation: '[[grp.zoo.dn-normal-subgroups]]; [[grp.zoo.dn-subgroups]]; [[grp.zoo.dn-centre]].'
+- atom: grp.zoo.dn-subgroups
+  citation: '[[grp.zoo.dn-normal-subgroups]]; [[grp.zoo.dn-subgroups]]; [[grp.zoo.dn-centre]].'
+legacy_target: grp.series.decomposition-of-dihedral-groups
+references:
+- grp.zoo.dn-centre
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.dn-subgroups
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-normal-subgroups]]; [[grp.zoo.dn-subgroups]]; [[grp.zoo.dn-centre]].'
+  packaging:
+  - Direct, by going through a complete list.

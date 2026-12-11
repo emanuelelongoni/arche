@@ -1,0 +1,20 @@
+id: grp.cosets.eg-not-normal
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (three subgroups that are not normal).**
+
+  - *A reflection subgroup of $D_4$.* With $r = (1\,2\,3\,4)$ and $s = (2\,4)$ as in the pair, $r s r^{-1} = (1\,3) = r^2 s$, which is not in $\langle s \rangle = \lbrace e, s \rbrace$.
+  - *A point stabiliser in $S_4$.* Let $\operatorname{St}(i)$ be the set of permutations fixing $i$. Conjugating by $\sigma$ carries $\operatorname{St}(i)$ to $\operatorname{St}(\sigma(i))$ ([[grp.cosets.eg-conjugate-subgroups-s3-d4]]), so $(1\,4) \operatorname{St}(4) (1\,4)^{-1} = \operatorname{St}(1) \ne \operatorname{St}(4)$; for instance $(1\,2) \in \operatorname{St}(4)$ is carried to $(4\,2) \notin \operatorname{St}(4)$.
+  - *The invertible upper triangular matrices in $GL_2(\mathbb{Q})$.* With
+
+  $$w = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad w u w^{-1} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix},$$
+
+  the conjugate of the upper triangular $u$ is lower triangular and not upper triangular.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 357
+  last: 367
+references:
+- grp.cosets.eg-conjugate-subgroups-s3-d4

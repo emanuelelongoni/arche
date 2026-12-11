@@ -1,0 +1,33 @@
+id: x.grp.foundations.coprime-orders.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $a^3 b^2$; in the instance it is $3 \cdot 3 + 2 \cdot 2 = 13$, of order $36$. (b) $|a| = 6$, $|b| = 10$, $ab = 19$ of order $15$; $ab^2 = 24$ has order $30$.
+
+  (a) $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$. The prime $2$ occurs to a higher power in $12$ and the prime $3$ to a higher power in $18$, so in [[grp.foundations.element-of-lcm-order]] $m' = 4$ and $n' = 9$, with $m'n' = 36 = \operatorname{lcm}(12, 18)$. The element is $a^{12/4} b^{18/9} = a^3 b^2$: $a^3$ has order $4$, $b^2$ has order $9$, they commute, and their product has order $36$. In $\mathbb{Z}/36$: $|3| = 36/3 = 12$, $|2| = 18$, and $13$ is coprime to $36$, so it has order $36$. (Here $a + b = 5$ also has order $36$; by Exercise 20 that is so for all commuting elements of orders $12$ and $18$. Other answers exist, for instance $a^9 b^{14}$, and by Exercise 20 also $ab$. It is sufficient, and not necessary, that the two powers have the coprime orders $4$ and $9$; an answer is right exactly when the product has order $36$ for all commuting $a, b$ of orders $12$ and $18$.)
+
+  (b) Mod $31$: $6^2 = 36 = 5$, $6^3 = 30 = -1$, so $6^6 = 1$ and $|6| = 6$ (the order divides $6$ and is not $1$, $2$ or $3$). $29 = -2$, $(-2)^2 = 4$, $(-2)^5 = -32 = -1$, so $(-2)^{10} = 1$ and the order divides $10$ and is not $1$, $2$ or $5$: $|29| = 10$. The product is $6 \cdot 29 = 174 = 5 \cdot 31 + 19$. By [[grp.foundations.order-of-commuting-product]], $|19|$ divides $\operatorname{lcm}(6, 10) = 30$ and is a multiple of $30/2 = 15$; and $19^{15} = 6^{15} \cdot (-2)^{15} = (6^3)^5 \cdot ((-2)^5)^3 = (-1)(-1) = 1$. So $|ab| = 15$.
+
+  For the least common multiple: the prime $2$ occurs to the same power in $6$ and $10$, and goes to $m$; so $m' = 6$, $n' = 5$, and the element is $a^{6/6} b^{10/5} = ab^2 = 6 \cdot 4 = 24$. Its factors $6$ and $4$ have orders $6$ and $5$, so $|24| = 30$. The other tie-break, $m' = 3$, $n' = 10$, gives $a^2 b = 5 \cdot 29 = 145 = 21$, also of order $30$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 770
+  last: 790
+solves: x.grp.foundations.coprime-orders.08
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]], with the two elements first cut down to coprime orders.'
+references:
+- grp.abelian.exponent
+- grp.foundations.eg-element-of-order-12-from-orders-4-and-6
+- grp.foundations.element-of-lcm-order
+- grp.foundations.order-of-commuting-product
+- grp.foundations.primitive-root-mod-p
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]], with the two elements first cut down to coprime orders.'
+  related_uses:
+  - '[[grp.foundations.eg-element-of-order-12-from-orders-4-and-6]]; [[grp.abelian.exponent]]; [[grp.foundations.primitive-root-mod-p]],
+    where the same construction produces a generator of the units mod $p$.'

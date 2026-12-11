@@ -1,0 +1,18 @@
+id: grp.foundations.eg-exponent-two-group-of-order-eight
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a group of order $8$ built by adjoining three generators).** In $G = (\mathbb{Z}/24)^\times = \lbrace 1, 5, 7, 11, 13, 17, 19, 23 \rbrace$ every square is $1$: for instance $5^2 = 25$, $7^2 = 49 = 2 \cdot 24 + 1$ and $13^2 = 169 = 7 \cdot 24 + 1$. Follow the proof of [[grp.foundations.exponent-two-order]].
+
+  - $H_0 = \lbrace 1 \rbrace$. Choose $a_1 = 5$: $H_1 = \lbrace 1, 5 \rbrace$.
+  - $7 \notin H_1$. Choose $a_2 = 7$: $H_2 = H_1 \cup 7H_1 = \lbrace 1, 5, 7, 11 \rbrace$, since $7 \cdot 5 = 35 \equiv 11$.
+  - $13 \notin H_2$. Choose $a_3 = 13$: $13 H_2 = \lbrace 13, 65, 91, 143 \rbrace = \lbrace 13, 17, 19, 23 \rbrace$ mod $24$, and $H_3 = G$.
+
+  So $k = 3$, $|G| = 2^3$, and the eight elements are the products of the subsets of $\lbrace 5, 7, 13 \rbrace$: $1$; $5$, $7$, $13$; $5 \cdot 7 \equiv 11$, $5 \cdot 13 \equiv 17$, $7 \cdot 13 \equiv 19$; and $5 \cdot 7 \cdot 13 = 455 \equiv 23$. Each of $5, 7, 13$ lies in four of the eight subsets, so by Proof B the product of all eight elements is $(5 \cdot 7 \cdot 13)^4 \equiv 23^4 \equiv 1$. Other choices are possible at each step, for instance $a_1 = 23$, $a_2 = 13$, $a_3 = 7$; the number of steps is always $3$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 308
+  last: 316
+references:
+- grp.foundations.exponent-two-order

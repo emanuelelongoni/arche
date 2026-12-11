@@ -1,0 +1,18 @@
+id: grp.free.eg-fibre-product
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the product for $\langle a^2, b \rangle$ and $\langle a, b^2 \rangle$).** The core of $H_1 = \langle a^2, b \rangle$ has two vertices $p_0, p_1$ and the edges $p_0 \xrightarrow{a} p_1$, $p_1 \xrightarrow{a} p_0$, $p_0 \xrightarrow{b} p_0$ (the wedge is already folded). The core of $H_2 = \langle a, b^2 \rangle$ has two vertices $q_0, q_1$ and the edges $q_0 \xrightarrow{a} q_0$, $q_0 \xrightarrow{b} q_1$, $q_1 \xrightarrow{b} q_0$. The base vertices are $p_0$ and $q_0$.
+
+  An edge of the product labelled $a$ pairs an $a$-edge of each: the only $a$-edge of the second graph is the loop at $q_0$, so the product has $(p_0, q_0) \xrightarrow{a} (p_1, q_0)$ and $(p_1, q_0) \xrightarrow{a} (p_0, q_0)$. The only $b$-edge of the first graph is the loop at $p_0$, so the product has $(p_0, q_0) \xrightarrow{b} (p_0, q_1)$ and $(p_0, q_1) \xrightarrow{b} (p_0, q_0)$. The fourth vertex $(p_1, q_1)$ is the start or end of no edge. So the product is not connected, and the part $\Pi$ reached from $(p_0, q_0)$ has $3$ vertices and $4$ edges. By [[grp.free.intersection-of-fg-subgroups]],
+
+  $$H_1 \cap H_2 \text{ is free of rank } 4 - 3 + 1 = 2 .$$
+
+  With the spanning tree $(p_0, q_0) \xrightarrow{a} (p_1, q_0)$, $(p_0, q_0) \xrightarrow{b} (p_0, q_1)$, the two other edges give $a \cdot a$ and $b \cdot b$. So $\langle a^2, b \rangle \cap \langle a, b^2 \rangle = \langle a^2, b^2 \rangle$, free on $a^2, b^2$. Here $\Pi$ happens to be the core of the intersection. In Exercise 9(b) it is not.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 754
+  last: 762
+references:
+- grp.free.intersection-of-fg-subgroups

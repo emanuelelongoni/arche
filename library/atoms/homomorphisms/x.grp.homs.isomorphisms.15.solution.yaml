@@ -1,0 +1,26 @@
+id: x.grp.homs.isomorphisms.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** B, D, E, A, F. Lines C and G do not belong.
+
+  The order is forced. B introduces $f$ and $q$, which every other line of the proof mentions, so it comes first. D uses that $f$ is onto and preserves multiples, and needs $f$ and $q$ from B. E needs D: it uses that every rational number is a multiple of $q$. A needs D to write $q/2$ as $mq$, and needs $q \ne 0$ from E to divide; so A comes after both D and E. F closes the contradiction from A. Line C is true but does not help: equal size is necessary for an isomorphism, not sufficient. Line G is true for every isomorphism, abelian or not ([[grp.homs.inverse-of-isomorphism]]), and the proof does not use the inverse.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 781
+  last: 804
+solves: x.grp.homs.isomorphisms.15
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: being cyclic.'
+references:
+- grp.homs.inverse-of-isomorphism
+- grp.zoo.q-and-q-mod-z
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: being cyclic.'
+  related_uses:
+  - The group $\mathbb{Q}$ is not even finitely generated; its data sheet is [[grp.zoo.q-and-q-mod-z]].
+    Exercise 9(c) uses "being a double", another feature of $\mathbb{Q}$ that $\mathbb{Z}$ lacks.

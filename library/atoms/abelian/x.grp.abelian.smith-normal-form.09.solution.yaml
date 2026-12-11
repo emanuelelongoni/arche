@@ -1,0 +1,23 @@
+id: x.grp.abelian.smith-normal-form.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (2) $A$ is obtained from $A'$ by adding $-c$ times row $i$ to row $j$, because row $i$ is the same in $A$ and in $A'$. So, by the argument of (1) applied to $A'$, every row of $A$ is an integer combination of rows of $A'$.
+
+  The hypothesis $i \ne j$ is what makes row $i$ unchanged. The other two kinds of row operation are handled the same way: an exchange of rows and a change of sign each undo themselves.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 868
+  last: 888
+solves: x.grp.abelian.smith-normal-form.09
+techniques: []
+references:
+- grp.abelian.kernel-of-a-surjection-to-z
+- grp.abelian.relation-matrix
+annotations:
+  technique_note:
+  - None from the registry. The step inverts the operation and applies the first step again.
+  related_uses:
+  - The same inversion shows that elementary matrices are unimodular ([[grp.abelian.relation-matrix]],
+    part 3), and it is the change of basis in the proof of [[grp.abelian.kernel-of-a-surjection-to-z]].

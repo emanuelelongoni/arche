@@ -1,0 +1,49 @@
+id: x.grp.classification.five-groups-of-order-12.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  True. Let $G$ have order $12$, with its subgroups of order $4$ cyclic. It has at least one subgroup of order $3$, by Sylow's theorem ([[grp.sylow.existence]]); so it is enough to show that it does not have more than one. Suppose it has more than one. The number of these divides $4$ and is congruent to $1$ modulo $3$ ([[grp.sylow.counting]]), so it is $4$. Two different subgroups of order $3$ meet only in $e$, so they contain $4 \times 2 = 8$ elements of order $3$. That leaves $4$ elements. A subgroup of order $4$ exists by Sylow's theorem ([[grp.sylow.existence]]), and it contains no element of order $3$, so it consists of exactly those $4$ elements; hence there is exactly one, $P$, and it is normal, being the only subgroup of its order. By hypothesis $P = \langle c \rangle$ is cyclic of order $4$.
+
+  Let $G$ act on $P$ by conjugation. This gives a homomorphism from $G$ to the automorphism group of $P$ ([[grp.homs.n-over-c]]), which has order $2$ ([[grp.homs.aut-of-cyclic]]). An element $x$ of order $3$ maps to an element whose order divides both $3$ and $2$, that is to the identity; so $x c x^{-1} = c$. Then $x$ and $c$ commute and have coprime orders $3$ and $4$, so $xc$ has order $12$ ([[grp.foundations.commuting-coprime-orders]]) and $G$ is cyclic. A cyclic group has only one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), against the assumption. So $G$ has exactly one subgroup of order $3$.
+
+  The two groups of this lesson with cyclic subgroups of order $4$, $C_{12}$ and $\mathrm{Dic}_3$, bear this out. The converse fails: $C_6 \times C_2$ and $D_6$ have one subgroup of order $3$ and non-cyclic subgroups of order $4$.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 697
+  last: 713
+solves: x.grp.classification.five-groups-of-order-12.13
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.compute-order-as-lcm]] (for $xc$).'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.compute-order-as-lcm]] (for $xc$).'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.compute-order-as-lcm]] (for $xc$).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.compute-order-as-lcm]] (for $xc$).'
+references:
+- grp.classification.order-12
+- grp.classification.order-12-normal-sylow
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.compute-order-as-lcm
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.compute-order-as-lcm]] (for $xc$).'
+  related_uses:
+  - The first step of [[grp.classification.order-12-normal-sylow]]; groups of order $pq$ in [[grp.sylow.order-pq]];
+    the action on a normal subgroup of order $3$ in [[grp.classification.order-12]].

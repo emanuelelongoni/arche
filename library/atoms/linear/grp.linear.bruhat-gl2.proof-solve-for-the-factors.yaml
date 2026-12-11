@@ -1,0 +1,36 @@
+id: grp.linear.bruhat-gl2.proof-solve-for-the-factors
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the decomposition of $GL_2(F)$: solve for the factors.**
+
+  *Idea.* Multiply out $u\,w\,b$ with unknown entries and compare with a given matrix. The equations have exactly one solution when the lower left entry is not zero, and none otherwise.
+
+  Let $u = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$ and $b = \begin{pmatrix} p & r \\ 0 & s \end{pmatrix}$ with $p, s \ne 0$. Then
+
+  $$w\,b = \begin{pmatrix} 0 & s \\ p & r \end{pmatrix}, \qquad u\,w\,b = \begin{pmatrix} xp & s + xr \\ p & r \end{pmatrix}.$$
+
+  Let $g = \begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} \in GL_2(F)$. The equation $u\,w\,b = g$ says $p = \gamma$, $r = \delta$, $xp = \alpha$ and $s + xr = \beta$. Since $p \ne 0$ is required, there is no solution if $\gamma = 0$. If $\gamma \ne 0$ the equations force $p = \gamma$, $r = \delta$, $x = \alpha/\gamma$ and $s = \beta - \alpha\delta/\gamma = -\Delta/\gamma$, which is not zero because $\Delta = \det g \ne 0$; so there is exactly one solution, the one displayed in statement 3.
+
+  So $UwB$ is the set of invertible matrices with $\gamma \ne 0$, each written uniquely. Since $B = TU = UT$ and $t\,w = w\,(w^{-1} t w)$ with $w^{-1}tw \in T$ for $t \in T$, $BwB = U\,T\,w\,B = U\,w\,(w^{-1}Tw)\,B = UwB$. This proves 2 and 3. The matrices with $\gamma = 0$ are the upper triangular ones, so $GL_2(F)$ is the disjoint union of $B$ and $BwB$, which is 1. Over $\mathbb{F}_q$, $|B| = (q-1)^2 q$ by [[grp.linear.borel-subgroup]], and $|BwB| = |U|\,|B| = q\,|B|$ by the uniqueness in 3. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 393
+  last: 408
+cited_uses:
+- atom: grp.linear.borel-subgroup
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B
+    = UT$).'
+- atom: grp.linear.unitriangular-normal-in-triangular
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B
+    = UT$).'
+legacy_target: grp.linear.bruhat-gl2
+references:
+- grp.linear.borel-subgroup
+- grp.linear.unitriangular-normal-in-triangular
+annotations:
+  uses_note:
+  - '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B = UT$).'
+  packaging:
+  - Direct computation.

@@ -1,0 +1,15 @@
+id: grp.free.eg-free-groups-as-free-products
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example ($\mathbb{Z} \ast \mathbb{Z} = F_2$, and $F_m \ast F_n = F_{m+n}$).** Let the two copies of $\mathbb{Z}$ be $\lbrace x^n \rbrace$ and $\lbrace y^n \rbrace$. A reduced sequence in $\mathbb{Z} \ast \mathbb{Z}$ alternates between non-zero powers of $x$ and non-zero powers of $y$, such as $[x^2, y^{-1}, x]$. Writing each power out as a run of equal letters turns it into the reduced word $x\,x\,y^{-1}x$ of $F(x, y)$, and collecting the runs of a reduced word turns it back. Under this matching the product of reduced sequences is the product of reduced words: a merge $x^m, x^n \mapsto x^{m+n}$ is $\min(|m|, |n|)$ cancellations of inverse pairs when $m$ and $n$ have opposite signs and none when they have the same sign. This is consequence (a) of [[grp.free.free-product-presentation]] seen on normal forms.
+
+  In the same way $F(x_1, \dots, x_m) \ast F(y_1, \dots, y_n)$ is free on the $m + n$ symbols together, so $F_m \ast F_n \cong F_{m+n}$. The free product keeps what the direct product loses: $\mathbb{Z} \times \mathbb{Z}$ is abelian and is not a free group ([[grp.free.false-z-squared-is-free]]).
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 477
+  last: 481
+references:
+- grp.free.false-z-squared-is-free
+- grp.free.free-product-presentation

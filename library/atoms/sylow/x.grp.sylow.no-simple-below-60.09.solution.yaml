@@ -1,0 +1,34 @@
+id: x.grp.sylow.no-simple-below-60.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $112 = 2^4 \cdot 7$. The number $n_2$ divides $7$ and is odd, so $n_2 \in \lbrace 1, 7 \rbrace$; $n_7$ divides $16$ and is $1$ modulo $7$, so $n_7 \in \lbrace 1, 8 \rbrace$.
+
+  Suppose $G$ is simple. It is not abelian, as $112$ is not prime, so $n_2 = 7$. By part 2 of [[grp.sylow.simple-embeds-in-alternating]], $G$ is isomorphic to a subgroup of $A_7$, so $112$ divides $7!/2 = 2520$. But $2520 = 22 \cdot 112 + 56$, so it does not. This contradiction proves the claim. $\blacksquare$
+
+  $7! = 5040 = 45 \cdot 112$, so the comparison with $S_7$ alone would have allowed $G$ to embed; the factor $2$ gained from the alternating group is what decides. The other prime does not help either: $n_7 = 8$ and $112$ divides $8!/2 = 20160$. Another route to the same contradiction is the variant of Proof A of the prime-power test: a Sylow $2$-subgroup $S$ of index $7$ fixes one coset, so in a simple $G$ its image lies in the stabiliser of a point in $A_7$, a copy of $A_6$ of order $360 = 2^3 \cdot 45$, which has no subgroup of order $16$.
+
+  Exercise 15 of [[lesson.grp.sylow.counting-elements]] proves more: every group of order $112$ has a normal Sylow subgroup ([[x.grp.sylow.counting-elements.15]]).
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 674
+  last: 693
+solves: x.grp.sylow.no-simple-below-60.09
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.sylow.simple-embeds-in-alternating
+- grp.sylow.simple-of-order-60
+- lesson.grp.sylow.counting-elements
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+- x.grp.sylow.counting-elements.15
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - '[[grp.sylow.simple-of-order-60]] uses the embedding in $A_5$; Exercise 13 uses the embedding in $A_6$.'

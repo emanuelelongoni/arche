@@ -1,0 +1,30 @@
+id: grp.zoo.order-two-forced.proof-fill-the-table
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A: fill in the table.**
+
+  *Idea.* Three of the four products are fixed by the identity axiom; the fourth, $a^2$, cannot be $a$, because cancelling one $a$ would give $a = e$.
+
+  The identity axiom gives $ee = e$, $ea = a$ and $ae = a$. The product $aa$ is one of the two elements, $e$ or $a$. Suppose $aa = a$. Multiply both sides on the left by the inverse $a^{-1}$ of $a$: the left side becomes $(a^{-1}a)a = ea = a$ by associativity, and the right side becomes $a^{-1}a = e$. So $a = e$, which contradicts the choice of $a$. Hence $aa = e$, and every entry of the table is determined.
+
+  For the isomorphism: let $H = \lbrace e', a' \rbrace$ be another group of order $2$ with identity $e'$. Its table is the same table with primes added, by the argument just given. So the bijection $e \mapsto e'$, $a \mapsto a'$ carries each of the four products in $G$ to the corresponding product in $H$, and it is an isomorphism. By [[grp.zoo.zn-is-a-group]] with $n = 2$, $\mathbb{Z}/2 = \lbrace 0, 1 \rbrace$ is a group of order $2$, so it is one such $H$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 263
+  last: 274
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.zoo.zn-is-a-group]].'
+- atom: grp.zoo.zn-is-a-group
+  citation: '[[grp.foundations.group]], [[grp.zoo.zn-is-a-group]].'
+legacy_target: grp.zoo.order-two-forced
+references:
+- grp.foundations.group
+- grp.zoo.zn-is-a-group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.zoo.zn-is-a-group]].'
+  packaging:
+  - Contradiction for $a^2 \ne a$; direct for the rest.

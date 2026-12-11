@@ -1,0 +1,260 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.solvable.mixed-sheet",
+    "title": "Mixed sheet on commutators and solvable groups",
+    "cluster": "grp.solvable",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.solvable.solvable-group",
+        "reason": "Every unit uses the definition of a solvable group by the derived series, or by a series with abelian factors, and the derived length."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "Proof A of the theorem on abelian normal subgroups uses that a subgroup of a solvable group is solvable; Proof B of the theorem on triangular matrices uses that an extension of solvable groups is solvable, with the bounds dl(G) <= dl(N) + dl(G/N) (part 3) and dl(H) <= dl(G) for H <= G (part 1) on derived length; Exercises 1, 3, 5, 10, 14, 15 and 17, use that subgroups, quotients and extensions of solvable groups are solvable; Exercise 22 cites all three for its row on solvable groups."
+      },
+      {
+        "id": "grp.solvable.products-of-solvable-groups",
+        "reason": "Proof B of the theorem on triangular matrices uses that B_(n-1)(F) x F^x is solvable; Solution A of Exercise 15, Exercise 9 (S_3 x D_5 is solvable) and the entry for products in Exercise 22 use that a finite direct product of solvable groups is solvable."
+      },
+      {
+        "id": "grp.solvable.derived-series-functorial",
+        "reason": "Both proofs of the theorem on abelian normal subgroups use that each term of a derived series is characteristic; Exercise 22 uses that a homomorphism maps each term of the derived series into the corresponding term, for the projections of an infinite power."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup-functorial",
+        "reason": "Step 4 of Proof A of the theorem on triangular matrices uses that H <= K implies H' <= K'."
+      },
+      {
+        "id": "grp.solvable.abelian-quotient-criterion",
+        "reason": "Proof A of the theorem on triangular matrices, and Exercises 3 and 11, bound a derived subgroup by the kernel of a homomorphism onto an abelian group."
+      },
+      {
+        "id": "grp.solvable.abelianisation-universal-property",
+        "reason": "Exercise 7 counts homomorphisms to C_6 through the abelianisation."
+      },
+      {
+        "id": "grp.solvable.order-below-60-solvable",
+        "reason": "Solution B of Exercise 5 and Exercise 17 (a), (c) use that groups of order less than 60 are solvable."
+      },
+      {
+        "id": "grp.solvable.orders-pq-p2q-pqr-solvable",
+        "reason": "Exercises 14 and 17 (a) use that groups of order p^2 q and pqr are solvable."
+      },
+      {
+        "id": "grp.solvable.burnside-paqb",
+        "reason": "Solution A of Exercise 5 and the remark on Exercise 17 (d) cite Burnside's theorem, stated without proof in lesson 5."
+      },
+      {
+        "id": "grp.solvable.minimal-normal-elementary-abelian",
+        "reason": "Exercise 4 and part (b) of Exercise 20 use that a minimal normal subgroup of a finite solvable group is elementary abelian."
+      },
+      {
+        "id": "grp.solvable.hall-existence",
+        "reason": "Exercise 9 compares its count of Hall subgroups with Hall's theorem."
+      },
+      {
+        "id": "grp.solvable.schur-zassenhaus-conjugacy",
+        "reason": "Exercise 13 compares its counts of complements with the Schur–Zassenhaus theorem."
+      },
+      {
+        "id": "grp.solvable.maximal-subgroup-prime-power-index",
+        "reason": "Exercise 16 compares the indices of the maximal subgroups of SL_2(F_3) with this theorem."
+      },
+      {
+        "id": "grp.solvable.supersolvable-group",
+        "reason": "The example of order 24 and Exercises 12, 18, 21, 22 and 23 use the definition of a supersolvable group (a series of subgroups normal in G with cyclic factors), and nothing else from lesson 9."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Exercises 5, 10 and 17 narrow the number of Sylow subgroups."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The example of order 24 and Exercises 5 and 10 use that Sylow subgroups are conjugate."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "Exercise 17 turns a unique Sylow subgroup into a normal one."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "Exercises 5 and 10 let G act on four Sylow subgroups and get a homomorphism to S_4."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The example of order 24 and Exercises 14 and 20 take an element of prime order."
+      },
+      {
+        "id": "grp.permutations.cayley",
+        "reason": "Exercise 14 embeds a group of order 90 in a symmetric group by left multiplication."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 14 composes the left regular representation with the sign."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Proof A of the theorem on abelian normal subgroups and Exercise 20 use that a characteristic subgroup of a normal subgroup is normal."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of the theorem on triangular matrices, Solution A of Exercise 15 and Exercise 19 identify a quotient with an image."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Solution B of Exercise 15 identifies M/(M cap N) with MN/N."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercises 18, 21, 22 and 23 pass normal series between G and a quotient."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The example of order 24 and Exercise 1 (a) use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Exercise 22 uses that a group that is cyclic modulo a central subgroup is abelian."
+      }
+    ],
+    "techniques": [
+      "tech.compute-with-central-commutators",
+      "tech.translate-into-commutator-language",
+      "tech.expand-a-commutator-of-products",
+      "tech.abelianise",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.write-generators-as-commutators",
+      "tech.choose-an-extremal-object",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.restrict-and-project-a-series",
+      "tech.induct-along-a-series",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.map-into-a-product-by-components",
+      "tech.slide-across-the-diamond",
+      "tech.do-linear-algebra-over-fp",
+      "tech.project-onto-a-factor",
+      "tech.list-the-possible-kernels",
+      "tech.narrow-the-sylow-count",
+      "tech.count-elements-until-no-room",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.act-on-itself-by-translation",
+      "tech.track-a-parity-invariant",
+      "tech.stabilise-a-flag",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.ask-for-the-converse"
+    ],
+    "connections": [
+      {
+        "from": "grp.solvable.abelian-normal-subgroup-inside-normal",
+        "rel": "generalises",
+        "to": "grp.solvable.nontrivial-normal-p-subgroup",
+        "reason": "Part 2 of the theorem of lesson 6, that G^(n-1) is a non-trivial abelian characteristic subgroup of a finite solvable G of derived length n, is Proof A with N = G; the theorem here places such a subgroup inside any non-trivial normal subgroup and needs no finiteness."
+      },
+      {
+        "from": "grp.solvable.abelian-normal-subgroup-inside-normal",
+        "rel": "uses",
+        "to": "grp.solvable.derived-series-functorial",
+        "reason": "Proof A uses that the last non-trivial term of the derived series of N is characteristic in N; Proof B uses that the terms of the derived series of G are normal in G."
+      },
+      {
+        "from": "grp.solvable.false-cyclic-normal-subgroup-inside-normal",
+        "rel": "contrasts-with",
+        "to": "grp.solvable.supersolvable-group",
+        "reason": "In a supersolvable group every non-trivial normal subgroup contains a non-trivial cyclic subgroup normal in G (intersect a series with cyclic factors with it); in the solvable group A_4 the normal subgroup V_4 contains none."
+      },
+      {
+        "from": "grp.solvable.triangular-matrices-solvable",
+        "rel": "specialises",
+        "to": "grp.linear.triangular-group-solvable",
+        "reason": "The planned theorem of grp.linear says that the triangular group is solvable and gives its derived length exactly; the theorem here gives only an upper bound, the one Proof A reaches."
+      },
+      {
+        "from": "grp.solvable.triangular-matrices-solvable",
+        "rel": "uses",
+        "to": "grp.solvable.closure-properties",
+        "reason": "Proof B builds B_n(F) as an extension of an abelian group by B_(n-1)(F) x F^x and applies part 3 of the closure theorem."
+      },
+      {
+        "from": "grp.solvable.eg-solvable-not-supersolvable-of-order-24",
+        "rel": "illuminates",
+        "to": "grp.solvable.false-subgroups-of-every-order-implies-supersolvable",
+        "reason": "S_4 has a subgroup of every order dividing 24 and is not supersolvable; SL_2(F_3), also solvable and not supersolvable, has no subgroup of order 12, so the property of having subgroups of every order separates two groups that supersolvability does not."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/mixed_sheet.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 11,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson and re-derived every unit, raising 7 objections (0 error, 0 gap, 2 unclear, 5 nit), all accepted and fixed; round 2 re-examined the 7 units changed in round 1 (including the 2 with an unclear objection) and the assumes reasons, raising 4 objections (0 error, 0 gap, 0 unclear, 4 nit), all accepted and fixed; none rejected or disputed in either round; what changed in round 2 (the example of order 24, Exercise 23 and the assumes reasons) has not been re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 93,
+      "last": 111,
+      "text": "# Mixed sheet on commutators and solvable groups\n\nThroughout, $e$ is the identity of a group, $1$ is the trivial subgroup, and conjugation is written out as $gxg^{-1}$ and $gHg^{-1}$. The commutator is $[a,b] = aba^{-1}b^{-1}$, and $G' = [G,G]$; the derived series is $G^{(0)} = G$, $G^{(i+1)} = (G^{(i)})'$, and $\\operatorname{dl}(G)$ is the derived length ([[grp.solvable.derived-series]]). Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. $D_n$ has order $2n$. A group is **supersolvable** if it has a series $G = G_0 \\ge G_1 \\ge \\dots \\ge G_k = 1$ in which every $G_i$ is normal in $G$ and every factor $G_i/G_{i+1}$ is cyclic ([[grp.solvable.supersolvable-group]]); this sheet uses that definition and nothing else from lesson 9.\n\nThe sheet has two theorems of its own, which other clusters may cite, an example and three false statements; then twenty-three exercises drawn from the whole cluster and from earlier clusters. The exercises are in no order that follows the route, and their statements do not say where the method comes from. Which lessons each one draws on is listed after the exercises, under Techniques and Connections.\n\nThe group $SL_2(\\mathbb{F}_3)$ of $2 \\times 2$ matrices of determinant $1$ over the field with three elements appears often ([[grp.zoo.sl2-f3]]). In it, as in lessons 3, 4 and 7,\n\n$$i = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}, \\qquad j = \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}, \\qquad k = ij, \\qquad u = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix},$$\n\n$Q = \\lbrace \\pm I, \\pm i, \\pm j, \\pm k \\rbrace$ is a normal quaternion subgroup of order $8$ (the matrices of trace $0$ together with $\\pm I$), $u$ has order $3$, and conjugation by $u$ permutes the three subgroups $\\langle i \\rangle$, $\\langle j \\rangle$, $\\langle k \\rangle$ cyclically ([[grp.solvable.eg-sl2-f3-complement-of-q8]]). Counting by order, $SL_2(\\mathbb{F}_3)$ has one element of order $1$, one of order $2$ (namely $-I$), six of order $4$, eight of order $3$ and eight of order $6$ ([[grp.solvable.eg-sl2-f3-from-q8-and-c3]]).\n\n## Two cases first\n\nA mixed sheet has no single phenomenon to show, so it has no pair: its exercises draw on every lesson of the cluster, and a pair placed first would cue one method.\n\n## Statements"
+    },
+    {
+      "first": 122,
+      "last": 123,
+      "text": "## Proofs"
+    },
+    {
+      "first": 188,
+      "last": 189,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 232,
+      "last": 233,
+      "text": "## Exercises"
+    },
+    {
+      "first": 840,
+      "last": 909,
+      "text": "## Techniques in this lesson\n\n**[[tech.compute-with-central-commutators]].** When $[x,y]$ commutes with $x$ and $y$, the commutator is multiplicative in each variable. Exercise 2; Exercise 6 shows that one variable needs only one commuting condition. Where else: [[grp.solvable.central-commutator-powers]]; [[grp.solvable.power-of-product-with-central-commutator]].\n\n**[[tech.expand-a-commutator-of-products]] and [[tech.translate-into-commutator-language]].** The product rule in the first variable gives the true statement in Exercise 6. Where else: [[grp.solvable.commutator-identities]]; [[grp.solvable.false-commutator-is-multiplicative]].\n\n**[[tech.abelianise]] and [[tech.pin-down-a-map-by-generator-images]].** Homomorphisms to an abelian group are read off $G/G'$ (Exercise 7); a homomorphism out of $Q_8$ is fixed by the images of $i$ and $j$ (second method of Exercise 7); a diagonal homomorphism bounds a derived subgroup (Exercise 11, Proof A of the theorem on triangular matrices). Where else: [[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]; [[grp.solvable.abelianisation-universal-property]].\n\n**[[tech.write-generators-as-commutators]].** Translations as commutators in the affine group (Exercise 3), and elementary matrices as commutators in $B_3(\\mathbb{F}_3)$ (Exercise 11). Where else: [[grp.solvable.an-perfect]]; [[x.grp.solvable.derived-series.15]].\n\n**[[tech.choose-an-extremal-object]] and [[tech.pass-through-a-characteristic-subgroup]].** Both proofs of the theorem on abelian normal subgroups choose the last non-trivial term of a series; Proof A and Exercise 20 then pass normality from $N$ to a characteristic subgroup of it. Where else: [[grp.solvable.nontrivial-normal-p-subgroup]]; [[grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal]].\n\n**[[tech.restrict-and-project-a-series]] and [[tech.induct-along-a-series]].** Intersecting a series with a subgroup and projecting it to a quotient keeps the factors cyclic or abelian: Exercises 12 (c), 21, 22 and 23, and the false statement on cyclic normal subgroups; splicing two series in Exercise 22. Where else: [[grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series]]; [[grp.solvable.supersolvable-closure]].\n\n**[[tech.assemble-from-normal-subgroup-and-quotient]], [[tech.map-into-a-product-by-components]] and [[tech.slide-across-the-diamond]].** Proof B of the theorem on triangular matrices; Exercises 1, 5, 10, 14, 15 and 17. Exercise 15 does the same job twice, once by embedding in a product and once by an extension. Where else: [[grp.solvable.closure-properties]]; [[grp.solvable.eg-sl2-f3-from-q8-and-c3]].\n\n**[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.compare-the-order-with-n-factorial]].** Exercises 5, 10 and 17 settle orders $72$, $105$, $108$, $132$ and $200$. Where else: [[grp.solvable.order-below-60-solvable]]; [[grp.sylow.no-simple-below-60]].\n\n**[[tech.act-on-itself-by-translation]] and [[tech.track-a-parity-invariant]].** A group of order $2m$ with $m$ odd has a subgroup of index $2$: Exercises 14 and 17 (e). Where else: [[grp.permutations.cayley]]; [[grp.solvable.odd-order-equivalent-forms]].\n\n**[[tech.do-linear-algebra-over-fp]] and [[tech.stabilise-a-flag]].** Minimal normal subgroups as invariant subspaces (Exercise 4); the diagonal matrices acting on $U$ by scalars (Exercise 23); triangular matrices as the stabiliser of a flag (comparison of the proofs on triangular matrices). Where else: [[grp.solvable.minimal-normal-irreducible-action]]; [[grp.linear.borel-subgroup]].\n\n**[[tech.project-onto-a-factor]].** The Hall subgroups of $S_3 \\times D_5$ (Exercise 9). Where else: [[grp.products.goursat]]; [[grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5]].\n\n**[[tech.list-the-possible-kernels]].** Homomorphisms to $S_3$ sorted by kernel (Exercise 19); the cores in Exercise 16. Where else: [[grp.homs.first-isomorphism]]; [[x.grp.solvable.mixed-sheet.07]].\n\n**[[tech.search-the-small-groups-first]], [[tech.drop-a-hypothesis]] and [[tech.ask-for-the-converse]].** The three false statements drop solvability, strengthen \"abelian\" to \"cyclic\" and replace one triangular group by two; Exercises 6, 18 and 21 find their witnesses among the small groups; Exercise 23 asks which triangular groups have the stronger property. Where else: [[grp.solvable.false-supersolvable-closed-under-extensions]]; [[grp.solvable.false-solvable-proper-subgroups-imply-solvable]].\n\nExercises 8 and 13 use none of these techniques; each says so in its solution, with what it does in their place.\n\n## Connections\n\n- **What the sheet's results use.** The theorem on abelian normal subgroups uses only the derived series and its functoriality ([[grp.solvable.derived-series-functorial]]); it generalises part 2 of [[grp.solvable.nontrivial-normal-p-subgroup]] from $N = G$ to every normal subgroup and drops finiteness. The theorem on triangular matrices uses, in Proof A, the abelian quotient criterion ([[grp.solvable.abelian-quotient-criterion]]) and, in Proof B, the closure of solvability under extensions and products ([[grp.solvable.closure-properties]], [[grp.solvable.products-of-solvable-groups]]).\n- **What uses them, and what they duplicate.** The theorem on triangular matrices is also planned in [[grp.linear.triangular-group-solvable]], with the exact derived length, which lesson 3 computes in [[x.grp.solvable.derived-series.15]]; the statement here is the weaker one that other clusters cite for solvability alone. Exercise 8 uses the theorem on abelian normal subgroups to show that minimal normal subgroups of all solvable groups are abelian, and Exercise 20 to find characteristic elementary abelian subgroups.\n- **The example.** $S_4$ and $SL_2(\\mathbb{F}_3)$ are the two solvable groups of order $24$ that the cluster uses most ([[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-sl2-f3-from-q8-and-c3]]). Neither is supersolvable, so they mark the gap between lessons 4 and 9; $S_4$, which has subgroups of every order, is also the witness of [[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]], while $SL_2(\\mathbb{F}_3)$ has no subgroup of order $12$.\n- **What they are easily confused with.** An abelian normal subgroup of $G$ inside $N$ against a cyclic one ([[grp.solvable.false-cyclic-normal-subgroup-inside-normal]]): the second is a property of supersolvable groups. A subgroup that is normal in a normal subgroup against one normal in $G$ (Exercise 18). The group generated by two triangular groups against one triangular group ([[grp.solvable.false-upper-and-lower-unitriangular-generate-solvable]]).\n- **The exercises draw on** lesson 1 (Exercises 2, 6), lesson 2 (7, 19), lesson 3 (3, 11), lesson 4 (1, 15, 22), lesson 5 (5, 10, 14, 17), lesson 6 (4, 8, 16, 20), lesson 7 (13), lesson 8 (9), lesson 9's definition (12, 18, 21, 22, 23), and the clusters on Sylow subgroups, actions, permutations, products and linear groups.\n- **Not looked at.** The Fitting subgroup, which plays in finite solvable groups the role that the maximal abelian normal subgroups of Exercise 21 play in supersolvable ones ([[grp.nilpotent.fitting-self-centralising]]), belongs to grp.nilpotent; no connection outside group theory was looked for.\n\n## Check record\n\n**Attack, round 1** (2026-12-05). A fresh agent, given only this lesson file, examined the whole lesson: the front matter, the preamble, both theorems and all four proofs, the example of order $24$, the three false statements, Exercises 1 to 23 (both solutions wherever two are given), and the Techniques and Connections sections. It re-derived every solution by hand and recomputed every concrete claim by brute force with its own code, sharing nothing with `checks/mixed_sheet.py`; all of them were confirmed. It raised seven objections: no error, no gap, two unclear, five nits. All seven were accepted and fixed; none was rejected, and none is disputed. Every unit is therefore marked `attacked`.\n\n1. *Example of order 24, \"No subgroup of order 12\"* (unclear). The step \"the other three have order prime to $3$\" gave no reason: a priori one of them could have order $6$. Accepted. The text now takes a subgroup $P_H$ of order $4$ by Sylow's theorem, notes that its non-identity elements are not of order $3$, so they are exactly the three remaining elements, and concludes that $P_H$ is the only Sylow $2$-subgroup of $H$ and normal in $H$.\n2. *Exercise 21, last paragraph* (unclear). \"The proof breaks at Step 2\" was inaccurate: $SL_2(\\mathbb{F}_3)$ has no series of the required kind, so Step 1 has nothing to start from, and its conclusion fails, since $G/A \\cong A_4$ is not supersolvable. Accepted and rewritten; the paragraph now also says why Step 2's object is missing (the non-trivial normal subgroups of $A_4$ are $V_4$ and $A_4$, neither cyclic). The script now asserts that $SL_2(\\mathbb{F}_3)/\\lbrace \\pm I \\rbrace$ has order $12$, normal subgroups of orders $1, 4, 12$, none of them non-trivial and cyclic, and is not supersolvable.\n3. *Exercise 22, \"What else a reader might find\"* (nit). \"Infinite direct products separate the three\" overstated: under infinite products both supersolvable and solvable fail, so only abelian is separated. Accepted. The text now says that infinite products separate abelian from the other two, and that infinite powers of a single group separate supersolvable from solvable ($C_2$ against its infinite power; a power of a solvable group $G$ has derived length at most $\\operatorname{dl}(G)$, by projecting to each coordinate).\n4. *Exercise 23, \"What else a reader might find\"* (nit). For $n \\ge 3$ the unitriangular group is not isomorphic to $(F,+)$. Accepted: the argument now uses the subgroup $\\lbrace I + zE_{12} : z \\in F \\rbrace \\cong (F,+)$ and says why a subgroup of a supersolvable group is finitely generated.\n5. *Proof B of the theorem on triangular matrices, \"Comparing the proofs\"* (nit). \"Sharp\" dropped the condition $|F| > 2$ that the theorem states; over $\\mathbb{F}_2$ the bounds are not attained. Accepted: both places now say \"when $F$ has more than two elements\", and the paragraph gives the derived lengths $0, 1, 2, 2$ of $B_1, \\dots, B_4$ over $\\mathbb{F}_2$, which the script now asserts, together with equality in the bound for the three groups over $\\mathbb{F}_3$ and $\\mathbb{F}_5$ that it builds.\n6. *Exercise 16, \"Which subgroups\"* (nit). The reason \"a larger proper subgroup would have order $12$\" does not apply to order $8$, since $12$ is not a multiple of $8$. Accepted: the text now gives the reason for each order separately (no proper multiple of $8$ between $8$ and $24$ divides $24$; for $6$ the only one is $12$, which does not occur); the script asserts the two lists of multiples.\n7. *Front matter `assumes` and Proof A of the theorem on triangular matrices* (nit). Step 4 cited [[grp.solvable.derived-subgroup-functorial]], which was not in `assumes`, while the `assumes` reason for [[grp.solvable.derived-series-functorial]] claimed that use; and four reasons left out uses in the text. Accepted: `derived-subgroup-functorial` is added to `assumes` for Step 4 (whose text now also gives the one-line reason), the reason for `derived-series-functorial` is corrected, and the reasons for `products-of-solvable-groups` (Exercises 9 and 22), `closure-properties` (Exercise 22), `grp.homs.first-isomorphism` (Solution A of Exercise 15) and `grp.cosets.index-two-normal` (Exercise 1 (a)) are extended.\n\n*Units whose text changed in round 1:* [[grp.solvable.eg-solvable-not-supersolvable-of-order-24]], [[x.grp.solvable.mixed-sheet.21]], [[x.grp.solvable.mixed-sheet.22]], [[x.grp.solvable.mixed-sheet.23]], [[grp.solvable.triangular-matrices-solvable.proof-induct-on-the-size-through-the-last-column]], [[x.grp.solvable.mixed-sheet.16]], [[grp.solvable.triangular-matrices-solvable.proof-filtration-by-superdiagonals]], and the front matter (`assumes`). Round 2 examined them again.\n\n**Attack, round 2** (2026-12-05). A second fresh agent, given only this lesson file, examined the units changed in round 1 (the example of order $24$, Exercises 16, 21, 22 and 23, and both proofs of the theorem on triangular matrices, with the comparison after Proof B), including the two units that had an `unclear` objection in round 1 (the example and Exercise 21), and every `assumes` reason against the citations and uses in the text; it read the preamble, the statement of the theorem on triangular matrices and this record for context. It recomputed with its own code the derived lengths of $B_n(\\mathbb{F}_p)$ quoted after Proof B, the normal subgroups of $B_2(\\mathbb{F}_4)$, and the subgroups, normal subgroups and maximal subgroups of $SL_2(\\mathbb{F}_3)$, and found all of them as stated. It judged all seven round-1 fixes correct and complete, and found no new mathematical error. It raised four objections, numbered on from round 1: no error, no gap, no unclear, four nits. All four were accepted and fixed; none was rejected, and none is disputed.\n\n8. *Example of order 24, \"No subgroup of order 12\", and front matter* (nit). The round-1 fix took a subgroup of order $4$ of $H$ \"by Sylow's theorem\" with no citation, and no `assumes` reason covered the existence of Sylow subgroups. Accepted, by a shorter route that needs neither Sylow's theorem nor the uniqueness of a Sylow subgroup. Since every square lies in $H$, so does $i^2 = -I$; then $-g \\in H$ for each of the eight elements $g$ of order $3$, and these $-g$ are eight distinct elements of order $6$. With the nine elements already found that makes $17 > 12$. The attacker proposed taking $-I$ by Cauchy's theorem; the squares argument already in the paragraph gives it directly. The paragraph on $P_H$ and $u$ is gone, and the script now asserts the count.\n9. *Front matter, reason for `grp.solvable.derived-series-functorial`* (nit). Exercise 22 cites it for the homomorphism form (a projection maps $(G^I)^{(i)}$ into $G^{(i)}$), which the reason left out. Accepted: the reason now names that use.\n10. *Front matter, reasons for `grp.solvable.closure-properties` and `grp.sylow.normal-iff-unique`* (nit). (a) Proof B of the theorem on triangular matrices uses the bounds $\\operatorname{dl}(G) \\le \\operatorname{dl}(N) + \\operatorname{dl}(G/N)$ and $\\operatorname{dl}(H) \\le \\operatorname{dl}(G)$ for $H \\le G$, not only solvability; the reason now says so. (b) The example never used `normal-iff-unique` for \"a unique Sylow subgroup contains every $2$-subgroup\" (it argues from element orders), and after objection 8 it does not use the unit at all; the reason now names only Exercise 17. Both accepted.\n11. *Exercise 23, \"What else a reader might find\"* (nit). \"$\\mathbb{Q}$, which is divisible\" did not close the argument. Accepted: the text now says that $\\mathbb{Q}$ would be a subgroup of a supersolvable group, so supersolvable (Exercise 22) and finitely generated, and that finitely many fractions over a common denominator $d$ generate a subgroup of $\\frac{1}{d}\\mathbb{Z}$, which misses $\\frac{1}{2d}$.\n\n*Units whose text changed in round 2:* [[grp.solvable.eg-solvable-not-supersolvable-of-order-24]], [[x.grp.solvable.mixed-sheet.23]], and the front matter (`assumes`). This was the last round: the changes of round 2 have not been examined by an attacker, so for these units the mark `attacked` refers to the text as it stood before them.\n\n**Script.** `checks/mixed_sheet.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables; permutations compose right to left and $[a,b] = aba^{-1}b^{-1}$. Supersolvability is tested from the definition, by searching for a chain of subgroups normal in the group with cyclic factors; homomorphisms are counted by trying every image of a generating set.\n\n- For the example: the derived series of $S_4$ ($24, 12, 4, 1$) and of $SL_2(\\mathbb{F}_3)$ ($24, 8, 2, 1$); their normal subgroups; that neither is supersolvable; the three Sylow $2$-subgroups of $S_4$, each with five elements of order $2$, and the one of $SL_2(\\mathbb{F}_3)$, with element orders $1, 2, 4^6$; the element orders of $SL_2(\\mathbb{F}_3)$; that $Q$ is the set of trace-$0$ matrices with $\\pm I$; the relations of $i$ and $j$; that $u$ permutes $\\langle i \\rangle, \\langle j \\rangle, \\langle k \\rangle$ cyclically; the centres; the orders of all subgroups (no $12$ in $SL_2(\\mathbb{F}_3)$); the count that rules out order $12$ (the elements of order $3$ and $-I$ are squares, and $g \\mapsto -g$ sends the eight elements of order $3$ onto the eight of order $6$); and that every $2$-subgroup lies in $Q$.\n- For the false statements: $A_5$ is perfect with normal subgroups $1$ and $A_5$; the normal subgroups of $A_4$ inside $V_4$; $\\langle x, y \\rangle = SL_2(\\mathbb{F}_5)$, of order $120$ and perfect.\n- For the exercises: Exercise 1 (the derived series of $S_5$ and $GL_2(\\mathbb{F}_3)$, the solvable point stabiliser in $S_5$, the proper subgroups of $A_5$); Exercise 2 (all three answers and $(xy)^5 = e$ in the Heisenberg group over $\\mathbb{F}_5$); Exercise 3 (the derived series of $\\mathrm{Aff}(\\mathbb{F}_p)$ and the embedding, for $p = 3, 5, 7$); Exercise 4 (the minimal normal subgroups and normal subgroups of the three groups); Exercises 5, 10 and 17 (the Sylow counts, the divisibilities and the element counts; and that $A_5$ is not solvable); Exercise 6 (the witness, and the true rule $[x^2, y] = c^2$ in it); Exercise 7 (all five counts by brute force, the orders of the abelianisations, and that those of $D_6$ and $Q_8$ have exponent $2$); Exercise 9 (the full table, the conjugacy classes and the explicit subgroups); Exercise 11 (the derived series, $B' = U$, $U' = Z(U)$, the commutators used, and that $B_3(\\mathbb{F}_2)$ is non-abelian with five involutions); Exercise 12 (the two series and the three failures); Exercise 13 (all counts and classes); Exercise 14 (steps 1 to 4 in $D_{45}$, $C_{90}$ and $C_3 \\times D_{15}$); Exercise 16 (the maximal subgroups, their cores and the minimal normal subgroups of the quotients); Exercise 18 (the witness); Exercise 19 (both counts and their sorting by kernel, and $|\\mathrm{Aut}(S_3)| = 6$); Exercise 20 (the witness in $V_4$); Exercise 21 (the witness, and the statement of (b) in eight supersolvable groups); Exercise 22 (the witnesses, and that every subgroup and every quotient of $S_3 \\times S_3$ is supersolvable); Exercise 23 (the series of the solution in five groups $B_n(\\mathbb{F}_p)$, the facts about $B_2(\\mathbb{F}_4)$, and the action on $\\mathbb{F}_9$).\n\nGeneral statements, such as \"every group of order $72$\", \"every supersolvable group\" or \"every field\", rest on the arguments, which are not checked by the script; the script checks only their instances. As sanity checks with no unit of their own, the script runs both constructions of the theorem on abelian normal subgroups on every non-trivial normal subgroup of eight solvable groups, and checks the bounds and the maps of both proofs of the theorem on triangular matrices in six groups $B_n(\\mathbb{F}_p)$, and the derived lengths over $\\mathbb{F}_2$ quoted after Proof B; the theorems and proofs carry no `script` mark, since their claims are general, and neither do Exercises 8 and 15, which make no concrete claim."
+    }
+  ],
+  "units": [
+    "grp.solvable.abelian-normal-subgroup-inside-normal",
+    "grp.solvable.triangular-matrices-solvable",
+    "grp.solvable.abelian-normal-subgroup-inside-normal.proof-last-term-of-the-derived-series-of-n",
+    "grp.solvable.abelian-normal-subgroup-inside-normal.proof-intersect-with-the-derived-series-of-g",
+    "grp.solvable.triangular-matrices-solvable.proof-filtration-by-superdiagonals",
+    "grp.solvable.triangular-matrices-solvable.proof-induct-on-the-size-through-the-last-column",
+    "grp.solvable.eg-solvable-not-supersolvable-of-order-24",
+    "grp.solvable.false-abelian-normal-subgroup-without-solvability",
+    "grp.solvable.false-cyclic-normal-subgroup-inside-normal",
+    "grp.solvable.false-upper-and-lower-unitriangular-generate-solvable",
+    "x.grp.solvable.mixed-sheet.01",
+    "x.grp.solvable.mixed-sheet.02",
+    "x.grp.solvable.mixed-sheet.03",
+    "x.grp.solvable.mixed-sheet.04",
+    "x.grp.solvable.mixed-sheet.05",
+    "x.grp.solvable.mixed-sheet.06",
+    "x.grp.solvable.mixed-sheet.07",
+    "x.grp.solvable.mixed-sheet.08",
+    "x.grp.solvable.mixed-sheet.09",
+    "x.grp.solvable.mixed-sheet.10",
+    "x.grp.solvable.mixed-sheet.11",
+    "x.grp.solvable.mixed-sheet.12",
+    "x.grp.solvable.mixed-sheet.13",
+    "x.grp.solvable.mixed-sheet.14",
+    "x.grp.solvable.mixed-sheet.15",
+    "x.grp.solvable.mixed-sheet.16",
+    "x.grp.solvable.mixed-sheet.17",
+    "x.grp.solvable.mixed-sheet.18",
+    "x.grp.solvable.mixed-sheet.19",
+    "x.grp.solvable.mixed-sheet.20",
+    "x.grp.solvable.mixed-sheet.21",
+    "x.grp.solvable.mixed-sheet.22",
+    "x.grp.solvable.mixed-sheet.23"
+  ]
+}

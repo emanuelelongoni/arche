@@ -1,0 +1,33 @@
+id: x.grp.linear.projective-line.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) The trace of $A$ is $0$. (b) $q^2$. (c) $q(q + 1)/2$ fix two points, none fixes exactly one, and $q(q - 1)/2$ fix none.
+
+  (a) Let $A$ represent $g$, with trace $t$ and determinant $\delta$; by Cayley–Hamilton $A^2 = tA - \delta I$. If $t = 0$ then $A^2 = -\delta I$ is scalar, so $g^2 = 1$; and $A$ is not scalar, since a scalar matrix $aI$ of trace $2a = 0$ has $a = 0$ (as $2 \ne 0$) and is not invertible. So $g$ is an involution. Conversely, if $g$ is an involution then $A^2 = \mu I$ for some $\mu$ and $A$ is not scalar; then $tA = A^2 + \delta I = (\mu + \delta) I$, and if $t \ne 0$ this makes $A$ scalar. So $t = 0$. Every matrix representing an involution has trace $0$, since the multiples of $A$ do.
+
+  (b) The trace-$0$ matrices have rows $(a, b), (c, -a)$ and determinant $-(a^2 + bc)$. Count the triples $(a, b, c)$ with $a^2 + bc = s$. For each $a$, the number of pairs $(b, c)$ with $bc = s - a^2$ is $q - 1$ if $s - a^2 \ne 0$, and $2q - 1$ if $s - a^2 = 0$. For $s = 0$ only $a = 0$ has $a^2 = s$, so there are $(2q - 1) + (q - 1)(q - 1) = q^2$ singular trace-$0$ matrices, and $q^3 - q^2$ invertible ones. They fall into classes of $q - 1$ scalar multiples, one class for each involution, so there are $q^2$ involutions.
+
+  (c) For trace $0$, $\Delta = -4\delta = 4(a^2 + bc)$, and $4 = 2^2$, so by [[grp.linear.fixed-points-of-mobius-maps]] the involution fixes two points when $s = a^2 + bc$ is a non-zero square, none when $s$ is not a square, and one only when $s = 0$, which is excluded. For a non-zero square $s$, two values of $a$ have $a^2 = s$, so there are $2(2q - 1) + (q - 2)(q - 1) = q^2 + q$ triples; for a non-square $s$ there are $q(q - 1)$. There are $(q - 1)/2$ classes of each kind. Dividing by $q - 1$: $(q^2 + q)/2$ involutions fix two points and $(q^2 - q)/2$ fix none.
+
+  *A check.* The involutions fixing two points should be one for each pair of points (the map $z \mapsto -z$ conjugated to that pair), and there are $(q+1)q/2$ pairs.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 672
+  last: 697
+solves: x.grp.linear.projective-line.10
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]].'
+references:
+- grp.linear.false-sl-isomorphic-to-pgl
+- grp.linear.fixed-points-of-mobius-maps
+- tech.classify-matrices-by-canonical-form
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]].'
+  related_uses:
+  - The count of solutions of $bc = s - a^2$ is a count of the points on a conic; the involutions with
+    no fixed point are the elements of order $2$ in the cyclic groups of Exercise 17; the same Cayley–Hamilton
+    step proves [[grp.linear.false-sl-isomorphic-to-pgl]].

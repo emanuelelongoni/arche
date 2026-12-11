@@ -1,0 +1,32 @@
+id: grp.products.cardinality-of-products.proof-diagonal-argument
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of part 1: the diagonal argument.**
+
+  *Idea.* In each place there are at least two values; given any list of families, build a family that disagrees with the $n$-th one in the $n$-th place.
+
+  Enumerate $I$ as $i_1, i_2, i_3, \dots$ without repetitions, and choose $a_n \in G_{i_n}$ with $a_n \neq e$ for each $n$ (a choice from countably many sets; none is needed when the groups come with a named non-identity element, as for copies of $C_2$). Let $f_1, f_2, f_3, \dots$ be any sequence of elements of $\prod_i G_i$. Define $d$ by
+
+  $$d(i_n) = \begin{cases} e & \text{if } f_n(i_n) \neq e, \\ a_n & \text{if } f_n(i_n) = e. \end{cases}$$
+
+  In both cases $d(i_n) \neq f_n(i_n)$, so $d \neq f_n$ for every $n$. So no sequence has every element of the product among its terms. Every non-empty countable set is the set of terms of some sequence (repeat a term if the set is finite), so the product is not countable. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 381
+  last: 394
+cited_uses:
+- atom: grp.products.infinite-direct-product
+  citation: '[[grp.products.infinite-direct-product]].'
+legacy_target: grp.products.cardinality-of-products
+references:
+- grp.products.infinite-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.infinite-direct-product]].'
+  packaging:
+  - 'Contradiction, in the form "no list is complete". The same idea in another packaging: the map from
+    subsets $S \subseteq \mathbb{N}$ to the family with $a_n$ in place $i_n$ for $n \in S$ and $e$ elsewhere
+    is injective, and the subsets of $\mathbb{N}$ are uncountable by Cantor''s diagonal argument; that
+    is one idea, not two.'

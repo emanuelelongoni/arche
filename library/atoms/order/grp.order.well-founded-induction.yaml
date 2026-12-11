@@ -1,0 +1,20 @@
+id: grp.order.well-founded-induction
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (well-founded induction).** Let $P$ be a poset with the minimal condition (by [[grp.order.acc-iff-maximal-condition]], this is the same as the descending chain condition). Let $\Phi$ be a property of elements of $P$ such that, for every $x \in P$,
+
+  $$\text{if } \Phi(y) \text{ holds for every } y < x, \text{ then } \Phi(x) \text{ holds.}$$
+
+  Then $\Phi(x)$ holds for every $x \in P$.
+
+  The idea of the proof: if $\Phi$ failed somewhere, the minimal condition, applied to the set of elements at which $\Phi$ fails, would give a minimal such element, and the hypothesis would make $\Phi$ hold there.
+
+  At a minimal element $x$ of $P$ there are no $y < x$, so the hypothesis requires $\Phi(x)$ outright: the base case is part of the hypothesis. Conversely, if induction in this form holds in a poset $P$, then $P$ has the minimal condition (Proof of the theorem, last paragraph). For $P = \mathbb{N}$ this is strong induction on the integers.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 161
+  last: 171
+references:
+- grp.order.acc-iff-maximal-condition

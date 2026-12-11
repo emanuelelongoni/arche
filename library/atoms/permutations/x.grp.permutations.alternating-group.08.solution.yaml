@@ -1,0 +1,37 @@
+id: x.grp.permutations.alternating-group.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.**
+
+  - If $m = n$: $\rho = e$.
+  - If $m = 1$: $\rho = (1\,2\,n)^{-1} = (1\,n\,2)$.
+  - If $m = 2$: $\rho = (1\,2\,n)$.
+  - If $3 \le m \le n - 1$: $\rho = (1\,2\,n)^{-1}(1\,2\,m)$.
+
+  *Check.* $(1\,n\,2)$ sends $1 \mapsto n$, so in the second case $\rho\sigma(n) = \rho(1) = n$. $(1\,2\,n)$ sends $2 \mapsto n$, which handles the third case. In the fourth case, $(1\,2\,m)$ sends $m \mapsto 1$, and then $(1\,2\,n)^{-1}$ sends $1 \mapsto n$. In each case $\rho$ is a product of the generators and their inverses, so $\rho \in H$.
+
+  A tempting single formula, $\rho = (1\,2\,n)^{-1}(1\,2\,m)$ for every $m \ne n$, fails for $m = 1$ and $m = 2$: then $(1\,2\,m)$ is not a $3$-cycle.
+
+  *Marking rule.* Other answers are correct. An answer is accepted if, for each value of $m$, its $\rho$ is written as a product of the cycles $(1\,2\,i)$, $3 \le i \le n$, and their inverses, and satisfies $\rho(m) = n$; both are checked by reading the product and evaluating it at $m$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 689
+  last: 721
+solves: x.grp.permutations.alternating-group.08
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.reduce-to-the-identity-by-generators]]: one generator, or a product of two, moves
+    the point $n$ home and the rest is handled by induction.'
+references:
+- grp.permutations.generators-of-sn
+- grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle
+- tech.reduce-to-the-identity-by-generators
+annotations:
+  technique_note:
+  - '[[tech.reduce-to-the-identity-by-generators]]: one generator, or a product of two, moves the point
+    $n$ home and the rest is handled by induction.'
+  related_uses:
+  - Exercise 7, with all $3$-cycles available; [[grp.permutations.generators-of-sn]], with adjacent transpositions.
+    The proof in this lesson of the same statement conjugates instead ([[grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle]]).

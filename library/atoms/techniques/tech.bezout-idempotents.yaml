@@ -1,0 +1,28 @@
+id: tech.bezout-idempotents
+kind: technique
+cluster: techniques
+status: draft
+body: For coprime moduli or coprime orders, find for each one an integer that is 1 modulo it and 0 modulo
+  the others (from um + vn = 1, or as (M/m_i)^phi(m_i)), then combine these linearly to hit any prescribed
+  tuple of residues, or to pull one component out of an element.
+source:
+  path: lessons/groups/products/proposals.yaml
+details:
+  id: tech.bezout-idempotents
+  name: Build idempotents from Bezout coefficients
+  move: For coprime moduli or coprime orders, find for each one an integer that is 1 modulo it and 0 modulo
+    the others (from um + vn = 1, or as (M/m_i)^phi(m_i)), then combine these linearly to hit any prescribed
+    tuple of residues, or to pull one component out of an element.
+  instances:
+  - grp.products.crt.proof-bezout-idempotents
+  - grp.products.crt-congruences.proof-euler-idempotents
+  - grp.products.eg-solve-by-idempotents
+  - x.grp.products.crt.01
+  - x.grp.products.crt.12
+  - grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic
+  near:
+  - tech.bezout-on-exponents
+  - tech.map-into-a-product-by-components
+  note: The blueprint of grp.products names this technique; it is not in the registry, so lesson 03 tags
+    tech.bezout-on-exponents in its place until it is added.
+references: []

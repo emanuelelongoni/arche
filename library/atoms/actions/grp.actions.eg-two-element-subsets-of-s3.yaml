@@ -1,0 +1,20 @@
+id: grp.actions.eg-two-element-subsets-of-s3
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (translating the two-element subsets of $S_3$).** Let $S_3$ act by left translation on the $\binom{6}{2} = 15$ subsets of $S_3$ with two elements. By [[grp.actions.stabiliser-of-subset-under-translation]], the stabiliser $K$ of such a subset $P$ has order $1$ or $2$, and if it has order $2$ then $P$, being a union of right cosets of $K$, is a single right coset of $K$.
+
+  Write $P = \lbrace a, b \rbrace$. If $ba^{-1}$ is a transposition $t$, then $P = \lbrace a, ta \rbrace = \langle t \rangle a$ is a right coset of $\langle t \rangle$, and $t$ carries $P$ to itself (it swaps $a$ and $ta$), so $|K| = 2$ and the orbit of $P$ has $6/2 = 3$ elements. If $ba^{-1}$ is a $3$-cycle $c$, an element $g \ne e$ fixing $P$ would have to swap $a$ and $b$, so $ga = ca$ and $g\,ca = a$, giving $g = c$ and $c^2 = e$, which is false; so $|K| = 1$ and the orbit has $6$ elements.
+
+  There are $3 \times 3 = 9$ subsets of the first kind (three subgroups of order $2$, each with three right cosets) and $15 - 9 = 6$ of the second, so the orbits have sizes $3, 3, 3, 6$. For instance the orbit of $\lbrace e, (1\,2) \rbrace$ is the set of left cosets of $\langle (1\,2) \rangle$:
+
+  $$\lbrace e, (1\,2) \rbrace, \qquad \lbrace (1\,3), (1\,2\,3) \rbrace, \qquad \lbrace (2\,3), (1\,3\,2) \rbrace ,$$
+
+  since $(1\,3)(1\,2) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$. The orbit of $\lbrace e, (1\,2\,3) \rbrace$ has all six subsets $\lbrace a, ca \rbrace$ with $c$ a $3$-cycle, among them $(1\,3\,2) \lbrace e, (1\,2\,3) \rbrace = \lbrace (1\,3\,2), e \rbrace$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 343
+  last: 353
+references:
+- grp.actions.stabiliser-of-subset-under-translation

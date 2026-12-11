@@ -1,0 +1,72 @@
+id: grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the classification (every such group is on the list): let an outside element act, then correct it.**
+
+  *Idea.* Take a generator $x$ of the cyclic subgroup and any $y_0$ outside it, with data $(r, s)$. The theorem on units leaves one kind of $r$ for odd $p$ and three for $p = 2$. Replacing $y_0$ by a power changes $r$; replacing it by $x^c y_0$ changes $s$ by $c\sigma$. In every case except $r = -1$ this is enough to reach $s = 0$.
+
+  Let $G$ be non-abelian of order $p^n$ with a cyclic subgroup $A = \langle x \rangle$ of index $p$. Groups of order $p$ and $p^2$ are abelian ([[grp.pgroups.order-p-squared]]), so $n \ge 3$. Choose $y_0 \in G \setminus A$. By part 1 of [[grp.pgroups.cyclic-index-p-normal-form]], $(x, y_0)$ is a pair with admissible data $(r, s)$, and by part 6, $r \not\equiv 1 \pmod N$ because $G$ is not abelian. By part 3 it is enough to find, in each case, a pair of $G$ whose data is that of a group on the list. We use part 5 to change the pair, and [[grp.pgroups.units-mod-prime-power]] with modulus $N = p^{n-1}$, that is $m = n - 1 \ge 2$.
+
+  *$p$ odd.* Since $r^p \equiv 1$ and $r \not\equiv 1 \pmod{p^{n-1}}$, $r \equiv 1 + kp^{n-2}$ with $1 \le k \le p - 1$.
+
+  Step 1 (the action). Choose $j$ with $1 \le j \le p - 1$ and $jk \equiv 1 \pmod p$, and put $y_1 = y_0^j$. Then $(x, y_1)$ is a pair with data $(r^j, js)$, and by the binomial theorem
+
+  $$r^j = (1 + kp^{n-2})^j \equiv 1 + jk\,p^{n-2} \equiv 1 + p^{n-2} \pmod{p^{n-1}},$$
+
+  since $2(n-2) \ge n - 1$ and $jk\,p^{n-2} \equiv p^{n-2} \pmod{p^{n-1}}$. Write the data of $(x, y_1)$ as $(r_1, s_1)$ with $r_1 = 1 + p^{n-2}$.
+
+  Step 2 (the $p$-th power). Admissibility gives $s_1 (r_1 - 1) = s_1 p^{n-2} \equiv 0 \pmod{p^{n-1}}$, so $p$ divides $s_1$; write $s_1 = pt$. As in Proof B of [[grp.pgroups.modular-group-properties]], $\sigma = 1 + r_1 + \cdots + r_1^{p-1} \equiv p \pmod{p^{n-1}}$, because $p$ is odd. So for every integer $c$
+
+  $$(x^c y_1)^p = x^{c\sigma + s_1} = x^{p(c + t)} .$$
+
+  Take $c = -t$ and $y = x^{-t} y_1$. Then $(x, y)$ is a pair with data $(1 + p^{n-2},\ 0)$, the data of $M_{p^n}$. So $G \cong M_{p^n}$.
+
+  *$p = 2$, $n = 3$.* Now $N = 4$, and $r^2 \equiv 1$, $r \not\equiv 1 \pmod 4$ force $r \equiv -1$. Admissibility reads $-2s \equiv 0 \pmod 4$, so $s \equiv 0$ or $2 \pmod 4$. Data $(-1, 0)$ is that of $D_4$ and $(-1, 2)$ that of $Q_8$.
+
+  *$p = 2$, $n \ge 4$.* Now $m = n - 1 \ge 3$, so $r$ is one of $-1$, $1 + 2^{n-2}$, $-1 + 2^{n-2}$ modulo $2^{n-1}$. Here $\sigma = 1 + r$.
+
+  (i) $r \equiv -1$. Admissibility reads $-2s \equiv 0 \pmod{2^{n-1}}$, so $s \equiv 0$ or $2^{n-2}$. The data is that of $D_{2^{n-1}}$ or of $Q_{2^n}$. No correction is possible or needed: $\sigma = 0$.
+
+  (ii) $r \equiv 1 + 2^{n-2}$. Admissibility reads $s\,2^{n-2} \equiv 0 \pmod{2^{n-1}}$, so $s = 2t$ is even. Here $\sigma = 2 + 2^{n-2} = 2(1 + 2^{n-3})$, and $1 + 2^{n-3}$ is odd because $n \ge 4$, so it is invertible modulo $2^{n-2}$: choose $c$ with $c(1 + 2^{n-3}) \equiv -t \pmod{2^{n-2}}$. Then $c\sigma + s = 2\,(c(1 + 2^{n-3}) + t) \equiv 0 \pmod{2^{n-1}}$, and $(x, x^c y_0)$ is a pair with data $(1 + 2^{n-2},\ 0)$: $G \cong M_{2^n}$.
+
+  (iii) $r \equiv -1 + 2^{n-2}$. Here $r - 1 = -2(1 - 2^{n-3})$ with $1 - 2^{n-3}$ odd, so admissibility again gives $2s \equiv 0$, that is $s \equiv 0$ or $2^{n-2} \pmod{2^{n-1}}$. And $\sigma = 1 + r = 2^{n-2}$. If $s \equiv 0$ keep $y = y_0$. If $s \equiv 2^{n-2}$ take $y = x y_0$: then $c\sigma + s = 2^{n-2} + 2^{n-2} \equiv 0$. Either way $(x, y)$ is a pair with data $(-1 + 2^{n-2},\ 0)$: $G \cong SD_{2^n}$.
+
+  *The converse.* Each group on the list has, by its definition, order $p^n$ and an element $x$ of order $p^{n-1}$, and its $r$ is not $\equiv 1$ modulo $N$ (for the semidihedral group this was checked in the proof of [[grp.pgroups.two-groups-of-maximal-class-data]]), so it is not abelian by part 6. That no two groups on the list are isomorphic is proved separately, in [[grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre]]. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 424
+  last: 459
+cited_uses:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3,
+    5, 6), [[grp.pgroups.units-mod-prime-power]] (the solutions of $r^p \equiv 1$), the sum of the series
+    from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].'
+- atom: grp.pgroups.modular-group-properties.proof-sum-a-geometric-series
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3,
+    5, 6), [[grp.pgroups.units-mod-prime-power]] (the solutions of $r^p \equiv 1$), the sum of the series
+    from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3,
+    5, 6), [[grp.pgroups.units-mod-prime-power]] (the solutions of $r^p \equiv 1$), the sum of the series
+    from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].'
+- atom: grp.pgroups.units-mod-prime-power
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3,
+    5, 6), [[grp.pgroups.units-mod-prime-power]] (the solutions of $r^p \equiv 1$), the sum of the series
+    from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].'
+legacy_target: grp.pgroups.cyclic-maximal-subgroup
+references:
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre
+- grp.pgroups.modular-group-properties
+- grp.pgroups.modular-group-properties.proof-sum-a-geometric-series
+- grp.pgroups.order-p-squared
+- grp.pgroups.two-groups-of-maximal-class-data
+- grp.pgroups.units-mod-prime-power
+annotations:
+  uses_note:
+  - '[[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]]
+    (the solutions of $r^p \equiv 1$), the sum of the series from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].'
+  packaging:
+  - Direct, with a case split on $p$ and then on $r$.

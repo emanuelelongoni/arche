@@ -1,0 +1,38 @@
+id: x.grp.pgroups.order-p-cubed.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.**
+
+  | group | exponent | centre | order $5$ | order $25$ | order $125$ | subgroups of order $5$ | subgroups of order $25$ | classes |
+  |---|---|---|---|---|---|---|---|---|
+  | $C_{125}$ | $125$ | $125$ | $4$ | $20$ | $100$ | $1$ | $1$ | $125$ |
+  | $C_{25} \times C_5$ | $25$ | $125$ | $24$ | $100$ | $0$ | $6$ | $6$ | $125$ |
+  | $C_5^3$ | $5$ | $125$ | $124$ | $0$ | $0$ | $31$ | $31$ | $125$ |
+  | $H_5$ | $5$ | $5$ | $124$ | $0$ | $0$ | $31$ | $6$ | $29$ |
+  | $C_{25} \rtimes C_5$ | $25$ | $5$ | $24$ | $100$ | $0$ | $6$ | $6$ | $29$ |
+
+  *Method.* Put $p = 5$ in the table of [[grp.pgroups.order-p-cubed-invariants]]: $p - 1 = 4$, $p^2 - p = 20$, $p^3 - p^2 = 100$, $p^2 - 1 = 24$, $p^3 - 1 = 124$, $p + 1 = 6$, $p^2 + p + 1 = 31$. In an abelian group every element is its own class, so there are $125$ classes. A non-abelian group of order $p^3$ has $p^2 + p - 1 = 29$ classes: its centre gives $p$ classes of size $1$, and every other class has size $p$, so there are $p + (p^3 - p)/p = p^2 + p - 1$ ([[grp.pgroups.centraliser-sandwich]]).
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 566
+  last: 589
+solves: x.grp.pgroups.order-p-cubed.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.class-number-congruence
+- grp.pgroups.counting-subgroups
+- grp.pgroups.eg-groups-of-order-27
+- grp.pgroups.order-p-cubed-invariants
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.pgroups.eg-groups-of-order-27]] is the same table at $p = 3$; [[grp.pgroups.class-number-congruence]],
+    whose bound $p^2 + p - 1$ on the number of classes is attained by these two groups; [[grp.pgroups.counting-subgroups]],
+    which predicts that every column of subgroup counts is $1$ modulo $5$.'

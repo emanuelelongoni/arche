@@ -1,0 +1,29 @@
+id: x.grp.homs.second-isomorphism.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Lines G and H do not belong. The other six may stand in any order with A first, F last, B before C and D before E; for instance A, B, C, D, E, F. These four conditions are the marking rule. They allow six orders, because the two steps B, C (products) and the two steps D, E (inverses) use none of each other's lines and may be interleaved: A, B, C, D, E, F; A, B, D, C, E, F; A, B, D, E, C, F; A, D, B, C, E, F; A, D, B, E, C, F; A, D, E, B, C, F.
+
+  A introduces the four elements used by B to E. B rewrites the product so that the factor of $N$ is conjugated by an element of $H$, and C uses the hypothesis on that conjugate. D and E do the same for the inverse. F concludes by the subgroup test. Line G is false: being normalised by $H$ does not make $N$ normalise $H$ (in $S_3$, $A_3$ is normalised by $\langle (1\,2) \rangle$ and does not normalise it), and in any case normalising does not mean commuting. Line H assumes that elements of $H$ and $N$ commute, which is not given; the whole point of B is to replace commuting by conjugating.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 490
+  last: 514
+solves: x.grp.homs.second-isomorphism.06
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]]: the product $HN$ is formed, and conjugation by $H$
+    is used to keep products inside it.'
+references:
+- grp.cosets.permutable-subgroups
+- grp.homs.butterfly
+- grp.homs.second-isomorphism
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]]: the product $HN$ is formed, and conjugation by $H$ is used
+    to keep products inside it.'
+  related_uses:
+  - Proof B of [[grp.homs.second-isomorphism]]; [[grp.cosets.permutable-subgroups]]; [[grp.homs.butterfly]],
+    where each product of the lemma is a subgroup for this reason.

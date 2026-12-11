@@ -1,0 +1,22 @@
+id: x.grp.foundations.binary-operations.09
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 9.** The following argument claims to prove generalised associativity in a semigroup $S$. Exactly one step is wrong. Which, and why? Here $L(a_1, \dots, a_n)$ is the left-normed product: $L(a_1) = a_1$ and $L(a_1, \dots, a_n) = L(a_1, \dots, a_{n-1})\, a_n$.
+
+  > *Claim.* For every $n \ge 1$, every bracketed product of $a_1, \dots, a_n$ equals $L(a_1, \dots, a_n)$.
+  > (1) For $n \le 2$ there is only one bracketed product, and it is $L(a_1, \dots, a_n)$.
+  > (2) Let $n \ge 3$, and suppose the claim holds for fewer than $n$ factors.
+  > (3) A bracketed product $p$ of $a_1, \dots, a_n$ is the product of its two outermost parts, so $p = q\, a_n$ with $q$ a bracketed product of $a_1, \dots, a_{n-1}$.
+  > (4) By the induction hypothesis, $q = L(a_1, \dots, a_{n-1})$.
+  > (5) So $p = L(a_1, \dots, a_{n-1})\, a_n = L(a_1, \dots, a_n)$, by the definition of $L$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 710
+  last: 734
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

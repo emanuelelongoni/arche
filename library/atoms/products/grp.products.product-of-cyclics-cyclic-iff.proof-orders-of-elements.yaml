@@ -1,0 +1,49 @@
+id: grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of Theorem 4: orders of elements.**
+
+  *Idea.* Each factor sits inside the product as a subgroup, so it inherits cyclicity. The order of an element of the product is an lcm of divisors of the $|G_i|$, so it reaches the product of the $|G_i|$ only when Lemma 3 allows it.
+
+  Let $G = G_1 \times \cdots \times G_m$ and $n_i = |G_i|$, so $|G| = n_1 \cdots n_m$.
+
+  *Only if.* Suppose $G$ is cyclic. For each $i$, the set of elements of $G$ whose entries other than the $i$-th are all $e$ is a subgroup isomorphic to $G_i$, by $g \mapsto (e, \dots, g, \dots, e)$. A subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), so $G_i$ is cyclic. Next, an element $(g_1, \dots, g_m)$ has order $\operatorname{lcm}(|g_1|, \dots, |g_m|)$ ([[grp.products.order-in-product]], part 3), and $|g_i|$ divides $n_i$ ([[grp.foundations.order-divides-group-order]]); so $\operatorname{lcm}(n_1, \dots, n_m)$ is a common multiple of the $|g_i|$, and the order of every element is at most $\operatorname{lcm}(n_1, \dots, n_m)$. A generator of $G$ has order $n_1 \cdots n_m$, so $n_1 \cdots n_m \le \operatorname{lcm}(n_1, \dots, n_m)$. The lcm is at most the product, since the product is a common multiple of the $n_i$, so they are equal, and by Lemma 3 the $n_i$ are pairwise coprime.
+
+  *If.* Let $c_i$ generate $G_i$, so $|c_i| = n_i$. The element $(c_1, \dots, c_m)$ has order $\operatorname{lcm}(n_1, \dots, n_m) = n_1 \cdots n_m = |G|$, by part 3 of [[grp.products.order-in-product]] and Lemma 3. So it generates $G$.
+
+  The last sentence of the theorem follows: a cyclic group of order $n_1 \cdots n_m$ is isomorphic to $C_{n_1 \cdots n_m}$ ([[grp.foundations.cyclic-classification]]). $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 313
+  last: 328
+cited_uses:
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
+    [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
+    [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
+    [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.products.lcm-equals-product
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
+    [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.products.order-in-product
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
+    [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
+legacy_target: grp.products.product-of-cyclics-cyclic-iff
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.order-divides-group-order
+- grp.foundations.subgroups-of-cyclic
+- grp.products.lcm-equals-product
+- grp.products.order-in-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
+    [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
+  packaging:
+  - Direct, both directions.

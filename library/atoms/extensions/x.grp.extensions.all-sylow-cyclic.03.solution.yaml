@@ -1,0 +1,40 @@
+id: x.grp.extensions.all-sylow-cyclic.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Order $30$: $G(1, 30, 0) = C_{30}$; $G(3, 10, 2) \cong S_3 \times C_5$; $G(5, 6, 4) \cong D_5 \times C_3$; $G(15, 2, 14) = D_{15}$. Four groups.
+  Order $42$: $G(1, 42, 0) = C_{42}$; $G(3, 14, 2) \cong S_3 \times C_7$; $G(7, 6, 2) \cong (C_7 \rtimes C_3) \times C_2$; $G(7, 6, 3)$, the group of all maps $x \mapsto ux + v$ of $\mathbb{F}_7$; $G(7, 6, 6) \cong D_7 \times C_3$; $G(21, 2, 20) = D_{21}$. Six groups.
+
+  Both orders are square-free, so every group of these orders is a Z-group ([[grp.extensions.cyclic-numbers]], part 1), and by [[grp.extensions.z-group-isomorphism]] the groups correspond to the triples $(m, n, H)$: $m$ odd (by [[grp.extensions.all-sylow-cyclic]]), $mn = N$, $H$ a cyclic subgroup of $(\mathbb{Z}/m)^\times$ of order dividing $n$ that is non-trivial modulo each prime of $m$.
+
+  *Order $30$; $m$ divides $15$.* $m = 1$: $C_{30}$. $m = 3$, $n = 10$: $(\mathbb{Z}/3)^\times = \lbrace 1, 2 \rbrace$, and $H$ must be all of it; $r = 2$. $m = 5$, $n = 6$: $(\mathbb{Z}/5)^\times$ is cyclic of order $4$, and $H$ must have order dividing $\gcd(4, 6) = 2$ and be non-trivial: $H = \lbrace 1, 4 \rbrace$, $r = 4$. $m = 15$, $n = 2$: $r$ must have order $2$ and be non-trivial modulo $3$ and modulo $5$, so $r \equiv -1$ modulo both: $r = 14$.
+
+  *Order $42$; $m$ divides $21$.* $m = 1$: $C_{42}$. $m = 3$, $n = 14$: $r = 2$. $m = 7$, $n = 6$: $(\mathbb{Z}/7)^\times$ is cyclic of order $6$, and every non-trivial subgroup qualifies: orders $2$, $3$, $6$, with least generators $6$, $2$, $3$. $m = 21$, $n = 2$: $r \equiv -1$ modulo $3$ and modulo $7$, so $r = 20$.
+
+  *Names.* In $G(3, 10, 2)$, $b^2$ acts as $2^2 = 4 \equiv 1$, so $b^2$ is central of order $5$, and $b^5$ acts as $2^5 \equiv 2$, inverting $a$; so $\langle a, b^5 \rangle \cong S_3$, $\langle b^2 \rangle \cong C_5$ is central, they meet only in $e$ and their product has order $30$, so $G \cong S_3 \times C_5$. The other products are found the same way: in $G(5, 6, 4)$, $b^2$ is central of order $3$ and $b^3$ inverts $a$; in $G(3, 14, 2)$, $b^2$ is central of order $7$; in $G(7, 6, 2)$, $b^3$ is central of order $2$ and $b^2$ acts with order $3$; in $G(7, 6, 6)$, $b^2$ is central of order $3$ and $b^3$ inverts $a$. In $G(7, 6, 3)$, $b$ acts on $\langle a \rangle \cong \mathbb{Z}/7$ as multiplication by the primitive root $3$, which is the affine group of $\mathbb{F}_7$. When $n = 2$ and $r = -1$ the group is dihedral.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 476
+  last: 498
+solves: x.grp.extensions.all-sylow-cyclic.03
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.build-a-semidirect-product]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.order-30
+- grp.classification.twice-odd-with-cyclic-half
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.cyclic-numbers
+- grp.extensions.z-group-isomorphism
+- tech.build-a-semidirect-product
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The groups of order $30$ are found by Sylow counting in [[grp.classification.order-30]]. The general
+    count for three primes is Exercise 15. A direct factor is recognised from inside in the same way in
+    [[grp.classification.twice-odd-with-cyclic-half]].

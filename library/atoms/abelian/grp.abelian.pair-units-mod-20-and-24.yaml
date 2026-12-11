@@ -1,0 +1,28 @@
+id: grp.abelian.pair-units-mod-20-and-24
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two groups of units of order $8$.**
+
+  *Case 1: the units modulo $20$.* The classes prime to $20$ are $1, 3, 7, 9, 11, 13, 17, 19$. Their squares modulo $20$ are, in the same order, $1, 9, 9, 1, 1, 9, 9, 1$. So $9$, $11$ and $19$ have order $2$, and $3, 7, 13, 17$ have order $4$, each with square $9$. Multiplying all eight classes together gives $1$ modulo $20$.
+
+  *Case 2: the units modulo $24$.* The classes prime to $24$ are $1, 5, 7, 11, 13, 17, 19, 23$. Every one of them has square $1$ modulo $24$: for instance $5^2 = 25$, $7^2 = 49 = 2 \cdot 24 + 1$, $11^2 = 121 = 5 \cdot 24 + 1$. So all seven classes other than $1$ have order $2$. Multiplying all eight classes together again gives $1$ modulo $24$.
+
+  **Prompt.** Both groups are abelian of order $8$. Is either cyclic? Are they isomorphic to one another? Name a group from the list $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$ for each. Then compare the two products with the product of the units modulo $5$, which is $1 \cdot 2 \cdot 3 \cdot 4 = 24 \equiv -1$, and modulo $9$, which is $1 \cdot 2 \cdot 4 \cdot 5 \cdot 7 \cdot 8 = 2240 \equiv -1$. What decides whether the product of all the units is $1$ or $-1$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Neither group is cyclic: a cyclic group of order $8$ has four elements of order $8$, and here no element has order $8$. They are not isomorphic to one another: the equation $x^2 = 1$ has four solutions modulo $20$ and eight modulo $24$, and an isomorphism carries solutions to solutions. Of the three abelian groups of order $8$, $C_4 \times C_2$ has four solutions of $x^2 = e$ and $C_2 \times C_2 \times C_2$ has eight; so the first group is $C_4 \times C_2$ and the second is $C_2 \times C_2 \times C_2$ ([[grp.abelian.isomorphism-criterion]]). Equal order does not make two abelian groups isomorphic, and counting the solutions of $x^n = e$ does tell them apart.
+
+  In both cases the product of all the elements is the identity, although both groups have elements of order $2$. Modulo $5$ and modulo $9$ the product is $-1$, and there $-1$ is the only element of order $2$. Pairing each element with its inverse leaves the elements of order $2$ unpaired ([[grp.abelian.product-of-all-elements]]). One unpaired element survives as the product; three of them, $9 \cdot 11 \cdot 19$ modulo $20$, or seven of them, multiply to the identity. The theorem below says that this is the whole pattern.
+
+  </details>
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 126
+  last: 143
+references:
+- grp.abelian.isomorphism-criterion
+- grp.abelian.product-of-all-elements

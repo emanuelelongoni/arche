@@ -1,0 +1,32 @@
+id: x.grp.cosets.conjugation.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Suppose $g x g^{-1} = x^{-1}$. Conjugating again by $g$ and using part 2 of [[grp.cosets.conjugation-preserves-structure]]: $g^2 x g^{-2} = g x^{-1} g^{-1} = (g x g^{-1})^{-1} = x$. So $g^2$ commutes with $x$. The order of $g$ divides $|G|$ ([[grp.cosets.lagrange]]), so it is odd, say $2j + 1$. Then $g = g \cdot g^{2j+1} = (g^2)^{j+1}$ is a power of $g^2$, and so $g$ commutes with $x$ as well. Hence $x^{-1} = g x g^{-1} = x$, so $x^2 = e$. The order of $x$ divides $2$ and also divides the odd number $|G|$, so it is $1$, and $x = e$.
+
+  (b) For a class $\Gamma$ let $\Gamma^{-1}$ be the set of inverses of its elements. If $\Gamma = \operatorname{Cl}_G(x)$ then $\Gamma^{-1} = \lbrace g x^{-1} g^{-1} : g \in G \rbrace = \operatorname{Cl}_G(x^{-1})$, by part 2 of [[grp.cosets.conjugation-preserves-structure]]; so $\Gamma \mapsto \Gamma^{-1}$ maps the set of classes to itself, and doing it twice gives back $\Gamma$. A class with $\Gamma^{-1} = \Gamma$ contains, with $x$, its inverse $x^{-1}$, so $x$ is conjugate to $x^{-1}$, and by (a) $x = e$. So the only class fixed by $\Gamma \mapsto \Gamma^{-1}$ is $\lbrace e \rbrace$, and the remaining classes fall into pairs $\lbrace \Gamma, \Gamma^{-1} \rbrace$ of two distinct classes. The number of classes is $1$ plus an even number.
+
+  (c) In that group, with $a : q \mapsto 2q$ and $x : q \mapsto q + 1$, the classes are $\lbrace e \rbrace$, $\lbrace x, x^2, x^4 \rbrace$, $\lbrace x^3, x^5, x^6 \rbrace$, the seven elements $q \mapsto 2q + \beta$ and the seven elements $q \mapsto 4q + \beta$: five classes, of sizes $1, 3, 3, 7, 7$. The pairs are $\lbrace x, x^2, x^4 \rbrace$ with $\lbrace x^6, x^5, x^3 \rbrace$, and the maps with $\alpha = 2$ with those with $\alpha = 4$, since $2 \cdot 4 \equiv 1 \pmod 7$. The script computes the five classes and checks (a) in this group.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 893
+  last: 914
+solves: x.grp.cosets.conjugation.18
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]], in (b).'
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.lagrange
+- grp.foundations.even-order-involution
+- grp.permutations.conjugacy-is-cycle-type
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]], in (b).'
+  related_uses:
+  - The same pairing, on elements instead of classes, shows that a group of even order has an element
+    of order $2$ ([[grp.foundations.even-order-involution]]). In the other direction, every element of
+    $S_n$ is conjugate to its inverse (Exercise 9 for $D_n$; [[grp.permutations.conjugacy-is-cycle-type]]
+    for $S_n$).

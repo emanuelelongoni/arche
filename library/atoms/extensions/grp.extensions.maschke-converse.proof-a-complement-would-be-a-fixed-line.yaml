@@ -1,0 +1,40 @@
+id: grp.extensions.maschke-converse.proof-a-complement-would-be-a-fixed-line
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the converse of Maschke's theorem.**
+
+  *Idea.* A complement of $S$ would be a line on which the group acts by the identity. But the only fixed vectors of the regular representation are the multiples of the sum of all basis vectors, and that sum lies in $S$ exactly when $|G| = 0$ in $F$.
+
+  *$S$ is invariant of dimension $|G| - 1$.* Let $\varepsilon : F[G] \to F$ be the linear map $\varepsilon\big(\sum_g a_g e_g\big) = \sum_g a_g$, so $S = \ker \varepsilon$. For $h \in G$, $\rho(h)$ permutes the basis vectors, so it permutes the coefficients of a vector and does not change their sum: $\varepsilon(\rho(h)v) = \varepsilon(v)$ for all $v$. Hence $\rho(h)S \subseteq S$. Since $\varepsilon(e_e) = 1$, $\varepsilon$ is onto $F$, and $\dim S = |G| - 1$ by the rank formula for a linear map.
+
+  *A complement would consist of fixed vectors.* Suppose $U$ is an invariant subspace with $F[G] = S \oplus U$. Then $\dim U = 1$. Let $u \in U$ and $h \in G$. The vector $\rho(h)u - u$ lies in $U$, because $U$ is an invariant subspace, and it lies in $S$, because $\varepsilon(\rho(h)u - u) = \varepsilon(u) - \varepsilon(u) = 0$. As $S \cap U = 0$, $\rho(h)u = u$. So every vector of $U$ is a fixed vector.
+
+  *The fixed vectors.* Let $u = \sum_g a_g e_g$ be a fixed vector and $h \in G$. Then $\rho(h)u = \sum_g a_g e_{hg}$, whose coefficient at $e_h$ is $a_e$ (the term $g = e$). The coefficient of $u$ at $e_h$ is $a_h$. So $a_h = a_e$ for every $h$, and $u = a_e \cdot s$ with $s = \sum_{g \in G} e_g$. (Conversely $s$ is fixed, since $\rho(h)$ permutes the $e_g$.)
+
+  *Conclusion.* Take $u \ne 0$ in $U$. By the last two paragraphs $u = a \cdot s$ with $a \in F$, and $\varepsilon(u) = a \cdot |G| \cdot 1_F = 0$, because the characteristic $p$ of $F$ divides $|G|$. So $u \in S \cap U = 0$, contradicting $u \ne 0$. Hence $S$ has no invariant complement.
+
+  *The equivalence stated after the theorem.* If $|G|$ is invertible in $F$, [[grp.extensions.maschke]] gives complements. If not, the characteristic of $F$ is a prime dividing $|G|$, and $S$ in the finite-dimensional representation $F[G]$ has none. $\blacksquare$
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 283
+  last: 300
+cited_uses:
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]] (the regular representation). Technique: [[tech.interpret-the-fixed-points]]
+    (a fixed vector of the regular representation is a vector with all coefficients equal).'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[grp.extensions.linear-representation]] (the regular representation). Technique: [[tech.interpret-the-fixed-points]]
+    (a fixed vector of the regular representation is a vector with all coefficients equal).'
+legacy_target: grp.extensions.maschke-converse
+references:
+- grp.extensions.linear-representation
+- grp.extensions.maschke
+- tech.interpret-the-fixed-points
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]] (the regular representation). Technique: [[tech.interpret-the-fixed-points]]
+    (a fixed vector of the regular representation is a vector with all coefficients equal).'
+  packaging:
+  - Contradiction.

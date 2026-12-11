@@ -1,0 +1,25 @@
+id: x.grp.actions.colourings.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** E, B, F, A, C. Lines D and G do not belong.
+
+  E states what is to be analysed and unpacks the definition. B rewrites the condition in the form F starts from. F proves one direction, that a fixed colouring is constant on cycles; A proves the other. C draws both together and counts. Line D confuses the cycles of one element with the orbits of the whole group: the cycles of $g$ are the orbits of $\langle g \rangle$, which are usually smaller than the orbits of $G$. Line G is false: a colouring fixed by one element need not be fixed by others (in the pair, the colouring with beads $0, 2$ black is fixed by $r^2$ and not by $r$).
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 483
+  last: 506
+solves: x.grp.actions.colourings.03
+techniques: []
+references:
+- grp.actions.eg-graphs-on-four-vertices
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - None from the registry. The order is found by following which line's conclusion is the next line's
+    hypothesis.
+  related_uses:
+  - The same two-directional argument, constant on cycles exactly when fixed, describes the graphs fixed
+    by a permutation in [[grp.actions.eg-graphs-on-four-vertices]] and the strings fixed by a rotation
+    in [[x.grp.actions.fixed-point-congruence.06]].

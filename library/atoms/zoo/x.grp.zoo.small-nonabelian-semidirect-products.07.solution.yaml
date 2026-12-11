@@ -1,0 +1,31 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) No. (b) $g = (1\,6)(2\,5)(3\,4)$, the map $x \mapsto -x$. (c) The $42$ maps $x \mapsto kx + d$ of $\mathbb{Z}/7$ with $k \ne 0$.
+
+  (a) The class of $a$ in $C_7 \rtimes C_3$ is $\lbrace a, a^2, a^4 \rbrace$ (Exercise 4).
+
+  (b) Conjugating a cycle by $\sigma$ applies $\sigma$ to its entries: $\sigma a \sigma^{-1} = (\sigma(0)\,\sigma(1)\,\cdots\,\sigma(6))$. With $g(x) = -x$ this is $(0\,6\,5\,4\,3\,2\,1) = a^{-1}$.
+
+  (c) If $\sigma$ normalises $\langle a \rangle$, then $\sigma a \sigma^{-1}$ is an element of order $7$ in $\langle a \rangle$, so it is $a^k$ for some $k \in \lbrace 1, \dots, 6 \rbrace$; conversely if $\sigma a \sigma^{-1} = a^k$ then $\sigma \langle a \rangle \sigma^{-1} = \langle a^k \rangle = \langle a \rangle$. Now $\sigma a \sigma^{-1}$ sends $\sigma(x)$ to $\sigma(x + 1)$, and $a^k$ sends $y$ to $y + k$. So $\sigma a \sigma^{-1} = a^k$ exactly when $\sigma(x + 1) = \sigma(x) + k$ for all $x$, that is, by induction on $x$, $\sigma(x) = \sigma(0) + kx$. So the normaliser of $\langle a \rangle$ is the set of maps $x \mapsto kx + d$ with $k \in \lbrace 1, \dots, 6 \rbrace$ and $d \in \mathbb{Z}/7$: $6 \times 7 = 42$ permutations, the whole of $\mathrm{Aff}(\mathbb{F}_7)$. It contains $C_7 \rtimes C_3$ with index $2$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 644
+  last: 667
+solves: x.grp.zoo.small-nonabelian-semidirect-products.07
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.centraliser-of-n-cycle
+- grp.products.holomorph-of-cyclic
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The same computation for a $5$-cycle gives $F_{20}$ (Exercise 14), and for an $n$-cycle it gives the
+    holomorph of $C_n$ ([[grp.products.holomorph-of-cyclic]]). The centraliser of an $n$-cycle, the case
+    $k = 1$, is [[grp.permutations.centraliser-of-n-cycle]].

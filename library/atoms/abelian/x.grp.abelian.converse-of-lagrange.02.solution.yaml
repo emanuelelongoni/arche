@@ -1,0 +1,31 @@
+id: x.grp.abelian.converse-of-lagrange.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Seven of each.
+
+  Every element $x$ of $G = C_2 \times C_2 \times C_2$ satisfies $x^2 = e$, so each of the $7$ elements other than $e$ has order $2$ and generates its own subgroup of order $2$, and a subgroup of order $2$ has only one element other than $e$. So there are $7$ subgroups of order $2$.
+
+  A subgroup of order $4$ has no element of order $4$, so it is $\lbrace e, x, y, xy \rbrace$ for two distinct elements $x, y$ other than $e$; conversely each such set is a subgroup, because $x^2 = y^2 = e$ and $xy = yx$. Count the ordered pairs $(x, y)$ of distinct elements other than $e$ in two ways. Directly, there are $7 \times 6 = 42$. Sorted by the subgroup $\lbrace e, x, y, xy \rbrace$ they generate, each subgroup of order $4$ arises from $3 \times 2 = 6$ pairs (any two distinct elements of its three non-identity elements). So there are $42 / 6 = 7$ subgroups of order $4$.
+
+  Seen as a vector space of dimension $3$ over the field with two elements, the subgroups of order $2$ are the lines and those of order $4$ are the planes, and both number $7$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 342
+  last: 361
+solves: x.grp.abelian.converse-of-lagrange.02
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.cosets.product-formula
+- grp.pgroups.elementary-abelian
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - The number of subgroups of each order in an elementary abelian group is the number of subspaces of
+    each dimension, [[grp.pgroups.elementary-abelian]]; the same count of pairs, sorted by what they generate,
+    appears in [[grp.cosets.product-formula]].

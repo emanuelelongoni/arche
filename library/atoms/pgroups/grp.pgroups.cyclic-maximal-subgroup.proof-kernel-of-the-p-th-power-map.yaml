@@ -1,0 +1,57 @@
+id: grp.pgroups.cyclic-maximal-subgroup.proof-kernel-of-the-p-th-power-map
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the classification for odd $p$: the kernel of the $p$-th power map.**
+
+  *Idea.* For odd $p$ the group has central commutators of order $p$, so $g \mapsto g^p$ is a homomorphism. Its image is the centre, of order $p^{n-2}$, so its kernel has $p^2$ elements, and only $p$ of them lie in the cyclic subgroup. An outside element of order $p$ therefore exists without any correction by a power of $x$.
+
+  This proves only the first case of the theorem: for $p$ odd, $G \cong M_{p^n}$.
+
+  Let $p$ be odd, $G$ non-abelian of order $p^n$, $A = \langle x \rangle$ of index $p$; as in Proof A, $n \ge 3$. Choose $y_0 \notin A$ with data $(r, s)$. As in Proof A, $r \equiv 1 + kp^{n-2} \pmod{p^{n-1}}$ with $1 \le k \le p - 1$. By part 6 of [[grp.pgroups.cyclic-index-p-normal-form]],
+
+  $$G' = \langle x^{r-1} \rangle = \langle x^{kp^{n-2}} \rangle = \langle x^{p^{n-2}} \rangle, \qquad Z(G) = \lbrace x^a : a\,k\,p^{n-2} \equiv 0 \pmod{p^{n-1}} \rbrace = \langle x^p \rangle .$$
+
+  So $G'$ has order $p$ and lies in $Z(G)$ (as $n \ge 3$), and every element of $G'$ has $p$-th power $e$. These are the hypotheses of [[grp.pgroups.p-th-power-map-class-two]], whose part 2 says, $p$ being odd, that $\varphi \colon g \mapsto g^p$ is a homomorphism from $G$ to $Z(G)$. Its image contains $\varphi(x) = x^p$, a generator of $Z(G)$; so $\varphi$ is onto $Z(G)$, which has order $p^{n-2}$, and its kernel $K = \lbrace g : g^p = e \rbrace$ has order $p^n / p^{n-2} = p^2$ ([[grp.homs.first-isomorphism]]). The elements of the cyclic group $A$ with $g^p = e$ form its subgroup of order $p$ ([[grp.foundations.subgroups-of-cyclic]]). So $K \not\le A$: choose $y_1 \in K \setminus A$.
+
+  Then $(x, y_1)$ is a pair with data $(r', 0)$; again $r' \equiv 1 + k'p^{n-2}$ with $1 \le k' \le p - 1$. Choose $j$ with $jk' \equiv 1 \pmod p$ and put $y = y_1^j$. By part 5 of the normal-form theorem and the binomial computation of Step 1 of Proof A, $(x, y)$ is a pair with data $(1 + p^{n-2},\ 0)$. So $G \cong M_{p^n}$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 460
+  last: 477
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
+    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
+    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
+    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.p-th-power-map-class-two
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
+    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.units-mod-prime-power
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
+    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.pgroups.cyclic-maximal-subgroup
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.first-isomorphism
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.p-th-power-map-class-two
+- grp.pgroups.units-mod-prime-power
+annotations:
+  uses_note:
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
+    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
+    [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,33 @@
+id: x.grp.linear.psl-simple.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Order: E, C, G, D, A, F.** Lines B and H do not belong.
+
+  - (B) is false in general: $N$ need not lie in $S$. For example $N = GL_n(F)$, or the group of scalar matrices when $F$ has a scalar $a$ with $a^n \ne 1$.
+  - (H) is false in general: a scalar matrix $aI$ has determinant $a^n$, which is $1$ for every $n$-th root of unity $a$. For instance in $GL_2(\mathbb{F}_5)$ the matrix $g = \mathrm{diag}(1, -1)$ and $h$ with rows $(0, 1)$, $(-1, 0)$ have $[g, h] = -I$. The proof does not need (H): line (F) handles commutators that are scalar without being $I$.
+
+  The order is forced: (C) needs (E); (G) and (D) open the two cases of (C); (A) uses both facts of (D); (F) uses (A) for every $h$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 751
+  last: 777
+solves: x.grp.linear.psl-simple.06
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] in the form "up to scalars": the commutator is controlled only
+    modulo the centre, and line (F) is what turns that into an equality.'
+references:
+- grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness
+- grp.linear.projective-groups-centreless
+- grp.zoo.s5-normal-subgroups-and-subgroups
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] in the form "up to scalars": the commutator is controlled only modulo
+    the centre, and line (F) is what turns that into an equality.'
+  related_uses:
+  - This is statement 2 in [[grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness]];
+    line (F) is the statement $(\ast)$ of [[grp.linear.projective-groups-centreless]]; intersecting a
+    normal subgroup with a subgroup whose normal subgroups are known is also the method of [[grp.zoo.s5-normal-subgroups-and-subgroups]].

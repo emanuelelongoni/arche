@@ -1,0 +1,43 @@
+id: grp.pgroups.maximal-subgroup-count.proof-hyperplanes-of-the-frattini-quotient
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the count: maximal subgroups are preimages of hyperplanes.**
+
+  *Idea.* Every maximal subgroup contains $\Phi(G)$, so the correspondence theorem matches maximal subgroups with subgroups of index $p$ of $V$, which are hyperplanes; then count hyperplanes.
+
+  If $d = 0$, then $G = \Phi(G)$, so $G = \lbrace e \rbrace$, which has no maximal subgroup, and $(p^0 - 1)/(p - 1) = 0$. Let $d \ge 1$, so $G \ne \lbrace e \rbrace$, and write $\Phi = \Phi(G)$. Every maximal subgroup $M$ contains $\Phi$ by the definition of $\Phi$. The correspondence theorem ([[grp.homs.correspondence]]) gives a bijection $K \mapsto K/\Phi$ from the subgroups of $G$ containing $\Phi$ to the subgroups of $V$, with $[G : K] = [V : K/\Phi]$ and inverse the preimage under $\pi$. By part 2 of [[grp.pgroups.maximal-subgroups]], the maximal subgroups of $G$ are exactly the subgroups of index $p$; all of them contain $\Phi$; so the bijection matches them with the subgroups of index $p$ of $V$, which are the hyperplanes. The hyperplanes of $V \cong C_p^d$ are its subgroups of order $p^{d-1}$, and by [[grp.pgroups.elementary-abelian-subgroup-count]] with $k = d - 1$ their number is
+
+  $$\prod_{i=0}^{d-2} \frac{p^{d-i} - 1}{p^{d-1-i} - 1} = \frac{(p^d - 1)(p^{d-1} - 1) \cdots (p^2 - 1)}{(p^{d-1} - 1)(p^{d-2} - 1) \cdots (p - 1)} = \frac{p^d - 1}{p - 1} ,$$
+
+  since all the factors but the first in the numerator and the last in the denominator cancel. Finally $(p^d - 1)/(p - 1) = 1 + p + \cdots + p^{d-1}$, which is $1$ plus a multiple of $p$ when $d \ge 1$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 290
+  last: 303
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.frattini-of-p-group]].'
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.frattini-of-p-group]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.frattini-of-p-group]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.frattini-of-p-group]].'
+legacy_target: grp.pgroups.maximal-subgroup-count
+references:
+- grp.homs.correspondence
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.frattini-of-p-group]].'
+  packaging:
+  - 'Direct: a bijection, then a count.'

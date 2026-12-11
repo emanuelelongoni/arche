@@ -1,0 +1,44 @@
+id: x.grp.extensions.representations-and-maschke.17.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $V = \mathbb{F}_p[G]$ and $s = \sum_{g \in G} e_g$.
+
+  *The fixed vectors are the multiples of $s$.* This is the third paragraph of the proof of [[grp.extensions.maschke-converse]], which uses nothing about the field: if $u = \sum_g a_ge_g$ is fixed, comparing the coefficients of $e_h$ in $\rho(h)u$ and in $u$ gives $a_h = a_e$ for every $h$.
+
+  *Every non-zero invariant subspace contains $s$.* Let $U \ne 0$ be invariant. Then $U$ is a non-zero finite-dimensional representation of the $p$-group $G$ over $\mathbb{F}_p$, so by Exercise 5(a) it contains a non-zero fixed vector, which is $as$ with $a \ne 0$. Hence $s \in U$.
+
+  *No complements.* Let $W$ be invariant with $0 \ne W \ne V$, and suppose $U$ is an invariant subspace with $V = W \oplus U$. Then $U \ne 0$ because $W \ne V$. So $s \in W$ and $s \in U$, and $s \in W \cap U = 0$. But $s \ne 0$, a contradiction.
+
+  *The two consequences.* The line $\mathbb{F}_ps$ is invariant, non-zero, and not all of $V$ because $\dim V = p^n \ge 2$; so $V$ is reducible. If $V = U_1 \oplus U_2$ with both $U_i$ invariant and non-zero, then $U_1 \ne V$, and $U_1$ would be an invariant subspace other than $0$ and $V$ with an invariant complement. $\blacksquare$
+
+  So over $\mathbb{F}_p$ the regular representation of a $p$-group fails Maschke's conclusion as badly as possible: it is reducible, yet no invariant subspace splits off.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 881
+  last: 904
+solves: x.grp.extensions.representations-and-maschke.17
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]],
+    for the fixed vectors of the regular representation.'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]],
+    for the fixed vectors of the regular representation.'
+references:
+- grp.extensions.eg-regular-representation-of-c3-over-three-fields
+- grp.extensions.maschke-converse
+- grp.pgroups.normal-meets-centre
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]], for the
+    fixed vectors of the regular representation.'
+  related_uses:
+  - '[[grp.extensions.eg-regular-representation-of-c3-over-three-fields]], where the invariant subspaces
+    of $\mathbb{F}_3[C_3]$ form a chain; [[grp.extensions.maschke-converse]], which shows one subspace
+    without a complement for every group of order divisible by $p$. The group-theoretic relative is that
+    a non-trivial normal subgroup of a $p$-group meets the centre ([[grp.pgroups.normal-meets-centre]]):
+    there too every non-zero invariant object contains a fixed element.'

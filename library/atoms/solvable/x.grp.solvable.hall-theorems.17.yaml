@@ -1,0 +1,31 @@
+id: x.grp.solvable.hall-theorems.17
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 17.** Fix a set of primes $\pi$. For a finite solvable group $G$ of order $n$, consider the statement
+
+  $$(\star)_G \qquad G \text{ has a Hall } \pi\text{-subgroup } H \text{ such that every } \pi\text{-subgroup of } G \text{ lies in a conjugate of } H.$$
+
+  The lines below, shuffled, form a proof of $(\star)_G$ by strong induction on $n$. Two do not belong. Put the others in order. Then explain why $(\star)_G$ gives existence, conjugacy and containment of Hall $\pi$-subgroups at once.
+
+  (a) Put $J = KM$. Since $M \le J \le MH$, Dedekind's law gives $J = M(H \cap J)$; so $H \cap J$ and $K$ are complements of $M$ in $J$, and both are Hall $\pi$-subgroups of $J$.
+  (b) If $p \notin \pi$, then $M$ lies in every Hall $\pi$-subgroup of $G$, so $H/M$ is a Hall $\pi$-subgroup of $G/M$.
+  (c) Let $K$ be a $\pi$-subgroup of $G$. Its image $KM/M$ is a $\pi$-subgroup of $G/M$, so it lies in some $gLg^{-1}/M$; replacing $K$ by $g^{-1}Kg$, which does not affect the claim, we may assume $KM \le L$.
+  (d) If $J \ne G$, the induction hypothesis gives a Hall $\pi$-subgroup $H_J$ of $J$ such that $K$ and $H \cap J$ lie in $J$-conjugates of $H_J$; having the order of $H_J$, they are $J$-conjugates of $H_J$, so $K$ is conjugate to $H \cap J \le H$.
+  (e) If $n = 1$, take $H = 1$. Otherwise let $M$ be a minimal normal subgroup of $G$, elementary abelian of order $p^m$.
+  (f) Otherwise $p \notin \pi$. If moreover $L \ne G$: by the induction hypothesis $L$ has a Hall $\pi$-subgroup $H$ such that every $\pi$-subgroup of $L$ lies in an $L$-conjugate of $H$; $H$ has order $|L|_\pi = n_\pi$, and $K \le L$.
+  (g) Since $KM = HM$, we get $K = H$.
+  (h) If $p \in \pi$: $|L| = n_\pi$, so $H = L$ is a Hall $\pi$-subgroup of $G$, and $K \le KM \le L$.
+  (i) By the induction hypothesis, $G/M$ has a Hall $\pi$-subgroup $L/M$ such that every $\pi$-subgroup of $G/M$ lies in a conjugate of $L/M$.
+  (j) Otherwise $J = G$; then $K$ and $H$ are complements of $M$ in $G$, and they are conjugate by the Schur–Zassenhaus theorem.
+  (k) Still with $p \notin \pi$, suppose now that $L = G$: $M$ is an abelian normal Hall subgroup of $G$; let $H$ be a complement of $M$, of order $n/p^m = n_\pi$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 851
+  last: 884
+task:
+  level: 3
+  marking: rule
+  form: order-lines
+references: []

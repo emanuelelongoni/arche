@@ -1,0 +1,32 @@
+id: x.grp.free.nielsen-schreier.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  False. The first half is true: the three words have exponent sums $0, 1, 2$, so they lie in the three different cosets. But $T$ is not closed under prefixes, since the prefix $a$ of $ab$ is missing, so the theorem on the Schreier basis does not apply; and its conclusion fails. The representatives of words with exponent sum $0, 1, 2$ modulo $3$ are $\epsilon$, $b$, $ab$, and
+
+  $$\gamma(\epsilon, a) = ab^{-1}, \quad \gamma(\epsilon, b) = e, \quad \gamma(b, a) = ba\,(ab)^{-1} = bab^{-1}a^{-1}, \quad \gamma(b, b) = b^2 (ab)^{-1} = ba^{-1},$$
+
+  $$\gamma(ab, a) = aba, \qquad \gamma(ab, b) = ab^2 .$$
+
+  There are five elements other than $e$, and two of them are inverse to each other: $\gamma(\epsilon, a)\,\gamma(b, b) = ab^{-1} \cdot ba^{-1} = e$. A free basis does not contain an element together with its inverse, since that is a non-empty reduced word of length $2$ with value $e$. (Also: $K$ is free of rank $4$ by [[grp.free.eg-kernel-onto-c3]], and all free bases of a free group have the same number of elements by [[grp.free.rank]], so five different elements cannot be a free basis.)
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 677
+  last: 696
+solves: x.grp.free.nielsen-schreier.02
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]] for the computation; the verdict comes from exhibiting
+    a relation.'
+references:
+- grp.free.eg-kernel-onto-c3
+- grp.free.false-any-transversal-gives-a-basis
+- grp.free.false-generating-set-of-free-group-is-a-basis
+- grp.free.rank
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]] for the computation; the verdict comes from exhibiting a relation.'
+  related_uses:
+  - '[[grp.free.false-any-transversal-gives-a-basis]]; [[grp.free.false-generating-set-of-free-group-is-a-basis]].'

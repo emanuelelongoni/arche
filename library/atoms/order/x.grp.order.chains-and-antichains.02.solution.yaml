@@ -1,0 +1,33 @@
+id: x.grp.order.chains-and-antichains.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) $M$ is non-empty by hypothesis. Let $m, m' \in M$ be comparable, say $m \le m'$. Since $m$ is maximal, nothing lies strictly above it, so $m \le m'$ forces $m = m'$. So two distinct elements of $M$ are incomparable, and $M$ is an antichain. The same argument, dualised, shows that the minimal elements form an antichain when there are any.
+
+  (b) In the divisors of $12$, $\lbrace 2, 3 \rbrace$ is an antichain and neither $2$ nor $3$ is maximal, since both divide $6$.
+
+  (c) Let $C$ be a maximal chain of the finite poset $P$. It is a finite non-empty total order, so it has a greatest element $c$ ([[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]]). If some $y \in P$ had $c < y$, then every element of $C$ would lie below $y$, so $C \cup \lbrace y \rbrace$ would be a chain strictly containing $C$, against maximality. So $c \in M$.
+
+  $M$ is a maximal antichain: for any $x \in P \setminus M$, some maximal element $m$ lies above $x$ by [[grp.order.finite-poset-has-maximal]], so $x$ is comparable with $m \in M$ and cannot be added to $M$.
+
+  Compare [[grp.order.false-maximal-antichain-meets-chains]]: there $\lbrace a, d \rbrace$ is a maximal antichain that misses a maximal chain. So (c) is a property of the particular antichain $M$, not of maximal antichains in general. In an infinite poset with a maximal element, both halves of (c) can fail. Let $P = \mathbb{Z} \sqcup \lbrace \ast \rbrace$, the disjoint sum of $\mathbb{Z}$ in its usual order and one further point $\ast$ ([[grp.order.disjoint-and-ordinal-sum]]). Then $\ast$ is maximal, and it is the only maximal element, since every integer $n$ lies below $n + 1$; so $M = \lbrace \ast \rbrace$. The chain $\mathbb{Z}$ is maximal, since $\ast$ is incomparable with its elements, and it contains no element of $M$. And $M$ is not a maximal antichain, since $\lbrace \ast, 0 \rbrace$ is an antichain strictly containing it.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 495
+  last: 520
+solves: x.grp.order.chains-and-antichains.02
+techniques: []
+references:
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.false-maximal-antichain-meets-chains
+- grp.order.finite-poset-has-maximal
+- grp.order.height-and-levels
+- grp.order.maximal-and-greatest
+annotations:
+  technique_note:
+  - None from the registry. Part (a) reads off the definition of maximal; part (c) adds an element to
+    a chain and uses maximality of the chain.
+  related_uses:
+  - Proof B of [[grp.order.height-and-levels]] peels off $M$ as its first antichain; the maximal subgroups
+    of a group form an antichain of subgroups for the same reason, and so do its minimal normal subgroups.

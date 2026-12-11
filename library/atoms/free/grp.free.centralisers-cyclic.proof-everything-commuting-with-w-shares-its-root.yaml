@@ -1,0 +1,43 @@
+id: grp.free.centralisers-cyclic.proof-everything-commuting-with-w-shares-its-root
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that centralisers are cyclic: everything commuting with $g$ shares its root.**
+
+  *Idea.* An element commuting with $g$ is, together with $g$, a power of one element $t$; the root of $t$ is then a root of $g$, so it is $r$ or $r^{-1}$.
+
+  Let $g = r^k$ with $r$ the root and $k \ge 1$. Every power of $r$ commutes with $r^k$, so $\langle r \rangle \subseteq C_F(g)$. Conversely let $h \in C_F(g)$ with $h \ne e$ (and $e \in \langle r \rangle$). By [[grp.free.commuting-elements]] there are $t \in F$ and integers $i, j$ with $h = t^i$ and $g = t^j$; since $g \ne e$, $t \ne e$ and $j \ne 0$. Let $s$ be the root of $t$ and $m$ its exponent, so $g = s^{mj}$. If $j > 0$, $g$ is the $(mj)$-th power of $s$, which is not a proper power, so $s = r$ by the uniqueness of roots ([[grp.free.roots-in-free-groups]]). If $j < 0$, $g = (s^{-1})^{m|j|}$, and $s^{-1}$ is not a proper power (if $s^{-1} = x^l$ with $l \ge 2$ then $s = (x^{-1})^l$), so $s^{-1} = r$. Either way $h = t^i = s^{mi}$ is a power of $r$. So $C_F(g) = \langle r \rangle$. Since $r \ne e$ has infinite order ([[grp.free.free-groups-torsion-free]]), $\langle r \rangle$ is infinite cyclic, isomorphic to $\mathbb{Z}$ by $i \mapsto r^i$ ([[grp.foundations.cyclic-classification]]).
+
+  *Consequence 1.* Let $u, v \ne e$ commute, and let $r_v$ be the root of $v$. Then $u \in C_F(v) = \langle r_v \rangle$, say $u = r_v^i$ with $i \ne 0$. If $i > 0$ the root of $u$ is $r_v$, by uniqueness; if $i < 0$ then $u = (r_v^{-1})^{|i|}$ and $r_v^{-1}$ is not a proper power, so the root of $u$ is $r_v^{-1}$. Conversely, if the roots are $s$ and $s^{\pm 1}$, both $u$ and $v$ lie in the abelian group $\langle s \rangle$.
+
+  *Consequence 2.* Commuting is reflexive and symmetric. If $u, v, w \ne e$, $uv = vu$ and $vw = wv$, then $u$ and $w$ both lie in $C_F(v)$, which is cyclic and so abelian; hence $uw = wu$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 326
+  last: 339
+cited_uses:
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]],
+    [[grp.foundations.cyclic-classification]].'
+- atom: grp.free.commuting-elements
+  citation: '[[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]],
+    [[grp.foundations.cyclic-classification]].'
+- atom: grp.free.free-groups-torsion-free
+  citation: '[[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]],
+    [[grp.foundations.cyclic-classification]].'
+- atom: grp.free.roots-in-free-groups
+  citation: '[[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]],
+    [[grp.foundations.cyclic-classification]].'
+legacy_target: grp.free.centralisers-cyclic
+references:
+- grp.foundations.cyclic-classification
+- grp.free.commuting-elements
+- grp.free.free-groups-torsion-free
+- grp.free.roots-in-free-groups
+annotations:
+  uses_note:
+  - '[[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]],
+    [[grp.foundations.cyclic-classification]].'
+  packaging:
+  - Direct.

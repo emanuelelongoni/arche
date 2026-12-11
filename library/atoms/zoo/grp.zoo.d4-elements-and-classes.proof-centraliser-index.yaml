@@ -1,0 +1,32 @@
+id: grp.zoo.d4-elements-and-classes.proof-centraliser-index
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the class sizes and the centre: centralisers and the class equation.**
+
+  *Idea.* The size of a class is the index of a centraliser, and the centre of a non-abelian group of order $8$ cannot have order $4$, because the central quotient would then be cyclic.
+
+  Let $D_4$ act on itself by conjugation; the orbit of $x$ is its class and the stabiliser is the centraliser $C(x)$, so $|\text{class of } x| = 8 / |C(x)|$ ([[grp.actions.orbit-stabiliser-finite-count]]). $D_4$ is not abelian ($rs = (1\,3)$, $sr = (2\,4)$), so the centre $Z(D_4)$ is a proper subgroup and $D_4 / Z(D_4)$ is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]). If $|Z(D_4)| = 4$ the quotient would have order $2$, hence be cyclic; so $|Z(D_4)| \in \lbrace 1, 2 \rbrace$. Since $r^2$ commutes with $r$ and with $s$ ($s r^2 s^{-1} = r^{-2} = r^2$), it is central, so $Z(D_4) = \lbrace e, r^2 \rbrace$. For $x \notin Z(D_4)$, $C(x)$ is a proper subgroup containing $\langle x \rangle$ and $Z(D_4)$; if $x$ is a reflection these are two different subgroups of order $2$, so $C(x)$ has at least $3$ elements and, by Lagrange's theorem, order at least $4$; and if $x = r^{\pm 1}$ then $|C(x)| \ge |\langle x \rangle| = 4$. So every non-central element has a centraliser of order $4$ and a class of size $2$. With $6$ non-central elements, that is three classes of size $2$. Which elements pair up is read off from $s r s^{-1} = r^{-1}$ and $r s r^{-1} = r^2 s$, $r (rs) r^{-1} = r^3 s$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 287
+  last: 298
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]].'
+legacy_target: grp.zoo.d4-elements-and-classes
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; a count of orbit sizes.

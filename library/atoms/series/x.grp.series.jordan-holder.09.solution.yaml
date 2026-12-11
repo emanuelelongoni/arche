@@ -1,0 +1,38 @@
+id: x.grp.series.jordan-holder.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $G = H_0 > H_1 > \cdots > H_m = 1$ be a composition series, and $N = H_1$. As $G \ne 1$, $m \ge 1$; and $m \ne 1$, since $G > 1$ would make $G$ simple, while $M$ is a normal subgroup of $G$ other than $1$ and $G$. So $N \ne 1$ and $N$ is a maximal normal subgroup of $G$ ($G/N$ is simple), and so is $M$.
+
+  *If $N = M$:* $M$ is simple (it is $M/1$), so its only composition series is $M > 1$: the term after $M$ is a normal subgroup $K \ne M$ with $M/K$ simple, so $K = 1$. So the series is $G > M > 1$.
+
+  *If $N \ne M$:* by the diamond lemma [[grp.series.two-maximal-normal-subgroups]], $D = M \cap N$ is a maximal normal subgroup of $M$. $M$ is simple, so its only maximal normal subgroup is $1$, and $D = 1$. Then the lemma gives $N = N/D \cong G/M$ and $M = M/D \cong G/N$. So $N$ is simple, its only composition series is $N > 1$, and the series is $G > N > 1$, with factors $G/N \cong M$ and $N \cong G/M$: those of $G > M > 1$ in the other order.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 694
+  last: 711
+solves: x.grp.series.jordan-holder.09
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.take-a-maximal-normal-subgroup]]: the second terms $M$ and $N$ of the two series are
+    maximal normal subgroups. [[tech.slide-across-the-diamond]]: the two sides of the diamond with $D
+    = 1$.'
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.take-a-maximal-normal-subgroup]]: the second terms $M$ and $N$ of the two series are
+    maximal normal subgroups. [[tech.slide-across-the-diamond]]: the two sides of the diamond with $D
+    = 1$.'
+references:
+- grp.series.eg-composition-factors-of-standard-groups
+- grp.series.eg-diamonds-in-d4-and-c6
+- grp.series.two-maximal-normal-subgroups
+- tech.slide-across-the-diamond
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-normal-subgroup]]: the second terms $M$ and $N$ of the two series are maximal
+    normal subgroups. [[tech.slide-across-the-diamond]]: the two sides of the diamond with $D = 1$.'
+  related_uses:
+  - '[[grp.series.eg-diamonds-in-d4-and-c6]] for $C_6$; this is the induction step of Proof B when $n
+    = 2$; [[grp.series.eg-composition-factors-of-standard-groups]] for $C_2 \times A_5$, where both orders
+    occur.'

@@ -1,0 +1,33 @@
+id: grp.cosets.index-two-meets-subgroup.proof-restrict-the-parity-map
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: restrict the parity map.**
+
+  *Idea.* The parity map of $H$, restricted to $K$, is a homomorphism from $K$ to $\lbrace 1, -1 \rbrace$ with kernel $K \cap H$; it is onto exactly when $K \not\subseteq H$.
+
+  Let $\varepsilon_H$ be the parity map of $H$ ([[grp.cosets.index-two-parity]], part 4) and let $\psi$ be its restriction to $K$. A restriction of a homomorphism to a subgroup is a homomorphism, and $\ker \psi = \lbrace k \in K : \varepsilon_H(k) = 1 \rbrace = K \cap H$. If $K \subseteq H$, $\psi$ is constant and we are in case (a). If not, $\psi$ takes the value $-1$, so it is onto $\lbrace 1, -1 \rbrace$, and by part 5 of the parity rule, applied to the group $K$, its kernel $K \cap H$ has index $2$ in $K$: case (b). The two cases exclude each other, since in case (a) the index $[K : K \cap H]$ is $1$.
+
+  *The claims of case (b).* $K \cap H = \ker \psi$ is normal in $K$: for $x \in K$ and $y \in \ker \psi$, $\psi(x y x^{-1}) = \psi(x)\psi(y)\psi(x)^{-1} = \psi(x)\psi(x)^{-1} = 1$, so $x y x^{-1} \in \ker \psi$. Fix $k \in K \setminus H$. For $k' \in K \setminus H$, $\psi(k^{-1} k') = \psi(k)^{-1} \psi(k') = (-1)(-1) = 1$, so $k^{-1} k' \in K \cap H$ and $k' \in k(K \cap H)$; conversely $\psi(kx) = -1$ for $x \in K \cap H$. So $K \setminus H = k(K \cap H)$. For $g \notin H$, $\varepsilon_H(k^{-1} g) = (-1)(-1) = 1$, so $g \in kH$; hence $KH \supseteq H \cup kH = G$. In the same way $\varepsilon_H(g k^{-1}) = 1$ gives $g \in Hk$, and $HK \supseteq H \cup Hk = G$. The finite form follows from Lagrange's theorem in $K$, as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 341
+  last: 352
+cited_uses:
+- atom: grp.cosets.index-two-parity
+  citation: '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.index-two-meets-subgroup
+references:
+- grp.cosets.index-two-parity
+- grp.cosets.lagrange
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, with a case split.

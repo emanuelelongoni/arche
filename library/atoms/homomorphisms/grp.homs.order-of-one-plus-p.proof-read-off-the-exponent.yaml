@@ -1,0 +1,33 @@
+id: grp.homs.order-of-one-plus-p.proof-read-off-the-exponent
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on orders: read the order off the exact power.**
+
+  *Idea.* By the lemma, $x^{p^{e-j}}$ is $1$ modulo $p^e$ and $x^{p^{e-j-1}}$ is not. The order divides a power of $p$, so it is a power of $p$, and these two facts pin it down.
+
+  The class of $x$ is a unit modulo $p^e$, because $x \equiv 1 \pmod p$. By [[grp.homs.powers-near-one]] with $k = e - j$, $x^{p^{e-j}} = 1 + p^e u_{e-j} \equiv 1 \pmod{p^e}$. So the order of $x$ divides $p^{e-j}$ ([[grp.foundations.order-of-element]]), and the divisors of $p^{e-j}$ are the powers $p^i$ with $0 \le i \le e - j$, so the order is $p^i$ for one such $i$. If $e = j$ the order is $p^0 = 1$. If $e > j$, suppose $i \le e - j - 1$. Then $x^{p^{e-j-1}} = (x^{p^i})^{p^{e-j-1-i}} \equiv 1 \pmod{p^e}$. But by the lemma with $k = e - j - 1$, $x^{p^{e-j-1}} = 1 + p^{e-1} u_{e-j-1}$ with $p \nmid u_{e-j-1}$, and $p^e$ does not divide $p^{e-1} u_{e-j-1}$. This contradiction shows $i = e - j$.
+
+  For 1, take $j = 1$, $u = 1$, $p$ odd: $1 + p$ has order $p^{e-1}$ modulo $p^e$. For 2, take $p = 2$, $j = 2$, $u = 1$: $5$ has order $2^{e-2}$ modulo $2^e$. $\blacksquare$
+
+
+  No proof by a different idea is given here: every proof known to the writer of this lesson, including those through the $p$-adic logarithm, passes through the same binomial estimate.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 284
+  last: 297
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.powers-near-one]], [[grp.foundations.order-of-element]].'
+- atom: grp.homs.powers-near-one
+  citation: '[[grp.homs.powers-near-one]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.homs.order-of-one-plus-p
+references:
+- grp.foundations.order-of-element
+- grp.homs.powers-near-one
+annotations:
+  uses_note:
+  - '[[grp.homs.powers-near-one]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct, with one step by contradiction.

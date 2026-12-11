@@ -1,0 +1,36 @@
+id: x.grp.products.direct-product.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Write $X^{(0)} = X$ and $X^{(k+1)} = (X^{(k)})'$ for the derived series of a group $X$. A group is solvable exactly when some term of its derived series is trivial ([[grp.solvable.solvable-group]]).
+
+  *Claim.* $(G \times H)^{(k)} = G^{(k)} \times H^{(k)}$ for every $k \ge 0$. By induction on $k$: for $k = 0$ both sides are $G \times H$. If the claim holds for $k$, then
+
+  $$(G \times H)^{(k+1)} = \big(G^{(k)} \times H^{(k)}\big)' = \big(G^{(k)}\big)' \times \big(H^{(k)}\big)' = G^{(k+1)} \times H^{(k+1)},$$
+
+  by part 4 of [[grp.products.centre-of-product]], applied to the groups $G^{(k)}$ and $H^{(k)}$.
+
+  *If.* Suppose $G^{(i)} = 1$ and $H^{(j)} = 1$, and let $k$ be the larger of $i$ and $j$. Each term of a derived series lies inside the one before, so $G^{(k)} = 1$ and $H^{(k)} = 1$, and $(G \times H)^{(k)} = 1 \times 1$ is trivial.
+
+  *Only if.* If $(G \times H)^{(k)} = G^{(k)} \times H^{(k)}$ is trivial then, since a product of two non-empty sets has one element only when each has one, $G^{(k)} = 1$ and $H^{(k)} = 1$. $\blacksquare$
+
+  The same coordinatewise argument, with the lower central series in place of the derived series, shows that $G \times H$ is nilpotent exactly when $G$ and $H$ are; it needs the commutator of two subgroups of a product to be computed entry by entry, which holds by the same calculation as part 4.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 911
+  last: 936
+solves: x.grp.products.direct-product.15
+techniques: []
+references:
+- grp.nilpotent.closure-properties
+- grp.products.centre-of-product
+- grp.solvable.closure-properties
+- grp.solvable.solvable-group
+annotations:
+  technique_note:
+  - None from the registry. The solution proves a formula for every term of a series by induction, using
+    the formula for the derived subgroup of a product at each step.
+  related_uses:
+  - Closure of solvable groups under products, subgroups, quotients and extensions is [[grp.solvable.closure-properties]];
+    the nilpotent version is in [[grp.nilpotent.closure-properties]].

@@ -1,0 +1,46 @@
+id: grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 2 (the order is $p^{1+2n}$): a maximal abelian subgroup sits exactly half way.**
+
+  *Idea.* Take an abelian subgroup $A$ that is as large as possible. Commutation pairs $G/A$ with $A/Z$, and each of the two embeds in the group of homomorphisms from the other to $Z$. A vector space and its space of functionals have the same size, so $|G/A| = |A/Z|$.
+
+  This proof does not use the form $f$, parts 1 and 3, or Proof A.
+
+  Let $A$ be an abelian subgroup of $G$ such that no abelian subgroup contains it strictly; one exists because $G$ is finite. Put $Z = Z(G)$.
+
+  *Step 1: $Z \le A$ and $C_G(A) = A$.* If $g \in C_G(A)$, then $\langle A, g \rangle$ is abelian, since its generators commute with one another; by maximality $g \in A$. So $C_G(A) \le A$, and $A \le C_G(A)$ because $A$ is abelian. Also $Z \le C_G(A) = A$.
+
+  *Step 2: two quotients that are vector spaces.* $A/Z$ is a subgroup of the elementary abelian group $G/Z$. Since $G' = Z \le A$, $A$ is normal in $G$ and $G/A$ is a quotient of $G/Z$, so it is elementary abelian too. For an elementary abelian group $E$ of order $p^k$, the homomorphisms $E \to Z$ are the linear maps from a $k$-dimensional space to a $1$-dimensional one ([[grp.pgroups.elementary-abelian]]); a linear map is fixed by the images of a basis, which may be chosen freely, so there are $p^k = |E|$ of them.
+
+  *Step 3: $G/A$ embeds in the homomorphisms $A/Z \to Z$.* For $g \in G$ define $\psi_g : A/Z \to Z$ by $\psi_g(aZ) = [a, g]$. It is well defined, because $[az', g] = [a, g][z', g] = [a, g]$ for $z' \in Z$, and it is a homomorphism, because $[aa', g] = [a, g][a', g]$ ([[grp.pgroups.class-two-identities]], part 2). Since $[a, gh] = [a, g][a, h]$, we have $\psi_{gh} = \psi_g \psi_h$ (the product of functions with values in the abelian group $Z$), so $g \mapsto \psi_g$ is a homomorphism from $G$ to the group of homomorphisms $A/Z \to Z$. Its kernel is the set of $g$ commuting with every $a \in A$, which is $C_G(A) = A$. So $|G/A|$ is at most the number of homomorphisms $A/Z \to Z$, which is $|A/Z|$ by Step 2.
+
+  *Step 4: $A/Z$ embeds in the homomorphisms $G/A \to Z$.* For $a \in A$ define $\chi_a : G/A \to Z$ by $\chi_a(gA) = [a, g]$. It is well defined because $[a, ga'] = [a, g][a, a'] = [a, g]$ for $a' \in A$, as $A$ is abelian; it is a homomorphism, and $a \mapsto \chi_a$ is a homomorphism, as in Step 3. Its kernel is the set of $a \in A$ commuting with every $g \in G$, which is $A \cap Z = Z$. So $|A/Z| \le |G/A|$.
+
+  *Step 5.* So $|G/A| = |A/Z| = p^n$ for some $n \ge 0$, and $|G| = |Z| \cdot |A/Z| \cdot |G/A| = p^{1+2n}$. If $n = 0$ then $G = Z$ would be abelian; so $n \ge 1$. $\blacksquare$
+
+  The proof also shows that every maximal abelian subgroup of $G$ has order $p \cdot p^n = p^{n+1}$, which is part of [[grp.pgroups.extraspecial-classes]].
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 331
+  last: 356
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.pgroups.extraspecial-symplectic-form
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.class-two-identities
+- grp.pgroups.elementary-abelian
+- grp.pgroups.extraspecial-classes
+annotations:
+  uses_note:
+  - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct; two inequalities that force an equality.

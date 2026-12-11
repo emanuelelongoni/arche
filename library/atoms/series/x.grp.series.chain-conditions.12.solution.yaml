@@ -1,0 +1,33 @@
+id: x.grp.series.chain-conditions.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $[0, \tfrac12]$, $\ [0, -1]$, $\ [3, 14]$. (b) $6$. (c) $4$. (d) $45$.
+
+  (a) $a^{-1}ba(x) = \tfrac12(2x + 1) = x + \tfrac12$. For the second, apply the maps from the right: $a^{-1}(x) = x/2$, then $b^{-1}$ gives $x/2 - 1$, then $a$ gives $x - 2$, then $b$ gives $x - 1$. For the third, $ab(x) = 2(x + 1) = 2x + 2$, so $ab = [1, 2]$; by the composition rule $[1, 2]^2 = [2, 2 \cdot 2 + 2] = [2, 6]$ and $[1, 2]^3 = [1, 2] \circ [2, 6] = [3, 2 \cdot 6 + 2] = [3, 14]$.
+
+  (b) By point 4 of the example, the normal subgroups of $G$ inside $A$ are $1$ and the $\tau_{mR}$ with $m$ odd, and $\tau_{45R} \le \tau_{mR}$ exactly when $m \mid 45$. The divisors of $45$ are $1, 3, 5, 9, 15, 45$, all odd: six subgroups. ($m = 1$ gives $A$ itself.)
+
+  (c) A strictly increasing sequence is $\tau_{m_1 R} < \tau_{m_2 R} < \cdots$ with $m_1 = 45$, each $m_{i+1}$ a proper divisor of $m_i$, ending at $m = 1$. $45 = 3^2 \cdot 5$ has three prime factors with multiplicity, so there are at most $3$ steps and $4$ terms; $45, 15, 5, 1$ reaches this.
+
+  (d) The index is that of $45R$ in $R$. The map $\mathbb{Z} \to R/45R$, $c \mapsto c + 45R$, is surjective: given $c/2^n \in R$, choose an integer $u$ with $2^n u \equiv 1 \pmod{45}$, which exists because $2$ is coprime to $45$; then $c/2^n - cu = c(1 - 2^n u)/2^n \in 45R$. Its kernel is $\mathbb{Z} \cap 45R = 45\mathbb{Z}$, by point 4 (the integers in $mR$ are $m\mathbb{Z}$ for $m$ odd). So $R/45R \cong \mathbb{Z}/45\mathbb{Z}$ and the index is $45$.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 814
+  last: 840
+solves: x.grp.series.chain-conditions.12
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (d). Parts (a) to (c) compute with the composition
+    rule and the list of point 4.'
+references:
+- grp.zoo.affine-group-of-fp
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]] in (d). Parts (a) to (c) compute with the composition
+    rule and the list of point 4.'
+  related_uses:
+  - '[[grp.zoo.affine-group-of-fp]] has the same composition rule with $\mathbb{F}_p$ in place of $\mathbb{Z}[\tfrac12]$;
+    Exercise 2 is (b) and (c) in $\mathbb{Z}$.'

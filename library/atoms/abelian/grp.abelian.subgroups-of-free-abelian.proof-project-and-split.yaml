@@ -1,0 +1,52 @@
+id: grp.abelian.subgroups-of-free-abelian.proof-project-and-split
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the subgroup theorem: project onto the last coordinate and split.**
+
+  *Idea.* Work in $\mathbb{Z}^n$. The last coordinates of elements of $H$ form $d\mathbb{Z}$; the vectors of $H$ with last coordinate $0$ form a subgroup of a copy of $\mathbb{Z}^{n-1}$, free by induction; and the surjection of $H$ onto $d\mathbb{Z}$ splits, which puts the two pieces together as a direct sum.
+
+  *Reduction to $\mathbb{Z}^n$.* Let $\theta : \mathbb{Z}^n \to F$ be an isomorphism, which exists by [[grp.abelian.rank-of-free-abelian]]. If $\theta^{-1}(H)$ has a basis of $k$ elements, then $\theta$ carries it to a basis of $H$ with $k$ elements, since an isomorphism carries sums to sums and relations to relations. So it suffices to prove: *for every $n \ge 0$, every subgroup of $\mathbb{Z}^n$ has a basis with at most $n$ elements.* We prove this by induction on $n$.
+
+  *Base case.* For $n = 0$, $\mathbb{Z}^0 = \lbrace 0 \rbrace$, and its only subgroup has the empty basis.
+
+  *Inductive step.* Let $n \ge 1$, assume the claim for $n - 1$, and let $H \le \mathbb{Z}^n$. Let $\pi : \mathbb{Z}^n \to \mathbb{Z}$ be the projection onto the last coordinate, a homomorphism ([[tech.project-onto-a-factor]]). Then $\pi(H)$ is a subgroup of $\mathbb{Z}$, so $\pi(H) = d\mathbb{Z}$ for some $d \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]; this is where the least positive element and the division algorithm enter, [[tech.take-least-exponent-and-divide]]). Let $H_0 = H \cap \ker \pi$, the vectors of $H$ with last coordinate $0$. It is a subgroup of $\ker \pi = \mathbb{Z}^{n-1} \times \lbrace 0 \rbrace$, which is isomorphic to $\mathbb{Z}^{n-1}$ by dropping the last coordinate; so by the induction hypothesis $H_0$ has a basis $v_1, \dots, v_j$ with $j \le n - 1$.
+
+  *If $d = 0$*, then $H \subseteq \ker \pi$, so $H = H_0$, which has a basis of $j \le n - 1$ elements.
+
+  *If $d > 0$*, the group $d\mathbb{Z}$ is free abelian with basis $\lbrace d \rbrace$: every element is $kd$, and $kd = 0$ only for $k = 0$. The restriction $\pi|_H : H \to d\mathbb{Z}$ is a surjective homomorphism with kernel $H_0$. By [[grp.abelian.surjection-onto-free-splits]] (with $A = H$, the free group $d\mathbb{Z}$ of rank $1$, and $s(d) = w$ for a chosen $w \in H$ with $\pi(w) = d$), $H$ is the internal direct sum of $H_0$ and $\langle w \rangle$, and $\langle w \rangle \cong d\mathbb{Z}$ is infinite cyclic ([[tech.split-with-a-section]]).
+
+  It remains to see that $v_1, \dots, v_j, w$ is a basis of $H$. It generates: each $h \in H$ is $h_0 + kw$ with $h_0 \in H_0$, and $h_0$ is an integer combination of $v_1, \dots, v_j$. It is independent: if $c_1 v_1 + \cdots + c_j v_j + c w = 0$, then $cw = -(c_1 v_1 + \cdots + c_j v_j)$ lies in $H_0 \cap \langle w \rangle = \lbrace 0 \rbrace$, so $cw = 0$, and $c = 0$ because $\pi(cw) = cd$ with $d \ne 0$; then $c_1 v_1 + \cdots + c_j v_j = 0$ and every $c_i = 0$ because $v_1, \dots, v_j$ is a basis of $H_0$. So $H$ has a basis of $j + 1 \le n$ elements. $\blacksquare$
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 299
+  last: 320
+cited_uses:
+- atom: grp.abelian.rank-of-free-abelian
+  citation: '[[grp.abelian.rank-of-free-abelian]], [[grp.foundations.subgroups-of-cyclic]], [[grp.abelian.surjection-onto-free-splits]]
+    (rank $1$), [[grp.products.internal-product-of-many]].'
+- atom: grp.abelian.surjection-onto-free-splits
+  citation: '[[grp.abelian.rank-of-free-abelian]], [[grp.foundations.subgroups-of-cyclic]], [[grp.abelian.surjection-onto-free-splits]]
+    (rank $1$), [[grp.products.internal-product-of-many]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.abelian.rank-of-free-abelian]], [[grp.foundations.subgroups-of-cyclic]], [[grp.abelian.surjection-onto-free-splits]]
+    (rank $1$), [[grp.products.internal-product-of-many]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.abelian.rank-of-free-abelian]], [[grp.foundations.subgroups-of-cyclic]], [[grp.abelian.surjection-onto-free-splits]]
+    (rank $1$), [[grp.products.internal-product-of-many]].'
+legacy_target: grp.abelian.subgroups-of-free-abelian
+references:
+- grp.abelian.rank-of-free-abelian
+- grp.abelian.surjection-onto-free-splits
+- grp.foundations.subgroups-of-cyclic
+- grp.products.internal-product-of-many
+- tech.project-onto-a-factor
+- tech.split-with-a-section
+- tech.take-least-exponent-and-divide
+annotations:
+  uses_note:
+  - '[[grp.abelian.rank-of-free-abelian]], [[grp.foundations.subgroups-of-cyclic]], [[grp.abelian.surjection-onto-free-splits]]
+    (rank $1$), [[grp.products.internal-product-of-many]].'
+  packaging:
+  - Reduction to $\mathbb{Z}^n$, then induction on $n$ with base case $n = 0$ and two cases in the step.

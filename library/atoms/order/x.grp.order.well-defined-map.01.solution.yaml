@@ -1,0 +1,39 @@
+id: x.grp.order.well-defined-map.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Yes. (b) Yes. (c) No: $[0]_3 = [3]_3$, and $[0]_6 \ne [9]_6 = [3]_6$. (d) Yes. (e) No: $[1]_4 = [5]_4$, and $[1]_{16} \ne [25]_{16} = [9]_{16}$. (f) No: $[0]_8 = [8]_8$, and $[0]_6 \ne [32]_6 = [2]_6$. (g) Yes, yes, no: $[0]_3 = [3]_3$, and $[2^0]_5 = [1]_5 \ne [8]_5 = [3]_5$.
+
+  In each case write a second representative of $[x]_m$ as $x' = x + ma$ with $a$ an integer, and ask whether the image changes.
+
+  (a) $3x' = 3x + 12a$, so the image does not change.
+  (b) $x'^2 = x^2 + 12ax + 36a^2$, a change by a multiple of $6$, hence of $3$.
+  (c) $x'^2 - x^2 = 6ax + 9a^2$, which is not always a multiple of $6$; $x = 0$, $a = 1$ gives $9$.
+  (d) $x'^2 - x^2 = 8ax + 16a^2$, a multiple of $8$.
+  (e) The same difference $8ax + 16a^2$ is a multiple of $16$ only when $ax$ is even; $x = 1$, $a = 1$ gives $24$.
+  (f) $4x' - 4x = 32a$, a multiple of $6$ only when $a$ is a multiple of $3$.
+  (g) $2$ is a unit modulo $7$ and modulo $5$, so $2^x$ makes sense modulo those numbers for every integer $x$, negative ones included, and $2^{x'} = 2^x \cdot (2^m)^a$. The image does not change for every $a$ exactly when $2^m \equiv 1$ modulo the target. Now $2^3 = 8 \equiv 1 \pmod 7$ and $2^4 = 16 \equiv 1 \pmod 5$, but $2^3 = 8 \equiv 3 \pmod 5$.
+
+  **Marking.** The yes/no verdicts are fixed. For a "no", any two representatives of one class with different images are accepted; the pairs above are one choice among many.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 425
+  last: 458
+solves: x.grp.order.well-defined-map.01
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.foundations.order-of-element
+- grp.permutations.sign
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same check, for the rule $[x]_m \mapsto [kx]_n$ in general, is Exercise 6. Part (g) is the question
+    of when $g^x$ depends only on $x$ modulo $m$, which is when the order of $g$ divides $m$ ([[grp.foundations.order-of-element]]).
+    In the same way $(-1)^m$ depends only on $m$ modulo $2$, the order of $-1$; that the parity of $m$
+    is the same for every factorisation of a permutation into $m$ transpositions is a separate check,
+    made in [[grp.permutations.sign]].

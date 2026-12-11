@@ -1,0 +1,18 @@
+id: grp.linear.transvection
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition (transvection).** Let $n \ge 2$. A *transvection* of $F^n$ is a linear map of the form
+
+  $$t_{u,f}(v) = v + f(v)\, u, \qquad\text{that is,}\qquad t_{u,f} = I + uf,$$
+
+  where $u \in F^n$ is a non-zero vector and $f$ is a non-zero linear form with $f(u) = 0$. By [[grp.linear.transvection-properties]] this is equivalent to each of: a linear map $g \ne I$ that fixes every vector of some hyperplane $H$ and moves every vector by a vector of $H$ ($gv - v \in H$ for all $v$); and a matrix $g \ne I$ with $g - I$ of rank $1$ and $(g - I)^2 = 0$. The hyperplane is $H = \ker f$, the vectors fixed by $t_{u,f}$, and the line $\langle u \rangle$ is its *direction*.
+
+  For $i \ne j$ and $c \ne 0$ the elementary transvection $E_{ij}(c)$ is a transvection: $E_{ij}(c) v = v + c v_j\, e_i$, so $E_{ij}(c) = t_{e_i,\, c e_j^\ast}$, and $c e_j^\ast(e_i) = 0$ because $i \ne j$. A transvection has determinant $1$, and has order $p$ when $F$ has characteristic $p$ and infinite order when $F$ has characteristic $0$ (parts 3 and 4 of [[grp.linear.transvection-properties]]). In dimension $1$ there are no transvections: a non-zero form on $F^1$ vanishes only at $0$, so $f(u) = 0$ forces $u = 0$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 128
+  last: 136
+references:
+- grp.linear.transvection-properties

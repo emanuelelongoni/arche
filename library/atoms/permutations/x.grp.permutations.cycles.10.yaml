@@ -1,0 +1,28 @@
+id: x.grp.permutations.cycles.10
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 10.** Step (1) is missing from this part of the uniqueness proof for the disjoint cycle decomposition. Exactly one of the candidates (i)–(iv) below supplies it with a valid reason. Which?
+
+  > Suppose $\sigma = d_1 d_2 \cdots d_s$, where $d_1, \dots, d_s$ are pairwise disjoint cycles of length at least $2$, and let $D$ be the support of $d_1$. Let $z \in D$.
+  > (1) $\underline{\qquad\qquad}$ So $\sigma(z) = d_1(z)$ for every $z \in D$.
+  > (2) Since $d_1$ maps $D$ onto $D$, step (1) applied to $z, d_1(z), d_1^2(z), \dots$ gives $\sigma^k(z) = d_1^k(z)$ for every $k \ge 0$.
+  > (3) As $d_1$ is a cycle with support $D$, the points $d_1^k(z)$ with $k \ge 0$ make up $D$; by (2) they are the points $\sigma^k(z)$, which make up the orbit of $z$ under $\sigma$.
+  > (4) So $D$ is an orbit of $\sigma$, and $d_1$ is the permutation that agrees with $\sigma$ on $D$ and fixes every other point.
+
+  The candidates for step (1):
+
+  - (i) $d_1$ moves $z$, so the product $\sigma$ moves $z$; hence $\sigma(z) = d_1(z)$.
+  - (ii) Each of $d_2, \dots, d_s$ fixes $z$, because its support is disjoint from $D$, which contains $z$; so $d_2 \cdots d_s(z) = z$, and $\sigma(z) = d_1(d_2 \cdots d_s(z)) = d_1(z)$.
+  - (iii) The factor $d_1$ is written first, so it acts first and sends $z$ to $d_1(z) \in D$; then $d_2, \dots, d_s$ fix $d_1(z)$, since their supports are disjoint from $D$; so $\sigma(z) = d_1(z)$.
+  - (iv) Each of $d_2, \dots, d_s$ is a cycle, so it fixes every point outside its support; hence each fixes $z$, and $\sigma(z) = d_1(z)$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 709
+  last: 741
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

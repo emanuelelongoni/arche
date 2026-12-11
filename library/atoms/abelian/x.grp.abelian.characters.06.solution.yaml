@@ -1,0 +1,35 @@
+id: x.grp.abelian.characters.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $4$. (b) $8$. (c) No.
+
+  (a) A real root of unity is $\pm 1$, so a character is real-valued exactly when $\chi(g)^2 = 1$ for all $g$, that is $\chi \in \widehat{G}[2]$. By [[grp.abelian.dual-group]], $|\widehat{G}[2]| = |G[2]|$. In $C_4 \times C_6$ an element $(x, y)$ satisfies $(x, y)^2 = e$ exactly when both coordinates do, and each cyclic factor of even order has exactly two such elements, so $|G[2]| = 2 \cdot 2 = 4$.
+
+  (b) $\widehat{G} \cong G$, and an isomorphism keeps orders, so the answer is the number of elements of order $12$ in $C_4 \times C_6$. The order of $(x, y)$ is the least common multiple of $|x| \in \lbrace 1, 2, 4 \rbrace$ and $|y| \in \lbrace 1, 2, 3, 6 \rbrace$. It is $12$ exactly when $|x| = 4$ ($2$ elements of $C_4$) and $3$ divides $|y|$ ($2$ elements of order $3$ and $2$ of order $6$ in $C_6$). So $2 \cdot 4 = 8$.
+
+  (c) In a cyclic group of order $N$ the equation $x^2 = e$ has $\gcd(2, N) \le 2$ solutions ([[grp.abelian.size-of-killed-subgroup]] with one factor), and by (a) $\widehat{G}$ has four solutions of $\chi^2 = 1$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 758
+  last: 777
+solves: x.grp.abelian.characters.06
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.pass-to-the-character-group]], [[tech.count-elements-by-order]].'
+- atom: tech.pass-to-the-character-group
+  citation: '[[tech.pass-to-the-character-group]], [[tech.count-elements-by-order]].'
+references:
+- grp.abelian.dual-group
+- grp.abelian.isomorphism-criterion
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- tech.count-elements-by-order
+- tech.pass-to-the-character-group
+annotations:
+  technique_note:
+  - '[[tech.pass-to-the-character-group]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - Counting the solutions of $x^2 = e$ to rule out cyclicity is the first case of [[grp.abelian.unique-subgroup-of-order-p-cyclic]];
+    counting elements of a given order in a product by their coordinates is used in [[grp.abelian.isomorphism-criterion]].

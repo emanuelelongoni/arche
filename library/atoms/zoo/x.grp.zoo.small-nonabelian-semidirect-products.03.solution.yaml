@@ -1,0 +1,24 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $xy = U(0, 1, 0)$, $yx = U(0, 1, 2)$, $x^{-1} = U(2, 0, 1)$, $y^{-1} = U(1, 2, 2)$, $[x, y] = U(0, 0, 1)$.
+
+  By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 1) = U(0, 1, 0)$ and $yx = U(2 + 1,\ 1 + 0,\ 0 + 2 + 2 \cdot 0) = U(0, 1, 2)$. The inverse is $U(-1, -0, -2 + 1 \cdot 0) = U(2, 0, 1)$; check: $U(1, 0, 2) U(2, 0, 1) = U(0, 0, 3 + 1 \cdot 0) = I$. In the same way $y^{-1} = U(-2, -1, -0 + 2 \cdot 1) = U(1, 2, 2)$; check: $U(2, 1, 0)\, U(1, 2, 2) = U(0, 0, 0 + 2 + 2 \cdot 2) = U(0, 0, 6) = I$. Now multiply out the commutator from left to right, by (H1): $xy\, x^{-1} = U(0, 1, 0)\, U(2, 0, 1) = U(2, 1, 0 + 1 + 0 \cdot 0) = U(2, 1, 1)$, and then $[x, y] = U(2, 1, 1)\, U(1, 2, 2) = U(0, 0, 1 + 2 + 2 \cdot 2) = U(0, 0, 7) = U(0, 0, 1)$. This agrees with part 1 of [[grp.zoo.heisenberg-p-data-sheet]], which gives $U(0, 0, 1 \cdot 1 - 2 \cdot 0) = U(0, 0, 1)$. Check: $U(0, 0, 1)\, U(0, 1, 2) = U(0, 1, 3) = U(0, 1, 0) = xy$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 564
+  last: 579
+solves: x.grp.zoo.small-nonabelian-semidirect-products.03
+techniques: []
+references:
+- grp.zoo.heisenberg-p-data-sheet
+- grp.zoo.pair-matrices-and-unitriangular
+annotations:
+  technique_note:
+  - None from the registry. The products and the commutator are multiplied out with (H1), and the commutator
+    is checked against the data sheet.
+  related_uses:
+  - The same check, $xy = [x, y]\, yx$ with a central commutator, is the first step of the proof of [[grp.zoo.heisenberg-p-data-sheet]];
+    for $p = 2$ the same products appear in [[grp.zoo.pair-matrices-and-unitriangular]].

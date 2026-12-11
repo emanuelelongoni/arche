@@ -1,0 +1,16 @@
+id: grp.zoo.false-gl-is-sl-times-scalars.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $GL_2(\mathbb{F}_3)$. Its non-zero scalars are $\pm I$, and $\det(-I) = (-1)^2 = 1$, so both lie in $SL_2(\mathbb{F}_3)$. The product of $SL_2(\mathbb{F}_3)$ and the scalars is $SL_2(\mathbb{F}_3)$ itself, of order $24$, not $48$.
+
+  *Where the argument fails.* An internal direct product needs the two subgroups to meet in $\lbrace I \rbrace$ and to generate the group ([[grp.products.internal-direct-product]]). The scalars in $SL_n(F)$ are the $xI$ with $x^n = 1$, and the determinants of scalars are the $n$-th powers. Over $\mathbb{F}_3$ with $n = 2$, $x = -1$ satisfies $x^2 = 1$, so the intersection is $\lbrace \pm I \rbrace$, and the squares in $\mathbb{F}_3^\times$ are only $\lbrace 1 \rbrace$, so the scalars supply no matrix of determinant $-1$. Both conditions fail at once. Over $\mathbb{F}_q$ the statement holds exactly when $\gcd(n, q - 1) = 1$. And no other choice of factors rescues it: $GL_2(\mathbb{F}_3)$ is not isomorphic to $SL_2(\mathbb{F}_3) \times C_2$ at all ([[grp.zoo.gl2-f3-not-a-direct-product]]).
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 607
+  last: 615
+refutes: grp.zoo.false-gl-is-sl-times-scalars
+references:
+- grp.products.internal-direct-product
+- grp.zoo.gl2-f3-not-a-direct-product

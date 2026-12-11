@@ -1,0 +1,39 @@
+id: x.grp.products.semidirect-product.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $(b^i a^v)(b^u a^j) = b^{\,i + u k^v}\, a^{\,v + j}$. (b) $(b^3 a^2)(b^5 a^2) = b^2 a$ and $(b^3 a^2)^{-1} = b\, a$.
+
+  (a) The hypothesis is a commutation rule in which $a$ passes $b$: $a b = b^k a$. This is the hypothesis of [[grp.products.commutation-rule-powers]] and [[grp.products.commutation-rule-product]] with the letters exchanged: $b$ plays the part of the element being raised to a power, $a$ the part of the element moving past it, and $k$ the part of $t$. So $a^v b^u = b^{u k^v} a^v$ for $v \ge 0$, and
+
+  $$(b^i a^v)(b^u a^j) = b^i\, (a^v b^u)\, a^j = b^i\, b^{u k^v} a^v\, a^j = b^{\,i + u k^v}\, a^{\,v + j} .$$
+
+  The exponent of $k$ is $v$, the power of the element that moved; writing $b^{i + v k^u}$, with the roles of $u$ and $v$ swapped back, is the usual slip, and in (b) it gives $b^{3 + 2 \cdot 32} = b^{67} = b^4$, which is wrong.
+
+  (b) With $k = 2$: $(b^3 a^2)(b^5 a^2) = b^{3 + 5 \cdot 4}\, a^{4} = b^{23} a^4 = b^2 a$, since $23 \equiv 2 \pmod 7$ and $4 \equiv 1 \pmod 3$. For the inverse, $(b^3 a^2)^{-1} = a^{-2} b^{-3} = a\, b^{-3}$ because $a^3 = e$; moving $a$ to the right, $a\, b^{-3} = b^{-3 \cdot 2} a = b^{-6} a = b\, a$. Check with (a): $(b^3 a^2)(b\, a) = b^{3 + 1 \cdot 4} a^{3} = b^7 = e$.
+
+  Such a group exists, so the computation is not empty: in $C_7 \rtimes_2 C_3$ take $b = (1, 0)$ and $a = (0, 1)$; then $a b a^{-1} = (2, 0) = b^2$ by part 5 of [[grp.products.semidirect-structure]].
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 594
+  last: 621
+solves: x.grp.products.semidirect-product.02
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: every product is pushed into the shape $b^x a^y$ by moving
+    $a$''s to the right.'
+references:
+- grp.products.commutation-rule-powers
+- grp.products.commutation-rule-product
+- grp.products.metacyclic-construction
+- grp.products.semidirect-structure
+- grp.zoo.dn-normal-form
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: every product is pushed into the shape $b^x a^y$ by moving $a$''s
+    to the right.'
+  related_uses:
+  - The same rewriting gives the multiplication of every group $C_n \rtimes_t C_m$ ([[grp.products.metacyclic-construction]])
+    and the normal form $r^i s^j$ of $D_n$ ([[grp.zoo.dn-normal-form]]).

@@ -1,0 +1,36 @@
+id: x.grp.products.goursat.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (b) $(x, y)\Delta = \lbrace (u, v) : u v^{-1} = x y^{-1} \rbrace$ and $\Delta(x, y) = \lbrace (u, v) : u^{-1} v = x^{-1} y \rbrace$. There are $|G|$ left cosets. (c) The left coset $(e, (1\,2\,3))\Delta$.
+
+  (a) $(e, e) \in \Delta$; $(g, g)(h, h) = (gh, gh)$; $(g, g)^{-1} = (g^{-1}, g^{-1})$.
+
+  (b) $(u, v) \in (x, y)\Delta$ exactly when $(x, y)^{-1}(u, v) = (x^{-1} u, y^{-1} v)$ lies in $\Delta$, that is $x^{-1} u = y^{-1} v$. Multiplying this equation on the left by $x$ and on the right by $v^{-1}$ turns it into $u v^{-1} = x y^{-1}$, and multiplying that on the left by $x^{-1}$ and on the right by $v$ turns it back. So the left cosets are the level sets of $(u, v) \mapsto u v^{-1}$. In the same way $(u, v) \in \Delta(x, y)$ exactly when $(u, v)(x, y)^{-1} = (u x^{-1}, v y^{-1}) \in \Delta$, that is $u x^{-1} = v y^{-1}$, which is equivalent to $u^{-1} v = x^{-1} y$. The map $(u, v) \mapsto u v^{-1}$ takes every value $c \in G$ (at $(c, e)$), so the left cosets are in bijection with $G$, and there are $|G|$ of them; a set of representatives is $\lbrace (c, e) : c \in G \rbrace$.
+
+  (c) Let $c = (1\,2\,3)$. The left coset $(e, c)\Delta = \lbrace (g, cg) : g \in G \rbrace$ contains $((1\,2), (1\,2\,3)(1\,2)) = ((1\,2), (1\,3))$, composing right to left. The right coset containing $((1\,2), (1\,3))$ is the set of $(u, v)$ with $u^{-1} v = (1\,2)(1\,3) = (1\,3\,2)$; it contains $(e, (1\,3\,2))$. The left coset contains no pair with first entry $e$ other than $(e, (1\,2\,3))$. So the left coset and that right coset share an element without being equal, and since right cosets partition $G \times G$, the left coset is no right coset.
+
+  The left and right cosets of $\Delta$ all agree exactly when $\Delta$ is normal, that is when $G$ is abelian ([[grp.products.diagonal-subgroup]], part 2).
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 645
+  last: 670
+solves: x.grp.products.goursat.07
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]]: membership of $(u, v)$ in $(x, y)\Delta$ becomes
+    membership of $(x, y)^{-1}(u, v)$ in $\Delta$.'
+references:
+- grp.cosets.coset
+- grp.products.diagonal-subgroup
+- grp.products.factors-in-product.proof-cosets-are-rows
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]]: membership of $(u, v)$ in $(x, y)\Delta$ becomes membership
+    of $(x, y)^{-1}(u, v)$ in $\Delta$.'
+  related_uses:
+  - '[[grp.cosets.coset]]; [[grp.products.factors-in-product.proof-cosets-are-rows]], where the cosets
+    of a factor are rows of the grid; here the cosets of the diagonal are the "diagonal lines" $u v^{-1}
+    = c$.'

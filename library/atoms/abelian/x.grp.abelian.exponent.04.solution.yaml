@@ -1,0 +1,32 @@
+id: x.grp.abelian.exponent.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) False.
+
+  (a) Since the group is abelian, $(ab)^k = a^k b^k$. First $(ab)^{12} = a^{12} b^{12} = e$, so $|ab|$ divides $12$. Every proper divisor of $12$ divides $4$ or $6$. Now $(ab)^6 = a^6 b^6 = a^2 \ne e$, since $|a| = 4$ does not divide $2$; and $(ab)^4 = a^4 b^4 = b^4 \ne e$, since $|b| = 6$ does not divide $4$. So $|ab|$ divides neither $4$ nor $6$, and $|ab| = 12$.
+
+  (b) In $C_6 = \langle b \rangle$ take $a = b^3$, of order $2$. Then $ab = b^4$, of order $6 / \gcd(6, 4) = 3$.
+
+  (c) $S_3$ has elements of orders $2$ and $3$ and none of order $6$.
+
+  (d) In $C_{30} = \langle g \rangle$ take $a = g^5$ and $b = g^3$, of orders $30/5 = 6$ and $30/3 = 10$. Then $ab = g^8$, of order $30 / \gcd(30, 8) = 15$.
+
+  What separates the true case from the false ones: in (a) each prime occurs to different powers in $4$ and in $6$ ($2^2$ against $2$; $1$ against $3$), and the argument of (a) works prime by prime. In (b) and (d) the prime $2$ occurs to the same power in both orders, and the $2$-parts can cancel.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 372
+  last: 400
+solves: x.grp.abelian.exponent.04
+techniques: []
+references:
+- grp.abelian.false-order-of-product-is-lcm
+annotations:
+  technique_note:
+  - None from the registry. Part (a) tests $(ab)^d$ at the maximal proper divisors $d$ of $12$; parts
+    (b) to (d) are settled by witnesses in cyclic groups and in $S_3$.
+  related_uses:
+  - Testing an order at the maximal proper divisors is how Exercise 12 shows that $2$ generates $(\mathbb{Z}/13)^\times$,
+    and how Exercise 15 decides when a product has order $\exp(G)$. The false statement [[grp.abelian.false-order-of-product-is-lcm]]
+    is the general form of (b) and (d).

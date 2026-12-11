@@ -1,0 +1,33 @@
+id: grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Second proof: squeeze the index of the core.**
+
+  *Idea.* Proof A of [[grp.actions.smallest-prime-index]] with $n$ in place of $p$: $[H : N]$ divides both $(n-1)!$ and $|H|$, which have no common prime factor.
+
+  Let $N$ be the core of $H$. By part 3 of [[grp.actions.n-factorial]], $[H : N]$ divides $(n-1)!$; by Lagrange's theorem ([[grp.cosets.lagrange]]) it divides $|H|$. Suppose $[H : N] > 1$ and let $q$ be a prime dividing it. Then $q$ divides $(n-1)! = 1 \cdot 2 \cdots (n-1)$, so $q$ divides one of the factors and $q \le n - 1 < n$; and $q$ divides $|H|$. That contradicts the hypothesis. So $[H : N] = 1$, $H = N$, and $H$ is normal by part 1 of [[grp.actions.n-factorial]]. $\blacksquare$
+
+
+  The two proofs differ as Proofs A and B of [[grp.actions.smallest-prime-index]] differ, and the comparison made there applies unchanged.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 284
+  last: 295
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
+- atom: grp.cosets.lagrange
+  citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
+legacy_target: grp.actions.small-primes-missing-from-h
+references:
+- grp.actions.n-factorial
+- grp.actions.smallest-prime-index
+- grp.cosets.lagrange
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  uses_note:
+  - Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
+  packaging:
+  - Direct, with a contradiction inside. The technique is [[tech.squeeze-by-coprime-divisibility]].

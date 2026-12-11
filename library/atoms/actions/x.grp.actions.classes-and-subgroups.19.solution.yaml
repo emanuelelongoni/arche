@@ -1,0 +1,30 @@
+id: x.grp.actions.classes-and-subgroups.19.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  In $G \times H$ ([[grp.products.direct-product]]) products and inverses are taken in each coordinate, so
+
+  $$(g, h)\,(x, y)\,(g, h)^{-1} = (g x g^{-1},\ h y h^{-1}) .$$
+
+  As $(g, h)$ runs over $G \times H$, the two coordinates run over all pairs independently, so the class of $(x, y)$ is $\lbrace (g x g^{-1}, h y h^{-1}) : g \in G, h \in H \rbrace = \mathrm{cl}_G(x) \times \mathrm{cl}_H(y)$. Every pair of a class $K$ of $G$ and a class $L$ of $H$ arises this way, from any $x \in K$ and $y \in L$, and different pairs $(K, L)$ give disjoint sets $K \times L$. So the classes of $G \times H$ correspond to the pairs $(K, L)$, and there are $k(G)\,k(H)$ of them.
+
+  By [[grp.actions.commuting-pairs]] the probability is $k(G \times H)/|G \times H| = \bigl(k(G)/|G|\bigr) \bigl(k(H)/|H|\bigr)$. $\blacksquare$
+
+  For example $k(S_3 \times C_3) = 3 \cdot 3 = 9$, and $D_4 \times C_2$ has $5 \cdot 2 = 10$ classes, as found by another route in Exercise 2.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 984
+  last: 1005
+solves: x.grp.actions.classes-and-subgroups.19
+techniques: []
+references:
+- grp.actions.commuting-pairs
+- grp.products.direct-product
+annotations:
+  technique_note:
+  - None from the registry. Conjugation in a direct product is computed coordinate by coordinate.
+  related_uses:
+  - 'Centres of direct products are found the same way in Exercise 2. Nothing like this holds for semidirect
+    products: the group of order $18$ in Exercise 14 has $6$ classes, while its factors $C_3 \times C_3$
+    and $C_2$ have $9$ and $2$.'

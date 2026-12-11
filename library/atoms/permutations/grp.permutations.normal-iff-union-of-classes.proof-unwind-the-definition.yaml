@@ -1,0 +1,45 @@
+id: grp.permutations.normal-iff-union-of-classes.proof-unwind-the-definition
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that a subgroup is normal exactly when it is a union of classes.**
+
+  *Idea.* "$g h g^{-1} \in H$ for every $g$ and every $h \in H$" says exactly that $H$ contains the class of each of its elements.
+
+  By condition 2 of [[grp.cosets.normal-subgroup]], $H \trianglelefteq G$ means that $g h g^{-1} \in H$ for all $g \in G$ and $h \in H$. The class of $h$ is the set of all $g h g^{-1}$ with $g \in G$.
+
+  Suppose $H \trianglelefteq G$. Then for each $h \in H$ the whole class of $h$ lies in $H$. Every element of $H$ lies in its own class, so $H$ is the union of the classes of its elements.
+
+  Conversely, suppose $H$ is a union of classes, and let $h \in H$ and $g \in G$. The element $h$ lies in one of the classes $C$ whose union is $H$. Conjugacy is an equivalence relation, so its classes partition $G$ ([[grp.cosets.conjugate]]), and the class of $h$ is $C$. The element $g h g^{-1}$ lies in the class of $h$, which is $C$, which lies in $H$. So $H \trianglelefteq G$.
+
+  For the count, let $G$ be finite and $H \trianglelefteq G$. The classes contained in $H$ are disjoint and their union is $H$, so their sizes add up to $|H|$. The class of $e$ is $\lbrace e \rbrace$, because $g e g^{-1} = e$ for every $g$, and $e \in H$. Finally $|H|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). $\blacksquare$
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 228
+  last: 243
+cited_uses:
+- atom: grp.cosets.conjugate
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward
+    half is [[grp.cosets.normal-union-of-classes]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward
+    half is [[grp.cosets.normal-union-of-classes]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward
+    half is [[grp.cosets.normal-union-of-classes]].'
+- atom: grp.cosets.normal-union-of-classes
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward
+    half is [[grp.cosets.normal-union-of-classes]].'
+legacy_target: grp.permutations.normal-iff-union-of-classes
+references:
+- grp.cosets.conjugate
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.normal-union-of-classes
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward half
+    is [[grp.cosets.normal-union-of-classes]].'
+  packaging:
+  - Direct, in both directions.

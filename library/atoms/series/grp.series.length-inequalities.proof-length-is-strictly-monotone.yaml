@@ -1,0 +1,38 @@
+id: grp.series.length-inequalities.proof-length-is-strictly-monotone
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1 (the length drops at every step).**
+
+  *Idea.* The composition length is a function on subnormal subgroups that strictly decreases along proper inclusions. A strictly decreasing sequence of integers from $l(G)$ to $0$ has at most $l(G)$ steps.
+
+  *Step 1.* Let $H < K$ be subgroups with $H$ normal in $K$, and suppose $K$ has a composition series. Then $l(K) = l(H) + l(K/H)$ ([[grp.series.length-additive]]), and $l(K/H) \ge 1$ because $K/H \ne 1$. So $l(H) \le l(K) - 1$, with equality exactly when $K/H$ is simple.
+
+  *Step 2.* Let $H < K$ with $H$ subnormal in $K$, and choose $K = L_0 \triangleright L_1 \triangleright \cdots \triangleright L_d = H$ without repetition, $d \ge 1$. By Step 1 applied $d$ times, $l(H) \le l(K) - d$. So $l(H) \le l(K) - 1$, and equality forces $d = 1$ and $K/H$ simple: that is, $H$ is normal in $K$ with simple quotient.
+
+  *Step 3.* In the chain of the theorem, each $H_{i+1}$ is subnormal in $H_i$ (part 2 of [[grp.series.subnormal-closure-properties]]), and each $H_i$ has a composition series, being finite. By Step 2 the integers $l(H_0) = l(G) > l(H_1) > \cdots > l(H_m) = 0$ decrease strictly, so $m \le l(G)$. If $m = l(G)$ each drop is exactly $1$, and by Step 2 each $H_{i+1}$ is normal in $H_i$ with simple quotient: the chain is a composition series.
+
+
+
+  **The two proofs compared.** Proof A works with series: it needs the refinement theorem, and it gives the four inequalities by one method. Proof B never refines anything. It uses only that lengths add over a normal subgroup and its quotient, and it yields a statement about two subnormal subgroups, with no series in sight. Proof A is the one that generalises to operators (replace "subnormal" by "admissible" throughout, [[grp.series.operator-jordan-holder]]); Proof B is the one to remember when a quick bound is needed, as in Exercise 21.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 279
+  last: 295
+cited_uses:
+- atom: grp.series.length-additive
+  citation: '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
+- atom: grp.series.subnormal-closure-properties
+  citation: '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
+legacy_target: grp.series.length-inequalities
+references:
+- grp.series.length-additive
+- grp.series.operator-jordan-holder
+- grp.series.subnormal-closure-properties
+annotations:
+  uses_note:
+  - '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
+  packaging:
+  - 'Step 2 is the reusable part: among subnormal subgroups, $H < K$ implies $l(H) < l(K)$. It fails for
+    subgroups that are not subnormal: $A_4 < A_5$, and $l(A_4) = 3 > 1 = l(A_5)$.'

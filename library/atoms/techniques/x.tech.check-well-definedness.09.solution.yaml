@@ -1,0 +1,37 @@
+id: x.tech.check-well-definedness.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both questions ask for all homomorphisms out of $\mathbb{Q}/\mathbb{Z}$, so trying rules on representatives one at a time cannot settle them: each check confirms or kills one rule. Look instead for a property of $\mathbb{Q}/\mathbb{Z}$ that every homomorphism must carry to its image, and that the target, or a finite image, cannot have.
+
+  **Answer.** $1$ and $1$: only the zero homomorphism, each time.
+
+  *From $\mathbb{Q}/\mathbb{Z}$ to $\mathbb{Z}/6$.* Every element of $\mathbb{Q}/\mathbb{Z}$ is six times an element: $x + \mathbb{Z} = 6\,(x/6 + \mathbb{Z})$. So for a homomorphism $f$, $f(x + \mathbb{Z}) = 6\, f(x/6 + \mathbb{Z})$, and six times any element of $\mathbb{Z}/6$ is $0$. Only the zero homomorphism exists.
+
+  *From $\mathbb{Q}/\mathbb{Z}$ to itself, with finite image.* Let $f$ be such a homomorphism and let its image $I$, a subgroup of $\mathbb{Q}/\mathbb{Z}$, have $m$ elements. Every element of $I$ is $m$ times an element of $I$: if $y = f(x + \mathbb{Z})$, then $y = f\bigl(m\,(x/m + \mathbb{Z})\bigr) = m\, f(x/m + \mathbb{Z})$. And $m$ times any element of $I$ is $0$, because the order of each element of $I$ divides $m$ ([[grp.cosets.lagrange]]). So every element of $I$ is $0$, and $f$ is zero. The finiteness matters: for an integer $k$, multiplication by $k$ is a map from $\mathbb{Q}/\mathbb{Z}$ to itself by Problem 1, it is additive because $k(x + y) = kx + ky$, and for $k \ne 0$ it is onto, since $x + \mathbb{Z} = k\,(x/k + \mathbb{Z})$.
+
+  The second count contains the first. The class $\tfrac16 + \mathbb{Z}$ has order $6$ in $\mathbb{Q}/\mathbb{Z}$, since $\tfrac{a}{6}$ is an integer only when $6$ divides $a$; so the subgroup it generates is cyclic of order $6$, and there is an isomorphism $\iota$ from $\mathbb{Z}/6$ onto it ([[grp.foundations.cyclic-classification]]). A homomorphism $f \colon \mathbb{Q}/\mathbb{Z} \to \mathbb{Z}/6$ followed by $\iota$ is a homomorphism of $\mathbb{Q}/\mathbb{Z}$ into itself with finite image, which is zero by the second count; as $\iota$ is injective, $f$ is zero too. The first count is given separately because its argument is the same in its simplest case.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 448
+  last: 469
+solves: x.tech.check-well-definedness.09
+techniques:
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry),
+    for both counts: multiplication by $6$, or by $m$, is onto the image and is zero there.'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.power-and-torsion-subgroups
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.zoo.q-and-q-mod-z
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry), for
+    both counts: multiplication by $6$, or by $m$, is onto the image and is zero there.'
+  related_uses:
+  - '[[grp.zoo.q-and-q-mod-z]]; [[grp.abelian.divisible-group]], the general property used in both counts;
+    [[grp.abelian.power-and-torsion-subgroups]].'

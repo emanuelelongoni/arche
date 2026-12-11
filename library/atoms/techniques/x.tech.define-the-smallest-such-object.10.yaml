@@ -1,0 +1,21 @@
+id: x.tech.define-the-smallest-such-object.10
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 10.** The following argument claims to show that in every group $G$ the set $C = \lbrace [a,b] : a, b \in G \rbrace$ of commutators is itself a normal subgroup with $G/C$ abelian. Exactly one step is wrong. Which one, and why? (Only the step and the reason are asked for.)
+
+  1. $e = [e,e]$ lies in $C$.
+  2. $[a,b]^{-1} = (aba^{-1}b^{-1})^{-1} = bab^{-1}a^{-1} = [b,a]$, so $C$ is closed under inverses.
+  3. $g[a,b]g^{-1} = [gag^{-1}, gbg^{-1}]$, so $C$ is closed under conjugation.
+  4. $[a,b][c,d] = [ac, bd]$, so $C$ is closed under products, and with steps 1 and 2 it is a subgroup, normal by step 3.
+  5. Let $q \colon G \to G/C$ be the quotient map. From $ab = [a,b]\,ba$ we get $q(a)q(b) = q(b)q(a)$, so $G/C$ is abelian.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 424
+  last: 449
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

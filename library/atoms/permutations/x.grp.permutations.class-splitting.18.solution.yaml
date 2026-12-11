@@ -1,0 +1,49 @@
+id: x.grp.permutations.class-splitting.18.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Rename the point $p$ as $0$ and read the points $0, 1, \dots, p - 1$ as the integers modulo $p$. Then $x$ is the map $i \mapsto i + 1$, and the points $1, \dots, p - 1$ keep their names, so a permutation fixing $0$ is written with the same cycles in either numbering.
+
+  (a) Let $m_k$ be the permutation $i \mapsto k i$; it is a bijection because $k$ is invertible modulo $p$. For any $i$, $m_k x m_k^{-1}$ sends $i \mapsto k^{-1} i \mapsto k^{-1} i + 1 \mapsto i + k$, so $m_k x m_k^{-1} = x^k$. By part 3 of [[grp.permutations.conjugacy-is-cycle-type]] and $C_{S_p}(x) = \langle x \rangle$ ([[grp.permutations.centraliser-of-n-cycle]]), the permutations carrying $x$ to $x^k$ are the $m_k x^b$, that is, the maps $i \mapsto k(i + b) = k i + kb$ for $b$ modulo $p$: all the maps $i \mapsto k i + c$, $c$ modulo $p$.
+
+  (b) $x$ is a cycle of odd length, so $\langle x \rangle \le A_p$, and by part 3 of [[grp.permutations.conjugators-of-one-parity]] $x^k$ is conjugate to $x$ in $A_p$ exactly when $m_k$ is even. $m_k$ fixes $0$.
+
+  - $p = 5$: $m_2 = (1\,2\,4\,3)$ and $m_3 = (1\,3\,4\,2)$ are $4$-cycles, odd; $m_4 = (1\,4)(2\,3)$ is even. So only $x^4 = x^{-1}$ (and $x$ itself).
+  - $p = 7$: $m_2 = (1\,2\,4)(3\,6\,5)$ and $m_4 = (1\,4\,2)(3\,5\,6)$ are even; $m_3 = (1\,3\,2\,6\,4\,5)$ and $m_5 = (1\,5\,4\,6\,2\,3)$ are $6$-cycles, odd; $m_6 = (1\,6)(2\,5)(3\,4)$ is odd. So $x$ is conjugate in $A_7$ to $x^2$ and $x^4$, and not to $x^3$, $x^5$, $x^6$.
+
+  (c) $h$ normalises $\langle x \rangle$ exactly when $h x h^{-1}$ is one of the $p - 1$ elements of order $p$ in $\langle x \rangle$, the $x^k$ with $1 \le k \le p - 1$. So $N_{S_p}(\langle x \rangle)$ is the set of maps $i \mapsto k i + c$ with $k \ne 0$, of order $p(p-1)$: $20$ for $p = 5$ and $42$ for $p = 7$. Its even elements are the $m_k x^b$ with $m_k$ even; by (b) that is $k \in \lbrace 1, 4 \rbrace$ for $p = 5$ and $k \in \lbrace 1, 2, 4 \rbrace$ for $p = 7$, so $N_{A_p}(\langle x \rangle)$ has order $10$ and $21$. For a general odd prime $p$, the end of (d) shows that $N_{A_p}(\langle x \rangle)$ has order $p(p-1)/2$.
+
+  (d) *Rule.* $x^k$ is conjugate to $x$ in $A_p$ exactly when $k$ is a non-zero square modulo $p$. For $p = 5$ the squares are $1, 4$; for $p = 7$ they are $1, 2, 4$, matching (b).
+
+  *Proof.* The group $(\mathbb{Z}/p)^\times$ is cyclic of order $p - 1$ ([[grp.foundations.primitive-root-mod-p]]); let $g$ generate it. On the non-zero residues, $m_g$ sends $1 \mapsto g \mapsto g^2 \mapsto \dots \mapsto g^{p-2} \mapsto 1$, a single cycle of length $p - 1$, and it fixes $0$. As $p - 1$ is even, $m_g$ is odd ([[grp.permutations.sign-of-a-cycle]]). Every $k \ne 0$ is $g^j$ for some $j$ with $0 \le j < p - 1$, and $m_k = m_g^j$ because multiplying by $g$ $j$ times multiplies by $g^j$; so $\operatorname{sgn}(m_k) = (-1)^j$. Finally $k = g^j$ is a square exactly when $j$ is even: if $j = 2i$ then $k = (g^i)^2$; if $k = c^2$ with $c = g^i$, then $g^j = g^{2i}$, so $j \equiv 2i$ modulo $p - 1$, an even number, and $j$ is even. So $m_k$ is even exactly when $k$ is a square. $\blacksquare$
+
+  *The normaliser in $A_p$, for every odd prime $p$.* The squares are the $g^j$ with $j$ even and $0 \le j < p - 1$, and there are $(p-1)/2$ of them, since $p - 1$ is even. By (c) the elements of $N_{S_p}(\langle x \rangle)$ are the $p(p-1)$ maps $m_k x^b$, distinct for distinct pairs $(k, b)$, and $\operatorname{sgn}(m_k x^b) = \operatorname{sgn}(m_k)$ because $x^b$ is even. So $N_{A_p}(\langle x \rangle)$ consists of the $m_k x^b$ with $k$ a square, and has $p \cdot (p-1)/2 = p(p-1)/2$ elements; for $p = 5, 7$ this is the $10$ and $21$ of (c).
+
+  *What else a reader might find.* The sign of $m_k$ as a function of $k$ is a homomorphism from $(\mathbb{Z}/p)^\times$ onto $\lbrace 1, -1 \rbrace$; this description of the Legendre symbol is Zolotarev's lemma, and it gives a proof of quadratic reciprocity. For $p = 3$ the rule says only $x$ itself, as in $A_3$.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 857
+  last: 892
+solves: x.grp.permutations.class-splitting.18
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.model-a-cycle-as-z-mod-k]], [[tech.fibres-are-cosets]].'
+- atom: tech.model-a-cycle-as-z-mod-k
+  citation: '[[tech.model-a-cycle-as-z-mod-k]], [[tech.fibres-are-cosets]].'
+references:
+- grp.foundations.primitive-root-mod-p
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.conjugators-of-one-parity
+- grp.permutations.sign-of-a-cycle
+- grp.sylow.counting
+- grp.zoo.f20
+- tech.fibres-are-cosets
+- tech.model-a-cycle-as-z-mod-k
+annotations:
+  technique_note:
+  - '[[tech.model-a-cycle-as-z-mod-k]], [[tech.fibres-are-cosets]].'
+  related_uses:
+  - The normaliser for $p = 5$ is the Frobenius group [[grp.zoo.f20]]; counting the Sylow $p$-subgroups
+    of $S_p$ as the index of this normaliser is [[grp.sylow.counting]].

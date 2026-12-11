@@ -1,0 +1,22 @@
+id: tech.abelianise.eg-order-twice-odd
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A group of order twice an odd number has a subgroup of index $2$.** *Serves* [[grp.permutations.order-twice-odd]].
+
+  *Claim.* If $\lvert G \rvert = 2m$ with $m$ odd, then $G$ has a normal subgroup of index $2$.
+
+  The statement mentions neither permutations nor abelian groups. The move is to find a homomorphism from $G$ onto $\lbrace 1, -1 \rbrace$, and the sign supplies one. Let $G$ act on itself by left multiplication; this gives a homomorphism $\lambda$ from $G$ to the group of permutations of the $2m$ elements of $G$ ([[grp.permutations.cayley]]), and after numbering the elements, to $S_{2m}$. By Cauchy's theorem ([[grp.actions.cauchy]]) there is an element $t$ of order $2$. The permutation $\lambda(t)$, which is $g \mapsto tg$, fixes no element, since $tg = g$ forces $t = e$; and $\lambda(t)^2$ is the identity. So $\lambda(t)$ is a product of $2m/2 = m$ disjoint transpositions, and its sign is $(-1)^m = -1$ ([[grp.permutations.sign]]). Hence $\operatorname{sgn} \circ \lambda$ is a homomorphism from $G$ onto $\lbrace 1, -1 \rbrace$, and its kernel is a normal subgroup of index $2$. (The sign does not depend on how the elements were numbered: two numberings differ by conjugation in $S_{2m}$.)
+
+  So no group of order $2m$ with $m$ odd and $m > 1$ is simple: orders $6$, $10$, $30$, $90$ are ruled out at once. The hypothesis that $m$ is odd is used exactly once, in $(-1)^m = -1$; for $A_4$, of order $12$, the same permutation is even and the argument gives nothing ([[grp.permutations.false-even-order-has-index-two-subgroup]]).
+source:
+  path: lessons/techniques/abelianise.md
+  first: 177
+  last: 185
+references:
+- grp.actions.cauchy
+- grp.permutations.cayley
+- grp.permutations.false-even-order-has-index-two-subgroup
+- grp.permutations.order-twice-odd
+- grp.permutations.sign

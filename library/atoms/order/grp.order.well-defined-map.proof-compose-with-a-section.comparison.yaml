@@ -1,0 +1,26 @@
+id: grp.order.well-defined-map.proof-compose-with-a-section.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** They rest on different ideas. Proof A never names a representative:
+  the map is the set of pairs $([x], f(x))$, and well-definedness is the statement that this set is single-valued.
+  Proof B names one representative of each class, which needs a choice function for the classes; for $\mathbb{Z}/n$
+  there is a canonical one (the least non-negative representative), but for the cosets of a subgroup of
+  an arbitrary group there is not. What Proof B shows that Proof A hides is how $\bar f$ is evaluated:
+  by picking any representative, since the answer does not depend on which. What Proof A shows that Proof
+  B hides is that the choice is never needed. In every case, for any sets $X$ and $Y$, the two proofs
+  give the same thing: $f \circ s$ is the induced map $\bar f$ whatever section $s$ is used, by the uniqueness
+  paragraph of Proof B. So when $X$ and $Y$ are groups, $\sim$ is "same coset of a normal subgroup $N$"
+  and $f$ is a homomorphism constant on the cosets of $N$ (that is, $N \subseteq \ker f$), the one line
+  $\bar f([x][y]) = \bar f([xy]) = f(xy) = f(x)f(y) = \bar f([x])\bar f([y])$ shows that $\bar f$ is a
+  homomorphism, however it was built. The section itself usually cannot be chosen to be a homomorphism
+  (the projection $\mathbb{Z} \to \mathbb{Z}/2$ has no right inverse that is one, since $\mathbb{Z}$ has
+  no element of order $2$), but $\bar f$ does not need it to be.'
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 185
+  last: 204
+source_proof_group:
+- grp.order.well-defined-map.proof-graph-is-single-valued
+- grp.order.well-defined-map.proof-compose-with-a-section
+references: []

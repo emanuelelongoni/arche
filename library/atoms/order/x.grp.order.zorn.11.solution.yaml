@@ -1,0 +1,32 @@
+id: x.grp.order.zorn.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  $E$ is a vector space over $\mathbb{F}_p$ with $(k + p\mathbb{Z}) \cdot g = kg$, as in [[grp.order.eg-elementary-abelian-is-a-sum]]. The subgroups of $E$ are exactly its subspaces: a subgroup is closed under $g \mapsto kg$ for every integer $k$, and that is all the scalar multiplication does.
+
+  Let $H$ be a subgroup. By [[grp.order.basis-exists]] it has a basis $B_H$, which is an independent subset of $E$; by the same theorem, with $I = B_H$ and $S = E$, there is a basis $B$ of $E$ with $B_H \subseteq B$. Let $K = \operatorname{span}(B \setminus B_H)$. Every element of $E$ is a combination of elements of $B$, that is, an element of $H$ plus an element of $K$; so $H + K = E$. If $g \in H \cap K$, then $g$ is a combination of $B_H$ and also a combination of $B \setminus B_H$; subtracting gives a linear relation among distinct elements of $B$, so all coefficients are $0$ and $g = 0$. So $E$ is the internal direct sum of $H$ and $K$ ([[grp.products.internal-direct-product]]).
+
+  *Count.* In $E = C_2^3$, a complement of the line $H = \langle (1,0,0) \rangle$ has order $4$ and does not contain $(1,0,0)$; conversely a subgroup of order $4$ not containing $(1,0,0)$ meets $H$ only in $0$ and, with $H$, generates a subgroup of order $8$ (its order is $4 \cdot 2$ divided by the order $1$ of the intersection, by [[grp.cosets.product-formula]]), all of $E$. The subgroups of order $4$ are the kernels of the $7$ non-zero linear forms $(u, v, w) \mapsto \alpha u + \beta v + \gamma w$, and $(1,0,0)$ is in the kernel exactly when $\alpha = 0$, which happens for $3$ of them. So there are $7 - 3 = 4$ complements. Complements are not unique.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 798
+  last: 815
+solves: x.grp.order.zorn.11
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.cosets.product-formula
+- grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient
+- grp.order.basis-exists
+- grp.order.eg-elementary-abelian-is-a-sum
+- grp.products.internal-direct-product
+- grp.zoo.elementary-abelian
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient]]; [[grp.zoo.elementary-abelian]];
+    Exercise 12.'

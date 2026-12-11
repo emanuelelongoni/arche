@@ -1,0 +1,38 @@
+id: x.grp.actions.orbit-stabiliser.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) An invertible matrix sends $e_1$ to its first column, which is not zero. Conversely, given a vector $v \ne 0$, choose $w$ so that $v, w$ is a basis of $\mathbb{F}_p^2$; the matrix with columns $v, w$ is invertible and sends $e_1$ to $v$. So the orbit of $e_1$ is the set of all non-zero vectors, of size $p^2 - 1$.
+
+  (b) A matrix fixes $e_1$ when its first column is $e_1$. Such a matrix has first row $1, b$ and second row $0, d$, and it is invertible exactly when $d \ne 0$. There are $p$ choices of $b$ and $p - 1$ of $d$, so the stabiliser has order $p(p-1)$.
+
+  (c) By [[grp.actions.orbit-stabiliser-finite-count]], $|GL_2(\mathbb{F}_p)| = (p^2 - 1) \cdot p(p - 1) = (p^2 - 1)(p^2 - p)$.
+
+  (d) *Conjecture.* For $n = 3$: $|GL_3(\mathbb{F}_p)| = (p^3 - 1)(p^3 - p)(p^3 - p^2)$. In general: $|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1})$. The proof below covers both.
+
+  *Proof, by induction on $n$.* For $n = 1$ the group is the set of non-zero scalars, of order $p - 1$. Let $n \ge 2$. As in (a), the orbit of $e_1$ under $GL_n(\mathbb{F}_p)$ is the set of non-zero vectors, of size $p^n - 1$: any non-zero vector extends to a basis. As in (b), a matrix fixes $e_1$ when its first column is $e_1$; write it in blocks, with first row $1, b$ where $b$ is a row of length $n - 1$, and below that $0, A$ where $A$ is an $(n-1) \times (n-1)$ matrix. Its determinant is $\det A$, so it is invertible exactly when $A \in GL_{n-1}(\mathbb{F}_p)$. So the stabiliser has order $p^{n-1} \cdot |GL_{n-1}(\mathbb{F}_p)|$, and
+
+  $$|GL_n(\mathbb{F}_p)| = (p^n - 1) \cdot p^{n-1} \cdot \prod_{i=0}^{n-2} (p^{n-1} - p^i) = (p^n - 1) \prod_{i=0}^{n-2} (p^n - p^{i+1}) = \prod_{j=0}^{n-1} (p^n - p^j) . \qquad \blacksquare$$
+
+  *What else a reader might find.* The same formula comes from counting ordered bases directly: the first column can be any of $p^n - 1$ non-zero vectors, the second any vector outside the line spanned by the first, and so on. The two derivations agree because choosing a matrix column by column is the same as walking down a chain of stabilisers. The power of $p$ dividing the order is $p^{n(n-1)/2}$, which is the order of the group of upper triangular matrices with ones on the diagonal.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 603
+  last: 633
+solves: x.grp.actions.orbit-stabiliser.14
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.order-of-gl
+- grp.sylow.sylow-of-gl
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]].'
+  related_uses:
+  - The formula is [[grp.linear.order-of-gl]]. Finding the order of a group by walking down a chain of
+    stabilisers also gives $|S_n| = n!$ and the order of the rotation group of each Platonic solid; the
+    remark on the power of $p$ is [[grp.sylow.sylow-of-gl]].

@@ -1,0 +1,21 @@
+id: grp.series.cancellation-and-roots
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (cancellation and roots under both chain conditions).** Let $G$, $H$ and $K$ be groups, each of which satisfies Max-n and Min-n.
+
+  1. If $G \times H \cong G \times K$, then $H \cong K$.
+  2. If $n \ge 1$ and the direct powers $G^n$ and $H^n$ are isomorphic, then $G \cong H$.
+
+  The hypotheses can be stated on the products. A product of two groups with Max-n and Min-n has both, and a quotient of a group with both has both ([[grp.series.chain-conditions-closure]], part 2). So in part 1 it is enough that $G \times H$ satisfies Max-n and Min-n, and in part 2 that $G^n$ does. For finite groups the theorem is [[grp.products.cancellation]]. In the internal form: if a group $W$ with Max-n and Min-n is $W = G_1 \times H_1 = G_2 \times K_1$ with $G_1 \cong G_2$, then $H_1 \cong K_1$, since $G_1 \times H_1 \cong W \cong G_2 \times K_1 \cong G_1 \times K_1$ as external products.
+
+  Without chain conditions part 1 fails ([[grp.series.false-cancellation-in-all-groups]]).
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 271
+  last: 280
+references:
+- grp.products.cancellation
+- grp.series.chain-conditions-closure
+- grp.series.false-cancellation-in-all-groups

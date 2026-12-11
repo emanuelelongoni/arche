@@ -1,0 +1,27 @@
+id: x.grp.nilpotent.nilpotent-groups.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  A central series of $N$ gives $[N_{i+1}, N] \le N_i$: commutators with elements of $N$, not of $G$. Nothing controls $[N_{i+1}, G]$; the $N_i$ need not even be normal in $G$. The conclusion is false: in $S_3$ with $N = A_3$, the only subgroups of $A_3$ are $\lbrace e \rbrace$ and $A_3$, so every central series of $N$ consists of copies of $\lbrace e \rbrace$ followed by copies of $A_3$; at the step where it passes from one to the other, $N_{i+1} = A_3$ and $N_i = \lbrace e \rbrace$, and $[A_3, S_3] = A_3 \not\le \lbrace e \rbrace$ ([[grp.nilpotent.false-extension-closed]]).
+
+  Steps (1), (2) and (3) are correct, and (5) follows from (3) and (4). If $N \le Z(G)$, the series $\lbrace e \rbrace = N_0 \le N_1 = N$ does satisfy (4), and the argument becomes Proof A of [[grp.nilpotent.central-quotient-criterion]]. More generally, the argument is right whenever $N$ has a chain with $[N_{i+1}, G] \le N_i$, for instance when $N \le Z_i(G)$ for some $i$ (Exercise 3).
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 666
+  last: 690
+solves: x.grp.nilpotent.nilpotent-groups.09
+techniques: []
+references:
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.false-extension-closed
+- grp.pgroups.false-normal-of-order-p-squared-central
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definition of a central series, which names
+    the group the commutators are taken with.
+  related_uses:
+  - The same slip, reading "central in $N$" as "central in $G$", is the thing to watch for in [[grp.pgroups.false-normal-of-order-p-squared-central]]
+    and whenever a property of a normal subgroup is used as a property of its position in $G$.

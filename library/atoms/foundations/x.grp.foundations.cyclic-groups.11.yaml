@@ -1,0 +1,24 @@
+id: x.grp.foundations.cyclic-groups.11
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  **Exercise 11.** Find the wrong step in this proof, and say why it is wrong.
+
+  *Claim.* Every abelian group of order $4$ is cyclic.
+
+  1. Let $G$ be abelian of order $4$.
+  2. The order of every element divides $4$, so every element other than $e$ has order $2$ or $4$.
+  3. If some element has order $4$, it generates $G$, and we are done.
+  4. Otherwise every element other than $e$ has order $2$. Take $a \ne e$, and $b \notin \lbrace e, a \rbrace$.
+  5. Since $G$ is abelian, $ab = ba$, so the order of $ab$ is the product of the orders of $a$ and $b$, which is $2 \cdot 2 = 4$.
+  6. So $ab$ has order $4$, and $G = \langle ab \rangle$ is cyclic.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 753
+  last: 775
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

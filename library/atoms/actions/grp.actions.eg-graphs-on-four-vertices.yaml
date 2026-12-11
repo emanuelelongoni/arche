@@ -1,0 +1,30 @@
+id: grp.actions.eg-graphs-on-four-vertices
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (graphs on four vertices).** A graph on the vertex set with elements $1, 2, 3, 4$ is a set of edges, an edge being a two-element subset of the vertices. There are $6$ possible edges and $2^6 = 64$ graphs. A permutation $\sigma \in S_4$ permutes the edges, sending the edge with ends $a, b$ to the edge with ends $\sigma(a), \sigma(b)$, and so it permutes the graphs. Two graphs are isomorphic exactly when some permutation of the vertices carries the edges of one onto the edges of the other: so the isomorphism classes are the orbits of $S_4$ on the $64$ graphs.
+
+  *Which graphs does $\sigma$ fix?* A set $E$ of edges with $\sigma(E) = E$ contains, with each edge, its image, and so the whole cycle of $\sigma$ on edges through it; conversely a union of cycles of $\sigma$ on edges is carried to itself. So $\sigma$ fixes $2^c$ graphs, where $c$ is the number of cycles of $\sigma$ on the six edges, fixed edges counting as cycles of length $1$. Write $ab$ for the edge with ends $a$ and $b$.
+
+  | Type | Example | Elements | Its cycles on the edges | $c$ | Graphs fixed |
+  |---|---|---|---|---|---|
+  | identity | $e$ | $1$ | six fixed edges | $6$ | $64$ |
+  | transposition | $(1\,2)$ | $6$ | $12$; $34$; $13, 23$; $14, 24$ | $4$ | $16$ |
+  | two transpositions | $(1\,2)(3\,4)$ | $3$ | $12$; $34$; $13, 24$; $14, 23$ | $4$ | $16$ |
+  | $3$-cycle | $(1\,2\,3)$ | $8$ | $12, 23, 13$; $14, 24, 34$ | $2$ | $4$ |
+  | $4$-cycle | $(1\,2\,3\,4)$ | $6$ | $12, 23, 34, 14$; $13, 24$ | $2$ | $4$ |
+
+  By [[grp.actions.fixed-points-constant-on-classes]] and [[grp.actions.orbit-counting]], the number of graphs on four vertices up to isomorphism is
+
+  $$\frac{1}{24} \big( 64 + 6 \cdot 16 + 3 \cdot 16 + 8 \cdot 4 + 6 \cdot 4 \big) = \frac{264}{24} = 11 .$$
+
+  By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$), three forming a triangle, a path or a star ($3$), four forming a square or a triangle with a pendant edge ($2$), five ($1$) and six ($1$). Counting fixed colourings by cycles in this way is the subject of [[grp.actions.colouring-count]].
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 378
+  last: 396
+references:
+- grp.actions.colouring-count
+- grp.actions.fixed-points-constant-on-classes
+- grp.actions.orbit-counting

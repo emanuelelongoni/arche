@@ -1,0 +1,51 @@
+id: grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the coprime-index theorem: $H$ is the only subgroup of its order one step up.**
+
+  *Idea.* If $H \trianglelefteq L$ and $[L:H]$ is coprime to $|H|$, then no other subgroup of $L$ has the order of $H$. So $H$ is characteristic in $L$, and therefore normal in the term above $L$. Repeat up the chain.
+
+  We prove, by induction on $d$, that if $H$ has a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_0 = G$ of length $d$, then $H \trianglelefteq G$. Here $d$ is the length of some chain, not necessarily the defect. If $d \le 1$ then $H \trianglelefteq G$. Let $d \ge 2$, take such a chain, and put $L = H_{d-1}$.
+
+  *$H$ is the only subgroup of $L$ of order $|H|$.* Let $K \le L$ with $|K| = |H|$. Since $H \trianglelefteq L$, the quotient $L/H$ is a group ([[grp.cosets.quotient-group]]) and the image of $K$ in it is $KH/H$. By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $KH/H \cong K/(K \cap H)$, so by Lagrange's theorem the order of $KH/H$ divides $|K| = |H|$. The group $KH/H$ is a subgroup of $L/H$, so its order also divides $|L/H| = [L:H]$, and $[L:H]$ divides $[G:H] = [G:L][L:H]$ ([[grp.cosets.index-multiplicative]]). Since $|H|$ and $[G:H]$ are coprime, $KH/H$ is trivial, so $K \le H$, and $K = H$ because the orders are equal.
+
+  *$H$ is characteristic in $L$.* An automorphism of $L$ carries $H$ to a subgroup of $L$ of order $|H|$, which is $H$.
+
+  *One step up.* $L \trianglelefteq H_{d-2}$, and a characteristic subgroup of a normal subgroup is normal ([[grp.homs.characteristic-subgroup]]), so $H \trianglelefteq H_{d-2}$. Deleting $L$ from the chain leaves a chain $H \trianglelefteq H_{d-2} \trianglelefteq \cdots \trianglelefteq H_0 = G$ of length $d - 1$. The hypotheses on $|H|$ and $[G:H]$ have not changed, so by induction $H \trianglelefteq G$.
+
+  *Characteristic in $G$.* Now that $H \trianglelefteq G$, the argument above with $L = G$ shows that $H$ is the only subgroup of $G$ of order $|H|$, so it is characteristic in $G$. $\blacksquare$
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 225
+  last: 242
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.series.subnormal-coprime-index-normal
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.characteristic-subgroup
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Induction on the length of a chain; the step is a uniqueness argument.

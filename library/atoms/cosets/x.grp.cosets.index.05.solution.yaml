@@ -1,0 +1,32 @@
+id: x.grp.cosets.index.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (1).
+
+  A subgroup of finite index need not be finite, and a group with a subgroup of finite index need not be finite: in the tower $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$ the indices are $2$ and $3$ and every group is infinite. Once (1) is granted, steps (2), (3) and (4) are correct: (2) and (4) are [[grp.cosets.index]] for finite groups, and (3) is arithmetic.
+
+  The conclusion is true, by [[grp.cosets.index-multiplicative.proof-refine-the-partition]], which counts cosets and never uses an order. The argument above is a correct proof for finite $G$ ([[grp.cosets.index-multiplicative.proof-divide-orders]]) applied beyond its range.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 447
+  last: 471
+solves: x.grp.cosets.index.05
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.index
+- grp.cosets.index-multiplicative.proof-divide-orders
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.product-formula
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The same unstated finiteness is the flaw to look for whenever an index is written as a quotient of
+    orders, for instance in the formula for [[grp.cosets.product-formula]] or in [[grp.actions.orbit-stabiliser]],
+    whose statement 1 holds for infinite groups and whose statement 2 does not make sense for them.

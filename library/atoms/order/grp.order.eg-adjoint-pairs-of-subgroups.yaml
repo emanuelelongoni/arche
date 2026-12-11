@@ -1,0 +1,22 @@
+id: grp.order.eg-adjoint-pairs-of-subgroups
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (adjoint pairs among subgroups).** Let $\operatorname{Norm}(G)$ be the poset of normal subgroups and $\iota \colon \operatorname{Norm}(G) \to \operatorname{Sub}(G)$ the inclusion. For $H \le G$ and $M$ normal:
+
+  $$\operatorname{ncl}_G(H) \le M \iff H \le M , \qquad M \le H \iff M \le \operatorname{core}_G(H) .$$
+
+  The first holds because $\operatorname{ncl}_G(H)$ is the least normal subgroup containing $H$, the second because $\operatorname{core}_G(H)$ is the greatest normal subgroup inside $H$. So $\operatorname{ncl}_G$ is lower adjoint to $\iota$, and $\iota$ is lower adjoint to $\operatorname{core}_G$. By statement 6 of [[grp.order.galois-closure]], $\operatorname{ncl}_G$ preserves joins and $\operatorname{core}_G$ preserves meets:
+
+  $$\operatorname{ncl}_G(\langle H \cup K \rangle) = \langle \operatorname{ncl}_G(H) \cup \operatorname{ncl}_G(K) \rangle , \qquad \operatorname{core}_G(H \cap K) = \operatorname{core}_G(H) \cap \operatorname{core}_G(K) ,$$
+
+  the joins being taken in $\operatorname{Norm}(G)$, where they agree with those in $\operatorname{Sub}(G)$ by [[grp.order.eg-core-as-interior]]. For a homomorphism $f \colon G \to H$, image is lower adjoint to preimage ([[grp.order.maps-induced-on-subgroups]]); Exercise 14 draws the consequences. The script checks the two equivalences and both identities for all subgroups of $S_3$, $D_4$ and $S_4$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 459
+  last: 469
+references:
+- grp.order.eg-core-as-interior
+- grp.order.galois-closure
+- grp.order.maps-induced-on-subgroups

@@ -1,0 +1,14 @@
+id: grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (a group whose order and exponent divide, but which is not a subgroup).** Let $G = C_8 \times C_2 \times C_2 = \langle x \rangle \times \langle y \rangle \times \langle w \rangle$ with $|x| = 8$, and $K = C_4 \times C_4$. The order $16$ of $K$ divides the order $32$ of $G$, and the exponent $4$ of $K$ divides the exponent $8$ of $G$. Yet $G$ has no subgroup isomorphic to $K$, and no quotient isomorphic to $K$.
+
+  By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ and that of $K$ is $(2, 2)$, and $2 > 1$ in the second place. Directly, with the formula in the remark comparing the two proofs of uniqueness, which counts the factors of order at least $p^k$ as $\log_p |X^{p^{k-1}} \cap X[p]|$: $G^2 = \langle x^2 \rangle$ is cyclic of order $4$ (squares in the factors $\langle y \rangle$ and $\langle w \rangle$ are trivial), so $G^2 \cap G[2] = \langle x^4 \rangle$ has order $2$. In $K$, $K^2$ is the product of the two subgroups of order $2$ of the factors, so $K^2 \cap K[2] = K^2$ has order $4$. A subgroup $H \cong K$ of $G$ would have $H^2 \cap H[2]$ of order $4$ inside $G^2 \cap G[2]$, of order $2$. For a quotient $Q \cong K$, Step 3 of Proof A gives $|Q^2| / |Q^4| \le |G^2| / |G^4| = 4 / 2 = 2$, but $|K^2| / |K^4| = 4 / 1 = 4$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 353
+  last: 357
+references:
+- grp.abelian.subgroup-and-quotient-types

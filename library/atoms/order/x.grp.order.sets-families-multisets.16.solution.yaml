@@ -1,0 +1,34 @@
+id: x.grp.order.sets-families-multisets.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Both conditions are statements about pairs, and each matches one half of the definition of a map.
+
+  *The first condition is totality.* $R^{-1} \circ R$ is a relation on $X$: $(x, x') \in R^{-1} \circ R$ iff there is $y$ with $x \mathrel{R} y$ and $y \mathrel{R^{-1}} x'$, that is $x' \mathrel{R} y$. So $(x, x) \in R^{-1} \circ R$ iff there is $y$ with $x \mathrel{R} y$. Hence $\Delta_X \subseteq R^{-1} \circ R$ iff every $x$ is related to at least one $y$: $R$ is total.
+
+  *The second condition is single-valuedness.* $R \circ R^{-1}$ is a relation on $Y$: $(y, y') \in R \circ R^{-1}$ iff there is $x$ with $y \mathrel{R^{-1}} x$ and $x \mathrel{R} y'$, that is $x \mathrel{R} y$ and $x \mathrel{R} y'$. So $R \circ R^{-1} \subseteq \Delta_Y$ iff, whenever one $x$ is related to $y$ and to $y'$, $y = y'$: $R$ is single-valued.
+
+  A total single-valued relation is the graph of a map ([[grp.order.binary-relation]]). $\blacksquare$
+
+  The two conditions read: "$R$ followed by its converse gets back at least to where it started" and "the converse followed by $R$ gets back at most to where it started". For a map $f$, $R^{-1} \circ R$ is the relation "same value under $f$" on $X$, and $R \circ R^{-1}$ is the identity relation on the image $f(X)$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 809
+  last: 830
+solves: x.grp.order.sets-families-multisets.16
+techniques: []
+references:
+- grp.order.binary-relation
+- grp.order.kernel-of-a-map
+- grp.products.goursat
+annotations:
+  technique_note:
+  - None from the registry. Each condition is unpacked at one pair of points; the lesson calls this move
+    "chase one element" and proposes it as a technique.
+  related_uses:
+  - The relation $R^{-1} \circ R$ for the graph of a map is its kernel, the equivalence relation "same
+    value" ([[grp.order.kernel-of-a-map]]). A relation from a group $G$ to a group $K$ that is a subgroup
+    of $G \times K$ and satisfies the two conditions is the graph of a homomorphism, since $(x, f(x))(y,
+    f(y)) = (xy, f(x)f(y))$ must lie in it; the subgroups of $G \times K$ in general are described by
+    [[grp.products.goursat]].

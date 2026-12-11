@@ -1,0 +1,37 @@
+id: x.grp.extensions.all-sylow-cyclic.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** F, C, A, B, D, E. Lines X and Y do not belong.
+
+  F makes $G'$ smaller than $G$, which C needs to apply the induction hypothesis. A starts from "this subgroup $G''$" of C. B needs $G''$ normal (A) and cyclic (C). D reads off the kernel of B's homomorphism. E combines D with the cyclic quotient from C and [[grp.cosets.quotient-by-centre-cyclic]].
+
+  Line X rests on the false premise that $G'$ is central in $G$: the inference from that premise is valid, but the premise is neither proved in the argument nor true in general, and Z-groups need not be abelian ($S_3$, where $G' = A_3$ is not central). Line Y is false: $G'$ does not embed in $\operatorname{Aut}(G'')$; the homomorphism of B has $G'$ inside its kernel, not mapped injectively.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 698
+  last: 724
+solves: x.grp.extensions.all-sylow-cyclic.13
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.induct-on-the-order]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.induct-on-the-order]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.cyclic-sylow-in-or-out-of-derived
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.induct-on-the-order
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - This is Step 2 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]]. A related
+    move, embedding $N_G(P)/C_G(P)$ in $\operatorname{Aut}(P)$, is used in the proof of [[grp.extensions.cyclic-sylow-in-or-out-of-derived]]
+    to bound the order of an automorphism of $P$; and central-by-cyclic is abelian is used in [[grp.extensions.central-extensions-of-cyclic]].

@@ -1,0 +1,32 @@
+id: x.grp.zoo.dicyclic-groups.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** False. A witness is $W = C_3 \times Q_8$, of order $24$.
+
+  Let $g$ generate $C_3$. The element $(g, i)$ has order $\operatorname{lcm}(3, 4) = 12$, so it generates a cyclic subgroup of index $2$. An element $(u, v)$ of order $2$ has $u^2 = e$, so $u = e$, and then $v$ has order $2$, so $v = -1$: there is exactly one. $W$ is not abelian, so not cyclic. If $W$ were dicyclic it would be dicyclic of order $4 \cdot 6$, and its centre would have order $2$ by part 4 of [[grp.zoo.dicn-element-orders]]; but the centre of $W$ is $C_3 \times \lbrace \pm 1 \rbrace$, of order $6$.
+
+  What fails: in a dicyclic group the elements outside the cyclic subgroup invert it. In $W$ the element $(e, j)$ conjugates $(g, i)$ to $(g, -i) = (g, i)^7$, not to $(g, i)^{-1} = (g, i)^{11}$. For $2$-groups the statement is true, by [[grp.pgroups.unique-subgroup-of-order-p]].
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 770
+  last: 787
+solves: x.grp.zoo.dicyclic-groups.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], the invariant being the order of the centre.'
+references:
+- grp.classification.order-4p
+- grp.classification.order-8
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.zoo.dicn-element-orders
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], the invariant being the order of the centre.'
+  related_uses:
+  - The possible actions of an outside element on a cyclic subgroup of index $2$ are worked through in
+    [[grp.classification.order-4p]] and [[grp.classification.order-8]]; for the groups of order $12$ the
+    centre does not help in the same way, since $\mathrm{Dic}_3$ and $D_6$ both have a centre of order
+    $2$, and the number of elements of order $2$ separates them instead.

@@ -1,0 +1,59 @@
+id: x.grp.homs.characteristic-subgroups.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True.
+
+  (a) In $V_4$, abelian, the subgroup $\lbrace e, a \rbrace$ is carried to $\lbrace e, b \rbrace$ by an automorphism ([[grp.homs.false-normal-is-characteristic]]).
+
+  (b) Let $G$ be cyclic and $H \le G$. If $G$ is finite, $H$ is the only subgroup of its order ([[grp.foundations.subgroups-of-cyclic]]), so it is characteristic by part 2 of [[grp.homs.centre-characteristic]]. If $G$ is infinite, it is isomorphic to $\mathbb{Z}$, whose subgroups are the $n\mathbb{Z}$ ([[grp.foundations.subgroups-of-z]]). An automorphism of $\mathbb{Z}$ sends the generator $1$ to a generator, $1$ or $-1$, so it is $x \mapsto x$ or $x \mapsto -x$, and both carry $n\mathbb{Z}$ onto itself. Isomorphisms carry automorphisms and subgroups across, so the same holds in $G$.
+
+  (c) $Z(D_4) = \lbrace e, r^2 \rbrace$ is characteristic in $D_4$ and lies in $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$. But $K_1$ is a four-group, and the permutation exchanging $r^2$ and $s$ and fixing $r^2 s$ is an automorphism of $K_1$ ([[grp.homs.aut-of-v4]]), carrying $\lbrace e, r^2 \rbrace$ to $\lbrace e, s \rbrace$. That automorphism of $K_1$ is not the restriction of any automorphism of $D_4$: inside $D_4$, $r^2$ is central and $s$ is not.
+
+  (d) Let $f \in \operatorname{Aut}(G)$, so $f(H) = H$ and $f(K) = K$. Always $f(H \cap K) \subseteq f(H) \cap f(K)$; conversely, if $y = f(h) = f(k)$ with $h \in H$ and $k \in K$, then $h = k$ because $f$ is injective, so $y \in f(H \cap K)$. Hence $f(H \cap K) = H \cap K$. Both subgroups are normal ([[grp.homs.characteristic-implies-normal]]), so $HK$ is a subgroup, and $f(HK) = \lbrace f(h) f(k) \rbrace = f(H) f(K) = HK$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 552
+  last: 578
+solves: x.grp.homs.characteristic-subgroups.02
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.show-normal-by-uniqueness]]
+    for the finite case of (b); [[tech.transport-structure-along-an-isomorphism]] for the infinite case
+    of (b).'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.show-normal-by-uniqueness]]
+    for the finite case of (b); [[tech.transport-structure-along-an-isomorphism]] for the infinite case
+    of (b).'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.show-normal-by-uniqueness]]
+    for the finite case of (b); [[tech.transport-structure-along-an-isomorphism]] for the infinite case
+    of (b).'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-z
+- grp.homs.aut-of-v4
+- grp.homs.centre-characteristic
+- grp.homs.characteristic-implies-normal
+- grp.homs.characteristic-transitive
+- grp.homs.false-automorphism-extends
+- grp.homs.false-characteristic-through-normal
+- grp.homs.false-normal-is-characteristic
+- tech.search-the-small-groups-first
+- tech.show-normal-by-uniqueness
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.show-normal-by-uniqueness]] for the
+    finite case of (b); [[tech.transport-structure-along-an-isomorphism]] for the infinite case of (b).'
+  related_uses:
+  - '(c) shows that being characteristic does not pass to an intermediate subgroup, so [[grp.homs.characteristic-transitive]]
+    cannot be run downwards, and this holds even when the intermediate subgroup is itself characteristic
+    in $G$: in $C_2 \times C_4 = \langle a \rangle \times \langle b \rangle$, with $\Omega = \lbrace e,
+    a, b^2, ab^2 \rbrace$, $\langle b^2 \rangle \le \Omega$ and both are characteristic (Exercise 4),
+    but $\Omega$ is a four-group, so an automorphism of $\Omega$ carries $\langle b^2 \rangle$ to $\langle
+    a \rangle$ ([[grp.homs.aut-of-v4]]); that its middle subgroup must be characteristic and not merely
+    normal is a different point, [[grp.homs.false-characteristic-through-normal]]. The same automorphism
+    of $K_1$ is the witness of [[grp.homs.false-automorphism-extends]]; (d) is used to build characteristic
+    subgroups as intersections in Exercise 5.'

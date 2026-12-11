@@ -1,0 +1,318 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.classification.orders-4p-and-p-squared-q",
+    "title": "Orders 4p and p squared q: orders 18, 20 and 28 in full",
+    "cluster": "grp.classification",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.sylow.existence",
+        "reason": "Both proofs of the theorem on order 4p take a Sylow 2-subgroup, of order 4; the scheme for order p^2 q takes a Sylow subgroup for each prime."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "For p at least 5 the number of subgroups of order p in a group of order 4p divides 4 and is 1 mod p, so it is 1; the example of order 12 read as 4p, the false statement on the larger prime, the examples of orders 45 and 75, and Exercises 2, 7, 9 (step 1), 11, 12, 15 and 17 make the same count for other orders."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The converse half of part 2 of the scheme conjugates one complement onto another; the theorem on invariants of order 4p uses that all Sylow 2-subgroups have one isomorphism type; Exercise 2(b) uses that the subgroups of order 4 of D_14 are conjugate; Exercise 15 uses that the subgroups of order 3 of GL_2(F_5) are conjugate."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "In the converse half of part 2 of the scheme, a normal Sylow subgroup is the only Sylow subgroup for its prime, so an isomorphism must carry it onto the normal Sylow subgroup of the other group."
+      },
+      {
+        "id": "grp.sylow.order-p2q",
+        "reason": "Part 1 of the scheme starts from the normal Sylow subgroup that this theorem provides."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The proofs on order 18 take an element of order 2; Proof B on order 4p takes an involution in the centraliser of the subgroup of order p; Exercises 2 and 9 take an element of order 2 in a quotient of order 4, and Exercise 16 an involution in a group of order 2p^2."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Every proof that two subgroups of coprime orders meet only in e; the order of the image of G in Aut(P) divides both 4 and p - 1 in Proof B on order 4p."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "In a group of order 18 the subgroup of order 9 has index 2, so it is normal, in both proofs on order 18 and in Exercise 16; Exercise 2 concludes normality from index 2, and Exercise 14 uses that a subgroup of index 2 is normal and so contains every square."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Part 1 of the scheme shows NH = G by counting |NH| = |N||H|; Proof B on order 18 counts the product of the fixed and inverted parts."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Exercise 8 works in the quotient of Dic_p by its centre, and Exercises 2, 9 and 14 in the quotient by the subgroup of order p."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 2 pulls a subgroup of order 2 of G/P back to a subgroup of order 2p of G, step (2) of the argument in Exercise 9 does the same at order 28, and Exercise 14 matches the subgroups of index 2 of G that contain P with those of G/P."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Aut(C_p) is the group of units mod p, cyclic of order p - 1; it has an element of order 4 exactly when 4 divides p - 1. Aut(C_25) has order 20 in the example of order 75."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "The units mod p form a cyclic group, so the solutions of t^4 = 1 mod p number gcd(4, p - 1) and the only one of order 2 is -1; used in the definition of F_4p and in both proofs on order 4p."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "A Sylow subgroup of order p^2 is C_(p^2) or C_p x C_p; used for the Sylow 2-subgroup of a group of order 4p, the Sylow 3-subgroup of a group of order 18, and in the scheme and its examples."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "C_p x C_p is a vector space of dimension 2 over F_p and its automorphism group is GL_2(F_p); used in Proof A on order 18, the example of order 75, and Exercises 10, 15, 16 and 17."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Exercise 13 uses that a group of order 8 has a centre other than {e}."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The order of GL_2(F_5) is 24 x 20 = 480, used in the example of order 75 and in Exercise 15."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The definitions of F_4p and of Dih(C_p x C_p), part 1 of the scheme and Exercise 3 use the external semidirect product N x| H and its product rule."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "Part 1 of the scheme recognises G as N x| H from a normal subgroup N and a subgroup H with N cap H = {e} and NH = G."
+      },
+      {
+        "id": "grp.products.semidirect-isomorphism-criterion",
+        "reason": "The direct half of part 2 of the scheme, and Proof B that the two faithful actions give one group."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof B on order 4p and both proofs on order 18 split off a direct factor; the example of order 45 and Exercise 7 recognise a direct product of two normal Sylow subgroups."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "C_p x C_4 is C_4p and C_p x C_2 is C_2p, so C_p x V_4 is C_2p x C_2; likewise C_9 x C_2 is C_18 and C_3 x C_2 is C_6."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "A product of commuting elements of coprime orders has order the product of the orders; used to find elements of order 2p in both proofs on order 4p, of order 14 in the example of order 28, of order 18 in Proof A on order 18, and of order 22 in Exercise 6."
+      },
+      {
+        "id": "grp.classification.twist-congruence",
+        "reason": "A twist of b of order 4 on a of order p satisfies t^4 = 1 mod p; used throughout."
+      },
+      {
+        "id": "grp.classification.twist-determines-the-group",
+        "reason": "A group generated by a normal cyclic subgroup and an element meeting it trivially is fixed by its twist; used in the proof of the lemma naming a group of order 4p by its twist (which both proofs on order 4p then cite), in Proof A that the two faithful actions give one group, in the proof of the table of invariants (part 2, for powers in F_4p), and in Exercise 3."
+      },
+      {
+        "id": "grp.classification.twist-up-to-generator-change",
+        "reason": "Parts 1 and 2, which hold for any orders m and n, are used in Proof A that the two faithful actions give one group, which replaces b by b^3, and in Exercise 3, which replaces b by b^3 and b^5 in C_17 x| C_8."
+      },
+      {
+        "id": "grp.classification.split-data-determine-group",
+        "reason": "Proof A on order 18 names the group with the inverting action as Dih(C_3 x C_3)."
+      },
+      {
+        "id": "grp.classification.dihedral-from-inverting-involution",
+        "reason": "Names D_2p in both proofs on order 4p, D_9 and S_3 in the proofs on order 18, D_10 in Exercise 5(b), D_7 in Exercise 9, D_p in Exercise 8, D_(p^2) and D_p in Exercise 16, and D_n in the remark ending the definition of Dih(C_p x C_p)."
+      },
+      {
+        "id": "grp.classification.order-12-normal-sylow",
+        "reason": "The example of order 12 read as 4p takes from it that the only group of order 12 without a normal subgroup of order 3 is A_4."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "The example of order 12 read as 4p compares the list of this lesson at p = 3 with the five groups of order 12."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The dihedral groups D_9, D_10, D_14 and D_2p, their centres and their element orders."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The dicyclic group Dic_p of order 4p, given by x^(2p) = e, y^2 = x^p, y x y^-1 = x^-1, with its 4p elements x^k y^f."
+      },
+      {
+        "id": "grp.zoo.f20",
+        "reason": "F_20 is the case p = 5 of F_4p; its model as the maps x -> ux + v of F_5."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "A_4 is the exception at p = 3 and the witness of two false statements and of Exercises 13, 14 and 17."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "S_3 is the non-abelian group of order 6 in S_3 x C_3."
+      },
+      {
+        "id": "grp.cosets.conjugate",
+        "reason": "Exercise 4 counts the conjugacy classes of the three non-abelian groups of order 20."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "The flawed step of Exercise 9 misapplies the classification of groups of order pq to a subgroup of order 14."
+      }
+    ],
+    "techniques": [
+      "tech.narrow-the-sylow-count",
+      "tech.recognise-a-product-from-inside",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.classify-actions-up-to-equivalence",
+      "tech.build-a-semidirect-product",
+      "tech.do-linear-algebra-over-fp",
+      "tech.classify-matrices-by-canonical-form",
+      "tech.distinguish-by-an-invariant",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.realise-inside-a-concrete-group",
+      "tech.conjugate-by-relabelling",
+      "tech.count-elements-by-order",
+      "tech.compute-order-as-lcm",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.lift-from-a-quotient",
+      "tech.work-in-a-quotient",
+      "tech.tabulate-and-guess",
+      "tech.search-the-small-groups-first",
+      "tech.recognise-a-dihedral-group",
+      "tech.choose-better-generators",
+      "tech.eliminate-from-a-complete-list",
+      "tech.act-by-conjugation-on-elements"
+    ],
+    "connections": [
+      {
+        "from": "grp.classification.order-4p",
+        "rel": "specialises",
+        "to": "grp.classification.order-p-squared-q-scheme",
+        "reason": "Order 4p is order p^2 q with the squared prime 2; for p at least 5 only the run with the subgroup of order p normal contributes non-abelian groups, because p divides neither |Aut(C_4)| = 2 nor |Aut(V_4)| = 6."
+      },
+      {
+        "from": "grp.classification.order-18",
+        "rel": "specialises",
+        "to": "grp.classification.order-p-squared-q-scheme",
+        "reason": "Order 18 is order p^2 q with p = 3 and q = 2; the subgroup of order 9 is normal because its index is 2, and the classes of actions are the conjugacy classes of elements of order at most 2 in Aut(C_9) and GL_2(F_3)."
+      },
+      {
+        "from": "grp.classification.order-p-squared-q-scheme",
+        "rel": "specialises",
+        "to": "grp.products.semidirect-isomorphism-converse",
+        "reason": "The \"only if\" half of part 2 of the scheme is that converse in the case where N and H are Sylow subgroups for different primes, where Sylow's theorem makes the complements conjugate; it is proved here directly."
+      },
+      {
+        "from": "grp.classification.faithful-c4-on-cp-unique",
+        "rel": "same-idea-as",
+        "to": "grp.classification.twist-up-to-generator-change",
+        "reason": "Replacing b by b^3 turns the twist i into i^3 = -i; part 2 of that theorem, which holds for any orders m and n, is applied with n = 4 and k = 3, and the same move showed that the non-trivial twists of order pq give one group."
+      },
+      {
+        "from": "grp.classification.order-4p",
+        "rel": "contrasts-with",
+        "to": "grp.classification.order-12",
+        "reason": "Order 12 is 4p with p = 3, the only prime with 4 = 1 mod p; there the subgroup of order p need not be normal and A_4 appears, while the faithful group cannot exist because 3 = 3 mod 4."
+      },
+      {
+        "from": "grp.classification.eg-order-20",
+        "rel": "illuminates",
+        "to": "grp.zoo.f20",
+        "reason": "F_20 is the one group of order 20 with trivial centre, and the only one in which an element of order 4 acts faithfully on the subgroup of order 5."
+      },
+      {
+        "from": "grp.classification.false-order-20-element-of-order-10",
+        "rel": "contrasts-with",
+        "to": "grp.classification.eg-order-28",
+        "reason": "Every group of order 28 has an element of order 14, because no element of order 4 can act faithfully on C_7; at order 20 one can, and F_20 has no element of order 10."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/orders_4p_p2q.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 38,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (27 objections); round 2 read the units changed or added in round 1, with the front matter and this record (11 objections); all 38 resolved; the changes made in round 2 were not attacked again"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 138,
+      "last": 144,
+      "text": "# Orders 4p and p squared q: orders 18, 20 and 28 in full\n\nThroughout, $p$ and $q$ are primes, groups are written multiplicatively with identity $e$, and $D_n$ is the dihedral group of order $2n$, with a rotation $r$ of order $n$ and a reflection $s$, $s r s^{-1} = r^{-1}$. When $\\langle a \\rangle$ is normal and $b a b^{-1} = a^t$, the integer $t$, read modulo the order of $a$, is the *twist* of $b$ on $a$ ([[lesson.grp.classification.orders-2p-pq-and-p-squared]]). The lessons on order $12$ found five groups by fixing a normal Sylow subgroup and listing the ways a Sylow subgroup for the other prime can act on it. This lesson runs the same scheme for every order $p^2 q$, proves that it lists each group exactly once, and carries it out in full for the orders $4p$ (among them $20$ and $28$) and $18$.\n\n## Two cases first"
+    },
+    {
+      "first": 167,
+      "last": 174,
+      "text": "## Statements\n\n**Notation.** For an odd prime $p$, $D_{2p}$ is the dihedral group of order $4p$, with $r$ of order $2p$. The *dicyclic group* $\\mathrm{Dic}_p$ ([[grp.zoo.dicn]]) is the group of order $4p$ given by\n\n$$\\mathrm{Dic}_p = \\langle x, y \\mid x^{2p} = e,\\ y^2 = x^p,\\ y x y^{-1} = x^{-1} \\rangle ,$$\n\nwhose $4p$ elements are the products $x^k y^f$ with $0 \\le k < 2p$ and $f \\in \\lbrace 0, 1 \\rbrace$, all different. For $p = 3$ it is the group $\\mathrm{Dic}_3$ of the lessons on order $12$. The group $V_4$ is $C_2 \\times C_2$."
+    },
+    {
+      "first": 248,
+      "last": 249,
+      "text": "## Proofs"
+    },
+    {
+      "first": 437,
+      "last": 438,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 551,
+      "last": 552,
+      "text": "## Exercises"
+    },
+    {
+      "first": 942,
+      "last": 1054,
+      "text": "## Techniques in this lesson\n\n**[[tech.narrow-the-sylow-count]]: list the divisors of the index that are $1$ modulo $p$.** Used in Step 1 of Proof A of [[grp.classification.order-4p]], in [[grp.classification.eg-order-45-and-75]], in [[grp.classification.false-larger-prime-normal]], and in Exercises 2, 7, 11, 12, 15 and 17. Where else: [[grp.sylow.order-pq]]; [[grp.classification.order-12-normal-sylow]]; [[grp.classification.order-30]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup meeting it only in $e$ whose product is the group.** Used in part 1 of [[grp.classification.order-p-squared-q-scheme]], in Proof B of [[grp.classification.order-4p]] (case $d = 1$), in both proofs of [[grp.classification.order-18]] (the factor $C_3 \\times S_3$), and in Exercise 7. Where else: [[grp.products.internal-semidirect-product]]; [[grp.classification.order-12]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation maps the group into the automorphism group of a normal subgroup.** The whole of Proof B of [[grp.classification.order-4p]] reads the group off the homomorphism into $\\mathrm{Aut}(P)$ and its kernel; also the opening pair and Exercise 6. Where else: [[grp.classification.twist-congruence]]; [[grp.homs.n-over-c]].\n\n**[[tech.classify-actions-up-to-equivalence]]: actions that differ by automorphisms of either factor give one group.** Part 2 of [[grp.classification.order-p-squared-q-scheme]], Steps 3 and 4 of Proof A of [[grp.classification.order-4p]], Proof A of [[grp.classification.order-18]], and Exercises 10 and 15. Where else: [[grp.products.semidirect-isomorphism-criterion]]; [[grp.classification.order-12]].\n\n**[[tech.build-a-semidirect-product]]: choose a non-trivial homomorphism into an automorphism group.** Used to construct $F_{4p}$ ([[grp.classification.f4p]]), $\\mathrm{Dih}(C_3 \\times C_3)$, and the non-abelian group of order $75$ ([[grp.classification.eg-order-45-and-75]], Exercise 15). Where else: [[grp.classification.eg-affine-model]]; [[grp.products.semidirect-product]].\n\n**[[tech.do-linear-algebra-over-fp]] and [[tech.classify-matrices-by-canonical-form]].** $C_3 \\times C_3$ and $C_5 \\times C_5$ are planes over $\\mathbb{F}_3$ and $\\mathbb{F}_5$, and a matrix $M$ with $M^2 = I$ over $\\mathbb{F}_p$, $p$ odd, is diagonal with entries $\\pm 1$ in a suitable basis: Proof A of [[grp.classification.order-18]], [[grp.classification.eg-order-45-and-75]] (the relation $M^2 + M + I = 0$), and Exercises 15, 16 and 17. Where else: [[grp.zoo.gl2-f3]]; [[grp.linear.order-of-gl]].\n\n**[[tech.distinguish-by-an-invariant]] and [[tech.count-elements-by-order]].** The tables of [[grp.classification.order-4p-distinct]] and [[grp.classification.order-18]], the examples of orders $20$ and $28$, and Exercises 3 (the centre), 4 and 12. Where else: [[grp.classification.order-12-five-distinct]]; [[grp.classification.order-statistics-complete-up-to-15]].\n\n**[[tech.act-by-conjugation-on-elements]]: the orbits of conjugation are the conjugacy classes, and the fixed points are the centre.** Exercise 4(a) counts the classes of $D_{10}$, $\\mathrm{Dic}_5$ and $F_{20}$ by following the orbit of each element under conjugation by the generators. Where else: [[grp.actions.class-equation]]; [[x.grp.classification.five-groups-of-order-12.05]].\n\n**[[tech.separate-existence-completeness-distinctness]]: a classification is three claims.** Each theorem on a single order is stated with its three claims, and the proofs of [[grp.classification.order-4p]] take distinctness from [[grp.classification.order-4p-distinct]] and existence from the constructions. Where else: [[grp.classification.order-12]]; [[grp.classification.order-8]].\n\n**[[tech.take-an-outside-element-and-find-its-relations]].** Proof B of [[grp.classification.order-4p]] (case $d = 2$: $g$ inverts $c$, and $g^2$ is $e$ or $z$) and Exercise 11. Where else: [[grp.classification.order-8]]; [[grp.classification.order-2p]].\n\n**[[tech.recognise-a-dihedral-group]] (proposed).** Step 4 of Proof A and case $d = 2$ of Proof B of [[grp.classification.order-4p]] (with $n = 2p$), both proofs of [[grp.classification.order-18]] ($D_9$ and $S_3$), and Exercises 5(b) and 8. Where else: [[grp.classification.dihedral-from-inverting-involution]]; [[grp.classification.order-12]].\n\n**[[tech.choose-better-generators]] (proposed).** Proof A of [[grp.classification.faithful-c4-on-cp-unique]] ($b$ replaced by $b^3$), Proof A of [[grp.classification.order-4p]] ($\\rho = ak$ in place of $a$), and Exercise 3. Where else: [[grp.classification.twist-up-to-generator-change]]; [[grp.classification.order-12]].\n\n**[[tech.eliminate-from-a-complete-list]] (proposed).** Exercises 5 and 13: with the list of five groups of order $20$ in hand, one invariant at a time names the group. Where else: [[grp.classification.order-up-to-15]]; [[grp.classification.order-12]].\n\n**[[tech.realise-inside-a-concrete-group]] and [[tech.conjugate-by-relabelling]].** The opening pair and [[grp.classification.eg-order-20]] model $F_{20}$ by affine maps and inside $S_5$; Exercise 5 conjugates by relabelling to identify subgroups of $S_7$ and $S_9$. Where else: [[grp.classification.eg-affine-model]]; [[grp.zoo.f20]].\n\n**[[tech.lift-from-a-quotient]] and [[tech.work-in-a-quotient]].** Exercise 2(c) lifts a subgroup of order $2$ from $G/P$, and Exercise 14 matches the subgroups of index $2$ of $G$ with those of $G/P$; Exercise 8 recognises $D_p$ in the quotient of $\\mathrm{Dic}_p$. Where else: [[grp.homs.correspondence]]; [[grp.classification.order-8]].\n\n**[[tech.search-the-small-groups-first]].** Exercises 13 and 17 find their witness in $A_4$, as do two of the false statements ([[grp.classification.false-4p-normal-sylow-p]], [[grp.classification.false-larger-prime-normal]]). Where else: [[grp.classification.order-12-normal-sylow]]; [[grp.zoo.counterexamples]].\n\n**[[tech.compute-order-as-lcm]]: commuting elements of coprime orders multiply to an element of the product order.** Used in Step 4 of Proof A of [[grp.classification.order-4p]] ($\\rho = ak$ of order $2p$), in [[grp.classification.eg-order-28]], and in Exercise 6. Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.classification.order-2p]].\n\n**[[tech.transport-structure-along-an-isomorphism]].** Exercise 10 carries the product rule across the change of basis $A$, so that conjugate matrices give isomorphic groups. Where else: [[grp.products.semidirect-isomorphism-criterion]]; [[grp.classification.twist-determines-the-group]].\n\n**[[tech.tabulate-and-guess]].** Exercise 16 tabulates the classes of matrices with $M^2 = I$ for $p = 3, 5, 7$ before conjecturing the count for $2p^2$. Where else: [[x.grp.classification.orders-2p-pq-and-p-squared.13]].\n\nExercises 1 and 9 use none of these; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** Sylow's theorems ([[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.order-p2q]]) to find a normal factor and to conjugate complements; the semidirect product and its isomorphism criterion ([[grp.products.semidirect-product]], [[grp.products.semidirect-isomorphism-criterion]]); the automorphism groups of $C_p$ and of $C_p \\times C_p$ ([[grp.homs.aut-of-cyclic]], [[grp.pgroups.elementary-abelian]]); and from this cluster the twist ([[grp.classification.twist-congruence]], [[grp.classification.twist-determines-the-group]]) and the recognition of dihedral groups ([[grp.classification.dihedral-from-inverting-involution]]).\n- **What it specialises and generalises.** [[grp.classification.order-4p]] and [[grp.classification.order-18]] are cases of [[grp.classification.order-p-squared-q-scheme]]. The scheme itself is the criterion [[grp.products.semidirect-isomorphism-criterion]] together with its converse for coprime orders ([[grp.products.semidirect-isomorphism-converse]]), specialised to orders $p^2 q$, where [[grp.sylow.order-p2q]] supplies the normal factor. [[grp.classification.faithful-c4-on-cp-unique]] is part 2 of [[grp.classification.twist-up-to-generator-change]], which holds for any orders $m$ and $n$, applied with $n = 4$ and $k = 3$; the lesson on orders $pq$ made the same move with an element of prime order, and Exercise 3 makes it with one of order $8$.\n- **What it contrasts with.** Order $12$ is the case $p = 3$ of order $4p$ and the one prime for which the subgroup of order $p$ can fail to be normal ([[grp.classification.eg-order-12-as-4p]], [[grp.classification.false-4p-normal-sylow-p]]); the count of groups of order $4p$ depends on $p$ modulo $4$ ([[grp.classification.false-4p-count-constant]]), while that of order $2p^2$ does not (Exercise 16).\n- **What it illuminates.** $F_{20}$ ([[grp.zoo.f20]]) is the only group of order $20$ with trivial centre and the only one without an element of order $10$; the dicyclic groups ([[grp.zoo.dicn]]) appear as the groups of order $4p$ in which half the group centralises the subgroup of order $p$ and an outside element squares to the central involution.\n- **What uses it.** The lesson on the orders $16$ to $31$ later in this cluster takes orders $18$, $20$ and $28$ from here; the mixed sheet at the end of the cluster names groups of these orders from the tables.\n- **What it is easily confused with.** The Sylow subgroup for the larger prime need not be normal at order $p^2 q$ ([[grp.classification.false-larger-prime-normal]]), but it is, except at order $12$; a normal subgroup of order $10$ in every group of order $20$ does not give an element of order $10$ ([[grp.classification.false-order-20-element-of-order-10]]); and trivial centre does not single out the dihedral group at order $18$ ([[grp.classification.false-order-18-trivial-centre-dihedral]]). No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined the whole lesson: the front matter, every unit from [[grp.classification.pair-order-20-and-order-28]] through the false statements, Exercises 1 to 17, and the sections on techniques, connections and this record. It did not read the script. It recomputed the tables of orders $20$ and $28$ (element orders and centres), the five groups of order $18$, the counts of Exercise 4(c), the group of Exercise 5(c), $F_{20}$ inside $S_5$, the group of order $75$ ($M^2$, $M^3 = I$, $50$ elements of order $3$, $24$ of order $5$, trivial centre), the classes of matrices with $M^2 = I$ in $GL_2(\\mathbb{F}_3)$, the twenty elements of order $3$ and ten conjugate subgroups of order $3$ of $GL_2(\\mathbb{F}_5)$, the data of Exercise 16 for $p = 3, 5, 7$, the witness on $D_4$, the Sylow $2$-counts of order $20$ and of $\\mathrm{Dic}_7$, the elements of order $22$ and $26$ at orders $44$ and $52$, the five groups of order $2p^2$ for $p = 5, 7$, and the Sylow arithmetic at orders $12$, $45$, $75$, $99$ and $175$, and found them all right. It raised 27 objections: 3 errors, 6 unclear points and 18 nits. Each was checked by re-deriving the mathematics, and where a number was in question by the script or by sympy (the subgroups of order $14$ of $D_{14}$, the classes of $D_{10}$, $\\mathrm{Dic}_5$ and $F_{20}$, the groups $C_{17} \\rtimes C_8$, the subgroups of index $2$ of the groups of order $4p$ for $p = 5, 7, 13$, the normal subgroups of the group of order $75$), before it was answered. All 27 were accepted, wholly or in part, and are resolved; none is open, and no unit is disputed. Every unit the attacker examined is now marked `attacked`. The three units added in this round, [[grp.classification.dih-cp-cp]], [[grp.classification.order-4p-by-twist]] and [[grp.classification.order-4p-by-twist.proof-exhibit-a-pair]], are marked `none`: their content was in the attacked text (the paragraph defining $\\mathrm{Dih}(C_p \\times C_p)$ and the example on the groups of order $4p$ as twists), but they were not attacked in their new form. The changes made in this round were not attacked again; the script was rerun on them.\n\n1. `x.grp.classification.orders-4p-and-p-squared-q.09`, *Where else*, *error.* It said that step (4) would be right for a subgroup of order $7$, so that the argument proves that every group of order $28$ has an element of order $14$; but $\\mathrm{Aut}(C_7)$ has order $6$ and contains inversion, and in $D_{14}$ the reflection $s$ inverts $r^2$ inside $\\langle r^2, s \\rangle \\cong D_7$. *Fixed:* the exercise was rewritten for objection 14 and the sentence is gone. The new exercise is about order $28$ itself: its solution gives the witness $\\langle r^2, s \\rangle \\cong D_7$ in $D_{14}$ and proves the true conclusion by the argument of [[grp.classification.eg-order-28]].\n2. `x.grp.classification.orders-4p-and-p-squared-q.06`, part (a), *error.* \"If $Q \\cong V_4$, every element of $Q$ is its own square\" is false: every square in $V_4$ is $e$. The conclusion survived through the bracketed kernel argument. *Fixed:* the solution now treats the two cases apart: for $Q = \\langle b \\rangle$ cyclic, $b^2$ has twist $(\\pm 1)^2 = 1$; for $Q \\cong V_4$, it says that squaring gives nothing and uses the kernel of the homomorphism $Q \\to \\lbrace \\pm 1 \\rbrace$, of order at least $2$.\n3. [[grp.classification.order-p-squared-q-scheme]], remark after part 3, *error.* \"The equivalence classes are a question about $\\mathrm{Aut}(N)$: its elements of order dividing $|H|$ up to conjugacy\" ignores $\\beta$ in $(\\ast)$ and makes no sense for non-cyclic $H$; in Step 3 of Proof A on $4p$, $i$ and $-i$ are not conjugate in the abelian group $(\\mathbb{Z}/p)^\\times$ but are equivalent. *Fixed:* the remark now treats the runs apart. In run 1 ($H = C_q$) it proves that two injective homomorphisms are equivalent exactly when their images are conjugate, so that the classes are the subgroups of order $1$ or $q$ of $\\mathrm{Aut}(N)$ up to conjugacy, and, for $q = 2$, the elements of order at most $2$ up to conjugacy. In run 2 it says that $\\mathrm{Aut}(C_q)$ is abelian, so the classes are the homomorphisms $H \\to \\mathrm{Aut}(C_q)$ up to automorphisms of $H$.\n4. [[grp.classification.order-p-squared-q-scheme.proof-conjugate-the-complement]], closing paragraph, *unclear.* \"Cohomology would prove the conjugacy of complements in general\", but complements are not conjugate in general, as the lesson's own witness on $D_4 \\times C_2$ shows. *Fixed:* it now says that cohomology proves, without Sylow's theorems, that complements of an abelian normal subgroup of coprime order are conjugate (part of [[grp.solvable.schur-zassenhaus]]), and that complements are not conjugate in general, pointing to [[grp.classification.false-inequivalent-actions-differ]].\n5. [[grp.classification.order-p-squared-q-scheme]], paragraph after the statement, *nit.* It said that part 2 needs the orders coprime only for the \"only if\" half, while the hypothesis stated and used is that the orders are powers of different primes. *Fixed:* the paragraph says \"powers of different primes\", and adds that coprime orders would do but the proof given uses Sylow's theorems.\n6. Comparison of the two proofs of [[grp.classification.order-18]] (not a unit), *nit.* \"A cyclic group cannot split into two non-trivial factors\" is false ($C_6 \\cong C_2 \\times C_3$). *Fixed:* \"a cyclic group of prime-power order cannot be the direct product of two non-trivial subgroups, as it has only one subgroup of prime order\".\n7. [[grp.classification.faithful-c4-on-cp-unique.proof-isomorphism-criterion]], *unclear.* \"Taking $G$ to be $F_{4p}$ itself gives the last claim\" yields only $G' \\cong F_{4p}$; that $G \\cong F_{4p}$ needs that $C_p \\rtimes_\\varphi C_4$ is $F_{4p}$ by definition, which was not said. *Fixed:* the last sentences now say that $C_p \\rtimes_\\varphi C_4$ is $F_{4p}$ by the definition, so $G \\cong F_{4p}$ and $G' \\cong G \\cong F_{4p}$; [[grp.classification.f4p]] is added to *Uses*.\n8. [[grp.classification.faithful-c4-on-cp-unique.proof-replace-b-by-b-cubed]], *nit.* \"By part 2 of the same theorem\" was ambiguous between the two theorems just cited. *Fixed:* the step names part 2 of [[grp.classification.twist-up-to-generator-change]] (with $k = 3$) for the isomorphism and part 3 of [[grp.classification.twist-determines-the-group]], applied to $a$, $b^3$ and $a'$, $b'$, for the explicit map.\n9. [[grp.classification.eg-order-12-as-4p]], *nit.* It set $p = 2$, $q = 3$ in the scheme's letters, then wrote \"for a prime $p \\ge 5$, run 1 with $H = C_p$\", where run 1 has $H = C_q$. *Fixed:* the sentence uses a new letter: for a prime $\\ell \\ge 5$, order $4\\ell$ is the scheme with $p = 2$ and $q = \\ell$, and run 1 with $H = C_\\ell$ gives only abelian groups.\n10. Notation across the lesson, *nit.* $\\varphi$ was both Euler's function and a homomorphism; $P$ both a Sylow subgroup and the matrix of Exercise 10; $I$ both the identity matrix and the inverted subgroup in Proof B on order $18$. *Fixed:* Euler's function is no longer written as a symbol (the proof of the table of invariants says which $r^k$ have order $2p$, and the example of order $75$ counts the units modulo $25$); the matrix of Exercise 10 is $A$, also in the section on techniques; the fixed and inverted parts of Proof B on order $18$ are $P_+$ and $P_-$, also in the comparison of the proofs.\n11. `x.grp.classification.orders-4p-and-p-squared-q.03`, *unclear (form).* It was answered word for word by [[grp.classification.faithful-c4-on-cp-unique]] and the definition of $F_{4p}$. *Fixed:* the exercise keeps its id and form and moves to a setting the text does not treat: the groups $G_t = C_{17} \\rtimes C_8$ with twists $t = 2, 8, 4, 15$. Two pairs are isomorphic by a change of generator ($8 = 2^3$, $15 = 2^5$) and one is not, as the centres have orders $1$ and $2$. Its level is now $2$, as part (b) needs an invariant. (The attacker's suggested alternative, twists $2$ and $3$ of $C_7 \\rtimes C_3$, would not work: $3$ has order $6$ modulo $7$.) The script asserts the powers of $2$ modulo $17$, both isomorphisms and both centres.\n12. `x.grp.classification.orders-4p-and-p-squared-q.05`, parts (a) and (b), *unclear.* The column \"A model\" of [[grp.classification.eg-order-20]] gave both answers, and (b) was solved \"by definition\". *Fixed:* (a) is now the group of units modulo $25$, shown to be $C_{20}$ because $2$ has order $20$; (b) is now the subgroup of $S_7$ generated by $(0\\,1\\,2\\,3\\,4)(5\\,6)$ and $(1\\,4)(2\\,3)$, shown to be $D_{10}$ by an element of order $10$ and an involution inverting it. (c) is unchanged. The techniques lines are changed to match, and the script asserts both new identifications.\n13. `x.grp.classification.orders-4p-and-p-squared-q.17`, part (c), *unclear.* Its solution was the \"Why it is tempting\" sentence of [[grp.classification.false-larger-prime-normal]], and \"the subgroup of order $p^2$\" presupposed uniqueness. *Fixed:* (c) now asks whether, for $p > q$, a group of order $p^2 q$ has a normal subgroup of order $p$. The answer is false: in the non-abelian group of order $75$ a normal subgroup of order $5$ would be a line fixed by $M$, giving a root of $\\lambda^2 + \\lambda + 1$ in $\\mathbb{F}_5$, and there is none. The solution says why the tempting argument fails. The script asserts the values of $\\lambda^2 + \\lambda + 1$ and that none of the six subgroups of order $5$, and none of order $3$, is normal.\n14. `x.grp.classification.orders-4p-and-p-squared-q.09`, *nit (form).* The flaw was the content of [[grp.classification.false-order-20-element-of-order-10]], with the same witness, so the reader only had to recall it. *Fixed:* the exercise keeps its id, form and level and now gives a flawed argument for a true statement the lesson does not discuss in this form: every group of order $28$ has an element of order $14$, with the wrong step calling a subgroup of order $14$ cyclic by testing $2 \\not\\equiv 1 \\pmod 7$ instead of whether $2$ divides $7 - 1$. The witness is $\\langle r^2, s \\rangle \\cong D_7$ in $D_{14}$. [[grp.sylow.order-pq]] is added to `assumes`. The script asserts the three subgroups of order $14$ of $D_{14}$ above $\\langle r^2 \\rangle$, that only $\\langle r \\rangle$ among them is cyclic, and that all four groups of order $28$ have an element of order $14$.\n15. `x.grp.classification.orders-4p-and-p-squared-q.08`, *nit.* Its first half, that $\\mathrm{Dic}_p$ has exactly one involution, repeated the paragraph on $\\mathrm{Dic}_p$ in the proof of [[grp.classification.order-4p-distinct]]. *Fixed:* the exercise now takes the centre from that proof and asks for the quotient by the centre and for a proof that no subgroup of $\\mathrm{Dic}_p$ is isomorphic to $D_p$ (a copy would hold $p \\ge 3$ involutions). It stays unmarked by the script, being about every odd prime; the script asserts instances for $p = 3, 5, 7$.\n16. `x.grp.classification.orders-4p-and-p-squared-q.14`, *nit.* It was Exercise 2(c) with $p$ general, by the same proof. *Fixed:* Exercise 14 now asks for the number of subgroups of index $2$: $1$ if a Sylow $2$-subgroup is cyclic and $3$ if not. Its proof is different: a subgroup of index $2$ contains every square, hence the subgroup $P$ of order $p$, and the correspondence theorem matches such subgroups with those of $G/P \\cong Q$. The part on $A_4$ is kept. The script asserts the counts $1, 3, 3, 1, 1$ for $p = 5, 7, 13$.\n17. `x.grp.classification.orders-4p-and-p-squared-q.04`, part (a), *nit.* The number of involutions could be read straight off the table of [[grp.classification.eg-order-20]]. *Fixed:* (a) now asks for the number of conjugacy classes of $D_{10}$, $\\mathrm{Dic}_5$ and $F_{20}$ and whether it separates them; the answer is $8$, $8$, $5$, so it does not. (b) now excludes every count of elements of one order. [[grp.cosets.conjugate]] is added to `assumes` and [[tech.act-by-conjugation-on-elements]] to the techniques; the script asserts the class numbers and the class sizes of $F_{20}$.\n18. `x.grp.classification.orders-4p-and-p-squared-q.16`, *nit (level).* Part (a) was answered by [[grp.classification.order-18]]; part (b) named exactly the computations needed, heavy scaffolding for level $4$; part (c) cited Exercise 10, which is stated only over $\\mathbb{F}_3$. *Fixed:* the old (a) is dropped (the solution of the new (a) notes the case $p = 3$); the level is now $3$; and the step \"conjugate matrices give isomorphic groups\" now cites the \"if\" half of part 2 of [[grp.classification.order-p-squared-q-scheme]], with Exercise 10 as the case $p = 3$.\n19. `x.grp.classification.orders-4p-and-p-squared-q.10`, *nit.* \"Lets the three canonical forms stand for all twelve involutions of the largest class\" was muddled. *Fixed:* \"lets $\\mathrm{diag}(1, -1)$ stand for all twelve matrices of its conjugacy class; the other two canonical forms, $I$ and $-I$, are each alone in their class\". The script now asserts the isomorphism for every $M$ with $M^2 = I$ and every $A \\in GL_2(\\mathbb{F}_3)$.\n20. `x.grp.classification.orders-4p-and-p-squared-q.02`, part (c), *nit.* \"Let $P$ be the normal subgroup of order $5$\" gave no reason. *Fixed:* the count $n_5 \\mid 4$, $n_5 \\equiv 1 \\pmod 5$ is given.\n21. [[grp.classification.pair-order-20-and-order-28]], *nit.* That the only central element of the affine group is the identity was asserted without reason. *Fixed:* the two-line argument is given (commuting with $x \\mapsto x + 1$ forces $u = 1$, then commuting with $x \\mapsto 2x$ forces $c = 0$), and the script asserts both steps.\n22. The `check` marks, *unclear.* The record said that claims about every prime earn no `script` mark, yet several units marked `script` made such claims: [[grp.classification.false-4p-normal-sylow-p]], [[grp.classification.false-larger-prime-normal]], [[grp.classification.eg-order-12-as-4p]], [[grp.classification.false-4p-count-constant]], and Exercises 14, 16(c) and 17(b). *Fixed:* `script` is removed from those four units and from Exercises 14, 16 and 17, and the rule is restated below and checked against every unit. That check took `script` off four more units, as the rule of [[lesson.grp.classification.list-up-to-15]] (round 2, objection 3) and of [[lesson.grp.classification.five-groups-of-order-12]] requires: the opening pair, whose answer states the criterion $p \\equiv 1 \\pmod 4$ for every prime, and [[grp.classification.eg-order-45-and-75]] and Exercises 7 and 15, which prove the complete list at orders $45$, $75$, $99$ and $175$ by their own arguments, with no cited list for the script to read. The script still asserts the concrete claims of all eleven units, in blocks headed \"instances of\".\n23. Section on techniques and `x.grp.classification.orders-4p-and-p-squared-q.15`, *nit.* The section credited Exercise 15 with [[tech.narrow-the-sylow-count]], which its own techniques line omitted. *Fixed:* the line now tags it, since the solution counts the subgroups of order $25$. The section and the solutions' lines were checked against each other in both directions after the changes of this round.\n24. *Uses* lines, *nit.* [[grp.classification.order-4p.proof-centraliser-of-p]] omitted [[grp.sylow.existence]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.commuting-coprime-orders]] and [[grp.cosets.index-two-normal]] (the last named in `assumes` for it); [[grp.classification.order-18.proof-fixed-and-inverted-parts]] omitted what it inherits from Proof A and [[grp.classification.split-data-determine-group]]. *Fixed in part:* the first three are added to Proof B on order $4p$; Proof B on order $18$ now lists the set-up it takes from Proof A and names [[grp.classification.split-data-determine-group]] at its step for $\\mathrm{Dih}(C_3 \\times C_3)$. *Not changed:* Proof B on order $4p$ does not use [[grp.cosets.index-two-normal]] (it gets $g^2 \\in C$ from $C$ being a kernel of index $2$), so the reason in `assumes` that said it did is corrected instead.\n25. Front matter, `assumes` for [[grp.foundations.commuting-coprime-orders]], *nit.* The reason said it finds elements of order $4p$, but $C_{4p}$ comes from the Chinese remainder theorem. *Fixed:* the reason now names the elements of order $2p$, $14$, $18$ and $22$ it finds, and where.\n26. [[grp.classification.eg-models-of-order-4p]], *nit.* An example unit made claims about every odd prime and was cited as a warrant in Proof A and Proof B on order $4p$ and in Exercise 11. *Fixed:* the claim it served is now the lemma [[grp.classification.order-4p-by-twist]], with its own proof [[grp.classification.order-4p-by-twist.proof-exhibit-a-pair]], and the proofs and Exercise 11 cite the lemma. The example keeps its id and now only illustrates the five actions, pointing to the lemma and to the two proofs.\n27. Statements section, $\\mathrm{Dih}(C_p \\times C_p)$, *nit.* It was defined in running text with no unit, but used as a named group in the theorem on order $18$ and in Exercise 16. *Fixed:* it is now the definition unit [[grp.classification.dih-cp-cp]], with its elements and product rule.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the units changed or added in round 1: [[grp.classification.pair-order-20-and-order-28]]; [[grp.classification.dih-cp-cp]]; [[grp.classification.order-4p-by-twist]] and its proof [[grp.classification.order-4p-by-twist.proof-exhibit-a-pair]]; [[grp.classification.order-p-squared-q-scheme]] and [[grp.classification.order-p-squared-q-scheme.proof-conjugate-the-complement]]; both proofs of [[grp.classification.faithful-c4-on-cp-unique]]; both proofs of [[grp.classification.order-4p]]; [[grp.classification.order-4p-distinct.proof-centre-and-sylow-2]]; [[grp.classification.order-18.proof-fixed-and-inverted-parts]] with the comparison of the proofs; [[grp.classification.eg-models-of-order-4p]], [[grp.classification.eg-order-12-as-4p]], [[grp.classification.eg-order-45-and-75]]; [[grp.classification.false-4p-normal-sylow-p]], [[grp.classification.false-4p-count-constant]], [[grp.classification.false-larger-prime-normal]]; Exercises 2 to 11 and 14 to 17; and the front matter and this record. It also re-read [[grp.classification.f4p]] and [[grp.classification.order-18.proof-canonical-forms]] and had no objection to them. It recomputed by brute force the data of Exercises 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 16 and 17, the group of order $75$, and the pairs of the new lemma in $C_{4p}$, $\\mathrm{Dic}_p$ and $F_{4p}$ for $p = 3, 5, 7, 13$, and found them all right, and it agreed with the two answers of round 1 that changed nothing (objection 24 and the aside to objection 11). It raised 11 objections: no error, 2 unclear points and 9 nits. Each was checked against the text and, where it turned on a cited unit, against that unit in [[lesson.grp.classification.orders-2p-pq-and-p-squared]]. All 11 are resolved; none is open, and no unit is disputed. Every unit it examined is now marked `attacked`, the three units added in round 1 among them. The changes made in this round were not attacked again; the script was rerun on them.\n\n1. [[grp.classification.faithful-c4-on-cp-unique.proof-replace-b-by-b-cubed]] and `x.grp.classification.orders-4p-and-p-squared-q.03`, *unclear.* Both cite parts 1 and 2 of [[grp.classification.twist-up-to-generator-change]] for $b$ of order $4$ and of order $8$, while the lesson described that theorem as the move at order $pq$; and Exercise 3 wrote $a$, $b$ for the generators of every $G_t$. *Fixed in part:* in Exercise 3 the generators of $G_t$ are now $a_t$, $b_t$; both places now say in one line that $b^k$ has order $n$ and $b^k a b^{-k} = a^{t^k}$, and Exercise 3 gets its isomorphisms $a_8^k b_8^j \\mapsto a_2^k b_2^{3j}$ and $a_{15}^k b_{15}^j \\mapsto a_2^k b_2^{5j}$ from part 3 of [[grp.classification.twist-determines-the-group]]; the connection in the front matter, the Connections section and the reason in `assumes` now say that parts 1 and 2 hold for any $m$ and $n$, and the reason names Exercise 3. *Not changed:* the citations are kept, because parts 1 and 2 of that theorem are stated for any orders $m$ and $n$ and any $k$ coprime to $n$; only its part 3 is about order $pq$. The script now also asserts that $b_2^3$ and $b_2^5$ have order $8$ and twists $8$ and $15$.\n2. The `check` marks and `checks.attack`, *unclear.* Units rewritten in round 1 carried `attacked` though no attacker had read their new text, while the three units added in round 1 were `none` for exactly that reason; and three steps marked `attacked` rested on the unattacked lemma [[grp.classification.order-4p-by-twist]]. *Fixed:* this round has now attacked every one of those units, the lemma included, so all are marked `attacked` on one convention: a unit is `attacked` when an attacker has read its present text, apart from the changes answering the latest round, which this record lists. `checks.attack` records both rounds and what each read.\n3. `x.grp.classification.orders-4p-and-p-squared-q.11`, *nit.* It is marked `script` but proves by its own argument that a group of order $28$ with cyclic Sylow $2$-subgroups is $C_{28}$ or $\\mathrm{Dic}_7$, which the rule seemed to exclude; and the record did not list its claim $n_2(\\mathrm{Dic}_7) = 7$. *Fixed:* the script now asserts the conclusion on every group of the list of order $28$ ([[grp.classification.eg-order-28]], from [[grp.classification.order-4p]]): exactly $C_{28}$ and $\\mathrm{Dic}_7$ have cyclic Sylow $2$-subgroups. The record now lists that and $n_2(\\mathrm{Dic}_7) = 7$, and the rule below says that a claim about all groups of one fixed order is asserted on the cited list even when the unit also proves it by its own argument, as Exercises 6, 9 and 11 do; the exclusion is for complete lists proved with no list cited (orders $45$, $75$, $99$ and $175$). So `script` stays. Round 1's claim that the rule was checked against every unit was wrong in one place: Exercise 11 had been left out of the listing.\n4. *Uses* lines, *nit.* Proof A of [[grp.classification.faithful-c4-on-cp-unique]] and the proof of the table of invariants cite [[grp.classification.f4p]]; Step 5 of Proof A on order $4p$ cites [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]]; Proof B of the faithful theorem cites part 1 of the scheme; Proof B on order $18$ needs [[grp.pgroups.order-p-squared]]; none was in the *Uses* line. *Fixed:* all are added.\n5. Front matter, reasons in `assumes`, *nit.* The reason for [[grp.classification.twist-determines-the-group]] said it names the groups in both proofs on order $4p$, which now cite the lemma; those for [[grp.sylow.conjugacy]], [[grp.sylow.counting]], [[grp.homs.correspondence]] and [[grp.classification.dihedral-from-inverting-involution]] left out uses. *Fixed:* the first now names the proof of the lemma, Proof A of the faithful theorem, the proof of the table (part 2) and Exercise 3; the others add Exercise 2(b); Exercise 9 step (1), the example of order $12$ read as $4p$ and the false statement on the larger prime; Exercise 9 step (2); and Exercises 5(b), 9 and 16 and the remark on $D_n$ in [[grp.classification.dih-cp-cp]].\n6. `x.grp.classification.orders-4p-and-p-squared-q.16`, *nit.* $\\beta$ named the automorphism by which $b$ acts on $P$ and then the automorphism of $\\langle b \\rangle$ in $(\\ast)$; and the record spoke of \"classes of involutions\" in $GL_2(\\mathbb{F}_3)$ including the class of $I$, which is not an involution. *Fixed:* the action is now $\\theta$; the record, and the section on techniques, now say \"conjugacy classes of matrices with $M^2 = I$\".\n7. [[grp.classification.order-p-squared-q-scheme]], paragraph after the statement, *nit.* It said that the conjugacy of complements of [[grp.solvable.schur-zassenhaus]] would allow coprime orders in general; but for a non-abelian normal subgroup that conjugacy rests on the Feit–Thompson theorem, and the step $f(\\bar N) = \\bar N$ would need a normal Hall subgroup to be unique, not that a normal Sylow subgroup is. *Fixed:* the paragraph now says that for coprime orders the proof would need two other facts, that a normal subgroup of order coprime to its index is the only subgroup of its order ([[grp.cosets.normal-coprime-index-unique]]) and the conjugacy part of [[grp.solvable.schur-zassenhaus]], whose proof in general rests on the Feit–Thompson theorem. The closing paragraph of the proof already limits the cohomology route to an abelian normal subgroup and is unchanged.\n8. [[grp.classification.order-4p-by-twist]] and its proof, *nit.* The hypothesis $\\langle a \\rangle \\cap \\langle b \\rangle = \\lbrace e \\rbrace$ follows from the orders; \"as $p$ is odd\" was not why $g^4$ and $g^p$ have orders $p$ and $4$; the proof did not say how $G$ meets the hypotheses of [[grp.classification.twist-determines-the-group]]; and the unit is of kind `theorem` but headed \"Lemma\". *Fixed:* the intersection is no longer a hypothesis and the statement says why it holds; \"as $p$ is odd\" is gone; the proof now opens by checking the hypotheses ($|G| = 4p$, $\\langle a \\rangle$ normal, the intersection trivial by Lagrange's theorem) and notes that $\\langle a \\rangle \\langle b \\rangle = G$ by the product formula, which is added to *Uses*. *Not changed:* the heading, since kind `theorem` covers lemmas (section 1 of the format).\n9. [[grp.classification.dih-cp-cp]], *nit.* \"The same construction with $C_n$ gives $D_n$\" had no reason, and the elements were pairs $(v, b^j)$ while Proof A on order $18$ writes $v b^j$. *Fixed:* the definition now shows that $(0, b)$ inverts $(1, e)$, of order $n$, citing [[grp.classification.dihedral-from-inverting-involution]], and says that $(v, e)(0, b) = (v, b)$ is written $v b$.\n10. [[grp.classification.eg-order-45-and-75]], *nit.* \"Run 1 is the only run\" was loose, since run 2 still runs and gives the two abelian groups. *Fixed:* \"every group of order $75$ arises in run 1, with $N$ of order $25$. Run 2 gives only the two abelian groups, as a group of order $25$ has no non-trivial homomorphism to $\\mathrm{Aut}(C_3)$, of order $2$.\"\n11. Comparison of the two proofs of [[grp.classification.order-18]], *nit.* It said that Proof B works for any abelian $P$ of odd order, but its step $v = v^{10} = (v^2)^5$ uses $|P| = 9$. *Fixed:* the comparison now says that for odd order $m$ the step becomes $v = v^{m+1} = (v^2)^{(m+1)/2}$.\n\n**Script.** `checks/orders_4p_p2q.py` builds the groups as sets of pairs or triples with an explicit product ($C_m \\rtimes C_n$ with a given twist, $C_p \\rtimes V_4$ with given signs, $D_n$, $\\mathrm{Dic}_n$, $(\\mathbb{F}_p)^2 \\rtimes C_n$ with a given matrix) and as permutation groups, and it searches for isomorphisms by sending generators to elements of the same orders. It asserts the concrete claims of the units marked `script`:\n\n- the examples of orders $20$ and $28$: every entry of both tables (twists, centres, numbers of elements of each order), the model of $F_{20}$ by affine maps and inside $S_5$, the orders of the units modulo $7$, and that all four groups of order $28$ have an element of order $14$;\n- the witnesses of [[grp.classification.false-order-20-element-of-order-10]], [[grp.classification.false-order-18-trivial-centre-dihedral]] and [[grp.classification.false-inequivalent-actions-differ]] (for the last, that $f$ is an isomorphism from $D_4 \\rtimes_\\psi C_2$ to $D_4 \\times C_2$, that $\\psi(h)$ is not the identity, and that $(s, h)$ is not central);\n- the answers to Exercises 1 to 6 and 9 to 13, and the concrete claims inside their solutions: the actions at orders $44$ and $52$; the normal subgroups of Exercise 2 in all five groups of orders $20$, $28$ and $18$; the powers of $2$ modulo $17$, the orders and twists of $b_2^3$ and $b_2^5$, the isomorphisms $G_8 \\to G_2$ and $G_{15} \\to G_2$ and the centres of $G_2$ and $G_4$ in Exercise 3; the class numbers $8$, $8$, $5$, the classes of reflections of $D_{10}$ and of the $x^k y$ of $\\mathrm{Dic}_5$, and the class sizes of $F_{20}$, the separating invariants, and that no single count of elements of one order separates the three non-abelian groups of order $18$, in Exercise 4; the three groups of Exercise 5, among them the units modulo $25$ and the subgroup of $S_7$; elements of order $22$ in all groups of order $44$ and none of order $26$ in $F_{52}$; the subgroups of order $14$ of $D_{14}$ above $\\langle r^2 \\rangle$ in Exercise 9; the map $f$ of Exercise 10 for every $M$ with $M^2 = I$ and every $A$; the twists of Exercise 11, that $\\mathrm{Dic}_7$ has seven Sylow $2$-subgroups, and that among the four groups of order $28$ exactly $C_{28}$ and $\\mathrm{Dic}_7$ have cyclic Sylow $2$-subgroups; the numbers of Sylow $2$-subgroups $1, 1, 5, 5, 5$; and the primes of Exercise 13 and the non-trivial centres of the five groups of order $8$.\n\n**The rule for `script`.** A unit is marked `script` when the script asserts every concrete claim it makes: each order, count, list, centre, twist or matrix of a named group, each claim that two named groups are or are not isomorphic, and each claim about all groups of one fixed order that is read from a cited complete list and asserted on every group of that list, even when the unit also proves it by an argument of its own, as Exercises 6, 9 and 11 do at orders $44$ and $28$, whose lists [[grp.classification.order-4p]] gives. A general fact used as a step, cited by id or argued in a line, is not a concrete claim: the attack checks it and the script asserts its instances. A unit is not marked `script` when its statement or its argument is a claim about every prime, or every pair of primes $p$, $q$, or when it proves the complete list of groups of an order by an argument of its own, with no cited list for the script to read. Under this rule the following units are not marked `script`, and the script checks instances of them, in blocks headed \"instances of\":\n\n- the opening pair: the powers of $2$ modulo $5$, $b a b^{-1} = a^2$ and $b^2 a b^{-2} = a^{-1}$ in the affine model, that it has order $20$ and trivial centre, with the two steps of the reason, the fourth powers modulo $7$, and that $b^2$ commutes with $a$ for both twists of order $28$;\n- the theorems, their proofs, the definitions and [[grp.classification.eg-models-of-order-4p]]: for every prime $5 \\le p < 50$, that the named groups of order $4p$ have the element orders and centres of the table of [[grp.classification.order-4p-distinct]] and are pairwise told apart by them, and that there are $5$ or $4$ of them according to $p$ modulo $4$; for $p = 5, 7, 11, 13$, that every homomorphism from $C_4$ or $V_4$ to the units modulo $p$ gives the group that Steps 3 and 4 of Proof A name; for $p = 5, 7, 13$, the centraliser structure used in Proof B; for $p \\equiv 1 \\pmod 4$ below $50$, that the two elements of order $4$ are $i$ and $-i = i^3$, and, up to $p = 17$, that $a \\mapsto a$, $b \\mapsto b^3$ is an isomorphism between the two faithful groups; for $p = 3, 5, 7, 13$, the pairs exhibited in the proof of [[grp.classification.order-4p-by-twist]] and that each twist gives the group it names; for $p = 3, 5$, that the generator of $C_2$ inverts every element in $\\mathrm{Dih}(C_p \\times C_p)$; for order $18$, the solutions of $t^2 \\equiv 1 \\pmod 9$, the conjugacy classes of matrices with $M^2 = I$ in $GL_2(\\mathbb{F}_3)$ (sizes $1$, $1$, $12$), that each action gives the group the proof names, and that the five groups have different invariants; and for the scheme, the Sylow arithmetic at orders $12$, $45$ and $75$, and, for primes below $200$, that the Sylow subgroup of the larger prime of $p^2 q$ is forced to be normal except at $(p, q) = (2, 3)$;\n- [[grp.classification.eg-order-12-as-4p]], [[grp.classification.false-4p-normal-sylow-p]], [[grp.classification.false-4p-count-constant]] and [[grp.classification.false-larger-prime-normal]]: their witnesses ($n_3 \\in \\lbrace 1, 4 \\rbrace$, the four subgroups of order $3$ of $A_4$, none normal, and its normal $V_4$; the counts $5$ and $4$ at orders $20$ and $28$), that every action of $C_4$ or $V_4$ on $C_3$ gives one of $C_{12}$, $C_6 \\times C_2$, $D_6$, $\\mathrm{Dic}_3$ and that $A_4$ is none of them, the orders $2$ and $6$ of $\\mathrm{Aut}(C_4)$ and $\\mathrm{Aut}(V_4)$, and, for primes below $200$, that $4 \\equiv 1 \\pmod p$ only for $p = 3$;\n- [[grp.classification.eg-order-45-and-75]] and Exercises 7 and 15: the Sylow counts at orders $45$, $75$, $99$ and $175$; the orders $6$, $20$, $48$ and $480$ of $\\mathrm{Aut}(C_9)$, $\\mathrm{Aut}(C_{25})$, $GL_2(\\mathbb{F}_3)$ and $GL_2(\\mathbb{F}_5)$; $M^2$ and $\\det(M - I) = 3$, that $M$ has order $3$, and that the group it defines has order $75$, $24$ elements of order $5$, $50$ of order $3$, $25$ subgroups of order $3$ and trivial centre; that the groups named at each order differ; and the ten subgroups of order $3$ of $GL_2(\\mathbb{F}_5)$, all conjugate, with the two non-trivial actions on one of them giving isomorphic groups;\n- Exercises 8, 14, 16 and 17: for $p = 3, 5, 7$, that $\\mathrm{Dic}_p$ has one involution, centre $\\lbrace e, x^p \\rbrace$ and no subgroup isomorphic to $D_p$; for $p = 5, 7, 13$, the numbers $1, 3, 3, 1, 1$ of subgroups of index $2$, and that $A_4$ has no subgroup of order $6$; for $p = 3, 5, 7$, the three conjugacy classes of matrices with $M^2 = I$, the two square roots of $1$ modulo $p^2$, and five pairwise different groups of order $2p^2$ with the centres stated; and the witnesses of Exercise 17, $A_4$ and the group of order $75$ with no normal subgroup of order $5$ or $3$.\n\nThe three units added in round 1 were attacked in round 2 and are marked `attacked`; they are not marked `script`, as the definition, the lemma and its proof make claims about every prime. The script asserts their instances, in the block headed \"instances of grp.classification.order-4p-by-twist and grp.classification.dih-cp-cp\"."
+    }
+  ],
+  "units": [
+    "grp.classification.pair-order-20-and-order-28",
+    "grp.classification.f4p",
+    "grp.classification.dih-cp-cp",
+    "grp.classification.order-4p-by-twist",
+    "grp.classification.order-p-squared-q-scheme",
+    "grp.classification.faithful-c4-on-cp-unique",
+    "grp.classification.order-4p",
+    "grp.classification.order-4p-distinct",
+    "grp.classification.order-18",
+    "grp.classification.order-p-squared-q-scheme.proof-conjugate-the-complement",
+    "grp.classification.faithful-c4-on-cp-unique.proof-replace-b-by-b-cubed",
+    "grp.classification.faithful-c4-on-cp-unique.proof-isomorphism-criterion",
+    "grp.classification.order-4p-by-twist.proof-exhibit-a-pair",
+    "grp.classification.order-4p.proof-semidirect-cases",
+    "grp.classification.order-4p.proof-centraliser-of-p",
+    "grp.classification.order-4p-distinct.proof-centre-and-sylow-2",
+    "grp.classification.order-18.proof-canonical-forms",
+    "grp.classification.order-18.proof-fixed-and-inverted-parts",
+    "grp.classification.eg-models-of-order-4p",
+    "grp.classification.eg-order-20",
+    "grp.classification.eg-order-28",
+    "grp.classification.eg-order-12-as-4p",
+    "grp.classification.eg-order-45-and-75",
+    "grp.classification.false-4p-normal-sylow-p",
+    "grp.classification.false-4p-count-constant",
+    "grp.classification.false-larger-prime-normal",
+    "grp.classification.false-order-20-element-of-order-10",
+    "grp.classification.false-order-18-trivial-centre-dihedral",
+    "grp.classification.false-inequivalent-actions-differ",
+    "x.grp.classification.orders-4p-and-p-squared-q.01",
+    "x.grp.classification.orders-4p-and-p-squared-q.02",
+    "x.grp.classification.orders-4p-and-p-squared-q.03",
+    "x.grp.classification.orders-4p-and-p-squared-q.04",
+    "x.grp.classification.orders-4p-and-p-squared-q.05",
+    "x.grp.classification.orders-4p-and-p-squared-q.06",
+    "x.grp.classification.orders-4p-and-p-squared-q.07",
+    "x.grp.classification.orders-4p-and-p-squared-q.08",
+    "x.grp.classification.orders-4p-and-p-squared-q.09",
+    "x.grp.classification.orders-4p-and-p-squared-q.10",
+    "x.grp.classification.orders-4p-and-p-squared-q.11",
+    "x.grp.classification.orders-4p-and-p-squared-q.12",
+    "x.grp.classification.orders-4p-and-p-squared-q.13",
+    "x.grp.classification.orders-4p-and-p-squared-q.14",
+    "x.grp.classification.orders-4p-and-p-squared-q.15",
+    "x.grp.classification.orders-4p-and-p-squared-q.16",
+    "x.grp.classification.orders-4p-and-p-squared-q.17"
+  ]
+}

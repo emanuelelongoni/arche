@@ -1,0 +1,15 @@
+id: tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = \mathbb{Z}$ and $H = 2\mathbb{Z}$, the even integers. The map $n \mapsto 2n$ is a homomorphism $\mathbb{Z} \to 2\mathbb{Z}$, injective because $2n = 0$ forces $n = 0$, and onto by the definition of $2\mathbb{Z}$. So $2\mathbb{Z} \cong \mathbb{Z}$, though $1 \notin 2\mathbb{Z}$. The same happens for quotients: the Prüfer $2$-group is isomorphic to its quotient by its subgroup of order $2$ ([[grp.zoo.false-proper-quotient-is-never-isomorphic-to-the-group]]).
+
+  *The step that breaks.* "Fewer elements" is not "a different number of elements". The order is still an invariant of infinite groups, but $\mathbb{Z}$ and $2\mathbb{Z}$ have the same infinite cardinality, so it does not differ, and the finite argument has nothing to stand on. "Contains $1$" does differ, but it refers to the integers inside which both groups sit, not to the addition of either group. For infinite groups one has to find an invariant that actually takes different values, such as the rank in Exercise 14 or divisibility in the last worked instance; for $\mathbb{Z}$ and $2\mathbb{Z}$ there is none, since they are isomorphic.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 253
+  last: 263
+refutes: tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup
+references:
+- grp.zoo.false-proper-quotient-is-never-isomorphic-to-the-group

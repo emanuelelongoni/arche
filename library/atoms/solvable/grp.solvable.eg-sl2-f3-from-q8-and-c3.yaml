@@ -1,0 +1,25 @@
+id: grp.solvable.eg-sl2-f3-from-q8-and-c3
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example ($SL_2(\mathbb{F}_3)$ is built from $Q_8$ and $C_3$).** Let $G = SL_2(\mathbb{F}_3)$, the $2 \times 2$ matrices of determinant $1$ over the field $\mathbb{F}_3$ with three elements ([[grp.zoo.sl2-f3]]). It has $24$ elements: $GL_2(\mathbb{F}_3)$ has $(9-1)(9-3) = 48$, and the determinant maps it onto $\mathbb{F}_3^\times$, of order $2$, with kernel $G$. Counting by order, $G$ has $1$ element of order $1$, $1$ of order $2$ (namely $-I$), $6$ of order $4$, $8$ of order $3$ and $8$ of order $6$.
+
+  *A normal subgroup isomorphic to $Q_8$.* A Sylow $2$-subgroup $P$ of $G$ has order $8$ ([[grp.sylow.existence]]), and each of its elements has order $1$, $2$, $4$ or $8$. There is no element of order $8$, so $P$ lies inside the set of the $8$ elements of order $1$, $2$ or $4$, and having $8$ elements, it is that set. So $P$ is the only Sylow $2$-subgroup, hence normal ([[grp.sylow.normal-iff-unique]]). With
+
+  $$i = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},$$
+
+  one has $i^2 = j^2 = -I$ and $ji = -ij$, and $P = \lbrace \pm I, \pm i, \pm j, \pm ij \rbrace$ is a copy of $Q_8$. The quotient $G/P$ has order $3$, so it is $C_3$.
+
+  *So $G$ is solvable*, with $\operatorname{dl}(G) \le \operatorname{dl}(Q_8) + \operatorname{dl}(C_3) = 2 + 1 = 3$, by part 3 of [[grp.solvable.closure-properties]]; $\operatorname{dl}(Q_8) = 2$ because $Q_8$ is not abelian and $Q_8/\lbrace \pm I \rbrace$ has order $4$, so is abelian.
+
+  *The bound is attained.* $G' \le P$ by (F1). With $c = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, of order $3$, the commutator $[c, i]$ has order $4$. The six elements of order $4$ are all conjugate in $G$, and $G'$ is normal, so $G'$ contains all six and their squares $-I$ and $I$: $G' = P$. Then $G'' = P' = \lbrace \pm I \rbrace$ and $G''' = 1$, so $\operatorname{dl}(G) = 3$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 334
+  last: 346
+references:
+- grp.solvable.closure-properties
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+- grp.zoo.sl2-f3

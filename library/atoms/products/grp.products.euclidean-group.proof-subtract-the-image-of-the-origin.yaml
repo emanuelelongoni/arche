@@ -1,0 +1,67 @@
+id: grp.products.euclidean-group.proof-subtract-the-image-of-the-origin
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on isometries.**
+
+  *Idea.* Follow $f$ by the translation that brings $f(0)$ back to $0$. The result is an isometry fixing the origin; it preserves lengths, hence inner products, and a map that preserves inner products is linear.
+
+  *Maps of the stated form are isometries.* If $A^{\mathsf{T}} A = I$ then $\langle Au, Au \rangle = u^{\mathsf{T}} A^{\mathsf{T}} A u = \langle u, u \rangle$ for every $u$, so $|(Ax + b) - (Ay + b)| = |A(x - y)| = |x - y|$.
+
+  *Part 1.* Let $f$ be an isometry, $b = f(0)$, and $g(x) = f(x) - b$. Then $g$ is an isometry, since $g(x) - g(y) = f(x) - f(y)$, and $g(0) = 0$.
+
+  *Step 1: $g$ preserves lengths.* $|g(x)| = |g(x) - g(0)| = |x - 0| = |x|$.
+
+  *Step 2: $g$ preserves inner products.* For all vectors $u, v$, expanding $|u - v|^2 = \langle u - v, u - v \rangle$ gives $2\langle u, v \rangle = |u|^2 + |v|^2 - |u - v|^2$. Apply this to $u = g(x)$, $v = g(y)$, and use step 1 and $|g(x) - g(y)| = |x - y|$:
+
+  $$2\langle g(x), g(y) \rangle = |x|^2 + |y|^2 - |x - y|^2 = 2\langle x, y \rangle .$$
+
+  *Step 3: $g$ is linear.* Let $x, y \in \mathbb{R}^n$ and $c, d \in \mathbb{R}$, and put $z = cx + dy$. Expand $|g(z) - c\,g(x) - d\,g(y)|^2$ as a sum of inner products of pairs taken from $g(z), g(x), g(y)$, with coefficients built from $c$ and $d$. By step 2 each of these inner products equals the inner product of the corresponding pair from $z, x, y$. So the sum equals the same expansion of $|z - cx - dy|^2$, which is $0$. Hence $g(cx + dy) = c\,g(x) + d\,g(y)$.
+
+  *Step 4: the matrix of $g$ is orthogonal.* Let $A$ be the matrix of the linear map $g$. By step 2, $\langle Ax, Ay \rangle = \langle x, y \rangle$, that is, $x^{\mathsf{T}} (A^{\mathsf{T}} A) y = x^{\mathsf{T}} y$ for all $x, y$; taking $x, y$ among the standard basis vectors shows that every entry of $A^{\mathsf{T}} A$ equals the corresponding entry of $I$.
+
+  So $f(x) = Ax + b$ with $A \in O(n)$. The pair is unique: $b = f(0)$, and then $Ax = f(x) - b$ for every $x$ determines $A$.
+
+  *Part 2.* For $A \in O(n)$ the matrix $A$ is invertible with inverse $A^{\mathsf{T}}$, so $x \mapsto Ax + b$ is a bijection with inverse $x \mapsto A^{-1}x - A^{-1}b$; and $A^{-1} \in O(n)$ because $O(n)$ is a group. The composite $(Ax + b) \circ (Cx + d)$ is $x \mapsto ACx + (Ad + b)$, and $AC \in O(n)$. The identity map is $x \mapsto Ix + 0$. So by part 1 the isometries are closed under composition and inverses and contain the identity: they form a group $E(n)$ of bijections of $\mathbb{R}^n$.
+
+  *Part 3.* By the composition rule, the map $\lambda : E(n) \to O(n)$ sending $x \mapsto Ax + b$ to $A$ is a homomorphism. It is surjective, since $x \mapsto Ax$ is an isometry. Its kernel is the set of maps $x \mapsto x + b$, which is $T$; so $T$ is normal, and $b \mapsto t_b$ is an isomorphism $(\mathbb{R}^n, +) \to T$ because $t_b \circ t_d = t_{b+d}$. An isometry $x \mapsto Ax + b$ fixes $0$ exactly when $b = 0$, so the isometries fixing $0$ are the maps $x \mapsto Ax$, a subgroup isomorphic to $O(n)$. A translation fixing $0$ is the identity, so the two subgroups meet only in the identity; and $x \mapsto Ax + b$ is $t_b$ after $x \mapsto Ax$. So $E(n) = T \rtimes O(n)$ by the definition ([[grp.products.semidirect-decomposition]]). The conjugation action is
+
+  $$A \circ t_b \circ A^{-1} : x \mapsto A(A^{-1}x + b) = x + Ab ,$$
+
+  and the recognition theorem with a relabelling of $T$ as $\mathbb{R}^n$ ([[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]]) gives $E(n) \cong \mathbb{R}^n \rtimes O(n)$ with the action $b \mapsto Ab$. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 496
+  last: 527
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+- atom: grp.linear.orthogonal-group
+  citation: '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+- atom: grp.products.semidirect-decomposition
+  citation: '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+- atom: grp.products.semidirect-relabel-factors
+  citation: '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+legacy_target: grp.products.euclidean-group
+references:
+- grp.homs.kernel-normal
+- grp.linear.orthogonal-group
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-decomposition
+- grp.products.semidirect-relabel-factors
+annotations:
+  uses_note:
+  - '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+  packaging:
+  - Direct. One proof is given. Another route to step 3 shows first that an isometry carries the point
+    dividing a segment in a given ratio to the point dividing the image segment in the same ratio; it
+    reaches the same linear map and the rest of the proof is unchanged, so it is not written out.

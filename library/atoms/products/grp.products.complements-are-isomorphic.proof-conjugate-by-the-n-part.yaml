@@ -1,0 +1,38 @@
+id: grp.products.complements-are-isomorphic.proof-conjugate-by-the-n-part
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on isomorphic complements: conjugate by the $N$-part.**
+
+  *Idea.* Write $g = nh$ with $h$ in the complement $H$. Conjugating $H$ by $h$ does nothing, so conjugating by $g$ is conjugating by $n$.
+
+  *Part 1.* By [[grp.products.split-iff-section]], part 1, $\pi|_H$ is an isomorphism $H \to G/N$; this is also part 3 of [[grp.products.semidirect-unique-factorisation]]. Two complements, each isomorphic to $G/N$, are isomorphic to each other.
+
+  *Part 2.* Conjugation by $g$ is an automorphism of $G$, so $gHg^{-1}$ is a subgroup. Since $N$ is normal, $gNg^{-1} = N$ ([[grp.cosets.normal-subgroup]]). Conjugation by $g$ is a bijection of $G$, so it carries intersections to intersections and products of subsets to products: $N \cap gHg^{-1} = gNg^{-1} \cap gHg^{-1} = g(N \cap H)g^{-1} = \lbrace e \rbrace$, and $N \cdot gHg^{-1} = gNg^{-1} \cdot gHg^{-1} = g(NH)g^{-1} = gGg^{-1} = G$. So $gHg^{-1}$ is a complement.
+
+  *Part 3.* If $g = nh$ with $n \in N$, $h \in H$, then $gHg^{-1} = n(hHh^{-1})n^{-1} = nHn^{-1}$, because $hHh^{-1} = H$ for $h \in H$. Every $g \in G$ can be written so, since $NH = G$. Hence the set of conjugates $gHg^{-1}$, $g \in G$, equals the set of conjugates $nHn^{-1}$, $n \in N$. Finally, if $K$ is a complement and $K = gHg^{-1}$ for some $g \in G$, then $K = nHn^{-1}$ for some $n \in N$; conversely each $nHn^{-1}$ is a conjugate of $H$ in $G$. $\blacksquare$
+
+
+  No proof by a different idea is offered. Letting $G$ act on its complements by conjugation and noting that $H$ lies in the stabiliser of $H$ gives the same factorisation $g = nh$ in other words.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 265
+  last: 280
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.products.split-iff-section
+  citation: '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.products.complements-are-isomorphic
+references:
+- grp.cosets.normal-subgroup
+- grp.products.semidirect-unique-factorisation
+- grp.products.split-iff-section
+annotations:
+  uses_note:
+  - '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

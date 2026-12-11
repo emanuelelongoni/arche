@@ -1,0 +1,28 @@
+id: x.grp.zoo.symmetric-group-s4.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Lines F and G do not belong. An order of A, B, C, D, E is right exactly when C comes before D and E comes last; A and B may stand anywhere before E. There are $12$ such orders, for instance B, A, C, D, E and A, C, D, B, E. The marking rule is: F and G named, E last, C before D.
+
+  Each line uses only what the lines before it established. C computes a commutator from nothing; D draws its conclusion from C (it needs the $3$-cycle); A and B each stand alone; E needs A and B (which between them leave $S_4' \in \lbrace 1, V, A_4 \rbrace$) and D (which excludes $1$ and $V$). No other line needs a line before it, so these are the only constraints. F is false: a commutator $x y x^{-1} y^{-1}$ has sign $\mathrm{sgn}(x)\mathrm{sgn}(y)\mathrm{sgn}(x)^{-1}\mathrm{sgn}(y)^{-1} = +1$, so it is even, and transpositions are odd. G does not follow from what it cites: a set of generators of $A_4$ that are commutators shows only that $A_4 \le S_4'$, not that each element of $A_4$ is a single commutator. (Each element of $A_4$ is in fact a commutator in $S_4$, but that needs a separate check.)
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 673
+  last: 696
+solves: x.grp.zoo.symmetric-group-s4.10
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]]: line B rests on the list of normal subgroups,
+    which was found by that move.'
+references:
+- grp.solvable.derived-subgroup
+- grp.zoo.s3
+- grp.zoo.s4-normal-series
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]]: line B rests on the list of normal subgroups, which
+    was found by that move.'
+  related_uses:
+  - '[[grp.zoo.s4-normal-series]]; [[grp.zoo.s3]], where $S_3'' = A_3$ is found the same way; [[grp.solvable.derived-subgroup]].'

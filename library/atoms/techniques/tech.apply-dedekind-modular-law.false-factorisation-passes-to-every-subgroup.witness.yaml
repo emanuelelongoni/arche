@@ -1,0 +1,15 @@
+id: tech.apply-dedekind-modular-law.false-factorisation-passes-to-every-subgroup.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $V_4 = \langle a \rangle \langle b \rangle$ and $L = \langle ab \rangle$: $(\langle a \rangle \cap L)(\langle b \rangle \cap L) = \lbrace e \rbrace \ne L$. Every subgroup in sight is normal, so normality does not rescue the claim. This is the smallest witness. The groups of order at most $3$ and $C_4$ are cyclic of prime power order, so their subgroups form a chain, and a product $HK$ lies in the larger of $H$ and $K$; so $G = HK$ forces $H = G$ or $K = G$, and then the claim holds, since for instance $H = G$ gives $(H \cap L)(K \cap L) = L(K \cap L) = L$. The only other group of order at most $4$ is $V_4$.
+
+  *The step that breaks.* In the move, $l = hk$ gives $k = h^{-1} l \in L$ because $h \in L$. Here $ab = a \cdot b$ with neither $a$ nor $b$ in $L$. In the language of lattices, the claim is a distributive law $L \cap HK = (L \cap H)(L \cap K)$, which the subgroup lattice of $V_4$ does not satisfy ([[grp.order.distributive-lattice]]); the move is the modular law, the special case $H \le L$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 194
+  last: 204
+refutes: tech.apply-dedekind-modular-law.false-factorisation-passes-to-every-subgroup
+references:
+- grp.order.distributive-lattice

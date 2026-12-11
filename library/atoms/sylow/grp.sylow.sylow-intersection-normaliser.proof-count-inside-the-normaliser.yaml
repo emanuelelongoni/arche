@@ -1,0 +1,53 @@
+id: grp.sylow.sylow-intersection-normaliser.proof-count-inside-the-normaliser
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the lemma on the normaliser of a Sylow intersection.**
+
+  *Idea.* A subgroup of index $p$ in a $p$-group is normal, so the normaliser of the overlap contains both Sylow subgroups. Inside that normaliser the number of Sylow $p$-subgroups is then more than $1$, so at least $p + 1$, and it divides the index of $P$.
+
+  *Part 1.* $P$ and $Q$ have the same order $p^a$ ([[grp.sylow.sylow-theorems]]), so $[Q : D] = |Q| / |D| = |P| / |D| = p$. The smallest prime dividing $|P| = p^a$ is $p$, and a subgroup whose index is the smallest prime dividing the order is normal ([[grp.actions.smallest-prime-index]]); so $D$ is normal in $P$, and likewise in $Q$. That is, $P \le N_G(D) = M$ and $Q \le M$.
+
+  *Part 2.* Since $P \le M \le G$, $[G : P] = [G : M][M : P]$ ([[grp.cosets.index-multiplicative]]), so $[M : P]$ divides $[G : P] = m$, which is prime to $p$. So $p^a$ is the full power of $p$ dividing $|M| = p^a [M : P]$, and $P$, $Q$ are Sylow $p$-subgroups of $M$; they are different by hypothesis. By [[grp.sylow.counting]] applied in $M$, $n_p(M)$ divides $[M : P]$ and is $1$ modulo $p$. It is at least $2$, so it is at least $p + 1$, and $|M| = p^a [M : P] \ge p^a n_p(M) \ge (p + 1) p^a$.
+
+  *Part 3.* Fix $S \in \mathrm{Syl}_p(G)$. If $[S : S \cap R] \ge p^2$ held for every Sylow $p$-subgroup $R \ne S$, part 2 of [[grp.sylow.counting-mod-higher-power]] with $j = 2$ would give $n_p \equiv 1 \pmod{p^2}$. So, under the hypothesis, some $R \ne S$ has $[S : S \cap R] < p^2$. This index is a power of $p$, and it is not $1$: $S \cap R = S$ would give $S \le R$, and then $S = R$ since both have order $p^a$. So $[S : S \cap R] = p$; take $P = S$ and $Q = R$. (This is part (a) of [[x.grp.sylow.conjugacy-and-counting.16]].)
+
+  *The last paragraph.* $|D| = p^{a-1}$, which is at least $p$ when $a \ge 2$. If $G$ is simple, the subgroup $D$, being neither $\lbrace e \rbrace$ nor $G$, is not normal, so $M \ne G$; and $[G : M] = [G : P] / [M : P] = m / [M : P] \le m / (p + 1)$ by Part 2. $\blacksquare$
+
+
+  The lemma has one proof here. Its content is a count of Sylow subgroups inside a subgroup chosen so that it must contain two of them; another proof would have to find a different reason for $M$ to be large, and none is offered.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 279
+  last: 296
+cited_uses:
+- atom: grp.actions.smallest-prime-index
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+- atom: grp.sylow.counting-mod-higher-power
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+legacy_target: grp.sylow.sylow-intersection-normaliser
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-multiplicative
+- grp.sylow.counting
+- grp.sylow.counting-mod-higher-power
+- grp.sylow.sylow-theorems
+- x.grp.sylow.conjugacy-and-counting.16
+annotations:
+  uses_note:
+  - '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
+    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+  packaging:
+  - Direct, part by part.

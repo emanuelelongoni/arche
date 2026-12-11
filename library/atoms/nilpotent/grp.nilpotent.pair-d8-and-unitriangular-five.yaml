@@ -1,0 +1,56 @@
+id: grp.nilpotent.pair-d8-and-unitriangular-five
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Commutators of the terms of a lower central series, in two groups of class 3 and 4.**
+
+  *Case 1: the dihedral group $D_8$ of order $16$.* Let $G = D_8 = \langle r, s \rangle$ with $r$ of order $8$, $s$ of order $2$ and $s r s = r^{-1}$. For every $k$,
+
+  $$[r^k, s] = r^{-k} s^{-1} r^k s = r^{-k} \cdot r^{-k} = r^{-2k}, \qquad [r^k, r^m] = e .$$
+
+  *The series.* The subgroup $\langle r^2 \rangle$ contains $[r, s] = r^{-2}$, it is normal, and its quotient has order $4$ and so is abelian; hence $\gamma_2 = G' = \langle r^2 \rangle$, of order $4$. For $a \in \langle r \rangle$ and an element $r^m s$ outside $\langle r \rangle$, rule (C3) gives $[a, r^m s] = [a, s]\,[a, r^m]^s = [a, s] = a^{-2}$. So $[\langle a \rangle, G] = \langle a^2 \rangle$ for every $a \in \langle r \rangle$, and
+
+  $$\gamma_1 = G, \qquad \gamma_2 = \langle r^2 \rangle, \qquad \gamma_3 = \langle r^4 \rangle, \qquad \gamma_4 = 1,$$
+
+  of orders $16, 4, 2, 1$.
+
+  *Commutators of two terms.* The same formula gives $[\gamma_1, \gamma_2] = \gamma_3$ and $[\gamma_1, \gamma_3] = 1$. The subgroup $\gamma_2$ is cyclic, so any two of its elements commute: $[\gamma_2, \gamma_2] = 1$, and likewise $[\gamma_2, \gamma_3] = 1$.
+
+  *Case 2: the unitriangular group of degree $5$ over $\mathbb{F}_2$.* Let $U$ be the group of $5 \times 5$ matrices over the field $\mathbb{F}_2$ with $1$ in every diagonal place and $0$ below the diagonal. It has $2^{10}$ elements, one for each choice of the ten entries above the diagonal. Write $e_{ij}$ for the matrix with $1$ in place $(i, j)$ and $0$ elsewhere, so that $e_{ij} e_{kl}$ is $e_{il}$ if $j = k$ and $0$ otherwise. Say that a matrix $\alpha$ has *depth at least $k$* if its entry in place $(i, j)$ is $0$ whenever $j - i < k$. A product of a matrix of depth at least $k$ with one of depth at least $m$ has depth at least $k + m$, and a $5 \times 5$ matrix of depth at least $5$ is $0$.
+
+  *The series.* By [[grp.nilpotent.unitriangular-nilpotent]], $\gamma_k(U)$ is the set of matrices $1 + \alpha$ with $\alpha$ of depth at least $k$. So $\gamma_1, \dots, \gamma_5$ have orders $2^{10}, 2^6, 2^3, 2, 1$, and $\gamma_4 = \lbrace 1,\ 1 + e_{15} \rbrace$.
+
+  *Commutators of two terms.* Let $a = 1 + \alpha$ and $b = 1 + \beta$ with $\alpha$ of depth at least $i$ and $\beta$ of depth at least $j$. Then $ab = 1 + \alpha + \beta + \alpha\beta$ and $ba = 1 + \alpha + \beta + \beta\alpha$, so
+
+  $$[a, b] = (ba)^{-1}(ab) = (ba)^{-1}\bigl(ba + \alpha\beta - \beta\alpha\bigr) = 1 + (ba)^{-1}(\alpha\beta - \beta\alpha),$$
+
+  and $\alpha\beta - \beta\alpha$ has depth at least $i + j$. Multiplying by the unitriangular matrix $(ba)^{-1}$ does not lower the depth, so $[a, b] \in \gamma_{i+j}$. For $i = j = 2$ this places every commutator of two elements of $\gamma_2$ in $\gamma_4$. The value $1 + e_{15}$ is taken: with $a = 1 + e_{13}$ and $b = 1 + e_{35}$, both in $\gamma_2$ and both their own inverses, $ab = 1 + e_{13} + e_{35} + e_{15}$ and $ba = 1 + e_{13} + e_{35}$, so
+
+  $$[1 + e_{13},\ 1 + e_{35}] = 1 + e_{15} \ne 1 .$$
+
+  Hence $[\gamma_2, \gamma_2] = \gamma_4$, of order $2$: the subgroup $\gamma_2$ is not abelian. For $i = 2$ and $j = 3$ the depth is at least $5$, so $[\gamma_2, \gamma_3] = 1$.
+
+  **Prompt.** In each group, set $[\gamma_1, \gamma_2]$, $[\gamma_1, \gamma_3]$, $[\gamma_2, \gamma_2]$ and $[\gamma_2, \gamma_3]$ beside the terms $\gamma_3$, $\gamma_4$, $\gamma_4$ and $\gamma_5$. What relation between the indices holds in both groups? In Case 1 the subgroup $[\gamma_2, \gamma_2]$ is trivial; is that because $\gamma_4$ is trivial?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both groups $[\gamma_i, \gamma_j] \le \gamma_{i+j}$: the indices add.
+
+  | | $[\gamma_1, \gamma_2]$ | $[\gamma_1, \gamma_3]$ | $[\gamma_2, \gamma_2]$ | $[\gamma_2, \gamma_3]$ |
+  |---|---|---|---|---|
+  | $D_8$ | $\gamma_3$ | $1 = \gamma_4$ | $1 = \gamma_4$ | $1 = \gamma_5$ |
+  | $U$ | $\gamma_3$ | $\gamma_4$ | $\gamma_4 \ne 1$ | $1 = \gamma_5$ |
+
+  In $U$ every inclusion is an equality, and the matrices show why the indices add: depths add under multiplication. In $D_8$ the equality $[\gamma_2, \gamma_2] = \gamma_4$ holds too, but for a reason that has nothing to do with $\gamma_4$: the subgroup $\gamma_2$ is cyclic. The same reason applies in the dihedral group $D_{16}$ of order $32$, where $\gamma_2 = \langle r^2 \rangle$ is cyclic and $\gamma_4 = \langle r^8 \rangle$ has order $2$; there $[\gamma_2, \gamma_2] = 1$ is strictly smaller than $\gamma_4$. So in general there is an inclusion and not an equality.
+
+  The first two columns hold by the definition $\gamma_{i+1} = [\gamma_i, G]$. The third and fourth do not follow from the definition: $\gamma_2$ was defined by commutators with the whole group, and nothing in the definition says where commutators of $\gamma_2$ with itself lie. A general proof needs a way to move brackets: from $[[G, G], \gamma_2]$ to $[[G, \gamma_2], G]$. The three subgroups lemma below is that way.
+
+  </details>
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 111
+  last: 157
+references:
+- grp.nilpotent.unitriangular-nilpotent

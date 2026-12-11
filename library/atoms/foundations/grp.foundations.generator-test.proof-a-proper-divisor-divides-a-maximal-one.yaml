@@ -1,0 +1,48 @@
+id: grp.foundations.generator-test.proof-a-proper-divisor-divides-a-maximal-one
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the test: an order that is too small divides $m/q$ for some prime $q$.**
+
+  *Idea.* The order of $g$ divides $m$. If it is not $m$, the quotient $m / |g|$ has a prime factor $q$, and then $|g|$ still divides $m/q$.
+
+  Since $g^m = e$, the order $k = |g|$ is finite and divides $m$ ([[grp.foundations.order-of-element]]).
+
+  If $k = m$, let $q$ be a prime dividing $m$. Then $0 < m/q < m = |g|$, and the order is the least positive exponent, so $g^{m/q} \ne e$.
+
+  If $k \ne m$, then $m/k$ is an integer greater than $1$, so it has a prime divisor $q$; this $q$ divides $m$. Then $m/q = k \cdot \frac{m/k}{q}$ is a multiple of $k$, so $g^{m/q} = e$. So the condition fails for this $q$.
+
+  For the second sentence: in a finite group of order $n$, $g^n = e$ by [[grp.foundations.order-divides-group-order]], so the first part applies with $m = n$; and $g$ generates $G$ exactly when $|g| = n$, by part 2 of [[grp.foundations.order-of-cyclic-group]]. $\blacksquare$
+
+
+  In both proofs of the next theorem, $p$ is a prime and $U = (\mathbb{Z}/p)^\times$. By [[grp.foundations.units-mod-n-form-a-group]], $U$ is an abelian group whose elements are the classes of the integers coprime to $p$, that is, the classes of $1, 2, \dots, p - 1$; so $|U| = \varphi(p) = p - 1$. Parts 2 and 3 follow from part 1 in the same way after either proof:
+
+  - *Part 2.* A cyclic group of order $p - 1$ has $\varphi(p - 1)$ generators ([[grp.foundations.generators-of-cyclic]]), $\varphi(d)$ elements of order $d$ for each $d$ dividing $p - 1$ ([[grp.foundations.elements-of-order-d-in-cyclic]]), and $\gcd(d, p - 1)$ solutions of $x^d = e$ (condition 2 of [[grp.foundations.cyclic-by-counting]]).
+  - *Part 3.* Every $g \in U$ satisfies $g^{p-1} = 1$ by [[grp.foundations.order-divides-group-order]], so [[grp.foundations.generator-test]] applies with $m = p - 1$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 318
+  last: 338
+cited_uses:
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
+legacy_target: grp.foundations.generator-test
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.generator-test
+- grp.foundations.generators-of-cyclic
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-element
+- grp.foundations.units-mod-n-form-a-group
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
+  packaging:
+  - Both directions direct; the second is by contraposition.

@@ -1,0 +1,32 @@
+id: x.tech.pass-through-a-characteristic-subgroup.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* No normal subgroup is given, so there is nothing to pass through, and $5$ is the full power of $5$ dividing $45$: a subgroup of order $5$ is a Sylow subgroup, and the Sylow count may settle it in $G$ itself.
+
+  **Answer.** True.
+
+  Let $|G| = 45 = 3^2 \cdot 5$. The number $n_5$ of Sylow $5$-subgroups divides $9$ and is $1$ modulo $5$ ([[grp.sylow.counting]]). The divisors of $9$ are $1$, $3$ and $9$, which are $1$, $3$ and $4$ modulo $5$; so $n_5 = 1$. The only Sylow $5$-subgroup is normal ([[grp.sylow.normal-iff-unique]]), and it has order $5$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 265
+  last: 282
+solves: x.tech.pass-through-a-characteristic-subgroup.02
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.show-normal-by-uniqueness]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.show-normal-by-uniqueness]].'
+references:
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] and [[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - '[[grp.sylow.order-pq]]; [[grp.sylow.normal-iff-unique]]; Exercise 8, where counting in $G$ does not
+    give uniqueness and the move of this lesson is used.'

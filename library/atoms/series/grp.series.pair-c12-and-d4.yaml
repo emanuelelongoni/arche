@@ -1,0 +1,40 @@
+id: grp.series.pair-c12-and-d4
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Two groups, all their composition series.**
+
+  *Case 1: $C_{12}$.* By [[grp.series.composition-series-of-cyclic-groups]], $C_{12}$ has exactly three composition series, one for each ordering of the prime factors $2, 2, 3$ of $12$:
+
+  | Series | Orders of the terms | Factors, from the top |
+  |---|---|---|
+  | $C_{12} > U_6 > U_3 > 1$ | $12, 6, 3, 1$ | $C_2, C_2, C_3$ |
+  | $C_{12} > U_6 > U_2 > 1$ | $12, 6, 2, 1$ | $C_2, C_3, C_2$ |
+  | $C_{12} > U_4 > U_2 > 1$ | $12, 4, 2, 1$ | $C_3, C_2, C_2$ |
+
+  *Case 2: $D_4$.* $D_4 = \langle r, s \rangle$ has order $8$. A composition series starts $D_4 > M$ with $D_4/M$ simple. $D_4$ itself is not simple, since $\langle r \rangle$ is a normal subgroup of index $2$, and a group of order $4$ is abelian of order not a prime, so not simple ([[grp.homs.simple-abelian]]). So $D_4/M$ has order $2$ and $M$ is one of the three subgroups of index $2$: $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. Each has order $4$, so the next term is any subgroup $K$ of order $2$ of $M$, normal in $M$ because $M$ is abelian. The cyclic group $\langle r \rangle$ has one such $K$, namely $\langle r^2 \rangle$; each of the other two is a copy of $V_4$ and has three. So $D_4$ has $1 + 3 + 3 = 7$ composition series:
+
+  $$D_4 > \langle r \rangle > \langle r^2 \rangle > 1, \qquad D_4 > \langle r^2, s \rangle > K > 1 \ \ (K = \langle r^2 \rangle, \langle s \rangle, \langle r^2 s \rangle), \qquad D_4 > \langle r^2, rs \rangle > K > 1 \ \ (K = \langle r^2 \rangle, \langle rs \rangle, \langle r^3 s \rangle).$$
+
+  Five different subgroups of order $2$ occur as third terms, and $\langle s \rangle$ among them is not even normal in $D_4$. Every factor is $C_2$.
+
+  **Prompt.** In each case the series differ in their terms, and in Case 1 the factors come in different orders. Write down, for each series, the list of its factors. What is the same for all the series of one group? Is there anything in Case 2 that the list of factors does not tell you about $D_4$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases every composition series has the same length, $3$, and the same factors counted with multiplicity: $C_2$ twice and $C_3$ once for $C_{12}$, in any of the three orders; $C_2$ three times for $D_4$. The terms of the series, and the order of the factors, depend on the series; the list of factors up to order does not. That is the Jordan–Hölder theorem, [[grp.series.jordan-holder]].
+
+  The list does not determine the group. The factors of $D_4$ are those of $C_8$, of $C_4 \times C_2$, of $C_2 \times C_2 \times C_2$ and of $Q_8$ ([[grp.series.eg-groups-of-order-8]]). Nor does it determine the number of composition series: $C_8$ has one, $D_4$ has seven.
+
+  </details>
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 134
+  last: 161
+references:
+- grp.homs.simple-abelian
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.eg-groups-of-order-8
+- grp.series.jordan-holder

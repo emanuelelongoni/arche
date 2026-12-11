@@ -1,0 +1,37 @@
+id: grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on preimages: test the conditions directly.**
+
+  *Idea.* Whether $x$ lies in $f^{-1}(L)$ is decided by $f(x)$, and $f$ carries products, inverses and conjugates in $G$ to products, inverses and conjugates in $H$. So each closure property of $L$ is pulled back to $f^{-1}(L)$.
+
+  Write $P = f^{-1}(L)$ and $K = \ker f$.
+
+  *Subgroup.* $f(e) = e \in L$, so $e \in P$. If $x, y \in P$ then $f(xy) = f(x) f(y) \in L$ because $L$ is closed under products, so $xy \in P$. If $x \in P$ then $f(x^{-1}) = f(x)^{-1} \in L$ because $L$ is closed under inverses, so $x^{-1} \in P$. By the subgroup test ([[grp.foundations.subgroup]]), $P \le G$.
+
+  *Contains the kernel, and is a union of its cosets.* If $k \in K$ then $f(k) = e \in L$, so $K \subseteq P$. If $x \in P$ and $k \in K$ then $f(xk) = f(x) e = f(x) \in L$, so $xK \subseteq P$.
+
+  *Normal case.* Let $L \trianglelefteq H$, $g \in G$ and $x \in P$. Then $f(g x g^{-1}) = f(g) f(x) f(g)^{-1}$, a conjugate of the element $f(x)$ of $L$ by an element of $H$, so it lies in $L$ because $L$ is normal. So $g x g^{-1} \in P$, and $g P g^{-1} \subseteq P$ for every $g$, which makes $P$ normal by [[grp.cosets.normal-subgroup]]. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 236
+  last: 251
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.homs.preimage-of-subgroup
+references:
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroup
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

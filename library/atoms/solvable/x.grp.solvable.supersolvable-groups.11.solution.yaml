@@ -1,0 +1,39 @@
+id: x.grp.solvable.supersolvable-groups.11.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* Let $G$ be the set of $3 \times 3$ matrices over $\mathbb{F}_3$ of the form
+
+  $$\begin{pmatrix} 1 & a & c \\ 0 & \varepsilon & b \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{F}_3, \ \varepsilon = \pm 1 .$$
+
+  A product of two upper triangular matrices is upper triangular, with diagonal entries the products of the diagonal entries, so the product of two such matrices is again one; the inverse of an invertible upper triangular matrix is upper triangular with the inverse diagonal entries. So $G$ is a group, of order $27 \cdot 2 = 54$, and $\varepsilon$ is a homomorphism from $G$ onto $\lbrace \pm 1 \rbrace$. Its kernel $U$, the matrices with $\varepsilon = 1$, has order $27$. Let $X$, $Y$, $Z$ be the matrices of $U$ with $(a, b, c)$ equal to $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$, and $D = \operatorname{diag}(1, -1, 1)$.
+
+  *$G' = U$, which is not abelian.* $G/U$ has order $2$, so it is abelian and $G' \le U$ ([[grp.solvable.abelian-quotient-criterion]]). Conjugating by $D$ multiplies the entries $a$ and $b$ by $-1$ and fixes $c$, so $DXD^{-1} = X^{-1}$, and $[X, D] = X (DXD^{-1})^{-1} = X \cdot X = X^2$. As $X^3 = I$, $X = (X^2)^2 \in G'$; in the same way $Y \in G'$. Multiplying out, $XY$ has $(a, b, c) = (1, 1, 1)$ and $YX$ has $(a, b, c) = (1, 1, 0)$, so $X$ and $Y$ do not commute, and $[X, Y] = Z$. The subgroup $\langle X, Y \rangle$ therefore contains $X$, $Y$ and $Z$, and every matrix of $U$ lies in it: $X^a Y^b$ has entries $(a, b, ab)$, and multiplying it by $Z^{c - ab}$, which adds $c - ab$ to the corner entry, gives the matrix with entries $(a, b, c)$. So $\langle X, Y \rangle = U$ and $U \le G'$. Hence $G' = U$, which is not abelian.
+
+  *$G$ is supersolvable.* Consider $G > U > \langle X, Z \rangle > \langle Z \rangle > 1$. $\langle Z \rangle$ is the set of matrices with $a = b = 0$ and $\varepsilon = 1$; conjugation by $X$ and $Y$ fixes $Z$ (by a direct multiplication), and so does conjugation by $D$, which leaves the entry $c$ unchanged because the first and third diagonal entries of $D$ are equal; so $Z$ is central and $\langle Z \rangle$ is normal. $\langle X, Z \rangle$, the matrices of $U$ with $b = 0$, has order $9$; it is normalised by $X$ and $Z$, which lie in it, by $Y$, since $YXY^{-1} = X Z^{-1}$, and by $D$, since $DXD^{-1} = X^{-1}$ and $DZD^{-1} = Z$. So it is normal, as are $U$ (a kernel) and $G$. The factors have orders $2, 3, 3, 3$, all prime.
+
+  So $G$ is supersolvable and $G'$ is not abelian. What [[grp.solvable.supersolvable-derived-subgroup]] does say holds here: $U$ has the series $U > \langle X, Z \rangle > \langle Z \rangle > 1$ of normal subgroups of $G$, and commutators of $U$ with $\langle X, Z \rangle$ fall in $\langle Z \rangle$, while $\langle Z \rangle$ is central.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 761
+  last: 786
+solves: x.grp.solvable.supersolvable-groups.11
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.eg-commutators-in-heisenberg
+- grp.solvable.eg-triangular-matrices-2x2
+- grp.solvable.supersolvable-derived-subgroup
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The same group of unitriangular matrices over $\mathbb{F}_3$ is the Heisenberg group of [[grp.solvable.eg-commutators-in-heisenberg]],
+    whose commutators are all central. Diagonal matrices acting on triangular ones by conjugation also
+    give the triangular groups of [[grp.solvable.eg-triangular-matrices-2x2]].

@@ -1,0 +1,30 @@
+id: x.grp.products.complements-and-splitting.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Such a group, written additively, is a vector space over $\mathbb{F}_p$, and its subgroups are its subspaces ([[grp.pgroups.elementary-abelian]]).
+
+  (a) $C_p \times C_p$ is a vector space of dimension $2$, and a subgroup $L$ of order $p$ is a line. A complement $K$ has order $p$ and meets $L$ only in $0$, so it is a line different from $L$; conversely, for any line $K \ne L$, $L \cap K = 0$ and $|L| \cdot |K| = p^2$, so $K$ is a complement. Each line has $p - 1$ non-zero vectors and any two lines share only $0$, so there are $(p^2 - 1)/(p - 1) = p + 1$ lines, and $p$ of them differ from $L$.
+
+  (b) Let $L \le E$, a subspace. Choose a basis of $L$ and extend it to a basis of $E$. Let $K$ be the span of the added vectors. Every vector of $E$ is a combination of the basis, so $E = L + K$; and a vector in $L \cap K$ is a combination of the basis of $L$ and also of the added vectors, so by linear independence it is $0$. So $K$ is a complement of $L$, and since $E$ is abelian, $E = L \oplus K$. $\blacksquare$
+
+  More is true: a subspace of dimension $k$ in a space of dimension $n$ has exactly $p^{k(n-k)}$ complements. For instance in $C_2 \times C_2 \times C_2$ every subgroup of order $2$ or $4$ has exactly $4$ complements.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 805
+  last: 824
+solves: x.grp.products.complements-and-splitting.13
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.extensions.maschke
+- grp.pgroups.elementary-abelian
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The same choice of a complementary subspace, made so that it is invariant under a group action, is
+    Maschke's theorem ([[grp.extensions.maschke]]); Exercise 14 builds on (b).

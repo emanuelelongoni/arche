@@ -1,0 +1,33 @@
+id: x.grp.foundations.coprime-orders.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Write $(x, y) = (x, 0) + (0, y)$. The two summands commute. The multiples of $(x, 0)$ are the pairs $(kx, 0)$, so $(x, 0)$ has order $|x|$; likewise $(0, y)$ has order $|y|$. A pair that is a multiple of both has the form $(s, 0)$ and the form $(0, t)$, so it is $(0, 0)$: the two cyclic subgroups share only the identity. By part 4 of [[grp.foundations.order-of-commuting-product]], the order of the sum is $\operatorname{lcm}(|x|, |y|)$.
+
+  (The same can be read off directly: $k(x, y) = (kx, ky) = (0, 0)$ exactly when $|x|$ and $|y|$ both divide $k$, that is, when their least common multiple divides $k$.)
+
+  (b) Put $L = \operatorname{lcm}(m, n)$. For every $(x, y) \in G$, $|x|$ divides $m$ and $|y|$ divides $n$ ([[grp.foundations.order-divides-group-order]]), so both divide $L$, and by (a) the order of $(x, y)$ divides $L$. The element $(1, 1)$ has order $\operatorname{lcm}(m, n) = L$ by (a). So the largest order of an element of $G$ is $L$. A finite group of order $mn$ is cyclic exactly when it has an element of order $mn$ (part 2 of [[grp.foundations.order-of-cyclic-group]]), that is, exactly when $L = mn$. Since $L = mn / \gcd(m, n)$, this holds exactly when $\gcd(m, n) = 1$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 911
+  last: 931
+solves: x.grp.foundations.coprime-orders.14
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements
+    whose cyclic subgroups meet only in the identity.'
+references:
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-commuting-product
+- grp.foundations.order-of-cyclic-group
+- grp.products.crt
+- grp.products.direct-product
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic
+    subgroups meet only in the identity.'
+  related_uses:
+  - '[[grp.products.direct-product]], where this is the rule for orders in any product of two groups;
+    [[grp.products.crt]]; Exercise 15.'

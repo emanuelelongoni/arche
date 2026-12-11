@@ -1,0 +1,25 @@
+id: grp.products.dihedral-as-semidirect
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (dihedral groups as semidirect products).** Let $n \ge 3$, and let $r, s \in D_n$ be as in the conventions.
+
+  1. $r$ has order $n$, $s$ has order $2$, $s \notin \langle r \rangle$, and $s r s^{-1} = r^{-1}$. The subgroup $\langle r \rangle$ of rotations is normal, of index $2$.
+  2. $D_n = \langle r \rangle \rtimes \langle s \rangle$. Every element of $D_n$ is $r^i s^j$ for exactly one pair $(i, j)$ with $0 \le i < n$ and $j \in \lbrace 0, 1 \rbrace$, and
+
+  $$(r^i s^j)(r^k s^l) = r^{\,i + (-1)^j k}\, s^{\,j + l} .$$
+
+  3. The map $(i, j) \mapsto r^i s^j$ is an isomorphism $C_n \rtimes_{-1} C_2 \to D_n$, where $C_n \rtimes_{-1} C_2$ is $\mathbb{Z}/n \rtimes \mathbb{Z}/2$ with the generator of $\mathbb{Z}/2$ acting on $\mathbb{Z}/n$ by $x \mapsto -x$ ([[grp.products.semidirect-product]]).
+  4. The element $r^i$ has order $n / \gcd(i, n)$, and every element $r^i s$ has order $2$.
+
+  For $n = 1$ and $n = 2$ the map $x \mapsto -x$ is the identity of $\mathbb{Z}/n$, so $C_n \rtimes_{-1} C_2 = C_n \times C_2$ is cyclic of order $2$ and a Klein four-group: with the conventions for $D_1$ and $D_2$, statement 3 holds for every $n \ge 1$ in the form $D_n \cong C_n \rtimes_{-1} C_2$.
+
+  *The infinite dihedral group.* Let $D_\infty$ be the group of the maps $x \mapsto x + k$ and $x \mapsto -x + k$ of $\mathbb{Z}$, $k \in \mathbb{Z}$, under composition ([[grp.zoo.infinite-dihedral]]). With $r : x \mapsto x + 1$ and $s : x \mapsto -x$, statements 1 to 3 hold with $n$ replaced by "infinite order": $\langle r \rangle$ is infinite cyclic and normal of index $2$, $s r s^{-1} = r^{-1}$, every element is $r^i s^j$ for exactly one $i \in \mathbb{Z}$ and $j \in \lbrace 0, 1 \rbrace$, and $D_\infty \cong \mathbb{Z} \rtimes_{-1} C_2$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 235
+  last: 249
+references:
+- grp.products.semidirect-product
+- grp.zoo.infinite-dihedral

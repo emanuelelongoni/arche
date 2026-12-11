@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.normaliser-condition.07.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) Sort the elements of $D_8$ into four classes: the rotations $r^{2m}$, the rotations $r^{2m+1}$, the reflections $r^{2m} s$, the reflections $r^{2m+1} s$. Two elements generate $D_8$ exactly when they lie in two different classes, neither of them the first. (b) Three; for instance $1 + E_{12}$, $1 + E_{23}$, $1 + E_{34}$, where $E_{ij}$ is the matrix with $1$ in place $(i, j)$ and $0$ elsewhere. *What a marker accepts in (a):* any rule, however worded, that picks out exactly the same pairs (for instance "an odd rotation and any reflection, or two reflections $r^i s$ and $r^j s$ with $i - j$ odd"); the marker checks it against the four cosets of $\langle r^2 \rangle$ listed above. *What a marker accepts in (b):* the number three, and any three matrices of $U$ whose first superdiagonals $(a_{12}, a_{23}, a_{34})$ are linearly independent in $\mathbb{F}_2^3$; exactly these triples generate $U$, by the argument below.
+
+  (a) $D_8' = \langle r^2 \rangle$ ([[grp.nilpotent.dihedral-nilpotent]]), of index $4$, and the four classes are its cosets; $D_8/D_8'$ has four elements, each of order at most $2$, so it is $C_2 \times C_2$. By [[grp.nilpotent.generators-modulo-derived]], $x$ and $y$ generate $D_8$ exactly when their cosets generate $C_2 \times C_2$, that is, when the two cosets are distinct and neither is the identity coset $\langle r^2 \rangle$.
+
+  (b) By [[grp.nilpotent.unitriangular-nilpotent]], $U' = \gamma_2(U)$ is the set of matrices whose first superdiagonal is zero, of order $2^3 = 8$. The map sending $1 + a$ to its first superdiagonal $(a_{12}, a_{23}, a_{34}) \in \mathbb{F}_2^3$ is a homomorphism, because in $(1 + a)(1 + b) = 1 + a + b + ab$ the product $ab$ of two strictly upper triangular matrices has zero first superdiagonal; it is onto and its kernel is $U'$. So $U/U' \cong \mathbb{F}_2^3$. Two elements of $\mathbb{F}_2^3$ generate a subgroup of at most $4$ elements, so $U/U'$ needs three generators, and hence so does $U$. The three elementary matrices have images $(1, 0, 0), (0, 1, 0), (0, 0, 1)$, which generate $\mathbb{F}_2^3$; so by [[grp.nilpotent.generators-modulo-derived]] they generate $U$. The same corollary shows that three elements of $U$ generate $U$ exactly when their images generate $\mathbb{F}_2^3$, that is, when their first superdiagonals are linearly independent.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 659
+  last: 677
+solves: x.grp.nilpotent.normaliser-condition.07
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]].'
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.false-supplement-of-derived-without-nilpotent
+- grp.nilpotent.generators-modulo-derived
+- grp.nilpotent.generators-modulo-frattini
+- grp.nilpotent.unitriangular-nilpotent
+- grp.pgroups.burnside-basis
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]].'
+  related_uses:
+  - 'For finite $p$-groups the sharper statement uses $G/\Phi(G)$ in place of $G/G''$: [[grp.pgroups.burnside-basis]],
+    and for all finite groups [[grp.nilpotent.generators-modulo-frattini]]. Without nilpotency images
+    can generate $G/G''$ without the elements generating $G$: [[grp.nilpotent.false-supplement-of-derived-without-nilpotent]].'

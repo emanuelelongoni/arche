@@ -1,0 +1,19 @@
+id: grp.extensions.eg-frobenius-group-of-order-21
+kind: example
+cluster: extensions
+status: draft
+body: '**Example (a group of order $21$).** Let $Q = \langle t \rangle$ of order $3$ act on $A = \mathbb{Z}/7$
+  by $t \cdot a = 2a$; this is an action since $2^3 = 8 \equiv 1 \pmod 7$. In $G = \mathbb{Z}/7 \rtimes
+  C_3$: $N(a) = a + 2a + 4a = 7a = 0$ for every $a$, so $\ker N = A$ and $|Z^1| = 7$; and $(1 - t)A =
+  \lbrace a - 2a \rbrace = \lbrace -a \rbrace = A$, so $H^1 = 0$ ([[grp.extensions.h1-of-cyclic]]). So
+  $A$ has $7$ complements, all conjugate. They are the subgroups of order $3$, that is, the Sylow $3$-subgroups,
+  and indeed $7 \equiv 1 \pmod 3$ is a possible number of them. The fixed points are $A^Q = \lbrace a
+  : 2a = a \rbrace = \lbrace 0 \rbrace$, and $|B^1| = [A : A^Q] = 7$, as item 3 of [[grp.extensions.derivation]]
+  requires.'
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 427
+  last: 429
+references:
+- grp.extensions.derivation
+- grp.extensions.h1-of-cyclic

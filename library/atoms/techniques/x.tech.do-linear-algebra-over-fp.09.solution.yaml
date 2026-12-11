@@ -1,0 +1,30 @@
+id: x.tech.do-linear-algebra-over-fp.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument recognises an elementary abelian group and turns automorphisms into linear maps, which is the move; so the question to put to it is the one the move always raises: linear over which field?
+
+  **Answer.** Step 4. The right number is $6$.
+
+  An additive map is linear over the prime field $\mathbb{F}_2$, because the scalars $0$ and $1$ act by $0 \cdot x = 0$ and $1 \cdot x = x$. It need not be linear over $\mathbb{F}_4$. The map $f(x) = x^2$ is additive, since $(x + y)^2 = x^2 + 2xy + y^2 = x^2 + y^2$, and bijective: it fixes $0$ and $1$ and exchanges $\omega$ and $\omega^2 = \omega + 1$. If it were $x \mapsto cx$, then $c = f(1) = 1$ and $f$ would be the identity, but $f(\omega) \ne \omega$.
+
+  Over $\mathbb{F}_2$, $(\mathbb{F}_4, +)$ is a space of dimension $2$ with basis $1, \omega$, so its automorphism group is $GL_2(\mathbb{F}_2)$, of order $(4 - 1)(4 - 2) = 6$: every permutation of the three non-zero elements is an automorphism. The $3$ maps $x \mapsto cx$ are among them. Steps 1, 2, 3 and 5 are true.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 404
+  last: 429
+solves: x.tech.do-linear-algebra-over-fp.09
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], over the right field.'
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.zoo.v4-automorphisms
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-automorphisms-are-matrices
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], over the right field.'
+  related_uses:
+  - '[[grp.zoo.v4-automorphisms]]; [[tech.do-linear-algebra-over-fp.eg-automorphisms-are-matrices]]; [[grp.linear.aut-of-elementary-abelian]].'

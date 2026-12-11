@@ -1,0 +1,54 @@
+id: x.grp.linear.transvections.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) By machine or by the argument below: in $SL_2(\mathbb{F}_3)$, one element with $\ell = 0$, $8$ with $\ell = 1$, $14$ with $\ell = 2$ and one, $-I$, with $\ell = 3$. In $SL_2(\mathbb{F}_5)$: $1$, $24$, $94$, $1$, the last again $-I$.
+
+  (b) **Conjecture.** $\ell(I) = 0$; $\ell(g) = 1$ for a transvection; $\ell(-I) = 3$ when the characteristic is not $2$; and $\ell(g) = 2$ for every other $g$.
+
+  *Proof.* Let $g \in SL_2(F)$ be non-scalar. Not every non-zero vector is an eigenvector of $g$, since a matrix for which every non-zero vector is an eigenvector is scalar ([[grp.linear.kernel-on-lines]]); so there is $v$ with $gv \notin \langle v \rangle$. The vectors $gv$ and $v$ are independent, so by Step 1 of [[grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension]] there is a transvection $t$ with $t(gv) = v$. Then $h = tg$ lies in $SL_2(F)$ and fixes $v$. In a basis $v, v'$ its matrix has first column $(1, 0)$ and determinant $1$, so it has rows $(1, \beta)$, $(0, 1)$: $h$ is $I$ or a transvection. If $h = I$ then $g = t^{-1}$ is a transvection. Otherwise $g = t^{-1} h$ is a product of two transvections. So every non-scalar $g$ that is not a transvection has $\ell(g) = 2$; it is not $1$ by assumption and not $0$ since $g \ne I$.
+
+  The scalars in $SL_2(F)$ are $\pm I$. If the characteristic is not $2$, $-I \ne I$; it is not a transvection (its trace is $-2 \ne 2$), and Exercise 2(c), whose argument works over any field of characteristic other than $2$, shows it is not a product of two. But for any transvection $t$, the matrix $-t^{-1}$ is non-scalar and not a transvection (trace $-2 \ne 2$), so it is a product of two transvections, and $-I = t \cdot (-t^{-1})$ is a product of three. In characteristic $2$, $-I = I$ and $\ell$ takes only the values $0, 1, 2$.
+
+  (c) **Conjecture.** Let $g \in SL_2(F)$ have rows $(a, b)$, $(c, d)$. Then $\ell_e(g) = 0$ if $g = I$; $\ell_e(g) = 1$ if $g$ is $E_{12}(b)$ with $b \ne 0$ or $E_{21}(c)$ with $c \ne 0$ (that is, $a = d = 1$ and exactly one of $b, c$ is non-zero); $\ell_e(g) = 2$ if $b \ne 0$, $c \ne 0$, and $a = 1$ or $d = 1$; $\ell_e(g) = 4$ if $g$ is diagonal and $g \ne I$; and $\ell_e(g) = 3$ for every other $g$. Over $\mathbb{F}_q$ the numbers of elements with $\ell_e = 0, 1, 2, 4$ are $1$, $2(q - 1)$, $2(q - 1)^2$ and $q - 2$, and the rest have $\ell_e = 3$.
+
+  *Proof.* First, the products of at most two elementary transvections. Merging neighbouring factors of the same kind (part 1 of [[grp.linear.elementary-matrix-relations]]) and deleting factors equal to $I$ turns such a product into one of $I$, $E_{12}(x)$, $E_{21}(y)$, $E_{12}(x) E_{21}(y)$, $E_{21}(y) E_{12}(x)$, with $x, y \ne 0$. Multiplying out, $E_{12}(x) E_{21}(y)$ has rows $(1 + xy, x)$, $(y, 1)$, and $E_{21}(y) E_{12}(x)$ has rows $(1, x)$, $(y, 1 + xy)$. Conversely, if $b, c \ne 0$ and $d = 1$, then $ad - bc = 1$ forces $a = 1 + bc$, so $g = E_{12}(b) E_{21}(c)$; and if $b, c \ne 0$ and $a = 1$, then $d = 1 + bc$ and $g = E_{21}(c) E_{12}(b)$. So $\ell_e(g) \le 2$ exactly when $g$ is $I$, an elementary transvection, or has $b, c \ne 0$ and $1 \in \lbrace a, d \rbrace$. These three kinds do not overlap (an elementary transvection other than $I$ has exactly one non-zero off-diagonal entry), which gives the values $0$, $1$ and $2$. (Both $a = 1$ and $d = 1$ cannot hold with $b, c \ne 0$, since then $bc = ad - 1 = 0$.)
+
+  Next, every non-diagonal $g$ has $\ell_e(g) \le 3$. If $c \ne 0$, multiplying out shows
+
+  $$g = E_{12}\Big(\frac{a - 1}{c}\Big)\, E_{21}(c)\, E_{12}\Big(\frac{d - 1}{c}\Big),$$
+
+  using $ad - bc = 1$ for the entry $(1, 2)$; if $b \ne 0$, the transposed formula $g = E_{21}\big(\frac{d - 1}{b}\big) E_{12}(b) E_{21}\big(\frac{a - 1}{b}\big)$ holds. So a non-diagonal $g$ that is not of the first three kinds has $\ell_e(g) = 3$.
+
+  Last, a diagonal $g \ne I$ has $\ell_e(g) \le 4$ by [[grp.linear.eg-diagonal-matrix-as-transvections]]. And $\ell_e(g) \ge 4$: by the same merging, a product of at most three elementary transvections becomes an alternating product of at most three with non-zero entries. Those of length at most $2$ are not diagonal unless they are $I$, by the first paragraph. $E_{12}(x) E_{21}(y) E_{12}(z)$ has entry $(2, 1)$ equal to $y \ne 0$, since left multiplication by $E_{12}(x)$ changes only row $1$ of $E_{21}(y) E_{12}(z)$, whose row $2$ is $(y, 1 + yz)$; and $E_{21}(x) E_{12}(y) E_{21}(z)$ has entry $(1, 2)$ equal to $y \ne 0$ in the same way. So none is a diagonal matrix other than $I$.
+
+  The counts over $\mathbb{F}_q$: $2(q - 1)$ elementary transvections other than $I$; for $\ell_e = 2$, $(q - 1)^2$ choices of $b, c$ with $a = 1$ and as many with $d = 1$, the two sets being disjoint; and $q - 2$ diagonal matrices $\mathrm{diag}(a, a^{-1})$ with $a \ne 1$. In $SL_2(\mathbb{F}_3)$ the counts of $\ell_e = 0, 1, 2, 3, 4$ are $1, 4, 8, 10, 1$, and in $SL_2(\mathbb{F}_5)$ they are $1, 8, 32, 76, 3$; the elements with $\ell_e = 4$ are $-I$, and $\mathrm{diag}(2, 3)$, $\mathrm{diag}(3, 2)$, $-I$ respectively. A reader might go on to ask how $\ell$ behaves in $SL_3(\mathbb{F}_2)$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 819
+  last: 858
+solves: x.grp.linear.transvections.17
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.tabulate-and-guess]] for (a) and the conjectures; [[tech.reduce-to-the-identity-by-generators]]
+    in the proof of (b), where one transvection makes $g$ fix a vector.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for (a) and the conjectures; [[tech.reduce-to-the-identity-by-generators]]
+    in the proof of (b), where one transvection makes $g$ fix a vector.'
+references:
+- grp.linear.eg-diagonal-matrix-as-transvections
+- grp.linear.elementary-matrix-relations
+- grp.linear.kernel-on-lines
+- grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension
+- grp.permutations.adjacent-length-is-inversions
+- grp.permutations.minimal-transposition-length
+- tech.reduce-to-the-identity-by-generators
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for (a) and the conjectures; [[tech.reduce-to-the-identity-by-generators]]
+    in the proof of (b), where one transvection makes $g$ fix a vector.'
+  related_uses:
+  - '[[grp.permutations.minimal-transposition-length]], the analogous length for transpositions in $S_n$;
+    [[grp.permutations.adjacent-length-is-inversions]]; [[grp.linear.eg-diagonal-matrix-as-transvections]].'

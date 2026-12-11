@@ -1,0 +1,17 @@
+id: grp.actions.false-splitting-is-all-or-nothing.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $G = D_6$, of order $12$, and $N = \langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$, normal (it is the set of rotations of order dividing $3$, a union of classes) of index $4$. The class of $r^2$ in $D_6$ is $\lbrace r^2, r^4 \rbrace$, and $N$ is abelian, so it splits into $2$ classes of $N$: neither $1$ nor $4$. As [[grp.actions.class-splitting-in-normal-subgroup]] predicts, $C_{D_6}(r^2) = \langle r \rangle$, so $N\, C_{D_6}(r^2) = \langle r \rangle$ has order $6$ and index $2$.
+
+  *No smaller group will do.* A witness needs $N \ne \lbrace e \rbrace$ (the class of $x$ must have more than one element, so $x \ne e$), and $[G:N]$ neither $1$ nor prime, since for prime index the theorem holds; so $[G:N] \ge 4$ and $|G| \ge 8$. Of the orders $8$ to $11$, only $8$ allows a normal subgroup $N \ne \lbrace e \rbrace$ of composite index, and then $|N| = 2$. A normal subgroup of order $2$ is central (its element other than $e$ is a class of one element, since its class lies in $N$ and avoids $e$), so every class inside $N$ has one element and nothing splits.
+
+  *Where the argument fails.* The proof of the prime-index theorem uses that $N\,C_G(x)$, a subgroup between $N$ and $G$, must be $N$ or $G$. For composite index there is room in between, and the number of pieces is the index of that intermediate subgroup.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 491
+  last: 501
+refutes: grp.actions.false-splitting-is-all-or-nothing
+references:
+- grp.actions.class-splitting-in-normal-subgroup

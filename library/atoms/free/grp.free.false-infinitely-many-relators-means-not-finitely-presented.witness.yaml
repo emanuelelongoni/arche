@@ -1,0 +1,15 @@
+id: grp.free.false-infinitely-many-relators-means-not-finitely-presented.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\langle a \mid a^2, a^4, a^6, \dots \rangle$. Every relator $a^{2k} = (a^2)^k$ is a consequence of $a^2$, so the normal closure of all of them is that of $a^2$, and the group is $\langle a \mid a^2 \rangle \cong C_2$.
+
+  *Where the argument fails.* Finitely presented means that *some* presentation is finite. What is true is [[grp.free.finitely-presented-on-any-generators]]: if the group is finitely presented and the generators are finitely many, then finitely many of the given relators imply the rest, as $a^2$ does here. To prove that a group is not finitely presented one must show that no finite subset of the relators implies the rest.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 555
+  last: 563
+refutes: grp.free.false-infinitely-many-relators-means-not-finitely-presented
+references:
+- grp.free.finitely-presented-on-any-generators

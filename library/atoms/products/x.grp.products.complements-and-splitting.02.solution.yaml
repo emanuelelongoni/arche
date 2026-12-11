@@ -1,0 +1,52 @@
+id: x.grp.products.complements-and-splitting.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a)
+
+  | Normal subgroup | Complements | Classes |
+  |---|---|---|
+  | $\langle r^3 \rangle$, the centre | $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, both normal | two classes of one |
+  | $\langle r^2 \rangle$ | $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$ for $i = 0, 1, 2$ | one class of three |
+  | $\langle r \rangle$ | $\langle r^i s \rangle$ for $i = 0, \dots, 5$ | two classes of three, by the parity of $i$ |
+  | $\langle r^2, s \rangle$ | $\langle r^3 \rangle$; $\langle rs \rangle$, $\langle r^3 s \rangle$, $\langle r^5 s \rangle$ | one class of one, one of three |
+  | $\langle r^2, rs \rangle$ | $\langle r^3 \rangle$; $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle r^4 s \rangle$ | one class of one, one of three |
+
+  (b) The proper non-trivial normal subgroups are $\langle a^3 \rangle$, $\langle a^2 \rangle$ and $\langle a \rangle$. Only $\langle a^2 \rangle$ is complemented: by $\langle b \rangle$, $\langle ab \rangle$, $\langle a^2 b \rangle$, all conjugate.
+
+  (a) *The normal subgroups.* The conjugacy classes of $D_6$ are $\lbrace e \rbrace$, $\lbrace r^3 \rbrace$, $\lbrace r, r^5 \rbrace$, $\lbrace r^2, r^4 \rbrace$, $\lbrace s, r^2 s, r^4 s \rbrace$ and $\lbrace rs, r^3 s, r^5 s \rbrace$, since $r r^i s r^{-1} = r^{i+2} s$ and $s r^i s^{-1} = r^{-i}$. A normal subgroup is a union of classes containing $e$, of order dividing $12$. Order $2$: $\langle r^3 \rangle$. Order $3$: $\langle r^2 \rangle$. Order $4$: a subgroup of order $4$ contains no element of order $3$ or $6$, so no $r^{\pm 1}$, $r^{\pm 2}$; the remaining classes have sizes $1$ ($\lbrace r^3 \rbrace$) and $3$, and the only unions of size $4$ are $\lbrace e \rbrace$ with a class of three reflections, which is not closed, since a product of two different reflections is a non-trivial rotation. Order $6$: $\langle r \rangle$, $\langle r^2, s \rangle = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$ and $\langle r^2, rs \rangle$; any union of order $6$ containing a class of reflections must contain $r^2$ and $r^4$, their products, and that leaves no room for $r^{\pm 1}$ or $r^3$.
+
+  *$\langle r^3 \rangle$.* A complement has order $6$, hence index $2$, hence is normal, so it is one of the three subgroups of order $6$; $\langle r \rangle$ contains $r^3$, the other two do not. Both complements are normal, so each is its own class, and $D_6$ is the internal direct product of its centre and a copy of $S_3$ in two ways.
+
+  *$\langle r^2 \rangle$.* A complement has order $4$. $D_6$ has no element of order $4$, so a subgroup of order $4$ is $\lbrace e, x, y, xy \rbrace$ with $x, y$ commuting involutions. Its three involutions $x$, $y$, $xy$ are rotations or reflections, and the only rotation of order $2$ is $r^3$, so at least two of them are reflections. Two reflections $r^i s$, $r^j s$ commute exactly when $r^{i-j} = r^{j-i}$, that is $j = i + 3$, and their product is then $r^3$, which commutes with everything. So the subgroups of order $4$ are $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$, $i = 0, 1, 2$, and each misses $\langle r^2 \rangle$. Conjugation by $r$ sends the one with index $i$ to the one with index $i + 2$, which runs through all three.
+
+  *$\langle r \rangle$.* By Exercise 6 with $n = 6$: six complements, in two classes of three.
+
+  *$\langle r^2, s \rangle$.* A complement is $\langle x \rangle$ with $x$ an involution outside the subgroup: $r^3$, $rs$, $r^3 s$, $r^5 s$. The first is central, so its own class; the other three form one conjugacy class of $D_6$. The case of $\langle r^2, rs \rangle$ is the same with $r^3$ and the reflections $s, r^2 s, r^4 s$.
+
+  (b) *Element orders.* $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^3 = a^3$, so each $a^i b$ has order $4$, and the only element of order $2$ is $a^3$. The elements of order $3$ are $a^2$ and $a^4$.
+
+  *Normal subgroups.* $\langle a^3 \rangle$ and $\langle a^2 \rangle$ are the only subgroups of orders $2$ and $3$, so they are normal. A subgroup of order $6$ contains elements of orders $2$ and $3$ ([[grp.actions.cauchy]]), hence $a^3$ and $a^2$, hence $\langle a \rangle$, which has order $6$; so $\langle a \rangle$ is the only one, and it has index $2$. The subgroups of order $4$ are $\langle a^i b \rangle = \lbrace e, a^i b, a^3, a^{i+3} b \rbrace$, $i = 0, 1, 2$, and $a (a^i b) a^{-1} = a^{i+2} b$, so they are conjugate and not normal.
+
+  *Complements.* A complement of $\langle a^3 \rangle$ or of $\langle a \rangle$ would have even order, so it would contain $a^3$; none exists. The complements of $\langle a^2 \rangle$ are the subgroups of order $4$, which meet it only in $e$; they form one class. So $\mathrm{Dic}_3 = C_3 \rtimes C_4$, and it is not a semidirect product in any other way with $N$ proper and non-trivial.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 531
+  last: 572
+solves: x.grp.products.complements-and-splitting.02
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]] in (b).'
+references:
+- grp.actions.cauchy
+- grp.classification.order-12
+- grp.products.eg-s3-times-c2-is-d6
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]] in (b).'
+  related_uses:
+  - The complements of $\langle r \rangle$ are counted by crossed homomorphisms in Exercise 6. The groups
+    of order $12$ and their decompositions are classified in [[grp.classification.order-12]]. That $D_6
+    \cong C_2 \times S_3$ was found in the first lesson of this cluster, [[grp.products.eg-s3-times-c2-is-d6]].

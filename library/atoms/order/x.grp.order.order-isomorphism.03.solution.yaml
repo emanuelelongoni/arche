@@ -1,0 +1,33 @@
+id: x.grp.order.order-isomorphism.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) *Bijection.* The map $v \mapsto \lbrace i \in X : v_i = 1 \rbrace$ from $\lbrace 0, 1 \rbrace^n$ to $\mathcal{P}(X)$ is a two-sided inverse: the set read off from $\chi_E$ is $E$, and the vector of the set read off from $v$ is $v$, coordinate by coordinate. So the map is a bijection ([[grp.order.one-sided-inverses]]).
+
+  *Order.* In $\lbrace 0, 1 \rbrace$, $e \le f$ fails only for $e = 1$ and $f = 0$. So for each $i$, $e_i \le f_i$ says exactly "if $i \in E$ then $i \in F$". Hence
+
+  $$E \subseteq F \iff \text{for every } i,\ (i \in E \Rightarrow i \in F) \iff \text{for every } i,\ e_i \le f_i \iff \chi_E \le \chi_F ,$$
+
+  the last step being the definition of the product order ([[grp.order.product-order]]). A bijection that preserves and reflects the order is an order isomorphism. $\blacksquare$
+
+  (b) By (a), $E \mapsto \chi_E$ is a bijection that preserves and reflects the order, so $(E, F) \mapsto (\chi_E, \chi_F)$ is a bijection from the pairs $(E, F)$ with $E \subseteq F$ onto the pairs $(u, v)$ of elements of $\lbrace 0, 1 \rbrace^n$ with $u \le v$, as in the proof of statement 6 of [[grp.order.isomorphism-invariants]]. So the number asked for is the number of pairs $u \le v$ in $\lbrace 0, 1 \rbrace^n$. Such a pair is chosen coordinate by coordinate, with $(u_i, v_i)$ one of $(0, 0)$, $(0, 1)$, $(1, 1)$, independently for each $i$. So there are $3^n$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 556
+  last: 581
+solves: x.grp.order.order-isomorphism.03
+techniques: []
+references:
+- grp.order.eg-subsets-as-squarefree-divisors
+- grp.order.image-and-preimage
+- grp.order.isomorphism-invariants
+- grp.order.one-sided-inverses
+- grp.order.product-order
+annotations:
+  technique_note:
+  - None from the registry. Part (a) reads both orders off the definitions one coordinate at a time; part
+    (b) counts in the product, where the count splits into coordinates.
+  related_uses:
+  - With [[grp.order.eg-subsets-as-squarefree-divisors]] this gives $D(p_1 \cdots p_n) \cong \lbrace 0,
+    1 \rbrace^n$. The indicator of a subset is also how preimages are computed in Proof B of [[grp.order.image-and-preimage]].

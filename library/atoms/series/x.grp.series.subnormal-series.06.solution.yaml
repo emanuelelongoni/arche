@@ -1,0 +1,28 @@
+id: x.grp.series.subnormal-series.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $N_1$ be the normal closure of $H$ in $G$, the first term after $G$ of the normal closure series. Then $H \le N_1 \le G$, and since $[G:H]$ is finite, $[G:H] = [G:N_1] \cdot [N_1:H]$ ([[grp.cosets.index-multiplicative]]). As $p$ is prime, one of the two factors is $1$: either $N_1 = G$ or $N_1 = H$.
+
+  If $N_1 = G$, then the normal closure series is $G = N_0 = N_1$, and by statement 2 of [[grp.series.normal-closure-series]] every later term is $G$. Since $H \ne G$ (its index is $p > 1$), the series never reaches $H$, and by statement 4 $H$ is not subnormal, against the hypothesis. So $N_1 = H$, and $H$, being equal to its normal closure, is normal in $G$. $\blacksquare$
+
+  Subnormality is needed: $\langle (1\,2) \rangle$ has prime index $3$ in $S_3$ and is not normal. A prime power index is not enough: [[grp.series.false-subnormal-prime-power-index-normal]].
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 445
+  last: 462
+solves: x.grp.series.subnormal-series.06
+techniques: []
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-multiplicative
+- grp.cosets.index-two-normal
+- grp.series.false-subnormal-prime-power-index-normal
+- grp.series.normal-closure-series
+annotations:
+  technique_note:
+  - None from the registry. The solution combines the multiplicativity of the index with the test [[grp.series.normal-closure-series]].
+  related_uses:
+  - A subgroup of index $2$ is normal without any hypothesis ([[grp.cosets.index-two-normal]]); a subgroup
+    whose index is the smallest prime dividing the order of a finite group is normal ([[grp.actions.smallest-prime-index]]).

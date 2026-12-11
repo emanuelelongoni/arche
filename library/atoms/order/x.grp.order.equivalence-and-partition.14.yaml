@@ -1,0 +1,17 @@
+id: x.grp.order.equivalence-and-partition.14
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 14.** Let $s$ be a permutation of a set $X$, and let $R$ be the relation on $X$ with $i \mathrel{R} s(i)$ for every $i \in X$. A *zigzag* of $R$-steps from $i$ to $j$ is a list $i = x_0, x_1, \dots, x_n = j$ with $x_{k-1} \mathrel{R} x_k$ or $x_k \mathrel{R} x_{k-1}$ for each $k$ from $1$ to $n$. The proof below, by induction on $n$, shows that if such a zigzag exists then $j = s^m(i)$ for some integer $m$. Supply the missing sentence.
+
+  > For $n = 0$ we have $j = i = s^0(i)$. Let $n \ge 1$. By the induction hypothesis, applied to the zigzag $x_0, \dots, x_{n-1}$, there is an integer $m$ with $x_{n-1} = s^m(i)$. $\underline{\qquad\qquad}$ In either case $j = x_n = s^{m'}(i)$ for an integer $m'$, which completes the induction.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 768
+  last: 785
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

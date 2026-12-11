@@ -1,0 +1,24 @@
+id: grp.nilpotent.false-upper-series-reaches-1-or-g.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $D_6$, of order $12$ ([[grp.nilpotent.eg-where-the-series-stall]]): $Z_1 = Z_2 = \langle r^3 \rangle$, of order $2$. In fact $D_6$ is the internal direct product of $\langle r^3 \rangle$ and $\langle r^2, s \rangle \cong S_3$: both are normal, their intersection is $1$, and together they have $2 \cdot 6 = 12$ elements ([[grp.products.internal-direct-product]]). So $D_6 \cong C_2 \times S_3$, and by [[grp.nilpotent.series-of-products]], $Z_i = C_2 \times Z_i(S_3) = C_2 \times 1$ for every $i \ge 1$. The group $C_3 \rtimes C_4$ of Exercise 1 is another witness of order $12$.
+
+  *No smaller witness.* A group of order less than $12$ is abelian, or of order $8$ (where all five groups reach $G$, by the previous false statement), or $S_3$, or the dihedral group of order $10$ ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-2p]], and order $9$ by [[grp.pgroups.order-p-squared]]). The last two have trivial centre.
+
+  *Where the argument fails.* Nothing forces the centre of $G/Z(G)$ to be non-trivial when $Z(G)$ is. That holds for $p$-groups ([[grp.pgroups.centre-nontrivial]], Exercise 11), and it is the special feature of $p$-groups, not of finite groups.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 388
+  last: 398
+refutes: grp.nilpotent.false-upper-series-reaches-1-or-g
+references:
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.nilpotent.eg-where-the-series-stall
+- grp.nilpotent.series-of-products
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product

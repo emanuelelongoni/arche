@@ -1,0 +1,15 @@
+id: grp.homs.false-wing-is-whole-quotient.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Case 1 of the pair: $A/A_0 = 2\mathbb{Z}/8\mathbb{Z}$ and $B/B_0 = 3\mathbb{Z}/12\mathbb{Z}$ have order $4$, and both wings have order $2$. In the sign example, $A/A_0 = S_4/V_4$ has order $6$ and $B/B_0 = S_3/A_3$ has order $2$, so $A/A_0$ and $B/B_0$ are not isomorphic at all.
+
+  *Where the argument fails.* $L$ is only the part $A_0(A \cap B)$ of $A$ that $B$ can see, and $L_0$ is the part $A_0(A \cap B_0)$ that $B_0$ can see. The lemma compares the slice of $A/A_0$ between $L_0$ and $L$ with the slice of $B/B_0$ between $R_0$ and $R$, never the whole quotients. Schreier's theorem does not compare the whole quotients either: it cuts each $A/A_0$ into slices, one for each step of the other series, and matches slices with slices ([[grp.series.schreier-refinement]]).
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 428
+  last: 436
+refutes: grp.homs.false-wing-is-whole-quotient
+references:
+- grp.series.schreier-refinement

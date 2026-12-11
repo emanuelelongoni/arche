@@ -1,0 +1,255 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.second-isomorphism",
+    "title": "The second isomorphism theorem: the diamond",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof A of the second isomorphism theorem applies the first isomorphism theorem to the restriction h -> hN of the projection G -> G/N to H; step (4) of the proof in Exercise 3 does the same, and the solution of Exercise 14 applies it to the shift map."
+      },
+      {
+        "id": "grp.homs.canonical-projection",
+        "reason": "The projection pi: G -> G/N, a -> aN, is a surjective homomorphism with kernel N. The proposition on the image of a subgroup restricts it to H, the map from which Proof A starts, and its part 2 applies the image and preimage formulas to pi with kernel N."
+      },
+      {
+        "id": "grp.homs.image-preimage-formulas",
+        "reason": "The proof that HN is the preimage of the image of H uses part 1 of the formulas: the preimage of f(X) is X ker f and also ker f X, which gives HN = NH."
+      },
+      {
+        "id": "grp.homs.kernel-image-subgroups",
+        "reason": "In the proof of the proposition on the image of a subgroup (part 2), and in the solution of Exercise 12, the image of H under the projection is a subgroup of G/N because the image of a subgroup under a homomorphism is a subgroup."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "Both proofs of the corollary on complements conclude that a homomorphism is injective because its kernel is trivial."
+      },
+      {
+        "id": "grp.homs.preimage-of-subgroup",
+        "reason": "HN is a subgroup because it is the preimage of a subgroup of G/N."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof A obtains that H cap N is normal in H because it is the kernel of a homomorphism defined on H."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Proof B and the direct proof on complements use hNh^{-1} = N for h in H to move an element of N past an element of H."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The quotients H/(H cap N) and HN/N, with the product (aN)(bN) = abN, are the groups the theorem compares."
+      },
+      {
+        "id": "grp.cosets.normality-is-relative",
+        "reason": "N is normal in HN because it is normal in G and HN lies between N and G; this is what makes HN/N a group."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Part 5 of the theorem, in which H only normalises N, is reduced to the normal case inside the normaliser of N."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "The proof of the proposition on the image of a subgroup reads off its kernel from hN = N if and only if h lies in N; the well-definedness and injectivity checks of Proof B of the theorem and of Proof A of the index proposition, and the uniqueness step in Proof A of the corollary, rewrite hK = h'K as h^{-1}h' in K."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Both proofs of the index proposition use |H|/|H cap K| = [H : H cap K]; the witness of the false statement that HN is always a subgroup uses that 4 does not divide 6; Exercises 7, 8, 9 and 13 use that the order of a subgroup of a finite group divides the order of the group; Exercises 12 and 14 use |H| = [H : H cap K] |H cap K| for a subgroup K."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Exercises 9 and 13 use that the index is multiplicative along a chain of subgroups."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "Proof A of the index proposition, and Proof B of the corollary for part 1, use that two left cosets of a subgroup are equal or disjoint."
+      },
+      {
+        "id": "grp.cosets.cosets-same-size",
+        "reason": "Proof A of the index proposition counts HK as a union of cosets of K, each with |K| elements."
+      },
+      {
+        "id": "grp.cosets.product-fibres",
+        "reason": "Proof B of the index proposition uses that each element of HK is the product of exactly |H cap K| pairs (h, k)."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The dihedral example uses that the rotations, of index 2 in D_n, form a normal subgroup."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The solution of Exercise 10 restates its argument as one application of Dedekind's modular law, and Exercise 16(d) contrasts that law with the distributive law."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "Exercise 12 uses that a group of prime order has no subgroups other than the trivial one and itself."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The gcd and lcm example, and Exercise 16 through it, use that every subgroup of Z is cZ for a unique c >= 0."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The opening pair shows V_4 normal in S_4 because conjugation preserves cycle type; Exercise 4 conjugates a transposition, and Exercise 7 conjugates r = (1 3 2 4) by s = (1 2), by relabelling entries."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The deductions in Exercises 8 and 12 use that A_n is normal of index 2 in S_n for n >= 2, being the kernel of the sign; the A_4 row of the S_4 table and Exercise 7 use that A_4, the even permutations of S_4, has order 12."
+      },
+      {
+        "id": "grp.homs.d3-is-s3",
+        "reason": "Exercise 11 identifies the dihedral subgroup <r^2, s> of order 6 of D_6 with S_3."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The opening pair, the main example and Exercises 4, 5 and 7 take place in S_4, with V_4 as the normal subgroup; the deduction in Exercise 9 concerns the subgroups of order 8 of S_4."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "V_4 is the normal subgroup in the S_4 examples, and its own three subgroups of order 2 are the witnesses in Exercises 10, 15 and 16."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise 2 works in D_4 with r = (1 2 3 4) and s = (2 4)."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The dihedral example and Exercise 11 work in D_n and D_6, with s r s^{-1} = r^{-1}."
+      }
+    ],
+    "techniques": [
+      "tech.slide-across-the-diamond",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.check-well-definedness",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.turn-coset-equality-into-membership",
+      "tech.count-two-ways",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.follow-a-sylow-into-subgroup-or-quotient",
+      "tech.apply-dedekind-modular-law",
+      "tech.lift-from-a-quotient",
+      "tech.test-against-infinite-groups",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.second-isomorphism",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "Proof A applies the first isomorphism theorem to h -> hN on H, whose kernel is H cap N and whose image is HN/N."
+      },
+      {
+        "from": "grp.homs.complement-copies-quotient",
+        "rel": "specialises",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "It is the case H cap N = {e} of part 4, where H/(H cap N) is H itself."
+      },
+      {
+        "from": "grp.homs.diamond-indices",
+        "rel": "generalises",
+        "to": "grp.cosets.product-formula",
+        "reason": "Part 2 of diamond-indices, for finite H and K, is the product formula |HK| = |H||K| / |H cap K|; part 1 holds for any two subgroups, finite or not."
+      },
+      {
+        "from": "grp.homs.diamond-indices",
+        "rel": "contrasts-with",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "The indices match on both pairs of opposite sides of the diamond, but a quotient group exists, and an isomorphism, on one pair only; the witness is H = <(1 2)> and N = A_3 in S_3."
+      },
+      {
+        "from": "grp.homs.butterfly",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "The butterfly lemma is the second isomorphism theorem applied inside A*(A cap B), in the form of part 5 in which the subgroup only normalises the other."
+      },
+      {
+        "from": "grp.homs.complement-copies-quotient",
+        "rel": "illuminates",
+        "to": "grp.products.internal-semidirect-product",
+        "reason": "When N is normal, H cap N = {e} and HN = G, the group G is the internal semidirect product of N by H, and the statement identifies the quotient G/N with the complement H."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/second_isomorphism.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 23,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 10 units changed in round 1, the units with a gap, Exercise 3 and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 93,
+      "last": 101,
+      "text": "# The second isomorphism theorem: the diamond\n\nThroughout, $G$ is a group with identity $e$. For subsets $X, Y$ of $G$ write $XY = \\lbrace xy : x \\in X,\\ y \\in Y \\rbrace$. A subgroup $N$ is normal, written $N \\trianglelefteq G$, when $gNg^{-1} = N$ for every $g \\in G$ ([[grp.cosets.normal-subgroup]]); then the cosets of $N$ form the quotient group $G/N$ with product $(aN)(bN) = abN$ ([[grp.cosets.quotient-group]]), and $\\pi : G \\to G/N$, $\\pi(a) = aN$, is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]). Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$.\n\nThe lesson takes a subgroup $H$ and a normal subgroup $N$ and asks what happens to $H$ when $G$ is divided by $N$. The answer is a picture with four corners, the diamond, and one isomorphism between two of its opposite sides.\n\n## Two cases first"
+    },
+    {
+      "first": 126,
+      "last": 139,
+      "text": "## Statements\n\nThe four subgroups in play form a diamond: $HN$ at the top, $H$ and $N$ on the two sides, $H \\cap N$ at the bottom, each joined to the ones it contains.\n\n```\n              HN\n            /    \\\n           H      N\n            \\    /\n            H ∩ N\n```\n\nThe theorem compares two **opposite** sides of the diamond: the side from $N$ up to $HN$ and the side from $H \\cap N$ up to $H$. The other two sides, from $H$ up to $HN$ and from $H \\cap N$ up to $N$, have the same index (when it is finite) but in general no quotient group at all: see [[grp.homs.false-diamond-other-side]]."
+    },
+    {
+      "first": 182,
+      "last": 183,
+      "text": "## Proofs"
+    },
+    {
+      "first": 308,
+      "last": 309,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 388,
+      "last": 389,
+      "text": "## Exercises"
+    },
+    {
+      "first": 726,
+      "last": 808,
+      "text": "## Techniques in this lesson\n\n**[[tech.slide-across-the-diamond]]: pass between $H/(H \\cap N)$ and $HN/N$.** This is the theorem used as a move. It identifies $D_6/\\langle r^2 \\rangle$ and $\\mathbb{Z}$'s quotients in the examples ([[grp.homs.eg-dihedral-quotients]], [[grp.homs.eg-gcd-and-lcm]]), and it does the same in Exercise 11 ($D_6$ modulo its centre). In Exercises 8, 12 and 13 it reads the order of the image of $H$ in $G/N$ as an index inside $H$, and in Exercise 16 it gives the identity behind the lcm formula. Where else: [[grp.homs.butterfly]], which is two slides inside one group; [[grp.homs.third-isomorphism]] and [[grp.homs.correspondence]], where subgroups containing $N$ make the slide trivial and the correspondence takes over.\n\n**[[tech.identify-a-quotient-by-a-surjection]]: define a homomorphism on the group, not on the quotient.** Proof A of [[grp.homs.second-isomorphism]] and Proof B of [[grp.homs.complement-copies-quotient]] map $H$ into $G/N$ and read off the kernel and the image, so no well-definedness check is needed. Exercise 14 identifies a quotient by the shift map. Where else: [[grp.homs.first-isomorphism]]; [[grp.homs.inner-automorphisms]], where $G/Z(G)$ is identified by conjugation.\n\n**[[tech.check-well-definedness]]: take two representatives and compare the images.** Proof B of the theorem and Proof A of [[grp.homs.diamond-indices]] make the check, and in each it is the same chain of equivalences that also gives injectivity. Proof A of the corollary makes it differently: it shows that a coset contains at most one element of $H$, and proves injectivity separately, from the trivial kernel. Exercise 5 is a map that fails it. Where else: [[grp.homs.first-isomorphism]]; [[grp.cosets.quotient-group]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: form $HN$.** Proof B, part 1, shows why $HN$ is a subgroup; Exercise 6 orders that proof; Exercises 7 and 9 compute with $HN$. Where else: [[grp.cosets.subgroup-times-normal]]; [[grp.homs.image-preimage-formulas]], part 4.\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $hN = h'N$ as $h^{-1}h' \\in N$.** It is used in the proof of [[grp.homs.restriction-of-projection]] (the kernel), in Proof B and in Proof A of the index proposition (the chain of equivalences), and in Exercise 3. Where else: [[grp.cosets.coset-equality]]; [[grp.homs.canonical-projection]].\n\n**[[tech.count-two-ways]]: count one set in two ways.** In Proof B of [[grp.homs.diamond-indices]] the pairs $(h, k)$ are counted directly and through their products. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.cosets.product-formula]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: show that a number divides two coprime numbers.** Exercise 8 (the order of $HN/N$) and Exercise 9 (the index $[HN : H]$). Where else: [[grp.cosets.coprime-indices]]; Exercise 13, where the same coprimality pins down a power of $p$.\n\n**[[tech.follow-a-sylow-into-subgroup-or-quotient]]: pass a Sylow subgroup to $N$ and to $G/N$.** Exercise 13 proves the move. Where else: [[grp.sylow.frattini-argument]]; [[grp.sylow.existence]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup that contains one factor.** Exercise 10. Where else: [[grp.homs.butterfly]]; [[grp.cosets.dedekind-law]].\n\n**[[tech.lift-from-a-quotient]]: settle the question in $G/N$ and take the preimage.** Exercise 12 lifts $HN/N = G/N$ to $HN = G$. Where else: [[grp.homs.correspondence]].\n\n**[[tech.test-against-infinite-groups]]: try a counting statement on an infinite group.** Exercise 14, and the last sentence of [[grp.homs.false-hn-over-n-is-h]]. Where else: [[grp.cosets.false-proper-subgroup-infinite-index]].\n\n**[[tech.tabulate-and-guess]]: compute cases, guess, then prove.** Exercise 16(c). Where else: [[grp.foundations.totient-sum]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** The three false statements drop, in turn, normality of $N$ ([[grp.homs.false-product-of-subgroups-is-subgroup]]), the trivial intersection of the corollary ([[grp.homs.false-hn-over-n-is-h]]) and the normality that the \"other side\" would need ([[grp.homs.false-diamond-other-side]]); the example in $S_4$ drops $HK = G$ from part 3 of the corollary. Where else: [[grp.cosets.false-product-is-subgroup]]; [[grp.homs.kernel-normal]] and its false neighbours.\n\nExercises 1, 2, 4 and 15 use none of these techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The projection onto a quotient and the image and preimage formulas of [[grp.homs.canonical-projection]] and [[grp.homs.image-preimage-formulas]], the normality of kernels ([[grp.homs.kernel-normal]]), and, for Proof A, the first isomorphism theorem ([[grp.homs.first-isomorphism]]). From the cosets cluster it uses the criterion for equal cosets ([[grp.cosets.coset-equality]]), the fact that normality passes to intermediate subgroups ([[grp.cosets.normality-is-relative]]) and, for part 5, the normaliser ([[grp.cosets.normaliser]]). The proofs of the index proposition and the examples and exercises also take as known the facts listed with reasons in the front matter: that the image of a subgroup under a homomorphism is a subgroup, that a homomorphism with trivial kernel is injective, cosets and their sizes, Lagrange's theorem, the fibres of multiplication, index two, Dedekind's law, groups of prime order, the subgroups of $\\mathbb{Z}$, conjugacy and the alternating group in $S_n$, and $D_3 \\cong S_3$.\n- **What it re-proves.** Parts 1 to 3 of the theorem are [[grp.cosets.subgroup-times-normal]], proved again here in two ways: as a preimage and a kernel, and by computing with products. Part 2 of [[grp.homs.diamond-indices]] is the product formula [[grp.cosets.product-formula]], proved by matching cosets without counting fibres. Exercise 13 proves the move [[tech.follow-a-sylow-into-subgroup-or-quotient]] from the second isomorphism theorem.\n- **What uses it.** The butterfly lemma ([[grp.homs.butterfly]]) applies the theorem inside $A^\\ast(A \\cap B)$, in the form of part 5 where one subgroup only normalises the other. Statements that a property passes from a normal subgroup and its quotient to the group, and back to subgroups, use it to compare $H/(H \\cap N)$ with a subgroup of $G/N$. The splitting of a group as a normal subgroup and a complement ([[grp.products.internal-semidirect-product]], [[grp.products.complement]]) starts from the corollary $G/N \\cong H$.\n- **What it generalises and what it specialises to.** For vector spaces the same proof gives $(U + W)/W \\cong U/(U \\cap W)$ and the dimension formula; for $\\mathbb{Z}$ it gives $\\gcd \\cdot \\operatorname{lcm} = ab$ ([[grp.homs.eg-gcd-and-lcm]]). The corollary [[grp.homs.complement-copies-quotient]] is the case of trivial intersection.\n- **What it is easily confused with.** The other pair of opposite sides of the diamond, where the indices agree but no quotient group need exist ([[grp.homs.false-diamond-other-side]]); the cancellation $HN/N \\cong H$ without trivial intersection ([[grp.homs.false-hn-over-n-is-h]]); and the general habit of treating quotients as fractions ([[grp.homs.eg-quotients-are-not-fractions]]). The third isomorphism theorem ([[grp.homs.third-isomorphism]]) is the other cancellation rule. It concerns subgroups containing $N$, where this theorem says nothing new (Exercise 2).\n- No connection outside algebra was looked for beyond the arithmetic of gcd and lcm.\n\n## Check record\n\n**Written** on 4 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read all of it, front matter to Check record, and re-derived every proof (the proposition on the image of a subgroup, Proofs A and B of the theorem including part 5, both proofs of the corollary, both proofs of the index proposition) and every exercise solution, looking also for circularity, stated warrants and missing hypotheses. With throwaway scripts (permutations composed right to left) it recomputed the coset $(1\\,2\\,3\\,4)V_4$, every row of the $S_4$ table and of the table in Exercise 7, the 30 subgroups of $S_4$ and their 900 ordered pairs, the products and conjugates in the three false statements and in Exercises 2 and 4, the centre of $D_6$ and the subgroups of $D_6$ used, the orders in the quotients of $C_4 \\times C_2$, and the formula and the distributive identity of Exercise 16 for $a, b, c < 40$. It found no false mathematics and no wrong answer. Every unit then in the lesson was examined. It raised 14 objections (0 errors, 3 gaps, 3 unclear, 8 nits), about an order-lines answer set, statements the text makes about itself (the remark after the theorem, the front matter, the Techniques section, a pointer), and smaller points. All 14 were fixed; none was answered without a change, none is open, and no unit is disputed. Each objection was re-derived before the change. Every change answers an objection on the unit it changes, so the changed units stay `attacked` until the next round re-examines them.\n\n1. **`x.grp.homs.second-isomorphism.06`, gap.** The solution allowed only the orders in which the pair B, C and the pair D, E are exchanged as blocks, but the only constraints are A first, F last, B before C and D before E, which allow six orders, interleavings included; a rule-marked answer would have rejected correct work. *Fixed:* the answer now states those four conditions as the marking rule and lists the six orders.\n2. **`grp.homs.second-isomorphism`, the remark after the statement, unclear.** It said that the proofs use only that conjugation by elements of $H$ maps $N$ onto itself; Proof A forms $G/N$, so it needs $N \\trianglelefteq G$, and reaches part 5 only through $N_G(N)$. *Fixed:* the remark now says this of Proof B, and that Proof A reaches part 5 by working inside the normaliser.\n3. **Front matter, reason for [[grp.homs.first-isomorphism]], gap.** It said Proof B of the corollary applies the first isomorphism theorem, which it does not (it uses [[grp.homs.restriction-of-projection]] and [[grp.homs.injective-iff-trivial-kernel]]), and it omitted Exercise 14, which does. *Fixed:* the reason names Proof A of the theorem, step (4) of Exercise 3 and the shift map of Exercise 14.\n4. **Front matter, `assumes`, gap.** Twelve units cited as warrants were not listed: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.product-fibres]], [[grp.cosets.index-two-normal]], [[grp.foundations.subgroups-of-cyclic]], [[grp.permutations.alternating-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.dedekind-law]], [[grp.homs.d3-is-s3]]. *Fixed:* all are in `assumes`, each with the proof or exercise that uses it, and the Connections line \"What the lesson uses\" now mentions them (two of them only from round 2; see round-2 objection 8).\n5. **Front matter, three reasons incomplete, nit.** The reason for [[grp.cosets.lagrange]] omitted Exercise 9, both proofs of [[grp.homs.diamond-indices]] and the witness of [[grp.homs.false-product-of-subgroups-is-subgroup]]; that for [[grp.zoo.s4]] omitted Exercise 9; that for [[grp.homs.image-preimage-formulas]] omitted the form $\\ker f\\,X$ that gives $HN = NH$. *Fixed:* all three extended.\n6. **Techniques section, entry for [[tech.check-well-definedness]], unclear.** It said that in Proof A of the corollary the same equivalence gives well-definedness and injectivity; there, well-definedness comes from a coset containing at most one element of $H$, and injectivity from the trivial kernel. *Fixed:* the entry now says this of Proof B of the theorem and Proof A of the index proposition only, and describes Proof A of the corollary separately.\n7. **`grp.homs.complement-copies-quotient.proof-from-the-diamond`, nit.** Its *Uses* line omitted part 4 of [[grp.homs.second-isomorphism]], used in the \"Equivalently\" sentence, and its derivation of part 1 skipped the uniqueness step. *Fixed:* the proof now says that $hk = h'k'$ puts $x$ in $hK \\cap h'K$, so the cosets are equal ([[grp.cosets.coset]]), injectivity gives $h = h'$, and then $k = k'$; *Uses* adds [[grp.cosets.coset]] and part 4 of the theorem.\n8. **`x.grp.homs.second-isomorphism.09`, nit.** \"There are three such subgroups\" was asserted without support, and is not needed. *Fixed:* the sentence is removed; the solution says the argument applies to whichever subgroup of order $8$ is taken. The script still lists the subgroups of order $8$ (there are three) and checks that each contains $V_4$.\n9. **`x.grp.homs.second-isomorphism.16`, part (d), unclear.** \"Part (c), unlike part (a), uses factorisation into primes\" could be read as saying the distributive law needs unique factorisation. *Fixed:* it now says that the proof given here for (c) uses it, and that this says nothing about whether the law needs it.\n10. **`grp.homs.eg-quotients-are-not-fractions`, item 3, nit.** The lead-in placed all three failures in $G = C_4 \\times C_2$, but item 3 needs two groups and named $C_4$ and $V_4$ without placing them. *Fixed:* the lead-in says the failures are inside $C_4 \\times C_2$ and that the first two take $G = C_4 \\times C_2$; item 3 takes $G = \\langle a \\rangle$, $G' = \\langle a^2, b \\rangle$ and $N = N' = \\langle a^2 \\rangle$. The script asserts the new item 3.\n11. **`x.grp.homs.second-isomorphism.07`, nit.** For two rows the subgroup $HV$ was described (\"$V \\cup (1\\,2)V$\") rather than named. *Fixed:* the table and solution name it as the dihedral group $\\langle (1\\,3\\,2\\,4), (1\\,2) \\rangle$ of order $8$, show $srs^{-1} = r^{-1}$ and $\\langle r, s \\rangle = HV$, show that it is the stabiliser of the partition $\\lbrace\\lbrace 1,2 \\rbrace, \\lbrace 3,4 \\rbrace\\rbrace$ by counting the $8$ permutations that preserve it, and note that it is conjugate to $D$ of [[grp.homs.eg-s4-modulo-v4]]. The word \"Sylow\" is avoided, since Sylow subgroups appear only in Exercise 13. The script asserts each new claim.\n12. **`x.grp.homs.second-isomorphism.14`, nit.** The exercise is marked by rule, but many infinite examples are correct. *Fixed:* the answer now gives the marking rule: the verdict \"none exists\" for finite $G$, and for the infinite case a check of the stated properties of the reader's example ($K$ normal, $H \\cap K \\ne \\lbrace e \\rbrace$, an explicit isomorphism $HK/K \\to H$ or a homomorphism from $HK$ onto $H$ with kernel $K$).\n13. **`x.grp.homs.second-isomorphism.12`, nit.** \"A finite subgroup of $S_n$\": every subgroup of $S_n$ is finite. *Fixed:* \"finite\" is removed from the statement and the solution.\n14. **`x.grp.homs.second-isomorphism.02`, \"Where else\", nit.** It called the first case a small case of [[grp.homs.eg-dihedral-quotients]], where $HN$ is always the whole dihedral group; here $HN$ has order $4$. *Fixed:* the pointer now calls it an instance of [[grp.homs.complement-copies-quotient]] with $HN \\ne G$, like $\\langle (1\\,2) \\rangle$ in [[grp.homs.eg-s4-modulo-v4]].\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, examined the ten units changed in round 1, the units that had a gap objection, Exercise 3 and the front matter: the statement [[grp.homs.second-isomorphism]] with the remark after it, [[grp.homs.complement-copies-quotient.proof-from-the-diamond]], [[grp.homs.eg-quotients-are-not-fractions]], Exercises 2, 3, 6, 7, 9, 12, 14 and 16, the `assumes` list with its reasons, and this Check record. It re-derived every proof and solution in these units by hand, and with throwaway scripts (permutations composed right to left) recomputed the claims of Exercises 2, 6, 7 and 16 and of the example in $C_4 \\times C_2$. It found no false mathematics and no wrong answer, and judged all 14 round-1 objections resolved. It raised 9 objections (0 errors, 1 gap, 1 unclear, 7 nits), about marking rules, warrants and statements the text makes about itself. All 9 were fixed; none was answered without a change, none is open, and no unit is disputed. Each objection was re-derived before the change. The units changed in this round are the theorem [[grp.homs.second-isomorphism]] (its remark), [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] and Exercises 3, 7, 12 and 14; each was examined in this round and changed only to answer an objection on it, so each stays `attacked`, and no later round has re-examined the new wording.\n\n1. **`x.grp.homs.second-isomorphism.07`, gap.** The exercise is rule-marked and asks which subgroup $HV$ is, but gave no rule separating answers that determine the subgroup from answers such as \"$D_4$\" or \"a dihedral group of order $8$\", which fit any of three subgroups of $S_4$. *Fixed:* the answer now gives the marking rule: the three orders in each row, and for $HV$ any description that determines it (elements, generators, the stabilised partition, or the names $A_4$ and $S_4$); \"a dihedral group of order $8$\" or \"$D_4$\" alone is not accepted for rows 1 and 3, since $S_4$ has three subgroups of order $8$, each dihedral. The script asserts that there are three and that each is a conjugate of the one named.\n2. **`x.grp.homs.second-isomorphism.03`, unclear.** The exercise did not say what the proof proves or what it may assume, so \"HN is a subgroup and $N \\trianglelefteq HN$\", which step (3) presupposes, was a reasonable answer for step (2); and the solution did not say whether the reason for the kernel was required. *Fixed:* the statement now calls it a proof of part 4 of the theorem and gives parts 1 and 2 as known; the solution states the marking rule: $\\ker\\rho = H \\cap N$ with the reason that $hN = N$ exactly when $h \\in N$.\n3. **`x.grp.homs.second-isomorphism.14`, nit.** (a) The sentence on the Prüfer group made a claim whose only warrant was a pointer to a unit not in `assumes` and named after $\\mathbb{Q}$ and $\\mathbb{Q}/\\mathbb{Z}$. (b) The marking rule marked the finite case against the verdict alone, though the exercise asks to show that none exists. *Fixed:* (a) the sentence now defines the Prüfer group as the elements of $\\mathbb{Q}/\\mathbb{Z}$ of $p$-power order, gives the map $x \\mapsto px$, shows it is onto and has kernel of order $p$, and concludes by the first isomorphism theorem; [[grp.zoo.q-and-q-mod-z]] remains a pointer for $\\mathbb{Q}/\\mathbb{Z}$ only. (b) The finite case now requires the count $|HK/K| = |H|/|H \\cap K| < |H|$ with the verdict.\n4. **`x.grp.homs.second-isomorphism.12`, nit.** The solution cited [[grp.homs.restriction-of-projection]] for \"$HN/N$ is a subgroup of $G/N$\", which that proposition does not state. *Fixed:* it now cites part 3 of the proposition ($HN/N$ is the image $\\rho(H)$) and [[grp.homs.kernel-image-subgroups]] (the image of a homomorphism is a subgroup); the reason for the latter in `assumes` now names Exercise 12.\n5. **`grp.homs.complement-copies-quotient.proof-from-the-diamond`, nit.** The proof passed from \"$hK = C$\" to \"$C$ contains $h$\" without saying why $C$ contains exactly one element of $H$. *Fixed:* it now shows that $h' \\in H$ lies in $C$ exactly when $h'K = C$ ([[grp.cosets.coset]]), so that, $\\rho$ being a bijection onto $HK/K$, $C$ contains exactly one element of $H$; it notes that this is the first clause of part 2.\n6. **`grp.homs.second-isomorphism`, the remark after the statement, nit.** In \"Without it $HN$ need not be a subgroup\" the nearest antecedent of \"it\" was the normaliser or Proof A. *Fixed:* \"Without the hypothesis that $H$ normalises $N$, the set $HN$ need not be a subgroup\".\n7. **Front matter, five reasons, nit.** The reasons for [[grp.cosets.coset-equality]] (it claimed every injectivity check, while both proofs of the corollary use the trivial kernel), [[grp.homs.canonical-projection]] (it named a step the text cites to coset-equality, and omitted that $\\pi$ is a surjective homomorphism with kernel $N$), [[grp.permutations.conjugacy-is-cycle-type]] (it omitted Exercise 7), [[grp.permutations.alternating-group]] (it omitted Exercise 7 and the $A_4$ row of the $S_4$ table) and [[grp.cosets.lagrange]] (Exercise 12 uses $|H| = [H : H \\cap A_n]\\,|H \\cap A_n|$, not divisibility, and Exercise 14 was omitted) did not match the text. *Fixed:* all five reasons are reworded to match.\n8. **Check record, round-1 objection 4, nit.** The record said the Connections line mentions all twelve added units, but it did not mention [[grp.homs.injective-iff-trivial-kernel]], nor plainly [[grp.homs.kernel-image-subgroups]]. *Fixed:* the Connections line now names both facts (images of subgroups are subgroups; trivial kernel means injective), and round-1 item 4 says so.\n9. **Check record, the Marks paragraph, nit.** It listed Exercise 6 among units with no concrete claim, but Exercise 6 makes two: in $S_3$, $A_3$ is normalised by $\\langle (1\\,2) \\rangle$ and does not normalise it, and exactly six orders are admissible. *Fixed:* the script now asserts both, and the Marks paragraph says why Exercise 6 is still not marked `script`.\n\n**Script.** `checks/second_isomorphism.py` (plain Python, no libraries; permutations as tuples composed right to left, as in the text) asserts:\n\n- the opening pair: in $S_4$, the copy of $S_3$ fixing $4$ meets $V_4$ only in $e$, $HV_4 = S_4$, each coset of $V_4$ contains one element of $H$, the coset of $(1\\,2\\,3\\,4)$ is as listed, and the resulting bijection $S_4/V_4 \\to S_3$ respects products; in $\\mathbb{Z}$, $4\\mathbb{Z} + 6\\mathbb{Z} = 2\\mathbb{Z}$, $4\\mathbb{Z} \\cap 6\\mathbb{Z} = 12\\mathbb{Z}$ on a window, and the map $4\\mathbb{Z}/12\\mathbb{Z} \\to 2\\mathbb{Z}/6\\mathbb{Z}$;\n- the four examples: every entry of the $S_4$ table and the remark on $\\langle (1\\,2) \\rangle$; $D_n = \\langle s \\rangle\\langle r \\rangle$ for $3 \\le n \\le 10$ and the claims about $D_6$ and $\\langle r^2 \\rangle$; the sum and intersection of $a\\mathbb{Z}$ and $b\\mathbb{Z}$ and $\\gcd \\cdot \\operatorname{lcm} = ab$ for $1 \\le a, b \\le 24$; the three failures of fraction rules inside $C_4 \\times C_2$ (item 3 as rewritten in round 1);\n- the witness of each of the three false statements, with the conjugates named in \"where the argument fails\";\n- the answers to Exercises 1, 2, 4, 5, 7 (from round 1 also the naming of the subgroup of order $8$: its generators, the relation $srs^{-1} = r^{-1}$, the stabiliser of the partition and the conjugacy with $D$), 10, 11 and 15, the deduction in Exercise 9 (each subgroup of order $8$ of $S_4$ contains $V_4$; there are three), from round 2 the two concrete claims of Exercise 6 (the normalising in $S_3$ against line G, and the six admissible orders) and, for the marking rule of Exercise 7, that the three subgroups of order $8$ of $S_4$ are conjugate, and the numbers, the identities for $a, b, c \\le 30$ and the $V_4$ witness of Exercise 16.\n\nIt also asserts instances only, which do not earn the mark `script`: parts 1 to 3 of [[grp.homs.diamond-indices]] for all $900$ ordered pairs of subgroups of $S_4$, Exercise 12 for four subgroups of $S_4$ containing an odd permutation, and Exercise 13 for the Sylow $2$- and $3$-subgroups of $S_4$ against $A_4$ and $V_4$.\n\n**Marks.** Every unit was examined in round 1 and is marked `attacked`; round 2 re-examined the units it lists. A unit is also marked `script` where the script asserts every concrete claim in it; general arguments inside such units (for instance the proofs in Exercises 9, 10 and 15 and parts (a), (c) and (d) of Exercise 16) are not concrete claims and are not asserted. Units with no concrete claim, or whose claims are general, are not marked `script`: the statements and proofs, and Exercises 3, 8, 12, 13 and 14 (Exercise 14's Prüfer group is infinite, and its claims are proved in the text, not asserted). Exercise 6 is not marked `script` either: its two concrete claims are asserted (from round 2), but its answer, which lines belong and that the order makes a proof, is the answer to an order-lines exercise and not something a script asserts."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-s4-and-integers",
+    "grp.homs.restriction-of-projection",
+    "grp.homs.second-isomorphism",
+    "grp.homs.complement-copies-quotient",
+    "grp.homs.diamond-indices",
+    "grp.homs.restriction-of-projection.proof-kernel-and-preimage",
+    "grp.homs.second-isomorphism.proof-restrict-the-projection",
+    "grp.homs.second-isomorphism.proof-check-by-hand",
+    "grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor",
+    "grp.homs.complement-copies-quotient.proof-from-the-diamond",
+    "grp.homs.diamond-indices.proof-match-cosets",
+    "grp.homs.diamond-indices.proof-count-pairs",
+    "grp.homs.eg-s4-modulo-v4",
+    "grp.homs.eg-dihedral-quotients",
+    "grp.homs.eg-gcd-and-lcm",
+    "grp.homs.eg-quotients-are-not-fractions",
+    "grp.homs.false-product-of-subgroups-is-subgroup",
+    "grp.homs.false-hn-over-n-is-h",
+    "grp.homs.false-diamond-other-side",
+    "x.grp.homs.second-isomorphism.01",
+    "x.grp.homs.second-isomorphism.02",
+    "x.grp.homs.second-isomorphism.03",
+    "x.grp.homs.second-isomorphism.04",
+    "x.grp.homs.second-isomorphism.05",
+    "x.grp.homs.second-isomorphism.06",
+    "x.grp.homs.second-isomorphism.07",
+    "x.grp.homs.second-isomorphism.08",
+    "x.grp.homs.second-isomorphism.09",
+    "x.grp.homs.second-isomorphism.10",
+    "x.grp.homs.second-isomorphism.11",
+    "x.grp.homs.second-isomorphism.12",
+    "x.grp.homs.second-isomorphism.13",
+    "x.grp.homs.second-isomorphism.14",
+    "x.grp.homs.second-isomorphism.15",
+    "x.grp.homs.second-isomorphism.16"
+  ]
+}

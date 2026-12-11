@@ -1,0 +1,17 @@
+id: grp.foundations.false-one-subgroup-per-order-abelian.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $V_4$ has three subgroups of order $2$: $\lbrace e, a \rbrace$, $\lbrace e, b \rbrace$, $\lbrace e, c \rbrace$. It is the smallest witness: the groups of order $1$, $2$ and $3$ are cyclic ([[grp.foundations.false-all-proper-subgroups-cyclic]]), and so have at most one subgroup of each order.
+
+  *Where the argument fails.* In Proof C every subgroup of order $d$ lies in $S_d = \lbrace x : x^d = e \rbrace$, and that is still true here. What fails is the count $|S_d| \le d$: in $V_4$ all four elements satisfy $x^2 = e$, so $S_2$ has $4$ elements and can hold several subgroups of order $2$. The count came from writing every element as a power of one $g$ ([[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]]). The same group shows that part 2 of [[grp.foundations.subgroup-lattice-of-cyclic]] fails for abelian groups: $\lbrace e, a \rbrace$ and $\lbrace e, b \rbrace$ have orders dividing each other, and neither contains the other.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 445
+  last: 453
+refutes: grp.foundations.false-one-subgroup-per-order-abelian
+references:
+- grp.foundations.false-all-proper-subgroups-cyclic
+- grp.foundations.false-solutions-of-x-to-the-m-count-gcd
+- grp.foundations.subgroup-lattice-of-cyclic

@@ -1,0 +1,32 @@
+id: grp.classification.pair-order-20-and-order-28
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **An element of order 4 acting on one of order 5, and on one of order 7.**
+
+  *Case 1: order 20.* In the field $\mathbb{F}_5$ take the maps $a : x \mapsto x + 1$ and $b : x \mapsto 2x$. The map $a$ has order $5$. The powers of $2$ modulo $5$ are $2, 4, 3, 1$, so $b$ has order $4$. Compute $b a b^{-1}$ at a point $x$: first $b^{-1}$ halves $x$, then $a$ adds $1$, then $b$ doubles, so the result is $2(x/2 + 1) = x + 2$. Hence
+
+  $$b a b^{-1} = a^2 , \qquad b^2 a b^{-2} = a^4 = a^{-1}, \qquad b^3 a b^{-3} = a^{8} = a^3 .$$
+
+  No power of $b$ other than $e$ commutes with $a$, since $2^j \not\equiv 1 \pmod 5$ for $j = 1, 2, 3$. The maps $x \mapsto ux + c$ with $u \in \lbrace 1, 2, 3, 4 \rbrace$ and $c \in \mathbb{F}_5$ form a group of order $20$ that contains $a$ and $b$; its only element commuting with every element is the identity. For if $f : x \mapsto ux + c$ commutes with $a$, then $u(x + 1) + c = ux + c + 1$ for every $x$, so $u = 1$; and if $f : x \mapsto x + c$ also commutes with $b$, then $2x + c = 2x + 2c$, so $c = 0$.
+
+  *Case 2: order 28.* Suppose a group of order $28$ has an element $a$ of order $7$ with $\langle a \rangle$ normal, and an element $b$ of order $4$. Then $b a b^{-1} = a^t$ and, conjugating four times, $t^4 \equiv 1 \pmod 7$ ([[grp.classification.twist-congruence]]). The fourth powers of $1, 2, 3, 4, 5, 6$ modulo $7$ are $1, 2, 4, 4, 2, 1$, so $t \equiv 1$ or $t \equiv 6 \equiv -1$. Either way $t^2 \equiv 1$, so $b^2 a b^{-2} = a^{t^2} = a$: the element $b^2$, which is not $e$, commutes with $a$. In a group of order $28$ an element of order $4$ never moves $a$ by every one of its non-trivial powers.
+
+  **Prompt.** In Case 1 every non-trivial power of $b$ moves $a$; in Case 2 the square of $b$ always fixes $a$. What property of the prime $5$, not shared by $7$, makes the difference?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the twist $t$ is an element of the group $(\mathbb{Z}/p)^\times$ of units modulo $p$ with $t^4 = 1$, so its order divides $4$. The powers of $b$ that fix $a$ are exactly the $b^j$ with $t^j \equiv 1$, so every non-trivial power of $b$ moves $a$ exactly when $t$ has order $4$ in $(\mathbb{Z}/p)^\times$.
+
+  That group is cyclic of order $p - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so it has an element of order $4$ exactly when $4$ divides $p - 1$. For $p = 5$, $p - 1 = 4$ and $2$ is such an element; for $p = 7$, $p - 1 = 6$ and the only elements whose order divides $4$ are $1$ and $-1$. So the deciding property is $p \equiv 1 \pmod 4$. It is why there are five groups of order $20$ and only four of order $28$.
+
+  </details>
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 145
+  last: 166
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.classification.twist-congruence

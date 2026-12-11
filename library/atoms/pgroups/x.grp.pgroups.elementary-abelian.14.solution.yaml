@@ -1,0 +1,34 @@
+id: x.grp.pgroups.elementary-abelian.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Let $p$ be a prime dividing $|M|$ and $M[p] = \lbrace x \in M : x^p = e \rbrace$. Since $M$ is abelian, $M[p]$ is a subgroup (the kernel of $x \mapsto x^p$, as in [[grp.pgroups.omega-and-p-th-powers]]). By Cauchy's theorem ([[grp.actions.cauchy]]) it contains an element of order $p$, so it is not $\lbrace e \rbrace$. It is characteristic in $M$, since automorphisms preserve the equation $x^p = e$. For $g \in G$, conjugation by $g$ restricts to an automorphism of the normal subgroup $M$, so it maps $M[p]$ onto itself: $M[p]$ is normal in $G$. By minimality $M[p] = M$. So $M$ is abelian with $x^p = e$ for every $x$: elementary abelian.
+
+  (b) Conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), and the three double transpositions are all the elements of $S_4$ of that type, so $V$ is normal in $A_4$. A normal subgroup of $A_4$ inside $V$ other than $\lbrace e \rbrace$ and $V$ would have order $2$. Conjugating by $(1\,2\,3)$ relabels the points $1 \to 2 \to 3 \to 1$, so it sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, and likewise moves each double transposition to another; so no subgroup of order $2$ of $V$ is normal. Hence $V$ is minimal normal, elementary abelian of rank $2$. In a $p$-group a minimal normal subgroup has order $p$ and is central ([[grp.pgroups.minimal-normal-order-p]]); in $A_4$ the elements of order $3$ permute the three non-identity elements of $V$ cyclically by conjugation, so no subgroup of order $2$ of $V$ survives as a normal subgroup, and the rank is $2$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 853
+  last: 868
+solves: x.grp.pgroups.elementary-abelian.14
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $M[p]$ is characteristic in the normal subgroup
+    $M$, hence normal in $G$.'
+references:
+- grp.actions.cauchy
+- grp.permutations.conjugacy-is-cycle-type
+- grp.pgroups.minimal-normal-order-p
+- grp.pgroups.normal-of-order-p-squared
+- grp.pgroups.omega-and-p-th-powers
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.pass-through-a-characteristic-subgroup
+- tech.take-a-minimal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]]: $M[p]$ is characteristic in the normal subgroup
+    $M$, hence normal in $G$.'
+  related_uses:
+  - In a finite solvable group every minimal normal subgroup is abelian, hence elementary abelian by (a)
+    ([[grp.solvable.minimal-normal-elementary-abelian]]); the move is used in [[tech.take-a-minimal-normal-subgroup]].
+    The same passing of normality appears in [[grp.pgroups.normal-of-order-p-squared]].

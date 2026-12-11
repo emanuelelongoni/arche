@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.stability-groups.02.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $9$, and all $9$ are inner.
+
+  The derived subgroup $H'$ is the set of matrices with zero entries in positions $(1,2)$ and $(2,3)$; it is also the centre $Z(H)$, of order $3$, and $H/H' \cong C_3 \times C_3$ ([[grp.nilpotent.eg-unitriangular-small]]). So $H'$ is central, and by part 3 of [[grp.nilpotent.stability-group-of-two-steps]] the automorphisms in question form a group isomorphic to $\mathrm{Hom}(H/H', H') \cong \mathrm{Hom}(C_3 \times C_3, C_3)$. A homomorphism from $C_3 \times C_3$ to $C_3$ is fixed by the images of two generators, any of $3$ each, so there are $9$.
+
+  Every inner automorphism belongs to this group: $x^{-1} c_g(x) = [x, g^{-1}] \in H' = Z(H)$, so $c_g$ induces the identity on $H/H'$, and it fixes the central subgroup $H'$ elementwise. There are $|H/Z(H)| = 9$ inner automorphisms ([[grp.homs.inner-automorphisms]]). So the $9$ automorphisms are exactly the inner ones.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 527
+  last: 544
+solves: x.grp.nilpotent.stability-groups.02
+techniques: []
+references:
+- grp.homs.inner-automorphisms
+- grp.nilpotent.action-on-frattini-quotient
+- grp.nilpotent.eg-central-automorphisms-of-small-groups
+- grp.nilpotent.eg-unitriangular-small
+- grp.nilpotent.stability-group-of-two-steps
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.nilpotent.stability-group-of-two-steps]] and counts
+    homomorphisms.
+  related_uses:
+  - In fact every automorphism inducing the identity on $H/H'$ also fixes $H'$, since it fixes each commutator
+    of generators; so this group is the kernel $K$ of [[grp.nilpotent.action-on-frattini-quotient]], with
+    $\Phi(H) = H'$ and $|K| = 9 = 3^{d(n-d)}$. The script finds $\lvert \mathrm{Aut}(H) \rvert = 432 =
+    9 \cdot \lvert GL_2(\mathbb{F}_3) \rvert$, so both bounds of that theorem are attained. The same count
+    for $D_4$ and $Q_8$ is in [[grp.nilpotent.eg-central-automorphisms-of-small-groups]].

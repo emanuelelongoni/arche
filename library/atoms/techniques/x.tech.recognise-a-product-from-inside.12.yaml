@@ -1,0 +1,22 @@
+id: x.tech.recognise-a-product-from-inside.12
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  **Exercise 12.** The following proof, with one step missing, shows that a finite group $G$ all of whose Sylow subgroups are normal is the direct product of them. Supply the missing step, with its reason.
+
+  1. Let $|G| = p_1^{a_1} \cdots p_m^{a_m}$ with distinct primes $p_i$ and all $a_i \ge 1$, and let $P_i$ be the Sylow $p_i$-subgroup, which is normal by hypothesis.
+  2. For $k = 1, \dots, m$ put $M_k = P_1 P_2 \cdots P_k$. A product of normal subgroups is a normal subgroup, so each $M_k$ is a normal subgroup of $G$.
+  3. (Missing.)
+  4. By step 3 and the product formula, $|M_k| = |M_{k-1}| \cdot |P_k|$ for $k = 2, \dots, m$, so $|M_m| = |P_1| \cdots |P_m| = |G|$ and $M_m = G$.
+  5. By steps 2, 3 and 4 the normal subgroups $P_1, \dots, P_m$ satisfy condition (iii) of [[grp.products.internal-product-of-many]], so $G$ is their internal direct product.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 535
+  last: 558
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references:
+- grp.products.internal-product-of-many

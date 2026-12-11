@@ -1,0 +1,27 @@
+id: x.tech.apply-dedekind-modular-law.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 1 is the move, made correctly. The move gives sets, not normality, so the step to suspect is the one where normality enters.
+
+  **Answer.** Step 4. A factorisation, even an exact one, does not make either factor normalise the other.
+
+  The conclusion is false as well. In $S_4 = CK$ with $C = \langle (1\,2\,3\,4) \rangle$, $K$ the stabiliser of $4$, and $L = \langle (1\,2\,3\,4), (1\,3) \rangle$, step 1 gives $K \cap L = \lbrace e, (1\,3) \rbrace$, and conjugating $(1\,3)$ by $(1\,2\,3\,4)$ gives $(2\,4)$, which does not fix $4$. A smaller witness, with $L = G$: $S_3 = A_3 \langle (1\,2) \rangle$, $H = A_3$, $K = \langle (1\,2) \rangle$, $L = S_3$, where $K \cap L = K$ is not normal. Steps 1, 2, 3 and 5 are correct; step 5 is a valid inference from step 4. With "$K$ is normal in $G$" in place of step 4 the argument is right.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 384
+  last: 407
+solves: x.tech.apply-dedekind-modular-law.08
+techniques: []
+references:
+- grp.cosets.false-factorisation-needs-normal-factor
+- grp.products.internal-semidirect-product
+- tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle
+annotations:
+  technique_note:
+  - None from the registry. The solution locates the one step that claims normality and refutes it with
+    a witness.
+  related_uses:
+  - '[[tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle]]; [[grp.cosets.false-factorisation-needs-normal-factor]];
+    [[grp.products.internal-semidirect-product]], where $K$ is normal and the conclusion holds.'

@@ -1,0 +1,32 @@
+id: x.grp.homs.automorphisms.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $S = \lbrace x \in G : f(x) = x^{-1} \rbrace$, so $|S| > \tfrac{3}{4}|G|$.
+
+  *Elements of $S$ commute with many elements.* Fix $x \in S$. Let $y \in S$ be such that $xy \in S$ as well. Then $f(xy) = (xy)^{-1} = y^{-1} x^{-1}$, and also $f(xy) = f(x) f(y) = x^{-1} y^{-1}$. So $x^{-1}y^{-1} = y^{-1}x^{-1}$; taking inverses, $yx = xy$. The set of such $y$ is $S \cap x^{-1}S$, where $x^{-1}S = \lbrace x^{-1}s : s \in S \rbrace$ has $|S|$ elements. Two subsets of $G$ with $|S|$ elements each meet in at least $2|S| - |G| > \tfrac{1}{2}|G|$ elements. So the centraliser $C_G(x)$ has more than $\tfrac12 |G|$ elements; being a subgroup, its order divides $|G|$ ([[grp.cosets.lagrange]]), so $C_G(x) = G$.
+
+  *Conclusion.* So every element of $S$ is central: $S \subseteq Z(G)$. Then $|Z(G)| > \tfrac34|G| > \tfrac12|G|$, and by the same divisibility $Z(G) = G$. So $G$ is abelian.
+
+  *Sharpness.* In $D_4$ take $f = \mathrm{id}$. The elements with $x = x^{-1}$ are $e$, $r^2$ and the four reflections: exactly $6 = \tfrac34 \cdot 8$ of them. $D_4$ is not abelian.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 846
+  last: 865
+solves: x.grp.homs.automorphisms.13
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.evaluate-a-product-two-ways]] ($f(xy)$, once as an inverse and once as a product of
+    images).'
+references:
+- grp.cosets.commuting-probability
+- grp.cosets.lagrange
+- grp.homs.inversion-automorphism
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.evaluate-a-product-two-ways]] ($f(xy)$, once as an inverse and once as a product of images).'
+  related_uses:
+  - '[[grp.cosets.commuting-probability]], the same counting with "more than half" forcing a subgroup
+    to be everything; [[grp.homs.inversion-automorphism]], the case where $f$ inverts every element.'

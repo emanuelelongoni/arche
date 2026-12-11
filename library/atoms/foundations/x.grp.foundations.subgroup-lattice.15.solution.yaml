@@ -1,0 +1,72 @@
+id: x.grp.foundations.subgroup-lattice.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $k = 1$: $\mathbb{Z}/4$ (or any cyclic group of order $p^2$, $p$ prime). $k = 2$: $\mathbb{Z}/6$. $k = 3$: $V_4$. $k = 4$: $S_3$ and $C_3 \times C_3$. $k = 5$: no finite group. $k = 6$: $C_5 \times C_5$ and $D_5$, the symmetries of a regular pentagon.
+
+  *$k = 1$.* Let $G = \langle g \rangle$ with $\lvert g \rvert = p^2$. A subgroup $H \ne \lbrace e \rbrace$ contains some $g^a \ne e$. If $p \nmid a$, then $\gcd(a, p^2) = 1$, $g^a$ has order $p^2$ ([[grp.foundations.order-of-power]]) and $H = G$. If $p \mid a$, then $g^a$ has order $p$ and lies in $\langle g^p \rangle$, which has $p$ elements, so $\langle g^a \rangle = \langle g^p \rangle$; so either $H = \langle g^p \rangle$, or $H$ also contains some $g^b$ with $p \nmid b$ and $H = G$. So the subgroups are $\lbrace e \rbrace$, $\langle g^p \rangle$, $G$. The pair worked out $p = 2$.
+
+  *$k = 2$.* $\mathbb{Z}/6$ has the subgroups $\lbrace 0 \rbrace$, $\lbrace 0, 3 \rbrace$, $\lbrace 0, 2, 4 \rbrace$, $\mathbb{Z}/6$ ([[grp.foundations.eg-subgroups-of-small-groups]]), and the middle two do not contain each other.
+
+  *$k = 3$ and $k = 4$.* $V_4$: the pair. $S_3$: Exercise 2. $C_3 \times C_3$: Exercise 12 with $p = 3$, which gives $p + 1 = 4$.
+
+  *$k = 6$.* $C_5 \times C_5$: Exercise 12 with $p = 5$. For $D_5$, let $r$ be the rotation by a fifth of a turn and $s$ a reflection; the elements are $r^i$ and $r^i s$ for $0 \le i < 5$, with $s r^j s = r^{-j}$, so $(r^i s)(r^j s) = r^{i - j}$, each $r^i s$ has order $2$, and each $r^i$ with $i \ne 0$ has order $5$. A subgroup containing a rotation $r^i \ne e$ contains $\langle r^i \rangle$, which has $5$ elements and so equals $\langle r \rangle$; if it also contains a reflection $r^j s$, it contains $r^m r^j s$ for all $m$, so everything. A subgroup containing two different reflections $r^i s, r^j s$ contains $r^{i - j} \ne e$, so it contains $\langle r \rangle$ and a reflection, and is $D_5$. So the subgroups are $\lbrace e \rbrace$, the five $\lbrace e, r^i s \rbrace$, $\langle r \rangle$ and $D_5$: six in the middle, none containing another.
+
+  *$k = 5$: no finite group.* Suppose $G$ is a finite group of order $n$ whose subgroups are $\lbrace e \rbrace$, $G$ and five further subgroups $H_1, \dots, H_5$, none containing another; call these five the *middle* subgroups.
+
+  *Each middle subgroup has prime order, and two different ones meet only in $e$.* A subgroup $K$ with $\lbrace e \rbrace \subsetneq K \subsetneq H_i$ would be a middle subgroup inside $H_i$, which is excluded; so $H_i$ is minimal, and it has prime order by Exercise 7. For $i \ne j$, $H_i \cap H_j$ is a subgroup of $H_i$ other than $H_i$, since $H_i \not\subseteq H_j$; by minimality it is $\lbrace e \rbrace$.
+
+  *$G$ is not cyclic.* A cyclic group of order $n$ has exactly one subgroup of each order dividing $n$ and no others ([[grp.foundations.subgroups-of-cyclic]]). So if $G$ were cyclic, its five middle subgroups would have five different orders, each a prime dividing $n$. Take three of these primes, $p$, $q$ and $r$. They are different primes dividing $n$, so $pqr$ divides $n$, and $pq$ divides $n$ with $1 < pq < pqr \le n$. The subgroup of order $pq$ would then be a middle subgroup whose order is not prime, which is impossible.
+
+  *Counting the elements.* Each $g \ne e$ generates a subgroup other than $\lbrace e \rbrace$, and other than $G$ because $G$ is not cyclic; so $\langle g \rangle$ is a middle subgroup, and $g$ lies in a middle subgroup. It lies in only one, since two different middle subgroups meet only in $e$. So the $n - 1$ non-identity elements of $G$ fall into five disjoint blocks, $H_i$ holding $\lvert H_i \rvert - 1$ of them:
+
+  $$n - 1 = \sum_{i=1}^{5} \big( \lvert H_i \rvert - 1 \big), \qquad \text{that is,} \qquad n = \lvert H_1 \rvert + \cdots + \lvert H_5 \rvert - 4 .$$
+
+  Each $\lvert H_i \rvert$ divides $n$ ([[grp.cosets.lagrange]]). Let $p$ be the largest of the five primes $\lvert H_i \rvert$, and $c \ge 1$ the number of middle subgroups of order $p$. The display gives $n \le 5p - 4 < 5p$. Also, for two different middle subgroups $H$ and $K$, the products $hk$ with $h \in H$ and $k \in K$ are $\lvert H \rvert \lvert K \rvert$ different elements of $G$: if $hk = h'k'$ then $h'^{-1} h = k' k^{-1}$ lies in $H \cap K = \lbrace e \rbrace$, so $h = h'$ and $k = k'$. Hence $n \ge \lvert H \rvert \lvert K \rvert$.
+
+  *Case $c \ge 2$.* Two middle subgroups of order $p$ give $n \ge p^2$, and with $n < 5p$ this forces $p < 5$, so $p$ is $2$ or $3$.
+
+  - If $p = 2$, all five middle subgroups have order $2$, so $n = 10 - 4 = 6$ and every non-identity element has order $2$. Then $G$ is abelian ([[grp.foundations.exponent-two-abelian]]). Take two different non-identity elements $a$ and $b$. The product $ab$ is not $e$ (that would give $b = a^{-1} = a$), not $a$ (that would give $b = e$) and not $b$; and $\lbrace e, a, b, ab \rbrace$ is closed under products and inverses, because $ab = ba$ and $a^2 = b^2 = (ab)^2 = e$. So it is a subgroup with four elements, other than $\lbrace e \rbrace$ and $G$: a middle subgroup whose order is not prime, which is impossible.
+  - If $p = 3$, then $c$ middle subgroups have order $3$ and the other $5 - c$ have order $2$, so $n = 3c + 2(5 - c) - 4 = 6 + c$ with $2 \le c \le 5$, and $n$ is one of $8, 9, 10, 11$. Since $3$ divides $n$, $n = 9$ and $c = 3$. Then two middle subgroups have order $2$, and $2$ does not divide $9$, which is impossible.
+
+  *Case $c = 1$.* Let $q_1, \dots, q_4$ be the orders of the other four middle subgroups. They are primes less than $p$, so $2 \le q_j \le p - 1$. Put $s = q_1 + q_2 + q_3 + q_4 - 4$, so that $n = p + s$ and $4 \le s \le 4(p - 1) - 4 < 4p$. Since $p$ divides $n$, it divides $s$; so $s = tp$ with $t \in \lbrace 1, 2, 3 \rbrace$, and $n = (t + 1)p$. Each $q_j$ is a prime dividing $n$ and different from $p$, so it divides $t + 1$, which is $2$, $3$ or $4$.
+
+  - If $t + 1$ is $2$ or $4$, every $q_j$ is $2$, so $s = 4$; then $tp = 4$ with $t = 1$ gives $p = 4$, and with $t = 3$ gives $p = 4/3$, neither a prime.
+  - If $t + 1 = 3$, every $q_j$ is $3$, so $s = 8 = 2p$ and $p = 4$, not a prime.
+
+  Every case ends in a contradiction, so no finite group has $k = 5$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 933
+  last: 978
+solves: x.grp.foundations.subgroup-lattice.15
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for
+    $k = 5$, where the non-identity elements are counted once directly and once subgroup by subgroup.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for
+    $k = 5$, where the non-identity elements are counted once directly and once subgroup by subgroup.'
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.foundations.eg-subgroups-of-small-groups
+- grp.foundations.exponent-two-abelian
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.order-pqr
+- grp.zoo.dn
+- tech.count-two-ways
+- tech.search-the-small-groups-first
+- x.grp.foundations.subgroups.18
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for $k = 5$,
+    where the non-identity elements are counted once directly and once subgroup by subgroup.'
+  related_uses:
+  - Counting the elements of subgroups of prime order that meet only in $e$ is how [[grp.sylow.order-pqr]]
+    is proved; the count of products $hk$ is the case $H \cap K = \lbrace e \rbrace$ of [[grp.cosets.product-formula]].
+    The groups whose subgroups other than the two extremes are pairwise incomparable are the ones with
+    no chain of three proper inclusions $\lbrace e \rbrace \subsetneq H \subsetneq K \subsetneq G$; [[x.grp.foundations.subgroups.18]]
+    counted all subgroups of small groups; [[grp.zoo.dn]] has the dihedral groups.

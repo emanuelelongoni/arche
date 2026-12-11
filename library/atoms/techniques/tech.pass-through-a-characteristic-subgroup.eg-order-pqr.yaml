@@ -1,0 +1,28 @@
+id: tech.pass-through-a-characteristic-subgroup.eg-order-pqr
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Groups of order $pqr$.** *Serves* [[grp.sylow.order-pqr]].
+
+  Let $p < q < r$ be primes and $|G| = pqr$. *Then the Sylow $r$-subgroup of $G$ is normal.*
+
+  *Some Sylow subgroup is normal.* Write $n_\ell$ for the number of Sylow $\ell$-subgroups. By [[grp.sylow.counting]], $n_r$ divides $pq$ and is $1$ modulo $r$; the divisors $p$ and $q$ are smaller than $r$ and not $1$, so $n_r \in \lbrace 1, pq \rbrace$. Likewise $n_q$ divides $pr$ and is $1$ modulo $q$, and $p < q$, so $n_q \in \lbrace 1, r, pr \rbrace$ and $n_q \ge r$ if $n_q \ne 1$. And $n_p \ge q$ if $n_p \ne 1$, since every divisor of $qr$ other than $1$ is at least $q$. Suppose no Sylow subgroup is normal. Distinct subgroups of prime order meet only in $e$, so $G$ has at least $pq(r-1)$ elements of order $r$, $r(q-1)$ of order $q$ and $q(p-1)$ of order $p$. With the identity that makes at least
+
+  $$pq(r-1) + r(q-1) + q(p-1) + 1 = pqr + (q-1)(r-1)$$
+
+  elements, more than $pqr$ because $q, r \ge 2$. So some Sylow subgroup $S$ is normal.
+
+  *The Sylow $r$-subgroup is normal.* If $S$ is the Sylow $r$-subgroup we are done. Otherwise $|S| = s$ with $s \in \lbrace p, q \rbrace$, and $G/S$ has order $\ell r$ with $\ell$ the third prime, $\ell < r$. In $G/S$ the number of Sylow $r$-subgroups divides $\ell$ and is $1$ modulo $r$, so it is $1$, and that subgroup is normal in $G/S$. Its preimage $H$ in $G$ is normal ([[grp.homs.correspondence]]) and has order $sr$. In $H$ the number of Sylow $r$-subgroups divides $s < r$ and is $1$ modulo $r$, so $H$ has exactly one subgroup $R$ of order $r$. Then $R$ is characteristic in $H$, and $H$ is normal in $G$, so $R$ is normal in $G$.
+
+  The disguise: the normal subgroup $N$ that the move needs is not in the statement. It has to be manufactured, from the normal subgroup $S$ found by counting and the quotient $G/S$. The subgroup $R$ is unique in $H$, but it is not shown unique in $G$ by counting. Once $H$ is in hand, uniqueness in $G$ also follows: for any Sylow $r$-subgroup $R_1$ of $G$, the subgroup $R_1 H / H$ of $G/H$ has order dividing both $r$ and $[G:H] = \ell \ne r$, so $R_1 \le H$ and $R_1 = R$. That route, [[tech.show-normal-by-uniqueness]] with [[tech.squeeze-by-coprime-divisibility]], needs the same manufactured $H$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 166
+  last: 180
+references:
+- grp.homs.correspondence
+- grp.sylow.counting
+- grp.sylow.order-pqr
+- tech.show-normal-by-uniqueness
+- tech.squeeze-by-coprime-divisibility

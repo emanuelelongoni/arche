@@ -1,0 +1,18 @@
+id: grp.order.subgroup-lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (the subgroup lattice is complete).** Let $G$ be a group. Then $\operatorname{Sub}(G)$ is a complete lattice ([[grp.order.complete-lattice]]). For every family $(H_i)_{i \in I}$ of subgroups of $G$:
+
+  1. its infimum is $\bigcap_i H_i$ when $I$ is non-empty, and $G$ when $I$ is empty;
+  2. its supremum is $\bigvee_i H_i = \langle \bigcup_i H_i \rangle$, the smallest subgroup containing every $H_i$, which is $\lbrace e \rbrace$ when $I$ is empty.
+
+  The least element of $\operatorname{Sub}(G)$ is $\lbrace e \rbrace$ and the greatest is $G$. Infima in $\operatorname{Sub}(G)$ are the infima in the lattice $\mathcal{P}(G)$ of all subsets, intersections; suprema are not, since a union of subgroups is usually not a subgroup ([[grp.order.false-sublattice-is-subposet-lattice]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 192
+  last: 199
+references:
+- grp.order.complete-lattice
+- grp.order.false-sublattice-is-subposet-lattice

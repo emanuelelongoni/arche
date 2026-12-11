@@ -1,0 +1,28 @@
+id: grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the three proofs.** Proofs A and B rest on one idea, the least positive exponent. Proof
+  B hands the division to [[grp.foundations.subgroups-of-z]], whose proof is Proof A done in $\mathbb{Z}$,
+  so by the standard of this library they are one idea in two packagings. What Proof B adds is the map
+  $H \mapsto E_H$. It matches the subgroups of $G$ with the subgroups of $\mathbb{Z}$ that contain the
+  exponents of $e$, and so it carries the whole lattice of $\mathbb{Z}$ over to $G$ at once (Proof B of
+  the next theorem). That is the first appearance of the correspondence theorem ([[grp.homs.correspondence]]).
+  Proof C is a different idea. It never finds a generator of $H$; it identifies $H$ as the set of solutions
+  of an equation, and uniqueness comes from counting those solutions. Proof C needs part 1 to know that
+  $H$ is cyclic, but nothing else about $H$, and it shows something the others hide: uniqueness holds
+  because $x^d = e$ has few solutions. That is the idea that generalises. Any finite group in which $x^d
+  = e$ has at most $d$ solutions for every $d$ has at most one subgroup of each order, and is cyclic ([[grp.foundations.cyclic-by-counting]]).
+  Proofs A and B, in turn, cover the infinite case, which Proof C cannot reach.'
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 236
+  last: 253
+source_proof_group:
+- grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
+- grp.foundations.subgroups-of-cyclic.proof-pull-back-to-the-integers
+- grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.subgroups-of-z
+- grp.homs.correspondence

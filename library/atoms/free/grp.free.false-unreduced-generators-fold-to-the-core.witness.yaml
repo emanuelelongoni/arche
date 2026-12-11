@@ -1,0 +1,19 @@
+id: grp.free.false-unreduced-generators-fold-to-the-core.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  The word $a\,b\,b^{-1}$ has the value $a$. Its closed walk has the vertices $1, p, q$ and the edges $1 \xrightarrow{a} p$, $p \xrightarrow{b} q$, $1 \xrightarrow{b} q$. Two edges labelled $b$ end at $q$; folding identifies $p$ with $1$ and leaves a loop $1 \xrightarrow{a} 1$ with an edge $1 \xrightarrow{b} q$ hanging from it. This graph is folded and its subgroup is $\langle a \rangle$, but it is not the core of $\langle a \rangle$, which is the loop alone.
+
+  *The step that fails.* Statement 3 of [[grp.free.folding]]: the image of the closed walk reading $h_i$ is a reduced walk *because $h_i$ is a reduced word*. Here the image walk is $1, 1, q, 1$, which backtracks along the hanging edge. The membership test and the rank ($2 - 2 + 1 = 1$) are still right for this graph, since they hold for every connected folded graph. What is lost is that the graph depends only on the subgroup: two subgroups can no longer be compared by comparing their graphs.
+
+  **Dropping hypotheses, in summary.** *Index formula:* finite index ([[grp.free.false-finitely-generated-subgroups-have-finite-index]]); free ([[grp.free.false-index-formula-for-free-abelian-groups]]). *Basis from a spanning tree:* folded (in the wedge of $ab$ and $b^{-1}a$ above, with the tree $1 \xrightarrow{a} p$, $q \xrightarrow{a} 1$, the two other edges give $ab$ and $a^{-1}b$, which do generate $H$; the formula $\lvert E \rvert - \lvert V \rvert + 1$ gives the right number $2$ only by accident, and for the wedge of $a$ and $a$, two loops at one vertex, it gives $2$ for a group of rank $1$). *Normal subgroups:* normal, non-trivial, free (above). *Completion and intersections:* finitely generated. In a free group of finite rank a subgroup that is not finitely generated is not a free factor of any subgroup of finite index: such a subgroup has finite rank by the index formula, and part of a finite basis is finite. Statement 1 of the theorem on intersections has no finiteness hypothesis; statement 2 says nothing without one.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 842
+  last: 852
+refutes: grp.free.false-unreduced-generators-fold-to-the-core
+references:
+- grp.free.false-finitely-generated-subgroups-have-finite-index
+- grp.free.false-index-formula-for-free-abelian-groups
+- grp.free.folding

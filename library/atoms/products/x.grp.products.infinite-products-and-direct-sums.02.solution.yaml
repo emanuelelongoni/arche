@@ -1,0 +1,32 @@
+id: x.grp.products.infinite-products-and-direct-sums.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  The product $\prod_i G_i$ with componentwise multiplication is a group ([[grp.products.infinite-direct-product]]). Let $D$ be the set of $f$ in it with finite support. Apply the subgroup test ([[grp.foundations.subgroup]]).
+
+  - The identity family has empty support, so it lies in $D$.
+  - If $f, g \in D$, then $\operatorname{supp}(fg) \subseteq \operatorname{supp} f \cup \operatorname{supp} g$: in a place outside both supports, $(fg)(i) = e \cdot e = e$. A subset of a union of two finite sets is finite, so $fg \in D$.
+  - If $f \in D$, then $\operatorname{supp}(f^{-1}) = \operatorname{supp} f$, since $f(i)^{-1} = e$ exactly when $f(i) = e$. So $f^{-1} \in D$.
+
+  So $D$ is a subgroup of the product, hence a group under the restricted multiplication. Exercise 1 is the case $I = \mathbb{N}$ with abelian $G_n$ written additively, where it was done without the ambient product.
+
+  For a family of bare sets $X_i$ the very definition fails: the support of $f$ is the set of $i$ with $f(i)$ different from the identity, and a set has no distinguished element. Choosing a base point $x_i \in X_i$ in each set would define "finite support" for that choice, but there would be no multiplication to close under.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 514
+  last: 535
+solves: x.grp.products.infinite-products-and-direct-sums.02
+techniques: []
+references:
+- grp.foundations.subgroup
+- grp.products.direct-sum
+- grp.products.eg-functions-into-a-group
+- grp.products.infinite-direct-product
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the subgroup test, with the facts about supports as the
+    three checks.
+  related_uses:
+  - '[[grp.products.direct-sum]], whose proof cites this exercise; the same three checks show that the
+    finitely supported functions $X \to \mathbb{R}$ form a subgroup of $\mathbb{R}^X$ ([[grp.products.eg-functions-into-a-group]]).'

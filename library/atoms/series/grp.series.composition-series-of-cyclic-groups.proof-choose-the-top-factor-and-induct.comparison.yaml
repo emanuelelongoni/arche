@@ -1,0 +1,20 @@
+id: grp.series.composition-series-of-cyclic-groups.proof-choose-the-top-factor-and-induct.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** Proof A gives a bijection with words in the primes, so it lists every
+  composition series and its factors, and the count comes for free. Proof B gives only the count (and
+  the top factor), by a recursion. But the recursion "the number of composition series of $G$ is the sum,
+  over the maximal normal subgroups $M$ of $G$, of the number for $M$" holds in every finite group, by
+  Proof A of existence ([[grp.series.counting-composition-series]]); Proof A for cyclic groups depends
+  on the subgroups of $C_n$ being indexed by the divisors of $n$, which is special to cyclic groups. Both
+  use the same fact about factors: a simple abelian group has prime order.'
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 341
+  last: 356
+source_proof_group:
+- grp.series.composition-series-of-cyclic-groups.proof-chains-of-divisors
+- grp.series.composition-series-of-cyclic-groups.proof-choose-the-top-factor-and-induct
+references:
+- grp.series.counting-composition-series

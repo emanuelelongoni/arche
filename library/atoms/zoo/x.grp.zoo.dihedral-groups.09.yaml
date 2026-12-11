@@ -1,0 +1,25 @@
+id: x.grp.zoo.dihedral-groups.09
+kind: problem
+cluster: zoo
+status: draft
+body: |-
+  **Exercise 9.** Let $x, y$ be elements of order $2$ in a group, and put $r = xy$. The lines below, in the right order, prove that $x \notin \langle r \rangle$. Two lines do not belong to the proof. Give the order and name the two lines.
+
+  - **A.** Hence $r^2 = e$, so that $\langle r \rangle = \lbrace e, r \rbrace$.
+  - **B.** But $x r x = x \cdot xy \cdot x = yx$, and $yx = y^{-1}x^{-1} = r^{-1}$.
+  - **C.** Suppose, for a contradiction, that $x \in \langle r \rangle$.
+  - **D.** By Lagrange's theorem, $2$ divides the order of $r$.
+  - **E.** So $x = e$, or $x = xy$ and then $y = e$.
+  - **F.** Then $x$ commutes with $r$, because any two powers of $r$ commute; so $x r x = r x^2 = r$.
+  - **G.** Since the group is abelian, $xy = yx$.
+  - **H.** Either conclusion contradicts the hypothesis that $x$ and $y$ have order $2$.
+  - **I.** Comparing the two values of $x r x$ gives $r = r^{-1}$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 707
+  last: 736
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

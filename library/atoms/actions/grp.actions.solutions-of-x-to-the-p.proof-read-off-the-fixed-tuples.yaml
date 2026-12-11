@@ -1,0 +1,47 @@
+id: grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on the solutions of $x^p = e$.**
+
+  *Idea.* Proof A of Cauchy's theorem counted more than it used: the fixed tuples are the solutions of $x^p = e$, and their number is a multiple of $p$. The other two statements follow by removing $e$ and by grouping the elements of order $p$ into subgroups.
+
+  *Statement 1.* Take the set $X$ of $p$-tuples with product $e$ and the action of $C_p$ by rotation from [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]. There it was shown that $|X| = |G|^{p-1}$ is a multiple of $p$, that the fixed tuples are the $(a, \dots, a)$ with $a^p = e$, and, by [[grp.actions.fixed-point-congruence]], that their number is congruent to $|X|$ modulo $p$. So the number $s$ of solutions of $a^p = e$ is a multiple of $p$.
+
+  *Statement 2.* An element $x$ satisfies $x^p = e$ exactly when $|x|$ divides $p$, that is when $|x|$ is $1$ or $p$; and only $e$ has order $1$. So the number of elements of order $p$ is $s - 1 \equiv -1 \pmod p$. A whole number that is at least $0$ and congruent to $-1$ modulo $p$ is at least $p - 1$.
+
+  *Statement 3.* Let $t$ be the number of subgroups of order $p$. By [[grp.actions.count-of-elements-of-order-p]], $(p - 1) t = s - 1$. Reducing modulo $p$, $-t \equiv -1$, so $t \equiv 1 \pmod p$. $\blacksquare$
+
+
+  For $p = 2$ a second proof of statements 1 and 2 pairs each element with its inverse ([[grp.actions.eg-p-equals-two-by-inverses]]). No proof of statement 1 for odd $p$ by a different idea is given in this lesson. The statement generalises: for every divisor $d$ of $|G|$ the number of solutions of $x^d = e$ is a multiple of $d$ (Frobenius's theorem); its proof is not given here, and Exercise 23 shows why the rotation argument does not reach it.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 314
+  last: 329
+cited_uses:
+- atom: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  citation: '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]], [[grp.actions.fixed-point-congruence]],
+    [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
+- atom: grp.actions.count-of-elements-of-order-p
+  citation: '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]], [[grp.actions.fixed-point-congruence]],
+    [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]], [[grp.actions.fixed-point-congruence]],
+    [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]], [[grp.actions.fixed-point-congruence]],
+    [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.actions.solutions-of-x-to-the-p
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.count-of-elements-of-order-p
+- grp.actions.eg-p-equals-two-by-inverses
+- grp.actions.fixed-point-congruence
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]], [[grp.actions.fixed-point-congruence]],
+    [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.

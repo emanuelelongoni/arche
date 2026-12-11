@@ -1,0 +1,17 @@
+id: grp.abelian.false-number-of-factors-is-number-of-primes.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $C_6$ has order divisible by two primes and one invariant factor. $C_2 \times C_2$ has order a power of one prime and two invariant factors.
+
+  *Where the argument fails.* The primes run across each invariant factor, not along the list. By part 3 of [[grp.abelian.invariant-factors]] the number of invariant factors is $\max_p m_p$, the largest number of elementary divisors for a single prime, and by [[grp.abelian.generators-and-invariant-factors]] it is $d(G)$. The number of primes is the number of non-trivial primary components ([[grp.abelian.primary-decomposition]]), which is a different count.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 417
+  last: 425
+refutes: grp.abelian.false-number-of-factors-is-number-of-primes
+references:
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.invariant-factors
+- grp.abelian.primary-decomposition

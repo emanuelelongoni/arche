@@ -1,0 +1,61 @@
+id: grp.nilpotent.maximal-class-series.proof-count-both-series-then-induct
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on maximal class: count both series, then induct through the centre.**
+
+  *Idea.* The upper series has $n - 1$ strict steps whose orders multiply to $p^n$, and the top step alone takes $p^2$; so every other step is exactly $p$. The lower series is squeezed inside the upper one, which fixes its orders too. For normal subgroups, a non-trivial one contains the centre, of order $p$, and the quotient by the centre again has maximal class.
+
+  Let $c = n - 1$ be the class.
+
+  *Statement 1.* By Proof B of [[grp.nilpotent.p-groups-nilpotent]], $Z_0 < Z_1 < \dots < Z_c = G$ with every index at least $p$, so $\lvert Z_{c-1} \rvert \ge p^{c-1} = p^{n-2}$. By [[grp.nilpotent.class-bound-for-p-groups]], $[G : Z_{c-1}] \ge p^2$, so $\lvert Z_{c-1} \rvert \le p^{n-2}$. Hence $\lvert Z_{n-2} \rvert = p^{n-2}$ and each of the $n - 2$ steps below it has index exactly $p$: $\lvert Z_i \rvert = p^i$ for $0 \le i \le n - 2$.
+
+  *Statement 2.* The lower series strictly decreases from $\gamma_1 = G$ to $\gamma_{c+1} = 1$, by the argument in the second proof of the class bound. By [[grp.nilpotent.central-series]], $\gamma_{i+1} \le Z_{c-i}$ for every $i$; in particular $\lvert \gamma_2 \rvert \le \lvert Z_{n-2} \rvert = p^{n-2}$. The chain $\gamma_2 > \gamma_3 > \dots > \gamma_n = 1$ has $n - 2$ strict steps, each of index at least $p$, so $\lvert \gamma_2 \rvert \ge p^{n-2}$. Hence $\lvert \gamma_2 \rvert = p^{n-2}$, every step below $\gamma_2$ has index exactly $p$, and $\lvert \gamma_i \rvert = p^{n-i}$ for $2 \le i \le n$; also $[G : G'] = p^2$.
+
+  *Statement 3.* For $2 \le i \le n$, $\gamma_i \le Z_{c+1-i} = Z_{n-i}$ by [[grp.nilpotent.central-series]], and both have order $p^{n-i}$ by Statements 1 and 2 (note $n - i \le n - 2$). So they are equal.
+
+  *Statement 4.* We prove by induction on $n \ge 2$: if $G$ has order $p^n$ and class $n - 1$, every normal subgroup $N$ with $[G : N] \ge p^2$ is some $\gamma_i$ with $2 \le i \le n$. For $n = 2$, $G$ is abelian and $[G : N] \ge p^2$ forces $N = 1 = \gamma_2$. Let $n \ge 3$, and let $N$ be such a subgroup. If $N = 1$ then $N = \gamma_n$. Otherwise $N \cap Z(G) \neq 1$ ([[grp.pgroups.normal-meets-centre]]); since $\lvert Z(G) \rvert = p$ by Statement 1, $Z(G) \le N$. Write $\bar G = G/Z(G)$, of order $p^{n-1}$ with $n - 1 \ge 2$. Its upper series is $Z_i(\bar G) = Z_{i+1}/Z(G)$, from the definition of the upper series, so $\bar G$ has class $c - 1 = (n - 1) - 1$. The subgroup $N/Z(G)$ is normal in $\bar G$ with index $[G : N] \ge p^2$. By induction $N/Z(G) = \gamma_j(\bar G)$ for some $2 \le j \le n - 1$, and $\gamma_j(\bar G) = \gamma_j Z(G)/Z(G)$ by [[grp.nilpotent.series-terms-characteristic]]. By Statement 3, $Z(G) = Z_1 = \gamma_{n-1} \le \gamma_j$, so $\gamma_j Z(G) = \gamma_j$ and $N/Z(G) = \gamma_j/Z(G)$. By the correspondence theorem, $N = \gamma_j$.
+
+  Finally, by Statement 2 the $\gamma_i$ with $2 \le i \le n$ have the distinct orders $p^{n-2}, \dots, p, 1$, so for each $k \le n - 2$ there is exactly one normal subgroup of order $p^k$. $\blacksquare$
+
+
+  No proof by a different idea is given here. Statements 1 to 3 are forced by counting once the class bound is known, and the counting is the content.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 350
+  last: 371
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.central-series
+  citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.class-bound-for-p-groups
+  citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.p-groups-nilpotent
+  citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+legacy_target: grp.nilpotent.maximal-class-series
+references:
+- grp.homs.correspondence
+- grp.nilpotent.central-series
+- grp.nilpotent.class-bound-for-p-groups
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.series-terms-characteristic
+- grp.pgroups.normal-meets-centre
+- tech.pass-to-quotient-by-centre
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
+    [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
+  packaging:
+  - 'Statements 1 to 3: direct counts. Statement 4: induction on $n$, through $G/Z(G)$. Technique: [[tech.pass-to-quotient-by-centre]].'

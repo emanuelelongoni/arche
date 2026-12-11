@@ -1,0 +1,31 @@
+id: x.grp.free.presentations-of-standard-groups.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Step 5. The coset $6 \cdot b$ was never found, so it has not been shown that the six cosets are closed under $b$.
+
+  Steps 1 to 4 are correct deductions, and the list in step 5 gives $c \cdot a$ for all six cosets but $c \cdot b$ for only five of them. Nothing in steps 1 to 4 says where $b$ carries coset $6$. The walk of $b^3$ from $4$ is $4,\ 6,\ 6 \cdot b,\ 4$, so $6 \cdot b$ is a coset $K$ with $K \cdot b = 4$; none of the entries found for $b$ is $4$, and no relator forces $K$ to be one of the six. The hypothesis of [[grp.free.coset-count-bound]], closure under every generator, fails at this one entry.
+
+  In the correct count (statement 3 in [[grp.free.polyhedral-presentations.proof-enumerate-cosets-of-a-cyclic-subgroup]]) $6 \cdot b$ is a seventh coset and $7 \cdot a$ an eighth, and the eight are closed: $\lvert G \rvert \le 24$. The conclusion of step 6 is false, since $S_4$, with $24$ elements, is an image of $G$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1073
+  last: 1097
+solves: x.grp.free.presentations-of-standard-groups.11
+techniques:
+- atom: tech.count-cosets-of-a-subgroup
+  citation: '[[tech.count-cosets-of-a-subgroup]].'
+references:
+- grp.free.coset-count-bound
+- grp.free.coset-enumeration
+- grp.free.polyhedral-presentations.proof-enumerate-cosets-of-a-cyclic-subgroup
+- grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group
+- tech.count-cosets-of-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.count-cosets-of-a-subgroup]].'
+  related_uses:
+  - The same hypothesis, checked in full, is cases (i) to (iv) of [[grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group]].
+    A table with an empty entry is exactly the state in which [[grp.free.coset-enumeration]] defines a
+    new coset.

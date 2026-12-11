@@ -1,0 +1,41 @@
+id: x.grp.pgroups.centre.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Let $G \ne \lbrace e \rbrace$ act faithfully on a finite set $X$. Some $g \ne e$ moves some point $x$, so the orbit of $x$ has more than one element. Its size divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]], so it is a power of $p$ greater than $1$, at least $p$. So $|X| \ge p$.
+
+  (b) *The bound.* Let $G = C_p \times C_p$ act faithfully on a finite set $X$. Each orbit has size $1$, $p$ or $p^2$. If some orbit has size $p^2$ then $|X| \ge p^2 \ge 2p$. Otherwise every orbit has size $1$ or $p$. Not all have size $1$, since the action is faithful and $G \ne \lbrace e \rbrace$. Let $O$ be an orbit of size $p$ and $x \in O$. Its stabiliser $G_x$ has order $p^2 / p = p$. Since $G$ is abelian, all points of $O$ have the same stabiliser, because stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]) and conjugation in an abelian group does nothing. So $G_x$ fixes every point of $O$, as well as every fixed point of the action. If $O$ were the only orbit of size $p$, then $G_x$, of order $p$, would fix every point of $X$, and the action would not be faithful. So there are at least two orbits of size $p$, and $|X| \ge 2p$.
+
+  *A second proof of the bound.* A faithful action on a set with $m$ elements gives an injective homomorphism into $S_m$, so $p^2$ divides $m!$ by Lagrange's theorem. The power of $p$ in $m!$ is the number of multiples of $p$ up to $m$, plus the number of multiples of $p^2$, and so on, and it is at least $2$ only when $m \ge 2p$.
+
+  *The example.* Let $X$ be the disjoint union of two sets of $p$ points, each arranged in a cycle, and let $(a, b) \in C_p \times C_p$ turn the first cycle $a$ steps and the second $b$ steps. Only $(0, 0)$ fixes every point.
+
+  For $p = 2$ the two bounds of (b), $2p$ and $p^2$, are both $4$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 704
+  last: 728
+solves: x.grp.pgroups.centre.16
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.permutations.order-from-cycle-type
+- grp.sylow.no-simple-below-60
+- tech.compare-the-order-with-n-factorial
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - 'The cyclic group $C_{p^2}$ needs $p^2$ points, more than $2p$ when $p \ge 3$: a permutation of order
+    $p^2$ has a cycle of length $p^2$, because its order is the least common multiple of its cycle lengths
+    ([[grp.permutations.order-from-cycle-type]]). Comparing a group order with a factorial, as in the
+    second proof of (b), is how [[grp.actions.n-factorial]] and [[grp.sylow.no-simple-below-60]] find
+    non-trivial kernels.'

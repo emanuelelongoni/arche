@@ -1,0 +1,20 @@
+id: grp.homs.eg-butterfly-gcd-lcm
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the integers: an identity of gcd and lcm).** In $\mathbb{Z}$ let $A = a\mathbb{Z} \supseteq A_0 = a'\mathbb{Z}$ and $B = b\mathbb{Z} \supseteq B_0 = b'\mathbb{Z}$, with positive integers $a \mid a'$ and $b \mid b'$. With $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]):
+
+  $$\begin{aligned} C &= \operatorname{lcm}(a,b)\mathbb{Z}, & K &= \gcd\big(\operatorname{lcm}(a',b),\ \operatorname{lcm}(a,b')\big)\mathbb{Z}, \\ L &= \gcd\big(a', \operatorname{lcm}(a,b)\big)\mathbb{Z}, & L_0 &= \gcd\big(a', \operatorname{lcm}(a,b')\big)\mathbb{Z}, \\ R &= \gcd\big(b', \operatorname{lcm}(a,b)\big)\mathbb{Z}, & R_0 &= \gcd\big(b', \operatorname{lcm}(a',b)\big)\mathbb{Z}. \end{aligned}$$
+
+  For positive $m \mid n$ the quotient $m\mathbb{Z}/n\mathbb{Z}$ has order $n/m$. So the butterfly lemma, read as an equality of orders, is the identity
+
+  $$\frac{\gcd\big(a', \operatorname{lcm}(a,b')\big)}{\gcd\big(a', \operatorname{lcm}(a,b)\big)} \;=\; \frac{\gcd\big(\operatorname{lcm}(a',b),\ \operatorname{lcm}(a,b')\big)}{\operatorname{lcm}(a,b)} \;=\; \frac{\gcd\big(b', \operatorname{lcm}(a',b)\big)}{\gcd\big(b', \operatorname{lcm}(a,b)\big)}$$
+
+  for all positive integers with $a \mid a'$ and $b \mid b'$. Case 1 of the pair is $a, a', b, b' = 2, 8, 3, 12$, where all three numbers are $2$. Exercise 15 finds what the common value is, one prime at a time.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 384
+  last: 394
+references:
+- grp.foundations.lattice-of-z

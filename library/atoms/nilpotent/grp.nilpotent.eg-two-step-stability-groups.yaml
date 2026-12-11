@@ -1,0 +1,15 @@
+id: grp.nilpotent.eg-two-step-stability-groups
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (two-step stability groups computed both ways).**
+
+  - *$D_4 \ge Z(D_4) \ge 1$.* The subgroup $Z = \lbrace e, r^2 \rbrace$ is central, so by part 3 of [[grp.nilpotent.stability-group-of-two-steps]] the stability group is isomorphic to $\mathrm{Hom}(D_4/Z, Z) = \mathrm{Hom}(V_4, C_2)$. A homomorphism from $V_4 = C_2 \times C_2$ to $C_2$ is fixed by the images of two generators, each of which can be either element, so there are $4$. This agrees with the pair: the stability group is $\mathrm{Inn}(D_4)$, of order $4$.
+  - *$A_4 \ge V_4 \ge 1$.* Here $V_4$ is abelian, so $Z(V_4) = V_4$, and $A_4/V_4 \cong C_3$ acts on $V_4$ by permuting its three involutions cyclically. Of the $4^3 = 64$ maps from $A_4/V_4$ to $V_4$, exactly $4$ are crossed homomorphisms: the maps $g V_4 \mapsto v g v^{-1} g^{-1}$ for $v \in V_4$. The matching automorphisms are the four inner automorphisms $c_v$, $v \in V_4$. Each fixes $V_4$ elementwise because $V_4$ is abelian, and moves $g$ to $v g v^{-1} \in g V_4$ because $V_4$ is normal. Here $\mathrm{Hom}(A_4/V_4, V_4) = \mathrm{Hom}(C_3, V_4)$ is trivial, since $C_3$ has no non-trivial homomorphism to a group of exponent $2$; the two-step theorem needs crossed homomorphisms.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 413
+  last: 418
+references:
+- grp.nilpotent.stability-group-of-two-steps

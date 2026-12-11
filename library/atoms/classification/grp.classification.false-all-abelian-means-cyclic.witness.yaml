@@ -1,0 +1,16 @@
+id: grp.classification.false-all-abelian-means-cyclic.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $n = 4$: both groups of order $4$ are abelian, and $V_4$ is not cyclic. Also $n = 9$, and $n = 45$, where every group is abelian ([[grp.classification.eg-order-45-and-75]]) and $C_{15} \times C_3$ is not cyclic.
+
+  *Where the argument fails.* In Step 2 of [[grp.classification.cyclic-orders.proof-minimal-counterexample]] the last step combines two cyclic groups of coprime orders. Coprimality came from $n$ being squarefree. When $p^2 \mid n$ the abelian group $C_p \times C_{n/p}$ is not cyclic, and that has nothing to do with commutativity. The orders $n$ for which every group is abelian form a larger set than those with only one group.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 483
+  last: 491
+refutes: grp.classification.false-all-abelian-means-cyclic
+references:
+- grp.classification.cyclic-orders.proof-minimal-counterexample
+- grp.classification.eg-order-45-and-75

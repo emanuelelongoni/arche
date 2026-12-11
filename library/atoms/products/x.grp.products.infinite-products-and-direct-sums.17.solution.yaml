@@ -1,0 +1,40 @@
+id: x.grp.products.infinite-products-and-direct-sums.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Define $0 \cdot a = 0$ and $1 \cdot a = a$. The vector space axioms are the abelian group axioms together with identities such as $(\lambda + \lambda') a = \lambda a + \lambda' a$; the only case needing thought is $\lambda = \lambda' = 1$, where $(1 + 1) a = 0 \cdot a = 0$ and $a + a = 2a = 0$ agree.
+
+  (b) (N) holds since $A$ is abelian. (G): $B$ spans, so every element is a finite sum of elements of $B$. (I): by [[grp.products.independence-is-finitary]] take a finite $F \subseteq B$ and $c \in B \setminus F$. An element of $\langle c \rangle \cap \langle F \rangle$ is $\lambda c = \sum_{b \in F} \lambda_b b$, and linear independence of $F \cup \lbrace c \rbrace$ gives $\lambda = 0$. So $A$ is the internal direct sum of the $\langle b \rangle$ by [[grp.products.internal-direct-sum]], and each $\langle b \rangle$ has order $2$.
+
+  (c) Let $\mathcal{L}$ be the set of linearly independent subsets of $A$, ordered by inclusion; it contains $\varnothing$. The union $U$ of a chain in $\mathcal{L}$ is independent: a linear relation involves finitely many elements of $U$, each in some member of the chain, and the largest of these finitely many members contains them all and is independent. By Zorn's lemma ([[grp.order.zorn]]) $\mathcal{L}$ has a maximal element $B$. It spans: if $a$ were not in the span of $B$, then $B \cup \lbrace a \rbrace$ would be independent (a relation with coefficient $1$ on $a$ would put $a$ in the span), contradicting maximality. The axiom of choice enters exactly here, through Zorn's lemma; for finite or countable $A$ one can instead go through a listing of $A$ and keep each element not in the span of those kept, with no choice beyond the listing.
+
+  (d) By (c) the group $\prod_k C_2$, which has exponent $2$, has a basis $B$, and by (b) it is isomorphic to $\bigoplus_{b \in B} C_2$. If $B$ were countable, this direct sum would be countable ([[grp.products.cardinality-of-products]], part 2, or finite if $B$ is finite), but the product is uncountable. So $B$ is uncountable. The basis is obtained from Zorn's lemma, and no explicit basis is exhibited here.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 887
+  last: 906
+solves: x.grp.products.infinite-products-and-direct-sums.17
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: the group of exponent $2$ is treated as a vector space
+    over $\mathbb{F}_2$. [[tech.take-a-maximal-object-by-zorn]]: a basis is a maximal independent set.'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.do-linear-algebra-over-fp]]: the group of exponent $2$ is treated as a vector space
+    over $\mathbb{F}_2$. [[tech.take-a-maximal-object-by-zorn]]: a basis is a maximal independent set.'
+references:
+- grp.order.zorn
+- grp.pgroups.elementary-abelian
+- grp.products.cardinality-of-products
+- grp.products.independence-is-finitary
+- grp.products.internal-direct-sum
+- tech.do-linear-algebra-over-fp
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: the group of exponent $2$ is treated as a vector space over $\mathbb{F}_2$.
+    [[tech.take-a-maximal-object-by-zorn]]: a basis is a maximal independent set.'
+  related_uses:
+  - The same argument works over $\mathbb{F}_p$ for abelian groups with $pa = 0$ for all $a$ ([[grp.pgroups.elementary-abelian]]);
+    the union-of-a-chain step is the finitary character of independence, as in [[grp.products.independence-is-finitary]];
+    Exercise 18 changes basis in $\bigoplus_{\mathbb{N}} C_2$ explicitly.

@@ -1,0 +1,27 @@
+id: grp.linear.eg-criterion-on-three-small-groups
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the criterion, line by line, for three small groups).** Take $S = SL_2(\mathbb{F}_4)$, $SL_2(\mathbb{F}_5)$ and $SL_3(\mathbb{F}_2)$, each acting on its points, with $Q$ the group of transvections with direction $\langle e_1 \rangle$ together with $I$.
+
+  | | $SL_2(\mathbb{F}_4)$ | $SL_2(\mathbb{F}_5)$ | $SL_3(\mathbb{F}_2)$ |
+  |---|---|---|---|
+  | order of $S$ | $60$ | $120$ | $168$ |
+  | number of points | $5$ | $6$ | $7$ |
+  | kernel $Z$ | trivial | $\lbrace I, -I \rbrace$ | trivial |
+  | order of the stabiliser of $\langle e_1 \rangle$ | $12$ | $20$ | $24$ |
+  | order of $Q$ | $4$ | $5$ | $4$ |
+  | conjugates of $Q$ in $S$ | $5$ | $6$ | $7$ |
+  | transvections in $S$ | $15$ | $24$ | $21$ |
+  | a transvection as a commutator | $[\mathrm{diag}(\omega, \omega^2), E_{12}(b)] = E_{12}(\omega b)$ | $[\mathrm{diag}(2, 3), E_{12}(b)] = E_{12}(3b)$ | $[E_{12}(1), E_{23}(1)] = E_{13}(1)$ |
+  | $S/Z$ | $PSL_2(\mathbb{F}_4)$, order $60$ | $PSL_2(\mathbb{F}_5)$, order $60$ | $PSL_3(\mathbb{F}_2)$, order $168$ |
+
+  Here $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega^2 \rbrace$ with $\omega^2 = \omega + 1$, so $\omega^{-1} = \omega^2$ and $\omega^2 - 1 = \omega^2 + 1 = \omega$. Each column is read as follows. The number of points is $(q^n - 1)/(q - 1)$, and the stabiliser of a point has index equal to that number, because the action is transitive. The kernel has order $\gcd(n, q - 1)$. $Q$ has order $q^{n-1}$ and one conjugate for each point; two different conjugates meet only in $I$, since a transvection has one direction, so the union of the conjugates has $1 + (\text{points}) \cdot (q^{n-1} - 1)$ elements, which gives the row of transvections. The commutator row shows that elementary transvections are commutators: in the first two columns every $E_{12}(c)$ arises as $b$ varies, and $E_{21}(c)$ in the same way from the transposed identity; in the third column every $E_{ik}(1)$ is $[E_{ij}(1), E_{jk}(1)]$ with $j$ the third index ([[grp.linear.elementary-matrix-relations]]). So each $S$ is perfect, and by [[grp.linear.psl-simple]] the three quotients $S/Z$ are simple. In the first and third columns $Z$ is trivial, so $SL_2(\mathbb{F}_4)$ and $SL_3(\mathbb{F}_2) = GL_3(\mathbb{F}_2)$ are themselves simple; $SL_2(\mathbb{F}_5)$ is not.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 493
+  last: 509
+references:
+- grp.linear.elementary-matrix-relations
+- grp.linear.psl-simple

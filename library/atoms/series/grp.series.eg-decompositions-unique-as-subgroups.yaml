@@ -1,0 +1,21 @@
+id: grp.series.eg-decompositions-unique-as-subgroups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example ($S_3 \times S_3$, $S_3 \times A_4$ and $A_5 \times A_5$: unique as subgroups).** Each of these groups has trivial centre, since the centre of a product is the product of the centres ([[grp.products.centre-of-product]]) and $S_3$, $A_4$, $A_5$ have trivial centre. Each is finite. The factors shown are indecomposable: $S_3$ and $A_4$ by part 3 of [[grp.series.decomposition-of-dihedral-groups]], and $A_5$ because it is simple ([[grp.permutations.a5-simple]]). So by [[grp.series.unique-decomposition-without-central-automorphisms]] the two coordinate subgroups are the only indecomposable direct factors, and the decomposition shown is the only Remak decomposition. For $A_5 \times A_5$ the second hypothesis of part 2 holds as well: a simple non-abelian group has no abelian quotient other than $1$, and neither has a product of two such groups, since in an abelian quotient of $A_5 \times A_5$ the image of each coordinate subgroup is an abelian quotient of $A_5$, hence trivial, and the two coordinate subgroups generate the group.
+
+  The script confirms the statement for $S_3 \times S_3$ and $S_3 \times A_4$ by listing normal subgroups; it does not treat $A_5 \times A_5$, of order $3600$.
+
+  A consequence used in the cluster on products: an automorphism of such a group must permute the members of its one Remak decomposition (part 2 of [[grp.series.remak-decompositions-and-central-automorphisms]]), which is how [[grp.products.aut-of-power]] finds the automorphisms of $S_3^n$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 603
+  last: 609
+references:
+- grp.permutations.a5-simple
+- grp.products.aut-of-power
+- grp.products.centre-of-product
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.remak-decompositions-and-central-automorphisms
+- grp.series.unique-decomposition-without-central-automorphisms

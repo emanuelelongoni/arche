@@ -1,0 +1,32 @@
+id: grp.products.split-iff-section.proof-invert-the-restricted-projection
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on sections: invert the projection on the complement.**
+
+  *Idea.* A complement meets each coset once, so $\pi$ restricted to it is a bijection onto $G/N$; its inverse is the section. Conversely the image of a homomorphic section meets each coset once.
+
+  *Part 1.* The restriction $\pi|_H$ is a homomorphism, being the restriction of one. It is surjective and injective because $H$ contains exactly one element of each coset of $N$ (the remark after [[grp.products.complement]]): every coset $x$ is $\pi(h)$ for one and only one $h \in H$. So $\pi|_H$ is an isomorphism $H \to G/N$, and its inverse $s_H$ is an isomorphism $G/N \to H$, hence a homomorphism $G/N \to G$ with image $H$. For a coset $x$, $s_H(x)$ is the element $h \in H$ with $\pi(h) = x$, so $\pi(s_H(x)) = x$.
+
+  *Part 2.* Let $s$ be a homomorphic section. If $s(x) = s(y)$ then $x = \pi(s(x)) = \pi(s(y)) = y$, so $s$ is injective. Its image $H = s(G/N)$ is a subgroup, being the image of a homomorphism. Each coset $x$ contains the element $s(x)$ of $H$. If $h \in H$ lies in the coset $x$, write $h = s(y)$; then $x = \pi(h) = \pi(s(y)) = y$, so $h = s(x)$. So $H$ contains exactly one element of each coset, and is a complement.
+
+  *Part 3.* Starting from a complement $H$, the image of $s_H$ is $H$ (part 1). Starting from a homomorphic section $s$ with image $H$, the map $s_H$ is the inverse of $\pi|_H$, and $s$ is a map into $H$ with $\pi|_H \circ s = \mathrm{id}$; so $s = s_H$. The two maps are therefore inverse to each other. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 237
+  last: 250
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.products.complement]], [[grp.cosets.quotient-group]].'
+- atom: grp.products.complement
+  citation: '[[grp.products.complement]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.products.split-iff-section
+references:
+- grp.cosets.quotient-group
+- grp.products.complement
+annotations:
+  uses_note:
+  - '[[grp.products.complement]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct.

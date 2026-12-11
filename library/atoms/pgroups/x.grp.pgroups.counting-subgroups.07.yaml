@@ -1,0 +1,23 @@
+id: x.grp.pgroups.counting-subgroups.07
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 7.** Let $G$ be a finite group and $p$ a prime dividing $|G|$. Put the lines below in order to prove that the number of solutions of $x^p = e$ in $G$ is divisible by $p$. Two lines do not belong; name them.
+
+  - **A.** Let $X$ be the set of $p$-tuples $(x_1, \dots, x_p)$ of elements of $G$ with $x_1 x_2 \cdots x_p = e$. The first $p - 1$ entries can be chosen freely and then $x_p$ is determined, so $|X| = |G|^{p-1}$, which is divisible by $p$.
+  - **B.** For a tuple of $X$, $x_2 \cdots x_p x_1 = x_1^{-1} (x_1 x_2 \cdots x_p) x_1 = e$; so rotating a tuple of $X$ one place gives a tuple of $X$, and a cyclic group $C$ of order $p$ acts on $X$ by rotation.
+  - **C.** A tuple of $X$ is fixed by this action of $C$ exactly when it equals its rotation, that is when all its entries are equal: the fixed tuples are the tuples $(x, \dots, x)$ with $x^p = e$.
+  - **D.** By the fixed-point congruence for $C$ acting on $X$, the number of these constant tuples is congruent to $|X|$ modulo $p$.
+  - **E.** So the number of solutions of $x^p = e$ is congruent to $0$ modulo $p$.
+  - **F.** Since $|G|$ is a power of $p$, every orbit of $G$ on $X$ has size divisible by $p$.
+  - **G.** The tuple $(e, \dots, e)$ lies in an orbit of $C$ of size $p$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 529
+  last: 552
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

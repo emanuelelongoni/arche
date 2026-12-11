@@ -1,0 +1,30 @@
+id: x.grp.extensions.transfer.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (3). $V(a) = e$.
+
+  The equation in step (3) is false. Its right side is $(t a t^{-1})\, t = t a$, and $t a \ne a t$: here $a t = (2\,4\,3)$ while $t a = (1\,3\,4)$. The definition asks for $a t = t\, h$ with $h \in H$: the transversal member on the left and the factor on the right. The correct rewriting is $a t = t\, (t^{-1} a t)$, so the factor is $h = t^{-1} a t$, which relabels the entries of $a$ by $t^{-1}$ and gives $(1\,3)(2\,4)$. The element $t a t^{-1}$ that step (3) records is what the right-coset recipe $r_i\, g = h_i\, r_{\sigma(i)}$ of Exercise 6 attaches to the member $t$, through the true equation $t\, a = (t a t^{-1})\, t$: step (3) has in effect multiplied in the wrong order, $t a$ in place of $a t$. Step (4) is correct: its equation holds because $t^2 t^{-2} = e$, and $t^{-2} a t^2 = t a t^{-1}$ because $t^{-2} = t$ and $t^2 = t^{-1}$. Steps (1), (2) and (5) are correct as well: $a \in H$ and $H$ is normal, so $a t H = t (t^{-1} a t) H = t H$; and step (5) multiplies the factors it is given. With the correct second factor,
+
+  $$V(a) = (1\,2)(3\,4) \cdot (1\,3)(2\,4) \cdot (1\,4)(2\,3) = e .$$
+
+  A second check, without computing: $A_4' = V_4$, so $A_4/A_4'$ has order $3$, and every homomorphism from $A_4$ to the group $H$ of order $4$ factors through it and is trivial. So $V(a) = e$ is forced, and the flawed answer $a$ could not be right.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 504
+  last: 529
+solves: x.grp.extensions.transfer.10
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], for the second check.'
+references:
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], for the second check.'
+  related_uses:
+  - 'Mixing the left and right recipes is a common error in transfer computations: step (3) records the
+    factor that the right-coset recipe attaches to $t$, while steps (2) and (4) follow the left one. Exercise
+    6 shows that the right-coset recipe used consistently gives the same map. The second check is the
+    reasoning of Exercise 4.'

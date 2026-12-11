@@ -1,0 +1,27 @@
+id: x.grp.permutations.cycles.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Being moved by $d$ says nothing about $c$. The three cases of step (1) cover every point but need not exclude one another: a point can be moved by both $c$ and $d$, and then step (4) has no warrant. The statement is false: for $c = (1\,2)$ and $d = (2\,3)$ in $S_3$ the point $x = 2$ is moved by both, and $cd(2) = c(3) = 3$ while $dc(2) = d(1) = 1$.
+
+  Step (4) is correct when $c$ and $d$ are disjoint, because then a point moved by $d$ is not moved by $c$. With that hypothesis the argument becomes Proof A of [[grp.permutations.disjoint-permutations-commute]]. Step (6) inherits the same fault, since it reuses step (4) with the names exchanged; its own inference, from the symmetry of the hypotheses, is valid, which is why it is not counted separately.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 742
+  last: 767
+solves: x.grp.permutations.cycles.11
+techniques: []
+references:
+- grp.actions.stabilisers-conjugate
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.false-cycles-commute
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypotheses, and the faulty step is confirmed
+    by a witness.
+  related_uses:
+  - The witness is [[grp.permutations.false-cycles-commute]]. A step that lets two elements commute without
+    a warrant is the flaw to look for in any argument that two conjugate objects are equal; compare [[grp.actions.stabilisers-conjugate]].

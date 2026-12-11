@@ -1,0 +1,22 @@
+id: grp.homs.butterfly
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (Zassenhaus's butterfly lemma).** Let $A_0 \trianglelefteq A \le G$ and $B_0 \trianglelefteq B \le G$. Then
+
+  $$\frac{A_0 (A \cap B)}{A_0 (A \cap B_0)} \;\cong\; \frac{A \cap B}{(A_0 \cap B)(A \cap B_0)} \;\cong\; \frac{B_0 (A \cap B)}{B_0 (A_0 \cap B)} ,$$
+
+  that is, $L/L_0 \cong C/K \cong R/R_0$. Explicitly:
+
+  1. the rule $xK \mapsto xL_0$, for $x \in C$, is a well-defined isomorphism $C/K \to L/L_0$; for $a \in A_0$ and $x \in C$ its inverse sends $axL_0$ to $xK$;
+  2. the rule $xK \mapsto xR_0$, for $x \in C$, is a well-defined isomorphism $C/K \to R/R_0$;
+  3. the rule $xL_0 \mapsto xR_0$, for $x \in C$, is a well-defined isomorphism $L/L_0 \to R/R_0$.
+
+  The groups $L/L_0$ and $R/R_0$ can be quite different subquotients of $G$: in Case 2 of the pair one is a quotient of a subgroup of order $8$ and the other of a subgroup of order $6$. The quotients $A/A_0$ and $B/B_0$ themselves are not compared ([[grp.homs.false-wing-is-whole-quotient]]).
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 206
+  last: 218
+references:
+- grp.homs.false-wing-is-whole-quotient

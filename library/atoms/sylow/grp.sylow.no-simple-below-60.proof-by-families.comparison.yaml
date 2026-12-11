@@ -1,0 +1,25 @@
+id: grp.sylow.no-simple-below-60.proof-by-families.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: '**Comparing the two proofs.** Proof A is an algorithm on the order for all but two orders: three
+  mechanical tests (a prime power, forced at a prime, a factorial on an allowed value of $n_p$) and a
+  table that applies them, with two quoted theorems, each proved by a count of elements, at $30$ and $56$.
+  It needs no theorem about the families $pq$, $p^2 q$ and $pqr$, and its factorial step extends to orders
+  with no family theorem at all, such as $324$ and $3393$ below. Proof B is organised by the shape of
+  the order and leans on theorems proved for whole families, each with its own argument. At $24$, $36$
+  and $48$ the two proofs differ in what they produce. The factorial in Proof A shows that a kernel is
+  neither $\lbrace e \rbrace$ nor $G$ without naming it; the intersection in Proof B names the normal
+  subgroup, the overlap $D$, and gives its order. The intersection also reaches orders where the factorial
+  fails, such as $144$ (Exercise 10). Neither proof gets past $30$ and $56$ by factorials alone: both
+  orders pass every factorial test ([[grp.sylow.false-every-test-passed-means-simple]]), and both proofs
+  count elements there (or, for $30$, use the parity of a translation).'
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 337
+  last: 367
+source_proof_group:
+- grp.sylow.no-simple-below-60.proof-order-by-order
+- grp.sylow.no-simple-below-60.proof-by-families
+references:
+- grp.sylow.false-every-test-passed-means-simple

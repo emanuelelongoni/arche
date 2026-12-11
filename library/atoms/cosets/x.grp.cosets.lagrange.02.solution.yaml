@@ -1,0 +1,30 @@
+id: x.grp.cosets.lagrange.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $12$. (b) $9$. (c) $7^{15} \equiv 23 \pmod{40}$.
+
+  (a) $13$ is prime and does not divide $5$, so $5^{12} \equiv 1 \pmod{13}$ by Fermat's little theorem ([[grp.cosets.fermat-euler]]). Since $2026 = 12 \cdot 168 + 10$, $5^{2026} \equiv 5^{10} \pmod{13}$. Now $5^2 = 25 \equiv -1$, so $5^{10} = (5^2)^5 \equiv (-1)^5 = -1 \equiv 12$.
+
+  (b) Work modulo $10$. $\gcd(3, 10) = 1$ and $\varphi(10) = 4$, so $3^4 \equiv 1$ by Euler's theorem. Since $2026 = 4 \cdot 506 + 2$, $3^{2026} \equiv 3^2 = 9$.
+
+  (c) $\gcd(7, 40) = 1$ and $\varphi(40) = 16$ (the odd numbers from $1$ to $39$ that are not multiples of $5$), so $7^{16} \equiv 1 \pmod{40}$ and $7 \cdot 7^{15} \equiv 1$: the inverse is $7^{15}$. To reduce it: $7^2 = 49 \equiv 9$ and $7^4 \equiv 81 \equiv 1 \pmod{40}$, so $7^{15} = (7^4)^3 \cdot 7^3 \equiv 7^3 = 343 \equiv 23$. Check: $7 \cdot 23 = 161 = 4 \cdot 40 + 1$. Since $7^4 \equiv 1$, the power of $7$ is not unique: $7^3$, $7^7$, $7^{11}$, $7^{15}, \dots$ are all $\equiv 23$, and $7^3$ is the smallest. Euler's theorem gives $7^{\varphi(40) - 1} = 7^{15}$.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 357
+  last: 378
+solves: x.grp.cosets.lagrange.02
+techniques: []
+references:
+- grp.cosets.fermat-euler
+- grp.zoo.units-mod-n
+- x.grp.cosets.lagrange.14
+annotations:
+  technique_note:
+  - None from the registry. Each part reduces the exponent modulo $\varphi(n)$ by Euler's theorem; part
+    (c) also uses that $a^{\varphi(n) - 1}$ inverts $a$.
+  related_uses:
+  - Part (c) found that $7^4 \equiv 1$ already, so the order of $7$ modulo $40$ is a proper divisor of
+    $\varphi(40)$; that the unit group modulo $40$ has no element of order $16$ is part of [[grp.zoo.units-mod-n]].
+    Reducing an exponent modulo the order of the group is how [[x.grp.cosets.lagrange.14]] computes.

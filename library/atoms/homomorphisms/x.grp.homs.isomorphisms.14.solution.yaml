@@ -1,0 +1,40 @@
+id: x.grp.homs.isomorphisms.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) For an integer $n \ge 1$, $n(t + \mathbb{Z}) = nt + \mathbb{Z}$, which is the identity $\mathbb{Z}$ exactly when $nt \in \mathbb{Z}$. Some $n \ge 1$ has $nt \in \mathbb{Z}$ exactly when $t = m/n$ for integers $m$, $n$ with $n \ge 1$, that is when $t$ is rational.
+
+  (b) $nx = 0$ with $x = t + \mathbb{Z}$ means $nt \in \mathbb{Z}$, that is $t = k/n$ for an integer $k$. Two such cosets $k/n + \mathbb{Z}$ and $k'/n + \mathbb{Z}$ are equal exactly when $(k - k')/n \in \mathbb{Z}$, that is when $k \equiv k' \pmod n$. So the solutions are the $n$ distinct cosets $k/n + \mathbb{Z}$ for $k = 0, 1, \dots, n - 1$.
+
+  (c) In $(\mathbb{R}, +)$ only $0$ has finite order, since $nt = 0$ with $n \ge 1$ forces $t = 0$; but $\tfrac12 + \mathbb{Z}$ has order $2$ in $\mathbb{R}/\mathbb{Z}$. In $\mathbb{R}^{\times}$ the elements of finite order satisfy $x^n = 1$ for some $n \ge 1$, so $|x| = 1$ and $x = \pm 1$: only two; but $\mathbb{R}/\mathbb{Z}$ has infinitely many, by (a). By part 2 of [[grp.homs.isomorphism-invariants]], neither group is isomorphic to $\mathbb{R}/\mathbb{Z}$.
+
+  By [[grp.homs.circle-models]], $t + \mathbb{Z} \mapsto$ (rotation by $2\pi t$) is an isomorphism from $\mathbb{R}/\mathbb{Z}$ onto $SO_2(\mathbb{R})$, written additively on one side and multiplicatively on the other. An isomorphism carries the solutions of $nx = 0$ onto the solutions of $A^n = I$, because $f(nx) = f(x)^n$ and $f$ is a bijection sending $0$ to $I$. So there are exactly $n$ such matrices, the rotations by $2\pi k/n$ for $k = 0, \dots, n - 1$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 759
+  last: 780
+solves: x.grp.homs.isomorphisms.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in the last paragraph; [[tech.distinguish-by-an-invariant]]
+    in (c).'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in the last paragraph; [[tech.distinguish-by-an-invariant]]
+    in (c).'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.homs.circle-models
+- grp.homs.isomorphism-invariants
+- grp.zoo.q-and-q-mod-z
+- tech.distinguish-by-an-invariant
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] in the last paragraph; [[tech.distinguish-by-an-invariant]]
+    in (c).'
+  related_uses:
+  - The elements of finite order form the subgroup $\mathbb{Q}/\mathbb{Z}$, described in [[grp.zoo.q-and-q-mod-z]];
+    the subgroup of $\mathbb{T}$ they correspond to is the group of all roots of unity. That a finite
+    subgroup of the multiplicative group of a field is cyclic, [[grp.abelian.finite-subgroup-of-field-cyclic]],
+    is the same count of solutions of $x^n = 1$.

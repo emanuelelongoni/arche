@@ -1,0 +1,15 @@
+id: grp.abelian.false-converse-of-lagrange-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $A_4$ and $d = 6$ ([[grp.abelian.eg-a4-not-clt]]). By Exercise 6 no group of smaller order is a witness.
+
+  *Where the argument fails.* In Proof A, at the first step. Cauchy's theorem still gives $A_4$ subgroups of orders $2$ and $3$, but for $d = 6$ the prime $p$ must be $2$ or $3$, and no subgroup of order $2$ or $3$ is normal in $A_4$: conjugating by $(1\,2\,4)$ carries $(1\,2)(3\,4)$ to $(1\,3)(2\,4)$, and conjugating by $(1\,2)(3\,4)$ carries $(1\,2\,3)$ to $(1\,4\,2)$, which is not a power of $(1\,2\,3)$; the other subgroups of orders $2$ and $3$ are conjugate to these. So $G/N$ is not a group and there is nothing to induct on. In Proof B, at Step 1: the elements of $A_4$ whose order is a power of $3$ are $e$ and the eight $3$-cycles, nine elements, which do not form a subgroup ($9$ does not divide $12$). The opening pair shows the failure directly: a subgroup of order $2$ and one of order $3$ do not multiply to a subgroup.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 277
+  last: 285
+refutes: grp.abelian.false-converse-of-lagrange-nonabelian
+references:
+- grp.abelian.eg-a4-not-clt

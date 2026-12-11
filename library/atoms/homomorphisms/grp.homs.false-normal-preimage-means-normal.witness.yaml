@@ -1,0 +1,15 @@
+id: grp.homs.false-normal-preimage-means-normal.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The inclusion $f$ of $T = \lbrace e, (1\,2) \rbrace$ in $S_3$, and $L = T$. Then $f^{-1}(L) = T$, normal in the abelian group $T$, while $L$ is not normal in $S_3$.
+
+  *Where the argument fails.* To push normality forward from $f^{-1}(L)$ to $L$ one would take the image, $f(f^{-1}(L)) = L \cap \operatorname{im} f$, and use part 3 of [[grp.homs.image-of-normal-subgroup]], which needs $f$ surjective. When $f$ is surjective the converse holds: $L = f(f^{-1}(L))$ is then the image of a normal subgroup under a surjection.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 337
+  last: 345
+refutes: grp.homs.false-normal-preimage-means-normal
+references:
+- grp.homs.image-of-normal-subgroup

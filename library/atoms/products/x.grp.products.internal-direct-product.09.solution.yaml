@@ -1,0 +1,28 @@
+id: x.grp.products.internal-direct-product.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Define $\varphi : G_1 \times G_2 \to G_1/H_1 \times G_2/H_2$ by $\varphi(g_1, g_2) = (g_1 H_1, g_2 H_2)$. Each component is a projection followed by a quotient map (for the first, $(g_1, g_2) \mapsto g_1 \mapsto g_1 H_1$), so $\varphi$ is a homomorphism: $\varphi((g_1, g_2)(g'_1, g'_2)) = (g_1 g'_1 H_1, g_2 g'_2 H_2) = \varphi(g_1, g_2)\varphi(g'_1, g'_2)$. It is surjective: $(g_1 H_1, g_2 H_2) = \varphi(g_1, g_2)$. Its kernel is the set of $(g_1, g_2)$ with $g_1 H_1 = H_1$ and $g_2 H_2 = H_2$, that is $g_1 \in H_1$ and $g_2 \in H_2$; so the kernel is $H_1 \times H_2$. A kernel is normal, and [[grp.homs.first-isomorphism]] gives the isomorphism. $\blacksquare$
+
+  This is also a case of [[grp.products.quotient-of-internal-product]]. Apply that proposition to $G = G_1 \times G_2$, the internal direct product of its factors $G_1 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times G_2$ (the subgroups called $H_1$, $H_2$ in the proposition), with $N_1 = H_1 \times \lbrace e \rbrace$ and $N_2 = \lbrace e \rbrace \times H_2$ (here $H_1$, $H_2$ are the subgroups of this exercise). Then $N_1 N_2 = H_1 \times H_2$, and the quotients of the factors are $G_1/H_1$ and $G_2/H_2$, up to the isomorphisms $g_1 \mapsto (g_1, e)$ and $g_2 \mapsto (e, g_2)$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 685
+  last: 700
+solves: x.grp.products.internal-direct-product.09
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.first-isomorphism
+- grp.products.factors-in-product
+- grp.products.quotient-of-internal-product
+- grp.products.semidirect-intermediate-subgroups
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - The same pattern identifies $(G \times H)/(G \times \lbrace e \rbrace)$ with $H$ in [[grp.products.factors-in-product]],
+    and the quotient of a semidirect product by a normal subgroup of the normal factor in [[grp.products.semidirect-intermediate-subgroups]].

@@ -1,0 +1,26 @@
+id: x.grp.actions.orbit-stabiliser.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* Let $G = S_3$ act on the set with elements $1, 2, 3$, and let $H = \lbrace e, (1\,2) \rbrace$. Then $G \cdot 1$ has size $3$ and $H \cdot 1$ is the set with elements $1, 2$, of size $2$, which does not divide $3$.
+
+  *What is true.* $H \cdot x \subseteq G \cdot x$, the size of $H \cdot x$ divides $|H|$, and the size of $G \cdot x$ divides $|G|$. The orbit $G \cdot x$ is a union of orbits of $H$, and those need not have equal sizes.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 410
+  last: 427
+solves: x.grp.actions.orbit-stabiliser.05
+techniques: []
+references:
+- grp.permutations.class-splitting-in-an
+- grp.sylow.conjugacy
+annotations:
+  technique_note:
+  - None from the registry. The statement is settled by a witness, found by computing one orbit of $G$
+    and one orbit of $H$.
+  related_uses:
+  - Restricting an action to a subgroup and seeing how an orbit breaks up is the method of [[grp.sylow.conjugacy]]
+    and of [[grp.permutations.class-splitting-in-an]].

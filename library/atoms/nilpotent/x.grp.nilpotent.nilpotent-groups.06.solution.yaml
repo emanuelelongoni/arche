@@ -1,0 +1,44 @@
+id: x.grp.nilpotent.nilpotent-groups.06.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Five groups: $S_3$ (order $6$), $D_5$ (order $10$), and $A_4$, $D_6$ and the dicyclic group $\mathrm{Dic}_3 = \langle a, x \rangle$, where $a$ has order $6$, $x^2 = a^3$ and $x^{-1} a x = a^{-1}$ (all three of order $12$). Their centres have orders $1$, $1$, $1$, $2$ and $2$. The list and the five orders are marked by rule; the reasons below are the argument for them.
+
+  *The nilpotent orders.* A group of prime order is cyclic, and a group of order $4$ or $9$ is abelian ([[grp.pgroups.order-p-squared]]). A group of order $8$ is abelian, $D_4$ or $Q_8$ ([[grp.classification.order-8]]), all of class at most $2$. A group of order $6$ is $C_6$ or $S_3$ ([[grp.classification.order-up-to-7]]); a group of order $10$ is $C_{10}$ or $D_5$ ([[grp.classification.order-2p]]); a group of order $12$ is $C_{12}$, $C_2 \times C_6$, $A_4$, $D_6$ or $\mathrm{Dic}_3$ ([[grp.classification.order-12]]). The abelian ones are nilpotent, which leaves the five named.
+
+  *Reasons.*
+
+  - $S_3$, $D_5$ and $A_4$ have trivial centre, so they are not nilpotent by [[grp.nilpotent.normal-meets-centre]]. For $D_5$: a rotation $r^a$ with $0 < a < 5$ does not commute with $s$, since $s r^a s = r^{-a} \ne r^a$ as $5$ is odd, and a reflection $r^b s$ does not commute with $r$, since $r \cdot r^b s = r^{b+1} s$ while $r^b s \cdot r = r^{b-1} s$, and $r^2 \ne e$.
+  - $D_6$ and $\mathrm{Dic}_3$ have centre of order $2$: $\lbrace e, r^3 \rbrace$ in $D_6$, and $\lbrace e, a^3 \rbrace$ in $\mathrm{Dic}_3$. In $D_6$, $s r^a s = r^{-a}$, so a rotation $r^a$ commutes with $s$ exactly when $r^{2a} = e$, that is, when $6$ divides $2a$, so $a \in \lbrace 0, 3 \rbrace$ modulo $6$; and a reflection $r^b s$ does not commute with $r$, by the computation just made for $D_5$, since $r^2 \ne e$. So the centre lies in $\lbrace e, r^3 \rbrace$, and $r^3$ is central because it commutes with both generators $r$ and $s$. In $\mathrm{Dic}_3$, every element is $a^b$ or $a^b x$ with $0 \le b < 6$, and $x^{-1} a^m x = a^{-m}$, so $a^m$ commutes with $x$ exactly when $a^{2m} = e$, that is, when $m \in \lbrace 0, 3 \rbrace$ modulo $6$. From $x^{-1} a x = a^{-1}$ we get $x a = a^{-1} x$, so $a^b x \cdot a = a^{b-1} x$ while $a \cdot a^b x = a^{b+1} x$; these differ because $a^2 \ne e$, so no element $a^b x$ is central. Hence the centre lies in $\lbrace e, a^3 \rbrace$, and $a^3$ commutes with both generators $a$ and $x$, so it is central. In each group, the quotient by the centre has order $6$ and is not abelian, because $[r, s] = r^{-2}$ and $[a, x] = a^{-2}$ do not lie in the centre. So the quotient is $S_3$, not nilpotent, and by [[grp.nilpotent.central-quotient-criterion]], part 2, neither is the group.
+
+  For $D_6$ the subgroup route of Exercise 1 works as well. For $\mathrm{Dic}_3$ it does not: every proper subgroup of $\mathrm{Dic}_3$ is cyclic, so abelian. The quotient by the centre is the only one of these views that sees it.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 597
+  last: 619
+solves: x.grp.nilpotent.nilpotent-groups.06
+techniques: []
+references:
+- grp.classification.order-12
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.false-proper-subgroups-nilpotent
+- grp.nilpotent.normal-meets-centre
+- grp.pgroups.order-p-squared
+- grp.zoo.a4
+- grp.zoo.dic3
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The list comes from the classification of small groups, and each verdict applies
+    [[grp.nilpotent.normal-meets-centre]] or [[grp.nilpotent.central-quotient-criterion]].
+  related_uses:
+  - '$\mathrm{Dic}_3$ is not a witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]], since its
+    proper quotient $\mathrm{Dic}_3/Z(\mathrm{Dic}_3) \cong S_3$ is not nilpotent. It is a witness to
+    the false statement in which only the proper subgroups are assumed nilpotent, a stronger claim than
+    that unit''s, since its hypothesis is weaker: a non-nilpotent group all of whose proper subgroups
+    are nilpotent, a Schmidt group in the sense of that unit. The data on these groups are in [[grp.zoo.dic3]],
+    [[grp.zoo.a4]] and [[grp.zoo.dn]].'

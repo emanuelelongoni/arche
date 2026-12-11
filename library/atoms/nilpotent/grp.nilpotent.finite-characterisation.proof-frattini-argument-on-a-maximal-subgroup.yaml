@@ -1,0 +1,38 @@
+id: grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the seven characterisations: the Frattini argument on a maximal subgroup.**
+
+  *Idea.* Enter (b) from (a) by the normaliser condition, and replace the lemma of Step 4 by the Frattini argument: if $N_G(P) \le M$ with $M$ normal, then $G = M N_G(P) = M$.
+
+  *The route.* (a) $\Rightarrow$ (b) is [[grp.nilpotent.normaliser-condition]]. (b) $\Rightarrow$ (d) is Step 3 of Proof A. (d) $\Rightarrow$ (e) is shown next. (e) $\Rightarrow$ (f) $\Rightarrow$ (a) are Steps 5 and 6 of Proof A. Condition (c) is attached by (a) $\Rightarrow$ (c) $\Rightarrow$ (b), Steps 1 and 2 of Proof A, and (g) by Steps 7 and 8.
+
+  *(d) $\Rightarrow$ (e).* Let $P$ be a Sylow $p$-subgroup of $G$ and suppose $N_G(P) \ne G$. As in Proof A, a proper subgroup $M$ of largest order containing $N_G(P)$ is a maximal subgroup, and by (d) it is normal in $G$. Since $P \le N_G(P) \le M$ and $|P| = |G|_p$ is the largest power of $p$ dividing $|M|$, $P$ is a Sylow $p$-subgroup of $M$ ([[grp.sylow.first-facts]]). The Frattini argument ([[grp.sylow.frattini-argument]]), for the normal subgroup $M$ of $G$ and its Sylow subgroup $P$, gives $G = M \, N_G(P)$. But $N_G(P) \le M$, so $M N_G(P) = M$, and $G = M$, which contradicts $M \ne G$. Hence $N_G(P) = G$ and $P \trianglelefteq G$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 272
+  last: 290
+cited_uses:
+- atom: grp.nilpotent.normaliser-condition
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.sylow.first-facts]], [[grp.sylow.frattini-argument]],
+    and the Steps of Proof A named above.'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.sylow.first-facts]], [[grp.sylow.frattini-argument]],
+    and the Steps of Proof A named above.'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.nilpotent.normaliser-condition]], [[grp.sylow.first-facts]], [[grp.sylow.frattini-argument]],
+    and the Steps of Proof A named above.'
+legacy_target: grp.nilpotent.finite-characterisation
+references:
+- grp.nilpotent.normaliser-condition
+- grp.sylow.first-facts
+- grp.sylow.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.normaliser-condition]], [[grp.sylow.first-facts]], [[grp.sylow.frattini-argument]],
+    and the Steps of Proof A named above.'
+  packaging:
+  - A cycle of implications; the step (d) $\Rightarrow$ (e) by contradiction, with the same extremal choice
+    as in Proof A.

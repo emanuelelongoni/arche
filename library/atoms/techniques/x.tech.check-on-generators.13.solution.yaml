@@ -1,0 +1,40 @@
+id: x.tech.check-on-generators.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The condition is the definition of a homomorphism, checked only on pairs of generators. A property of a pair that holds on generators says nothing about products of three or more generators, so a witness should exist, in a small cyclic group.
+
+  **Answer.** $G = C_4 = \langle a \rangle$, $S = \lbrace a \rbrace$, and $f$ with $f(e) = e$, $f(a) = a$, $f(a^2) = a^2$, $f(a^3) = e$.
+
+  The only pair in $S$ is $(a, a)$, and $f(a \cdot a) = f(a^2) = a^2 = f(a) f(a)$. But $f(a \cdot a^2) = f(a^3) = e$, while $f(a) f(a^2) = a^3$. So $f$ is not a homomorphism.
+
+  No group of order at most $3$ gives a witness: in $C_2$ every map with $f(e) = e$ is a homomorphism, and in $C_3$ the condition on any generating set fixes $f(a^2) = f(a)^2$ for a generator $a$, which makes $f$ the homomorphism $a^k \mapsto f(a)^k$.
+
+  What would work is the one-variable version: if $f(e) = e$ and $f(s x) = f(s) f(x)$ for all $s \in S$ and all $x \in G$, then the set of $g$ with $f(gx) = f(g) f(x)$ for all $x$ is closed under products, so in a finite group it is a subgroup containing $S$, and $f$ is a homomorphism. The same shape appears in the worked instance on associativity.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 550
+  last: 571
+solves: x.tech.check-on-generators.13
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.search-the-small-groups-first]] for the witness; the remark on the one-variable version
+    uses [[tech.check-on-generators]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witness; the remark on the one-variable version
+    uses [[tech.check-on-generators]].'
+references:
+- grp.free.associativity-on-generators
+- grp.homs.determined-on-generators
+- grp.homs.false-maps-agreeing-on-generators
+- tech.check-on-generators
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witness; the remark on the one-variable version uses
+    [[tech.check-on-generators]].'
+  related_uses:
+  - '[[grp.free.associativity-on-generators]] needs the one-variable form for the same reason; [[grp.homs.false-maps-agreeing-on-generators]]
+    is a false neighbour of [[grp.homs.determined-on-generators]] in which two maps agree on a generating
+    set and differ, because one of them is not a homomorphism.'

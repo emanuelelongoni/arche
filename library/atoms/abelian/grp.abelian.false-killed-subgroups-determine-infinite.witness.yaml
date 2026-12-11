@@ -1,0 +1,16 @@
+id: grp.abelian.false-killed-subgroups-determine-infinite.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  Write the groups additively. In $\mathbb{Z}$ and in $\mathbb{Z} \times \mathbb{Z}$ the only element of finite order is $0$, so every $G[n]$ is $\lbrace 0 \rbrace$. They are not isomorphic: an isomorphism $\mathbb{Z} \to \mathbb{Z} \times \mathbb{Z}$ would carry $2\mathbb{Z}$ onto $2(\mathbb{Z} \times \mathbb{Z})$ and so give a bijection between the quotients, which have $2$ and $4$ elements. Adding the indices of the subgroups of multiples does not rescue the statement: $\mathbb{Q}$ and $\mathbb{Q} \times \mathbb{Q}$ have every $G[n] = \lbrace 0 \rbrace$ and every $nG = G$, since $x = n \cdot (x / n)$. They are not isomorphic: any two elements $x = a/b$ and $y = c/d$ of $\mathbb{Q}$ satisfy a relation $mx + m'y = 0$ with integers $m, m'$ not both $0$: if one of $x, y$ is $0$, put coefficient $1$ on it and $0$ on the other; if neither is, then $a, c \ne 0$ and $m = bc$, $m' = -ad$ give $ac - ac = 0$. But $m(1, 0) + m'(0, 1) = (m, m')$ is $0$ only when $m = m' = 0$; an isomorphism would carry relations to relations.
+
+  *Where the argument fails.* The first step of the proof of the criterion that fails is (c) implies (d): it takes $n = |G|$ and uses $g^{|G|} = e$, from Lagrange's theorem, to recover the order from the counts, and for an infinite group there is no such $n$. The next step, (d) implies (b), uses a primary cyclic decomposition: finitely many factors, each of finite order. $\mathbb{Z}$ is cyclic of infinite order, which no $G[n]$ detects, and $\mathbb{Q}$ is not a direct product of cyclic groups at all ([[grp.abelian.q-not-sum-of-cyclics]]). For finitely generated abelian groups the rank must be added to the counts ([[grp.abelian.finitely-generated-invariants-unique]]).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 391
+  last: 399
+refutes: grp.abelian.false-killed-subgroups-determine-infinite
+references:
+- grp.abelian.finitely-generated-invariants-unique
+- grp.abelian.q-not-sum-of-cyclics

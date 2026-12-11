@@ -1,0 +1,29 @@
+id: x.grp.cosets.normal-subgroups.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $a = ae \in aH = Hb$, so the right cosets $Hb$ and $Ha$ both contain $a$; two right cosets with a common element are equal ([[grp.cosets.coset]]), so $Hb = Ha$, and $aH = Hb = Ha$. No normality is assumed: the point is that a left coset can only coincide with the right coset through its own representative.
+
+  (b) If $H \trianglelefteq G$, then $gH = Hg$ for every $g$ (condition 3 of [[grp.cosets.normal-subgroup]]), so the two families of sets are the same. Conversely, if the two partitions are equal, every left coset is a member of the right partition, that is, a right coset; that is condition 4, so $H$ is normal. By (a), each left coset $aH$ is then the right coset $Ha$ in particular.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 657
+  last: 675
+solves: x.grp.cosets.normal-subgroups.11
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.coset
+- grp.cosets.left-right-bijection
+- grp.cosets.normal-subgroup
+- grp.cosets.normal-subgroup.proof-cycle-of-implications
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The same step is line C of Exercise 5 and the step $4 \Rightarrow 3$ of [[grp.cosets.normal-subgroup.proof-cycle-of-implications]].
+    For a subgroup that is not normal, the number of right cosets still equals the number of left cosets,
+    by inversion ([[grp.cosets.left-right-bijection]]), even though the partitions differ.

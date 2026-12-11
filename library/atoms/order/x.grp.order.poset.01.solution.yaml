@@ -1,0 +1,42 @@
+id: x.grp.order.poset.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a), (c), (f), (g), (h) are partial orders; of these only (h) is total. (b) and (e) are reflexive and transitive but not antisymmetric. (d) is reflexive and antisymmetric but not transitive.
+
+  (a) A partial order: [[grp.order.eg-number-orders]].
+
+  (b) Reflexive and transitive by the same arguments; not antisymmetric, since $1 \mid -1$, $-1 \mid 1$ and $1 \ne -1$.
+
+  (c) Inclusion of sets is reflexive, antisymmetric (two sets each inside the other have the same elements) and transitive, and the subgroups are a set of sets.
+
+  (d) Reflexive ($K \trianglelefteq K$) and antisymmetric (if $H \trianglelefteq K$ and $K \trianglelefteq H$ then $H \subseteq K \subseteq H$). Not transitive: $\langle s \rangle \trianglelefteq \lbrace e, r^2, s, r^2 s \rbrace \trianglelefteq D_4$ but $\langle s \rangle$ is not normal in $D_4$ ([[grp.order.false-normal-in-is-an-order]]).
+
+  (e) Reflexive and transitive because $\le$ on numbers is. Not antisymmetric: if $C_6 = \langle a \rangle$, then $a$ and $a^5$ are distinct and both have order $6$.
+
+  (f) A partial order. Reflexive: each block lies in itself. Transitive: if a block $B$ of $\pi$ lies in a block $C$ of $\sigma$, which lies in a block $D$ of $\tau$, then $B \subseteq D$. Antisymmetric: let each refine the other, and let $B$ be a block of $\pi$. Then $B \subseteq C$ for a block $C$ of $\sigma$, and $C \subseteq B'$ for a block $B'$ of $\pi$. Blocks of a partition are non-empty and pairwise disjoint ([[grp.order.partition]]), so $B \subseteq B'$ forces $B = B'$, hence $B = C$. So every block of $\pi$ is a block of $\sigma$, and in the same way every block of $\sigma$ is a block of $\pi$.
+
+  (g) A partial order, since each axiom holds in each coordinate. Not total: $(0, 1)$ and $(1, 0)$ are incomparable.
+
+  (h) A partial order and total. Reflexive: $a = a$ and $b \le b$. Antisymmetric: if $(a, b) \le (c, d)$ and $(c, d) \le (a, b)$, then $a \le c \le a$, so $a = c$, and then $b \le d \le b$. Transitive: if $(a, b) \le (c, d) \le (e, f)$, then $a \le c \le e$; if $a < e$ we are done, and otherwise $a = c = e$ and $b \le d \le f$. Total: if $a \ne c$ one of $a < c$, $c < a$ holds; if $a = c$, one of $b \le d$, $d \le b$ holds.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 489
+  last: 527
+solves: x.grp.order.poset.01
+techniques: []
+references:
+- grp.order.eg-number-orders
+- grp.order.equivalence-and-partition
+- grp.order.false-normal-in-is-an-order
+- grp.order.order-isomorphism
+- grp.order.partition
+annotations:
+  technique_note:
+  - None from the registry. Each part checks the three axioms from their definitions, and each failure
+    is shown by a pair or triple of elements.
+  related_uses:
+  - The lexicographic order is the one used to list permutations and words; the product order on pairs
+    of exponents describes the divisors of $p^a q^b$ ([[grp.order.order-isomorphism]]). Refinement of
+    partitions is inclusion of equivalence relations ([[grp.order.equivalence-and-partition]]).

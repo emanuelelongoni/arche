@@ -1,0 +1,53 @@
+id: grp.actions.transporter-is-coset.proof-translate-back
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the lemma.**
+
+  *Idea.* An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
+
+  Let $g \in G$. Acting by $h^{-1}$ on both sides of the equation $g \cdot x = h \cdot x$ gives $(h^{-1} g) \cdot x = (h^{-1} h) \cdot x = x$; acting by $h$ on both sides of $(h^{-1} g) \cdot x = x$ gives back $g \cdot x = h \cdot x$. So
+
+  $$g \cdot x = h \cdot x \iff (h^{-1} g) \cdot x = x \iff h^{-1} g \in G_x \iff g \in h G_x .$$
+
+  The last step holds because $h^{-1} g = k$ with $k \in G_x$ is the same as $g = hk$ with $k \in G_x$. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 164
+  last: 177
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]].'
+references:
+- grp.actions.action
+- grp.actions.stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.stabiliser]].'
+  packaging:
+  - Direct; a chain of equivalences.
+proves: grp.actions.transporter-is-coset
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Uses the action law in both directions.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Membership says that the element fixes x.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The target expresses the answer as a left coset.
+steps:
+- id: undo
+  technique: tech.undo-one-solution
+  inputs:
+  - h·x = y
+  - g·x = y
+  output: h⁻¹g ∈ Gₓ
+- id: recover
+  after:
+  - undo
+  output: g ∈ hGₓ, with the reverse implication by acting with h

@@ -1,0 +1,30 @@
+id: x.grp.cosets.index-two.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) A subgroup of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), so it would be the whole group, whose index is $1$.
+
+  (b) In a group of odd order, every element $g$ has odd order $2m + 1$ by Lagrange's theorem, and $g = g^{2m+2} = (g^{m+1})^2$. (For a finite group of odd order Lagrange's theorem gives the conclusion directly as well: $2$ does not divide $|G|$.) In $SO_2$, the rotation through $\theta$ is the square of the rotation through $\theta/2$. In $\mathbb{R}$, $x = x/2 + x/2$.
+
+  (c) $A_4$ has no subgroup of index $2$ ([[grp.cosets.false-even-order-has-index-two]]). But $(1\,2)(3\,4)$ is not a square in $A_4$: the square of $e$ is $e$, the square of a $3$-cycle is a $3$-cycle, and the square of a product of two disjoint transpositions is $e$. So the squares of $A_4$ are $e$ and the eight $3$-cycles, and the three products of two transpositions are not among them. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 744
+  last: 763
+solves: x.grp.cosets.index-two.13
+techniques: []
+references:
+- grp.cosets.eg-every-element-a-square
+- grp.cosets.false-even-order-has-index-two
+- grp.cosets.index-two-contains-squares
+- grp.foundations.false-squares-form-subgroup
+- x.grp.cosets.index.10
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies the theorem on squares, and (b) and (c) compute squares in
+    each group.
+  related_uses:
+  - '[[grp.cosets.eg-every-element-a-square]] is (a) for $\mathbb{C}^\times$, and [[x.grp.cosets.index.10]]
+    for $\mathbb{Q}$. The exact condition is in Exercise 20: a finite group has a subgroup of index $2$
+    exactly when its squares do not generate it. That the squares need not form a subgroup is [[grp.foundations.false-squares-form-subgroup]].'

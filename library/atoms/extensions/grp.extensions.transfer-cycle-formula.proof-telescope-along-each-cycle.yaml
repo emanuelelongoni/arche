@@ -1,0 +1,36 @@
+id: grp.extensions.transfer-cycle-formula.proof-telescope-along-each-cycle
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the cycle formula: the factors telescope along each cycle.**
+
+  *Idea.* Along one cycle of $g$, the factors $h_i$ chain together: multiplying them in the right order gives exactly the conjugate of $g^{n_j}$ by the transversal member at the start of the cycle.
+
+  Fix a left transversal $t_1, \dots, t_n$. The cycles of the permutation $i \mapsto g(i)$ of part 1 of [[grp.extensions.transfer]] partition $\lbrace 1, \dots, n \rbrace$, which gives part 1 of the cycle formula. Take one cycle, of length $m = n_j$, and write it $i_0, i_1, \dots, i_{m-1}$ with $i_{k+1} = g(i_k)$ and $g(i_{m-1}) = i_0$. We show by induction on $k$, for $0 \le k \le m$, that
+
+  $$g^k\, t_{i_0} = t_{i_k}\, h_{i_{k-1}} h_{i_{k-2}} \cdots h_{i_0}, \qquad \text{with } i_m = i_0 .$$
+
+  For $k = 0$ both sides are $t_{i_0}$ (the product is empty). If it holds for $k < m$, multiply on the left by $g$ and use $g t_{i_k} = t_{i_{k+1}} h_{i_k}$: $g^{k+1} t_{i_0} = t_{i_{k+1}} h_{i_k} h_{i_{k-1}} \cdots h_{i_0}$. At $k = m$ this reads $g^m t_{i_0} = t_{i_0} h_{i_{m-1}} \cdots h_{i_0}$, so
+
+  $$t_{i_0}^{-1}\, g^{m}\, t_{i_0} = h_{i_{m-1}} \cdots h_{i_1} h_{i_0} \in H .$$
+
+  A cycle is the same whichever of its members is listed first, so we may choose $i_0$ with $t_{i_0} H = x_j H$, the coset of the given element $x_j$. Then $x_j = t_{i_0} k$ with $k \in H$, so $x_j^{-1} g^m x_j = k^{-1} (t_{i_0}^{-1} g^m t_{i_0}) k$ lies in $H$, which is part 2, and it lies in the same coset of $H'$ as $t_{i_0}^{-1} g^m t_{i_0}$ because $H/H'$ is abelian. Multiplying over the cycles, and reordering in $H/H'$, the product of all the factors $h_1 \cdots h_n H'$ is the product over the cycles of $x_j^{-1} g^{n_j} x_j H'$. That is part 3. $\blacksquare$
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 218
+  last: 235
+cited_uses:
+- atom: grp.extensions.transfer
+  citation: '[[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.extensions.transfer-cycle-formula
+references:
+- grp.extensions.transfer
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct, with an induction on the position in a cycle.

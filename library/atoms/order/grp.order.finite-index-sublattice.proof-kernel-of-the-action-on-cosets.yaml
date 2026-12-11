@@ -1,0 +1,43 @@
+id: grp.order.finite-index-sublattice.proof-kernel-of-the-action-on-cosets
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 4.**
+
+  *Idea.* $G$ permutes the $n$ left cosets of $H$; the kernel of this action is a normal subgroup inside $H$, and the quotient by it embeds in $S_n$.
+
+  Let $\Omega$ be the set of left cosets of $H$, with $|\Omega| = n$. $G$ acts on $\Omega$ by $g \cdot xH = gxH$ ([[grp.actions.coset-action]]), which gives a homomorphism $\rho \colon G \to \operatorname{Sym}(\Omega)$, and $\operatorname{Sym}(\Omega) \cong S_n$. Let $K = \ker \rho$, a normal subgroup of $G$.
+
+  $g$ fixes the coset $xH$ exactly when $gxH = xH$, that is $x^{-1}gx \in H$, that is $g \in xHx^{-1}$. So $g \in K$ exactly when $g$ lies in every $xHx^{-1}$: $K = \operatorname{core}_G(H)$. In particular $K \le H$, taking $x = e$.
+
+  By the first isomorphism theorem $G/K \cong \rho(G)$ ([[grp.homs.first-isomorphism]]), a subgroup of a group of order $n!$; by Lagrange's theorem $[G:K] = |\rho(G)|$ divides $n!$. And $n \mid [G:K]$ by statement 1, since $K \le H$.
+
+
+
+  *Comparing the proofs.* Proof A uses only index arithmetic: the normaliser bounds the number of conjugates, and the intersection of two subgroups of finite index has finite index. It shows that the core is a *finite* intersection, which is the point: the family of conjugates is finite even when $G$ is not. Proof B turns the same intersection into a kernel and gets the sharper divisibility $[G : \operatorname{core}_G(H)] \mid n!$, which is what group theory uses to find normal subgroups ([[grp.actions.n-factorial]]). Proof B generalises to any action of $G$ on a finite set: the kernel always has index dividing the factorial of the size of the set.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 269
+  last: 285
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.order.finite-index-sublattice
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct.

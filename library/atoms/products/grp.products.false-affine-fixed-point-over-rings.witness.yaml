@@ -1,0 +1,14 @@
+id: grp.products.false-affine-fixed-point-over-rings.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $n = 4$: the map $x \mapsto 3x + 1$ has no fixed point, and $x \mapsto 3x$ has two, $0$ and $2$.
+
+  *The step that fails.* "Divide $(1 - a)x = b$ by $1 - a$". In $\mathbb{Z}/4$, $1 - 3 = 2$ is not zero but has no inverse. The equation $2x = b$ has no solution for $b = 1$ and two solutions for $b = 0$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 656
+  last: 664
+refutes: grp.products.false-affine-fixed-point-over-rings
+references: []

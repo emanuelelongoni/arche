@@ -1,0 +1,30 @@
+id: x.grp.actions.colourings.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** For $k = 2$: $n = 6$, with black beads $0, 1, 3$. For $k = 3$: $n = 3$, with beads coloured $1, 2, 3$ in order.
+
+  *Reduction to counting.* The symmetries of the beads are the rotations $r^j$ and the reflections $s_a$, and $s_a = r^a s_0$, since both send bead $i$ to $a - i$. So the colourings reached from a colouring $f$ by all the symmetries are those of the form $r^j \cdot f$ or $r^a \cdot (s_0 \cdot f)$: the bracelet of $f$ is the union of the necklace $C_n \cdot f$ and the necklace $C_n \cdot (s_0 \cdot f)$ of its mirror image. The mirror necklace does not depend on which colouring of the necklace is chosen: $s_0 r^j = r^{-j} s_0$, since both send $i$ to $-i - j$, so $s_0 \cdot (r^j \cdot f) = r^{-j} \cdot (s_0 \cdot f)$ lies in the same necklace as $s_0 \cdot f$. Two necklaces are orbits of $C_n$, so they are equal or disjoint ([[grp.actions.orbits-partition]]). So each bracelet contains one necklace, if the necklace equals its mirror image, or two. So the number of bracelets equals the number of necklaces exactly when every necklace equals its mirror image, and otherwise the difference $N - B$ is the number of pairs of distinct mirror images.
+
+  *$k = 2$.* For $n = 1, 2$ the rotations and reflections act on the beads in the same way, and for $n = 3, 4, 5$ the counts are $4, 6, 8$ for both ([[grp.actions.eg-necklace-table]]). So no necklace with $n \le 5$ beads differs from its mirror image. For $n = 6$ the counts are $14$ and $13$. The necklace with black beads $0, 1, 3$ has gaps of white beads $0, 1, 2$ in that order round the circle; its mirror image reads them in the order $2, 1, 0$, that is $0, 2, 1$ from the same starting gap, and a rotation keeps the cyclic order of the gaps. So no rotation carries one to the other.
+
+  *$k = 3$.* For $n = 1, 2$ there is nothing to find, as above. For $n = 3$, the necklace $1, 2, 3$ has the colours in increasing order going round in one direction; its mirror image has them in increasing order going round in the other, and a rotation preserves the direction. The counts confirm it: $11$ necklaces and $10$ bracelets.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 650
+  last: 669
+solves: x.grp.actions.colourings.10
+techniques: []
+references:
+- grp.actions.eg-necklace-table
+- grp.actions.eg-tetrahedron
+- grp.actions.orbits-partition
+- x.grp.actions.colourings.15
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the first difference off the tables of the two formulas,
+    after a short argument that the counts differ exactly when a necklace differs from its mirror image.
+  related_uses:
+  - '[[grp.actions.eg-tetrahedron]], where mirror images first appear at $k = 4$; [[x.grp.actions.colourings.15]]
+    continues the question for longer necklaces.'

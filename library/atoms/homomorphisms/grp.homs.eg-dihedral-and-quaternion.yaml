@@ -1,0 +1,17 @@
+id: grp.homs.eg-dihedral-and-quaternion
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (normal subgroups that automorphisms permute).**
+
+  *In $D_4$.* The automorphism $\tau$ of [[grp.homs.eg-aut-of-d4]], with $\tau(r) = r$ and $\tau(s) = rs$, sends $r^a s^\varepsilon$ to $r^{a + \varepsilon} s^\varepsilon$. So $\tau(r^2) = r^2$, $\tau(s) = rs$, $\tau(r^2 s) = r^3 s$: it carries $K_1$ onto $K_2$, and in the same way $K_2$ onto $K_1$ (since $\tau(rs) = r^2 s$ and $\tau(r^3 s) = s$). Both $K_1$ and $K_2$ have index $2$, so both are normal, and neither is characteristic. The subgroup $\langle r \rangle$, the third of order $4$, is fixed by $\tau$ and by every automorphism.
+
+  *In $Q_8$.* The elements $j$ and $k$ generate $Q_8$ and satisfy $j^4 = 1$, $k^2 = j^2 = -1$ and $k j k^{-1} = j^{-1}$ (indeed $k j k^{-1} = -k j k = -(-i) k = i k = -j$). By [[grp.homs.eg-quaternion-by-conditions]] there is an isomorphism from $Q_8$ to itself sending $i \mapsto j$ and $j \mapsto k$; it sends $k = ij$ to $jk = i$. So it permutes $\langle i \rangle \to \langle j \rangle \to \langle k \rangle \to \langle i \rangle$. All three subgroups are normal (each has index $2$), and none is characteristic. $\operatorname{Aut}(Q_8)$ has $24$ elements; the script checks this by listing them.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 424
+  last: 430
+references:
+- grp.homs.eg-aut-of-d4
+- grp.homs.eg-quaternion-by-conditions

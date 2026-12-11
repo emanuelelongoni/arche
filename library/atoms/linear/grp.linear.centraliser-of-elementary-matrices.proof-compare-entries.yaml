@@ -1,0 +1,31 @@
+id: grp.linear.centraliser-of-elementary-matrices.proof-compare-entries
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the lemma.**
+
+  *Idea.* Commuting with $I + e_{ij}$ is commuting with $e_{ij}$, and the two products $A e_{ij}$ and $e_{ij} A$ copy one column and one row of $A$ into different places; comparing them kills a column, a row, and makes two diagonal entries equal.
+
+  Let $A = (a_{kl})$ and fix $i \ne j$. Since $A E_{ij}(1) = A + A e_{ij}$ and $E_{ij}(1) A = A + e_{ij} A$, the matrix $A$ commutes with $E_{ij}(1)$ exactly when $A e_{ij} = e_{ij} A$. By the rule for matrix products, the entry of $A e_{ij}$ in position $(k, l)$ is $a_{ki}$ if $l = j$ and $0$ otherwise, and the entry of $e_{ij} A$ in position $(k, l)$ is $a_{jl}$ if $k = i$ and $0$ otherwise. Comparing:
+
+  - in position $(k, j)$ with $k \ne i$: $a_{ki} = 0$;
+  - in position $(i, l)$ with $l \ne j$: $0 = a_{jl}$;
+  - in position $(i, j)$: $a_{ii} = a_{jj}$;
+  - every other position holds $0$ in both.
+
+  Now let $k \ne l$. Choose $i = l$ and any $j \ne i$ (possible since $n \ge 2$); the first item gives $a_{kl} = 0$. So every off-diagonal entry of $A$ vanishes. The third item, for every pair $i \ne j$, makes all diagonal entries equal, say to $a$. So $A = aI$.
+
+  For the consequence: each $E_{ij}(1)$ is triangular with every diagonal entry $1$, so its determinant is $1$ and it lies in $SL_n(F)$. A matrix commuting with every element of $SL_n(F)$ commutes in particular with every $E_{ij}(1)$, so it is scalar. Conversely $(aI)g = ag = g(aI)$ for every matrix $g$. $\blacksquare$
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 169
+  last: 187
+cited_uses: []
+legacy_target: grp.linear.centraliser-of-elementary-matrices
+references: []
+annotations:
+  uses_note:
+  - Matrix multiplication; the determinant of a triangular matrix.
+  packaging:
+  - 'Direct: a comparison of entries.'

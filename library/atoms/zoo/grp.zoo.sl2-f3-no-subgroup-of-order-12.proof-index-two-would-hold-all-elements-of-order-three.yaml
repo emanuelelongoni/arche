@@ -1,0 +1,31 @@
+id: grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-index-two-would-hold-all-elements-of-order-three
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A: a subgroup of index $2$ would contain too many squares.**
+
+  *Idea.* A subgroup of index $2$ contains every square. In $SL_2(\mathbb{F}_3)$ every element of order $3$ is a square, and so is $-I$; together with their products this is already more than twelve elements.
+
+  Suppose $H \le G = SL_2(\mathbb{F}_3)$ has order $12$, so index $2$. By [[grp.zoo.index-two-subgroup-contains-squares]], $H$ contains $g^2$ for every $g \in G$. If $x$ has order $3$ then $x = x^4 = (x^2)^2$ is a square, so $H$ contains all eight elements of order $3$. Also $a^2 = -I$, so $-I \in H$. Then $H$ contains $-x$ for each of the eight elements $x$ of order $3$, and these are the eight elements of order $6$ (the data sheet: the elements of trace $1$ other than $-I$ are the negatives of those of trace $-1$ other than $I$). So $H$ has at least $1 + 1 + 8 + 8 = 18 > 12$ elements, a contradiction. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 399
+  last: 408
+cited_uses:
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element
+    counts only).'
+- atom: grp.zoo.sl2-f3-data-sheet
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element
+    counts only).'
+references:
+- grp.zoo.index-two-subgroup-contains-squares
+- grp.zoo.sl2-f3-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts
+    only).'
+  packaging:
+  - Contradiction.
+proves: grp.zoo.sl2-f3-no-subgroup-of-order-12

@@ -1,0 +1,35 @@
+id: grp.series.composition-series-exists.proof-take-a-series-of-greatest-length
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of existence: take a longest series.**
+
+  *Idea.* In a finite group a series without repeated terms is short, so there is a longest one; and a longest one cannot be refined, so it is a composition series.
+
+  *The length bound.* Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a chain of subgroups of $G$ without repeated terms; it need not be subnormal. Each index $[G_i : G_{i+1}]$ is at least $2$, because $G_{i+1} \ne G_i$. By Lagrange's theorem [[grp.cosets.lagrange]], $|G_i| = [G_i : G_{i+1}]\,|G_{i+1}|$ for each $i$, so, multiplying these equations (or applying [[grp.cosets.index-multiplicative]] along the chain), $|G| = [G_0 : G_1] \cdots [G_{n-1} : G_n] \cdot |G_n|$, with $|G_n| = 1$. So $|G| \ge 2^n$, that is, $n \le \log_2 |G|$.
+
+  *A longest series.* The subnormal series of $G$ without repeated terms form a non-empty family: it contains $G > 1$ if $G$ is not trivial, and the series $G$ of length $0$ if it is. Their lengths are bounded by $\log_2 |G|$, so the family has a member $S$ of greatest length.
+
+  *It cannot be refined.* Suppose $S$ had a proper refinement $T$ that is a subnormal series. Delete repeated terms from $T$, keeping one term from each run of equal consecutive terms. The result $T'$ is still a subnormal series, since if $K_j = K_{j+1}$ then $K_{j+2} \trianglelefteq K_{j+1} = K_j$. It has no repeated terms, it still contains every term of $S$, and it also contains the term of $T$ that is not a term of $S$. So $T'$ is longer than $S$, against the choice of $S$. Hence $S$ has no proper subnormal refinement, and by [[grp.series.composition-iff-unrefinable]] it is a composition series. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 267
+  last: 286
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.series.composition-iff-unrefinable]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.series.composition-iff-unrefinable]].'
+- atom: grp.series.composition-iff-unrefinable
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.series.composition-iff-unrefinable]].'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.series.composition-iff-unrefinable
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.series.composition-iff-unrefinable]].'
+  packaging:
+  - An extremal choice; contradiction.
+proves: grp.series.composition-series-exists

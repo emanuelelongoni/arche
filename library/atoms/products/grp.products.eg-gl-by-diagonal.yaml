@@ -1,0 +1,19 @@
+id: grp.products.eg-gl-by-diagonal
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (general and special linear groups).** Let $F$ be a field and $n \ge 1$. $SL_n(F)$ is the kernel of the determinant, so it is normal in $GL_n(F)$ ([[grp.linear.sl-normal-in-gl]]). Let $D$ be the set of diagonal matrices $d_a = \operatorname{diag}(a, 1, \dots, 1)$ with $a \in F^\ast$; it is a subgroup isomorphic to $F^\ast$, since $d_a d_b = d_{ab}$. As $\det d_a = a$, $D \cap SL_n(F) = \lbrace I \rbrace$; and every $A \in GL_n(F)$ is $(A\, d_{\det A}^{-1})\, d_{\det A}$ with $\det(A\, d_{\det A}^{-1}) = 1$. So
+
+  $$GL_n(F) = SL_n(F) \rtimes D \cong SL_n(F) \rtimes F^\ast ,$$
+
+  the second by relabelling $D$ as $F^\ast$ through $d_a \mapsto a$ ([[grp.products.semidirect-relabel-factors]]).
+
+  The action of $d_a$ on $X \in SL_n(F)$ is $d_a X d_a^{-1}$: the first row of $X$ is multiplied by $a$ and then the first column by $a^{-1}$, so the corner entry is unchanged. Whether $SL_n(F)$ has some other complement that is normal is settled in Exercise 9.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 471
+  last: 479
+references:
+- grp.linear.sl-normal-in-gl
+- grp.products.semidirect-relabel-factors

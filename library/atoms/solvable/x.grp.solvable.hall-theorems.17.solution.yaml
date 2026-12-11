@@ -1,0 +1,48 @@
+id: x.grp.solvable.hall-theorems.17.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** e, i, c, h, f, k, a, d, j. Lines b and g do not belong.
+
+  Line e starts the induction, i applies it to $G/M$, and c reduces to $KM \le L$. Then come the three cases: h ($p \in \pi$), f ($p \notin \pi$, $L \ne G$), and k ($p \notin \pi$, $L = G$), with k followed by its argument for $K$: a, then d and j for the two sub-cases. The order is forced: c needs the $L$ of i; f opens with "Otherwise", which answers the condition of h; k opens with "Still with $p \notin \pi$", so it follows f; a needs the $H$ of k and $MH = G$; d and j need the $J$ of a; and j opens with "Otherwise", which answers the condition of d. Line b is false: when $p \notin \pi$, a Hall $\pi$-subgroup meets $M$ only in $e$. Line g is false: two complements of $M$ with the same product need not be equal (Exercise 11).
+
+  *Why $(\star)$ is the right statement.* Existence is part of it. Conjugacy: if $K$ is another Hall $\pi$-subgroup, it lies in a conjugate of $H$ of the same order, so it equals that conjugate. Containment: every $\pi$-subgroup lies in a conjugate of $H$, which is a Hall $\pi$-subgroup. Existence alone could be proved by this induction, but line d needs more than existence for the smaller group $J$: it needs that the two Hall $\pi$-subgroups $K$ and $H \cap J$ of $J$ are conjugate. So the statement carried through the induction must contain conjugacy, and the form $(\star)$ carries conjugacy and containment together. In [[grp.solvable.hall-containment.proof-conjugate-inside-km]] the same step is done by quoting Hall's theorem, proved beforehand.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 851
+  last: 884
+solves: x.grp.solvable.hall-theorems.17
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.strengthen-the-statement-to-induct]]: existence is strengthened to $(\star)$ so that
+    the hypothesis for $J$ is strong enough; [[tech.induct-on-the-order]] and [[tech.take-a-minimal-normal-subgroup]]
+    for the frame; [[tech.apply-dedekind-modular-law]] in line a.'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.strengthen-the-statement-to-induct]]: existence is strengthened to $(\star)$ so that
+    the hypothesis for $J$ is strong enough; [[tech.induct-on-the-order]] and [[tech.take-a-minimal-normal-subgroup]]
+    for the frame; [[tech.apply-dedekind-modular-law]] in line a.'
+- atom: tech.strengthen-the-statement-to-induct
+  citation: '[[tech.strengthen-the-statement-to-induct]]: existence is strengthened to $(\star)$ so that
+    the hypothesis for $J$ is strong enough; [[tech.induct-on-the-order]] and [[tech.take-a-minimal-normal-subgroup]]
+    for the frame; [[tech.apply-dedekind-modular-law]] in line a.'
+- atom: tech.take-a-minimal-normal-subgroup
+  citation: '[[tech.strengthen-the-statement-to-induct]]: existence is strengthened to $(\star)$ so that
+    the hypothesis for $J$ is strong enough; [[tech.induct-on-the-order]] and [[tech.take-a-minimal-normal-subgroup]]
+    for the frame; [[tech.apply-dedekind-modular-law]] in line a.'
+references:
+- grp.cosets.dedekind-law
+- grp.solvable.hall-containment.proof-conjugate-inside-km
+- grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus
+- tech.apply-dedekind-modular-law
+- tech.induct-on-the-order
+- tech.strengthen-the-statement-to-induct
+- tech.take-a-minimal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.strengthen-the-statement-to-induct]]: existence is strengthened to $(\star)$ so that the hypothesis
+    for $J$ is strong enough; [[tech.induct-on-the-order]] and [[tech.take-a-minimal-normal-subgroup]]
+    for the frame; [[tech.apply-dedekind-modular-law]] in line a.'
+  related_uses:
+  - '[[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus]]; [[grp.solvable.hall-containment.proof-conjugate-inside-km]];
+    [[grp.cosets.dedekind-law]].'

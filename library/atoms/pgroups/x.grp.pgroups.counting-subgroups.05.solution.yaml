@@ -1,0 +1,29 @@
+id: x.grp.pgroups.counting-subgroups.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  The map $x \mapsto x^{-1}$ from $G$ to $G$ is its own inverse. So $G$ splits into the sets $\lbrace x, x^{-1} \rbrace$: those with $x \ne x^{-1}$ have two elements, and those with $x = x^{-1}$ have one. An element with $x = x^{-1}$ is exactly a solution of $x^2 = e$. Hence $|G| = 2a + b$, where $a$ is the number of two-element sets and $b$ the number of solutions, and $b \equiv |G| \pmod 2$. $\blacksquare$
+
+  If $|G|$ is even, $b$ is even. The solutions are $e$ and the elements of order $2$, so there are $b - 1$ elements of order $2$, an odd number. A subgroup of order $2$ is $\lbrace e, t \rbrace$ with $t$ of order $2$, and different $t$ give different subgroups, so the number of subgroups of order $2$ is also $b - 1$, odd.
+
+  This is the case $p = 2$ of [[grp.pgroups.counting-elements-of-order-p]]. For $p = 2$ the rotation of pairs $(x_1, x_2)$ with $x_1 x_2 = e$ is the swap $(x, x^{-1}) \mapsto (x^{-1}, x)$, which is the pairing used here.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 483
+  last: 500
+solves: x.grp.pgroups.counting-subgroups.05
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.actions.cauchy
+- grp.pgroups.counting-elements-of-order-p
+- grp.zoo.dn-subgroup-count
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - The same pairing proves Cauchy's theorem for $p = 2$ ([[grp.actions.cauchy]]); [[grp.zoo.dn-subgroup-count]]
+    counts the involutions of $D_n$ directly.

@@ -1,0 +1,43 @@
+id: x.grp.cosets.normal-subgroups.20.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Let $K \le G$ with $|K| = |N|$.
+
+  *$NK$ is a subgroup.* For $n \in N$ and $k \in K$, [[grp.cosets.move-past-normal]] gives $kn = (k n k^{-1}) k \in NK$ and $nk = k (k^{-1} n k) \in KN$. So $KN \subseteq NK$ and $NK \subseteq KN$, that is $NK = KN$, and $NK$ is a subgroup by [[grp.cosets.product-is-subgroup]].
+
+  *Its index over $N$.* By the product formula ([[grp.cosets.product-formula]]), $|NK| = |N||K| / |N \cap K|$, so
+
+  $$[NK : N] = \frac{|NK|}{|N|} = \frac{|K|}{|N \cap K|} = [K : N \cap K] ,$$
+
+  using Lagrange's theorem in $NK$ and in $K$ ([[grp.cosets.lagrange]]). The right side divides $|K| = |N|$. The tower law for $N \le NK \le G$ ([[grp.cosets.index-multiplicative]]) gives $[G:N] = [G:NK]\,[NK:N]$, so $[NK : N]$ also divides $[G:N]$. A common divisor of two coprime numbers is $1$, so $[NK : N] = 1$, that is $NK = N$, and $K \subseteq NK = N$. Since $|K| = |N|$ and $N$ is finite, $K = N$. $\blacksquare$
+
+  So such an $N$ is a subgroup without rivals in the sense of [[grp.cosets.unique-subgroup-of-its-order-normal]], and it is even carried to itself by every automorphism of $G$. For instance $V_4$, of order $4$ and index $3$ in $A_4$, is the only subgroup of $A_4$ of order $4$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 843
+  last: 866
+solves: x.grp.cosets.normal-subgroups.20
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]], [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.multiply-by-a-normal-subgroup]], [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.cosets.move-past-normal
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.cosets.unique-subgroup-of-its-order-normal
+- grp.sylow.normal-iff-unique
+- tech.multiply-by-a-normal-subgroup
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - A normal Sylow subgroup is the case where $|N|$ is a prime power and the index is prime to it ([[grp.sylow.normal-iff-unique]]).
+    The squeeze between two coprime numbers is also [[grp.cosets.coprime-indices]].

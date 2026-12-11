@@ -1,0 +1,29 @@
+id: x.grp.homs.isomorphisms.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *First way.* For every integer $k$, $f(a)^k = f(a^k)$. Since $f(e) = e$ and $f$ is injective, $f(x) = e$ exactly when $x = e$. So $a^k = e$ if and only if $f(a)^k = e$: the two sets of exponents are equal, and the order of an element is the least positive member of its set, or infinite if the set is $\lbrace 0 \rbrace$ ([[grp.foundations.order-of-element]]). So the orders agree.
+
+  *Second way.* By part 2 of [[grp.homs.inverse-of-isomorphism]], $f$ is an isomorphism from $G$ onto the subgroup $f(G)$, so $a$ and $f(a)$ have the same order in $f(G)$ by [[grp.homs.isomorphism-invariants]]. The order of $f(a)$ is the same whether it is computed in $f(G)$ or in $H$, because the powers of $f(a)$ and the identity are the same in both.
+
+  *Surjective is not enough.* Reduction modulo $2$ from $(\mathbb{Z}, +)$ onto $\mathbb{Z}/2$ is a surjective homomorphism; $1 \in \mathbb{Z}$ has infinite order and its image has order $2$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 481
+  last: 498
+solves: x.grp.homs.isomorphisms.02
+techniques: []
+references:
+- grp.foundations.order-of-element
+- grp.homs.inverse-of-isomorphism
+- grp.homs.isomorphism-invariants
+- grp.permutations.cayley
+annotations:
+  technique_note:
+  - None from the registry. The first way rewrites the defining equation of the order through $f$; the
+    second reduces to the case of an isomorphism.
+  related_uses:
+  - The divisibility that survives for every homomorphism is Proof B of [[grp.homs.isomorphism-invariants]].
+    The same use of an embedding is made in [[grp.permutations.cayley]], where orders of elements are
+    read off from permutations.

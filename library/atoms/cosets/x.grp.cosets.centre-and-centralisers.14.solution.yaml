@@ -1,0 +1,32 @@
+id: x.grp.cosets.centre-and-centralisers.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Suppose $[G : Z(G)] = p$ with $p$ prime. Then $Z(G) \ne G$, so $G$ is not abelian and there is an element $x \notin Z(G)$. By part 3 of [[grp.cosets.centraliser-sandwich]],
+
+  $$Z(G) \subsetneq C_G(x) \subsetneq G .$$
+
+  By [[grp.cosets.index-multiplicative]], $p = [G : Z(G)] = [G : C_G(x)]\, [C_G(x) : Z(G)]$, and both factors are finite because the product is. Each factor is at least $2$, because each inclusion is strict and a subgroup of index $1$ is the whole group. So the prime $p$ is a product of two whole numbers each at least $2$, which is impossible. Nothing was assumed about $G$ being finite.
+
+  (b) The index is a positive whole number, so it is $1$, $2$ or $3$. By (a) it is not $2$ or $3$. So it is $1$: $Z(G) = G$ and $G$ is abelian.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 800
+  last: 819
+solves: x.grp.cosets.centre-and-centralisers.14
+techniques: []
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.centraliser-sandwich
+- grp.cosets.index-multiplicative
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.order-p-squared
+annotations:
+  technique_note:
+  - None from the registry. The solution factors the index along the chain of subgroups given by the sandwich.
+  related_uses:
+  - 'This is [[grp.cosets.central-quotient-not-prime]], proved in the next lesson by a different route:
+    if $G/Z(G)$ had prime order it would be cyclic, which forces $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+    Exercise 22 uses (a) for groups of order $p^3$, and [[grp.pgroups.order-p-squared]] uses it for groups
+    of order $p^2$.'

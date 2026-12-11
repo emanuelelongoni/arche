@@ -1,0 +1,14 @@
+id: grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $\mathrm{Dic}_3$: the subgroup $\langle a \rangle$ is cyclic of index $2$ and $bab^{-1} = a^{-1}$, but $\mathrm{Dic}_3$ has one element of order $2$ and $D_6$ has seven.
+
+  *Where the argument fails.* The description of $D_m$ needs the outside element to have order $2$, and the hypotheses do not give it. Since $\langle a \rangle$ has index $2$, it is normal with a quotient of order $2$, so $b^2$ lies in $\langle a \rangle$; as $b$ inverts every power of $a$, $b\,b^2\,b^{-1} = b^{-2}$. But $b$ also commutes with $b^2$, so $b^2 = b^{-2}$: the square $b^2$ is a power of $a$ of order $1$ or $2$. If $|a| = 2n$ is even, this gives $b^2 = e$ or $b^2 = a^n$; the first case is the dihedral group $D_{2n}$ and the second the dicyclic group $\mathrm{Dic}_n$. If $|a| = m$ is odd, the only such power is $e$, so $b$ has order $2$ and the group is $D_m$: the statement is true when the cyclic subgroup has odd order.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 451
+  last: 459
+refutes: grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral
+references: []

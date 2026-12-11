@@ -1,0 +1,30 @@
+id: x.grp.actions.cauchy.20.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $\rho \colon G \to \mathrm{Sym}(X)$ be the permutation representation of the action ([[grp.actions.permutation-representation]]), and let $H$ be its image, a subgroup of $\mathrm{Sym}(X)$. Numbering the points identifies $\mathrm{Sym}(X)$ with $S_p$, so $H$ is finite.
+
+  $H$ acts on $X$ by $\rho(g) \cdot x = g \cdot x$, with the same orbits as $G$, so $H$ is transitive. By [[grp.actions.orbit-stabiliser-finite-count]] the orbit size $p$ divides $|H|$. By Cauchy's theorem $H$ contains a permutation $\sigma$ of order $p$.
+
+  The order of $\sigma$ is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). Each cycle length divides $p$, so is $1$ or $p$, and since $\sigma \ne e$ some cycle has length $p$. That cycle uses all $p$ points, so $\sigma$ is a $p$-cycle. Any $g \in G$ with $\rho(g) = \sigma$ acts on $X$ as a $p$-cycle. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 896
+  last: 913
+solves: x.grp.actions.cauchy.20
+techniques: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.permutation-representation
+- grp.actions.transitive-action
+- grp.permutations.generators-of-sn
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The solution passes to the image of $G$ in $S_p$, applies the orbit–stabiliser
+    theorem and Cauchy's theorem to it, and reads off the cycle type.
+  related_uses:
+  - A transitive subgroup of $S_p$ that also contains a transposition is all of $S_p$, because a $p$-cycle
+    and a transposition generate $S_p$ ([[grp.permutations.generators-of-sn]]); this is how Galois groups
+    equal to $S_p$ are found. Transitive actions are the subject of [[grp.actions.transitive-action]].

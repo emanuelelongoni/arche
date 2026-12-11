@@ -1,0 +1,40 @@
+id: grp.order.normal-subgroup-lattice.proof-fixed-points-of-lattice-automorphisms
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 1 for sets of automorphisms closed under inverses, and of statement 2: fixed points of lattice automorphisms.**
+
+  *Idea.* An automorphism of $G$ moves subgroups around by an automorphism of the complete lattice $\operatorname{Sub}(G)$, and a lattice automorphism carries meets and joins to meets and joins. So whatever it fixes, it fixes the meet and the join of.
+
+  Let $A$ be a set of automorphisms of $G$, and call $H$ *$A$-fixed* if $\alpha(H) = H$ for every $\alpha \in A$. For $\alpha \in A$, the map $\alpha_\ast \colon H \mapsto \alpha(H)$ is an automorphism of the poset $\operatorname{Sub}(G)$, by statement 4 of [[grp.order.maps-induced-on-subgroups]]. By statement 1 of [[grp.order.isomorphism-invariants]], it carries the supremum of any set $\mathcal{S}$ of subgroups to the supremum of $\alpha_\ast(\mathcal{S}) = \lbrace \alpha(H) : H \in \mathcal{S} \rbrace$, and the infimum to the infimum. If every member of $\mathcal{S}$ is $A$-fixed, then $\alpha_\ast(\mathcal{S}) = \mathcal{S}$, so
+
+  $$\alpha\Bigl(\bigvee \mathcal{S}\Bigr) = \bigvee \alpha_\ast(\mathcal{S}) = \bigvee \mathcal{S}, \qquad \alpha\Bigl(\bigwedge \mathcal{S}\Bigr) = \bigwedge \mathcal{S} .$$
+
+  This holds for each $\alpha \in A$, so the $A$-fixed subgroups form a complete sublattice.
+
+  Statement 1 is about $A$-invariant subgroups, with $\alpha(H) \subseteq H$, and these are the $A$-fixed subgroups when $A$ is closed under inverses: if $\alpha(H) \subseteq H$ for every $\alpha \in A$, then applying this to $\alpha^{-1} \in A$ gives $\alpha^{-1}(H) \subseteq H$, that is $H \subseteq \alpha(H)$, as in the remark after the theorem. So the argument proves statement 1 for every set of automorphisms closed under inverses. Without that hypothesis the two notions differ: for $G = \mathbb{Q}$, written additively, and $A = \lbrace \alpha \rbrace$ with $\alpha(x) = 2x$, the subgroup $\mathbb{Z}$ is $A$-invariant, as $2\mathbb{Z} \subseteq \mathbb{Z}$, and not $A$-fixed. Statement 1 in general, for any set of endomorphisms, is Proof A, or the argument with pre-fixed points in the comparison below.
+
+  The inner automorphisms are closed under inverses, since $c_g^{-1} = c_{g^{-1}}$, so taking $A$ to be the inner automorphisms gives statement 2: $c_g(H) = H$ for every $g$ is normality. Taking $A = \operatorname{Aut}(G)$, which is closed under inverses, gives the characteristic subgroups in statement 4. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 336
+  last: 355
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.order.isomorphism-invariants
+  citation: '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.order.maps-induced-on-subgroups
+  citation: '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.order.normal-subgroup-lattice
+references:
+- grp.cosets.normal-subgroup
+- grp.order.isomorphism-invariants
+- grp.order.maps-induced-on-subgroups
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct; the property is transported along a lattice automorphism ([[tech.transport-structure-along-an-isomorphism]]).

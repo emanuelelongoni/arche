@@ -1,0 +1,30 @@
+id: x.grp.solvable.orders-and-symmetric-groups.08.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines X and Y do not belong.
+
+  The order is forced: A introduces $G$; B introduces $n_q$ and its three possible values; C excludes one of them, and D, which begins "remains to be excluded", excludes the last one and so comes after C; E draws the conclusion of C and D; F uses $Q$ from E.
+
+  X is false: for $p = 2$ every odd $q$ is $1$ modulo $2$, and in a group of order $100 = 2^2 \cdot 5^2$ the count allows $n_2 \in \lbrace 1, 5, 25 \rbrace$. Y is false: $Q$ and $G/Q$ abelian makes $G$ solvable, not abelian ($S_3$ is built from $A_3$ and $C_2$). In F, a group of order the square of a prime is abelian by [[grp.pgroups.order-p-squared]]. The excluded case $36 = 2^2 \cdot 3^2$ is Exercise 7.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 618
+  last: 644
+solves: x.grp.solvable.orders-and-symmetric-groups.08
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.pgroups.order-p-squared
+- grp.sylow.order-p2q
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - Exercise 3; [[grp.sylow.order-p2q]]; the pair of this lesson.

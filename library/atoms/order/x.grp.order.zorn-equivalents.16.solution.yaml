@@ -1,0 +1,37 @@
+id: x.grp.order.zorn-equivalents.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) true; (b) true; (c) false; (d) false; (e) true; (f) false.
+
+  (a) The induced order is total, and a non-empty subset of the subset is a non-empty subset of the whole, so it has a least element.
+
+  (b) Total: compare first entries, then second. Let $S$ be non-empty; the first entries of its elements form a non-empty subset of $V$ with a least element $v$; the $w$ with $(v, w) \in S$ form a non-empty subset of $W$ with a least element $w$. Every $(v', w') \in S$ has $v < v'$, or $v = v'$ and $w \le w'$; so $(v, w)$ is least.
+
+  (c) False: $\mathbb{N} \oplus \lbrace \infty \rbrace$ ([[grp.order.eg-well-orderings]]). In a subset of $\mathbb{N}$, each element $k$ has at most $k$ elements below it, finitely many; $\infty$ has infinitely many below it; and an order isomorphism ([[grp.order.order-isomorphism]]) carries the elements below $x$ bijectively onto the elements below its image.
+
+  (d) False: two incomparable elements $p, q$. The chains are $\lbrace p \rbrace$ and $\lbrace q \rbrace$, each with a supremum, and there is no greatest element. (With Zorn's lemma such a poset does have a maximal element; maximal is not greatest, [[grp.order.maximal-and-greatest]].)
+
+  (e) True. If $x$ is not greatest, then, the order being total, $\lbrace y : x < y \rbrace$ is non-empty; its least element $y_0$ covers $x$, because an element $z$ with $x < z < y_0$ would lie in the set below its least element.
+
+  (f) False: in $\mathbb{N} \oplus \lbrace \infty \rbrace$ the elements below $\infty$ are the natural numbers, which have no greatest element, so nothing is covered by $\infty$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 948
+  last: 980
+solves: x.grp.order.zorn-equivalents.16
+techniques: []
+references:
+- grp.order.bourbaki-witt
+- grp.order.eg-well-orderings
+- grp.order.every-set-a-group
+- grp.order.maximal-and-greatest
+- grp.order.order-isomorphism
+annotations:
+  technique_note:
+  - None from the registry. Each part is settled from the definition or by the witness $\mathbb{N} \oplus
+    \lbrace \infty \rbrace$ or a two-element antichain.
+  related_uses:
+  - Part (b) is used in the proof of statement 2 of [[grp.order.every-set-a-group]]; part (e) is the successor
+    of (O1) in Proof B of [[grp.order.bourbaki-witt]]; Exercise 1(d).

@@ -1,0 +1,23 @@
+id: x.grp.extensions.burnside-normal-complement.07
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  **Exercise 7.** The following argument claims that $A_4$ has a normal $2$-complement. Its conclusion is false. Find the one wrong step and say why it is wrong.
+
+  1. $P = V_4$ is an abelian Sylow $2$-subgroup of $A_4$, of index $n = 3$.
+  2. Since $P$ is abelian, the transfer is a homomorphism $V \colon A_4 \to P$.
+  3. For $x \in P$, the cycle formula gives $V(x) = \prod_j x_j^{-1} x^{n_j} x_j$, with $n_1 + \dots + n_r = 3$.
+  4. Each factor $x_j^{-1} x^{n_j} x_j$ lies in $P$ and is conjugate in $A_4$ to $x^{n_j} \in P$, so by the fusion lemma it equals $u x^{n_j} u^{-1}$ for some $u \in N_{A_4}(P)$.
+  5. Since $P$ is abelian, $u$ commutes with $x^{n_j}$, so each factor equals $x^{n_j}$.
+  6. Hence $V(x) = x^3 = x$ for $x \in P$, since $x^2 = e$; so $V$ maps $A_4$ onto $P$.
+  7. So $\ker V$ is a normal subgroup of order $12/4 = 3$, a normal $2$-complement.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 581
+  last: 608
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

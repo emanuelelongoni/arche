@@ -1,0 +1,18 @@
+id: grp.free.free-action-implies-free
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a group that acts freely on a tree is free).** Let a group $G$ act freely on a tree $\Gamma$, and let $D$ be a subtree that contains exactly one vertex of each orbit of $G$ on the vertices; one exists by [[grp.free.orbit-subtree]].
+
+  1. *(The translates tile the tree.)* The sets $g \cdot D = \lbrace g \cdot v : v \in D \rbrace$, $g \in G$, are subtrees; every vertex lies in exactly one of them; and $g \cdot D \ne h \cdot D$ for $g \ne h$.
+  2. *(Neighbours.)* Let $S$ be the set of $g \in G$, $g \ne e$, such that some edge has one end in $D$ and the other in $g \cdot D$. For each $g \in S$ there is exactly one such edge. If $g \in S$ then $g^{-1} \in S$, and $g^{-1} \ne g$.
+  3. *(A basis.)* Let $A \subseteq S$ contain exactly one element of each pair $\lbrace g, g^{-1} \rbrace$ with $g \in S$. Then $A$ is a free basis of $G$. In particular $G$ is free.
+
+  Where the hypotheses are used: that no element other than $e$ fixes a vertex gives statement 1; that $\Gamma$ has no cycle gives "exactly one edge" and the absence of relations; that no element other than $e$ maps an edge to itself gives $g^{-1} \ne g$. If $\Gamma$ is a single vertex, then $G$ is trivial, $S$ is empty and the basis is empty.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 185
+  last: 193
+references:
+- grp.free.orbit-subtree

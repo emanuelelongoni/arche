@@ -1,0 +1,36 @@
+id: x.grp.abelian.characters.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) By part 3 of [[grp.abelian.character]], the characters with $\chi^n = 1$ form the subgroup $X = (G^n)^\perp$. The elements on which all of them are $1$ form $X_\perp = ((G^n)^\perp)_\perp$, which is $G^n$ by part 3 of [[grp.abelian.annihilator-correspondence]].
+
+  (b) *Witness.* $G = C_2$ and $n = 4$. No character of $C_2$ has order $4$, since $\widehat{C_2}$ has order $2$, so the condition on the right holds for every $g$. But $G^4 = \lbrace e \rbrace$, so the generator of $C_2$ satisfies the condition and is not in $G^4$. The set of characters of order exactly $n$ is not a subgroup, and can be empty.
+
+  (c) The powers of $2$ modulo $13$ are $2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1$, so $2$ has order $12$ and generates the group. By (a) with $n = 2$, $10$ is a square exactly when every character with $\chi^2 = 1$ is $1$ at $10$. Those characters are the trivial one and $\varepsilon$ with $\varepsilon(2) = -1$, that is $\varepsilon(2^k) = (-1)^k$. Since $10 = 2^{10}$, $\varepsilon(10) = 1$. So $10$ is a square; indeed $6^2 = 36 \equiv 10$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 944
+  last: 967
+solves: x.grp.abelian.characters.14
+techniques:
+- atom: tech.pass-to-the-character-group
+  citation: '[[tech.pass-to-the-character-group]], [[tech.study-the-nth-power-map]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.pass-to-the-character-group]], [[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.annihilator-correspondence
+- grp.abelian.character
+- grp.abelian.power-and-torsion-subgroups
+- tech.pass-to-the-character-group
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.pass-to-the-character-group]], [[tech.study-the-nth-power-map]].'
+  related_uses:
+  - The character $\varepsilon$ in (c) is the Legendre symbol modulo $13$, and (a) with $n = 2$ is the
+    statement that a unit modulo a prime is a square exactly when its Legendre symbol is $1$. Describing
+    a subgroup as the common kernel of the characters trivial on it is [[grp.abelian.annihilator-correspondence]];
+    the subgroup $G^n$ and its index are studied in [[grp.abelian.power-and-torsion-subgroups]].

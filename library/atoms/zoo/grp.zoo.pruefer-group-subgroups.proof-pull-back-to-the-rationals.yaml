@@ -1,0 +1,29 @@
+id: grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of Part 2 of [[grp.zoo.pruefer-group-subgroups]] (pull back to the rationals).**
+
+  *Idea.* Subgroups of the quotient $\mathbb{Z}[1/p]/\mathbb{Z}$ are subgroups of $\mathbb{Q}$ lying between $\mathbb{Z}$ and $\mathbb{Z}[1/p]$, and the classification lists those.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $S \mapsto S/\mathbb{Z}$ is a bijection from the subgroups $S$ of $\mathbb{Q}$ with $\mathbb{Z} \le S \le \mathbb{Z}[1/p]$ to the subgroups of $P = \mathbb{Z}[1/p]/\mathbb{Z}$. Let $S$ be such a subgroup. It contains $1$, so $z_S = 1$. Its elements have reduced denominators that are powers of $p$, so in its exponent sequence $m_q = 0$ for every prime $q \ne p$. By [[grp.zoo.q-subgroup-classification]], $S = S_{1,M}$ is then determined by the one value $m_p$: if $m_p = n$ is finite, $S$ is the set of all $a/p^k$ with $k \le n$, which is $\langle 1/p^n \rangle$; if $m_p = \infty$, $S = \mathbb{Z}[1/p]$. Their images in $P$ are $L_n$ and $P$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 426
+  last: 438
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.zoo.q-subgroup-classification]].'
+- atom: grp.zoo.q-subgroup-classification
+  citation: '[[grp.homs.correspondence]], [[grp.zoo.q-subgroup-classification]].'
+legacy_target: grp.zoo.pruefer-group-subgroups
+references:
+- grp.homs.correspondence
+- grp.zoo.pruefer-group-subgroups
+- grp.zoo.q-subgroup-classification
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.zoo.q-subgroup-classification]].'
+  packaging:
+  - Direct.

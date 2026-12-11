@@ -1,0 +1,41 @@
+id: grp.solvable.solvable-residual.proof-chain-stabilises
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on the solvable residual.**
+
+  *Idea.* The derived series of a finite group is a decreasing chain of subgroups of a finite group, so it stops. Where it stops, the term is its own derived subgroup, and every other term of interest is caught between it and the earlier terms.
+
+  *Part 1.* The orders $|G^{(0)}| \ge |G^{(1)}| \ge \dots$ are positive integers that never increase, so they are eventually constant: there is a $k$ with $|G^{(k)}| = |G^{(k+1)}|$, and since $G^{(k+1)} \le G^{(k)}$ this means $G^{(k+1)} = G^{(k)}$. Then $G^{(k+2)} = (G^{(k+1)})' = (G^{(k)})' = G^{(k+1)}$, and so on by induction: $G^{(j)} = G^{(k)}$ for all $j \ge k$.
+
+  *Part 2.* $(G^{(\infty)})' = (G^{(k)})' = G^{(k+1)} = G^{(\infty)}$, so $G^{(\infty)}$ is perfect. For an automorphism $\alpha$ of $G$, fact (ii) of Proof A of [[grp.solvable.closure-properties]] gives $\alpha(G^{(i)}) = \alpha(G)^{(i)} = G^{(i)}$, so every term of the derived series is characteristic, and $G^{(\infty)}$ in particular. If $P \le G$ is perfect, then $P = P' = P^{(2)} = \dots$, and fact (i) of the same proof gives $P = P^{(k)} \le G^{(k)} = G^{(\infty)}$.
+
+  *Part 3.* Let $N \trianglelefteq G$ and $\pi : G \to G/N$ the quotient map. By fact (ii), $(G/N)^{(i)} = \pi(G^{(i)})$. If $G^{(\infty)} \le N$ then $(G/N)^{(k)} = \pi(G^{(k)})$ is trivial, so $G/N$ is solvable. Conversely, if $G/N$ is solvable, say $(G/N)^{(m)}$ is trivial, then $G^{(m)} \le N$. The chain is decreasing, so $G^{(\infty)} = G^{(\max(m,k))} \le G^{(m)} \le N$.
+
+  *Part 4.* $G$ is solvable exactly when $G/1$ is, which by part 3 is exactly when $G^{(\infty)} \le 1$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 276
+  last: 291
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.derived-series]], [[grp.solvable.closure-properties]] (facts (i) and (ii)
+    of Proof A), [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.derived-series]], [[grp.solvable.closure-properties]] (facts (i) and (ii)
+    of Proof A), [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.derived-series
+  citation: '[[grp.solvable.derived-series]], [[grp.solvable.closure-properties]] (facts (i) and (ii)
+    of Proof A), [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.solvable.solvable-residual
+references:
+- grp.homs.characteristic-subgroup
+- grp.solvable.closure-properties
+- grp.solvable.derived-series
+annotations:
+  uses_note:
+  - '[[grp.solvable.derived-series]], [[grp.solvable.closure-properties]] (facts (i) and (ii) of Proof
+    A), [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Direct; part 1 is a descending chain of finite subgroups that must stop.

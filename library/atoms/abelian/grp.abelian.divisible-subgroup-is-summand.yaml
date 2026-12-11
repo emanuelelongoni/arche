@@ -1,0 +1,19 @@
+id: grp.abelian.divisible-subgroup-is-summand
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (a divisible subgroup is a direct summand).** Let $G$ be an abelian group and $D$ a divisible subgroup of $G$.
+
+  1. There is a subgroup $C$ of $G$ with $G = D \oplus C$, that is, $D + C = G$ and $D \cap C = 0$.
+  2. If $K$ is a subgroup of $G$ with $K \cap D = 0$, then $C$ in part 1 can be chosen to contain $K$.
+  3. Every such $C$ is isomorphic to $G / D$.
+
+  A subgroup $C$ as in part 1 is a *complement* of $D$. It need not be unique ([[grp.abelian.false-complement-of-divisible-part-unique]]). Divisibility of $D$ cannot be dropped ([[grp.abelian.false-every-subgroup-is-a-summand]]).
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 213
+  last: 221
+references:
+- grp.abelian.false-complement-of-divisible-part-unique
+- grp.abelian.false-every-subgroup-is-a-summand

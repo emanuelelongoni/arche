@@ -1,0 +1,26 @@
+id: x.grp.linear.unitriangular-and-heisenberg.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** C, D, B, A, E, F. Lines G and H do not belong.
+
+  Line C computes the difference that line D refers to; line B names the product that appears in line D; line A substitutes B into D; line E applies part 1 of [[grp.linear.superdiagonal-filtration]] to the two terms of A (with $C \in \mathcal{N}_1$); line F draws the conclusion. Line G is false: $e_{12}$ and $e_{23}$ are strictly upper triangular, and $e_{12}e_{23} = e_{13} \ne 0 = e_{23}e_{12}$. Line H is false in general: for $n = 4$, $x = E_{12}(1)$ and $y = E_{23}(1)E_{34}(1)$ we have $A = e_{12}$, $B = e_{23} + e_{34} + e_{24}$ and $AB - BA = e_{13} + e_{14}$, but $[x, y] = E_{13}(1)$, since $x$ commutes with $E_{34}(1)$ and $[E_{12}(1), E_{23}(1)] = E_{13}(1)$; the term $(AB - BA)C = -e_{14}$ is not zero. This is Step 1 of Proof A of [[grp.linear.unitriangular-group]].
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 805
+  last: 829
+solves: x.grp.linear.unitriangular-and-heisenberg.09
+techniques: []
+references:
+- grp.linear.superdiagonal-filtration
+- grp.linear.triangular-group-solvable
+- grp.linear.unitriangular-group
+annotations:
+  technique_note:
+  - None from the registry. The lines are ordered by following which line each one refers to.
+  related_uses:
+  - The leading term of a commutator is the bracket $AB - BA$ in every group of the form $I + (\text{nilpotent})$;
+    the same computation for $GL_n$ close to $I$ over the real numbers relates commutators of matrices
+    to brackets of matrices. Within this library the computation is used again, through statement 1 of
+    [[grp.linear.unitriangular-group]], in [[grp.linear.triangular-group-solvable]].

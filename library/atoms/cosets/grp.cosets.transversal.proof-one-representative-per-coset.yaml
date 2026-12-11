@@ -1,0 +1,32 @@
+id: grp.cosets.transversal.proof-one-representative-per-coset
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the factorisation through a transversal.**
+
+  *Idea.* The coset containing $g$ picks out $t$; then $h = t^{-1} g$ is forced.
+
+  *(i) implies (ii).* Let $T$ be a left transversal and $g \in G$. The element $g$ lies in exactly one left coset $C$ ([[grp.cosets.coset]]), and $T$ contains exactly one element $t$ of $C$. Then $C = tH$, since $t \in C$ ([[grp.cosets.coset-equality]]), so $g = th$ for some $h \in H$. If also $g = t'h'$ with $t' \in T$ and $h' \in H$, then $g$ lies in $tH$ and in $t'H$, so these cosets are equal; then $t$ and $t'$ are elements of $T$ in one left coset, so $t = t'$, and cancelling $t$ from $th = th'$ gives $h = h'$.
+
+  *(ii) implies (i).* Let $C = gH$ be a left coset. Write $g = th$; then $t = g h^{-1} \in gH = C$, so $T$ meets $C$. If $t, t' \in T$ both lie in $C$, then $t' \in tH$, say $t' = t k$ with $k \in H$. Then $t'$ has the two factorisations $t' \cdot e$ and $t \cdot k$, so by uniqueness $t' = t$. So $T$ meets each left coset exactly once.
+
+  The map $t \mapsto tH$ from $T$ to $G/H$ is surjective because $T$ meets every coset, and injective because distinct elements of $T$ lie in distinct cosets. The statement for right transversals is the mirror image. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 305
+  last: 318
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.transversal
+references:
+- grp.cosets.coset
+- grp.cosets.coset-equality
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - Direct.

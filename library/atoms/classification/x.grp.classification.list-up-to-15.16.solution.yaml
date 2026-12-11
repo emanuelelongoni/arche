@@ -1,0 +1,26 @@
+id: x.grp.classification.list-up-to-15.16.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $n = 1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15$; it fails at $n = 4, 8, 9, 12$.
+
+  Where there is one group of order $n$ there is nothing to separate: $n = 1, 2, 3, 5, 7, 11, 13, 15$. At $n = 6, 10, 14$ there are two groups, one abelian with $n$ classes of size $1$ and one dihedral with trivial centre; their class equations differ. At $n = 4$ and $9$ the two groups are both abelian, with the same class equation $1 + \cdots + 1$. At $n = 8$ three groups are abelian and $D_4$, $Q_8$ share $1 + 1 + 2 + 2 + 2$. At $n = 12$ two groups are abelian and $D_6$, $\mathrm{Dic}_3$ share $1 + 1 + 2 + 2 + 3 + 3$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 767
+  last: 782
+solves: x.grp.classification.list-up-to-15.16
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] at $n = 6, 10, 14$; at $n = 4, 8, 9, 12$ the invariant
+    is shown to fail by a pair that it does not separate.'
+references:
+- grp.classification.false-class-equation-complete
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] at $n = 6, 10, 14$; at $n = 4, 8, 9, 12$ the invariant is shown
+    to fail by a pair that it does not separate.'
+  related_uses:
+  - '[[grp.classification.false-class-equation-complete]]; Exercise 5.'

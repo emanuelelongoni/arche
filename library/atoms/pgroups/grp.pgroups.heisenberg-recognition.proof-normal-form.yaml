@@ -1,0 +1,45 @@
+id: grp.pgroups.heisenberg-recognition.proof-normal-form
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the recognition theorem for $H_p$: a normal form.**
+
+  *Idea.* Because $z$ is central, moving a power of $y$ past a power of $x$ costs only a power of $z$. So every product can be rewritten as $x^a y^b z^c$; counting shows that these $p^3$ words are $p^3$ different elements; and the rule for multiplying them uses only the hypotheses, which $H_p$ satisfies too.
+
+  *$x$ and $y$ generate $G$.* The subgroup $\langle x, y \rangle$ is not abelian, since $xy = z\, yx \ne yx$. Groups of order $1$ and $p$ are cyclic and groups of order $p^2$ are abelian ([[grp.pgroups.order-p-squared]]), so by Lagrange's theorem $\langle x, y \rangle$ has order $p^3$ and equals $G$. Since $z$ commutes with both generators, it commutes with every element of $G$.
+
+  *Moving $y$ past $x$.* From $z = x y x^{-1} y^{-1}$ we get $xy = z\, yx$, so $yx = z^{-1} xy$. By induction on $a \ge 0$, $y x^a = z^{-a} x^a y$: the case $a = 0$ is $y = y$, and $y x^{a+1} = (y x^a) x = z^{-a} x^a (yx) = z^{-a} x^a z^{-1} x y = z^{-(a+1)} x^{a+1} y$, using that $z$ is central. Then by induction on $b \ge 0$,
+
+  $$y^b x^a = z^{-ab} x^a y^b ,$$
+
+  since $y^{b+1} x^a = y (z^{-ab} x^a y^b) = z^{-ab} (y x^a) y^b = z^{-ab} z^{-a} x^a y^{b+1}$.
+
+  *The normal form.* Let $S$ be the set of elements $x^a y^b z^c$ with $0 \le a, b, c < p$. For two of them,
+
+  $$(x^a y^b z^c)(x^{a'} y^{b'} z^{c'}) = x^a (y^b x^{a'}) y^{b'} z^{c + c'} = x^{a + a'} y^{b + b'} z^{c + c' - a'b} ,$$
+
+  and since $x^p = y^p = z^p = e$ each exponent may be reduced modulo $p$, so the product lies in $S$. A non-empty finite subset of a group that is closed under multiplication is a subgroup (for $g$ in it, $g^k = e$ for some $k \ge 1$, so $g^{-1} = g^{k-1}$ is in it). So $S$ is a subgroup containing $x$ and $y$, and $S = G$. There are $p^3$ triples $(a, b, c)$ and $p^3$ elements of $G$, and every element is reached, so each element is reached by exactly one triple.
+
+  *The isomorphism.* The elements $X$ and $Y$ of $H_p$ satisfy the same hypotheses: $[X, Y] = Z \ne e$ commutes with everything, and $X^p = Y^p = Z^p = e$ ([[grp.pgroups.order-p-cubed-models]]). So everything above holds in $H_p$ as well. Define $\varphi(x^a y^b z^c) = X^a Y^b Z^c$ for $0 \le a, b, c < p$. It is well defined and bijective because the normal form is unique on both sides, and it respects products because the product of two normal forms is given by the same formula, with the same reduction modulo $p$, in $G$ and in $H_p$. It sends $x$ to $X$ and $y$ to $Y$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 272
+  last: 295
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+- atom: grp.pgroups.order-p-cubed-models
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+legacy_target: grp.pgroups.heisenberg-recognition
+references:
+- grp.cosets.lagrange
+- grp.pgroups.order-p-cubed-models
+- grp.pgroups.order-p-squared
+annotations:
+  uses_note:
+  - '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+  packaging:
+  - 'Direct: a normal form, then an explicit bijection; two inductions for the exchange rule.'

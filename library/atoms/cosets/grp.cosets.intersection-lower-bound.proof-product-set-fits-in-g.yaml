@@ -1,0 +1,29 @@
+id: grp.cosets.intersection-lower-bound.proof-product-set-fits-in-g
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that large subgroups meet.**
+
+  *Idea.* The product set $HK$ is a subset of $G$, and the product formula says how large it is.
+
+  Let $G$ be finite. $HK \subseteq G$, so $|HK| \le |G|$. By the product formula [[grp.cosets.product-formula]], $|H| \cdot |K| / |H \cap K| \le |G|$, that is, $|H \cap K| \ge |H| \cdot |K| / |G|$. If $|H| \cdot |K| > |G|$, the right side is greater than $1$, so $H \cap K$ has more than one element. $\blacksquare$
+
+
+  No second proof with a different idea is given. The natural alternative, the injection $h(H \cap K) \mapsto hK$ of [[grp.cosets.index-of-intersection]], gives $|H| / |H \cap K| \le |G| / |K|$; that is the argument of Proof B of the product formula, read as an inequality.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 264
+  last: 275
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]].'
+legacy_target: grp.cosets.intersection-lower-bound
+references:
+- grp.cosets.index-of-intersection
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]].'
+  packaging:
+  - Direct.

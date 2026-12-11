@@ -1,0 +1,34 @@
+id: grp.homs.order-of-image.proof-count-the-fibres
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Second proof of statement 2: sort $G$ by the value of $f$.**
+
+  *Idea.* Put each element of a finite group $G$ in a pile according to its image. There is one pile for each element of the image, and every pile is a coset of the kernel, so all piles have the same size.
+
+  Let $G$ be finite and $K = \ker f$. For $x \in \operatorname{im} f$ let $F_x = \lbrace a \in G : f(a) = x \rbrace$. Every element $a$ of $G$ lies in exactly one of these sets, namely $F_{f(a)}$, so
+
+  $$\lvert G \rvert = \sum_{x \in \operatorname{im} f} \lvert F_x \rvert .$$
+
+  Fix $x \in \operatorname{im} f$ and choose $a$ with $f(a) = x$. For $b \in G$, $f(b) = f(a)$ exactly when $a^{-1}b \in K$, so $F_x = aK$ ([[tech.fibres-are-cosets]]). The map $k \mapsto ak$ from $K$ to $aK$ is surjective by the definition of $aK$, and injective because $ak = ak'$ gives $k = k'$ on multiplying by $a^{-1}$. So $\lvert F_x \rvert = \lvert K \rvert$ for every $x$, the sum has $\lvert \operatorname{im} f \rvert$ equal terms, and $\lvert G \rvert = \lvert \operatorname{im} f \rvert \cdot \lvert K \rvert$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 319
+  last: 334
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]] only. It uses neither the quotient group nor Lagrange''s theorem.'
+references:
+- grp.homs.homomorphism
+- tech.fibres-are-cosets
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]] only. It uses neither the quotient group nor Lagrange''s theorem.'
+  packaging:
+  - 'Direct: a count of one set, sorted into equal piles.'
+proves: grp.homs.order-of-image-finite-domain
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Identifies fibres as translates of the kernel.

@@ -1,0 +1,38 @@
+id: x.grp.order.mixed-sheet.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) map, not injective, homomorphism. (b) not a map. (c) map, injective, homomorphism. (d) map, injective, homomorphism. (e) not a map. (f) map, not injective (the classes are not a group). (g) map, injective (the cosets are not groups).
+
+  (a) If $x \equiv y \pmod{12}$ then $x \equiv y \pmod 4$, as $4 \mid 12$. It respects addition, since $[x + y]_4 = [x]_4 + [y]_4$. It sends $[0]_{12}$ and $[4]_{12}$ to $[0]_4$.
+
+  (b) $[0]_4 = [4]_4$, but $[0]_{12} \ne [4]_{12}$.
+
+  (c) If $x - y = 4k$ then $3x - 3y = 12k$. It respects addition. If $[3x]_{12} = [3y]_{12}$, then $12 \mid 3(x - y)$, so $4 \mid x - y$: injective.
+
+  (d) $\sigma A_3 = \tau A_3$ means $\sigma^{-1}\tau \in A_3$, so $\operatorname{sgn}(\sigma) = \operatorname{sgn}(\tau)$. The two cosets go to $1$ and $-1$. $A_3$ is normal, the cosets form the group $S_3/A_3$, and $\operatorname{sgn}$ is a homomorphism, so the induced map is one.
+
+  (e) $e$ and $(1\,2)$ lie in the same coset and in different conjugacy classes.
+
+  (f) Conjugate elements have the same order. The classes of $S_4$ are those of $e$, $(1\,2)$, $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2\,3\,4)$, with orders $1, 2, 2, 3, 4$; two classes go to $2$.
+
+  (g) $\sigma H = \tau H$ iff $\sigma^{-1}\tau \in H$ iff $H\sigma^{-1} = H\tau^{-1}$, the last because $H\sigma^{-1} = H\tau^{-1}$ means $\sigma^{-1}(\tau^{-1})^{-1} = \sigma^{-1}\tau \in H$. So the rule is well defined and injective, and it is onto, since $H\tau = $ the image of $\tau^{-1} H$. Compare [[grp.order.false-left-coset-to-right-coset]], where $\sigma H \mapsto H\sigma$ is not a map.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 459
+  last: 494
+solves: x.grp.order.mixed-sheet.05
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]: in each part, two representatives of one class are compared.'
+references:
+- grp.order.false-left-coset-to-right-coset
+- grp.order.well-defined-map
+- tech.check-well-definedness
+- x.grp.order.well-defined-map.01
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]: in each part, two representatives of one class are compared.'
+  related_uses:
+  - '[[grp.order.well-defined-map]]; [[x.grp.order.well-defined-map.01]]; [[grp.order.false-left-coset-to-right-coset]].'

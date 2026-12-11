@@ -1,0 +1,35 @@
+id: x.grp.homs.simple-groups.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) One, the trivial homomorphism. (b) The trivial subgroup and $A_5$.
+
+  $A_5$ is simple ([[grp.permutations.a5-simple]]), so every homomorphism out of it is injective or trivial ([[grp.homs.homs-from-simple]]).
+
+  (a) An injective homomorphism $A_5 \to S_4$ would make its image a subgroup of $S_4$ with $60$ elements, but $60$ does not divide $24$ (Lagrange). So every homomorphism is trivial, and there is exactly one.
+
+  (b) Let $f : A_5 \to S_5$ be non-trivial, so injective, with image $H$ of order $60$. The composite $\operatorname{sgn} \circ f : A_5 \to \lbrace 1, -1 \rbrace$ with the sign ([[grp.permutations.sign]]) is again a homomorphism out of $A_5$; it cannot be injective, since $60 > 2$, so it is trivial. Hence every element of $H$ is even, $H \le A_5$, and $|H| = 60 = |A_5|$ gives $H = A_5$. The inclusion of $A_5$ in $S_5$ shows that $A_5$ does occur, and the trivial homomorphism gives the trivial subgroup.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 617
+  last: 636
+solves: x.grp.homs.simple-groups.05
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]]: both parts, and the step with the sign, rest on the kernel
+    of a map out of $A_5$ being $1$ or $A_5$.'
+references:
+- grp.actions.simple-group-embeds-in-an
+- grp.homs.homs-from-simple
+- grp.permutations.a5-simple
+- grp.permutations.sign
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]]: both parts, and the step with the sign, rest on the kernel of
+    a map out of $A_5$ being $1$ or $A_5$.'
+  related_uses:
+  - '[[grp.actions.simple-group-embeds-in-an]], where the same composite with the sign puts a simple group
+    inside an alternating group; [[grp.homs.homs-from-simple]]; Exercise 3 of this lesson, which uses
+    a normal subgroup instead of a homomorphism.'

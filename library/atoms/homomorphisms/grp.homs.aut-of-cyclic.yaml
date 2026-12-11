@@ -1,0 +1,18 @@
+id: grp.homs.aut-of-cyclic
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (automorphisms of a cyclic group).** Let $C_n = \langle a \rangle$ have order $n \ge 1$, and let $p_k \colon x \mapsto x^k$.
+
+  1. $p_k$ is an automorphism of $C_n$ if and only if $\gcd(k, n) = 1$.
+  2. Every automorphism $f$ of $C_n$ is $p_k$ for some integer $k$, namely any $k$ with $f(a) = a^k$; and $p_k = p_l$ if and only if $k \equiv l \pmod n$.
+  3. The rule $[k] \mapsto p_k$ is a well-defined isomorphism $\Phi \colon (\mathbb{Z}/n)^\times \to \operatorname{Aut}(C_n)$. In particular $\operatorname{Aut}(C_n)$ is abelian and has $\varphi(n)$ elements.
+  4. If $C = \langle a \rangle$ is infinite cyclic, then $\operatorname{Aut}(C) = \lbrace p_1, p_{-1} \rbrace$, a group of order $2$; it is the group $\lbrace 1, -1 \rbrace$ of units of the ring $\mathbb{Z}$, acting by $x \mapsto x^{\pm 1}$.
+
+  That $C_n$ is cyclic is used in part 2: an automorphism of a group with no single generator need not be a power map (a false neighbour below).
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 139
+  last: 148
+references: []

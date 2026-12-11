@@ -1,0 +1,24 @@
+id: grp.free.tietze-transformations
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (Tietze moves).** Let $X$ be a set and $R$ a set of words in $X$. Each of the following replaces the pair $(X, R)$ by a pair $(X', R')$; it is called a *Tietze move* (or *Tietze transformation*) from the presentation $\langle X \mid R \rangle$ to the presentation $\langle X' \mid R' \rangle$.
+
+  - **(T1) Add a relator.** Let $s$ be a word in $X$ that is a consequence of $R$. Put $X' = X$ and $R' = R \cup \lbrace s \rbrace$.
+  - **(T2) Remove a relator.** Let $r \in R$ be a consequence of $R \setminus \lbrace r \rbrace$. Put $X' = X$ and $R' = R \setminus \lbrace r \rbrace$.
+  - **(T3) Add a generator.** Let $z$ be a symbol not in $X$ and let $w$ be a word in $X$. Put $X' = X \cup \lbrace z \rbrace$ and $R' = R \cup \lbrace z^{-1} w \rbrace$.
+  - **(T4) Remove a generator.** Let $z \in X$ and let $w$ be a word in $X \setminus \lbrace z \rbrace$ such that $z^{-1} w \in R$ and neither $z$ nor $z^{-1}$ occurs in any other word of $R$. Put $X' = X \setminus \lbrace z \rbrace$ and $R' = R \setminus \lbrace z^{-1} w \rbrace$.
+
+  The side conditions are part of the moves. In (T2) the relator must follow from the relators that *remain*. In (T3) the new symbol must be new and $w$ must not involve it. In (T4) the word $w$ must not involve $z$, and $z$ must occur nowhere else. What goes wrong without each condition is shown in [[grp.free.false-remove-all-redundant-relators-at-once]] and [[grp.free.false-a-defined-generator-can-always-be-removed]].
+
+  *The moves come in inverse pairs.* If $(X, R')$ comes from $(X, R)$ by (T1) with $s \notin R$, then $s$ is a consequence of $R = R' \setminus \lbrace s \rbrace$, so (T2) leads back; and (T1) undoes (T2), since the removed relator is a consequence of what remains. If $(X', R')$ comes from $(X, R)$ by (T3), then $z \in X'$, $w$ is a word in $X' \setminus \lbrace z \rbrace = X$, and $z$ occurs in no word of $R$, because these are words in $X$; so (T4) leads back. And (T3) undoes (T4): $z \notin X \setminus \lbrace z \rbrace$ and $w$ is a word in $X \setminus \lbrace z \rbrace$. A move (T1) with $s \in R$ changes nothing and is left out of every count.
+
+  Each move that changes the presentation adds or removes exactly one relator. The moves (T3) and (T4) do not change the deficiency $\lvert X \rvert - \lvert R \rvert$ of a finite presentation; (T1) lowers it by one and (T2) raises it by one.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 144
+  last: 157
+references:
+- grp.free.false-a-defined-generator-can-always-be-removed
+- grp.free.false-remove-all-redundant-relators-at-once

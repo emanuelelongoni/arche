@@ -1,0 +1,15 @@
+id: grp.extensions.eg-transfer-from-the-integers
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (an infinite group: the integers over the multiples of $n$).** Let $G = \mathbb{Z}$ under addition and $H = n\mathbb{Z}$, of index $n \ge 1$, with transversal $0, 1, \dots, n-1$. Written additively, the defining equation is $a + t_i = t_{a(i)} + h_i$. For $a \in \mathbb{Z}$ and $0 \le i \le n-1$, let $j$ be the remainder of $a + i$ on division by $n$; then $a + i = j + (a + i - j)$ with $a + i - j \in n\mathbb{Z}$, so that is the factor. As $i$ runs over $0, \dots, n-1$, the remainders $j$ run over $0, \dots, n-1$ in some order, so the sum of the factors is
+
+  $$\sum_{i=0}^{n-1} (a + i) - \sum_{j=0}^{n-1} j = na .$$
+
+  So $V(a) = na$. This is the theorem on central subgroups, written additively: $H$ is central because $G$ is abelian. Here $V$ is a bijection from $\mathbb{Z}$ onto $n\mathbb{Z}$, so the transfer is an isomorphism. For $n \ge 2$, where $H \ne G$, this is possible only because $G$ is infinite (Exercise 7); for $n = 1$ the transfer from any group to itself is its quotient map $G \to G/G'$, here the identity.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 270
+  last: 276
+references: []

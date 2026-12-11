@@ -1,0 +1,38 @@
+id: x.grp.pgroups.elementary-abelian.19.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *Table.* From [[grp.pgroups.elementary-abelian-subgroup-count]]:
+
+  - $p = 2$, $n = 0, \dots, 6$: $1, 2, 5, 16, 67, 374, 2825$;
+  - $p = 3$, $n = 0, \dots, 4$: $1, 2, 6, 28, 212$;
+  - $p = 5$, $n = 0, \dots, 3$: $1, 2, 8, 64$.
+
+  *Conjecture.* $S(p, n)$ is odd exactly when $n = 0$, or $p = 2$ and $n$ is even.
+
+  *Proof for $p = 2$.* Each of the $n + 1$ numbers $N(n, k)$ of subgroups of order $2^k$ is odd (the congruence of the theorem), so $S(2, n) \equiv n + 1 \pmod 2$.
+
+  *Proof for odd $p$.* Use the recursion of Proof C, $N(n, k) = N(n-1, k) + p^{n-k} N(n-1, k-1)$ for $1 \le k \le n - 1$, with $N(n, 0) = N(n, n) = 1$. Since $p$ is odd, $p^{n-k} \equiv 1 \pmod 2$, so modulo $2$ the numbers $N(n, k)$ satisfy Pascal's rule with the same boundary values as the binomial coefficients. By induction on $n$, $N(n, k) \equiv \binom{n}{k} \pmod 2$, and so $S(p, n) \equiv \sum_k \binom{n}{k} = 2^n \pmod 2$, which is even for $n \ge 1$.
+
+  *What else a reader might find.* The table also shows $S(p, 1) = 2$ and $S(p, 2) = p + 3$. Throughout the table $S(p, n+1) = 2 S(p, n) + (p^n - 1) S(p, n-1)$, which a reader can conjecture from the rows and test further (the script checks it for $p \le 7$ and $n \le 8$); a proof needs a finer count than the recursion of Proof C, and is not given here. The lattice of $C_2^3$, with $1 + 7 + 7 + 1 = 16$ subgroups, is the Fano plane with a bottom and a top added: the seven subgroups of order $2$ are its points, the seven of order $4$ its lines ([[grp.pgroups.eg-small-elementary-abelian-counts]]).
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 972
+  last: 997
+solves: x.grp.pgroups.elementary-abelian.19
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.eg-small-elementary-abelian-counts
+- grp.pgroups.elementary-abelian-subgroup-count
+- tech.tabulate-and-guess
+- x.grp.pgroups.normalisers-grow.16
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - Counting subgroups modulo $p$ in all $p$-groups is [[grp.pgroups.counting-subgroups]]; tabulating
+    counts before guessing is also the method of [[x.grp.pgroups.normalisers-grow.16]].

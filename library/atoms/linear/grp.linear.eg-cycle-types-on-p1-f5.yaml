@@ -1,0 +1,21 @@
+id: grp.linear.eg-cycle-types-on-p1-f5
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (four Möbius maps on the six points of $P^1(\mathbb{F}_5)$).** Each map is followed through $0, 1, 2, 3, 4, \infty$; the number of fixed points is predicted by $\Delta = t^2 - 4\delta$ ([[grp.linear.fixed-points-of-mobius-maps]]), with the squares of $\mathbb{F}_5^\ast$ being $1$ and $4$.
+
+  | map | matrix rows | $\Delta$ | cycles | order |
+  |---|---|---|---|---|
+  | $z \mapsto z + 1$ | $(1, 1), (0, 1)$ | $0$ | $(0\,1\,2\,3\,4)$, fixes $\infty$ | $5$ |
+  | $z \mapsto 2z$ | $(2, 0), (0, 1)$ | $1$ | $(1\,2\,4\,3)$, fixes $0, \infty$ | $4$ |
+  | $z \mapsto -1/z$ | $(0, -1), (1, 0)$ | $1$ | $(0\ \infty)(1\,4)$, fixes $2, 3$ | $2$ |
+  | $z \mapsto 1/(z + 1)$ | $(0, 1), (1, 1)$ | $0$ | $(\infty\ 0\ 1\ 3\ 4)$, fixes $2$ | $5$ |
+
+  For $z \mapsto -1/z$ the fixed points solve $z^2 = -1 = 4$, so $z = 2, 3$. For $z \mapsto 1/(z+1)$ they solve $z^2 + z - 1 = 0$, which is $(z - 2)^2 = 0$ in $\mathbb{F}_5$: one fixed point, as $\Delta = 1 + 4 = 0$ predicts, and the map has order $p = 5$ like the translation. Every cycle of each map, other than its fixed points, has the same length, the order of the map (Exercise 16).
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 365
+  last: 376
+references:
+- grp.linear.fixed-points-of-mobius-maps

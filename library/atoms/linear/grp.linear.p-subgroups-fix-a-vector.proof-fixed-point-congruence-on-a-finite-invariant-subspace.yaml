@@ -1,0 +1,47 @@
+id: grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on $p$-subgroups: count fixed points in a finite invariant set.**
+
+  *Idea.* $F^n$ may be infinite, so the fixed-point congruence cannot be applied to it. But the vectors obtained from one vector by the group, and their sums, form a finite set of $p$-power size that the group carries to itself. It has the fixed point $0$, so it has at least $p$ fixed points.
+
+  *1.* Let $u \in F^n$ be non-zero. Its orbit $P \cdot u$ is finite, because $P$ is. The prime field of $F$ is $\mathbb{F}_p$ (the multiples of $1$), so $F^n$ is a vector space over $\mathbb{F}_p$; let $W$ be the $\mathbb{F}_p$-span of $P \cdot u$, the set of sums $\sum_{w \in P \cdot u} m_w w$ with each $m_w \in \lbrace 0, 1, \dots, p - 1 \rbrace$. It has at most $p^{|P \cdot u|}$ elements, so it is a finite vector space over $\mathbb{F}_p$, of some dimension $d$, and $|W| = p^d$. Since $u \in W$ and $u \ne 0$, $d \ge 1$. Each $g \in P$ is additive and permutes $P \cdot u$, so it carries $W$ to $W$, and $P$ acts on the finite set $W$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), applied to the group $P$ of order a power of $p$, the number of points of $W$ fixed by every element of $P$ is congruent to $|W| = p^d \equiv 0$ modulo $p$. The vector $0$ is one fixed point, so there are at least $p \ge 2$, and one of them is a non-zero $v$ with $gv = v$ for all $g \in P$.
+
+  *2.* By induction on $n$. For $n = 1$, part 1 gives a non-zero scalar $v$ with $gv = v$, so every $g \in P$ is the $1 \times 1$ matrix $1$, and $P = U_1(F)$. Let $n \ge 2$, and let $v_1$ be the vector of part 1. Each $g \in P$ carries the line $\langle v_1 \rangle$ to itself, so it induces a linear map $\bar g$ of the quotient space $Q = F^n / \langle v_1 \rangle$, of dimension $n - 1$, and $g \mapsto \bar g$ is a homomorphism. Its image $\bar P$ is isomorphic to the quotient of $P$ by the kernel $K$ ([[grp.homs.first-isomorphism]]), so its order is $|P|/|K|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), a divisor of $|P|$ and so a power of $p$. Choosing a basis of $Q$ turns $\bar P$ into a subgroup of $GL_{n-1}(F)$, and by the induction hypothesis there is a basis $q_2, \dots, q_n$ of $Q$ with $\bar g q_j \in q_j + \langle q_2, \dots, q_{j-1} \rangle$ for all $g \in P$ and all $j$. Choose $v_j \in F^n$ mapping to $q_j$. Then $v_1, v_2, \dots, v_n$ is a basis of $F^n$ (a basis of a subspace together with lifts of a basis of the quotient), and for every $g \in P$
+
+  $$g v_1 = v_1, \qquad g v_j \in v_j + \langle v_1, v_2, \dots, v_{j-1} \rangle \quad (2 \le j \le n) .$$
+
+  Let $h$ be the matrix with columns $v_1, \dots, v_n$. Column $j$ of $h^{-1} g h$ holds the coordinates of $g v_j$ in this basis: $1$ in row $j$ and $0$ below. So $h^{-1} g h \in U_n(F)$ for every $g \in P$. The chain $W_j = \langle v_1, \dots, v_j \rangle = h V_j$ has $(g - I) W_j \subseteq W_{j-1}$, and conversely such a chain gives a basis as above, so the two forms of part 2 are equivalent.
+
+  *3.* Let $Q$ be a group of order $m = p^k$. By Cayley's theorem ([[grp.permutations.cayley]]), $Q$ is isomorphic to a subgroup of $S_m$. The permutation matrices give a homomorphism $w \mapsto P_w$ from $S_m$ to $GL_m(\mathbb{F}_p)$, with $P_w e_j = e_{w(j)}$ and $P_w P_{w'} = P_{ww'}$; it is injective, since $P_w = I$ forces $w(j) = j$ for every $j$. So $Q$ is isomorphic to a subgroup of $GL_m(\mathbb{F}_p)$ of order $p^k$, which by part 2 is conjugate to a subgroup of $U_m(\mathbb{F}_p)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 449
+  last: 466
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.permutations.cayley]]; quotient spaces and bases.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.permutations.cayley]]; quotient spaces and bases.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.permutations.cayley]]; quotient spaces and bases.'
+- atom: grp.permutations.cayley
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.permutations.cayley]]; quotient spaces and bases.'
+legacy_target: grp.linear.p-subgroups-fix-a-vector
+references:
+- grp.actions.fixed-point-congruence
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.permutations.cayley
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.permutations.cayley]]; quotient spaces and bases.'
+  packaging:
+  - Part 1 direct (a count modulo $p$); part 2 by induction on $n$.

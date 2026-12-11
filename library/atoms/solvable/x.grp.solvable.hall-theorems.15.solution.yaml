@@ -1,0 +1,31 @@
+id: x.grp.solvable.hall-theorems.15.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Put $X = N_G(L)$, so $L \le X$ and $L \trianglelefteq X$. The group $L$ is solvable ([[grp.solvable.closure-properties]]), and $H \le N_G(H) \le L$ is a Hall $\pi$-subgroup of $L$ ([[x.grp.solvable.hall-theorems.03]] (b): its order is a $\pi$-number and $[L:H]$ divides $[G:H]$). By the Frattini argument for Hall subgroups ([[grp.solvable.hall-frattini-argument]]) applied in $X$ to the solvable normal subgroup $L$, $X = L\, N_X(H)$. But $N_X(H) \le N_G(H) \le L$, so $X = L$.
+
+  The case $L = N_G(H)$ is Exercise 14, which needs no solvability. For other $L$ the Frattini argument needs the Hall $\pi$-subgroups of $L$ to be conjugate in $L$, which is where solvability enters. The statement and the proof are those for Sylow subgroups ([[grp.sylow.normaliser-self-normalising]]), where conjugacy is free.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 803
+  last: 818
+solves: x.grp.solvable.hall-theorems.15
+techniques:
+- atom: tech.carry-over-by-analogy
+  citation: '[[tech.frattini-argument]]; [[tech.carry-over-by-analogy]], from the Sylow case.'
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]]; [[tech.carry-over-by-analogy]], from the Sylow case.'
+references:
+- grp.solvable.closure-properties
+- grp.solvable.hall-frattini-argument
+- grp.sylow.normaliser-self-normalising
+- tech.carry-over-by-analogy
+- tech.frattini-argument
+- x.grp.solvable.hall-theorems.03
+- x.grp.solvable.hall-theorems.06
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]]; [[tech.carry-over-by-analogy]], from the Sylow case.'
+  related_uses:
+  - '[[grp.sylow.normaliser-self-normalising]]; [[x.grp.solvable.hall-theorems.06]].'

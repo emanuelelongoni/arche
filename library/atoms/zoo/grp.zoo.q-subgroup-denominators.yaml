@@ -1,0 +1,17 @@
+id: grp.zoo.q-subgroup-denominators
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition (reduced form, denominators, numerators, least positive integer).** A fraction $a/b$ is in *reduced form* if $a, b$ are integers with $b > 0$ and $\gcd(a, b) = 1$. Every rational has exactly one reduced form; that of $0$ is $0/1$. Let $S$ be a subgroup of $\mathbb{Q}$ with $S \ne \lbrace 0 \rbrace$.
+
+  - A positive integer $b$ is a *denominator of $S$* if some $a/b$ in reduced form lies in $S$; each such $a$ is a *numerator for $b$*. The set of denominators of $S$ is $D_S$, and the set of numerators for $b$ is $N_b$.
+  - $z_S$ is the least positive integer that lies in $S$. (One exists, by [[grp.zoo.q-subgroup-invariants]].)
+
+  For example, $S = \langle 2/3 \rangle$ has $z_S = 2$ and $D_S = \lbrace 1, 3 \rbrace$, with $N_3 = \lbrace \pm 2, \pm 4, \pm 8, \pm 10, \dots \rbrace$ and $N_1 = 2\mathbb{Z}$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 109
+  last: 116
+references:
+- grp.zoo.q-subgroup-invariants

@@ -1,0 +1,50 @@
+id: grp.free.pair-tetrahedron-and-triangle-tiling
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Two presentations that differ in one exponent.**
+
+  *Case 1: $G = \langle a, b \mid a^2,\ b^3,\ (ab)^3 \rangle$.* Let $H = \langle b \rangle = \lbrace e, b, b^2 \rbrace$, which has at most three elements because $b^3 = e$. Take the four right cosets
+
+  $$K_1 = H, \qquad K_2 = Ha, \qquad K_3 = Hab, \qquad K_4 = Haba,$$
+
+  and ask where right multiplication by $a$ and by $b$ carries each of them.
+
+  - By $a$: $K_1 a = K_2$ and $K_3 a = K_4$ by the choice of names, and then $K_2 a = Haa = K_1$ and $K_4 a = Habaa = K_3$, because $a^2 = e$.
+  - By $b$: $K_1 b = Hb = H = K_1$, because $b \in H$; and $K_2 b = K_3$ by the choice of names.
+  - That leaves $K_3 b$ and $K_4 b$, and here the third relator is needed. From $ababab = e$ we get $abab = b^{-1}a^{-1} = b^2 a$. So $K_4 b = Habab = Hb^2a = Ha = K_2$, since $b^2 \in H$. Since $K_3 = K_2 b$ and $b^3 = e$, $(K_3 b)\,b = K_2 b^3 = K_2 = K_4 b$, so $K_3 b = K_4$ by (I).
+
+  So $a$ and $b$ carry each of the four cosets to one of the four. Every element $g$ of $G$ is a product of factors $a$ and $b$ (since $a^{-1} = a$ and $b^{-1} = b^2$), so $Hg$, reached from $K_1$ by multiplying by those factors one at a time, is one of the four. Hence $G$ is the union of four cosets with at most three elements each, and $\lvert G \rvert \le 12$.
+
+  Is the order $12$, or do the relators force something smaller? In $A_4$ put $\alpha = (1\,2)(3\,4)$ and $\beta = (1\,2\,3)$. Then $\alpha^2 = e$, $\beta^3 = e$, and $\alpha\beta$ sends $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 4$, $4 \mapsto 4 \mapsto 3$, $3 \mapsto 1 \mapsto 2$, so $\alpha\beta = (2\,4\,3)$, of order $3$. The relators hold, so by [[grp.free.von-dyck]] there is a homomorphism $G \to A_4$ with $a \mapsto \alpha$, $b \mapsto \beta$. Its image contains a 3-cycle and a double transposition, so it is $A_4$ ([[grp.zoo.a4-generators-and-presentation]], part 1), which has $12$ elements. So $\lvert G \rvert = 12$ exactly.
+
+  *Case 2: $G' = \langle a, b \mid a^2,\ b^3,\ (ab)^6 \rangle$.* The same list of cosets can be started, $H$, $Ha$, $Hab$, $Haba$, and so on, but now nothing closes it: the step that gave $K_4 b = K_2$ used $(ab)^3 = e$. To see that no cleverer argument will close it, look for a large group in which the relators hold. Take the maps of the complex plane
+
+  $$\alpha(z) = -z, \qquad \beta(z) = \omega z + 1 .$$
+
+  Then $\alpha^2$ is the identity; $\beta$ has order $3$ by (P1), as $\omega$ has order $3$; and $\alpha\beta(z) = -\omega z - 1$, where $-\omega$ has order $6$ (its square is $\omega^2 \ne 1$ and its cube is $-1 \ne 1$, and $(-\omega)^6 = 1$), so $\alpha\beta$ has order $6$ by (P1). The relators hold, and von Dyck's theorem gives a homomorphism from $G'$ to the group of bijections of the plane with $a \mapsto \alpha$, $b \mapsto \beta$. Now $\beta^{-1}(z) = \omega^2(z - 1)$, so
+
+  $$\beta\alpha\beta^{-1}(z) = \omega \cdot \bigl(-\omega^2 (z - 1)\bigr) + 1 = 2 - z, \qquad \beta\alpha\beta^{-1}\alpha(z) = 2 - (-z) = z + 2 .$$
+
+  The image of $b a b^{-1} a$ is the translation by $2$, which has infinite order (P2). So $b a b^{-1} a$ has infinite order in $G'$, and $G'$ is infinite.
+
+  **Prompt.** The two presentations have the same shape. In Case 1, which two separate things had to be done before the order was known to be exactly $12$? Which of the two was done in Case 2, and why does it settle the question there?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the question "how large is the group?" has two halves, and they are answered by different means. An **upper bound** can come only from the relators: in Case 1 a list of four cosets of a subgroup of order at most $3$ was shown to be closed under the generators. A **lower bound** can come only from a model, a group in which the relators hold: $A_4$ in Case 1, a group of maps of the plane in Case 2. In Case 1 the two bounds meet at $12$. In Case 2 the model is infinite, so no upper bound exists and the first half need not be attempted.
+
+  Geometrically, $\alpha$ and $\beta$ in Case 1 are a half turn and a third of a turn of a regular tetrahedron, whose rotation group is $A_4$ ([[grp.zoo.a4-tetrahedron]]). In Case 2 they are a half turn about the point $0$ and a third of a turn about another point of the plane; together they preserve a tiling of the whole plane by triangles, which has translations among its symmetries. One exponent decides between a solid and a tiling. [[grp.free.polyhedral-presentations]] treats every exponent from $2$ to $6$.
+
+  </details>
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 183
+  last: 220
+references:
+- grp.free.polyhedral-presentations
+- grp.free.von-dyck
+- grp.zoo.a4-generators-and-presentation
+- grp.zoo.a4-tetrahedron

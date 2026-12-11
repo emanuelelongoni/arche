@@ -1,0 +1,23 @@
+id: grp.free.eg-a-free-subgroup-of-c2-c3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (a free subgroup of rank 2 in $C_2 \ast C_3$).** Write $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$. Apply [[grp.free.free-product-contains-free-group]] with $G = C_3$ (three elements), $H = C_2$, $g_1 = b$, $g_2 = b^2$, $h = a$. Since $a^{-1} = a$ and $b^{-1} = b^2$:
+
+  $$u = b\,a\,b^2 a = [b, \mathbf{a}, b^2, a], \qquad v = b^2 a\, b\, a = [b^2, \mathbf{a}, b, a], \qquad u^{-1} = [a, b, \mathbf{a}, b^2], \qquad v^{-1} = [a, b^2, \mathbf{a}, b] .$$
+
+  The term in bold is the one that the proof shows is never touched. Three products, with the junctions worked out:
+
+  - $u \cdot v^{-1} = [b, \mathbf{a}, b^2, a] \cdot [a, b^2, \mathbf{a}, b]$: the two $a$'s at the junction cancel, then $b^2 \cdot b^2 = b$. Result $[b, \mathbf{a}, b, \mathbf{a}, b]$, case (iii) of the proof.
+  - $u^{-1} \cdot v = [a, b, \mathbf{a}, b^2] \cdot [b^2, \mathbf{a}, b, a]$: $b^2 \cdot b^2 = b$. Result $[a, b, \mathbf{a}, b, \mathbf{a}, b, a]$, case (iv).
+  - $v \cdot u^{-1} \cdot v = [b^2, \mathbf{a}, b^2, \mathbf{a}, b, \mathbf{a}, b, a]$: the middle factor $u^{-1}$ has lost its first term and had its second and its last term changed, and still its bold $a$ stands.
+
+  So $u$ and $v$ generate a free group of rank $2$ inside $C_2 \ast C_3$, although every element of the two factors has finite order. By [[grp.free.psl2z-is-free-product]] the same is true of the corresponding matrices in $PSL_2(\mathbb{Z})$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 640
+  last: 652
+references:
+- grp.free.free-product-contains-free-group
+- grp.free.psl2z-is-free-product

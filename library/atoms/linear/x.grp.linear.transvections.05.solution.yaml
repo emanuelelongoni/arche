@@ -1,0 +1,27 @@
+id: x.grp.linear.transvections.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step 3. The product $E_{12}(1) E_{21}(-1) E_{12}(1)$ is the quarter turn $\Omega$ with rows $(0, 1)$ and $(-1, 0)$ ([[grp.linear.eg-quarter-turn-as-three-transvections]]), not the swap $s$. As the characteristic is not $2$, the swap has determinant $-1$, so it is not in $SL_2(F)$ and is not a product of transvections at all ([[grp.linear.eg-row-swap-not-a-product-of-transvections]]). Step 3 is false, and nothing before it implies it. Once step 3 is accepted, $sA$ has determinant $-1$, so step 4's "its determinant is still $1$" is false as well; but it follows from step 3, which asserted that $s$ is a product of transvections, so by the definition in the question it is not the wrong step. Steps 1 and 2 are true.
+
+  **Repair.** Use $\Omega$ in place of $s$: $\Omega A$ has rows $(c, d)$ and $(-a, -b)$, its corner is $c \ne 0$, and it lies in $SL_2(F)$. The rest of the argument then works. Steps 4 to 6 are then correct: in step 4, $d - (c/a) b = (ad - bc)/a = a^{-1}$; in step 5 the entry $(1, 2)$ becomes $b - (b/a) a = 0$ and the entry $(2, 2)$ stays $a^{-1}$, because the entry $(2, 1)$ is $0$. The hypothesis on the characteristic is there because in characteristic $2$ the original step 3 is correct as written ($\Omega = s$, since $-1 = 1$), and no step would be wrong.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 573
+  last: 596
+solves: x.grp.linear.transvections.05
+techniques: []
+references:
+- grp.linear.eg-quarter-turn-as-three-transvections
+- grp.linear.eg-row-swap-not-a-product-of-transvections
+- grp.linear.false-transvections-generate-gl
+- grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
+- grp.permutations.sign
+annotations:
+  technique_note:
+  - None from the registry. The solution checks a determinant and multiplies out one product.
+  related_uses:
+  - '[[grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings]], which avoids the
+    swap by Step 1; [[grp.linear.false-transvections-generate-gl]]; [[grp.permutations.sign]] for the
+    sign that a swap carries.'

@@ -1,0 +1,16 @@
+id: grp.abelian.false-unit-groups-of-equal-order-isomorphic.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $m = 20$ and $n = 24$: both groups have order $8$, and $x^2 = 1$ has four solutions modulo $20$ and eight modulo $24$.
+
+  *Where the argument fails.* At "the units form a cyclic group". That uses that $\mathbb{Z}/p$ is a field, in which $x^d = 1$ has at most $d$ solutions ([[grp.abelian.finite-subgroup-of-field-cyclic]]); $\mathbb{Z}/20$ and $\mathbb{Z}/24$ are not fields, and neither group is cyclic ([[grp.abelian.false-finite-unit-group-of-ring-cyclic]]). An abelian group of order $8$ is one of three, and the order alone does not say which.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 235
+  last: 243
+refutes: grp.abelian.false-unit-groups-of-equal-order-isomorphic
+references:
+- grp.abelian.false-finite-unit-group-of-ring-cyclic
+- grp.abelian.finite-subgroup-of-field-cyclic

@@ -1,0 +1,15 @@
+id: grp.zoo.false-a4-two-relations-suffice.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  In the plane, let $X$ be the rotation by a third of a turn about the origin and $Y$ the half turn about the point $(1, 0)$, that is $Y(u) = (2, 0) - u$. Then $X^3 = Y^2 = \mathrm{id}$. The map $X Y X^{-1}$ is the half turn about the point $q = X(1, 0)$, namely $u \mapsto 2q - u$. A half turn about $p$ after a half turn about $q$ sends $u$ to $2p - (2q - u) = u + 2(p - q)$, a translation. So $Y \cdot X Y X^{-1}$ is translation by $2((1, 0) - q)$, which is not $0$ because $q \ne (1, 0)$. A non-zero translation has infinite order, so $\langle X, Y \rangle$ is infinite.
+
+  *Where the argument fails.* The bound in [[grp.zoo.a4-generators-and-presentation]] rests on $Y$ commuting with $X Y X^{-1}$, which was derived from $(XY)^3 = e$. Here $Y$ and $X Y X^{-1}$ are half turns, so each squares to the identity. If two such elements $s, t$ commuted, then $(st)^2 = s^2 t^2 = \mathrm{id}$, so $st$ would have order 1 or 2. But their product is a non-zero translation, which has infinite order. So they do not commute, and the subgroup $W$ of that proof does not close up.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 544
+  last: 552
+refutes: grp.zoo.false-a4-two-relations-suffice
+references:
+- grp.zoo.a4-generators-and-presentation

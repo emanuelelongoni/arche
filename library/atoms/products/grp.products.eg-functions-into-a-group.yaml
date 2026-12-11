@@ -1,0 +1,20 @@
+id: grp.products.eg-functions-into-a-group
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (functions into a group).** Let $G$ be a group and $X$ a non-empty set. The set $G^X$ of all functions $X \to G$ is a group under the pointwise product
+
+  $$(fg)(x) = f(x)\, g(x) \qquad (x \in X),$$
+
+  with identity the constant function $x \mapsto e$ and inverse $x \mapsto f(x)^{-1}$. This is the direct product $\prod_{x \in X} G$ of copies of $G$ indexed by $X$ ([[grp.products.infinite-direct-product]], part 4), so no separate verification is needed. (For $X$ empty, $G^X$ has one element, the empty function, and is the trivial group.)
+
+  - For $X = \lbrace 1, 2 \rbrace$ and $G = S_3$, the $36$ functions $X \to S_3$ under pointwise product form a group isomorphic to $S_3 \times S_3$ by $f \mapsto (f(1), f(2))$.
+  - For $X = \mathbb{R}$ and $G = (\mathbb{R}, +)$, $G^X$ is the group of all real functions of a real variable under addition of functions. The continuous functions form a subgroup, since a sum of continuous functions and the negative of a continuous function are continuous.
+  - The subset of $G^X$ of functions that equal $e$ outside a finite set is the direct sum $\bigoplus_{x \in X} G$.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 411
+  last: 421
+references:
+- grp.products.infinite-direct-product

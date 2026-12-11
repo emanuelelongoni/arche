@@ -1,0 +1,29 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer (step 1).** $\alpha(M)$ is a subgroup, being the image of a subgroup under a homomorphism. It is not $G$: if $\alpha(M) = G$ then $M = \alpha^{-1}(G) = G$, since $\alpha$ is a bijection. Suppose $K$ is a subgroup with $\alpha(M) \le K \le G$. Then $\alpha^{-1}(K)$ is a subgroup with $M \le \alpha^{-1}(K) \le G$, so by the maximality of $M$ it equals $M$ or $G$; applying $\alpha$, $K = \alpha(M)$ or $K = G$. So $\alpha(M)$ is maximal.
+
+  For a $p$-group, part 4 of [[grp.pgroups.frattini-of-p-group]] gives the same conclusion from the generating set of $\Phi(G)$ instead.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 761
+  last: 782
+solves: x.grp.pgroups.frattini-and-burnside-basis.13
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: maximality is defined from the subgroup
+    relation alone, so an automorphism preserves it.'
+references:
+- grp.homs.characteristic-subgroup
+- grp.pgroups.frattini-of-p-group
+- grp.sylow.normal-iff-unique
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: maximality is defined from the subgroup relation
+    alone, so an automorphism preserves it.'
+  related_uses:
+  - The same argument shows that an automorphism permutes the Sylow $p$-subgroups ([[grp.sylow.normal-iff-unique]])
+    and preserves the centre and the derived subgroup ([[grp.homs.characteristic-subgroup]]).

@@ -1,0 +1,34 @@
+id: x.grp.cosets.poincare.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Put $D = A \cap B$, of finite index by [[grp.cosets.poincare]]. Since $AB$ is a subgroup, [[grp.cosets.index-of-intersection-divides]] for $A$ and $B$ gives $[G:A][G:B] = [G:D]\,[G:AB]$. Since $DC$ is a subgroup and $[G:D]$, $[G:C]$ are finite, the same theorem for $D$ and $C$ gives $[G:D][G:C] = [G : D \cap C]\,[G : DC]$. Multiply the first equation by $[G:C]$ and substitute the second:
+
+  $$[G:A][G:B][G:C] = [G:D][G:C]\,[G:AB] = [G : D \cap C]\,[G:DC]\,[G:AB] .$$
+
+  Since $D \cap C = A \cap B \cap C$, this is the identity claimed. All the numbers are positive whole numbers, so $[G : A \cap B \cap C]$ divides the left side.
+
+  (b) If $AB = BA$ then $AB$ is a subgroup ([[grp.cosets.product-is-subgroup]]). If $C$ is normal, then for any subgroup $D$ the product set $DC$ is a subgroup ([[grp.cosets.subgroup-times-normal]]); take $D = A \cap B$. So (a) applies. $\blacksquare$
+
+  The hypothesis on $(A \cap B)C$ cannot be replaced by one on the three pairwise products: [[grp.cosets.false-pairwise-products-give-three-subgroup-divisibility]] has $AB = BC = CA = G$ and no divisibility.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 698
+  last: 727
+solves: x.grp.cosets.poincare.12
+techniques: []
+references:
+- grp.cosets.eg-lcm-and-gcd-in-z
+- grp.cosets.false-pairwise-products-give-three-subgroup-divisibility
+- grp.cosets.index-of-intersection-divides
+- grp.cosets.poincare
+- grp.cosets.product-is-subgroup
+- grp.cosets.subgroup-times-normal
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.cosets.index-of-intersection-divides]] twice and
+    multiplies the two identities.
+  related_uses:
+  - The two-subgroup identity in [[grp.cosets.eg-lcm-and-gcd-in-z]]; Exercise 11 has the same two-step
+    shape for the bound.

@@ -1,0 +1,32 @@
+id: grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the two proofs of the conjugacy theorem.** Both prove the same precise form, $g = d^k
+  p$ with $d = pq$ and $c = qp$, so both find every conjugator, and both rest on the same fact about words,
+  that $c$ is cyclically reduced. They differ in how they find $g$. Proof A works from the conjugator
+  inwards, one letter at a time, and is an algorithm as it stands: it says which letter to strip and what
+  the new $c$ is. Proof B never looks at the letters of $g$. It locates $g$ by geometry: $g$ is the image
+  of $e$, and $e$ lies on the axis of $c$, so $g$ lies on the axis of $d$. Proof B needs the lemma on
+  the axis, whose own proof does the cancellation bookkeeping once, at the nearest point of the axis,
+  instead of at every step. What Proof B shows that Proof A hides is why conjugation preserves the cyclic
+  word: conjugating only moves the axis, and the word read along an axis is unchanged by moving it. The
+  idea that a conjugator carries the axis of $c$ onto the axis of $d$ makes sense for any group acting
+  on a tree without fixing a vertex or reversing an edge, the setting of [[grp.free.free-action-implies-free]],
+  but only once one knows that every element other than $e$ of such a group has an axis, a line along
+  which it moves vertices the least; here the axis was built from the letters of $c$, and that general
+  fact is not proved in this library. The conclusion $g = d^k p$ itself is about words and has no meaning
+  on another tree. Proof A''s peeling, done syllable by syllable on the reduced sequences of [[grp.free.free-product-normal-form]],
+  is the natural route to the corresponding theorem for cyclically reduced sequences in a free product;
+  there the last syllable of $g$ can also merge with an end syllable of $c$ without cancelling, and elements
+  lying in a single factor need separate treatment. That theorem is not proved in this library.'
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 380
+  last: 401
+source_proof_group:
+- grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
+- grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree
+references:
+- grp.free.free-action-implies-free
+- grp.free.free-product-normal-form

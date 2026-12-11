@@ -1,0 +1,14 @@
+id: grp.cosets.false-squares-are-the-product-set.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $S_3$ let $S = \lbrace (1\,2), (1\,3) \rbrace$. Every transposition squares to $e$, so the set of squares is $\lbrace e \rbrace$. But $SS$ also contains $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$, so $SS = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. Commutativity does not save it: in $\mathbb{Z}$ with $S = \lbrace 1, 2 \rbrace$, the doubles are $\lbrace 2, 4 \rbrace$ and $S + S = \lbrace 2, 3, 4 \rbrace$.
+
+  *Where the argument fails.* $SS$ contains the products $st$ with $s \ne t$ as well as the squares. Only the inclusion $\lbrace s^2 : s \in S \rbrace \subseteq SS$ holds in general.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 435
+  last: 443
+refutes: grp.cosets.false-squares-are-the-product-set
+references: []

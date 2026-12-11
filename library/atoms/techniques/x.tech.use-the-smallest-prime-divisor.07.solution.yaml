@@ -1,0 +1,52 @@
+id: x.tech.use-the-smallest-prime-divisor.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two kinds of step are on offer: counting Sylow subgroups, which only speaks of Sylow subgroups, and turning an index that is the smallest prime into normality. The proof uses counting to get started. The finishing steps, about subgroups whose index is the smallest prime in groups of order $21$, $15$ and $35$, are done at once by the smallest prime, and could be done by counting again: in $G/S$ of order $21$ or $15$, $n_7$ or $n_5$ divides $3$ and so is $1$; in $M$, of order $35$, $n_7$ divides $5$ and so is $1$.
+
+  **Answer.** E, C, F, A, D. Lines B and G do not belong.
+
+  E: $n_5$ divides $21$ and is $1 \bmod 5$, so it is $1$ or $21$; $n_7$ divides $15$ and is $1 \bmod 7$, so it is $1$ or $15$. C: distinct subgroups of prime order meet in $e$, so the count is correct, and it exceeds $105$. F: the preimage of a normal subgroup is normal ([[grp.homs.correspondence]]), of order $|S| \cdot |M/S| = 35$ in both cases. A: in a group of order $35$, $5$ is the smallest prime. D: the subgroup of order $7$ is the only one of its order in the normal subgroup $M$.
+
+  Line B is false: the index $35$ is not a prime, and $n_3 = 7$ occurs, in $C_5 \times F_{21}$. Line G is false: the largest prime is not the useful one ([[grp.actions.false-largest-prime-index-is-normal]]); a subgroup of order $15$ and index $7$ exists in $C_5 \times F_{21}$ and is not normal.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 351
+  last: 378
+solves: x.tech.use-the-smallest-prime-divisor.07
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]] (lines E, C); [[tech.use-the-smallest-prime-divisor]]
+    (lines F, A, which could equally be done by [[tech.narrow-the-sylow-count]]); [[tech.pass-through-a-characteristic-subgroup]]
+    (line D).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]] (lines E, C); [[tech.use-the-smallest-prime-divisor]]
+    (lines F, A, which could equally be done by [[tech.narrow-the-sylow-count]]); [[tech.pass-through-a-characteristic-subgroup]]
+    (line D).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]] (lines E, C); [[tech.use-the-smallest-prime-divisor]]
+    (lines F, A, which could equally be done by [[tech.narrow-the-sylow-count]]); [[tech.pass-through-a-characteristic-subgroup]]
+    (line D).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]] (lines E, C); [[tech.use-the-smallest-prime-divisor]]
+    (lines F, A, which could equally be done by [[tech.narrow-the-sylow-count]]); [[tech.pass-through-a-characteristic-subgroup]]
+    (line D).'
+references:
+- grp.actions.false-largest-prime-index-is-normal
+- grp.homs.correspondence
+- grp.sylow.order-pqr
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+- tech.use-the-smallest-prime-divisor
+- tech.use-the-smallest-prime-divisor.eg-order-pqr
+- x.grp.actions.n-factorial.09
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]] (lines E, C); [[tech.use-the-smallest-prime-divisor]]
+    (lines F, A, which could equally be done by [[tech.narrow-the-sylow-count]]); [[tech.pass-through-a-characteristic-subgroup]]
+    (line D).'
+  related_uses:
+  - '[[tech.use-the-smallest-prime-divisor.eg-order-pqr]], the same argument for any $pqr$; [[grp.sylow.order-pqr]];
+    [[x.grp.actions.n-factorial.09]].'

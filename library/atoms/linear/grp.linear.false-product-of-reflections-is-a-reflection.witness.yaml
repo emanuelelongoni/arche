@@ -1,0 +1,15 @@
+id: grp.linear.false-product-of-reflections-is-a-reflection.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $\mathrm{Ref}(0)\,\mathrm{Ref}(\pi/4) = \mathrm{Rot}(-\pi/2)$, by (R2) of [[grp.linear.rotation-reflection-rules]]: the matrix with rows $(0, 1)$ and $(-1, 0)$.
+
+  *Where the argument fails.* The rotations are the kernel of the determinant on $O_2$, a subgroup; the reflections are the other coset, and a product of two elements of the non-identity coset of a subgroup of index $2$ lies in the subgroup: $\det$ of the composite is $(-1)(-1) = 1$. The composite of reflections in lines at angles $p$ and $q$ is the rotation through $2(p - q)$, twice the angle between the lines; it is the identity only when the lines are equal.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 423
+  last: 431
+refutes: grp.linear.false-product-of-reflections-is-a-reflection
+references:
+- grp.linear.rotation-reflection-rules

@@ -1,0 +1,42 @@
+id: x.grp.sylow.forcing-a-normal-sylow.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  *If.* This is [[grp.sylow.forced-means-normal]].
+
+  *Only if.* Suppose $p^a q^b$ is not forced at $p$. The divisors of $q^b$ are the powers $q^j$, so $q^j \equiv 1 \pmod p$ for some $1 \le j \le b$. Let $F$ be a field with $q^j$ elements; one exists for every prime power, by a theorem of field theory that this group-theory library does not prove. Its multiplicative group is cyclic of order $q^j - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), and $p$ divides $q^j - 1$, so there is $\zeta \in F$ of multiplicative order $p$. Let the cyclic group $C_{p^a} = \langle c \rangle$ act on the additive group of $F$ by $c^i \cdot x = \zeta^i x$; this is well defined because $\zeta^{p^a} = 1$, and each $\zeta^i$ acts by an automorphism of $(F, +)$. Form the semidirect product $H = F \rtimes C_{p^a}$ ([[grp.products.semidirect-product]]): its elements are pairs $(x, i)$ with $x \in F$, $i \in \mathbb{Z}/p^a$, multiplied by $(x, i)(y, l) = (x + \zeta^i y, i + l)$. It has order $q^j p^a$. Let $G = H \times C_{q^{b-j}}$, of order $p^a q^b$.
+
+  The subgroup $P = \lbrace ((0, i), e) \rbrace$ has order $p^a$, so it is a Sylow $p$-subgroup. Conjugate $((0, 1), e)$ by $((x, 0), e)$ with $x \ne 0$: since $(x, 0)^{-1} = (-x, 0)$,
+
+  $$(x, 0)(0, 1)(-x, 0) = (x, 1)(-x, 0) = (x - \zeta x, 1) = ((1 - \zeta) x, 1),$$
+
+  and $(1 - \zeta) x \ne 0$ because $\zeta \ne 1$ and $F$ is a field. So the conjugate is not in $P$, and $P$ is not normal.
+
+  *The restriction to prime powers is needed.* For $p = 5$ and $m = 6$, the order $30$ is not forced at $5$, yet every group of order $30$ has a normal Sylow $5$-subgroup ([[grp.sylow.false-unforced-means-not-normal]]). The construction above fails there because the divisor $6 \equiv 1 \pmod 5$ is not the size of a field.
+
+  *Instances.* With $p = 3$, $q^j = 4$, $a = 1$, $b = 2$ the construction gives $A_4$ ($n_3 = 4$). With $p = 2$, $q = 3$, $a = j = 1$, $b = 2$ it gives $S_3 \times C_3$ ($n_2 = 3$); with $a = 2$, $b = j = 1$ it gives the group $C_3 \rtimes C_4$ of order $12$, in which $n_2 = 3$. With $p = 5$, $q^j = 16$ it gives the group of Exercise 5, and with $p = 13$, $q^j = 27$ a group of order $351$ with $n_{13} = 27$.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 676
+  last: 701
+solves: x.grp.sylow.forcing-a-normal-sylow.16
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], [[tech.build-a-semidirect-product]].'
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.ask-for-the-converse]], [[tech.build-a-semidirect-product]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.products.holomorph
+- grp.products.semidirect-product
+- grp.sylow.false-unforced-means-not-normal
+- grp.sylow.forced-means-normal
+- grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
+- tech.ask-for-the-converse
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], [[tech.build-a-semidirect-product]].'
+  related_uses:
+  - Exercises 5 and 6; [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]]; [[grp.products.holomorph]].

@@ -1,0 +1,29 @@
+id: x.grp.actions.classes-and-subgroups.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $|G|$ be odd. The rule $K \mapsto K^{-1}$ sends classes to classes ([[grp.actions.inverse-of-class-is-class]]), and $(K^{-1})^{-1} = K$, so it is a bijection of the set of classes that is its own inverse. By [[grp.actions.self-inverse-classes]] its only fixed point is $\lbrace e \rbrace$. So the classes other than $\lbrace e \rbrace$ fall into pairs $\lbrace K, K^{-1} \rbrace$ with $K \ne K^{-1}$, their number is even, and $k(G)$ is odd.
+
+  (b) No. $S_3$ has order $6$ and three classes.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 779
+  last: 795
+solves: x.grp.actions.classes-and-subgroups.11
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]]: the classes are paired by inversion, and only $\lbrace
+    e \rbrace$ is paired with itself.'
+references:
+- grp.actions.eg-p-equals-two-by-inverses
+- grp.actions.inverse-of-class-is-class
+- grp.actions.self-inverse-classes
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]]: the classes are paired by inversion, and only $\lbrace e \rbrace$
+    is paired with itself.'
+  related_uses:
+  - The same pairing of elements finds an element of order $2$ in a group of even order ([[grp.actions.eg-p-equals-two-by-inverses]]);
+    it is Proof A of [[grp.actions.self-inverse-classes]].

@@ -1,0 +1,49 @@
+id: x.grp.actions.classes-and-subgroups.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  $H$ is normal, being of index $2$, so every class of $G$ lies inside $H$ or inside $G \setminus H$.
+
+  *Left inequality.* Every class of $H$ lies in a class of $G$ contained in $H$, and by [[grp.actions.class-in-normal-subgroup-of-prime-index]] each class of $G$ contained in $H$ is the union of one or two classes of $H$. So $k(H) \le 2 \times (\text{number of classes of } G \text{ in } H) \le 2\,k(G)$.
+
+  *Right inequality.* The classes of $G$ inside $H$ number at most $k(H)$, since each contains at least one class of $H$. It remains to show that at most $k(H)$ classes of $G$ lie in $G \setminus H = aH$. Let $H$ act on $aH$ by conjugation (it maps $aH$ to itself, by Part 1 of [[grp.actions.complement-of-index-two-is-one-class]]). Each class of $G$ in $aH$ is a union of orbits of $H$, so the number of such classes is at most the number $m$ of orbits. By orbit counting ([[grp.actions.orbit-counting]]),
+
+  $$m = \frac{1}{|H|} \sum_{h \in H} \bigl|\lbrace y \in aH : hy = yh \rbrace\bigr| = \frac{1}{|H|} \sum_{h \in H} |C_G(h) \cap aH| .$$
+
+  Now $C_G(h) \cap aH$ is empty or a coset of $C_H(h) = C_G(h) \cap H$ in $C_G(h)$: if $c$ lies in it, then $aH = cH$ and $C_G(h) \cap cH = c\,(C_G(h) \cap H)$. So each term is at most $|C_H(h)|$, and
+
+  $$m \le \frac{1}{|H|} \sum_{h \in H} |C_H(h)| = k(H) ,$$
+
+  the last equality being [[grp.actions.commuting-pairs]] for the group $H$. So $k(G) \le k(H) + k(H) = 2\,k(H)$. $\blacksquare$
+
+  The right bound is reached by $H = \lbrace e \rbrace$ in $C_2$. The left one is never reached: $\lbrace e \rbrace$ is a class of $G$ in $H$ that does not split, and at least one class of $G$ lies outside $H$. Still $k(H) > k(G)$ can happen: $C_5$ in $D_5$ has $5$ classes against $4$ ([[grp.actions.false-subgroup-has-no-more-classes]]).
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 858
+  last: 887
+solves: x.grp.actions.classes-and-subgroups.15
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]] for the classes outside $H$; [[tech.restrict-the-action-to-a-subgroup]],
+    since each class of $G$ in $aH$ breaks into orbits of $H$.'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.count-orbits-by-averaging]] for the classes outside $H$; [[tech.restrict-the-action-to-a-subgroup]],
+    since each class of $G$ in $aH$ breaks into orbits of $H$.'
+references:
+- grp.actions.class-in-normal-subgroup-of-prime-index
+- grp.actions.commuting-pairs
+- grp.actions.complement-of-index-two-is-one-class
+- grp.actions.false-subgroup-has-no-more-classes
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-cosets-are-double-cosets
+- tech.count-orbits-by-averaging
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]] for the classes outside $H$; [[tech.restrict-the-action-to-a-subgroup]],
+    since each class of $G$ in $aH$ breaks into orbits of $H$.'
+  related_uses:
+  - Orbit counting is [[grp.actions.orbit-counting]], and counting classes as an average of centraliser
+    orders is [[grp.actions.commuting-pairs]]; restricting an action to a subgroup and counting its orbits
+    is also how [[grp.actions.orbits-on-cosets-are-double-cosets]] is read.

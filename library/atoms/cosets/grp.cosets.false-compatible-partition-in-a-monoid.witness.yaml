@@ -1,0 +1,14 @@
+id: grp.cosets.false-compatible-partition-in-a-monoid.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The monoid $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ under addition, partitioned into $\lbrace 0 \rbrace$ and $\lbrace 1, 2, 3, \dots \rbrace$. It is compatible: a sum is $0$ only when both terms are $0$, so if $a \sim a'$ and $b \sim b'$ then $a + b$ and $a' + b'$ are both $0$ or both positive. The block of $0$ is $\lbrace 0 \rbrace$, and its translates $a + \lbrace 0 \rbrace$ are single points; the partition is not into single points.
+
+  *Where the argument fails.* In the proof for groups, $a \sim b$ is turned into $e \sim a^{-1}b$ by multiplying by $a^{-1}$. In $\mathbb{N}$ there is no $-1$ to add to $1 \sim 2$. Exercise 23 finds all compatible partitions of $\mathbb{N}$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 493
+  last: 501
+refutes: grp.cosets.false-compatible-partition-in-a-monoid
+references: []

@@ -1,0 +1,32 @@
+id: x.grp.actions.orbit-counting.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing expression is $|O| \cdot |G_x|$.
+
+  *First equality.* Every $y \in O$ is $g \cdot x$ for some $g \in G$, and $G_{g \cdot x} = g G_x g^{-1}$ ([[grp.actions.stabilisers-conjugate]]); conjugation by $g$ is a bijection from $G_x$ to $g G_x g^{-1}$, so $|G_y| = |G_x|$. The sum has $|O|$ terms, each equal to $|G_x|$.
+
+  *Second equality.* $O = G \cdot x$, and $|G \cdot x| \cdot |G_x| = |G|$ by [[grp.actions.orbit-stabiliser-finite-count]].
+
+  The expression $|O| \cdot \frac{|G|}{|O|}$, obtained by applying the orbit–stabiliser theorem to each point of $O$ separately, is equally correct. Either way: along one orbit the orders of the stabilisers add up to the order of the group, whatever the size of the orbit.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 520
+  last: 541
+solves: x.grp.actions.orbit-counting.04
+techniques: []
+references:
+- grp.actions.commuting-pairs
+- grp.actions.orbit-counting.proof-count-pairs-two-ways
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The step applies [[grp.actions.stabilisers-conjugate]] and [[grp.actions.orbit-stabiliser]]
+    directly.
+  related_uses:
+  - This is the step by which each orbit contributes $|G|$ in [[grp.actions.orbit-counting.proof-count-pairs-two-ways]],
+    and in the second proof of [[grp.actions.commuting-pairs]], where the orbits are the classes and the
+    stabilisers the centralisers.

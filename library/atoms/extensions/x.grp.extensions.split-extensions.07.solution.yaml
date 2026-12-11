@@ -1,0 +1,30 @@
+id: x.grp.extensions.split-extensions.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Prescribing images of generators defines a homomorphism only if the images satisfy the relations of the group. The Klein four-group has the relations $a^2 = e$ and $b^2 = e$, but $s(a)^2 = i^2 = -1 \ne 1 = s(e)$. So $s$ is not a homomorphism: $s(a)s(a) \ne s(a^2)$. Steps (1), (2) and (3) are correct computations, and (5) follows correctly from (4); the set $\lbrace 1, i, j, k \rbrace$ is not even a subgroup, since $i^2 = -1$ is not in it.
+
+  No repair is possible: every element of $Q_8$ outside $Z$ has order $4$, so no lift of $a$ has order $2$, and $Z$ has no complement.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 460
+  last: 484
+solves: x.grp.extensions.split-extensions.07
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.extensions.false-free-abelian-quotient-splits
+- grp.extensions.free-quotient-splits
+- grp.free.universal-property
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - The same check, that the relations hold among the chosen images, is what fails for every lift in [[grp.extensions.false-free-abelian-quotient-splits]]
+    and is vacuous for a free group in [[grp.extensions.free-quotient-splits]]. It is the method of [[grp.free.universal-property]]
+    for presented groups.

@@ -1,0 +1,21 @@
+id: x.grp.cosets.poincare.07
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  **Exercise 7.** Here is a "proof" that $[G : H \cap K]$ divides $[G:H][G:K]$ whenever both indices are finite. Exactly one step is unjustified: it makes a claim that does not follow from the hypotheses, from known results and from the steps before it, and that claim is false in general. Every other step is a valid deduction from what comes before it. Which step is unjustified, and why?
+
+  1. By the tower law for $H \cap K \le H \le G$, $[G : H \cap K] = [G:H]\,[H : H \cap K]$.
+  2. The rule $h(H \cap K) \mapsto hK$ is a bijection from $H/(H \cap K)$ onto the set of left cosets of $K$ contained in $HK$, so $[H : H \cap K]$ is the number of those cosets.
+  3. The product set $HK$ is a subgroup of $G$ containing $K$, and the left cosets of $K$ contained in $HK$ are the left cosets of $K$ in that subgroup, so their number is $[HK : K]$.
+  4. By step 3, $K \le HK \le G$ is a chain of subgroups, and by the tower law for it, $[G:K] = [G : HK]\,[HK : K]$, so $[HK : K]$ divides $[G:K]$.
+  5. By steps 1 to 4, $[G : H \cap K] = [G:H]\,[HK:K]$, which divides $[G:H][G:K]$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 578
+  last: 599
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

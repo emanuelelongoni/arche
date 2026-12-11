@@ -1,0 +1,68 @@
+id: grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on the derived subgroup.**
+
+  *Idea.* $G$ acts by conjugation on each chief factor, a cyclic group of order $p$. The automorphisms of such a group commute with one another, so the image of $G$ is abelian, and the commutators of $G$ act as the identity.
+
+  *Part 1.* Let $H/K$ be a chief factor of $G$; it has prime order $p$ ([[grp.solvable.supersolvable-chief-factors]]). For $g \in G$ define $\alpha_g : H/K \to H/K$ by $\alpha_g(hK) = ghg^{-1}K$. This is well defined: $ghg^{-1} \in H$ because $H$ is normal in $G$, and if $hK = h'K$ then $h' = hk$ with $k \in K$, so $gh'g^{-1} = (ghg^{-1})(gkg^{-1})$ with $gkg^{-1} \in K$ because $K$ is normal. Each $\alpha_g$ is a homomorphism, $\alpha_{gg'} = \alpha_g \alpha_{g'}$, and $\alpha_e$ is the identity; so each $\alpha_g$ is an automorphism, with inverse $\alpha_{g^{-1}}$, and $\alpha : g \mapsto \alpha_g$ is a homomorphism from $G$ to $\operatorname{Aut}(H/K)$.
+
+  Its kernel is $C = \lbrace g \in G : [g, h] \in K \text{ for all } h \in H \rbrace$. Indeed $\alpha_g(hK) = hK$ means $h^{-1}ghg^{-1} \in K$, and conjugating by $h$, which preserves $K$, turns this into $ghg^{-1}h^{-1} = [g, h] \in K$; the steps reverse. So $C$ is a normal subgroup and $G/C$ is isomorphic to a subgroup of $\operatorname{Aut}(H/K)$ ([[grp.homs.first-isomorphism]]).
+
+  The group $H/K$ is cyclic of order $p$, so $\operatorname{Aut}(H/K)$ is isomorphic to the group of units of $\mathbb{Z}/p\mathbb{Z}$ ([[grp.homs.aut-of-cyclic]]). That group is abelian, because multiplication of residues is commutative, and it has $p - 1$ elements; it is even cyclic, being the multiplicative group of a finite field ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $G/C$ is cyclic of order dividing $p - 1$, by Lagrange's theorem and [[grp.foundations.subgroups-of-cyclic]]. In particular $G/C$ is abelian, so $G' \le C$ by [[grp.solvable.abelian-quotient-criterion]]. That is: $[g, h] \in K$ for every $g \in G'$ and $h \in H$.
+
+  *Part 2.* Each $D_i = G' \cap G_i$ is the intersection of two normal subgroups of $G$ ($G'$ is normal by [[grp.solvable.abelian-quotient-criterion]]), so it is normal in $G$. $D_0 = G' \cap G = G'$ and $D_n = G' \cap 1 = 1$, and the $D_i$ decrease with the $G_i$. Let $x \in G'$ and $y \in D_i$. Then $y \in G_i$, and $G_i/G_{i+1}$ is a chief factor, so part 1 with $H = G_i$ and $K = G_{i+1}$ gives $[x, y] \in G_{i+1}$. Also $[x, y] \in G'$, since $x$ and $y$ both lie in the subgroup $G'$. So $[x, y] \in D_{i+1}$. In $G'/D_{i+1}$ this says that $xD_{i+1}$ and $yD_{i+1}$ commute, because $[x, y] D_{i+1} = D_{i+1}$ ([[grp.solvable.commutator-trivial-iff-commute]]); so $D_i/D_{i+1}$ lies in the centre of $G'/D_{i+1}$. $\blacksquare$
+
+
+  There is one idea here, and a second proof would repeat it in other words. In coordinates: write $H/K = \langle xK \rangle$; then $gxg^{-1}K = x^{k(g)}K$ for an integer $k(g)$ determined modulo $p$, $g \mapsto k(g)$ is a homomorphism to the units modulo $p$, and the image of a commutator $[g, g']$ of $G$ is $k(g)k(g')k(g)^{-1}k(g')^{-1} = 1$. That is the same argument with the automorphism group written as numbers.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 332
+  last: 349
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+- atom: grp.solvable.commutator-trivial-iff-commute
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+legacy_target: grp.solvable.supersolvable-derived-subgroup
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.first-isomorphism
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.commutator-trivial-iff-commute
+- grp.solvable.supersolvable-chief-factors
+annotations:
+  uses_note:
+  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.solvable.commutator-trivial-iff-commute]].'
+  packaging:
+  - Direct.

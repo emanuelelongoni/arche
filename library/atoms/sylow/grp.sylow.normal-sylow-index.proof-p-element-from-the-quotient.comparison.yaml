@@ -1,0 +1,24 @@
+id: grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: '**Comparing the two proofs.** Both look for $p$ in the quotient $G/N$ and both need Cauchy''s theorem
+  there; that shared step is the heart of the matter, so by the standard of this library they are one
+  idea with two ways back to $G$. Proof A carries a whole subgroup back through the correspondence theorem
+  and contradicts the maximality of $N$ directly; it uses the fact from Proof B of the product theorem,
+  that a $p$-group on top of a $p$-group is a $p$-group. Proof B carries back a single element and contradicts
+  part (iv) of the uniqueness theorem; it needs no correspondence theorem, but it uses the product theorem
+  through (iv). Some existence statement is unavoidable: maximality only says what does not exist, and
+  something must produce a $p$-subgroup above $N$. Once the next lesson has shown that $G$ has a subgroup
+  $P$ of order $p^n$, a third route opens with no quotient at all: $P$ is a $p$-subgroup, so $P \le N$
+  by (iii) of the uniqueness theorem, and $p^n = |P| \le |N| \le p^n$. The last inequality holds because
+  $|N|$ is a power of $p$ dividing $|G| = p^n m$ by Lagrange''s theorem, and $p$ does not divide $m$,
+  so $|N|$ divides $p^n$.'
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 282
+  last: 293
+source_proof_group:
+- grp.sylow.normal-sylow-index.proof-cauchy-in-the-quotient
+- grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient
+references: []

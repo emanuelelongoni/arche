@@ -1,0 +1,27 @@
+id: x.grp.homs.aut-of-cyclic.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** The automorphisms send $a$ to $a$, $a^5$, $a^7$, $a^{11}$; they are $p_1$ (order $1$), $p_5$, $p_7$, $p_{11}$ (order $2$ each). $\operatorname{Aut}(C_{12}) \cong V_4$.
+
+  By [[grp.homs.aut-of-cyclic]] the automorphisms are the power maps $p_k$ with $k$ coprime to $12$, that is $k = 1, 5, 7, 11$, and $p_k(a) = a^k$. Composition multiplies exponents modulo $12$: $5^2 = 25$, $7^2 = 49$ and $11^2 = 121$ are all $1$ more than a multiple of $12$, so $p_5$, $p_7$, $p_{11}$ have order $2$. A group of order $4$ with no element of order $4$ is a copy of $V_4$; for instance $p_5 \circ p_7 = p_{35} = p_{11}$. The automorphism $p_{11}$ is inversion, $x \mapsto x^{-1}$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 503
+  last: 518
+solves: x.grp.homs.aut-of-cyclic.01
+techniques: []
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.aut-of-v4
+- grp.homs.eg-units-table
+- grp.zoo.cn-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.homs.aut-of-cyclic]] and squares three numbers
+    modulo $12$.
+  related_uses:
+  - The same group appears as $(\mathbb{Z}/8)^\times$ in the opening pair and in the row $n = 12$ of the
+    table [[grp.homs.eg-units-table]]; the zoo's table of [[grp.zoo.cn-automorphisms]] lists it for $n
+    = 12$, and [[grp.homs.aut-of-v4]] shows that $V_4$ has six automorphisms of its own.

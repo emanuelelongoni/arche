@@ -1,0 +1,31 @@
+id: x.grp.linear.plane-isometries.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** The centre of $O_2$ is $\lbrace \mathrm{Rot}(0), \mathrm{Rot}(\pi) \rbrace = \lbrace I, -I \rbrace$. The centre of $E_2$ is trivial.
+
+  *$O_2$.* $\mathrm{Rot}(\pi) = -I$ is a scalar matrix, so it commutes with every matrix, in particular with every element of $O_2$. A rotation $\mathrm{Rot}(\theta)$ commutes with $\mathrm{Ref}(0)$ only if $\mathrm{Ref}(0)\mathrm{Rot}(\theta)\mathrm{Ref}(0) = \mathrm{Rot}(\theta)$; by (R3) the left side is $\mathrm{Rot}(-\theta)$, so $2\theta$ is a multiple of $2\pi$ and $\theta$ is a multiple of $\pi$. A reflection $\mathrm{Ref}(\varphi)$ never commutes with $\mathrm{Rot}(\pi/2)$: by Exercise 3, $\mathrm{Rot}(\pi/2)\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \pi/4)$ and $\mathrm{Ref}(\varphi)\mathrm{Rot}(\pi/2) = \mathrm{Ref}(\varphi - \pi/4)$, and these differ because $\pi/2$ is not a multiple of $\pi$. So the centre, the set of elements commuting with every element ([[grp.cosets.centre]]), is $\lbrace I, -I \rbrace$. (Equivalently, it is the set of one-element classes of Exercise 8.)
+
+  *$E_2$.* Let $z = t_a s$ be central. It commutes with every translation, so $t_b = z\, t_b\, z^{-1} = t_{s(b)}$ for every $b$, by the formula of [[grp.linear.translations-normal-in-euclidean-group]]; hence $s(b) = b$ for every $b$, and $s$ is the identity. So $z = t_a$. It commutes with $\mathrm{Rot}(\pi)$, so $t_a = \mathrm{Rot}(\pi)\, t_a\, \mathrm{Rot}(\pi)^{-1} = t_{-a}$, and $a = 0$. So $z$ is the identity.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 640
+  last: 657
+solves: x.grp.linear.plane-isometries.09
+techniques: []
+references:
+- grp.cosets.centre
+- grp.linear.centre-of-gl
+- grp.linear.translations-in-the-affine-group
+- grp.linear.translations-normal-in-euclidean-group
+annotations:
+  technique_note:
+  - 'None from the registry. The centre is found from the definition, by testing commutation against a
+    few chosen elements: $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ in $O_2$, all translations and $\mathrm{Rot}(\pi)$
+    in $E_2$.'
+  related_uses:
+  - The centre of $O_2$ is its intersection with the scalar matrices, which is the centre of the general
+    linear group ([[grp.linear.centre-of-gl]]). A large normal subgroup on which conjugation acts faithfully,
+    here $\mathrm{Trans}_2$ with $O_2$ acting by $s \mapsto (t_a \mapsto t_{s(a)})$, forces a small centre;
+    compare the translations in the affine group, which are their own centraliser ([[grp.linear.translations-in-the-affine-group]]).

@@ -1,0 +1,21 @@
+id: grp.homs.isomorphic-groups
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (isomorphism, isomorphic groups, isomorphism class).** An *isomorphism* from $G$ to $H$ is a homomorphism $f \colon G \to H$ that is a bijection. The groups $G$ and $H$ are *isomorphic*, written $G \cong H$, if there is an isomorphism from $G$ to $H$.
+
+  - A property of groups is *invariant under isomorphism* if, whenever $G$ has it and $G \cong H$, then $H$ has it too.
+  - By [[grp.homs.isomorphism-equivalence]], being isomorphic is an equivalence relation on any set of groups, and its classes are called *isomorphism classes*. To say that two groups are *the same up to isomorphism* is to say that they are isomorphic.
+  - A list of conditions on a group *determines the group up to isomorphism*, and the group is then *essentially unique*, if some group satisfies the conditions and any two groups that satisfy them are isomorphic.
+  - Names attach to classes, not to single groups. *The* cyclic group of order $n$, written $C_n$, means any cyclic group of order $n$; this is a fair use of "the" because any two cyclic groups of order $n$ are isomorphic ([[grp.foundations.cyclic-classification]]). Likewise any group isomorphic to $Q_8$ is called a *quaternion group*, and any group isomorphic to $V_4$ a *Klein four-group*.
+
+  *Why "class" and not "set".* All the groups isomorphic to a given group do not form a set. Take a group $G$ and any set $x$. If $x$ is not an element of $G$, let $Y$ be the set obtained from $G$ by removing $e$ and putting $x$ in its place, and let $\beta \colon G \to Y$ send $e$ to $x$ and fix every other element; $\beta$ is a bijection. Carrying the operation of $G$ along $\beta$, that is, setting $y \ast y' = \beta\big(\beta^{-1}(y)\, \beta^{-1}(y')\big)$, makes $Y$ a group and $\beta$ an isomorphism ([[grp.foundations.transport-of-structure]]). So for every set $x$ some group isomorphic to $G$ has $x$ among its elements (if $x \in G$, the group $G$ itself). A set containing all the groups isomorphic to $G$ would then give, by taking the elements of each, a set containing every set, and there is no such set (Russell's paradox). So the relation is stated on a given set of groups, and "isomorphism class" is used as a figure of speech for "all groups isomorphic to this one". No argument in this library needs more.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 133
+  last: 142
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.transport-of-structure
+- grp.homs.isomorphism-equivalence

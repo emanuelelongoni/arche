@@ -1,0 +1,34 @@
+id: x.grp.extensions.all-sylow-cyclic.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By [[grp.extensions.all-sylow-cyclic]], write $G = \langle a \rangle \langle b \rangle$ with $\langle a \rangle = G'$ of order $m$, $\langle b \rangle$ of order $n$, $\gcd(m, n) = 1$ and $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$. Every subgroup of $\langle a \rangle$ is the only one of its order in $\langle a \rangle$, so it is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
+
+  (a) Let $d \mid mn$, and put $d_1 = \gcd(d, m)$ and $d_2 = d/d_1$. Since $\gcd(m, n) = 1$, $d_2$ divides $n$. Let $A_1 = \langle a^{m/d_1} \rangle$, of order $d_1$, and $B_2 = \langle b^{n/d_2} \rangle$, of order $d_2$. $A_1$ is normal in $G$, so $A_1 B_2$ is a subgroup; $A_1 \cap B_2 \le \langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$; so $|A_1 B_2| = d_1 d_2 = d$ by the product formula ([[grp.cosets.product-formula]]).
+
+  (b) Take a chain of subgroups of $\langle a \rangle$ from $\lbrace e \rbrace$ to $\langle a \rangle$ in which each has prime index in the next: for $m = p_1 p_2 \cdots p_u$ with the $p_i$ prime, not necessarily distinct, take the subgroups of orders $1, p_1, p_1 p_2, \dots, m$. They are normal in $G$, and each factor is cyclic of prime order. Continue with the preimages in $G$ of a chain of subgroups of the cyclic group $G/G'$ of order $n$, each of prime index in the next. Each preimage contains $G'$, and it is normal because every subgroup of the abelian group $G/G'$ is normal; each factor is isomorphic to a factor of the chain in $G/G'$, so cyclic of prime order. $\blacksquare$
+
+  So a Z-group is supersolvable ([[grp.solvable.supersolvable-group]]).
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 628
+  last: 650
+solves: x.grp.extensions.all-sylow-cyclic.10
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], in (b).'
+references:
+- grp.cosets.product-formula
+- grp.extensions.all-sylow-cyclic
+- grp.homs.characteristic-in-normal
+- grp.solvable.supersolvable-group
+- grp.solvable.supersolvable-subgroups-of-every-order
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], in (b).'
+  related_uses:
+  - Every supersolvable group has subgroups of every order dividing its order ([[grp.solvable.supersolvable-subgroups-of-every-order]]);
+    $A_4$, which has no subgroup of order $6$, is not one. Exercise 16 shows that in a Z-group the subgroup
+    of each order is unique up to conjugacy.

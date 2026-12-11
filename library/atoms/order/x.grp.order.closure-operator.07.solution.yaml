@@ -1,0 +1,45 @@
+id: x.grp.order.closure-operator.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $2$, $7$ and $61$.
+
+  By statement 3 of [[grp.order.closure-operator]] it is enough to count intersection-closed families. For a finite set these are the families $\mathcal{F}$ that contain $X$ and the intersection of any two members ([[grp.order.intersection-structure]]). Write $\mathcal{F}' = \mathcal{F} \setminus \lbrace X \rbrace$, a family of proper subsets closed under intersections of two members, since the intersection of two proper subsets is proper.
+
+  *One element.* The only proper subset is $\varnothing$: $\mathcal{F}'$ is empty or $\lbrace \varnothing \rbrace$. Two families.
+
+  *Two elements, $X = \lbrace 1, 2 \rbrace$.* Proper subsets: $\varnothing$, $\lbrace 1 \rbrace$, $\lbrace 2 \rbrace$. The only intersection that is not one of its arguments is $\lbrace 1 \rbrace \cap \lbrace 2 \rbrace = \varnothing$. So $\mathcal{F}'$ is any subset of the three, except those containing both singletons but not $\varnothing$: $8 - 1 = 7$.
+
+  *Three elements, $X = \lbrace 1, 2, 3 \rbrace$.* The proper subsets are $\varnothing$, three singletons and three two-element sets. The conditions on $\mathcal{F}'$:
+
+  - two distinct two-element sets meet in a singleton, which must be in $\mathcal{F}'$;
+  - two distinct singletons meet in $\varnothing$;
+  - a singleton $\lbrace i \rbrace$ and a two-element set not containing $i$ meet in $\varnothing$.
+
+  (All other intersections are one of the two sets.) Sort by the number $d$ of two-element sets in $\mathcal{F}'$; let $S$ be the set of singletons in it.
+
+  - $d = 0$. $\varnothing$ is forced exactly when $|S| \ge 2$. So: $|S| = 0$, $2$ choices for $\varnothing$; $|S| = 1$, $3 \times 2 = 6$; $|S| = 2$, $3$; $|S| = 3$, $1$. Total $12$.
+  - $d = 1$, say $\lbrace 1, 2 \rbrace$ ($3$ choices). $\varnothing$ is forced exactly when $|S| \ge 2$ or $\lbrace 3 \rbrace \in S$. So: $S$ empty, $\lbrace 1 \rbrace$ or $\lbrace 2 \rbrace$, $2$ choices each; $S = \lbrace \lbrace 3 \rbrace \rbrace$, $1$; $|S| = 2$, $3$ sets, $1$ each; $|S| = 3$, $1$. Total $11$, and $33$ over the three choices.
+  - $d = 2$, say $\lbrace 1, 2 \rbrace$ and $\lbrace 1, 3 \rbrace$ ($3$ choices). $\lbrace 1 \rbrace$ is forced. If $S = \lbrace \lbrace 1 \rbrace \rbrace$, $\varnothing$ is free ($\lbrace 1 \rbrace$ lies in both two-element sets): $2$. Otherwise $|S| \ge 2$ forces $\varnothing$: $S = \lbrace \lbrace 1 \rbrace, \lbrace 2 \rbrace \rbrace$, $\lbrace \lbrace 1 \rbrace, \lbrace 3 \rbrace \rbrace$ or all three, $1$ each. Total $5$, and $15$ over the choices.
+  - $d = 3$. All three singletons are forced, and then $\varnothing$: $1$.
+
+  Altogether $12 + 33 + 15 + 1 = 61$. The script counts the closure operators directly, among the $4096$ maps with $A \subseteq c(A)$, and the families by the number of two-element members.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 718
+  last: 752
+solves: x.grp.order.closure-operator.07
+techniques: []
+references:
+- grp.order.closure-operator
+- grp.order.intersection-structure
+- x.grp.order.lattice.16
+- x.grp.order.poset.10
+annotations:
+  technique_note:
+  - None from the registry. The count is moved from operators to families by the bijection, and the families
+    are sorted by their largest proper members.
+  related_uses:
+  - '[[x.grp.order.poset.10]], which counts posets on four points; [[x.grp.order.lattice.16]], which counts
+    small lattices.'

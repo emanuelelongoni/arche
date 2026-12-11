@@ -1,0 +1,21 @@
+id: grp.cosets.false-normality-transitive.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = D_4$, $N = \lbrace e, r^2, s, r^2 s \rbrace$ and $K = \langle s \rangle$, as in the pair: $K \trianglelefteq N$ because $N$ is abelian, $N \trianglelefteq D_4$ because it is a union of classes, and $r s r^{-1} = r^2 s \notin K$. The pair gives a second witness in $A_4$, and [[x.grp.cosets.normal-calculus.04]] a third in $S_4$.
+
+  No group of order less than $8$ is a witness. Such a group is abelian or is $S_3$ ([[grp.classification.order-up-to-7]]). In an abelian group every subgroup is normal. In $S_3$ the normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$. In a chain $K \trianglelefteq N \trianglelefteq S_3$: if $N$ is $\lbrace e \rbrace$ or $A_3$, then $K$ is $\lbrace e \rbrace$ or $A_3$, both normal in $S_3$; if $N = S_3$, then $K \trianglelefteq S_3$ by hypothesis. Of the groups of order $8$, the abelian ones and $Q_8$ (a Dedekind group) are not witnesses, so up to isomorphism $D_4$ is the only witness of order $8$ ([[grp.classification.order-8]]).
+
+  *Where the argument fails.* To show $g K g^{-1} = K$ for $g \in G$, the hypotheses give two facts: $g N g^{-1} = N$, and $y K y^{-1} = K$ for $y \in N$. Conjugation by $g$ maps $N$ onto $N$, so it maps $K$ to *some* subgroup of $N$ isomorphic to $K$; but $g$ need not lie in $N$, so the second fact says nothing about which. Here $r$ maps $\langle s \rangle$ to $\langle r^2 s \rangle$. Normality does pass up when $K$ is pinned down inside $N$ by a property every automorphism of $N$ respects: [[grp.cosets.subgroup-of-normal-cyclic]], and the characteristic subgroups of [[grp.homs.characteristic-subgroup]].
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 454
+  last: 464
+refutes: grp.cosets.false-normality-transitive
+references:
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.cosets.subgroup-of-normal-cyclic
+- grp.homs.characteristic-subgroup
+- x.grp.cosets.normal-calculus.04

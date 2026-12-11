@@ -1,0 +1,29 @@
+id: grp.abelian.bases-and-unimodular-matrices.proof-integer-inverse
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on determinants: an integer inverse.**
+
+  *Idea.* The columns of $M$ form a basis exactly when $M$ has an inverse with integer entries, and an integer matrix has one exactly when its determinant is $\pm 1$.
+
+  *Only if.* Let $v_1, \dots, v_m$ be a basis of $\mathbb{Z}^n$. Then $m = n$ by [[grp.abelian.rank-well-defined]]. Each $e_j$ is an integer combination of the $v_i$: $e_j = \sum_i P_{ij} v_i$ for integers $P_{ij}$. The $j$-th column of the product $MP$ is $\sum_i P_{ij} v_i = e_j$, so $MP = I$. Taking determinants, $\det M \cdot \det P = 1$ with both factors integers, so $\det M = \pm 1$.
+
+  *If.* Let $m = n$ and $\det M = \pm 1$. Let $\operatorname{adj} M$ be the adjugate of $M$, the transpose of its matrix of cofactors; its entries are determinants of integer matrices, so they are integers, and $M \operatorname{adj} M = \operatorname{adj} M \cdot M = (\det M) I$ (a theorem of linear algebra valid over any commutative ring, quoted here). Put $N = (\det M) \operatorname{adj} M$, an integer matrix; since $(\det M)^2 = 1$, $MN = NM = I$. For $x \in \mathbb{Z}^n$, $x = M(Nx) = \sum_j (Nx)_j v_j$ with integer coefficients $(Nx)_j$, so the $v_j$ generate $\mathbb{Z}^n$. If $\sum_j c_j v_j = 0$, that is $Mc = 0$ for the integer vector $c$, then $c = NMc = 0$; so the $v_j$ are independent. $\blacksquare$
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 247
+  last: 258
+cited_uses:
+- atom: grp.abelian.rank-well-defined
+  citation: '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative
+    and the adjugate formula.'
+legacy_target: grp.abelian.bases-and-unimodular-matrices
+references:
+- grp.abelian.rank-well-defined
+annotations:
+  uses_note:
+  - '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative and
+    the adjugate formula.'
+  packaging:
+  - Two directions, each direct.

@@ -1,0 +1,22 @@
+id: x.grp.classification.orders-16-to-31-and-counting.03
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  **Exercise 3.** Let $M$ be a normal subgroup of a group $G$ with $G/M$ cyclic of order $k$, and let $x \in G$ be such that $xM$ generates $G/M$. Put $\varphi(y) = x y x^{-1}$ for $y \in M$, an automorphism of $M$ since $M$ is normal, and $z = x^k$, which lies in $M$ since $(xM)^k = M$. Supply the missing step (2) in this proof that the multiplication of $G$ is determined by that of $M$, by $\varphi$ and by $z$.
+
+  > (1) Every element of $G$ is $y x^i$ with $y \in M$ and $0 \le i < k$, in exactly one way, because $M, Mx, \dots, Mx^{k-1}$ are the $k$ cosets of $M$, each listed once (left and right cosets of the normal subgroup $M$ agree, and $Mx^i$ corresponds to $(xM)^i$).
+  > (2) $\underline{\qquad\qquad}$ for every $y \in M$ and every $i \ge 0$.
+  > (3) Hence $(y x^i)(y' x^j) = y\, \varphi^i(y')\, x^{i + j}$.
+  > (4) If $i + j < k$ this is already in the form of (1). If $i + j \ge k$, then $x^{i+j} = x^k x^{i + j - k} = z\, x^{i+j-k}$, and the product is $\big(y\, \varphi^i(y')\, z\big)\, x^{i + j - k}$.
+  >
+  > So the product of any two elements, written as in (1), is computed from the multiplication of $M$, the map $\varphi$ and the element $z$.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 538
+  last: 562
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

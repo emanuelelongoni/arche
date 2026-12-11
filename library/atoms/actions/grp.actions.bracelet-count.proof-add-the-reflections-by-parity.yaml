@@ -1,0 +1,43 @@
+id: grp.actions.bracelet-count.proof-add-the-reflections-by-parity
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the bracelet count.**
+
+  *Idea.* The rotations contribute $n N(n, k)$, as in the necklace count. A reflection has order $2$, so its cycles have length $1$ or $2$, and its number of cycles is fixed by its number of fixed beads, which depends on the parity of $n$.
+
+  By part 2 of [[grp.actions.colouring-count]],
+
+  $$B(n, k) = \frac{1}{2n} \Big( \sum_{j=0}^{n-1} k^{c(r^j)} + \sum_{a=0}^{n-1} k^{c(s_a)} \Big) .$$
+
+  The first sum is $n N(n, k)$, by part 2 of the same theorem for the action of $C_n$ alone.
+
+  Each reflection satisfies $s_a(s_a(i)) = a - (a - i) = i$, so every cycle of $s_a$ has length $1$ or $2$. If $s_a$ fixes $f_a$ beads, the other $n - f_a$ beads lie in cycles of length $2$, and
+
+  $$c(s_a) = f_a + \frac{n - f_a}{2} = \frac{n + f_a}{2} .$$
+
+  Bead $i$ is fixed by $s_a$ exactly when $a - i \equiv i$, that is $2i \equiv a \pmod n$; this is the computation of [[grp.actions.eg-dihedral-on-vertices]] with the beads numbered from $0$. If $n$ is odd, $2$ is invertible modulo $n$, so there is exactly one solution: $f_a = 1$ and $c(s_a) = (n+1)/2$ for all $n$ reflections. If $n$ is even, $2i \equiv a$ has no solution when $a$ is odd, since $2i - a$ would be odd and $n$ even, and exactly two, $i = a/2$ and $i = a/2 + n/2$, when $a$ is even. So the $n/2$ reflections with $a$ even have $c = n/2 + 1$ and the $n/2$ with $a$ odd have $c = n/2$.
+
+  For $n$ odd: $B = \frac{1}{2n}\big(n N + n k^{(n+1)/2}\big) = \frac12 N + \frac12 k^{(n+1)/2}$. For $n$ even: $B = \frac{1}{2n}\big(n N + \frac n2 k^{n/2+1} + \frac n2 k^{n/2}\big) = \frac12 N + \frac14 \big(k^{n/2} + k^{n/2+1}\big)$. $\blacksquare$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 234
+  last: 255
+cited_uses:
+- atom: grp.actions.colouring-count
+  citation: '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
+- atom: grp.actions.eg-dihedral-on-vertices
+  citation: '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
+- atom: grp.actions.necklace-count
+  citation: '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
+legacy_target: grp.actions.bracelet-count
+references:
+- grp.actions.colouring-count
+- grp.actions.eg-dihedral-on-vertices
+- grp.actions.necklace-count
+annotations:
+  uses_note:
+  - '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
+  packaging:
+  - Direct; a case split on the parity of $n$.

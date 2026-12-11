@@ -1,0 +1,15 @@
+id: grp.zoo.elementary-abelian-subgroup-count
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (counting the subgroups of $C_p^n$).** Let $p$ be a prime and $0 \le k \le n$. The number of subgroups of order $p^k$ in $C_p^n$ is the Gaussian binomial coefficient
+
+  $$\binom{n}{k}_p = \prod_{i=0}^{k-1} \frac{p^n - p^i}{p^k - p^i} = \frac{(p^n - 1)(p^{n-1} - 1) \cdots (p^{n-k+1} - 1)}{(p^k - 1)(p^{k-1} - 1) \cdots (p - 1)},$$
+
+  an empty product being $1$. In particular there are $(p^n - 1)/(p - 1)$ subgroups of order $p$, and $C_p \times C_p$ has exactly one subgroup of order $1$, $p + 1$ of order $p$, and one of order $p^2$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 184
+  last: 190
+references: []

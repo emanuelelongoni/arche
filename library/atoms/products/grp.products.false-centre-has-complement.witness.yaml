@@ -1,0 +1,16 @@
+id: grp.products.false-centre-has-complement.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $Q_8$, with centre $\lbrace \pm 1 \rbrace$. A complement would have order $4$, but $-1$ is the only element of order $2$, so it lies in every non-trivial subgroup. The same happens in $SL_2(\mathbb{F}_3)$, whose centre is $\lbrace \pm I \rbrace$: $-I$ is its only element of order $2$, a complement of the centre would have order $12$, and and every group of even order contains an element of order $2$ (Cauchy's theorem, [[grp.actions.cauchy]]). In general: if $G$ has exactly one element $z$ of order $2$, $z$ is central, and when $|G| / |Z(G)|$ is even no complement of $Z(G)$ can exist.
+
+  *Where the argument fails.* "The centre commutes with everything, so $G = Z(G) \times G/Z(G)$" assumes that $G/Z(G)$ can be found as a subgroup of $G$. That is the whole question of this lesson, and [[tech.rule-out-a-complement-by-element-orders]] answers it in the negative here.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 493
+  last: 501
+refutes: grp.products.false-centre-has-complement
+references:
+- grp.actions.cauchy
+- tech.rule-out-a-complement-by-element-orders

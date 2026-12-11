@@ -1,0 +1,13 @@
+id: grp.actions.eg-p-equals-two-by-inverses
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the case $p = 2$ by pairing with inverses).** Let $G$ be finite. The map $x \mapsto x^{-1}$ from $G$ to $G$ is its own inverse, so it splits $G$ into pairs $\lbrace x, x^{-1} \rbrace$ with $x \ne x^{-1}$ and single elements with $x = x^{-1}$. The single elements are the solutions of $x^2 = e$. So $|G|$ minus the number of solutions of $x^2 = e$ is even. If $|G|$ is even, the number of solutions is even; it is at least $1$, because of $e$, so it is at least $2$, and some $x \ne e$ has $x^2 = e$, that is $|x| = 2$. The number of elements of order $2$ is the number of solutions minus one, so it is odd.
+
+  This is Proof A of Cauchy's theorem for $p = 2$ with the tuples renamed: a pair $(x, y)$ with $xy = e$ is determined by $x$, it is $(x, x^{-1})$, and the rotation $(x, x^{-1}) \mapsto (x^{-1}, x)$ becomes $x \mapsto x^{-1}$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 410
+  last: 414
+references: []

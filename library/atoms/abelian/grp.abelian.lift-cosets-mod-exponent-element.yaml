@@ -1,0 +1,14 @@
+id: grp.abelian.lift-cosets-mod-exponent-element
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Lemma (lifting a coset of a cyclic subgroup whose generator has order the exponent).** Let $G$ be a finite abelian group, let $E = \exp(G)$, and let $u \in G$ have order $E$. If a coset $b\langle u \rangle$ has order $n$ in the quotient group $G / \langle u \rangle$, then $n$ divides $E$, and the coset contains an element of $G$ of order $n$.
+
+  The hypothesis $|u| = E$ is needed. In $C_4 = \langle g \rangle$ take $u = g^2$, of order $2 < 4$: the coset $g \langle u \rangle = \lbrace g, g^3 \rbrace$ has order $2$ in $C_4 / \langle u \rangle$, and both of its elements have order $4$. For a $p$-group the lemma is part 2 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], since there the largest element order is the exponent.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 129
+  last: 133
+references:
+- grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order

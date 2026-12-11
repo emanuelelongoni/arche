@@ -1,0 +1,24 @@
+id: grp.series.eg-two-decompositions-of-d6
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example ($D_6 \cong S_3 \times C_2$: two choices of the factor $S_3$, one of the centre).** Let $D_6 = \langle r, s \rangle$ be the dihedral group of order $12$, with $r^6 = s^2 = e$ and $s r s^{-1} = r^{-1}$. By part 2 of [[grp.series.decomposition-of-dihedral-groups]] it has exactly two decompositions into two factors,
+
+  $$D_6 = \langle r^2, s \rangle \times \langle r^3 \rangle = \langle r^2, sr \rangle \times \langle r^3 \rangle ,$$
+
+  with first factor isomorphic to $S_3$ and second factor the centre $Z = \langle r^3 \rangle$. Both are Remak decompositions, and by the Krull–Remak–Schmidt theorem every Remak decomposition of $D_6$ has two factors; so these are all.
+
+  The central automorphism that carries one to the other can be written down. A homomorphism $z : D_6 \to Z$ kills $r^2$, since $r^2 = s^{-1} r^{-1} s r$ is a commutator and $Z$ is abelian; so $z$ factors through $D_6 / \langle r^2 \rangle$, a group of order $4$ in which the cosets of $r$ and $s$ have order $2$ and commute, that is, a Klein four-group with those two cosets as generators. A homomorphism from it to $Z \cong C_2$ may send the two generators anywhere. So $z$ is determined by $z(r), z(s) \in \lbrace e, r^3 \rbrace$, and all four choices occur. By part 4 of [[grp.series.central-automorphism]], $\mathrm{id} + z$ is an automorphism exactly when $z(r^3) \ne r^{-3} = r^3$. Since $z(r^3) = z(r)^3 = z(r)$, this means $z(r) = e$. So $D_6$ has four homomorphisms to its centre and two central automorphisms: the identity, and
+
+  $$\theta : \quad r \mapsto r, \qquad s \mapsto s r^3 .$$
+
+  $\theta$ fixes $Z$ and carries $\langle r^2, s \rangle$ to $\langle r^2, s r^3 \rangle = \langle r^2, sr \rangle$, because $s r^3 = (sr) r^2$. Part 3 of [[grp.series.remak-decompositions-and-central-automorphisms]] gives the count $2 / 1 = 2$: only the identity keeps the first decomposition.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 572
+  last: 584
+references:
+- grp.series.central-automorphism
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.remak-decompositions-and-central-automorphisms

@@ -1,0 +1,921 @@
+# Blueprint of the cluster grp.permutations.
+#
+# Lessons 1 to 11 use only grp.foundations, grp.cosets and grp.homs. Lessons 12 to 15
+# (small index, transitive and primitive groups, automorphisms) also assume anchors of
+# grp.actions and are meant to be studied after that cluster; no lesson of grp.actions
+# assumes anything from lessons 12 to 15.
+#
+# Conventions as in FORMAT.md: permutations compose right to left, D_n has order 2n,
+# fixed points count as parts of size 1 in a cycle type.
+
+cluster: grp.permutations
+title: Symmetric and alternating groups
+route:
+
+  - slug: cycles
+    title: "Permutations, cycle notation and the disjoint cycle decomposition"
+    hard: false
+    assumes: [grp.foundations.group, grp.foundations.subgroup, grp.foundations.order-of-element, grp.cosets.lagrange]
+    pair: "The permutation of {1,...,6} given by 1->3, 2->5, 3->6, 4->4, 5->2, 6->1 and the map x -> 2x on Z/7: follow each point until it returns, and compare the two pictures of closed loops."
+    statements:
+      - {id: grp.permutations.symmetric-group, kind: definition, gist: "Sym(X) is the group of bijections X -> X under composition, composed right to left; S_n = Sym({1,...,n})"}
+      - {id: grp.permutations.order-of-sn, kind: theorem, gist: "S_n has n! elements"}
+      - {id: grp.permutations.sym-depends-only-on-cardinality, kind: theorem, gist: "a bijection f from X to Y gives an isomorphism Sym(X) -> Sym(Y), sigma -> f sigma f^-1"}
+      - {id: grp.permutations.cycle, kind: definition, gist: "the k-cycle (a_1 a_2 ... a_k); support and fixed points of a permutation; disjoint permutations"}
+      - {id: grp.permutations.disjoint-permutations-commute, kind: theorem, gist: "permutations with disjoint supports commute"}
+      - {id: grp.permutations.cycle-decomposition, kind: theorem, gist: "every permutation of a finite set is a product of disjoint cycles, uniquely up to the order of the factors"}
+      - {id: grp.permutations.sn-nonabelian, kind: theorem, gist: "S_n is abelian iff n <= 2"}
+    proofs:
+      - {of: grp.permutations.cycle-decomposition, slug: proof-orbits-of-the-cyclic-subgroup, idea: "i ~ sigma^k(i) is an equivalence relation; on each class sigma is one cycle; the classes and the cycles on them are forced by sigma, which gives uniqueness"}
+      - {of: grp.permutations.cycle-decomposition, slug: proof-induction-on-support, idea: "peel off the cycle through one moved point: what is left moves fewer points; strong induction on the size of the support"}
+      - {of: grp.permutations.disjoint-permutations-commute, slug: proof-check-pointwise, idea: "evaluate both products at a point moved by the first, by the second, or by neither; a permutation maps its support to itself"}
+      - {of: grp.permutations.order-of-sn, slug: proof-choose-images-one-at-a-time, idea: "n choices for the image of 1, then n-1 for the image of 2, and so on"}
+      - {of: grp.permutations.order-of-sn, slug: proof-cosets-of-the-point-stabiliser, idea: "the permutations fixing n form a copy of S_(n-1), and its left cosets are the n sets of permutations sending n to a given point; induct using the index"}
+      - {of: grp.permutations.sym-depends-only-on-cardinality, slug: proof-relabel, idea: "conjugating by f renames the points; check it respects composition and has inverse given by f^-1"}
+      - {of: grp.permutations.sn-nonabelian, slug: proof-two-transpositions-sharing-a-point, idea: "(1 2) and (2 3) do not commute once three points exist; S_1 and S_2 have order at most 2"}
+    false_statements:
+      - {id: grp.permutations.false-cycles-commute, gist: "any two cycles commute", witness: "in S_3, (1 2)(2 3) = (1 2 3) but (2 3)(1 2) = (1 3 2)"}
+      - {id: grp.permutations.false-commuting-means-disjoint, gist: "two permutations that commute have disjoint supports or one is a power of the other", witness: "(1 2)(3 4) and (1 3)(2 4) in S_4 commute, have the same support, and neither is a power of the other"}
+      - {id: grp.permutations.false-product-of-cycles-is-its-decomposition, gist: "a product of a 2-cycle and a 2-cycle has cycle type 2,2", witness: "(1 2)(1 3) = (1 3 2), a 3-cycle: the factors are not disjoint"}
+      - {id: grp.permutations.false-infinite-decomposition, gist: "every permutation of any set is a product of finitely many cycles", witness: "n -> n+1 on Z has a single infinite orbit and no finite cycle"}
+    examples:
+      - "x -> 2x on Z/7 is (1 2 4)(3 6 5), with 0 fixed"
+      - "the six elements of S_3 and the twenty-four of S_4 in cycle notation, grouped by shape"
+      - "(1 2 3)(2 3 4) = (1 2)(3 4) and (2 3 4)(1 2 3) = (1 3)(2 4), each computed point by point from the right"
+      - "the inverse of a cycle is the same cycle read backwards; (1 2 3) = (2 3 1) = (3 1 2) are three names for one permutation"
+      - "the perfect out-shuffle of 8 cards as a permutation and its cycles"
+      - "non-example: x -> 2x on Z/6 is not a bijection, and following a point runs into a tail before a loop"
+      - "non-example: n -> n+1 on Z is a permutation with no cycle decomposition into finite cycles"
+    exercise_themes:
+      - "convert between two-line notation, one-line notation and cycle notation, in both directions"
+      - "multiply cycles that are not disjoint, right to left, and redo the same products composing left to right to see what changes"
+      - "invert a permutation in cycle notation; invert a product"
+      - "list S_3 and S_4 by shape; count the elements of each shape in S_5"
+      - "count the k-cycles in S_n: n! / (k (n-k)!)"
+      - "true or false: statements on supports, disjointness and commuting"
+      - "supports: the support of a product, an inverse, a power and a conjugate"
+      - "solve x sigma = tau and sigma x tau = rho for x in S_5"
+      - "order the lines of the existence proof; supply the missing step in the uniqueness proof"
+      - "find the flaw in a computation that composes left to right, and in a 'proof' that all cycles commute"
+      - "cycle decomposition of structured maps: x -> ax + b on Z/n, x -> -x, the reversal i -> n+1-i, left multiplication by g on a finite group"
+      - "card shuffles: the out-shuffle and the in-shuffle of 2m cards as x -> 2x modulo 2m-1 and 2m+1"
+      - "prove S_n is non-abelian for n >= 3 and find the permutations commuting with both (1 2) and (2 3)"
+      - "the permutations fixing a given point, or mapping a given subset to itself, form a subgroup; identify it and find its index using Lagrange"
+      - "permutations of an infinite set: infinite orbits; the permutations with finite support form a subgroup"
+      - "explore: in how many permutations of n points does the point 1 lie in a cycle of length k? (the answer (n-1)! does not depend on k)"
+      - "show a bijection of sets induces an isomorphism of symmetric groups; match S_3 with the symmetries of a triangle and find the symmetries of a square inside S_4 (uses grp.zoo.s3, grp.zoo.d4)"
+    techniques: [tech.follow-one-point, tech.strong-induction-on-size, tech.transport-of-structure, tech.check-pointwise]
+
+  - slug: order-and-cycle-type
+    title: "Cycle type, order and powers of a permutation"
+    hard: false
+    assumes: [grp.foundations.order-of-element, grp.foundations.order-of-power, grp.foundations.commuting-coprime-orders, grp.permutations.cycle-decomposition, grp.permutations.disjoint-permutations-commute]
+    pair: "The powers of (1 2 3)(4 5) in S_5, which first return to the identity at the sixth, and the powers of (1 2 3 4)(5 6) in S_6, which return at the fourth and not the eighth: how do the cycle lengths decide the answer?"
+    statements:
+      - {id: grp.permutations.cycle-type, kind: definition, gist: "the cycle type of sigma in S_n is the partition of n formed by the lengths of its cycles, fixed points counted as parts of size 1"}
+      - {id: grp.permutations.order-from-cycle-type, kind: theorem, gist: "the order of a permutation is the least common multiple of its cycle lengths"}
+      - {id: grp.permutations.power-of-a-cycle, kind: theorem, gist: "the m-th power of a k-cycle is a product of gcd(k,m) disjoint cycles of length k/gcd(k,m)"}
+      - {id: grp.permutations.count-by-cycle-type, kind: theorem, gist: "the number of permutations in S_n with m_i cycles of length i for each i is n! divided by the product of i^(m_i) m_i!"}
+      - {id: grp.permutations.squares-in-sn, kind: theorem, gist: "sigma is a square in S_n iff for every even length the number of cycles of sigma of that length is even"}
+      - {id: grp.permutations.landau-function, kind: definition, gist: "g(n), the largest order of an element of S_n, is the largest lcm of a partition of n; g(1),...,g(10) = 1, 2, 3, 4, 6, 6, 12, 15, 20, 30"}
+    proofs:
+      - {of: grp.permutations.order-from-cycle-type, slug: proof-power-the-cycles-separately, idea: "disjoint cycles commute, so sigma^m is the product of the m-th powers of the cycles; with disjoint supports the product is the identity iff every factor is"}
+      - {of: grp.permutations.order-from-cycle-type, slug: proof-which-powers-fix-a-point, idea: "sigma^m fixes a point lying in a cycle of length k iff k divides m; sigma^m = e iff it fixes every point"}
+      - {of: grp.permutations.power-of-a-cycle, slug: proof-model-the-cycle-as-addition-mod-k, idea: "label the points by Z/k so the cycle is x -> x+1; its m-th power is x -> x+m, whose orbits are the cosets of the subgroup generated by m"}
+      - {of: grp.permutations.count-by-cycle-type, slug: proof-fill-a-template-and-divide, idea: "write the n points into a fixed pattern of brackets in n! ways; each permutation arises from exactly prod i^(m_i) m_i! fillings, by rotating each cycle and permuting cycles of equal length"}
+      - {of: grp.permutations.count-by-cycle-type, slug: proof-choose-the-cycles-in-turn, idea: "choose the points of each cycle by binomial coefficients, arrange each k-set into a cycle in (k-1)! ways, and divide by m_i! for the order of equal cycles"}
+      - {of: grp.permutations.squares-in-sn, slug: proof-square-each-cycle-then-interleave, idea: "squaring keeps an odd cycle a cycle and splits a 2k-cycle into two k-cycles; conversely an odd cycle is the square of a power of itself and two k-cycles interleave into one 2k-cycle"}
+    false_statements:
+      - {id: grp.permutations.false-order-is-product-of-lengths, gist: "the order of a permutation is the product of its cycle lengths", witness: "(1 2)(3 4) in S_4 has order 2, not 4"}
+      - {id: grp.permutations.false-order-at-most-n, gist: "an element of S_n has order at most n", witness: "(1 2 3)(4 5) in S_5 has order 6; n = 5 is the smallest case"}
+      - {id: grp.permutations.false-lcm-for-overlapping-cycles, gist: "the order of any product of cycles is the lcm of their lengths", witness: "(1 2)(2 3) = (1 2 3) has order 3, not 2"}
+      - {id: grp.permutations.false-same-order-same-type, gist: "two elements of S_n of the same order have the same cycle type", witness: "(1 2) and (1 2)(3 4) in S_4; n = 4 is the smallest case"}
+      - {id: grp.permutations.false-power-of-a-cycle-is-a-cycle, gist: "every power of a cycle is a cycle or the identity", witness: "(1 2 3 4)^2 = (1 3)(2 4)"}
+      - {id: grp.permutations.false-every-permutation-is-a-square, gist: "every permutation has a square root in S_n", witness: "(1 2) in S_2; in S_4 the transpositions and the 4-cycles are not squares"}
+    examples:
+      - "elements of S_4 by order: 1 of order 1, 9 of order 2, 8 of order 3, 6 of order 4; of S_5: 1, 25, 20, 30, 24 and 20 of orders 1, 2, 3, 4, 5, 6"
+      - "the powers of a 6-cycle have types 6; 3,3; 2,2,2; 3,3; 6; and the identity"
+      - "the square roots of (1 2)(3 4) in S_4 are the 4-cycles (1 3 2 4) and (1 4 2 3)"
+      - "Landau's function up to n = 12, with a partition attaining each value"
+      - "non-example: S_4 has no element of order 6 although 6 divides 24"
+      - "non-example: (1 2)(3 4)(5 6) has no square root in S_6, but has one in S_8 once (7 8) is appended"
+    exercise_themes:
+      - "compute the order of permutations given in any notation, after decomposing them"
+      - "count the elements of each order in S_4, S_5, S_6 and A_4"
+      - "the largest order in S_n for n up to 12; the first n with an element of order greater than n"
+      - "the smallest n for which S_n has an element of order m (6, 10, 12, 15, 30, a prime power)"
+      - "compute sigma^100 and sigma^-1 by reducing exponents cycle by cycle"
+      - "the cycle type of sigma^m from that of sigma; for which m is a power of a k-cycle again a k-cycle"
+      - "count permutations of a given type: n-cycles, fixed-point-free involutions, elements of type 3,3 in S_6"
+      - "elements of prime order p in S_n: their types and their number; S_n has one iff p <= n"
+      - "which elements of S_n are squares, cubes, m-th powers; count the square roots of a given permutation in small cases"
+      - "true or false: statements relating order, cycle type and powers"
+      - "the order of a product of two commuting permutations divides the lcm of the orders; an example where it is smaller; when equality is forced (uses grp.foundations.commuting-coprime-orders)"
+      - "which divisors d of n! are orders of elements of S_n: S_4 has no element of order 6, 8 or 12 (uses grp.cosets.lagrange for the necessary condition)"
+      - "the exponent of S_n is lcm(1,...,n)"
+      - "the order of the out-shuffle of 52 cards is the multiplicative order of 2 modulo 51"
+      - "prove that an element of prime order p in S_n with n < 2p is a p-cycle"
+      - "count the cyclic subgroups of order 3 in S_4 and of order 5 in S_5 (uses grp.foundations.subgroups-of-cyclic)"
+      - "explore: the number of solutions of x^2 = e in S_n for n up to 7 and a recurrence for it"
+    techniques: [tech.work-cycle-by-cycle, tech.model-a-cycle-as-z-mod-k, tech.count-two-ways, tech.reduce-exponent-mod-order]
+
+  - slug: conjugacy
+    title: "Conjugacy in S_n: relabelling, cycle type and centralisers"
+    hard: false
+    assumes: [grp.cosets.centraliser, grp.cosets.centre, grp.cosets.index, grp.cosets.lagrange, grp.permutations.cycle-decomposition, grp.permutations.cycle-type, grp.permutations.count-by-cycle-type, grp.permutations.power-of-a-cycle]
+    pair: "tau = (1 2 3)(4 5) conjugated by sigma = (1 4)(2 5 3), and the same tau conjugated by (1 2), each worked out point by point: compare each answer with tau after sigma has been applied to every symbol inside the brackets."
+    statements:
+      - {id: grp.permutations.conjugation-relabels, kind: theorem, gist: "sigma (a_1 ... a_k) sigma^-1 = (sigma(a_1) ... sigma(a_k)), and the same holds cycle by cycle for any product of cycles"}
+      - {id: grp.permutations.conjugacy-is-cycle-type, kind: theorem, gist: "two permutations are conjugate in S_n iff they have the same cycle type"}
+      - {id: grp.permutations.number-of-classes-of-sn, kind: theorem, gist: "the number of conjugacy classes of S_n is the number p(n) of partitions of n"}
+      - {id: grp.permutations.centraliser-of-permutation, kind: theorem, gist: "the centraliser in S_n of an element with m_i cycles of length i has order prod i^(m_i) m_i!; it is generated by the cycles and by permutations carrying cycles of equal length to one another"}
+      - {id: grp.permutations.centraliser-of-n-cycle, kind: theorem, gist: "the centraliser in S_n of an n-cycle, or of an (n-1)-cycle, is the cyclic group it generates"}
+      - {id: grp.permutations.centre-of-sn, kind: theorem, gist: "the centre of S_n is trivial for n >= 3"}
+      - {id: grp.permutations.conjugate-to-coprime-powers, kind: theorem, gist: "every element of S_n is conjugate to its inverse, and to each of its powers sigma^k with k coprime to the order of sigma"}
+    proofs:
+      - {of: grp.permutations.conjugation-relabels, slug: proof-chase-one-point, idea: "evaluate sigma tau sigma^-1 at sigma(a_i) and at a point not of the form sigma(a_i); then use that conjugation by sigma respects products"}
+      - {of: grp.permutations.conjugacy-is-cycle-type, slug: proof-align-and-read-off, idea: "one direction is the relabelling formula; for the other write the two permutations one above the other with cycles of equal length aligned and take sigma to be the vertical map"}
+      - {of: grp.permutations.centraliser-of-permutation, slug: proof-count-the-self-alignments, idea: "the sigma commuting with tau are the ways of writing tau under itself: a permutation of the cycles of each length together with a rotation of each cycle"}
+      - {of: grp.permutations.centraliser-of-permutation, slug: proof-divide-by-the-class-size, idea: "the conjugates of tau correspond to the left cosets of its centraliser, and the number of conjugates is known from the count by cycle type"}
+      - {of: grp.permutations.centre-of-sn, slug: proof-conjugate-by-a-transposition, idea: "if sigma(a) = b with a != b, pick c different from a and b; conjugating sigma by (b c) changes where a goes"}
+      - {of: grp.permutations.centre-of-sn, slug: proof-classes-of-size-one, idea: "a central element is alone in its class, and the class size formula equals 1 only for the identity when n >= 3"}
+      - {of: grp.permutations.conjugate-to-coprime-powers, slug: proof-same-cycle-type, idea: "a power coprime to every cycle length keeps every cycle a cycle of the same length"}
+      - {of: grp.permutations.number-of-classes-of-sn, slug: proof-classes-are-cycle-types, idea: "two permutations are conjugate exactly when they have the same cycle type, and the cycle types of elements of S_n are the partitions of n"}
+      - {of: grp.permutations.centraliser-of-n-cycle, slug: proof-commuting-forces-a-power, idea: "if tau commutes with the n-cycle sigma and tau(1) = sigma^j(1) then tau(sigma^i(1)) = sigma^(i+j)(1) for every i, so tau = sigma^j; for an (n-1)-cycle tau must fix the fixed point, and the same argument runs on the other n-1 points"}
+      - {of: grp.permutations.centraliser-of-n-cycle, slug: proof-compare-with-the-order-formula, idea: "the cyclic group lies in the centraliser, and the formula for the order of a centraliser gives n for an n-cycle and n-1 for an (n-1)-cycle"}
+    false_statements:
+      - {id: grp.permutations.false-same-order-conjugate, gist: "elements of S_n of the same order are conjugate", witness: "(1 2) and (1 2)(3 4) in S_4"}
+      - {id: grp.permutations.false-same-type-conjugate-in-a-subgroup, gist: "two elements of a subgroup H of S_n with the same cycle type are conjugate in H", witness: "(1 2 3) and (1 3 2) in A_3, which is abelian"}
+      - {id: grp.permutations.false-centraliser-of-a-cycle-is-cyclic, gist: "the centraliser in S_n of a k-cycle is the cyclic group it generates", witness: "(1 2) in S_4 commutes with (3 4); its centraliser has order 4. n = 4, k = 2 is the smallest case"}
+      - {id: grp.permutations.false-conjugator-is-unique, gist: "if tau and rho are conjugate there is exactly one sigma with sigma tau sigma^-1 = rho", witness: "for tau = rho = (1 2 3) in S_3 the three powers of tau all work; the solutions form a coset of the centraliser"}
+      - {id: grp.permutations.false-centre-trivial-for-all-n, gist: "the centre of S_n is trivial for every n >= 2", witness: "S_2 is abelian, so it is its own centre"}
+    examples:
+      - "the five classes of S_4, of sizes 1, 6, 3, 8, 6, with centralisers of orders 24, 4, 8, 3, 4"
+      - "the seven classes of S_5, of sizes 1, 10, 15, 20, 20, 30, 24"
+      - "all six sigma with sigma (1 2 3)(4 5) sigma^-1 = (1 4 2)(3 5)"
+      - "the centraliser of (1 2)(3 4) in S_4 is a dihedral group of order 8"
+      - "the centraliser of (1 2 3)(4 5 6) in S_6 has order 18"
+      - "non-example: in S_6 the transpositions and the products of three disjoint transpositions both form classes of size 15, yet they are different classes"
+    exercise_themes:
+      - "compute conjugates by relabelling, without multiplying out"
+      - "find one conjugating element, then all of them, and count them"
+      - "list the classes of S_n with their sizes for n up to 6 and check that the sizes add up to n!"
+      - "centralisers: orders and explicit descriptions for (1 2), (1 2)(3 4), an n-cycle, (1 2 3)(4 5 6)"
+      - "partitions of n and the number of classes for n up to 8"
+      - "the centre of S_n; the elements commuting with every transposition, with every 3-cycle"
+      - "true or false: conjugacy inside the subgroups D_4, V_4 and A_4 of S_4"
+      - "every element of S_n is conjugate to its inverse; when is sigma conjugate to sigma^2"
+      - "test subsets of S_4 for being normal subgroups by reading off unions of classes (uses grp.cosets.normal-subgroup)"
+      - "the proportion of pairs of elements of S_3 and of S_4 that commute, by adding centraliser orders"
+      - "prove that a permutation commuting with an n-cycle is a power of it"
+      - "find the flaw in a proof that elements of the same cycle type in A_4 are conjugate in A_4"
+      - "the conjugates of the subgroup generated by (1 2 3 4) in S_4; the normaliser in S_5 of the subgroup generated by a 5-cycle has order 20 (uses grp.cosets.normaliser)"
+      - "order the lines of the proof of the conjugacy criterion"
+      - "explore: which class of S_n is the largest, and which non-identity class is the smallest"
+      - "two cyclic subgroups of S_n are conjugate iff their generators have the same cycle type (uses grp.foundations.cyclic-group)"
+      - "for which sigma is the centraliser abelian; for which is it as small as the cyclic group generated by sigma"
+      - "a challenge: every element of S_n is a product of two elements of order at most 2"
+    techniques: [tech.conjugation-relabels, tech.align-and-read-off, tech.fibres-are-cosets, tech.count-two-ways, tech.normal-subgroup-is-union-of-classes]
+
+  - slug: generators-of-sn
+    title: "Generating sets of S_n"
+    hard: false
+    assumes: [grp.foundations.generated-subgroup, grp.permutations.cycle-decomposition, grp.permutations.conjugation-relabels, grp.permutations.power-of-a-cycle]
+    pair: "Sorting the row 3 1 4 2 by swapping neighbours while recording each swap, and writing (1 2 3 4) as a product of transpositions in two different ways: what do both show about how S_4 is built from swaps, and what do the two counts of swaps have in common?"
+    statements:
+      - {id: grp.permutations.cycle-as-transpositions, kind: theorem, gist: "(a_1 a_2 ... a_k) = (a_1 a_k) ... (a_1 a_3)(a_1 a_2), a product of k-1 transpositions"}
+      - {id: grp.permutations.generators-of-sn, kind: theorem, gist: "S_n is generated by all transpositions; by the adjacent transpositions (i i+1); by the transpositions (1 i); and by (1 2) together with (1 2 ... n)"}
+      - {id: grp.permutations.transposition-graph, kind: theorem, gist: "a set T of transpositions generates S_n iff the graph on {1,...,n} with an edge for each element of T is connected; so at least n-1 transpositions are needed"}
+      - {id: grp.permutations.transposition-and-n-cycle, kind: theorem, gist: "(a b) and (1 2 ... n) generate S_n iff gcd(b-a, n) = 1; for p prime any transposition and any p-cycle generate S_p"}
+      - {id: grp.permutations.transposition-merges-or-splits, kind: theorem, gist: "multiplying sigma by a transposition (a b) raises the number of cycles by 1 if a and b lie in the same cycle of sigma and lowers it by 1 otherwise"}
+      - {id: grp.permutations.minimal-transposition-length, kind: theorem, gist: "the least number of transpositions with product sigma is n - c(sigma), where c counts the cycles of sigma including fixed points"}
+      - {id: grp.permutations.adjacent-length-is-inversions, kind: theorem, gist: "the least number of adjacent transpositions with product sigma is the number of pairs i < j with sigma(i) > sigma(j)"}
+    proofs:
+      - {of: grp.permutations.generators-of-sn, slug: proof-split-each-cycle, idea: "every permutation is a product of cycles and every cycle is a product of transpositions"}
+      - {of: grp.permutations.generators-of-sn, slug: proof-sort-by-adjacent-swaps, idea: "induct on n: adjacent swaps bring the point n home, and what remains is a permutation of n-1 points"}
+      - {of: grp.permutations.generators-of-sn, slug: proof-conjugate-up-from-two-generators, idea: "conjugating (1 2) by powers of (1 2 ... n) gives every adjacent transposition"}
+      - {of: grp.permutations.transposition-graph, slug: proof-conjugate-along-a-path, idea: "(a b)(b c)(a b) = (a c), so a path gives the transposition of its ends; conversely the subgroup generated by T maps each component to itself"}
+      - {of: grp.permutations.transposition-and-n-cycle, slug: proof-relabel-to-adjacent-or-find-blocks, idea: "if gcd(b-a, n) = 1 the (b-a)-th power of the cycle is an n-cycle in which a and b are neighbours, and relabelling reduces to (1 2) and (1 2 ... n); if d = gcd > 1 both generators preserve the residue classes modulo d"}
+      - {of: grp.permutations.transposition-merges-or-splits, slug: proof-cut-or-join-the-cycles, idea: "write the cycle or two cycles containing a and b starting at a and at b and multiply out"}
+      - {of: grp.permutations.minimal-transposition-length, slug: proof-count-cycles-step-by-step, idea: "the identity has n cycles and each transposition changes the count by exactly one, so at least n - c are needed; splitting each cycle shows n - c suffice"}
+      - {of: grp.permutations.adjacent-length-is-inversions, slug: proof-each-adjacent-swap-moves-the-inversion-count-by-one, idea: "an adjacent swap creates or destroys exactly one inversion, and a permutation with an inversion has an adjacent one to remove"}
+      - {of: grp.permutations.cycle-as-transpositions, slug: proof-follow-each-point, idea: "apply the product from right to left to each a_i: a_i is first moved by (a_1 a_i), to a_1, and then by (a_1 a_(i+1)), to a_(i+1)"}
+      - {of: grp.permutations.cycle-as-transpositions, slug: proof-peel-off-one-transposition, idea: "(a_1 ... a_k) = (a_1 a_k)(a_1 ... a_(k-1)), and induct on k"}
+    false_statements:
+      - {id: grp.permutations.false-any-transposition-with-an-n-cycle, gist: "any transposition together with any n-cycle generates S_n", witness: "(1 3) and (1 2 3 4) generate a dihedral group of order 8 in S_4; n = 4 is the smallest case"}
+      - {id: grp.permutations.false-any-n-minus-one-transpositions, gist: "any n-1 distinct transpositions generate S_n", witness: "(1 2), (1 3), (2 3) in S_4 all fix 4 and generate a copy of S_3; n = 4 is the smallest case"}
+      - {id: grp.permutations.false-number-of-transpositions-is-determined, gist: "the number of transpositions in a factorisation of sigma is determined by sigma", witness: "(1 2 3) = (1 3)(1 2) = (1 2)(2 3) = (2 3)(1 2)(2 3)(1 2); only the parity is determined, which is the next lesson"}
+      - {id: grp.permutations.false-two-involutions-generate-sn, gist: "S_n is generated by two elements of order 2", witness: "S_4: two elements of order 2 generate a dihedral group, and the dihedral subgroups of S_4 have order at most 8 (S_3 is generated by two transpositions, so n = 4 is the smallest case)"}
+    examples:
+      - "(1 2 3 4 5) as a product of four transpositions in three ways"
+      - "3 1 4 2 has three inversions and is sorted by three adjacent swaps and no fewer"
+      - "(1 3) and (1 2 3 4) generate the symmetries of a square with vertices 1, 2, 3, 4 in order"
+      - "(1 2) and (2 3 ... n) generate S_n: conjugation gives every (1 i)"
+      - "in S_6, (1 2 3 4 5 6) with (1 2) generates S_6, with (1 3) a group of order 72, with (1 4) a group of order 24"
+      - "non-example: the three transpositions of S_3 generate S_3 but form a redundant generating set; any two suffice"
+    exercise_themes:
+      - "write given permutations as products of transpositions, of adjacent transpositions, and of transpositions (1 i)"
+      - "the least number of transpositions for a given permutation; which permutations need n-1"
+      - "inversion counts, the least number of adjacent swaps, and the permutation needing the most"
+      - "identify the subgroup of S_4 or S_5 generated by a given pair of permutations and find its order"
+      - "which sets of transpositions generate S_n: draw the graph; count the generating sets of n-1 transpositions for n = 3 and 4"
+      - "prove that (1 2) and (2 3 ... n) generate S_n, and that (1 2) and (1 2 ... n) do"
+      - "the gcd criterion for a transposition with an n-cycle, with n = 6 worked in full"
+      - "true or false: statements on generating sets"
+      - "two elements of order 2 generate a dihedral group, so S_n is not generated by two involutions for n >= 4 (uses grp.zoo.dn)"
+      - "S_n is not cyclic for n >= 3, so its least number of generators is 2"
+      - "write (i j) as a product of 2|i-j| - 1 adjacent transpositions and show that no fewer suffice"
+      - "a homomorphism from S_n is determined by the images of generators; a homomorphism from S_n to an abelian group has image of order at most 2 (uses grp.homs.homomorphism)"
+      - "verify the relations s_i s_j = s_j s_i for |i-j| > 1 and s_i s_(i+1) s_i = s_(i+1) s_i s_(i+1) among adjacent transpositions (the presentation is in grp.free.presentation)"
+      - "the subgroup mapping {1,2} to itself and the subgroup fixing a point: generators among the adjacent transpositions"
+      - "find the flaw in a 'proof' that (1 3) and (1 2 3 4) generate S_4"
+      - "prove that for p prime a transposition and a p-cycle generate S_p"
+      - "sliding-tile puzzles: each move is a transposition involving the blank; which arrangements of a 2 x 2 board with three tiles can be reached"
+      - "a challenge: an n-cycle is a product of n-1 transpositions in exactly n^(n-2) ways (check n = 3 and n = 4 by hand)"
+    techniques: [tech.reduce-to-generators, tech.conjugate-a-generator, tech.conjugation-relabels, tech.find-an-invariant, tech.induct-on-n-by-fixing-a-point]
+
+  - slug: sign
+    title: "The sign of a permutation"
+    hard: true
+    assumes: [grp.homs.homomorphism, grp.permutations.generators-of-sn, grp.permutations.cycle-as-transpositions, grp.permutations.transposition-merges-or-splits, grp.permutations.adjacent-length-is-inversions, grp.permutations.conjugacy-is-cycle-type]
+    pair: "The identity of S_3 written as a product of transpositions in several ways, always with an even number of factors, and (1 2 3) written in several ways, likewise always even; then (1 2), always odd: what would have to be proved for 'even' and 'odd' to be properties of the permutation and not of the way it is written?"
+    statements:
+      - {id: grp.permutations.sign, kind: theorem, gist: "for n >= 2 there is a homomorphism sgn from S_n onto {1,-1} sending every transposition to -1; equivalently no permutation is a product of an even number of transpositions and also of an odd number"}
+      - {id: grp.permutations.inversions, kind: definition, gist: "an inversion of sigma is a pair i < j with sigma(i) > sigma(j); inv(sigma) is the number of inversions"}
+      - {id: grp.permutations.sign-formulas, kind: theorem, gist: "sgn(sigma) = (-1)^inv(sigma) = (-1)^(n - c(sigma)), where c counts cycles including fixed points; it is the product over the cycles of (-1)^(length - 1)"}
+      - {id: grp.permutations.sign-of-a-cycle, kind: theorem, gist: "a k-cycle has sign (-1)^(k-1): cycles of even length are odd permutations and cycles of odd length are even"}
+      - {id: grp.permutations.sign-is-unique, kind: theorem, gist: "sgn is the only non-trivial homomorphism S_n -> {1,-1}; every homomorphism from S_n to an abelian group factors through sgn"}
+      - {id: grp.permutations.even-and-odd, kind: definition, gist: "sigma is even if sgn(sigma) = 1 and odd otherwise; elements of odd order, squares and commutators are even"}
+    proofs:
+      - {of: grp.permutations.sign, slug: proof-count-inversions, idea: "define the sign as the parity of the number of inversions; an adjacent transposition changes that number by exactly one, and adjacent transpositions generate S_n"}
+      - {of: grp.permutations.sign, slug: proof-act-on-the-difference-product, idea: "permuting the variables of Delta = prod over i < j of (x_i - x_j) sends Delta to plus or minus Delta; the factor is multiplicative because permuting variables is compatible with composition, and a transposition gives minus"}
+      - {of: grp.permutations.sign, slug: proof-count-cycles, idea: "a transposition changes the number of cycles by exactly one, so a product of m transpositions equal to sigma has m congruent to n - c(sigma) modulo 2"}
+      - {of: grp.permutations.sign, slug: proof-identity-is-not-an-odd-product, idea: "show directly that the identity is not a product of an odd number of transpositions: take the last symbol that occurs and push its occurrences leftwards until two factors cancel or the symbol occurs once, which is impossible; induct on the number of factors"}
+      - {of: grp.permutations.sign, slug: proof-determinant-of-the-permutation-matrix, idea: "send sigma to its permutation matrix and take the determinant; this is a proof only when det and its multiplicativity have been built without the sign, for example by cofactor expansion and row operations, and the lesson says so"}
+      - {of: grp.permutations.sign-formulas, slug: proof-evaluate-on-a-cycle, idea: "all the formulas are multiplicative or computed from a factorisation into k-1 transpositions per k-cycle, so it suffices to compare them on transpositions and cycles"}
+      - {of: grp.permutations.sign-is-unique, slug: proof-transpositions-are-conjugate-and-generate, idea: "a homomorphism to an abelian group is constant on a conjugacy class; all transpositions are conjugate, generate S_n, and have image of order at most 2"}
+      - {of: grp.permutations.sign-of-a-cycle, slug: proof-write-the-cycle-as-transpositions, idea: "a k-cycle is a product of k-1 transpositions, each of sign -1, and the sign is multiplicative"}
+      - {of: grp.permutations.sign-of-a-cycle, slug: proof-count-the-inversions-of-a-standard-cycle, idea: "conjugate permutations have the same sign, so take (1 2 ... k), whose bottom row 2, 3, ..., k, 1 has exactly k-1 inversions"}
+    false_statements:
+      - {id: grp.permutations.false-even-order-means-odd, gist: "a permutation of even order is an odd permutation", witness: "(1 2)(3 4) in S_4 has order 2 and is even"}
+      - {id: grp.permutations.false-even-length-cycle-is-even, gist: "a cycle of even length is an even permutation", witness: "the transposition (1 2) in S_2 is a cycle of length 2 and is odd"}
+      - {id: grp.permutations.false-sign-is-parity-of-cycle-count, gist: "sgn(sigma) = (-1)^(number of cycles of sigma)", witness: "the identity of S_1, or of S_3, has an odd number of cycles and sign +1; the exponent must be n - c, and the formula is right only for even n"}
+      - {id: grp.permutations.false-every-even-permutation-is-a-square, gist: "every even permutation is the square of some permutation", witness: "(1 2 3 4)(5 6) in S_6 is even and not a square; n = 6 is the smallest case"}
+      - {id: grp.permutations.false-parity-for-any-generating-set, gist: "for any generating set the parity of the number of factors is determined by the element", witness: "in A_3 the generator (1 2 3) equals (1 3 2)(1 3 2): one 3-cycle is also a product of two"}
+    examples:
+      - "the six elements of S_3 with inversion counts 0, 1, 1, 2, 2, 3 and the resulting signs"
+      - "the sign read from the cycle type for every type in S_5 and S_6"
+      - "Delta for n = 3 under (1 2) and under (1 2 3), written out in full"
+      - "the reversal i -> n+1-i has n(n-1)/2 inversions, so it is even iff n is congruent to 0 or 1 modulo 4"
+      - "a quarter turn of one face of a Rubik's cube is a 4-cycle of corners and a 4-cycle of edges: odd on each, even on all twenty pieces"
+      - "caution: the Leibniz formula for the determinant contains the sign, so the determinant proof is circular unless det is constructed another way"
+      - "non-example: 'number of factors modulo 3' for products of 3-cycles in A_4 is not well defined"
+    exercise_themes:
+      - "compute the sign four ways: inversions, cycle type, a transposition factorisation, n minus the number of cycles"
+      - "list the even cycle types for n up to 7; show an element of odd order is even"
+      - "inversions: of the inverse, of the reversal, of sigma followed by the reversal; inv(sigma) as a number of adjacent swaps"
+      - "the sign of a product, an inverse, a conjugate and a power"
+      - "true or false: parity against order, squares, commutators, cycle lengths"
+      - "prove that exactly half of S_n is even for n >= 2, once by a bijection and once by the first isomorphism theorem (uses grp.homs.first-isomorphism)"
+      - "all homomorphisms from S_n to {1,-1}, to C_m, and to an abelian group"
+      - "order the lines of the cycle-count proof; supply the merge-or-split step; find the flaw in a proof that silently assumes the parity is well defined, and in a circular determinant proof"
+      - "the sign of standard maps: a rotation of n points, x -> ax + b on Z/n, x -> x^-1 on a finite abelian group, left multiplication by g on a finite group"
+      - "the 15-puzzle: the position with 14 and 15 exchanged cannot be solved"
+      - "puzzles: no sequence of face turns of a Rubik's cube exchanges two corners and leaves every other piece in place"
+      - "a subgroup of S_n that contains an odd permutation has exactly half of its elements even (uses grp.cosets.index-two-normal)"
+      - "permutation matrices: the matrix of a product, the effect of exchanging two rows, the sign as a determinant"
+      - "the polynomials fixed by every even permutation: Delta squared is symmetric, Delta is not (explore for n = 3)"
+      - "the sign of the permutation that a transposition of S_n induces on the 2-element subsets; for which n does S_n act on 2-subsets by even permutations"
+      - "example hunt: the smallest n for which A_n has an element of order 6; an odd permutation of order 6 in S_5; two odd permutations whose product is a 3-cycle"
+      - "a challenge: the sum over sigma in S_n of sgn(sigma) x^c(sigma) equals x(x-1)...(x-n+1)"
+      - "a challenge: for an odd prime p the sign of x -> ax on the non-zero residues modulo p is 1 iff a is a square modulo p (uses grp.foundations.cyclic-group for a generator)"
+    techniques: [tech.find-an-invariant, tech.check-on-generators, tech.well-definedness-check, tech.let-the-group-act, tech.track-the-change-per-step]
+
+  - slug: alternating-group
+    title: "The alternating group and its generators"
+    hard: false
+    assumes: [grp.permutations.sign, grp.permutations.sign-is-unique, grp.permutations.sign-of-a-cycle, grp.permutations.conjugation-relabels, grp.permutations.generators-of-sn, grp.homs.first-isomorphism, grp.homs.kernel-normal, grp.cosets.index-two-normal, grp.cosets.quotient-group, grp.cosets.lagrange]
+    pair: "S_3 split into its even and odd elements, and S_4 likewise: multiply every even element by (1 2) and check that each odd element appears exactly once."
+    statements:
+      - {id: grp.permutations.alternating-group, kind: theorem, gist: "A_n, the kernel of sgn, is a normal subgroup of S_n of index 2 and order n!/2 for n >= 2"}
+      - {id: grp.permutations.an-generated-by-3-cycles, kind: theorem, gist: "for n >= 3, A_n is generated by the 3-cycles"}
+      - {id: grp.permutations.smaller-generating-sets-of-an, kind: theorem, gist: "A_n is generated by the 3-cycles (1 2 i), and by the 3-cycles (i i+1 i+2); for n >= 5 it is generated by the products of two disjoint transpositions"}
+      - {id: grp.permutations.unique-subgroup-of-index-two, kind: theorem, gist: "A_n is the only subgroup of index 2 in S_n"}
+      - {id: grp.permutations.subgroup-half-even, kind: theorem, gist: "a subgroup H of S_n either lies in A_n or has exactly half of its elements even, and then H intersect A_n is normal of index 2 in H"}
+      - {id: grp.permutations.three-cycles-conjugate-in-an, kind: theorem, gist: "for n >= 5 any two 3-cycles are conjugate in A_n"}
+      - {id: grp.permutations.commutators-in-sn, kind: theorem, gist: "every commutator in S_n is even and every 3-cycle is a commutator of two transpositions, so the commutators of S_n generate A_n"}
+    proofs:
+      - {of: grp.permutations.alternating-group, slug: proof-kernel-of-the-sign, idea: "sgn is onto a group of order 2, so its kernel is normal of index 2 by the first isomorphism theorem"}
+      - {of: grp.permutations.alternating-group, slug: proof-multiply-by-a-transposition, idea: "sigma -> (1 2) sigma is a bijection between the even and the odd permutations"}
+      - {of: grp.permutations.an-generated-by-3-cycles, slug: proof-pair-up-transpositions, idea: "an even permutation is a product of pairs of transpositions, and (a b)(a c) = (a c b), (a b)(c d) = (a c b)(a c d)"}
+      - {of: grp.permutations.an-generated-by-3-cycles, slug: proof-fix-a-point-and-induct, idea: "multiply an even permutation by one 3-cycle so that it fixes n, then it is an even permutation of n-1 points"}
+      - {of: grp.permutations.unique-subgroup-of-index-two, slug: proof-index-two-contains-every-square, idea: "the quotient by a subgroup of index 2 has order 2, so every square lies in the subgroup; every 3-cycle is a square, and 3-cycles generate A_n"}
+      - {of: grp.permutations.unique-subgroup-of-index-two, slug: proof-the-quotient-map-is-the-sign, idea: "a subgroup of index 2 is the kernel of a homomorphism onto {1,-1}, and sgn is the only such homomorphism"}
+      - {of: grp.permutations.subgroup-half-even, slug: proof-restrict-the-sign, idea: "restrict sgn to H: its image is trivial or all of {1,-1}"}
+      - {of: grp.permutations.three-cycles-conjugate-in-an, slug: proof-repair-the-parity-with-a-spare-transposition, idea: "conjugate by any sigma in S_n; if sigma is odd, first multiply it by a transposition of two points outside the 3-cycle, which exists when n >= 5 and commutes with the 3-cycle"}
+      - {of: grp.permutations.commutators-in-sn, slug: proof-sign-kills-commutators-and-one-explicit-commutator, idea: "sgn of a commutator is 1 because {1,-1} is abelian; (a b)(a c)(a b)(a c) = (a b c)"}
+      - {of: grp.permutations.smaller-generating-sets-of-an, slug: proof-express-each-3-cycle, idea: "write an arbitrary 3-cycle in terms of the proposed generators by conjugating inside the subgroup they generate; for double transpositions (a b)(c d) times (a b)(d e) is a 3-cycle"}
+    false_statements:
+      - {id: grp.permutations.false-odd-permutations-form-a-subgroup, gist: "the odd permutations form a subgroup of S_n", witness: "in S_2 the only odd permutation is (1 2), whose square is the even identity"}
+      - {id: grp.permutations.false-3-cycles-conjugate-in-every-an, gist: "any two 3-cycles are conjugate in A_n for every n >= 3", witness: "(1 2 3) and (1 3 2) are not conjugate in A_3, which is abelian, nor in A_4"}
+      - {id: grp.permutations.false-double-transpositions-generate-a4, gist: "the products of two disjoint transpositions generate A_n for every n >= 4", witness: "in A_4 they generate only the Klein four-group"}
+      - {id: grp.permutations.false-k-cycles-generate-an, gist: "for every k with 3 <= k <= n the k-cycles generate A_n", witness: "the 4-cycles in S_4 are odd, so they generate a subgroup not contained in A_4 (in fact S_4)"}
+      - {id: grp.permutations.false-at-most-one-subgroup-of-index-two, gist: "a group has at most one subgroup of index 2", witness: "the Klein four-group has three"}
+    examples:
+      - "A_3 is cyclic of order 3; A_4 consists of the identity, three double transpositions and eight 3-cycles"
+      - "A_5 by type: 1 identity, 15 double transpositions, 20 3-cycles, 24 5-cycles"
+      - "(1 2 3 4 5) and (1 2)(3 4) written as products of 3-cycles"
+      - "the dihedral subgroup of S_4 generated by (1 2 3 4) and (1 3): its even elements form the Klein four-group"
+      - "S_n embeds in A_(n+2): send an odd sigma to sigma (n+1 n+2)"
+      - "non-example: A_4 is not generated by its elements of order 2"
+    exercise_themes:
+      - "decide membership of A_n; list A_4; count the even elements of each type in S_5 and S_6"
+      - "write even permutations as products of 3-cycles, of cycles (1 2 i), of cycles (i i+1 i+2)"
+      - "prove |A_n| = n!/2 in two ways"
+      - "A_n is the only subgroup of index 2 in S_n; a normal subgroup of S_n containing a transposition is S_n"
+      - "the half-even lemma applied to the dihedral group of an n-gon, to a cyclic subgroup, and to a subgroup of odd order"
+      - "conjugacy of 3-cycles in A_n for n >= 5, and the failure for n = 3 and 4"
+      - "the centre of A_n is trivial for n >= 4; A_n is abelian iff n <= 3 (uses grp.cosets.centre)"
+      - "commutators: every 3-cycle is a commutator of elements of A_n when n >= 5; the commutators of A_4 lie in the Klein four-group"
+      - "generation by k-cycles: the k-cycles generate A_n for odd k and S_n for even k"
+      - "two generators: (1 2 3) with (1 2 ... n) for n odd, and (1 2 3) with (2 3 ... n) for n even, generate A_n"
+      - "true or false: parity and subgroups"
+      - "S_n embeds in A_(n+2); for n = 2, 3, 4 decide whether S_n embeds in A_(n+1) (uses grp.cosets.lagrange)"
+      - "which symmetries of a regular n-gon are even permutations of its vertices (uses grp.zoo.dn)"
+      - "A_n is the subgroup of S_n generated by all squares"
+      - "a subgroup of S_n of odd order lies in A_n; so does any subgroup with no subgroup of index 2"
+      - "order the lines of the 3-cycle generation proof; find the flaw in 'A_n is generated by elements of order 3, so every element of A_n has order 3'"
+      - "explore: for which even n does A_n contain an element of order n (it fails for n = 4, 6, 8 and holds for n = 10, 12)"
+      - "the quotient S_n / A_n and the cosets of A_n described concretely (uses grp.cosets.quotient-group)"
+    techniques: [tech.index-two-contains-squares, tech.restrict-the-homomorphism, tech.reduce-to-generators, tech.repair-with-a-centralising-element, tech.conjugation-relabels]
+
+  - slug: cayley
+    title: "Cayley's theorem and the regular representation"
+    hard: false
+    assumes: [grp.homs.homomorphism, grp.homs.first-isomorphism, grp.foundations.order-of-element, grp.cosets.coset, grp.cosets.lagrange, grp.cosets.index-two-normal, grp.permutations.sign-formulas, grp.permutations.subgroup-half-even, grp.permutations.sym-depends-only-on-cardinality, grp.permutations.order-from-cycle-type]
+    pair: "The multiplication table of C_4 read row by row as four permutations of its elements, and the table of V_4 read in the same way: how do the rows compose, and what cycle shapes occur in each?"
+    statements:
+      - {id: grp.permutations.cayley, kind: theorem, gist: "g -> (x -> gx) is an injective homomorphism from G to Sym(G); so a group of order n is isomorphic to a subgroup of S_n"}
+      - {id: grp.permutations.regular-representation, kind: definition, gist: "the left regular representation lambda(g): x -> gx and the right regular representation rho(g): x -> x g^-1 of a group on itself"}
+      - {id: grp.permutations.regular-representations-centralise, kind: theorem, gist: "lambda(G) and rho(G) commute elementwise, and each is the full centraliser of the other in Sym(G)"}
+      - {id: grp.permutations.cycle-type-of-a-translation, kind: theorem, gist: "if g has order m in a group of order n then lambda(g) is a product of n/m disjoint m-cycles; it fixes no point unless g = e"}
+      - {id: grp.permutations.order-twice-odd, kind: theorem, gist: "a group of order 2m with m odd has a normal subgroup of index 2; more generally so does a group of order 2^a m, m odd, a >= 1, that contains an element of order 2^a"}
+      - {id: grp.permutations.minimal-degree, kind: definition, gist: "the minimal degree of a finite group G is the least n such that G is isomorphic to a subgroup of S_n; it is at most |G|, and equals p^k for a cyclic group of order p^k"}
+      - {id: grp.permutations.embeds-in-alternating-and-linear-groups, kind: theorem, gist: "every finite group is isomorphic to a subgroup of some A_n and, for every field F, of some GL_n(F)"}
+    proofs:
+      - {of: grp.permutations.cayley, slug: proof-left-multiplication, idea: "left multiplication by g is a bijection with inverse left multiplication by g^-1, products go to composites, and only e acts as the identity because gx = x forces g = e"}
+      - {of: grp.permutations.regular-representations-centralise, slug: proof-a-map-commuting-with-left-translations-is-a-right-translation, idea: "if f commutes with every lambda(g) then f(x) = f(x e) = x f(e), so f is right multiplication by f(e)"}
+      - {of: grp.permutations.cycle-type-of-a-translation, slug: proof-cycles-are-right-cosets, idea: "the cycle of lambda(g) through x is the right coset of the subgroup generated by g that contains x, and every such coset has m elements"}
+      - {of: grp.permutations.order-twice-odd, slug: proof-sign-of-the-regular-representation, idea: "an element of order 2^a acts as m cycles of length 2^a, an odd number of odd permutations; so the image of G is not inside the alternating group and its even elements form a subgroup of index 2"}
+      - {of: grp.permutations.embeds-in-alternating-and-linear-groups, slug: proof-pad-with-a-transposition-and-use-permutation-matrices, idea: "S_n embeds in A_(n+2) by multiplying odd elements by a fixed transposition of two new points; sigma -> its permutation matrix embeds S_n in GL_n(F)"}
+    false_statements:
+      - {id: grp.permutations.false-cayley-degree-is-least, gist: "a group of order n does not embed in S_m for any m < n", witness: "S_3 has order 6 and is S_3; no group of order less than 6 is a witness"}
+      - {id: grp.permutations.false-right-multiplication-is-a-homomorphism, gist: "g -> (x -> xg) is a homomorphism from G to Sym(G)", witness: "in S_3 it reverses products: right multiplication by gh is right multiplication by g followed by right multiplication by h; a non-abelian group is needed, and S_3 is the smallest"}
+      - {id: grp.permutations.false-order-four-times-odd, gist: "a group of order 4m with m odd has a subgroup of index 2", witness: "A_4, of order 12, has no subgroup of order 6"}
+      - {id: grp.permutations.false-regular-image-is-normal, gist: "the image of G in Sym(G) under the regular representation is a normal subgroup", witness: "the cyclic group generated by (1 2 3 4) is not normal in S_4; C_4 is the smallest witness"}
+      - {id: grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate, gist: "two isomorphic subgroups of S_n are conjugate in S_n", witness: "the subgroups of S_4 generated by (1 2) and by (1 2)(3 4) both have order 2"}
+    examples:
+      - "C_3, C_4, V_4 and S_3 written out as subgroups of S_3, S_4, S_4 and S_6"
+      - "Q_8 as a subgroup of S_8, with i -> (1 2 3 4)(5 6 7 8)-type elements and -1 -> a product of four transpositions"
+      - "the regular representation of S_3: transpositions become products of three 2-cycles, which are odd; 3-cycles become products of two 3-cycles"
+      - "D_4 has order 8 and embeds in S_4; Q_8 embeds in no S_n with n < 8 (stated here, proved with actions in grp.actions)"
+      - "non-example: right multiplication without the inverse reverses the order of products"
+      - "non-example: conjugation g -> (x -> g x g^-1) is a homomorphism to Sym(G) but is injective only when the centre is trivial"
+    exercise_themes:
+      - "write out the regular representation of C_4, V_4, S_3, D_4 and Q_8 as explicit permutations"
+      - "the cycle type and the sign of lambda(g); decide when lambda(G) lies in the alternating group"
+      - "a group of order 2m with m odd: find the subgroup of index 2 for C_6, S_3, D_5, D_7 and prove it exists in general"
+      - "no group of order 2m with m odd and m > 1 is simple (uses grp.homs.simple-group)"
+      - "a challenge: a group of order 2^a m, m odd, containing an element of order 2^a has a normal subgroup of order m"
+      - "true or false: statements on embeddings in symmetric groups"
+      - "minimal degrees of C_n for small n, V_4, S_3, D_4, C_6 and C_2 x C_2 x C_2, with proofs of minimality from orders of elements and Lagrange"
+      - "lambda and rho commute; each is the centraliser of the other; they are conjugate in Sym(G) by x -> x^-1"
+      - "the normaliser of lambda(G) in Sym(G) contains the automorphisms of G (uses grp.homs.automorphism-group; the full statement is grp.products.holomorph)"
+      - "embed a given finite group in an alternating group, in GL_n(F), and in a group generated by two elements"
+      - "Cayley for infinite groups: Z acting on itself by translation"
+      - "the rows of a Cayley table are permutations without fixed points apart from the row of e; which Latin squares of order 4 are Cayley tables"
+      - "find the flaw in a proof of Cayley's theorem that uses x -> xg"
+      - "the image of S_3 in S_6 is not conjugate to the copy of S_3 that fixes 4, 5, 6"
+      - "a subgroup of S_n that moves each point to each other point in exactly one way has order n; the Klein four-groups of S_4 of this kind"
+      - "there are only finitely many groups of order n up to isomorphism: a bound from Cayley's theorem"
+      - "conjugation as a map to Sym(G): its kernel is the centre (uses grp.homs.inner-automorphisms)"
+      - "order the lines of the proof of Cayley's theorem, with two lines that do not belong"
+    techniques: [tech.let-the-group-act, tech.restrict-the-homomorphism, tech.build-an-action-to-get-a-homomorphism, tech.transport-of-structure]
+
+  - slug: class-splitting
+    title: "Conjugacy classes of A_n: when a class of S_n splits"
+    hard: true
+    assumes: [grp.permutations.conjugacy-is-cycle-type, grp.permutations.centraliser-of-permutation, grp.permutations.count-by-cycle-type, grp.permutations.alternating-group, grp.permutations.sign-of-a-cycle, grp.permutations.conjugation-relabels, grp.cosets.centraliser, grp.cosets.index, grp.cosets.normaliser]
+    pair: "The eight 3-cycles of S_4 seen from inside A_4, where no even permutation carries (1 2 3) to (1 3 2), and the twenty 3-cycles of S_5 seen from inside A_5, where (4 5) repairs the parity of any conjugator: what is different?"
+    statements:
+      - {id: grp.permutations.splitting-by-centraliser, kind: theorem, gist: "for x in A_n, the S_n-class of x is a single A_n-class iff some odd permutation commutes with x; otherwise it is the union of two A_n-classes of equal size, exchanged by conjugation by any odd permutation"}
+      - {id: grp.permutations.class-splitting-in-an, kind: theorem, gist: "the S_n-class of x in A_n splits into two A_n-classes iff the cycle type of x, fixed points included, consists of distinct odd parts"}
+      - {id: grp.permutations.classes-of-a5, kind: theorem, gist: "A_5 has five classes, of sizes 1, 15, 20, 12, 12; a 5-cycle x is conjugate in A_5 to x^-1 but not to x^2"}
+      - {id: grp.permutations.classes-of-small-an, kind: theorem, gist: "class sizes: A_4: 1, 3, 4, 4; A_6: 1, 45, 40, 40, 90, 72, 72; A_7: 1, 105, 70, 210, 280, 630, 504, 360, 360"}
+      - {id: grp.permutations.number-of-classes-of-an, kind: theorem, gist: "the number of classes of A_n is the number of even cycle types plus the number of partitions of n into distinct odd parts"}
+      - {id: grp.permutations.conjugate-to-inverse-in-an, kind: theorem, gist: "an element of A_n whose cycle type has distinct odd parts is conjugate in A_n to its inverse iff the number of parts congruent to 3 modulo 4 is even; every other element of A_n is conjugate in A_n to its inverse"}
+    proofs:
+      - {of: grp.permutations.splitting-by-centraliser, slug: proof-repair-the-conjugator-with-an-odd-centralising-element, idea: "if c is odd and commutes with x then g and gc conjugate x to the same element and one of them is even; if no such c exists, an even g and an odd t with g x g^-1 = t x t^-1 would give the odd centralising element g^-1 t"}
+      - {of: grp.permutations.splitting-by-centraliser, slug: proof-compare-centraliser-indices, idea: "the class of x in a group has as many elements as the index of the centraliser; the centraliser in A_n is the even part of the centraliser in S_n, of index 1 or 2 in it"}
+      - {of: grp.permutations.class-splitting-in-an, slug: proof-exhibit-an-odd-centralising-element-or-count, idea: "a cycle of even length of x is odd and commutes with x; two cycles of the same odd length k are exchanged by a product of k transpositions commuting with x; with distinct odd parts the centraliser has order the product of the parts and is generated by the cycles, all even"}
+      - {of: grp.permutations.classes-of-a5, slug: proof-apply-the-criterion-type-by-type, idea: "of the types 1^5, 2^2 1, 3 1^2 and 5 only the last has distinct odd parts; the normaliser of the subgroup generated by a 5-cycle has order 20 in S_5 and 10 in A_5, which decides which powers are conjugate"}
+      - {of: grp.permutations.number-of-classes-of-an, slug: proof-count-split-types-twice, idea: "each even type gives one class, or two when it splits"}
+      - {of: grp.permutations.conjugate-to-inverse-in-an, slug: proof-sign-of-the-cycle-reversing-permutation, idea: "x is carried to x^-1 by reversing each cycle, a product of (k-1)/2 transpositions on a cycle of odd length k; when the centraliser is even all conjugators have this parity"}
+      - {of: grp.permutations.classes-of-small-an, slug: proof-test-each-even-cycle-type, idea: "list the even cycle types with their sizes in S_n; exactly those with distinct odd parts split in half: (3,1) for n = 4, (5,1) for n = 6, (7) for n = 7"}
+    false_statements:
+      - {id: grp.permutations.false-same-type-conjugate-in-an, gist: "two elements of A_n of the same cycle type are conjugate in A_n", witness: "(1 2 3) and (1 3 2) in A_3; in A_4 for a non-abelian example"}
+      - {id: grp.permutations.false-every-class-splits, gist: "every class of S_n contained in A_n splits into two classes of A_n", witness: "the three double transpositions form a single class of A_4"}
+      - {id: grp.permutations.false-splits-iff-all-cycles-odd, gist: "a class splits iff every cycle of x has odd length", witness: "the 3-cycles of A_5 have type 3,1,1 with the part 1 repeated; they form one class of 20"}
+      - {id: grp.permutations.false-5-cycle-conjugate-to-all-powers, gist: "a 5-cycle is conjugate in A_5 to each of its non-trivial powers", witness: "(1 2 3 4 5) and its square (1 3 5 2 4) lie in different classes of A_5"}
+    examples:
+      - "A_4: 12 = 1 + 3 + 4 + 4, and a 3-cycle and its inverse lie in different classes"
+      - "A_5: 60 = 1 + 15 + 20 + 12 + 12; A_6: 360 = 1 + 45 + 40 + 40 + 90 + 72 + 72"
+      - "the cycle types with distinct odd parts for n up to 10: 3; 3,1; 5; 5,1; 7; 7,1 and 5,3; 9 and 5,3,1; 9,1 and 7,3"
+      - "the centraliser of (1 2 3 4 5) is the same in S_5 and in A_5, so the class of 24 splits into 12 + 12"
+      - "in A_7 a 7-cycle x is conjugate to x^2 and x^4 and not to x^3, x^5, x^6"
+      - "non-example: (1 2 3)(4 5 6) commutes with the odd permutation (1 4)(2 5)(3 6), so its class of 40 in S_6 does not split"
+    exercise_themes:
+      - "for every even cycle type with n up to 9 decide whether the class splits, and give the class sizes of A_n for n up to 7"
+      - "the number of classes of A_n for n up to 8"
+      - "decide whether two given elements are conjugate in A_n; find an even conjugator or prove there is none"
+      - "is x conjugate to its inverse in A_n: A_4, A_5, A_6, A_7, and the criterion modulo 4"
+      - "which powers of a 5-cycle are conjugate to it in A_5; the same for a 7-cycle in A_7"
+      - "true or false: statements on classes of A_n, with fixed points as the trap"
+      - "centralisers in A_n and their orders; the class splits iff the centraliser lies in A_n"
+      - "the general lemma for a subgroup H of index 2 in a group G: a G-class inside H is one H-class or two of equal size (uses grp.cosets.index-two-normal)"
+      - "apply the lemma to the rotations inside D_n and to a cyclic subgroup of order 4 inside Q_8 (uses grp.zoo.dn, grp.zoo.q8)"
+      - "generalise to a normal subgroup of index m: the class of x splits into [G : H C_G(x)] classes (uses grp.cosets.product-is-subgroup)"
+      - "order the lines of the proof of the criterion; find the flaw in an argument that forgets the fixed points"
+      - "check that class size times centraliser order is the group order for every class of A_5 (uses grp.cosets.index)"
+      - "the two kinds of elements of order 3 in A_6, each forming a class of 40"
+      - "example hunt: the smallest n >= 5 for which A_n has an element not conjugate to its inverse"
+      - "explore: the partitions of n into distinct odd parts are as many as the partitions of n equal to their own transpose"
+      - "normalisers in A_n and S_n of the subgroup generated by a p-cycle for p = 3, 5, 7 (uses grp.cosets.normaliser)"
+    techniques: [tech.repair-with-a-centralising-element, tech.fibres-are-cosets, tech.restrict-to-a-subgroup-of-index-two, tech.conjugation-relabels, tech.count-two-ways]
+
+  - slug: s4-and-a4
+    title: "S_4 and A_4: normal subgroups and the missing subgroup of order 6"
+    hard: false
+    assumes: [grp.permutations.conjugacy-is-cycle-type, grp.permutations.conjugation-relabels, grp.permutations.classes-of-small-an, grp.permutations.alternating-group, grp.permutations.an-generated-by-3-cycles, grp.cosets.normal-subgroup, grp.cosets.lagrange, grp.cosets.index-two-normal, grp.cosets.quotient-group, grp.cosets.product-formula, grp.homs.first-isomorphism, grp.homs.kernel-normal]
+    pair: "The three ways of splitting {1,2,3,4} into two pairs, permuted by the elements of S_4, and the three double transpositions, permuted by conjugation: in each case, which elements of S_4 move nothing?"
+    statements:
+      - {id: grp.permutations.normal-iff-union-of-classes, kind: theorem, gist: "a subgroup is normal iff it is a union of conjugacy classes; so the order of a normal subgroup of a finite group is a sum of class sizes, including the 1 for the identity, that divides the order of the group"}
+      - {id: grp.permutations.klein-four-in-s4, kind: theorem, gist: "V = {e, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)} is a normal subgroup of S_4 contained in A_4"}
+      - {id: grp.permutations.normal-subgroups-of-s4, kind: theorem, gist: "the normal subgroups of S_4 are 1, V, A_4 and S_4; those of A_4 are 1, V and A_4"}
+      - {id: grp.permutations.s4-modulo-v4, kind: theorem, gist: "S_4/V is isomorphic to S_3 and A_4/V to C_3; the copy of S_3 fixing the point 4 meets V trivially and S_4 = V S_3"}
+      - {id: grp.permutations.a4-no-subgroup-of-order-6, kind: theorem, gist: "A_4 has no subgroup of order 6"}
+      - {id: grp.permutations.subgroups-of-a4, kind: theorem, gist: "A_4 has exactly ten subgroups: the trivial one, three of order 2, four of order 3, V, and A_4"}
+    proofs:
+      - {of: grp.permutations.normal-iff-union-of-classes, slug: proof-unwind-the-definition, idea: "g N g^-1 = N for all g says exactly that N contains the whole class of each of its elements"}
+      - {of: grp.permutations.normal-subgroups-of-s4, slug: proof-add-up-class-sizes, idea: "the class sizes are 1, 3, 6, 8, 6; the only sums containing the 1 that divide 24 are 1, 1+3, 1+3+8 and 24, and each of these is a subgroup"}
+      - {of: grp.permutations.normal-subgroups-of-s4, slug: proof-what-a-normal-subgroup-is-forced-to-contain, idea: "a normal subgroup containing a transposition or a 4-cycle contains all of them and is S_4; one containing a 3-cycle contains A_4; otherwise it lies in V and contains all three double transpositions or none"}
+      - {of: grp.permutations.s4-modulo-v4, slug: proof-permute-the-three-pairings, idea: "S_4 permutes the three partitions of {1,2,3,4} into two pairs; this is a homomorphism onto S_3 whose kernel is V"}
+      - {of: grp.permutations.s4-modulo-v4, slug: proof-s3-is-a-complement, idea: "the S_3 fixing 4 meets V trivially and |V||S_3| = 24, so the quotient map restricted to S_3 is an isomorphism onto S_4/V"}
+      - {of: grp.permutations.a4-no-subgroup-of-order-6, slug: proof-index-two-contains-every-square, idea: "a subgroup of index 2 contains every square; each of the eight 3-cycles is the square of its inverse, and eight do not fit in six"}
+      - {of: grp.permutations.a4-no-subgroup-of-order-6, slug: proof-add-up-class-sizes, idea: "a subgroup of index 2 is normal, hence a union of classes; no selection from 1, 3, 4, 4 containing the 1 adds up to 6"}
+      - {of: grp.permutations.a4-no-subgroup-of-order-6, slug: proof-intersect-with-the-klein-four-group, idea: "if H had order 6 then H and V would both be normal, and the product formula gives an intersection of order 2; a normal subgroup of order 2 is central, but the three double transpositions are conjugate"}
+      - {of: grp.permutations.a4-no-subgroup-of-order-6, slug: proof-neither-group-of-order-6-fits, idea: "a group of order 6 is cyclic or isomorphic to S_3 (grp.classification.order-up-to-7); A_4 has no element of order 6, and its elements of order 2 commute while those of S_3 do not"}
+      - {of: grp.permutations.subgroups-of-a4, slug: proof-go-through-the-possible-orders, idea: "orders 2 and 3 give cyclic subgroups; a subgroup of order 4 contains no 3-cycle so it lies in V; order 6 is excluded"}
+      - {of: grp.permutations.klein-four-in-s4, slug: proof-a-whole-class-closed-under-products, idea: "the three double transpositions form a whole conjugacy class of S_4 and the product of any two of them is the third, so with e they form a subgroup that is a union of classes"}
+      - {of: grp.permutations.klein-four-in-s4, slug: proof-kernel-of-a-map-to-s3, idea: "V is the set of permutations that keep each of the three partitions of {1,2,3,4} into two pairs, and so is the kernel of a homomorphism from S_4 to S_3"}
+    false_statements:
+      - {id: grp.permutations.false-every-klein-four-in-s4-is-normal, gist: "every subgroup of S_4 isomorphic to the Klein four-group is normal", witness: "{e, (1 2), (3 4), (1 2)(3 4)} is not: conjugating (1 2) by (1 3) gives (2 3)"}
+      - {id: grp.permutations.false-normal-in-normal-in-a4, gist: "a normal subgroup of a normal subgroup of A_4 is normal in A_4", witness: "the subgroup generated by (1 2)(3 4) is normal in V and V is normal in A_4, but conjugation by (1 2 3) moves (1 2)(3 4)"}
+      - {id: grp.permutations.false-sn-maps-onto-s-n-minus-1, gist: "as S_4 maps onto S_3, so S_5 maps onto S_4", witness: "the kernel would be a normal subgroup of S_5 of order 5; it would contain all 24 conjugate 5-cycles"}
+      - {id: grp.permutations.false-even-order-has-index-two-subgroup, gist: "every group of even order has a subgroup of index 2", witness: "A_4, of order 12; every group of even order below 12 has one"}
+      - {id: grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup, gist: "a union of conjugacy classes that contains e and whose size divides the order of the group is a normal subgroup", witness: "{e, g} in a cyclic group of order 4 generated by g; in S_5 the identity, the 15 double transpositions and the 24 5-cycles make 40 elements, which divides 120"}
+    examples:
+      - "the chain 1 < V < A_4 < S_4 with quotients of orders 4, 3, 2"
+      - "the thirty subgroups of S_4 by order: 1 of order 1, 9 of order 2, 4 of order 3, 7 of order 4, 4 of order 6, 3 of order 8, 1 of order 12, 1 of order 24"
+      - "the six cosets of V in S_4 and the multiplication table of S_4/V"
+      - "every element of S_4 written uniquely as v s with v in V and s fixing 4"
+      - "S_4 has a subgroup of every order dividing 24; A_4 is the smallest group for which the converse of Lagrange's theorem fails"
+      - "non-example: for S_5 the arithmetic of class sizes leaves 40 = 1 + 15 + 24 as a candidate that is not a subgroup"
+    exercise_themes:
+      - "check that V is normal by relabelling; list the cosets of V in S_4 and in A_4"
+      - "find all normal subgroups of S_3, S_4, A_4 and D_4 by adding class sizes (uses grp.zoo.d4)"
+      - "the map S_4 -> S_3 on explicit elements; the subgroups of S_4 containing V and the subgroups of S_3 they correspond to (uses grp.homs.correspondence)"
+      - "each proof that A_4 has no subgroup of order 6 as its own exercise: order the lines, supply a step, find a flaw"
+      - "all subgroups of A_4 and of S_4, counted by order, with the normal ones marked and the conjugacy classes of subgroups found"
+      - "true or false: statements about S_4 and A_4"
+      - "the three subgroups of order 8 are the stabilisers of the three pairings; their intersection is V (uses grp.cosets.core)"
+      - "A_4/V is cyclic of order 3; A_4 has a normal subgroup of index 3 and none of index 2"
+      - "S_4 has no normal subgroup of order 2, 3, 6 or 8"
+      - "count the homomorphisms S_4 -> S_3, S_4 -> C_2, S_4 -> C_3, A_4 -> C_3, A_4 -> C_2"
+      - "tell A_4 apart from the other groups of order 12 by element orders (uses grp.zoo.a4, grp.zoo.dic3)"
+      - "which orders dividing 24 occur as orders of subgroups of S_4; which orders dividing 12 occur in A_4"
+      - "the chain 1 < C_2 < V < A_4 < S_4 has each term normal in the next with abelian quotients, yet C_2 is not normal in A_4"
+      - "conjugation by S_4 on V gives every automorphism of V, so S_4/V is isomorphic to Aut(V) (uses grp.homs.automorphism-group, grp.zoo.v4)"
+      - "the normaliser in S_4 of each subgroup of S_4 (uses grp.cosets.normaliser)"
+      - "explore: check that every group of order less than 12 has a subgroup of each order dividing its order"
+      - "a normal subgroup of order 2 in any group lies in the centre (uses grp.cosets.centre)"
+    techniques: [tech.normal-subgroup-is-union-of-classes, tech.index-two-contains-squares, tech.build-an-action-to-get-a-homomorphism, tech.intersect-two-normal-subgroups, tech.compare-orders]
+
+  - slug: a5-simple
+    title: "A_5 is simple"
+    hard: true
+    assumes: [grp.homs.simple-group, grp.permutations.classes-of-a5, grp.permutations.normal-iff-union-of-classes, grp.permutations.an-generated-by-3-cycles, grp.permutations.three-cycles-conjugate-in-an, grp.permutations.conjugation-relabels, grp.cosets.lagrange, grp.cosets.normal-subgroup, grp.cosets.quotient-group, grp.cosets.centre, grp.foundations.order-of-element]
+    pair: "A_4, where the classes of sizes 1 and 3 fit together into a normal subgroup of order 4, and A_5, where one tries to fit classes of sizes 1, 15, 20, 12, 12 into a divisor of 60."
+    statements:
+      - {id: grp.permutations.a5-simple, kind: theorem, gist: "A_5 is simple"}
+      - {id: grp.permutations.a5-census, kind: theorem, gist: "A_5 has 15 elements of order 2, 20 of order 3 and 24 of order 5; they make up 5 Klein four-groups, 10 subgroups of order 3 and 6 subgroups of order 5"}
+      - {id: grp.permutations.orders-in-a-quotient, kind: theorem, gist: "if N is normal in a finite group G and the order of x is coprime to [G:N] then x lies in N; so if a prime p does not divide [G:N], N contains every element of p-power order"}
+      - {id: grp.permutations.normal-subgroup-containing-a-3-cycle, kind: theorem, gist: "for n >= 5, a normal subgroup of A_n that contains a 3-cycle is A_n"}
+    proofs:
+      - {of: grp.permutations.a5-simple, slug: proof-add-up-class-sizes, idea: "a normal subgroup is a union of classes containing the identity; no sum of 1 with some of 15, 20, 12, 12 divides 60 other than 1 and 60"}
+      - {of: grp.permutations.a5-simple, slug: proof-force-a-3-cycle, idea: "from a non-identity element of a normal subgroup, a double transposition or a 5-cycle or a 3-cycle, multiply by a conjugate to obtain a 3-cycle; then all 3-cycles lie in it and they generate A_5"}
+      - {of: grp.permutations.a5-simple, slug: proof-orders-in-the-quotient, idea: "for p = 3 and 5, either p divides the index of N or N contains all 20, respectively 24, elements of order p; counting leaves no possible order except through a normal subgroup of order 2 or 4, excluded by the centre and by the 15 involutions"}
+      - {of: grp.permutations.orders-in-a-quotient, slug: proof-the-order-of-the-image-divides-both, idea: "the order of xN divides the order of x and the order of G/N"}
+      - {of: grp.permutations.normal-subgroup-containing-a-3-cycle, slug: proof-conjugate-then-generate, idea: "all 3-cycles are conjugate in A_n for n >= 5, so the normal subgroup contains them all, and they generate A_n"}
+      - {of: grp.permutations.a5-census, slug: proof-count-by-cycle-type-and-share-out, idea: "count elements by type; each subgroup of order 5 holds four 5-cycles and two distinct ones meet trivially, and likewise for orders 3 and 4"}
+    false_statements:
+      - {id: grp.permutations.false-simple-means-no-proper-subgroups, gist: "a simple group has no subgroups other than itself and the trivial one", witness: "A_5 is simple and has subgroups of orders 2, 3, 4, 5, 6, 10 and 12; only the groups of prime order have none"}
+      - {id: grp.permutations.false-a5-has-a-subgroup-of-order-30, gist: "A_5 has a subgroup of each order dividing 60", witness: "a subgroup of order 30 would have index 2 and be normal"}
+      - {id: grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p, gist: "if a prime p divides the order of a normal subgroup N then N contains every element of order p", witness: "in the Klein four-group a subgroup of order 2 misses two elements of order 2; the statement needs p not to divide the index"}
+      - {id: grp.permutations.false-class-arithmetic-proves-s5, gist: "the arithmetic of class sizes alone shows that the normal subgroups of S_5 are 1, A_5, S_5", witness: "1 + 15 + 24 = 40 divides 120; that set must be excluded another way, for instance because it contains (1 2)(3 4) and (1 2)(3 5) but not their product, the 3-cycle (3 5 4)"}
+    examples:
+      - "from (1 2)(3 4): its conjugate by (1 2 5) is (2 5)(3 4), and the product of the two is the 3-cycle (1 2 5)"
+      - "from (1 2 3 4 5): a conjugate by a 3-cycle multiplied by the inverse gives a 3-cycle, worked out in full"
+      - "the table of all sums of 1 with some of 15, 20, 12, 12"
+      - "where each proof stops for A_4: 1 + 3 = 4 divides 12, and the fifth point needed to repair parity is missing"
+      - "the 6 subgroups of order 5, 10 of order 3 and 5 Klein four-groups, with the point each Klein four-group fixes"
+      - "non-example: S_5 is not simple, and the same arguments run inside S_5 end at A_5"
+    exercise_themes:
+      - "class-size arithmetic for A_5, then for S_5, S_4, A_6 and A_7; say in each case what the arithmetic alone decides"
+      - "produce a 3-cycle from each kind of non-identity element of A_5 by an explicit product of conjugates"
+      - "the lemma on orders in a quotient: prove it, then run the counting proof in full, and try it on A_4 and S_4 to see where it stops"
+      - "true or false: simple groups and their subgroups"
+      - "A_5 has no subgroup of order 30; every homomorphism from A_5 to a group of order less than 60 is trivial (uses grp.homs.kernel-normal)"
+      - "the smallest normal subgroup containing a given non-identity element of A_5 is A_5; A_5 is generated by its 15 involutions, and by its 24 elements of order 5"
+      - "the census: subgroups of orders 3, 4, 5 and their normalisers, of orders 6, 12, 10 (uses grp.cosets.normaliser)"
+      - "deduce the normal subgroups of S_5 from the simplicity of A_5"
+      - "find the flaw in 'A_4 is simple by the same argument'; order the lines of the class-size proof; supply a step of the 3-cycle proof"
+      - "the simple abelian groups are the groups of prime order (uses grp.foundations.subgroups-of-cyclic)"
+      - "A_5 has trivial centre; A_5 is generated by its commutators (the wider statement is grp.solvable.derived-subgroup)"
+      - "A_5 is generated by (1 2 3) and (3 4 5); by an element of order 2 and an element of order 3 whose product has order 5"
+      - "compare the three proofs: list what each one uses and which survive for A_6"
+      - "a group of order 60 with exactly 24 elements of order 5 and a normal subgroup N: redo the counting to bound |N| (the full statement is grp.sylow.simple-of-order-60)"
+      - "show that a subgroup of A_5 of order 12 fixes a point, using only which cycle types it can contain"
+      - "explore: is every element of A_5 a commutator?"
+    techniques: [tech.normal-subgroup-is-union-of-classes, tech.commutator-to-shrink-support, tech.pass-to-the-quotient, tech.count-elements-by-order, tech.reduce-to-generators]
+
+  - slug: an-simple
+    title: "A_n is simple for n >= 5, and the normal subgroups of S_n"
+    hard: true
+    assumes: [grp.permutations.a5-simple, grp.permutations.normal-subgroup-containing-a-3-cycle, grp.permutations.three-cycles-conjugate-in-an, grp.permutations.an-generated-by-3-cycles, grp.permutations.conjugation-relabels, grp.permutations.centre-of-sn, grp.permutations.alternating-group, grp.homs.simple-group, grp.homs.kernel-normal, grp.cosets.normal-subgroup]
+    pair: "In A_6 take x = (1 2 3)(4 5 6) and g = (1 2 4); in A_7 take x = (1 2 3 4 5 6 7) and g = (1 2 3). In each case form g x g^-1 x^-1 and count the points it moves."
+    statements:
+      - {id: grp.permutations.an-simple, kind: theorem, gist: "A_n is simple for n >= 5"}
+      - {id: grp.permutations.commutator-shrinks-support, kind: theorem, gist: "if N is normal in G, x in N and g in G then g x g^-1 x^-1 lies in N; in S_n it is the product of g and a conjugate of g^-1, so it moves at most twice as many points as g"}
+      - {id: grp.permutations.normal-subgroups-of-sn, kind: theorem, gist: "for n >= 5 the only normal subgroups of S_n are 1, A_n and S_n"}
+      - {id: grp.permutations.homomorphic-images-of-sn, kind: theorem, gist: "for n >= 5 a homomorphism from A_n is injective or trivial, and a homomorphism from S_n is injective, trivial, or has image of order 2"}
+      - {id: grp.permutations.finitary-alternating-group-simple, kind: theorem, gist: "for an infinite set X the even permutations of X with finite support form an infinite simple group"}
+    proofs:
+      - {of: grp.permutations.an-simple, slug: proof-cases-on-cycle-type-down-to-a-3-cycle, idea: "take x != e in a normal subgroup N; according to whether x has a cycle of length at least 4, two 3-cycles, one 3-cycle with 2-cycles, or only 2-cycles, a chosen 3-cycle g makes g x g^-1 x^-1 a 3-cycle or reduces to an earlier case"}
+      - {of: grp.permutations.an-simple, slug: proof-element-of-smallest-support, idea: "choose x != e in N moving the fewest points; if x is not a 3-cycle, some g x g^-1 x^-1 is a non-identity element of N moving fewer points"}
+      - {of: grp.permutations.an-simple, slug: proof-induct-through-a-point-stabiliser, idea: "for n >= 6 a suitable g x g^-1 x^-1 is a non-identity element of N fixing a point; N meets that point stabiliser, a copy of the simple group A_(n-1), in a non-trivial normal subgroup, hence contains it and so a 3-cycle; A_5 is the base"}
+      - {of: grp.permutations.commutator-shrinks-support, slug: proof-regroup-the-commutator, idea: "read g x g^-1 x^-1 as (g x g^-1) x^-1 for membership of N and as g (x g^-1 x^-1) for the support"}
+      - {of: grp.permutations.normal-subgroups-of-sn, slug: proof-intersect-with-an, idea: "N intersect A_n is normal in A_n, so trivial or A_n; if trivial then N has order at most 2 and a normal subgroup of order 2 is central, but the centre of S_n is trivial"}
+      - {of: grp.permutations.homomorphic-images-of-sn, slug: proof-the-kernel-is-a-normal-subgroup, idea: "the kernel is one of the known normal subgroups"}
+      - {of: grp.permutations.finitary-alternating-group-simple, slug: proof-exhaust-by-finite-alternating-groups, idea: "a normal subgroup containing x != e meets the alternating group of every finite set containing the support of x and at least five points in a non-trivial normal subgroup, hence contains it"}
+    false_statements:
+      - {id: grp.permutations.false-an-simple-iff-n-at-least-5, gist: "A_n is simple iff n >= 5", witness: "A_3 has order 3 and is simple; A_1 and A_2 are trivial and A_4 is not simple"}
+      - {id: grp.permutations.false-a4-is-simple, gist: "A_n is simple for every n >= 4", witness: "the Klein four-group is normal in A_4"}
+      - {id: grp.permutations.false-normal-subgroups-of-sn-for-all-n, gist: "for every n the normal subgroups of S_n are 1, A_n, S_n", witness: "S_4 has the Klein four-group as well; n = 4 is the only exception"}
+      - {id: grp.permutations.false-simple-subgroup-of-index-two-gives-three-normal-subgroups, gist: "a group with a simple normal subgroup of index 2 has exactly three normal subgroups", witness: "the Klein four-group has five normal subgroups, and each subgroup of order 2 in it is simple of index 2; the cyclic group of order 6 has four"}
+    examples:
+      - "the commutator computation for each of the four cases, in A_6 and A_7"
+      - "A_6 by arithmetic: no sum of 1 with some of 45, 40, 40, 90, 72, 72 divides 360 except 1 and 360"
+      - "why n = 4 fails in each proof: starting from a double transposition, every product of its conjugates stays inside V, and there is no fifth point to work with"
+      - "for n >= 5 the chain 1 < A_n < S_n cannot be refined by normal subgroups"
+      - "non-example: Sym(N) has the normal subgroups of finitary permutations and of even finitary permutations, of infinite index"
+    exercise_themes:
+      - "carry out the reduction to a 3-cycle for specified elements of A_6, A_7 and A_8"
+      - "the smallest-support proof: order the lines, supply a step, and show an element of smallest support has no cycle of length 4 or more"
+      - "the induction proof: produce a non-identity element of N with a fixed point, and say where n >= 6 is used"
+      - "normal subgroups of S_n for n = 3, 4 and n >= 5; S_n has no normal subgroup of order 2"
+      - "A_6 and A_7 are simple by arithmetic of class sizes"
+      - "true or false, with the edge cases n = 1, 2, 3, 4"
+      - "a homomorphism from a simple group is injective or trivial; so A_n for n >= 5 has no non-trivial homomorphism to an abelian group or to a group of smaller order"
+      - "for n >= 5 there is no chain from 1 to S_n with each term normal in the next and all quotients abelian (the general notion is grp.solvable.solvable-group)"
+      - "the smallest normal subgroup of S_n containing a transposition, a 3-cycle, or an arbitrary non-identity element"
+      - "for n >= 5, A_n is generated by any one of its non-identity conjugacy classes"
+      - "supports of commutators computed in examples; a commutator of two 3-cycles sharing one point is a 3-cycle"
+      - "find the flaw in a proof of simplicity that never uses n >= 5"
+      - "a group G with a normal subgroup N isomorphic to A_n, n >= 5, and |G/N| = 2: the centraliser of N is trivial or of order 2 (uses grp.cosets.centraliser)"
+      - "conjugation by elements of S_n gives an injective homomorphism S_n -> Aut(A_n) for n >= 4 (uses grp.homs.inner-automorphisms)"
+      - "the permutations of an infinite set with finite support, and the even ones among them: subgroups, normality, simplicity"
+      - "the orders 60, 360, 2520, 20160 of A_5 to A_8, and a remark that order does not determine a simple group (grp.linear.exceptional-isomorphisms)"
+    techniques: [tech.commutator-to-shrink-support, tech.extremal-element, tech.induct-on-point-stabiliser, tech.intersect-two-normal-subgroups, tech.reduce-to-generators]
+
+  - slug: small-index
+    title: "Subgroups of small index in S_n and A_n"
+    hard: false
+    assumes: [grp.actions.coset-action, grp.actions.n-factorial, grp.actions.orbit-stabiliser, grp.actions.orbit, grp.permutations.an-simple, grp.permutations.normal-subgroups-of-sn, grp.permutations.homomorphic-images-of-sn, grp.cosets.index, grp.cosets.core, grp.homs.first-isomorphism]
+    pair: "S_4, which has a subgroup of index 3 and so a homomorphism onto S_3, and S_5, where a subgroup of index 3 or 4 would give a homomorphism to S_3 or S_4: compare the kernels that would be needed."
+    statements:
+      - {id: grp.permutations.small-index-in-an, kind: theorem, gist: "for n >= 5, A_n has no proper subgroup of index less than n"}
+      - {id: grp.permutations.small-index-in-sn, kind: theorem, gist: "for n >= 5, the only proper subgroup of S_n of index less than n is A_n"}
+      - {id: grp.permutations.actions-on-few-points, kind: theorem, gist: "for n >= 5 and m < n, every homomorphism A_n -> S_m is trivial and every homomorphism S_n -> S_m has image of order at most 2"}
+      - {id: grp.permutations.index-n-subgroup-is-s-n-minus-1, kind: theorem, gist: "for n >= 5 a subgroup H of index n in S_n is isomorphic to S_(n-1); the action on the cosets of H is an automorphism of S_n carrying H to a point stabiliser"}
+      - {id: grp.permutations.subgroups-of-a5, kind: theorem, gist: "the proper subgroups of A_5 have orders 1, 2, 3, 4, 5, 6, 10, 12; there is none of order 15, 20 or 30, and those of order 12 are the five point stabilisers"}
+    proofs:
+      - {of: grp.permutations.small-index-in-an, slug: proof-act-on-the-cosets-and-use-simplicity, idea: "a subgroup of index m > 1 gives a non-trivial homomorphism A_n -> S_m, injective because A_n is simple; but n!/2 > m! when m < n"}
+      - {of: grp.permutations.small-index-in-sn, slug: proof-kernel-of-the-coset-action, idea: "the kernel of S_n -> S_m is a normal subgroup inside H, so it is 1 or A_n; it is not 1 by counting, hence H contains A_n"}
+      - {of: grp.permutations.small-index-in-sn, slug: proof-intersect-with-an, idea: "H intersect A_n has index at most [S_n : H] in A_n, so it is A_n by the theorem for A_n"}
+      - {of: grp.permutations.actions-on-few-points, slug: proof-the-kernel-is-a-normal-subgroup-and-count, idea: "the kernel is 1, A_n or S_n, and it is not 1 because n!/2 > m!"}
+      - {of: grp.permutations.index-n-subgroup-is-s-n-minus-1, slug: proof-the-coset-action-is-faithful, idea: "the kernel of the action on the n cosets lies in H, so it is trivial; the resulting isomorphism S_n -> S_n carries H onto the stabiliser of one point"}
+      - {of: grp.permutations.subgroups-of-a5, slug: proof-small-index-plus-orbits-on-five-points, idea: "orders 15, 20, 30 would give index 4, 3, 2; a subgroup of order 12 has orbits on the five points with sizes dividing 12, and one without a fixed point would lie in a group of order 6"}
+    false_statements:
+      - {id: grp.permutations.false-small-index-in-a4, gist: "for every n >= 3, A_n has no proper subgroup of index less than n", witness: "the Klein four-group has index 3 in A_4"}
+      - {id: grp.permutations.false-small-index-in-s4, gist: "for every n >= 3 the only proper subgroup of S_n of index less than n is A_n", witness: "a dihedral subgroup of order 8 has index 3 in S_4"}
+      - {id: grp.permutations.false-index-n-subgroup-fixes-a-point, gist: "every subgroup of index n in S_n fixes a point", witness: "S_5 permutes its six subgroups of order 5 transitively; the image in S_6 has index 6 and fixes no point. n = 6 is the only exception"}
+      - {id: grp.permutations.false-sn-has-subgroups-of-every-order, gist: "S_n has a subgroup of every order dividing n!", witness: "S_5 has none of order 40, 30 or 15; S_4 has subgroups of every order dividing 24, so n = 5 is the smallest case"}
+    examples:
+      - "the orders of subgroups of S_5: 1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60, 120"
+      - "the maximal subgroups of A_5: five of order 12, six of order 10, ten of order 6"
+      - "the subgroup of order 20 in S_5 has index 6: it is the normaliser of a subgroup of order 5"
+      - "A_6 has subgroups of index 6 of two kinds, the point stabilisers and six transitive copies of A_5"
+      - "non-example: n = 4, where V in A_4 and the dihedral subgroups in S_4 have index 3"
+    exercise_themes:
+      - "S_5 has no subgroup of order 30 or 40; A_5 none of order 15, 20, 30; A_6 none of index less than 6"
+      - "for n >= 5 a subgroup of index n in S_n is isomorphic to S_(n-1), and one of index n in A_n to A_(n-1)"
+      - "count the homomorphisms S_5 -> S_4, S_5 -> S_3, A_5 -> S_4"
+      - "the least number of points on which A_n or S_n can act faithfully is n, for n >= 5"
+      - "true or false, with the edge cases n = 3, 4 and 6"
+      - "A_n is not isomorphic to a subgroup of S_(n-1) for n >= 5; S_n is not isomorphic to a subgroup of A_(n+1) for odd n >= 5"
+      - "classify the subgroups of A_5 by order, with a proof for each order"
+      - "the maximal subgroups of S_5 have orders 60, 24, 20 and 12 (uses grp.zoo.s5, grp.zoo.f20)"
+      - "a simple group with a subgroup of index m > 1 embeds in A_m when its order exceeds 2 (uses grp.actions.n-factorial); a simple group of order 60 with a subgroup of index 5 is isomorphic to A_5"
+      - "the number of subgroups of index n in S_n for n = 3, 4, 5"
+      - "order the lines of the main proof; find the flaw in an application of the bound to n = 4"
+      - "an intransitive subgroup of S_n lies in some S_k x S_(n-k) and has index at least n (uses grp.actions.orbit)"
+      - "the inequality n!/2 > m! for m < n, and the general statement: the order of a simple group with a proper subgroup of index m > 2 divides m!/2"
+      - "indices of the stabilisers of k points in S_n and A_n, by the orbit-stabiliser theorem"
+      - "S_n has a subgroup of index n(n-1)/2 for every n; which other small indices occur for n = 5 and 6"
+      - "explore: the smallest index of a proper subgroup other than A_n in S_n for n = 3, 4, 5, 6, 7"
+    techniques: [tech.act-on-cosets, tech.kernel-is-the-core, tech.simple-group-acts-faithfully, tech.compare-orders, tech.intersect-two-normal-subgroups]
+
+  - slug: transitive-groups
+    title: "Transitive and multiply transitive permutation groups"
+    hard: false
+    assumes: [grp.actions.orbit, grp.actions.stabiliser, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.actions.cauchy, grp.actions.orbit-counting, grp.permutations.transposition-and-n-cycle, grp.permutations.alternating-group, grp.cosets.lagrange]
+    pair: "The dihedral group of order 8 on the four vertices of a square, where the ordered pair (1,2) can be sent to only 8 of the 12 ordered pairs of distinct vertices, and A_4 on the same four points, where it can be sent to all 12."
+    statements:
+      - {id: grp.permutations.permutation-group, kind: definition, gist: "a permutation group of degree n is a subgroup G of Sym(X) with |X| = n; it is transitive if for all x, y in X some g in G has g(x) = y; G_x denotes the stabiliser of the point x"}
+      - {id: grp.permutations.k-transitive, kind: definition, gist: "G is k-transitive if any k-tuple of distinct points can be sent to any other by an element of G, and sharply k-transitive if by exactly one"}
+      - {id: grp.permutations.k-transitive-by-stabilisers, kind: theorem, gist: "for k >= 2, G is k-transitive on X iff G is transitive and G_x is (k-1)-transitive on X without x"}
+      - {id: grp.permutations.order-of-k-transitive-group, kind: theorem, gist: "if G is k-transitive of degree n then n(n-1)...(n-k+1) divides |G|, with equality iff G is sharply k-transitive"}
+      - {id: grp.permutations.transitivity-of-sn-and-an, kind: theorem, gist: "S_n is sharply n-transitive; for n >= 3, A_n is sharply (n-2)-transitive and not (n-1)-transitive"}
+      - {id: grp.permutations.prime-degree-with-a-transposition, kind: theorem, gist: "a transitive subgroup of S_p, p prime, that contains a transposition is S_p"}
+      - {id: grp.permutations.orbits-of-a-normal-subgroup, kind: theorem, gist: "if N is normal in a transitive group G then G permutes the orbits of N, which therefore all have the same size"}
+    proofs:
+      - {of: grp.permutations.k-transitive-by-stabilisers, slug: proof-move-the-first-point-then-work-in-its-stabiliser, idea: "send the first entry of one tuple to the first entry of the other, then adjust the rest by an element fixing that point; conjugate stabilisers behave alike"}
+      - {of: grp.permutations.order-of-k-transitive-group, slug: proof-orbit-stabiliser-on-tuples, idea: "the k-tuples of distinct points form a single orbit of size n(n-1)...(n-k+1), which is the index of the stabiliser of a tuple"}
+      - {of: grp.permutations.transitivity-of-sn-and-an, slug: proof-two-spare-points-repair-the-parity, idea: "a map defined on n-2 points extends to exactly two permutations, differing by the transposition of the two remaining points, and exactly one of them is even"}
+      - {of: grp.permutations.prime-degree-with-a-transposition, slug: proof-a-p-cycle-by-cauchy, idea: "p divides the order of a transitive group of degree p, so the group has an element of order p, a p-cycle; a transposition and a p-cycle generate S_p"}
+      - {of: grp.permutations.prime-degree-with-a-transposition, slug: proof-classes-of-exchangeable-points, idea: "i ~ j iff i = j or (i j) lies in G is an equivalence relation preserved by G; its classes have equal size dividing p and one has at least two points, so every transposition lies in G"}
+      - {of: grp.permutations.orbits-of-a-normal-subgroup, slug: proof-translate-an-orbit, idea: "g(N x) = N g(x) because gN = Ng, so g carries orbits of N to orbits of N, and transitivity of G moves any one to any other"}
+    false_statements:
+      - {id: grp.permutations.false-transitive-is-2-transitive, gist: "a transitive group is 2-transitive", witness: "the cyclic group of order 3 on 3 points: its order is not divisible by 6. Degree 3 is the smallest possible"}
+      - {id: grp.permutations.false-2-transitive-is-3-transitive, gist: "a 2-transitive group is 3-transitive", witness: "A_4 on 4 points has order 12, not divisible by 24. Degree 4 is the smallest possible"}
+      - {id: grp.permutations.false-normal-subgroup-of-transitive-is-transitive, gist: "a non-trivial normal subgroup of a transitive group is transitive", witness: "the subgroup generated by (1 3)(2 4) inside the cyclic group generated by (1 2 3 4). Degree 4 is the smallest possible"}
+      - {id: grp.permutations.false-transitive-contains-an-n-cycle, gist: "a transitive subgroup of S_n contains an n-cycle", witness: "the Klein four-group {e, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)} in S_4"}
+      - {id: grp.permutations.false-transitive-with-a-transposition-is-sn, gist: "a transitive subgroup of S_n that contains a transposition is S_n", witness: "the dihedral group of order 8 generated by (1 2 3 4) and (1 3) in S_4; n = 4 is the smallest case"}
+      - {id: grp.permutations.false-prime-degree-with-an-involution, gist: "a transitive subgroup of S_p that contains an element of order 2 is S_p", witness: "the dihedral group of order 10 in S_5 contains (2 5)(3 4)"}
+    examples:
+      - "the transitive subgroups of S_4: cyclic of order 4, the normal Klein four-group, dihedral of order 8, A_4, S_4"
+      - "the transitive subgroups of S_5 have orders 5, 10, 20, 60, 120"
+      - "the maps x -> ax + b with a != 0 on the field of 5 elements: a sharply 2-transitive group of order 20"
+      - "A_4 is sharply 2-transitive on 4 points; S_4 is sharply 3-transitive and sharply 4-transitive"
+      - "the group of fractional linear maps of the projective line over a finite field is sharply 3-transitive (grp.linear.projective-groups)"
+      - "non-example: the Klein four-group {e, (1 2), (3 4), (1 2)(3 4)} is not transitive, though it is isomorphic to the transitive one"
+    exercise_themes:
+      - "decide transitivity and the exact degree of transitivity of C_n and D_n on n points, of A_n and S_n, and of the group x -> ax + b on a finite field"
+      - "list the transitive subgroups of S_3, S_4 and S_5"
+      - "prove the divisibility of the order of a k-transitive group, and the formula for the order of a sharply k-transitive group"
+      - "prove the criterion for k-transitivity through point stabilisers"
+      - "the transitivity of S_n and A_n, with the edge cases n = 3 and n = 4 checked by hand"
+      - "true or false: the near misses listed above"
+      - "the average number of fixed points of a transitive group is 1, and the average of its square is 2 for a 2-transitive group (uses grp.actions.orbit-counting)"
+      - "a transitive group of degree greater than 1 contains an element with no fixed point (uses grp.actions.orbit-counting)"
+      - "a transitive abelian permutation group has order equal to its degree"
+      - "prime degree: a transitive group of degree p contains a p-cycle (uses grp.actions.cauchy); with a transposition it is S_p"
+      - "the orbits of a normal subgroup of a transitive group have equal size; examples in D_4 and D_6"
+      - "the point stabilisers of a transitive group are conjugate; if one of them is normal it is trivial (uses grp.actions.stabilisers-conjugate)"
+      - "a transitive group is 2-transitive iff a point stabiliser has exactly two orbits; G is then the union of G_x and one double coset G_x g G_x"
+      - "the number of orbits of G on ordered pairs: D_n on the vertices of an n-gon, S_n on 2-element subsets"
+      - "in the group x -> ax + b the translations are exactly the elements with no fixed point together with the identity, and they form a normal subgroup"
+      - "S_n is transitive on k-element subsets; on 2-element subsets it is not 2-transitive for n >= 4"
+      - "GL_n over a finite field, n >= 2, on the non-zero vectors: transitive, and 2-transitive iff the field has 2 elements"
+      - "find the flaw in an argument that uses divisibility of the order as a sufficient test for 2-transitivity"
+    techniques: [tech.let-the-group-act, tech.count-by-orbit-stabiliser, tech.move-one-point-then-use-the-stabiliser, tech.repair-with-a-centralising-element, tech.average-over-the-group, tech.invariant-equivalence-relation]
+
+  - slug: primitive-groups
+    title: "Blocks and primitive permutation groups"
+    hard: true
+    assumes: [grp.permutations.permutation-group, grp.permutations.k-transitive, grp.permutations.transitivity-of-sn-and-an, grp.permutations.orbits-of-a-normal-subgroup, grp.permutations.a5-census, grp.permutations.orders-in-a-quotient, grp.permutations.normal-subgroup-containing-a-3-cycle, grp.permutations.a5-simple, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.actions.transitive-is-coset-action, grp.actions.cauchy, grp.cosets.normal-subgroup, grp.cosets.lagrange]
+    pair: "The dihedral group of order 8 on the vertices of a square, where every symmetry carries the diagonal {1,3} to itself or to {2,4}, and the dihedral group of order 10 on the vertices of a pentagon, where no family of subsets behaves like that."
+    statements:
+      - {id: grp.permutations.block, kind: definition, gist: "a block of a transitive group G on X is a non-empty subset B such that g(B) = B or g(B) is disjoint from B for every g; singletons and X are the trivial blocks; the translates of a block form a block system"}
+      - {id: grp.permutations.primitive-group, kind: definition, gist: "a transitive group is primitive if its only blocks are the trivial ones; equivalently it preserves no equivalence relation on X other than equality and the relation with one class"}
+      - {id: grp.permutations.block-size-divides-degree, kind: theorem, gist: "the size of a block divides the degree; so a transitive group of prime degree is primitive"}
+      - {id: grp.permutations.primitive-iff-stabiliser-maximal, kind: theorem, gist: "the blocks containing x correspond to the subgroups H with G_x <= H <= G, by B -> the setwise stabiliser of B and H -> the orbit of x under H; so G is primitive iff G_x is a maximal subgroup (for |X| > 1)"}
+      - {id: grp.permutations.two-transitive-is-primitive, kind: theorem, gist: "a 2-transitive group is primitive"}
+      - {id: grp.permutations.normal-subgroup-of-primitive-group, kind: theorem, gist: "the orbits of a normal subgroup of a transitive group form a block system; so a non-trivial normal subgroup of a primitive group is transitive"}
+      - {id: grp.permutations.primitive-with-a-transposition, kind: theorem, gist: "a primitive subgroup of S_n containing a transposition is S_n, and one containing a 3-cycle contains A_n"}
+      - {id: grp.permutations.regular-normal-subgroup, kind: theorem, gist: "if a transitive group G has a normal subgroup N acting transitively with trivial point stabilisers, then G_x acts on N without e by conjugation exactly as it acts on X without x; so if G is 2-transitive the non-identity elements of N are all conjugate under G_x, and if G is 4-transitive then |N| <= 4"}
+    proofs:
+      - {of: grp.permutations.block-size-divides-degree, slug: proof-translates-partition, idea: "the translates of a block are blocks of the same size, pairwise equal or disjoint, and cover X by transitivity"}
+      - {of: grp.permutations.primitive-iff-stabiliser-maximal, slug: proof-blocks-are-orbits-of-overgroups, idea: "check that the two constructions produce a subgroup containing G_x and a block containing x, and that they undo one another"}
+      - {of: grp.permutations.two-transitive-is-primitive, slug: proof-break-a-would-be-block, idea: "if a block contains x and y and misses z, an element fixing x and sending y to z contradicts the definition"}
+      - {of: grp.permutations.two-transitive-is-primitive, slug: proof-stabiliser-is-maximal-by-double-cosets, idea: "2-transitivity gives G = G_x union G_x g G_x for any g outside G_x, so a subgroup properly containing G_x is G"}
+      - {of: grp.permutations.normal-subgroup-of-primitive-group, slug: proof-orbits-of-a-normal-subgroup-are-blocks, idea: "G permutes the orbits of N, so each orbit is a block; primitivity makes the orbits singletons or all of X"}
+      - {of: grp.permutations.primitive-with-a-transposition, slug: proof-invariant-equivalence-relation, idea: "i ~ j iff i = j or (i j) in G is a G-invariant equivalence relation with a class of more than one point, so by primitivity it has one class; for 3-cycles the relation 'i = j or some 3-cycle of G moves both' is treated the same way with more care over transitivity"}
+      - {of: grp.permutations.regular-normal-subgroup, slug: proof-identify-n-with-the-points, idea: "n -> n(x) is a bijection from N to X carrying conjugation by G_x on N to the action of G_x on X; automorphisms of N fixing a and b fix a^-1 and ab, so G_x cannot be 3-transitive on the non-identity elements of N once N has more than four elements"}
+      - {of: grp.permutations.a5-simple, slug: proof-a-normal-subgroup-is-transitive, idea: "A_5 is 2-transitive, hence primitive, so a non-trivial normal subgroup N is transitive and 5 divides |N|; N then contains an element of order 5, all six subgroups of order 5 and their 24 elements, so |N| is 30 or 60; order 30 forces the 20 elements of order 3 inside as well"}
+      - {of: grp.permutations.an-simple, slug: proof-regular-normal-subgroup, idea: "induct on n: a non-trivial normal subgroup N of A_n is transitive and meets the simple point stabiliser A_(n-1) in 1 or everything; everything gives a 3-cycle; trivial makes N act with trivial point stabilisers, of order n >= 6, inside the 4-transitive group A_n, which the regular normal subgroup theorem forbids"}
+    false_statements:
+      - {id: grp.permutations.false-transitive-is-primitive, gist: "a transitive group is primitive", witness: "the cyclic group generated by (1 2 3 4) has the blocks {1,3} and {2,4}. Degree 4 is the smallest possible, since blocks have size dividing the degree"}
+      - {id: grp.permutations.false-primitive-is-2-transitive, gist: "a primitive group is 2-transitive", witness: "the cyclic group of order 3 on 3 points is primitive, having prime degree, and is not 2-transitive"}
+      - {id: grp.permutations.false-normal-subgroup-of-primitive-is-primitive, gist: "a non-trivial normal subgroup of a primitive group is primitive", witness: "the Klein four-group is normal in A_4, which is primitive on 4 points, and it has blocks of size 2"}
+      - {id: grp.permutations.false-union-of-blocks-is-a-block, gist: "the union of two blocks with a common point is a block", witness: "for the Klein four-group on {1,2,3,4}, {1,2} and {1,3} are blocks and {1,2,3} is not, since 3 does not divide 4"}
+      - {id: grp.permutations.false-primitive-with-a-prime-cycle, gist: "a primitive subgroup of S_n containing a cycle of prime length contains A_n", witness: "the cyclic group generated by (1 2 3 4 5) in S_5; the statement is true for cycles of length 2 and 3"}
+    examples:
+      - "block systems of the cyclic group of order 6 on 6 points, one for each divisor of 6"
+      - "the dihedral group of order 12 on the vertices of a hexagon: three blocks of size 2 and two blocks of size 3"
+      - "S_n on 2-element subsets: imprimitive for n = 4, with blocks the three pairs of complementary subsets"
+      - "the rotation group of the cube on its 8 vertices: blocks are the 4 pairs of opposite vertices, and the 2 inscribed tetrahedra"
+      - "the permutations of km points preserving a partition into m sets of size k form a group of order (k!)^m m! (grp.products.wreath-product)"
+      - "the primitive groups of degree at most 5: S_2; A_3, S_3; A_4, S_4; and the five transitive subgroups of S_5"
+    exercise_themes:
+      - "find every block system of C_6, the dihedral groups of order 8 and 12, the transitive Klein four-group, S_4 on 2-subsets, and the cube group on vertices, faces and edges"
+      - "the intersection of two blocks with a common point is a block; a translate of a block is a block; the size of a block divides the degree"
+      - "primitive iff the point stabiliser is maximal: apply it to D_p on a p-gon and to S_n on 2-subsets for n >= 5"
+      - "2-transitive implies primitive, in two ways; the converse fails"
+      - "normal subgroups of primitive groups are transitive; the centre of a primitive group is trivial unless the group is cyclic of prime order"
+      - "true or false: the near misses listed above"
+      - "a primitive group containing a transposition is S_n: order the lines; the 3-cycle version as a guided proof"
+      - "a transitive group of prime degree is primitive; deduce again that with a transposition it is S_p"
+      - "an imprimitive group with m blocks of size k has order dividing (k!)^m m!; the largest imprimitive subgroups of S_4 and S_6"
+      - "the regular normal subgroup: identify it in S_4, in the group x -> ax + b, and in the affine group of a vector space over a finite field"
+      - "in a 2-transitive group a normal subgroup acting with trivial point stabilisers has all non-identity elements conjugate, so it is an elementary abelian p-group (uses grp.actions.cauchy, grp.pgroups.centre-nontrivial)"
+      - "the two proofs of simplicity through primitivity, for A_5 and for A_n, as guided exercises"
+      - "classify the primitive groups of degree at most 5"
+      - "the three kinds of maximal subgroup of S_n, intransitive, imprimitive and primitive, found explicitly for n = 4, 5, 6 (uses grp.zoo.s4, grp.zoo.s5)"
+      - "in a transitive imprimitive group containing a transposition, the two points it moves lie in a common block"
+      - "if N is a transitive normal subgroup of G then G = N G_x (compare grp.sylow.frattini-argument)"
+      - "a challenge: A_5 satisfies the hypotheses of the simplicity criterion of grp.linear.iwasawa, with the Klein four-group inside a point stabiliser"
+      - "find the flaw in a claimed block that is not one"
+    techniques: [tech.blocks-are-orbits-of-overgroups, tech.orbits-of-a-normal-subgroup-are-blocks, tech.invariant-equivalence-relation, tech.frattini-argument, tech.induct-on-point-stabiliser]
+
+  - slug: aut-of-sn
+    title: "Automorphisms of S_n and the outer automorphism of S_6"
+    hard: true
+    assumes: [grp.homs.automorphism-group, grp.homs.inner-automorphisms, grp.homs.characteristic-subgroup, grp.permutations.centre-of-sn, grp.permutations.conjugacy-is-cycle-type, grp.permutations.count-by-cycle-type, grp.permutations.generators-of-sn, grp.permutations.unique-subgroup-of-index-two, grp.permutations.index-n-subgroup-is-s-n-minus-1, grp.permutations.normal-subgroups-of-sn, grp.permutations.an-generated-by-3-cycles, grp.actions.coset-action, grp.actions.transitive-is-coset-action, grp.actions.equivariant-map, grp.actions.orbit-stabiliser]
+    pair: "In S_5 the elements of order 2 form classes of sizes 10 and 15; in S_6 they form classes of sizes 15, 45 and 15. An automorphism carries a class of elements of order 2 to a class of the same size: how much freedom does each group leave?"
+    statements:
+      - {id: grp.permutations.involution-class-sizes, kind: theorem, gist: "the products of k disjoint transpositions form a class of size n!/(2^k k! (n-2k)!) in S_n; for k > 1 this equals n(n-1)/2 only when n = 6 and k = 3"}
+      - {id: grp.permutations.automorphisms-preserving-transpositions, kind: theorem, gist: "an automorphism of S_n that maps transpositions to transpositions is conjugation by an element of S_n"}
+      - {id: grp.permutations.aut-of-sn, kind: theorem, gist: "for n not 2 or 6 every automorphism of S_n is inner and Aut(S_n) is isomorphic to S_n; Aut(S_2) is trivial; S_6 has an automorphism that is not inner"}
+      - {id: grp.permutations.outer-automorphism-of-s6, kind: theorem, gist: "an automorphism of S_6 that is not inner exchanges the transpositions with the triple transpositions, the 3-cycles with the double 3-cycles, and the 6-cycles with the elements of type 3,2,1; the inner automorphisms have index 2 in Aut(S_6), which has order 1440"}
+      - {id: grp.permutations.index-n-subgroups, kind: theorem, gist: "for n != 6 every subgroup of index n in S_n is the stabiliser of a point; S_6 has exactly 12 subgroups of index 6, forming two conjugacy classes of 6 exchanged by the automorphisms that are not inner"}
+      - {id: grp.permutations.aut-of-an, kind: theorem, gist: "for n >= 4 with n != 6, every automorphism of A_n is conjugation by an element of S_n, so Aut(A_n) is isomorphic to S_n; Aut(A_3) has order 2 and Aut(A_6) has order 1440"}
+      - {id: grp.permutations.complete-group, kind: definition, gist: "a group is complete if its centre is trivial and all its automorphisms are inner; S_n is complete for n not 2 or 6"}
+    proofs:
+      - {of: grp.permutations.aut-of-sn, slug: proof-transpositions-by-class-size, idea: "an automorphism permutes the classes of elements of order 2 and preserves their sizes; by the count the class of transpositions is the only one of its size when n != 6, so it is preserved and the automorphism is inner"}
+      - {of: grp.permutations.aut-of-sn, slug: proof-three-cycles-by-class-size, idea: "the classes of elements of order 3 have sizes n!/(3^k k! (n-3k)!), and the class of 3-cycles is the only one of its size unless n = 6; an automorphism preserving 3-cycles preserves the relation 'two 3-cycles overlap in two points' and is conjugation by an element of S_n"}
+      - {of: grp.permutations.automorphisms-preserving-transpositions, slug: proof-the-star-of-transpositions-goes-to-a-star, idea: "two transpositions commute iff they are disjoint or equal, so the images of (1 2), (1 3), ..., (1 n) pairwise share exactly one point, and because they generate S_n the shared point is common to all; this defines the permutation to conjugate by, and the automorphism agrees with that conjugation on generators"}
+      - {of: grp.permutations.involution-class-sizes, slug: proof-compare-the-two-counts, idea: "set the two expressions equal and show the ratio exceeds or falls short of 1 outside n = 6, k = 3, with small n checked by hand"}
+      - {of: grp.permutations.outer-automorphism-of-s6, slug: proof-s5-on-its-six-subgroups-of-order-5, idea: "S_5 permutes its six subgroups of order 5 transitively by conjugation, giving a subgroup H of S_6 of index 6 that fixes no point; the action of S_6 on the six cosets of H is an automorphism carrying H to a point stabiliser, so it is not inner"}
+      - {of: grp.permutations.outer-automorphism-of-s6, slug: proof-synthemes-and-totals, idea: "the 15 partitions of six points into three pairs can be grouped into six families of five that cover every pair once; S_6 permutes the six families, and a transposition acts on them as a triple transposition"}
+      - {of: grp.permutations.outer-automorphism-of-s6, slug: proof-projective-line-over-five-elements, idea: "the fractional linear maps of the six-point projective line over the field of 5 elements form a sharply 3-transitive group of order 120 isomorphic to S_5: again a transitive S_5 inside S_6 (grp.linear.exceptional-isomorphisms)"}
+      - {of: grp.permutations.outer-automorphism-of-s6, slug: proof-index-two-by-composing, idea: "an automorphism either preserves the class of transpositions, and is inner, or exchanges it with the triple transpositions; the composite of two of the second kind is of the first"}
+      - {of: grp.permutations.index-n-subgroups, slug: proof-automorphism-from-the-coset-action, idea: "a subgroup of index n gives an automorphism carrying it to a point stabiliser; when every automorphism is inner the subgroup is itself a point stabiliser; n <= 4 is checked directly"}
+      - {of: grp.permutations.aut-of-an, slug: proof-three-cycles-by-class-size-in-an, idea: "as for S_n with 3-cycles, working inside A_n; then an automorphism preserving the 3-cycles is induced by a permutation of the points"}
+    false_statements:
+      - {id: grp.permutations.false-every-automorphism-of-sn-is-inner, gist: "every automorphism of S_n is inner, for every n", witness: "S_6: the action of S_6 on the cosets of a transitive subgroup isomorphic to S_5 sends (1 2) to a product of three disjoint transpositions. n = 6 is the only exception"}
+      - {id: grp.permutations.false-aut-sn-is-sn-except-6, gist: "Aut(S_n) is isomorphic to S_n for every n other than 6", witness: "Aut(S_2) is trivial, while S_2 has order 2"}
+      - {id: grp.permutations.false-automorphisms-preserve-cycle-type, gist: "an automorphism of S_n preserves the cycle type of every element", witness: "an automorphism of S_6 that is not inner sends 3-cycles to elements of type 3,3"}
+      - {id: grp.permutations.false-aut-s6-is-a-direct-product, gist: "Aut(S_6) is isomorphic to S_6 x C_2", witness: "an automorphism commuting with every inner automorphism of S_6 fixes every element, because the centre is trivial; so Aut(S_6) has trivial centre, unlike S_6 x C_2"}
+      - {id: grp.permutations.false-aut-an-is-sn-for-all-n, gist: "Aut(A_n) is isomorphic to S_n for every n >= 3", witness: "Aut(A_3) has order 2; Aut(A_6) has order 1440"}
+    examples:
+      - "sizes of the classes of involutions: n = 4: 6, 3; n = 5: 10, 15; n = 6: 15, 45, 15; n = 7: 21, 105, 105; n = 8: 28, 210, 420, 105"
+      - "the six subgroups of order 5 in S_5 and the permutations of them induced by (1 2), of type 2,2,2; by (1 2 3), of type 3,3; by (1 2 3)(4 5), a 6-cycle; by (1 2 3 4), of type 4,1,1"
+      - "the 15 synthemes and the 6 totals written out, and the action of (1 2) on the totals"
+      - "Aut(S_3) and Aut(S_4) found by hand"
+      - "the classes of S_6 that are exchanged, with sizes 15 and 15, 40 and 40, 120 and 120, and the classes that are kept"
+      - "non-example: the dihedral group of order 8 has an automorphism that is not inner, but its centre is not trivial either"
+    exercise_themes:
+      - "compute the sizes of the classes of elements of order 2 and of order 3 in S_n for n up to 8 and solve the two equalities"
+      - "an automorphism preserving transpositions is inner: supply the step about a common point; order the lines"
+      - "Aut(S_2), Aut(S_3), Aut(S_4), Aut(A_3), Aut(A_4), Aut(A_5) determined directly"
+      - "S_n has trivial centre, so its inner automorphisms form a group isomorphic to S_n (uses grp.homs.inner-automorphisms)"
+      - "if a complete group N is a normal subgroup of G then G is the internal direct product of N and its centraliser (uses grp.products.internal-direct-product)"
+      - "write generators of the transitive S_5 inside S_6 and check its order and that it fixes no point"
+      - "synthemes and totals: count them, and find the action of a transposition, a 3-cycle and a 6-cycle on the totals"
+      - "which classes of S_6 are exchanged by an automorphism that is not inner, and why the 4-cycles cannot be exchanged with the class of type 4,2"
+      - "the order of Aut(S_6); Aut(S_6) is not S_6 x C_2"
+      - "S_6 has 12 subgroups of index 6, and two conjugacy classes of subgroups isomorphic to S_5; A_6 has two classes of subgroups isomorphic to A_5"
+      - "true or false, with the edge cases n = 2, 3, 6"
+      - "the group of fractional linear maps over the field of 5 elements is isomorphic to S_5 (grp.linear.exceptional-isomorphisms)"
+      - "A_n is a characteristic subgroup of S_n; V is characteristic in S_4 and in A_4 (uses grp.homs.characteristic-subgroup)"
+      - "an automorphism of S_n is determined by the images of (1 2) and (1 2 ... n): bound the number of automorphisms"
+      - "for contrast: Aut(V_4), Aut(D_4), Aut(Q_8) (uses grp.zoo.v4, grp.zoo.d4, grp.zoo.q8)"
+      - "the actions of S_6 on its two classes of 6 cosets are not equivalent, though each is equivalent to the other twisted by an automorphism (uses grp.actions.equivariant-map)"
+      - "explore: S_p has (p-2)! subgroups of order p; for which p is this p + 1"
+      - "find the flaw in a proof that every automorphism of S_n is inner which never uses n != 6"
+    techniques: [tech.automorphisms-preserve-class-sizes, tech.act-on-cosets, tech.act-by-conjugation, tech.transport-of-structure, tech.check-on-generators]
+
+  - slug: mixed-sheet
+    title: "Mixed sheet: symmetric and alternating groups"
+    hard: false
+    assumes: [grp.permutations.cycle-decomposition, grp.permutations.order-from-cycle-type, grp.permutations.count-by-cycle-type, grp.permutations.conjugacy-is-cycle-type, grp.permutations.sign, grp.permutations.an-generated-by-3-cycles, grp.permutations.generators-of-sn, grp.permutations.an-simple, grp.cosets.lagrange, grp.homs.first-isomorphism]
+    pair: "No pair: this sheet introduces no new phenomenon; its four statements are applications that draw on the whole cluster."
+    statements:
+      - {id: grp.permutations.fifteen-puzzle, kind: theorem, gist: "in the 15-puzzle a position with the blank in its home corner can be reached from the solved position iff the permutation of the fifteen tiles is even"}
+      - {id: grp.permutations.cycle-statistics, kind: theorem, gist: "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n"}
+      - {id: grp.permutations.involution-recurrence, kind: theorem, gist: "the number t_n of solutions of x^2 = e in S_n satisfies t_n = t_(n-1) + (n-1) t_(n-2), and t_n is even for n >= 2"}
+      - {id: grp.permutations.derangements, kind: theorem, gist: "the number of permutations of n points with no fixed point is n! times the sum over k from 0 to n of (-1)^k / k!"}
+    proofs:
+      - {of: grp.permutations.fifteen-puzzle, slug: proof-parity-invariant-and-3-cycles, idea: "each move is a transposition involving the blank and changes the colour of the blank's square on a chessboard colouring, so a closed tour of the blank is an even permutation; conversely short tours give 3-cycles of tiles, enough to generate A_15"}
+      - {of: grp.permutations.cycle-statistics, slug: proof-count-pairs-in-two-ways, idea: "count pairs (sigma, x) with sigma(x) = x by x, and pairs (sigma, cycle of length k) by first choosing the cycle"}
+      - {of: grp.permutations.cycle-statistics, slug: proof-where-the-cycle-of-1-closes, idea: "build the cycle of 1 one step at a time: at each step every unused value is equally likely, which gives probability 1/n for each length"}
+      - {of: grp.permutations.involution-recurrence, slug: proof-condition-on-the-image-of-n, idea: "n is fixed, or it is exchanged with one of n-1 points and the rest is a solution on n-2 points; for the parity, the elements with x^2 != e pair off with their inverses and n! is even"}
+      - {of: grp.permutations.derangements, slug: proof-inclusion-exclusion, idea: "the permutations fixing a given set of k points number (n-k)!; alternate over the sets"}
+      - {of: grp.permutations.derangements, slug: proof-recurrence-on-the-image-of-n, idea: "d_n = (n-1)(d_(n-1) + d_(n-2)) according to whether n and its image are exchanged; then solve the recurrence"}
+    false_statements:
+      - {id: grp.permutations.false-every-position-is-solvable, gist: "every arrangement of the fifteen tiles with the blank at home can be solved", witness: "the arrangement with only 14 and 15 exchanged is an odd permutation"}
+      - {id: grp.permutations.false-product-of-3-cycles-has-order-3, gist: "a product of two 3-cycles has order 1 or 3", witness: "(1 2 3)(1 2 4) = (1 3)(2 4) in S_4, of order 2"}
+      - {id: grp.permutations.false-involutions-generate-a-2-group, gist: "a subgroup of S_n generated by elements of order 2 has order a power of 2", witness: "(1 2) and (2 3) generate S_3, of order 6"}
+    examples:
+      - "the number of elements of S_4 with 4, 3, 2, 1 cycles is 1, 6, 11, 6, with average 25/12 = 1 + 1/2 + 1/3 + 1/4"
+      - "t_1, ..., t_7 = 1, 2, 4, 10, 26, 76, 232 and the numbers of derangements 0, 1, 2, 9, 44, 265, 1854"
+      - "a tour of the blank around a 2 x 2 corner of the board is a 3-cycle of the three tiles it passes"
+      - "non-example: on a board whose graph of squares has an odd cycle the parity argument does not apply"
+    exercise_themes:
+      - "compute in S_n without being told which tool: orders, signs, conjugates, powers, centralisers of given elements"
+      - "counting: elements of given order or type, solutions of x^k = e or x^2 = sigma, pairs of commuting elements"
+      - "identify the subgroup generated by given permutations, among the standard groups (uses grp.zoo.s4, grp.zoo.a4, grp.zoo.d4, grp.zoo.s3)"
+      - "true or false across the cluster, each with a proof or the smallest witness"
+      - "example hunts: an element of S_n with a prescribed order, sign and number of fixed points; a subgroup of prescribed order or none"
+      - "normal subgroups and homomorphisms: all homomorphisms between pairs of the groups S_3, S_4, A_4, S_5, A_5, C_2, C_3 (uses grp.homs.first-isomorphism)"
+      - "find the flaw: proofs with one wrong step about parity, conjugacy in A_n, or generation"
+      - "order the lines: one proof of the sign, one of simplicity, one of the conjugacy criterion, with lines that do not belong"
+      - "puzzles and invariants: the 15-puzzle, a 2 x 3 sliding puzzle, three-cycles of cups, exchanging two pieces of a Rubik's cube"
+      - "statistics of random permutations: fixed points, cycles, the probability of being a derangement, of being an n-cycle, of 1 and 2 lying in the same cycle"
+      - "recurrences: involutions, derangements, permutations with a given number of cycles"
+      - "embedding questions: does C_6, Q_8, D_4, S_3 x S_3, A_4 x C_2 embed in S_n for the smallest sensible n (uses grp.cosets.lagrange, grp.zoo.q8)"
+      - "conjugacy classes and class sizes used to exclude subgroups or normal subgroups in S_5, A_5, S_6"
+      - "prove: a subgroup of S_n generated by 3-cycles whose supports form a connected chain is alternating on the union of the supports"
+      - "prove: the group of symmetries of a structure on n points is the stabiliser of that structure, and count the structures as an index (uses grp.cosets.index)"
+      - "explore: the commuting graph of S_4; the classes of S_n that are their own inverses and the classes of A_n that are not"
+      - "explore: which pairs (a transposition, an n-cycle) generate S_n, counted for n up to 8"
+      - "a challenge: the probability that two random elements of S_n generate a transitive subgroup, computed for n up to 4"
+    techniques: [tech.find-an-invariant, tech.count-two-ways, tech.reduce-to-generators, tech.conjugation-relabels, tech.normal-subgroup-is-union-of-classes]
+
+cross_links:
+  - {from: grp.permutations.cycle-decomposition, rel: specialises, to: grp.actions.orbit, reason: "the cycles of sigma are the orbits of the cyclic group generated by sigma acting on the points"}
+  - {from: grp.permutations.order-from-cycle-type, rel: uses, to: grp.foundations.order-of-element, reason: "sigma^m = e is tested cycle by cycle through g^k = e iff the order divides k"}
+  - {from: grp.permutations.power-of-a-cycle, rel: same-idea-as, to: grp.foundations.order-of-power, reason: "a k-cycle is x -> x+1 on Z/k, and the cycle count gcd(k,m) is the index of the subgroup generated by m"}
+  - {from: grp.permutations.conjugation-relabels, rel: specialises, to: grp.actions.stabilisers-conjugate, reason: "both say that moving the points by g replaces an object attached to x by its conjugate attached to g(x)"}
+  - {from: grp.permutations.centraliser-of-permutation, rel: specialises, to: grp.actions.orbit-stabiliser, reason: "class size times centraliser order equals n! is the orbit-stabiliser theorem for conjugation"}
+  - {from: grp.permutations.number-of-classes-of-sn, rel: illuminates, to: grp.actions.class-equation, reason: "the class equation of S_n is the sum over partitions of n of the class sizes"}
+  - {from: grp.permutations.sign, rel: illuminates, to: grp.cosets.index-two-normal, reason: "A_n is the kernel of a map onto a group of order 2, the model of a subgroup of index 2"}
+  - {from: grp.permutations.sign, rel: same-idea-as, to: grp.free.von-dyck, reason: "the sign is the homomorphism defined on adjacent transpositions and checked on the relations among them"}
+  - {from: grp.permutations.commutators-in-sn, rel: specialises, to: grp.solvable.derived-subgroup, reason: "it computes the derived subgroup of S_n to be A_n"}
+  - {from: grp.permutations.cayley, rel: specialises, to: grp.actions.coset-action, reason: "the regular representation is the action on the cosets of the trivial subgroup"}
+  - {from: grp.permutations.regular-representations-centralise, rel: illuminates, to: grp.products.holomorph, reason: "the holomorph is the normaliser of the left regular representation in Sym(G) and contains both regular representations"}
+  - {from: grp.permutations.order-twice-odd, rel: contrasts-with, to: grp.permutations.a4-no-subgroup-of-order-6, reason: "order 2m with m odd forces a subgroup of index 2; order 12 = 4 times 3 does not"}
+  - {from: grp.permutations.splitting-by-centraliser, rel: specialises, to: grp.actions.orbit-stabiliser, reason: "the orbit of x under A_n has size the index of the centraliser in A_n, half or all of the index in S_n"}
+  - {from: grp.permutations.a4-no-subgroup-of-order-6, rel: contrasts-with, to: grp.cosets.lagrange, reason: "6 divides 12 but A_4 has no subgroup of order 6, so the converse of Lagrange's theorem fails"}
+  - {from: grp.permutations.a4-no-subgroup-of-order-6, rel: contrasts-with, to: grp.abelian.converse-of-lagrange, reason: "for finite abelian groups every divisor of the order is the order of a subgroup"}
+  - {from: grp.permutations.s4-modulo-v4, rel: illuminates, to: grp.products.internal-semidirect-product, reason: "S_4 = V S_3 with V normal and V intersect S_3 trivial"}
+  - {from: grp.permutations.s4-modulo-v4, rel: specialises, to: grp.actions.coset-action, reason: "the map S_4 -> S_3 is the action on the three cosets of a dihedral subgroup of order 8"}
+  - {from: grp.permutations.a5-simple, rel: uses, to: grp.homs.simple-group, reason: "the statement is that the only normal subgroups of A_5 are 1 and A_5"}
+  - {from: grp.permutations.a5-simple, rel: illuminates, to: grp.sylow.simple-of-order-60, reason: "any simple group of order 60 is isomorphic to A_5"}
+  - {from: grp.permutations.a5-simple, rel: illuminates, to: grp.sylow.no-simple-below-60, reason: "A_5 is the non-abelian simple group of smallest order"}
+  - {from: grp.permutations.a5-simple, rel: same-idea-as, to: grp.linear.psl-simple, reason: "A_5 is isomorphic to PSL_2 over the field of 5 elements, and the simplicity proof through primitivity is an instance of Iwasawa's method"}
+  - {from: grp.permutations.orders-in-a-quotient, rel: illuminates, to: grp.sylow.normal-iff-unique, reason: "applied to a normal Sylow p-subgroup P, whose index is prime to p, the lemma shows P contains every element of p-power order, hence every Sylow p-subgroup"}
+  - {from: grp.permutations.an-simple, rel: generalises, to: grp.permutations.a5-simple, reason: "the case n = 5 is the base of two of the proofs"}
+  - {from: grp.permutations.normal-subgroups-of-sn, rel: uses, to: grp.permutations.an-simple, reason: "N intersect A_n is normal in the simple group A_n"}
+  - {from: grp.permutations.normal-subgroups-of-sn, rel: illuminates, to: grp.solvable.sn-not-solvable, reason: "the only normal series of S_n is 1 < A_n < S_n and A_n is not abelian"}
+  - {from: grp.permutations.finitary-alternating-group-simple, rel: generalises, to: grp.permutations.an-simple, reason: "it is the union of the finite alternating groups on finite subsets"}
+  - {from: grp.permutations.small-index-in-an, rel: uses, to: grp.actions.n-factorial, reason: "a subgroup of index m gives a homomorphism to S_m whose kernel is the core"}
+  - {from: grp.permutations.small-index-in-sn, rel: contrasts-with, to: grp.actions.smallest-prime-index, reason: "the smallest-prime theorem makes subgroups of very small index normal; here simplicity forbids them altogether"}
+  - {from: grp.permutations.k-transitive, rel: specialises, to: grp.actions.orbit, reason: "k-transitivity says the k-tuples of distinct points form one orbit"}
+  - {from: grp.permutations.order-of-k-transitive-group, rel: uses, to: grp.actions.orbit-stabiliser, reason: "the orbit of a k-tuple has size n(n-1)...(n-k+1)"}
+  - {from: grp.permutations.prime-degree-with-a-transposition, rel: uses, to: grp.actions.cauchy, reason: "p divides the order of a transitive group of degree p, which yields a p-cycle"}
+  - {from: grp.permutations.primitive-iff-stabiliser-maximal, rel: uses, to: grp.actions.transitive-is-coset-action, reason: "a transitive action is the action on the cosets of G_x, and blocks are the images of intermediate subgroups"}
+  - {from: grp.permutations.primitive-iff-stabiliser-maximal, rel: same-idea-as, to: grp.homs.correspondence, reason: "both match intermediate objects with subgroups containing a fixed subgroup"}
+  - {from: grp.permutations.primitive-group, rel: illuminates, to: grp.linear.iwasawa, reason: "Iwasawa's criterion starts from a primitive action"}
+  - {from: grp.permutations.block, rel: illuminates, to: grp.products.wreath-product, reason: "the stabiliser in S_km of a block system with m blocks of size k is the wreath product of S_k by S_m"}
+  - {from: grp.permutations.normal-subgroup-of-primitive-group, rel: same-idea-as, to: grp.sylow.frattini-argument, reason: "a transitive normal subgroup N gives G = N G_x, by the same argument that gives G = N N_G(P)"}
+  - {from: grp.permutations.regular-normal-subgroup, rel: illuminates, to: grp.pgroups.elementary-abelian, reason: "a regular normal subgroup of a 2-transitive group is elementary abelian"}
+  - {from: grp.permutations.aut-of-sn, rel: uses, to: grp.homs.inner-automorphisms, reason: "Inn(S_n) is isomorphic to S_n because the centre is trivial"}
+  - {from: grp.permutations.outer-automorphism-of-s6, rel: illuminates, to: grp.linear.exceptional-isomorphisms, reason: "the transitive S_5 in S_6 is PGL_2 over the field of 5 elements acting on the projective line"}
+  - {from: grp.permutations.index-n-subgroups, rel: equivalent-to, to: grp.permutations.aut-of-sn, reason: "for n >= 5 a subgroup of index n that is not a point stabiliser exists iff S_n has an automorphism that is not inner"}
+  - {from: grp.permutations.aut-of-sn, rel: contrasts-with, to: grp.homs.aut-of-cyclic, reason: "cyclic groups have only the trivial inner automorphism and many outer ones; S_n has only inner ones"}
+  - {from: grp.permutations.generators-of-sn, rel: illuminates, to: grp.free.presentation, reason: "the adjacent transpositions with the braid and commutation relations present S_n"}
+  - {from: grp.permutations.cycle-statistics, rel: specialises, to: grp.actions.orbit-counting, reason: "the average number of fixed points is the number of orbits of S_n on the points, which is 1"}
+  - {from: grp.permutations.minimal-degree, rel: illuminates, to: grp.zoo.q8, reason: "Q_8 is the smallest group whose minimal degree equals its order without being cyclic of prime power order or the Klein four-group"}

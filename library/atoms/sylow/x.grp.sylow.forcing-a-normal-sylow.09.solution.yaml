@@ -1,0 +1,32 @@
+id: x.grp.sylow.forcing-a-normal-sylow.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  A normal $3$-subgroup lies in every Sylow $3$-subgroup ([[grp.sylow.p-core]]), but nothing makes it equal to one. Steps (1) to (4) are correct: (2) is [[grp.actions.coset-action]], (3) uses $\gcd(24, 36) = 12$, and (4) follows from $|K| = 36 / |G/K| \ge 36/12$. They show only that $|K|$ is $3$ or $9$.
+
+  The claim is false. In $G = C_3 \times A_4$, of order $36$, the Sylow $3$-subgroups are $C_3 \times T$ with $T$ one of the four subgroups of order $3$ of $A_4$, so $n_3 = 4$. The core of each is $C_3 \times \lbrace e \rbrace$, of order $3$. What the argument does prove is that every group of order $36$ has a normal subgroup of order $3$ or $9$, and so is not simple.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 507
+  last: 531
+solves: x.grp.sylow.forcing-a-normal-sylow.09
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'
+references:
+- grp.actions.coset-action
+- grp.sylow.no-simple-below-60
+- grp.sylow.normal-core-of-a-sylow
+- grp.sylow.p-core
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'
+  related_uses:
+  - '[[grp.sylow.normal-core-of-a-sylow]], which gives exactly the bound of step (4); Exercise 11; [[grp.sylow.no-simple-below-60]].'

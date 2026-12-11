@@ -1,0 +1,36 @@
+id: x.grp.series.mixed-sheet.23.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) Exactly one group of each order: $C_n$ for $n$ squarefree, and $V_4$, $C_2^3$, $C_3^2$, $C_6 \times C_2$ for $n = 4, 8, 9, 12$. (b) All except $A_4$. (c) The groups of orders $1, 2, 4, 8$. All three: $1$, $C_2$, $V_4$ and $C_2^3$.
+
+  (a) $r = \operatorname{cl}$ exactly when $G$ is a direct product of simple groups (part 4 of [[grp.series.length-inequalities]]), and for each order below $60$ there is one such group ([[grp.series.eg-completely-reducible-groups-of-small-order]]).
+
+  (b) $\operatorname{cl} = l$ exactly when $G$ has a normal series with factors of prime order, the simple groups of these orders being cyclic. This was shown for all orders below $12$ in [[grp.series.false-normal-series-with-simple-factors-exists]]. Order $13$ is prime. A group of order $14$ has a normal subgroup of order $7$, of index $2$, and one of order $15$ has a normal Sylow $5$-subgroup (the number of Sylow $5$-subgroups divides $3$ and is $1$ modulo $5$); in both cases $G > P > 1$ is such a series. Order $12$: the two abelian groups qualify; $D_6 > \langle r \rangle > \langle r^2 \rangle > 1$ and $\mathrm{Dic}_3 > \langle a \rangle > \langle a^2 \rangle > 1$ are normal series with factors of prime order; and $A_4$ fails, with $\operatorname{cl} = 2$ and $l = 3$.
+
+  (c) By part 2 of [[grp.series.length-inequalities]], exactly the groups whose order is a power of $2$.
+
+  For all three, $G$ must be a completely reducible $2$-group: $C_2^k$ with $2^k \le 15$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 1077
+  last: 1098
+solves: x.grp.series.mixed-sheet.23
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], organised by the theorems so that only order $12$
+    needs a list.'
+references:
+- grp.series.eg-completely-reducible-groups-of-small-order
+- grp.series.false-normal-series-with-simple-factors-exists
+- grp.series.length-inequalities
+- tech.search-the-small-groups-first
+- x.grp.series.chief-series.08
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], organised by the theorems so that only order $12$ needs a
+    list.'
+  related_uses:
+  - '[[grp.series.length-inequalities]]; [[x.grp.series.chief-series.08]] characterises (b) as the groups
+    with a normal series with cyclic factors; Exercise 6(a) continues the search to order $24$.'

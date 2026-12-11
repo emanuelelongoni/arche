@@ -1,0 +1,77 @@
+id: x.grp.series.minimal-normal-subgroups.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $12$, $36$ and $56$.
+
+  *Reduction.* Let $N$ be a minimal normal subgroup of $G$ of order $m = p^d$, where $(p, d)$ is $(2, 2)$, $(3, 2)$ or $(2, 3)$. By [[grp.series.minimal-normal-subgroup]], $|N| = |S|^k$ for a simple group $S$; as $|N|$ is a power of $p$, $S$ is a simple $p$-group, which has a non-trivial centre and so is abelian, of order $p$. So $N$ is elementary abelian, a vector space of dimension $d$ over $\mathbb{F}_p$. Conjugation gives a homomorphism $G \to \operatorname{Aut}(N) = GL_d(\mathbb{F}_p)$ with kernel $C = C_G(N)$ ([[grp.homs.n-over-c]]); let $H$ be its image, so $|G| = |C| \cdot |H|$. Since $N$ is abelian, $N \le C$, and so
+
+  $$|G| \ge |N| \cdot |H| .$$
+
+  By [[grp.solvable.minimal-normal-irreducible-action]], minimality of $N$ says that no subspace of $N$ other than $0$ and $N$ is carried into itself by every element of $H$. Call a group of linear maps with this property *irreducible*. In each case we find the least order of an irreducible group $H$.
+
+  *$m = 4$.* $\mathbb{F}_2^2$ has three non-zero vectors, and its subspaces of dimension $1$ are $\lbrace 0, v \rbrace$ for each of them. A group $H$ of order $1$ or $2$ permuting three vectors has orbits of size $1$ or $2$, and three is odd, so it fixes some non-zero $v$ and carries $\lbrace 0, v \rbrace$ into itself. So $|H| \ge 3$ and $|G| \ge 12$. The group $A_4$, of order $12$, has the minimal normal subgroup $V_4$.
+
+  *$m = 9$.* Let $H \le GL_2(\mathbb{F}_3)$ have order at most $3$; we find a line (a subspace of dimension $1$) carried into itself. If $|H| = 1$ every line will do. If $|H| = 3$, the orbits of $H$ on the $8$ non-zero vectors have size $1$ or $3$ ([[grp.actions.orbit-stabiliser-finite-count]]), and $8$ is not a multiple of $3$, so some non-zero vector is fixed and spans such a line. If $|H| = 2$, let $h$ be its non-identity element, so $h^2 = 1$. If $hv = -v$ for all $v$, every line is carried into itself. Otherwise pick $v$ with $w = v + hv \ne 0$; then $hw = hv + h^2 v = w$, and the line spanned by $w$ is carried into itself. So an irreducible $H$ has $|H| \ge 4$, and $|G| \ge 36$.
+
+  A group of order $36$: let $J$ be the linear map of $\mathbb{F}_3^2$ with $J e_1 = e_2$ and $J e_2 = -e_1$. Then $J^2 = -1$ and $J^4 = 1$, so $J$ has order $4$. No line is carried into itself by $J$: if $Jv = \lambda v$ with $\lambda = \pm 1$ then $J^2 v = \lambda^2 v = v$, while $J^2 v = -v$, so $2v = 0$ and $v = 0$. Let $G$ be the set of maps $v \mapsto J^i v + u$ of $\mathbb{F}_3^2$, with $0 \le i \le 3$ and $u \in \mathbb{F}_3^2$. The composite of $v \mapsto J^j v + u'$ followed by $v \mapsto J^i v + u$ is $v \mapsto J^{i+j} v + (J^i u' + u)$, so $G$ is closed under composition, and it is a group of order $4 \cdot 9 = 36$ (the pair $(i, u)$ is recovered from the map: $u$ is the image of $0$). Sending $v \mapsto J^i v + u$ to $J^i$ is a homomorphism onto $\langle J \rangle$ whose kernel is the group $N$ of translations $t_u : v \mapsto v + u$, so $N \trianglelefteq G$ and $N \cong \mathbb{F}_3^2$ has order $9$. Conjugating $t_u$ by $v \mapsto J^i v + u'$ gives $t_{J^i u}$. So a subgroup of $N$ is normal in $G$ exactly when the corresponding subspace is carried into itself by $J$; a subgroup of order $3$ is a line, and no line is. Hence $N$ is a minimal normal subgroup of order $9$.
+
+  *$m = 8$.* Let $H \le GL_3(\mathbb{F}_2)$ be irreducible, and let $O$ be an orbit of $H$ on the $7$ non-zero vectors. The sum $w$ of the vectors in $O$ is fixed by every element of $H$, since $H$ permutes $O$; so $w = 0$, as otherwise $\lbrace 0, w \rbrace$ would be carried into itself. If $O = \lbrace v \rbrace$, then $w = v \ne 0$. If $O = \lbrace u, v \rbrace$, then $w = u + v \ne 0$ because $u \ne v$. If $O = \lbrace u, v, x \rbrace$ with $u + v + x = 0$, then $x = u + v$ and $\lbrace 0, u, v, u + v \rbrace$ is a subspace of dimension $2$ carried into itself by $H$. So every orbit has at least $4$ elements; two orbits would need $8$ vectors, so there is one orbit, of size $7$, and $7$ divides $|H|$. Thus $|H| \ge 7$ and $|G| \ge 56$.
+
+  A group of order $56$: let $T$ be the linear map of $\mathbb{F}_2^3$ with $T e_1 = e_2$, $T e_2 = e_3$, $T e_3 = e_1 + e_2$. It moves the seven non-zero vectors in one cycle,
+
+  $$e_1 \to e_2 \to e_3 \to e_1 + e_2 \to e_2 + e_3 \to e_1 + e_2 + e_3 \to e_1 + e_3 \to e_1 ,$$
+
+  so $T$ has order $7$, and a non-zero subspace carried into itself by $T$ contains all seven and is the whole space. As for $m = 9$, the maps $v \mapsto T^i v + u$ with $0 \le i \le 6$ and $u \in \mathbb{F}_2^3$ form a group of order $56$ in which the translations form a normal subgroup $N$ of order $8$, and the normal subgroups of $G$ inside $N$ correspond to the subspaces carried into themselves by $T$. So $N$ is a minimal normal subgroup of order $8$.
+
+  *Marking.* The three numbers are what is marked; any group of the stated order with a minimal normal subgroup of order $m$ is accepted as the example.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 744
+  last: 779
+solves: x.grp.series.minimal-normal-subgroups.07
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] (the bound $|G| \ge |N| \cdot |H|$); [[tech.do-linear-algebra-over-fp]];
+    [[tech.orbit-sizes-divide-the-order]]; [[tech.build-a-semidirect-product]] for the two affine groups.
+    For $m = 8$ the solution also sums the vectors of an orbit to produce a fixed vector; this is not
+    a registry technique as recorded (it is averaging over the group without the division).'
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] (the bound $|G| \ge |N| \cdot |H|$); [[tech.do-linear-algebra-over-fp]];
+    [[tech.orbit-sizes-divide-the-order]]; [[tech.build-a-semidirect-product]] for the two affine groups.
+    For $m = 8$ the solution also sums the vectors of an orbit to produce a fixed vector; this is not
+    a registry technique as recorded (it is averaging over the group without the division).'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] (the bound $|G| \ge |N| \cdot |H|$); [[tech.do-linear-algebra-over-fp]];
+    [[tech.orbit-sizes-divide-the-order]]; [[tech.build-a-semidirect-product]] for the two affine groups.
+    For $m = 8$ the solution also sums the vectors of an orbit to produce a fixed vector; this is not
+    a registry technique as recorded (it is averaging over the group without the division).'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] (the bound $|G| \ge |N| \cdot |H|$); [[tech.do-linear-algebra-over-fp]];
+    [[tech.orbit-sizes-divide-the-order]]; [[tech.build-a-semidirect-product]] for the two affine groups.
+    For $m = 8$ the solution also sums the vectors of an orbit to produce a fixed vector; this is not
+    a registry technique as recorded (it is averaging over the group without the division).'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.extensions.maschke
+- grp.homs.n-over-c
+- grp.pgroups.minimal-normal-order-p
+- grp.series.minimal-normal-subgroup
+- grp.solvable.minimal-normal-irreducible-action
+- grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
+- grp.zoo.affine-group-of-fp
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.build-a-semidirect-product
+- tech.do-linear-algebra-over-fp
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]] (the bound $|G| \ge |N| \cdot |H|$); [[tech.do-linear-algebra-over-fp]];
+    [[tech.orbit-sizes-divide-the-order]]; [[tech.build-a-semidirect-product]] for the two affine groups.
+    For $m = 8$ the solution also sums the vectors of an orbit to produce a fixed vector; this is not
+    a registry technique as recorded (it is averaging over the group without the division).'
+  related_uses:
+  - '[[grp.solvable.pair-v4-in-s4-and-c7-in-affine-group]]; [[grp.zoo.affine-group-of-fp]]; [[grp.pgroups.minimal-normal-order-p]],
+    where the acting group is a $p$-group and always fixes a non-zero vector; [[grp.extensions.maschke]]
+    for averaging with the division.'

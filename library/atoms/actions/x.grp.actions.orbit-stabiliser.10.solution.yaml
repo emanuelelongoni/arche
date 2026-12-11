@@ -1,0 +1,26 @@
+id: x.grp.actions.orbit-stabiliser.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  Step (3) replaces $hg$ by $gh$, which is justified only when $h$ and $g$ commute. Every other step is an axiom or a hypothesis. The claim itself is false: in $S_3$ acting on the set with elements $1, 2, 3$, the points $1$ and $2$ lie in one orbit and have stabilisers $\lbrace e, (2\,3) \rbrace$ and $\lbrace e, (1\,3) \rbrace$.
+
+  The argument is correct when $G$ is abelian, and then it proves a true statement (Exercise 15). In general the correct conclusion is $G_y = g G_x g^{-1}$, by [[grp.actions.stabilisers-conjugate]].
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 517
+  last: 542
+solves: x.grp.actions.orbit-stabiliser.10
+techniques: []
+references:
+- grp.actions.stabilisers-conjugate
+- grp.cosets.normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the axioms of an action and the hypotheses.
+  related_uses:
+  - The same slip, commuting two elements without warrant, is the flaw to look for in any argument that
+    concludes two conjugate objects are equal; compare [[grp.cosets.normal-subgroup]], where $gH = Hg$
+    is a condition and not a law.

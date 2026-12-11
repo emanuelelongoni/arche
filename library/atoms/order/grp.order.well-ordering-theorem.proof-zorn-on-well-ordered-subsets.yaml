@@ -1,0 +1,52 @@
+id: grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the well-ordering theorem: Zorn's lemma on well-ordered subsets.**
+
+  *Idea.* Well-order larger and larger subsets of $X$, each one continuing the last at the top. A maximal such well-ordered subset is all of $X$, because a missing point could be put on top.
+
+  Let $\mathcal{W}$ be the set of pairs $(A, \le_A)$ with $A \subseteq X$ and $\le_A$ a well-ordering of $A$; here $\le_A \subseteq A \times A$, so $\mathcal{W}$ is a subset of the set of pairs of subsets of $X$ and of $X \times X$. For $(A, \le_A)$ and $(B, \le_B)$ in $\mathcal{W}$ write $(A, \le_A) \preceq (B, \le_B)$ when
+
+  - $A \subseteq B$;
+  - $\le_B$ restricted to $A$ is $\le_A$;
+  - $A$ is an *initial segment* of $B$: if $a \in A$, $b \in B$ and $b \le_B a$, then $b \in A$.
+
+  *$\preceq$ is a partial order.* Reflexivity is immediate. Antisymmetry: $A \subseteq B \subseteq A$ gives $A = B$, and then each order is the restriction of the other, so they are equal. Transitivity: let $(A, \le_A) \preceq (B, \le_B) \preceq (C, \le_C)$. Then $A \subseteq C$; restricting $\le_C$ to $B$ and then to $A$ gives $\le_A$; and if $a \in A$, $c \in C$, $c \le_C a$, then $c \in B$ because $B$ is an initial segment of $C$ and $a \in B$, then $c \le_B a$, then $c \in A$.
+
+  *$\mathcal{W}$ is non-empty*: it contains $(\varnothing, \varnothing)$, since the empty order is total and the empty set has no non-empty subset.
+
+  *Every chain has an upper bound.* Let $\mathcal{K} = \lbrace (A_i, \le_i) : i \in I \rbrace$ be a chain of $\mathcal{W}$. Put $U = \bigcup_i A_i$ and let $\le_U = \bigcup_i \le_i$, a set of pairs of elements of $U$. Any two members of $\mathcal{K}$ are comparable, so finitely many elements of $U$ lie together in one $A_i$, the largest of the finitely many members that contain them one at a time.
+
+  - *$\le_U$ restricts to $\le_i$ on $A_i$.* Let $x, y \in A_i$ with $x \le_j y$ for some $j$. If $(A_j, \le_j) \preceq (A_i, \le_i)$, then $\le_i$ restricts to $\le_j$ on $A_j$, so $x \le_i y$. If $(A_i, \le_i) \preceq (A_j, \le_j)$, then $\le_j$ restricts to $\le_i$ on $A_i$, and $x, y \in A_i$, so $x \le_i y$. Conversely $x \le_i y$ gives $x \le_U y$.
+  - *$\le_U$ is a total order on $U$.* Each of reflexivity, antisymmetry, transitivity and totality is a statement about at most three elements of $U$. They lie in one $A_i$, where $\le_U$ agrees with the total order $\le_i$.
+  - *Each $A_i$ is an initial segment of $U$.* Let $a \in A_i$, $u \in U$, $u \le_U a$. Say $u \in A_j$. If $A_j \subseteq A_i$ then $u \in A_i$. Otherwise $(A_i, \le_i) \preceq (A_j, \le_j)$; then $u, a \in A_j$ and $u \le_j a$ by the first point, and $u \in A_i$ because $A_i$ is an initial segment of $A_j$.
+  - *$\le_U$ is a well-ordering.* Let $S \subseteq U$ be non-empty; pick $s \in S$, say $s \in A_i$. The set $S \cap A_i$ is non-empty, so it has a least element $m$ for $\le_i$. Let $t \in S$. If $t \in A_i$ then $m \le_i t$, so $m \le_U t$. If $t \notin A_i$, then $t \le_U m$ is impossible, since by the previous point it would put $t$ in $A_i$; so $m \le_U t$, by totality. So $m$ is the least element of $S$.
+
+  So $(U, \le_U) \in \mathcal{W}$, and by the first and third points it lies above every member of $\mathcal{K}$.
+
+  *A maximal element is all of $X$.* By [[grp.order.zorn]] there is a maximal $(A, \le_A)$. Suppose $A \ne X$ and let $x \in X \setminus A$. On $A' = A \cup \lbrace x \rbrace$ let $\le'$ be $\le_A$ together with $y \le' x$ for every $y \in A'$. This is a total order with $x$ on top. It is a well-ordering: a non-empty $S \subseteq A'$ has as least element the least element of $S \cap A$ if that set is non-empty, and $x$ otherwise. And $A$ is an initial segment of $A'$, since the only new element, $x$, lies below no element of $A$. So $(A, \le_A) \preceq (A', \le')$ with $A \ne A'$, against maximality. Hence $A = X$, and $\le_A$ is a well-ordering of $X$. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 331
+  last: 359
+cited_uses:
+- atom: grp.order.chain-conditions
+  citation: '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.zorn
+  citation: '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.well-ordering-theorem
+references:
+- grp.order.chain-conditions
+- grp.order.chains-and-antichains
+- grp.order.false-union-of-well-orders
+- grp.order.zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
+  packaging:
+  - 'Direct, with Zorn''s lemma, and a contradiction at the end. The condition "initial segment" is what
+    keeps the union well-ordered: without it the argument breaks at the fourth point ([[grp.order.false-union-of-well-orders]]).'

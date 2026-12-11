@@ -1,0 +1,15 @@
+id: grp.zoo.dn-minimal-generating-sets
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (generating sets of two elements).** Let $n \ge 1$ and let $\rho, \sigma$ be the standard generators of $D_n$.
+
+  1. $D_n$ is cyclic if and only if $n = 1$. So for $n \ge 2$ no single element generates $D_n$, and a generating set with two elements is as small as a generating set can be.
+  2. $D_n = \langle \rho, \sigma \rangle = \langle \sigma, \sigma\rho \rangle$.
+  3. For integers $i, j$ put $d = \gcd(j - i, n)$, with $\gcd(0, n) = n$. The subgroup $\langle \sigma\rho^i, \sigma\rho^j \rangle$ has order $2n/d$ and is isomorphic to $D_{n/d}$. So two reflections $\sigma\rho^i, \sigma\rho^j$ generate $D_n$ if and only if $\gcd(j - i, n) = 1$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 249
+  last: 255
+references: []

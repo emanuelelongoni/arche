@@ -1,0 +1,40 @@
+id: x.grp.homs.second-isomorphism.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  By [[grp.homs.second-isomorphism]], $HN/N \cong H/(H \cap N)$, so $|HN/N| = [H : H \cap N] = |H| / |H \cap N|$, which divides $|H|$ ([[grp.cosets.lagrange]] in $H$). On the other hand $HN/N$ is a subgroup of the finite group $G/N$, of order $[G : N]$, so $|HN/N|$ divides $[G : N]$ (Lagrange in $G/N$). A positive integer dividing two coprime integers is $1$. So $HN/N$ is trivial: $hN = N$ for every $h \in H$, that is $H \subseteq N$.
+
+  For the deduction, let $\sigma \in S_n$ have odd order and put $H = \langle \sigma \rangle$, of odd order. The alternating group $A_n$ is normal of index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]), and $2$ is coprime to $|H|$. So $\sigma \in A_n$. (For $n < 2$ every permutation is the identity, which is even.)
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 544
+  last: 559
+solves: x.grp.homs.second-isomorphism.08
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: the image of $H$ in $G/N$ is identified with $H/(H \cap
+    N)$, so that one order is seen inside two groups at once. [[tech.squeeze-by-coprime-divisibility]]:
+    that order divides $|H|$ and $[G : N]$.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.slide-across-the-diamond]]: the image of $H$ in $G/N$ is identified with $H/(H \cap
+    N)$, so that one order is seen inside two groups at once. [[tech.squeeze-by-coprime-divisibility]]:
+    that order divides $|H|$ and $[G : N]$.'
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- grp.permutations.alternating-group
+- tech.slide-across-the-diamond
+- tech.squeeze-by-coprime-divisibility
+- x.grp.homs.second-isomorphism.09
+- x.grp.homs.second-isomorphism.13
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: the image of $H$ in $G/N$ is identified with $H/(H \cap N)$, so
+    that one order is seen inside two groups at once. [[tech.squeeze-by-coprime-divisibility]]: that order
+    divides $|H|$ and $[G : N]$.'
+  related_uses:
+  - '[[x.grp.homs.second-isomorphism.09]], the same squeeze on the other side of the diamond; [[x.grp.homs.second-isomorphism.13]];
+    the fact that a homomorphism between finite groups of coprime orders sends everything to $e$, which
+    follows from [[grp.homs.first-isomorphism]] by the same squeeze.'

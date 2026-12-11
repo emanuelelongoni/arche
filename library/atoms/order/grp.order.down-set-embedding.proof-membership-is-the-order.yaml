@@ -1,0 +1,32 @@
+id: grp.order.down-set-embedding.proof-membership-is-the-order
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the down-set embedding.**
+
+  *Idea.* $x \le y$ says that $x$ lies in ${\downarrow} y$, and by transitivity and reflexivity that is the same as ${\downarrow} x \subseteq {\downarrow} y$.
+
+  Suppose $x \le y$. If $z \in {\downarrow} x$ then $z \le x \le y$, so $z \le y$ by transitivity and $z \in {\downarrow} y$. So ${\downarrow} x \subseteq {\downarrow} y$. Conversely, suppose ${\downarrow} x \subseteq {\downarrow} y$. By reflexivity $x \in {\downarrow} x$, so $x \in {\downarrow} y$, that is $x \le y$. So $x \le y \iff {\downarrow} x \subseteq {\downarrow} y$, and the map is an order embedding. By statement 1 of [[grp.order.order-isomorphism]] it is an order isomorphism onto its image, the family of principal down-sets with the order induced from $\mathcal{P}(P)$, which is inclusion. $\blacksquare$
+
+
+  The theorem is to posets what Cayley's theorem ([[grp.permutations.cayley]]) is to groups: an abstract structure is realised concretely by letting it act on itself. The ground set $P$ is often larger than needed; Exercise 16 represents the six divisors of $12$ by subsets of a three-element set.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 336
+  last: 347
+cited_uses:
+- atom: grp.order.interval-and-down-set
+  citation: '[[grp.order.interval-and-down-set]], [[grp.order.order-isomorphism]].'
+- atom: grp.order.order-isomorphism
+  citation: '[[grp.order.interval-and-down-set]], [[grp.order.order-isomorphism]].'
+legacy_target: grp.order.down-set-embedding
+references:
+- grp.order.interval-and-down-set
+- grp.order.order-isomorphism
+- grp.permutations.cayley
+annotations:
+  uses_note:
+  - '[[grp.order.interval-and-down-set]], [[grp.order.order-isomorphism]].'
+  packaging:
+  - Direct.

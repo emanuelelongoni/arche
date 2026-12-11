@@ -1,0 +1,18 @@
+id: tech.compare-sizes-to-force-equality.false-shapes-bound-the-order.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  The group $G = \langle a, b \mid a^2,\ b^2 \rangle$ is infinite. Let $a$ act on $\mathbb{Z}$ by $x \mapsto -x$ and $b$ by $x \mapsto 1 - x$. Both maps are their own inverses, so the relators hold and by [[grp.free.von-dyck]] there is a homomorphism from $G$ to the permutations of $\mathbb{Z}$. It sends $ab$ to $x \mapsto -(1 - x) = x - 1$, and the powers of this translation are the maps $x \mapsto x - k$, all different. So $ab$ has infinite order in $G$. This is the infinite dihedral group [[grp.zoo.infinite-dihedral]].
+
+  *The step that breaks.* The upper bound $|G| \le 4$ was never proved. The word $ba$ is not one of the four listed shapes, and no relation lets $b$ be moved past $a$: in the model, $ba$ is $x \mapsto x + 1$, which is none of the four maps $e$, $a$, $b$, $ab$. The move needs both sizes; an upper bound by normal forms needs a proof that every word can be rewritten into one of them ([[tech.rewrite-to-a-normal-form]], [[grp.free.false-count-of-normal-forms-is-the-order]]). In Problem 3 the relation $ba = a^2 b$ provided that proof.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 197
+  last: 205
+refutes: tech.compare-sizes-to-force-equality.false-shapes-bound-the-order
+references:
+- grp.free.false-count-of-normal-forms-is-the-order
+- grp.free.von-dyck
+- grp.zoo.infinite-dihedral
+- tech.rewrite-to-a-normal-form

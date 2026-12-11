@@ -1,0 +1,32 @@
+id: grp.products.holomorph-of-elementary-abelian.proof-automorphisms-are-linear
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on elementary abelian groups.**
+
+  *Idea.* An additive bijection of $\mathbb{F}_p^n$ is linear, so the automorphism group is $GL_n(\mathbb{F}_p)$ ([[tech.do-linear-algebra-over-fp]]); adding the translations gives the affine maps.
+
+  *Proof.* By [[grp.products.aut-of-elementary-abelian]], the automorphisms of the group $V$ are exactly the maps $v \mapsto Mv$ with $M \in GL_n(\mathbb{F}_p)$, and there are $(p^n - 1)(p^n - p)\cdots(p^n - p^{n-1})$ of them. The left translations of $V$ are the maps $t_w : v \mapsto w + v$. By part 3 of [[grp.products.holomorph-as-normaliser]], the holomorph inside $\mathrm{Sym}(V)$ is the set of all $t_w M$, that is, of all maps $v \mapsto Mv + w$. This is $AGL_n(\mathbb{F}_p)$ as defined in [[grp.products.affine-group]], and its order is $|V| \cdot |GL_n(\mathbb{F}_p)|$. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 561
+  last: 571
+cited_uses:
+- atom: grp.products.affine-group
+  citation: '[[grp.products.aut-of-elementary-abelian]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+- atom: grp.products.aut-of-elementary-abelian
+  citation: '[[grp.products.aut-of-elementary-abelian]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+- atom: grp.products.holomorph-as-normaliser
+  citation: '[[grp.products.aut-of-elementary-abelian]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+legacy_target: grp.products.holomorph-of-elementary-abelian
+references:
+- grp.products.affine-group
+- grp.products.aut-of-elementary-abelian
+- grp.products.holomorph-as-normaliser
+- tech.do-linear-algebra-over-fp
+annotations:
+  uses_note:
+  - '[[grp.products.aut-of-elementary-abelian]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+  packaging:
+  - Direct.

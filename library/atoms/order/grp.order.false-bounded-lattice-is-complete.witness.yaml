@@ -1,0 +1,16 @@
+id: grp.order.false-bounded-lattice-is-complete.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $L$ be the set of subsets of $\mathbb{N}$ that are finite or have finite complement, ordered by inclusion. The union and the intersection of two such sets are again such sets: if both are finite, so are the union and the intersection; if one has finite complement, so does the union, and the intersection of a finite set with anything is finite; if both have finite complement, the complement of the intersection is the union of the two complements, which is finite. So $L$ is a lattice, a sublattice of $\mathcal{P}(\mathbb{N})$, with least element $\varnothing$ and greatest element $\mathbb{N}$. Let $S$ be the family of the sets $\lbrace 2k \rbrace$, for $k \in \mathbb{N}$. An upper bound of $S$ in $L$ contains every even number, so it is infinite, so it has finite complement, and it contains all but finitely many odd numbers. Removing one odd number from it gives a smaller upper bound, still with finite complement. So no upper bound is least, and $S$ has no supremum in $L$.
+
+  A second witness: the rationals $q$ with $0 \le q \le 1$ in their usual order. Let $S$ be the set of those $q$ with $q^2 < 1/2$. A rational upper bound $u$ of $S$ satisfies $u \ge 1/\sqrt{2}$, for otherwise a rational strictly between $u$ and $1/\sqrt{2}$ would lie in $S$ above $u$; and $u \ne 1/\sqrt{2}$, which is irrational. So $u > 1/\sqrt{2}$. A rational $v$ strictly between $1/\sqrt{2}$ and $u$ is a smaller upper bound: for $q \in S$, $q^2 < 1/2 < v^2$ with $q, v \ge 0$, so $q < v$. So $S$ has no supremum.
+
+  *Where the argument fails.* The proof for finite lattices reaches a subset by joining its elements one at a time, which reaches only finite subsets. An infinite subset needs a supremum of its own, and nothing in the lattice laws supplies one.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 459
+  last: 469
+refutes: grp.order.false-bounded-lattice-is-complete
+references: []

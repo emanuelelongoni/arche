@@ -1,0 +1,25 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.09
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  **Exercise 9.** Let $p$ be odd and let $G$ be a non-abelian group of order $p^n$ with an element $x$ of order $p^{n-1}$. The lines below, in the right order, prove that $G \cong M_{p^n}$. Two lines do not belong. Put the others in order.
+
+  - **A.** Writing $y_1^p = x^{s_1}$: since $y_1$ commutes with $y_1^p$, $s_1 p^{n-2} \equiv 0 \pmod{p^{n-1}}$, so $s_1 = pt$ for an integer $t$.
+  - **B.** Since $r \not\equiv 1$ and $r^p \equiv 1 \pmod{p^{n-1}}$, $r \equiv 1 + kp^{n-2}$ with $p \nmid k$.
+  - **C.** The element $y = x^{-t} y_1$ is outside $\langle x \rangle$, conjugates $x$ to $x^{1 + p^{n-2}}$ and has $y^p = e$; so $G \cong M_{p^n}$.
+  - **D.** The subgroup $\langle x \rangle$ has index $p$, so it is normal; choose $y_0 \notin \langle x \rangle$ and write $y_0 x y_0^{-1} = x^r$.
+  - **E.** Since $r^p \equiv 1$, $r \equiv 1$ or $r \equiv -1 \pmod{p^{n-1}}$.
+  - **F.** With $jk \equiv 1 \pmod p$, the element $y_1 = y_0^j$ is outside $\langle x \rangle$ and $y_1 x y_1^{-1} = x^{1 + p^{n-2}}$.
+  - **G.** Because $y_0^p \in \langle x \rangle$ commutes with $x$, $r^p \equiv 1 \pmod{p^{n-1}}$; because $G$ is not abelian, $r \not\equiv 1$.
+  - **H.** Replacing $y_1$ by a further power $y_1^i$ with $p \nmid i$ makes $y_1^p = e$ without changing the action on $x$.
+  - **I.** Since $1 + (1 + p^{n-2}) + \cdots + (1 + p^{n-2})^{p-1} \equiv p \pmod{p^{n-1}}$, $(x^c y_1)^p = x^{p(c + t)}$ for every integer $c$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 801
+  last: 828
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

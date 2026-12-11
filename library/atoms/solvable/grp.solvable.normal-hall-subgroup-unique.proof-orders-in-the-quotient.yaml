@@ -1,0 +1,45 @@
+id: grp.solvable.normal-hall-subgroup-unique.proof-orders-in-the-quotient
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that a normal Hall subgroup is determined by its order.**
+
+  *Idea.* The image in $G/N$ of an element whose order divides $n$ has order dividing both $n$ and $m$, so it is trivial.
+
+  Write $m = [G:N]$, so $\gcd(n, m) = 1$.
+
+  *Part 1.* If $g \in N$, then the order of $g$ divides $n$ by Lagrange's theorem, so $g^n = e$. Conversely let $g \in G$ with $g^n = e$. In $Q = G/N$, $(gN)^n = g^n N = N$, so the order of $gN$ divides $n$ ([[grp.foundations.order-of-element]]). By Lagrange's theorem in $Q$, the order of $gN$ also divides $|Q| = m$. So it divides $\gcd(n, m) = 1$, that is $gN = N$, and $g \in N$.
+
+  *Part 2.* Let $K \le G$ with $|K|$ dividing $n$. Each $k \in K$ has order dividing $|K|$ (Lagrange), hence dividing $n$, so $k^n = e$ and $k \in N$ by Part 1.
+
+  *Part 3.* A subgroup of order $n$ lies in $N$ by Part 2 and has the same order, so equals $N$. If $\alpha$ is an automorphism of $G$, then $\alpha(N)$ is a subgroup of order $n$, so $\alpha(N) = N$; that is, $N$ is characteristic in $G$ ([[grp.homs.characteristic-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 217
+  last: 232
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
+    [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.solvable.normal-hall-subgroup-unique
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.homs.characteristic-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - 'Direct. Part 2 can also be proved without elements: $|KN/N| = |K|/|K \cap N|$ divides both $|K|$
+    and $m$, so $KN = N$. That is the same squeeze, applied to a subgroup instead of an element.'

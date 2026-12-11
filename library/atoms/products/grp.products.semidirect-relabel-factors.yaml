@@ -1,0 +1,18 @@
+id: grp.products.semidirect-relabel-factors
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (relabelling the factors).** Let $N$, $H$, $N_0$, $H_0$ be groups, $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism, and $\alpha : N \to N_0$ and $\beta : H \to H_0$ isomorphisms. Define $\psi : H_0 \to \operatorname{Aut}(N_0)$ by
+
+  $$\psi_{\beta(h)} = \alpha \circ \varphi_h \circ \alpha^{-1} \qquad (h \in H) .$$
+
+  Then $\psi$ is a homomorphism, and $(n, h) \mapsto \bigl(\alpha(n), \beta(h)\bigr)$ is an isomorphism $N \rtimes_\varphi H \to N_0 \rtimes_\psi H_0$.
+
+  So when this lesson writes $G \cong N_0 \rtimes_\psi H_0$ for groups $N_0$, $H_0$ named abstractly ($C_q$, $C_2$, $V_4$, $\operatorname{Aut}(V_4)$, …), it means: $G = N \rtimes H$ for subgroups $N$ and $H$ of $G$; the recognition theorem gives $G \cong N \rtimes_\varphi H$ for the conjugation action $\varphi$; and $\psi$ is $\varphi$ carried along chosen isomorphisms $\alpha : N \to N_0$ and $\beta : H \to H_0$ by this theorem. The case $N_0 = N$, $H_0 = H$, in which $\alpha$ and $\beta$ are automorphisms, is the starting point of [[grp.products.semidirect-isomorphism-criterion]].
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 200
+  last: 208
+references:
+- grp.products.semidirect-isomorphism-criterion

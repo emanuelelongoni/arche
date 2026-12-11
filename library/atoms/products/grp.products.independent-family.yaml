@@ -1,0 +1,22 @@
+id: grp.products.independent-family
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (families of subgroups).** Let $(H_i)_{i \in I}$ be a family of subgroups of $G$, indexed by any set $I$. For $i \in I$ write $\widehat{H}_i = \langle H_j : j \ne i \rangle$ for the join of all the members other than $H_i$ ([[grp.foundations.join-of-subgroups]]).
+
+  1. The family *commutes elementwise* if $H_i$ and $H_j$ commute elementwise whenever $i \ne j$.
+  2. It is a *normal family* if every $H_i$ is normal in $G$.
+  3. It is *independent* if $H_i \cap \widehat{H}_i = \lbrace e \rbrace$ for every $i \in I$.
+  4. $G$ is the *internal direct product* of the family if it is a normal family, it is independent, and $\bigcup_i H_i$ generates $G$. For a finite family $H_1, \dots, H_n$ one writes $G = H_1 \times \dots \times H_n$. For an infinite family the same three conditions describe the internal direct sum ([[grp.products.internal-direct-sum]]).
+
+  The join is used in 3, not the product set, because the product of members that are not normal need not be a subgroup. An independent family has trivial pairwise intersections, since $H_i \cap H_j \subseteq H_i \cap \widehat{H}_i$ for $j \ne i$. The converse fails: [[grp.products.false-pairwise-trivial-suffices]]. For two subgroups, $\widehat{H}_1 = H_2$ and $\widehat{H}_2 = H_1$, so independence is $H_1 \cap H_2 = \lbrace e \rbrace$. And when $H_1$ and $H_2$ are normal, their join is the product set $H_1 H_2$ ([[grp.cosets.normal-intersection-and-product]]), so "$H_1 \cup H_2$ generates $G$" is "$H_1 H_2 = G$". So for two subgroups the definition agrees with the earlier one.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 180
+  last: 189
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.foundations.join-of-subgroups
+- grp.products.false-pairwise-trivial-suffices
+- grp.products.internal-direct-sum

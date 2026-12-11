@@ -1,0 +1,35 @@
+id: grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** Proof A starts from an arbitrary automorphism and shows that it respects
+  scalars; Proof B starts from the generators and builds every homomorphism. Proof A is the reason behind
+  [[grp.pgroups.elementary-abelian]]: in an elementary abelian group, "subgroup" and "subspace", "homomorphism"
+  and "linear map" mean the same. It also shows where it matters that the scalars are $\mathbb{F}_p$,
+  the integers modulo $p$, and not a larger field: every scalar is the class of a whole number, and that
+  is what fails for $\mathbb{F}_q$ with $q = p^k$ and $k > 1$. In that case the additive group of $\mathbb{F}_q$
+  is $C_p^k$, whose automorphism group is $GL_k(\mathbb{F}_p)$, much larger than the group $GL_1(\mathbb{F}_q)
+  = \mathbb{F}_q^\ast$ of $\mathbb{F}_q$-linear bijections. For instance $x \mapsto x^2$ on $\mathbb{F}_4$
+  is additive, since $(x + y)^2 = x^2 + 2xy + y^2 = x^2 + y^2$ there; it is injective, because only $0$
+  squares to $0$ and the map is additive, so it is bijective on the finite set $\mathbb{F}_4$. It is not
+  multiplication by a constant: it fixes $1$ but sends $w$ to $w^2 = w + 1 \ne w$. Proof B generalises
+  in another direction, though not all of it carries over unchanged. With $m$ in place of $p$, its first
+  paragraph shows that the homomorphisms $(\mathbb{Z}/m)^n \to (\mathbb{Z}/m)^n$ are the maps $x \mapsto
+  Ax$ for the $n \times n$ matrices $A$ over $\mathbb{Z}/m$, and the last sentence of its second paragraph,
+  that composition matches multiplication, also carries over. The rest of the second paragraph used that
+  $n$ spanning vectors form a basis, which is linear algebra over a field, and is replaced by this step:
+  if $x \mapsto Ax$ is bijective, its inverse map is again a homomorphism, so it is $x \mapsto Bx$ for
+  some matrix $B$, and $AB = BA = I$ because both composites are the identity map; conversely, if $AB
+  = BA = I$ then $x \mapsto Bx$ is an inverse map. So $\mathrm{Aut}((\mathbb{Z}/m)^n)$ is the group $GL_n(\mathbb{Z}/m)$
+  of matrices over $\mathbb{Z}/m$ with an inverse over $\mathbb{Z}/m$ (Exercise 13 finds some of their
+  orders), and for $n = 1$ it is [[grp.homs.aut-of-cyclic]].'
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 327
+  last: 340
+source_proof_group:
+- grp.linear.aut-of-elementary-abelian.proof-additive-maps-are-linear-over-the-prime-field
+- grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.elementary-abelian

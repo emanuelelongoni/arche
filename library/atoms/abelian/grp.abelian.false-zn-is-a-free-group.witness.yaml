@@ -1,0 +1,28 @@
+id: grp.abelian.false-zn-is-a-free-group.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  For $n \ge 2$, send $e_1$ to the transposition $(1\,2)$ and $e_2$ to $(2\,3)$ in $S_3$ ([[grp.zoo.s3]]), and the other $e_i$ to the identity. If a homomorphism $f : \mathbb{Z}^n \to S_3$ extended this map, then from $e_1 + e_2 = e_2 + e_1$,
+
+  $$(1\,2)(2\,3) = f(e_1) f(e_2) = f(e_1 + e_2) = f(e_2 + e_1) = f(e_2) f(e_1) = (2\,3)(1\,2).$$
+
+  But $(1\,2)(2\,3) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$, composing right to left. So no such $f$ exists. The statement holds for $n \le 1$: $\mathbb{Z}^0 = \lbrace 0 \rbrace$ has exactly one homomorphism to any group, and for $n = 1$ the map $k \mapsto g^k$ is the only homomorphism $\mathbb{Z} \to G$ sending $e_1 = 1$ to $g$.
+
+  More is true: for $n \ge 2$, $\mathbb{Z}^n$ is not isomorphic to a group free on any set $X$. Sort by the size of $X$.
+
+  - *$X$ has two or more elements.* Then a group $\Phi$ free on $X$ is not abelian. Send two elements $x \ne y$ of $X$ to $(1\,2)$ and $(2\,3)$ and the rest of $X$ to the identity. The homomorphism $\Phi \to S_3$ extending this sends $xy$ to $(1\,2\,3)$ and $yx$ to $(1\,3\,2)$, so $xy \ne yx$.
+  - *$X$ has one element, or none.* A group free on $X$ is then isomorphic to $\mathbb{Z}$, or to $\lbrace 0 \rbrace$, which are free on $\lbrace 1 \rbrace$ and on the empty set by the cases $n = 1$ and $n = 0$ just done. Two groups free on sets of the same size are isomorphic, by the argument of consequence 2 of [[grp.abelian.free-abelian-universal-property]] with targets that are any groups: the homomorphisms each way extending a bijection of the two sets compose to homomorphisms that fix the free set, hence to the identities. And for $n \ge 2$, $\mathbb{Z}^n$ is not isomorphic to $\mathbb{Z}$ or to $\lbrace 0 \rbrace$ ([[grp.abelian.rank-well-defined]]).
+
+  Exercise 15(c) proves the case $n = 2$ another way, by testing every subset of $\mathbb{Z}^2$.
+
+  *Where the argument fails.* The proof of the universal property defines $f(\sum c_i e_i) = \sum c_i \varphi(e_i)$ and checks additivity by regrouping a sum in the target. In $S_3$ that regrouping, which needs $\varphi(e_1)\varphi(e_2) = \varphi(e_2)\varphi(e_1)$, is not available.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 379
+  last: 400
+refutes: grp.abelian.false-zn-is-a-free-group
+references:
+- grp.abelian.free-abelian-universal-property
+- grp.abelian.rank-well-defined
+- grp.zoo.s3

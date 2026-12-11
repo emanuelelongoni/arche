@@ -1,0 +1,19 @@
+id: grp.free.walks-in-folded-graphs
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (reading words in a folded graph).** Let $\Delta$ be a folded $X$-graph.
+
+  1. *(Reading is deterministic.)* For a vertex $v$ and a letter $y \in X^{\pm}$ there is at most one step from $v$ that reads $y$, and at most one step to $v$ that reads $y$. Hence for a word $w$ there is at most one walk from $v$ with label $w$; if there is one, $w$ *can be read from* $v$, and its end is written $v \cdot w$. Then $v \cdot (ww') = (v \cdot w) \cdot w'$ whenever either side is defined, and $v \cdot w = v' \cdot w$ implies $v = v'$.
+  2. *(Reduced walks and reduced words.)* A walk is reduced if and only if its label is a reduced word. (In any $X$-graph a walk with a reduced label is reduced; the converse needs "folded".)
+  3. *(Cancelling keeps the end.)* If $w$ can be read from $v$, and $w'$ is obtained from $w$ by deleting a pair $y\,y^{-1}$ of neighbouring letters, then $w'$ can be read from $v$ and $v \cdot w' = v \cdot w$. Hence $\rho(w)$ can be read from $v$ and $v \cdot \rho(w) = v \cdot w$.
+  4. *(The subgroup.)* For a base vertex $v_0$, an element $g \in F(X)$ lies in $L(\Delta, v_0)$ if and only if the reduced word $g$ can be read from $v_0$ and $v_0 \cdot g = v_0$. If $g$ is a word that can be read from $v_0$ and $u = v_0 \cdot g$, then $L(\Delta, u) = g^{-1} L(\Delta, v_0)\, g$.
+  5. *(Complete graphs.)* If $\Delta$ is also complete, every word can be read from every vertex, $v \cdot w$ depends only on the value of $w$ in $F(X)$, and $v \mapsto v \cdot w$ is a bijection of the vertices.
+
+  Statement 4 is a membership test: to decide whether $g$ lies in the subgroup, read its reduced word from the base vertex. Statement 3 has no converse: $\rho(w)$ may be readable when $w$ is not.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 186
+  last: 196
+references: []

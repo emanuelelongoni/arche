@@ -1,0 +1,25 @@
+id: tech.ask-for-the-converse.eg-two-converses
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A theorem with two hypotheses has two converses.** *Serves* [[grp.foundations.commuting-coprime-orders]].
+
+  *Theorem.* If $ab = ba$ (hypothesis 1) and $\gcd(|a|, |b|) = 1$ (hypothesis 2), then $|ab| = |a|\,|b|$ (conclusion). There are two converses that keep one hypothesis.
+
+  *Converse (i): keep hypothesis 1.* If $ab = ba$ and $|ab| = |a|\,|b|$, then $\gcd(|a|, |b|) = 1$. **True.** With $L = \operatorname{lcm}(|a|, |b|)$ and $ab = ba$, $(ab)^L = a^L b^L = e$, so $|ab|$ divides $L = |a|\,|b| / \gcd(|a|, |b|)$ ([[grp.foundations.order-of-element]]). If $|ab| = |a|\,|b|$ this forces $\gcd(|a|, |b|) = 1$.
+
+  *Converse (ii): keep hypothesis 2.* If $\gcd(|a|, |b|) = 1$ and $|ab| = |a|\,|b|$, then $ab = ba$. **False.** The search finds no witness in $S_5$, and so none in any subgroup of $S_5$ (among them $S_3$, $S_4$, $D_4$, $D_5$, $D_6$ and $A_5$), and none among the groups of order at most $15$. In $S_6$, let
+
+  $$a = (5\,6), \qquad b = (1\,2\,3)(4\,5\,6).$$
+
+  Then $|a| = 2$ and $|b| = 3$. Composing right to left, $ab = (1\,2\,3)(4\,6)$, of order $6 = |a|\,|b|$, while $ba = (1\,2\,3)(4\,5)$, so $ab \ne ba$. The two elements generate the subgroup $\langle (1\,2\,3) \rangle \times \operatorname{Sym}\lbrace 4, 5, 6 \rbrace$, of order $18$.
+
+  *The converse that moves both hypotheses*, "if $|ab| = |a|\,|b|$ then $ab = ba$ and the orders are coprime", is refuted by the same pair. The disguise in this instance is that "the converse" is not one statement: one of the two natural converses is true and one is false, and only asking both shows that commuting is what the theorem's conclusion fails to detect.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 153
+  last: 167
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.order-of-element

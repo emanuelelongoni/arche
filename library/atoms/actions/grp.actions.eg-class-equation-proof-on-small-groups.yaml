@@ -1,0 +1,18 @@
+id: grp.actions.eg-class-equation-proof-on-small-groups
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (Proof B run on $S_3$, $A_4$ and $D_5$).** In each of these groups the centre is trivial, so the class equation has the term $1$ and the sizes of the other classes: $6 = 1 + 2 + 3$, $12 = 1 + 3 + 4 + 4$ and $10 = 1 + 2 + 2 + 5$.
+
+  - $S_3$, $p = 2$: the transposition $a = (1\,2)$ has $C_{S_3}(a) = \lbrace e, (1\,2) \rbrace$, of order $2$, so Case 1 applies and the induction lands in a group of order $2$. Not every choice of $a$ works: $C_{S_3}((1\,2\,3)) = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ has odd order. For $p = 3$, $a = (1\,2\,3)$ has centraliser of order $3$.
+  - $A_4$, $p = 2$: $a = (1\,2)(3\,4)$ has a centraliser of order $4$, consisting of $e$ and the three products of two disjoint transpositions; it is abelian, and Proof B finds the element of order $2$ in it. For $p = 3$, $a = (1\,2\,3)$ has the centraliser $\langle (1\,2\,3) \rangle$, of order $3$.
+  - $D_5 = \langle r, s \rangle$, the dihedral group of order $10$ ([[grp.zoo.dn]]), with $r$ a rotation of order $5$, $s$ a reflection and $s r s^{-1} = r^{-1}$: for $p = 5$, $C_{D_5}(r) = \langle r \rangle$ has order $5$; for $p = 2$, $C_{D_5}(s) = \lbrace e, s \rbrace$ has order $2$.
+
+  In each case Case 1 applies for a suitable $a$. That is no accident (Exercise 21).
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 377
+  last: 385
+references:
+- grp.zoo.dn

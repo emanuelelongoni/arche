@@ -1,0 +1,32 @@
+id: x.grp.cosets.normal-subgroups.21.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) The hypothesis, applied once with the pair $(a, b)$ and once with $(b, a)$, gives condition 6 of [[grp.cosets.normal-subgroup]]. Directly: for $g \in G$ and $h \in H$, put $a = h g^{-1}$ and $b = g$; then $ab = h \in H$, so $ba = g h g^{-1} \in H$.
+
+  (b) $V_4 \trianglelefteq S_4$ (Exercise 6), and $K = \lbrace e, (1\,2)(3\,4) \rbrace \le V_4$. But $(1\,3)\,(1\,2)(3\,4)\,(1\,3)^{-1} = (3\,2)(1\,4) \notin K$, so $K$ is not normal in $S_4$. (It is normal in $V_4$, which is abelian.)
+
+  (c) $H \cap K$ is a subgroup of $K$. For $k \in K$ and $x \in H \cap K$: $k x k^{-1} \in H$ because $H$ is normal in $G$, and $k x k^{-1} \in K$ because $K$ is a subgroup containing $k$ and $x$. So $k x k^{-1} \in H \cap K$, which is condition 2 inside the group $K$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 867
+  last: 890
+solves: x.grp.cosets.normal-subgroups.21
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (b).'
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.normality-is-relative
+- grp.cosets.subgroup-times-normal
+- grp.zoo.d4-normality-not-transitive
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (b).'
+  related_uses:
+  - Part (b) is the first sign that normality is not transitive, studied in [[grp.cosets.normality-is-relative]]
+    and [[grp.zoo.d4-normality-not-transitive]]. Part (c) is used in [[grp.cosets.subgroup-times-normal]].

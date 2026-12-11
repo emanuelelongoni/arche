@@ -1,0 +1,37 @@
+id: x.grp.cosets.index.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) By statement 3 of [[grp.cosets.index-multiplicative]], $|G| = [G:H]\,|H|$. If $H$ were finite, the right side would be a product of two finite numbers, and $G$ would be finite.
+
+  (b) The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \ge 0$ ([[grp.foundations.subgroups-of-z]]). For $n \ge 1$ the index is $n$, by [[grp.cosets.eg-familiar-indices]].
+
+  (c) *Witness.* $G = \mathbb{Z} \times \mathbb{Z}$ under addition, $K = \lbrace 0 \rbrace \times 2\mathbb{Z}$, $H = \lbrace 0 \rbrace \times \mathbb{Z}$. The coset $(a, b) + H$ is determined by $a$, so the cosets of $H$ are indexed by $\mathbb{Z}$; the coset $(a, b) + K$ is determined by $a$ and the parity of $b$, so the cosets of $K$ are indexed by $\mathbb{Z} \times \lbrace 0, 1 \rbrace$. Both sets are countably infinite, so $[G:K] = [G:H]$, and $K \ne H$.
+
+  *What is true.* If $[G:K]$ is finite, the statement holds: the tower law gives $[G:K] = [G:H]\,[H:K]$ with all three finite, so $[H:K] = 1$ and $K = H$.
+
+  (d) By statement 1, $[G:H]$ and $[H:K]$ are finite, and $[G:K] = [G:H]\,[H:K]$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 391
+  last: 419
+solves: x.grp.cosets.index.03
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.cosets.eg-familiar-indices
+- grp.cosets.index-multiplicative
+- grp.foundations.false-not-isomorphic-to-proper-subgroup
+- grp.foundations.subgroups-of-z
+- grp.products.cancellation
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - Part (c) is the place where cardinal arithmetic differs from the arithmetic of positive integers;
+    the same failure of cancellation appears in [[grp.products.cancellation]] and in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].

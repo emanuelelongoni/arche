@@ -1,0 +1,45 @@
+id: grp.products.semidirect-unique-factorisation.proof-second-isomorphism
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of unique factorisation: the second isomorphism theorem.**
+
+  *Idea.* For a subgroup $H$ and a normal subgroup $N$, the second isomorphism theorem gives $H/(H \cap N) \cong HN/N$; here the left side is $H$ and the right side is $G/N$.
+
+  *Part 1.* Every $g$ is some $nh$, because $NH = G$. The product set $NH$ has unique representation because $N \cap H = \lbrace e \rbrace$ ([[grp.products.unique-representation-iff-trivial-intersection]]), so the pair is unique. For the other order: $nh = h(h^{-1} n h)$ with $h^{-1} n h \in N$ by normality, so every element is some $h n'$; and the product set $HN$ has unique representation by the same proposition applied to the pair $H, N$.
+
+  *Part 3, first map.* Since $N \trianglelefteq G$ and $H \le G$, the second isomorphism theorem ([[grp.homs.second-isomorphism]]) says that $h(H \cap N) \mapsto hN$ is an isomorphism $H/(H \cap N) \to HN/N$. Here $H \cap N = \lbrace e \rbrace$, so $H/(H \cap N)$ is $H$ with $h$ in place of the coset $h\lbrace e \rbrace$, and $HN = NH = G$ (for normal $N$ the two product sets agree, by part 1 of that theorem). So $h \mapsto hN$ is an isomorphism $H \to G/N$.
+
+  *Part 2.* A coset $gN$ contains $h \in H$ exactly when $hN = gN$. The map $h \mapsto hN$ is surjective, so some $h$ has $hN = gN$, and it is injective, so only one does. Left and right cosets of a normal subgroup agree.
+
+  *Part 3, the projection.* Let $\iota : H \to G/N$ be the isomorphism just found and $q : G \to G/N$ the quotient map ([[grp.cosets.quotient-group]]). Then $\iota^{-1} \circ q$ is a homomorphism $G \to H$, and it sends $nh$ to $\iota^{-1}(nhN) = \iota^{-1}(hN) = h$, since $nhN = hN$ for normal $N$. So it is $\pi$. Its kernel is the kernel of $q$, which is $N$, and $\pi(h) = h$ for $h \in H$. Any complement $H'$ of $N$ satisfies the same hypotheses, so $H' \cong G/N \cong H$. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 319
+  last: 334
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.products.semidirect-unique-factorisation
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.homs.second-isomorphism
+- grp.products.unique-representation-iff-trivial-intersection
+annotations:
+  uses_note:
+  - '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.homs.second-isomorphism]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

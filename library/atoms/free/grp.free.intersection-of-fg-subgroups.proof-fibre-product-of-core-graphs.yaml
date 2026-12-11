@@ -1,0 +1,42 @@
+id: grp.free.intersection-of-fg-subgroups.proof-fibre-product-of-core-graphs
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on intersections.**
+
+  *Idea.* A word can be read in the product exactly when it can be read in both graphs, and it then leads to the pair of the two ends. So a word closes up at the base pair exactly when it closes up in both graphs.
+
+  *Statement 1.* *Folded.* Let $(e_1, e_2)$ and $(e_1', e_2')$ be edges of the product with the same label and the same start. Then $e_1$ and $e_1'$ have the same label and the same start in $\Delta_1$, so $e_1 = e_1'$; likewise $e_2 = e_2'$. The same holds for a common end. So the product is folded, and so is its subgraph $\Pi$, which is connected by its definition.
+
+  *Reading.* A step from $(u_1, u_2)$ that reads the letter $y$ is a pair of steps, from $u_1$ in $\Delta_1$ and from $u_2$ in $\Delta_2$, both reading $y$, and it goes to the pair of the vertices they go to. By induction on the length, a word $w$ can be read from $(u_1, u_2)$ in the product if and only if it can be read from $u_1$ in $\Delta_1$ and from $u_2$ in $\Delta_2$, and then $(u_1, u_2) \cdot w = (u_1 \cdot w, u_2 \cdot w)$.
+
+  *The subgroup.* A walk from $(v_1, v_2)$ stays in $\Pi$, so the closed walks at $(v_1, v_2)$ in $\Pi$ and in the whole product are the same. By statement 4 of [[grp.free.walks-in-folded-graphs]], applied three times, a reduced word $w$ lies in $L(\Pi, (v_1, v_2))$ if and only if $(v_1, v_2) \cdot w = (v_1, v_2)$, if and only if $v_1 \cdot w = v_1$ and $v_2 \cdot w = v_2$, if and only if $w \in H_1$ and $w \in H_2$.
+
+  *Statement 2.* Let $H_1, H_2$ be finitely generated subgroups of $F(X)$, and take $\Delta_i = \mathrm{Core}(H_i)$, finite connected folded graphs with subgroups $H_i$ ([[grp.free.core-graph]], statements 1 and 3). The product has $\lvert V(\Delta_1) \rvert \cdot \lvert V(\Delta_2) \rvert$ vertices and finitely many edges, so $\Pi$ is finite, and by statement 4 of [[grp.free.basis-from-spanning-tree]] its subgroup $H_1 \cap H_2$ is free of rank $\lvert E(\Pi) \rvert - \lvert V(\Pi) \rvert + 1$. A free group is isomorphic to $F(X)$ for some $X$, so the same holds for finitely generated subgroups of any free group. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 686
+  last: 702
+cited_uses:
+- atom: grp.free.basis-from-spanning-tree
+  citation: '[[grp.free.walks-in-folded-graphs]], statement 4; [[grp.free.core-graph]]; [[grp.free.basis-from-spanning-tree]],
+    statement 4.'
+- atom: grp.free.core-graph
+  citation: '[[grp.free.walks-in-folded-graphs]], statement 4; [[grp.free.core-graph]]; [[grp.free.basis-from-spanning-tree]],
+    statement 4.'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.walks-in-folded-graphs]], statement 4; [[grp.free.core-graph]]; [[grp.free.basis-from-spanning-tree]],
+    statement 4.'
+legacy_target: grp.free.intersection-of-fg-subgroups
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.core-graph
+- grp.free.walks-in-folded-graphs
+annotations:
+  uses_note:
+  - '[[grp.free.walks-in-folded-graphs]], statement 4; [[grp.free.core-graph]]; [[grp.free.basis-from-spanning-tree]],
+    statement 4.'
+  packaging:
+  - Direct. Only one proof is given. The usual proofs of this theorem without graphs work with double
+    cosets and Schreier transversals and are longer; the lesson does not give one.

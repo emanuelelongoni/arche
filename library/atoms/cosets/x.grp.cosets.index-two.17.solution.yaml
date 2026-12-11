@@ -1,0 +1,43 @@
+id: x.grp.cosets.index-two.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  First, $\mathrm{Cl}_H(x) \subseteq \mathrm{Cl}_G(x)$, and $\mathrm{Cl}_G(x) \subseteq H$ because $H$ is normal ([[grp.cosets.index-two-normal]]). The centraliser of $x$ in $H$ is $C_H(x) = C_G(x) \cap H$. The size of a class is the index of the centraliser ([[grp.cosets.class-size-is-index]]), in $G$ and in $H$:
+
+  $$|\mathrm{Cl}_G(x)| = |G| / |C_G(x)|, \qquad |\mathrm{Cl}_H(x)| = |H| / |C_G(x) \cap H| = |G| / (2\,|C_G(x) \cap H|) .$$
+
+  Apply [[grp.cosets.index-two-meets-subgroup]] to the subgroup $C_G(x)$.
+
+  (a) If $C_G(x) \not\subseteq H$, then $|C_G(x) \cap H| = |C_G(x)| / 2$, so $|\mathrm{Cl}_H(x)| = |G| / |C_G(x)| = |\mathrm{Cl}_G(x)|$. A subset of a finite set with as many elements is the whole set, so $\mathrm{Cl}_H(x) = \mathrm{Cl}_G(x)$.
+
+  (b) If $C_G(x) \subseteq H$, then $|\mathrm{Cl}_H(x)| = |\mathrm{Cl}_G(x)| / 2$. Let $g \notin H$. Every element of $G$ is $h$ or $gh$ with $h \in H$, since $G = H \cup gH$. So $\mathrm{Cl}_G(x)$ is the union of $\lbrace h x h^{-1} \rbrace = \mathrm{Cl}_H(x)$ and $\lbrace g h x h^{-1} g^{-1} \rbrace$. In the second set, $g h x h^{-1} g^{-1} = (g h g^{-1})(g x g^{-1})(g h g^{-1})^{-1}$, and $h \mapsto g h g^{-1}$ is a bijection from $H$ to $g H g^{-1} = H$; so the second set is $\mathrm{Cl}_H(g x g^{-1})$. It is the image of $\mathrm{Cl}_H(x)$ under the bijection $y \mapsto g y g^{-1}$, so it has $|\mathrm{Cl}_G(x)| / 2$ elements. Two sets of $|\mathrm{Cl}_G(x)| / 2$ elements whose union has $|\mathrm{Cl}_G(x)|$ elements are disjoint.
+
+  (c) Two permutations are conjugate in $S_n$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). $x = (1\,2\,3)$ in $S_4$: its class is the eight $3$-cycles, so $|C_{S_4}(x)| = 24 / 8 = 3$ and $C_{S_4}(x) = \langle (1\,2\,3) \rangle \subseteq A_4$. Case (b): the class splits into two classes of $A_4$ with $4$ elements each.
+  $x = (1\,2)(3\,4)$ in $S_4$: the transposition $(1\,2)$ commutes with it and is odd. Case (a): the class, of $3$ elements, is a single class of $A_4$.
+  $x = (1\,2\,3)$ in $S_5$: the transposition $(4\,5)$ commutes with it and is odd. Case (a): the class of $20$ elements is a class of $A_5$.
+  $x = (1\,2\,3\,4\,5)$ in $S_5$: its class has $4! = 24$ elements, so $|C_{S_5}(x)| = 120/24 = 5$ and $C_{S_5}(x) = \langle x \rangle \subseteq A_5$. Case (b): two classes of $A_5$ with $12$ elements each.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 849
+  last: 879
+solves: x.grp.cosets.index-two.17
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], in (a), and again in (b) to get disjointness from
+    sizes.'
+references:
+- grp.cosets.class-size-is-index
+- grp.cosets.index-two-meets-subgroup
+- grp.cosets.index-two-normal
+- grp.permutations.class-splitting-in-an
+- grp.permutations.classes-of-a5
+- grp.permutations.conjugacy-is-cycle-type
+- tech.compare-sizes-to-force-equality
+- x.grp.cosets.conjugation.06
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], in (a), and again in (b) to get disjointness from sizes.'
+  related_uses:
+  - In $S_n$ the criterion becomes [[grp.permutations.class-splitting-in-an]]; the closing remark of [[x.grp.cosets.conjugation.06]]
+    reaches (b) by another route, without centralisers. The class sizes of $A_5$ are [[grp.permutations.classes-of-a5]].

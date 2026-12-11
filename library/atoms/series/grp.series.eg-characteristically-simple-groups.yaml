@@ -1,0 +1,22 @@
+id: grp.series.eg-characteristically-simple-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (characteristically simple groups, and two that are not).**
+
+  - $C_p^n$ for a prime $p$ and $n \ge 1$, by (ii) $\Rightarrow$ (i) of [[grp.series.characteristically-simple-group]] with $S = C_p$. For $n \ge 2$ it is not simple.
+  - $A_5 \times A_5$, by the same theorem with $S = A_5$. Its normal subgroups are $1$, $A_5 \times 1$, $1 \times A_5$ and itself, and the automorphism $(x, y) \mapsto (y, x)$ exchanges the middle two; so none of the proper non-trivial normal subgroups is characteristic.
+  - Not characteristically simple: $C_4$, where the squares form a subgroup of order $2$, the only subgroup of that order, hence characteristic ([[grp.homs.centre-characteristic]], part 2). And $S_3$, where $A_3$ is the only subgroup of order $3$.
+  - An infinite example of a different nature, $(\mathbb{Q}, +)$, is in [[grp.series.false-characteristically-simple-is-a-product-of-simple-groups]].
+
+  By [[grp.series.minimal-normal-is-characteristically-simple]], neither $C_4$ nor $S_3$ can be a minimal normal subgroup of any group, while $C_2 \times C_2$ and $A_5 \times A_5$ are ones, in $A_4$ and in the group $W$ of the pair.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 508
+  last: 517
+references:
+- grp.homs.centre-characteristic
+- grp.series.characteristically-simple-group
+- grp.series.false-characteristically-simple-is-a-product-of-simple-groups
+- grp.series.minimal-normal-is-characteristically-simple

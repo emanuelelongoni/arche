@@ -1,0 +1,40 @@
+id: x.grp.cosets.quotient-group.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Write $m = |N|$. As $(gN)^k = N$, $g^k \in N$ ([[grp.cosets.order-in-quotient]]), and the order of $g^k$ divides $m$ by Lagrange's theorem in $N$, so $g^{km} = e$.
+
+  Since $\gcd(k, m) = 1$ there are integers $u, v$ with $uk + vm = 1$. Let $c = vm$ and $x = g^c$. Then:
+
+  - $x \in gN$: $xN = (gN)^{c} = (gN)^{1 - uk} = gN \cdot ((gN)^k)^{-u} = gN$.
+  - $x^k = e$: $x^k = g^{vmk} = (g^{km})^v = e$.
+
+  So $|x|$ divides $k$. On the other hand $xN = gN$ has order $k$, and $|xN|$ divides $|x|$ (part 2 of [[grp.cosets.order-in-quotient]]). Hence $|x| = k$. $\blacksquare$
+
+  *The condition is needed.* In $\mathbb{Z}/4$ with $N = \lbrace 0, 2 \rbrace$, the coset $1 + N = \lbrace 1, 3 \rbrace$ has order $2$, and $\gcd(2, |N|) = 2$. Both its elements have order $4$.
+
+  *What was used.* Only that $N$ is finite; $G$ may be infinite. The exponent $c$ was chosen with $c \equiv 1 \pmod k$, so that $g^c$ stays in the coset, and $c \equiv 0 \pmod m$, so that it kills $g^k$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 717
+  last: 741
+solves: x.grp.cosets.quotient-group.10
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.bezout-on-exponents]], [[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.order-in-quotient
+- grp.foundations.commuting-coprime-orders
+- grp.solvable.schur-zassenhaus
+- tech.bezout-on-exponents
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - The same choice of exponent splits an element of order $mn$, with $m$ and $n$ coprime, into commuting
+    parts of orders $m$ and $n$ ([[grp.foundations.commuting-coprime-orders]]); in the theory of complements
+    it is the first case of [[grp.solvable.schur-zassenhaus]].

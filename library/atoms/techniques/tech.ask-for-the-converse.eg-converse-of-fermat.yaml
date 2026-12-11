@@ -1,0 +1,24 @@
+id: tech.ask-for-the-converse.eg-converse-of-fermat
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Fermat's test.** *Serves* [[grp.cosets.fermat-euler]] and [[grp.cosets.false-converse-of-fermat]].
+
+  *Theorem.* If $n$ is prime, then $a^{n-1} \equiv 1 \pmod n$ for every $a$ coprime to $n$. The proof is Lagrange's theorem in the group $(\mathbb{Z}/n)^\times$ of units modulo $n$, which has $\varphi(n)$ elements, and $\varphi(n) = n - 1$ when $n$ is prime. *Converse.* If $a^{n-1} \equiv 1 \pmod n$ for every $a$ coprime to $n$, then $n$ is prime.
+
+  *Search.* Small composite numbers fail the test: $3^3 = 27 \equiv 3 \pmod 4$; $5^5 \equiv 5 \pmod 6$; $2^8 = 256 \equiv 4 \pmod 9$; $2^{14} \equiv 4 \pmod{15}$, since $2^4 \equiv 1$. The first composite that passes for every $a$ coprime to it is $561 = 3 \cdot 11 \cdot 17$; the script checks that no composite number below $561$ does. (For the base $2$ alone, the first composite that passes is $341 = 11 \cdot 31$.) So the converse is false, and the smallest witness is $561$; why $561$ passes is explained in [[grp.cosets.false-converse-of-fermat]].
+
+  *Extra hypothesis.* Ask where the proof of the theorem used that $n$ is prime: only in $|(\mathbb{Z}/n)^\times| = n - 1$. The test checks that $n - 1$ is a multiple of the order of each unit, which can happen in a smaller group: $(\mathbb{Z}/561)^\times$ has $\varphi(561) = 320$ elements, and every unit has order dividing $80$, which divides $560$. So the repair must force the unit group to be large. **If some $a$ has order exactly $n - 1$ modulo $n$, then $n$ is prime.** Indeed $(\mathbb{Z}/n)^\times$ then contains a subgroup of order $n - 1$, so $n - 1 \le \varphi(n)$ by Lagrange's theorem. But $\varphi(n) \le n - 1$, with equality only when every integer from $1$ to $n - 1$ is coprime to $n$, that is, when $n$ is prime.
+
+  To check that $a$ has order $n - 1$ one need not compute all its powers: it is enough that $a^{n-1} \equiv 1$ and $a^{(n-1)/q} \not\equiv 1 \pmod n$ for each prime $q$ dividing $n - 1$, since the order divides $n - 1$ and does not divide any $(n-1)/q$. For example $n = 7$, $a = 3$: $3^2 \equiv 2$ and $3^3 \equiv 6 \pmod 7$, so $3$ has order $6$ and $7$ is prime. The repaired statement has a true converse in turn: when $n$ is prime, $(\mathbb{Z}/n)^\times$ is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so such an $a$ exists.
+
+  The disguise here is that the theorem is about integers. The converse, its witness and its repair all live in the group $(\mathbb{Z}/n)^\times$.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 168
+  last: 180
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.false-converse-of-fermat
+- grp.cosets.fermat-euler

@@ -1,0 +1,19 @@
+id: grp.series.sum-of-several-normal-endomorphisms
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Lemma (a sum of several endomorphisms; when it is an automorphism).** Let $H$ be a group and let $f_1, \dots, f_s$ ($s \ge 1$) be endomorphisms of $H$ such that, for all $j \ne k$, every element of $\operatorname{im} f_j$ commutes with every element of $\operatorname{im} f_k$.
+
+  1. The map $x \mapsto f_1(x)\, f_2(x) \cdots f_s(x)$ is an endomorphism of $H$, and it does not depend on the order in which the factors are written. It is written $f_1 + \dots + f_s$. If every $f_j$ is normal, then so is $f_1 + \dots + f_s$.
+  2. Suppose in addition that $H$ is indecomposable and satisfies Max-n and Min-n, that every $f_j$ is normal, and that $f_1 + \dots + f_s$ is an automorphism of $H$. Then at least one $f_j$ is an automorphism of $H$.
+
+  For $s = 2$, part 1 is [[grp.series.sum-of-endomorphisms]] and part 2 is [[grp.series.sum-of-nilpotent-normal-endomorphisms]] read through the dichotomy of [[grp.series.indecomposable-normal-endomorphisms]]. Part 1 uses no hypothesis on $H$. In part 2 the hypothesis that $H$ is indecomposable cannot be dropped: the two projections of $V_4 = \langle a \rangle \times \langle b \rangle$ are normal, their sum is the identity, and neither is an automorphism. More than one $f_j$ may be an automorphism: on $C_3$ the identity is the sum of $x \mapsto x^2$ and $x \mapsto x^2$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 170
+  last: 177
+references:
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.sum-of-endomorphisms
+- grp.series.sum-of-nilpotent-normal-endomorphisms

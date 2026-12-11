@@ -1,0 +1,51 @@
+id: grp.homs.homs-from-cyclic.proof-normal-form
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 2: give each element one name, and carry.**
+
+  *Idea.* Name each element of $A$ by its exponent between $0$ and $n - 1$ and define the map on names, so that there is nothing to check for consistency. The work moves into the product rule, where an exponent that runs past $n - 1$ is brought back by subtracting $n$, and $h^n = e$ makes that harmless.
+
+  Let $a$ have order $n$. Necessity of $h^n = e$ and uniqueness are proved as in Proof A: a homomorphism with $a \mapsto h$ sends $a^k$ to $h^k$, and $h^n = \varphi(a^n) = e$. For existence, suppose $h^n = e$. By [[grp.foundations.distinct-powers]] the elements $e = a^0, a^1, \dots, a^{n-1}$ are distinct and they are all of $A$. So the rule $\varphi(a^r) = h^r$ for $0 \le r \le n - 1$ defines a map $A \to H$, with no choice involved.
+
+  Let $x = a^r$ and $y = a^s$ with $0 \le r, s \le n - 1$. Then $0 \le r + s \le 2n - 2$ and $xy = a^{r+s}$.
+
+  - If $r + s \le n - 1$, then $a^{r+s}$ is already a name, so $\varphi(xy) = h^{r+s} = h^r h^s = \varphi(x) \varphi(y)$.
+  - If $r + s \ge n$, then $0 \le r + s - n \le n - 2$ and $xy = a^{r+s} = a^{r+s-n} a^n = a^{r+s-n}$, so $\varphi(xy) = h^{r+s-n} = h^{r+s-n} h^n = h^{r+s} = h^r h^s = \varphi(x)\varphi(y)$, using $h^n = e$ in the second step.
+
+  So $\varphi$ is a homomorphism with $\varphi(a) = h$ (when $n = 1$, $a = e$ and $h = h^1 = e$, and $\varphi$ is the trivial map). $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 197
+  last: 213
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
+    $n$).'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
+    $n$).'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
+    $n$).'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
+    $n$).'
+legacy_target: grp.homs.homs-from-cyclic
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
+    $n$).'
+  packaging:
+  - Direct; a case split on whether a carry occurs.

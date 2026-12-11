@@ -1,0 +1,43 @@
+id: x.grp.linear.iwasawa.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) The action is faithful, so $K = \lbrace e \rbrace$ and $N \not\le K$. By statement 2 of [[grp.linear.normal-subgroups-of-primitive-groups]], $N$ is transitive. The action of $N$ on $X$ is faithful, being a restriction of a faithful action. A faithful transitive action of an abelian group is regular ([[grp.actions.abelian-faithful-transitive-is-regular]]). So $n \mapsto n \cdot x$ is a bijection from $N$ to $X$, and $|X| = |N|$.
+
+  (b) Let $L$ be a normal subgroup of $G$ with $\lbrace e \rbrace \ne L \le N$. Then $L$ is an abelian normal subgroup of $G$, so by (a) applied to $L$, $|L| = |X| = |N|$. Hence $L = N$.
+
+  (c) Let $p$ be a prime dividing $|N|$, and put $L = \lbrace n \in N : n^p = e \rbrace$. Because $N$ is abelian, $(ab)^p = a^pb^p$, so $L$ is a subgroup. It is normal in $G$: for $g \in G$ and $n \in L$, $gng^{-1} \in N$ and $(gng^{-1})^p = gn^pg^{-1} = e$. It is not trivial, since $N$ has an element of order $p$ by Cauchy's theorem ([[grp.actions.cauchy]]). By (b), $L = N$. So every non-identity element of $N$ has order $p$. If another prime $q$ divided $|N|$, Cauchy's theorem would give an element of order $q$; so $|N|$ is a power of $p$, and so is $|X| = |N|$.
+
+  (d) Let $G$ be finite and solvable. $G \ne \lbrace e \rbrace$, since it is transitive on at least two points. Among the non-trivial normal subgroups of $G$ choose one, $N$, of least order; it is a minimal normal subgroup. By [[grp.solvable.minimal-normal-elementary-abelian]], $N$ is abelian. Now (a) and (c) apply.
+
+  (e) (a) survives, with "$|X| = |N|$" read as "$n \mapsto n \cdot x$ is a bijection": its proof does not use finiteness. (b) survives too, but the proof above does not, since it compares orders. Argue instead: $L$ and $N$ are both regular by (a), and $L \le N$; for $n \in N$ choose $l \in L$ with $l \cdot x = n \cdot x$; then $l^{-1}n \in N$ fixes $x$, so $l^{-1}n = e$ and $n \in L$. (c) does not survive. Let $G$ be the group of maps $x \mapsto cx + k$ of $\mathbb{Q}$ with $c \in \mathbb{Q}^\ast$, $k \in \mathbb{Q}$, acting on $\mathbb{Q}$. It is faithful and $2$-transitive, by the formula in [[grp.linear.eg-frobenius-group-of-order-20]], hence primitive. The translations form an abelian normal subgroup $N \cong (\mathbb{Q}, +)$, in which no element other than the identity has finite order. The proof of (c) breaks at Cauchy's theorem: here $L = \lbrace e \rbrace$ for every $p$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 800
+  last: 830
+solves: x.grp.linear.iwasawa.11
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices
+    inside $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+- atom: tech.take-a-minimal-normal-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices
+    inside $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+references:
+- grp.actions.abelian-faithful-transitive-is-regular
+- grp.actions.cauchy
+- grp.linear.affine-two-transitive
+- grp.linear.eg-frobenius-group-of-order-20
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.pass-through-a-characteristic-subgroup
+- tech.take-a-minimal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
+    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  related_uses:
+  - 'The affine groups $AGL_n(\mathbb{F}_p)$ are the model: [[grp.linear.affine-two-transitive]]; the
+    same subgroup $L$ appears in [[grp.solvable.minimal-normal-elementary-abelian]]; regular normal subgroups
+    give semidirect products as in Exercise 8.'

@@ -1,0 +1,21 @@
+id: tech.compare-sizes-to-force-equality.eg-kernel-of-the-action-on-pairings
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The kernel of $S_4$ acting on pairings.** *Serves* [[grp.zoo.s4-quotient-by-v4]].
+
+  The set $\lbrace 1, 2, 3, 4 \rbrace$ can be split into two pairs in three ways: $\pi_1 = \lbrace 12 \mid 34 \rbrace$, $\pi_2 = \lbrace 13 \mid 24 \rbrace$, $\pi_3 = \lbrace 14 \mid 23 \rbrace$. Each permutation carries a splitting to a splitting, which gives a homomorphism $\theta$ from $S_4$ to the group of permutations of $\lbrace \pi_1, \pi_2, \pi_3 \rbrace$, a copy of $S_3$. *Its kernel is $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and $S_4/V_4 \cong S_3$.*
+
+  *Surjective, directly.* $(1\,2)$ fixes $\pi_1$ and exchanges $\pi_2$ and $\pi_3$ (it sends $\lbrace 13 \mid 24 \rbrace$ to $\lbrace 23 \mid 14 \rbrace$). $(1\,2\,3)$ sends $\pi_1 \mapsto \pi_3 \mapsto \pi_2 \mapsto \pi_1$. A transposition and a $3$-cycle generate $S_3$, so $\theta$ is onto.
+
+  *The kernel, by the move.* By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the kernel has $24/6 = 4$ elements. Each element of $V_4$ lies in the kernel: $(1\,2)(3\,4)$ swaps the two points inside each pair of $\pi_1$, and it swaps the two pairs of $\pi_2$ and of $\pi_3$, so it fixes all three; the other two elements of $V_4$ are the same up to relabelling. So $V_4 \subseteq \ker \theta$, both have $4$ elements, and they are equal.
+
+  The disguise is that the conclusion is about a kernel, and the natural route is to check that each of the other $20$ permutations moves some splitting. The move replaces those $20$ checks by one count.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 142
+  last: 152
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.s4-quotient-by-v4

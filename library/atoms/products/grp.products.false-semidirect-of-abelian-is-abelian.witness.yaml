@@ -1,0 +1,16 @@
+id: grp.products.false-semidirect-of-abelian-is-abelian.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_3 \rtimes_{-1} C_2 \cong S_3$, of order $6$, the smallest non-abelian group ([[grp.zoo.smallest-nonabelian-group]]): $(1, 0)(0, 1) = (1, 1)$ but $(0, 1)(1, 0) = (2, 1)$.
+
+  *Where the argument fails.* The first coordinate of a product is $n_1 \varphi_{h_1}(n_2)$, not $n_1 n_2$. Swapping the factors gives $n_2 \varphi_{h_2}(n_1)$, and commutativity of $N$ does not make these equal. [[grp.products.semidirect-abelian-iff]] says exactly what is missing: the action must be trivial.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 518
+  last: 526
+refutes: grp.products.false-semidirect-of-abelian-is-abelian
+references:
+- grp.products.semidirect-abelian-iff
+- grp.zoo.smallest-nonabelian-group

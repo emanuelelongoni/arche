@@ -1,0 +1,27 @@
+id: x.grp.abelian.converse-of-lagrange.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Order $2$: $\langle a \rangle$, $\langle b^2 \rangle$, $\langle ab^2 \rangle$. Order $4$: $\langle b \rangle = \lbrace e, b, b^2, b^3 \rbrace$ and $\langle ab \rangle = \lbrace e, ab, b^2, ab^3 \rbrace$, both cyclic, and $\lbrace e, a, b^2, ab^2 \rbrace$, not cyclic.
+
+  The elements are $a^i b^j$ with $0 \le i < 2$, $0 \le j < 4$, and $(a^i b^j)^2 = b^{2j}$, which is $e$ exactly when $j$ is $0$ or $2$. So the elements of order $2$ are $a$, $b^2$, $ab^2$, and each generates one subgroup of order $2$. The other four elements, those with $j$ odd, have order $4$: $b, b^3, ab, ab^3$.
+
+  A cyclic subgroup of order $4$ contains exactly two elements of order $4$ (a generator and its inverse), and $\langle b \rangle$ contains $b, b^3$ while $\langle ab \rangle$ contains $ab, (ab)^3 = ab^3$. These use up all four elements of order $4$, so there are exactly two cyclic subgroups of order $4$. A subgroup of order $4$ that is not cyclic has every element other than $e$ of order $2$, so it is contained in, hence equal to, the set $\lbrace e, a, b^2, ab^2 \rbrace$; this set is a subgroup, since $a \cdot b^2 = ab^2$ and each element is its own inverse.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 324
+  last: 341
+solves: x.grp.abelian.converse-of-lagrange.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.foundations.cyclic-by-counting
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Exercise 15 makes the same count in $C_3 \times C_9$; [[grp.foundations.cyclic-by-counting]] turns
+    the count into a test for being cyclic.

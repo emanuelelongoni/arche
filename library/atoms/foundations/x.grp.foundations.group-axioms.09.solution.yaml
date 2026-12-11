@@ -1,0 +1,30 @@
+id: x.grp.foundations.group-axioms.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (3) is wrong. The claim is false for $n = 4$: $[2][2] = [4] = [0]$, so multiplication is not even a binary operation on the non-zero classes.
+
+  Step (3) uses "if $n$ divides $ab$ then $n$ divides $a$ or $b$", which holds when $n$ is prime and fails for every composite $n = rs$ with $1 < r, s < n$: $n$ divides $rs$ and divides neither factor. Step (5) uses step (3), in the form "a non-zero class times a non-zero class is non-zero", but makes no new error. The other steps are correct. So when $n$ is prime the proof is a correct proof that the non-zero residues mod a prime form a group, which agrees with [[grp.foundations.units-mod-n-form-a-group]], since then every $a$ with $1 \le a \le n - 1$ is coprime to $n$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 640
+  last: 665
+solves: x.grp.foundations.group-axioms.09
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is
+    $4$, and it breaks step (3).'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.units-mod-n-form-a-group
+- grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
+- tech.look-at-the-smallest-case
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is $4$, and
+    it breaks step (3).'
+  related_uses:
+  - Step (6) is the move of [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]].
+    The group of non-zero residues mod a prime is shown to be cyclic in lesson 11 (`grp.foundations.units-mod-p-cyclic`),
+    as a case of [[grp.foundations.cyclic-by-counting]].

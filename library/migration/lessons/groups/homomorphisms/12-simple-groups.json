@@ -1,0 +1,347 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.simple-groups",
+    "title": "Simple groups, maximal normal subgroups and extensions",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The definition of a simple group is a statement about normal subgroups, recalled in the form aN = Na (condition 3); the proof that the only maximal subgroup is normal uses condition 1, and the solution of Exercise 11 uses condition 5 (a normal subgroup is a union of conjugacy classes)."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Every statement about G/M uses the quotient group, its product (aM)(bM) = abM and its order [G:M]."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The converse half of part 1 of the theorem on simple abelian groups (through grp.cosets.prime-order-cyclic), the false statement on two maximal subgroups (4 does not divide 6), Exercise 1(b), Exercise 5, Exercise 6(e), the hand proof in Exercise 13 that no smaller group works, and the classes of finite groups and finite p-groups in the example on closed classes."
+      },
+      {
+        "id": "grp.cosets.abelian-all-normal",
+        "reason": "Proof A of the theorem on simple abelian groups passes from 'simple' to 'no subgroups besides the trivial one and itself' because every subgroup of an abelian group is normal; Exercises 2, 9 and 17 use the same fact."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "The converse half of part 1 of the theorem on simple abelian groups: a group of prime order has no subgroups but the trivial one and itself."
+      },
+      {
+        "id": "grp.cosets.prime-index-maximal",
+        "reason": "Part 3 of the theorem on a unique maximal subgroup shows that the subgroups of prime index of a cyclic group are maximal; the false statement that a maximal subgroup is normal uses it for a subgroup of index 3 in S_3, Exercise 9 uses it, and Exercise 17 uses it for abelian groups."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercise 1(c), the example of simple groups and non-examples, the hand proof in Exercise 13 that no smaller group works, and Exercise 16 use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "Exercise 3 uses that the centre is a normal subgroup."
+      },
+      {
+        "id": "grp.foundations.maximal-subgroup",
+        "reason": "The theorem on a unique maximal subgroup, the false statement about two maximal subgroups, and Exercises 9, 10 and 17 use the definition of a maximal subgroup."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Both proofs of the theorem on simple abelian groups compute the order of a power of an element."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Part 3 of the theorem on a unique maximal subgroup lists the subgroups of a finite cyclic group, one of each order dividing the order, with inclusions following divisibility."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "Part 3 of the theorem on a unique maximal subgroup separates the infinite cyclic case from the finite one."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof that a homomorphism out of a simple group is injective or trivial uses that its kernel is normal; the proof of the equivalent forms of a short exact sequence uses it too."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "The proof about homomorphisms out of a simple group turns a trivial kernel into injectivity."
+      },
+      {
+        "id": "grp.homs.canonical-projection",
+        "reason": "The converse half of the theorem on homomorphisms out of simple groups, and the definition of a short exact sequence, use the projection G -> G/N with kernel N."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Used for the images of a simple group, for the equivalent forms of a short exact sequence, in Proof B of the theorem on closed classes, and in part 3 of the theorem on two maximal normal subgroups."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof A of the theorem on closed classes and part 2 of the theorem on two maximal normal subgroups apply it; part 1 of it makes HN a subgroup."
+      },
+      {
+        "id": "grp.homs.restriction-of-projection",
+        "reason": "Proof B of part 3 of the theorem on two maximal normal subgroups uses that every coset of M in NM is nM for some n in N."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The theorem on maximal normal subgroups is part 5 of the correspondence restricted to normal subgroups; the theorem on a unique maximal subgroup and Exercises 9 and 17 lift subgroups from a quotient with parts 1, 2 and 4, the hand proof in Exercise 13 lifts subgroups of index 2 with parts 1 and 4, Exercise 15(c) lifts normal subgroups with parts 1 and 5, and the opening pair is part 5 seen in two cases."
+      },
+      {
+        "id": "grp.homs.conjugation-automorphism",
+        "reason": "The proof that the only maximal subgroup is normal uses that conjugation by g is an automorphism; Proof B of the theorem on closed classes uses it to let H act on N by automorphisms; Exercise 11 uses it to show that a subgroup generated by a conjugacy class is normal."
+      },
+      {
+        "id": "grp.homs.image-of-normal-subgroup",
+        "reason": "Exercise 16 uses that the image of a normal subgroup under a surjective homomorphism is normal."
+      },
+      {
+        "id": "grp.order.maximal-subgroup-exists",
+        "reason": "Part 3 of the theorem on a unique maximal subgroup and Exercise 10(d) use that every proper subgroup of a finitely generated group lies in a maximal subgroup; Exercise 9 shows what happens without it."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Part 3 of the theorem on two maximal normal subgroups and Exercise 14 map into a direct product."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "Proof B of the theorem on closed classes builds the semidirect product of N by H, with H acting by conjugation."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "Cited, not proved: the example of simple groups, the A_5 row of the example of maximal normal subgroups, the false statement that a simple group has no proper non-trivial subgroups, Exercise 5, Exercise 10(b) and Exercise 15(d) use that A_5 is simple."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 5 composes a homomorphism into S_5 with the sign."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Exercise 3(b) uses that a non-trivial finite p-group has non-trivial centre."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Exercise 2 reads the normal subgroups of D_6 from the data sheet of the dihedral groups; the script recomputes them."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "Exercises 2 and 13 use the normal subgroups of A_4 (the trivial group, V_4 and A_4); the script recomputes them."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The example of maximal normal subgroups, the remark after Exercise 12 and Exercise 15(d) use the normal subgroups of S_4 (the trivial group, V_4, A_4 and S_4); the script recomputes them."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The false statement on maximal normal subgroups and Exercises 8, 9 and 17 use the divisible groups Q and Q/Z."
+      },
+      {
+        "id": "grp.free.dihedral-presentation",
+        "reason": "Exercise 16 defines homomorphisms out of D_n from the presentation with generators r, s and relations r^n, s^2, srsr."
+      },
+      {
+        "id": "grp.order.basis-exists",
+        "reason": "Exercise 17 uses that every vector space over F_p has a basis, to find two hyperplanes when the dimension is at least 2."
+      },
+      {
+        "id": "grp.cosets.eg-normal-subgroups-of-s4",
+        "reason": "The opening pair takes the list of normal subgroups of S_4 (the trivial group, V_4, A_4 and S_4) from this example."
+      },
+      {
+        "id": "grp.homs.eg-s4-modulo-v4",
+        "reason": "The opening pair identifies S_4/V_4 with S_3."
+      },
+      {
+        "id": "grp.cosets.quotient-inherits",
+        "reason": "The false statement with condition (iii) dropped uses that a quotient of an abelian group is abelian."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The false statement on two maximal subgroups uses that HK is a subgroup exactly when HK = KH."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "Exercise 4(b) uses that a group of order 4 is abelian, to show that no non-abelian group is smaller than S_3."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The comparison of the two proofs of the theorem on simple abelian groups states what Proof B shows for abelian groups whose only characteristic subgroups are the trivial one and the group."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercise 13 gives the dicyclic group of order 12 as a second answer of the smallest order; the script recomputes its normal subgroups."
+      }
+    ],
+    "techniques": [
+      "tech.list-the-possible-kernels",
+      "tech.lift-from-a-quotient",
+      "tech.choose-an-extremal-object",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.slide-across-the-diamond",
+      "tech.map-into-a-product-by-components",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.catch-one-generator-and-conjugate",
+      "tech.combine-all-conjugates",
+      "tech.define-the-smallest-such-object",
+      "tech.tabulate-and-guess",
+      "tech.define-on-generators-and-check-relations",
+      "tech.do-linear-algebra-over-fp"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.maximal-normal-subgroup",
+        "rel": "uses",
+        "to": "grp.homs.correspondence",
+        "reason": "M is a maximal normal subgroup exactly when G/M is simple, because part 5 of the correspondence matches the normal subgroups of G/M with the normal subgroups of G that contain M, preserving inclusion."
+      },
+      {
+        "from": "grp.homs.two-maximal-normal",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "Once MN = G, the second isomorphism theorem gives G/M = NM/M isomorphic to N/(M cap N)."
+      },
+      {
+        "from": "grp.series.jordan-holder",
+        "rel": "uses",
+        "to": "grp.homs.two-maximal-normal",
+        "reason": "The induction step of the usual proof compares two composition series whose second terms M and N are different maximal normal subgroups, and continues both through M cap N, which is maximal normal in M and in N with quotients G/N and G/M."
+      },
+      {
+        "from": "grp.homs.extension-closed-class",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "Proof A presents HN as an extension of N by HN/N, which the second isomorphism theorem identifies with the quotient H/(H cap N) of H."
+      },
+      {
+        "from": "grp.homs.unique-maximal-subgroup",
+        "rel": "uses",
+        "to": "grp.homs.simple-abelian",
+        "reason": "G/M has no subgroups besides the trivial one and itself, and part 1 of the theorem on simple abelian groups says that such a group is cyclic of prime order."
+      },
+      {
+        "from": "grp.homs.unique-maximal-subgroup",
+        "rel": "same-idea-as",
+        "to": "grp.order.one-maximal-subgroup",
+        "reason": "For finite (or finitely generated) G both rest on the same step: an element outside the only maximal subgroup lies in no maximal subgroup, so it generates G."
+      },
+      {
+        "from": "grp.homs.maximal-normal-subgroup",
+        "rel": "equivalent-to",
+        "to": "grp.series.maximal-normal-subgroup",
+        "reason": "The blueprint of grp.series plans the same statement: a normal subgroup is maximal among proper normal subgroups exactly when its quotient is simple, and a non-trivial finite group has one."
+      },
+      {
+        "from": "grp.homs.false-simple-has-no-subgroups",
+        "rel": "contrasts-with",
+        "to": "grp.homs.simple-abelian",
+        "reason": "For non-trivial abelian groups 'simple' and 'no subgroups besides the trivial one and itself' agree, and both mean cyclic of prime order (the trivial group has no other subgroups and is not simple); A_5 is simple and has many subgroups."
+      },
+      {
+        "from": "grp.homs.extension-closed-class",
+        "rel": "generalises",
+        "to": "grp.solvable.products-of-solvable-groups",
+        "reason": "The solvable groups satisfy conditions (i) to (iii) (grp.solvable.closure-properties), and part 2 of that theorem, HK solvable for H solvable and K solvable and normal, is the closed-class theorem for this class."
+      },
+      {
+        "from": "x.grp.homs.simple-groups.15",
+        "rel": "generalises",
+        "to": "grp.solvable.solvable-radical",
+        "reason": "Exercise 15 builds, for any non-empty class closed under isomorphism, quotients and extensions and any finite group, the largest normal subgroup in the class and shows the quotient by it has no non-trivial normal subgroup in the class; with the class of solvable groups this is the solvable radical."
+      },
+      {
+        "from": "grp.extensions.extension",
+        "rel": "uses",
+        "to": "grp.homs.short-exact-sequence",
+        "reason": "Equivalence of extensions is defined for short exact sequences with the same two ends, compared by a homomorphism of the middle groups."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/simple_groups.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 units changed in round 1, the units with an error or gap, the front matter and Connections"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 137,
+      "last": 143,
+      "text": "# Simple groups, maximal normal subgroups and extensions\n\nThroughout, $G$ is a group with identity $e$. Recall that a subgroup $N$ of $G$ is *normal*, written $N \\trianglelefteq G$, when $aN = Na$ for every $a \\in G$; equivalently, when $g N g^{-1} = N$ for every $g \\in G$ (conditions 3 and 1 of [[grp.cosets.normal-subgroup]]). Every group has at least the two normal subgroups $\\lbrace e \\rbrace$ and $G$. This lesson is about the groups that have no others, about the largest proper normal subgroups of a group, which are the ones whose quotients are such groups, and about how a group is built from a normal subgroup and its quotient.\n\n## Two cases first"
+    },
+    {
+      "first": 170,
+      "last": 171,
+      "text": "## Statements"
+    },
+    {
+      "first": 249,
+      "last": 250,
+      "text": "## Proofs"
+    },
+    {
+      "first": 409,
+      "last": 410,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 524,
+      "last": 525,
+      "text": "## Exercises"
+    },
+    {
+      "first": 944,
+      "last": 1016,
+      "text": "## Techniques in this lesson\n\n**[[tech.list-the-possible-kernels]]: a homomorphism out of a group is governed by the list of its normal subgroups.** Used in the proof of [[grp.homs.homs-from-simple]], whose part 1 is the move itself, in Exercise 5 (maps out of $A_5$, and their composite with the sign) and in Exercise 16 (the image of the rotations in a simple quotient). Where else: [[grp.zoo.s4]], where the list of kernels gives every quotient of $S_4$; [[grp.actions.simple-group-embeds-in-an]].\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take preimages.** Used in the proof of [[grp.homs.maximal-normal-subgroup]], part 1, in the proof of [[grp.homs.unique-maximal-subgroup]], part 2, and in Exercise 17 (subgroups of index $p$ found in $A/pA$). Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.choose-an-extremal-object]]: take the largest candidate.** Used in part 2 of the proof of [[grp.homs.maximal-normal-subgroup]], where a proper normal subgroup of largest order is maximal normal. Where else: [[grp.order.maximal-normal-subgroup-exists]], where Zorn's lemma replaces the largest order; [[grp.solvable.closure-properties]].\n\n**[[tech.assemble-from-normal-subgroup-and-quotient]]: prove a property for $N$ and for $G/N$ and pass it to $G$.** Used in both proofs of [[grp.homs.extension-closed-class]] (condition (iii) is the move), in Exercises 6(b) and (e), 7 and 15(c). Where else: [[grp.solvable.closure-properties]]; [[grp.series.composition-series]], for groups with a composition series.\n\n**[[tech.slide-across-the-diamond]]: pass between $H/(H \\cap N)$ and $HN/N$.** Used in Proof A of [[grp.homs.extension-closed-class]] and in part 2 of Proof A of [[grp.homs.two-maximal-normal]]. Where else: [[grp.homs.second-isomorphism]]; [[grp.homs.butterfly]].\n\n**[[tech.map-into-a-product-by-components]]: map into a product of quotients.** Used in part 3 of both proofs of [[grp.homs.two-maximal-normal]] and in Exercise 14. Where else: [[grp.products.crt]]; [[grp.products.goursat]].\n\n**[[tech.test-against-infinite-groups]].** Used in Exercise 9 ($\\mathbb{Q} \\times C_2$) and in [[grp.homs.false-every-group-has-maximal-normal]] ($\\mathbb{Q}$). Where else: [[grp.order.false-every-group-has-maximal-subgroup]]; [[grp.homs.false-closed-class-without-quotients]], whose witness $\\mathbb{Z} \\times C_2$ is infinite because a torsion-free group other than the trivial group is.\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 4, 6, 10(a) and 13, whose witnesses are $C_4$, $V_4$, $C_6$, $S_3$ and $A_4$. Where else: [[grp.homs.false-maximal-subgroup-is-normal]] and [[grp.homs.false-extension-determined-by-ends]], whose witnesses come from the same list; [[grp.zoo.counterexamples]].\n\n**[[tech.drop-a-hypothesis]].** Used to produce the false statements [[grp.homs.false-closed-class-without-quotients]], [[grp.homs.false-closed-class-without-extensions]] and [[grp.homs.false-two-maximal-subgroups-product]], each a theorem of this lesson with one hypothesis removed. Where else: [[grp.homs.third-isomorphism]], whose three hypotheses are dropped in turn in lesson 07.\n\n**[[tech.combine-all-conjugates]] and [[tech.catch-one-generator-and-conjugate]].** Both in Exercise 11: the subgroup generated by a class is normal, and a normal subgroup containing one element of a generating class is everything. Where else: [[grp.permutations.an-simple]]; [[grp.linear.iwasawa]].\n\n**[[tech.define-the-smallest-such-object]].** In Exercise 15: the largest normal subgroup in a class closed under products. Where else: [[grp.nilpotent.fitting-subgroup]]; [[grp.cosets.core]].\n\n**[[tech.tabulate-and-guess]] and [[tech.define-on-generators-and-check-relations]].** In Exercise 16. Where else: [[grp.free.von-dyck]]; [[grp.homs.counting-homs-from-cyclic]].\n\n**[[tech.do-linear-algebra-over-fp]].** In Exercise 17. Where else: [[grp.pgroups.elementary-abelian]]; [[grp.pgroups.burnside-basis]].\n\n[[tech.take-a-maximal-normal-subgroup]] is the habit that this lesson's theorem on maximal normal subgroups makes possible; it is used in [[grp.series.composition-series]] and [[grp.series.jordan-holder]], not here. Exercises 1, 2, 3, 8 and 12 use no technique from the registry, and each says so.\n\n## Connections\n\n- **What the lesson uses.** Normality, quotients and Lagrange's theorem from [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]] and [[grp.cosets.lagrange]]; from this cluster, kernels ([[grp.homs.kernel-normal]]), the first and second isomorphism theorems and above all the correspondence theorem ([[grp.homs.correspondence]]), of which the theorem on maximal normal subgroups is the part about normal subgroups. The theorem on two maximal normal subgroups uses the second isomorphism theorem; the theorem on closed classes uses it in Proof A and a semidirect product ([[grp.products.semidirect-product]]) in Proof B.\n- **What uses it.** Composition series and the Jordan–Hölder theorem ([[grp.series.composition-series]], [[grp.series.jordan-holder]]) take a maximal normal subgroup at each step and compare two of them with [[grp.homs.two-maximal-normal]]. A finite group is solvable exactly when its composition factors are abelian, hence of prime order by [[grp.homs.simple-abelian]] ([[grp.solvable.solvable-group]]). The closure of a class under extensions is the hypothesis of [[grp.homs.extension-closed-class]] and is proved for solvable groups in [[grp.solvable.closure-properties]]; extensions themselves are classified in [[grp.extensions.extension]].\n- **What it specialises and generalises.** [[grp.homs.two-maximal-normal]] part 3, with Proof A, contains the Chinese remainder theorem ([[grp.products.crt]]). Part 3 of [[grp.homs.unique-maximal-subgroup]] overlaps [[grp.order.one-maximal-subgroup]], which proves the finite case with the equivalence to a chain of subgroups; the theorem on maximal normal subgroups is planned again as [[grp.series.maximal-normal-subgroup]]. Both overlaps are recorded in the cluster's proposals.\n- **What it is easily confused with.** Maximal subgroups against maximal normal subgroups: neither kind need be the other ([[grp.homs.false-maximal-subgroup-is-normal]], [[grp.order.false-maximal-normal-is-maximal]]). \"Simple\" against \"no subgroups besides the trivial one and itself\": for non-trivial abelian groups the two agree, and a non-abelian group can be simple, as $A_5$ is, but always has other subgroups ([[grp.homs.false-simple-has-no-subgroups]]); the trivial group satisfies the second and not the first. An extension is not determined by its ends ([[grp.homs.false-extension-determined-by-ends]]), and a group's simple quotients need not be isomorphic to one another ([[grp.homs.false-simple-quotient-unique]]).\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Written** on 5 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, examined the whole lesson: the front matter, the opening pair, every statement, every proof, the examples and false statements, Exercises 1 to 17 with their solutions, the Techniques section, the Connections section and this record. It re-derived each proof and solution by hand, with the edge cases (the trivial group, $\\mathbb{Q}$, $\\mathbb{Q} \\times C_2$, $\\mathbb{Q} \\times C_4$, $\\mathbb{Z} \\times C_2$, the Prüfer groups, finite generation, and finiteness or maximality dropped), and recomputed with throwaway scripts the normal and maximal normal subgroups of $S_3$, $D_4$, $D_6$, $S_4$, $A_4$, $A_5$, $V_4$ and $C_2$, the counts of Exercise 16 for $n \\le 12$, the maximal subgroups of $S_3$, the permutation products and conjugates right to left, the dicyclic group of order $12$, and $\\operatorname{PSL}_2(\\mathbb{F}_{13})$ on the projective line. Every concrete order, list and answer it recomputed agreed with the lesson. It raised thirteen objections, four of severity `error`, all in side remarks. All thirteen were fixed; none is open, and no unit is disputed. For each error the whole lesson was searched for the same claim, and every occurrence was changed. Every unit is marked `attacked`, since every unit was examined in this round; the units changed in answer to the objections are to be examined again in the next round.\n\n1. **`grp.homs.false-simple-has-no-subgroups`, error.** \"For abelian groups all three are true\" was false for the third statement, \"a subgroup of a simple group is simple\": $\\lbrace e \\rbrace \\le C_p$ is a subgroup and is not simple. *Fixed:* the third statement now reads \"every non-trivial subgroup of a simple group is simple\", which is true for abelian groups (the only one is $C_p$ itself) and refuted by $A_4 \\le A_5$; a parenthesis says that without \"non-trivial\" it fails even for $C_p$, and \"Why it is tempting\" now says why all three hold for abelian groups.\n2. **`grp.homs.two-maximal-normal`, error.** The remark \"Parts 2 and 3 use only that $M$ and $N$ are normal with $MN = G$\" was false for the last sentence of part 2, which needs $G/M$ and $G/N$ simple; witness $M = C_4 \\times \\lbrace e \\rbrace$, $N = \\lbrace e \\rbrace \\times C_3$ in $C_4 \\times C_3$. *Fixed:* the remark now says that the isomorphisms of part 2 and all of part 3 use only $MN = G$, and that maximality is used for part 1 and the last sentence of part 2, with this witness. The comparison of the two proofs of part 3, which makes the claim for part 3 only, is true and was kept.\n3. **`grp.homs.eg-simple-groups-and-non-examples`, error.** \"$\\operatorname{PSL}_n(F)$ ... apart from $\\operatorname{PSL}_2(\\mathbb{F}_2)$ and $\\operatorname{PSL}_2(\\mathbb{F}_3)$\" included $n = 1$, and $\\operatorname{PSL}_1(F)$ is trivial. *Fixed:* \"for $n \\ge 2$ ($\\operatorname{PSL}_1(F)$ is trivial)\". No other unit states it.\n4. **`x.grp.homs.simple-groups.13`, error.** The Techniques line, \"$A_4$ is the first group on the standard list with a normal subgroup that is not cyclic of prime power order\", was false ($V_4$, $C_6$, $S_3$, and $V_4$ inside $D_4$ and $C_4 \\times C_2$). *Fixed:* the line now says that the search by order finds the first witnesses at order $12$, and the solution gains a paragraph proving that no group of order less than $12$ works (a bound $|M| \\ge 4$ from part 3 of [[grp.homs.two-maximal-normal]], which leaves orders $8$ and $10$; order $10$ is excluded at once, and order $8$ by a fixed element of $V_4$ under conjugation). The proof is by hand; the script checks it only on the usual list of the groups of order less than $12$.\n5. **`grp.homs.short-exact-sequence`, gap.** \"When $G$ contains a copy of $Q$ meeting $\\iota(N)$ only in $e$\" does not describe a complement for infinite groups: $2\\mathbb{Z} \\le \\mathbb{Z}$ with $N = 0$. *Fixed:* the sentence now asks for a subgroup $H$ with $H \\cap \\iota(N) = \\lbrace e \\rbrace$ and $H\\,\\iota(N) = G$, equivalently with $\\pi$ restricted to $H$ an isomorphism onto $Q$, and gives the $2\\mathbb{Z}$ witness for the weaker wording.\n6. **Front matter `assumes`, gap.** Units used in arguments were missing: [[grp.pgroups.order-p-squared]] (Exercise 4(b)), [[grp.cosets.quotient-inherits]] and [[grp.cosets.product-is-subgroup]] (two false statements), [[grp.cosets.eg-normal-subgroups-of-s4]] and [[grp.homs.eg-s4-modulo-v4]] (the opening pair, which does not cite [[grp.zoo.s4]] as its reason claimed), and [[grp.homs.characteristic-subgroup]] (the comparison of the proofs on simple abelian groups). *Fixed:* all six are in `assumes` with reasons, and the reason for [[grp.zoo.s4]] now names the units that use the normal subgroups of $S_4$: the table of maximal normal subgroups, the remark after Exercise 12 and Exercise 15(d). [[grp.zoo.dic3]] was added too, for the new second answer to Exercise 13.\n7. **`x.grp.homs.simple-groups.13`, gap.** The exercise is rule-marked, but its answer is not unique: the dicyclic group of order $12$, with its cyclic subgroup of order $6$, is another (and larger ones exist). *Fixed:* the answer now says that any finite group with the two properties, checked by listing normal subgroups, is correct, names $A_4$ as the expected answer, and works the dicyclic group as a second answer of the same, smallest, order; the script recomputes its normal subgroups. The form `example-hunt` (\"produce an object with stated properties\") is rule-marked by checking the properties, so the marking was kept.\n8. **`x.grp.homs.simple-groups.12`, unclear.** The \"Where else\" sentence claimed the same contrast for maximal subgroups in [[grp.homs.unique-maximal-subgroup]], which says nothing about products, and the analogue of the exercise fails for subgroups in one direction (the attacker's computation with $\\operatorname{PSL}_2(\\mathbb{F}_{13})$). *Fixed:* the sentence is replaced by what is true: a finite group with exactly one maximal subgroup is not a product of two proper subgroups; nothing replaces part 1 of [[grp.homs.two-maximal-normal]] for the other direction, as [[grp.homs.false-two-maximal-subgroups-product]] shows; and for infinite groups even the first direction fails, since $\\mathbb{Q} \\times C_2$ is the product of $\\mathbb{Q} \\times \\lbrace 0 \\rbrace$ and $\\lbrace 0 \\rbrace \\times C_2$. No claim about $\\operatorname{PSL}_2(\\mathbb{F}_{13})$ was added, since it is not checked here. The mention of the Frattini subgroup, which did not show the same contrast, was removed.\n9. **`grp.homs.false-every-group-has-maximal-normal`, unclear.** \"In $\\mathbb{Q}$ there is no largest\" spoke of orders, but every non-trivial subgroup of $\\mathbb{Q}$ is countably infinite. *Fixed:* the paragraph now says that the proof needs finitely many candidates, that orders cannot separate the subgroups of $\\mathbb{Q}$, and that no proper subgroup is maximal under inclusion, before the chain $\\tfrac{1}{n!}\\mathbb{Z}$.\n10. **Front matter connection from [[grp.homs.false-simple-has-no-subgroups]], and the Connections section, unclear.** \"For abelian groups 'simple' and 'no subgroups besides the trivial one and itself' agree\" fails for the trivial group, and \"no subgroups at all\" was not what was meant. *Fixed:* the connection says \"non-trivial abelian groups\" and notes the trivial group; the Connections line now reads \"'Simple' against 'no subgroups besides the trivial one and itself'\", says they agree for non-trivial abelian groups, that a non-abelian simple group always has other subgroups, and that the trivial group satisfies the second and not the first. The reason given in `assumes` for [[grp.cosets.abelian-all-normal]] speaks of a simple group, so it was correct and kept.\n11. **Comparison of the two proofs of [[grp.homs.extension-closed-class]], nit.** \"Each uses all three conditions once\" was false for Proof B, which uses (i) three times. *Fixed:* \"Each uses all three conditions; Proof A uses each once, while Proof B uses (i) three times\".\n12. **Front matter, reason for [[grp.homs.correspondence]], nit.** Exercise 15(c) uses parts 1 and 5, not 2 and 4. *Fixed:* the reason now gives parts 1, 2 and 4 for Exercises 9 and 17 and parts 1 and 5 for Exercise 15(c).\n13. **Front matter connection from Exercise 15 to [[grp.solvable.solvable-radical]], nit.** The reason omitted the hypotheses that the class is non-empty and the group finite. *Fixed:* both added.\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, examined the units changed in round 1 and the units with an error or gap in round 1: [[grp.homs.two-maximal-normal]] with its remark and both proofs, [[grp.homs.short-exact-sequence]] and its proof, Proof B of [[grp.homs.extension-closed-class]] and the comparison after it, [[grp.homs.eg-simple-groups-and-non-examples]], [[grp.homs.false-simple-has-no-subgroups]], [[grp.homs.false-every-group-has-maximal-normal]], Exercises 12 and 13 (with the hand proof that no smaller group works and the dicyclic answer), the front matter, the Connections section and this record. It re-derived each of these by hand and recomputed with sympy the conjugates in $A_4$ and $A_5$ and the normal subgroups of the dicyclic group of order $12$. Every concrete list, order and product agreed with the lesson, and every item of round 1 was found true of the text. It raised eight objections: one `error`, two `unclear`, five `nit`. All eight were fixed; none is open, and no unit is disputed. For the error the whole lesson was searched for other conjugations inside $A_5$ or $A_4$ by an odd permutation, and none was found (Exercise 13 conjugates by the even $(1\\,2\\,3)$). The units changed in this round were all examined in it and changed in direct answer to its objections, so they keep the mark `attacked`.\n\n1. **`grp.homs.false-simple-has-no-subgroups`, error.** \"Where the argument fails\" showed that $\\langle (1\\,2\\,3) \\rangle$ is not normal in $A_5$ by conjugating by $(3\\,4)$, which is odd and so not in $A_5$; that only shows non-normality in $S_5$. *Fixed:* the conjugating element is now the even $3$-cycle $(3\\,4\\,5) \\in A_5$, which carries $(1\\,2\\,3)$ to $(1\\,2\\,4)$ (recomputed twice right to left: with $\\sigma = (3\\,4\\,5)$ and $\\tau = (1\\,2\\,3)$, the product $\\sigma \\tau \\sigma^{-1}$ sends $1 \\mapsto 1 \\mapsto 2 \\mapsto 2$, $2 \\mapsto 2 \\mapsto 3 \\mapsto 4$ and $4 \\mapsto 3 \\mapsto 1 \\mapsto 1$, and fixes $3$ and $5$), not in $\\lbrace e, (1\\,2\\,3), (1\\,3\\,2) \\rbrace$. The script now asserts that $(3\\,4\\,5)$ is even and lies in $A_5$, and the \"Script\" paragraph below was changed to match.\n2. **Connections, \"What uses it\", unclear.** \"Solvable groups are those whose composition factors are abelian\" describes only finite solvable groups ($\\mathbb{Z}$ is solvable and has no composition series). *Fixed:* \"A finite group is solvable exactly when its composition factors are abelian, hence of prime order\".\n3. **Comparison after `grp.homs.extension-closed-class.proof-quotient-of-semidirect-product`, unclear.** \"The extensions of $N$ by $H$ are the 'free' case\" spoke of all extensions where only the semidirect product $P$ is used, and \"gluing $H \\cap N$ back\" reversed what happens. *Fixed:* the sentence now says that $HN$ is a quotient of this semidirect product, the extension of $N$ by $H$ in which the copies $\\hat N$ and $\\hat H$ meet only in the identity; that $\\ker \\mu = \\lbrace (h^{-1}, h) : h \\in H \\cap N \\rbrace$, because $\\mu(n, h) = e$ exactly when $n = h^{-1}$; and that dividing by it identifies the two copies of $H \\cap N$ in $P$, $(h, e)$ with $(e, h)$. (Checked: $(h, e)^{-1}(e, h) = (h^{-1}, h)$, and $h \\mapsto (h^{-1}, h)$ is an injective homomorphism, since $(h^{-1}, h)(k^{-1}, k) = (h^{-1} h k^{-1} h^{-1}, hk) = ((hk)^{-1}, hk)$.)\n4. **`grp.homs.two-maximal-normal`, remark and Proof B, nit.** \"The theorem does not extend to three maximal normal subgroups\" overstated what Exercise 14 shows, and Proof B claimed to use parts 1 and 2 of Proof A where it uses only part 1 and the map $\\varphi$. *Fixed:* \"Part 3 does not extend to three maximal normal subgroups (Exercise 14)\"; Proof B now takes \"part 1 and the homomorphism $\\varphi$\" from Proof A, in its text and in its Uses line.\n5. **Front matter `assumes`, nit.** Several reasons omitted units that cite the assumption. *Fixed:* the reasons now name them: [[grp.homs.conjugation-automorphism]] adds Proof B of the theorem on closed classes; [[grp.cosets.index-two-normal]] and [[grp.cosets.lagrange]] add the hand proof in Exercise 13, and [[grp.homs.correspondence]] adds it with parts 1 and 4; [[grp.permutations.a5-simple]] adds the example of simple groups, the $A_5$ row of the table and Exercise 15(d); [[grp.cosets.prime-index-maximal]] adds Exercise 9 and [[grp.homs.false-maximal-subgroup-is-normal]]. A search of the lesson for the same omission found three more, also added: Lagrange's theorem in Exercise 6(e) and in [[grp.homs.false-two-maximal-subgroups-product]] ($4$ does not divide $6$), and the opening pair's use of part 5 of the correspondence theorem.\n6. **`grp.homs.false-every-group-has-maximal-normal`, nit.** \"(part 1 of the theorem)\" was ambiguous in a stand-alone unit. *Fixed:* \"(part 1 of [[grp.homs.maximal-normal-subgroup]])\".\n7. **`grp.homs.short-exact-sequence`, nit.** \"Deciding when they do, and in how many ways\" did not parse against \"the two ends do not determine $G$\", and the converse of \"an extension means a normal subgroup isomorphic to $N$ with quotient isomorphic to $Q$\" was not justified. *Fixed:* \"which groups $G$ occur for given ends, and in how many ways, is the subject of ...\"; and the converse is now given: for $K \\trianglelefteq G$ with isomorphisms $\\alpha : N \\to K$ and $\\beta : G/K \\to Q$, take $\\iota$ to be $\\alpha$ followed by the inclusion and $\\pi$ to be the projection followed by $\\beta$ (then $\\iota$ is injective, $\\pi$ surjective, and $\\operatorname{im} \\iota = K = \\ker \\pi$ because $\\beta$ is injective).\n8. **`grp.homs.eg-simple-groups-and-non-examples`, nit.** \"This lesson ... only uses them\" claimed that all the non-abelian cases are used, where only $A_5$ is. *Fixed:* the sentence now says that the proofs and solutions use only the simplicity of $A_5$ and the others are cited, except that the remarks on $S_n$ for $n \\ge 5$ closing the solutions of Exercises 10 and 16 rest on [[grp.permutations.normal-subgroups-of-sn]], which rests on the simplicity of $A_n$ (a dependence the attacker did not mention, found when the sentence was checked).\n\n**Script.** `checks/simple_groups.py` asserts every concrete claim of the opening pair (the subgroups of $\\mathbb{Z}/12$ and their containments, the order of $\\bar 1$ modulo $\\langle \\bar 4 \\rangle$, the normal subgroups of $S_4$ and which contain $V_4$ and $A_4$); of the example of maximal normal subgroups (the lists of normal and maximal normal subgroups of $\\mathbb{Z}/12$, $S_3$, $D_4$, $Q_8$, $S_4$ and $A_5$, the orders of the quotients, and the two intersections); of the false statements on $A_5$ (element orders, $A_4$ and its normal $V_4$, the conjugate of $(1\\,2\\,3)$ by the even permutation $(3\\,4\\,5)$), on $\\langle (1\\,2) \\rangle$ in $S_3$, on $C_4$, $V_4$, $C_6$ and $S_3$ as extensions, on the simple quotients of $C_6$, on abelian $H$ and $N$ in $S_3$, and on two maximal subgroups of $S_3$; and the answers to Exercises 2, 5 and 14. For Exercise 5 it also verifies, with sympy, that $\\langle x, y \\mid x^2, y^3, (xy)^5 \\rangle$ has order $60$ and maps onto $A_5$, and counts the pairs in $S_4$ and in $S_5$ that satisfy these relations, as an independent check. These units are marked `script`. For Exercise 13 the script asserts both answers ($A_4$, and the dicyclic group of order $12$ with its normal subgroups) and checks that each group on the usual list of the groups of order $2$ to $11$ fails; that the list is complete, and the hand proof that no group of order less than $12$ works, are not checked by it, so since round 1 Exercise 13 is marked `attacked` and not `script`.\n\nIt also checks instances only, which do not earn the mark: the finite non-examples in the example of simple groups ($S_n$ for $3 \\le n \\le 6$, $D_n$ for $2 \\le n \\le 8$, $Q_8$, $A_4$); the witness $S_3$ of Exercise 1(c); the witnesses of Exercises 4, 6 and 10(a), (b), (d); part 3 of the theorem on a unique maximal subgroup for every cyclic group of order at most $64$ (one maximal subgroup exactly when the order is a prime power); the table of Exercise 16 for $n \\le 12$, with the three kernels for even $n$; part (d) of Exercise 15; and the claim in Exercise 17 that $C_2 \\times C_2$ has three maximal subgroups. The infinite witnesses ($\\mathbb{Q}$, $\\mathbb{Q} \\times C_2$, $\\mathbb{Z} \\times C_2$, $\\mathbb{Q} \\times C_4$) are not checked by the script."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-z12-and-s4-tops",
+    "grp.homs.simple-group",
+    "grp.homs.homs-from-simple",
+    "grp.homs.simple-abelian",
+    "grp.homs.maximal-normal-subgroup",
+    "grp.homs.two-maximal-normal",
+    "grp.homs.unique-maximal-subgroup",
+    "grp.homs.short-exact-sequence",
+    "grp.homs.extension-closed-class",
+    "grp.homs.homs-from-simple.proof-the-kernel-is-normal",
+    "grp.homs.simple-abelian.proof-name-a-subgroup",
+    "grp.homs.simple-abelian.proof-power-maps",
+    "grp.homs.maximal-normal-subgroup.proof-correspondence-of-normal-subgroups",
+    "grp.homs.two-maximal-normal.proof-solve-for-an-element",
+    "grp.homs.two-maximal-normal.proof-image-contains-both-factors",
+    "grp.homs.unique-maximal-subgroup.proof-normal-then-correspondence",
+    "grp.homs.short-exact-sequence.proof-kernel-and-first-isomorphism",
+    "grp.homs.extension-closed-class.proof-second-isomorphism",
+    "grp.homs.extension-closed-class.proof-quotient-of-semidirect-product",
+    "grp.homs.eg-simple-groups-and-non-examples",
+    "grp.homs.eg-maximal-normal-in-small-groups",
+    "grp.homs.eg-extension-closed-classes",
+    "grp.homs.false-simple-has-no-subgroups",
+    "grp.homs.false-maximal-subgroup-is-normal",
+    "grp.homs.false-extension-determined-by-ends",
+    "grp.homs.false-simple-quotient-unique",
+    "grp.homs.false-every-group-has-maximal-normal",
+    "grp.homs.false-closed-class-without-quotients",
+    "grp.homs.false-closed-class-without-extensions",
+    "grp.homs.false-two-maximal-subgroups-product",
+    "x.grp.homs.simple-groups.01",
+    "x.grp.homs.simple-groups.02",
+    "x.grp.homs.simple-groups.03",
+    "x.grp.homs.simple-groups.04",
+    "x.grp.homs.simple-groups.05",
+    "x.grp.homs.simple-groups.06",
+    "x.grp.homs.simple-groups.07",
+    "x.grp.homs.simple-groups.08",
+    "x.grp.homs.simple-groups.09",
+    "x.grp.homs.simple-groups.10",
+    "x.grp.homs.simple-groups.11",
+    "x.grp.homs.simple-groups.12",
+    "x.grp.homs.simple-groups.13",
+    "x.grp.homs.simple-groups.14",
+    "x.grp.homs.simple-groups.15",
+    "x.grp.homs.simple-groups.16",
+    "x.grp.homs.simple-groups.17"
+  ]
+}

@@ -1,0 +1,17 @@
+id: grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (torsion elements of $\mathbb{C}^\times$ and of the reals mod $1$).** *The non-zero complex numbers under multiplication.* An element $z \in \mathbb{C}^\times$ has finite order exactly when $z^k = 1$ for some $k \ge 1$, that is, when $z$ is a root of unity. So $T(\mathbb{C}^\times)$ is the set $\mu$ of all roots of unity. The number $2$ has infinite order and $-1$ has order $2$, so $\mathbb{C}^\times$ is mixed. The set $\mu$ is a subgroup, as it must be in an abelian group: if $z^k = 1$ and $w^l = 1$ then $(zw)^{kl} = 1$ and $(z^{-1})^k = 1$.
+
+  *The reals mod $1$.* Let $R$ be the set of real numbers $x$ with $0 \le x < 1$, with the operation $x \oplus y = x + y$ if $x + y < 1$ and $x \oplus y = x + y - 1$ otherwise. This is an abelian group with identity $0$: $x \oplus y$ is the fractional part of $x + y$, the fractional part of a sum does not change when a summand is changed by an integer, which gives associativity, and the inverse of $x \ne 0$ is $1 - x$. It is a model of the group $\mathbb{R}/\mathbb{Z}$ ([[grp.zoo.circle]]), and the rational numbers in it form the group $T$ of [[x.grp.foundations.generated-subgroup.13]]. The $k$-fold sum $x \oplus \dots \oplus x$ is the fractional part of $kx$, so it is $0$ exactly when $kx$ is an integer. Hence $x$ has finite order exactly when $x$ is rational, and a rational $x = a/b$ in lowest terms with $0 \le a < b$ has order $b$: $kx = ka/b$ is an integer exactly when $b$ divides $ka$, that is, when $b$ divides $k$. So $T(R)$ is the set of rational numbers in $[0, 1)$; the element $3/8$ has order $8$; and an irrational number such as $\sqrt{2} - 1$ has infinite order. $R$ is mixed.
+
+  The two halves are one example seen twice: $x \mapsto \cos(2\pi x) + i \sin(2\pi x)$ carries $R$ onto the complex numbers of modulus $1$, sums to products, and the rationals in $[0, 1)$ onto $\mu$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 486
+  last: 492
+references:
+- grp.zoo.circle
+- x.grp.foundations.generated-subgroup.13

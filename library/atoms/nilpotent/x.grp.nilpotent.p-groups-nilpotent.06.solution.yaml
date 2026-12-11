@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.p-groups-nilpotent.06.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step (5), with a group that is not nilpotent and has a non-trivial central subgroup; for example $C_2 \times S_3$. A marker accepts step (5) with any group that has these two properties.
+
+  The principle in step (5) is false. In $C_2 \times S_3$, of order $12$, the centre is $C_2 \times 1$: an element $(z, \sigma)$ is central exactly when $\sigma$ is central in $S_3$, and $Z(S_3) = 1$. So $C_2 \times 1$ is a non-trivial nilpotent central subgroup. But $(C_2 \times S_3)/(C_2 \times 1) \cong S_3$ has trivial centre, so $Z_2 = Z_1$, the upper series stops at a subgroup of order $2$, and $C_2 \times S_3$ is not nilpotent.
+
+  Step (4) is true but useless: $Z(G)$ is abelian, so it is nilpotent without any induction. The induction hypothesis must be applied to $G/Z(G)$, which is a $p$-group of smaller order, and then [[grp.nilpotent.central-quotient-criterion]] lifts nilpotency to $G$; that is Proof A.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 639
+  last: 664
+solves: x.grp.nilpotent.p-groups-nilpotent.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the principle of step (5) is tested on the smallest
+    groups with a non-trivial centre that are not nilpotent.'
+references:
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.false-extension-closed
+- grp.nilpotent.false-upper-series-reaches-1-or-g
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the principle of step (5) is tested on the smallest groups
+    with a non-trivial centre that are not nilpotent.'
+  related_uses:
+  - '[[grp.nilpotent.false-extension-closed]] (a normal subgroup and its quotient both nilpotent is not
+    enough); [[grp.nilpotent.false-upper-series-reaches-1-or-g]], whose witness is the same group, $D_6
+    \cong C_2 \times S_3$.'

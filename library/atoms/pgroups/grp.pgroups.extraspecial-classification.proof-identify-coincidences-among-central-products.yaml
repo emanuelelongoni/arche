@@ -1,0 +1,107 @@
+id: grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the classification, first half: both groups exist, and there are at most two.**
+
+  *Idea.* Every extraspecial group has a symplectic family, and by the normal form theorem the data of the family determine the group. A good choice of the pair inside each factor of order $p^3$ leaves two kinds of data for a factor; then a change of generators inside the product of two factors turns two "special" factors into two plain ones (for $p = 2$) or into one special and one plain (for odd $p$). So the data can be brought to one of two lists.
+
+  Fix $p$ and $n \ge 1$.
+
+  *Existence.* $D_4$ and $Q_8$, and for odd $p$ the groups $H_p$ and $M_{p^3}$, are non-abelian of order $p^3$, hence extraspecial ([[grp.pgroups.non-abelian-order-p-cubed-shape]], part 1). By [[grp.pgroups.central-product-of-extraspecial-groups]], if $E$ is extraspecial of order $p^{1+2k}$ and $F$ is extraspecial of order $p^3$, then $E \circ_\theta F$ is extraspecial of order $p^{1+2(k+1)}$ for any isomorphism $\theta$ of the centres. By induction on $n$, every iterated central product of $n$ groups of order $p^3$ named in the theorem is an extraspecial group of order $p^{1+2n}$.
+
+  *At most two.* Let $G$ be any extraspecial group of order $p^{1+2n}$ and $z$ a generator of $Z = Z(G)$. By [[grp.pgroups.extraspecial-central-product-decomposition]], $G$ has a symplectic family $x_1, \dots, y_n$ for $z$, with subgroups $H_i = \langle x_i, y_i \rangle$ that are non-abelian of order $p^3$ with centre $Z$.
+
+  *Step 1: a standard pair in each $H_i$.* Fix $i$ and write $H = H_i$. We find $x, y \in H$ with $[x, y] = z$ and with data $(\varepsilon, \delta)$ equal to $(1, 0)$ or $(1, 1)$ if $p = 2$, and to $(0, 0)$ or $(1, 0)$ if $p$ is odd. Replacing $x_i, y_i$ by $x, y$ keeps the family symplectic: $x, y$ lie in $H_i$, so they commute with the other members, and $[x, y] = z$.
+
+  - *$p = 2$.* Here $z$ is the only element of $H' = Z$ other than $e$, so any two non-commuting elements of $H$ have commutator $z$; and two elements of $H$ whose images in $H/Z$ are different and non-zero generate $H$ modulo $Z$, so they do not commute (otherwise $H$ would be abelian). $H$ has an element $x$ of order $4$: otherwise all squares are trivial, and then $ab = (ab)^{-1} = b^{-1} a^{-1} = ba$ for all $a, b$. Now $x^2 \in Z$ and $x^2 \ne e$, so $x^2 = z$. If $H$ has an element $y$ of order $2$ outside $Z$, then $y \notin \langle x \rangle = \lbrace e, x, z, xz \rbrace$, because the only element of order $2$ of $\langle x \rangle$ is $z$; as $\langle x \rangle$ is the union of the cosets $Z$ and $xZ$, this says $\bar y \notin \lbrace 0, \bar x \rbrace$, so $[x, y] = z$; the data are $(1, 0)$. If every element of $H$ outside $Z$ has order $4$, take any $y \in H$ outside $\langle x \rangle$; then $y$ has order $4$, so $y^2 = z$ as for $x$, and $\bar y \notin \lbrace 0, \bar x \rbrace$, so $[x, y] = z$; the data are $(1, 1)$.
+  - *$p$ odd.* The map $h \mapsto h^p$ is a homomorphism $H \to Z$ ([[grp.pgroups.p-th-power-map-class-two]]). If $H$ has exponent $p$, keep $x = x_i$, $y = y_i$: the data are $(0, 0)$. Otherwise the kernel $K$ of $h \mapsto h^p$ has order $p^2$ and contains $Z$ ([[grp.pgroups.omega-of-order-p-cubed]]). Take $y \in K \setminus Z$ and $x \in H \setminus K$. Then $\bar y \ne 0$, and $\bar x$ is not a multiple of $\bar y$ because $K/Z = \langle \bar y \rangle$; so $\bar x, \bar y$ span $H/Z$ and $x, y$ do not commute. Write $x^p = z^c$ and $[x, y] = z^d$ with $c, d \not\equiv 0$. Replace $x$ by $x^a$ with $ac \equiv 1$; then $x^p = z$ and $[x, y] = z^{ad}$. Replace $y$ by $y^b$ with $abd \equiv 1$; then $[x, y] = z$ and $y^p = e$ still. The data are $(1, 0)$.
+
+  Call a pair *special* if its data are $(1, 1)$ (for $p = 2$) or $(1, 0)$ (for odd $p$), and *plain* otherwise. After Step 1 the family has data that are plain or special at each index.
+
+  *Step 2: two special pairs, $p = 2$.* Suppose the pairs with indices $i \ne j$ are both special: $x_i^2 = y_i^2 = x_j^2 = y_j^2 = z$. Put
+
+  $$u_i = x_i, \quad v_i = y_i x_j, \qquad u_j = x_j, \quad v_j = y_j x_i .$$
+
+  Using multiplicativity of the commutator and the relations of the family (recall $z^{-1} = z$):
+
+  $$[u_i, v_i] = [x_i, y_i][x_i, x_j] = z, \qquad [u_j, v_j] = [x_j, y_j][x_j, x_i] = z, \qquad [u_i, u_j] = e,$$
+
+  $$[u_i, v_j] = [x_i, y_j][x_i, x_i] = e, \qquad [v_i, u_j] = [y_i, x_j][x_j, x_j] = e,$$
+
+  $$[v_i, v_j] = [y_i, y_j]\,[y_i, x_i]\,[x_j, y_j]\,[x_j, x_i] = e \cdot z \cdot z \cdot e = e .$$
+
+  All four new elements lie in $H_i H_j$, so they commute with the members of the family at other indices. So replacing the two pairs by $(u_i, v_i)$ and $(u_j, v_j)$ gives a symplectic family again. Its data at $i$ and $j$: $u_i^2 = z$, and, since $y_i$ and $x_j$ commute, $v_i^2 = y_i^2 x_j^2 = z \cdot z = e$; likewise $u_j^2 = z$, $v_j^2 = e$. So both pairs are now plain, with data $(1, 0)$.
+
+  *Step 2: two special pairs, $p$ odd.* Suppose $x_i^p = x_j^p = z$ and $y_i^p = y_j^p = e$. Put
+
+  $$u_i = x_i, \quad v_i = y_i y_j, \qquad u_j = x_j x_i^{-1}, \quad v_j = y_j .$$
+
+  Then $[u_i, v_i] = [x_i, y_i][x_i, y_j] = z$; $[u_j, v_j] = [x_j, y_j][x_i, y_j]^{-1} = z$; $[u_i, u_j] = e$; $[u_i, v_j] = [x_i, y_j] = e$; $[v_i, v_j] = e$; and
+
+  $$[v_i, u_j] = [y_i, x_j]\,[y_i, x_i]^{-1}\,[y_j, x_j]\,[y_j, x_i]^{-1} = e \cdot z \cdot z^{-1} \cdot e = e .$$
+
+  So this is again a symplectic family. Since $x \mapsto x^p$ is a homomorphism on $G$ for odd $p$, $u_i^p = z$, $v_i^p = e$, $u_j^p = z z^{-1} = e$, $v_j^p = e$: the pair at $i$ is special and the pair at $j$ is plain, with data $(0, 0)$.
+
+  *Step 3.* Each use of Step 2 lowers the number of special pairs (by two, or by one). So after finitely many uses at most one pair is special. Renumbering the pairs, which keeps the family symplectic, put the special pair last if there is one. The data are then
+
+  $$L_+ = \text{(plain, \dots, plain)} \qquad\text{or}\qquad L_- = \text{(plain, \dots, plain, special)},$$
+
+  where plain means $(1, 0)$ for $p = 2$ and $(0, 0)$ for odd $p$. By part 3 of [[grp.pgroups.extraspecial-normal-form]], any two extraspecial groups of order $p^{1+2n}$ that have symplectic families with data $L_+$ are isomorphic, and the same for $L_-$. So there are at most two isomorphism classes.
+
+  *The named groups.* An iterated central product of groups $E_1, \dots, E_n$ of order $p^3$ is the internal central product of the images of the $E_k$, which pairwise commute and all contain the centre (part 1 of [[grp.pgroups.central-product]], at each step). Choosing in each image a standard pair for $z$ as in Step 1 gives a symplectic family in which the pair at index $k$ is special exactly when $E_k \cong Q_8$ (for $p = 2$: $Q_8$ has no element of order $2$ outside its centre and $D_4$ has one) or $E_k \cong M_{p^3}$ (for odd $p$: exponent $p^2$). In particular $n$ copies of $D_4$, or of $H_p$, give data $L_+$, and $n - 1$ such copies with one $Q_8$, or one $M_{p^3}$, give $L_-$. So the two groups named in the theorem have data $L_+$ and $L_-$, whatever identifications $\theta$ are used, and every extraspecial group of order $p^{1+2n}$ is isomorphic to one of them. Step 2 gives the remaining claims: two copies of $Q_8$ can be exchanged for two of $D_4$, so $Q_8 \circ Q_8 \cong D_4 \circ D_4$ and only the parity of the number of copies of $Q_8$ matters; two copies of $M_{p^3}$ can be exchanged for one $M_{p^3}$ and one $H_p$, so $M_{p^3} \circ M_{p^3} \cong H_p \circ M_{p^3}$ and only whether a copy of $M_{p^3}$ occurs matters. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 442
+  last: 494
+cited_uses:
+- atom: grp.pgroups.central-product
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.central-product-of-extraspecial-groups
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.extraspecial-normal-form
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.omega-of-order-p-cubed
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+- atom: grp.pgroups.p-th-power-map-class-two
+  citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+legacy_target: grp.pgroups.extraspecial-classification
+references:
+- grp.pgroups.central-product
+- grp.pgroups.central-product-of-extraspecial-groups
+- grp.pgroups.class-two-identities
+- grp.pgroups.extraspecial-central-product-decomposition
+- grp.pgroups.extraspecial-normal-form
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.p-th-power-map-class-two
+annotations:
+  uses_note:
+  - '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
+    [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
+    [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
+  packaging:
+  - 'Direct: existence by induction on $n$; completeness by reducing the data of a symplectic family.'

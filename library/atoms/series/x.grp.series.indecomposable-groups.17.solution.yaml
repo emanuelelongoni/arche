@@ -1,0 +1,38 @@
+id: x.grp.series.indecomposable-groups.17.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $\theta : G \to G \times H$ be an isomorphism (external direct product).
+
+  (a) Let $\pi : G \times H \to G$ be the projection $(g, h) \mapsto g$. It is a surjective homomorphism with kernel $1 \times H$. The composite $\pi \circ \theta : G \to G$ is a surjective endomorphism of $G$. A surjective endomorphism of a group with Max-n is injective ([[grp.series.endomorphisms-under-chain-conditions]], part 1). So $\pi \circ \theta$ is injective, and then $\pi = (\pi \circ \theta) \circ \theta^{-1}$ is injective. So $1 \times H = \ker \pi$ is trivial and $H = 1$.
+
+  (b) Let $\iota : G \to G \times H$ be $g \mapsto (g, e)$, an injective homomorphism with image $G \times 1$. The composite $\theta^{-1} \circ \iota : G \to G$ is an injective endomorphism of $G$. An injective endomorphism of a group with Min is surjective (part 2 of the same theorem). So $\iota = \theta \circ (\theta^{-1} \circ \iota)$ is surjective, $G \times 1 = G \times H$, and $H = 1$.
+
+  (c) Let $E$ be the direct sum of countably many copies of $C_2$, as in [[grp.series.eg-infinite-direct-sum-has-no-remak-decomposition]]. The map $E \times C_2 \to E$, $((x_1, x_2, \dots), c) \mapsto (c, x_1, x_2, \dots)$, is a bijective homomorphism. So $E \cong E \times C_2$.
+
+  In words: a group with Max-n, or with Min, cannot absorb a direct factor. This is why, in such a group, the number of factors of a decomposition cannot be changed by reshuffling an infinite supply of them; the group $E$ shows what can happen otherwise.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 1091
+  last: 1116
+solves: x.grp.series.indecomposable-groups.17
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: None from the registry. The solution applies the theorem on endomorphisms under a chain condition
+    to a composite of the given isomorphism with a projection or an inclusion; the technique inside that
+    theorem is [[tech.iterate-until-the-chain-stabilises]].
+references:
+- grp.products.false-cancellation-for-infinite-groups
+- grp.series.cancellation-and-roots
+- grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+- grp.series.endomorphisms-under-chain-conditions
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the theorem on endomorphisms under a chain condition
+    to a composite of the given isomorphism with a projection or an inclusion; the technique inside that
+    theorem is [[tech.iterate-until-the-chain-stabilises]].
+  related_uses:
+  - '[[grp.series.endomorphisms-under-chain-conditions]]; [[grp.products.false-cancellation-for-infinite-groups]];
+    [[grp.series.cancellation-and-roots]], which under both chain conditions proves much more.'

@@ -1,0 +1,32 @@
+id: x.grp.pgroups.counting-subgroups.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (3): *Each subgroup $H$ of order $p^k$ lies in a number of maximal subgroups congruent to $1$ modulo $p$.*
+
+  *Reasons.* Write $\Phi = \Phi(G)$ and $V = G/\Phi$, elementary abelian of order $p^d$. Every maximal subgroup contains $\Phi$, so it contains $H$ exactly when it contains $H\Phi$, and by the correspondence theorem the maximal subgroups containing $H$ correspond to the subgroups of index $p$ of $V$ containing $W = H\Phi/\Phi$, of order $p^w$ say. Since $k < n$, $H \ne G$, and so $W \ne V$: otherwise the image of $H$ would generate $V$, and by the Burnside basis theorem $H$ would generate $G$. The subgroups of index $p$ of $V$ containing $W$ correspond to those of $V/W \cong C_p^{d-w}$, and there are $(p^{d-w} - 1)/(p - 1) = 1 + p + \cdots + p^{d-w-1}$ of them, with $d - w \ge 1$. This is $1$ modulo $p$.
+
+  The number itself depends on $H$, through $w$; only its residue is the same for all $H$, and that is all step (4) needs.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 553
+  last: 575
+solves: x.grp.pgroups.counting-subgroups.08
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups-containing-a-subgroup
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The step is the lemma [[grp.pgroups.maximal-subgroups-containing-a-subgroup]]; the full proof is [[grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups]].
+    Reading the maximal subgroups as hyperplanes of $G/\Phi(G)$ is [[grp.pgroups.maximal-subgroup-count]].

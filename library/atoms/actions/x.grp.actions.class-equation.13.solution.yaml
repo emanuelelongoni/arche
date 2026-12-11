@@ -1,0 +1,43 @@
+id: x.grp.actions.class-equation.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The smallest order is $12$. $A_4$ is an example: $(1\,2\,3)$ is not conjugate in $A_4$ to $(1\,2\,3)^{-1} = (1\,3\,2)$.
+
+  *An example of order $12$.* By the example on $A_4$ above, $\mathrm{cl}_{A_4}((1\,2\,3)) = \lbrace (1\,2\,3), (1\,3\,4), (1\,4\,2), (2\,4\,3) \rbrace$, which does not contain $(1\,3\,2)$.
+
+  *No smaller non-abelian group.* The non-abelian groups of order less than $12$ are: $S_3$ (order $6$; [[grp.classification.order-up-to-7]]), $D_4$ and $Q_8$ (order $8$; [[grp.classification.order-8]]), and $D_5$ (order $10$; [[grp.classification.order-2p]]). Orders $9$ and $11$ give only abelian groups: order $9 = 3^2$ by Exercise 8 ([[grp.pgroups.order-p-squared]]), and order $11$ because a group of prime order is cyclic, by Lagrange's theorem. Check each:
+
+  - $S_3$: $x^{-1}$ has the same cycle type as $x$, so they are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]).
+  - $D_4$: by the pair, the classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$. $r^{-1} = r^3$, and $r^2$ and every reflection are their own inverses. Each class is closed under inverses.
+  - $Q_8$: the classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ (Exercise 1), and $i^{-1} = -i$, and so on. Closed.
+  - $D_5$: $s r^k s^{-1} = r^{-k}$, so each rotation is conjugate to its inverse, and each reflection is its own inverse (Exercise 7).
+
+  So every element of these groups is conjugate to its inverse. $\blacksquare$
+
+  *Another example.* The group $C_3 \rtimes C_4$ of order $12$, in which a generator of $C_4$ inverts $C_3$ ([[grp.zoo.dic3]]), also works: an element $x$ of order $4$ has class $\lbrace x, ax, a^2 x \rbrace$, where $a$ generates $C_3$, and $x^{-1}$ is not in it. The third non-abelian group of order $12$, $D_6$, does not: every element of a dihedral group is conjugate to its inverse.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 720
+  last: 746
+solves: x.grp.actions.class-equation.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.classification.order-up-to-15
+- grp.classification.order-up-to-7
+- grp.permutations.conjugacy-is-cycle-type
+- grp.pgroups.order-p-squared
+- grp.zoo.dic3
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The abelian witness $C_3$ is Exercise 5. In groups of odd order the only element conjugate to its
+    inverse is $e$, which is studied in the lesson on classes and subgroups. The classification of small
+    groups used here is [[grp.classification.order-up-to-15]].

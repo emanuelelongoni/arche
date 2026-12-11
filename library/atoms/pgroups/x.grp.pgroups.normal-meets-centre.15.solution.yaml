@@ -1,0 +1,33 @@
+id: x.grp.pgroups.normal-meets-centre.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) If $H$ contains a normal subgroup $N \ne 1$, then $\Omega \le N \le H$ by statement 3 of [[grp.pgroups.minimal-normal-order-p]]. If $\Omega \le H$ then $H \cap \Omega = \Omega \ne 1$. If $H \cap \Omega \ne 1$, it is a non-trivial subgroup of the group $\Omega$ of prime order, so it is $\Omega$; then $\Omega \le H$, and $\Omega$ is a normal subgroup of $G$ (it is central) other than $1$.
+
+  (b) The kernel of the action on the left cosets of $H$ is $\bigcap_{g \in G} g H g^{-1}$, the largest normal subgroup of $G$ contained in $H$ ([[grp.actions.coset-action]]). The action is faithful exactly when this kernel is $1$, that is when $H$ contains no normal subgroup other than $1$, which by (a) means $H \cap \Omega = 1$.
+
+  (c) In $Q_8$ the centre is $\lbrace \pm 1 \rbrace$, cyclic, and $\Omega = \lbrace \pm 1 \rbrace$. Every non-trivial subgroup of $Q_8$ contains $-1$: it contains an element of order $2$ (a suitable power of any non-identity element), and $-1$ is the only element of order $2$. Now let $Q_8$ act faithfully on a finite set $X$. The kernel of the action is the intersection of the stabilisers $G_x$ for $x \in X$. If every stabiliser were non-trivial, each would contain $-1$, so $-1$ would be in the kernel, and the action would not be faithful. So some $G_x = 1$, and by [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $x$ has $8$ elements; hence $|X| \ge 8$. On the other side, $D_4$ acts on the four corners of a square, and only the identity fixes all four corners. Its centre $\langle r^2 \rangle$ is cyclic, so $\Omega = \langle r^2 \rangle$. The stabiliser of a corner has order $8/4 = 2$ by [[grp.actions.orbit-stabiliser-finite-count]]; it consists of the identity and the reflection in the diagonal through that corner, and it misses $\Omega$ because the half turn $r^2$ fixes no corner, as (b) requires.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 740
+  last: 761
+solves: x.grp.pgroups.normal-meets-centre.15
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]].'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-finite-count
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.minimal-normal-order-p
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.act-on-cosets
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]].'
+  related_uses:
+  - The same argument shows that the generalised quaternion groups have no faithful action on fewer points
+    than their order; see [[grp.pgroups.generalised-quaternion-properties]] and [[grp.pgroups.unique-subgroup-of-order-p]].
+    The kernel of an action on cosets is used in the same way in [[grp.actions.n-factorial]].

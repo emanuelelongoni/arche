@@ -1,0 +1,20 @@
+id: grp.products.false-isomorphic-forces-equivalent-actions.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $N = S_3$, $H = \lbrace e, c \rbrace$ of order $2$, $\varphi_c$ = conjugation by the transposition $\tau = (1\,2)$, and $\psi$ trivial. The map $t : H \to S_3$ with $t(c) = \tau$ is a homomorphism, since $\tau^2 = e$. By [[grp.products.inner-action-gives-direct-product]], $(n, h) \mapsto (n\, t(h), h)$ is an isomorphism $S_3 \rtimes_\varphi C_2 \to S_3 \times C_2 = S_3 \rtimes_\psi C_2$. But $\varphi \not\sim \psi$: the trivial action is equivalent only to itself, because $\alpha \circ \mathrm{id} \circ \alpha^{-1} = \mathrm{id}$, and $\varphi_c \ne \mathrm{id}$ because $\tau$ is not central. The same is seen from the kernels: $\ker \varphi$ is trivial and $\ker \psi = H$. (This witness is Exercise 10(b) of [[lesson.grp.products.semidirect-product]].)
+
+  *Order $12$ is the smallest possible.* Suppose $|N|\,|H| \le 11$ and $H$ has two inequivalent actions on $N$. Then $|N| \ge 3$, as groups of order $1$ or $2$ have no automorphism but the identity, and $|H| \ge 2$; so $(|N|, |H|)$ is $(3, 2)$, $(3, 3)$, $(4, 2)$ or $(5, 2)$. For $N = C_3$, $C_4$ or $C_5$ with $H = C_2$, $\operatorname{Aut}(N)$ is cyclic of even order and has one element of order $2$: two actions. For $N = C_3$, $H = C_3$ there is only the trivial action, as $\operatorname{Aut}(C_3)$ has order $2$. For $N = V_4$, $H = C_2$ there are the trivial action and three others, sending the generator to one of the three elements of order $2$ of $\operatorname{Aut}(V_4) \cong S_3$; these three are conjugate, so there are two orbits. In every case there are at most two orbits, the trivial one, whose product is abelian, and one other, whose product is not abelian ([[grp.products.semidirect-abelian-iff]]). So below order $12$ inequivalent actions give non-isomorphic groups.
+
+  *Where the argument fails.* The group remembers the action of a *given* complement. An isomorphism may send $\widehat{H}$ to a different complement, and different complements can act differently: in $S_3 \times C_2$ the complement $1 \times C_2$ acts as the identity and the complement $\lbrace (e, e), (\tau, c) \rbrace$ acts as conjugation by $\tau$. These two complements are not conjugate (the first is normal). In the proof of [[grp.products.semidirect-isomorphism-converse]] this is the step "all complements are conjugate", which is where coprimality is used; here $|N| = 6$ and $|H| = 2$ are not coprime.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 480
+  last: 490
+refutes: grp.products.false-isomorphic-forces-equivalent-actions
+references:
+- grp.products.inner-action-gives-direct-product
+- grp.products.semidirect-abelian-iff
+- grp.products.semidirect-isomorphism-converse
+- lesson.grp.products.semidirect-product

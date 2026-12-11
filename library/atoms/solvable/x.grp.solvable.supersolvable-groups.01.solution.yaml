@@ -1,0 +1,31 @@
+id: x.grp.solvable.supersolvable-groups.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) $Q_8 > \langle i \rangle > \lbrace \pm 1 \rbrace > 1$. (b) $S_3 \times C_3 > A_3 \times C_3 > A_3 \times 1 > 1$. (c) None.
+
+  (a) $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$ has index $2$, so it is normal. $\lbrace \pm 1 \rbrace$ is the centre of $Q_8$, since $-1$ commutes with everything and $i, j, k$ do not commute with one another; a subgroup of the centre is normal. The factors have orders $2, 2, 2$.
+
+  (b) $A_3 \times C_3$ has index $2$ in $S_3 \times C_3$, so it is normal. $A_3 \times 1$ is normal because conjugation acts in each coordinate and $A_3$ is normal in $S_3$. The factors, from the top, have orders $2$, $3$, $3$.
+
+  (c) $C_2 \times A_4$ contains $1 \times A_4$, a copy of $A_4$, which is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). A normal series with factors of prime order would make $C_2 \times A_4$ supersolvable, and then every subgroup would be supersolvable ([[grp.solvable.supersolvable-closure]], part 1).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 554
+  last: 573
+solves: x.grp.solvable.supersolvable-groups.01
+techniques: []
+references:
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.eg-s4-has-subgroups-of-every-order
+- grp.solvable.p-groups-supersolvable
+- grp.solvable.supersolvable-closure
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) exhibit a series and check normality term by term; part
+    (c) applies the closure theorem.
+  related_uses:
+  - The series in (a) is the one Proof A of [[grp.solvable.p-groups-supersolvable]] produces from a central
+    subgroup of order $2$. Ruling a group out because it contains a bad subgroup is also how [[grp.solvable.eg-s4-has-subgroups-of-every-order]]
+    handles $S_4$.

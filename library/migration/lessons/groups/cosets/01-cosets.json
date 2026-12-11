@@ -1,0 +1,210 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.cosets.cosets",
+    "title": "Left and right cosets",
+    "cluster": "grp.cosets",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.group",
+        "reason": "Every proof multiplies by inverses and regroups products, using the axioms of a group; the proof of the factorisation through a transversal and the solution of Exercise 13(c) cancel a common factor."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "Proof A of the partition uses exactly the three conditions defining a subgroup (identity, products, inverses) for the three properties of an equivalence relation; the characterisation of cosets uses the one-step subgroup test."
+      },
+      {
+        "id": "grp.foundations.inverse-of-product",
+        "reason": "The bijection between left and right cosets rests on (gh)^{-1} = h^{-1} g^{-1}, and the find-the-flaw exercise turns on getting this identity wrong."
+      },
+      {
+        "id": "grp.order.equivalence-and-partition",
+        "reason": "Proof A of the partition theorem obtains the partition as the set of classes of an equivalence relation."
+      },
+      {
+        "id": "grp.foundations.finite-subgroup-test",
+        "reason": "The solution of Exercise 10(c) uses that a finite non-empty subset closed under products is a subgroup; the false statement on translates of a submonoid uses it twice, to say why the statement is tempting and to show that a witness must be infinite."
+      },
+      {
+        "id": "grp.foundations.commuting-powers",
+        "reason": "The solution of Exercise 16 uses (xy)^n = x^n y^n for commuting x and y."
+      },
+      {
+        "id": "grp.foundations.conjugate-power",
+        "reason": "The example of cosets in D_4 and the solution of Exercise 17 turn s r s^{-1} = r^{-1} into s r^k s^{-1} = r^{-k}, that is, s r^k = r^{-k} s."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The solution of Exercise 15 takes the list of the ten subgroups of D_4 as known."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The example of matrices of a fixed determinant and the solution of Exercise 16 read a coset as the set of elements with a given image under a homomorphism; no proof on the default route uses it."
+      },
+      {
+        "id": "grp.actions.orbits-partition",
+        "reason": "The extra Proof C of the partition theorem treats the left cosets as the orbits of an action (grp.actions.action) and uses that orbits partition the set; Proofs A and B do not use it."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "The extra Proof C of the partition theorem checks that h·g = g h^{-1} satisfies the axioms of a left action before taking its orbits; Proofs A and B do not use it."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The remark in the false statement on gH = Hg that no group of order at most 5 gives a witness uses that a group in which every element squares to e is abelian, for the groups of order 4 without an element of order 4."
+      }
+    ],
+    "techniques": [
+      "tech.turn-coset-equality-into-membership",
+      "tech.check-well-definedness",
+      "tech.partition-and-compare-sizes",
+      "tech.fibres-are-cosets",
+      "tech.act-on-itself-by-translation",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.coset",
+        "rel": "specialises",
+        "to": "grp.actions.orbits-partition",
+        "reason": "Let H act on G by h·g = g h^{-1}; the orbit of g is gH, so the partition of G into left cosets is the partition of a set into orbits (Proof C)."
+      },
+      {
+        "from": "grp.cosets.lagrange",
+        "rel": "uses",
+        "to": "grp.cosets.coset",
+        "reason": "Lagrange's theorem combines the partition of G into left cosets with the fact that every coset has |H| elements."
+      },
+      {
+        "from": "grp.cosets.lagrange",
+        "rel": "uses",
+        "to": "grp.cosets.cosets-same-size",
+        "reason": "Each block of the partition into left cosets is shown to have |H| elements by the bijection h -> gh."
+      },
+      {
+        "from": "grp.cosets.index",
+        "rel": "uses",
+        "to": "grp.cosets.left-right-bijection",
+        "reason": "The index is defined as the number of left cosets, and the bijection gH -> H g^{-1} shows that counting right cosets gives the same number."
+      },
+      {
+        "from": "grp.cosets.coset-equality",
+        "rel": "same-idea-as",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "For a homomorphism f with kernel K, f(a) = f(b) holds exactly when a^{-1} b lies in K, which by the criterion is aK = bK; so the fibres of f are the left cosets of K, and the first isomorphism theorem is built on this."
+      },
+      {
+        "from": "grp.cosets.left-right-bijection",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.false-gh-to-hg-well-defined",
+        "reason": "Inversion carries gH onto H g^{-1} for every subgroup, whereas the rule gH -> Hg is a map exactly when Hg does not depend on which representative g of gH is used; for H = {e,(1 2)} in S_3 it does depend on it."
+      },
+      {
+        "from": "grp.cosets.normal-subgroup",
+        "rel": "uses",
+        "to": "grp.cosets.coset-equality",
+        "reason": "One of the equivalent descriptions of a normal subgroup N is that gN = Ng for every g; comparing the criteria aN = bN iff a^{-1}b in N and Na = Nb iff ab^{-1} in N is how the descriptions are related."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/cosets.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 16,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 11 changed units, the assumes and the Connections section"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 65,
+      "last": 71,
+      "text": "# Left and right cosets\n\nThroughout, $G$ is a group with identity $e$, written multiplicatively, and $H$ is a subgroup of $G$, written $H \\le G$ ([[grp.foundations.subgroup]]). The integers and the integers modulo $n$ are written additively, with cosets $a + H$. Permutations compose from right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$, so $(1\\,3)(1\\,2) = (1\\,2\\,3)$ and $(1\\,2)(1\\,3) = (1\\,3\\,2)$.\n\n## Two cases first"
+    },
+    {
+      "first": 102,
+      "last": 103,
+      "text": "## Statements"
+    },
+    {
+      "first": 171,
+      "last": 172,
+      "text": "## Proofs"
+    },
+    {
+      "first": 353,
+      "last": 354,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 462,
+      "last": 463,
+      "text": "## Exercises"
+    },
+    {
+      "first": 986,
+      "last": 1050,
+      "text": "## Techniques in this lesson\n\n**[[tech.turn-coset-equality-into-membership]]: replace $aH = bH$ by $a^{-1} b \\in H$.** An equation between cosets becomes a statement about one element of $H$, which can be tested. Used here in the criterion [[grp.cosets.coset-equality]] itself, in Proof B of [[grp.cosets.left-right-bijection]], and in Exercises 3, 6, 8, 12 and 20. Where else: [[grp.cosets.quotient-group]], where multiplication of cosets is checked by it; [[grp.cosets.index]]; [[grp.actions.coset-action]].\n\n**[[tech.check-well-definedness]]: when a rule names its input by a representative, try two representatives.** Used here in Proof B of [[grp.cosets.left-right-bijection]], where the check succeeds, and in Exercise 9 and [[grp.cosets.false-gh-to-hg-well-defined]], where it fails. Where else: the multiplication of cosets in [[grp.cosets.quotient-group]]; the sign of a permutation ([[grp.permutations.sign]]); the induced map in [[grp.homs.first-isomorphism]].\n\n**[[tech.partition-and-compare-sizes]]: split a set into blocks of equal size and count the blocks.** Used here in Exercise 2, where $KH$ is split into left cosets of $H$, and in Exercise 19, where a double coset is split into left cosets and again into right cosets. The partition theorem [[grp.cosets.coset]] together with [[grp.cosets.cosets-same-size]] is the supply of blocks. Where else: [[grp.cosets.lagrange]]; [[grp.cosets.index-multiplicative]]; [[grp.cosets.product-formula]].\n\n**[[tech.fibres-are-cosets]]: the elements with a given image form a coset of the kernel.** Used here in [[grp.cosets.eg-matrices-of-fixed-determinant]] and in Exercise 16, for the solutions of $x^n = c$. Where else: [[grp.actions.orbit-stabiliser]], with a stabiliser in place of a kernel; [[grp.homs.first-isomorphism]].\n\n**[[tech.act-on-itself-by-translation]]: let a subgroup act on the group by multiplication.** Used here in [[grp.cosets.coset.proof-orbits-of-right-multiplication]]: multiplying on the left gives the right cosets as orbits, and multiplying on the right, with an inverse to make it a left action, gives the left cosets. Where else: Cayley's theorem ([[grp.permutations.cayley]]); the proof of [[grp.cosets.lagrange]] by a free action; Wielandt's proof of [[grp.sylow.existence]].\n\n**[[tech.search-the-small-groups-first]]: look for a witness in the smallest non-abelian group first.** Used here in Exercises 3 and 10, and behind every witness in the false statements, all of which live in $S_3$ or in $\\mathbb{Z}$. Where else: [[grp.zoo.counterexamples]]; [[grp.permutations.a4-no-subgroup-of-order-6]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used here in [[grp.cosets.false-translates-of-any-subset-partition]] and [[grp.cosets.false-translates-of-a-submonoid-partition]], where the subgroup is replaced by a set missing closure or inverses, and in Exercise 10, where finiteness is dropped. Where else: [[grp.actions.false-monoid-orbit-stabiliser]]; [[grp.cosets.lagrange]]; [[grp.actions.smallest-prime-index]].\n\n**[[tech.tabulate-and-guess]]: tabulate small cases, conjecture, prove.** Used here in Exercise 17. Where else: [[grp.foundations.totient-sum]]; [[grp.pgroups.counting-subgroups]].\n\n**A move not in the registry: translate by an element.** Multiplying a subset by one fixed element is a bijection of $G$, so it can be used to move a set to one that contains $e$, or to compare two sets of the same shape. Used here in [[grp.cosets.cosets-same-size.proof-translation-is-a-bijection]], in [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]] (translate $S$ by $s^{-1}$ to make it a subgroup), and in Exercises 12(a) and 13(c). It is proposed to the registry under the name \"translate by an element\"; until it is accepted it has no id to cite.\n\nExercises 1, 4, 5, 7, 11, 13, 14, 15 and 18 use none of the registered techniques. Each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The statements and the default proofs use only the axioms of a group and of a subgroup, the rule $(gh)^{-1} = h^{-1} g^{-1}$, and the fact that the classes of an equivalence relation partition a set ([[grp.order.equivalence-and-partition]]). Proof A of the partition shows exactly where each of the three subgroup conditions enters. Proof C, some examples and false statements, and some exercises also use the other items listed in `assumes`: actions and the partition into orbits (Proof C), the finite subgroup test (Exercise 10(c) and the false statement on submonoids), powers of commuting elements (Exercise 16), powers of a conjugate (the example of $D_4$ and Exercise 17), the subgroups of $D_4$ (Exercise 15), homomorphisms (the example of the determinant and Exercise 16), and a group of exponent $2$ being abelian (the remark on small groups in the false statement on $gH = Hg$).\n- **What uses it.** Lagrange's theorem ([[grp.cosets.lagrange]]) is the partition into cosets combined with the equal sizes of the cosets. The index ([[grp.cosets.index]]) is the number of left cosets, and the bijection [[grp.cosets.left-right-bijection]] makes it independent of the side. The product formula ([[grp.cosets.product-formula]]) counts the left cosets of one subgroup inside a product set, using the notation $X/H$ set up here. Normal subgroups ([[grp.cosets.normal-subgroup]]) are those for which the left and the right cosets agree, and quotient groups ([[grp.cosets.quotient-group]]) multiply cosets by representatives, which needs the check that fails in [[grp.cosets.false-same-coset-same-square]].\n- **What it specialises.** The partition into left cosets is the partition into orbits for the action $h \\cdot g = g h^{-1}$ of $H$ on $G$ ([[grp.actions.orbits-partition]]; Proof C).\n- **What it is the same idea as.** The criterion $aH = bH \\iff a^{-1} b \\in H$ is, when $H$ is the kernel of a homomorphism $f$, the statement that $f(a) = f(b)$ exactly when $a^{-1} b$ lies in the kernel. So the fibres of a homomorphism are cosets of its kernel ([[grp.homs.first-isomorphism]]; [[grp.cosets.eg-matrices-of-fixed-determinant]]; Exercise 16).\n- **What it is easily confused with.** A left coset with the right coset of the same representative ([[grp.cosets.false-left-coset-is-right-coset]]); the bijection $gH \\mapsto H g^{-1}$ with the rule $gH \\mapsto Hg$, which is not a map in general ([[grp.cosets.false-gh-to-hg-well-defined]]); a left transversal with a right transversal ([[grp.cosets.false-left-transversal-is-right-transversal]]); the product set $SS$ with the set of squares ([[grp.cosets.false-squares-are-the-product-set]]); translates of an arbitrary subset with cosets of a subgroup (the two hypothesis-dropping false statements).\n- No connection was looked for outside group theory beyond the geometric examples.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions and tried to break them. It examined every unit, so every unit is now marked `attacked`. It raised thirteen objections (1 error, 4 gap, 2 unclear, 6 nit). The writer re-derived each one; all thirteen were accepted and fixed, none is open, and no unit is disputed.\n\n1. [[x.grp.cosets.cosets.16]], error. Part (c) said that the step of (a) failing without commutativity is $(x_0^{-1} x)^n = x_0^{-n} x^n$; but here $c = e$, so $x_0 = e$ and that step reads $x^2 = x^2$. What fails is that $A[2]$ is a subgroup. *Fixed:* (c) now names the failing step as the proof that $A[n]$ is a subgroup, with $x = (1\\,2)$, $y = (1\\,3)$ and $(x y^{-1})^2 = (1\\,2\\,3) \\ne e$; it explains why the chain of equivalences still holds when $x_0 = e$, and gives a separate instance ($x_0 = (1\\,3\\,2)$, $x = (1\\,2)$) where the other step fails. The script asserts both computations.\n2. [[x.grp.cosets.cosets.16]], gap. (c) asks to show that $X$ is not a coset of any subgroup, and only left cosets were ruled out. *Fixed:* added the case $X = Kg$, which gives $X = Ke = K$; the script checks that $X$ is neither a left nor a right coset of any subgroup of $S_3$.\n3. [[x.grp.cosets.cosets.14]], unclear. (a) and (b) require $T \\cap U$ non-empty, while the solution of (c) needs $T \\cap U$ empty; a reader carrying the restriction over gets a different answer. *Fixed:* (c) now says \"including those with $T \\cap U$ empty\", and the solution adds that under the restriction $S = G$ would also qualify, since $GX = G$ for non-empty $X$. The script checks this in $S_3$ over all pairs of subsets.\n4. [[grp.cosets.cosets-characterised]] and [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], gap. The statement says \"the subgroup is $s^{-1}S$\" for any $s \\in S$, claiming uniqueness and independence of $s$, which the proof did not show. *Fixed:* the proof gains a paragraph: if $S = gK'$ then $s \\in gK'$, so $sK' = S = sK$ and $K' = s^{-1} S$; the same with another element $t$ gives independence of $s$, and the mirror image covers the right coset.\n5. [[x.grp.cosets.cosets.17]], gap. (c) asserted that the elements with $gH = Hg$ are the elements of the cosets found, testing only the representatives $r^k$. *Fixed:* added both directions: $g \\in r^k H = H r^k$ gives $gH = r^k H = H r^k = Hg$, and $gH = Hg$ makes $gH$ a right coset, hence one of those found.\n6. [[grp.cosets.transversal]], unclear. \"then\" made listing each coset once sound like a consequence of $e \\in T$. *Fixed:* reworded so that it is stated for every left transversal.\n7. Front matter, connection from [[grp.cosets.left-right-bijection]] to [[grp.cosets.false-gh-to-hg-well-defined]], unclear. What matters is dependence on the choice of representative, not on $g$. *Fixed:* the reason now says \"only when $Hg$ does not depend on which representative $g$ of $gH$ is used\".\n8. [[x.grp.cosets.cosets.13]], nit. Where else credited part (c) with carrying the partition into cosets to itself, citing [[grp.cosets.cosets-same-size]], which does not use it. *Fixed:* it now says that (c) makes translation preserve intersections, so disjoint cosets go to disjoint cosets, and with $a(gH) = (ag)H$ this shows that $x \\mapsto ax$ permutes $G/H$ ([[grp.actions.coset-action]]); the reference to [[grp.cosets.cosets-same-size]] is dropped.\n9. [[grp.cosets.eg-residue-classes]], nit. It opened with $n \\ge 1$ and ended with $n = 0$. *Fixed:* it now opens with $n \\ge 0$, uses division with remainder for $n \\ge 1$ only, and treats $n = 0$ separately.\n10. [[x.grp.cosets.cosets.16]], nit. (a) attributed $(y^{-1})^n = (y^n)^{-1}$ to commutativity, though it holds in every group. *Fixed:* reworded, with the reason.\n11. [[x.grp.cosets.cosets.19]], nit. The set $\\lbrace e, (1\\,3), (2\\,3) \\rbrace$ was said to be \"found in Exercise 7\", but it is not among the answers to 7(a)–(c). *Fixed:* the writer verified that the construction gives exactly the four sets counted in 7(d) ($2$ choices in $H$ times $2$ pairings of the other left and right cosets, each pair meeting in one element), and the text now says so. The script enumerates the construction for this instance and compares with the four sets of 7(d).\n12. [[grp.cosets.coset.proof-orbits-of-right-multiplication]] and [[grp.cosets.false-left-coset-is-right-coset]], nit. Proof C cites [[grp.actions.action]], and the remark on groups of order at most $5$ cites [[grp.foundations.exponent-two-abelian]], neither in `assumes`; the remark also rests on results of the next lesson. *Fixed:* both ids (anchors in `lessons/blueprint/clusters.yaml`) are added to `assumes` with reasons, and the remark now says that it is not proved here and rests on two results proved only in the next lesson. Proof C's Uses also lists [[grp.foundations.inverse-of-product]], which it uses.\n13. Connections, \"What the lesson uses\", nit. It claimed only the group and subgroup axioms, the inverse of a product and the partition by classes, though other items are used. *Fixed:* the bullet now confines that claim to the statements and default proofs, and lists where the other items of `assumes` are used.\n\n*Changed in substance:* [[x.grp.cosets.cosets.16]], [[x.grp.cosets.cosets.14]], [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], [[x.grp.cosets.cosets.17]], [[x.grp.cosets.cosets.19]], [[x.grp.cosets.cosets.13]], [[grp.cosets.false-left-coset-is-right-coset]], the front matter (`assumes`), and the Connections section. *Changed in wording only:* [[grp.cosets.transversal]], [[grp.cosets.eg-residue-classes]], [[grp.cosets.coset.proof-orbits-of-right-multiplication]] (its Uses line), and the reason of one connection in the front matter. No unit was added and no id changed.\n\n**Attack, round 2 (5 December 2026).** A second agent, given only the text, re-read the units changed in round 1: [[x.grp.cosets.cosets.13]], [[x.grp.cosets.cosets.14]], [[x.grp.cosets.cosets.16]], [[x.grp.cosets.cosets.17]], [[x.grp.cosets.cosets.19]], [[grp.cosets.cosets-characterised]] with [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], [[grp.cosets.false-left-coset-is-right-coset]], [[grp.cosets.transversal]], [[grp.cosets.eg-residue-classes]] and [[grp.cosets.coset.proof-orbits-of-right-multiplication]], together with the front matter `assumes` and the Connections section. All these units were already marked `attacked`. It raised three objections (1 gap, 1 unclear, 1 nit), numbered on from round 1. The writer re-derived each one; all three were accepted and fixed, none is open, and no unit is disputed.\n\n14. Front matter, connection from [[grp.cosets.left-right-bijection]] to [[grp.cosets.false-gh-to-hg-well-defined]], unclear. The reason ended \"and in $S_3$ it does\", but whether $Hg$ depends on the representative is decided by the subgroup, not by $S_3$ alone (for $H = A_3$, $\\lbrace e \\rbrace$ or $S_3$ it does not); and \"only when\" undersold \"exactly when\". *Fixed:* the reason now says the rule is a map exactly when $Hg$ does not depend on the representative, and that for $H = \\lbrace e, (1\\,2) \\rbrace$ in $S_3$ it does depend on it. In the same spirit the Connections section now calls the rule \"not a map in general\".\n15. [[grp.cosets.cosets-characterised]] and [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], gap. The summary claimed that the cosets of subgroups, which include right cosets, are exactly the subsets satisfying the condition, but the proof never showed that a right coset $Kg$ satisfies it; so \"every right coset is a left coset\" was not proved either. *Fixed:* part 2 of the statement is now an equivalence of three conditions: (i) a left coset of some subgroup, (ii) a right coset of some subgroup, (iii) $a b^{-1} c \\in S$ for all $a, b, c \\in S$, with the uniqueness of each subgroup stated. The proof adds the mirror computation $(k_1 g)(k_2 g)^{-1}(k_3 g) = (k_1 k_2^{-1} k_3) g \\in Kg$ for (ii) implies (iii), cites [[grp.foundations.inverse-of-product]] in both computations, and ends with a sentence drawing both conversions (left to right and right to left) from the cycle of implications. The summary sentence now states both conversions. The script checks part 2 on every non-empty subset of $S_3$ and of $D_4$ (the three conditions agree, and the subgroups are $s^{-1} S$ and $S s^{-1}$ and are unique); since the statement is general, the unit is not marked `script`.\n16. Front matter `assumes`, nit. The reason for [[grp.foundations.finite-subgroup-test]] named only Exercise 10(c), but [[grp.cosets.false-translates-of-a-submonoid-partition]] uses it twice; the reason for [[grp.foundations.conjugate-power]] named only Exercise 17, but [[grp.cosets.eg-cosets-in-d4]] uses $s r^k = r^{-k} s$ without citing it. *Fixed:* both reasons now list these uses; the $D_4$ example derives $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$ and cites [[grp.foundations.conjugate-power]]; the Connections section's list of where the items of `assumes` are used names the $D_4$ example too.\n\n*Changed in substance:* [[grp.cosets.cosets-characterised]] (part 2 is now a three-way equivalence that includes right cosets) and [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]] (the mirror computation and the closing sentence). *Changed in wording only:* [[grp.cosets.eg-cosets-in-d4]] (the reason and citation for $s r^k = r^{-k} s$, already asserted by the script), the front matter (the reason of one connection and of two entries of `assumes`), and the Connections section (two phrases). No unit was added and no id changed.\n\n**Script.** `checks/cosets.py` uses plain Python and composes permutations from right to left, as the lesson does. It asserts every concrete claim of the following units, and these are marked `script`: the pair [[grp.cosets.pair-residues-and-s3]] (the residue classes modulo $3$ on a window of integers, and every left and right coset of $\\lbrace e, (1\\,2) \\rbrace$ in $S_3$, with the inversion between them); the examples [[grp.cosets.eg-cosets-in-s3]] (the whole table) and [[grp.cosets.eg-cosets-in-d4]] (the model of $D_4$ by permutations, $s r = r^3 s$, and both families of cosets of $\\langle r \\rangle$ and of $\\lbrace e, s \\rbrace$); the witnesses of all seven false statements (the two about $\\mathbb{Z}$ on a finite window of integers); and the answers to Exercises 1, 2, 3, 5, 6, 7, 9, 10, 12 (the example in $S_3$), 14, 15, 16 and 20. Every permutation product written in the lesson is recomputed by the script.\n\nThe script also checks instances that do not earn the mark `script`, because the units claim more than the instances: the rule of Exercise 17 for $n = 3, \\dots, 12$; the count of Exercise 18 for every subgroup of $S_4$ and of $D_4$; and the construction of Exercise 19 for every subgroup of $S_4$, of $A_4$ and of $D_4$. The script also checks, for Exercise 19, every run of the construction for $\\lbrace e, (1\\,2) \\rbrace$ in $S_3$, and for Exercise 14(c), the remark on $S = G$ over all pairs of subsets of $S_3$. Since round 2 it also checks part 2 of [[grp.cosets.cosets-characterised]] on every non-empty subset of $S_3$ and of $D_4$, which likewise does not earn the mark. The statements, the proofs, the examples [[grp.cosets.eg-residue-classes]], [[grp.cosets.eg-geometric-cosets]], [[grp.cosets.eg-matrices-of-fixed-determinant]] and [[grp.cosets.eg-odd-integers]], and Exercises 4, 8, 11, 13, 17, 18 and 19 are not marked `script`; like every unit, they are marked `attacked`.\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments for coset partitions, translation, inversion and transversals, and the criterion that characterises cosets among subsets. SageMath reproduced the left and right cosets in $S_3$, $D_4$, $Q_8$ and $A_4$, the residue classes modulo 12, and the determinant fibres of $GL_2(\\mathbb F_3)$. The lesson's computation script also passed."
+    }
+  ],
+  "units": [
+    "grp.cosets.pair-residues-and-s3",
+    "grp.cosets.set-product",
+    "grp.cosets.set-product-laws",
+    "grp.cosets.coset",
+    "grp.cosets.coset-equality",
+    "grp.cosets.cosets-same-size",
+    "grp.cosets.coset-space",
+    "grp.cosets.left-right-bijection",
+    "grp.cosets.transversal",
+    "grp.cosets.cosets-characterised",
+    "grp.cosets.set-product-laws.proof-unwind-the-definitions",
+    "grp.cosets.coset.proof-equivalence-relation",
+    "grp.cosets.coset.proof-overlapping-cosets-coincide",
+    "grp.cosets.coset.proof-orbits-of-right-multiplication",
+    "grp.cosets.coset-equality.proof-absorb-into-h",
+    "grp.cosets.cosets-same-size.proof-translation-is-a-bijection",
+    "grp.cosets.left-right-bijection.proof-inversion-swaps-sides",
+    "grp.cosets.left-right-bijection.proof-check-representatives",
+    "grp.cosets.transversal.proof-one-representative-per-coset",
+    "grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup",
+    "grp.cosets.eg-residue-classes",
+    "grp.cosets.eg-cosets-in-s3",
+    "grp.cosets.eg-cosets-in-d4",
+    "grp.cosets.eg-geometric-cosets",
+    "grp.cosets.eg-matrices-of-fixed-determinant",
+    "grp.cosets.eg-odd-integers",
+    "grp.cosets.false-left-coset-is-right-coset",
+    "grp.cosets.false-gh-to-hg-well-defined",
+    "grp.cosets.false-left-transversal-is-right-transversal",
+    "grp.cosets.false-same-coset-same-square",
+    "grp.cosets.false-squares-are-the-product-set",
+    "grp.cosets.false-translates-of-any-subset-partition",
+    "grp.cosets.false-translates-of-a-submonoid-partition",
+    "x.grp.cosets.cosets.01",
+    "x.grp.cosets.cosets.02",
+    "x.grp.cosets.cosets.03",
+    "x.grp.cosets.cosets.04",
+    "x.grp.cosets.cosets.05",
+    "x.grp.cosets.cosets.06",
+    "x.grp.cosets.cosets.07",
+    "x.grp.cosets.cosets.08",
+    "x.grp.cosets.cosets.09",
+    "x.grp.cosets.cosets.10",
+    "x.grp.cosets.cosets.11",
+    "x.grp.cosets.cosets.12",
+    "x.grp.cosets.cosets.13",
+    "x.grp.cosets.cosets.14",
+    "x.grp.cosets.cosets.15",
+    "x.grp.cosets.cosets.16",
+    "x.grp.cosets.cosets.17",
+    "x.grp.cosets.cosets.18",
+    "x.grp.cosets.cosets.19",
+    "x.grp.cosets.cosets.20"
+  ]
+}

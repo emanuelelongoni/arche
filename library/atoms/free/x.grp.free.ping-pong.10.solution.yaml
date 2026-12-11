@@ -1,0 +1,34 @@
+id: x.grp.free.ping-pong.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Go through the proof of statement 1 of [[grp.free.ping-pong]] and mark where the sets are used. Step 1 (a word that begins and ends with a power of $x$ has a value $\underline{w}$ with $\underline{w} \cdot B \subseteq A$) uses only the inclusions. Step 2 used "non-empty and disjoint" to find a point $q \in B$ with $\underline{w} \cdot q \ne q$. Under the weaker hypothesis argue instead: if $\underline{w} = e$ then $B = \underline{w} \cdot B \subseteq A$, contrary to $B \not\subseteq A$. So $\underline{w} \ne e$ for these words. Step 3, the conjugation, uses nothing about the sets. A word that begins and ends with a power of $y$ becomes, after conjugation by $x$, one that begins and ends with a power of $x$; this too uses nothing about the sets. So no non-empty reduced word has value $e$, and $g, h$ are a free basis by [[grp.free.basis-criterion]].
+
+  (b) Take $A = B = \Omega$. Then the inclusions hold for all elements $g, h$ whatever, for example for $g = h = e$, or for two commuting elements. More generally any common fixed point $p$ of $g$ and $h$ gives $A = B = \lbrace p \rbrace$: for instance two rotations of the plane about the origin, which commute.
+
+  (c) No. Let $A \cap B = \lbrace p \rbrace$ and $A \ne B$. If $B \not\subseteq A$, part (a) applies. If $B \subseteq A$, then $B = A \cap B = \lbrace p \rbrace$, and $h \cdot A \subseteq B = \lbrace p \rbrace$ forces $A$ to have at most one point, since $h$ acts as an injective map; as $p \in A$, $A = \lbrace p \rbrace = B$, which was excluded. So in every case allowed the conclusion holds. Sets that touch in one point do no harm; what matters is that one set does not swallow the other.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 978
+  last: 999
+solves: x.grp.free.ping-pong.10
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]].'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]].'
+references:
+- grp.free.basis-criterion
+- grp.free.eg-every-free-basis-plays-ping-pong
+- grp.free.ping-pong
+- tech.ask-what-the-proof-used
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]].'
+  related_uses:
+  - The remark after [[grp.free.ping-pong]] that statement 3 needs no disjointness is found the same way.
+    For an example with overlap, start with the action of $F(x,y)$ on reduced words from [[grp.free.eg-every-free-basis-plays-ping-pong]],
+    adjoin a fixed point and include it in each of the two regions. The inclusions persist and the regions
+    meet in just that point.

@@ -1,0 +1,38 @@
+id: x.grp.products.semidirect-product.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $(k, 1)(k, 1) = (k - k,\ 0) = (0, 0)$ for every $k$, so every element with second coordinate $1$, in particular $(0, 1)$ and $(1, 1)$, has order $2$. Their product $(1, 1)(0, 1) = (1 - 0,\ 0) = (1, 0)$ generates $\widehat{N}$, and together with $(0, 1)$, which generates $\widehat{H}$, it generates all of $D_\infty$ by part 3 of [[grp.products.semidirect-structure]].
+
+  (b) Let $M$ be a normal subgroup other than $\lbrace (0, 0) \rbrace$.
+
+  *If $M$ meets $\widehat{N}$ in more than the identity*, then $M \cap \widehat{N}$ is a non-trivial subgroup of $\widehat{N} \cong \mathbb{Z}$, so it is $\lbrace (dk, 0) : k \in \mathbb{Z} \rbrace$ for some $d \ge 1$ ([[grp.foundations.subgroups-of-z]]). Every element $(k, j)$ lies in the coset $(r, j)(M \cap \widehat N)$ where $r$ is the remainder of $k$ modulo $d$, because $(r, j)(dq, 0) = (r + (-1)^j dq,\ j)$ and $q$ can be chosen to make this $(k, j)$. So $M \cap \widehat{N}$ has at most $2d$ left cosets, and $M$, which contains it, has finite index.
+
+  *Otherwise $M \cap \widehat{N}$ is trivial.* Then $M$ contains some $(a, 1)$. Conjugating by $(1, 0)$, whose inverse is $(-1, 0)$:
+
+  $$(1, 0)(a, 1)(-1, 0) = (1 + a, 1)(-1, 0) = (1 + a + 1,\ 1) = (a + 2,\ 1) ,$$
+
+  which is in $M$ because $M$ is normal. Then $(a + 2, 1)(a, 1) = (a + 2 - a,\ 0) = (2, 0)$ is in $M \cap \widehat{N}$ and is not the identity. This contradicts the case assumption, so this case does not occur. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 1054
+  last: 1082
+solves: x.grp.products.semidirect-product.20
+techniques: []
+references:
+- grp.foundations.subgroups-of-z
+- grp.free.infinite-dihedral-as-free-product
+- grp.products.semidirect-structure
+- grp.zoo.infinite-dihedral
+annotations:
+  packaging:
+  - Cases; the second by contradiction.
+  technique_note:
+  - None from the registry. Part (b) splits on whether $M$ meets the normal factor, and uses that subgroups
+    of $\mathbb{Z}$ are $d\mathbb{Z}$.
+  related_uses:
+  - '$D_\infty$ is also the free product of two groups of order $2$ ([[grp.free.infinite-dihedral-as-free-product]]),
+    and (a) exhibits the two free factors. For $d \ge 3$ the map $(k, j) \mapsto (k \bmod d,\ j)$ is a
+    surjective homomorphism from $D_\infty$ onto $C_d \rtimes_{-1} C_2 \cong D_d$ with kernel $\lbrace
+    (dk, 0) : k \in \mathbb{Z} \rbrace$, so every finite dihedral group is a quotient of $D_\infty$ ([[grp.zoo.infinite-dihedral]]).'

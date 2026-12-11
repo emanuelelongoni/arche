@@ -1,0 +1,24 @@
+id: x.grp.actions.class-equation.11
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  **Exercise 11.** Let $p$ be a prime, $G$ a group of order $p^n$, and $N$ a normal subgroup of $G$ with $N \ne \lbrace e \rbrace$. The lines below, in the right order, prove that $N$ contains a central element other than $e$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+  - **A.** Also $p$ divides $|N|$, because $|N|$ divides $p^n$ and $|N| > 1$. Together with the previous line, $p$ divides $|N| - s = |N \cap Z(G)|$.
+  - **B.** Each such orbit is a conjugacy class of $G$, so its size divides $p^n$; being greater than $1$, it is divisible by $p$. Hence $p$ divides $s$.
+  - **C.** Since $N$ is normal, $G$ acts on $N$ by conjugation, and the orbits are the conjugacy classes of $G$ that lie in $N$.
+  - **D.** Since $G$ has prime power order it is abelian, so $N \subseteq Z(G)$.
+  - **E.** Since $e \in N \cap Z(G)$, this number is at least $1$; being a multiple of $p$, it is at least $p$. So $N \cap Z(G)$ has an element other than $e$.
+  - **F.** The fixed points of that action are the elements of $N$ that commute with every element of $G$, that is the elements of $N \cap Z(G)$.
+  - **G.** Each such orbit is a subgroup of $N$, so its size divides $|N|$ by Lagrange's theorem.
+  - **H.** Sorting $N$ into orbits, with the fixed points first, gives $|N| = |N \cap Z(G)| + s$, where $s$ is the sum of the sizes of the orbits with more than one element.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 661
+  last: 687
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

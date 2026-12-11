@@ -1,0 +1,33 @@
+id: x.grp.order.modular-lattice.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Suppose $L$ is modular, and let $x, y, z \in L$. Put $x' = x \wedge z$; then $x' \le z$, and (M) for $x', y, z$ is the identity. Conversely, suppose the identity holds and let $x \le z$. Then $x \wedge z = x$, and the identity reads $x \vee (y \wedge z) = (x \vee y) \wedge z$, which is (M).
+
+  (b) In $L_1 \times L_2$ with the product order ([[grp.order.product-order]]), $(x_1, x_2)$ is a lower bound of $(y_1, y_2)$ and $(z_1, z_2)$ exactly when $x_1$ is a lower bound of $y_1, z_1$ and $x_2$ one of $y_2, z_2$; so the greatest lower bound is $(y_1 \wedge z_1, y_2 \wedge z_2)$, and dually for joins. Meets and joins are taken coordinate by coordinate, so each side of the identity in (a) is computed coordinate by coordinate, and the identity holds in the product because it holds in each factor.
+
+  Let $u, v, w \in M$ and choose $x, y, z \in L$ with $f(x) = u$, $f(y) = v$, $f(z) = w$. Applying $f$ to the identity for $x, y, z$, and using that $f$ preserves meets and joins, gives the identity for $u, v, w$.
+
+  (c) The distributive law (D) is already an identity for all $x, y, z$, with no condition $x \le z$, so the same two arguments apply to it directly.
+
+  The point of (a) is that it replaces a law with a hypothesis by an identity with none, and identities pass to products and homomorphic images; together with statement 2 of [[grp.order.modular-lattice]], modularity passes to sublattices, products, images and duals.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 879
+  last: 906
+solves: x.grp.order.modular-lattice.05
+techniques: []
+references:
+- grp.order.modular-lattice
+- grp.order.product-order
+- grp.order.sublattice-and-homomorphism
+- grp.products.direct-product
+annotations:
+  technique_note:
+  - None from the registry. Part (a) substitutes $x \wedge z$ for $x$; part (b) checks an identity coordinate
+    by coordinate and pushes it through a homomorphism.
+  related_uses:
+  - The same substitution turns any law "for all $x \le z$" into an identity; [[grp.order.sublattice-and-homomorphism]]
+    for what a lattice homomorphism preserves; in group theory the corresponding remark is that a law
+    such as $xy = yx$ passes to subgroups, products and quotients ([[grp.products.direct-product]]).

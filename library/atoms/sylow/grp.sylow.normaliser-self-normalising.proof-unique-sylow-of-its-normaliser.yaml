@@ -1,0 +1,41 @@
+id: grp.sylow.normaliser-self-normalising.proof-unique-sylow-of-its-normaliser
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the normaliser theorem ($P$ is the only Sylow subgroup of its normaliser).**
+
+  *Idea.* For (a): an element normalising $M = N_G(P)$ moves $P$ to a Sylow subgroup of $G$ inside $M$, and $P$ is the only one there. For (b): an element normalising $H$ moves $P$ to a Sylow subgroup of $H$; conjugate it back inside $H$ and land in $M \le H$.
+
+  *(a).* Let $g \in N_G(M)$. Then $gPg^{-1} \le gMg^{-1} = M$. By [[grp.sylow.first-facts]] (b), $gPg^{-1}$ is a Sylow $p$-subgroup of $G$. By part 4 of [[grp.sylow.normaliser-p-elements]], $P$ is the only Sylow $p$-subgroup of $G$ contained in $N_G(P) = M$. So $gPg^{-1} = P$ and $g \in M$. Hence $N_G(M) \le M$, and $M \le N_G(M)$ because every subgroup normalises itself.
+
+  *(b).* Let $M \le H \le G$ and $g \in N_G(H)$. Since $P \le M \le H$ and $|P| = p^n$, the subgroup $P$ has the full $p$-power order in $|H|$ (that power divides $|H|$, which divides $p^n m$), so $P \in \operatorname{Syl}_p(H)$ by [[grp.sylow.first-facts]] (c) in $H$. Also $gPg^{-1} \le gHg^{-1} = H$ and $|gPg^{-1}| = p^n$, so $gPg^{-1} \in \operatorname{Syl}_p(H)$ in the same way. By the conjugacy theorem in $H$ there is $h \in H$ with $gPg^{-1} = hPh^{-1}$. Then $h^{-1} g \in N_G(P) = M \le H$, so $g = h (h^{-1} g) \in H$. Hence $N_G(H) \le H$, and the reverse inclusion always holds.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 278
+  last: 290
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.sylow.normaliser-p-elements]] (part 4), [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]]
+    for the group $H$, [[grp.cosets.normaliser]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.normaliser-p-elements]] (part 4), [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]]
+    for the group $H$, [[grp.cosets.normaliser]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.normaliser-p-elements]] (part 4), [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]]
+    for the group $H$, [[grp.cosets.normaliser]].'
+- atom: grp.sylow.normaliser-p-elements
+  citation: '[[grp.sylow.normaliser-p-elements]] (part 4), [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]]
+    for the group $H$, [[grp.cosets.normaliser]].'
+legacy_target: grp.sylow.normaliser-self-normalising
+references:
+- grp.cosets.normaliser
+- grp.sylow.conjugacy
+- grp.sylow.first-facts
+- grp.sylow.normaliser-p-elements
+annotations:
+  uses_note:
+  - '[[grp.sylow.normaliser-p-elements]] (part 4), [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]]
+    for the group $H$, [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct, for each inclusion.

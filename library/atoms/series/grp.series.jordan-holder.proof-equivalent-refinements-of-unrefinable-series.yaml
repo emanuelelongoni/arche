@@ -1,0 +1,45 @@
+id: grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the Jordan–Hölder theorem: refine both series and count the repetitions.**
+
+  *Idea.* The refinement theorem gives two equivalent refinements. A composition series cannot be properly refined, so its refinement only repeats terms: it has the same non-trivial factors as the composition series, padded with trivial ones. Equivalent series have the same non-trivial factors.
+
+  Let $S$ be $G = G_0 > \cdots > G_n = 1$ and $T$ be $G = H_0 > \cdots > H_m = 1$, two composition series of $G$. By the Schreier refinement theorem ([[grp.series.schreier-refinement]]) there are subnormal series $S^\ast$ refining $S$ and $T^\ast$ refining $T$ that are equivalent; let $L$ be their common length.
+
+  *The factors of $S^\ast$.* $S^\ast$ is a subnormal refinement of $S$, and $S$ is a composition series, so $S$ has no proper subnormal refinement ([[grp.series.composition-iff-unrefinable]]). So $S^\ast$ is not a proper refinement: every term of $S^\ast$ is a term of $S$. By the definition of refinement ([[grp.series.refinement]]) there are positions $0 = j_0 < j_1 < \cdots < j_n = L$ with $G_i$ at position $j_i$ of $S^\ast$. Fix $i < n$ and look at the terms of $S^\ast$ at the positions from $j_i$ to $j_{i+1}$. They descend from $G_i$ to $G_{i+1}$, and each is a term of $S$ lying between $G_i$ and $G_{i+1}$. The terms of $S$ strictly decrease, so the only terms of $S$ between $G_i$ and $G_{i+1}$ are these two. So this stretch of $S^\ast$ reads $G_i, \dots, G_i, G_{i+1}, \dots, G_{i+1}$: exactly one of its steps has factor $G_i / G_{i+1}$, and all its other steps have trivial factors. Taking all $i$, the non-trivial factors of $S^\ast$ are $G_0/G_1, \dots, G_{n-1}/G_n$, each once, and the other $L - n$ factors are trivial. In the notation of [[grp.series.equivalence-ignores-trivial-factors]], $(S^\ast)^\circ = S$.
+
+  *The factors of $T^\ast$.* In the same way $(T^\ast)^\circ = T$: its non-trivial factors are the $m$ factors of $T$, and the other $L - m$ are trivial.
+
+  *Conclusion.* $S^\ast$ and $T^\ast$ are equivalent, so by part 2 of [[grp.series.equivalence-ignores-trivial-factors]], $(S^\ast)^\circ = S$ and $(T^\ast)^\circ = T$ are equivalent. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 268
+  last: 283
+cited_uses:
+- atom: grp.series.composition-iff-unrefinable
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]],
+    [[grp.series.equivalence-ignores-trivial-factors]].'
+- atom: grp.series.equivalence-ignores-trivial-factors
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]],
+    [[grp.series.equivalence-ignores-trivial-factors]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]],
+    [[grp.series.equivalence-ignores-trivial-factors]].'
+- atom: grp.series.schreier-refinement
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]],
+    [[grp.series.equivalence-ignores-trivial-factors]].'
+legacy_target: grp.series.jordan-holder
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.refinement
+- grp.series.schreier-refinement
+annotations:
+  uses_note:
+  - '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]],
+    [[grp.series.equivalence-ignores-trivial-factors]].'
+  packaging:
+  - Direct; no induction.

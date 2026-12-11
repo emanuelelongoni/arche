@@ -1,0 +1,19 @@
+id: grp.nilpotent.direct-product-of-sylows
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (normal Sylow subgroups multiply directly).** Let $G$ be a finite group, $p_1, \dots, p_k$ the distinct primes dividing $|G|$, and suppose that for each $i$ the group $G$ has a normal Sylow $p_i$-subgroup $P_i$. Then:
+
+  1. for $i \ne j$, every element of $P_i$ commutes with every element of $P_j$;
+  2. the multiplication map $\mu : P_1 \times \cdots \times P_k \to G$, $\mu(x_1, \dots, x_k) = x_1 \cdots x_k$, is an isomorphism of groups;
+  3. so $G$ is the internal direct product of $P_1, \dots, P_k$ ([[grp.products.internal-product-of-many]]): each $P_i$ is normal, $G = P_1 P_2 \cdots P_k$, and $(P_1 \cdots P_{i-1}) \cap P_i = \lbrace e \rbrace$ for $2 \le i \le k$.
+
+  Normality of every Sylow subgroup is needed: [[grp.nilpotent.false-one-normal-sylow]].
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 173
+  last: 181
+references:
+- grp.nilpotent.false-one-normal-sylow
+- grp.products.internal-product-of-many

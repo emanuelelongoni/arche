@@ -1,0 +1,21 @@
+id: x.grp.nilpotent.nilpotent-groups.10
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  **Exercise 10.** Let $G$ be nilpotent of class $c$ and let $N$ be a normal subgroup with $N \ne \lbrace e \rbrace$. Supply the missing step in this proof that $[N, G] \ne N$.
+
+  > Put $N_1 = N$ and $N_{k+1} = [N_k, G]$. Suppose $[N, G] = N$. Then $N_k = N$ for every $k \ge 1$, by induction: $N_{k+1} = [N_k, G] = [N, G] = N$.
+  > $\underline{\qquad\qquad}$
+  > Taking $k = c + 1$ gives $N = N_{c+1} \le \gamma_{c+1}(G) = \lbrace e \rbrace$, which contradicts $N \ne \lbrace e \rbrace$.
+
+  Then say which choice of $N$ turns the result into the statement that a non-trivial nilpotent group $G$ has $G' \ne G$.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 691
+  last: 714
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

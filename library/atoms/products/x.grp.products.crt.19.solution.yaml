@@ -1,0 +1,31 @@
+id: x.grp.products.crt.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** True. With [[grp.products.aut-of-coprime-product]], every subgroup of $G \times H$ is a product exactly when $|G|$ and $|H|$ are coprime.
+
+  Suppose a prime $p$ divides both $|G|$ and $|H|$. By Cauchy's theorem ([[grp.actions.cauchy]]) there are $g \in G$ and $h \in H$ of order $p$. Let $L = \langle (g, h) \rangle$; its order is $\operatorname{lcm}(p, p) = p$ ([[grp.products.order-in-product]]). If $L = A \times B$, then $A$ is the image of $L$ under the first projection, so $g \in A$ and $|A| \ge p$; likewise $|B| \ge p$; so $|L| = |A| \cdot |B| \ge p^2 > p$. This contradiction shows that $L$ is not a product, against the hypothesis. So no prime divides both orders. $\blacksquare$
+
+  For $G = H = C_2$ the subgroup $L$ is the diagonal of [[grp.products.eg-subgroups-of-c2-c3-and-c2-c2]].
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 942
+  last: 959
+solves: x.grp.products.crt.19
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.products.aut-of-coprime-product
+- grp.products.crt.proof-count-elements-of-order-p
+- grp.products.eg-subgroups-of-c2-c3-and-c2-c2
+- grp.products.false-subgroups-are-products
+- grp.products.goursat
+- grp.products.order-in-product
+annotations:
+  technique_note:
+  - None from the registry. A diagonal subgroup is built from two elements of the same prime order, which
+    Cauchy's theorem supplies.
+  related_uses:
+  - '[[grp.products.false-subgroups-are-products]]; [[grp.products.goursat]], whose data for $L$ is the
+    isomorphism $\langle g \rangle \to \langle h \rangle$, $g \mapsto h$; [[grp.products.crt.proof-count-elements-of-order-p]].'

@@ -1,0 +1,40 @@
+id: x.grp.abelian.free-abelian.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *Only if.* Let $v = v_1$ and $v_1, \dots, v_n$ a basis (it has $n$ elements by [[grp.abelian.rank-well-defined]]). Its matrix $M$, with $v$ as first column, has $\det M = \pm 1$ by [[grp.abelian.bases-and-unimodular-matrices]]. Expanding along the first column, $\det M = \sum_i a_i C_i$ with integer cofactors $C_i$. So every common divisor of the $a_i$ divides $\pm 1$.
+
+  *If.* Use three *row operations* on a vector $x \in \mathbb{Z}^n$: (i) add an integer multiple of one coordinate to another; (ii) swap two coordinates; (iii) change the sign of a coordinate. Each is $x \mapsto Ex$ for an integer matrix $E$ with $\det E = \pm 1$ (an identity matrix with one entry added off the diagonal, a permutation matrix, a diagonal matrix with one $-1$). Each changes the coordinates into integer combinations of the old ones and is undone by an operation of the same kind, so the gcd of the coordinates does not change.
+
+  Run Euclid's algorithm on the coordinates of $v$: while two coordinates are non-zero, write the larger in absolute value, $\beta$, as $q\alpha + r$ with $\alpha$ the smaller and $0 \le r < |\alpha|$, and subtract $q$ times the coordinate $\alpha$ from it. The sum of the absolute values of the coordinates goes down at each step, so the process stops with exactly one non-zero coordinate ($v \ne 0$ because its gcd is $1$). That coordinate is $\pm \gcd(a_1, \dots, a_n) = \pm 1$, since the gcd has not changed. A swap and possibly a sign change bring it to $e_1$. So $Ev = e_1$, where $E$ is the product of the matrices used, with $\det E = \pm 1$. Then $P = E^{-1}$ is an integer matrix (each factor has an inverse of the same kind) with $\det P = \pm 1$ and $Pe_1 = v$: the first column of $P$ is $v$. By [[grp.abelian.bases-and-unimodular-matrices]] the columns of $P$ form a basis of $\mathbb{Z}^n$, and $v$ is one of them. $\blacksquare$
+
+  *The example.* $\gcd(6, 10, 15) = 1$, so a basis exists. Euclid's algorithm runs $(6, 10, 15) \to (6, 4, 15) \to (2, 4, 15) \to (2, 0, 15) \to (2, 0, 1) \to (0, 0, 1)$, and inverting the product of these operations gives a basis. In three dimensions a shortcut is quicker. The determinant of the matrix with columns $v, u, w$ is $v \cdot (u \times w)$, where $u \times w = (u_2 w_3 - u_3 w_2,\ u_3 w_1 - u_1 w_3,\ u_1 w_2 - u_2 w_1)$. So it suffices to find $u, w$ with $6\alpha + 10\beta + 15\gamma = 1$ for $(\alpha, \beta, \gamma) = u \times w$. Take $(\alpha, \beta, \gamma) = (1, 1, -1)$, since $6 + 10 - 15 = 1$; then $u = (0, 1, 1)$ and $w = (1, 0, 1)$ give $u \times w = (1 \cdot 1 - 1 \cdot 0,\ 1 \cdot 1 - 0 \cdot 1,\ 0 \cdot 0 - 1 \cdot 1) = (1, 1, -1)$. So
+
+  $$(6, 10, 15), \quad (0, 1, 1), \quad (1, 0, 1)$$
+
+  has determinant $1$ and is a basis of $\mathbb{Z}^3$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 495
+  last: 518
+solves: x.grp.abelian.free-abelian.04
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.take-least-exponent-and-divide]] (Euclid''s algorithm, division by the smallest coordinate
+    until it is the only one).'
+references:
+- grp.abelian.aligned-bases
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations
+- grp.abelian.rank-well-defined
+- grp.abelian.smith-normal-form
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.take-least-exponent-and-divide]] (Euclid''s algorithm, division by the smallest coordinate
+    until it is the only one).'
+  related_uses:
+  - The same algorithm on the columns of a matrix is the "if" half of [[grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations]],
+    and with both rows and columns it produces [[grp.abelian.smith-normal-form]]. In the language of [[grp.abelian.aligned-bases]],
+    the vector $v$ with gcd $g$ is $g$ times a basis vector.

@@ -1,0 +1,25 @@
+id: x.grp.linear.projective-space.12
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  **Exercise 12.** The lines below, put in the right order, prove that every collineation of the Fano plane comes from a matrix in $GL_3(\mathbb{F}_2)$. It may be used that collineations form a group, that they carry non-collinear triples to non-collinear triples, and that the line through two points $x \ne y$ is $\lbrace x, y, x + y \rbrace$. Two lines do not belong. Give the order, and name the two lines that do not belong.
+
+  - **A.** Hence two collineations $\sigma, \tau$ that agree at $e_1, e_2, e_3$ are equal, since $\tau^{-1}\sigma$ fixes $e_1, e_2, e_3$.
+  - **B.** Since $a \ne b + c$, the points $a$ and $b + c$ lie on the line $\lbrace a, b + c, a + b + c \rbrace$, whose image under $\rho$ contains $a$ and $b + c$; so $\rho$ fixes $a + b + c$.
+  - **C.** Since $\rho$ fixes $a$, $b$ and $c$ and is linear, it fixes every sum of them.
+  - **D.** Let $\rho$ be a collineation fixing three non-collinear points $a, b, c$.
+  - **E.** The $168$ matrices of $GL_3(\mathbb{F}_2)$ act as $168$ different collineations; so every collineation comes from a matrix.
+  - **F.** The image under $\rho$ of the line $\lbrace a, b, a + b \rbrace$ is a line containing $a$ and $b$, hence the same line; so $\rho$ fixes $a + b$. In the same way it fixes $a + c$ and $b + c$.
+  - **G.** There are $7 \cdot 6 \cdot 5 = 210$ ordered triples of distinct points, so there are at most $210$ collineations.
+  - **H.** As $a, b, c$ are independent, the vectors $a, b, c, a + b, a + c, b + c, a + b + c$ are all seven points; so $\rho$ is the identity.
+  - **I.** A collineation carries $(e_1, e_2, e_3)$ to a non-collinear triple, and there are $7 \cdot 6 \cdot 4 = 168$ of those; so there are at most $168$ collineations.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 816
+  last: 843
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

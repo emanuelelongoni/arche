@@ -1,0 +1,31 @@
+id: x.grp.extensions.all-sylow-cyclic.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) Every element of $G$ is $g = a^i b^j$ for one pair $0 \le i < m$, $0 \le j < n$, and $g$ is central exactly when it commutes with the generators $a$ and $b$. First, $g a g^{-1} = a^i (b^j a b^{-j}) a^{-i} = a^{r^j}$, using that $\langle a \rangle$ is abelian; so $g$ commutes with $a$ exactly when $r^j \equiv 1 \pmod m$, that is when $k \mid j$. Second, $b g b^{-1} = (b a b^{-1})^i b^j = a^{ri} b^j$, which equals $a^i b^j$ exactly when $a^{i(r-1)} = e$, that is when $m \mid i(r - 1)$; since $\gcd(m, r - 1) = 1$, this means $m \mid i$, so $i = 0$. Hence $Z(G) = \lbrace b^j : k \mid j \rbrace = \langle b^k \rangle$. Since $k \mid n$ and $b$ has order $n$, $b^k$ has order $n/k$.
+
+  (b) $G' = \langle a \rangle$ by [[grp.extensions.z-group-converse]], and $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$ by the uniqueness of the normal form.
+
+  (c) Since $r^k \equiv 1 \pmod m$, the group $G(m, k, r)$ is defined. Let $f \colon G(m, n, r) \to G(m, k, r)$ send $(i, j)$ to $(i, \bar j)$, where $\bar j$ is $j$ modulo $k$; it is well defined since $k \mid n$. It is a homomorphism: $f((i, j)(i', j')) = (i + r^j i', \overline{j + j'})$, and $f(i, j) f(i', j') = (i + r^{\bar j} i', \bar j + \bar j')$, and $r^j \equiv r^{\bar j} \pmod m$ because $r^k \equiv 1$. It is onto, and its kernel is $\lbrace (0, j) : k \mid j \rbrace = \langle b^k \rangle = Z(G)$. By the first isomorphism theorem, $G/Z(G) \cong G(m, k, r)$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 590
+  last: 611
+solves: x.grp.extensions.all-sylow-cyclic.08
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]].'
+references:
+- grp.extensions.false-m-and-n-determine-the-group
+- grp.extensions.z-group-converse
+- grp.free.metacyclic-by-generators
+- grp.sylow.order-pq-relation
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]].'
+  related_uses:
+  - The false statement [[grp.extensions.false-m-and-n-determine-the-group]] tells two groups apart by
+    this formula. The formula $b^j a^i b^{-j} = a^{i r^j}$ used here is part 2 of [[grp.sylow.order-pq-relation]]
+    in the case of two primes; the general relations of a metacyclic group are [[grp.free.metacyclic-by-generators]].

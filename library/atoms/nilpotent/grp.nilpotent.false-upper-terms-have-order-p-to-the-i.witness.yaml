@@ -1,0 +1,17 @@
+id: grp.nilpotent.false-upper-terms-have-order-p-to-the-i.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $Q_8$: $Z_1 = \lbrace \pm 1 \rbrace$ has order $2$, but $Z_2 = Q_8$ has order $8$, not $4$. More simply, an abelian group of order $p^2$ has $Z_1$ of order $p^2$.
+
+  *Where the argument fails.* "At least $p$" was turned into "exactly $p$". The true statement is $\lvert Z_i \rvert \ge p^i$ up to the class ([[grp.nilpotent.p-groups-nilpotent]]), and the top step is always at least $p^2$ when $n \ge 2$ ([[grp.nilpotent.class-bound-for-p-groups]]). For $n \ge 3$, equality $\lvert Z_i \rvert = p^i$ for all $i \le n - 2$ characterises maximal class: a group of maximal class has it by Statement 1 of [[grp.nilpotent.maximal-class-series]]; conversely, if $\lvert Z_{n-2} \rvert = p^{n-2} < p^n$ then $Z_{n-2} \neq G$, so the class is at least $n - 1$, and the class bound gives at most $n - 1$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 493
+  last: 501
+refutes: grp.nilpotent.false-upper-terms-have-order-p-to-the-i
+references:
+- grp.nilpotent.class-bound-for-p-groups
+- grp.nilpotent.maximal-class-series
+- grp.nilpotent.p-groups-nilpotent

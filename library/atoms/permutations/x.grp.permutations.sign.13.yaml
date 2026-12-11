@@ -1,0 +1,24 @@
+id: x.grp.permutations.sign.13
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  **Exercise 13.** Some of the lines below, put in the right order, prove part 2 of the parity theorem. The proof may use the theorem that multiplying a permutation on the right by a transposition changes its number of cycles by exactly one, but no part of the parity theorem and nothing about the sign; it ends with the statement of part 2, and every line in it is needed. Two lines do not belong. Give the order, and say why each line left out does not belong.
+
+  - A. Hence $(-1)^{n - c(\pi_j)} = -(-1)^{n - c(\pi_{j-1})}$ for each $j \ge 1$.
+  - B. So any two factorisations of $\sigma$ into transpositions have lengths of the same parity.
+  - C. Let $\sigma = \tau_1 \cdots \tau_m$ with each $\tau_j$ a transposition, and put $\pi_0 = e$ and $\pi_j = \pi_{j-1}\tau_j$ for $1 \le j \le m$, so that $\pi_m = \sigma$.
+  - D. Since $\operatorname{sgn}$ is a homomorphism and sends every transposition to $-1$, $(-1)^m = \operatorname{sgn}(\sigma)$, which depends only on $\sigma$.
+  - E. Taking $j = m$ gives $(-1)^m = (-1)^{n - c(\sigma)}$, a number fixed by $\sigma$ alone.
+  - F. Multiplying a permutation on the right by a transposition changes its number of cycles by exactly one, so $c(\pi_j) = c(\pi_{j-1}) \pm 1$ for each $j \ge 1$.
+  - G. Since $c(\pi_0) = n$, induction on $j$ gives $(-1)^{n - c(\pi_j)} = (-1)^j$ for $0 \le j \le m$.
+  - H. The least number of transpositions with product $\sigma$ is $n - c(\sigma)$, so $m = n - c(\sigma)$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 837
+  last: 863
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

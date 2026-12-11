@@ -1,0 +1,29 @@
+id: x.grp.series.jordan-holder.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $S^\circ$ be $S$ with repeated terms deleted. It is a subnormal series without repeated terms, and two consecutive terms of $S^\circ$ are consecutive terms $G_k > G_{k+1}$ of $S$ ([[grp.series.equivalence-ignores-trivial-factors]], part 1). Suppose $S^\circ$ had a proper subnormal refinement. Then some subgroup $K$, not a term of $S^\circ$, is inserted between two consecutive terms $G_k > G_{k+1}$ of $S^\circ$, with the inserted chain from $G_k$ to $G_{k+1}$ subnormal. Insert the same chain between the same two terms of $S$, which are consecutive in $S$ too. The terms of $S$ are those of $S^\circ$, so $K$ is not a term of $S$, and this is a proper subnormal refinement of $S$, a contradiction. So $S^\circ$ has no repeated terms and no proper subnormal refinement, and it is a composition series by [[grp.series.composition-iff-unrefinable]].
+
+  (b) By part 1 of the lemma the factors of $S^\circ$ are the non-trivial factors of $S$; by (a) and [[grp.series.jordan-holder]] they are the composition factors of $G$.
+
+  (c) The length of $S$ is its number of non-trivial factors, $l(G)$ by (b), plus its number of trivial factors, which is $0$ exactly when $S$ has no repeated terms. If $S$ and $T$ are two such series, $S^\circ$ and $T^\circ$ are composition series, so equivalent; by parts 2 and 3 of the lemma, $S$ and $T$ are equivalent exactly when they have the same length.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 755
+  last: 776
+solves: x.grp.series.jordan-holder.12
+techniques: []
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.false-unrefinable-series-are-equivalent
+- grp.series.false-unrefinable-series-is-a-composition-series
+- grp.series.jordan-holder
+annotations:
+  technique_note:
+  - None from the registry. The solution transfers a refinement from $S^\circ$ to $S$ and then uses the
+    lemma on trivial factors.
+  related_uses:
+  - '[[grp.series.false-unrefinable-series-are-equivalent]]; [[grp.series.false-unrefinable-series-is-a-composition-series]],
+    from the lesson on composition series, is part (a) without the deletion.'

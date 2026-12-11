@@ -1,0 +1,66 @@
+id: grp.free.free-product-contains-free-group.proof-a-syllable-of-each-factor-survives
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on the two commutators: a term of each factor survives.**
+
+  *Idea.* Each of $u, v, u^{-1}, v^{-1}$ is a reduced sequence of four terms. When two of them are multiplied, the terms at the junction either stay apart, or merge into one term $g_i^{-1} g_j$ that is not $e$ because $g_1 \ne g_2$, at most after one pair $h^{-1} h$ has cancelled. In every case the last two terms of the right-hand factor are untouched, so the argument can be repeated.
+
+  Write the four elements as reduced sequences, with $i \in \lbrace 1, 2 \rbrace$, $w_1 = u$, $w_2 = v$:
+
+  $$w_i = [g_i,\ h,\ g_i^{-1},\ h^{-1}], \qquad w_i^{-1} = [h,\ g_i,\ h^{-1},\ g_i^{-1}] .$$
+
+  They are reduced: the terms are not $e$ and alternate between $G$ and $H$. Call $w_1, w_2$ the elements of *positive type* and $w_1^{-1}, w_2^{-1}$ those of *negative type*. A positive type begins in $G$ and ends in $H$; a negative type begins in $H$ and ends in $G$.
+
+  Let $y_1 y_2 \cdots y_n$ be a non-empty reduced word in two symbols, and let $c_1, \dots, c_n$ be the corresponding elements, each one of the four above, with $c_{r+1} \ne c_r^{-1}$ for all $r$. Let $N_r$ be the number of terms from $H$ in the reduced sequence $c_1 c_2 \cdots c_r$ (the product in $G \ast H$). We prove by induction on $r$:
+
+  > $(\mathrm{P}_r)$: the reduced sequence $c_1 \cdots c_r$ ends with the last two terms of $c_r$; and $N_r \ge r + 1$ if $c_r$ is of positive type, $N_r \ge r$ if $c_r$ is of negative type.
+
+  For $r = 1$ the sequence is $c_1$ itself, with two terms from $H$. Let $r \ge 2$ and assume $(\mathrm{P}_{r-1})$. Write the reduced sequence $c_1 \cdots c_{r-1}$ as $\sigma$ followed by the last two terms of $c_{r-1}$. By the uniqueness of the reduced form (statement 1 of [[grp.free.free-product-normal-form]]), $c_1 \cdots c_r$ is whatever reduced sequence the concatenation of that sequence with $c_r$ rewrites to. There are four cases.
+
+  *(i) $c_{r-1}$ and $c_r$ both of positive type.* The concatenation ends $\dots, g_i^{-1}, h^{-1}, g_j, h, g_j^{-1}, h^{-1}$. At the junction a term of $H$ meets a term of $G$, so the concatenation is already reduced. It ends with all four terms of $c_r$, and $N_r = N_{r-1} + 2 \ge r + 2$.
+
+  *(ii) Both of negative type.* The concatenation ends $\dots, h^{-1}, g_i^{-1}, h, g_j, h^{-1}, g_j^{-1}$; a term of $G$ meets a term of $H$, so it is reduced. It ends with the four terms of $c_r$, and $N_r = N_{r-1} + 2 \ge (r - 1) + 2 \ge r$.
+
+  *(iii) $c_{r-1} = w_i$ of positive type, $c_r = w_j^{-1}$ of negative type.* Since $c_r \ne c_{r-1}^{-1}$, $j \ne i$. The concatenation is
+
+  $$\sigma,\ g_i^{-1},\ h^{-1},\ h,\ g_j,\ h^{-1},\ g_j^{-1} .$$
+
+  Merging $h^{-1}$ and $h$ gives an identity letter, which is deleted; then $g_i^{-1}$ and $g_j$ are neighbours in $G$ and merge to $g_i^{-1} g_j$. This is not $e$, because $g_i \ne g_j$: here the hypothesis $g_1 \ne g_2$ is used. The result is
+
+  $$\sigma,\ g_i^{-1} g_j,\ h^{-1},\ g_j^{-1} .$$
+
+  It is reduced: $\sigma$ followed by $g_i^{-1}$ was reduced, so $\sigma$ is reduced and is empty or ends in $H$, and after it come non-identity terms from $G$, $H$, $G$. It ends with $h^{-1}, g_j^{-1}$, the last two terms of $c_r$. The term $h^{-1}$ of $c_{r-1}$ and the term $h$ of $c_r$ cancelled, and the term $h^{-1}$ of $c_r$ remains, so $N_r = N_{r-1} - 1 + 1 \ge (r - 1) + 1 = r$, using the stronger bound for the positive type $c_{r-1}$.
+
+  *(iv) $c_{r-1} = w_i^{-1}$ of negative type, $c_r = w_j$ of positive type.* Again $j \ne i$. The concatenation is $\sigma,\ h^{-1},\ g_i^{-1},\ g_j,\ h,\ g_j^{-1},\ h^{-1}$, and one merge gives
+
+  $$\sigma,\ h^{-1},\ g_i^{-1} g_j,\ h,\ g_j^{-1},\ h^{-1},$$
+
+  with $g_i^{-1} g_j \ne e$. It is reduced, since $\sigma$ followed by $h^{-1}$ was reduced and then terms from $G$, $H$, $G$, $H$ follow. It ends with the last two (indeed three) terms of $c_r$, and $N_r = N_{r-1} + 2 \ge r + 1$.
+
+  This proves $(\mathrm{P}_r)$ for all $r$. In particular $c_1 \cdots c_n$ has at least $n \ge 1$ terms, so it is not the identity of $G \ast H$. Applied to the two-letter word with $c_1 = u^{-1}$, $c_2 = v$ this gives $u^{-1} v \ne e$, so $u \ne v$; and by [[grp.free.basis-criterion]], $u$ and $v$ are a free basis of $\langle u, v \rangle$. For the last sentence of the theorem: if $G$ has at least three elements it has two different non-identity elements. $\blacksquare$
+
+
+  Which term survives can be read off from the cases: the $h$ in second place of a factor of positive type, and the $h^{-1}$ in third place of a factor of negative type, are never touched. No second proof is given. One could let $G \ast H$ act on its reduced sequences by left multiplication and take for the two sets the sequences that begin with $g_1, h$ or $h, g_1$, and those that begin with $g_2, h$ or $h, g_2$; checking the hypotheses of [[grp.free.ping-pong]] for all powers of $u$ and $v$ comes down to the same four cases, so it is the same idea in other packaging.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 483
+  last: 526
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.free-product-normal-form]] (statements 1 and 2), [[grp.free.basis-criterion]].'
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.free-product-normal-form]] (statements 1 and 2), [[grp.free.basis-criterion]].'
+legacy_target: grp.free.free-product-contains-free-group
+references:
+- grp.free.basis-criterion
+- grp.free.free-product-normal-form
+- grp.free.ping-pong
+- tech.induct-on-word-length
+annotations:
+  uses_note:
+  - '[[grp.free.free-product-normal-form]] (statements 1 and 2), [[grp.free.basis-criterion]].'
+  packaging:
+  - Induction on the number of factors, with a statement strengthened so that it can be carried along
+    ([[tech.induct-on-word-length]]).

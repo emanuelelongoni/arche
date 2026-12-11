@@ -1,0 +1,18 @@
+id: grp.extensions.schur-lemma
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Schur's lemma).** Let $V$ and $V'$ be irreducible representations of a group $G$ over a field $F$.
+
+  1. Every homomorphism of representations $T : V \to V'$ is either zero or an isomorphism. This holds for every group, every field and every dimension.
+  2. Suppose $F$ is algebraically closed and $V$ is finite-dimensional. Then every homomorphism of representations $T : V \to V$ is a scalar: $T = \lambda\,\mathrm{id}$ for some $\lambda \in F$.
+
+  In part 2 both extra hypotheses are needed: see [[grp.extensions.false-schur-scalar-over-any-field]] and [[grp.extensions.false-schur-scalar-in-infinite-dimension]]. In matrix terms part 2 says: if a matrix commutes with every $\rho(g)$ of an irreducible representation $\rho : G \to GL_n(F)$ over an algebraically closed field, it is a scalar matrix.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 174
+  last: 181
+references:
+- grp.extensions.false-schur-scalar-in-infinite-dimension
+- grp.extensions.false-schur-scalar-over-any-field

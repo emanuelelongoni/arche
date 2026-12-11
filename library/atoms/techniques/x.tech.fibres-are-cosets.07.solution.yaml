@@ -1,0 +1,28 @@
+id: x.tech.fibres-are-cosets.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "The elements that carry $x$ to $y$" is a fibre of the orbit map $g \mapsto g \cdot x$, so it is a coset of the stabiliser of $x$, whose order the data fix.
+
+  **Answer.** There is none.
+
+  Let $G$, of order $24$, act transitively on a set $X$ of $6$ points, and let $x, y \in X$. The orbit of $x$ is all of $X$, so $|G_x| = 24/6 = 4$ by [[grp.actions.orbit-stabiliser-finite-count]]. Since the action is transitive there is an $h$ with $h \cdot x = y$, and by the move the elements carrying $x$ to $y$ form the coset $h G_x$, which has $4$ elements. So the number is $4$ for every pair of points, never $3$. An action of this kind exists: $S_4$ acting on the six two-element subsets of $\lbrace 1, 2, 3, 4 \rbrace$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 354
+  last: 371
+solves: x.tech.fibres-are-cosets.07
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.transitive-orbit-stabiliser
+- grp.actions.transporter-is-coset
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.actions.transporter-is-coset]]; [[grp.actions.transitive-orbit-stabiliser]].'

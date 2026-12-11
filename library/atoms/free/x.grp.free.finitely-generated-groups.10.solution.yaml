@@ -1,0 +1,30 @@
+id: x.grp.free.finitely-generated-groups.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) The edge labelled $s$ from $v$ to $vs$ goes to the pair $gv$, $gvs = (gv)s$, and there is an edge labelled $s$ from $gv$ to $(gv)s$. The map $v \mapsto gv$ is a bijection with inverse $v \mapsto g^{-1}v$, which also carries labelled edges to labelled edges.
+
+  (b) In this Cayley graph every generator is its own inverse, so the neighbours of a vertex $v$ are exactly $v(1\,2)$ and $v(2\,3)$. The vertices $e$ and $(1\,2)$ are joined by an edge. Right multiplication by $g$ sends them to $g$ and $(1\,2) g$. Now $(1\,2) g = g \cdot g^{-1} (1\,2) g$, and $g^{-1}(1\,2)g = (g^{-1}(1)\ \ g^{-1}(2)) = (3\,1) = (1\,3)$. If $(1\,2)g$ were a neighbour of $g$, then $g(1\,3) = gs$ for some $s \in S$, so $(1\,3) \in S$, which is false. So the image of an edge is not an edge.
+
+  (c) Let $g = \alpha(e)$. We show $\alpha(v) = gv$ by induction on the word length $\ell_S(v)$. For $v = e$ it holds. Let $\ell_S(v) = r \ge 1$ and write $v = v'w$ with $\ell_S(v') = r - 1$ and $w = s$ or $w = s^{-1}$ for some $s \in S$; by induction $\alpha(v') = gv'$. If $w = s$, the edge labelled $s$ from $v'$ to $v's = v$ goes to an edge labelled $s$ from $\alpha(v')$ to $\alpha(v)$, so $\alpha(v) = \alpha(v') s = gv's = gv$. If $w = s^{-1}$, then $v' = vs$, and the edge labelled $s$ from $v$ to $vs = v'$ goes to an edge labelled $s$ from $\alpha(v)$ to $\alpha(v')$, so $\alpha(v') = \alpha(v)s$ and $\alpha(v) = \alpha(v')s^{-1} = gv's^{-1} = gv$. The argument never used that $\alpha$ is a bijection; it follows, since $v \mapsto \alpha(e)v$ is one. $\blacksquare$
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 732
+  last: 753
+solves: x.grp.free.finitely-generated-groups.10
+techniques:
+- atom: tech.induct-on-word-length
+  citation: '[[tech.induct-on-word-length]].'
+references:
+- grp.free.cayley-graph.proof-walks-spell-words
+- grp.free.free-group-acts-freely-on-its-tree
+- tech.induct-on-word-length
+annotations:
+  technique_note:
+  - '[[tech.induct-on-word-length]].'
+  related_uses:
+  - Part (c) says that $G$ is the full group of label-keeping symmetries of its Cayley graph. The same
+    induction, one letter at a time, shows that a walk ends at its start times the value of the word it
+    reads ([[grp.free.cayley-graph.proof-walks-spell-words]]). A free group acts in this way on its Cayley
+    graph for a free basis, which is a tree ([[grp.free.free-group-acts-freely-on-its-tree]]).

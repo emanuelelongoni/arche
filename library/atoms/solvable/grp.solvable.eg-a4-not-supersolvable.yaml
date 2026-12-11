@@ -1,0 +1,30 @@
+id: grp.solvable.eg-a4-not-supersolvable
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: $A_4$ is solvable and not supersolvable, and no group of smaller order fails to be supersolvable.**
+
+  $A_4$ is solvable: $A_4 > V_4 > 1$ is a normal series with factors $C_3$ and $V_4$, both abelian. It is not supersolvable, and this can be seen in four ways.
+
+  1. *From the definition.* The normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]). So a normal series of $A_4$ without repeated terms is $A_4 > 1$ or $A_4 > V_4 > 1$, and each has a factor that is not cyclic: $A_4$ itself, or $V_4$, in which every element other than $e$ has order $2$.
+  2. *By chief factors.* $V_4$ is the only minimal normal subgroup, and it has order $4$, not a prime ([[grp.solvable.supersolvable-chief-factors]]).
+  3. *By orders of subgroups.* $A_4$ has order $12$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), against [[grp.solvable.supersolvable-subgroups-of-every-order]].
+  4. *By maximal subgroups.* A subgroup $P$ of order $3$ is maximal: a subgroup strictly between $P$ and $A_4$ would have order $6$, and there is none. Its index is $4$, not a prime, against [[grp.solvable.supersolvable-maximal-subgroups-prime-index]]. The maximal subgroups of $A_4$ are $V_4$, of index $3$, and the four subgroups of order $3$.
+
+  The tower fails too: $3$ is the largest prime dividing $12$, and the Sylow $3$-subgroups are the four subgroups of order $3$, so none is normal.
+
+  *No group of order less than $12$ fails.* The orders $1, 2, 3, 4, 5, 7, 8, 9, 11$ are prime powers, and groups of prime power order are supersolvable ([[grp.solvable.p-groups-supersolvable]]). The orders $6$ and $10$ are $2p$ with $p$ an odd prime; a group of order $2p$ has a subgroup $P$ of order $p$ (Cauchy's theorem, [[grp.actions.cauchy]]) of index $2$, so normal ([[grp.cosets.index-two-normal]]), and $G > P > 1$ is a normal series with factors of orders $2$ and $p$. So $A_4$, of order $12$, is a smallest group that is not supersolvable. Exercise 7 shows that a group of order $12$ is supersolvable exactly when its Sylow $3$-subgroup is normal.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 457
+  last: 470
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.p-groups-supersolvable
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-maximal-subgroups-prime-index
+- grp.solvable.supersolvable-subgroups-of-every-order

@@ -1,0 +1,32 @@
+id: x.grp.foundations.coprime-orders.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (4). A cyclic group of order $mn$ has $\varphi(mn)$ generators ([[grp.foundations.generators-of-cyclic]]), which can be more than one. The claim is true exactly when $m = 1$ or $n = 1$.
+
+  Steps (1) to (3) are correct: (1) is [[grp.foundations.order-of-power]], (2) is [[grp.foundations.commuting-coprime-orders]], and (3) is part 2 of [[grp.foundations.order-of-cyclic-group]]. They show that $g^n g^m = g^{m+n}$ is a generator of $\langle g \rangle$. For $m = 4$, $n = 3$ it is $g^7$, which generates $\langle g \rangle$ and is not $g$.
+
+  *When the claim holds.* $g^{m+n} = g$ exactly when $mn$ divides $m + n - 1$. If $m = 1$ this reads "$n$ divides $n$", which is true, and then $g^n g^m = e \cdot g$; the same for $n = 1$. If $m, n \ge 2$ then $mn - (m + n - 1) = (m - 1)(n - 1) \ge 1$, so $0 < m + n - 1 < mn$ and $mn$ does not divide $m + n - 1$.
+
+  The correct factors are $g^{vn}$ and $g^{um}$ with $um + vn = 1$ ([[grp.foundations.coprime-factorisation]]): the powers $g^n$ and $g^m$ generate the right subgroups, and the factors of $g$ are other generators of those subgroups.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 695
+  last: 719
+solves: x.grp.foundations.coprime-orders.05
+techniques: []
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.coprime-factorisation
+- grp.foundations.false-cyclic-unique-generator
+- grp.foundations.false-same-order-same-power
+- grp.foundations.generators-of-cyclic
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+annotations:
+  technique_note:
+  - None from the registry. The solution checks each step against the smallest case with $m, n \ge 2$,
+    which is $m = 2$, $n = 3$ or the case $m = 4$, $n = 3$ of Exercise 2.
+  related_uses:
+  - Exercise 2(a); [[grp.foundations.false-cyclic-unique-generator]]; [[grp.foundations.false-same-order-same-power]].

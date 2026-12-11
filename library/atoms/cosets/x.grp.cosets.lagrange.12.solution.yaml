@@ -1,0 +1,38 @@
+id: x.grp.cosets.lagrange.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Since $\gcd(k, n) = 1$ there are integers $u$ and $v$ with $uk + vn = 1$. For every $x \in G$, $x^n = e$ ([[grp.cosets.order-of-element-divides]]), so
+
+  $$x = x^{uk + vn} = (x^k)^u (x^n)^v = (x^k)^u ,$$
+
+  using the laws of exponents for powers of the one element $x$ ([[grp.foundations.laws-of-exponents]]). So if $x^k = y^k$ then $x = (x^k)^u = (y^k)^u = y$: the map is injective. An injective map from the finite set $G$ to itself is surjective, so it is a bijection, and each $y \in G$ is $x^k$ for exactly one $x$. Nothing here needs $G$ to be abelian, although the map is not a homomorphism in general.
+
+  In $S_3$, $n = 6$ and $\gcd(5, 6) = 1$. Since $x^6 = e$, $x^5 = x^{-1}$, and inversion is a bijection of $S_3$ (it is its own inverse). With $k = 2$: each of the three transpositions squares to $e$, and so does $e$, so four elements have the same square and the map is not injective; it takes only the three values $e$, $(1\,2\,3)$, $(1\,3\,2)$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 570
+  last: 589
+solves: x.grp.cosets.lagrange.12
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.abelian.primary-decomposition
+- grp.cosets.order-of-element-divides
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.laws-of-exponents
+- grp.products.crt
+- tech.bezout-on-exponents
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - Writing $1 = uk + vn$ and raising to both sides is also how [[grp.foundations.commuting-coprime-orders]]
+    splits an element, and how [[grp.products.crt]] is proved. In an abelian group the map $x \mapsto
+    x^k$ is a homomorphism, and the exercise says its kernel is trivial when $k$ is coprime to the order;
+    this is used in [[grp.abelian.primary-decomposition]].

@@ -1,0 +1,35 @@
+id: grp.cosets.index-of-intersection.proof-inject-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on $[H : H \cap K]$.**
+
+  *Idea.* For two elements of $H$, being congruent modulo $K$ is the same as being congruent modulo $H \cap K$, because the element that measures the difference already lies in $H$.
+
+  Let $h, h' \in H$. By [[grp.cosets.coset-equality]], applied once in the group $H$ to its subgroup $H \cap K$ and once in $G$ to $K$,
+
+  $$h(H \cap K) = h'(H \cap K) \iff h^{-1} h' \in H \cap K \iff h^{-1} h' \in K \iff hK = h'K .$$
+
+  The middle step holds because $h^{-1} h'$ lies in $H$ in any case, so it lies in $H \cap K$ exactly when it lies in $K$. Read from left to right, the chain says that the value $hK$ does not depend on which element $h$ of the coset $h(H \cap K)$ is used to name it, so the rule $\varphi(h(H \cap K)) = hK$ is well defined. Read from right to left, it says that $\varphi$ is injective.
+
+  *The image.* Every $hK$ with $h \in H$ is contained in $HK$. Conversely, if a coset $gK$ is contained in $HK$, then $g = ge \in HK$, say $g = hk$, and $gK = hkK = hK$ is in the image. So the image is the set of left cosets of $K$ contained in $HK$.
+
+  *Statement 1* is the existence of the injection $\varphi$.
+
+  *Statement 2.* Let $[G:K] = n$ be finite. An injective map into a set of $n$ elements has a domain of at most $n$ elements, so $[H : H \cap K]$ is finite and at most $n$. An injective map between two finite sets of the same size is onto, and an injective map onto a finite set has a domain of the same size as that set; so $[H : H \cap K] = n$ exactly when $\varphi$ is onto. Finally, $\varphi$ is onto exactly when every left coset of $K$ is contained in $HK$, and since the left cosets of $K$ cover $G$, that happens exactly when $HK = G$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 178
+  last: 197
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.index-of-intersection
+references:
+- grp.cosets.coset-equality
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]].'
+  packaging:
+  - 'Direct: an explicit injection, then a count.'

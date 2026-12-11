@@ -1,0 +1,54 @@
+id: x.grp.classification.simple-groups-up-to-200.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  By [[grp.classification.eg-order-168-sylow-numbers]], $n_7 = 8$ and the normaliser of each Sylow $7$-subgroup has order $21$. Let $\Omega = \mathrm{Syl}_7(G)$, a set of $8$ subgroups, on which $G$ acts by conjugation. The kernel of the action is normal; it is not $G$, since the action is transitive on $8$ points ([[grp.sylow.conjugacy]]); so, $G$ being simple, the action is faithful.
+
+  *Step 1: a Sylow $7$-subgroup fixes only itself.* Let $P, Q \in \Omega$ with $P \le N_G(Q)$. The group $N_G(Q)$ has order $21$, and $21$ is forced at $7$, so $Q$ is its only subgroup of order $7$ and $P = Q$. So $P$ fixes the point $P$ and no other. The other $7$ points fall into orbits of $P$ of size $1$ or $7$, none of size $1$; so they form a single orbit. Hence $N_G(P)$, which contains $P$, is transitive on $\Omega \setminus \lbrace P \rbrace$, and the stabiliser in $N_G(P)$ of each $Q \ne P$ has order $21/7 = 3$ ([[grp.actions.orbit-stabiliser-finite-count]]).
+
+  *Step 2: each subgroup of order 3 of $N_G(P)$ fixes exactly two points.* The subgroups of order $3$ of $N_G(P)$ are its Sylow $3$-subgroups; they are conjugate in $N_G(P)$, and there are $1$ or $7$ of them. Count the pairs $(X, Q)$ with $X \le N_G(P)$ of order $3$, $Q \in \Omega \setminus \lbrace P \rbrace$, and $X$ fixing $Q$. Each $Q$ is fixed by exactly one such $X$, its stabiliser in $N_G(P)$, since any $X$ fixing $Q$ lies in that stabiliser and has the same order. So there are $7$ pairs. Conjugate subgroups $X$ and $hXh^{-1}$, with $h \in N_G(P)$, fix equally many points of $\Omega \setminus \lbrace P \rbrace$, because $h$ carries the points fixed by $X$ to those fixed by $hXh^{-1}$. So each $X$ fixes the same number $f$ of these points, and $7 = f \cdot n_3(N_G(P))$. If $n_3(N_G(P)) = 1$ then $f = 7$, and $X$ fixes all eight points, against faithfulness. So $n_3(N_G(P)) = 7$ and $f = 1$: each subgroup of order $3$ of $N_G(P)$ fixes $P$ and exactly one other point.
+
+  *Step 3: every subgroup of order 3 of $G$ lies in exactly two of the normalisers.* Let $X \le G$ have order $3$. It acts on the $8$ points of $\Omega$, and the number of points it fixes is congruent to $8$ modulo $3$ ([[grp.actions.fixed-point-congruence]]), so it fixes at least $2$ points. If $X$ fixes $P$ then $X \le N_G(P)$, and by Step 2 $X$ fixes exactly two points.
+
+  *Step 4: count.* Count the pairs $(X, P)$ with $X$ of order $3$, $P \in \Omega$ and $X \le N_G(P)$. By $P$: each of the $8$ normalisers has $7$ subgroups of order $3$, which gives $56$. By $X$: each subgroup of order $3$ of $G$ lies in exactly $2$ of the normalisers. So the number of subgroups of order $3$ is $56/2 = 28$.
+
+  In $\mathrm{PSL}_2(\mathbb{F}_7)$ the script finds $28$ subgroups of order $3$, each normalising exactly two of the eight Sylow $7$-subgroups.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 574
+  last: 597
+solves: x.grp.classification.simple-groups-up-to-200.10
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]], [[tech.count-fixed-points-mod-p]],
+    [[tech.count-two-ways]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]], [[tech.count-fixed-points-mod-p]],
+    [[tech.count-two-ways]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]], [[tech.count-fixed-points-mod-p]],
+    [[tech.count-two-ways]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]], [[tech.count-fixed-points-mod-p]],
+    [[tech.count-two-ways]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.classification.eg-order-168-sylow-numbers
+- grp.pgroups.centre-nontrivial
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+- tech.count-two-ways
+- tech.list-the-possible-kernels
+- x.grp.classification.simple-groups-up-to-200.12
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]], [[tech.count-fixed-points-mod-p]],
+    [[tech.count-two-ways]].'
+  related_uses:
+  - Counting pairs of subgroups in two ways also decides $n_3$ at order $240$ in [[x.grp.classification.simple-groups-up-to-200.12]];
+    the fixed points of a $p$-group modulo $p$ give the Sylow congruence itself ([[grp.sylow.counting]])
+    and the non-trivial centre of a $p$-group ([[grp.pgroups.centre-nontrivial]]).

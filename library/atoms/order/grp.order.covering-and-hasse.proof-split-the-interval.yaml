@@ -1,0 +1,30 @@
+id: grp.order.covering-and-hasse.proof-split-the-interval
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on covers: split the interval.**
+
+  *Idea.* If $x < y$ is not a cover, an element $z$ strictly between them gives two smaller intervals inside $[x, y]$, namely $[x, z]$ and $[z, y]$; join a sequence of covers across each.
+
+  Only the direction from $x \le y$ to a sequence of covers needs proof; the other is as in Proof A. We prove it by strong induction on the number of elements of the interval $[x, y]$, which is finite because $P$ is.
+
+  If $x = y$, take $k = 0$. If $x \lessdot y$, take $k = 1$. Otherwise $x < y$ and some $z$ has $x < z < y$. Then $[x, z] \subseteq [x, y]$ by transitivity, and $y \notin [x, z]$, since $y \le z$ together with $z < y$ would give $y = z$ by antisymmetry. So $[x, z]$ has fewer elements than $[x, y]$, and in the same way $x \notin [z, y]$, so $[z, y]$ has fewer elements than $[x, y]$. By the induction hypothesis there are sequences of covers from $x$ to $z$ and from $z$ to $y$. Put one after the other. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 297
+  last: 310
+cited_uses:
+- atom: grp.order.interval-and-down-set
+  citation: '[[grp.order.poset]], [[grp.order.interval-and-down-set]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]], [[grp.order.interval-and-down-set]].'
+legacy_target: grp.order.covering-and-hasse
+references:
+- grp.order.interval-and-down-set
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]], [[grp.order.interval-and-down-set]].'
+  packaging:
+  - Strong induction on the size of the interval.

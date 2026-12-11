@@ -1,0 +1,16 @@
+id: grp.zoo.false-odd-order-groups-are-abelian.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $C_7 \rtimes C_3$, of order $21$. In the model, $ab = f_{1,1} f_{2,0} = f_{2,1}$ is $x \mapsto 2x + 1$, while $ba = f_{2,0} f_{1,1} = f_{2,2}$ is $x \mapsto 2x + 2$. Exercise 5 asks for the smallest odd order of a non-abelian group.
+
+  *Where the argument fails.* Inversion is only one automorphism of a cyclic group. A non-trivial homomorphism from any group $H$ into $\mathrm{Aut}(N)$ gives a non-abelian semidirect product $N \rtimes H$, and $\mathrm{Aut}(C_7) \cong (\mathbb{Z}/7)^\times$ has order $6$ ([[grp.homs.aut-of-cyclic]]), so it contains the automorphism $x \mapsto 2x$ of odd order $3$. What is true of groups of odd order is much weaker and much harder: they are solvable ([[grp.solvable.feit-thompson]]), and $C_7 \rtimes C_3$ is.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 467
+  last: 475
+refutes: grp.zoo.false-odd-order-groups-are-abelian
+references:
+- grp.homs.aut-of-cyclic
+- grp.solvable.feit-thompson

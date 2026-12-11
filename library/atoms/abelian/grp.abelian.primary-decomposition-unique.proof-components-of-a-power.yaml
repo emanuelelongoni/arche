@@ -1,0 +1,40 @@
+id: grp.abelian.primary-decomposition-unique.proof-components-of-a-power
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of uniqueness: the components of a power.**
+
+  *Idea.* Take $a$ of $r$-power order and write it as a product of elements of the $B_j$. Killing $a$ by a power of $r$ kills each factor, and a factor whose order is a power of a different prime is then $e$.
+
+  The inclusion $B_j \subseteq A_{r_j}$ holds as in Proof A when $A$ is finite, and by hypothesis in the torsion form. For the reverse inclusion let $r$ be a prime and $a \in A_r$, of order $r^t$. Write $a = b_1 \cdots b_k$ with $b_j \in B_j$ (in the torsion form, all but finitely many $b_j$ are $e$, and the argument runs over those that are not). Raising to the power $r^t$ and using that $A$ is abelian,
+
+  $$e = a^{r^t} = b_1^{r^t} \cdots b_k^{r^t}, \qquad b_j^{r^t} \in B_j .$$
+
+  The identity is also $e \cdot e \cdots e$, and expressions are unique, so $b_j^{r^t} = e$ for every $j$. For $j$ with $r_j \ne r$, the order of $b_j$ divides $r^t$ and is a power of $r_j$, so it is $1$ and $b_j = e$. Hence if $r = r_j$ for some $j$ then $a = b_j \in B_j$, and if $r$ is none of the $r_j$ then $a = e$. So $A_{r_j} \subseteq B_j$, hence $B_j = A_{r_j}$; and $A_r = \lbrace e \rbrace$ for every prime $r$ outside $r_1, \dots, r_k$, while each $A_{r_j} = B_j$ is non-trivial. So the $r_j$ are exactly the primes $p$ with $A_p \ne \lbrace e \rbrace$. For finite $A$ these are exactly the primes dividing $|A|$. If $p$ divides $|A|$, part 2 of [[grp.abelian.primary-decomposition]] gives $|A_p| = p^f$, where $p^f$ is the exact power of $p$ dividing $|A|$ and $f \ge 1$, so $A_p \ne \lbrace e \rbrace$. If $p$ does not divide $|A|$, an element of $A_p$ has order $p^t$ dividing $|A|$ by Lagrange's theorem, so $t = 0$ and $A_p = \lbrace e \rbrace$ (this is part 2 of [[grp.abelian.primary-component]] with exponent $0$). This identifies the primes. $\blacksquare$
+
+
+  Proof A rests on the size statement and so on finiteness. Proof B uses only uniqueness of expressions, which is why it also covers torsion groups that are infinite. Both use the fact that $A_r$ is defined by a property of single elements; that is what fails for decompositions into cyclic subgroups ([[grp.abelian.false-cyclic-decomposition-unique]]).
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 303
+  last: 318
+cited_uses:
+- atom: grp.abelian.primary-decomposition
+  citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for
+    the primes of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for
+    the primes of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
+legacy_target: grp.abelian.primary-decomposition-unique
+references:
+- grp.abelian.false-cyclic-decomposition-unique
+- grp.abelian.primary-component
+- grp.abelian.primary-decomposition
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for the primes
+    of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
+  packaging:
+  - Direct, elementwise.

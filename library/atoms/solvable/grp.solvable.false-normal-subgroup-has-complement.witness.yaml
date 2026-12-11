@@ -1,0 +1,14 @@
+id: grp.solvable.false-normal-subgroup-has-complement.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, with $N = \lbrace 0, 2 \rbrace$. A complement would have order $2$ and meet $N$ only in $e$; but the only element of order $2$ in $C_4$ is $2 \in N$. A second witness is $Q_8$ with $N = Z(Q_8) = \lbrace \pm 1 \rbrace$: a complement would have order $4$, so would contain an element of order $2$, and the only element of order $2$ in $Q_8$ is $-1 \in N$. In both, the order and the index of $N$ are both even. $C_4$ is a smallest witness: a group of order at most $3$ has no normal subgroup other than $1$ and itself, and in $V_4$ every subgroup of order $2$ has a complement.
+
+  *Where the argument fails.* At the $m$-th root, Step 0 of Proof A. In $C_4$, $m = 2$, and doubling sends both elements of $N$ to $0$: the map $n \mapsto n^m$ is not onto. With the section $s(N) = 0$, $s(1 + N) = 1$, written additively, the factor set has $f(1+N, 1+N) = 1 + 1 - 0 = 2$, and $d(1 + N) = 2$ has no "half" in $N$ (Exercise 11). In Proof B, every $n \in N$ has $n^m = e$, so $N$ fixes every class of transversals instead of acting regularly.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 487
+  last: 495
+refutes: grp.solvable.false-normal-subgroup-has-complement
+references: []

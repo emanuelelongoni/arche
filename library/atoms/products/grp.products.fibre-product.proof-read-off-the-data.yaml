@@ -1,0 +1,39 @@
+id: grp.products.fibre-product.proof-read-off-the-data
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the proposition on fibre products.**
+
+  *Idea.* Compute the projections and the axis parts of $F = G \times_Q H$ directly; Goursat's lemma then gives the rest.
+
+  $F$ is a subgroup: $\alpha(e) = e = \beta(e)$, and if $\alpha(g) = \beta(h)$ and $\alpha(g') = \beta(h')$ then $\alpha(gg') = \alpha(g)\alpha(g') = \beta(h)\beta(h') = \beta(hh')$ and $\alpha(g^{-1}) = \alpha(g)^{-1} = \beta(h)^{-1} = \beta(h^{-1})$.
+
+  *Projections.* For $g \in G$, the element $\alpha(g)$ lies in $Q = \beta(H)$, so $\alpha(g) = \beta(h)$ for some $h$ and $(g, h) \in F$. So $p_1(F) = G$, and in the same way, using that $\alpha$ is surjective, $p_2(F) = H$.
+
+  *Axis parts.* $(g, e) \in F$ if and only if $\alpha(g) = \beta(e) = e$, that is $g \in \ker \alpha$. Likewise $(e, h) \in F$ if and only if $h \in \ker \beta$. Since $F$ is a subgroup containing $\ker \alpha \times 1$ and $1 \times \ker \beta$, it contains their product $\ker \alpha \times \ker \beta$.
+
+  *The Goursat map.* For $(g, h) \in F$, $\theta_F(g \ker \alpha) = h \ker \beta$ by part 1 of [[grp.products.goursat]]. Apply $\bar\beta$: $\bar\beta(h \ker \beta) = \beta(h) = \alpha(g) = \bar\alpha(g \ker \alpha)$. So $\bar\beta \circ \theta_F = \bar\alpha$ on every coset, and $\theta_F = \bar\beta^{-1} \circ \bar\alpha$.
+
+  *Order.* By part 4 of [[grp.products.goursat]], $|F| = |G| \cdot |\ker \beta|$, and $|\ker \beta| = |H|/|Q|$ by the first isomorphism theorem and Lagrange's theorem. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 284
+  last: 301
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.products.goursat
+  citation: '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.products.fibre-product
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.products.goursat
+annotations:
+  uses_note:
+  - '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

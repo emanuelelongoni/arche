@@ -1,0 +1,44 @@
+id: x.grp.extensions.burnside-normal-complement.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  *At most one.* If (i) holds, $G/K \cong V_4$ has a subgroup of index $2$, and its preimage in $G$ has index $2$ ([[grp.homs.correspondence]]); so (ii) fails.
+
+  *At least one.* Let $P$ be a Sylow $2$-subgroup, $N = N_G(P)$ and $C = C_G(P)$; $P$ is abelian, so $P \le C$. The group $N/C$ embeds in $\mathrm{Aut}(P)$ ([[grp.homs.n-over-c]]), which is $GL_2(\mathbb{F}_2)$, of order $6$ ([[grp.products.aut-of-elementary-abelian]]). Also $[N : C]$ divides $[N : P]$, which divides the odd number $[G : P]$. So $[N:C]$ is $1$ or $3$.
+
+  If $[N : C] = 1$, then $P \le Z(N)$, and Burnside's theorem gives a normal $2$-complement $K$, of odd order, with $G/K \cong P \cong V_4$: (i) holds.
+
+  If $[N : C] = 3$, choose $u \in N$ whose image in $N/C$ has order $3$, and let $\alpha$ be conjugation by $u$ on $P$, an automorphism of order $3$. It fixes $e$ and permutes the three involutions $a, b, c$ of $P$, where $ab = c$. It fixes none of them: if $\alpha(a) = a$, then either $\alpha(b) = b$, and then $\alpha(c) = \alpha(a)\alpha(b) = c$ and $\alpha$ is the identity; or $\alpha(b) = c$, and then $\alpha(c) = ac = b$, so $\alpha$ has order $2$. Either contradicts order $3$, and the same holds for $b$ and $c$. So $\alpha$ permutes $a, b, c$ in a $3$-cycle; renaming $b$ and $c$ if necessary, $u a u^{-1} = b$ and $u b u^{-1} = c$. Then
+
+  $$[a, u] = a\, u a^{-1} u^{-1} = a\, (u a u^{-1})^{-1} = a b^{-1} = ab = c, \qquad [b, u] = b\, c^{-1} = bc = a ,$$
+
+  so $a$ and $c$ lie in $G'$, and so does $b = ac$. Hence $P \le G'$. Now let $H$ be a subgroup of index $2$. It is normal and $G/H$ has order $2$, so it is abelian, and $G' \le H$; hence $P \le H$. But $|P| = 4$ is the full power of $2$ in $|G|$, while the largest power of $2$ dividing $|H| = |G|/2$ is $2$. This contradiction shows that (ii) holds.
+
+  *Examples.* (i): $D_6$, with $K = \langle r^2 \rangle$ and $D_6/K \cong V_4$ (Exercise 1); also $C_2 \times C_6$. (ii): $A_4$ and $A_5$, whose Sylow $2$-subgroups are Klein groups and which have no subgroup of index $2$; in both, $[N : C] = 3$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 709
+  last: 739
+solves: x.grp.extensions.burnside-normal-complement.13
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.write-generators-as-commutators]].'
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.write-generators-as-commutators]].'
+references:
+- grp.extensions.false-smallest-prime-abelian-sylow
+- grp.extensions.simple-group-order-restriction
+- grp.homs.correspondence
+- grp.homs.n-over-c
+- grp.permutations.a5-simple
+- grp.products.aut-of-elementary-abelian
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.write-generators-as-commutators]].'
+  related_uses:
+  - The same automorphism of order $3$ of $V_4$ is the obstruction in [[grp.extensions.false-smallest-prime-abelian-sylow]]
+    and in the last case of [[grp.extensions.simple-group-order-restriction]]. Writing generators as commutators
+    shows $A_5$ is perfect in [[grp.permutations.a5-simple]].

@@ -1,0 +1,88 @@
+# Proposals from the grp.free cluster to the orchestrating session.
+techniques:
+  - id: tech.strictly-increasing-union
+    name: Not finitely generated because it is a strictly increasing union
+    move: A group that is the union of a strictly increasing chain of subgroups is not finitely generated, since finitely many elements all lie in one member of the chain.
+    instances: [grp.free.fg-subgroup-not-fg.proof-dyadic-translations, grp.free.fg-chain-criterion.proof-generators-land-in-one-member, grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers]
+    near: [tech.iterate-until-the-chain-stabilises]
+  - id: tech.clear-denominators
+    name: Clear denominators
+    move: Finitely many fractions lie in (1/N)Z for a common denominator N, which is cyclic, so a finitely generated subgroup of Q is cyclic.
+    instances: [grp.free.q-not-finitely-generated.proof-common-denominator, grp.free.fg-subgroup-not-fg.proof-dyadic-translations]
+    near: [tech.strictly-increasing-union]
+  - id: tech.conjugate-to-a-power-and-collapse
+    name: Conjugate repeatedly and collapse
+    move: From b a b^-1 = a^t and b^n = e, conjugating n times gives a = a^(t^n), so the order of a divides t^n - 1 as well as any exponent already imposed on a.
+    instances: [grp.free.false-relation-exponent-is-the-order, grp.free.false-count-of-normal-forms-is-the-order, grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]
+    near: [tech.rewrite-to-a-normal-form]
+  - id: tech.cyclically-reduce-first
+    name: Cyclically reduce first
+    move: Before deciding a question about conjugacy, powers or roots in a free group, conjugate the element to a cyclically reduced word, where lengths of powers and products can be read off without cancellation.
+    instances: [grp.free.free-groups-torsion-free, grp.free.conjugacy-in-free-groups, grp.free.commuting-elements]
+    near: [tech.rewrite-to-a-normal-form]
+  - id: tech.diamond-lemma
+    name: Join two one-step rewrites
+    move: To show a terminating rewriting system has unique normal forms, show that any two single rewrites of a word can be continued to a common word (local confluence), then induct on the termination order.
+    instances: [grp.free.confluence-lemma, grp.free.reduced-words, grp.free.false-local-confluence-suffices]
+    near: [tech.rewrite-to-a-normal-form]
+  - id: tech.mutually-inverse-homs
+    name: Two homomorphisms that undo each other
+    move: To show two presented (or otherwise given) groups are isomorphic, define a homomorphism each way on generators, check the relations, and check that both composites fix every generator.
+    instances: [grp.free.dihedral-presentation, grp.free.homs-out-of-a-presentation, x.grp.free.von-dyck.14]
+    near: [tech.pin-down-a-map-by-generator-images]
+  - id: tech.count-cosets-of-a-subgroup
+    name: Count the cosets of a subgroup whose order is already bounded
+    move: In a group given by generators and relations, pick a subgroup H of bounded order, list right cosets H, H g_2, ..., H g_k, and use the relations to show that every generator carries each listed coset to a listed coset; then the list holds every coset and the order is at most k |H|.
+    instances: [grp.free.coset-count-bound, grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group, grp.free.polyhedral-presentations.proof-enumerate-cosets-of-a-cyclic-subgroup, x.grp.free.presentations-of-standard-groups.03]
+    near: [tech.rewrite-to-a-normal-form, tech.act-on-cosets]
+  - id: tech.sort-homomorphisms-by-image
+    name: Sort homomorphisms by their image and subtract
+    move: To count the homomorphisms from G onto H, count all homomorphisms from G into H and subtract those onto each proper subgroup, by induction on the order of the image; equal counts of all homomorphisms then give equal counts of surjective ones.
+    instances: [x.grp.free.tietze.17, grp.free.homs-from-a-free-group, grp.free.counting-finite-index-subgroups]
+    near: [tech.count-two-ways, tech.pin-down-a-map-by-generator-images]
+  - id: tech.universal-property-uniqueness
+    name: Identify a group by its universal property
+    move: To show that a group is the free product, free group, product or quotient one expects, check that it has the universal property; two groups with the same universal property are isomorphic by exactly one isomorphism compatible with the canonical maps, because the two induced maps compose to maps that the identity also satisfies.
+    instances: [grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity, grp.free.free-product-presentation.proof-check-the-universal-property-of-the-union, grp.free.free-group-unique.proof-two-extensions-compose-to-the-identity, x.grp.free.free-products.04, x.grp.free.free-products.12]
+    near: [tech.mutually-inverse-homs, tech.extend-from-a-free-basis]
+  - id: tech.retract-onto-a-factor
+    name: Retract onto a factor
+    move: To show that a piece embeds in a larger group and to compute modulo the rest, build a homomorphism from the larger group back onto the piece that is the identity on it; injectivity of the inclusion, trivial intersection with what the map kills, and the kernel as a normal closure all follow.
+    instances: [grp.free.free-product-factors-embed.proof-retract-onto-a-factor, x.grp.free.free-products.10, grp.free.maps-between-free-groups]
+    near: [tech.split-with-a-section, tech.project-onto-a-factor]
+  - id: tech.conjugate-to-a-convenient-form
+    name: Conjugate to a convenient form
+    move: An element is the identity exactly when each of its conjugates is; so before testing a word, conjugate it by a short element chosen so that the word begins and ends in the block (or the factor) for which the argument at hand works.
+    instances: [grp.free.ping-pong.proof-follow-a-point-through-the-word, grp.free.ping-pong-for-free-products.proof-conjugate-to-start-and-end-in-the-larger-group, x.grp.free.ping-pong.06, x.grp.free.reduced-words.16]
+    near: [tech.cyclically-reduce-first, tech.play-ping-pong]
+  - id: tech.reduce-mod-p
+    name: Clear denominators and reduce modulo a prime
+    move: To show that a product of matrices with a common denominator d is not the identity, multiply each factor by d and show that the integer product has an entry not divisible by a prime p dividing d; modulo p the factors often have rank one, and the product is then a product of numbers times one fixed matrix.
+    instances: [grp.free.free-subgroup-of-so3.proof-reduce-mod-3, x.grp.free.ping-pong.17]
+    near: [tech.do-linear-algebra-over-fp, tech.detect-in-a-concrete-model]
+  - id: tech.walk-in-a-tree
+    name: Draw the product as a walk in a tree
+    move: To show that a product of group elements is not the identity, turn it into a walk in a tree that never turns straight back; such a walk never returns to its starting vertex, so the product moves a vertex and is not the identity.
+    instances: [grp.free.free-action-implies-free.proof-tile-the-tree-by-translates, grp.free.walks-in-a-tree, x.grp.free.nielsen-schreier.17, x.grp.free.nielsen-schreier.20, grp.free.reduced-words.proof-walk-in-the-tree, grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree]
+    near: [tech.play-ping-pong, tech.induct-on-word-length, tech.let-the-group-act]
+  - id: tech.fold-a-labelled-graph
+    name: Fold a labelled graph
+    move: To compute with a finitely generated subgroup of a free group, draw one loop for each generator at a base vertex and identify two edges whenever they have the same label and the same start or the same end, until none are left; in the folded graph reading a word is deterministic, and a reduced word lies in the subgroup exactly when it is read along a closed walk at the base.
+    instances: [grp.free.folding.proof-map-to-the-coset-graph, grp.free.folding.proof-lift-walks-through-a-fold, grp.free.eg-folding-two-loops, x.grp.free.schreier-index-formula.07, x.grp.free.schreier-index-formula.08, x.grp.free.schreier-index-formula.09]
+    near: [tech.rewrite-along-a-transversal, tech.walk-in-a-tree, tech.diamond-lemma]
+  - id: tech.count-edges-and-vertices
+    name: Count edges and vertices of a graph for the rank
+    move: To find the rank of a subgroup of a free group from a finite connected folded graph, choose a spanning tree; it uses one edge for each vertex other than the base, and each remaining edge gives one basis element, so the rank is edges minus vertices plus one.
+    instances: [grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph, grp.free.intersection-of-fg-subgroups.proof-fibre-product-of-core-graphs, x.grp.free.schreier-index-formula.07, x.grp.free.schreier-index-formula.09, x.grp.free.schreier-index-formula.16]
+    near: [tech.rewrite-along-a-transversal, tech.count-two-ways, tech.fold-a-labelled-graph]
+  - id: tech.extend-a-partial-permutation
+    name: Extend a partial permutation
+    move: An injective map from a subset of a finite set into the set extends to a permutation of the whole set, because the points where it is not defined and the points that are not values are equal in number and can be matched; use this to complete a finite partial action of a free group to an action, one generator at a time.
+    instances: [grp.free.finite-index-completion.proof-extend-partial-permutations, grp.free.eg-completing-a-core, x.grp.free.schreier-index-formula.14]
+    near: [tech.build-a-set-to-act-on, tech.extend-from-a-free-basis, tech.partition-and-compare-sizes]
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests:
+  - what: "The blueprint grp.free.yaml lists technique ids that are not in lessons/techniques/registry.yaml (for example tech.ascending-union, tech.schreier-transversal, tech.count-homs-to-a-finite-group, tech.zorns-lemma, tech.clear-denominators). Lessons use registry ids instead; the moves without a registry entry are proposed under techniques above."
+notes: []

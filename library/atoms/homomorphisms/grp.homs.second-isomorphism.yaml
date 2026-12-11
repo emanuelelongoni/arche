@@ -1,0 +1,23 @@
+id: grp.homs.second-isomorphism
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the second isomorphism theorem).** Let $H \le G$ and $N \trianglelefteq G$. Then:
+
+  1. $HN = NH$, and it is a subgroup of $G$; it is the smallest subgroup of $G$ containing both $H$ and $N$.
+  2. $N \trianglelefteq HN$.
+  3. $H \cap N \trianglelefteq H$.
+  4. The rule $\varphi\big(h(H \cap N)\big) = hN$ defines a map $\varphi : H/(H \cap N) \to HN/N$, and $\varphi$ is an isomorphism:
+
+  $$\frac{HN}{N} \cong \frac{H}{H \cap N} .$$
+
+  5. Parts 1 to 4 remain true when $N$ is only assumed to be a subgroup of $G$ normalised by $H$, that is $hNh^{-1} = N$ for every $h \in H$ (equivalently, $H \le N_G(N)$).
+
+  Part 2 is what makes $HN/N$ a group, and part 3 what makes $H/(H \cap N)$ a group. Of the normality of $N$ in $G$, Proof B below uses only that conjugation by each element of $H$ maps $N$ onto itself, which is why part 5 holds. Proof A forms $G/N$, so it needs $N \trianglelefteq G$; it reaches part 5 by working inside the normaliser $N_G(N)$, in which $N$ is normal. Without the hypothesis that $H$ normalises $N$, the set $HN$ need not be a subgroup ([[grp.homs.false-product-of-subgroups-is-subgroup]]).
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 147
+  last: 160
+references:
+- grp.homs.false-product-of-subgroups-is-subgroup

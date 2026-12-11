@@ -1,0 +1,20 @@
+id: grp.cosets.false-same-index-isomorphic.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $D_4$, the eight symmetries of a square with corners $1, 2, 3, 4$ anticlockwise, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$. The rotations $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$ and the set $\lbrace e, r^2, s, r^2 s \rbrace = \lbrace e, (1\,3)(2\,4), (2\,4), (1\,3) \rbrace$ are both subgroups of index $2$. The first has an element of order $4$; every element of the second has order at most $2$. An isomorphism keeps the order of each element, so they are not isomorphic.
+
+  *No group of order less than $8$ is a witness.* The groups of order less than $8$ are the cyclic groups $C_1, \dots, C_7$, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]], from the cluster on classification, not assumed here). In a cyclic group there is one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]). In $V_4$ and $S_3$, two subgroups of the same index have the same order, which is $1$, a prime, or the order of the whole group; subgroups of prime order are cyclic ([[grp.cosets.prime-order-cyclic]]), hence isomorphic, and $S_3$ has only one subgroup of order $3$. The script checks this for each of the nine groups.
+
+  *Where the argument fails.* Equal index gives equal order (in a finite group), and equal order does not give isomorphic groups ([[grp.foundations.false-same-order-isomorphic]]).
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 283
+  last: 293
+refutes: grp.cosets.false-same-index-isomorphic
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.prime-order-cyclic
+- grp.foundations.false-same-order-isomorphic
+- grp.foundations.subgroups-of-cyclic

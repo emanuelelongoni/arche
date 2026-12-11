@@ -1,0 +1,30 @@
+id: tech.use-the-smallest-prime-divisor.eg-order-pqr
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Groups of order $pqr$.** *Serves* [[grp.sylow.order-pqr]] and [[grp.sylow.order-pq]].
+
+  Let $p < q < r$ be primes and $|G| = pqr$. Counting elements shows that some Sylow subgroup of $G$ is normal ([[grp.sylow.order-pqr]], by [[tech.count-elements-until-no-room]]); take that as known. *Then the Sylow $r$-subgroup is normal, and $G$ has a normal subgroup of order $qr$.* The move does all the rest, three times; counting would do each of the three steps as well, as the paragraph "Counting would do as well" below says.
+
+  Let $S$ be a normal Sylow subgroup, of prime order $s$. The quotient $G/S$ has order the product of the other two primes, say $u < v$. By Cauchy's theorem $G/S$ has a subgroup of order $v$; its index is $u$, the smallest prime dividing $|G/S|$, so it is normal (use 1). Its preimage $M$ is normal in $G$ of order $sv$. The prime $r$ divides $sv$: either $s = r$, or $r$ is one of $u < v$ and then $v = r$. Write $|M| = r t$ with $t < r$.
+
+  In $M$, a Sylow $r$-subgroup $R$ has index $t$, the smallest prime dividing $|M|$, so $R \trianglelefteq M$ (use 1 again), and $R$ is then the only subgroup of $M$ of order $r$ ([[grp.sylow.normal-iff-unique]]). For $g \in G$, the conjugate $gRg^{-1}$ lies in $gMg^{-1} = M$ and has order $r$, so it is $R$. Hence $R \trianglelefteq G$ ([[tech.pass-through-a-characteristic-subgroup]]).
+
+  Finally $G/R$ has order $pq$; a subgroup of order $q$ in it has index $p$, the smallest prime, so it is normal (use 1 a third time), and its preimage is a normal subgroup of $G$ of order $qr$. The last step alone is the first half of the classification of groups of order $pq$ ([[grp.sylow.order-pq-structure]]).
+
+  *Counting would do as well.* Each of the three uses is to a subgroup of order the larger prime in a group whose order is a product of two primes, and such a subgroup is a Sylow subgroup. In $G/S$ the number $n_v$ of subgroups of order $v$ divides $u < v$ and is $1 \bmod v$; in $M$, $n_r$ divides $t < r$ and is $1 \bmod r$; in $G/R$, $n_q$ divides $p < q$ and is $1 \bmod q$. Each count is $1$ ([[tech.narrow-the-sylow-count]]). So in this instance the move is one of two equal routes. It is the short route where the subgroup of index $p$ is not a Sylow subgroup, as in Problem 1, where a subgroup of order $35$ in a group of order $105$ is shown to be the only one. Counting reaches Problem 1 too, but only by a detour that first proves $n_5 = n_7 = 1$. Sylow's theorems allow $n_7 \in \lbrace 1, 15 \rbrace$ and $n_5 \in \lbrace 1, 21 \rbrace$, and both large values together would need $15 \cdot 6 + 21 \cdot 4 = 174 > 105$ elements. If $n_7 = 15$ then $n_5 = 1$, the product of the normal Sylow $5$-subgroup $P_5$ with a Sylow $7$-subgroup $P_7$ is a subgroup of order $35$, and it normalises $P_7$, because in a group of order $35$ the number of subgroups of order $7$ divides $5$ and is $1 \bmod 7$, so it is $1$. Then $|N_G(P_7)| \ge 35$ and $n_7 = [G : N_G(P_7)] \le 105/35 = 3$, a contradiction. The same argument with $5$ and $7$ exchanged gives $n_5 = 1$. A subgroup of order $35$ contains a subgroup of order $5$ and one of order $7$, which are then $P_5$ and $P_7$, so it equals $P_5 P_7$.
+
+  For instance, among the groups of order $30$, in $C_{30}$, $D_{15}$, $C_3 \times D_5$ and $C_5 \times S_3$ the subgroup of order $5$ is normal and there is a normal subgroup of order $15$; among the groups of order $105$, in $C_{105}$ and $C_5 \times F_{21}$ the subgroup of order $7$ is normal and there is a normal subgroup of order $35$. In $C_5 \times F_{21}$ the subgroups of order $3$ are not normal (there are $7$), so the Sylow $r$-subgroup and the subgroup of order $qr$ are the right things to ask for.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 151
+  last: 165
+references:
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- grp.sylow.order-pq-structure
+- grp.sylow.order-pqr
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup

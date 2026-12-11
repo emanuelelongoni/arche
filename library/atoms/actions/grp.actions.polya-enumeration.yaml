@@ -1,0 +1,16 @@
+id: grp.actions.polya-enumeration
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (Pólya enumeration).** Let a finite group $G$ act on a finite set $X$ with $n$ points, and let the colours be $1, \dots, k$. Attach to colour $j$ a variable $y_j$, and to a colouring $f$ the monomial $w(f) = \prod_{x \in X} y_{f(x)}$, which records how often each colour is used. Colourings in one orbit have the same monomial. Then
+
+  $$\sum_{\text{orbits } O} w(O) = Z(G, X)\big|_{a_i = p_i}, \qquad p_i = y_1^i + y_2^i + \cdots + y_k^i ,$$
+
+  where $w(O)$ is the monomial of any colouring in $O$. So the number of orbits of colourings that use colour $j$ exactly $m_j$ times, for each $j$, is the coefficient of $y_1^{m_1} \cdots y_k^{m_k}$ in $Z(G, X)$ with each $a_i$ replaced by $p_i$. Putting every $y_j = 1$ recovers part 2 of [[grp.actions.colouring-count]].
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 167
+  last: 173
+references:
+- grp.actions.colouring-count

@@ -1,0 +1,31 @@
+id: x.tech.lift-from-a-quotient.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The subgroups asked for contain a normal subgroup whose quotient is a group whose subgroups are known: the cue exactly.
+
+  **Answer.** Ten: one of order $5$, five of order $10$, three of order $20$, one of order $40$. Six are normal.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]) the subgroups of $G$ containing $N$ match the subgroups of $D_4$, with orders multiplied by $5$ and normality kept. $D_4$ has ten subgroups ([[grp.zoo.d4]]): $\lbrace e \rbrace$; five of order $2$, namely $\langle r^2 \rangle$, $\langle s \rangle$, $\langle rs \rangle$, $\langle r^2 s \rangle$, $\langle r^3 s \rangle$; three of order $4$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$. The normal ones are $\lbrace e \rbrace$, the centre $\langle r^2 \rangle$, the three of index $2$ ([[grp.cosets.index-two-normal]]) and $D_4$: six. The other four of order $2$ are not normal; for instance $r s r^{-1} = r^2 s \notin \langle s \rangle$. So $G$ has ten subgroups above $N$, of orders $5$ (one), $10$ (five), $20$ (three) and $40$ (one), and six of them are normal. An example is $G = C_5 \times D_4$ with $N = C_5 \times \lbrace e \rbrace$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 214
+  last: 231
+solves: x.tech.lift-from-a-quotient.01
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.cosets.index-two-normal
+- grp.homs.correspondence
+- grp.order.eg-correspondence-in-d4
+- grp.zoo.d4
+- tech.lift-from-a-quotient
+- tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6]]; [[grp.order.eg-correspondence-in-d4]];
+    [[grp.homs.correspondence]].'

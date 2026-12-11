@@ -1,0 +1,36 @@
+id: x.grp.products.semidirect-isomorphism-criterion.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) In $\operatorname{Hol}(N)$ the product is $(n_1, \gamma_1)(n_2, \gamma_2) = (n_1 \gamma_1(n_2), \gamma_1 \gamma_2)$. So
+
+  $$\Phi(n_1, h_1)\, \Phi(n_2, h_2) = (n_1, \varphi_{h_1})(n_2, \varphi_{h_2}) = \bigl(n_1 \varphi_{h_1}(n_2),\ \varphi_{h_1} \varphi_{h_2}\bigr) = \bigl(n_1 \varphi_{h_1}(n_2),\ \varphi_{h_1 h_2}\bigr) = \Phi\bigl((n_1, h_1)(n_2, h_2)\bigr) ,$$
+
+  using that $\varphi$ is a homomorphism. The kernel is the set of $(n, h)$ with $n = e$ and $\varphi_h = \mathrm{id}$: $\ker \Phi = \lbrace (e, h) : h \in \ker \varphi \rbrace$. The image is $\lbrace (n, \gamma) : n \in N,\ \gamma \in \varphi(H) \rbrace$, which is the semidirect product $N \rtimes \varphi(H)$ of $N$ by the subgroup $\varphi(H)$ of $\operatorname{Aut}(N)$ acting by inclusion; it contains $\widehat{N} = \lbrace (n, \mathrm{id}) \rbrace$.
+
+  (b) If $\varphi$ is injective then $\ker \Phi$ is trivial and $\Phi$ is an isomorphism onto $N \rtimes \varphi(H)$. That subgroup depends only on the image $\varphi(H)$. So if $\varphi$ and $\psi$ are injective with $\varphi(H) = \psi(H)$, both products are isomorphic to the same subgroup of $\operatorname{Hol}(N)$. (This agrees with the criterion: $\beta = \psi^{-1} \circ \varphi$ is an automorphism of $H$ with $\psi \circ \beta = \varphi$.)
+
+  (c) No. Let $N = S_3$, $H = C_2$ and $\varphi$ trivial, so that $N \rtimes_\varphi H = S_3 \times C_2$ and $\varphi$ is not injective. Let $\tau = (1\,2)$. The subgroup $S_3 \rtimes \lbrace \mathrm{id}, c_\tau \rbrace$ of $\operatorname{Hol}(S_3)$ contains $\widehat{N}$, and by (b) it is isomorphic to $S_3 \rtimes C_2$ with $C_2$ acting as conjugation by $\tau$, which is isomorphic to $S_3 \times C_2$ (Exercise 5). So $S_3 \times C_2$ is isomorphic to a subgroup of $\operatorname{Hol}(S_3)$ containing $\widehat{N}$, although the trivial action is not injective.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 969
+  last: 994
+solves: x.grp.products.semidirect-isomorphism-criterion.17
+techniques:
+- atom: tech.shear-the-complement
+  citation: 'None from the registry in (a) and (b): the map is checked against the two product rules.
+    In (c), [[tech.shear-the-complement]], through Exercise 5.'
+references:
+- grp.products.holomorph
+- grp.products.holomorph-as-normaliser
+- lesson.grp.products.holomorph
+- tech.shear-the-complement
+annotations:
+  technique_note:
+  - 'None from the registry in (a) and (b): the map is checked against the two product rules. In (c),
+    [[tech.shear-the-complement]], through Exercise 5.'
+  related_uses:
+  - '[[grp.products.holomorph]] and [[grp.products.holomorph-as-normaliser]]: every group in which $N$
+    is normal with a complement acting faithfully sits inside the holomorph; for $N = C_8$ the three subgroups
+    $C_8 \rtimes C_2$ of this kind are Exercise 17 of [[lesson.grp.products.holomorph]].'

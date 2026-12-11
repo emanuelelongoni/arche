@@ -1,0 +1,41 @@
+id: x.grp.zoo.dihedral-group-of-order-8.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  *$G$ is not abelian.* Suppose it were. Then $(xy)^2 = x^2 y^2$ for all $x, y$, so the set of $x$ with $x^2 = e$ is closed under products; it contains $e$ and inverses ($x^{-1} = x$), so it is a subgroup. It has $1 + 5 = 6$ elements, and $6$ does not divide $8$, against Lagrange's theorem.
+
+  *$G$ has an element of order $4$.* The two elements that are neither $e$ nor of order $2$ have order $4$ or $8$ by Lagrange's theorem. An element of order $8$ would make $G$ cyclic, hence abelian. So both have order $4$; let $a$ be one.
+
+  *Every element outside $\langle a \rangle$ has order $2$.* $\langle a \rangle = \lbrace e, a, a^2, a^3 \rbrace$ contains exactly one element of order $2$, namely $a^2$. So four of the five elements of order $2$ lie outside $\langle a \rangle$, and there are only four elements outside it. Let $b$ be one: $b^2 = e$ and $b \notin \langle a \rangle$.
+
+  *$b$ inverts $a$.* $\langle a \rangle$ has index $2$, so it is normal, and $b a b^{-1}$ is an element of $\langle a \rangle$ of order $4$: $a$ or $a^{-1}$. If $bab^{-1} = a$, then $a$ and $b$ commute; the subgroup they generate contains $\langle a \rangle$ and $b \notin \langle a \rangle$, so it has order $8$ and is $G$, and $G$ would be abelian. So $bab^{-1} = a^{-1}$.
+
+  *Conclusion.* By [[grp.zoo.d4-recognition]], $r^i s^j \mapsto a^i b^j$ is an isomorphism $D_4 \to G$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 777
+  last: 798
+solves: x.grp.zoo.dihedral-group-of-order-8.14
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a
+    \rangle$), [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a
+    \rangle$), [[tech.take-an-outside-element-and-find-its-relations]].'
+references:
+- grp.classification.order-8
+- grp.pgroups.order-p-cubed
+- grp.zoo.d4-recognition
+- grp.zoo.q8
+- tech.count-elements-by-order
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a \rangle$),
+    [[tech.take-an-outside-element-and-find-its-relations]].'
+  related_uses:
+  - The same steps with one element of order $2$ in place of five lead to $Q_8$ ([[grp.zoo.q8]]), and
+    the whole classification of groups of order $8$ runs this way ([[grp.classification.order-8]]); the
+    general move is used for groups of order $p^3$ in [[grp.pgroups.order-p-cubed]].

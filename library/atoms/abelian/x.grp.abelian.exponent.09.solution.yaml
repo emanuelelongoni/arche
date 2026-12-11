@@ -1,0 +1,28 @@
+id: x.grp.abelian.exponent.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Suppose $G = \langle g \rangle$. Then $|g| = |G|$, so $\exp(G) \ge |G|$, because $\exp(G)$ is a multiple of $|g|$ ([[grp.abelian.maximal-order-and-exponent]], statement 1). Also $\exp(G)$ divides $|G|$ by statement 3. So $\exp(G) = |G|$.
+
+  Conversely, suppose $\exp(G) = |G|$. By [[grp.abelian.exponent]] some $a \in G$ has order $\exp(G) = |G|$. Then $\langle a \rangle$ is a subgroup with $|G|$ elements, so it is $G$, and $G$ is cyclic. $\blacksquare$
+
+  (b) $S_3$ has exponent $6 = |S_3|$ and is not cyclic, since no element has order $6$. The forward direction of (a) holds in every finite group; only the converse needs commutativity.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 492
+  last: 510
+solves: x.grp.abelian.exponent.09
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.maximal-order-and-exponent
+annotations:
+  technique_note:
+  - None from the registry. Part (a) combines [[grp.abelian.exponent]] with the divisibility $\exp(G)
+    \mid |G|$; part (b) is a witness.
+  related_uses:
+  - Proof A of [[grp.abelian.finite-subgroup-of-field-cyclic]] is this criterion, with $|G| \le \exp(G)$
+    supplied by the root count. In the lesson on invariant factors, $\exp(G)$ is the largest invariant
+    factor, and the criterion says that there is only one.

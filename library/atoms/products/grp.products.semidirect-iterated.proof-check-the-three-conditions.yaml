@@ -1,0 +1,34 @@
+id: grp.products.semidirect-iterated.proof-check-the-three-conditions
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on iterated products.**
+
+  *Idea.* Check normality, product and intersection for $NA$ and $B$; each reduces to the same three facts for $N, H$ and for $A, B$. For a chain, induct.
+
+  *Part 1.* $NA$ is a subgroup, because $N$ is normal ([[grp.homs.second-isomorphism]], part 1). It is normal in $G$: every element of $G$ is $nh$, and for $m \in N$, $a \in A$,
+
+  $$h\, ma\, h^{-1} = (h m h^{-1})(h a h^{-1}) \in NA, \qquad n\, ma\, n^{-1} = n\, m\, (a n^{-1} a^{-1})\, a \in NA,$$
+
+  using $hmh^{-1} \in N$, $hah^{-1} \in A$ (as $A \trianglelefteq H$) and $a n^{-1} a^{-1} \in N$. Inside $NA$, $N$ is normal, $N \cdot A = NA$ and $N \cap A \subseteq N \cap H = \lbrace e \rbrace$, so $NA = N \rtimes A$. Next, $(NA)B = N(AB) = NH = G$. If $x \in NA \cap B$, write $x = na = b$; then $n = b a^{-1} \in N \cap H = \lbrace e \rbrace$, so $b = a \in A \cap B = \lbrace e \rbrace$. So $G = (NA) \rtimes B$. By [[grp.products.semidirect-unique-factorisation]], every $g$ is $xb$ with $x \in NA$, $b \in B$ in one way, and then $x = na$ in one way.
+
+  *Part 2,* by induction on $k$. If $k = 1$ then $G = \lbrace e \rbrace \rtimes H_1$, so $G = H_1$ and $g = h_1$. If $k > 1$, then $G = G_{k-1} \rtimes H_k$, so $g = x h_k$ for exactly one pair with $x \in G_{k-1}$ and $h_k \in H_k$ ([[grp.products.semidirect-unique-factorisation]]). The chain $G_0 \le \dots \le G_{k-1}$ satisfies the hypotheses for $G_{k-1}$, so by induction $x = h_1 \cdots h_{k-1}$ for exactly one tuple. So $(h_1, \dots, h_k) \mapsto h_1 \cdots h_k$ is a bijection $H_1 \times \dots \times H_k \to G$, which gives the count. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 419
+  last: 434
+cited_uses:
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.semidirect-unique-factorisation]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.homs.second-isomorphism]], [[grp.products.semidirect-unique-factorisation]].'
+legacy_target: grp.products.semidirect-iterated
+references:
+- grp.homs.second-isomorphism
+- grp.products.semidirect-unique-factorisation
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.products.semidirect-unique-factorisation]].'
+  packaging:
+  - Direct for part 1; induction on the length $k$ of the chain for part 2.

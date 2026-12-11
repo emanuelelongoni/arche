@@ -1,0 +1,87 @@
+id: grp.sylow.order-pqr.proof-count-elements
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on order $pqr$: count, then pass to a quotient.**
+
+  *Idea.* If no Sylow subgroup were normal, the elements of orders $p$, $q$ and $r$ would not fit. Once one Sylow subgroup is normal, the quotient and a subgroup of order two primes make the Sylow $r$-subgroup characteristic in a normal subgroup.
+
+  *Step 1: the allowed values.* All three primes divide $|G|$ exactly once, so the Sylow subgroups have prime order.
+
+  - $n_r$ divides $pq$, so $n_r \in \lbrace 1, p, q, pq \rbrace$, and $n_r \equiv 1 \pmod r$. Since $2 \le p < q < r$, neither $p$ nor $q$ is $1$ modulo $r$. So $n_r = 1$ or $n_r = pq$.
+  - $n_q$ divides $pr$, so $n_q \in \lbrace 1, p, r, pr \rbrace$, and $p$ is not $1$ modulo $q$. So $n_q = 1$ or $n_q \ge r$.
+  - $n_p$ divides $qr$, so $n_p = 1$ or $n_p \ge q$.
+
+  *Step 2: some Sylow subgroup is normal.* Suppose that none is. Then $n_r = pq$, $n_q \ge r$ and $n_p \ge q$. By [[grp.sylow.elements-of-order-p]], $G$ has exactly $pq(r - 1)$ elements of order $r$, at least $r(q - 1)$ of order $q$ and at least $q(p - 1)$ of order $p$; these three sets and $\lbrace e \rbrace$ are disjoint. So
+
+  $$
+  \begin{aligned}
+  |G| &\ge 1 + pq(r - 1) + r(q - 1) + q(p - 1) \\
+  &= 1 + pqr - pq + qr - r + pq - q \\
+  &= pqr + qr - q - r + 1 \\
+  &= pqr + (q - 1)(r - 1) .
+  \end{aligned}
+  $$
+
+  Since $q \ge 3$ and $r \ge 5$, $(q - 1)(r - 1) > 0$, and $|G| > pqr$, a contradiction. So some Sylow subgroup $N$ of $G$ is normal. Let $s = |N|$, one of $p, q, r$.
+
+  The exact value $n_r = pq$ matters. With the weaker bounds $n_r \ge r + 1$, $n_q \ge q + 1$ and $n_p \ge p + 1$, the count gives only $1 + (r^2 - 1) + (q^2 - 1) + (p^2 - 1)$, which for $(p, q, r) = (3, 5, 7)$ is $81$, less than $105$.
+
+  *Step 3: $n_r = 1$.* If $s = r$ there is nothing more to do. Otherwise $s \in \lbrace p, q \rbrace$, and $G/N$ has order $tr$, where $t$ is the remaining prime of $p, q$; so $t < r$. The number of Sylow $r$-subgroups of $G/N$ divides $t$ and is $1$ modulo $r$, and $t$ is not $1$ modulo $r$; so $G/N$ has a normal subgroup $\bar R$ of order $r$. Its full preimage $M$ in $G$ is a normal subgroup containing $N$, of order $|N| \cdot |\bar R| = sr$ ([[grp.homs.correspondence]]). In $M$, the number of Sylow $r$-subgroups divides $s$ and is $1$ modulo $r$; since $2 \le s < r$, it is $1$. So $M$ has exactly one subgroup $R$ of order $r$. A normal Sylow subgroup of a normal subgroup is normal in the whole group ([[grp.sylow.normal-sylow-of-normal-subgroup]]): $R$ is characteristic in $M$ and $M$ is normal in $G$. So $R$ is normal in $G$. It has order $r$, so it is a Sylow $r$-subgroup of $G$, and $n_r(G) = 1$.
+
+  *Step 4: the subgroup of order $qr$.* Let $Q$ be a Sylow $q$-subgroup. Since $R$ is normal, $QR$ is a subgroup ([[grp.cosets.product-is-subgroup]]), and $Q \cap R = \lbrace e \rbrace$ because its order divides both $q$ and $r$, so $|QR| = qr$ ([[grp.cosets.product-formula]]). Its index is $p$, the smallest prime dividing $|G|$, so it is normal ([[grp.actions.smallest-prime-index]]). Another way to reach the same subgroup: $G/R$ has order $pq$ with $p < q$, so its Sylow $q$-subgroup is normal, and its preimage in $G$ is normal of order $qr$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 291
+  last: 323
+cited_uses:
+- atom: grp.actions.smallest-prime-index
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.order-pqr
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.normal-iff-unique
+- grp.sylow.normal-sylow-of-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - Step 2 by contradiction; Steps 3 and 4 direct.

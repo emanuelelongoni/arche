@@ -1,0 +1,35 @@
+id: grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the count of subspaces: count independent tuples in two ways.**
+
+  *Idea.* An independent $k$-tuple is the same as a $k$-dimensional subspace together with an ordered basis of it. Every subspace has the same number of ordered bases.
+
+  Let $0 \le k \le n$ and let $P$ be the set of pairs $(W, (w_1, \dots, w_k))$ with $W$ a $k$-dimensional subspace of $\mathbb{F}_q^n$ and $(w_1, \dots, w_k)$ an ordered basis of $W$.
+
+  *First count.* Sending a pair to its tuple is a bijection from $P$ to the set of linearly independent $k$-tuples in $\mathbb{F}_q^n$: the tuple is independent, and an independent $k$-tuple is a basis of exactly one $k$-dimensional subspace, its span. So $|P| = N_q(n, k)$ by [[grp.linear.count-independent-tuples]].
+
+  *Second count.* Fix $W$ of dimension $k$, and choose a basis $u_1, \dots, u_k$ of it. The map $(a_1, \dots, a_k) \mapsto a_1 u_1 + \dots + a_k u_k$ is a linear bijection from $\mathbb{F}_q^k$ to $W$, so it carries the ordered bases of $\mathbb{F}_q^k$ onto the ordered bases of $W$, and $W$ has $N_q(k, k)$ ordered bases. So $|P| = (\text{number of } k\text{-dimensional subspaces}) \times N_q(k, k)$.
+
+  Equating the two counts,
+
+  $$\binom{n}{k}_q = \frac{N_q(n, k)}{N_q(k, k)} = \prod_{i=0}^{k-1} \frac{q^n - q^i}{q^k - q^i} = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{k-i} - 1} ,$$
+
+  after cancelling $q^i$ from the $i$-th factor. As $i$ runs over $0, \dots, k-1$, so does $k - 1 - i$, so the denominators $q^{k-i} - 1$ are the numbers $q^{i+1} - 1$ in another order, and the product is the one in the statement. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 267
+  last: 286
+cited_uses:
+- atom: grp.linear.count-independent-tuples
+  citation: '[[grp.linear.count-independent-tuples]].'
+legacy_target: grp.linear.counting-subspaces
+references:
+- grp.linear.count-independent-tuples
+annotations:
+  uses_note:
+  - '[[grp.linear.count-independent-tuples]].'
+  packaging:
+  - Direct; a double count.

@@ -1,0 +1,47 @@
+id: x.grp.homs.isomorphisms.17.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) An injective map $G \to H$ gives $|G| \le |H|$ and one $H \to G$ gives $|H| \le |G|$. So $|G| = |H|$, and the injective homomorphism $G \to H$ is a bijection between finite sets of the same size, hence an isomorphism.
+
+  (b) Let $H$ be the set of sequences $(y_1, y_2, y_3, \dots)$ of integers modulo $4$ with only finitely many terms non-zero, under termwise addition, and let $G$ be the set of sequences $(x_1, x_2, \dots)$ of the same kind except that $x_1$ is an integer modulo $2$. Both are abelian groups.
+
+  *$H$ into $G$.* The shift $(y_1, y_2, \dots) \mapsto (0, y_1, y_2, \dots)$ is an injective homomorphism.
+
+  *$G$ into $H$.* Let $d \colon \mathbb{Z}/2 \to \mathbb{Z}/4$ send $0 \mapsto 0$ and $1 \mapsto 2$; it is an injective homomorphism, since $2 + 2 = 0$ in $\mathbb{Z}/4$. Then $(x_1, x_2, x_3, \dots) \mapsto (d(x_1), x_2, x_3, \dots)$ is an injective homomorphism.
+
+  *Not isomorphic.* Call an element a *double* if it is $u + u$ for some $u$. Let $f \colon G \to H$ be an isomorphism. By part 6 of [[grp.homs.isomorphism-invariants]], written additively, $f$ maps the set of doubles of $G$ onto the set of doubles of $H$; as $f$ is injective, an element $x$ of $G$ is a double if and only if $f(x)$ is. By part 2, $x$ has order $2$ if and only if $f(x)$ has. So $f$ would carry an element of order $2$ that is not a double to an element of order $2$ that is not a double. In $H$ every element of order $2$ is a double: $2y = 0$ means every term is $0$ or $2$, and then $y = u + u$ where $u$ has a term $1$ wherever $y$ has a $2$. In $G$ the element $(1, 0, 0, \dots)$ has order $2$ but is not a double, since the first term of $u + u$ is $2u_1 = 0$ in $\mathbb{Z}/2$. So $G$ has an element of order $2$ that is not a double and $H$ has none, and $G \not\cong H$.
+
+  *What else a reader might find.* Free groups of ranks $2$ and $3$ give another pair: the free group of rank $3$ is a subgroup of the free group of rank $2$ ([[grp.free.schreier-index-formula]]), the other embedding is plain, and the ranks differ ([[grp.free.rank]]).
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 837
+  last: 861
+solves: x.grp.homs.isomorphisms.17
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]], [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]], [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]], [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+references:
+- grp.foundations.false-not-isomorphic-to-proper-subgroup
+- grp.free.rank
+- grp.free.schreier-index-formula
+- grp.homs.isomorphism-invariants
+- tech.compare-sizes-to-force-equality
+- tech.distinguish-by-an-invariant
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]], [[tech.compare-sizes-to-force-equality]]
+    in (a).'
+  related_uses:
+  - The analogous statement for sets, with injective maps, is true (the Schröder–Bernstein theorem); for
+    groups the hypothesis that $G$ and $H$ are finite cannot be dropped, by part (b). The same contrast
+    between finite and infinite appears in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].

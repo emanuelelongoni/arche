@@ -1,0 +1,58 @@
+id: grp.products.factors-in-product.proof-kernel-of-projection
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on the factors: each factor is the kernel of a projection.**
+
+  *Idea.* $G \times 1$ is the set of pairs that the projection $p_2$ sends to $e$. A kernel is a normal subgroup, and the first isomorphism theorem identifies the quotient with the image $H$.
+
+  *Part 1.* $\iota_1(g g') = (g g', e) = (g, e)(g', e) = \iota_1(g)\iota_1(g')$, so $\iota_1$ is a homomorphism; if $\iota_1(g) = (e, e)$ then $g = e$, so it is injective; its image is $G \times 1$ by definition. The image of a homomorphism is a subgroup, and an injective homomorphism is an isomorphism onto its image. The same holds for $\iota_2$.
+
+  *Parts 2 and 4.* The projection $p_2$ is a homomorphism (shown in the proof of [[grp.products.product-universal-property]]), and it is onto, since $p_2(e, h) = h$. Its kernel is the set of pairs $(g, h)$ with $h = e$, which is $G \times 1$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $G \times 1$ is normal, and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $(G \times H)/(G \times 1) \cong p_2(G \times H) = H$. The same argument with $p_1$, whose kernel is $1 \times H$, gives the statements for $1 \times H$.
+
+  *Part 3.* $(g, e)(e, h) = (g, h) = (e, h)(g, e)$, so elements of the two subgroups commute and every pair is such a product. A pair in both subgroups has second entry $e$ and first entry $e$, so it is $(e, e)$. If $(g, h) = (x, e)(e, y) = (x, y)$, then $x = g$ and $y = h$, so the expression is unique. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 332
+  last: 345
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
+    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
+    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
+    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
+    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
+    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
+    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
+    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
+    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
+    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
+    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.product-universal-property
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
+    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
+    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.factors-in-product
+references:
+- grp.foundations.subgroup
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+- grp.homs.kernel-normal
+- grp.products.direct-product
+- grp.products.product-universal-property
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup),
+    [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

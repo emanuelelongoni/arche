@@ -1,0 +1,72 @@
+id: grp.free.trefoil-two-presentations.proof-models-in-z-and-s3
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of statements 2, 3 and 4.**
+
+  *Idea.* Each property is shown by a homomorphism to a group where it can be computed; the largest abelian quotient is found by simplifying its presentation.
+
+  *Statement 2.* In $\mathbb{Z}$, written additively, the assignment $x, y \mapsto 1$ gives the two sides of $xyx = yxy$ the value $3$. By [[grp.free.von-dyck]] there is a homomorphism $p \colon B \to \mathbb{Z}$ with $p(\bar x) = p(\bar y) = 1$; it is onto, so $B$ is infinite. Since $\theta^{-1}(\bar a) = \bar x \bar y \bar x$ and $\theta^{-1}(\bar b) = \bar x \bar y$, the map $p \circ \theta^{-1}$ on $T$ sends $\bar a \mapsto 3$ and $\bar b \mapsto 2$.
+
+  *Statement 3.* In $S_3$ put $\xi = (1\,2)$ and $\eta = (2\,3)$. Composing right to left, $\eta\xi = (1\,3\,2)$ and $\xi\eta = (1\,2\,3)$, so $\xi\eta\xi = (1\,2)(1\,3\,2) = (1\,3)$ and $\eta\xi\eta = (2\,3)(1\,2\,3) = (1\,3)$. The relator holds, so there is a homomorphism $B \to S_3$ with $\bar x \mapsto \xi$, $\bar y \mapsto \eta$. Its image contains two transpositions, so its order is divisible by $2$ and it contains the $3$-cycle $\xi\eta$; the image is $S_3$. As $\xi\eta \ne \eta\xi$, the images of $\bar x$ and $\bar y$ do not commute, so $\bar x$ and $\bar y$ do not commute. On $T$ the map sends $\bar a \mapsto \xi\eta\xi = (1\,3)$ and $\bar b \mapsto \xi\eta = (1\,2\,3)$.
+
+  *Statement 4.* By statement 3 of [[grp.free.homs-out-of-a-presentation]], $B/B'$ is isomorphic to
+
+  $$A = \langle x, y \mid xyx\,y^{-1}x^{-1}y^{-1},\ xyx^{-1}y^{-1} \rangle ,$$
+
+  by $\bar x B' \mapsto \bar x$, $\bar y B' \mapsto \bar y$. In $A$ the generators commute, so the first relator has the value $\bar x^{\,1+1-1}\,\bar y^{\,1-1-1} = \bar x \bar y^{-1}$. Hence $xy^{-1}$ is a consequence, and (T1) adds it. In $\langle x, y \mid xy^{-1} \rangle$ the two generators have the same value, so the first relator has the value $\bar x^3 \bar x^{-3} = e$ and the commutator has the value $e$: both old relators are consequences of $xy^{-1}$ alone, and two moves (T2) remove them. In the relator $xy^{-1}$ the generator $x$ occurs once; by statement 3 of [[grp.free.generator-elimination]] (with $u = \epsilon$, $v = y^{-1}$, $w = y$) it can be eliminated, and no relator is left: $A \cong \langle y \mid\ \rangle$, by $\bar x, \bar y \mapsto \bar y$. And $\langle y \mid\ \rangle \cong \mathbb{Z}$ by $\bar y \mapsto 1$ ([[grp.free.cyclic-and-abelian-presentations]], statement 2). The composite $B \to B/B' \to A \to \mathbb{Z}$ sends $\bar x$ and $\bar y$ to $1$: it is $p$. $\blacksquare$
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 444
+  last: 461
+cited_uses:
+- atom: grp.free.cyclic-and-abelian-presentations
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: grp.free.generator-elimination
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: grp.free.homs-out-of-a-presentation
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: tech.abelianise
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: tech.change-the-presentation
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+legacy_target: grp.free.trefoil-two-presentations
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.generator-elimination
+- grp.free.homs-out-of-a-presentation
+- grp.free.von-dyck
+- grp.zoo.s3
+- tech.abelianise
+- tech.change-the-presentation
+- tech.detect-in-a-concrete-model
+annotations:
+  uses_note:
+  - '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
+    [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
+    [[tech.change-the-presentation]].'
+  packaging:
+  - Direct.

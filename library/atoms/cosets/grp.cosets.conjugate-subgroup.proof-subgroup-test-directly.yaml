@@ -1,0 +1,32 @@
+id: grp.cosets.conjugate-subgroup.proof-subgroup-test-directly
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of part 1: the subgroup test, element by element.**
+
+  *Idea.* Apply the one-step test "non-empty, and closed under $x y^{-1}$" to two typical elements of $g H g^{-1}$.
+
+  $g H g^{-1}$ contains $g e g^{-1} = e$, so it is not empty. Take two of its elements $g h g^{-1}$ and $g k g^{-1}$, with $h, k \in H$. The inverse of $g k g^{-1}$ is $g k^{-1} g^{-1}$, since $(g k g^{-1})(g k^{-1} g^{-1}) = g k k^{-1} g^{-1} = e$. So
+
+  $$(g h g^{-1})(g k g^{-1})^{-1} = g h g^{-1} g k^{-1} g^{-1} = g (h k^{-1}) g^{-1} ,$$
+
+  and $h k^{-1} \in H$ because $H$ is a subgroup. So the product lies in $g H g^{-1}$, which is therefore a subgroup ([[grp.foundations.subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 324
+  last: 339
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.group]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.group]].'
+legacy_target: grp.cosets.conjugate-subgroup
+references:
+- grp.foundations.group
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.foundations.group]].'
+  packaging:
+  - 'Direct: the one-step subgroup test.'

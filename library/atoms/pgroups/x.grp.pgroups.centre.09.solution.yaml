@@ -1,0 +1,32 @@
+id: x.grp.pgroups.centre.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Let $F$ be the set of elements of $N$ fixed by every element of $P$. An automorphism fixes $e$, so $e \in F$. The set $N$ is finite of order $p^m$ with $m \ge 1$, so by the fixed-point congruence $|F| \equiv p^m \equiv 0 \pmod p$. Since $|F| \ge 1$, $|F| \ge p$, and $F$ contains at least $p - 1$ elements other than $e$.
+
+  (b) Take $P = N = G$, with $G$ acting on itself by conjugation; each conjugation $x \mapsto g x g^{-1}$ is an automorphism of $G$. The fixed elements are those of $Z(G)$, so (a) says $Z(G) \ne \lbrace e \rbrace$.
+
+  (c) Let $G$ act on $N$ by conjugation. This is well defined because $N$ is normal, and each conjugation restricts to an automorphism of $N$. $N$ is a non-trivial finite $p$-group, as a non-trivial subgroup of a finite $p$-group. An element $x \in N$ is fixed by every $g$ exactly when it commutes with every $g$, that is, when $x \in N \cap Z(G)$. By (a), this intersection contains an element other than $e$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 547
+  last: 568
+solves: x.grp.pgroups.centre.09
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.pgroups.normal-meets-centre
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.count-fixed-points-mod-p
+- x.grp.pgroups.centre.08
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - Part (c) is the theorem [[grp.pgroups.normal-meets-centre]]. Part (a) with $N$ an elementary abelian
+    group is [[x.grp.pgroups.centre.08]]. Part (a) also shows that in a semidirect product of a $p$-group
+    $N$ by a $p$-group $P$ some non-identity element of $N$ commutes with all of $P$.

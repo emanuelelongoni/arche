@@ -1,0 +1,20 @@
+id: grp.foundations.eg-square-then-multiply
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (square, then multiply; and a constant that is not neutral).** On $\mathbb{Z}$ let $a \ast b = a^2 b$. This is a binary operation on $\mathbb{Z}$.
+
+  - *Not associative:* $(a \ast b) \ast c = (a^2 b)^2 c = a^4 b^2 c$ and $a \ast (b \ast c) = a^2 (b^2 c) = a^2 b^2 c$. At $a = 2$, $b = c = 1$ these are $16$ and $4$.
+  - *Not commutative:* $2 \ast 1 = 4$ and $1 \ast 2 = 2$.
+  - *Two left neutral elements.* $l \ast b = b$ for all $b$ means $l^2 b = b$ for all $b$; taking $b = 1$ gives $l^2 = 1$, and conversely $l^2 = 1$ suffices. So $1$ and $-1$ are both left neutral.
+  - *No right neutral element.* If $r$ were right neutral, then $1 \ast r = r$ would equal $1$ and $(-1) \ast r = r$ would equal $-1$. This agrees with [[grp.foundations.neutral-element-unique]]: a right neutral element would have to equal both left neutral elements.
+
+  Now take the structure $(\mathbb{Z}, \ast, -17)$: the carrier $\mathbb{Z}$, the binary operation $\ast$, and the nullary operation that singles out $-17$. It is an algebraic structure with one binary and one nullary operation ([[grp.foundations.algebraic-structure]]), of the same signature as a monoid $(M, \ast, e)$. It is not a monoid: $\ast$ is not associative, and the chosen constant is not neutral, since $(-17) \ast 1 = 289 \ne 1$. Naming an element as a constant does not make it neutral; the laws decide what kind of structure it is.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 338
+  last: 347
+references:
+- grp.foundations.algebraic-structure
+- grp.foundations.neutral-element-unique

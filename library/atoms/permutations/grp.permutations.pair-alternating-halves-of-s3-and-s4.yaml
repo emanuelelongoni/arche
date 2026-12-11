@@ -1,0 +1,45 @@
+id: grp.permutations.pair-alternating-halves-of-s3-and-s4
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Splitting $S_3$ and $S_4$ by sign.**
+
+  *Case 1: $S_3$.* Its six elements, sorted by sign:
+
+  | even | odd |
+  |---|---|
+  | $e$ | $(1\,2)$ |
+  | $(1\,2\,3)$ | $(1\,3)$ |
+  | $(1\,3\,2)$ | $(2\,3)$ |
+
+  Multiply each even element on the left by $(1\,2)$, computing from the right: $(1\,2)\,e = (1\,2)$; $(1\,2)(1\,2\,3)$ sends $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 3$ and $3 \mapsto 1 \mapsto 2$, so it is $(2\,3)$; and $(1\,2)(1\,3\,2) = (1\,3)$. Each odd element appears exactly once. Multiplying on the right instead gives $e\,(1\,2) = (1\,2)$, $(1\,2\,3)(1\,2) = (1\,3)$ and $(1\,3\,2)(1\,2) = (2\,3)$: the same three odd elements, matched differently.
+
+  *Case 2: $S_4$.* The $24$ elements split into $12$ even ones (the identity, the three products of two disjoint transpositions and the eight $3$-cycles) and $12$ odd ones (the six transpositions and the six $4$-cycles). Multiplying each even element on the left by $(1\,2)$ gives:
+
+  | even $\sigma$ | $(1\,2)\sigma$ | even $\sigma$ | $(1\,2)\sigma$ |
+  |---|---|---|---|
+  | $e$ | $(1\,2)$ | $(1\,2\,3)$ | $(2\,3)$ |
+  | $(1\,2)(3\,4)$ | $(3\,4)$ | $(1\,3\,2)$ | $(1\,3)$ |
+  | $(1\,3)(2\,4)$ | $(1\,3\,2\,4)$ | $(1\,2\,4)$ | $(2\,4)$ |
+  | $(1\,4)(2\,3)$ | $(1\,4\,2\,3)$ | $(1\,4\,2)$ | $(1\,4)$ |
+  | $(2\,3\,4)$ | $(1\,2\,3\,4)$ | $(1\,3\,4)$ | $(1\,3\,4\,2)$ |
+  | $(2\,4\,3)$ | $(1\,2\,4\,3)$ | $(1\,4\,3)$ | $(1\,4\,3\,2)$ |
+
+  Together the two product columns list all six transpositions and all six $4$-cycles, each once.
+
+  **Prompt.** In both cases, how many elements are even? Which of the two halves contains the identity, and which half is closed under multiplication? What does left multiplication by $(1\,2)$ do to each half, and would any other odd permutation do the same job?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases exactly half of the elements are even. The even half contains $e$ and is closed under products and inverses, because the sign of a product is the product of the signs; so it is a subgroup. The odd half contains no identity, and the product of two of its elements is even, so it is not a subgroup.
+
+  Left multiplication by $(1\,2)$ is a bijection from the even half onto the odd half: it changes the sign, and doing it twice gives back the element, since $(1\,2)^2 = e$. So the odd half is the left coset $(1\,2)A$, where $A$ is the even half. It is also the right coset $A(1\,2)$, in both cases: right multiplication by $(1\,2)$ also changes the sign and is undone by repeating it, so it too is a bijection from the even half onto the odd half. The right-hand products in Case 1 show this for $S_3$ element by element. Any odd permutation $\tau$ would do the same job, since $\sigma \mapsto \tau\sigma$ also changes the sign and has inverse $\sigma \mapsto \tau^{-1}\sigma$. A subgroup whose only other left coset is also its only other right coset is normal, and that is the shape of the main theorem below.
+
+  </details>
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 110
+  last: 146
+references: []

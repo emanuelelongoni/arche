@@ -1,0 +1,44 @@
+id: x.grp.linear.projective-space.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $q^3(q - 1)^3(q + 1)$; for $q = 3$, $864$. (b) The same. (c) $q^3(q - 1)^3$; for $q = 3$, $216$. (d) $(q^2 + q + 1)(q + 1)$; for $q = 3$, $52$.
+
+  (a) By statement 6 of [[grp.linear.point-stabiliser-structure]], $|P| = q^2(q - 1)\,|GL_2(\mathbb{F}_q)| = q^2(q - 1)(q^2 - 1)(q^2 - q) = q^3(q - 1)^3(q + 1)$. For $q = 3$: $27 \cdot 8 \cdot 4 = 864$, and $864 \cdot 13 = 11232 = |GL_3(\mathbb{F}_3)|$.
+
+  (b) $GL_3(\mathbb{F}_q)$ is transitive on lines (statement 3 of [[grp.linear.regular-action-on-bases]]), and there are as many lines as points, $q^2 + q + 1$. By [[grp.actions.orbit-stabiliser-finite-count]] the stabiliser of a line has order $|GL_3(\mathbb{F}_q)|/(q^2 + q + 1)$, the same as in (a).
+
+  (c) Take the point $\langle e_1 \rangle$ on the line $\langle e_1, e_2 \rangle$. A matrix fixes both exactly when $ge_1 \in \langle e_1 \rangle$ and $ge_2 \in \langle e_1, e_2 \rangle$, that is, when it is upper triangular. So the subgroup is $B_3(\mathbb{F}_q)$ ([[grp.linear.triangular-and-diagonal-groups]]), with $(q - 1)^3$ choices of diagonal and $q^3$ of the entries above it. For $q = 3$: $8 \cdot 27 = 216$. Any other such pair is carried to this one by a matrix (send a basis $v_1, v_2, v_3$ with $v_1$ in the point and $v_1, v_2$ in the line to $e_1, e_2, e_3$), so its stabiliser is a conjugate, of the same order.
+
+  (d) Each of the $q^2 + q + 1$ lines has $q + 1$ points. For $q = 3$: $13 \cdot 4 = 52 = 11232/216$, as orbit–stabiliser requires.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 652
+  last: 673
+solves: x.grp.linear.projective-space.06
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]] in (b) and in the check in (d); [[tech.stabilise-a-flag]]
+    in (c).'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]] in (b) and in the check in (d); [[tech.stabilise-a-flag]]
+    in (c).'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.borel-subgroup
+- grp.linear.flag-action
+- grp.linear.parabolic-subgroups
+- grp.linear.point-stabiliser-structure
+- grp.linear.regular-action-on-bases
+- grp.linear.triangular-and-diagonal-groups
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]] in (b) and in the check in (d); [[tech.stabilise-a-flag]]
+    in (c).'
+  related_uses:
+  - The group in (c) is the Borel subgroup and the pairs in (d) are the complete flags ([[grp.linear.borel-subgroup]],
+    [[grp.linear.flag-action]]); the groups in (a) and (b) are the two proper subgroups containing it
+    other than itself ([[grp.linear.parabolic-subgroups]]).

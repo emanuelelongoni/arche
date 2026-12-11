@@ -1,0 +1,15 @@
+id: grp.series.false-image-of-subnormal-is-subnormal.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  Let $G = C_2$ and $H = G$, which is subnormal in $G$ with defect $0$. Let $f : C_2 \to S_3$ send the generator to $(1\,2)$. Then $f(H) = \langle (1\,2) \rangle$, which is not subnormal in $S_3$ ([[grp.series.false-every-subgroup-subnormal]]).
+
+  *Where the argument fails.* Pushing the chain through $f$ gives $f(H) = f(H_d) \trianglelefteq \cdots \trianglelefteq f(H_0) = f(G)$, a chain that ends at the image $f(G)$, not at the target. So $f(H)$ is subnormal in $f(G)$, here $\langle (1\,2) \rangle$ in itself, and nothing connects $f(G)$ to $S_3$.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 307
+  last: 315
+refutes: grp.series.false-image-of-subnormal-is-subnormal
+references:
+- grp.series.false-every-subgroup-subnormal

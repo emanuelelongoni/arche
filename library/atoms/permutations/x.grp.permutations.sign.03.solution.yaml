@@ -1,0 +1,37 @@
+id: x.grp.permutations.sign.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) True.
+
+  (a) Let $\sigma$ have odd order $d$. Then $1 = \operatorname{sgn}(e) = \operatorname{sgn}(\sigma^d) = \operatorname{sgn}(\sigma)^d$, and $(-1)^d = -1$ for odd $d$, so $\operatorname{sgn}(\sigma) = 1$. Another way: the order is the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]), so every cycle length divides the odd number $d$ and is odd, and every cycle of odd length is even ([[grp.permutations.sign-of-a-cycle]]).
+
+  (b) $\operatorname{sgn}(\pi^2) = \operatorname{sgn}(\pi)^2 = 1$, because $\operatorname{sgn}$ is a homomorphism.
+
+  (c) $(1\,2)$ and $(2\,3)$ are odd in $S_3$ and $(1\,2)(2\,3) = (1\,2\,3)$ is even: reading from the right, $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$. In general $\operatorname{sgn}(\sigma\pi) = (-1)(-1) = 1$ for odd $\sigma, \pi$: the product of two odd permutations is always even, so (c) fails for every $n \ge 2$; in $S_2$, $(1\,2)(1\,2) = e$.
+
+  (d) $\operatorname{sgn}(\sigma^3) = \operatorname{sgn}(\sigma)^3 = \operatorname{sgn}(\sigma)$, since $x^3 = x$ for $x = \pm 1$.
+
+  (e) $\operatorname{sgn}(\pi\sigma\pi^{-1}) = \operatorname{sgn}(\pi)\operatorname{sgn}(\sigma)\operatorname{sgn}(\pi)^{-1} = \operatorname{sgn}(\sigma)$, because the values commute.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 575
+  last: 604
+solves: x.grp.permutations.sign.03
+techniques: []
+references:
+- grp.permutations.an-has-no-subgroup-of-index-two
+- grp.permutations.even-and-odd
+- grp.permutations.false-even-order-means-odd
+- grp.permutations.order-from-cycle-type
+- grp.permutations.sign
+- grp.permutations.sign-of-a-cycle
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the homomorphism property of [[grp.permutations.sign]] to
+    a word in $\sigma$ and $\pi$, and (c) adds a witness.
+  related_uses:
+  - Parts (a) and (b) are the even elements listed after [[grp.permutations.even-and-odd]], and squares
+    of even elements are used in [[grp.permutations.an-has-no-subgroup-of-index-two]]; the converse-looking
+    statement "even order implies odd" is false, [[grp.permutations.false-even-order-means-odd]].

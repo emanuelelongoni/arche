@@ -1,0 +1,40 @@
+id: x.tech.distinguish-by-an-invariant.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The question compares $G$ with the trivial group, so an invariant that differs would settle it. The cheapest invariant of a presented group is its abelianisation; compute it. It turns out to be trivial, the same as that of the trivial group, so the move stalls and a lower bound has to come from somewhere else.
+
+  **Answer.** False.
+
+  *The abelianisation agrees.* Additively: $2a = 0$, $3b = 0$, $5a + 5b = 0$. From the first two, $5a = a$ and $5b = 2b$, so the third reads $a + 2b = 0$, that is, $a = -2b = b$ (as $3b = 0$). Then $2b = 2a = 0$ and $3b = 0$ give $b = 0$, and so $a = 0$. So $G^{\mathrm{ab}}$ is trivial, and every homomorphism from $G$ to an abelian group factors through this trivial quotient.
+
+  *A non-abelian model.* In $A_5$ take $\alpha = (1\,2)(3\,4)$ and $\beta = (1\,3\,5)$. Then $\alpha^2 = e$ and $\beta^3 = e$. Composing right to left, $\alpha\beta$ sends $1 \mapsto 3 \mapsto 4$, $4 \mapsto 4 \mapsto 3$, $3 \mapsto 5 \mapsto 5$, $5 \mapsto 1 \mapsto 2$ and $2 \mapsto 2 \mapsto 1$, so $\alpha\beta = (1\,4\,3\,5\,2)$, a $5$-cycle, and $(\alpha\beta)^5 = e$. All three relators hold, so by [[grp.free.von-dyck]] there is a homomorphism $G \to A_5$ with $a \mapsto \alpha$ and $b \mapsto \beta$. Its image contains $\alpha \ne e$, so $G$ is not trivial. (In fact $\alpha$ and $\beta$ generate $A_5$ and $G \cong A_5$, [[grp.free.polyhedral-presentations]].)
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 456
+  last: 475
+solves: x.tech.distinguish-by-an-invariant.08
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]]
+    to produce the homomorphism. The present move was tried first and failed for want of a differing invariant.'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]]
+    to produce the homomorphism. The present move was tried first and failed for want of a differing invariant.'
+references:
+- grp.free.false-triangle-presentations-are-finite
+- grp.free.polyhedral-presentations
+- grp.free.von-dyck
+- grp.permutations.a5-simple
+- tech.abelianise.false-trivial-abelianisation-means-trivial
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]] to produce
+    the homomorphism. The present move was tried first and failed for want of a differing invariant.'
+  related_uses:
+  - '[[tech.abelianise.false-trivial-abelianisation-means-trivial]] is this failure as a false statement;
+    [[grp.free.false-triangle-presentations-are-finite]]; [[grp.permutations.a5-simple]], which is why
+    the abelianisation of $A_5$ is trivial.'

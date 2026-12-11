@@ -1,0 +1,31 @@
+id: x.grp.homs.maps-from-cyclic.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  $\mathbb{Q}$ is not cyclic, but every element lies in a cyclic subgroup $\langle 1/n \rangle$ for some $n \ge 1$ ($m/n = m \cdot \tfrac{1}{n}$), and a homomorphism $f$ out of $\mathbb{Q}$ is fixed on $\langle 1/n \rangle$ by the single value $f(1/n)$: $f(m/n) = m f(1/n)$ for every integer $m$. Taking $m = n$ gives $n f(1/n) = f(1)$.
+
+  (a) Let $f \colon \mathbb{Q} \to \mathbb{Z}$ be a homomorphism. For every $n \ge 1$, $f(1) = n f(1/n)$ is a multiple of $n$ in $\mathbb{Z}$. Taking $n = |f(1)| + 1$, a multiple of $n$ with absolute value less than $n$ must be $0$; so $f(1) = 0$. Then for every $m/n$ with $n \ge 1$, $n f(m/n) = f(m) = m f(1) = 0$, and since $n \ne 0$ and $\mathbb{Z}$ has no non-zero element killed by $n$, $f(m/n) = 0$.
+
+  (b) Let $f \colon \mathbb{Q} \to \mathbb{Q}$ be a homomorphism and put $q = f(1)$. Then $n f(m/n) = f(m) = mq$, so $f(m/n) = qm/n$: $f$ is multiplication by $q$. Conversely, for every $q \in \mathbb{Q}$ the map $x \mapsto qx$ is a homomorphism, since $q(x + y) = qx + qy$. So the homomorphisms $\mathbb{Q} \to \mathbb{Q}$ are the maps $x \mapsto qx$, one for each $q \in \mathbb{Q}$, and $f \mapsto f(1)$ is a bijection from them onto $\mathbb{Q}$, as for $\mathbb{Z}$, although $\mathbb{Q}$ is not cyclic.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 646
+  last: 663
+solves: x.grp.homs.maps-from-cyclic.14
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], applied on each cyclic subgroup $\langle 1/n
+    \rangle$.'
+references:
+- grp.abelian.divisible-group
+- grp.homs.false-hom-extends-from-subgroup
+- grp.zoo.q-and-q-mod-z
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], applied on each cyclic subgroup $\langle 1/n \rangle$.'
+  related_uses:
+  - '[[grp.zoo.q-and-q-mod-z]]; [[grp.abelian.divisible-group]], where the obstruction in (a) is that
+    $\mathbb{Q}$ is divisible and $\mathbb{Z}$ has no non-zero divisible subgroup; [[grp.homs.false-hom-extends-from-subgroup]],
+    the same obstruction on one element.'

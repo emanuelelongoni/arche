@@ -1,0 +1,34 @@
+id: x.grp.permutations.cycles.18.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) The identity moves no point. If $\sigma$ and $\tau$ are finitary, a point moved by $\sigma\tau$ is moved by $\sigma$ or by $\tau$ (if both fix $x$, then $\sigma\tau(x) = x$), so $\operatorname{supp}(\sigma\tau)$ lies in the finite set $\operatorname{supp}(\sigma) \cup \operatorname{supp}(\tau)$. And $\operatorname{supp}(\sigma^{-1}) = \operatorname{supp}(\sigma)$, because $\sigma(x) = x$ exactly when $x = \sigma^{-1}(x)$. By the subgroup test, $\operatorname{FSym}(X) \le \operatorname{Sym}(X)$.
+
+  (b) As $X$ is infinite it contains distinct points $x_0, x_1, x_2, \dots$. Let $t$ exchange $x_{2j}$ and $x_{2j+1}$ for every $j \ge 0$ and fix every other point. Then $t$ is a bijection (it is its own inverse) and moves infinitely many points.
+
+  (c) Let $\sigma$ be finitary and $S = \operatorname{supp}(\sigma)$, a finite set. By the lemma in Proof A of [[grp.permutations.disjoint-permutations-commute]], $\sigma$ maps $S$ into $S$, and so onto $S$, being injective on a finite set. So the restriction $\sigma|_S$ is a permutation of the finite set $S$. By [[grp.permutations.cycle-decomposition]], $\sigma|_S = c_1 \cdots c_r$ with pairwise disjoint cycles of length at least $2$ on $S$. Extend each $c_i$ to $X$ by fixing every point outside $S$. The product of the extended cycles agrees with $\sigma$ on $S$, and both fix every point outside $S$, so it equals $\sigma$. For uniqueness, any factorisation of $\sigma$ into disjoint cycles has its cycles' supports inside $S$, since a point moved by one of the cycles is moved by $\sigma$ (the evaluation stated at the start of [[grp.permutations.cycle-decomposition.proof-induction-on-support]]); restricting to $S$ gives a factorisation of $\sigma|_S$, which is unique up to order. Alternatively, Proof B of the theorem applies with one change: where it says that the points $a, \sigma(a), \sigma^2(a), \dots$ lie in the finite set $X$, say instead that they lie in the finite set $\operatorname{supp}(\sigma)$, which $\sigma$ maps to itself by the lemma just cited. The other use of finiteness is the strong induction on the number of moved points, which needs only that this number is finite: that is the hypothesis, and $\rho = c^{-1}\sigma$ is again finitary, since $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$. Nothing else in that proof uses finiteness of $X$.
+
+  (d) The permutation $t$ of (b) has every orbit of size $2$ or $1$, and is not finitary.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 916
+  last: 940
+solves: x.grp.permutations.cycles.18
+techniques: []
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.cycle-decomposition.proof-induction-on-support
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.false-infinite-decomposition
+- grp.permutations.finitary-alternating-group-simple
+- grp.zoo.infinite-dihedral
+- grp.zoo.z
+annotations:
+  technique_note:
+  - None from the registry. Part (c) restricts to a finite set where the theorem applies, and extends
+    back.
+  related_uses:
+  - 'The finitary permutations of even sign form a simple group ([[grp.permutations.finitary-alternating-group-simple]]).
+    Infinite sets as a test of a statement proved for finite ones: [[grp.permutations.false-infinite-decomposition]],
+    and the infinite groups of [[grp.zoo.z]] and [[grp.zoo.infinite-dihedral]].'

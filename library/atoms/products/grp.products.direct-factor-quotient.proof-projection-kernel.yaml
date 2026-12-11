@@ -1,0 +1,36 @@
+id: grp.products.direct-factor-quotient.proof-projection-kernel
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the proposition on quotients and normal subgroups of a factor.**
+
+  *Idea.* Projection onto $K$ is $\mu^{-1}$ followed by the second coordinate; conjugating by $hk$ moves an element of $H$ only by $h$.
+
+  *Part 1.* By [[grp.products.internal-direct-product]], $\mu : H \times K \to G$ is an isomorphism, and $\pi_K$ is $\mu^{-1}$ followed by the projection $(h, k) \mapsto k$; both are homomorphisms, so $\pi_K$ is one. It is well defined because each element of $G$ is $hk$ in one way only. It is surjective since $\pi_K(k) = k$. Its kernel is $\lbrace hk : k = e \rbrace = H$. By [[grp.homs.first-isomorphism]], $G/H \cong K$. Exchanging the roles of $H$ and $K$ gives $G/K \cong H$.
+
+  *Part 2.* Let $N \trianglelefteq H$, $n \in N$ and $g \in G$; write $g = hk$. By [[grp.products.normal-trivial-intersection-commute]], $k$ commutes with $n \in H$, so $k n k^{-1} = n$. So $g n g^{-1} = h (k n k^{-1}) h^{-1} = h n h^{-1}$, which lies in $N$ because $N$ is normal in $H$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 360
+  last: 371
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.direct-factor-quotient
+references:
+- grp.homs.first-isomorphism
+- grp.products.internal-direct-product
+- grp.products.normal-trivial-intersection-commute
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], [[grp.products.normal-trivial-intersection-commute]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,34 @@
+id: grp.zoo.cn-quotients.proof-reduce-modulo-the-index
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B, of the statement for $\mathbb{Z}/n$ only: reduce modulo $n/d$ and take the kernel.**
+
+  *Idea.* Write down a surjective homomorphism from $\mathbb{Z}/n$ onto $\mathbb{Z}/m$, with $m = n/d$, whose kernel is $H_d$; the first isomorphism theorem does the rest. The last sentence of the theorem, on quotients of $\mathbb{Z}$, is proved by Proof A alone; part 4 of [[grp.zoo.z-subgroups]] names those quotients.
+
+  Put $m = n/d$ and define $\psi : \mathbb{Z}/n \to \mathbb{Z}/m$ by $\psi(x) = r_m(x)$. For $x, y \in \mathbb{Z}/n$, the integers $r_n(x + y)$ and $x + y$ differ by a multiple of $n$, which is a multiple of $m$ because $m$ divides $n$; so they have the same remainder on division by $m$ (Step 1 of [[grp.zoo.zn-is-a-group.proof-reduce-from-the-integers]]). Hence
+
+  $$\psi(x + y) = r_m(r_n(x + y)) = r_m(x + y) = \psi(x) + \psi(y),$$
+
+  the last step by Step 2 of the same proof, for $m$ in place of $n$. So $\psi$ is a homomorphism. It is surjective, since $\psi(j) = j$ for $0 \le j \le m - 1$ and $m \le n$. Its kernel is the set of $x \in \lbrace 0, \dots, n - 1 \rbrace$ divisible by $m = n/d$, which is $H_d$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $x + H_d \mapsto r_m(x)$ is an isomorphism $(\mathbb{Z}/n)/H_d \to \mathbb{Z}/m$; it sends $1 + H_d$ to the generator $1$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 363
+  last: 378
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.zoo.zn-is-a-group
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.cn-quotients
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.z-subgroups
+- grp.zoo.zn-is-a-group
+- grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+annotations:
+  uses_note:
+  - '[[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - 'Direct: a quotient identified through a surjection.'

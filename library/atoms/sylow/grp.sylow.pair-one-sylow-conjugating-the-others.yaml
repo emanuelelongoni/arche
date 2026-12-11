@@ -1,0 +1,35 @@
+id: grp.sylow.pair-one-sylow-conjugating-the-others
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **One subgroup moving the others about.**
+
+  *Case 1: $S_3$ and its subgroups of order $2$.* The group $S_3$ has order $6 = 2 \cdot 3$. Its subgroups of order $2$ are
+
+  $$A = \lbrace e, (1\,2) \rbrace, \qquad B = \lbrace e, (1\,3) \rbrace, \qquad C = \lbrace e, (2\,3) \rbrace .$$
+
+  There is no subgroup of order $4$, because $4$ does not divide $6$, so $A$, $B$ and $C$ are the maximal $2$-subgroups of $S_3$. Let the subgroup $A$ act on the set with the three elements $A, B, C$ by conjugation. For a permutation $g$ and a transposition $(i\,j)$ we have $g (i\,j) g^{-1} = (g(i)\ g(j))$. With $g = (1\,2)$ this gives $g(1\,2)g^{-1} = (1\,2)$, $g(1\,3)g^{-1} = (2\,3)$ and $g(2\,3)g^{-1} = (1\,3)$. So conjugation by $(1\,2)$ leaves $A$ in place and exchanges $B$ and $C$.
+
+  *Case 2: $A_4$ and its subgroups of order $3$.* The group $A_4$ has order $12 = 4 \cdot 3$. It contains the eight $3$-cycles on four points, and each subgroup of order $3$ consists of $e$ and two of them. So there are four subgroups of order $3$. Write $P_i$ for the one whose $3$-cycles fix the point $i$:
+
+  $$P_4 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace, \quad P_3 = \lbrace e, (1\,2\,4), (1\,4\,2) \rbrace, \quad P_2 = \lbrace e, (1\,3\,4), (1\,4\,3) \rbrace, \quad P_1 = \lbrace e, (2\,3\,4), (2\,4\,3) \rbrace .$$
+
+  There is no subgroup of order $9$, because $9$ does not divide $12$, so these four are the maximal $3$-subgroups of $A_4$. Let $P_4$ act on the set with the four elements $P_1, P_2, P_3, P_4$ by conjugation. Since $g (a\,b\,c) g^{-1} = (g(a)\ g(b)\ g(c))$, the conjugate $g P_i g^{-1}$ consists of $e$ and the $3$-cycles fixing $g(i)$, so $g P_i g^{-1} = P_{g(i)}$. With $g = (1\,2\,3)$: $P_1 \mapsto P_2 \mapsto P_3 \mapsto P_1$, and $P_4$ stays in place.
+
+  **Prompt.** In each case, how many of the subgroups does the acting subgroup leave in place, and what are the sizes of the other orbits? Compare the total number of subgroups with the prime. Could the acting subgroup have left a second subgroup in place? If it had, what would the two subgroups generate together?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In each case the acting subgroup leaves exactly one subgroup in place, namely itself, and the others fall into one orbit whose size is the prime: $3 = 1 + 2$ and $4 = 1 + 3$. So the number of maximal $p$-subgroups is $1$ more than a multiple of $p$.
+
+  The acting subgroup $T$ has order $p$, so each of its orbits has size $1$ or $p$. It leaves a subgroup $R$ in place exactly when $t R t^{-1} = R$ for all $t \in T$, that is, when $T$ normalises $R$. If $T$ normalised a subgroup $R \ne T$ of the same prime order, then $TR$ would be a subgroup, of order $|T| \cdot |R| / |T \cap R| = p^2$, since two different subgroups of prime order meet only in $e$. There is no room for that: $4$ does not divide $6$ and $9$ does not divide $12$. In general the reason is that $R$ is a *maximal* $p$-subgroup, and that is the lemma [[grp.sylow.normaliser-p-elements]]. Counting the subgroups left in place, modulo $p$, is the method of the whole lesson.
+
+  </details>
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 96
+  last: 121
+references:
+- grp.sylow.normaliser-p-elements

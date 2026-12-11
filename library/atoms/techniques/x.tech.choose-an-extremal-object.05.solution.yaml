@@ -1,0 +1,37 @@
+id: x.tech.choose-an-extremal-object.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The claim is true (it is a theorem of Sylow theory), so its truth says nothing about the proof. The test is to run the same argument with "abelian" in place of "of $p$-power order" and see whether it proves something false.
+
+  **Answer.** Step 4. Its conclusion is in fact true for $p$-subgroups, but it does not follow from its premise: not having the largest order does not mean being strictly contained in a larger member. A member of largest order cannot be enlarged, but a member that cannot be enlarged need not be of largest order; the two are compared by different measures, and step 4 reverses the implication of step 3.
+
+  The same five lines with "abelian subgroup" in place of "$p$-subgroup" would prove that all maximal abelian subgroups of a group have the same order. In $S_3$ that is false: $\langle (1\,2) \rangle$ and $A_3$ are both abelian and lie in no larger abelian subgroup (the only larger subgroup is $S_3$, which is not abelian), and their orders are $2$ and $3$. For $p$-subgroups the claim needs a real argument, such as Exercise 4 continued ([[grp.sylow.maximal-has-full-order]]) or the conjugacy of Sylow subgroups. Exercise 4 (a) chooses $P$ of largest order, but its argument uses only that no $p$-subgroup strictly contains $P$: the subgroups $P\langle x \rangle$ and the preimage that it builds both contain $P$. So its conclusions hold for every maximal $p$-subgroup, and that is the form needed here.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 314
+  last: 337
+solves: x.tech.choose-an-extremal-object.05
+techniques:
+- atom: tech.carry-over-by-analogy
+  citation: '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],
+    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond
+    that, the solution tells a maximal member from a member of largest order.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],
+    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond
+    that, the solution tells a maximal member from a member of largest order.'
+references:
+- grp.order.false-maximal-is-greatest
+- grp.sylow.false-maximal-means-largest
+- grp.sylow.maximal-has-full-order
+- tech.carry-over-by-analogy
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],
+    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond
+    that, the solution tells a maximal member from a member of largest order.'
+  related_uses:
+  - '[[grp.sylow.false-maximal-means-largest]], the same witness; [[grp.order.false-maximal-is-greatest]].'

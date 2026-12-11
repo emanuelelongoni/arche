@@ -1,0 +1,19 @@
+id: grp.series.eg-completely-reducible-groups-of-small-order
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the completely reducible groups of order at most $60$).** Let $n = p_1^{a_1} \cdots p_t^{a_t} < 60$. A completely reducible group of order $n$ is a direct product of simple groups whose orders divide $n$. A simple group that is not abelian has order at least $60$ ([[grp.sylow.simple-of-order-60]], [[grp.sylow.no-simple-below-60]]), so every factor is cyclic of prime order, and collecting the factors by their primes,
+
+  $$G \cong C_{p_1}^{a_1} \times \cdots \times C_{p_t}^{a_t} .$$
+
+  So for each $n < 60$ there is exactly one completely reducible group of order $n$: the abelian group all of whose Sylow subgroups are elementary abelian. It is cyclic exactly when $n$ is squarefree. For $n = 12$ it is $C_2 \times C_2 \times C_3 \cong C_6 \times C_2$; the other four groups of order $12$ each have a normal subgroup that is not a direct factor.
+
+  For $n = 60$ there are two: $C_2 \times C_2 \times C_3 \times C_5 \cong C_{30} \times C_2$, and $A_5$, the only non-abelian simple group of order $60$ (a product with a non-abelian simple factor of order $60$ has no room for another factor). They have $r = \operatorname{cl} = l = 4$ and $r = \operatorname{cl} = l = 1$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 362
+  last: 370
+references:
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-of-order-60

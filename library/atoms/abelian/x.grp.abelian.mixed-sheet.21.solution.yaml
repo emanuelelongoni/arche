@@ -1,0 +1,45 @@
+id: x.grp.abelian.mixed-sheet.21.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) Elementary divisors $4, 4, 3$; invariant factors $4, 12$; $G \cong C_4 \times C_{12}$. (b) $G_3 = \lbrace 1, 16, 61 \rbrace$; $G_2 = \langle 8 \rangle \times \langle 12 \rangle$, of order $16$. (c) $12$; the class of $2$. (d) $3$, $12$ and $24$.
+
+  (a) $65 = 5 \cdot 13$, so $G \cong (\mathbb{Z}/5)^\times \times (\mathbb{Z}/13)^\times$ ([[grp.products.crt]]), and the units modulo a prime form a cyclic group ([[grp.abelian.finite-subgroup-of-field-cyclic]]): $G \cong C_4 \times C_{12}$, of order $48$. Since $C_{12} \cong C_4 \times C_3$, the elementary divisors are $4, 4, 3$. The invariant factors are $4 \mid 12$ ([[grp.abelian.invariant-factors]]).
+
+  (b) $G_3 = G[3]$ has order $3$. The class $16$ is $1$ modulo $5$ and $3$ modulo $13$, and $3^3 = 27 \equiv 1$ modulo $13$; so $16$ has order $3$, and $G_3 = \lbrace 1, 16, 16^2 \rbrace$ with $16^2 = 256 = 3 \cdot 65 + 61$. $G_2 = G[4]$ has order $16$ and is isomorphic to $C_4 \times C_4$. The class $8$ has order $4$: $8^2 = 64 \equiv -1$. The class $12$ has order $4$: $12^2 = 144 = 2 \cdot 65 + 14$ and $14^2 = 196 = 3 \cdot 65 + 1$. And $\langle 8 \rangle = \lbrace 1, 8, 64, 57 \rbrace$ and $\langle 12 \rangle = \lbrace 1, 12, 14, 38 \rbrace$ meet only in $1$. So $\langle 8 \rangle \langle 12 \rangle$ has $16$ elements and equals $G_2$ ([[grp.products.internal-direct-product]]). Other choices of generators are possible.
+
+  (c) The exponent of $C_4 \times C_{12}$ is $12$. The class $2$ has order $4$ modulo $5$ ($2, 4, 3, 1$) and order $12$ modulo $13$ ($2^6 = 64 \equiv -1$, and $2^4 = 16 \equiv 3$, so neither $2^6$ nor $2^4$ is $1$). Under the isomorphism of (a) its order is the least common multiple of $4$ and $12$, which is $12$.
+
+  (d) In $G_2 \cong C_4 \times C_4$: $|G[2]| = 4$, so $3$ elements of order $2$ (they are $14$, $51$ and $64$), and $16 - 4 = 12$ of order $4$. $G_3$ has $2$ elements of order $3$. An element of order $12$ is a product of one of order $4$ and one of order $3$: $12 \cdot 2 = 24$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 830
+  last: 856
+solves: x.grp.abelian.mixed-sheet.21
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]]; [[tech.compute-order-as-lcm]] in (c); [[tech.count-elements-by-order]]
+    in (d).'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.argue-one-prime-at-a-time]]; [[tech.compute-order-as-lcm]] in (c); [[tech.count-elements-by-order]]
+    in (d).'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.argue-one-prime-at-a-time]]; [[tech.compute-order-as-lcm]] in (c); [[tech.count-elements-by-order]]
+    in (d).'
+references:
+- grp.abelian.eg-units-mod-21
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.invariant-factors
+- grp.products.crt
+- grp.products.internal-direct-product
+- tech.argue-one-prime-at-a-time
+- tech.compute-order-as-lcm
+- tech.count-elements-by-order
+- x.grp.abelian.primary-decomposition.02
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]]; [[tech.compute-order-as-lcm]] in (c); [[tech.count-elements-by-order]]
+    in (d).'
+  related_uses:
+  - '[[x.grp.abelian.primary-decomposition.02]] does the units modulo $35$; [[grp.abelian.eg-units-mod-21]].'

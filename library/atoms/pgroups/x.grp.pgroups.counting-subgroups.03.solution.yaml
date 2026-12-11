@@ -1,0 +1,34 @@
+id: x.grp.pgroups.counting-subgroups.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $C_p \times C_p$. (b) $Q_8$, with $p = 2$. (c) None. (d) Only $p = 2$; for example $V_4$ or $C_4 \times C_2$.
+
+  (a) $C_p \times C_p$ has $p^2 - 1$ elements of order $p$, and each subgroup of order $p$ holds $p - 1$ of them, so it has $p + 1$ such subgroups.
+
+  (b) $Q_8$ has one element of order $2$ ([[grp.pgroups.false-unique-subgroup-of-order-p-cyclic]]).
+
+  (c) By [[grp.pgroups.counting-subgroups]] with $k = 1$, the number is $1$ modulo $p$. If it were $2$, then $p$ would divide $2 - 1 = 1$, which is impossible.
+
+  (d) If the number is $3$, then $p$ divides $3 - 1 = 2$, so $p = 2$. $V_4$ has three elements of order $2$, hence three subgroups of order $2$; so does $C_4 \times C_2$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 440
+  last: 466
+solves: x.grp.pgroups.counting-subgroups.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.false-unique-subgroup-of-order-p-cyclic
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.sylow.counting
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same arithmetic on the Sylow count rules out $n_p = 2$ in [[grp.sylow.counting]]; the groups with
+    exactly one subgroup of order $p$ are [[grp.pgroups.unique-subgroup-of-order-p]].

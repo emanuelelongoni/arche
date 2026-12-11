@@ -1,0 +1,36 @@
+id: x.grp.actions.n-factorial.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $H$ be a subgroup of order $p^a$. Its index is $m$. If $m = 1$ then $H = G$, which is normal. Otherwise $n = m \ge 2$, and the only prime dividing $|H| = p^a$ is $p$, which is larger than $m$; so no prime smaller than $n$ divides $|H|$, and $H$ is normal by [[grp.actions.small-primes-missing-from-h]]. ([[grp.actions.smallest-prime-index]] would not be enough: it applies only when $m$ is a prime, which is then the smallest prime dividing $|G|$. For $|G| = 4 \cdot 5^a$, say, the index $4$ is not a prime.)
+
+  Now let $K$ be any subgroup of order $p^a$. Since $H$ is normal, $HK = KH$ and so $HK$ is a subgroup of $G$ ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]), and by the product formula ([[grp.cosets.product-formula]]) its order is $|H|\,|K| / |H \cap K| = p^{2a} / |H \cap K|$, a power of $p$. By Lagrange's theorem this power of $p$ divides $|G| = p^a m$. Since $0 < m < p$, the prime $p$ does not divide $m$, so the power is at most $p^a$. Thus $|HK| \le p^a = |H|$, and since $H \subseteq HK$ this forces $HK = H$. So $K \subseteq H$, and as the two have the same order, $K = H$. $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 538
+  last: 553
+solves: x.grp.actions.n-factorial.06
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: $H \subseteq HK$ with $|HK| \le |H|$, and $K \subseteq
+    H$ with $|K| = |H|$.'
+references:
+- grp.actions.small-primes-missing-from-h
+- grp.actions.smallest-prime-index
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: $H \subseteq HK$ with $|HK| \le |H|$, and $K \subseteq
+    H$ with $|K| = |H|$.'
+  related_uses:
+  - 'The subgroup is a Sylow $p$-subgroup, and the Sylow theorems give the same conclusion another way:
+    the number of Sylow $p$-subgroups divides $m$ and is congruent to $1$ modulo $p$, and $m < p$ leaves
+    only $1$ ([[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]]). The exercise is the first step
+    for the groups of order $pq$ ([[grp.sylow.order-pq]]).'

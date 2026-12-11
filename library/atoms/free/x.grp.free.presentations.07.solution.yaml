@@ -1,0 +1,42 @@
+id: x.grp.free.presentations.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Write $G_S = \langle X \mid R \cup S \rangle$ and $x'$ for the image of $x$ in $G_S$.
+
+  *A map $G \to G_S$.* The $x'$ generate $G_S$, and every word of $R$ has value $e$ in $G_S$. By [[grp.free.presentation-is-largest-model]], statement 3, there is a homomorphism $\psi \colon G \to G_S$, onto, with $\psi(\bar x) = x'$. It sends the value of a word in $G$ to its value in $G_S$, so $\psi(\bar s) = e$ for $s \in S$. So $\ker \psi$ is a normal subgroup containing every $\bar s$, hence contains $N$, and $\psi$ induces $\bar\psi \colon G/N \to G_S$ with $\bar\psi(\bar x N) = x'$ ([[grp.homs.quotient-universal-property]]).
+
+  *A map $G_S \to G/N$.* The cosets $\bar x N$ generate $G/N$. Every word of $R$ has value $e$ in $G$, hence in $G/N$; every word of $S$ has value $\bar s N = N$ in $G/N$. So [[grp.free.presentation-is-largest-model]], statement 3, gives a homomorphism $\chi \colon G_S \to G/N$ with $\chi(x') = \bar x N$.
+
+  *They are inverse.* $\chi \circ \bar\psi$ fixes each $\bar x N$, which generate $G/N$, so it is the identity; $\bar\psi \circ \chi$ fixes each $x'$, so it is the identity ([[grp.foundations.check-on-generators]]). $\blacksquare$
+
+  In particular, adding finitely many relators to a finite presentation gives a finite presentation of a quotient.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 589
+  last: 610
+solves: x.grp.free.presentations.07
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.factor-through-the-quotient]], to obtain $\bar\psi$; [[tech.check-on-generators]],
+    to see that the composites are identities.'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]], to obtain $\bar\psi$; [[tech.check-on-generators]],
+    to see that the composites are identities.'
+references:
+- grp.foundations.check-on-generators
+- grp.free.presentation-is-largest-model
+- grp.free.tietze-moves-preserve-the-group
+- grp.homs.quotient-universal-property
+- grp.homs.third-isomorphism
+- tech.check-on-generators
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]], to obtain $\bar\psi$; [[tech.check-on-generators]], to see
+    that the composites are identities.'
+  related_uses:
+  - '[[grp.homs.third-isomorphism]], which gives the same result by computing $\langle\!\langle R \cup
+    S \rangle\!\rangle / \langle\!\langle R \rangle\!\rangle$; [[grp.free.tietze-moves-preserve-the-group]],
+    where adding a relator that is already a consequence changes nothing.'

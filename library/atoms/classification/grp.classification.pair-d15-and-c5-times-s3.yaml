@@ -1,0 +1,30 @@
+id: grp.classification.pair-d15-and-c5-times-s3
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **An involution acting on an element of order 15, in two groups of order 30.**
+
+  *Case 1: $D_{15}$.* Take the symmetries of a regular $15$-gon. The rotation $r$ by a fifteenth of a turn has order $15$, and a reflection $s$ has order $2$. Reflecting, rotating and reflecting back is the rotation by the same angle in the other direction, so $s r s^{-1} = r^{-1} = r^{14}$. The subgroup $\langle r \rangle$ has $15$ elements and index $2$, and every element outside it is a reflection.
+
+  *Case 2: $C_5 \times S_3$.* Let $x$ generate $C_5$, let $\rho = (1\,2\,3)$ and $\sigma = (1\,2)$ in $S_3$, and put $a = (x, \rho)$ and $b = (e, \sigma)$. The components of $a$ commute and have orders $5$ and $3$, so $a$ has order $15$; $b$ has order $2$. Conjugation acts in each component separately:
+
+  $$b a b^{-1} = (x,\ \sigma \rho \sigma^{-1}) = (x,\ \rho^{-1}) ,$$
+
+  because $\sigma \rho \sigma^{-1} = (2\,1\,3) = (1\,3\,2) = \rho^{-1}$. A power $a^t = (x^t, \rho^t)$ equals $(x, \rho^{-1})$ exactly when $t \equiv 1 \pmod 5$ and $t \equiv -1 \pmod 3$; among $0, 1, \dots, 14$ only $t = 11$ does both. So $b a b^{-1} = a^{11}$. Again $\langle a \rangle$ has index $2$, since $b$ has even order and so is not in $\langle a \rangle$, and $\langle a \rangle \cup \langle a \rangle b$ is all $30$ elements.
+
+  **Prompt.** Both groups have an element $a$ of order $15$ (in Case 1, $a = r$) and an involution $b$ outside $\langle a \rangle$ with $b a b^{-1} = a^t$. In Case 1, $t = 14$; in Case 2, $t = 11$. What congruence must $t$ satisfy in any such group, and how many residues modulo $15$ satisfy it? What do the remaining ones do to the parts of order $3$ and $5$ of $a$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Conjugating twice by $b$ gives $b^2 a b^{-2} = a^{t^2}$, and $b^2 = e$, so $a^{t^2} = a$, that is $t^2 \equiv 1 \pmod{15}$. Here $14^2 = 196 = 13 \cdot 15 + 1$ and $11^2 = 121 = 8 \cdot 15 + 1$.
+
+  A residue $t$ satisfies $t^2 \equiv 1 \pmod{15}$ exactly when $t^2 \equiv 1$ modulo $3$ and modulo $5$, that is, when $t \equiv \pm 1 \pmod 3$ and $t \equiv \pm 1 \pmod 5$, since $3$ and $5$ are prime. That is four choices of signs, and the four residues are $1, 4, 11, 14$. Each sign says what $b$ does to one part of $a$: $a^5$ has order $3$ and $a^3$ has order $5$, and $b$ fixes or inverts each. In $D_{15}$ it inverts both ($t = 14$); in $C_5 \times S_3$ it inverts the part of order $3$ and fixes the part of order $5$ ($t = 11$). The other two choices are $t = 4$ (fix the part of order $3$, invert the part of order $5$: the group $C_3 \times D_5$) and $t = 1$ (fix both: the cyclic group $C_{30}$). The lesson proves that these four are all the groups of order $30$.
+
+  </details>
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 143
+  last: 164
+references: []

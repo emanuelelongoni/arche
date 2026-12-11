@@ -1,0 +1,35 @@
+id: grp.products.holomorph-of-complete-group.proof-left-times-right
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on complete groups: left translations times right translations.**
+
+  *Idea.* In general $LR = L \rtimes \operatorname{Inn}(G)$ is the image of $G \times G$ with kernel the diagonal of the centre. If every automorphism is inner, $LR$ is the whole holomorph; if the centre is trivial, the kernel is trivial.
+
+  *Part 1.* By [[grp.products.holomorph-as-normaliser]], $N = N_{\mathrm{Sym}(G)}(L) = L\operatorname{Aut}(G)$. Since $\operatorname{Aut}(G) = \operatorname{Inn}(G)$, this is $L\operatorname{Inn}(G)$, which equals $LR$ by [[grp.products.left-and-right-translations]]. By the same theorem $\Psi : G \times G \to LR = N$ is a surjective homomorphism with kernel $\lbrace (z, z) : z \in Z(G) \rbrace$, which is trivial because $Z(G)$ is. So $\Psi$ is an isomorphism. It carries $G \times \lbrace e \rbrace$ onto $L$ and $\lbrace e \rbrace \times G$ onto $R$, so $N$ is the internal direct product of $L$ and $R$ ([[grp.products.internal-direct-product]], part 2).
+
+  *Part 2.* For $g, h, x \in G$, $\Theta(gh^{-1}, c_h)(x) = gh^{-1}\, h x h^{-1} = g x h^{-1} = \Psi(g, h)(x)$. So the map $(g, h) \mapsto (gh^{-1}, c_h)$ is $\Theta^{-1} \circ \Psi$, the composite of the isomorphism $\Psi : G \times G \to N$ with the inverse of the isomorphism $\Theta : \operatorname{Hol}(G) \to N$. $\blacksquare$
+
+  For a finite complete group the surjectivity can be had by counting instead: $LR$ has $|G|^2/|Z(G)| = |G|^2$ elements, and $N$ has $|G| \cdot |\operatorname{Aut}(G)| = |G| \cdot |G/Z(G)| = |G|^2$ elements, so the subgroup $LR$ is all of $N$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 523
+  last: 537
+cited_uses:
+- atom: grp.products.holomorph-as-normaliser
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
+- atom: grp.products.left-and-right-translations
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
+legacy_target: grp.products.holomorph-of-complete-group
+references:
+- grp.products.holomorph-as-normaliser
+- grp.products.internal-direct-product
+- grp.products.left-and-right-translations
+annotations:
+  uses_note:
+  - '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
+  packaging:
+  - Direct.

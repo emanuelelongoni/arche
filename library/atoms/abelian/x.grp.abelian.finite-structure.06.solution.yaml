@@ -1,0 +1,35 @@
+id: x.grp.abelian.finite-structure.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) $C_4 \times C_4$ and $C_8 \times C_2$ both have order $16$ and $|G[2]| = 2 \cdot 2 = 4$, so $3$ elements of order $2$ each. The second has an element of order $8$ and the first has none, since its exponent is $4$.
+
+  (b) $C_8 \times C_8$ and $C_{16} \times C_4$ both have order $64$. For $p = 2$: $|G[2]| = 2 \cdot 2 = 4$ in both, and $|G[4]| = 4 \cdot 4 = 16$ in both, so each has $3$ elements of order $2$ and $16 - 4 = 12$ of order $4$; for odd $p$ both have none. The second has an element of order $16$ and the first does not.
+
+  (c) Together with the identity, the elements of order $p$ form $G[p]$, so $|G[p]| = p$ and $r_{p,1}(G) = 1$ for every prime $p$ dividing $|G|$. So for each such $p$ there is exactly one elementary divisor that is a power of $p$, say $p^{a_p}$, and $G$ is isomorphic to the product of the cyclic groups $C_{p^{a_p}}$. These orders are pairwise coprime, so the product is cyclic by [[grp.products.crt]].
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 529
+  last: 552
+solves: x.grp.abelian.finite-structure.06
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.false-same-order-and-exponent-isomorphic
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.foundations.cyclic-by-counting
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The counts in (a) and (b) see only the first one or two levels of each prime; [[grp.abelian.false-same-order-and-exponent-isomorphic]]
+    sees only the top. Part (c) is close to [[grp.abelian.unique-subgroup-of-order-p-cyclic]] and to [[grp.foundations.cyclic-by-counting]].

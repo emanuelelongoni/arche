@@ -1,0 +1,21 @@
+id: x.grp.products.semidirect-families.13
+kind: problem
+cluster: products
+status: draft
+body: |-
+  **Exercise 13.** For $m = 3$ the following argument is a correct proof that $D_6 \cong D_3 \times C_2$. Here it is with $m = 2$, as a "proof" that $D_4 \cong D_2 \times C_2$. The conclusion is false, since $D_4$ is not abelian and $D_2 \times C_2$ is. Exactly one step is wrong. Which one, and why?
+
+  1. In $D_4 = D_{2m}$ let $N = \lbrace e, r^2, s, r^2 s \rbrace$, the set of elements $r^{2k} s^j$. By the product rule it is closed under products, so it is a subgroup. It has $2m = 4$ elements, so its index is $2$ and it is normal.
+  2. The map $(i, j) \mapsto r^{2i} s^j$ is an isomorphism from $C_m \rtimes_{-1} C_2$ to $N$, because $r^2$ has order $m$, $s$ has order $2$ and $s r^2 s^{-1} = r^{-2}$. So $N \cong D_m = D_2$.
+  3. Let $Z = \langle r^m \rangle = \lbrace e, r^2 \rbrace$. The element $r^m$ commutes with $r$, and $s r^m s^{-1} = r^{-m} = r^m$. So $r^m$ is central and $Z$ is a normal subgroup of order $2$.
+  4. $N \cap Z = \lbrace e \rbrace$, because $r^m$ is not among the elements $r^{2k} s^j$ of $N$.
+  5. Two normal subgroups that meet only in $e$ and whose orders multiply to the order of the group make the group their internal direct product. Here $|N| \cdot |Z| = 2m \cdot 2 = |D_{2m}|$. So $D_{2m} \cong N \times Z \cong D_m \times C_2$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1032
+  last: 1055
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

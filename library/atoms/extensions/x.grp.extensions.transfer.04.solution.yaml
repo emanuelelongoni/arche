@@ -1,0 +1,31 @@
+id: x.grp.extensions.transfer.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** True.
+
+  The transfer is a homomorphism from $G$ to the abelian group $H/H'$. Every homomorphism to an abelian group factors through $G/G'$ ([[grp.solvable.abelianisation-universal-property]]), which here is trivial. So the transfer is trivial. For instance, $A_5$ is perfect ([[grp.solvable.perfect-group]]), so the transfer from $A_5$ to $A_4/A_4'$, a group of order $3$, is trivial, although $A_4/A_4'$ is not.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 385
+  last: 400
+solves: x.grp.extensions.transfer.04
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]. The question about a homomorphism into an abelian group is pushed into
+    $G/G''$.'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.extensions.eg-transfer-from-s4-to-d4
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.perfect-group
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]. The question about a homomorphism into an abelian group is pushed into $G/G''$.'
+  related_uses:
+  - The same reasoning shows in [[grp.extensions.eg-transfer-from-s4-to-d4]] that a transfer out of $S_4$
+    factors through $S_4/A_4$, and it is the second check in Exercise 10. The transfer is useful exactly
+    when it is not trivial, which is why theorems built on it, such as [[grp.extensions.burnside-normal-complement]],
+    produce normal subgroups of groups that are far from perfect.

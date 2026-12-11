@@ -1,0 +1,43 @@
+id: x.grp.homs.homomorphisms.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) The sign $S_3 \to \lbrace 1, -1 \rbrace$ is a homomorphism, and it is surjective because $\operatorname{sgn}(1\,2) = -1$ and $\operatorname{sgn}(e) = 1$.
+
+  (b) Let $f$ be a homomorphism from $S_3$ to a group $Q$ of order $3$. Each transposition $t$ has order $2$, so $f(t)$ has order dividing $2$ by [[grp.homs.order-of-image-element]]. Every element of $Q$ has order dividing $3$, by Lagrange's theorem ([[grp.cosets.lagrange]]) applied to the subgroup it generates. The only common divisor of $2$ and $3$ is $1$, so $f(t) = e$. Thus all three transpositions lie in $\ker f$, which is a subgroup ([[grp.homs.kernel-image-subgroups]]). The transpositions generate $S_3$: $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3\,2)^2 = (1\,2\,3)$, so every element of $S_3$ is a product of transpositions. So $\ker f = S_3$, and $f$ is trivial; it is not surjective.
+
+  A search of all $3^6$ maps from $S_3$ to $\mathbb{Z}/3$ confirms that only the trivial map is a homomorphism, and of all $2^6$ maps to $\mathbb{Z}/2$, exactly two are: the trivial map and the sign.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 647
+  last: 669
+solves: x.grp.homs.homomorphisms.12
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in (b): the order of $f(t)$ divides both $2$ and
+    $3$, the second by Lagrange''s theorem, so it is $1$. [[tech.check-on-generators]] in (b): the kernel
+    is a subgroup containing a generating set.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in (b): the order of $f(t)$ divides both $2$ and
+    $3$, the second by Lagrange''s theorem, so it is $1$. [[tech.check-on-generators]] in (b): the kernel
+    is a subgroup containing a generating set.'
+references:
+- grp.cosets.lagrange
+- grp.homs.kernel-image-subgroups
+- grp.homs.order-of-image-element
+- grp.permutations.generators-of-sn
+- tech.check-on-generators
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]] in (b): the order of $f(t)$ divides both $2$ and $3$, the
+    second by Lagrange''s theorem, so it is $1$. [[tech.check-on-generators]] in (b): the kernel is a
+    subgroup containing a generating set.'
+  related_uses:
+  - That transpositions generate $S_n$ is [[grp.permutations.generators-of-sn]]. The same argument shows
+    that every homomorphism from $S_n$ to a group of odd order is trivial. The step from the two orders
+    to $f(t) = e$ is the one that shows that subgroups of coprime orders meet only in $e$, by Lagrange's
+    theorem ([[grp.cosets.lagrange]]) applied twice.

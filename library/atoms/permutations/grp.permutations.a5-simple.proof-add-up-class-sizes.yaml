@@ -1,0 +1,41 @@
+id: grp.permutations.a5-simple.proof-add-up-class-sizes
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that $A_5$ is simple: add up class sizes.**
+
+  *Idea.* A normal subgroup is a union of conjugacy classes that includes $\lbrace e \rbrace$, and its order divides $60$. No sum of $1$ with some of $15, 20, 12, 12$ divides $60$, except $1$ and $60$.
+
+  Let $N$ be a normal subgroup of $A_5$. By [[grp.permutations.normal-iff-union-of-classes]], $N$ is a union of conjugacy classes of $A_5$, and one of them is $\lbrace e \rbrace$ because $e \in N$. The classes of $A_5$ have sizes $1, 15, 20, 12, 12$ ([[grp.permutations.classes-of-a5]]). So
+
+  $$|N| = 1 + (\text{a sum of some of the numbers } 15,\ 20,\ 12,\ 12) .$$
+
+  The sixteen ways of choosing which of the four numbers to include give the totals
+
+  $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60$$
+
+  (the table is in [[grp.permutations.eg-a5-table-of-class-sums]]). By Lagrange's theorem ([[grp.cosets.lagrange]]), $|N|$ divides $60$, so $|N|$ is one of $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. The only numbers in both lists are $1$ and $60$. If $|N| = 1$ then $N = \lbrace e \rbrace$, and if $|N| = 60$ then $N = A_5$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 254
+  last: 271
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.classes-of-a5
+  citation: '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.normal-iff-union-of-classes
+  citation: '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
+legacy_target: grp.permutations.a5-simple
+references:
+- grp.cosets.lagrange
+- grp.permutations.classes-of-a5
+- grp.permutations.eg-a5-table-of-class-sums
+- grp.permutations.normal-iff-union-of-classes
+- tech.build-normal-subgroups-from-classes
+annotations:
+  uses_note:
+  - '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a finite list of candidates, all but two excluded by arithmetic. The move is [[tech.build-normal-subgroups-from-classes]].'

@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.normaliser-condition.12.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Both are false.
+
+  (a) The formulas $(\ast)$ hold in $D_\infty$ with the same proof: $s^{r^j} = r^{-2j} s$ and $s^{r^j s} = r^{2j} s$. These equal $s$ only for $j = 0$, because $r$ has infinite order. So $N(\langle s \rangle) = \langle s \rangle$, which is proper.
+
+  (b) Let $M = \langle r^3, s \rangle$, whose elements are the $r^{3m}$ and the $r^{3m} s$. It is maximal: if $M \le K$, then $K \cap \langle r \rangle$ is a subgroup $\langle r^d \rangle$ of the infinite cyclic group $\langle r \rangle$ containing $r^3$, so $d \in \lbrace 1, 3 \rbrace$. If $d = 1$ then $K \ge \langle r, s \rangle = D_\infty$. If $d = 3$, then any $r^j s \in K$ gives $r^j = r^j s \cdot s \in K$, so $3 \mid j$; hence $K = M$. But $M$ is not normal: $s^r = r^{-2} s$ and $3 \nmid -2$. (Its index is $3$, a prime.)
+
+  So $D_\infty$ is not nilpotent, since a nilpotent group would satisfy both; this agrees with its lower central series, $\gamma_1 = D_\infty$ and $\gamma_i = \langle r^{2^{i-1}} \rangle$ for $i \ge 2$, which never reaches $1$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 763
+  last: 785
+solves: x.grp.nilpotent.normaliser-condition.12
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.nilpotent.false-residually-nilpotent-is-nilpotent
+- grp.zoo.infinite-dihedral
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - $D_\infty$ is [[grp.zoo.infinite-dihedral]]; it is also the witness in [[grp.nilpotent.false-residually-nilpotent-is-nilpotent]].
+    Its finite quotients of the form $D_{2^k}$ (by the normal subgroups $\langle r^{2^k} \rangle$) are
+    nilpotent and satisfy both properties; its quotient $D_3 = S_3$, by $\langle r^3 \rangle$, fails both,
+    through the images of the same subgroups.

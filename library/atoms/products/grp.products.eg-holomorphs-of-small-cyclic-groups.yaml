@@ -1,0 +1,27 @@
+id: grp.products.eg-holomorphs-of-small-cyclic-groups
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (the holomorphs of $C_2, \dots, C_8$).** By [[grp.products.holomorph-of-cyclic]], $\operatorname{Hol}(C_n)$ is the group of maps $x \mapsto ax + b$ of $\mathbb{Z}/n$ with $a$ a unit.
+
+  | $n$ | units modulo $n$ | order $n\varphi(n)$ | $\operatorname{Hol}(C_n)$ |
+  |---|---|---|---|
+  | $2$ | $1$ | $2$ | $C_2$ |
+  | $3$ | $1, 2$ | $6$ | $D_3 \cong S_3$, all permutations of three points |
+  | $4$ | $1, 3$ | $8$ | $D_4$ |
+  | $5$ | $1, 2, 3, 4$ | $20$ | $\operatorname{Aff}(\mathbb{F}_5)$, the Frobenius group of order $20$ ([[grp.zoo.f20]]) |
+  | $6$ | $1, 5$ | $12$ | $D_6 \cong S_3 \times C_2$ |
+  | $7$ | $1, \dots, 6$ | $42$ | $\operatorname{Aff}(\mathbb{F}_7)$ |
+  | $8$ | $1, 3, 5, 7$ | $32$ | $C_8 \rtimes (C_2 \times C_2)$ |
+
+  For $n = 3, 4, 6$ the only units are $\pm 1$, so $\operatorname{Hol}(C_n) = \mathbb{Z}/n \rtimes \lbrace \pm 1 \rbrace$ with $-1$ acting by inversion. That is $C_n \rtimes_{-1} C_2$, which is $D_n$ by [[grp.products.dihedral-as-semidirect]]. For $n = 4$ these are the eight symmetries of a square acting on its corners ([[grp.products.eg-affine-maps-of-z4]]). For $n = 6$, the centre is $\lbrace \mathrm{id}, t_3 \rbrace$, the maps $x \mapsto \pm x + b$ with $b$ even form a normal subgroup of order $6$ isomorphic to $S_3$ that meets the centre only in the identity, and so $\operatorname{Hol}(C_6) \cong S_3 \times C_2$, in agreement with $\operatorname{Hol}(C_3) \times \operatorname{Hol}(C_2)$ (Exercise 7(b)). For $n = 8$ the units form a four-group, not a cyclic group; Exercise 17 looks inside this holomorph. The numbers of elements of each order are the subject of Exercise 2.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 599
+  last: 613
+references:
+- grp.products.dihedral-as-semidirect
+- grp.products.eg-affine-maps-of-z4
+- grp.products.holomorph-of-cyclic
+- grp.zoo.f20

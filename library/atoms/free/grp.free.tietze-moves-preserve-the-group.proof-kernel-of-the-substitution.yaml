@@ -1,0 +1,62 @@
+id: grp.free.tietze-moves-preserve-the-group.proof-kernel-of-the-substitution
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of the case (T3) (the kernel of the substitution $z := w$).**
+
+  *Idea.* Substituting $w$ for $z$ is a homomorphism from the free group on $X \cup \lbrace z \rbrace$ onto the free group on $X$. Follow it by the quotient map to $P$ and compute the kernel: it is exactly the normal closure of $R$ and $z^{-1}w$. The first isomorphism theorem then identifies $Q$ with $P$.
+
+  Let $X' = X \cup \lbrace z \rbrace$. The reduced words in $X$ are reduced words in $X'$, and $F(X)$ is a subgroup of $F(X')$ ([[grp.free.maps-between-free-groups]]). Write $w_0 = \rho(w) \in F(X)$. Let $N = \langle\!\langle R \rangle\!\rangle$, a normal subgroup of $F(X)$, with quotient map $\pi \colon F(X) \to P$; and let $M$ be the normal closure in $F(X')$ of the reduced forms of the words of $R$ together with $z^{-1} w_0$, so that $Q = F(X')/M$. (The word $z^{-1}w_0$ is reduced, since $w_0$ is reduced and has no letter $z$, and it is the reduced form of $z^{-1}w$.)
+
+  By [[grp.free.universal-property]] there is a homomorphism $\psi \colon F(X') \to F(X)$ with $\psi(x) = x$ for $x \in X$ and $\psi(z) = w_0$. Its restriction to $F(X)$ is a homomorphism $F(X) \to F(X)$ fixing the basis $X$, so $\psi(u) = u$ for all $u \in F(X)$; in particular $\psi$ is onto. Put $f = \pi \circ \psi \colon F(X') \to P$, a homomorphism onto $P$, and let $K$ be its kernel, a normal subgroup of $F(X')$ ([[grp.homs.homomorphism]]).
+
+  *$M \subseteq K$.* For $r \in R$: $f(\rho(r)) = \pi(\rho(r)) = e$. And $f(z^{-1}w_0) = \pi(\psi(z)^{-1} \psi(w_0)) = \pi(w_0^{-1} w_0) = e$. So the normal subgroup $K$ contains the elements of which $M$ is the normal closure, and $M \subseteq K$.
+
+  *$K \subseteq M$.* Let $L$ be the normal closure of $z^{-1}w_0$ in $F(X')$; then $L \subseteq M$. Let $q \colon F(X') \to F(X')/L$ be the quotient map. The two homomorphisms $q$ and $q \circ \psi$ from $F(X')$ to $F(X')/L$ agree on the basis: on $x \in X$ both give $q(x)$, and on $z$ they give $q(z)$ and $q(w_0)$, which are equal because $z^{-1}w_0 \in L$. By the uniqueness in [[grp.free.universal-property]], $q = q \circ \psi$. So for every $u \in F(X')$,
+
+  $$u^{-1}\, \psi(u) \in L \subseteq M .$$
+
+  Next, $M \cap F(X)$ is a normal subgroup of $F(X)$ containing the reduced forms of the words of $R$, so it contains $N$ ([[grp.cosets.normal-closure]]); that is, $N \subseteq M$. Now let $u \in K$. Then $\pi(\psi(u)) = e$, so $\psi(u) \in N \subseteq M$, and $u = \psi(u)\,\big(u^{-1}\psi(u)\big)^{-1} \in M$.
+
+  So $K = M$. By [[grp.homs.first-isomorphism]], $f$ induces an isomorphism $\bar f \colon Q = F(X')/M \to P$ with $\bar f(\bar x^Q) = \pi(x) = \bar x^P$ and $\bar f(\bar z^Q) = \pi(w_0) = \bar w^P$. Its inverse is the isomorphism $\tau$ of statement 2. $\blacksquare$
+
+
+  **The two proofs compared.** Proof A never looks inside the groups: it uses only that homomorphisms out of a presented group are fixed by images of generators that satisfy the relators, and the same argument works wherever von Dyck's theorem does. Proof B works in the free groups and proves more than the isomorphism: it shows that $M = \lbrace u \in F(X') : \psi(u) \in N \rbrace$. So a word in $X \cup \lbrace z \rbrace$ has value $e$ in $Q$ exactly when the word obtained by substituting $w$ for $z$ has value $e$ in $P$. Proof A hides this, although it can be recovered from it (apply $\beta$). Proof B uses the first isomorphism theorem and the description of free groups by reduced words; Proof A needs neither. The ideas are different: A constructs an inverse, B computes a kernel.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 249
+  last: 272
+cited_uses:
+- atom: grp.cosets.normal-closure
+  citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+- atom: grp.free.maps-between-free-groups
+  citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+- atom: tech.factor-through-the-quotient
+  citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+legacy_target: grp.free.tietze-moves-preserve-the-group
+references:
+- grp.cosets.normal-closure
+- grp.free.maps-between-free-groups
+- grp.free.universal-property
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+- tech.factor-through-the-quotient
+annotations:
+  uses_note:
+  - '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
+    [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
+  packaging:
+  - Direct; two inclusions.

@@ -1,0 +1,25 @@
+id: grp.sylow.order-p-times-q-power.proof-special-case
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A for order $p q^k$: the index $p$ is smaller than $q$.**
+
+  *Idea.* Read the order with the larger prime in front: $p q^k = q^k \cdot p$ with $p < q$.
+
+  Apply [[grp.sylow.index-below-p]] with the prime $q$ in place of $p$, exponent $k$ and $m = p$. Since $1 \le p < q$, the hypothesis holds, and the Sylow $q$-subgroup is unique and normal. Unwound, the arithmetic is: $n_q$ divides $p$ and $n_q \equiv 1 \pmod q$; $p \not\equiv 1 \pmod q$ because $0 < p - 1 < q$; so $n_q = 1$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 203
+  last: 212
+cited_uses:
+- atom: grp.sylow.index-below-p
+  citation: '[[grp.sylow.index-below-p]].'
+legacy_target: grp.sylow.order-p-times-q-power
+references:
+- grp.sylow.index-below-p
+annotations:
+  uses_note:
+  - '[[grp.sylow.index-below-p]].'
+  packaging:
+  - Direct; a special case.

@@ -1,0 +1,358 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.homs-and-automorphisms-of-products",
+    "title": "Homomorphisms of products, automorphisms and cancellation",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Every statement is about the direct product G x H, its projections p_1, p_2 and, for abelian groups, the additive notation A ⊕ B."
+      },
+      {
+        "id": "grp.products.product-universal-property",
+        "reason": "The proof of the theorem on maps between sums of abelian groups, Proof A of cancellation and the solution of Exercise 18 treat a homomorphism into a product as a tuple of homomorphisms into the factors."
+      },
+      {
+        "id": "x.grp.products.direct-product.10",
+        "reason": "Proof A of cancellation, fact (ii), and line C of Exercise 18 use the n-factor form of the universal property, which is part (a) of that exercise."
+      },
+      {
+        "id": "grp.products.factors-in-product",
+        "reason": "The proof of the theorem on maps out of a product uses that the inclusions are homomorphisms, that G x 1 and 1 x H commute elementwise and that (g, h) = (g, e)(e, h); the proof of the theorem on factorwise automorphisms uses the inclusions and the subgroups G x 1 and 1 x H; the solution of Exercise 13 uses that G x 1 and 1 x H are normal, commute elementwise and have product G x H."
+      },
+      {
+        "id": "grp.products.product-commutative-associative",
+        "reason": "The definition of a cancellable group uses that isomorphic factors give isomorphic products (part 4), that A x G is isomorphic to G x A (part 1) and that A x 1 is isomorphic to A (part 3); the proof that the three forms of cancellation agree uses part 4; Exercise 8 uses the swap (part 1); Proof B of cancellation reorders, regroups and replaces factors (parts 1, 2 and 4); the solutions of Exercises 6 and 21, and the remark on the hypotheses of the theorem on automorphisms of a power, regroup factors (parts 1 and 2)."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The example of S_3 x C_2, the proof of part 3 of the theorem on automorphisms of a power and the remark on its hypotheses, and the solutions of Exercises 8 and 14 compute centres, centralisers and derived subgroups of a product factor by factor."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The proof that the three forms of cancellation agree passes between internal and external products by both parts of the recognition theorem; the solution of Exercise 19 uses part 1 to pass from its internal decompositions to external products; the solution of Exercise 8(b) uses that two normal subgroups meeting only in the identity have a product with |M||N| elements."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Parts 2 and 3 of the proof of the theorem on automorphisms of a power (part 2 for the normality of each factor) and Proof B of cancellation treat G^n and products of several indecomposable factors as internal products of n normal subgroups, and Proof B passes from the internal decompositions of A and B to external products."
+      },
+      {
+        "id": "grp.products.direct-factor",
+        "reason": "The solution of Exercise 19 checks the three conditions of an internal direct product of two subgroups."
+      },
+      {
+        "id": "grp.products.direct-factor-quotient",
+        "reason": "The remark after the three forms of cancellation uses that a direct complement of K in W is isomorphic to W/K."
+      },
+      {
+        "id": "grp.products.direct-sum",
+        "reason": "The witness to the false statement on cancellation for infinite groups and Exercise 19 use the direct sum of countably many groups."
+      },
+      {
+        "id": "grp.products.infinite-direct-product",
+        "reason": "Part (d) of Exercise 19 repeats the construction in the product of countably many copies of C_2."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The solutions of Exercises 6 and 21 split cyclic groups of composite order into products of cyclic groups of coprime orders; the solution of Exercise 15 uses that C_m x C_n is cyclic when gcd(m, n) = 1."
+      },
+      {
+        "id": "grp.products.product-of-cyclics-cyclic-iff",
+        "reason": "The solution of Exercise 15 uses that a product of cyclic groups of pairwise coprime orders is cyclic."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Homomorphisms, kernels and images are used throughout; Hom(G, K) is the set of homomorphisms from G to K."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof that homomorphism counts determine a finite group sorts homomorphisms by their kernels, which are normal subgroups."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof that homomorphism counts determine a finite group factors each homomorphism through the quotient by its kernel; the solution of Exercise 16 finds the order of an image."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Aut(G) and its group structure under composition are used throughout."
+      },
+      {
+        "id": "grp.homs.determined-on-generators",
+        "reason": "Proof B on automorphisms of C_p^n, the proof of the theorem on automorphisms of a power and the solutions of Exercises 2(b), 3, 4, 9 and 12 fix a homomorphism by the images of generators."
+      },
+      {
+        "id": "grp.homs.homs-between-cyclic",
+        "reason": "The pair, the example on Hom(C_m x C_n, C_k) and the solution of Exercise 2 count homomorphisms between cyclic groups."
+      },
+      {
+        "id": "grp.homs.homs-from-cyclic",
+        "reason": "The solutions of Exercises 12 and 17 use that a homomorphism from C_n is the choice of an element x with x^n = e."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The solutions of Exercises 6 and 15 use that Aut(C_n) is isomorphic to the unit group of Z/n."
+      },
+      {
+        "id": "grp.homs.aut-of-v4",
+        "reason": "The example on permutations that are not automorphisms and the solution of Exercise 17 use that Aut(V_4) is S_3, acting on the three non-identity elements."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "The example of S_3 x C_2 uses that Aut(S_3) is isomorphic to S_3, of order 6; the solution of Exercise 8 and the remark on the hypotheses of the theorem on automorphisms of a power use the order 6."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Exercise 14 asks which subgroups of a product are characteristic, and the false statement that automorphisms preserve the factors contrasts normal with characteristic; both use the definition."
+      },
+      {
+        "id": "grp.homs.centre-characteristic",
+        "reason": "The example of S_3 x C_2 and the solution of Exercise 14 use that every automorphism carries the centre onto itself."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "Part 2 of the theorem on automorphisms of a power and Exercise 13 are about non-abelian simple groups."
+      },
+      {
+        "id": "grp.homs.image-of-normal-subgroup",
+        "reason": "The solution of Exercise 13 uses that a surjective homomorphism carries normal subgroups to normal subgroups."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The theorem on central automorphisms is built from homomorphisms into Z(G)."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Part 3 of the theorem on factorwise automorphisms and the solution of Exercise 14(c) use that the order of an element divides the order of the group; Step 2 of Proof B on automorphisms of C_p^n and the solutions of Exercises 4, 9(b), 10 and 12(a) use that the order of a subgroup divides the order of the group, in Proof B and Exercises 9(b), 10 and 12(a) in the form that a subgroup of a group of prime order p is trivial or everything."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "Proof A on automorphisms of C_p^n identifies C_p^n with the vector space F_p^n; the identification is checked again there."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Proof A on automorphisms of C_p^n ends by quoting the order of GL_n(F_p)."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The example of C_4 x C_2 and the solution of Exercise 4 use that D_4 and Q_8 are the only non-abelian groups of order 8."
+      },
+      {
+        "id": "grp.series.indecomposable-group",
+        "reason": "Proof B of cancellation and part 3 of the theorem on automorphisms of a power use the definition of an indecomposable group."
+      },
+      {
+        "id": "grp.series.direct-decomposition-exists",
+        "reason": "Proof B of cancellation writes each finite group as a product of finitely many indecomposable groups."
+      },
+      {
+        "id": "grp.series.krull-remak-schmidt",
+        "reason": "Proof B of cancellation compares two decompositions into indecomposable factors."
+      },
+      {
+        "id": "grp.series.unique-decomposition-without-central-automorphisms",
+        "reason": "Part 3 of the theorem on automorphisms of a power is deduced from it."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "The solution of Exercise 15 writes a finite abelian group as the direct sum of its p-parts."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The solution of Exercise 15 uses that a non-cyclic finite abelian p-group has two cyclic direct summands."
+      }
+    ],
+    "techniques": [
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.count-by-successive-choices",
+      "tech.map-into-a-product-by-components",
+      "tech.induct-on-the-order",
+      "tech.compare-sizes-to-force-equality",
+      "tech.do-linear-algebra-over-fp",
+      "tech.show-normal-by-uniqueness",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.distinguish-by-an-invariant",
+      "tech.argue-one-prime-at-a-time",
+      "tech.partition-and-compare-sizes",
+      "tech.test-against-infinite-groups"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.homs-out-of-product",
+        "rel": "contrasts-with",
+        "to": "grp.products.product-universal-property",
+        "reason": "Every pair of homomorphisms K -> G and K -> H gives a homomorphism into G x H, but a pair G -> K and H -> K gives a homomorphism out of G x H only when the two images commute elementwise; the false statement on maps out of a product is the witness."
+      },
+      {
+        "from": "grp.products.homs-from-sum-commuting-images",
+        "rel": "generalises",
+        "to": "grp.products.homs-out-of-product",
+        "reason": "For a family of two groups the direct sum is G x H, and the condition that the images of distinct members commute is the condition here."
+      },
+      {
+        "from": "grp.products.endomorphisms-as-matrices",
+        "rel": "uses",
+        "to": "grp.products.homs-out-of-product",
+        "reason": "A homomorphism out of A ⊕ B into an abelian group is a pair of homomorphisms with no condition, because images in an abelian group always commute; this gives the columns of the matrix."
+      },
+      {
+        "from": "grp.products.aut-of-elementary-abelian",
+        "rel": "uses",
+        "to": "grp.pgroups.elementary-abelian",
+        "reason": "An elementary abelian p-group is a vector space over F_p, so its automorphisms are the invertible linear maps."
+      },
+      {
+        "from": "grp.products.aut-of-elementary-abelian",
+        "rel": "illuminates",
+        "to": "grp.linear.order-of-gl",
+        "reason": "Proof B counts the automorphisms of C_p^n as the ordered generating n-tuples, and these are the ordered bases whose number is the order of GL_n(F_p)."
+      },
+      {
+        "from": "grp.products.aut-of-product-factorwise",
+        "rel": "illuminates",
+        "to": "grp.homs.false-aut-of-product",
+        "reason": "It says exactly which automorphisms of G x H come from pairs, namely those keeping both factors, so every automorphism that moves a factor is a witness to that false statement."
+      },
+      {
+        "from": "grp.products.aut-of-product-factorwise",
+        "rel": "same-idea-as",
+        "to": "grp.products.aut-of-coprime-product",
+        "reason": "For coprime orders both see G x 1 as the set of elements whose order divides |G|, which every automorphism keeps."
+      },
+      {
+        "from": "grp.products.central-automorphisms-of-product",
+        "rel": "specialises",
+        "to": "grp.series.central-automorphism",
+        "reason": "The automorphism (g, h) -> (g f(h), h) is x -> x z(x) for the homomorphism z(g, h) = (f(h), e) from G x H into its centre."
+      },
+      {
+        "from": "grp.products.aut-of-power",
+        "rel": "illuminates",
+        "to": "grp.products.wreath-product",
+        "reason": "The automorphisms of G^n that permute the coordinates and apply an automorphism of G in each form a copy of the wreath product of Aut(G) by S_n, of order |Aut(G)|^n n!."
+      },
+      {
+        "from": "grp.products.cancellation",
+        "rel": "uses",
+        "to": "grp.products.hom-counts-determine-group",
+        "reason": "Proof A divides the counts of homomorphisms into A x G by the counts into G and then concludes A ≅ B from equal counts."
+      },
+      {
+        "from": "grp.products.cancellation.proof-unique-indecomposable-factors",
+        "rel": "uses",
+        "to": "grp.series.krull-remak-schmidt",
+        "reason": "The two lists of indecomposable factors of A x G and of B x H agree up to isomorphism and order by that theorem, and removing the factors of G leaves those of A and B."
+      },
+      {
+        "from": "grp.series.cancellation-and-roots",
+        "rel": "generalises",
+        "to": "grp.products.cancellation",
+        "reason": "That theorem assumes only the chain conditions on normal subgroups, which every finite group satisfies."
+      },
+      {
+        "from": "grp.products.false-cancellation-for-infinite-groups",
+        "rel": "same-idea-as",
+        "to": "grp.series.false-cancellation-in-all-groups",
+        "reason": "Both rest on Z x K being isomorphic to K for the direct sum K of countably many copies of Z, so that a factor is absorbed."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/homs_and_automorphisms.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 21 changed units, the units with an error or gap in round 1, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 143,
+      "last": 149,
+      "text": "# Homomorphisms of products, automorphisms and cancellation\n\nThroughout, $G$, $H$, $K$ are groups with identity $e$, and $G \\times H$ is their direct product with projections $p_1, p_2$ and inclusions $\\iota_1(g) = (g, e)$, $\\iota_2(h) = (e, h)$ ([[grp.products.direct-product]], [[grp.products.factors-in-product]]). We write $G \\times 1 = \\iota_1(G)$ and $1 \\times H = \\iota_2(H)$. $\\operatorname{Hom}(G, K)$ is the set of homomorphisms from $G$ to $K$. Abelian groups are written additively when that is said, with $A \\oplus B$ for their product. For a prime $p$, $\\mathbb{F}_p$ is the field $\\mathbb{Z}/p$, and $C_p^n$ is the product of $n$ copies of $C_p$.\n\n## Two cases first"
+    },
+    {
+      "first": 178,
+      "last": 179,
+      "text": "## Statements"
+    },
+    {
+      "first": 280,
+      "last": 281,
+      "text": "## Proofs"
+    },
+    {
+      "first": 504,
+      "last": 505,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 574,
+      "last": 575,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1037,
+      "last": 1096,
+      "text": "## Techniques in this lesson\n\n- [[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators, each of which must have order dividing that of the generator. Used in Proof B on $\\operatorname{Aut}(C_p^n)$ and in Exercises 2, 3, 4 and 12. Elsewhere: [[grp.homs.aut-of-cyclic]], [[grp.zoo.q8]], [[grp.products.semidirect-isomorphism-criterion]].\n- [[tech.count-by-successive-choices]]: build the object one piece at a time and multiply the numbers of options. Used in Proof B on $\\operatorname{Aut}(C_p^n)$ (Step 4) and in Exercises 4, 10 and 12. Elsewhere: [[grp.linear.order-of-gl]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.sylow.sylow-of-gl]].\n- [[tech.do-linear-algebra-over-fp]]: see an elementary abelian $p$-group as a vector space over $\\mathbb{F}_p$. Used in Proof A on $\\operatorname{Aut}(C_p^n)$. Elsewhere: [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]], [[grp.solvable.minimal-normal-elementary-abelian]].\n- [[tech.map-into-a-product-by-components]]: a homomorphism into a product is a tuple of homomorphisms into the factors. Used in the proof of [[grp.products.endomorphisms-as-matrices]], in Proof A of cancellation and in Exercise 18. Elsewhere: [[grp.products.crt]], [[grp.cosets.poincare]], [[grp.products.goursat]].\n- [[tech.induct-on-the-order]]: prove a statement about all finite groups by strong induction on the order. Used in the proof of [[grp.products.hom-counts-determine-group]] (on the order of the test group $L$) and in Exercise 20. Elsewhere: [[grp.actions.cauchy]], [[grp.sylow.existence]], [[grp.abelian.finite-structure]].\n- [[tech.compare-sizes-to-force-equality]]: prove only injectivity, or only surjectivity, and let equal finite sizes give the rest. Used in the proof of [[grp.products.hom-counts-determine-group]] (Step 3) and in Exercises 1, 16 and 20. Elsewhere: [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.sylow.order-pq]].\n- [[tech.show-normal-by-uniqueness]]: show a subgroup is normal, indeed characteristic, by showing it is the only subgroup with a property that automorphisms preserve, such as its order. Used in part 3 of [[grp.products.aut-of-product-factorwise]] ($G \\times 1$ is the only subgroup of order $|G|$) and in the coprime case of Exercise 14(c). Elsewhere: [[grp.homs.characteristic-subgroup]], [[grp.sylow.normal-iff-unique]], [[grp.foundations.subgroups-of-cyclic]].\n- [[tech.trap-a-commutator-in-two-normal-subgroups]]: a commutator of elements of two normal subgroups lies in their intersection. Used in Exercise 8. Elsewhere: [[grp.products.normal-trivial-intersection-commute]], [[grp.products.internal-direct-product]].\n- [[tech.distinguish-by-an-invariant]]: tell groups apart by something every isomorphism preserves, here the number of homomorphisms from a test group. Used in Exercise 17. Elsewhere: [[grp.classification.order-8]], [[grp.abelian.finite-structure]], [[grp.products.crt]].\n- [[tech.argue-one-prime-at-a-time]]: split a finite abelian group into its $p$-parts. Used in Exercises 6 and 15. Elsewhere: [[grp.abelian.primary-decomposition]], [[grp.nilpotent.finite-characterisation]].\n- [[tech.partition-and-compare-sizes]]: split a finite set into pieces of equal size. Used in Exercise 9(b). Elsewhere: [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]].\n- [[tech.test-against-infinite-groups]]: test a statement proved by counting against infinite groups. Used in [[grp.products.false-cancellation-for-infinite-groups]] and Exercises 15 and 19. Elsewhere: [[grp.series.false-cancellation-in-all-groups]], [[grp.zoo.q-and-q-mod-z]].\n\nTwo moves of this lesson have no entry in the registry. Counting homomorphisms from test groups, to compare two groups or to cancel a factor, is the heart of [[grp.products.hom-counts-determine-group]], Proof A of [[grp.products.cancellation]] and Exercises 17, 18 and 20. Writing a map between products of abelian groups as a matrix of maps between factors is used in [[grp.products.endomorphisms-as-matrices]], the example of $C_4 \\times C_2$ and Exercises 11, 12 and 15.\n\n## Connections\n\n- **What the lesson uses.** The universal property of the product for maps in ([[grp.products.product-universal-property]]), and the commuting of the two factors for maps out ([[grp.products.factors-in-product]]); the recognition theorem for internal products ([[grp.products.internal-direct-product]]), which lets cancellation move freely between external and internal form; and from other clusters the first isomorphism theorem, automorphisms of cyclic groups, and for Proof B of cancellation the Krull–Remak–Schmidt theorem ([[grp.series.krull-remak-schmidt]]).\n- **Maps out of and into a product.** Maps into $G \\times H$ are all pairs of maps; maps out of $G \\times H$ are the pairs with commuting images ([[grp.products.homs-out-of-product]]). For abelian groups the condition disappears and the product is also the coproduct, which is why every map between sums of abelian groups is a matrix ([[grp.products.endomorphisms-as-matrices]]). The version for infinitely many factors is [[grp.products.homs-from-sum-commuting-images]], and the coproduct of arbitrary groups, where the images need not commute, is the free product ([[grp.free.free-product]]).\n- **Automorphisms.** The automorphisms keeping both factors are the pairs ([[grp.products.aut-of-product-factorwise]]); this explains the witness to [[grp.homs.false-aut-of-product]], and for coprime orders it is the automorphism part of [[grp.products.aut-of-coprime-product]]. The ways to move a factor are central automorphisms ([[grp.products.central-automorphisms-of-product]], a special case of [[grp.series.central-automorphism]]) and, when factors are isomorphic, permutations of them ([[grp.products.aut-of-power]], which produces a copy of the wreath product [[grp.products.wreath-product]]). For elementary abelian groups the whole of $GL_n(\\mathbb{F}_p)$ appears ([[grp.products.aut-of-elementary-abelian]], which uses [[grp.pgroups.elementary-abelian]] and illuminates [[grp.linear.order-of-gl]]; the same statement is planned as [[grp.pgroups.elementary-abelian-automorphisms]]).\n- **Cancellation.** The three forms of [[grp.products.cancellation-forms-equivalent]] are one property seen three ways. Cancellation for finite groups ([[grp.products.cancellation]]) rests on [[grp.products.hom-counts-determine-group]] in Proof A and on the Krull–Remak–Schmidt theorem in Proof B; the second view extends to groups with chain conditions in [[grp.series.cancellation-and-roots]], which generalises it. The failure for infinite groups ([[grp.products.false-cancellation-for-infinite-groups]], Exercise 19) uses the same absorption as [[grp.series.false-cancellation-in-all-groups]].\n- **Easily confused.** \"Normal\" with \"characteristic\" for the factors $G \\times 1$ ([[grp.products.false-automorphisms-preserve-factors]]); trivial centre with \"no extra automorphisms\" ([[grp.products.false-centreless-product-aut]]); cancellation with a factor fixed as a subgroup, which is true for all groups, with cancellation of an isomorphic copy, which is not.\n- **Not looked for.** No connection outside group theory was looked for.\n\n## Check record\n\n**Attack.** Two rounds. In round 1 an attacker read the whole lesson, recomputed with its own brute-force scripts the automorphism groups and homomorphism counts of the small groups in the lesson (every order, count, order profile, table entry and exercise answer was confirmed), checked the composition rule for $\\Phi(\\alpha; \\sigma)$ on random data in $S_3^3$, and re-derived every proof and solution. It raised 17 objections: 3 errors, 2 gaps, 3 unclear and 9 nits. All 17 were accepted and fixed. In round 2 a fresh attacker examined only the 21 units changed in round 1 (which include every unit with an error or gap in round 1) and the front matter `assumes`; it recomputed the concrete claims of those units with its own scripts, confirmed that all 17 round-1 fixes are present and correct, and raised 5 objections, all nits. All 5 were accepted and fixed. In total 22 objections were raised; none is open and no unit is disputed. Every unit is marked `attacked`, since round 1 read them all. After round 2, Exercises 4 and 13 and the proof of the theorem on automorphisms of a power received only a citation (objection 4 of round 2); these citations have not been attacked.\n\n*Round 1.*\n\n1. grp.products.cancellation and the comparison paragraph after Proof B (inside grp.products.cancellation.proof-unique-indecomposable-factors), **error**. \"Proof A says nothing about any infinite group\" is false: Proof A runs word for word with $A$, $B$ finite and $G = H = \\mathbb{Z}$, since every count $\\hom(L, \\mathbb{Z})$ is $1$. Fixed: the paragraph now says Proof A needs $A$ and $B$ finite and the counts $\\hom(L, G)$ finite, covers some infinite $G$ such as $\\mathbb{Z}$, and covers no case with $A$ or $B$ infinite. The paragraph also now says what Proof B reaches instead (all four groups possibly infinite under both chain conditions on normal subgroups), and that $\\mathbb{Z}$ is outside that.\n2. grp.products.cancellation (closing remark) and grp.products.cancellation.proof-divide-the-hom-counts (\"Where finiteness is used\"), **unclear**. (a) \"Finiteness of all the groups is used by both proofs\" overstated what Proof A uses; (b) \"fails when $G$ is infinite\" read as universal, and its witness has $A$ infinite too; (c) the false statement was said to show both uses failing, but shows only the second. Fixed: (a) the remark now separates what Proof B uses (all four groups finite) from what Proof A uses ($A$, $B$ finite and finite counts into $G$, $H$); (b) \"can fail\", with the witness $C_2 \\times W \\cong W \\cong 1 \\times W$ from Exercise 19, in which only the cancelled group is infinite, and the false statement as a second witness; (c) \"Exercise 19 shows the first use failing and the false statement the second\". Proof A's paragraph now also says that finiteness of $G$ and $H$ is not used.\n3. Comparison paragraph after Proof B (grp.products.cancellation.proof-unique-indecomposable-factors), **error**. Proof A does not carry over to finite rings with identity, where there may be no homomorphism at all ($\\mathbb{Z}/2 \\to \\mathbb{Z}/3$), so nothing can be divided out. Fixed: the paragraph now requires at least one homomorphism into the structure being cancelled, gives finite rings without identity as the example, and states the failure for rings with identity.\n4. grp.products.cancellation (closing remark), **nit**. \"This lesson does not settle it\" could be read as saying the question is open. Fixed: the remark now says the question is not open and that the answer, yes for every finite $G$, is attributed to R. Hirshon (American Mathematical Monthly 76, 1969), by an argument not given or checked here. The citation is given for orientation only: it has not been checked against the paper, which could not be opened from this session.\n5. grp.products.eg-hom-counts-of-cyclic-products, **error**. \"Into a non-abelian group the count is smaller than the product\" is false in general: $|\\operatorname{Hom}(C_3 \\times C_3, S_3)| = 9 = 3 \\cdot 3$. Fixed: \"can be smaller\", with $10 < 16$ for $C_2 \\times C_2 \\to S_3$, and the case $C_3 \\times C_3$ added as an instance of equality, with its reason (every image lies in $A_3$). The script now asserts both counts.\n6. grp.products.eg-aut-of-c4-times-c2, **gap**. \"Non-abelian, with five elements of order $2$\" had no argument. Fixed: non-abelian is referred to the pair $\\psi$, $\\mu$ of Exercise 4; the five elements of order $2$ are listed in the notation $(u, \\beta(1), \\gamma(1))$; and the example says that two of them, $\\psi$ and $\\chi$ of Exercise 4, are all the identification with $D_4$ needs. The script now asserts the list of five.\n7. grp.products.eg-aut-of-s3-times-c2, **gap**. (a) \"$\\operatorname{sgn}(\\alpha(g)) = \\operatorname{sgn}(g)$\" had no reason; (b) the step that $\\psi^\\epsilon \\circ \\varphi$ keeps $1 \\times C_2$ did not invoke the centre; (c) \"a copy of $S_3$\" needs $\\operatorname{Aut}(S_3) \\cong S_3$, not only its order. Fixed: (a) automorphisms keep orders and the odd permutations of $S_3$ are exactly its elements of order $2$, and the commuting is now computed; (b) the example now says $\\varphi$ keeps $Z(W) = 1 \\times C_2$ and $\\psi$ fixes it pointwise; (c) the example and the `assumes` reason for grp.homs.aut-of-s3 now use $\\operatorname{Aut}(S_3) \\cong S_3$. The script now asserts that every automorphism of $S_3$ keeps the sign.\n8. grp.products.aut-of-power, **unclear**. The witness $C_2$ shows only that \"non-abelian\" and \"$Z(G) = 1$\" cannot be dropped, not indecomposability. Fixed: the remark now says which hypotheses $C_2$ shows necessary, and adds $G = S_3 \\times S_3$, $n = 2$: the subgroup of part 1 has order $72^2 \\cdot 2 = 10368$, while $G^2 \\cong S_3^4$ has $6^4 \\cdot 4! = 31104$ automorphisms by part 3 applied to $S_3$. The script asserts the arithmetic and that $S_3 \\times S_3$ has trivial centre.\n9. grp.products.aut-of-power.proof-permute-minimal-normal-factors (part 3), **nit**. \"Each isomorphic to $G$ and so indecomposable\" needs $G \\ne 1$, since indecomposable groups are non-trivial. Fixed: the trivial case is now dealt with first, and the proof cites grp.series.indecomposable-group.\n10. grp.products.false-cancellation-for-infinite-groups, **unclear**. \"Isomorphic to its own direct factor\" does not tell the two witnesses apart, since $K$ also has this property. Fixed: the sentence now names the real differences: every element of order at most $2$, the internal form (c), finite $A$ and $B$ in the form $C_2 \\times W \\cong W \\cong 1 \\times W$, and the first use of finiteness in Proof A broken rather than the second.\n11. grp.products.cancellation.proof-unique-indecomposable-factors, **nit**. The last step needs commutativity (part 1) and the recognition theorem for several factors, not only parts 2 and 4. Fixed: the step now treats the lists as multisets of isomorphism types with multiplicities, passes to external products by grp.products.internal-product-of-many, and cites parts 1, 2 and 4.\n12. grp.products.endomorphisms-as-matrices, **nit**. Part 2 did not say $E$ and $F$ are abelian; the appeal to uniqueness needs part 1 for $A \\oplus B \\to E \\oplus F$; and that $f + g$ is a homomorphism was not shown. Fixed: the statement says $E$, $F$ are abelian and shows $f + g$ is a homomorphism; the proof (grp.products.endomorphisms-as-matrices.proof-both-universal-properties) says part 1 is applied with $E$, $F$ in place of $C$, $D$.\n13. grp.products.central-automorphisms-of-product, **nit**. The letter $k$ named both a second element of $\\operatorname{Hom}(H, Z(G))$ and a homomorphism $G \\to Z(H)$. Fixed: the second element of $\\operatorname{Hom}(H, Z(G))$ is now $f'$, in the statement and in grp.products.central-automorphisms-of-product.proof-check-directly.\n14. x.grp.products.homs-and-automorphisms-of-products.09, **nit**. $v$, $w$ and $\\varphi_v$, $\\varphi_w$ were used first for elements and then for tuples. Fixed: the tuples are now $(x_1, \\dots, x_n)$ and $(y_1, \\dots, y_n)$ and the automorphisms $\\theta$, $\\theta'$, $\\theta_x$, $\\theta_y$.\n15. x.grp.products.homs-and-automorphisms-of-products.06, **nit**. \"$\\varphi(60) = 16$\" used $\\varphi$ for Euler's function. Fixed: \"that unit group has $16$ elements\".\n16. x.grp.products.homs-and-automorphisms-of-products.03, **nit**. The exercise asks for a complete list, which is `compute` in section 5 of FORMAT.md, not `example-hunt`. Fixed: now `form=compute`. The lesson still has seven forms.\n17. Front matter `assumes`, **nit**. Several ids were cited in arguments but not assumed, and several reasons were inaccurate. Fixed: added grp.abelian.primary-decomposition, grp.abelian.finite-structure and grp.products.product-of-cyclics-cyclic-iff (Exercise 15), grp.series.indecomposable-group (Proof B and part 3 on powers) and x.grp.products.direct-product.10 (the $n$-factor form). Exercise 2(b) now finds the two homomorphisms $S_3 \\to C_2$ in place, so it no longer rests on grp.homs.false-hom-count-symmetric. The references to grp.products.wreath-product (theorem on powers) and grp.products.subgroups-of-cp-squared (Exercise 9(b)) are now worded as pointers that no argument uses. The wreath-product pointer now says no argument uses it. Citations were added where an assumed id was used silently: grp.homs.characteristic-subgroup in the false statement on factors (kept: it and Exercise 14 use the notion), grp.cosets.lagrange in Exercises 9(b), 10 and 12(a), grp.homs.aut-of-s3 in the remark on the hypotheses of the theorem on powers, and x.grp.products.direct-product.10 in the solution of Exercise 18. Reasons corrected for grp.homs.characteristic-subgroup, grp.homs.determined-on-generators, grp.products.internal-direct-product, grp.products.internal-product-of-many, grp.products.product-commutative-associative, grp.products.crt, grp.products.centre-of-product, grp.homs.aut-of-s3 and grp.cosets.lagrange.\n\n*Round 2.*\n\n1. grp.products.endomorphisms-as-matrices, **nit**. The statement said that part 1 of grp.products.homs-out-of-product \"imposes no condition\", but the condition that the images commute is the hypothesis of part 2, the converse, which is what the proof uses. Fixed: the sentence now says that the hypothesis of part 2, that the images commute elementwise, always holds.\n2. grp.products.eg-aut-of-s3-times-c2, **nit**. \"Trivial or the sign\" for the homomorphism $S_3 \\to C_2$ had no reason. Fixed: it now points to the solution of Exercise 2(b), which finds these two homomorphisms.\n3. grp.products.false-cancellation-for-infinite-groups, **nit**. \"It breaks the first use of finiteness in Proof A rather than the second\" holds only for the absorbed form $C_2 \\times W \\cong W \\cong 1 \\times W$; in Exercise 19 as posed, $B$ is infinite and the second use fails too. Fixed: the clause is now tied to the absorbed form, with $A$ and $B$ finite, and a sentence says that as posed the witness breaks both uses.\n4. Front matter `assumes`, **nit**. Five reasons were inaccurate or incomplete. Fixed: grp.cosets.lagrange now files Step 2 of Proof B on $\\operatorname{Aut}(C_p^n)$ under the order of a subgroup, not of an element, and adds Exercise 4, whose solution now cites it; grp.products.product-commutative-associative now names parts 1 and 3 for the definition of a cancellable group; grp.products.factors-in-product now names the proof of the factorwise theorem and Exercise 13, whose solution now cites parts 2 and 3; grp.products.internal-direct-product now says Exercise 19 uses part 1 only; grp.products.internal-product-of-many now names part 2 of the proof on powers, and its part 3 now cites the id where it uses the decomposition of $G^n$.\n5. grp.products.cancellation.proof-unique-indecomposable-factors (comparison paragraph), **nit**. Cancellation under the chain conditions was stated as fact with a citation of grp.series.cancellation-and-roots, which is neither assumed nor defined here. Fixed: the citation is now worded as a pointer to a later cluster that no argument here uses.\n\n**Script.** `checks/homs_and_automorphisms.py` finds homomorphisms between small groups by choosing images of generators and extending along the Cayley graph, and asserts the concrete claims of the units marked `script`: the pair (the six automorphisms of $C_2 \\times C_2$ and their arrays, which are the six invertible matrices over $\\mathbb{F}_2$; the two automorphisms of $C_2 \\times C_3$); the examples on $C_2 \\times C_2$, on $C_4 \\times C_2$ (order $8$, the images of generators, non-abelian with five elements of order $2$, and the list of those five), on $S_3 \\times C_2$ (order $12$, the automorphism $\\psi$, that every automorphism of $S_3$ keeps the sign, the two subgroups isomorphic to $S_3$, the order profile of $S_3 \\times C_2$), on $GL_2(\\mathbb{F}_3)$ and $GL_3(\\mathbb{F}_2)$ (by counting automorphisms of $C_3 \\times C_3$ and $C_2^3$), and on permutations of $C_3 \\times C_3$; the witnesses to three of the false statements, including $|\\operatorname{Aut}(S_3 \\times S_3)| = 72$; and the answers to Exercises 1, 2, 3, 4, 5, 6, 7, 8, 16, 17 and 21. It also asserts instances only, which do not earn the mark `script`: the bijection of [[grp.products.homs-out-of-product]] for five triples of small groups; the formula $\\gcd(m, k)\\gcd(n, k)$ for all $m, n \\le 6$ with $mn \\le 24$ and $k \\le 8$, and the counts $10$ and $9$ into $S_3$ quoted in that example; the sorting of homomorphisms by kernel for five pairs of groups; the product rule for counts used in Proof A of cancellation for twenty triples; the order of the subgroup in [[grp.products.aut-of-power]] for $G = S_3$ and $G = C_2$ with $n = 2$, and the arithmetic $72^2 \\cdot 2 = 10368$ and $6^4 \\cdot 4! = 31104$ of the remark on its hypotheses; the formula of Exercise 12 for $p = 2, 3$ and the count $96$ for $C_4 \\times C_4$; and the pattern of Exercise 15 for $1 \\le m \\le n \\le 8$ with $mn \\le 40$, with the two non-commuting automorphisms of its proof for $C_4 \\times C_2$. The theorems, the proofs, the infinite witness and Exercises 9 to 15 and 18 to 20 are not checked by the script."
+    }
+  ],
+  "units": [
+    "grp.products.pair-klein-and-c2-c3",
+    "grp.products.homs-out-of-product",
+    "grp.products.endomorphisms-as-matrices",
+    "grp.products.aut-of-elementary-abelian",
+    "grp.products.aut-of-product-factorwise",
+    "grp.products.central-automorphisms-of-product",
+    "grp.products.aut-of-power",
+    "grp.products.cancellable",
+    "grp.products.cancellation-forms-equivalent",
+    "grp.products.hom-counts-determine-group",
+    "grp.products.cancellation",
+    "grp.products.homs-out-of-product.proof-restrict-to-factors",
+    "grp.products.endomorphisms-as-matrices.proof-both-universal-properties",
+    "grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear",
+    "grp.products.aut-of-elementary-abelian.proof-count-ordered-bases",
+    "grp.products.aut-of-product-factorwise.proof-restrict-and-assemble",
+    "grp.products.central-automorphisms-of-product.proof-check-directly",
+    "grp.products.aut-of-power.proof-permute-minimal-normal-factors",
+    "grp.products.cancellation-forms-equivalent.proof-cycle-of-implications",
+    "grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms",
+    "grp.products.cancellation.proof-divide-the-hom-counts",
+    "grp.products.cancellation.proof-unique-indecomposable-factors",
+    "grp.products.eg-aut-of-klein",
+    "grp.products.eg-aut-of-c4-times-c2",
+    "grp.products.eg-aut-of-s3-times-c2",
+    "grp.products.eg-gl-small",
+    "grp.products.eg-hom-counts-of-cyclic-products",
+    "grp.products.eg-permutations-not-automorphisms",
+    "grp.products.false-homs-out-are-pairs",
+    "grp.products.false-automorphisms-preserve-factors",
+    "grp.products.false-centreless-product-aut",
+    "grp.products.false-cancellation-for-infinite-groups",
+    "x.grp.products.homs-and-automorphisms-of-products.01",
+    "x.grp.products.homs-and-automorphisms-of-products.02",
+    "x.grp.products.homs-and-automorphisms-of-products.03",
+    "x.grp.products.homs-and-automorphisms-of-products.04",
+    "x.grp.products.homs-and-automorphisms-of-products.05",
+    "x.grp.products.homs-and-automorphisms-of-products.06",
+    "x.grp.products.homs-and-automorphisms-of-products.07",
+    "x.grp.products.homs-and-automorphisms-of-products.08",
+    "x.grp.products.homs-and-automorphisms-of-products.09",
+    "x.grp.products.homs-and-automorphisms-of-products.10",
+    "x.grp.products.homs-and-automorphisms-of-products.11",
+    "x.grp.products.homs-and-automorphisms-of-products.12",
+    "x.grp.products.homs-and-automorphisms-of-products.13",
+    "x.grp.products.homs-and-automorphisms-of-products.14",
+    "x.grp.products.homs-and-automorphisms-of-products.15",
+    "x.grp.products.homs-and-automorphisms-of-products.16",
+    "x.grp.products.homs-and-automorphisms-of-products.17",
+    "x.grp.products.homs-and-automorphisms-of-products.18",
+    "x.grp.products.homs-and-automorphisms-of-products.19",
+    "x.grp.products.homs-and-automorphisms-of-products.20",
+    "x.grp.products.homs-and-automorphisms-of-products.21"
+  ]
+}

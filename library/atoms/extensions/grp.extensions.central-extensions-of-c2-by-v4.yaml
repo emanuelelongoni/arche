@@ -1,0 +1,32 @@
+id: grp.extensions.central-extensions-of-c2-by-v4
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the central extensions of $C_2$ by $V_4$).** Write $C_2$ additively as $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ and identify $V_4$ with $\mathbb{F}_2^2$, written additively, with $e_1 = (1,0)$, $e_2 = (0,1)$ and $x = (x_1, x_2)$. A *quadratic form* on $\mathbb{F}_2^2$ is a function
+
+  $$q(x) = \alpha x_1 + \beta x_2 + \gamma x_1 x_2 \qquad (\alpha, \beta, \gamma \in \mathbb{F}_2);$$
+
+  since $x_i^2 = x_i$ in $\mathbb{F}_2$, this is the usual $\alpha x_1^2 + \gamma x_1 x_2 + \beta x_2^2$. Let $E = (G, \iota, \pi)$ be a central extension of $\mathbb{F}_2$ by $\mathbb{F}_2^2$.
+
+  1. For each $x \in \mathbb{F}_2^2$ the square $g^2$ of a lift $g$ of $x$ lies in $\iota(\mathbb{F}_2)$ and does not depend on the lift. Define $q_E(x)$ by $\iota(q_E(x)) = g^2$. Then $q_E$ is a quadratic form, and
+
+     $$q_E(x + y) - q_E(x) - q_E(y) = c_E(x, y),$$
+
+     the commutator pairing of [[grp.extensions.commutator-pairing]].
+  2. The eight quadratic forms are exactly the eight functions $q \colon \mathbb{F}_2^2 \to \mathbb{F}_2$ with $q(0) = 0$.
+  3. $H^2(\mathbb{F}_2^2, \mathbb{F}_2)$ has $8$ elements, and $E \mapsto q_E$ induces a bijection from it onto the eight quadratic forms. In terms of cocycles: the normalised $2$-cocycles are exactly the $16$ bilinear maps $\mathbb{F}_2^2 \times \mathbb{F}_2^2 \to \mathbb{F}_2$, the coboundaries are $0$ and $x_1 y_2 + x_2 y_1$, and the class of a bilinear $b$ goes to the form $x \mapsto b(x, x)$.
+  4. The middle group has order $8$, and the elements of order $4$ in it are the lifts of the non-zero $x$ with $q_E(x) = 1$. The eight classes give:
+
+  | $q_E$ | values at $e_1, e_2, e_1 + e_2$ | middle group | classes |
+  |---|---|---|---|
+  | $0$ | $0, 0, 0$ | $C_2 \times C_2 \times C_2$ | $1$ |
+  | $x_1$, $x_2$, $x_1 + x_2$ | two of them $1$ | $C_4 \times C_2$ | $3$ |
+  | $x_1 x_2$, $x_1 + x_1 x_2$, $x_2 + x_1 x_2$ | exactly one $1$ | $D_4$ | $3$ |
+  | $x_1 + x_2 + x_1 x_2$ | $1, 1, 1$ | $Q_8$ | $1$ |
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 175
+  last: 197
+references:
+- grp.extensions.commutator-pairing

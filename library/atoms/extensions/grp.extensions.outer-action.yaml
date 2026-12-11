@@ -1,0 +1,19 @@
+id: grp.extensions.outer-action
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the outer action of an extension).** Let $E = (G, \iota, \pi)$ be an extension of $N$ by $Q$. For $g \in G$ define $\kappa_g \colon N \to N$ by
+
+  $$\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1} .$$
+
+  1. $\kappa_g$ is an automorphism of $N$, and $g \mapsto \kappa_g$ is a homomorphism $G \to \operatorname{Aut}(N)$ with $\kappa_{\iota(m)} = c_m$ for $m \in N$.
+  2. If $\pi(g) = \pi(h)$, then $h = g\, \iota(m)$ for some $m \in N$, and $\kappa_h = \kappa_g\, c_m$. So $\kappa_g$ and $\kappa_h$ have the same image in $\operatorname{Out}(N) = \operatorname{Aut}(N)/\operatorname{Inn}(N)$.
+  3. Hence $\psi_E \colon Q \to \operatorname{Out}(N)$, $\psi_E(\pi(g)) = \kappa_g \operatorname{Inn}(N)$, is a well-defined homomorphism: the *outer action* of $E$.
+  4. If $N$ is abelian, $\operatorname{Inn}(N)$ is trivial, $\kappa_g$ depends only on $\pi(g)$, and $q \cdot n = \kappa_g(n)$ for any $g$ with $\pi(g) = q$ defines an action of $Q$ on $N$ by automorphisms: the *action* of the extension.
+  5. Equivalent extensions have the same outer action (for abelian $N$, the same action).
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 141
+  last: 151
+references: []

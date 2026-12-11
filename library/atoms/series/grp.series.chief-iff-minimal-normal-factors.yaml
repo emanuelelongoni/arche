@@ -1,0 +1,22 @@
+id: grp.series.chief-iff-minimal-normal-factors
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (chief series by their factors).** Let $G$ be any group.
+
+  1. Let $K < H$ be normal subgroups of $G$. Then $H/K$ is a chief factor of $G$ if and only if $H/K$ is a minimal normal subgroup of $G/K$ ([[grp.series.minimal-normal-subgroup]]).
+  2. Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a normal series without repeated terms. The following are equivalent.
+     - (i) The series is a chief series.
+     - (ii) For each $i < n$, no normal subgroup $X$ of $G$ satisfies $G_{i+1} < X < G_i$; that is, each $G_i/G_{i+1}$ is a chief factor of $G$.
+     - (iii) For each $i < n$, $G_i / G_{i+1}$ is a minimal normal subgroup of $G / G_{i+1}$.
+     - (iv) The series is a $W$-composition series of $G$ for $W = G$ acting on itself by conjugation ([[grp.series.operator-composition-series]]).
+
+  No finiteness is assumed. The hypothesis "without repeated terms" is part of the definition of a chief series and of a $W$-composition series; a series with a repeated term is neither, although (ii) read literally would not notice a repetition.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 210
+  last: 221
+references:
+- grp.series.minimal-normal-subgroup
+- grp.series.operator-composition-series

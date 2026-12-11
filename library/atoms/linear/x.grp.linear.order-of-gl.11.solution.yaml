@@ -1,0 +1,30 @@
+id: x.grp.linear.order-of-gl.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** C, E, H, A, D, G. Lines B and F do not belong.
+
+  Each line after the first refers back to the line just before it in this order, so the order is forced. C turns the order into a number of ordered bases $(v_1, \dots, v_n)$; it needs nothing earlier. E counts "these ordered bases", which only C has introduced, and it introduces $i$ and the independent $v_1, \dots, v_i$. H needs $i$ and $v_1, \dots, v_i$, so it comes after E; it says that the next vector must avoid the span of $v_1, \dots, v_i$. A speaks of "that span", which only H has named, and says how many vectors it has. D removes "those $q^i$ vectors", which only A has counted, and states the number of choices for $v_{i+1}$. G multiplies "these numbers of choices", which among the six lines only D supplies. So C, E, H, A, D, G is the only order of the six lines in which every line refers only to what earlier lines have introduced, and it is a proof. B and F cannot replace any of the six: B is false, and F says nothing about the choices. This is [[grp.linear.order-of-gl.proof-count-ordered-bases]] with [[grp.linear.count-independent-tuples.proof-avoid-the-span]] written into it.
+
+  B is false: it forbids only the earlier vectors themselves, when every vector of their span is forbidden. For $n = 2$ it would give $(q^2 - 1)(q^2 - 2)$, which is $3 \cdot 2 = 6$ for $q = 2$, the right answer by coincidence (the span of one non-zero vector over $\mathbb{F}_2$ is that vector and $0$), and $8 \cdot 7 = 56 \ne 48$ for $q = 3$. F is true but belongs to the order of $SL_n$, not of $GL_n$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 689
+  last: 715
+solves: x.grp.linear.order-of-gl.11
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.count-independent-tuples.proof-avoid-the-span
+- grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways
+- grp.linear.order-of-gl.proof-count-ordered-bases
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The same order of choices counts the elements of $S_n$, a permutation being an ordered list of distinct
+    images; the subspace count of [[grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways]]
+    stops the same choices after $k$ steps.

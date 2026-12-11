@@ -1,0 +1,45 @@
+id: x.grp.free.words-and-relations.19.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $Q_8$, $V_4$, $C_2$ and $C_1$.
+
+  *An upper bound and a map.* Steps (i) to (iii) of [[grp.free.eg-q8-from-a-template]], apart from the remark that $a \ne b$, and the first sentence of step (iv) used the relations only, not the order of the group: they show $c = ab$, $a^4 = e$, $b^2 = a^2$ and $ba = a^3 b$. So the eight words $a^i b^j$ with $0 \le i \le 3$, $0 \le j \le 1$ are normal forms for these relations. In the matrix group $Q$ of that example they have eight different values. By [[grp.free.model-gives-lower-bound]], every group $H$ fitting the template is the image of a homomorphism $f \colon Q \to H$ that is onto, with $f(A) = a$, $f(B) = b$, $f(C) = c$. By [[grp.homs.first-isomorphism]], $H \cong Q / \ker f$, so $\lvert H \rvert$ divides $8$.
+
+  *Each possible order.*
+
+  - $\lvert H \rvert = 8$: $H$ fits the template with $\lvert G \rvert = 8$, so $H \cong Q_8$.
+  - $\lvert H \rvert = 4$: $\ker f$ has order $2$, so it is $\lbrace I, -I \rbrace$, because $-I$ is the only element of $Q$ of order $2$ ([[grp.zoo.q8-generators]]). Every $X \in Q$ has $X^2 \in \lbrace I, -I \rbrace$, so $f(X)^2 = f(X^2) = e$. A group of order $4$ in which every element squares to $e$ has no element of order $4$, so it is not cyclic, and it is $V_4$ ([[grp.zoo.v4-characterisation]]).
+  - $\lvert H \rvert = 2$ or $1$: $H$ is $C_2$ or $C_1$.
+
+  *Each fits.* $Q_8$ with $a = A$, $b = B$, $c = C$. $V_4$ with $a = x$, $b = y$, $c = xy$ for two different non-identity elements $x, y$: all squares are $e$, and $abc = xyxy = x^2y^2 = e$. $C_2 = \lbrace e, x \rbrace$ with $a = b = x$ and $c = e$: all squares are $e$, and $abc = x^2 = e$. $C_1$ with everything $e$.
+
+  *No two are isomorphic.* The four have different orders, $8$, $4$, $2$ and $1$.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 982
+  last: 1007
+solves: x.grp.free.words-and-relations.19
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]], [[tech.separate-existence-completeness-distinctness]].'
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.detect-in-a-concrete-model]], [[tech.separate-existence-completeness-distinctness]].'
+references:
+- grp.free.eg-q8-from-a-template
+- grp.free.false-order-condition-is-redundant
+- grp.free.model-gives-lower-bound
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.zoo.q8-generators
+- grp.zoo.v4-characterisation
+- tech.detect-in-a-concrete-model
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]], [[tech.separate-existence-completeness-distinctness]].'
+  related_uses:
+  - The same "drop the order, list the images" reasoning gives the groups fitting $[\, a, b \mid a^2 =
+    e,\ b^2 = e,\ ab = ba \,]$ in [[grp.free.false-order-condition-is-redundant]]. Listing the quotients
+    of a group by its normal subgroups is the subject of [[grp.homs.correspondence]].

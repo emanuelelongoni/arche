@@ -1,0 +1,28 @@
+id: grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: '**Comparing the proofs.** Proof A checks by hand that the rule makes sense, which is the move every
+  later definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the
+  maps $gH \mapsto gaK$). Proof B shows that the check was never needed: the coset action is a piece of
+  an action that exists before any subgroup is chosen, and it explains why the result is transitive. Proof
+  B does not reach the kernel. For the kernel, Proof A computes the intersection of the stabilisers and
+  gets the formula $\bigcap aHa^{-1}$; Proof C never computes a stabiliser other than that of $H$, and
+  gets the description "largest normal subgroup inside $H$" directly; together with Proof A, which gives
+  the kernel as $\bigcap aHa^{-1}$, it proves again the half of [[grp.cosets.core]] that matters here.
+  Proof C is the one that generalises. In any action, the kernel is the largest normal subgroup of $G$
+  contained in every point stabiliser. In a transitive action, a normal subgroup that fixes one point
+  fixes all of them, since the stabilisers are the conjugates of one of them; so there the kernel is the
+  largest normal subgroup inside a single point stabiliser. Transitivity is needed for the second statement:
+  let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ together with one extra point fixed by every element; then
+  the normal subgroup $A_3$ fixes the extra point, but the kernel is $\lbrace e \rbrace$.'
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 276
+  last: 287
+source_proof_group:
+- grp.actions.coset-action.proof-well-defined-then-axioms
+- grp.actions.coset-action.proof-orbit-of-the-translation-action
+- grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside
+references:
+- grp.cosets.core

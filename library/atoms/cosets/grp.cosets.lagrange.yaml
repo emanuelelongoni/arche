@@ -1,0 +1,20 @@
+id: grp.cosets.lagrange
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (Lagrange).** Let $G$ be a finite group and $H$ a subgroup of $G$. Say that $a$ is *congruent to $b$ modulo $H$* when $a^{-1} b \in H$; this is an equivalence relation, and its classes are the left cosets of $H$, so that $a$ and $b$ are congruent modulo $H$ exactly when $aH = bH$ ([[grp.cosets.coset]], [[grp.cosets.coset-equality]]). Let $m$ be the number of distinct left cosets of $H$. Then:
+
+  1. $|G| = m \cdot |H|$.
+  2. $|H|$ divides $|G|$, and $m = |G| / |H|$.
+  3. The number of distinct right cosets of $H$ is also $|G| / |H|$.
+
+  The number $m$ is the index of $H$ in $G$, the subject of the next lesson ([[grp.cosets.index]]).
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 129
+  last: 137
+references:
+- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.index

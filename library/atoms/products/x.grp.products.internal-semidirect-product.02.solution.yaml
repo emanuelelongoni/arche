@@ -1,0 +1,23 @@
+id: x.grp.products.internal-semidirect-product.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Step 3.** By associativity, $n\,(h m h^{-1})\,h k = n h m\,(h^{-1} h)\,k = n h m k = (nh)(mk)$, and $(nh)(mk) = \mu(n, h)\,\mu(m, k)$.
+
+  **Normality.** None of steps 2 to 4 uses it: the identity $(h m h^{-1}) h = hm$ holds in any group. Normality is used before step 1, to make sense of it: $\varphi_h$ must map $N$ to $N$ for $\varphi_h(m)$ to be a first coordinate of $N \rtimes_\varphi H$, and $\varphi_h(m) = hmh^{-1}$ lies in $N$ because $N$ is normal.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 575
+  last: 597
+solves: x.grp.products.internal-semidirect-product.02
+techniques: []
+references:
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-universal-property
+annotations:
+  technique_note:
+  - None from the registry. The step is an application of associativity and $h^{-1} h = e$.
+  related_uses:
+  - The same cancellation is the computation in Proof A of [[grp.products.internal-semidirect-product]]
+    and in the proof of [[grp.products.semidirect-universal-property]].

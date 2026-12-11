@@ -1,0 +1,36 @@
+id: x.grp.cosets.conjugation.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $g x^k x g^{-1}$. Also accept $g x^k e x g^{-1}$ or $g x^k (g^{-1} g) x g^{-1}$.
+
+  The whole step is the chain
+
+  $$(g x^k g^{-1})(g x g^{-1}) = g x^k (g^{-1} g) x g^{-1} = g x^k e x g^{-1} = g x^k x g^{-1} = g x^{k+1} g^{-1} ,$$
+
+  whose equalities are, in turn, associativity, $g^{-1} g = e$, $e x = x$, and the definition of powers $x^k x = x^{k+1}$ ([[grp.foundations.laws-of-exponents]]). With the answer $g x^k x g^{-1}$, the equality before the blank is associativity, then $g^{-1} g = e$, then $e x = x$, and the equality after it is $x^k x = x^{k+1}$. With either of the other accepted answers, the same four facts are split differently between the two sides of the blank.
+
+  *Negative $k$.* Write $k = -m$ with $m > 0$. Then $(g x g^{-1})^{-1} = g x^{-1} g^{-1}$, since the product of the two is $g x x^{-1} g^{-1} = e$. So
+
+  $$(g x g^{-1})^{-m} = \bigl((g x g^{-1})^{-1}\bigr)^m = (g x^{-1} g^{-1})^m = g (x^{-1})^m g^{-1} = g x^{-m} g^{-1} ,$$
+
+  where the first and last equalities are $y^{-m} = (y^{-1})^m$ for $y = g x g^{-1}$ and for $y = x$ ([[grp.foundations.laws-of-exponents]]), the second is the formula for the inverse just found, and the third is the case $m \ge 0$, proved above, applied to the element $x^{-1}$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 528
+  last: 558
+solves: x.grp.cosets.conjugation.03
+techniques: []
+references:
+- grp.cosets.conjugate-of-coset
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.conjugate-power
+- grp.foundations.laws-of-exponents
+annotations:
+  technique_note:
+  - None from the registry. The step cancels $g^{-1} g$ between neighbouring factors, and the extension
+    applies the non-negative case to $x^{-1}$.
+  related_uses:
+  - The same cancellation proves part 2 of [[grp.cosets.conjugation-preserves-structure]] and [[grp.cosets.conjugate-of-coset]].
+    The formula is [[grp.foundations.conjugate-power]].

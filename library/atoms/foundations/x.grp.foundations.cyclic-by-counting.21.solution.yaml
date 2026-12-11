@@ -1,0 +1,55 @@
+id: x.grp.foundations.cyclic-by-counting.21.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  The group has order $\varphi(p^k) = p^{k-1}(p - 1)$ ([[grp.foundations.totient-multiplicative]], part 2).
+
+  *Step 1: a good primitive root.* There is an integer $g$, a primitive root mod $p$, with $g^{p-1} = 1 + ap$ where $p$ does not divide $a$. Indeed take any primitive root $g_0$ mod $p$ ([[grp.foundations.primitive-root-mod-p]]). If $g_0^{p-1} \not\equiv 1 \pmod{p^2}$, take $g = g_0$. Otherwise take $g = g_0 + p$, which is the same class mod $p$: by the binomial theorem $(g_0 + p)^{p-1} \equiv g_0^{p-1} + (p - 1) g_0^{p-2} p \equiv 1 - p\, g_0^{p-2} \pmod{p^2}$, and $p$ does not divide $g_0^{p-2}$.
+
+  *Step 2: a lemma on $p$-th powers.* Let $j \ge 1$ and let $u$ be an integer with $u \equiv 1 + a p^{j} \pmod{p^{j+1}}$. Then $u^p \equiv 1 + a p^{j+1} \pmod{p^{j+2}}$.
+
+  Proof. Write $u = 1 + b p^j$ with $b \equiv a \pmod p$. By the binomial theorem
+
+  $$u^p = 1 + p \cdot b p^{j} + \sum_{i=2}^{p-1} \binom{p}{i} b^i p^{ij} + b^p p^{pj} .$$
+
+  For $2 \le i \le p - 1$ the coefficient $\binom{p}{i}$ is divisible by $p$, so the term is divisible by $p^{1 + 2j}$, and $1 + 2j \ge j + 2$ because $j \ge 1$. The last term is divisible by $p^{pj}$, and $pj \ge 3j \ge j + 2$ because $p \ge 3$ and $j \ge 1$. So $u^p \equiv 1 + b p^{j+1} \pmod{p^{j+2}}$; and $b p^{j+1} \equiv a p^{j+1} \pmod{p^{j+2}}$ because $p$ divides $b - a$.
+
+  *Step 3.* For every $m \ge 0$,
+
+  $$g^{(p-1)p^m} \equiv 1 + a p^{m+1} \pmod{p^{m+2}} .$$
+
+  Induction on $m$. For $m = 0$ this is step 1. If it holds for $m$, apply step 2 to $u = g^{(p-1)p^m}$ and $j = m + 1$: then $u^p = g^{(p-1)p^{m+1}} \equiv 1 + a p^{m+2} \pmod{p^{m+3}}$.
+
+  *Step 4: the order of $g$ mod $p^k$.* Let $t$ be the order of $g$ in $(\mathbb{Z}/p^k)^\times$. Since $g^t \equiv 1 \pmod{p^k}$ gives $g^t \equiv 1 \pmod p$, the order $p - 1$ of $g$ mod $p$ divides $t$. And $t$ divides $p^{k-1}(p - 1)$ by [[grp.foundations.order-divides-group-order]]. So $t = (p - 1) p^m$ with $0 \le m \le k - 1$. Suppose $m \le k - 2$. Then $m + 2 \le k$, so $g^t \equiv 1 \pmod{p^{m+2}}$, and by step 3, $a p^{m+1} \equiv 0 \pmod{p^{m+2}}$: $p$ divides $a$, against step 1. So $m = k - 1$, the order of $g$ is $p^{k-1}(p - 1)$, the order of the group, and $g$ generates it. $\blacksquare$
+
+  So one integer $g$ is a primitive root mod $p^k$ for every $k$ at once.
+
+  (b) For $p = 2$ step 1 holds with $g = 3 = 1 + 2$, where $a = 1$ is odd, and step 4 would be valid. The proof fails in step 2, at the last term $b^p p^{pj}$: for $p = 2$ and $j = 1$ it is $b^2 \cdot 4$, which is divisible by $4$ and need not be divisible by $p^{j+2} = 8$: it fails when $b$ is odd. Indeed $3 = 1 + 2$ and $3^2 = 9 \equiv 1 \pmod 8$, where the lemma would give $1 + 4$. The inequality $pj \ge j + 2$ needs $p \ge 3$ or $j \ge 2$. For $p = 2$ and $j \ge 2$ the lemma is true with the same proof, and it shows that $5 = 1 + 4$ has order $2^{k-2}$ mod $2^k$ for $k \ge 3$: half of the order $2^{k-1}$ of the group, the most that the four solutions of $x^2 = 1$ allow (Exercise 18).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 1018
+  last: 1056
+solves: x.grp.foundations.cyclic-by-counting.21
+techniques:
+- atom: tech.strengthen-the-statement-to-induct
+  citation: '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one
+    power of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes
+    from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
+references:
+- grp.foundations.order-divides-group-order
+- grp.foundations.primitive-root-mod-p
+- grp.foundations.totient-multiplicative
+- grp.homs.powers-near-one
+- grp.homs.units-mod-odd-prime-power
+- grp.homs.units-mod-power-of-two
+- tech.strengthen-the-statement-to-induct
+annotations:
+  technique_note:
+  - '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power
+    of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes
+    from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
+  related_uses:
+  - '[[grp.homs.units-mod-odd-prime-power]], which is this statement, proved there with the language of
+    homomorphisms; [[grp.homs.powers-near-one]], the lemma of step 2 in general form; [[grp.homs.units-mod-power-of-two]],
+    the case $p = 2$.'

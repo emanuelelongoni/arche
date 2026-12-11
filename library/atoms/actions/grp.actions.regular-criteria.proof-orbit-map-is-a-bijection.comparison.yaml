@@ -1,0 +1,23 @@
+id: grp.actions.regular-criteria.proof-orbit-map-is-a-bijection.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: '**Comparing the two proofs.** Both rest on the equivalence $g \cdot x = h \cdot x \iff h^{-1} g
+  \in G_x$, so they are not independent, but they organise it round different objects. Proof A works on
+  the acting side: it moves the stabiliser round the orbit by conjugation and compares orders through
+  $|X| \cdot |G_x| = |G|$. It uses that the stabilisers are the conjugates of one of them, so that triviality
+  of one spreads to all. Proof B works with one map from $G$ to $X$ and never mentions conjugation; for
+  part 3 it only compares sizes. It gives more: when the action is regular, $\omega_x$ is a bijection
+  with $\omega_x(kg) = k \cdot \omega_x(g)$ for all $k, g \in G$, so the action on $X$ is the action of
+  $G$ on itself by left multiplication, transported along $\omega_x$. That is the regular case of [[grp.actions.transitive-is-coset-action]],
+  and it explains the prompt of the opening pair. Parts 1 and 2 of either proof hold for infinite groups;
+  part 3 of either needs $G$ finite.'
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 218
+  last: 237
+source_proof_group:
+- grp.actions.regular-criteria.proof-conjugate-stabilisers
+- grp.actions.regular-criteria.proof-orbit-map-is-a-bijection
+references:
+- grp.actions.transitive-is-coset-action

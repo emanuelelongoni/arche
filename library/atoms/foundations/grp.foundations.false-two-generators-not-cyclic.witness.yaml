@@ -1,0 +1,15 @@
+id: grp.foundations.false-two-generators-not-cyclic.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $\mathbb{Z}/6$ with the generating set $\lbrace [2], [3] \rbrace$: it generates, since $[3] - [2] = [1]$, and it is irredundant, since $\langle [2] \rangle = \lbrace [0], [2], [4] \rbrace$ and $\langle [3] \rangle = \lbrace [0], [3] \rbrace$ are proper subgroups. Yet $\mathbb{Z}/6 = \langle [1] \rangle$ is cyclic. This is the witness of [[grp.foundations.false-irredundant-sets-same-size]], read for cyclic groups. It is a smallest finite one: in each of $C_1, \dots, C_5$ the subgroups form a chain (for $C_4$: $\lbrace e \rbrace$, $\lbrace e, a^2 \rbrace$, $C_4$; for prime order only the two ends), so if neither of two elements generates, both lie in the largest proper subgroup and together they do not generate either. The script checks this for $C_1, \dots, C_5$ by listing all two-element subsets.
+
+  *Where the argument fails.* "Irredundant" means that no element can be dropped from this set, not that no smaller set generates. The smallest size of a generating set, $d(G)$, is $1$ for every non-trivial cyclic group, whatever irredundant sets it has.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 447
+  last: 455
+refutes: grp.foundations.false-two-generators-not-cyclic
+references:
+- grp.foundations.false-irredundant-sets-same-size

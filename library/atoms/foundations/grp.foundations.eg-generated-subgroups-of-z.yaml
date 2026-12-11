@@ -1,0 +1,19 @@
+id: grp.foundations.eg-generated-subgroups-of-z
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (subgroups of the integers given by generators).** Let $a_1, \dots, a_r$ be integers, not all $0$, and let $d$ be their greatest common divisor. Then
+
+  $$\langle a_1, \dots, a_r \rangle = d\mathbb{Z}$$
+
+  in $(\mathbb{Z}, +)$. *Reason.* The integers form an abelian group, so by [[grp.foundations.generated-by-commuting]] the subgroup is the set of sums $k_1 a_1 + \dots + k_r a_r$ with $k_i \in \mathbb{Z}$. By [[grp.foundations.subgroups-of-z]] it equals $c\mathbb{Z}$ for some $c \ge 0$, and $c \ne 0$ because some $a_i \ne 0$ lies in it. Each $a_i$ lies in $c\mathbb{Z}$, so $c$ is a common divisor of the $a_i$, and $c \le d$. Every sum $k_1 a_1 + \dots + k_r a_r$ is a multiple of $d$, in particular $c$ is, so $d \le c$. Hence $c = d$. (This argument also proves that $d$ is a combination $u_1 a_1 + \dots + u_r a_r$ with integer $u_i$, Bézout's identity, since $d \in d\mathbb{Z}$.) If all $a_i$ are $0$ the subgroup is $\lbrace 0 \rbrace$.
+
+  So $\langle 4, 6 \rangle = 2\mathbb{Z}$, the first case of the pair. And $\langle 6, 10, 15 \rangle = \mathbb{Z}$, since $\gcd(6, 10, 15) = 1$, while no two of the three generate $\mathbb{Z}$: $\gcd(6, 10) = 2$, $\gcd(6, 15) = 3$ and $\gcd(10, 15) = 5$. So $\lbrace 6, 10, 15 \rbrace$ is an irredundant generating set of $\mathbb{Z}$ with three elements, while $\lbrace 1 \rbrace$ is one with one element.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 362
+  last: 370
+references:
+- grp.foundations.generated-by-commuting
+- grp.foundations.subgroups-of-z

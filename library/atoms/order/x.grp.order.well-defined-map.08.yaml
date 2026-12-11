@@ -1,0 +1,22 @@
+id: x.grp.order.well-defined-map.08
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 8.** The following argument claims that $[x]_3 \mapsto [x]_6$ is a homomorphism of additive groups $\mathbb{Z}/3 \to \mathbb{Z}/6$. Exactly one step is wrong. Which, and why?
+
+  > Let $f([x]_3) = [x]_6$ for every integer $x$.
+  > (1) Every element of $\mathbb{Z}/3$ is $[x]_3$ for some integer $x$, so $f$ assigns a value to every element of $\mathbb{Z}/3$. Hence $f$ is a map.
+  > (2) For integers $x$ and $y$, $[x]_3 + [y]_3 = [x + y]_3$, by the definition of addition in $\mathbb{Z}/3$.
+  > (3) So $f([x]_3 + [y]_3) = f([x + y]_3) = [x + y]_6$.
+  > (4) $[x + y]_6 = [x]_6 + [y]_6$, by the definition of addition in $\mathbb{Z}/6$.
+  > (5) $[x]_6 + [y]_6 = f([x]_3) + f([y]_3)$. So $f$ is a homomorphism.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 634
+  last: 656
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

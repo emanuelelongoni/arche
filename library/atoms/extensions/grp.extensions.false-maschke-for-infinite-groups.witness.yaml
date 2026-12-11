@@ -1,0 +1,20 @@
+id: grp.extensions.false-maschke-for-infinite-groups.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let the group $\mathbb{Z}$ under addition act on $\mathbb{C}^2$ by
+
+  $$\rho(n) = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}, \qquad \rho(m)\rho(n) = \begin{pmatrix} 1 & m + n \\ 0 & 1 \end{pmatrix} = \rho(m + n) .$$
+
+  The line $\mathbb{C}e_1$ is invariant, since $\rho(n)e_1 = e_1$. An invariant line is spanned by an eigenvector of $\rho(1)$. If $\rho(1)(x, y) = (x + y, y) = \lambda(x, y)$ with $y \ne 0$, then $\lambda = 1$ and $x + y = x$, so $y = 0$, a contradiction. So $y = 0$: the only invariant line is $\mathbb{C}e_1$, and it has no invariant complement. The same matrices over $\mathbb{Q}$ or $\mathbb{R}$ give the same conclusion.
+
+  *Where the argument fails.* In Step 2 of Proof A, and in Step 1 of Proof B: the sum over the group has infinitely many terms and is not defined. The move that found the witness is [[tech.test-against-infinite-groups]]: a proof that sums over the group says nothing about $\mathbb{Z}$. The witness also shows that complete reducibility fails, and that part 2 of [[grp.extensions.irreducibles-of-abelian-groups]] cannot be proved for infinite groups by the route of Proof A, which splits a faithful representation into lines.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 428
+  last: 440
+refutes: grp.extensions.false-maschke-for-infinite-groups
+references:
+- grp.extensions.irreducibles-of-abelian-groups
+- tech.test-against-infinite-groups

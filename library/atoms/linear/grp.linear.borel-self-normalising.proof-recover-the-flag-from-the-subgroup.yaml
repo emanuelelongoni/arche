@@ -1,0 +1,58 @@
+id: grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $U$ and $B$ determine the flag and that $B$ is its own normaliser.**
+
+  *Idea.* The subgroup $U$ remembers the standard flag: the subspaces it carries to themselves are the $V_k$ and no others. An element that normalises $U$ must carry the flag fixed by $U$ to a flag fixed by $U$, that is, to itself; and the elements that fix the standard flag are those of $B$.
+
+  *1.* Each $V_k$ is carried to itself by every element of $B$ ([[grp.linear.borel-subgroup]]), in particular by every element of $U$. Conversely let $X \ne 0$ be a subspace with $uX \subseteq X$ for every $u \in U$. Let $k$ be the largest index such that some $x \in X$ has $k$-th coordinate $x_k \ne 0$; then $X \subseteq V_k$. Fix such an $x$. For $i < k$ the matrix $E_{ik}(1)$ lies in $U$, and $E_{ik}(1)x = x + x_k e_i$; so $x_k e_i = E_{ik}(1)x - x \in X$, and $e_i \in X$. Then $x_k e_k = x - \sum_{i < k} x_i e_i \in X$, so $e_k \in X$. Hence $V_k \subseteq X$, and $X = V_k$. A complete flag fixed by $U$ consists of subspaces of dimensions $1, \dots, n - 1$ each carried to itself by $U$; by what was shown, the one of dimension $k$ is $V_k$. So the flag is $\mathcal{V}$. A flag fixed by $B$ is fixed by $U \le B$, so it is $\mathcal{V}$ too, and $B$ does fix $\mathcal{V}$.
+
+  *2.* Let $H$ be $U$ or $B$, and let $g \in G$ with $gHg^{-1} = H$. For $h \in H$, $h \cdot (g \cdot \mathcal{V}) = g \cdot ((g^{-1}hg) \cdot \mathcal{V}) = g \cdot \mathcal{V}$, because $g^{-1}hg \in H \le B$ fixes $\mathcal{V}$. So the flag $g \cdot \mathcal{V}$ is fixed by $H$, and by 1, $g \cdot \mathcal{V} = \mathcal{V}$. By statement 1 of [[grp.linear.borel-subgroup]], $g \in B$. So $N_G(U) \le B$ and $N_G(B) \le B$. Conversely $B \le N_G(B)$, and $B \le N_G(U)$ because $U \trianglelefteq B$.
+
+  *3.* By the computation in Proof A of [[grp.linear.flag-action]], $|GL_n(\mathbb{F}_q)| = q^{N_0} \prod_{i=1}^n (q^i - 1)$, and no factor $q^i - 1$ is divisible by $p$. So $q^{N_0} = |U|$ is the largest power of $p$ dividing the order: $U$ is a Sylow $p$-subgroup ([[grp.sylow.sylow-of-gl]]; for $\mathbb{F}_q$, [[x.grp.linear.order-of-gl.16]]). All Sylow $p$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so they are the groups $gUg^{-1}$, $g \in GL_n(\mathbb{F}_q)$.
+
+  The group $gUg^{-1}$ fixes the flag $g \cdot \mathcal{V}$. If it fixes a flag $\mathcal{W}$, then $U$ fixes $g^{-1} \cdot \mathcal{W}$, so $g^{-1} \cdot \mathcal{W} = \mathcal{V}$ by 1 and $\mathcal{W} = g \cdot \mathcal{V}$. So each Sylow $p$-subgroup $S$ fixes exactly one complete flag, $\varphi(S)$. The map $\varphi$ is onto, since every flag is $g \cdot \mathcal{V}$ for some $g$ ([[grp.linear.flag-action]]) and is fixed by $gUg^{-1}$. It is injective: if $gUg^{-1}$ and $hUh^{-1}$ fix the same flag, then $g \cdot \mathcal{V} = h \cdot \mathcal{V}$, so $h^{-1}g \in B = N_G(U)$, and $gUg^{-1} = h\,(h^{-1}g)U(h^{-1}g)^{-1}h^{-1} = hUh^{-1}$. So the number of Sylow $p$-subgroups is the number of complete flags, $\prod_{i=1}^n [i]_q$. Each $[i]_q = 1 + q + \dots + q^{i-1}$ is congruent to $1$ modulo $p$, so the product is; this agrees with [[grp.sylow.counting]]. $\blacksquare$
+
+
+  Only one proof of this theorem is given. Over $\mathbb{F}_q$ there is a second route to $N_G(B) = B$ from $N_G(U) = B$ and the Sylow theorems, which is Exercise 14; and both equalities also follow from the theorem on the subgroups containing $B$, by Exercise 21.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 589
+  last: 606
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+- atom: grp.linear.borel-subgroup
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+- atom: grp.linear.flag-action
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.sylow-of-gl
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.sylow-subgroup
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+legacy_target: grp.linear.borel-self-normalising
+references:
+- grp.cosets.normaliser
+- grp.linear.borel-subgroup
+- grp.linear.flag-action
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.sylow-of-gl
+- grp.sylow.sylow-subgroup
+- x.grp.linear.order-of-gl.16
+annotations:
+  uses_note:
+  - '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
+    [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
+  packaging:
+  - Direct.

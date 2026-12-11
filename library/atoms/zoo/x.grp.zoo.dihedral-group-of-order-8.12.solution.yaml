@@ -1,0 +1,32 @@
+id: x.grp.zoo.dihedral-group-of-order-8.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) Let $\varphi$ be an automorphism. If $z$ commutes with every element, then $\varphi(z)$ commutes with every $\varphi(x)$, and $\varphi$ is onto, so $\varphi(z)$ is central: $\varphi(Z(D_4)) \subseteq Z(D_4)$, with equality because both sides have the same size. $\varphi$ preserves orders, so it maps elements of order $4$ to elements of order $4$; the only ones are $r$ and $r^3$, both in $\langle r \rangle$, so $\varphi(\langle r \rangle) = \langle \varphi(r) \rangle = \langle r \rangle$. Put differently, $\langle r \rangle$ is the only cyclic subgroup of order $4$ and $\varphi$ maps cyclic subgroups of order $4$ to cyclic subgroups of order $4$.
+
+  (b) Let $\alpha$ be the automorphism with $\alpha(r) = r$, $\alpha(s) = rs$, which exists by [[grp.zoo.d4-recognition]] ($rs$ is a reflection, so $rs \notin \langle r \rangle$, $(rs)^2 = e$, and it inverts $r$). Then $\alpha(r^2) = r^2$, $\alpha(s) = rs$, $\alpha(r^2 s) = r^2 \cdot rs = r^3 s$, so $\alpha$ maps $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ onto $\lbrace e, r^2, rs, r^3 s \rbrace = K_2$, and $K_1$ is not characteristic. Since $\alpha^{-1}$ maps $K_2$ onto $K_1$, $K_2$ is not characteristic either. Both are normal because they have index $2$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 736
+  last: 754
+solves: x.grp.zoo.dihedral-group-of-order-8.12
+techniques: []
+references:
+- grp.homs.characteristic-subgroup
+- grp.zoo.d4-recognition
+- grp.zoo.false-normal-in-normal-is-normal
+- grp.zoo.q8-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off which properties an automorphism preserves (being central,
+    the order of an element) and exhibits one automorphism.
+  related_uses:
+  - 'Characteristic subgroups are the subject of [[grp.homs.characteristic-subgroup]]; the fact that a
+    characteristic subgroup of a normal subgroup is normal cannot be applied to $\langle s \rangle \le
+    K_1 \trianglelefteq D_4$ in [[grp.zoo.false-normal-in-normal-is-normal]], because its hypothesis fails:
+    $\langle s \rangle$ is normal in $K_1$ but not characteristic, since conjugation by $r$ maps $K_1$
+    onto itself and moves $s$ to $r^2 s$. In $Q_8$ the picture is different: its automorphisms permute
+    the three cyclic subgroups of order $4$ in all six possible ways ([[grp.zoo.q8-automorphisms]]), so
+    none of the three is characteristic, whereas in $D_4$ the automorphisms fix $\langle r \rangle$ and
+    can only swap $K_1$ and $K_2$.'

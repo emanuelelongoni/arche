@@ -1,0 +1,45 @@
+id: x.grp.permutations.generators-of-sn.18.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Induct on $n$. For $n = 1$ the product is empty and $S_1 = \lbrace e \rbrace$. Let $n \ge 2$ and $\sigma \in S_n$.
+
+  *The last factor is forced.* The factors $t_2, \dots, t_{n-1}$ all fix $n$, since $T_k$ only moves points up to $k$. If $\sigma = t_2 \cdots t_n$, then $\sigma(t_n(n)) = t_2 \cdots t_{n-1}\,t_n\,t_n(n) = t_2 \cdots t_{n-1}(n) = n$, using $t_n^2 = e$; so $t_n(n) = \sigma^{-1}(n)$. The elements of $T_n$ send $n$ to distinct points ($e$ to $n$, and $(i\,n)$ to $i$), so exactly one $t_n \in T_n$ has $t_n(n) = \sigma^{-1}(n)$: $t_n = e$ if $\sigma(n) = n$, and $t_n = (m\,n)$ with $m = \sigma^{-1}(n)$ otherwise.
+
+  *Existence.* With that $t_n$, the permutation $\sigma t_n$ sends $n$ to $\sigma(t_n(n)) = \sigma(\sigma^{-1}(n)) = n$. Its restriction to $\lbrace 1, \dots, n-1 \rbrace$ is a permutation of $n - 1$ points, and by the induction hypothesis it is $t_2 \cdots t_{n-1}$ with $t_k \in T_k$; these factors fix $n$, so $\sigma t_n = t_2 \cdots t_{n-1}$ in $S_n$ and $\sigma = t_2 \cdots t_{n-1} t_n$.
+
+  *Uniqueness.* If $t_2 \cdots t_n = t'_2 \cdots t'_n$, the first step forces $t_n = t'_n$. Cancelling it leaves two such products for a permutation fixing $n$, and the induction hypothesis gives $t_k = t'_k$ for $k < n$.
+
+  *Counting.* The map $(t_2, \dots, t_n) \mapsto t_2 \cdots t_n$ is therefore a bijection from $T_2 \times \cdots \times T_n$ onto $S_n$. The product set has $2 \cdot 3 \cdots n = n!$ elements, so $|S_n| = n!$, a proof of [[grp.permutations.order-of-sn]] by a normal form. Conversely, once $|S_n| = n!$ is known, existence alone gives uniqueness: a surjection between two finite sets of the same size is a bijection.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 848
+  last: 869
+solves: x.grp.permutations.generators-of-sn.18
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.count-by-successive-choices]]; [[tech.compare-sizes-to-force-equality]] (for the converse
+    remark).'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]; [[tech.compare-sizes-to-force-equality]] (for the converse
+    remark).'
+references:
+- grp.free.schreier-lemma
+- grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser
+- grp.permutations.order-of-sn
+- tech.compare-sizes-to-force-equality
+- tech.count-by-successive-choices
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]; [[tech.compare-sizes-to-force-equality]] (for the converse
+    remark).'
+  related_uses:
+  - 'The forced last factor is a coset argument, with right cosets: if $K$ is the stabiliser of $n$, then
+    $\sigma \in K t_n$, and the right coset $K t$ consists of the permutations $\tau$ with $\tau^{-1}(n)
+    = t^{-1}(n)$, so $T_n$ is a set of representatives of the right cosets of $K$. Its elements are their
+    own inverses, so it also represents the left cosets $\sigma K$, the permutations $\tau$ with $\tau(n)
+    = \sigma(n)$, which [[grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser]]
+    uses. Normal forms built from coset representatives are the subject of [[tech.rewrite-along-a-transversal]]
+    and [[grp.free.schreier-lemma]].'

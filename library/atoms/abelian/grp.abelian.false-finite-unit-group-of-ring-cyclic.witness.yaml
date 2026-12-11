@@ -1,0 +1,14 @@
+id: grp.abelian.false-finite-unit-group-of-ring-cyclic.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The ring $\mathbb{Z}/8$. Its units are the classes $1, 3, 5, 7$, and $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ are all $\equiv 1 \pmod 8$. So the group of units has exponent $2$ and order $4$, and it is not cyclic.
+
+  *Where the argument fails.* At the root count in both proofs: the polynomial $X^2 - 1$ of degree $2$ has the four roots $1, 3, 5, 7$ in $\mathbb{Z}/8$. The root count needs that a product of two non-zero elements is non-zero, and in $\mathbb{Z}/8$ the product $(3 - 1)(3 + 1) = 2 \cdot 4$ is $0$ although neither factor is.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 270
+  last: 278
+refutes: grp.abelian.false-finite-unit-group-of-ring-cyclic
+references: []

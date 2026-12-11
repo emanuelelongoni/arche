@@ -1,0 +1,51 @@
+id: grp.sylow.sylow-of-normal-subgroup.proof-maximality-and-conjugacy
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on normal subgroups (maximality, then conjugacy).**
+
+  *Idea.* Do (b) first, by maximality alone: a Sylow subgroup of $N$ lies in a Sylow subgroup of $G$, and cannot be smaller than its intersection with $N$. Then every Sylow subgroup of $G$ is a conjugate of one that meets $N$ well, and conjugation by an element of $G$ is an automorphism of $N$.
+
+  *(b).* Here a Sylow $p$-subgroup of $N$ is used in formulation A, a maximal $p$-subgroup of $N$. Let $Q \in \operatorname{Syl}_p(N)$ and let $P' \in \operatorname{Syl}_p(G)$ contain $Q$; one exists by [[grp.sylow.first-facts]] (a). Then $P' \cap N$ is a subgroup of the $p$-group $P'$, so a $p$-subgroup, and it lies in $N$ and contains $Q$. By maximality of $Q$ among the $p$-subgroups of $N$, $Q = P' \cap N$.
+
+  *(a).* By [[grp.sylow.first-facts]] (a) applied to $N$, there is some $Q \in \operatorname{Syl}_p(N)$; by (b) there is $P' \in \operatorname{Syl}_p(G)$ with $Q = P' \cap N$. By the conjugacy theorem in $G$, $P = gP'g^{-1}$ for some $g \in G$. Since $gNg^{-1} = N$,
+
+  $$P \cap N = gP'g^{-1} \cap gNg^{-1} = g (P' \cap N) g^{-1} = gQg^{-1} .$$
+
+  Conjugation by $g$ restricts to an automorphism of $N$, as in Proof A of the Frattini argument, so $gQg^{-1} \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (b) in $N$.
+
+  *(c).* Exactly as in Proof A.
+
+
+
+  *Comparing the two proofs.* Proof A uses the orders of Sylow subgroups (formulation B) and the arithmetic of indices; it never uses conjugacy for (a), and it gives the extra fact $[N : P \cap N] = [PN : P]$. Proof B uses no orders at all: maximality and conjugacy suffice. Proof A carries over word for word to a Hall $\pi$-subgroup $K$ of $G$ (one whose order and index are coprime, with every prime of $|K|$ in a set $\pi$): $[N : K \cap N] = [KN : K]$ divides $[G : K]$, so $K \cap N$ is a Hall $\pi$-subgroup of $N$. Proof B does not, because a maximal $\pi$-subgroup need not be a Hall subgroup. Part (c) rests on the Frattini argument in both.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 348
+  last: 368
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
+    for (c), [[grp.sylow.frattini-argument]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
+    for (c), [[grp.sylow.frattini-argument]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
+    for (c), [[grp.sylow.frattini-argument]].'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
+    for (c), [[grp.sylow.frattini-argument]].'
+legacy_target: grp.sylow.sylow-of-normal-subgroup
+references:
+- grp.cosets.normal-subgroup
+- grp.sylow.conjugacy
+- grp.sylow.first-facts
+- grp.sylow.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
+  packaging:
+  - Direct.

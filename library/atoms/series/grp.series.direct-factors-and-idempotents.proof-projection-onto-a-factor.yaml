@@ -1,0 +1,44 @@
+id: grp.series.direct-factors-and-idempotents.proof-projection-onto-a-factor
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on idempotent endomorphisms.**
+
+  *Idea.* The projection onto $H$ along $K$ is the endomorphism. Conversely every $x$ is $\varepsilon(x)$ times an element of the kernel, and normality of $\varepsilon$ is exactly what makes its image a normal subgroup.
+
+  *Part 2 first.* Let $\varepsilon$ be an idempotent endomorphism of $G$, with image $H$ and kernel $K$. The kernel of a homomorphism is normal. If $y \in H \cap K$, write $y = \varepsilon(x)$; then $y = \varepsilon(x) = \varepsilon(\varepsilon(x)) = \varepsilon(y) = e$. So $H \cap K = 1$. For $x \in G$ put $k = \varepsilon(x)^{-1} x$. Then $\varepsilon(k) = \varepsilon(\varepsilon(x))^{-1} \varepsilon(x) = \varepsilon(x)^{-1}\varepsilon(x) = e$, so $k \in K$ and $x = \varepsilon(x) k \in HK$. So $G = HK$, and $HK = KH$ because $K$ is normal.
+
+  If $\varepsilon$ is normal, then for $y = \varepsilon(x) \in H$ and $g \in G$ we get $g y g^{-1} = g \varepsilon(x) g^{-1} = \varepsilon(g x g^{-1}) \in H$; so $H \trianglelefteq G$. Conversely suppose $H \trianglelefteq G$. Then $H$ and $K$ are normal, $HK = G$ and $H \cap K = 1$, so $G = H \times K$; and for $h \in H$, $k \in K$ we have $\varepsilon(hk) = \varepsilon(h)\varepsilon(k) = \varepsilon(h) = h$, the last step because $h = \varepsilon(x)$ for some $x$ and $\varepsilon(\varepsilon(x)) = \varepsilon(x)$. So $\varepsilon$ is the projection $hk \mapsto h$, and that map is normal by the computation in "(a) implies (b)" below.
+
+  *Part 1, (a) implies (b).* Let $G = H \times K$. Every element of $G$ is $hk$ with $h \in H$, $k \in K$ in exactly one way, and elements of $H$ commute with elements of $K$ ([[grp.products.internal-direct-product-equivalents]]). Define $\varepsilon(hk) = h$. It is a homomorphism: $(hk)(h'k') = (hh')(kk')$, because $k$ and $h'$ commute, so $\varepsilon((hk)(h'k')) = hh' = \varepsilon(hk)\varepsilon(h'k')$. It is idempotent, since $\varepsilon(h) = h$. Its image is $H$ and its kernel is $\lbrace hk : h = e \rbrace = K$. It is normal: for $g = h'k'$ and $x = hk$,
+
+  $$g x g^{-1} = h'k' \, hk \, k'^{-1}h'^{-1} = (h' h h'^{-1})(k' k k'^{-1}),$$
+
+  again because elements of $H$ commute with elements of $K$; so $\varepsilon(g x g^{-1}) = h' h h'^{-1}$. And $g\, \varepsilon(x)\, g^{-1} = h'k' \, h \, k'^{-1} h'^{-1} = h' h h'^{-1}$, since $k'$ commutes with $h$. The two agree.
+
+  *Part 1, (b) implies (a), and uniqueness.* If $\varepsilon$ is a normal idempotent endomorphism with image $H$ and kernel $K$, then by part 2 $H$ is normal, $K$ is normal, $HK = G$ and $H \cap K = 1$: so $G = H \times K$. And part 2 showed that $\varepsilon(hk) = h$, which determines $\varepsilon$.
+
+  *Part 3.* By part 1, the normal idempotent endomorphisms of $G$ correspond one to one to the pairs $(H, K)$ of subgroups with $G = H \times K$. The pair $(G, 1)$ corresponds to the identity and the pair $(1, G)$ to $x \mapsto e$. A group $G \ne 1$ is indecomposable exactly when there are no other pairs. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 423
+  last: 444
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.products.internal-direct-product-equivalents]]; [[grp.homs.kernel-normal]].'
+- atom: grp.products.internal-direct-product-equivalents
+  citation: '[[grp.products.internal-direct-product-equivalents]]; [[grp.homs.kernel-normal]].'
+legacy_target: grp.series.direct-factors-and-idempotents
+references:
+- grp.homs.kernel-normal
+- grp.products.internal-direct-product-equivalents
+- grp.products.retraction-gives-direct-factor
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product-equivalents]]; [[grp.homs.kernel-normal]].'
+  packaging:
+  - 'Direct. A second route for part 1 is to quote [[grp.products.retraction-gives-direct-factor]]: an
+    idempotent endomorphism with normal image $H$ is a retraction onto the normal subgroup $H$, so $H$
+    is a direct factor with complement the kernel. That route still needs the computation that the projection
+    is normal, so it is the same proof with one step outsourced.'

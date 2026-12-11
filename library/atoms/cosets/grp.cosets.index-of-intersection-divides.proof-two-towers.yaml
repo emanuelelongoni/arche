@@ -1,0 +1,42 @@
+id: grp.cosets.index-of-intersection-divides.proof-two-towers
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the divisibility theorem: two towers through $HK$.**
+
+  *Idea.* When $HK$ is a subgroup, the number of cosets of $K$ inside $HK$ is an index, $[HK : K]$, and it appears in a tower from $K$ up to $G$ as well as in the tower from $H \cap K$ up to $G$.
+
+  Write $L = HK$, a subgroup by hypothesis, with $K \le L \le G$. By the tower law ([[grp.cosets.index-multiplicative]]), $[G:K] = [G:L]\,[L:K]$; since the left side is finite, so are $[G:L]$ and $[L:K]$.
+
+  Inside the group $L$, the sets $H$ and $K$ are subgroups whose product set is $HK = L$, and $[L:K]$ is finite. So statement 2 of [[grp.cosets.index-of-intersection]], applied with $L$ in place of $G$, gives $[H : H \cap K] = [L : K]$. The tower law for $H \cap K \le H \le G$ then gives
+
+  $$[G : H \cap K] = [G:H]\,[H : H \cap K] = [G:H]\,[L:K] .$$
+
+  Multiply both sides by $[G:L]$ and use $[L:K]\,[G:L] = [G:K]$:
+
+  $$[G : H \cap K]\,[G : L] = [G:H]\,[G:K] .$$
+
+  So $[G : H \cap K]$ divides $[G:H][G:K]$, with quotient $[G : HK]$. $\blacksquare$
+
+
+  The hypothesis that $HK$ is a subgroup is used once, to give the number of cosets of $K$ inside $HK$ a place in a tower. Without it the number $[G:H][G:K] / [G : H \cap K] = [G:K] / [H : H \cap K]$ need not be a whole number: see [[grp.cosets.false-index-of-intersection-divides-product]].
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 253
+  last: 274
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
+- atom: grp.cosets.index-of-intersection
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
+legacy_target: grp.cosets.index-of-intersection-divides
+references:
+- grp.cosets.false-index-of-intersection-divides-product
+- grp.cosets.index-multiplicative
+- grp.cosets.index-of-intersection
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
+  packaging:
+  - Direct.

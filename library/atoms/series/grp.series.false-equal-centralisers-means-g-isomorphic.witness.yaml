@@ -1,0 +1,18 @@
+id: grp.series.false-equal-centralisers-means-g-isomorphic.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  Let $G$ be the group of the $100$ maps of $\mathbb{F}_5 \times \mathbb{F}_5$ to itself of the form
+
+  $$f_{k,u,v} : (x, y) \mapsto (2^k x + u,\ 3^k y + v), \qquad k \in \lbrace 0, 1, 2, 3 \rbrace,\ u, v \in \mathbb{F}_5 .$$
+
+  (They are closed under composition: $f_{k',u',v'} \circ f_{k,u,v} = f_{k+k',\ 2^{k'}u + u',\ 3^{k'}v + v'}$, with $k + k'$ taken modulo $4$, which is harmless because $2^4 = 3^4 = 1$ in $\mathbb{F}_5$.) Let $M = \lbrace f_{0,u,0} \rbrace$ and $N = \lbrace f_{0,0,v} \rbrace$, both of order $5$. Conjugating $f_{0,u,0}$ by $f_{k,u',v'}$ gives $f_{0,2^k u,0}$, and conjugating $f_{0,0,v}$ gives $f_{0,0,3^k v}$. So $M$ and $N$ are normal, and being of prime order they are minimal normal: $M/1$ and $N/1$ are chief factors, both cyclic of order $5$. An element $f_{k,u',v'}$ centralises $M$ exactly when $2^k = 1$ in $\mathbb{F}_5$, that is $k = 0$; and it centralises $N$ exactly when $3^k = 1$, again $k = 0$. So $C_G(M) = C_G(N) = MN$, the $25$ translations. But they are not $G$-isomorphic: an isomorphism $\varphi : M \to N$ has the form $f_{0,u,0} \mapsto f_{0,0,\lambda u}$ with $\lambda \ne 0$, and commuting with conjugation by $g = f_{1,0,0}$ would require $\lambda \cdot 2u = 3 \cdot \lambda u$ for all $u$, that is $\lambda u = 0$.
+
+  *Where the argument fails.* The centraliser records only which elements act as the identity, that is, the kernel of $G \to \operatorname{Aut}(H/K)$. Two actions with the same kernel can still differ: here $g$ acts on $M$ as multiplication by $2$ and on $N$ as multiplication by $3$, two different generators of the same group $\mathbb{F}_5^\times$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 527
+  last: 539
+refutes: grp.series.false-equal-centralisers-means-g-isomorphic
+references: []

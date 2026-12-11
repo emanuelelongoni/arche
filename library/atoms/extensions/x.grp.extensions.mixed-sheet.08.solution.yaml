@@ -1,0 +1,36 @@
+id: x.grp.extensions.mixed-sheet.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $G = \mathbb{Z} \times Q_8$ with $n = 4$; and the finite group $G = C_3 \times Q_8$ with $n = 4$.
+
+  *Where to look.* If the centre of $G$ has finite index $n$, then $g \mapsto g^n$ is a homomorphism from $G$ into $Z(G)$ ([[grp.extensions.transfer-into-central-subgroup]], part 2). In a finite group with trivial centre this is the constant map, since $n = |G|$; so the group should have a centre that the $n$-th power map does not kill.
+
+  *$\mathbb{Z} \times Q_8$.* Write the first factor additively. The centre is $\mathbb{Z} \times \lbrace 1, -1 \rbrace$, of index $4$. Every element of $Q_8$ has order dividing $4$, so $(k, q)^4 = (4k, q^4) = (4k, 1)$. The map $(k, q) \mapsto (4k, 1)$ is a homomorphism: it is the projection to $\mathbb{Z}$ followed by multiplication by $4$. It is not constant, since $(1, 1) \mapsto (4, 1)$, and not injective, since its kernel is $\lbrace 0 \rbrace \times Q_8$.
+
+  *$C_3 \times Q_8$.* Let $C_3 = \langle w \rangle$. The centre is $C_3 \times \lbrace 1, -1 \rbrace$, again of index $4$, and $(w^k, q)^4 = (w^{4k}, 1) = (w^k, 1)$. So $g \mapsto g^4$ is the projection onto the factor $C_3$: a homomorphism with image of order $3$ and kernel $\lbrace e \rbrace \times Q_8$.
+
+  *A caution.* For any finite group, $g \mapsto g^n$ with $n \equiv 1$ modulo the exponent is the identity map, which is why the exercise excludes injective maps. And $n = 2$ never works for a non-abelian group: if $(gh)^2 = g^2 h^2$ for all $g, h$, then cancelling $g$ on the left and $h$ on the right gives $hg = gh$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 396
+  last: 417
+solves: x.grp.extensions.mixed-sheet.08
+techniques:
+- atom: tech.use-the-transfer
+  citation: '[[tech.use-the-transfer]]: the theorem on the transfer into the centre says which $n$ to
+    try and why the map is a homomorphism.'
+references:
+- grp.extensions.derived-exponent-divides-index.proof-transfer-is-the-power-map
+- grp.extensions.pair-z-times-s3-and-heisenberg-mod-squares
+- grp.extensions.transfer-into-central-subgroup
+- tech.use-the-transfer
+- x.grp.extensions.schur-centre-finite-index.11
+annotations:
+  technique_note:
+  - '[[tech.use-the-transfer]]: the theorem on the transfer into the centre says which $n$ to try and
+    why the map is a homomorphism.'
+  related_uses:
+  - '[[x.grp.extensions.schur-centre-finite-index.11]], which finds all such exponents for one group;
+    [[grp.extensions.derived-exponent-divides-index.proof-transfer-is-the-power-map]]; [[grp.extensions.pair-z-times-s3-and-heisenberg-mod-squares]].'

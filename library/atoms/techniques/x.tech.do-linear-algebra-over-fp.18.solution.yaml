@@ -1,0 +1,33 @@
+id: x.tech.do-linear-algebra-over-fp.18.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A count of the subgroups of index $p$ in a $p$-group is a count of hyperplanes in its Frattini quotient, and $p^2 + p + 1$ is the number of hyperplanes of a space of dimension $3$. A quotient of $G$ as large as $G$ itself kills nothing.
+
+  As in a finite $p$-group generally, the subgroups of index $p$ of $G$ are its maximal subgroups: every maximal subgroup has index $p$ ([[grp.pgroups.maximal-subgroups]]), and a subgroup of index $p$ is maximal by Lagrange's theorem. By [[tech.do-linear-algebra-over-fp.eg-burnside-basis]], $V = G/\Phi(G)$ is a vector space over $\mathbb{F}_p$ of some dimension $d$, and $G$ has $1 + p + \cdots + p^{d-1}$ maximal subgroups. This number grows strictly with $d$, and it is $p^2 + p + 1$ exactly when $d = 3$. So $|G / \Phi(G)| = p^3 = |G|$, and $\Phi(G) = \lbrace e \rbrace$.
+
+  By the same instance $\Phi(G) = G' G^p$, which contains the derived subgroup $G'$. So $G' = \lbrace e \rbrace$: every commutator is $e$, and $G$ is abelian. Since $G^p = \lbrace e \rbrace$ as well, $G$ is elementary abelian, $G \cong C_p^3$.
+
+  The other groups of order $p^3$ have fewer subgroups of index $p$: for $p = 2$, $C_8$ has $1$, and $C_4 \times C_2$, $D_4$ and $Q_8$ have $3$; for $p = 3$, $C_{27}$ has $1$, and $C_9 \times C_3$, the Heisenberg group and $C_9 \rtimes C_3$ have $4$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 622
+  last: 641
+solves: x.tech.do-linear-algebra-over-fp.18
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-burnside-basis
+- tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.pgroups.maximal-subgroup-count]]; [[grp.pgroups.frattini-of-p-group]]; [[tech.do-linear-algebra-over-fp.false-exponent-p-is-enough]],
+    where the Heisenberg group has $4$ subgroups of order $9$.'

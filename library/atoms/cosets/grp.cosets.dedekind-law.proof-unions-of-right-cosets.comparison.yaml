@@ -1,0 +1,24 @@
+id: grp.cosets.dedekind-law.proof-unions-of-right-cosets.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** They rest on one fact, that multiplying by an element of $H \subseteq
+  L$ does not move an element into or out of $L$, so they are one idea in two packagings. Proof A applies
+  the fact to the one factor $h$ of one element and is the shortest route; its two inclusions use nothing
+  about $H$ and $K$ beyond $H \subseteq L$, which is why the first equality holds for subsets (Exercise
+  8). Its passage to the second equality by inversion does use $H^{-1} = H$ and $K^{-1} = K$; for subsets
+  the second equality is proved directly instead, as in Exercise 2. Proof B applies it to whole right
+  cosets of $H$, and in return it shows the shape of $HK \cap L$: a union of $[K \cap L : H \cap K]$ right
+  cosets of $H$. The same index $[K \cap L : H \cap K]$ is the second factor of the index formula, and
+  when $HK \cap L$ is a subgroup it equals $[HK \cap L : H]$. The count gives the size of $HK \cap L$
+  without knowing whether it is a subgroup. No proof avoids the fact: when $H \not\subseteq L$ the law
+  fails ([[grp.cosets.false-dedekind-without-containment]]).'
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 169
+  last: 188
+source_proof_group:
+- grp.cosets.dedekind-law.proof-chase-an-element
+- grp.cosets.dedekind-law.proof-unions-of-right-cosets
+references:
+- grp.cosets.false-dedekind-without-containment

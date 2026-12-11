@@ -1,0 +1,47 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $K$ be a complement of $A$ in $H$, so $H = AK = KA$ (as $A$ is normal) and $A \cap K = \lbrace e \rbrace$. Let $m = [G : H]$, which is prime to $|A|$.
+
+  *The set.* Let $\mathcal{S}$ be the set of subsets of $G$ of the form $S = r_1 K \cup \cdots \cup r_m K$, where $r_1, \dots, r_m$ is a left transversal of $H$ in $G$ (one element in each left coset of $H$). $\mathcal{S}$ is not empty.
+
+  *Each $S \in \mathcal{S}$ is a transversal of $A$.* Let $gA$ be a coset of $A$. Then $g \in r_i H$ for exactly one $i$, and $g = r_i h$ with $h = k a$ ($k \in K$, $a \in A$), so $gA = r_i k A$ and $r_i k \in S \cap gA$. If $r_i k$ and $r_j k'$ lie in the same coset of $A$, they lie in the same coset of $H \ge A$, so $i = j$, and then $k^{-1} k' \in A \cap K = \lbrace e \rbrace$.
+
+  *The difference, coset of $H$ by coset of $H$.* Let $S, S' \in \mathcal{S}$ and let $Y$ be a left coset of $H$. The elements of $S$ in $Y$ form one coset $uK$, and those of $S'$ in $Y$ form one coset $u'K$. Since $u, u' \in Y$, $u' = uh$ with $h \in H = AK$, say $h = a k_0$ with $a \in A$, $k_0 \in K$; so $u'K = u a K$. For $k \in K$, the element of $S'$ in the coset $ukA$ is $u a k$, because $u a k = u k (k^{-1} a k) \in ukA$; and $(u a k)(u k)^{-1} = u a u^{-1}$, an element of $A$ that does not depend on $k$. Also it does not depend on the choice of $u$ in $uK$: replacing $u$ by $u k_1$ replaces $a$ by $k_1^{-1} a k_1$ (since $u a K = u k_1 (k_1^{-1} a k_1) K$), and $u k_1 (k_1^{-1} a k_1) (u k_1)^{-1} = u a u^{-1}$. So each coset $Y$ of $H$ gives a well-defined element $b_Y = s' s^{-1} \in A$, for any $s \in S \cap Y$ and the $s' \in S'$ in the same coset of $A$. Put
+
+  $$\delta(S, S') = \prod_{Y \in G/H} b_Y \in A .$$
+
+  As in Proof B of [[grp.extensions.schur-zassenhaus-abelian-kernel]]: $\delta(S, S')\, \delta(S', S'') = \delta(S, S'')$ and $\delta(S, S) = e$, by taking matching elements $s, s', s''$ in one coset of $A$; $G$ acts on $\mathcal{S}$ by left multiplication, since $g r_1, \dots, g r_m$ is again a left transversal of $H$, and $\delta(gS, gS') = g\, \delta(S, S')\, g^{-1}$, since the matching pairs in $gY$ are $gs, gs'$; and for $a \in A$, the element of $aS$ in the coset $sA$ is $as$, so every $b_Y$ is $a$ and $\delta(S, aS) = a^m$.
+
+  *Conclusion.* Since $\gcd(|A|, m) = 1$, $a \mapsto a^m$ is a bijection of $A$ (item 4 of [[grp.extensions.order-kills-cohomology]]). Exactly as in Proof B, the classes of $\mathcal{S}$ under "$\delta(S, S') = e$" carry an action of $G$ on which $A$ acts regularly, and the stabiliser $L$ of one class satisfies $G = AL$ and $A \cap L = \lbrace e \rbrace$. So $L$ is a complement of $A$ in $G$. $\blacksquare$
+
+  The proof needs coprimality only for $m = [G : H]$ because the difference is taken once per coset of $H$, not once per coset of $A$: within a coset of $H$, all $|K|$ differences are equal. Taking $H = A$ and $K = \lbrace e \rbrace$ gives back the existence half of the Schur–Zassenhaus theorem.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 801
+  last: 828
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.15
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set
+    tailored to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set
+    tailored to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
+references:
+- grp.extensions.order-kills-cohomology
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.nilpotent.abelian-normal-complemented
+- tech.bezout-on-exponents
+- tech.build-a-set-to-act-on
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set tailored
+    to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
+  related_uses:
+  - 'Proof B of [[grp.extensions.schur-zassenhaus-abelian-kernel]] is the case $H = A$. The same theorem
+    is proved by restriction and corestriction in the cohomology of finite groups. [[grp.nilpotent.abelian-normal-complemented]]
+    gives a different sufficient condition for an abelian normal subgroup to have a complement: that its
+    intersection with the Frattini subgroup is $\lbrace e \rbrace$.'

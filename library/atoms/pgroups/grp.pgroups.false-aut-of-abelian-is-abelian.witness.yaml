@@ -1,0 +1,15 @@
+id: grp.pgroups.false-aut-of-abelian-is-abelian.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $\operatorname{Aut}(V_4) \cong S_3$; this is the witness of [[grp.homs.false-aut-of-abelian-is-abelian]], where the statement is refuted for abelian groups in general. A second witness among $2$-groups: $\operatorname{Aut}(C_4 \times C_2) \cong D_4$. For every $p$: $\operatorname{Aut}(C_p \times C_p) \cong GL_2(\mathbb{F}_p)$, in which $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ do not commute: their products in the two orders are $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, which differ since $2 \ne 1$ in $\mathbb{F}_p$.
+
+  *Where the argument fails.* In a non-cyclic abelian $p$-group there can be automorphisms that mix the cyclic factors. Exercise 13 constructs two that do not commute. What is true is as strong as it could be: for an abelian $p$-group $G$, $\operatorname{Aut}(G)$ is abelian if and only if $G$ is cyclic (Exercise 13).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 569
+  last: 577
+refutes: grp.pgroups.false-aut-of-abelian-is-abelian
+references:
+- grp.homs.false-aut-of-abelian-is-abelian

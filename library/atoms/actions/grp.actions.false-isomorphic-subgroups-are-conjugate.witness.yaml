@@ -1,0 +1,15 @@
+id: grp.actions.false-isomorphic-subgroups-are-conjugate.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $S_4$, let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $W = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$. Both are abelian of order $4$ with every non-identity element of order $2$, so both are isomorphic to $V_4$. But $V$ is normal in $S_4$ (it is the identity with all the elements of cycle type $(2,2)$, and conjugation preserves cycle type, [[grp.permutations.conjugacy-is-cycle-type]]), so its only conjugate is itself, while $W$ has three conjugates. To see the three: $W$ is the identity, the two transpositions swapping inside the pairs $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$, and their product; conjugating by $\sigma \in S_4$ relabels these pairs as $\lbrace \sigma(1), \sigma(2) \rbrace$ and $\lbrace \sigma(3), \sigma(4) \rbrace$, so the conjugates of $W$ are the three subgroups built in the same way from the three splittings of $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs, $\langle (1\,2), (3\,4) \rangle$, $\langle (1\,3), (2\,4) \rangle$ and $\langle (1\,4), (2\,3) \rangle$, each reached by a permutation carrying one splitting to the other. Exercise 12 gives the same count as $24 / |N_{S_4}(W)| = 24/8$. Simpler: in $D_4$ the subgroups $\langle r^2 \rangle$ and $\langle s \rangle$ both have order $2$; the first is normal and the second is not. Simplest: in an abelian group every conjugate of a subgroup is the subgroup itself, so in $V$, taken as a group on its own, the three subgroups of order $2$ are isomorphic and no two of them are conjugate.
+
+  *Where the argument fails.* An isomorphism between subgroups need not extend to an automorphism of $G$, let alone an inner one. Conjugation in $S_4$ keeps cycle types, and $W$ contains transpositions while $V$ does not.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 385
+  last: 393
+refutes: grp.actions.false-isomorphic-subgroups-are-conjugate
+references:
+- grp.permutations.conjugacy-is-cycle-type

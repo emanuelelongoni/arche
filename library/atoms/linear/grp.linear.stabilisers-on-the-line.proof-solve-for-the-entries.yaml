@@ -1,0 +1,40 @@
+id: grp.linear.stabilisers-on-the-line.proof-solve-for-the-entries
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on stabilisers: solve for the entries.**
+
+  *Idea.* "$g$ fixes $\infty$" and "$g$ fixes $0$" are conditions on single entries of a matrix representing $g$.
+
+  *Statement 1.* Let $g$ have rows $(a, b), (c, d)$. As in Proof A of [[grp.linear.pgl2-sharply-three-transitive]], $g \cdot \infty = \infty$ exactly when $c = 0$, which is exactly when $g \in B_2(F)$; so the stabiliser of $\infty$ is $\pi(B_2(F))$ ([[grp.linear.triangular-and-diagonal-groups]]). When $c = 0$, $d \ne 0$, and dividing the matrix by $d$ gives the same Möbius map $z \mapsto a' z + b'$ with $a' = a/d \ne 0$ and $b' = b/d$. Conversely every such map fixes $\infty$. Two pairs give the same map only if their matrices with rows $(a', b'), (0, 1)$ are proportional, and the factor is $1$ by the entry $1$; so the pairs are equal. The composition rule is $a(a'z + b') + b = aa'z + ab' + b$. Over $\mathbb{F}_q$ there are $q - 1$ choices of $a$ and $q$ of $b$.
+
+  *Statement 2.* A map $z \mapsto az + b$ fixes $0$ exactly when $b = 0$; these are the images of the invertible diagonal matrices, $\pi(T_2(F))$. By the composition rule $(z \mapsto az)(z \mapsto a'z) = (z \mapsto aa'z)$, and different $a$ give different maps by statement 1, so $a \mapsto (z \mapsto az)$ is an isomorphism from $F^\ast$.
+
+  *Statement 3.* A map $z \mapsto az$ fixes $1$ exactly when $a = 1$. So only the identity fixes $\infty, 0, 1$. For any three distinct points $x, y, w$, let $n$ send them to $\infty, 0, 1$ ([[grp.linear.pgl2-sharply-three-transitive]]); if $g$ fixes $x, y, w$ then $n g n^{-1}$ fixes $\infty, 0, 1$, so $g = 1$.
+
+  *Statement 4.* For a point $x$ choose $h$ with $h \cdot \infty = x$, by transitivity; the stabiliser of $x$ is $h G_\infty h^{-1}$ by [[grp.actions.stabilisers-conjugate]]. For distinct points $x, y$ choose $h$ with $h \cdot \infty = x$ and $h \cdot 0 = y$, by $2$-transitivity; then $k$ fixes $x$ and $y$ exactly when $h^{-1} k h$ fixes $\infty$ and $0$, by the same proposition applied twice, so the elements fixing $x$ and $y$ form $h \lbrace z \mapsto az \rbrace h^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 239
+  last: 254
+cited_uses:
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
+    [[grp.actions.stabilisers-conjugate]].'
+legacy_target: grp.linear.stabilisers-on-the-line
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.triangular-and-diagonal-groups
+annotations:
+  uses_note:
+  - '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.stabilisers-conjugate]].'
+  packaging:
+  - Direct.

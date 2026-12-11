@@ -1,0 +1,21 @@
+id: grp.extensions.burnside-normal-complement
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Burnside's normal $p$-complement theorem).** Let $P$ be a Sylow $p$-subgroup of $G$ that lies in the centre of its normaliser: $P \le Z(N_G(P))$. Equivalently, $N_G(P) = C_G(P)$, a condition that already forces $P$ to be abelian. Then $G$ has a normal $p$-complement $K$. More precisely, with $n = [G:P]$:
+
+  1. the transfer $V \colon G \to P$ satisfies $V(x) = x^n$ for every $x \in P$;
+  2. $V$ maps $G$ onto $P$, and $K = \ker V$.
+
+  *The equivalence.* If $P \le Z(N_G(P))$, then every element of $N_G(P)$ commutes with every element of $P$, so $N_G(P) \le C_G(P)$; the reverse inclusion $C_G(P) \le N_G(P)$ always holds. Conversely, suppose $N_G(P) = C_G(P)$. Since $P \le N_G(P) = C_G(P)$, every element of $P$ commutes with every element of $P$, so $P$ is abelian; and every element of $N_G(P) = C_G(P)$ commutes with $P$, so $P \le Z(N_G(P))$. In particular "$P$ is abelian" is part of the hypothesis, not an extra condition: the single condition $N_G(P) = C_G(P)$ is the whole of it.
+
+  Neither of two tempting substitutes suffices: "$P$ is abelian" alone does not ([[grp.extensions.false-abelian-sylow-suffices]]), nor does "$N_G(P) = P$" alone ([[grp.extensions.false-self-normalising-sylow-suffices]]). The first always follows from the hypothesis but is weaker; the second is not comparable with it: in $S_4$ at $p = 2$ it holds and the hypothesis fails, and in $C_6$ at $p = 2$ the hypothesis holds while $N_G(P) = C_6 \ne P$. And $P$ must be a Sylow subgroup ([[grp.extensions.false-subgroup-not-sylow]]). The converse fails for non-abelian $P$ and holds for abelian $P$ (Exercises 2 and 3).
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 178
+  last: 187
+references:
+- grp.extensions.false-abelian-sylow-suffices
+- grp.extensions.false-self-normalising-sylow-suffices
+- grp.extensions.false-subgroup-not-sylow

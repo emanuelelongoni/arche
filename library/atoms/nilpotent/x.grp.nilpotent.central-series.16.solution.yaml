@@ -1,0 +1,35 @@
+id: x.grp.nilpotent.central-series.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  *Any subgroup between two consecutive terms can be inserted.* Let $1 = G_0 \le \cdots \le G_n = G$ be a central series and $G_i \le H \le G_{i+1}$. Then $[H, G] \le [G_{i+1}, G] \le G_i$ and $[G_{i+1}, G] \le G_i \le H$, so the chain with $H$ inserted between $G_i$ and $G_{i+1}$ is again a central series. By [[grp.nilpotent.central-series-definition]], $H$ is automatically normal in $G$.
+
+  *A finite abelian group has a chain with factors of prime order.* Induct on the order of the abelian group $A$. If $A \ne 1$, choose a prime $p$ dividing $\lvert A \rvert$ and an element of order $p$ ([[grp.actions.cauchy]]); let $B$ be the subgroup it generates. By induction $A/B$ has a chain $B/B = C_0/B < C_1/B < \cdots < C_t/B = A/B$ with factors of prime order, and by the correspondence and the third isomorphism theorem $1 < B = C_0 < C_1 < \cdots < C_t = A$ is a chain in $A$ with factors of prime order.
+
+  *Refine.* Each factor $A = G_{i+1}/G_i$ is a finite abelian group. Take a chain in it as above and let $H_0 \le H_1 \le \cdots$ be the corresponding subgroups between $G_i$ and $G_{i+1}$ ([[grp.homs.correspondence]]); their successive quotients are the factors of the chain in $A$. Insert all of them, for every $i$, and delete repeated terms. The result is a central series whose factors have prime order. $\blacksquare$
+
+  *Finiteness.* The group $\mathbb{Z}$, written additively, so that its trivial subgroup is $\lbrace 0 \rbrace$, is abelian, so $\lbrace 0 \rbrace < \mathbb{Z}$ is a central series. A refinement with factors of prime order would begin $\lbrace 0 \rbrace < G_1$ with $G_1$ of prime order; but $\mathbb{Z}$ has no non-trivial finite subgroup.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 811
+  last: 830
+solves: x.grp.nilpotent.central-series.16
+techniques:
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]].'
+references:
+- grp.actions.cauchy
+- grp.homs.correspondence
+- grp.nilpotent.central-series-definition
+- grp.solvable.solvable-group
+- grp.solvable.supersolvable-group
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]].'
+  related_uses:
+  - The refined series consists of normal subgroups with cyclic factors, so a finite group with a central
+    series is supersolvable ([[grp.solvable.supersolvable-group]]). The same refinement, applied to a
+    series of a finite solvable group with abelian factors, gives a series of subgroups, each normal in
+    the next, with factors of prime order ([[grp.solvable.solvable-group]]).

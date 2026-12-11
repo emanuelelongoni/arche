@@ -1,0 +1,48 @@
+id: grp.extensions.eg-table-of-s4
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (the character table of $S_4$, built from two actions).** The classes of $S_4$ are the cycle types, with $1, 6, 3, 8, 6$ elements ([[grp.zoo.s4-cycle-types]]); take the representatives $e$, $(1\,2)$, $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2\,3\,4)$.
+
+  *Two rows of degree 1.* The trivial character and the sign.
+
+  *A row of degree 3.* $S_4$ acts on the four points. The numbers of fixed points of the five representatives are $4, 2, 0, 1, 0$, so by parts 1 and 3 of [[grp.extensions.permutation-character]]
+
+  $$\chi_3 = \pi - 1_G : \quad 3,\ 1,\ -1,\ 0,\ -1$$
+
+  is a character, that of the vectors of coordinate sum $0$ in $\mathbb{C}^4$. It is irreducible by the test of [[grp.extensions.character-determines-representation]]:
+
+  $$\langle \chi_3, \chi_3 \rangle = \tfrac{1}{24}\big(1 \cdot 9 + 6 \cdot 1 + 3 \cdot 1 + 8 \cdot 0 + 6 \cdot 1\big) = 1 .$$
+
+  *Another row of degree 3.* The product $\chi_3' = \operatorname{sgn} \cdot \chi_3$, with values $3, -1, -1, 0, 1$, is an irreducible character by part 2 of [[grp.extensions.new-characters-from-old]]. It differs from $\chi_3$ at $(1\,2)$, so the two representations are not isomorphic.
+
+  *A row of degree 2.* There are three ways to split $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs: $12|34$, $13|24$, $14|23$. $S_4$ permutes them. The transposition $(1\,2)$ fixes only $12|34$; $(1\,2)(3\,4)$ fixes all three; $(1\,2\,3)$ fixes none, since it sends $12|34 \to 23|14 \to 13|24 \to 12|34$; and $(1\,2\,3\,4)$ fixes only $13|24$. So the permutation character of this action has values $3, 1, 3, 0, 1$, and
+
+  $$\chi_2 : \quad 2,\ 0,\ 2,\ -1,\ 0, \qquad \langle \chi_2, \chi_2 \rangle = \tfrac{1}{24}\big(1 \cdot 4 + 6 \cdot 0 + 3 \cdot 4 + 8 \cdot 1 + 6 \cdot 0\big) = 1,$$
+
+  is an irreducible character.
+
+  *The table is complete.* The five characters found are irreducible and take different values, so they belong to five pairwise non-isomorphic representations. Their degrees satisfy $1 + 1 + 4 + 9 + 9 = 24 = |S_4|$. By part 4 of [[grp.extensions.permutation-character]] the squares of the degrees of *all* irreducible characters add up to $24$, so there is no other.
+
+  | | $e$ | $(1\,2)$ | $(1\,2)(3\,4)$ | $(1\,2\,3)$ | $(1\,2\,3\,4)$ |
+  |---|---|---|---|---|---|
+  | number of elements in the class | $1$ | $6$ | $3$ | $8$ | $6$ |
+  | $1_G$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\operatorname{sgn}$ | $1$ | $-1$ | $1$ | $1$ | $-1$ |
+  | $\chi_2$ | $2$ | $0$ | $2$ | $-1$ | $0$ |
+  | $\chi_3$ | $3$ | $1$ | $-1$ | $0$ | $-1$ |
+  | $\chi_3'$ | $3$ | $-1$ | $-1$ | $0$ | $1$ |
+
+  Two things can be read off. The elements at which $\chi_2$ takes its value at $e$ are the identity and the three double transpositions: by part 4 of [[grp.extensions.character-values]] they form the kernel of that representation, the Klein four-group $V_4$, and the representation is lifted from the quotient $S_4/V_4$ of order $6$ in the sense of part 1 of [[grp.extensions.new-characters-from-old]]. And the table has five rows for five classes, as fact 1 of [[grp.extensions.character-table-facts]] says it must; that fact was not used.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 612
+  last: 645
+references:
+- grp.extensions.character-determines-representation
+- grp.extensions.character-table-facts
+- grp.extensions.character-values
+- grp.extensions.new-characters-from-old
+- grp.extensions.permutation-character
+- grp.zoo.s4-cycle-types

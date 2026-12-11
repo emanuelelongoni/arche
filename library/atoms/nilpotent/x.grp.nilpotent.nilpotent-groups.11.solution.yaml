@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.nilpotent-groups.11.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** A, D, B, G, C, F. Lines E and H do not belong.
+
+  A defines $\varphi$, and D says it is a homomorphism, which B needs before speaking of its kernel. G applies the first isomorphism theorem to the kernel found in B ([[grp.homs.first-isomorphism]]). C refers to "that image", the image named in G, and F combines C with [[grp.nilpotent.closure-properties]], part 1.
+
+  Line E is false in general: $\varphi$ need not be surjective. In $G = C_2$ with $N = M = \lbrace e \rbrace$, the quotient $G/(N \cap M)$ has order $2$ and $G/N \times G/M$ has order $4$. ($\varphi$ is surjective exactly when $NM = G$.) Line H is false and not needed: in $G = S_3$ with $N = M = S_3$, the intersection is $S_3$, which is not central.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 715
+  last: 741
+solves: x.grp.nilpotent.nilpotent-groups.11
+techniques:
+- atom: tech.subdirect-embedding
+  citation: '[[tech.subdirect-embedding]].'
+references:
+- grp.homs.first-isomorphism
+- grp.nilpotent.closure-properties
+- grp.nilpotent.fitting-subgroup
+- tech.subdirect-embedding
+annotations:
+  technique_note:
+  - '[[tech.subdirect-embedding]].'
+  related_uses:
+  - The same embedding, with any property closed under subgroups and finite products in place of nilpotency,
+    shows that $G/(N \cap M)$ is abelian or solvable when both quotients are; it is the first step of
+    Exercise 12, and of the proof that a finite group has a largest normal nilpotent subgroup, [[grp.nilpotent.fitting-subgroup]],
+    where it is used for subgroups rather than quotients.

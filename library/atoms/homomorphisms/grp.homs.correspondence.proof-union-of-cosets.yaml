@@ -1,0 +1,81 @@
+id: grp.homs.correspondence.proof-union-of-cosets
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the correspondence theorem: by hand, with unions of cosets.**
+
+  *Idea.* A subgroup $H$ containing $N$ is the union of the cosets of $N$ that it meets, so an element $x$ lies in $H$ exactly when its coset $xN$ lies in $H/N$. Every clause is checked by moving between $x$ and $xN$ with this one fact.
+
+  For a set $\mathcal{S}$ of cosets of $N$ write $U(\mathcal{S})$ for the union of the cosets in $\mathcal{S}$. Since $x \in xN$ and the cosets of $N$ partition $G$,
+
+  $$x \in U(\mathcal{S}) \iff xN \in \mathcal{S} . \qquad (1)$$
+
+  *Step 1: $H/N$ is a subgroup, and $H = U(H/N)$.* Let $H \in \operatorname{Sub}(G;N)$. The set $H/N$ contains $eN = N$, the identity of $G/N$; it is closed under products, since $(hN)(h'N) = hh'N$ with $hh' \in H$; and under inverses, since $(hN)^{-1} = h^{-1}N$ with $h^{-1} \in H$. So $H/N \le G/N$. Next, $U(H/N) = H$. If $x \in H$ then $xN \in H/N$, so $x \in U(H/N)$ by (1). If $x \in U(H/N)$ then $xN = hN$ for some $h \in H$, so $x \in hN \subseteq H$, because $N \subseteq H$ and $H$ is closed under products. Combining with (1):
+
+  $$x \in H \iff xN \in H/N \qquad \text{for } H \in \operatorname{Sub}(G;N) . \qquad (2)$$
+
+  *Step 2: $U(\mathcal{S})$ is a subgroup containing $N$, and $U(\mathcal{S})/N = \mathcal{S}$.* Let $\mathcal{S} \le G/N$ and $U = U(\mathcal{S})$. The identity coset $N$ lies in $\mathcal{S}$, so $N \subseteq U$; in particular $e \in U$. If $x, y \in U$ then $xN, yN \in \mathcal{S}$ by (1), so $(xy)N = (xN)(yN) \in \mathcal{S}$ and $x^{-1}N = (xN)^{-1} \in \mathcal{S}$, because $\mathcal{S}$ is a subgroup; by (1) again $xy \in U$ and $x^{-1} \in U$. So $U$ is a subgroup of $G$ containing $N$. An element of $U/N$ is $uN$ with $u \in U$, which lies in $\mathcal{S}$ by (1); and an element of $\mathcal{S}$ is a coset $xN$, with $x \in U$ by (1), so it lies in $U/N$. Hence $U/N = \mathcal{S}$.
+
+  *Part 1.* Steps 1 and 2 say that $H \mapsto H/N$ and $\mathcal{S} \mapsto U(\mathcal{S})$ are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(G/N)$ whose two composites are identities. So both are bijections, inverse to each other, and $U(\mathcal{S}) = \pi^{-1}(\mathcal{S})$ by (1).
+
+  *Part 2.* If $H \le K$ then each $hN$ with $h \in H$ is a coset of an element of $K$, so $H/N \subseteq K/N$. If $H/N \subseteq K/N$ and $x \in H$, then $xN \in H/N \subseteq K/N$, so $x \in K$ by (2). The clause on proper subgroups follows as in Proof A, from bijectivity.
+
+  *Part 3.* For $y \in G$: $\ yN \in \big(\bigcap_i H_i\big)/N \iff y \in \bigcap_i H_i \iff y \in H_i$ for all $i \iff yN \in H_i/N$ for all $i$, using (2) for the subgroup $\bigcap_i H_i$, which contains $N$, and for each $H_i$. So the two sets of cosets are equal. For joins put $J = \big\langle \bigcup_i H_i \big\rangle$ and $\mathcal{J} = \big\langle \bigcup_i (H_i/N) \big\rangle$. $J$ contains $N$, since $I$ is not empty and $N \subseteq H_i \subseteq J$ for any $i \in I$; so by Step 1, $J/N$ is a subgroup of $G/N$; it contains each $H_i/N$, so it contains $\mathcal{J}$. Conversely, every element of $J$ is a product $x_1^{\varepsilon_1} \cdots x_m^{\varepsilon_m}$ with each $x_j$ in some $H_i$ and each $\varepsilon_j = \pm 1$ ([[grp.foundations.generated-subgroup]]). Its coset is $(x_1N)^{\varepsilon_1} \cdots (x_mN)^{\varepsilon_m}$, by the product and inverse rules in $G/N$, and each $x_jN$ lies in some $H_i/N$; so the coset lies in $\mathcal{J}$. Hence $J/N = \mathcal{J}$.
+
+  *Part 4.* As in Proof A: the second equivalence of the chain there is (2) for $H$.
+
+  *Part 5.* Let $N \le H \le K \le G$, and let $k \in K$, $h \in H$. In $G/N$,
+
+  $$(kN)(hN)(kN)^{-1} = (khk^{-1})N . \qquad (3)$$
+
+  If $H \trianglelefteq K$ then $khk^{-1} \in H$, so the right side of (3) lies in $H/N$; every element of $K/N$ is some $kN$ and every element of $H/N$ some $hN$, so $H/N \trianglelefteq K/N$. Conversely, if $H/N \trianglelefteq K/N$, the left side of (3) lies in $H/N$, so $khk^{-1} \in H$ by (2); so $H \trianglelefteq K$. The isomorphism is part 4 of [[grp.homs.third-isomorphism]], as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 338
+  last: 371
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+- atom: grp.homs.image-preimage-formulas
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+- atom: grp.homs.order-iso-preserves-bounds
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
+    the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
+    for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+legacy_target: grp.homs.correspondence
+references:
+- grp.cosets.coset-equality
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.foundations.generated-subgroup
+- grp.homs.image-preimage-formulas
+- grp.homs.order-iso-preserves-bounds
+- grp.homs.third-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for the finite
+    form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]] for the last
+    clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
+  packaging:
+  - Direct, clause by clause; parts 1 and 2 by exhibiting the inverse map.

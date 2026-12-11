@@ -1,0 +1,29 @@
+id: tech.average-over-the-group
+kind: technique
+cluster: techniques
+status: draft
+body: Make a choice invariant by summing (or multiplying) it over all the elements of a finite group or
+  over a transversal and dividing by the number of terms, which must be invertible; shifting the index
+  of summation by a group element shows the invariance.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.average-over-the-group
+  name: Average over the group
+  move: Make a choice invariant by summing (or multiplying) it over all the elements of a finite group
+    or over a transversal and dividing by the number of terms, which must be invertible; shifting the
+    index of summation by a group element shows the invariance.
+  cue: A projection, a section or a cocycle that is not compatible with the group, where the order of
+    the group is coprime to the characteristic or to the order of the module.
+  instances:
+  - grp.extensions.maschke
+  - grp.extensions.transfer
+  - grp.solvable.schur-zassenhaus
+  - grp.abelian.dual-group
+  near:
+  - tech.bezout-on-exponents
+  - tech.count-orbits-by-averaging
+  - tech.choose-a-section-and-measure-its-failure
+  - tech.pass-to-the-character-group
+  - tech.use-the-transfer
+references: []

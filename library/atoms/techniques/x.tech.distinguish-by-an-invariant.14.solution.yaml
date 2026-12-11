@@ -1,0 +1,36 @@
+id: x.tech.distinguish-by-an-invariant.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A subgroup of a free group is free ([[grp.free.nielsen-schreier]]), so the question is whether the subgroup is free of rank $2$, and the rank of a free group of finite index is computable. The comparison is then between free groups of known ranks, where the number of homomorphisms to $C_2$ is an invariant that separates them.
+
+  **Answer.** False.
+
+  Let $K$ be a subgroup of index $2$ in $F$. By the Schreier index formula ([[grp.free.schreier-index-formula]]), $K$ is free of rank $2(2 - 1) + 1 = 3$. A free group of rank $3$ has $2^3 = 8$ homomorphisms to $C_2$ and $F$ has $2^2 = 4$ (Problem 3), so $K \not\cong F$.
+
+  The finite index matters. The subgroup $L = \langle a^2, b \rangle$ is proper (the homomorphism $F \to C_2$ with $a \mapsto -1$, $b \mapsto 1$ is trivial on $L$ but not on $a$) and it is isomorphic to $F$: it is free by [[grp.free.nielsen-schreier]], of rank at most $2$ because it has two generators ([[grp.free.free-group-needs-rank-generators]]), and of rank at least $2$ because $a^2 b \ne b a^2$, while a free group of rank at most $1$ is abelian. By the index formula, $L$ has infinite index, since a subgroup of finite index $k \ge 2$ would have rank $k + 1 \ge 3$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 602
+  last: 621
+solves: x.tech.distinguish-by-an-invariant.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], with the number of homomorphisms to $C_2$ as the invariant,
+    after the Schreier index formula has computed the rank.'
+references:
+- grp.free.false-subgroup-rank-at-most-ambient-rank
+- grp.free.free-group-needs-rank-generators
+- grp.free.nielsen-schreier
+- grp.free.rank
+- grp.free.schreier-index-formula
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], with the number of homomorphisms to $C_2$ as the invariant,
+    after the Schreier index formula has computed the rank.'
+  related_uses:
+  - '[[grp.free.rank]]; [[grp.free.false-subgroup-rank-at-most-ambient-rank]]; [[tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup]],
+    of which $L$ is another witness.'

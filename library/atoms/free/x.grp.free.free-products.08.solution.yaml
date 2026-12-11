@@ -1,0 +1,48 @@
+id: x.grp.free.free-products.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) Two: the class of $s$ and the class of $t$. An element of order $2$ is an alternating word of odd length, and its class is given by its middle letter. (b) Three: $\langle st \rangle$, $\langle t, sts \rangle$ and $\langle s, tst \rangle$.
+
+  (a) By [[grp.free.infinite-dihedral-as-free-product]], statement 2, the elements of order $2$ are the alternating words of odd length, and such a word is $v\,x\,v^{-1}$ with $x$ its middle letter. So each is conjugate to $s$ or to $t$, according to its middle letter. It remains to see that $s$ and $t$ are not conjugate. The pair $s \mapsto 1$, $t \mapsto 0$ induces a homomorphism $\varepsilon_s \colon P \to \mathbb{Z}/2$. Conjugate elements have the same image in an abelian group, and $\varepsilon_s(s) = 1 \ne 0 = \varepsilon_s(t)$.
+
+  (b) A subgroup $N$ of index $2$ is normal ([[grp.cosets.index-two-normal]]) and $P/N$ has order $2$, so $N$ is the kernel of a homomorphism from $P$ onto $\mathbb{Z}/2$, namely the quotient map followed by the only isomorphism $P/N \to \mathbb{Z}/2$. Conversely the kernel of a homomorphism onto $\mathbb{Z}/2$ has index $2$ ([[grp.homs.first-isomorphism]]), and it determines the homomorphism: the value is $0$ on the kernel and $1$ off it. So subgroups of index $2$ correspond to homomorphisms onto $\mathbb{Z}/2$. A homomorphism $P \to \mathbb{Z}/2$ is a pair of images of $s$ and $t$, with no condition, since every element of $\mathbb{Z}/2$ has square $e$: there are $4$, and all but the trivial one are onto. So there are $3$ subgroups of index $2$.
+
+  - $s, t \mapsto 1$: the kernel is the set of words of even length, which is $\langle st \rangle$, infinite cyclic.
+  - $s \mapsto 1$, $t \mapsto 0$: the kernel $N_s$ is the set of alternating words with an even number of letters $s$. It contains $t$ and $sts$. Conversely, in such a word pair the first letter $s$ with the second, the third with the fourth, and so on; between the two letters of a pair stands exactly one $t$, so each pair with that $t$ is a block $sts$, and between two blocks, and possibly before the first and after the last, stands a single $t$. So the word is a product of copies of $sts$ and $t$, and $N_s = \langle t, sts \rangle$.
+  - $s \mapsto 0$, $t \mapsto 1$: by the same argument with the letters exchanged, the kernel is $\langle s, tst \rangle$.
+
+  The second and third are themselves isomorphic to $C_2 \ast C_2$. For $\langle t, sts \rangle$: put $u = sts$, of order $2$. A non-empty alternating word in $t$ and $u$, written out in $s$ and $t$, is again an alternating word, because $u$ begins and ends with $s$ and its neighbours are $t$; it is not empty, so its value is not $e$. By statement 5 of [[grp.free.free-product-normal-form]], $\langle t, u \rangle$ with the inclusions of $\lbrace e, t \rbrace$ and $\lbrace e, u \rbrace$ is a free product of two groups of order $2$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 745
+  last: 768
+solves: x.grp.free.free-products.08
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]] (a homomorphism to an abelian group separates the two classes, and index
+    $2$ means a homomorphism onto $\mathbb{Z}/2$); [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.abelianise]] (a homomorphism to an abelian group separates the two classes, and index
+    $2$ means a homomorphism onto $\mathbb{Z}/2$); [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.cosets.index-two-normal
+- grp.free.free-product-normal-form
+- grp.free.infinite-dihedral-as-free-product
+- grp.free.rank
+- grp.homs.first-isomorphism
+- grp.zoo.dn-conjugacy-classes
+- grp.zoo.dn-normal-subgroups
+- tech.abelianise
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.abelianise]] (a homomorphism to an abelian group separates the two classes, and index $2$
+    means a homomorphism onto $\mathbb{Z}/2$); [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - Subgroups of index $2$ of a free group are counted the same way, as the non-zero homomorphisms to
+    $\mathbb{Z}/2$, in [[grp.free.rank]] (the proof by counting homomorphisms to $C_2$). In the finite
+    dihedral group $D_n$ with $n$ even the reflections likewise fall into two classes and there are three
+    subgroups of index $2$ ([[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-normal-subgroups]]); for $n$
+    odd there is one of each, because the relation $(st)^n = e$ with $n$ odd makes $s$ and $t$ conjugate.

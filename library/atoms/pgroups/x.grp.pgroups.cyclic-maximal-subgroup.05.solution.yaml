@@ -1,0 +1,44 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True.
+
+  *(a)* The subgroup $\langle y \rangle$ is not normal. From $y x y^{-1} = x^r$ with $r = 1 + p^{n-2}$ we get $y x^{-1} y^{-1} = x^{-r}$, so
+
+  $$x y x^{-1} = x\,(y x^{-1} y^{-1})\,y = x^{1 - r}\, y = w^{-1} y, \qquad w = x^{p^{n-2}} \ne e .$$
+
+  If $w^{-1} y$ were in $\langle y \rangle$, then $w$ would be in $\langle y \rangle \cap \langle x \rangle = \lbrace e \rbrace$. (Every subgroup of $M_{p^n}$ that contains $w$ is normal, because $M' = \langle w \rangle$; the statement fails only for subgroups like $\langle y \rangle$ that avoid $w$.)
+
+  *(b)* Let $H \le Q = Q_{2^n}$ and $A = \langle x \rangle$. If $H \le A$ then $H$ is cyclic. Otherwise choose $g \in H \setminus A$, and put $B = H \cap A$, a cyclic group. Since $H \not\le A$ and $A$ has index $2$, $HA = Q$, and $[H : B] = [HA : A] = 2$ ([[grp.cosets.product-formula]]). Every element outside $A$ has square $z$ and inverts every element of $A$ ([[grp.pgroups.two-groups-of-maximal-class-data]], and $r = -1$). So $g^2 = z \in B$, and $B$ has even order $2^{k-1}$ with $k \ge 2$; let $u$ generate $B$. If $k = 2$, then $\lvert H \rvert = 4$ and $g$ has order $4$, so $H = \langle g \rangle$ is cyclic. If $k \ge 3$, then $H$ has order $2^k$, $u$ has order $2^{k-1}$, $g \notin \langle u \rangle$, $g u g^{-1} = u^{-1}$, and $g^2 = z$ is the only involution of $\langle u \rangle$, namely $u^{2^{k-2}}$. So $(u, g)$ is a pair of $H$ with data $(-1, 2^{k-2})$, and $H \cong Q_{2^k}$ by part 3 of [[grp.pgroups.cyclic-index-p-normal-form]].
+
+  *(c)* The cyclic group $\langle x \rangle$, of order $2^{n-1} \ge 8$, has two elements of order $4$. Outside it, by [[grp.pgroups.two-groups-of-maximal-class-data]]: none in the dihedral group; all $2^{n-1}$ in the quaternion group; the $2^{n-2}$ elements $x^c y$ with $c$ odd in the semidihedral group; and in the modular group the $x^c y$ with $x^c$ of order $4$, two elements. The totals are $2$, $2^{n-1} + 2$, $2^{n-2} + 2$ and $4$, and for $n \ge 4$ these satisfy $2 < 4 < 2^{n-2} + 2 < 2^{n-1} + 2$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 706
+  last: 733
+solves: x.grp.pgroups.cyclic-maximal-subgroup.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] in (b). [[tech.count-elements-by-order]]
+    in (c). Part (a) uses none from the registry: it computes one conjugate.'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] in (b). [[tech.count-elements-by-order]]
+    in (c). Part (a) uses none from the registry: it computes one conjugate.'
+references:
+- grp.cosets.dedekind-group
+- grp.cosets.product-formula
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.every-abelian-subgroup-cyclic
+- grp.pgroups.order-16-invariants
+- grp.pgroups.two-groups-of-maximal-class-data
+- tech.count-elements-by-order
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]] in (b). [[tech.count-elements-by-order]]
+    in (c). Part (a) uses none from the registry: it computes one conjugate.'
+  related_uses:
+  - '[[grp.cosets.dedekind-group]] for groups in which every subgroup is normal ($Q_8$ is one, $M_{p^n}$
+    is not); [[grp.pgroups.every-abelian-subgroup-cyclic]]; [[grp.pgroups.order-16-invariants]].'

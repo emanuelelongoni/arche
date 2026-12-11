@@ -1,0 +1,28 @@
+id: x.grp.linear.iwasawa.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Step 4 is wrong.**
+
+  Normality of $N$ says that $gNg^{-1} = N$ for every $g \in G$: elements of $G$ normalise $N$. Step 4 uses the reverse, that elements of $N$ normalise $A$, which is a different statement and is not among the hypotheses. What is true is that $nAn^{-1} \subseteq NA$ (Exercise 6), and that is what the real proof uses.
+
+  A concrete failure: $G = N = A_5$ on five points with $A = V$ at the point $5$, as in [[grp.linear.a5-by-iwasawa]]. For $n = (1\,2\,5)$ we get $nVn^{-1} = V_{n(5)} = V_1 \ne V$. The claim itself is false there, since $A_5$ is not abelian.
+
+  Steps 1, 2 and 3 are steps of Proof A. Steps 5 and 6 follow correctly from step 4.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 694
+  last: 721
+solves: x.grp.linear.iwasawa.07
+techniques: []
+references:
+- grp.cosets.normality-is-relative
+- grp.linear.a5-by-iwasawa
+- grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+annotations:
+  technique_note:
+  - None from the registry. The solution compares what a hypothesis says with what a step needs.
+  related_uses:
+  - The same confusion between "$N$ is normalised by" and "$N$ normalises" is behind [[grp.cosets.normality-is-relative]];
+    the correct step is step 3 of [[grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser]].

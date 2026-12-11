@@ -1,0 +1,26 @@
+id: x.grp.nilpotent.commutator-calculus.06.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** E, B, I, D, H, A, F. Lines C and G do not belong.
+
+  E computes the inner commutator and its inverse, which B needs. I conjugates the expression found in B. D names the two halves of the expression found in I. H needs the equation of D, and A needs the result of H, since it applies the substitution "once more". F multiplies the three results. So each line uses the one before it and the order is forced.
+
+  Line C is false in general and is not needed: the product telescopes in the given order, and no commuting is used. In the example with three transpositions of $S_4$, $u = (1\,4\,2\,3)$ and $v = (1\,2\,3\,4)$ do not commute. Line G is false in general: by (C6), $[x, y^{-1}]$ is the inverse of the conjugate $[x, y]^{y^{-1}}$, and that conjugation is exactly why the identity has conjugations in it.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 733
+  last: 760
+solves: x.grp.nilpotent.commutator-calculus.06
+techniques: []
+references:
+- grp.nilpotent.eg-jacobi-in-class-three
+- grp.nilpotent.hall-witt
+annotations:
+  technique_note:
+  - None from the registry. The proof is a computation with words, organised by a cyclic substitution.
+  related_uses:
+  - The statement is [[grp.nilpotent.hall-witt]]. Proving one case and obtaining the others by a symmetry
+    of the statement is also how the three parts of an argument about $x, y, z$ are reduced to one in
+    [[grp.nilpotent.eg-jacobi-in-class-three]].

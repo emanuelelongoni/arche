@@ -1,0 +1,81 @@
+id: grp.foundations.cyclic-by-counting.proof-assemble-a-generator-from-prime-powers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B that 4 implies 1: one element for each prime power, then their product.**
+
+  *Idea.* For each prime $p$ dividing $n$, too few elements satisfy $x^{n/p} = e$ for all of $G$ to do so, and an element that does not has a power of order $p^a$, the full power of $p$ in $n$. The solutions of $x^{p^a} = e$ are then the powers of that element, a set that conjugation cannot move. Two such sets for different primes meet only in $e$, which forces their elements to commute, and a product of commuting elements of coprime orders has the product of the orders.
+
+  If $n = 1$ then $G = \lbrace e \rbrace$ is cyclic. Let $n > 1$ and write $n = q_1 q_2 \cdots q_r$ with $q_i = p_i^{a_i}$, where $p_1, \dots, p_r$ are the distinct primes dividing $n$ and $a_i \ge 1$. The numbers $q_i$ are coprime in pairs.
+
+  *Step 1: an element $y_i$ of order $q_i$.* Fix $i$. The number $n/p_i$ is a divisor of $n$, so by condition 4 at most $n/p_i$ elements satisfy $x^{n/p_i} = e$. Since $n/p_i < n$, some $x_i \in G$ has $x_i^{n/p_i} \ne e$. Put $y_i = x_i^{n/q_i}$. Then
+
+  $$y_i^{q_i} = x_i^{n} = e \qquad \text{and} \qquad y_i^{q_i/p_i} = x_i^{n/p_i} \ne e ,$$
+
+  the first by [[grp.foundations.order-divides-group-order]]. The only prime dividing $q_i$ is $p_i$, so by [[grp.foundations.generator-test]], with $m = q_i$, the element $y_i$ has order $q_i$.
+
+  *Step 2: conjugates of $y_i$ are powers of $y_i$.* The number $q_i$ is a divisor of $n$, so by condition 4 at most $q_i$ elements satisfy $x^{q_i} = e$, and by part 1 of [[grp.foundations.at-most-phi-elements-of-order-d]] those elements are exactly the powers of $y_i$: $R_{q_i}(G) = \langle y_i \rangle$. Let $g \in G$ and let $z \in \langle y_i \rangle$. By part 1 of [[grp.foundations.order-of-conjugate]], $(g z g^{-1})^{q_i} = g z^{q_i} g^{-1} = g g^{-1} = e$. So $g z g^{-1} \in R_{q_i}(G) = \langle y_i \rangle$: a conjugate of a power of $y_i$ is a power of $y_i$.
+
+  *Step 3: $y_i$ and $y_j$ commute for $i \ne j$.* Consider $c = y_i y_j y_i^{-1} y_j^{-1}$ and bracket it in two ways.
+
+  - $c = (y_i y_j y_i^{-1})\, y_j^{-1}$. The first factor is a conjugate of $y_j$, so a power of $y_j$ by step 2, and the second is a power of $y_j$. So $c \in \langle y_j \rangle$.
+  - $c = y_i\, (y_j y_i^{-1} y_j^{-1})$. The second factor is a conjugate of $y_i^{-1} \in \langle y_i \rangle$, so a power of $y_i$ by step 2. So $c \in \langle y_i \rangle$.
+
+  So $c$ is a power of $y_i$ and a power of $y_j$. By part 1 of [[grp.foundations.order-of-power]], $|c|$ divides $q_i$ and divides $q_j$. These are coprime, so $|c| = 1$ and $c = e$. Multiplying $y_i y_j y_i^{-1} y_j^{-1} = e$ on the right by $y_j$ and then by $y_i$ gives $y_i y_j = y_j y_i$.
+
+  *Step 4: the product.* The elements $y_1, \dots, y_r$ commute in pairs and their orders $q_1, \dots, q_r$ are coprime in pairs. By [[grp.foundations.pairwise-coprime-orders-product]], $|y_1 y_2 \cdots y_r| = q_1 q_2 \cdots q_r = n$. So $G$ has an element of order $n$ and is cyclic by part 2 of [[grp.foundations.order-of-cyclic-group]]. $\blacksquare$
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 247
+  last: 275
+cited_uses:
+- atom: grp.foundations.at-most-phi-elements-of-order-d
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+- atom: grp.foundations.generator-test
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+- atom: grp.foundations.order-of-conjugate
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+- atom: grp.foundations.pairwise-coprime-orders-product
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+legacy_target: grp.foundations.cyclic-by-counting
+references:
+- grp.foundations.at-most-phi-elements-of-order-d
+- grp.foundations.generator-test
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-conjugate
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.pairwise-coprime-orders-product
+- grp.foundations.primary-factorisation-of-element
+- tech.argue-one-prime-at-a-time
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-divides-group-order]], [[grp.foundations.generator-test]], [[grp.foundations.at-most-phi-elements-of-order-d]]
+    (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
+    [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
+  packaging:
+  - 'Direct and constructive: given one element outside $R_{n/p}(G)$ for each prime $p$, it writes down
+    a generator. The techniques are [[tech.argue-one-prime-at-a-time]] (on the order of the group, as
+    [[grp.foundations.primary-factorisation-of-element]] does on one element) and, in step 3, [[tech.squeeze-by-coprime-divisibility]].'

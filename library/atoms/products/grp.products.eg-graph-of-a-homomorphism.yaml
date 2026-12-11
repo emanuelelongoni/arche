@@ -1,0 +1,13 @@
+id: grp.products.eg-graph-of-a-homomorphism
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (graphs of homomorphisms).** Let $f : G \to H$ be a homomorphism. Its graph $\Gamma_f = \lbrace (g, f(g)) : g \in G \rbrace$ is a subgroup, the image of the homomorphism $g \mapsto (g, f(g))$. Its projections are $G$ and $f(G)$; its first axis part is $\lbrace g : f(g) = e \rbrace = \ker f$; its second axis part is trivial, because $(e, h) \in \Gamma_f$ forces $h = f(e) = e$. So its quintuple is $(G, \ker f, f(G), 1, \theta)$ with $\theta(g \ker f) = f(g)$: the Goursat isomorphism of a graph is the isomorphism $G / \ker f \to f(G)$ of the first isomorphism theorem.
+
+  Conversely, a subgroup $L \le G \times H$ is the graph of a homomorphism $G \to H$ exactly when $A = G$ and $B_0 = 1$, that is, when $p_1$ restricted to $L$ is a bijection onto $G$ (its kernel is $1 \times B_0$). Then $L = \Gamma_f$ with $f(g) = \theta_L(gA_0)$, an element of $B/1 = B$. For example, the graph of the sign map $S_3 \to C_2$ has quintuple $(S_3, A_3, C_2, 1, \theta)$, and the graph of reduction $\mathbb{Z}/4 \to \mathbb{Z}/2$ has quintuple $(\mathbb{Z}/4, \lbrace 0, 2 \rbrace, \mathbb{Z}/2, 0, \theta)$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 416
+  last: 420
+references: []

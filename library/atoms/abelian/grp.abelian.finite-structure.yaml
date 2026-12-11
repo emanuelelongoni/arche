@@ -1,0 +1,23 @@
+id: grp.abelian.finite-structure
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (structure of finite abelian groups).** Let $G$ be a finite abelian group.
+
+  1. *Existence.* $G$ has a primary cyclic decomposition.
+  2. *Uniqueness of the orders.* Any two primary cyclic decompositions of $G$ have the same orders, counted with multiplicity. Precisely, for every prime $p$ and every $k \ge 1$, the number of factors whose order is divisible by $p^k$ is
+
+  $$r_{p,k}(G) = \log_p \frac{|G[p^k]|}{|G[p^{k-1}]|} .$$
+
+  So the elementary divisors of $G$ are well defined, and they multiply to $|G|$.
+
+  *What is not determined.* The factors themselves are not. The primary components $G_p$ are determined as subgroups ([[grp.abelian.primary-decomposition-unique]]), but the cyclic factors inside a non-cyclic $G_p$ are not: $C_2 \times C_2$ has three primary cyclic decompositions ([[grp.abelian.false-cyclic-decomposition-unique]]), and even when the elementary divisors are all different the decomposition can fail to be unique ([[grp.abelian.false-cyclic-decomposition-unique-as-subgroups]]). Only the orders are determined, together with the subgroups defined from $G$ alone, such as $G_p$, $G[n]$ and $G^n$. Exercise 15 shows that the decomposition is unique exactly when every $G_p$ is cyclic.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 150
+  last: 161
+references:
+- grp.abelian.false-cyclic-decomposition-unique
+- grp.abelian.false-cyclic-decomposition-unique-as-subgroups
+- grp.abelian.primary-decomposition-unique

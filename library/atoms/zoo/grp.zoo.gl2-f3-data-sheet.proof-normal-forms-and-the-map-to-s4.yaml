@@ -1,0 +1,95 @@
+id: grp.zoo.gl2-f3-data-sheet.proof-normal-forms-and-the-map-to-s4
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the data sheet of $GL_2(\mathbb{F}_3)$.**
+
+  *Idea.* The classes are read off from characteristic polynomials and centralisers by the lemma on non-scalar matrices. The subgroups are counted through $\pi$: those containing $-I$ match the subgroups of $S_4$, and those not containing $-I$ turn out to be very few.
+
+  *Classes.* A non-scalar matrix has a characteristic polynomial $x^2 - sx + \delta$ with $s \in \mathbb{F}_3$ and $\delta = \pm 1$: six possibilities. By part 1 of [[grp.zoo.two-by-two-normal-form]] the non-scalar matrices with one characteristic polynomial form one class. By parts 2 and 3, the centraliser of such a $g$ has as many elements as there are pairs $(\alpha, \beta) \ne (0, 0)$ with $\alpha^2 + s\alpha\beta + \delta\beta^2 \ne 0$.
+
+  - If $x^2 - sx + \delta$ has no root in $\mathbb{F}_3$, then $\alpha^2 + s\alpha\beta + \delta\beta^2 = \beta^2 ((\alpha/\beta)^2 + s(\alpha/\beta) + \delta)$ vanishes only for $\beta = 0 = \alpha$ (for $\beta \ne 0$, $-\alpha/\beta$ would be a root of $x^2 - sx + \delta$); so the centraliser has $8$ elements and the class $48/8 = 6$. This happens for $x^2 + 1$ ($\delta = 1$, $s = 0$), $x^2 - x - 1$ and $x^2 + x - 1$ ($\delta = -1$, $s = \pm 1$): substituting $0, 1, -1$ gives values $1, 2, 2$; $-1, -1, 1$; and $-1, 1, -1$, never $0$.
+  - $x^2 - 1 = (x - 1)(x + 1)$: the form is $(\alpha + \beta)(\alpha - \beta)$, which vanishes on the two lines $\alpha = \pm \beta$, leaving $9 - 5 = 4$ pairs; the class has $12$ elements.
+  - $x^2 + x + 1 = (x - 1)^2$ and $x^2 - x + 1 = (x + 1)^2$: the form is $(\alpha + \beta)^2$, respectively $(\alpha - \beta)^2$, which vanishes on one line, leaving $9 - 3 = 6$ pairs; each class has $8$ elements.
+
+  The six non-scalar classes have $6 + 6 + 6 + 12 + 8 + 8 = 46$ elements, and with $I$ and $-I$ this gives $48$. The representatives in the table have the stated characteristic polynomials: $\operatorname{tr} d = 0$, $\det d = -1$; $\operatorname{tr} u = 2 = -1$, $\det u = 1$; $\operatorname{tr} a = 0$, $\det a = 1$; $\operatorname{tr} h = 1$, $\det h = -1$; and $h^{-1}$ has determinant $-1$ and trace $\operatorname{tr}(h)/\det(h) = -1$, since for a $2 \times 2$ matrix $g^{-1} = (\det g)^{-1}((\operatorname{tr} g) I - g)$.
+
+  *Orders.* $d^2 = I$. $u^3 = I$ and $(-u)^3 = -I$, so these have orders $3$ and $6$. $a^2 = -I$, order $4$. For $g$ with characteristic polynomial $x^2 - x - 1$, Cayley–Hamilton gives $g^2 = g + I$, so $g^4 = (g + I)^2 = g^2 + 2g + I = 3g + 2I = -I$: order $8$. For $x^2 + x - 1$, $g^2 = I - g$ and $g^4 = (I - g)^2 = I - 2g + g^2 = 2I - 3g = -I$: order $8$. Hence the counts $1, 1 + 12, 8, 6, 8, 6 + 6$ of the orders $1, 2, 3, 4, 6, 8$.
+
+  *Centre and derived subgroup.* The classes of size $1$ are $\lbrace I \rbrace$ and $\lbrace -I \rbrace$. $G/SL_2(\mathbb{F}_3) \cong \mathbb{F}_3^\times$ is abelian, so $G' \subseteq SL_2(\mathbb{F}_3)$ ([[grp.solvable.derived-subgroup]]). By [[grp.zoo.gl2-f3-acts-on-four-lines]], $\pi(G') = \pi(G)' = S_4' = A_4$ (the derived subgroup of a surjective image is the image of the derived subgroup, as commutators map to commutators; and $S_4' = A_4$ by [[grp.zoo.s4-normal-series]]). So $|G'|$ is $12$ or $24$; it is not $12$, as $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$ ([[grp.zoo.sl2-f3-no-subgroup-of-order-12]]). So $G' = SL_2(\mathbb{F}_3)$.
+
+  *Images under $\pi$.* $\pi(d)$ fixes $L_1, L_2$ and swaps $L_3, L_4$; $\pi(u)$ is the $3$-cycle found in the pair; $\pi(a)$ swaps $L_1, L_2$ and swaps $L_3, L_4$; and $h$ sends $(1, 0) \mapsto (0, 1) \mapsto (1, 1) \mapsto (1, 2) = (1, -1) \mapsto (-1, 0)$, so $\pi(h)$ is the $4$-cycle $(1\,2\,3\,4)$. Conjugate matrices have conjugate images, so the image of each class is as in the table. As a check, $\pi$ is two-to-one ($g$ and $-g$ have the same image): the $12$ elements of the class of $d$ map onto the $6$ transpositions, the $12$ elements of order $8$ onto the $6$ four-cycles, the $6$ elements of order $4$ onto the $3$ double transpositions, and the $16$ elements of order $3$ or $6$ onto the $8$ three-cycles.
+
+  *Normal subgroups.* By the correspondence theorem ([[grp.homs.correspondence]]) the normal subgroups of $G$ containing $\lbrace \pm I \rbrace = \ker \pi$ are the preimages of the normal subgroups $1, V, A_4, S_4$ of $S_4$ ([[grp.zoo.s4-normal-series]]), namely $\lbrace \pm I \rbrace$, $Q$, $SL_2(\mathbb{F}_3)$ and $G$ (by [[grp.zoo.gl2-f3-acts-on-four-lines]]). Let $N$ be normal with $-I \notin N$. Then $\pi$ is injective on $N$, and $\pi(N)$ is normal in $S_4$. If $N \ne 1$ then $\pi(N) \supseteq V$, so $N$ contains an element mapping to a double transposition, which is one of the six elements of order $4$; its square is $-I$, contradicting $-I \notin N$. So $N = 1$, and there are five normal subgroups.
+
+  *Subgroups.* By the correspondence theorem, the subgroups containing $-I$ match the $30$ subgroups of $S_4$ ([[grp.zoo.s4-subgroups]]), with orders doubled: $1, 9, 4, 7, 4, 3, 1, 1$ subgroups of orders $2, 4, 6, 8, 12, 16, 24, 48$. Let $H$ be a subgroup with $-I \notin H$. Every element of order $4$, $6$ or $8$ has a power equal to $-I$ ($a^2$, $(-u)^3$, $h^4$ and their conjugates), so $H$ has only elements of orders $1$, $2$ (from the class of $d$) and $3$. Two distinct commuting elements $x, y$ of the class of $d$ multiply to $-I$: in a basis of eigenvectors of $x$, $x = \operatorname{diag}(1, -1)$, the matrices commuting with $x$ are diagonal (part 2 of the lemma), and the diagonal matrices of order $2$ other than $\pm I$ are $x$ and $-x$. So no two distinct involutions of $H$ commute: if they did, their product $-I$ would lie in $H$. Since $\pi$ is injective on $H$ and $\pi(-I) = e$, the subgroup $K = \pi(H) \cong H$ of $S_4$ consists of the identity, transpositions (images of the class of $d$) and $3$-cycles, and no two distinct transpositions in it commute. Which subgroups $K$ of $S_4$ are like this?
+
+  - If $K$ contains two transpositions, they do not commute, so they share a point, say $(i\,j)$ and $(j\,k)$; they generate the $S_3$ on $\lbrace i, j, k \rbrace$. A subgroup properly containing that $S_3$ has order $12$ or $24$; the only subgroup of order $12$ is $A_4$, which contains no transposition, so $K = S_3$ or $S_4$, and $S_4$ contains double transpositions. So $K$ is one of the four copies of $S_3$ fixing a point.
+  - If $K$ contains one transposition $(i\,j)$ and a $3$-cycle $x$, then $x (i\,j) x^{-1} = (x(i)\,x(j))$ is a transposition in $K$, and it is not $(i\,j)$, since a $3$-cycle cannot map $\lbrace i, j \rbrace$ to itself. That is the previous case.
+  - If $K$ contains one transposition and no $3$-cycle, it is $\langle (i\,j) \rangle$: six subgroups.
+  - If $K$ contains no transposition, it consists of $3$-cycles and $e$. Two $3$-cycles generating different subgroups of order $3$ generate a subgroup of $A_4$ of order more than $3$ and divisible by $3$, so of order $6$ or $12$; $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so it is $A_4$, which contains double transpositions; so $K$ is trivial or one of the four $\langle (i\,j\,k) \rangle$.
+
+  So $K$ is the trivial group, one of the six $\langle (i\,j) \rangle$, one of the four $\langle (i\,j\,k) \rangle$, or one of the four copies of $S_3$. For each, count the subgroups $H$ with $-I \notin H$ and $\pi(H) = K$:
+
+  - the trivial group: $H = 1$;
+  - $\langle (i\,j) \rangle$: its preimage is $\lbrace \pm I, \pm x \rbrace$ with $x$ in the class of $d$, and the subgroups of order $2$ not containing $-I$ are $\langle x \rangle$ and $\langle -x \rangle$: $2$ each, $12$ in all;
+  - $\langle (i\,j\,k) \rangle$: its preimage is $\lbrace \pm I, \pm v, \pm v^{-1} \rbrace$ with $v$ of order $3$, cyclic of order $6$, with one subgroup of order $3$: $4$ in all;
+  - an $S_3$: its preimage has order $12$. It contains the preimage of the $3$-cycles of $S_3$, which is cyclic of order $6$ by the previous case, with a single subgroup $\langle v \rangle$ of order $3$; and over the three transpositions it contains six elements $\pm x_1, \pm x_2, \pm x_3$ of the class of $d$. A subgroup $H$ with $\pi(H) = S_3$ and $-I \notin H$ has order $6$. It contains a subgroup of order $3$, which lies over the $3$-cycles and so must be $\langle v \rangle$; and it contains an element over the transposition $\pi(x_1)$, whose preimage is $\lbrace x_1, -x_1 \rbrace$. Then $H = \langle v, \pm x_1 \rangle$ is determined by the sign. Both signs work. The element $y = \pm x_1$ satisfies $y^2 = I$, and $y v y^{-1}$ is an element of order $3$ over $\pi(x_1)\pi(v)\pi(x_1)^{-1} = \pi(v)^{-1}$, so it is $v^{-1}$ (the element of order $3$ in $\langle v \rangle$ over $\pi(v)^{-1}$). So every element of $\langle v, y \rangle$ can be written $v^i y^j$ with $0 \le i < 3$, $0 \le j < 2$, and $\langle v, y \rangle$ has at most $6$ elements; $\pi$ maps it onto $S_3$, which has $6$, so it has exactly $6$ and $\pi$ is injective on it, and $-I \notin \langle v, y \rangle$ because $\pi(-I) = e$. So $2$ for each $S_3$, $8$ in all.
+
+  That is $1 + 12 + 4 + 8 = 25$ subgroups not containing $-I$, and $30 + 25 = 55$ subgroups in all. Adding the two lists by order gives the numbers in the table. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 433
+  last: 472
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.gl2-f3-acts-on-four-lines
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.s4-cycle-types
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.s4-normal-series
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.s4-subgroups
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.sl2-f3-no-subgroup-of-order-12
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.zoo.two-by-two-normal-form
+  citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.zoo.gl2-f3-data-sheet
+references:
+- grp.homs.correspondence
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.derived-subgroup
+- grp.zoo.gl2-f3-acts-on-four-lines
+- grp.zoo.s4-cycle-types
+- grp.zoo.s4-normal-series
+- grp.zoo.s4-subgroups
+- grp.zoo.sl2-f3-no-subgroup-of-order-12
+- grp.zoo.two-by-two-normal-form
+annotations:
+  uses_note:
+  - '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
+    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
+    [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct, case by case.

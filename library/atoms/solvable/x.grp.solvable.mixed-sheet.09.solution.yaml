@@ -1,0 +1,50 @@
+id: x.grp.solvable.mixed-sheet.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Only $\pi \cap \lbrace 2, 3, 5 \rbrace$ matters.
+
+  | $\pi \cap \lbrace 2,3,5 \rbrace$ | order | number |
+  |---|---|---|
+  | $\emptyset$ | 1 | 1 |
+  | $\lbrace 2 \rbrace$ | 4 | 15 |
+  | $\lbrace 3 \rbrace$ | 3 | 1 |
+  | $\lbrace 5 \rbrace$ | 5 | 1 |
+  | $\lbrace 2, 3 \rbrace$ | 12 | 5 |
+  | $\lbrace 2, 5 \rbrace$ | 20 | 3 |
+  | $\lbrace 3, 5 \rbrace$ | 15 | 1 |
+  | $\lbrace 2, 3, 5 \rbrace$ | 60 | 1 |
+
+  In each row the subgroups form one conjugacy class.
+
+  Write $D_5 = \langle r, s \rangle$ with $r$ of order $5$, $A_3 = \langle a \rangle$ in $S_3$, and $R = \langle r \rangle$. The order of $(x, y)$ is the least common multiple of $|x|$ and $|y|$. The subgroups asked for are the Hall $\pi$-subgroups ([[grp.solvable.hall-subgroup]]), of order $60_\pi$.
+
+  *Orders $3$, $5$, $15$.* The elements of order dividing $15$ are the $(x, y)$ with $x \in A_3$ and $y \in R$: exactly the $15$ elements of $A_3 \times R$. So $A_3 \times R$ is the only subgroup of order $15$, and $A_3 \times 1$, $1 \times R$ are the only subgroups of orders $3$ and $5$.
+
+  *Order $12$.* Let $|H| = 12$ and let $p_2 : G \to D_5$ be the projection. $|p_2(H)|$ divides $12$ and $10$, so it is $1$ or $2$, and $|H \cap (S_3 \times 1)| = |H|/|p_2(H)| \ge 6$, which forces $H \cap (S_3 \times 1) = S_3 \times 1$ and $p_2(H) = \langle r^ks \rangle$ for a reflection $r^ks$. Then $H \le S_3 \times \langle r^ks \rangle$, which has $12$ elements, so $H = S_3 \times \langle r^k s \rangle$: five subgroups, one for each reflection. The five reflections of $D_5$ are conjugate in $D_5$ (for odd $n$ all reflections of $D_n$ are conjugate), so conjugating by elements $(e, d)$ makes the five subgroups one class.
+
+  *Order $20$.* In the same way, $|p_1(H)|$ divides $20$ and $6$, so $H \cap (1 \times D_5) = 1 \times D_5$ and $H = \langle t \rangle \times D_5$ for a transposition $t$: three subgroups, one class, since the transpositions of $S_3$ are conjugate.
+
+  *Order $4$.* These are the Sylow $2$-subgroups, all conjugate by Sylow's theorem. A subgroup $H$ of order $4$ lies in $p_1(H) \times p_2(H)$, where $|p_1(H)|$ divides $\gcd(4, 6) = 2$ and $|p_2(H)|$ divides $\gcd(4, 10) = 2$; so both have order $2$ and $H = \langle t \rangle \times \langle r^ks \rangle$ for a transposition $t$ and a reflection $r^ks$. There are $3 \cdot 5 = 15$.
+
+  *Agreement with the theory.* $G$ is solvable, as a product of solvable groups, so Hall's theorem promises one class of Hall $\pi$-subgroups for every $\pi$ ([[grp.solvable.hall-existence]]); each number divides the index, as the size of a conjugacy class of subgroups must: $15 \mid 15$, $5 \mid 5$, $3 \mid 3$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 431
+  last: 469
+solves: x.grp.solvable.mixed-sheet.09
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.products.goursat
+- grp.solvable.hall-existence
+- grp.solvable.hall-subgroup
+- grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - '[[grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5]]; [[grp.products.goursat]].'

@@ -1,0 +1,48 @@
+id: grp.classification.pair-a4-and-d6-sylow
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Two groups of order 12, with the roles of 3 and 4 exchanged.**
+
+  *Case 1: $A_4$.* The eight $3$-cycles are the elements of order $3$. Each subgroup of order $3$ holds two of them, so there are four subgroups of order $3$:
+
+  $$\langle (1\,2\,3) \rangle, \quad \langle (1\,2\,4) \rangle, \quad \langle (1\,3\,4) \rangle, \quad \langle (2\,3\,4) \rangle .$$
+
+  The four elements that are not $3$-cycles are
+
+  $$V = \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace ,$$
+
+  and $V$ is a subgroup: each of the three products of two transpositions has order $2$, and the product of any two of them is the third. A subgroup of order $4$ contains no element of order $3$, so it lies inside $V$ and equals $V$. So $A_4$ has four subgroups of order $3$ and one subgroup of order $4$. Conjugation by $(1\,2\,3)$ relabels $1 \to 2 \to 3 \to 1$ in each cycle, so it moves the three elements of order $2$ round in a circle:
+
+  $$(1\,2)(3\,4) \ \mapsto\ (1\,4)(2\,3) \ \mapsto\ (1\,3)(2\,4) \ \mapsto\ (1\,2)(3\,4) .$$
+
+  In the other direction, conjugation by $(1\,2)(3\,4)$ carries $(1\,2\,3)$ to $(2\,1\,4) = (1\,4\,2)$, which is not in $\langle (1\,2\,3) \rangle$. The same happens for every subgroup of order $3$ and every element $v \ne e$ of $V$. Each subgroup of order $3$ consists of $e$ and the two $3$-cycles that leave one point $k$ fixed. Conjugation by $v$ relabels the entries of a cycle by $v$, so it carries a $3$-cycle that leaves $k$ fixed to a $3$-cycle that leaves $v(k)$ fixed; and each $v \ne e$ in $V$ moves every point, so $v(k) \ne k$. So no subgroup of order $3$ is carried to itself by any element of $V$ other than $e$.
+
+  *Case 2: $D_6$.* The powers of $r$ have orders $1, 6, 3, 2, 3, 6$, and each of the six elements $r^i s$ has order $2$, since $s = s^{-1}$ gives $(r^i s)^2 = r^i (s r^i s^{-1}) = r^i r^{-i} = e$. So the elements of order $3$ are $r^2$ and $r^4$, and there is one subgroup of order $3$:
+
+  $$A = \lbrace e, r^2, r^4 \rbrace .$$
+
+  There is no element of order $4$, so a subgroup of order $4$ consists of $e$ and three elements of order $2$ that commute with one another. The elements of order $2$ are $r^3$ and the six reflections $r^i s$. Two reflections multiply to $r^i s \cdot r^j s = r^{i-j}$, and in the other order to $r^{j-i}$, so they commute exactly when $r^{2(i-j)} = e$, that is, when $i - j$ is a multiple of $3$. Each class of exponents modulo $3$ holds only two reflections, $r^i s$ and $r^{i+3} s$, so three reflections cannot commute in pairs, and one of the three elements of order $2$ is $r^3$. The other two are then two commuting reflections, $r^i s$ and $r^{i+3} s$ for some $i$, and their product $r^i s \cdot r^{i+3} s = r^{-3} = r^3$ is indeed the third. The element $r^3$ commutes with every reflection, because $s r^3 s^{-1} = r^{-3} = r^3$. So the subgroups of order $4$ are
+
+  $$P_i = \lbrace e,\ r^3,\ r^i s,\ r^{i+3} s \rbrace \qquad (i = 0, 1, 2),$$
+
+  three in all. Conjugation by $r$ carries $r^i s$ to $r^{i+2} s$, so it carries $P_0$ to $P_2$, $P_2$ to $P_1$ and $P_1$ to $P_0$: none of the three is normal. Now let the elements of $P_0$ act on $a = r^2$ by conjugation. The element $r^3$ is a power of $r$, so it fixes $a$. The reflection $s$ inverts it: $s r^2 s^{-1} = r^{-2}$. So does $r^3 s$.
+
+  **Prompt.** In each group, count the elements of order $3$ and say what is left over. Which of the two kinds of subgroup (order $3$, order $4$) is normal? How does a subgroup of the other kind act on the normal one by conjugation?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In $A_4$ the four subgroups of order $3$ hold $4 \times 2 = 8$ elements of order $3$. Four elements are left, and they are exactly enough for one subgroup of order $4$. That subgroup $V$ is normal, the subgroups of order $3$ are not, and a subgroup of order $3$ acts on $V$ by turning its three elements of order $2$ in a circle.
+
+  In $D_6$ there are only two elements of order $3$. The subgroup $A$ of order $3$ is normal, the three subgroups of order $4$ are not, and a subgroup of order $4$ acts on $A$ through a sign: two of its elements fix $r^2$ and two invert it.
+
+  In both groups one Sylow subgroup $N$ is normal, a Sylow subgroup $H$ for the other prime meets it only in $e$, every element is a product $nh$ in exactly one way, and the way $H$ acts on $N$ by conjugation is not trivial. This lesson shows that these are the only two patterns. If the subgroup of order $3$ is not normal, the group is $A_4$. If it is normal, the group is settled by its Sylow $2$-subgroup and by the sign with which each element of that subgroup acts, and four groups arise.
+
+  </details>
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 141
+  last: 180
+references: []

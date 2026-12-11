@@ -1,0 +1,65 @@
+id: x.grp.free.ping-pong.18.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) $a_m^p b_m^q = \begin{pmatrix} 1 & pm \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ qm & 1 \end{pmatrix} = \begin{pmatrix} 1 + pq m^2 & pm \\ qm & 1 \end{pmatrix}$, of trace $2 + pq\,m^2$.
+
+  (b) For $M = \begin{pmatrix} p & q \\ r & s \end{pmatrix}$ with $ps - qr = 1$ and $t = p + s$: $M^2 = \begin{pmatrix} p^2 + qr & q(p + s) \\ r(p+s) & s^2 + qr \end{pmatrix}$ and $tM - I = \begin{pmatrix} p^2 + ps - 1 & q(p+s) \\ r(p+s) & s^2 + ps - 1 \end{pmatrix}$; these agree because $ps - 1 = qr$. Now:
+
+  - $t = 0$: $M^2 = -I$, so $M^4 = I$ and $M^2 \ne I$: order $4$.
+  - $t = 1$: $M^2 = M - I$, so $M^3 = M^2 - M = -I$ and $M^6 = I$. The order divides $6$ and is not $1$ ($M \ne I$, whose trace is $2$), not $3$ ($M^3 = -I$), and not $2$ (if $M^2 = I$ then $M = M^2 + I = 2I$, of determinant $4$). So the order is $6$.
+  - $t = -1$: $M^2 = -M - I$, so $M^3 = -M^2 - M = I$, and $M \ne I$: order $3$.
+
+  (c) Look for $p, q$ with $2 + pq\,m^2 \in \lbrace 1, 0, -1 \rbrace$, that is, $pq\,m^2 \in \lbrace -1, -2, -3 \rbrace$.
+
+  - $m = 1$: $(p, q) = (1, -1)$ gives trace $1$, so $(a_1 b_1^{-1})^6 = I$: the word $(x\,y^{-1})^6$. Also $(1, -2)$ gives trace $0$ and the word $(x\,y^{-2})^4$, and $(1, -3)$ gives trace $-1$ and $(x\,y^{-3})^3$.
+  - $m = \tfrac12$: $m^2 = \tfrac14$, and $pq = -4$ gives trace $1$: the word $(x^2 y^{-2})^6$. Also $pq = -8$ gives order $4$, for example $(x^4 y^{-2})^4$, and $pq = -12$ gives order $3$.
+  - $m = \tfrac1k$: $(p, q) = (k, -k)$ gives $pq\,m^2 = -1$, trace $1$: the word $(x^k y^{-k})^6$.
+
+  Each of these words is in block form with non-zero exponents, so it is non-empty and reduced. Hence for $m = \tfrac1k$ (and $m = -\tfrac1k$, by the same computation) the pair is not a free basis.
+
+  (d) Let $m = \pm\tfrac{u}{v}$ in lowest terms, $u, v \ge 1$. We need integers $p, q$ with $pq\,u^2 = -j v^2$ for some $j \in \lbrace 1, 2, 3 \rbrace$. Then $u^2$ divides $j v^2$; as $u$ and $v$ have no common prime factor, $u^2$ divides $j$, and since $j \le 3$ this forces $u = 1$. Conversely $u = 1$ works by (c). So the method finds a relation exactly for $m = \pm \tfrac1k$. For other rational $m$ with $|m| < 2$, such as $\tfrac23$ or $\tfrac32$, no product $a_m^p b_m^q$ has trace $-1$, $0$ or $1$, and the method says nothing; a relation, if there is one, must be found differently.
+
+  (e) The entries of $a_m^{\pm 1}$ and $b_m^{\pm 1}$ are $0$, $1$ and $\pm m$. So for a fixed word $w$ in $x, y$, each of the four entries of its value $w(a_m, b_m)$ is a polynomial in $m$ with integer coefficients, the same polynomial for every $m$. Let $w$ be non-empty and reduced. By [[grp.free.sanov-subgroup]], $w(a_2, b_2) \ne I$. So at least one of the four polynomial entries of $w(a_m, b_m) - I$ is not the zero polynomial; call it $P_w$. If $w(a_{m_0}, b_{m_0}) = I$ then $P_w(m_0) = 0$. Hence if $a_{m_0}, b_{m_0}$ are not a free basis, $m_0$ is a root of a non-zero polynomial with integer coefficients: it is an algebraic number. There are countably many words and each $P_w$ has finitely many roots, so the pair is a free basis for all real $m$ outside a countable set, in particular for uncountably many $m$ with $|m| < 2$. For example the commutator has value
+
+  $$a_m b_m a_m^{-1} b_m^{-1} = \begin{pmatrix} 1 + m^2 + m^4 & -m^3 \\ m^3 & 1 - m^2 \end{pmatrix},$$
+
+  which is $I$ only for $m = 0$.
+
+  (f) The argument of (e) gives more. Let $m_0 = 3 - 2\sqrt2 \approx 0.17$. The map $\kappa \colon u + v\sqrt2 \mapsto u - v\sqrt2$ ($u, v$ rational) respects sums and products of such numbers and fixes the rationals. So for a polynomial $P$ with integer coefficients, $P(\kappa(m_0)) = \kappa(P(m_0))$. If $w(a_{m_0}, b_{m_0}) = I$ for a non-empty reduced $w$, apply $\kappa$ to each entry: $w(a_{m_1}, b_{m_1}) = I$ with $m_1 = \kappa(m_0) = 3 + 2\sqrt2 > 2$, contradicting the theorem. So $a_{m_0}, b_{m_0}$ are a free basis, although $m_0 < 2$ and the two regions of the plane are of no use for it.
+
+  *What else a reader might find.* For $m = \tfrac1k$ the group generated contains elements of finite order; for other rational $m$ in $(0, 2)$ this lesson decides nothing. Conjugation by $\operatorname{diag}(1,m)$ replaces $a_m,b_m$ by the upper shear with entry $1$ and the lower shear with entry $m^2$. The [rational non-freeness conjecture](https://arxiv.org/abs/2512.20524) predicts non-freeness for every rational lower entry in $(0,4)$, and includes the case of rational $m$ with $0<|m|<2$. One can also ask the question for complex $m$: the proof of the theorem works unchanged on $\mathbb{C}^2$ for complex $m$ with $|m| \ge 2$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 1189
+  last: 1235
+solves: x.grp.free.ping-pong.18
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.tabulate-and-guess]] for (c) and (d); [[tech.distinguish-by-an-invariant]] in the
+    form "the trace decides the order" for (b); for (e) and (f) a move that is not in the registry: an
+    identity between polynomials with integer coefficients that fails at one value of the variable fails
+    at every value that the first can be carried to by a map respecting sums and products.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for (c) and (d); [[tech.distinguish-by-an-invariant]] in the
+    form "the trace decides the order" for (b); for (e) and (f) a move that is not in the registry: an
+    identity between polynomials with integer coefficients that fails at one value of the variable fails
+    at every value that the first can be carried to by a map respecting sums and products.'
+references:
+- grp.free.free-subgroup-of-so3
+- grp.free.sanov-subgroup
+- grp.linear.element-orders-in-gl2
+- tech.distinguish-by-an-invariant
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for (c) and (d); [[tech.distinguish-by-an-invariant]] in the form "the
+    trace decides the order" for (b); for (e) and (f) a move that is not in the registry: an identity
+    between polynomials with integer coefficients that fails at one value of the variable fails at every
+    value that the first can be carried to by a map respecting sums and products.'
+  related_uses:
+  - The trace as a test for finite order appears in [[grp.linear.element-orders-in-gl2]]; the three orders
+    $3, 4, 6$ are those of Exercise 13. The idea of (e), that a word which is non-trivial for one value
+    of a parameter is non-trivial for almost all, is also how free subgroups of $SO(3)$ are shown to be
+    plentiful once one is known ([[grp.free.free-subgroup-of-so3]]); that remark is not proved here.

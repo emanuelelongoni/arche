@@ -1,0 +1,28 @@
+id: x.grp.products.homs-and-automorphisms-of-products.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** There are exactly $p^n - p^{k-1}$ choices for $v_k$, because $W = \langle v_1, \dots, v_{k-1} \rangle$ has exactly $p^{k-1}$ elements and $v_k$ may be any element of $V$ outside $W$.
+
+  Why $|W| = p^{k-1}$: the earlier choices satisfy the condition of line 1. Adjoining $v_j$ to $W_{j-1} = \langle v_1, \dots, v_{j-1} \rangle$, where $v_j \notin W_{j-1}$, multiplies the size by $p$: the subgroup $\langle v_j \rangle$ has order $p$ and meets $W_{j-1}$ in a subgroup of $\langle v_j \rangle$, so of order dividing $p$ ([[grp.cosets.lagrange]]), that does not contain $v_j$, so only in $0$; hence the elements $w + x v_j$ with $w \in W_{j-1}$ and $x \in \mathbb{Z}/p$ are all different, and they make up $W_j$. Starting from $|W_0| = 1$, after $k - 1$ steps $|W_{k-1}| = p^{k-1}$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 761
+  last: 781
+solves: x.grp.products.homs-and-automorphisms-of-products.10
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]: the automorphisms were counted as tuples built one
+    entry at a time.'
+references:
+- grp.cosets.lagrange
+- grp.linear.order-of-gl
+- grp.permutations.conjugacy-is-cycle-type
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]: the automorphisms were counted as tuples built one entry at
+    a time.'
+  related_uses:
+  - '[[grp.linear.order-of-gl]]; [[grp.permutations.conjugacy-is-cycle-type]]; Exercise 12 of this lesson.'

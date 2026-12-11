@@ -1,0 +1,14 @@
+id: grp.permutations.eg-generators-redundant-set
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Non-example: a generating set with more than it needs, and minimal generating sets of different sizes.**
+
+  The three transpositions of $S_3$ generate $S_3$, but they are not a minimal generating set: any two of them already generate, since the graph with two of the three possible edges on three points is connected ([[grp.permutations.transposition-graph]]). In $S_4$ the set $\lbrace s_1, s_2, s_3 \rbrace$ generates, and no element can be dropped: removing $s_i$ leaves a graph without the edge $i$–$(i{+}1)$, which is disconnected. But $\lbrace (1\,2), (1\,2\,3\,4) \rbrace$ also generates $S_4$ and has only two elements. So a generating set from which nothing can be removed need not have the least possible size. Bases of vector spaces behave differently, since all of them have the same size; there is no such invariant for generating sets of $S_n$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 407
+  last: 411
+references:
+- grp.permutations.transposition-graph

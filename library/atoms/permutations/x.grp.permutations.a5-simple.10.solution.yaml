@@ -1,0 +1,42 @@
+id: x.grp.permutations.a5-simple.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $A_5$, of order $60$.
+
+  Let $K = \langle p, q \rangle$ with $p = (1\,2\,3)$ and $q = (3\,4\,5)$. Both are even, so $K \le A_5$.
+
+  Conjugating $p$ by $q$ applies $q$ to the entries of $p$, and $q$ sends $3 \mapsto 4$ and fixes $1$ and $2$: $q p q^{-1} = (1\,2\,4)$. Likewise $q^{-1}$ sends $3 \mapsto 5$, so $q^{-1} p q = (1\,2\,5)$. Hence $K$ contains
+
+  $$(1\,2\,3), \qquad (1\,2\,4), \qquad (1\,2\,5) .$$
+
+  These three $3$-cycles generate $A_5$, by part 1 of [[grp.permutations.smaller-generating-sets-of-an]]. So $A_5 \le K$, and $K = A_5$.
+
+  A second route: $p q = (1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$ has order $5$ and $p$ has order $3$, so $15$ divides $|K|$ ([[grp.cosets.lagrange]]), and $|K|$ is $15$, $30$ or $60$. Order $30$ is excluded by Exercise 7. Excluding order $15$ needs a further argument, which the first route avoids.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 734
+  last: 757
+solves: x.grp.permutations.a5-simple.10
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce
+    the new generators.'
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce
+    the new generators.'
+references:
+- grp.cosets.lagrange
+- grp.permutations.generators-of-sn
+- grp.permutations.smaller-generating-sets-of-an
+- tech.conjugate-by-relabelling
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce the new
+    generators.'
+  related_uses:
+  - The same move shows that $(1\,2)$ and $(1\,2\,\dots\,n)$ generate $S_n$ ([[grp.permutations.generators-of-sn]]).
+    Two $3$-cycles that share one point always generate the alternating group on their five points; chains
+    of such $3$-cycles generate larger alternating groups.

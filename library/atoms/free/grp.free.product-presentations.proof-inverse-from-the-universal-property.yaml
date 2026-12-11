@@ -1,0 +1,41 @@
+id: grp.free.product-presentations.proof-inverse-from-the-universal-property
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statement 1: build the inverse from the universal property of the semidirect product.**
+
+  *Idea.* A homomorphism out of $G \rtimes_\varphi H$ is a pair of homomorphisms out of $G$ and out of $H$ that are compatible with the action. The maps $\alpha$ and $\beta$ of Proof A are compatible, by the relators in $T$; the homomorphism they define is inverse to $\theta$.
+
+  Keep $P$, $\theta$, $\alpha$, $\beta$ and the identity $(\ast)$ of Proof A, Steps 1 to 3; Steps 4 and 5 are not used. We need the compatibility condition of [[grp.products.semidirect-universal-property]]:
+
+  $$\alpha(\varphi_h(g)) = \beta(h)\, \alpha(g)\, \beta(h)^{-1} \qquad \text{for all } g \in G,\ h \in H . \qquad (\ast\ast)$$
+
+  For $h = y_H$ this is $(\ast)$, since $\beta(y_H) = \bar y$. Let $H_0$ be the set of $h \in H$ for which $(\ast\ast)$ holds for all $g \in G$. It contains $e$. If $h, h' \in H_0$, then for every $g$, using that $\varphi$ is a homomorphism,
+
+  $$\alpha(\varphi_{hh'}(g)) = \alpha\bigl(\varphi_h(\varphi_{h'}(g))\bigr) = \beta(h)\, \alpha(\varphi_{h'}(g))\, \beta(h)^{-1} = \beta(h)\beta(h')\, \alpha(g)\, \beta(h')^{-1}\beta(h)^{-1},$$
+
+  so $hh' \in H_0$. If $h \in H_0$, apply $(\ast\ast)$ for $h$ to the element $\varphi_{h^{-1}}(g)$: it gives $\alpha(g) = \beta(h)\, \alpha(\varphi_{h^{-1}}(g))\, \beta(h)^{-1}$, that is $\alpha(\varphi_{h^{-1}}(g)) = \beta(h^{-1})\, \alpha(g)\, \beta(h^{-1})^{-1}$, so $h^{-1} \in H_0$. So $H_0$ is a subgroup of $H$ containing the generators $y_H$, and $H_0 = H$.
+
+  By [[grp.products.semidirect-universal-property]] there is a homomorphism $\psi \colon G \rtimes_\varphi H \to P$ with $\psi(g, h) = \alpha(g)\beta(h)$. Then $\psi(\theta(\bar x)) = \psi(x_G, e) = \bar x$ and $\psi(\theta(\bar y)) = \bar y$, so $\psi \circ \theta$ fixes the generators of $P$ and is the identity. And $\theta(\psi(g, h)) = \theta(\alpha(g))\,\theta(\beta(h)) = (g, e)(e, h) = (g, h)$. So $\theta$ is an isomorphism with inverse $\psi$. $\blacksquare$
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 629
+  last: 650
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.foundations.check-on-generators]];
+    Steps 1 to 3 of Proof A.'
+- atom: grp.products.semidirect-universal-property
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.foundations.check-on-generators]];
+    Steps 1 to 3 of Proof A.'
+legacy_target: grp.free.product-presentations
+references:
+- grp.foundations.check-on-generators
+- grp.products.semidirect-universal-property
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-universal-property]], [[grp.foundations.check-on-generators]]; Steps 1
+    to 3 of Proof A.'
+  packaging:
+  - 'Direct: mutually inverse homomorphisms.'

@@ -1,0 +1,18 @@
+id: grp.order.supremum
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition and proposition (bounds, supremum, infimum).** Let $P$ be a poset and $S \subseteq P$.
+
+  - An *upper bound* of $S$ is an element $u \in P$ with $s \le u$ for every $s \in S$. A *lower bound* is an element $l \in P$ with $l \le s$ for every $s \in S$.
+  - For subsets $S, T$ of $P$, write $S \le T$ when $s \le t$ for all $s \in S$ and $t \in T$, and $S \le u$ when $s \le u$ for all $s \in S$, so that $S \le u$ says that $u$ is an upper bound of $S$. For example, in $\mathbb{N}$ ordered by divisibility, $\lbrace 2, 4, 5, 10 \rbrace \le 20$, because each of $2, 4, 5, 10$ divides $20$.
+  - The *supremum* (or *least upper bound*, or *join*) of $S$ is an upper bound $u$ of $S$ that lies below every upper bound of $S$; that is, the least element of the set of upper bounds of $S$. The *infimum* (or *greatest lower bound*, or *meet*) is a lower bound that lies above every lower bound. They are written $\sup S$ and $\inf S$, and $x \vee y$ and $x \wedge y$ when $S = \lbrace x, y \rbrace$.
+
+  A subset has at most one supremum and at most one infimum. Either may fail to exist. Both depend on the poset in which $S$ sits, not only on $S$ and the order between its elements ([[grp.order.false-supremum-independent-of-ambient]]).
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 173
+  last: 181
+references:
+- grp.order.false-supremum-independent-of-ambient

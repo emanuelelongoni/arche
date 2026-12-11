@@ -1,0 +1,41 @@
+id: grp.nilpotent.central-automorphisms.proof-commuting-with-conjugation
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on central automorphisms.**
+
+  *Idea.* Conjugating an inner automorphism by $a$ gives another inner automorphism: $a c_g a^{-1} = c_{a(g)}$. So $a$ commutes with $c_g$ exactly when $c_{a(g)} = c_g$, which says that $g^{-1}a(g)$ is central.
+
+  *Part 1.* For $a \in \mathrm{Aut}(G)$, $g \in G$ and $x \in G$,
+
+  $$a c_g a^{-1}(x) = a\bigl(g\, a^{-1}(x)\, g^{-1}\bigr) = a(g)\, x\, a(g)^{-1} = c_{a(g)}(x) .$$
+
+  So $a c_g = c_g a$ if and only if $c_{a(g)} = c_g$. The map $h \mapsto c_h$ is a homomorphism from $G$ to $\mathrm{Aut}(G)$ with kernel $Z(G)$ ([[grp.homs.inner-automorphisms]]), so $c_{a(g)} = c_g$ if and only if $c_{g^{-1} a(g)}$ is the identity, if and only if $g^{-1} a(g) \in Z(G)$. Letting $g$ run over $G$: $a$ commutes with every inner automorphism if and only if $a$ is central. The centraliser of a subgroup is a subgroup, and the centraliser of a normal subgroup is normal: $\mathrm{Inn}(G)$ is normal in $\mathrm{Aut}(G)$ ([[grp.homs.inner-automorphisms]]), and if $a$ commutes with every element of $\mathrm{Inn}(G)$ and $b \in \mathrm{Aut}(G)$, then for $c \in \mathrm{Inn}(G)$, $b^{-1} c b \in \mathrm{Inn}(G)$ and $(bab^{-1})\, c\, (bab^{-1})^{-1} = b\, a (b^{-1} c b) a^{-1} b^{-1} = b (b^{-1} c b) b^{-1} = c$.
+
+  *Part 2.* Let $a$ be central. For $g, h \in G$,
+
+  $$f_a(gh) = h^{-1} g^{-1} a(g)\, a(h) = h^{-1} f_a(g)\, h \cdot h^{-1} a(h) = f_a(g)\, f_a(h),$$
+
+  because $f_a(g)$ is central. So $f_a$ is a homomorphism into $Z(G)$. Since $a(g) = g f_a(g)$, $f_a$ determines $a$, so $a \mapsto f_a$ is injective. For the image: given a homomorphism $f \colon G \to Z(G)$, the map $a_f(g) = g f(g)$ is a homomorphism, since $a_f(g) a_f(h) = g f(g)\, h f(h) = gh\, f(g) f(h) = a_f(gh)$, the value $f(g)$ being central. If $a_f$ is a bijection, it is a central automorphism with $f_{a_f} = f$; and every $f_a$ arises so, with $a_{f_a} = a$. This describes the image. When $G$ is finite, the homomorphism $a_f$ is a bijection exactly when its kernel is trivial. If $g f(g) = e$ then $g = f(g)^{-1} \in Z(G)$; so the kernel is $\lbrace z \in Z(G) : f(z) = z^{-1} \rbrace$, which is trivial exactly when $f(z) \ne z^{-1}$ for every $z \ne e$ in $Z(G)$. Finally a homomorphism into the abelian group $Z(G)$ maps every commutator to $e$, so it factors through $G/G'$, and the injectivity gives $\lvert \mathrm{Aut}_c(G) \rvert \le \lvert \mathrm{Hom}(G/G', Z(G)) \rvert$. $\blacksquare$
+
+
+  Part 1 rests on the one identity $a c_g a^{-1} = c_{a(g)}$; a computation of $a(g x g^{-1})$ against $g\, a(x)\, g^{-1}$ for every $x$ reaches the same equivalence and is the same idea. No proof by a different idea is given here.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 348
+  last: 369
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.homs.automorphism-group]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.homs.automorphism-group]].'
+legacy_target: grp.nilpotent.central-automorphisms
+references:
+- grp.homs.automorphism-group
+- grp.homs.inner-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.homs.inner-automorphisms]], [[grp.homs.automorphism-group]].'
+  packaging:
+  - 'Direct: a chain of equivalences, then an explicit inverse on the image.'

@@ -1,0 +1,32 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) In an abelian group every subgroup is normal. A minimal normal subgroup $N$ contains an element $x$ of some prime order $p$ (take a non-identity element of order $m$ and raise it to the power $m/p$); $\langle x \rangle$ is a non-trivial normal subgroup inside $N$, so $N = \langle x \rangle$, of order $p$.
+
+  (b) $C_6$ has the minimal normal subgroups $\lbrace 0, 3 \rbrace$ and $\lbrace 0, 2, 4 \rbrace$, of orders $2$ and $3$ (Exercise 1).
+
+  (c) $S_3$ is solvable ($S_3 > A_3 > 1$) and its centre is trivial: a transposition does not commute with a $3$-cycle, nor with the other transpositions.
+
+  (d) A minimal normal subgroup is one ([[grp.solvable.nontrivial-normal-p-subgroup]]); so is the last non-trivial term of the derived series.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 501
+  last: 527
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.solvable.false-minimal-normal-subgroup-is-cyclic
+- grp.solvable.false-solvable-has-normal-sylow-subgroup
+- grp.solvable.nontrivial-normal-p-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.solvable.false-minimal-normal-subgroup-is-cyclic]]; [[grp.solvable.false-solvable-has-normal-sylow-subgroup]].'

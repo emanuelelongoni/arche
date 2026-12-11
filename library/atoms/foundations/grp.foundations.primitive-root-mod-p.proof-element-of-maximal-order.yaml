@@ -1,0 +1,50 @@
+id: grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B that the units mod $p$ are cyclic: an element of largest order.**
+
+  *Idea.* In an abelian group the largest order $m$ of an element is a multiple of every order, so every unit is a root of $X^m - 1$. That polynomial has at most $m$ roots, so there are at most $m$ units; and an element of order $m$ has $m$ different powers, so there are at least $m$.
+
+  $U$ is finite, so among the orders of its elements there is a largest one, $m$; let $a \in U$ have order $m$.
+
+  *Every order divides $m$.* Let $b \in U$ have order $k$. The elements $a$ and $b$ commute, because $U$ is abelian. By [[grp.foundations.element-of-lcm-order]] some element of $U$ has order $\operatorname{lcm}(m, k)$. By the choice of $m$, $\operatorname{lcm}(m, k) \le m$; and $\operatorname{lcm}(m, k)$ is a multiple of $m$. So $\operatorname{lcm}(m, k) = m$, which says that $k$ divides $m$.
+
+  *Count.* Hence $b^m = 1$ for every $b \in U$ ([[grp.foundations.order-of-element]]): all $p - 1$ elements of $U$ are roots mod $p$ of $X^m - 1$. By [[grp.foundations.root-bound-mod-p]] that polynomial has at most $m$ roots, so $p - 1 \le m$. On the other hand $\langle a \rangle$ is a subset of $U$ with $m$ elements ([[grp.foundations.order-of-cyclic-group]]), so $m \le p - 1$. So $m = p - 1$: the element $a$ has order $|U|$, and $U = \langle a \rangle$ is cyclic. $\blacksquare$
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 349
+  last: 364
+cited_uses:
+- atom: grp.foundations.element-of-lcm-order
+  citation: '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.foundations.root-bound-mod-p
+  citation: '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.foundations.units-mod-n-form-a-group
+  citation: '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
+legacy_target: grp.foundations.primitive-root-mod-p
+references:
+- grp.foundations.element-of-lcm-order
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-element
+- grp.foundations.root-bound-mod-p
+- grp.foundations.units-mod-n-form-a-group
+- tech.choose-an-extremal-object
+- tech.polynomial-root-bound
+annotations:
+  uses_note:
+  - '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
+  packaging:
+  - 'Direct, with an extremal choice: [[tech.choose-an-extremal-object]], then a squeeze $m \le p - 1
+    \le m$ between two numbers. Technique for the count: [[tech.polynomial-root-bound]].'

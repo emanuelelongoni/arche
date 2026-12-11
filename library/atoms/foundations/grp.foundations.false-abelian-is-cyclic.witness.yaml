@@ -1,0 +1,17 @@
+id: grp.foundations.false-abelian-is-cyclic.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ ([[grp.zoo.v4]]) is abelian, and each of its elements has order at most $2$, so it has no element of order $4$ and is not cyclic. It is a smallest witness: every group of order $1$, $2$ or $3$ is cyclic (Exercise 12). Infinite abelian groups that are not cyclic are listed in [[grp.foundations.eg-groups-that-are-not-cyclic]].
+
+  *Where the argument fails.* Proof A of [[grp.foundations.cyclic-is-abelian]] runs from "every element is a power of $g$" to "elements commute"; nothing runs back. Commutativity says how two elements combine, not that one element produces all the others: in $V_4$ the elements $a$ and $b$ commute, but neither is a power of the other.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 420
+  last: 428
+refutes: grp.foundations.false-abelian-is-cyclic
+references:
+- grp.foundations.cyclic-is-abelian
+- grp.foundations.eg-groups-that-are-not-cyclic
+- grp.zoo.v4

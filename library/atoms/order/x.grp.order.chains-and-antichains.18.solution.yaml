@@ -1,0 +1,32 @@
+id: x.grp.order.chains-and-antichains.18.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (b) $P \sqcup Q$ has height $\max(h_P, h_Q)$ and width $w_P + w_Q$; $P \oplus Q$ has height $h_P + h_Q + 1$ and width $\max(w_P, w_Q)$.
+
+  (a) *Disjoint sum.* Reflexive: $x \le x$ holds in whichever of $P$, $Q$ contains $x$. Antisymmetric: if $x \le y$ and $y \le x$, then $x$ and $y$ lie in the same one of $P$, $Q$ (the relation never joins the two), and antisymmetry there gives $x = y$. Transitive: if $x \le y \le z$, all three lie in the same one of $P$, $Q$, and transitivity there gives $x \le z$.
+
+  *Ordinal sum.* Reflexive as before. Antisymmetric: if $x \le y$ and $y \le x$ with $x \in P$, $y \in Q$, then $y \le x$ would need $y \in P$ or $x \in Q$, neither of which holds; so $x, y$ lie in the same part, and antisymmetry there applies. Transitive: let $x \le y \le z$. If $x \in P$ and $z \in Q$, then $x \le z$ by definition. If $x \in Q$, then $y \in Q$ (nothing in $Q$ lies below an element of $P$), and so $z \in Q$, and transitivity in $Q$ applies. If $x, z \in P$, then $y \in P$, since $y \in Q$ would make $y \le z$ impossible; transitivity in $P$ applies. These cover all cases. In both sums two elements of $P$ are related exactly when they are related in $P$, and likewise for $Q$, so the given orders are induced.
+
+  (b) *Disjoint sum.* A chain cannot meet both $P$ and $Q$, whose elements are incomparable, so it is a chain of $P$ or of $Q$, and the greatest length is $\max(h_P, h_Q)$. If $A$ is an antichain, then $A \cap P$ and $A \cap Q$ are antichains or empty, so $|A| \le w_P + w_Q$; and the union of a largest antichain of $P$ with a largest antichain of $Q$ is an antichain, as its elements from different parts are incomparable.
+
+  *Ordinal sum.* An antichain cannot meet both $P$ and $Q$, whose elements are all comparable, so the width is $\max(w_P, w_Q)$. If $C$ is a chain, then $C \cap P$ and $C \cap Q$ are chains or empty, with at most $h_P + 1$ and $h_Q + 1$ elements, so $C$ has at most $h_P + h_Q + 2$ elements; and a longest chain of $P$ followed by a longest chain of $Q$ is a chain with $h_P + h_Q + 2$ elements. So the height is $h_P + h_Q + 1$.
+
+  For example, with $P$ a chain of three elements and $Q$ an antichain of two: $P \sqcup Q$ has height $2$ and width $3$; $P \oplus Q$ has height $3$ and width $2$.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 883
+  last: 909
+solves: x.grp.order.chains-and-antichains.18
+techniques: []
+references:
+- grp.order.false-both-conditions-finite-height
+annotations:
+  technique_note:
+  - None from the registry. Part (a) checks each axiom by cases according to which part each element lies
+    in; part (b) splits a chain or antichain into its two parts.
+  related_uses:
+  - '[[grp.order.false-both-conditions-finite-height]] and Exercise 13(b), which use disjoint sums of
+    chains; the pair, where the subgroups of the Prüfer group form the ordinal sum of $\mathbb{N}$ and
+    one point.'

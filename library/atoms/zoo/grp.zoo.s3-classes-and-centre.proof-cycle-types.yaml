@@ -1,0 +1,47 @@
+id: grp.zoo.s3-classes-and-centre.proof-cycle-types
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the theorem on classes: cycle types.**
+
+  *Idea.* In a symmetric group, conjugacy is the same as having the same cycle type, and $S_3$ has three cycle types.
+
+  1. By [[grp.permutations.conjugacy-is-cycle-type]], two permutations of $\lbrace 1, 2, 3 \rbrace$ are conjugate in $S_3$ exactly when they have the same cycle type. The cycle types are: three fixed points (only $e$), one $2$-cycle and one fixed point (the three transpositions), one $3$-cycle (the two $3$-cycles). So the classes have sizes $1, 3, 2$, and $6 = 1 + 3 + 2$, which is the class equation ([[grp.actions.class-equation]]) for $S_3$.
+
+  2. An element $z$ is central exactly when $g z g^{-1} = z$ for every $g$, that is, when its class is $\lbrace z \rbrace$. Only the class of $e$ has one element, so $Z(S_3) = \lbrace e \rbrace$.
+
+  3. Compute one commutator. From $b a b^{-1} = a^{-1}$ (relabel the entries of $(1\,2\,3)$ by $b = (1\,2)$ to get $(2\,1\,3) = (1\,3\,2)$), we get $b a^{-1} b^{-1} = (b a b^{-1})^{-1} = a$. So
+
+  $$a b a^{-1} b^{-1} = a \cdot (b a^{-1} b^{-1}) = a \cdot a = a^2 .$$
+
+  So $S_3'$ contains $a^2$ and hence $\langle a^2 \rangle = A_3$. Conversely, $A_3$ is normal of index $2$, so $S_3 / A_3$ has order $2$ and is abelian (a group of order $2$ is cyclic). By [[grp.solvable.derived-subgroup]], $S_3'$ is the smallest normal subgroup with abelian quotient, so $S_3' \le A_3$. Hence $S_3' = A_3$, and $S_3 / S_3'$ has order $2$, so it is cyclic of order $2$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 287
+  last: 304
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.solvable.derived-subgroup]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.solvable.derived-subgroup]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.solvable.derived-subgroup]],
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.solvable.derived-subgroup]],
+    [[grp.cosets.index-two-normal]].'
+legacy_target: grp.zoo.s3-classes-and-centre
+references:
+- grp.actions.class-equation
+- grp.cosets.index-two-normal
+- grp.permutations.conjugacy-is-cycle-type
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.solvable.derived-subgroup]],
+    [[grp.cosets.index-two-normal]].'
+  packaging:
+  - Direct.

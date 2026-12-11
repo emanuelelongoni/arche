@@ -1,0 +1,24 @@
+id: grp.foundations.eg-abstract-and-concrete
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (one proof, read in several groups).** A *concrete* group is one whose elements have a meaning of their own, as numbers, matrices or maps, with a known rule for combining them: $\mathbb{Q}$ under addition, $GL_2(\mathbb{R})$, $S_3$. An *abstract* group is a set of symbols about which only the axioms (G1) to (G3) are known. Anything proved about an abstract group uses only the axioms, and so holds at once in every concrete group.
+
+  *An abstract statement.* In any group $G$, for $a, b \in G$, the equation $ax = b$ has exactly one solution, $x = a^{-1}b$.
+
+  *Proof from the axioms alone.* It is a solution: $a(a^{-1}b) = (aa^{-1})b = eb = b$, by (G1), (G3), (G2). It is the only one: if $ax = b$, then $x = ex = (a^{-1}a)x = a^{-1}(ax) = a^{-1}b$, by (G2), (G3), (G1). In the same way $ya = b$ has exactly the one solution $y = ba^{-1}$.
+
+  *Read in four concrete groups.*
+
+  - In $\mathbb{Q}^\times$: $ax = b$ has the one solution $b/a$. Case 1 of the pair is $a = \frac{3}{4}$, $b = \frac{5}{2}$, $x = \frac{10}{3}$.
+  - In $\mathbb{Z}$ under addition, written additively: $a + x = b$ has the one solution $x = -a + b$.
+  - In $GL_2(\mathbb{R})$: the matrix equation $AX = B$ has the one solution $X = A^{-1}B$. For $A$ with rows $(2, 1), (1, 1)$ and $B$ with rows $(1, 0), (3, 1)$, the inverse $A^{-1}$ has rows $(1, -1), (-1, 2)$, and $X$ has rows $(-2, -1), (5, 2)$.
+  - In $S_3$: $f \circ x = g$ has the one solution $f^{-1} \circ g$, and $x \circ f = g$ the one solution $g \circ f^{-1}$; Case 2 of the pair shows these differ.
+
+  Nothing about fractions, matrices or maps was used to know that each of these equations has exactly one solution. Lesson 3 records the statement as `grp.foundations.cancellation`.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 350
+  last: 365
+references: []

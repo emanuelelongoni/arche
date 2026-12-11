@@ -1,0 +1,48 @@
+id: grp.actions.index-three.proof-transitive-subgroups-of-s3
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the theorem on index three.**
+
+  *Idea.* The image of $G$ in $S_3$ has order $3$ or $6$, and order $3$ would make $H$ normal; so the image is $S_3$, whose even permutations pull back to a subgroup of index $2$.
+
+  Let $N$ be the core of $H$. By the proof of part 2 of [[grp.actions.n-factorial]] there is a homomorphism $\psi \colon G \to S_3$ (the action on the three cosets followed by a numbering of them) with kernel $N$, and $[G : N] = |\psi(G)|$ is a multiple of $3$ that divides $6$. If it were $3$, then $[H : N] = [G : N]/[G : H] = 1$ ([[grp.cosets.index-multiplicative]]), so $H = N$ would be normal, against the hypothesis. So $|\psi(G)| = 6$, $\psi(G) = S_3$, and $G/N \cong S_3$ by [[grp.homs.first-isomorphism]]. Now $\mathrm{sgn} \circ \psi$ is a homomorphism from $G$ to $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), onto because $\psi(G)$ contains a transposition. Its kernel is a normal subgroup of $G$ ([[grp.homs.kernel-normal]]), of index $2$ by the first isomorphism theorem. $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 296
+  last: 305
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
+legacy_target: grp.actions.index-three
+references:
+- grp.actions.n-factorial
+- grp.cosets.index-multiplicative
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.permutations.sign
+- tech.act-on-cosets
+- tech.lift-from-a-quotient
+- tech.show-normal-as-a-kernel
+annotations:
+  uses_note:
+  - '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
+  packaging:
+  - Direct, after ruling out one of two cases. The techniques are [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
+    and [[tech.lift-from-a-quotient]] (the subgroup $A_3$ of the image $S_3 \cong G/N$ is pulled back
+    to $G$).

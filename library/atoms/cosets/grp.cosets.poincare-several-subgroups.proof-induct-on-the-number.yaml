@@ -1,0 +1,25 @@
+id: grp.cosets.poincare-several-subgroups.proof-induct-on-the-number
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the bound for several subgroups: induction on $r$.**
+
+  *Idea.* Add one subgroup at a time and use the case of two subgroups at each step.
+
+  The case $r = 1$ is an equality. For $r \ge 2$ put $D' = H_1 \cap \dots \cap H_{r-1}$, which by the induction hypothesis has finite index at most $[G:H_1] \cdots [G:H_{r-1}]$. Then $D = D' \cap H_r$, and Poincaré's inequality ([[grp.cosets.poincare]]) gives $[G:D] \le [G:D']\,[G:H_r] \le [G:H_1] \cdots [G:H_r]$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 297
+  last: 308
+cited_uses:
+- atom: grp.cosets.poincare
+  citation: '[[grp.cosets.poincare]].'
+legacy_target: grp.cosets.poincare-several-subgroups
+references:
+- grp.cosets.poincare
+annotations:
+  uses_note:
+  - '[[grp.cosets.poincare]].'
+  packaging:
+  - Induction on the number $r$ of subgroups.

@@ -1,0 +1,28 @@
+id: grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the first sentence: an abelian series of a simple group has one step.**
+
+  *Idea.* In an abelian series of a simple group, the first term below $G$ is normal in $G$, so it is $1$, and the single factor is $G$ itself.
+
+  Let $G$ be simple and solvable. By [[grp.solvable.solvable-equivalent-definitions]] it has an abelian series; delete repeated terms to get $G = G_0 > G_1 > \dots > G_n = 1$, still with each term normal in the one before and abelian factors. As $G \ne 1$, $n \ge 1$. Now $G_1 \trianglelefteq G_0 = G$ and $G_1 \ne G$, so $G_1 = 1$ by simplicity. Hence $G \cong G/1 = G_0/G_1$ is abelian. An abelian simple group is cyclic of prime order, by the third paragraph of Proof A. The converse is as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 292
+  last: 303
+cited_uses:
+- atom: grp.homs.simple-group
+  citation: '[[grp.solvable.solvable-equivalent-definitions]], [[grp.homs.simple-group]].'
+- atom: grp.solvable.solvable-equivalent-definitions
+  citation: '[[grp.solvable.solvable-equivalent-definitions]], [[grp.homs.simple-group]].'
+legacy_target: grp.solvable.solvable-simple-is-prime-order
+references:
+- grp.homs.simple-group
+- grp.solvable.solvable-equivalent-definitions
+annotations:
+  uses_note:
+  - '[[grp.solvable.solvable-equivalent-definitions]], [[grp.homs.simple-group]].'
+  packaging:
+  - Direct.

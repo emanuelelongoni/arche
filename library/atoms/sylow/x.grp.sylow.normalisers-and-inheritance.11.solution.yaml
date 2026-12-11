@@ -1,0 +1,26 @@
+id: x.grp.sylow.normalisers-and-inheritance.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Lagrange's theorem applies to subgroups, and $PH$ need not be a subgroup when neither $P$ nor $H$ normalises the other. In $S_3$ with $P = \langle (1\,2) \rangle$ and $H = \langle (1\,3) \rangle$, the set $PH$ has $4$ elements, and $4$ does not divide $6$; there $P \cap H$ is trivial and not a Sylow $2$-subgroup of $H$ ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]). Step (2) is the product formula, which counts the set $PH$ for any two finite subgroups, subgroup or not; steps (1), (3) and (5) are sound. When $H$ is normal, $PH$ is a subgroup and the argument is Proof A of [[grp.sylow.sylow-of-normal-subgroup]].
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 779
+  last: 800
+solves: x.grp.sylow.normalisers-and-inheritance.11
+techniques: []
+references:
+- grp.cosets.product-is-subgroup
+- grp.sylow.false-intersection-with-subgroup-is-sylow
+- grp.sylow.sylow-of-normal-subgroup
+- grp.sylow.sylow-of-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested for whether its warrant applies to the objects it is used
+    on.
+  related_uses:
+  - The same unwarranted use of Lagrange's theorem on a product set is ruled out by [[grp.cosets.product-is-subgroup]];
+    the correct statement for arbitrary subgroups is [[grp.sylow.sylow-of-subgroup]] (b).

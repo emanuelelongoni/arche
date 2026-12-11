@@ -1,0 +1,16 @@
+id: grp.classification.false-p-cubed-same-shape.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $p = 3$. Both non-abelian groups of order $27$ are semidirect products: in $C_9 \rtimes C_3$, $\langle b \rangle$ is a complement to the normal subgroup $\langle a \rangle$; in $H_3$, the subgroup $\lbrace (a, 0, 0) \rbrace$ is a complement to the normal subgroup $\lbrace (0, b, c) \rbrace$. Neither has a unique subgroup of order $3$: $H_3$ has $13$ and $C_9 \rtimes C_3$ has $4$ ([[grp.classification.eg-order-27-invariants]]).
+
+  *Where the argument fails.* What makes $Q_8$ possible is that squaring in a group of order $8$ need not be a homomorphism: every element outside $\langle i \rangle$ squares to $-1$. For odd $p$ the $p$-th power map of a non-abelian group of order $p^3$ is a homomorphism, by the computation in [[grp.classification.order-27.proof-centre-and-cube-map]], so its kernel has at least $p^2$ elements and there are many elements of order $p$. The analogy between $p = 2$ and odd $p$ breaks at the factor $p(p-1)/2$.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 474
+  last: 482
+refutes: grp.classification.false-p-cubed-same-shape
+references:
+- grp.classification.eg-order-27-invariants
+- grp.classification.order-27.proof-centre-and-cube-map

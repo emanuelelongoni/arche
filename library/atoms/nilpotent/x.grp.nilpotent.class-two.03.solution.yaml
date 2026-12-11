@@ -1,0 +1,39 @@
+id: x.grp.nilpotent.class-two.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $H(\mathbb{F}_p)$: image of order $1$, kernel of order $p^3$. $M_{p^3}$: image of order $p$, the translations $z \mapsto z + pb$, which form the centre; kernel of order $p^2$.
+
+  *$H(\mathbb{F}_p)$.* By the power formula of [[grp.nilpotent.eg-heisenberg-over-rings]], $(a, b, c)^p = (pa, pb, pc + \frac{p(p-1)}{2} ab) = (0, 0, 0)$, since $p$ divides $p(p-1)/2$ when $p$ is odd. So every $p$-th power is $e$.
+
+  *$M_{p^3}$.* Let $f(z) = uz + b$ with $u = 1 + kp$. Then $f^p(z) = u^p z + b(1 + u + \dots + u^{p-1})$. By the binomial theorem modulo $p^2$, $u^i \equiv 1 + ikp$, so $u^p \equiv 1$ and
+
+  $$\sum_{i=0}^{p-1} u^i \equiv p + kp \cdot \frac{p(p-1)}{2} \equiv p \pmod{p^2},$$
+
+  as $p^2$ divides $kp^2 (p-1)/2$. So $f^p$ is the translation $z \mapsto z + pb$. The image is the set of translations by multiples of $p$, of order $p$. A translation $z \mapsto z + pt$ commutes with every $z \mapsto uz + b'$ of the group, since $u \cdot pt \equiv pt \pmod{p^2}$ when $u \equiv 1 \pmod p$. Conversely, a map $uz + b$ commutes with the translation $z \mapsto z + 1$ only if $u = 1$, and with $z \mapsto (1 + p)z$ only if $pb \equiv 0$. So the centre is exactly this image. The kernel is the set of $f$ with $p \mid b$: $p$ choices of $u$ and $p$ of $b$, so $p^2$ elements.
+
+  Since the $p$-th power map is defined from the multiplication alone, an isomorphism carries one group's image onto the other's; the images have different orders, so the two groups are not isomorphic. For $p = 2$ the analogous question fails: squaring is not a homomorphism of $D_4$ or $Q_8$ ([[grp.nilpotent.eg-pairing-in-small-groups]]).
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 501
+  last: 524
+solves: x.grp.nilpotent.class-two.03
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.nilpotent.eg-heisenberg-over-rings
+- grp.nilpotent.eg-pairing-in-small-groups
+- grp.pgroups.extraspecial-classification
+- grp.pgroups.omega-of-order-p-cubed
+- tech.distinguish-by-an-invariant
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The kernel of the $p$-th power map is the subject of [[grp.pgroups.omega-of-order-p-cubed]], and the
+    same invariant separates the extraspecial groups of each order in [[grp.pgroups.extraspecial-classification]].

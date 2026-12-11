@@ -1,0 +1,26 @@
+id: grp.solvable.eg-hall-subgroups-of-a5
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: $A_5$ has Hall $\lbrace 2, 3 \rbrace$-subgroups but no Hall $\lbrace 3, 5 \rbrace$- or $\lbrace 2, 5 \rbrace$-subgroups.**
+
+  $|A_5| = 60 = 2^2 \cdot 3 \cdot 5$. Its elements have orders $1, 2, 3, 5$ only (the cycle types of even permutations of five points are $1^5$, $2^21$, $31^2$ and $5$), with $24$ elements of order $5$ ([[grp.zoo.a5-classes]]).
+
+  - *Hall $\lbrace 2, 3 \rbrace$-subgroups (order $12$, index $5$).* The five point stabilisers $\lbrace g \in A_5 : g(i) = i \rbrace$, each a copy of $A_4$, are conjugate, since $A_5$ is transitive on the five points ([[grp.actions.stabilisers-conjugate]]). They are all the subgroups of order $12$ ([[grp.zoo.a5-subgroups]]; the script checks it).
+  - *No Hall $\lbrace 3, 5 \rbrace$-subgroup (order $15$).* A group of order $15$ is cyclic ([[grp.sylow.order-pq]], since $3$ does not divide $5 - 1$), so it would contain an element of order $15$, and $A_5$ has none.
+  - *No Hall $\lbrace 2, 5 \rbrace$-subgroup (order $20$).* Suppose $H \le A_5$ has order $20$. The number of Sylow $5$-subgroups of $H$ divides $4$ and is $1$ modulo $5$ ([[grp.sylow.counting]]), so it is $1$, and the Sylow $5$-subgroup $P$ of $H$ is normal in $H$: $H \le N_{A_5}(P)$. But $A_5$ has $24/4 = 6$ subgroups of order $5$, all conjugate, so $|N_{A_5}(P)| = 60/6 = 10 < 20$. So there is no such $H$.
+  - *The Sylow subgroups.* Five of order $4$, ten of order $3$, six of order $5$, each family conjugate, as Sylow's theorems require of every finite group.
+
+  So $A_5$ has a $5$-complement (a copy of $A_4$) and no $2$-complement or $3$-complement. All three facts are in [[grp.zoo.a5-missing-subgroup-orders]] and [[grp.zoo.a5-subgroups]]; here they are read as statements about Hall subgroups.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 372
+  last: 383
+references:
+- grp.actions.stabilisers-conjugate
+- grp.sylow.counting
+- grp.sylow.order-pq
+- grp.zoo.a5-classes
+- grp.zoo.a5-missing-subgroup-orders
+- grp.zoo.a5-subgroups

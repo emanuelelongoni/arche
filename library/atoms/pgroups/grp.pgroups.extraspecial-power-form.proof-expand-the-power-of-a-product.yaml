@@ -1,0 +1,55 @@
+id: grp.pgroups.extraspecial-power-form.proof-expand-the-power-of-a-product
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on the $p$-th power map.**
+
+  *Idea.* In a group with central commutators $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$. For odd $p$ the last factor is trivial; for $p = 2$ it is $[y, x]$. For $p = 2$ the zeros of $q$ are counted by the sum of $(-1)^{q(v)}$, which is a product over the planes of a symplectic basis.
+
+  *$q$ is well defined.* $x^p \in Z$ for every $x$, so $x^p = z^k$ for one $k \in \mathbb{F}_p$. If $c \in Z$ then $(xc)^p = x^p c^p = x^p$, because $c$ is central and $c^p = e$. So $k$ depends only on $\bar x$.
+
+  *Parts 1 and 2.* By part 4 of [[grp.pgroups.class-two-identities]], $(xy)^p = x^p\, y^p\, [y, x]^{p(p-1)/2}$. If $p$ is odd, $p$ divides $p(p-1)/2$ and $[y, x]^p = e$, so $(xy)^p = x^p y^p$ and $q(\bar x + \bar y) = q(\bar x) + q(\bar y)$; an additive map $V \to \mathbb{F}_p$ is linear. If $p = 2$, the exponent is $1$ and $[y, x] = z^{f(\bar y, \bar x)} = z^{-f(\bar x, \bar y)} = z^{f(\bar x, \bar y)}$, since $-1 = 1$ in $\mathbb{F}_2$. So $q(\bar x + \bar y) = q(\bar x) + q(\bar y) + f(\bar x, \bar y)$.
+
+  *Part 3.* $x^p = e$ exactly when $q(\bar x) = 0$, and each $v \in V$ is $\bar x$ for exactly $p$ elements $x$.
+
+  *Part 4, $p$ odd.* By definition of the data, $q(\bar x_i) = \varepsilon_i$ and $q(\bar y_i) = \delta_i$; these vectors form a basis of $V$ and $q$ is linear. So $q = 0$ exactly when all the data are $0$. If $q = 0$, every $x$ has $x^p = e$, and $G$, which is not trivial, has exponent $p$. If $q \ne 0$, it is a surjective linear map $V \to \mathbb{F}_p$, its kernel has $p^{2n-1}$ elements, and by part 3 exactly $p^{2n}$ elements of $G$ satisfy $x^p = e$; they form the kernel of the homomorphism $x \mapsto x^p$ from $G$ to $Z$ ([[grp.pgroups.p-th-power-map-class-two]]), a subgroup of index $p$. Some $x$ has $x^p \ne e$, and $x^{p^2} = (x^p)^p = e$ for all $x$ as $x^p \in Z$; so the exponent is $p^2$.
+
+  *Part 4, $p = 2$.* Let $P_i$ be the plane spanned by $\bar x_i, \bar y_i$, so that $V = P_1 \oplus \cdots \oplus P_n$ and $f(u, u') = 0$ for $u \in P_i$, $u' \in P_j$, $i \ne j$. By part 2, applied $n - 1$ times, $q(u_1 + \cdots + u_n) = q(u_1) + \cdots + q(u_n)$ for $u_i \in P_i$: at each step $f(u_1 + \cdots + u_{k-1}, u_k) = 0$. On $P_i$ the four values are $q(0) = 0$, $q(\bar x_i) = \varepsilon_i$, $q(\bar y_i) = \delta_i$ and $q(\bar x_i + \bar y_i) = \varepsilon_i + \delta_i + 1$. Put
+
+  $$d_i = \sum_{u \in P_i} (-1)^{q(u)} = 1 + (-1)^{\varepsilon_i} + (-1)^{\delta_i} - (-1)^{\varepsilon_i + \delta_i} .$$
+
+  For $(\varepsilon_i, \delta_i) = (0,0), (1,0), (0,1), (1,1)$ this is $1 + 1 + 1 - 1 = 2$, $\ 1 - 1 + 1 + 1 = 2$, $\ 1 + 1 - 1 + 1 = 2$, $\ 1 - 1 - 1 - 1 = -2$. So $d_i = 2\,(-1)^{\varepsilon_i \delta_i}$. Let $N_0$ and $N_1$ be the numbers of $v \in V$ with $q(v) = 0$ and with $q(v) = 1$. Then
+
+  $$N_0 - N_1 = \sum_{v \in V} (-1)^{q(v)} = \sum_{u_1 \in P_1} \cdots \sum_{u_n \in P_n} (-1)^{q(u_1)} \cdots (-1)^{q(u_n)} = d_1 d_2 \cdots d_n = 2^n (-1)^s ,$$
+
+  and $N_0 + N_1 = |V| = 4^n$. So $N_0 = \tfrac12 (4^n + (-1)^s 2^n)$. By part 3 the number of $x$ with $x^2 = e$ is $2 N_0$, and one of these is $e$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 416
+  last: 441
+cited_uses:
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]],
+    [[grp.pgroups.extraspecial-symplectic-form]].'
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]],
+    [[grp.pgroups.extraspecial-symplectic-form]].'
+- atom: grp.pgroups.extraspecial-symplectic-form
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]],
+    [[grp.pgroups.extraspecial-symplectic-form]].'
+- atom: grp.pgroups.p-th-power-map-class-two
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]],
+    [[grp.pgroups.extraspecial-symplectic-form]].'
+legacy_target: grp.pgroups.extraspecial-power-form
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.extraspecial-central-product-decomposition
+- grp.pgroups.extraspecial-symplectic-form
+- grp.pgroups.p-th-power-map-class-two
+annotations:
+  uses_note:
+  - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]],
+    [[grp.pgroups.extraspecial-symplectic-form]].'
+  packaging:
+  - Direct.

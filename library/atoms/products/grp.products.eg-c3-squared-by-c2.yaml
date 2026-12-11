@@ -1,0 +1,23 @@
+id: grp.products.eg-c3-squared-by-c2
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example ($(C_3 \times C_3) \rtimes C_2$: three groups).** Write $N = \mathbb{F}_3^2$, so that $\operatorname{Aut}(N) = GL_2(\mathbb{F}_3)$ ([[grp.products.aut-of-elementary-abelian]]). A homomorphism $C_2 \to GL_2(\mathbb{F}_3)$ sends the generator to a matrix $A$ with $A^2 = I$. By part 1 of [[grp.products.unique-nontrivial-action-of-prime]] the non-trivial actions, up to equivalence, are the conjugacy classes of subgroups of order $2$, that is, of matrices of order $2$.
+
+  If $A^2 = I$ then $(A - I)(A + I) = 0$. For a vector $v$ put $v_+ = 2(v + Av)$ and $v_- = 2(v - Av)$ (here $2 = 2^{-1}$ in $\mathbb{F}_3$); then $v = v_+ + v_-$, $A v_+ = v_+$ and $A v_- = -v_-$. So the plane is the sum of the eigenspaces for $1$ and $-1$, which meet only in $0$, and $A$ is diagonal in a basis of eigenvectors: $A$ is conjugate to $I$, to $-I$ or to $\operatorname{diag}(1, -1)$, according to the dimensions of the two eigenspaces. These three are not conjugate to each other (conjugate matrices have eigenspaces of the same dimensions). So there are two classes of matrices of order $2$: the class of $-I$, with one member, and the class of $\operatorname{diag}(1, -1)$. The script counts $13$ matrices of order $2$ in $GL_2(\mathbb{F}_3)$, so the second class has $12$ members.
+
+  Three orbits, and $9$ and $2$ are coprime with $2$ prime: by [[grp.products.count-semidirect-products]] there are exactly three groups of the form $(C_3 \times C_3) \rtimes C_2$.
+
+  - $A = I$: $C_3 \times C_3 \times C_2 \cong C_3 \times C_6$, abelian.
+  - $A = -I$: the generator of $C_2$ inverts every element of $N$. This is the generalised dihedral group of $C_3 \times C_3$ ([[grp.products.generalised-dihedral]]): all $9$ elements outside $\widehat{N}$ are involutions, and the centre is trivial.
+  - $A = \operatorname{diag}(1, -1)$: the first coordinate is fixed and the second inverted. The group is $C_3 \times (C_3 \rtimes_{-1} C_2) \cong C_3 \times S_3$, with centre of order $3$ and $3$ involutions.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 458
+  last: 468
+references:
+- grp.products.aut-of-elementary-abelian
+- grp.products.count-semidirect-products
+- grp.products.generalised-dihedral
+- grp.products.unique-nontrivial-action-of-prime

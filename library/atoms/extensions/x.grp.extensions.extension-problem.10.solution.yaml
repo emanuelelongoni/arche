@@ -1,0 +1,28 @@
+id: x.grp.extensions.extension-problem.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $N = C_2$ and the extension $\lbrace 0, 2 \rbrace \to \mathbb{Z}/4 \to \mathbb{Z}/2$. $N$ cannot be trivial.
+
+  $\operatorname{Aut}(C_2)$ is trivial, since an automorphism must fix the only non-identity element, so every automorphism of $C_2$ is inner. The middle group $C_4$ has an element of order $4$, and $C_2 \times C_2$ has none. If $N$ is trivial, $\pi$ is an isomorphism and the middle group is $C_2 \cong N \times C_2$; so $C_2$ is the least possible $N$.
+
+  $C_2$ has non-trivial centre, and that is essential: when $Z(N)$ is trivial and every automorphism is inner, every extension is a direct product (Exercise 16).
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 620
+  last: 637
+solves: x.grp.extensions.extension-problem.10
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]].'
+references:
+- grp.extensions.eg-extensions-of-c2-by-c2
+- grp.extensions.false-every-extension-splits
+- tech.look-at-the-smallest-case
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]].'
+  related_uses:
+  - '[[grp.extensions.eg-extensions-of-c2-by-c2]]; [[grp.extensions.false-every-extension-splits]] uses
+    the same extension.'

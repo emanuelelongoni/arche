@@ -1,0 +1,41 @@
+id: x.grp.pgroups.order-p-cubed.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) The automorphisms of $C_{p^2} = \langle x \rangle$ are the maps $x \mapsto x^r$ with $r$ prime to $p$, and composing them multiplies the exponents modulo $p^2$ ([[grp.homs.aut-of-cyclic]]). So the automorphisms of order $p$ correspond to the $r \not\equiv 1 \pmod{p^2}$ with $r^p \equiv 1 \pmod{p^2}$. If $r^p \equiv 1 \pmod{p^2}$ then also modulo $p$, and $r^p \equiv r \pmod p$ by Fermat's theorem ([[grp.cosets.fermat-euler]]), so $r \equiv 1 \pmod p$: $r = 1 + kp$ with $0 \le k < p$, and $k \ne 0$. Conversely, by the binomial theorem $(1 + kp)^p \equiv 1 + p \cdot kp \equiv 1 \pmod{p^2}$, since every later term contains $p^2$; and $1 + kp \not\equiv 1$ for $1 \le k \le p - 1$. So there are exactly $p - 1$.
+
+  (b) In $G_k$, with $x$ of order $p^2$ and $y$ of order $p$, let $m$ satisfy $1 \le m \le p - 1$ and $mk \equiv 1 \pmod p$, and put $y' = y^m$. It has order $p$, since $p \nmid m$. Conjugation by $y'$ is conjugation by $y$ done $m$ times, so
+
+  $$y' x y'^{-1} = x^{(1 + kp)^m} = x^{1 + mkp} = x^{1 + p} ,$$
+
+  using $(1 + kp)^m \equiv 1 + mkp \pmod{p^2}$ (binomial theorem again) and $mkp \equiv p \pmod{p^2}$. By [[grp.pgroups.c-p-squared-by-c-p-recognition]], $G_k \cong G_1$ for every $k$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 647
+  last: 668
+solves: x.grp.pgroups.order-p-cubed.06
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]], for both congruences; [[tech.change-the-presentation]],
+    replacing the generator $y$ by $y'' = y^m$, which generates the same subgroup.'
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]], for both congruences; [[tech.change-the-presentation]],
+    replacing the generator $y$ by $y'' = y^m$, which generates the same subgroup.'
+references:
+- grp.cosets.fermat-euler
+- grp.homs.aut-of-cyclic
+- grp.pgroups.c-p-squared-by-c-p-recognition
+- grp.pgroups.false-p-minus-1-modular-groups
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.sylow.order-pq
+- tech.change-the-presentation
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]], for both congruences; [[tech.change-the-presentation]],
+    replacing the generator $y$ by $y'' = y^m$, which generates the same subgroup.'
+  related_uses:
+  - Proof A of [[grp.pgroups.non-abelian-order-p-cubed-odd]], which makes the same change of generator;
+    [[grp.pgroups.false-p-minus-1-modular-groups]]; [[grp.sylow.order-pq]], where the non-abelian group
+    of order $pq$ is unique for the same reason.

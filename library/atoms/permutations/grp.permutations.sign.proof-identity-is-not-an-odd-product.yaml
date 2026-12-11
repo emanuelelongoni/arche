@@ -1,0 +1,51 @@
+id: grp.permutations.sign.proof-identity-is-not-an-odd-product
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the parity theorem: rewrite the factors until the identity visibly moves a point.**
+
+  *Idea.* Take a point $a$ of the first factor. Rewrite neighbouring pairs of factors, keeping the product and the number of factors, so that the last factor containing $a$ moves one place to the left at each step. Either two neighbouring factors cancel, which leaves a shorter odd product equal to $e$, or in the end $a$ occurs only in the first factor, and then the product moves $a$.
+
+  This proves part 1; the lemma [[grp.permutations.parity-reduces-to-the-identity]] gives parts 2 and 3 and the sign.
+
+  For odd $m \ge 1$ let $P(m)$ be the statement: no product of $m$ transpositions in $S_n$ is the identity. We prove $P(m)$ for every odd $m$ by strong induction on $m$.
+
+  *Base.* A single transposition $(a\,b)$ sends $a$ to $b \ne a$, so it is not $e$. That is $P(1)$.
+
+  *Step.* Let $m \ge 3$ be odd, assume $P(m')$ for every odd $m' < m$, and suppose for a contradiction that $e = \tau_1 \tau_2 \cdots \tau_m$ with every $\tau_j$ a transposition. Let $a$ be one of the two points of $\tau_1$. Call the largest $k$ such that $\tau_k$ contains $a$ the *position* of $a$; it exists because $\tau_1$ contains $a$.
+
+  *If the position of $a$ is $1$.* Then $\tau_1 = (a\,b)$ for some $b \ne a$, and no other factor contains $a$. Reading the product from the right, $\tau_m, \dots, \tau_2$ each fix $a$ and then $\tau_1$ sends $a$ to $b$. So the product sends $a$ to $b \ne a$ and is not $e$: a contradiction.
+
+  *If the position of $a$ is $k \ge 2$.* Write $\tau_k = (a\,x)$. The factor $\tau_{k-1}$ contains both $a$ and $x$, or neither, or $x$ and not $a$, or $a$ and not $x$. These are the four cases.
+
+  1. $\tau_{k-1} = (a\,x)$. Then $\tau_{k-1}\tau_k = e$. Deleting these two factors writes $e$ as a product of $m - 2$ transpositions, and $m - 2$ is odd and at least $1$. That contradicts $P(m - 2)$.
+  2. $\tau_{k-1} = (u\,v)$ with $u, v$ both different from $a$ and $x$. Disjoint permutations commute ([[grp.permutations.disjoint-permutations-commute]]), so $(u\,v)(a\,x) = (a\,x)(u\,v)$. Replace the pair $\tau_{k-1}\tau_k$ by $(a\,x)(u\,v)$.
+  3. $\tau_{k-1} = (x\,u)$ with $u \ne a$. Then $(x\,u)(a\,x) = (a\,u)(u\,x)$. Both sides are the $3$-cycle $(a\,u\,x)$. On the left, reading from the right: $a \mapsto x \mapsto u$, $u \mapsto u \mapsto x$, $x \mapsto a \mapsto a$. On the right: $a \mapsto a \mapsto u$, $u \mapsto x \mapsto x$, $x \mapsto u \mapsto a$. Every other point is fixed by all four transpositions. Replace the pair by $(a\,u)(u\,x)$.
+  4. $\tau_{k-1} = (a\,u)$ with $u \ne x$. Then $(a\,u)(a\,x) = (a\,x)(x\,u)$. Both sides are the $3$-cycle $(a\,x\,u)$. On the left: $a \mapsto x \mapsto x$, $x \mapsto a \mapsto u$, $u \mapsto u \mapsto a$. On the right: $a \mapsto a \mapsto x$, $x \mapsto u \mapsto u$, $u \mapsto x \mapsto a$. Replace the pair by $(a\,x)(x\,u)$.
+
+  In cases 2, 3 and 4 the new product is still $e$ and still has $m$ factors, because only two neighbouring factors were replaced by two factors with the same product. The new factor in place $k - 1$ contains $a$; the new factor in place $k$, which is $(u\,v)$, $(u\,x)$ or $(x\,u)$, does not; and the factors after place $k$ are unchanged and do not contain $a$. So the position of $a$ is now $k - 1$. The first factor still contains $a$: it is unchanged if $k - 1 \ge 2$, and it is the new factor in place $k - 1$ if $k - 1 = 1$.
+
+  Repeat. Each repetition lowers the position of $a$ by one, so after at most $k - 1$ repetitions either case 1 occurs, contradicting $P(m-2)$, or the position of $a$ is $1$, which was shown impossible. Either way the assumption $e = \tau_1 \cdots \tau_m$ fails. So $P(m)$ holds. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 207
+  last: 235
+cited_uses:
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]];
+    otherwise only the rule for multiplying permutations.'
+- atom: grp.permutations.parity-reduces-to-the-identity
+  citation: '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]];
+    otherwise only the rule for multiplying permutations.'
+legacy_target: grp.permutations.sign
+references:
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.parity-reduces-to-the-identity
+annotations:
+  uses_note:
+  - '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]];
+    otherwise only the rule for multiplying permutations.'
+  packaging:
+  - Strong induction on the odd number of factors; inside the step, a contradiction reached by a descent
+    on the position of $a$.

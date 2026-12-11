@@ -1,0 +1,22 @@
+id: grp.linear.general-linear-group
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition and proposition (the general linear group).** Let $n \ge 1$ and let $M_n(F)$ be the set of $n \times n$ matrices with entries in $F$. A matrix $A \in M_n(F)$ is *invertible* if there is $B \in M_n(F)$ with $AB = BA = I$; then $B$ is unique and is written $A^{-1}$. The *general linear group* is
+
+  $$GL_n(F) = \lbrace A \in M_n(F) : A \text{ is invertible} \rbrace ,$$
+
+  with matrix multiplication as its operation. It is a group, with identity $I$.
+
+  The same set has two other descriptions, and their agreement is a fact of linear algebra:
+
+  1. *By the determinant.* $A$ is invertible exactly when $\det A \ne 0$.
+  2. *As linear maps.* Sending $A$ to the map $v \mapsto Av$ is a bijection from $M_n(F)$ to the set of linear maps $F^n \to F^n$, under which a product of matrices goes to the composite of maps. It carries $GL_n(F)$ onto the set of invertible linear maps of $F^n$, so $GL_n(F)$ is the same group as the group of invertible linear maps of $F^n$ under composition.
+
+  For $n = 1$ a matrix is a single entry and $GL_1(F) = F^\ast$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 122
+  last: 135
+references: []

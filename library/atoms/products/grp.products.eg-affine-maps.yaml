@@ -1,0 +1,23 @@
+id: grp.products.eg-affine-maps
+kind: example
+cluster: products
+status: draft
+body: '**Example (affine maps of a line).** Let $F$ be a field and $\operatorname{Aff}(F)$ the group of
+  maps $f_{a,b} : x \mapsto ax + b$ of $F$ with $a \ne 0$, under composition ([[grp.linear.affine-group]]).
+  Since $f_{a,b} \circ f_{c,d}(x) = a(cx + d) + b = ac\,x + (ad + b)$, the map $f_{a,b} \mapsto f_{a,0}$
+  is an idempotent endomorphism. Its kernel is the group $N$ of translations $x \mapsto x + b$, isomorphic
+  to $(F, +)$, and its image is the group $H$ of multiplications $x \mapsto ax$, isomorphic to $F^\ast$.
+  By the retraction criterion ([[grp.products.semidirect-by-retraction]]), $\operatorname{Aff}(F) = N
+  \rtimes H$, and $f_{a,0} \circ f_{1,b} \circ f_{a,0}^{-1}$ is $x \mapsto a(a^{-1}x + b) = x + ab$: the
+  multiplications act on the translations by multiplication. Relabelling $N$ as $F$ by $f_{1,b} \mapsto
+  b$ and $H$ as $F^\ast$ by $f_{a,0} \mapsto a$ ([[grp.products.semidirect-relabel-factors]]), $\operatorname{Aff}(F)
+  \cong F \rtimes F^\ast$ with $F^\ast$ acting on $F$ by multiplication; this family is [[grp.products.affine-group]].'
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 487
+  last: 489
+references:
+- grp.linear.affine-group
+- grp.products.affine-group
+- grp.products.semidirect-by-retraction
+- grp.products.semidirect-relabel-factors

@@ -1,0 +1,36 @@
+id: x.grp.order.well-defined-map.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Left: $\lbrace e, s \rbrace$, $\lbrace r, rs \rbrace$, $\lbrace r^2, r^2 s \rbrace$, $\lbrace r^3, r^3 s \rbrace$. Right: $\lbrace e, s \rbrace$, $\lbrace r, r^3 s \rbrace$, $\lbrace r^2, r^2 s \rbrace$, $\lbrace r^3, rs \rbrace$. (b) $16$. (c) Two: $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$. (d) For example $\lbrace e, rs, r^2, r^3 \rbrace$.
+
+  (a) The elements of $D_4$ are $r^i$ and $r^i s$ for $i = 0, 1, 2, 3$, and $s r = r^{-1} s = r^3 s$ (check on corners: both send $1 \mapsto 4$, $2 \mapsto 3$, $3 \mapsto 2$, $4 \mapsto 1$). The left coset of $r^i$ is $\lbrace r^i, r^i s \rbrace$. The right coset of $r^i$ is $\lbrace r^i, s r^i \rbrace = \lbrace r^i, r^{-i} s \rbrace$, which gives the list.
+
+  (b) A left transversal takes one of the $2$ elements of each of the $4$ left cosets, so there are $2^4 = 16$.
+
+  (c) A transversal has $4$ elements, so a transversal that is a subgroup has order $4$. The subgroups of order $4$ of $D_4$ are $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$ ([[grp.zoo.d4]]). The second contains both elements of $H$, so it is not a transversal. The first and third each contain one element of each left coset, as the list in (a) shows.
+
+  (d) $\lbrace e, rs, r^2, r^3 \rbrace$ takes one element from each left coset, but it contains both elements $r^3$ and $rs$ of the right coset $\lbrace r^3, rs \rbrace$.
+
+  A subgroup $T$ that is a left transversal is also a right transversal, whatever the index. Every element of $G$ lies in some $tH$ with $t \in T$, so $G = TH$; taking inverses, $G = G^{-1} = H^{-1}T^{-1} = HT$, so every right coset is $Ht$ for some $t \in T$. And $T$ meets $H$ only in $e$, so $Ht = Ht'$, that is $t' t^{-1} \in H \cap T$, forces $t = t'$. So $T$ meets every right coset in exactly one element. Both answers to (c) are therefore right transversals too.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 710
+  last: 738
+solves: x.grp.order.well-defined-map.11
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.extensions.transfer
+- grp.products.complement
+- grp.zoo.d4
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - 'In general a subgroup $H$ of finite index has $|H|^{[G : H]}$ left transversals when $H$ is finite.
+    A transversal that is a subgroup is a complement ([[grp.products.complement]]); here $D_4$ is the
+    semidirect product of $\langle r \rangle$ by $H$. Transversals are used to compute the transfer ([[grp.extensions.transfer]]).'

@@ -1,0 +1,37 @@
+id: x.tech.compute-with-central-commutators.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $G$ is a central extension with abelian quotient, so all commutators lie in $A$ and are central; the question is whether an $n$-th power map is a homomorphism. This is the move's home ground, and the parity of $n$ will matter.
+
+  $G/A$ is abelian, so $G' \le A \le Z(G)$ ([[grp.solvable.abelian-quotient-criterion]]). $G/A$ has exponent $n$, so $x^n \in A$ for every $x$. Write $[y, x] = yxy^{-1}x^{-1}$. As $[y, x]$ commutes with $y$ and $x$, $[y, x]^n = [y^n, x]$ ([[grp.solvable.central-commutator-powers]]), and this is $e$, since $y^n$ is central. By the collection formula for a central commutator ([[grp.solvable.power-of-product-with-central-commutator]]),
+
+  $$(xy)^n = x^n\, y^n\, [y, x]^{n(n-1)/2} = x^n y^n \big([y, x]^n\big)^{(n-1)/2} = x^n y^n ,$$
+
+  where $(n-1)/2$ is an integer because $n$ is odd. So $x \mapsto x^n$ is a homomorphism, with values in $A$.
+
+  For $n = 2$ it fails: let $D_4 = \langle r, s \rangle$ be the dihedral group of order $8$, with $r$ a rotation of order $4$ and $s$ a reflection. Then $D_4$ with $A = Z(D_4) = \lbrace e, r^2 \rbrace$ has $D_4/A \cong C_2 \times C_2$ ([[grp.zoo.d4-quotient-by-centre]]), and $(rs)^2 = e \ne r^2 = r^2 s^2$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 423
+  last: 444
+solves: x.tech.compute-with-central-commutators.08
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.power-map-in-class-two
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- grp.zoo.d4-quotient-by-centre
+- tech.compute-with-central-commutators
+- tech.compute-with-central-commutators.eg-power-map-into-the-centre
+- tech.compute-with-central-commutators.false-squaring-in-class-two
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[tech.compute-with-central-commutators.eg-power-map-into-the-centre]]; [[grp.nilpotent.power-map-in-class-two]];
+    [[tech.compute-with-central-commutators.false-squaring-in-class-two]].'

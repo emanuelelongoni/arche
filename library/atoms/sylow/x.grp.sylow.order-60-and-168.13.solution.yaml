@@ -1,0 +1,37 @@
+id: x.grp.sylow.order-60-and-168.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $A = (1\,2\,4\,3\,6\,7\,5)$, $B = (2\,4\,6)(3\,5\,7)$. (b) Both are $(1\,4\,6\,5\,2\,3\,7)$. (c) $21$; not abelian.
+
+  (a) The columns give $Ae_1 = e_2$, $Ae_2 = e_3$, $Ae_3 = e_1 + e_2$, so $1 \mapsto 2 \mapsto 4 \mapsto 3$; then $A(e_1 + e_2) = e_2 + e_3$, so $3 \mapsto 6$; $A(e_2 + e_3) = e_1 + e_2 + e_3$, so $6 \mapsto 7$; $A(e_1 + e_2 + e_3) = e_1 + e_3$, so $7 \mapsto 5$; and $A(e_1 + e_3) = e_1$, so $5 \mapsto 1$. For $B$: $Be_1 = e_1$, $Be_2 = e_3$, $Be_3 = e_2 + e_3$, so $1$ is fixed and $2 \mapsto 4 \mapsto 6$; $B(e_2 + e_3) = e_2$ closes the cycle $(2\,4\,6)$; and $3 = e_1 + e_2 \mapsto e_1 + e_3 = 5$, $5 \mapsto e_1 + e_2 + e_3 = 7$, $7 \mapsto e_1 + e_2 = 3$.
+
+  (b) $BAB^{-1}$ is obtained by applying $B$ to each entry of the cycle of $A$: $(B1\; B2\; B4\; B3\; B6\; B7\; B5) = (1\,4\,6\,5\,2\,3\,7)$. And $A^2$ sends each entry of the cycle of $A$ two places on: $1 \mapsto 4 \mapsto 6 \mapsto 5 \mapsto 2 \mapsto 3 \mapsto 7 \mapsto 1$. They agree.
+
+  (c) $B$ normalises $\langle A \rangle$, by (b), so $\langle A \rangle \langle B \rangle$ is a subgroup; $\langle A \rangle \cap \langle B \rangle = \lbrace e \rbrace$ since the orders $7$ and $3$ are coprime, so it has order $21$ ([[grp.cosets.product-formula]]) and contains $A$ and $B$; so $\langle A, B \rangle = \langle A \rangle \langle B \rangle$ has order $21$. It is not abelian, since $BAB^{-1} = A^2 \ne A$. Since $GL_3(\mathbb{F}_2)$ is simple of order $168$, the normaliser of $\langle A \rangle$ has order $21$ ([[grp.sylow.simple-168-first-facts]]), so it is $\langle A, B \rangle$.
+
+  There is a reason behind the choice: identify $\mathbb{F}_2^3$ with the field $\mathbb{F}_8 = \mathbb{F}_2[\alpha]$, $\alpha^3 = \alpha + 1$, sending $e_1, e_2, e_3$ to $1, \alpha, \alpha^2$. Then $A$ is multiplication by $\alpha$ and $B$ is the squaring map $x \mapsto x^2$, which is additive over $\mathbb{F}_2$; and $B A B^{-1}$ sends $x$ to $(\alpha \sqrt{x})^2 = \alpha^2 x$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 676
+  last: 705
+solves: x.grp.sylow.order-60-and-168.13
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.cosets.product-formula
+- grp.sylow.eg-a5
+- grp.sylow.pair-order-15-and-order-21
+- grp.sylow.simple-168-first-facts
+- tech.conjugate-by-relabelling
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - Conjugating a cycle by relabelling its entries is used in Case 2 of the opening pair and in [[grp.sylow.eg-a5]];
+    the non-abelian group of order $21$ as affine maps modulo $7$ is in [[grp.sylow.pair-order-15-and-order-21]].

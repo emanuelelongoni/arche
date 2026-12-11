@@ -1,0 +1,32 @@
+id: x.grp.series.groups-with-operators.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) In an abelian group $(xy)^n = x^n y^n$, so each $x \mapsto x^n$ is an endomorphism and $A$ is a $\mathbb{Z}$-group. A subgroup contains all powers of its elements, so every subgroup is a $\mathbb{Z}$-subgroup. A homomorphism $f$ satisfies $f(x^n) = f(x)^n$ for every integer $n$ (for $n \ge 0$ by induction on $n$, and for $n < 0$ because $f$ preserves inverses), so every homomorphism is a $\mathbb{Z}$-homomorphism. So for abelian groups, $\mathbb{Z}$-modules and groups with no operators are the same thing.
+
+  (b) In $S_3$, squaring is not an endomorphism ([[grp.series.eg-maps-that-are-not-operators]]): $(1\,2)^2 (1\,3)^2 = e$ but $\big((1\,2)(1\,3)\big)^2 = (1\,3\,2)^2 = (1\,2\,3)$. So the integers do not act on $S_3$ as operators by powers.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 609
+  last: 629
+solves: x.grp.series.groups-with-operators.07
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]] (part (b) drops "abelian" and finds the step, $(xy)^n = x^n y^n$,
+    that needed it).'
+references:
+- grp.abelian.rank-well-defined
+- grp.series.eg-maps-that-are-not-operators
+- grp.series.false-every-subgroup-is-admissible
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]] (part (b) drops "abelian" and finds the step, $(xy)^n = x^n y^n$, that
+    needed it).'
+  related_uses:
+  - Dropping a hypothesis to find the step that needs it is how the false statements of this lesson were
+    found, for instance [[grp.series.false-every-subgroup-is-admissible]]; finitely generated abelian
+    groups are treated as $\mathbb{Z}$-modules in [[grp.abelian.rank-well-defined]].

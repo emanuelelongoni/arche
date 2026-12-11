@@ -1,0 +1,31 @@
+id: x.grp.classification.simple-groups-up-to-200.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step 5.
+
+  Distinct subgroups of *prime* order meet only in $e$, because a common element other than $e$ generates each of them. Subgroups of order $8$ can share elements, and the reason given in step 5 proves nothing: an element may lie in many subgroups of the same order. A group of order $56$ shows it. In $D_{28}$, with a rotation $r$ of order $28$ and a reflection $s$, the Sylow $2$-subgroups are the seven subgroups $\langle r^7, r^i s \rangle$ for $i = 0, 1, \dots, 6$, each of order $8$, and any two of them meet in $\langle r^7 \rangle = \lbrace e, r^7, r^{14}, r^{21} \rbrace$, of order $4$.
+
+  *Repair.* Keep steps 1 to 4 and replace steps 5 to 7 by: the $56 - 48 = 8$ elements whose order is not $7$ include every element of every Sylow $2$-subgroup, since those have orders $1, 2, 4$ or $8$. A Sylow $2$-subgroup has $8$ elements, so it is exactly this set of $8$. Then there is only one Sylow $2$-subgroup, against step 4.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 385
+  last: 410
+solves: x.grp.classification.simple-groups-up-to-200.02
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]].'
+references:
+- grp.classification.no-simple-of-order-180.proof-sylow-3-intersection
+- grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
+- grp.sylow.order-p2q.proof-count-elements
+- tech.count-elements-until-no-room
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The same count removes order $105$ and order $132$ in [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]]
+    and drives [[grp.sylow.order-p2q.proof-count-elements]], and the case $n_5 = 36$ of [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]],
+    where the count is used to show that two Sylow $3$-subgroups, of order $9$, must meet in more than
+    $e$.

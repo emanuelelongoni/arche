@@ -1,0 +1,25 @@
+id: grp.classification.eg-plan-run-on-order-6
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the method as a tree, for orders 4 and 6).** Here are the branches of the method for the two composite orders, with the reason each one ends where it does.
+
+  | Order | Largest order $m$ | What follows | End of the branch |
+  |---|---|---|---|
+  | $4$ | $4$ | the element generates everything | $C_4$ |
+  | $4$ | $2$ | every square is $e$, so the group is abelian | $V_4$ |
+  | $6$ | $6$ | the element generates everything | $C_6$ |
+  | $6$ | $2$ | the order would be a power of $2$ | impossible |
+  | $6$ | $3$, and $t = 1$ | $b$ is an involution commuting with $a$, so $ab$ has order $6 > m$ | impossible |
+  | $6$ | $3$, and $t = 2$ | $b^2 = e$ and $b a b^{-1} = a^{-1}$ fix the table | $S_3$ |
+
+  Two features are worth seeing. First, every leaf is either a contradiction or a set of relations that fixes the table; no leaf is left open. Second, the branch in which $b$ commutes with $a$ ends in a contradiction, not in a new group: the abelian group it would give, $C_6$, has already appeared in the branch $m = 6$. The parameter $m$ sorts each group into exactly one branch.
+
+  The same method at order $8$ produces more branches: when $m = 4$, the condition $t^2 \equiv 1 \pmod 4$ allows $t = 1$ and $t = 3$, and $b^2$ may be any of several elements of $\langle a \rangle$, so that branch splits further. The lesson on groups of order 8 follows those branches to their ends ([[grp.classification.order-8]]).
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 310
+  last: 325
+references:
+- grp.classification.order-8

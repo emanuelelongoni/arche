@@ -1,0 +1,34 @@
+id: grp.products.semidirect-finite-criterion.proof-count-the-product-set
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the finite criterion: count the product set.**
+
+  *Idea.* The product formula $|NH| = |N|\,|H| / |N \cap H|$ ties the three conditions together.
+
+  By the product formula ([[grp.cosets.product-formula]]), $|NH| \cdot |N \cap H| = |N| \cdot |H|$.
+
+  - (a) and (c) give $|NH| = |N|\,|H| = |G|$. The set $NH$ lies in $G$ and has as many elements, so $NH = G$, which is (b).
+  - (b) and (c) give $|G| \cdot |N \cap H| = |G|$, so $|N \cap H| = 1$, which is (a).
+  - (a) and (b) give $|G| = |NH| = |N|\,|H|$, which is (c).
+
+  When (a) and (b) hold and $N$ is normal, $G = N \rtimes H$ by definition. If $|N|$ and $|H|$ are coprime, the order of the subgroup $N \cap H$ divides both by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $1$. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 347
+  last: 362
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+legacy_target: grp.products.semidirect-finite-criterion
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; three cases.

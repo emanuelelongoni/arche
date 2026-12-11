@@ -1,0 +1,35 @@
+id: x.grp.homs.kernels-and-projections.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** True.
+
+  *Proof.* Since $\ker f \subseteq A$, [[grp.homs.image-preimage-formulas]] gives $A = f^{-1}(f(A))$. So $A$ is the preimage of the normal subgroup $f(A)$ of $H$, and is normal by [[grp.homs.preimage-of-subgroup]].
+
+  The same argument works if $f(A)$ is only normal in $\operatorname{im} f$: apply it to $f$ regarded as a homomorphism from $G$ onto $\operatorname{im} f$, which has the same kernel and the same value on $A$.
+
+  *The hypothesis cannot be dropped.* For the sign $S_3 \to \lbrace 1, -1 \rbrace$ and $A = \lbrace e, (1\,2) \rbrace$, the image $\lbrace 1, -1 \rbrace$ is normal, the kernel $A_3$ is not inside $A$, and $A$ is not normal ([[grp.homs.false-normal-image-means-normal]]).
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 587
+  last: 606
+solves: x.grp.homs.kernels-and-projections.10
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]].'
+references:
+- grp.homs.correspondence
+- grp.homs.false-normal-image-means-normal
+- grp.homs.false-normal-preimage-means-normal
+- grp.homs.image-preimage-formulas
+- grp.homs.preimage-of-subgroup
+- tech.ask-for-the-converse
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]].'
+  related_uses:
+  - The statement is one half of the fact that the projection $G \to G/N$ matches the normal subgroups
+    of $G$ containing $N$ with the normal subgroups of $G/N$, part of [[grp.homs.correspondence]]. Asking
+    for the converse and finding the extra hypothesis that rescues it is also how [[grp.homs.false-normal-preimage-means-normal]]
+    is repaired, there by surjectivity.

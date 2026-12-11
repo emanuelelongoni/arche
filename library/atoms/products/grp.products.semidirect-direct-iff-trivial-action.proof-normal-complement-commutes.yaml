@@ -1,0 +1,44 @@
+id: grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on direct products: a normal complement commutes.**
+
+  *Idea.* If $\widehat{H}$ is normal, then $\widehat{N}$ and $\widehat{H}$ are two normal subgroups meeting only in the identity, so they commute; and inside $G$ the action of $h$ is conjugation by $(e, h)$, which is then the identity.
+
+  *(1) ⇔ (2).* The direct product multiplies to $(n_1 n_2, h_1 h_2)$ and the semidirect product to $(n_1 \varphi_{h_1}(n_2), h_1 h_2)$. These agree for all pairs exactly when $\varphi_{h_1}(n_2) = n_2$ for all $h_1 \in H$ and $n_2 \in N$, which is (1). When they agree for all pairs, the identity map is a homomorphism, and a bijective one; when they disagree for some pair, it is not a homomorphism.
+
+  *(1) ⇒ (4).* $(e, h)(n, e) = (\varphi_h(n), h) = (n, h)$ and $(n, e)(e, h) = (n, h)$.
+
+  *(4) ⇒ (3).* Every $g \in G$ is $(n, e)(e, h)$ by part 3 of [[grp.products.semidirect-structure]]. Conjugation by $(e, h)$ maps the subgroup $\widehat{H}$ onto itself, and conjugation by $(n, e)$ fixes every element of $\widehat{H}$ by (4). So $g \widehat{H} g^{-1} = \widehat{H}$.
+
+  *(3) ⇒ (4).* $\widehat{N}$ is normal by part 1 of [[grp.products.semidirect-structure]], $\widehat{H}$ is normal by (3), and $\widehat{N} \cap \widehat{H}$ is trivial by part 3. Two normal subgroups meeting only in the identity commute elementwise ([[grp.products.normal-trivial-intersection-commute]]).
+
+  *(4) ⇒ (1).* By (4), $(e, h)(n, e)(e, h)^{-1} = (n, e)$, and by part 5 of [[grp.products.semidirect-structure]] the left side is $(\varphi_h(n), e)$. So $\varphi_h(n) = n$ for all $n$ and $h$.
+
+  The last sentence of the theorem is (2): with the trivial action the two multiplications on the set $N \times H$ are the same. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 388
+  last: 407
+cited_uses:
+- atom: grp.products.direct-product
+  citation: '[[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.products.direct-product]].'
+legacy_target: grp.products.semidirect-direct-iff-trivial-action
+references:
+- grp.products.direct-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
+  packaging:
+  - A cycle of implications, with (1) ⇔ (2) separately.

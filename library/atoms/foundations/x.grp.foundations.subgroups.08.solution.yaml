@@ -1,0 +1,31 @@
+id: x.grp.foundations.subgroups.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: '**Answer.** Step 1. It assumes that $S$ has an element. The empty set satisfies the hypothesis,
+  since there are no $a, b$ in it to test, and it is not a subgroup, since a group has an identity. Steps
+  2 to 5 are correct once some $a \in S$ is given: steps 2 to 4 are the proof of "4 implies 2" in [[grp.foundations.subgroup-tests]],
+  and step 5 is "2 implies 1". The claim becomes true when "$S$ is not empty" is added.'
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 756
+  last: 778
+solves: x.grp.foundations.subgroups.08
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$
+    removed, and the empty set shows that it is needed.'
+references:
+- grp.foundations.finite-subgroup-test
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.subgroup-tests
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$
+    removed, and the empty set shows that it is needed.'
+  related_uses:
+  - The same omission would break [[grp.foundations.finite-subgroup-test]], whose hypothesis includes
+    "non-empty", while the intersection in [[grp.foundations.intersection-of-subgroups]] contains $e$
+    even for the empty family, because membership asks whether an element lies in every member of the
+    family.

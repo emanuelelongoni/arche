@@ -1,0 +1,41 @@
+id: x.grp.order.equivalence-and-partition.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Writing R, S, T for the properties that hold and the set as $\varnothing$, $\lbrace 1 \rbrace$, $\lbrace 1, 2 \rbrace$ or $\lbrace 1, 2, 3 \rbrace$:
+
+  | Properties | Smallest size | A witness |
+  |---|---|---|
+  | R, S, T | 0 | the empty relation on $\varnothing$ |
+  | S, T only | 1 | the empty relation on $\lbrace 1 \rbrace$ |
+  | R, T only | 2 | $1 \sim 1$, $2 \sim 2$, $1 \sim 2$ |
+  | T only | 2 | $1 \sim 2$ alone |
+  | S only | 2 | $1 \sim 2$ and $2 \sim 1$ |
+  | R, S only | 3 | equality together with $1 \sim 2$, $2 \sim 1$, $2 \sim 3$, $3 \sim 2$ |
+  | R only | 3 | equality together with $1 \sim 2$, $2 \sim 3$ |
+  | none | 3 | $1 \sim 2$, $2 \sim 3$ |
+
+  So the empty set realises one combination, sets of size at most $1$ two, size at most $2$ five, and size at most $3$ all eight.
+
+  *Why the witnesses work.* "S only": $1 \sim 2$ and $2 \sim 1$ would force $1 \sim 1$ by transitivity, which is missing. "R only": $1 \sim 2 \sim 3$ without $1 \sim 3$, and $2 \sim 1$ missing. "None": $1 \not\sim 1$, $2 \not\sim 1$, and $1 \sim 2 \sim 3$ without $1 \sim 3$. The others are checked the same way.
+
+  *Why no smaller set.* The empty set has one relation, the empty one, which has all three properties because there is nothing to test; so every other combination needs at least one point. A one-element set has two relations: empty (S, T) and full (R, S, T); so the remaining six combinations need at least two points. On two points, a relation that fails transitivity must contain a chain $a \sim b \sim c$ without $a \sim c$; with two points the chain is $1 \sim 2 \sim 1$ or $2 \sim 1 \sim 2$ with $1 \not\sim 1$ or $2 \not\sim 2$, so it fails reflexivity and contains both $1 \sim 2$ and $2 \sim 1$, so it is symmetric. Hence on two points "not T" forces "S, not R": the combinations "R, S only", "R only" and "none" need three points.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 560
+  last: 590
+solves: x.grp.order.equivalence-and-partition.06
+techniques: []
+references:
+- grp.foundations.left-axioms-suffice
+- grp.order.false-symmetric-transitive-reflexive
+- grp.order.false-two-axioms-give-classes
+annotations:
+  technique_note:
+  - None from the registry. Witnesses are built one pair at a time, and the lower bounds come from listing
+    the few relations on small sets.
+  related_uses:
+  - Showing that axioms are independent by giving a model of all but one is the method behind [[grp.foundations.left-axioms-suffice]]
+    and its failures for mixed one-sided axioms. The false statements [[grp.order.false-symmetric-transitive-reflexive]]
+    and [[grp.order.false-two-axioms-give-classes]] use the rows "S, T only", "R, S only" and "R, T only".

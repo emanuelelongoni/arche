@@ -1,0 +1,41 @@
+id: x.grp.classification.orders-16-to-31-and-counting.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** E, D, A, G, B, F. Lines C and H do not belong.
+
+  E finds the normal subgroup $P$ ([[grp.sylow.counting]]): the divisors of $15$ are $1, 3, 5, 15$, and only $1$ is congruent to $1$ modulo $17$. D lets $G$ act on $P$ by conjugation; the image is a subgroup of $\mathrm{Aut}(P) \cong (\mathbb{Z}/17)^\times$, of order $16$ ([[grp.homs.aut-of-cyclic]]), and a quotient of $G$, so its order divides $\gcd(255, 16) = 1$. That gives A. G needs A: since $P \le Z(G)$, the map $gP \mapsto gZ(G)$ from $G/P$ onto $G/Z(G)$ is well defined, so $G/Z(G)$ is a quotient of $G/P$. B needs G: $G/P$ is cyclic by [[grp.classification.eg-order-15]], so its quotient $G/Z(G)$ is cyclic, and [[grp.cosets.quotient-by-centre-cyclic]] applies. F needs B, and finishes, with [[grp.actions.cauchy]] for the elements and [[grp.foundations.commuting-coprime-orders]] for the product.
+
+  Line C makes an invalid inference (its conclusion is true): $85 \equiv 1 \pmod 3$, so the count could be $85$ as far as the congruence goes; it is not needed anyway. Line H has no basis: the class equation does not single out the largest prime.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 690
+  last: 716
+solves: x.grp.classification.orders-16-to-31-and-counting.10
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.classification.cyclic-orders
+- grp.classification.eg-order-15
+- grp.cosets.quotient-by-centre-cyclic
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- grp.sylow.counting
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.narrow-the-sylow-count
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - The same three moves, with the largest prime factor in place of $17$, prove [[grp.sylow.order-pq]]
+    in the cyclic case; Proof B of [[grp.classification.cyclic-orders]] uses the action on a Sylow subgroup
+    of prime order in the same way.

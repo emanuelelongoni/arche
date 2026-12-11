@@ -1,0 +1,24 @@
+id: x.grp.products.crt.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong.
+
+  From "$2 \mid x$ and $4 \mid x$" one gets only that $\operatorname{lcm}(2, 4) = 4$ divides $x$, not $8$. The product of two divisors of $x$ divides $x$ when the divisors are coprime, and $2$ and $4$ are not. Concretely $\theta(4) = (0, 0)$, and the kernel is $\lbrace 0, 4 \rbrace$. Steps 1, 2, 4 and 5 are correct as reasoning; step 5 is never reached with a true premise. The conclusion is false: $1 \in \mathbb{Z}/8$ has order $8$, while every element of $\mathbb{Z}/2 \times \mathbb{Z}/4$ has order dividing $\operatorname{lcm}(2, 4) = 4$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 736
+  last: 757
+solves: x.grp.products.crt.10
+techniques: []
+references:
+- grp.products.crt.proof-kernel-and-counting
+- grp.products.false-crt-without-coprime
+annotations:
+  technique_note:
+  - None from the registry. The flaw is the confusion of "divisible by each" with "divisible by the product",
+    which is (E2) used without its hypothesis.
+  related_uses:
+  - '[[grp.products.false-crt-without-coprime]]; [[grp.products.crt.proof-kernel-and-counting]], where
+    the kernel is computed correctly as $\operatorname{lcm}(m, n)\mathbb{Z}$; Exercise 20.'

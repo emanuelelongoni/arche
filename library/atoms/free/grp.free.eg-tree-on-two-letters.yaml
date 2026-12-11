@@ -1,0 +1,17 @@
+id: grp.free.eg-tree-on-two-letters
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the tree on two letters, to radius $3$).** Let $X$ have two members $a, b$, so there are four letters. In the tree $T$, the empty word has four neighbours, $a$, $a^{-1}$, $b$ and $b^{-1}$. A reduced word $r \ne \epsilon$ ending in the letter $z$ has one shorter neighbour and three longer ones, $r y$ for the three letters $y \ne z^{-1}$. So the numbers of vertices at distance $0, 1, 2, 3$ from $\epsilon$ are $1, 4, 12, 36$, and the ball of radius $3$ has $53$ vertices. In general, with $n$ symbols the number of reduced words of length $k \ge 1$ is $2n (2n - 1)^{k-1}$: there are $2n$ choices for the first letter and $2n - 1$ for each later one, every letter except the inverse of the one before.
+
+  The word $w = a\, b\, b^{-1} b^{-1} a$ walks in $T$ through
+
+  $$\epsilon,\quad a,\quad a\, b,\quad a,\quad a\, b^{-1},\quad a\, b^{-1} a .$$
+
+  The third step goes back along the edge it just used; deleting $b\, b^{-1}$ from $w$ removes that step out and back, and leaves the walk $\epsilon, a, a\, b^{-1}, a\, b^{-1} a$ of the reduced word $a\, b^{-1} a = \rho(w)$, which moves away from $\epsilon$ at every step.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 422
+  last: 430
+references: []

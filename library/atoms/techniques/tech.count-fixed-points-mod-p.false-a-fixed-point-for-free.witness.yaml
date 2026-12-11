@@ -1,0 +1,16 @@
+id: tech.count-fixed-points-mod-p.false-a-fixed-point-for-free.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  The group $C_2 = \lbrace e, t \rbrace$ acting on itself by left multiplication: $t$ exchanges the two points, so no point is fixed, and $|X| = 2$ is a multiple of $2$. More generally, a non-trivial $p$-group acting on itself by left multiplication fixes nothing.
+
+  There is a degenerate witness as well: any $p$-group, the trivial group included, acting on the empty set. There $|X| = 0$ is a multiple of $p$, and there is no point to fix. Among actions on non-empty sets, the one on $C_2$ is as small as a witness can be: the trivial group fixes every point, and so does any group acting on a set of one point, so an action on a non-empty set without fixed points needs a group with more than one element and a set with at least two points.
+
+  *The step that breaks.* The congruence gives $|\operatorname{Fix}| \equiv 0 \pmod p$, and $0$ is a multiple of $p$. The conclusion "at least $p$" needs one fixed point known beforehand: $e$ under conjugation, the zero vector, the tuple $(e, \dots, e)$. Left multiplication has no such point, and the empty set has no point at all.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 192
+  last: 202
+refutes: tech.count-fixed-points-mod-p.false-a-fixed-point-for-free
+references: []

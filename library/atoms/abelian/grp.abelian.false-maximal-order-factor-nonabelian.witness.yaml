@@ -1,0 +1,18 @@
+id: grp.abelian.false-maximal-order-factor-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ ([[grp.zoo.q8]]) and $u = i$, of order $4$, the largest order in $Q_8$. A complement would have order $2$, but $-1$ is the only element of order $2$, and it lies in $\langle i \rangle$. So no subgroup at all, normal or not, meets $\langle i \rangle$ only in $1$ and has order $2$.
+
+  A second witness shows a different failure. In $D_4$ ([[grp.zoo.d4]]), the symmetries of a square with corners $1, 2, 3, 4$, let $r = (1\,2\,3\,4)$, of the largest order $4$, and $s = (2\,4)$. Then $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$ and $\langle r \rangle \langle s \rangle = D_4$, so a complement exists as a subgroup; but $r s r^{-1} = (1\,3) \notin \langle s \rangle$, so $\langle s \rangle$ is not normal and $D_4$ is not $\langle r \rangle \times \langle s \rangle$. No complement is normal: a normal subgroup of order $2$ consists of $e$ and an element fixed by every conjugation, that is, a central element, and the centre of $D_4$ is $\lbrace e, r^2 \rbrace \subseteq \langle r \rangle$.
+
+  *Where the argument fails.* In part 2 of the lemma, at $a^{p^k} = b^{p^k} (c^{p^k})^{-1}$. In $Q_8$ the coset $j \langle i \rangle = \lbrace \pm j, \pm k \rbrace$ has order $2$, and $j^2 = -1 = i^2$, so $c = i$; but $a = j i^{-1} = k$ has $k^2 = -1 \ne 1$, because $(j i^{-1})^2 \ne j^2 i^{-2}$ when $i$ and $j$ do not commute. All four elements of the coset have order $4$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 455
+  last: 465
+refutes: grp.abelian.false-maximal-order-factor-nonabelian
+references:
+- grp.zoo.d4
+- grp.zoo.q8

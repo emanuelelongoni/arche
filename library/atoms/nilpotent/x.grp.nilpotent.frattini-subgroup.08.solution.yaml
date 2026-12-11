@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.frattini-subgroup.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step 2: *a $d$-tuple $(g_1, \dots, g_d)$ generates $G$ if and only if $(g_1\Phi, \dots, g_d\Phi)$ generates $G/\Phi$.*
+
+  The reason is part 1 of [[grp.nilpotent.generators-modulo-frattini]], applied to the set $S = \lbrace g_1, \dots, g_d \rbrace$, whose image under the quotient map is $\lbrace g_1\Phi, \dots, g_d\Phi \rbrace$. This is the step that uses that the subgroup is $\Phi(G)$ and that $G$ is finite. For any normal subgroup $N$ in place of $\Phi$, step 1 holds and so does "only if" in step 2; "if" can fail. With $G = C_2 \times C_2$ and $N$ one of its subgroups of order $2$, the image of a single element generates $G/N$ and no single element generates $G$.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 678
+  last: 697
+solves: x.grp.nilpotent.frattini-subgroup.08
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.nilpotent.eg-generating-pairs-through-the-frattini-quotient
+- grp.nilpotent.generators-modulo-frattini
+- grp.pgroups.eg-generating-pairs-of-d4
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The cases $d = 2$ are counted in [[grp.nilpotent.eg-generating-pairs-through-the-frattini-quotient]]
+    and in Exercise 6. The count for $p$-groups, where the generating tuples of the quotient are the ordered
+    bases of a vector space, is in [[grp.pgroups.eg-generating-pairs-of-d4]].

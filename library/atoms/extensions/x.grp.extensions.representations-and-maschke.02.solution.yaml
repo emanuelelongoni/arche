@@ -1,0 +1,29 @@
+id: x.grp.extensions.representations-and-maschke.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** The missing expression is $\langle u, \rho(h^{-1})w \rangle$.
+
+  *First equality.* The inner product is preserved by $\rho(h^{-1})$. Apply it to both arguments: $\langle \rho(h)u, w \rangle = \langle \rho(h^{-1})\rho(h)u, \rho(h^{-1})w \rangle = \langle u, \rho(h^{-1})w \rangle$, since $\rho(h^{-1})\rho(h) = \rho(e) = \mathrm{id}$.
+
+  *Second equality.* $W$ is invariant, so $\rho(h^{-1})w \in W$, and $u$ is perpendicular to every vector of $W$.
+
+  The group need not be finite for this step. Finiteness is needed to produce a preserved inner product (Proof B of [[grp.extensions.maschke]]), not to use one.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 510
+  last: 531
+solves: x.grp.extensions.representations-and-maschke.02
+techniques: []
+references:
+- grp.extensions.maschke
+- grp.extensions.maschke.proof-average-an-inner-product
+- grp.linear.orthogonal-group
+annotations:
+  technique_note:
+  - None from the registry. One step of a proof is supplied from the hypothesis that the inner product
+    is preserved.
+  related_uses:
+  - Step 4 of [[grp.extensions.maschke.proof-average-an-inner-product]]. The same step shows that for
+    an orthogonal matrix the perpendicular of an invariant subspace is invariant ([[grp.linear.orthogonal-group]]).

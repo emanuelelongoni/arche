@@ -1,0 +1,21 @@
+id: grp.homs.units-mod-odd-prime-power.proof-lift-a-generator.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** Proof A splits the group by its order into a part of order $p - 1$
+  and a part of order $p^{e-1}$ and finds a generator of each; it needs no condition on $g$, and its generator
+  $h(1 + p)$ changes with $e$ (the exponent $p^k$ depends on $e$). Proof B shows something Proof A hides:
+  a single integer, once it is a primitive root modulo $p^2$, is a primitive root modulo every power of
+  $p$. Both use the lemma on powers close to $1$; Proof A applies it to $1 + p$, Proof B to $c^{p-1}$,
+  so they share the arithmetic and differ in the group theory (assembling from coprime orders against
+  reading off one element''s order). Proof A is the one that generalises: the same splitting by coprime
+  orders proves that a finite abelian group is the product of its primary parts ([[grp.abelian.primary-decomposition]]).'
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 314
+  last: 333
+source_proof_group:
+- grp.homs.units-mod-odd-prime-power.proof-coprime-orders
+- grp.homs.units-mod-odd-prime-power.proof-lift-a-generator
+references:
+- grp.abelian.primary-decomposition

@@ -1,0 +1,40 @@
+id: x.tech.count-fixed-points-mod-p.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* No group is in the statement, but a congruence modulo a prime between a $p$-th power and its base is the shape of Fermat's little theorem, which is the case $m = 1$. The trace of $A^p$ is a sum of products of $p$ entries arranged in a cycle, and a cyclic group of order $p$ can rotate a cycle of length $p$.
+
+  *Part 1.* By the definition of the matrix product,
+
+  $$\operatorname{tr}(A^p) = \sum_{i_1, \dots, i_p} a_{i_1 i_2} a_{i_2 i_3} \cdots a_{i_{p-1} i_p} a_{i_p i_1},$$
+
+  the sum over all $p$-tuples of indices in $\lbrace 1, \dots, m \rbrace$. Each product counts something. Let $X$ be the set of pairs $(i, c)$ where $i = (i_1, \dots, i_p)$ is a tuple of indices and $c = (c_1, \dots, c_p)$ is a tuple of integers with $1 \le c_j \le a_{i_j i_{j+1}}$ for each $j$, subscripts read modulo $p$ (so $i_{p+1} = i_1$). For a fixed $i$ there are $a_{i_1 i_2} \cdots a_{i_p i_1}$ choices of $c$, so $|X| = \operatorname{tr}(A^p)$. (Picture $a_{jk}$ arrows from $j$ to $k$, numbered $1, \dots, a_{jk}$; then $X$ is the set of closed walks of $p$ steps, with a starting point.)
+
+  Let $\mathbb{Z}/p$ act on $X$ by rotating both tuples together: $1$ sends $(i, c)$ to $((i_2, \dots, i_p, i_1), (c_2, \dots, c_p, c_1))$. The condition $c_j \le a_{i_j i_{j+1}}$ is the same list of conditions in a new order, so $X$ is mapped to itself; and rotating $p$ times returns every pair to itself, so this is an action of a group of order $p$. A pair is fixed exactly when $i_1 = \dots = i_p = i$ and $c_1 = \dots = c_p$, with $1 \le c_1 \le a_{ii}$; there are $\sum_i a_{ii} = \operatorname{tr}(A)$ such pairs. So $\operatorname{tr}(A^p) \equiv \operatorname{tr}(A) \pmod p$.
+
+  *Part 2.* Let $A$ have integer entries, and let $B$ be the matrix whose $(j, k)$ entry is the remainder of $a_{jk}$ on division by $p$, so that $B$ has non-negative entries and $B \equiv A$ entry by entry modulo $p$. The entries of $A^p$ are sums of products of entries of $A$, built by additions and multiplications only, and congruences modulo $p$ survive additions and multiplications; so $A^p \equiv B^p$ entry by entry, and $\operatorname{tr}(A^p) \equiv \operatorname{tr}(B^p)$. Likewise $\operatorname{tr}(A) \equiv \operatorname{tr}(B)$. Part 1 for $B$ gives $\operatorname{tr}(B^p) \equiv \operatorname{tr}(B)$, and so $\operatorname{tr}(A^p) \equiv \operatorname{tr}(A) \pmod p$.
+
+  (Adding a multiple of the identity to $A$ would not do instead: it changes only the diagonal, and a negative entry off the diagonal stays negative.)
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 528
+  last: 553
+solves: x.tech.count-fixed-points-mod-p.15
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.fermat-and-wilson
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.actions.fermat-and-wilson]] is the case $m = 1$; [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]
+    rotates tuples in the same way; [[x.grp.actions.fixed-point-congruence.06]].'

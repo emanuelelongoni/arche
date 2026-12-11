@@ -1,0 +1,20 @@
+id: grp.solvable.hall-converse
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (Hall's converse).** Let $G$ be a finite group that has a $p$-complement for every prime $p$. Then $G$ is solvable.
+
+  *What is proved here.* The proof below is complete except at one step, where it cites Burnside's $p^aq^b$ theorem ([[grp.solvable.burnside-paqb]]), which this library states without proof. So Hall's converse is proved here from Burnside's theorem, and from nothing else that is unproved. Without that citation the same proof, together with the fact that a finite $p$-group is solvable ([[grp.solvable.p-groups-solvable]]), which excludes a single prime, shows only this: a group of least order satisfying the hypothesis without being solvable is a non-abelian simple group whose order has exactly two prime divisors. No argument can do without the content of Burnside's theorem, because Burnside's theorem is itself a case of Hall's converse: a group of order $p^aq^b$ has a $p$-complement and a $q$-complement, namely its Sylow subgroups (Exercise 13). So any proof of Hall's converse contains, in effect, a proof of Burnside's theorem; a proof that cites nothing must prove Burnside's theorem along the way, for instance by character theory. Hall's converse and Burnside's theorem are therefore equivalent, given the elementary part of the proof.
+
+  Together with [[grp.solvable.hall-existence]] and [[grp.solvable.hall-subgroups-from-p-complements]]: for a finite group $G$ the following are equivalent: $G$ is solvable; $G$ has a Hall $\pi$-subgroup for every $\pi$; $G$ has a $p$-complement for every prime $p$. The hypothesis needs every prime: one $p$-complement is not enough ([[grp.solvable.false-one-p-complement-implies-solvable]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 183
+  last: 189
+references:
+- grp.solvable.burnside-paqb
+- grp.solvable.false-one-p-complement-implies-solvable
+- grp.solvable.hall-existence
+- grp.solvable.hall-subgroups-from-p-complements
+- grp.solvable.p-groups-solvable

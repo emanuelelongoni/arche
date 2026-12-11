@@ -1,0 +1,29 @@
+id: x.grp.nilpotent.normaliser-condition.05.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** E, C, H, G, A, D. Lines B and F do not belong.
+
+  E fixes $i$, which every later line uses, so it comes first. C, H and G are one computation, each using the line before. A needs G. D draws the conclusion for all $i$ at once.
+
+  Line B is false: a subgroup containing a normal subgroup need not be normal. In $D_8$, $\langle s, r^4 \rangle$ contains the normal subgroup $Z_1 = \langle r^4 \rangle$ and is not normal. Line F is false in its second half: the normaliser condition says only that $N_G(H Z_i)$ is strictly larger, and the normaliser can be larger than $H Z_{i+1}$. For $H = 1$ and $i = 1$ in $D_8$, $N_G(Z_1) = D_8$, while $Z_2 = \langle r^2 \rangle$ has order $4$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 606
+  last: 632
+solves: x.grp.nilpotent.normaliser-condition.05
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.nilpotent.subgroups-subnormal
+- grp.series.subnormal-times-normal
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - The proof is Proof A of [[grp.nilpotent.subgroups-subnormal]]; Proof B there multiplies by the lower
+    series instead. Multiplying every term of a subnormal chain by a normal subgroup is also how [[grp.series.subnormal-times-normal]]
+    is proved.

@@ -1,0 +1,36 @@
+id: x.grp.actions.transitive-and-regular.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) The orbits are the set $\lbrace 0 \rbrace$ and, for each real $\rho > 0$, the circle $S_\rho$ of vectors of length $\rho$. The vectors $\rho e_1$ with $\rho \ge 0$ form a set of orbit representatives. (b) The stabiliser of $e_1$ has two elements, the identity and the reflection $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$.
+
+  (a) *Lengths are kept.* For $M \in O_2$ and $v \in \mathbb{R}^2$, the squared length of $Mv$ is $(Mv)^{\mathsf T}(Mv) = v^{\mathsf T} M^{\mathsf T} M v = v^{\mathsf T} v$, the squared length of $v$. So the orbit of $v$ lies inside the set of vectors of the same length as $v$. In particular $M \cdot 0 = 0$, so $\lbrace 0 \rbrace$ is an orbit.
+
+  *Any two vectors of the same positive length are in one orbit.* Let $\rho > 0$ and let $v$ have entries $a, b$ with $a^2 + b^2 = \rho^2$. The matrix
+
+  $$M = \frac{1}{\rho} \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$$
+
+  satisfies $M^{\mathsf T} M = \frac{1}{\rho^2}\begin{pmatrix} a^2 + b^2 & 0 \\ 0 & a^2 + b^2 \end{pmatrix} = I$, so $M \in O_2$, and $M (\rho e_1) = v$. So every vector of length $\rho$ is in the orbit of $\rho e_1$, and the orbit of $\rho e_1$ is $S_\rho$.
+
+  So the orbits are $\lbrace 0 \rbrace$ and the circles $S_\rho$. Each orbit contains exactly one vector $\rho e_1$ with $\rho \ge 0$, namely the one with $\rho$ equal to the common length, so these vectors form a set of orbit representatives. The only fixed point is $0$. The action is not transitive, but by [[grp.actions.decomposition-into-transitive-actions]] it is transitive on each circle.
+
+  (b) $M e_1 = e_1$ says that the first column of $M$ is $e_1$. The condition $M^{\mathsf T} M = I$ says that the columns of $M$ have length $1$ and are perpendicular. A unit vector perpendicular to $e_1$ is $e_2$ or $-e_2$, where $e_2$ has entries $0, 1$. So $M$ is the identity or the reflection with columns $e_1$ and $-e_2$, and both lie in $O_2$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 465
+  last: 493
+solves: x.grp.actions.transitive-and-regular.03
+techniques: []
+references:
+- grp.actions.decomposition-into-transitive-actions
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.circle
+annotations:
+  technique_note:
+  - None from the registry. The orbits are found by an invariant (the length) and an explicit matrix for
+    each point.
+  related_uses:
+  - The same pattern, an invariant that separates orbits and an explicit element joining any two points
+    with equal invariant, finds the conjugacy classes of $S_n$ by cycle type ([[grp.permutations.conjugacy-is-cycle-type]]).
+    The rotations alone, the matrices above with $\rho = 1$, act regularly on each circle; compare [[grp.zoo.circle]].

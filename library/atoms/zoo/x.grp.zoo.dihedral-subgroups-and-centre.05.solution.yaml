@@ -1,0 +1,31 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **(a) True.** A subgroup of order $2$ is $\lbrace e, x \rbrace$ with $x \ne e$ and $x^2 \in \lbrace e, x \rbrace$; $x^2 = x$ would give $x = e$, so $x^2 = e$ and $x$ has order $2$. For odd $n$ the elements of order $2$ are the reflections ([[grp.zoo.dn-involutions]]), so $x = s r^k$ for some $k$. An element $g$ normalises $\lbrace e, x \rbrace$ iff $g x g^{-1} = x$, since $g x g^{-1}$ has order $2$ and so is not $e$. So the normaliser is the centraliser of $x$, which is $\lbrace e, x \rbrace$ by [[grp.zoo.dn-conjugacy-classes]].
+
+  **(b) False.** Let $n = 4q$. The rotation $r^q$ has order $4$, so $\langle r^q \rangle$ is cyclic of order $4$. The group $H_{n/2, 0} = \lbrace e, r^{n/2}, s, s r^{n/2} \rbrace$ has order $4$ and every element of order at most $2$. Conjugation is an isomorphism, so a cyclic group is conjugate only to cyclic groups. The smallest witness is $D_4$: $\langle r \rangle$ and $\lbrace e, r^2, s, s r^2 \rbrace$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 529
+  last: 544
+solves: x.grp.zoo.dihedral-subgroups-and-centre.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: in (b), being cyclic is preserved by conjugation and
+    differs between the two subgroups.'
+references:
+- grp.classification.order-8
+- grp.sylow.conjugacy
+- grp.zoo.dn-conjugacy-classes
+- grp.zoo.dn-involutions
+- grp.zoo.false-subgroups-of-equal-order-are-conjugate
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: in (b), being cyclic is preserved by conjugation and differs
+    between the two subgroups.'
+  related_uses:
+  - '[[grp.zoo.false-subgroups-of-equal-order-are-conjugate]]; Sylow subgroups, which are always conjugate
+    ([[grp.sylow.conjugacy]]); telling groups of order $8$ apart ([[grp.classification.order-8]]).'

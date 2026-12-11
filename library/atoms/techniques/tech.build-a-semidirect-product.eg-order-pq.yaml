@@ -1,0 +1,25 @@
+id: tech.build-a-semidirect-product.eg-order-pq
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Non-abelian groups of order $pq$.** *Serves* [[grp.sylow.order-pq]] and [[grp.products.nonabelian-group-of-order-pq]].
+
+  Let $p < q$ be primes with $p$ dividing $q - 1$. *Then there is a non-abelian group of order $pq$.*
+
+  $\operatorname{Aut}(\mathbb{Z}/q)$ has $q - 1$ elements, and $p$ divides $q - 1$, so it has an element of order $p$ ([[grp.actions.cauchy]]); it is $\mu_t$ for some $t$ with $t^p \equiv 1$ and $t \not\equiv 1 \pmod q$. Then $b \mapsto \mu_t$ defines a non-trivial homomorphism $C_p \to \operatorname{Aut}(\mathbb{Z}/q)$, and $\mathbb{Z}/q \rtimes C_p$ is non-abelian of order $pq$. Some instances, with $t$:
+
+  - $(p, q) = (2, 3)$, $t = 2$: this is $S_3$;
+  - $(2, 5)$, $t = 4$: this is $D_5$;
+  - $(3, 7)$, $t = 2$, since $2^3 = 8$; $(3, 13)$, $t = 3$, since $3^3 = 27 = 2 \cdot 13 + 1$;
+  - $(5, 11)$, $t = 3$ (Problem 1); $(7, 29)$, $t = 7$.
+
+  If $p$ does not divide $q - 1$, every homomorphism $C_p \to \operatorname{Aut}(\mathbb{Z}/q)$ is trivial, and so is every homomorphism $C_q \to \operatorname{Aut}(\mathbb{Z}/p)$, since $q$ does not divide $p - 1 < q$. The move then gives only $C_q \times C_p$. That no other group of order $pq$ exists is a different statement, proved from inside by Sylow's theorems in [[grp.sylow.order-pq]].
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 136
+  last: 149
+references:
+- grp.actions.cauchy
+- grp.products.nonabelian-group-of-order-pq
+- grp.sylow.order-pq

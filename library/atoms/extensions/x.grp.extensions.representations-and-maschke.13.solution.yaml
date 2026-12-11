@@ -1,0 +1,44 @@
+id: x.grp.extensions.representations-and-maschke.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $\rho$ be the action on $V$; $V$ is non-zero and finite-dimensional (the remark after [[grp.extensions.irreducibles-of-abelian-groups]]). The maps $\rho(a)$, $a \in A$, commute with one another because $A$ is abelian. By [[grp.extensions.commuting-maps-common-eigenvector]] there are a vector $v \ne 0$ and scalars $\lambda(a)$ with $\rho(a)v = \lambda(a)v$ for all $a \in A$.
+
+  Let $m = [G : A]$ and let $g_1, \dots, g_m$ be a left transversal of $A$ in $G$: one element from each left coset ([[grp.cosets.transversal]]). Put
+
+  $$U = \text{the span of } \rho(g_1)v, \dots, \rho(g_m)v .$$
+
+  *$U$ is invariant.* Let $g \in G$ and $1 \le i \le m$. The element $gg_i$ lies in some left coset $g_jA$, so $gg_i = g_ja$ with $a \in A$. Then $\rho(g)\rho(g_i)v = \rho(g_j)\rho(a)v = \lambda(a)\,\rho(g_j)v \in U$. So $\rho(g)$ maps a spanning set of $U$ into $U$.
+
+  *Conclusion.* $U$ contains $\rho(g_1)v \ne 0$, so $U$ is a non-zero invariant subspace of the irreducible representation $V$, and $U = V$. Hence $\dim V = \dim U \le m$. $\blacksquare$
+
+  With $A = \lbrace e \rbrace$ this is the bound $\dim V \le |G|$ of the remark after the theorem on abelian groups. With $A = G$ it is part 1 of that theorem. For the dihedral group $D_n$, whose rotations form a cyclic subgroup of index $2$ ([[grp.zoo.dn]]), it says that every irreducible complex representation has dimension $1$ or $2$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 785
+  last: 808
+solves: x.grp.extensions.representations-and-maschke.13
+techniques:
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector
+    is chosen), [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector
+    is chosen), [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+references:
+- grp.cosets.transversal
+- grp.extensions.commuting-maps-common-eigenvector
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.transfer
+- grp.zoo.dn
+- tech.eigenspaces-of-commuting-maps-are-invariant
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector is chosen),
+    [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+  related_uses:
+  - Proof B of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 16, where the same two vectors
+    $v$ and $\rho(t)v$ span the space. Moving a vector by a transversal and collecting the coset representatives
+    is also how the transfer is computed ([[grp.extensions.transfer]]).

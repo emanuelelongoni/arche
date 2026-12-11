@@ -1,0 +1,24 @@
+id: grp.free.product-presentations
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (presentations of direct and semidirect products).** Let $G = \langle X \mid R \rangle$ and $H = \langle Y \mid S \rangle$, with $X$ and $Y$ disjoint. Write $x_G$ for the image of $x \in X$ in $G$ and $y_H$ for the image of $y \in Y$ in $H$.
+
+  1. *(Semidirect product.)* Let $\varphi \colon H \to \mathrm{Aut}(G)$ be a homomorphism, and for each $x \in X$ and $y \in Y$ choose a word $w_{x,y}$ in $X$ whose value in $G$ is $\varphi_{y_H}(x_G)$, the image of $x_G$ under the automorphism belonging to $y_H$. Let $T$ be the set of words $y\, x\, y^{-1}\, w_{x,y}^{-1}$, one for each $x \in X$, $y \in Y$. Then
+
+  $$\langle X \cup Y \mid R \cup S \cup T \rangle \ \cong\ G \rtimes_\varphi H, \qquad x \mapsto (x_G, e), \quad y \mapsto (e, y_H),$$
+
+  where $G \rtimes_\varphi H$ is the semidirect product of [[grp.products.semidirect-product]]. In words: keep the generators and relators of both groups, and add one relation $y x y^{-1} = w_{x,y}$ for each pair of generators, saying what $y$ does to $x$.
+
+  2. *(Direct product.)* $\langle X \cup Y \mid R \cup S \cup \lbrace x y x^{-1} y^{-1} : x \in X,\ y \in Y \rbrace \rangle \cong G \times H$, by $x \mapsto (x_G, e)$, $y \mapsto (e, y_H)$.
+  3. In both presented groups every element is $\bar u\, \bar v$ for a word $u$ in $X$ and a word $v$ in $Y$, and $\bar u \bar v = \bar u' \bar v'$ exactly when $u, u'$ have the same value in $G$ and $v, v'$ the same value in $H$. If $G$ and $H$ are finite the presented group has $\lvert G \rvert \cdot \lvert H \rvert$ elements.
+
+  The theorem starts from an action that exists. Relations $y x y^{-1} = w$ written down without one need not give a group of order $\lvert G \rvert \lvert H \rvert$: see [[grp.free.false-order-is-the-product-of-exponents]] for what can go wrong.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 324
+  last: 337
+references:
+- grp.free.false-order-is-the-product-of-exponents
+- grp.products.semidirect-product

@@ -1,0 +1,18 @@
+id: grp.linear.eg-reduce-a-matrix-in-sl3-f2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (a matrix of $SL_3(\mathbb{F}_2)$ reduced step by step).** Let $A$ have rows $(0, 1, 1)$, $(1, 1, 0)$, $(1, 0, 0)$ over $\mathbb{F}_2$. Expanding along the first row, $\det A = 0 - 1 \cdot (0 - 0) + 1 \cdot (0 - 1) = -1 = 1$. Over $\mathbb{F}_2$ every elementary transvection is $E_{ij}(1)$ or $I$, and $E_{ij}(1)^{-1} = E_{ij}(1)$.
+
+  - Step 2 (the corner is $0$, and $a_{21} = 1$): $E_{12}(1)$ adds row $2$ to row $1$; rows $(1, 0, 1)$, $(1, 1, 0)$, $(1, 0, 0)$.
+  - Step 3: $E_{21}(1)$ and $E_{31}(1)$ add row $1$ to rows $2$ and $3$; rows $(1, 0, 1)$, $(0, 1, 1)$, $(0, 0, 1)$.
+  - Step 4: on the right, $E_{13}(1)$ adds column $1$ to column $3$; rows $(1, 0, 0)$, $(0, 1, 1)$, $(0, 0, 1)$.
+  - The $2 \times 2$ block is $E_{12}(1)$, already with corner $1$ and zero below it; on the right, $E_{23}(1)$ adds column $2$ to column $3$, leaving $I$.
+
+  So $E_{31}(1) E_{21}(1) E_{12}(1)\, A\, E_{13}(1) E_{23}(1) = I$, and $A = E_{12}(1) E_{21}(1) E_{31}(1)\, E_{23}(1) E_{13}(1)$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 375
+  last: 384
+references: []

@@ -1,0 +1,24 @@
+id: grp.solvable.supersolvable-sylow-tower
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (the Sylow tower).** Let $G$ be a finite supersolvable group with $|G| = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$, where $p_1 > p_2 > \dots > p_k$ are primes and every $a_j \ge 1$.
+
+  1. $G$ has a chief series $G = G_0 > G_1 > \dots > G_n = 1$ whose factor orders, read from the bottom up, do not increase:
+
+  $$|G_{n-1}/G_n| \;\ge\; |G_{n-2}/G_{n-1}| \;\ge\; \dots \;\ge\; |G_0/G_1| .$$
+
+  So the lowest $a_1$ factors have order $p_1$, the next $a_2$ have order $p_2$, and so on, with $n = a_1 + \dots + a_k$.
+
+  2. Hence, for each $j$, $G$ has a normal subgroup of order $p_1^{a_1} \cdots p_j^{a_j}$. In particular the Sylow $p_1$-subgroup, for the **largest** prime, is normal, and so it is the only Sylow $p_1$-subgroup.
+  3. $G$ has a normal subgroup of index $p_k$, the **smallest** prime dividing $|G|$.
+
+  The Sylow subgroup for the smallest prime need not be normal ([[grp.solvable.false-sylow-for-smallest-prime-is-normal]]), and without supersolvability the Sylow subgroup for the largest prime need not be normal ([[grp.solvable.false-largest-prime-sylow-normal-in-solvable-group]]).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 211
+  last: 224
+references:
+- grp.solvable.false-largest-prime-sylow-normal-in-solvable-group
+- grp.solvable.false-sylow-for-smallest-prime-is-normal

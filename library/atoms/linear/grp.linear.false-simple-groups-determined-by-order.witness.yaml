@@ -1,0 +1,17 @@
+id: grp.linear.false-simple-groups-determined-by-order.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $PSL_3(\mathbb{F}_4)$ and $A_8$, of order $20160$ ([[grp.linear.same-order-not-isomorphic]]). They even have the same numbers of elements of order $2$ ($315$), of order $4$ ($3780$) and of order $7$ ($5760$); they differ in the elements of order $3$ and $5$, and $A_8$ has elements of order $6$ and $15$.
+
+  *The failing step.* There is no step: the statement is an induction from examples. Each of the true cases has its own proof, and for orders $60$ and $168$ there is a theorem that the simple group of that order is unique (for $60$, [[grp.sylow.simple-of-order-60]]; for $168$ the theorem is quoted in [[grp.classification.simple-up-to-200]] and not proved in this library). It is a known fact, quoted here and not proved, that $20160$ is the smallest order for which the statement fails.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 769
+  last: 777
+refutes: grp.linear.false-simple-groups-determined-by-order
+references:
+- grp.classification.simple-up-to-200
+- grp.linear.same-order-not-isomorphic
+- grp.sylow.simple-of-order-60

@@ -1,0 +1,33 @@
+id: x.grp.order.sets-families-multisets.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $64$, $24$, $0$. (b) $81$, $36$. (c) $2^{n^2}$, $2^{n^2 - n}$, $2^{n(n+1)/2}$, $2^{n(n-1)/2}$, $2^n \cdot 3^{n(n-1)/2}$; for $n = 3$: $512$, $64$, $64$, $8$, $216$.
+
+  (a) A map is fixed by its three values, each chosen from $4$: $4^3 = 64$. For an injective map the first value has $4$ choices, the second $3$ (not the first), the third $2$: $24$. No map from $3$ points onto $4$ points exists, so none is bijective.
+
+  (b) $3^4 = 81$ maps. Count those missing a given point of $X$: $2^4 = 16$, and those missing two given points: $1$. By inclusion and exclusion over the three points of $X$, the maps missing at least one point number $3 \cdot 16 - 3 \cdot 1 + 0 = 45$, so $81 - 45 = 36$ are surjective. Check: a surjection from $4$ points onto $3$ has fibre sizes $2, 1, 1$; choose the point with fibre of size $2$ ($3$ ways), the two points in it ($6$ ways), and match the other two points to the other two values ($2$ ways): $36$.
+
+  (c) A relation is any subset of the $n^2$ pairs. Reflexive: the $n$ diagonal pairs are forced in, the other $n^2 - n$ are free. Symmetric: the pairs $(a, b)$ and $(b, a)$ with $a \ne b$ must be taken together, so the free choices are the $n$ diagonal pairs and the $n(n-1)/2$ unordered pairs $\lbrace a, b \rbrace$: $n + n(n-1)/2 = n(n+1)/2$. Both: only the $n(n-1)/2$ unordered pairs are free. Antisymmetric: each diagonal pair is free ($2^n$), and for each unordered pair $\lbrace a, b \rbrace$ with $a \ne b$ there are $3$ allowed options: neither pair, $(a, b)$ only, $(b, a)$ only.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 569
+  last: 592
+solves: x.grp.order.sets-families-multisets.06
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.order-of-gl
+- grp.order.equivalence-and-partition
+- grp.permutations.order-of-sn
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The count of injections from a set of $k$ points to a set of $n$ points, $n(n-1)\cdots(n-k+1)$, is
+    the count of ordered $k$-tuples of distinct points, and its case $k = n$ gives $|S_n| = n!$ ([[grp.permutations.order-of-sn]]),
+    and the same successive choices give [[grp.linear.order-of-gl]]. Counting the equivalence relations,
+    which are not a product of independent choices, needs [[grp.order.equivalence-and-partition]].

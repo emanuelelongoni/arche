@@ -1,0 +1,36 @@
+id: x.grp.series.composition-series.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $V_4$ has $3$ and $C_{30}$ has $6$.
+
+  *$V_4$.* Write $V_4 = \lbrace e, x, y, z \rbrace$. The second term $G_1$ of a composition series is a normal subgroup with $V_4 / G_1$ simple. It is not $V_4$ (the series would repeat a term) and not $1$ (since $V_4$, being abelian of order $4$, is not simple by [[grp.homs.simple-abelian]]). So $G_1$ has order $2$: one of $\langle x \rangle$, $\langle y \rangle$, $\langle z \rangle$. Each is normal, since $V_4$ is abelian, with quotient of order $2$, which is simple; and each has order $2$, so the next term is $1$. The three series $V_4 > \langle x \rangle > 1$, $V_4 > \langle y \rangle > 1$, $V_4 > \langle z \rangle > 1$ have orders $4, 2, 1$ and factors $C_2, C_2$.
+
+  *$C_{30}$.* By [[grp.series.composition-series-of-cyclic-groups]], the composition series correspond to the orderings of $2, 3, 5$, so there are $3! = 6$. Writing each by the orders of its terms:
+
+  | orders of terms | factors |
+  |---|---|
+  | $30, 15, 5, 1$ | $C_2, C_3, C_5$ |
+  | $30, 15, 3, 1$ | $C_2, C_5, C_3$ |
+  | $30, 10, 5, 1$ | $C_3, C_2, C_5$ |
+  | $30, 10, 2, 1$ | $C_3, C_5, C_2$ |
+  | $30, 6, 3, 1$ | $C_5, C_2, C_3$ |
+  | $30, 6, 2, 1$ | $C_5, C_3, C_2$ |
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 463
+  last: 489
+solves: x.grp.series.composition-series.01
+techniques: []
+references:
+- grp.homs.simple-abelian
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.counting-composition-series
+annotations:
+  technique_note:
+  - None from the registry. The answer for $V_4$ is read off from the definition, and the one for $C_{30}$
+    from the theorem on cyclic groups.
+  related_uses:
+  - $V_4$ is the first of the groups $C_p \times C_p$, which have $p + 1$ composition series (Exercise
+    11); the count for $C_{30}$ is one case of the recursion in [[grp.series.counting-composition-series]].

@@ -1,0 +1,32 @@
+id: grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: '**Comparing the two proofs.** Both rest on the same observation, that a lift $u$ of $t$ has $u^n$
+  in $A^Q$ and that changing the lift adds a norm; and both need the carry computation to show that every
+  element of $A^Q$ occurs. So by the standard of this library they share one idea and differ in a second
+  step. Proof A shows that a cocycle with $\Phi(f) \in N(A)$ is a coboundary without writing the coboundary
+  down: it corrects the lift so that $v^n = e$ and lets $\langle v \rangle$ be a complement. Proof B puts
+  every cocycle into a normal form, the carry cocycle, and writes down a cochain $c$ with $dc = f_a$ when
+  $a = N(b)$. With it, it exhibits the homomorphic section explicitly. If $u$ is a lift of $t$ with $u^n
+  = \iota(a)$, the section $t^i \mapsto u^i$ has factor set $f_a$ (the computation of the first step),
+  so by [[grp.extensions.split-iff-class-zero]] the section $t^i \mapsto \iota(-c(t^i))\, u^i$ is a homomorphism;
+  by the formula for the powers of $\iota(b'')\, u$ in item 1 of Proof A, taken with $b'' = -b$, this
+  section is $t^i \mapsto v^i$ with $v = \iota(-b)\, u$, the generator of Proof A''s complement. Proof
+  A uses the criterion for splitting by complements and generalises to the statement that an extension
+  of $A$ by $\langle t \rangle$ is fixed by the single element $u^n$. Proof B''s method, first choosing
+  a section adapted to a presentation of $Q$ and then reducing cocycles to a normal form, is a way of
+  computing $H^2$ for other groups too. But neither proof''s conclusion extends to a non-cyclic $Q$, where
+  $H^2$ is not described by one fixed subgroup and one norm: for $Q = V_4$ there is no single element
+  whose power carries everything, and [[grp.extensions.central-extensions-of-c2-by-v4]] needs two lifts
+  and their commutator.'
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 331
+  last: 352
+source_proof_group:
+- grp.extensions.h2-of-cyclic.proof-nth-power-of-a-lift
+- grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.split-iff-class-zero

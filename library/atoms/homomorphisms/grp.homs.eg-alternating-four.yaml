@@ -1,0 +1,17 @@
+id: grp.homs.eg-alternating-four
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example ($V$ in $A_4$).** $A_4$ consists of $e$, the eight $3$-cycles and the three double transpositions. A subgroup of order $4$ contains no element of order $3$ (Lagrange), so it lies in $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which is a subgroup; so $V$ is the only subgroup of order $4$ and is characteristic by part 2 of [[grp.homs.centre-characteristic]]. Conjugation by $(1\,2\,3)$ relabels the entries of a cycle, so it sends
+
+  $$(1\,2)(3\,4) \mapsto (2\,3)(1\,4), \qquad (1\,4)(2\,3) \mapsto (2\,4)(3\,1), \qquad (1\,3)(2\,4) \mapsto (2\,1)(3\,4),$$
+
+  permuting the three double transpositions in a $3$-cycle. So none of the three subgroups of order $2$ of $V$ is normal in $A_4$, although each is normal in the abelian group $V$. Also $C_{A_4}(V) = V$, so by [[grp.homs.n-over-c]] $A_4 / V$, of order $3$, embeds in $\operatorname{Aut}(V) \cong S_3$ as its subgroup of order $3$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 431
+  last: 437
+references:
+- grp.homs.centre-characteristic
+- grp.homs.n-over-c

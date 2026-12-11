@@ -1,0 +1,14 @@
+id: grp.homs.false-hom-carries-centre.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $L = \lbrace e, (1\,2) \rbrace \le S_3$ and let $f \colon L \to S_3$ be the inclusion. The group $L$ is abelian, so $Z(L) = L$. But $(1\,2)$ is not in $Z(S_3)$: $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$. So $f(Z(L)) \not\subseteq Z(S_3)$. In fact $Z(S_3) = \lbrace e \rbrace$.
+
+  *Where the argument fails.* In Proof A of part 4, $f(z)$ is shown to commute with every element $y$ of $H$ by writing $y = f(g)$. That step needs $f$ to be onto. Here $f(z) = (1\,2)$ commutes with every element of $f(L)$, but not with $(1\,3)$, which is not in the image.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 425
+  last: 433
+refutes: grp.homs.false-hom-carries-centre
+references: []

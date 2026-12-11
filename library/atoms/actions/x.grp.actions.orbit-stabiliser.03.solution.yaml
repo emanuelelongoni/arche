@@ -1,0 +1,31 @@
+id: x.grp.actions.orbit-stabiliser.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $60$. (b) $20$: the rotations act transitively on the vertices.
+
+  (a) Let $G$ be the set of rotations of space carrying the solid to itself, the identity included. A rotation carries the centroid of a finite set of points to the centroid of their images. A rotation in $G$ permutes the $20$ vertices, so it fixes their centroid, the centre $O$ of the solid; likewise, if it carries a face to itself, it fixes the centroid of the five corners of that face, which is the centre of the face. The composite of two rotations about axes through $O$ is the identity or a rotation about an axis through $O$ (a fact of geometry, taken as known), so the composite of two elements of $G$ is in $G$. The inverse of an element of $G$ is the rotation about the same axis through the opposite angle, and it carries the solid to itself. So $G$ is a group. Let it act on the $12$ faces. The orbit of a face is all $12$ faces, by what we were told. A rotation in $G$ carrying a face $F$ to itself fixes $O$ and the centre $C$ of $F$, so it is the identity or a rotation about the line $OC$, because a rotation other than the identity fixes only the points of its axis. It carries the regular pentagon $F$, which lies in a plane perpendicular to $OC$ (a fact of geometry, taken as known) with centre $C$, to itself, so its angle is a multiple of a fifth of a turn. All five such rotations lie in $G$, by what we were told. So $|G_F| = 5$ and $|G| = 12 \times 5 = 60$.
+
+  (b) Let $v$ be a vertex. A rotation in $G$ fixing $v$ fixes $O$ and $v$, so it is the identity or a rotation about the line $Ov$. It permutes the three faces that meet at $v$. If it carries one of those three faces to itself then it fixes the centre of that face. That centre is not on the line $Ov$: the line meets the plane of the face only at $v$, because $O$ is not in that plane, and the centre of the face is not $v$. A rotation about the line $Ov$ that fixes a point off that line is the identity. Hence two different elements $g, h$ of $G_v$ carry a given one of the three faces to different faces: if they carried it to the same face, $h^{-1} g$ would carry it to itself, so $h^{-1} g$ would be the identity. So $|G_v| \le 3$. By [[grp.actions.orbit-stabiliser-finite-count]], $|G \cdot v| = 60 / |G_v| \ge 20$. There are only $20$ vertices. So the orbit of $v$ is the set of all $20$ vertices and $|G_v| = 3$.
+
+  The count in (b) proved transitivity on vertices without constructing a single rotation: the orbit was too large to be anything but everything.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 366
+  last: 388
+solves: x.grp.actions.orbit-stabiliser.03
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.finite-subgroups-of-so3
+- grp.sylow.simple-of-order-60
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]].'
+  related_uses:
+  - The same squeeze (an orbit whose size is forced from below by a bound on the stabiliser) appears in
+    [[grp.sylow.simple-of-order-60]], where this group is identified with $A_5$, and in [[grp.linear.finite-subgroups-of-so3]].

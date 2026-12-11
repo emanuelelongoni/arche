@@ -1,0 +1,24 @@
+id: grp.permutations.eg-generators-six-cycle
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **One $6$-cycle with three transpositions.**
+
+  Let $\rho = (1\,2\,3\,4\,5\,6)$ in $S_6$.
+
+  - With $(1\,2)$: $\langle (1\,2), \rho \rangle = S_6$, of order $720$, by part (iv) of [[grp.permutations.generators-of-sn]].
+  - With $(1\,3)$: $\gcd(2, 6) = 2$, and the group $H$ generated preserves the partition into odd points and even points. Conjugating $(1\,3)$ by $\rho^2$ and by $\rho^4$ gives $(3\,5)$ and $(5\,1)$, and conjugating these three by $\rho$ gives $(2\,4)$, $(4\,6)$ and $(6\,2)$. The three transpositions on $\lbrace 1, 3, 5 \rbrace$ generate every permutation of those points, since their graph there is a triangle, which is connected ([[grp.permutations.transposition-graph]]), and likewise on $\lbrace 2, 4, 6 \rbrace$. So $H$ contains every permutation of the odd points combined with any permutation of the even points: $3! \cdot 3! = 36$ elements, forming a subgroup $B$ that does not contain $\rho$. The permutations that preserve the partition form a subgroup of order $3! \cdot 3! \cdot 2 = 72$: choose whether to keep the two sets or swap them, then a bijection on each side. $H$ lies between $B$ and that subgroup and is larger than $B$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) its order is a multiple of $36$ that divides $72$ and exceeds $36$: $|H| = 72$.
+  - With $(1\,4)$: let $H = \langle (1\,4), \rho \rangle$. Here $\gcd(3, 6) = 3$, and the blocks are $\lbrace 1, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$. Conjugation by $\rho$ cycles $(1\,4) \mapsto (2\,5) \mapsto (3\,6) \mapsto (1\,4)$, so these three disjoint transpositions generate a subgroup $K$ that $\rho$ normalises. Since $(2\,5) = \rho(1\,4)\rho^{-1}$ and $(3\,6) = \rho^2(1\,4)\rho^{-2}$ lie in $H$, $K \subseteq H$. They commute and have order $2$, so $K$ consists of the products of the $2^3$ subsets of them, which are distinct because the supports are disjoint: $|K| = 8$, and every element of $K$ has order at most $2$. Then $K\langle\rho\rangle$ is a subgroup ([[grp.cosets.product-is-subgroup]]) containing both generators and contained in $H$, so it is $H$. The powers of $\rho$ of order at most $2$ are $e$ and $\rho^3 = (1\,4)(2\,5)(3\,6)$, since $\rho$ has order $6$, and $\rho^3 \in K$; so the intersection $K \cap \langle\rho\rangle$ is $\lbrace e, \rho^3 \rbrace$, of order $2$, and $|H| = 8 \cdot 6 / 2 = 24$ ([[grp.cosets.product-formula]]).
+
+  The three orders are $720$, $72$ and $24$. Exercise 15 continues the example.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 396
+  last: 406
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.permutations.generators-of-sn
+- grp.permutations.transposition-graph

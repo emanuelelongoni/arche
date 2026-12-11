@@ -1,0 +1,38 @@
+id: x.grp.sylow.sylow-in-concrete-groups.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** One Sylow $2$-subgroup is $Q = \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3),\ (1\,2)(5\,6),\ (3\,4)(5\,6),\ (1\,3\,2\,4)(5\,6),\ (1\,4\,2\,3)(5\,6) \rbrace$, isomorphic to $D_4$; $n_2(A_6) = 45$.
+
+  $|A_6| = 360 = 8 \cdot 45$. By part 4 of [[grp.sylow.sylow-of-sn]] ($6 = 4 + 2$), a Sylow $2$-subgroup of $S_6$ is $P = W \times \langle (5\,6) \rangle$, where $W$ is the stabiliser of the splitting $12 \mid 34$ of the points $1, 2, 3, 4$:
+
+  $$W = \lbrace e,\ (1\,2),\ (3\,4),\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3),\ (1\,3\,2\,4),\ (1\,4\,2\,3) \rbrace .$$
+
+  $A_6$ is normal in $S_6$, so $P \cap A_6$ is a Sylow $2$-subgroup of $A_6$ ([[grp.sylow.sylow-of-normal-subgroup]]). The even elements of $P$ are the even elements of $W$, and the odd elements of $W$ times $(5\,6)$: that is the list $Q$ above, $8$ elements. Restricting to the points $1, 2, 3, 4$ maps $Q$ isomorphically onto $W$, the symmetry group of a square, so $Q \cong D_4$.
+
+  For $n_2$: an element $g$ normalising $Q$ permutes the orbits of $Q$ on the six points, since $g$ carries the orbit of a point $x$ to $(gQg^{-1}) \cdot g(x) = Q \cdot g(x)$; the orbits are the set of $1, 2, 3, 4$ and the set of $5, 6$, and having different sizes each is carried to itself. So $N_{A_6}(Q)$ lies in the group $Y$ of even permutations keeping the set of $5, 6$; $|Y| = 24$, and restriction to $1, 2, 3, 4$ maps $Y$ isomorphically onto $S_4$ (the action on $5, 6$ is determined by the sign), carrying $Q$ to $W$. In $S_4$, $W$ has three conjugates, so it is not normal, and $Q$ is not normal in $Y$. So $N_{A_6}(Q)$ is a subgroup of $Y$ containing $Q$, of order $8$ or $24$, and not $24$; it is $Q$. Hence $n_2(A_6) = 360 / 8 = 45$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 702
+  last: 723
+solves: x.grp.sylow.sylow-in-concrete-groups.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]]; [[tech.compare-sizes-to-force-equality]]
+    at the end, where $Q \le N_{A_6}(Q)$ and both have $8$ elements.'
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]]; [[tech.compare-sizes-to-force-equality]]
+    at the end, where $Q \le N_{A_6}(Q)$ and both have $8$ elements.'
+references:
+- grp.sylow.sylow-of-normal-subgroup
+- grp.sylow.sylow-of-sn
+- tech.compare-sizes-to-force-equality
+- tech.follow-a-sylow-into-subgroup-or-quotient
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]]; [[tech.compare-sizes-to-force-equality]] at the
+    end, where $Q \le N_{A_6}(Q)$ and both have $8$ elements.'
+  related_uses:
+  - '[[grp.sylow.sylow-of-normal-subgroup]] is used the same way for $A_n$ inside $S_n$ in general; Exercise
+    17 asks when Sylow subgroups of $S_n$ are self-normalising.'

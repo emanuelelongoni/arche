@@ -1,0 +1,22 @@
+id: grp.abelian.prufer-group
+kind: definition
+cluster: abelian
+status: draft
+body: |-
+  **Definition and proposition (the Prüfer group, in three forms).** Let $p$ be a prime. The *Prüfer $p$-group* is
+
+  $$\mathbb{Z}(p^\infty) = \mathbb{Z}[1/p] / \mathbb{Z} = \lbrace \overline{a/p^n} : a \in \mathbb{Z},\ n \ge 0 \rbrace ,$$
+
+  a subgroup of $\mathbb{Q}/\mathbb{Z}$. Its *layers* are the subgroups $L_n = \langle \overline{1/p^n} \rangle$, $n \ge 0$. Two more descriptions:
+
+  - (b) $\mathbb{Z}(p^\infty)$ is the $p$-primary component of $\mathbb{Q}/\mathbb{Z}$: the set of elements of $\mathbb{Q}/\mathbb{Z}$ whose order is a power of $p$.
+  - (c) $\mathbb{Z}(p^\infty)$ is isomorphic to the group $\mu_{p^\infty}$ of complex numbers $z$ with $z^{p^n} = 1$ for some $n \ge 0$, under multiplication, by $\overline{x} \mapsto e^{2\pi i x}$. Under this isomorphism the layer $L_n$ goes to the group $\mu_{p^n}$ of $p^n$-th roots of unity.
+
+  So the three forms are one subgroup of $\mathbb{Q}/\mathbb{Z}$ described twice, and one multiplicative copy of it. This is the group, and these are the layers, of the data sheet [[grp.zoo.q-and-q-mod-z]], with the model by roots of unity of [[grp.zoo.circle]]. Case 2 above is $\mu_{2^\infty}$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 165
+  last: 176
+references:
+- grp.zoo.circle
+- grp.zoo.q-and-q-mod-z

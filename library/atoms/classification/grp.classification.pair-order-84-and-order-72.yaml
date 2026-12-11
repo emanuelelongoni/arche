@@ -1,0 +1,28 @@
+id: grp.classification.pair-order-84-and-order-72
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Two orders, two normal subgroups.**
+
+  *Case 1: order 84.* Let $G$ have order $84 = 2^2 \cdot 3 \cdot 7$. The number $n_7$ divides $12$ and is $1$ modulo $7$. The divisors of $12$ are $1, 2, 3, 4, 6, 12$, which are $1, 2, 3, 4, 6, 5$ modulo $7$; only $1$ qualifies. So $G$ has exactly one Sylow $7$-subgroup $P$. Every conjugate $g P g^{-1}$ is again a subgroup of order $7$, hence a Sylow $7$-subgroup, hence $P$. So $P$ is normal, and it has order $7$: it is neither $\lbrace e \rbrace$ nor $G$.
+
+  *Case 2: order 72.* Let $G$ have order $72 = 2^3 \cdot 3^2$. The number $n_3$ divides $8$ and is $1$ modulo $3$; of $1, 2, 4, 8$ only $1$ and $4$ qualify. If $n_3 = 1$, the Sylow $3$-subgroup, of order $9$, is normal as in Case 1. If $n_3 = 4$, let $G$ act by conjugation on the set of its four Sylow $3$-subgroups. This gives a homomorphism $\psi$ from $G$ to the group of permutations of a four-element set, which has $4! = 24$ elements. Since $72 > 24$, $\psi$ is not injective, so its kernel $K$ is not $\lbrace e \rbrace$. The Sylow $3$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so some element moves some Sylow $3$-subgroup, $\psi$ is not trivial, and $K \ne G$. The case $n_3 = 4$ happens: in $S_4 \times C_3$ the Sylow $3$-subgroups are the four subgroups $\langle c \rangle \times C_3$ with $c$ a $3$-cycle of $S_4$, and the kernel $K$ is the factor $\lbrace e \rbrace \times C_3$, of order $3$.
+
+  **Prompt.** Each argument produces a normal subgroup other than $\lbrace e \rbrace$ and $G$. Where does it come from in each case? Is there one construction that covers both, and what must the order of a simple group satisfy to escape it?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases $G$ acts by conjugation on its Sylow $p$-subgroups, for $p = 7$ and for $p = 3$. If there is only one, the action is on a single point and tells nothing, but the one Sylow subgroup is itself normal; it is not $\lbrace e \rbrace$, since $p$ divides $|G|$, and it is not $G$ unless $G$ is a $p$-group, which a non-abelian simple group is not (part 1 of [[grp.classification.simple-order-filters]] below). If there are $k > 1$, the action is a non-trivial homomorphism to the symmetric group on $k$ points, and its kernel is a normal subgroup other than $G$; it is not $\lbrace e \rbrace$ as soon as $|G|$ does not divide $k!$.
+
+  So a non-abelian simple group of order $n$ must have $n_p > 1$ for every prime $p$ dividing $n$, and $n$ must divide $n_p!$ for every such $p$. (For an abelian simple group $C_p$ both fail: $n_p = 1$, and $p$ does not divide $1!$.) The lesson sharpens $n_p!$ to $n_p!/2$, adds two more tests, and runs all of them over every order up to $200$. Only seven orders from $60$ to $200$ survive, and five of them fall to further arguments.
+
+  </details>
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 134
+  last: 151
+references:
+- grp.classification.simple-order-filters
+- grp.sylow.conjugacy

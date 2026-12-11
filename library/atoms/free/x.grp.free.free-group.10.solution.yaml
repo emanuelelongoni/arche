@@ -1,0 +1,41 @@
+id: x.grp.free.free-group.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Let $\varphi \colon X \to \mathbb{Z}$ send $a$ to $1$ and every other symbol to $0$. Under this assignment the value of a word is the sum of $\pm 1$ for each letter $a^{\pm 1}$ and $0$ for each other letter, which is $\sigma_a(w)$. By [[grp.free.universal-property]] the value on reduced words is a homomorphism; and deleting an inverse pair removes either one $a$ and one $a^{-1}$ or two letters that count $0$, so $\sigma_a(w) = \sigma_a(\rho(w))$.
+
+  (b) $\mathbb{Z}$ is abelian, so $\sigma_a(p q p^{-1} q^{-1}) = \sigma_a(p) + \sigma_a(q) - \sigma_a(p) - \sigma_a(q) = 0$, and a product of commutators also has $\sigma_a = 0$. But $\sigma_a(a) = 1$.
+
+  (c) If $a = w^n$ then $1 = \sigma_a(a) = n\, \sigma_a(w)$, so $n$ divides $1$, and $\lvert n \rvert = 1$.
+
+  (d) $\sigma_a(ab) = 1$, and the argument of (c) applies. $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 681
+  last: 704
+solves: x.grp.free.free-group.10
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.extend-from-a-free-basis]], to get $\sigma_a$ as a homomorphism with nothing to check;
+    [[tech.abelianise]], since the question is pushed into the abelian group $\mathbb{Z}$, where commutators
+    vanish and divisibility can be read off.'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]], to get $\sigma_a$ as a homomorphism with nothing to check;
+    [[tech.abelianise]], since the question is pushed into the abelian group $\mathbb{Z}$, where commutators
+    vanish and divisibility can be read off.'
+references:
+- grp.free.homs-out-of-a-presentation
+- grp.free.kernel-to-z2-infinite-rank
+- grp.free.universal-property
+- grp.solvable.abelianisation
+- tech.abelianise
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]], to get $\sigma_a$ as a homomorphism with nothing to check; [[tech.abelianise]],
+    since the question is pushed into the abelian group $\mathbb{Z}$, where commutators vanish and divisibility
+    can be read off.'
+  related_uses:
+  - '[[grp.free.homs-out-of-a-presentation]], where exponent sums give the largest abelian quotient of
+    a presented group; [[grp.free.kernel-to-z2-infinite-rank]]; [[grp.solvable.abelianisation]].'

@@ -1,0 +1,30 @@
+id: x.grp.series.jordan-holder.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $G \times H$ is isomorphic to $G$, so it has a composition series, of length $l(G)$, because an isomorphism carries composition series to composition series. By [[grp.series.composition-factors-of-products]], $H$ has a composition series and $l(G \times H) = l(G) + l(H)$. So $l(G) = l(G) + l(H)$, and $l(H) = 0$. A group with a composition series of length $0$ is trivial.
+
+  (b) Let $V$ be the group of sequences $(x_1, x_2, \dots)$ with each $x_i \in \mathbb{Z}/2$ and only finitely many $x_i \ne 0$, under addition in each place. The map $V \to V \times \mathbb{Z}/2$, $(x_1, x_2, x_3, \dots) \mapsto ((x_2, x_3, \dots), x_1)$, is a homomorphism, since addition is in each place; it is a bijection, with inverse $((y_1, y_2, \dots), z) \mapsto (z, y_1, y_2, \dots)$. So $V \cong V \times C_2$, and $V$ is not trivial. $V$ is infinite and abelian, so it has no composition series ([[grp.series.abelian-composition-series]]), and the argument of (a) has no length to compare.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 777
+  last: 793
+solves: x.grp.series.jordan-holder.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the composition length is preserved by isomorphism
+    and adds over direct products.'
+references:
+- grp.products.cancellation
+- grp.series.abelian-composition-series
+- grp.series.composition-factors-of-products
+- grp.series.eg-groups-without-composition-series
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the composition length is preserved by isomorphism and adds
+    over direct products.'
+  related_uses:
+  - '[[grp.products.cancellation]], which concerns $G \times H \cong G \times K$; [[grp.series.eg-groups-without-composition-series]]
+    has the group $V$; the same counting shows that, for $n \ge 2$, $C_n^a \cong C_n^b$ forces $a = b$.'

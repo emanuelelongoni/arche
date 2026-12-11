@@ -1,0 +1,29 @@
+id: x.grp.free.nielsen-schreier.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  $H$ is the set of words in which the exponents of $a$ have even sum. It has two cosets, and $T = \lbrace \epsilon, a \rbrace$ contains one word of each and is closed under prefixes. The representative of $g$ is $\epsilon$ if $g \in H$ and $a$ otherwise. Then
+
+  $$\gamma(\epsilon, a) = a \cdot a^{-1} = e, \quad \gamma(\epsilon, b) = b \cdot \epsilon = b, \quad \gamma(a, a) = a^2 \cdot \epsilon = a^2, \quad \gamma(a, b) = ab \cdot a^{-1} = aba^{-1} .$$
+
+  By [[grp.free.schreier-basis]] the elements $b$, $a^2$, $aba^{-1}$ are a free basis of $H$. (Another Schreier transversal is $\lbrace \epsilon, a^{-1} \rbrace$, which gives $b$, $a^{-1}ba$, $a^2$.)
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 659
+  last: 676
+solves: x.grp.free.nielsen-schreier.01
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]].'
+references:
+- grp.free.eg-even-length-subgroup
+- grp.free.false-subgroup-rank-at-most-ambient-rank
+- grp.free.schreier-basis
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - '[[grp.free.eg-even-length-subgroup]]; [[grp.free.false-subgroup-rank-at-most-ambient-rank]], where
+    these three elements were announced without proof.'

@@ -1,0 +1,33 @@
+id: x.grp.actions.fixed-point-congruence.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (4). It is the only inference that fails: step (5) follows from (3) and (4), and step (6) from (5), but because (4) is false the claim of step (5) is false in general, as the witness below shows. The conclusion $N_G(H) \ne H$ is true.
+
+  $hgH = gH$ means $g^{-1} h g \in H$ ([[grp.cosets.coset-equality]], with $a = g$ and $b = hg$), not $g^{-1} h g = h$. So $gH$ is fixed by $H$ exactly when $g^{-1} H g \subseteq H$, that is, when $g \in N_G(H)$ (see [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]]), and the centraliser is in general smaller than the normaliser.
+
+  *Witness that (4) and (5) fail.* In $S_4$ let $H = \langle (1\,2\,3\,4) \rangle$, of order $4$, with $[S_4 : H] = 6$ even. The coset $(1\,3)H$ is fixed by $H$, because $(1\,3)$ conjugates $(1\,2\,3\,4)$ to its inverse $(3\,2\,1\,4)$ and so normalises $H$; but $(1\,3)$ does not commute with $(1\,2\,3\,4)$. In fact $C_{S_4}(H) = H$: the class of $(1\,2\,3\,4)$ has $6$ elements, so its centraliser has order $4$ ([[grp.actions.orbit-stabiliser-finite-count]]) and is $H$. So step (5) is false here, while $N_{S_4}(H)$ has order $8$ and the conclusion holds.
+
+  Replacing $C_G(H)$ by $N_G(H)$ in steps (4) to (6) gives a correct proof.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 528
+  last: 554
+solves: x.grp.actions.fixed-point-congruence.09
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.interpret-the-fixed-points]].'
+references:
+- grp.actions.eg-normalisers-in-s4
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+- grp.cosets.coset-equality
+- tech.interpret-the-fixed-points
+- x.grp.actions.orbit-stabiliser.10
+annotations:
+  technique_note:
+  - '[[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - '[[grp.actions.eg-normalisers-in-s4]]; [[x.grp.actions.orbit-stabiliser.10]], where the flaw is likewise
+    to commute two elements without warrant.'

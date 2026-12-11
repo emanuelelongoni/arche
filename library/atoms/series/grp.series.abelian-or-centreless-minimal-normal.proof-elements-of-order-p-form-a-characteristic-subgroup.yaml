@@ -1,0 +1,74 @@
+id: grp.series.abelian-or-centreless-minimal-normal.proof-elements-of-order-p-form-a-characteristic-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on the two kinds.**
+
+  *Idea.* The centre of $N$ is characteristic in $N$, so it is $N$ or $1$. If it is $N$, the elements with $x^p = e$ form a non-trivial characteristic subgroup, hence everything. If it is $1$, the simple factors are non-abelian, they are the only minimal normal subgroups of $N$, and the product of one orbit of them under $G$ is normal in $G$.
+
+  $Z(N)$ is a characteristic subgroup of $N$ ([[grp.homs.centre-characteristic]], part 1), so it is normal in $G$ ([[grp.homs.characteristic-in-normal]]), and by minimality $Z(N) = N$ or $Z(N) = 1$. The first says that $N$ is abelian, the second (as $N \ne 1$) that it is not; so exactly one of (A), (B) can hold, once each is proved in its case.
+
+  *Case (A): $N$ abelian.* This is [[grp.solvable.abelian-minimal-normal-prime-exponent]]; the argument, in brief, is this. Pick $x \in N$, $x \ne e$, of order $m$, and a prime $p$ dividing $m$; then $x^{m/p}$ has order $p$ ([[grp.foundations.order-of-element]]). The set $\Omega = \lbrace y \in N : y^p = e \rbrace$ is a subgroup because $N$ is abelian, it is characteristic in $N$ ([[grp.homs.centre-characteristic]], part 3), and it is not trivial. So $\Omega$ is normal in $G$, and $\Omega = N$ by minimality: $N$ is an elementary abelian $p$-group, of order $p^k$ with $k \ge 1$ ([[grp.zoo.elementary-abelian]]). The statements about the vector space are parts 1 to 3 of [[grp.solvable.minimal-normal-irreducible-action]]: each $c_g$ is an automorphism of $N$, hence linear; a subgroup of $N$ is a subspace; and it is normal in $G$ exactly when every $c_g$ carries it into itself.
+
+  *Case (B): $Z(N) = 1$.* By [[grp.series.minimal-normal-subgroup]], $N = S_1 \times \cdots \times S_k$ with the $S_i$ simple and isomorphic to one another. (Part 1 is enough for this: an isomorphism from an external product $S \times \cdots \times S$ onto $N$ carries the coordinate subgroups to such $S_i$.) If one of them were abelian, all would be, and $N$ would be abelian (elements of different factors commute); so the $S_i$ are non-abelian. By parts 2 and 3 of [[grp.series.normal-subgroups-of-products-of-simple-groups]], $S_1, \dots, S_k$ are all the minimal normal subgroups of $N$, and any decomposition of $N$ as an internal direct product of non-abelian simple subgroups has exactly these factors. (A decomposition into simple subgroups cannot have an abelian factor, by part 4 of [[grp.series.direct-factors-and-normality]] and $Z(N) = 1$.)
+
+  For $g \in G$ the restriction of $c_g$ to $N$ is an automorphism of $N$, so it permutes $S_1, \dots, S_k$ (part 4 of the theorem on products). Let $O$ be the set of indices $j$ such that $S_j = g S_1 g^{-1}$ for some $g \in G$, and let $Q = S_O$ be the product of these $S_j$. For $h \in G$, conjugation by $h$ maps the set $\lbrace S_j : j \in O \rbrace$ onto itself, so $h Q h^{-1} = Q$. So $Q$ is a normal subgroup of $G$ with $1 \ne S_1 \le Q \le N$, and $Q = N$ by minimality of $N$. As the subgroups $S_I$ are different for different $I$, $O$ is the set of all indices: every $S_j$ is a conjugate of $S_1$ by an element of $G$, and hence any $S_i$ is conjugate to any $S_j$. $\blacksquare$
+
+
+  There is a second way to split the cases, set as Exercise 19: the derived subgroup of $N$ is characteristic too, so $N$ is abelian or equal to its derived subgroup. The two splits agree, and neither proof of the dichotomy "abelian or not" needs the structure theorem; only the description of case (B) does.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 440
+  last: 457
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.homs.centre-characteristic
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.homs.characteristic-in-normal
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.series.minimal-normal-subgroup
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.solvable.abelian-minimal-normal-prime-exponent
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+- atom: grp.solvable.minimal-normal-irreducible-action
+  citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.series.abelian-or-centreless-minimal-normal
+references:
+- grp.foundations.order-of-element
+- grp.homs.centre-characteristic
+- grp.homs.characteristic-in-normal
+- grp.series.direct-factors-and-normality
+- grp.series.minimal-normal-subgroup
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.minimal-normal-irreducible-action
+- grp.zoo.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
+    [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct, in two cases.

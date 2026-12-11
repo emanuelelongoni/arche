@@ -1,0 +1,51 @@
+id: grp.series.pair-doubling-on-z-and-on-the-prufer-group
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Doubling on $\mathbb{Z}$ and on the Prüfer $2$-group.**
+
+  *Case 1: $\mathbb{Z}$.* The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \ge 0$, and $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n$ divides $m$ ([[grp.zoo.z-subgroups]]). Above a non-zero subgroup $n\mathbb{Z}$ there are only the finitely many $d\mathbb{Z}$ with $d$ a positive divisor of $n$, so a strictly increasing sequence of subgroups of $\mathbb{Z}$ stops; a strictly decreasing one need not ([[grp.order.pair-z-and-prufer]]).
+
+  Let $d : \mathbb{Z} \to \mathbb{Z}$ be doubling, $d(x) = 2x$. It is a homomorphism, since $2(x + y) = 2x + 2y$. It is injective: $2x = 0$ only for $x = 0$. It is not surjective: $1$ is not twice an integer. Its powers are $d^k(x) = 2^k x$, with
+
+  $$\ker d^k = \lbrace 0 \rbrace \ \text{for every } k, \qquad d^k(\mathbb{Z}) = 2^k\mathbb{Z}: \quad \mathbb{Z} \supsetneq 2\mathbb{Z} \supsetneq 4\mathbb{Z} \supsetneq 8\mathbb{Z} \supsetneq \cdots .$$
+
+  The kernels are constant. The images form a strictly decreasing sequence that never stops.
+
+  *Case 2: the Prüfer $2$-group.* Let $P = \mathbb{Z}[\tfrac12]/\mathbb{Z}$, the group of classes $\overline{a/2^n} = a/2^n + \mathbb{Z}$ with $a \in \mathbb{Z}$ and $n \ge 0$ ([[grp.zoo.q-and-q-mod-z]]). For $a$ odd, the class $\overline{a/2^n}$ has order $2^n$: a multiple $k \cdot a/2^n$ is an integer exactly when $2^n$ divides $k$. Its layers are $L_n = \langle \overline{1/2^n} \rangle$, cyclic of order $2^n$, and its subgroups are
+
+  $$L_0 \subsetneq L_1 \subsetneq L_2 \subsetneq \cdots \qquad \text{and } P \text{ itself}$$
+
+  ([[grp.abelian.subgroups-of-prufer]] with $p = 2$). Below a proper subgroup $L_n$ there are only the $n + 1$ subgroups $L_0, \dots, L_n$, so a strictly decreasing sequence of subgroups of $P$ stops; the strictly increasing sequence of the layers does not.
+
+  Let $d : P \to P$ be doubling again, $d(x) = 2x$. It is surjective: $\overline{a/2^n} = 2 \cdot \overline{a/2^{n+1}}$. It is not injective: $\overline{1/2} \ne 0$ and $2 \cdot \overline{1/2} = \overline{1} = 0$. The kernel of $d^k$ is the set of $x$ with $2^k x = 0$, that is, the set of elements of order dividing $2^k$; by the remark on orders these are the classes $\overline{a/2^n}$ with $n \le k$, which form $L_k$. So
+
+  $$d^k(P) = P \ \text{for every } k, \qquad \ker d^k = L_k: \quad L_0 \subsetneq L_1 \subsetneq L_2 \subsetneq L_3 \subsetneq \cdots .$$
+
+  The images are constant. The kernels form a strictly increasing sequence that never stops.
+
+  **Prompt.** In each group one direction of strict inclusion must stop and the other need not. Doubling is injective and not surjective on one group, surjective and not injective on the other. Which of the two sequences, kernels of powers or images of powers, moves in each case, and in which direction? Could $\mathbb{Z}$ have a homomorphism to itself that is surjective and not injective? Could $P$ have one that is injective and not surjective?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  For any homomorphism $f$ from a group to itself, the kernels of $f, f^2, f^3, \dots$ increase and the images decrease. In $\mathbb{Z}$ increasing sequences of subgroups must stop, and the sequence that never stops is the decreasing one, the images $2^k\mathbb{Z}$. In $P$ decreasing sequences must stop, and the sequence that never stops is the increasing one, the kernels $L_k$. Each group lets doubling fail in the one way its subgroups leave room for.
+
+  The two failures cannot be exchanged. A surjective homomorphism $f : \mathbb{Z} \to \mathbb{Z}$ that is not injective would have strictly increasing kernels $\ker f \subsetneq \ker f^2 \subsetneq \cdots$, which $\mathbb{Z}$ does not allow; and an injective homomorphism $f : P \to P$ that is not surjective would have strictly decreasing images. Both statements are instances of [[grp.series.endomorphisms-under-chain-conditions]]. For $\mathbb{Z}$ this can be seen directly: a homomorphism $\mathbb{Z} \to \mathbb{Z}$ is $x \mapsto cx$ with $c = f(1)$, and it is surjective only for $c = \pm 1$, when it is injective.
+
+  The condition that every increasing sequence of subgroups stops is called Max, and the condition for decreasing sequences Min ([[grp.series.chain-conditions]]). $\mathbb{Z}$ satisfies Max and not Min, $P$ satisfies Min and not Max ([[grp.series.max-and-min-are-independent]]), and the two cases are mirror images: under $2^k\mathbb{Z} \leftrightarrow L_k$ inclusions are reversed and images of powers of $d$ are exchanged with kernels (Exercise 15).
+
+  </details>
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 136
+  last: 171
+references:
+- grp.abelian.subgroups-of-prufer
+- grp.order.pair-z-and-prufer
+- grp.series.chain-conditions
+- grp.series.endomorphisms-under-chain-conditions
+- grp.series.max-and-min-are-independent
+- grp.zoo.q-and-q-mod-z
+- grp.zoo.z-subgroups

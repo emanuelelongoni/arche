@@ -1,0 +1,21 @@
+id: grp.sylow.order-p-times-q-power.proof-smallest-prime-index.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Comparing the proofs.** The theorems on index below $p$ and on order $p q^k$ each have a Proof A and a Proof B, and the theorem on the core has one proof. Between them they use two ideas.
+
+  - *Count the Sylow subgroups* (Proof A of each of the two theorems). It needs the full counting theorem, and it gives the strongest conclusion, $n_p = 1$, whenever the arithmetic allows. It generalises to every forced order, such as $9982$ below, where no index is small.
+  - *Let $G$ act on cosets and compare with a factorial* (Proof B of each of the two theorems, and the proof of the theorem on the core). It needs a subgroup of the right index (here a Sylow subgroup, which exists by [[grp.sylow.existence]]), the coset action, the first isomorphism theorem and Lagrange's theorem, but not the counting theorem; it would work with any subgroup of the right index in place of a Sylow subgroup, and the uniqueness of the Sylow subgroup then comes from [[grp.sylow.normal-iff-unique]]. Its conclusion can be weaker, a normal subgroup inside $S$ rather than $S$ itself, but its reach is different: in a group of order $108 = 2^2 \cdot 3^3$ the order is not forced at $3$ (since $4 \equiv 1 \pmod 3$), yet $3^3 \nmid 4!$ gives a normal subgroup of order at least $9$ (Exercise 11).
+
+  Neither idea contains the other. Order $5^a \cdot 4$ falls to both. Order $9982$ falls only to counting, since the index of a Sylow $7$-subgroup is $1426$ and $7$ divides $1426!$ many times. For a group of order $108$, of these two ideas only the factorial gives a normal $3$-subgroup.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 213
+  last: 229
+source_proof_group:
+- grp.sylow.order-p-times-q-power.proof-special-case
+- grp.sylow.order-p-times-q-power.proof-smallest-prime-index
+references:
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique

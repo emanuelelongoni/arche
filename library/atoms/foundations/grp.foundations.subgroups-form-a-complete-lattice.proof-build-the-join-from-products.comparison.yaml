@@ -1,0 +1,22 @@
+id: grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** They reach the join from opposite sides, and they are different ideas.
+  Proof A works from above: the join is the intersection of everything that could contain it. That needs
+  nothing about groups beyond closure under intersections, so it works word for word for subspaces, subrings,
+  normal subgroups or any other family closed under intersections; but it says nothing about which elements
+  the join contains. Proof B works from below: it names the elements, and it needs the group operations
+  to do so, in particular that the inverse of an element of $U$ is again in $U$. Its description changes
+  with the kind of structure: for subspaces the elements of a join are finite sums of vectors from the
+  subspaces ([[grp.foundations.eg-subspaces-of-r3]]); for subgroups they are finite products; for a family
+  of sets with no operations there is no such description at all. Proof A generalises; Proof B computes.'
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 315
+  last: 330
+source_proof_group:
+- grp.foundations.subgroups-form-a-complete-lattice.proof-apply-the-intersection-theorem
+- grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products
+references:
+- grp.foundations.eg-subspaces-of-r3

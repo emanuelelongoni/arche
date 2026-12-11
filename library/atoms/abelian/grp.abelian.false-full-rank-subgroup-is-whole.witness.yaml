@@ -1,0 +1,18 @@
+id: grp.abelian.false-full-rank-subgroup-is-whole.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  For $n \ge 1$, $2\mathbb{Z}^n$, the vectors with every coordinate even, has the basis $2e_1, \dots, 2e_n$, so it is free of rank $n$, and it is not $\mathbb{Z}^n$: it has index $2^n$, by Step 2 of [[grp.abelian.rank-well-defined.proof-count-f-mod-2f]]. For $n = 1$ this is $2\mathbb{Z} \cong \mathbb{Z}$ inside $\mathbb{Z}$. The subgroup $H$ of [[grp.abelian.eg-basis-of-a-subgroup-of-z3]] is another witness, of index $2$ in $\mathbb{Z}^3$.
+
+  *Where the argument fails.* The vector-space proof extends a basis of the subspace to a basis of the whole space and counts: the extension has $n$ elements already, so nothing was added. Over $\mathbb{Z}$ the first step fails ([[grp.abelian.false-independent-set-extends-to-basis]]): $2e_1, \dots, 2e_n$ does not extend to a basis of $\mathbb{Z}^n$. What survives is that a subgroup of full rank has finite index (Exercise 10), and the index is the absolute value of a determinant ([[grp.abelian.index-is-determinant]]).
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 370
+  last: 378
+refutes: grp.abelian.false-full-rank-subgroup-is-whole
+references:
+- grp.abelian.eg-basis-of-a-subgroup-of-z3
+- grp.abelian.false-independent-set-extends-to-basis
+- grp.abelian.index-is-determinant
+- grp.abelian.rank-well-defined.proof-count-f-mod-2f

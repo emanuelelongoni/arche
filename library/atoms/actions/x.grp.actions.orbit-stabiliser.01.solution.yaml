@@ -1,0 +1,31 @@
+id: x.grp.actions.orbit-stabiliser.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The orbit is the set of all $12$ ordered pairs. The stabiliser is $\lbrace e, (3\,4) \rbrace$, of order $2$.
+
+  *Orbit.* Given a pair $(i, j)$ with $i \ne j$, let $k, l$ be the other two elements. The permutation sending $1 \mapsto i$, $2 \mapsto j$, $3 \mapsto k$, $4 \mapsto l$ carries $(1, 2)$ to $(i, j)$. So every one of the $4 \times 3 = 12$ pairs is in the orbit.
+
+  *Stabiliser.* $\sigma \cdot (1, 2) = (1, 2)$ means $\sigma(1) = 1$ and $\sigma(2) = 2$. Then $\sigma$ permutes $3$ and $4$ among themselves, so $\sigma$ is $e$ or $(3\,4)$.
+
+  *Check.* $12 \times 2 = 24 = |S_4|$, as [[grp.actions.orbit-stabiliser-finite-count]] requires.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 318
+  last: 337
+solves: x.grp.actions.orbit-stabiliser.01
+techniques: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.order-of-gl
+annotations:
+  technique_note:
+  - None from the registry. The action is given in the statement, and the orbit and the stabiliser are
+    read off from their definitions.
+  related_uses:
+  - The same count with ordered $k$-tuples of distinct elements gives $|S_n| = n(n-1)\cdots(n-k+1) \cdot
+    |S_{n-k}|$, and with ordered bases in place of tuples it gives the order of a general linear group
+    ([[grp.linear.order-of-gl]]). An action that is transitive on the ordered $k$-tuples of distinct points
+    is called $k$-transitive, so this exercise shows that $S_4$ is $2$-transitive on four points; multiply
+    transitive actions belong to the cluster on permutation groups.

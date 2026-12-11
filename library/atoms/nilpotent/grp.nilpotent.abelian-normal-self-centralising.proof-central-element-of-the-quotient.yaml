@@ -1,0 +1,86 @@
+id: grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on maximal abelian normal subgroups.**
+
+  *Idea.* For part 1: if the centraliser $C$ of $A$ were larger than $A$, the normal subgroup $C/A$ of the nilpotent group $G/A$ would contain a central element $xA$, and $A$ with $x$ adjoined would be a larger abelian normal subgroup. For part 3: count where conjugation can send a set of generators of $A$ chosen along a chain.
+
+  *Part 1.* Let $C = C_G(A)$. Since $A$ is abelian, $A \le C$. $C$ is normal in $G$: for $g \in G$, $g^{-1} C g$ is the centraliser of $g^{-1} A g = A$. Suppose $C \ne A$. Then $C/A$ is a non-trivial normal subgroup of $G/A$, which is nilpotent ([[grp.nilpotent.closure-properties]]). By [[grp.nilpotent.normal-meets-centre]] there is $x \in C$ with $xA \ne A$ and $xA \in Z(G/A)$. Let $B = A \langle x \rangle$, a subgroup because $x$ normalises $A$ (it even centralises it).
+
+  - $B$ is abelian: $A$ is abelian, $x$ commutes with every element of $A$ because $x \in C$, and powers of $x$ commute with each other.
+  - $B$ is normal in $G$: for $g \in G$, $g^{-1} A g = A$; and $x^g A = xA$ because $xA$ is central in $G/A$, so $x^g \in xA \subseteq B$. Hence $g^{-1} B g \le B$ for every $g$, and $B \trianglelefteq G$.
+  - $A < B$, because $x \notin A$.
+
+  This contradicts the maximality of $A$. So $C = A$.
+
+  *Part 2.* $A$ is normal, so $g y g^{-1} \in A$ for $y \in A$, and $y \mapsto g y g^{-1}$ is an automorphism of $A$ (its inverse is $y \mapsto g^{-1} y g$). The map $g \mapsto (y \mapsto g y g^{-1})$ is a homomorphism, since $g (h y h^{-1}) g^{-1} = (gh) y (gh)^{-1}$. (With the convention $y^g = g^{-1} y g$, the map $g \mapsto (y \mapsto y^g)$ reverses products, since $(y^g)^h = y^{gh}$; that is why the homomorphism uses $g y g^{-1}$.) Its kernel is the set of $g$ that commute with every element of $A$, which is $C_G(A)$, and $C_G(A) = A$ by part 1. This is the embedding of $N_G(A)/C_G(A) = G/A$ in $\mathrm{Aut}(A)$ of [[grp.homs.n-over-c]], with $N_G(A) = G$.
+
+  *Part 3.* Let $|G| = p^n$ and $|A| = p^a$.
+
+  *Step 1: a chain through $A$.* We build normal subgroups $1 = A_0 < A_1 < \cdots < A_a = A$ of $G$ with $|A_j| = p^j$ and $[A_j, G] \le A_{j-1}$. Suppose $A_j$ is built, $j < a$. Then $A/A_j$ is a non-trivial normal subgroup of the $p$-group $G/A_j$, which is nilpotent ([[grp.nilpotent.p-groups-nilpotent]]), so it contains an element $yA_j \ne A_j$ of $Z(G/A_j)$ ([[grp.nilpotent.normal-meets-centre]]). Its order is $p^m$ for some $m \ge 1$, by Lagrange's theorem, and $y^{p^{m-1}} A_j$ is a central element of order $p$ lying in $A/A_j$. Let $A_{j+1}/A_j$ be the subgroup it generates. It has order $p$, it is central in $G/A_j$, hence normal, so $A_{j+1}$ is normal in $G$ ([[grp.homs.correspondence]]); and $[A_{j+1}, G] \le A_j$ by [[grp.nilpotent.central-modulo-n]]. After $a$ steps the order reaches $p^a$, so $A_a = A$.
+
+  *Step 2: generators along the chain.* Choose $x_j \in A_j \setminus A_{j-1}$ for $1 \le j \le a$. Then $A_j = \langle x_1, \dots, x_j \rangle$, by induction on $j$: $A_{j-1} \langle x_j \rangle$ is a subgroup of $A_j$ (as $A$ is abelian) that is strictly larger than $A_{j-1}$, and $[A_j : A_{j-1}] = p$ is prime, so it is $A_j$. In particular $x_1, \dots, x_a$ generate $A$.
+
+  *Step 3: count.* For $g \in G$ and each $j$, $x_j^g = x_j [x_j, g] \in x_j A_{j-1}$, a set of $p^{j-1}$ elements. Send the right coset $A g$ to the tuple $(x_1^g, \dots, x_a^g)$. This is well defined, because $A$ is abelian and so $x_j^{wg} = x_j^g$ for $w \in A$. It is injective: if $x_j^g = x_j^{g'}$ for every $j$, then conjugation by $g$ and by $g'$ agree on a set of generators of $A$, hence on $A$, so $u = g' g^{-1}$ satisfies $u^{-1} y u = y$ for all $y \in A$; then $u \in C_G(A) = A$ by part 1, and $A g' = A g$. The tuples lie in a set of $p^{0} p^{1} \cdots p^{a-1} = p^{a(a-1)/2}$ elements, and there are $p^{n-a}$ right cosets of $A$. So $n - a \le a(a-1)/2$, that is $n \le a(a+1)/2$. $\blacksquare$
+
+  *What part 3 used.* Exactly three things: $C_G(A) = A$ (part 1); a chain of normal subgroups of $G$ from $1$ to $A$ with factors of order $p$, each of which $G$ centralises (it induces the identity on each factor), which exists in any finite $p$-group for any normal subgroup; and the count of the possible images of the chosen generators. In terms of part 2: let $S$ be the set of automorphisms $\alpha$ of $A$ that map each $A_j$ to itself and induce the identity on each factor $A_j/A_{j-1}$, that is, $\alpha(y) \in y A_{j-1}$ for every $y \in A_j$ and every $j$. An element $\alpha$ of $S$ is determined by $(\alpha(x_1), \dots, \alpha(x_a))$, because $x_1, \dots, x_a$ generate $A$, and $\alpha(x_j) \in x_j A_{j-1}$; so $S$ has at most $p^{a(a-1)/2}$ elements. For every $g \in G$ the automorphism $y \mapsto g y g^{-1}$ lies in $S$: each $A_j$ is normal in $G$, and for $y \in A_j$, $g y g^{-1} = y [y, g^{-1}] \in y A_{j-1}$ because $[A_j, G] \le A_{j-1}$. So the embedding of part 2, which is the conjugation map and is injective because $C_G(A) = A$, sends $G/A$ into $S$, and $p^{n-a} = |G/A| \le |S|$. Step 3 is this argument written out: the coset $A g$ is recorded by the automorphism $y \mapsto g^{-1} y g = y^g$ (the image of $g^{-1}$), evaluated at $x_1, \dots, x_a$. Both conditions on $S$ are needed. The automorphisms that only map each $A_j$ to itself can be more numerous than $p^{a(a-1)/2}$: for $A = C_3 \times C_3$ and a subgroup $A_1$ of order $3$, the automorphisms mapping $A_1$ to itself form a group of order $2 \cdot 2 \cdot 3 = 12 > 3$ (in a basis whose first vector spans $A_1$, they are the invertible upper triangular $2 \times 2$ matrices over $\mathbb{F}_3$).
+
+
+  No proof of part 1 by a different idea is known to the writer. For finite $p$-groups the same proof is [[grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient]].
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 348
+  last: 377
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.central-modulo-n
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.normal-meets-centre
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.p-groups-nilpotent
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.nilpotent.abelian-normal-self-centralising
+references:
+- grp.cosets.centraliser
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- grp.homs.n-over-c
+- grp.nilpotent.central-modulo-n
+- grp.nilpotent.closure-properties
+- grp.nilpotent.normal-meets-centre
+- grp.nilpotent.p-groups-nilpotent
+- grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Part 1 by contradiction with the maximality of $A$; part 3 by a count.

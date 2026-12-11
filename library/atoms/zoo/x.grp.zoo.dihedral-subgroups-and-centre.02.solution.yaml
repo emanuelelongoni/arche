@@ -1,0 +1,29 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  $s$ has order $2$. The rotation $r^3$ through half a turn satisfies $(r^3)^2 = r^6 = e$ and $r^3 \ne e$, so it has order $2$, and it is different from $s$, since $s$ is not a rotation. So there are at least two.
+
+  $r^3$ commutes with $r$, being a power of $r$. By the multiplication rule $r^3 s = s r^{-3}$, and $r^{-3} = r^3$ because $r^6 = e$; so $r^3 s = s r^3$. An element commuting with both generators commutes with every product of them, hence with every element of $D_6$.
+
+  In $D_5$ no element of order $2$ is central. The elements of order $2$ are the five reflections, since a rotation $r^k$ has order $5/\gcd(k, 5) \in \lbrace 1, 5 \rbrace$. A reflection $s r^k$ does not commute with $r$: $r (s r^k) = s r^{k-1}$ while $(s r^k) r = s r^{k+1}$, and $r^{k-1} \ne r^{k+1}$ since $r^2 \ne e$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 475
+  last: 492
+solves: x.grp.zoo.dihedral-subgroups-and-centre.02
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: centrality of $r^3$ is tested on $r$ and $s$ only.'
+references:
+- grp.linear.centre-of-gl
+- grp.zoo.dn-centre.proof-commute-with-both-generators
+- grp.zoo.false-group-of-even-order-has-a-central-involution
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: centrality of $r^3$ is tested on $r$ and $s$ only.'
+  related_uses:
+  - '[[grp.zoo.dn-centre.proof-commute-with-both-generators]]; the centre of $GL_n$ ([[grp.linear.centre-of-gl]]);
+    [[grp.zoo.false-group-of-even-order-has-a-central-involution]], of which $D_5$ is a witness.'

@@ -1,0 +1,40 @@
+id: grp.products.cancellation.proof-divide-the-hom-counts
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of cancellation: divide the homomorphism counts.**
+
+  *Idea.* Counting homomorphisms from a test group $L$ turns a direct product into a product of numbers. The number of homomorphisms into $G$ is at least $1$, so it can be divided out, and the counts for $A$ and $B$ agree for every $L$.
+
+  *Two facts about counts.* Let $L$ be a finite group. (i) If $\theta : X \to Y$ is an isomorphism, then $f \mapsto \theta \circ f$ is a bijection $\operatorname{Hom}(L, X) \to \operatorname{Hom}(L, Y)$, with inverse $f \mapsto \theta^{-1} \circ f$; so isomorphic groups receive equally many homomorphisms from $L$. (ii) By [[grp.products.product-universal-property]], $f \mapsto (p_1 \circ f, p_2 \circ f)$ is a bijection $\operatorname{Hom}(L, X \times Y) \to \operatorname{Hom}(L, X) \times \operatorname{Hom}(L, Y)$, so $\hom(L, X \times Y) = \hom(L, X) \hom(L, Y)$; with $n$ factors the same holds by the $n$-factor form ([[x.grp.products.direct-product.10]], part (a)), so $\hom(L, X^n) = \hom(L, X)^n$.
+
+  *Part 1.* For every finite $L$, (i) and (ii) give
+
+  $$\hom(L, A) \hom(L, G) = \hom(L, A \times G) = \hom(L, B \times H) = \hom(L, B) \hom(L, H) ,$$
+
+  and $\hom(L, G) = \hom(L, H)$ by (i). This number is at least $1$, since the map sending everything to $e$ is a homomorphism. Dividing by it gives $\hom(L, A) = \hom(L, B)$ for every finite $L$. As $A$ and $B$ are finite, [[grp.products.hom-counts-determine-group]] gives $A \cong B$.
+
+  *Part 2.* For every finite $L$, (i) and (ii) give $\hom(L, A)^n = \hom(L, A^n) = \hom(L, B^n) = \hom(L, B)^n$. Both counts are positive whole numbers, and $t \mapsto t^n$ is strictly increasing on them, so $\hom(L, A) = \hom(L, B)$, and [[grp.products.hom-counts-determine-group]] gives $A \cong B$.
+
+  *Where finiteness is used.* Twice. The counts $\hom(L, G)$, $\hom(L, A)$ and $\hom(L, B)$ must be finite numbers for the division in part 1 to mean anything; and [[grp.products.hom-counts-determine-group]] needs $A$ and $B$ finite, since its last step tests with $L = A$ and $L = B$. Finiteness of $G$ and $H$ themselves is not used: the proof goes through word for word when $A$ and $B$ are finite and $G$, $H$ are any groups receiving finitely many homomorphisms from each finite $L$ (for $G = H = \mathbb{Z}$, every count $\hom(L, \mathbb{Z})$ is $1$). Exercise 19 shows the first use failing and [[grp.products.false-cancellation-for-infinite-groups]] the second. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 468
+  last: 487
+cited_uses:
+- atom: grp.products.hom-counts-determine-group
+  citation: '[[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].'
+- atom: grp.products.product-universal-property
+  citation: '[[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].'
+legacy_target: grp.products.cancellation
+references:
+- grp.products.false-cancellation-for-infinite-groups
+- grp.products.hom-counts-determine-group
+- grp.products.product-universal-property
+- x.grp.products.direct-product.10
+annotations:
+  uses_note:
+  - '[[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].'
+  packaging:
+  - Direct.

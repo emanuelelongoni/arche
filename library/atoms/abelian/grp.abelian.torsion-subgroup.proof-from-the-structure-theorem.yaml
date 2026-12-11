@@ -1,0 +1,25 @@
+id: grp.abelian.torsion-subgroup.proof-from-the-structure-theorem
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of part 3: read it off the structure theorem.**
+
+  *Idea.* A product $\mathbb{Z}^s \times C_{d_1} \times \cdots \times C_{d_r}$ with some $d_i > 1$ has a non-zero element of finite order.
+
+  Let $G$ be finitely generated and torsion-free. Proof A of [[grp.abelian.finitely-generated-structure]], which does not use part 3, gives an isomorphism $\alpha : \mathbb{Z}^s \times C_{d_1} \times \cdots \times C_{d_r} \to G$ with $1 < d_1 \mid \cdots \mid d_r$. If $r \ge 1$, the element with $1$ in the place of $C_{d_1}$ and $0$ elsewhere has order $d_1 > 1$, so its image under $\alpha$ is a non-zero element of finite order in $G$, which is impossible. So $r = 0$, and $G \cong \mathbb{Z}^s$ is free abelian of rank $s$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 466
+  last: 477
+cited_uses:
+- atom: grp.abelian.finitely-generated-structure
+  citation: '[[grp.abelian.finitely-generated-structure]] (Proof A).'
+legacy_target: grp.abelian.torsion-subgroup
+references:
+- grp.abelian.finitely-generated-structure
+annotations:
+  uses_note:
+  - '[[grp.abelian.finitely-generated-structure]] (Proof A).'
+  packaging:
+  - Contradiction, on top of the structure theorem.

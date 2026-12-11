@@ -1,0 +1,44 @@
+id: x.grp.nilpotent.commutator-calculus.04.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True.
+
+  The four verdicts are what is marked. The proofs and witnesses below are the reasons for them and are not marked.
+
+  (a) The derived subgroup of $\gamma_2$ is $[\gamma_2, \gamma_2]$. In $S_3$ it is $[A_3, A_3] = 1$, while $\gamma_4(S_3) = A_3$. A nilpotent witness is $D_{16}$: $\gamma_2 = \langle r^2 \rangle$ is abelian and $\gamma_4 = \langle r^8 \rangle$ has order $2$. What is true is the inclusion $[\gamma_2, \gamma_2] \le \gamma_4$ ([[grp.nilpotent.commutators-of-series-terms]]).
+
+  (b) This is [[grp.nilpotent.lower-against-upper]] with $i = j = 2$: $[\gamma_2, Z_2] \le Z_0 = 1$. Directly: for $x \in Z_2$ the map $g \mapsto [x, g]$ takes values in $Z(G)$ and is a homomorphism, because by (C3) $[x, gh] = [x, h]\,[x, g]^h = [x, h]\,[x, g]$ when $[x, g]$ is central; a homomorphism to an abelian group is trivial on $G'$.
+
+  (c) In $S_4$ let $H = V_4$ and $K = \langle (1\,2) \rangle$. For $v \in V_4$, $[v, (1\,2)] = v^{-1} v^{(1\,2)}$: this is $e$ for $v = (1\,2)(3\,4)$, and it is $(1\,2)(3\,4)$ for $v = (1\,3)(2\,4)$ and for $v = (1\,4)(2\,3)$, since conjugation by $(1\,2)$ exchanges these two and their product is $(1\,2)(3\,4)$. So $[H, K] = \langle (1\,2)(3\,4) \rangle$, which is not normal in $S_4$: its conjugate by $(1\,2\,3)$ is $\langle (1\,3)(2\,4) \rangle$. What is true: $[H, K]$ is normal in $HK$ and lies in $H$ (parts 2 and 3 of [[grp.nilpotent.commutator-subgroup-basics]]).
+
+  (d) $G'' \le \gamma_4$ by [[grp.nilpotent.derived-length-bound]], so $G'' = 1$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 676
+  last: 707
+solves: x.grp.nilpotent.commutator-calculus.04
+techniques:
+- atom: tech.commutator-map-is-a-homomorphism
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.commutator-map-is-a-homomorphism]]
+    for the direct argument in (b).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.commutator-map-is-a-homomorphism]]
+    for the direct argument in (b).'
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.commutators-of-series-terms
+- grp.nilpotent.derived-length-bound
+- grp.nilpotent.false-lower-series-reaches-g-or-1
+- grp.nilpotent.grun-lemma
+- grp.nilpotent.lower-against-upper
+- tech.commutator-map-is-a-homomorphism
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.commutator-map-is-a-homomorphism]]
+    for the direct argument in (b).'
+  related_uses:
+  - The homomorphism $g \mapsto [x, g]$ for $x \in Z_2$ is how [[grp.nilpotent.grun-lemma]] is proved.
+    The witness $S_3$ in (a) is also the witness for [[grp.nilpotent.false-lower-series-reaches-g-or-1]].

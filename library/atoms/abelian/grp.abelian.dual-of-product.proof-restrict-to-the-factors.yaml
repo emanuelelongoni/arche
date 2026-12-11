@@ -1,0 +1,47 @@
+id: grp.abelian.dual-of-product.proof-restrict-to-the-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the dual of a product.**
+
+  *Idea.* A character of $G$ is a pair of characters, one on each factor, given by restriction; the inverse multiplies them back together.
+
+  Let $\Phi(\chi) = (\chi|_A, \chi|_B)$. A restriction of a homomorphism is a homomorphism, so $\Phi$ lands in $\widehat{A} \times \widehat{B}$, and $\Phi(\chi\psi) = \Phi(\chi)\Phi(\psi)$ because restriction commutes with the value-by-value product. So $\Phi$ is a homomorphism into a product, given by one homomorphism into each factor.
+
+  *Injective.* If $\chi|_A$ and $\chi|_B$ are trivial, then $\chi(ab) = \chi(a)\chi(b) = 1$ for all $a \in A$, $b \in B$, and every element of $G$ is such a product ([[grp.products.internal-direct-product]]).
+
+  *Surjective.* Let $\alpha \in \widehat{A}$, $\beta \in \widehat{B}$, and define $\chi(ab) = \alpha(a)\beta(b)$. This is well defined because each element of $G$ is $ab$ with $a \in A$, $b \in B$ in exactly one way. It is a homomorphism: elements of $A$ commute with elements of $B$ ([[grp.products.internal-direct-product]]), so $(ab)(a'b') = (aa')(bb')$, and $\chi$ of this is $\alpha(a)\alpha(a')\beta(b)\beta(b') = \chi(ab)\chi(a'b')$. Its restrictions are $\alpha$ and $\beta$.
+
+  *$s$ factors.* The same argument works word for word. By [[grp.products.internal-product-of-many]], each element of $G$ is $a_1 \cdots a_s$ with $a_l \in A_l$ in exactly one way, and elements of different factors commute. Let $\Phi(\chi) = (\chi|_{A_1}, \dots, \chi|_{A_s})$, a homomorphism as before. If every $\chi|_{A_l}$ is trivial, then $\chi(a_1 \cdots a_s) = \chi(a_1) \cdots \chi(a_s) = 1$, so $\Phi$ is injective. Given $\alpha_l \in \widehat{A_l}$, the rule $\chi(a_1 \cdots a_s) = \alpha_1(a_1) \cdots \alpha_s(a_s)$ is well defined by the uniqueness of the expression, and it is a homomorphism because $(a_1 \cdots a_s)(a_1' \cdots a_s') = (a_1 a_1') \cdots (a_s a_s')$, the factors commuting; its restriction to $A_l$ is $\alpha_l$. So $\Phi$ is onto, and this rule is its inverse.
+
+  For an external product the same argument applies to the subgroups of elements that are $e$ in every coordinate but one ([[grp.products.direct-product]]). $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 326
+  last: 343
+cited_uses:
+- atom: grp.abelian.character
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.direct-product]],
+    [[grp.abelian.character]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.direct-product]],
+    [[grp.abelian.character]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.direct-product]],
+    [[grp.abelian.character]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.direct-product]],
+    [[grp.abelian.character]].'
+legacy_target: grp.abelian.dual-of-product
+references:
+- grp.abelian.character
+- grp.products.direct-product
+- grp.products.internal-direct-product
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.direct-product]],
+    [[grp.abelian.character]].'
+  packaging:
+  - 'Direct: an explicit inverse.'

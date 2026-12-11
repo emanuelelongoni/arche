@@ -1,0 +1,15 @@
+id: grp.abelian.false-quotient-type-determined.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$, with $H = \langle x^2 \rangle$ and $K = \langle y \rangle$, both of order $2$. The coset $xK$ has order $4$ in $G/K$, since $x^2 \notin K$; so $G/K$ is cyclic of order $4$. But $g^2 \in G^2 = \langle x^2 \rangle = H$ for every $g$, so every element of $G/H$ has order at most $2$, and $G/H \cong C_2 \times C_2$.
+
+  *Where the argument fails.* Cancellation is about direct factors. $K$ is a direct factor, $G = \langle x \rangle \times K$, so $G/K \cong \langle x \rangle$. $H$ is not: a complement would be a subgroup of order $4$ meeting $H$ only in $e$, and all three subgroups of order $4$, namely $\langle x \rangle$, $\langle xy \rangle$ and $\lbrace e, x^2, y, x^2 y \rbrace$, contain $x^2$. The theorem [[grp.abelian.subgroup-and-quotient-types]] bounds $G/H$ by $G$; it does not compute $G/H$ from $H$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 400
+  last: 408
+refutes: grp.abelian.false-quotient-type-determined
+references:
+- grp.abelian.subgroup-and-quotient-types

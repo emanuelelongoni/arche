@@ -1,0 +1,22 @@
+id: grp.homs.extension-closed-class
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (closed classes and products).** Let $\mathfrak{X}$ be a class of groups such that:
+
+  - (i) *isomorphism:* if $A \in \mathfrak{X}$ and $B \cong A$, then $B \in \mathfrak{X}$;
+  - (ii) *quotients:* if $A \in \mathfrak{X}$ and $K \trianglelefteq A$, then $A/K \in \mathfrak{X}$;
+  - (iii) *extensions:* if $K \trianglelefteq A$ with $K \in \mathfrak{X}$ and $A/K \in \mathfrak{X}$, then $A \in \mathfrak{X}$.
+
+  Let $H \le G$ and $N \trianglelefteq G$ with $H \in \mathfrak{X}$ and $N \in \mathfrak{X}$. Then $HN \in \mathfrak{X}$.
+
+  Each of (ii) and (iii) is needed ([[grp.homs.false-closed-class-without-quotients]], [[grp.homs.false-closed-class-without-extensions]]). Condition (i) is bookkeeping: it lets a group isomorphic to a member stand in for it, and any class defined by a property of the group operation has it. Examples of such classes are in [[grp.homs.eg-extension-closed-classes]].
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 238
+  last: 248
+references:
+- grp.homs.eg-extension-closed-classes
+- grp.homs.false-closed-class-without-extensions
+- grp.homs.false-closed-class-without-quotients

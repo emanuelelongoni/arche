@@ -1,0 +1,21 @@
+id: x.grp.cosets.normal-subgroups.15
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  **Exercise 15.** The following argument claims: *if $G = \langle T \rangle$, $N = \langle S \rangle \le G$ and $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$, then $N \trianglelefteq G$.* Exactly one step contains an invalid inference. Which, and why? Give a hypothesis on $G$ under which the claim is nevertheless true.
+
+  > (1) For $t \in T$: $t N t^{-1} = \langle t S t^{-1} \rangle \subseteq N$, since $t S t^{-1} \subseteq N$ and $N$ is a subgroup.
+  > (2) Let $M' = \lbrace g \in G : g N g^{-1} \subseteq N \rbrace$. It contains $e$, and it is closed under products: if $g, h \in M'$ then $(gh) N (gh)^{-1} = g (h N h^{-1}) g^{-1} \subseteq g N g^{-1} \subseteq N$.
+  > (3) $M'$ is closed under inverses: if $g \in M'$, conjugating $g N g^{-1} \subseteq N$ by $g^{-1}$ gives $N \subseteq g^{-1} N g$, and therefore $g^{-1} N g \subseteq N$.
+  > (4) So $M'$ is a subgroup; by (1) it contains $T$, so it contains $\langle T \rangle = G$.
+  > (5) So $g N g^{-1} \subseteq N$ for every $g \in G$, and $N \trianglelefteq G$ by condition 2.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 730
+  last: 753
+task:
+  level: 3
+  marking: rule
+  form: find-flaw
+references: []

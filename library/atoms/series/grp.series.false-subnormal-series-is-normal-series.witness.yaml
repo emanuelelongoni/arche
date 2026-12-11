@@ -1,0 +1,16 @@
+id: grp.series.false-subnormal-series-is-normal-series.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $D_4 \ge \langle s, r^2 \rangle \ge \langle s \rangle \ge 1$, from the example above: $\langle s \rangle$ is not normal in $D_4$. Order $8$ is the least possible. In an abelian group every subgroup is normal, and the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), whose only subnormal series without repetition are $S_3 \ge 1$ and $S_3 \ge A_3 \ge 1$, both normal; a subgroup of order $2$ in $S_3$ is not normal, and the only subgroup properly containing it is $S_3$.
+
+  *Where the argument fails.* Normality is not transitive: $A \trianglelefteq B \trianglelefteq C$ does not give $A \trianglelefteq C$. A term of a subnormal series is a subnormal subgroup, of defect possibly more than $1$ ([[grp.series.subnormal-subgroup]]).
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 397
+  last: 405
+refutes: grp.series.false-subnormal-series-is-normal-series
+references:
+- grp.classification.order-up-to-7
+- grp.series.subnormal-subgroup

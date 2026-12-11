@@ -1,0 +1,51 @@
+id: grp.nilpotent.closure-properties.proof-lower-series-is-functorial
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the closure theorem: follow the lower central series.**
+
+  *Idea.* The lower central series of a subgroup sits inside that of $G$, the lower central series of a quotient is the image of that of $G$, and the lower central series of a product is the product of those of the factors. So when $\gamma_{c+1}(G)$ is trivial, so are the corresponding terms for subgroups and quotients.
+
+  *Part 1.* Let $H \le G$. We show $\gamma_i(H) \le \gamma_i(G)$ for every $i \ge 1$, by induction on $i$. For $i = 1$ this is $H \le G$. Suppose $\gamma_i(H) \le \gamma_i(G)$. Every generator $[a, b]$ of $\gamma_{i+1}(H) = [\gamma_i(H), H]$ has $a \in \gamma_i(H) \subseteq \gamma_i(G)$ and $b \in H \subseteq G$, so it is a generator of $[\gamma_i(G), G] = \gamma_{i+1}(G)$; hence $\gamma_{i+1}(H) \le \gamma_{i+1}(G)$. In particular $\gamma_{c+1}(H) \le \gamma_{c+1}(G) = \lbrace e \rbrace$, so $H$ is nilpotent of class at most $c$.
+
+  *Part 2.* Let $N \trianglelefteq G$. By [[grp.nilpotent.series-terms-characteristic]], $\gamma_{c+1}(G/N) = \gamma_{c+1}(G) N / N = N/N$, the trivial subgroup of $G/N$. So $G/N$ has class at most $c$. For a homomorphism $f$ out of $G$ the same fact gives $\gamma_{c+1}(f(G)) = f(\gamma_{c+1}(G)) = \lbrace e \rbrace$ directly.
+
+  *Part 3.* Let $P = K_1 \times \dots \times K_k$. For two factors, [[grp.nilpotent.series-of-products]] gives $\gamma_i(K_1 \times K_2) = \gamma_i(K_1) \times \gamma_i(K_2)$; writing $P$ as $(K_1 \times \dots \times K_{k-1}) \times K_k$ and inducting on $k$ gives
+
+  $$\gamma_i(P) = \gamma_i(K_1) \times \dots \times \gamma_i(K_k) \quad \text{for every } i \ge 1 .$$
+
+  This is trivial exactly when every $\gamma_i(K_j)$ is trivial, that is, when $i \ge c_j + 1$ for every $j$, that is, when $i \ge \max_j c_j + 1$. So the least $m$ with $\gamma_{m+1}(P) = \lbrace e \rbrace$ is $\max_j c_j$, and that is the class of $P$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 196
+  last: 213
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.nilpotent.series-of-products
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.nilpotent.closure-properties
+references:
+- grp.homs.first-isomorphism
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.series-of-products
+- grp.nilpotent.series-terms-characteristic
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct; part 1 by induction on the index $i$, part 3 by induction on the number of factors.

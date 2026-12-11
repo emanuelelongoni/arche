@@ -1,0 +1,17 @@
+id: grp.zoo.false-simple-groups-are-cyclic-or-alternating.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $PSL_2(\mathbb{F}_7)$ is simple ([[grp.zoo.psl2-f7-classes-and-simplicity]]) of order $168 = 2^3 \cdot 3 \cdot 7$. That is not a prime, and it is not $n!/2$ for any $n$: $5!/2 = 60$ and $6!/2 = 360$, and $n!/2$ increases with $n$. So $PSL_2(\mathbb{F}_7)$ is isomorphic to no group on the list.
+
+  *Where the argument fails.* There is no argument behind the statement, only a list of examples, and the families of linear groups $PSL_n(\mathbb{F}_q)$ give simple groups of orders unrelated to factorials ([[grp.linear.psl-simple]]). $168$ is the next order of a non-abelian simple group after $60$ ([[grp.classification.simple-up-to-200]]).
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 616
+  last: 624
+refutes: grp.zoo.false-simple-groups-are-cyclic-or-alternating
+references:
+- grp.classification.simple-up-to-200
+- grp.linear.psl-simple
+- grp.zoo.psl2-f7-classes-and-simplicity

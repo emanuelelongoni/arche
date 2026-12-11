@@ -1,0 +1,34 @@
+id: x.grp.products.goursat.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) Let $G = H \ne 1$ and let $L$ be the diagonal $\Delta = \lbrace (g, g) \rbrace$. Both projections are $G$, but for $g \ne e$ the pair $(g, e)$ is in $G \times G$ and not in $\Delta$. The smallest case is $G = C_2$.
+
+  (b) If $L = A \times B$ then $(a, e) \in L$ for all $a \in A$, so $L \supseteq A \times 1$. Conversely, if $A \times 1 \subseteq L$ then the first axis part is $A_0 = A$, so $A/A_0$ is trivial; by [[grp.products.goursat]] $B/B_0 \cong A/A_0$ is trivial too, so $B_0 = B$, and $L$ is the set of all $(a, b) \in A \times B$ (every pair satisfies the trivial condition), that is $L = A \times B$. The same holds with $1 \times B$ in place of $A \times 1$: $L$ is a product exactly when its Goursat quotient is trivial.
+
+  (c) By Lagrange's theorem $|A/A_0| = |A|/|A_0|$ divides $|A|$, which divides $|G|$; likewise $|B/B_0|$ divides $|H|$. The two quotients are isomorphic, so their common order divides $\gcd(|G|, |H|) = 1$. So $A_0 = A$, and (b) gives $L = A \times B$.
+
+  (d) The diagonal $\lbrace (0, 0), (1, 1) \rbrace$ of $\mathbb{Z}/2 \times \mathbb{Z}/2$ is normal, because the group is abelian, and it is not a product by (a). A non-abelian witness: the subgroup of pairs of equal sign in $S_3 \times S_3$ ([[grp.products.eg-equal-sign-pairs]]).
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 618
+  last: 644
+solves: x.grp.products.goursat.06
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.products.aut-of-coprime-product
+- grp.products.eg-equal-sign-pairs
+- grp.products.false-normal-subgroups-are-products
+- grp.products.goursat
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - '[[grp.products.aut-of-coprime-product]], part 2, which (c) reproves; [[grp.products.false-normal-subgroups-are-products]];
+    Exercise 5.'

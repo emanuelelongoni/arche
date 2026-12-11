@@ -1,0 +1,24 @@
+id: x.grp.actions.transitive-and-regular.06
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  **Exercise 6.** Let $G$ act transitively on $X$. The lines below, put in the right order, prove that the action is regular if and only if, for all distinct $g, h \in G$ and all $x \in X$, $g \cdot x \ne h \cdot x$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+  - **A.** Then $g \cdot x = x = e \cdot x$, so $g$ and $e$ send $x$ to the same point; by hypothesis they are not distinct, that is $g = e$.
+  - **B.** By orbit–stabiliser $|X| = |G|$, so the map $k \mapsto k \cdot x$ is a bijection.
+  - **C.** First suppose the action is regular, and let $g, h \in G$ and $x \in X$ with $g \cdot x = h \cdot x$.
+  - **D.** The stabiliser $G_x$ is trivial because the action is regular, so $h^{-1} g = e$, that is $g = h$. This proves the first direction.
+  - **E.** Conversely, suppose distinct elements send every point to distinct points, and let $x \in X$ and $g \in G_x$.
+  - **F.** Since the action is transitive, there is $k \in G$ with $k \cdot x = h \cdot x$.
+  - **G.** Acting by $h^{-1}$ on both sides of that equation gives $(h^{-1} g) \cdot x = x$, so $h^{-1} g \in G_x$.
+  - **H.** So every stabiliser is trivial; the action is transitive by hypothesis, so it is regular.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 547
+  last: 575
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

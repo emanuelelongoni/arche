@@ -1,0 +1,33 @@
+id: x.grp.zoo.dihedral-groups.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $\sigma\rho^4$; (b) $\rho^2$; (c) $\sigma\rho^2$; (d) $\sigma\rho^4$; (e) $\rho$.
+
+  All use $\rho^k\sigma = \sigma\rho^{-k}$ and $\sigma\rho^k\sigma = \rho^{-k}$ from [[grp.zoo.dn-normal-form]], with exponents modulo $7$.
+
+  (a) $\rho^3\sigma = \sigma\rho^{-3} = \sigma\rho^4$.
+  (b) $(\sigma\rho^3)(\sigma\rho^5) = (\sigma\rho^3\sigma)\rho^5 = \rho^{-3}\rho^5 = \rho^2$.
+  (c) A reflection has order $2$, so it is its own inverse.
+  (d) $\rho^5(\sigma\rho^3\sigma)\rho\sigma = \rho^5\rho^{-3}\rho\,\sigma = \rho^3\sigma = \sigma\rho^4$ by (a).
+  (e) $\sigma\rho^4\rho^6\sigma\rho^4 = (\sigma\rho^{10}\sigma)\rho^4 = \rho^{-10}\rho^4 = \rho^{-6} = \rho$. This is $\tau\rho^{-1}\tau = \rho$ for the reflection $\tau = \sigma\rho^4$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 533
+  last: 554
+solves: x.grp.zoo.dihedral-groups.01
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.free.metacyclic-by-generators
+- grp.zoo.dn-normal-form
+- grp.zoo.q8
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - The same rewriting, with a different rule for moving one generator past the other, computes in the
+    quaternion group ([[grp.zoo.q8]]) and in any semidirect product of two cyclic groups ([[grp.free.metacyclic-by-generators]]).

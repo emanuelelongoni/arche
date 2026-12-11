@@ -1,0 +1,34 @@
+id: x.grp.actions.orbit-stabiliser.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $G$ act on the set of its subgroups by $g \cdot K = g K g^{-1}$. This is an action: $e K e^{-1} = K$ and $(g g') K (g g')^{-1} = g (g' K g'^{-1}) g^{-1}$. The orbit of $H$ is the set of conjugates of $H$, and the stabiliser of $H$ is its normaliser $N = N_G(H) = \lbrace g \in G : g H g^{-1} = H \rbrace$ ([[grp.cosets.normaliser]]). By [[grp.actions.orbit-stabiliser-index]] the number of conjugates of $H$ is $[G : N]$.
+
+  Since $H \le N$, the index $[G : N]$ divides $[G : H]$, because $[G : H] = [G : N] \cdot [N : H]$ ([[grp.cosets.index-multiplicative]]). So $H$ has at most $[G : H]$ conjugates. Each conjugate has $|H|$ elements, and all of them contain $e$. So the union of the conjugates has at most
+
+  $$1 + [G : H] \cdot (|H| - 1) = 1 + |G| - [G : H]$$
+
+  elements. Because $H \ne G$ we have $[G : H] \ge 2$, so this is at most $|G| - 1$. Some element of $G$ is therefore missed. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 497
+  last: 516
+solves: x.grp.actions.orbit-stabiliser.09
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.cosets.normaliser
+- grp.sylow.counting
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]].'
+  related_uses:
+  - 'Counting conjugates as the index of a normaliser is the first step of [[grp.sylow.counting]]. For
+    infinite groups the statement fails: every invertible complex matrix is conjugate to an upper triangular
+    one, so for $n \ge 2$ the group $GL_n(\mathbb{C})$ is the union of the conjugates of a proper subgroup,
+    the invertible upper triangular matrices.'

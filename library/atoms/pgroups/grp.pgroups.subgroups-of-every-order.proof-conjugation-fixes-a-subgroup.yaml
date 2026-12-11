@@ -1,0 +1,35 @@
+id: grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **A further proof that a group of order $p^n$ has a normal subgroup of every order $p^k$: conjugation must fix one.**
+
+  *Idea.* There are $1$ modulo $p$ subgroups of order $p^k$, and conjugation moves them in orbits whose sizes are powers of $p$. The orbits cannot all have size divisible by $p$, so one has size $1$: a normal subgroup.
+
+  Let $0 \le k \le n$. By [[grp.pgroups.counting-subgroups]], with Proof A, $s_k(G) \equiv 1 \pmod p$; Proof A does not assume that a subgroup of order $p^k$ exists. Let $G$ act on the set $\mathcal{S}_k$ of subgroups of order $p^k$ by conjugation, as in Proof B. The orbit of $H$ has size $[G : N_G(H)]$ by [[grp.actions.orbit-stabiliser-index]], a divisor of $p^n$, so a power of $p$. The sizes of the orbits add up to $s_k(G)$, which is not divisible by $p$, so not every orbit has size divisible by $p$: some orbit has size $1$. Its one member $H$ satisfies $g H g^{-1} = H$ for all $g$, so $H$ is a normal subgroup of order $p^k$. In the language of the fixed-point congruence ([[grp.actions.fixed-point-congruence]]): $\nu_k(G) \equiv s_k(G) \equiv 1 \pmod p$, so $\nu_k(G) \ne 0$. $\blacksquare$
+
+  Using Proof B here instead of Proof A would not be circular, only roundabout: Proof B goes through [[grp.pgroups.counting-normal-subgroups]], which already says $\nu_k(G) \equiv 1$, hence $\nu_k(G) \ne 0$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 298
+  last: 309
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.pgroups.counting-subgroups]] (by Proof A), [[grp.actions.orbit-stabiliser]], [[grp.actions.fixed-point-congruence]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.pgroups.counting-subgroups]] (by Proof A), [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.fixed-point-congruence]].'
+- atom: grp.pgroups.counting-subgroups
+  citation: '[[grp.pgroups.counting-subgroups]] (by Proof A), [[grp.actions.orbit-stabiliser]], [[grp.actions.fixed-point-congruence]].'
+legacy_target: grp.pgroups.subgroups-of-every-order
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-index
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-subgroups
+annotations:
+  uses_note:
+  - '[[grp.pgroups.counting-subgroups]] (by Proof A), [[grp.actions.orbit-stabiliser-index]], [[grp.actions.fixed-point-congruence]].'
+  packaging:
+  - Direct; an existence proof by counting, with no subgroup constructed.

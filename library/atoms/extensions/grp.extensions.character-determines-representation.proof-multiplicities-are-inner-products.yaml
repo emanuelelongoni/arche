@@ -1,0 +1,51 @@
+id: grp.extensions.character-determines-representation.proof-multiplicities-are-inner-products
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that the character determines the representation.**
+
+  *Idea.* Take the inner product of $\chi_V$ with an irreducible character: by orthogonality it counts the summands of that type. The count does not mention the decomposition, so the decomposition did not matter, and two representations with the same character have the same number of summands of each type.
+
+  *Part 1, first formula.* By property 4 of [[grp.extensions.character]], $\chi_V = \chi_{U_1} + \dots + \chi_{U_k}$. The inner product is linear in its first argument, so for an irreducible representation $X$
+
+  $$\langle \chi_V, \chi_X \rangle = \sum_{i=1}^{k} \langle \chi_{U_i}, \chi_X \rangle ,$$
+
+  and by [[grp.extensions.character-orthogonality]] the $i$-th term is $1$ if $U_i \cong X$ and $0$ if not. So the sum is $m_X$. The left side does not depend on the decomposition.
+
+  *Part 4.* Let $Y_1, \dots, Y_s$ be irreducible representations no two of which are isomorphic, and suppose $c_1\chi_{Y_1} + \dots + c_s\chi_{Y_s} = 0$ with $c_j \in \mathbb{C}$. Taking the inner product with $\chi_{Y_l}$ and using orthogonality gives $c_l = 0$, for each $l$. So the $\chi_{Y_j}$ are linearly independent. They lie in the space of class functions (property 2 of [[grp.extensions.character]]), whose dimension is the number $k'$ of conjugacy classes of $G$; so $s \le k'$. Hence there are at most $k'$ isomorphism classes of irreducible representations, and a list $X_1, \dots, X_r$ of representatives, as used in the statement, exists.
+
+  *Part 1, the remaining formulas.* Every $U_i$ is isomorphic to exactly one $X_j$. Grouping the summands of $\chi_V = \sum_i \chi_{U_i}$ by that $j$, and using property 3 of [[grp.extensions.character]], gives $\chi_V = \sum_j m_j\chi_j$. Then $\langle \chi_V, \chi_V \rangle = \sum_{j,l} m_j m_l \langle \chi_j, \chi_l \rangle = \sum_j m_j^2$ by orthogonality; the $m_j$ are real, so no conjugates appear.
+
+  *Part 2.* Isomorphic representations have the same character by property 3 of [[grp.extensions.character]]. Conversely let $\chi_V = \chi_W$, and decompose $V = U_1 \oplus \dots \oplus U_k$ and $W = U_1' \oplus \dots \oplus U_l'$ into irreducible invariant subspaces. By part 1, for each $j$ the number of $i$ with $U_i \cong X_j$ and the number of $i'$ with $U_{i'}' \cong X_j$ are both $\langle \chi_V, \chi_j \rangle$. So $k = l$ and there is a bijection $\beta$ of the index set with $U_i \cong U_{\beta(i)}'$ for every $i$. Choose isomorphisms of representations $S_i : U_i \to U_{\beta(i)}'$ and define $S : V \to W$ by $S(u_1 + \dots + u_k) = S_1u_1 + \dots + S_ku_k$ for $u_i \in U_i$. This is well defined and linear because $V$ is the direct sum of the $U_i$; it is bijective because $W$ is the direct sum of the $U_{\beta(i)}'$ and each $S_i$ is bijective; and it commutes with the action of every $g$ because each $U_i$ is invariant and each $S_i$ commutes with the action. So $V \cong W$.
+
+  *Part 3.* If $V$ is irreducible, $\langle \chi_V, \chi_V \rangle = 1$ by [[grp.extensions.character-orthogonality]]. Conversely, if $\sum_j m_j^2 = 1$ with the $m_j$ non-negative integers, then one $m_j$ is $1$ and the others are $0$, so the number of summands $k = \sum_j m_j$ is $1$ and $V = U_1$ is irreducible. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 507
+  last: 528
+cited_uses:
+- atom: grp.extensions.character
+  citation: '[[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]].
+    Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: grp.extensions.character-orthogonality
+  citation: '[[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]].
+    Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: grp.extensions.complete-reducibility
+  citation: '[[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]].
+    Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: tech.take-inner-products-with-the-irreducible-characters
+  citation: '[[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]].
+    Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
+legacy_target: grp.extensions.character-determines-representation
+references:
+- grp.extensions.character
+- grp.extensions.character-orthogonality
+- grp.extensions.complete-reducibility
+- tech.take-inner-products-with-the-irreducible-characters
+annotations:
+  uses_note:
+  - '[[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]].
+    Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
+  packaging:
+  - Direct.

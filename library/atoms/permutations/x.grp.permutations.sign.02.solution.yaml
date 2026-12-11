@@ -1,0 +1,29 @@
+id: x.grp.permutations.sign.02.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Eight types: $1^7$, $3\,1^4$, $2^2\,1^3$, $5\,1^2$, $4\,2\,1$, $3^2\,1$, $3\,2^2$, $7$, with $1 + 70 + 105 + 504 + 630 + 280 + 210 + 720 = 2520$ permutations.
+
+  A permutation of $S_7$ is even exactly when $7 - c(\sigma)$ is even ([[grp.permutations.sign-formulas]]), that is, when it has an odd number $c$ of cycles, fixed points included: $c = 7, 5, 3$ or $1$. The cycle types with $7$ parts: $1^7$. With $5$ parts: $3\,1^4$ and $2^2\,1^3$. With $3$ parts: $5\,1^2$, $4\,2\,1$, $3^2\,1$, $3\,2^2$. With $1$ part: $7$.
+
+  The number of permutations of a type is $7!$ divided by the product, over the cycle lengths $k$ that occur, of $k^{m_k} m_k!$, where $m_k$ is the number of cycles of length $k$ ([[grp.permutations.count-by-cycle-type]]). This gives $5040/5040 = 1$; $5040/(3 \cdot 24) = 70$; $5040/(4 \cdot 2 \cdot 6) = 105$; $5040/(5 \cdot 2) = 504$; $5040/(4 \cdot 2) = 630$; $5040/(9 \cdot 2) = 280$; $5040/(3 \cdot 4 \cdot 2) = 210$; $5040/7 = 720$. The sum is $2520 = 7!/2$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 557
+  last: 574
+solves: x.grp.permutations.sign.02
+techniques: []
+references:
+- grp.permutations.alternating-group
+- grp.permutations.count-by-cycle-type
+- grp.permutations.eg-sign-by-cycle-type
+- grp.permutations.sign-formulas
+annotations:
+  technique_note:
+  - None from the registry. The list is read off the formula $(-1)^{n - c}$ and the counts off the formula
+    for the size of a cycle type.
+  related_uses:
+  - That exactly half of $S_n$ is even for $n \ge 2$ is part of [[grp.permutations.alternating-group]];
+    Exercise 20 obtains it again by setting $x = 1$ in a polynomial identity. The same tally for $S_5$
+    and $S_6$ is [[grp.permutations.eg-sign-by-cycle-type]].

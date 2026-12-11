@@ -1,0 +1,42 @@
+id: x.grp.free.cyclic-reduction.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  In each case let $\varphi$ be an injective homomorphism from the group into a free group $F$, and derive a contradiction.
+
+  (a) Let $x = \varphi(1)$; $x \ne e$ since $\varphi$ is injective. For every integer $k \ge 1$, $1 = k \cdot (1/k)$ in $\mathbb{Q}$ ([[grp.zoo.q-and-q-mod-z]]), so $x = \varphi(1/k)^k$ is a $k$-th power in $F$. But if $x = h^k$ then $h \ne e$ and $\ell(x) = \ell(h^k) \ge k$ by [[grp.free.free-groups-torsion-free]]. Taking $k = \ell(x) + 1$ gives a contradiction.
+
+  (b) $s = \varphi(1, 0)$ and $t = \varphi(0, 1)$ commute and are not $e$. By [[grp.free.commuting-elements]], $s = w^i$ and $t = w^j$ with $i, j \ne 0$. Then $\varphi(j, 0) = s^j = w^{ij} = t^i = \varphi(0, i)$, so $(j, 0) = (0, i)$ and $i = j = 0$, a contradiction.
+
+  (c) In $K$, $\beta^2$ commutes with $\alpha$ and with $\beta$, while $\alpha$ and $\beta$ do not commute, and none of the three is the identity. Their images under $\varphi$ are elements of $F$ other than $e$ with $\varphi(\alpha)$ and $\varphi(\beta)$ both commuting with $\varphi(\beta^2)$ and not with each other. That contradicts consequence 2 of [[grp.free.centralisers-cyclic]]. $\blacksquare$
+
+  Part (c) also follows from (b). The translations $\alpha \colon (x, y) \mapsto (x, y + 1)$ and $\beta^2 \colon (x, y) \mapsto (x + 2, y)$ commute, and $(m, n) \mapsto \beta^{2m} \alpha^n$, the translation by $(2m, n)$, is an injective homomorphism $\mathbb{Z} \times \mathbb{Z} \to K$; so $K$ contains a copy of $\mathbb{Z} \times \mathbb{Z}$, and a subgroup of $F$ isomorphic to $K$ would contain one too. All three parts also follow from the fact that every abelian subgroup of a free group is cyclic ([[grp.free.abelian-subgroups-cyclic]]): $\mathbb{Q}$ and $\mathbb{Z} \times \mathbb{Z}$ are abelian and not cyclic, and $K$ contains $\mathbb{Z} \times \mathbb{Z}$. The proof of (c) given above uses instead the transitivity of commuting, and does not need to find an abelian subgroup.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 845
+  last: 866
+solves: x.grp.free.cyclic-reduction.15
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: each part finds a property that a free group has and
+    that passes to subgroups (bounded roots, commuting elements sharing a root, transitivity of commuting)
+    and shows that the given group lacks it.'
+references:
+- grp.free.abelian-subgroups-cyclic
+- grp.free.centralisers-cyclic
+- grp.free.commuting-elements
+- grp.free.false-free-times-z-is-free
+- grp.free.false-torsion-free-two-generator-is-free
+- grp.free.free-groups-torsion-free
+- grp.free.nielsen-schreier
+- grp.zoo.q-and-q-mod-z
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: each part finds a property that a free group has and that passes
+    to subgroups (bounded roots, commuting elements sharing a root, transitivity of commuting) and shows
+    that the given group lacks it.'
+  related_uses:
+  - '[[grp.free.false-torsion-free-two-generator-is-free]] uses the property in (a); [[grp.free.false-free-times-z-is-free]]
+    the one in (c); [[grp.free.nielsen-schreier]] says much more: every subgroup of a free group is free.'

@@ -1,0 +1,42 @@
+id: x.grp.products.semidirect-isomorphism-criterion.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) **False.** $N = C_8$, $H = C_2$, multipliers $3$ and $5$: both actions are injective, so both kernels are trivial, but the groups have $5$ and $3$ involutions (Case 2 of the pair).
+
+  (b) **True.** Equal subgroups are conjugate, and $H$ is finite cyclic; this is part 2 of [[grp.products.semidirect-cyclic-acting-group]].
+
+  (c) **False.** $N = C_3$, $H = C_4 \times C_2$, with the action through the first factor and the action through the second: both images are all of $\operatorname{Aut}(C_3)$, and the groups have $3$ and $7$ involutions ([[grp.products.false-same-image-same-product]]).
+
+  (d) **False.** $N = S_3$, $H = C_2$ acting by conjugation by a transposition, against the trivial action: both products are $S_3 \times C_2$ (Exercise 5), and the kernels have orders $1$ and $2$.
+
+  (e) **True.** By parts 3 and 4 of [[grp.products.semidirect-isomorphism-converse]], $\varphi \sim \psi$, and then $\ker \psi = \beta(\ker \varphi)$ for an automorphism $\beta$ of $H$ ([[grp.products.equivalent-actions]]).
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 687
+  last: 714
+solves: x.grp.products.semidirect-isomorphism-criterion.07
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.drop-a-hypothesis]]: (d)
+    is (e) without coprimality, and (c) is (b) without "cyclic".'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.drop-a-hypothesis]]: (d)
+    is (e) without coprimality, and (c) is (b) without "cyclic".'
+references:
+- grp.classification.false-inequivalent-actions-differ
+- grp.products.equivalent-actions
+- grp.products.false-complements-conjugate
+- grp.products.false-same-image-same-product
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-isomorphism-converse
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.drop-a-hypothesis]]: (d) is (e)
+    without coprimality, and (c) is (b) without "cyclic".'
+  related_uses:
+  - '[[grp.classification.false-inequivalent-actions-differ]] gives a witness for (d) with $N = D_4$;
+    [[grp.products.false-complements-conjugate]] is the failure behind it.'

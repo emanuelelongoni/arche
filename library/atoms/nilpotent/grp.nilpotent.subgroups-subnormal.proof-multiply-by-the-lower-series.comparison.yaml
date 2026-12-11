@@ -1,0 +1,25 @@
+id: grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: '**Comparing the two proofs.** Again one idea: for any central series $(G_k)$ of length $n$, the
+  products $H G_k$ form a subnormal chain from $H$ to $G$ of $n$ steps. The two chains can differ. Since
+  $\gamma_{c+1-k} \le Z_k$ ([[grp.nilpotent.central-series]]), the chain of Proof B lies term by term
+  inside the chain of Proof A: $H \gamma_{c+1-k} \le H Z_k$. Part 2, the tower of normalisers, is the
+  extra information of Proof A, and it can also be had from the lower series: the same induction shows
+  $H \gamma_{c+1-k} \le N^k(H)$. Part 2 also gives a second subnormal chain from $H$ to $G$ of at most
+  $c$ steps, the tower itself, since each $N^k(H)$ is normal in $N^{k+1}(H)$ by definition; that proves
+  the subnormality claim of part 1, though not the particular chain $H Z_i$. For a finite group the normaliser
+  condition alone also gives subnormality, without the bound $c$: the tower increases strictly until it
+  reaches $G$, and a finite group has no infinite strictly increasing chain of subgroups. That is how
+  [[tech.climb-by-normalisers]] is used for finite $p$-groups.'
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 266
+  last: 281
+source_proof_group:
+- grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-upper-series
+- grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series
+references:
+- grp.nilpotent.central-series
+- tech.climb-by-normalisers

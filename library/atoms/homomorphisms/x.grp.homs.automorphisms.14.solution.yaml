@@ -1,0 +1,43 @@
+id: x.grp.homs.automorphisms.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $2$, $6$, $2$, $2$. The equation holds for $C_2 \times C_3$ ($2 = 1 \times 2$) and fails for $C_2 \times C_2$ ($6 \ne 1 \times 1$).
+
+  *$C_4 = \langle g \rangle$.* An automorphism sends $g$ to an element of order $4$, which is $g$ or $g^3$, and is fixed by that image. Both work: $g^3 = g^{-1}$, and inversion is an automorphism of an abelian group. So $2$.
+
+  *$C_2 \times C_2$.* This is $V_4$; $6$ by [[grp.homs.aut-of-v4]].
+
+  *$C_6 = \langle g \rangle$.* The elements of order $6$ are $g$ and $g^5 = g^{-1}$; as for $C_4$, there are $2$.
+
+  *$C_2 \times C_3$.* The element $(1, 1)$ (written additively) has order $\mathrm{lcm}(2, 3) = 6$, so the group is cyclic of order $6$, isomorphic to $C_6$, and by Exercise 3 its automorphism group is isomorphic to that of $C_6$: $2$.
+
+  For the factors: $\operatorname{Aut}(C_2)$ is trivial, since an automorphism fixes $e$ and, being a bijection, then also fixes the other element. $\operatorname{Aut}(C_3)$ has $2$ elements: an automorphism of $C_3 = \langle h \rangle$ is fixed by the image of $h$, which has order $3$ and so is $h$ or $h^2 = h^{-1}$; and both the identity and inversion are automorphisms, $C_3$ being abelian. (These are the cyclic rows of [[grp.homs.eg-out-small-groups]].)
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 866
+  last: 889
+solves: x.grp.homs.automorphisms.14
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.transport-structure-along-an-isomorphism]]
+    (for $C_2 \times C_3$, through Exercise 3).'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.transport-structure-along-an-isomorphism]]
+    (for $C_2 \times C_3$, through Exercise 3).'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.aut-of-v4
+- grp.homs.eg-out-small-groups
+- grp.homs.false-aut-of-product
+- grp.products.aut-of-product-factorwise
+- tech.pin-down-a-map-by-generator-images
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.transport-structure-along-an-isomorphism]] (for
+    $C_2 \times C_3$, through Exercise 3).'
+  related_uses:
+  - '[[grp.products.aut-of-product-factorwise]], which proves the coprime case in general; [[grp.homs.false-aut-of-product]];
+    [[grp.homs.aut-of-cyclic]].'

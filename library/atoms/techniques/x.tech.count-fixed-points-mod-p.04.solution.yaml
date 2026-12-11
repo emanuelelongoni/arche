@@ -1,0 +1,30 @@
+id: x.tech.count-fixed-points-mod-p.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The rotations form a group of order $6$, not a prime power, and the question asks for a number of orbits, not for fixed points. Both point away from the move and towards averaging.
+
+  **Answer.** $14$.
+
+  The rotation group $C_6 = \langle \rho \rangle$ acts on the $2^6 = 64$ colourings. The rotation $\rho^k$ fixes a colouring exactly when the colouring is constant on each cycle of $\rho^k$ on the six positions; $\rho^k$ has $\gcd(k, 6)$ cycles, so it fixes $2^{\gcd(k, 6)}$ colourings. For $k = 0, \dots, 5$ these are $64, 2, 4, 8, 4, 2$, with sum $84$. By [[grp.actions.orbit-counting]] the number of orbits is $84 / 6 = 14$.
+
+  A count modulo $2$ or $3$ would say little: orbits of sizes $1$, $2$, $3$ and $6$ all occur (for instance black–white–black–white–black–white has an orbit of size $2$, and black–black–white–black–black–white one of size $3$).
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 290
+  last: 309
+solves: x.tech.count-fixed-points-mod-p.04
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.colouring-count
+- grp.actions.necklace-count
+- grp.actions.orbit-counting
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.necklace-count]]; [[grp.actions.colouring-count]].'

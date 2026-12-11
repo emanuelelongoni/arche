@@ -1,0 +1,51 @@
+id: grp.foundations.generators-of-cyclic.proof-order-of-power
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on generators: in the finite case, generators are the elements of largest order.**
+
+  *Idea.* In a cyclic group of order $n$ the generators are exactly the elements of order $n$, and the order of $g^k$ is $n / \gcd(n, k)$.
+
+  *Part 1.* Let $|g| = n$. By part 1 of [[grp.foundations.order-of-cyclic-group]], $G = \langle g \rangle$ has exactly the $n$ elements $e, g, \dots, g^{n-1}$, and these are pairwise different; so every element of $G$ is $g^k$ for exactly one $k$ with $0 \le k \le n - 1$. By part 2 of the same theorem, an element of the finite group $G$ of order $n$ generates $G$ if and only if its order is $n$. By [[grp.foundations.order-of-power]], $|g^k| = n / \gcd(n, k)$ for every integer $k$, and this equals $n$ if and only if $\gcd(n, k) = 1$. So $g^k$ generates $G$ if and only if $\gcd(k, n) = 1$.
+
+  Taking for each element its exponent $k$ in the range $0, \dots, n - 1$ lists every generator exactly once. So the number of generators is the number of integers $k$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$, which is $\varphi(n)$ by count 1 of [[grp.foundations.totient]]. A one-element set $\lbrace x \rbrace$ generates $G$ exactly when $\langle x \rangle = G$ ([[grp.foundations.generating-set]]), that is, when $x$ is a generator; and $x \mapsto \lbrace x \rbrace$ is a bijection from the generators to the one-element generating sets. This gives the statement about generating sets.
+
+  *Part 2.* Let $g$ have infinite order. If $g^k$ generates $G$, then $g \in \langle g^k \rangle$, so $g$ is a power of $g^k$, and part 3 of [[grp.foundations.order-of-power-infinite]] gives $k = 1$ or $k = -1$. Conversely $g^1 = g$ generates $G$ by hypothesis, and $g^{-1}$ generates the same subgroup as $g$ by part 4 of [[grp.foundations.powers-of-a-power]]. The two are different: $g = g^{-1}$ would give $g^2 = e$, and $g$ would have finite order. Since every element of $G$ is a power of $g$, these are all the generators, and as in part 1 they correspond to the one-element generating sets $\lbrace g \rbrace$ and $\lbrace g^{-1} \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 161
+  last: 174
+cited_uses:
+- atom: grp.foundations.generating-set
+  citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+- atom: grp.foundations.order-of-power-infinite
+  citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+- atom: grp.foundations.powers-of-a-power
+  citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+- atom: grp.foundations.totient
+  citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+legacy_target: grp.foundations.generators-of-cyclic
+references:
+- grp.foundations.generating-set
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.order-of-power-infinite
+- grp.foundations.powers-of-a-power
+- grp.foundations.totient
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
+    [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
+  packaging:
+  - Direct; a chain of equivalences, then a count. The two parts are proved separately.

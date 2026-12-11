@@ -1,0 +1,77 @@
+id: x.grp.classification.list-up-to-15.15.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $C_2 \times C_8$: $2{:}3,\ 4{:}4,\ 8{:}8$. $C_2 \times C_4 \times C_2$: $2{:}7,\ 4{:}8$. $C_2^4$: $2{:}15$. $C_2 \times D_4$: $2{:}11,\ 4{:}4$. $C_2 \times Q_8$: $2{:}3,\ 4{:}12$. $C_4 \times C_4$: $2{:}3,\ 4{:}12$. (b) $C_2 \times Q_8$ and $C_4 \times C_4$ share; all six are pairwise non-isomorphic. (c) $M$ has $2{:}3,\ 4{:}12$ too. (d) The number of squares, $4$, $3$, $2$ for $C_4 \times C_4$, $M$, $C_2 \times Q_8$, separates all three. The numbers of subgroups of orders $2$, $4$, $8$ are $3, 7, 3$ for $C_4 \times C_4$ and for $M$ and $3, 7, 7$ for $C_2 \times Q_8$: they separate $C_2 \times Q_8$ from the other two, but not $M$ from $C_4 \times C_4$.
+
+  (a) The order of $(c, g)$ is the least common multiple of the orders of $c$ and $g$. So $(c, g)$ satisfies $x^d = e$ exactly when $c^d = e$ and $g^d = e$, and $s_d(C_2 \times G) = s_d(C_2)\, s_d(G)$. With $s_d(C_2) = 2$ for even $d$: for $C_8$, $s_2, s_4, s_8 = 2, 4, 8$ give $4, 8, 16$, so $3$ of order $2$, $4$ of order $4$, $8$ of order $8$. For $C_4 \times C_2$, $s_2, s_4 = 4, 8$ give $8, 16$: $7$ and $8$. For $C_2^3$, $s_2 = 8$ gives $16$: $15$. For $D_4$, $s_2, s_4 = 6, 8$ give $12, 16$: $11$ and $4$. For $Q_8$, $s_2, s_4 = 2, 8$ give $4, 16$: $3$ and $12$. For $C_4 \times C_4$, $s_2 = 4$ and $s_4 = 16$: $3$ and $12$.
+
+  (b) The rows of (a) differ except for $C_2 \times Q_8$ and $C_4 \times C_4$, and groups with different rows are not isomorphic. Those two are not isomorphic because one is abelian and the other contains a copy of $Q_8$.
+
+  (c) As computed in [[grp.classification.false-statistics-and-class-equation-complete]], $M$ has $2{:}3,\ 4{:}12$. It is not abelian ($b a b^{-1} = a^{-1} \ne a$), so it is not $C_4 \times C_4$.
+
+  (d) Count the elements that are squares. In $C_4 \times C_4$ (additively) the doubles are $\lbrace 0, 2 \rbrace \times \lbrace 0, 2 \rbrace$: four. In $C_2 \times Q_8$ every square is $(e, e)$ or $(e, a^2)$: two. In $M$ the squares are $e$, $a^2$, $b^2$ (computed in the false statement), three. So the number of squares separates all three.
+
+  The number of subgroups of each order does less. Count them in each of the three groups $G$. Each has three elements of order $2$: $(2, 0)$, $(0, 2)$, $(2, 2)$ in $C_4 \times C_4$ (additively); $a^2$, $b^2$, $a^2 b^2$ in $M$; $(c, e)$, $(e, a^2)$, $(c, a^2)$ in $C_2 \times Q_8$, where $c$ generates $C_2$. In each group they are central (in $M$ because its centre is $\lbrace a^i b^j : i, j \text{ even} \rbrace$), and the product of any two of them is the third.
+
+  - *Order $2$.* One subgroup for each element of order $2$: three.
+  - *Order $4$.* A group of order $4$ is $C_4$ or $V_4$. Each of the twelve elements of order $4$ generates a cyclic subgroup of order $4$, which holds exactly two of them, $g$ and $g^{-1}$; so there are $12 / 2 = 6$ cyclic subgroups of order $4$. A subgroup isomorphic to $V_4$ consists of $e$ and three elements of order $2$; there are only three, and with $e$ they form a subgroup, so there is exactly one. In all, seven.
+  - *Order $8$.* A subgroup $H$ of order $8$ has index $2$, so it is normal and $G/H$ has order $2$; every square of $G/H$ is its identity, so $H$ contains every square of $G$ ([[grp.cosets.index-two-normal]]), and hence the subgroup $S$ that the squares generate. $S$ is normal, since a conjugate of a square is a square. By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of index $2$ of $G$ containing $S$ match the subgroups of index $2$ of $G/S$, so the two counts are equal. Every element of $G/S$ squares to the identity, so each is its own inverse, and $G/S$ is abelian, because $uv = (uv)^{-1} = v^{-1} u^{-1} = vu$. In $C_4 \times C_4$ the squares already form the subgroup $S = \lbrace 0, 2 \rbrace \times \lbrace 0, 2 \rbrace$ of order $4$; in $M$ the squares $e$, $a^2$, $b^2$ generate $S = \lbrace e, a^2, b^2, a^2 b^2 \rbrace$, of order $4$; in $C_2 \times Q_8$, $S = \lbrace (e, e), (e, a^2) \rbrace$ has order $2$. In the first two, $G/S$ has order $4$ and is $V_4$, whose subgroups of index $2$ are the three subgroups of order $2$: three. In $C_2 \times Q_8$, $G/S$ has order $8$ with every element of order at most $2$, and its subgroups of index $2$ have order $4$. Each such subgroup is $\lbrace e, u, v, uv \rbrace$ for two different non-identity elements $u$, $v$, and contains three such pairs; there are $7 \cdot 6 / 2 = 21$ pairs, so $21 / 3 = 7$ subgroups.
+
+  So $C_4 \times C_4$ and $M$ both have $3$, $7$ and $3$ subgroups of orders $2$, $4$ and $8$, while $C_2 \times Q_8$ has $3$, $7$ and $7$, as the script also confirms. That invariant separates $C_2 \times Q_8$ from the other two but not $M$ from $C_4 \times C_4$.
+
+  A reader may go on to ask how many groups of order $16$ share the order statistics $2{:}3,\ 4{:}12$. The three found here are all that occur among the groups built in this exercise; whether there are others among the $14$ groups of order $16$ reported in [[grp.classification.eg-census-of-small-groups]] is left open here and belongs to the lesson on orders $16$ to $31$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 730
+  last: 766
+solves: x.grp.classification.list-up-to-15.15
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table
+    suggests the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]]
+    in (a), through the solutions of $x^d = e$, and in (d) for the subgroups of orders $2$ and $4$. [[tech.lift-from-a-quotient]]
+    in (d), where the subgroups of index $2$ are counted in the quotient by the subgroup generated by
+    the squares.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table
+    suggests the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]]
+    in (a), through the solutions of $x^d = e$, and in (d) for the subgroups of orders $2$ and $4$. [[tech.lift-from-a-quotient]]
+    in (d), where the subgroups of index $2$ are counted in the quotient by the subgroup generated by
+    the squares.'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table
+    suggests the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]]
+    in (a), through the solutions of $x^d = e$, and in (d) for the subgroups of orders $2$ and $4$. [[tech.lift-from-a-quotient]]
+    in (d), where the subgroups of index $2$ are counted in the quotient by the subgroup generated by
+    the squares.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table
+    suggests the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]]
+    in (a), through the solutions of $x^d = e$, and in (d) for the subgroups of orders $2$ and $4$. [[tech.lift-from-a-quotient]]
+    in (d), where the subgroups of index $2$ are counted in the quotient by the subgroup generated by
+    the squares.'
+references:
+- grp.classification.eg-census-of-small-groups
+- grp.classification.false-order-statistics-complete
+- grp.classification.false-statistics-and-class-equation-complete
+- grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test
+- grp.cosets.index-two-normal
+- grp.homs.correspondence
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- tech.lift-from-a-quotient
+- tech.tabulate-and-guess
+- x.grp.classification.what-classifying-means.12
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table suggests
+    the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]]
+    in (a), through the solutions of $x^d = e$, and in (d) for the subgroups of orders $2$ and $4$. [[tech.lift-from-a-quotient]]
+    in (d), where the subgroups of index $2$ are counted in the quotient by the subgroup generated by
+    the squares.'
+  related_uses:
+  - '[[grp.classification.false-order-statistics-complete]]; [[x.grp.classification.what-classifying-means.12]];
+    [[grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test]], whose comparison
+    paragraph points at the order-$16$ witness $C_2 \times Q_8$.'

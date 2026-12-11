@@ -1,0 +1,14 @@
+id: grp.foundations.false-powers-of-a-product-split.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $\mathrm{Map}(\lbrace 1, 2 \rbrace)$, with maps written as lists of values, let $a = [2, 1]$ (the swap) and $b = [1, 1]$ (the constant map with value $1$). Then $ab = a \circ b = [a(1), a(1)] = [2, 2]$, and $(ab)^2 = [2, 2] \circ [2, 2] = [2, 2]$. But $a^2 = [1, 2]$ is the identity and $b^2 = b$, so $a^2 b^2 = [1, 1]$. The case $n = 2$ already fails, and two points is the smallest set on which it can fail, since $\mathrm{Map}(X)$ is commutative when $X$ has at most one point.
+
+  *Where the argument fails.* Here $ba = b \circ a = [b(2), b(1)] = [1, 1] \ne [2, 2] = ab$. Proof A of the law uses $ba = ab$ in the step $b a^n = a^n b$, and Proof B uses it to swap adjacent factors $b, a$. In a group the converse also holds for $n = 2$, by cancellation (lesson 3, `grp.foundations.false-square-of-product`); whether it holds in every monoid is Exercise 10.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 431
+  last: 439
+refutes: grp.foundations.false-powers-of-a-product-split
+references: []

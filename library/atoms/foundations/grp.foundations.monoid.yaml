@@ -1,0 +1,25 @@
+id: grp.foundations.monoid
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (monoid).** A *monoid* is a semigroup $(M, \ast)$ that has a two-sided neutral element $e$. Equivalently, it is a structure $(M, \ast, e)$ with $\ast$ associative and $e$ neutral; by [[grp.foundations.neutral-element-unique]] the two descriptions carry the same information. A monoid is not empty, since it contains $e$. It is *commutative* if its operation is.
+
+  Examples: the integers under addition with $0$ and under multiplication with $1$ ([[grp.foundations.eg-integers-as-two-monoids]]); the maps of a set to itself under composition ([[grp.foundations.eg-maps-of-a-set-under-composition]]); the subsets of a monoid under the product of subsets ([[grp.foundations.eg-subsets-of-a-monoid]]). A group is a monoid in which every element is invertible ([[grp.foundations.group]]); there the inverse is a unary operation, so a group is a monoid with an inverse operation.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 125
+  last: 129
+references:
+- grp.foundations.eg-integers-as-two-monoids
+- grp.foundations.eg-maps-of-a-set-under-composition
+- grp.foundations.eg-subsets-of-a-monoid
+- grp.foundations.group
+- grp.foundations.neutral-element-unique
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The multiplication is associative.
+- atom: grp.foundations.neutral-element
+  capability: recognise
+  reason: The structure requires a two-sided identity.

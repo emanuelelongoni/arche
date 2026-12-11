@@ -1,0 +1,29 @@
+id: x.grp.nilpotent.commutator-calculus.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Apply [[grp.nilpotent.three-subgroups-lemma]] with $N = 1$ to the three subgroups $K, H, K$ in this order. Its hypotheses are $[K, H, K] = 1$ and $[H, K, K] = 1$. The second is given. For the first, $[K, H] = [H, K]$ by part 1 of [[grp.nilpotent.commutator-subgroup-basics]], so $[K, H, K] = [[H, K], K] = 1$ as well. The conclusion is $[K, K, H] = 1$, that is $[K', H] = 1$, and by part 4 of the same lemma every element of $K'$ commutes with every element of $H$. $\blacksquare$
+
+  (b) Take $H = G$ in (a): every element of $K'$ commutes with every element of $G$. For $K = Z_2(G)$: $[G, Z_2] \le Z_1$ by the definition of the upper central series, and $[Z_1, Z_2] = 1$ because $Z_1$ is the centre. So $[G, Z_2, Z_2] = 1$. (For this $K$ the conclusion $Z_2' \le Z(G)$ is also immediate from $[Z_2, Z_2] \le [Z_2, G] \le Z_1$.) $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 790
+  last: 809
+solves: x.grp.nilpotent.commutator-calculus.08
+techniques:
+- atom: tech.rotate-with-three-subgroups-lemma
+  citation: '[[tech.rotate-with-three-subgroups-lemma]].'
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.lower-against-upper
+- grp.nilpotent.three-subgroups-lemma
+- tech.rotate-with-three-subgroups-lemma
+annotations:
+  technique_note:
+  - '[[tech.rotate-with-three-subgroups-lemma]].'
+  related_uses:
+  - With $H$ a group and $K$ a group of its automorphisms, placed in one group as in Exercise 9, the same
+    argument shows that automorphisms that induce the identity on $H/M$ and on $M$, for a normal subgroup
+    $M$, commute with one another. The rotation with $K = G$ and $H = Z_2$ gives $[G', Z_2] = 1$, the
+    case $i = 2$ of [[grp.nilpotent.lower-against-upper]].

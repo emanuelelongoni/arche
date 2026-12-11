@@ -1,0 +1,28 @@
+id: x.grp.homs.aut-of-cyclic.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step (C). For $k = 0$ the number $2^k u_k^2 = u_0^2 = 1$ is odd, not even, so $u_1 = u_0 + u_0^2 = 2$ is even: $3^2 = 9 = 1 + 2^2 \cdot 2$. The claim "$2^k u_k^2$ is even" needs $k \ge 1$.
+
+  The algebra of (C) is right, and for $k \ge 1$ the step is valid. So the induction can be repaired by starting at $k = 1$ with the true base $3^2 = 1 + 2^3 \cdot 1$, which shifts every exponent by one: $3^{2^k} = 1 + 2^{k+2} w_k$ with $w_k$ odd for $k \ge 1$, and the argument of (D) and (E) then shows that $3$ has order $2^{e-2}$ modulo $2^e$ for $e \ge 3$ (for $e = 3$ the needed fact that $3^{2^{e-3}} = 3$ is not $1$ modulo $8$ is direct, since the repaired formula starts at $k = 1$). The conclusion is false from $e = 3$ on: $3^2 \equiv 1 \pmod 8$. This is the failure recorded in [[grp.homs.false-two-plus-one-pattern]].
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 679
+  last: 700
+solves: x.grp.homs.aut-of-cyclic.10
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.homs.false-two-plus-one-pattern
+- grp.homs.powers-near-one
+- grp.homs.units-mod-power-of-two
+- grp.sylow.sylow-of-gl
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - The same expansion, done correctly, is the proof of [[grp.homs.powers-near-one]] and Proof B of [[grp.homs.units-mod-power-of-two]];
+    for matrices it gives the order of a unitriangular matrix ([[grp.sylow.sylow-of-gl]]).

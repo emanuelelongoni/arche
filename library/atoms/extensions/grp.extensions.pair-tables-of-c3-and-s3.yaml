@@ -1,0 +1,51 @@
+id: grp.extensions.pair-tables-of-c3-and-s3
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Two small tables of traces.**
+
+  *Case 1: the cyclic group $C_3$.* Let $C_3 = \lbrace e, c, c^2 \rbrace$ and let $\omega = e^{2\pi i/3}$, so that $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$. A representation of $C_3$ on the one-dimensional space $\mathbb{C}$ sends $c$ to multiplication by a number $z$ with $z^3 = 1$, and there are three such numbers: $1, \omega, \omega^2$. A $1 \times 1$ matrix is its own trace. Listing the trace of each element in each of the three representations gives a table with one row for each representation and one column for each element:
+
+  | | $e$ | $c$ | $c^2$ |
+  |---|---|---|---|
+  | $\chi_0$ | $1$ | $1$ | $1$ |
+  | $\chi_1$ | $1$ | $\omega$ | $\omega^2$ |
+  | $\chi_2$ | $1$ | $\omega^2$ | $\omega$ |
+
+  Multiply the entries of one row by the complex conjugates of the entries of another and add. Since $\overline{\omega} = \omega^2$: for $\chi_1$ against $\chi_0$ the sum is $1 + \omega + \omega^2 = 0$; for $\chi_1$ against $\chi_2$ it is $1 + \omega \cdot \omega + \omega^2 \cdot \omega^2 = 1 + \omega^2 + \omega = 0$; for $\chi_1$ against itself it is $1 + \omega\omega^2 + \omega^2\omega = 3$.
+
+  *Case 2: the symmetric group $S_3$.* The six elements of $S_3$ fall into three conjugacy classes: the identity; the three transpositions; the two $3$-cycles. Three representations of $S_3$ are already in hand. The trivial one sends every permutation to $1$. The sign sends a permutation to $+1$ or $-1$. The third is the plane $S$ of vectors of coordinate sum $0$ in $\mathbb{C}^3$, on which $S_3$ permutes the coordinates ([[grp.extensions.pair-permuting-coordinates]]). To find the traces on $S$ without choosing a basis of it: on all of $\mathbb{C}^3$ a permutation acts by a permutation matrix, whose trace is the number of coordinates left in place, so the traces on $\mathbb{C}^3$ are $3$ for the identity, $1$ for a transposition and $0$ for a $3$-cycle. And $\mathbb{C}^3$ is the direct sum of the line of constant vectors, on which every trace is $1$, and the plane $S$; in a basis made of a constant vector and a basis of $S$ every matrix is made of a $1 \times 1$ block and a $2 \times 2$ block, so the trace on $S$ is the trace on $\mathbb{C}^3$ less $1$. Conjugate permutations have the same trace, by (T2). So one column for each class is enough:
+
+  | | $e$ | $(1\,2)$ | $(1\,2\,3)$ |
+  |---|---|---|---|
+  | number of elements in the class | $1$ | $3$ | $2$ |
+  | trivial | $1$ | $1$ | $1$ |
+  | sign | $1$ | $-1$ | $1$ |
+  | plane $S$ | $2$ | $0$ | $-1$ |
+
+  **Prompt.** In Case 2, form the same sums as in Case 1 for each pair of rows, but summing over all six elements of the group: each column is counted as many times as its class has elements. Divide each sum, in both cases, by the order of the group. What values occur? In each table, how many rows are there, compared with the number of conjugacy classes of the group? Add up the squares of the entries in the first column of each table.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 2 the sums over the group are
+
+  $$\begin{aligned} \text{trivial against sign:} \quad & 1 \cdot 1 \cdot 1 + 3 \cdot 1 \cdot (-1) + 2 \cdot 1 \cdot 1 = 0, \\ \text{trivial against plane:} \quad & 1 \cdot 1 \cdot 2 + 3 \cdot 1 \cdot 0 + 2 \cdot 1 \cdot (-1) = 0, \\ \text{sign against plane:} \quad & 1 \cdot 1 \cdot 2 + 3 \cdot (-1) \cdot 0 + 2 \cdot 1 \cdot (-1) = 0, \\ \text{plane against itself:} \quad & 1 \cdot 2 \cdot 2 + 3 \cdot 0 \cdot 0 + 2 \cdot (-1) \cdot (-1) = 6, \end{aligned}$$
+
+  and each of the trivial row and the sign row against itself gives $1 + 3 + 2 = 6$. So, after division by the order of the group ($3$ in Case 1, $6$ in Case 2), **two different rows give $0$ and a row against itself gives $1$**. The rows are orthonormal, once each class is weighted by its size.
+
+  Each table has as many rows as the group has conjugacy classes: three and three (in the abelian group $C_3$ every class is a single element). The squares of the first column add up to the order of the group: $1 + 1 + 1 = 3$ and $1 + 1 + 4 = 6$.
+
+  The first of these observations is the theorem of this lesson ([[grp.extensions.character-orthogonality]]): the traces of two irreducible representations that are not isomorphic are orthogonal, and the trace of an irreducible representation has length $1$. It was not arranged by the choice of examples; it follows from Schur's lemma. The second and third are also general. That the squares of the first column add up to $|G|$ is proved below ([[grp.extensions.permutation-character]]); that the number of rows is the number of classes is stated in [[grp.extensions.character-table-facts]] and proved in Exercise 14.
+
+  </details>
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 164
+  last: 202
+references:
+- grp.extensions.character-orthogonality
+- grp.extensions.character-table-facts
+- grp.extensions.pair-permuting-coordinates
+- grp.extensions.permutation-character

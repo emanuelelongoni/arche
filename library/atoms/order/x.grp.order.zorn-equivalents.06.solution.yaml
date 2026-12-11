@@ -1,0 +1,32 @@
+id: x.grp.order.zorn-equivalents.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Suppose not. Then $S = \lbrace x \in W : f(x) < x \rbrace$ is non-empty and has a least element $x_0$. From $f(x_0) < x_0$ and the hypothesis on $f$, $f(f(x_0)) < f(x_0)$. So $y = f(x_0)$ lies in $S$, and $y < x_0$, against the choice of $x_0$ as least. Hence $S$ is empty: $f(x) \ge x$ for every $x$, because the order is total.
+
+  (b) Let $g \colon W \to W$ be an order isomorphism ([[grp.order.order-isomorphism]]). Both $g$ and $g^{-1}$ preserve strict inequalities, since they preserve $\le$ and are injective. By (a), $g(x) \ge x$ and $g^{-1}(x) \ge x$ for every $x$. Applying the order-preserving $g$ to the second gives $x = g(g^{-1}(x)) \ge g(x)$. So $g(x) = x$. If $\phi, \psi \colon V \to W$ are order isomorphisms, then $\psi^{-1} \circ \phi$ is an order isomorphism of $V$ to itself, hence the identity, and $\phi = \psi$.
+
+  (c) The translation $t(n) = n - 1$ is an order isomorphism of $\mathbb{Z}$, with inverse $n \mapsto n + 1$; it preserves strict inequalities. It satisfies $t(n) < n$ for every $n$, so the conclusion of (a) fails for it, and the set $S$ of (a), formed for $t$, is all of $\mathbb{Z}$, which has no least element. The step that breaks is "$S$ has a least element"; nothing else in (a) used the well-ordering.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 721
+  last: 742
+solves: x.grp.order.zorn-equivalents.06
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement
+    fails, take the least element at which it fails, and produce a smaller one.'
+references:
+- grp.order.bourbaki-witt
+- grp.order.order-isomorphism
+- grp.order.well-founded-induction
+- tech.take-a-minimal-counterexample
+annotations:
+  technique_note:
+  - '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement fails,
+    take the least element at which it fails, and produce a smaller one.'
+  related_uses:
+  - '[[grp.order.well-founded-induction]], which is this move for any poset with the minimal condition;
+    the induction along the ordinals in Proof B of [[grp.order.bourbaki-witt]]; Exercise 18(b), where
+    a least element is sought among the powers of an element and none exists.'

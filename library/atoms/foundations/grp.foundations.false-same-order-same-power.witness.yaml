@@ -1,0 +1,16 @@
+id: grp.foundations.false-same-order-same-power.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The residue $1$ modulo $5$ under addition: $1$ and $2$ both have order $5$, but $2$ is neither $1$ nor $-1 \equiv 4$.
+
+  *Where the argument fails.* Equal orders give $\gcd(5, j) = \gcd(5, k)$, which by part 2 of [[grp.foundations.powers-of-a-power]] gives equal *sets of powers*, $\langle g^j \rangle = \langle g^k \rangle$. Inside that set there can be more than two elements of the top order: as many as there are $r$ with $0 \le r < d$ coprime to $d$, where $d$ is the common order (Exercise 9). That number is at most $2$ exactly when $d$ is $1, 2, 3, 4$ or $6$. For two elements that are not powers of one element even the sets of powers can differ: in [[grp.zoo.v4]] the three involutions have the same order and three different sets of powers.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 364
+  last: 372
+refutes: grp.foundations.false-same-order-same-power
+references:
+- grp.foundations.powers-of-a-power
+- grp.zoo.v4

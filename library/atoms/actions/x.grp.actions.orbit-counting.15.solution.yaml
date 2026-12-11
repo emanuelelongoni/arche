@@ -1,0 +1,31 @@
+id: x.grp.actions.orbit-counting.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $D$ be the number of elements fixing no point. The identity fixes $n$ points; each of the other $|G| - 1$ elements fixes $0$ or $1$; so the elements other than $e$ that fix a point number $|G| - 1 - D$, and each fixes exactly one. By [[grp.actions.orbit-counting]], with one orbit,
+
+  $$|G| = \sum_{g \in G} |\mathrm{Fix}(g)| = n + (|G| - 1 - D) \cdot 1 ,$$
+
+  so $D = n - 1$. $\blacksquare$
+
+  *Checks.* In $A_4$ on four points every element other than $e$ is a $3$-cycle, fixing one point, or a product of two transpositions, fixing none; the elements fixing no point are the $3 = 4 - 1$ products of two transpositions. For the maps $x \mapsto ax + b$ on the $5$ points of $\mathbb{F}_5$, a map other than the identity fixes one point if $a \ne 1$ and none if $a = 1$ (Exercise 7(c)); the elements fixing no point are the $4 = 5 - 1$ translations $x \mapsto x + b$ with $b \ne 0$.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 831
+  last: 850
+solves: x.grp.actions.orbit-counting.15
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.derangement-exists
+- grp.actions.orbit-counting
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - In both checks the $n - 1$ elements with no fixed point, together with $e$, form a normal subgroup;
+    that this always happens is Frobenius's theorem, whose proof needs character theory. [[grp.actions.derangement-exists]]
+    is the weaker statement $D \ge 1$, and Exercise 16 bounds $D$ from below in general.

@@ -1,0 +1,32 @@
+id: x.grp.zoo.a5-and-s5.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Each point stabiliser $(S_5)_i$ consists of the permutations of the other four points, so it has order $24$ and restricting to those four points is an isomorphism onto their symmetric group, a copy of $S_4$. The five are different, since $(S_5)_i$ moves every point except $i$.
+
+  Let $H \le S_5$ have order $24$. Since $24$ does not divide $60$, $H \not\le A_5$, so the sign restricted to $H$ is onto $\lbrace 1, -1 \rbrace$ and its kernel $H \cap A_5$ has order $12$. By [[grp.zoo.a5-subgroups]], $H \cap A_5 = (A_5)_i$ for some point $i$. It has index $2$ in $H$, so it is normal in $H$, and $H$ lies in the normaliser $N_{S_5}((A_5)_i)$.
+
+  For $s \in S_5$, $s (A_5)_i s^{-1} = (A_5)_{s(i)}$ (conjugating the stabiliser of $i$ gives the stabiliser of $s(i)$, and conjugation by $s$ maps $A_5$ to itself), and the five subgroups $(A_5)_j$ are different. So $s$ normalises $(A_5)_i$ exactly when $s(i) = i$: $N_{S_5}((A_5)_i) = (S_5)_i$, of order $24$. Hence $H \le (S_5)_i$, and the orders are equal, so $H = (S_5)_i$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 854
+  last: 871
+solves: x.grp.zoo.a5-and-s5.14
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.permutations.false-index-n-subgroup-fixes-a-point
+- grp.zoo.a5-automorphisms
+- grp.zoo.a5-subgroups
+- grp.zoo.s4-subgroups-of-order-6
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - The same argument one size down gives the subgroups of order $6$ of $S_4$ ([[grp.zoo.s4-subgroups-of-order-6]]);
+    the proof of [[grp.zoo.a5-automorphisms]] uses the same identity $s (A_5)_i s^{-1} = (A_5)_{s(i)}$;
+    [[grp.permutations.false-index-n-subgroup-fixes-a-point]], which shows that the analogous statement
+    for $S_6$ fails.

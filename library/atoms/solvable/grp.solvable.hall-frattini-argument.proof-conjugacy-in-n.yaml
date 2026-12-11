@@ -1,0 +1,38 @@
+id: grp.solvable.hall-frattini-argument.proof-conjugacy-in-n
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the Frattini argument for Hall subgroups: correct $g$ by an element of $N$.**
+
+  *Idea.* Conjugating $H$ by any $g \in G$ gives another Hall $\pi$-subgroup of $N$; Hall's theorem in $N$ undoes the conjugation by an element of $N$, and what is left over normalises $H$.
+
+  *Proof.* The set $N\, N_G(H)$ is a subgroup of $G$, since $N$ is normal ([[grp.cosets.product-is-subgroup]]); we show that it contains every $g \in G$. Since $N$ is normal, $gHg^{-1} \le gNg^{-1} = N$, and $|gHg^{-1}| = |H| = |N|_\pi$, so $gHg^{-1}$ is a Hall $\pi$-subgroup of $N$ ([[grp.solvable.p-complement]], order criterion). Since $N$ is solvable, its Hall $\pi$-subgroups are conjugate in $N$ ([[grp.solvable.hall-existence]]): there is $x \in N$ with $gHg^{-1} = xHx^{-1}$. Then $(x^{-1}g)H(x^{-1}g)^{-1} = x^{-1}(gHg^{-1})x = H$, so $x^{-1}g \in N_G(H)$, and $g = x \cdot (x^{-1}g) \in N\,N_G(H)$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 270
+  last: 279
+cited_uses:
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
+- atom: grp.solvable.hall-existence
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
+- atom: grp.solvable.p-complement
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
+legacy_target: grp.solvable.hall-frattini-argument
+references:
+- grp.cosets.product-is-subgroup
+- grp.solvable.hall-existence
+- grp.solvable.p-complement
+- grp.sylow.frattini-argument
+- tech.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
+  packaging:
+  - 'Direct. In the language of actions: $N$ acts transitively by conjugation on the set of Hall $\pi$-subgroups
+    of $N$, which $G$ permutes, so $G = N G_H$ with $G_H = N_G(H)$ the stabiliser; this is the same idea,
+    the move recorded as [[tech.frattini-argument]]. The proof used solvability of $N$ only through conjugacy,
+    so the conclusion holds for every normal subgroup $N$ whose Hall $\pi$-subgroups are conjugate in
+    $N$; for $\pi = \lbrace p \rbrace$ that is every $N$, and the statement is the Frattini argument for
+    Sylow subgroups ([[grp.sylow.frattini-argument]]).'

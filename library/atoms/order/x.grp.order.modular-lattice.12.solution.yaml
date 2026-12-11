@@ -1,0 +1,32 @@
+id: x.grp.order.modular-lattice.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) $p \wedge q = p \wedge r = 0$ and $p \vee q = p \vee r = 1$, so $q$ and $r$ are complements of $p$; likewise for $q$ and $r$. In $V_4 = \lbrace e, a, b, ab \rbrace$, $\langle a \rangle$ has the complements $\langle b \rangle$ and $\langle ab \rangle$, since $\operatorname{Sub}(V_4)$ is $M_3$. Each of these is also a complement in the sense of groups: $\langle a \rangle \langle b \rangle = \langle a \rangle \langle ab \rangle = V_4$, with trivial intersection. Distributivity guarantees uniqueness of complements ([[grp.order.distributive-lattice]], statement 4). The modular lattice $M_3$ shows that modularity alone does not.
+
+  (b) $\operatorname{Sub}(C_n) \cong D(n)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]), so the question is whether every $d \mid n$ has some $e \mid n$ with $\gcd(d, e) = 1$ and $\operatorname{lcm}(d, e) = n$.
+
+  If $n$ has no square factor, take $e = n/d$. A prime dividing both $d$ and $n/d$ would have its square dividing $n$; so $\gcd(d, e) = 1$ and $\operatorname{lcm}(d, e) = de = n$.
+
+  If $p^2 \mid n$ for a prime $p$, take $d = p$. A complement $e$ would have $\gcd(p, e) = 1$, so $\operatorname{lcm}(p, e) = pe = n$ and $e = n/p$. But $p \mid n/p$, so $\gcd(p, e) = p$. So $p$ has no complement.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1052
+  last: 1075
+solves: x.grp.order.modular-lattice.12
+techniques: []
+references:
+- grp.order.boolean-subgroup-lattice
+- grp.order.distributive-lattice
+- grp.order.eg-power-set-boolean-algebra
+- grp.order.false-lattice-complement-is-group-complement
+- grp.order.subgroups-of-cyclic-as-divisors
+annotations:
+  technique_note:
+  - None from the registry. Part (b) translates the lattice question into arithmetic of divisors and decides
+    it prime by prime.
+  related_uses:
+  - '[[grp.order.eg-power-set-boolean-algebra]], where $n = 30$; [[grp.order.boolean-subgroup-lattice]],
+    which decides when $\operatorname{Sub}(G)$ is a Boolean algebra for any finite $G$; [[grp.order.false-lattice-complement-is-group-complement]],
+    where a lattice complement is not a group complement.'

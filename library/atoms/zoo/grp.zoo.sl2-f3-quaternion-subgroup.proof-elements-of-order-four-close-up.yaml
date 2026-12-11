@@ -1,0 +1,45 @@
+id: grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A: the eight elements close up under multiplication.**
+
+  *Idea.* The elements $a$ and $b$ satisfy the defining relations of $Q_8$, and the subgroup they generate has eight elements, so it is the set of all elements of order dividing $4$.
+
+  By the data sheet, the elements of order dividing $4$ are $\pm I$ and the six elements of trace $0$, namely $\pm a, \pm b, \pm c$. Multiplying out, $a^2 = b^2 = -I$ and
+
+  $$ab = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix} = c, \qquad ba = \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix} = -c .$$
+
+  So $a$ has order $4$, $b^2 = a^2$, and $b a b^{-1} = ba(-b) = -bab = -(-c)b = cb = abb = a(-I) = a^{-1}$. These are the three relations of the presentation of $Q_8$ in [[grp.zoo.q8-generators]], in which the two generators correspond to the matrices $A$ and $B$ of [[grp.zoo.q8]]. So there is a homomorphism from $Q_8$ onto $\langle a, b \rangle$ sending $A$ to $a$ and $B$ to $b$, and hence $C = AB$ to $ab = c$. The image contains $\pm I, \pm a, \pm b, \pm c$, eight distinct matrices, and $Q_8$ has eight elements, so the homomorphism is bijective, and $\langle a, b \rangle = Q$ is a subgroup isomorphic to $Q_8$.
+
+  Conjugation preserves order, so a conjugate of an element of $Q$ again has order dividing $4$ and lies in $Q$: $Q$ is normal. Any subgroup $H$ of order $8$ consists of elements whose orders divide $8$ ([[grp.cosets.lagrange]]); in $G$ these are the orders $1, 2, 4$, so $H \subseteq Q$, and both have eight elements, so $H = Q$. The derived subgroup and the quotient are found in the proof of the data sheet. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 359
+  last: 374
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.zoo.q8
+  citation: '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.zoo.sl2-f3-data-sheet
+  citation: '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.zoo.sl2-f3-quaternion-subgroup
+references:
+- grp.cosets.lagrange
+- grp.zoo.q8
+- grp.zoo.q8-generators
+- grp.zoo.sl2-f3-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: check relations, then compare sizes.'

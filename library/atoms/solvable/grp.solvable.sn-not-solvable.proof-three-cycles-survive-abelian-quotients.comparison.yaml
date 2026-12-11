@@ -1,0 +1,30 @@
+id: grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients.comparison
+kind: comparison
+cluster: solvable
+status: draft
+body: '**Comparing the three proofs.** Proofs A and C rest on the same identity, so they count as one
+  idea in two packagings. A computes the derived series exactly, and for that it needs that the $3$-cycles
+  generate $A_n$. C needs less: it never computes a derived subgroup and does not use that the $3$-cycles
+  generate $A_n$; it runs down an arbitrary chain of subgroups with abelian factors and shows directly
+  that every term keeps all the $3$-cycles. Its conclusion is no stronger than A''s: a subgroup of $S_n$
+  containing every $3$-cycle contains $A_n$, which they generate, and $A_n$ has index $2$, so the subgroup
+  is $A_n$ or $S_n$, the two groups A already handles. C''s form, a chain of abelian steps that never
+  loses the $3$-cycles, is the one met in the theory of equations, where one must show that no chain of
+  abelian steps leads from $S_5$ to $1$. Proof B is a different idea. It knows nothing about commutators
+  and uses a much harder theorem, the simplicity of $A_n$. In return it shows exactly what blocks solvability:
+  the composition factors of $S_n$ are $C_2$ and $A_n$, and the second is a non-abelian simple group.
+  Each idea generalises in its own direction: writing generators as commutators proves other groups perfect
+  (the special linear groups $SL_n(F)$ over a field $F$, through transvections, [[grp.linear.transvections-generate]],
+  with two small exceptions: $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_3)$ are not perfect, their derived
+  subgroups having orders $3$ and $8$); finding a non-abelian simple section proves any group containing
+  one non-solvable, for instance every group with a subgroup isomorphic to $A_5$.'
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 325
+  last: 338
+source_proof_group:
+- grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an
+- grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor
+- grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients
+references:
+- grp.linear.transvections-generate

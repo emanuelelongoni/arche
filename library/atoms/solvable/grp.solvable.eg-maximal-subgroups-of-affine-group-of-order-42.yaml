@@ -1,0 +1,19 @@
+id: grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: the maximal subgroups of the affine group of $\mathbb{F}_7$.** Let $G$, $T$, $t_b$ and $m_a$ be as in Case 2 of the pair. $G$ has nine maximal subgroups: one of index $2$ and one of index $3$, both normal and containing $T$, and the seven point stabilisers $G_c$, of index $7$.
+
+  *Those containing $T$.* By the correspondence theorem they correspond to the maximal subgroups of $G/T \cong \mathbb{F}_7^\times$, which is cyclic of order $6$. Its maximal subgroups are the subgroups of order $3$ and of order $2$, one each. Their preimages are $\lbrace x \mapsto ax + b : a \in \lbrace 1, 2, 4 \rbrace \rbrace$, of order $21$ and index $2$, and $\lbrace x \mapsto \pm x + b \rbrace$, of order $14$ and index $3$. Both are normal in $G$, as preimages of subgroups of an abelian quotient.
+
+  *Those not containing $T$.* $T$ is an abelian minimal normal subgroup, so a maximal subgroup $M$ with $T \not\le M$ is a complement of $T$ ([[grp.solvable.maximal-subgroup-complements-minimal-normal]]): $|M| = 42/7 = 6$, and $M \cong G/T$ is cyclic. Let $g : x \mapsto ax + b$ generate $M$. Its image $a$ generates $\mathbb{F}_7^\times$, so $a \ne 1$, and $g$ fixes the point $c = b(1-a)^{-1}$: $ac + b = c$ is equivalent to $c(1 - a) = b$. So $M = \langle g \rangle \le G_c$, and as both have order $6$, $M = G_c$. Conversely each $G_c$ has prime index $7$, so it is maximal.
+
+  All indices are primes here. That fits lesson 9: $G$ is supersolvable, having the normal series $G > G_{21} > T > 1$ (with $G_{21}$ the subgroup of order $21$) whose factors are cyclic, and in a finite supersolvable group every maximal subgroup has prime index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]).
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 361
+  last: 369
+references:
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.supersolvable-maximal-subgroups-prime-index

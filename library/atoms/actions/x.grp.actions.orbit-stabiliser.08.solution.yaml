@@ -1,0 +1,39 @@
+id: x.grp.actions.orbit-stabiliser.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $H$ act on the set of left cosets of $K$ in $G$ by $h \cdot gK = hgK$. This is an action: $e \cdot gK = gK$ and $(h h') \cdot gK = h h' g K = h \cdot (h' \cdot gK)$. The orbit of the coset $K$ is the set of cosets $hK$ with $h \in H$. An element $h \in H$ fixes the coset $K$ when $hK = K$, that is when $h \in K$. So the stabiliser of $K$ in $H$ is $H \cap K$, and by [[grp.actions.orbit-stabiliser-index]] the orbit has $[H : H \cap K]$ elements.
+
+  (b) $HK$ is the union of the cosets $hK$ with $h \in H$. Distinct left cosets of $K$ are disjoint and each has $|K|$ elements ([[grp.cosets.coset]]). By (a) there are $[H : H \cap K]$ of them, and $[H : H \cap K] = |H| / |H \cap K|$ by [[grp.cosets.lagrange]]. So
+
+  $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} . \qquad \blacksquare$$
+
+  Note that $HK$ need not be a subgroup; the count holds regardless.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 474
+  last: 496
+solves: x.grp.actions.orbit-stabiliser.08
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.sylow.conjugacy
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]].'
+  related_uses:
+  - 'This is a second proof of [[grp.cosets.product-formula]]. Restricting an action of the whole group
+    to a subgroup and counting the subgroup''s orbits is how [[grp.sylow.conjugacy]] is proved: in one
+    standard proof the whole group acts on the left cosets of a Sylow subgroup, as here, and in another
+    on its conjugates. Letting the group $H \times K$ act on $G$ by $(h, k) \cdot g = h g k^{-1}$ gives
+    the formula in one step: the orbit of $e$ is $HK$ and its stabiliser is $\lbrace (h, h) : h \in H
+    \cap K \rbrace$, so [[grp.actions.orbit-stabiliser]] reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$.
+    The other orbits of that action are the double cosets $HgK$.'

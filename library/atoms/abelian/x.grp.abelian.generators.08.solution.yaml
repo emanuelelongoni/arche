@@ -1,0 +1,25 @@
+id: x.grp.abelian.generators.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $(a\, x_n^j)(b\, x_n^{j'}) = (ab)\, x_n^{j + j'}$.
+
+  The product of the two given elements of $H$ lies in $H$, because $H$ is a subgroup. The equation moves $b$ past $x_n^j$, which is allowed because $G$ is abelian, and then combines $x_n^j x_n^{j'} = x_n^{j+j'}$. The element $ab$ lies in $G_{n-1}$ because $G_{n-1}$ is a subgroup. So the product is of the form $c\, x_n^{j+j'}$ with $c \in G_{n-1}$, which is what membership of $j + j'$ in $E$ requires.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 487
+  last: 504
+solves: x.grp.abelian.generators.08
+techniques: []
+references:
+- grp.abelian.false-subgroups-of-n-generated-nonabelian
+- grp.foundations.order-of-element
+annotations:
+  technique_note:
+  - None from the registry. The step is closure of $H$ under products, with one use of commutativity.
+  related_uses:
+  - This is one of the steps that fail for non-abelian groups, together with Step 1 of the same proof
+    ([[grp.abelian.false-subgroups-of-n-generated-nonabelian]]). Closure under addition of a set of exponents
+    is also how [[grp.foundations.order-of-element]] shows that the integers $k$ with $g^k = e$ form a
+    subgroup of $\mathbb{Z}$.

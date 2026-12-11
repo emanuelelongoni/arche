@@ -1,0 +1,32 @@
+id: x.grp.abelian.generators.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  List the elements of $G$ as $g_1, \dots, g_N$ and let $m_i = |g_i|$. They generate $G$, so by [[grp.abelian.torsion-generators-finite]], $|G|$ divides $m_1 m_2 \cdots m_N$. The prime $p$ divides $|G|$, hence divides the product, hence divides one factor $m_j$. Write $m_j = p\, t$. The element $g_j^t$ has order $m_j / \gcd(m_j, t) = p\,t / t = p$ ([[grp.foundations.order-of-power]]). $\blacksquare$
+
+  The same argument works with any generating set in place of all of $G$: some generator has order divisible by $p$.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 527
+  last: 542
+solves: x.grp.abelian.generators.10
+techniques:
+- atom: tech.cover-by-a-product-of-cyclics
+  citation: '[[tech.cover-by-a-product-of-cyclics]]: the solution covers $G$ by the direct product of
+    the cyclic subgroups of its elements, so that a prime dividing $|G|$ must divide the order of one
+    of them, and then takes a power.'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.abelian.torsion-generators-finite
+- grp.actions.cauchy
+- grp.foundations.order-of-power
+- tech.cover-by-a-product-of-cyclics
+annotations:
+  technique_note:
+  - '[[tech.cover-by-a-product-of-cyclics]]: the solution covers $G$ by the direct product of the cyclic
+    subgroups of its elements, so that a prime dividing $|G|$ must divide the order of one of them, and
+    then takes a power.'
+  related_uses:
+  - This is Cauchy's theorem for abelian groups, the first step towards [[grp.abelian.converse-of-lagrange]].
+    For all finite groups Cauchy's theorem needs another argument, by an action on tuples ([[grp.actions.cauchy]]).

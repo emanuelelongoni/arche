@@ -1,0 +1,35 @@
+id: grp.abelian.smith-normal-form-unique.proof-minors-unchanged
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of uniqueness: the gcd of the minors does not change.**
+
+  *Idea.* The $k \times k$ minors of $PA$ are integer combinations of those of $A$, and $P^{-1}$ also has integer entries, so the two gcds divide each other. For a matrix in Smith normal form the gcd of the $k \times k$ minors is $d_1 \cdots d_k$.
+
+  *Part 1.* Let $P \in GL_m(\mathbb{Z})$ and $1 \le k \le \min(m, n)$. Row $i$ of $PA$ is $\sum_l p_{il} \cdot (\text{row } l \text{ of } A)$. Take a $k \times k$ minor of $PA$, with rows $i_1 < \cdots < i_k$ and a set $J$ of $k$ columns. Each of its rows is the restriction to $J$ of a row of $PA$, so it is an integer combination of the restrictions to $J$ of the rows of $A$. The determinant is linear in each row, so expanding the $k$ rows one at a time writes the minor as
+
+  $$\sum_{l_1, \dots, l_k} p_{i_1 l_1} \cdots p_{i_k l_k} \det\bigl(\text{rows } l_1, \dots, l_k \text{ of } A, \text{ columns } J\bigr).$$
+
+  A determinant in this sum is $0$ if two of the $l_t$ are equal, since it has two equal rows, and otherwise it is $\pm$ a $k \times k$ minor of $A$, obtained by putting its rows in increasing order. So every $k \times k$ minor of $PA$ is an integer combination of $k \times k$ minors of $A$, and $\Delta_k(A)$ divides $\Delta_k(PA)$ (if $\Delta_k(A) = 0$, all those minors are $0$ and so $\Delta_k(PA) = 0$). Since $A = P^{-1}(PA)$ and $P^{-1}$ has integer entries, the same argument gives $\Delta_k(PA) \mid \Delta_k(A)$. Both are $\ge 0$, so they are equal. The minors of the transpose of a matrix are the minors of the matrix, so applying this to transposes gives $\Delta_k(AQ) = \Delta_k(A)$, and so $\Delta_k(PAQ) = \Delta_k(A)$.
+
+  *Part 2.* Let $D$ be in Smith normal form, with diagonal entries $d_1 \mid \cdots \mid d_r$. Take rows $I$ and columns $J$, each a set of $k$ indices. The only non-zero entries of $D$ are at positions $(i, i)$ with $i \le r$. If $I \ne J$, some $i \in I$ is not in $J$, the corresponding row of the submatrix is zero, and the minor is $0$. If $I = J$, the submatrix is diagonal and the minor is the product of $D_{ii}$ over $i \in I$: it is $0$ if $I$ contains an index greater than $r$, and otherwise it is $\prod_{i \in I} d_i$. In the second case list $I$ as $i_1 < \cdots < i_k$; then $i_t \ge t$, so $d_t \mid d_{i_t}$ for each $t$, and $d_1 \cdots d_k$ divides the minor. The minor with $I = J = \lbrace 1, \dots, k \rbrace$ is $d_1 \cdots d_k$ itself. Hence $\Delta_k(D) = d_1 \cdots d_k$ for $k \le r$, and $\Delta_k(D) = 0$ for $k > r$, since then every $I$ contains an index greater than $r$.
+
+  If $D = PAQ$, part 1 gives $\Delta_k(A) = \Delta_k(D)$. So $r$ is the largest $k$ with $\Delta_k(A) \ne 0$, and $d_k = \Delta_k(A) / \Delta_{k-1}(A)$ for $1 \le k \le r$. These numbers depend only on $A$, so any two Smith normal forms of $A$ are equal. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 354
+  last: 371
+cited_uses:
+- atom: grp.abelian.relation-matrix
+  citation: '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in
+    each row and vanishes on a matrix with two equal rows.'
+legacy_target: grp.abelian.smith-normal-form-unique
+references:
+- grp.abelian.relation-matrix
+annotations:
+  uses_note:
+  - '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in each row
+    and vanishes on a matrix with two equal rows.'
+  packaging:
+  - An invariant of the operations, computed once for $A$ and once for $D$.

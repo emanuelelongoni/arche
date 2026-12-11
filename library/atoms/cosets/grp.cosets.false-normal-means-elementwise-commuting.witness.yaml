@@ -1,0 +1,15 @@
+id: grp.cosets.false-normal-means-elementwise-commuting.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is normal in $S_3$ (it is $A_n$ in $S_n$ for $n = 3$). But $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2\,3)(1\,2) = (1\,3)$.
+
+  *Where the argument fails.* $gN = Ng$ is an equality of sets: each $gn$ equals $n'g$ for *some* $n' \in N$, namely $n' = g n g^{-1}$ ([[grp.cosets.move-past-normal]]). Here $(1\,2)(1\,2\,3) = (1\,3\,2)(1\,2)$: moving $(1\,2)$ to the right turned $(1\,2\,3)$ into its conjugate $(1\,3\,2)$. The statement does hold when every element of $N$ is central.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 391
+  last: 399
+refutes: grp.cosets.false-normal-means-elementwise-commuting
+references:
+- grp.cosets.move-past-normal

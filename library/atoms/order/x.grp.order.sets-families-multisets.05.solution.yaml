@@ -1,0 +1,29 @@
+id: x.grp.order.sets-families-multisets.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $g \in G$. Then $g \in f^{-1}(f(H))$ iff $f(g) = f(h)$ for some $h \in H$. For fixed $h$, $f(g) = f(h)$ iff $f(h)^{-1} f(g) = e$ iff $f(h^{-1} g) = e$ (as $f$ is a homomorphism, $f(h)^{-1} = f(h^{-1})$ and $f(h^{-1})f(g) = f(h^{-1}g)$) iff $h^{-1} g \in \ker f$ iff $g \in h \ker f$. So $f^{-1}(f(H))$ is the union of the cosets $h \ker f$ over $h \in H$, which is $H \ker f$.
+
+  (b) If $\ker f \subseteq H$ then $hk \in H$ for $h \in H$, $k \in \ker f$, because $H$ is closed under products; so $H \ker f \subseteq H$, and $H = He \subseteq H \ker f$. Conversely, if $H \ker f = H$ then $\ker f = e \ker f \subseteq H \ker f = H$.
+
+  (c) This is Exercise 4(b) with $B = L$; nothing about groups is needed. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 547
+  last: 568
+solves: x.grp.order.sets-families-multisets.05
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - That the fibres of a homomorphism are the cosets of its kernel is the heart of [[grp.homs.first-isomorphism]].
+    Part (b) is the step that makes the correspondence theorem a bijection between subgroups of $G$ containing
+    $\ker f$ and subgroups of the image ([[grp.homs.correspondence]]).

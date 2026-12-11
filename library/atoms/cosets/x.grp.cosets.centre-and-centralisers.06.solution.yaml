@@ -1,0 +1,25 @@
+id: x.grp.cosets.centre-and-centralisers.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $g = z^{-1} g z$. The rule for marking: accept this equation with its two sides in either order and with any placing of brackets, and nothing else; the unsimplified $z^{-1}(zg) = z^{-1}(gz)$ is not accepted, since the line asks for the equation after simplifying.
+
+  *The missing equation.* Equal elements give equal products, so $z^{-1}(zg) = z^{-1}(gz)$. The left side simplifies by associativity and $z^{-1} z = e$: $z^{-1}(zg) = (z^{-1} z) g = e g = g$. The right side is $z^{-1} g z$ by associativity. So $g = z^{-1} g z$.
+
+  *The next step.* Multiply both sides of $g = z^{-1} g z$ on the right by $z^{-1}$: $g z^{-1} = (z^{-1} g z) z^{-1} = z^{-1} g (z z^{-1}) = z^{-1} g e = z^{-1} g$, by associativity and $z z^{-1} = e$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 616
+  last: 635
+solves: x.grp.cosets.centre-and-centralisers.06
+techniques: []
+references:
+- grp.cosets.centraliser.proof-subgroup-test
+- grp.cosets.centre-from-generators.proof-induction-on-word-length
+annotations:
+  technique_note:
+  - None from the registry. The step multiplies an equation on both sides by an inverse and cancels.
+  related_uses:
+  - The same step shows that a centraliser is closed under inverses in [[grp.cosets.centraliser.proof-subgroup-test]],
+    and that $z$ commutes with $s^{-1}$ in [[grp.cosets.centre-from-generators.proof-induction-on-word-length]].

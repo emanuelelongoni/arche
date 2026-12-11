@@ -1,0 +1,317 @@
+{
+  "id": "grp.sylow",
+  "scope": "Sylow p-subgroups; existence, conjugacy and the counting congruence, each by several proofs (Wielandt's count of subsets, induction with the class equation, embedding in a group with a known Sylow subgroup, the action on cosets); every p-subgroup lies in a Sylow subgroup; the normaliser of a Sylow subgroup and of its normaliser; the Frattini argument; Sylow subgroups of subgroups, quotients and products; Sylow subgroups of S_n and of GL_n(F_p); groups of order pq, p^2 q, pqr, 2p, 12, 30 and the like; the standard arguments that a group of given order is not simple (counting elements, acting on the Sylow subgroups, intersections of Sylow subgroups); no non-abelian simple group has order below 60; a simple group of order 60 is A_5; a first look at order 168.\n",
+  "anchors": [
+    {
+      "id": "grp.sylow.sylow-subgroup",
+      "gist": "definition of a Sylow p-subgroup"
+    },
+    {
+      "id": "grp.sylow.existence",
+      "gist": "Sylow subgroups exist"
+    },
+    {
+      "id": "grp.sylow.conjugacy",
+      "gist": "the Sylow p-subgroups are conjugate"
+    },
+    {
+      "id": "grp.sylow.counting",
+      "gist": "n_p is congruent to 1 mod p and divides the index of a Sylow p-subgroup"
+    },
+    {
+      "id": "grp.sylow.containment",
+      "gist": "every p-subgroup lies in a Sylow p-subgroup"
+    },
+    {
+      "id": "grp.sylow.normal-iff-unique",
+      "gist": "a Sylow p-subgroup is normal iff it is the only one"
+    },
+    {
+      "id": "grp.sylow.normaliser-self-normalising",
+      "gist": "N(N(P)) = N(P), and any subgroup containing N(P) is self-normalising"
+    },
+    {
+      "id": "grp.sylow.frattini-argument",
+      "gist": "if N is normal in G and P is Sylow in N then G = N N_G(P)"
+    },
+    {
+      "id": "grp.sylow.order-pq",
+      "gist": "the groups of order pq"
+    },
+    {
+      "id": "grp.sylow.order-p2q",
+      "gist": "a group of order p^2 q has a normal Sylow subgroup"
+    },
+    {
+      "id": "grp.sylow.order-pqr",
+      "gist": "a group of order pqr has a normal Sylow subgroup"
+    },
+    {
+      "id": "grp.sylow.no-simple-below-60",
+      "gist": "there is no non-abelian simple group of order less than 60"
+    },
+    {
+      "id": "grp.sylow.simple-of-order-60",
+      "gist": "a simple group of order 60 is isomorphic to A_5"
+    },
+    {
+      "id": "grp.sylow.sylow-of-sn",
+      "gist": "the Sylow subgroups of symmetric groups"
+    },
+    {
+      "id": "grp.sylow.sylow-of-gl",
+      "gist": "the upper unitriangular matrices form a Sylow p-subgroup of GL_n(F_p)"
+    }
+  ],
+  "coverage": {
+    "1": [
+      "grp.sylow.sylow-subgroup"
+    ],
+    "2": [
+      "grp.sylow.arithmetic-condition",
+      "grp.sylow.forced-means-normal",
+      "grp.sylow.forced-means-normal.proof-narrow-the-count"
+    ],
+    "3": [
+      "grp.sylow.self-normalising-sylow",
+      "grp.sylow.self-normalising-sylow.proof-count-the-conjugates",
+      "grp.sylow.eg-self-normalising-or-not",
+      "x.grp.sylow.normalisers-and-inheritance.04"
+    ],
+    "4": [
+      "grp.sylow.order-pq",
+      "grp.sylow.order-pq.proof-presentation-and-order-bound",
+      "grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic"
+    ],
+    "5": [
+      "grp.sylow.counting",
+      "grp.sylow.maximal-has-full-order",
+      "grp.sylow.maximal-has-full-order.proof-index-factorisation",
+      "grp.sylow.counting.proof-orbit-stabiliser-on-sylows",
+      "grp.sylow.counting.proof-fixed-cosets-of-the-sylow"
+    ],
+    "6": [
+      "grp.sylow.product-with-normal-p-subgroup",
+      "grp.sylow.product-with-normal-p-subgroup.proof-product-formula",
+      "grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism"
+    ],
+    "7": [
+      "grp.sylow.mersenne-order",
+      "grp.sylow.mersenne-order.proof-count-elements",
+      "x.grp.sylow.counting-elements.08",
+      "x.grp.sylow.counting-elements.04"
+    ],
+    "8": [
+      "grp.sylow.order-p-times-q-power",
+      "grp.sylow.order-p-times-q-power.proof-smallest-prime-index",
+      "grp.sylow.order-p-times-q-power.proof-special-case"
+    ],
+    "9": [
+      "grp.sylow.normal-iff-unique",
+      "grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one"
+    ],
+    "10": [
+      "grp.sylow.normal-sylow-index",
+      "grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient",
+      "grp.sylow.normal-sylow-index.proof-cauchy-in-the-quotient"
+    ],
+    "11": [
+      "grp.sylow.order-pq-presentation",
+      "grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator",
+      "grp.sylow.order-pq-presentation.proof-map-onto-the-affine-group"
+    ],
+    "12": [
+      "grp.sylow.normaliser-p-elements",
+      "grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy",
+      "grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient",
+      "x.grp.sylow.sylow-subgroups.16",
+      "grp.sylow.normal-iff-unique.proof-conjugacy"
+    ],
+    "13": [
+      "grp.sylow.order-pq-structure",
+      "grp.sylow.order-pq-structure.proof-sylow-counts",
+      "grp.sylow.order-pq-structure.proof-smallest-prime-index"
+    ],
+    "14": [
+      "grp.sylow.conjugacy",
+      "grp.sylow.conjugacy.proof-fixed-point-among-conjugates",
+      "grp.sylow.conjugacy.proof-fixed-coset"
+    ],
+    "15": [
+      "grp.sylow.sylow-theorems",
+      "grp.sylow.sylow-theorems.proof-assemble"
+    ],
+    "16": [
+      "grp.sylow.order-12",
+      "grp.sylow.order-12.proof-act-on-four-sylows",
+      "grp.sylow.order-12.proof-act-on-cosets"
+    ],
+    "17": [
+      "grp.sylow.eg-order-75"
+    ],
+    "18": [
+      "grp.sylow.eg-order-75",
+      "grp.sylow.order-p-times-q-power"
+    ],
+    "19": [
+      "grp.sylow.eg-order-85",
+      "grp.sylow.eg-orders-with-one-group",
+      "x.grp.sylow.order-pq.04"
+    ],
+    "20": [
+      "grp.sylow.eg-order-9982"
+    ],
+    "21": [
+      "grp.sylow.index-below-p",
+      "grp.sylow.index-below-p.proof-narrow-the-count",
+      "grp.sylow.index-below-p.proof-core-of-the-sylow"
+    ],
+    "22": [
+      "grp.sylow.false-unforced-means-not-normal",
+      "grp.sylow.order-30",
+      "grp.sylow.order-30.proof-count-then-cyclic-15",
+      "grp.sylow.order-30.proof-index-two-subgroup"
+    ],
+    "23": [
+      "grp.sylow.false-unforced-means-not-normal",
+      "grp.sylow.false-every-allowed-count-occurs",
+      "grp.sylow.pair-order-56-and-order-30",
+      "grp.sylow.order-30.proof-count-then-cyclic-15"
+    ],
+    "24": [
+      "grp.sylow.eg-unforced-orders"
+    ],
+    "25": [
+      "x.grp.sylow.sylow-subgroups.10",
+      "grp.sylow.elements-of-order-p",
+      "grp.sylow.elements-of-order-p.proof-partition-by-generated-subgroup",
+      "grp.sylow.no-room-for-a-second-sylow"
+    ],
+    "26": [
+      "grp.sylow.order-pq-relation",
+      "grp.sylow.order-pq-relation.proof-conjugate-p-times",
+      "grp.sylow.order-pq-presentation",
+      "grp.sylow.order-pq.proof-presentation-and-order-bound"
+    ],
+    "27": [
+      "grp.sylow.first-facts",
+      "grp.sylow.first-facts.proof-largest-in-a-finite-family",
+      "grp.sylow.sylow-subgroup"
+    ],
+    "28": [
+      "grp.sylow.normal-subgroup-toolkit",
+      "grp.sylow.normal-subgroup-toolkit.proof-assemble"
+    ],
+    "29": [
+      "x.grp.sylow.conjugacy-and-counting.02",
+      "grp.sylow.eg-higher-power-congruence",
+      "grp.sylow.eg-a5"
+    ],
+    "30": [
+      "grp.sylow.pair-s3-and-a4",
+      "grp.sylow.eg-s3-and-a4"
+    ],
+    "31": [
+      "grp.sylow.pair-s3-and-a4",
+      "grp.sylow.eg-s3-and-a4"
+    ],
+    "32": [
+      "grp.sylow.sylow-of-dihedral",
+      "grp.sylow.sylow-of-dihedral.proof-conjugate-by-rotations",
+      "x.grp.sylow.sylow-in-concrete-groups.05"
+    ],
+    "33": [
+      "x.grp.sylow.normalisers-and-inheritance.05",
+      "grp.sylow.frattini-argument"
+    ],
+    "34": [
+      "grp.sylow.false-p-elements-generate-a-p-group",
+      "x.grp.sylow.sylow-subgroups.08"
+    ],
+    "35": [
+      "grp.sylow.prime-power-factorial-test",
+      "grp.sylow.prime-power-factorial-test.proof-act-on-cosets",
+      "grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow",
+      "grp.sylow.false-factorial-test-without-m-above-one",
+      "x.grp.sylow.no-simple-below-60.16"
+    ],
+    "36": [
+      "grp.sylow.sylow-of-quotient",
+      "grp.sylow.sylow-of-quotient.proof-orders-and-conjugacy",
+      "x.grp.sylow.normalisers-and-inheritance.02"
+    ],
+    "37": [
+      "grp.sylow.normal-sylow-of-normal-subgroup",
+      "grp.sylow.normal-sylow-of-normal-subgroup.proof-characteristic",
+      "grp.sylow.normal-sylow-of-normal-subgroup.proof-frattini",
+      "x.grp.sylow.normalisers-and-inheritance.06"
+    ],
+    "38": [
+      "grp.sylow.order-60-several-sylow-5",
+      "grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup",
+      "x.grp.sylow.order-60-and-168.18"
+    ],
+    "39": [
+      "x.grp.sylow.forcing-a-normal-sylow.14"
+    ],
+    "40": [
+      "x.grp.sylow.counting-elements.06",
+      "grp.sylow.order-pqr",
+      "grp.sylow.false-normal-subgroup-for-any-two-primes"
+    ],
+    "41": [
+      "grp.sylow.generated-by-sylow",
+      "grp.sylow.generated-by-sylow.proof-orders",
+      "grp.sylow.generated-by-sylow.proof-prime-power-parts"
+    ],
+    "42": [
+      "grp.sylow.p-core",
+      "grp.sylow.p-core.proof-absorb-and-intersect"
+    ],
+    "43": [
+      "x.grp.sylow.sylow-subgroups.09",
+      "grp.sylow.product-with-normal-p-subgroup"
+    ],
+    "44": [
+      "x.grp.sylow.order-pq.05"
+    ],
+    "45": [
+      "x.grp.sylow.forcing-a-normal-sylow.13",
+      "grp.sylow.eg-order-561"
+    ],
+    "46": [
+      "grp.sylow.eg-orders-324-3393-4095"
+    ],
+    "47": [
+      "grp.sylow.eg-orders-324-3393-4095"
+    ],
+    "48": [
+      "grp.sylow.eg-orders-324-3393-4095",
+      "grp.sylow.normaliser-inside-normaliser",
+      "grp.sylow.normaliser-inside-normaliser.proof-unique-sylow-is-normalised"
+    ],
+    "49": [
+      "x.grp.sylow.counting-elements.04"
+    ],
+    "50": [
+      "x.grp.sylow.counting-elements.05"
+    ],
+    "51": [
+      "grp.sylow.order-p2q",
+      "grp.sylow.order-p2q.proof-count-elements",
+      "grp.sylow.order-p2q.proof-arithmetic-down-to-12",
+      "x.grp.sylow.counting-elements.07"
+    ]
+  },
+  "inventory": {
+    "problem": 184,
+    "comparison": 35,
+    "refuted-claim": 50,
+    "witness": 47,
+    "solution": 184,
+    "proof": 100,
+    "example": 24,
+    "statement": 61,
+    "definition": 2
+  }
+}

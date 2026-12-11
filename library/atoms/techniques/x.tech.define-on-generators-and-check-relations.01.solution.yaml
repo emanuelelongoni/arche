@@ -1,0 +1,39 @@
+id: x.tech.define-on-generators-and-check-relations.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The source is a dihedral group, whose presentation is known, and the target has two elements. A homomorphism is determined by the images of $r$ and $s$, so there are at most four candidates; the presentation says which of the four are homomorphisms.
+
+  **Answer.** $2$ from $D_5$ and $4$ from $D_6$.
+
+  Let $r \mapsto x$ and $s \mapsto y$ with $x, y \in \lbrace 1, -1 \rbrace$; since $r$ and $s$ generate $D_n$, a homomorphism is determined by the pair $(x, y)$, and there are four pairs. By [[grp.free.von-dyck]] the pair gives a homomorphism exactly when the relators $r^n$, $s^2$, $s r s r$ of $D_n$ have value $1$ at $(x, y)$. The second is $y^2 = 1$ and the third is $y x y x = (xy)^2 = 1$; both hold for every pair. The first is $x^n = 1$.
+
+  For $n = 5$: $x^5 = x$, so $x = 1$, and $y$ is free. Two homomorphisms.
+
+  For $n = 6$: $x^6 = 1$ for both values of $x$. All four pairs give homomorphisms.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 258
+  last: 279
+solves: x.tech.define-on-generators-and-check-relations.01
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.pin-down-a-map-by-generator-images]] for the list of four candidates, and [[tech.define-on-generators-and-check-relations]]
+    to decide which of them are homomorphisms.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] for the list of four candidates, and [[tech.define-on-generators-and-check-relations]]
+    to decide which of them are homomorphisms.'
+references:
+- grp.free.homs-out-of-a-presentation
+- grp.free.von-dyck
+- grp.zoo.dn
+- tech.define-on-generators-and-check-relations
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] for the list of four candidates, and [[tech.define-on-generators-and-check-relations]]
+    to decide which of them are homomorphisms.'
+  related_uses:
+  - '[[grp.free.homs-out-of-a-presentation]] states the general principle; [[grp.zoo.dn]] needs these
+    homomorphisms, because their kernels are the subgroups of index $2$.'

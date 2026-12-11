@@ -1,0 +1,24 @@
+id: x.grp.order.equivalence-and-partition.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** D, B, E, A, C, F. Lines G and H do not belong.
+
+  D opens the proof of symmetry ("First"), and B needs the $y$ that D introduces. E applies the property with $z = y$, which needs $x \sim y$ from D and $y \sim y$ from B. A opens the proof of transitivity ("Next"), C applies the property to the two facts A gives, and F needs both C and the symmetry proved in E. Line G uses transitivity, which is what the second half sets out to prove. Line H is a correct use of the property, but it starts from $y \sim x$, which is what the first half sets out to prove.
+
+  Conversely, every equivalence relation has the property: from $x \sim y$ and $y \sim z$, transitivity gives $x \sim z$ and symmetry gives $z \sim x$. So "reflexive with this property" is another definition of an equivalence relation.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 506
+  last: 532
+solves: x.grp.order.equivalence-and-partition.04
+techniques: []
+references:
+- grp.foundations.left-axioms-suffice
+annotations:
+  technique_note:
+  - None from the registry. The order is forced by which line introduces or uses each fact.
+  related_uses:
+  - Replacing axioms by an equivalent set is also how [[grp.foundations.left-axioms-suffice]] trims the
+    group axioms. Exercise 6 shows that none of the three usual axioms follows from the other two.

@@ -1,0 +1,20 @@
+id: grp.free.tietze
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (Tietze).** Let $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ be finite presentations: $X$, $R$, $Y$, $S$ are finite. The following are equivalent.
+
+  1. The groups $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ are isomorphic.
+  2. There is a finite sequence of Tietze moves leading from $\langle X \mid R \rangle$ to $\langle Y \mid S \rangle$.
+
+  More exactly: for every isomorphism $\theta \colon \langle X \mid R \rangle \to \langle Y \mid S \rangle$ there is a finite sequence of Tietze moves from the first presentation to the second whose move isomorphisms compose to $\theta$.
+
+  *What the theorem does not give.* The proof needs the isomorphism $\theta$ before it produces the moves, so it is no method for deciding whether two presentations give isomorphic groups, and it gives no bound on the length of the words the moves introduce (the words that express one set of generators in the other, and the products of conjugates that certify each added relator); the sizes of the two presentations bound the *number* of moves in the proof. Stated without proof: there is no procedure that decides, for every pair of finite presentations, whether the two groups are isomorphic ([undecidability of the isomorphism problem](https://www.cambridge.org/core/books/abs/groups-combinatorics-and-geometry/testing-for-isomorphism-between-finitely-presented-groups/02804DB9558830FD034C477A22CE9F8D)); see [[grp.free.word-problem]]. *Finiteness is needed* for statement 2 as it stands: $\langle a \mid a^2, a^4, a^6, \dots \rangle$ and $\langle a \mid a^2 \rangle$ are the same group ([[grp.free.false-infinitely-many-relators-means-not-finitely-presented]]), but each move changes the set of relators by one word, so after finitely many moves from the first presentation infinitely many relators are still present.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 185
+  last: 194
+references:
+- grp.free.false-infinitely-many-relators-means-not-finitely-presented
+- grp.free.word-problem

@@ -1,0 +1,40 @@
+id: x.grp.homs.simple-groups.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) True.
+
+  (a) $S_3$. Its normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$, so $A_3$ is its only maximal normal subgroup ($\lbrace e \rbrace < A_3 < S_3$). $S_3$ is not cyclic, not even abelian.
+
+  (b) $A_5$. It is simple ([[grp.permutations.a5-simple]]), so its normal subgroups are $\lbrace e \rbrace$ and $A_5$, and $\lbrace e \rbrace$ is its only maximal normal subgroup. The quotient $A_5/\lbrace e \rbrace \cong A_5$ is not abelian: $(1\,2\,3)(1\,2)(4\,5) = (1\,3)(4\,5)$ while $(1\,2)(4\,5)(1\,2\,3) = (2\,3)(4\,5)$.
+
+  (c) By part 3 of [[grp.homs.unique-maximal-subgroup]] the group is cyclic, hence abelian.
+
+  (d) Let $M_1 \ne M_2$ be the two maximal subgroups of the finite group $G$, and suppose $G$ is not cyclic. For every $g \in G$, $\langle g \rangle \ne G$, so $\langle g \rangle$ lies in a maximal subgroup ([[grp.order.maximal-subgroup-exists]], or directly: among the proper subgroups containing $\langle g \rangle$ take one of largest order). So $G = M_1 \cup M_2$. Neither contains the other: if $M_1 \le M_2$, then $M_1 = M_2$ by the maximality of $M_1$, as $M_2 \ne G$. Choose $a \in M_1 \setminus M_2$ and $b \in M_2 \setminus M_1$. If $ab \in M_1$ then $b = a^{-1}(ab) \in M_1$; if $ab \in M_2$ then $a = (ab) b^{-1} \in M_2$. Both are false, so $ab \notin M_1 \cup M_2 = G$, which is absurd. So $G$ is cyclic. (An example: $C_6$, whose maximal subgroups are those of orders $3$ and $2$.)
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 747
+  last: 773
+solves: x.grp.homs.simple-groups.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a), whose witness is the smallest non-abelian
+    group. In (d) the decisive move, that no group is the union of two proper subgroups, is not in the
+    registry.'
+references:
+- grp.homs.unique-maximal-subgroup
+- grp.order.false-maximal-avoiding-unique
+- grp.order.maximal-subgroup-exists
+- grp.permutations.a5-simple
+- grp.permutations.normal-subgroups-of-sn
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a), whose witness is the smallest non-abelian group.
+    In (d) the decisive move, that no group is the union of two proper subgroups, is not in the registry.'
+  related_uses:
+  - 'In (a) the maximal normal subgroup is unique while the maximal subgroups are not: $S_3$ has four,
+    $A_3$ and the three subgroups of order $2$. The groups $S_n$ with $n \ge 2$ all have exactly one maximal
+    normal subgroup ([[grp.permutations.normal-subgroups-of-sn]] for $n \ge 5$), and Exercise 12 characterises
+    the finite groups that do. The union argument of (d) reappears in [[grp.order.false-maximal-avoiding-unique]].'

@@ -1,0 +1,35 @@
+id: x.tech.apply-dedekind-modular-law.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A factorisation of $G$ is in view, and a subgroup of order $35$ above $N$ will appear, so the move is tempting: it would say that such a subgroup is $N$ times its intersection with $H$. But what is asked is normality, which the move never gives. What is needed is a bound on the number of Sylow $7$-subgroups, and that comes from a large subgroup normalising one of them.
+
+  By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ has a subgroup $P$ of order $7$. Since $N$ is normal and $N \cap P = \lbrace e \rbrace$, $NP$ is a subgroup of order $35$ ([[grp.cosets.subgroup-times-normal]]). A group of order $35$ is cyclic, because $5 < 7$ and $5$ does not divide $7 - 1$ ([[grp.sylow.order-pq]]); so $NP$ is abelian and $NP \le N_G(P)$. By the tower law, $[G : N_G(P)]$ divides $[G : NP] = 3$. The number $n_7$ of Sylow $7$-subgroups is $[G : N_G(P)]$, so $n_7 \in \lbrace 1, 3 \rbrace$; and $n_7$ divides $15$ and is $1$ modulo $7$ ([[grp.sylow.counting]]), so $n_7 \in \lbrace 1, 15 \rbrace$. Hence $n_7 = 1$, and $P$ is normal ([[grp.sylow.normal-iff-unique]]).
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 287
+  last: 302
+solves: x.tech.apply-dedekind-modular-law.03
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] to build $NP$, then [[tech.narrow-the-sylow-count]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.multiply-by-a-normal-subgroup]] to build $NP$, then [[tech.narrow-the-sylow-count]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.subgroup-times-normal
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-30
+- grp.sylow.order-pq
+- grp.sylow.order-pqr
+- tech.multiply-by-a-normal-subgroup
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] to build $NP$, then [[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - '[[grp.sylow.order-pqr]]; [[tech.pass-through-a-characteristic-subgroup]], which gives another route
+    once $NP$ is known to be normal; [[grp.sylow.order-30]].'

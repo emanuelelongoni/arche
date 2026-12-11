@@ -1,0 +1,43 @@
+id: grp.cosets.conjugation-respects-meets-and-joins.proof-order-preserving-bijection
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on intersections and joins: $c_g$ preserves inclusion both ways.**
+
+  *Idea.* $c_g$ permutes the subgroups of $G$ and keeps inclusions in both directions. Intersections and joins are described by inclusions alone (the largest subgroup inside, the smallest subgroup containing), so $c_g$ keeps them.
+
+  *Intersections.* For any bijection $f$ of $G$ and any family of subsets $A_i$, $f\bigl(\bigcap A_i\bigr) = \bigcap f(A_i)$: an element $f(z)$ of the left side has $z$ in every $A_i$, so it lies in every $f(A_i)$; and if $y$ lies in every $f(A_i)$, then $f^{-1}(y)$ lies in every $A_i$, because $f$ is injective, so $y$ is in the left side. Apply this with $f = c_g$ and $A_i = H_i$.
+
+  *Generated subgroups.* $\langle S \rangle$ is the smallest subgroup of $G$ containing $S$ ([[grp.foundations.generated-subgroup]]). The set $g \langle S \rangle g^{-1}$ is a subgroup ([[grp.cosets.conjugate-subgroup]], part 1) and contains $g S g^{-1}$, so it contains $\langle g S g^{-1} \rangle$. Apply the same statement to $g^{-1}$ and the subset $g S g^{-1}$: the subgroup $g^{-1} \langle g S g^{-1} \rangle g$ contains $\langle g^{-1}(g S g^{-1})g \rangle = \langle S \rangle$. Conjugating both sides of that inclusion by $g$ (which keeps inclusions, and undoes conjugation by $g^{-1}$ by part 6 of [[grp.cosets.conjugation-preserves-structure]]) gives $\langle g S g^{-1} \rangle \supseteq g \langle S \rangle g^{-1}$. So the two are equal.
+
+  *Joins.* The join of the $H_i$ is $\langle \bigcup H_i \rangle$ ([[grp.foundations.join-of-subgroups]]). Since $g\bigl(\bigcup H_i\bigr)g^{-1} = \bigcup g H_i g^{-1}$ (an element is in the left side when it is $g h g^{-1}$ with $h$ in some $H_i$), the case $S = \bigcup H_i$ of the previous paragraph gives the formula for joins. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 340
+  last: 353
+cited_uses:
+- atom: grp.cosets.conjugate-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+legacy_target: grp.cosets.conjugation-respects-meets-and-joins
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.generated-subgroup
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]],
+    [[grp.foundations.join-of-subgroups]].'
+  packaging:
+  - Direct; two inclusions for the generated subgroup.

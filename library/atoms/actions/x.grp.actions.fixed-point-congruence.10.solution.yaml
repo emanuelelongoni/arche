@@ -1,0 +1,38 @@
+id: x.grp.actions.fixed-point-congruence.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) The subgroup $\langle g \rangle$ has order dividing $p^n$ ([[grp.cosets.lagrange]]), so a power of $p$, and the points it fixes are exactly the points $g$ fixes: if $g \cdot x = x$ then $g^k \cdot x = x$ for every integer $k$. By [[grp.actions.fixed-point-congruence]] applied to $\langle g \rangle$, that number is congruent to $|X|$.
+
+  (b) $H$ is also a group of order a power of $p$. By the theorem applied to $H$ and to $G$, both numbers are congruent to $|X|$, hence to each other.
+
+  (c) $D_4$ acting on the four corners of a square: the quarter turn $r$ fixes no corner and the reflection $s$ in a diagonal fixes two. Both numbers are congruent to $4$ modulo $2$, as (a) says, but they differ.
+
+  (d) This is statement 1 of [[grp.actions.fixed-point-exists]]: the fixed count is a non-negative integer congruent to that remainder $\rho$, so it is one of $\rho, \rho + p, \dots$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 555
+  last: 581
+solves: x.grp.actions.fixed-point-congruence.10
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.restrict-the-action-to-a-subgroup]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.fixed-point-exists
+- grp.actions.orbit-counting
+- grp.cosets.lagrange
+- tech.count-fixed-points-mod-p
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - Part (a) gives, summed over $G$, that $\sum_{g} |\operatorname{Fix}(g)|$ is congruent to $|G| \cdot
+    |X|$ modulo $p$, which is compared with orbit counting in [[grp.actions.orbit-counting]]; part (b)
+    with $H$ normal is Exercise 11.

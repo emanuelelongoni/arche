@@ -1,0 +1,17 @@
+id: grp.solvable.closure-properties
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (subgroups, quotients and extensions).** Let $G$ be a group.
+
+  1. If $G$ is solvable and $H \le G$, then $H$ is solvable and $\operatorname{dl}(H) \le \operatorname{dl}(G)$.
+  2. If $G$ is solvable and $f : G \to K$ is a homomorphism to any group $K$, then the image $f(G)$ is solvable and $\operatorname{dl}(f(G)) \le \operatorname{dl}(G)$. In particular every quotient $G/N$ of a solvable group by a normal subgroup $N$ is solvable.
+  3. If $N \trianglelefteq G$ and both $N$ and $G/N$ are solvable, then $G$ is solvable and $\operatorname{dl}(G) \le \operatorname{dl}(N) + \operatorname{dl}(G/N)$.
+
+  So for $N \trianglelefteq G$: $G$ is solvable if and only if $N$ and $G/N$ are, and then $\max(\operatorname{dl}(N), \operatorname{dl}(G/N)) \le \operatorname{dl}(G) \le \operatorname{dl}(N) + \operatorname{dl}(G/N)$. No finiteness is assumed anywhere. Part 3 needs $N$ to be normal so that $G/N$ is a group; it is the only place where normality enters.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 129
+  last: 137
+references: []

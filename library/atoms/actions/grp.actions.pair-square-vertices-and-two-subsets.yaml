@@ -1,0 +1,37 @@
+id: grp.actions.pair-square-vertices-and-two-subsets
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Two actions, counted the same way.**
+
+  *Case 1: the symmetries of a square, acting on its corners.* Label the corners of a square $1, 2, 3, 4$ anticlockwise. The square has eight symmetries. Write each as a permutation of the corners: $r = (1\,2\,3\,4)$ is the quarter turn anticlockwise and $s = (2\,4)$ is the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are
+
+  $$e,\quad r = (1\,2\,3\,4),\quad r^2 = (1\,3)(2\,4),\quad r^3 = (1\,4\,3\,2),\quad s = (2\,4),\quad rs = (1\,2)(3\,4),\quad r^2 s = (1\,3),\quad r^3 s = (1\,4)(2\,3).$$
+
+  Sort them by where they send corner $1$:
+
+  | Corner $1$ is sent to | by exactly these symmetries |
+  |---|---|
+  | $1$ | $e,\ s$ |
+  | $2$ | $r,\ rs$ |
+  | $3$ | $r^2,\ r^2 s$ |
+  | $4$ | $r^3,\ r^3 s$ |
+
+  *Case 2: the permutations of four objects, acting on pairs.* The group $S_4$ has $24$ elements. It permutes the six two-element subsets of the set with elements $1, 2, 3, 4$: a permutation $\sigma$ sends the subset with elements $a, b$ to the subset with elements $\sigma(a), \sigma(b)$. Fix the subset $P$ with elements $1$ and $2$, and let $Q$ be any of the six subsets. A permutation sends $P$ to $Q$ exactly when it sends $1$ and $2$ to the two elements of $Q$, in either order ($2$ ways), and then sends $3$ and $4$ to the two remaining elements, in either order ($2$ ways). So exactly $4$ permutations send $P$ to $Q$, whichever $Q$ is. For $Q = P$ the four are $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$.
+
+  **Prompt.** In each case there is a group, a chosen point, the set of places the point can be sent, and the set of group elements that leave the point where it is. Write down the sizes of those sets in each case. What relation holds in both? In Case 1, look at the rows of the table: how is each row obtained from the first row?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 1 the point can go to $4$ places and $2$ symmetries leave it fixed: $4 \times 2 = 8$. In Case 2 the point can go to $6$ places and $4$ permutations leave it fixed: $6 \times 4 = 24$. In both, the number of places times the number of elements fixing the point is the order of the group.
+
+  The reason is visible in the table. The first row, $e$ and $s$, is the set of symmetries fixing corner $1$; call it $H$. The second row is $rH$: multiply each element of $H$ on the left by $r$. The third is $r^2 H$ and the fourth is $r^3 H$. The rows are the left cosets of $H$, one for each place corner $1$ can go, and all cosets of $H$ have the same size as $H$. The same happens in Case 2: the four permutations sending $P$ to $Q$ are $\tau H$ for any one permutation $\tau$ sending $P$ to $Q$, where $H$ is the set of four permutations fixing $P$.
+
+  </details>
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 60
+  last: 88
+references: []

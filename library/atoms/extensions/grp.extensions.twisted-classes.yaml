@@ -1,0 +1,19 @@
+id: grp.extensions.twisted-classes
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (isomorphisms of pairs are equivalences up to twisting).** For an extension $E = (G, \iota, \pi)$ of $N$ by $Q$ and automorphisms $\alpha \in \operatorname{Aut}(N)$, $\beta \in \operatorname{Aut}(Q)$, the *twist* of $E$ by $(\alpha, \beta)$ is
+
+  $$E^{(\alpha, \beta)} = (G,\ \iota \circ \alpha^{-1},\ \beta \circ \pi) .$$
+
+  1. $E^{(\alpha, \beta)}$ is an extension of $N$ by $Q$ with the same middle group and the same image of $N$. Twisting $E^{(\alpha,\beta)}$ by $(\alpha', \beta')$ gives $E^{(\alpha'\alpha,\ \beta'\beta)}$, and twists of equivalent extensions by the same pair are equivalent. So $\operatorname{Aut}(N) \times \operatorname{Aut}(Q)$ acts on the set of equivalence classes.
+  2. For extensions $E = (G, \iota, \pi)$ and $E' = (G', \iota', \pi')$ of $N$ by $Q$, there is an isomorphism $\theta \colon G \to G'$ with $\theta(\iota(N)) = \iota'(N)$ if and only if $E'$ is equivalent to some twist $E^{(\alpha, \beta)}$ of $E$.
+  3. The outer action of a twist is $\psi_{E^{(\alpha,\beta)}}(q) = \bar\alpha\, \psi_E(\beta^{-1}(q))\, \bar\alpha^{-1}$, where $\bar\alpha = \alpha \operatorname{Inn}(N)$.
+
+  So the pairs (group, normal subgroup) with kernel $\cong N$ and quotient $\cong Q$, up to isomorphism of pairs, correspond to the orbits of $\operatorname{Aut}(N) \times \operatorname{Aut}(Q)$ on the equivalence classes.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 152
+  last: 162
+references: []

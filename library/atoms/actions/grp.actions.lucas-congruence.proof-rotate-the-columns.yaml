@@ -1,0 +1,33 @@
+id: grp.actions.lucas-congruence.proof-rotate-the-columns
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the binomial congruence: rotate each column.**
+
+  *Idea.* Lay out $pa$ objects in $a$ columns of $p$ and let a cyclic group of order $p$ turn every column at once, moving each object one place down its column and the bottom one to the top. A set of $pb$ objects is fixed exactly when it is made of whole columns, and there are $\binom{a}{b}$ ways to choose $b$ columns.
+
+  Let $S = \lbrace 1, \dots, a \rbrace \times \mathbb{Z}/p\mathbb{Z}$, a set of $pa$ elements; call $\lbrace i \rbrace \times \mathbb{Z}/p\mathbb{Z}$ the $i$-th column, its $p$ elements being the places $c \in \mathbb{Z}/p\mathbb{Z}$ down that column. Let $C_p = \mathbb{Z}/p\mathbb{Z}$ act on $S$ by $t \cdot (i, c) = (i, c + t)$. It acts on the set $X$ of subsets of $S$ with $pb$ elements by $t \cdot A = \lbrace t \cdot s : s \in A \rbrace$, which again has $pb$ elements because $s \mapsto t \cdot s$ is a bijection of $S$; the axioms of an action hold elementwise. So $|X| = \binom{pa}{pb}$.
+
+  A subset $A$ is fixed by all of $C_p$ exactly when it is a union of orbits of $C_p$ on $S$: if $A$ is fixed and $s \in A$, the whole orbit of $s$ lies in $A$, and a union of orbits is carried to itself. The orbits of $C_p$ on $S$ are the $a$ columns, each with $p$ elements. A union of columns with $pb$ elements consists of exactly $b$ columns, so there are $\binom{a}{b}$ fixed subsets. By [[grp.actions.fixed-point-congruence]], applied to the group $C_p$ of order $p$, $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$.
+
+  For the consequence, apply this with $a = p^{k-1} m$ and $b = p^{k-1}$, then again, $k$ times in all:
+
+  $$\binom{p^k m}{p^k} \equiv \binom{p^{k-1} m}{p^{k-1}} \equiv \dots \equiv \binom{m}{1} = m \pmod p . \qquad \blacksquare$$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 204
+  last: 219
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]].'
+legacy_target: grp.actions.lucas-congruence
+references:
+- grp.actions.fixed-point-congruence
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]].'
+  packaging:
+  - Direct, then induction on $k$ for the consequence. Exercise 13 reaches the consequence in one step,
+    with a group of order $p^k$ in place of $k$ steps with a group of order $p$; it lays the objects out
+    in rows, which are the columns here turned on their side.

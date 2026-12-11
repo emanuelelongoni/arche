@@ -1,0 +1,30 @@
+id: x.grp.zoo.a5-and-s5.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step 4 fails. The conclusion is false.
+
+  Steps 1 to 3 are correct, but step 1 is a necessary condition, not a sufficient one: a union of classes containing $e$ whose size divides $120$ need not be closed under multiplication. Here $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$ lie in $N$, and their product is
+
+  $$(1\,2)(3\,4)(1\,2)(3\,5) = (3\,4)(3\,5) = (3\,5\,4),$$
+
+  a $3$-cycle, which is not in $N$. So $N$ is not a subgroup. The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]), and $S_5$ has no subgroup of order $40$ at all (Exercise 12).
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 711
+  last: 736
+solves: x.grp.zoo.a5-and-s5.07
+techniques: []
+references:
+- grp.permutations.false-class-arithmetic-proves-s5
+- grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
+- grp.zoo.pair-class-sums-in-a4-and-a5
+- grp.zoo.s5-normal-subgroups-and-subgroups
+annotations:
+  technique_note:
+  - None from the registry. One product of two elements of the set is computed.
+  related_uses:
+  - '[[grp.permutations.false-class-arithmetic-proves-s5]] and [[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]];
+    the pair [[grp.zoo.pair-class-sums-in-a4-and-a5]], where the same test is conclusive because it leaves
+    nothing.'

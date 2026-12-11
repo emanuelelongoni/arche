@@ -1,0 +1,17 @@
+id: grp.linear.false-same-fixed-points-means-equivalent.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $GL_3(\mathbb{F}_2)$ on the points and on the lines of the Fano plane. Every element fixes as many lines as points (statement 2 of [[grp.linear.points-and-hyperplanes]]), and the actions are not isomorphic ([[grp.linear.false-points-and-lines-equivalent]]). The group has order $168$ and both sets have $7$ elements. The unit [[grp.actions.false-equal-fixed-point-counts-isomorphic]] gives an intransitive witness; this one shows that the statement fails even for two $2$-transitive actions.
+
+  *Where the argument fails.* An isomorphism of actions must match the fixed points of each *subgroup*, not only of each element. The subgroup $P$ fixes one point and no line, although each single element of $P$ fixes as many lines as points; what the element counts do force is that $P$ has as many orbits on lines as on points, namely two (Exercise 17).
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 478
+  last: 486
+refutes: grp.linear.false-same-fixed-points-means-equivalent
+references:
+- grp.actions.false-equal-fixed-point-counts-isomorphic
+- grp.linear.false-points-and-lines-equivalent
+- grp.linear.points-and-hyperplanes

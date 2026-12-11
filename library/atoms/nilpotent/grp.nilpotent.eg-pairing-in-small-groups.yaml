@@ -1,0 +1,23 @@
+id: grp.nilpotent.eg-pairing-in-small-groups
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (the pairing and the power maps in the non-abelian groups of order $8$ and $27$).** In each of $D_4$, $Q_8$, $H(\mathbb{F}_3)$ and $M_{27}$ the centre equals $G'$ and has prime order $p$, and $G/Z$ has order $p^2$ ([[grp.nilpotent.eg-order-p-cubed]]). $G/Z$ is abelian, as $G' \le Z$, and not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]); so $G/Z \cong C_p \times C_p$, the values of the pairing are the powers of one commutator, and $G/Z$ and $G'$ both have exponent $p$, as part 5 of [[grp.nilpotent.class-two-commutator-pairing]] requires.
+
+  - $D_4$: $Z = G' = \lbrace e, r^2 \rbrace$, $\beta(rZ, sZ) = [r, s] = r^2$. Squaring is not a homomorphism ($n = 2$ gives $n(n-1)/2 = 1$, and $G'$ has exponent $2$). The squares are $e$ and $r^2$. The six elements $x$ with $x^2 = e$ (the identity, $r^2$, and the four reflections) do not form a subgroup, since $6$ does not divide $8$.
+  - $Q_8$: $Z = G' = \lbrace \pm 1 \rbrace$, $\beta(iZ, jZ) = [i, j] = -1$. Squaring is not a homomorphism either: $(ij)^2 = k^2 = -1$ while $i^2 j^2 = 1$. Here the elements with $x^2 = e$ are $\pm 1$, a subgroup, although squaring is not a homomorphism.
+  - $H(\mathbb{F}_3)$: $Z = G' = \lbrace (0, 0, c) \rbrace$, and cubing is a homomorphism by [[grp.nilpotent.power-map-in-class-two]]; in fact it is trivial, since the group has exponent $3$ ([[grp.nilpotent.eg-heisenberg-over-rings]]).
+  - $M_{27}$: $Z = G'$ is the group of translations by $0, 3, 6$. Cubing is a homomorphism by the same theorem, and it is not trivial: its image is $Z$ and its kernel has order $9$ (Exercise 3, with $p = 3$).
+
+  So the cube map tells the two non-abelian groups of order $27$ apart: its image is trivial in one and of order $3$ in the other. Squaring is a homomorphism of neither $D_4$ nor $Q_8$; what tells those two apart is the number of solutions of $x^2 = e$, six against two.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 357
+  last: 366
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.class-two-commutator-pairing
+- grp.nilpotent.eg-heisenberg-over-rings
+- grp.nilpotent.eg-order-p-cubed
+- grp.nilpotent.power-map-in-class-two

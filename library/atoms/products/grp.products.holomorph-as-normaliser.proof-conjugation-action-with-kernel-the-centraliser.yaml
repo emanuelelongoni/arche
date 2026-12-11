@@ -1,0 +1,43 @@
+id: grp.products.holomorph-as-normaliser.proof-conjugation-action-with-kernel-the-centraliser
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 3: let the normaliser act on $L$ by conjugation.**
+
+  *Idea.* The normaliser $N$ of $L$ acts on $L$ by conjugation, with kernel the centraliser of $L$, which is $R$. The automorphisms of $G$ already produce every automorphism of $L$ in this way. So every element of $N$ is an automorphism of $G$ times a right translation.
+
+  *Proof.* Parts 1 and 2 are proved as in Proof A, and so is the inclusion $LA \subseteq N$, where $A = \operatorname{Aut}(G)$. Let $\sigma \in N$. By [[grp.homs.n-over-c]], conjugation by $\sigma$ is an automorphism $\gamma_\sigma$ of $L$, and $\sigma \mapsto \gamma_\sigma$ is a homomorphism $N \to \operatorname{Aut}(L)$ whose kernel is the centraliser of $L$ in $N$. Since $\lambda : G \to L$ is an isomorphism, $a = \lambda^{-1} \gamma_\sigma \lambda$ is an automorphism of $G$, and by its definition
+
+  $$\sigma\,\lambda(g)\,\sigma^{-1} = \lambda\bigl(a(g)\bigr) \qquad\text{for all } g \in G .$$
+
+  By part 1 the permutation $a \in A \subseteq N$ conjugates $\lambda(g)$ to the same element $\lambda(a(g))$. So $a^{-1}\sigma$ commutes with every element of $L$. By part 1 of [[grp.products.centraliser-of-regular-representation]], $a^{-1}\sigma = \rho(h)$ for some $h \in G$. By part 3 of the same theorem and part 1 of this one,
+
+  $$\sigma = a\,\rho(h) = a\,\lambda(h^{-1})\,c_h = \lambda\bigl(a(h^{-1})\bigr)\; a\, c_h \in LA .$$
+
+  So $N \subseteq LA$, and $N = LA$. The rest of part 3 follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 383
+  last: 403
+cited_uses:
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
+    (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
+    (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+- atom: grp.products.centraliser-of-regular-representation
+  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
+    (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+legacy_target: grp.products.holomorph-as-normaliser
+references:
+- grp.homs.n-over-c
+- grp.permutations.cayley
+- grp.products.centraliser-of-regular-representation
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither
+    of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,21 @@
+id: x.grp.solvable.derived-series.09
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  **Exercise 9.** Here is a "proof" that every solvable group has a composition series all of whose factors have prime order. Exactly one step is wrong. Which, and why?
+
+  1. Let $G$ be solvable. By the definition, $G$ has a subnormal series $G = G_0 \ge \dots \ge G_n = 1$ with abelian factors.
+  2. Fix $i < n$. The factor $A = G_i/G_{i+1}$ is abelian, so every subgroup of $A$ is normal in $A$.
+  3. If $A \ne 1$, it has a series $A = A_0 > A_1 > \dots > A_m = 1$ in which every $A_j/A_{j+1}$ has prime order: take a subgroup of prime order, pass to the quotient by it, and repeat.
+  4. The preimages in $G_i$ of the $A_j$ form a chain from $G_i$ to $G_{i+1}$, each term normal in the one before, with factors of prime order, by the correspondence and third isomorphism theorems.
+  5. Putting these chains together for all $i$ gives a series of $G$ with all factors of prime order. Groups of prime order are simple, so it is a composition series.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 575
+  last: 598
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

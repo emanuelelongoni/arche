@@ -1,0 +1,33 @@
+id: x.tech.count-two-ways.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The statement is about the fixed points of individual elements, and the action has exactly one orbit. The averaging formula gives the average number of fixed points exactly, and an average that the identity alone exceeds forces some element below it.
+
+  By [[grp.actions.orbit-counting]], the average of $|\operatorname{fix}(g)|$ over $g \in G$ is the number of orbits, which is $1$ because the action is transitive. So $\sum_{g \in G} |\operatorname{fix}(g)| = |G|$. Suppose every element fixes at least one point. The identity fixes all of $X$, so
+
+  $$\sum_{g \in G} |\operatorname{fix}(g)| \ge |X| + (|G| - 1) \ge 2 + |G| - 1 > |G|,$$
+
+  a contradiction. So some $g$ fixes no point.
+
+  The hypotheses on finiteness can be weakened. $X$ is finite automatically, since it is one orbit and $|X| = [G : G_x] \le |G|$. If $X$ is finite and $G$ is not, the action gives a homomorphism from $G$ to the group of permutations of $X$; its image is a finite group acting transitively on $X$, so some element of the image fixes no point, and so does any element of $G$ mapped to it. If both are infinite the statement fails: the group $SO(3)$ of rotations of space acts transitively on the unit sphere, and every rotation fixes the two points where its axis meets the sphere (the identity fixes them all).
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 433
+  last: 454
+solves: x.tech.count-two-ways.10
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.class-equation
+- grp.actions.necklace-count
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.orbits-on-pairs]]; [[grp.actions.necklace-count]]; [[grp.actions.class-equation]].'

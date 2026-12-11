@@ -1,0 +1,24 @@
+id: grp.products.false-same-image-same-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $N = \mathbb{Z}/3$ and $H = \langle u \rangle \times \langle v \rangle \cong C_4 \times C_2$, with $u$ of order $4$ and $v$ of order $2$. Let $\varphi$ send $u \mapsto -1$, $v \mapsto 1$, and let $\psi$ send $u \mapsto 1$, $v \mapsto -1$. Both have image $\lbrace \pm 1 \rbrace = \operatorname{Aut}(\mathbb{Z}/3)$. Write an element of either product as $(x, u^i v^j)$. Its square is
+
+  $$\bigl(x + (-1)^i x,\ u^{2i}\bigr) \ \text{ for } \varphi, \qquad \bigl(x + (-1)^j x,\ u^{2i}\bigr) \ \text{ for } \psi .$$
+
+  For the square to be the identity, $i$ must be even. For $\varphi$ that makes the first coordinate $2x$, which is $0$ only for $x = 0$: the elements with square $e$ are $(0, u^i v^j)$ with $i \in \lbrace 0, 2 \rbrace$, $j \in \lbrace 0, 1 \rbrace$, four of them, so there are $3$ involutions. For $\psi$: if $j = 0$ again $x = 0$, giving two elements; if $j = 1$ the first coordinate is $0$ for every $x$, giving $3 \cdot 2 = 6$ elements; so there are $8 - 1 = 7$ involutions. The groups are not isomorphic. They are $(C_3 \rtimes_{-1} C_4) \times C_2$, the dicyclic group of order $12$ times $C_2$, and $(C_3 \rtimes_{-1} C_2) \times C_4 \cong S_3 \times C_4$.
+
+  *Order $24$ is the smallest possible.* By part 2 of [[grp.products.semidirect-cyclic-acting-group]] a witness of finite order needs a non-cyclic $H$, and it needs $|N| \ge 3$. Two actions with the same image and both injective are equivalent: $\beta = \psi^{-1} \circ \varphi$ is then an automorphism of $H$ with $\psi \circ \beta = \varphi$. If $H = V_4$, a non-injective, non-trivial action has kernel of order $2$ and image of order $2$; the automorphisms of $V_4$ permute its three subgroups of order $2$ transitively ([[grp.homs.aut-of-v4]]), so some $\beta$ carries $\ker \varphi$ to $\ker \psi$, and then $\psi \circ \beta$ and $\varphi$ are two homomorphisms with the same kernel of index $2$ and the same image of order $2$, hence equal. If $H = S_3$, a non-injective non-trivial action has kernel $A_3$, the only normal subgroup other than the trivial one and $S_3$, and image of order $2$, and again two such actions with the same image are equal. The non-cyclic groups of order less than $8$ are $V_4$ and $S_3$. So $|H| \ge 8$ and $|N|\,|H| \ge 24$.
+
+  *Where the argument fails.* Proof of part 2: "a homomorphism is fixed by its value at $x$." With two generators, the same image can be reached with different kernels. Here $\ker \varphi = \langle u^2, v \rangle \cong V_4$ and $\ker \psi = \langle u \rangle \cong C_4$ are not isomorphic, so no automorphism of $H$ carries one to the other, and $\varphi \not\sim \psi$ by [[grp.products.equivalent-actions]]. (The orders $3$ and $8$ are coprime and $8$ is a prime power, so [[grp.products.semidirect-isomorphism-converse]] also shows the groups differ.) A third action, $u \mapsto -1$, $v \mapsto -1$, has kernel $\langle uv \rangle \cong C_4$ and is equivalent to $\psi$ by the automorphism $u \mapsto uv$, $v \mapsto v$; so $C_3 \rtimes (C_4 \times C_2)$ has three non-trivial actions and two non-abelian forms.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 491
+  last: 505
+refutes: grp.products.false-same-image-same-product
+references:
+- grp.homs.aut-of-v4
+- grp.products.equivalent-actions
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-isomorphism-converse

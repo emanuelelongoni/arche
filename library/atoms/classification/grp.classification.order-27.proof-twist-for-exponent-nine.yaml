@@ -1,0 +1,38 @@
+id: grp.classification.order-27.proof-twist-for-exponent-nine
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of the theorem on order 27: find the complement by a twist computation.**
+
+  *Idea.* Proof A finds an element of order $3$ outside $\langle a \rangle$ as a kernel element of the cube map. Here it is found by correcting an arbitrary outside element $b$ by a power of $a$, using the twist. Everything else is as in Proof A.
+
+  Existence, the abelian groups, the centre, and the case of exponent $3$ are as in Proof A; the case of exponent $3$ uses the formula $(x^a y^b c^k)(x^d y^f c^l) = x^{a+d} y^{b+f} c^{k+l-bd}$, which needs only that $c$ is central and $x^3 = y^3 = e$, and in that case every element has order dividing $3$ by assumption.
+
+  *An element of order 9.* Let $a$ have order $9$. As in Proof A, $Z = \langle a^3 \rangle$ and $A = \langle a \rangle$ is normal of index $3$. Take any $b \notin A$. Its twist $t$ exists ([[grp.classification.twist-congruence]], part 3). Now $b^3 \in A$, because $G/A$ has order $3$, so $b^3$ commutes with $a$, and part 1 of the same theorem gives $a = b^3 a b^{-3} = a^{t^3}$: so $t^3 \equiv 1 \pmod 9$ and $t \in \lbrace 1, 4, 7 \rbrace$. As before $t \ne 1$. If $t = 7$, replace $b$ by $b^2$, which also lies outside $A$ and whose twist is $t^2 = 49 \equiv 4$ by part 1. So $t = 4$. Again $b^3 \in A$, and $b^3$ commutes with $b$, so $b^3 = b\, b^3 b^{-1}$; writing $b^3 = a^j$ this says $a^j = a^{4j}$, so $3j \equiv 0 \pmod 9$ and $b^3 = a^{3k}$ for some $k$. By part 1 of [[grp.classification.twist-congruence]], $b^l a^i b^{-l} = a^{i 4^l}$, so for any $i$
+
+  $$(b a^i)^3 = (b a^i b^{-1})(b^2 a^i b^{-2})(b^3 a^i b^{-3})\, b^3 = a^{\,i(4 + 16 + 64)}\, b^3 = a^{84 i} a^{3k} = a^{3i + 3k} ,$$
+
+  since $84 \equiv 3 \pmod 9$. With $i = -k$ the element $b' = b a^{-k}$ satisfies $b'^3 = e$; it lies outside $A$, so it has order $3$, and its twist on $a$ is still $4$ (conjugating by $a^{-k}$ fixes $a$). Then $A \cap \langle b' \rangle = \lbrace e \rbrace$, and [[grp.classification.twist-determines-the-group]] gives $G \cong C_9 \rtimes C_3$. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 272
+  last: 289
+cited_uses:
+- atom: grp.classification.twist-congruence
+  citation: As Proof A, without the cube map and without [[grp.classification.twist-up-to-generator-change]];
+    [[grp.classification.twist-congruence]] parts 1 and 3.
+- atom: grp.classification.twist-up-to-generator-change
+  citation: As Proof A, without the cube map and without [[grp.classification.twist-up-to-generator-change]];
+    [[grp.classification.twist-congruence]] parts 1 and 3.
+legacy_target: grp.classification.order-27
+references:
+- grp.classification.twist-congruence
+- grp.classification.twist-determines-the-group
+- grp.classification.twist-up-to-generator-change
+annotations:
+  uses_note:
+  - As Proof A, without the cube map and without [[grp.classification.twist-up-to-generator-change]];
+    [[grp.classification.twist-congruence]] parts 1 and 3.
+  packaging:
+  - As Proof A; in the case of exponent $9$, a direct construction of the complement.

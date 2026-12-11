@@ -1,0 +1,26 @@
+id: grp.homs.eg-aut-of-d4
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example ($\operatorname{Aut}(D_4)$ has eight elements, two cosets of $\operatorname{Inn}(D_4)$).** In $D_4 = \langle r, s \rangle$ the conjugacy classes are
+
+  $$\lbrace e \rbrace,\quad \lbrace r^2 \rbrace,\quad \lbrace r, r^3 \rbrace,\quad \lbrace s, r^2 s \rbrace,\quad \lbrace rs, r^3 s \rbrace ,$$
+
+  and $Z(D_4) = \lbrace e, r^2 \rbrace$. By [[grp.homs.inner-automorphisms]], $|\operatorname{Inn}(D_4)| = 8 / 2 = 4$.
+
+  *At most eight automorphisms.* Let $f \in \operatorname{Aut}(D_4)$. The elements of order $4$ are $r$ and $r^3$, so $f(r) \in \lbrace r, r^3 \rbrace$ ([[grp.homs.isomorphism-invariants]]). Then $f$ carries $\langle r \rangle$ onto itself, and, being a bijection, carries the four elements outside $\langle r \rangle$, the reflections $s, rs, r^2 s, r^3 s$, onto themselves; so $f(s)$ is one of these four. By [[grp.homs.determined-on-generators]] there are at most $2 \times 4 = 8$ automorphisms.
+
+  *An outer automorphism.* Let $\tau(r^a s^\varepsilon) = r^{a + \varepsilon} s^\varepsilon$, so $\tau(r) = r$ and $\tau(s) = rs$. It is a bijection, with inverse $r^a s^\varepsilon \mapsto r^{a - \varepsilon} s^\varepsilon$. It respects products: in $D_4$, $r^a s^\varepsilon \cdot r^b s^\delta = r^{a + (-1)^\varepsilon b} s^{\varepsilon + \delta}$ (with $\varepsilon + \delta$ read modulo $2$), and the exponent of $r$ in $\tau$ of this product is $a + (-1)^\varepsilon b + [\varepsilon + \delta]$, where $[\varepsilon + \delta]$ is $\varepsilon + \delta$ modulo $2$; the exponent in $\tau(r^a s^\varepsilon)\,\tau(r^b s^\delta)$ is $a + \varepsilon + (-1)^\varepsilon (b + \delta)$. These agree modulo $4$ in each of the four cases for $(\varepsilon, \delta)$: $(0,0)$ and $(0,1)$ directly, $(1,0)$ gives $a - b + 1$ both times, and $(1,1)$ gives $a - b$ both times. So $\tau$ is an automorphism. It carries $s$ to $rs$, out of the class of $s$, so it is outer by [[grp.homs.automorphisms-permute-classes]]. In fact $\tau$ exchanges the classes $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$.
+
+  *Exactly eight.* $\operatorname{Aut}(D_4)$ contains the subgroup $\operatorname{Inn}(D_4)$ of order $4$ and the element $\tau$ outside it, so its order is a multiple of $4$ (Lagrange) larger than $4$ and at most $8$. So $|\operatorname{Aut}(D_4)| = 8$ and $\operatorname{Out}(D_4)$ has order $2$. The square $\tau^2$ sends $r \mapsto r$ and $s \mapsto r^2 s$, which is what $c_r$ does; so $\tau^2 = c_r$ is inner, as it must be in a quotient of order $2$. ([[grp.pgroups.aut-of-small-p-groups]] identifies $\operatorname{Aut}(D_4)$ with $D_4$.)
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 447
+  last: 459
+references:
+- grp.homs.automorphisms-permute-classes
+- grp.homs.determined-on-generators
+- grp.homs.inner-automorphisms
+- grp.homs.isomorphism-invariants
+- grp.pgroups.aut-of-small-p-groups

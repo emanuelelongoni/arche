@@ -1,0 +1,40 @@
+id: x.grp.abelian.smith-normal-form.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $\pi : G \to G / T$ be the quotient map; $G / T$ is free abelian of rank $s$ by [[grp.abelian.finitely-generated-structure]]. A *section* is a homomorphism $\sigma : G / T \to G$ with $\pi \circ \sigma$ the identity.
+
+  *Complements and sections match.* If $C$ is a complement, $\pi$ restricted to $C$ is injective (its kernel is $C \cap T = \lbrace 0 \rbrace$) and surjective (every $g \in G$ is $c + t$ with $c \in C$, $t \in T$, and $\pi(g) = \pi(c)$). Its inverse $\sigma_C : G / T \to C \subseteq G$ is a section with image $C$. Conversely, the image of any section is a complement ([[grp.abelian.surjection-onto-free-splits]], part 2). A section is determined by its image $C$, since $\sigma(y)$ must be the unique element of $C$ that $\pi$ sends to $y$. So $C \mapsto \sigma_C$ is a bijection from complements to sections.
+
+  *Sections and homomorphisms into $T$ match.* Fix one section $\sigma_0$, which exists by [[grp.abelian.surjection-onto-free-splits]]. For any section $\sigma$, the homomorphism $h = \sigma - \sigma_0$ has $\pi \circ h = 0$, so it takes values in $\ker \pi = T$. Conversely, for any homomorphism $h : G / T \to T$, the map $\sigma_0 + h$ is a homomorphism with $\pi \circ (\sigma_0 + h) = \pi \circ \sigma_0 = $ the identity, a section. So sections correspond to homomorphisms $G / T \to T$.
+
+  *Counting.* $G / T$ has a basis $y_1, \dots, y_s$, and a homomorphism from it to $T$ is determined by the images of the $y_i$, which can be any elements of $T$ ([[grp.abelian.free-abelian-universal-property]]). So there are $\lvert T \rvert^s$ such homomorphisms, and as many complements. $\blacksquare$
+
+  For $\mathbb{Z} \times C_2$ this gives $2$ complements, $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$ ([[grp.abelian.false-complement-of-torsion-unique]]); for $G$ of Exercise 2 it gives $20$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 969
+  last: 990
+solves: x.grp.abelian.smith-normal-form.14
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.split-with-a-section]], [[tech.extend-from-a-free-basis]].'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]], [[tech.extend-from-a-free-basis]].'
+references:
+- grp.abelian.false-complement-of-torsion-unique
+- grp.abelian.false-complement-unique
+- grp.abelian.finitely-generated-structure
+- grp.abelian.free-abelian-universal-property
+- grp.abelian.surjection-onto-free-splits
+- grp.products.complement
+- tech.extend-from-a-free-basis
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]], [[tech.extend-from-a-free-basis]].'
+  related_uses:
+  - Counting complements by homomorphisms into the normal subgroup is the abelian case of counting complements
+    of a normal subgroup in a split extension ([[grp.products.complement]]). In lesson 05, complements
+    of a cyclic subgroup of largest order in a finite $p$-group are not unique either ([[grp.abelian.false-complement-unique]]).

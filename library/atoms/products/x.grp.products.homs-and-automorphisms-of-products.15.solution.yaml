@@ -1,0 +1,44 @@
+id: x.grp.products.homs-and-automorphisms-of-products.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Data.* For $C_m \times C_n$: if $\gcd(m, n) = 1$ the group is cyclic of order $mn$ ([[grp.products.crt]]) and its automorphism group is the unit group of $\mathbb{Z}/mn$ ([[grp.homs.aut-of-cyclic]]), which is abelian. If $\gcd(m, n) > 1$ the small cases are non-abelian: $\operatorname{Aut}(C_2 \times C_2) \cong S_3$, $\operatorname{Aut}(C_2 \times C_4) \cong D_4$ (Exercise 4), $\operatorname{Aut}(C_3 \times C_3) \cong GL_2(\mathbb{F}_3)$, $\operatorname{Aut}(C_2 \times C_6) \cong C_2 \times S_3$ (Exercise 6). For $1 \le m \le n \le 8$ with $mn \le 40$ the pattern holds without exception: abelian exactly when $\gcd(m, n) = 1$.
+
+  *Conjecture.* A finite abelian group has abelian automorphism group exactly when it is cyclic.
+
+  *Proof.* Cyclic groups have abelian automorphism groups, as above. Let $A$ be finite abelian and not cyclic, written additively. $A$ is the direct sum of its $p$-parts $A_p$ ([[grp.abelian.primary-decomposition]]), and if every $A_p$ were cyclic then $A$ would be a product of cyclic groups of pairwise coprime orders, hence cyclic ([[grp.products.product-of-cyclics-cyclic-iff]]). So some $A_p$ is not cyclic, and by the structure theorem ([[grp.abelian.finite-structure]]) it has two cyclic direct summands. So $A = U \oplus V \oplus R$ with $U \cong \mathbb{Z}/p^a$, $V \cong \mathbb{Z}/p^b$, $1 \le a \le b$, and $R$ the rest. Let $i : U \to V$ send $1$ to $p^{b - a}$, and $r : V \to U$ send $1$ to $1$; both are well-defined homomorphisms, since $p^a \cdot p^{b-a} = p^b$ is $0$ in $V$ and $p^b$ is a multiple of $p^a$. Define
+
+  $$X(u, v, w) = (u + r(v),\ v,\ w), \qquad Y(u, v, w) = (u,\ v + i(u),\ w) .$$
+
+  These are homomorphisms, and $X$ and $Y$ are automorphisms, with inverses given by $-r$ and $-i$ in place of $r$ and $i$. Now $XY(0, 1, 0) = X(0, 1, 0) = (1, 1, 0)$, while $YX(0, 1, 0) = Y(1, 1, 0) = (1, 1 + p^{b-a}, 0)$. Since $b - a < b$, $p^{b-a}$ is not $0$ in $\mathbb{Z}/p^b$, so $XY \ne YX$ and $\operatorname{Aut}(A)$ is not abelian. In the language of [[grp.products.endomorphisms-as-matrices]], $X$ and $Y$ are the two "elementary" matrices with $r$ and $i$ off the diagonal, and $r \circ i \ne 0$ or $i \circ r \ne 0$ is what stops them commuting.
+
+  *What else a reader might find.* Finiteness is needed: $\mathbb{Q}$ under addition is abelian and not cyclic, yet its automorphisms are the maps $x \mapsto qx$ with $q \ne 0$ rational, which form an abelian group. The proof above breaks because $\mathbb{Q}$ has no non-trivial direct summands at all. Another line of development: describe $\operatorname{Aut}(C_m \times C_n)$ completely as a group of $2 \times 2$ arrays and find its order.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 858
+  last: 881
+solves: x.grp.products.homs-and-automorphisms-of-products.15
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]]: the question was reduced to one $p$-part; [[tech.test-against-infinite-groups]]:
+    the closing remark tests the conjecture against $\mathbb{Q}$.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.argue-one-prime-at-a-time]]: the question was reduced to one $p$-part; [[tech.test-against-infinite-groups]]:
+    the closing remark tests the conjecture against $\mathbb{Q}$.'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+- grp.products.endomorphisms-as-matrices
+- grp.products.product-of-cyclics-cyclic-iff
+- grp.zoo.q-and-q-mod-z
+- tech.argue-one-prime-at-a-time
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]]: the question was reduced to one $p$-part; [[tech.test-against-infinite-groups]]:
+    the closing remark tests the conjecture against $\mathbb{Q}$.'
+  related_uses:
+  - Exercise 6 of this lesson; [[grp.abelian.finite-structure]]; [[grp.zoo.q-and-q-mod-z]].

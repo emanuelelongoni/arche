@@ -1,0 +1,60 @@
+id: grp.linear.transvections-conjugate.proof-adapt-a-basis-to-the-transvection
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the conjugacy theorem: adapt a basis to the transvection.**
+
+  *Idea.* In a basis that starts with the direction $u$, then a vector on which $f$ is $1$, then vectors of $\ker f$, the transvection $t_{u,f}$ has the matrix $E_{12}(1)$. The basis can be changed to give the change-of-basis matrix determinant $1$ by rescaling a vector of $\ker f$ other than $u$; when $n = 2$ there is no such vector, and rescaling $u$ instead changes the entry $1$.
+
+  Let $t = t_{u,f}$ with $n \ge 2$.
+
+  *Part 1.* Put $v_1 = u$; choose $v_2$ with $f(v_2) = 1$; and choose $v_3, \dots, v_n$ so that $u, v_3, \dots, v_n$ is a basis of $\ker f$, which has dimension $n - 1$ and contains $u \ne 0$. Then $v_1, \dots, v_n$ is a basis of $F^n$, because $v_2 \notin \ker f$. Let $P$ be the invertible matrix with columns $v_1, \dots, v_n$ ([[grp.linear.regular-action-on-bases]]). Now $t v_1 = v_1$, $t v_2 = v_2 + f(v_2) u = v_2 + v_1$ and $t v_k = v_k$ for $k \ge 3$. The matrix $P E_{12}(1)$ has columns $v_1, v_1 + v_2, v_3, \dots, v_n$, so $tP = P E_{12}(1)$ and $t = P E_{12}(1) P^{-1}$. Since every transvection is conjugate to $E_{12}(1)$, any two are conjugate to each other.
+
+  *Part 2.* Let $n \ge 3$ and $\delta = \det P$. Replace $v_3$ by $\delta^{-1} v_3$. It still lies in $\ker f$, the list is still a basis, the three equations $tv_1 = v_1$, $tv_2 = v_2 + v_1$, $tv_k = v_k$ still hold, and the new matrix $P'$ has determinant $\delta^{-1}\delta = 1$, since scaling one column scales the determinant. So $t = P' E_{12}(1) P'^{-1}$ with $P' \in SL_n(F)$; every transvection is conjugate to $E_{12}(1)$ in $SL_n(F)$, hence any two are conjugate there.
+
+  *Part 3.* Let $n = 2$, so $\ker f = \langle u \rangle$ and the basis is $v_1 = u$, $v_2$ with $f(v_2) = 1$; let $\delta = \det P \ne 0$. Let $Q$ have columns $\delta^{-1} u$ and $v_2$; then $\det Q = 1$. Now $t(\delta^{-1} u) = \delta^{-1} u$ and $t v_2 = v_2 + u = v_2 + \delta\,(\delta^{-1} u)$, so $tQ = Q E_{12}(\delta)$ and $t = Q E_{12}(\delta) Q^{-1}$ with $Q \in SL_2(F)$. So every $SL_2(F)$-class of transvections contains some $E_{12}(c)$, $c \in F^\ast$. Define $\Phi$ on the set of classes by $\Phi(K) = c(F^\ast)^2$ for any $c$ with $E_{12}(c) \in K$. If $E_{12}(c)$ and $E_{12}(c')$ both lie in $K$ they are conjugate in $SL_2(F)$, so $c'/c \in (F^\ast)^2$ by [[grp.linear.conjugacy-of-transvections]], part 2, and $c'(F^\ast)^2 = c(F^\ast)^2$: $\Phi$ is well defined. If $\Phi(K) = \Phi(K')$, with $E_{12}(c) \in K$ and $E_{12}(c') \in K'$, then $c'/c$ is a square, so $E_{12}(c)$ and $E_{12}(c')$ are conjugate by the same lemma, and $K = K'$: $\Phi$ is injective. It is onto, because the class of $E_{12}(c)$ maps to $c(F^\ast)^2$.
+
+  *Over $\mathbb{F}_q$.* If $q$ is even, $a^2 = b^2$ gives $(a - b)^2 = a^2 - b^2 = 0$ in characteristic $2$, so $a = b$; the squaring map on the finite set $\mathbb{F}_q^\ast$ is injective, hence onto, and there is one class. If $q$ is odd, $a^2 = b^2$ exactly when $b = \pm a$, and $a \ne -a$, so squaring is two-to-one and $(\mathbb{F}_q^\ast)^2$ has index $2$: two classes. Choose a non-square $\nu$. Conjugation by $\mathrm{diag}(\nu, 1) \in GL_2(\mathbb{F}_q)$ maps $SL_2(\mathbb{F}_q)$ onto itself, since $SL_2$ is normal in $GL_2$, so it maps $SL_2$-classes bijectively onto $SL_2$-classes; it sends $E_{12}(c)$ to $E_{12}(\nu c)$ ([[grp.linear.elementary-matrix-relations]], part 4), so it exchanges the two classes, which therefore have the same size. Together they hold all $q^2 - 1$ transvections of $SL_2(\mathbb{F}_q)$ ([[grp.linear.eg-counting-transvections]]), so each has $(q^2 - 1)/2$. $\blacksquare$
+
+
+  **On a second proof.** Part 1 could also be read off the rational canonical form: $t - I$ is a non-zero matrix with square $0$, of rank $1$, and two such matrices are similar. But proving that two rank-one matrices of square zero are similar is exactly the choice of basis made above, so this is the same idea, and the theorem is given one proof.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 305
+  last: 324
+cited_uses:
+- atom: grp.linear.conjugacy-of-transvections
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
+    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
+    that scaling a column scales the determinant.'
+- atom: grp.linear.eg-counting-transvections
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
+    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
+    that scaling a column scales the determinant.'
+- atom: grp.linear.elementary-matrix-relations
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
+    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
+    that scaling a column scales the determinant.'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
+    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
+    that scaling a column scales the determinant.'
+- atom: grp.linear.sl-normal-in-gl
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
+    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
+    that scaling a column scales the determinant.'
+legacy_target: grp.linear.transvections-conjugate
+references:
+- grp.linear.conjugacy-of-transvections
+- grp.linear.eg-counting-transvections
+- grp.linear.elementary-matrix-relations
+- grp.linear.regular-action-on-bases
+- grp.linear.sl-normal-in-gl
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a
+    column scales the determinant.'
+  packaging:
+  - Direct.

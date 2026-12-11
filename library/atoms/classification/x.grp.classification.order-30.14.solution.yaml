@@ -1,0 +1,39 @@
+id: x.grp.classification.order-30.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) $D_m$: $m$ involutions, the reflections. $C_{2m}$: $1$. Order $18$ ($C_{18}$, $C_6 \times C_3$, $D_9$, $S_3 \times C_3$, $\mathrm{Dih}(C_3 \times C_3)$): $1, 1, 9, 3, 9$. Order $30$ ($C_{30}$, $D_{15}$, $C_5 \times S_3$, $C_3 \times D_5$): $1, 15, 3, 5$. In every case the involutions form a single conjugacy class.
+
+  (b) *Conjecture.* In a group of order $2m$ with $m$ odd, all involutions are conjugate, and their number is odd and divides $m$.
+
+  (c) *Proof.* $|G| = 2m$ with $m$ odd, so a Sylow $2$-subgroup has order $2$ and is $\lbrace e, b \rbrace$ for an involution $b$; different involutions give different Sylow $2$-subgroups. By [[grp.sylow.conjugacy]] any two Sylow $2$-subgroups are conjugate, so any two involutions are: if $g \lbrace e, b \rbrace g^{-1} = \lbrace e, b' \rbrace$ then $g b g^{-1} = b'$. So the involutions form one conjugacy class, the class of $b$, whose size is the index of the centraliser $C_G(b)$ ([[grp.actions.class-size]]). That index divides $|G| = 2m$, and it is odd because $b \in C_G(b)$ makes $|C_G(b)|$ even while $2m$ has only one factor $2$; so it divides $m$. $\blacksquare$ (Equally: the number of involutions is the number $n_2$ of Sylow $2$-subgroups, which divides $m$ and is odd by [[grp.sylow.counting]].)
+
+  (d) No. In $V_4$, of order $4$, the three involutions are central and form three classes. In $D_6$, of order $12$, there are $7$ involutions in three classes: $r^3$, the reflections $s, r^2 s, r^4 s$, and the reflections $rs, r^3 s, r^5 s$. The proof breaks because a Sylow $2$-subgroup now has order $4$ and contains more than one involution.
+
+  *What else a reader might find.* For a group with a cyclic half the number of involutions is $m_2$, and $m_2$ times the order of the centre is $m$ when $G$ is not abelian (part 4 of [[grp.classification.twice-odd-with-cyclic-half]]). The centraliser of an involution has order $2m / m_2 = 2 m_1$; in $C_5 \times S_3$ it is $C_5 \times C_2$, of order $10$.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 715
+  last: 741
+solves: x.grp.classification.order-30.14
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.tabulate-and-guess]], [[tech.act-by-conjugation-on-elements]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.actions.class-equation
+- grp.actions.class-size
+- grp.classification.twice-odd-with-cyclic-half
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.simple-of-order-60
+- tech.act-by-conjugation-on-elements
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - Counting a conjugacy class as the index of a centraliser is [[grp.actions.class-equation]]; that all
+    elements of order $p$ are conjugate when the Sylow $p$-subgroup has order $p$ is also used in [[grp.sylow.simple-of-order-60]].

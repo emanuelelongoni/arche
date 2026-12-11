@@ -1,0 +1,21 @@
+id: grp.abelian.eg-decompositions-of-c4-x-c4
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (many decompositions of $C_4 \times C_4$).** Let $A = C_4 \times C_4 = \langle x \rangle \times \langle y \rangle$. Its elements $x^i y^j$ satisfy $(x^i y^j)^2 = e$ exactly when $i$ and $j$ are even, so $A$ has $4$ elements with square $e$ and $12$ elements of order $4$, the largest order. Each cyclic subgroup of order $4$ contains $\varphi(4) = 2$ elements of order $4$, so there are $6$ cyclic subgroups of order $4$.
+
+  *The complements of $\langle x \rangle$.* A complement $K$ has order $4$ and meets $\langle x \rangle$ only in $e$. Two elements $x^a y^b$ and $x^{a'} y^b$ of $K$ with the same power of $y$ would have quotient $x^{a - a'} \in K \cap \langle x \rangle$, so $a = a'$; hence the four elements of $K$ have the four different powers $y^0, y^1, y^2, y^3$, and $K$ contains exactly one element $x^j y$. That element has order $4$ (its powers have $y$-parts $y, y^2, y^3, e$), so $K = \langle x^j y \rangle$. Conversely each $\langle x^j y \rangle$, for $j = 0, 1, 2, 3$, meets $\langle x \rangle$ only in $e$. So $\langle x \rangle$ has exactly four complements:
+
+  $$\langle y \rangle, \quad \langle xy \rangle, \quad \langle x^2 y \rangle, \quad \langle x^3 y \rangle .$$
+
+  The same holds for each of the six cyclic subgroups of order $4$ (the script checks this, and that each complement is cyclic of order $4$). Counting unordered pairs, $A$ is an internal direct product of two cyclic subgroups in $6 \cdot 4 / 2 = 12$ ways. Two of them share no factor at all, for instance
+
+  $$A = \langle x \rangle \times \langle y \rangle = \langle xy \rangle \times \langle x y^2 \rangle .$$
+
+  So the subgroups in the product theorem are far from determined, while the orders $4, 4$ are the same every time.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 399
+  last: 411
+references: []

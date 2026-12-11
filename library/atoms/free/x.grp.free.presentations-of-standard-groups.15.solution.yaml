@@ -1,0 +1,52 @@
+id: x.grp.free.presentations-of-standard-groups.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Generators, relators, order: (a) $3$, $6$, $12$. (b) $2$, $3$, $16$. (c) $2$, $3$, $21$. (d) $4$, $10$, $36$. (e) $4$, $10$, $24$.
+
+  Each is an instance of [[grp.free.product-presentations]], with $S_3 = \langle r, s \mid r^3, s^2, srsr \rangle$.
+
+  (a) $\langle c, r, s \mid c^2,\ r^3,\ s^2,\ srsr,\ crc^{-1}r^{-1},\ csc^{-1}s^{-1} \rangle$. Normal forms $c^i r^j s^k$: $2 \cdot 3 \cdot 2 = 12$.
+
+  (b) $\langle a, b \mid a^4,\ b^4,\ b a b^{-1} = a^{-1} \rangle$. Inversion is an automorphism of $C_4$ of order $2$, and $2$ divides $4$, so $b \mapsto$ inversion defines an action of $C_4$. Normal forms $a^i b^j$: $16$. This is the group of [[grp.free.false-quaternion-without-the-linking-relation]].
+
+  (c) $\langle a, b \mid a^7,\ b^3,\ b a b^{-1} = a^2 \rangle$. The map $a \mapsto a^2$ is an automorphism of $C_7$, and its cube is $a \mapsto a^8 = a$, so it defines an action of $C_3$. Normal forms $a^i b^j$: $21$.
+
+  (d) $\langle r, s, r', s' \mid r^3,\ s^2,\ srsr,\ r'^3,\ s'^2,\ s'r's'r',\ [r, r'],\ [r, s'],\ [s, r'],\ [s, s'] \rangle$, where $[g, h]$ stands for $g h g^{-1} h^{-1}$. Three relators for each factor and one commutator for each of the $2 \cdot 2$ pairs of generators: $10$. Order $36$.
+
+  (e) Put $u = (1\,2)(3\,4)$, $v = (1\,3)(2\,4)$, $r = (1\,2\,3)$, $s = (1\,2)$. The subgroup $V_4$ is normal in $S_4$, the subgroup $S_3$ of permutations fixing $4$ meets it only in $e$ (no element of $V_4$ other than $e$ fixes a point), and $4 \cdot 6 = 24$, so $S_4$ is the internal semidirect product ([[grp.products.internal-semidirect-product]]). Conjugation relabels the points:
+
+  $$r u r^{-1} = (2\,3)(1\,4) = uv, \quad r v r^{-1} = (2\,1)(3\,4) = u, \quad s u s^{-1} = (2\,1)(3\,4) = u, \quad s v s^{-1} = (2\,3)(1\,4) = uv,$$
+
+  where $uv = (1\,4)(2\,3)$. With $V_4 = \langle u, v \mid u^2, v^2, (uv)^2 \rangle$:
+
+  $$S_4 \cong \langle u, v, r, s \mid u^2,\ v^2,\ (uv)^2,\ r^3,\ s^2,\ srsr,\ rur^{-1} = uv,\ rvr^{-1} = u,\ sus^{-1} = u,\ svs^{-1} = uv \rangle .$$
+
+  Ten relators, and $4 \cdot 6 = 24$ normal forms $u^i v^j r^k s^l$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1193
+  last: 1232
+solves: x.grp.free.presentations-of-standard-groups.15
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] in (e), to see $S_4$ as $V_4 S_3$. Parts (a) to (d)
+    apply the product theorem directly and make no registry move of their own.'
+references:
+- grp.free.eg-metacyclic-presentations
+- grp.free.false-quaternion-without-the-linking-relation
+- grp.free.metacyclic-presentation
+- grp.free.product-presentations
+- grp.products.eg-s4-over-klein
+- grp.products.internal-semidirect-product
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] in (e), to see $S_4$ as $V_4 S_3$. Parts (a) to (d) apply
+    the product theorem directly and make no registry move of their own.'
+  related_uses:
+  - '(c) is the non-abelian group of order $21$ of [[grp.free.eg-metacyclic-presentations]], an instance
+    of [[grp.free.metacyclic-presentation]]. The decomposition in (e) is [[grp.products.eg-s4-over-klein]].
+    Compare (e) with the three generators and six relators of $G_4$: the product rule gives presentations
+    that are easy to prove and rarely short.'

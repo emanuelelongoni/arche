@@ -1,0 +1,28 @@
+id: x.grp.cosets.index-two.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) The rotations form a subgroup $\langle r \rangle$ of order $n$ in the group $D_n$ of order $2n$, so it has index $2$, and its complement is the set of the $n$ reflections. By part 2 of [[grp.cosets.index-two-parity]], a product of two elements outside $\langle r \rangle$ lies in $\langle r \rangle$, and a product of one element inside and one outside lies outside.
+
+  (b) $SO_2$, the rotations, has index $2$ in $O_2$ and its other coset is the set of reflections ([[grp.linear.rotation-reflection-rules]]). Apply the same part of the parity rule.
+
+  (c) By part 3 of the parity rule, a product of $m$ reflections lies in $SO_2$ exactly when $m$ is even. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 548
+  last: 567
+solves: x.grp.cosets.index-two.04
+techniques: []
+references:
+- grp.cosets.index-two-parity
+- grp.linear.rotation-reflection-rules
+- grp.permutations.sign
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the parity rule to a subgroup already known to have index
+    $2$.
+  related_uses:
+  - The rule (R2) of [[grp.linear.rotation-reflection-rules]] gives the angle of the product, which the
+    parity rule cannot; the same parity argument shows that a product of an odd number of transpositions
+    is never the identity, from [[grp.permutations.sign]].

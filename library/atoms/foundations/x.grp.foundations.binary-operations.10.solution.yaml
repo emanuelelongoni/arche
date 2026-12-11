@@ -1,0 +1,36 @@
+id: x.grp.foundations.binary-operations.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* In $\mathrm{Map}(\lbrace 1, 2 \rbrace)$, with maps written as lists of values, let $a = [1, 1]$ (the constant map with value $1$) and $b = [2, 1]$ (the swap). Then $ab = a \circ b = [a(2), a(1)] = [1, 1] = a$, so $(ab)^2 = a \circ a = a$. Also $a^2 = a$ and $b^2 = [1, 2]$, the identity, so $a^2 b^2 = a$. Thus $(ab)^2 = a^2 b^2$. But $ba = b \circ a = [b(1), b(1)] = [2, 2] \ne a = ab$.
+
+  *Why the familiar argument fails.* In a group, $abab = aabb$ gives $ba = ab$ by cancelling $a$ on the left and $b$ on the right, that is, by multiplying by $a^{-1}$ and $b^{-1}$ (lesson 3, `grp.foundations.false-square-of-product`). Here $a$ has no inverse on either side, by Exercise 6, since $a \circ a = a$ and $a$ is not the identity. Cancelling it is not allowed.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 735
+  last: 752
+solves: x.grp.foundations.binary-operations.10
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses
+    are needed), [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point
+    set).'
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses
+    are needed), [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point
+    set).'
+references:
+- grp.actions.false-monoid-orbit-stabiliser
+- grp.foundations.false-one-sided-inverse-is-two-sided
+- tech.drop-a-hypothesis
+- tech.look-at-the-smallest-case
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses are needed),
+    [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point set).'
+  related_uses:
+  - Dropping inverses also breaks the orbit–stabiliser count ([[grp.actions.false-monoid-orbit-stabiliser]])
+    and the uniqueness of one-sided inverses ([[grp.foundations.false-one-sided-inverse-is-two-sided]]).

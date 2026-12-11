@@ -1,0 +1,16 @@
+id: grp.foundations.eg-cycles-of-left-multiplication-in-s3
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the cycles in $S_3$, which is not abelian).** Permutations of $\lbrace 1, 2, 3 \rbrace$ compose right to left. Let $c = (1\,2\,3)$, of order $3$, and $a = (1\,2)$, of order $2$. The elements of $S_3$ are $e, c, c^2, a, ca, c^2 a$, where $ca = (1\,3)$ and $c^2 a = (2\,3)$.
+
+  - The cycles of $x \mapsto cx$: $\lbrace e, c, c^2 \rbrace$ and $\lbrace a, ca, c^2 a \rbrace$. Two cycles of length $3$; $6 = 2 \cdot 3$.
+  - The cycles of $x \mapsto ax$: $\lbrace e, a \rbrace$, $\lbrace c, ac \rbrace$ and $\lbrace c^2, a c^2 \rbrace$, where $ac = (2\,3)$ and $ac^2 = (1\,3)$. Three cycles of length $2$; $6 = 3 \cdot 2$.
+
+  Proof A works here although $S_3$ is not abelian. Proof B does not apply; the two products $c \cdot a = (1\,3)$ and $a \cdot c = (2\,3)$ show that already a product of two elements depends on the order of the factors.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 333
+  last: 340
+references: []

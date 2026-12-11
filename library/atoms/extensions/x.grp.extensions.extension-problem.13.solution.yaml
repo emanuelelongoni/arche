@@ -1,0 +1,42 @@
+id: x.grp.extensions.extension-problem.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Seven classes: one on $C_2 \times C_2 \times C_2$, three on $C_4 \times C_2$, three on $D_4$.
+
+  *Candidate pairs $(G, K)$.* $G$ has order $8$ and a subgroup $K \cong V_4$, normal because of index $2$. $C_8$ and $Q_8$ have none ($C_8$ has one subgroup of order $4$, cyclic; $Q_8$ has one element of order $2$). $C_2^3 = \mathbb{F}_2^3$ has seven, the planes, and the invertible $3 \times 3$ matrices over $\mathbb{F}_2$ permute them transitively (a basis of one plane extends to a basis of $\mathbb{F}_2^3$, and so does a basis of another). $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ has one, $\lbrace e, x^2, y, x^2 y \rbrace$, its elements of order at most $2$. $D_4$ has two, $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ and $K_2 = \lbrace e, r^2, rs, r^3 s \rbrace$; the automorphism $r \mapsto r$, $s \mapsto rs$ of $D_4$ (it respects $s^2 = e$ and $s r s^{-1} = r^{-1}$, since $(rs)^2 = e$ and $(rs) r (rs)^{-1} = r^{-1}$) carries $K_1$ to $K_2$. So there is one orbit of $K$ in each of the three groups.
+
+  *The count.* Apply [[grp.extensions.count-classes-on-a-middle-group]] with $P = \operatorname{Aut}(V_4) \times \operatorname{Aut}(C_2) \cong S_3$, of order $6$.
+
+  - $C_2^3$ with a plane $K$: every automorphism of $K$ extends to $C_2^3$ (send a third basis vector to itself), so $\rho$ is onto. One class.
+  - $C_4 \times C_2$: every automorphism fixes $x^2$, the only non-identity square, so $\rho$ lands in the stabiliser of $x^2$ in $\operatorname{Aut}(K) \cong S_3$, of order $2$; the automorphism $x \mapsto x$, $y \mapsto x^2 y$ swaps $y$ and $x^2 y$, so the image has order $2$. Three classes.
+  - $D_4$ with $K_1$: every automorphism fixes $r^2$, the generator of the centre, so again the image has order at most $2$; conjugation by $r$ swaps $s$ and $r^2 s$. Three classes.
+
+  *What tells the classes apart.* On $C_4 \times C_2$ the action is trivial, and the three classes differ in which element of $V_4$ is the square of a lift ([[grp.extensions.false-isomorphic-middle-groups-equivalent]]). On $D_4$ the three classes have three different actions: the generator of $C_2$ fixes one of $a, b, c$ and swaps the other two (Exercise 5). On $C_2^3$ the action is trivial and the square of every lift is $e$.
+
+  The same seven classes come out of the factor sets of [[grp.extensions.factor-set]]: four for the trivial action and one for each of the three non-trivial actions.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 678
+  last: 703
+solves: x.grp.extensions.extension-problem.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (the square of a lift, and the action, separate the
+    classes on one middle group).'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.factor-set
+- grp.extensions.false-h2-ignores-the-action
+- grp.extensions.false-isomorphic-middle-groups-equivalent
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (the square of a lift, and the action, separate the classes
+    on one middle group).'
+  related_uses:
+  - '[[grp.extensions.false-h2-ignores-the-action]] (the same kernel and quotient with the two kinds of
+    action); [[grp.extensions.central-extensions-of-c2-by-v4]] (the reverse problem, kernel $C_2$ and
+    quotient $V_4$).'

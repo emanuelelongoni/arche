@@ -1,0 +1,42 @@
+id: x.grp.extensions.factor-sets.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **(a)** By [[grp.extensions.h2-of-cyclic]], $H^2 \cong A / 3A = A$, and the classes are those of the carry cocycles $f_0, f_1, f_2$, with $f_a(t^i, t^j) = a$ if $i + j \ge 3$ and $0$ otherwise. The class $f_a$ with $a \ne 0$ gives $C_9$, since a lift $u$ of $t$ has $u^3 = a \ne 0$ and so order $9$; $f_0$ gives $C_3 \times C_3$. Since $f_a + f_b = f_{a + b}$, the sum of the two $C_9$ cocycles is $f_1 + f_2 = f_3 = f_0$: the split class, with middle group $C_3 \times C_3$. And $f_1 + f_1 = f_2$: twice one $C_9$ class is the other. The set of classes is a group, of order $3$, and the two non-split classes are inverse to each other.
+
+  **(b)** Let $E = (G, \iota, \pi)$ and $E' = (G', \iota', \pi')$, with normalised sections $s, s'$ and factor sets $f, f'$. Let
+
+  $$P = \lbrace (g, g') \in G \times G' : \pi(g) = \pi'(g') \rbrace ,$$
+
+  a subgroup, since $\pi$ and $\pi'$ are homomorphisms. Let $D = \lbrace (\iota(a), \iota'(-a)) : a \in A \rbrace$. For $(g, g') \in P$ with $\pi(g) = \pi'(g') = x$, conjugation sends $(\iota(a), \iota'(-a))$ to $(\iota(x \cdot a), \iota'(-x \cdot a))$, because both extensions have the same action; so $D$ is a normal subgroup of $P$. Put $G'' = P / D$, with $\iota''(a) = (\iota(a), e) D$ and $\pi''((g, g') D) = \pi(g)$. The map $(g, g') \mapsto \pi(g)$ is a homomorphism $P \to Q$ that sends $D$ to $e$, since $\pi(\iota(a)) = e$; so $\pi''$ is a well-defined homomorphism. The map $\iota''$ is a homomorphism, and it is injective because $(\iota(a), e) \in D$ forces $a = 0$. Since $(\iota(-b), \iota'(b)) \in D$, we have $(e, \iota'(b)) D = (\iota(b), e) D$ for every $b \in A$. The kernel of $\pi''$ consists of the cosets of the $(g, g') \in P$ with $\pi(g) = e$, and then $\pi'(g') = e$ too; so $g = \iota(a)$ and $g' = \iota'(b)$, and $(\iota(a), \iota'(b)) D = (\iota(a), e)(e, \iota'(b)) D = (\iota(a + b), e) D = \iota''(a + b)$. So $\ker \pi'' = \iota''(A)$. The section $s''(x) = (s(x), s'(x)) D$ lies in $G''$, since $\pi(s(x)) = x = \pi'(s'(x))$, and $\pi''(s''(x)) = x$; so $\pi''$ is onto. It has
+
+  $$s''(x)\, s''(y) = \big(\iota(f(x, y))\, s(xy),\ \iota'(f'(x, y))\, s'(xy)\big) D = \big(\iota(f(x, y) + f'(x, y)), e\big)\, s''(xy) ,$$
+
+  using $(e, \iota'(b)) D = (\iota(b), e) D$ and that $D$ is normal. The section $s''$ is normalised, since $s''(e) = (e, e) D$ is the identity. And $E''$ has the given action: $s''(x)$ is a lift of $x$, and conjugation by it sends $\iota''(a) = (\iota(a), e) D$ to $\big(s(x)\, \iota(a)\, s(x)^{-1},\ s'(x)\, s'(x)^{-1}\big) D = (\iota(x \cdot a), e) D = \iota''(x \cdot a)$. So $E''$ is an extension with the same action as $E$ and $E'$, and $f + f'$ is the factor set of its normalised section $s''$. This is the *Baer sum*. It shows from the side of groups why the classes form a group: the sum of classes is a construction on extensions, and [[grp.extensions.factor-set]] shows it does not depend on the representatives.
+
+  **(c)** *Conjecture:* for $A = Q = C_p$ with trivial action there are $p$ classes; the class $0$ gives $C_p \times C_p$ and the other $p - 1$ give $C_{p^2}$; adding classes adds the values $a$. *Test and proof:* $A^Q = A$ and $N(a) = pa = 0$, so $H^2 \cong \mathbb{Z}/p$ by [[grp.extensions.h2-of-cyclic]]; for $a \ne 0$, $u^p = a$ has order $p$, so $u$ has order $p^2$ and generates the whole group of order $p^2$. The script checks $p = 2$ and $p = 3$.
+
+  A reader might also notice that the classes giving $C_{p^2}$ form one orbit under the automorphisms $a \mapsto ka$ of $A$, which is the twisting of [[grp.extensions.twisted-classes]], and that the Baer sum of an extension with itself is not that extension unless it splits, since $2[E] = [E]$ only when $[E] = 0$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 580
+  last: 613
+solves: x.grp.extensions.factor-sets.08
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (c).'
+references:
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.factor-set
+- grp.extensions.h2-of-cyclic
+- grp.extensions.twisted-classes
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (c).'
+  related_uses:
+  - The fibre product $P$ appears again whenever two extensions with the same quotient are compared; the
+    twisting of classes is in [[grp.extensions.count-classes-on-a-middle-group]], and the central case
+    of the sum is in [[grp.extensions.central-extensions-of-cyclic]].

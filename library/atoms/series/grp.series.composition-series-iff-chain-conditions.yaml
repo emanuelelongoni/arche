@@ -1,0 +1,20 @@
+id: grp.series.composition-series-iff-chain-conditions
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (which groups have a composition series, and which a chief series).** Let $G$ be a group.
+
+  1. $G$ has a composition series ([[grp.series.composition-series]]) if and only if $G$ satisfies Max-sn and Min-sn. If so, and $l$ is the composition length of $G$, then every chain $H_0 < H_1 < \cdots < H_m$ of subnormal subgroups of $G$ has $m \le l$.
+  2. $G$ has a chief series ([[grp.series.chief-series]]) if and only if $G$ satisfies Max-n and Min-n. If so, and $n$ is the chief length of $G$, then every chain $K_0 < K_1 < \cdots < K_m$ of normal subgroups of $G$ has $m \le n$.
+
+  Since Max-sn implies Max-n and Min-sn implies Min-n, a group with a composition series has a chief series. The converse is false (Exercise 16). Both chain conditions are needed in each part: $\mathbb{Z}$ satisfies Max and has neither kind of series, and a Prüfer group satisfies Min and has neither ([[grp.series.max-and-min-are-independent]]; both groups are abelian and infinite, so [[grp.series.abelian-composition-series]] applies).
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 215
+  last: 222
+references:
+- grp.series.abelian-composition-series
+- grp.series.chief-series
+- grp.series.composition-series
+- grp.series.max-and-min-are-independent

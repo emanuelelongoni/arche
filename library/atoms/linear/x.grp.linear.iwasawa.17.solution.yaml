@@ -1,0 +1,28 @@
+id: x.grp.linear.iwasawa.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **False.**
+
+  The stabiliser of $5$ is $S_4$, whose normal subgroups are $\lbrace e \rbrace$, $V_4$, $A_4$ and $S_4$ ([[grp.linear.eg-s4-on-three-points]]). The abelian ones are $\lbrace e \rbrace$ and $V_4$. The conjugates of $\lbrace e \rbrace$ generate $\lbrace e \rbrace$. The conjugates of $V_4$ consist of even permutations, so they generate a subgroup of $A_5$ (in fact $A_5$, by [[grp.linear.a5-by-iwasawa]]), not $S_5$.
+
+  So the criterion cannot be applied to this action. Its conclusion is true for it all the same: the normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$, $S_5$, each of which is trivial or contains $S_5' = A_5$ (Exercise 16(d)). The criterion gives a sufficient condition on an action, not a necessary one; for $S_5$ another action, on $2$-element subsets, does satisfy it.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 1000
+  last: 1016
+solves: x.grp.linear.iwasawa.17
+techniques: []
+references:
+- grp.linear.a5-by-iwasawa
+- grp.linear.eg-s4-on-four-points
+- grp.linear.eg-s4-on-three-points
+- grp.zoo.s5-normal-subgroups-and-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The solution lists the abelian normal subgroups of the stabiliser and tests
+    hypothesis (iii) on each.
+  related_uses:
+  - The same failure for $S_4$ on four points is [[grp.linear.eg-s4-on-four-points]], where the conclusion
+    fails too; [[grp.zoo.s5-normal-subgroups-and-subgroups]].

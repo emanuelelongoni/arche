@@ -1,0 +1,26 @@
+id: x.grp.sylow.sylow-in-concrete-groups.03.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $n_7(S_7) = 120$; normalisers of order $42$; $6! = 720 = 7 \cdot 103 - 1$.
+
+  $|S_7| = 5040 = 7 \cdot 720$, so the Sylow $7$-subgroups have order $7$. An element of order $7$ in $S_7$ is a $7$-cycle; there are $6! = 720$ of them, six in each subgroup of order $7$, and different subgroups of order $7$ meet only in $e$. So $n_7 = 720/6 = 120 = 5!$, and $120 = 7 \cdot 17 + 1 \equiv 1 \pmod 7$. The normaliser has order $5040 / 120 = 42 = 7 \cdot 6$; numbering the points by $\mathbb{Z}/7$ so that the $7$-cycle is $x \mapsto x + 1$, it is the group of maps $x \mapsto ax + b$ with $a \ne 0$. Finally $6! = 6 \cdot 5! \equiv (-1) \cdot 1 = -1 \pmod 7$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 482
+  last: 497
+solves: x.grp.sylow.sylow-in-concrete-groups.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.sylow.simple-168-first-facts
+- grp.sylow.sylow-of-sp
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - This is [[grp.sylow.sylow-of-sp]] with $p = 7$. The same count of elements of order $7$ starts the
+    study of a simple group of order $168$ in [[grp.sylow.simple-168-first-facts]].

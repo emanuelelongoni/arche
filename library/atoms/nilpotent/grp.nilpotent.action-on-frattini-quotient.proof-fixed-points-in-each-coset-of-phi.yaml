@@ -1,0 +1,33 @@
+id: grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of parts 1 (without the bound) and 2: the fixed points of a $p'$-automorphism meet every coset of $\Phi$.**
+
+  *Idea.* An element of $K$ of prime order $q \ne p$ permutes each coset of $\Phi$, whose size is a power of $p$, so it fixes a point in each. Its fixed points then form a subgroup whose image is all of $P/\Phi$, and a subgroup that maps onto $P/\Phi$ is $P$.
+
+  Let $a \in K$ have prime order $q \ne p$. For $x \in P$, $a(x\Phi) = a(x) \Phi = x \Phi$, so $\langle a \rangle$, of order $q$, acts on the coset $x \Phi$, which has $p^{n-d}$ elements. By [[grp.actions.fixed-point-congruence]] the number of fixed points in $x \Phi$ is congruent to $p^{n-d}$ modulo $q$, so it is not $0$. Hence the subgroup $C_P(a) = \lbrace g \in P : a(g) = g \rbrace$ meets every coset of $\Phi$: its image in $P/\Phi$ is all of $P/\Phi$. By [[grp.pgroups.burnside-basis]], $C_P(a)$ generates $P$; being a subgroup, $C_P(a) = P$. So $a$ is the identity, against its order being $q$.
+
+  So $K$ has no element of prime order other than $p$, and by [[grp.actions.cauchy]] $|K|$ is a power of $p$. For part 2: if an automorphism in $K$ of order $m$ prime to $p$ were not the identity, a prime $q$ dividing $m$ would give the element $a^{m/q}$ of $K$ of order $q \ne p$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 394
+  last: 407
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.actions.fixed-point-congruence]], [[grp.actions.cauchy]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.actions.fixed-point-congruence]], [[grp.actions.cauchy]].'
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.pgroups.burnside-basis]], [[grp.actions.fixed-point-congruence]], [[grp.actions.cauchy]].'
+legacy_target: grp.nilpotent.action-on-frattini-quotient
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.pgroups.burnside-basis
+annotations:
+  uses_note:
+  - '[[grp.pgroups.burnside-basis]], [[grp.actions.fixed-point-congruence]], [[grp.actions.cauchy]].'
+  packaging:
+  - Contradiction, after reducing to an element of prime order.

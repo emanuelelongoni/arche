@@ -1,0 +1,61 @@
+id: x.grp.nilpotent.commutator-calculus.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  One line of development follows.
+
+  (a) The subgroups are $1$, the three subgroups $T_1 = \langle (1\,2) \rangle$, $T_2 = \langle (1\,3) \rangle$, $T_3 = \langle (2\,3) \rangle$ of order $2$, $A_3$ and $S_3$. Every $[H, K]$ lies in $S_3' = A_3$, which has prime order, so $[H, K]$ is $1$ or $A_3$, and it is $1$ exactly when every element of $H$ commutes with every element of $K$ (part 4 of [[grp.nilpotent.commutator-subgroup-basics]]). The centraliser of a transposition is the subgroup it generates, and the centraliser of a $3$-cycle is $A_3$. So the rule is:
+
+  $$[H, K] = 1 \ \text{ if } H = 1, \text{ or } K = 1, \text{ or } H = K = T_m, \text{ or } H = K = A_3; \qquad [H, K] = A_3 \ \text{ otherwise.}$$
+
+  That is $15$ ordered pairs with $[H, K] = 1$ and $21$ with $[H, K] = A_3$.
+
+  (b) Call a subgroup *large* if it does not centralise $A_3$: the large subgroups are $T_1, T_2, T_3, S_3$. By (a), $[[H, K], L] = A_3$ exactly when $[H, K] = A_3$ and $L$ is large, which happens for $21 \times 4 = 84$ triples; and $[H, [K, L]] = A_3$ exactly when $[K, L] = A_3$ and $H$ is large, again $84$ triples. Both hold when $H$ and $L$ are large and neither commutes elementwise with $K$. Count these by $K$: none for $K = 1$; for $K = T_m$ the large subgroups not commuting with $K$ are the other two $T$'s and $S_3$, giving $3 \times 3 = 9$ pairs $(H, L)$, and there are three such $K$; for $K = A_3$ and for $K = S_3$ all four large subgroups qualify, giving $16$ each. That is $27 + 16 + 16 = 59$ triples. So the two sides differ for $84 + 84 - 2 \times 59 = 50$ triples. One with all three normal: $(S_3, S_3, A_3)$, where $[[S_3, S_3], A_3] = [A_3, A_3] = 1$ and $[S_3, [S_3, A_3]] = [S_3, A_3] = A_3$.
+
+  (c) *Statement.* For normal subgroups $H, K, L$ of a group $G$,
+
+  $$[H, K, L] \le [K, L, H]\,[L, H, K] .$$
+
+  Each of the three triple commutators lies in the product of the other two, since the statement may be applied to $(K, L, H)$ and to $(L, H, K)$ as well. This is the form of [[grp.nilpotent.three-subgroups-lemma]] for normal subgroups, proved at the end of its Proof A: the right side is a normal subgroup $N$ containing $[K, L, H]$ and $[L, H, K]$, and the lemma for the triple $(K, L, H)$ gives $[H, K, L] \le N$.
+
+  *Test.* The normal subgroups of $S_4$ are $1, V_4, A_4, S_4$, with $[S_4, S_4] = [S_4, A_4] = A_4$, $[S_4, V_4] = [A_4, A_4] = [A_4, V_4] = V_4$ and $[V_4, V_4] = 1$. For $(H, K, L) = (S_4, S_4, A_4)$: $[H, K, L] = [A_4, A_4] = V_4$, $[K, L, H] = [A_4, S_4] = A_4$, $[L, H, K] = [A_4, S_4] = A_4$. So $V_4 \le A_4$, an inclusion that is strict; the two bracketings $[[H, K], L] = V_4$ and $[H, [K, L]] = A_4$ differ here too. The check script confirms the inclusion for all $64$ triples.
+
+  (d) No. In $S_4$ take $H = \langle (2\,3) \rangle$, $K = \langle (1\,2) \rangle$, $L = \langle (1\,4)(2\,3) \rangle$, the subgroups of [[grp.nilpotent.false-three-subgroups-without-normality]] in another order. Then $[H, K, L] = V_4$, while $[K, L, H] = \langle (1\,4)(2\,3) \rangle$ and $[L, H, K] = 1$, so the product of the other two is a subgroup of order $2$ and does not contain $V_4$.
+
+  *What else a reader might find.* That $[H, K] = [K, H]$, so the operation is commutative though not associative. That for normal subgroups it is monotone and distributes over products ([[grp.nilpotent.commutator-of-normal-products]]). That the terms of the lower central series are what one gets by bracketing $G$ with itself repeatedly from the left, and that other bracketings give smaller subgroups, as $[[G, G], [G, G]] = G'' \le \gamma_4$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 1027
+  last: 1068
+solves: x.grp.nilpotent.commutator-calculus.16
+techniques:
+- atom: tech.rotate-with-three-subgroups-lemma
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b)
+    and (d); [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b)
+    and (d); [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b)
+    and (d); [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+references:
+- grp.nilpotent.commutator-of-normal-products
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.commutators-of-series-terms
+- grp.nilpotent.false-three-subgroups-without-normality
+- grp.nilpotent.hall-witt
+- grp.nilpotent.lower-against-upper
+- grp.nilpotent.three-subgroups-lemma
+- tech.rotate-with-three-subgroups-lemma
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);
+    [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+  related_uses:
+  - The inclusion in (c) stands to the operation $[H, K]$ on normal subgroups as the Jacobi identity stands
+    to a Lie bracket; for elements the corresponding statement is [[grp.nilpotent.hall-witt]]. The lattice
+    of normal subgroups with this operation is where the proofs of [[grp.nilpotent.commutators-of-series-terms]]
+    and [[grp.nilpotent.lower-against-upper]] take place.

@@ -1,0 +1,15 @@
+id: grp.extensions.false-squares-of-lifts-additive.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $Q_8$ over $\lbrace \pm 1 \rbrace$ with $\bar\imath \mapsto e_1$, $\bar\jmath \mapsto e_2$: $i^2 = j^2 = k^2 = -1$, so $q(e_1) = q(e_2) = q(e_1 + e_2) = 1$, while $q(e_1) + q(e_2) = 0$. $D_4$ over $\lbrace e, r^2 \rbrace$, with $\bar r \mapsto e_1$ and $\bar s \mapsto e_2$, is a witness too: $q(e_1) = 1$, $q(e_2) = 0$ and $q(e_1 + e_2) = 0$. Every central extension of $C_2$ by $V_4$ has order $8$, so the question of a smaller witness does not arise. The witnesses are exactly the extensions with non-abelian middle group, since the failure of additivity is $c_E$, which is $0$ exactly when the middle group is abelian ([[grp.extensions.commutator-pairing]], item 6).
+
+  *Where the argument fails.* $(gh)^2 = [h, g]\, g^2 h^2$, not $g^2 h^2$: the commutator term is the polar form. For odd $p$, $(gh)^p = g^p h^p [h, g]^{p(p-1)/2}$, and the exponent $p(p-1)/2$ is a multiple of $p$, which kills the extra term when the kernel has exponent $p$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 423
+  last: 431
+refutes: grp.extensions.false-squares-of-lifts-additive
+references:
+- grp.extensions.commutator-pairing

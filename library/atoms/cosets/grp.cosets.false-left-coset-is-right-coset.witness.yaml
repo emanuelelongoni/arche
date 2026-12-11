@@ -1,0 +1,18 @@
+id: grp.cosets.false-left-coset-is-right-coset.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$, $g = (1\,3)$: $gH = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $Hg = \lbrace (1\,3), (1\,3\,2) \rbrace$. No smaller group gives a witness, because every group of order at most $5$ is abelian. This remark is not proved here: it rests on two results proved only in the next lesson, which do not depend on it. A group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]), and a group of order $4$ is cyclic if it has an element of order $4$, and otherwise every element satisfies $x^2 = e$ ([[grp.cosets.order-of-element-divides]]) and the group is abelian ([[grp.foundations.exponent-two-abelian]]).
+
+  *Where the argument fails.* To get $gH \subseteq Hg$ one needs, for each $h \in H$, some $h' \in H$ with $gh = h'g$, that is, $g h g^{-1} \in H$. Here $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$, which is not in $H$. The subgroups for which $gH = Hg$ for every $g$ are the normal subgroups ([[grp.cosets.normal-subgroup]]).
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 399
+  last: 407
+refutes: grp.cosets.false-left-coset-is-right-coset
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.order-of-element-divides
+- grp.cosets.prime-order-cyclic
+- grp.foundations.exponent-two-abelian

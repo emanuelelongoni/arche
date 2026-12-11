@@ -1,0 +1,20 @@
+id: grp.foundations.cyclic-iff-unique-subgroups
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (cyclic groups are the finite groups with at most one subgroup of each order).** Let $G$ be a finite group of order $n$. The following are equivalent.
+
+  1. $G$ is cyclic.
+  2. For every integer $d \ge 1$, $G$ has at most one subgroup of order $d$.
+  3. For every positive divisor $d$ of $n$, $G$ has at most one cyclic subgroup of order $d$.
+
+  When they hold, $G$ has exactly one subgroup of order $d$ for each positive divisor $d$ of $n$, and no subgroup of any other order.
+
+  Condition 3 asks less than condition 2 in two ways: only cyclic subgroups are counted, and only orders dividing $n$. A group can have one subgroup of some orders and several of others: $Q_8$ has one subgroup of order $2$ and three of order $4$. An abelian group need not satisfy condition 2 ([[grp.foundations.false-one-subgroup-per-order-abelian]]).
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 163
+  last: 173
+references:
+- grp.foundations.false-one-subgroup-per-order-abelian

@@ -1,0 +1,28 @@
+id: grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B that normal subgroups meet the centre: the first term of the upper series that meets $N$.**
+
+  *Idea.* Climb the upper central series until it first meets $N$. The elements of $N$ found there have their commutators in $N$ and in the previous term, which $N$ misses, so those commutators are trivial.
+
+  Let $G$ have class $c$, so $Z_c(G) = G$. Then $N \cap Z_0 = \lbrace e \rbrace$ and $N \cap Z_c = N \ne \lbrace e \rbrace$, so there is a least index $i$ with $N \cap Z_i \ne \lbrace e \rbrace$, and $1 \le i \le c$. Let $x \in N \cap Z_i$ and $g \in G$. Then $[x, g] \in N$ because $N$ is normal, and $[x, g] \in Z_{i-1}$ because $x \in Z_i$ ([[grp.nilpotent.upper-central-series]]). So $[x, g] \in N \cap Z_{i-1}$, which is trivial by the choice of $i$. Thus $x$ commutes with every $g$, and $N \cap Z_i \le N \cap Z(G)$. The left side is not trivial, so neither is the right. (In fact this forces $i = 1$.) $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 286
+  last: 297
+cited_uses:
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.normal-meets-centre
+references:
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.upper-central-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - 'Direct, through an extremal choice: the least index at which the upper series meets $N$.'

@@ -1,0 +1,29 @@
+id: grp.pgroups.class-two-identities.proof-sort-the-word
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 4: sort the word and count the swaps.**
+
+  *Idea.* $(xy)^m$ is the word $xyxy \cdots xy$. Sort it into $x^m y^m$ by swapping adjacent letters $yx$ into $xy$; each swap costs one central factor $[y, x]$, and the number of swaps needed is the number of pairs "a $y$ to the left of an $x$", which is $0 + 1 + \cdots + (m - 1)$.
+
+  *Proof, for $m \ge 1$.* Parts 1 to 3 are proved as in Proof A; for negative $m$ the reduction of Proof A applies. Let $c = [y, x]$; by part 1, $yx = xy\, c$ with $c$ central. Consider words in the letters $x$ and $y$, each standing for the product of its letters in $G$. Call a pair of positions an *inversion* if it holds a $y$ to the left of an $x$. In the word $w_0 = (xy)^m$ the $i$-th letter $y$ (counting from the left) has $m - i$ letters $x$ to its right, so $w_0$ has $\sum_{i=1}^{m} (m - i) = m(m-1)/2$ inversions.
+
+  If a word $u$ has an inversion, then somewhere in $u$ a letter $y$ is immediately followed by a letter $x$: walk from a $y$ of the inversion towards its $x$; the letters change from $y$ to $x$ somewhere, and at that point $yx$ stands next to each other. Replace that $yx$ by $xy$ and call the result $u'$. In $G$, $u = (\text{prefix})\, yx\, (\text{suffix}) = (\text{prefix})\, xy\, c\, (\text{suffix}) = u'\, c$, since $c$ is central. The swap removes the inversion formed by those two letters and changes no other pair's order, so $u'$ has one inversion fewer.
+
+  Starting from $w_0$ and swapping until no inversion is left takes exactly $m(m-1)/2$ swaps, and multiplies by $c$ each time. A word in $m$ letters $x$ and $m$ letters $y$ with no inversion is $x^m y^m$. So $(xy)^m = x^m y^m c^{m(m-1)/2}$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 229
+  last: 244
+cited_uses:
+- atom: grp.pgroups.class-two-identities
+  citation: Part 1 of [[grp.pgroups.class-two-identities]].
+legacy_target: grp.pgroups.class-two-identities
+references:
+- grp.pgroups.class-two-identities
+annotations:
+  uses_note:
+  - Part 1 of [[grp.pgroups.class-two-identities]].
+  packaging:
+  - Induction on the number of inversions, or a direct count.

@@ -1,0 +1,17 @@
+id: grp.order.covering-and-hasse
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (covers determine a finite order).** Let $P$ be a poset. Say that $y$ *covers* $x$, written $x \lessdot y$, if $x < y$ and there is no $z \in P$ with $x < z < y$.
+
+  If $P$ is finite, then for $x, y \in P$: $x \le y$ if and only if there are elements $z_0, z_1, \dots, z_k$ of $P$, with $k \ge 0$, such that
+
+  $$x = z_0 \lessdot z_1 \lessdot \cdots \lessdot z_k = y .$$
+
+  Consequently two partial orders on one finite set with the same covering pairs are equal. The *Hasse diagram* of a finite poset draws each element as a point, with $y$ higher on the page than $x$ and joined to it by a line whenever $y$ covers $x$; by the theorem, $x < y$ exactly when an upward path of lines leads from $x$ to $y$, so the diagram determines the order. The theorem holds, with the same proofs, whenever the interval of elements between $x$ and $y$ is finite: both proofs bound what they need by the number of elements of that interval, not of $P$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 182
+  last: 190
+references: []

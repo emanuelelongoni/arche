@@ -1,0 +1,54 @@
+id: x.grp.series.krull-remak-schmidt.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **(a) True.** A finite group has finitely many subgroups, hence finitely many sets of subgroups.
+
+  **(b) False.** In $C_2 \times C_4 = \langle a \rangle \times \langle b \rangle$ the decompositions $\lbrace \langle a \rangle, \langle b \rangle \rbrace$ and $\lbrace \langle ab^2 \rangle, \langle ab \rangle \rbrace$ have no subgroup in common ([[grp.series.false-two-decompositions-share-a-factor]]). In $V_4$ the statement happens to be true.
+
+  **(c) True.** Part 2 of [[grp.series.cancellation-and-roots]] with $n = 3$.
+
+  **(d) True.** Let $\alpha = \mathrm{id} + z$ with $z : G \to Z(G)$ a homomorphism ([[grp.series.central-automorphism]], part 1). Then
+
+  $$\alpha(x y x^{-1} y^{-1}) = x z(x)\; y z(y)\; z(x)^{-1} x^{-1}\; z(y)^{-1} y^{-1} = x y x^{-1} y^{-1} ,$$
+
+  because the central elements $z(x), z(y)$ can be moved together and cancel. (Equivalently: $z$ kills commutators, since its image is abelian.)
+
+  **(e) False.** $G = V_4$, $H = \langle a \rangle$, $L = \langle b \rangle$, $K = \langle b \rangle$: then $KL = \langle b \rangle \ne G$ ([[grp.series.false-any-isomorphic-factor-can-be-exchanged]]).
+
+  **(f) True.** Let $H_1, \dots, H_r$ be a Remak decomposition and $\alpha$ an automorphism. Then $\alpha(H_1), \dots, \alpha(H_r)$ is a Remak decomposition (part 2 of [[grp.series.remak-decompositions-and-central-automorphisms]]). A group with trivial centre has only one ([[grp.series.unique-decomposition-without-central-automorphisms]]). So the sets $\lbrace \alpha(H_i) \rbrace$ and $\lbrace H_i \rbrace$ are equal, and $\alpha$ permutes the $H_i$. (For $G = 1$ there is nothing to permute.)
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 892
+  last: 926
+solves: x.grp.series.krull-remak-schmidt.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (b) and (e): $V_4$ and $C_2 \times
+    C_4$ are the first groups with more than one decomposition. [[tech.transport-structure-along-an-isomorphism]]
+    in (f): an automorphism carries a decomposition to a decomposition.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (b) and (e): $V_4$ and $C_2 \times
+    C_4$ are the first groups with more than one decomposition. [[tech.transport-structure-along-an-isomorphism]]
+    in (f): an automorphism carries a decomposition to a decomposition.'
+references:
+- grp.products.aut-of-power
+- grp.products.false-automorphisms-preserve-factors
+- grp.series.cancellation-and-roots
+- grp.series.central-automorphism
+- grp.series.false-any-isomorphic-factor-can-be-exchanged
+- grp.series.false-two-decompositions-share-a-factor
+- grp.series.remak-decompositions-and-central-automorphisms
+- grp.series.unique-decomposition-without-central-automorphisms
+- grp.solvable.derived-subgroup
+- tech.search-the-small-groups-first
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses in (b) and (e): $V_4$ and $C_2 \times C_4$
+    are the first groups with more than one decomposition. [[tech.transport-structure-along-an-isomorphism]]
+    in (f): an automorphism carries a decomposition to a decomposition.'
+  related_uses:
+  - '[[grp.products.aut-of-power]], part 3, is (f) applied to a direct power; [[grp.products.false-automorphisms-preserve-factors]]
+    is what happens to (f) when the centre is not trivial; [[grp.solvable.derived-subgroup]] for (d).'

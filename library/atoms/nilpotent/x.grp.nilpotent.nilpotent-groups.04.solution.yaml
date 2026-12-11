@@ -1,0 +1,40 @@
+id: x.grp.nilpotent.nilpotent-groups.04.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True, of class $2$. (c) False. (d) True.
+
+  (a) $G = C_2 \times D_8$ and $H = \lbrace e \rbrace \times D_8$ both have class $3$ (Exercise 2), and $H \ne G$.
+
+  (b) Let $P$ be the product. Products, inverses and therefore commutators in $P$ are computed term by term. An element of $\gamma_2(P)$ is a product of commutators, so each of its terms is a product of commutators in $D_4$, and lies in $\gamma_2(D_4) = \lbrace e, r^2 \rbrace = Z(D_4)$. An element of $P$ all of whose terms are central in $D_4$ is central in $P$. So $\gamma_2(P) \le Z(P)$, that is, $\gamma_3(P) = [\gamma_2(P), P] = \lbrace e \rbrace$. And $P$ is not abelian, since it contains a copy of $D_4$. So $P$ has class $2$.
+
+  The general case needs one more step. Let $P$ be the product of any family of groups $K_\lambda$, finite or infinite, each of class at most $c$, and let $\pi_\lambda \colon P \to K_\lambda$ take an element to its $\lambda$-th term; it is a homomorphism, because products are taken term by term. We show by induction on $i \ge 1$ that $\pi_\lambda(\gamma_i(P)) \le \gamma_i(K_\lambda)$ for every $\lambda$: every term of an element of $\gamma_i(P)$ lies in $\gamma_i$ of its factor. For $i = 1$ this is $\pi_\lambda(P) \le K_\lambda$. Suppose it holds for $i$. An element of $\gamma_{i+1}(P) = [\gamma_i(P), P]$ is a product $y_1 \cdots y_n$ in which each $y_t$ is a commutator $[x, g]$ with $x \in \gamma_i(P)$ and $g \in P$, or the inverse of one. Then $\pi_\lambda([x, g]) = [\pi_\lambda(x), \pi_\lambda(g)]$, which lies in $[\gamma_i(K_\lambda), K_\lambda] = \gamma_{i+1}(K_\lambda)$ by the induction hypothesis; so does its inverse; and $\pi_\lambda(y_1 \cdots y_n) = \pi_\lambda(y_1) \cdots \pi_\lambda(y_n)$ is a product of elements of the subgroup $\gamma_{i+1}(K_\lambda)$. This completes the induction. For $i = c + 1$ every term of every element of $\gamma_{c+1}(P)$ lies in $\gamma_{c+1}(K_\lambda) = \lbrace e \rbrace$, so $\gamma_{c+1}(P) = \lbrace e \rbrace$: the product has class at most $c$. (The inclusion is in fact an equality, by [[grp.nilpotent.series-terms-characteristic]] applied to the surjection $\pi_\lambda$, but the inclusion is all that is needed.)
+
+  (c) The group $G$ of [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]]: its finitely generated subgroups each lie in a finite product $D_2 \times D_4 \times \dots \times D_{2^m}$, which is nilpotent, but $G$ is not. The classes of the factors are not bounded, and that is what (b) needed.
+
+  (d) In a group of class at most $2$, $G' \le Z(G)$ ([[grp.nilpotent.class-via-inner-automorphisms]]), and any two elements of $Z(G)$ commute.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 543
+  last: 571
+solves: x.grp.nilpotent.nilpotent-groups.04
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] for (b) and (c), where a statement true for every finite
+    product is tested on infinite ones.'
+references:
+- grp.nilpotent.class-via-inner-automorphisms
+- grp.nilpotent.derived-length-bound
+- grp.nilpotent.eg-direct-sum-of-dihedral-2-groups
+- grp.nilpotent.false-infinite-p-groups-nilpotent
+- grp.nilpotent.series-terms-characteristic
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] for (b) and (c), where a statement true for every finite product
+    is tested on infinite ones.'
+  related_uses:
+  - A group whose finitely generated subgroups are nilpotent is called locally nilpotent; the finite $p$-groups
+    have an infinite relative of this kind in [[grp.nilpotent.false-infinite-p-groups-nilpotent]]. Part
+    (d) is the first step of [[grp.nilpotent.derived-length-bound]].

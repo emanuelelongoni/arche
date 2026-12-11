@@ -1,0 +1,33 @@
+id: grp.products.pair-c4-and-s3-over-c2
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Two quotients of order $2$: can the quotient be found again inside the group?**
+
+  *Case 1: the cyclic group of order $4$.* Let $C_4 = \lbrace e, a, a^2, a^3 \rbrace$ with $a$ of order $4$, and let $N = \lbrace e, a^2 \rbrace$. The quotient $C_4 / N$ has two elements, the cosets $N$ and $aN = \lbrace a, a^3 \rbrace$. Try to choose one element from each coset so that the two chosen elements form a subgroup. A subgroup contains $e$, so the choice from $N$ must be $e$. From $aN$ we may choose $a$ or $a^3$. But $\lbrace e, a \rbrace$ is not a subgroup, since $a \cdot a = a^2$ is not in it, and $\lbrace e, a^3 \rbrace$ is not one either, since $a^3 a^3 = a^2$. There is no way to do it. The reason is that both elements of $aN$ have order $4$, while a subgroup with two elements is $\lbrace e, x \rbrace$ with $x$ of order $2$, and the only element of order $2$ in $C_4$ is $a^2$, which lies in $N$.
+
+  *Case 2: the symmetric group on three letters.* Let $N = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, the even permutations, of index $2$ in $S_3$ ([[grp.permutations.alternating-group]]). The other coset is the set of the three transpositions $(1\,2)$, $(1\,3)$, $(2\,3)$. Again the choice from $N$ must be $e$. Now each choice of a transposition $\tau$ works: $\lbrace e, \tau \rbrace$ is a subgroup because $\tau^2 = e$. So there are exactly three ways, and they give the three subgroups $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$. Each meets $A_3$ only in $e$, and $A_3$ times it is all of $S_3$.
+
+  **Prompt.** In each case a successful choice is a rule $s$ that sends each coset of $N$ to one of its own elements. When the choice succeeds, what kind of map is $s : G/N \to G$? What does the chosen subgroup have in common with $N$, and what do the two generate? What property of the elements of the non-identity coset decided the matter?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  A successful choice is a subgroup $H$ that contains exactly one element of each coset of $N$. Containing at least one element of each coset says $NH = G$; containing at most one says $N \cap H = \lbrace e \rbrace$. Such an $H$ is a *complement* of $N$ ([[grp.products.complement]]).
+
+  The rule $s$ then satisfies $\pi(s(x)) = x$ for each coset $x$, and it is a homomorphism: in $S_3$ with the choice $\tau$, $s(N) = e$ and $s(\tau A_3) = \tau$, and $s(\tau A_3)\, s(\tau A_3) = \tau^2 = e = s(\tau A_3 \cdot \tau A_3)$. Conversely a homomorphism $s$ with $\pi \circ s$ the identity has a subgroup as its image, which meets each coset once. So complements and homomorphic sections are the same thing seen two ways ([[grp.products.split-iff-section]]).
+
+  For a quotient of order $2$ the whole question is whether the non-identity coset contains an element of order $2$. In $S_3$ it does, in three ways; in $C_4$ it does not, although $C_4$ does contain a subgroup isomorphic to $C_4/N$, namely $N$ itself. A subgroup isomorphic to the quotient is not enough: it must also miss $N$. The three complements in $S_3$ are conjugate to one another; whether complements are always conjugate is the subject of [[grp.products.complements-are-isomorphic]] and [[grp.products.false-complements-conjugate]].
+
+  </details>
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 140
+  last: 159
+references:
+- grp.permutations.alternating-group
+- grp.products.complement
+- grp.products.complements-are-isomorphic
+- grp.products.false-complements-conjugate
+- grp.products.split-iff-section

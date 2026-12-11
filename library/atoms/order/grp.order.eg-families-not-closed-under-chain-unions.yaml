@@ -1,0 +1,15 @@
+id: grp.order.eg-families-not-closed-under-chain-unions
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Non-example (families not closed under unions of chains).**
+
+  - *Cyclic subgroups of $\mathbb{Q}$.* The subgroups $\tfrac{1}{n!}\mathbb{Z}$, $n \ge 1$, are cyclic and form a chain ($\tfrac{1}{n!} = (n+1) \cdot \tfrac{1}{(n+1)!}$). Their union is $\mathbb{Q}$, since $\tfrac{a}{b} = a \cdot \tfrac{(b-1)!}{b!}$ lies in $\tfrac{1}{b!}\mathbb{Z}$. And $\mathbb{Q}$ is not cyclic: if $\mathbb{Q} = \langle q \rangle$ then $q \ne 0$ and $\tfrac{q}{2} = kq$ for an integer $k$, so $k = \tfrac12$. An upper bound of this chain among cyclic subgroups would contain $\mathbb{Q}$, so there is none. Here the conclusion of Zorn's lemma fails too: no cyclic subgroup of $\mathbb{Q}$ is maximal among cyclic subgroups, since $\langle q \rangle \subsetneq \langle q/2 \rangle$ for $q \ne 0$, and $\lbrace 0 \rbrace \subsetneq \langle 1 \rangle$.
+  - *Finite subgroups of $P$.* The $P_n$ are finite and their union $P$ is infinite. No finite subgroup of $P$ is maximal among finite subgroups, since $P_n \subsetneq P_{n+1}$.
+  - *Proper subgroups of $\mathbb{Q}$.* The same chain $\tfrac{1}{n!}\mathbb{Z}$ consists of proper subgroups and has union $\mathbb{Q}$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 449
+  last: 455
+references: []

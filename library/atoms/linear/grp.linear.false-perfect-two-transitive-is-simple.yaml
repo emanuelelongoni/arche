@@ -1,0 +1,25 @@
+id: grp.linear.false-perfect-two-transitive-is-simple
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False statement (perfect and $2$-transitive is enough).** "A perfect group with a faithful $2$-transitive action is simple."
+
+  *Why it is tempting.* The examples one meets first, $A_n$ for $n \ge 5$ and $PSL_n(F)$, are all perfect and $2$-transitive, and $2$-transitivity is a strong condition: it already forces every non-trivial normal subgroup to be transitive.
+
+  *Witnesses.* Let $F$ be a finite field, $V = F^n$, and let $H \le GL_n(F)$. The maps $v \mapsto hv + t$ with $h \in H$, $t \in V$ form a group $G$ of permutations of $V$, with the translations $T = \lbrace v \mapsto v + t \rbrace$ as a normal subgroup isomorphic to $(V, +)$: conjugating the translation by $t$ by the map $v \mapsto hv + s$ gives the translation by $ht$. The stabiliser of $0$ is $H$.
+
+  - $F = \mathbb{F}_4$, $n = 2$, $H = SL_2(\mathbb{F}_4)$: $G$ has order $16 \cdot 60 = 960$ and acts on $16$ points.
+  - $F = \mathbb{F}_2$, $n = 3$, $H = GL_3(\mathbb{F}_2)$: $G$ has order $8 \cdot 168 = 1344$ and acts on $8$ points.
+
+  In both cases $H$ is transitive on the non-zero vectors (the first column of a matrix in $H$ can be any non-zero vector), and $T$ is transitive on $V$, so $G$ is $2$-transitive: move the first point to $0$ by a translation, then the second to where it should go by an element of $H$. $G$ is faithful by construction. $G$ is perfect: $H$ is perfect ([[grp.linear.sl-perfect]]; note $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$), so $H \le G'$; and for $h \in H$ and the translation $\tau_t$ by $t$, $[h, \tau_t] = \tau_{ht}\tau_t^{-1} = \tau_{ht - t}$, which is a non-identity translation for suitable $h, t$; its conjugates under $H$ are the translations by all non-zero vectors, so $T \le G'$, and $G = TH$. But $T$ is a normal subgroup of order $16$, respectively $8$, so $G$ is not simple.
+
+  *The step that fails.* There is nothing to take for $A$. Since $T$ is a normal subgroup that neither lies in $K = \lbrace e \rbrace$ nor contains $G' = G$, statement 1 of [[grp.linear.iwasawa]] shows that the stabiliser $H$ has *no* abelian normal subgroup whose conjugates generate $G$, and statement 2 of [[grp.linear.iwasawa-with-solvable-subgroup]] shows that it has no solvable one. (The script confirms that $H$ is not solvable in either case.) The criterion needs the subgroup $A$, not only the shape of the action.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 540
+  last: 553
+references:
+- grp.linear.iwasawa
+- grp.linear.iwasawa-with-solvable-subgroup
+- grp.linear.sl-perfect

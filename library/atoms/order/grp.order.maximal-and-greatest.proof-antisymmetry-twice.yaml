@@ -1,0 +1,37 @@
+id: grp.order.maximal-and-greatest.proof-antisymmetry-twice
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the proposition on greatest and maximal elements.**
+
+  *Idea.* Two elements that lie below each other are equal. Apply this to two greatest elements, and to a greatest element and anything above it.
+
+  *Statement 1.* Let $g$ and $g'$ be greatest elements of $P$. Since $g'$ is greatest and $g \in P$, $g \le g'$; since $g$ is greatest, $g' \le g$. By antisymmetry $g = g'$.
+
+  *Statement 2.* Let $g$ be greatest. Suppose $g \le x$ for some $x \in P$. Since $g$ is greatest, also $x \le g$, so $x = g$ by antisymmetry. So nothing lies strictly above $g$, and $g$ is maximal. Now let $m$ be any maximal element. Since $g$ is greatest, $m \le g$, and since $m$ is maximal, $m \le g$ forces $m = g$. So $g$ is the only maximal element.
+
+  *Statement 3.* Let the order be total and $m$ be maximal. Take $x \in P$. The elements $x$ and $m$ are comparable. If $x \le m$ there is nothing to do. If $m \le x$, maximality gives $m = x$, so again $x \le m$. So $m$ is greatest. The converse is statement 2.
+
+  *Statement 4.* A least element of $P$ is a greatest element of the dual of $P$, and a minimal element of $P$ is a maximal element of the dual; the dual of a total order is total. So statements 1 to 3, applied to the dual poset, are the statements about least and minimal elements. $\blacksquare$
+
+
+  No proof of this proposition by a different idea is offered: each statement unfolds the definitions and applies antisymmetry once.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 209
+  last: 226
+cited_uses:
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+legacy_target: grp.order.maximal-and-greatest
+references:
+- grp.order.extremal-elements
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+  packaging:
+  - Direct, each statement separately; statement 4 by passing to the dual.

@@ -1,0 +1,14 @@
+id: grp.actions.false-subgroup-orbits-equal-size.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $S_3$ acting on the set with elements $1, 2, 3$, and $H = \lbrace e, (1\,2) \rbrace$. The orbits of $H$ are $\lbrace 1, 2 \rbrace$ and $\lbrace 3 \rbrace$.
+
+  *Where the argument fails.* In Proof A, $g \cdot (H \cdot x) = (g H g^{-1}) \cdot (g \cdot x)$ is an orbit of the conjugate subgroup $g H g^{-1}$, which need not be $H$. Here $g = (1\,3)$ carries the orbit $\lbrace 1, 2 \rbrace$ to $\lbrace 3, 2 \rbrace$, which is an orbit of $g H g^{-1} = \lbrace e, (2\,3) \rbrace$ and not an orbit of $H$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 401
+  last: 409
+refutes: grp.actions.false-subgroup-orbits-equal-size
+references: []

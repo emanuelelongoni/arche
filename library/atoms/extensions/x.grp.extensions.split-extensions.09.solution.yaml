@@ -1,0 +1,34 @@
+id: x.grp.extensions.split-extensions.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Write $m = n/d$ and $g = \gcd(d, m)$. The cyclic group $C_n$ has exactly one subgroup of each order dividing $n$ ([[grp.foundations.subgroups-of-cyclic]]); let $M$ be the one of order $m$.
+
+  *A complement must be $M$.* If $K$ is a complement, then $|N K| = |N| |K| / |N \cap K| = d |K|$ by the product formula, and $NK = C_n$, so $|K| = m$ and $K = M$.
+
+  *$|N \cap M| = g$.* $N \cap M$ is a subgroup of both, so its order divides $d$ and $m$, hence divides $g$. Conversely $N$ is cyclic (a subgroup of a cyclic group) and $g$ divides $d$, so $N$ has a subgroup of order $g$; it is a subgroup of $C_n$ of order $g$, hence the one subgroup of $C_n$ of that order. The same holds for $M$. So both $N$ and $M$ contain the subgroup of order $g$, and $|N \cap M| \ge g$. Hence $|N \cap M| = g$.
+
+  *Conclusion.* If $g > 1$, the only candidate $M$ meets $N$ in more than the identity, so $N$ has no complement. If $g = 1$, then $N \cap M$ is trivial and $|NM| = dm / 1 = n$, so $NM = C_n$ and $M$ is a complement. $\blacksquare$
+
+  For example, the subgroup of order $2$ of $C_4$ has no complement ($\gcd(2, 2) = 2$), while that of $C_6$ has ($\gcd(2, 3) = 1$), and $C_6 \cong C_2 \times C_3$.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 511
+  last: 532
+solves: x.grp.extensions.split-extensions.09
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.foundations.subgroups-of-cyclic
+- grp.products.crt
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The case $g = 1$ is the splitting $C_n \cong C_d \times C_m$ of [[grp.products.crt]]. Coprime orders
+    guarantee a complement in general by [[grp.extensions.schur-zassenhaus-abelian-kernel]]; here, conversely,
+    without coprimality there is none.

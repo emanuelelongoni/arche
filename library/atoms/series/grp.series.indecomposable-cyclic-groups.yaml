@@ -1,0 +1,19 @@
+id: grp.series.indecomposable-cyclic-groups
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (indecomposable cyclic groups; $\mathbb{Z}$, $\mathbb{Q}$ and the Prüfer groups).**
+
+  1. A finite cyclic group of order $n \ge 2$ is indecomposable if and only if $n$ is a power of a prime.
+  2. If $n = p_1^{a_1} \cdots p_k^{a_k}$ with distinct primes $p_i$ and all $a_i \ge 1$, then $C_n$ has exactly one Remak decomposition: its factors are the subgroups of orders $p_1^{a_1}, \dots, p_k^{a_k}$.
+  3. $\mathbb{Z}$, $\mathbb{Q}$ and the Prüfer group $\mathbb{Z}(p^\infty)$ for every prime $p$ ([[grp.zoo.q-and-q-mod-z]]) are indecomposable.
+
+  Part 3 shows that an indecomposable abelian group need not be cyclic ([[grp.abelian.false-indecomposable-is-cyclic]]). The script tests parts 1 and 2 for $n \le 64$ only, and nothing in part 3, so the unit is not marked as checked by script.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 259
+  last: 267
+references:
+- grp.abelian.false-indecomposable-is-cyclic
+- grp.zoo.q-and-q-mod-z

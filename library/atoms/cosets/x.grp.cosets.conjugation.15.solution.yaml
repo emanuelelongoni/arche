@@ -1,0 +1,38 @@
+id: x.grp.cosets.conjugation.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Let $C = \lbrace g \in G : gx = xg \rbrace$. It is a subgroup: $e \in C$; if $g, h \in C$ then $ghx = gxh = xgh$; and if $g \in C$ then multiplying $gx = xg$ on both sides by $g^{-1}$ gives $x g^{-1} = g^{-1} x$.
+
+  For $g, h \in G$:
+
+  $$g x g^{-1} = h x h^{-1} \iff (h^{-1} g) x (h^{-1} g)^{-1} = x \iff h^{-1} g \in C \iff gC = hC .$$
+
+  The first equivalence conjugates by $h^{-1}$ in one direction and by $h$ in the other, using part 6 of [[grp.cosets.conjugation-preserves-structure]]; the second holds because, for $y = h^{-1} g$, the equation $y x y^{-1} = x$ becomes $yx = xy$ on multiplying on the right by $y$, and $yx = xy$ becomes $y x y^{-1} = x$ on multiplying on the right by $y^{-1}$; the third is [[grp.cosets.coset-equality]].
+
+  So the rule $gC \mapsto g x g^{-1}$ from the set of left cosets of $C$ to $\operatorname{Cl}_G(x)$ is well defined (read the chain from right to left) and one-to-one (from left to right). It is onto, since every element of the class is $g x g^{-1}$ for some $g \in G$, which is the image of $gC$. Hence $|\operatorname{Cl}_G(x)| = [G : C] = |G| / |C|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which divides $|G|$. $\blacksquare$
+
+  The script confirms that every class size divides the group order in $S_3$, $S_4$, $A_4$, $D_4$, $Q_8$ and the group of order $21$; these instances do not earn the mark `script`.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 816
+  last: 839
+solves: x.grp.cosets.conjugation.15
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser
+- grp.cosets.class-size-is-index
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.coset-equality
+- grp.cosets.lagrange
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - This is [[grp.cosets.class-size-is-index]], and the orbit–stabiliser theorem [[grp.actions.orbit-stabiliser]]
+    for the action by conjugation. Summed over the classes it gives the class equation [[grp.actions.class-equation]].

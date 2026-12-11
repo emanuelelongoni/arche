@@ -1,0 +1,42 @@
+id: x.grp.cosets.normal-calculus.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $g \in G$. Since $N \trianglelefteq G$, $g K g^{-1} \subseteq g N g^{-1} = N$, and $g K g^{-1}$ is a subgroup with $|K|$ elements ([[grp.cosets.conjugate-subgroup]]). By hypothesis it is $K$. So $K \trianglelefteq G$.
+
+  (b) The elements of $A_4$ are $e$, the three products of two transpositions (order $2$) and the eight $3$-cycles (order $3$); the $4$-cycles are odd. A subgroup of order $4$ has no element of order $3$ (Lagrange), so it lies in the set $V_4$ of the four elements of order $1$ or $2$, and having $4$ elements, it equals $V_4$; and $V_4$ is a subgroup. Now $A_4 \trianglelefteq S_4$, so $V_4 \trianglelefteq S_4$ by (a).
+
+  (c) $K = \langle (1\,2)(3\,4) \rangle$ is normal in $N = V_4 \trianglelefteq S_4$ but not normal in $S_4$ ([[x.grp.cosets.normal-calculus.04]]); it is not the only subgroup of order $2$ of $V_4$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 748
+  last: 767
+solves: x.grp.cosets.normal-calculus.11
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.compare-sizes-to-force-equality]]
+    in (b).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.compare-sizes-to-force-equality]]
+    in (b).'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.compare-sizes-to-force-equality]]
+    in (b).'
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.subgroup-of-normal-cyclic
+- grp.cosets.unique-subgroup-of-its-order-normal
+- grp.homs.characteristic-subgroup
+- tech.compare-sizes-to-force-equality
+- tech.pass-through-a-characteristic-subgroup
+- tech.show-normal-by-uniqueness
+- x.grp.cosets.normal-calculus.04
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.compare-sizes-to-force-equality]]
+    in (b).'
+  related_uses:
+  - The same argument with $N = G$ is [[grp.cosets.unique-subgroup-of-its-order-normal]]; Proof A of [[grp.cosets.subgroup-of-normal-cyclic]]
+    is the case of cyclic $N$; [[grp.homs.characteristic-subgroup]] replaces uniqueness by invariance
+    under all automorphisms.

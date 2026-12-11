@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-all-dihedral-nilpotent.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $D_3 = S_3$, with trivial centre. For a witness with non-trivial centre take $D_6$, of order $12$: $Z(D_6) = \langle r^3 \rangle$ and $D_6 / \langle r^3 \rangle \cong D_3$ has trivial centre, so $Z_1 = Z_2 = \langle r^3 \rangle$; the lower series stalls at $\gamma_2 = \gamma_3 = \langle r^2 \rangle$, of order $3$.
+
+  *Where the argument fails.* Commuting $r^m$ with $s$ gives $r^{-2m}$. On the subgroup of $\langle r \rangle$ of odd order $b$, doubling is a bijection, so the lower series cannot shrink below it ([[grp.nilpotent.dihedral-nilpotent]]). An abelian subgroup of index $2$ gives nothing by itself: it says the group is metabelian, not nilpotent.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 511
+  last: 519
+refutes: grp.nilpotent.false-all-dihedral-nilpotent
+references:
+- grp.nilpotent.dihedral-nilpotent

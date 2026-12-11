@@ -1,0 +1,44 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $C_{16}$ and $Q_{16}$. (b) $C_8 \times C_2$, $C_4 \times C_4$, $M_{16}$, $C_4 \rtimes C_4$ (with a generator of the second factor inverting the first) and $C_2 \times Q_8$.
+
+  (a) By the main theorem a group of order $16$ with one involution is cyclic or generalised quaternion, and both $C_{16}$ and $Q_{16}$ have one.
+
+  (b) *Three involutions each.* In an abelian group the solutions of $g^2 = e$ form a subgroup; in $C_8 \times C_2$ and in $C_4 \times C_4$ it has order $2 \cdot 2 = 4$, so there are three involutions. $M_{16}$ has three ([[grp.pgroups.two-groups-of-maximal-class-data]]). $C_4 \rtimes C_4$ has one element of order $1$, three of order $2$ and twelve of order $4$ ([[grp.pgroups.eg-c4-by-c4-no-element-of-order-8]]). In $C_2 \times Q_8$, $(u, q)^2 = (e, q^2)$ is the identity exactly when $q = \pm 1$: four solutions, three involutions.
+
+  *No two are isomorphic.* The first two are abelian and the other three are not. $C_8 \times C_2$ has an element of order $8$ and $C_4 \times C_4$ has none. $M_{16}$ has an element of order $8$ and the last two have none. In $C_2 \times Q_8$ every element of order $4$ has the same square, $(e, -1)$, so the set of squares has two elements; in $C_4 \rtimes C_4 = \langle a \rangle \rtimes \langle b \rangle$ the squares $e$, $a^2$ and $b^2$ are three different elements ($a^2 \ne b^2$ because $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$).
+
+  *Marking.* Any five different groups from this list are a correct answer to (b). In fact these five are all the groups of order $16$ with exactly three involutions; that needs the list of the $14$ groups of order $16$ ([[grp.pgroups.order-16-list]]), which this lesson does not prove, and it is not part of the exercise.
+
+  (c) Let $G$ be a $2$-group with exactly three involutions. Its centre contains an involution $u$ ([[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]]). Let $v$ be another involution. Then $uv = vu$, so $(uv)^2 = u^2 v^2 = e$, and $uv \ne e$, $uv \ne u$, $uv \ne v$. So $uv$ is the third involution, and $V = \lbrace e, u, v, uv \rbrace$ is closed under multiplication: a Klein subgroup. It is the set of all solutions of $g^2 = e$ in $G$, and conjugation carries a solution to a solution, so $V$ is normal.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 606
+  last: 629
+solves: x.grp.pgroups.unique-subgroup-of-order-p.06
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element
+    and the number of squares tell the five groups apart. Part (a) applies the main theorem; part (c)
+    is a direct computation.'
+references:
+- grp.actions.cauchy
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.eg-c4-by-c4-no-element-of-order-8
+- grp.pgroups.false-modular-distinguished-by-order-statistics
+- grp.pgroups.false-unique-involution-q8-or-cyclic
+- grp.pgroups.order-16-invariants
+- grp.pgroups.order-16-list
+- grp.pgroups.two-groups-of-maximal-class-data
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the
+    number of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct
+    computation.'
+  related_uses:
+  - '[[grp.pgroups.order-16-invariants]]; [[grp.pgroups.false-unique-involution-q8-or-cyclic]]; [[grp.pgroups.false-modular-distinguished-by-order-statistics]],
+    where $M_{16}$ and $C_8 \times C_2$ cannot be told apart by element orders.'

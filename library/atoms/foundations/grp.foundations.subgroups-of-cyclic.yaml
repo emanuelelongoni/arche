@@ -1,0 +1,19 @@
+id: grp.foundations.subgroups-of-cyclic
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the subgroups of a cyclic group).** Let $G = \langle g \rangle$ be cyclic.
+
+  1. Every subgroup $H$ of $G$ is cyclic. If $H \ne \lbrace e \rbrace$, there is a least positive integer $m$ with $g^m \in H$, and $H = \langle g^m \rangle$. (If $H = \lbrace e \rbrace$, then $H = \langle e \rangle = \langle g^0 \rangle$.)
+  2. Suppose $g$ has finite order $n$, so that $|G| = n$. Then the order of every subgroup of $G$ divides $n$. For each positive divisor $d$ of $n$, $G$ has exactly one subgroup of order $d$, namely
+  $$\langle g^{n/d} \rangle = \lbrace x \in G : x^d = e \rbrace .$$
+  So $H \mapsto |H|$ is a bijection from $\operatorname{Sub}(G)$ onto $D(n)$, and $G$ has exactly as many subgroups as $n$ has positive divisors.
+
+  Part 1 uses that $G$ is cyclic and nothing else; without it the conclusion fails (Exercise 3(a)). Part 2 uses also that $G$ is finite: an infinite cyclic group has many subgroups with the same infinite number of elements ([[grp.foundations.false-equal-size-subgroups-of-cyclic-equal]]). Part 2 is a converse of Lagrange's theorem for cyclic groups; it is proved here without cosets.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 141
+  last: 150
+references:
+- grp.foundations.false-equal-size-subgroups-of-cyclic-equal

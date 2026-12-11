@@ -1,0 +1,36 @@
+id: x.grp.series.composition-factors-in-practice.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) True.
+
+  (a) $A_4$ has the factors $C_3, C_2, C_2$, all of prime order, and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  (b) $D_4$ is a subgroup of $S_4$, for instance $\langle (1\,2\,3\,4), (2\,4) \rangle$, the symmetries of a square with corners $1, 2, 3, 4$. $c(D_4) = 7$ and $c(S_4) = 3$. For a normal subgroup the inequality is true (Exercise 11), and so, step by step, for a subnormal one; $D_4$ is not subnormal in $S_4$.
+
+  (c) Every subnormal subgroup of $N$ is subnormal in $G$, by transitivity ([[grp.series.subnormal-closure-properties]], part 1, with $N \trianglelefteq G$). By (c) of [[grp.series.unique-composition-series]] the subnormal subgroups of $G$ form a chain, so those of $N$ do, and by the same theorem $N$ has exactly one composition series.
+
+  (d) Let $M$ be a maximal normal subgroup of $G$ and $K$ one of $H$; they exist because $G$ and $H$ are finite and non-trivial. Then $M \times H$ and $G \times K$ are normal in $G \times H$ with simple quotients $G/M$ and $H/K$, so both are maximal normal subgroups. They are different, since $M \times H$ does not contain $G \times 1$. By part 1 of [[grp.series.counting-composition-series]], $c(G \times H) \ge 2$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 584
+  last: 610
+solves: x.grp.series.composition-factors-in-practice.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (b).'
+references:
+- grp.abelian.clt-groups
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.series.counting-composition-series
+- grp.series.subnormal-closure-properties
+- grp.series.unique-composition-series
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (b).'
+  related_uses:
+  - (a) is why the converse of Lagrange's theorem needs more than solvability ([[grp.abelian.clt-groups]]);
+    (c) and (d) together show that no direct product of two non-trivial groups is a normal subgroup of
+    a group with a unique composition series.

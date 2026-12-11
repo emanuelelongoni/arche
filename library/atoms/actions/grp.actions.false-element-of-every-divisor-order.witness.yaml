@@ -1,0 +1,15 @@
+id: grp.actions.false-element-of-every-divisor-order.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The Klein four-group $V_4 = \lbrace e, a, b, ab \rbrace$, with $a^2 = b^2 = e$ and $ab = ba$, has order $4$, and each of its elements other than $e$ has order $2$: $(ab)^2 = a^2 b^2 = e$. So it has no element of order $4$. It is the smallest witness: a group of order $1$, $2$ or $3$ is trivial or of prime order, hence cyclic (any element other than $e$ generates it, by Lagrange's theorem), and a cyclic group of order $n$ has an element of every order dividing $n$. The same witness shows that $p^2$ dividing $|G|$ does not give an element of order $p^2$. A larger witness is $A_4$: it has no element of order $4$, $6$ or $12$, and it has no subgroup of order $6$ either ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  *Where the argument fails.* Run Proof A with $d = 4$ in place of $p$: the cyclic group of order $4$ rotates the $4$-tuples with product $e$. Its orbits may have size $2$ (the tuples $(x, y, x, y)$ with $x \ne y$ and $(xy)^2 = e$, which lie in the set because their product is $(xy)^2$), so the fixed-point congruence, applied to a group of order $4$, tells us the number of fixed tuples only modulo $2$, not modulo $4$. (The number is in fact a multiple of $4$ whenever $4$ divides $|G|$, by Frobenius's theorem, stated after the theorem on the solutions of $x^p = e$; in $V_4$ all four elements give fixed tuples. The rotation argument cannot show it.) And even a count modulo $4$ would not help: a fixed tuple $(a, a, a, a)$ gives only $a^4 = e$, which every element of $V_4$ satisfies; the order of $a$ divides $4$ without having to equal it. In $V_4$ it is this second step that breaks. Both steps used that $p$ is prime.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 425
+  last: 433
+refutes: grp.actions.false-element-of-every-divisor-order
+references:
+- grp.permutations.a4-no-subgroup-of-order-6

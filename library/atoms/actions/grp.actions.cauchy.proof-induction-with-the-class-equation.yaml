@@ -1,0 +1,53 @@
+id: grp.actions.cauchy.proof-induction-with-the-class-equation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of Cauchy's theorem: strong induction through the class equation.**
+
+  *Idea.* Either some centraliser smaller than $G$ already has order divisible by $p$, and the induction hypothesis finds the element there; or $p$ divides the size of every conjugacy class with more than one element, so by the class equation $p$ divides $|Z(G)|$, and the abelian case finds the element in the centre.
+
+  We prove by strong induction on $n$: for every group $G$ of order $n$ and every prime $p$ dividing $n$, $G$ has an element of order $p$. Let $|G| = n$, let $p$ divide $n$, and assume the statement for all groups of order less than $n$.
+
+  *Case 1: some $a \notin Z(G)$ has $p$ dividing $|C_G(a)|$.* Since $a$ is not central, some element of $G$ does not commute with $a$, so $C_G(a)$ is a subgroup ([[grp.cosets.centraliser]]) different from $G$, and $|C_G(a)| < n$. By the induction hypothesis $C_G(a)$ has an element of order $p$, and that is an element of $G$ of order $p$.
+
+  *Case 2: every $a \notin Z(G)$ has $|C_G(a)|$ prime to $p$.* For such $a$, Lagrange's theorem gives $|G| = [G : C_G(a)] \cdot |C_G(a)|$. The prime $p$ divides the left side and not the second factor, so $p$ divides $[G : C_G(a)]$. The class equation ([[grp.actions.class-equation]]) reads
+
+  $$|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)] ,$$
+
+  where $a_1, \dots, a_k$ are representatives of the conjugacy classes with more than one element, all of them outside $Z(G)$. Every term except $|Z(G)|$ is a multiple of $p$, and so is $|G|$, so $p$ divides $|Z(G)|$. The centre $Z(G)$ is a finite abelian group ([[grp.cosets.centre]]), so by [[grp.actions.cauchy-abelian]] it contains an element of order $p$. (If $G$ is abelian there is no $a \notin Z(G)$, Case 2 holds with $k = 0$, and this step applies the abelian case to $Z(G) = G$.)
+
+  In both cases $G$ has an element of order $p$, which completes the induction. No separate base case is needed: the argument does not assume anything about groups of smaller order except in Case 1, where it applies the hypothesis to a group of smaller order. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 222
+  last: 241
+cited_uses:
+- atom: grp.actions.cauchy-abelian
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy-abelian]].'
+- atom: grp.actions.class-equation
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy-abelian]].'
+- atom: grp.cosets.centraliser
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy-abelian]].'
+- atom: grp.cosets.centre
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy-abelian]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.class-equation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy-abelian]].'
+legacy_target: grp.actions.cauchy
+references:
+- grp.actions.cauchy-abelian
+- grp.actions.class-equation
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.actions.class-equation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], [[grp.cosets.lagrange]],
+    [[grp.actions.cauchy-abelian]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases.

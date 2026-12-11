@@ -1,0 +1,36 @@
+id: x.grp.zoo.cyclic-groups-and-integers.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $6$, sending $1$ to $0, 3, 6, 9, 12$ or $15$. In general there are $\gcd(m, n)$.
+
+  *Every homomorphism is fixed by one element satisfying one condition.* Let $f : \mathbb{Z}/m \to \mathbb{Z}/n$ be a homomorphism and $y = f(1)$. Every $x \in \mathbb{Z}/m$ is the multiple $x \cdot 1$, so $f(x) = xy$, computed in $\mathbb{Z}/n$; thus $f$ is fixed by $y$. Also $m \cdot 1 = 0$ in $\mathbb{Z}/m$, so $my = f(0) = 0$ in $\mathbb{Z}/n$.
+
+  *Every such $y$ occurs.* Let $y \in \mathbb{Z}/n$ with $my = 0$, that is $n$ divides $my$. Define $f(x) = r_n(xy)$ for $x \in \lbrace 0, \dots, m - 1 \rbrace$. For $x, x'$ in that range, $x + x'$ in $\mathbb{Z}/m$ is $x + x' - \varepsilon m$ with $\varepsilon \in \lbrace 0, 1 \rbrace$. Then $(x + x' - \varepsilon m)y$ and $xy + x'y$ differ by $\varepsilon m y$, a multiple of $n$, so $f(x + x') = r_n(xy + x'y) = f(x) + f(x')$, by Steps 1 and 2 of [[grp.zoo.zn-is-a-group.proof-reduce-from-the-integers]]. So $f$ is a homomorphism with $f(1) = y$.
+
+  *Count.* The homomorphisms correspond to the solutions of $my = 0$ in $\mathbb{Z}/n$, and by Exercise [[x.grp.zoo.cyclic-groups-and-integers.09]] there are $\gcd(m, n)$ of them. For $m = 12$, $n = 18$: $\gcd = 6$, and the solutions are the multiples of $18/6 = 3$, that is $0, 3, 6, 9, 12, 15$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 744
+  last: 763
+solves: x.grp.zoo.cyclic-groups-and-integers.11
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the
+    generator $1$, which must satisfy $my = 0$; then each candidate is tested.'
+references:
+- grp.products.semidirect-isomorphism-criterion
+- grp.zoo.cn-automorphisms
+- grp.zoo.z-automorphisms
+- grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+- tech.pin-down-a-map-by-generator-images
+- x.grp.zoo.cyclic-groups-and-integers.09
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator
+    $1$, which must satisfy $my = 0$; then each candidate is tested.'
+  related_uses:
+  - '[[grp.zoo.cn-automorphisms]], the case $m = n$ restricted to bijections; [[grp.zoo.z-automorphisms]];
+    [[grp.products.semidirect-isomorphism-criterion]], where homomorphisms from a cyclic group into an
+    automorphism group are listed the same way.'

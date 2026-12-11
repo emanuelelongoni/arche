@@ -1,0 +1,245 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.order-p-squared",
+    "title": "Groups of order p² are abelian",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Proofs A and B of the main theorem start from a non-trivial centre, and so does the part of the centraliser proposition about groups of order p^3. Proof C does not use it."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Every proof limits the orders of subgroups and elements of a group of order p^2 to 1, p and p^2, and the centraliser proposition turns strict inclusions into proper divisibility."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "Proof A uses that Z(G) is a subgroup and is normal, so that G/Z(G) is a group."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The centraliser proposition, and Proof B through it, use that C_G(x) is a subgroup of G."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof A forms the quotient group G/Z(G) and computes its order."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Proof A concludes that G is abelian because G/Z(G) is cyclic. Exercise 3 asks for the missing step of its proof."
+      },
+      {
+        "id": "grp.actions.smallest-prime-index",
+        "reason": "Proof C shows that a subgroup of order p, which has index p, is normal in a group of order p^2."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof C and the first proof of the classification count the set HK as |H||K|/|H ∩ K|."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof C and the first proof of the classification recognise a group of order p^2 without elements of order p^2 as the direct product of two subgroups of order p."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "Both proofs of the classification identify a group of order p^2 that has an element of order p^2 with C_(p^2), and Proof C and the first proof of the classification identify each subgroup of order p with C_p."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Both proofs of the classification and the pair use that g^k has order n / gcd(n, k) when g has order n."
+      },
+      {
+        "id": "grp.actions.class-equation",
+        "reason": "The centraliser proposition turns the order of a centraliser into the size of a conjugacy class."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Proof C uses that a normal subgroup contains every conjugate of its elements, to place a commutator in H and in K."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Exercise 14(c) turns a trivial stabiliser into an orbit of p^2 points."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 17(c) counts the subgroups of order p^2 containing the centre through the subgroups of G/Z(G)."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "Exercise 4(d) uses that the order of a permutation is the least common multiple of its cycle lengths."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "Exercise 16 uses it for the groups of order 15 and for the non-abelian groups C_p x| C_q."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Exercise 16 counts the Sylow subgroups of a group of order 45."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Proof C remarks that for p = 2 its normality step is this fact, the case p = 2 of grp.actions.smallest-prime-index."
+      }
+    ],
+    "techniques": [
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.work-in-a-quotient",
+      "tech.squeeze-a-centraliser",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.recognise-a-product-from-inside",
+      "tech.split-cases-by-largest-element-order",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.distinguish-by-an-invariant",
+      "tech.count-elements-by-order",
+      "tech.do-linear-algebra-over-fp",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.class-equation",
+      "tech.turn-coset-equality-into-membership",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.search-the-small-groups-first",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.count-by-successive-choices",
+      "tech.tabulate-and-guess",
+      "tech.lift-from-a-quotient"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.order-p-squared",
+        "rel": "uses",
+        "to": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Proof A rules out a centre of order p because the quotient by it would be cyclic of order p."
+      },
+      {
+        "from": "grp.pgroups.order-p-squared",
+        "rel": "uses",
+        "to": "grp.pgroups.centre-nontrivial",
+        "reason": "Proofs A and B both need a centre of order at least p; Proof C avoids it."
+      },
+      {
+        "from": "grp.pgroups.centre-index-at-least-p-squared",
+        "rel": "generalises",
+        "to": "grp.pgroups.order-p-squared",
+        "reason": "If a group of order p^2 were non-abelian its centre would have index at least p^2, so it would be trivial, against grp.pgroups.centre-nontrivial."
+      },
+      {
+        "from": "grp.pgroups.order-p-squared.proof-centraliser-too-big",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element",
+        "reason": "Both place C_G(x) strictly between Z(G) and G for x outside the centre and find no room for it."
+      },
+      {
+        "from": "grp.pgroups.order-p-squared-classification",
+        "rel": "specialises",
+        "to": "grp.abelian.finite-structure",
+        "reason": "Once G is known to be abelian, the two groups of order p^2 are the two abelian groups of order p^2 that the structure theorem lists."
+      },
+      {
+        "from": "grp.pgroups.subgroups-of-order-p-squared-group",
+        "rel": "specialises",
+        "to": "grp.pgroups.elementary-abelian-subgroup-count",
+        "reason": "The p + 1 subgroups of order p of C_p x C_p are the case n = 2, k = 1 of the Gaussian binomial count, (p^2 - 1)/(p - 1)."
+      },
+      {
+        "from": "grp.pgroups.subgroups-of-order-p-squared-group",
+        "rel": "illuminates",
+        "to": "grp.pgroups.unique-subgroup-of-order-p",
+        "reason": "Part 3 is the smallest case of the theorem that a p-group with a unique subgroup of order p is cyclic or generalised quaternion; at order p^2 the quaternion case cannot occur."
+      },
+      {
+        "from": "grp.pgroups.non-abelian-order-p-cubed-shape",
+        "rel": "uses",
+        "to": "grp.pgroups.order-p-squared-classification",
+        "reason": "G/Z(G) has order p^2 and is not cyclic, so it is C_p x C_p (Exercise 12)."
+      },
+      {
+        "from": "grp.pgroups.order-p-squared",
+        "rel": "contrasts-with",
+        "to": "grp.sylow.order-pq",
+        "reason": "An order with two prime factors forces commutativity when the primes are equal; when they differ, S_3 shows it need not, and grp.sylow.order-pq says exactly when it does."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/order_p_squared.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 16,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 units round 1 changed or found an error or gap in, the front matter, the Techniques entries and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 87,
+      "last": 93,
+      "text": "# Groups of order p² are abelian\n\nThroughout, $p$ is a prime. Groups are written multiplicatively with identity $e$, except that $C_n$ is often written additively as the integers modulo $n$, and $C_p \\times C_p$ as pairs of integers modulo $p$ added componentwise; each place where that is done says so. $Z(G)$ is the centre of $G$ and $C_G(x)$ the centraliser of $x$.\n\n## Two cases first"
+    },
+    {
+      "first": 118,
+      "last": 119,
+      "text": "## Statements"
+    },
+    {
+      "first": 148,
+      "last": 149,
+      "text": "## Proofs"
+    },
+    {
+      "first": 274,
+      "last": 275,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 341,
+      "last": 342,
+      "text": "## Exercises"
+    },
+    {
+      "first": 773,
+      "last": 854,
+      "text": "## Techniques in this lesson\n\n**[[tech.rule-out-cyclic-central-quotient]]: a quotient by the centre is never cyclic and non-trivial.** Used in Proof A, and in Exercises 5, 9, 12 and 13. Where else: [[grp.pgroups.order-p-cubed]]; [[grp.classification.order-8]]; [[grp.homs.inner-automorphisms]].\n\n**[[tech.work-in-a-quotient]]: pass to $G/N$ so that what lies in $N$ becomes invisible.** Used in Proof A and Exercise 5, where the question about $G$ becomes a question about a group of order $p$. Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.nilpotent.central-series]].\n\n**[[tech.squeeze-a-centraliser]] (proposed in this cluster): place $C_G(x)$ strictly between $Z(G)$ and $G$, and see whether the orders leave room.** Used in the proof of [[grp.pgroups.centraliser-sandwich]], in Proof B, and in Exercises 11 and 17. Where else: [[grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element]]; [[grp.pgroups.central-quotient-of-order-p-squared]].\n\n**[[tech.use-the-smallest-prime-divisor]]: a subgroup whose index is the smallest prime dividing the order is normal.** Used in Proof C and Exercises 10 and 17(b). Where else: [[grp.sylow.order-pq]]; [[grp.cosets.index-two-normal]].\n\n**[[tech.recognise-a-product-from-inside]]: two normal subgroups meeting only in $e$ whose product is $G$.** Used in Proof C, the first proof of the classification, and Exercise 10. Where else: [[grp.sylow.order-pq]]; [[grp.abelian.primary-decomposition]].\n\n**[[tech.split-cases-by-largest-element-order]]: is there an element of the largest possible order?** Used in Proof C and the first proof of the classification. Where else: [[grp.classification.order-8]]; [[grp.pgroups.order-p-cubed]].\n\n**[[tech.separate-existence-completeness-distinctness]] and [[tech.distinguish-by-an-invariant]].** The first proof of the classification is set out in the three parts, and both proofs distinguish the two groups by element orders; Exercise 1 uses the invariant. Where else: [[grp.classification.order-8]]; [[grp.abelian.finite-structure]].\n\n**[[tech.count-elements-by-order]]: sort the elements by order.** Used in both proofs of the classification, the proof of the proposition on subgroups, and Exercises 1 and 6. Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.do-linear-algebra-over-fp]]: an abelian group of exponent $p$ is a vector space.** Used in the second proof of the classification, the example of lines in the plane, and Exercise 15. Where else: [[grp.pgroups.elementary-abelian]]; [[grp.pgroups.burnside-basis]].\n\n**[[tech.class-equation]] (proposed in this cluster) and [[tech.orbit-sizes-divide-the-order]]: write $\\lvert G \\rvert$ as $\\lvert Z(G) \\rvert$ plus the sizes of the other classes, and read it modulo $p$.** Used in Exercise 2, where the conjugacy classes are the orbits of conjugation. Where else: [[grp.pgroups.centre-nontrivial]]; [[grp.actions.fixed-point-congruence]].\n\n**[[tech.turn-coset-equality-into-membership]].** Used in Exercises 3 and 7. Where else: [[grp.cosets.coset]]; [[grp.actions.transporter-is-coset]].\n\n**[[tech.pin-down-a-map-by-generator-images]].** Used in Exercises 8 and 15. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.zoo.q8]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 9 and 16. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.compare-the-order-with-n-factorial]].** Used in Exercise 14(a): a group whose order does not divide $n!$ has no faithful action on $n$ points. Where else: [[grp.actions.n-factorial]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.count-by-successive-choices]].** Used in Exercise 15, counting ordered bases. Where else: [[grp.linear.order-of-gl]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercise 16. Where else: [[grp.classification.order-up-to-15]]; [[grp.pgroups.counting-subgroups]].\n\n**[[tech.lift-from-a-quotient]].** Used in Exercise 17(c), where subgroups of order $p^2$ containing the centre are counted in $G/Z(G)$. Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].\n\nExercise 4 uses none of these; its solution says what it uses instead.\n\n## Connections\n\n- **What the theorem uses.** Proofs A and B use that the centre of a $p$-group is not trivial ([[grp.pgroups.centre-nontrivial]]); Proof A also uses the lemma that a cyclic central quotient forces commutativity ([[grp.cosets.quotient-by-centre-cyclic]]). Proof C uses instead the normality of subgroups of the smallest prime index ([[grp.actions.smallest-prime-index]]) and the recognition of an internal direct product ([[grp.products.internal-direct-product]]).\n- **What it generalises to.** [[grp.pgroups.centre-index-at-least-p-squared]]: the centre of a non-abelian $p$-group has index at least $p^2$. With [[grp.pgroups.centre-nontrivial]] this contains the theorem. It is deliberately not used in any proof here.\n- **What uses it.** The shape of the non-abelian groups of order $p^3$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]): their central quotient has order $p^2$ and is not cyclic, so by the classification it is $C_p \\times C_p$ (Exercise 12). The classification of the groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]) and of order $p^2 q$ ([[grp.sylow.order-p2q]]), where a Sylow subgroup of order $p^2$ is known to be abelian and to be one of two groups.\n- **What it specialises.** The classification is the case of order $p^2$ of the structure of finite abelian groups ([[grp.abelian.finite-structure]]), once commutativity is known. The count of $p + 1$ subgroups of order $p$ in $C_p \\times C_p$ is the case $n = 2$, $k = 1$ of [[grp.pgroups.elementary-abelian-subgroup-count]]. Part 3 of the proposition on subgroups is the smallest case of [[grp.pgroups.unique-subgroup-of-order-p]], where no generalised quaternion group can yet occur.\n- **What it is easily confused with.** Order $p^3$ ([[grp.pgroups.false-order-p-cubed-abelian]]); an abelian rather than cyclic central quotient ([[grp.pgroups.false-abelian-central-quotient]]); order $pq$ with $p \\ne q$, where the answer depends on whether $q$ is $1$ modulo $p$ ([[grp.pgroups.false-order-two-primes-abelian]], [[grp.sylow.order-pq]]); and orders that are squares of composite numbers ([[grp.pgroups.false-square-order-abelian]]).\n- **Same idea elsewhere.** Proof B is the same idea as the proof [[grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element]]: an element outside the centre has a centraliser with nowhere to fit.\n\n## Check record\n\n**Attack, round 1 (2026-12-04).** A second agent, given only the text, re-derived every proof and solution and examined all 37 units, which are now marked `attacked`. It recomputed the concrete claims by its own script and found them correct: the pair, the tables for orders $4$, $9$, $25$, the lines of $\\mathbb{F}_3^2$, $D_4$ and its central quotient, the Heisenberg group of order $27$, $S_3$, $D_8$, $S_6$, the homomorphism counts, $\\lvert GL_2(\\mathbb{F}_3) \\rvert = 48$, the list and the Sylow counts of Exercise 16, and the counts of Exercise 17. It raised eleven objections; none is open and no unit is disputed.\n\n1. `grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order` (gap): the proof never counts the elements of order $p$, so it does not prove the \"$p - 1$ elements of order $p$\" criterion of the theorem. Fixed: a paragraph counting $p - 1$ in $C_{p^2}$ and $p^2 - 1$ in $C_p \\times C_p$ now closes the proof.\n2. `x.grp.pgroups.order-p-squared.08` (unclear): for $p = 2$ the substitution left the target $C_3$ of (a) in place, so (a) read literally has $1$ homomorphism, not $4$. Fixed: the statement now replaces $C_3$ by $C_2$ as well.\n3. `x.grp.pgroups.order-p-squared.05` (gap): the solution used the quotient construction and $(gZ)^i = g^i Z$, $a = g^i z$ without proof, though the exercise allowed only Lagrange's theorem and a non-trivial centre. Fixed: the exercise now also allows the quotient construction, the solution derives $(gZ)^i = g^i Z$ and $a = g^i z$ from it, and a quotient-free route through a centraliser is sketched.\n4. `x.grp.pgroups.order-p-squared.14` (unclear): in (c) the step \"equal stabilisers along an orbit, since $G$ is abelian\" was idle; only the chain of subgroups matters. Fixed: the step and the `assumes` entry `grp.actions.stabilisers-conjugate` removed; a remark says that only the chain is used, and the non-emptiness of $X$ is now stated.\n5. `x.grp.pgroups.order-p-squared.15` (nit): ungrammatical hypothesis in (a). Fixed: \"neither of them the identity\".\n6. `grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p` (nit): it cites `grp.cosets.index-two-normal`, missing from `assumes`, and its Uses omit `grp.cosets.normal-subgroup`. Fixed: both added.\n7. Comparison after Proof C (nit, not a unit): \"proves the classification at the same time\" overstated it, since Proof C does not show the two groups differ. Fixed: reworded.\n8. `x.grp.pgroups.order-p-squared.13` (nit): the `assumes` reason for `grp.pgroups.centre-index-at-least-p-squared` said Exercise 13 uses it, but the solution proves the case $n = 4$ directly. Fixed: the reason now says so.\n9. `x.grp.pgroups.order-p-squared.16` (nit): the corrected rule could be parsed with the \"or\" at the wrong level. Fixed: \"either ... or ...\" and an equivalent form with $p^a$, the exact power of $p$ dividing $n$; the script checks that the worded rule agrees with that form for $n < 2000$.\n10. `x.grp.pgroups.order-p-squared.16` (nit): an inline matrix with `\\\\` may lose its row break in Markdown. Fixed: the matrix is now displayed mathematics.\n11. Check record (nit, not a unit): the front matter and this section disagreed about whether the lesson had been attacked. Fixed: both now record this round.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the eight units that round 1 changed or found an error or gap in ([[grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order]], [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]], `x.grp.pgroups.order-p-squared.05`, `.08`, `.13`, `.14`, `.15` and `.16`), the paragraph comparing the three proofs after Proof C, the front matter, the Techniques entries and this record. It found no error and no gap, and the round-1 fixes hold. Its own scripts confirmed the counts of elements of order $p$ in $C_{p^2}$ and $C_p \\times C_p$ for $p \\le 11$; Exercise 8 by brute force for $p = 2, 3, 5$ (with one homomorphism from $V_4$ to $C_3$, the reading that round 1 removed); Exercise 14 ($p^2$ divides $n!$ exactly when $n \\ge 2p$, for $p \\le 13$; the chain of subgroups of $C_{p^2}$; the faithful action on $2p$ points); Exercise 15 ($6$ and $48$ automorphisms, and those of $C_{p^2}$); Exercise 16 (the list up to $30$, that the worded rule agrees with its form with $p^a$ for $n < 5000$, that the first guess first fails at $75$, that the corrected rule matches the known answers up to $99$, the matrix over $\\mathbb{F}_5$, and the Sylow counts for $45$); and Exercise 13 (the centres of $D_8$ and $C_2 \\times D_4$). It re-derived Proof C and the solution of Exercise 5 line by line. It raised five objections, one unclear point and four nits; all are fixed, none is open and no unit is disputed. The units changed in this round are `x.grp.pgroups.order-p-squared.14`, `x.grp.pgroups.order-p-squared.08` and [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]] (its *Uses* line only), with the front matter and the Techniques section. No concrete claim changed, so the script is unchanged.\n\n12. `x.grp.pgroups.order-p-squared.14` (nit): part (c) cited `grp.foundations.subgroups-of-cyclic`, which is not in `assumes`. Fixed: part (c) now gets the three subgroups of $C_{p^2}$ from part 1 of [[grp.pgroups.subgroups-of-order-p-squared-group]], and identifies the one of order $p$ as $\\langle g^p \\rangle$ by [[grp.foundations.order-of-power]], which is in `assumes`.\n13. Techniques entry [[tech.count-elements-by-order]] (nit, not a unit): it still said the move is used in the second proof of the classification only, although round 1 added a count of elements of order $p$ to the first. Fixed: \"both proofs of the classification\".\n14. `x.grp.pgroups.order-p-squared.08` (unclear, minor): the statement asks four counts and two questions on injective and surjective maps, then said \"the same four questions\" for $p = 2$, while the solution answers all six. Fixed: \"the same questions\".\n15. Front matter, `assumes` entry `grp.pgroups.centre-index-at-least-p-squared` (nit, not a unit): its reason began \"Not used by any proof here\", but `assumes` lists only what the lesson's route takes as known (FORMAT section 4). Fixed: the entry is removed; the relation stays as the `generalises` connection, and the text still says that no proof uses it.\n16. `grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p` (nit): its last line, $G \\cong H \\times K \\cong C_p \\times C_p$, also uses that a group of order $p$ is $C_p$, which the *Uses* line omitted. Fixed: [[grp.foundations.cyclic-classification]] added to the *Uses* line (for the isomorphism type only), and its `assumes` reason now mentions this use.\n\n**Script.** `checks/order_p_squared.py` (plain Python, under a second to run) builds each group as a list of elements with a multiplication and asserts:\n\n- the pair: the element orders and subgroups of order $3$ of $C_9$ and $C_3 \\times C_3$, the element orders of $C_4$ and $V_4$, and that all four are abelian;\n- the examples: the table of element orders and subgroups for orders $4$, $9$, $25$; the four lines of $\\mathbb{F}_3^2$ as the subgroups of order $3$; the centre of $D_4$, its central quotient (order $4$, exponent $2$) and the centraliser of $s$;\n- the false statements: that $D_4$, $Q_8$ and the Heisenberg group of order $27$ are not abelian, with the two products $(1,1,1)$ and $(1,1,0)$, the centre (as a set) and the central quotient of the last, and its element orders; the coset computation $rsZ = srZ$ in $D_4$; the element orders of $V_4$ and $C_3 \\times C_3$; the products $(1\\,2)(2\\,3)$ and $(2\\,3)(1\\,2)$ and the conjugate of $(1\\,2)$ by $(1\\,3)$, composed right to left, the class sizes of $S_3$ and which of its subgroups of order $2$ and $3$ are normal; the centre of $D_8$, its central quotient (non-abelian of order $8$ with five elements of order $2$, as in $D_4$), and the trivial centre of $S_3 \\times S_3$;\n- the answers of Exercises 1, 4, 6, 7, 8, 9, 11, 13 and 16: element-order counts, the witnesses in Exercises 4 and 11 (including that $S_6$ has no element of order $9$ and the centraliser of $s$ in $D_8$), the lists and counts of subgroups, the homomorphism counts for $p = 2$ and $p = 3$ (by brute force over all maps where that is small) with the claims on injective and surjective ones, the central quotients of $D_4$, $Q_8$, the Heisenberg group of order $27$ and $C_2 \\times D_4$, and the centres of $C_{16}$, $C_2 \\times D_4$ and $D_8$ (the last two as sets); for Exercise 16, the list up to $30$, the non-abelian witnesses of orders $6, 8, 10, 14, 21, 22, 26, 27$ and that they cover every $n \\le 30$ off the list, $2^3 \\equiv 1$ modulo $7$, the Sylow counts for $45$, the identities $A^2 + A + I = 0$ and $A^3 = I$ over $\\mathbb{F}_5$, that the group of order $75$ is not abelian, that the first guess first fails at $75$, and that the corrected rule as worded agrees with its form with $p^a$ and gives the list, yes for $45$ and no for $75$.\n\nIt also asserts instances of general statements, which do not earn the mark `script`: the element and subgroup counts of the classification and of the proposition on subgroups for $p = 2, 3, 5, 7$; the centraliser proposition in $D_4$, $Q_8$, $D_8$, $C_2 \\times D_4$, $S_3$, the Heisenberg groups of orders $27$ and $125$ and $C_9 \\rtimes C_3$; Exercise 12 in six groups of order $p^3$ for $p = 2, 3, 5$; the divisibility facts of Exercise 14 for $p = 2, 3, 5, 7$, and the faithful actions of $C_3 \\times C_3$ on $6$ points and $V_4$ on $4$; the automorphism counts and orbits of Exercise 15 for $p = 2, 3, 5$; and all four parts of Exercise 17 in $D_4$, $Q_8$, the Heisenberg groups of orders $27$ and $125$, and $C_9 \\rtimes C_3$.\n\nNo unit is marked `check=none`; the units marked `attacked` without `script` have been checked by the attacker's re-derivation only."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-c9-and-c3-by-c3",
+    "grp.pgroups.order-p-squared",
+    "grp.pgroups.order-p-squared-classification",
+    "grp.pgroups.centraliser-sandwich",
+    "grp.pgroups.subgroups-of-order-p-squared-group",
+    "grp.pgroups.centraliser-sandwich.proof-one-element-in-one-out",
+    "grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic",
+    "grp.pgroups.order-p-squared.proof-centraliser-too-big",
+    "grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p",
+    "grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order",
+    "grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p",
+    "grp.pgroups.subgroups-of-order-p-squared-group.proof-count-elements-of-order-p",
+    "grp.pgroups.eg-order-p-squared-small-orders",
+    "grp.pgroups.eg-order-p-squared-lines-in-the-plane",
+    "grp.pgroups.eg-order-p-squared-d4-central-quotient",
+    "grp.pgroups.false-order-p-cubed-abelian",
+    "grp.pgroups.false-abelian-central-quotient",
+    "grp.pgroups.false-order-p-squared-cyclic",
+    "grp.pgroups.false-order-two-primes-abelian",
+    "grp.pgroups.false-square-order-abelian",
+    "x.grp.pgroups.order-p-squared.01",
+    "x.grp.pgroups.order-p-squared.02",
+    "x.grp.pgroups.order-p-squared.03",
+    "x.grp.pgroups.order-p-squared.04",
+    "x.grp.pgroups.order-p-squared.05",
+    "x.grp.pgroups.order-p-squared.06",
+    "x.grp.pgroups.order-p-squared.07",
+    "x.grp.pgroups.order-p-squared.08",
+    "x.grp.pgroups.order-p-squared.09",
+    "x.grp.pgroups.order-p-squared.10",
+    "x.grp.pgroups.order-p-squared.11",
+    "x.grp.pgroups.order-p-squared.12",
+    "x.grp.pgroups.order-p-squared.13",
+    "x.grp.pgroups.order-p-squared.14",
+    "x.grp.pgroups.order-p-squared.15",
+    "x.grp.pgroups.order-p-squared.16",
+    "x.grp.pgroups.order-p-squared.17"
+  ]
+}

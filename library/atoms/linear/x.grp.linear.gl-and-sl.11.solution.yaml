@@ -1,0 +1,35 @@
+id: x.grp.linear.gl-and-sl.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $K = \left\lbrace \begin{pmatrix} x & -y \\ y & x \end{pmatrix} : (x, y) \ne (0, 0) \right\rbrace$, with $x + yi \mapsto \begin{pmatrix} x & -y \\ y & x \end{pmatrix}$ an isomorphism from $\mathbb{C}^\ast$. Its elements in $SL_2(\mathbb{R})$ are those with $x^2 + y^2 = 1$, the rotations of the plane about $0$.
+
+  **Marking.** Many subgroups are correct (any conjugate $gKg^{-1}$, for a start), and the rule checks properties, not agreement with $K$: a proposed subgroup earns the mark if the map given with it is an isomorphism from $\mathbb{C}^\ast$ onto it, and if its elements of determinant $1$ are correctly identified for that subgroup.
+
+  Multiplication by $z = x + yi$ is a real linear map of $\mathbb{C} = \mathbb{R}^2$; in the basis $1, i$ it sends $1 \mapsto x + yi$ and $i \mapsto -y + xi$, so its matrix is $\mu(z) = \begin{pmatrix} x & -y \\ y & x \end{pmatrix}$. Multiplying the matrices,
+
+  $$\mu(z)\,\mu(z') = \begin{pmatrix} xx' - yy' & -(xy' + yx') \\ xy' + yx' & xx' - yy' \end{pmatrix} = \mu(zz'),$$
+
+  since $zz' = (xx' - yy') + (xy' + yx')i$. The determinant of $\mu(z)$ is $x^2 + y^2 = |z|^2$, which is non-zero for $z \ne 0$, so $\mu$ maps $\mathbb{C}^\ast$ into $GL_2(\mathbb{R})$. It is a homomorphism by the display and is injective because $z$ can be read off the first column. So $K = \mu(\mathbb{C}^\ast)$ is a subgroup isomorphic to $\mathbb{C}^\ast$, and in particular an abelian subgroup of the non-abelian group $GL_2(\mathbb{R})$.
+
+  $\mu(z) \in SL_2(\mathbb{R})$ exactly when $|z| = 1$, that is $z = \cos\theta + i \sin\theta$ for some $\theta$, and then $\mu(z)$ is the rotation through $\theta$. So $K \cap SL_2(\mathbb{R})$ is a copy of the circle group ([[grp.zoo.circle]]).
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 661
+  last: 684
+solves: x.grp.linear.gl-and-sl.11
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.zoo.circle
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The rotations found here are the group $SO_2$ of `grp.linear.o2-rotations-and-reflections`. The same
+    construction with the quaternions in place of $\mathbb{C}$ realises the unit quaternions as matrices
+    in `grp.linear.unit-quaternions-are-su2`. Over $\mathbb{F}_p$ with $p \equiv 3 \pmod 4$ the same matrices
+    give a copy of $\mathbb{F}_{p^2}^\ast$ inside $GL_2(\mathbb{F}_p)$.

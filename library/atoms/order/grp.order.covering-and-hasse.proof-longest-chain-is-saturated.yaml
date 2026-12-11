@@ -1,0 +1,39 @@
+id: grp.order.covering-and-hasse.proof-longest-chain-is-saturated
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on covers: take the longest strict sequence.**
+
+  *Idea.* Among all strictly increasing sequences from $x$ to $y$ take one with as many steps as possible. If one of its steps were not a cover, an element could be slipped in, giving a longer sequence.
+
+  If a sequence of covers leads from $x$ to $y$, then $x \le y$ by transitivity, applied $k - 1$ times (and if $k = 0$ then $x = y$). Conversely let $x \le y$. If $x = y$, take $k = 0$. Otherwise $x < y$.
+
+  Call a *strict sequence from $x$ to $y$* a sequence $x = z_0 < z_1 < \cdots < z_k = y$ with $k \ge 1$; its set of terms is a chain in the sense of [[grp.order.poset]]. There is at least one, with $k = 1$. In any one the elements $z_0, \dots, z_k$ are distinct, by the argument of Proof A of [[grp.order.finite-poset-has-maximal]], and each lies in the interval $[x, y]$, since $x \le z_i \le y$ by transitivity. So $k + 1$ is at most the number of elements of $[x, y]$, which is finite because $P$ is. So the possible values of $k$ are bounded, and we may choose a strict sequence from $x$ to $y$ with the largest $k$.
+
+  Every step of this strict sequence is a cover. Suppose $z_i < z_{i+1}$ were not a cover. Then some $w \in P$ has $z_i < w < z_{i+1}$, and
+
+  $$x = z_0 < \cdots < z_i < w < z_{i+1} < \cdots < z_k = y$$
+
+  is a strict sequence from $x$ to $y$ with $k + 1$ steps, against the choice of $k$. So $z_i \lessdot z_{i+1}$ for every $i$.
+
+  For the consequence: if two partial orders on a finite set have the same covering pairs, then by the theorem each says $x \le y$ exactly when a sequence of those covering pairs leads from $x$ to $y$, so they are the same relation. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 277
+  last: 296
+cited_uses:
+- atom: grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+  citation: '[[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].'
+legacy_target: grp.order.covering-and-hasse
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].'
+  packaging:
+  - An extremal choice followed by a contradiction.

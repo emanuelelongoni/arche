@@ -1,0 +1,38 @@
+id: grp.products.crt-units.proof-ring-isomorphism
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of Theorem 8: the map also respects multiplication.**
+
+  *Idea.* The isomorphism $\theta$ of Theorem 1 respects products of residues and sends $1$ to $(1, 1)$, so it sends invertible residues to invertible pairs and back.
+
+  Let $\theta : \mathbb{Z}/mn \to \mathbb{Z}/m \times \mathbb{Z}/n$ be the bijection of Theorem 1, which applies because $\gcd(m, n) = 1$. Multiply pairs entry by entry. Reducing a product modulo $m$ gives the product of the reductions, and likewise modulo $n$, so $\theta(xy) = \theta(x)\theta(y)$; also $\theta(1) = (1, 1)$.
+
+  If $x$ is a unit modulo $mn$, with $xy \equiv 1$, then $\theta(x)\theta(y) = (1, 1)$, so $x \bmod m$ and $x \bmod n$ are units: $\theta(U(mn)) \subseteq U(m) \times U(n)$. Conversely, if $\theta(x) = (a, b)$ with $a$ and $b$ units, with inverses $a'$ and $b'$, let $y = \theta^{-1}(a', b')$; then $\theta(xy) = (aa', bb') = (1, 1) = \theta(1)$, and $\theta$ is injective, so $xy = 1$ and $x$ is a unit. So $\theta$ restricts to a bijection $U(mn) \to U(m) \times U(n)$ that respects multiplication: a group isomorphism.
+
+  Counting the two sides gives $\varphi(mn) = \varphi(m)\varphi(n)$. Composing with $\operatorname{Aut}(C_k) \cong U(k)$ for $k = mn, m, n$ ([[grp.homs.aut-of-cyclic]]) gives the statement about automorphisms. $\blacksquare$
+
+
+  A residue $x$ is a unit modulo $k$ exactly when $\gcd(x, k) = 1$ ([[grp.foundations.units-mod-n]]); with that fact the equality $\theta(U(mn)) = U(m) \times U(n)$ can also be read off from "$\gcd(x, mn) = 1$ if and only if $\gcd(x, m) = 1$ and $\gcd(x, n) = 1$". That is the same proof with the ring structure hidden.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 417
+  last: 432
+cited_uses:
+- atom: grp.foundations.units-mod-n
+  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.products.crt
+  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+legacy_target: grp.products.crt-units
+references:
+- grp.foundations.units-mod-n
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+annotations:
+  uses_note:
+  - '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+  packaging:
+  - Direct.

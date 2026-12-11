@@ -1,0 +1,32 @@
+id: x.grp.linear.plane-isometries.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  Write $\mathrm{Ref}(\theta + \pi/4) = \mathrm{Rot}(2\theta + \pi/2)\,\mathrm{Ref}(0)$, and use $\mathrm{Ref}(0)\,\mathrm{Rot}(\theta) = \mathrm{Rot}(-\theta)\,\mathrm{Ref}(0)$, which is (R3) with $p = 0$ multiplied on the right by $\mathrm{Ref}(0)$.
+
+  (a) $\mathrm{Rot}(2\theta + \pi/2)\,\mathrm{Ref}(0)\,\mathrm{Rot}(\theta) = \mathrm{Rot}(2\theta + \pi/2 - \theta)\,\mathrm{Ref}(0) = \mathrm{Rot}(\theta + \pi/2)\,\mathrm{Ref}(0) = \mathrm{Ref}(\theta/2 + \pi/4)$.
+
+  (b) $\mathrm{Rot}(\theta)\,\mathrm{Rot}(2\theta + \pi/2)\,\mathrm{Ref}(0) = \mathrm{Rot}(3\theta + \pi/2)\,\mathrm{Ref}(0) = \mathrm{Ref}(3\theta/2 + \pi/4)$. This equals $\mathrm{Ref}(\theta/2 + \pi/4)$ exactly when $\theta$ is a multiple of $\pi$. *Witness:* $\theta = \pi/2$. The left side is $\mathrm{Ref}(\pi) = \mathrm{Ref}(0)$, which fixes $e_1$; the right side is $\mathrm{Ref}(\pi/2)$, which sends $e_1$ to $-e_1$.
+
+  (c) By (a) the product is $\mathrm{Ref}(\theta/2 + \pi/4)$, which is $\mathrm{Ref}(\pi/4)$ for $\theta = 0$ and $\mathrm{Ref}(\pi/2)$ for $\theta = \pi/2$; these differ since $\pi/2 - \pi/4$ is not a multiple of $\pi$.
+
+  The order of the factors matters because the right factor acts first: in (a) the rotation acts first and the mirror then sits at $\theta + \pi/4$; in (b) the mirror acts first.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 520
+  last: 547
+solves: x.grp.linear.plane-isometries.04
+techniques: []
+references:
+- grp.linear.rotation-reflection-rules
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The identities are computed with the rules, and (b) and (c) are settled by
+    evaluating at one angle.
+  related_uses:
+  - Exercise 3 is the general form. The dependence on the order of composition is the last clause of [[grp.linear.rotation-reflection-rules]],
+    that $O_2$ is not abelian; in the dihedral group it is the relation $r f = f r^{-1}$ ([[grp.zoo.dn]]).

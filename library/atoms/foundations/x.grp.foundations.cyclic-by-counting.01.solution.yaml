@@ -1,0 +1,33 @@
+id: x.grp.foundations.cyclic-by-counting.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** The counts are $1, 2, 3, 6$ for $d = 1, 2, 3, 6$ in $(\mathbb{Z}/9)^\times$; $1, 4, 4$ for $d = 1, 2, 4$ in $(\mathbb{Z}/12)^\times$; and $1, 4, 8, 8$ for $d = 1, 2, 4, 8$ in $(\mathbb{Z}/16)^\times$. Only $(\mathbb{Z}/9)^\times$ is cyclic; $2$ is a generator, and $5$ is the other one.
+
+  *Mod $9$.* The units are $1, 2, 4, 5, 7, 8$. Their squares are $1, 4, 7, 7, 4, 1$, so $R_2 = \lbrace 1, 8 \rbrace$. Their cubes are $1, 8, 1, 8, 1, 8$, so $R_3 = \lbrace 1, 4, 7 \rbrace$. $R_1 = \lbrace 1 \rbrace$ and $R_6$ is the whole group, by [[grp.foundations.order-divides-group-order]]. Each count is at most $d$, so the group is cyclic by [[grp.foundations.cyclic-by-counting]]. The lemma then gives $\varphi(6) = 2$ elements of order $6$: they are the units outside $R_2 \cup R_3 = \lbrace 1, 4, 7, 8 \rbrace$, namely $2$ and $5$.
+
+  *Mod $12$.* The units are $1, 5, 7, 11$ and $5^2 = 25$, $7^2 = 49$, $11^2 = 121$ are all $\equiv 1$. So $R_2$ has four elements, more than $2$: not cyclic.
+
+  *Mod $16$.* The units are the eight odd residues. $7^2 = 49$, $9^2 = 81$ and $15^2 = 225$ are $\equiv 1$, and $3^2 = 9$, $5^2 = 25 \equiv 9$, $11^2 = 121 \equiv 9$, $13^2 = 169 \equiv 9$ are not. So $R_2 = \lbrace 1, 7, 9, 15 \rbrace$ has four elements, more than $2$: not cyclic. Since every square is $1$ or $9$ and $9^2 \equiv 1$, every unit satisfies $x^4 = 1$: $R_4$ and $R_8$ are the whole group.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 463
+  last: 482
+solves: x.grp.foundations.cyclic-by-counting.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.eg-cyclic-or-not-units-mod-5-and-15
+- grp.foundations.eg-solution-counts-mod-7-8-15
+- grp.foundations.order-divides-group-order
+- grp.zoo.units-mod-n
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.eg-solution-counts-mod-7-8-15]]; [[grp.foundations.eg-cyclic-or-not-units-mod-5-and-15]],
+    where the same decision is made from the list of orders; [[grp.zoo.units-mod-n]].'

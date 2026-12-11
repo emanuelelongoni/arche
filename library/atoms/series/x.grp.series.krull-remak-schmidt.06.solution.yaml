@@ -1,0 +1,34 @@
+id: x.grp.series.krull-remak-schmidt.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  By part 1 of [[grp.products.direct-factor-quotient]], $G/H \cong K$ from the first decomposition and $G/H \cong L$ from the second. So $K \cong L$. (Explicitly: the restriction to $L$ of the projection of $G$ onto $K$ along $H$ is a homomorphism $L \to K$ with kernel $L \cap H = 1$, and it is surjective because $G = HL$.)
+
+  Example: $V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle$, with $H = \langle a \rangle$, $K = \langle b \rangle$ and $L = \langle ab \rangle$.
+
+  If $H$ and $H'$ are only isomorphic, the quotients $G/H$ and $G/H'$ are quotients by different subgroups, and nothing identifies them. The statement is then cancellation in its internal form. It is true when $G$ satisfies Max-n and Min-n ([[grp.series.cancellation-and-roots]]), by a much longer route, and false in general: the witness of [[grp.series.false-cancellation-in-all-groups]] can be put in this form ([[grp.products.cancellation-forms-equivalent]]).
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 821
+  last: 838
+solves: x.grp.series.krull-remak-schmidt.06
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]]: both complements are identified with the one
+    quotient $G/H$.'
+references:
+- grp.homs.first-isomorphism
+- grp.products.cancellation-forms-equivalent
+- grp.products.complements-are-isomorphic
+- grp.products.direct-factor-quotient
+- grp.series.cancellation-and-roots
+- grp.series.false-cancellation-in-all-groups
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]]: both complements are identified with the one quotient
+    $G/H$.'
+  related_uses:
+  - '[[grp.products.direct-factor-quotient]]; [[grp.products.complements-are-isomorphic]], for complements
+    of a normal subgroup in general; [[grp.homs.first-isomorphism]].'

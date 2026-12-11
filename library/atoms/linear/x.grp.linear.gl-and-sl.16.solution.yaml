@@ -1,0 +1,46 @@
+id: x.grp.linear.gl-and-sl.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  By [[grp.linear.unitriangular-normal-in-triangular]], $B_n(F)$ normalises $U_n(F)$, so $B_n(F) \subseteq N_{GL_n(F)}(U_n(F))$. For the other inclusion we recover the standard flag from $U_n(F)$ alone, using nothing but the group $U_n(F)$ and its action on $F^n$.
+
+  For a subgroup $H$ of $GL_n(F)$ define subspaces $W_0(H) = 0$ and, for $k \ge 1,$
+
+  $$W_k(H) = \lbrace v \in F^n : hv - v \in W_{k-1}(H) \text{ for every } h \in H \rbrace .$$
+
+  Each $W_k(H)$ is a subspace, by induction on $k$, since $v \mapsto hv - v$ is linear.
+
+  *Claim 1: $W_k(U_n(F)) = V_k$ for $0 \le k \le n$.* By induction on $k$; $k = 0$ holds. Suppose $W_{k-1}(U_n(F)) = V_{k-1}$. If $v \in V_k$ and $h \in U_n(F)$ then $hv - v \in V_{k-1}$ by the flag description of $U_n(F)$, so $V_k \subseteq W_k$. Conversely let $v \in W_k$ and suppose $v_j \ne 0$ for some $j > k$. The matrix $h = E_{kj}(1)$ lies in $U_n(F)$ since $k < j$, and $hv - v = v_j e_k$, which is not in $V_{k-1}$. That contradicts $v \in W_k$. So every $v \in W_k$ has $v_j = 0$ for $j > k$, that is $v \in V_k$.
+
+  *Claim 2: $W_k(gHg^{-1}) = gW_k(H)$ for every $g \in GL_n(F)$.* By induction on $k$; $k = 0$ holds. Suppose it for $k - 1$. Then $v \in W_k(gHg^{-1})$ means $ghg^{-1}v - v \in gW_{k-1}(H)$ for every $h \in H$. Apply $g^{-1}$, which is a bijection: this says $h(g^{-1}v) - g^{-1}v \in W_{k-1}(H)$ for every $h$, that is $g^{-1}v \in W_k(H)$, that is $v \in gW_k(H)$.
+
+  *Conclusion.* Let $g$ normalise $U_n(F)$. By the two claims, $gV_k = gW_k(U_n(F)) = W_k(gU_n(F)g^{-1}) = W_k(U_n(F)) = V_k$ for every $k$. So $g$ stabilises the standard flag, and by the flag description in [[grp.linear.triangular-and-diagonal-groups]] (or Exercise 8) $g \in B_n(F)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 811
+  last: 838
+solves: x.grp.linear.gl-and-sl.16
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.triangular-and-diagonal-groups
+- grp.linear.unitriangular-normal-in-triangular
+- grp.sylow.sylow-of-gl
+- tech.stabilise-a-flag
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  packaging:
+  - Two inductions on $k$ and a direct conclusion.
+  technique_note:
+  - '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - 'Claim 2 is the same move as $G_{g \cdot x} = gG_xg^{-1}$ in [[grp.actions.stabilisers-conjugate]]:
+    a subspace defined from a subgroup moves with the subgroup. That a Sylow $p$-subgroup of $GL_n(\mathbb{F}_p)$
+    has normaliser $B_n(\mathbb{F}_p)$, and so that there are as many Sylow $p$-subgroups as complete
+    flags, follows from this exercise and [[grp.sylow.sylow-of-gl]]. For $n = 2$ the result says that
+    $B_2(F)$ is the stabiliser of the one line fixed by $U_2(F)$, which is `grp.linear.stabiliser-of-a-point`.'

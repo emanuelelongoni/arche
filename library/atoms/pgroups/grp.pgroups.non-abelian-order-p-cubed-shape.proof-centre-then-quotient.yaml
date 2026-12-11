@@ -1,0 +1,77 @@
+id: grp.pgroups.non-abelian-order-p-cubed-shape.proof-centre-then-quotient
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of parts 1 to 3: first the centre, then the quotient by it, then the Frattini subgroup.**
+
+  *Idea.* The order of the centre is pinned down by ruling out a cyclic central quotient; the quotient then has order $p^2$, so it is $C_p \times C_p$; everything else is read from that quotient.
+
+  *The centre.* By [[grp.pgroups.centre-nontrivial]] and Lagrange's theorem, $|Z(G)|$ is $p$, $p^2$ or $p^3$. It is not $p^3$, since $G$ is not abelian. If it were $p^2$, then $G/Z(G)$ would have order $p$, hence be cyclic, and $G$ would be abelian by [[grp.cosets.quotient-by-centre-cyclic]]. So $|Z(G)| = p$.
+
+  *The quotient.* $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]); it is not cyclic, by [[grp.cosets.quotient-by-centre-cyclic]] again. By [[grp.pgroups.order-p-squared-classification]] it is $C_p \times C_p$. Every element of $C_p \times C_p$ has order dividing $p$, so $(xZ)^p = Z$, that is $x^p \in Z(G)$. This is part 2.
+
+  *The derived subgroup.* $G/Z(G)$ is abelian, so $G' \le Z(G)$ by [[grp.solvable.abelian-quotient-criterion]]. $G' \ne \lbrace e \rbrace$, since $G$ is not abelian. As $|Z(G)| = p$, the only subgroups of $Z(G)$ are $\lbrace e \rbrace$ and $Z(G)$, so $G' = Z(G)$.
+
+  *The Frattini subgroup.* By part 1 of [[grp.pgroups.frattini-of-p-group]], $\Phi(G) = G^p G' \ge G' = Z(G)$. By part 3 of the same theorem, $\Phi(G)$ lies in every normal subgroup with elementary abelian quotient, and $G/Z(G) \cong C_p \times C_p$ is elementary abelian; so $\Phi(G) \le Z(G)$. Hence $\Phi(G) = Z(G)$. This finishes part 1.
+
+  *Maximal subgroups.* Now $[G : \Phi(G)] = p^2$, so $d(G) = 2$, and by [[grp.pgroups.maximal-subgroup-count]] $G$ has $(p^2 - 1)/(p - 1) = p + 1$ maximal subgroups. By [[grp.pgroups.maximal-subgroups]] a subgroup is maximal exactly when it has index $p$, that is order $p^2$, and every maximal subgroup is normal. Each contains $\Phi(G) = Z(G)$, the intersection of all of them, and each is abelian, having order $p^2$ ([[grp.pgroups.order-p-squared]]). This is part 3. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 259
+  last: 276
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.pgroups.maximal-subgroup-count
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+legacy_target: grp.pgroups.non-abelian-order-p-cubed-shape
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared-classification
+- grp.solvable.abelian-quotient-criterion
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups]].'
+  packaging:
+  - Direct, with one case ruled out by contradiction.

@@ -1,0 +1,31 @@
+id: x.grp.pgroups.normal-meets-centre.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $G = C_2 \times D_4$ and $N = 1 \times \langle s, r^2 \rangle$. (b) $G = D_8$ and $N = \langle r^2 \rangle$. (c) $2$ in both. (d) Such an $N$ would have centraliser of index $4$.
+
+  (a) $\langle s, r^2 \rangle = \lbrace e, r^2, s, r^2 s \rbrace$ has index $2$ in $D_4$, so it is normal there, and $1 \times \langle s, r^2 \rangle$ is normal in $C_2 \times D_4$ because conjugation acts coordinate by coordinate. Its three non-identity elements have order $2$ and commute, so $N \cong C_2 \times C_2$. It is not central, because $s$ does not commute with $r$. Its centraliser is $C_2 \times C_{D_4}(\langle s, r^2 \rangle) = C_2 \times \langle s, r^2 \rangle$, of order $8$ and index $2$.
+
+  (b) In $D_8$ (notation of Exercise 7), $\langle r^2 \rangle$ is cyclic of order $4$ and normal. It is not central, since $s r^2 s^{-1} = r^{-2} \ne r^2$. Its centraliser is $\langle r \rangle$, of index $2$.
+
+  (d) By [[grp.pgroups.normal-of-order-p-squared]], with $p = 2$, $[G : C_G(N)] \le 2$, so $|C_G(N)| \ge 8$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 629
+  last: 651
+solves: x.grp.pgroups.normal-meets-centre.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.pgroups.normal-of-order-p-squared
+- grp.pgroups.order-16-list
+- grp.pgroups.order-p-fourth-abelian-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The centraliser of a normal subgroup of order $p^2$ is the subgroup used in [[grp.pgroups.order-p-fourth-abelian-subgroup]]
+    to find an abelian subgroup of order $p^3$. The fourteen groups of order $16$ are listed in [[grp.pgroups.order-16-list]].

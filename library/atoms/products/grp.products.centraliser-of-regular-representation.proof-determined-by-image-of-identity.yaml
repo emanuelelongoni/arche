@@ -1,0 +1,47 @@
+id: grp.products.centraliser-of-regular-representation.proof-determined-by-image-of-identity
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the centraliser theorem: such a map is determined by the image of $e$.**
+
+  *Idea.* If $\sigma$ commutes with every left translation then $\sigma(g) = \sigma(\lambda(g)e) = \lambda(g)\sigma(e) = g\,\sigma(e)$: $\sigma$ is right multiplication by $\sigma(e)$.
+
+  *Part 1.* For $g, h, x \in G$, $\lambda(g)\rho(h)(x) = g x h^{-1} = \rho(h)\lambda(g)(x)$ by associativity. So $R$ lies in the centraliser of $L$, and $L$ in the centraliser of $R$. Let $\sigma \in \mathrm{Sym}(G)$ commute with every $\lambda(g)$, and put $k = \sigma(e)$. For every $g \in G$,
+
+  $$\sigma(g) = \sigma\bigl(\lambda(g)(e)\bigr) = \lambda(g)\bigl(\sigma(e)\bigr) = g k .$$
+
+  So $\sigma = \rho(k^{-1}) \in R$. Similarly, if $\sigma$ commutes with every $\rho(h)$, then $\sigma(h^{-1}) = \sigma(\rho(h)(e)) = \rho(h)(\sigma(e)) = k h^{-1}$ for every $h$; as $h^{-1}$ runs through all of $G$, $\sigma = \lambda(k) \in L$.
+
+  *Part 2.* Suppose $\lambda(g) = \rho(h)$. Evaluating at $e$ gives $g = h^{-1}$. Then $gx = xg$ for all $x$, so $g \in Z(G)$. Conversely, for $z \in Z(G)$, $\lambda(z)(x) = zx = xz = \rho(z^{-1})(x)$. So $L \cap R = \lambda(Z(G))$, and this equals $\rho(Z(G))$ because $Z(G)$ is closed under inverses. If $G$ is abelian, $L = \lambda(Z(G)) = L \cap R$ and likewise $R = L \cap R$, so $L = R$. If $L = R$, then $L = L \cap R = \lambda(Z(G))$, and since $\lambda$ is injective, $G = Z(G)$. Finally $\lambda(Z(G))$ is trivial exactly when $Z(G)$ is, again because $\lambda$ is injective.
+
+  *Part 3.* The first two identities were computed in part 4 of Proof A of [[grp.products.holomorph-as-normaliser]]: $\lambda(g^{-1})c_g$ is $x \mapsto g^{-1}gxg^{-1} = xg^{-1}$, and $\rho(g^{-1})c_g$ is $x \mapsto gxg^{-1}g = gx$. The third: $\lambda(g)\rho(g)$ is $x \mapsto gxg^{-1}$. So $\rho(g) = \lambda(g^{-1})\,c_g = \Theta(g^{-1}, c_g)$. Since $\Theta$ is an injective homomorphism with $\Theta(\widehat{G}) = L$, an element $u \in \operatorname{Hol}(G)$ commutes with every element of $\widehat{G}$ exactly when $\Theta(u)$ commutes with every element of $L$, that is, by part 1, exactly when $\Theta(u) \in R$. So the centraliser of $\widehat{G}$ is $\Theta^{-1}(R) = \lbrace (g^{-1}, c_g) : g \in G \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 404
+  last: 422
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]],
+    part 2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
+- atom: grp.cosets.centre
+  citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]],
+    part 2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
+- atom: grp.permutations.regular-representation
+  citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]],
+    part 2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
+- atom: grp.products.holomorph-as-normaliser
+  citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]],
+    part 2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
+legacy_target: grp.products.centraliser-of-regular-representation
+references:
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.permutations.regular-representation
+- grp.products.holomorph-as-normaliser
+annotations:
+  uses_note:
+  - '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]], part
+    2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
+  packaging:
+  - Direct.

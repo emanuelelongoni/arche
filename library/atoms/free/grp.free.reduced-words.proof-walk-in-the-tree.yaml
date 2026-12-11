@@ -1,0 +1,37 @@
+id: grp.free.reduced-words.proof-walk-in-the-tree
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof D of uniqueness: a word is a walk, and a cancellation is a step out and back.**
+
+  *Idea.* Read a word letter by letter as a walk in the tree $T$ of [[grp.free.tree-of-reduced-words]], starting at $\epsilon$: each letter moves along the edge that reads it. Deleting an inverse pair from the word cuts a step out and straight back from the walk, which does not move its end. A reduced word walks straight out to itself.
+
+  For a reduced word $r$ and a letter $y$, let $r \cdot y$ be $r'$ if $r = r' y^{-1}$, and $ry$ otherwise. In the first case $r'$ is a prefix of $r$; in the second, $ry$ is reduced because the last letter of $r$ is not $y^{-1}$. Either way $r \cdot y$ is a reduced word joined to $r$ by an edge of $T$. (This uses only the definition of $T$, not the uniqueness being proved.)
+
+  *Going out and coming back.* For every reduced $r$ and letter $y$, $(r \cdot y) \cdot y^{-1} = r$. If $r = r' y^{-1}$, then $r \cdot y = r'$; the word $r'$ does not end with $y$, since $r$ is reduced, so $r' \cdot y^{-1} = r' y^{-1} = r$. Otherwise $r \cdot y = ry$, which ends with $y = (y^{-1})^{-1}$, so $(ry) \cdot y^{-1} = r$.
+
+  *The walk of a word.* For $w = y_1 \cdots y_n$ let $v_0 = \epsilon$ and $v_i = v_{i-1} \cdot y_i$, and let $E(w) = v_n$ be the end of this walk.
+
+  - If $w$ is reduced, then $v_i = y_1 \cdots y_i$ for each $i$, by induction on $i$: the word $v_{i-1} = y_1 \cdots y_{i-1}$ does not end with $y_i^{-1}$, since $y_{i-1} y_i$ is not an inverse pair, so the step appends $y_i$. Hence $E(w) = w$: the walk goes straight out along $w$.
+  - If $w = p\, y\, y^{-1} q$, the walk of $w$ follows the walk of $p$ to $v = E(p)$, steps to $v \cdot y$, and steps back to $(v \cdot y) \cdot y^{-1} = v$. After that it applies the letters of $q$ starting from $v$, exactly as the walk of $pq$ does after reaching $E(p)$. So $E(w) = E(pq)$.
+
+  So $E$ is unchanged by removal steps, and $E(w) = E(v)$ whenever $v \le w$. If $\mu_1 \le w$ and $\mu_2 \le w$ are reduced, then $\mu_1 = E(\mu_1) = E(w) = E(\mu_2) = \mu_2$. Existence is [[grp.free.reduction-order]], statement 4. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 307
+  last: 333
+cited_uses:
+- atom: grp.free.reduction-order
+  citation: '[[grp.free.tree-of-reduced-words]] (only the graph, for the picture), [[grp.free.reduction-order]].'
+- atom: grp.free.tree-of-reduced-words
+  citation: '[[grp.free.tree-of-reduced-words]] (only the graph, for the picture), [[grp.free.reduction-order]].'
+legacy_target: grp.free.reduced-words
+references:
+- grp.free.reduction-order
+- grp.free.tree-of-reduced-words
+annotations:
+  uses_note:
+  - '[[grp.free.tree-of-reduced-words]] (only the graph, for the picture), [[grp.free.reduction-order]].'
+  packaging:
+  - 'Direct: an invariant of removal steps (the end of the walk) that a reduced word displays.'

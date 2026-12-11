@@ -1,0 +1,21 @@
+id: grp.sylow.frattini-argument
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the Frattini argument).** Let $G$ be a finite group, $N$ a normal subgroup of $G$, $p$ a prime and $P$ a Sylow $p$-subgroup of $N$. Then:
+
+  (a) $G = N \, N_G(P) = N_G(P) \, N$;
+
+  (b) $G$ acts by conjugation on $\operatorname{Syl}_p(N)$, the action is transitive, and $n_p(N) = [G : N_G(P)]$;
+
+  (c) $[G : N] = [N_G(P) : N_N(P)]$, where $N_N(P) = N \cap N_G(P)$.
+
+  $P$ is a Sylow subgroup of $N$ and need not be one of $G$. Both hypotheses are needed: $N$ normal ([[grp.sylow.false-frattini-without-normality]]) and $P$ a Sylow subgroup of $N$, not just a $p$-subgroup ([[grp.sylow.false-frattini-for-any-p-subgroup]]).
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 150
+  last: 160
+references:
+- grp.sylow.false-frattini-for-any-p-subgroup
+- grp.sylow.false-frattini-without-normality

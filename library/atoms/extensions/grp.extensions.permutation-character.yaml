@@ -1,0 +1,24 @@
+id: grp.extensions.permutation-character
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (permutation characters and the regular character).** Let $G$ act on a finite set $X$, let $\mathbb{C}^X$ be the permutation representation, with basis $(e_x)_{x \in X}$ and $\rho(g)e_x = e_{g \cdot x}$, and let $\pi$ be its character, the *permutation character* of the action.
+
+  1. $\pi(g)$ is the number of points of $X$ fixed by $g$.
+  2. The fixed vectors of $\mathbb{C}^X$ are the vectors $\sum_x a_x e_x$ whose coefficients are constant on each orbit, so $\dim (\mathbb{C}^X)^G$ is the number of orbits of $G$ on $X$, and
+
+  $$\langle \pi, 1_G \rangle = \frac{1}{|G|} \sum_{g \in G} \pi(g) = \text{the number of orbits of } G \text{ on } X .$$
+
+  3. If $X$ is not empty, the line $L$ of vectors with all coefficients equal and the subspace $S$ of vectors with $\sum_x a_x = 0$ are invariant, $\mathbb{C}^X = L \oplus S$, and the character of $S$ is $\pi - 1_G$.
+  4. *The regular character.* For the regular representation $\mathbb{C}[G]$ (the case $X = G$ with $G$ acting by left multiplication) the character is $\chi_{\mathrm{reg}}(e) = |G|$ and $\chi_{\mathrm{reg}}(g) = 0$ for $g \ne e$. Every irreducible representation $X_i$ occurs in $\mathbb{C}[G]$ with multiplicity equal to its degree $d_i = \chi_i(e)$. Hence, with $\chi_1, \dots, \chi_r$ the irreducible characters of $G$,
+
+  $$\sum_{i=1}^r d_i^2 = |G| \qquad \text{and} \qquad \sum_{i=1}^r d_i\, \chi_i(g) = 0 \quad \text{for every } g \ne e .$$
+
+  The formula in part 2 is the count of orbits by averaging fixed points, [[grp.actions.orbit-counting]]; the proof below does not use that unit, so this is a second proof of it.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 302
+  last: 316
+references:
+- grp.actions.orbit-counting

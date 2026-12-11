@@ -1,0 +1,34 @@
+id: x.grp.actions.subgroups-and-subsets.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (b) first, since (a) is the case $n = p$: for $0 < k < p$, $\gcd(p, k) = 1$.
+
+  Let $G$ be any group of order $n$, say $C_n$, and let it act by left translation on the set $\mathcal{P}_k(G)$ of its $k$-element subsets, which has $\binom{n}{k}$ elements ([[grp.actions.action-on-subsets]]). Let $S$ be a $k$-element subset and $K$ its stabiliser. By [[grp.actions.stabiliser-of-subset-under-translation]], $|K|$ divides $|S| = k$, and by Lagrange's theorem $|K|$ divides $n$. So $|K|$ divides $\gcd(n, k) = 1$, and $K$ is trivial. By [[grp.actions.orbit-stabiliser-finite-count]] every orbit has $n$ elements. The orbits partition $\mathcal{P}_k(G)$ ([[grp.actions.orbits-partition]]), so $\binom{n}{k}$ is $n$ times the number of orbits. $\blacksquare$
+
+  (c) $n = 4$, $k = 2$: $\binom{4}{2} = 6$, which $4$ does not divide. In the action above with $G = \mathbb{Z}/4$, the subset $\lbrace 0, 2 \rbrace$ is the subgroup of order $2$, its stabiliser is itself, and its orbit has only $2$ elements, $\lbrace 0, 2 \rbrace$ and $\lbrace 1, 3 \rbrace$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 638
+  last: 657
+solves: x.grp.actions.subgroups-and-subsets.10
+techniques:
+- atom: tech.act-on-subsets-of-fixed-size
+  citation: '[[tech.act-on-subsets-of-fixed-size]].'
+references:
+- grp.actions.action-on-subsets
+- grp.actions.cauchy
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.actions.stabiliser-of-subset-under-translation
+- grp.sylow.existence
+- tech.act-on-subsets-of-fixed-size
+annotations:
+  technique_note:
+  - '[[tech.act-on-subsets-of-fixed-size]].'
+  related_uses:
+  - With $k = p^a$ and $n = p^a m$, the same action is Wielandt's proof of [[grp.sylow.existence]], where
+    the stabiliser need not be trivial and the count is made modulo $p$. A prime $p$ dividing $\binom{p}{k}$
+    is what makes $(x+y)^p = x^p + y^p$ in characteristic $p$, and the cyclic shift of $p$-tuples in [[grp.actions.cauchy]]
+    is the same kind of action of a group of order $p$ without fixed points off a known set.

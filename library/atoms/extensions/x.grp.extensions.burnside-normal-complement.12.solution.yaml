@@ -1,0 +1,29 @@
+id: x.grp.extensions.burnside-normal-complement.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  We use that a finite group is nilpotent if and only if all its Sylow subgroups are normal, and then it is the direct product of its Sylow subgroups ([[grp.nilpotent.finite-characterisation]]). For a prime $p$ not dividing $|G|$, $G$ itself is the normal $p$-complement, so only the primes $p_1, \dots, p_k$ dividing $|G|$ matter.
+
+  *If.* Let $G = P_1 \times \cdots \times P_k$ with $P_i$ the Sylow $p_i$-subgroup. The product $K_i$ of the $P_j$ with $j \ne i$ is normal (a product of normal subgroups), of order $|G|/|P_i|$, prime to $p_i$, with quotient $G/K_i \cong P_i$; so it is a normal $p_i$-complement.
+
+  *Only if.* Let $K_i$ be a normal $p_i$-complement for each $i$, fix $i$, let $P$ be a Sylow $p_i$-subgroup, and put $M = \bigcap_{j \ne i} K_j$, a normal subgroup (if $k = 1$, $M = G$ is a $p_1$-group and there is nothing to prove). Every element of $P$ has order a power of $p_i$, so prime to $p_j$ for $j \ne i$, and therefore lies in $K_j$, which is the set of $p_j'$-elements ([[grp.extensions.normal-p-complement]]). So $P \le M$. For $j \ne i$, $|M|$ divides $|K_j|$, which is prime to $p_j$. So no prime other than $p_i$ divides $|M|$, and $M$ is a $p_i$-group containing the Sylow $p_i$-subgroup $P$; hence $M = P$. So $P$ is normal. This holds for every $i$, so $G$ is nilpotent. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 691
+  last: 708
+solves: x.grp.extensions.burnside-normal-complement.12
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.extensions.normal-p-complement
+- grp.nilpotent.finite-characterisation
+- grp.sylow.all-sylow-normal
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - '[[grp.nilpotent.finite-characterisation]] is the statement the argument reaches; [[grp.sylow.all-sylow-normal]]
+    treats finite groups all of whose Sylow subgroups are normal.'

@@ -1,0 +1,20 @@
+id: grp.nilpotent.false-frattini-of-quotient-equality.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  Again $G = F_{20}$, with $N$ the subgroup of the five translations $x \mapsto x + b$. It is normal, and sending $x \mapsto ax + b$ to $a$ is a homomorphism onto the multiplicative group of $\mathbb{F}_5$, which is cyclic of order $4$, with kernel $N$. So $G/N \cong C_4$ and $\Phi(G/N)$ has order $2$. But $\Phi(G)$ is trivial, by the previous unit, so $\Phi(G)N/N$ is trivial.
+
+  *No group of order less than $20$ is a witness.* For a finite nilpotent group equality always holds. Such a group is the direct product $P_1 \times \dots \times P_k$ of its Sylow subgroups ([[grp.nilpotent.finite-characterisation]]), a normal subgroup $N$ is the product of the subgroups $N_i = N \cap P_i$, and $G/N \cong P_1/N_1 \times \dots \times P_k/N_k$ ([[grp.nilpotent.subgroups-split-over-primes]]). By [[grp.nilpotent.frattini-of-product]], $\Phi(G/N)$ corresponds to the product of the $\Phi(P_i/N_i)$ and $\Phi(G)N/N$ to the product of the $\Phi(P_i)N_i/N_i$, and these agree factor by factor by part 1 of [[grp.pgroups.frattini-of-subgroups-and-quotients]]. For the nine groups of order less than $20$ that are not nilpotent, listed in the previous unit, the check script goes through every normal subgroup and finds equality each time.
+
+  *Where the argument fails.* The proof of part 2 of the theorem used $N \le \Phi(G)$ at one step: "every maximal subgroup of $G$ contains $N$". Here only one maximal subgroup contains $N$, the subgroup of index $2$ consisting of the maps $x \mapsto \pm x + b$, and $\Phi(G/N)$ is its image, of order $2$. The five point stabilisers are maximal subgroups that do not contain $N$; they make $\Phi(G)$ trivial and are invisible in $G/N$.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 485
+  last: 495
+refutes: grp.nilpotent.false-frattini-of-quotient-equality
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.frattini-of-product
+- grp.nilpotent.subgroups-split-over-primes
+- grp.pgroups.frattini-of-subgroups-and-quotients

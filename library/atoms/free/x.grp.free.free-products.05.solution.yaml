@@ -1,0 +1,47 @@
+id: x.grp.free.free-products.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $S_3$: $12$, of which $6$ are onto. $S_4$: $90$, of which $24$ are onto. $A_4$: $36$, of which $24$ are onto.
+
+  A homomorphism $C_2 \ast C_3 \to K$ is a pair $(x, y)$ with $x^2 = e$ and $y^3 = e$, with no further condition ([[grp.free.free-product]]); its image is $\langle x, y \rangle$. So the number of homomorphisms is the number of solutions of $x^2 = e$ times the number of solutions of $y^3 = e$.
+
+  *Counting.* In $S_3$: $x^2 = e$ for $e$ and the $3$ transpositions; $y^3 = e$ for $e$ and the $2$ three-cycles. $4 \times 3 = 12$. In $S_4$: $x^2 = e$ for $e$, the $6$ transpositions and the $3$ products of two disjoint transpositions; $y^3 = e$ for $e$ and the $8$ three-cycles. $10 \times 9 = 90$. In $A_4$: $x^2 = e$ for $e$ and the $3$ products of two disjoint transpositions; $y^3 = e$ for $e$ and the $8$ three-cycles. $4 \times 9 = 36$.
+
+  *Onto $S_3$.* If $x = e$ or $y = e$ the image is cyclic. If $x$ is a transposition and $y$ a three-cycle, $\langle x, y \rangle$ has order divisible by $2$ and by $3$, so it is $S_3$. $3 \times 2 = 6$.
+
+  *Onto $S_4$.* The image must contain an odd permutation, and $y$ is even, so $x$ is odd: a transposition. Also $y \ne e$, or the image would have order at most $2$. Let $y$ be a three-cycle fixing the point $d$. If $x$ fixes $d$ too, then $\langle x, y \rangle$ fixes $d$ and is not $S_4$. So $x = (c\,d)$ for one of the three points $c \ne d$. Then $H = \langle x, y \rangle$ is transitive on the four points ($x$ moves $d$ to $c$, and $y$ moves $c$ to the other two), and the stabiliser of $d$ in $H$ contains $y$; by the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]) $|H| = 4 \cdot |H_d|$ is divisible by $12$. So $|H|$ is $12$ or $24$. The only subgroup of order $12$ in $S_4$ is $A_4$ ([[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]), and $H$ contains the odd permutation $x$. So $H = S_4$. There are $8$ choices of $y$ and then $3$ of $x$: $24$.
+
+  *Onto $A_4$.* As before $x \ne e \ne y$, so $x$ is one of the $3$ products of two disjoint transpositions and $y$ one of the $8$ three-cycles. Then $|\langle x, y \rangle|$ is divisible by $6$ and divides $12$, and $A_4$ has no subgroup of order $6$ ([[grp.cosets.false-converse-of-lagrange]]); so $\langle x, y \rangle = A_4$ for all $3 \times 8 = 24$ pairs.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 681
+  last: 704
+solves: x.grp.free.free-products.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] for the numbers
+    of solutions of $x^2 = e$ and $y^3 = e$.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] for the numbers
+    of solutions of $x^2 = e$ and $y^3 = e$.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.false-converse-of-lagrange
+- grp.free.free-product
+- grp.free.homs-from-a-free-group
+- grp.free.homs-out-of-a-presentation
+- grp.free.invariants-from-presentations
+- grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+- tech.count-elements-by-order
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] for the numbers of
+    solutions of $x^2 = e$ and $y^3 = e$.'
+  related_uses:
+  - 'Counting homomorphisms out of a presented group by counting solutions of the relators is [[grp.free.homs-out-of-a-presentation]]
+    and is used to tell groups apart in [[grp.free.invariants-from-presentations]]. Homomorphisms out
+    of a free group are counted in [[grp.free.homs-from-a-free-group]]: there, even the conditions $x^2
+    = e$, $y^3 = e$ are absent.'

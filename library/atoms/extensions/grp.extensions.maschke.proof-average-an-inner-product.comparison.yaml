@@ -1,0 +1,20 @@
+id: grp.extensions.maschke.proof-average-an-inner-product.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Comparing the two proofs.** Both make a choice (a projection, an inner product) and then make it invariant by summing over the group, with the same reindexing; in that sense they share the move [[tech.average-over-the-group]]. They are still two ideas, because they average different things and deliver different things.
+
+  - Proof A works over every field in which $|G|$ is invertible, and it shows exactly where that is needed: the sum $\sum_g \rho(g)\pi_0\rho(g)^{-1}$ fixes each $w \in W$ only up to the factor $|G|$, and the division repairs this. If $|G| = 0$ in $F$ the sum kills $W$ instead of fixing it (Exercise 8). Proof A is the argument of lesson 05 of this cluster again: see the Connections section, where $\pi$ is obtained from the formula of [[grp.extensions.order-kills-cohomology]].
+  - Proof B never divides. It uses the order of $\mathbb{R}$ instead: a sum of positive numbers is positive. That has no counterpart in characteristic $p$, where $1 + \dots + 1$ can be $0$. In exchange Proof B gives more over $\mathbb{R}$ and $\mathbb{C}$: an inner product preserved by the group, so that in an orthonormal basis for it every $\rho(g)$ is an orthogonal or unitary matrix (Exercise 18 uses this), and a complement of each invariant subspace that depends on no choice beyond that of the inner product.
+  - Proof A generalises in a direction that Proof B does not: if $H \le G$ has finite index $n$ invertible in $F$ and $\pi_0$ is a projection onto $W$ that commutes with $\rho(h)$ for all $h \in H$, then $\tfrac{1}{n}\sum_t \rho(t)\pi_0\rho(t)^{-1}$, summed over a left transversal of $H$, does not depend on the transversal and commutes with all of $G$, by the same two steps. So an invariant subspace with a complement invariant under $H$ has one invariant under $G$; here $G$ may be infinite. Maschke's theorem is the case $H = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 239
+  last: 272
+source_proof_group:
+- grp.extensions.maschke.proof-average-a-projection
+- grp.extensions.maschke.proof-average-an-inner-product
+references:
+- grp.extensions.order-kills-cohomology
+- tech.average-over-the-group

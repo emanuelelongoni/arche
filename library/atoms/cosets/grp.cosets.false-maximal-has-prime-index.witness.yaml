@@ -1,0 +1,19 @@
+id: grp.cosets.false-maximal-has-prime-index.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $A_4$ and its subgroup $P = \langle (1\,2\,3) \rangle$ of order $3$, of index $4$. A subgroup $M$ with $P < M \le A_4$ has order divisible by $3$ (Lagrange's theorem applied to $P \le M$), greater than $3$ and dividing $12$, so $|M|$ is $6$ or $12$. $A_4$ has no subgroup of order $6$ ([[grp.cosets.false-converse-of-lagrange]]; the same fact is [[grp.permutations.a4-no-subgroup-of-order-6]], not assumed here), so $M = A_4$, and $P$ is maximal.
+
+  *No group of order less than $12$ is a witness.* The script runs through the nineteen groups of order less than $12$ (the list is [[grp.classification.order-up-to-15]], from the cluster on classification, not assumed here) and finds that in each of them every maximal subgroup has index $2, 3, 5, 7$ or $11$.
+
+  *Where the argument fails.* The tower law says that a subgroup between $P$ and $A_4$ would have index $1$, $2$ or $4$ over $P$; it does not say such a subgroup exists. Here the one that would split $4 = 2 \times 2$ would have order $6$, and there is none.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 294
+  last: 304
+refutes: grp.cosets.false-maximal-has-prime-index
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.false-converse-of-lagrange
+- grp.permutations.a4-no-subgroup-of-order-6

@@ -1,0 +1,45 @@
+id: x.grp.cosets.cosets.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Only $H$ when $n$ is odd; $H$ and $r^{n/2} H$ when $n$ is even. The elements with $gH = Hg$ are $e$ and $s$ when $n$ is odd, and $e$, $s$, $r^{n/2}$, $r^{n/2} s$ when $n$ is even.
+
+  *Setting up.* The elements of $D_n$ are $r^k$ and $r^k s$ for $0 \le k < n$. Conjugating $r$ by $s$ gives $r^{-1}$, so conjugating $r^k$ by $s$ gives $r^{-k}$ ([[grp.foundations.conjugate-power]]); that is, $s r^k = r^{-k} s$. The left cosets of $H$ are $r^k H = \lbrace r^k, r^k s \rbrace$, for $0 \le k < n$; each element $r^k s$ lies in $r^k H$, so there are no others. The right coset containing $r^k$ is $H r^k = \lbrace r^k, s r^k \rbrace = \lbrace r^k, r^{-k} s \rbrace$.
+
+  *A reduction.* If the left coset $r^k H$ equals some right coset $Hx$, then $r^k \in Hx$, so $Hx = H r^k$ ([[grp.cosets.coset-equality]]). So $r^k H$ is a right coset exactly when $r^k H = H r^k$, that is, when $r^k s = r^{-k} s$, that is, when $r^{2k} = e$, that is, when $n$ divides $2k$.
+
+  *(a), as a table.*
+
+  | $n$ | values of $k$ in $0, \dots, n - 1$ with $n$ dividing $2k$ | left cosets that are right cosets |
+  |---|---|---|
+  | $3$ | $0$ | $H$ |
+  | $4$ | $0, 2$ | $H$, $r^2 H$ |
+  | $5$ | $0$ | $H$ |
+  | $6$ | $0, 3$ | $H$, $r^3 H$ |
+
+  *(b).* Conjecture: for odd $n$ only $H$; for even $n$, $H$ and $r^{n/2} H$. Proof: for $0 \le k < n$ we have $0 \le 2k < 2n$, so $n$ divides $2k$ exactly when $2k = 0$ or $2k = n$; the second is possible only when $n$ is even. Together with the reduction, this proves the conjecture.
+
+  *(c).* The elements $g$ with $gH = Hg$ are the elements of the cosets found. Indeed, if $g \in r^k H$ and $r^k H = H r^k$, then $gH = r^k H$ because $g$ represents its coset, and $r^k H = H r^k = Hg$, the last because $g \in H r^k$ ([[grp.cosets.coset-equality]]); so $gH = Hg$. Conversely, if $gH = Hg$, then $gH$ is a right coset, so it is one of the cosets found, and $g$ lies in it. The elements are therefore $e$, $s$, and for even $n$ also $r^{n/2}$ and $r^{n/2} s$. So $2$ elements for odd $n$ and $4$ for even $n$. Geometrically, $r^{n/2}$ is the half turn, which exists only for even $n$ and commutes with every symmetry.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 876
+  last: 910
+solves: x.grp.cosets.cosets.17
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: the small cases are tabulated, a pattern is read off, and the
+    conjecture is then proved.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.eg-cosets-in-d4
+- grp.foundations.conjugate-power
+- grp.zoo.dn
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: the small cases are tabulated, a pattern is read off, and the conjecture
+    is then proved.'
+  related_uses:
+  - 'Exercise 18 explains the count $|\lbrace g : gH = Hg \rbrace / H|$ in general. [[grp.cosets.eg-cosets-in-d4]]
+    is the case $n = 4$. The dihedral groups are listed in [[grp.zoo.dn]].'

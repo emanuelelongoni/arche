@@ -1,0 +1,44 @@
+id: x.grp.classification.what-classifying-means.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (b) Exercise 12 gives the witness: $C_4 \times C_4$ and $C_2 \times Q_8$.
+
+  (a) Let $G$ and $H$ be finite abelian groups with the same order statistics. For a prime $p$ and an integer $k \ge 0$ let $N_{p^k}(G)$ be the number of $x \in G$ with $x^{p^k} = e$. These are the elements whose order divides $p^k$, so $N_{p^k}(G)$ is the sum of the counts of the elements of order $1, p, p^2, \dots, p^k$, and therefore $N_{p^k}(G) = N_{p^k}(H)$.
+
+  By [[grp.abelian.finite-structure]], $G$ is a direct product of cyclic groups of prime power order. Fix $p$ and let $p^{a_1}, \dots, p^{a_r}$ be the factors that are powers of $p$. Count the solutions of $x^{p^k} = e$ one factor at a time, since in a direct product $x^{p^k} = e$ holds exactly when it holds in each coordinate. In a factor $C_{q^b}$ with $q \ne p$ prime only the identity is a solution, since its order divides both $q^b$ and $p^k$. In a factor $C_{p^a}$ the solutions form the unique subgroup of order $p^{\min(a, k)}$ ([[grp.foundations.subgroups-of-cyclic]]). So
+
+  $$N_{p^k}(G) = p^{s_k}, \qquad s_k = \sum_{i=1}^{r} \min(a_i, k) .$$
+
+  Each term $\min(a_i, k) - \min(a_i, k-1)$ is $1$ if $a_i \ge k$ and $0$ otherwise, so $s_k - s_{k-1}$ is the number of $i$ with $a_i \ge k$. The number of $i$ with $a_i = k$ is then $(s_k - s_{k-1}) - (s_{k+1} - s_k)$. So the numbers $N_{p^k}(G)$, for $k = 0, 1, 2, \dots$, determine how many factors $C_{p^k}$ occur in the decomposition, for every $k \ge 1$.
+
+  The same holds for $H$, and the numbers $N_{p^k}$ agree for every prime $p$ and every $k$. So $G$ and $H$ are products of the same cyclic groups of prime power order, the same number of times each, and therefore isomorphic. $\blacksquare$
+
+  For example, the five abelian groups of order $16$, $C_{16}$, $C_8 \times C_2$, $C_4 \times C_4$, $C_4 \times C_2 \times C_2$, $C_2^4$, have $N_2 = 2, 4, 4, 8, 16$ and $N_4 = 4, 8, 16, 16, 16$, and the pairs $(N_2, N_4)$ already tell them apart.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 609
+  last: 639
+solves: x.grp.classification.what-classifying-means.13
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.count-elements-by-order]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.count-elements-by-order]].'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.foundations.cyclic-by-counting
+- grp.foundations.subgroups-of-cyclic
+- tech.argue-one-prime-at-a-time
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - Reading the exponents of a finite abelian $p$-group off the counts $N_{p^k}$ is the uniqueness half
+    of [[grp.abelian.finite-structure]]; splitting into primes first is [[grp.abelian.primary-decomposition]].
+    Counting solutions of $x^d = e$ also characterises cyclic groups ([[grp.foundations.cyclic-by-counting]]).

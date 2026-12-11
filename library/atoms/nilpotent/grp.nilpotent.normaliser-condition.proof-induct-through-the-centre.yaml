@@ -1,0 +1,35 @@
+id: grp.nilpotent.normaliser-condition.proof-induct-through-the-centre
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof C of the normaliser condition: induction on the class through the centre.**
+
+  *Idea.* If the centre is not inside $H$, it enlarges $H$ at once. If it is, nothing is lost by passing to $G/Z(G)$, whose class is one less.
+
+  Induct on the class $c$ of $G$. If $c = 0$ then $G$ is trivial and has no proper subgroup, so there is nothing to prove. Let $c \ge 1$, let $Z = Z(G)$, and let $H < G$.
+
+  *Case $Z \not\le H$.* Every element of $Z$ commutes with every element of $H$, so $z^{-1} H z = H$ for $z \in Z$, and $Z \le N_G(H)$. Since $Z \not\le H$, we get $H < N_G(H)$.
+
+  *Case $Z \le H$.* The quotient $\bar G = G/Z$ is nilpotent of class $c - 1$ by [[grp.nilpotent.central-quotient-criterion]]. By [[grp.homs.correspondence]], $H/Z$ is a proper subgroup of $\bar G$, since $H \ne G$. By the induction hypothesis there is $gZ \in N_{\bar G}(H/Z)$ with $gZ \notin H/Z$. The first condition says $(g^{-1} H g) Z / Z = H/Z$, so $(g^{-1} H g) Z = H Z = H$ by the correspondence. Now $Z = g^{-1} Z g \le g^{-1} H g$, because $Z$ is normal and lies in $H$; so $(g^{-1} H g) Z = g^{-1} H g$, and therefore $g^{-1} H g = H$, that is $g \in N_G(H)$. The second condition says $g \notin H$. So $H < N_G(H)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 232
+  last: 249
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
+- atom: grp.nilpotent.central-quotient-criterion
+  citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
+legacy_target: grp.nilpotent.normaliser-condition
+references:
+- grp.cosets.normaliser
+- grp.homs.correspondence
+- grp.nilpotent.central-quotient-criterion
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
+  packaging:
+  - Induction on the class, with two cases.

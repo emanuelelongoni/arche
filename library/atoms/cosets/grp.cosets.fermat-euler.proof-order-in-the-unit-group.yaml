@@ -1,0 +1,33 @@
+id: grp.cosets.fermat-euler.proof-order-in-the-unit-group
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of Euler's theorem: an element of a group of order $\varphi(n)$.**
+
+  *Idea.* The residue of $a$ lies in the group of units modulo $n$, which has $\varphi(n)$ elements; raise it to the order of that group.
+
+  Write $\bar a$ for the residue of $a$ modulo $n$. Since $\gcd(a, n) = 1$, $\bar a$ lies in the group $(\mathbb{Z}/n)^\times$ of invertible residues, which has $\varphi(n)$ elements ([[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]]). By [[grp.cosets.order-of-element-divides]] applied in this group, $\bar a^{\varphi(n)} = \bar 1$. Multiplication of residues is multiplication of representatives followed by reduction modulo $n$, so $\bar a^{\varphi(n)}$ is the residue of $a^{\varphi(n)}$, and the equation says $a^{\varphi(n)} \equiv 1 \pmod n$.
+
+  For Fermat's little theorem, take $n = p$ prime: an integer not divisible by $p$ is coprime to $p$, and $\varphi(p) = p - 1$. For the last form, if $p$ does not divide $a$, multiply $a^{p-1} \equiv 1$ by $a$; if $p$ divides $a$, both $a^p$ and $a$ are congruent to $0$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 210
+  last: 221
+cited_uses:
+- atom: grp.cosets.euler-phi
+  citation: '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
+- atom: grp.cosets.order-of-element-divides
+  citation: '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
+- atom: grp.foundations.units-mod-n
+  citation: '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
+legacy_target: grp.cosets.fermat-euler
+references:
+- grp.cosets.euler-phi
+- grp.cosets.order-of-element-divides
+- grp.foundations.units-mod-n
+annotations:
+  uses_note:
+  - '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
+  packaging:
+  - Direct.

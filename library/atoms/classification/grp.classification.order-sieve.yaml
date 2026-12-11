@@ -1,0 +1,19 @@
+id: grp.classification.order-sieve
+kind: definition
+cluster: classification
+status: draft
+body: |-
+  **Definition (the four tests).** Let $n > 1$ be an integer. Say that $n$
+
+  - *fails T1* if $n$ is a power of a prime;
+  - *fails T2* if $n = 2m$ with $m$ odd;
+  - *fails T3* if for some prime $p$ dividing $n$ the only value allowed for $n_p$ is $1$, that is, $n$ is *forced at $p$* in the sense of [[grp.sylow.arithmetic-condition]];
+  - *fails T4* if for some prime $p$ dividing $n$ there is no value $d > 1$ allowed for $n_p$ such that $n$ divides $d!/2$.
+
+  Say that $n$ *passes the sieve* if it fails none of the four. Each test depends only on the integer $n$, so all four can be run by machine over a range of orders; `checks/simple_up_to_200.py` does this.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 154
+  last: 163
+references:
+- grp.sylow.arithmetic-condition

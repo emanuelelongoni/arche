@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-stability-group-abelian.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  The chain $\mathbb{F}_2^3 > \langle e_1, e_2 \rangle > \langle e_1 \rangle > 0$. Its stability group is $U_3(\mathbb{F}_2)$ ([[grp.nilpotent.eg-stability-group-of-a-flag]]), of order $8$, not abelian, with two elements of order $4$ and five of order $2$: it is isomorphic to $D_4$.
+
+  *Where the argument fails.* Proof B of [[grp.nilpotent.stability-group-nilpotent]] shows $[A_1, A_1] \le A_2$. For a chain of two steps $A_2$ is trivial, which is why the stability group is then abelian. For a chain of three steps $A_2$ need not be trivial: for this flag $A_2$ is the group of matrices $1 + c E_{13}$ with $c \in \mathbb{F}_2$, of order $2$, and it contains the commutators (it is the derived subgroup of $U_3(\mathbb{F}_2)$).
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 459
+  last: 467
+refutes: grp.nilpotent.false-stability-group-abelian
+references:
+- grp.nilpotent.eg-stability-group-of-a-flag
+- grp.nilpotent.stability-group-nilpotent

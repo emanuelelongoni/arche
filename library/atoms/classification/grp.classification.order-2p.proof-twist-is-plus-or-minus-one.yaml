@@ -1,0 +1,57 @@
+id: grp.classification.order-2p.proof-twist-is-plus-or-minus-one
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on order $2p$: the twist is $1$ or $-1$.**
+
+  *Idea.* Take $a$ of order $p$ and $b$ of order $2$. The twist satisfies $t^2 \equiv 1 \pmod p$, whose only solutions modulo a prime are $\pm 1$. The twist $1$ gives the cyclic group and the twist $-1$ the dihedral one.
+
+  Let $|G| = 2p$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $a$ of order $p$ and an element $b$ of order $2$. The subgroup $\langle a \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Its intersection with $\langle b \rangle$ is $\lbrace e \rbrace$, since an element of both has order dividing $p$ and $2$ ([[grp.cosets.lagrange]]). So $G$, $a$, $b$ satisfy the hypotheses of [[grp.classification.twist-determines-the-group]] with $m = p$ and $n = 2$. Let $t$ be the twist; by part 2 of [[grp.classification.twist-congruence]], $t^2 \equiv 1 \pmod p$. So $p$ divides $(t - 1)(t + 1)$, and since $p$ is prime it divides one of the factors: $t \equiv 1$ or $t \equiv -1 \pmod p$. These are different residues because $p > 2$.
+
+  *If $t \equiv 1$:* $b a b^{-1} = a$, so $a$ and $b$ commute. Their orders $p$ and $2$ are coprime, so $ab$ has order $2p$ ([[grp.foundations.commuting-coprime-orders]]) and $G = \langle ab \rangle \cong C_{2p}$.
+
+  *If $t \equiv -1$:* in $D_p$ let $r$ be a rotation of order $p$ and $s$ a reflection, of order $2$, so that $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). In $D_p$, $\langle r \rangle$ has index $2$, so it is normal, and it meets $\langle s \rangle$ only in $e$, by the orders. So $D_p$, $r$, $s$ satisfy the same hypotheses with $m = p$, $n = 2$ and twist $-1$. By part 3 of [[grp.classification.twist-determines-the-group]], $G \cong D_p$.
+
+  *Not isomorphic.* $C_{2p}$ is abelian. $D_p$ is not: $s r s^{-1} = r^{-1} \ne r$, because $r^2 \ne e$ when $r$ has order $p \ge 3$. An isomorphism carries commuting pairs to commuting pairs, so it cannot join an abelian group to a non-abelian one. $\blacksquare$
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 272
+  last: 287
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+- atom: grp.classification.twist-congruence
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+legacy_target: grp.classification.order-2p
+references:
+- grp.actions.cauchy
+- grp.classification.twist-congruence
+- grp.classification.twist-determines-the-group
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
+  packaging:
+  - Direct, by cases on the twist.

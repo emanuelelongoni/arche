@@ -1,0 +1,20 @@
+id: grp.solvable.huppert-converse
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (Huppert). Stated, not proved.** A finite group all of whose maximal subgroups have prime index is supersolvable. With [[grp.solvable.supersolvable-maximal-subgroups-prime-index]]: a finite group is supersolvable if and only if every maximal subgroup has prime index.
+
+  *What is proved in this lesson.* Two steps, in full. Exercise 14 proves that a finite group all of whose maximal subgroups have prime index has a normal Sylow subgroup for the largest prime dividing its order, and is solvable. Exercise 15 proves that a counterexample of least order would have exactly one minimal normal subgroup $N$, elementary abelian of order $p^d$ with $d \ge 2$, contained in every maximal subgroup of $G$, and that $G/N$ would be supersolvable.
+
+  *What the proof needs.* The case left open by Exercise 15 is the case of a group $G$ whose minimal normal subgroup $N$ lies in the intersection $\Phi(G)$ of all maximal subgroups, the Frattini subgroup ([[grp.nilpotent.frattini-subgroup]]). It is closed by a further theorem, also due to Huppert: *if $G/\Phi(G)$ is supersolvable, then $G$ is supersolvable.* Granted that theorem, $G/\Phi(G)$ is a quotient of the supersolvable group $G/N$, so it is supersolvable, so $G$ is, and no counterexample exists. That theorem is not proved in this library, and no outline of its proof is given here. So Huppert's theorem is proved here only modulo the theorem on $G/\Phi(G)$.
+
+  *How far it reaches.* "Prime" cannot be weakened to "prime power": all maximal subgroups of the simple group of order $168$ have prime power index ([[grp.solvable.false-prime-power-indices-imply-solvable]]).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 230
+  last: 238
+references:
+- grp.nilpotent.frattini-subgroup
+- grp.solvable.false-prime-power-indices-imply-solvable
+- grp.solvable.supersolvable-maximal-subgroups-prime-index

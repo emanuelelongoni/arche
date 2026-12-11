@@ -1,0 +1,38 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.06.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $n = 7$. On the points $0, \dots, 6$, the permutations $a = (0\,1\,2\,3\,4\,5\,6)$ and $b = (1\,2\,4)(3\,6\,5)$ generate a subgroup of order $21$. It is not cyclic.
+
+  *No smaller $n$.* The order of a subgroup of $S_n$ divides $n!$ (Lagrange's theorem), and $7$ does not divide $n!$ for $n \le 6$, because $7$ is a prime larger than every factor.
+
+  *The example.* The map $b$ is $x \mapsto 2x$ modulo $7$: it fixes $0$ and sends $1 \mapsto 2 \mapsto 4 \mapsto 1$ and $3 \mapsto 6 \mapsto 5 \mapsto 3$. Conjugating the cycle $a$ by $b$ relabels its entries by $b$:
+
+  $$b a b^{-1} = (b(0)\ b(1)\ \cdots\ b(6)) = (0\,2\,4\,6\,1\,3\,5) = a^2 .$$
+
+  So $b$ normalises $A = \langle a \rangle$, the set $AB$ with $B = \langle b \rangle$ equals $BA$ and is a subgroup ([[grp.cosets.product-is-subgroup]]), and it has $7 \cdot 3 / 1 = 21$ elements by the product formula, the intersection being trivial by the orders. It contains $a$ and $b$ and lies in the subgroup they generate, so it is that subgroup. It is not cyclic, because $b a b^{-1} = a^2 \ne a$.
+
+  *A contrast.* The cyclic group $C_{21}$ needs more room: an element of order $21$ in $S_n$ needs cycle lengths with least common multiple $21$, hence a cycle of length divisible by $7$ and one of length divisible by $3$, or one of length $21$; so it first appears in $S_{10}$, as a $7$-cycle times a disjoint $3$-cycle.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 532
+  last: 555
+solves: x.grp.classification.orders-2p-pq-and-p-squared.06
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.conjugate-by-relabelling]].'
+references:
+- grp.actions.n-factorial
+- grp.cosets.product-is-subgroup
+- grp.zoo.f20
+- tech.conjugate-by-relabelling
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]], [[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - Realising a group as affine maps of $\mathbb{Z}/q$ inside $S_q$ is Exercise 12 and [[grp.zoo.f20]];
+    the least $n$ with a group inside $S_n$ is the question of faithful actions of small degree in [[grp.actions.n-factorial]].

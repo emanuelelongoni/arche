@@ -1,0 +1,21 @@
+id: grp.cosets.eg-gl-mod-sl
+kind: example
+cluster: cosets
+status: draft
+body: '**Example ($GL_n(F)$ modulo $SL_n(F)$).** Let $F$ be a field, $n \ge 1$, $G = GL_n(F)$ the invertible
+  $n \times n$ matrices over $F$ ([[grp.foundations.general-linear-group]]), and $S = SL_n(F)$ those of
+  determinant $1$. The determinant is multiplicative, so $\det(gAg^{-1}) = \det A$ and $S$ is normal (condition
+  2). For $A, B \in G$, $B \in AS$ exactly when $\det(A^{-1}B) = 1$, that is when $\det B = \det A$. So
+  *the coset $AS$ is the set of all invertible matrices with the same determinant as $A$*, and the cosets
+  of $S$ are the fibres of the determinant. The product of the coset of determinant $c$ and the coset
+  of determinant $c''$ is the coset of determinant $cc''$. The map $AS \mapsto \det A$ is therefore well
+  defined and injective (by the description of the cosets), surjective onto the non-zero elements $F^\times$
+  of $F$ (the diagonal matrix with entries $c, 1, \dots, 1$ has determinant $c$), and multiplicative.
+  So $G/S \cong F^\times$. Over the field with $3$ elements and $n = 2$ there are $48$ matrices in $G$,
+  $24$ in $S$, and two cosets.'
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 427
+  last: 429
+references:
+- grp.foundations.general-linear-group

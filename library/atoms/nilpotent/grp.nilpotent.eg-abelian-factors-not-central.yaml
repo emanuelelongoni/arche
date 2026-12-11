@@ -1,0 +1,15 @@
+id: grp.nilpotent.eg-abelian-factors-not-central
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example and non-example (abelian factors are not enough).** In $S_3$ the chain $1 < A_3 < S_3$ consists of normal subgroups with abelian factors ($A_3$ is cyclic of order $3$ and $S_3/A_3$ has order $2$). It is not a central series: $[A_3, S_3] = A_3$, which is not inside $1$. In $A_4$ the chain $1 < V_4 < A_4$ is likewise normal with abelian factors, and $[V_4, A_4] = V_4 \ne 1$. In both, the failure is at the bottom step: the first term above $1$ is not central.
+
+  This is the hypothesis of [[grp.nilpotent.central-series]] dropped: for these chains statement 1 fails, since $G_1 = A_3$ (or $V_4$) does not lie in $Z_1 = 1$. Series with abelian factors are the subject of [[grp.solvable.solvable-group]].
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 358
+  last: 362
+references:
+- grp.nilpotent.central-series
+- grp.solvable.solvable-group

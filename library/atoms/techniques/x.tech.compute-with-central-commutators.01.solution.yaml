@@ -1,0 +1,29 @@
+id: x.tech.compute-with-central-commutators.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A Heisenberg group, and powers and commutators of powers: every commutator is central, so the commutator is multiplicative and powers collect.
+
+  **Answer.** $[g^3, h^5] = (0, 0, 5)$, $g^4 = (1, 5, 0)$ and $(gh)^7 = (0, 0, 0)$, the identity.
+
+  Multiplying out with the product rule, the commutator $[x, y] = xyx^{-1}y^{-1}$ of $(a, b, z)$ and $(a', b', z')$ is $(0, 0, ab' - a'b)$, which commutes with every element; so $[g, h] = (0, 0, 2 \cdot 4 - 1 \cdot 3) = (0, 0, 5)$. Since $[g, h]$ commutes with $g$ and $h$, $[g^m, h^n] = [g, h]^{mn}$ ([[grp.solvable.central-commutator-powers]]), so $[g^3, h^5] = [g, h]^{15} = (0, 0, 75) = (0, 0, 5)$, as $75 = 10 \cdot 7 + 5$. By the power formula $(a, b, z)^n = (na, nb, nz + ab\, n(n-1)/2)$ of [[tech.compute-with-central-commutators.eg-heisenberg-exponent]], $g^4 = (8, 12, 20 + 6 \cdot 6) = (1, 5, 56) = (1, 5, 0)$. Finally $U_3(\mathbb{F}_7)$ has exponent $7$: by the same formula $x^7 = (7a, 7b, 7z + 21ab) = (0, 0, 0)$ for every $x = (a, b, z)$, as $7$ divides $21$. So $(gh)^7$ is the identity.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 273
+  last: 290
+solves: x.tech.compute-with-central-commutators.01
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.solvable.central-commutator-powers
+- grp.solvable.eg-commutators-in-heisenberg
+- tech.compute-with-central-commutators
+- tech.compute-with-central-commutators.eg-heisenberg-exponent
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[tech.compute-with-central-commutators.eg-heisenberg-exponent]]; [[grp.solvable.eg-commutators-in-heisenberg]];
+    Exercise 12.'

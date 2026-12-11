@@ -1,0 +1,25 @@
+id: x.grp.order.subgroup-lattice.11
+kind: problem
+cluster: order
+status: draft
+body: |-
+  **Exercise 11.** Here is a proof of a false claim. Exactly one step is wrong. Which one, and why?
+
+  *Claim.* For any subgroups $H$ and $K$ of a group $G$, the set product $HK$ is a subgroup, and so $H \vee K = HK$.
+
+  1. $e = ee \in HK$.
+  2. Let $x = hk$ and $y = h'k'$ be elements of $HK$, with $h, h' \in H$ and $k, k' \in K$. Then $xy = h k h' k'$.
+  3. The element $kh'$ lies in $KH$.
+  4. $KH = HK$, because both sets consist of all products of one element of $H$ and one element of $K$.
+  5. So $kh' = h'' k''$ for some $h'' \in H$, $k'' \in K$, and $xy = (h h'')(k'' k') \in HK$.
+  6. $x^{-1} = k^{-1} h^{-1} \in KH$, which equals $HK$ by the fact used in step 5.
+  7. So $HK$ is a subgroup; it contains $H$ and $K$ and lies in every subgroup that contains both, so it is $H \vee K$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 872
+  last: 895
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

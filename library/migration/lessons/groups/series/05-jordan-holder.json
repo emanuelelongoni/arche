@@ -1,0 +1,332 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.jordan-holder",
+    "title": "The Jordan–Hölder theorem",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.subnormal-subgroup",
+        "reason": "Series, subnormal series, their factors and their length (which counts repeated terms) are as defined there; the lemma on trivial factors and every count of factors in this lesson use those definitions."
+      },
+      {
+        "id": "grp.series.refinement",
+        "reason": "The theorem is stated with equivalence of series as defined there (same length, a bijection of factors up to isomorphism), and Proofs B and D build and compose such bijections; Proof A and Exercise 12 use refinements and proper refinements."
+      },
+      {
+        "id": "grp.series.composition-series",
+        "reason": "Every statement is about composition series; the remark there that a composition series has no repeated terms is used in Proof A and in the lemma on trivial factors."
+      },
+      {
+        "id": "grp.series.composition-iff-unrefinable",
+        "reason": "Proof A uses that a composition series has no proper subnormal refinement; Exercise 12 uses the converse for a series without repeated terms."
+      },
+      {
+        "id": "grp.series.composition-series-exists",
+        "reason": "Proof C needs a composition series of the finite group M ∩ N; the existence half of unique factorisation and the solutions of Exercises 4, 10, 11 and 15 use that finite groups have composition series."
+      },
+      {
+        "id": "grp.series.composition-series-of-cyclic-groups",
+        "reason": "The pair and Exercise 3 read off the series of C_12 and C_30; the example of standard groups and the false statement on orderings of factors use the series of C_n; Exercise 17 uses that C_n and C_p x C_(n/p) have the factors C_(p_1), ..., C_(p_k). The proof of unique factorisation writes out part 1 again rather than citing it, so that no count of prime factors is presupposed."
+      },
+      {
+        "id": "grp.series.schreier-refinement",
+        "reason": "Proof A starts from equivalent refinements of the two composition series."
+      },
+      {
+        "id": "grp.series.refine-to-composition-series",
+        "reason": "Proof A of additivity refines G > N > 1 to a composition series. No proof of the theorem itself uses it except through the refinement theorem in Proof A."
+      },
+      {
+        "id": "x.grp.series.composition-series.13",
+        "reason": "Proof B of the theorem uses part (b) to give M ∩ N a composition series. Proof D of the theorem and Proof B of additivity cut a composition series of G by a normal subgroup N, giving composition series of N and G/N in which each factor of the given series appears on exactly one side."
+      },
+      {
+        "id": "grp.series.splicing-series",
+        "reason": "Proof A of additivity splits a composition series through N into a series of G/N and a series of N; Proof A of the theorem on products splices a series of H under a series of G."
+      },
+      {
+        "id": "grp.series.series-on-subgroups-and-quotients",
+        "reason": "Exercise 8 restricts a composition series of M to the normal subgroup M ∩ N; Exercise 14 restricts and projects a normal series."
+      },
+      {
+        "id": "grp.series.order-from-factors",
+        "reason": "Unique factorisation, the false statements whose witnesses need a least order, and Exercises 4, 10, 11 and 15 use that the order of a finite group is the product of the orders of its composition factors."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "Composition factors are simple; the trivial group is not simple, so a factor of a composition series is never trivial."
+      },
+      {
+        "id": "grp.homs.maximal-normal-subgroup",
+        "reason": "The diamond lemma, Proofs B and C of the theorem and Exercise 2 use that a normal subgroup M is a maximal normal subgroup exactly when G/M is simple."
+      },
+      {
+        "id": "grp.homs.simple-abelian",
+        "reason": "The existence half of unique factorisation, the pair and Exercise 4 use that an abelian simple group has prime order."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof A of the diamond lemma gets G/M ≅ N/(M ∩ N) from G = MN."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Proof A of additivity identifies (G_i/N)/(G_(i+1)/N) with G_i/G_(i+1)."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of the diamond lemma and Proof A of the theorem on products find a quotient as the image of a homomorphism."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Proof B of the diamond lemma gets MN = G from MN/D = G/D."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The pair and Exercises 1, 3 and 4 use that a subgroup of index 2 is normal (in Exercise 4, for the steps Q > <J> > Z > 1)."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "The diamond lemma uses that MN and M ∩ N are normal when M and N are."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The theorem on products and Exercises 1, 13 and 16 are about direct products."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The proof of unique factorisation uses directly that C_n has exactly one subgroup of each order d dividing n, the set of solutions of x^d = e, and so builds a chain of subgroups from any ordering of the prime factors."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The least witnesses of three false statements, and Exercise 5, use the list of the groups of order at most 7."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "Used to show that A_5 is a least witness for two false statements, and in Exercise 4 to show that every composition factor of a group of order 48 has prime order."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The proof of unique factorisation finds the orders of the factors of a chain in C_n; the minimality arguments for the two false statements with witness A_5, the remark on Euclid's lemma, and Exercises 14 and 15 use that the order of a subgroup or quotient divides the order of the group."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Exercise 4 counts the invertible 2 x 2 matrices over F_3."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The example of the groups of order 8 uses the list of the five groups."
+      },
+      {
+        "id": "x.grp.series.composition-series.12",
+        "reason": "The example of the groups of order 8 uses that a group of order p^n has n composition factors, all C_p."
+      },
+      {
+        "id": "grp.series.abelian-composition-series",
+        "reason": "Exercise 13(b) uses that an infinite abelian group has no composition series."
+      },
+      {
+        "id": "grp.products.order-pq-inside-affine-group",
+        "reason": "Exercise 17 uses the non-abelian group of order pq when p divides q - 1."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Exercise 17 embeds G/C_G(M) in Aut(M)."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Exercise 17 deduces that G is abelian from a cyclic quotient by a central subgroup."
+      },
+      {
+        "id": "grp.zoo.cn-automorphisms",
+        "reason": "Exercise 17 uses that the automorphism group of a cyclic group of order m has order phi(m)."
+      },
+      {
+        "id": "grp.cosets.euler-phi",
+        "reason": "Exercise 17 uses Euler's function and phi(p^a) = p^(a-1)(p - 1)."
+      },
+      {
+        "id": "grp.products.crt-units",
+        "reason": "Exercise 17 uses that phi(mn) = phi(m) phi(n) for coprime m and n, to write phi(n) as a product over the prime powers dividing n."
+      },
+      {
+        "id": "grp.cosets.coprime-orders-meet-trivially",
+        "reason": "Exercise 17 shows that a product of commuting elements of coprime orders has order the product of the orders, using that the cyclic subgroups they generate meet trivially."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercise 17 finds an element of each prime order in an abelian group of squarefree order."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "The examples of S_5, A_5 and C_2 × A_5 use that A_5 is simple."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "The example of S_5 uses that its normal subgroups are 1, A_5 and S_5."
+      },
+      {
+        "id": "grp.linear.psl-simple",
+        "reason": "The remark on SL_2(F_5) in Exercise 5 uses that PSL_2(F_5), of order 60, is simple."
+      }
+    ],
+    "techniques": [
+      "tech.induct-along-a-series",
+      "tech.take-a-maximal-normal-subgroup",
+      "tech.slide-across-the-diamond",
+      "tech.induct-on-the-order",
+      "tech.restrict-and-project-a-series",
+      "tech.map-into-a-product-by-components",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.distinguish-by-an-invariant",
+      "tech.search-the-small-groups-first",
+      "tech.choose-an-extremal-object",
+      "tech.drop-a-hypothesis",
+      "tech.multiply-by-a-normal-subgroup"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.jordan-holder",
+        "rel": "uses",
+        "to": "grp.series.schreier-refinement",
+        "reason": "Proof A takes equivalent refinements of two composition series and notes that a composition series can gain only repeated terms."
+      },
+      {
+        "from": "grp.series.two-maximal-normal-subgroups",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "G = MN gives G/M ≅ N/(M ∩ N), and symmetrically G/N ≅ M/(M ∩ N)."
+      },
+      {
+        "from": "grp.series.jordan-holder",
+        "rel": "same-idea-as",
+        "to": "grp.free.reduced-words",
+        "reason": "Proof B joins two different first steps of composition series through M ∩ N and inducts on length; uniqueness of the reduced form of a word is proved by the same diamond argument with induction on length."
+      },
+      {
+        "from": "grp.series.arithmetic-from-jordan-holder",
+        "rel": "specialises",
+        "to": "grp.series.jordan-holder",
+        "reason": "Unique factorisation of n into primes is the theorem for the cyclic group C_n, whose composition series correspond to orderings of the prime factors of n."
+      },
+      {
+        "from": "grp.series.operator-jordan-holder",
+        "rel": "generalises",
+        "to": "grp.series.jordan-holder",
+        "reason": "Proofs A and B use only products, intersections and the second isomorphism theorem, so they go through for subgroups invariant under a set of operators; the theorem here is the case with no operators."
+      },
+      {
+        "from": "grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups",
+        "rel": "same-idea-as",
+        "to": "grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups",
+        "reason": "Both compare two series that differ at their first step (two maximal normal subgroups at the top, two minimal normal subgroups at the bottom) by passing through the intersection or the product of the two."
+      },
+      {
+        "from": "grp.series.length-additive",
+        "rel": "uses",
+        "to": "grp.series.refine-to-composition-series",
+        "reason": "Proof A refines G > N > 1 to a composition series and reads off the factors above and below N."
+      },
+      {
+        "from": "grp.linear.psl-simple",
+        "rel": "illuminates",
+        "to": "grp.series.composition-factors",
+        "reason": "Apart from two small exceptions, the composition factors of GL_n(F_q) are PSL_n(F_q) and cyclic groups of prime order; Exercise 4 is the case n = 2, q = 3, one of the exceptions."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/jordan_holder.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 12 changed units and units with an error or gap, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 127,
+      "last": 133,
+      "text": "# The Jordan–Hölder theorem\n\nThroughout, series are written downwards, $G = G_0 \\ge G_1 \\ge \\cdots \\ge G_n = 1$, as in [[grp.series.subnormal-subgroup]]. The *length* of a series is $n$, the number of steps, and it counts repeated terms: a repeated term gives a trivial factor. Where the number of non-trivial factors is meant, this lesson says so in those words. A composition series has no repeated terms ([[grp.series.composition-series]]), so for it the two numbers agree. $D_n$ is the dihedral group of order $2n$, generated by a rotation $r$ of order $n$ and a reflection $s$ with $s r s^{-1} = r^{-1}$. For a divisor $d$ of $n$, $U_d$ is the subgroup of order $d$ of $C_n$.\n\n## Two cases first"
+    },
+    {
+      "first": 162,
+      "last": 163,
+      "text": "## Statements"
+    },
+    {
+      "first": 214,
+      "last": 215,
+      "text": "## Proofs"
+    },
+    {
+      "first": 420,
+      "last": 421,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 514,
+      "last": 515,
+      "text": "## Exercises"
+    },
+    {
+      "first": 879,
+      "last": 951,
+      "text": "## Techniques in this lesson\n\n**[[tech.induct-along-a-series]]: induct on the length of a series, handling one factor at each step.** Used in Proofs B and D of the theorem (induction on the length of a composition series, removing the top factor), in Exercise 7, and in Exercise 17 (induction on the number of composition factors). Where else: [[grp.solvable.derived-series]], [[grp.nilpotent.central-series]].\n\n**[[tech.take-a-maximal-normal-subgroup]]: choose a maximal normal subgroup, so that the quotient is simple, and continue inside it.** The second term of a composition series is a maximal normal subgroup, and Proofs B, C and D and Exercises 7 and 9 start there. Where else: [[grp.series.composition-series-exists]], [[grp.homs.simple-group]].\n\n**[[tech.slide-across-the-diamond]]: pass between $H/(H \\cap N)$ and $HN/N$.** The diamond lemma is this move applied twice, once to each side; used in Proofs B and C and in Exercises 2 and 9. Where else: [[grp.homs.second-isomorphism]], [[grp.homs.butterfly]].\n\n**[[tech.induct-on-the-order]].** Proof C. Where else: [[grp.sylow.existence]], [[grp.series.composition-series-exists]].\n\n**[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup, or project it to a quotient.** Proof D of the theorem and Proof B of additivity (through [[x.grp.series.composition-series.13]]), Exercises 8 and 14. Where else: [[grp.solvable.closure-properties]], [[grp.series.series-on-subgroups-and-quotients]].\n\n**[[tech.map-into-a-product-by-components]]: a homomorphism into a product, one coordinate at a time.** Proof B of the diamond lemma and Exercise 16. Where else: the Chinese remainder theorem ([[grp.products.crt]]).\n\n**[[tech.assemble-from-normal-subgroup-and-quotient]].** Exercises 1 and 15, where the factors of $G$ are those of $N$ and of $G/N$. Where else: [[grp.solvable.closure-properties]].\n\n**[[tech.distinguish-by-an-invariant]].** Exercises 5 and 13; the witnesses to [[grp.series.false-same-composition-factors-implies-isomorphic]] and the example of the groups of order $8$. Where else: [[grp.classification.order-8]].\n\n**[[tech.search-the-small-groups-first]].** The least witnesses of the false statements; Exercises 11 and 17. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: form $KN$ with $N$ normal.** Exercise 15(a), where $KN/N$ is a subgroup of $G/N$ whose order divides both $|N|$ and $[G:N]$. Where else: [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]].\n\n**[[tech.choose-an-extremal-object]].** Exercise 16: a largest set of indices for which the map is onto. Where else: [[grp.abelian.finite-structure]].\n\n**[[tech.drop-a-hypothesis]].** Exercise 2(b) and the false statements on series of equal length and on unrefinable series, which drop one hypothesis of the theorem each. Where else: [[grp.series.false-unrefinable-series-is-a-composition-series]].\n\nTwo moves of this lesson have no entry in the registry, and a proposal is made in the writer's report: refining an arbitrary series against a composition series and noting that the composition series only gains repetitions (Proof A, Exercise 12, and [[grp.series.refine-to-composition-series]]), and the diamond of two maximal normal subgroups as a step of an induction (Proofs B and C, Exercises 7 and 9, and [[grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups]]).\n\nExercises 3, 4, 6, 10 and 12 use none of the registered techniques; each says what it does instead.\n\n## Connections\n\n- **What the theorem uses.** Proof A uses the Schreier refinement theorem ([[grp.series.schreier-refinement]]) and the fact that composition series cannot be refined ([[grp.series.composition-iff-unrefinable]]). Proofs B and C use the diamond lemma, which is the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applied to two maximal normal subgroups. Proof D uses the way one composition series is cut by a normal subgroup ([[x.grp.series.composition-series.13]]).\n- **What uses it.** The definition of composition factors and composition length ([[grp.series.composition-factors]]), additivity ([[grp.series.length-additive]]), the factors of products, the computations of the next lesson ([[grp.series.composition-factors-of-symmetric-groups]]), and every later uniqueness theorem of the cluster: chief series ([[grp.series.chief-jordan-holder]]) and groups with operators ([[grp.series.operator-jordan-holder]]), of which the uniqueness of the dimension of a vector space is a case ([[grp.series.dimension-from-jordan-holder]]).\n- **What it specialises to.** Unique factorisation of integers, for cyclic groups ([[grp.series.arithmetic-from-jordan-holder]]).\n- **What it is the same idea as.** Proof B is a diamond argument: two different first steps are rejoined one level down, and induction does the rest. The uniqueness of reduced words in a free group is proved the same way ([[grp.free.reduced-words]]), and so is the uniqueness of chief factors from two minimal normal subgroups ([[grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups]]).\n- **What it is easily confused with.** The composition factors do not determine the group ([[grp.series.false-same-composition-factors-implies-isomorphic]]), nor the order in which the factors may appear ([[grp.series.false-every-order-of-factors-occurs]]), nor the factors of arbitrary subgroups ([[grp.series.false-subgroup-factors-among-group-factors]]). Series that are not composition series need not be equivalent, even when they have equal length and no repeated terms, or cannot be refined. The theorem is about subnormal series; for chains of arbitrary subgroups the analogue fails ([[grp.series.false-maximal-chains-of-subgroups-have-equal-length]]).\n- **What generalises it.** The theorem for groups with operators ([[grp.series.operator-jordan-holder]]), and beyond group theory the theorem for modules of finite length and for modular lattices of finite length. No connection was looked for outside algebra.\n\n## Check record\n\n**Script.** `checks/jordan_holder.py` (plain Python, no libraries) builds the groups as permutation groups, finds normal subgroups as joins of normal closures of elements, and lists all composition series by descending through maximal normal subgroups; for each group whose composition factors it reports, it checks that every composition series gives the same multiset. Factors of prime order are identified by their order; the one factor of order $60$ that occurs is checked to be non-abelian and is labelled $A_5$. It asserts: every claim of the pair (the three series of $C_{12}$ with their orders and factors; the seven series of $D_4$, their second terms, the five third terms, and that $\\langle s \\rangle$ is one and is not normal); the diamond lemma on every pair of maximal normal subgroups of nine groups ($C_6$, $C_{12}$, $V_4$, $D_4$, $Q_8$, $S_4$, $A_4$, $S_3 \\times S_3$, $A_4 \\times C_2$), which earns the mark `script` only for the concrete claims, not for the lemma; the examples of standard groups ($C_n$ for $n \\le 12$, $D_n$ for $3 \\le n \\le 12$, $Q_8$, $S_3$, $A_4$, $S_4$, $S_5$, $C_2 \\times A_5$ with its two series and its centre), of the two diamonds, of $C_{60}$ (twelve series) and $A_5$, and of the five groups of order $8$ (pairwise non-isomorphic, all with factors $C_2, C_2, C_2$); the witnesses to all seven false statements; and the answers to Exercises 1, 2(b), 3, 4 (including the explicit series, the matrices $J$, $K$ and $JK$ with $J^2 = K^2 = -I$ and $KJ = -JK$, that exactly six matrices of $SL_2(\\mathbb{F}_3)$ square to $-I$, namely those of trace $0$, that only $\\pm I$ square to $I$, that $\\lbrace \\pm I, \\pm J, \\pm K, \\pm JK \\rbrace$ is closed and equals $Q$, and the identity $g^2 = (a + d) g - (ad - bc) I$ for all $81$ matrices over $\\mathbb{F}_3$), 5 (including, for $SL_2(\\mathbb{F}_5)$, its order, factors, centre $\\lbrace \\pm I \\rbrace$ and that only $\\pm I$ square to $I$; the $31$ elements of order $2$ of $C_2 \\times A_5$ and the $15$ of $A_5$; and the centres of $S_5$ and $C_2 \\times A_5$) and 11(b), 11(d). The unit [[grp.series.two-maximal-normal-subgroups]] is a general statement and is not marked `script`. Minimality: for the false statements on isomorphism, on the order of factors and on series of equal length, the script checks every group of order at most $7$ in the list $C_1, C_2, C_3, C_4, V_4, C_5, C_6, S_3, C_7$, which is complete by [[grp.classification.order-up-to-7]]; the script does not prove that the list is complete. For the two false statements with witness $A_5$, minimality is proved in the unit from [[grp.sylow.no-simple-below-60]]; the script also checks, on 226 groups of order less than $60$ that it builds (the cyclic groups $C_1$ to $C_{59}$, the dihedral groups $D_3$ to $D_{29}$, $S_4$, $SL_2(\\mathbb{F}_3)$, $Q_8$, $V_4$, $A_4$, the groups of maps $x \\mapsto ax + b$ of orders $20$, $42$, $21$, $39$, $55$ and $57$, and direct products of two or three small groups), that every composition factor has prime order, which with Lagrange's theorem gives both claims for those groups. That search is not exhaustive. For the false statement on groups with factors $C_2$, minimality is by the proof in the unit. The example of $\\mathbb{Z}$ is not checked by script. The script also checks instances only, which do not earn the mark `script` on their own: Exercise 10 for six groups, Exercise 15 for $S_3$, $A_4$ and $D_{15}$, Exercise 16 for $V_4$, $S_3 \\times S_3$, $C_6$, $C_{12}$ and $D_4$, and in Exercise 17 the list of $n < 60$, the equivalence of the two forms of the condition for $n < 200$, the non-abelian groups for $n = 6, 10, 14, 21, 30, 39, 42$, and, for every $n$ in $4, 8, 9, 12, 16, 18, 20, 24, 27, 28, 36$ and every prime $p$ with $p^2$ dividing $n$, that $C_n$ and $C_p \\times C_{n/p}$ have the same factors and that every element of the second has order dividing $n/p$. Exercise 10 is marked `script` because its values for $A_5$ and $S_5$ are asserted; Exercises 15, 16 and 17 are not marked `script`, as their concrete claims are only instances of what is proved.\n\n**Attack.**\n\n*Round 1 (attack of the whole lesson), 5 December 2026.* The attacker read every unit and re-derived the four proofs of the theorem (Proof A with no induction; Proof B by strong induction on the length, each use of the hypothesis on something shorter; Proof C on $|G|$; Proof D on $n$), the counting of repeated terms (the lemma, $(S^\\ast)^\\circ = S$, the paragraph on how factors are counted, Exercise 12), and the computations ($D_4$ with seven series; the normal subgroups and two series of $C_2 \\times A_5$; $S_5$; $GL_2(\\mathbb{F}_3)$ and the element orders of $SL_2(\\mathbb{F}_3)$; Exercise 3; the twelve series of $C_{60}$; the list of $n < 60$ with $\\gcd(n, \\varphi(n)) = 1$; the least witnesses of orders $8$, $6$, $4$, $8$), and found them correct. Every unit is marked `attacked`. Thirteen objections, all resolved:\n\n1. [[x.grp.series.jordan-holder.17]], error. In the step on a repeated prime, \"$C_p \\times C_p \\times C_m$ has no element of order $p^2$\" is false when $p^4$ divides $n$ (for $n = 16$, $C_2 \\times C_2 \\times C_4$ has elements of order $4$). *Fixed:* the step now compares $C_n$ with $C_p \\times C_{n/p}$, in which every element has order dividing $n/p$ because $p$ divides $n/p$. The script asserts the new comparison for eleven values of $n$, $16$ among them.\n2. [[x.grp.series.jordan-holder.07]], gap. No line proved the base case $n = 0$, which line (h) needs when $n = 1$. *Fixed:* line (d) now settles $n = 0$; the number of lines and the answer are unchanged.\n3. [[grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients]], unclear. The comparison said Proof B is the one that generalises to $k$ maximal normal subgroups, but Exercise 16 shows surjectivity by Proof A's maximality argument. *Fixed:* the comparison now says that Exercise 16 combines Proof B's map with Proof A's argument, and that Proof B's step through simplicity does not extend directly. (Superseded in round 2, entry 1.)\n4. [[x.grp.series.jordan-holder.04]], gap. That the eight elements of $SL_2(\\mathbb{F}_3)$ of order $1$, $2$ or $4$ form a subgroup isomorphic to $Q_8$ was stated without reason. *Fixed:* the solution finds these elements by the Cayley–Hamilton theorem ($\\pm I$ and the six matrices of trace $0$), names them as $\\pm I, \\pm J, \\pm K, \\pm JK$, and checks closure and the relations of $Q_8$. The script asserts each new concrete claim.\n5. [[grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group]], unclear. The letter $e$ stood both for a divisor and for the identity. *Fixed:* the divisor is now $c$.\n6. [[x.grp.series.jordan-holder.13]], nit. \"$C_n^a \\cong C_n^b$ forces $a = b$\" fails for $n = 1$. *Fixed:* \"for $n \\ge 2$\".\n7. [[x.grp.series.jordan-holder.07]], nit. The reason against line (g) used orders, meaningless for infinite $G$. *Fixed:* the order clause is gone; the reason is that $M/D$ is a proper non-trivial normal subgroup of $G/D$.\n8. [[x.grp.series.jordan-holder.05]], nit. The remark on $SL_2(\\mathbb{F}_5)$ used that $PSL_2(\\mathbb{F}_5)$ is simple without citing it. *Fixed:* it cites [[grp.linear.psl-simple]], now in the front matter's `assumes`.\n9. [[grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term]], nit. The id says \"first term\" and the title \"second term\"; the Uses line, and that of [[grp.series.length-additive.proof-cut-a-composition-series-by-n]], omitted the lemma on trivial factors, whose part 1 both proofs use. *Fixed:* the id is kept; the title and the idea now speak of the first term of $T$ below $G$, $N = H_1$; both Uses lines cite [[grp.series.equivalence-ignores-trivial-factors]].\n10. [[grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups]], nit. The Uses line omitted [[grp.series.refinement]], whose definition of equivalence the proof uses with its transitivity. *Fixed:* added.\n11. Techniques section, nit. [[tech.take-a-maximal-normal-subgroup]] was said to be used in Exercise 9, whose Techniques line did not list it. *Fixed:* Exercise 9 now lists it ([[x.grp.series.jordan-holder.09]]).\n12. Comparison of the four proofs (in [[grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term]]), nit. \"Proof A is the proof that works for groups with operators\" read as the only one. *Fixed:* \"a proof\".\n13. [[grp.series.false-every-order-of-factors-occurs]], nit. The title was ambiguous. *Fixed:* it now says that every ordering of the composition factors is the sequence of factors of some composition series.\n\n*Round 2 (second attack: changed units and units with an error or gap), 5 December 2026.* The attacker examined twelve units: [[x.grp.series.jordan-holder.17]], [[x.grp.series.jordan-holder.07]], [[x.grp.series.jordan-holder.04]], [[x.grp.series.jordan-holder.05]], [[x.grp.series.jordan-holder.09]], [[x.grp.series.jordan-holder.13]], [[grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients]] with its comparison paragraph, [[grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group]], [[grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term]] with the comparison of the four proofs, [[grp.series.length-additive.proof-cut-a-composition-series-by-n]], [[grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups]] and [[grp.series.false-every-order-of-factors-occurs]]; also the `assumes` list and the round-1 entries on these units. The attacker found round-1 fixes 1, 2, 4 to 7 and 9 to 13 right, and recomputed the list of $n < 60$ with $\\gcd(n, \\varphi(n)) = 1$, the element orders, trace-$0$ matrices and series of $SL_2(\\mathbb{F}_3)$, the single element of order $2$ of $SL_2(\\mathbb{F}_5)$ against the $31$ of $C_2 \\times A_5$, the answer to Exercise 7, Proofs B and D, Proof B of additivity, Exercises 9 and 13, unique factorisation, the remark on Euclid's lemma and the minimality argument, and found them sound. Nine objections, all resolved:\n\n1. [[grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients]], comparison paragraph, unclear. The round-1 fix went too far: Proof B's key step does extend to more quotients, one at a time (the image of $D_J$ in the simple group $G/M_i$ is $1$ or $G/M_i$); what fails for three or more is that $D_J \\le M_i$ becomes possible, as in $V_4$. \"Neither proof alone handles more than two\" and \"combines the two\" were doubtful, and \"Proof B never mentions $MN$ until the end\" conflicted with its key step, which uses $MN/N$. *Fixed:* the paragraph now says that both arguments extend one quotient at a time (Proof A: $D_J M_i$ is $M_i$ or $G$; Proof B: $D_J M_i/M_i$ is $1$ or $G/M_i$), that what does not extend is the exclusion of the first case, which $M_1 \\ne M_2$ gives for two but $V_4$ defeats for three, and that this is why Exercise 16 chooses $J$. The sentence on $MN$ now names the key step through $MN/N$.\n2. [[x.grp.series.jordan-holder.17]], gap. The converse used, without citation, that $|\\operatorname{Aut}(C_m)| = \\varphi(m)$ with $\\varphi(m) = \\prod (p - 1)$ for squarefree $m$, and that a product of commuting elements of coprime orders has order the product. *Fixed:* the first is cited from [[grp.zoo.cn-automorphisms]], and the product formula for $\\varphi$ from [[grp.products.crt-units]] and [[grp.cosets.euler-phi]]; the second is proved in the solution from `grp.cosets.coprime-orders-meet-trivially`. All four are in `assumes`.\n3. [[x.grp.series.jordan-holder.17]], unclear. \"$\\varphi(n) = \\prod (p_i - 1)$ for squarefree $n$\" defined $\\varphi$ only for squarefree $n$ while the equivalence was claimed for all $n$; and \"if $p_1 = p_2 = p$\" should say that two of the primes are equal. *Fixed:* $\\varphi$ is Euler's function; the solution now shows that $p^2 \\mid n$ implies $p \\mid \\varphi(n)$, so the gcd condition forces $n$ squarefree, where $\\varphi(n) = \\prod (p_i - 1)$. The other wording is changed as asked.\n4. [[x.grp.series.jordan-holder.04]], nit. The Cayley–Hamilton identity was used without reason; the reason for [[grp.cosets.index-two-normal]] in `assumes` omitted Exercise 4; and a composition series has many correct answers under `marking=rule`. *Fixed:* the solution verifies $g^2 = (a + d) g - (ad - bc) I$ by multiplying out, and the script asserts it for every matrix over $\\mathbb{F}_3$; the reason now names Exercise 4; the exercise says that only the order, the factors and the length are marked.\n5. [[x.grp.series.jordan-holder.05]], nit. Part (c) asked for a proof under `marking=rule`; the remark separated $SL_2(\\mathbb{F}_5)$ from $C_2 \\times A_5$ but not from $S_5$; the claim on transpositions and the single element of order $2$ of $SL_2(\\mathbb{F}_5)$ lacked reasons. *Fixed:* the exercise says that only the lists and the two groups are marked; the remark separates $SL_2(\\mathbb{F}_5)$ from $S_5$ by the centre; the solution gives the conjugation $\\sigma (i\\,k) \\sigma^{-1} = (j\\,\\sigma(k))$ and derives $g^2 = I \\Rightarrow g = \\pm I$ from the Cayley–Hamilton identity; the script asserts the centres, the $31$ and $15$ elements of order $2$, and that only $\\pm I$ square to $I$ in $SL_2(\\mathbb{F}_5)$.\n6. [[grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term]], nit. The Uses line listed [[grp.homs.maximal-normal-subgroup]], which the proof does not need, and omitted [[grp.series.refinement]]. *Fixed:* swapped, with a note that $G/N$ is simple because $T$ is a composition series; the reasons for both in `assumes` are updated (Proofs B and C, not D, for maximal normal subgroups).\n7. Comparison of the four proofs, unclear. Proof D does not use \"one row of the grid of Proof A\": the terms $N \\cap G_i$ are not terms of the grid of $S$ against $T$ unless $H_2 = 1$. And Proof A was credited with a claim about arbitrary subnormal series, though it treats only two composition series. *Fixed:* Proof D is now said to use the grid of $S$ against $G > N > 1$; the paragraph on Proof A says that the stronger claim is the refinement theorem, applied to an arbitrary series and a composition series, together with Proof A's count.\n8. `assumes`, for [[grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group]], nit. The reasons for [[grp.series.composition-series-of-cyclic-groups]] and [[grp.foundations.subgroups-of-cyclic]] did not match the proof, which re-derives part 1 and cites the second directly. *Fixed:* both reasons are reworded; the first now names the pair, Exercises 3 and 17, the example of standard groups and the false statement on orderings, and says that the proof of unique factorisation writes part 1 out again.\n9. Round-1 entry 1 of this record, nit. $C_4 \\times C_4$ is not of the form $C_p \\times C_p \\times C_m$. *Fixed:* dropped from that entry."
+    }
+  ],
+  "units": [
+    "grp.series.pair-c12-and-d4",
+    "grp.series.equivalence-ignores-trivial-factors",
+    "grp.series.two-maximal-normal-subgroups",
+    "grp.series.jordan-holder",
+    "grp.series.composition-factors",
+    "grp.series.length-additive",
+    "grp.series.composition-factors-of-products",
+    "grp.series.arithmetic-from-jordan-holder",
+    "grp.series.equivalence-ignores-trivial-factors.proof-isomorphisms-preserve-triviality",
+    "grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger",
+    "grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients",
+    "grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series",
+    "grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups",
+    "grp.series.jordan-holder.proof-induction-on-the-order",
+    "grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term",
+    "grp.series.length-additive.proof-composition-series-through-n",
+    "grp.series.length-additive.proof-cut-a-composition-series-by-n",
+    "grp.series.composition-factors-of-products.proof-product-of-two-series",
+    "grp.series.composition-factors-of-products.proof-series-through-a-direct-factor",
+    "grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group",
+    "grp.series.eg-composition-factors-of-standard-groups",
+    "grp.series.eg-diamonds-in-d4-and-c6",
+    "grp.series.eg-c60-and-a5",
+    "grp.series.eg-groups-of-order-8",
+    "grp.series.eg-integers-no-composition-series",
+    "grp.series.false-same-composition-factors-implies-isomorphic",
+    "grp.series.false-every-order-of-factors-occurs",
+    "grp.series.false-subgroup-factors-among-group-factors",
+    "grp.series.false-composition-length-monotone",
+    "grp.series.false-all-factors-c2-implies-abelian",
+    "grp.series.false-same-length-series-are-equivalent",
+    "grp.series.false-unrefinable-series-are-equivalent",
+    "x.grp.series.jordan-holder.01",
+    "x.grp.series.jordan-holder.02",
+    "x.grp.series.jordan-holder.03",
+    "x.grp.series.jordan-holder.04",
+    "x.grp.series.jordan-holder.05",
+    "x.grp.series.jordan-holder.06",
+    "x.grp.series.jordan-holder.07",
+    "x.grp.series.jordan-holder.08",
+    "x.grp.series.jordan-holder.09",
+    "x.grp.series.jordan-holder.10",
+    "x.grp.series.jordan-holder.11",
+    "x.grp.series.jordan-holder.12",
+    "x.grp.series.jordan-holder.13",
+    "x.grp.series.jordan-holder.14",
+    "x.grp.series.jordan-holder.15",
+    "x.grp.series.jordan-holder.16",
+    "x.grp.series.jordan-holder.17"
+  ]
+}

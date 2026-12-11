@@ -1,0 +1,17 @@
+id: grp.products.eg-holomorph-is-everything
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (when the holomorph is the whole symmetric group).** Inside $\mathrm{Sym}(G)$ the holomorph is all of $\mathrm{Sym}(G)$ exactly when $G$ is trivial, $C_2$, $C_3$ or $V_4$.
+
+  For these four groups $|G| \cdot |\operatorname{Aut}(G)|$ is $1 \cdot 1$, $2 \cdot 1$, $3 \cdot 2$ and $4 \cdot 6$, which is $|G|!$ in each case, so the subgroup $L\operatorname{Aut}(G)$ of $\mathrm{Sym}(G)$ is everything. In particular $\operatorname{Hol}(V_4) \cong S_4$, as in Case 2 of the pair. This is the decomposition $S_4 = V \rtimes S_3$ of [[grp.products.sn-as-semidirect]] seen from $V$: the normal four-group acts regularly on the four points, so it plays the part of $L$, and the stabiliser of a point plays the part of $\operatorname{Aut}(V)$.
+
+  Conversely, suppose the holomorph is all of $\mathrm{Sym}(G)$. By part 3 of [[grp.products.holomorph-as-normaliser]], every permutation of $G$ that fixes $e$ is then an automorphism. Suppose $G$ has at least five elements (it may be infinite). Choose $a \ne e$, then $b \notin \lbrace e, a, a^{-1} \rbrace$, then $d \notin \lbrace e, a, b, ab \rbrace$. The product $ab$ is different from $e$, $a$ and $b$. The permutation that exchanges $ab$ and $d$ and fixes every other element fixes $e$, $a$ and $b$ but moves $ab$, so it is not a homomorphism. Hence $|G| \le 4$. Among the groups of order at most $4$ only $C_4$ remains, and $\operatorname{Hol}(C_4) = D_4$ has $8 < 24$ elements: the permutation of $\mathbb{Z}/4$ exchanging $1$ and $2$ fixes $0$ but carries an element of order $4$ to one of order $2$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 617
+  last: 623
+references:
+- grp.products.holomorph-as-normaliser
+- grp.products.sn-as-semidirect

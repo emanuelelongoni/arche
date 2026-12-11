@@ -1,0 +1,24 @@
+id: x.grp.products.homs-and-automorphisms-of-products.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** False.
+
+  Take $G = H = C_2$. $\operatorname{Aut}(C_2)$ is trivial, hence abelian, but $\operatorname{Aut}(C_2 \times C_2) \cong S_3$ ([[grp.products.eg-aut-of-klein]]) is not abelian. The statement is true when $G$ and $H$ are finite of coprime orders, since then $\operatorname{Aut}(G \times H) \cong \operatorname{Aut}(G) \times \operatorname{Aut}(H)$ (part 3 of [[grp.products.aut-of-product-factorwise]]), a product of abelian groups.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 701
+  last: 716
+solves: x.grp.products.homs-and-automorphisms-of-products.07
+techniques: []
+references:
+- grp.homs.false-aut-of-abelian-is-abelian
+- grp.homs.false-aut-of-product
+- grp.products.aut-of-product-factorwise
+- grp.products.eg-aut-of-klein
+annotations:
+  technique_note:
+  - None from the registry; the smallest case is a witness.
+  related_uses:
+  - '[[grp.homs.false-aut-of-product]]; [[grp.homs.false-aut-of-abelian-is-abelian]].'

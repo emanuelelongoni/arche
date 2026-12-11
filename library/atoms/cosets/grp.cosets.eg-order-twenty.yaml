@@ -1,0 +1,17 @@
+id: grp.cosets.eg-order-twenty
+kind: example
+cluster: cosets
+status: draft
+body: '**Example (a group of order $20$ has at most one subgroup of order $5$).** Let $G$ have order $20$
+  and let $P$ and $Q$ be subgroups of order $5$ with $P \ne Q$. Their intersection is a subgroup of $P$,
+  so its order divides $5$ ([[grp.cosets.lagrange]]); it is not $5$, since then $P \cap Q = P$ would give
+  $P \subseteq Q$ and so $P = Q$, the two having the same order. So $P \cap Q = \lbrace e \rbrace$ and
+  $|PQ| = 25$ by the product formula. But $PQ$ is a subset of $G$, which has $20$ elements. So $P = Q$.
+  Nothing here says that such a subgroup exists; that needs Cauchy''s theorem ([[grp.actions.cauchy]]).'
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 345
+  last: 347
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange

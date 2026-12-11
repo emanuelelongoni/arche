@@ -1,0 +1,32 @@
+id: x.grp.products.internal-direct-product.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Let $|G| = 4$. By Lagrange's theorem the order of each element divides $4$. If some element has order $4$, it generates $G$ and $G \cong C_4$. Otherwise every element other than $e$ has order $2$, so $x^2 = e$ for all $x$, and $G$ is abelian ([[grp.foundations.exponent-two-abelian]]). Choose distinct non-identity elements $a$ and $b$, and let $H = \langle a \rangle = \lbrace e, a \rbrace$ and $K = \langle b \rangle = \lbrace e, b \rbrace$. They are normal, as $G$ is abelian, and $H \cap K = \lbrace e \rbrace$ as $a \ne b$. By the product formula $|HK| = 4$, so $HK = G$. So $G$ is the internal direct product of $H$ and $K$, and $G \cong C_2 \times C_2$ by [[grp.products.internal-direct-product]].
+
+  (b) Let $H \ne K$ have order $p$. $H \cap K$ is a subgroup of $H$, so its order is $1$ or $p$; it is not $p$, since then $H = H \cap K = K$. So $H \cap K = \lbrace e \rbrace$, $|HK| = p^2$ and $HK = G$. $H$ and $K$ are normal, as $G$ is abelian. So $G \cong H \times K$, and each factor is cyclic of order $p$ ([[grp.cosets.prime-order-cyclic]]). $\blacksquare$
+
+  The two hypotheses of (b) cost nothing: every group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), and if it is not cyclic, each of its $p^2 - 1$ non-identity elements has order $p$, so it has $(p^2 - 1)/(p - 1) = p + 1 \ge 3$ subgroups of order $p$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 723
+  last: 740
+solves: x.grp.products.internal-direct-product.11
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.prime-order-cyclic
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared-classification
+- grp.products.internal-direct-product
+- grp.zoo.v4
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same count settles groups of order $p^2$ in [[grp.pgroups.order-p-squared-classification]], and
+    $C_2 \times C_2$ is the data sheet [[grp.zoo.v4]].

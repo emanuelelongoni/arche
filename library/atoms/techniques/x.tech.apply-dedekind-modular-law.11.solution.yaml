@@ -1,0 +1,35 @@
+id: x.tech.apply-dedekind-modular-law.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The setting is that of Problem 2, so the move is available: it gives $L \cdot x = (K \cap L) \cdot x$, and the translates of this set by elements of $K$ are then images of left cosets of $K \cap L$, which are equal or disjoint. A direct argument with stabilisers also works, and it uses $K$ only to cover $X$. The two routes are about equally long; both are given, and either is a full solution.
+
+  *They cover $X$.* Each $y \in X$ is $k \cdot x$ for some $k \in K$, since $K$ is transitive, and $k \cdot x \in k \cdot (L \cdot x)$.
+
+  *Equal or disjoint.* First, for $g \in G$: if $g \cdot (L \cdot x)$ meets $L \cdot x$, then $(gl) \cdot x = l' \cdot x$ for some $l, l' \in L$, so $l'^{-1} g l \in G_x \subseteq L$, so $g \in L$ and $g \cdot (L \cdot x) = (gL) \cdot x = L \cdot x$. Now if $k \cdot (L \cdot x)$ meets $k' \cdot (L \cdot x)$ with $k, k' \in K$, then $(k'^{-1}k) \cdot (L \cdot x)$ meets $L \cdot x$, so by the first step with $g = k'^{-1} k$ it equals $L \cdot x$; applying $k'$ gives $k \cdot (L \cdot x) = k' \cdot (L \cdot x)$.
+
+  *A second route to equal or disjoint.* Since $G = K G_x$ and $L$ contains the factor $G_x$, the move gives $L = (K \cap L) G_x$, so $L \cdot x = (K \cap L) \cdot x$ (Problem 2), and $k \cdot (L \cdot x) = (k(K \cap L)) \cdot x$ for $k \in K$. Write $J = K \cap L$. The stabiliser $K_x = K \cap G_x$ lies in $J$, because $G_x \le L$. Suppose $(kj) \cdot x = (k'j') \cdot x$ with $k, k' \in K$ and $j, j' \in J$. Then $j'^{-1} k'^{-1} k j \in K_x \subseteq J$, so $k'^{-1} k \in J$ and $kJ = k'J$, which gives $k \cdot (L \cdot x) = k' \cdot (L \cdot x)$. So if two of the sets meet, they are equal. This route needs $K_x \le K \cap L$; the first does not use $K$ for this part at all.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 444
+  last: 463
+solves: x.tech.apply-dedekind-modular-law.11
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from
+    the registry: it turns an equality of points into membership of the stabiliser, $l''^{-1} g l \in
+    G_x$, as one turns an equality of cosets into membership of a subgroup.'
+references:
+- grp.permutations.block
+- grp.permutations.primitive-iff-stabiliser-maximal
+- tech.apply-dedekind-modular-law
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from the registry:
+    it turns an equality of points into membership of the stabiliser, $l''^{-1} g l \in G_x$, as one turns
+    an equality of cosets into membership of a subgroup.'
+  related_uses:
+  - '[[grp.permutations.primitive-iff-stabiliser-maximal]]; [[grp.permutations.block]]; [[tech.turn-coset-equality-into-membership]],
+    the same step for cosets.'

@@ -1,0 +1,18 @@
+id: grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series.comparison
+kind: comparison
+cluster: solvable
+status: draft
+body: |-
+  **Comparing the two proofs.** They rest on different ideas. Proof A uses one canonical series and two properties of the commutator: it lies in every subgroup containing its entries, and homomorphisms carry it to the commutator of the images. Proof B uses an arbitrary abelian series and only the isomorphism theorems; it never mentions a commutator, except through (F2) when the derived lengths are wanted.
+
+  - Proof A gives the bounds on derived length at once, and it shows more: $H^{(i)} \le G^{(i)}$ and $f(G^{(i)}) = f(G)^{(i)}$ for every $i$, not only at the end of the series. It is the proof that the false statement on infinite products and Exercise 13 lean on.
+  - Proof B shows what kind of property solvability is: any class of groups defined by "has a series whose factors lie in $\mathcal{X}$", where $\mathcal{X}$ is closed under subgroups and quotients, is closed under subgroups and quotients by parts 1 and 2, and any such class is closed under extensions by part 3. With $\mathcal{X}$ the finite groups, or the groups of prime-power order for various primes, or the cyclic groups (polycyclic groups), the same proof applies word for word. Proof A has no such reach: it depends on the commutator.
+  - Part 3 of Proof B shows where normality of $N$ is needed: to have a quotient whose series can be lifted. It also explains the false statements below: the property "abelian" is defined by a series of length $1$, and splicing two such series gives length $2$, not $1$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 198
+  last: 231
+source_proof_group:
+- grp.solvable.closure-properties.proof-derived-series-functorial
+- grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series
+references: []

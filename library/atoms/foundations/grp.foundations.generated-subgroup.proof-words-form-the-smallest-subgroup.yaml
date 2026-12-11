@@ -1,0 +1,60 @@
+id: grp.foundations.generated-subgroup.proof-words-form-the-smallest-subgroup
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the theorem on generated subgroups: the words form the smallest subgroup.**
+
+  *Idea.* The set $W(S)$ of values of words is a subgroup containing $S$, and every subgroup containing $S$ contains every word. So $W(S)$ is one of the subgroups being intersected and lies in all of them; it is therefore their intersection.
+
+  *Step 1: $W(S)$ is a subgroup of $G$ that contains $S$.* It is not empty, since the empty word has value $e$. It contains each $x \in S$, the value of the one-letter word $x^{1}$. It is closed under products: if $u$ and $v$ are values of words, then $uv$ is the value of their concatenation. It is closed under inverses. For the empty word ($n = 0$) the value is $e$, and $e^{-1} = e$ is again the value of the empty word. For $n \ge 1$, by [[grp.foundations.inverse-of-product]], applied $n - 1$ times,
+
+  $$\big( x_1^{\varepsilon_1} x_2^{\varepsilon_2} \cdots x_n^{\varepsilon_n} \big)^{-1} = \big(x_n^{\varepsilon_n}\big)^{-1} \cdots \big(x_1^{\varepsilon_1}\big)^{-1} = x_n^{-\varepsilon_n} \cdots x_1^{-\varepsilon_1},$$
+
+  where $(x^{1})^{-1} = x^{-1}$ and $(x^{-1})^{-1} = x$. The right-hand side is the value of the word with the letters in reverse order and every sign changed. By the subgroup test ([[grp.foundations.subgroup-tests]]), $W(S) \le G$.
+
+  *Step 2: every subgroup $H$ with $S \subseteq H$ contains $W(S)$.* We show by induction on $n$ that the value of every word of length $n$ lies in $H$. For $n = 0$ the value is $e$, which lies in $H$. Suppose it holds for $n$, and take a word of length $n + 1$; its value is $w\, x^{\varepsilon}$ with $w$ the value of a word of length $n$, $x \in S$ and $\varepsilon = \pm 1$. By the induction hypothesis $w \in H$. Since $x \in S \subseteq H$ and $H$ is closed under inverses, $x^{\varepsilon} \in H$. Since $H$ is closed under products, $w\, x^{\varepsilon} \in H$.
+
+  *Step 3: parts 1 and 2.* Let $I$ be the intersection of all subgroups of $G$ containing $S$. By Step 1, $W(S)$ is one of these subgroups, so $I \subseteq W(S)$. By Step 2, $W(S)$ lies in each of them, so $W(S) \subseteq I$. Hence $I = W(S)$. So $I$ is a subgroup (Step 1), it contains $S$ (Step 1), and it lies in every subgroup containing $S$ (by its definition as an intersection). This is part 1, and $I = W(S)$ is part 2.
+
+  *Step 4: part 3.* For $x \in S$ and $k \in \mathbb{Z}$ the power $x^k$ is the value of a word: $k$ letters $x^{1}$ if $k > 0$, the empty word if $k = 0$, and $-k$ letters $x^{-1}$ if $k < 0$ ([[grp.foundations.laws-of-exponents]]). So a product $x_1^{k_1} \cdots x_n^{k_n}$ is the value of the concatenation of these words and lies in $W(S)$. Conversely, the value of a word $x_1^{\varepsilon_1} \cdots x_n^{\varepsilon_n}$ is such a product, with $k_i = \varepsilon_i$.
+
+  *Step 5: part 4.* The only word in the empty set is the empty word, so $\langle \varnothing \rangle = W(\varnothing) = \lbrace e \rbrace$. A word in $\lbrace a \rbrace$ has value $a^{\varepsilon_1} a^{\varepsilon_2} \cdots a^{\varepsilon_n} = a^{\varepsilon_1 + \dots + \varepsilon_n}$ by the laws of exponents, a power of $a$; and every power $a^k$ is such a value, with $|k|$ letters all of sign equal to the sign of $k$. So $\langle a \rangle = W(\lbrace a \rbrace) = \lbrace a^k : k \in \mathbb{Z} \rbrace$. $\blacksquare$
+
+
+  *Remark.* Step 3 shows that the intersection is a subgroup without quoting [[grp.foundations.intersection-of-subgroups]], since it equals $W(S)$. That theorem gives the same conclusion directly. The same argument (an intersection of objects of the kind in question is again one) makes the description from above work at once for other kinds of object, such as the smallest normal subgroup containing a set, whose description from inside (by products of conjugates of its elements and their inverses, [[grp.cosets.normal-closure]]) takes more work and is not given in this lesson. Building $\langle S \rangle$ in stages, by adding at each stage all products and inverses of what is already there, is the same idea as the words, organised by the number of stages instead of by length; this library does not count it as a second proof.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 212
+  last: 235
+cited_uses:
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.word-in-a-set
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.generated-subgroup
+references:
+- grp.cosets.normal-closure
+- grp.foundations.generalised-associativity
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.inverse-of-product
+- grp.foundations.laws-of-exponents
+- grp.foundations.subgroup-tests
+- grp.foundations.word-in-a-set
+annotations:
+  uses_note:
+  - '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct; Step 2 is an induction on the length of a word.

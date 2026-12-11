@@ -1,0 +1,327 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.linear.borel-and-bruhat",
+    "title": "Triangular matrices, flags and the Bruhat decomposition",
+    "cluster": "grp.linear",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.linear.triangular-and-diagonal-groups",
+        "reason": "B_n(F), U_n(F) and T_n(F) are defined there and shown to be subgroups; every statement of this lesson is about them."
+      },
+      {
+        "id": "grp.linear.unitriangular-normal-in-triangular",
+        "reason": "Statement 2 of the theorem on the Borel subgroup quotes from it that U is normal in B and that B is the semidirect product of U by T."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Proof A of the flag count divides the order of GL_n(F_q) by the order of B; the examples and Exercises 3, 4, 13 and 15 use the orders 6, 48, 168, 11232 and 20160."
+      },
+      {
+        "id": "grp.linear.regular-action-on-bases",
+        "reason": "The proof that GL_n(F) is transitive on complete flags takes the matrix whose columns are a basis adapted to a flag; the proof by relative position does the same for a basis adapted to two flags."
+      },
+      {
+        "id": "grp.linear.transvection",
+        "reason": "The elementary transvections E_ij(c) and what they do to rows and columns are the moves of the reduction algorithm and of the proof of the multiplication rule."
+      },
+      {
+        "id": "grp.linear.stabilisers-on-the-line",
+        "reason": "Proof B of the decomposition of GL_2(F) uses that B_2(F) is the stabiliser of the point infinity of the projective line; restated there."
+      },
+      {
+        "id": "grp.linear.point-stabiliser-structure",
+        "reason": "The example on the four subgroups above B and the false statement on maximality identify one of the groups P_J with the stabiliser of the point <e_1>."
+      },
+      {
+        "id": "grp.linear.sl-perfect",
+        "reason": "Exercise 18 uses that SL_2(F_4) is perfect."
+      },
+      {
+        "id": "grp.linear.triangular-group-solvable",
+        "reason": "Exercise 18 uses that B_n(F) is solvable."
+      },
+      {
+        "id": "grp.linear.order-of-sl",
+        "reason": "Exercise 20 compares the sizes of the two double cosets in SL_2(F_q) with the order of the group."
+      },
+      {
+        "id": "grp.linear.psl2-two-transitive",
+        "reason": "Exercise 20(c) uses that SL_2(F) is transitive on the points of the projective line."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "Exercise 18 uses that S_4 is solvable."
+      },
+      {
+        "id": "grp.linear.eg-lines-over-f2-and-f3",
+        "reason": "Exercise 18 uses that PGL_2(F_3) acts on the four points of the projective line as S_4."
+      },
+      {
+        "id": "grp.cosets.double-coset",
+        "reason": "The definition of a double coset and the fact that double cosets partition the group are restated at the top and used in every theorem from the Bruhat decomposition on."
+      },
+      {
+        "id": "grp.cosets.double-coset-size",
+        "reason": "Proof A of the size of a cell is the formula for the size of a double coset, applied to B and its conjugate by a permutation matrix."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Exercise 16 counts the products of a lower triangular and an upper triangular matrix with it."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The theorems on the monomial group and on self-normalising subgroups are statements about normalisers."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "The monomial group is recognised as the semidirect product of T by the permutation matrices."
+      },
+      {
+        "id": "grp.products.wreath-product",
+        "reason": "Statement 1 of the theorem on the monomial group names it as a wreath product."
+      },
+      {
+        "id": "grp.permutations.inversions",
+        "reason": "The length of a permutation is its number of inversions; the definition is restated at the top."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof A of the flag count, the count of Sylow subgroups and Exercises 15 and 17 compute an orbit from a stabiliser."
+      },
+      {
+        "id": "grp.actions.transitive-is-coset-action",
+        "reason": "The theorem on the action on flags identifies the set of complete flags with the cosets of B."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "The stabiliser of the flag g.V is g B g^(-1); used for the action on flags and in Exercise 15."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Exercise 17 uses that a group of prime-power order acting on a finite set has a number of fixed points congruent to the size of the set."
+      },
+      {
+        "id": "grp.sylow.sylow-subgroup",
+        "reason": "Statement 3 of the theorem on self-normalising subgroups is about Sylow p-subgroups; the definition is restated there."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The count of Sylow p-subgroups of GL_n(F_q) uses that they are all conjugate; Exercises 14 and 15 use it too."
+      },
+      {
+        "id": "grp.sylow.sylow-of-gl",
+        "reason": "Statement 3 of the theorem on self-normalising subgroups uses that U_n(F_q) is a Sylow p-subgroup of GL_n(F_q)."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "Exercise 18 uses that subgroups, quotients and extensions of solvable groups are solvable."
+      },
+      {
+        "id": "grp.foundations.maximal-subgroup",
+        "reason": "The false statement on maximality and statement 4 of the theorem on the subgroups above B use the definition of a maximal subgroup."
+      }
+    ],
+    "techniques": [
+      "tech.stabilise-a-flag",
+      "tech.extend-to-a-basis",
+      "tech.separate-orbits-by-an-invariant",
+      "tech.reduce-to-the-identity-by-generators",
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.compute-order-by-orbit-and-stabiliser",
+      "tech.count-by-successive-choices",
+      "tech.count-two-ways",
+      "tech.interpret-the-fixed-points",
+      "tech.rewrite-to-a-normal-form",
+      "tech.induct-on-word-length",
+      "tech.recognise-a-product-from-inside",
+      "tech.act-on-lines",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.count-fixed-points-mod-p",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.look-at-the-smallest-case",
+      "tech.act-on-cosets"
+    ],
+    "connections": [
+      {
+        "from": "grp.linear.bruhat",
+        "rel": "uses",
+        "to": "grp.cosets.double-coset",
+        "reason": "The theorem lists the double cosets of B in GL_n(F); that they partition the group is the general fact, and that there are exactly n! of them, one for each permutation, is the content."
+      },
+      {
+        "from": "grp.linear.bruhat",
+        "rel": "generalises",
+        "to": "grp.linear.bruhat-gl2",
+        "reason": "For n = 2 the two permutations give the two double cosets B and B w B, and the normal form u P_w b becomes the unique factorisation u w b."
+      },
+      {
+        "from": "grp.linear.bruhat-gl2",
+        "rel": "illuminates",
+        "to": "grp.linear.psl2-two-transitive",
+        "reason": "B is the stabiliser of a point of the projective line, and a point stabiliser has exactly two double cosets exactly when the action is 2-transitive (Exercise 10)."
+      },
+      {
+        "from": "grp.linear.bruhat-cell-size",
+        "rel": "uses",
+        "to": "grp.cosets.double-coset-size",
+        "reason": "Proof A is the formula |B g B| = |B|^2 / |B meet g B g^(-1)| with g a permutation matrix."
+      },
+      {
+        "from": "grp.linear.bruhat-cell-size",
+        "rel": "uses",
+        "to": "grp.permutations.inversions",
+        "reason": "The exponent of q in the size of the double coset of P_w is the number of inversions of w."
+      },
+      {
+        "from": "grp.linear.flag-action",
+        "rel": "specialises",
+        "to": "grp.actions.transitive-is-coset-action",
+        "reason": "The complete flags are a transitive GL_n(F)-set with point stabiliser B, so they are the cosets of B."
+      },
+      {
+        "from": "grp.linear.borel-self-normalising",
+        "rel": "specialises",
+        "to": "grp.sylow.normaliser-self-normalising",
+        "reason": "Over F_q the group U is a Sylow p-subgroup, B is its normaliser, and N(B) = B is the general theorem N(N(P)) = N(P) in this case (Exercise 14)."
+      },
+      {
+        "from": "grp.linear.borel-self-normalising",
+        "rel": "uses",
+        "to": "grp.sylow.sylow-of-gl",
+        "reason": "The count of Sylow p-subgroups as flags needs U to be a Sylow p-subgroup."
+      },
+      {
+        "from": "grp.linear.parabolic-subgroups",
+        "rel": "generalises",
+        "to": "grp.linear.point-stabiliser-structure",
+        "reason": "The stabiliser of the point <e_1> is the group P_J with J = {2, ..., n-1}, one of the 2^(n-1) subgroups containing B."
+      },
+      {
+        "from": "grp.linear.parabolic-subgroups",
+        "rel": "illuminates",
+        "to": "grp.permutations.generators-of-sn",
+        "reason": "The key step, applied to the subgroup GL_n(F) itself, shows again that every permutation is a product of adjacent transpositions, by removing one inversion at a time."
+      },
+      {
+        "from": "grp.linear.monomial-group",
+        "rel": "uses",
+        "to": "grp.products.wreath-product",
+        "reason": "The monomial group is (F^*)^n with S_n permuting the coordinates, which is the wreath product of F^* by S_n in its action on n points."
+      },
+      {
+        "from": "grp.linear.false-double-cosets-equal-size",
+        "rel": "illuminates",
+        "to": "grp.actions.false-double-cosets-have-equal-size",
+        "reason": "Under GL_2(F_2) = S_3 the witness here, with double cosets of sizes 2 and 4, is the witness planned there, and GL_2(F_3) adds a double coset whose size does not divide the order of the group."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/borel_and_bruhat.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 4,
+        "open": 0,
+        "note": "Mathematical review and independent SageMath checks of Bruhat cells and determinant-one factors."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 119,
+      "last": 137,
+      "text": "# Triangular matrices, flags and the Bruhat decomposition\n\nThroughout, $F$ is a field, $F^\\ast$ its group of non-zero elements, $n \\ge 1$, and $G = GL_n(F)$. Vectors are columns and a matrix acts on the left; $e_1, \\dots, e_n$ is the standard basis of $F^n$, and $e_{ab}$ is the matrix with $1$ in row $a$, column $b$ and $0$ elsewhere. For $a \\ne b$, $E_{ab}(c) = I + c\\,e_{ab}$ is an elementary transvection ([[grp.linear.transvection]]): multiplying a matrix by $E_{ab}(c)$ on the left adds $c$ times row $b$ to row $a$, and multiplying by it on the right adds $c$ times column $a$ to column $b$. Inside $G$, as in [[grp.linear.triangular-and-diagonal-groups]]:\n\n- $B = B_n(F)$ is the group of invertible upper triangular matrices, called here the *Borel subgroup*;\n- $U = U_n(F)$ is the group of upper triangular matrices with $1$ on the diagonal, and $U^- $ the group of lower triangular matrices with $1$ on the diagonal;\n- $T = T_n(F)$ is the group of invertible diagonal matrices $\\mathrm{diag}(t_1, \\dots, t_n)$.\n\nOver $\\mathbb{F}_q$, the field with $q$ elements, $q$ is a power of the prime $p$. Write $N_0 = n(n-1)/2$ for the number of places above the diagonal, and $[i]_q = 1 + q + \\dots + q^{i-1} = (q^i - 1)/(q - 1)$.\n\n**Double cosets.** For a subgroup $H$ of a group $\\Gamma$ and $g \\in \\Gamma$, the *double coset* of $g$ is $HgH = \\lbrace h g h' : h, h' \\in H \\rbrace$. Two double cosets are equal or disjoint, so the double cosets of $H$ partition $\\Gamma$ ([[grp.cosets.double-coset]]). If $H$ is finite, $|HgH| = |H|^2 / |H \\cap gHg^{-1}|$ ([[grp.cosets.double-coset-size]]). A subset $X$ of $\\Gamma$ with $HXH = X$ is a union of double cosets of $H$; in particular every subgroup of $\\Gamma$ that contains $H$ is one, and so is the product $(HgH)(Hg'H) = \\lbrace xy : x \\in HgH,\\ y \\in Hg'H \\rbrace = HgHg'H$ of two double cosets.\n\n**Permutations.** Permutations compose right to left. For $w \\in S_n$ the *permutation matrix* $P_w$ is defined by $P_w e_j = e_{w(j)}$; its entry in row $i$, column $j$ is $1$ if $i = w(j)$ and $0$ otherwise. An *inversion* of $w$ is a pair $i < j$ with $w(i) > w(j)$, and the *length* $\\ell(w)$ is the number of inversions of $w$ ([[grp.permutations.inversions]]); it is also the least number of adjacent transpositions with product $w$ ([[grp.permutations.adjacent-length-is-inversions]]), a fact that is not used below. For $1 \\le i \\le n - 1$ write $s_i$ for the adjacent transposition $(i\\ \\ i{+}1)$. The identity permutation is $e$, and $w_0$ is the permutation $j \\mapsto n + 1 - j$, the only one in which every pair is an inversion, so that $\\ell(w_0) = N_0$.\n\nFacts of linear algebra taken as known: a linearly independent list extends to a basis; an invertible matrix carries a subspace to a subspace of the same dimension; the rank of a matrix does not change when it is multiplied on either side by an invertible matrix; a linear map from a space of dimension $j$ whose image has dimension $r$ has a kernel of dimension $j - r$; and a square matrix made of blocks, with zero blocks below the diagonal blocks, is invertible exactly when every diagonal block is, its determinant being the product of theirs.\n\n## Two cases first"
+    },
+    {
+      "first": 168,
+      "last": 169,
+      "text": "## Statements"
+    },
+    {
+      "first": 307,
+      "last": 308,
+      "text": "## Proofs"
+    },
+    {
+      "first": 641,
+      "last": 642,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 774,
+      "last": 775,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1392,
+      "last": 1465,
+      "text": "## Techniques in this lesson\n\n**[[tech.stabilise-a-flag]]: see the triangular matrices as the stabiliser of a chain of subspaces.** This is the point of view of the whole lesson: $B$ is the stabiliser of the standard flag, its conjugates are the stabilisers of the other flags, the index of $B$ is the number of flags, and the groups containing $B$ are the stabilisers of parts of the flag. Used in [[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.borel-self-normalising]], [[grp.linear.parabolic-subgroups]] and in Exercises 5, 13 and 15. Where else: [[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.p-subgroups-fix-a-vector]], [[x.grp.linear.projective-space.18]], [[grp.sylow.sylow-of-gl]].\n\n**[[tech.extend-to-a-basis]] (proposed in lesson 7): turn subspaces into the first vectors of a basis.** Used in Proof A of [[grp.linear.flag-action]] (a basis adapted to one flag) and in Step 1 of [[grp.linear.bruhat.proof-relative-position-of-two-flags]] (a basis adapted to two flags at once, which is the heart of that proof). Where else: [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]], [[grp.linear.projective-frames]].\n\n**[[tech.separate-orbits-by-an-invariant]] (proposed): separate orbits by a quantity the action cannot change.** To show that two matrices lie in different double cosets, compute something that multiplication by $B$ on either side does not change. Used in [[grp.linear.bruhat.proof-ranks-of-corner-submatrices]] (ranks of corner blocks), in Step 2 of [[grp.linear.bruhat.proof-relative-position-of-two-flags]] (dimensions of $V_i \\cap W_j$), and in Exercises 2 and 8. Where else: collinearity of triples in [[grp.linear.collinear-triples]], the cross-ratio in [[grp.linear.cross-ratio]]. It is near to [[tech.distinguish-by-an-invariant]], which separates groups up to isomorphism where this separates points up to a group action.\n\n**[[tech.reduce-to-the-identity-by-generators]]: multiply by allowed elementary matrices until a standard shape is reached.** Used in [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] and Exercise 7, with the allowed matrices restricted to $U$ and the standard shapes the monomial matrices. Where else: [[grp.linear.transvections-generate]], [[grp.linear.row-reduction-in-gl]], [[grp.linear.sl2-over-the-integers]].\n\n**[[tech.restrict-the-action-to-a-subgroup]] and [[tech.act-on-cosets]]: let only the stabiliser act on the cosets, and read double cosets as its orbits.** Used in Proof B of [[grp.linear.bruhat-gl2]] ($B$ acting on the points of the line), in [[grp.linear.bruhat.proof-relative-position-of-two-flags]] (orbits on pairs of flags), and in Exercises 10 and 17. Where else: [[grp.actions.double-cosets]], [[grp.actions.orbits-on-pairs]], [[grp.linear.psl2-two-transitive]].\n\n**[[tech.compute-order-by-orbit-and-stabiliser]]: a count is an orbit, an order is orbit times stabiliser.** Used in Proof A of [[grp.linear.flag-action]] and in statement 3 of [[grp.linear.borel-self-normalising]]. Where else: [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]], [[grp.actions.orbit-stabiliser]].\n\n**[[tech.count-by-successive-choices]]** (Proof B of [[grp.linear.flag-action]]; Exercise 9) and **[[tech.count-two-ways]]** (Exercise 15(c); the comparison of the two proofs of the flag count). Where else: [[grp.linear.order-of-gl.proof-count-ordered-bases]], [[grp.linear.counting-subspaces]].\n\n**[[tech.interpret-the-fixed-points]]: translate \"fixes the flag\" into the language of the group.** A flag fixed by $U$ is the standard flag; an element fixes $g \\cdot \\mathcal{V}$ exactly when it lies in $gBg^{-1}$. Used in [[grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup]] and in Exercises 15 and 21. Where else: [[grp.actions.stabilisers-conjugate]], [[grp.sylow.conjugacy]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every element into a fixed shape and count the shapes.** Used in [[grp.linear.bruhat-normal-form]], in Proof B of [[grp.linear.bruhat-cell-size]], and in Exercises 17 and 20. Where else: [[grp.linear.heisenberg-over-the-integers]], [[grp.linear.bruhat-gl2]].\n\n**[[tech.induct-on-word-length]]: shorten a permutation one adjacent transposition at a time.** Used in the key lemma of [[grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections]], in Step 6 of the proof of [[grp.linear.bn-pair-of-gl]], and in Exercise 21. Where else: [[grp.permutations.generators-of-sn]], [[grp.permutations.adjacent-length-is-inversions]].\n\n**[[tech.recognise-a-product-from-inside]]** (the monomial group as $T$ by $W$, in [[grp.linear.monomial-group]]) and **[[tech.act-on-lines]]** (the normaliser of $T$ permutes the lines fixed by $T$; Proof B of [[grp.linear.bruhat-gl2]]; Exercise 20(c)). Where else: [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.kernel-on-lines]].\n\n**[[tech.act-by-conjugation-on-subgroups]]** (the conjugates of $U$ and of $P_J$ counted as indices of normalisers: [[grp.linear.borel-self-normalising]], Exercise 21), **[[tech.count-fixed-points-mod-p]]** (Exercise 17(c)), **[[tech.pass-through-a-characteristic-subgroup]]** (Exercise 14), **[[tech.assemble-from-normal-subgroup-and-quotient]]** (Exercise 18) and **[[tech.look-at-the-smallest-case]]** (the pair; Exercise 20). Where else: [[grp.sylow.counting]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-self-normalising]], [[grp.linear.triangular-group-solvable]].\n\nExercises 1, 3, 4, 6, 11, 12, 16 and 19 use no registered technique, and each says in its **Techniques** line what it does instead. The blueprint's entry for this lesson names `tech.row-reduce`, `tech.rank-as-an-invariant`, `tech.double-cosets-as-orbits-on-pairs`, `tech.orbit-stabiliser-count`, `tech.adapt-a-basis` and `tech.recover-the-geometry-from-the-subgroup`, none of which is in the registry. They are covered here, in order, by [[tech.reduce-to-the-identity-by-generators]], [[tech.separate-orbits-by-an-invariant]] (proposed), [[tech.restrict-the-action-to-a-subgroup]], [[tech.compute-order-by-orbit-and-stabiliser]], [[tech.extend-to-a-basis]] (proposed) and [[tech.interpret-the-fixed-points]].\n\n## Connections\n\n- **What the results use.** The triangular, unitriangular and diagonal groups and $B = U \\rtimes T$ ([[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.unitriangular-normal-in-triangular]]); the regular action on ordered bases ([[grp.linear.regular-action-on-bases]]) for adapted bases; the elementary transvections ([[grp.linear.transvection]]); the order of $GL_n(\\mathbb{F}_q)$ ([[grp.linear.order-of-gl]]). From outside the cluster: double cosets and their sizes ([[grp.cosets.double-coset]], [[grp.cosets.double-coset-size]]), inversions of a permutation ([[grp.permutations.inversions]]), orbit and stabiliser ([[grp.actions.orbit-stabiliser]], [[grp.actions.transitive-is-coset-action]]), and for the statements over $\\mathbb{F}_q$ the conjugacy of Sylow subgroups ([[grp.sylow.conjugacy]]).\n- **What they generalise.** The Bruhat decomposition of $GL_n(F)$ generalises that of $GL_2(F)$, which is 2-transitivity on the projective line in the language of double cosets ([[grp.linear.psl2-two-transitive]], Exercise 10). The groups $P_J$ generalise the stabiliser of a point ([[grp.linear.point-stabiliser-structure]]). The action on flags is a transitive action on cosets ([[grp.actions.transitive-is-coset-action]]) whose orbits on pairs can be listed completely, by $S_n$.\n- **What they specialise.** Over $\\mathbb{F}_q$, $N_G(B) = B$ is the theorem that the normaliser of a Sylow normaliser is itself ([[grp.sylow.normaliser-self-normalising]]), and the number of flags is a Sylow count ([[grp.sylow.counting]], [[grp.sylow.sylow-of-gl]]).\n- **What uses them.** The stabiliser of a point, one of the maximal groups $P_J$, is the subgroup to which Iwasawa's criterion is applied ([[grp.linear.iwasawa]], [[grp.linear.psl-simple]]). The Borel subgroup of $GL_2(\\mathbb{F}_q)$ and its two double cosets organise the conjugacy classes and the subgroups of $GL_2(\\mathbb{F}_q)$ and $PSL_2(\\mathbb{F}_q)$ ([[grp.linear.conjugacy-classes-of-gl2]], [[grp.linear.subgroups-of-psl2-statement]]). The mixed sheet of the cluster draws on [[grp.linear.bruhat]].\n- **What they illuminate elsewhere.** The sizes $2$ and $4$, or $12$ and $36$, are the standard warning that double cosets are not cosets ([[grp.actions.false-double-cosets-have-equal-size]]). The key lemma on subgroups containing $B$ reproves that adjacent transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]), and the identity $\\sum_w q^{\\ell(w)} = \\prod_i [i]_q$ is a statement about permutations ([[grp.permutations.inversions]]) proved by counting flags. The monomial group is a wreath product met in nature ([[grp.products.wreath-product]]).\n- **Easily confused.** A double coset with a coset (sizes differ, products do not multiply); the decomposition $b\\,P_w\\,b'$ with the normal form $u\\,P_w\\,b$ (only the second is unique); $LU$ decomposition with the Bruhat decomposition (the first is one translated cell); the normaliser of $T$ with $N$ over $\\mathbb{F}_2$; \"$B$ is maximal\" for $n = 2$ and for $n \\ge 3$. Each is a false statement above, with a witness.\n- No connection outside group theory and linear algebra was looked for. The general theory of BN-pairs and of buildings, of which this lesson is the first example, is not in the library.\n\n## Check record\n\nWritten on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning the range of the rank formula, parabolic blocks without cuts, the effect of adjacent swaps on inversions, and the number of indices in Exercise 20. SageMath independently checks the cell sizes, adjacent-cell products, and the determinant-one decomposition in `../../audit/cas/sage/borel_and_bruhat.py`.\n\n**What the script asserts.** `checks/borel_and_bruhat.py` builds $\\mathbb{F}_2, \\mathbb{F}_3, \\mathbb{F}_5$ and $\\mathbb{F}_4 = \\mathbb{F}_2[w]/(w^2 + w + 1)$ with exact arithmetic, lists the seven groups $GL_2(\\mathbb{F}_q)$ for $q = 2, 3, 4, 5$, $GL_3(\\mathbb{F}_2)$, $GL_3(\\mathbb{F}_3)$ and $GL_4(\\mathbb{F}_2)$ in full, and asserts, in each of them unless said otherwise:\n\n- the pair: the sizes $2, 4$ and $12, 36$, that $BwB$ is the set of matrices with non-zero corner, and that each of its elements is $b\\,w\\,b'$ in $(q-1)^2$ ways and $u\\,w\\,b$ in one way;\n- the Borel subgroup: $B$ is the stabiliser of the standard flag (computed from the subspaces), the orders of $U$, $T$ and $B$, and $B = UT$ with unique factors;\n- flags: all chains of subspaces, found without the group, are the images of the standard flag, and their number is $\\prod [i]_q$;\n- the monomial group: its order, $N = TW$, $N \\cap B = T$, the conjugation formula, that the normaliser and the centraliser of $T$ are $N$ and $T$ for $q \\ge 3$ and the whole group for $q = 2$, and that $N$ is not normal;\n- $GL_2$: the factorisation formula and its uniqueness for every matrix, $q = 2, 3, 4, 5$;\n- the Bruhat decomposition: for every matrix of the five smaller groups, and every fourth matrix of $GL_3(\\mathbb{F}_3)$ and $GL_4(\\mathbb{F}_2)$, the reduction algorithm returns factors whose product is the matrix, a left factor in $U_w$, and the permutation given by the corner ranks; the double cosets $BP_wB$, computed by brute force, are the sets with given corner ranks, in all seven groups; the same agreement between algorithm and ranks, and the invariance of the ranks, on $150$ random matrices in each of $GL_3(\\mathbb{F}_5)$, $GL_4(\\mathbb{F}_3)$, $GL_5(\\mathbb{F}_2)$, $GL_3(\\mathbb{F}_4)$, $GL_4(\\mathbb{F}_5)$;\n- relative position: for the pairs $(\\mathcal{V}, g \\cdot \\mathcal{V})$ (all $g$ in the small groups, $400$ random $g$ in the two large ones) the permutation defined by the jumps of $V_i \\cap W_j$ is the Bruhat permutation, and $\\dim(V_i \\cap gV_j) = j - r_g(i+1, j)$; for random pairs $(a \\cdot \\mathcal{V}, c \\cdot \\mathcal{V})$ it is the permutation of $a^{-1}c$;\n- the normal form and the cell sizes: $|U_w| = q^{\\ell(w)}$, $U_w = U \\cap P_wU^-P_w^{-1}$, the products $u\\,P_w\\,b$ are all different and fill the cell, the description and order of $B \\cap P_wBP_w^{-1}$, $|C(w)| = q^{\\ell(w)}|B|$, and the polynomial identity for $n \\le 6$;\n- the multiplication rule: for every $s_i$ and $w$, the set of cells met by $P_{s_i}BP_w$ is as stated; $B = XB'$; the $2 \\times 2$ identity of Step 3 for every $c \\ne 0$;\n- self-normalising: $N_G(U) = N_G(B) = B$ (tested on generators), the subspaces carried to themselves by $U$ are the $V_k$, $U$ fixes exactly one flag, $|U|$ is the full power of $p$, and the number of flags is $1$ modulo $p$;\n- the subgroups containing $B$: the cells met by each product of two cells are tabulated, the sets of cells closed under products are found, and they are exactly the $2^{n-1}$ sets $W_J$; each stabiliser $P_J$, computed from the subspaces, is the union of the cells of $W_J$, has the block shape and the order stated; independently, in $GL_3(\\mathbb{F}_2)$ the subgroups generated by $B$ and one more element, and their joins, have orders $8, 24, 24, 168$;\n- every example and false statement marked `script`;\n- the conditions on the entries in the table of [[grp.linear.eg-six-double-cosets-of-gl3-f2]], for every matrix of $GL_3(\\mathbb{F}_2)$ and of $GL_3(\\mathbb{F}_3)$;\n- the answers of Exercises 1, 2 (with each step of the reduction in part (b)), 3, 4 and 13, and instances of Exercises 5 ($q = 2, 3$), 6, 9 (the identity for $n \\le 6$), 10 ($GL_3(\\mathbb{F}_2)$), 11 ($q = 2, 3, 4, 5$), 12, 14, 15 ($q = 2, 3$ for part (b)), 16, 17, 18 (the derived series of $GL_2(\\mathbb{F}_3)$ has orders $48, 24, 8, 2, 1$; $SL_2(\\mathbb{F}_4)$ is perfect), 19, 20 ($n = 2$, $q = 2, 3, 4, 5$) and 21 (all elements in the small groups, permutation matrices only in the two large ones).\n\nThe script runs in about twenty seconds. The review also checked the proofs of general statements tested on instances here.\n\n**Departures from the plan** (the entry `borel-and-bruhat` of `lessons/blueprint/grp.linear.yaml`):\n\n- All eight statement ids, all seven proof slugs and all five false-statement ids of the entry are kept.\n- Statements added: `grp.linear.permutation-matrices-and-inversions` (a lemma collecting what is needed about $P_w$ and inversions), `grp.linear.complete-flag` (definition), `grp.linear.bruhat-normal-form` (the unique form $u\\,P_w\\,b$ with $u \\in U_w$, which the entry has only for $n = 2$) and `grp.linear.bn-pair-of-gl` (the rule for $C(s)C(w)$, which the entry has as an exercise theme; the proof of `parabolic-subgroups` needs it).\n- False statement added: `grp.linear.false-bruhat-factors-are-unique`, from the earlier `plan.yaml`.\n- Proofs added: one each for the lemma, `borel-subgroup`, `monomial-group`, `bruhat-normal-form` and `bn-pair-of-gl`; two for `flag-action`; `bruhat-gl2.proof-solve-for-the-factors`; `bruhat-cell-size.proof-count-the-free-entries`.\n- `borel-subgroup` quotes $U \\trianglelefteq B$ and $B = U \\rtimes T$ from lesson 1 and does not prove them again. `flag-action` also states transitivity for $SL_n(F)$. `borel-self-normalising` adds the list of subspaces carried to themselves by $U$. `parabolic-subgroups` adds statements 4 (maximality) and 5 (block form and order).\n- `borel-self-normalising` and `parabolic-subgroups` have one proof each; a second route is given as Exercise 14, respectively noted for $n = 2$ after the proof.\n- The entry's example \"the swap matrix has no $LU$ decomposition\" is inside `false-lu-decomposition` and is not a separate example unit.\n- Exercise themes of the entry not set as exercises: $B = U \\rtimes T$ and the derived subgroup of $B$ (already lessons 1 and 5); \"$B$ is a maximal subgroup of $GL_2(F)$\" (statement 4 of `parabolic-subgroups` and the remark after its proof; lesson 7 has the general exercise); factorising matrices of $GL_3(\\mathbb{F}_2)$ and $GL_3(\\mathbb{F}_3)$ (Exercise 1 factorises in $GL_2(\\mathbb{F}_5)$, the example in $GL_3(\\mathbb{F}_5)$, and Exercise 2 finds only the permutation). Exercises 9, 11, 18, 19 and 21 are not among the entry's themes.\n- The `assumes` list differs from the entry's: `grp.linear.general-linear-group`, `grp.linear.sl-two-transitive-on-points`, `grp.sylow.counting` and `grp.permutations.generators-of-sn` are cited where used but not assumed (the last is proved again on the way), and several units the entry does not list are assumed.\n- None of the entry's six technique ids is in the registry; registered ids are used, and `tech.separate-orbits-by-an-invariant` is proposed."
+    }
+  ],
+  "units": [
+    "grp.linear.pair-double-cosets-in-gl2-f2-and-gl2-f3",
+    "grp.linear.permutation-matrices-and-inversions",
+    "grp.linear.complete-flag",
+    "grp.linear.borel-subgroup",
+    "grp.linear.flag-action",
+    "grp.linear.monomial-group",
+    "grp.linear.bruhat-gl2",
+    "grp.linear.bruhat",
+    "grp.linear.bruhat-normal-form",
+    "grp.linear.bruhat-cell-size",
+    "grp.linear.bn-pair-of-gl",
+    "grp.linear.borel-self-normalising",
+    "grp.linear.parabolic-subgroups",
+    "grp.linear.permutation-matrices-and-inversions.proof-swap-two-adjacent-values",
+    "grp.linear.borel-subgroup.proof-read-the-columns-against-the-flag",
+    "grp.linear.flag-action.proof-adapt-a-basis-to-the-flag",
+    "grp.linear.flag-action.proof-choose-the-subspaces-one-at-a-time",
+    "grp.linear.monomial-group.proof-permute-the-eigenlines-of-the-diagonal-group",
+    "grp.linear.bruhat-gl2.proof-solve-for-the-factors",
+    "grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points",
+    "grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots",
+    "grp.linear.bruhat.proof-ranks-of-corner-submatrices",
+    "grp.linear.bruhat.proof-relative-position-of-two-flags",
+    "grp.linear.bruhat-normal-form.proof-follow-the-row-operations",
+    "grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate",
+    "grp.linear.bruhat-cell-size.proof-count-the-free-entries",
+    "grp.linear.bn-pair-of-gl.proof-reduce-to-a-two-by-two-block",
+    "grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup",
+    "grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections",
+    "grp.linear.eg-six-double-cosets-of-gl3-f2",
+    "grp.linear.eg-reduce-a-matrix-over-f5",
+    "grp.linear.eg-the-big-cell",
+    "grp.linear.eg-flag-count-for-n-three",
+    "grp.linear.eg-four-subgroups-above-b-in-gl3",
+    "grp.linear.false-double-cosets-multiply",
+    "grp.linear.false-lu-decomposition",
+    "grp.linear.false-normaliser-of-torus-over-f2",
+    "grp.linear.false-double-cosets-equal-size",
+    "grp.linear.false-borel-is-maximal",
+    "grp.linear.false-bruhat-factors-are-unique",
+    "x.grp.linear.borel-and-bruhat.01",
+    "x.grp.linear.borel-and-bruhat.02",
+    "x.grp.linear.borel-and-bruhat.03",
+    "x.grp.linear.borel-and-bruhat.04",
+    "x.grp.linear.borel-and-bruhat.05",
+    "x.grp.linear.borel-and-bruhat.06",
+    "x.grp.linear.borel-and-bruhat.07",
+    "x.grp.linear.borel-and-bruhat.08",
+    "x.grp.linear.borel-and-bruhat.09",
+    "x.grp.linear.borel-and-bruhat.10",
+    "x.grp.linear.borel-and-bruhat.11",
+    "x.grp.linear.borel-and-bruhat.12",
+    "x.grp.linear.borel-and-bruhat.13",
+    "x.grp.linear.borel-and-bruhat.14",
+    "x.grp.linear.borel-and-bruhat.15",
+    "x.grp.linear.borel-and-bruhat.16",
+    "x.grp.linear.borel-and-bruhat.17",
+    "x.grp.linear.borel-and-bruhat.18",
+    "x.grp.linear.borel-and-bruhat.19",
+    "x.grp.linear.borel-and-bruhat.20",
+    "x.grp.linear.borel-and-bruhat.21"
+  ]
+}

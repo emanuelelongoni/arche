@@ -1,0 +1,38 @@
+id: x.grp.products.homs-and-automorphisms-of-products.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) Order $8$, $C_2 \times C_4$. (b) Order $12$, $C_2 \times S_3$. (c) Order $16$, $C_2 \times C_2 \times C_4$.
+
+  The tool is part 3 of [[grp.products.aut-of-product-factorwise]]: for finite groups of coprime orders, $\operatorname{Aut}(G \times H) \cong \operatorname{Aut}(G) \times \operatorname{Aut}(H)$. First split each group into factors of coprime prime power orders, using $C_{mn} \cong C_m \times C_n$ for coprime $m, n$ ([[grp.products.crt]]) and regrouping factors ([[grp.products.product-commutative-associative]]). Also $\operatorname{Aut}(C_n)$ is the unit group of $\mathbb{Z}/n$ ([[grp.homs.aut-of-cyclic]]): $\operatorname{Aut}(C_2)$ is trivial, $\operatorname{Aut}(C_3) \cong C_2$, $\operatorname{Aut}(C_4) \cong C_2$ (the units $1, 3$), and $\operatorname{Aut}(C_5) \cong C_4$ (the units $1, 2, 3, 4$ are the powers of $2$).
+
+  (a) $C_2 \times C_3 \times C_5 = C_2 \times (C_3 \times C_5)$ with coprime orders $2$ and $15$, and $C_3 \times C_5$ has coprime orders $3$ and $5$. So the automorphism group is $1 \times C_2 \times C_4 \cong C_2 \times C_4$, of order $8$.
+
+  (b) $C_6 \times C_2 \cong C_3 \times C_2 \times C_2 \cong C_3 \times (C_2 \times C_2)$, with coprime orders $3$ and $4$. So the automorphism group is $\operatorname{Aut}(C_3) \times \operatorname{Aut}(C_2 \times C_2) \cong C_2 \times S_3$ ([[grp.products.eg-aut-of-klein]]), of order $12$.
+
+  (c) $C_{12} \times C_5 \cong C_4 \times C_3 \times C_5$, with pairwise coprime orders. So the automorphism group is $C_2 \times C_2 \times C_4$, of order $16$. (It is also the unit group of $\mathbb{Z}/60$, since $C_{12} \times C_5 \cong C_{60}$, and that unit group has $16$ elements.)
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 679
+  last: 700
+solves: x.grp.products.homs-and-automorphisms-of-products.06
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]]: each group was split into its parts of prime power order,
+    the automorphisms were found part by part, and the answers were multiplied.'
+references:
+- grp.abelian.primary-decomposition
+- grp.homs.aut-of-cyclic
+- grp.products.aut-of-product-factorwise
+- grp.products.crt
+- grp.products.crt-units
+- grp.products.eg-aut-of-klein
+- grp.products.product-commutative-associative
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]]: each group was split into its parts of prime power order, the
+    automorphisms were found part by part, and the answers were multiplied.'
+  related_uses:
+  - '[[grp.abelian.primary-decomposition]]; [[grp.products.crt-units]]; Exercise 15 of this lesson.'

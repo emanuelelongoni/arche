@@ -1,0 +1,30 @@
+id: grp.foundations.union-of-chain.proof-two-elements-in-one-member
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that the union of a chain of subgroups is a subgroup.**
+
+  *Idea.* Any two elements of the union lie in two members of the chain, and one of those two members contains the other; so both elements lie in a single member, where the test can be run.
+
+  Write $U = \bigcup_{i \in I} H_i$. The family is non-empty, so some $H_i$ exists, and $e \in H_i \subseteq U$. Let $a, b \in U$, say $a \in H_i$ and $b \in H_j$. Since the family is a chain, $H_i \subseteq H_j$ or $H_j \subseteq H_i$; let $H_k$ be the larger of the two. Then $a, b \in H_k$, so $a b^{-1} \in H_k \subseteq U$ by statement 4 of [[grp.foundations.subgroup-tests]]. By the same statement, $U \le G$. A sequence $H_1 \subseteq H_2 \subseteq \cdots$ is a chain, since for $i \le j$ the inclusions $H_i \subseteq H_{i+1} \subseteq \cdots \subseteq H_j$ give $H_i \subseteq H_j$. $\blacksquare$
+
+
+  The chain condition is used once, to put two elements in one member. A union of finitely many subgroups is a subgroup when one of them contains all the others, and by [[grp.foundations.union-of-two-subgroups]] that is the only way for two of them; for three it is not ([[grp.foundations.false-never-union-of-three]]).
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 390
+  last: 401
+cited_uses:
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroup-tests]].'
+legacy_target: grp.foundations.union-of-chain
+references:
+- grp.foundations.false-never-union-of-three
+- grp.foundations.subgroup-tests
+- grp.foundations.union-of-two-subgroups
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-tests]].'
+  packaging:
+  - Direct.

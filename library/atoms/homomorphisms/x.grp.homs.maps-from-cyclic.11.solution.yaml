@@ -1,0 +1,32 @@
+id: x.grp.homs.maps-from-cyclic.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  By [[grp.homs.counting-homs-from-cyclic]] it suffices to compare the solution sets of $x^n = e$ and of $x^d = e$ in $G$.
+
+  Let $x \in G$. Its order $|x|$ divides $|G|$: the subgroup $\langle x \rangle$ has $|x|$ elements, and its order divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). Now $x^n = e$ if and only if $|x|$ divides $n$ ([[grp.foundations.order-of-element]]). Since $|x|$ already divides $|G|$, it divides $n$ if and only if it divides $\gcd(n, |G|) = d$, which holds if and only if $x^d = e$. So the two solution sets are equal, and (b) follows.
+
+  For (a), $d = 1$, and $x^1 = e$ has only the solution $e$. So the only homomorphism is the one sending the generator to $e$, the trivial one. Put another way: the order of the image of the generator divides both $n$ and $|G|$, which are coprime, so it is $1$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 586
+  last: 603
+solves: x.grp.homs.maps-from-cyclic.11
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in part (a).'
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- grp.homs.counting-homs-from-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.homs-between-cyclic
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]] in part (a).'
+  related_uses:
+  - '[[grp.homs.homs-between-cyclic]], the case $G = C_m$; the statement that a homomorphism between finite
+    groups of coprime orders is trivial, in the lesson on the first isomorphism theorem ([[grp.homs.first-isomorphism]]);
+    Exercise 12.'

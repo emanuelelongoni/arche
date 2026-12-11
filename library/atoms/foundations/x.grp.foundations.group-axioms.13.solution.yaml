@@ -1,0 +1,39 @@
+id: x.grp.foundations.group-axioms.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *The operation is defined and stays in the interval.* For $x, y \in (-1, 1)$ we have $|xy| < 1$, so $1 + xy > 0$ and the quotient is defined. Moreover
+
+  $$1 - x \ast y = \frac{(1 - x)(1 - y)}{1 + xy} > 0, \qquad 1 + x \ast y = \frac{(1 + x)(1 + y)}{1 + xy} > 0 ,$$
+
+  since every factor on the right is positive; expanding the numerators checks the two identities. So $-1 < x \ast y < 1$.
+
+  *A bijection to the positive reals.* Let $g : (-1, 1) \to (0, \infty)$, $g(x) = \frac{1 + x}{1 - x}$; it takes positive values because $1 + x$ and $1 - x$ are positive. Its inverse is $t \mapsto \frac{t - 1}{t + 1}$, which sends $(0, \infty)$ into $(-1, 1)$ because $|t - 1| < t + 1$ for $t > 0$. The two maps undo each other: $g\big(\frac{t - 1}{t + 1}\big) = \frac{2t/(t+1)}{2/(t+1)} = t$ and $\frac{g(x) - 1}{g(x) + 1} = \frac{2x}{2} = x$. Dividing the two identities above,
+
+  $$g(x \ast y) = \frac{1 + x \ast y}{1 - x \ast y} = \frac{(1 + x)(1 + y)}{(1 - x)(1 - y)} = g(x)\, g(y) .$$
+
+  *Conclusion.* Put $f = g^{-1} : (0, \infty) \to (-1, 1)$, a bijection from the positive reals, which are a group under multiplication ([[grp.foundations.eg-number-systems]]). For positive $s, t$, applying $f$ to $g(f(s) \ast f(t)) = g(f(s))\, g(f(t)) = st$ gives $f(s) \ast f(t) = f(st)$. By statement 4 of [[grp.foundations.transport-of-structure]], $\ast$ is the operation carried across from multiplication, so $((-1, 1), \ast)$ is a group, abelian because multiplication of reals is commutative. Its identity is $f(1) = 0$, and the inverse of $x$ is $f\big(1/g(x)\big) = f\big(\frac{1 - x}{1 + x}\big) = -x$. Directly: $0 \ast x = x$ and $x \ast (-x) = 0$. $\blacksquare$
+
+  A direct check of associativity is possible too: both $(x \ast y) \ast z$ and $x \ast (y \ast z)$ simplify to $\frac{x + y + z + xyz}{1 + xy + yz + zx}$. The transport shows why it had to work.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 748
+  last: 777
+solves: x.grp.foundations.group-axioms.13
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.foundations.eg-circle-operation
+- grp.foundations.eg-number-systems
+- grp.foundations.transport-of-structure
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same move is [[grp.foundations.eg-circle-operation]], Exercise 6(c) and Exercise 14. This operation
+    is the addition of velocities, in units of the speed of light, in special relativity; with $x = \tanh
+    u$ it becomes the addition formula for $\tanh$, another bijection to a known group, the reals under
+    addition.

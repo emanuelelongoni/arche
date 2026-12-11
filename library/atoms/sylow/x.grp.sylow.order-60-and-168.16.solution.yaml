@@ -1,0 +1,76 @@
+id: x.grp.sylow.order-60-and-168.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) A conjugate $g H g^{-1}$ of the group $H$ of even permutations fixing $6$ is the group of even permutations fixing $g(6)$, so every element of it fixes the point $g(6)$. But $K$ moves every point: in the opening pair, $(1\,2\,3) \mapsto (1\,3\,4)(2\,5\,6)$ fixes no point. So $K$ is not conjugate to $H$.
+
+  (b) Let $J \le A_6$ have order $60$. Steps 2 and 3 of [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]] used about $K$ only that it is a subgroup of $A_6$ of index $6$; so they show that $J \cong A_5$. Its normaliser $N_{A_6}(J)$ contains $J$, so its order is $60$, $120$, $180$ or $360$. It is not $360$, because $J$ is not normal in the simple group $A_6$ ([[grp.permutations.an-simple]]); it is not $120$ or $180$, because $A_6$ has no proper subgroup of index $3$ or $2$ ([[grp.permutations.small-index-in-an]]). So $N_{A_6}(J) = J$, and $J$ has $[A_6 : J] = 6$ conjugates. The six point stabilisers form one class of six. The conjugates of $K$ form a second class of six, different from the first by (a). So there are at least twelve.
+
+  (c) No: there are exactly twelve. Let $J \le A_6$ have order $60$, and let $H_i$ be the group of even permutations fixing the point $i$, for $1 \le i \le 6$. We show that $J$ is one of the six $H_i$ or one of the six conjugates of $K$ in $A_6$.
+
+  *Orbits.* By (b), $J \cong A_5$, so $J$ is a simple group of order $60$ and has no subgroup of index $2$, $3$ or $4$ (part 1 of [[grp.sylow.order-60-sylow-numbers]]). The size of an orbit of $J$ on $\lbrace 1, \dots, 6 \rbrace$ is the index of a point stabiliser in $J$ ([[grp.actions.orbit-stabiliser-index]]), so it is at most $6$, divides $60$ and is not $2$, $3$ or $4$: it is $1$, $5$ or $6$. The orbit sizes add up to $6$. They are not all $1$, since $J \ne \lbrace e \rbrace$; so they are $5 + 1$ or $6$.
+
+  *If $J$ fixes a point $i$*, then $J \le H_i$, and both have order $60$, so $J = H_i$.
+
+  *If $J$ is transitive*, each point stabiliser $J_i$ (the elements of $J$ fixing $i$) has index $6$, so order $10$. The same holds for the point stabilisers $K_i$ of $K$: $K$ is isomorphic to $A_5$ and fixes no point (the opening pair), so by the *Orbits* paragraph applied to $K$ it is transitive, and its point stabilisers have order $10$. In a group $X$ isomorphic to $A_5$, every subgroup $L$ of order $10$ is the normaliser of a Sylow $5$-subgroup: $n_5(L)$ divides $2$ and is $1$ modulo $5$, so $L$ has exactly one subgroup $Q$ of order $5$, which is normal in $L$ ([[grp.sylow.normal-iff-unique]]), and $L \le N_X(Q)$, which has order $10$ by part 3 of [[grp.sylow.order-60-sylow-numbers]]; so $L = N_X(Q)$. The Sylow $5$-subgroups of $X$ are conjugate ([[grp.sylow.conjugacy]]), so the subgroups of order $10$ of $X$ are all conjugate in $X$.
+
+  Choose an isomorphism $\theta : J \to K$. Then $\theta(J_1)$ has order $10$, so $\theta(J_1) = k K_1 k^{-1}$ for some $k \in K$, and $k K_1 k^{-1} = K_m$ with $m = k(1)$. Define $\sigma$ on $\lbrace 1, \dots, 6 \rbrace$ by $\sigma(j(1)) = \theta(j)(m)$ for $j \in J$. This is well defined and injective, because for $j, j' \in J$
+
+  $$j(1) = j'(1) \iff j^{-1}j' \in J_1 \iff \theta(j)^{-1}\theta(j') \in K_m \iff \theta(j)(m) = \theta(j')(m);$$
+
+  and it is a bijection, because $J$ is transitive and the set is finite. For $j, j' \in J$, $\sigma(j(j'(1))) = \theta(j j')(m) = \theta(j)\bigl(\sigma(j'(1))\bigr)$, so $\sigma j = \theta(j) \sigma$ for every $j \in J$ (this is the argument of [[grp.actions.transitive-is-coset-action]]). Hence $\sigma J \sigma^{-1} = K$, with $\sigma \in S_6$.
+
+  *Making the conjugating element even.* $S_5$ also acts by conjugation on the six Sylow $5$-subgroups of $A_5$, which are its own Sylow $5$-subgroups, since $5$-cycles are even. Number them as in the opening pair; this gives a homomorphism $\Phi : S_5 \to S_6$ whose restriction to $A_5$ has image $K$. Applying $(1\,2)$ to the entries of $(1\,2\,a\,b\,c)$ gives $(2\,1\,a\,b\,c)$, whose inverse is $(1\,2\,c\,b\,a)$; so $(1\,2)$ sends the subgroup with word $abc$ to the one with word $cba$, and $\tau = \Phi((1\,2)) = (1\,6)(2\,4)(3\,5)$, a product of three transpositions, which is odd. For $h \in A_5$, $(1\,2) h (1\,2)^{-1} \in A_5$, so $\tau \Phi(h) \tau^{-1} = \Phi((1\,2) h (1\,2)^{-1}) \in K$: $\tau$ normalises $K$. If $\sigma$ is odd, replace it by $\tau\sigma$, which is even and satisfies $(\tau\sigma) J (\tau\sigma)^{-1} = \tau K \tau^{-1} = K$. So $J = g^{-1} K g$ for some $g \in A_6$: $J$ is one of the six conjugates of $K$ in $A_6$.
+
+  So $A_6$ has exactly twelve subgroups of order $60$: the six $H_i$ and the six conjugates of $K$. The script confirms the count, the two classes, the permutation $\tau$, and that each of the twelve is conjugate in $A_6$ to $H_6$ or to $K$.
+
+  A reader might go further. The same phenomenon occurs for $S_5$ inside $S_6$: $\Phi(S_5)$ is a transitive subgroup of $S_6$ of index $6$, and the action of $S_6$ on its six cosets gives an automorphism of $S_6$ that is not inner ([[grp.permutations.outer-automorphism-of-s6]]). For $n \ne 6$, every subgroup of index $n$ of $S_n$ fixes a point ([[grp.permutations.index-n-subgroups]]).
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 758
+  last: 799
+solves: x.grp.sylow.order-60-and-168.16
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
+    [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
+    [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
+    [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
+    [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
+    [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.actions.transitive-is-coset-action
+- grp.permutations.an-simple
+- grp.permutations.false-index-n-subgroup-fixes-a-point
+- grp.permutations.index-n-subgroups
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.small-index-in-an
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-60-sylow-numbers
+- grp.sylow.simple-of-order-60
+- grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+- tech.act-by-conjugation-on-subgroups
+- tech.act-on-cosets
+- tech.conjugate-by-relabelling
+- tech.identify-by-a-faithful-action-and-order
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
+    [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The count of conjugates as an index is [[grp.sylow.counting]]; part (b) is Proof B of [[grp.sylow.simple-of-order-60]]
+    read in the other direction; transitive subgroups of index $n$ that fix no point are the subject of
+    [[grp.permutations.false-index-n-subgroup-fixes-a-point]].

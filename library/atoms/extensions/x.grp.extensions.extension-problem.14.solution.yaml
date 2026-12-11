@@ -1,0 +1,63 @@
+id: x.grp.extensions.extension-problem.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **(a)**
+
+  | $p$ | classes | middle groups |
+  |---|---|---|
+  | $2$ | $2$ | $2$: $C_4$ once, $V_4$ once |
+  | $3$ | $3$ | $2$: $C_9$ twice, $C_3 \times C_3$ once |
+  | $5$ | $5$ | $2$: $C_{25}$ four times, $C_5 \times C_5$ once |
+
+  The rows for $p = 2$ and $p = 3$ are [[grp.extensions.eg-extensions-of-c2-by-c2]] and [[grp.extensions.eg-c9-two-ways]]; the row for $p = 5$ follows from the proof of (b).
+
+  **(b) Conjecture.** There are exactly $p$ classes: $p - 1$ on $C_{p^2}$ and one on $C_p \times C_p$.
+
+  *Proof.* A group of order $p^2$ is $C_{p^2}$ or $C_p \times C_p$ ([[grp.pgroups.order-p-squared]]). Use [[grp.extensions.count-classes-on-a-middle-group]], with $P = \operatorname{Aut}(C_p) \times \operatorname{Aut}(C_p)$ of order $(p-1)^2$.
+
+  On $C_{p^2} = \mathbb{Z}/p^2$ the only subgroup of order $p$ is $K = p\mathbb{Z}/p^2$. The automorphisms are $x \mapsto ux$ with $u$ prime to $p$ ([[grp.homs.aut-of-cyclic]]). Such a map sends $pk$ to $u \cdot pk$, so it acts on $K \cong \mathbb{Z}/p$ as multiplication by $u \bmod p$, and on $C_{p^2}/K \cong \mathbb{Z}/p$ also as multiplication by $u \bmod p$. So $\rho(u) = (u \bmod p,\ u \bmod p)$, and the image is the diagonal, of order $p - 1$. That gives $(p-1)^2/(p-1) = p - 1$ classes.
+
+  On $C_p \times C_p = \mathbb{F}_p^2$ the automorphisms are the invertible matrices, acting on column vectors ([[grp.pgroups.aut-of-small-p-groups]]: a homomorphism respects addition, hence multiplication by integers, so it is $\mathbb{F}_p$-linear). They permute the $p + 1$ lines transitively, since a non-zero vector $v$ extends to a basis $v, w$ and the matrix with columns $v, w$ carries $(1, 0)$ to $v$; so take $K$ spanned by $(1, 0)$. The matrices fixing $K$ are those with rows $(a, b)$ and $(0, d)$, $ad \ne 0$; such a matrix acts on $K$ by $a$ and on the quotient by $d$. Every pair $(a, d)$ occurs, so $\rho$ is onto: one class. In all, $p$ classes on two middle groups.
+
+  A second proof, without the count: $G$ is abelian, and for a lift $t$ of a fixed generator of $Q$, the element $c = \iota^{-1}(t^p)$ of $N$ does not depend on $t$ (another lift is $t\, \iota(m)$, and $(t\iota(m))^p = t^p \iota(m)^p = t^p$) and is unchanged by equivalence. Each value of $c$ occurs: $c = e$ on $C_p \times C_p$, and $c \ne e$ on $\mathbb{Z}/p^2$ with $\iota(k) = pk$ and $\pi(x) = c^{-1} x \bmod p$, writing $N = \mathbb{Z}/p$ additively, where $t = c$ is a lift of $1$ with $pt = \iota(c)$. Two extensions with the same $c$ are equivalent by $\iota(n) t^k \mapsto \iota'(n) t'^k$, as in the case $p = 2$. So the classes correspond to the $p$ elements of $N$.
+
+  **(c)** $p$ each. By part 2 of the count, the self-equivalences form $\ker \rho$: on $\mathbb{Z}/p^2$ the multipliers $u \equiv 1 \pmod p$, of which there are $p$; on $\mathbb{F}_p^2$ the matrices with rows $(1, b)$ and $(0, 1)$, again $p$. This is also the number of homomorphisms $C_p \to C_p$, as Exercise 15 predicts.
+
+  A reader might go on to ask the same for kernel $C_p$ and quotient $C_q$ with $p \ne q$: then there are as many classes as homomorphisms $C_q \to \operatorname{Aut}(C_p)$, and all of them split, which is the subject of [[grp.extensions.order-kills-cohomology]].
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 704
+  last: 745
+solves: x.grp.extensions.extension-problem.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]]; [[tech.distinguish-by-an-invariant]]
+    in the second proof.'
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]]; [[tech.distinguish-by-an-invariant]]
+    in the second proof.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]]; [[tech.distinguish-by-an-invariant]]
+    in the second proof.'
+references:
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.eg-c9-two-ways
+- grp.extensions.eg-extensions-of-c2-by-c2
+- grp.extensions.h2-of-cyclic
+- grp.extensions.order-kills-cohomology
+- grp.homs.aut-of-cyclic
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.order-p-squared
+- grp.sylow.order-pq
+- tech.distinguish-by-an-invariant
+- tech.look-at-the-smallest-case
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]]; [[tech.distinguish-by-an-invariant]]
+    in the second proof.'
+  related_uses:
+  - '[[grp.sylow.order-pq]] (the groups of order $pq$, by the same kind of count); [[grp.extensions.h2-of-cyclic]]
+    (the general answer for a cyclic quotient).'

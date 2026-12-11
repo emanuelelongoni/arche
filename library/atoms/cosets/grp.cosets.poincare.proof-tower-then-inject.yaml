@@ -1,0 +1,32 @@
+id: grp.cosets.poincare.proof-tower-then-inject
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of Poincaré's inequality: the tower law, then the cosets inside $H$.**
+
+  *Idea.* Pass from $G$ down to $H$ and then from $H$ down to $H \cap K$. The first step costs $[G:H]$; the second costs the number of cosets of $H \cap K$ inside $H$, which is at most the number of cosets of $K$ in $G$.
+
+  By [[grp.cosets.index-of-intersection]], since $[G:K]$ is finite, $[H : H \cap K]$ is finite and at most $[G:K]$. Apply the tower law ([[grp.cosets.index-multiplicative]]) to $H \cap K \le H \le G$, where both $[G:H]$ and $[H : H \cap K]$ are finite:
+
+  $$[G : H \cap K] = [G:H]\,[H : H \cap K] \le [G:H]\,[G:K] .$$
+
+  So $[G : H \cap K]$ is finite. For finitely many subgroups $H_1, \dots, H_r$ of finite index, argue by induction on $r$: the case $r = 1$ is the hypothesis, and $H_1 \cap \dots \cap H_r = (H_1 \cap \dots \cap H_{r-1}) \cap H_r$ is the intersection of two subgroups of finite index, the first by the induction hypothesis. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 198
+  last: 211
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-of-intersection
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.cosets.poincare
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.index-of-intersection
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct; the last sentence is an induction on the number of subgroups.

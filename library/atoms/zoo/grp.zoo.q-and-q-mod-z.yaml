@@ -1,0 +1,18 @@
+id: grp.zoo.q-and-q-mod-z
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition (the groups $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$).** $\mathbb{Q}$ is the group of rational numbers under addition. $\mathbb{Q}/\mathbb{Z}$ is its quotient by the subgroup of integers: its elements are the classes $\overline{x} = x + \mathbb{Z}$, and $\overline{x} = \overline{y}$ exactly when $x - y$ is an integer, so each class has one representative in the interval $0 \le x < 1$. For a prime $p$:
+
+  - $\mathbb{Z}[1/p]$ is the set of rationals $a/p^n$ with $a \in \mathbb{Z}$ and $n \ge 0$; it is a subgroup of $\mathbb{Q}$ containing $\mathbb{Z}$.
+  - The *Prüfer $p$-group* $\mathbb{Z}(p^\infty)$ is the set of elements of $\mathbb{Q}/\mathbb{Z}$ whose order is a power of $p$. By [[grp.zoo.q-mod-z-torsion]] it is the subgroup $\mathbb{Z}[1/p]/\mathbb{Z}$ of $\mathbb{Q}/\mathbb{Z}$. Its *layers* are the subgroups $L_n = \langle \overline{1/p^n} \rangle$ for $n \ge 0$.
+
+  A second model of $\mathbb{Z}(p^\infty)$, by complex roots of unity, is given in [[grp.zoo.circle]].
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 94
+  last: 101
+references:
+- grp.zoo.circle
+- grp.zoo.q-mod-z-torsion

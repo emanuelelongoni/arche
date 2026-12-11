@@ -1,0 +1,39 @@
+id: grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B: the upper central series cannot stall.**
+
+  *What it proves.* All three claims of the theorem.
+
+  *Idea.* Each step of the upper series is the centre of a quotient. While the series has not reached $G$, that quotient is a non-trivial finite $p$-group, so its centre is not trivial and the series strictly increases. A strictly increasing chain of subgroups of a finite group must end.
+
+  Let $G$ have order $p^n$ and let $i \ge 0$ with $Z_i \neq G$. Then $G/Z_i$ has order $[G : Z_i]$, a power of $p$ by Lagrange's theorem, and greater than $1$. By [[grp.pgroups.centre-nontrivial]] applied to the finite $p$-group $G/Z_i$, the centre $Z(G/Z_i)$ is non-trivial. By the definition of the upper series that centre is $Z_{i+1}/Z_i$, so $Z_{i+1} \neq Z_i$, and $[Z_{i+1} : Z_i] = \lvert Z(G/Z_i) \rvert$ is a power of $p$ greater than $1$, hence at least $p$.
+
+  Now suppose $Z_0, Z_1, \dots, Z_{m-1}$ are all different from $G$. Applying the previous paragraph to $i = 0, 1, \dots, m - 1$ gives
+
+  $$\lvert Z_m \rvert = [Z_1 : Z_0]\,[Z_2 : Z_1] \cdots [Z_m : Z_{m-1}] \ge p^m .$$
+
+  Since $\lvert Z_m \rvert \le p^n$, this cannot hold with $m > n$. So $Z_i = G$ for some $i \le n$: $G$ is nilpotent of class $c \le n$, and $\lvert Z_i \rvert \ge p^i$ for $i \le c$. Finiteness was used twice: to apply [[grp.pgroups.centre-nontrivial]] to each quotient, and to stop the strictly increasing chain. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 222
+  last: 239
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
+legacy_target: grp.nilpotent.p-groups-nilpotent
+references:
+- grp.cosets.lagrange
+- grp.nilpotent.upper-central-series
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: an iteration along the upper series, with a count of orders.'

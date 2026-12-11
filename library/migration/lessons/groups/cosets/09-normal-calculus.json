@@ -1,0 +1,354 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.cosets.normal-calculus",
+    "title": "Working with normal subgroups, and why normality is not transitive",
+    "cluster": "grp.cosets",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "Used throughout; for instance part 3 of the theorem on a subgroup times a normal subgroup needs H ∩ N to be a subgroup of H, and Exercise 11(b) that V_4 is a subgroup of A_4."
+      },
+      {
+        "id": "grp.foundations.intersection-of-subgroups",
+        "reason": "Part 1 of Proof A on intersections, products and joins, and part 3 of the proof that normal subgroups meeting only in the identity commute, start from the fact that an intersection of subgroups is a subgroup."
+      },
+      {
+        "id": "grp.foundations.generated-subgroup",
+        "reason": "The joins in the theorem on intersections, products and joins, and the cyclic subgroups to which part 3 of the theorem on permuting subgroups and Exercise 16 reduce, are generated subgroups."
+      },
+      {
+        "id": "grp.foundations.join-of-subgroups",
+        "reason": "The joins of part 2 to part 4 of the theorem on intersections, products and joins are joins of subgroups in this sense."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Both proofs that subgroups of a cyclic normal subgroup are normal, and Exercise 18(b), use that every subgroup of a cyclic group ⟨c⟩ is ⟨c^d⟩ for some d ≥ 0, with one subgroup of each order dividing a finite order."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "The example of an element of order 15 and Exercise 7 use that commuting elements of coprime orders m and n have a product of order mn."
+      },
+      {
+        "id": "grp.foundations.cyclic-group",
+        "reason": "Exercise 7(b) concludes that a group of order 15 with an element of order 15 is cyclic."
+      },
+      {
+        "id": "grp.cosets.set-product-laws",
+        "reason": "Part 3 of the proof on permuting subgroups and Exercise 15(a) take inverses of set products, (ST)^{-1} = T^{-1} S^{-1}; Exercise 6 regroups N_1 ⋯ N_m = (N_1 ⋯ N_{m-1}) N_m."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The proof on permuting subgroups writes HK as the union of the left cosets hK and KH as the union of the right cosets Kh."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Part 3 of the theorem on normal subgroups meeting only in the identity, the minimality claim of the false statement on normal products, and Exercises 7, 9, 11 and 18, use that the order of a subgroup of a finite group divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "The example of an element of order 15 uses that every non-identity element of a group of prime order has that order; the solution of Exercise 18(b) uses that a group of prime order is cyclic."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Exercise 9(b) uses the tower law for N ≤ HN ≤ G."
+      },
+      {
+        "id": "grp.cosets.prime-index-maximal",
+        "reason": "Exercise 12(d) uses that a subgroup of prime index is maximal."
+      },
+      {
+        "id": "grp.cosets.coprime-orders-meet-trivially",
+        "reason": "Part 3 of the theorem on normal subgroups meeting only in the identity and Exercise 7(a) are this corollary for two normal subgroups; both re-derive it in place from Lagrange's theorem."
+      },
+      {
+        "id": "grp.cosets.product-fibres",
+        "reason": "Exercise 8 uses that hk = h'k' holds exactly when h' = hx and k' = x^{-1} k for some x in H ∩ K."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Products of finite subgroups are counted as |HK| = |H||K| / |H ∩ K|, for instance in the example of HN in S_4, the minimality claim of the false statement on normal products and Exercises 1, 3, 6 and 15; Exercise 9(a) uses part 1, that HK is a union of [H : H ∩ K] cosets of K."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The preamble, Proof A on intersections, products and joins, and the proofs on a subgroup times a normal subgroup and on maximal permutable subgroups use that HK is a subgroup, and then the join, exactly when HK = KH."
+      },
+      {
+        "id": "grp.cosets.join-of-permuting-family",
+        "reason": "Part 3 of Proof A on intersections, products and joins reads off the join of a family of normal subgroups from this theorem, since normal subgroups permute in pairs; Exercise 6(c) extends Exercise 6(a) to subgroups that permute in pairs."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The proof that the normal subgroups form a modular lattice applies Dedekind's law H(K ∩ L) = HK ∩ L for H ≤ L."
+      },
+      {
+        "id": "grp.cosets.modular-identity-for-permuting-subgroups",
+        "reason": "The remark after the theorem on the modular lattice of normal subgroups says that when M permutes with N ≤ L the products NM and N(M ∩ L) are joins, which is this theorem."
+      },
+      {
+        "id": "grp.cosets.false-one-sided-containment",
+        "reason": "The remark after the proof on maximal permutable subgroups uses this witness: in an infinite group, g M g^{-1} ⊆ M for one g need not be an equality."
+      },
+      {
+        "id": "grp.cosets.conjugate-subgroup",
+        "reason": "The proofs on maximal permutable subgroups and on subgroups of cyclic normal subgroups, and Exercise 11(a), use that g H g^{-1} is a subgroup with the same order as H, and that conjugation by g is a product-preserving bijection."
+      },
+      {
+        "id": "grp.cosets.conjugation-preserves-structure",
+        "reason": "Proof A on intersections, products and joins uses part 2, g(xy)g^{-1} = (g x g^{-1})(g y g^{-1}); Proof B on cyclic normal subgroups and Exercise 16 use part 3 on powers; Exercise 5 uses part 4 on orders; the proof on maximal permutable subgroups and Exercise 15 use part 7 on conjugating sets."
+      },
+      {
+        "id": "grp.cosets.conjugation-respects-meets-and-joins",
+        "reason": "Proof B of the theorem on intersections, products and joins uses that conjugation carries intersections to intersections and joins to joins."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Every proof tests normality by one of its numbered equivalent conditions: 1, g N g^{-1} = N for all g; 2, g N g^{-1} ⊆ N for all g; 3, gN = Ng for all g; 5, N is a union of conjugacy classes."
+      },
+      {
+        "id": "grp.cosets.move-past-normal",
+        "reason": "The proof that a subgroup times a normal subgroup permutes moves h past n as hn = (h n h^{-1}) h."
+      },
+      {
+        "id": "grp.cosets.abelian-all-normal",
+        "reason": "The pair, the definition of Dedekind groups, the false statements on transitivity and on normal products, and Exercises 4, 18 and 21 use that every subgroup of an abelian group is normal in it."
+      },
+      {
+        "id": "grp.cosets.normality-on-generators",
+        "reason": "The example of an element of order 15 and Exercise 20 check normality on generators, in a finite group."
+      },
+      {
+        "id": "grp.cosets.unique-subgroup-of-its-order-normal",
+        "reason": "The solution of Exercise 11 compares its argument with this theorem."
+      },
+      {
+        "id": "grp.cosets.eg-classes-of-small-groups",
+        "reason": "The pair reads off the classes of D_4, and the false statement on transitivity reuses them."
+      },
+      {
+        "id": "grp.cosets.eg-classes-of-dn",
+        "reason": "Exercise 20 conjugates in D_n by r^j s r^{-j} = r^{2j} s and s r^k s^{-1} = r^{-k}."
+      },
+      {
+        "id": "grp.cosets.eg-normal-subgroups-of-s4",
+        "reason": "The examples in S_4, the false statement on normal products and Exercise 4 use that the normal subgroups of S_4 are {e}, V_4, A_4 and S_4."
+      },
+      {
+        "id": "x.grp.cosets.normal-subgroups.02",
+        "reason": "Its lists of the normal subgroups of D_4 and of Q_8 are used in the definition of Dedekind groups, the examples on D_4 and on lattices, the false statement on normal products and Exercise 16."
+      },
+      {
+        "id": "x.grp.cosets.normal-subgroups.07",
+        "reason": "The pair and Exercises 4 and 14 use that the normal subgroups of A_4 are {e}, V_4 and A_4."
+      },
+      {
+        "id": "x.grp.cosets.normal-subgroups.18",
+        "reason": "Its list of the normal subgroups of D_n (the subgroups of the rotations, D_n, and for even n the two subgroups ⟨r^2, s⟩ and ⟨r^2, rs⟩) is used in Exercises 3, 18 and 20 and, for S_3 = D_3, in the false statement on normal products."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The minimality claims of the false statements on transitivity and on normal products, the definition of Dedekind groups and Exercise 13(a) use that every group of order at most 7 is abelian or S_3."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The false statement on transitivity uses the list of the five groups of order 8 to say that D_4 is the only witness of that order."
+      },
+      {
+        "id": "grp.classification.order-up-to-15",
+        "reason": "The minimality claim of the false statement on permutable subgroups and Exercise 18 use the list of groups of order at most 15."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Exercises 16 and 17 work in direct products Q_8 × A and Q_8 × C_n."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "Exercise 16 solves k ≡ 3 (mod 4) and k ≡ 1 (mod m) for odd m by the Chinese remainder theorem."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Q_8 = {±1, ±i, ±j, ±k}, its six subgroups and its products ij = k, ji = -k are used in the definition of Dedekind groups, the lattices example and Exercises 12, 13, 16 and 17."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "D_n has order 2n, with r of order n and s with s r s^{-1} = r^{-1}; D_4 is labelled as in the lesson on normal subgroups."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The remark after the theorem on maximal permutable subgroups uses that the rationals under addition have no maximal subgroup."
+      },
+      {
+        "id": "grp.cosets.eg-factorisations-of-s4",
+        "reason": "The remark after the theorem on permuting subgroups and the false statement on normal products use the factorisation S_4 = DS of this example."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercise 18 lists the subgroups of the dicyclic group of order 12."
+      }
+    ],
+    "techniques": [
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.show-normal-by-uniqueness",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.define-the-smallest-such-object",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.ask-for-the-converse",
+      "tech.drop-a-hypothesis",
+      "tech.tabulate-and-guess",
+      "tech.compare-sizes-to-force-equality"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.permutable-subgroups",
+        "rel": "generalises",
+        "to": "grp.cosets.subgroup-times-normal",
+        "reason": "A normal subgroup permutes with every subgroup, which is part 1 of the theorem on a subgroup times a normal subgroup; the group of order 16 in the false statement on permutable subgroups shows that permutable is strictly weaker than normal."
+      },
+      {
+        "from": "grp.cosets.dedekind-group",
+        "rel": "uses",
+        "to": "grp.zoo.q8",
+        "reason": "Q_8 is the smallest non-abelian group in which every subgroup is normal, and every Hamiltonian group contains it."
+      },
+      {
+        "from": "grp.cosets.normal-intersection-and-product",
+        "rel": "specialises",
+        "to": "grp.cosets.join-of-permuting-family",
+        "reason": "Normal subgroups permute in pairs, so the description of the join of a pairwise permuting family applies to every family of normal subgroups; what is added here is that the join is again normal."
+      },
+      {
+        "from": "grp.cosets.normal-lattice-modular",
+        "rel": "specialises",
+        "to": "grp.cosets.modular-identity-for-permuting-subgroups",
+        "reason": "When N ≤ L and M are normal, M permutes with N and the products NM and N(M ∩ L) are joins, so the identity between joins for permuting subgroups becomes the modular law in the lattice of normal subgroups."
+      },
+      {
+        "from": "grp.cosets.normal-intersection-and-product",
+        "rel": "specialises",
+        "to": "grp.order.normal-subgroup-lattice",
+        "reason": "Parts 1, 3 and 4 say that the normal subgroups form a complete sublattice of the lattice of subgroups, the case of the inner automorphisms in that theorem."
+      },
+      {
+        "from": "grp.cosets.subgroup-of-normal-cyclic",
+        "rel": "specialises",
+        "to": "grp.homs.characteristic-subgroup",
+        "reason": "Every subgroup of a cyclic group is characteristic in it, since an automorphism preserves order and index; a characteristic subgroup of a normal subgroup is normal. Proof A here is that argument for cyclic groups."
+      },
+      {
+        "from": "grp.cosets.subgroup-times-normal",
+        "rel": "illuminates",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "The three facts HN is a subgroup, N is normal in HN, and H ∩ N is normal in H are exactly what is needed to state that HN/N is isomorphic to H/(H ∩ N); Exercise 9 counts both sides."
+      },
+      {
+        "from": "grp.cosets.disjoint-normals-commute",
+        "rel": "illuminates",
+        "to": "grp.series.minimal-normal-subgroups-commute",
+        "reason": "Two different minimal normal subgroups meet only in the identity, so they commute elementwise by this theorem; Exercise 19 proves it."
+      },
+      {
+        "from": "grp.cosets.false-normality-transitive",
+        "rel": "illuminates",
+        "to": "grp.series.subnormal-subgroup",
+        "reason": "Because normality is not transitive, a chain K ⊴ N ⊴ G defines a weaker relation, subnormality, which is transitive by construction."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/normal_calculus.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 17,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (8 objections: 1 gap, 2 unclear, 5 nit); round 2 the changed units, the preamble and the assumes (9 objections: 2 unclear, 7 nit); all 17 resolved; no error of mathematics found"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 139,
+      "last": 145,
+      "text": "# Working with normal subgroups, and why normality is not transitive\n\nThroughout, $G$ is a group with identity $e$. For a subset $S$ and $g \\in G$, $g S g^{-1} = \\lbrace g s g^{-1} : s \\in S \\rbrace$, and products of subsets are set products, $AB = \\lbrace ab : a \\in A,\\ b \\in B \\rbrace$. A subgroup $N$ is normal, $N \\trianglelefteq G$, when it satisfies the equivalent conditions of [[grp.cosets.normal-subgroup]]; this lesson uses four of them, and cites them by their numbers in that unit: (1) $g N g^{-1} = N$ for every $g \\in G$; (2) $g N g^{-1} \\subseteq N$ for every $g$; (3) $gN = Ng$ for every $g$; (5) $N$ is a union of conjugacy classes of $G$. Two subgroups $H$ and $K$ **permute** if $HK = KH$; this is an equality of sets, and it holds exactly when $HK$ is a subgroup, which is then the join $\\langle H, K \\rangle$ ([[grp.cosets.product-is-subgroup]]). Permutations compose right to left, $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. $D_n$ has order $2n$, with a rotation $r$ of order $n$ and a reflection $s$ with $s r s^{-1} = r^{-1}$; in $D_4$ the labels are those of the lesson on normal subgroups: the corners of a square are $1, 2, 3, 4$ in order, $r = (1\\,2\\,3\\,4)$ and $s = (2\\,4)$, so that $r^2 = (1\\,3)(2\\,4)$, $r^2 s = (1\\,3)$, $rs = (1\\,2)(3\\,4)$ and $r^3 s = (1\\,4)(2\\,3)$.\n\n## Two cases first"
+    },
+    {
+      "first": 172,
+      "last": 173,
+      "text": "## Statements"
+    },
+    {
+      "first": 246,
+      "last": 247,
+      "text": "## Proofs"
+    },
+    {
+      "first": 422,
+      "last": 423,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 511,
+      "last": 512,
+      "text": "## Exercises"
+    },
+    {
+      "first": 997,
+      "last": 1063,
+      "text": "## Techniques in this lesson\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: bracket $n m n^{-1} m^{-1}$ two ways to place it in $N \\cap M$.** Used in [[grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both]], in the analysis of [[grp.cosets.false-disjoint-subgroups-commute]], and in Exercises 7, 8, 10, 13 and 19. Where else: [[grp.products.internal-direct-product]]; [[grp.series.minimal-normal-subgroups-commute]]; [[grp.solvable.commutator]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: form $HN$ with $N$ normal, a subgroup of order $|H||N|/|H \\cap N|$.** Used in [[grp.cosets.subgroup-times-normal]], [[grp.cosets.eg-hn-in-s4]] and Exercises 1 and 9. Where else: [[grp.homs.second-isomorphism]]; [[x.grp.cosets.normal-subgroups.20]].\n\n**[[tech.show-normal-by-uniqueness]]: a subgroup that is the only one of its kind is normal.** Used in Proof A of [[grp.cosets.subgroup-of-normal-cyclic]] and in Exercise 11. Where else: [[grp.cosets.unique-subgroup-of-its-order-normal]]; [[grp.sylow.normal-iff-unique]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup of a normal subgroup defined without choices is normal in the whole group.** Used in Exercise 11 and, for cyclic normal subgroups, in Proof A of [[grp.cosets.subgroup-of-normal-cyclic]]; the false statement on transitivity shows why the subgroup must be defined without choices. Where else: [[grp.homs.characteristic-subgroup]].\n\n**[[tech.define-the-smallest-such-object]]: define by \"smallest containing\", then describe from inside.** The join of a family of normal subgroups is defined as the smallest subgroup containing them and described in part 3 of [[grp.cosets.normal-intersection-and-product]] as a set of finite products. Where else: [[grp.cosets.join-of-permuting-family]]; [[grp.cosets.normal-closure]].\n\n**[[tech.search-the-small-groups-first]]: try $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$ in turn.** Used for every witness of the false statements and their minimality claims, and in Exercises 2, 4, 12, 13, 17 and 18. Where else: [[grp.cosets.false-every-subgroup-normal]]; [[grp.zoo.counterexamples]].\n\n**[[tech.test-against-infinite-groups]]: check whether a statement proved by counting survives in an infinite group.** The proof that a maximal permutable subgroup is normal avoids the counting step \"an inclusion of conjugates is an equality\", which fails in infinite groups; Proof A on cyclic normal subgroups treats the infinite cyclic case separately and Proof B avoids the split. Where else: [[grp.cosets.false-one-sided-containment]]; [[grp.cosets.false-infinite-intersection-finite-index]].\n\n**[[tech.ask-for-the-converse]]: state the converse and test it.** The false statements on permutable subgroups (converse of \"normal implies permutable\") and on normal products (converse of \"two normal factors give a normal product\") are converses that fail, with their smallest witnesses. Where else: [[grp.cosets.false-all-subgroups-normal-implies-abelian]]; [[grp.cosets.false-converse-of-lagrange]].\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** The false statement on subgroups meeting only in the identity drops the normality of one factor; Exercise 6(b) and (c) drops the permuting of the factors. Where else: [[grp.cosets.false-dedekind-without-containment]]; [[grp.cosets.false-euler-without-coprime]].\n\n**[[tech.tabulate-and-guess]]: compute small cases and guess.** Exercise 18 tabulates the groups of order at most $12$, and the dihedral cases lead to the statement of Exercise 20. Where else: [[x.grp.cosets.normal-subgroups.18]]; [[x.grp.cosets.conjugation.02]].\n\n**[[tech.compare-sizes-to-force-equality]]: an inclusion between finite sets of the same size is an equality.** Used in Exercises 1 and 11(b), where a subgroup or subset of a known group with the right number of elements is that group. Where else: [[grp.cosets.factorisation-criterion]]; [[grp.cosets.false-conjugate-into-is-equal]].\n\nThe proof on maximal permutable subgroups, Exercise 15 and Exercise 16 turn on moves that the registry does not record: rewriting a conjugate of $H$ as a conjugate by an element of that conjugate, and realising a conjugate as a power of the element by solving congruences for the exponent. Exercises 3, 5, 14, 15, 16, 20 and 21 use no registered technique; each says so in its solution.\n\n## Connections\n\n- **What the lesson uses.** The equivalent conditions for normality ([[grp.cosets.normal-subgroup]]) and moving an element past a normal subgroup ([[grp.cosets.move-past-normal]]); products of subgroups, their sizes and when they are subgroups ([[grp.cosets.product-formula]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.join-of-permuting-family]]); Dedekind's law ([[grp.cosets.dedekind-law]]); conjugation of subgroups and of lattices of subgroups ([[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugation-respects-meets-and-joins]]).\n- **What uses it.** Quotient groups need $N \\trianglelefteq G$ and the second isomorphism theorem needs exactly [[grp.cosets.subgroup-times-normal]] ([[grp.homs.second-isomorphism]]). Internal direct products rest on [[grp.cosets.disjoint-normals-commute]] ([[grp.products.internal-direct-product]]). The lattice of normal subgroups and its modularity are studied in [[grp.order.normal-subgroup-lattice]] and [[grp.order.modular-lattice]]. Minimal normal subgroups ([[grp.series.minimal-normal-subgroups-commute]]) and characteristic subgroups ([[grp.homs.characteristic-subgroup]]) use the rules here.\n- **What it generalises or specialises.** The theorem on permutable subgroups contains part 1 of the theorem on a subgroup times a normal subgroup; the theorem on joins of normal subgroups is the case of [[grp.cosets.join-of-permuting-family]] in which every pair permutes because of normality; the modular law for normal subgroups is a case of [[grp.cosets.modular-identity-for-permuting-subgroups]]; Proof A on cyclic normal subgroups is the case of cyclic groups of \"characteristic in normal is normal\".\n- **What it is easily confused with.** Normality is not transitive ([[grp.cosets.false-normality-transitive]]), and its failure is the reason for the notion of a subnormal subgroup ([[grp.series.subnormal-subgroup]]). Subgroups meeting only in the identity need not commute unless both are normal ([[grp.cosets.false-disjoint-subgroups-commute]]). Permutable is weaker than normal ([[grp.cosets.false-permutable-is-normal]]), though the two agree for maximal subgroups. A normal product need not have a normal factor ([[grp.cosets.false-normal-product-has-normal-factor]]). Two groups with the same lattice of normal subgroups need not be isomorphic ($D_4$ and $Q_8$ in [[grp.cosets.eg-normal-subgroup-lattices]]).\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text of the lesson, examined every unit. It recomputed every permutation product, the classes of $D_4$, $HN$ in $S_4$, the subgroups of order $8$ of $S_4$, the group of order $30$, the factorisation $S_4 = DS = SD$, $T_1 T_2 T_3 = S_3$, the subgroups of the dicyclic group and the computations in the group of order $16$; it confirmed by its own script the group-level claims (the permutable non-normal subgroup of order $2$ in the group of order $16$ and the absence of one in smaller non-abelian groups and in $S_4$; the T-groups of order at most $12$; $D_n$ for $3 \\le n \\le 16$; $Q_8 \\times C_n$ for $n \\le 12$ and $Q_8 \\times C_2 \\times C_2$; no proper $H \\le S_4$ with $H \\cdot g H g^{-1} = S_4$); and it re-derived every proof, including the infinite cases. It found no error of mathematics and raised eight objections: one gap, two unclear passages and five nits. All eight are fixed; none is open. Every unit is now marked `attacked`.\n\n1. *gap*, x.grp.cosets.normal-calculus.18. Part (b) asked for a condition covering all the T-groups found in (a), and the condition given (every proper normal subgroup is cyclic) does not cover $D_6$ and some abelian groups, as the solution itself said. **fixed:** (b) now asks for a sufficient condition covering $S_3$, $D_5$, $Q_8$ and the dicyclic group, its proof, and which T-groups of (a) it misses. Re-deriving the answer showed that the old remark \"the non-cyclic abelian groups\" was also inexact: $C_2 \\times C_2$ and $C_3 \\times C_3$ satisfy the condition. The answer now says it misses exactly $D_6$, $C_2 \\times C_4$, $C_2 \\times C_2 \\times C_2$ and $C_2 \\times C_6$, and a new paragraph proves both lists; the script builds the five non-cyclic abelian groups of order at most $12$ and asserts which satisfy the condition.\n2. *unclear*, grp.cosets.normal-lattice-modular. The remark \"the same identity holds for any subgroups $N \\le L$ and any $M$ that permutes with $N$\" suggested that permuting is needed for the identity of sets, which Dedekind's law gives for any $M$. **fixed:** the remark now says that as an identity of sets it holds for any subgroups by [[grp.cosets.dedekind-law]], and that when $M$ permutes with $N$ both sides are joins ([[grp.cosets.modular-identity-for-permuting-subgroups]]); the `assumes` reason for the latter is updated.\n3. *unclear*, x.grp.cosets.normal-calculus.05. \"Condition 5 of [[grp.cosets.normal-subgroup]]\" used a numbering the lesson's preamble did not show. **fixed in wording:** the citation itself was right (the cited unit lists seven conditions and number 5 is \"a union of conjugacy classes\", and the conditions 1, 2, 3 cited elsewhere match it too), but the preamble listed four conditions unnumbered and in its own order. The preamble now numbers them (1), (2), (3), (5), as in the cited unit, and says so; the solution of Exercise 5 names the condition beside its number; the `assumes` reason gives the numbers.\n4. *nit*, grp.cosets.dedekind-group. The normality of the six subgroups of $Q_8$ was cited to a unit not in `assumes`. **fixed:** it is now cited to [[x.grp.cosets.normal-subgroups.02]], which is in `assumes` and whose reason now names this use.\n5. *nit*, grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both. Part 3 cited a lesson id rather than the corollary on intersections of finite subgroups, which is in `assumes` and whose reason said part 3 used it. **fixed:** the gate's check for banned words flags the corollary's id, `grp.cosets.coprime-orders-meet-trivially`, wherever it is written as a reference in the body, in the *Uses* line as in the prose, since its last word is one FORMAT.md forbids. So part 3 now proves the fact in place from [[grp.cosets.lagrange]] ($N \\cap M$ is a subgroup of both, so its order divides both coprime orders), names the corollary's id in code type, and *Uses* cites [[grp.cosets.lagrange]] only. The `assumes` entry for the corollary is kept, with a reason that says it is used in part 3, in the example of an element of order $15$ and in Exercise 7(a), and re-derived in place.\n6. *nit*, four units cited, as support, units not in `assumes`. **fixed:** grp.cosets.false-normal-product-has-normal-factor now counts the product of two different subgroups of order $2$ of $S_3$ as $2 \\cdot 2 / 1 = 4$ by [[grp.cosets.product-formula]] and rules it out as a subgroup by [[grp.cosets.lagrange]], since $4 \\nmid 6$; the script asserts the count. x.grp.cosets.normal-calculus.06 now writes out $T_1 T_2$ and its four products with $(2\\,3)$, and the script asserts each product. For grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate, [[grp.cosets.false-one-sided-containment]] is added to `assumes` with its reason, since its witness cannot be restated in a line. In x.grp.cosets.normal-calculus.16 the citation of the primary decomposition is gone with the fix of objection 8.\n7. *nit*, grp.cosets.permutable-subgroups. \"This holds in particular … when $K \\trianglelefteq G$; by symmetry, also when $H \\trianglelefteq G$\" read as if the hypothesis $hK = Kh$ held when $H$ is normal, which can fail. **fixed:** part 1 now says that the hypothesis holds when the elements commute and when $K$ is normal, and that when instead $H$ is normal the hypothesis may fail but the argument with the letters exchanged still gives $HK = KH$.\n8. *nit*, x.grp.cosets.normal-calculus.16. The remark after the proof said \"the same argument works for $Q_8 \\times E \\times B$ in general\", as if that case needed more, and reached the finite case through the primary decomposition. **fixed:** the remark now shows directly that $A = E \\times B$ meets the hypothesis, as $(x, b)$ has order $\\mathrm{lcm}(|x|, |b|)$, which is $|b|$ or $2|b|$ with $|b|$ odd; so Exercise 16 contains the \"if\" half of the classification.\n\nUnits changed in substance in round 1, for a second attack: x.grp.cosets.normal-calculus.18 (statement of (b), the answer and a new paragraph in the solution); x.grp.cosets.normal-calculus.06 (part (b)); x.grp.cosets.normal-calculus.16 (the remark after the proof); grp.cosets.false-normal-product-has-normal-factor (the minimality paragraph); grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both (part 3 and *Uses*). Changed in wording only: grp.cosets.normal-lattice-modular, grp.cosets.permutable-subgroups, grp.cosets.dedekind-group, x.grp.cosets.normal-calculus.05, the preamble, and the front matter (`assumes` reasons for the normal-subgroup conditions, the modular identity, the coprime corollary, Lagrange's theorem, the product formula and Exercise 2 of the lesson on normal subgroups; the new entry for [[grp.cosets.false-one-sided-containment]]). No new unit ids were created.\n\n**Attack, round 2 (2026-12-05).** A second agent read the units changed in round 1, the preamble and the front matter, recomputed the concrete claims there ($D_4$ labels, the flawed step and witness of Exercise 5, the products of Exercise 6, the factorisation $S_4 = DS = SD$, the $D_4$ witness for normal products, the T-groups of order at most $12$ and the dicyclic group, the CRT argument of Exercise 16) and found them correct. It confirmed that round-1 fixes 1 and 3 to 8 resolve their objections. It raised nine objections: two unclear passages and seven nits, no error and no gap. All nine are resolved; none is open.\n\n9. *unclear*, grp.cosets.normal-lattice-modular. Round-1 fix 2 said that when $M$ permutes with $N$ \"both sides are joins\"; the right side $NM \\cap L$ is a meet, not a join, and the `assumes` reason repeated the phrase. **fixed:** re-derived from [[grp.cosets.modular-identity-for-permuting-subgroups]]: the remark now says that the products $NM$ and $N(M \\cap L)$ are subgroups (the second as it equals $NM \\cap L$), hence the joins $N \\vee M$ and $N \\vee (M \\cap L)$, and that the identity is then the modular law for this triple in the lattice of all subgroups. The `assumes` reason now says \"the products NM and N(M ∩ L) are joins\".\n10. *unclear*, x.grp.cosets.normal-calculus.18. \"$S_3 \\times C_n$ for odd $n$\" pointed the reader at a family that already fails at $n = 3$. **fixed:** re-derived: in $S_3 \\times C_3$, $K = \\langle ((1\\,2\\,3), c) \\rangle$ is normal in the abelian normal subgroup $A_3 \\times C_3$, and its conjugate by $((1\\,2), e)$ is $((1\\,3\\,2), c) \\notin K$. The paragraph now says that testing suggests $S_3 \\times C_n$ is a T-group exactly when $3 \\nmid n$, notes $D_6 \\cong S_3 \\times C_2$, and gives the failure for every $n$ divisible by $3$ with $c' = c^{n/3}$. The script asserts the T-group property for $1 \\le n \\le 12$ (true exactly when $3 \\nmid n$), that $S_3 \\times C_2$ has the element orders of $D_6$, and, for $n = 3, 6, 9, 12$, the subgroups $A_3 \\times C_n$ and $K$ and the conjugate. The claim for all $n$ prime to $3$ is stated as a finding of the tests, not proved.\n11. *nit*, x.grp.cosets.normal-calculus.18. The covering sentence of (b) said the proper normal subgroups of $Q_8$ were \"in the lists above\", but (a) listed none. **fixed:** (b) now lists the five proper subgroups of $Q_8$, all normal and cyclic ([[grp.cosets.dedekind-group]]); the script asserts it.\n12. *nit*, x.grp.cosets.normal-calculus.16. The step from $g x g^{-1} \\in \\langle x \\rangle$ to the normality of $\\langle x \\rangle$ was not stated, and the normality of $\\langle q \\rangle$ in $Q_8$ was uncited. **fixed:** the solution now says $h x^t h^{-1} = (h x h^{-1})^t \\in \\langle x \\rangle$ (part 3 of [[grp.cosets.conjugation-preserves-structure]]) and applies condition 2, and cites [[x.grp.cosets.normal-subgroups.02]] for $\\langle q \\rangle \\trianglelefteq Q_8$.\n13. *nit*, grp.cosets.false-normal-product-has-normal-factor. The minimality paragraph cited nothing for \"abelian or $S_3$\", did not say why abelian groups fail, and did not support \"the non-normal subgroups of $S_3$ are the three of order $2$\". **fixed:** it now cites [[grp.cosets.abelian-all-normal]], [[grp.classification.order-up-to-7]] and [[x.grp.cosets.normal-subgroups.18]] (for $S_3 = D_3$), and finds the other subgroups of $S_3$ by Lagrange's theorem and the elements of order $3$. The script asserts the subgroup orders $1, 2, 2, 2, 3, 6$ of $S_3$ and the three subgroups of order $2$.\n14. *nit*, grp.cosets.false-normal-product-has-normal-factor. The witness with $HK = G$ rested on a unit not in `assumes`. **fixed:** the witness is now given in place: $D$ (order $8$) and $S$ (the stabiliser of $4$) with $DS = S_4$ by [[grp.cosets.eg-factorisations-of-s4]], neither normal by the orders of the normal subgroups of $S_4$ ([[grp.cosets.eg-normal-subgroups-of-s4]]); the old reference stays as \"see also\". The script asserts $|D| = 8$, $|S| = 6$, $DS = S_4$, that neither is normal and the orders $1, 4, 12, 24$.\n15. *nit*, grp.cosets.permutable-subgroups.proof-union-of-cosets-both-ways. Part 3 went from $HK \\subseteq KH$ to $HK = KH$ through condition letters of [[grp.cosets.product-is-subgroup]] that the lesson never shows. **fixed:** the step is proved in place by taking inverses, $KH = (HK)^{-1} \\subseteq (KH)^{-1} = HK$, by parts 3 and 5 of [[grp.cosets.set-product-laws]]; *Uses* now lists that unit in place of [[grp.cosets.product-is-subgroup]], which the proof no longer cites.\n16. *nit*, grp.cosets.disjoint-normals-commute and its proof. The proof uses less than normality in $G$, and part 3 uses that $N \\cap M$ is a subgroup without citing it; the attacker also noted that the reason given for round-1 fix 5 (the banned-word rule) could not be checked from the lesson. **fixed:** the remark after the proof now says that parts 1 and 2 need only that each of $N$, $M$ normalises the other; part 3 and *Uses* cite [[grp.foundations.intersection-of-subgroups]]. **answered** on the last point: the rule is section 9 of `lessons/FORMAT.md`, and the gate `tools/check_lessons.py` enforces it with a pattern that contains the last word of the corollary's id; the lesson cannot show this, and need not.\n17. *nit*, front matter `assumes`. Twelve reasons did not match how the body uses the unit (for instance Exercise 19 checks no subgroup, the classes of $Q_8$ are never read off, Exercises 3 and 14 conjugate nothing in $D_n$). **fixed:** each was re-checked against the body and rewritten to name the main places that use the unit, without claiming to list them all: [[grp.foundations.subgroup]], [[grp.cosets.eg-classes-of-small-groups]], [[grp.cosets.eg-classes-of-dn]], [[x.grp.cosets.normal-subgroups.02]], [[x.grp.cosets.normal-subgroups.18]], [[x.grp.cosets.normal-subgroups.07]], [[grp.cosets.abelian-all-normal]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.join-of-permuting-family]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]], and the corollary on intersections of finite subgroups, whose reason now says that the two places that are instances of it re-derive it in place. The same re-check corrected four reasons the attacker did not name: [[grp.cosets.conjugate-subgroup]] (Exercise 11(a), not Exercise 15), [[grp.foundations.subgroups-of-cyclic]] (Exercise 18(b), not Exercise 20), [[grp.cosets.set-product-laws]] and [[grp.cosets.product-is-subgroup]] (after objection 15), and it added the new uses from objections 13, 14 and 16 to the reasons of [[grp.cosets.eg-normal-subgroups-of-s4]], [[grp.cosets.eg-factorisations-of-s4]] and [[grp.foundations.intersection-of-subgroups]].\n\nUnits changed in substance in round 2: x.grp.cosets.normal-calculus.18 (the covering sentence for $Q_8$ and the paragraph on $S_3 \\times C_n$); grp.cosets.false-normal-product-has-normal-factor (the witness with $HK = G$ and the minimality paragraph); grp.cosets.permutable-subgroups.proof-union-of-cosets-both-ways (part 3 and *Uses*); grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both (the remark on weaker hypotheses, part 3 and *Uses*). Changed in wording only: grp.cosets.normal-lattice-modular; x.grp.cosets.normal-calculus.16 (a stated step and a citation); the front matter (`assumes` reasons and `checks.attack`). No new unit ids were created, and no `check` attribute changed.\n\n**Script.** `checks/normal_calculus.py` is plain Python with its own right-to-left composition of permutations, and recomputes every permutation product written in the lesson. It builds $S_3$, $S_4$, $A_4$, $D_4$ with the labels of the lesson, $D_n$ for $3 \\le n \\le 16$, $Q_8$, the dicyclic group of order $12$, the group of order $16$ of affine maps of $\\mathbb{Z}/8$, a group of order $30$ in $S_8$, and $Q_8 \\times C_n$ for $n \\le 8$ and $Q_8 \\times C_2 \\times C_2$, and lists all their subgroups by closing up joins of cyclic subgroups. It asserts the concrete claims of the units marked `script`: the two towers of the pair and the conjugates that break them; the elements of $HN$ in $S_4$, the generator $\\rho$, the conjugate $\\rho (1\\,2) \\rho^{-1}$, and that the three subgroups $\\langle (1\\,i) \\rangle V_4$ are all the subgroups of order $8$; the group of order $30$ and its element of order $15$; $D_4 = RV$; the normal subgroups of $D_4$, $Q_8$ and $S_4$ and the failure of the distributive law in $D_4$; the witnesses of all five false statements, with their minimality claims (no transitivity failure in the groups of order less than $8$; no permutable non-normal subgroup in the eight non-abelian groups of order less than $16$, which it checks are of the stated orders and pairwise distinguished by element orders where orders agree; no normal product with non-normal factors in $S_3$, with the count of $4$ elements for two different subgroups of order $2$), the relation $b a b^{-1} = a^5$, the element $a b a^{-1} = a^4 b$, the lemma on subgroups of order $2$ for every subgroup of the group of order $16$, and that any two of its subgroups permute; that $Q_8$ is Hamiltonian and $S_3$ is not Dedekind; and the answers to Exercises 1, 2, 3, 4, 5 (the witness), 6(b) (with each product written in the solution), 11(b), 12, 13, 14, 15(b), 18 (including that the three subgroups of order $4$ of the dicyclic group are conjugate, and, for (b), which of the groups of (a), among them the five non-cyclic abelian groups of order at most $12$, have every proper normal subgroup cyclic), 19 (in $D_6$) and 21; since round 2 also the subgroups of $S_3$ and the $S_4$ witness with $HK = G$ for the false statement on normal products, the proper subgroups of $Q_8$, and $S_3 \\times C_n$ for $n \\le 12$ in Exercise 18. It also checks, as instances only, which do not earn the mark `script`: Exercise 7 in the group of order $30$ and in $C_{15}$; Exercises 16 and 17(b) for $Q_8 \\times C_n$ with $n \\le 8$ and for $Q_8 \\times C_2 \\times C_2$, with the subgroup of 17(a); Exercise 20 for $3 \\le n \\le 16$, with the subgroups $K$ and $N$ of its solution; the remark after the theorem on permuting subgroups ($S_4 = DS = SD$, the two cosets of $S$, and $(1\\,2) D \\ne D (1\\,2)$) and that the permutable subgroups of $S_4$ are its normal ones; parts 1 and 2 of the theorem on intersections and products, the theorem on a subgroup times a normal subgroup, the modular law, the restriction of normality, the commuting of normal subgroups meeting only in the identity, and the theorem on cyclic normal subgroups, for every relevant choice in $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$ and $D_6$; Exercise 6(a) for all triples of normal subgroups of $D_4$, $S_4$, $Q_8$ and $D_6$; and, in those groups and in the group of order $16$, that every maximal subgroup permuting with its conjugates is normal and that no proper subgroup $H$ has $H \\cdot g H g^{-1} = G$.\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments about products, conjugates, normality and the modular law. SageMath independently checked the subgroup and lattice identities through $S_4$, the cyclic test for permutability, and the minimal orders of the stated counterexamples. The lesson's computation script passed."
+    }
+  ],
+  "units": [
+    "grp.cosets.pair-reflection-in-d4-and-double-transposition-in-a4",
+    "grp.cosets.normal-intersection-and-product",
+    "grp.cosets.subgroup-times-normal",
+    "grp.cosets.permutable-subgroups",
+    "grp.cosets.maximal-permutable-normal",
+    "grp.cosets.normal-lattice-modular",
+    "grp.cosets.normality-is-relative",
+    "grp.cosets.disjoint-normals-commute",
+    "grp.cosets.subgroup-of-normal-cyclic",
+    "grp.cosets.dedekind-group",
+    "grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor",
+    "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join",
+    "grp.cosets.subgroup-times-normal.proof-move-n-across-h",
+    "grp.cosets.permutable-subgroups.proof-union-of-cosets-both-ways",
+    "grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate",
+    "grp.cosets.normal-lattice-modular.proof-apply-dedekind-law",
+    "grp.cosets.normality-is-relative.proof-restrict-the-conjugators",
+    "grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both",
+    "grp.cosets.subgroup-of-normal-cyclic.proof-unique-subgroup-of-its-order",
+    "grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator",
+    "grp.cosets.eg-hn-in-s4",
+    "grp.cosets.eg-element-of-order-fifteen",
+    "grp.cosets.eg-d4-product-of-normal-abelian",
+    "grp.cosets.eg-normal-subgroup-lattices",
+    "grp.cosets.false-normality-transitive",
+    "grp.cosets.false-disjoint-subgroups-commute",
+    "grp.cosets.false-intersection-with-normal-is-normal",
+    "grp.cosets.false-permutable-is-normal",
+    "grp.cosets.false-normal-product-has-normal-factor",
+    "x.grp.cosets.normal-calculus.01",
+    "x.grp.cosets.normal-calculus.02",
+    "x.grp.cosets.normal-calculus.03",
+    "x.grp.cosets.normal-calculus.04",
+    "x.grp.cosets.normal-calculus.05",
+    "x.grp.cosets.normal-calculus.06",
+    "x.grp.cosets.normal-calculus.07",
+    "x.grp.cosets.normal-calculus.08",
+    "x.grp.cosets.normal-calculus.09",
+    "x.grp.cosets.normal-calculus.10",
+    "x.grp.cosets.normal-calculus.11",
+    "x.grp.cosets.normal-calculus.12",
+    "x.grp.cosets.normal-calculus.13",
+    "x.grp.cosets.normal-calculus.14",
+    "x.grp.cosets.normal-calculus.15",
+    "x.grp.cosets.normal-calculus.16",
+    "x.grp.cosets.normal-calculus.17",
+    "x.grp.cosets.normal-calculus.18",
+    "x.grp.cosets.normal-calculus.19",
+    "x.grp.cosets.normal-calculus.20",
+    "x.grp.cosets.normal-calculus.21"
+  ]
+}

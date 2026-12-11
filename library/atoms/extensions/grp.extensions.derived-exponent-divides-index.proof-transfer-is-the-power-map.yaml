@@ -1,0 +1,39 @@
+id: grp.extensions.derived-exponent-divides-index.proof-transfer-is-the-power-map
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the exponent theorem: the transfer to the centre.**
+
+  *Idea.* The transfer from $G$ to its centre is $g \mapsto g^n$. It is a homomorphism into an abelian group, so it kills every commutator, and therefore all of $G'$.
+
+  Put $H = Z(G)$, which has index $n$. Item 2 of [[grp.extensions.transfer-into-central-subgroup]] applies, since $H \le Z(G)$: it gives $H' = \lbrace e \rbrace$ (as $H$ is abelian), so that the transfer takes values in $H/H' = H$, and that the transfer $V \colon G \to H$ is $V(g) = g^n$. In particular $g \mapsto g^n$ is a homomorphism from $G$ to $Z(G)$.
+
+  A homomorphism carries a commutator to a commutator ([[grp.solvable.commutator-identities]], item 6): $V([a, b]) = [V(a), V(b)]$. Both $V(a)$ and $V(b)$ lie in the abelian group $Z(G)$, so their commutator is $e$. Hence the kernel of $V$, a subgroup of $G$, contains every commutator, and so contains the subgroup $G'$ they generate. For $g \in G'$ this says $g^n = V(g) = e$. $\blacksquare$
+
+
+  The strong part is that $g \mapsto g^n$ is a homomorphism at all. Lagrange's theorem in $G/Z(G)$ gives only that $g^n \in Z(G)$ for each $g$, which says nothing about $g^n$ being $e$ when $g \in G'$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 176
+  last: 189
+cited_uses:
+- atom: grp.extensions.transfer-into-central-subgroup
+  citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.solvable.commutator-identities]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.commutator-identities
+  citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.solvable.commutator-identities]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.extensions.transfer-into-central-subgroup]], [[grp.solvable.commutator-identities]],
+    [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.extensions.derived-exponent-divides-index
+references:
+- grp.extensions.transfer-into-central-subgroup
+- grp.solvable.commutator-identities
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.extensions.transfer-into-central-subgroup]], [[grp.solvable.commutator-identities]], [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct.

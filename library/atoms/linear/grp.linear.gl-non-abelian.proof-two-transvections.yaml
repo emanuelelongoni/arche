@@ -1,0 +1,36 @@
+id: grp.linear.gl-non-abelian.proof-two-transvections
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $GL_n(F)$ is not abelian for $n \ge 2$.**
+
+  *Idea.* Two elementary transvections in the top left corner already fail to commute, and the difference between their two products is $e_{11} - e_{22}$, which is not $0$ in any field.
+
+  For $n = 1$, $GL_1(F) = F^\ast$ is abelian because multiplication in a field is commutative.
+
+  Let $n \ge 2$. The matrices $E_{12}(1) = I + e_{12}$ and $E_{21}(1) = I + e_{21}$ have determinant $1$, being triangular with $1$ on the diagonal, so they lie in $GL_n(F)$. The products of the matrices $e_{ij}$ obey $e_{ij} e_{kl} = e_{il}$ if $j = k$ and $e_{ij} e_{kl} = 0$ otherwise (multiply the matrices). So
+
+  $$\begin{aligned} E_{12}(1)\, E_{21}(1) &= I + e_{12} + e_{21} + e_{12}e_{21} = I + e_{12} + e_{21} + e_{11}, \\ E_{21}(1)\, E_{12}(1) &= I + e_{21} + e_{12} + e_{21}e_{12} = I + e_{12} + e_{21} + e_{22}. \end{aligned}$$
+
+  The two products differ by $e_{11} - e_{22}$, whose $(1,1)$ entry is $1 \ne 0$ in every field. So they are different, and $GL_n(F)$ is not abelian. Over $\mathbb{F}_2$ with $n = 2$ these are the products $ul = r$ and $lu = r'$ of the pair. $\blacksquare$
+
+
+  A second idea comes to mind, to embed a non-abelian group of permutations by permutation matrices (Exercise 10), but it needs $n \ge 3$, since $S_2$ is abelian. For $n = 2$ over $\mathbb{F}_2$ a counting argument works instead. In an abelian group the elements $x$ with $x^2 = e$ form a subgroup, since $(xy)^2 = x^2y^2$ there. $GL_2(\mathbb{F}_2)$ has three elements of order $2$ ([[grp.linear.eg-gl2-f2]]), so with $I$ that subgroup would have order $4$, which does not divide $6$ ([[grp.cosets.lagrange]]). So $GL_2(\mathbb{F}_2)$ is not abelian, and no pair of non-commuting elements is named. The same count works over some other fields but not over all. In $GL_2(\mathbb{F}_3)$, of order $48$, the elements with $x^2 = I$ are $I$, $-I$ and the $12$ conjugates of $\mathrm{diag}(1, -1)$, $14$ in all, and $14$ does not divide $48$. In $GL_2(\mathbb{F}_5)$, of order $480$, there are $32$ of them, and $32$ divides $480$, so the count proves nothing there; over an infinite field there is no finite order to divide. So the proof above is the one that covers every field.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 198
+  last: 215
+cited_uses:
+- atom: grp.linear.general-linear-group
+  citation: '[[grp.linear.general-linear-group]].'
+legacy_target: grp.linear.gl-non-abelian
+references:
+- grp.cosets.lagrange
+- grp.linear.eg-gl2-f2
+- grp.linear.general-linear-group
+annotations:
+  uses_note:
+  - '[[grp.linear.general-linear-group]].'
+  packaging:
+  - 'Direct: a witness.'

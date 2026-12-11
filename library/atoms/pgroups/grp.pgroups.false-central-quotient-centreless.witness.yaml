@@ -1,0 +1,18 @@
+id: grp.pgroups.false-central-quotient-centreless.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $D_4$, with $Z(D_4) = \lbrace e, r^2 \rbrace$. The quotient has order $4$; every element of $D_4$ squares into $\lbrace e, r^2 \rbrace$, so every element of the quotient has order at most $2$, and the quotient is $V_4$, which is abelian and is its own centre.
+
+  *Where the argument fails.* A coset $xZ(G)$ is central in $G/Z(G)$ when $x g x^{-1} g^{-1} \in Z(G)$ for every $g$, not when $x g x^{-1} g^{-1} = e$. In $D_4$, $r s r^{-1} s^{-1} = r^2$, which is central but not $e$. For finite $p$-groups the statement fails every time it can: if $G$ is non-abelian then $G/Z(G)$ is a non-trivial $p$-group, so by [[grp.pgroups.centre-nontrivial]] it has a non-trivial centre. Taking the preimage of that centre, and repeating, is the upper central series of [[grp.nilpotent.central-series]].
+
+  **Dropping the hypotheses of the centre theorem.** Without finiteness: the wreath product above. Without "$p$-group": $S_3$ and $A_4$. Without "non-trivial": the trivial group, whose centre has order $1$, not divisible by $p$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 352
+  last: 362
+refutes: grp.pgroups.false-central-quotient-centreless
+references:
+- grp.nilpotent.central-series
+- grp.pgroups.centre-nontrivial

@@ -1,0 +1,48 @@
+id: x.grp.order.zorn.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $\mathcal{C}$ be a chain of subgroups. Let $\mathcal{F}$ be the set of chains of subgroups of $G$ that contain $\mathcal{C}$, each a subset of the set of all subgroups of $G$, ordered by inclusion. $\mathcal{C} \in \mathcal{F}$. Let $\mathcal{T}$ be a chain in $\mathcal{F}$ and $\mathcal{U}$ its union, a set of subgroups containing $\mathcal{C}$. Two subgroups $H, K \in \mathcal{U}$ lie in members $T_1, T_2$ of $\mathcal{T}$, and the larger of $T_1, T_2$ contains both; it is a chain, so $H$ and $K$ are comparable. So $\mathcal{U}$ is a chain and $\mathcal{U} \in \mathcal{F}$. By [[grp.order.zorn-for-set-families]] there is a maximal member $\mathcal{M}$ of $\mathcal{F}$. It is a maximal chain: a chain containing $\mathcal{M}$ contains $\mathcal{C}$, so lies in $\mathcal{F}$, and equals $\mathcal{M}$. This is the Hausdorff maximality principle for posets of subgroups; the same proof works in every poset ([[grp.order.hausdorff-maximality]]).
+
+  (b) **Answer.** The maximal chains containing $12\mathbb{Z}$ are the sets
+
+  $$\lbrace \mathbb{Z}, d_1\mathbb{Z}, d_2\mathbb{Z}, 12\mathbb{Z}, n_1\mathbb{Z}, n_2\mathbb{Z}, \dots \rbrace \cup \lbrace \lbrace 0 \rbrace \rbrace ,$$
+
+  where $(1, d_1, d_2, 12)$ is one of $(1, 2, 4, 12)$, $(1, 2, 6, 12)$, $(1, 3, 6, 12)$, and $n_0 = 12$, $n_k = n_{k-1} p_k$ for an arbitrary sequence of primes $p_1, p_2, \dots$. There are three choices above $12\mathbb{Z}$ and uncountably many below.
+
+  *Why.* Recall $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n \mid m$. Let $T$ be a maximal chain containing $12\mathbb{Z}$.
+
+  - $\mathbb{Z}$ and $\lbrace 0 \rbrace$ are comparable with every subgroup, so adding them to $T$ keeps a chain; by maximality both lie in $T$.
+  - *No gaps.* If $d\mathbb{Z} \supsetneq d'\mathbb{Z}$ are members of $T$ with $d' \ne 0$ and no member strictly between them, then $d'/d$ is prime (here $d, d' > 0$, taking non-negative generators, and $d \mid d'$). The case $d' = 0$, a member just above $\lbrace 0 \rbrace$, is left to the point on members below $12\mathbb{Z}$, which shows that it does not occur. Otherwise $d' = dab$ with $a, b > 1$, and $da\mathbb{Z}$ lies strictly between them. Every member $e\mathbb{Z}$ of $T$ either contains $d\mathbb{Z}$ or is strictly inside it; in the second case it is comparable with $d'\mathbb{Z}$ and not strictly between, so it lies inside $d'\mathbb{Z}$. Either way $e\mathbb{Z}$ is comparable with $da\mathbb{Z}$, and $T \cup \lbrace da\mathbb{Z} \rbrace$ is a larger chain, against maximality.
+  - *Above $12\mathbb{Z}$.* The members containing $12\mathbb{Z}$ are $d\mathbb{Z}$ with $d$ a positive divisor of $12$; they form a chain from $\mathbb{Z}$ to $12\mathbb{Z}$, finite, with prime steps by the previous point. As $12 = 2 \cdot 2 \cdot 3$, there are exactly three such chains of divisors, listed in the answer.
+  - *Below $12\mathbb{Z}$.* The non-zero members inside $12\mathbb{Z}$ are $n\mathbb{Z}$ with $12 \mid n$, $n > 0$, totally ordered by divisibility. Divisibility between positive integers implies $\le$, so listing them in increasing size lists them along the chain, and each has only finitely many members above it; so they form a sequence $12 = n_0 < n_1 < \cdots$, finite or infinite, with each dividing the next, and with prime steps by the no-gaps point. If it were finite with last term $n$, then $2n\mathbb{Z}$, which lies inside $n\mathbb{Z}$ and contains $\lbrace 0 \rbrace$, could be added, against maximality. So it is infinite.
+  - *Every member is accounted for.* Every member is comparable with $12\mathbb{Z}$, so it is $\lbrace 0 \rbrace$ or above $12\mathbb{Z}$ or a non-zero member below it.
+
+  Conversely, each set of the described form is a chain, and it is maximal. Let $e\mathbb{Z}$ be comparable with all its members; if $e = 0$ it is a member. If $e \mid 12$, then $e$ is comparable with $1, d_1, d_2, 12$ under divisibility, so it lies between two consecutive terms, whose ratio is prime, and so equals one of them. If $12 \mid e$, $e > 0$, the $n_k$ grow without bound, so $e \mid n_k$ for some $k$ (comparability, and $n_k > e$ excludes $n_k \mid e$); take the least such $k$; if $k = 0$ then $e = 12$; otherwise $n_{k-1} \mid e \mid n_k$ with prime ratio, and $e$ is $n_{k-1}$ or $n_k$.
+
+  The script checks the three maximal chains of divisors of $12$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 860
+  last: 891
+solves: x.grp.order.zorn.14
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.take-a-maximal-object-by-zorn]] and [[tech.finitely-many-elements-lie-in-one-member]]
+    in (a).'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]] and [[tech.finitely-many-elements-lie-in-one-member]]
+    in (a).'
+references:
+- grp.order.hausdorff-maximality
+- grp.order.pair-z-and-prufer
+- grp.order.zorn-for-set-families
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+- x.grp.order.chains-and-antichains.17
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]] and [[tech.finitely-many-elements-lie-in-one-member]] in (a).'
+  related_uses:
+  - '[[grp.order.hausdorff-maximality]]; [[x.grp.order.chains-and-antichains.17]]; [[grp.order.pair-z-and-prufer]].'

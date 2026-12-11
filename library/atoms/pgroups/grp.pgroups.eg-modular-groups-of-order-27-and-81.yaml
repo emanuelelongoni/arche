@@ -1,0 +1,16 @@
+id: grp.pgroups.eg-modular-groups-of-order-27-and-81
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the modular groups $M_{27}$ and $M_{81}$).** For $p = 3$ and $n = 3$: $M_{27}$ has $x$ of order $9$, $y$ of order $3$ and $y x y^{-1} = x^4$. This is the group $C_9 \rtimes C_3$ of [[grp.pgroups.order-p-cubed-models]]. Its centre is $\langle x^3 \rangle$, of order $3$, which is also its derived subgroup. By part 2 of [[grp.pgroups.modular-group-properties]], $(x^a y^b)^3 = x^{3a}$; for instance $(xy)^3 = x^{1 + 4 + 16}\, y^3 = x^{21} = x^3$, as the power formula gives directly. So the elements with cube $e$ are the nine elements $x^{3i} y^b$, and $M_{27}$ has $8$ elements of order $3$ and $18$ of order $9$, like $C_9 \times C_3$.
+
+  For $n = 4$: $M_{81}$ has $x$ of order $27$, $y$ of order $3$ and $y x y^{-1} = x^{10}$. Its centre is $\langle x^3 \rangle$, of order $9$; its derived subgroup is $\langle x^9 \rangle$, of order $3$; it has $8$ elements of order $3$, $18$ of order $9$ and $54$ of order $27$, like $C_{27} \times C_3$. Its centre has index $9$, so every class outside the centre has $3$ elements ([[grp.pgroups.central-quotient-of-order-p-squared]]) and there are $9 + 72/3 = 33$ conjugacy classes.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 520
+  last: 524
+references:
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.modular-group-properties
+- grp.pgroups.order-p-cubed-models

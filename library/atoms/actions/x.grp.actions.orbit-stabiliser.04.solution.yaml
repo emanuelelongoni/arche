@@ -1,0 +1,31 @@
+id: x.grp.actions.orbit-stabiliser.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) The orbits partition the set ([[grp.actions.orbits-partition]]) and the size of each divides $15$ ([[grp.actions.orbit-stabiliser-finite-count]]), so each orbit has size $1$, $3$, $5$ or $15$, and the sizes add up to $7$. An orbit of size $15$ is impossible in a set of $7$ elements. If no orbit had size $1$ we would have $7 = 3a + 5b$ with $a, b \ge 0$ whole numbers; $b = 0$ gives $3a = 7$ and $b = 1$ gives $3a = 2$, and $b \ge 2$ is too large. Neither has a solution. So some orbit has size $1$, and its point is fixed by every element.
+
+  (b) $8 = 3 + 5$, so the argument of (a) leaves room for an action with no fixed point, and there is one. Let $g = (1\,2\,3)(4\,5\,6\,7\,8)$ in $S_8$. Its order is the least common multiple of $3$ and $5$, which is $15$, so the subgroup it generates is a group of order $15$. It acts on the set with elements $1, \dots, 8$ with orbits of sizes $3$ and $5$ and no fixed point.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 389
+  last: 409
+solves: x.grp.actions.orbit-stabiliser.04
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.sylow.counting
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[grp.actions.fixed-point-congruence]] is the same argument when the group has prime power order;
+    [[grp.actions.cauchy]] and [[grp.sylow.counting]] are proved with it.'

@@ -1,0 +1,16 @@
+id: grp.linear.eg-real-and-complex-projective-groups
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (real and complex projective groups).** By [[grp.linear.psl-inside-pgl]], $PGL_n(F)/\pi(SL_n(F)) \cong F^\ast/(F^\ast)^n$.
+
+  - $F = \mathbb{R}$, $n = 2$. The squares in $\mathbb{R}^\ast$ are the positive reals, so the quotient has order $2$: the coset $gZ$ lies in $\pi(SL_2(\mathbb{R}))$ exactly when $\det g > 0$, and $\pi(\mathrm{diag}(-1, 1))$ lies in the other coset. Here $Z(SL_2(\mathbb{R})) = \lbrace I, -I \rbrace$.
+  - $F = \mathbb{C}$, any $n$. Every complex number is an $n$-th power (write it as $re^{i\theta}$ and take $r^{1/n}e^{i\theta/n}$), so $\pi(SL_n(\mathbb{C})) = PGL_n(\mathbb{C})$, although $Z(SL_n(\mathbb{C}))$ has order $n$.
+  - $F = \mathbb{R}$, $n = 3$ (or any odd $n$). The map $x \mapsto x^3$ is a bijection of $\mathbb{R}$, so every real number is a cube and $1$ is the only real cube root of $1$. So $Z(SL_3(\mathbb{R}))$ is trivial and $\pi(SL_3(\mathbb{R})) = PGL_3(\mathbb{R})$: the three groups $SL_3(\mathbb{R})$, $PSL_3(\mathbb{R})$ and $PGL_3(\mathbb{R})$ are isomorphic.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 318
+  last: 324
+references:
+- grp.linear.psl-inside-pgl

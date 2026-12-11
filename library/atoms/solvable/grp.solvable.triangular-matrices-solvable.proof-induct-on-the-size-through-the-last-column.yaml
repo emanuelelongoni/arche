@@ -1,0 +1,49 @@
+id: grp.solvable.triangular-matrices-solvable.proof-induct-on-the-size-through-the-last-column
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B: delete the last row and column.**
+
+  *Idea.* Forgetting the last column, apart from its diagonal entry, is a homomorphism onto $B_{n-1}(F) \times F^\times$ whose kernel is abelian; solvability passes to extensions.
+
+  That $B_n(F)$ is a subgroup is Step 2 of Proof A. Induct on $n$. For $n = 1$, $B_1(F) = F^\times$ is abelian, of derived length at most $1$. Let $n \ge 2$ and write $g \in B_n(F)$ in blocks as
+
+  $$g = \begin{pmatrix} g_0 & v \\ 0 & a \end{pmatrix}, \qquad g_0 \in B_{n-1}(F),\ v \in F^{n-1} \text{ a column},\ a \in F^\times .$$
+
+  Block multiplication gives
+
+  $$\begin{pmatrix} g_0 & v \\ 0 & a \end{pmatrix} \begin{pmatrix} h_0 & w \\ 0 & b \end{pmatrix} = \begin{pmatrix} g_0h_0 & g_0w + vb \\ 0 & ab \end{pmatrix},$$
+
+  so $\varphi(g) = (g_0, a)$ is a homomorphism from $B_n(F)$ to $B_{n-1}(F) \times F^\times$, onto (take $v = 0$). Its kernel $K$ is the set of matrices with $g_0 = I$ and $a = 1$, and the same formula gives $\begin{pmatrix} I & v \\ 0 & 1 \end{pmatrix}\begin{pmatrix} I & w \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} I & v + w \\ 0 & 1 \end{pmatrix}$: $K$ is isomorphic to the additive group $F^{n-1}$, so it is abelian. By the first isomorphism theorem $B_n(F)/K \cong B_{n-1}(F) \times F^\times$ ([[grp.homs.first-isomorphism]]). By induction $B_{n-1}(F)$ is solvable, and $F^\times$ is abelian, so the product is solvable, of derived length $\max(\operatorname{dl}(B_{n-1}(F)), \operatorname{dl}(F^\times)) = \operatorname{dl}(B_{n-1}(F))$ ([[grp.solvable.products-of-solvable-groups]]; the maximum is the first term because $F^\times$ is isomorphic to the subgroup of diagonal matrices $\mathrm{diag}(t, 1, \dots, 1)$ of $B_{n-1}(F)$, and part 1 of [[grp.solvable.closure-properties]] applies). By part 3 of [[grp.solvable.closure-properties]], $B_n(F)$ is solvable with $\operatorname{dl}(B_n(F)) \le 1 + \operatorname{dl}(B_{n-1}(F)) \le 1 + (n - 1) = n$. $\blacksquare$
+
+
+
+  *Comparing the proofs.* The two ideas differ. Proof A uses the multiplication of matrices in earnest, through the products $N(r)N(s) \subseteq N(r+s)$, and gives the logarithmic bound, which is sharp when $F$ has more than two elements. Proof B uses only block multiplication and the closure of solvability under extensions, and gives the bound $n$, which equals the logarithmic bound for $n \le 3$ (so it is sharp there when $F$ has more than two elements) and is worse from $n = 4$ on. Over $\mathbb{F}_2$, where $B_n(\mathbb{F}_2)$ is the unitriangular group, the bound is not attained in the cases the script computes: $B_1$, $B_2$, $B_3$, $B_4$ over $\mathbb{F}_2$ have derived lengths $0$, $1$, $2$, $2$, against logarithmic bounds $1$, $2$, $3$, $3$. Proof B generalises more readily: the same argument shows that block upper triangular matrices whose diagonal blocks run through solvable groups form a solvable group. In the language of flags, $B_n(F)$ is the stabiliser of the chain of subspaces $\langle e_1 \rangle < \langle e_1, e_2 \rangle < \dots$, and Proof B restricts to the hyperplane $\langle e_1, \dots, e_{n-1} \rangle$ and to the line it leaves ([[grp.linear.borel-subgroup]]). Proof A refines to the statement that the unitriangular group is nilpotent, the subject of [[grp.linear.unitriangular-group]].
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 167
+  last: 187
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]]
+    (parts 1 and 3).'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.homs.first-isomorphism]], [[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]]
+    (parts 1 and 3).'
+- atom: grp.solvable.products-of-solvable-groups
+  citation: '[[grp.homs.first-isomorphism]], [[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]]
+    (parts 1 and 3).'
+legacy_target: grp.solvable.triangular-matrices-solvable
+references:
+- grp.homs.first-isomorphism
+- grp.linear.borel-subgroup
+- grp.linear.unitriangular-group
+- grp.solvable.closure-properties
+- grp.solvable.products-of-solvable-groups
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]]
+    (parts 1 and 3).'
+  packaging:
+  - Induction on $n$.

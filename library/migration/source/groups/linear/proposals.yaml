@@ -1,0 +1,108 @@
+# Proposals from the grp.linear cluster to the orchestrating session.
+techniques:
+  - id: tech.extend-to-a-basis
+    name: Extend to a basis and map basis to basis
+    move: Turn points or subspaces in general position into the first vectors of a basis, complete the basis, and take the one matrix carrying one basis to another; rescale a basis vector that the configuration does not see to correct the determinant.
+    instances: [grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant, grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane, grp.linear.projective-frames.proof-rescale-the-basis-vectors, x.grp.linear.projective-space.14, grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line]
+    near: [tech.act-on-lines, tech.stabilise-a-flag]
+  - id: tech.duality-by-transpose
+    name: Move hyperplanes as rows, by the inverse transpose
+    move: Write a hyperplane as the kernel of a row f, so that g carries it to the kernel of f g^(-1); a question about hyperplanes under g becomes the same question about points under the inverse transpose of g.
+    instances: [grp.linear.points-and-hyperplanes.proof-eigenlines-of-a-matrix-and-of-its-transpose, x.grp.linear.projective-space.07, x.grp.linear.projective-space.18, x.grp.linear.gl-and-sl.14]
+    near: [tech.dualise-the-statement, tech.act-on-lines]
+  - id: tech.separate-orbits-by-an-invariant
+    name: Separate orbits by a quantity the action cannot change
+    move: To show that two objects lie in different orbits (or two elements in different double cosets), find a number or a list of numbers that is unchanged by every element of the acting group, such as a rank or the dimension of an intersection, and compute it on both; to show the invariant is complete, compute it on one representative of each orbit.
+    instances: [grp.linear.bruhat.proof-ranks-of-corner-submatrices, grp.linear.bruhat.proof-relative-position-of-two-flags, x.grp.linear.borel-and-bruhat.02, x.grp.linear.borel-and-bruhat.08, grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane, grp.linear.cross-ratio]
+    near: [tech.distinguish-by-an-invariant, tech.track-a-parity-invariant, tech.restrict-the-action-to-a-subgroup]
+  - id: tech.iwasawa-criterion
+    name: Reach for Iwasawa's criterion
+    move: To list the normal subgroups of a group or to prove it simple, find a primitive action and an abelian (or solvable) normal subgroup of a point stabiliser whose conjugates generate the group; every normal subgroup then lies in the kernel or contains the derived subgroup, and a perfect group is simple modulo the kernel.
+    instances: [grp.linear.a5-by-iwasawa.proof-check-the-hypotheses, grp.linear.eg-s4-on-three-points, grp.linear.eg-frobenius-group-of-order-20, x.grp.linear.iwasawa.10, x.grp.linear.iwasawa.15, x.grp.linear.iwasawa.16, grp.linear.psl-simple]
+    near: [tech.build-normal-subgroups-from-classes, tech.catch-one-generator-and-conjugate, tech.supplement-a-maximal-subgroup]
+  - id: tech.blocks-are-unions-of-suborbits
+    name: A block is a union of orbits of the point stabiliser
+    move: To decide whether a transitive action is primitive, find the orbits of a point stabiliser G_x; a block containing x is a union of some of them, and it must look the same from each of its points, which leaves few candidates to exclude by size or by a short chain of three points.
+    instances: [x.grp.linear.projective-space.14, x.grp.linear.iwasawa.15, x.grp.linear.iwasawa.16]
+    near: [tech.use-orbits-of-a-normal-subgroup-as-blocks, tech.supplement-a-maximal-subgroup, tech.restrict-the-action-to-a-subgroup]
+  - id: tech.label-by-the-projective-line
+    name: Label a set by the projective line
+    move: To show that a group acting on q + 1 things is PGL_2(F_q) or PSL_2(F_q), label the things by the points of the projective line so that the stabiliser of one of them acts as z -> az + b, then check that one further generator acts by a Moebius map; the group then lies in the group of Moebius maps and orders finish.
+    instances: [grp.linear.psl2-f5-is-a5.proof-s5-acts-on-its-six-sylow-5-subgroups, grp.linear.psl2-f7-is-gl3-f2.proof-act-on-the-eight-sylow-7-subgroups, grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points]
+    near: [tech.identify-by-a-faithful-action-and-order, tech.transport-structure-along-an-isomorphism, tech.conjugate-by-relabelling]
+cross_cluster_proofs: []
+cross_links:
+  - from: x.grp.linear.projective-line.18
+    rel: illuminates
+    to: grp.permutations.false-index-n-subgroup-fixes-a-point
+    reason: The exercise gives a witness from PGL_2 or PSL_2 acting on the projective line for that false statement.
+  - from: x.grp.linear.projective-line.04
+    rel: specialises
+    to: grp.permutations.order-of-k-transitive-group
+    reason: Part (a) proves the case k = 3 of that statement for the action on the projective line.
+  - from: grp.linear.aut-of-elementary-abelian
+    rel: equivalent-to
+    to: grp.pgroups.elementary-abelian-automorphisms
+    reason: Both state that Aut(C_p^n) is GL_n(F_p). Lesson 02-order-of-gl proves it under the grp.linear id; the orchestrating session may choose one owner and make the other cite it.
+  - from: x.grp.linear.order-of-gl.16
+    rel: illuminates
+    to: grp.sylow.sylow-of-gl
+    reason: The exercise proves, for F_q, that U_n(F_q) is a Sylow p-subgroup of GL_n(F_q), which is the statement of that unit; it could be cited there as a worked instance.
+  - from: grp.linear.normal-subgroups-of-primitive-groups
+    rel: equivalent-to
+    to: grp.permutations.normal-subgroup-of-primitive-group
+    reason: Lesson 09-iwasawa proves, under the grp.linear ids its blueprint entry gives, that a normal subgroup of a primitive group fixes every point or is transitive and that 2-transitive actions are primitive; it also proves grp.permutations.primitive-iff-stabiliser-maximal as grp.linear.primitive-iff-maximal-stabiliser. The orchestrating session may choose one owner for each.
+  - from: grp.linear.transitive-subgroup-factorisation
+    rel: specialises
+    to: grp.actions.transitive-subgroup-factorisation
+    reason: The blueprint entry for iwasawa plans a unit that lesson 04 of grp.actions already owns in a fuller form; lesson 09-iwasawa keeps the planned id with one direction and one proof and cites the actions unit.
+  - from: grp.linear.a5-by-iwasawa
+    rel: equivalent-to
+    to: grp.permutations.a5-simple
+    reason: A third proof that A_5 is simple, by Iwasawa's criterion; Exercises 15 and 16 of lesson 09-iwasawa extend it to A_n for n at least 6 and find the normal subgroups of S_n (grp.permutations.an-simple, grp.permutations.normal-subgroups-of-sn).
+disputed: []
+requests:
+  - what: >
+      Lesson 03-centres-and-projective-groups found five technique ids named in the blueprint
+      that are not in the registry (tech.commute-with-a-generating-set,
+      tech.every-vector-an-eigenvector, tech.first-isomorphism-and-count,
+      tech.compare-invariants, tech.determinant-as-an-invariant). Two of these moves recur at
+      least four times in that lesson alone and again in later lessons of this cluster:
+      testing commutation against the elementary matrices E_ij(1) and comparing entries, and
+      concluding that a linear map is scalar because every non-zero vector is an eigenvector.
+      Lesson 04-transvections adds five more blueprint ids missing from the registry
+      (tech.row-reduce, tech.find-a-transvection, tech.commutator-expansion,
+      tech.adapt-a-basis, tech.euclidean-algorithm).
+      Lesson 05-unitriangular-and-heisenberg adds five more (tech.filter-by-superdiagonals,
+      tech.bilinear-commutator, tech.normal-form-for-words,
+      tech.binomial-theorem-in-characteristic-p, tech.embed-in-a-known-group); the first two
+      have no registered counterpart.
+      Lesson 06-projective-line adds four more (tech.normalise-by-transitivity,
+      tech.orbit-stabiliser-count, tech.count-fixed-points, tech.determinant-as-an-invariant).
+      Its writer reports that the move "send three given points to infinity, 0 and 1" recurs
+      about ten times in that lesson; it is a candidate for the registry.
+      This session will propose them under `techniques` once three independent instances are
+      written; until then the lessons use the nearest registered ids.
+  - what: >
+      Lesson 02-order-of-gl found four technique ids named in lessons/blueprint/grp.linear.yaml
+      that are not in lessons/techniques/registry.yaml (tech.count-ordered-bases,
+      tech.orbit-stabiliser-count, tech.split-a-surjection, tech.identify-by-a-faithful-action)
+      and used the nearest registered ids instead. Either add them to the registry or map
+      them to registered ids in the blueprint.
+  - what: >
+      The gate resolves [[...]] references against clusters.yaml, lessons/blueprint/*.yaml,
+      the registry and written units, but not against a cluster's own plan. No
+      lessons/blueprint/grp.linear.yaml existed when this cluster started, so its route is in
+      lessons/groups/linear/plan.yaml. Until a blueprint exists, lessons of this cluster
+      cite planned but unwritten units of the cluster by id in backticks rather than in
+      double square brackets. Either load a cluster's plan.yaml in the gate or adopt
+      plan.yaml as the cluster's blueprint.
+  - what: >
+      Lesson 09-iwasawa adds a convention that is not in the conventions block of plan.yaml
+      and that its writer may not record in the cluster README: in that lesson a primitive
+      action is by definition transitive on a set with at least two points. Without the
+      condition "G/K is simple" fails for the trivial group on one point, and "primitive iff
+      the point stabiliser is maximal" fails too. Lesson 07 states the definition without
+      the condition and uses it only where there are at least two points. Please record the
+      convention in README.md, or rule otherwise.
+notes: []

@@ -1,0 +1,47 @@
+id: x.grp.zoo.dihedral-group-of-order-8.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $K_2 = \lbrace e, r^2, rs, r^3 s \rbrace$ on the diagonals; $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ on the mid-lines. (b) Kernel $Z(D_4)$, image all of $C_2 \times C_2$, so $D_4/Z(D_4) \cong C_2 \times C_2$. (c) Both are faithful; no action on fewer than four points is faithful; the smallest $n$ is $4$.
+
+  (a) With corners $c_1, \dots, c_4$ as in the lesson, the diagonals are $c_1 c_3$ and $c_2 c_4$. The half turn $r^2 = (1\,3)(2\,4)$ maps each diagonal to itself, the diagonal reflections $rs = (1\,3)$ and $r^3 s = (2\,4)$ fix each diagonal, and $r$ and $s = (1\,2)(3\,4)$ swap them. So the kernel contains $e, r^2, rs, r^3 s$ and not $r$; it is a subgroup of order at least $4$ that is not $D_4$, so it is $K_2$. The mid-lines are the vertical and horizontal axes: $r^2$, $s$, $r^2 s$ map each to itself, and $r$ swaps them, so the kernel is $K_1$.
+
+  (b) Let $\pi \colon D_4 \to S_2 \times S_2$ send $g$ to its pair of permutations (of the diagonals, of the mid-lines). It is a homomorphism because each component is the homomorphism given by an action. Its kernel is $K_1 \cap K_2 = \lbrace e, r^2 \rbrace = Z(D_4)$. So its image has order $8/2 = 4$ ([[grp.homs.first-isomorphism]]), the whole of $S_2 \times S_2 \cong C_2 \times C_2$: indeed $r \mapsto$ (swap, swap), $s \mapsto$ (swap, fix), $rs \mapsto$ (fix, swap). Hence $D_4 / Z(D_4) \cong C_2 \times C_2 = V_4$, a third proof of part 1 of [[grp.zoo.d4-quotient-by-centre]].
+
+  (c) On the corners: only the identity fixes all four corners ([[grp.zoo.d4-fixes-the-centre-of-the-square]]), so the action is faithful. On the sides: a symmetry fixing each side fixes each side's midpoint, and the four midpoints $(\pm 1, 0)$, $(0, \pm 1)$ include two that span the plane, so the linear map is the identity; faithful. On fewer points: an action on a set of $m \le 3$ points is a homomorphism $D_4 \to S_m$, and $|S_m| \le 6$ is not divisible by $8$, so the image is smaller than $D_4$ and the kernel is not trivial. So the smallest $n$ with $D_4$ isomorphic to a subgroup of $S_n$ is $4$: a subgroup of $S_n$ is the image of a faithful action on $n$ points, and the corner action gives one for $n = 4$.
+
+  A reader may also find: the action on the two diagonals and the action on the two mid-lines are not equivalent (different kernels), and they are exchanged by the outer automorphism $\alpha$ of [[grp.zoo.d4-automorphisms]], which swaps $K_1$ and $K_2$; the action on the corners and the action on the sides are not equivalent either, since $rs$ fixes two corners and no side.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 710
+  last: 735
+solves: x.grp.zoo.dihedral-group-of-order-8.11
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where
+    sets for $D_4$ to act on are tried in turn.'
+- atom: tech.let-the-group-act
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where
+    sets for $D_4$ to act on are tried in turn.'
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.d4-automorphisms
+- grp.zoo.d4-fixes-the-centre-of-the-square
+- grp.zoo.d4-quotient-by-centre
+- grp.zoo.q8
+- grp.zoo.v4
+- tech.identify-a-quotient-by-a-surjection
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where sets
+    for $D_4$ to act on are tried in turn.'
+  related_uses:
+  - For a rectangle that is not a square the same two actions show much less. Its symmetry group is $\lbrace
+    I, -I, \mathrm{diag}(-1, 1), \mathrm{diag}(1, -1) \rbrace \cong V_4$ ([[grp.zoo.v4]]); every one of
+    these maps each mid-line to itself, so the action on the mid-lines is trivial, and on the diagonals
+    $-I$ fixes each while the two reflections swap them, so that action has kernel $\lbrace I, -I \rbrace$.
+    The combined map to $S_2 \times S_2$ has kernel $\lbrace I, -I \rbrace$ and an image of order $2$
+    only. The smallest degree of a faithful permutation action of $Q_8$ is $8$ ([[grp.zoo.q8]]), a sharp
+    contrast with $4$ here.

@@ -1,0 +1,46 @@
+id: grp.solvable.solvable-radical.proof-largest-order
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that the solvable radical exists.**
+
+  *Idea.* Take a solvable normal subgroup of largest order. Multiplying it by any other solvable normal subgroup gives a solvable normal subgroup at least as large, so the other one was inside it already.
+
+  *Part 1.* The trivial subgroup is a solvable normal subgroup, and $G$ is finite, so among the solvable normal subgroups there is one, $R$, of largest order. Let $S$ be any solvable normal subgroup. By part 2 of [[grp.solvable.products-of-solvable-groups]], $RS$ is a solvable normal subgroup. It contains $R$, and $|RS| \le |R|$ by the choice of $R$, so $RS = R$ and $S \le RS = R$. A second subgroup with the property of $R$ would contain $R$ and be contained in it, so $R$ is unique. Write $R(G) = R$.
+
+  *Part 2.* Let $\alpha$ be an automorphism of $G$. Then $\alpha(R)$ is normal in $G$, because $g\alpha(r)g^{-1} = \alpha(\alpha^{-1}(g)\, r\, \alpha^{-1}(g)^{-1}) \in \alpha(R)$, and it is solvable, being isomorphic to $R$. So $\alpha(R) \le R$ by part 1, and as the two have the same order, $\alpha(R) = R$ ([[grp.homs.characteristic-subgroup]]).
+
+  *Part 3.* Let $\bar S$ be a solvable normal subgroup of $G/R$. By the correspondence theorem ([[grp.homs.correspondence]]), $\bar S = S/R$ for a normal subgroup $S$ of $G$ containing $R$. Then $R$ and $S/R$ are solvable, so $S$ is solvable by part 3 of [[grp.solvable.closure-properties]]. By part 1, $S \le R$, so $S = R$ and $\bar S$ is trivial. $\blacksquare$
+
+
+  The same argument shows that $R(G)$ is the product of all the solvable normal subgroups of $G$. No proof of this theorem by a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 260
+  last: 275
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]], [[grp.homs.correspondence]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]], [[grp.homs.correspondence]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]], [[grp.homs.correspondence]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.products-of-solvable-groups
+  citation: '[[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]], [[grp.homs.correspondence]],
+    [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.solvable.solvable-radical
+references:
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.products-of-solvable-groups
+annotations:
+  uses_note:
+  - '[[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]], [[grp.homs.correspondence]],
+    [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - 'Direct: an extremal choice, then comparison of orders.'

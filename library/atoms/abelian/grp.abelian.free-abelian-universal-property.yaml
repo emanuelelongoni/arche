@@ -1,0 +1,21 @@
+id: grp.abelian.free-abelian-universal-property
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (homomorphisms out of a free abelian group).** Let $F$ be an abelian group with a basis $B$, let $A$ be an abelian group, and let $\varphi : B \to A$ be any map of sets. Then there is exactly one homomorphism $f : F \to A$ with $f(b) = \varphi(b)$ for every $b \in B$. It is given by
+
+  $$f\Bigl(\sum_{b \in B} c_b\, b\Bigr) = \sum_{b \in B} c_b\, \varphi(b).$$
+
+  Consequences:
+
+  1. If $b_1, \dots, b_n$ is a basis of $F$ with $n$ elements, the map $\theta : \mathbb{Z}^n \to F$, $\theta(k_1, \dots, k_n) = k_1 b_1 + \cdots + k_n b_n$, is an isomorphism. So a free abelian group with a basis of $n$ elements is isomorphic to $\mathbb{Z}^n$.
+  2. If $F$ and $F'$ are free abelian with bases $B$ and $B'$ and there is a bijection $\beta : B \to B'$, then $F \cong F'$, by an isomorphism that extends $\beta$.
+
+  The images $\varphi(b)$ are chosen freely: no condition on them is checked. Both hypotheses are needed. If $A$ may be non-abelian the theorem fails for every basis with two or more elements ([[grp.abelian.false-zn-is-a-free-group]]). If $B$ generates $F$ but is not independent, the images must satisfy the relations: $\lbrace 2, 3 \rbrace$ generates $\mathbb{Z}$, and no homomorphism $f : \mathbb{Z} \to \mathbb{Z}$ has $f(2) = 1$ and $f(3) = 0$, since such an $f$ would have $f(1) = f(3) - f(2) = -1$ and then $f(2) = 2f(1) = -2$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 138
+  last: 149
+references:
+- grp.abelian.false-zn-is-a-free-group

@@ -1,0 +1,19 @@
+id: grp.linear.eg-subspace-counts
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (counting lines and planes).** From [[grp.linear.counting-subspaces]]:
+
+  - $\mathbb{F}_2^3$ has $\binom{3}{1}_2 = \frac{8 - 1}{2 - 1} = 7$ lines and $\binom{3}{2}_2 = \frac{(8 - 1)(4 - 1)}{(2 - 1)(4 - 1)} = 7$ planes. These are the seven points and seven lines of the Fano plane ([[grp.linear.fano-plane]]).
+  - $\mathbb{F}_3^3$ has $\frac{27 - 1}{3 - 1} = 13$ lines and $\frac{(27 - 1)(9 - 1)}{(3 - 1)(9 - 1)} = 13$ planes.
+  - $\mathbb{F}_2^4$ has $15$ lines, $\frac{(16 - 1)(8 - 1)}{(2 - 1)(4 - 1)} = 35$ planes and $15$ three-dimensional subspaces.
+
+  The equal numbers of lines and planes in a three-dimensional space are the case $n = 3$, $k = 1$ of the symmetry $\binom{n}{k}_q = \binom{n}{n-k}_q$ (Exercise 8). Over $\mathbb{F}_2$ a line $\langle v \rangle$ is just $\lbrace 0, v \rbrace$, so the lines of $\mathbb{F}_2^n$ correspond to its $2^n - 1$ non-zero vectors; over $\mathbb{F}_3$ each line holds two non-zero vectors, $v$ and $2v$, and $26 / 2 = 13$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 367
+  last: 375
+references:
+- grp.linear.counting-subspaces
+- grp.linear.fano-plane

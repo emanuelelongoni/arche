@@ -1,0 +1,22 @@
+id: grp.foundations.primitive-root-mod-p
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the units mod a prime form a cyclic group).** Let $p$ be a prime. An integer $g$, not divisible by $p$, whose class generates the group $(\mathbb{Z}/p)^\times$ is called a *primitive root mod $p$*; equivalently, by part 2 of [[grp.foundations.order-of-cyclic-group]], its class has order $p - 1$, and every integer not divisible by $p$ is congruent mod $p$ to exactly one of $g^0, g^1, \dots, g^{p-2}$. (The term is defined for every modulus in [[grp.homs.primitive-root]].)
+
+  1. The group $(\mathbb{Z}/p)^\times$ is cyclic of order $p - 1$. That is, there is a primitive root mod $p$.
+  2. There are exactly $\varphi(p - 1)$ primitive roots among $1, \dots, p - 1$. For each positive divisor $d$ of $p - 1$ the group has exactly $\varphi(d)$ elements of order $d$, and for each $d \ge 1$ the congruence $x^d \equiv 1 \pmod p$ has exactly $\gcd(d, p - 1)$ solutions mod $p$.
+  3. An integer $g$ not divisible by $p$ is a primitive root mod $p$ if and only if $g^{(p-1)/q} \not\equiv 1 \pmod p$ for every prime $q$ dividing $p - 1$.
+
+  For $p = 2$ the group is trivial and $1$ is a primitive root. The theorem says that a generator exists and how many there are, and part 3 tests a candidate; no formula for a generator is given, and neither proof below produces one without a search. Primality is needed: the units mod $8$ are not cyclic ([[grp.foundations.false-units-mod-n-cyclic]]). The same statement and the same two proofs hold for every finite subgroup of the multiplicative group of a field; that theorem is [[grp.abelian.finite-subgroup-of-field-cyclic]]. Which moduli other than primes have a primitive root is answered in [[grp.homs.cyclic-unit-groups]].
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 188
+  last: 196
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.false-units-mod-n-cyclic
+- grp.foundations.order-of-cyclic-group
+- grp.homs.cyclic-unit-groups
+- grp.homs.primitive-root

@@ -1,0 +1,18 @@
+id: grp.linear.eg-flags-are-not-primitive
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (which stabilisers are maximal: points against flags).** $GL_n(F)$ acts transitively on the complete flags of $F^n$, and the stabiliser of the standard flag is the group $B$ of invertible upper triangular matrices ([[grp.linear.flag-action]]). For $n \ge 3$, $B$ is not a maximal subgroup ([[grp.linear.false-borel-is-maximal]]): exactly $2^{n-1}$ subgroups contain it ([[grp.linear.parabolic-subgroups]]). By statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]] the action on flags is not primitive, and by statement 3 the blocks containing the standard flag correspond to those $2^{n-1}$ subgroups. In $GL_3(\mathbb{F}_2)$, of order $168$, there are $21$ flags and four subgroups containing $B$, of orders $8$, $24$, $24$ and $168$; the corresponding blocks have $1$, $3$, $3$ and $21$ flags. One block of size $3$ consists of the flags with the same point as the standard flag, the other of those with the same line.
+
+  So the criterion cannot be run on the action on flags when $n \ge 3$. The action on points is the one to use: the stabiliser of a point is one of the $n - 1$ maximal subgroups containing $B$ (statement 4 of [[grp.linear.parabolic-subgroups]]), in agreement with the $2$-transitivity of [[grp.linear.sl-two-transitive-on-points]]. For $n = 2$ flags are points, and $B$ is maximal.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 468
+  last: 472
+references:
+- grp.linear.false-borel-is-maximal
+- grp.linear.flag-action
+- grp.linear.parabolic-subgroups
+- grp.linear.primitive-iff-maximal-stabiliser
+- grp.linear.sl-two-transitive-on-points

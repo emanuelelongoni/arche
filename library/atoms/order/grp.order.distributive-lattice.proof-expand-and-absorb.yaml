@@ -1,0 +1,76 @@
+id: grp.order.distributive-lattice.proof-expand-and-absorb
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on distributive lattices: expand and absorb.**
+
+  *Idea.* Expand with the distributive law and remove terms by absorption; complements are compared by expanding $y \wedge 1$.
+
+  *Statement 1.* Assume (D) for all elements. For $x, y, z \in L$,
+
+  $$\begin{aligned}
+  (x \vee y) \wedge (x \vee z) &= \bigl((x \vee y) \wedge x\bigr) \vee \bigl((x \vee y) \wedge z\bigr) && \text{(D) with first argument } x \vee y \\
+  &= x \vee \bigl((x \vee y) \wedge z\bigr) && \text{absorption} \\
+  &= x \vee \bigl((z \wedge x) \vee (z \wedge y)\bigr) && \text{(D) with first argument } z \\
+  &= \bigl(x \vee (z \wedge x)\bigr) \vee (z \wedge y) && \text{associativity} \\
+  &= x \vee (y \wedge z) && \text{absorption, commutativity.}
+  \end{aligned}$$
+
+  So (D$'$) holds. Conversely, (D$'$) for $L$ is (D) for $L^{\mathrm{op}}$, where meet and join exchange places; the computation above, made in $L^{\mathrm{op}}$, gives (D$'$) for $L^{\mathrm{op}}$, which is (D) for $L$.
+
+  *Statement 2.* Let $x \le z$. Then $(x \vee y) \wedge z = z \wedge (x \vee y) = (z \wedge x) \vee (z \wedge y) = x \vee (y \wedge z)$, using (D) and $z \wedge x = x$.
+
+  *Statement 3.* In a totally ordered set the meet of two elements is the smaller and the join the larger, so it is a lattice. (D) is unchanged when $y$ and $z$ are exchanged, so let $y \le z$. Then $y \vee z = z$, the left side is $x \wedge z$, and since $x \wedge y \le x \wedge z$ by monotonicity the right side is $x \wedge z$ too. For $\mathcal{P}(X)$ the law is checked one element at a time in [[grp.order.eg-power-set-lattice]]. In $(\mathbb{N}, \mid)$ meet is $\gcd$ and join is $\operatorname{lcm}$, with $0$ the greatest element ([[grp.order.eg-number-orders]]). For positive $a, b, c$ and a prime $p$ let $\alpha$, $\beta$, $\gamma$ be the exponents of $p$ in them. The exponent of $p$ in a $\gcd$ is the minimum and in an $\operatorname{lcm}$ the maximum, so the exponents of $p$ in $a \wedge (b \vee c)$ and in $(a \wedge b) \vee (a \wedge c)$ are $\min(\alpha, \max(\beta, \gamma))$ and $\max(\min(\alpha, \beta), \min(\alpha, \gamma))$. These are equal, by the distributive law in the totally ordered set $\mathbb{N}$. Two positive integers with the same exponent at every prime are equal, so (D) holds. If one of $a, b, c$ is $0$: for $a = 0$ both sides are $b \vee c$, since $0 \wedge w = w$; for $b = 0$ the left side is $a \wedge 0 = a$ and the right side is $a \vee (a \wedge c) = a$; $c = 0$ is the same. For $n \ge 1$, $D(n)$ is a sublattice of $(\mathbb{N}, \mid)$, since the $\gcd$ and the $\operatorname{lcm}$ of two divisors of $n$ divide $n$. A sublattice has the meets and joins of the ambient lattice ([[grp.order.sublattice-and-homomorphism]]), so every instance of (D) in it holds.
+
+  *Statement 4.* Let $y$ and $y'$ be complements of $x$. Then
+
+  $$y = y \wedge 1 = y \wedge (x \vee y') = (y \wedge x) \vee (y \wedge y') = 0 \vee (y \wedge y') = y \wedge y' ,$$
+
+  and in the same way $y' = y' \wedge y$; so $y = y'$. In a Boolean algebra the definition of a complement is symmetric in $x$ and $y$, so $x$ is a complement of $x'$ and $x'' = x$ by uniqueness. Next,
+
+  $$(x \wedge y) \wedge (x' \vee y') = (x \wedge y \wedge x') \vee (x \wedge y \wedge y') = 0 \vee 0 = 0$$
+
+  by (D), and
+
+  $$(x \wedge y) \vee (x' \vee y') = (x \vee x' \vee y') \wedge (y \vee x' \vee y') = 1 \wedge 1 = 1$$
+
+  by (D$'$) with first argument $x' \vee y'$. So $x' \vee y'$ is the complement of $x \wedge y$. The same two computations with $\wedge$ and $\vee$ exchanged and $0$ and $1$ exchanged, that is, made in $L^{\mathrm{op}}$, which is again distributive by statement 1, give $(x \vee y)' = x' \wedge y'$. And $0 \wedge 1 = 0$, $0 \vee 1 = 1$ give $0' = 1$ and $1' = 0$. For $\mathcal{P}(X)$: it is distributive by statement 3, its least and greatest elements are $\varnothing$ and $X$, and $A \cap (X \setminus A) = \varnothing$, $A \cup (X \setminus A) = X$. $\blacksquare$
+
+
+  For statement 2 there is also a proof using the criteria below. Distributive cancellation excludes an $N_5$ sublattice by [[grp.order.m3-n5-criterion]], so [[grp.order.pentagon-criterion]] gives modularity.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 493
+  last: 532
+cited_uses:
+- atom: grp.order.eg-number-orders
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
+    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.eg-power-set-lattice
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
+    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.lattice
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
+    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.lattice-inequalities
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
+    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.sublattice-and-homomorphism
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
+    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+legacy_target: grp.order.distributive-lattice
+references:
+- grp.order.eg-number-orders
+- grp.order.eg-power-set-lattice
+- grp.order.lattice
+- grp.order.lattice-inequalities
+- grp.order.m3-n5-criterion
+- grp.order.pentagon-criterion
+- grp.order.sublattice-and-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]],
+    [[grp.order.sublattice-and-homomorphism]].'
+  packaging:
+  - Direct; statement 1 one way and then by duality.

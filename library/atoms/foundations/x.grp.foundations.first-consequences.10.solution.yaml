@@ -1,0 +1,65 @@
+id: x.grp.foundations.first-consequences.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) The completed table, entry in row $x$ and column $y$ equal to $xy$:
+
+  | $\cdot$ | $e$ | $a$ | $b$ | $c$ | $d$ | $f$ |
+  |---|---|---|---|---|---|---|
+  | $e$ | $e$ | $a$ | $b$ | $c$ | $d$ | $f$ |
+  | $a$ | $a$ | $b$ | $e$ | $f$ | $c$ | $d$ |
+  | $b$ | $b$ | $e$ | $a$ | $d$ | $f$ | $c$ |
+  | $c$ | $c$ | $d$ | $f$ | $e$ | $a$ | $b$ |
+  | $d$ | $d$ | $f$ | $c$ | $b$ | $e$ | $a$ |
+  | $f$ | $f$ | $c$ | $d$ | $a$ | $b$ | $e$ |
+
+  It is the table of a group.
+
+  (b) No: any such table would have $d = f$.
+
+  (a) *What the given entries say.* $b = aa = a^2$ and $a^3 = ab = e$, so $b = a^{-1}$. $c^2 = e$, so $c = c^{-1}$. And $d = ca$, $f = ac$, with $d \ne f$, so $ca \ne ac$.
+
+  *The element $cac$.* Put $x = cac$. Test each of the six elements, using only cancellation ([[grp.foundations.cancellation]]) and the fact that the six names are distinct. If $x = e$ then $ca = c^{-1} = c$, so $a = e$. If $x = a$ then $cac = a$, so $ca = ac$ (multiply on the right by $c$), that is $d = f$. If $x = c$, cancelling $c$ on the left gives $ac = e$, so $a = c^{-1} = c$. If $x = d = ca$, cancelling $ca$ on the left gives $c = e$. If $x = f = ac$, cancelling $c$ on the right gives $ca = a$, so $c = e$. Each is a contradiction, so $cac = b = a^{-1}$.
+
+  *Every element has the form $a^ic^j$.* From $cac = a^{-1}$ and $c = c^{-1}$, Exercise 5 gives $ca^ic = (cac)^i = a^{-i}$, so $ca^i = a^{-i}c$ for every integer $i$. In particular $d = ca = a^{-1}c = bc$. The six elements are therefore $e = a^0$, $a$, $b = a^2$, $c$, $f = ac$, $d = a^2c$, and any product can be moved into the form $a^ic^j$ by the rule $ca^i = a^{-i}c$ and the laws of exponents:
+
+  $$(a^ic^j)(a^kc^l) = a^{i + (-1)^j k} c^{j + l},$$
+
+  with exponents of $a$ read modulo $3$ and of $c$ modulo $2$. Each entry of the table follows. For instance $cd = c\,a^2c = a^{-2}cc = a$, $df = a^2c\,ac = a^2a^{-1} = a$, and $fc = ac\,c = a$.
+
+  *It is a group table.* So far the table is only what a group with the given entries would be forced to have; that shows the completion is unique, not that it exists. For existence, take the permutations of $\lbrace 1, 2, 3 \rbrace$ ([[grp.zoo.s3]]) with $a = (1\,2\,3)$ and $c = (1\,2)$. Then $a^2 = (1\,3\,2)$, $a^3 = e$, $c^2 = e$, $ca = (2\,3)$, $ac = (1\,3)$ and $cac = (1\,3\,2) = a^{-1}$; the six permutations $e, a, a^2, c, ca, ac$ are distinct, so they are all the permutations of three points. Name them $e, a, b, c, d, f$. The given entries hold, and since these permutations satisfy $a^3 = c^2 = e$ and $cac = a^{-1}$, the computation above applies to them word for word, so their table is the table above. It is therefore the table of a group.
+
+  (b) Since $a = cc$, associativity gives $ac = (cc)c = c(cc) = ca$, so $f = d$, contradicting that the six elements are distinct. The row-and-column rule does not catch this by itself: there are Latin squares with identity $e$ that contain these three entries, and none of them is associative.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 798
+  last: 846
+solves: x.grp.foundations.first-consequences.10
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.rewrite-to-a-normal-form]]: every element and every product is pushed into the shape
+    $a^ic^j$. [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
+    from the permutations of three points.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: every element and every product is pushed into the shape
+    $a^ic^j$. [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
+    from the permutations of three points.'
+references:
+- grp.foundations.cancellation
+- grp.free.metacyclic-by-generators
+- grp.free.presentation
+- grp.zoo.dn
+- grp.zoo.s3
+- tech.realise-inside-a-concrete-group
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: every element and every product is pushed into the shape $a^ic^j$.
+    [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed from the
+    permutations of three points.'
+  related_uses:
+  - The rule $ca = a^{-1}c$ with $a^3 = c^2 = e$ is a presentation of the dihedral group of order $6$
+    ([[grp.zoo.dn]], [[grp.free.presentation]]). Pushing words into the shape $a^ic^j$ is the main tool
+    for groups with one normal cyclic subgroup, as in [[grp.free.metacyclic-by-generators]]. That a group
+    of order $6$ with a non-commuting pair has this table is part of the classification of small groups.

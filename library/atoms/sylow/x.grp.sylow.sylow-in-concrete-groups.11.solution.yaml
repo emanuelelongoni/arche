@@ -1,0 +1,28 @@
+id: x.grp.sylow.sylow-in-concrete-groups.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Since $n < p^2$, its base-$p$ digits are $a_0$ and $a_1 = m$, so by part 1 of [[grp.sylow.sylow-of-sn]] the full power of $p$ in $n!$ is $p^m$. Let $c_1, \dots, c_m$ be disjoint $p$-cycles. Disjoint cycles commute, so $(i_1, \dots, i_m) \mapsto c_1^{i_1} \cdots c_m^{i_m}$ is a homomorphism from the product of $m$ cyclic groups of order $p$ into $S_n$. It is injective: restricted to the points of $c_t$, the image acts as $c_t^{i_t}$, which is the identity only if $p \mid i_t$. So the subgroup generated has order $p^m$ and is a Sylow $p$-subgroup ([[grp.sylow.first-facts]], part (c)), isomorphic to that product.
+
+  (b) Since $n \ge p^2$, some digit $a_j$ with $j \ge 2$ is not $0$, so a Sylow $p$-subgroup $P$ built as in part 4 contains a copy of $W_j$ with $j \ge 2$. In $W_j$, let $c$ add $1$ to the first digit and leave the others alone, and let $d$ add $1$ to the second digit when the first digit is $0$ and leave everything else alone (that is, $f_2(x_1) = 1$ if $x_1 = 0$ and $0$ otherwise, all other data $0$). Then $cdc^{-1}$ subtracts $1$ from the first digit, adds $1$ to the second digit when the new first digit is $0$, and adds $1$ back to the first digit: it adds $1$ to the second digit exactly when the first digit is $1$. Since $0 \ne 1$ in $\mathbb{Z}/p$, $cdc^{-1} \ne d$, so $c$ and $d$ do not commute. All Sylow $p$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so none is abelian. $\blacksquare$
+
+  So the Sylow $p$-subgroups of $S_n$ are abelian exactly when $n < p^2$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 667
+  last: 687
+solves: x.grp.sylow.sylow-in-concrete-groups.11
+techniques: []
+references:
+- grp.sylow.conjugacy
+- grp.sylow.false-disjoint-cycles-give-sylow-of-sn
+- grp.sylow.first-facts
+- grp.sylow.sylow-of-sn
+annotations:
+  technique_note:
+  - None from the registry. Part (a) counts by the formula and part (b) computes one commutator in the
+    triangular description.
+  related_uses:
+  - The least non-abelian cases are $S_4$ for $p = 2$ (the pair) and $S_9$ for $p = 3$; [[grp.sylow.false-disjoint-cycles-give-sylow-of-sn]]
+    is the same boundary seen from the other side.

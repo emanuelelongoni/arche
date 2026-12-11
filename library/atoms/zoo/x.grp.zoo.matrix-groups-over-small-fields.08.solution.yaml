@@ -1,0 +1,24 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** C, E, A, G, B, D. Line F does not belong.
+
+  This is the only valid order. C introduces $H$ and the property used throughout, so it comes first; E speaks of $H$, so it comes after C; A sums up E, so it comes after E. G refers to "those eight elements", so it comes after A. B multiplies by $-I$, whose membership in $H$ is G, so it comes after G. D adds up the four kinds of element, $I$, $-I$, the eight of order $3$ and the eight of order $6$, so it comes last. Line F is true but is not used, and the proof needs no Sylow theorem.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 791
+  last: 814
+solves: x.grp.zoo.matrix-groups-over-small-fields.08
+techniques: []
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.zoo.a5-missing-subgroup-orders
+annotations:
+  technique_note:
+  - None from the registry. The proof uses the statement that a subgroup of index $2$ contains every square,
+    applied to the element counts of the data sheet.
+  related_uses:
+  - The same argument shows that $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]])
+    and that $A_5$ has no subgroup of order $30$ ([[grp.zoo.a5-missing-subgroup-orders]]).

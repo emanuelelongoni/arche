@@ -1,0 +1,44 @@
+id: grp.zoo.q-subgroup-classification.proof-rescale-then-read-off-one-prime-at-a-time
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.q-subgroup-classification]] (rescale by $z$, then read the denominators one prime at a time).**
+
+  *Idea.* By the theorem on invariants, $S$ is $z$ times the set of fractions whose denominators lie in $D_S$, and $D_S$ is known as soon as its prime powers are; for each prime these are recorded by one number $m_p$.
+
+  *Part 1.* First, $D_S = D_M$. If $b \in D_S$, then $p^{v_p(b)} \in D_S$ for each prime $p$ (Part 4 of [[grp.zoo.q-subgroup-invariants]]), so $v_p(b) \le m_p$ by the definition of $m_p$; thus $b \in D_M$. Conversely let $b \in D_M$ and let $p$ divide $b$. Some $p^k$ with $k \ge v_p(b)$ lies in $D_S$: take $k = m_p$ if $m_p$ is finite, and otherwise use that $D_S$ contains every power of $p$. Its divisor $p^{v_p(b)}$ is then in $D_S$. This holds for every $p$ dividing $b$, so $b \in D_S$ by Part 4 again.
+
+  $M$ is admissible for $z$: if $p$ divides $z$ and $m_p \ge 1$, then $p \in D_S$ is a denominator not coprime to $z$, against Part 2 of the theorem on invariants.
+
+  By Part 3 of that theorem, $S = \lbrace qz/b : b \in D_M,\ \gcd(q, b) = 1 \rbrace = \lbrace az/b : b \in D_M,\ a \in \mathbb{Z} \rbrace$, and the last set is $S_{z,M}$ by definition.
+
+  *Part 2.* Let $z \ge 1$ and $M$ be given. The definition gives $S_{z,M} = z\,S_{1,M}$ at once. $S_{z,M}$ contains $0 = z \cdot 0/1$, and $-(za/d) = z(-a)/d$. For a sum, let $d, d' \in D_M$ and $l = \operatorname{lcm}(d, d')$. Then $v_p(l) = \max(v_p(d), v_p(d')) \le m_p$ for every $p$, so $l \in D_M$, and
+
+  $$\frac{za}{d} + \frac{za'}{d'} = \frac{z\,(a \cdot l/d + a' \cdot l/d')}{l} \in S_{z,M} .$$
+
+  So $S_{z,M}$ is a subgroup ([[grp.foundations.subgroup]]). Now let $M$ be admissible for $z$, and let $x = za/d \in S_{z,M}$. Cancelling, we may take $a/d$ reduced: the new denominator divides the old one, and $D_M$ is closed under divisors. Every prime $p$ dividing $d$ has $m_p \ge 1$, so by admissibility does not divide $z$. Hence $\gcd(za, d) = 1$: the reduced form of $x$ is $(za)/d$. Three things follow. The element $x$ is an integer exactly when $d = 1$, that is when $x \in z\mathbb{Z}$, so the least positive integer of $S_{z,M}$ is $z$. The denominators of $S_{z,M}$ are the $d \in D_M$, each occurring in $z/d$. And the largest $k$ with $p^k \in D_M$ is $m_p$ (no largest, if $m_p = \infty$), so the exponent sequence of $S_{z,M}$ is $M$.
+
+  *Part 3.* Part 1 says that $S = S_{z_S, M_S}$ with $M_S$ admissible for $z_S$. Part 2 says that the invariants of $S_{z,M}$ are $(z, M)$ when $M$ is admissible for $z$. So the two maps are inverse to each other. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 235
+  last: 257
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.zoo.q-subgroup-invariants]]; the subgroup test [[grp.foundations.subgroup]]; unique
+    factorisation in $\mathbb{Z}$.'
+- atom: grp.zoo.q-subgroup-invariants
+  citation: '[[grp.zoo.q-subgroup-invariants]]; the subgroup test [[grp.foundations.subgroup]]; unique
+    factorisation in $\mathbb{Z}$.'
+legacy_target: grp.zoo.q-subgroup-classification
+references:
+- grp.foundations.subgroup
+- grp.zoo.q-subgroup-classification
+- grp.zoo.q-subgroup-invariants
+annotations:
+  uses_note:
+  - '[[grp.zoo.q-subgroup-invariants]]; the subgroup test [[grp.foundations.subgroup]]; unique factorisation
+    in $\mathbb{Z}$.'
+  packaging:
+  - 'Direct: two maps are shown to be mutually inverse.'

@@ -1,0 +1,37 @@
+id: grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on retractions: the kernel is the other factor.**
+
+  *Idea.* The kernel $K$ of a retraction is normal, meets $N$ only in $e$, and every $g$ factors as $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$.
+
+  *(a) implies (b).* If $G$ is the internal direct product of $N$ and $K$, the map $nk \mapsto n$ is a homomorphism $G \to N$ with kernel $K$ ([[grp.products.direct-factor-quotient]], part 1, with the roles of the factors exchanged). It sends each $n \in N$ to $n$, so it is a retraction.
+
+  *(b) implies (a) and (c).* Let $r$ be a retraction and $K = \ker r$, a normal subgroup of $G$ because it is a kernel ([[grp.homs.kernel-normal]]). If $g \in N \cap K$ then $g = r(g) = e$, the first equality because $r$ is the identity on $N$, the second because $g \in K$. For any $g \in G$ put $k = r(g)^{-1} g$. Since $r(g) \in N$, $r(r(g)) = r(g)$, and so $r(k) = r(g)^{-1} r(g) = e$: $k \in K$. Hence $g = r(g)\, k \in NK$, and $NK = G$. Now $N$ and $K$ are both normal, $NK = G$ and $N \cap K = \lbrace e \rbrace$, so $G$ is the internal direct product of $N$ and $K$ ([[grp.products.direct-factor]]). In particular $K$ is a normal complement of $N$.
+
+  *(c) implies (a).* A normal complement $K$ of the normal subgroup $N$ satisfies the three conditions of the definition of an internal direct product.
+
+  *The bijection.* From $r$ we obtained the normal complement $\ker r$, and $r(nk) = r(n) r(k) = n$ for $n \in N$, $k \in \ker r$; so $r$ is the map $nk \mapsto n$ built from $\ker r$. From a normal complement $K$, the map $nk \mapsto n$ is a retraction (as in (a) implies (b)) whose kernel is $K$. The two constructions are inverse. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 333
+  last: 348
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
+- atom: grp.products.direct-factor
+  citation: '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
+- atom: grp.products.direct-factor-quotient
+  citation: '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
+legacy_target: grp.products.retraction-gives-direct-factor
+references:
+- grp.homs.kernel-normal
+- grp.products.direct-factor
+- grp.products.direct-factor-quotient
+annotations:
+  uses_note:
+  - '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
+  packaging:
+  - A cycle of implications.

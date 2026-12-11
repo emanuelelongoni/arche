@@ -1,0 +1,30 @@
+id: grp.homs.eg-quotients-by-surjections
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (a table of quotients, each identified by a homomorphism).** In every row the first isomorphism theorem is applied to the homomorphism in the second column. The modulus of a complex number $z$ is written $\lvert z \rvert$.
+
+  | Group | Homomorphism | Kernel | Image | Conclusion |
+  |---|---|---|---|---|
+  | $GL_n(\mathbb{R})$, $n \ge 1$ | $A \mapsto \det A$, to $\mathbb{R}^{\times}$ | $SL_n(\mathbb{R})$ | $\mathbb{R}^{\times}$ | $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \cong \mathbb{R}^{\times}$ |
+  | $(\mathbb{R}, +)$ | $t \mapsto e^{2\pi i t}$, to $\mathbb{C}^{\times}$ | $\mathbb{Z}$ | $\mathbb{T}$ | $\mathbb{R}/\mathbb{Z} \cong \mathbb{T}$ |
+  | $\mathbb{C}^{\times}$ | $z \mapsto \lvert z \rvert$, to $\mathbb{R}^{\times}$ | $\mathbb{T}$ | $\mathbb{R}_{>0}$ | $\mathbb{C}^{\times}/\mathbb{T} \cong \mathbb{R}_{>0}$ |
+  | $\mathbb{C}^{\times}$ | $z \mapsto z / \lvert z \rvert$, to $\mathbb{C}^{\times}$ | $\mathbb{R}_{>0}$ | $\mathbb{T}$ | $\mathbb{C}^{\times}/\mathbb{R}_{>0} \cong \mathbb{T}$ |
+  | $\mathbb{R}^{\times}$ | $x \mapsto x^2$, to $\mathbb{R}^{\times}$ | $\lbrace 1, -1 \rbrace$ | $\mathbb{R}_{>0}$ | $\mathbb{R}^{\times}/\lbrace 1, -1 \rbrace \cong \mathbb{R}_{>0}$ |
+  | $(\mathbb{Z}, +)$ | $k \mapsto a^k$, to $C_n = \langle a \rangle$ | $n\mathbb{Z}$ | $C_n$ | $\mathbb{Z}/n\mathbb{Z} \cong C_n$ |
+  | $S_n$, $n \ge 2$ | the sign, to $\lbrace 1, -1 \rbrace$ | $A_n$ | $\lbrace 1, -1 \rbrace$ | $S_n/A_n \cong C_2$ |
+
+  The reasons, row by row. *Determinant:* $\det(AB) = \det A \det B$; the diagonal matrix with entries $t, 1, \dots, 1$ has determinant $t$, so every non-zero real is a value. *Winding:* this is Case 2 of the opening pair, and it is treated in the example on the circle, [[grp.homs.eg-circle-as-quotient]], below. *Modulus:* $\lvert zw \rvert = \lvert z \rvert \lvert w \rvert$; the modulus is $1$ exactly on $\mathbb{T}$; a positive real $t$ is its own modulus, and no modulus is negative. *Direction:* $zw / \lvert zw \rvert = (z/\lvert z \rvert)(w/\lvert w \rvert)$; $z = \lvert z \rvert$ exactly when $z$ is a positive real; and each $u \in \mathbb{T}$ is $u / \lvert u \rvert$. *Squaring:* $(xy)^2 = x^2 y^2$ because real numbers commute; $x^2 = 1$ exactly for $x = \pm 1$; the squares of non-zero reals are the positive reals. *Powers:* this row is worked out in the next example, [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]. *Sign:* the sign is a homomorphism ([[grp.permutations.sign]]) whose kernel is by definition $A_n$ ([[grp.permutations.alternating-group]]), and a transposition has sign $-1$, so both values are taken when $n \ge 2$.
+
+  In the third and fourth rows the same group $\mathbb{C}^{\times}$ is divided by two different subgroups, and the two quotients are each isomorphic to the other subgroup. This reflects the fact that every non-zero complex number is a positive real times a number of modulus $1$, in exactly one way: $z = \lvert z \rvert \cdot (z / \lvert z \rvert)$, and if $z = ru$ with $r > 0$ and $\lvert u \rvert = 1$ then $\lvert z \rvert = r$, so $u = z / \lvert z \rvert$. (For the general pattern, a group that is the internal direct product of two subgroups, see [[grp.products.internal-direct-product]].)
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 403
+  last: 419
+references:
+- grp.homs.eg-circle-as-quotient
+- grp.homs.eg-cyclic-groups-as-quotients-of-z
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- grp.products.internal-direct-product

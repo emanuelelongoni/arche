@@ -1,0 +1,33 @@
+id: x.grp.zoo.cyclic-groups-and-integers.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Missing step.** $kx = (0, 0)$ exactly when $m$ divides $k$ and $n$ divides $k$. Since $\gcd(m, n) = 1$, this happens exactly when $mn$ divides $k$: if $k = mj$ and $n$ divides $mj$, then $n$ divides $j$ because $n$ is prime to $m$ (Euclid's lemma, which follows from Bezout's identity in [[grp.zoo.z-subgroups]]: from $an + bm = 1$ we get $j = anj + b(mj)$, a multiple of $n$); conversely $mn$ is a common multiple of $m$ and $n$. So the least positive $k$ with $kx = (0, 0)$ is $mn$.
+
+  The step uses $\gcd(m, n) = 1$ exactly once. Without it the least common multiple of $m$ and $n$ is smaller than $mn$, as in [[x.grp.zoo.cyclic-groups-and-integers.04]].
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 681
+  last: 702
+solves: x.grp.zoo.cyclic-groups-and-integers.08
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders
+    $m$ and $n$ whose cyclic subgroups meet only in $(0, 0)$, so its order is $\operatorname{lcm}(m, n)$,
+    which is $mn$ here.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.products.crt
+- grp.zoo.eg-z6
+- grp.zoo.z-subgroups
+- tech.compute-order-as-lcm
+- x.grp.zoo.cyclic-groups-and-integers.04
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders $m$
+    and $n$ whose cyclic subgroups meet only in $(0, 0)$, so its order is $\operatorname{lcm}(m, n)$,
+    which is $mn$ here.'
+  related_uses:
+  - '[[grp.products.crt]]; [[grp.foundations.commuting-coprime-orders]]; [[grp.zoo.eg-z6]], where $\mathbb{Z}/6$
+    is assembled from subgroups of orders $2$ and $3$.'

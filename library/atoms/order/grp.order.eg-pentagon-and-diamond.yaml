@@ -1,0 +1,22 @@
+id: grp.order.eg-pentagon-and-diamond
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the pentagon and the diamond, with all their meets and joins).** In each lattice, comparable elements have the smaller as meet and the larger as join, so only the incomparable pairs need listing.
+
+  | Lattice | Elements | Incomparable pairs | Meet | Join |
+  |---|---|---|---|---|
+  | $N_5$ | $0 < a < c < 1$, $0 < b < 1$ | $a, b$ and $c, b$ | $0$ | $1$ |
+  | $M_3$ | $0 < p, q, r < 1$ | $p, q$ and $q, r$ and $p, r$ | $0$ | $1$ |
+
+  In $N_5$ the modular law fails at $x = a \le z = c$, $y = b$: $a \vee (b \wedge c) = a \vee 0 = a$ while $(a \vee b) \wedge c = 1 \wedge c = c$. The pentagon criterion's five elements for this triple are $b \wedge c = 0$, $a$, $c$, $b$, $a \vee b = 1$: all of $N_5$.
+
+  $M_3$ is modular. If $x \le z$ and $x \ne z$, then $x = 0$ or $z = 1$, since no two elements of $M_3$ other than $0$ and $1$ are comparable. If $x = z$, both sides of (M) are $x$, by absorption; if $x = 0$, both are $y \wedge z$; if $z = 1$, both are $x \vee y$. But $M_3$ is not distributive: $p \wedge (q \vee r) = p \wedge 1 = p$, while $(p \wedge q) \vee (p \wedge r) = 0$.
+
+  More generally let $M_n$, for $n \ge 1$, have a least element, a greatest element and $n$ pairwise incomparable elements between. The same three cases show that $M_n$ is modular for every $n$. $M_1$ is a chain of three elements and $M_2$ is a copy of $\mathcal{P}(\lbrace 1, 2 \rbrace)$, so both are distributive; for $n \ge 3$ any three middle elements with $0$ and $1$ form a sublattice isomorphic to $M_3$, so $M_n$ is not distributive.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 629
+  last: 642
+references: []

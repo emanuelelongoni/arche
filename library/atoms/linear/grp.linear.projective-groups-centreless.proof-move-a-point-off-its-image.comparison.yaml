@@ -1,0 +1,22 @@
+id: grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** Proof A is algebraic: it turns "commutes up to a scalar" into "commutes"
+  with an eigenvalue argument, then reuses the computation of the lemma. Proof B is geometric and uses
+  only that the group acts faithfully on points and that the elements fixing one point can move any other
+  point. That second argument has nothing to do with matrices: a group acting faithfully on a set in which,
+  for any two distinct points $x$ and $y$, some element fixes $x$ and moves $y$, has trivial centre. So
+  Proof B is the one that generalises, for instance to permutation groups ([[grp.linear.sl-two-transitive-on-points]]
+  gives the hypothesis for $PSL_n(F)$ in a stronger form). Proof A shows something Proof B hides: an element
+  of $PGL_n(F)$ that commutes with the image of a single transvection $E_{ij}(1)$ already commutes with
+  it before the scalars are divided out.'
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 274
+  last: 291
+source_proof_group:
+- grp.linear.projective-groups-centreless.proof-a-scalar-multiple-of-a-unipotent-matrix
+- grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image
+references:
+- grp.linear.sl-two-transitive-on-points

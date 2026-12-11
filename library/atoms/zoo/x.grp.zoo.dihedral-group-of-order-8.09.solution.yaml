@@ -1,0 +1,32 @@
+id: x.grp.zoo.dihedral-group-of-order-8.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $P$ is not normal. It has $3$ conjugates, and its normaliser is $P$ itself.
+
+  $S_4$ acts on the set $X$ of the three ways of splitting $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs: $\lbrace 13 \mid 24 \rbrace$, $\lbrace 12 \mid 34 \rbrace$, $\lbrace 14 \mid 23 \rbrace$. The action is transitive: $(2\,3)$ carries $\lbrace 13 \mid 24 \rbrace$ to $\lbrace 12 \mid 34 \rbrace$ and $(3\,4)$ carries it to $\lbrace 14 \mid 23 \rbrace$. So the stabiliser of $\lbrace 13 \mid 24 \rbrace$ has order $24/3 = 8$ ([[grp.actions.orbit-stabiliser-finite-count]]). Every symmetry of the square sends diagonals to diagonals, so $P$ fixes the splitting into the diagonals $\lbrace 13 \mid 24 \rbrace$; $|P| = 8$, so $P$ is the whole stabiliser. The other two stabilisers are $\tau P \tau^{-1}$ for $\tau$ carrying one splitting to another ([[grp.actions.stabilisers-conjugate]]), and they are different from $P$ because they fix different splittings: the stabiliser of $\lbrace 12 \mid 34 \rbrace$ contains $(1\,3\,2\,4)$, which is not in $P$. Conversely, every conjugate $gPg^{-1}$ is the stabiliser of $g \cdot \lbrace 13 \mid 24 \rbrace$, so there are exactly $3$ conjugates. Their number is the index of the normaliser, so $|N_{S_4}(P)| = 24/3 = 8$ and $N_{S_4}(P) = P$.
+
+  Directly: $(1\,2)(1\,2\,3\,4)(1\,2) = (1\,3\,4\,2)$, a $4$-cycle not in $P$ (whose $4$-cycles are $(1\,2\,3\,4)$ and $(1\,4\,3\,2)$). So $P$ is not normal.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 669
+  last: 686
+solves: x.grp.zoo.dihedral-group-of-order-8.09
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: the action on the three splittings is chosen so that $P$ is a
+    stabiliser.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.sylow.counting
+- grp.zoo.s4
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: the action on the three splittings is chosen so that $P$ is a stabiliser.'
+  related_uses:
+  - The three conjugates are the three Sylow $2$-subgroups of $S_4$, the number allowed by [[grp.sylow.counting]];
+    the same action on splittings gives the homomorphism $S_4 \to S_3$ with kernel the normal Klein four-group
+    ([[grp.zoo.s4]]).

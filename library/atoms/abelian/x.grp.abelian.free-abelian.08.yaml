@@ -1,0 +1,23 @@
+id: x.grp.abelian.free-abelian.08
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  **Exercise 8.** The lines below, put in the right order, prove that an abelian group $F$ cannot have one basis of $n$ elements and another of $m$ elements with $n \ne m$. One line does not belong to the proof. Give the order and name the line that does not belong.
+
+  - **A.** So $2^n = 2^m$, and therefore $n = m$.
+  - **B.** Let $F$ have a basis $b_1, \dots, b_n$ and a basis $c_1, \dots, c_m$.
+  - **C.** The group $\mathbb{Z}^n / 2\mathbb{Z}^n$ just reached has $2^n$ elements: reducing every coordinate modulo $2$ is a homomorphism of $\mathbb{Z}^n$ onto $(\mathbb{Z}/2)^n$ whose kernel is $2\mathbb{Z}^n$.
+  - **D.** The subgroup $2F$ has index $2$ in $F$, since every element of $F/2F$ has order at most $2$.
+  - **E.** By the theorem on homomorphisms out of a free abelian group, $\theta(k) = k_1 b_1 + \cdots + k_n b_n$ is an isomorphism from $\mathbb{Z}^n$ onto $F$, and it carries $2\mathbb{Z}^n$ onto $2F$.
+  - **F.** Hence $F/2F$ has $2^n$ elements. The same steps, run with the second basis, show that it has $2^m$ elements.
+  - **G.** Composing $\theta$ with the quotient map $F \to F/2F$ gives a homomorphism of $\mathbb{Z}^n$ onto $F/2F$ with kernel $2\mathbb{Z}^n$, so $F/2F \cong \mathbb{Z}^n / 2\mathbb{Z}^n$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 598
+  last: 621
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

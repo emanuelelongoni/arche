@@ -1,0 +1,16 @@
+id: grp.sylow.eg-order-9982
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (order $9982$: a forced order with no small index).** Let $|G| = 9982 = 2 \cdot 7 \cdot 23 \cdot 31$ and $p = 7$. The index of a Sylow $7$-subgroup is $m = 1426 = 2 \cdot 23 \cdot 31$, whose divisors and their residues modulo $7$ are
+
+  $$1 \mapsto 1,\quad 2 \mapsto 2,\quad 23 \mapsto 2,\quad 31 \mapsto 3,\quad 46 \mapsto 4,\quad 62 \mapsto 6,\quad 713 \mapsto 6,\quad 1426 \mapsto 5 .$$
+
+  Only the divisor $1$ is $1$ modulo $7$. So $9982$ is forced at $7$, and every group of order $9982$ has exactly one subgroup of order $7$; it is normal and contains every element of order $7$ ([[grp.sylow.forced-means-normal]]). No smallest-prime argument reaches this: the index is $1426$, far from prime, and $7$ divides $1426!$. Exercise 2 does the same at the other primes.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 275
+  last: 281
+references:
+- grp.sylow.forced-means-normal

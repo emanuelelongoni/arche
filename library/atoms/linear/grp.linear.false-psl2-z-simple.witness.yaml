@@ -1,0 +1,17 @@
+id: grp.linear.false-psl2-z-simple.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  Reduction of the entries modulo $2$ is a homomorphism from $SL_2(\mathbb{Z})$ onto $SL_2(\mathbb{F}_2)$, a group of order $6$ (statement 2 of [[grp.linear.sl2-over-the-integers]]). Its kernel $\Gamma$ consists of the matrices congruent to $I$ modulo $2$; it is a normal subgroup of index $6$ ([[grp.homs.first-isomorphism]]), it contains $-I$, and it contains $E_{12}(2)$, which is neither $I$ nor $-I$. So $\Gamma/\lbrace I, -I \rbrace$ is a normal subgroup of $PSL_2(\mathbb{Z})$ of index $6$ that is not trivial.
+
+  *The steps that fail.* Two hypotheses of the criterion fail. The group is not perfect: $SL_2(\mathbb{Z})$ maps onto $SL_2(\mathbb{F}_2) \cong S_3$, which maps onto a group of order $2$. And the action is not primitive. Each point of $P^1(\mathbb{Q})$ is $\langle v \rangle$ for an integer vector $v$ with coprime entries, unique up to sign; reducing $v$ modulo $2$ gives a non-zero vector of $\mathbb{F}_2^2$, that is, one of the three points of $P^1(\mathbb{F}_2)$. For $g \in SL_2(\mathbb{Z})$ the vector $gv$ again has coprime entries (apply $g^{-1}$ to a common divisor), and its reduction is the reduction of $g$ applied to the reduction of $v$. So $g$ carries each of the three sets "points with a given reduction" onto another such set: they are blocks, each with more than one point (for instance $\infty = \langle (1, 0) \rangle$ and $\langle (1, 2) \rangle$ lie in one), and there are three of them. The normal subgroup $\Gamma$ maps each block to itself, so it is not transitive, and it does not fix every point ($E_{12}(2)$ moves the point $0$ to the point $2$); in a primitive action that could not happen ([[grp.linear.normal-subgroups-of-primitive-groups]]). In Proof B the failures are just as visible: Step 1 divides by a determinant, and Step 2 needs a unit $a$ with $a^4 \ne 1$, while the only units of $\mathbb{Z}$ are $\pm 1$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 627
+  last: 635
+refutes: grp.linear.false-psl2-z-simple
+references:
+- grp.homs.first-isomorphism
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.linear.sl2-over-the-integers

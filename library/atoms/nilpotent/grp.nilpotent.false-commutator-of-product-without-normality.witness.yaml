@@ -1,0 +1,14 @@
+id: grp.nilpotent.false-commutator-of-product-without-normality.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  In $S_4$ let $H = \langle (1\,4)(2\,3) \rangle$, $K = \langle (1\,4) \rangle$, $L = \langle (1\,2) \rangle$. Then $HK = \lbrace e, (1\,4), (2\,3), (1\,4)(2\,3) \rbrace$ is a subgroup. Here $[H, L] = \langle (1\,2)(3\,4) \rangle$ and $[K, L] = \langle (1\,2\,4) \rangle$, so the set $[H, L][K, L]$ has six elements; it is not a subgroup, and it does not contain $[(2\,3), (1\,2)] = (1\,2\,3)$, which lies in $[HK, L]$. In fact $[HK, L] = A_4$. No triple of subgroups of $S_3$ is a witness. Part 1 fails without normality as well: in $S_3$, $[\langle (1\,2) \rangle, \langle (1\,3) \rangle] = A_3$, which meets neither subgroup outside $e$.
+
+  *Where the argument fails.* At the step "$[h, l]^k$ lies in $[H, L]$". That needs $K$ to normalise $[H, L]$. Here $[(1\,4)(2\,3), (1\,2)] = (1\,2)(3\,4)$ and its conjugate by $(1\,4)$ is $(1\,3)(2\,4)$, outside $[H, L]$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 532
+  last: 540
+refutes: grp.nilpotent.false-commutator-of-product-without-normality
+references: []
